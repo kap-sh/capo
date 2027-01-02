@@ -37,7 +37,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["ApplicationProviderArn"] = value["application_provider_arn"]
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: CreateApplicationRequest) -> dict:
         import capo_sso_admin.types.portal_options
 
         out["PortalOptions"] = (
-            capo_sso_admin.types.portal_options.serialize_aws_json_1_1(
+            capo_sso_admin.types.portal_options._serialize_aws_json_1_1(
                 value["portal_options"]
             )
         )
     if "tags" in value:
         import capo_sso_admin.types.tag_list
 
-        out["Tags"] = capo_sso_admin.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sso_admin.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "status" in value:
         import capo_sso_admin.types.application_status
 
-        out["Status"] = capo_sso_admin.types.application_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sso_admin.types.application_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "client_token" in value:

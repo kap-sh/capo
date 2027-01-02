@@ -22,20 +22,20 @@ class DetectDocumentTextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectDocumentTextResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectDocumentTextResponse:
     out: DetectDocumentTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
         import capo_textract.types.document_metadata
 
         out["document_metadata"] = (
-            capo_textract.types.document_metadata.deserialize_aws_json_1_1(
+            capo_textract.types.document_metadata._deserialize_aws_json_1_1(
                 data["DocumentMetadata"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_textract.types.block_list
 
-        out["blocks"] = capo_textract.types.block_list.deserialize_aws_json_1_1(
+        out["blocks"] = capo_textract.types.block_list._deserialize_aws_json_1_1(
             data["Blocks"]
         )
     if data.get("DetectDocumentTextModelVersion") is not None:
@@ -46,20 +46,20 @@ def deserialize_aws_json_1_1(data: dict) -> DetectDocumentTextResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectDocumentTextResponse:
+def _deserialize_cbor(data: dict) -> DetectDocumentTextResponse:
     out: DetectDocumentTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("DocumentMetadata") is not None:
         import capo_textract.types.document_metadata
 
         out["document_metadata"] = (
-            capo_textract.types.document_metadata.deserialize_cbor(
+            capo_textract.types.document_metadata._deserialize_cbor(
                 data["DocumentMetadata"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_textract.types.block_list
 
-        out["blocks"] = capo_textract.types.block_list.deserialize_cbor(data["Blocks"])
+        out["blocks"] = capo_textract.types.block_list._deserialize_cbor(data["Blocks"])
     if data.get("DetectDocumentTextModelVersion") is not None:
         out["detect_document_text_model_version"] = data[
             "DetectDocumentTextModelVersion"

@@ -23,12 +23,12 @@ class DestinationEndpointRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationEndpointRouterInputConfiguration) -> dict:
+def _serialize_json(value: DestinationEndpointRouterInputConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.endpoint_lifecycle
 
     out["endpointLifecycleManagement"] = (
-        capo_mediaconnect.types.endpoint_lifecycle.serialize_json(
+        capo_mediaconnect.types.endpoint_lifecycle._serialize_json(
             value["endpoint_lifecycle_management"]
         )
     )
@@ -36,27 +36,27 @@ def serialize_json(value: DestinationEndpointRouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.endpoint_encryption_type
 
         out["sourceTransitDecryptionType"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.serialize_json(
+            capo_mediaconnect.types.endpoint_encryption_type._serialize_json(
                 value["source_transit_decryption_type"]
             )
         )
     import capo_mediaconnect.types.endpoint_encryption_configuration
 
     out["sourceTransitDecryption"] = (
-        capo_mediaconnect.types.endpoint_encryption_configuration.serialize_json(
+        capo_mediaconnect.types.endpoint_encryption_configuration._serialize_json(
             value["source_transit_decryption"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationEndpointRouterInputConfiguration:
+def _deserialize_json(data: dict) -> DestinationEndpointRouterInputConfiguration:
     out: DestinationEndpointRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpointLifecycleManagement") is not None:
         import capo_mediaconnect.types.endpoint_lifecycle
 
         out["endpoint_lifecycle_management"] = (
-            capo_mediaconnect.types.endpoint_lifecycle.deserialize_json(
+            capo_mediaconnect.types.endpoint_lifecycle._deserialize_json(
                 data["endpointLifecycleManagement"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> DestinationEndpointRouterInputConfiguration:
         import capo_mediaconnect.types.endpoint_encryption_type
 
         out["source_transit_decryption_type"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_type._deserialize_json(
                 data["sourceTransitDecryptionType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> DestinationEndpointRouterInputConfiguration:
         import capo_mediaconnect.types.endpoint_encryption_configuration
 
         out["source_transit_decryption"] = (
-            capo_mediaconnect.types.endpoint_encryption_configuration.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_configuration._deserialize_json(
                 data["sourceTransitDecryption"]
             )
         )

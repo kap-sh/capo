@@ -28,7 +28,7 @@ class SigningCertificate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SigningCertificate:
+def _deserialize_query(el: Element) -> SigningCertificate:
     out: SigningCertificate = {}  # type: ignore[typeddict-item]
     child_user_name = el.find("UserName")
     if child_user_name is not None:
@@ -49,7 +49,7 @@ def deserialize_query(el: Element) -> SigningCertificate:
     if child_status is not None:
         import capo_iam.types.status_type
 
-        out["status"] = capo_iam.types.status_type.deserialize_query(child_status)
+        out["status"] = capo_iam.types.status_type._deserialize_query(child_status)
     else:
         import typing
 
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> SigningCertificate:
     if child_upload_date is not None:
         import capo_iam.types.date_type
 
-        out["upload_date"] = capo_iam.types.date_type.deserialize_query(
+        out["upload_date"] = capo_iam.types.date_type._deserialize_query(
             child_upload_date
         )
     return out

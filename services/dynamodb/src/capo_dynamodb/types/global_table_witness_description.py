@@ -17,7 +17,7 @@ class GlobalTableWitnessDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GlobalTableWitnessDescription:
+def _deserialize_aws_json_1_0(data: dict) -> GlobalTableWitnessDescription:
     out: GlobalTableWitnessDescription = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> GlobalTableWitnessDescription:
         import capo_dynamodb.types.witness_status
 
         out["witness_status"] = (
-            capo_dynamodb.types.witness_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.witness_status._deserialize_aws_json_1_0(
                 data["WitnessStatus"]
             )
         )

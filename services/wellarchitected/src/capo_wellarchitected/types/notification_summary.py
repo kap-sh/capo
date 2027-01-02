@@ -19,19 +19,19 @@ class NotificationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationSummary:
+def _deserialize_json(data: dict) -> NotificationSummary:
     out: NotificationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_wellarchitected.types.notification_type
 
-        out["type"] = capo_wellarchitected.types.notification_type.deserialize_json(
+        out["type"] = capo_wellarchitected.types.notification_type._deserialize_json(
             data["Type"]
         )
     if data.get("LensUpgradeSummary") is not None:
         import capo_wellarchitected.types.lens_upgrade_summary
 
         out["lens_upgrade_summary"] = (
-            capo_wellarchitected.types.lens_upgrade_summary.deserialize_json(
+            capo_wellarchitected.types.lens_upgrade_summary._deserialize_json(
                 data["LensUpgradeSummary"]
             )
         )

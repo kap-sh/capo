@@ -7,9 +7,9 @@ AlertTargetType: TypeAlias = Literal["SNS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlertTargetType) -> str:
+def _serialize_json(value: AlertTargetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AlertTargetType:
+def _deserialize_json(data: str) -> AlertTargetType:
     return cast(AlertTargetType, data)

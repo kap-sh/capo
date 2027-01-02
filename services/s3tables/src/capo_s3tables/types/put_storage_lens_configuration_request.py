@@ -24,17 +24,17 @@ class PutStorageLensConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutStorageLensConfigurationRequest) -> dict:
+def _serialize_json(value: PutStorageLensConfigurationRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.storage_lens_configuration
 
     out["storageLensConfiguration"] = (
-        capo_s3tables.types.storage_lens_configuration.serialize_json(
+        capo_s3tables.types.storage_lens_configuration._serialize_json(
             value["storage_lens_configuration"]
         )
     )
     if "tags" in value:
         import capo_s3tables.types.tags
 
-        out["tags"] = capo_s3tables.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_s3tables.types.tags._serialize_json(value["tags"])
     return out

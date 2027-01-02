@@ -87,7 +87,7 @@ class CompositeAlarm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
+def _deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
     out: CompositeAlarm = {}  # type: ignore[typeddict-item]
     if data.get("ActionsEnabled") is not None:
         out["actions_enabled"] = data["ActionsEnabled"]
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["alarm_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._deserialize_aws_json_1_0(
                 data["AlarmActions"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["alarm_configuration_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["AlarmConfigurationUpdatedTimestamp"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._deserialize_aws_json_1_0(
                 data["InsufficientDataActions"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["ok_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.resource_list._deserialize_aws_json_1_0(
                 data["OKActions"]
             )
         )
@@ -139,21 +139,23 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["StateUpdatedTimestamp"]
             )
         )
     if data.get("StateValue") is not None:
         import capo_cloudwatch.types.state_value
 
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_aws_json_1_0(
-            data["StateValue"]
+        out["state_value"] = (
+            capo_cloudwatch.types.state_value._deserialize_aws_json_1_0(
+                data["StateValue"]
+            )
         )
     if data.get("StateTransitionedTimestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["StateTransitionedTimestamp"]
             )
         )
@@ -161,7 +163,7 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.actions_suppressed_by
 
         out["actions_suppressed_by"] = (
-            capo_cloudwatch.types.actions_suppressed_by.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.actions_suppressed_by._deserialize_aws_json_1_0(
                 data["ActionsSuppressedBy"]
             )
         )
@@ -179,7 +181,7 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.action_configuration
 
         out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.action_configuration._deserialize_aws_json_1_0(
                 data["ActionConfiguration"]
             )
         )
@@ -187,7 +189,7 @@ def deserialize_aws_json_1_0(data: dict) -> CompositeAlarm:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CompositeAlarm:
+def _deserialize_query(el: Element) -> CompositeAlarm:
     out: CompositeAlarm = {}  # type: ignore[typeddict-item]
     child_actions_enabled = el.find("ActionsEnabled")
     if child_actions_enabled is not None:
@@ -196,7 +198,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
     if child_alarm_actions is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["alarm_actions"] = capo_cloudwatch.types.resource_list.deserialize_query(
+        out["alarm_actions"] = capo_cloudwatch.types.resource_list._deserialize_query(
             child_alarm_actions
         )
     child_alarm_arn = el.find("AlarmArn")
@@ -209,7 +211,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["alarm_configuration_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_alarm_configuration_updated_timestamp
             )
         )
@@ -227,7 +229,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_query(
+            capo_cloudwatch.types.resource_list._deserialize_query(
                 child_insufficient_data_actions
             )
         )
@@ -235,7 +237,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
     if child_ok_actions is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["ok_actions"] = capo_cloudwatch.types.resource_list.deserialize_query(
+        out["ok_actions"] = capo_cloudwatch.types.resource_list._deserialize_query(
             child_ok_actions
         )
     child_state_reason = el.find("StateReason")
@@ -249,7 +251,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_state_updated_timestamp
             )
         )
@@ -257,7 +259,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
     if child_state_value is not None:
         import capo_cloudwatch.types.state_value
 
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_query(
+        out["state_value"] = capo_cloudwatch.types.state_value._deserialize_query(
             child_state_value
         )
     child_state_transitioned_timestamp = el.find("StateTransitionedTimestamp")
@@ -265,7 +267,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_state_transitioned_timestamp
             )
         )
@@ -274,7 +276,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
         import capo_cloudwatch.types.actions_suppressed_by
 
         out["actions_suppressed_by"] = (
-            capo_cloudwatch.types.actions_suppressed_by.deserialize_query(
+            capo_cloudwatch.types.actions_suppressed_by._deserialize_query(
                 child_actions_suppressed_by
             )
         )
@@ -303,7 +305,7 @@ def deserialize_query(el: Element) -> CompositeAlarm:
         import capo_cloudwatch.types.action_configuration
 
         out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_query(
+            capo_cloudwatch.types.action_configuration._deserialize_query(
                 child_action_configuration
             )
         )
@@ -311,14 +313,14 @@ def deserialize_query(el: Element) -> CompositeAlarm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CompositeAlarm:
+def _deserialize_cbor(data: dict) -> CompositeAlarm:
     out: CompositeAlarm = {}  # type: ignore[typeddict-item]
     if data.get("ActionsEnabled") is not None:
         out["actions_enabled"] = data["ActionsEnabled"]
     if data.get("AlarmActions") is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["alarm_actions"] = capo_cloudwatch.types.resource_list.deserialize_cbor(
+        out["alarm_actions"] = capo_cloudwatch.types.resource_list._deserialize_cbor(
             data["AlarmActions"]
         )
     if data.get("AlarmArn") is not None:
@@ -327,7 +329,7 @@ def deserialize_cbor(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["alarm_configuration_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["AlarmConfigurationUpdatedTimestamp"]
             )
         )
@@ -341,14 +343,14 @@ def deserialize_cbor(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.resource_list
 
         out["insufficient_data_actions"] = (
-            capo_cloudwatch.types.resource_list.deserialize_cbor(
+            capo_cloudwatch.types.resource_list._deserialize_cbor(
                 data["InsufficientDataActions"]
             )
         )
     if data.get("OKActions") is not None:
         import capo_cloudwatch.types.resource_list
 
-        out["ok_actions"] = capo_cloudwatch.types.resource_list.deserialize_cbor(
+        out["ok_actions"] = capo_cloudwatch.types.resource_list._deserialize_cbor(
             data["OKActions"]
         )
     if data.get("StateReason") is not None:
@@ -359,21 +361,21 @@ def deserialize_cbor(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.timestamp
 
         out["state_updated_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["StateUpdatedTimestamp"]
             )
         )
     if data.get("StateValue") is not None:
         import capo_cloudwatch.types.state_value
 
-        out["state_value"] = capo_cloudwatch.types.state_value.deserialize_cbor(
+        out["state_value"] = capo_cloudwatch.types.state_value._deserialize_cbor(
             data["StateValue"]
         )
     if data.get("StateTransitionedTimestamp") is not None:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["StateTransitionedTimestamp"]
             )
         )
@@ -381,7 +383,7 @@ def deserialize_cbor(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.actions_suppressed_by
 
         out["actions_suppressed_by"] = (
-            capo_cloudwatch.types.actions_suppressed_by.deserialize_cbor(
+            capo_cloudwatch.types.actions_suppressed_by._deserialize_cbor(
                 data["ActionsSuppressedBy"]
             )
         )
@@ -399,7 +401,7 @@ def deserialize_cbor(data: dict) -> CompositeAlarm:
         import capo_cloudwatch.types.action_configuration
 
         out["action_configuration"] = (
-            capo_cloudwatch.types.action_configuration.deserialize_cbor(
+            capo_cloudwatch.types.action_configuration._deserialize_cbor(
                 data["ActionConfiguration"]
             )
         )

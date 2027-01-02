@@ -22,7 +22,7 @@ class UpdateProjectInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProjectInput) -> dict:
+def _serialize_cbor(value: UpdateProjectInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -30,7 +30,7 @@ def serialize_cbor(value: UpdateProjectInput) -> dict:
         import capo_assurance.types.resource_filters_list
 
         out["resourceFilters"] = (
-            capo_assurance.types.resource_filters_list.serialize_cbor(
+            capo_assurance.types.resource_filters_list._serialize_cbor(
                 value["resource_filters"]
             )
         )

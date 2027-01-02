@@ -11,12 +11,12 @@ MetricSourceTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricSourceTypes) -> list:
+def _serialize_json(value: MetricSourceTypes) -> list:
     import capo_application_signals.types.metric_source_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_signals.types.metric_source_type.serialize_json(item)
+            capo_application_signals.types.metric_source_type._serialize_json(item)
         )
     return out

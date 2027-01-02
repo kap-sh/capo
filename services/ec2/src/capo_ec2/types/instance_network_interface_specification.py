@@ -82,7 +82,7 @@ class InstanceNetworkInterfaceSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceNetworkInterfaceSpecification,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -109,7 +109,7 @@ def serialize_ec2_query(
     if "groups" in value:
         import capo_ec2.types.security_group_id_string_list
 
-        capo_ec2.types.security_group_id_string_list.serialize_ec2_query(
+        capo_ec2.types.security_group_id_string_list._serialize_ec2_query(
             value["groups"], pairs, f"{key_prefix}SecurityGroupId"
         )
     if "ipv6_address_count" in value:
@@ -119,7 +119,7 @@ def serialize_ec2_query(
     if "ipv6_addresses" in value:
         import capo_ec2.types.instance_ipv6_address_list
 
-        capo_ec2.types.instance_ipv6_address_list.serialize_ec2_query(
+        capo_ec2.types.instance_ipv6_address_list._serialize_ec2_query(
             value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6Addresses"
         )
     if "network_interface_id" in value:
@@ -133,7 +133,7 @@ def serialize_ec2_query(
     if "private_ip_addresses" in value:
         import capo_ec2.types.private_ip_address_specification_list
 
-        capo_ec2.types.private_ip_address_specification_list.serialize_ec2_query(
+        capo_ec2.types.private_ip_address_specification_list._serialize_ec2_query(
             value["private_ip_addresses"], pairs, f"{key_prefix}PrivateIpAddresses"
         )
     if "secondary_private_ip_address_count" in value:
@@ -161,7 +161,7 @@ def serialize_ec2_query(
     if "ipv4_prefixes" in value:
         import capo_ec2.types.ipv4_prefix_list
 
-        capo_ec2.types.ipv4_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ipv4_prefix_list._serialize_ec2_query(
             value["ipv4_prefixes"], pairs, f"{key_prefix}Ipv4Prefix"
         )
     if "ipv4_prefix_count" in value:
@@ -169,7 +169,7 @@ def serialize_ec2_query(
     if "ipv6_prefixes" in value:
         import capo_ec2.types.ipv6_prefix_list
 
-        capo_ec2.types.ipv6_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ipv6_prefix_list._serialize_ec2_query(
             value["ipv6_prefixes"], pairs, f"{key_prefix}Ipv6Prefix"
         )
     if "ipv6_prefix_count" in value:
@@ -181,13 +181,13 @@ def serialize_ec2_query(
     if "ena_srd_specification" in value:
         import capo_ec2.types.ena_srd_specification_request
 
-        capo_ec2.types.ena_srd_specification_request.serialize_ec2_query(
+        capo_ec2.types.ena_srd_specification_request._serialize_ec2_query(
             value["ena_srd_specification"], pairs, f"{key_prefix}EnaSrdSpecification"
         )
     if "connection_tracking_specification" in value:
         import capo_ec2.types.connection_tracking_specification_request
 
-        capo_ec2.types.connection_tracking_specification_request.serialize_ec2_query(
+        capo_ec2.types.connection_tracking_specification_request._serialize_ec2_query(
             value["connection_tracking_specification"],
             pairs,
             f"{key_prefix}ConnectionTrackingSpecification",
@@ -196,7 +196,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}EnaQueueCount", str(value["ena_queue_count"])))
 
 
-def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
+def _deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
     out: InstanceNetworkInterfaceSpecification = {}  # type: ignore[typeddict-item]
     child_associate_public_ip_address = el.find("associatePublicIpAddress")
     if child_associate_public_ip_address is not None:
@@ -219,7 +219,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
         import capo_ec2.types.security_group_id_string_list
 
         out["groups"] = (
-            capo_ec2.types.security_group_id_string_list.deserialize_ec2_query(
+            capo_ec2.types.security_group_id_string_list._deserialize_ec2_query(
                 child_groups
             )
         )
@@ -231,7 +231,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
         import capo_ec2.types.instance_ipv6_address_list
 
         out["ipv6_addresses"] = (
-            capo_ec2.types.instance_ipv6_address_list.deserialize_ec2_query(
+            capo_ec2.types.instance_ipv6_address_list._deserialize_ec2_query(
                 child_ipv6_addresses
             )
         )
@@ -246,7 +246,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
         import capo_ec2.types.private_ip_address_specification_list
 
         out["private_ip_addresses"] = (
-            capo_ec2.types.private_ip_address_specification_list.deserialize_ec2_query(
+            capo_ec2.types.private_ip_address_specification_list._deserialize_ec2_query(
                 child_private_ip_addresses
             )
         )
@@ -273,7 +273,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
     if child_ipv4_prefixes is not None:
         import capo_ec2.types.ipv4_prefix_list
 
-        out["ipv4_prefixes"] = capo_ec2.types.ipv4_prefix_list.deserialize_ec2_query(
+        out["ipv4_prefixes"] = capo_ec2.types.ipv4_prefix_list._deserialize_ec2_query(
             child_ipv4_prefixes
         )
     child_ipv4_prefix_count = el.find("Ipv4PrefixCount")
@@ -283,7 +283,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
     if child_ipv6_prefixes is not None:
         import capo_ec2.types.ipv6_prefix_list
 
-        out["ipv6_prefixes"] = capo_ec2.types.ipv6_prefix_list.deserialize_ec2_query(
+        out["ipv6_prefixes"] = capo_ec2.types.ipv6_prefix_list._deserialize_ec2_query(
             child_ipv6_prefixes
         )
     child_ipv6_prefix_count = el.find("Ipv6PrefixCount")
@@ -297,7 +297,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
         import capo_ec2.types.ena_srd_specification_request
 
         out["ena_srd_specification"] = (
-            capo_ec2.types.ena_srd_specification_request.deserialize_ec2_query(
+            capo_ec2.types.ena_srd_specification_request._deserialize_ec2_query(
                 child_ena_srd_specification
             )
         )
@@ -306,7 +306,7 @@ def deserialize_ec2_query(el: Element) -> InstanceNetworkInterfaceSpecification:
         import capo_ec2.types.connection_tracking_specification_request
 
         out["connection_tracking_specification"] = (
-            capo_ec2.types.connection_tracking_specification_request.deserialize_ec2_query(
+            capo_ec2.types.connection_tracking_specification_request._deserialize_ec2_query(
                 child_connection_tracking_specification
             )
         )

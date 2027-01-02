@@ -23,7 +23,7 @@ class AutomatedReasoningPolicyScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyScenario:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyScenario:
     out: AutomatedReasoningPolicyScenario = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyScenario:
         import capo_bedrock.types.automated_reasoning_check_result
 
         out["expected_result"] = (
-            capo_bedrock.types.automated_reasoning_check_result.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_result._deserialize_json(
                 data["expectedResult"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyScenario:
         import capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list
 
         out["rule_ids"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule_id_list._deserialize_json(
                 data["ruleIds"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyScenario:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyScenario) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyScenario) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

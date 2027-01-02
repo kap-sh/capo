@@ -21,27 +21,27 @@ class Message(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Message) -> dict:
+def _serialize_json(value: Message) -> dict:
     out: dict = {}
     if "content" in value:
         out["content"] = value["content"]
     import capo_lex_runtime_v2.types.message_content_type
 
-    out["contentType"] = capo_lex_runtime_v2.types.message_content_type.serialize_json(
+    out["contentType"] = capo_lex_runtime_v2.types.message_content_type._serialize_json(
         value["content_type"]
     )
     if "image_response_card" in value:
         import capo_lex_runtime_v2.types.image_response_card
 
         out["imageResponseCard"] = (
-            capo_lex_runtime_v2.types.image_response_card.serialize_json(
+            capo_lex_runtime_v2.types.image_response_card._serialize_json(
                 value["image_response_card"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Message:
+def _deserialize_json(data: dict) -> Message:
     out: Message = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> Message:
         import capo_lex_runtime_v2.types.message_content_type
 
         out["content_type"] = (
-            capo_lex_runtime_v2.types.message_content_type.deserialize_json(
+            capo_lex_runtime_v2.types.message_content_type._deserialize_json(
                 data["contentType"]
             )
         )
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> Message:
         import capo_lex_runtime_v2.types.image_response_card
 
         out["image_response_card"] = (
-            capo_lex_runtime_v2.types.image_response_card.deserialize_json(
+            capo_lex_runtime_v2.types.image_response_card._deserialize_json(
                 data["imageResponseCard"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Message) -> dict[str, Any]:
+def _redact_sensitive(value: Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

@@ -19,13 +19,13 @@ class ListConnectionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListConnectionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListConnectionsOutput:
     out: ListConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:
         import capo_codestar_connections.types.connection_list
 
         out["connections"] = (
-            capo_codestar_connections.types.connection_list.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.connection_list._deserialize_aws_json_1_0(
                 data["Connections"]
             )
         )

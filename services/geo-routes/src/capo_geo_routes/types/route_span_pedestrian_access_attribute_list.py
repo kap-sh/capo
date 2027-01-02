@@ -11,7 +11,7 @@ RouteSpanPedestrianAccessAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteSpanPedestrianAccessAttributeList:
+def _deserialize_json(data: list) -> RouteSpanPedestrianAccessAttributeList:
     import capo_geo_routes.types.route_span_pedestrian_access_attribute
 
     out: RouteSpanPedestrianAccessAttributeList = []
@@ -19,12 +19,12 @@ def deserialize_json(data: list) -> RouteSpanPedestrianAccessAttributeList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_span_pedestrian_access_attribute.deserialize_json(
+            capo_geo_routes.types.route_span_pedestrian_access_attribute._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteSpanPedestrianAccessAttributeList) -> list[Any]:
+def _redact_sensitive(value: RouteSpanPedestrianAccessAttributeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

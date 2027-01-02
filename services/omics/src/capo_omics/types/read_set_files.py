@@ -18,22 +18,24 @@ class ReadSetFiles(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadSetFiles:
+def _deserialize_json(data: dict) -> ReadSetFiles:
     out: ReadSetFiles = {}  # type: ignore[typeddict-item]
     if data.get("source1") is not None:
         import capo_omics.types.file_information
 
-        out["source1"] = capo_omics.types.file_information.deserialize_json(
+        out["source1"] = capo_omics.types.file_information._deserialize_json(
             data["source1"]
         )
     if data.get("source2") is not None:
         import capo_omics.types.file_information
 
-        out["source2"] = capo_omics.types.file_information.deserialize_json(
+        out["source2"] = capo_omics.types.file_information._deserialize_json(
             data["source2"]
         )
     if data.get("index") is not None:
         import capo_omics.types.file_information
 
-        out["index"] = capo_omics.types.file_information.deserialize_json(data["index"])
+        out["index"] = capo_omics.types.file_information._deserialize_json(
+            data["index"]
+        )
     return out

@@ -22,7 +22,7 @@ class S3Reference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Reference) -> dict:
+def _serialize_json(value: S3Reference) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     out["key"] = value["key"]

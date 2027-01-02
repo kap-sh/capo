@@ -13,7 +13,7 @@ class SendMessageResponse(TypedDict, closed=True):
     """<p>The stream of chat message events</p>"""
 
 
-def redact_sensitive(value: SendMessageResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SendMessageResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "events" in value:
         out["events"] = "*** Streaming Data Redacted ***"

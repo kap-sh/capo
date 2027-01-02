@@ -50,7 +50,7 @@ class Namespace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Namespace:
+def _deserialize_aws_json_1_1(data: dict) -> Namespace:
     out: Namespace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         import capo_servicediscovery.types.namespace_type
 
         out["type"] = (
-            capo_servicediscovery.types.namespace_type.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.namespace_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         import capo_servicediscovery.types.namespace_properties
 
         out["properties"] = (
-            capo_servicediscovery.types.namespace_properties.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.namespace_properties._deserialize_aws_json_1_1(
                 data["Properties"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         import capo_servicediscovery.types.timestamp
 
         out["create_date"] = (
-            capo_servicediscovery.types.timestamp.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateDate"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Namespace:
+def _deserialize_cbor(data: dict) -> Namespace:
     out: Namespace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> Namespace:
     if data.get("Type") is not None:
         import capo_servicediscovery.types.namespace_type
 
-        out["type"] = capo_servicediscovery.types.namespace_type.deserialize_cbor(
+        out["type"] = capo_servicediscovery.types.namespace_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Description") is not None:
@@ -118,14 +118,14 @@ def deserialize_cbor(data: dict) -> Namespace:
         import capo_servicediscovery.types.namespace_properties
 
         out["properties"] = (
-            capo_servicediscovery.types.namespace_properties.deserialize_cbor(
+            capo_servicediscovery.types.namespace_properties._deserialize_cbor(
                 data["Properties"]
             )
         )
     if data.get("CreateDate") is not None:
         import capo_servicediscovery.types.timestamp
 
-        out["create_date"] = capo_servicediscovery.types.timestamp.deserialize_cbor(
+        out["create_date"] = capo_servicediscovery.types.timestamp._deserialize_cbor(
             data["CreateDate"]
         )
     if data.get("CreatorRequestId") is not None:

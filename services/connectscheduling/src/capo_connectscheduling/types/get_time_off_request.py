@@ -20,6 +20,6 @@ class GetTimeOffRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTimeOffRequest) -> dict:
+def _serialize_json(value: GetTimeOffRequest) -> dict:
     out: dict = {}
     return out

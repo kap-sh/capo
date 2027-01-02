@@ -23,14 +23,14 @@ class SupportedEngineLifecycle(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedEngineLifecycle:
+def _deserialize_query(el: Element) -> SupportedEngineLifecycle:
     out: SupportedEngineLifecycle = {}  # type: ignore[typeddict-item]
     child_lifecycle_support_name = el.find("LifecycleSupportName")
     if child_lifecycle_support_name is not None:
         import capo_rds.types.lifecycle_support_name
 
         out["lifecycle_support_name"] = (
-            capo_rds.types.lifecycle_support_name.deserialize_query(
+            capo_rds.types.lifecycle_support_name._deserialize_query(
                 child_lifecycle_support_name
             )
         )
@@ -38,14 +38,14 @@ def deserialize_query(el: Element) -> SupportedEngineLifecycle:
     if child_lifecycle_support_start_date is not None:
         import capo_rds.types.t_stamp
 
-        out["lifecycle_support_start_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["lifecycle_support_start_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_lifecycle_support_start_date
         )
     child_lifecycle_support_end_date = el.find("LifecycleSupportEndDate")
     if child_lifecycle_support_end_date is not None:
         import capo_rds.types.t_stamp
 
-        out["lifecycle_support_end_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["lifecycle_support_end_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_lifecycle_support_end_date
         )
     return out

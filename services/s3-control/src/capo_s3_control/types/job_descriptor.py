@@ -88,7 +88,7 @@ class JobDescriptor(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> JobDescriptor:
+def _deserialize_xml(el: Element) -> JobDescriptor:
     out: JobDescriptor = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")
     if child_job_id is not None:
@@ -108,19 +108,19 @@ def deserialize_xml(el: Element) -> JobDescriptor:
     if child_status is not None:
         import capo_s3_control.types.job_status
 
-        out["status"] = capo_s3_control.types.job_status.deserialize_xml(child_status)
+        out["status"] = capo_s3_control.types.job_status._deserialize_xml(child_status)
     child_manifest = el.find("Manifest")
     if child_manifest is not None:
         import capo_s3_control.types.job_manifest
 
-        out["manifest"] = capo_s3_control.types.job_manifest.deserialize_xml(
+        out["manifest"] = capo_s3_control.types.job_manifest._deserialize_xml(
             child_manifest
         )
     child_operation = el.find("Operation")
     if child_operation is not None:
         import capo_s3_control.types.job_operation
 
-        out["operation"] = capo_s3_control.types.job_operation.deserialize_xml(
+        out["operation"] = capo_s3_control.types.job_operation._deserialize_xml(
             child_operation
         )
     child_priority = el.find("Priority")
@@ -133,7 +133,7 @@ def deserialize_xml(el: Element) -> JobDescriptor:
         import capo_s3_control.types.job_progress_summary
 
         out["progress_summary"] = (
-            capo_s3_control.types.job_progress_summary.deserialize_xml(
+            capo_s3_control.types.job_progress_summary._deserialize_xml(
                 child_progress_summary
             )
         )
@@ -144,19 +144,21 @@ def deserialize_xml(el: Element) -> JobDescriptor:
     if child_failure_reasons is not None:
         import capo_s3_control.types.job_failure_list
 
-        out["failure_reasons"] = capo_s3_control.types.job_failure_list.deserialize_xml(
-            child_failure_reasons
+        out["failure_reasons"] = (
+            capo_s3_control.types.job_failure_list._deserialize_xml(
+                child_failure_reasons
+            )
         )
     child_report = el.find("Report")
     if child_report is not None:
         import capo_s3_control.types.job_report
 
-        out["report"] = capo_s3_control.types.job_report.deserialize_xml(child_report)
+        out["report"] = capo_s3_control.types.job_report._deserialize_xml(child_report)
     child_creation_time = el.find("CreationTime")
     if child_creation_time is not None:
         import capo_s3_control.types.job_creation_time
 
-        out["creation_time"] = capo_s3_control.types.job_creation_time.deserialize_xml(
+        out["creation_time"] = capo_s3_control.types.job_creation_time._deserialize_xml(
             child_creation_time
         )
     child_termination_date = el.find("TerminationDate")
@@ -164,7 +166,7 @@ def deserialize_xml(el: Element) -> JobDescriptor:
         import capo_s3_control.types.job_termination_date
 
         out["termination_date"] = (
-            capo_s3_control.types.job_termination_date.deserialize_xml(
+            capo_s3_control.types.job_termination_date._deserialize_xml(
                 child_termination_date
             )
         )
@@ -175,7 +177,7 @@ def deserialize_xml(el: Element) -> JobDescriptor:
     if child_suspended_date is not None:
         import capo_s3_control.types.suspended_date
 
-        out["suspended_date"] = capo_s3_control.types.suspended_date.deserialize_xml(
+        out["suspended_date"] = capo_s3_control.types.suspended_date._deserialize_xml(
             child_suspended_date
         )
     child_suspended_cause = el.find("SuspendedCause")
@@ -186,7 +188,7 @@ def deserialize_xml(el: Element) -> JobDescriptor:
         import capo_s3_control.types.job_manifest_generator
 
         out["manifest_generator"] = (
-            capo_s3_control.types.job_manifest_generator.deserialize_xml(
+            capo_s3_control.types.job_manifest_generator._deserialize_xml(
                 child_manifest_generator
             )
         )
@@ -195,7 +197,7 @@ def deserialize_xml(el: Element) -> JobDescriptor:
         import capo_s3_control.types.s3_generated_manifest_descriptor
 
         out["generated_manifest_descriptor"] = (
-            capo_s3_control.types.s3_generated_manifest_descriptor.deserialize_xml(
+            capo_s3_control.types.s3_generated_manifest_descriptor._deserialize_xml(
                 child_generated_manifest_descriptor
             )
         )

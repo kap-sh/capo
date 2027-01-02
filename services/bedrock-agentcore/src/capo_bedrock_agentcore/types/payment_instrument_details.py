@@ -23,7 +23,7 @@ PaymentInstrumentDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentInstrumentDetails) -> dict:
+def _serialize_json(value: PaymentInstrumentDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PaymentInstrumentDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: PaymentInstrumentDetails) -> dict:
         import capo_bedrock_agentcore.types.embedded_crypto_wallet
 
         return {
-            "embeddedCryptoWallet": capo_bedrock_agentcore.types.embedded_crypto_wallet.serialize_json(
+            "embeddedCryptoWallet": capo_bedrock_agentcore.types.embedded_crypto_wallet._serialize_json(
                 value["embeddedCryptoWallet"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: PaymentInstrumentDetails) -> dict:
         raise SerializationError("PaymentInstrumentDetails: no variant present")
 
 
-def deserialize_json(data: dict) -> PaymentInstrumentDetails:
+def _deserialize_json(data: dict) -> PaymentInstrumentDetails:
     if data.get("embeddedCryptoWallet") is not None:
         import capo_bedrock_agentcore.types.embedded_crypto_wallet
 
         return {
-            "embeddedCryptoWallet": capo_bedrock_agentcore.types.embedded_crypto_wallet.deserialize_json(
+            "embeddedCryptoWallet": capo_bedrock_agentcore.types.embedded_crypto_wallet._deserialize_json(
                 data["embeddedCryptoWallet"]
             )
         }
@@ -60,13 +60,13 @@ def deserialize_json(data: dict) -> PaymentInstrumentDetails:
         )
 
 
-def redact_sensitive(value: PaymentInstrumentDetails) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentInstrumentDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "embeddedCryptoWallet" in value:
         import capo_bedrock_agentcore.types.embedded_crypto_wallet
 
         out["embeddedCryptoWallet"] = (
-            capo_bedrock_agentcore.types.embedded_crypto_wallet.redact_sensitive(
+            capo_bedrock_agentcore.types.embedded_crypto_wallet._redact_sensitive(
                 value["embeddedCryptoWallet"]
             )
         )

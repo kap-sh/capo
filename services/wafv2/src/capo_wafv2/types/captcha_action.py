@@ -16,26 +16,26 @@ class CaptchaAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CaptchaAction) -> dict:
+def _serialize_aws_json_1_1(value: CaptchaAction) -> dict:
     out: dict = {}
     if "custom_request_handling" in value:
         import capo_wafv2.types.custom_request_handling
 
         out["CustomRequestHandling"] = (
-            capo_wafv2.types.custom_request_handling.serialize_aws_json_1_1(
+            capo_wafv2.types.custom_request_handling._serialize_aws_json_1_1(
                 value["custom_request_handling"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CaptchaAction:
+def _deserialize_aws_json_1_1(data: dict) -> CaptchaAction:
     out: CaptchaAction = {}  # type: ignore[typeddict-item]
     if data.get("CustomRequestHandling") is not None:
         import capo_wafv2.types.custom_request_handling
 
         out["custom_request_handling"] = (
-            capo_wafv2.types.custom_request_handling.deserialize_aws_json_1_1(
+            capo_wafv2.types.custom_request_handling._deserialize_aws_json_1_1(
                 data["CustomRequestHandling"]
             )
         )

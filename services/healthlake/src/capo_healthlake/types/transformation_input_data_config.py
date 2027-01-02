@@ -17,21 +17,21 @@ class TransformationInputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransformationInputDataConfig) -> dict:
+def _serialize_aws_json_1_0(value: TransformationInputDataConfig) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "source_format" in value:
         import capo_healthlake.types.source_format
 
         out["SourceFormat"] = (
-            capo_healthlake.types.source_format.serialize_aws_json_1_0(
+            capo_healthlake.types.source_format._serialize_aws_json_1_0(
                 value["source_format"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TransformationInputDataConfig:
+def _deserialize_aws_json_1_0(data: dict) -> TransformationInputDataConfig:
     out: TransformationInputDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransformationInputDataConfig:
         import capo_healthlake.types.source_format
 
         out["source_format"] = (
-            capo_healthlake.types.source_format.deserialize_aws_json_1_0(
+            capo_healthlake.types.source_format._deserialize_aws_json_1_0(
                 data["SourceFormat"]
             )
         )

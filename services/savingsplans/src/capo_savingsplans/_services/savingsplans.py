@@ -167,7 +167,7 @@ class savingsplansClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[savingsplansClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -253,7 +253,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSavingsPlan")
         )
         input_: capo_savingsplans.types.create_savings_plan_request.CreateSavingsPlanRequest = {
@@ -311,7 +311,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueuedSavingsPlan")
         )
         input_: capo_savingsplans.types.delete_queued_savings_plan_request.DeleteQueuedSavingsPlanRequest = {
@@ -368,7 +368,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSavingsPlanRates")
         )
         input_: capo_savingsplans.types.describe_savings_plan_rates_request.DescribeSavingsPlanRatesRequest = {
@@ -440,7 +440,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSavingsPlans")
         )
         input_: capo_savingsplans.types.describe_savings_plans_request.DescribeSavingsPlansRequest = {}
@@ -532,7 +532,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSavingsPlansOfferingRates")
         )
         input_: capo_savingsplans.types.describe_savings_plans_offering_rates_request.DescribeSavingsPlansOfferingRatesRequest = {}
@@ -642,7 +642,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSavingsPlansOfferings")
         )
         input_: capo_savingsplans.types.describe_savings_plans_offerings_request.DescribeSavingsPlansOfferingsRequest = {}
@@ -713,7 +713,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_savingsplans.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -767,7 +767,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReturnSavingsPlan")
         )
         input_: capo_savingsplans.types.return_savings_plan_request.ReturnSavingsPlanRequest = {
@@ -820,7 +820,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_savingsplans.types.tag_resource_request.TagResourceRequest = {
@@ -870,7 +870,7 @@ class savingsplansClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_savingsplans.types.untag_resource_request.UntagResourceRequest = {

@@ -16,23 +16,23 @@ class OptimizePromptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptimizePromptRequest) -> dict:
+def _serialize_json(value: OptimizePromptRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.input_prompt
 
-    out["input"] = capo_bedrock_agent_runtime.types.input_prompt.serialize_json(
+    out["input"] = capo_bedrock_agent_runtime.types.input_prompt._serialize_json(
         value["input"]
     )
     out["targetModelId"] = value["target_model_id"]
     return out
 
 
-def redact_sensitive(value: OptimizePromptRequest) -> dict[str, Any]:
+def _redact_sensitive(value: OptimizePromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         import capo_bedrock_agent_runtime.types.input_prompt
 
-        out["input"] = capo_bedrock_agent_runtime.types.input_prompt.redact_sensitive(
+        out["input"] = capo_bedrock_agent_runtime.types.input_prompt._redact_sensitive(
             value["input"]
         )
     return out

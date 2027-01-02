@@ -21,7 +21,7 @@ class ListSafetyRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSafetyRulesResponse:
+def _deserialize_json(data: dict) -> ListSafetyRulesResponse:
     out: ListSafetyRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListSafetyRulesResponse:
         import capo_route53_recovery_control_config.types.__list_of_rule
 
         out["safety_rules"] = (
-            capo_route53_recovery_control_config.types.__list_of_rule.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of_rule._deserialize_json(
                 data["SafetyRules"]
             )
         )

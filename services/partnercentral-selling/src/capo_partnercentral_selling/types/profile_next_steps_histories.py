@@ -11,7 +11,7 @@ ProfileNextStepsHistories: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ProfileNextStepsHistories:
+def _deserialize_aws_json_1_0(data: list) -> ProfileNextStepsHistories:
     import capo_partnercentral_selling.types.profile_next_steps_history
 
     out: ProfileNextStepsHistories = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ProfileNextStepsHistories:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.profile_next_steps_history.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.profile_next_steps_history._deserialize_aws_json_1_0(
                 item
             )
         )

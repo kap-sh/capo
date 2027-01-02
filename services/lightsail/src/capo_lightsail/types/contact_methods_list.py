@@ -11,12 +11,12 @@ ContactMethodsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContactMethodsList:
+def _deserialize_aws_json_1_1(data: list) -> ContactMethodsList:
     import capo_lightsail.types.contact_method
 
     out: ContactMethodsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.contact_method.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.contact_method._deserialize_aws_json_1_1(item))
     return out

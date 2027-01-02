@@ -11,7 +11,7 @@ ReplicationTableStatisticsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReplicationTableStatisticsList:
+def _deserialize_aws_json_1_1(data: list) -> ReplicationTableStatisticsList:
     import capo_database_migration_service.types.table_statistics
 
     out: ReplicationTableStatisticsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReplicationTableStatisticsList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.table_statistics.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.table_statistics._deserialize_aws_json_1_1(
                 item
             )
         )

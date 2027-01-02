@@ -16,14 +16,14 @@ class InputConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputConfigurationRequest) -> dict:
+def _serialize_json(value: InputConfigurationRequest) -> dict:
     out: dict = {}
     if "input_port" in value:
         out["inputPort"] = value["input_port"]
     if "interface" in value:
         import capo_mediaconnect.types.interface_request
 
-        out["interface"] = capo_mediaconnect.types.interface_request.serialize_json(
+        out["interface"] = capo_mediaconnect.types.interface_request._serialize_json(
             value["interface"]
         )
     return out

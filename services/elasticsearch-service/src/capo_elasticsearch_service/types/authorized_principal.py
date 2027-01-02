@@ -19,13 +19,13 @@ class AuthorizedPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizedPrincipal:
+def _deserialize_json(data: dict) -> AuthorizedPrincipal:
     out: AuthorizedPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("PrincipalType") is not None:
         import capo_elasticsearch_service.types.principal_type
 
         out["principal_type"] = (
-            capo_elasticsearch_service.types.principal_type.deserialize_json(
+            capo_elasticsearch_service.types.principal_type._deserialize_json(
                 data["PrincipalType"]
             )
         )

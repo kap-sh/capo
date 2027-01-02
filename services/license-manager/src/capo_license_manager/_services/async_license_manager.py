@@ -290,7 +290,7 @@ class AsyncLicenseManagerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncLicenseManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -364,7 +364,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptGrant")
         )
         input_: capo_license_manager.types.accept_grant_request.AcceptGrantRequest = {
@@ -419,7 +419,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckInLicense")
         )
         input_: capo_license_manager.types.check_in_license_request.CheckInLicenseRequest = {
@@ -489,7 +489,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckoutBorrowLicense")
         )
         input_: capo_license_manager.types.checkout_borrow_license_request.CheckoutBorrowLicenseRequest = {
@@ -563,7 +563,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckoutLicense")
         )
         input_: capo_license_manager.types.checkout_license_request.CheckoutLicenseRequest = {
@@ -639,7 +639,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGrant")
         )
         input_: capo_license_manager.types.create_grant_request.CreateGrantRequest = {
@@ -720,7 +720,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGrantVersion")
         )
         input_: capo_license_manager.types.create_grant_version_request.CreateGrantVersionRequest = {
@@ -809,7 +809,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicense")
         )
         input_: capo_license_manager.types.create_license_request.CreateLicenseRequest = {
@@ -889,7 +889,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseAssetGroup")
         )
         input_: capo_license_manager.types.create_license_asset_group_request.CreateLicenseAssetGroupRequest = {
@@ -959,7 +959,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.create_license_asset_ruleset_request.CreateLicenseAssetRulesetRequest = {
@@ -1042,7 +1042,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseConfiguration")
         )
         input_: capo_license_manager.types.create_license_configuration_request.CreateLicenseConfigurationRequest = {
@@ -1114,7 +1114,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseConversionTaskForResource")
         )
         input_: capo_license_manager.types.create_license_conversion_task_for_resource_request.CreateLicenseConversionTaskForResourceRequest = {
@@ -1181,7 +1181,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.create_license_manager_report_generator_request.CreateLicenseManagerReportGeneratorRequest = {
@@ -1268,7 +1268,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLicenseVersion")
         )
         input_: capo_license_manager.types.create_license_version_request.CreateLicenseVersionRequest = {
@@ -1348,7 +1348,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateToken")
         )
         input_: capo_license_manager.types.create_token_request.CreateTokenRequest = {
@@ -1413,7 +1413,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGrant")
         )
         input_: capo_license_manager.types.delete_grant_request.DeleteGrantRequest = {
@@ -1471,7 +1471,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicense")
         )
         input_: capo_license_manager.types.delete_license_request.DeleteLicenseRequest = {
@@ -1523,7 +1523,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseAssetGroup")
         )
         input_: capo_license_manager.types.delete_license_asset_group_request.DeleteLicenseAssetGroupRequest = {
@@ -1574,7 +1574,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.delete_license_asset_ruleset_request.DeleteLicenseAssetRulesetRequest = {
@@ -1624,7 +1624,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseConfiguration")
         )
         input_: capo_license_manager.types.delete_license_configuration_request.DeleteLicenseConfigurationRequest = {
@@ -1677,7 +1677,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.delete_license_manager_report_generator_request.DeleteLicenseManagerReportGeneratorRequest = {
@@ -1729,7 +1729,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteToken")
         )
         input_: capo_license_manager.types.delete_token_request.DeleteTokenRequest = {
@@ -1783,7 +1783,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExtendLicenseConsumption")
         )
         input_: capo_license_manager.types.extend_license_consumption_request.ExtendLicenseConsumptionRequest = {
@@ -1839,7 +1839,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessToken")
         )
         input_: capo_license_manager.types.get_access_token_request.GetAccessTokenRequest = {
@@ -1895,7 +1895,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGrant")
         )
         input_: capo_license_manager.types.get_grant_request.GetGrantRequest = {
@@ -1950,7 +1950,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicense")
         )
         input_: capo_license_manager.types.get_license_request.GetLicenseRequest = {
@@ -2003,7 +2003,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseAssetGroup")
         )
         input_: capo_license_manager.types.get_license_asset_group_request.GetLicenseAssetGroupRequest = {
@@ -2054,7 +2054,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.get_license_asset_ruleset_request.GetLicenseAssetRulesetRequest = {
@@ -2104,7 +2104,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseConfiguration")
         )
         input_: capo_license_manager.types.get_license_configuration_request.GetLicenseConfigurationRequest = {
@@ -2154,7 +2154,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseConversionTask")
         )
         input_: capo_license_manager.types.get_license_conversion_task_request.GetLicenseConversionTaskRequest = {
@@ -2207,7 +2207,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.get_license_manager_report_generator_request.GetLicenseManagerReportGeneratorRequest = {
@@ -2260,7 +2260,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLicenseUsage")
         )
         input_: capo_license_manager.types.get_license_usage_request.GetLicenseUsageRequest = {
@@ -2303,7 +2303,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceSettings")
         )
         input_: capo_license_manager.types.get_service_settings_request.GetServiceSettingsRequest = {}
@@ -2360,7 +2360,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetsForLicenseAssetGroup")
         )
         input_: capo_license_manager.types.list_assets_for_license_asset_group_request.ListAssetsForLicenseAssetGroupRequest = {
@@ -2422,7 +2422,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssociationsForLicenseConfiguration"),
         )
@@ -2487,7 +2487,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDistributedGrants")
         )
         input_: capo_license_manager.types.list_distributed_grants_request.ListDistributedGrantsRequest = {}
@@ -2549,7 +2549,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListFailuresForLicenseConfigurationOperations"),
         )
@@ -2611,7 +2611,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseAssetGroups")
         )
         input_: capo_license_manager.types.list_license_asset_groups_request.ListLicenseAssetGroupsRequest = {}
@@ -2676,7 +2676,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseAssetRulesets")
         )
         input_: capo_license_manager.types.list_license_asset_rulesets_request.ListLicenseAssetRulesetsRequest = {}
@@ -2745,7 +2745,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseConfigurations")
         )
         input_: capo_license_manager.types.list_license_configurations_request.ListLicenseConfigurationsRequest = {}
@@ -2812,7 +2812,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListLicenseConfigurationsForOrganization"),
         )
@@ -2875,7 +2875,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseConversionTasks")
         )
         input_: capo_license_manager.types.list_license_conversion_tasks_request.ListLicenseConversionTasksRequest = {}
@@ -2938,7 +2938,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseManagerReportGenerators")
         )
         input_: capo_license_manager.types.list_license_manager_report_generators_request.ListLicenseManagerReportGeneratorsRequest = {}
@@ -3001,7 +3001,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenses")
         )
         input_: capo_license_manager.types.list_licenses_request.ListLicensesRequest = {}
@@ -3063,7 +3063,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseSpecificationsForResource")
         )
         input_: capo_license_manager.types.list_license_specifications_for_resource_request.ListLicenseSpecificationsForResourceRequest = {
@@ -3123,7 +3123,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLicenseVersions")
         )
         input_: capo_license_manager.types.list_license_versions_request.ListLicenseVersionsRequest = {
@@ -3187,7 +3187,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedGrants")
         )
         input_: capo_license_manager.types.list_received_grants_request.ListReceivedGrantsRequest = {}
@@ -3253,7 +3253,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedGrantsForOrganization")
         )
         input_: capo_license_manager.types.list_received_grants_for_organization_request.ListReceivedGrantsForOrganizationRequest = {
@@ -3319,7 +3319,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedLicenses")
         )
         input_: capo_license_manager.types.list_received_licenses_request.ListReceivedLicensesRequest = {}
@@ -3383,7 +3383,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReceivedLicensesForOrganization")
         )
         input_: capo_license_manager.types.list_received_licenses_for_organization_request.ListReceivedLicensesForOrganizationRequest = {}
@@ -3447,7 +3447,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceInventory")
         )
         input_: capo_license_manager.types.list_resource_inventory_request.ListResourceInventoryRequest = {}
@@ -3502,7 +3502,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_license_manager.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3560,7 +3560,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTokens")
         )
         input_: capo_license_manager.types.list_tokens_request.ListTokensRequest = {}
@@ -3625,7 +3625,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsageForLicenseConfiguration")
         )
         input_: capo_license_manager.types.list_usage_for_license_configuration_request.ListUsageForLicenseConfigurationRequest = {
@@ -3683,7 +3683,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectGrant")
         )
         input_: capo_license_manager.types.reject_grant_request.RejectGrantRequest = {
@@ -3736,7 +3736,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_license_manager.types.tag_resource_request.TagResourceRequest = {
@@ -3790,7 +3790,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_license_manager.types.untag_resource_request.UntagResourceRequest = {
@@ -3866,7 +3866,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseAssetGroup")
         )
         input_: capo_license_manager.types.update_license_asset_group_request.UpdateLicenseAssetGroupRequest = {
@@ -3943,7 +3943,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseAssetRuleset")
         )
         input_: capo_license_manager.types.update_license_asset_ruleset_request.UpdateLicenseAssetRulesetRequest = {
@@ -4029,7 +4029,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseConfiguration")
         )
         input_: capo_license_manager.types.update_license_configuration_request.UpdateLicenseConfigurationRequest = {
@@ -4112,7 +4112,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseManagerReportGenerator")
         )
         input_: capo_license_manager.types.update_license_manager_report_generator_request.UpdateLicenseManagerReportGeneratorRequest = {
@@ -4180,7 +4180,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLicenseSpecificationsForResource")
         )
         input_: capo_license_manager.types.update_license_specifications_for_resource_request.UpdateLicenseSpecificationsForResourceRequest = {
@@ -4250,7 +4250,7 @@ class AsyncLicenseManagerClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSettings")
         )
         input_: capo_license_manager.types.update_service_settings_request.UpdateServiceSettingsRequest = {}

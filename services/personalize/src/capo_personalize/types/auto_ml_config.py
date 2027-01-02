@@ -17,27 +17,27 @@ class AutoMLConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLConfig) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["metricName"] = value["metric_name"]
     if "recipe_list" in value:
         import capo_personalize.types.arn_list
 
-        out["recipeList"] = capo_personalize.types.arn_list.serialize_aws_json_1_1(
+        out["recipeList"] = capo_personalize.types.arn_list._serialize_aws_json_1_1(
             value["recipe_list"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLConfig:
     out: AutoMLConfig = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         out["metric_name"] = data["metricName"]
     if data.get("recipeList") is not None:
         import capo_personalize.types.arn_list
 
-        out["recipe_list"] = capo_personalize.types.arn_list.deserialize_aws_json_1_1(
+        out["recipe_list"] = capo_personalize.types.arn_list._deserialize_aws_json_1_1(
             data["recipeList"]
         )
     return out

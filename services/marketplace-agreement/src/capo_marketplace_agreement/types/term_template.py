@@ -21,12 +21,12 @@ TermTemplate: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TermTemplate:
+def _deserialize_aws_json_1_0(data: dict) -> TermTemplate:
     if data.get("paymentScheduleTermTemplate") is not None:
         import capo_marketplace_agreement.types.payment_schedule_term_template
 
         return {
-            "paymentScheduleTermTemplate": capo_marketplace_agreement.types.payment_schedule_term_template.deserialize_aws_json_1_0(
+            "paymentScheduleTermTemplate": capo_marketplace_agreement.types.payment_schedule_term_template._deserialize_aws_json_1_0(
                 data["paymentScheduleTermTemplate"]
             )
         }
@@ -40,12 +40,12 @@ def deserialize_aws_json_1_0(data: dict) -> TermTemplate:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TermTemplate:
+def _deserialize_cbor(data: dict) -> TermTemplate:
     if data.get("paymentScheduleTermTemplate") is not None:
         import capo_marketplace_agreement.types.payment_schedule_term_template
 
         return {
-            "paymentScheduleTermTemplate": capo_marketplace_agreement.types.payment_schedule_term_template.deserialize_cbor(
+            "paymentScheduleTermTemplate": capo_marketplace_agreement.types.payment_schedule_term_template._deserialize_cbor(
                 data["paymentScheduleTermTemplate"]
             )
         }

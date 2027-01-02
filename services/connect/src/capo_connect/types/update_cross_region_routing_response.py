@@ -8,6 +8,6 @@ class UpdateCrossRegionRoutingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateCrossRegionRoutingResponse:
+def _deserialize_json(data: dict) -> UpdateCrossRegionRoutingResponse:
     out: UpdateCrossRegionRoutingResponse = {}  # type: ignore[typeddict-item]
     return out

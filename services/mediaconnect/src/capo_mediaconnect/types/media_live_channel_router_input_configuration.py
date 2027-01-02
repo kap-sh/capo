@@ -27,7 +27,7 @@ class MediaLiveChannelRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaLiveChannelRouterInputConfiguration) -> dict:
+def _serialize_json(value: MediaLiveChannelRouterInputConfiguration) -> dict:
     out: dict = {}
     if "media_live_channel_arn" in value:
         out["mediaLiveChannelArn"] = value["media_live_channel_arn"]
@@ -35,7 +35,7 @@ def serialize_json(value: MediaLiveChannelRouterInputConfiguration) -> dict:
         import capo_mediaconnect.types.media_live_channel_pipeline_id
 
         out["mediaLivePipelineId"] = (
-            capo_mediaconnect.types.media_live_channel_pipeline_id.serialize_json(
+            capo_mediaconnect.types.media_live_channel_pipeline_id._serialize_json(
                 value["media_live_pipeline_id"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_json(value: MediaLiveChannelRouterInputConfiguration) -> dict:
     import capo_mediaconnect.types.media_live_transit_encryption
 
     out["sourceTransitDecryption"] = (
-        capo_mediaconnect.types.media_live_transit_encryption.serialize_json(
+        capo_mediaconnect.types.media_live_transit_encryption._serialize_json(
             value["source_transit_decryption"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MediaLiveChannelRouterInputConfiguration:
+def _deserialize_json(data: dict) -> MediaLiveChannelRouterInputConfiguration:
     out: MediaLiveChannelRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("mediaLiveChannelArn") is not None:
         out["media_live_channel_arn"] = data["mediaLiveChannelArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> MediaLiveChannelRouterInputConfiguration:
         import capo_mediaconnect.types.media_live_channel_pipeline_id
 
         out["media_live_pipeline_id"] = (
-            capo_mediaconnect.types.media_live_channel_pipeline_id.deserialize_json(
+            capo_mediaconnect.types.media_live_channel_pipeline_id._deserialize_json(
                 data["mediaLivePipelineId"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> MediaLiveChannelRouterInputConfiguration:
         import capo_mediaconnect.types.media_live_transit_encryption
 
         out["source_transit_decryption"] = (
-            capo_mediaconnect.types.media_live_transit_encryption.deserialize_json(
+            capo_mediaconnect.types.media_live_transit_encryption._deserialize_json(
                 data["sourceTransitDecryption"]
             )
         )

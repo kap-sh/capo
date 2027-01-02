@@ -17,13 +17,15 @@ class DescribeEventTypesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventTypesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventTypesResponse:
     out: DescribeEventTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTypes") is not None:
         import capo_health.types.event_type_list
 
-        out["event_types"] = capo_health.types.event_type_list.deserialize_aws_json_1_1(
-            data["eventTypes"]
+        out["event_types"] = (
+            capo_health.types.event_type_list._deserialize_aws_json_1_1(
+                data["eventTypes"]
+            )
         )
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -31,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventTypesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEventTypesResponse:
+def _deserialize_cbor(data: dict) -> DescribeEventTypesResponse:
     out: DescribeEventTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTypes") is not None:
         import capo_health.types.event_type_list
 
-        out["event_types"] = capo_health.types.event_type_list.deserialize_cbor(
+        out["event_types"] = capo_health.types.event_type_list._deserialize_cbor(
             data["eventTypes"]
         )
     if data.get("nextToken") is not None:

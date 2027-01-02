@@ -11,19 +11,19 @@ EventDestinations: TypeAlias = list["capo_ses.types.event_destination.EventDesti
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventDestinations:
+def _deserialize_query(el: Element) -> EventDestinations:
     import capo_ses.types.event_destination
 
     out: EventDestinations = []
     for child in el.findall("member"):
-        out.append(capo_ses.types.event_destination.deserialize_query(child))
+        out.append(capo_ses.types.event_destination._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EventDestinations:
+def _deserialize_query_flat(parent: Element, tag: str) -> EventDestinations:
     import capo_ses.types.event_destination
 
     out: EventDestinations = []
     for child in parent.findall(tag):
-        out.append(capo_ses.types.event_destination.deserialize_query(child))
+        out.append(capo_ses.types.event_destination._deserialize_query(child))
     return out

@@ -13,19 +13,19 @@ DBParameterGroupStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBParameterGroupStatusList:
+def _deserialize_query(el: Element) -> DBParameterGroupStatusList:
     import capo_rds.types.db_parameter_group_status
 
     out: DBParameterGroupStatusList = []
     for child in el.findall("DBParameterGroup"):
-        out.append(capo_rds.types.db_parameter_group_status.deserialize_query(child))
+        out.append(capo_rds.types.db_parameter_group_status._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBParameterGroupStatusList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBParameterGroupStatusList:
     import capo_rds.types.db_parameter_group_status
 
     out: DBParameterGroupStatusList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.db_parameter_group_status.deserialize_query(child))
+        out.append(capo_rds.types.db_parameter_group_status._deserialize_query(child))
     return out

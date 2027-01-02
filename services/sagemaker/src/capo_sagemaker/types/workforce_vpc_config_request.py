@@ -22,7 +22,7 @@ class WorkforceVpcConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkforceVpcConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: WorkforceVpcConfigRequest) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["VpcId"] = value["vpc_id"]
@@ -30,14 +30,14 @@ def serialize_aws_json_1_1(value: WorkforceVpcConfigRequest) -> dict:
         import capo_sagemaker.types.workforce_security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_sagemaker.types.workforce_security_group_ids.serialize_aws_json_1_1(
+            capo_sagemaker.types.workforce_security_group_ids._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
     if "subnets" in value:
         import capo_sagemaker.types.workforce_subnets
 
-        out["Subnets"] = capo_sagemaker.types.workforce_subnets.serialize_aws_json_1_1(
+        out["Subnets"] = capo_sagemaker.types.workforce_subnets._serialize_aws_json_1_1(
             value["subnets"]
         )
     return out

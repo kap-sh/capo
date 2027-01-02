@@ -11,5 +11,5 @@ ValidationTestTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationTestTypes) -> list:
+def _serialize_json(value: ValidationTestTypes) -> list:
     return list(value)

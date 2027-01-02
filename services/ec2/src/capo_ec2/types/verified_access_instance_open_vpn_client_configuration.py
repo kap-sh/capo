@@ -21,7 +21,7 @@ class VerifiedAccessInstanceOpenVpnClientConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> VerifiedAccessInstanceOpenVpnClientConfiguration:
     out: VerifiedAccessInstanceOpenVpnClientConfiguration = {}  # type: ignore[typeddict-item]
@@ -33,7 +33,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.verified_access_instance_open_vpn_client_configuration_route_list
 
         out["routes"] = (
-            capo_ec2.types.verified_access_instance_open_vpn_client_configuration_route_list.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance_open_vpn_client_configuration_route_list._deserialize_ec2_query(
                 child_routes
             )
         )

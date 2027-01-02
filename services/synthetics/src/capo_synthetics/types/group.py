@@ -28,7 +28,7 @@ class Group(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Group:
+def _deserialize_json(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -39,17 +39,17 @@ def deserialize_json(data: dict) -> Group:
     if data.get("Tags") is not None:
         import capo_synthetics.types.tag_map
 
-        out["tags"] = capo_synthetics.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_synthetics.types.tag_map._deserialize_json(data["Tags"])
     if data.get("CreatedTime") is not None:
         import capo_synthetics.types.timestamp
 
-        out["created_time"] = capo_synthetics.types.timestamp.deserialize_json(
+        out["created_time"] = capo_synthetics.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_synthetics.types.timestamp
 
-        out["last_modified_time"] = capo_synthetics.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_synthetics.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     return out

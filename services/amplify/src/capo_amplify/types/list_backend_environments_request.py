@@ -23,6 +23,6 @@ class ListBackendEnvironmentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackendEnvironmentsRequest) -> dict:
+def _serialize_json(value: ListBackendEnvironmentsRequest) -> dict:
     out: dict = {}
     return out

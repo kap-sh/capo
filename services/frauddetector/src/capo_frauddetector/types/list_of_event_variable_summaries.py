@@ -11,7 +11,7 @@ ListOfEventVariableSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfEventVariableSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ListOfEventVariableSummaries:
     import capo_frauddetector.types.event_variable_summary
 
     out: ListOfEventVariableSummaries = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_1(data: list) -> ListOfEventVariableSummaries:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.event_variable_summary.deserialize_aws_json_1_1(
+            capo_frauddetector.types.event_variable_summary._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListOfEventVariableSummaries) -> list[Any]:
+def _redact_sensitive(value: ListOfEventVariableSummaries) -> list[Any]:
     import capo_frauddetector.types.event_variable_summary
 
     return [
-        capo_frauddetector.types.event_variable_summary.redact_sensitive(item)
+        capo_frauddetector.types.event_variable_summary._redact_sensitive(item)
         for item in value
     ]

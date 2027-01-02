@@ -11,18 +11,18 @@ __listOfColorConversion3DLUTSetting: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfColorConversion3DLUTSetting) -> list:
+def _serialize_json(value: __listOfColorConversion3DLUTSetting) -> list:
     import capo_mediaconvert.types.color_conversion3_dlut_setting
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.color_conversion3_dlut_setting.serialize_json(item)
+            capo_mediaconvert.types.color_conversion3_dlut_setting._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfColorConversion3DLUTSetting:
+def _deserialize_json(data: list) -> __listOfColorConversion3DLUTSetting:
     import capo_mediaconvert.types.color_conversion3_dlut_setting
 
     out: __listOfColorConversion3DLUTSetting = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> __listOfColorConversion3DLUTSetting:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.color_conversion3_dlut_setting.deserialize_json(
+            capo_mediaconvert.types.color_conversion3_dlut_setting._deserialize_json(
                 item
             )
         )

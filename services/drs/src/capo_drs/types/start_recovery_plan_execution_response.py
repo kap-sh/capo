@@ -18,13 +18,13 @@ class StartRecoveryPlanExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartRecoveryPlanExecutionResponse:
+def _deserialize_json(data: dict) -> StartRecoveryPlanExecutionResponse:
     out: StartRecoveryPlanExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("recoveryPlanExecution") is not None:
         import capo_drs.types.recovery_plan_execution
 
         out["recovery_plan_execution"] = (
-            capo_drs.types.recovery_plan_execution.deserialize_json(
+            capo_drs.types.recovery_plan_execution._deserialize_json(
                 data["recoveryPlanExecution"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> StartRecoveryPlanExecutionResponse:
     return out
 
 
-def redact_sensitive(value: StartRecoveryPlanExecutionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartRecoveryPlanExecutionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recovery_plan_execution" in value:
         import capo_drs.types.recovery_plan_execution
 
         out["recovery_plan_execution"] = (
-            capo_drs.types.recovery_plan_execution.redact_sensitive(
+            capo_drs.types.recovery_plan_execution._redact_sensitive(
                 value["recovery_plan_execution"]
             )
         )

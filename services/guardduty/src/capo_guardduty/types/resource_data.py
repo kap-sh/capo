@@ -78,51 +78,51 @@ class ResourceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceData:
+def _deserialize_json(data: dict) -> ResourceData:
     out: ResourceData = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:
         import capo_guardduty.types.s3_bucket
 
-        out["s3_bucket"] = capo_guardduty.types.s3_bucket.deserialize_json(
+        out["s3_bucket"] = capo_guardduty.types.s3_bucket._deserialize_json(
             data["s3Bucket"]
         )
     if data.get("ec2Instance") is not None:
         import capo_guardduty.types.ec2_instance
 
-        out["ec2_instance"] = capo_guardduty.types.ec2_instance.deserialize_json(
+        out["ec2_instance"] = capo_guardduty.types.ec2_instance._deserialize_json(
             data["ec2Instance"]
         )
     if data.get("accessKey") is not None:
         import capo_guardduty.types.access_key
 
-        out["access_key"] = capo_guardduty.types.access_key.deserialize_json(
+        out["access_key"] = capo_guardduty.types.access_key._deserialize_json(
             data["accessKey"]
         )
     if data.get("ec2NetworkInterface") is not None:
         import capo_guardduty.types.ec2_network_interface
 
         out["ec2_network_interface"] = (
-            capo_guardduty.types.ec2_network_interface.deserialize_json(
+            capo_guardduty.types.ec2_network_interface._deserialize_json(
                 data["ec2NetworkInterface"]
             )
         )
     if data.get("s3Object") is not None:
         import capo_guardduty.types.s3_object
 
-        out["s3_object"] = capo_guardduty.types.s3_object.deserialize_json(
+        out["s3_object"] = capo_guardduty.types.s3_object._deserialize_json(
             data["s3Object"]
         )
     if data.get("eksCluster") is not None:
         import capo_guardduty.types.eks_cluster
 
-        out["eks_cluster"] = capo_guardduty.types.eks_cluster.deserialize_json(
+        out["eks_cluster"] = capo_guardduty.types.eks_cluster._deserialize_json(
             data["eksCluster"]
         )
     if data.get("kubernetesWorkload") is not None:
         import capo_guardduty.types.kubernetes_workload
 
         out["kubernetes_workload"] = (
-            capo_guardduty.types.kubernetes_workload.deserialize_json(
+            capo_guardduty.types.kubernetes_workload._deserialize_json(
                 data["kubernetesWorkload"]
             )
         )
@@ -130,27 +130,27 @@ def deserialize_json(data: dict) -> ResourceData:
         import capo_guardduty.types.container_finding_resource
 
         out["container"] = (
-            capo_guardduty.types.container_finding_resource.deserialize_json(
+            capo_guardduty.types.container_finding_resource._deserialize_json(
                 data["container"]
             )
         )
     if data.get("ecsCluster") is not None:
         import capo_guardduty.types.ecs_cluster
 
-        out["ecs_cluster"] = capo_guardduty.types.ecs_cluster.deserialize_json(
+        out["ecs_cluster"] = capo_guardduty.types.ecs_cluster._deserialize_json(
             data["ecsCluster"]
         )
     if data.get("ecsTask") is not None:
         import capo_guardduty.types.ecs_task
 
-        out["ecs_task"] = capo_guardduty.types.ecs_task.deserialize_json(
+        out["ecs_task"] = capo_guardduty.types.ecs_task._deserialize_json(
             data["ecsTask"]
         )
     if data.get("iamInstanceProfile") is not None:
         import capo_guardduty.types.iam_instance_profile_v2
 
         out["iam_instance_profile"] = (
-            capo_guardduty.types.iam_instance_profile_v2.deserialize_json(
+            capo_guardduty.types.iam_instance_profile_v2._deserialize_json(
                 data["iamInstanceProfile"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> ResourceData:
         import capo_guardduty.types.autoscaling_auto_scaling_group
 
         out["autoscaling_auto_scaling_group"] = (
-            capo_guardduty.types.autoscaling_auto_scaling_group.deserialize_json(
+            capo_guardduty.types.autoscaling_auto_scaling_group._deserialize_json(
                 data["autoscalingAutoScalingGroup"]
             )
         )
@@ -166,25 +166,25 @@ def deserialize_json(data: dict) -> ResourceData:
         import capo_guardduty.types.ec2_launch_template
 
         out["ec2_launch_template"] = (
-            capo_guardduty.types.ec2_launch_template.deserialize_json(
+            capo_guardduty.types.ec2_launch_template._deserialize_json(
                 data["ec2LaunchTemplate"]
             )
         )
     if data.get("ec2Vpc") is not None:
         import capo_guardduty.types.ec2_vpc
 
-        out["ec2_vpc"] = capo_guardduty.types.ec2_vpc.deserialize_json(data["ec2Vpc"])
+        out["ec2_vpc"] = capo_guardduty.types.ec2_vpc._deserialize_json(data["ec2Vpc"])
     if data.get("ec2Image") is not None:
         import capo_guardduty.types.ec2_image
 
-        out["ec2_image"] = capo_guardduty.types.ec2_image.deserialize_json(
+        out["ec2_image"] = capo_guardduty.types.ec2_image._deserialize_json(
             data["ec2Image"]
         )
     if data.get("cloudformationStack") is not None:
         import capo_guardduty.types.cloudformation_stack
 
         out["cloudformation_stack"] = (
-            capo_guardduty.types.cloudformation_stack.deserialize_json(
+            capo_guardduty.types.cloudformation_stack._deserialize_json(
                 data["cloudformationStack"]
             )
         )
@@ -192,20 +192,20 @@ def deserialize_json(data: dict) -> ResourceData:
         import capo_guardduty.types.bedrock_guardrail_resource
 
         out["bedrock_guardrail"] = (
-            capo_guardduty.types.bedrock_guardrail_resource.deserialize_json(
+            capo_guardduty.types.bedrock_guardrail_resource._deserialize_json(
                 data["bedrockGuardrail"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ResourceData) -> dict[str, Any]:
+def _redact_sensitive(value: ResourceData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ec2_network_interface" in value:
         import capo_guardduty.types.ec2_network_interface
 
         out["ec2_network_interface"] = (
-            capo_guardduty.types.ec2_network_interface.redact_sensitive(
+            capo_guardduty.types.ec2_network_interface._redact_sensitive(
                 value["ec2_network_interface"]
             )
         )

@@ -22,7 +22,7 @@ class FailureCategoryCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailureCategoryCluster:
+def _deserialize_json(data: dict) -> FailureCategoryCluster:
     out: FailureCategoryCluster = {}  # type: ignore[typeddict-item]
     if data.get("clusterId") is not None:
         out["cluster_id"] = data["clusterId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> FailureCategoryCluster:
         import capo_bedrock_agentcore.types.failure_sub_category_cluster_list
 
         out["sub_categories"] = (
-            capo_bedrock_agentcore.types.failure_sub_category_cluster_list.deserialize_json(
+            capo_bedrock_agentcore.types.failure_sub_category_cluster_list._deserialize_json(
                 data["subCategories"]
             )
         )

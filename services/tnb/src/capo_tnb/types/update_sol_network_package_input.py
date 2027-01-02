@@ -17,11 +17,11 @@ class UpdateSolNetworkPackageInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolNetworkPackageInput) -> dict:
+def _serialize_json(value: UpdateSolNetworkPackageInput) -> dict:
     out: dict = {}
     import capo_tnb.types.nsd_operational_state
 
-    out["nsdOperationalState"] = capo_tnb.types.nsd_operational_state.serialize_json(
+    out["nsdOperationalState"] = capo_tnb.types.nsd_operational_state._serialize_json(
         value["nsd_operational_state"]
     )
     return out

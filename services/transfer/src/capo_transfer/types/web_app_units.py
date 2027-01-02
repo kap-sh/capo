@@ -19,7 +19,7 @@ WebAppUnits: TypeAlias = WebAppUnitsProvisionedMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAppUnits) -> dict:
+def _serialize_aws_json_1_1(value: WebAppUnits) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WebAppUnits: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: WebAppUnits) -> dict:
         raise SerializationError("WebAppUnits: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> WebAppUnits:
+def _deserialize_aws_json_1_1(data: dict) -> WebAppUnits:
     if data.get("Provisioned") is not None:
         return {"Provisioned": data["Provisioned"]}
     else:

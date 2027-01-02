@@ -17,11 +17,11 @@ class KmsEncryptionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KmsEncryptionConfig) -> dict:
+def _serialize_aws_json_1_0(value: KmsEncryptionConfig) -> dict:
     out: dict = {}
     import capo_healthlake.types.cmk_type
 
-    out["CmkType"] = capo_healthlake.types.cmk_type.serialize_aws_json_1_0(
+    out["CmkType"] = capo_healthlake.types.cmk_type._serialize_aws_json_1_0(
         value["cmk_type"]
     )
     if "kms_key_id" in value:
@@ -29,12 +29,12 @@ def serialize_aws_json_1_0(value: KmsEncryptionConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KmsEncryptionConfig:
+def _deserialize_aws_json_1_0(data: dict) -> KmsEncryptionConfig:
     out: KmsEncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("CmkType") is not None:
         import capo_healthlake.types.cmk_type
 
-        out["cmk_type"] = capo_healthlake.types.cmk_type.deserialize_aws_json_1_0(
+        out["cmk_type"] = capo_healthlake.types.cmk_type._deserialize_aws_json_1_0(
             data["CmkType"]
         )
     else:

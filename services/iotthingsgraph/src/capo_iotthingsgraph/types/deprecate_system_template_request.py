@@ -14,7 +14,7 @@ class DeprecateSystemTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeprecateSystemTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeprecateSystemTemplateRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     return out

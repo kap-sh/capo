@@ -30,7 +30,7 @@ class CreateLogGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLogGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLogGroupRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     if "kms_key_id" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: CreateLogGroupRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "log_group_class" in value:
         import capo_cloudwatch_logs.types.log_group_class
 
         out["logGroupClass"] = (
-            capo_cloudwatch_logs.types.log_group_class.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_class._serialize_aws_json_1_1(
                 value["log_group_class"]
             )
         )

@@ -16,18 +16,18 @@ class NextStepsHistory(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NextStepsHistory) -> dict:
+def _serialize_aws_json_1_0(value: NextStepsHistory) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_partnercentral_selling.types.date_time
 
-    out["Time"] = capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+    out["Time"] = capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
         value["time"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NextStepsHistory:
+def _deserialize_aws_json_1_0(data: dict) -> NextStepsHistory:
     out: NextStepsHistory = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> NextStepsHistory:
         import capo_partnercentral_selling.types.date_time
 
         out["time"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["Time"]
             )
         )

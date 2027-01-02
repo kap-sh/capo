@@ -41,19 +41,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iotsitewise.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iotsitewise.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iotsitewise.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iotsitewise.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.describe_dataset_response.DescribeDatasetResponse:
     out: capo_iotsitewise.types.describe_dataset_response.DescribeDatasetResponse = (
-        capo_iotsitewise.types.describe_dataset_response.deserialize_json(
+        capo_iotsitewise.types.describe_dataset_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iotsitewise.types.describe_dataset_response.DescribeDatasetResponse:
     out: capo_iotsitewise.types.describe_dataset_response.DescribeDatasetResponse = (
-        capo_iotsitewise.types.describe_dataset_response.deserialize_json(
+        capo_iotsitewise.types.describe_dataset_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

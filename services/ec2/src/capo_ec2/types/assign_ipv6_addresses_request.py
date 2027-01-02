@@ -27,7 +27,7 @@ class AssignIpv6AddressesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AssignIpv6AddressesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -36,7 +36,7 @@ def serialize_ec2_query(
     if "ipv6_prefixes" in value:
         import capo_ec2.types.ip_prefix_list
 
-        capo_ec2.types.ip_prefix_list.serialize_ec2_query(
+        capo_ec2.types.ip_prefix_list._serialize_ec2_query(
             value["ipv6_prefixes"], pairs, f"{key_prefix}Ipv6Prefix"
         )
     if "network_interface_id" in value:
@@ -46,7 +46,7 @@ def serialize_ec2_query(
     if "ipv6_addresses" in value:
         import capo_ec2.types.ipv6_address_list
 
-        capo_ec2.types.ipv6_address_list.serialize_ec2_query(
+        capo_ec2.types.ipv6_address_list._serialize_ec2_query(
             value["ipv6_addresses"], pairs, f"{key_prefix}Ipv6Addresses"
         )
     if "ipv6_address_count" in value:

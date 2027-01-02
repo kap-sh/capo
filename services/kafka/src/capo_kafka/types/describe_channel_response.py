@@ -62,7 +62,7 @@ class DescribeChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeChannelResponse:
+def _deserialize_json(data: dict) -> DescribeChannelResponse:
     out: DescribeChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:
         out["channel_arn"] = data["channelArn"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DescribeChannelResponse:
         import capo_kafka.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_kafka.types.encryption_configuration.deserialize_json(
+            capo_kafka.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DescribeChannelResponse:
         import capo_kafka.types.iceberg_destination_configuration
 
         out["iceberg_destination_configuration"] = (
-            capo_kafka.types.iceberg_destination_configuration.deserialize_json(
+            capo_kafka.types.iceberg_destination_configuration._deserialize_json(
                 data["icebergDestinationConfiguration"]
             )
         )
@@ -88,46 +88,48 @@ def deserialize_json(data: dict) -> DescribeChannelResponse:
         import capo_kafka.types.s3_destination_configuration
 
         out["s3_destination_configuration"] = (
-            capo_kafka.types.s3_destination_configuration.deserialize_json(
+            capo_kafka.types.s3_destination_configuration._deserialize_json(
                 data["s3DestinationConfiguration"]
             )
         )
     if data.get("status") is not None:
         import capo_kafka.types.channel_status
 
-        out["status"] = capo_kafka.types.channel_status.deserialize_json(data["status"])
+        out["status"] = capo_kafka.types.channel_status._deserialize_json(
+            data["status"]
+        )
     if data.get("destinationType") is not None:
         import capo_kafka.types.channel_destination_type
 
         out["destination_type"] = (
-            capo_kafka.types.channel_destination_type.deserialize_json(
+            capo_kafka.types.channel_destination_type._deserialize_json(
                 data["destinationType"]
             )
         )
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("topicConfigurationList") is not None:
         import capo_kafka.types.__list_of_topic_configuration
 
         out["topic_configuration_list"] = (
-            capo_kafka.types.__list_of_topic_configuration.deserialize_json(
+            capo_kafka.types.__list_of_topic_configuration._deserialize_json(
                 data["topicConfigurationList"]
             )
         )
     if data.get("loggingInfo") is not None:
         import capo_kafka.types.channel_logging_info
 
-        out["logging_info"] = capo_kafka.types.channel_logging_info.deserialize_json(
+        out["logging_info"] = capo_kafka.types.channel_logging_info._deserialize_json(
             data["loggingInfo"]
         )
     if data.get("stateInfo") is not None:
         import capo_kafka.types.channel_state_info
 
-        out["state_info"] = capo_kafka.types.channel_state_info.deserialize_json(
+        out["state_info"] = capo_kafka.types.channel_state_info._deserialize_json(
             data["stateInfo"]
         )
     if data.get("clusterOperationArn") is not None:
@@ -135,5 +137,5 @@ def deserialize_json(data: dict) -> DescribeChannelResponse:
     if data.get("tags") is not None:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._deserialize_json(data["tags"])
     return out

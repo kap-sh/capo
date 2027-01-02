@@ -40,23 +40,25 @@ class UpdateMetricContentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMetricContentRequest) -> dict:
+def _serialize_json(value: UpdateMetricContentRequest) -> dict:
     out: dict = {}
     if "metric_calculation" in value:
         import capo_connect.types.metric_calculation
 
-        out["MetricCalculation"] = capo_connect.types.metric_calculation.serialize_json(
-            value["metric_calculation"]
+        out["MetricCalculation"] = (
+            capo_connect.types.metric_calculation._serialize_json(
+                value["metric_calculation"]
+            )
         )
     if "unit" in value:
         import capo_connect.types.metric_unit
 
-        out["Unit"] = capo_connect.types.metric_unit.serialize_json(value["unit"])
+        out["Unit"] = capo_connect.types.metric_unit._serialize_json(value["unit"])
     if "positive_trend_indicator" in value:
         import capo_connect.types.trend_indicator
 
         out["PositiveTrendIndicator"] = (
-            capo_connect.types.trend_indicator.serialize_json(
+            capo_connect.types.trend_indicator._serialize_json(
                 value["positive_trend_indicator"]
             )
         )
@@ -64,7 +66,7 @@ def serialize_json(value: UpdateMetricContentRequest) -> dict:
         import capo_connect.types.related_event_source_list
 
         out["RelatedEventSources"] = (
-            capo_connect.types.related_event_source_list.serialize_json(
+            capo_connect.types.related_event_source_list._serialize_json(
                 value["related_event_sources"]
             )
         )

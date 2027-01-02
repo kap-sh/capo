@@ -65,7 +65,7 @@ class TeamsChannelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TeamsChannelConfiguration:
+def _deserialize_json(data: dict) -> TeamsChannelConfiguration:
     out: TeamsChannelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ChannelId") is not None:
         out["channel_id"] = data["ChannelId"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> TeamsChannelConfiguration:
     if data.get("SnsTopicArns") is not None:
         import capo_chatbot.types.sns_topic_arn_list
 
-        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list.deserialize_json(
+        out["sns_topic_arns"] = capo_chatbot.types.sns_topic_arn_list._deserialize_json(
             data["SnsTopicArns"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> TeamsChannelConfiguration:
         import capo_chatbot.types.guardrail_policy_arn_list
 
         out["guardrail_policy_arns"] = (
-            capo_chatbot.types.guardrail_policy_arn_list.deserialize_json(
+            capo_chatbot.types.guardrail_policy_arn_list._deserialize_json(
                 data["GuardrailPolicyArns"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> TeamsChannelConfiguration:
     if data.get("Tags") is not None:
         import capo_chatbot.types.tags
 
-        out["tags"] = capo_chatbot.types.tags.deserialize_json(data["Tags"])
+        out["tags"] = capo_chatbot.types.tags._deserialize_json(data["Tags"])
     if data.get("State") is not None:
         out["state"] = data["State"]
     if data.get("StateReason") is not None:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> TeamsChannelConfiguration:
     return out
 
 
-def redact_sensitive(value: TeamsChannelConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: TeamsChannelConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_name" in value:
         out["channel_name"] = "*** Sensitive Data Redacted ***"

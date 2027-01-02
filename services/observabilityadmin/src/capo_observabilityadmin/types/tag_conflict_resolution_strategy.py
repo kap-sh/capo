@@ -11,9 +11,9 @@ TagConflictResolutionStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagConflictResolutionStrategy) -> str:
+def _serialize_json(value: TagConflictResolutionStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TagConflictResolutionStrategy:
+def _deserialize_json(data: str) -> TagConflictResolutionStrategy:
     return cast(TagConflictResolutionStrategy, data)

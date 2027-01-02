@@ -17,12 +17,12 @@ class ListUsersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUsersResponse:
+def _deserialize_json(data: dict) -> ListUsersResponse:
     out: ListUsersResponse = {}  # type: ignore[typeddict-item]
     if data.get("users") is not None:
         import capo_finspace_data.types.user_list
 
-        out["users"] = capo_finspace_data.types.user_list.deserialize_json(
+        out["users"] = capo_finspace_data.types.user_list._deserialize_json(
             data["users"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListUsersResponse:
     return out
 
 
-def redact_sensitive(value: ListUsersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListUsersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "users" in value:
         import capo_finspace_data.types.user_list
 
-        out["users"] = capo_finspace_data.types.user_list.redact_sensitive(
+        out["users"] = capo_finspace_data.types.user_list._redact_sensitive(
             value["users"]
         )
     return out

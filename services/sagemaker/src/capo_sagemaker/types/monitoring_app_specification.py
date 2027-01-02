@@ -31,7 +31,7 @@ class MonitoringAppSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonitoringAppSpecification) -> dict:
+def _serialize_aws_json_1_1(value: MonitoringAppSpecification) -> dict:
     out: dict = {}
     if "image_uri" in value:
         out["ImageUri"] = value["image_uri"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: MonitoringAppSpecification) -> dict:
         import capo_sagemaker.types.container_entrypoint
 
         out["ContainerEntrypoint"] = (
-            capo_sagemaker.types.container_entrypoint.serialize_aws_json_1_1(
+            capo_sagemaker.types.container_entrypoint._serialize_aws_json_1_1(
                 value["container_entrypoint"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: MonitoringAppSpecification) -> dict:
         import capo_sagemaker.types.monitoring_container_arguments
 
         out["ContainerArguments"] = (
-            capo_sagemaker.types.monitoring_container_arguments.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_container_arguments._serialize_aws_json_1_1(
                 value["container_arguments"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: MonitoringAppSpecification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MonitoringAppSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringAppSpecification:
     out: MonitoringAppSpecification = {}  # type: ignore[typeddict-item]
     if data.get("ImageUri") is not None:
         out["image_uri"] = data["ImageUri"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringAppSpecification:
         import capo_sagemaker.types.container_entrypoint
 
         out["container_entrypoint"] = (
-            capo_sagemaker.types.container_entrypoint.deserialize_aws_json_1_1(
+            capo_sagemaker.types.container_entrypoint._deserialize_aws_json_1_1(
                 data["ContainerEntrypoint"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringAppSpecification:
         import capo_sagemaker.types.monitoring_container_arguments
 
         out["container_arguments"] = (
-            capo_sagemaker.types.monitoring_container_arguments.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_container_arguments._deserialize_aws_json_1_1(
                 data["ContainerArguments"]
             )
         )

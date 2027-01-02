@@ -16,25 +16,25 @@ class DefaultGridLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultGridLayoutConfiguration) -> dict:
+def _serialize_json(value: DefaultGridLayoutConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.grid_layout_canvas_size_options
 
     out["CanvasSizeOptions"] = (
-        capo_quicksight.types.grid_layout_canvas_size_options.serialize_json(
+        capo_quicksight.types.grid_layout_canvas_size_options._serialize_json(
             value["canvas_size_options"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultGridLayoutConfiguration:
+def _deserialize_json(data: dict) -> DefaultGridLayoutConfiguration:
     out: DefaultGridLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CanvasSizeOptions") is not None:
         import capo_quicksight.types.grid_layout_canvas_size_options
 
         out["canvas_size_options"] = (
-            capo_quicksight.types.grid_layout_canvas_size_options.deserialize_json(
+            capo_quicksight.types.grid_layout_canvas_size_options._deserialize_json(
                 data["CanvasSizeOptions"]
             )
         )

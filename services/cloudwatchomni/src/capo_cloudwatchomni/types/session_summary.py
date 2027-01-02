@@ -20,7 +20,7 @@ class SessionSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SessionSummary:
+def _deserialize_cbor(data: dict) -> SessionSummary:
     out: SessionSummary = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -30,7 +30,7 @@ def deserialize_cbor(data: dict) -> SessionSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> SessionSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["last_activity_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["lastActivityAt"]
             )
         )

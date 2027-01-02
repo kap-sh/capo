@@ -11,12 +11,12 @@ PropertySummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PropertySummaries:
+def _deserialize_json(data: list) -> PropertySummaries:
     import capo_iottwinmaker.types.property_summary
 
     out: PropertySummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iottwinmaker.types.property_summary.deserialize_json(item))
+        out.append(capo_iottwinmaker.types.property_summary._deserialize_json(item))
     return out

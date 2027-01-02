@@ -14,7 +14,7 @@ class DeleteDomainAccessGrantForOrganizationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteDomainAccessGrantForOrganizationInput) -> dict:
+def _serialize_cbor(value: DeleteDomainAccessGrantForOrganizationInput) -> dict:
     out: dict = {}
     out["grantId"] = value["grant_id"]
     return out

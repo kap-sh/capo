@@ -11,21 +11,21 @@ AvailabilityZones: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailabilityZones) -> list:
+def _serialize_json(value: AvailabilityZones) -> list:
     import capo_securityhub.types.availability_zone
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.availability_zone.serialize_json(item))
+        out.append(capo_securityhub.types.availability_zone._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AvailabilityZones:
+def _deserialize_json(data: list) -> AvailabilityZones:
     import capo_securityhub.types.availability_zone
 
     out: AvailabilityZones = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.availability_zone.deserialize_json(item))
+        out.append(capo_securityhub.types.availability_zone._deserialize_json(item))
     return out

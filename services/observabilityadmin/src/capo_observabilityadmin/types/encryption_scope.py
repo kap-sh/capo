@@ -10,9 +10,9 @@ EncryptionScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionScope) -> str:
+def _serialize_json(value: EncryptionScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncryptionScope:
+def _deserialize_json(data: str) -> EncryptionScope:
     return cast(EncryptionScope, data)

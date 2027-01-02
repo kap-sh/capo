@@ -20,6 +20,6 @@ class ListAIGuardrailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAIGuardrailsRequest) -> dict:
+def _serialize_json(value: ListAIGuardrailsRequest) -> dict:
     out: dict = {}
     return out

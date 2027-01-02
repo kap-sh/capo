@@ -38,9 +38,9 @@ DkimSigningAttributesOrigin: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DkimSigningAttributesOrigin) -> str:
+def _serialize_json(value: DkimSigningAttributesOrigin) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DkimSigningAttributesOrigin:
+def _deserialize_json(data: str) -> DkimSigningAttributesOrigin:
     return cast(DkimSigningAttributesOrigin, data)

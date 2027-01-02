@@ -167,7 +167,7 @@ class SnowDeviceManagementClient:
         self.managed_device = ManagedDevice(self)
         self.task = Task(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SnowDeviceManagementClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -236,7 +236,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_snow_device_management.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -283,7 +283,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_snow_device_management.types.tag_resource_input.TagResourceInput = {
@@ -331,7 +331,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_snow_device_management.types.untag_resource_input.UntagResourceInput = {
@@ -383,7 +383,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDevice")
         )
         input_: capo_snow_device_management.types.describe_device_input.DescribeDeviceInput = {
@@ -439,7 +439,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevices")
         )
         input_: capo_snow_device_management.types.list_devices_input.ListDevicesInput = {}
@@ -522,7 +522,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeviceEc2Instances")
         )
         input_: capo_snow_device_management.types.describe_device_ec2_input.DescribeDeviceEc2Input = {
@@ -582,7 +582,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeviceResources")
         )
         input_: capo_snow_device_management.types.list_device_resources_input.ListDeviceResourcesInput = {
@@ -680,7 +680,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTask")
         )
         input_: capo_snow_device_management.types.create_task_input.CreateTaskInput = {
@@ -737,7 +737,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTask")
         )
         input_: capo_snow_device_management.types.describe_task_input.DescribeTaskInput = {
@@ -795,7 +795,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTasks")
         )
         input_: capo_snow_device_management.types.list_tasks_input.ListTasksInput = {}
@@ -878,7 +878,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelTask")
         )
         input_: capo_snow_device_management.types.cancel_task_input.CancelTaskInput = {
@@ -929,7 +929,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExecution")
         )
         input_: capo_snow_device_management.types.describe_execution_input.DescribeExecutionInput = {
@@ -993,7 +993,7 @@ class SnowDeviceManagementClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExecutions")
         )
         input_: capo_snow_device_management.types.list_executions_input.ListExecutionsInput = {

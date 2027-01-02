@@ -19,12 +19,12 @@ class Datum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Datum) -> dict:
+def _serialize_json(value: Datum) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.model_input
 
     out["modelInput"] = (
-        capo_sagemakertrainingsessionruntime.types.model_input.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.model_input._serialize_json(
             value["model_input"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_json(value: Datum) -> dict:
         import capo_sagemakertrainingsessionruntime.types.tensor_data_map
 
         out["lossFnInputs"] = (
-            capo_sagemakertrainingsessionruntime.types.tensor_data_map.serialize_json(
+            capo_sagemakertrainingsessionruntime.types.tensor_data_map._serialize_json(
                 value["loss_fn_inputs"]
             )
         )

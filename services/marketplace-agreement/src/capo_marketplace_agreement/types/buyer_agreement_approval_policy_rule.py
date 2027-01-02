@@ -14,7 +14,7 @@ class BuyerAgreementApprovalPolicyRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicyRule:
+def _deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicyRule:
     out: BuyerAgreementApprovalPolicyRule = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> BuyerAgreementApprovalPolicyRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuyerAgreementApprovalPolicyRule:
+def _deserialize_cbor(data: dict) -> BuyerAgreementApprovalPolicyRule:
     out: BuyerAgreementApprovalPolicyRule = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

@@ -19,12 +19,12 @@ MatchRationaleItem: TypeAlias = MatchRationaleItemTextMatchesMember | UnknownUni
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchRationaleItem:
+def _deserialize_json(data: dict) -> MatchRationaleItem:
     if data.get("textMatches") is not None:
         import capo_datazone.types.text_matches
 
         return {
-            "textMatches": capo_datazone.types.text_matches.deserialize_json(
+            "textMatches": capo_datazone.types.text_matches._deserialize_json(
                 data["textMatches"]
             )
         }

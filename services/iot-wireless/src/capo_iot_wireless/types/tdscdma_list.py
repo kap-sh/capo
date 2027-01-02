@@ -9,10 +9,10 @@ TdscdmaList: TypeAlias = list["capo_iot_wireless.types.tdscdma_obj.TdscdmaObj"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TdscdmaList) -> list:
+def _serialize_json(value: TdscdmaList) -> list:
     import capo_iot_wireless.types.tdscdma_obj
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.tdscdma_obj.serialize_json(item))
+        out.append(capo_iot_wireless.types.tdscdma_obj._serialize_json(item))
     return out

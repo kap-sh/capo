@@ -9,21 +9,21 @@ OutputTypeList: TypeAlias = list["capo_dynamodb.types.output_type_enum.OutputTyp
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OutputTypeList) -> list:
+def _serialize_aws_json_1_0(value: OutputTypeList) -> list:
     import capo_dynamodb.types.output_type_enum
 
     out: list = []
     for item in value:
-        out.append(capo_dynamodb.types.output_type_enum.serialize_aws_json_1_0(item))
+        out.append(capo_dynamodb.types.output_type_enum._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> OutputTypeList:
+def _deserialize_aws_json_1_0(data: list) -> OutputTypeList:
     import capo_dynamodb.types.output_type_enum
 
     out: OutputTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dynamodb.types.output_type_enum.deserialize_aws_json_1_0(item))
+        out.append(capo_dynamodb.types.output_type_enum._deserialize_aws_json_1_0(item))
     return out

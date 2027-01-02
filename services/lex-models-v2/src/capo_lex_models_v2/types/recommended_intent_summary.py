@@ -22,7 +22,7 @@ class RecommendedIntentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendedIntentSummary:
+def _deserialize_json(data: dict) -> RecommendedIntentSummary:
     out: RecommendedIntentSummary = {}  # type: ignore[typeddict-item]
     if data.get("intentId") is not None:
         out["intent_id"] = data["intentId"]

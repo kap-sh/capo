@@ -48,7 +48,7 @@ class Capability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Capability:
+def _deserialize_json(data: dict) -> Capability:
     out: Capability = {}  # type: ignore[typeddict-item]
     if data.get("capabilityName") is not None:
         out["capability_name"] = data["capabilityName"]
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> Capability:
     if data.get("type") is not None:
         import capo_eks.types.capability_type
 
-        out["type"] = capo_eks.types.capability_type.deserialize_json(data["type"])
+        out["type"] = capo_eks.types.capability_type._deserialize_json(data["type"])
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("status") is not None:
         import capo_eks.types.capability_status
 
-        out["status"] = capo_eks.types.capability_status.deserialize_json(
+        out["status"] = capo_eks.types.capability_status._deserialize_json(
             data["status"]
         )
     if data.get("version") is not None:
@@ -74,35 +74,37 @@ def deserialize_json(data: dict) -> Capability:
         import capo_eks.types.capability_configuration_response
 
         out["configuration"] = (
-            capo_eks.types.capability_configuration_response.deserialize_json(
+            capo_eks.types.capability_configuration_response._deserialize_json(
                 data["configuration"]
             )
         )
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("health") is not None:
         import capo_eks.types.capability_health
 
-        out["health"] = capo_eks.types.capability_health.deserialize_json(
+        out["health"] = capo_eks.types.capability_health._deserialize_json(
             data["health"]
         )
     if data.get("createdAt") is not None:
         import capo_eks.types.timestamp
 
-        out["created_at"] = capo_eks.types.timestamp.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_eks.types.timestamp._deserialize_json(
+            data["createdAt"]
+        )
     if data.get("modifiedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["modified_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_eks.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("deletePropagationPolicy") is not None:
         import capo_eks.types.capability_delete_propagation_policy
 
         out["delete_propagation_policy"] = (
-            capo_eks.types.capability_delete_propagation_policy.deserialize_json(
+            capo_eks.types.capability_delete_propagation_policy._deserialize_json(
                 data["deletePropagationPolicy"]
             )
         )

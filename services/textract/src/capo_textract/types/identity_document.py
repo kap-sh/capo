@@ -22,7 +22,7 @@ class IdentityDocument(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IdentityDocument:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityDocument:
     out: IdentityDocument = {}  # type: ignore[typeddict-item]
     if data.get("DocumentIndex") is not None:
         out["document_index"] = data["DocumentIndex"]
@@ -30,21 +30,21 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityDocument:
         import capo_textract.types.identity_document_field_list
 
         out["identity_document_fields"] = (
-            capo_textract.types.identity_document_field_list.deserialize_aws_json_1_1(
+            capo_textract.types.identity_document_field_list._deserialize_aws_json_1_1(
                 data["IdentityDocumentFields"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_textract.types.block_list
 
-        out["blocks"] = capo_textract.types.block_list.deserialize_aws_json_1_1(
+        out["blocks"] = capo_textract.types.block_list._deserialize_aws_json_1_1(
             data["Blocks"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdentityDocument:
+def _deserialize_cbor(data: dict) -> IdentityDocument:
     out: IdentityDocument = {}  # type: ignore[typeddict-item]
     if data.get("DocumentIndex") is not None:
         out["document_index"] = data["DocumentIndex"]
@@ -52,12 +52,12 @@ def deserialize_cbor(data: dict) -> IdentityDocument:
         import capo_textract.types.identity_document_field_list
 
         out["identity_document_fields"] = (
-            capo_textract.types.identity_document_field_list.deserialize_cbor(
+            capo_textract.types.identity_document_field_list._deserialize_cbor(
                 data["IdentityDocumentFields"]
             )
         )
     if data.get("Blocks") is not None:
         import capo_textract.types.block_list
 
-        out["blocks"] = capo_textract.types.block_list.deserialize_cbor(data["Blocks"])
+        out["blocks"] = capo_textract.types.block_list._deserialize_cbor(data["Blocks"])
     return out

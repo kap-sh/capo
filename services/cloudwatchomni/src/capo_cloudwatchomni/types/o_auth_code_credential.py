@@ -9,7 +9,7 @@ class OAuthCodeCredential(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OAuthCodeCredential) -> dict:
+def _serialize_cbor(value: OAuthCodeCredential) -> dict:
     out: dict = {}
     out["authCode"] = value["auth_code"]
     return out

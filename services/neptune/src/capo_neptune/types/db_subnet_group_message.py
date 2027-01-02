@@ -19,7 +19,7 @@ class DBSubnetGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSubnetGroupMessage:
+def _deserialize_query(el: Element) -> DBSubnetGroupMessage:
     out: DBSubnetGroupMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,9 @@ def deserialize_query(el: Element) -> DBSubnetGroupMessage:
     if child_db_subnet_groups is not None:
         import capo_neptune.types.db_subnet_groups
 
-        out["db_subnet_groups"] = capo_neptune.types.db_subnet_groups.deserialize_query(
-            child_db_subnet_groups
+        out["db_subnet_groups"] = (
+            capo_neptune.types.db_subnet_groups._deserialize_query(
+                child_db_subnet_groups
+            )
         )
     return out

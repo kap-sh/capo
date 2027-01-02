@@ -47,13 +47,15 @@ class Distribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Distribution:
+def _deserialize_json(data: dict) -> Distribution:
     out: Distribution = {}  # type: ignore[typeddict-item]
     if data.get("dimension") is not None:
         import capo_guardduty.types.distribution_dimension
 
-        out["dimension"] = capo_guardduty.types.distribution_dimension.deserialize_json(
-            data["dimension"]
+        out["dimension"] = (
+            capo_guardduty.types.distribution_dimension._deserialize_json(
+                data["dimension"]
+            )
         )
     if data.get("totalFindings") is not None:
         out["total_findings"] = data["totalFindings"]
@@ -61,40 +63,44 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_guardduty.types.severity_breakdown
 
         out["severity_breakdown"] = (
-            capo_guardduty.types.severity_breakdown.deserialize_json(
+            capo_guardduty.types.severity_breakdown._deserialize_json(
                 data["severityBreakdown"]
             )
         )
     if data.get("findingTypes") is not None:
         import capo_guardduty.types.type_distributions
 
-        out["finding_types"] = capo_guardduty.types.type_distributions.deserialize_json(
-            data["findingTypes"]
+        out["finding_types"] = (
+            capo_guardduty.types.type_distributions._deserialize_json(
+                data["findingTypes"]
+            )
         )
     if data.get("topFindingTypes") is not None:
         import capo_guardduty.types.finding_type_counts
 
         out["top_finding_types"] = (
-            capo_guardduty.types.finding_type_counts.deserialize_json(
+            capo_guardduty.types.finding_type_counts._deserialize_json(
                 data["topFindingTypes"]
             )
         )
     if data.get("resources") is not None:
         import capo_guardduty.types.resource_distributions
 
-        out["resources"] = capo_guardduty.types.resource_distributions.deserialize_json(
-            data["resources"]
+        out["resources"] = (
+            capo_guardduty.types.resource_distributions._deserialize_json(
+                data["resources"]
+            )
         )
     if data.get("attackVectors") is not None:
         import capo_guardduty.types.tactic_coverages
 
-        out["attack_vectors"] = capo_guardduty.types.tactic_coverages.deserialize_json(
+        out["attack_vectors"] = capo_guardduty.types.tactic_coverages._deserialize_json(
             data["attackVectors"]
         )
     if data.get("archive") is not None:
         import capo_guardduty.types.archive_distribution
 
-        out["archive"] = capo_guardduty.types.archive_distribution.deserialize_json(
+        out["archive"] = capo_guardduty.types.archive_distribution._deserialize_json(
             data["archive"]
         )
     return out

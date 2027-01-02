@@ -17,30 +17,30 @@ class SeedUrlConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SeedUrlConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SeedUrlConfiguration) -> dict:
     out: dict = {}
     import capo_kendra.types.seed_url_list
 
-    out["SeedUrls"] = capo_kendra.types.seed_url_list.serialize_aws_json_1_1(
+    out["SeedUrls"] = capo_kendra.types.seed_url_list._serialize_aws_json_1_1(
         value["seed_urls"]
     )
     if "web_crawler_mode" in value:
         import capo_kendra.types.web_crawler_mode
 
         out["WebCrawlerMode"] = (
-            capo_kendra.types.web_crawler_mode.serialize_aws_json_1_1(
+            capo_kendra.types.web_crawler_mode._serialize_aws_json_1_1(
                 value["web_crawler_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SeedUrlConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SeedUrlConfiguration:
     out: SeedUrlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SeedUrls") is not None:
         import capo_kendra.types.seed_url_list
 
-        out["seed_urls"] = capo_kendra.types.seed_url_list.deserialize_aws_json_1_1(
+        out["seed_urls"] = capo_kendra.types.seed_url_list._deserialize_aws_json_1_1(
             data["SeedUrls"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> SeedUrlConfiguration:
         import capo_kendra.types.web_crawler_mode
 
         out["web_crawler_mode"] = (
-            capo_kendra.types.web_crawler_mode.deserialize_aws_json_1_1(
+            capo_kendra.types.web_crawler_mode._deserialize_aws_json_1_1(
                 data["WebCrawlerMode"]
             )
         )

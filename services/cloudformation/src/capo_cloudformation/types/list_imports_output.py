@@ -19,13 +19,13 @@ class ListImportsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListImportsOutput:
+def _deserialize_query(el: Element) -> ListImportsOutput:
     out: ListImportsOutput = {}  # type: ignore[typeddict-item]
     child_imports = el.find("Imports")
     if child_imports is not None:
         import capo_cloudformation.types.imports
 
-        out["imports"] = capo_cloudformation.types.imports.deserialize_query(
+        out["imports"] = capo_cloudformation.types.imports._deserialize_query(
             child_imports
         )
     child_next_token = el.find("NextToken")

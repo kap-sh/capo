@@ -16,12 +16,12 @@ class ScopeResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScopeResult:
+def _deserialize_json(data: dict) -> ScopeResult:
     out: ScopeResult = {}  # type: ignore[typeddict-item]
     if data.get("decision") is not None:
         import capo_securityagent.types.scope_decision
 
-        out["decision"] = capo_securityagent.types.scope_decision.deserialize_json(
+        out["decision"] = capo_securityagent.types.scope_decision._deserialize_json(
             data["decision"]
         )
     else:

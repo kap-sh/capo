@@ -24,20 +24,22 @@ class SourceTableConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceTableConfig) -> dict:
+def _serialize_aws_json_1_1(value: SourceTableConfig) -> dict:
     out: dict = {}
     if "fields" in value:
         import capo_glue.types.source_table_fields_list
 
-        out["Fields"] = capo_glue.types.source_table_fields_list.serialize_aws_json_1_1(
-            value["fields"]
+        out["Fields"] = (
+            capo_glue.types.source_table_fields_list._serialize_aws_json_1_1(
+                value["fields"]
+            )
         )
     if "filter_predicate" in value:
         out["FilterPredicate"] = value["filter_predicate"]
     if "primary_key" in value:
         import capo_glue.types.primary_key_list
 
-        out["PrimaryKey"] = capo_glue.types.primary_key_list.serialize_aws_json_1_1(
+        out["PrimaryKey"] = capo_glue.types.primary_key_list._serialize_aws_json_1_1(
             value["primary_key"]
         )
     if "record_update_field" in value:
@@ -45,13 +47,13 @@ def serialize_aws_json_1_1(value: SourceTableConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceTableConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SourceTableConfig:
     out: SourceTableConfig = {}  # type: ignore[typeddict-item]
     if data.get("Fields") is not None:
         import capo_glue.types.source_table_fields_list
 
         out["fields"] = (
-            capo_glue.types.source_table_fields_list.deserialize_aws_json_1_1(
+            capo_glue.types.source_table_fields_list._deserialize_aws_json_1_1(
                 data["Fields"]
             )
         )
@@ -60,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceTableConfig:
     if data.get("PrimaryKey") is not None:
         import capo_glue.types.primary_key_list
 
-        out["primary_key"] = capo_glue.types.primary_key_list.deserialize_aws_json_1_1(
+        out["primary_key"] = capo_glue.types.primary_key_list._deserialize_aws_json_1_1(
             data["PrimaryKey"]
         )
     if data.get("RecordUpdateField") is not None:

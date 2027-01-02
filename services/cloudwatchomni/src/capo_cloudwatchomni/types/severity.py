@@ -13,9 +13,9 @@ Severity: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Severity) -> str:
+def _serialize_cbor(value: Severity) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Severity:
+def _deserialize_cbor(data: str) -> Severity:
     return cast(Severity, data)

@@ -16,7 +16,7 @@ class CreateServiceEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateServiceEnvironmentResponse:
+def _deserialize_json(data: dict) -> CreateServiceEnvironmentResponse:
     out: CreateServiceEnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("serviceEnvironmentName") is not None:
         out["service_environment_name"] = data["serviceEnvironmentName"]

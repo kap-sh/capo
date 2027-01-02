@@ -89,7 +89,7 @@ AnyValue: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnyValue) -> dict:
+def _serialize_cbor(value: AnyValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AnyValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -110,7 +110,7 @@ def serialize_cbor(value: AnyValue) -> dict:
         import capo_context.types.string_list_property_value
 
         return {
-            "stringListValue": capo_context.types.string_list_property_value.serialize_cbor(
+            "stringListValue": capo_context.types.string_list_property_value._serialize_cbor(
                 value["stringListValue"]
             )
         }
@@ -118,7 +118,7 @@ def serialize_cbor(value: AnyValue) -> dict:
         import capo_context.types.int_list_property_value
 
         return {
-            "intListValue": capo_context.types.int_list_property_value.serialize_cbor(
+            "intListValue": capo_context.types.int_list_property_value._serialize_cbor(
                 value["intListValue"]
             )
         }
@@ -126,7 +126,7 @@ def serialize_cbor(value: AnyValue) -> dict:
         import capo_context.types.long_list_property_value
 
         return {
-            "longListValue": capo_context.types.long_list_property_value.serialize_cbor(
+            "longListValue": capo_context.types.long_list_property_value._serialize_cbor(
                 value["longListValue"]
             )
         }
@@ -134,7 +134,7 @@ def serialize_cbor(value: AnyValue) -> dict:
         import capo_context.types.float_list_property_value
 
         return {
-            "floatListValue": capo_context.types.float_list_property_value.serialize_cbor(
+            "floatListValue": capo_context.types.float_list_property_value._serialize_cbor(
                 value["floatListValue"]
             )
         }
@@ -142,7 +142,7 @@ def serialize_cbor(value: AnyValue) -> dict:
         import capo_context.types.double_list_property_value
 
         return {
-            "doubleListValue": capo_context.types.double_list_property_value.serialize_cbor(
+            "doubleListValue": capo_context.types.double_list_property_value._serialize_cbor(
                 value["doubleListValue"]
             )
         }
@@ -150,7 +150,7 @@ def serialize_cbor(value: AnyValue) -> dict:
         import capo_context.types.bool_list_property_value
 
         return {
-            "boolListValue": capo_context.types.bool_list_property_value.serialize_cbor(
+            "boolListValue": capo_context.types.bool_list_property_value._serialize_cbor(
                 value["boolListValue"]
             )
         }
@@ -158,7 +158,7 @@ def serialize_cbor(value: AnyValue) -> dict:
         raise SerializationError("AnyValue: no variant present")
 
 
-def deserialize_cbor(data: dict) -> AnyValue:
+def _deserialize_cbor(data: dict) -> AnyValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("intValue") is not None:
@@ -175,7 +175,7 @@ def deserialize_cbor(data: dict) -> AnyValue:
         import capo_context.types.string_list_property_value
 
         return {
-            "stringListValue": capo_context.types.string_list_property_value.deserialize_cbor(
+            "stringListValue": capo_context.types.string_list_property_value._deserialize_cbor(
                 data["stringListValue"]
             )
         }
@@ -183,7 +183,7 @@ def deserialize_cbor(data: dict) -> AnyValue:
         import capo_context.types.int_list_property_value
 
         return {
-            "intListValue": capo_context.types.int_list_property_value.deserialize_cbor(
+            "intListValue": capo_context.types.int_list_property_value._deserialize_cbor(
                 data["intListValue"]
             )
         }
@@ -191,7 +191,7 @@ def deserialize_cbor(data: dict) -> AnyValue:
         import capo_context.types.long_list_property_value
 
         return {
-            "longListValue": capo_context.types.long_list_property_value.deserialize_cbor(
+            "longListValue": capo_context.types.long_list_property_value._deserialize_cbor(
                 data["longListValue"]
             )
         }
@@ -199,7 +199,7 @@ def deserialize_cbor(data: dict) -> AnyValue:
         import capo_context.types.float_list_property_value
 
         return {
-            "floatListValue": capo_context.types.float_list_property_value.deserialize_cbor(
+            "floatListValue": capo_context.types.float_list_property_value._deserialize_cbor(
                 data["floatListValue"]
             )
         }
@@ -207,7 +207,7 @@ def deserialize_cbor(data: dict) -> AnyValue:
         import capo_context.types.double_list_property_value
 
         return {
-            "doubleListValue": capo_context.types.double_list_property_value.deserialize_cbor(
+            "doubleListValue": capo_context.types.double_list_property_value._deserialize_cbor(
                 data["doubleListValue"]
             )
         }
@@ -215,7 +215,7 @@ def deserialize_cbor(data: dict) -> AnyValue:
         import capo_context.types.bool_list_property_value
 
         return {
-            "boolListValue": capo_context.types.bool_list_property_value.deserialize_cbor(
+            "boolListValue": capo_context.types.bool_list_property_value._deserialize_cbor(
                 data["boolListValue"]
             )
         }

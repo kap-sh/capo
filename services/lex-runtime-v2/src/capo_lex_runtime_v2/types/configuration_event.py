@@ -34,25 +34,25 @@ class ConfigurationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationEvent) -> dict:
+def _serialize_json(value: ConfigurationEvent) -> dict:
     out: dict = {}
     if "request_attributes" in value:
         import capo_lex_runtime_v2.types.string_map
 
-        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map.serialize_json(
+        out["requestAttributes"] = capo_lex_runtime_v2.types.string_map._serialize_json(
             value["request_attributes"]
         )
     out["responseContentType"] = value["response_content_type"]
     if "session_state" in value:
         import capo_lex_runtime_v2.types.session_state
 
-        out["sessionState"] = capo_lex_runtime_v2.types.session_state.serialize_json(
+        out["sessionState"] = capo_lex_runtime_v2.types.session_state._serialize_json(
             value["session_state"]
         )
     if "welcome_messages" in value:
         import capo_lex_runtime_v2.types.messages
 
-        out["welcomeMessages"] = capo_lex_runtime_v2.types.messages.serialize_json(
+        out["welcomeMessages"] = capo_lex_runtime_v2.types.messages._serialize_json(
             value["welcome_messages"]
         )
     out["disablePlayback"] = value.get("disable_playback", False)
@@ -62,29 +62,31 @@ def serialize_json(value: ConfigurationEvent) -> dict:
     return out
 
 
-def serialize_event_json(value: ConfigurationEvent) -> bytes:
+def _serialize_event_json(value: ConfigurationEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "ConfigurationEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()
 
 
-def redact_sensitive(value: ConfigurationEvent) -> dict[str, Any]:
+def _redact_sensitive(value: ConfigurationEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_state" in value:
         import capo_lex_runtime_v2.types.session_state
 
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.redact_sensitive(
-            value["session_state"]
+        out["session_state"] = (
+            capo_lex_runtime_v2.types.session_state._redact_sensitive(
+                value["session_state"]
+            )
         )
     if "welcome_messages" in value:
         import capo_lex_runtime_v2.types.messages
 
-        out["welcome_messages"] = capo_lex_runtime_v2.types.messages.redact_sensitive(
+        out["welcome_messages"] = capo_lex_runtime_v2.types.messages._redact_sensitive(
             value["welcome_messages"]
         )
     return out

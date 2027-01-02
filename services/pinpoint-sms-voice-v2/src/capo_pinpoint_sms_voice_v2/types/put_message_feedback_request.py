@@ -19,7 +19,7 @@ class PutMessageFeedbackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutMessageFeedbackRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutMessageFeedbackRequest) -> dict:
     out: dict = {}
     out["MessageId"] = value["message_id"]
     out["MessageFeedbackStatus"] = value["message_feedback_status"]

@@ -19,12 +19,12 @@ IndexingRuleValue: TypeAlias = IndexingRuleValueProbabilisticMember | UnknownUni
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IndexingRuleValue:
+def _deserialize_json(data: dict) -> IndexingRuleValue:
     if data.get("Probabilistic") is not None:
         import capo_xray.types.probabilistic_rule_value
 
         return {
-            "Probabilistic": capo_xray.types.probabilistic_rule_value.deserialize_json(
+            "Probabilistic": capo_xray.types.probabilistic_rule_value._deserialize_json(
                 data["Probabilistic"]
             )
         }

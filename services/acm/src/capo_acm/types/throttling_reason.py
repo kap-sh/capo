@@ -21,7 +21,7 @@ class ThrottlingReason(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ThrottlingReason:
+def _deserialize_aws_json_1_1(data: dict) -> ThrottlingReason:
     out: ThrottlingReason = {}  # type: ignore[typeddict-item]
     if data.get("reason") is not None:
         out["reason"] = data["reason"]

@@ -18,13 +18,13 @@ class ListIngestionDestinationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIngestionDestinationsResponse:
+def _deserialize_json(data: dict) -> ListIngestionDestinationsResponse:
     out: ListIngestionDestinationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionDestinations") is not None:
         import capo_appfabric.types.ingestion_destination_list
 
         out["ingestion_destinations"] = (
-            capo_appfabric.types.ingestion_destination_list.deserialize_json(
+            capo_appfabric.types.ingestion_destination_list._deserialize_json(
                 data["ingestionDestinations"]
             )
         )

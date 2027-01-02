@@ -14,12 +14,12 @@ class StopExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StopExecutionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> StopExecutionOutput:
     out: StopExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("stopDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["stop_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["stop_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["stopDate"]
         )
     else:

@@ -18,7 +18,7 @@ class AdminFirewallTypeScope(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminFirewallTypeScope) -> dict:
+def _serialize_json(value: AdminFirewallTypeScope) -> dict:
     out: dict = {}
     if "all_firewall_types_enabled" in value:
         out["allFirewallTypesEnabled"] = value["all_firewall_types_enabled"]
@@ -26,14 +26,14 @@ def serialize_json(value: AdminFirewallTypeScope) -> dict:
         import capo_network_security_manager.types.firewall_type_list
 
         out["firewallTypes"] = (
-            capo_network_security_manager.types.firewall_type_list.serialize_json(
+            capo_network_security_manager.types.firewall_type_list._serialize_json(
                 value["firewall_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdminFirewallTypeScope:
+def _deserialize_json(data: dict) -> AdminFirewallTypeScope:
     out: AdminFirewallTypeScope = {}  # type: ignore[typeddict-item]
     if data.get("allFirewallTypesEnabled") is not None:
         out["all_firewall_types_enabled"] = data["allFirewallTypesEnabled"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AdminFirewallTypeScope:
         import capo_network_security_manager.types.firewall_type_list
 
         out["firewall_types"] = (
-            capo_network_security_manager.types.firewall_type_list.deserialize_json(
+            capo_network_security_manager.types.firewall_type_list._deserialize_json(
                 data["firewallTypes"]
             )
         )

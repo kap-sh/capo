@@ -19,13 +19,13 @@ class LocalDeviceResourceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocalDeviceResourceData) -> dict:
+def _serialize_json(value: LocalDeviceResourceData) -> dict:
     out: dict = {}
     if "group_owner_setting" in value:
         import capo_greengrass.types.group_owner_setting
 
         out["GroupOwnerSetting"] = (
-            capo_greengrass.types.group_owner_setting.serialize_json(
+            capo_greengrass.types.group_owner_setting._serialize_json(
                 value["group_owner_setting"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: LocalDeviceResourceData) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LocalDeviceResourceData:
+def _deserialize_json(data: dict) -> LocalDeviceResourceData:
     out: LocalDeviceResourceData = {}  # type: ignore[typeddict-item]
     if data.get("GroupOwnerSetting") is not None:
         import capo_greengrass.types.group_owner_setting
 
         out["group_owner_setting"] = (
-            capo_greengrass.types.group_owner_setting.deserialize_json(
+            capo_greengrass.types.group_owner_setting._deserialize_json(
                 data["GroupOwnerSetting"]
             )
         )

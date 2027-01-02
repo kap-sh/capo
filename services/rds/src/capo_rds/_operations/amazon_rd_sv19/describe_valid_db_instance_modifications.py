@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.describe_valid_db_instance_modifications_result.DescribeValidDBInstanceModificationsResult:
     root = fromstring(response.read())
     result = root.find("DescribeValidDBInstanceModificationsResult")
-    out: capo_rds.types.describe_valid_db_instance_modifications_result.DescribeValidDBInstanceModificationsResult = capo_rds.types.describe_valid_db_instance_modifications_result.deserialize_query(
+    out: capo_rds.types.describe_valid_db_instance_modifications_result.DescribeValidDBInstanceModificationsResult = capo_rds.types.describe_valid_db_instance_modifications_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_valid_db_instance_modifications_result.DescribeValidDBInstanceModificationsResult:
     root = fromstring(await response.aread())
     result = root.find("DescribeValidDBInstanceModificationsResult")
-    out: capo_rds.types.describe_valid_db_instance_modifications_result.DescribeValidDBInstanceModificationsResult = capo_rds.types.describe_valid_db_instance_modifications_result.deserialize_query(
+    out: capo_rds.types.describe_valid_db_instance_modifications_result.DescribeValidDBInstanceModificationsResult = capo_rds.types.describe_valid_db_instance_modifications_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeValidDBInstanceModifications"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_valid_db_instance_modifications_message.serialize_query(
+    capo_rds.types.describe_valid_db_instance_modifications_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

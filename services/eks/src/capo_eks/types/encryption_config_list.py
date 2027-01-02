@@ -11,21 +11,21 @@ EncryptionConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfigList) -> list:
+def _serialize_json(value: EncryptionConfigList) -> list:
     import capo_eks.types.encryption_config
 
     out: list = []
     for item in value:
-        out.append(capo_eks.types.encryption_config.serialize_json(item))
+        out.append(capo_eks.types.encryption_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EncryptionConfigList:
+def _deserialize_json(data: list) -> EncryptionConfigList:
     import capo_eks.types.encryption_config
 
     out: EncryptionConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.encryption_config.deserialize_json(item))
+        out.append(capo_eks.types.encryption_config._deserialize_json(item))
     return out

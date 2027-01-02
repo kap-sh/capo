@@ -30,7 +30,7 @@ class GetInstrumentationConfigurationStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInstrumentationConfigurationStatusResponse:
+def _deserialize_json(data: dict) -> GetInstrumentationConfigurationStatusResponse:
     out: GetInstrumentationConfigurationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         out["service"] = data["Service"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GetInstrumentationConfigurationStatusRespons
         import capo_application_signals.types.dynamic_instrumentation_signal_type
 
         out["signal_type"] = (
-            capo_application_signals.types.dynamic_instrumentation_signal_type.deserialize_json(
+            capo_application_signals.types.dynamic_instrumentation_signal_type._deserialize_json(
                 data["SignalType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetInstrumentationConfigurationStatusRespons
     if data.get("Location") is not None:
         import capo_application_signals.types.location
 
-        out["location"] = capo_application_signals.types.location.deserialize_json(
+        out["location"] = capo_application_signals.types.location._deserialize_json(
             data["Location"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetInstrumentationConfigurationStatusRespons
         import capo_application_signals.types.instrumentation_configuration_status
 
         out["status"] = (
-            capo_application_signals.types.instrumentation_configuration_status.deserialize_json(
+            capo_application_signals.types.instrumentation_configuration_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetInstrumentationConfigurationStatusRespons
         import capo_application_signals.types.instrumentation_status_event_list
 
         out["events"] = (
-            capo_application_signals.types.instrumentation_status_event_list.deserialize_json(
+            capo_application_signals.types.instrumentation_status_event_list._deserialize_json(
                 data["Events"]
             )
         )

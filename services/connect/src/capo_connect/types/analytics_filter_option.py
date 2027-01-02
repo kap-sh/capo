@@ -14,14 +14,14 @@ class AnalyticsFilterOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsFilterOption) -> dict:
+def _serialize_json(value: AnalyticsFilterOption) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsFilterOption:
+def _deserialize_json(data: dict) -> AnalyticsFilterOption:
     out: AnalyticsFilterOption = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

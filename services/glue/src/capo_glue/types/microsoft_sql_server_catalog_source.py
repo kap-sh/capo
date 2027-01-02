@@ -19,7 +19,7 @@ class MicrosoftSQLServerCatalogSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MicrosoftSQLServerCatalogSource) -> dict:
+def _serialize_aws_json_1_1(value: MicrosoftSQLServerCatalogSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Database"] = value["database"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: MicrosoftSQLServerCatalogSource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MicrosoftSQLServerCatalogSource:
+def _deserialize_aws_json_1_1(data: dict) -> MicrosoftSQLServerCatalogSource:
     out: MicrosoftSQLServerCatalogSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

@@ -21,13 +21,13 @@ class S3DataRepositoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3DataRepositoryConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3DataRepositoryConfiguration) -> dict:
     out: dict = {}
     if "auto_import_policy" in value:
         import capo_fsx.types.auto_import_policy
 
         out["AutoImportPolicy"] = (
-            capo_fsx.types.auto_import_policy.serialize_aws_json_1_1(
+            capo_fsx.types.auto_import_policy._serialize_aws_json_1_1(
                 value["auto_import_policy"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: S3DataRepositoryConfiguration) -> dict:
         import capo_fsx.types.auto_export_policy
 
         out["AutoExportPolicy"] = (
-            capo_fsx.types.auto_export_policy.serialize_aws_json_1_1(
+            capo_fsx.types.auto_export_policy._serialize_aws_json_1_1(
                 value["auto_export_policy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3DataRepositoryConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3DataRepositoryConfiguration:
     out: S3DataRepositoryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AutoImportPolicy") is not None:
         import capo_fsx.types.auto_import_policy
 
         out["auto_import_policy"] = (
-            capo_fsx.types.auto_import_policy.deserialize_aws_json_1_1(
+            capo_fsx.types.auto_import_policy._deserialize_aws_json_1_1(
                 data["AutoImportPolicy"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3DataRepositoryConfiguration:
         import capo_fsx.types.auto_export_policy
 
         out["auto_export_policy"] = (
-            capo_fsx.types.auto_export_policy.deserialize_aws_json_1_1(
+            capo_fsx.types.auto_export_policy._deserialize_aws_json_1_1(
                 data["AutoExportPolicy"]
             )
         )

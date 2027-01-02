@@ -17,7 +17,7 @@ class DeleteChapCredentialsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteChapCredentialsInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteChapCredentialsInput) -> dict:
     out: dict = {}
     out["TargetARN"] = value["target_arn"]
     out["InitiatorName"] = value["initiator_name"]

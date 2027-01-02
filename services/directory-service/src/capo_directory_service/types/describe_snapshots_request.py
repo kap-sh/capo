@@ -23,7 +23,7 @@ class DescribeSnapshotsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
         import capo_directory_service.types.snapshot_ids
 
         out["SnapshotIds"] = (
-            capo_directory_service.types.snapshot_ids.serialize_aws_json_1_1(
+            capo_directory_service.types.snapshot_ids._serialize_aws_json_1_1(
                 value["snapshot_ids"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: DescribeSnapshotsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeSnapshotsRequest) -> dict:
+def _serialize_cbor(value: DescribeSnapshotsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
     if "snapshot_ids" in value:
         import capo_directory_service.types.snapshot_ids
 
-        out["SnapshotIds"] = capo_directory_service.types.snapshot_ids.serialize_cbor(
+        out["SnapshotIds"] = capo_directory_service.types.snapshot_ids._serialize_cbor(
             value["snapshot_ids"]
         )
     if "next_token" in value:

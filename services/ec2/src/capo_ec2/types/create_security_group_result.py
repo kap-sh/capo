@@ -24,7 +24,7 @@ class CreateSecurityGroupResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateSecurityGroupResult:
+def _deserialize_ec2_query(el: Element) -> CreateSecurityGroupResult:
     out: CreateSecurityGroupResult = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")
     if child_group_id is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> CreateSecurityGroupResult:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_security_group_arn = el.find("securityGroupArn")
     if child_security_group_arn is not None:
         out["security_group_arn"] = str(child_security_group_arn.text or "")

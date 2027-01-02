@@ -27,20 +27,20 @@ class ModifyVpcAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcAttributeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "enable_dns_hostnames" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["enable_dns_hostnames"], pairs, f"{key_prefix}EnableDnsHostnames"
         )
     if "enable_dns_support" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["enable_dns_support"], pairs, f"{key_prefix}EnableDnsSupport"
         )
     if "vpc_id" in value:
@@ -48,7 +48,7 @@ def serialize_ec2_query(
     if "enable_network_address_usage_metrics" in value:
         import capo_ec2.types.attribute_boolean_value
 
-        capo_ec2.types.attribute_boolean_value.serialize_ec2_query(
+        capo_ec2.types.attribute_boolean_value._serialize_ec2_query(
             value["enable_network_address_usage_metrics"],
             pairs,
             f"{key_prefix}EnableNetworkAddressUsageMetrics",

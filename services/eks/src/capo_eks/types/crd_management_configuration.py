@@ -14,14 +14,14 @@ class CrdManagementConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrdManagementConfiguration) -> dict:
+def _serialize_json(value: CrdManagementConfiguration) -> dict:
     out: dict = {}
     if "managed" in value:
         out["managed"] = value["managed"]
     return out
 
 
-def deserialize_json(data: dict) -> CrdManagementConfiguration:
+def _deserialize_json(data: dict) -> CrdManagementConfiguration:
     out: CrdManagementConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("managed") is not None:
         out["managed"] = data["managed"]

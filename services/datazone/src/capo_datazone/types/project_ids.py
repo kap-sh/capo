@@ -9,5 +9,5 @@ ProjectIds: TypeAlias = list["capo_datazone.types.project_id.ProjectId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectIds) -> list:
+def _serialize_json(value: ProjectIds) -> list:
     return list(value)

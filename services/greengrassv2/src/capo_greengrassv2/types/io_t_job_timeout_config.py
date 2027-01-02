@@ -16,14 +16,14 @@ class IoTJobTimeoutConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IoTJobTimeoutConfig) -> dict:
+def _serialize_json(value: IoTJobTimeoutConfig) -> dict:
     out: dict = {}
     if "in_progress_timeout_in_minutes" in value:
         out["inProgressTimeoutInMinutes"] = value["in_progress_timeout_in_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> IoTJobTimeoutConfig:
+def _deserialize_json(data: dict) -> IoTJobTimeoutConfig:
     out: IoTJobTimeoutConfig = {}  # type: ignore[typeddict-item]
     if data.get("inProgressTimeoutInMinutes") is not None:
         out["in_progress_timeout_in_minutes"] = data["inProgressTimeoutInMinutes"]

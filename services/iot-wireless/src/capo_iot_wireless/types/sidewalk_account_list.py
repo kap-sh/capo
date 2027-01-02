@@ -11,7 +11,7 @@ SidewalkAccountList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SidewalkAccountList:
+def _deserialize_json(data: list) -> SidewalkAccountList:
     import capo_iot_wireless.types.sidewalk_account_info_with_fingerprint
 
     out: SidewalkAccountList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> SidewalkAccountList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.sidewalk_account_info_with_fingerprint.deserialize_json(
+            capo_iot_wireless.types.sidewalk_account_info_with_fingerprint._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: SidewalkAccountList) -> list[Any]:
+def _redact_sensitive(value: SidewalkAccountList) -> list[Any]:
     import capo_iot_wireless.types.sidewalk_account_info_with_fingerprint
 
     return [
-        capo_iot_wireless.types.sidewalk_account_info_with_fingerprint.redact_sensitive(
+        capo_iot_wireless.types.sidewalk_account_info_with_fingerprint._redact_sensitive(
             item
         )
         for item in value

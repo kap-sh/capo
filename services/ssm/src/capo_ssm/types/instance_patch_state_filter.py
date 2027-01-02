@@ -20,20 +20,20 @@ class InstancePatchStateFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstancePatchStateFilter) -> dict:
+def _serialize_aws_json_1_1(value: InstancePatchStateFilter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_ssm.types.instance_patch_state_filter_values
 
     out["Values"] = (
-        capo_ssm.types.instance_patch_state_filter_values.serialize_aws_json_1_1(
+        capo_ssm.types.instance_patch_state_filter_values._serialize_aws_json_1_1(
             value["values"]
         )
     )
     import capo_ssm.types.instance_patch_state_operator_type
 
     out["Type"] = (
-        capo_ssm.types.instance_patch_state_operator_type.serialize_aws_json_1_1(
+        capo_ssm.types.instance_patch_state_operator_type._serialize_aws_json_1_1(
             value["type"]
         )
     )

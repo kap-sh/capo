@@ -14,6 +14,6 @@ class GetResponsePlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResponsePlanInput) -> dict:
+def _serialize_json(value: GetResponsePlanInput) -> dict:
     out: dict = {}
     return out

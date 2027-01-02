@@ -96,29 +96,33 @@ class Processor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Processor) -> dict:
+def _serialize_aws_json_1_1(value: Processor) -> dict:
     out: dict = {}
     if "add_keys" in value:
         import capo_cloudwatch_logs.types.add_keys
 
-        out["addKeys"] = capo_cloudwatch_logs.types.add_keys.serialize_aws_json_1_1(
+        out["addKeys"] = capo_cloudwatch_logs.types.add_keys._serialize_aws_json_1_1(
             value["add_keys"]
         )
     if "copy_value" in value:
         import capo_cloudwatch_logs.types.copy_value
 
-        out["copyValue"] = capo_cloudwatch_logs.types.copy_value.serialize_aws_json_1_1(
-            value["copy_value"]
+        out["copyValue"] = (
+            capo_cloudwatch_logs.types.copy_value._serialize_aws_json_1_1(
+                value["copy_value"]
+            )
         )
     if "csv" in value:
         import capo_cloudwatch_logs.types.csv
 
-        out["csv"] = capo_cloudwatch_logs.types.csv.serialize_aws_json_1_1(value["csv"])
+        out["csv"] = capo_cloudwatch_logs.types.csv._serialize_aws_json_1_1(
+            value["csv"]
+        )
     if "date_time_converter" in value:
         import capo_cloudwatch_logs.types.date_time_converter
 
         out["dateTimeConverter"] = (
-            capo_cloudwatch_logs.types.date_time_converter.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.date_time_converter._serialize_aws_json_1_1(
                 value["date_time_converter"]
             )
         )
@@ -126,21 +130,21 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.delete_keys
 
         out["deleteKeys"] = (
-            capo_cloudwatch_logs.types.delete_keys.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delete_keys._serialize_aws_json_1_1(
                 value["delete_keys"]
             )
         )
     if "grok" in value:
         import capo_cloudwatch_logs.types.grok
 
-        out["grok"] = capo_cloudwatch_logs.types.grok.serialize_aws_json_1_1(
+        out["grok"] = capo_cloudwatch_logs.types.grok._serialize_aws_json_1_1(
             value["grok"]
         )
     if "list_to_map" in value:
         import capo_cloudwatch_logs.types.list_to_map
 
         out["listToMap"] = (
-            capo_cloudwatch_logs.types.list_to_map.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.list_to_map._serialize_aws_json_1_1(
                 value["list_to_map"]
             )
         )
@@ -148,35 +152,37 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.lower_case_string
 
         out["lowerCaseString"] = (
-            capo_cloudwatch_logs.types.lower_case_string.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.lower_case_string._serialize_aws_json_1_1(
                 value["lower_case_string"]
             )
         )
     if "move_keys" in value:
         import capo_cloudwatch_logs.types.move_keys
 
-        out["moveKeys"] = capo_cloudwatch_logs.types.move_keys.serialize_aws_json_1_1(
+        out["moveKeys"] = capo_cloudwatch_logs.types.move_keys._serialize_aws_json_1_1(
             value["move_keys"]
         )
     if "parse_cloudfront" in value:
         import capo_cloudwatch_logs.types.parse_cloudfront
 
         out["parseCloudfront"] = (
-            capo_cloudwatch_logs.types.parse_cloudfront.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_cloudfront._serialize_aws_json_1_1(
                 value["parse_cloudfront"]
             )
         )
     if "parse_json" in value:
         import capo_cloudwatch_logs.types.parse_json
 
-        out["parseJSON"] = capo_cloudwatch_logs.types.parse_json.serialize_aws_json_1_1(
-            value["parse_json"]
+        out["parseJSON"] = (
+            capo_cloudwatch_logs.types.parse_json._serialize_aws_json_1_1(
+                value["parse_json"]
+            )
         )
     if "parse_key_value" in value:
         import capo_cloudwatch_logs.types.parse_key_value
 
         out["parseKeyValue"] = (
-            capo_cloudwatch_logs.types.parse_key_value.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_key_value._serialize_aws_json_1_1(
                 value["parse_key_value"]
             )
         )
@@ -184,7 +190,7 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.parse_route53
 
         out["parseRoute53"] = (
-            capo_cloudwatch_logs.types.parse_route53.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_route53._serialize_aws_json_1_1(
                 value["parse_route53"]
             )
         )
@@ -192,7 +198,7 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.parse_to_ocsf
 
         out["parseToOCSF"] = (
-            capo_cloudwatch_logs.types.parse_to_ocsf.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_to_ocsf._serialize_aws_json_1_1(
                 value["parse_to_ocsf"]
             )
         )
@@ -200,27 +206,27 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.parse_postgres
 
         out["parsePostgres"] = (
-            capo_cloudwatch_logs.types.parse_postgres.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_postgres._serialize_aws_json_1_1(
                 value["parse_postgres"]
             )
         )
     if "parse_vpc" in value:
         import capo_cloudwatch_logs.types.parse_vpc
 
-        out["parseVPC"] = capo_cloudwatch_logs.types.parse_vpc.serialize_aws_json_1_1(
+        out["parseVPC"] = capo_cloudwatch_logs.types.parse_vpc._serialize_aws_json_1_1(
             value["parse_vpc"]
         )
     if "parse_waf" in value:
         import capo_cloudwatch_logs.types.parse_waf
 
-        out["parseWAF"] = capo_cloudwatch_logs.types.parse_waf.serialize_aws_json_1_1(
+        out["parseWAF"] = capo_cloudwatch_logs.types.parse_waf._serialize_aws_json_1_1(
             value["parse_waf"]
         )
     if "rename_keys" in value:
         import capo_cloudwatch_logs.types.rename_keys
 
         out["renameKeys"] = (
-            capo_cloudwatch_logs.types.rename_keys.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.rename_keys._serialize_aws_json_1_1(
                 value["rename_keys"]
             )
         )
@@ -228,7 +234,7 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.split_string
 
         out["splitString"] = (
-            capo_cloudwatch_logs.types.split_string.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.split_string._serialize_aws_json_1_1(
                 value["split_string"]
             )
         )
@@ -236,7 +242,7 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.substitute_string
 
         out["substituteString"] = (
-            capo_cloudwatch_logs.types.substitute_string.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.substitute_string._serialize_aws_json_1_1(
                 value["substitute_string"]
             )
         )
@@ -244,7 +250,7 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.trim_string
 
         out["trimString"] = (
-            capo_cloudwatch_logs.types.trim_string.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.trim_string._serialize_aws_json_1_1(
                 value["trim_string"]
             )
         )
@@ -252,7 +258,7 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.type_converter
 
         out["typeConverter"] = (
-            capo_cloudwatch_logs.types.type_converter.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.type_converter._serialize_aws_json_1_1(
                 value["type_converter"]
             )
         )
@@ -260,40 +266,40 @@ def serialize_aws_json_1_1(value: Processor) -> dict:
         import capo_cloudwatch_logs.types.upper_case_string
 
         out["upperCaseString"] = (
-            capo_cloudwatch_logs.types.upper_case_string.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.upper_case_string._serialize_aws_json_1_1(
                 value["upper_case_string"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Processor:
+def _deserialize_aws_json_1_1(data: dict) -> Processor:
     out: Processor = {}  # type: ignore[typeddict-item]
     if data.get("addKeys") is not None:
         import capo_cloudwatch_logs.types.add_keys
 
-        out["add_keys"] = capo_cloudwatch_logs.types.add_keys.deserialize_aws_json_1_1(
+        out["add_keys"] = capo_cloudwatch_logs.types.add_keys._deserialize_aws_json_1_1(
             data["addKeys"]
         )
     if data.get("copyValue") is not None:
         import capo_cloudwatch_logs.types.copy_value
 
         out["copy_value"] = (
-            capo_cloudwatch_logs.types.copy_value.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.copy_value._deserialize_aws_json_1_1(
                 data["copyValue"]
             )
         )
     if data.get("csv") is not None:
         import capo_cloudwatch_logs.types.csv
 
-        out["csv"] = capo_cloudwatch_logs.types.csv.deserialize_aws_json_1_1(
+        out["csv"] = capo_cloudwatch_logs.types.csv._deserialize_aws_json_1_1(
             data["csv"]
         )
     if data.get("dateTimeConverter") is not None:
         import capo_cloudwatch_logs.types.date_time_converter
 
         out["date_time_converter"] = (
-            capo_cloudwatch_logs.types.date_time_converter.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.date_time_converter._deserialize_aws_json_1_1(
                 data["dateTimeConverter"]
             )
         )
@@ -301,21 +307,21 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.delete_keys
 
         out["delete_keys"] = (
-            capo_cloudwatch_logs.types.delete_keys.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delete_keys._deserialize_aws_json_1_1(
                 data["deleteKeys"]
             )
         )
     if data.get("grok") is not None:
         import capo_cloudwatch_logs.types.grok
 
-        out["grok"] = capo_cloudwatch_logs.types.grok.deserialize_aws_json_1_1(
+        out["grok"] = capo_cloudwatch_logs.types.grok._deserialize_aws_json_1_1(
             data["grok"]
         )
     if data.get("listToMap") is not None:
         import capo_cloudwatch_logs.types.list_to_map
 
         out["list_to_map"] = (
-            capo_cloudwatch_logs.types.list_to_map.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.list_to_map._deserialize_aws_json_1_1(
                 data["listToMap"]
             )
         )
@@ -323,7 +329,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.lower_case_string
 
         out["lower_case_string"] = (
-            capo_cloudwatch_logs.types.lower_case_string.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.lower_case_string._deserialize_aws_json_1_1(
                 data["lowerCaseString"]
             )
         )
@@ -331,7 +337,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.move_keys
 
         out["move_keys"] = (
-            capo_cloudwatch_logs.types.move_keys.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.move_keys._deserialize_aws_json_1_1(
                 data["moveKeys"]
             )
         )
@@ -339,7 +345,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_cloudfront
 
         out["parse_cloudfront"] = (
-            capo_cloudwatch_logs.types.parse_cloudfront.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_cloudfront._deserialize_aws_json_1_1(
                 data["parseCloudfront"]
             )
         )
@@ -347,7 +353,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_json
 
         out["parse_json"] = (
-            capo_cloudwatch_logs.types.parse_json.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_json._deserialize_aws_json_1_1(
                 data["parseJSON"]
             )
         )
@@ -355,7 +361,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_key_value
 
         out["parse_key_value"] = (
-            capo_cloudwatch_logs.types.parse_key_value.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_key_value._deserialize_aws_json_1_1(
                 data["parseKeyValue"]
             )
         )
@@ -363,7 +369,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_route53
 
         out["parse_route53"] = (
-            capo_cloudwatch_logs.types.parse_route53.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_route53._deserialize_aws_json_1_1(
                 data["parseRoute53"]
             )
         )
@@ -371,7 +377,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_to_ocsf
 
         out["parse_to_ocsf"] = (
-            capo_cloudwatch_logs.types.parse_to_ocsf.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_to_ocsf._deserialize_aws_json_1_1(
                 data["parseToOCSF"]
             )
         )
@@ -379,7 +385,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_postgres
 
         out["parse_postgres"] = (
-            capo_cloudwatch_logs.types.parse_postgres.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_postgres._deserialize_aws_json_1_1(
                 data["parsePostgres"]
             )
         )
@@ -387,7 +393,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_vpc
 
         out["parse_vpc"] = (
-            capo_cloudwatch_logs.types.parse_vpc.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_vpc._deserialize_aws_json_1_1(
                 data["parseVPC"]
             )
         )
@@ -395,7 +401,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.parse_waf
 
         out["parse_waf"] = (
-            capo_cloudwatch_logs.types.parse_waf.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.parse_waf._deserialize_aws_json_1_1(
                 data["parseWAF"]
             )
         )
@@ -403,7 +409,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.rename_keys
 
         out["rename_keys"] = (
-            capo_cloudwatch_logs.types.rename_keys.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.rename_keys._deserialize_aws_json_1_1(
                 data["renameKeys"]
             )
         )
@@ -411,7 +417,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.split_string
 
         out["split_string"] = (
-            capo_cloudwatch_logs.types.split_string.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.split_string._deserialize_aws_json_1_1(
                 data["splitString"]
             )
         )
@@ -419,7 +425,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.substitute_string
 
         out["substitute_string"] = (
-            capo_cloudwatch_logs.types.substitute_string.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.substitute_string._deserialize_aws_json_1_1(
                 data["substituteString"]
             )
         )
@@ -427,7 +433,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.trim_string
 
         out["trim_string"] = (
-            capo_cloudwatch_logs.types.trim_string.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.trim_string._deserialize_aws_json_1_1(
                 data["trimString"]
             )
         )
@@ -435,7 +441,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.type_converter
 
         out["type_converter"] = (
-            capo_cloudwatch_logs.types.type_converter.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.type_converter._deserialize_aws_json_1_1(
                 data["typeConverter"]
             )
         )
@@ -443,7 +449,7 @@ def deserialize_aws_json_1_1(data: dict) -> Processor:
         import capo_cloudwatch_logs.types.upper_case_string
 
         out["upper_case_string"] = (
-            capo_cloudwatch_logs.types.upper_case_string.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.upper_case_string._deserialize_aws_json_1_1(
                 data["upperCaseString"]
             )
         )

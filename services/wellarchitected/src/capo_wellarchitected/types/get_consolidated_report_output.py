@@ -20,13 +20,13 @@ class GetConsolidatedReportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConsolidatedReportOutput:
+def _deserialize_json(data: dict) -> GetConsolidatedReportOutput:
     out: GetConsolidatedReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_wellarchitected.types.consolidated_report_metrics
 
         out["metrics"] = (
-            capo_wellarchitected.types.consolidated_report_metrics.deserialize_json(
+            capo_wellarchitected.types.consolidated_report_metrics._deserialize_json(
                 data["Metrics"]
             )
         )

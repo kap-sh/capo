@@ -13,7 +13,7 @@ TargetCapacityTypes: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TargetCapacityTypes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_auto_scaling.types.target_capacity_type
@@ -22,23 +22,23 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.target_capacity_type.serialize_query(
+        capo_auto_scaling.types.target_capacity_type._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> TargetCapacityTypes:
+def _deserialize_query(el: Element) -> TargetCapacityTypes:
     import capo_auto_scaling.types.target_capacity_type
 
     out: TargetCapacityTypes = []
     for child in el.findall("member"):
         out.append(
-            capo_auto_scaling.types.target_capacity_type.deserialize_query(child)
+            capo_auto_scaling.types.target_capacity_type._deserialize_query(child)
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: TargetCapacityTypes, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_auto_scaling.types.target_capacity_type
@@ -47,17 +47,17 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.target_capacity_type.serialize_query(
+        capo_auto_scaling.types.target_capacity_type._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TargetCapacityTypes:
+def _deserialize_query_flat(parent: Element, tag: str) -> TargetCapacityTypes:
     import capo_auto_scaling.types.target_capacity_type
 
     out: TargetCapacityTypes = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.target_capacity_type.deserialize_query(child)
+            capo_auto_scaling.types.target_capacity_type._deserialize_query(child)
         )
     return out

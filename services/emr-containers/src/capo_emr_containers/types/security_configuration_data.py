@@ -21,13 +21,13 @@ class SecurityConfigurationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityConfigurationData) -> dict:
+def _serialize_json(value: SecurityConfigurationData) -> dict:
     out: dict = {}
     if "authorization_configuration" in value:
         import capo_emr_containers.types.authorization_configuration
 
         out["authorizationConfiguration"] = (
-            capo_emr_containers.types.authorization_configuration.serialize_json(
+            capo_emr_containers.types.authorization_configuration._serialize_json(
                 value["authorization_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: SecurityConfigurationData) -> dict:
         import capo_emr_containers.types.authentication_configuration
 
         out["authenticationConfiguration"] = (
-            capo_emr_containers.types.authentication_configuration.serialize_json(
+            capo_emr_containers.types.authentication_configuration._serialize_json(
                 value["authentication_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SecurityConfigurationData:
+def _deserialize_json(data: dict) -> SecurityConfigurationData:
     out: SecurityConfigurationData = {}  # type: ignore[typeddict-item]
     if data.get("authorizationConfiguration") is not None:
         import capo_emr_containers.types.authorization_configuration
 
         out["authorization_configuration"] = (
-            capo_emr_containers.types.authorization_configuration.deserialize_json(
+            capo_emr_containers.types.authorization_configuration._deserialize_json(
                 data["authorizationConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> SecurityConfigurationData:
         import capo_emr_containers.types.authentication_configuration
 
         out["authentication_configuration"] = (
-            capo_emr_containers.types.authentication_configuration.deserialize_json(
+            capo_emr_containers.types.authentication_configuration._deserialize_json(
                 data["authenticationConfiguration"]
             )
         )

@@ -28,7 +28,7 @@ class ActiveDirectoryIdentityProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActiveDirectoryIdentityProvider) -> dict:
+def _serialize_json(value: ActiveDirectoryIdentityProvider) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: ActiveDirectoryIdentityProvider) -> dict:
         import capo_license_manager_user_subscriptions.types.active_directory_settings
 
         out["ActiveDirectorySettings"] = (
-            capo_license_manager_user_subscriptions.types.active_directory_settings.serialize_json(
+            capo_license_manager_user_subscriptions.types.active_directory_settings._serialize_json(
                 value["active_directory_settings"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: ActiveDirectoryIdentityProvider) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ActiveDirectoryIdentityProvider:
+def _deserialize_json(data: dict) -> ActiveDirectoryIdentityProvider:
     out: ActiveDirectoryIdentityProvider = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ActiveDirectoryIdentityProvider:
         import capo_license_manager_user_subscriptions.types.active_directory_settings
 
         out["active_directory_settings"] = (
-            capo_license_manager_user_subscriptions.types.active_directory_settings.deserialize_json(
+            capo_license_manager_user_subscriptions.types.active_directory_settings._deserialize_json(
                 data["ActiveDirectorySettings"]
             )
         )

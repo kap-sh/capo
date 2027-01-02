@@ -7,10 +7,10 @@ Ios2XLogo: TypeAlias = bytes
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Ios2XLogo) -> str:
+def _serialize_aws_json_1_1(value: Ios2XLogo) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Ios2XLogo) -> Ios2XLogo:
+def _serialize_cbor(value: Ios2XLogo) -> Ios2XLogo:
     return value

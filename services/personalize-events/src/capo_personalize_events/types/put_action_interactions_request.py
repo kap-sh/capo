@@ -19,26 +19,26 @@ class PutActionInteractionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutActionInteractionsRequest) -> dict:
+def _serialize_json(value: PutActionInteractionsRequest) -> dict:
     out: dict = {}
     out["trackingId"] = value["tracking_id"]
     import capo_personalize_events.types.action_interactions_list
 
     out["actionInteractions"] = (
-        capo_personalize_events.types.action_interactions_list.serialize_json(
+        capo_personalize_events.types.action_interactions_list._serialize_json(
             value["action_interactions"]
         )
     )
     return out
 
 
-def redact_sensitive(value: PutActionInteractionsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutActionInteractionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "action_interactions" in value:
         import capo_personalize_events.types.action_interactions_list
 
         out["action_interactions"] = (
-            capo_personalize_events.types.action_interactions_list.redact_sensitive(
+            capo_personalize_events.types.action_interactions_list._redact_sensitive(
                 value["action_interactions"]
             )
         )

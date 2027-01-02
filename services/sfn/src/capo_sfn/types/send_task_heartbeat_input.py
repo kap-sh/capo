@@ -14,13 +14,13 @@ class SendTaskHeartbeatInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendTaskHeartbeatInput) -> dict:
+def _serialize_aws_json_1_0(value: SendTaskHeartbeatInput) -> dict:
     out: dict = {}
     out["taskToken"] = value["task_token"]
     return out
 
 
-def redact_sensitive(value: SendTaskHeartbeatInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendTaskHeartbeatInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_token" in value:
         out["task_token"] = "*** Sensitive Data Redacted ***"

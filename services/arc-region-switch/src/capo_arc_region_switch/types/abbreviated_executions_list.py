@@ -11,7 +11,7 @@ AbbreviatedExecutionsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AbbreviatedExecutionsList:
+def _deserialize_aws_json_1_0(data: list) -> AbbreviatedExecutionsList:
     import capo_arc_region_switch.types.abbreviated_execution
 
     out: AbbreviatedExecutionsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AbbreviatedExecutionsList:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.abbreviated_execution.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.abbreviated_execution._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AbbreviatedExecutionsList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AbbreviatedExecutionsList:
+def _deserialize_cbor(data: list) -> AbbreviatedExecutionsList:
     import capo_arc_region_switch.types.abbreviated_execution
 
     out: AbbreviatedExecutionsList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> AbbreviatedExecutionsList:
         if item is None:
             continue
         out.append(
-            capo_arc_region_switch.types.abbreviated_execution.deserialize_cbor(item)
+            capo_arc_region_switch.types.abbreviated_execution._deserialize_cbor(item)
         )
     return out

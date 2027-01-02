@@ -18,13 +18,15 @@ class PutAlertManagerDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAlertManagerDefinitionResponse:
+def _deserialize_json(data: dict) -> PutAlertManagerDefinitionResponse:
     out: PutAlertManagerDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_amp.types.alert_manager_definition_status
 
-        out["status"] = capo_amp.types.alert_manager_definition_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_amp.types.alert_manager_definition_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         raise DeserializationError("PutAlertManagerDefinitionResponse.status required")

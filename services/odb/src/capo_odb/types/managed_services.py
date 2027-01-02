@@ -46,7 +46,7 @@ class ManagedServices(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ManagedServices:
+def _deserialize_aws_json_1_0(data: dict) -> ManagedServices:
     out: ManagedServices = {}  # type: ignore[typeddict-item]
     if data.get("serviceNetworkArn") is not None:
         out["service_network_arn"] = data["serviceNetworkArn"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServices:
         import capo_odb.types.string_list
 
         out["managed_services_ipv4_cidrs"] = (
-            capo_odb.types.string_list.deserialize_aws_json_1_0(
+            capo_odb.types.string_list._deserialize_aws_json_1_0(
                 data["managedServicesIpv4Cidrs"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServices:
         import capo_odb.types.service_network_endpoint
 
         out["service_network_endpoint"] = (
-            capo_odb.types.service_network_endpoint.deserialize_aws_json_1_0(
+            capo_odb.types.service_network_endpoint._deserialize_aws_json_1_0(
                 data["serviceNetworkEndpoint"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServices:
         import capo_odb.types.managed_s3_backup_access
 
         out["managed_s3_backup_access"] = (
-            capo_odb.types.managed_s3_backup_access.deserialize_aws_json_1_0(
+            capo_odb.types.managed_s3_backup_access._deserialize_aws_json_1_0(
                 data["managedS3BackupAccess"]
             )
         )
@@ -80,33 +80,33 @@ def deserialize_aws_json_1_0(data: dict) -> ManagedServices:
         import capo_odb.types.zero_etl_access
 
         out["zero_etl_access"] = (
-            capo_odb.types.zero_etl_access.deserialize_aws_json_1_0(
+            capo_odb.types.zero_etl_access._deserialize_aws_json_1_0(
                 data["zeroEtlAccess"]
             )
         )
     if data.get("s3Access") is not None:
         import capo_odb.types.s3_access
 
-        out["s3_access"] = capo_odb.types.s3_access.deserialize_aws_json_1_0(
+        out["s3_access"] = capo_odb.types.s3_access._deserialize_aws_json_1_0(
             data["s3Access"]
         )
     if data.get("stsAccess") is not None:
         import capo_odb.types.sts_access
 
-        out["sts_access"] = capo_odb.types.sts_access.deserialize_aws_json_1_0(
+        out["sts_access"] = capo_odb.types.sts_access._deserialize_aws_json_1_0(
             data["stsAccess"]
         )
     if data.get("kmsAccess") is not None:
         import capo_odb.types.kms_access
 
-        out["kms_access"] = capo_odb.types.kms_access.deserialize_aws_json_1_0(
+        out["kms_access"] = capo_odb.types.kms_access._deserialize_aws_json_1_0(
             data["kmsAccess"]
         )
     if data.get("crossRegionS3RestoreSourcesAccess") is not None:
         import capo_odb.types.cross_region_s3_restore_sources_access_list
 
         out["cross_region_s3_restore_sources_access"] = (
-            capo_odb.types.cross_region_s3_restore_sources_access_list.deserialize_aws_json_1_0(
+            capo_odb.types.cross_region_s3_restore_sources_access_list._deserialize_aws_json_1_0(
                 data["crossRegionS3RestoreSourcesAccess"]
             )
         )

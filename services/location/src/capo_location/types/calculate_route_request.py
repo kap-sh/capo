@@ -58,23 +58,23 @@ class CalculateRouteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalculateRouteRequest) -> dict:
+def _serialize_json(value: CalculateRouteRequest) -> dict:
     out: dict = {}
     import capo_location.types.position
 
-    out["DeparturePosition"] = capo_location.types.position.serialize_json(
+    out["DeparturePosition"] = capo_location.types.position._serialize_json(
         value["departure_position"]
     )
     import capo_location.types.position
 
-    out["DestinationPosition"] = capo_location.types.position.serialize_json(
+    out["DestinationPosition"] = capo_location.types.position._serialize_json(
         value["destination_position"]
     )
     if "waypoint_positions" in value:
         import capo_location.types.waypoint_position_list
 
         out["WaypointPositions"] = (
-            capo_location.types.waypoint_position_list.serialize_json(
+            capo_location.types.waypoint_position_list._serialize_json(
                 value["waypoint_positions"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: CalculateRouteRequest) -> dict:
     if "departure_time" in value:
         import capo_location.types.timestamp
 
-        out["DepartureTime"] = capo_location.types.timestamp.serialize_json(
+        out["DepartureTime"] = capo_location.types.timestamp._serialize_json(
             value["departure_time"]
         )
     if "depart_now" in value:
@@ -96,7 +96,7 @@ def serialize_json(value: CalculateRouteRequest) -> dict:
         import capo_location.types.calculate_route_car_mode_options
 
         out["CarModeOptions"] = (
-            capo_location.types.calculate_route_car_mode_options.serialize_json(
+            capo_location.types.calculate_route_car_mode_options._serialize_json(
                 value["car_mode_options"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_json(value: CalculateRouteRequest) -> dict:
         import capo_location.types.calculate_route_truck_mode_options
 
         out["TruckModeOptions"] = (
-            capo_location.types.calculate_route_truck_mode_options.serialize_json(
+            capo_location.types.calculate_route_truck_mode_options._serialize_json(
                 value["truck_mode_options"]
             )
         )
     if "arrival_time" in value:
         import capo_location.types.timestamp
 
-        out["ArrivalTime"] = capo_location.types.timestamp.serialize_json(
+        out["ArrivalTime"] = capo_location.types.timestamp._serialize_json(
             value["arrival_time"]
         )
     if "optimize_for" in value:
@@ -119,7 +119,7 @@ def serialize_json(value: CalculateRouteRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CalculateRouteRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "departure_position" in value:
         out["departure_position"] = "*** Sensitive Data Redacted ***"
@@ -129,7 +129,7 @@ def redact_sensitive(value: CalculateRouteRequest) -> dict[str, Any]:
         import capo_location.types.waypoint_position_list
 
         out["waypoint_positions"] = (
-            capo_location.types.waypoint_position_list.redact_sensitive(
+            capo_location.types.waypoint_position_list._redact_sensitive(
                 value["waypoint_positions"]
             )
         )
@@ -143,7 +143,7 @@ def redact_sensitive(value: CalculateRouteRequest) -> dict[str, Any]:
         import capo_location.types.calculate_route_car_mode_options
 
         out["car_mode_options"] = (
-            capo_location.types.calculate_route_car_mode_options.redact_sensitive(
+            capo_location.types.calculate_route_car_mode_options._redact_sensitive(
                 value["car_mode_options"]
             )
         )
@@ -151,7 +151,7 @@ def redact_sensitive(value: CalculateRouteRequest) -> dict[str, Any]:
         import capo_location.types.calculate_route_truck_mode_options
 
         out["truck_mode_options"] = (
-            capo_location.types.calculate_route_truck_mode_options.redact_sensitive(
+            capo_location.types.calculate_route_truck_mode_options._redact_sensitive(
                 value["truck_mode_options"]
             )
         )

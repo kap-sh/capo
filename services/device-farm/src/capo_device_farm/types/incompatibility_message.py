@@ -17,14 +17,14 @@ class IncompatibilityMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IncompatibilityMessage:
+def _deserialize_aws_json_1_1(data: dict) -> IncompatibilityMessage:
     out: IncompatibilityMessage = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("type") is not None:
         import capo_device_farm.types.device_attribute
 
-        out["type"] = capo_device_farm.types.device_attribute.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.device_attribute._deserialize_aws_json_1_1(
             data["type"]
         )
     return out

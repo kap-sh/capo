@@ -19,7 +19,7 @@ class Relationship(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Relationship) -> dict:
+def _serialize_json(value: Relationship) -> dict:
     out: dict = {}
     if "target_component_type_id" in value:
         out["targetComponentTypeId"] = value["target_component_type_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: Relationship) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Relationship:
+def _deserialize_json(data: dict) -> Relationship:
     out: Relationship = {}  # type: ignore[typeddict-item]
     if data.get("targetComponentTypeId") is not None:
         out["target_component_type_id"] = data["targetComponentTypeId"]

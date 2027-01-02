@@ -17,13 +17,13 @@ class BatchGetOfferOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetOfferOutput:
+def _deserialize_json(data: dict) -> BatchGetOfferOutput:
     out: BatchGetOfferOutput = {}  # type: ignore[typeddict-item]
     if data.get("offers") is not None:
         import capo_marketplace_discovery.types.batch_get_offer_result_list
 
         out["offers"] = (
-            capo_marketplace_discovery.types.batch_get_offer_result_list.deserialize_json(
+            capo_marketplace_discovery.types.batch_get_offer_result_list._deserialize_json(
                 data["offers"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetOfferOutput:
         import capo_marketplace_discovery.types.batch_get_error_list
 
         out["errors"] = (
-            capo_marketplace_discovery.types.batch_get_error_list.deserialize_json(
+            capo_marketplace_discovery.types.batch_get_error_list._deserialize_json(
                 data["errors"]
             )
         )

@@ -11,14 +11,14 @@ class MatchRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchRange) -> dict:
+def _serialize_json(value: MatchRange) -> dict:
     out: dict = {}
     out["start"] = value["start"]
     out["end"] = value["end"]
     return out
 
 
-def deserialize_json(data: dict) -> MatchRange:
+def _deserialize_json(data: dict) -> MatchRange:
     out: MatchRange = {}  # type: ignore[typeddict-item]
     if data.get("start") is not None:
         out["start"] = data["start"]

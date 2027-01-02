@@ -8,12 +8,12 @@ class DeleteEntityRecognizerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteEntityRecognizerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteEntityRecognizerResponse:
     out: DeleteEntityRecognizerResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteEntityRecognizerResponse:
+def _deserialize_cbor(data: dict) -> DeleteEntityRecognizerResponse:
     out: DeleteEntityRecognizerResponse = {}  # type: ignore[typeddict-item]
     return out

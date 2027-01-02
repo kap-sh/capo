@@ -6,9 +6,9 @@ SystemTableName: TypeAlias = Literal["ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemTableName) -> str:
+def _serialize_json(value: SystemTableName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SystemTableName:
+def _deserialize_json(data: str) -> SystemTableName:
     return cast(SystemTableName, data)

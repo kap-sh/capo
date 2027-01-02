@@ -11,7 +11,7 @@ PrefixListAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrefixListAssociationList:
+def _deserialize_json(data: list) -> PrefixListAssociationList:
     import capo_networkmanager.types.prefix_list_association
 
     out: PrefixListAssociationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PrefixListAssociationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.prefix_list_association.deserialize_json(item)
+            capo_networkmanager.types.prefix_list_association._deserialize_json(item)
         )
     return out

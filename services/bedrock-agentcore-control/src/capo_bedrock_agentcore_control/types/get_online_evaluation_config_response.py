@@ -72,7 +72,7 @@ class GetOnlineEvaluationConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
+def _deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
     out: GetOnlineEvaluationConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:
         out["online_evaluation_config_arn"] = data["onlineEvaluationConfigArn"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
     if data.get("rule") is not None:
         import capo_bedrock_agentcore_control.types.rule
 
-        out["rule"] = capo_bedrock_agentcore_control.types.rule.deserialize_json(
+        out["rule"] = capo_bedrock_agentcore_control.types.rule._deserialize_json(
             data["rule"]
         )
     else:
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.data_source_config
 
         out["data_source_config"] = (
-            capo_bedrock_agentcore_control.types.data_source_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.data_source_config._deserialize_json(
                 data["dataSourceConfig"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.evaluator_list
 
         out["evaluators"] = (
-            capo_bedrock_agentcore_control.types.evaluator_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluator_list._deserialize_json(
                 data["evaluators"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.insight_list
 
         out["insights"] = (
-            capo_bedrock_agentcore_control.types.insight_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.insight_list._deserialize_json(
                 data["insights"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.clustering_config
 
         out["clustering_config"] = (
-            capo_bedrock_agentcore_control.types.clustering_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.clustering_config._deserialize_json(
                 data["clusteringConfig"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.output_config
 
         out["output_config"] = (
-            capo_bedrock_agentcore_control.types.output_config.deserialize_json(
+            capo_bedrock_agentcore_control.types.output_config._deserialize_json(
                 data["outputConfig"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.online_evaluation_config_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.online_evaluation_config_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.online_evaluation_config_status._deserialize_json(
                 data["status"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.online_evaluation_execution_status
 
         out["execution_status"] = (
-            capo_bedrock_agentcore_control.types.online_evaluation_execution_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.online_evaluation_execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> GetOnlineEvaluationConfigResponse:
     return out
 
 
-def redact_sensitive(value: GetOnlineEvaluationConfigResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOnlineEvaluationConfigResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

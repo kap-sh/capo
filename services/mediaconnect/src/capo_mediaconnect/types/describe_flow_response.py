@@ -17,16 +17,16 @@ class DescribeFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFlowResponse:
+def _deserialize_json(data: dict) -> DescribeFlowResponse:
     out: DescribeFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("flow") is not None:
         import capo_mediaconnect.types.flow
 
-        out["flow"] = capo_mediaconnect.types.flow.deserialize_json(data["flow"])
+        out["flow"] = capo_mediaconnect.types.flow._deserialize_json(data["flow"])
     if data.get("messages") is not None:
         import capo_mediaconnect.types.messages
 
-        out["messages"] = capo_mediaconnect.types.messages.deserialize_json(
+        out["messages"] = capo_mediaconnect.types.messages._deserialize_json(
             data["messages"]
         )
     return out

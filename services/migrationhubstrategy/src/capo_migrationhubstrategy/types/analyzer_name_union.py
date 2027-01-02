@@ -38,7 +38,7 @@ AnalyzerNameUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyzerNameUnion:
+def _deserialize_json(data: dict) -> AnalyzerNameUnion:
     if data.get("binaryAnalyzerName") is not None:
         return {"binaryAnalyzerName": data["binaryAnalyzerName"]}
     elif data.get("runTimeAnalyzerName") is not None:

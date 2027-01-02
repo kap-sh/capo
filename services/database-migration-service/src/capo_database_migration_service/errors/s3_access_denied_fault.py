@@ -18,7 +18,7 @@ class S3AccessDeniedFault_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3AccessDeniedFault_:
+def _deserialize_aws_json_1_1(data: dict) -> S3AccessDeniedFault_:
     out: S3AccessDeniedFault_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -48,7 +48,7 @@ class S3AccessDeniedFault(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "S3AccessDeniedFault":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

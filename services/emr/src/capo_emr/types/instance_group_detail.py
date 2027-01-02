@@ -53,7 +53,7 @@ class InstanceGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceGroupDetail:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceGroupDetail:
     out: InstanceGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("InstanceGroupId") is not None:
         out["instance_group_id"] = data["InstanceGroupId"]
@@ -62,14 +62,14 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupDetail:
     if data.get("Market") is not None:
         import capo_emr.types.market_type
 
-        out["market"] = capo_emr.types.market_type.deserialize_aws_json_1_1(
+        out["market"] = capo_emr.types.market_type._deserialize_aws_json_1_1(
             data["Market"]
         )
     if data.get("InstanceRole") is not None:
         import capo_emr.types.instance_role_type
 
         out["instance_role"] = (
-            capo_emr.types.instance_role_type.deserialize_aws_json_1_1(
+            capo_emr.types.instance_role_type._deserialize_aws_json_1_1(
                 data["InstanceRole"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupDetail:
     if data.get("State") is not None:
         import capo_emr.types.instance_group_state
 
-        out["state"] = capo_emr.types.instance_group_state.deserialize_aws_json_1_1(
+        out["state"] = capo_emr.types.instance_group_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("LastStateChangeReason") is not None:
@@ -92,25 +92,25 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceGroupDetail:
     if data.get("CreationDateTime") is not None:
         import capo_emr.types.date
 
-        out["creation_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["creation_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreationDateTime"]
         )
     if data.get("StartDateTime") is not None:
         import capo_emr.types.date
 
-        out["start_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["start_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["StartDateTime"]
         )
     if data.get("ReadyDateTime") is not None:
         import capo_emr.types.date
 
-        out["ready_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["ready_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["ReadyDateTime"]
         )
     if data.get("EndDateTime") is not None:
         import capo_emr.types.date
 
-        out["end_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["end_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["EndDateTime"]
         )
     if data.get("CustomAmiId") is not None:

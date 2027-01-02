@@ -16,13 +16,13 @@ class FilterV2StringCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterV2StringCondition) -> dict:
+def _serialize_json(value: FilterV2StringCondition) -> dict:
     out: dict = {}
     if "comparison" in value:
         import capo_connect.types.filter_v2_string_condition_comparison_operator
 
         out["Comparison"] = (
-            capo_connect.types.filter_v2_string_condition_comparison_operator.serialize_json(
+            capo_connect.types.filter_v2_string_condition_comparison_operator._serialize_json(
                 value["comparison"]
             )
         )

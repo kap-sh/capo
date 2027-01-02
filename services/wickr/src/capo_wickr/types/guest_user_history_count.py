@@ -16,7 +16,7 @@ class GuestUserHistoryCount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuestUserHistoryCount:
+def _deserialize_json(data: dict) -> GuestUserHistoryCount:
     out: GuestUserHistoryCount = {}  # type: ignore[typeddict-item]
     if data.get("month") is not None:
         out["month"] = data["month"]

@@ -19,12 +19,12 @@ FindingScope: TypeAlias = FindingScopeSeriesMember | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FindingScope:
+def _deserialize_aws_json_1_1(data: dict) -> FindingScope:
     if data.get("Series") is not None:
         import capo_acm.types.series_finding_context
 
         return {
-            "Series": capo_acm.types.series_finding_context.deserialize_aws_json_1_1(
+            "Series": capo_acm.types.series_finding_context._deserialize_aws_json_1_1(
                 data["Series"]
             )
         }

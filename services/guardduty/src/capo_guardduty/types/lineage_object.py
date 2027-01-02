@@ -32,12 +32,12 @@ class LineageObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineageObject:
+def _deserialize_json(data: dict) -> LineageObject:
     out: LineageObject = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["start_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["start_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("namespacePid") is not None:

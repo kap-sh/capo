@@ -22,13 +22,13 @@ class ListOnPremisesInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOnPremisesInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListOnPremisesInstancesInput) -> dict:
     out: dict = {}
     if "registration_status" in value:
         import capo_codedeploy.types.registration_status
 
         out["registrationStatus"] = (
-            capo_codedeploy.types.registration_status.serialize_aws_json_1_1(
+            capo_codedeploy.types.registration_status._serialize_aws_json_1_1(
                 value["registration_status"]
             )
         )
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListOnPremisesInstancesInput) -> dict:
         import capo_codedeploy.types.tag_filter_list
 
         out["tagFilters"] = (
-            capo_codedeploy.types.tag_filter_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.tag_filter_list._serialize_aws_json_1_1(
                 value["tag_filters"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: ListOnPremisesInstancesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOnPremisesInstancesInput) -> dict:
+def _serialize_cbor(value: ListOnPremisesInstancesInput) -> dict:
     out: dict = {}
     if "registration_status" in value:
         import capo_codedeploy.types.registration_status
 
         out["registrationStatus"] = (
-            capo_codedeploy.types.registration_status.serialize_cbor(
+            capo_codedeploy.types.registration_status._serialize_cbor(
                 value["registration_status"]
             )
         )
     if "tag_filters" in value:
         import capo_codedeploy.types.tag_filter_list
 
-        out["tagFilters"] = capo_codedeploy.types.tag_filter_list.serialize_cbor(
+        out["tagFilters"] = capo_codedeploy.types.tag_filter_list._serialize_cbor(
             value["tag_filters"]
         )
     if "next_token" in value:

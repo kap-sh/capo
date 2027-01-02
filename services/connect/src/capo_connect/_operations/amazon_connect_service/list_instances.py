@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceException":
-            raise capo_connect.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_connect.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_connect.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_connect.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_instances_response.ListInstancesResponse:
     out: capo_connect.types.list_instances_response.ListInstancesResponse = (
-        capo_connect.types.list_instances_response.deserialize_json(
+        capo_connect.types.list_instances_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.list_instances_response.ListInstancesResponse:
     out: capo_connect.types.list_instances_response.ListInstancesResponse = (
-        capo_connect.types.list_instances_response.deserialize_json(
+        capo_connect.types.list_instances_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

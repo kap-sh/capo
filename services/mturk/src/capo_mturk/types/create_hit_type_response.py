@@ -14,7 +14,7 @@ class CreateHITTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateHITTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateHITTypeResponse:
     out: CreateHITTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("HITTypeId") is not None:
         out["hit_type_id"] = data["HITTypeId"]

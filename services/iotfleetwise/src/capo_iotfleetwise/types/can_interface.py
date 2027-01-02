@@ -22,7 +22,7 @@ class CanInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CanInterface) -> dict:
+def _serialize_aws_json_1_0(value: CanInterface) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "protocol_name" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: CanInterface) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CanInterface:
+def _deserialize_aws_json_1_0(data: dict) -> CanInterface:
     out: CanInterface = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

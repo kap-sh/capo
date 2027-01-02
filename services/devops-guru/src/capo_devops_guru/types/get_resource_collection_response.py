@@ -19,13 +19,13 @@ class GetResourceCollectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourceCollectionResponse:
+def _deserialize_json(data: dict) -> GetResourceCollectionResponse:
     out: GetResourceCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceCollection") is not None:
         import capo_devops_guru.types.resource_collection_filter
 
         out["resource_collection"] = (
-            capo_devops_guru.types.resource_collection_filter.deserialize_json(
+            capo_devops_guru.types.resource_collection_filter._deserialize_json(
                 data["ResourceCollection"]
             )
         )

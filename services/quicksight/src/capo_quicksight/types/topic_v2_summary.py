@@ -20,7 +20,7 @@ class TopicV2Summary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TopicV2Summary:
+def _deserialize_json(data: dict) -> TopicV2Summary:
     out: TopicV2Summary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

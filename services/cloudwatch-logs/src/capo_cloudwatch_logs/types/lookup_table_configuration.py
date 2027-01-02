@@ -28,7 +28,7 @@ class LookupTableConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LookupTableConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LookupTableConfiguration) -> dict:
     out: dict = {}
     out["tableName"] = value["table_name"]
     out["roleArn"] = value["role_arn"]
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: LookupTableConfiguration) -> dict:
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LookupTableConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LookupTableConfiguration:
     out: LookupTableConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("tableName") is not None:
         out["table_name"] = data["tableName"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> LookupTableConfiguration:
     if data.get("tags") is not None:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._deserialize_aws_json_1_1(
             data["tags"]
         )
     return out

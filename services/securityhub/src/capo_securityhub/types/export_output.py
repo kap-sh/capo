@@ -19,7 +19,7 @@ ExportOutput: TypeAlias = ExportOutputFindingsMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportOutput) -> dict:
+def _serialize_json(value: ExportOutput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExportOutput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ExportOutput) -> dict:
         import capo_securityhub.types.findings_output
 
         return {
-            "Findings": capo_securityhub.types.findings_output.serialize_json(
+            "Findings": capo_securityhub.types.findings_output._serialize_json(
                 value["Findings"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: ExportOutput) -> dict:
         raise SerializationError("ExportOutput: no variant present")
 
 
-def deserialize_json(data: dict) -> ExportOutput:
+def _deserialize_json(data: dict) -> ExportOutput:
     if data.get("Findings") is not None:
         import capo_securityhub.types.findings_output
 
         return {
-            "Findings": capo_securityhub.types.findings_output.deserialize_json(
+            "Findings": capo_securityhub.types.findings_output._deserialize_json(
                 data["Findings"]
             )
         }

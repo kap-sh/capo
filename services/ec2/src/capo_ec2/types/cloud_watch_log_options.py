@@ -27,7 +27,7 @@ class CloudWatchLogOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CloudWatchLogOptions:
+def _deserialize_ec2_query(el: Element) -> CloudWatchLogOptions:
     out: CloudWatchLogOptions = {}  # type: ignore[typeddict-item]
     child_log_enabled = el.find("logEnabled")
     if child_log_enabled is not None:

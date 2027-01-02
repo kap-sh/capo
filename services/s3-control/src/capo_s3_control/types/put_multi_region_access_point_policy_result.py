@@ -18,7 +18,7 @@ class PutMultiRegionAccessPointPolicyResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutMultiRegionAccessPointPolicyResult:
+def _deserialize_xml(el: Element) -> PutMultiRegionAccessPointPolicyResult:
     out: PutMultiRegionAccessPointPolicyResult = {}  # type: ignore[typeddict-item]
     child_request_token_arn = el.find("RequestTokenARN")
     if child_request_token_arn is not None:

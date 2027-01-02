@@ -14,7 +14,7 @@ class ConnectCaseFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectCaseFilter) -> dict:
+def _serialize_json(value: ConnectCaseFilter) -> dict:
     out: dict = {}
     if "case_id" in value:
         out["caseId"] = value["case_id"]

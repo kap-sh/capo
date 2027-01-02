@@ -33,45 +33,47 @@ class GetDataCatalogExportConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDataCatalogExportConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetDataCatalogExportConfigurationOutput:
     out: GetDataCatalogExportConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:
         import capo_glue.types.created_at
 
-        out["created_at"] = capo_glue.types.created_at.deserialize_aws_json_1_1(
+        out["created_at"] = capo_glue.types.created_at._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_glue.types.updated_at
 
-        out["updated_at"] = capo_glue.types.updated_at.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_glue.types.updated_at._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("S3TablesConfiguration") is not None:
         import capo_glue.types.s3_tables_configuration_result
 
         out["s3_tables_configuration"] = (
-            capo_glue.types.s3_tables_configuration_result.deserialize_aws_json_1_1(
+            capo_glue.types.s3_tables_configuration_result._deserialize_aws_json_1_1(
                 data["S3TablesConfiguration"]
             )
         )
     if data.get("Assets") is not None:
         import capo_glue.types.assets_export_result
 
-        out["assets"] = capo_glue.types.assets_export_result.deserialize_aws_json_1_1(
+        out["assets"] = capo_glue.types.assets_export_result._deserialize_aws_json_1_1(
             data["Assets"]
         )
     if data.get("Lineage") is not None:
         import capo_glue.types.lineage_export_result
 
-        out["lineage"] = capo_glue.types.lineage_export_result.deserialize_aws_json_1_1(
-            data["Lineage"]
+        out["lineage"] = (
+            capo_glue.types.lineage_export_result._deserialize_aws_json_1_1(
+                data["Lineage"]
+            )
         )
     if data.get("DataQuality") is not None:
         import capo_glue.types.data_quality_export_result
 
         out["data_quality"] = (
-            capo_glue.types.data_quality_export_result.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_export_result._deserialize_aws_json_1_1(
                 data["DataQuality"]
             )
         )

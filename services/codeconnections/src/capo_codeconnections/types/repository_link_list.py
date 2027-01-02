@@ -11,7 +11,7 @@ RepositoryLinkList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RepositoryLinkList:
+def _deserialize_aws_json_1_0(data: list) -> RepositoryLinkList:
     import capo_codeconnections.types.repository_link_info
 
     out: RepositoryLinkList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RepositoryLinkList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.repository_link_info.deserialize_aws_json_1_0(
+            capo_codeconnections.types.repository_link_info._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RepositoryLinkList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RepositoryLinkList:
+def _deserialize_cbor(data: list) -> RepositoryLinkList:
     import capo_codeconnections.types.repository_link_info
 
     out: RepositoryLinkList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> RepositoryLinkList:
         if item is None:
             continue
         out.append(
-            capo_codeconnections.types.repository_link_info.deserialize_cbor(item)
+            capo_codeconnections.types.repository_link_info._deserialize_cbor(item)
         )
     return out

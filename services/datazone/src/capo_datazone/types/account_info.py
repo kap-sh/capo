@@ -20,12 +20,12 @@ class AccountInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountInfo) -> dict:
+def _serialize_json(value: AccountInfo) -> dict:
     out: dict = {}
     out["awsAccountId"] = value["aws_account_id"]
     import capo_datazone.types.aws_region_list
 
-    out["supportedRegions"] = capo_datazone.types.aws_region_list.serialize_json(
+    out["supportedRegions"] = capo_datazone.types.aws_region_list._serialize_json(
         value["supported_regions"]
     )
     if "aws_account_name" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: AccountInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AccountInfo:
+def _deserialize_json(data: dict) -> AccountInfo:
     out: AccountInfo = {}  # type: ignore[typeddict-item]
     if data.get("awsAccountId") is not None:
         out["aws_account_id"] = data["awsAccountId"]
@@ -42,8 +42,10 @@ def deserialize_json(data: dict) -> AccountInfo:
     if data.get("supportedRegions") is not None:
         import capo_datazone.types.aws_region_list
 
-        out["supported_regions"] = capo_datazone.types.aws_region_list.deserialize_json(
-            data["supportedRegions"]
+        out["supported_regions"] = (
+            capo_datazone.types.aws_region_list._deserialize_json(
+                data["supportedRegions"]
+            )
         )
     else:
         out["supported_regions"] = []
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> AccountInfo:
     return out
 
 
-def redact_sensitive(value: AccountInfo) -> dict[str, Any]:
+def _redact_sensitive(value: AccountInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "aws_account_name" in value:
         out["aws_account_name"] = "*** Sensitive Data Redacted ***"

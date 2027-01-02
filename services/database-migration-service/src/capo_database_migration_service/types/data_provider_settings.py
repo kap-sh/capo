@@ -85,7 +85,7 @@ DataProviderSettings: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
+def _serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataProviderSettings: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.redshift_data_provider_settings
 
         return {
-            "RedshiftSettings": capo_database_migration_service.types.redshift_data_provider_settings.serialize_aws_json_1_1(
+            "RedshiftSettings": capo_database_migration_service.types.redshift_data_provider_settings._serialize_aws_json_1_1(
                 value["RedshiftSettings"]
             )
         }
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.postgre_sql_data_provider_settings
 
         return {
-            "PostgreSqlSettings": capo_database_migration_service.types.postgre_sql_data_provider_settings.serialize_aws_json_1_1(
+            "PostgreSqlSettings": capo_database_migration_service.types.postgre_sql_data_provider_settings._serialize_aws_json_1_1(
                 value["PostgreSqlSettings"]
             )
         }
@@ -110,7 +110,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.my_sql_data_provider_settings
 
         return {
-            "MySqlSettings": capo_database_migration_service.types.my_sql_data_provider_settings.serialize_aws_json_1_1(
+            "MySqlSettings": capo_database_migration_service.types.my_sql_data_provider_settings._serialize_aws_json_1_1(
                 value["MySqlSettings"]
             )
         }
@@ -118,7 +118,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.oracle_data_provider_settings
 
         return {
-            "OracleSettings": capo_database_migration_service.types.oracle_data_provider_settings.serialize_aws_json_1_1(
+            "OracleSettings": capo_database_migration_service.types.oracle_data_provider_settings._serialize_aws_json_1_1(
                 value["OracleSettings"]
             )
         }
@@ -126,7 +126,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.sybase_ase_data_provider_settings
 
         return {
-            "SybaseAseSettings": capo_database_migration_service.types.sybase_ase_data_provider_settings.serialize_aws_json_1_1(
+            "SybaseAseSettings": capo_database_migration_service.types.sybase_ase_data_provider_settings._serialize_aws_json_1_1(
                 value["SybaseAseSettings"]
             )
         }
@@ -134,7 +134,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.microsoft_sql_server_data_provider_settings
 
         return {
-            "MicrosoftSqlServerSettings": capo_database_migration_service.types.microsoft_sql_server_data_provider_settings.serialize_aws_json_1_1(
+            "MicrosoftSqlServerSettings": capo_database_migration_service.types.microsoft_sql_server_data_provider_settings._serialize_aws_json_1_1(
                 value["MicrosoftSqlServerSettings"]
             )
         }
@@ -142,7 +142,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.doc_db_data_provider_settings
 
         return {
-            "DocDbSettings": capo_database_migration_service.types.doc_db_data_provider_settings.serialize_aws_json_1_1(
+            "DocDbSettings": capo_database_migration_service.types.doc_db_data_provider_settings._serialize_aws_json_1_1(
                 value["DocDbSettings"]
             )
         }
@@ -150,7 +150,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.maria_db_data_provider_settings
 
         return {
-            "MariaDbSettings": capo_database_migration_service.types.maria_db_data_provider_settings.serialize_aws_json_1_1(
+            "MariaDbSettings": capo_database_migration_service.types.maria_db_data_provider_settings._serialize_aws_json_1_1(
                 value["MariaDbSettings"]
             )
         }
@@ -158,7 +158,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.ibm_db2_luw_data_provider_settings
 
         return {
-            "IbmDb2LuwSettings": capo_database_migration_service.types.ibm_db2_luw_data_provider_settings.serialize_aws_json_1_1(
+            "IbmDb2LuwSettings": capo_database_migration_service.types.ibm_db2_luw_data_provider_settings._serialize_aws_json_1_1(
                 value["IbmDb2LuwSettings"]
             )
         }
@@ -166,7 +166,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.ibm_db2z_os_data_provider_settings
 
         return {
-            "IbmDb2zOsSettings": capo_database_migration_service.types.ibm_db2z_os_data_provider_settings.serialize_aws_json_1_1(
+            "IbmDb2zOsSettings": capo_database_migration_service.types.ibm_db2z_os_data_provider_settings._serialize_aws_json_1_1(
                 value["IbmDb2zOsSettings"]
             )
         }
@@ -174,7 +174,7 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         import capo_database_migration_service.types.mongo_db_data_provider_settings
 
         return {
-            "MongoDbSettings": capo_database_migration_service.types.mongo_db_data_provider_settings.serialize_aws_json_1_1(
+            "MongoDbSettings": capo_database_migration_service.types.mongo_db_data_provider_settings._serialize_aws_json_1_1(
                 value["MongoDbSettings"]
             )
         }
@@ -182,12 +182,12 @@ def serialize_aws_json_1_1(value: DataProviderSettings) -> dict:
         raise SerializationError("DataProviderSettings: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
     if data.get("RedshiftSettings") is not None:
         import capo_database_migration_service.types.redshift_data_provider_settings
 
         return {
-            "RedshiftSettings": capo_database_migration_service.types.redshift_data_provider_settings.deserialize_aws_json_1_1(
+            "RedshiftSettings": capo_database_migration_service.types.redshift_data_provider_settings._deserialize_aws_json_1_1(
                 data["RedshiftSettings"]
             )
         }
@@ -195,7 +195,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.postgre_sql_data_provider_settings
 
         return {
-            "PostgreSqlSettings": capo_database_migration_service.types.postgre_sql_data_provider_settings.deserialize_aws_json_1_1(
+            "PostgreSqlSettings": capo_database_migration_service.types.postgre_sql_data_provider_settings._deserialize_aws_json_1_1(
                 data["PostgreSqlSettings"]
             )
         }
@@ -203,7 +203,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.my_sql_data_provider_settings
 
         return {
-            "MySqlSettings": capo_database_migration_service.types.my_sql_data_provider_settings.deserialize_aws_json_1_1(
+            "MySqlSettings": capo_database_migration_service.types.my_sql_data_provider_settings._deserialize_aws_json_1_1(
                 data["MySqlSettings"]
             )
         }
@@ -211,7 +211,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.oracle_data_provider_settings
 
         return {
-            "OracleSettings": capo_database_migration_service.types.oracle_data_provider_settings.deserialize_aws_json_1_1(
+            "OracleSettings": capo_database_migration_service.types.oracle_data_provider_settings._deserialize_aws_json_1_1(
                 data["OracleSettings"]
             )
         }
@@ -219,7 +219,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.sybase_ase_data_provider_settings
 
         return {
-            "SybaseAseSettings": capo_database_migration_service.types.sybase_ase_data_provider_settings.deserialize_aws_json_1_1(
+            "SybaseAseSettings": capo_database_migration_service.types.sybase_ase_data_provider_settings._deserialize_aws_json_1_1(
                 data["SybaseAseSettings"]
             )
         }
@@ -227,7 +227,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.microsoft_sql_server_data_provider_settings
 
         return {
-            "MicrosoftSqlServerSettings": capo_database_migration_service.types.microsoft_sql_server_data_provider_settings.deserialize_aws_json_1_1(
+            "MicrosoftSqlServerSettings": capo_database_migration_service.types.microsoft_sql_server_data_provider_settings._deserialize_aws_json_1_1(
                 data["MicrosoftSqlServerSettings"]
             )
         }
@@ -235,7 +235,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.doc_db_data_provider_settings
 
         return {
-            "DocDbSettings": capo_database_migration_service.types.doc_db_data_provider_settings.deserialize_aws_json_1_1(
+            "DocDbSettings": capo_database_migration_service.types.doc_db_data_provider_settings._deserialize_aws_json_1_1(
                 data["DocDbSettings"]
             )
         }
@@ -243,7 +243,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.maria_db_data_provider_settings
 
         return {
-            "MariaDbSettings": capo_database_migration_service.types.maria_db_data_provider_settings.deserialize_aws_json_1_1(
+            "MariaDbSettings": capo_database_migration_service.types.maria_db_data_provider_settings._deserialize_aws_json_1_1(
                 data["MariaDbSettings"]
             )
         }
@@ -251,7 +251,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.ibm_db2_luw_data_provider_settings
 
         return {
-            "IbmDb2LuwSettings": capo_database_migration_service.types.ibm_db2_luw_data_provider_settings.deserialize_aws_json_1_1(
+            "IbmDb2LuwSettings": capo_database_migration_service.types.ibm_db2_luw_data_provider_settings._deserialize_aws_json_1_1(
                 data["IbmDb2LuwSettings"]
             )
         }
@@ -259,7 +259,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.ibm_db2z_os_data_provider_settings
 
         return {
-            "IbmDb2zOsSettings": capo_database_migration_service.types.ibm_db2z_os_data_provider_settings.deserialize_aws_json_1_1(
+            "IbmDb2zOsSettings": capo_database_migration_service.types.ibm_db2z_os_data_provider_settings._deserialize_aws_json_1_1(
                 data["IbmDb2zOsSettings"]
             )
         }
@@ -267,7 +267,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProviderSettings:
         import capo_database_migration_service.types.mongo_db_data_provider_settings
 
         return {
-            "MongoDbSettings": capo_database_migration_service.types.mongo_db_data_provider_settings.deserialize_aws_json_1_1(
+            "MongoDbSettings": capo_database_migration_service.types.mongo_db_data_provider_settings._deserialize_aws_json_1_1(
                 data["MongoDbSettings"]
             )
         }

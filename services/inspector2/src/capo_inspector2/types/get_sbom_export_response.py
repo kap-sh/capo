@@ -38,7 +38,7 @@ class GetSbomExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSbomExportResponse:
+def _deserialize_json(data: dict) -> GetSbomExportResponse:
     out: GetSbomExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> GetSbomExportResponse:
     if data.get("s3Destination") is not None:
         import capo_inspector2.types.destination
 
-        out["s3_destination"] = capo_inspector2.types.destination.deserialize_json(
+        out["s3_destination"] = capo_inspector2.types.destination._deserialize_json(
             data["s3Destination"]
         )
     if data.get("filterCriteria") is not None:
         import capo_inspector2.types.resource_filter_criteria
 
         out["filter_criteria"] = (
-            capo_inspector2.types.resource_filter_criteria.deserialize_json(
+            capo_inspector2.types.resource_filter_criteria._deserialize_json(
                 data["filterCriteria"]
             )
         )

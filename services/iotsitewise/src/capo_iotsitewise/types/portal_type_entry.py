@@ -14,23 +14,23 @@ class PortalTypeEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalTypeEntry) -> dict:
+def _serialize_json(value: PortalTypeEntry) -> dict:
     out: dict = {}
     if "portal_tools" in value:
         import capo_iotsitewise.types.portal_tools
 
-        out["portalTools"] = capo_iotsitewise.types.portal_tools.serialize_json(
+        out["portalTools"] = capo_iotsitewise.types.portal_tools._serialize_json(
             value["portal_tools"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PortalTypeEntry:
+def _deserialize_json(data: dict) -> PortalTypeEntry:
     out: PortalTypeEntry = {}  # type: ignore[typeddict-item]
     if data.get("portalTools") is not None:
         import capo_iotsitewise.types.portal_tools
 
-        out["portal_tools"] = capo_iotsitewise.types.portal_tools.deserialize_json(
+        out["portal_tools"] = capo_iotsitewise.types.portal_tools._deserialize_json(
             data["portalTools"]
         )
     return out

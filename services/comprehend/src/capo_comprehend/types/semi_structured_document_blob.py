@@ -7,10 +7,10 @@ SemiStructuredDocumentBlob: TypeAlias = bytes
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SemiStructuredDocumentBlob) -> str:
+def _serialize_aws_json_1_1(value: SemiStructuredDocumentBlob) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SemiStructuredDocumentBlob) -> SemiStructuredDocumentBlob:
+def _serialize_cbor(value: SemiStructuredDocumentBlob) -> SemiStructuredDocumentBlob:
     return value

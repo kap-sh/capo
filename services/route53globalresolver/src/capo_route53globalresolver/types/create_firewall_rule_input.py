@@ -70,12 +70,12 @@ class CreateFirewallRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFirewallRuleInput) -> dict:
+def _serialize_json(value: CreateFirewallRuleInput) -> dict:
     out: dict = {}
     import capo_route53globalresolver.types.firewall_rule_action
 
     out["action"] = (
-        capo_route53globalresolver.types.firewall_rule_action.serialize_json(
+        capo_route53globalresolver.types.firewall_rule_action._serialize_json(
             value["action"]
         )
     )
@@ -83,7 +83,7 @@ def serialize_json(value: CreateFirewallRuleInput) -> dict:
         import capo_route53globalresolver.types.block_override_dns_query_type
 
         out["blockOverrideDnsType"] = (
-            capo_route53globalresolver.types.block_override_dns_query_type.serialize_json(
+            capo_route53globalresolver.types.block_override_dns_query_type._serialize_json(
                 value["block_override_dns_type"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: CreateFirewallRuleInput) -> dict:
         import capo_route53globalresolver.types.firewall_block_response
 
         out["blockResponse"] = (
-            capo_route53globalresolver.types.firewall_block_response.serialize_json(
+            capo_route53globalresolver.types.firewall_block_response._serialize_json(
                 value["block_response"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: CreateFirewallRuleInput) -> dict:
         import capo_route53globalresolver.types.confidence_threshold
 
         out["confidenceThreshold"] = (
-            capo_route53globalresolver.types.confidence_threshold.serialize_json(
+            capo_route53globalresolver.types.confidence_threshold._serialize_json(
                 value["confidence_threshold"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: CreateFirewallRuleInput) -> dict:
         import capo_route53globalresolver.types.dns_advanced_protection
 
         out["dnsAdvancedProtection"] = (
-            capo_route53globalresolver.types.dns_advanced_protection.serialize_json(
+            capo_route53globalresolver.types.dns_advanced_protection._serialize_json(
                 value["dns_advanced_protection"]
             )
         )

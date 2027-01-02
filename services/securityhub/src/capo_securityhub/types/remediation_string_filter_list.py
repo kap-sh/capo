@@ -11,12 +11,12 @@ RemediationStringFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationStringFilterList) -> list:
+def _serialize_json(value: RemediationStringFilterList) -> list:
     import capo_securityhub.types.remediation_string_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.remediation_string_filter.serialize_json(item)
+            capo_securityhub.types.remediation_string_filter._serialize_json(item)
         )
     return out

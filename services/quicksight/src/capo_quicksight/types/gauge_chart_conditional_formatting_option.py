@@ -21,13 +21,13 @@ class GaugeChartConditionalFormattingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GaugeChartConditionalFormattingOption) -> dict:
+def _serialize_json(value: GaugeChartConditionalFormattingOption) -> dict:
     out: dict = {}
     if "primary_value" in value:
         import capo_quicksight.types.gauge_chart_primary_value_conditional_formatting
 
         out["PrimaryValue"] = (
-            capo_quicksight.types.gauge_chart_primary_value_conditional_formatting.serialize_json(
+            capo_quicksight.types.gauge_chart_primary_value_conditional_formatting._serialize_json(
                 value["primary_value"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: GaugeChartConditionalFormattingOption) -> dict:
         import capo_quicksight.types.gauge_chart_arc_conditional_formatting
 
         out["Arc"] = (
-            capo_quicksight.types.gauge_chart_arc_conditional_formatting.serialize_json(
+            capo_quicksight.types.gauge_chart_arc_conditional_formatting._serialize_json(
                 value["arc"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GaugeChartConditionalFormattingOption:
+def _deserialize_json(data: dict) -> GaugeChartConditionalFormattingOption:
     out: GaugeChartConditionalFormattingOption = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryValue") is not None:
         import capo_quicksight.types.gauge_chart_primary_value_conditional_formatting
 
         out["primary_value"] = (
-            capo_quicksight.types.gauge_chart_primary_value_conditional_formatting.deserialize_json(
+            capo_quicksight.types.gauge_chart_primary_value_conditional_formatting._deserialize_json(
                 data["PrimaryValue"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> GaugeChartConditionalFormattingOption:
         import capo_quicksight.types.gauge_chart_arc_conditional_formatting
 
         out["arc"] = (
-            capo_quicksight.types.gauge_chart_arc_conditional_formatting.deserialize_json(
+            capo_quicksight.types.gauge_chart_arc_conditional_formatting._deserialize_json(
                 data["Arc"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GaugeChartConditionalFormattingOption) -> dict[str, Any]:
+def _redact_sensitive(value: GaugeChartConditionalFormattingOption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_value" in value:
         import capo_quicksight.types.gauge_chart_primary_value_conditional_formatting
 
         out["primary_value"] = (
-            capo_quicksight.types.gauge_chart_primary_value_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.gauge_chart_primary_value_conditional_formatting._redact_sensitive(
                 value["primary_value"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: GaugeChartConditionalFormattingOption) -> dict[str, 
         import capo_quicksight.types.gauge_chart_arc_conditional_formatting
 
         out["arc"] = (
-            capo_quicksight.types.gauge_chart_arc_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.gauge_chart_arc_conditional_formatting._redact_sensitive(
                 value["arc"]
             )
         )

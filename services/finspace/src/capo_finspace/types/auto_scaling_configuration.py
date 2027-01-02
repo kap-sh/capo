@@ -35,7 +35,7 @@ class AutoScalingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingConfiguration) -> dict:
+def _serialize_json(value: AutoScalingConfiguration) -> dict:
     out: dict = {}
     if "min_node_count" in value:
         out["minNodeCount"] = value["min_node_count"]
@@ -45,7 +45,7 @@ def serialize_json(value: AutoScalingConfiguration) -> dict:
         import capo_finspace.types.auto_scaling_metric
 
         out["autoScalingMetric"] = (
-            capo_finspace.types.auto_scaling_metric.serialize_json(
+            capo_finspace.types.auto_scaling_metric._serialize_json(
                 value["auto_scaling_metric"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: AutoScalingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoScalingConfiguration:
+def _deserialize_json(data: dict) -> AutoScalingConfiguration:
     out: AutoScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("minNodeCount") is not None:
         out["min_node_count"] = data["minNodeCount"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> AutoScalingConfiguration:
         import capo_finspace.types.auto_scaling_metric
 
         out["auto_scaling_metric"] = (
-            capo_finspace.types.auto_scaling_metric.deserialize_json(
+            capo_finspace.types.auto_scaling_metric._deserialize_json(
                 data["autoScalingMetric"]
             )
         )

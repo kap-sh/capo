@@ -19,13 +19,13 @@ class ListJobParameterDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJobParameterDefinitionsResponse:
+def _deserialize_json(data: dict) -> ListJobParameterDefinitionsResponse:
     out: ListJobParameterDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobParameterDefinitions") is not None:
         import capo_deadline.types.job_parameter_definitions
 
         out["job_parameter_definitions"] = (
-            capo_deadline.types.job_parameter_definitions.deserialize_json(
+            capo_deadline.types.job_parameter_definitions._deserialize_json(
                 data["jobParameterDefinitions"]
             )
         )

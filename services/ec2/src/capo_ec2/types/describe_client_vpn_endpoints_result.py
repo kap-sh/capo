@@ -19,14 +19,16 @@ class DescribeClientVpnEndpointsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeClientVpnEndpointsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeClientVpnEndpointsResult:
     out: DescribeClientVpnEndpointsResult = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoints = el.find("clientVpnEndpoint")
     if child_client_vpn_endpoints is not None:
         import capo_ec2.types.endpoint_set
 
-        out["client_vpn_endpoints"] = capo_ec2.types.endpoint_set.deserialize_ec2_query(
-            child_client_vpn_endpoints
+        out["client_vpn_endpoints"] = (
+            capo_ec2.types.endpoint_set._deserialize_ec2_query(
+                child_client_vpn_endpoints
+            )
         )
     child_next_token = el.find("nextToken")
     if child_next_token is not None:

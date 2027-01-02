@@ -22,13 +22,13 @@ class ResourceInUseException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceInUseException_:
+def _deserialize_json(data: dict) -> ResourceInUseException_:
     out: ResourceInUseException_ = {}  # type: ignore[typeddict-item]
     if data.get("referenceType") is not None:
         import capo_lex_model_building_service.types.reference_type
 
         out["reference_type"] = (
-            capo_lex_model_building_service.types.reference_type.deserialize_json(
+            capo_lex_model_building_service.types.reference_type._deserialize_json(
                 data["referenceType"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ResourceInUseException_:
         import capo_lex_model_building_service.types.resource_reference
 
         out["example_reference"] = (
-            capo_lex_model_building_service.types.resource_reference.deserialize_json(
+            capo_lex_model_building_service.types.resource_reference._deserialize_json(
                 data["exampleReference"]
             )
         )
@@ -66,7 +66,7 @@ class ResourceInUseException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceInUseException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

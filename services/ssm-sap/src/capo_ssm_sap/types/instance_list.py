@@ -9,5 +9,5 @@ InstanceList: TypeAlias = list["capo_ssm_sap.types.instance_id.InstanceId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceList) -> list:
+def _serialize_json(value: InstanceList) -> list:
     return list(value)

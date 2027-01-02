@@ -29,7 +29,7 @@ class GetAccountPlanStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAccountPlanStateResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetAccountPlanStateResponse:
     out: GetAccountPlanStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAccountPlanStateResponse:
         import capo_freetier.types.account_plan_type
 
         out["account_plan_type"] = (
-            capo_freetier.types.account_plan_type.deserialize_aws_json_1_0(
+            capo_freetier.types.account_plan_type._deserialize_aws_json_1_0(
                 data["accountPlanType"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAccountPlanStateResponse:
         import capo_freetier.types.account_plan_status
 
         out["account_plan_status"] = (
-            capo_freetier.types.account_plan_status.deserialize_aws_json_1_0(
+            capo_freetier.types.account_plan_status._deserialize_aws_json_1_0(
                 data["accountPlanStatus"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetAccountPlanStateResponse:
         import capo_freetier.types.monetary_amount
 
         out["account_plan_remaining_credits"] = (
-            capo_freetier.types.monetary_amount.deserialize_aws_json_1_0(
+            capo_freetier.types.monetary_amount._deserialize_aws_json_1_0(
                 data["accountPlanRemainingCredits"]
             )
         )

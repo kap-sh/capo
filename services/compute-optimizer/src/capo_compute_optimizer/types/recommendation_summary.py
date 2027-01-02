@@ -48,13 +48,13 @@ class RecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:
         import capo_compute_optimizer.types.summaries
 
         out["summaries"] = (
-            capo_compute_optimizer.types.summaries.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.summaries._deserialize_aws_json_1_0(
                 data["summaries"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.idle_summaries
 
         out["idle_summaries"] = (
-            capo_compute_optimizer.types.idle_summaries.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_summaries._deserialize_aws_json_1_0(
                 data["idleSummaries"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.recommendation_source_type
 
         out["recommendation_resource_type"] = (
-            capo_compute_optimizer.types.recommendation_source_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_source_type._deserialize_aws_json_1_0(
                 data["recommendationResourceType"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_aws_json_1_0(
                 data["savingsOpportunity"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["idle_savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_aws_json_1_0(
                 data["idleSavingsOpportunity"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["aggregated_savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_aws_json_1_0(
                 data["aggregatedSavingsOpportunity"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.current_performance_risk_ratings
 
         out["current_performance_risk_ratings"] = (
-            capo_compute_optimizer.types.current_performance_risk_ratings.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.current_performance_risk_ratings._deserialize_aws_json_1_0(
                 data["currentPerformanceRiskRatings"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.inferred_workload_savings
 
         out["inferred_workload_savings"] = (
-            capo_compute_optimizer.types.inferred_workload_savings.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.inferred_workload_savings._deserialize_aws_json_1_0(
                 data["inferredWorkloadSavings"]
             )
         )
@@ -120,19 +120,19 @@ def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecommendationSummary:
+def _deserialize_cbor(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("summaries") is not None:
         import capo_compute_optimizer.types.summaries
 
-        out["summaries"] = capo_compute_optimizer.types.summaries.deserialize_cbor(
+        out["summaries"] = capo_compute_optimizer.types.summaries._deserialize_cbor(
             data["summaries"]
         )
     if data.get("idleSummaries") is not None:
         import capo_compute_optimizer.types.idle_summaries
 
         out["idle_summaries"] = (
-            capo_compute_optimizer.types.idle_summaries.deserialize_cbor(
+            capo_compute_optimizer.types.idle_summaries._deserialize_cbor(
                 data["idleSummaries"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_cbor(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.recommendation_source_type
 
         out["recommendation_resource_type"] = (
-            capo_compute_optimizer.types.recommendation_source_type.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_source_type._deserialize_cbor(
                 data["recommendationResourceType"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_cbor(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_cbor(
                 data["savingsOpportunity"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["idle_savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_cbor(
                 data["idleSavingsOpportunity"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_cbor(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["aggregated_savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_cbor(
                 data["aggregatedSavingsOpportunity"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_cbor(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.current_performance_risk_ratings
 
         out["current_performance_risk_ratings"] = (
-            capo_compute_optimizer.types.current_performance_risk_ratings.deserialize_cbor(
+            capo_compute_optimizer.types.current_performance_risk_ratings._deserialize_cbor(
                 data["currentPerformanceRiskRatings"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_cbor(data: dict) -> RecommendationSummary:
         import capo_compute_optimizer.types.inferred_workload_savings
 
         out["inferred_workload_savings"] = (
-            capo_compute_optimizer.types.inferred_workload_savings.deserialize_cbor(
+            capo_compute_optimizer.types.inferred_workload_savings._deserialize_cbor(
                 data["inferredWorkloadSavings"]
             )
         )

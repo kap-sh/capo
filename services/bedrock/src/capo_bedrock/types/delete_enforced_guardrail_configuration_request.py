@@ -14,6 +14,6 @@ class DeleteEnforcedGuardrailConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteEnforcedGuardrailConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteEnforcedGuardrailConfigurationRequest) -> dict:
     out: dict = {}
     return out

@@ -13,7 +13,7 @@ class ResourceUtilization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceUtilization:
+def _deserialize_json(data: dict) -> ResourceUtilization:
     out: ResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("vCPUHour") is not None:
         out["v_cpu_hour"] = float(data["vCPUHour"])

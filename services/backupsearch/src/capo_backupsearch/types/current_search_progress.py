@@ -13,7 +13,7 @@ class CurrentSearchProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CurrentSearchProgress:
+def _deserialize_json(data: dict) -> CurrentSearchProgress:
     out: CurrentSearchProgress = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointsScannedCount") is not None:
         out["recovery_points_scanned_count"] = data["RecoveryPointsScannedCount"]

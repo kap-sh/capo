@@ -24,18 +24,18 @@ class ApplianceNetworkConfigurationForCreate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplianceNetworkConfigurationForCreate) -> dict:
+def _serialize_json(value: ApplianceNetworkConfigurationForCreate) -> dict:
     out: dict = {}
     out["SubnetGateway"] = value["subnet_gateway"]
     out["SubnetMask"] = value["subnet_mask"]
     import capo_backup_external.types.string_list
 
-    out["DnsServers"] = capo_backup_external.types.string_list.serialize_json(
+    out["DnsServers"] = capo_backup_external.types.string_list._serialize_json(
         value["dns_servers"]
     )
     import capo_backup_external.types.string_list
 
-    out["NtpServers"] = capo_backup_external.types.string_list.serialize_json(
+    out["NtpServers"] = capo_backup_external.types.string_list._serialize_json(
         value["ntp_servers"]
     )
     if "domain_name" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: ApplianceNetworkConfigurationForCreate) -> dict:
     if "search_domains" in value:
         import capo_backup_external.types.string_list
 
-        out["SearchDomains"] = capo_backup_external.types.string_list.serialize_json(
+        out["SearchDomains"] = capo_backup_external.types.string_list._serialize_json(
             value["search_domains"]
         )
     return out

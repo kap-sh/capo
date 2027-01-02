@@ -16,7 +16,7 @@ class EvaluationParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationParameters) -> dict:
+def _serialize_aws_json_1_1(value: EvaluationParameters) -> dict:
     out: dict = {}
     if "number_of_backtest_windows" in value:
         out["NumberOfBacktestWindows"] = value["number_of_backtest_windows"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: EvaluationParameters) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EvaluationParameters:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationParameters:
     out: EvaluationParameters = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfBacktestWindows") is not None:
         out["number_of_backtest_windows"] = data["NumberOfBacktestWindows"]

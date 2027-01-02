@@ -11,7 +11,7 @@ Failures: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Failures:
+def _deserialize_json(data: list) -> Failures:
     import capo_customer_profiles.types.profile_query_failures
 
     out: Failures = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> Failures:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.profile_query_failures.deserialize_json(item)
+            capo_customer_profiles.types.profile_query_failures._deserialize_json(item)
         )
     return out

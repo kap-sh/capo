@@ -14,12 +14,12 @@ class ListPricingRulesFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPricingRulesFilter) -> dict:
+def _serialize_json(value: ListPricingRulesFilter) -> dict:
     out: dict = {}
     if "arns" in value:
         import capo_billingconductor.types.pricing_rule_arns
 
-        out["Arns"] = capo_billingconductor.types.pricing_rule_arns.serialize_json(
+        out["Arns"] = capo_billingconductor.types.pricing_rule_arns._serialize_json(
             value["arns"]
         )
     return out

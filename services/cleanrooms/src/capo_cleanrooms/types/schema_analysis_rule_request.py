@@ -17,10 +17,12 @@ class SchemaAnalysisRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaAnalysisRuleRequest) -> dict:
+def _serialize_json(value: SchemaAnalysisRuleRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_cleanrooms.types.analysis_rule_type
 
-    out["type"] = capo_cleanrooms.types.analysis_rule_type.serialize_json(value["type"])
+    out["type"] = capo_cleanrooms.types.analysis_rule_type._serialize_json(
+        value["type"]
+    )
     return out

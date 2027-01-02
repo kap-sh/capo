@@ -13,11 +13,11 @@ TransitGatewayAttachmentNatGatewaySupportState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> TransitGatewayAttachmentNatGatewaySupportState:
+def _from_ec2_query_text(text: str) -> TransitGatewayAttachmentNatGatewaySupportState:
     return cast(TransitGatewayAttachmentNatGatewaySupportState, text)
 
 
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> TransitGatewayAttachmentNatGatewaySupportState:
-    return from_ec2_query_text(el.text or "")
+    return _from_ec2_query_text(el.text or "")

@@ -14,12 +14,12 @@ class StartCommitmentPurchaseAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartCommitmentPurchaseAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartCommitmentPurchaseAnalysisRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.commitment_purchase_analysis_configuration
 
     out["CommitmentPurchaseAnalysisConfiguration"] = (
-        capo_cost_explorer.types.commitment_purchase_analysis_configuration.serialize_aws_json_1_1(
+        capo_cost_explorer.types.commitment_purchase_analysis_configuration._serialize_aws_json_1_1(
             value["commitment_purchase_analysis_configuration"]
         )
     )

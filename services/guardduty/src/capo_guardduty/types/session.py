@@ -22,20 +22,20 @@ class Session(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Session:
+def _deserialize_json(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:
         out["uid"] = data["uid"]
     if data.get("mfaStatus") is not None:
         import capo_guardduty.types.mfa_status
 
-        out["mfa_status"] = capo_guardduty.types.mfa_status.deserialize_json(
+        out["mfa_status"] = capo_guardduty.types.mfa_status._deserialize_json(
             data["mfaStatus"]
         )
     if data.get("createdTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["created_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["created_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["createdTime"]
         )
     if data.get("issuer") is not None:

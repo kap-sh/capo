@@ -19,7 +19,7 @@ class GetEnrollmentStatusesForOrganizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> GetEnrollmentStatusesForOrganizationResponse:
     out: GetEnrollmentStatusesForOrganizationResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(
         import capo_compute_optimizer.types.account_enrollment_statuses
 
         out["account_enrollment_statuses"] = (
-            capo_compute_optimizer.types.account_enrollment_statuses.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_enrollment_statuses._deserialize_aws_json_1_0(
                 data["accountEnrollmentStatuses"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetEnrollmentStatusesForOrganizationResponse:
+def _deserialize_cbor(data: dict) -> GetEnrollmentStatusesForOrganizationResponse:
     out: GetEnrollmentStatusesForOrganizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountEnrollmentStatuses") is not None:
         import capo_compute_optimizer.types.account_enrollment_statuses
 
         out["account_enrollment_statuses"] = (
-            capo_compute_optimizer.types.account_enrollment_statuses.deserialize_cbor(
+            capo_compute_optimizer.types.account_enrollment_statuses._deserialize_cbor(
                 data["accountEnrollmentStatuses"]
             )
         )

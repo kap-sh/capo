@@ -11,10 +11,10 @@ LambdaEventSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaEventSourceList) -> list:
+def _serialize_json(value: LambdaEventSourceList) -> list:
     import capo_greengrassv2.types.lambda_event_source
 
     out: list = []
     for item in value:
-        out.append(capo_greengrassv2.types.lambda_event_source.serialize_json(item))
+        out.append(capo_greengrassv2.types.lambda_event_source._serialize_json(item))
     return out

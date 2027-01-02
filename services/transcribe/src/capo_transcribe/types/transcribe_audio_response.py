@@ -21,13 +21,13 @@ class TranscribeAudioResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResponse:
     out: TranscribeAudioResponse = {}  # type: ignore[typeddict-item]
     if data.get("OutputConfiguration") is not None:
         import capo_transcribe.types.sync_output_configuration
 
         out["output_configuration"] = (
-            capo_transcribe.types.sync_output_configuration.deserialize_aws_json_1_1(
+            capo_transcribe.types.sync_output_configuration._deserialize_aws_json_1_1(
                 data["OutputConfiguration"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResponse:
         import capo_transcribe.types.transcript_response
 
         out["transcript_response"] = (
-            capo_transcribe.types.transcript_response.deserialize_aws_json_1_1(
+            capo_transcribe.types.transcript_response._deserialize_aws_json_1_1(
                 data["TranscriptResponse"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> TranscribeAudioResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TranscribeAudioResponse:
+def _deserialize_cbor(data: dict) -> TranscribeAudioResponse:
     out: TranscribeAudioResponse = {}  # type: ignore[typeddict-item]
     if data.get("OutputConfiguration") is not None:
         import capo_transcribe.types.sync_output_configuration
 
         out["output_configuration"] = (
-            capo_transcribe.types.sync_output_configuration.deserialize_cbor(
+            capo_transcribe.types.sync_output_configuration._deserialize_cbor(
                 data["OutputConfiguration"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> TranscribeAudioResponse:
         import capo_transcribe.types.transcript_response
 
         out["transcript_response"] = (
-            capo_transcribe.types.transcript_response.deserialize_cbor(
+            capo_transcribe.types.transcript_response._deserialize_cbor(
                 data["TranscriptResponse"]
             )
         )

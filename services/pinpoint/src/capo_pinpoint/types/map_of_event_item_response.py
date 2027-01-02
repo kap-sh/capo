@@ -13,12 +13,12 @@ MapOfEventItemResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MapOfEventItemResponse:
+def _deserialize_json(data: dict) -> MapOfEventItemResponse:
     out: MapOfEventItemResponse = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_pinpoint.types.event_item_response
 
-        out[key] = capo_pinpoint.types.event_item_response.deserialize_json(value)
+        out[key] = capo_pinpoint.types.event_item_response._deserialize_json(value)
     return out

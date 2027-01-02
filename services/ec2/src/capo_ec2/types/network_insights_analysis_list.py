@@ -13,18 +13,18 @@ NetworkInsightsAnalysisList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysisList:
+def _deserialize_ec2_query(el: Element) -> NetworkInsightsAnalysisList:
     import capo_ec2.types.network_insights_analysis
 
     out: NetworkInsightsAnalysisList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.network_insights_analysis.deserialize_ec2_query(child)
+            capo_ec2.types.network_insights_analysis._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> NetworkInsightsAnalysisList:
     import capo_ec2.types.network_insights_analysis
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: NetworkInsightsAnalysisList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.network_insights_analysis.deserialize_ec2_query(child)
+            capo_ec2.types.network_insights_analysis._deserialize_ec2_query(child)
         )
     return out

@@ -16,22 +16,22 @@ class LoopFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoopFlowNodeConfiguration) -> dict:
+def _serialize_json(value: LoopFlowNodeConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.flow_definition
 
-    out["definition"] = capo_bedrock_agent.types.flow_definition.serialize_json(
+    out["definition"] = capo_bedrock_agent.types.flow_definition._serialize_json(
         value["definition"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LoopFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> LoopFlowNodeConfiguration:
     out: LoopFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         import capo_bedrock_agent.types.flow_definition
 
-        out["definition"] = capo_bedrock_agent.types.flow_definition.deserialize_json(
+        out["definition"] = capo_bedrock_agent.types.flow_definition._deserialize_json(
             data["definition"]
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> LoopFlowNodeConfiguration:
     return out
 
 
-def redact_sensitive(value: LoopFlowNodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: LoopFlowNodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"

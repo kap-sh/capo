@@ -19,13 +19,15 @@ class DescribeInboundConnectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeInboundConnectionsResponse:
+def _deserialize_json(data: dict) -> DescribeInboundConnectionsResponse:
     out: DescribeInboundConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:
         import capo_opensearch.types.inbound_connections
 
-        out["connections"] = capo_opensearch.types.inbound_connections.deserialize_json(
-            data["Connections"]
+        out["connections"] = (
+            capo_opensearch.types.inbound_connections._deserialize_json(
+                data["Connections"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

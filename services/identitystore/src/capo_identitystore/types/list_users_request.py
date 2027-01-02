@@ -26,14 +26,14 @@ class ListUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     if "extensions" in value:
         import capo_identitystore.types.extension_names
 
         out["Extensions"] = (
-            capo_identitystore.types.extension_names.serialize_aws_json_1_1(
+            capo_identitystore.types.extension_names._serialize_aws_json_1_1(
                 value["extensions"]
             )
         )
@@ -44,18 +44,18 @@ def serialize_aws_json_1_1(value: ListUsersRequest) -> dict:
     if "filters" in value:
         import capo_identitystore.types.filters
 
-        out["Filters"] = capo_identitystore.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_identitystore.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out
 
 
-def redact_sensitive(value: ListUsersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListUsersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_identitystore.types.filters
 
-        out["filters"] = capo_identitystore.types.filters.redact_sensitive(
+        out["filters"] = capo_identitystore.types.filters._redact_sensitive(
             value["filters"]
         )
     return out

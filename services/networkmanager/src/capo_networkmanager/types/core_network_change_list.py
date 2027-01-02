@@ -11,12 +11,14 @@ CoreNetworkChangeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoreNetworkChangeList:
+def _deserialize_json(data: list) -> CoreNetworkChangeList:
     import capo_networkmanager.types.core_network_change
 
     out: CoreNetworkChangeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.core_network_change.deserialize_json(item))
+        out.append(
+            capo_networkmanager.types.core_network_change._deserialize_json(item)
+        )
     return out

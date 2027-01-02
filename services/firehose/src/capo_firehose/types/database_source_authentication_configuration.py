@@ -17,25 +17,25 @@ class DatabaseSourceAuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatabaseSourceAuthenticationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DatabaseSourceAuthenticationConfiguration) -> dict:
     out: dict = {}
     import capo_firehose.types.secrets_manager_configuration
 
     out["SecretsManagerConfiguration"] = (
-        capo_firehose.types.secrets_manager_configuration.serialize_aws_json_1_1(
+        capo_firehose.types.secrets_manager_configuration._serialize_aws_json_1_1(
             value["secrets_manager_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatabaseSourceAuthenticationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DatabaseSourceAuthenticationConfiguration:
     out: DatabaseSourceAuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SecretsManagerConfiguration") is not None:
         import capo_firehose.types.secrets_manager_configuration
 
         out["secrets_manager_configuration"] = (
-            capo_firehose.types.secrets_manager_configuration.deserialize_aws_json_1_1(
+            capo_firehose.types.secrets_manager_configuration._deserialize_aws_json_1_1(
                 data["SecretsManagerConfiguration"]
             )
         )

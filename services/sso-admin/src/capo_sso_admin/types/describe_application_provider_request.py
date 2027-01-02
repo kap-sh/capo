@@ -16,7 +16,7 @@ class DescribeApplicationProviderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationProviderRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeApplicationProviderRequest) -> dict:
     out: dict = {}
     out["ApplicationProviderArn"] = value["application_provider_arn"]
     return out

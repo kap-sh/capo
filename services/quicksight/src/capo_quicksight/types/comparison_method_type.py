@@ -17,9 +17,9 @@ ComparisonMethodType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComparisonMethodType) -> str:
+def _serialize_json(value: ComparisonMethodType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ComparisonMethodType:
+def _deserialize_json(data: str) -> ComparisonMethodType:
     return cast(ComparisonMethodType, data)

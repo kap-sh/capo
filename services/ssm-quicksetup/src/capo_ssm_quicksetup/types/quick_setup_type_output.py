@@ -11,7 +11,7 @@ class QuickSetupTypeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickSetupTypeOutput:
+def _deserialize_json(data: dict) -> QuickSetupTypeOutput:
     out: QuickSetupTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

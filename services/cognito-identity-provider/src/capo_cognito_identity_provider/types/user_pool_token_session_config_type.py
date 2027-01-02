@@ -14,13 +14,13 @@ class UserPoolTokenSessionConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserPoolTokenSessionConfigType) -> dict:
+def _serialize_aws_json_1_1(value: UserPoolTokenSessionConfigType) -> dict:
     out: dict = {}
     out["MaxPerUser"] = value["max_per_user"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserPoolTokenSessionConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> UserPoolTokenSessionConfigType:
     out: UserPoolTokenSessionConfigType = {}  # type: ignore[typeddict-item]
     if data.get("MaxPerUser") is not None:
         out["max_per_user"] = data["MaxPerUser"]

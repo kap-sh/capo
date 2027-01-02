@@ -13,9 +13,9 @@ TransitGatewayPrefixListReferenceState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> TransitGatewayPrefixListReferenceState:
+def _from_ec2_query_text(text: str) -> TransitGatewayPrefixListReferenceState:
     return cast(TransitGatewayPrefixListReferenceState, text)
 
 
-def deserialize_ec2_query(el: Element) -> TransitGatewayPrefixListReferenceState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> TransitGatewayPrefixListReferenceState:
+    return _from_ec2_query_text(el.text or "")

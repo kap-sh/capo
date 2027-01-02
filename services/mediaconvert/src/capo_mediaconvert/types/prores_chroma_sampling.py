@@ -10,9 +10,9 @@ ProresChromaSampling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProresChromaSampling) -> str:
+def _serialize_json(value: ProresChromaSampling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProresChromaSampling:
+def _deserialize_json(data: str) -> ProresChromaSampling:
     return cast(ProresChromaSampling, data)

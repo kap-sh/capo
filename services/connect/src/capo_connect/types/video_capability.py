@@ -6,9 +6,9 @@ VideoCapability: TypeAlias = Literal["SEND",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoCapability) -> str:
+def _serialize_json(value: VideoCapability) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoCapability:
+def _deserialize_json(data: str) -> VideoCapability:
     return cast(VideoCapability, data)

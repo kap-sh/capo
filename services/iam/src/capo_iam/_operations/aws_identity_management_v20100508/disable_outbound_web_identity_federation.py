@@ -32,7 +32,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "FeatureDisabled":
-            raise capo_iam.errors.feature_disabled_exception.FeatureDisabledException.from_query(
+            raise capo_iam.errors.feature_disabled_exception.FeatureDisabledException._from_query(
                 error_el, message, response=response
             )
         case _:

@@ -20,14 +20,14 @@ class AddJobFlowStepsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddJobFlowStepsInput) -> dict:
+def _serialize_aws_json_1_1(value: AddJobFlowStepsInput) -> dict:
     out: dict = {}
     if "job_flow_id" in value:
         out["JobFlowId"] = value["job_flow_id"]
     if "steps" in value:
         import capo_emr.types.step_config_list
 
-        out["Steps"] = capo_emr.types.step_config_list.serialize_aws_json_1_1(
+        out["Steps"] = capo_emr.types.step_config_list._serialize_aws_json_1_1(
             value["steps"]
         )
     if "execution_role_arn" in value:

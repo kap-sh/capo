@@ -19,7 +19,7 @@ class UpdateAgenticConnectorActivationStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: UpdateAgenticConnectorActivationStatusRequest,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(
     import capo_workspaces.types.agentic_connector_target_activation_status
 
     out["ActivationStatus"] = (
-        capo_workspaces.types.agentic_connector_target_activation_status.serialize_aws_json_1_1(
+        capo_workspaces.types.agentic_connector_target_activation_status._serialize_aws_json_1_1(
             value["activation_status"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAgenticConnectorActivationStatusRequest) -> dict:
+def _serialize_cbor(value: UpdateAgenticConnectorActivationStatusRequest) -> dict:
     out: dict = {}
     out["AgenticConnectorId"] = value["agentic_connector_id"]
     import capo_workspaces.types.agentic_connector_target_activation_status
 
     out["ActivationStatus"] = (
-        capo_workspaces.types.agentic_connector_target_activation_status.serialize_cbor(
+        capo_workspaces.types.agentic_connector_target_activation_status._serialize_cbor(
             value["activation_status"]
         )
     )

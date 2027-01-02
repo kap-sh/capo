@@ -11,21 +11,21 @@ EventReferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventReferenceList) -> list:
+def _serialize_json(value: EventReferenceList) -> list:
     import capo_ssm_incidents.types.event_reference
 
     out: list = []
     for item in value:
-        out.append(capo_ssm_incidents.types.event_reference.serialize_json(item))
+        out.append(capo_ssm_incidents.types.event_reference._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EventReferenceList:
+def _deserialize_json(data: list) -> EventReferenceList:
     import capo_ssm_incidents.types.event_reference
 
     out: EventReferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_incidents.types.event_reference.deserialize_json(item))
+        out.append(capo_ssm_incidents.types.event_reference._deserialize_json(item))
     return out

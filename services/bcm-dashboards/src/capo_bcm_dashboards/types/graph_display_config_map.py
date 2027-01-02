@@ -13,18 +13,20 @@ GraphDisplayConfigMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: GraphDisplayConfigMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: GraphDisplayConfigMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_bcm_dashboards.types.graph_display_config
 
         out[key] = (
-            capo_bcm_dashboards.types.graph_display_config.serialize_aws_json_1_0(value)
+            capo_bcm_dashboards.types.graph_display_config._serialize_aws_json_1_0(
+                value
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> GraphDisplayConfigMap:
+def _deserialize_aws_json_1_0(data: dict) -> GraphDisplayConfigMap:
     out: GraphDisplayConfigMap = {}
     for key, value in data.items():
         if value is None:
@@ -32,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> GraphDisplayConfigMap:
         import capo_bcm_dashboards.types.graph_display_config
 
         out[key] = (
-            capo_bcm_dashboards.types.graph_display_config.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.graph_display_config._deserialize_aws_json_1_0(
                 value
             )
         )

@@ -9,18 +9,20 @@ RouteNumberList: TypeAlias = list["capo_geo_routes.types.route_number.RouteNumbe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteNumberList:
+def _deserialize_json(data: list) -> RouteNumberList:
     import capo_geo_routes.types.route_number
 
     out: RouteNumberList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_number.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_number._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteNumberList) -> list[Any]:
+def _redact_sensitive(value: RouteNumberList) -> list[Any]:
     import capo_geo_routes.types.route_number
 
-    return [capo_geo_routes.types.route_number.redact_sensitive(item) for item in value]
+    return [
+        capo_geo_routes.types.route_number._redact_sensitive(item) for item in value
+    ]

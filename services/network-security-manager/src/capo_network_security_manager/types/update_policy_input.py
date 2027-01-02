@@ -45,7 +45,7 @@ class UpdatePolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePolicyInput) -> dict:
+def _serialize_json(value: UpdatePolicyInput) -> dict:
     out: dict = {}
     out["updateToken"] = value["update_token"]
     if "policy_description" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: UpdatePolicyInput) -> dict:
         import capo_network_security_manager.types.template_and_rule_reference_list
 
         out["associatedTemplateAndRuleList"] = (
-            capo_network_security_manager.types.template_and_rule_reference_list.serialize_json(
+            capo_network_security_manager.types.template_and_rule_reference_list._serialize_json(
                 value["associated_template_and_rule_list"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: UpdatePolicyInput) -> dict:
         import capo_network_security_manager.types.policy_configuration
 
         out["policyConfiguration"] = (
-            capo_network_security_manager.types.policy_configuration.serialize_json(
+            capo_network_security_manager.types.policy_configuration._serialize_json(
                 value["policy_configuration"]
             )
         )

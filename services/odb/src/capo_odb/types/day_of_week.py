@@ -14,23 +14,23 @@ class DayOfWeek(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DayOfWeek) -> dict:
+def _serialize_aws_json_1_0(value: DayOfWeek) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_odb.types.day_of_week_name
 
-        out["name"] = capo_odb.types.day_of_week_name.serialize_aws_json_1_0(
+        out["name"] = capo_odb.types.day_of_week_name._serialize_aws_json_1_0(
             value["name"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DayOfWeek:
+def _deserialize_aws_json_1_0(data: dict) -> DayOfWeek:
     out: DayOfWeek = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_odb.types.day_of_week_name
 
-        out["name"] = capo_odb.types.day_of_week_name.deserialize_aws_json_1_0(
+        out["name"] = capo_odb.types.day_of_week_name._deserialize_aws_json_1_0(
             data["name"]
         )
     return out

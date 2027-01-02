@@ -21,7 +21,7 @@ class BeginTransactionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BeginTransactionRequest) -> dict:
+def _serialize_json(value: BeginTransactionRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["secretArn"] = value["secret_arn"]

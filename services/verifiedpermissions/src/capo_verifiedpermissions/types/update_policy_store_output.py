@@ -22,7 +22,7 @@ class UpdatePolicyStoreOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyStoreOutput:
+def _deserialize_aws_json_1_0(data: dict) -> UpdatePolicyStoreOutput:
     out: UpdatePolicyStoreOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:
         out["policy_store_id"] = data["policyStoreId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyStoreOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdDate"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdatePolicyStoreOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["last_updated_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["lastUpdatedDate"]
             )
         )

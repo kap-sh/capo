@@ -19,14 +19,14 @@ class StartDeliveryStreamEncryptionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDeliveryStreamEncryptionInput) -> dict:
+def _serialize_aws_json_1_1(value: StartDeliveryStreamEncryptionInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     if "delivery_stream_encryption_configuration_input" in value:
         import capo_firehose.types.delivery_stream_encryption_configuration_input
 
         out["DeliveryStreamEncryptionConfigurationInput"] = (
-            capo_firehose.types.delivery_stream_encryption_configuration_input.serialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_encryption_configuration_input._serialize_aws_json_1_1(
                 value["delivery_stream_encryption_configuration_input"]
             )
         )

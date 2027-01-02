@@ -44,7 +44,7 @@ class UpdateLaunchConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateLaunchConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateLaunchConfigurationRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "name" in value:
@@ -62,14 +62,14 @@ def serialize_json(value: UpdateLaunchConfigurationRequest) -> dict:
     if "licensing" in value:
         import capo_drs.types.licensing
 
-        out["licensing"] = capo_drs.types.licensing.serialize_json(value["licensing"])
+        out["licensing"] = capo_drs.types.licensing._serialize_json(value["licensing"])
     if "post_launch_enabled" in value:
         out["postLaunchEnabled"] = value["post_launch_enabled"]
     if "launch_into_instance_properties" in value:
         import capo_drs.types.launch_into_instance_properties
 
         out["launchIntoInstanceProperties"] = (
-            capo_drs.types.launch_into_instance_properties.serialize_json(
+            capo_drs.types.launch_into_instance_properties._serialize_json(
                 value["launch_into_instance_properties"]
             )
         )

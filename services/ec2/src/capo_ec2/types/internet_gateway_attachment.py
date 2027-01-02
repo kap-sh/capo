@@ -19,13 +19,13 @@ class InternetGatewayAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InternetGatewayAttachment:
+def _deserialize_ec2_query(el: Element) -> InternetGatewayAttachment:
     out: InternetGatewayAttachment = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.attachment_status
 
-        out["state"] = capo_ec2.types.attachment_status.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.attachment_status._deserialize_ec2_query(
             child_state
         )
     child_vpc_id = el.find("vpcId")

@@ -39,7 +39,7 @@ class ParquetSerDe(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParquetSerDe) -> dict:
+def _serialize_aws_json_1_1(value: ParquetSerDe) -> dict:
     out: dict = {}
     if "block_size_bytes" in value:
         out["BlockSizeBytes"] = value["block_size_bytes"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ParquetSerDe) -> dict:
         import capo_firehose.types.parquet_compression
 
         out["Compression"] = (
-            capo_firehose.types.parquet_compression.serialize_aws_json_1_1(
+            capo_firehose.types.parquet_compression._serialize_aws_json_1_1(
                 value["compression"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_aws_json_1_1(value: ParquetSerDe) -> dict:
         import capo_firehose.types.parquet_writer_version
 
         out["WriterVersion"] = (
-            capo_firehose.types.parquet_writer_version.serialize_aws_json_1_1(
+            capo_firehose.types.parquet_writer_version._serialize_aws_json_1_1(
                 value["writer_version"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParquetSerDe:
+def _deserialize_aws_json_1_1(data: dict) -> ParquetSerDe:
     out: ParquetSerDe = {}  # type: ignore[typeddict-item]
     if data.get("BlockSizeBytes") is not None:
         out["block_size_bytes"] = data["BlockSizeBytes"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParquetSerDe:
         import capo_firehose.types.parquet_compression
 
         out["compression"] = (
-            capo_firehose.types.parquet_compression.deserialize_aws_json_1_1(
+            capo_firehose.types.parquet_compression._deserialize_aws_json_1_1(
                 data["Compression"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParquetSerDe:
         import capo_firehose.types.parquet_writer_version
 
         out["writer_version"] = (
-            capo_firehose.types.parquet_writer_version.deserialize_aws_json_1_1(
+            capo_firehose.types.parquet_writer_version._deserialize_aws_json_1_1(
                 data["WriterVersion"]
             )
         )

@@ -11,7 +11,7 @@ ResourceSyncEventList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ResourceSyncEventList:
+def _deserialize_aws_json_1_0(data: list) -> ResourceSyncEventList:
     import capo_codestar_connections.types.resource_sync_event
 
     out: ResourceSyncEventList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ResourceSyncEventList:
         if item is None:
             continue
         out.append(
-            capo_codestar_connections.types.resource_sync_event.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.resource_sync_event._deserialize_aws_json_1_0(
                 item
             )
         )

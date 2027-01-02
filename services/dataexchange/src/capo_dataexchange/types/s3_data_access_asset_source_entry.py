@@ -24,33 +24,33 @@ class S3DataAccessAssetSourceEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DataAccessAssetSourceEntry) -> dict:
+def _serialize_json(value: S3DataAccessAssetSourceEntry) -> dict:
     out: dict = {}
     out["Bucket"] = value["bucket"]
     if "key_prefixes" in value:
         import capo_dataexchange.types.list_of__string
 
-        out["KeyPrefixes"] = capo_dataexchange.types.list_of__string.serialize_json(
+        out["KeyPrefixes"] = capo_dataexchange.types.list_of__string._serialize_json(
             value["key_prefixes"]
         )
     if "keys" in value:
         import capo_dataexchange.types.list_of__string
 
-        out["Keys"] = capo_dataexchange.types.list_of__string.serialize_json(
+        out["Keys"] = capo_dataexchange.types.list_of__string._serialize_json(
             value["keys"]
         )
     if "kms_keys_to_grant" in value:
         import capo_dataexchange.types.list_of_kms_keys_to_grant
 
         out["KmsKeysToGrant"] = (
-            capo_dataexchange.types.list_of_kms_keys_to_grant.serialize_json(
+            capo_dataexchange.types.list_of_kms_keys_to_grant._serialize_json(
                 value["kms_keys_to_grant"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3DataAccessAssetSourceEntry:
+def _deserialize_json(data: dict) -> S3DataAccessAssetSourceEntry:
     out: S3DataAccessAssetSourceEntry = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]
@@ -59,20 +59,20 @@ def deserialize_json(data: dict) -> S3DataAccessAssetSourceEntry:
     if data.get("KeyPrefixes") is not None:
         import capo_dataexchange.types.list_of__string
 
-        out["key_prefixes"] = capo_dataexchange.types.list_of__string.deserialize_json(
+        out["key_prefixes"] = capo_dataexchange.types.list_of__string._deserialize_json(
             data["KeyPrefixes"]
         )
     if data.get("Keys") is not None:
         import capo_dataexchange.types.list_of__string
 
-        out["keys"] = capo_dataexchange.types.list_of__string.deserialize_json(
+        out["keys"] = capo_dataexchange.types.list_of__string._deserialize_json(
             data["Keys"]
         )
     if data.get("KmsKeysToGrant") is not None:
         import capo_dataexchange.types.list_of_kms_keys_to_grant
 
         out["kms_keys_to_grant"] = (
-            capo_dataexchange.types.list_of_kms_keys_to_grant.deserialize_json(
+            capo_dataexchange.types.list_of_kms_keys_to_grant._deserialize_json(
                 data["KmsKeysToGrant"]
             )
         )

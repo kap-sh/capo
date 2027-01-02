@@ -14,14 +14,14 @@ class RouteFilterPrefix(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RouteFilterPrefix) -> dict:
+def _serialize_aws_json_1_1(value: RouteFilterPrefix) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RouteFilterPrefix:
+def _deserialize_aws_json_1_1(data: dict) -> RouteFilterPrefix:
     out: RouteFilterPrefix = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> RouteFilterPrefix:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RouteFilterPrefix) -> dict:
+def _serialize_cbor(value: RouteFilterPrefix) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]
     return out
 
 
-def deserialize_cbor(data: dict) -> RouteFilterPrefix:
+def _deserialize_cbor(data: dict) -> RouteFilterPrefix:
     out: RouteFilterPrefix = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]

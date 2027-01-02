@@ -7,10 +7,10 @@ TranslatedDocumentContent: TypeAlias = bytes
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> TranslatedDocumentContent:
+def _deserialize_aws_json_1_1(data: str) -> TranslatedDocumentContent:
     return base64.b64decode(data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: TranslatedDocumentContent) -> TranslatedDocumentContent:
+def _deserialize_cbor(data: TranslatedDocumentContent) -> TranslatedDocumentContent:
     return data

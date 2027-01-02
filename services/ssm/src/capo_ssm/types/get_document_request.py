@@ -25,7 +25,7 @@ class GetDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDocumentRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "version_name" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: GetDocumentRequest) -> dict:
     if "document_format" in value:
         import capo_ssm.types.document_format
 
-        out["DocumentFormat"] = capo_ssm.types.document_format.serialize_aws_json_1_1(
+        out["DocumentFormat"] = capo_ssm.types.document_format._serialize_aws_json_1_1(
             value["document_format"]
         )
     return out

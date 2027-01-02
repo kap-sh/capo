@@ -9,12 +9,12 @@ __listOfDomainName: TypeAlias = list["capo_apigatewayv2.types.domain_name.Domain
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfDomainName:
+def _deserialize_json(data: list) -> __listOfDomainName:
     import capo_apigatewayv2.types.domain_name
 
     out: __listOfDomainName = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apigatewayv2.types.domain_name.deserialize_json(item))
+        out.append(capo_apigatewayv2.types.domain_name._deserialize_json(item))
     return out

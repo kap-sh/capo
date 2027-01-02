@@ -11,12 +11,12 @@ CreateMonitorProbeInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMonitorProbeInputList) -> list:
+def _serialize_json(value: CreateMonitorProbeInputList) -> list:
     import capo_networkmonitor.types.create_monitor_probe_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_networkmonitor.types.create_monitor_probe_input.serialize_json(item)
+            capo_networkmonitor.types.create_monitor_probe_input._serialize_json(item)
         )
     return out

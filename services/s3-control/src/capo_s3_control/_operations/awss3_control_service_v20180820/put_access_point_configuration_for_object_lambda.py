@@ -100,7 +100,7 @@ def build_request(
 
     root = Element("PutAccessPointConfigurationForObjectLambdaRequest")
     if "configuration" in input_:
-        capo_s3_control.types.object_lambda_configuration.serialize_xml(
+        capo_s3_control.types.object_lambda_configuration._serialize_xml(
             input_["configuration"], root, "Configuration"
         )
     body: bytes | None = tostring(root)

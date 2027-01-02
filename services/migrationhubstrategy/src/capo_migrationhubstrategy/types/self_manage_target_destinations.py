@@ -11,9 +11,9 @@ SelfManageTargetDestinations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManageTargetDestinations) -> list:
+def _serialize_json(value: SelfManageTargetDestinations) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SelfManageTargetDestinations:
+def _deserialize_json(data: list) -> SelfManageTargetDestinations:
     return [item for item in data if item is not None]

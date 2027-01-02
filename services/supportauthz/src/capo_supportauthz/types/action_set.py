@@ -25,7 +25,7 @@ ActionSet: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionSet) -> dict:
+def _serialize_json(value: ActionSet) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ActionSet: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,20 +36,22 @@ def serialize_json(value: ActionSet) -> dict:
         import capo_supportauthz.types.actions
 
         return {
-            "actions": capo_supportauthz.types.actions.serialize_json(value["actions"])
+            "actions": capo_supportauthz.types.actions._serialize_json(value["actions"])
         }
     else:
         raise SerializationError("ActionSet: no variant present")
 
 
-def deserialize_json(data: dict) -> ActionSet:
+def _deserialize_json(data: dict) -> ActionSet:
     if data.get("allActions") is not None:
         return {"allActions": None}
     elif data.get("actions") is not None:
         import capo_supportauthz.types.actions
 
         return {
-            "actions": capo_supportauthz.types.actions.deserialize_json(data["actions"])
+            "actions": capo_supportauthz.types.actions._deserialize_json(
+                data["actions"]
+            )
         }
     else:
         name = next(

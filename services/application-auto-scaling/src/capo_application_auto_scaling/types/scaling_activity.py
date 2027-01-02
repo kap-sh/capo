@@ -53,7 +53,7 @@ class ScalingActivity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
     out: ScalingActivity = {}  # type: ignore[typeddict-item]
     if data.get("ActivityId") is not None:
         out["activity_id"] = data["ActivityId"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
         import capo_application_auto_scaling.types.service_namespace
 
         out["service_namespace"] = (
-            capo_application_auto_scaling.types.service_namespace.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.service_namespace._deserialize_aws_json_1_1(
                 data["ServiceNamespace"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
         import capo_application_auto_scaling.types.scalable_dimension
 
         out["scalable_dimension"] = (
-            capo_application_auto_scaling.types.scalable_dimension.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scalable_dimension._deserialize_aws_json_1_1(
                 data["ScalableDimension"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["start_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
         import capo_application_auto_scaling.types.timestamp_type
 
         out["end_time"] = (
-            capo_application_auto_scaling.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.timestamp_type._deserialize_aws_json_1_1(
                 data["EndTime"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
         import capo_application_auto_scaling.types.scaling_activity_status_code
 
         out["status_code"] = (
-            capo_application_auto_scaling.types.scaling_activity_status_code.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scaling_activity_status_code._deserialize_aws_json_1_1(
                 data["StatusCode"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingActivity:
         import capo_application_auto_scaling.types.not_scaled_reasons
 
         out["not_scaled_reasons"] = (
-            capo_application_auto_scaling.types.not_scaled_reasons.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.not_scaled_reasons._deserialize_aws_json_1_1(
                 data["NotScaledReasons"]
             )
         )

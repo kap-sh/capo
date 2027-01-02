@@ -38,7 +38,7 @@ class ApiInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiInvocationInput:
+def _deserialize_json(data: dict) -> ApiInvocationInput:
     out: ApiInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("actionGroup") is not None:
         out["action_group"] = data["actionGroup"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ApiInvocationInput:
         import capo_bedrock_agent_runtime.types.api_parameters
 
         out["parameters"] = (
-            capo_bedrock_agent_runtime.types.api_parameters.deserialize_json(
+            capo_bedrock_agent_runtime.types.api_parameters._deserialize_json(
                 data["parameters"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ApiInvocationInput:
         import capo_bedrock_agent_runtime.types.api_request_body
 
         out["request_body"] = (
-            capo_bedrock_agent_runtime.types.api_request_body.deserialize_json(
+            capo_bedrock_agent_runtime.types.api_request_body._deserialize_json(
                 data["requestBody"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ApiInvocationInput:
         import capo_bedrock_agent_runtime.types.action_invocation_type
 
         out["action_invocation_type"] = (
-            capo_bedrock_agent_runtime.types.action_invocation_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.action_invocation_type._deserialize_json(
                 data["actionInvocationType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ApiInvocationInput:
     return out
 
 
-def redact_sensitive(value: ApiInvocationInput) -> dict[str, Any]:
+def _redact_sensitive(value: ApiInvocationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_path" in value:
         out["api_path"] = "*** Sensitive Data Redacted ***"

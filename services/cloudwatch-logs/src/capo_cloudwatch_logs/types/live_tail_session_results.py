@@ -11,7 +11,7 @@ LiveTailSessionResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LiveTailSessionResults:
+def _deserialize_aws_json_1_1(data: list) -> LiveTailSessionResults:
     import capo_cloudwatch_logs.types.live_tail_session_log_event
 
     out: LiveTailSessionResults = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LiveTailSessionResults:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.live_tail_session_log_event.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.live_tail_session_log_event._deserialize_aws_json_1_1(
                 item
             )
         )

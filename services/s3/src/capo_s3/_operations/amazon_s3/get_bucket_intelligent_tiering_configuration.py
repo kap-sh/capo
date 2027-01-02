@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3.types.get_bucket_intelligent_tiering_configuration_output.GetBucketIntelligentTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["intelligent_tiering_configuration"] = (
-            capo_s3.types.intelligent_tiering_configuration.deserialize_xml(
+            capo_s3.types.intelligent_tiering_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -59,7 +59,7 @@ async def async_handle_response(
     out: capo_s3.types.get_bucket_intelligent_tiering_configuration_output.GetBucketIntelligentTieringConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["intelligent_tiering_configuration"] = (
-            capo_s3.types.intelligent_tiering_configuration.deserialize_xml(
+            capo_s3.types.intelligent_tiering_configuration._deserialize_xml(
                 fromstring(payload)
             )
         )

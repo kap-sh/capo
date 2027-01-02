@@ -21,7 +21,7 @@ NewRelicServiceAuthorizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewRelicServiceAuthorizationConfig) -> dict:
+def _serialize_json(value: NewRelicServiceAuthorizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"NewRelicServiceAuthorizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: NewRelicServiceAuthorizationConfig) -> dict:
         import capo_devops_agent.types.new_relic_api_key_config
 
         return {
-            "apiKey": capo_devops_agent.types.new_relic_api_key_config.serialize_json(
+            "apiKey": capo_devops_agent.types.new_relic_api_key_config._serialize_json(
                 value["apiKey"]
             )
         }
@@ -40,13 +40,13 @@ def serialize_json(value: NewRelicServiceAuthorizationConfig) -> dict:
         )
 
 
-def redact_sensitive(value: NewRelicServiceAuthorizationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: NewRelicServiceAuthorizationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "apiKey" in value:
         import capo_devops_agent.types.new_relic_api_key_config
 
         out["apiKey"] = (
-            capo_devops_agent.types.new_relic_api_key_config.redact_sensitive(
+            capo_devops_agent.types.new_relic_api_key_config._redact_sensitive(
                 value["apiKey"]
             )
         )

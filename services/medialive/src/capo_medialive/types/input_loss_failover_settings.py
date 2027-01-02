@@ -16,14 +16,14 @@ class InputLossFailoverSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputLossFailoverSettings) -> dict:
+def _serialize_json(value: InputLossFailoverSettings) -> dict:
     out: dict = {}
     if "input_loss_threshold_msec" in value:
         out["inputLossThresholdMsec"] = value["input_loss_threshold_msec"]
     return out
 
 
-def deserialize_json(data: dict) -> InputLossFailoverSettings:
+def _deserialize_json(data: dict) -> InputLossFailoverSettings:
     out: InputLossFailoverSettings = {}  # type: ignore[typeddict-item]
     if data.get("inputLossThresholdMsec") is not None:
         out["input_loss_threshold_msec"] = data["inputLossThresholdMsec"]

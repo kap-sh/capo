@@ -25,14 +25,14 @@ class GetOutpostBillingInformationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOutpostBillingInformationOutput:
+def _deserialize_json(data: dict) -> GetOutpostBillingInformationOutput:
     out: GetOutpostBillingInformationOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Subscriptions") is not None:
         import capo_outposts.types.subscription_list
 
-        out["subscriptions"] = capo_outposts.types.subscription_list.deserialize_json(
+        out["subscriptions"] = capo_outposts.types.subscription_list._deserialize_json(
             data["Subscriptions"]
         )
     if data.get("ContractEndDate") is not None:
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> GetOutpostBillingInformationOutput:
     if data.get("PaymentTerm") is not None:
         import capo_outposts.types.payment_term
 
-        out["payment_term"] = capo_outposts.types.payment_term.deserialize_json(
+        out["payment_term"] = capo_outposts.types.payment_term._deserialize_json(
             data["PaymentTerm"]
         )
     if data.get("PaymentOption") is not None:
         import capo_outposts.types.payment_option
 
-        out["payment_option"] = capo_outposts.types.payment_option.deserialize_json(
+        out["payment_option"] = capo_outposts.types.payment_option._deserialize_json(
             data["PaymentOption"]
         )
     return out

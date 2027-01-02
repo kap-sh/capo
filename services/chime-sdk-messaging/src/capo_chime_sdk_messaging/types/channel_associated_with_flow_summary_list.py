@@ -11,7 +11,7 @@ ChannelAssociatedWithFlowSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChannelAssociatedWithFlowSummaryList:
+def _deserialize_json(data: list) -> ChannelAssociatedWithFlowSummaryList:
     import capo_chime_sdk_messaging.types.channel_associated_with_flow_summary
 
     out: ChannelAssociatedWithFlowSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> ChannelAssociatedWithFlowSummaryList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_messaging.types.channel_associated_with_flow_summary.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_associated_with_flow_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ChannelAssociatedWithFlowSummaryList) -> list[Any]:
+def _redact_sensitive(value: ChannelAssociatedWithFlowSummaryList) -> list[Any]:
     import capo_chime_sdk_messaging.types.channel_associated_with_flow_summary
 
     return [
-        capo_chime_sdk_messaging.types.channel_associated_with_flow_summary.redact_sensitive(
+        capo_chime_sdk_messaging.types.channel_associated_with_flow_summary._redact_sensitive(
             item
         )
         for item in value

@@ -19,7 +19,7 @@ class UpdateServiceNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceNetworkRequest) -> dict:
+def _serialize_json(value: UpdateServiceNetworkRequest) -> dict:
     out: dict = {}
     out["authType"] = value["auth_type"]
     return out

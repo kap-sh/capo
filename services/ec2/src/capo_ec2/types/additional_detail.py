@@ -43,7 +43,7 @@ class AdditionalDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AdditionalDetail:
+def _deserialize_ec2_query(el: Element) -> AdditionalDetail:
     out: AdditionalDetail = {}  # type: ignore[typeddict-item]
     child_additional_detail_type = el.find("additionalDetailType")
     if child_additional_detail_type is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> AdditionalDetail:
     if child_component is not None:
         import capo_ec2.types.analysis_component
 
-        out["component"] = capo_ec2.types.analysis_component.deserialize_ec2_query(
+        out["component"] = capo_ec2.types.analysis_component._deserialize_ec2_query(
             child_component
         )
     child_vpc_endpoint_service = el.find("vpcEndpointService")
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> AdditionalDetail:
         import capo_ec2.types.analysis_component
 
         out["vpc_endpoint_service"] = (
-            capo_ec2.types.analysis_component.deserialize_ec2_query(
+            capo_ec2.types.analysis_component._deserialize_ec2_query(
                 child_vpc_endpoint_service
             )
         )
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> AdditionalDetail:
     if child_rule_options is not None:
         import capo_ec2.types.rule_option_list
 
-        out["rule_options"] = capo_ec2.types.rule_option_list.deserialize_ec2_query(
+        out["rule_options"] = capo_ec2.types.rule_option_list._deserialize_ec2_query(
             child_rule_options
         )
     child_rule_group_type_pairs = el.find("ruleGroupTypePairSet")
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> AdditionalDetail:
         import capo_ec2.types.rule_group_type_pair_list
 
         out["rule_group_type_pairs"] = (
-            capo_ec2.types.rule_group_type_pair_list.deserialize_ec2_query(
+            capo_ec2.types.rule_group_type_pair_list._deserialize_ec2_query(
                 child_rule_group_type_pairs
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> AdditionalDetail:
         import capo_ec2.types.rule_group_rule_options_pair_list
 
         out["rule_group_rule_options_pairs"] = (
-            capo_ec2.types.rule_group_rule_options_pair_list.deserialize_ec2_query(
+            capo_ec2.types.rule_group_rule_options_pair_list._deserialize_ec2_query(
                 child_rule_group_rule_options_pairs
             )
         )
@@ -97,7 +97,7 @@ def deserialize_ec2_query(el: Element) -> AdditionalDetail:
         import capo_ec2.types.analysis_component_list
 
         out["load_balancers"] = (
-            capo_ec2.types.analysis_component_list.deserialize_ec2_query(
+            capo_ec2.types.analysis_component_list._deserialize_ec2_query(
                 child_load_balancers
             )
         )

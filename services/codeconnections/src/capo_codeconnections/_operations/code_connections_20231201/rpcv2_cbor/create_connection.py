@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInputException":
-            raise capo_codeconnections.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_codeconnections.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_codeconnections.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException.from_cbor(
+            raise capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedProviderTypeException":
-            raise capo_codeconnections.errors.unsupported_provider_type_exception.UnsupportedProviderTypeException.from_cbor(
+            raise capo_codeconnections.errors.unsupported_provider_type_exception.UnsupportedProviderTypeException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.create_connection_output.CreateConnectionOutput:
     out: capo_codeconnections.types.create_connection_output.CreateConnectionOutput = (
-        capo_codeconnections.types.create_connection_output.deserialize_cbor(
+        capo_codeconnections.types.create_connection_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.create_connection_output.CreateConnectionOutput:
     out: capo_codeconnections.types.create_connection_output.CreateConnectionOutput = (
-        capo_codeconnections.types.create_connection_output.deserialize_cbor(
+        capo_codeconnections.types.create_connection_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -127,7 +127,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codeconnections.types.create_connection_input.serialize_cbor(input_)
+        capo_codeconnections.types.create_connection_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

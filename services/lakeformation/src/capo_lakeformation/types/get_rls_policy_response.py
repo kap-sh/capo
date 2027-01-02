@@ -14,12 +14,12 @@ class GetRLSPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRLSPolicyResponse:
+def _deserialize_json(data: dict) -> GetRLSPolicyResponse:
     out: GetRLSPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("RLSPolicy") is not None:
         import capo_lakeformation.types.rls_policy
 
-        out["rls_policy"] = capo_lakeformation.types.rls_policy.deserialize_json(
+        out["rls_policy"] = capo_lakeformation.types.rls_policy._deserialize_json(
             data["RLSPolicy"]
         )
     return out

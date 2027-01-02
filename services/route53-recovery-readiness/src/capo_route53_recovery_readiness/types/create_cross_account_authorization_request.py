@@ -16,7 +16,7 @@ class CreateCrossAccountAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCrossAccountAuthorizationRequest) -> dict:
+def _serialize_json(value: CreateCrossAccountAuthorizationRequest) -> dict:
     out: dict = {}
     if "cross_account_authorization" in value:
         out["crossAccountAuthorization"] = value["cross_account_authorization"]

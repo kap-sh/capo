@@ -21,13 +21,13 @@ class RoutingRuleCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingRuleCondition) -> dict:
+def _serialize_json(value: RoutingRuleCondition) -> dict:
     out: dict = {}
     if "match_base_paths" in value:
         import capo_apigatewayv2.types.routing_rule_match_base_paths
 
         out["matchBasePaths"] = (
-            capo_apigatewayv2.types.routing_rule_match_base_paths.serialize_json(
+            capo_apigatewayv2.types.routing_rule_match_base_paths._serialize_json(
                 value["match_base_paths"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: RoutingRuleCondition) -> dict:
         import capo_apigatewayv2.types.routing_rule_match_headers
 
         out["matchHeaders"] = (
-            capo_apigatewayv2.types.routing_rule_match_headers.serialize_json(
+            capo_apigatewayv2.types.routing_rule_match_headers._serialize_json(
                 value["match_headers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RoutingRuleCondition:
+def _deserialize_json(data: dict) -> RoutingRuleCondition:
     out: RoutingRuleCondition = {}  # type: ignore[typeddict-item]
     if data.get("matchBasePaths") is not None:
         import capo_apigatewayv2.types.routing_rule_match_base_paths
 
         out["match_base_paths"] = (
-            capo_apigatewayv2.types.routing_rule_match_base_paths.deserialize_json(
+            capo_apigatewayv2.types.routing_rule_match_base_paths._deserialize_json(
                 data["matchBasePaths"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RoutingRuleCondition:
         import capo_apigatewayv2.types.routing_rule_match_headers
 
         out["match_headers"] = (
-            capo_apigatewayv2.types.routing_rule_match_headers.deserialize_json(
+            capo_apigatewayv2.types.routing_rule_match_headers._deserialize_json(
                 data["matchHeaders"]
             )
         )

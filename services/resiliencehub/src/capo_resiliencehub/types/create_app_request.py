@@ -45,7 +45,7 @@ class CreateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAppRequest) -> dict:
+def _serialize_json(value: CreateAppRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -55,14 +55,14 @@ def serialize_json(value: CreateAppRequest) -> dict:
     if "tags" in value:
         import capo_resiliencehub.types.tag_map
 
-        out["tags"] = capo_resiliencehub.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehub.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "assessment_schedule" in value:
         import capo_resiliencehub.types.app_assessment_schedule_type
 
         out["assessmentSchedule"] = (
-            capo_resiliencehub.types.app_assessment_schedule_type.serialize_json(
+            capo_resiliencehub.types.app_assessment_schedule_type._serialize_json(
                 value["assessment_schedule"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: CreateAppRequest) -> dict:
         import capo_resiliencehub.types.permission_model
 
         out["permissionModel"] = (
-            capo_resiliencehub.types.permission_model.serialize_json(
+            capo_resiliencehub.types.permission_model._serialize_json(
                 value["permission_model"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: CreateAppRequest) -> dict:
         import capo_resiliencehub.types.event_subscription_list
 
         out["eventSubscriptions"] = (
-            capo_resiliencehub.types.event_subscription_list.serialize_json(
+            capo_resiliencehub.types.event_subscription_list._serialize_json(
                 value["event_subscriptions"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: CreateAppRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateAppRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAppRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

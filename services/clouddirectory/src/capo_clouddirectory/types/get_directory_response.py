@@ -16,12 +16,12 @@ class GetDirectoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDirectoryResponse:
+def _deserialize_json(data: dict) -> GetDirectoryResponse:
     out: GetDirectoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Directory") is not None:
         import capo_clouddirectory.types.directory
 
-        out["directory"] = capo_clouddirectory.types.directory.deserialize_json(
+        out["directory"] = capo_clouddirectory.types.directory._deserialize_json(
             data["Directory"]
         )
     else:

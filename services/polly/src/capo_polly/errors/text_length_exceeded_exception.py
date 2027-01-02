@@ -16,7 +16,7 @@ class TextLengthExceededException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextLengthExceededException_:
+def _deserialize_json(data: dict) -> TextLengthExceededException_:
     out: TextLengthExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -46,7 +46,7 @@ class TextLengthExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "TextLengthExceededException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

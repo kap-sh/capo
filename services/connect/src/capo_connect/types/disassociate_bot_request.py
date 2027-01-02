@@ -22,16 +22,16 @@ class DisassociateBotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateBotRequest) -> dict:
+def _serialize_json(value: DisassociateBotRequest) -> dict:
     out: dict = {}
     if "lex_bot" in value:
         import capo_connect.types.lex_bot
 
-        out["LexBot"] = capo_connect.types.lex_bot.serialize_json(value["lex_bot"])
+        out["LexBot"] = capo_connect.types.lex_bot._serialize_json(value["lex_bot"])
     if "lex_v2_bot" in value:
         import capo_connect.types.lex_v2_bot
 
-        out["LexV2Bot"] = capo_connect.types.lex_v2_bot.serialize_json(
+        out["LexV2Bot"] = capo_connect.types.lex_v2_bot._serialize_json(
             value["lex_v2_bot"]
         )
     if "client_token" in value:

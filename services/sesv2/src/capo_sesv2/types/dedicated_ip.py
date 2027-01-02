@@ -23,7 +23,7 @@ class DedicatedIp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DedicatedIp:
+def _deserialize_json(data: dict) -> DedicatedIp:
     out: DedicatedIp = {}  # type: ignore[typeddict-item]
     if data.get("Ip") is not None:
         out["ip"] = data["Ip"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DedicatedIp:
     if data.get("WarmupStatus") is not None:
         import capo_sesv2.types.warmup_status
 
-        out["warmup_status"] = capo_sesv2.types.warmup_status.deserialize_json(
+        out["warmup_status"] = capo_sesv2.types.warmup_status._deserialize_json(
             data["WarmupStatus"]
         )
     else:

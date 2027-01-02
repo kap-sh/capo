@@ -9,12 +9,12 @@ LayerFailureList: TypeAlias = list["capo_ecr_public.types.layer_failure.LayerFai
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LayerFailureList:
+def _deserialize_aws_json_1_1(data: list) -> LayerFailureList:
     import capo_ecr_public.types.layer_failure
 
     out: LayerFailureList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecr_public.types.layer_failure.deserialize_aws_json_1_1(item))
+        out.append(capo_ecr_public.types.layer_failure._deserialize_aws_json_1_1(item))
     return out

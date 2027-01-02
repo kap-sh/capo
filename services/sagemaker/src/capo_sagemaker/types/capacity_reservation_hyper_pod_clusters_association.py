@@ -22,7 +22,7 @@ class CapacityReservationHyperPodClustersAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> CapacityReservationHyperPodClustersAssociation:
     out: CapacityReservationHyperPodClustersAssociation = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.capacity_reservation_opt_in_status
 
         out["status"] = (
-            capo_sagemaker.types.capacity_reservation_opt_in_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_opt_in_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.timestamp
 
         out["associated_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["AssociatedTime"]
             )
         )

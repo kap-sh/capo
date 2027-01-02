@@ -9,12 +9,12 @@ ProfileTimes: TypeAlias = list["capo_codeguruprofiler.types.profile_time.Profile
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileTimes:
+def _deserialize_json(data: list) -> ProfileTimes:
     import capo_codeguruprofiler.types.profile_time
 
     out: ProfileTimes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeguruprofiler.types.profile_time.deserialize_json(item))
+        out.append(capo_codeguruprofiler.types.profile_time._deserialize_json(item))
     return out

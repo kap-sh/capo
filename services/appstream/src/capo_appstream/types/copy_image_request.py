@@ -24,7 +24,7 @@ class CopyImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CopyImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: CopyImageRequest) -> dict:
     out: dict = {}
     if "source_image_name" in value:
         out["SourceImageName"] = value["source_image_name"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: CopyImageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CopyImageRequest) -> dict:
+def _serialize_cbor(value: CopyImageRequest) -> dict:
     out: dict = {}
     if "source_image_name" in value:
         out["SourceImageName"] = value["source_image_name"]

@@ -85,7 +85,7 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("identityType") is not None:
         import capo_qbusiness.types.identity_type
 
-        out["identity_type"] = capo_qbusiness.types.identity_type.deserialize_json(
+        out["identity_type"] = capo_qbusiness.types.identity_type._deserialize_json(
             data["identityType"]
         )
     if data.get("iamIdentityProviderArn") is not None:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("status") is not None:
         import capo_qbusiness.types.application_status
 
-        out["status"] = capo_qbusiness.types.application_status.deserialize_json(
+        out["status"] = capo_qbusiness.types.application_status._deserialize_json(
             data["status"]
         )
     if data.get("description") is not None:
@@ -117,31 +117,33 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_qbusiness.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_qbusiness.types.encryption_configuration.deserialize_json(
+            capo_qbusiness.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("error") is not None:
         import capo_qbusiness.types.error_detail
 
-        out["error"] = capo_qbusiness.types.error_detail.deserialize_json(data["error"])
+        out["error"] = capo_qbusiness.types.error_detail._deserialize_json(
+            data["error"]
+        )
     if data.get("attachmentsConfiguration") is not None:
         import capo_qbusiness.types.applied_attachments_configuration
 
         out["attachments_configuration"] = (
-            capo_qbusiness.types.applied_attachments_configuration.deserialize_json(
+            capo_qbusiness.types.applied_attachments_configuration._deserialize_json(
                 data["attachmentsConfiguration"]
             )
         )
@@ -149,7 +151,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_qbusiness.types.q_apps_configuration
 
         out["q_apps_configuration"] = (
-            capo_qbusiness.types.q_apps_configuration.deserialize_json(
+            capo_qbusiness.types.q_apps_configuration._deserialize_json(
                 data["qAppsConfiguration"]
             )
         )
@@ -157,7 +159,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_qbusiness.types.personalization_configuration
 
         out["personalization_configuration"] = (
-            capo_qbusiness.types.personalization_configuration.deserialize_json(
+            capo_qbusiness.types.personalization_configuration._deserialize_json(
                 data["personalizationConfiguration"]
             )
         )
@@ -165,7 +167,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_qbusiness.types.auto_subscription_configuration
 
         out["auto_subscription_configuration"] = (
-            capo_qbusiness.types.auto_subscription_configuration.deserialize_json(
+            capo_qbusiness.types.auto_subscription_configuration._deserialize_json(
                 data["autoSubscriptionConfiguration"]
             )
         )
@@ -173,7 +175,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_qbusiness.types.client_ids_for_oidc
 
         out["client_ids_for_oidc"] = (
-            capo_qbusiness.types.client_ids_for_oidc.deserialize_json(
+            capo_qbusiness.types.client_ids_for_oidc._deserialize_json(
                 data["clientIdsForOIDC"]
             )
         )
@@ -181,20 +183,20 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_qbusiness.types.quick_sight_configuration
 
         out["quick_sight_configuration"] = (
-            capo_qbusiness.types.quick_sight_configuration.deserialize_json(
+            capo_qbusiness.types.quick_sight_configuration._deserialize_json(
                 data["quickSightConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetApplicationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetApplicationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encryption_configuration" in value:
         import capo_qbusiness.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_qbusiness.types.encryption_configuration.redact_sensitive(
+            capo_qbusiness.types.encryption_configuration._redact_sensitive(
                 value["encryption_configuration"]
             )
         )

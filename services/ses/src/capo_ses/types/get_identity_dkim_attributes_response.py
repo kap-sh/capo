@@ -16,13 +16,13 @@ class GetIdentityDkimAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetIdentityDkimAttributesResponse:
+def _deserialize_query(el: Element) -> GetIdentityDkimAttributesResponse:
     out: GetIdentityDkimAttributesResponse = {}  # type: ignore[typeddict-item]
     child_dkim_attributes = el.find("DkimAttributes")
     if child_dkim_attributes is not None:
         import capo_ses.types.dkim_attributes
 
-        out["dkim_attributes"] = capo_ses.types.dkim_attributes.deserialize_query(
+        out["dkim_attributes"] = capo_ses.types.dkim_attributes._deserialize_query(
             child_dkim_attributes
         )
     else:

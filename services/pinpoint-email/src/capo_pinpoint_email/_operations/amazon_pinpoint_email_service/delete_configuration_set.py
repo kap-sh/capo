@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_pinpoint_email.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_pinpoint_email.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConcurrentModificationException":
-            raise capo_pinpoint_email.errors.concurrent_modification_exception.ConcurrentModificationException.from_json(
+            raise capo_pinpoint_email.errors.concurrent_modification_exception.ConcurrentModificationException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_pinpoint_email.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_pinpoint_email.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_pinpoint_email.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_pinpoint_email.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:

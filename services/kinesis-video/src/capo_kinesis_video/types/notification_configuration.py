@@ -19,29 +19,29 @@ class NotificationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationConfiguration) -> dict:
+def _serialize_json(value: NotificationConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_video.types.configuration_status
 
-    out["Status"] = capo_kinesis_video.types.configuration_status.serialize_json(
+    out["Status"] = capo_kinesis_video.types.configuration_status._serialize_json(
         value["status"]
     )
     import capo_kinesis_video.types.notification_destination_config
 
     out["DestinationConfig"] = (
-        capo_kinesis_video.types.notification_destination_config.serialize_json(
+        capo_kinesis_video.types.notification_destination_config._serialize_json(
             value["destination_config"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationConfiguration:
+def _deserialize_json(data: dict) -> NotificationConfiguration:
     out: NotificationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_kinesis_video.types.configuration_status
 
-        out["status"] = capo_kinesis_video.types.configuration_status.deserialize_json(
+        out["status"] = capo_kinesis_video.types.configuration_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> NotificationConfiguration:
         import capo_kinesis_video.types.notification_destination_config
 
         out["destination_config"] = (
-            capo_kinesis_video.types.notification_destination_config.deserialize_json(
+            capo_kinesis_video.types.notification_destination_config._deserialize_json(
                 data["DestinationConfig"]
             )
         )

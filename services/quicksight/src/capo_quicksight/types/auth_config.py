@@ -19,32 +19,32 @@ class AuthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthConfig) -> dict:
+def _serialize_json(value: AuthConfig) -> dict:
     out: dict = {}
     import capo_quicksight.types.connection_auth_type
 
     out["AuthenticationType"] = (
-        capo_quicksight.types.connection_auth_type.serialize_json(
+        capo_quicksight.types.connection_auth_type._serialize_json(
             value["authentication_type"]
         )
     )
     import capo_quicksight.types.authentication_metadata
 
     out["AuthenticationMetadata"] = (
-        capo_quicksight.types.authentication_metadata.serialize_json(
+        capo_quicksight.types.authentication_metadata._serialize_json(
             value["authentication_metadata"]
         )
     )
     return out
 
 
-def redact_sensitive(value: AuthConfig) -> dict[str, Any]:
+def _redact_sensitive(value: AuthConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_metadata" in value:
         import capo_quicksight.types.authentication_metadata
 
         out["authentication_metadata"] = (
-            capo_quicksight.types.authentication_metadata.redact_sensitive(
+            capo_quicksight.types.authentication_metadata._redact_sensitive(
                 value["authentication_metadata"]
             )
         )

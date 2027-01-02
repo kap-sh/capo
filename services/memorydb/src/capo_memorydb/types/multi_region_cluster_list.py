@@ -11,7 +11,7 @@ MultiRegionClusterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MultiRegionClusterList:
+def _deserialize_aws_json_1_1(data: list) -> MultiRegionClusterList:
     import capo_memorydb.types.multi_region_cluster
 
     out: MultiRegionClusterList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> MultiRegionClusterList:
         if item is None:
             continue
         out.append(
-            capo_memorydb.types.multi_region_cluster.deserialize_aws_json_1_1(item)
+            capo_memorydb.types.multi_region_cluster._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MultiRegionClusterList:
+def _deserialize_cbor(data: list) -> MultiRegionClusterList:
     import capo_memorydb.types.multi_region_cluster
 
     out: MultiRegionClusterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.multi_region_cluster.deserialize_cbor(item))
+        out.append(capo_memorydb.types.multi_region_cluster._deserialize_cbor(item))
     return out

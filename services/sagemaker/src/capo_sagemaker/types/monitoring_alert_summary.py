@@ -41,21 +41,21 @@ class MonitoringAlertSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MonitoringAlertSummary:
+def _deserialize_aws_json_1_1(data: dict) -> MonitoringAlertSummary:
     out: MonitoringAlertSummary = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringAlertName") is not None:
         out["monitoring_alert_name"] = data["MonitoringAlertName"]
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringAlertSummary:
         import capo_sagemaker.types.monitoring_alert_status
 
         out["alert_status"] = (
-            capo_sagemaker.types.monitoring_alert_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_alert_status._deserialize_aws_json_1_1(
                 data["AlertStatus"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> MonitoringAlertSummary:
         import capo_sagemaker.types.monitoring_alert_actions
 
         out["actions"] = (
-            capo_sagemaker.types.monitoring_alert_actions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_alert_actions._deserialize_aws_json_1_1(
                 data["Actions"]
             )
         )

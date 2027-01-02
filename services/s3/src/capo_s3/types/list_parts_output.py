@@ -67,7 +67,7 @@ class ListPartsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListPartsOutput:
+def _deserialize_xml(el: Element) -> ListPartsOutput:
     out: ListPartsOutput = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:
@@ -93,36 +93,36 @@ def deserialize_xml(el: Element) -> ListPartsOutput:
     if el.find("Part") is not None:
         import capo_s3.types.parts
 
-        out["parts"] = capo_s3.types.parts.deserialize_xml_flat(el, "Part")
+        out["parts"] = capo_s3.types.parts._deserialize_xml_flat(el, "Part")
     child_initiator = el.find("Initiator")
     if child_initiator is not None:
         import capo_s3.types.initiator
 
-        out["initiator"] = capo_s3.types.initiator.deserialize_xml(child_initiator)
+        out["initiator"] = capo_s3.types.initiator._deserialize_xml(child_initiator)
     child_owner = el.find("Owner")
     if child_owner is not None:
         import capo_s3.types.owner
 
-        out["owner"] = capo_s3.types.owner.deserialize_xml(child_owner)
+        out["owner"] = capo_s3.types.owner._deserialize_xml(child_owner)
     child_storage_class = el.find("StorageClass")
     if child_storage_class is not None:
         import capo_s3.types.storage_class
 
-        out["storage_class"] = capo_s3.types.storage_class.deserialize_xml(
+        out["storage_class"] = capo_s3.types.storage_class._deserialize_xml(
             child_storage_class
         )
     child_checksum_algorithm = el.find("ChecksumAlgorithm")
     if child_checksum_algorithm is not None:
         import capo_s3.types.checksum_algorithm
 
-        out["checksum_algorithm"] = capo_s3.types.checksum_algorithm.deserialize_xml(
+        out["checksum_algorithm"] = capo_s3.types.checksum_algorithm._deserialize_xml(
             child_checksum_algorithm
         )
     child_checksum_type = el.find("ChecksumType")
     if child_checksum_type is not None:
         import capo_s3.types.checksum_type
 
-        out["checksum_type"] = capo_s3.types.checksum_type.deserialize_xml(
+        out["checksum_type"] = capo_s3.types.checksum_type._deserialize_xml(
             child_checksum_type
         )
     return out

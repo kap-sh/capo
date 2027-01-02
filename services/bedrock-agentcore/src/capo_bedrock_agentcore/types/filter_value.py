@@ -32,7 +32,7 @@ FilterValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterValue) -> dict:
+def _serialize_json(value: FilterValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FilterValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -57,7 +57,7 @@ def serialize_json(value: FilterValue) -> dict:
         raise SerializationError("FilterValue: no variant present")
 
 
-def deserialize_json(data: dict) -> FilterValue:
+def _deserialize_json(data: dict) -> FilterValue:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("doubleValue") is not None:

@@ -27,7 +27,7 @@ class ModuleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModuleConfiguration) -> dict:
+def _serialize_json(value: ModuleConfiguration) -> dict:
     out: dict = {}
     if "version" in value:
         out["version"] = value["version"]
@@ -35,19 +35,21 @@ def serialize_json(value: ModuleConfiguration) -> dict:
     if "depends_on" in value:
         import capo_rtbfabric.types.flow_module_name_list
 
-        out["dependsOn"] = capo_rtbfabric.types.flow_module_name_list.serialize_json(
+        out["dependsOn"] = capo_rtbfabric.types.flow_module_name_list._serialize_json(
             value["depends_on"]
         )
     if "module_parameters" in value:
         import capo_rtbfabric.types.module_parameters
 
-        out["moduleParameters"] = capo_rtbfabric.types.module_parameters.serialize_json(
-            value["module_parameters"]
+        out["moduleParameters"] = (
+            capo_rtbfabric.types.module_parameters._serialize_json(
+                value["module_parameters"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ModuleConfiguration:
+def _deserialize_json(data: dict) -> ModuleConfiguration:
     out: ModuleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -58,14 +60,16 @@ def deserialize_json(data: dict) -> ModuleConfiguration:
     if data.get("dependsOn") is not None:
         import capo_rtbfabric.types.flow_module_name_list
 
-        out["depends_on"] = capo_rtbfabric.types.flow_module_name_list.deserialize_json(
-            data["dependsOn"]
+        out["depends_on"] = (
+            capo_rtbfabric.types.flow_module_name_list._deserialize_json(
+                data["dependsOn"]
+            )
         )
     if data.get("moduleParameters") is not None:
         import capo_rtbfabric.types.module_parameters
 
         out["module_parameters"] = (
-            capo_rtbfabric.types.module_parameters.deserialize_json(
+            capo_rtbfabric.types.module_parameters._deserialize_json(
                 data["moduleParameters"]
             )
         )

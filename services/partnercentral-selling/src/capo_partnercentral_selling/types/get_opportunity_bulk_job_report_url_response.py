@@ -30,13 +30,13 @@ class GetOpportunityBulkJobReportUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetOpportunityBulkJobReportUrlResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetOpportunityBulkJobReportUrlResponse:
     out: GetOpportunityBulkJobReportUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportStatus") is not None:
         import capo_partnercentral_selling.types.bulk_report_status
 
         out["report_status"] = (
-            capo_partnercentral_selling.types.bulk_report_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_report_status._deserialize_aws_json_1_0(
                 data["ReportStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityBulkJobReportUrlRespon
         import capo_partnercentral_selling.types.bulk_report_type
 
         out["report_type"] = (
-            capo_partnercentral_selling.types.bulk_report_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_report_type._deserialize_aws_json_1_0(
                 data["ReportType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityBulkJobReportUrlRespon
         import capo_partnercentral_selling.types.bulk_file_format
 
         out["report_format"] = (
-            capo_partnercentral_selling.types.bulk_file_format.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_file_format._deserialize_aws_json_1_0(
                 data["ReportFormat"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityBulkJobReportUrlRespon
         import capo_partnercentral_selling.types.date_time
 
         out["expires_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["ExpiresAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetOpportunityBulkJobReportUrlRespon
     return out
 
 
-def redact_sensitive(value: GetOpportunityBulkJobReportUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetOpportunityBulkJobReportUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

@@ -16,14 +16,14 @@ class PutEncryptionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutEncryptionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutEncryptionConfigurationRequest) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     import capo_iotfleetwise.types.encryption_type
 
     out["encryptionType"] = (
-        capo_iotfleetwise.types.encryption_type.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.encryption_type._serialize_aws_json_1_0(
             value["encryption_type"]
         )
     )

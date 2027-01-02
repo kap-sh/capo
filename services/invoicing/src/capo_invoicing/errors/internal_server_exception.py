@@ -18,7 +18,7 @@ class InternalServerException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InternalServerException_:
+def _deserialize_aws_json_1_0(data: dict) -> InternalServerException_:
     out: InternalServerException_ = {}  # type: ignore[typeddict-item]
     if data.get("retryAfterSeconds") is not None:
         out["retry_after_seconds"] = data["retryAfterSeconds"]
@@ -50,7 +50,7 @@ class InternalServerException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InternalServerException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

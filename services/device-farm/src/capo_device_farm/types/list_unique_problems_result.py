@@ -19,13 +19,13 @@ class ListUniqueProblemsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListUniqueProblemsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListUniqueProblemsResult:
     out: ListUniqueProblemsResult = {}  # type: ignore[typeddict-item]
     if data.get("uniqueProblems") is not None:
         import capo_device_farm.types.unique_problems_by_execution_result_map
 
         out["unique_problems"] = (
-            capo_device_farm.types.unique_problems_by_execution_result_map.deserialize_aws_json_1_1(
+            capo_device_farm.types.unique_problems_by_execution_result_map._deserialize_aws_json_1_1(
                 data["uniqueProblems"]
             )
         )

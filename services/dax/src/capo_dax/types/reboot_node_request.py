@@ -16,7 +16,7 @@ class RebootNodeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RebootNodeRequest) -> dict:
+def _serialize_aws_json_1_1(value: RebootNodeRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     out["NodeId"] = value["node_id"]

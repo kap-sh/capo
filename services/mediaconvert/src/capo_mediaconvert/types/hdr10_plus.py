@@ -20,7 +20,7 @@ class Hdr10Plus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hdr10Plus) -> dict:
+def _serialize_json(value: Hdr10Plus) -> dict:
     out: dict = {}
     if "mastering_monitor_nits" in value:
         out["masteringMonitorNits"] = value["mastering_monitor_nits"]
@@ -29,7 +29,7 @@ def serialize_json(value: Hdr10Plus) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Hdr10Plus:
+def _deserialize_json(data: dict) -> Hdr10Plus:
     out: Hdr10Plus = {}  # type: ignore[typeddict-item]
     if data.get("masteringMonitorNits") is not None:
         out["mastering_monitor_nits"] = data["masteringMonitorNits"]

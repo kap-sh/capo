@@ -27,7 +27,7 @@ class GitLabDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GitLabDetails:
+def _deserialize_json(data: dict) -> GitLabDetails:
     out: GitLabDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:
         out["instance_url"] = data["instanceUrl"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> GitLabDetails:
     if data.get("targetType") is not None:
         import capo_continuum.types.git_lab_target_type
 
-        out["target_type"] = capo_continuum.types.git_lab_target_type.deserialize_json(
+        out["target_type"] = capo_continuum.types.git_lab_target_type._deserialize_json(
             data["targetType"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GitLabDetails:
         import capo_continuum.types.git_lab_token_rotation
 
         out["token_rotation"] = (
-            capo_continuum.types.git_lab_token_rotation.deserialize_json(
+            capo_continuum.types.git_lab_token_rotation._deserialize_json(
                 data["tokenRotation"]
             )
         )

@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CustomVerificationEmailTemplateDoesNotExist":
-            raise capo_ses.errors.custom_verification_email_template_does_not_exist_exception.CustomVerificationEmailTemplateDoesNotExistException.from_query(
+            raise capo_ses.errors.custom_verification_email_template_does_not_exist_exception.CustomVerificationEmailTemplateDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
 ) -> capo_ses.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse:
     root = fromstring(response.read())
     result = root.find("GetCustomVerificationEmailTemplateResult")
-    out: capo_ses.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse = capo_ses.types.get_custom_verification_email_template_response.deserialize_query(
+    out: capo_ses.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse = capo_ses.types.get_custom_verification_email_template_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> capo_ses.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse:
     root = fromstring(await response.aread())
     result = root.find("GetCustomVerificationEmailTemplateResult")
-    out: capo_ses.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse = capo_ses.types.get_custom_verification_email_template_response.deserialize_query(
+    out: capo_ses.types.get_custom_verification_email_template_response.GetCustomVerificationEmailTemplateResponse = capo_ses.types.get_custom_verification_email_template_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetCustomVerificationEmailTemplate"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.get_custom_verification_email_template_request.serialize_query(
+    capo_ses.types.get_custom_verification_email_template_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -44,7 +44,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.list_access_grants_result.ListAccessGrantsResult:
     out: capo_s3_control.types.list_access_grants_result.ListAccessGrantsResult = (
-        capo_s3_control.types.list_access_grants_result.deserialize_xml(
+        capo_s3_control.types.list_access_grants_result._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -55,7 +55,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.list_access_grants_result.ListAccessGrantsResult:
     out: capo_s3_control.types.list_access_grants_result.ListAccessGrantsResult = (
-        capo_s3_control.types.list_access_grants_result.deserialize_xml(
+        capo_s3_control.types.list_access_grants_result._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -123,7 +123,7 @@ def build_request(
         params.append(
             (
                 "granteetype",
-                capo_s3_control.types.grantee_type.to_xml_text(input_["grantee_type"]),
+                capo_s3_control.types.grantee_type._to_xml_text(input_["grantee_type"]),
             )
         )
     if "grantee_identifier" in input_:
@@ -132,7 +132,7 @@ def build_request(
         params.append(
             (
                 "permission",
-                capo_s3_control.types.permission.to_xml_text(input_["permission"]),
+                capo_s3_control.types.permission._to_xml_text(input_["permission"]),
             )
         )
     if "grant_scope" in input_:

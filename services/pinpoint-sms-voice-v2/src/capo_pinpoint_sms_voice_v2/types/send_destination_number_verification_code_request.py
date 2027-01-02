@@ -42,7 +42,9 @@ class SendDestinationNumberVerificationCodeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendDestinationNumberVerificationCodeRequest) -> dict:
+def _serialize_aws_json_1_0(
+    value: SendDestinationNumberVerificationCodeRequest,
+) -> dict:
     out: dict = {}
     out["VerifiedDestinationNumberId"] = value["verified_destination_number_id"]
     out["VerificationChannel"] = value["verification_channel"]
@@ -56,7 +58,7 @@ def serialize_aws_json_1_0(value: SendDestinationNumberVerificationCodeRequest) 
         import capo_pinpoint_sms_voice_v2.types.context_map
 
         out["Context"] = (
-            capo_pinpoint_sms_voice_v2.types.context_map.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.context_map._serialize_aws_json_1_0(
                 value["context"]
             )
         )
@@ -64,7 +66,7 @@ def serialize_aws_json_1_0(value: SendDestinationNumberVerificationCodeRequest) 
         import capo_pinpoint_sms_voice_v2.types.destination_country_parameters
 
         out["DestinationCountryParameters"] = (
-            capo_pinpoint_sms_voice_v2.types.destination_country_parameters.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.destination_country_parameters._serialize_aws_json_1_0(
                 value["destination_country_parameters"]
             )
         )

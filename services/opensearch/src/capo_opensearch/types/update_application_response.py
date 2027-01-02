@@ -35,7 +35,7 @@ class UpdateApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApplicationResponse:
+def _deserialize_json(data: dict) -> UpdateApplicationResponse:
     out: UpdateApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -46,33 +46,33 @@ def deserialize_json(data: dict) -> UpdateApplicationResponse:
     if data.get("dataSources") is not None:
         import capo_opensearch.types.data_sources
 
-        out["data_sources"] = capo_opensearch.types.data_sources.deserialize_json(
+        out["data_sources"] = capo_opensearch.types.data_sources._deserialize_json(
             data["dataSources"]
         )
     if data.get("iamIdentityCenterOptions") is not None:
         import capo_opensearch.types.iam_identity_center_options
 
         out["iam_identity_center_options"] = (
-            capo_opensearch.types.iam_identity_center_options.deserialize_json(
+            capo_opensearch.types.iam_identity_center_options._deserialize_json(
                 data["iamIdentityCenterOptions"]
             )
         )
     if data.get("appConfigs") is not None:
         import capo_opensearch.types.app_configs
 
-        out["app_configs"] = capo_opensearch.types.app_configs.deserialize_json(
+        out["app_configs"] = capo_opensearch.types.app_configs._deserialize_json(
             data["appConfigs"]
         )
     if data.get("createdAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["created_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["created_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["last_updated_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

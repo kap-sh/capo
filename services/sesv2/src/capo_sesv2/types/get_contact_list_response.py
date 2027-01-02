@@ -33,37 +33,37 @@ class GetContactListResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetContactListResponse:
+def _deserialize_json(data: dict) -> GetContactListResponse:
     out: GetContactListResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactListName") is not None:
         out["contact_list_name"] = data["ContactListName"]
     if data.get("Topics") is not None:
         import capo_sesv2.types.topics
 
-        out["topics"] = capo_sesv2.types.topics.deserialize_json(data["Topics"])
+        out["topics"] = capo_sesv2.types.topics._deserialize_json(data["Topics"])
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("CreatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["created_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("LastUpdatedTimestamp") is not None:
         import capo_sesv2.types.timestamp
 
-        out["last_updated_timestamp"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["last_updated_timestamp"] = capo_sesv2.types.timestamp._deserialize_json(
             data["LastUpdatedTimestamp"]
         )
     if data.get("Tags") is not None:
         import capo_sesv2.types.tag_list
 
-        out["tags"] = capo_sesv2.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_sesv2.types.tag_list._deserialize_json(data["Tags"])
     if data.get("AttributesSchemaDetails") is not None:
         import capo_sesv2.types.contact_attributes_schema_details_map
 
         out["attributes_schema_details"] = (
-            capo_sesv2.types.contact_attributes_schema_details_map.deserialize_json(
+            capo_sesv2.types.contact_attributes_schema_details_map._deserialize_json(
                 data["AttributesSchemaDetails"]
             )
         )

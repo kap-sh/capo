@@ -27,7 +27,7 @@ class AwsIamInstanceProfileRole(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamInstanceProfileRole) -> dict:
+def _serialize_json(value: AwsIamInstanceProfileRole) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -44,7 +44,7 @@ def serialize_json(value: AwsIamInstanceProfileRole) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamInstanceProfileRole:
+def _deserialize_json(data: dict) -> AwsIamInstanceProfileRole:
     out: AwsIamInstanceProfileRole = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

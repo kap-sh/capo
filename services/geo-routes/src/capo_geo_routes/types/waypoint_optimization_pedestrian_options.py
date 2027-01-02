@@ -16,7 +16,7 @@ class WaypointOptimizationPedestrianOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationPedestrianOptions) -> dict:
+def _serialize_json(value: WaypointOptimizationPedestrianOptions) -> dict:
     out: dict = {}
     if "speed" in value:
         out["Speed"] = (
@@ -31,7 +31,7 @@ def serialize_json(value: WaypointOptimizationPedestrianOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationPedestrianOptions) -> dict[str, Any]:
+def _redact_sensitive(value: WaypointOptimizationPedestrianOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "speed" in value:
         out["speed"] = "*** Sensitive Data Redacted ***"

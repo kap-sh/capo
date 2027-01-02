@@ -29,14 +29,14 @@ class AgenticRetrieveMemoryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryConfiguration) -> dict:
+def _serialize_json(value: AgenticRetrieveMemoryConfiguration) -> dict:
     out: dict = {}
     out["memoryId"] = value["memory_id"]
     if "session_binding" in value:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_session_binding
 
         out["sessionBinding"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_session_binding.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_session_binding._serialize_json(
                 value["session_binding"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: AgenticRetrieveMemoryConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config_list
 
         out["retrievalConfigs"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config_list.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config_list._serialize_json(
                 value["retrieval_configs"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: AgenticRetrieveMemoryConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_persistence_mode
 
         out["persistenceMode"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_persistence_mode.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_persistence_mode._serialize_json(
                 value["persistence_mode"]
             )
         )

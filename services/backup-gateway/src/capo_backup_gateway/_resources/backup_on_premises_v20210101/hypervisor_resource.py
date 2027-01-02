@@ -110,11 +110,11 @@ class HypervisorResource:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.import_hypervisor_configuration_input
 
-            return capo_backup_gateway.types.import_hypervisor_configuration_input.redact_sensitive(
+            return capo_backup_gateway.types.import_hypervisor_configuration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportHypervisorConfiguration", redact_input=_redact_input
@@ -185,7 +185,7 @@ class HypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetHypervisor")
         )
         input_: capo_backup_gateway.types.get_hypervisor_input.GetHypervisorInput = {
@@ -263,11 +263,11 @@ class HypervisorResource:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.update_hypervisor_input
 
-            return capo_backup_gateway.types.update_hypervisor_input.redact_sensitive(
+            return capo_backup_gateway.types.update_hypervisor_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateHypervisor", redact_input=_redact_input),
         )
@@ -339,7 +339,7 @@ class HypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteHypervisor")
         )
         input_: capo_backup_gateway.types.delete_hypervisor_input.DeleteHypervisorInput = {
@@ -401,7 +401,7 @@ class HypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListHypervisors")
         )
         input_: capo_backup_gateway.types.list_hypervisors_input.ListHypervisorsInput = {}
@@ -463,7 +463,7 @@ class HypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartVirtualMachinesMetadataSync")
         )
         input_: capo_backup_gateway.types.start_virtual_machines_metadata_sync_input.StartVirtualMachinesMetadataSyncInput = {
@@ -545,11 +545,11 @@ class AsyncHypervisorResource:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.import_hypervisor_configuration_input
 
-            return capo_backup_gateway.types.import_hypervisor_configuration_input.redact_sensitive(
+            return capo_backup_gateway.types.import_hypervisor_configuration_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportHypervisorConfiguration", redact_input=_redact_input
@@ -622,7 +622,7 @@ class AsyncHypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetHypervisor")
         )
         input_: capo_backup_gateway.types.get_hypervisor_input.GetHypervisorInput = {
@@ -702,11 +702,11 @@ class AsyncHypervisorResource:
         ) -> dict[str, Any]:
             import capo_backup_gateway.types.update_hypervisor_input
 
-            return capo_backup_gateway.types.update_hypervisor_input.redact_sensitive(
+            return capo_backup_gateway.types.update_hypervisor_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateHypervisor", redact_input=_redact_input),
         )
@@ -780,7 +780,7 @@ class AsyncHypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteHypervisor")
         )
         input_: capo_backup_gateway.types.delete_hypervisor_input.DeleteHypervisorInput = {
@@ -844,7 +844,7 @@ class AsyncHypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListHypervisors")
         )
         input_: capo_backup_gateway.types.list_hypervisors_input.ListHypervisorsInput = {}
@@ -908,7 +908,7 @@ class AsyncHypervisorResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartVirtualMachinesMetadataSync")
         )
         input_: capo_backup_gateway.types.start_virtual_machines_metadata_sync_input.StartVirtualMachinesMetadataSyncInput = {

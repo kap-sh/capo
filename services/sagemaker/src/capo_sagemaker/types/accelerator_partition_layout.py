@@ -16,26 +16,26 @@ class AcceleratorPartitionLayout(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceleratorPartitionLayout) -> dict:
+def _serialize_aws_json_1_1(value: AcceleratorPartitionLayout) -> dict:
     out: dict = {}
     if "accelerator_partition_types" in value:
         import capo_sagemaker.types.accelerator_partition_type_list
 
         out["AcceleratorPartitionTypes"] = (
-            capo_sagemaker.types.accelerator_partition_type_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_type_list._serialize_aws_json_1_1(
                 value["accelerator_partition_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AcceleratorPartitionLayout:
+def _deserialize_aws_json_1_1(data: dict) -> AcceleratorPartitionLayout:
     out: AcceleratorPartitionLayout = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorPartitionTypes") is not None:
         import capo_sagemaker.types.accelerator_partition_type_list
 
         out["accelerator_partition_types"] = (
-            capo_sagemaker.types.accelerator_partition_type_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_type_list._deserialize_aws_json_1_1(
                 data["AcceleratorPartitionTypes"]
             )
         )

@@ -23,7 +23,7 @@ class CreateMembersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMembersRequest) -> dict:
+def _serialize_json(value: CreateMembersRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     if "message" in value:
@@ -32,20 +32,20 @@ def serialize_json(value: CreateMembersRequest) -> dict:
         out["DisableEmailNotification"] = value["disable_email_notification"]
     import capo_detective.types.account_list
 
-    out["Accounts"] = capo_detective.types.account_list.serialize_json(
+    out["Accounts"] = capo_detective.types.account_list._serialize_json(
         value["accounts"]
     )
     return out
 
 
-def redact_sensitive(value: CreateMembersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMembersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"
     if "accounts" in value:
         import capo_detective.types.account_list
 
-        out["accounts"] = capo_detective.types.account_list.redact_sensitive(
+        out["accounts"] = capo_detective.types.account_list._redact_sensitive(
             value["accounts"]
         )
     return out

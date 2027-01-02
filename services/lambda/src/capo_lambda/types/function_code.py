@@ -36,12 +36,12 @@ class FunctionCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionCode) -> dict:
+def _serialize_json(value: FunctionCode) -> dict:
     out: dict = {}
     if "zip_file" in value:
         import capo_lambda.types.blob
 
-        out["ZipFile"] = capo_lambda.types.blob.serialize_json(value["zip_file"])
+        out["ZipFile"] = capo_lambda.types.blob._serialize_json(value["zip_file"])
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
     if "s3_key" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: FunctionCode) -> dict:
         import capo_lambda.types.s3_object_storage_mode
 
         out["S3ObjectStorageMode"] = (
-            capo_lambda.types.s3_object_storage_mode.serialize_json(
+            capo_lambda.types.s3_object_storage_mode._serialize_json(
                 value["s3_object_storage_mode"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: FunctionCode) -> dict:
     return out
 
 
-def redact_sensitive(value: FunctionCode) -> dict[str, Any]:
+def _redact_sensitive(value: FunctionCode) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_file" in value:
         out["zip_file"] = "*** Sensitive Data Redacted ***"

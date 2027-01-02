@@ -16,7 +16,7 @@ class RouteMatrixEntryError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteMatrixEntryError:
+def _deserialize_json(data: dict) -> RouteMatrixEntryError:
     out: RouteMatrixEntryError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

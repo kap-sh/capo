@@ -29,7 +29,7 @@ class ServiceActionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceActionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceActionSummary:
     out: ServiceActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceActionSummary:
         import capo_service_catalog.types.service_action_definition_type
 
         out["definition_type"] = (
-            capo_service_catalog.types.service_action_definition_type.deserialize_aws_json_1_1(
+            capo_service_catalog.types.service_action_definition_type._deserialize_aws_json_1_1(
                 data["DefinitionType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceActionSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ServiceActionSummary:
+def _deserialize_cbor(data: dict) -> ServiceActionSummary:
     out: ServiceActionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> ServiceActionSummary:
         import capo_service_catalog.types.service_action_definition_type
 
         out["definition_type"] = (
-            capo_service_catalog.types.service_action_definition_type.deserialize_cbor(
+            capo_service_catalog.types.service_action_definition_type._deserialize_cbor(
                 data["DefinitionType"]
             )
         )

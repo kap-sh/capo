@@ -33,12 +33,12 @@ class CreateKeyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateKeyInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateKeyInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.key_attributes
 
     out["KeyAttributes"] = (
-        capo_payment_cryptography.types.key_attributes.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_attributes._serialize_aws_json_1_0(
             value["key_attributes"]
         )
     )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: CreateKeyInput) -> dict:
         import capo_payment_cryptography.types.key_check_value_algorithm
 
         out["KeyCheckValueAlgorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_check_value_algorithm._serialize_aws_json_1_0(
                 value["key_check_value_algorithm"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_aws_json_1_0(value: CreateKeyInput) -> dict:
     if "tags" in value:
         import capo_payment_cryptography.types.tags
 
-        out["Tags"] = capo_payment_cryptography.types.tags.serialize_aws_json_1_0(
+        out["Tags"] = capo_payment_cryptography.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     if "derive_key_usage" in value:
         import capo_payment_cryptography.types.derive_key_usage
 
         out["DeriveKeyUsage"] = (
-            capo_payment_cryptography.types.derive_key_usage.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.derive_key_usage._serialize_aws_json_1_0(
                 value["derive_key_usage"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: CreateKeyInput) -> dict:
         import capo_payment_cryptography.types.regions
 
         out["ReplicationRegions"] = (
-            capo_payment_cryptography.types.regions.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.regions._serialize_aws_json_1_0(
                 value["replication_regions"]
             )
         )

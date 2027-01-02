@@ -27,7 +27,7 @@ class UpdateHubRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateHubRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateHubRequest) -> dict:
     out: dict = {}
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateHubRequest) -> dict:
         import capo_sagemaker.types.hub_search_keyword_list
 
         out["HubSearchKeywords"] = (
-            capo_sagemaker.types.hub_search_keyword_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.hub_search_keyword_list._serialize_aws_json_1_1(
                 value["hub_search_keywords"]
             )
         )

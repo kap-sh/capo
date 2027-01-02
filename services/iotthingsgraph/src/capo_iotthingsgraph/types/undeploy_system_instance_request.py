@@ -14,7 +14,7 @@ class UndeploySystemInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UndeploySystemInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UndeploySystemInstanceRequest) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]

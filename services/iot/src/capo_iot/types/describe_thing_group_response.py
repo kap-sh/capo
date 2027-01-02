@@ -45,7 +45,7 @@ class DescribeThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeThingGroupResponse:
+def _deserialize_json(data: dict) -> DescribeThingGroupResponse:
     out: DescribeThingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupName") is not None:
         out["thing_group_name"] = data["thingGroupName"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DescribeThingGroupResponse:
         import capo_iot.types.thing_group_properties
 
         out["thing_group_properties"] = (
-            capo_iot.types.thing_group_properties.deserialize_json(
+            capo_iot.types.thing_group_properties._deserialize_json(
                 data["thingGroupProperties"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DescribeThingGroupResponse:
         import capo_iot.types.thing_group_metadata
 
         out["thing_group_metadata"] = (
-            capo_iot.types.thing_group_metadata.deserialize_json(
+            capo_iot.types.thing_group_metadata._deserialize_json(
                 data["thingGroupMetadata"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> DescribeThingGroupResponse:
     if data.get("status") is not None:
         import capo_iot.types.dynamic_group_status
 
-        out["status"] = capo_iot.types.dynamic_group_status.deserialize_json(
+        out["status"] = capo_iot.types.dynamic_group_status._deserialize_json(
             data["status"]
         )
     return out

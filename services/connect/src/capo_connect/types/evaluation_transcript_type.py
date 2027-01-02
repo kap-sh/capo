@@ -9,5 +9,5 @@ EvaluationTranscriptType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EvaluationTranscriptType:
+def _deserialize_json(data: str) -> EvaluationTranscriptType:
     return cast(EvaluationTranscriptType, data)

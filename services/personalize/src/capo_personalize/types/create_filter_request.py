@@ -23,7 +23,7 @@ class CreateFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateFilterRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["datasetGroupArn"] = value["dataset_group_arn"]
@@ -31,16 +31,16 @@ def serialize_aws_json_1_1(value: CreateFilterRequest) -> dict:
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateFilterRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFilterRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter_expression" in value:
         out["filter_expression"] = "*** Sensitive Data Redacted ***"
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

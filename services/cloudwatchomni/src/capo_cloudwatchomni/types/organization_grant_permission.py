@@ -7,9 +7,9 @@ OrganizationGrantPermission: TypeAlias = Literal["ADMIN",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationGrantPermission) -> str:
+def _serialize_cbor(value: OrganizationGrantPermission) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> OrganizationGrantPermission:
+def _deserialize_cbor(data: str) -> OrganizationGrantPermission:
     return cast(OrganizationGrantPermission, data)

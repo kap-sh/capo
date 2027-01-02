@@ -11,7 +11,7 @@ RecoveryInstanceDataReplicationInitiationSteps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecoveryInstanceDataReplicationInitiationSteps:
+def _deserialize_json(data: list) -> RecoveryInstanceDataReplicationInitiationSteps:
     import capo_drs.types.recovery_instance_data_replication_initiation_step
 
     out: RecoveryInstanceDataReplicationInitiationSteps = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RecoveryInstanceDataReplicationInitiationSte
         if item is None:
             continue
         out.append(
-            capo_drs.types.recovery_instance_data_replication_initiation_step.deserialize_json(
+            capo_drs.types.recovery_instance_data_replication_initiation_step._deserialize_json(
                 item
             )
         )

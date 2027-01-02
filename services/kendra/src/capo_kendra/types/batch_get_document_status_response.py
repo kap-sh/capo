@@ -21,13 +21,13 @@ class BatchGetDocumentStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetDocumentStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetDocumentStatusResponse:
     out: BatchGetDocumentStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_kendra.types.batch_get_document_status_response_errors
 
         out["errors"] = (
-            capo_kendra.types.batch_get_document_status_response_errors.deserialize_aws_json_1_1(
+            capo_kendra.types.batch_get_document_status_response_errors._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetDocumentStatusResponse:
         import capo_kendra.types.document_status_list
 
         out["document_status_list"] = (
-            capo_kendra.types.document_status_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_status_list._deserialize_aws_json_1_1(
                 data["DocumentStatusList"]
             )
         )

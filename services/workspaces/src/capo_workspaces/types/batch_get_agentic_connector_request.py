@@ -14,12 +14,12 @@ class BatchGetAgenticConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAgenticConnectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetAgenticConnectorRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.agentic_connector_lookup_id_list
 
     out["AgenticConnectorIds"] = (
-        capo_workspaces.types.agentic_connector_lookup_id_list.serialize_aws_json_1_1(
+        capo_workspaces.types.agentic_connector_lookup_id_list._serialize_aws_json_1_1(
             value["agentic_connector_ids"]
         )
     )
@@ -27,12 +27,12 @@ def serialize_aws_json_1_1(value: BatchGetAgenticConnectorRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetAgenticConnectorRequest) -> dict:
+def _serialize_cbor(value: BatchGetAgenticConnectorRequest) -> dict:
     out: dict = {}
     import capo_workspaces.types.agentic_connector_lookup_id_list
 
     out["AgenticConnectorIds"] = (
-        capo_workspaces.types.agentic_connector_lookup_id_list.serialize_cbor(
+        capo_workspaces.types.agentic_connector_lookup_id_list._serialize_cbor(
             value["agentic_connector_ids"]
         )
     )

@@ -30,7 +30,7 @@ class StartAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssessmentRequest) -> dict:
+def _serialize_json(value: StartAssessmentRequest) -> dict:
     out: dict = {}
     if "s3bucket_for_analysis_data" in value:
         out["s3bucketForAnalysisData"] = value["s3bucket_for_analysis_data"]
@@ -40,7 +40,7 @@ def serialize_json(value: StartAssessmentRequest) -> dict:
         import capo_migrationhubstrategy.types.assessment_targets
 
         out["assessmentTargets"] = (
-            capo_migrationhubstrategy.types.assessment_targets.serialize_json(
+            capo_migrationhubstrategy.types.assessment_targets._serialize_json(
                 value["assessment_targets"]
             )
         )

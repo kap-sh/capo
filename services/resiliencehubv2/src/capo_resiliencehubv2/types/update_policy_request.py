@@ -37,7 +37,7 @@ class UpdatePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePolicyRequest) -> dict:
+def _serialize_json(value: UpdatePolicyRequest) -> dict:
     out: dict = {}
     out["policyArn"] = value["policy_arn"]
     if "description" in value:
@@ -46,21 +46,21 @@ def serialize_json(value: UpdatePolicyRequest) -> dict:
         import capo_resiliencehubv2.types.availability_slo
 
         out["availabilitySlo"] = (
-            capo_resiliencehubv2.types.availability_slo.serialize_json(
+            capo_resiliencehubv2.types.availability_slo._serialize_json(
                 value["availability_slo"]
             )
         )
     if "multi_az" in value:
         import capo_resiliencehubv2.types.multi_az_targets
 
-        out["multiAz"] = capo_resiliencehubv2.types.multi_az_targets.serialize_json(
+        out["multiAz"] = capo_resiliencehubv2.types.multi_az_targets._serialize_json(
             value["multi_az"]
         )
     if "multi_region" in value:
         import capo_resiliencehubv2.types.multi_region_targets
 
         out["multiRegion"] = (
-            capo_resiliencehubv2.types.multi_region_targets.serialize_json(
+            capo_resiliencehubv2.types.multi_region_targets._serialize_json(
                 value["multi_region"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: UpdatePolicyRequest) -> dict:
         import capo_resiliencehubv2.types.data_recovery_targets
 
         out["dataRecovery"] = (
-            capo_resiliencehubv2.types.data_recovery_targets.serialize_json(
+            capo_resiliencehubv2.types.data_recovery_targets._serialize_json(
                 value["data_recovery"]
             )
         )

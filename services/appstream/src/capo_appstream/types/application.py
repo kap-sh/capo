@@ -50,7 +50,7 @@ class Application(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Application:
+def _deserialize_aws_json_1_1(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> Application:
     if data.get("Metadata") is not None:
         import capo_appstream.types.metadata
 
-        out["metadata"] = capo_appstream.types.metadata.deserialize_aws_json_1_1(
+        out["metadata"] = capo_appstream.types.metadata._deserialize_aws_json_1_1(
             data["Metadata"]
         )
     if data.get("WorkingDirectory") is not None:
@@ -82,35 +82,35 @@ def deserialize_aws_json_1_1(data: dict) -> Application:
         import capo_appstream.types.s3_location
 
         out["icon_s3_location"] = (
-            capo_appstream.types.s3_location.deserialize_aws_json_1_1(
+            capo_appstream.types.s3_location._deserialize_aws_json_1_1(
                 data["IconS3Location"]
             )
         )
     if data.get("Platforms") is not None:
         import capo_appstream.types.platforms
 
-        out["platforms"] = capo_appstream.types.platforms.deserialize_aws_json_1_1(
+        out["platforms"] = capo_appstream.types.platforms._deserialize_aws_json_1_1(
             data["Platforms"]
         )
     if data.get("InstanceFamilies") is not None:
         import capo_appstream.types.string_list
 
         out["instance_families"] = (
-            capo_appstream.types.string_list.deserialize_aws_json_1_1(
+            capo_appstream.types.string_list._deserialize_aws_json_1_1(
                 data["InstanceFamilies"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Application:
+def _deserialize_cbor(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> Application:
     if data.get("Metadata") is not None:
         import capo_appstream.types.metadata
 
-        out["metadata"] = capo_appstream.types.metadata.deserialize_cbor(
+        out["metadata"] = capo_appstream.types.metadata._deserialize_cbor(
             data["Metadata"]
         )
     if data.get("WorkingDirectory") is not None:
@@ -141,25 +141,25 @@ def deserialize_cbor(data: dict) -> Application:
     if data.get("IconS3Location") is not None:
         import capo_appstream.types.s3_location
 
-        out["icon_s3_location"] = capo_appstream.types.s3_location.deserialize_cbor(
+        out["icon_s3_location"] = capo_appstream.types.s3_location._deserialize_cbor(
             data["IconS3Location"]
         )
     if data.get("Platforms") is not None:
         import capo_appstream.types.platforms
 
-        out["platforms"] = capo_appstream.types.platforms.deserialize_cbor(
+        out["platforms"] = capo_appstream.types.platforms._deserialize_cbor(
             data["Platforms"]
         )
     if data.get("InstanceFamilies") is not None:
         import capo_appstream.types.string_list
 
-        out["instance_families"] = capo_appstream.types.string_list.deserialize_cbor(
+        out["instance_families"] = capo_appstream.types.string_list._deserialize_cbor(
             data["InstanceFamilies"]
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     return out

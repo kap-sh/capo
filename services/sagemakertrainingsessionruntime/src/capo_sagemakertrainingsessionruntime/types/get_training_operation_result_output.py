@@ -26,13 +26,13 @@ class GetTrainingOperationResultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTrainingOperationResultOutput:
+def _deserialize_json(data: dict) -> GetTrainingOperationResultOutput:
     out: GetTrainingOperationResultOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_sagemakertrainingsessionruntime.types.request_status
 
         out["status"] = (
-            capo_sagemakertrainingsessionruntime.types.request_status.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.request_status._deserialize_json(
                 data["status"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetTrainingOperationResultOutput:
         import capo_sagemakertrainingsessionruntime.types.operation_result
 
         out["operation_result"] = (
-            capo_sagemakertrainingsessionruntime.types.operation_result.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.operation_result._deserialize_json(
                 data["operationResult"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> GetTrainingOperationResultOutput:
         import capo_sagemakertrainingsessionruntime.types.training_token_usage
 
         out["token_usage"] = (
-            capo_sagemakertrainingsessionruntime.types.training_token_usage.deserialize_json(
+            capo_sagemakertrainingsessionruntime.types.training_token_usage._deserialize_json(
                 data["tokenUsage"]
             )
         )

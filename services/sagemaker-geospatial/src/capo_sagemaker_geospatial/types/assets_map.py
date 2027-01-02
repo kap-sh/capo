@@ -11,12 +11,12 @@ AssetsMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetsMap:
+def _deserialize_json(data: dict) -> AssetsMap:
     out: AssetsMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_sagemaker_geospatial.types.asset_value
 
-        out[key] = capo_sagemaker_geospatial.types.asset_value.deserialize_json(value)
+        out[key] = capo_sagemaker_geospatial.types.asset_value._deserialize_json(value)
     return out

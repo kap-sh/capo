@@ -52,7 +52,7 @@ RunMetric: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RunMetric) -> dict:
+def _serialize_cbor(value: RunMetric) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RunMetric: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -65,7 +65,7 @@ def serialize_cbor(value: RunMetric) -> dict:
         import capo_cloudwatchomni.types.evaluator_ref
 
         return {
-            "evaluatorAverage": capo_cloudwatchomni.types.evaluator_ref.serialize_cbor(
+            "evaluatorAverage": capo_cloudwatchomni.types.evaluator_ref._serialize_cbor(
                 value["evaluatorAverage"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_cbor(value: RunMetric) -> dict:
         raise SerializationError("RunMetric: no variant present")
 
 
-def deserialize_cbor(data: dict) -> RunMetric:
+def _deserialize_cbor(data: dict) -> RunMetric:
     if data.get("passRate") is not None:
         return {"passRate": None}
     elif data.get("notScoredRate") is not None:
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> RunMetric:
         import capo_cloudwatchomni.types.evaluator_ref
 
         return {
-            "evaluatorAverage": capo_cloudwatchomni.types.evaluator_ref.deserialize_cbor(
+            "evaluatorAverage": capo_cloudwatchomni.types.evaluator_ref._deserialize_cbor(
                 data["evaluatorAverage"]
             )
         }

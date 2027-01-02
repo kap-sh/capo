@@ -14,6 +14,6 @@ class GetWirelessGatewayTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWirelessGatewayTaskRequest) -> dict:
+def _serialize_json(value: GetWirelessGatewayTaskRequest) -> dict:
     out: dict = {}
     return out

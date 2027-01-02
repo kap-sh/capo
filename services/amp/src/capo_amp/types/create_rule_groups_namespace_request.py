@@ -26,12 +26,12 @@ class CreateRuleGroupsNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRuleGroupsNamespaceRequest) -> dict:
+def _serialize_json(value: CreateRuleGroupsNamespaceRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_amp.types.rule_groups_namespace_data
 
-    out["data"] = capo_amp.types.rule_groups_namespace_data.serialize_json(
+    out["data"] = capo_amp.types.rule_groups_namespace_data._serialize_json(
         value["data"]
     )
     if "client_token" in value:
@@ -39,5 +39,5 @@ def serialize_json(value: CreateRuleGroupsNamespaceRequest) -> dict:
     if "tags" in value:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_amp.types.tag_map._serialize_json(value["tags"])
     return out

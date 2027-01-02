@@ -21,7 +21,7 @@ class ReputationOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReputationOptions:
+def _deserialize_query(el: Element) -> ReputationOptions:
     out: ReputationOptions = {}  # type: ignore[typeddict-item]
     child_sending_enabled = el.find("SendingEnabled")
     if child_sending_enabled is not None:
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> ReputationOptions:
     if child_last_fresh_start is not None:
         import capo_ses.types.last_fresh_start
 
-        out["last_fresh_start"] = capo_ses.types.last_fresh_start.deserialize_query(
+        out["last_fresh_start"] = capo_ses.types.last_fresh_start._deserialize_query(
             child_last_fresh_start
         )
     return out

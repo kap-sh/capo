@@ -11,7 +11,7 @@ RegionsDescription: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RegionsDescription:
+def _deserialize_aws_json_1_1(data: list) -> RegionsDescription:
     import capo_directory_service.types.region_description
 
     out: RegionsDescription = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RegionsDescription:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.region_description.deserialize_aws_json_1_1(
+            capo_directory_service.types.region_description._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> RegionsDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RegionsDescription:
+def _deserialize_cbor(data: list) -> RegionsDescription:
     import capo_directory_service.types.region_description
 
     out: RegionsDescription = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> RegionsDescription:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.region_description.deserialize_cbor(item)
+            capo_directory_service.types.region_description._deserialize_cbor(item)
         )
     return out

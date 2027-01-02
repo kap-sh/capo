@@ -25,13 +25,13 @@ class TextConditionalFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextConditionalFormat) -> dict:
+def _serialize_json(value: TextConditionalFormat) -> dict:
     out: dict = {}
     if "background_color" in value:
         import capo_quicksight.types.conditional_formatting_color
 
         out["BackgroundColor"] = (
-            capo_quicksight.types.conditional_formatting_color.serialize_json(
+            capo_quicksight.types.conditional_formatting_color._serialize_json(
                 value["background_color"]
             )
         )
@@ -39,26 +39,26 @@ def serialize_json(value: TextConditionalFormat) -> dict:
         import capo_quicksight.types.conditional_formatting_color
 
         out["TextColor"] = (
-            capo_quicksight.types.conditional_formatting_color.serialize_json(
+            capo_quicksight.types.conditional_formatting_color._serialize_json(
                 value["text_color"]
             )
         )
     if "icon" in value:
         import capo_quicksight.types.conditional_formatting_icon
 
-        out["Icon"] = capo_quicksight.types.conditional_formatting_icon.serialize_json(
+        out["Icon"] = capo_quicksight.types.conditional_formatting_icon._serialize_json(
             value["icon"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextConditionalFormat:
+def _deserialize_json(data: dict) -> TextConditionalFormat:
     out: TextConditionalFormat = {}  # type: ignore[typeddict-item]
     if data.get("BackgroundColor") is not None:
         import capo_quicksight.types.conditional_formatting_color
 
         out["background_color"] = (
-            capo_quicksight.types.conditional_formatting_color.deserialize_json(
+            capo_quicksight.types.conditional_formatting_color._deserialize_json(
                 data["BackgroundColor"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> TextConditionalFormat:
         import capo_quicksight.types.conditional_formatting_color
 
         out["text_color"] = (
-            capo_quicksight.types.conditional_formatting_color.deserialize_json(
+            capo_quicksight.types.conditional_formatting_color._deserialize_json(
                 data["TextColor"]
             )
         )
@@ -74,20 +74,20 @@ def deserialize_json(data: dict) -> TextConditionalFormat:
         import capo_quicksight.types.conditional_formatting_icon
 
         out["icon"] = (
-            capo_quicksight.types.conditional_formatting_icon.deserialize_json(
+            capo_quicksight.types.conditional_formatting_icon._deserialize_json(
                 data["Icon"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TextConditionalFormat) -> dict[str, Any]:
+def _redact_sensitive(value: TextConditionalFormat) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "background_color" in value:
         import capo_quicksight.types.conditional_formatting_color
 
         out["background_color"] = (
-            capo_quicksight.types.conditional_formatting_color.redact_sensitive(
+            capo_quicksight.types.conditional_formatting_color._redact_sensitive(
                 value["background_color"]
             )
         )
@@ -95,7 +95,7 @@ def redact_sensitive(value: TextConditionalFormat) -> dict[str, Any]:
         import capo_quicksight.types.conditional_formatting_color
 
         out["text_color"] = (
-            capo_quicksight.types.conditional_formatting_color.redact_sensitive(
+            capo_quicksight.types.conditional_formatting_color._redact_sensitive(
                 value["text_color"]
             )
         )
@@ -103,7 +103,7 @@ def redact_sensitive(value: TextConditionalFormat) -> dict[str, Any]:
         import capo_quicksight.types.conditional_formatting_icon
 
         out["icon"] = (
-            capo_quicksight.types.conditional_formatting_icon.redact_sensitive(
+            capo_quicksight.types.conditional_formatting_icon._redact_sensitive(
                 value["icon"]
             )
         )

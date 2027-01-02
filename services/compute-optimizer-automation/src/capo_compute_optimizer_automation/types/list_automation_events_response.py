@@ -21,13 +21,13 @@ class ListAutomationEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAutomationEventsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAutomationEventsResponse:
     out: ListAutomationEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationEvents") is not None:
         import capo_compute_optimizer_automation.types.automation_events
 
         out["automation_events"] = (
-            capo_compute_optimizer_automation.types.automation_events.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.automation_events._deserialize_aws_json_1_0(
                 data["automationEvents"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAutomationEventsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAutomationEventsResponse:
+def _deserialize_cbor(data: dict) -> ListAutomationEventsResponse:
     out: ListAutomationEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("automationEvents") is not None:
         import capo_compute_optimizer_automation.types.automation_events
 
         out["automation_events"] = (
-            capo_compute_optimizer_automation.types.automation_events.deserialize_cbor(
+            capo_compute_optimizer_automation.types.automation_events._deserialize_cbor(
                 data["automationEvents"]
             )
         )

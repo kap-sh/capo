@@ -26,25 +26,25 @@ class CreateAccessPointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccessPointRequest) -> dict:
+def _serialize_json(value: CreateAccessPointRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "tags" in value:
         import capo_s3files.types.tag_list
 
-        out["tags"] = capo_s3files.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_s3files.types.tag_list._serialize_json(value["tags"])
     out["fileSystemId"] = value["file_system_id"]
     if "posix_user" in value:
         import capo_s3files.types.posix_user
 
-        out["posixUser"] = capo_s3files.types.posix_user.serialize_json(
+        out["posixUser"] = capo_s3files.types.posix_user._serialize_json(
             value["posix_user"]
         )
     if "root_directory" in value:
         import capo_s3files.types.root_directory
 
-        out["rootDirectory"] = capo_s3files.types.root_directory.serialize_json(
+        out["rootDirectory"] = capo_s3files.types.root_directory._serialize_json(
             value["root_directory"]
         )
     return out

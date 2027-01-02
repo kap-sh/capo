@@ -14,10 +14,12 @@ class ListNetworkMigrationAnalysisResultsFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworkMigrationAnalysisResultsFilters) -> dict:
+def _serialize_json(value: ListNetworkMigrationAnalysisResultsFilters) -> dict:
     out: dict = {}
     if "vpc_i_ds" in value:
         import capo_mgn.types.vpc_i_ds_filter
 
-        out["vpcIDs"] = capo_mgn.types.vpc_i_ds_filter.serialize_json(value["vpc_i_ds"])
+        out["vpcIDs"] = capo_mgn.types.vpc_i_ds_filter._serialize_json(
+            value["vpc_i_ds"]
+        )
     return out

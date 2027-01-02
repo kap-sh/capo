@@ -31,14 +31,14 @@ class DescribeQueriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeQueriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeQueriesRequest) -> dict:
     out: dict = {}
     if "log_group_name" in value:
         out["logGroupName"] = value["log_group_name"]
     if "status" in value:
         import capo_cloudwatch_logs.types.query_status
 
-        out["status"] = capo_cloudwatch_logs.types.query_status.serialize_aws_json_1_1(
+        out["status"] = capo_cloudwatch_logs.types.query_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "max_results" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: DescribeQueriesRequest) -> dict:
         import capo_cloudwatch_logs.types.query_language
 
         out["queryLanguage"] = (
-            capo_cloudwatch_logs.types.query_language.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.query_language._serialize_aws_json_1_1(
                 value["query_language"]
             )
         )

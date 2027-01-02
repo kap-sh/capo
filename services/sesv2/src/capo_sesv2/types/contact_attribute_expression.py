@@ -46,7 +46,7 @@ ContactAttributeExpression: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeExpression) -> dict:
+def _serialize_json(value: ContactAttributeExpression) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContactAttributeExpression: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: ContactAttributeExpression) -> dict:
         import capo_sesv2.types.contact_attribute_string_expression
 
         return {
-            "StringExpression": capo_sesv2.types.contact_attribute_string_expression.serialize_json(
+            "StringExpression": capo_sesv2.types.contact_attribute_string_expression._serialize_json(
                 value["StringExpression"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: ContactAttributeExpression) -> dict:
         import capo_sesv2.types.contact_attribute_number_expression
 
         return {
-            "NumberExpression": capo_sesv2.types.contact_attribute_number_expression.serialize_json(
+            "NumberExpression": capo_sesv2.types.contact_attribute_number_expression._serialize_json(
                 value["NumberExpression"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: ContactAttributeExpression) -> dict:
         import capo_sesv2.types.contact_attribute_boolean_expression
 
         return {
-            "BooleanExpression": capo_sesv2.types.contact_attribute_boolean_expression.serialize_json(
+            "BooleanExpression": capo_sesv2.types.contact_attribute_boolean_expression._serialize_json(
                 value["BooleanExpression"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: ContactAttributeExpression) -> dict:
         import capo_sesv2.types.contact_attribute_date_expression
 
         return {
-            "DateExpression": capo_sesv2.types.contact_attribute_date_expression.serialize_json(
+            "DateExpression": capo_sesv2.types.contact_attribute_date_expression._serialize_json(
                 value["DateExpression"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: ContactAttributeExpression) -> dict:
         import capo_sesv2.types.contact_attribute_existence_expression
 
         return {
-            "ExistenceExpression": capo_sesv2.types.contact_attribute_existence_expression.serialize_json(
+            "ExistenceExpression": capo_sesv2.types.contact_attribute_existence_expression._serialize_json(
                 value["ExistenceExpression"]
             )
         }
@@ -95,13 +95,13 @@ def serialize_json(value: ContactAttributeExpression) -> dict:
         raise SerializationError("ContactAttributeExpression: no variant present")
 
 
-def redact_sensitive(value: ContactAttributeExpression) -> dict[str, Any]:
+def _redact_sensitive(value: ContactAttributeExpression) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "StringExpression" in value:
         import capo_sesv2.types.contact_attribute_string_expression
 
         out["StringExpression"] = (
-            capo_sesv2.types.contact_attribute_string_expression.redact_sensitive(
+            capo_sesv2.types.contact_attribute_string_expression._redact_sensitive(
                 value["StringExpression"]
             )
         )
@@ -109,7 +109,7 @@ def redact_sensitive(value: ContactAttributeExpression) -> dict[str, Any]:
         import capo_sesv2.types.contact_attribute_number_expression
 
         out["NumberExpression"] = (
-            capo_sesv2.types.contact_attribute_number_expression.redact_sensitive(
+            capo_sesv2.types.contact_attribute_number_expression._redact_sensitive(
                 value["NumberExpression"]
             )
         )
@@ -117,7 +117,7 @@ def redact_sensitive(value: ContactAttributeExpression) -> dict[str, Any]:
         import capo_sesv2.types.contact_attribute_date_expression
 
         out["DateExpression"] = (
-            capo_sesv2.types.contact_attribute_date_expression.redact_sensitive(
+            capo_sesv2.types.contact_attribute_date_expression._redact_sensitive(
                 value["DateExpression"]
             )
         )

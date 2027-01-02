@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidTagFault":
-            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault.from_query(
+            raise capo_redshift.errors.invalid_tag_fault.InvalidTagFault._from_query(
                 error_el, message, response=response
             )
         case "ResourceNotFoundFault":
-            raise capo_redshift.errors.resource_not_found_fault.ResourceNotFoundFault.from_query(
+            raise capo_redshift.errors.resource_not_found_fault.ResourceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "TagLimitExceededFault":
-            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault.from_query(
+            raise capo_redshift.errors.tag_limit_exceeded_fault.TagLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateTags"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.create_tags_message.serialize_query(input_, pairs, "")
+    capo_redshift.types.create_tags_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

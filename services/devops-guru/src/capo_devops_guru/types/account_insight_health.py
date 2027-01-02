@@ -21,7 +21,7 @@ class AccountInsightHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountInsightHealth:
+def _deserialize_json(data: dict) -> AccountInsightHealth:
     out: AccountInsightHealth = {}  # type: ignore[typeddict-item]
     if data.get("OpenProactiveInsights") is not None:
         out["open_proactive_insights"] = data["OpenProactiveInsights"]

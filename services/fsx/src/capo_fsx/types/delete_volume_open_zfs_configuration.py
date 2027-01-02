@@ -16,13 +16,13 @@ class DeleteVolumeOpenZFSConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteVolumeOpenZFSConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeleteVolumeOpenZFSConfiguration) -> dict:
     out: dict = {}
     if "options" in value:
         import capo_fsx.types.delete_open_zfs_volume_options
 
         out["Options"] = (
-            capo_fsx.types.delete_open_zfs_volume_options.serialize_aws_json_1_1(
+            capo_fsx.types.delete_open_zfs_volume_options._serialize_aws_json_1_1(
                 value["options"]
             )
         )

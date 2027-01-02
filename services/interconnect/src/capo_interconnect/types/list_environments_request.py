@@ -23,7 +23,7 @@ class ListEnvironmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
     if "provider" in value:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.serialize_aws_json_1_0(
+        out["provider"] = capo_interconnect.types.provider._serialize_aws_json_1_0(
             value["provider"]
         )
     if "location" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: ListEnvironmentsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEnvironmentsRequest) -> dict:
+def _serialize_cbor(value: ListEnvironmentsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -50,7 +50,7 @@ def serialize_cbor(value: ListEnvironmentsRequest) -> dict:
     if "provider" in value:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.serialize_cbor(
+        out["provider"] = capo_interconnect.types.provider._serialize_cbor(
             value["provider"]
         )
     if "location" in value:

@@ -17,12 +17,12 @@ class GetPipelineBlueprintResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPipelineBlueprintResponse:
+def _deserialize_json(data: dict) -> GetPipelineBlueprintResponse:
     out: GetPipelineBlueprintResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprint") is not None:
         import capo_osis.types.pipeline_blueprint
 
-        out["blueprint"] = capo_osis.types.pipeline_blueprint.deserialize_json(
+        out["blueprint"] = capo_osis.types.pipeline_blueprint._deserialize_json(
             data["Blueprint"]
         )
     if data.get("Format") is not None:

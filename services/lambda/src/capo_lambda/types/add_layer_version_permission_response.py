@@ -16,7 +16,7 @@ class AddLayerVersionPermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddLayerVersionPermissionResponse:
+def _deserialize_json(data: dict) -> AddLayerVersionPermissionResponse:
     out: AddLayerVersionPermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Statement") is not None:
         out["statement"] = data["Statement"]

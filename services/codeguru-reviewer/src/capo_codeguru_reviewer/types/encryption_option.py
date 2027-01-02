@@ -9,9 +9,9 @@ EncryptionOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionOption) -> str:
+def _serialize_json(value: EncryptionOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncryptionOption:
+def _deserialize_json(data: str) -> EncryptionOption:
     return cast(EncryptionOption, data)

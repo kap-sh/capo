@@ -20,13 +20,13 @@ class HybridUpdateActivities(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HybridUpdateActivities:
+def _deserialize_aws_json_1_1(data: dict) -> HybridUpdateActivities:
     out: HybridUpdateActivities = {}  # type: ignore[typeddict-item]
     if data.get("SelfManagedInstances") is not None:
         import capo_directory_service.types.hybrid_update_info_entries
 
         out["self_managed_instances"] = (
-            capo_directory_service.types.hybrid_update_info_entries.deserialize_aws_json_1_1(
+            capo_directory_service.types.hybrid_update_info_entries._deserialize_aws_json_1_1(
                 data["SelfManagedInstances"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> HybridUpdateActivities:
         import capo_directory_service.types.hybrid_update_info_entries
 
         out["hybrid_administrator_account"] = (
-            capo_directory_service.types.hybrid_update_info_entries.deserialize_aws_json_1_1(
+            capo_directory_service.types.hybrid_update_info_entries._deserialize_aws_json_1_1(
                 data["HybridAdministratorAccount"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_aws_json_1_1(data: dict) -> HybridUpdateActivities:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> HybridUpdateActivities:
+def _deserialize_cbor(data: dict) -> HybridUpdateActivities:
     out: HybridUpdateActivities = {}  # type: ignore[typeddict-item]
     if data.get("SelfManagedInstances") is not None:
         import capo_directory_service.types.hybrid_update_info_entries
 
         out["self_managed_instances"] = (
-            capo_directory_service.types.hybrid_update_info_entries.deserialize_cbor(
+            capo_directory_service.types.hybrid_update_info_entries._deserialize_cbor(
                 data["SelfManagedInstances"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> HybridUpdateActivities:
         import capo_directory_service.types.hybrid_update_info_entries
 
         out["hybrid_administrator_account"] = (
-            capo_directory_service.types.hybrid_update_info_entries.deserialize_cbor(
+            capo_directory_service.types.hybrid_update_info_entries._deserialize_cbor(
                 data["HybridAdministratorAccount"]
             )
         )

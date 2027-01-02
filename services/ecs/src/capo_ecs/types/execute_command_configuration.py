@@ -22,28 +22,28 @@ class ExecuteCommandConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteCommandConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExecuteCommandConfiguration) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     if "logging" in value:
         import capo_ecs.types.execute_command_logging
 
-        out["logging"] = capo_ecs.types.execute_command_logging.serialize_aws_json_1_1(
+        out["logging"] = capo_ecs.types.execute_command_logging._serialize_aws_json_1_1(
             value["logging"]
         )
     if "log_configuration" in value:
         import capo_ecs.types.execute_command_log_configuration
 
         out["logConfiguration"] = (
-            capo_ecs.types.execute_command_log_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.execute_command_log_configuration._serialize_aws_json_1_1(
                 value["log_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExecuteCommandConfiguration:
     out: ExecuteCommandConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandConfiguration:
         import capo_ecs.types.execute_command_logging
 
         out["logging"] = (
-            capo_ecs.types.execute_command_logging.deserialize_aws_json_1_1(
+            capo_ecs.types.execute_command_logging._deserialize_aws_json_1_1(
                 data["logging"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandConfiguration:
         import capo_ecs.types.execute_command_log_configuration
 
         out["log_configuration"] = (
-            capo_ecs.types.execute_command_log_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.execute_command_log_configuration._deserialize_aws_json_1_1(
                 data["logConfiguration"]
             )
         )

@@ -16,26 +16,26 @@ class NetworkFirewallPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkFirewallPolicy) -> dict:
+def _serialize_aws_json_1_1(value: NetworkFirewallPolicy) -> dict:
     out: dict = {}
     if "firewall_deployment_model" in value:
         import capo_fms.types.firewall_deployment_model
 
         out["FirewallDeploymentModel"] = (
-            capo_fms.types.firewall_deployment_model.serialize_aws_json_1_1(
+            capo_fms.types.firewall_deployment_model._serialize_aws_json_1_1(
                 value["firewall_deployment_model"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicy:
     out: NetworkFirewallPolicy = {}  # type: ignore[typeddict-item]
     if data.get("FirewallDeploymentModel") is not None:
         import capo_fms.types.firewall_deployment_model
 
         out["firewall_deployment_model"] = (
-            capo_fms.types.firewall_deployment_model.deserialize_aws_json_1_1(
+            capo_fms.types.firewall_deployment_model._deserialize_aws_json_1_1(
                 data["FirewallDeploymentModel"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NetworkFirewallPolicy) -> dict:
+def _serialize_cbor(value: NetworkFirewallPolicy) -> dict:
     out: dict = {}
     if "firewall_deployment_model" in value:
         import capo_fms.types.firewall_deployment_model
 
         out["FirewallDeploymentModel"] = (
-            capo_fms.types.firewall_deployment_model.serialize_cbor(
+            capo_fms.types.firewall_deployment_model._serialize_cbor(
                 value["firewall_deployment_model"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> NetworkFirewallPolicy:
+def _deserialize_cbor(data: dict) -> NetworkFirewallPolicy:
     out: NetworkFirewallPolicy = {}  # type: ignore[typeddict-item]
     if data.get("FirewallDeploymentModel") is not None:
         import capo_fms.types.firewall_deployment_model
 
         out["firewall_deployment_model"] = (
-            capo_fms.types.firewall_deployment_model.deserialize_cbor(
+            capo_fms.types.firewall_deployment_model._deserialize_cbor(
                 data["FirewallDeploymentModel"]
             )
         )

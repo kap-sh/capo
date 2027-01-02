@@ -14,7 +14,7 @@ class RegisterSlackWorkspaceForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterSlackWorkspaceForOrganizationRequest) -> dict:
+def _serialize_json(value: RegisterSlackWorkspaceForOrganizationRequest) -> dict:
     out: dict = {}
     out["teamId"] = value["team_id"]
     return out

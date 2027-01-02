@@ -26,13 +26,13 @@ class TopicRuleDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRuleDestinationConfiguration) -> dict:
+def _serialize_json(value: TopicRuleDestinationConfiguration) -> dict:
     out: dict = {}
     if "http_url_configuration" in value:
         import capo_iot.types.http_url_destination_configuration
 
         out["httpUrlConfiguration"] = (
-            capo_iot.types.http_url_destination_configuration.serialize_json(
+            capo_iot.types.http_url_destination_configuration._serialize_json(
                 value["http_url_configuration"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: TopicRuleDestinationConfiguration) -> dict:
         import capo_iot.types.vpc_destination_configuration
 
         out["vpcConfiguration"] = (
-            capo_iot.types.vpc_destination_configuration.serialize_json(
+            capo_iot.types.vpc_destination_configuration._serialize_json(
                 value["vpc_configuration"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: TopicRuleDestinationConfiguration) -> dict:
         import capo_iot.types.influx_db_destination_configuration
 
         out["influxDBConfiguration"] = (
-            capo_iot.types.influx_db_destination_configuration.serialize_json(
+            capo_iot.types.influx_db_destination_configuration._serialize_json(
                 value["influx_db_configuration"]
             )
         )

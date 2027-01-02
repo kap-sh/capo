@@ -206,7 +206,7 @@ class AsyncBudgetsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBudgetsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -297,9 +297,9 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.create_budget_request
 
-            return capo_budgets.types.create_budget_request.redact_sensitive(input_)
+            return capo_budgets.types.create_budget_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBudget", redact_input=_redact_input),
         )
@@ -377,11 +377,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.create_budget_action_request
 
-            return capo_budgets.types.create_budget_action_request.redact_sensitive(
+            return capo_budgets.types.create_budget_action_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBudgetAction", redact_input=_redact_input),
         )
@@ -455,11 +455,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.create_notification_request
 
-            return capo_budgets.types.create_notification_request.redact_sensitive(
+            return capo_budgets.types.create_notification_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateNotification", redact_input=_redact_input),
         )
@@ -526,9 +526,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.create_subscriber_request
 
-            return capo_budgets.types.create_subscriber_request.redact_sensitive(input_)
+            return capo_budgets.types.create_subscriber_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSubscriber", redact_input=_redact_input),
         )
@@ -584,7 +586,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBudget")
         )
         input_: capo_budgets.types.delete_budget_request.DeleteBudgetRequest = {
@@ -643,11 +645,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.delete_budget_action_response
 
-            return capo_budgets.types.delete_budget_action_response.redact_sensitive(
+            return capo_budgets.types.delete_budget_action_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteBudgetAction", redact_output=_redact_output),
         )
@@ -704,7 +706,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotification")
         )
         input_: capo_budgets.types.delete_notification_request.DeleteNotificationRequest = {
@@ -767,9 +769,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.delete_subscriber_request
 
-            return capo_budgets.types.delete_subscriber_request.redact_sensitive(input_)
+            return capo_budgets.types.delete_subscriber_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteSubscriber", redact_input=_redact_input),
         )
@@ -834,9 +838,9 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_response
 
-            return capo_budgets.types.describe_budget_response.redact_sensitive(output)
+            return capo_budgets.types.describe_budget_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeBudget", redact_output=_redact_output),
         )
@@ -897,11 +901,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_action_response
 
-            return capo_budgets.types.describe_budget_action_response.redact_sensitive(
+            return capo_budgets.types.describe_budget_action_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeBudgetAction", redact_output=_redact_output),
         )
@@ -965,11 +969,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_action_histories_response
 
-            return capo_budgets.types.describe_budget_action_histories_response.redact_sensitive(
+            return capo_budgets.types.describe_budget_action_histories_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeBudgetActionHistories", redact_output=_redact_output
@@ -1068,11 +1072,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_actions_for_account_response
 
-            return capo_budgets.types.describe_budget_actions_for_account_response.redact_sensitive(
+            return capo_budgets.types.describe_budget_actions_for_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeBudgetActionsForAccount", redact_output=_redact_output
@@ -1163,11 +1167,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_actions_for_budget_response
 
-            return capo_budgets.types.describe_budget_actions_for_budget_response.redact_sensitive(
+            return capo_budgets.types.describe_budget_actions_for_budget_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeBudgetActionsForBudget", redact_output=_redact_output
@@ -1259,7 +1263,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBudgetNotificationsForAccount")
         )
         input_: capo_budgets.types.describe_budget_notifications_for_account_request.DescribeBudgetNotificationsForAccountRequest = {
@@ -1355,11 +1359,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_performance_history_response
 
-            return capo_budgets.types.describe_budget_performance_history_response.redact_sensitive(
+            return capo_budgets.types.describe_budget_performance_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeBudgetPerformanceHistory", redact_output=_redact_output
@@ -1464,9 +1468,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budgets_response
 
-            return capo_budgets.types.describe_budgets_response.redact_sensitive(output)
+            return capo_budgets.types.describe_budgets_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeBudgets", redact_output=_redact_output),
         )
@@ -1582,7 +1588,7 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_spend_request
 
-            return capo_budgets.types.describe_budget_spend_request.redact_sensitive(
+            return capo_budgets.types.describe_budget_spend_request._redact_sensitive(
                 input_
             )
 
@@ -1591,11 +1597,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_spend_response
 
-            return capo_budgets.types.describe_budget_spend_response.redact_sensitive(
+            return capo_budgets.types.describe_budget_spend_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeBudgetSpend",
@@ -1711,7 +1717,7 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_spend_for_principal_request
 
-            return capo_budgets.types.describe_budget_spend_for_principal_request.redact_sensitive(
+            return capo_budgets.types.describe_budget_spend_for_principal_request._redact_sensitive(
                 input_
             )
 
@@ -1720,11 +1726,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_budget_spend_for_principal_response
 
-            return capo_budgets.types.describe_budget_spend_for_principal_response.redact_sensitive(
+            return capo_budgets.types.describe_budget_spend_for_principal_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeBudgetSpendForPrincipal",
@@ -1822,7 +1828,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotificationsForBudget")
         )
         input_: capo_budgets.types.describe_notifications_for_budget_request.DescribeNotificationsForBudgetRequest = {
@@ -1918,11 +1924,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.describe_subscribers_for_notification_response
 
-            return capo_budgets.types.describe_subscribers_for_notification_response.redact_sensitive(
+            return capo_budgets.types.describe_subscribers_for_notification_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeSubscribersForNotification", redact_output=_redact_output
@@ -2016,7 +2022,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteBudgetAction")
         )
         input_: capo_budgets.types.execute_budget_action_request.ExecuteBudgetActionRequest = {
@@ -2071,7 +2077,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_budgets.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2124,7 +2130,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_budgets.types.tag_resource_request.TagResourceRequest = {
@@ -2177,7 +2183,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_budgets.types.untag_resource_request.UntagResourceRequest = {
@@ -2237,9 +2243,9 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.update_budget_request
 
-            return capo_budgets.types.update_budget_request.redact_sensitive(input_)
+            return capo_budgets.types.update_budget_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateBudget", redact_input=_redact_input),
         )
@@ -2313,7 +2319,7 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.update_budget_action_request
 
-            return capo_budgets.types.update_budget_action_request.redact_sensitive(
+            return capo_budgets.types.update_budget_action_request._redact_sensitive(
                 input_
             )
 
@@ -2322,11 +2328,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.update_budget_action_response
 
-            return capo_budgets.types.update_budget_action_response.redact_sensitive(
+            return capo_budgets.types.update_budget_action_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBudgetAction",
@@ -2402,7 +2408,7 @@ class AsyncBudgetsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNotification")
         )
         input_: capo_budgets.types.update_notification_request.UpdateNotificationRequest = {
@@ -2469,9 +2475,11 @@ class AsyncBudgetsClient:
         ) -> dict[str, Any]:
             import capo_budgets.types.update_subscriber_request
 
-            return capo_budgets.types.update_subscriber_request.redact_sensitive(input_)
+            return capo_budgets.types.update_subscriber_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSubscriber", redact_input=_redact_input),
         )

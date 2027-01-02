@@ -14,7 +14,7 @@ class AgentTurnSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentTurnSpecification:
+def _deserialize_json(data: dict) -> AgentTurnSpecification:
     out: AgentTurnSpecification = {}  # type: ignore[typeddict-item]
     if data.get("agentPrompt") is not None:
         out["agent_prompt"] = data["agentPrompt"]

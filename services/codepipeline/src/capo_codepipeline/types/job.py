@@ -23,14 +23,14 @@ class Job(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Job:
+def _deserialize_aws_json_1_1(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("data") is not None:
         import capo_codepipeline.types.job_data
 
-        out["data"] = capo_codepipeline.types.job_data.deserialize_aws_json_1_1(
+        out["data"] = capo_codepipeline.types.job_data._deserialize_aws_json_1_1(
             data["data"]
         )
     if data.get("nonce") is not None:
@@ -41,14 +41,14 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Job:
+def _deserialize_cbor(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("data") is not None:
         import capo_codepipeline.types.job_data
 
-        out["data"] = capo_codepipeline.types.job_data.deserialize_cbor(data["data"])
+        out["data"] = capo_codepipeline.types.job_data._deserialize_cbor(data["data"])
     if data.get("nonce") is not None:
         out["nonce"] = data["nonce"]
     if data.get("accountId") is not None:
@@ -56,10 +56,10 @@ def deserialize_cbor(data: dict) -> Job:
     return out
 
 
-def redact_sensitive(value: Job) -> dict[str, Any]:
+def _redact_sensitive(value: Job) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_codepipeline.types.job_data
 
-        out["data"] = capo_codepipeline.types.job_data.redact_sensitive(value["data"])
+        out["data"] = capo_codepipeline.types.job_data._redact_sensitive(value["data"])
     return out

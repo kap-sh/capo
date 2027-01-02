@@ -6,9 +6,9 @@ SupplierDomain: TypeAlias = Literal["NetworkID",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SupplierDomain) -> str:
+def _serialize_aws_json_1_0(value: SupplierDomain) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> SupplierDomain:
+def _deserialize_aws_json_1_0(data: str) -> SupplierDomain:
     return cast(SupplierDomain, data)

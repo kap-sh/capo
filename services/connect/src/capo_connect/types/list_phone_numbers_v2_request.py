@@ -38,7 +38,7 @@ class ListPhoneNumbersV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPhoneNumbersV2Request) -> dict:
+def _serialize_json(value: ListPhoneNumbersV2Request) -> dict:
     out: dict = {}
     if "target_arn" in value:
         out["TargetArn"] = value["target_arn"]
@@ -52,14 +52,14 @@ def serialize_json(value: ListPhoneNumbersV2Request) -> dict:
         import capo_connect.types.phone_number_country_codes
 
         out["PhoneNumberCountryCodes"] = (
-            capo_connect.types.phone_number_country_codes.serialize_json(
+            capo_connect.types.phone_number_country_codes._serialize_json(
                 value["phone_number_country_codes"]
             )
         )
     if "phone_number_types" in value:
         import capo_connect.types.phone_number_types
 
-        out["PhoneNumberTypes"] = capo_connect.types.phone_number_types.serialize_json(
+        out["PhoneNumberTypes"] = capo_connect.types.phone_number_types._serialize_json(
             value["phone_number_types"]
         )
     if "phone_number_prefix" in value:

@@ -11,21 +11,21 @@ ExportDataTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportDataTypeList) -> list:
+def _serialize_json(value: ExportDataTypeList) -> list:
     import capo_iotsitewise.types.export_data_type
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.export_data_type.serialize_json(item))
+        out.append(capo_iotsitewise.types.export_data_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ExportDataTypeList:
+def _deserialize_json(data: list) -> ExportDataTypeList:
     import capo_iotsitewise.types.export_data_type
 
     out: ExportDataTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.export_data_type.deserialize_json(item))
+        out.append(capo_iotsitewise.types.export_data_type._deserialize_json(item))
     return out

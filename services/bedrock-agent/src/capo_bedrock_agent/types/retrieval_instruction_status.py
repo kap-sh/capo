@@ -10,9 +10,9 @@ RetrievalInstructionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalInstructionStatus) -> str:
+def _serialize_json(value: RetrievalInstructionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RetrievalInstructionStatus:
+def _deserialize_json(data: str) -> RetrievalInstructionStatus:
     return cast(RetrievalInstructionStatus, data)

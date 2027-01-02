@@ -83,7 +83,7 @@ class CreateCapacityReservationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateCapacityReservationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -94,7 +94,7 @@ def serialize_ec2_query(
     if "instance_platform" in value:
         import capo_ec2.types.capacity_reservation_instance_platform
 
-        capo_ec2.types.capacity_reservation_instance_platform.serialize_ec2_query(
+        capo_ec2.types.capacity_reservation_instance_platform._serialize_ec2_query(
             value["instance_platform"], pairs, f"{key_prefix}InstancePlatform"
         )
     if "availability_zone" in value:
@@ -106,7 +106,7 @@ def serialize_ec2_query(
     if "tenancy" in value:
         import capo_ec2.types.capacity_reservation_tenancy
 
-        capo_ec2.types.capacity_reservation_tenancy.serialize_ec2_query(
+        capo_ec2.types.capacity_reservation_tenancy._serialize_ec2_query(
             value["tenancy"], pairs, f"{key_prefix}Tenancy"
         )
     if "instance_count" in value:
@@ -125,19 +125,19 @@ def serialize_ec2_query(
     if "end_date" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["end_date"], pairs, f"{key_prefix}EndDate"
         )
     if "end_date_type" in value:
         import capo_ec2.types.end_date_type
 
-        capo_ec2.types.end_date_type.serialize_ec2_query(
+        capo_ec2.types.end_date_type._serialize_ec2_query(
             value["end_date_type"], pairs, f"{key_prefix}EndDateType"
         )
     if "instance_match_criteria" in value:
         import capo_ec2.types.instance_match_criteria
 
-        capo_ec2.types.instance_match_criteria.serialize_ec2_query(
+        capo_ec2.types.instance_match_criteria._serialize_ec2_query(
             value["instance_match_criteria"],
             pairs,
             f"{key_prefix}InstanceMatchCriteria",
@@ -145,7 +145,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "dry_run" in value:
@@ -159,7 +159,7 @@ def serialize_ec2_query(
     if "start_date" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["start_date"], pairs, f"{key_prefix}StartDate"
         )
     if "commitment_duration" in value:
@@ -169,6 +169,6 @@ def serialize_ec2_query(
     if "delivery_preference" in value:
         import capo_ec2.types.capacity_reservation_delivery_preference
 
-        capo_ec2.types.capacity_reservation_delivery_preference.serialize_ec2_query(
+        capo_ec2.types.capacity_reservation_delivery_preference._serialize_ec2_query(
             value["delivery_preference"], pairs, f"{key_prefix}DeliveryPreference"
         )

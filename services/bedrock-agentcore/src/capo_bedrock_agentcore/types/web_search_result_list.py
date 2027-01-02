@@ -11,7 +11,7 @@ WebSearchResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WebSearchResultList:
+def _deserialize_json(data: list) -> WebSearchResultList:
     import capo_bedrock_agentcore.types.web_search_result
 
     out: WebSearchResultList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> WebSearchResultList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.web_search_result.deserialize_json(item)
+            capo_bedrock_agentcore.types.web_search_result._deserialize_json(item)
         )
     return out

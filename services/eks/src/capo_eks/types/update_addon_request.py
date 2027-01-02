@@ -34,7 +34,7 @@ class UpdateAddonRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAddonRequest) -> dict:
+def _serialize_json(value: UpdateAddonRequest) -> dict:
     out: dict = {}
     if "addon_version" in value:
         out["addonVersion"] = value["addon_version"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateAddonRequest) -> dict:
     if "resolve_conflicts" in value:
         import capo_eks.types.resolve_conflicts
 
-        out["resolveConflicts"] = capo_eks.types.resolve_conflicts.serialize_json(
+        out["resolveConflicts"] = capo_eks.types.resolve_conflicts._serialize_json(
             value["resolve_conflicts"]
         )
     if "client_request_token" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateAddonRequest) -> dict:
         import capo_eks.types.addon_pod_identity_associations_list
 
         out["podIdentityAssociations"] = (
-            capo_eks.types.addon_pod_identity_associations_list.serialize_json(
+            capo_eks.types.addon_pod_identity_associations_list._serialize_json(
                 value["pod_identity_associations"]
             )
         )

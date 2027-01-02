@@ -27,6 +27,6 @@ class ListTrainedModelInferenceJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTrainedModelInferenceJobsRequest) -> dict:
+def _serialize_json(value: ListTrainedModelInferenceJobsRequest) -> dict:
     out: dict = {}
     return out

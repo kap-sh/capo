@@ -22,7 +22,7 @@ class ProvisionedThroughputExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProvisionedThroughputExceededException_:
+def _deserialize_aws_json_1_0(data: dict) -> ProvisionedThroughputExceededException_:
     out: ProvisionedThroughputExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProvisionedThroughputExceededExcepti
         import capo_dynamodb.types.throttling_reason_list
 
         out["throttling_reasons"] = (
-            capo_dynamodb.types.throttling_reason_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.throttling_reason_list._deserialize_aws_json_1_0(
                 data["ThrottlingReasons"]
             )
         )
@@ -60,7 +60,7 @@ class ProvisionedThroughputExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ProvisionedThroughputExceededException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

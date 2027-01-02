@@ -28,7 +28,7 @@ class AssetShallow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetShallow:
+def _deserialize_json(data: dict) -> AssetShallow:
     out: AssetShallow = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,5 +47,5 @@ def deserialize_json(data: dict) -> AssetShallow:
     if data.get("tags") is not None:
         import capo_mediapackage_vod.types.tags
 
-        out["tags"] = capo_mediapackage_vod.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_mediapackage_vod.types.tags._deserialize_json(data["tags"])
     return out

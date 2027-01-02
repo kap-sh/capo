@@ -41,13 +41,13 @@ class AwsGuardDutyDetectorDataSourcesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsGuardDutyDetectorDataSourcesDetails) -> dict:
+def _serialize_json(value: AwsGuardDutyDetectorDataSourcesDetails) -> dict:
     out: dict = {}
     if "cloud_trail" in value:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_cloud_trail_details
 
         out["CloudTrail"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_cloud_trail_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_cloud_trail_details._serialize_json(
                 value["cloud_trail"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: AwsGuardDutyDetectorDataSourcesDetails) -> dict:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_dns_logs_details
 
         out["DnsLogs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_dns_logs_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_dns_logs_details._serialize_json(
                 value["dns_logs"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: AwsGuardDutyDetectorDataSourcesDetails) -> dict:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_flow_logs_details
 
         out["FlowLogs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_flow_logs_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_flow_logs_details._serialize_json(
                 value["flow_logs"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: AwsGuardDutyDetectorDataSourcesDetails) -> dict:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_details
 
         out["Kubernetes"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_details._serialize_json(
                 value["kubernetes"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: AwsGuardDutyDetectorDataSourcesDetails) -> dict:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_malware_protection_details
 
         out["MalwareProtection"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_malware_protection_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_malware_protection_details._serialize_json(
                 value["malware_protection"]
             )
         )
@@ -87,20 +87,20 @@ def serialize_json(value: AwsGuardDutyDetectorDataSourcesDetails) -> dict:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_s3_logs_details
 
         out["S3Logs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_s3_logs_details.serialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_s3_logs_details._serialize_json(
                 value["s3_logs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDetails:
+def _deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDetails:
     out: AwsGuardDutyDetectorDataSourcesDetails = {}  # type: ignore[typeddict-item]
     if data.get("CloudTrail") is not None:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_cloud_trail_details
 
         out["cloud_trail"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_cloud_trail_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_cloud_trail_details._deserialize_json(
                 data["CloudTrail"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDetails:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_dns_logs_details
 
         out["dns_logs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_dns_logs_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_dns_logs_details._deserialize_json(
                 data["DnsLogs"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDetails:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_flow_logs_details
 
         out["flow_logs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_flow_logs_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_flow_logs_details._deserialize_json(
                 data["FlowLogs"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDetails:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_details
 
         out["kubernetes"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_kubernetes_details._deserialize_json(
                 data["Kubernetes"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDetails:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_malware_protection_details
 
         out["malware_protection"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_malware_protection_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_malware_protection_details._deserialize_json(
                 data["MalwareProtection"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> AwsGuardDutyDetectorDataSourcesDetails:
         import capo_securityhub.types.aws_guard_duty_detector_data_sources_s3_logs_details
 
         out["s3_logs"] = (
-            capo_securityhub.types.aws_guard_duty_detector_data_sources_s3_logs_details.deserialize_json(
+            capo_securityhub.types.aws_guard_duty_detector_data_sources_s3_logs_details._deserialize_json(
                 data["S3Logs"]
             )
         )

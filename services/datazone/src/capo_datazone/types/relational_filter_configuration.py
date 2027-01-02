@@ -20,7 +20,7 @@ class RelationalFilterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationalFilterConfiguration) -> dict:
+def _serialize_json(value: RelationalFilterConfiguration) -> dict:
     out: dict = {}
     out["databaseName"] = value["database_name"]
     if "schema_name" in value:
@@ -29,14 +29,14 @@ def serialize_json(value: RelationalFilterConfiguration) -> dict:
         import capo_datazone.types.filter_expressions
 
         out["filterExpressions"] = (
-            capo_datazone.types.filter_expressions.serialize_json(
+            capo_datazone.types.filter_expressions._serialize_json(
                 value["filter_expressions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RelationalFilterConfiguration:
+def _deserialize_json(data: dict) -> RelationalFilterConfiguration:
     out: RelationalFilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("databaseName") is not None:
         out["database_name"] = data["databaseName"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> RelationalFilterConfiguration:
         import capo_datazone.types.filter_expressions
 
         out["filter_expressions"] = (
-            capo_datazone.types.filter_expressions.deserialize_json(
+            capo_datazone.types.filter_expressions._deserialize_json(
                 data["filterExpressions"]
             )
         )

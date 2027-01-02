@@ -21,14 +21,14 @@ class ListTypeVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListTypeVersionsOutput:
+def _deserialize_query(el: Element) -> ListTypeVersionsOutput:
     out: ListTypeVersionsOutput = {}  # type: ignore[typeddict-item]
     child_type_version_summaries = el.find("TypeVersionSummaries")
     if child_type_version_summaries is not None:
         import capo_cloudformation.types.type_version_summaries
 
         out["type_version_summaries"] = (
-            capo_cloudformation.types.type_version_summaries.deserialize_query(
+            capo_cloudformation.types.type_version_summaries._deserialize_query(
                 child_type_version_summaries
             )
         )

@@ -16,12 +16,12 @@ class UpdateKnowledgeBaseTemplateUriResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateKnowledgeBaseTemplateUriResponse:
+def _deserialize_json(data: dict) -> UpdateKnowledgeBaseTemplateUriResponse:
     out: UpdateKnowledgeBaseTemplateUriResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBase") is not None:
         import capo_wisdom.types.knowledge_base_data
 
-        out["knowledge_base"] = capo_wisdom.types.knowledge_base_data.deserialize_json(
+        out["knowledge_base"] = capo_wisdom.types.knowledge_base_data._deserialize_json(
             data["knowledgeBase"]
         )
     return out

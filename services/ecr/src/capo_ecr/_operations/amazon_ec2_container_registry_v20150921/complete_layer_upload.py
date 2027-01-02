@@ -38,39 +38,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EmptyUploadException":
-            raise capo_ecr.errors.empty_upload_exception.EmptyUploadException.from_aws_json_1_1(
+            raise capo_ecr.errors.empty_upload_exception.EmptyUploadException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidLayerException":
-            raise capo_ecr.errors.invalid_layer_exception.InvalidLayerException.from_aws_json_1_1(
+            raise capo_ecr.errors.invalid_layer_exception.InvalidLayerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecr.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KmsException":
-            raise capo_ecr.errors.kms_exception.KmsException.from_aws_json_1_1(
+            raise capo_ecr.errors.kms_exception.KmsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LayerAlreadyExistsException":
-            raise capo_ecr.errors.layer_already_exists_exception.LayerAlreadyExistsException.from_aws_json_1_1(
+            raise capo_ecr.errors.layer_already_exists_exception.LayerAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LayerPartTooSmallException":
-            raise capo_ecr.errors.layer_part_too_small_exception.LayerPartTooSmallException.from_aws_json_1_1(
+            raise capo_ecr.errors.layer_part_too_small_exception.LayerPartTooSmallException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RepositoryNotFoundException":
-            raise capo_ecr.errors.repository_not_found_exception.RepositoryNotFoundException.from_aws_json_1_1(
+            raise capo_ecr.errors.repository_not_found_exception.RepositoryNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecr.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecr.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UploadNotFoundException":
-            raise capo_ecr.errors.upload_not_found_exception.UploadNotFoundException.from_aws_json_1_1(
+            raise capo_ecr.errors.upload_not_found_exception.UploadNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -81,7 +81,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.complete_layer_upload_response.CompleteLayerUploadResponse:
     out: capo_ecr.types.complete_layer_upload_response.CompleteLayerUploadResponse = (
-        capo_ecr.types.complete_layer_upload_response.deserialize_aws_json_1_1(
+        capo_ecr.types.complete_layer_upload_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -92,7 +92,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecr.types.complete_layer_upload_response.CompleteLayerUploadResponse:
     out: capo_ecr.types.complete_layer_upload_response.CompleteLayerUploadResponse = (
-        capo_ecr.types.complete_layer_upload_response.deserialize_aws_json_1_1(
+        capo_ecr.types.complete_layer_upload_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -144,7 +144,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonEC2ContainerRegistry_V20150921.CompleteLayerUpload"
     body: bytes | None = json.dumps(
-        capo_ecr.types.complete_layer_upload_request.serialize_aws_json_1_1(input_),
+        capo_ecr.types.complete_layer_upload_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

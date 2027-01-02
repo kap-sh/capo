@@ -27,13 +27,13 @@ class StartSearchResultExportJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSearchResultExportJobInput) -> dict:
+def _serialize_json(value: StartSearchResultExportJobInput) -> dict:
     out: dict = {}
     out["SearchJobIdentifier"] = value["search_job_identifier"]
     import capo_backupsearch.types.export_specification
 
     out["ExportSpecification"] = (
-        capo_backupsearch.types.export_specification.serialize_json(
+        capo_backupsearch.types.export_specification._serialize_json(
             value["export_specification"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_json(value: StartSearchResultExportJobInput) -> dict:
     if "tags" in value:
         import capo_backupsearch.types.tag_map
 
-        out["Tags"] = capo_backupsearch.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_backupsearch.types.tag_map._serialize_json(value["tags"])
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     return out

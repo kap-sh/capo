@@ -39,7 +39,7 @@ class MembershipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MembershipSummary:
+def _deserialize_json(data: dict) -> MembershipSummary:
     out: MembershipSummary = {}  # type: ignore[typeddict-item]
     if data.get("membershipId") is not None:
         out["membership_id"] = data["membershipId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> MembershipSummary:
     if data.get("memberType") is not None:
         import capo_securityagent.types.membership_type
 
-        out["member_type"] = capo_securityagent.types.membership_type.deserialize_json(
+        out["member_type"] = capo_securityagent.types.membership_type._deserialize_json(
             data["memberType"]
         )
     else:
@@ -68,13 +68,13 @@ def deserialize_json(data: dict) -> MembershipSummary:
     if data.get("config") is not None:
         import capo_securityagent.types.membership_config
 
-        out["config"] = capo_securityagent.types.membership_config.deserialize_json(
+        out["config"] = capo_securityagent.types.membership_config._deserialize_json(
             data["config"]
         )
     if data.get("metadata") is not None:
         import capo_securityagent.types.member_metadata
 
-        out["metadata"] = capo_securityagent.types.member_metadata.deserialize_json(
+        out["metadata"] = capo_securityagent.types.member_metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("createdAt") is not None:

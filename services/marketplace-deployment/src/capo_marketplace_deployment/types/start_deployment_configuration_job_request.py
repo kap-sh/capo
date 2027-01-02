@@ -33,19 +33,19 @@ class StartDeploymentConfigurationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeploymentConfigurationJobRequest) -> dict:
+def _serialize_json(value: StartDeploymentConfigurationJobRequest) -> dict:
     out: dict = {}
     import capo_marketplace_deployment.types.deployment_configuration_detail
 
     out["configuration"] = (
-        capo_marketplace_deployment.types.deployment_configuration_detail.serialize_json(
+        capo_marketplace_deployment.types.deployment_configuration_detail._serialize_json(
             value["configuration"]
         )
     )
     if "tags" in value:
         import capo_marketplace_deployment.types.tags_map
 
-        out["tags"] = capo_marketplace_deployment.types.tags_map.serialize_json(
+        out["tags"] = capo_marketplace_deployment.types.tags_map._serialize_json(
             value["tags"]
         )
     if "client_token" in value:

@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceException":
-            raise capo_auto_scaling_plans.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_auto_scaling_plans.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_auto_scaling_plans.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_auto_scaling_plans.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.GetScalingPlanResourceForecastDataResponse:
-    out: capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.GetScalingPlanResourceForecastDataResponse = capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.deserialize_aws_json_1_1(
+    out: capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.GetScalingPlanResourceForecastDataResponse = capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.GetScalingPlanResourceForecastDataResponse:
-    out: capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.GetScalingPlanResourceForecastDataResponse = capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.deserialize_aws_json_1_1(
+    out: capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response.GetScalingPlanResourceForecastDataResponse = capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
         "AnyScaleScalingPlannerFrontendService.GetScalingPlanResourceForecastData"
     )
     body: bytes | None = json.dumps(
-        capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_request.serialize_aws_json_1_1(
+        capo_auto_scaling_plans.types.get_scaling_plan_resource_forecast_data_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

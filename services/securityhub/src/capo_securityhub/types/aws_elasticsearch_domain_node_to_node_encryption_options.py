@@ -14,14 +14,14 @@ class AwsElasticsearchDomainNodeToNodeEncryptionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticsearchDomainNodeToNodeEncryptionOptions) -> dict:
+def _serialize_json(value: AwsElasticsearchDomainNodeToNodeEncryptionOptions) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticsearchDomainNodeToNodeEncryptionOptions:
+def _deserialize_json(data: dict) -> AwsElasticsearchDomainNodeToNodeEncryptionOptions:
     out: AwsElasticsearchDomainNodeToNodeEncryptionOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

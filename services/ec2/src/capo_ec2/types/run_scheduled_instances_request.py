@@ -30,7 +30,7 @@ class RunScheduledInstancesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: RunScheduledInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -43,7 +43,7 @@ def serialize_ec2_query(
     if "launch_specification" in value:
         import capo_ec2.types.scheduled_instances_launch_specification
 
-        capo_ec2.types.scheduled_instances_launch_specification.serialize_ec2_query(
+        capo_ec2.types.scheduled_instances_launch_specification._serialize_ec2_query(
             value["launch_specification"], pairs, f"{key_prefix}LaunchSpecification"
         )
     if "scheduled_instance_id" in value:
@@ -52,7 +52,7 @@ def serialize_ec2_query(
         )
 
 
-def redact_sensitive(value: RunScheduledInstancesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RunScheduledInstancesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_specification" in value:
         out["launch_specification"] = "*** Sensitive Data Redacted ***"

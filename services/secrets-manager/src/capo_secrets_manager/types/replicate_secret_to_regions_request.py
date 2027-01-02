@@ -22,13 +22,13 @@ class ReplicateSecretToRegionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicateSecretToRegionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ReplicateSecretToRegionsRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     import capo_secrets_manager.types.add_replica_region_list_type
 
     out["AddReplicaRegions"] = (
-        capo_secrets_manager.types.add_replica_region_list_type.serialize_aws_json_1_1(
+        capo_secrets_manager.types.add_replica_region_list_type._serialize_aws_json_1_1(
             value["add_replica_regions"]
         )
     )

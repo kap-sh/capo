@@ -17,7 +17,7 @@ class DedicatedIpPool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DedicatedIpPool:
+def _deserialize_json(data: dict) -> DedicatedIpPool:
     out: DedicatedIpPool = {}  # type: ignore[typeddict-item]
     if data.get("PoolName") is not None:
         out["pool_name"] = data["PoolName"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> DedicatedIpPool:
     if data.get("ScalingMode") is not None:
         import capo_sesv2.types.scaling_mode
 
-        out["scaling_mode"] = capo_sesv2.types.scaling_mode.deserialize_json(
+        out["scaling_mode"] = capo_sesv2.types.scaling_mode._deserialize_json(
             data["ScalingMode"]
         )
     else:

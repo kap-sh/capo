@@ -18,7 +18,7 @@ class DeleteFileCacheRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFileCacheRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFileCacheRequest) -> dict:
     out: dict = {}
     if "file_cache_id" in value:
         out["FileCacheId"] = value["file_cache_id"]

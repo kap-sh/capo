@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterGroupAutomatedBackupNotFound":
-            raise capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse:
     root = fromstring(response.read())
     result = root.find("DescribeDBClusterGroupAutomatedBackupsResult")
-    out: capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse = capo_rds.types.describe_db_cluster_group_automated_backups_response.deserialize_query(
+    out: capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse = capo_rds.types.describe_db_cluster_group_automated_backups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeDBClusterGroupAutomatedBackupsResult")
-    out: capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse = capo_rds.types.describe_db_cluster_group_automated_backups_response.deserialize_query(
+    out: capo_rds.types.describe_db_cluster_group_automated_backups_response.DescribeDBClusterGroupAutomatedBackupsResponse = capo_rds.types.describe_db_cluster_group_automated_backups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBClusterGroupAutomatedBackups"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_cluster_group_automated_backups_message.serialize_query(
+    capo_rds.types.describe_db_cluster_group_automated_backups_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

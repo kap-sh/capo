@@ -23,13 +23,13 @@ class DocumentOverrideConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentOverrideConfiguration) -> dict:
+def _serialize_json(value: DocumentOverrideConfiguration) -> dict:
     out: dict = {}
     if "splitter" in value:
         import capo_bedrock_data_automation.types.splitter_configuration
 
         out["splitter"] = (
-            capo_bedrock_data_automation.types.splitter_configuration.serialize_json(
+            capo_bedrock_data_automation.types.splitter_configuration._serialize_json(
                 value["splitter"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: DocumentOverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.modality_processing_configuration
 
         out["modalityProcessing"] = (
-            capo_bedrock_data_automation.types.modality_processing_configuration.serialize_json(
+            capo_bedrock_data_automation.types.modality_processing_configuration._serialize_json(
                 value["modality_processing"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: DocumentOverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.sensitive_data_configuration
 
         out["sensitiveDataConfiguration"] = (
-            capo_bedrock_data_automation.types.sensitive_data_configuration.serialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_configuration._serialize_json(
                 value["sensitive_data_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentOverrideConfiguration:
+def _deserialize_json(data: dict) -> DocumentOverrideConfiguration:
     out: DocumentOverrideConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("splitter") is not None:
         import capo_bedrock_data_automation.types.splitter_configuration
 
         out["splitter"] = (
-            capo_bedrock_data_automation.types.splitter_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.splitter_configuration._deserialize_json(
                 data["splitter"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DocumentOverrideConfiguration:
         import capo_bedrock_data_automation.types.modality_processing_configuration
 
         out["modality_processing"] = (
-            capo_bedrock_data_automation.types.modality_processing_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.modality_processing_configuration._deserialize_json(
                 data["modalityProcessing"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DocumentOverrideConfiguration:
         import capo_bedrock_data_automation.types.sensitive_data_configuration
 
         out["sensitive_data_configuration"] = (
-            capo_bedrock_data_automation.types.sensitive_data_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.sensitive_data_configuration._deserialize_json(
                 data["sensitiveDataConfiguration"]
             )
         )

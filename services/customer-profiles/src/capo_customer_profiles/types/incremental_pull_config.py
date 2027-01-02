@@ -16,7 +16,7 @@ class IncrementalPullConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncrementalPullConfig) -> dict:
+def _serialize_json(value: IncrementalPullConfig) -> dict:
     out: dict = {}
     if "datetime_type_field_name" in value:
         out["DatetimeTypeFieldName"] = value["datetime_type_field_name"]

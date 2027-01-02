@@ -9,12 +9,12 @@ AgentPreviewList: TypeAlias = list["capo_inspector.types.agent_preview.AgentPrev
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AgentPreviewList:
+def _deserialize_aws_json_1_1(data: list) -> AgentPreviewList:
     import capo_inspector.types.agent_preview
 
     out: AgentPreviewList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector.types.agent_preview.deserialize_aws_json_1_1(item))
+        out.append(capo_inspector.types.agent_preview._deserialize_aws_json_1_1(item))
     return out

@@ -20,7 +20,7 @@ class AuditNotificationTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditNotificationTarget) -> dict:
+def _serialize_json(value: AuditNotificationTarget) -> dict:
     out: dict = {}
     if "target_arn" in value:
         out["targetArn"] = value["target_arn"]
@@ -30,7 +30,7 @@ def serialize_json(value: AuditNotificationTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuditNotificationTarget:
+def _deserialize_json(data: dict) -> AuditNotificationTarget:
     out: AuditNotificationTarget = {}  # type: ignore[typeddict-item]
     if data.get("targetArn") is not None:
         out["target_arn"] = data["targetArn"]

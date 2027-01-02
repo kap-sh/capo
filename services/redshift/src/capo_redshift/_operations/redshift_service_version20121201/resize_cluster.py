@@ -49,63 +49,63 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DependentServiceUnavailableFault":
-            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault.from_query(
+            raise capo_redshift.errors.dependent_service_unavailable_fault.DependentServiceUnavailableFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientClusterCapacity":
-            raise capo_redshift.errors.insufficient_cluster_capacity_fault.InsufficientClusterCapacityFault.from_query(
+            raise capo_redshift.errors.insufficient_cluster_capacity_fault.InsufficientClusterCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidReservedNodeState":
-            raise capo_redshift.errors.invalid_reserved_node_state_fault.InvalidReservedNodeStateFault.from_query(
+            raise capo_redshift.errors.invalid_reserved_node_state_fault.InvalidReservedNodeStateFault._from_query(
                 error_el, message, response=response
             )
         case "LimitExceededFault":
-            raise capo_redshift.errors.limit_exceeded_fault.LimitExceededFault.from_query(
+            raise capo_redshift.errors.limit_exceeded_fault.LimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "NumberOfNodesPerClusterLimitExceeded":
-            raise capo_redshift.errors.number_of_nodes_per_cluster_limit_exceeded_fault.NumberOfNodesPerClusterLimitExceededFault.from_query(
+            raise capo_redshift.errors.number_of_nodes_per_cluster_limit_exceeded_fault.NumberOfNodesPerClusterLimitExceededFault._from_query(
                 error_el, message, response=response
             )
         case "NumberOfNodesQuotaExceeded":
-            raise capo_redshift.errors.number_of_nodes_quota_exceeded_fault.NumberOfNodesQuotaExceededFault.from_query(
+            raise capo_redshift.errors.number_of_nodes_quota_exceeded_fault.NumberOfNodesQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeAlreadyExists":
-            raise capo_redshift.errors.reserved_node_already_exists_fault.ReservedNodeAlreadyExistsFault.from_query(
+            raise capo_redshift.errors.reserved_node_already_exists_fault.ReservedNodeAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeAlreadyMigrated":
-            raise capo_redshift.errors.reserved_node_already_migrated_fault.ReservedNodeAlreadyMigratedFault.from_query(
+            raise capo_redshift.errors.reserved_node_already_migrated_fault.ReservedNodeAlreadyMigratedFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeNotFound":
-            raise capo_redshift.errors.reserved_node_not_found_fault.ReservedNodeNotFoundFault.from_query(
+            raise capo_redshift.errors.reserved_node_not_found_fault.ReservedNodeNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedNodeOfferingNotFound":
-            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault.from_query(
+            raise capo_redshift.errors.reserved_node_offering_not_found_fault.ReservedNodeOfferingNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnauthorizedOperation":
-            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation.from_query(
+            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOptionFault":
-            raise capo_redshift.errors.unsupported_option_fault.UnsupportedOptionFault.from_query(
+            raise capo_redshift.errors.unsupported_option_fault.UnsupportedOptionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -118,7 +118,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ResizeClusterResult")
     out: capo_redshift.types.resize_cluster_result.ResizeClusterResult = (
-        capo_redshift.types.resize_cluster_result.deserialize_query(
+        capo_redshift.types.resize_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -131,7 +131,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ResizeClusterResult")
     out: capo_redshift.types.resize_cluster_result.ResizeClusterResult = (
-        capo_redshift.types.resize_cluster_result.deserialize_query(
+        capo_redshift.types.resize_cluster_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -184,7 +184,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ResizeCluster"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.resize_cluster_message.serialize_query(input_, pairs, "")
+    capo_redshift.types.resize_cluster_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

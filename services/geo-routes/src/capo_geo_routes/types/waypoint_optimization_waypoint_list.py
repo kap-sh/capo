@@ -11,21 +11,21 @@ WaypointOptimizationWaypointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationWaypointList) -> list:
+def _serialize_json(value: WaypointOptimizationWaypointList) -> list:
     import capo_geo_routes.types.waypoint_optimization_waypoint
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_routes.types.waypoint_optimization_waypoint.serialize_json(item)
+            capo_geo_routes.types.waypoint_optimization_waypoint._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: WaypointOptimizationWaypointList) -> list[Any]:
+def _redact_sensitive(value: WaypointOptimizationWaypointList) -> list[Any]:
     import capo_geo_routes.types.waypoint_optimization_waypoint
 
     return [
-        capo_geo_routes.types.waypoint_optimization_waypoint.redact_sensitive(item)
+        capo_geo_routes.types.waypoint_optimization_waypoint._redact_sensitive(item)
         for item in value
     ]

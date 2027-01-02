@@ -9,16 +9,16 @@ eventTypeList: TypeAlias = list["capo_frauddetector.types.event_type.EventType"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> eventTypeList:
+def _deserialize_aws_json_1_1(data: list) -> eventTypeList:
     import capo_frauddetector.types.event_type
 
     out: eventTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_frauddetector.types.event_type.deserialize_aws_json_1_1(item))
+        out.append(capo_frauddetector.types.event_type._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: eventTypeList) -> list[Any]:
+def _redact_sensitive(value: eventTypeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

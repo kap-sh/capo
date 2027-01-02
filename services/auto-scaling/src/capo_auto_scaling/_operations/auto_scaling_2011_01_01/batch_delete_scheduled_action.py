@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceContention":
-            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault.from_query(
+            raise capo_auto_scaling.errors.resource_contention_fault.ResourceContentionFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
 ) -> capo_auto_scaling.types.batch_delete_scheduled_action_answer.BatchDeleteScheduledActionAnswer:
     root = fromstring(response.read())
     result = root.find("BatchDeleteScheduledActionResult")
-    out: capo_auto_scaling.types.batch_delete_scheduled_action_answer.BatchDeleteScheduledActionAnswer = capo_auto_scaling.types.batch_delete_scheduled_action_answer.deserialize_query(
+    out: capo_auto_scaling.types.batch_delete_scheduled_action_answer.BatchDeleteScheduledActionAnswer = capo_auto_scaling.types.batch_delete_scheduled_action_answer._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -59,7 +59,7 @@ async def async_handle_response(
 ) -> capo_auto_scaling.types.batch_delete_scheduled_action_answer.BatchDeleteScheduledActionAnswer:
     root = fromstring(await response.aread())
     result = root.find("BatchDeleteScheduledActionResult")
-    out: capo_auto_scaling.types.batch_delete_scheduled_action_answer.BatchDeleteScheduledActionAnswer = capo_auto_scaling.types.batch_delete_scheduled_action_answer.deserialize_query(
+    out: capo_auto_scaling.types.batch_delete_scheduled_action_answer.BatchDeleteScheduledActionAnswer = capo_auto_scaling.types.batch_delete_scheduled_action_answer._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "BatchDeleteScheduledAction"))
     pairs.append(("Version", "2011-01-01"))
-    capo_auto_scaling.types.batch_delete_scheduled_action_type.serialize_query(
+    capo_auto_scaling.types.batch_delete_scheduled_action_type._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

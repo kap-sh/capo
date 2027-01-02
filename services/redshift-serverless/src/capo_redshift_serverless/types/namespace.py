@@ -69,7 +69,7 @@ class Namespace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Namespace:
+def _deserialize_aws_json_1_1(data: dict) -> Namespace:
     out: Namespace = {}  # type: ignore[typeddict-item]
     if data.get("namespaceArn") is not None:
         out["namespace_arn"] = data["namespaceArn"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         import capo_redshift_serverless.types.iam_role_arn_list
 
         out["iam_roles"] = (
-            capo_redshift_serverless.types.iam_role_arn_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.iam_role_arn_list._deserialize_aws_json_1_1(
                 data["iamRoles"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         import capo_redshift_serverless.types.log_export_list
 
         out["log_exports"] = (
-            capo_redshift_serverless.types.log_export_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.log_export_list._deserialize_aws_json_1_1(
                 data["logExports"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         import capo_redshift_serverless.types.s3_table_publish_status
 
         out["s3_table_publish_status"] = (
-            capo_redshift_serverless.types.s3_table_publish_status.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.s3_table_publish_status._deserialize_aws_json_1_1(
                 data["s3TablePublishStatus"]
             )
         )
@@ -129,14 +129,14 @@ def deserialize_aws_json_1_1(data: dict) -> Namespace:
         import capo_redshift_serverless.types.identity_configuration
 
         out["identity_configuration"] = (
-            capo_redshift_serverless.types.identity_configuration.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.identity_configuration._deserialize_aws_json_1_1(
                 data["identityConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Namespace) -> dict[str, Any]:
+def _redact_sensitive(value: Namespace) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_username" in value:
         out["admin_username"] = "*** Sensitive Data Redacted ***"

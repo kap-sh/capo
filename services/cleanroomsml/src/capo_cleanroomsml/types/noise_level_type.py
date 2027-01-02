@@ -11,9 +11,9 @@ NoiseLevelType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoiseLevelType) -> str:
+def _serialize_json(value: NoiseLevelType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NoiseLevelType:
+def _deserialize_json(data: str) -> NoiseLevelType:
     return cast(NoiseLevelType, data)

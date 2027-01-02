@@ -21,13 +21,13 @@ class InvitationProspectingResultAws(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvitationProspectingResultAws:
+def _deserialize_aws_json_1_0(data: dict) -> InvitationProspectingResultAws:
     out: InvitationProspectingResultAws = {}  # type: ignore[typeddict-item]
     if data.get("Customer") is not None:
         import capo_partnercentral_selling.types.prospecting_result_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.prospecting_result_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_result_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_aws_json_1_0(data: dict) -> InvitationProspectingResultAws:
         import capo_partnercentral_selling.types.prospecting_insights
 
         out["insights"] = (
-            capo_partnercentral_selling.types.prospecting_insights.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_insights._deserialize_aws_json_1_0(
                 data["Insights"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InvitationProspectingResultAws) -> dict[str, Any]:
+def _redact_sensitive(value: InvitationProspectingResultAws) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.prospecting_result_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.prospecting_result_customer.redact_sensitive(
+            capo_partnercentral_selling.types.prospecting_result_customer._redact_sensitive(
                 value["customer"]
             )
         )

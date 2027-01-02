@@ -150,7 +150,7 @@ class SSMGuiConnectClient:
         self.modify_recording_preferences = ModifyRecordingPreferences(self)
         self.recording_preferences = RecordingPreferences(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SSMGuiConnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -222,7 +222,7 @@ class SSMGuiConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectionRecordingPreferences")
         )
 
@@ -277,7 +277,7 @@ class SSMGuiConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectionRecordingPreferences")
         )
         input_: capo_ssm_guiconnect.types.delete_connection_recording_preferences_request.DeleteConnectionRecordingPreferencesRequest = {}
@@ -338,7 +338,7 @@ class SSMGuiConnectClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectionRecordingPreferences")
         )
         input_: capo_ssm_guiconnect.types.update_connection_recording_preferences_request.UpdateConnectionRecordingPreferencesRequest = {

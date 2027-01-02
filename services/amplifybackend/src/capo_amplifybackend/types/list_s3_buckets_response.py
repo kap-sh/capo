@@ -19,13 +19,13 @@ class ListS3BucketsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListS3BucketsResponse:
+def _deserialize_json(data: dict) -> ListS3BucketsResponse:
     out: ListS3BucketsResponse = {}  # type: ignore[typeddict-item]
     if data.get("buckets") is not None:
         import capo_amplifybackend.types.list_of_s3_bucket_info
 
         out["buckets"] = (
-            capo_amplifybackend.types.list_of_s3_bucket_info.deserialize_json(
+            capo_amplifybackend.types.list_of_s3_bucket_info._deserialize_json(
                 data["buckets"]
             )
         )

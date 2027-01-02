@@ -20,12 +20,12 @@ class BatchGetCommentError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetCommentError:
+def _deserialize_cbor(data: dict) -> BatchGetCommentError:
     out: BatchGetCommentError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_assurance.types.comment_key
 
-        out["key"] = capo_assurance.types.comment_key.deserialize_cbor(data["key"])
+        out["key"] = capo_assurance.types.comment_key._deserialize_cbor(data["key"])
     else:
         raise DeserializationError("BatchGetCommentError.key required")
     if data.get("code") is not None:

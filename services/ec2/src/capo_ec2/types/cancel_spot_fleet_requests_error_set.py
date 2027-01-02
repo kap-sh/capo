@@ -13,20 +13,20 @@ CancelSpotFleetRequestsErrorSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsErrorSet:
+def _deserialize_ec2_query(el: Element) -> CancelSpotFleetRequestsErrorSet:
     import capo_ec2.types.cancel_spot_fleet_requests_error_item
 
     out: CancelSpotFleetRequestsErrorSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.cancel_spot_fleet_requests_error_item.deserialize_ec2_query(
+            capo_ec2.types.cancel_spot_fleet_requests_error_item._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> CancelSpotFleetRequestsErrorSet:
     import capo_ec2.types.cancel_spot_fleet_requests_error_item
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: CancelSpotFleetRequestsErrorSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.cancel_spot_fleet_requests_error_item.deserialize_ec2_query(
+            capo_ec2.types.cancel_spot_fleet_requests_error_item._deserialize_ec2_query(
                 child
             )
         )

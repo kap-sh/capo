@@ -14,12 +14,12 @@ class UpdateServiceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateServiceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateServiceResponse:
     out: UpdateServiceResponse = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         import capo_ecs.types.service
 
-        out["service"] = capo_ecs.types.service.deserialize_aws_json_1_1(
+        out["service"] = capo_ecs.types.service._deserialize_aws_json_1_1(
             data["service"]
         )
     return out

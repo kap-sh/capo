@@ -24,14 +24,14 @@ class UpdateBlueprintRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBlueprintRequest) -> dict:
+def _serialize_json(value: UpdateBlueprintRequest) -> dict:
     out: dict = {}
     out["schema"] = value["schema"]
     if "blueprint_stage" in value:
         import capo_bedrock_data_automation.types.blueprint_stage
 
         out["blueprintStage"] = (
-            capo_bedrock_data_automation.types.blueprint_stage.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage._serialize_json(
                 value["blueprint_stage"]
             )
         )
@@ -39,14 +39,14 @@ def serialize_json(value: UpdateBlueprintRequest) -> dict:
         import capo_bedrock_data_automation.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.serialize_json(
+            capo_bedrock_data_automation.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBlueprintRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBlueprintRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "schema" in value:
         out["schema"] = "*** Sensitive Data Redacted ***"

@@ -16,13 +16,13 @@ class DescribeInstanceStorageConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeInstanceStorageConfigResponse:
+def _deserialize_json(data: dict) -> DescribeInstanceStorageConfigResponse:
     out: DescribeInstanceStorageConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageConfig") is not None:
         import capo_connect.types.instance_storage_config
 
         out["storage_config"] = (
-            capo_connect.types.instance_storage_config.deserialize_json(
+            capo_connect.types.instance_storage_config._deserialize_json(
                 data["StorageConfig"]
             )
         )

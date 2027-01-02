@@ -34,7 +34,7 @@ class UpdateFeatureMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFeatureMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFeatureMetadataRequest) -> dict:
     out: dict = {}
     if "feature_group_name" in value:
         out["FeatureGroupName"] = value["feature_group_name"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateFeatureMetadataRequest) -> dict:
         import capo_sagemaker.types.feature_parameter_additions
 
         out["ParameterAdditions"] = (
-            capo_sagemaker.types.feature_parameter_additions.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_parameter_additions._serialize_aws_json_1_1(
                 value["parameter_additions"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: UpdateFeatureMetadataRequest) -> dict:
         import capo_sagemaker.types.feature_parameter_removals
 
         out["ParameterRemovals"] = (
-            capo_sagemaker.types.feature_parameter_removals.serialize_aws_json_1_1(
+            capo_sagemaker.types.feature_parameter_removals._serialize_aws_json_1_1(
                 value["parameter_removals"]
             )
         )

@@ -43,7 +43,7 @@ class VolumeAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VolumeAttachment:
+def _deserialize_ec2_query(el: Element) -> VolumeAttachment:
     out: VolumeAttachment = {}  # type: ignore[typeddict-item]
     child_delete_on_termination = el.find("deleteOnTermination")
     if child_delete_on_termination is not None:
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> VolumeAttachment:
     if child_trim_state is not None:
         import capo_ec2.types.trim_state
 
-        out["trim_state"] = capo_ec2.types.trim_state.deserialize_ec2_query(
+        out["trim_state"] = capo_ec2.types.trim_state._deserialize_ec2_query(
             child_trim_state
         )
     child_volume_id = el.find("volumeId")
@@ -85,14 +85,14 @@ def deserialize_ec2_query(el: Element) -> VolumeAttachment:
     if child_state is not None:
         import capo_ec2.types.volume_attachment_state
 
-        out["state"] = capo_ec2.types.volume_attachment_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.volume_attachment_state._deserialize_ec2_query(
             child_state
         )
     child_attach_time = el.find("attachTime")
     if child_attach_time is not None:
         import capo_ec2.types.date_time
 
-        out["attach_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["attach_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_attach_time
         )
     return out

@@ -47,14 +47,14 @@ class GetSpotPlacementScoresRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetSpotPlacementScoresRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "instance_types" in value:
         import capo_ec2.types.instance_types
 
-        capo_ec2.types.instance_types.serialize_ec2_query(
+        capo_ec2.types.instance_types._serialize_ec2_query(
             value["instance_types"], pairs, f"{key_prefix}InstanceType"
         )
     if "target_capacity" in value:
@@ -62,7 +62,7 @@ def serialize_ec2_query(
     if "target_capacity_unit_type" in value:
         import capo_ec2.types.target_capacity_unit_type
 
-        capo_ec2.types.target_capacity_unit_type.serialize_ec2_query(
+        capo_ec2.types.target_capacity_unit_type._serialize_ec2_query(
             value["target_capacity_unit_type"],
             pairs,
             f"{key_prefix}TargetCapacityUnitType",
@@ -77,13 +77,13 @@ def serialize_ec2_query(
     if "region_names" in value:
         import capo_ec2.types.region_names
 
-        capo_ec2.types.region_names.serialize_ec2_query(
+        capo_ec2.types.region_names._serialize_ec2_query(
             value["region_names"], pairs, f"{key_prefix}RegionName"
         )
     if "instance_requirements_with_metadata" in value:
         import capo_ec2.types.instance_requirements_with_metadata_request
 
-        capo_ec2.types.instance_requirements_with_metadata_request.serialize_ec2_query(
+        capo_ec2.types.instance_requirements_with_metadata_request._serialize_ec2_query(
             value["instance_requirements_with_metadata"],
             pairs,
             f"{key_prefix}InstanceRequirementsWithMetadata",

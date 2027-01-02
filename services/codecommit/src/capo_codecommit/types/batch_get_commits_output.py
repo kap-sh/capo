@@ -19,13 +19,13 @@ class BatchGetCommitsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetCommitsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetCommitsOutput:
     out: BatchGetCommitsOutput = {}  # type: ignore[typeddict-item]
     if data.get("commits") is not None:
         import capo_codecommit.types.commit_objects_list
 
         out["commits"] = (
-            capo_codecommit.types.commit_objects_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.commit_objects_list._deserialize_aws_json_1_1(
                 data["commits"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetCommitsOutput:
         import capo_codecommit.types.batch_get_commits_errors_list
 
         out["errors"] = (
-            capo_codecommit.types.batch_get_commits_errors_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.batch_get_commits_errors_list._deserialize_aws_json_1_1(
                 data["errors"]
             )
         )

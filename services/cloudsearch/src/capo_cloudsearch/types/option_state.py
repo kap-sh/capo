@@ -14,9 +14,9 @@ OptionState: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> OptionState:
+def _from_query_text(text: str) -> OptionState:
     return cast(OptionState, text)
 
 
-def deserialize_query(el: Element) -> OptionState:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> OptionState:
+    return _from_query_text(el.text or "")

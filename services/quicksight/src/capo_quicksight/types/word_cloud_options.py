@@ -41,13 +41,13 @@ class WordCloudOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WordCloudOptions) -> dict:
+def _serialize_json(value: WordCloudOptions) -> dict:
     out: dict = {}
     if "word_orientation" in value:
         import capo_quicksight.types.word_cloud_word_orientation
 
         out["WordOrientation"] = (
-            capo_quicksight.types.word_cloud_word_orientation.serialize_json(
+            capo_quicksight.types.word_cloud_word_orientation._serialize_json(
                 value["word_orientation"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: WordCloudOptions) -> dict:
         import capo_quicksight.types.word_cloud_word_scaling
 
         out["WordScaling"] = (
-            capo_quicksight.types.word_cloud_word_scaling.serialize_json(
+            capo_quicksight.types.word_cloud_word_scaling._serialize_json(
                 value["word_scaling"]
             )
         )
@@ -63,21 +63,23 @@ def serialize_json(value: WordCloudOptions) -> dict:
         import capo_quicksight.types.word_cloud_cloud_layout
 
         out["CloudLayout"] = (
-            capo_quicksight.types.word_cloud_cloud_layout.serialize_json(
+            capo_quicksight.types.word_cloud_cloud_layout._serialize_json(
                 value["cloud_layout"]
             )
         )
     if "word_casing" in value:
         import capo_quicksight.types.word_cloud_word_casing
 
-        out["WordCasing"] = capo_quicksight.types.word_cloud_word_casing.serialize_json(
-            value["word_casing"]
+        out["WordCasing"] = (
+            capo_quicksight.types.word_cloud_word_casing._serialize_json(
+                value["word_casing"]
+            )
         )
     if "word_padding" in value:
         import capo_quicksight.types.word_cloud_word_padding
 
         out["WordPadding"] = (
-            capo_quicksight.types.word_cloud_word_padding.serialize_json(
+            capo_quicksight.types.word_cloud_word_padding._serialize_json(
                 value["word_padding"]
             )
         )
@@ -86,13 +88,13 @@ def serialize_json(value: WordCloudOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WordCloudOptions:
+def _deserialize_json(data: dict) -> WordCloudOptions:
     out: WordCloudOptions = {}  # type: ignore[typeddict-item]
     if data.get("WordOrientation") is not None:
         import capo_quicksight.types.word_cloud_word_orientation
 
         out["word_orientation"] = (
-            capo_quicksight.types.word_cloud_word_orientation.deserialize_json(
+            capo_quicksight.types.word_cloud_word_orientation._deserialize_json(
                 data["WordOrientation"]
             )
         )
@@ -100,7 +102,7 @@ def deserialize_json(data: dict) -> WordCloudOptions:
         import capo_quicksight.types.word_cloud_word_scaling
 
         out["word_scaling"] = (
-            capo_quicksight.types.word_cloud_word_scaling.deserialize_json(
+            capo_quicksight.types.word_cloud_word_scaling._deserialize_json(
                 data["WordScaling"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_json(data: dict) -> WordCloudOptions:
         import capo_quicksight.types.word_cloud_cloud_layout
 
         out["cloud_layout"] = (
-            capo_quicksight.types.word_cloud_cloud_layout.deserialize_json(
+            capo_quicksight.types.word_cloud_cloud_layout._deserialize_json(
                 data["CloudLayout"]
             )
         )
@@ -116,7 +118,7 @@ def deserialize_json(data: dict) -> WordCloudOptions:
         import capo_quicksight.types.word_cloud_word_casing
 
         out["word_casing"] = (
-            capo_quicksight.types.word_cloud_word_casing.deserialize_json(
+            capo_quicksight.types.word_cloud_word_casing._deserialize_json(
                 data["WordCasing"]
             )
         )
@@ -124,7 +126,7 @@ def deserialize_json(data: dict) -> WordCloudOptions:
         import capo_quicksight.types.word_cloud_word_padding
 
         out["word_padding"] = (
-            capo_quicksight.types.word_cloud_word_padding.deserialize_json(
+            capo_quicksight.types.word_cloud_word_padding._deserialize_json(
                 data["WordPadding"]
             )
         )

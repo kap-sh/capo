@@ -16,7 +16,7 @@ class FrequencyBandwidth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrequencyBandwidth) -> dict:
+def _serialize_json(value: FrequencyBandwidth) -> dict:
     out: dict = {}
     out["value"] = (
         "NaN"
@@ -29,13 +29,13 @@ def serialize_json(value: FrequencyBandwidth) -> dict:
     )
     import capo_groundstation.types.bandwidth_units
 
-    out["units"] = capo_groundstation.types.bandwidth_units.serialize_json(
+    out["units"] = capo_groundstation.types.bandwidth_units._serialize_json(
         value["units"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> FrequencyBandwidth:
+def _deserialize_json(data: dict) -> FrequencyBandwidth:
     out: FrequencyBandwidth = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = float(data["value"])
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> FrequencyBandwidth:
     if data.get("units") is not None:
         import capo_groundstation.types.bandwidth_units
 
-        out["units"] = capo_groundstation.types.bandwidth_units.deserialize_json(
+        out["units"] = capo_groundstation.types.bandwidth_units._deserialize_json(
             data["units"]
         )
     else:

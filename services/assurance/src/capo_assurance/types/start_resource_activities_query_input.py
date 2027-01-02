@@ -36,7 +36,7 @@ class StartResourceActivitiesQueryInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartResourceActivitiesQueryInput) -> dict:
+def _serialize_cbor(value: StartResourceActivitiesQueryInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
@@ -44,20 +44,20 @@ def serialize_cbor(value: StartResourceActivitiesQueryInput) -> dict:
     if "start_time" in value:
         import capo_assurance.types._prelude.timestamp
 
-        out["startTime"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
+        out["startTime"] = capo_assurance.types._prelude.timestamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_assurance.types._prelude.timestamp
 
-        out["endTime"] = capo_assurance.types._prelude.timestamp.serialize_cbor(
+        out["endTime"] = capo_assurance.types._prelude.timestamp._serialize_cbor(
             value["end_time"]
         )
     if "aggregation_levels" in value:
         import capo_assurance.types.activity_aggregation_level_list
 
         out["aggregationLevels"] = (
-            capo_assurance.types.activity_aggregation_level_list.serialize_cbor(
+            capo_assurance.types.activity_aggregation_level_list._serialize_cbor(
                 value["aggregation_levels"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_cbor(value: StartResourceActivitiesQueryInput) -> dict:
         import capo_assurance.types.resource_activities_filter_list
 
         out["filters"] = (
-            capo_assurance.types.resource_activities_filter_list.serialize_cbor(
+            capo_assurance.types.resource_activities_filter_list._serialize_cbor(
                 value["filters"]
             )
         )

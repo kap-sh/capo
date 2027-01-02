@@ -19,13 +19,13 @@ class ListTableStorageOptimizersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTableStorageOptimizersResponse:
+def _deserialize_json(data: dict) -> ListTableStorageOptimizersResponse:
     out: ListTableStorageOptimizersResponse = {}  # type: ignore[typeddict-item]
     if data.get("StorageOptimizerList") is not None:
         import capo_lakeformation.types.storage_optimizer_list
 
         out["storage_optimizer_list"] = (
-            capo_lakeformation.types.storage_optimizer_list.deserialize_json(
+            capo_lakeformation.types.storage_optimizer_list._deserialize_json(
                 data["StorageOptimizerList"]
             )
         )

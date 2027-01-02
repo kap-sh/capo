@@ -17,7 +17,7 @@ class CreatePackageDecisionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageDecisionRequest) -> dict:
+def _serialize_json(value: CreatePackageDecisionRequest) -> dict:
     out: dict = {}
     out["purl"] = value["purl"]
     if "client_token" in value:

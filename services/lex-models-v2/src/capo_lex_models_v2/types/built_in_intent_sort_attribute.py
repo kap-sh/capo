@@ -6,5 +6,5 @@ BuiltInIntentSortAttribute: TypeAlias = Literal["IntentSignature",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuiltInIntentSortAttribute) -> str:
+def _serialize_json(value: BuiltInIntentSortAttribute) -> str:
     return value

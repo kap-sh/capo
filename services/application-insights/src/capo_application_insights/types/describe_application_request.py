@@ -19,7 +19,7 @@ class DescribeApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeApplicationRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     if "account_id" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: DescribeApplicationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeApplicationRequest) -> dict:
+def _serialize_cbor(value: DescribeApplicationRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     if "account_id" in value:

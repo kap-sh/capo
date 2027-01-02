@@ -10,9 +10,9 @@ ModelVersionSourceType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ModelVersionSourceType) -> str:
+def _serialize_aws_json_1_0(value: ModelVersionSourceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ModelVersionSourceType:
+def _deserialize_aws_json_1_0(data: str) -> ModelVersionSourceType:
     return cast(ModelVersionSourceType, data)

@@ -31,7 +31,7 @@ class InstrumentationConfigurationsPage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstrumentationConfigurationsPage:
+def _deserialize_json(data: dict) -> InstrumentationConfigurationsPage:
     out: InstrumentationConfigurationsPage = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         out["service"] = data["Service"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationsPage:
         import capo_application_signals.types.instrumentation_configurations_without_service_env
 
         out["latest_configurations"] = (
-            capo_application_signals.types.instrumentation_configurations_without_service_env.deserialize_json(
+            capo_application_signals.types.instrumentation_configurations_without_service_env._deserialize_json(
                 data["LatestConfigurations"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> InstrumentationConfigurationsPage:
         import capo_application_signals.types._prelude.timestamp
 
         out["synced_at"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["SyncedAt"]
             )
         )

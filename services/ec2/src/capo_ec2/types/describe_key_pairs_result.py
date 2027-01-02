@@ -16,13 +16,13 @@ class DescribeKeyPairsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeKeyPairsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeKeyPairsResult:
     out: DescribeKeyPairsResult = {}  # type: ignore[typeddict-item]
     child_key_pairs = el.find("keySet")
     if child_key_pairs is not None:
         import capo_ec2.types.key_pair_list
 
-        out["key_pairs"] = capo_ec2.types.key_pair_list.deserialize_ec2_query(
+        out["key_pairs"] = capo_ec2.types.key_pair_list._deserialize_ec2_query(
             child_key_pairs
         )
     return out

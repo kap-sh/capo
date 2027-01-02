@@ -8,6 +8,6 @@ class AssociateDefaultVocabularyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateDefaultVocabularyResponse:
+def _deserialize_json(data: dict) -> AssociateDefaultVocabularyResponse:
     out: AssociateDefaultVocabularyResponse = {}  # type: ignore[typeddict-item]
     return out

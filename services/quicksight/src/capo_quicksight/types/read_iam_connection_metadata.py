@@ -17,7 +17,7 @@ class ReadIamConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadIamConnectionMetadata:
+def _deserialize_json(data: dict) -> ReadIamConnectionMetadata:
     out: ReadIamConnectionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

@@ -11,18 +11,18 @@ ExpressionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExpressionList) -> list:
+def _serialize_aws_json_1_0(value: ExpressionList) -> list:
     import capo_bcm_pricing_calculator.types.expression
 
     out: list = []
     for item in value:
         out.append(
-            capo_bcm_pricing_calculator.types.expression.serialize_aws_json_1_0(item)
+            capo_bcm_pricing_calculator.types.expression._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ExpressionList:
+def _deserialize_aws_json_1_0(data: list) -> ExpressionList:
     import capo_bcm_pricing_calculator.types.expression
 
     out: ExpressionList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_0(data: list) -> ExpressionList:
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.expression.deserialize_aws_json_1_0(item)
+            capo_bcm_pricing_calculator.types.expression._deserialize_aws_json_1_0(item)
         )
     return out

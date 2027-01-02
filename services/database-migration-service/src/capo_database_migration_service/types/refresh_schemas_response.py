@@ -16,13 +16,13 @@ class RefreshSchemasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RefreshSchemasResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RefreshSchemasResponse:
     out: RefreshSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("RefreshSchemasStatus") is not None:
         import capo_database_migration_service.types.refresh_schemas_status
 
         out["refresh_schemas_status"] = (
-            capo_database_migration_service.types.refresh_schemas_status.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.refresh_schemas_status._deserialize_aws_json_1_1(
                 data["RefreshSchemasStatus"]
             )
         )

@@ -11,9 +11,9 @@ H265SceneChangeDetect: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265SceneChangeDetect) -> str:
+def _serialize_json(value: H265SceneChangeDetect) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265SceneChangeDetect:
+def _deserialize_json(data: str) -> H265SceneChangeDetect:
     return cast(H265SceneChangeDetect, data)

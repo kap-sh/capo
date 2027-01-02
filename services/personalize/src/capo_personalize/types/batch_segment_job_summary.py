@@ -30,7 +30,7 @@ class BatchSegmentJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> BatchSegmentJobSummary:
     out: BatchSegmentJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("batchSegmentJobArn") is not None:
         out["batch_segment_job_arn"] = data["batchSegmentJobArn"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJobSummary:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchSegmentJobSummary:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

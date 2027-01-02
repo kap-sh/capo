@@ -18,6 +18,6 @@ class DeleteThemeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteThemeRequest) -> dict:
+def _serialize_json(value: DeleteThemeRequest) -> dict:
     out: dict = {}
     return out

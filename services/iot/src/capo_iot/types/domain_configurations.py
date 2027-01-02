@@ -11,12 +11,12 @@ DomainConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainConfigurations:
+def _deserialize_json(data: list) -> DomainConfigurations:
     import capo_iot.types.domain_configuration_summary
 
     out: DomainConfigurations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.domain_configuration_summary.deserialize_json(item))
+        out.append(capo_iot.types.domain_configuration_summary._deserialize_json(item))
     return out

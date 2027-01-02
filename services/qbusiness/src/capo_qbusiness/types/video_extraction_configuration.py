@@ -16,25 +16,25 @@ class VideoExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoExtractionConfiguration) -> dict:
+def _serialize_json(value: VideoExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.video_extraction_status
 
     out["videoExtractionStatus"] = (
-        capo_qbusiness.types.video_extraction_status.serialize_json(
+        capo_qbusiness.types.video_extraction_status._serialize_json(
             value["video_extraction_status"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VideoExtractionConfiguration:
+def _deserialize_json(data: dict) -> VideoExtractionConfiguration:
     out: VideoExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("videoExtractionStatus") is not None:
         import capo_qbusiness.types.video_extraction_status
 
         out["video_extraction_status"] = (
-            capo_qbusiness.types.video_extraction_status.deserialize_json(
+            capo_qbusiness.types.video_extraction_status._deserialize_json(
                 data["videoExtractionStatus"]
             )
         )

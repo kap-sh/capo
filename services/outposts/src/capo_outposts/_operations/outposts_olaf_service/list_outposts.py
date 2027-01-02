@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_outposts.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_outposts.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_outposts.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_outposts.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_outposts.errors.validation_exception.ValidationException.from_json(
+            raise capo_outposts.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_outposts.types.list_outposts_output.ListOutpostsOutput:
     out: capo_outposts.types.list_outposts_output.ListOutpostsOutput = (
-        capo_outposts.types.list_outposts_output.deserialize_json(
+        capo_outposts.types.list_outposts_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_outposts.types.list_outposts_output.ListOutpostsOutput:
     out: capo_outposts.types.list_outposts_output.ListOutpostsOutput = (
-        capo_outposts.types.list_outposts_output.deserialize_json(
+        capo_outposts.types.list_outposts_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

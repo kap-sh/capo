@@ -19,7 +19,7 @@ class LogPublishingOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogPublishingOptions) -> dict:
+def _serialize_json(value: LogPublishingOptions) -> dict:
     out: dict = {}
     if "is_logging_enabled" in value:
         out["IsLoggingEnabled"] = value["is_logging_enabled"]
@@ -27,14 +27,14 @@ def serialize_json(value: LogPublishingOptions) -> dict:
         import capo_osis.types.cloud_watch_log_destination
 
         out["CloudWatchLogDestination"] = (
-            capo_osis.types.cloud_watch_log_destination.serialize_json(
+            capo_osis.types.cloud_watch_log_destination._serialize_json(
                 value["cloud_watch_log_destination"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogPublishingOptions:
+def _deserialize_json(data: dict) -> LogPublishingOptions:
     out: LogPublishingOptions = {}  # type: ignore[typeddict-item]
     if data.get("IsLoggingEnabled") is not None:
         out["is_logging_enabled"] = data["IsLoggingEnabled"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> LogPublishingOptions:
         import capo_osis.types.cloud_watch_log_destination
 
         out["cloud_watch_log_destination"] = (
-            capo_osis.types.cloud_watch_log_destination.deserialize_json(
+            capo_osis.types.cloud_watch_log_destination._deserialize_json(
                 data["CloudWatchLogDestination"]
             )
         )

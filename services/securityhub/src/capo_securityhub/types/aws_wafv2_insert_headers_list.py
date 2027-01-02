@@ -11,18 +11,18 @@ AwsWafv2InsertHeadersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2InsertHeadersList) -> list:
+def _serialize_json(value: AwsWafv2InsertHeadersList) -> list:
     import capo_securityhub.types.aws_wafv2_custom_http_header
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_wafv2_custom_http_header.serialize_json(item)
+            capo_securityhub.types.aws_wafv2_custom_http_header._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsWafv2InsertHeadersList:
+def _deserialize_json(data: list) -> AwsWafv2InsertHeadersList:
     import capo_securityhub.types.aws_wafv2_custom_http_header
 
     out: AwsWafv2InsertHeadersList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AwsWafv2InsertHeadersList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_wafv2_custom_http_header.deserialize_json(item)
+            capo_securityhub.types.aws_wafv2_custom_http_header._deserialize_json(item)
         )
     return out

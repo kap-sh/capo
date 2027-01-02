@@ -20,7 +20,7 @@ class BlobMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BlobMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> BlobMetadata:
     out: BlobMetadata = {}  # type: ignore[typeddict-item]
     if data.get("blobId") is not None:
         out["blob_id"] = data["blobId"]

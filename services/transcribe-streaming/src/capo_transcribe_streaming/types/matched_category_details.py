@@ -13,14 +13,14 @@ MatchedCategoryDetails: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchedCategoryDetails:
+def _deserialize_json(data: dict) -> MatchedCategoryDetails:
     out: MatchedCategoryDetails = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_transcribe_streaming.types.points_of_interest
 
-        out[key] = capo_transcribe_streaming.types.points_of_interest.deserialize_json(
+        out[key] = capo_transcribe_streaming.types.points_of_interest._deserialize_json(
             value
         )
     return out

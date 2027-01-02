@@ -23,14 +23,14 @@ class AnomalyDetection(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AnomalyDetection:
+def _deserialize_query(el: Element) -> AnomalyDetection:
     out: AnomalyDetection = {}  # type: ignore[typeddict-item]
     child_result = el.find("Result")
     if child_result is not None:
         import capo_elastic_load_balancing_v2.types.anomaly_result_enum
 
         out["result"] = (
-            capo_elastic_load_balancing_v2.types.anomaly_result_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.anomaly_result_enum._deserialize_query(
                 child_result
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> AnomalyDetection:
         import capo_elastic_load_balancing_v2.types.mitigation_in_effect_enum
 
         out["mitigation_in_effect"] = (
-            capo_elastic_load_balancing_v2.types.mitigation_in_effect_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.mitigation_in_effect_enum._deserialize_query(
                 child_mitigation_in_effect
             )
         )

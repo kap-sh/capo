@@ -7,7 +7,7 @@ MetricQueryEndTimestamp: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricQueryEndTimestamp) -> float:
+def _serialize_json(value: MetricQueryEndTimestamp) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -16,5 +16,5 @@ def serialize_json(value: MetricQueryEndTimestamp) -> float:
     return value.timestamp()
 
 
-def deserialize_json(data: float) -> MetricQueryEndTimestamp:
+def _deserialize_json(data: float) -> MetricQueryEndTimestamp:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

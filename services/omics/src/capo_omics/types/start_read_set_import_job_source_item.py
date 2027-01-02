@@ -38,11 +38,11 @@ class StartReadSetImportJobSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReadSetImportJobSourceItem) -> dict:
+def _serialize_json(value: StartReadSetImportJobSourceItem) -> dict:
     out: dict = {}
     import capo_omics.types.source_files
 
-    out["sourceFiles"] = capo_omics.types.source_files.serialize_json(
+    out["sourceFiles"] = capo_omics.types.source_files._serialize_json(
         value["source_files"]
     )
     out["sourceFileType"] = value["source_file_type"]
@@ -59,5 +59,5 @@ def serialize_json(value: StartReadSetImportJobSourceItem) -> dict:
     if "tags" in value:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_omics.types.tag_map._serialize_json(value["tags"])
     return out

@@ -10,6 +10,6 @@ class RemoveTrustStoreRevocationsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RemoveTrustStoreRevocationsOutput:
+def _deserialize_query(el: Element) -> RemoveTrustStoreRevocationsOutput:
     out: RemoveTrustStoreRevocationsOutput = {}  # type: ignore[typeddict-item]
     return out

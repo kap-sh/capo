@@ -10,6 +10,6 @@ class DeleteChangeSetOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteChangeSetOutput:
+def _deserialize_query(el: Element) -> DeleteChangeSetOutput:
     out: DeleteChangeSetOutput = {}  # type: ignore[typeddict-item]
     return out

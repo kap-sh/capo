@@ -39,7 +39,7 @@ class StartExportTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartExportTaskOutput:
+def _deserialize_json(data: dict) -> StartExportTaskOutput:
     out: StartExportTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("graphId") is not None:
         out["graph_id"] = data["graphId"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StartExportTaskOutput:
     if data.get("status") is not None:
         import capo_neptune_graph.types.export_task_status
 
-        out["status"] = capo_neptune_graph.types.export_task_status.deserialize_json(
+        out["status"] = capo_neptune_graph.types.export_task_status._deserialize_json(
             data["status"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> StartExportTaskOutput:
     if data.get("format") is not None:
         import capo_neptune_graph.types.export_format
 
-        out["format"] = capo_neptune_graph.types.export_format.deserialize_json(
+        out["format"] = capo_neptune_graph.types.export_format._deserialize_json(
             data["format"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> StartExportTaskOutput:
     if data.get("parquetType") is not None:
         import capo_neptune_graph.types.parquet_type
 
-        out["parquet_type"] = capo_neptune_graph.types.parquet_type.deserialize_json(
+        out["parquet_type"] = capo_neptune_graph.types.parquet_type._deserialize_json(
             data["parquetType"]
         )
     if data.get("statusReason") is not None:
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> StartExportTaskOutput:
     if data.get("exportFilter") is not None:
         import capo_neptune_graph.types.export_filter
 
-        out["export_filter"] = capo_neptune_graph.types.export_filter.deserialize_json(
+        out["export_filter"] = capo_neptune_graph.types.export_filter._deserialize_json(
             data["exportFilter"]
         )
     return out

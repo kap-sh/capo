@@ -11,7 +11,7 @@ AppInstanceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppInstanceList:
+def _deserialize_json(data: list) -> AppInstanceList:
     import capo_chime_sdk_identity.types.app_instance_summary
 
     out: AppInstanceList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> AppInstanceList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_identity.types.app_instance_summary.deserialize_json(item)
+            capo_chime_sdk_identity.types.app_instance_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: AppInstanceList) -> list[Any]:
+def _redact_sensitive(value: AppInstanceList) -> list[Any]:
     import capo_chime_sdk_identity.types.app_instance_summary
 
     return [
-        capo_chime_sdk_identity.types.app_instance_summary.redact_sensitive(item)
+        capo_chime_sdk_identity.types.app_instance_summary._redact_sensitive(item)
         for item in value
     ]

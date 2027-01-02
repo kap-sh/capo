@@ -11,7 +11,7 @@ ListSolFunctionInstanceResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListSolFunctionInstanceResources:
+def _deserialize_json(data: list) -> ListSolFunctionInstanceResources:
     import capo_tnb.types.list_sol_function_instance_info
 
     out: ListSolFunctionInstanceResources = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ListSolFunctionInstanceResources:
         if item is None:
             continue
         out.append(
-            capo_tnb.types.list_sol_function_instance_info.deserialize_json(item)
+            capo_tnb.types.list_sol_function_instance_info._deserialize_json(item)
         )
     return out

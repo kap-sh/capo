@@ -109,14 +109,14 @@ class CreateKxClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateKxClusterResponse:
+def _deserialize_json(data: dict) -> CreateKxClusterResponse:
     out: CreateKxClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
     if data.get("status") is not None:
         import capo_finspace.types.kx_cluster_status
 
-        out["status"] = capo_finspace.types.kx_cluster_status.deserialize_json(
+        out["status"] = capo_finspace.types.kx_cluster_status._deserialize_json(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -126,26 +126,26 @@ def deserialize_json(data: dict) -> CreateKxClusterResponse:
     if data.get("clusterType") is not None:
         import capo_finspace.types.kx_cluster_type
 
-        out["cluster_type"] = capo_finspace.types.kx_cluster_type.deserialize_json(
+        out["cluster_type"] = capo_finspace.types.kx_cluster_type._deserialize_json(
             data["clusterType"]
         )
     if data.get("tickerplantLogConfiguration") is not None:
         import capo_finspace.types.tickerplant_log_configuration
 
         out["tickerplant_log_configuration"] = (
-            capo_finspace.types.tickerplant_log_configuration.deserialize_json(
+            capo_finspace.types.tickerplant_log_configuration._deserialize_json(
                 data["tickerplantLogConfiguration"]
             )
         )
     if data.get("volumes") is not None:
         import capo_finspace.types.volumes
 
-        out["volumes"] = capo_finspace.types.volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_finspace.types.volumes._deserialize_json(data["volumes"])
     if data.get("databases") is not None:
         import capo_finspace.types.kx_database_configurations
 
         out["databases"] = (
-            capo_finspace.types.kx_database_configurations.deserialize_json(
+            capo_finspace.types.kx_database_configurations._deserialize_json(
                 data["databases"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> CreateKxClusterResponse:
         import capo_finspace.types.kx_cache_storage_configurations
 
         out["cache_storage_configurations"] = (
-            capo_finspace.types.kx_cache_storage_configurations.deserialize_json(
+            capo_finspace.types.kx_cache_storage_configurations._deserialize_json(
                 data["cacheStorageConfigurations"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> CreateKxClusterResponse:
         import capo_finspace.types.auto_scaling_configuration
 
         out["auto_scaling_configuration"] = (
-            capo_finspace.types.auto_scaling_configuration.deserialize_json(
+            capo_finspace.types.auto_scaling_configuration._deserialize_json(
                 data["autoScalingConfiguration"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> CreateKxClusterResponse:
         import capo_finspace.types.capacity_configuration
 
         out["capacity_configuration"] = (
-            capo_finspace.types.capacity_configuration.deserialize_json(
+            capo_finspace.types.capacity_configuration._deserialize_json(
                 data["capacityConfiguration"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> CreateKxClusterResponse:
         import capo_finspace.types.vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_finspace.types.vpc_configuration.deserialize_json(
+            capo_finspace.types.vpc_configuration._deserialize_json(
                 data["vpcConfiguration"]
             )
         )
@@ -191,14 +191,14 @@ def deserialize_json(data: dict) -> CreateKxClusterResponse:
         import capo_finspace.types.kx_command_line_arguments
 
         out["command_line_arguments"] = (
-            capo_finspace.types.kx_command_line_arguments.deserialize_json(
+            capo_finspace.types.kx_command_line_arguments._deserialize_json(
                 data["commandLineArguments"]
             )
         )
     if data.get("code") is not None:
         import capo_finspace.types.code_configuration
 
-        out["code"] = capo_finspace.types.code_configuration.deserialize_json(
+        out["code"] = capo_finspace.types.code_configuration._deserialize_json(
             data["code"]
         )
     if data.get("executionRole") is not None:
@@ -206,34 +206,38 @@ def deserialize_json(data: dict) -> CreateKxClusterResponse:
     if data.get("lastModifiedTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["last_modified_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
-            data["lastModifiedTimestamp"]
+        out["last_modified_timestamp"] = (
+            capo_finspace.types.timestamp._deserialize_json(
+                data["lastModifiedTimestamp"]
+            )
         )
     if data.get("savedownStorageConfiguration") is not None:
         import capo_finspace.types.kx_savedown_storage_configuration
 
         out["savedown_storage_configuration"] = (
-            capo_finspace.types.kx_savedown_storage_configuration.deserialize_json(
+            capo_finspace.types.kx_savedown_storage_configuration._deserialize_json(
                 data["savedownStorageConfiguration"]
             )
         )
     if data.get("azMode") is not None:
         import capo_finspace.types.kx_az_mode
 
-        out["az_mode"] = capo_finspace.types.kx_az_mode.deserialize_json(data["azMode"])
+        out["az_mode"] = capo_finspace.types.kx_az_mode._deserialize_json(
+            data["azMode"]
+        )
     if data.get("availabilityZoneId") is not None:
         out["availability_zone_id"] = data["availabilityZoneId"]
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     if data.get("scalingGroupConfiguration") is not None:
         import capo_finspace.types.kx_scaling_group_configuration
 
         out["scaling_group_configuration"] = (
-            capo_finspace.types.kx_scaling_group_configuration.deserialize_json(
+            capo_finspace.types.kx_scaling_group_configuration._deserialize_json(
                 data["scalingGroupConfiguration"]
             )
         )

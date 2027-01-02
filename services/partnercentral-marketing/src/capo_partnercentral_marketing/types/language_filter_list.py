@@ -11,12 +11,12 @@ LanguageFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LanguageFilterList) -> list:
+def _serialize_cbor(value: LanguageFilterList) -> list:
     import capo_partnercentral_marketing.types.asset_language
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_marketing.types.asset_language.serialize_cbor(item)
+            capo_partnercentral_marketing.types.asset_language._serialize_cbor(item)
         )
     return out

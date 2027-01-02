@@ -19,12 +19,12 @@ class DateAttributeBoostingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateAttributeBoostingConfiguration) -> dict:
+def _serialize_json(value: DateAttributeBoostingConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.document_attribute_boosting_level
 
     out["boostingLevel"] = (
-        capo_qbusiness.types.document_attribute_boosting_level.serialize_json(
+        capo_qbusiness.types.document_attribute_boosting_level._serialize_json(
             value["boosting_level"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_json(value: DateAttributeBoostingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DateAttributeBoostingConfiguration:
+def _deserialize_json(data: dict) -> DateAttributeBoostingConfiguration:
     out: DateAttributeBoostingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("boostingLevel") is not None:
         import capo_qbusiness.types.document_attribute_boosting_level
 
         out["boosting_level"] = (
-            capo_qbusiness.types.document_attribute_boosting_level.deserialize_json(
+            capo_qbusiness.types.document_attribute_boosting_level._deserialize_json(
                 data["boostingLevel"]
             )
         )

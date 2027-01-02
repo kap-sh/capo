@@ -6,5 +6,5 @@ Unit: TypeAlias = Literal["TERABYTES",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> Unit:
+def _deserialize_json(data: str) -> Unit:
     return cast(Unit, data)

@@ -11,18 +11,18 @@ QualificationRequirementList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QualificationRequirementList) -> list:
+def _serialize_aws_json_1_1(value: QualificationRequirementList) -> list:
     import capo_mturk.types.qualification_requirement
 
     out: list = []
     for item in value:
         out.append(
-            capo_mturk.types.qualification_requirement.serialize_aws_json_1_1(item)
+            capo_mturk.types.qualification_requirement._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> QualificationRequirementList:
+def _deserialize_aws_json_1_1(data: list) -> QualificationRequirementList:
     import capo_mturk.types.qualification_requirement
 
     out: QualificationRequirementList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> QualificationRequirementList:
         if item is None:
             continue
         out.append(
-            capo_mturk.types.qualification_requirement.deserialize_aws_json_1_1(item)
+            capo_mturk.types.qualification_requirement._deserialize_aws_json_1_1(item)
         )
     return out

@@ -19,11 +19,11 @@ class RuleTriggerEventSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleTriggerEventSource) -> dict:
+def _serialize_json(value: RuleTriggerEventSource) -> dict:
     out: dict = {}
     import capo_connect.types.event_source_name
 
-    out["EventSourceName"] = capo_connect.types.event_source_name.serialize_json(
+    out["EventSourceName"] = capo_connect.types.event_source_name._serialize_json(
         value["event_source_name"]
     )
     if "integration_association_id" in value:
@@ -31,13 +31,13 @@ def serialize_json(value: RuleTriggerEventSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RuleTriggerEventSource:
+def _deserialize_json(data: dict) -> RuleTriggerEventSource:
     out: RuleTriggerEventSource = {}  # type: ignore[typeddict-item]
     if data.get("EventSourceName") is not None:
         import capo_connect.types.event_source_name
 
         out["event_source_name"] = (
-            capo_connect.types.event_source_name.deserialize_json(
+            capo_connect.types.event_source_name._deserialize_json(
                 data["EventSourceName"]
             )
         )

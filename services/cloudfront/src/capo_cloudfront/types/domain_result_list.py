@@ -11,19 +11,19 @@ DomainResultList: TypeAlias = list["capo_cloudfront.types.domain_result.DomainRe
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DomainResultList:
+def _deserialize_xml(el: Element) -> DomainResultList:
     import capo_cloudfront.types.domain_result
 
     out: DomainResultList = []
     for child in el.findall("member"):
-        out.append(capo_cloudfront.types.domain_result.deserialize_xml(child))
+        out.append(capo_cloudfront.types.domain_result._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> DomainResultList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> DomainResultList:
     import capo_cloudfront.types.domain_result
 
     out: DomainResultList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.domain_result.deserialize_xml(child))
+        out.append(capo_cloudfront.types.domain_result._deserialize_xml(child))
     return out

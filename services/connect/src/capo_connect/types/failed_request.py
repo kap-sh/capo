@@ -24,7 +24,7 @@ class FailedRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FailedRequest:
+def _deserialize_json(data: dict) -> FailedRequest:
     out: FailedRequest = {}  # type: ignore[typeddict-item]
     if data.get("RequestIdentifier") is not None:
         out["request_identifier"] = data["RequestIdentifier"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> FailedRequest:
         import capo_connect.types.failure_reason_code
 
         out["failure_reason_code"] = (
-            capo_connect.types.failure_reason_code.deserialize_json(
+            capo_connect.types.failure_reason_code._deserialize_json(
                 data["FailureReasonCode"]
             )
         )

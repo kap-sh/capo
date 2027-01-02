@@ -11,7 +11,7 @@ NetworkRouteDestinationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkRouteDestinationList:
+def _deserialize_json(data: list) -> NetworkRouteDestinationList:
     import capo_networkmanager.types.network_route_destination
 
     out: NetworkRouteDestinationList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> NetworkRouteDestinationList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.network_route_destination.deserialize_json(item)
+            capo_networkmanager.types.network_route_destination._deserialize_json(item)
         )
     return out

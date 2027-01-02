@@ -25,7 +25,7 @@ class PrivateLinkConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PrivateLinkConfig:
+def _deserialize_aws_json_1_1(data: dict) -> PrivateLinkConfig:
     out: PrivateLinkConfig = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["VpcEndpointId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateLinkConfig:
         import capo_datasync.types.pl_subnet_arn_list
 
         out["subnet_arns"] = (
-            capo_datasync.types.pl_subnet_arn_list.deserialize_aws_json_1_1(
+            capo_datasync.types.pl_subnet_arn_list._deserialize_aws_json_1_1(
                 data["SubnetArns"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateLinkConfig:
         import capo_datasync.types.pl_security_group_arn_list
 
         out["security_group_arns"] = (
-            capo_datasync.types.pl_security_group_arn_list.deserialize_aws_json_1_1(
+            capo_datasync.types.pl_security_group_arn_list._deserialize_aws_json_1_1(
                 data["SecurityGroupArns"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> PrivateLinkConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PrivateLinkConfig:
+def _deserialize_cbor(data: dict) -> PrivateLinkConfig:
     out: PrivateLinkConfig = {}  # type: ignore[typeddict-item]
     if data.get("VpcEndpointId") is not None:
         out["vpc_endpoint_id"] = data["VpcEndpointId"]
@@ -60,14 +60,14 @@ def deserialize_cbor(data: dict) -> PrivateLinkConfig:
     if data.get("SubnetArns") is not None:
         import capo_datasync.types.pl_subnet_arn_list
 
-        out["subnet_arns"] = capo_datasync.types.pl_subnet_arn_list.deserialize_cbor(
+        out["subnet_arns"] = capo_datasync.types.pl_subnet_arn_list._deserialize_cbor(
             data["SubnetArns"]
         )
     if data.get("SecurityGroupArns") is not None:
         import capo_datasync.types.pl_security_group_arn_list
 
         out["security_group_arns"] = (
-            capo_datasync.types.pl_security_group_arn_list.deserialize_cbor(
+            capo_datasync.types.pl_security_group_arn_list._deserialize_cbor(
                 data["SecurityGroupArns"]
             )
         )

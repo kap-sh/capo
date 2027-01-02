@@ -35,7 +35,7 @@ class DefaultWorkspaceCreationProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DefaultWorkspaceCreationProperties:
+def _deserialize_aws_json_1_1(data: dict) -> DefaultWorkspaceCreationProperties:
     out: DefaultWorkspaceCreationProperties = {}  # type: ignore[typeddict-item]
     if data.get("EnableInternetAccess") is not None:
         out["enable_internet_access"] = data["EnableInternetAccess"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultWorkspaceCreationProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DefaultWorkspaceCreationProperties:
+def _deserialize_cbor(data: dict) -> DefaultWorkspaceCreationProperties:
     out: DefaultWorkspaceCreationProperties = {}  # type: ignore[typeddict-item]
     if data.get("EnableInternetAccess") is not None:
         out["enable_internet_access"] = data["EnableInternetAccess"]

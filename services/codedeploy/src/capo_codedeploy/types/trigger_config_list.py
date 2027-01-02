@@ -11,42 +11,42 @@ TriggerConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TriggerConfigList) -> list:
+def _serialize_aws_json_1_1(value: TriggerConfigList) -> list:
     import capo_codedeploy.types.trigger_config
 
     out: list = []
     for item in value:
-        out.append(capo_codedeploy.types.trigger_config.serialize_aws_json_1_1(item))
+        out.append(capo_codedeploy.types.trigger_config._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> TriggerConfigList:
+def _deserialize_aws_json_1_1(data: list) -> TriggerConfigList:
     import capo_codedeploy.types.trigger_config
 
     out: TriggerConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codedeploy.types.trigger_config.deserialize_aws_json_1_1(item))
+        out.append(capo_codedeploy.types.trigger_config._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TriggerConfigList) -> list:
+def _serialize_cbor(value: TriggerConfigList) -> list:
     import capo_codedeploy.types.trigger_config
 
     out: list = []
     for item in value:
-        out.append(capo_codedeploy.types.trigger_config.serialize_cbor(item))
+        out.append(capo_codedeploy.types.trigger_config._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> TriggerConfigList:
+def _deserialize_cbor(data: list) -> TriggerConfigList:
     import capo_codedeploy.types.trigger_config
 
     out: TriggerConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codedeploy.types.trigger_config.deserialize_cbor(item))
+        out.append(capo_codedeploy.types.trigger_config._deserialize_cbor(item))
     return out

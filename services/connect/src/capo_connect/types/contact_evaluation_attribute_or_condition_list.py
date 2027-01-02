@@ -11,13 +11,13 @@ ContactEvaluationAttributeOrConditionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactEvaluationAttributeOrConditionList) -> list:
+def _serialize_json(value: ContactEvaluationAttributeOrConditionList) -> list:
     import capo_connect.types.contact_evaluation_attribute_and_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.contact_evaluation_attribute_and_condition.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_and_condition._serialize_json(
                 item
             )
         )

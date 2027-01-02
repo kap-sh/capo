@@ -13,5 +13,5 @@ ApprovalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApprovalStatus:
+def _deserialize_json(data: str) -> ApprovalStatus:
     return cast(ApprovalStatus, data)

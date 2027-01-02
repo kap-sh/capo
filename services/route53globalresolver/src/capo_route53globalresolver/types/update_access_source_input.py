@@ -32,7 +32,7 @@ class UpdateAccessSourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessSourceInput) -> dict:
+def _serialize_json(value: UpdateAccessSourceInput) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateAccessSourceInput) -> dict:
         import capo_route53globalresolver.types.ip_address_type
 
         out["ipAddressType"] = (
-            capo_route53globalresolver.types.ip_address_type.serialize_json(
+            capo_route53globalresolver.types.ip_address_type._serialize_json(
                 value["ip_address_type"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateAccessSourceInput) -> dict:
     if "protocol" in value:
         import capo_route53globalresolver.types.dns_protocol
 
-        out["protocol"] = capo_route53globalresolver.types.dns_protocol.serialize_json(
+        out["protocol"] = capo_route53globalresolver.types.dns_protocol._serialize_json(
             value["protocol"]
         )
     return out

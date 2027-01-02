@@ -22,20 +22,22 @@ class KMSServerSideEncryptionIntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KMSServerSideEncryptionIntegrationConfig) -> dict:
+def _serialize_json(value: KMSServerSideEncryptionIntegrationConfig) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["KMSKeyId"] = value["kms_key_id"]
     if "opt_in_status" in value:
         import capo_devops_guru.types.opt_in_status
 
-        out["OptInStatus"] = capo_devops_guru.types.opt_in_status.serialize_json(
+        out["OptInStatus"] = capo_devops_guru.types.opt_in_status._serialize_json(
             value["opt_in_status"]
         )
     if "type" in value:
         import capo_devops_guru.types.server_side_encryption_type
 
-        out["Type"] = capo_devops_guru.types.server_side_encryption_type.serialize_json(
-            value["type"]
+        out["Type"] = (
+            capo_devops_guru.types.server_side_encryption_type._serialize_json(
+                value["type"]
+            )
         )
     return out

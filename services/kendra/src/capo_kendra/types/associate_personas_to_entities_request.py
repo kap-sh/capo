@@ -20,14 +20,14 @@ class AssociatePersonasToEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociatePersonasToEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociatePersonasToEntitiesRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.entity_persona_configuration_list
 
     out["Personas"] = (
-        capo_kendra.types.entity_persona_configuration_list.serialize_aws_json_1_1(
+        capo_kendra.types.entity_persona_configuration_list._serialize_aws_json_1_1(
             value["personas"]
         )
     )

@@ -17,12 +17,12 @@ class SetV2LoggingLevelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetV2LoggingLevelRequest) -> dict:
+def _serialize_json(value: SetV2LoggingLevelRequest) -> dict:
     out: dict = {}
     import capo_iot.types.log_target
 
-    out["logTarget"] = capo_iot.types.log_target.serialize_json(value["log_target"])
+    out["logTarget"] = capo_iot.types.log_target._serialize_json(value["log_target"])
     import capo_iot.types.log_level
 
-    out["logLevel"] = capo_iot.types.log_level.serialize_json(value["log_level"])
+    out["logLevel"] = capo_iot.types.log_level._serialize_json(value["log_level"])
     return out

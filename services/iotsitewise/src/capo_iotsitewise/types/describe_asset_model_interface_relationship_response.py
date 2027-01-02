@@ -22,7 +22,7 @@ class DescribeAssetModelInterfaceRelationshipResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetModelInterfaceRelationshipResponse:
+def _deserialize_json(data: dict) -> DescribeAssetModelInterfaceRelationshipResponse:
     out: DescribeAssetModelInterfaceRelationshipResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetModelId") is not None:
         out["asset_model_id"] = data["assetModelId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelInterfaceRelationshipRespo
         import capo_iotsitewise.types.property_mappings
 
         out["property_mappings"] = (
-            capo_iotsitewise.types.property_mappings.deserialize_json(
+            capo_iotsitewise.types.property_mappings._deserialize_json(
                 data["propertyMappings"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> DescribeAssetModelInterfaceRelationshipRespo
         import capo_iotsitewise.types.hierarchy_mappings
 
         out["hierarchy_mappings"] = (
-            capo_iotsitewise.types.hierarchy_mappings.deserialize_json(
+            capo_iotsitewise.types.hierarchy_mappings._deserialize_json(
                 data["hierarchyMappings"]
             )
         )

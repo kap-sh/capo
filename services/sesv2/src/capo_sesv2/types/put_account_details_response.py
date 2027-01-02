@@ -8,6 +8,6 @@ class PutAccountDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAccountDetailsResponse:
+def _deserialize_json(data: dict) -> PutAccountDetailsResponse:
     out: PutAccountDetailsResponse = {}  # type: ignore[typeddict-item]
     return out

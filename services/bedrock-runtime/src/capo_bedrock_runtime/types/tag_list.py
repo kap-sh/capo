@@ -9,10 +9,10 @@ TagList: TypeAlias = list["capo_bedrock_runtime.types.tag.Tag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagList) -> list:
+def _serialize_json(value: TagList) -> list:
     import capo_bedrock_runtime.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_runtime.types.tag.serialize_json(item))
+        out.append(capo_bedrock_runtime.types.tag._serialize_json(item))
     return out

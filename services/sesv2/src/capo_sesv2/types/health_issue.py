@@ -20,7 +20,7 @@ class HealthIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HealthIssue:
+def _deserialize_json(data: dict) -> HealthIssue:
     out: HealthIssue = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> HealthIssue:
         import capo_sesv2.types.recommendation_id_list
 
         out["recommendation_ids"] = (
-            capo_sesv2.types.recommendation_id_list.deserialize_json(
+            capo_sesv2.types.recommendation_id_list._deserialize_json(
                 data["RecommendationIds"]
             )
         )

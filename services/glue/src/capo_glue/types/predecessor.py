@@ -17,7 +17,7 @@ class Predecessor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Predecessor:
+def _deserialize_aws_json_1_1(data: dict) -> Predecessor:
     out: Predecessor = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:
         out["job_name"] = data["JobName"]

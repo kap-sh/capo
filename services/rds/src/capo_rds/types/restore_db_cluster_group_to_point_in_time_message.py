@@ -83,7 +83,7 @@ class RestoreDBClusterGroupToPointInTimeMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RestoreDBClusterGroupToPointInTimeMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -98,7 +98,7 @@ def serialize_query(
     if "member_cluster_provisioning_configuration" in value:
         import capo_rds.types.member_cluster_provisioning_configuration
 
-        capo_rds.types.member_cluster_provisioning_configuration.serialize_query(
+        capo_rds.types.member_cluster_provisioning_configuration._serialize_query(
             value["member_cluster_provisioning_configuration"],
             pairs,
             f"{key_prefix}MemberClusterProvisioningConfiguration",
@@ -106,7 +106,7 @@ def serialize_query(
     if "member_cluster_overrides" in value:
         import capo_rds.types.member_cluster_override_list
 
-        capo_rds.types.member_cluster_override_list.serialize_query(
+        capo_rds.types.member_cluster_override_list._serialize_query(
             value["member_cluster_overrides"],
             pairs,
             f"{key_prefix}MemberClusterOverrides",
@@ -156,7 +156,7 @@ def serialize_query(
     if "routing_endpoint_configuration" in value:
         import capo_rds.types.routing_endpoint_configuration
 
-        capo_rds.types.routing_endpoint_configuration.serialize_query(
+        capo_rds.types.routing_endpoint_configuration._serialize_query(
             value["routing_endpoint_configuration"],
             pairs,
             f"{key_prefix}RoutingEndpointConfiguration",
@@ -164,13 +164,13 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "admin_username" in value:
@@ -196,7 +196,7 @@ def serialize_query(
     if "restore_to_time" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["restore_to_time"], pairs, f"{key_prefix}RestoreToTime"
         )
     if "use_latest_restorable_time" in value:
@@ -208,7 +208,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: RestoreDBClusterGroupToPointInTimeMessage,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

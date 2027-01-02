@@ -33,7 +33,7 @@ class ListBlueprintsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBlueprintsRequest) -> dict:
+def _serialize_json(value: ListBlueprintsRequest) -> dict:
     out: dict = {}
     if "blueprint_arn" in value:
         out["blueprintArn"] = value["blueprint_arn"]
@@ -41,7 +41,7 @@ def serialize_json(value: ListBlueprintsRequest) -> dict:
         import capo_bedrock_data_automation.types.resource_owner
 
         out["resourceOwner"] = (
-            capo_bedrock_data_automation.types.resource_owner.serialize_json(
+            capo_bedrock_data_automation.types.resource_owner._serialize_json(
                 value["resource_owner"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: ListBlueprintsRequest) -> dict:
         import capo_bedrock_data_automation.types.blueprint_stage_filter
 
         out["blueprintStageFilter"] = (
-            capo_bedrock_data_automation.types.blueprint_stage_filter.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_stage_filter._serialize_json(
                 value["blueprint_stage_filter"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: ListBlueprintsRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_project_filter
 
         out["projectFilter"] = (
-            capo_bedrock_data_automation.types.data_automation_project_filter.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_filter._serialize_json(
                 value["project_filter"]
             )
         )

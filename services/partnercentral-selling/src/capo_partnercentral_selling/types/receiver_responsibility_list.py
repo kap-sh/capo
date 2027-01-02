@@ -11,20 +11,20 @@ ReceiverResponsibilityList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReceiverResponsibilityList) -> list:
+def _serialize_aws_json_1_0(value: ReceiverResponsibilityList) -> list:
     import capo_partnercentral_selling.types.receiver_responsibility
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.receiver_responsibility.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.receiver_responsibility._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ReceiverResponsibilityList:
+def _deserialize_aws_json_1_0(data: list) -> ReceiverResponsibilityList:
     import capo_partnercentral_selling.types.receiver_responsibility
 
     out: ReceiverResponsibilityList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ReceiverResponsibilityList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.receiver_responsibility.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.receiver_responsibility._deserialize_aws_json_1_0(
                 item
             )
         )

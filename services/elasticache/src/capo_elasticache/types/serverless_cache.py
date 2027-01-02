@@ -77,7 +77,7 @@ class ServerlessCache(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessCache:
+def _deserialize_query(el: Element) -> ServerlessCache:
     out: ServerlessCache = {}  # type: ignore[typeddict-item]
     child_serverless_cache_name = el.find("ServerlessCacheName")
     if child_serverless_cache_name is not None:
@@ -89,7 +89,7 @@ def deserialize_query(el: Element) -> ServerlessCache:
     if child_create_time is not None:
         import capo_elasticache.types.t_stamp
 
-        out["create_time"] = capo_elasticache.types.t_stamp.deserialize_query(
+        out["create_time"] = capo_elasticache.types.t_stamp._deserialize_query(
             child_create_time
         )
     child_status = el.find("Status")
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> ServerlessCache:
         import capo_elasticache.types.cache_usage_limits
 
         out["cache_usage_limits"] = (
-            capo_elasticache.types.cache_usage_limits.deserialize_query(
+            capo_elasticache.types.cache_usage_limits._deserialize_query(
                 child_cache_usage_limits
             )
         )
@@ -121,7 +121,7 @@ def deserialize_query(el: Element) -> ServerlessCache:
         import capo_elasticache.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_elasticache.types.storage_encryption_type.deserialize_query(
+            capo_elasticache.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -130,7 +130,7 @@ def deserialize_query(el: Element) -> ServerlessCache:
         import capo_elasticache.types.security_group_ids_list
 
         out["security_group_ids"] = (
-            capo_elasticache.types.security_group_ids_list.deserialize_query(
+            capo_elasticache.types.security_group_ids_list._deserialize_query(
                 child_security_group_ids
             )
         )
@@ -138,14 +138,14 @@ def deserialize_query(el: Element) -> ServerlessCache:
     if child_endpoint is not None:
         import capo_elasticache.types.endpoint
 
-        out["endpoint"] = capo_elasticache.types.endpoint.deserialize_query(
+        out["endpoint"] = capo_elasticache.types.endpoint._deserialize_query(
             child_endpoint
         )
     child_reader_endpoint = el.find("ReaderEndpoint")
     if child_reader_endpoint is not None:
         import capo_elasticache.types.endpoint
 
-        out["reader_endpoint"] = capo_elasticache.types.endpoint.deserialize_query(
+        out["reader_endpoint"] = capo_elasticache.types.endpoint._deserialize_query(
             child_reader_endpoint
         )
     child_arn = el.find("ARN")
@@ -158,7 +158,7 @@ def deserialize_query(el: Element) -> ServerlessCache:
     if child_subnet_ids is not None:
         import capo_elasticache.types.subnet_ids_list
 
-        out["subnet_ids"] = capo_elasticache.types.subnet_ids_list.deserialize_query(
+        out["subnet_ids"] = capo_elasticache.types.subnet_ids_list._deserialize_query(
             child_subnet_ids
         )
     child_snapshot_retention_limit = el.find("SnapshotRetentionLimit")
@@ -171,7 +171,7 @@ def deserialize_query(el: Element) -> ServerlessCache:
     if child_network_type is not None:
         import capo_elasticache.types.network_type
 
-        out["network_type"] = capo_elasticache.types.network_type.deserialize_query(
+        out["network_type"] = capo_elasticache.types.network_type._deserialize_query(
             child_network_type
         )
     child_connection_type = el.find("ConnectionType")
@@ -179,7 +179,7 @@ def deserialize_query(el: Element) -> ServerlessCache:
         import capo_elasticache.types.connection_type
 
         out["connection_type"] = (
-            capo_elasticache.types.connection_type.deserialize_query(
+            capo_elasticache.types.connection_type._deserialize_query(
                 child_connection_type
             )
         )
@@ -187,14 +187,16 @@ def deserialize_query(el: Element) -> ServerlessCache:
     if child_migration is not None:
         import capo_elasticache.types.migration_summary
 
-        out["migration"] = capo_elasticache.types.migration_summary.deserialize_query(
+        out["migration"] = capo_elasticache.types.migration_summary._deserialize_query(
             child_migration
         )
     child_integrations = el.find("Integrations")
     if child_integrations is not None:
         import capo_elasticache.types.integration_list
 
-        out["integrations"] = capo_elasticache.types.integration_list.deserialize_query(
-            child_integrations
+        out["integrations"] = (
+            capo_elasticache.types.integration_list._deserialize_query(
+                child_integrations
+            )
         )
     return out

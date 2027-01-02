@@ -40,31 +40,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_dynamodb.errors.internal_server_error.InternalServerError.from_aws_json_1_0(
+            raise capo_dynamodb.errors.internal_server_error.InternalServerError._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidEndpointException":
-            raise capo_dynamodb.errors.invalid_endpoint_exception.InvalidEndpointException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.invalid_endpoint_exception.InvalidEndpointException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_dynamodb.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "RequestLimitExceeded":
-            raise capo_dynamodb.errors.request_limit_exceeded.RequestLimitExceeded.from_aws_json_1_0(
+            raise capo_dynamodb.errors.request_limit_exceeded.RequestLimitExceeded._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_dynamodb.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_dynamodb.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "TransactionCanceledException":
-            raise capo_dynamodb.errors.transaction_canceled_exception.TransactionCanceledException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.transaction_canceled_exception.TransactionCanceledException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.transact_get_items_output.TransactGetItemsOutput:
     out: capo_dynamodb.types.transact_get_items_output.TransactGetItemsOutput = (
-        capo_dynamodb.types.transact_get_items_output.deserialize_aws_json_1_0(
+        capo_dynamodb.types.transact_get_items_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.transact_get_items_output.TransactGetItemsOutput:
     out: capo_dynamodb.types.transact_get_items_output.TransactGetItemsOutput = (
-        capo_dynamodb.types.transact_get_items_output.deserialize_aws_json_1_0(
+        capo_dynamodb.types.transact_get_items_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -143,7 +143,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DynamoDB_20120810.TransactGetItems"
     body: bytes | None = json.dumps(
-        capo_dynamodb.types.transact_get_items_input.serialize_aws_json_1_0(input_),
+        capo_dynamodb.types.transact_get_items_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

@@ -25,12 +25,12 @@ class ListEntitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntitiesRequest) -> dict:
+def _serialize_json(value: ListEntitiesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_iottwinmaker.types.list_entities_filters
 
-        out["filters"] = capo_iottwinmaker.types.list_entities_filters.serialize_json(
+        out["filters"] = capo_iottwinmaker.types.list_entities_filters._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

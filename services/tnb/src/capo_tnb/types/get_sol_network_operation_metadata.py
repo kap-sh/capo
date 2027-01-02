@@ -32,19 +32,19 @@ class GetSolNetworkOperationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolNetworkOperationMetadata:
+def _deserialize_json(data: dict) -> GetSolNetworkOperationMetadata:
     out: GetSolNetworkOperationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("updateNsMetadata") is not None:
         import capo_tnb.types.update_ns_metadata
 
-        out["update_ns_metadata"] = capo_tnb.types.update_ns_metadata.deserialize_json(
+        out["update_ns_metadata"] = capo_tnb.types.update_ns_metadata._deserialize_json(
             data["updateNsMetadata"]
         )
     if data.get("modifyVnfInfoMetadata") is not None:
         import capo_tnb.types.modify_vnf_info_metadata
 
         out["modify_vnf_info_metadata"] = (
-            capo_tnb.types.modify_vnf_info_metadata.deserialize_json(
+            capo_tnb.types.modify_vnf_info_metadata._deserialize_json(
                 data["modifyVnfInfoMetadata"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetSolNetworkOperationMetadata:
         import capo_tnb.types.instantiate_metadata
 
         out["instantiate_metadata"] = (
-            capo_tnb.types.instantiate_metadata.deserialize_json(
+            capo_tnb.types.instantiate_metadata._deserialize_json(
                 data["instantiateMetadata"]
             )
         )

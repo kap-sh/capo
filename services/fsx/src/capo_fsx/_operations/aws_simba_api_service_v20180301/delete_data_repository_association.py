@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_fsx.errors.bad_request.BadRequest.from_aws_json_1_1(
+            raise capo_fsx.errors.bad_request.BadRequest._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DataRepositoryAssociationNotFound":
-            raise capo_fsx.errors.data_repository_association_not_found.DataRepositoryAssociationNotFound.from_aws_json_1_1(
+            raise capo_fsx.errors.data_repository_association_not_found.DataRepositoryAssociationNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IncompatibleParameterError":
-            raise capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError.from_aws_json_1_1(
+            raise capo_fsx.errors.incompatible_parameter_error.IncompatibleParameterError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_fsx.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_fsx.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceLimitExceeded":
-            raise capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded.from_aws_json_1_1(
+            raise capo_fsx.errors.service_limit_exceeded.ServiceLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.delete_data_repository_association_response.DeleteDataRepositoryAssociationResponse:
-    out: capo_fsx.types.delete_data_repository_association_response.DeleteDataRepositoryAssociationResponse = capo_fsx.types.delete_data_repository_association_response.deserialize_aws_json_1_1(
+    out: capo_fsx.types.delete_data_repository_association_response.DeleteDataRepositoryAssociationResponse = capo_fsx.types.delete_data_repository_association_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_fsx.types.delete_data_repository_association_response.DeleteDataRepositoryAssociationResponse:
-    out: capo_fsx.types.delete_data_repository_association_response.DeleteDataRepositoryAssociationResponse = capo_fsx.types.delete_data_repository_association_response.deserialize_aws_json_1_1(
+    out: capo_fsx.types.delete_data_repository_association_response.DeleteDataRepositoryAssociationResponse = capo_fsx.types.delete_data_repository_association_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -122,7 +122,7 @@ def build_request(
         "AWSSimbaAPIService_v20180301.DeleteDataRepositoryAssociation"
     )
     body: bytes | None = json.dumps(
-        capo_fsx.types.delete_data_repository_association_request.serialize_aws_json_1_1(
+        capo_fsx.types.delete_data_repository_association_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

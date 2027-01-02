@@ -22,12 +22,12 @@ class DescribeResourcePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeResourcePermissionsResponse:
+def _deserialize_json(data: dict) -> DescribeResourcePermissionsResponse:
     out: DescribeResourcePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoleType") is not None:
         import capo_quicksight.types.service_role_type
 
-        out["role_type"] = capo_quicksight.types.service_role_type.deserialize_json(
+        out["role_type"] = capo_quicksight.types.service_role_type._deserialize_json(
             data["RoleType"]
         )
     if data.get("CustomerManagedRoleArn") is not None:

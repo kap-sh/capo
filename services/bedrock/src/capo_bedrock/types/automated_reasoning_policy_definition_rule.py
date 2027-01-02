@@ -22,7 +22,7 @@ class AutomatedReasoningPolicyDefinitionRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyDefinitionRule) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyDefinitionRule) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["expression"] = value["expression"]
@@ -31,7 +31,7 @@ def serialize_json(value: AutomatedReasoningPolicyDefinitionRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionRule:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionRule:
     out: AutomatedReasoningPolicyDefinitionRule = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyDefinitionRule:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyDefinitionRule) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyDefinitionRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expression" in value:
         out["expression"] = "*** Sensitive Data Redacted ***"

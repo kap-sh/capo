@@ -18,20 +18,20 @@ class VpcDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcDescription:
+def _deserialize_json(data: dict) -> VpcDescription:
     out: VpcDescription = {}  # type: ignore[typeddict-item]
     if data.get("securityGroups") is not None:
         import capo_kafkaconnect.types.__list_of__string
 
         out["security_groups"] = (
-            capo_kafkaconnect.types.__list_of__string.deserialize_json(
+            capo_kafkaconnect.types.__list_of__string._deserialize_json(
                 data["securityGroups"]
             )
         )
     if data.get("subnets") is not None:
         import capo_kafkaconnect.types.__list_of__string
 
-        out["subnets"] = capo_kafkaconnect.types.__list_of__string.deserialize_json(
+        out["subnets"] = capo_kafkaconnect.types.__list_of__string._deserialize_json(
             data["subnets"]
         )
     return out

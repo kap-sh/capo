@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CustomKeyStoreNotFoundException":
-            raise capo_kms.errors.custom_key_store_not_found_exception.CustomKeyStoreNotFoundException.from_aws_json_1_1(
+            raise capo_kms.errors.custom_key_store_not_found_exception.CustomKeyStoreNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidMarkerException":
-            raise capo_kms.errors.invalid_marker_exception.InvalidMarkerException.from_aws_json_1_1(
+            raise capo_kms.errors.invalid_marker_exception.InvalidMarkerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "KMSInternalException":
-            raise capo_kms.errors.kms_internal_exception.KMSInternalException.from_aws_json_1_1(
+            raise capo_kms.errors.kms_internal_exception.KMSInternalException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.describe_custom_key_stores_response.DescribeCustomKeyStoresResponse:
-    out: capo_kms.types.describe_custom_key_stores_response.DescribeCustomKeyStoresResponse = capo_kms.types.describe_custom_key_stores_response.deserialize_aws_json_1_1(
+    out: capo_kms.types.describe_custom_key_stores_response.DescribeCustomKeyStoresResponse = capo_kms.types.describe_custom_key_stores_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kms.types.describe_custom_key_stores_response.DescribeCustomKeyStoresResponse:
-    out: capo_kms.types.describe_custom_key_stores_response.DescribeCustomKeyStoresResponse = capo_kms.types.describe_custom_key_stores_response.deserialize_aws_json_1_1(
+    out: capo_kms.types.describe_custom_key_stores_response.DescribeCustomKeyStoresResponse = capo_kms.types.describe_custom_key_stores_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "TrentService.DescribeCustomKeyStores"
     body: bytes | None = json.dumps(
-        capo_kms.types.describe_custom_key_stores_request.serialize_aws_json_1_1(
+        capo_kms.types.describe_custom_key_stores_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

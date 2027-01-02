@@ -11,18 +11,18 @@ PIIEntityTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PIIEntityTypes) -> list:
+def _serialize_json(value: PIIEntityTypes) -> list:
     import capo_bedrock_data_automation.types.pii_entity_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.pii_entity_type.serialize_json(item)
+            capo_bedrock_data_automation.types.pii_entity_type._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> PIIEntityTypes:
+def _deserialize_json(data: list) -> PIIEntityTypes:
     import capo_bedrock_data_automation.types.pii_entity_type
 
     out: PIIEntityTypes = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> PIIEntityTypes:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.pii_entity_type.deserialize_json(item)
+            capo_bedrock_data_automation.types.pii_entity_type._deserialize_json(item)
         )
     return out

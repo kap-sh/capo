@@ -11,20 +11,20 @@ AcmeAccountList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AcmeAccountList:
+def _deserialize_aws_json_1_1(data: list) -> AcmeAccountList:
     import capo_acm.types.acme_account_summary
 
     out: AcmeAccountList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm.types.acme_account_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_acm.types.acme_account_summary._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: AcmeAccountList) -> list[Any]:
+def _redact_sensitive(value: AcmeAccountList) -> list[Any]:
     import capo_acm.types.acme_account_summary
 
     return [
-        capo_acm.types.acme_account_summary.redact_sensitive(item) for item in value
+        capo_acm.types.acme_account_summary._redact_sensitive(item) for item in value
     ]

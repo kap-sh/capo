@@ -34,12 +34,12 @@ AutoMLProblemTypeResolvedAttributes: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeResolvedAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeResolvedAttributes:
     if data.get("TabularResolvedAttributes") is not None:
         import capo_sagemaker.types.tabular_resolved_attributes
 
         return {
-            "TabularResolvedAttributes": capo_sagemaker.types.tabular_resolved_attributes.deserialize_aws_json_1_1(
+            "TabularResolvedAttributes": capo_sagemaker.types.tabular_resolved_attributes._deserialize_aws_json_1_1(
                 data["TabularResolvedAttributes"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoMLProblemTypeResolvedAttributes:
         import capo_sagemaker.types.text_generation_resolved_attributes
 
         return {
-            "TextGenerationResolvedAttributes": capo_sagemaker.types.text_generation_resolved_attributes.deserialize_aws_json_1_1(
+            "TextGenerationResolvedAttributes": capo_sagemaker.types.text_generation_resolved_attributes._deserialize_aws_json_1_1(
                 data["TextGenerationResolvedAttributes"]
             )
         }

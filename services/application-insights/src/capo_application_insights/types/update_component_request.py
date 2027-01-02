@@ -30,7 +30,7 @@ class UpdateComponentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateComponentRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateComponentRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: UpdateComponentRequest) -> dict:
         import capo_application_insights.types.resource_list
 
         out["ResourceList"] = (
-            capo_application_insights.types.resource_list.serialize_aws_json_1_1(
+            capo_application_insights.types.resource_list._serialize_aws_json_1_1(
                 value["resource_list"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: UpdateComponentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateComponentRequest) -> dict:
+def _serialize_cbor(value: UpdateComponentRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     out["ComponentName"] = value["component_name"]
@@ -58,7 +58,7 @@ def serialize_cbor(value: UpdateComponentRequest) -> dict:
         import capo_application_insights.types.resource_list
 
         out["ResourceList"] = (
-            capo_application_insights.types.resource_list.serialize_cbor(
+            capo_application_insights.types.resource_list._serialize_cbor(
                 value["resource_list"]
             )
         )

@@ -9,7 +9,7 @@ class AgenticRetrieveCitationReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveCitationReference:
+def _deserialize_json(data: dict) -> AgenticRetrieveCitationReference:
     out: AgenticRetrieveCitationReference = {}  # type: ignore[typeddict-item]
     if data.get("resultIndex") is not None:
         out["result_index"] = data["resultIndex"]

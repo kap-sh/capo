@@ -11,7 +11,7 @@ CostCategoryProcessingStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CostCategoryProcessingStatusList:
+def _deserialize_aws_json_1_1(data: list) -> CostCategoryProcessingStatusList:
     import capo_cost_explorer.types.cost_category_processing_status
 
     out: CostCategoryProcessingStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CostCategoryProcessingStatusList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_category_processing_status.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_processing_status._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -21,13 +21,13 @@ class ComparisonConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComparisonConfiguration) -> dict:
+def _serialize_json(value: ComparisonConfiguration) -> dict:
     out: dict = {}
     if "comparison_method" in value:
         import capo_quicksight.types.comparison_method
 
         out["ComparisonMethod"] = (
-            capo_quicksight.types.comparison_method.serialize_json(
+            capo_quicksight.types.comparison_method._serialize_json(
                 value["comparison_method"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ComparisonConfiguration) -> dict:
         import capo_quicksight.types.comparison_format_configuration
 
         out["ComparisonFormat"] = (
-            capo_quicksight.types.comparison_format_configuration.serialize_json(
+            capo_quicksight.types.comparison_format_configuration._serialize_json(
                 value["comparison_format"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComparisonConfiguration:
+def _deserialize_json(data: dict) -> ComparisonConfiguration:
     out: ComparisonConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ComparisonMethod") is not None:
         import capo_quicksight.types.comparison_method
 
         out["comparison_method"] = (
-            capo_quicksight.types.comparison_method.deserialize_json(
+            capo_quicksight.types.comparison_method._deserialize_json(
                 data["ComparisonMethod"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> ComparisonConfiguration:
         import capo_quicksight.types.comparison_format_configuration
 
         out["comparison_format"] = (
-            capo_quicksight.types.comparison_format_configuration.deserialize_json(
+            capo_quicksight.types.comparison_format_configuration._deserialize_json(
                 data["ComparisonFormat"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ComparisonConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ComparisonConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comparison_format" in value:
         import capo_quicksight.types.comparison_format_configuration
 
         out["comparison_format"] = (
-            capo_quicksight.types.comparison_format_configuration.redact_sensitive(
+            capo_quicksight.types.comparison_format_configuration._redact_sensitive(
                 value["comparison_format"]
             )
         )

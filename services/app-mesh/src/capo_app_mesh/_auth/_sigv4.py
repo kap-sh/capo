@@ -409,7 +409,7 @@ class EventStreamIterator(AnyIterator[bytes]):
     """Sign a request event stream, one frame per event.
 
     Wraps an iterator of encoded event messages (as produced by the generated
-    ``serialize_event_*`` functions). Each event becomes the payload of an
+    ``_serialize_event_*`` functions). Each event becomes the payload of an
     outer message carrying ``:date`` and ``:chunk-signature`` headers, the
     signature chained from the previous frame's and seeded by the request's
     ``Authorization`` signature. Once the events are exhausted, one empty

@@ -15,21 +15,21 @@ class CreateAppResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAppResult:
+def _deserialize_json(data: dict) -> CreateAppResult:
     out: CreateAppResult = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:
         import capo_amplify.types.app
 
-        out["app"] = capo_amplify.types.app.deserialize_json(data["app"])
+        out["app"] = capo_amplify.types.app._deserialize_json(data["app"])
     else:
         raise DeserializationError("CreateAppResult.app required")
     return out
 
 
-def redact_sensitive(value: CreateAppResult) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAppResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app" in value:
         import capo_amplify.types.app
 
-        out["app"] = capo_amplify.types.app.redact_sensitive(value["app"])
+        out["app"] = capo_amplify.types.app._redact_sensitive(value["app"])
     return out

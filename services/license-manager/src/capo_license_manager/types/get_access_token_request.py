@@ -19,14 +19,14 @@ class GetAccessTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccessTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAccessTokenRequest) -> dict:
     out: dict = {}
     out["Token"] = value["token"]
     if "token_properties" in value:
         import capo_license_manager.types.max_size3_string_list
 
         out["TokenProperties"] = (
-            capo_license_manager.types.max_size3_string_list.serialize_aws_json_1_1(
+            capo_license_manager.types.max_size3_string_list._serialize_aws_json_1_1(
                 value["token_properties"]
             )
         )

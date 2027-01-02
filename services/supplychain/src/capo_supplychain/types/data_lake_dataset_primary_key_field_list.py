@@ -11,20 +11,20 @@ DataLakeDatasetPrimaryKeyFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDatasetPrimaryKeyFieldList) -> list:
+def _serialize_json(value: DataLakeDatasetPrimaryKeyFieldList) -> list:
     import capo_supplychain.types.data_lake_dataset_primary_key_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_supplychain.types.data_lake_dataset_primary_key_field.serialize_json(
+            capo_supplychain.types.data_lake_dataset_primary_key_field._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> DataLakeDatasetPrimaryKeyFieldList:
+def _deserialize_json(data: list) -> DataLakeDatasetPrimaryKeyFieldList:
     import capo_supplychain.types.data_lake_dataset_primary_key_field
 
     out: DataLakeDatasetPrimaryKeyFieldList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> DataLakeDatasetPrimaryKeyFieldList:
         if item is None:
             continue
         out.append(
-            capo_supplychain.types.data_lake_dataset_primary_key_field.deserialize_json(
+            capo_supplychain.types.data_lake_dataset_primary_key_field._deserialize_json(
                 item
             )
         )

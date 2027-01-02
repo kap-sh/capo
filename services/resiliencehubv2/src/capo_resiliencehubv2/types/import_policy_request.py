@@ -34,7 +34,7 @@ class ImportPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportPolicyRequest) -> dict:
+def _serialize_json(value: ImportPolicyRequest) -> dict:
     out: dict = {}
     out["v1PolicyArn"] = value["v1_policy_arn"]
     if "kms_key_id" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: ImportPolicyRequest) -> dict:
         import capo_resiliencehubv2.types.availability_slo
 
         out["availabilitySlo"] = (
-            capo_resiliencehubv2.types.availability_slo.serialize_json(
+            capo_resiliencehubv2.types.availability_slo._serialize_json(
                 value["availability_slo"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: ImportPolicyRequest) -> dict:
         import capo_resiliencehubv2.types.multi_az_disaster_recovery_approach
 
         out["multiAzDisasterRecoveryApproach"] = (
-            capo_resiliencehubv2.types.multi_az_disaster_recovery_approach.serialize_json(
+            capo_resiliencehubv2.types.multi_az_disaster_recovery_approach._serialize_json(
                 value["multi_az_disaster_recovery_approach"]
             )
         )
@@ -59,20 +59,20 @@ def serialize_json(value: ImportPolicyRequest) -> dict:
         import capo_resiliencehubv2.types.multi_region_disaster_recovery_approach
 
         out["multiRegionDisasterRecoveryApproach"] = (
-            capo_resiliencehubv2.types.multi_region_disaster_recovery_approach.serialize_json(
+            capo_resiliencehubv2.types.multi_region_disaster_recovery_approach._serialize_json(
                 value["multi_region_disaster_recovery_approach"]
             )
         )
     if "tags" in value:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: ImportPolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportPolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

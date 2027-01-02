@@ -9,7 +9,7 @@ ResultRows: TypeAlias = list["capo_cloudwatch_logs.types.result_field.ResultFiel
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResultRows:
+def _deserialize_aws_json_1_1(data: list) -> ResultRows:
     import capo_cloudwatch_logs.types.result_field
 
     out: ResultRows = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> ResultRows:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.result_field.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.result_field._deserialize_aws_json_1_1(item)
         )
     return out

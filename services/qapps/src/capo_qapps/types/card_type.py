@@ -12,9 +12,9 @@ CardType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardType) -> str:
+def _serialize_json(value: CardType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CardType:
+def _deserialize_json(data: str) -> CardType:
     return cast(CardType, data)

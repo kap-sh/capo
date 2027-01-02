@@ -16,7 +16,7 @@ StructuredDataSource: TypeAlias = StructuredDataSourceJsonMember | UnknownUnionM
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StructuredDataSource) -> dict:
+def _serialize_aws_json_1_0(value: StructuredDataSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StructuredDataSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: StructuredDataSource) -> dict:
         raise SerializationError("StructuredDataSource: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> StructuredDataSource:
+def _deserialize_aws_json_1_0(data: dict) -> StructuredDataSource:
     if data.get("json") is not None:
         return {"json": data["json"]}
     else:

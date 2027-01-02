@@ -51,7 +51,7 @@ class StartChildWorkflowExecutionInitiatedEventAttributes(TypedDict, closed=True
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> StartChildWorkflowExecutionInitiatedEventAttributes:
     out: StartChildWorkflowExecutionInitiatedEventAttributes = {}  # type: ignore[typeddict-item]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(
     if data.get("workflowType") is not None:
         import capo_swf.types.workflow_type
 
-        out["workflow_type"] = capo_swf.types.workflow_type.deserialize_aws_json_1_0(
+        out["workflow_type"] = capo_swf.types.workflow_type._deserialize_aws_json_1_0(
             data["workflowType"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(
     if data.get("taskList") is not None:
         import capo_swf.types.task_list
 
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
+        out["task_list"] = capo_swf.types.task_list._deserialize_aws_json_1_0(
             data["taskList"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(
     if data.get("childPolicy") is not None:
         import capo_swf.types.child_policy
 
-        out["child_policy"] = capo_swf.types.child_policy.deserialize_aws_json_1_0(
+        out["child_policy"] = capo_swf.types.child_policy._deserialize_aws_json_1_0(
             data["childPolicy"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(
     if data.get("tagList") is not None:
         import capo_swf.types.tag_list
 
-        out["tag_list"] = capo_swf.types.tag_list.deserialize_aws_json_1_0(
+        out["tag_list"] = capo_swf.types.tag_list._deserialize_aws_json_1_0(
             data["tagList"]
         )
     if data.get("lambdaRole") is not None:

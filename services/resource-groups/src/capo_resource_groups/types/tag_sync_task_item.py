@@ -44,7 +44,7 @@ class TagSyncTaskItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagSyncTaskItem:
+def _deserialize_json(data: dict) -> TagSyncTaskItem:
     out: TagSyncTaskItem = {}  # type: ignore[typeddict-item]
     if data.get("GroupArn") is not None:
         out["group_arn"] = data["GroupArn"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> TagSyncTaskItem:
         import capo_resource_groups.types.resource_query
 
         out["resource_query"] = (
-            capo_resource_groups.types.resource_query.deserialize_json(
+            capo_resource_groups.types.resource_query._deserialize_json(
                 data["ResourceQuery"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> TagSyncTaskItem:
         import capo_resource_groups.types.tag_sync_task_status
 
         out["status"] = (
-            capo_resource_groups.types.tag_sync_task_status.deserialize_json(
+            capo_resource_groups.types.tag_sync_task_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> TagSyncTaskItem:
     if data.get("CreatedAt") is not None:
         import capo_resource_groups.types.timestamp
 
-        out["created_at"] = capo_resource_groups.types.timestamp.deserialize_json(
+        out["created_at"] = capo_resource_groups.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     return out

@@ -19,7 +19,7 @@ class DescribeRecommendationLimitationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRecommendationLimitationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRecommendationLimitationsResponse:
     out: DescribeRecommendationLimitationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRecommendationLimitationsRes
         import capo_database_migration_service.types.limitation_list
 
         out["limitations"] = (
-            capo_database_migration_service.types.limitation_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.limitation_list._deserialize_aws_json_1_1(
                 data["Limitations"]
             )
         )

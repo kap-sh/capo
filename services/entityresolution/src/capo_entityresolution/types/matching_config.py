@@ -9,14 +9,14 @@ class MatchingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchingConfig) -> dict:
+def _serialize_json(value: MatchingConfig) -> dict:
     out: dict = {}
     if "enable_transitive_matching" in value:
         out["enableTransitiveMatching"] = value["enable_transitive_matching"]
     return out
 
 
-def deserialize_json(data: dict) -> MatchingConfig:
+def _deserialize_json(data: dict) -> MatchingConfig:
     out: MatchingConfig = {}  # type: ignore[typeddict-item]
     if data.get("enableTransitiveMatching") is not None:
         out["enable_transitive_matching"] = data["enableTransitiveMatching"]

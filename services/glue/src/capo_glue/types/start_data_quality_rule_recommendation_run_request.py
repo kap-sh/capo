@@ -43,11 +43,13 @@ class StartDataQualityRuleRecommendationRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDataQualityRuleRecommendationRunRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: StartDataQualityRuleRecommendationRunRequest,
+) -> dict:
     out: dict = {}
     import capo_glue.types.data_source
 
-    out["DataSource"] = capo_glue.types.data_source.serialize_aws_json_1_1(
+    out["DataSource"] = capo_glue.types.data_source._serialize_aws_json_1_1(
         value["data_source"]
     )
     out["Role"] = value["role"]
@@ -67,7 +69,7 @@ def serialize_aws_json_1_1(value: StartDataQualityRuleRecommendationRunRequest) 
         import capo_glue.types.data_quality_rule_recommendation_run_additional_run_options
 
         out["AdditionalRunOptions"] = (
-            capo_glue.types.data_quality_rule_recommendation_run_additional_run_options.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_recommendation_run_additional_run_options._serialize_aws_json_1_1(
                 value["additional_run_options"]
             )
         )
@@ -75,7 +77,7 @@ def serialize_aws_json_1_1(value: StartDataQualityRuleRecommendationRunRequest) 
         import capo_glue.types.recommendation_mode
 
         out["RecommendationMode"] = (
-            capo_glue.types.recommendation_mode.serialize_aws_json_1_1(
+            capo_glue.types.recommendation_mode._serialize_aws_json_1_1(
                 value["recommendation_mode"]
             )
         )

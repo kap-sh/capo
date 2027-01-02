@@ -11,7 +11,7 @@ CertificateValidationRecordList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> CertificateValidationRecordList:
+def _deserialize_aws_json_1_0(data: list) -> CertificateValidationRecordList:
     import capo_apprunner.types.certificate_validation_record
 
     out: CertificateValidationRecordList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> CertificateValidationRecordList:
         if item is None:
             continue
         out.append(
-            capo_apprunner.types.certificate_validation_record.deserialize_aws_json_1_0(
+            capo_apprunner.types.certificate_validation_record._deserialize_aws_json_1_0(
                 item
             )
         )

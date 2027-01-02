@@ -18,6 +18,6 @@ class DescribeChannelModeratorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeChannelModeratorRequest) -> dict:
+def _serialize_json(value: DescribeChannelModeratorRequest) -> dict:
     out: dict = {}
     return out

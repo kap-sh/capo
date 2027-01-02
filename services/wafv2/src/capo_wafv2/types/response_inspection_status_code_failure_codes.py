@@ -11,9 +11,9 @@ ResponseInspectionStatusCodeFailureCodes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseInspectionStatusCodeFailureCodes) -> list:
+def _serialize_aws_json_1_1(value: ResponseInspectionStatusCodeFailureCodes) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ResponseInspectionStatusCodeFailureCodes:
+def _deserialize_aws_json_1_1(data: list) -> ResponseInspectionStatusCodeFailureCodes:
     return [item for item in data if item is not None]

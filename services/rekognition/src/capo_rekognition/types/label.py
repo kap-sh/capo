@@ -29,7 +29,7 @@ class Label(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Label:
+def _deserialize_aws_json_1_1(data: dict) -> Label:
     out: Label = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -38,26 +38,26 @@ def deserialize_aws_json_1_1(data: dict) -> Label:
     if data.get("Instances") is not None:
         import capo_rekognition.types.instances
 
-        out["instances"] = capo_rekognition.types.instances.deserialize_aws_json_1_1(
+        out["instances"] = capo_rekognition.types.instances._deserialize_aws_json_1_1(
             data["Instances"]
         )
     if data.get("Parents") is not None:
         import capo_rekognition.types.parents
 
-        out["parents"] = capo_rekognition.types.parents.deserialize_aws_json_1_1(
+        out["parents"] = capo_rekognition.types.parents._deserialize_aws_json_1_1(
             data["Parents"]
         )
     if data.get("Aliases") is not None:
         import capo_rekognition.types.label_aliases
 
-        out["aliases"] = capo_rekognition.types.label_aliases.deserialize_aws_json_1_1(
+        out["aliases"] = capo_rekognition.types.label_aliases._deserialize_aws_json_1_1(
             data["Aliases"]
         )
     if data.get("Categories") is not None:
         import capo_rekognition.types.label_categories
 
         out["categories"] = (
-            capo_rekognition.types.label_categories.deserialize_aws_json_1_1(
+            capo_rekognition.types.label_categories._deserialize_aws_json_1_1(
                 data["Categories"]
             )
         )

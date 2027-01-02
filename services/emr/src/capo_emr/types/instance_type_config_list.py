@@ -11,10 +11,10 @@ InstanceTypeConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceTypeConfigList) -> list:
+def _serialize_aws_json_1_1(value: InstanceTypeConfigList) -> list:
     import capo_emr.types.instance_type_config
 
     out: list = []
     for item in value:
-        out.append(capo_emr.types.instance_type_config.serialize_aws_json_1_1(item))
+        out.append(capo_emr.types.instance_type_config._serialize_aws_json_1_1(item))
     return out

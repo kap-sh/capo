@@ -10,9 +10,9 @@ ComputeEnvironments: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeEnvironments) -> str:
+def _serialize_json(value: ComputeEnvironments) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ComputeEnvironments:
+def _deserialize_json(data: str) -> ComputeEnvironments:
     return cast(ComputeEnvironments, data)

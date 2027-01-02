@@ -32,7 +32,7 @@ AppSourceConfigRequest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppSourceConfigRequest) -> dict:
+def _serialize_json(value: AppSourceConfigRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AppSourceConfigRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: AppSourceConfigRequest) -> dict:
         import capo_amplifygen3.types.app_git_hub_source_request
 
         return {
-            "GitHubSource": capo_amplifygen3.types.app_git_hub_source_request.serialize_json(
+            "GitHubSource": capo_amplifygen3.types.app_git_hub_source_request._serialize_json(
                 value["GitHubSource"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: AppSourceConfigRequest) -> dict:
         import capo_amplifygen3.types.app_git_lab_source_request
 
         return {
-            "GitLabSource": capo_amplifygen3.types.app_git_lab_source_request.serialize_json(
+            "GitLabSource": capo_amplifygen3.types.app_git_lab_source_request._serialize_json(
                 value["GitLabSource"]
             )
         }

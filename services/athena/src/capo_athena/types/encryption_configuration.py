@@ -17,11 +17,11 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfiguration) -> dict:
+def _serialize_json(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_athena.types.encryption_option
 
-    out["EncryptionOption"] = capo_athena.types.encryption_option.serialize_json(
+    out["EncryptionOption"] = capo_athena.types.encryption_option._serialize_json(
         value["encryption_option"]
     )
     if "kms_key" in value:
@@ -29,13 +29,15 @@ def serialize_json(value: EncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionConfiguration:
+def _deserialize_json(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionOption") is not None:
         import capo_athena.types.encryption_option
 
-        out["encryption_option"] = capo_athena.types.encryption_option.deserialize_json(
-            data["EncryptionOption"]
+        out["encryption_option"] = (
+            capo_athena.types.encryption_option._deserialize_json(
+                data["EncryptionOption"]
+            )
         )
     else:
         import typing

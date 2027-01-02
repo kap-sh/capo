@@ -17,6 +17,6 @@ class DeleteSecurityGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSecurityGroupRequest) -> dict:
+def _serialize_json(value: DeleteSecurityGroupRequest) -> dict:
     out: dict = {}
     return out

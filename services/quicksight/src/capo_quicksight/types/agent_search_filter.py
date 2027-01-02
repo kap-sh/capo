@@ -23,20 +23,20 @@ class AgentSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentSearchFilter) -> dict:
+def _serialize_json(value: AgentSearchFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_quicksight.types.agent_ownership_filter_attribute
 
         out["Name"] = (
-            capo_quicksight.types.agent_ownership_filter_attribute.serialize_json(
+            capo_quicksight.types.agent_ownership_filter_attribute._serialize_json(
                 value["name"]
             )
         )
     if "operator" in value:
         import capo_quicksight.types.comparison_operator
 
-        out["Operator"] = capo_quicksight.types.comparison_operator.serialize_json(
+        out["Operator"] = capo_quicksight.types.comparison_operator._serialize_json(
             value["operator"]
         )
     if "value" in value:

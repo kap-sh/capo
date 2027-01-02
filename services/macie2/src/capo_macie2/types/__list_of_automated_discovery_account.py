@@ -11,12 +11,14 @@ __listOfAutomatedDiscoveryAccount: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAutomatedDiscoveryAccount:
+def _deserialize_json(data: list) -> __listOfAutomatedDiscoveryAccount:
     import capo_macie2.types.automated_discovery_account
 
     out: __listOfAutomatedDiscoveryAccount = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.automated_discovery_account.deserialize_json(item))
+        out.append(
+            capo_macie2.types.automated_discovery_account._deserialize_json(item)
+        )
     return out

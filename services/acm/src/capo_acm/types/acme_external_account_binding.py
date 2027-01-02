@@ -34,7 +34,7 @@ class AcmeExternalAccountBinding(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmeExternalAccountBinding:
+def _deserialize_aws_json_1_1(data: dict) -> AcmeExternalAccountBinding:
     out: AcmeExternalAccountBinding = {}  # type: ignore[typeddict-item]
     if data.get("AcmeExternalAccountBindingArn") is not None:
         out["acme_external_account_binding_arn"] = data["AcmeExternalAccountBindingArn"]
@@ -45,33 +45,33 @@ def deserialize_aws_json_1_1(data: dict) -> AcmeExternalAccountBinding:
     if data.get("ExpiresAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["expires_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["expires_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["ExpiresAt"]
         )
     if data.get("RevokedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["revoked_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["revoked_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["RevokedAt"]
         )
     if data.get("LastUsedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
         out["last_used_at"] = (
-            capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["LastUsedAt"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["created_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

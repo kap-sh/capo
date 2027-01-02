@@ -24,7 +24,7 @@ class DescribeServiceUpdatesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeServiceUpdatesMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_query(
     if "service_update_status" in value:
         import capo_elasticache.types.service_update_status_list
 
-        capo_elasticache.types.service_update_status_list.serialize_query(
+        capo_elasticache.types.service_update_status_list._serialize_query(
             value["service_update_status"], pairs, f"{key_prefix}ServiceUpdateStatus"
         )
     if "max_records" in value:

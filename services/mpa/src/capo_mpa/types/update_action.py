@@ -7,5 +7,5 @@ UpdateAction: TypeAlias = Literal["SYNCHRONIZE_MFA_DEVICES",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAction) -> str:
+def _serialize_json(value: UpdateAction) -> str:
     return value

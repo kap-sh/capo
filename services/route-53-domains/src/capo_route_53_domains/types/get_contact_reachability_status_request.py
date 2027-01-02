@@ -14,7 +14,7 @@ class GetContactReachabilityStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContactReachabilityStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetContactReachabilityStatusRequest) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["domainName"] = value["domain_name"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: GetContactReachabilityStatusRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetContactReachabilityStatusRequest) -> dict:
+def _serialize_cbor(value: GetContactReachabilityStatusRequest) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["domainName"] = value["domain_name"]

@@ -14,13 +14,13 @@ class VirtualGatewayGrpcConnectionPool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayGrpcConnectionPool) -> dict:
+def _serialize_json(value: VirtualGatewayGrpcConnectionPool) -> dict:
     out: dict = {}
     out["maxRequests"] = value["max_requests"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayGrpcConnectionPool:
+def _deserialize_json(data: dict) -> VirtualGatewayGrpcConnectionPool:
     out: VirtualGatewayGrpcConnectionPool = {}  # type: ignore[typeddict-item]
     if data.get("maxRequests") is not None:
         out["max_requests"] = data["maxRequests"]

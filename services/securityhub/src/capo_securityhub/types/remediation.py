@@ -14,23 +14,23 @@ class Remediation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Remediation) -> dict:
+def _serialize_json(value: Remediation) -> dict:
     out: dict = {}
     if "recommendation" in value:
         import capo_securityhub.types.recommendation
 
-        out["Recommendation"] = capo_securityhub.types.recommendation.serialize_json(
+        out["Recommendation"] = capo_securityhub.types.recommendation._serialize_json(
             value["recommendation"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Remediation:
+def _deserialize_json(data: dict) -> Remediation:
     out: Remediation = {}  # type: ignore[typeddict-item]
     if data.get("Recommendation") is not None:
         import capo_securityhub.types.recommendation
 
-        out["recommendation"] = capo_securityhub.types.recommendation.deserialize_json(
+        out["recommendation"] = capo_securityhub.types.recommendation._deserialize_json(
             data["Recommendation"]
         )
     return out

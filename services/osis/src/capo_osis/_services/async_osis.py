@@ -181,7 +181,7 @@ class AsyncOSISClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncOSISClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -279,7 +279,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePipeline")
         )
         input_: capo_osis.types.create_pipeline_request.CreatePipelineRequest = {
@@ -347,7 +347,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePipelineEndpoint")
         )
         input_: capo_osis.types.create_pipeline_endpoint_request.CreatePipelineEndpointRequest = {
@@ -399,7 +399,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePipeline")
         )
         input_: capo_osis.types.delete_pipeline_request.DeletePipelineRequest = {
@@ -448,7 +448,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePipelineEndpoint")
         )
         input_: capo_osis.types.delete_pipeline_endpoint_request.DeletePipelineEndpointRequest = {
@@ -499,7 +499,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_osis.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -549,7 +549,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPipeline")
         )
         input_: capo_osis.types.get_pipeline_request.GetPipelineRequest = {
@@ -601,7 +601,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPipelineBlueprint")
         )
         input_: capo_osis.types.get_pipeline_blueprint_request.GetPipelineBlueprintRequest = {
@@ -653,7 +653,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPipelineChangeProgress")
         )
         input_: capo_osis.types.get_pipeline_change_progress_request.GetPipelineChangeProgressRequest = {
@@ -704,7 +704,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_osis.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -748,7 +748,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineBlueprints")
         )
         input_: capo_osis.types.list_pipeline_blueprints_request.ListPipelineBlueprintsRequest = {}
@@ -798,7 +798,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineEndpointConnections")
         )
         input_: capo_osis.types.list_pipeline_endpoint_connections_request.ListPipelineEndpointConnectionsRequest = {}
@@ -876,7 +876,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineEndpoints")
         )
         input_: capo_osis.types.list_pipeline_endpoints_request.ListPipelineEndpointsRequest = {}
@@ -952,7 +952,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelines")
         )
         input_: capo_osis.types.list_pipelines_request.ListPipelinesRequest = {}
@@ -1024,7 +1024,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_osis.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1077,7 +1077,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_osis.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1130,7 +1130,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokePipelineEndpointConnections")
         )
         input_: capo_osis.types.revoke_pipeline_endpoint_connections_request.RevokePipelineEndpointConnectionsRequest = {
@@ -1182,7 +1182,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPipeline")
         )
         input_: capo_osis.types.start_pipeline_request.StartPipelineRequest = {
@@ -1233,7 +1233,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPipeline")
         )
         input_: capo_osis.types.stop_pipeline_request.StopPipelineRequest = {
@@ -1286,7 +1286,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_osis.types.tag_resource_request.TagResourceRequest = {
@@ -1339,7 +1339,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_osis.types.untag_resource_request.UntagResourceRequest = {
@@ -1413,7 +1413,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipeline")
         )
         input_: capo_osis.types.update_pipeline_request.UpdatePipelineRequest = {
@@ -1476,7 +1476,7 @@ class AsyncOSISClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidatePipeline")
         )
         input_: capo_osis.types.validate_pipeline_request.ValidatePipelineRequest = {

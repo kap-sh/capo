@@ -20,7 +20,7 @@ class CreateQueueFleetAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQueueFleetAssociationRequest) -> dict:
+def _serialize_json(value: CreateQueueFleetAssociationRequest) -> dict:
     out: dict = {}
     out["queueId"] = value["queue_id"]
     out["fleetId"] = value["fleet_id"]

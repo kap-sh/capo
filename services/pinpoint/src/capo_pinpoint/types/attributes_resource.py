@@ -19,7 +19,7 @@ class AttributesResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttributesResource:
+def _deserialize_json(data: dict) -> AttributesResource:
     out: AttributesResource = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> AttributesResource:
     if data.get("Attributes") is not None:
         import capo_pinpoint.types.list_of__string
 
-        out["attributes"] = capo_pinpoint.types.list_of__string.deserialize_json(
+        out["attributes"] = capo_pinpoint.types.list_of__string._deserialize_json(
             data["Attributes"]
         )
     return out

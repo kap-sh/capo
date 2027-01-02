@@ -93,7 +93,7 @@ class RecoveryPointByBackupVault(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
+def _deserialize_json(data: dict) -> RecoveryPointByBackupVault:
     out: RecoveryPointByBackupVault = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:
         out["recovery_point_arn"] = data["RecoveryPointArn"]
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
     if data.get("CreatedBy") is not None:
         import capo_backup.types.recovery_point_creator
 
-        out["created_by"] = capo_backup.types.recovery_point_creator.deserialize_json(
+        out["created_by"] = capo_backup.types.recovery_point_creator._deserialize_json(
             data["CreatedBy"]
         )
     if data.get("IamRoleArn") is not None:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
     if data.get("Status") is not None:
         import capo_backup.types.recovery_point_status
 
-        out["status"] = capo_backup.types.recovery_point_status.deserialize_json(
+        out["status"] = capo_backup.types.recovery_point_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -126,19 +126,19 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("InitiationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["initiation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["initiation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["InitiationDate"]
         )
     if data.get("CompletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["completion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["completion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CompletionDate"]
         )
     if data.get("BackupSizeInBytes") is not None:
@@ -147,14 +147,14 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
         import capo_backup.types.calculated_lifecycle
 
         out["calculated_lifecycle"] = (
-            capo_backup.types.calculated_lifecycle.deserialize_json(
+            capo_backup.types.calculated_lifecycle._deserialize_json(
                 data["CalculatedLifecycle"]
             )
         )
     if data.get("Lifecycle") is not None:
         import capo_backup.types.lifecycle
 
-        out["lifecycle"] = capo_backup.types.lifecycle.deserialize_json(
+        out["lifecycle"] = capo_backup.types.lifecycle._deserialize_json(
             data["Lifecycle"]
         )
     if data.get("EncryptionKeyArn") is not None:
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
     if data.get("LastRestoreTime") is not None:
         import capo_backup.types.timestamp
 
-        out["last_restore_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["last_restore_time"] = capo_backup.types.timestamp._deserialize_json(
             data["LastRestoreTime"]
         )
     if data.get("ParentRecoveryPointArn") is not None:
@@ -182,13 +182,13 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
     if data.get("VaultType") is not None:
         import capo_backup.types.vault_type
 
-        out["vault_type"] = capo_backup.types.vault_type.deserialize_json(
+        out["vault_type"] = capo_backup.types.vault_type._deserialize_json(
             data["VaultType"]
         )
     if data.get("IndexStatus") is not None:
         import capo_backup.types.index_status
 
-        out["index_status"] = capo_backup.types.index_status.deserialize_json(
+        out["index_status"] = capo_backup.types.index_status._deserialize_json(
             data["IndexStatus"]
         )
     if data.get("IndexStatusMessage") is not None:
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
         import capo_backup.types.encryption_key_type
 
         out["encryption_key_type"] = (
-            capo_backup.types.encryption_key_type.deserialize_json(
+            capo_backup.types.encryption_key_type._deserialize_json(
                 data["EncryptionKeyType"]
             )
         )
@@ -205,7 +205,7 @@ def deserialize_json(data: dict) -> RecoveryPointByBackupVault:
         import capo_backup.types.aggregated_scan_result
 
         out["aggregated_scan_result"] = (
-            capo_backup.types.aggregated_scan_result.deserialize_json(
+            capo_backup.types.aggregated_scan_result._deserialize_json(
                 data["AggregatedScanResult"]
             )
         )

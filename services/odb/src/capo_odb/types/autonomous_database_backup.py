@@ -53,7 +53,7 @@ class AutonomousDatabaseBackup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseBackup:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseBackup:
     out: AutonomousDatabaseBackup = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseBackupId") is not None:
         out["autonomous_database_backup_id"] = data["autonomousDatabaseBackupId"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseBackup:
         import capo_odb.types.autonomous_database_backup_status
 
         out["status"] = (
-            capo_odb.types.autonomous_database_backup_status.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_backup_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseBackup:
         import capo_odb.types.autonomous_database_backup_type
 
         out["type"] = (
-            capo_odb.types.autonomous_database_backup_type.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_backup_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )

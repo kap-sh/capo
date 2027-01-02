@@ -21,13 +21,13 @@ class CostCategoryProcessingStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostCategoryProcessingStatus:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategoryProcessingStatus:
     out: CostCategoryProcessingStatus = {}  # type: ignore[typeddict-item]
     if data.get("Component") is not None:
         import capo_cost_explorer.types.cost_category_status_component
 
         out["component"] = (
-            capo_cost_explorer.types.cost_category_status_component.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_status_component._deserialize_aws_json_1_1(
                 data["Component"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostCategoryProcessingStatus:
         import capo_cost_explorer.types.cost_category_status
 
         out["status"] = (
-            capo_cost_explorer.types.cost_category_status.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

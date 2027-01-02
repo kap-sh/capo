@@ -17,12 +17,12 @@ class ListDomainUnitsForParentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainUnitsForParentOutput:
+def _deserialize_json(data: dict) -> ListDomainUnitsForParentOutput:
     out: ListDomainUnitsForParentOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.domain_unit_summaries
 
-        out["items"] = capo_datazone.types.domain_unit_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.domain_unit_summaries._deserialize_json(
             data["items"]
         )
     else:

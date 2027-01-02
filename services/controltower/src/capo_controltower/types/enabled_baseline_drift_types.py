@@ -21,13 +21,13 @@ class EnabledBaselineDriftTypes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnabledBaselineDriftTypes:
+def _deserialize_json(data: dict) -> EnabledBaselineDriftTypes:
     out: EnabledBaselineDriftTypes = {}  # type: ignore[typeddict-item]
     if data.get("inheritance") is not None:
         import capo_controltower.types.enabled_baseline_inheritance_drift
 
         out["inheritance"] = (
-            capo_controltower.types.enabled_baseline_inheritance_drift.deserialize_json(
+            capo_controltower.types.enabled_baseline_inheritance_drift._deserialize_json(
                 data["inheritance"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> EnabledBaselineDriftTypes:
         import capo_controltower.types.enabled_baseline_source_drift
 
         out["source"] = (
-            capo_controltower.types.enabled_baseline_source_drift.deserialize_json(
+            capo_controltower.types.enabled_baseline_source_drift._deserialize_json(
                 data["source"]
             )
         )

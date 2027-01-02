@@ -14,24 +14,24 @@ class StartSandboxConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartSandboxConnectionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StartSandboxConnectionOutput:
     out: StartSandboxConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ssmSession") is not None:
         import capo_codebuild.types.ssm_session
 
-        out["ssm_session"] = capo_codebuild.types.ssm_session.deserialize_aws_json_1_1(
+        out["ssm_session"] = capo_codebuild.types.ssm_session._deserialize_aws_json_1_1(
             data["ssmSession"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartSandboxConnectionOutput:
+def _deserialize_cbor(data: dict) -> StartSandboxConnectionOutput:
     out: StartSandboxConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ssmSession") is not None:
         import capo_codebuild.types.ssm_session
 
-        out["ssm_session"] = capo_codebuild.types.ssm_session.deserialize_cbor(
+        out["ssm_session"] = capo_codebuild.types.ssm_session._deserialize_cbor(
             data["ssmSession"]
         )
     return out

@@ -11,12 +11,12 @@ SearchTextAdditionalFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTextAdditionalFeatureList) -> list:
+def _serialize_json(value: SearchTextAdditionalFeatureList) -> list:
     import capo_geo_places.types.search_text_additional_feature
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_places.types.search_text_additional_feature.serialize_json(item)
+            capo_geo_places.types.search_text_additional_feature._serialize_json(item)
         )
     return out

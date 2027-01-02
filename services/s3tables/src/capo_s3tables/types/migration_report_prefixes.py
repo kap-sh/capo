@@ -24,7 +24,7 @@ class MigrationReportPrefixes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationReportPrefixes) -> dict:
+def _serialize_json(value: MigrationReportPrefixes) -> dict:
     out: dict = {}
     if "table_compatibility_report" in value:
         out["tableCompatibilityReport"] = value["table_compatibility_report"]

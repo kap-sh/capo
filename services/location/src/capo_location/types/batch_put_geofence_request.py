@@ -17,25 +17,25 @@ class BatchPutGeofenceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutGeofenceRequest) -> dict:
+def _serialize_json(value: BatchPutGeofenceRequest) -> dict:
     out: dict = {}
     import capo_location.types.batch_put_geofence_request_entry_list
 
     out["Entries"] = (
-        capo_location.types.batch_put_geofence_request_entry_list.serialize_json(
+        capo_location.types.batch_put_geofence_request_entry_list._serialize_json(
             value["entries"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchPutGeofenceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchPutGeofenceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_location.types.batch_put_geofence_request_entry_list
 
         out["entries"] = (
-            capo_location.types.batch_put_geofence_request_entry_list.redact_sensitive(
+            capo_location.types.batch_put_geofence_request_entry_list._redact_sensitive(
                 value["entries"]
             )
         )

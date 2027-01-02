@@ -8,6 +8,6 @@ class PutConfigurationSetReputationOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutConfigurationSetReputationOptionsResponse:
+def _deserialize_json(data: dict) -> PutConfigurationSetReputationOptionsResponse:
     out: PutConfigurationSetReputationOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

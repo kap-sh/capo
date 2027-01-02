@@ -14,14 +14,14 @@ class GetAgenticContextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAgenticContextRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAgenticContextRequest) -> dict:
     out: dict = {}
     out["AgenticContextId"] = value["agentic_context_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgenticContextRequest) -> dict:
+def _serialize_cbor(value: GetAgenticContextRequest) -> dict:
     out: dict = {}
     out["AgenticContextId"] = value["agentic_context_id"]
     return out

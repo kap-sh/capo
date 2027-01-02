@@ -9,5 +9,5 @@ VolumeIds: TypeAlias = list["capo_fsx.types.volume_id.VolumeId"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VolumeIds) -> list:
+def _serialize_aws_json_1_1(value: VolumeIds) -> list:
     return list(value)

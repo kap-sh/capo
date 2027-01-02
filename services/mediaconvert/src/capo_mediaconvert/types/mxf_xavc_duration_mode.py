@@ -10,9 +10,9 @@ MxfXavcDurationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MxfXavcDurationMode) -> str:
+def _serialize_json(value: MxfXavcDurationMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MxfXavcDurationMode:
+def _deserialize_json(data: str) -> MxfXavcDurationMode:
     return cast(MxfXavcDurationMode, data)

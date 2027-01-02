@@ -25,17 +25,17 @@ class InsightFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightFeedbackRequest) -> dict:
+def _serialize_json(value: InsightFeedbackRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.insight_feedback_entity
 
-    out["Entity"] = capo_opensearch.types.insight_feedback_entity.serialize_json(
+    out["Entity"] = capo_opensearch.types.insight_feedback_entity._serialize_json(
         value["entity"]
     )
     out["InsightId"] = value["insight_id"]
     import capo_opensearch.types.insight_feedback_thumbs
 
-    out["Thumbs"] = capo_opensearch.types.insight_feedback_thumbs.serialize_json(
+    out["Thumbs"] = capo_opensearch.types.insight_feedback_thumbs._serialize_json(
         value["thumbs"]
     )
     if "feedback_text" in value:

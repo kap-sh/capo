@@ -26,13 +26,13 @@ class LayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LayoutConfiguration) -> dict:
+def _serialize_json(value: LayoutConfiguration) -> dict:
     out: dict = {}
     if "grid_layout" in value:
         import capo_quicksight.types.grid_layout_configuration
 
         out["GridLayout"] = (
-            capo_quicksight.types.grid_layout_configuration.serialize_json(
+            capo_quicksight.types.grid_layout_configuration._serialize_json(
                 value["grid_layout"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: LayoutConfiguration) -> dict:
         import capo_quicksight.types.free_form_layout_configuration
 
         out["FreeFormLayout"] = (
-            capo_quicksight.types.free_form_layout_configuration.serialize_json(
+            capo_quicksight.types.free_form_layout_configuration._serialize_json(
                 value["free_form_layout"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: LayoutConfiguration) -> dict:
         import capo_quicksight.types.section_based_layout_configuration
 
         out["SectionBasedLayout"] = (
-            capo_quicksight.types.section_based_layout_configuration.serialize_json(
+            capo_quicksight.types.section_based_layout_configuration._serialize_json(
                 value["section_based_layout"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LayoutConfiguration:
+def _deserialize_json(data: dict) -> LayoutConfiguration:
     out: LayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("GridLayout") is not None:
         import capo_quicksight.types.grid_layout_configuration
 
         out["grid_layout"] = (
-            capo_quicksight.types.grid_layout_configuration.deserialize_json(
+            capo_quicksight.types.grid_layout_configuration._deserialize_json(
                 data["GridLayout"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> LayoutConfiguration:
         import capo_quicksight.types.free_form_layout_configuration
 
         out["free_form_layout"] = (
-            capo_quicksight.types.free_form_layout_configuration.deserialize_json(
+            capo_quicksight.types.free_form_layout_configuration._deserialize_json(
                 data["FreeFormLayout"]
             )
         )
@@ -77,20 +77,20 @@ def deserialize_json(data: dict) -> LayoutConfiguration:
         import capo_quicksight.types.section_based_layout_configuration
 
         out["section_based_layout"] = (
-            capo_quicksight.types.section_based_layout_configuration.deserialize_json(
+            capo_quicksight.types.section_based_layout_configuration._deserialize_json(
                 data["SectionBasedLayout"]
             )
         )
     return out
 
 
-def redact_sensitive(value: LayoutConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: LayoutConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "free_form_layout" in value:
         import capo_quicksight.types.free_form_layout_configuration
 
         out["free_form_layout"] = (
-            capo_quicksight.types.free_form_layout_configuration.redact_sensitive(
+            capo_quicksight.types.free_form_layout_configuration._redact_sensitive(
                 value["free_form_layout"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: LayoutConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.section_based_layout_configuration
 
         out["section_based_layout"] = (
-            capo_quicksight.types.section_based_layout_configuration.redact_sensitive(
+            capo_quicksight.types.section_based_layout_configuration._redact_sensitive(
                 value["section_based_layout"]
             )
         )

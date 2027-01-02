@@ -30,7 +30,7 @@ UserPolicyGrantPrincipal: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserPolicyGrantPrincipal) -> dict:
+def _serialize_json(value: UserPolicyGrantPrincipal) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UserPolicyGrantPrincipal: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: UserPolicyGrantPrincipal) -> dict:
         import capo_datazone.types.all_users_grant_filter
 
         return {
-            "allUsersGrantFilter": capo_datazone.types.all_users_grant_filter.serialize_json(
+            "allUsersGrantFilter": capo_datazone.types.all_users_grant_filter._serialize_json(
                 value["allUsersGrantFilter"]
             )
         }
@@ -49,14 +49,14 @@ def serialize_json(value: UserPolicyGrantPrincipal) -> dict:
         raise SerializationError("UserPolicyGrantPrincipal: no variant present")
 
 
-def deserialize_json(data: dict) -> UserPolicyGrantPrincipal:
+def _deserialize_json(data: dict) -> UserPolicyGrantPrincipal:
     if data.get("userIdentifier") is not None:
         return {"userIdentifier": data["userIdentifier"]}
     elif data.get("allUsersGrantFilter") is not None:
         import capo_datazone.types.all_users_grant_filter
 
         return {
-            "allUsersGrantFilter": capo_datazone.types.all_users_grant_filter.deserialize_json(
+            "allUsersGrantFilter": capo_datazone.types.all_users_grant_filter._deserialize_json(
                 data["allUsersGrantFilter"]
             )
         }

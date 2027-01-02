@@ -23,13 +23,13 @@ class DescribePortfolioSharesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePortfolioSharesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribePortfolioSharesInput) -> dict:
     out: dict = {}
     out["PortfolioId"] = value["portfolio_id"]
     import capo_service_catalog.types.describe_portfolio_share_type
 
     out["Type"] = (
-        capo_service_catalog.types.describe_portfolio_share_type.serialize_aws_json_1_1(
+        capo_service_catalog.types.describe_portfolio_share_type._serialize_aws_json_1_1(
             value["type"]
         )
     )
@@ -41,13 +41,13 @@ def serialize_aws_json_1_1(value: DescribePortfolioSharesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribePortfolioSharesInput) -> dict:
+def _serialize_cbor(value: DescribePortfolioSharesInput) -> dict:
     out: dict = {}
     out["PortfolioId"] = value["portfolio_id"]
     import capo_service_catalog.types.describe_portfolio_share_type
 
     out["Type"] = (
-        capo_service_catalog.types.describe_portfolio_share_type.serialize_cbor(
+        capo_service_catalog.types.describe_portfolio_share_type._serialize_cbor(
             value["type"]
         )
     )

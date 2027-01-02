@@ -27,12 +27,12 @@ class TelephonyChannelSubtypeParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelephonyChannelSubtypeParameters) -> dict:
+def _serialize_json(value: TelephonyChannelSubtypeParameters) -> dict:
     out: dict = {}
     out["destinationPhoneNumber"] = value["destination_phone_number"]
     import capo_connectcampaignsv2.types.attributes
 
-    out["attributes"] = capo_connectcampaignsv2.types.attributes.serialize_json(
+    out["attributes"] = capo_connectcampaignsv2.types.attributes._serialize_json(
         value["attributes"]
     )
     if "connect_source_phone_number" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: TelephonyChannelSubtypeParameters) -> dict:
         import capo_connectcampaignsv2.types.answer_machine_detection_config
 
         out["answerMachineDetectionConfig"] = (
-            capo_connectcampaignsv2.types.answer_machine_detection_config.serialize_json(
+            capo_connectcampaignsv2.types.answer_machine_detection_config._serialize_json(
                 value["answer_machine_detection_config"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: TelephonyChannelSubtypeParameters) -> dict:
     return out
 
 
-def redact_sensitive(value: TelephonyChannelSubtypeParameters) -> dict[str, Any]:
+def _redact_sensitive(value: TelephonyChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_phone_number" in value:
         out["destination_phone_number"] = "*** Sensitive Data Redacted ***"

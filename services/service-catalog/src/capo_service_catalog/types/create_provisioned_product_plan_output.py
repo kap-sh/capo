@@ -28,7 +28,7 @@ class CreateProvisionedProductPlanOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateProvisionedProductPlanOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateProvisionedProductPlanOutput:
     out: CreateProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:
         out["plan_name"] = data["PlanName"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateProvisionedProductPlanOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateProvisionedProductPlanOutput:
+def _deserialize_cbor(data: dict) -> CreateProvisionedProductPlanOutput:
     out: CreateProvisionedProductPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlanName") is not None:
         out["plan_name"] = data["PlanName"]

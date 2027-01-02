@@ -22,6 +22,6 @@ class ListRunTasksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRunTasksRequest) -> dict:
+def _serialize_json(value: ListRunTasksRequest) -> dict:
     out: dict = {}
     return out

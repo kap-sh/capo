@@ -28,31 +28,31 @@ class UpdateChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelRequest) -> dict:
+def _serialize_json(value: UpdateChannelRequest) -> dict:
     out: dict = {}
     if "filler_slate" in value:
         import capo_mediatailor.types.slate_source
 
-        out["FillerSlate"] = capo_mediatailor.types.slate_source.serialize_json(
+        out["FillerSlate"] = capo_mediatailor.types.slate_source._serialize_json(
             value["filler_slate"]
         )
     import capo_mediatailor.types.request_outputs
 
-    out["Outputs"] = capo_mediatailor.types.request_outputs.serialize_json(
+    out["Outputs"] = capo_mediatailor.types.request_outputs._serialize_json(
         value["outputs"]
     )
     if "time_shift_configuration" in value:
         import capo_mediatailor.types.time_shift_configuration
 
         out["TimeShiftConfiguration"] = (
-            capo_mediatailor.types.time_shift_configuration.serialize_json(
+            capo_mediatailor.types.time_shift_configuration._serialize_json(
                 value["time_shift_configuration"]
             )
         )
     if "audiences" in value:
         import capo_mediatailor.types.audiences
 
-        out["Audiences"] = capo_mediatailor.types.audiences.serialize_json(
+        out["Audiences"] = capo_mediatailor.types.audiences._serialize_json(
             value["audiences"]
         )
     return out

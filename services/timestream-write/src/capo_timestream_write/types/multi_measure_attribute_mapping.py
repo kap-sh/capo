@@ -23,7 +23,7 @@ class MultiMeasureAttributeMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MultiMeasureAttributeMapping) -> dict:
+def _serialize_aws_json_1_0(value: MultiMeasureAttributeMapping) -> dict:
     out: dict = {}
     out["SourceColumn"] = value["source_column"]
     if "target_multi_measure_attribute_name" in value:
@@ -34,14 +34,14 @@ def serialize_aws_json_1_0(value: MultiMeasureAttributeMapping) -> dict:
         import capo_timestream_write.types.scalar_measure_value_type
 
         out["MeasureValueType"] = (
-            capo_timestream_write.types.scalar_measure_value_type.serialize_aws_json_1_0(
+            capo_timestream_write.types.scalar_measure_value_type._serialize_aws_json_1_0(
                 value["measure_value_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MultiMeasureAttributeMapping:
+def _deserialize_aws_json_1_0(data: dict) -> MultiMeasureAttributeMapping:
     out: MultiMeasureAttributeMapping = {}  # type: ignore[typeddict-item]
     if data.get("SourceColumn") is not None:
         out["source_column"] = data["SourceColumn"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> MultiMeasureAttributeMapping:
         import capo_timestream_write.types.scalar_measure_value_type
 
         out["measure_value_type"] = (
-            capo_timestream_write.types.scalar_measure_value_type.deserialize_aws_json_1_0(
+            capo_timestream_write.types.scalar_measure_value_type._deserialize_aws_json_1_0(
                 data["MeasureValueType"]
             )
         )

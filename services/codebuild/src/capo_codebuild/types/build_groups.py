@@ -9,24 +9,24 @@ BuildGroups: TypeAlias = list["capo_codebuild.types.build_group.BuildGroup"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BuildGroups:
+def _deserialize_aws_json_1_1(data: list) -> BuildGroups:
     import capo_codebuild.types.build_group
 
     out: BuildGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.build_group.deserialize_aws_json_1_1(item))
+        out.append(capo_codebuild.types.build_group._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BuildGroups:
+def _deserialize_cbor(data: list) -> BuildGroups:
     import capo_codebuild.types.build_group
 
     out: BuildGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.build_group.deserialize_cbor(item))
+        out.append(capo_codebuild.types.build_group._deserialize_cbor(item))
     return out

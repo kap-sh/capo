@@ -16,7 +16,7 @@ class DeleteWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteWorkspaceResponse:
+def _deserialize_json(data: dict) -> DeleteWorkspaceResponse:
     out: DeleteWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

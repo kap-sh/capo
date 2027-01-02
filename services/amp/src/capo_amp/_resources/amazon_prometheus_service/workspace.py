@@ -82,7 +82,7 @@ class Workspace:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkspace")
         )
         input_: capo_amp.types.create_workspace_request.CreateWorkspaceRequest = {}
@@ -138,7 +138,7 @@ class Workspace:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeWorkspace")
         )
         input_: capo_amp.types.describe_workspace_request.DescribeWorkspaceRequest = {
@@ -193,7 +193,7 @@ class Workspace:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceAlias")
         )
         input_: capo_amp.types.update_workspace_alias_request.UpdateWorkspaceAliasRequest = {
@@ -250,7 +250,7 @@ class Workspace:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkspace")
         )
         input_: capo_amp.types.delete_workspace_request.DeleteWorkspaceRequest = {
@@ -305,7 +305,7 @@ class Workspace:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkspaces")
         )
         input_: capo_amp.types.list_workspaces_request.ListWorkspacesRequest = {}
@@ -373,7 +373,7 @@ class AsyncWorkspace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkspace")
         )
         input_: capo_amp.types.create_workspace_request.CreateWorkspaceRequest = {}
@@ -430,7 +430,7 @@ class AsyncWorkspace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeWorkspace")
         )
         input_: capo_amp.types.describe_workspace_request.DescribeWorkspaceRequest = {
@@ -486,7 +486,7 @@ class AsyncWorkspace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkspaceAlias")
         )
         input_: capo_amp.types.update_workspace_alias_request.UpdateWorkspaceAliasRequest = {
@@ -544,7 +544,7 @@ class AsyncWorkspace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkspace")
         )
         input_: capo_amp.types.delete_workspace_request.DeleteWorkspaceRequest = {
@@ -600,7 +600,7 @@ class AsyncWorkspace:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkspaces")
         )
         input_: capo_amp.types.list_workspaces_request.ListWorkspacesRequest = {}

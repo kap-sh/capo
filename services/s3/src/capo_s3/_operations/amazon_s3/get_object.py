@@ -64,11 +64,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidObjectState":
-            raise capo_s3.errors.invalid_object_state.InvalidObjectState.from_xml(
+            raise capo_s3.errors.invalid_object_state.InvalidObjectState._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchKey":
-            raise capo_s3.errors.no_such_key.NoSuchKey.from_xml(
+            raise capo_s3.errors.no_such_key.NoSuchKey._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -115,7 +115,7 @@ def handle_response(
     if "x-amz-checksum-xxhash128" in response.headers:
         out["checksum_xxhash128"] = response.headers["x-amz-checksum-xxhash128"]
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-missing-meta" in response.headers:
@@ -142,7 +142,7 @@ def handle_response(
         ]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -164,15 +164,15 @@ def handle_response(
             == "true"
         )
     if "x-amz-storage-class" in response.headers:
-        out["storage_class"] = capo_s3.types.storage_class.from_xml_text(
+        out["storage_class"] = capo_s3.types.storage_class._from_xml_text(
             response.headers["x-amz-storage-class"]
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-replication-status" in response.headers:
-        out["replication_status"] = capo_s3.types.replication_status.from_xml_text(
+        out["replication_status"] = capo_s3.types.replication_status._from_xml_text(
             response.headers["x-amz-replication-status"]
         )
     if "x-amz-mp-parts-count" in response.headers:
@@ -180,7 +180,7 @@ def handle_response(
     if "x-amz-tagging-count" in response.headers:
         out["tag_count"] = int(response.headers["x-amz-tagging-count"])
     if "x-amz-object-lock-mode" in response.headers:
-        out["object_lock_mode"] = capo_s3.types.object_lock_mode.from_xml_text(
+        out["object_lock_mode"] = capo_s3.types.object_lock_mode._from_xml_text(
             response.headers["x-amz-object-lock-mode"]
         )
     if "x-amz-object-lock-retain-until-date" in response.headers:
@@ -191,13 +191,13 @@ def handle_response(
         )
     if "x-amz-object-lock-legal-hold" in response.headers:
         out["object_lock_legal_hold_status"] = (
-            capo_s3.types.object_lock_legal_hold_status.from_xml_text(
+            capo_s3.types.object_lock_legal_hold_status._from_xml_text(
                 response.headers["x-amz-object-lock-legal-hold"]
             )
         )
     if "x-amz-object-lock-event-hold" in response.headers:
         out["object_lock_event_hold"] = (
-            capo_s3.types.object_lock_event_hold.from_xml_text(
+            capo_s3.types.object_lock_event_hold._from_xml_text(
                 response.headers["x-amz-object-lock-event-hold"]
             )
         )
@@ -257,7 +257,7 @@ async def async_handle_response(
     if "x-amz-checksum-xxhash128" in response.headers:
         out["checksum_xxhash128"] = response.headers["x-amz-checksum-xxhash128"]
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-missing-meta" in response.headers:
@@ -284,7 +284,7 @@ async def async_handle_response(
         ]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -306,15 +306,15 @@ async def async_handle_response(
             == "true"
         )
     if "x-amz-storage-class" in response.headers:
-        out["storage_class"] = capo_s3.types.storage_class.from_xml_text(
+        out["storage_class"] = capo_s3.types.storage_class._from_xml_text(
             response.headers["x-amz-storage-class"]
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-replication-status" in response.headers:
-        out["replication_status"] = capo_s3.types.replication_status.from_xml_text(
+        out["replication_status"] = capo_s3.types.replication_status._from_xml_text(
             response.headers["x-amz-replication-status"]
         )
     if "x-amz-mp-parts-count" in response.headers:
@@ -322,7 +322,7 @@ async def async_handle_response(
     if "x-amz-tagging-count" in response.headers:
         out["tag_count"] = int(response.headers["x-amz-tagging-count"])
     if "x-amz-object-lock-mode" in response.headers:
-        out["object_lock_mode"] = capo_s3.types.object_lock_mode.from_xml_text(
+        out["object_lock_mode"] = capo_s3.types.object_lock_mode._from_xml_text(
             response.headers["x-amz-object-lock-mode"]
         )
     if "x-amz-object-lock-retain-until-date" in response.headers:
@@ -333,13 +333,13 @@ async def async_handle_response(
         )
     if "x-amz-object-lock-legal-hold" in response.headers:
         out["object_lock_legal_hold_status"] = (
-            capo_s3.types.object_lock_legal_hold_status.from_xml_text(
+            capo_s3.types.object_lock_legal_hold_status._from_xml_text(
                 response.headers["x-amz-object-lock-legal-hold"]
             )
         )
     if "x-amz-object-lock-event-hold" in response.headers:
         out["object_lock_event_hold"] = (
-            capo_s3.types.object_lock_event_hold.from_xml_text(
+            capo_s3.types.object_lock_event_hold._from_xml_text(
                 response.headers["x-amz-object-lock-event-hold"]
             )
         )
@@ -482,13 +482,13 @@ def build_request(
             "sse_customer_key_md5"
         ]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "checksum_mode" in input_:
-        headers["x-amz-checksum-mode"] = capo_s3.types.checksum_mode.to_xml_text(
+        headers["x-amz-checksum-mode"] = capo_s3.types.checksum_mode._to_xml_text(
             input_["checksum_mode"]
         )
     body: bytes | None = None

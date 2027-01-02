@@ -9,7 +9,7 @@ class AthenaPropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AthenaPropertiesPatch) -> dict:
+def _serialize_json(value: AthenaPropertiesPatch) -> dict:
     out: dict = {}
     if "workgroup_name" in value:
         out["workgroupName"] = value["workgroup_name"]

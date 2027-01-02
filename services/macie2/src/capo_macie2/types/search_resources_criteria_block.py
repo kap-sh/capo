@@ -19,13 +19,13 @@ SearchResourcesCriteriaBlock = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesCriteriaBlock) -> dict:
+def _serialize_json(value: SearchResourcesCriteriaBlock) -> dict:
     out: dict = {}
     if "and" in value:
         import capo_macie2.types.__list_of_search_resources_criteria
 
         out["and"] = (
-            capo_macie2.types.__list_of_search_resources_criteria.serialize_json(
+            capo_macie2.types.__list_of_search_resources_criteria._serialize_json(
                 value["and"]
             )
         )

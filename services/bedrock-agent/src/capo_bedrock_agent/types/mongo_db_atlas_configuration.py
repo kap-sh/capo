@@ -46,7 +46,7 @@ class MongoDbAtlasConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MongoDbAtlasConfiguration) -> dict:
+def _serialize_json(value: MongoDbAtlasConfiguration) -> dict:
     out: dict = {}
     out["endpoint"] = value["endpoint"]
     out["databaseName"] = value["database_name"]
@@ -56,7 +56,7 @@ def serialize_json(value: MongoDbAtlasConfiguration) -> dict:
     import capo_bedrock_agent.types.mongo_db_atlas_field_mapping
 
     out["fieldMapping"] = (
-        capo_bedrock_agent.types.mongo_db_atlas_field_mapping.serialize_json(
+        capo_bedrock_agent.types.mongo_db_atlas_field_mapping._serialize_json(
             value["field_mapping"]
         )
     )
@@ -67,7 +67,7 @@ def serialize_json(value: MongoDbAtlasConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MongoDbAtlasConfiguration:
+def _deserialize_json(data: dict) -> MongoDbAtlasConfiguration:
     out: MongoDbAtlasConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> MongoDbAtlasConfiguration:
         import capo_bedrock_agent.types.mongo_db_atlas_field_mapping
 
         out["field_mapping"] = (
-            capo_bedrock_agent.types.mongo_db_atlas_field_mapping.deserialize_json(
+            capo_bedrock_agent.types.mongo_db_atlas_field_mapping._deserialize_json(
                 data["fieldMapping"]
             )
         )

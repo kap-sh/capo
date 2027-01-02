@@ -24,18 +24,20 @@ class TimecodeBurninSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeBurninSettings) -> dict:
+def _serialize_json(value: TimecodeBurninSettings) -> dict:
     out: dict = {}
     if "font_size" in value:
         import capo_medialive.types.timecode_burnin_font_size
 
-        out["fontSize"] = capo_medialive.types.timecode_burnin_font_size.serialize_json(
-            value["font_size"]
+        out["fontSize"] = (
+            capo_medialive.types.timecode_burnin_font_size._serialize_json(
+                value["font_size"]
+            )
         )
     if "position" in value:
         import capo_medialive.types.timecode_burnin_position
 
-        out["position"] = capo_medialive.types.timecode_burnin_position.serialize_json(
+        out["position"] = capo_medialive.types.timecode_burnin_position._serialize_json(
             value["position"]
         )
     if "prefix" in value:
@@ -43,13 +45,13 @@ def serialize_json(value: TimecodeBurninSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimecodeBurninSettings:
+def _deserialize_json(data: dict) -> TimecodeBurninSettings:
     out: TimecodeBurninSettings = {}  # type: ignore[typeddict-item]
     if data.get("fontSize") is not None:
         import capo_medialive.types.timecode_burnin_font_size
 
         out["font_size"] = (
-            capo_medialive.types.timecode_burnin_font_size.deserialize_json(
+            capo_medialive.types.timecode_burnin_font_size._deserialize_json(
                 data["fontSize"]
             )
         )
@@ -57,7 +59,7 @@ def deserialize_json(data: dict) -> TimecodeBurninSettings:
         import capo_medialive.types.timecode_burnin_position
 
         out["position"] = (
-            capo_medialive.types.timecode_burnin_position.deserialize_json(
+            capo_medialive.types.timecode_burnin_position._deserialize_json(
                 data["position"]
             )
         )

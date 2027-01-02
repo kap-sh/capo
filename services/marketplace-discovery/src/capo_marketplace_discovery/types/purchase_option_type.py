@@ -10,5 +10,5 @@ PurchaseOptionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PurchaseOptionType:
+def _deserialize_json(data: str) -> PurchaseOptionType:
     return cast(PurchaseOptionType, data)

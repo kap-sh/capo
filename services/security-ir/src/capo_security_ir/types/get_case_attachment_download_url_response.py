@@ -14,7 +14,7 @@ class GetCaseAttachmentDownloadUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCaseAttachmentDownloadUrlResponse:
+def _deserialize_json(data: dict) -> GetCaseAttachmentDownloadUrlResponse:
     out: GetCaseAttachmentDownloadUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("attachmentPresignedUrl") is not None:
         out["attachment_presigned_url"] = data["attachmentPresignedUrl"]
@@ -23,7 +23,7 @@ def deserialize_json(data: dict) -> GetCaseAttachmentDownloadUrlResponse:
     return out
 
 
-def redact_sensitive(value: GetCaseAttachmentDownloadUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCaseAttachmentDownloadUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attachment_presigned_url" in value:
         out["attachment_presigned_url"] = "*** Sensitive Data Redacted ***"

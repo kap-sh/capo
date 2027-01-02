@@ -44,15 +44,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccountLimitExceededException":
-            raise capo_codebuild.errors.account_limit_exceeded_exception.AccountLimitExceededException.from_aws_json_1_1(
+            raise capo_codebuild.errors.account_limit_exceeded_exception.AccountLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceAlreadyExistsException":
-            raise capo_codebuild.errors.resource_already_exists_exception.ResourceAlreadyExistsException.from_aws_json_1_1(
+            raise capo_codebuild.errors.resource_already_exists_exception.ResourceAlreadyExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.create_project_output.CreateProjectOutput:
     out: capo_codebuild.types.create_project_output.CreateProjectOutput = (
-        capo_codebuild.types.create_project_output.deserialize_aws_json_1_1(
+        capo_codebuild.types.create_project_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.create_project_output.CreateProjectOutput:
     out: capo_codebuild.types.create_project_output.CreateProjectOutput = (
-        capo_codebuild.types.create_project_output.deserialize_aws_json_1_1(
+        capo_codebuild.types.create_project_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -126,7 +126,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeBuild_20161006.CreateProject"
     body: bytes | None = json.dumps(
-        capo_codebuild.types.create_project_input.serialize_aws_json_1_1(input_),
+        capo_codebuild.types.create_project_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

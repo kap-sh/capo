@@ -20,12 +20,12 @@ class FieldValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldValue) -> dict:
+def _serialize_json(value: FieldValue) -> dict:
     out: dict = {}
     out["id"] = value.get("id", "NULL")
     import capo_connectcases.types.field_value_union
 
-    out["value"] = capo_connectcases.types.field_value_union.serialize_json(
+    out["value"] = capo_connectcases.types.field_value_union._serialize_json(
         value["value"]
     )
     if "name" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: FieldValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FieldValue:
+def _deserialize_json(data: dict) -> FieldValue:
     out: FieldValue = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> FieldValue:
     if data.get("value") is not None:
         import capo_connectcases.types.field_value_union
 
-        out["value"] = capo_connectcases.types.field_value_union.deserialize_json(
+        out["value"] = capo_connectcases.types.field_value_union._deserialize_json(
             data["value"]
         )
     else:

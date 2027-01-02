@@ -11,7 +11,7 @@ MaintenanceWindowIdentityList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowIdentityList:
+def _deserialize_aws_json_1_1(data: list) -> MaintenanceWindowIdentityList:
     import capo_ssm.types.maintenance_window_identity
 
     out: MaintenanceWindowIdentityList = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> MaintenanceWindowIdentityList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.maintenance_window_identity.deserialize_aws_json_1_1(item)
+            capo_ssm.types.maintenance_window_identity._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: MaintenanceWindowIdentityList) -> list[Any]:
+def _redact_sensitive(value: MaintenanceWindowIdentityList) -> list[Any]:
     import capo_ssm.types.maintenance_window_identity
 
     return [
-        capo_ssm.types.maintenance_window_identity.redact_sensitive(item)
+        capo_ssm.types.maintenance_window_identity._redact_sensitive(item)
         for item in value
     ]

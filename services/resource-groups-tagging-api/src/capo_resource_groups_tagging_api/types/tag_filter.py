@@ -19,7 +19,7 @@ class TagFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagFilter) -> dict:
+def _serialize_aws_json_1_1(value: TagFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: TagFilter) -> dict:
         import capo_resource_groups_tagging_api.types.tag_value_list
 
         out["Values"] = (
-            capo_resource_groups_tagging_api.types.tag_value_list.serialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.tag_value_list._serialize_aws_json_1_1(
                 value["values"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: TagFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagFilter) -> dict:
+def _serialize_cbor(value: TagFilter) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -43,7 +43,7 @@ def serialize_cbor(value: TagFilter) -> dict:
         import capo_resource_groups_tagging_api.types.tag_value_list
 
         out["Values"] = (
-            capo_resource_groups_tagging_api.types.tag_value_list.serialize_cbor(
+            capo_resource_groups_tagging_api.types.tag_value_list._serialize_cbor(
                 value["values"]
             )
         )

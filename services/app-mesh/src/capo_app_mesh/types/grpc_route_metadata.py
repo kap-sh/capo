@@ -21,7 +21,7 @@ class GrpcRouteMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcRouteMetadata) -> dict:
+def _serialize_json(value: GrpcRouteMetadata) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "invert" in value:
@@ -30,14 +30,14 @@ def serialize_json(value: GrpcRouteMetadata) -> dict:
         import capo_app_mesh.types.grpc_route_metadata_match_method
 
         out["match"] = (
-            capo_app_mesh.types.grpc_route_metadata_match_method.serialize_json(
+            capo_app_mesh.types.grpc_route_metadata_match_method._serialize_json(
                 value["match"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GrpcRouteMetadata:
+def _deserialize_json(data: dict) -> GrpcRouteMetadata:
     out: GrpcRouteMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GrpcRouteMetadata:
         import capo_app_mesh.types.grpc_route_metadata_match_method
 
         out["match"] = (
-            capo_app_mesh.types.grpc_route_metadata_match_method.deserialize_json(
+            capo_app_mesh.types.grpc_route_metadata_match_method._deserialize_json(
                 data["match"]
             )
         )

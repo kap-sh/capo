@@ -25,14 +25,14 @@ class RemoveTargetsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveTargetsRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveTargetsRequest) -> dict:
     out: dict = {}
     out["Rule"] = value["rule"]
     if "event_bus_name" in value:
         out["EventBusName"] = value["event_bus_name"]
     import capo_cloudwatch_events.types.target_id_list
 
-    out["Ids"] = capo_cloudwatch_events.types.target_id_list.serialize_aws_json_1_1(
+    out["Ids"] = capo_cloudwatch_events.types.target_id_list._serialize_aws_json_1_1(
         value["ids"]
     )
     if "force" in value:

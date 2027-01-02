@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AuthenticationFailedException":
-            raise capo_directory_service.errors.authentication_failed_exception.AuthenticationFailedException.from_cbor(
+            raise capo_directory_service.errors.authentication_failed_exception.AuthenticationFailedException._from_cbor(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_cbor(
+            raise capo_directory_service.errors.client_exception.ClientException._from_cbor(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_cbor(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "InsufficientPermissionsException":
-            raise capo_directory_service.errors.insufficient_permissions_exception.InsufficientPermissionsException.from_cbor(
+            raise capo_directory_service.errors.insufficient_permissions_exception.InsufficientPermissionsException._from_cbor(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_cbor(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -120,7 +120,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_directory_service.types.disable_sso_request.serialize_cbor(input_)
+        capo_directory_service.types.disable_sso_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -110,18 +110,18 @@ class Task(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Task:
+def _deserialize_aws_json_1_1(data: dict) -> Task:
     out: Task = {}  # type: ignore[typeddict-item]
     if data.get("attachments") is not None:
         import capo_ecs.types.attachments
 
-        out["attachments"] = capo_ecs.types.attachments.deserialize_aws_json_1_1(
+        out["attachments"] = capo_ecs.types.attachments._deserialize_aws_json_1_1(
             data["attachments"]
         )
     if data.get("attributes") is not None:
         import capo_ecs.types.attributes
 
-        out["attributes"] = capo_ecs.types.attributes.deserialize_aws_json_1_1(
+        out["attributes"] = capo_ecs.types.attributes._deserialize_aws_json_1_1(
             data["attributes"]
         )
     if data.get("availabilityZone") is not None:
@@ -133,13 +133,13 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("connectivity") is not None:
         import capo_ecs.types.connectivity
 
-        out["connectivity"] = capo_ecs.types.connectivity.deserialize_aws_json_1_1(
+        out["connectivity"] = capo_ecs.types.connectivity._deserialize_aws_json_1_1(
             data["connectivity"]
         )
     if data.get("connectivityAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["connectivity_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["connectivity_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["connectivityAt"]
         )
     if data.get("containerInstanceArn") is not None:
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("containers") is not None:
         import capo_ecs.types.containers
 
-        out["containers"] = capo_ecs.types.containers.deserialize_aws_json_1_1(
+        out["containers"] = capo_ecs.types.containers._deserialize_aws_json_1_1(
             data["containers"]
         )
     if data.get("cpu") is not None:
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("desiredStatus") is not None:
@@ -167,22 +167,24 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("executionStoppedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["execution_stopped_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
-            data["executionStoppedAt"]
+        out["execution_stopped_at"] = (
+            capo_ecs.types.timestamp._deserialize_aws_json_1_1(
+                data["executionStoppedAt"]
+            )
         )
     if data.get("group") is not None:
         out["group"] = data["group"]
     if data.get("healthStatus") is not None:
         import capo_ecs.types.health_status
 
-        out["health_status"] = capo_ecs.types.health_status.deserialize_aws_json_1_1(
+        out["health_status"] = capo_ecs.types.health_status._deserialize_aws_json_1_1(
             data["healthStatus"]
         )
     if data.get("inferenceAccelerators") is not None:
         import capo_ecs.types.inference_accelerators
 
         out["inference_accelerators"] = (
-            capo_ecs.types.inference_accelerators.deserialize_aws_json_1_1(
+            capo_ecs.types.inference_accelerators._deserialize_aws_json_1_1(
                 data["inferenceAccelerators"]
             )
         )
@@ -191,7 +193,7 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("launchType") is not None:
         import capo_ecs.types.launch_type
 
-        out["launch_type"] = capo_ecs.types.launch_type.deserialize_aws_json_1_1(
+        out["launch_type"] = capo_ecs.types.launch_type._deserialize_aws_json_1_1(
             data["launchType"]
         )
     if data.get("memory") is not None:
@@ -199,7 +201,7 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("overrides") is not None:
         import capo_ecs.types.task_override
 
-        out["overrides"] = capo_ecs.types.task_override.deserialize_aws_json_1_1(
+        out["overrides"] = capo_ecs.types.task_override._deserialize_aws_json_1_1(
             data["overrides"]
         )
     if data.get("platformVersion") is not None:
@@ -209,19 +211,19 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("pullStartedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["pull_started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["pull_started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["pullStartedAt"]
         )
     if data.get("pullStoppedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["pull_stopped_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["pull_stopped_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["pullStoppedAt"]
         )
     if data.get("startedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["started_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["started_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["startedAt"]
         )
     if data.get("startedBy") is not None:
@@ -229,13 +231,13 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("stopCode") is not None:
         import capo_ecs.types.task_stop_code
 
-        out["stop_code"] = capo_ecs.types.task_stop_code.deserialize_aws_json_1_1(
+        out["stop_code"] = capo_ecs.types.task_stop_code._deserialize_aws_json_1_1(
             data["stopCode"]
         )
     if data.get("stoppedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["stopped_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["stopped_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["stoppedAt"]
         )
     if data.get("stoppedReason") is not None:
@@ -243,13 +245,13 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
     if data.get("stoppingAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["stopping_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["stopping_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["stoppingAt"]
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("taskArn") is not None:
         out["task_arn"] = data["taskArn"]
     if data.get("taskDefinitionArn") is not None:
@@ -262,7 +264,7 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
         import capo_ecs.types.ephemeral_storage
 
         out["ephemeral_storage"] = (
-            capo_ecs.types.ephemeral_storage.deserialize_aws_json_1_1(
+            capo_ecs.types.ephemeral_storage._deserialize_aws_json_1_1(
                 data["ephemeralStorage"]
             )
         )
@@ -270,7 +272,7 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
         import capo_ecs.types.task_ephemeral_storage
 
         out["fargate_ephemeral_storage"] = (
-            capo_ecs.types.task_ephemeral_storage.deserialize_aws_json_1_1(
+            capo_ecs.types.task_ephemeral_storage._deserialize_aws_json_1_1(
                 data["fargateEphemeralStorage"]
             )
         )
@@ -278,19 +280,19 @@ def deserialize_aws_json_1_1(data: dict) -> Task:
         import capo_ecs.types.trusted_execution_summary
 
         out["trusted_execution_summary"] = (
-            capo_ecs.types.trusted_execution_summary.deserialize_aws_json_1_1(
+            capo_ecs.types.trusted_execution_summary._deserialize_aws_json_1_1(
                 data["trustedExecutionSummary"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Task) -> dict[str, Any]:
+def _redact_sensitive(value: Task) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "overrides" in value:
         import capo_ecs.types.task_override
 
-        out["overrides"] = capo_ecs.types.task_override.redact_sensitive(
+        out["overrides"] = capo_ecs.types.task_override._redact_sensitive(
             value["overrides"]
         )
     return out

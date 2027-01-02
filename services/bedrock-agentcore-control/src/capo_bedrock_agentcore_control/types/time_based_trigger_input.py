@@ -9,7 +9,7 @@ class TimeBasedTriggerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeBasedTriggerInput) -> dict:
+def _serialize_json(value: TimeBasedTriggerInput) -> dict:
     out: dict = {}
     out["idleSessionTimeout"] = value.get("idle_session_timeout", 20)
     return out

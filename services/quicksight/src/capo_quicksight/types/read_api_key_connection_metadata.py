@@ -17,7 +17,7 @@ class ReadAPIKeyConnectionMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadAPIKeyConnectionMetadata:
+def _deserialize_json(data: dict) -> ReadAPIKeyConnectionMetadata:
     out: ReadAPIKeyConnectionMetadata = {}  # type: ignore[typeddict-item]
     if data.get("BaseEndpoint") is not None:
         out["base_endpoint"] = data["BaseEndpoint"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> ReadAPIKeyConnectionMetadata:
     return out
 
 
-def redact_sensitive(value: ReadAPIKeyConnectionMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: ReadAPIKeyConnectionMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

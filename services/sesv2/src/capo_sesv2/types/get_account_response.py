@@ -47,7 +47,7 @@ class GetAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountResponse:
+def _deserialize_json(data: dict) -> GetAccountResponse:
     out: GetAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedIpAutoWarmupEnabled") is not None:
         out["dedicated_ip_auto_warmup_enabled"] = data["DedicatedIpAutoWarmupEnabled"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetAccountResponse:
     if data.get("SendQuota") is not None:
         import capo_sesv2.types.send_quota
 
-        out["send_quota"] = capo_sesv2.types.send_quota.deserialize_json(
+        out["send_quota"] = capo_sesv2.types.send_quota._deserialize_json(
             data["SendQuota"]
         )
     if data.get("SendingEnabled") is not None:
@@ -73,27 +73,27 @@ def deserialize_json(data: dict) -> GetAccountResponse:
         import capo_sesv2.types.suppression_attributes
 
         out["suppression_attributes"] = (
-            capo_sesv2.types.suppression_attributes.deserialize_json(
+            capo_sesv2.types.suppression_attributes._deserialize_json(
                 data["SuppressionAttributes"]
             )
         )
     if data.get("Details") is not None:
         import capo_sesv2.types.account_details
 
-        out["details"] = capo_sesv2.types.account_details.deserialize_json(
+        out["details"] = capo_sesv2.types.account_details._deserialize_json(
             data["Details"]
         )
     if data.get("VdmAttributes") is not None:
         import capo_sesv2.types.vdm_attributes
 
-        out["vdm_attributes"] = capo_sesv2.types.vdm_attributes.deserialize_json(
+        out["vdm_attributes"] = capo_sesv2.types.vdm_attributes._deserialize_json(
             data["VdmAttributes"]
         )
     if data.get("PricingAttributes") is not None:
         import capo_sesv2.types.pricing_attributes
 
         out["pricing_attributes"] = (
-            capo_sesv2.types.pricing_attributes.deserialize_json(
+            capo_sesv2.types.pricing_attributes._deserialize_json(
                 data["PricingAttributes"]
             )
         )
@@ -101,19 +101,19 @@ def deserialize_json(data: dict) -> GetAccountResponse:
         import capo_sesv2.types.delivery_attributes
 
         out["delivery_attributes"] = (
-            capo_sesv2.types.delivery_attributes.deserialize_json(
+            capo_sesv2.types.delivery_attributes._deserialize_json(
                 data["DeliveryAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAccountResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAccountResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_sesv2.types.account_details
 
-        out["details"] = capo_sesv2.types.account_details.redact_sensitive(
+        out["details"] = capo_sesv2.types.account_details._redact_sensitive(
             value["details"]
         )
     return out

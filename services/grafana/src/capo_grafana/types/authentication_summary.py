@@ -19,13 +19,15 @@ class AuthenticationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthenticationSummary:
+def _deserialize_json(data: dict) -> AuthenticationSummary:
     out: AuthenticationSummary = {}  # type: ignore[typeddict-item]
     if data.get("providers") is not None:
         import capo_grafana.types.authentication_providers
 
-        out["providers"] = capo_grafana.types.authentication_providers.deserialize_json(
-            data["providers"]
+        out["providers"] = (
+            capo_grafana.types.authentication_providers._deserialize_json(
+                data["providers"]
+            )
         )
     else:
         out["providers"] = []

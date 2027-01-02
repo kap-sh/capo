@@ -19,14 +19,14 @@ class GetTerminologyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTerminologyRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTerminologyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "terminology_data_format" in value:
         import capo_translate.types.terminology_data_format
 
         out["TerminologyDataFormat"] = (
-            capo_translate.types.terminology_data_format.serialize_aws_json_1_1(
+            capo_translate.types.terminology_data_format._serialize_aws_json_1_1(
                 value["terminology_data_format"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: GetTerminologyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetTerminologyRequest) -> dict:
+def _serialize_cbor(value: GetTerminologyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "terminology_data_format" in value:
         import capo_translate.types.terminology_data_format
 
         out["TerminologyDataFormat"] = (
-            capo_translate.types.terminology_data_format.serialize_cbor(
+            capo_translate.types.terminology_data_format._serialize_cbor(
                 value["terminology_data_format"]
             )
         )

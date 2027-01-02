@@ -31,7 +31,7 @@ class UpdateWirelessGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWirelessGatewayRequest) -> dict:
+def _serialize_json(value: UpdateWirelessGatewayRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -40,13 +40,15 @@ def serialize_json(value: UpdateWirelessGatewayRequest) -> dict:
     if "join_eui_filters" in value:
         import capo_iot_wireless.types.join_eui_filters
 
-        out["JoinEuiFilters"] = capo_iot_wireless.types.join_eui_filters.serialize_json(
-            value["join_eui_filters"]
+        out["JoinEuiFilters"] = (
+            capo_iot_wireless.types.join_eui_filters._serialize_json(
+                value["join_eui_filters"]
+            )
         )
     if "net_id_filters" in value:
         import capo_iot_wireless.types.net_id_filters
 
-        out["NetIdFilters"] = capo_iot_wireless.types.net_id_filters.serialize_json(
+        out["NetIdFilters"] = capo_iot_wireless.types.net_id_filters._serialize_json(
             value["net_id_filters"]
         )
     if "max_eirp" in value:

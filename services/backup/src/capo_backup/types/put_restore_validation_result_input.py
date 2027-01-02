@@ -22,12 +22,12 @@ class PutRestoreValidationResultInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRestoreValidationResultInput) -> dict:
+def _serialize_json(value: PutRestoreValidationResultInput) -> dict:
     out: dict = {}
     import capo_backup.types.restore_validation_status
 
     out["ValidationStatus"] = (
-        capo_backup.types.restore_validation_status.serialize_json(
+        capo_backup.types.restore_validation_status._serialize_json(
             value["validation_status"]
         )
     )

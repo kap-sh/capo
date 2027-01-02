@@ -11,12 +11,12 @@ CleanupFailureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CleanupFailureList:
+def _deserialize_aws_json_1_1(data: list) -> CleanupFailureList:
     import capo_sagemaker.types.cleanup_failure
 
     out: CleanupFailureList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.cleanup_failure.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.cleanup_failure._deserialize_aws_json_1_1(item))
     return out

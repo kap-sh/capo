@@ -17,7 +17,7 @@ class SuccessfulProfileOutboundRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuccessfulProfileOutboundRequest:
+def _deserialize_json(data: dict) -> SuccessfulProfileOutboundRequest:
     out: SuccessfulProfileOutboundRequest = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]

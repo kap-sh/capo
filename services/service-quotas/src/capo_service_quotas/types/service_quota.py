@@ -62,7 +62,7 @@ class ServiceQuota(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceQuota:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceQuota:
     out: ServiceQuota = {}  # type: ignore[typeddict-item]
     if data.get("ServiceCode") is not None:
         out["service_code"] = data["ServiceCode"]
@@ -90,21 +90,23 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceQuota:
         import capo_service_quotas.types.metric_info
 
         out["usage_metric"] = (
-            capo_service_quotas.types.metric_info.deserialize_aws_json_1_1(
+            capo_service_quotas.types.metric_info._deserialize_aws_json_1_1(
                 data["UsageMetric"]
             )
         )
     if data.get("Period") is not None:
         import capo_service_quotas.types.quota_period
 
-        out["period"] = capo_service_quotas.types.quota_period.deserialize_aws_json_1_1(
-            data["Period"]
+        out["period"] = (
+            capo_service_quotas.types.quota_period._deserialize_aws_json_1_1(
+                data["Period"]
+            )
         )
     if data.get("ErrorReason") is not None:
         import capo_service_quotas.types.error_reason
 
         out["error_reason"] = (
-            capo_service_quotas.types.error_reason.deserialize_aws_json_1_1(
+            capo_service_quotas.types.error_reason._deserialize_aws_json_1_1(
                 data["ErrorReason"]
             )
         )
@@ -112,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceQuota:
         import capo_service_quotas.types.applied_level_enum
 
         out["quota_applied_at_level"] = (
-            capo_service_quotas.types.applied_level_enum.deserialize_aws_json_1_1(
+            capo_service_quotas.types.applied_level_enum._deserialize_aws_json_1_1(
                 data["QuotaAppliedAtLevel"]
             )
         )
@@ -120,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceQuota:
         import capo_service_quotas.types.quota_context_info
 
         out["quota_context"] = (
-            capo_service_quotas.types.quota_context_info.deserialize_aws_json_1_1(
+            capo_service_quotas.types.quota_context_info._deserialize_aws_json_1_1(
                 data["QuotaContext"]
             )
         )

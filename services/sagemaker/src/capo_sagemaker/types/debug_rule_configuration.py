@@ -40,7 +40,7 @@ class DebugRuleConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DebugRuleConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DebugRuleConfiguration) -> dict:
     out: dict = {}
     if "rule_configuration_name" in value:
         out["RuleConfigurationName"] = value["rule_configuration_name"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: DebugRuleConfiguration) -> dict:
         import capo_sagemaker.types.processing_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.processing_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -64,14 +64,14 @@ def serialize_aws_json_1_1(value: DebugRuleConfiguration) -> dict:
         import capo_sagemaker.types.rule_parameters
 
         out["RuleParameters"] = (
-            capo_sagemaker.types.rule_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.rule_parameters._serialize_aws_json_1_1(
                 value["rule_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DebugRuleConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DebugRuleConfiguration:
     out: DebugRuleConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RuleConfigurationName") is not None:
         out["rule_configuration_name"] = data["RuleConfigurationName"]
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> DebugRuleConfiguration:
         import capo_sagemaker.types.processing_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.processing_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> DebugRuleConfiguration:
         import capo_sagemaker.types.rule_parameters
 
         out["rule_parameters"] = (
-            capo_sagemaker.types.rule_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.rule_parameters._deserialize_aws_json_1_1(
                 data["RuleParameters"]
             )
         )

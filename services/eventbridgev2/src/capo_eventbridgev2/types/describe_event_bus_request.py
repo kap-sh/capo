@@ -14,7 +14,7 @@ class DescribeEventBusRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventBusRequest) -> dict:
+def _serialize_cbor(value: DescribeEventBusRequest) -> dict:
     out: dict = {}
     out["EventBusArn"] = value["event_bus_arn"]
     return out

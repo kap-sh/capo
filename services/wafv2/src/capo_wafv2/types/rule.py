@@ -40,56 +40,60 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Rule) -> dict:
+def _serialize_aws_json_1_1(value: Rule) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Priority"] = value.get("priority", 0)
     import capo_wafv2.types.statement
 
-    out["Statement"] = capo_wafv2.types.statement.serialize_aws_json_1_1(
+    out["Statement"] = capo_wafv2.types.statement._serialize_aws_json_1_1(
         value["statement"]
     )
     if "action" in value:
         import capo_wafv2.types.rule_action
 
-        out["Action"] = capo_wafv2.types.rule_action.serialize_aws_json_1_1(
+        out["Action"] = capo_wafv2.types.rule_action._serialize_aws_json_1_1(
             value["action"]
         )
     if "override_action" in value:
         import capo_wafv2.types.override_action
 
-        out["OverrideAction"] = capo_wafv2.types.override_action.serialize_aws_json_1_1(
-            value["override_action"]
+        out["OverrideAction"] = (
+            capo_wafv2.types.override_action._serialize_aws_json_1_1(
+                value["override_action"]
+            )
         )
     if "rule_labels" in value:
         import capo_wafv2.types.labels
 
-        out["RuleLabels"] = capo_wafv2.types.labels.serialize_aws_json_1_1(
+        out["RuleLabels"] = capo_wafv2.types.labels._serialize_aws_json_1_1(
             value["rule_labels"]
         )
     import capo_wafv2.types.visibility_config
 
-    out["VisibilityConfig"] = capo_wafv2.types.visibility_config.serialize_aws_json_1_1(
-        value["visibility_config"]
+    out["VisibilityConfig"] = (
+        capo_wafv2.types.visibility_config._serialize_aws_json_1_1(
+            value["visibility_config"]
+        )
     )
     if "captcha_config" in value:
         import capo_wafv2.types.captcha_config
 
-        out["CaptchaConfig"] = capo_wafv2.types.captcha_config.serialize_aws_json_1_1(
+        out["CaptchaConfig"] = capo_wafv2.types.captcha_config._serialize_aws_json_1_1(
             value["captcha_config"]
         )
     if "challenge_config" in value:
         import capo_wafv2.types.challenge_config
 
         out["ChallengeConfig"] = (
-            capo_wafv2.types.challenge_config.serialize_aws_json_1_1(
+            capo_wafv2.types.challenge_config._serialize_aws_json_1_1(
                 value["challenge_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Rule:
+def _deserialize_aws_json_1_1(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -102,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
     if data.get("Statement") is not None:
         import capo_wafv2.types.statement
 
-        out["statement"] = capo_wafv2.types.statement.deserialize_aws_json_1_1(
+        out["statement"] = capo_wafv2.types.statement._deserialize_aws_json_1_1(
             data["Statement"]
         )
     else:
@@ -110,28 +114,28 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
     if data.get("Action") is not None:
         import capo_wafv2.types.rule_action
 
-        out["action"] = capo_wafv2.types.rule_action.deserialize_aws_json_1_1(
+        out["action"] = capo_wafv2.types.rule_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("OverrideAction") is not None:
         import capo_wafv2.types.override_action
 
         out["override_action"] = (
-            capo_wafv2.types.override_action.deserialize_aws_json_1_1(
+            capo_wafv2.types.override_action._deserialize_aws_json_1_1(
                 data["OverrideAction"]
             )
         )
     if data.get("RuleLabels") is not None:
         import capo_wafv2.types.labels
 
-        out["rule_labels"] = capo_wafv2.types.labels.deserialize_aws_json_1_1(
+        out["rule_labels"] = capo_wafv2.types.labels._deserialize_aws_json_1_1(
             data["RuleLabels"]
         )
     if data.get("VisibilityConfig") is not None:
         import capo_wafv2.types.visibility_config
 
         out["visibility_config"] = (
-            capo_wafv2.types.visibility_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.visibility_config._deserialize_aws_json_1_1(
                 data["VisibilityConfig"]
             )
         )
@@ -141,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
         import capo_wafv2.types.captcha_config
 
         out["captcha_config"] = (
-            capo_wafv2.types.captcha_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.captcha_config._deserialize_aws_json_1_1(
                 data["CaptchaConfig"]
             )
         )
@@ -149,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> Rule:
         import capo_wafv2.types.challenge_config
 
         out["challenge_config"] = (
-            capo_wafv2.types.challenge_config.deserialize_aws_json_1_1(
+            capo_wafv2.types.challenge_config._deserialize_aws_json_1_1(
                 data["ChallengeConfig"]
             )
         )

@@ -31,7 +31,7 @@ class EntitlementValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntitlementValue:
+def _deserialize_aws_json_1_1(data: dict) -> EntitlementValue:
     out: EntitlementValue = {}  # type: ignore[typeddict-item]
     if data.get("IntegerValue") is not None:
         out["integer_value"] = data["IntegerValue"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> EntitlementValue:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntitlementValue:
+def _deserialize_cbor(data: dict) -> EntitlementValue:
     out: EntitlementValue = {}  # type: ignore[typeddict-item]
     if data.get("IntegerValue") is not None:
         out["integer_value"] = data["IntegerValue"]

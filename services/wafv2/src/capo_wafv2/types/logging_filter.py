@@ -17,25 +17,25 @@ class LoggingFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoggingFilter) -> dict:
+def _serialize_aws_json_1_1(value: LoggingFilter) -> dict:
     out: dict = {}
     import capo_wafv2.types.filters
 
-    out["Filters"] = capo_wafv2.types.filters.serialize_aws_json_1_1(value["filters"])
+    out["Filters"] = capo_wafv2.types.filters._serialize_aws_json_1_1(value["filters"])
     import capo_wafv2.types.filter_behavior
 
-    out["DefaultBehavior"] = capo_wafv2.types.filter_behavior.serialize_aws_json_1_1(
+    out["DefaultBehavior"] = capo_wafv2.types.filter_behavior._serialize_aws_json_1_1(
         value["default_behavior"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LoggingFilter:
+def _deserialize_aws_json_1_1(data: dict) -> LoggingFilter:
     out: LoggingFilter = {}  # type: ignore[typeddict-item]
     if data.get("Filters") is not None:
         import capo_wafv2.types.filters
 
-        out["filters"] = capo_wafv2.types.filters.deserialize_aws_json_1_1(
+        out["filters"] = capo_wafv2.types.filters._deserialize_aws_json_1_1(
             data["Filters"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoggingFilter:
         import capo_wafv2.types.filter_behavior
 
         out["default_behavior"] = (
-            capo_wafv2.types.filter_behavior.deserialize_aws_json_1_1(
+            capo_wafv2.types.filter_behavior._deserialize_aws_json_1_1(
                 data["DefaultBehavior"]
             )
         )

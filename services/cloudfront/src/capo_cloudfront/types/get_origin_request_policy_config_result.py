@@ -21,14 +21,14 @@ class GetOriginRequestPolicyConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetOriginRequestPolicyConfigResult:
+def _deserialize_xml(el: Element) -> GetOriginRequestPolicyConfigResult:
     out: GetOriginRequestPolicyConfigResult = {}  # type: ignore[typeddict-item]
     child_origin_request_policy_config = el.find("OriginRequestPolicyConfig")
     if child_origin_request_policy_config is not None:
         import capo_cloudfront.types.origin_request_policy_config
 
         out["origin_request_policy_config"] = (
-            capo_cloudfront.types.origin_request_policy_config.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy_config._deserialize_xml(
                 child_origin_request_policy_config
             )
         )

@@ -11,7 +11,7 @@ ContainerGroupDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ContainerGroupDefinitionList:
+def _deserialize_aws_json_1_1(data: list) -> ContainerGroupDefinitionList:
     import capo_gamelift.types.container_group_definition
 
     out: ContainerGroupDefinitionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ContainerGroupDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_group_definition.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_group_definition._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ContainerGroupDefinitionList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerGroupDefinitionList:
+def _deserialize_cbor(data: list) -> ContainerGroupDefinitionList:
     import capo_gamelift.types.container_group_definition
 
     out: ContainerGroupDefinitionList = []
@@ -35,15 +35,15 @@ def deserialize_cbor(data: list) -> ContainerGroupDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_gamelift.types.container_group_definition.deserialize_cbor(item)
+            capo_gamelift.types.container_group_definition._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: ContainerGroupDefinitionList) -> list[Any]:
+def _redact_sensitive(value: ContainerGroupDefinitionList) -> list[Any]:
     import capo_gamelift.types.container_group_definition
 
     return [
-        capo_gamelift.types.container_group_definition.redact_sensitive(item)
+        capo_gamelift.types.container_group_definition._redact_sensitive(item)
         for item in value
     ]

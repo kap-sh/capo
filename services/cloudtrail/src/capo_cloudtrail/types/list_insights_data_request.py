@@ -35,13 +35,13 @@ class ListInsightsDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInsightsDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInsightsDataRequest) -> dict:
     out: dict = {}
     out["InsightSource"] = value["insight_source"]
     import capo_cloudtrail.types.list_insights_data_type
 
     out["DataType"] = (
-        capo_cloudtrail.types.list_insights_data_type.serialize_aws_json_1_1(
+        capo_cloudtrail.types.list_insights_data_type._serialize_aws_json_1_1(
             value["data_type"]
         )
     )
@@ -49,20 +49,20 @@ def serialize_aws_json_1_1(value: ListInsightsDataRequest) -> dict:
         import capo_cloudtrail.types.list_insights_data_dimensions
 
         out["Dimensions"] = (
-            capo_cloudtrail.types.list_insights_data_dimensions.serialize_aws_json_1_1(
+            capo_cloudtrail.types.list_insights_data_dimensions._serialize_aws_json_1_1(
                 value["dimensions"]
             )
         )
     if "start_time" in value:
         import capo_cloudtrail.types.date
 
-        out["StartTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["StartTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudtrail.types.date
 
-        out["EndTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["EndTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "max_results" in value:

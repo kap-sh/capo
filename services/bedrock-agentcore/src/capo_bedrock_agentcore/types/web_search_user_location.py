@@ -16,7 +16,7 @@ class WebSearchUserLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WebSearchUserLocation) -> dict:
+def _serialize_json(value: WebSearchUserLocation) -> dict:
     out: dict = {}
     if "country" in value:
         out["country"] = value["country"]

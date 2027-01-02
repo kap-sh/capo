@@ -9,14 +9,14 @@ ComparableList: TypeAlias = list["capo_appmonetization.types.comparable.Comparab
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComparableList) -> list:
+def _serialize_json(value: ComparableList) -> list:
     import capo_appmonetization.types.comparable
 
     out: list = []
     for item in value:
-        out.append(capo_appmonetization.types.comparable.serialize_json(item))
+        out.append(capo_appmonetization.types.comparable._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: ComparableList) -> list[Any]:
+def _redact_sensitive(value: ComparableList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

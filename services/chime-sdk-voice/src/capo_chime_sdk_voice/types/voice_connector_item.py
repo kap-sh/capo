@@ -17,14 +17,14 @@ class VoiceConnectorItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceConnectorItem) -> dict:
+def _serialize_json(value: VoiceConnectorItem) -> dict:
     out: dict = {}
     out["VoiceConnectorId"] = value["voice_connector_id"]
     out["Priority"] = value.get("priority", 1)
     return out
 
 
-def deserialize_json(data: dict) -> VoiceConnectorItem:
+def _deserialize_json(data: dict) -> VoiceConnectorItem:
     out: VoiceConnectorItem = {}  # type: ignore[typeddict-item]
     if data.get("VoiceConnectorId") is not None:
         out["voice_connector_id"] = data["VoiceConnectorId"]

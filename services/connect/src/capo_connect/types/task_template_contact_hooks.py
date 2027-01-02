@@ -16,14 +16,14 @@ class TaskTemplateContactHooks(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateContactHooks) -> dict:
+def _serialize_json(value: TaskTemplateContactHooks) -> dict:
     out: dict = {}
     if "wrap_up_flow_id" in value:
         out["WrapUpFlowId"] = value["wrap_up_flow_id"]
     return out
 
 
-def deserialize_json(data: dict) -> TaskTemplateContactHooks:
+def _deserialize_json(data: dict) -> TaskTemplateContactHooks:
     out: TaskTemplateContactHooks = {}  # type: ignore[typeddict-item]
     if data.get("WrapUpFlowId") is not None:
         out["wrap_up_flow_id"] = data["WrapUpFlowId"]

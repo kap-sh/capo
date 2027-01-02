@@ -49,19 +49,19 @@ class CreateSubscriptionRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriptionRequestInput) -> dict:
+def _serialize_json(value: CreateSubscriptionRequestInput) -> dict:
     out: dict = {}
     import capo_datazone.types.subscribed_principal_inputs
 
     out["subscribedPrincipals"] = (
-        capo_datazone.types.subscribed_principal_inputs.serialize_json(
+        capo_datazone.types.subscribed_principal_inputs._serialize_json(
             value["subscribed_principals"]
         )
     )
     import capo_datazone.types.subscribed_listing_inputs
 
     out["subscribedListings"] = (
-        capo_datazone.types.subscribed_listing_inputs.serialize_json(
+        capo_datazone.types.subscribed_listing_inputs._serialize_json(
             value["subscribed_listings"]
         )
     )
@@ -71,33 +71,33 @@ def serialize_json(value: CreateSubscriptionRequestInput) -> dict:
     if "metadata_forms" in value:
         import capo_datazone.types.metadata_form_inputs
 
-        out["metadataForms"] = capo_datazone.types.metadata_form_inputs.serialize_json(
+        out["metadataForms"] = capo_datazone.types.metadata_form_inputs._serialize_json(
             value["metadata_forms"]
         )
     if "asset_permissions" in value:
         import capo_datazone.types.asset_permissions
 
-        out["assetPermissions"] = capo_datazone.types.asset_permissions.serialize_json(
+        out["assetPermissions"] = capo_datazone.types.asset_permissions._serialize_json(
             value["asset_permissions"]
         )
     if "asset_scopes" in value:
         import capo_datazone.types.accepted_asset_scopes
 
-        out["assetScopes"] = capo_datazone.types.accepted_asset_scopes.serialize_json(
+        out["assetScopes"] = capo_datazone.types.accepted_asset_scopes._serialize_json(
             value["asset_scopes"]
         )
     if "default_subscribed_location" in value:
         import capo_datazone.types.subscribed_location
 
         out["defaultSubscribedLocation"] = (
-            capo_datazone.types.subscribed_location.serialize_json(
+            capo_datazone.types.subscribed_location._serialize_json(
                 value["default_subscribed_location"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateSubscriptionRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSubscriptionRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_reason" in value:
         out["request_reason"] = "*** Sensitive Data Redacted ***"
@@ -105,7 +105,7 @@ def redact_sensitive(value: CreateSubscriptionRequestInput) -> dict[str, Any]:
         import capo_datazone.types.metadata_form_inputs
 
         out["metadata_forms"] = (
-            capo_datazone.types.metadata_form_inputs.redact_sensitive(
+            capo_datazone.types.metadata_form_inputs._redact_sensitive(
                 value["metadata_forms"]
             )
         )

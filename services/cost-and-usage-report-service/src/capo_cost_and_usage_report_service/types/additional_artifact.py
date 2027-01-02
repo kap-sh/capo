@@ -11,9 +11,9 @@ AdditionalArtifact: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalArtifact) -> str:
+def _serialize_aws_json_1_1(value: AdditionalArtifact) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AdditionalArtifact:
+def _deserialize_aws_json_1_1(data: str) -> AdditionalArtifact:
     return cast(AdditionalArtifact, data)

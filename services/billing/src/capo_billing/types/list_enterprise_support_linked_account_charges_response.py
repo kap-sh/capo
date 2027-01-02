@@ -19,7 +19,7 @@ class ListEnterpriseSupportLinkedAccountChargesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListEnterpriseSupportLinkedAccountChargesResponse:
     out: ListEnterpriseSupportLinkedAccountChargesResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(
         import capo_billing.types.linked_account_charge_list
 
         out["linked_account"] = (
-            capo_billing.types.linked_account_charge_list.deserialize_aws_json_1_0(
+            capo_billing.types.linked_account_charge_list._deserialize_aws_json_1_0(
                 data["linkedAccount"]
             )
         )

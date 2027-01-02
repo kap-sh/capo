@@ -14,25 +14,25 @@ class CompromisedCredentialsActionsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompromisedCredentialsActionsType) -> dict:
+def _serialize_aws_json_1_1(value: CompromisedCredentialsActionsType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.compromised_credentials_event_action_type
 
     out["EventAction"] = (
-        capo_cognito_identity_provider.types.compromised_credentials_event_action_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.compromised_credentials_event_action_type._serialize_aws_json_1_1(
             value["event_action"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CompromisedCredentialsActionsType:
+def _deserialize_aws_json_1_1(data: dict) -> CompromisedCredentialsActionsType:
     out: CompromisedCredentialsActionsType = {}  # type: ignore[typeddict-item]
     if data.get("EventAction") is not None:
         import capo_cognito_identity_provider.types.compromised_credentials_event_action_type
 
         out["event_action"] = (
-            capo_cognito_identity_provider.types.compromised_credentials_event_action_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.compromised_credentials_event_action_type._deserialize_aws_json_1_1(
                 data["EventAction"]
             )
         )

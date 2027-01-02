@@ -24,7 +24,7 @@ class TimecodeBurnin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeBurnin) -> dict:
+def _serialize_json(value: TimecodeBurnin) -> dict:
     out: dict = {}
     if "font_size" in value:
         out["fontSize"] = value["font_size"]
@@ -32,7 +32,7 @@ def serialize_json(value: TimecodeBurnin) -> dict:
         import capo_mediaconvert.types.timecode_burnin_position
 
         out["position"] = (
-            capo_mediaconvert.types.timecode_burnin_position.serialize_json(
+            capo_mediaconvert.types.timecode_burnin_position._serialize_json(
                 value["position"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: TimecodeBurnin) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TimecodeBurnin:
+def _deserialize_json(data: dict) -> TimecodeBurnin:
     out: TimecodeBurnin = {}  # type: ignore[typeddict-item]
     if data.get("fontSize") is not None:
         out["font_size"] = data["fontSize"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TimecodeBurnin:
         import capo_mediaconvert.types.timecode_burnin_position
 
         out["position"] = (
-            capo_mediaconvert.types.timecode_burnin_position.deserialize_json(
+            capo_mediaconvert.types.timecode_burnin_position._deserialize_json(
                 data["position"]
             )
         )

@@ -19,12 +19,12 @@ class DescribeIdentityProviderConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeIdentityProviderConfigRequest) -> dict:
+def _serialize_json(value: DescribeIdentityProviderConfigRequest) -> dict:
     out: dict = {}
     import capo_eks.types.identity_provider_config
 
     out["identityProviderConfig"] = (
-        capo_eks.types.identity_provider_config.serialize_json(
+        capo_eks.types.identity_provider_config._serialize_json(
             value["identity_provider_config"]
         )
     )

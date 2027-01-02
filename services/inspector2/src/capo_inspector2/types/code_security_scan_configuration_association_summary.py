@@ -15,12 +15,14 @@ class CodeSecurityScanConfigurationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeSecurityScanConfigurationAssociationSummary:
+def _deserialize_json(data: dict) -> CodeSecurityScanConfigurationAssociationSummary:
     out: CodeSecurityScanConfigurationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("resource") is not None:
         import capo_inspector2.types.code_security_resource
 
-        out["resource"] = capo_inspector2.types.code_security_resource.deserialize_json(
-            data["resource"]
+        out["resource"] = (
+            capo_inspector2.types.code_security_resource._deserialize_json(
+                data["resource"]
+            )
         )
     return out

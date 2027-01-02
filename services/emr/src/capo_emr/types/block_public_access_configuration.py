@@ -28,7 +28,7 @@ class BlockPublicAccessConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlockPublicAccessConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: BlockPublicAccessConfiguration) -> dict:
     out: dict = {}
     if "block_public_security_group_rules" in value:
         out["BlockPublicSecurityGroupRules"] = value[
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: BlockPublicAccessConfiguration) -> dict:
         import capo_emr.types.port_ranges
 
         out["PermittedPublicSecurityGroupRuleRanges"] = (
-            capo_emr.types.port_ranges.serialize_aws_json_1_1(
+            capo_emr.types.port_ranges._serialize_aws_json_1_1(
                 value["permitted_public_security_group_rule_ranges"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: BlockPublicAccessConfiguration) -> dict:
         import capo_emr.types.configuration_list
 
         out["Configurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.configuration_list._serialize_aws_json_1_1(
                 value["configurations"]
             )
         )
     if "properties" in value:
         import capo_emr.types.string_map
 
-        out["Properties"] = capo_emr.types.string_map.serialize_aws_json_1_1(
+        out["Properties"] = capo_emr.types.string_map._serialize_aws_json_1_1(
             value["properties"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BlockPublicAccessConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> BlockPublicAccessConfiguration:
     out: BlockPublicAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BlockPublicSecurityGroupRules") is not None:
         out["block_public_security_group_rules"] = data["BlockPublicSecurityGroupRules"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> BlockPublicAccessConfiguration:
         import capo_emr.types.port_ranges
 
         out["permitted_public_security_group_rule_ranges"] = (
-            capo_emr.types.port_ranges.deserialize_aws_json_1_1(
+            capo_emr.types.port_ranges._deserialize_aws_json_1_1(
                 data["PermittedPublicSecurityGroupRuleRanges"]
             )
         )
@@ -79,14 +79,14 @@ def deserialize_aws_json_1_1(data: dict) -> BlockPublicAccessConfiguration:
         import capo_emr.types.configuration_list
 
         out["configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
+            capo_emr.types.configuration_list._deserialize_aws_json_1_1(
                 data["Configurations"]
             )
         )
     if data.get("Properties") is not None:
         import capo_emr.types.string_map
 
-        out["properties"] = capo_emr.types.string_map.deserialize_aws_json_1_1(
+        out["properties"] = capo_emr.types.string_map._deserialize_aws_json_1_1(
             data["Properties"]
         )
     return out

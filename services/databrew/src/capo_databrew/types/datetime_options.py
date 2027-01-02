@@ -20,7 +20,7 @@ class DatetimeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatetimeOptions) -> dict:
+def _serialize_json(value: DatetimeOptions) -> dict:
     out: dict = {}
     out["Format"] = value["format"]
     if "timezone_offset" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: DatetimeOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DatetimeOptions:
+def _deserialize_json(data: dict) -> DatetimeOptions:
     out: DatetimeOptions = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         out["format"] = data["Format"]

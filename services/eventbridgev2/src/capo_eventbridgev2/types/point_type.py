@@ -9,9 +9,9 @@ PointType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PointType) -> str:
+def _serialize_cbor(value: PointType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> PointType:
+def _deserialize_cbor(data: str) -> PointType:
     return cast(PointType, data)

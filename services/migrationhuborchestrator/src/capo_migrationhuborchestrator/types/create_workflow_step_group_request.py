@@ -29,7 +29,7 @@ class CreateWorkflowStepGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowStepGroupRequest) -> dict:
+def _serialize_json(value: CreateWorkflowStepGroupRequest) -> dict:
     out: dict = {}
     out["workflowId"] = value["workflow_id"]
     out["name"] = value["name"]
@@ -38,14 +38,14 @@ def serialize_json(value: CreateWorkflowStepGroupRequest) -> dict:
     if "next" in value:
         import capo_migrationhuborchestrator.types.string_list
 
-        out["next"] = capo_migrationhuborchestrator.types.string_list.serialize_json(
+        out["next"] = capo_migrationhuborchestrator.types.string_list._serialize_json(
             value["next"]
         )
     if "previous" in value:
         import capo_migrationhuborchestrator.types.string_list
 
         out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.serialize_json(
+            capo_migrationhuborchestrator.types.string_list._serialize_json(
                 value["previous"]
             )
         )

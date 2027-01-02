@@ -9,5 +9,5 @@ SessionSortBy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionSortBy) -> str:
+def _serialize_json(value: SessionSortBy) -> str:
     return value

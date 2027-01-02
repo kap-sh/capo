@@ -20,12 +20,12 @@ class UpdateGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGroupResponse:
+def _deserialize_json(data: dict) -> UpdateGroupResponse:
     out: UpdateGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Group") is not None:
         import capo_quicksight.types.group
 
-        out["group"] = capo_quicksight.types.group.deserialize_json(data["Group"])
+        out["group"] = capo_quicksight.types.group._deserialize_json(data["Group"])
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
     return out

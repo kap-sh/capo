@@ -10,9 +10,9 @@ FrameSamplingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameSamplingMode) -> str:
+def _serialize_json(value: FrameSamplingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FrameSamplingMode:
+def _deserialize_json(data: str) -> FrameSamplingMode:
     return cast(FrameSamplingMode, data)

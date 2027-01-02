@@ -17,6 +17,6 @@ class ListStreamGroupsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamGroupsInput) -> dict:
+def _serialize_json(value: ListStreamGroupsInput) -> dict:
     out: dict = {}
     return out

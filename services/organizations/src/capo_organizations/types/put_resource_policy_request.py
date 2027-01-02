@@ -17,13 +17,13 @@ class PutResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutResourcePolicyRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     if "tags" in value:
         import capo_organizations.types.tags
 
-        out["Tags"] = capo_organizations.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_organizations.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

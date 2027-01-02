@@ -42,7 +42,7 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Destination, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Destination, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "account" in value:
         SubElement(el, "Account").text = str(value["account"])
@@ -50,34 +50,34 @@ def serialize_xml(value: Destination, parent: Element, tag: str) -> None:
     if "replication_time" in value:
         import capo_s3_control.types.replication_time
 
-        capo_s3_control.types.replication_time.serialize_xml(
+        capo_s3_control.types.replication_time._serialize_xml(
             value["replication_time"], el, "ReplicationTime"
         )
     if "access_control_translation" in value:
         import capo_s3_control.types.access_control_translation
 
-        capo_s3_control.types.access_control_translation.serialize_xml(
+        capo_s3_control.types.access_control_translation._serialize_xml(
             value["access_control_translation"], el, "AccessControlTranslation"
         )
     if "encryption_configuration" in value:
         import capo_s3_control.types.encryption_configuration
 
-        capo_s3_control.types.encryption_configuration.serialize_xml(
+        capo_s3_control.types.encryption_configuration._serialize_xml(
             value["encryption_configuration"], el, "EncryptionConfiguration"
         )
     if "metrics" in value:
         import capo_s3_control.types.metrics
 
-        capo_s3_control.types.metrics.serialize_xml(value["metrics"], el, "Metrics")
+        capo_s3_control.types.metrics._serialize_xml(value["metrics"], el, "Metrics")
     if "storage_class" in value:
         import capo_s3_control.types.replication_storage_class
 
-        capo_s3_control.types.replication_storage_class.serialize_xml(
+        capo_s3_control.types.replication_storage_class._serialize_xml(
             value["storage_class"], el, "StorageClass"
         )
 
 
-def deserialize_xml(el: Element) -> Destination:
+def _deserialize_xml(el: Element) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     child_account = el.find("Account")
     if child_account is not None:
@@ -92,7 +92,7 @@ def deserialize_xml(el: Element) -> Destination:
         import capo_s3_control.types.replication_time
 
         out["replication_time"] = (
-            capo_s3_control.types.replication_time.deserialize_xml(
+            capo_s3_control.types.replication_time._deserialize_xml(
                 child_replication_time
             )
         )
@@ -101,7 +101,7 @@ def deserialize_xml(el: Element) -> Destination:
         import capo_s3_control.types.access_control_translation
 
         out["access_control_translation"] = (
-            capo_s3_control.types.access_control_translation.deserialize_xml(
+            capo_s3_control.types.access_control_translation._deserialize_xml(
                 child_access_control_translation
             )
         )
@@ -110,7 +110,7 @@ def deserialize_xml(el: Element) -> Destination:
         import capo_s3_control.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_s3_control.types.encryption_configuration.deserialize_xml(
+            capo_s3_control.types.encryption_configuration._deserialize_xml(
                 child_encryption_configuration
             )
         )
@@ -118,13 +118,13 @@ def deserialize_xml(el: Element) -> Destination:
     if child_metrics is not None:
         import capo_s3_control.types.metrics
 
-        out["metrics"] = capo_s3_control.types.metrics.deserialize_xml(child_metrics)
+        out["metrics"] = capo_s3_control.types.metrics._deserialize_xml(child_metrics)
     child_storage_class = el.find("StorageClass")
     if child_storage_class is not None:
         import capo_s3_control.types.replication_storage_class
 
         out["storage_class"] = (
-            capo_s3_control.types.replication_storage_class.deserialize_xml(
+            capo_s3_control.types.replication_storage_class._deserialize_xml(
                 child_storage_class
             )
         )

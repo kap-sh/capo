@@ -9,7 +9,7 @@ class StartAuthorizationFlowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAuthorizationFlowResponse:
+def _deserialize_json(data: dict) -> StartAuthorizationFlowResponse:
     out: StartAuthorizationFlowResponse = {}  # type: ignore[typeddict-item]
     if data.get("GitProviderAuthorizationUrl") is not None:
         out["git_provider_authorization_url"] = data["GitProviderAuthorizationUrl"]

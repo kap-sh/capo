@@ -6,9 +6,9 @@ ResourcesMapField: TypeAlias = Literal["ResourceTags",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesMapField) -> str:
+def _serialize_json(value: ResourcesMapField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourcesMapField:
+def _deserialize_json(data: str) -> ResourcesMapField:
     return cast(ResourcesMapField, data)

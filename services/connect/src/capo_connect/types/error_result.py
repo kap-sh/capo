@@ -16,7 +16,7 @@ class ErrorResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ErrorResult:
+def _deserialize_json(data: dict) -> ErrorResult:
     out: ErrorResult = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

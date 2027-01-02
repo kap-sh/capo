@@ -20,7 +20,7 @@ class AwsIamPermissionsBoundary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamPermissionsBoundary) -> dict:
+def _serialize_json(value: AwsIamPermissionsBoundary) -> dict:
     out: dict = {}
     if "permissions_boundary_arn" in value:
         out["PermissionsBoundaryArn"] = value["permissions_boundary_arn"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsIamPermissionsBoundary) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamPermissionsBoundary:
+def _deserialize_json(data: dict) -> AwsIamPermissionsBoundary:
     out: AwsIamPermissionsBoundary = {}  # type: ignore[typeddict-item]
     if data.get("PermissionsBoundaryArn") is not None:
         out["permissions_boundary_arn"] = data["PermissionsBoundaryArn"]

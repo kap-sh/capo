@@ -10,6 +10,6 @@ class TagResourceResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TagResourceResult:
+def _deserialize_xml(el: Element) -> TagResourceResult:
     out: TagResourceResult = {}  # type: ignore[typeddict-item]
     return out

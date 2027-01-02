@@ -23,19 +23,19 @@ class BatchGetTokenBalanceInputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetTokenBalanceInputItem) -> dict:
+def _serialize_json(value: BatchGetTokenBalanceInputItem) -> dict:
     out: dict = {}
     import capo_managedblockchain_query.types.token_identifier
 
     out["tokenIdentifier"] = (
-        capo_managedblockchain_query.types.token_identifier.serialize_json(
+        capo_managedblockchain_query.types.token_identifier._serialize_json(
             value["token_identifier"]
         )
     )
     import capo_managedblockchain_query.types.owner_identifier
 
     out["ownerIdentifier"] = (
-        capo_managedblockchain_query.types.owner_identifier.serialize_json(
+        capo_managedblockchain_query.types.owner_identifier._serialize_json(
             value["owner_identifier"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_json(value: BatchGetTokenBalanceInputItem) -> dict:
         import capo_managedblockchain_query.types.blockchain_instant
 
         out["atBlockchainInstant"] = (
-            capo_managedblockchain_query.types.blockchain_instant.serialize_json(
+            capo_managedblockchain_query.types.blockchain_instant._serialize_json(
                 value["at_blockchain_instant"]
             )
         )

@@ -17,6 +17,6 @@ class DeleteDataTableRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataTableRequest) -> dict:
+def _serialize_json(value: DeleteDataTableRequest) -> dict:
     out: dict = {}
     return out

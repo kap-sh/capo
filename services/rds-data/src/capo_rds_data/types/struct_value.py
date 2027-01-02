@@ -14,12 +14,12 @@ class StructValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StructValue:
+def _deserialize_json(data: dict) -> StructValue:
     out: StructValue = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_rds_data.types.array_value_list
 
-        out["attributes"] = capo_rds_data.types.array_value_list.deserialize_json(
+        out["attributes"] = capo_rds_data.types.array_value_list._deserialize_json(
             data["attributes"]
         )
     return out

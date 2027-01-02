@@ -17,18 +17,18 @@ class Prometheus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Prometheus:
+def _deserialize_json(data: dict) -> Prometheus:
     out: Prometheus = {}  # type: ignore[typeddict-item]
     if data.get("jmxExporter") is not None:
         import capo_kafka.types.jmx_exporter
 
-        out["jmx_exporter"] = capo_kafka.types.jmx_exporter.deserialize_json(
+        out["jmx_exporter"] = capo_kafka.types.jmx_exporter._deserialize_json(
             data["jmxExporter"]
         )
     if data.get("nodeExporter") is not None:
         import capo_kafka.types.node_exporter
 
-        out["node_exporter"] = capo_kafka.types.node_exporter.deserialize_json(
+        out["node_exporter"] = capo_kafka.types.node_exporter._deserialize_json(
             data["nodeExporter"]
         )
     return out

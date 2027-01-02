@@ -11,7 +11,7 @@ DiscountRuleList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DiscountRuleList:
+def _deserialize_aws_json_1_0(data: list) -> DiscountRuleList:
     import capo_marketplace_agreement.types.discount_rule
 
     out: DiscountRuleList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> DiscountRuleList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.discount_rule.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.discount_rule._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> DiscountRuleList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DiscountRuleList:
+def _deserialize_cbor(data: list) -> DiscountRuleList:
     import capo_marketplace_agreement.types.discount_rule
 
     out: DiscountRuleList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> DiscountRuleList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.discount_rule.deserialize_cbor(item)
+            capo_marketplace_agreement.types.discount_rule._deserialize_cbor(item)
         )
     return out

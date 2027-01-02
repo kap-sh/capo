@@ -26,7 +26,7 @@ class ListResiliencyGroupAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResiliencyGroupAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResiliencyGroupAssociationsRequest) -> dict:
     out: dict = {}
     out["resiliencyGroupId"] = value["resiliency_group_id"]
     if "max_results" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ListResiliencyGroupAssociationsRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListResiliencyGroupAssociationsRequest) -> dict:
+def _serialize_cbor(value: ListResiliencyGroupAssociationsRequest) -> dict:
     out: dict = {}
     out["resiliencyGroupId"] = value["resiliency_group_id"]
     if "max_results" in value:

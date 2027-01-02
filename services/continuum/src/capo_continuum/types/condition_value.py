@@ -40,7 +40,7 @@ ConditionValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionValue) -> dict:
+def _serialize_json(value: ConditionValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConditionValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: ConditionValue) -> dict:
         import capo_continuum.types.package_identity
 
         return {
-            "packageIdentity": capo_continuum.types.package_identity.serialize_json(
+            "packageIdentity": capo_continuum.types.package_identity._serialize_json(
                 value["packageIdentity"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: ConditionValue) -> dict:
         import capo_continuum.types.inspector_severity
 
         return {
-            "severity": capo_continuum.types.inspector_severity.serialize_json(
+            "severity": capo_continuum.types.inspector_severity._serialize_json(
                 value["severity"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: ConditionValue) -> dict:
         import capo_continuum.types.condition_string_set
 
         return {
-            "stringSet": capo_continuum.types.condition_string_set.serialize_json(
+            "stringSet": capo_continuum.types.condition_string_set._serialize_json(
                 value["stringSet"]
             )
         }
@@ -75,12 +75,12 @@ def serialize_json(value: ConditionValue) -> dict:
         raise SerializationError("ConditionValue: no variant present")
 
 
-def deserialize_json(data: dict) -> ConditionValue:
+def _deserialize_json(data: dict) -> ConditionValue:
     if data.get("packageIdentity") is not None:
         import capo_continuum.types.package_identity
 
         return {
-            "packageIdentity": capo_continuum.types.package_identity.deserialize_json(
+            "packageIdentity": capo_continuum.types.package_identity._deserialize_json(
                 data["packageIdentity"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> ConditionValue:
         import capo_continuum.types.inspector_severity
 
         return {
-            "severity": capo_continuum.types.inspector_severity.deserialize_json(
+            "severity": capo_continuum.types.inspector_severity._deserialize_json(
                 data["severity"]
             )
         }
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> ConditionValue:
         import capo_continuum.types.condition_string_set
 
         return {
-            "stringSet": capo_continuum.types.condition_string_set.deserialize_json(
+            "stringSet": capo_continuum.types.condition_string_set._deserialize_json(
                 data["stringSet"]
             )
         }

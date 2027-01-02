@@ -13,21 +13,21 @@ AuditCheckToActionsMapping: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AuditCheckToActionsMapping) -> dict:
+def _serialize_json(input_to_serialize: AuditCheckToActionsMapping) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_iot.types.mitigation_action_name_list
 
-        out[key] = capo_iot.types.mitigation_action_name_list.serialize_json(value)
+        out[key] = capo_iot.types.mitigation_action_name_list._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> AuditCheckToActionsMapping:
+def _deserialize_json(data: dict) -> AuditCheckToActionsMapping:
     out: AuditCheckToActionsMapping = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iot.types.mitigation_action_name_list
 
-        out[key] = capo_iot.types.mitigation_action_name_list.deserialize_json(value)
+        out[key] = capo_iot.types.mitigation_action_name_list._deserialize_json(value)
     return out

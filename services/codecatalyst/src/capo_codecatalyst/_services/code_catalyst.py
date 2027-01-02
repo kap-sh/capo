@@ -211,7 +211,7 @@ class CodeCatalystClient:
         self.access_token = AccessToken(self)
         self.space = Space(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodeCatalystClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -282,7 +282,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserDetails")
         )
         input_: capo_codecatalyst.types.get_user_details_request.GetUserDetailsRequest = {}
@@ -328,7 +328,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifySession")
         )
 
@@ -385,12 +385,12 @@ class CodeCatalystClient:
             import capo_codecatalyst.types.create_access_token_response
 
             return (
-                capo_codecatalyst.types.create_access_token_response.redact_sensitive(
+                capo_codecatalyst.types.create_access_token_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAccessToken", redact_output=_redact_output),
         )
@@ -445,7 +445,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessToken")
         )
         input_: capo_codecatalyst.types.delete_access_token_request.DeleteAccessTokenRequest = {
@@ -497,7 +497,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessTokens")
         )
         input_: capo_codecatalyst.types.list_access_tokens_request.ListAccessTokensRequest = {}
@@ -571,7 +571,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpace")
         )
         input_: capo_codecatalyst.types.get_space_request.GetSpaceRequest = {
@@ -625,7 +625,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSpace")
         )
         input_: capo_codecatalyst.types.update_space_request.UpdateSpaceRequest = {
@@ -677,7 +677,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSpace")
         )
         input_: capo_codecatalyst.types.delete_space_request.DeleteSpaceRequest = {
@@ -727,7 +727,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSpaces")
         )
         input_: capo_codecatalyst.types.list_spaces_request.ListSpacesRequest = {}
@@ -805,7 +805,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevEnvironments")
         )
         input_: capo_codecatalyst.types.list_dev_environments_request.ListDevEnvironmentsRequest = {
@@ -901,7 +901,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventLogs")
         )
         input_: capo_codecatalyst.types.list_event_logs_request.ListEventLogsRequest = {
@@ -995,7 +995,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProject")
         )
         input_: capo_codecatalyst.types.create_project_request.CreateProjectRequest = {
@@ -1050,7 +1050,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProject")
         )
         input_: capo_codecatalyst.types.get_project_request.GetProjectRequest = {
@@ -1107,7 +1107,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProject")
         )
         input_: capo_codecatalyst.types.update_project_request.UpdateProjectRequest = {
@@ -1162,7 +1162,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_codecatalyst.types.delete_project_request.DeleteProjectRequest = {
@@ -1221,7 +1221,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjects")
         )
         input_: capo_codecatalyst.types.list_projects_request.ListProjectsRequest = {
@@ -1333,7 +1333,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDevEnvironment")
         )
         input_: capo_codecatalyst.types.create_dev_environment_request.CreateDevEnvironmentRequest = {
@@ -1404,7 +1404,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDevEnvironment")
         )
         input_: capo_codecatalyst.types.get_dev_environment_request.GetDevEnvironmentRequest = {
@@ -1478,7 +1478,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDevEnvironment")
         )
         input_: capo_codecatalyst.types.update_dev_environment_request.UpdateDevEnvironmentRequest = {
@@ -1544,7 +1544,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDevEnvironment")
         )
         input_: capo_codecatalyst.types.delete_dev_environment_request.DeleteDevEnvironmentRequest = {
@@ -1604,7 +1604,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevEnvironmentSessions")
         )
         input_: capo_codecatalyst.types.list_dev_environment_sessions_request.ListDevEnvironmentSessionsRequest = {
@@ -1704,7 +1704,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDevEnvironment")
         )
         input_: capo_codecatalyst.types.start_dev_environment_request.StartDevEnvironmentRequest = {
@@ -1772,11 +1772,11 @@ class CodeCatalystClient:
         ) -> dict[str, Any]:
             import capo_codecatalyst.types.start_dev_environment_session_response
 
-            return capo_codecatalyst.types.start_dev_environment_session_response.redact_sensitive(
+            return capo_codecatalyst.types.start_dev_environment_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartDevEnvironmentSession", redact_output=_redact_output
@@ -1836,7 +1836,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDevEnvironment")
         )
         input_: capo_codecatalyst.types.stop_dev_environment_request.StopDevEnvironmentRequest = {
@@ -1894,7 +1894,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDevEnvironmentSession")
         )
         input_: capo_codecatalyst.types.stop_dev_environment_session_request.StopDevEnvironmentSessionRequest = {
@@ -1955,7 +1955,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSourceRepository")
         )
         input_: capo_codecatalyst.types.create_source_repository_request.CreateSourceRepositoryRequest = {
@@ -2013,7 +2013,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSourceRepository")
         )
         input_: capo_codecatalyst.types.get_source_repository_request.GetSourceRepositoryRequest = {
@@ -2069,7 +2069,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSourceRepository")
         )
         input_: capo_codecatalyst.types.delete_source_repository_request.DeleteSourceRepositoryRequest = {
@@ -2127,7 +2127,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceRepositories")
         )
         input_: capo_codecatalyst.types.list_source_repositories_request.ListSourceRepositoriesRequest = {
@@ -2212,7 +2212,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSourceRepositoryCloneUrls")
         )
         input_: capo_codecatalyst.types.get_source_repository_clone_urls_request.GetSourceRepositoryCloneUrlsRequest = {
@@ -2272,7 +2272,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSourceRepositoryBranch")
         )
         input_: capo_codecatalyst.types.create_source_repository_branch_request.CreateSourceRepositoryBranchRequest = {
@@ -2335,7 +2335,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceRepositoryBranches")
         )
         input_: capo_codecatalyst.types.list_source_repository_branches_request.ListSourceRepositoryBranchesRequest = {
@@ -2423,7 +2423,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflow")
         )
         input_: capo_codecatalyst.types.get_workflow_request.GetWorkflowRequest = {
@@ -2485,7 +2485,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_codecatalyst.types.list_workflows_request.ListWorkflowsRequest = {
@@ -2578,7 +2578,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartWorkflowRun")
         )
         input_: capo_codecatalyst.types.start_workflow_run_request.StartWorkflowRunRequest = {
@@ -2637,7 +2637,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowRun")
         )
         input_: capo_codecatalyst.types.get_workflow_run_request.GetWorkflowRunRequest = {
@@ -2701,7 +2701,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflowRuns")
         )
         input_: capo_codecatalyst.types.list_workflow_runs_request.ListWorkflowRunsRequest = {
@@ -2792,7 +2792,7 @@ class CodeCatalystClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubscription")
         )
         input_: capo_codecatalyst.types.get_subscription_request.GetSubscriptionRequest = {

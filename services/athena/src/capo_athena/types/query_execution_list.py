@@ -9,12 +9,12 @@ QueryExecutionList: TypeAlias = list["capo_athena.types.query_execution.QueryExe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryExecutionList:
+def _deserialize_json(data: list) -> QueryExecutionList:
     import capo_athena.types.query_execution
 
     out: QueryExecutionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.query_execution.deserialize_json(item))
+        out.append(capo_athena.types.query_execution._deserialize_json(item))
     return out

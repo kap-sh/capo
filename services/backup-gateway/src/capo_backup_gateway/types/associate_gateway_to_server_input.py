@@ -17,7 +17,7 @@ class AssociateGatewayToServerInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateGatewayToServerInput) -> dict:
+def _serialize_aws_json_1_0(value: AssociateGatewayToServerInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     out["ServerArn"] = value["server_arn"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: AssociateGatewayToServerInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateGatewayToServerInput) -> dict:
+def _serialize_cbor(value: AssociateGatewayToServerInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     out["ServerArn"] = value["server_arn"]

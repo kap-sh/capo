@@ -17,7 +17,7 @@ class UpdateExperimentTemplateStopConditionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExperimentTemplateStopConditionInput) -> dict:
+def _serialize_json(value: UpdateExperimentTemplateStopConditionInput) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     if "value" in value:

@@ -8,6 +8,6 @@ class AssociateOrganizationalUnitResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateOrganizationalUnitResponse:
+def _deserialize_json(data: dict) -> AssociateOrganizationalUnitResponse:
     out: AssociateOrganizationalUnitResponse = {}  # type: ignore[typeddict-item]
     return out

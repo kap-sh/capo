@@ -41,7 +41,7 @@ class DatastoreProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatastoreProperties:
+def _deserialize_json(data: dict) -> DatastoreProperties:
     out: DatastoreProperties = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:
         out["datastore_id"] = data["datastoreId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DatastoreProperties:
         import capo_medical_imaging.types.datastore_status
 
         out["datastore_status"] = (
-            capo_medical_imaging.types.datastore_status.deserialize_json(
+            capo_medical_imaging.types.datastore_status._deserialize_json(
                 data["datastoreStatus"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DatastoreProperties:
         import capo_medical_imaging.types.lossless_storage_format
 
         out["lossless_storage_format"] = (
-            capo_medical_imaging.types.lossless_storage_format.deserialize_json(
+            capo_medical_imaging.types.lossless_storage_format._deserialize_json(
                 data["losslessStorageFormat"]
             )
         )
@@ -82,13 +82,13 @@ def deserialize_json(data: dict) -> DatastoreProperties:
     if data.get("createdAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["created_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["created_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_medical_imaging.types.date
 
-        out["updated_at"] = capo_medical_imaging.types.date.deserialize_json(
+        out["updated_at"] = capo_medical_imaging.types.date._deserialize_json(
             data["updatedAt"]
         )
     return out

@@ -19,13 +19,13 @@ class ListProvisioningArtifactsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProvisioningArtifactsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListProvisioningArtifactsOutput:
     out: ListProvisioningArtifactsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactDetails") is not None:
         import capo_service_catalog.types.provisioning_artifact_details
 
         out["provisioning_artifact_details"] = (
-            capo_service_catalog.types.provisioning_artifact_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_details._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListProvisioningArtifactsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProvisioningArtifactsOutput:
+def _deserialize_cbor(data: dict) -> ListProvisioningArtifactsOutput:
     out: ListProvisioningArtifactsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactDetails") is not None:
         import capo_service_catalog.types.provisioning_artifact_details
 
         out["provisioning_artifact_details"] = (
-            capo_service_catalog.types.provisioning_artifact_details.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_details._deserialize_cbor(
                 data["ProvisioningArtifactDetails"]
             )
         )

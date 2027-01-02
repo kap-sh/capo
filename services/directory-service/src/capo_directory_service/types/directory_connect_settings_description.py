@@ -36,7 +36,7 @@ class DirectoryConnectSettingsDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
     out: DirectoryConnectSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
         import capo_directory_service.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_directory_service.types.subnet_ids.deserialize_aws_json_1_1(
+            capo_directory_service.types.subnet_ids._deserialize_aws_json_1_1(
                 data["SubnetIds"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
         import capo_directory_service.types.availability_zones
 
         out["availability_zones"] = (
-            capo_directory_service.types.availability_zones.deserialize_aws_json_1_1(
+            capo_directory_service.types.availability_zones._deserialize_aws_json_1_1(
                 data["AvailabilityZones"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
         import capo_directory_service.types.ip_addrs
 
         out["connect_ips"] = (
-            capo_directory_service.types.ip_addrs.deserialize_aws_json_1_1(
+            capo_directory_service.types.ip_addrs._deserialize_aws_json_1_1(
                 data["ConnectIps"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
         import capo_directory_service.types.ip_v6_addrs
 
         out["connect_ips_v6"] = (
-            capo_directory_service.types.ip_v6_addrs.deserialize_aws_json_1_1(
+            capo_directory_service.types.ip_v6_addrs._deserialize_aws_json_1_1(
                 data["ConnectIpsV6"]
             )
         )
@@ -80,14 +80,14 @@ def deserialize_aws_json_1_1(data: dict) -> DirectoryConnectSettingsDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectoryConnectSettingsDescription:
+def _deserialize_cbor(data: dict) -> DirectoryConnectSettingsDescription:
     out: DirectoryConnectSettingsDescription = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
     if data.get("SubnetIds") is not None:
         import capo_directory_service.types.subnet_ids
 
-        out["subnet_ids"] = capo_directory_service.types.subnet_ids.deserialize_cbor(
+        out["subnet_ids"] = capo_directory_service.types.subnet_ids._deserialize_cbor(
             data["SubnetIds"]
         )
     if data.get("CustomerUserName") is not None:
@@ -98,21 +98,21 @@ def deserialize_cbor(data: dict) -> DirectoryConnectSettingsDescription:
         import capo_directory_service.types.availability_zones
 
         out["availability_zones"] = (
-            capo_directory_service.types.availability_zones.deserialize_cbor(
+            capo_directory_service.types.availability_zones._deserialize_cbor(
                 data["AvailabilityZones"]
             )
         )
     if data.get("ConnectIps") is not None:
         import capo_directory_service.types.ip_addrs
 
-        out["connect_ips"] = capo_directory_service.types.ip_addrs.deserialize_cbor(
+        out["connect_ips"] = capo_directory_service.types.ip_addrs._deserialize_cbor(
             data["ConnectIps"]
         )
     if data.get("ConnectIpsV6") is not None:
         import capo_directory_service.types.ip_v6_addrs
 
         out["connect_ips_v6"] = (
-            capo_directory_service.types.ip_v6_addrs.deserialize_cbor(
+            capo_directory_service.types.ip_v6_addrs._deserialize_cbor(
                 data["ConnectIpsV6"]
             )
         )

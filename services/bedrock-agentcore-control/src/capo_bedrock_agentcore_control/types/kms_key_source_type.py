@@ -14,13 +14,13 @@ class KmsKeySourceType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KmsKeySourceType) -> dict:
+def _serialize_json(value: KmsKeySourceType) -> dict:
     out: dict = {}
     out["kmsKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KmsKeySourceType:
+def _deserialize_json(data: dict) -> KmsKeySourceType:
     out: KmsKeySourceType = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]

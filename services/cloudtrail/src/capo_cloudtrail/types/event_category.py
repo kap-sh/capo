@@ -7,5 +7,5 @@ EventCategory: TypeAlias = Literal["insight",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventCategory) -> str:
+def _serialize_aws_json_1_1(value: EventCategory) -> str:
     return value

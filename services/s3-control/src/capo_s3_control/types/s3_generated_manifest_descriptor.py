@@ -22,20 +22,22 @@ class S3GeneratedManifestDescriptor(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> S3GeneratedManifestDescriptor:
+def _deserialize_xml(el: Element) -> S3GeneratedManifestDescriptor:
     out: S3GeneratedManifestDescriptor = {}  # type: ignore[typeddict-item]
     child_format = el.find("Format")
     if child_format is not None:
         import capo_s3_control.types.generated_manifest_format
 
-        out["format"] = capo_s3_control.types.generated_manifest_format.deserialize_xml(
-            child_format
+        out["format"] = (
+            capo_s3_control.types.generated_manifest_format._deserialize_xml(
+                child_format
+            )
         )
     child_location = el.find("Location")
     if child_location is not None:
         import capo_s3_control.types.job_manifest_location
 
-        out["location"] = capo_s3_control.types.job_manifest_location.deserialize_xml(
+        out["location"] = capo_s3_control.types.job_manifest_location._deserialize_xml(
             child_location
         )
     return out

@@ -16,7 +16,7 @@ class WriteEventStream(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WriteEventStream) -> dict:
+def _serialize_json(value: WriteEventStream) -> dict:
     out: dict = {}
     if "destination_stream_arn" in value:
         out["DestinationStreamArn"] = value["destination_stream_arn"]

@@ -29,14 +29,14 @@ class SendProjectSessionActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendProjectSessionActionRequest) -> dict:
+def _serialize_json(value: SendProjectSessionActionRequest) -> dict:
     out: dict = {}
     if "preview" in value:
         out["Preview"] = value["preview"]
     if "recipe_step" in value:
         import capo_databrew.types.recipe_step
 
-        out["RecipeStep"] = capo_databrew.types.recipe_step.serialize_json(
+        out["RecipeStep"] = capo_databrew.types.recipe_step._serialize_json(
             value["recipe_step"]
         )
     if "step_index" in value:
@@ -46,13 +46,13 @@ def serialize_json(value: SendProjectSessionActionRequest) -> dict:
     if "view_frame" in value:
         import capo_databrew.types.view_frame
 
-        out["ViewFrame"] = capo_databrew.types.view_frame.serialize_json(
+        out["ViewFrame"] = capo_databrew.types.view_frame._serialize_json(
             value["view_frame"]
         )
     return out
 
 
-def redact_sensitive(value: SendProjectSessionActionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendProjectSessionActionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_session_id" in value:
         out["client_session_id"] = "*** Sensitive Data Redacted ***"

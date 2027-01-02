@@ -22,7 +22,7 @@ class UpdateSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSecretResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSecretResponse:
     out: UpdateSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]

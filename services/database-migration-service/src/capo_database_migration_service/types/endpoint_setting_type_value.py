@@ -11,5 +11,5 @@ EndpointSettingTypeValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> EndpointSettingTypeValue:
+def _deserialize_aws_json_1_1(data: str) -> EndpointSettingTypeValue:
     return cast(EndpointSettingTypeValue, data)

@@ -22,7 +22,7 @@ class AdminGetDeviceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminGetDeviceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminGetDeviceRequest) -> dict:
     out: dict = {}
     out["DeviceKey"] = value["device_key"]
     out["UserPoolId"] = value["user_pool_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: AdminGetDeviceRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AdminGetDeviceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminGetDeviceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

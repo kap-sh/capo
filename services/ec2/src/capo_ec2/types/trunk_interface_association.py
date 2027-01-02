@@ -36,7 +36,7 @@ class TrunkInterfaceAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrunkInterfaceAssociation:
+def _deserialize_ec2_query(el: Element) -> TrunkInterfaceAssociation:
     out: TrunkInterfaceAssociation = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> TrunkInterfaceAssociation:
         import capo_ec2.types.interface_protocol_type
 
         out["interface_protocol"] = (
-            capo_ec2.types.interface_protocol_type.deserialize_ec2_query(
+            capo_ec2.types.interface_protocol_type._deserialize_ec2_query(
                 child_interface_protocol
             )
         )
@@ -66,5 +66,5 @@ def deserialize_ec2_query(el: Element) -> TrunkInterfaceAssociation:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

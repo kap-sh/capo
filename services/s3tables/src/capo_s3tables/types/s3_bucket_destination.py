@@ -30,17 +30,17 @@ class S3BucketDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3BucketDestination) -> dict:
+def _serialize_json(value: S3BucketDestination) -> dict:
     out: dict = {}
     import capo_s3tables.types.storage_lens_output_format
 
-    out["format"] = capo_s3tables.types.storage_lens_output_format.serialize_json(
+    out["format"] = capo_s3tables.types.storage_lens_output_format._serialize_json(
         value["format"]
     )
     import capo_s3tables.types.storage_lens_output_schema_version
 
     out["outputSchemaVersion"] = (
-        capo_s3tables.types.storage_lens_output_schema_version.serialize_json(
+        capo_s3tables.types.storage_lens_output_schema_version._serialize_json(
             value["output_schema_version"]
         )
     )
@@ -51,19 +51,23 @@ def serialize_json(value: S3BucketDestination) -> dict:
     if "encryption" in value:
         import capo_s3tables.types.encryption_configuration
 
-        out["encryption"] = capo_s3tables.types.encryption_configuration.serialize_json(
-            value["encryption"]
+        out["encryption"] = (
+            capo_s3tables.types.encryption_configuration._serialize_json(
+                value["encryption"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3BucketDestination:
+def _deserialize_json(data: dict) -> S3BucketDestination:
     out: S3BucketDestination = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         import capo_s3tables.types.storage_lens_output_format
 
-        out["format"] = capo_s3tables.types.storage_lens_output_format.deserialize_json(
-            data["format"]
+        out["format"] = (
+            capo_s3tables.types.storage_lens_output_format._deserialize_json(
+                data["format"]
+            )
         )
     else:
         import typing
@@ -75,7 +79,7 @@ def deserialize_json(data: dict) -> S3BucketDestination:
         import capo_s3tables.types.storage_lens_output_schema_version
 
         out["output_schema_version"] = (
-            capo_s3tables.types.storage_lens_output_schema_version.deserialize_json(
+            capo_s3tables.types.storage_lens_output_schema_version._deserialize_json(
                 data["outputSchemaVersion"]
             )
         )
@@ -100,7 +104,7 @@ def deserialize_json(data: dict) -> S3BucketDestination:
         import capo_s3tables.types.encryption_configuration
 
         out["encryption"] = (
-            capo_s3tables.types.encryption_configuration.deserialize_json(
+            capo_s3tables.types.encryption_configuration._deserialize_json(
                 data["encryption"]
             )
         )

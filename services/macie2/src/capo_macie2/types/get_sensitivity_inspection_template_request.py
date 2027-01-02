@@ -14,6 +14,6 @@ class GetSensitivityInspectionTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSensitivityInspectionTemplateRequest) -> dict:
+def _serialize_json(value: GetSensitivityInspectionTemplateRequest) -> dict:
     out: dict = {}
     return out

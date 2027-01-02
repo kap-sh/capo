@@ -14,9 +14,9 @@ ProresCodecProfile: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProresCodecProfile) -> str:
+def _serialize_json(value: ProresCodecProfile) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProresCodecProfile:
+def _deserialize_json(data: str) -> ProresCodecProfile:
     return cast(ProresCodecProfile, data)

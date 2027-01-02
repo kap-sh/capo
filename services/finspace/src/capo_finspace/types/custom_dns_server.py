@@ -17,14 +17,14 @@ class CustomDNSServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDNSServer) -> dict:
+def _serialize_json(value: CustomDNSServer) -> dict:
     out: dict = {}
     out["customDNSServerName"] = value["custom_dns_server_name"]
     out["customDNSServerIP"] = value["custom_dns_server_ip"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomDNSServer:
+def _deserialize_json(data: dict) -> CustomDNSServer:
     out: CustomDNSServer = {}  # type: ignore[typeddict-item]
     if data.get("customDNSServerName") is not None:
         out["custom_dns_server_name"] = data["customDNSServerName"]

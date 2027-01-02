@@ -11,18 +11,18 @@ BlueprintItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BlueprintItems) -> list:
+def _serialize_json(value: BlueprintItems) -> list:
     import capo_bedrock_data_automation.types.blueprint_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.blueprint_item.serialize_json(item)
+            capo_bedrock_data_automation.types.blueprint_item._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> BlueprintItems:
+def _deserialize_json(data: list) -> BlueprintItems:
     import capo_bedrock_data_automation.types.blueprint_item
 
     out: BlueprintItems = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> BlueprintItems:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.blueprint_item.deserialize_json(item)
+            capo_bedrock_data_automation.types.blueprint_item._deserialize_json(item)
         )
     return out

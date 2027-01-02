@@ -20,25 +20,25 @@ class DeleteRecommendationPreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRecommendationPreferencesRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRecommendationPreferencesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.resource_type
 
     out["resourceType"] = (
-        capo_compute_optimizer.types.resource_type.serialize_aws_json_1_0(
+        capo_compute_optimizer.types.resource_type._serialize_aws_json_1_0(
             value["resource_type"]
         )
     )
     if "scope" in value:
         import capo_compute_optimizer.types.scope
 
-        out["scope"] = capo_compute_optimizer.types.scope.serialize_aws_json_1_0(
+        out["scope"] = capo_compute_optimizer.types.scope._serialize_aws_json_1_0(
             value["scope"]
         )
     import capo_compute_optimizer.types.recommendation_preference_names
 
     out["recommendationPreferenceNames"] = (
-        capo_compute_optimizer.types.recommendation_preference_names.serialize_aws_json_1_0(
+        capo_compute_optimizer.types.recommendation_preference_names._serialize_aws_json_1_0(
             value["recommendation_preference_names"]
         )
     )
@@ -46,21 +46,23 @@ def serialize_aws_json_1_0(value: DeleteRecommendationPreferencesRequest) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteRecommendationPreferencesRequest) -> dict:
+def _serialize_cbor(value: DeleteRecommendationPreferencesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.resource_type
 
-    out["resourceType"] = capo_compute_optimizer.types.resource_type.serialize_cbor(
+    out["resourceType"] = capo_compute_optimizer.types.resource_type._serialize_cbor(
         value["resource_type"]
     )
     if "scope" in value:
         import capo_compute_optimizer.types.scope
 
-        out["scope"] = capo_compute_optimizer.types.scope.serialize_cbor(value["scope"])
+        out["scope"] = capo_compute_optimizer.types.scope._serialize_cbor(
+            value["scope"]
+        )
     import capo_compute_optimizer.types.recommendation_preference_names
 
     out["recommendationPreferenceNames"] = (
-        capo_compute_optimizer.types.recommendation_preference_names.serialize_cbor(
+        capo_compute_optimizer.types.recommendation_preference_names._serialize_cbor(
             value["recommendation_preference_names"]
         )
     )

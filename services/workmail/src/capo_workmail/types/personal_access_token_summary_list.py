@@ -11,7 +11,7 @@ PersonalAccessTokenSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PersonalAccessTokenSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> PersonalAccessTokenSummaryList:
     import capo_workmail.types.personal_access_token_summary
 
     out: PersonalAccessTokenSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PersonalAccessTokenSummaryList:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.personal_access_token_summary.deserialize_aws_json_1_1(
+            capo_workmail.types.personal_access_token_summary._deserialize_aws_json_1_1(
                 item
             )
         )

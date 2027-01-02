@@ -19,18 +19,18 @@ class RetentionPeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetentionPeriod) -> dict:
+def _serialize_json(value: RetentionPeriod) -> dict:
     out: dict = {}
     out["RetentionPeriodValue"] = value["retention_period_value"]
     import capo_rbin.types.retention_period_unit
 
-    out["RetentionPeriodUnit"] = capo_rbin.types.retention_period_unit.serialize_json(
+    out["RetentionPeriodUnit"] = capo_rbin.types.retention_period_unit._serialize_json(
         value["retention_period_unit"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RetentionPeriod:
+def _deserialize_json(data: dict) -> RetentionPeriod:
     out: RetentionPeriod = {}  # type: ignore[typeddict-item]
     if data.get("RetentionPeriodValue") is not None:
         out["retention_period_value"] = data["RetentionPeriodValue"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RetentionPeriod:
         import capo_rbin.types.retention_period_unit
 
         out["retention_period_unit"] = (
-            capo_rbin.types.retention_period_unit.deserialize_json(
+            capo_rbin.types.retention_period_unit._deserialize_json(
                 data["RetentionPeriodUnit"]
             )
         )

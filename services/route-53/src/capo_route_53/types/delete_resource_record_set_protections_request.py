@@ -19,12 +19,12 @@ class DeleteResourceRecordSetProtectionsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteResourceRecordSetProtectionsRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.resource_record_set_protection_key_batch
 
-    capo_route_53.types.resource_record_set_protection_key_batch.serialize_xml(
+    capo_route_53.types.resource_record_set_protection_key_batch._serialize_xml(
         value["protections"], el, "Protections"
     )

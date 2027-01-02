@@ -51,26 +51,26 @@ class RequestSpotInstancesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: RequestSpotInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "launch_specification" in value:
         import capo_ec2.types.request_spot_launch_specification
 
-        capo_ec2.types.request_spot_launch_specification.serialize_ec2_query(
+        capo_ec2.types.request_spot_launch_specification._serialize_ec2_query(
             value["launch_specification"], pairs, f"{key_prefix}LaunchSpecification"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "instance_interruption_behavior" in value:
         import capo_ec2.types.instance_interruption_behavior
 
-        capo_ec2.types.instance_interruption_behavior.serialize_ec2_query(
+        capo_ec2.types.instance_interruption_behavior._serialize_ec2_query(
             value["instance_interruption_behavior"],
             pairs,
             f"{key_prefix}InstanceInterruptionBehavior",
@@ -86,19 +86,19 @@ def serialize_ec2_query(
     if "type" in value:
         import capo_ec2.types.spot_instance_type
 
-        capo_ec2.types.spot_instance_type.serialize_ec2_query(
+        capo_ec2.types.spot_instance_type._serialize_ec2_query(
             value["type"], pairs, f"{key_prefix}Type"
         )
     if "valid_from" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["valid_from"], pairs, f"{key_prefix}ValidFrom"
         )
     if "valid_until" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["valid_until"], pairs, f"{key_prefix}ValidUntil"
         )
     if "launch_group" in value:
@@ -116,13 +116,13 @@ def serialize_ec2_query(
         )
 
 
-def redact_sensitive(value: RequestSpotInstancesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RequestSpotInstancesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "launch_specification" in value:
         import capo_ec2.types.request_spot_launch_specification
 
         out["launch_specification"] = (
-            capo_ec2.types.request_spot_launch_specification.redact_sensitive(
+            capo_ec2.types.request_spot_launch_specification._redact_sensitive(
                 value["launch_specification"]
             )
         )

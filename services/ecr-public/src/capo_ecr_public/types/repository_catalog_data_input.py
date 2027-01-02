@@ -38,7 +38,7 @@ class RepositoryCatalogDataInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RepositoryCatalogDataInput) -> dict:
+def _serialize_aws_json_1_1(value: RepositoryCatalogDataInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: RepositoryCatalogDataInput) -> dict:
         import capo_ecr_public.types.architecture_list
 
         out["architectures"] = (
-            capo_ecr_public.types.architecture_list.serialize_aws_json_1_1(
+            capo_ecr_public.types.architecture_list._serialize_aws_json_1_1(
                 value["architectures"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: RepositoryCatalogDataInput) -> dict:
         import capo_ecr_public.types.operating_system_list
 
         out["operatingSystems"] = (
-            capo_ecr_public.types.operating_system_list.serialize_aws_json_1_1(
+            capo_ecr_public.types.operating_system_list._serialize_aws_json_1_1(
                 value["operating_systems"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: RepositoryCatalogDataInput) -> dict:
         import capo_ecr_public.types.logo_image_blob
 
         out["logoImageBlob"] = (
-            capo_ecr_public.types.logo_image_blob.serialize_aws_json_1_1(
+            capo_ecr_public.types.logo_image_blob._serialize_aws_json_1_1(
                 value["logo_image_blob"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: RepositoryCatalogDataInput) -> dict:
     if "categories" in value:
         import capo_ecr_public.types.category_list
 
-        out["categories"] = capo_ecr_public.types.category_list.serialize_aws_json_1_1(
+        out["categories"] = capo_ecr_public.types.category_list._serialize_aws_json_1_1(
             value["categories"]
         )
     return out

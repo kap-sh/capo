@@ -22,46 +22,46 @@ class RouteMatrixAvoidanceAreaGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixAvoidanceAreaGeometry) -> dict:
+def _serialize_json(value: RouteMatrixAvoidanceAreaGeometry) -> dict:
     out: dict = {}
     if "bounding_box" in value:
         import capo_geo_routes.types.bounding_box
 
-        out["BoundingBox"] = capo_geo_routes.types.bounding_box.serialize_json(
+        out["BoundingBox"] = capo_geo_routes.types.bounding_box._serialize_json(
             value["bounding_box"]
         )
     if "polygon" in value:
         import capo_geo_routes.types.linear_rings
 
-        out["Polygon"] = capo_geo_routes.types.linear_rings.serialize_json(
+        out["Polygon"] = capo_geo_routes.types.linear_rings._serialize_json(
             value["polygon"]
         )
     if "polyline_polygon" in value:
         import capo_geo_routes.types.polyline_ring_list
 
         out["PolylinePolygon"] = (
-            capo_geo_routes.types.polyline_ring_list.serialize_json(
+            capo_geo_routes.types.polyline_ring_list._serialize_json(
                 value["polyline_polygon"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteMatrixAvoidanceAreaGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixAvoidanceAreaGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bounding_box" in value:
         out["bounding_box"] = "*** Sensitive Data Redacted ***"
     if "polygon" in value:
         import capo_geo_routes.types.linear_rings
 
-        out["polygon"] = capo_geo_routes.types.linear_rings.redact_sensitive(
+        out["polygon"] = capo_geo_routes.types.linear_rings._redact_sensitive(
             value["polygon"]
         )
     if "polyline_polygon" in value:
         import capo_geo_routes.types.polyline_ring_list
 
         out["polyline_polygon"] = (
-            capo_geo_routes.types.polyline_ring_list.redact_sensitive(
+            capo_geo_routes.types.polyline_ring_list._redact_sensitive(
                 value["polyline_polygon"]
             )
         )

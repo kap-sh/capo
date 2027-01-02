@@ -23,7 +23,7 @@ class SourceUploadSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceUploadSummary:
+def _deserialize_json(data: dict) -> SourceUploadSummary:
     out: SourceUploadSummary = {}  # type: ignore[typeddict-item]
     if data.get("SourceUploadId") is not None:
         out["source_upload_id"] = data["SourceUploadId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> SourceUploadSummary:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SourceUploadSummary:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["upload_expires_at"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["UploadExpiresAt"]
             )
         )

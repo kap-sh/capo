@@ -11,12 +11,14 @@ Attachments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Attachments:
+def _deserialize_json(data: list) -> Attachments:
     import capo_connectparticipant.types.attachment_item
 
     out: Attachments = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connectparticipant.types.attachment_item.deserialize_json(item))
+        out.append(
+            capo_connectparticipant.types.attachment_item._deserialize_json(item)
+        )
     return out

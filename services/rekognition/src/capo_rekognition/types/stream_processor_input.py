@@ -16,26 +16,26 @@ class StreamProcessorInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorInput) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessorInput) -> dict:
     out: dict = {}
     if "kinesis_video_stream" in value:
         import capo_rekognition.types.kinesis_video_stream
 
         out["KinesisVideoStream"] = (
-            capo_rekognition.types.kinesis_video_stream.serialize_aws_json_1_1(
+            capo_rekognition.types.kinesis_video_stream._serialize_aws_json_1_1(
                 value["kinesis_video_stream"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamProcessorInput:
+def _deserialize_aws_json_1_1(data: dict) -> StreamProcessorInput:
     out: StreamProcessorInput = {}  # type: ignore[typeddict-item]
     if data.get("KinesisVideoStream") is not None:
         import capo_rekognition.types.kinesis_video_stream
 
         out["kinesis_video_stream"] = (
-            capo_rekognition.types.kinesis_video_stream.deserialize_aws_json_1_1(
+            capo_rekognition.types.kinesis_video_stream._deserialize_aws_json_1_1(
                 data["KinesisVideoStream"]
             )
         )

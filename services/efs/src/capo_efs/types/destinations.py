@@ -9,12 +9,12 @@ Destinations: TypeAlias = list["capo_efs.types.destination.Destination"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Destinations:
+def _deserialize_json(data: list) -> Destinations:
     import capo_efs.types.destination
 
     out: Destinations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_efs.types.destination.deserialize_json(item))
+        out.append(capo_efs.types.destination._deserialize_json(item))
     return out

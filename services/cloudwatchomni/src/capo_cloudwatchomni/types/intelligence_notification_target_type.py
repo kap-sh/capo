@@ -11,9 +11,9 @@ IntelligenceNotificationTargetType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntelligenceNotificationTargetType) -> str:
+def _serialize_cbor(value: IntelligenceNotificationTargetType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> IntelligenceNotificationTargetType:
+def _deserialize_cbor(data: str) -> IntelligenceNotificationTargetType:
     return cast(IntelligenceNotificationTargetType, data)

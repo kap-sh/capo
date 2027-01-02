@@ -19,7 +19,7 @@ ExternalLocation: TypeAlias = ExternalLocationS3LocationMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalLocation) -> dict:
+def _serialize_json(value: ExternalLocation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExternalLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"

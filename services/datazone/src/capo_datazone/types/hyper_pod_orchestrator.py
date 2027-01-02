@@ -9,5 +9,5 @@ HyperPodOrchestrator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> HyperPodOrchestrator:
+def _deserialize_json(data: str) -> HyperPodOrchestrator:
     return cast(HyperPodOrchestrator, data)

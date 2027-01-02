@@ -14,13 +14,13 @@ class DeleteRegistryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRegistryResponse:
+def _deserialize_json(data: dict) -> DeleteRegistryResponse:
     out: DeleteRegistryResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_agent_registry_control.types.registry_status
 
         out["status"] = (
-            capo_agent_registry_control.types.registry_status.deserialize_json(
+            capo_agent_registry_control.types.registry_status._deserialize_json(
                 data["status"]
             )
         )

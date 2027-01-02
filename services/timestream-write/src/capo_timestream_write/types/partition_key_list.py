@@ -11,18 +11,18 @@ PartitionKeyList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartitionKeyList) -> list:
+def _serialize_aws_json_1_0(value: PartitionKeyList) -> list:
     import capo_timestream_write.types.partition_key
 
     out: list = []
     for item in value:
         out.append(
-            capo_timestream_write.types.partition_key.serialize_aws_json_1_0(item)
+            capo_timestream_write.types.partition_key._serialize_aws_json_1_0(item)
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> PartitionKeyList:
+def _deserialize_aws_json_1_0(data: list) -> PartitionKeyList:
     import capo_timestream_write.types.partition_key
 
     out: PartitionKeyList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_0(data: list) -> PartitionKeyList:
         if item is None:
             continue
         out.append(
-            capo_timestream_write.types.partition_key.deserialize_aws_json_1_0(item)
+            capo_timestream_write.types.partition_key._deserialize_aws_json_1_0(item)
         )
     return out

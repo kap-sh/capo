@@ -25,13 +25,13 @@ class HoursOfOperationOverrideSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationOverrideSearchCriteria) -> dict:
+def _serialize_json(value: HoursOfOperationOverrideSearchCriteria) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.hours_of_operation_override_search_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.hours_of_operation_override_search_condition_list.serialize_json(
+            capo_connect.types.hours_of_operation_override_search_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -39,20 +39,20 @@ def serialize_json(value: HoursOfOperationOverrideSearchCriteria) -> dict:
         import capo_connect.types.hours_of_operation_override_search_condition_list
 
         out["AndConditions"] = (
-            capo_connect.types.hours_of_operation_override_search_condition_list.serialize_json(
+            capo_connect.types.hours_of_operation_override_search_condition_list._serialize_json(
                 value["and_conditions"]
             )
         )
     if "string_condition" in value:
         import capo_connect.types.string_condition
 
-        out["StringCondition"] = capo_connect.types.string_condition.serialize_json(
+        out["StringCondition"] = capo_connect.types.string_condition._serialize_json(
             value["string_condition"]
         )
     if "date_condition" in value:
         import capo_connect.types.date_condition
 
-        out["DateCondition"] = capo_connect.types.date_condition.serialize_json(
+        out["DateCondition"] = capo_connect.types.date_condition._serialize_json(
             value["date_condition"]
         )
     return out

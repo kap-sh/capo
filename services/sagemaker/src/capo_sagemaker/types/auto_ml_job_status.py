@@ -12,9 +12,9 @@ AutoMLJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLJobStatus) -> str:
+def _serialize_aws_json_1_1(value: AutoMLJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AutoMLJobStatus:
+def _deserialize_aws_json_1_1(data: str) -> AutoMLJobStatus:
     return cast(AutoMLJobStatus, data)

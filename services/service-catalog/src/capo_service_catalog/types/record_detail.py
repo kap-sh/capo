@@ -53,7 +53,7 @@ class RecordDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
+def _deserialize_aws_json_1_1(data: dict) -> RecordDetail:
     out: RecordDetail = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:
         out["record_id"] = data["RecordId"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
         import capo_service_catalog.types.record_status
 
         out["status"] = (
-            capo_service_catalog.types.record_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
         import capo_service_catalog.types.created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.created_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.created_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
         import capo_service_catalog.types.updated_time
 
         out["updated_time"] = (
-            capo_service_catalog.types.updated_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.updated_time._deserialize_aws_json_1_1(
                 data["UpdatedTime"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
         import capo_service_catalog.types.record_errors
 
         out["record_errors"] = (
-            capo_service_catalog.types.record_errors.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_errors._deserialize_aws_json_1_1(
                 data["RecordErrors"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
         import capo_service_catalog.types.record_tags
 
         out["record_tags"] = (
-            capo_service_catalog.types.record_tags.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_tags._deserialize_aws_json_1_1(
                 data["RecordTags"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RecordDetail:
+def _deserialize_cbor(data: dict) -> RecordDetail:
     out: RecordDetail = {}  # type: ignore[typeddict-item]
     if data.get("RecordId") is not None:
         out["record_id"] = data["RecordId"]
@@ -126,19 +126,19 @@ def deserialize_cbor(data: dict) -> RecordDetail:
     if data.get("Status") is not None:
         import capo_service_catalog.types.record_status
 
-        out["status"] = capo_service_catalog.types.record_status.deserialize_cbor(
+        out["status"] = capo_service_catalog.types.record_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("CreatedTime") is not None:
         import capo_service_catalog.types.created_time
 
-        out["created_time"] = capo_service_catalog.types.created_time.deserialize_cbor(
+        out["created_time"] = capo_service_catalog.types.created_time._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("UpdatedTime") is not None:
         import capo_service_catalog.types.updated_time
 
-        out["updated_time"] = capo_service_catalog.types.updated_time.deserialize_cbor(
+        out["updated_time"] = capo_service_catalog.types.updated_time._deserialize_cbor(
             data["UpdatedTime"]
         )
     if data.get("ProvisionedProductType") is not None:
@@ -157,14 +157,14 @@ def deserialize_cbor(data: dict) -> RecordDetail:
         import capo_service_catalog.types.record_errors
 
         out["record_errors"] = (
-            capo_service_catalog.types.record_errors.deserialize_cbor(
+            capo_service_catalog.types.record_errors._deserialize_cbor(
                 data["RecordErrors"]
             )
         )
     if data.get("RecordTags") is not None:
         import capo_service_catalog.types.record_tags
 
-        out["record_tags"] = capo_service_catalog.types.record_tags.deserialize_cbor(
+        out["record_tags"] = capo_service_catalog.types.record_tags._deserialize_cbor(
             data["RecordTags"]
         )
     if data.get("LaunchRoleArn") is not None:

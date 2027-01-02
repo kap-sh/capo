@@ -21,7 +21,7 @@ class ListRoutingControlsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRoutingControlsResponse:
+def _deserialize_json(data: dict) -> ListRoutingControlsResponse:
     out: ListRoutingControlsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListRoutingControlsResponse:
         import capo_route53_recovery_control_config.types.__list_of_routing_control
 
         out["routing_controls"] = (
-            capo_route53_recovery_control_config.types.__list_of_routing_control.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of_routing_control._deserialize_json(
                 data["RoutingControls"]
             )
         )

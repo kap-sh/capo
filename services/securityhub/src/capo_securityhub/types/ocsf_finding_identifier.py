@@ -24,7 +24,7 @@ class OcsfFindingIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfFindingIdentifier) -> dict:
+def _serialize_json(value: OcsfFindingIdentifier) -> dict:
     out: dict = {}
     if "cloud_account_uid" in value:
         out["CloudAccountUid"] = value["cloud_account_uid"]
@@ -35,7 +35,7 @@ def serialize_json(value: OcsfFindingIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OcsfFindingIdentifier:
+def _deserialize_json(data: dict) -> OcsfFindingIdentifier:
     out: OcsfFindingIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("CloudAccountUid") is not None:
         out["cloud_account_uid"] = data["CloudAccountUid"]

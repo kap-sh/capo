@@ -16,13 +16,13 @@ class UpdatedDiscoveryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedDiscoveryConfiguration) -> dict:
+def _serialize_json(value: UpdatedDiscoveryConfiguration) -> dict:
     out: dict = {}
     if "authorizer_configuration" in value:
         import capo_agent_registry_control.types.updated_authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_agent_registry_control.types.updated_authorizer_configuration.serialize_json(
+            capo_agent_registry_control.types.updated_authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )

@@ -9,9 +9,9 @@ EnableSetting: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableSetting) -> str:
+def _serialize_json(value: EnableSetting) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnableSetting:
+def _deserialize_json(data: str) -> EnableSetting:
     return cast(EnableSetting, data)

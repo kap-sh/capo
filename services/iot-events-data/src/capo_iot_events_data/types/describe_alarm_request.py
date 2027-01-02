@@ -17,6 +17,6 @@ class DescribeAlarmRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAlarmRequest) -> dict:
+def _serialize_json(value: DescribeAlarmRequest) -> dict:
     out: dict = {}
     return out

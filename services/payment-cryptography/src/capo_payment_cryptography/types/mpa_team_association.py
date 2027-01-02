@@ -25,13 +25,13 @@ class MpaTeamAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MpaTeamAssociation:
+def _deserialize_aws_json_1_0(data: dict) -> MpaTeamAssociation:
     out: MpaTeamAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_payment_cryptography.types.mpa_operation
 
         out["action"] = (
-            capo_payment_cryptography.types.mpa_operation.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.mpa_operation._deserialize_aws_json_1_0(
                 data["Action"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> MpaTeamAssociation:
         import capo_payment_cryptography.types.association_state
 
         out["association_state"] = (
-            capo_payment_cryptography.types.association_state.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.association_state._deserialize_aws_json_1_0(
                 data["AssociationState"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> MpaTeamAssociation:
         import capo_payment_cryptography.types.mpa_status
 
         out["mpa_status"] = (
-            capo_payment_cryptography.types.mpa_status.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.mpa_status._deserialize_aws_json_1_0(
                 data["MpaStatus"]
             )
         )

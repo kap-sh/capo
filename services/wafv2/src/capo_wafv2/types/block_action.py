@@ -14,24 +14,26 @@ class BlockAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlockAction) -> dict:
+def _serialize_aws_json_1_1(value: BlockAction) -> dict:
     out: dict = {}
     if "custom_response" in value:
         import capo_wafv2.types.custom_response
 
-        out["CustomResponse"] = capo_wafv2.types.custom_response.serialize_aws_json_1_1(
-            value["custom_response"]
+        out["CustomResponse"] = (
+            capo_wafv2.types.custom_response._serialize_aws_json_1_1(
+                value["custom_response"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BlockAction:
+def _deserialize_aws_json_1_1(data: dict) -> BlockAction:
     out: BlockAction = {}  # type: ignore[typeddict-item]
     if data.get("CustomResponse") is not None:
         import capo_wafv2.types.custom_response
 
         out["custom_response"] = (
-            capo_wafv2.types.custom_response.deserialize_aws_json_1_1(
+            capo_wafv2.types.custom_response._deserialize_aws_json_1_1(
                 data["CustomResponse"]
             )
         )

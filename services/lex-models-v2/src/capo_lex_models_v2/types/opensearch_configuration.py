@@ -30,7 +30,7 @@ class OpensearchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpensearchConfiguration) -> dict:
+def _serialize_json(value: OpensearchConfiguration) -> dict:
     out: dict = {}
     out["domainEndpoint"] = value["domain_endpoint"]
     out["indexName"] = value["index_name"]
@@ -39,7 +39,7 @@ def serialize_json(value: OpensearchConfiguration) -> dict:
         import capo_lex_models_v2.types.exact_response_fields
 
         out["exactResponseFields"] = (
-            capo_lex_models_v2.types.exact_response_fields.serialize_json(
+            capo_lex_models_v2.types.exact_response_fields._serialize_json(
                 value["exact_response_fields"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_json(value: OpensearchConfiguration) -> dict:
         import capo_lex_models_v2.types.os_include_fields
 
         out["includeFields"] = (
-            capo_lex_models_v2.types.os_include_fields.serialize_json(
+            capo_lex_models_v2.types.os_include_fields._serialize_json(
                 value["include_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OpensearchConfiguration:
+def _deserialize_json(data: dict) -> OpensearchConfiguration:
     out: OpensearchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("domainEndpoint") is not None:
         out["domain_endpoint"] = data["domainEndpoint"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> OpensearchConfiguration:
         import capo_lex_models_v2.types.exact_response_fields
 
         out["exact_response_fields"] = (
-            capo_lex_models_v2.types.exact_response_fields.deserialize_json(
+            capo_lex_models_v2.types.exact_response_fields._deserialize_json(
                 data["exactResponseFields"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> OpensearchConfiguration:
         import capo_lex_models_v2.types.os_include_fields
 
         out["include_fields"] = (
-            capo_lex_models_v2.types.os_include_fields.deserialize_json(
+            capo_lex_models_v2.types.os_include_fields._deserialize_json(
                 data["includeFields"]
             )
         )

@@ -14,12 +14,12 @@ class GetModelInvocationLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetModelInvocationLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> GetModelInvocationLoggingConfigurationResponse:
     out: GetModelInvocationLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("loggingConfig") is not None:
         import capo_bedrock.types.logging_config
 
-        out["logging_config"] = capo_bedrock.types.logging_config.deserialize_json(
+        out["logging_config"] = capo_bedrock.types.logging_config._deserialize_json(
             data["loggingConfig"]
         )
     return out

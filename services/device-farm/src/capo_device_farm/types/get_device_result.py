@@ -14,12 +14,12 @@ class GetDeviceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDeviceResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDeviceResult:
     out: GetDeviceResult = {}  # type: ignore[typeddict-item]
     if data.get("device") is not None:
         import capo_device_farm.types.device
 
-        out["device"] = capo_device_farm.types.device.deserialize_aws_json_1_1(
+        out["device"] = capo_device_farm.types.device._deserialize_aws_json_1_1(
             data["device"]
         )
     return out

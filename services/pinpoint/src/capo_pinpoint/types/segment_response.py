@@ -46,7 +46,7 @@ class SegmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SegmentResponse:
+def _deserialize_json(data: dict) -> SegmentResponse:
     out: SegmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SegmentResponse:
     if data.get("Dimensions") is not None:
         import capo_pinpoint.types.segment_dimensions
 
-        out["dimensions"] = capo_pinpoint.types.segment_dimensions.deserialize_json(
+        out["dimensions"] = capo_pinpoint.types.segment_dimensions._deserialize_json(
             data["Dimensions"]
         )
     if data.get("Id") is not None:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> SegmentResponse:
         import capo_pinpoint.types.segment_import_resource
 
         out["import_definition"] = (
-            capo_pinpoint.types.segment_import_resource.deserialize_json(
+            capo_pinpoint.types.segment_import_resource._deserialize_json(
                 data["ImportDefinition"]
             )
         )
@@ -77,19 +77,21 @@ def deserialize_json(data: dict) -> SegmentResponse:
     if data.get("SegmentGroups") is not None:
         import capo_pinpoint.types.segment_group_list
 
-        out["segment_groups"] = capo_pinpoint.types.segment_group_list.deserialize_json(
-            data["SegmentGroups"]
+        out["segment_groups"] = (
+            capo_pinpoint.types.segment_group_list._deserialize_json(
+                data["SegmentGroups"]
+            )
         )
     if data.get("SegmentType") is not None:
         import capo_pinpoint.types.segment_type
 
-        out["segment_type"] = capo_pinpoint.types.segment_type.deserialize_json(
+        out["segment_type"] = capo_pinpoint.types.segment_type._deserialize_json(
             data["SegmentType"]
         )
     if data.get("tags") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["tags"] = capo_pinpoint.types.map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_pinpoint.types.map_of__string._deserialize_json(data["tags"])
     if data.get("Version") is not None:
         out["version"] = data["Version"]
     return out

@@ -40,7 +40,7 @@ ProtectedQueryOutputConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQueryOutputConfiguration) -> dict:
+def _serialize_json(value: ProtectedQueryOutputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProtectedQueryOutputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: ProtectedQueryOutputConfiguration) -> dict:
         import capo_cleanrooms.types.protected_query_s3_output_configuration
 
         return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration.serialize_json(
+            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: ProtectedQueryOutputConfiguration) -> dict:
         import capo_cleanrooms.types.protected_query_member_output_configuration
 
         return {
-            "member": capo_cleanrooms.types.protected_query_member_output_configuration.serialize_json(
+            "member": capo_cleanrooms.types.protected_query_member_output_configuration._serialize_json(
                 value["member"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: ProtectedQueryOutputConfiguration) -> dict:
         import capo_cleanrooms.types.protected_query_distribute_output_configuration
 
         return {
-            "distribute": capo_cleanrooms.types.protected_query_distribute_output_configuration.serialize_json(
+            "distribute": capo_cleanrooms.types.protected_query_distribute_output_configuration._serialize_json(
                 value["distribute"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: ProtectedQueryOutputConfiguration) -> dict:
         import capo_cleanrooms.types.intermediate_table_output_configuration
 
         return {
-            "intermediateTable": capo_cleanrooms.types.intermediate_table_output_configuration.serialize_json(
+            "intermediateTable": capo_cleanrooms.types.intermediate_table_output_configuration._serialize_json(
                 value["intermediateTable"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_json(value: ProtectedQueryOutputConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> ProtectedQueryOutputConfiguration:
+def _deserialize_json(data: dict) -> ProtectedQueryOutputConfiguration:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_query_s3_output_configuration
 
         return {
-            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration.deserialize_json(
+            "s3": capo_cleanrooms.types.protected_query_s3_output_configuration._deserialize_json(
                 data["s3"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> ProtectedQueryOutputConfiguration:
         import capo_cleanrooms.types.protected_query_member_output_configuration
 
         return {
-            "member": capo_cleanrooms.types.protected_query_member_output_configuration.deserialize_json(
+            "member": capo_cleanrooms.types.protected_query_member_output_configuration._deserialize_json(
                 data["member"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ProtectedQueryOutputConfiguration:
         import capo_cleanrooms.types.protected_query_distribute_output_configuration
 
         return {
-            "distribute": capo_cleanrooms.types.protected_query_distribute_output_configuration.deserialize_json(
+            "distribute": capo_cleanrooms.types.protected_query_distribute_output_configuration._deserialize_json(
                 data["distribute"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> ProtectedQueryOutputConfiguration:
         import capo_cleanrooms.types.intermediate_table_output_configuration
 
         return {
-            "intermediateTable": capo_cleanrooms.types.intermediate_table_output_configuration.deserialize_json(
+            "intermediateTable": capo_cleanrooms.types.intermediate_table_output_configuration._deserialize_json(
                 data["intermediateTable"]
             )
         }

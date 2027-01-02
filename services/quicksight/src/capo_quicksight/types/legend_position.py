@@ -11,9 +11,9 @@ LegendPosition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LegendPosition) -> str:
+def _serialize_json(value: LegendPosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LegendPosition:
+def _deserialize_json(data: str) -> LegendPosition:
     return cast(LegendPosition, data)

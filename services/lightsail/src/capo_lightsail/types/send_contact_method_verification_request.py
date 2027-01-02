@@ -14,12 +14,12 @@ class SendContactMethodVerificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SendContactMethodVerificationRequest) -> dict:
+def _serialize_aws_json_1_1(value: SendContactMethodVerificationRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.contact_method_verification_protocol
 
     out["protocol"] = (
-        capo_lightsail.types.contact_method_verification_protocol.serialize_aws_json_1_1(
+        capo_lightsail.types.contact_method_verification_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     )

@@ -26,7 +26,7 @@ class AIMlflowConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIMlflowConfig) -> dict:
+def _serialize_aws_json_1_1(value: AIMlflowConfig) -> dict:
     out: dict = {}
     if "mlflow_resource_arn" in value:
         out["MlflowResourceArn"] = value["mlflow_resource_arn"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AIMlflowConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIMlflowConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AIMlflowConfig:
     out: AIMlflowConfig = {}  # type: ignore[typeddict-item]
     if data.get("MlflowResourceArn") is not None:
         out["mlflow_resource_arn"] = data["MlflowResourceArn"]

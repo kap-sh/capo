@@ -39,7 +39,7 @@ SearchFilterClause: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchFilterClause) -> dict:
+def _serialize_aws_json_1_1(value: SearchFilterClause) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SearchFilterClause: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: SearchFilterClause) -> dict:
         import capo_glue.types.search_filter_clause_list
 
         return {
-            "AndAllFilters": capo_glue.types.search_filter_clause_list.serialize_aws_json_1_1(
+            "AndAllFilters": capo_glue.types.search_filter_clause_list._serialize_aws_json_1_1(
                 value["AndAllFilters"]
             )
         }
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: SearchFilterClause) -> dict:
         import capo_glue.types.search_filter_clause_list
 
         return {
-            "OrAnyFilters": capo_glue.types.search_filter_clause_list.serialize_aws_json_1_1(
+            "OrAnyFilters": capo_glue.types.search_filter_clause_list._serialize_aws_json_1_1(
                 value["OrAnyFilters"]
             )
         }
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: SearchFilterClause) -> dict:
         import capo_glue.types.search_attribute_filter
 
         return {
-            "AttributeFilter": capo_glue.types.search_attribute_filter.serialize_aws_json_1_1(
+            "AttributeFilter": capo_glue.types.search_attribute_filter._serialize_aws_json_1_1(
                 value["AttributeFilter"]
             )
         }
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: SearchFilterClause) -> dict:
         import capo_glue.types.search_map_filter
 
         return {
-            "MapFilter": capo_glue.types.search_map_filter.serialize_aws_json_1_1(
+            "MapFilter": capo_glue.types.search_map_filter._serialize_aws_json_1_1(
                 value["MapFilter"]
             )
         }

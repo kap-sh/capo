@@ -25,7 +25,7 @@ class EndpointLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointLocation) -> dict:
+def _serialize_json(value: EndpointLocation) -> dict:
     out: dict = {}
     if "city" in value:
         out["City"] = value["city"]
@@ -58,7 +58,7 @@ def serialize_json(value: EndpointLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EndpointLocation:
+def _deserialize_json(data: dict) -> EndpointLocation:
     out: EndpointLocation = {}  # type: ignore[typeddict-item]
     if data.get("City") is not None:
         out["city"] = data["City"]

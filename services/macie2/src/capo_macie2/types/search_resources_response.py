@@ -19,13 +19,13 @@ class SearchResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchResourcesResponse:
+def _deserialize_json(data: dict) -> SearchResourcesResponse:
     out: SearchResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("matchingResources") is not None:
         import capo_macie2.types.__list_of_matching_resource
 
         out["matching_resources"] = (
-            capo_macie2.types.__list_of_matching_resource.deserialize_json(
+            capo_macie2.types.__list_of_matching_resource._deserialize_json(
                 data["matchingResources"]
             )
         )

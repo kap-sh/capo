@@ -53,7 +53,7 @@ class AccessControlApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessControlApplicationSummary:
+def _deserialize_json(data: dict) -> AccessControlApplicationSummary:
     out: AccessControlApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AccessControlApplicationSummary:
         import capo_quicksight.types.access_control_application_authentication_type
 
         out["authentication_type"] = (
-            capo_quicksight.types.access_control_application_authentication_type.deserialize_json(
+            capo_quicksight.types.access_control_application_authentication_type._deserialize_json(
                 data["AuthenticationType"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AccessControlApplicationSummary:
         import capo_quicksight.types.access_control_application_status
 
         out["status"] = (
-            capo_quicksight.types.access_control_application_status.deserialize_json(
+            capo_quicksight.types.access_control_application_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -104,8 +104,10 @@ def deserialize_json(data: dict) -> AccessControlApplicationSummary:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     else:
         import datetime
@@ -117,7 +119,7 @@ def deserialize_json(data: dict) -> AccessControlApplicationSummary:
         import capo_quicksight.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -135,7 +137,7 @@ def deserialize_json(data: dict) -> AccessControlApplicationSummary:
         import capo_quicksight.types.idp_authorizing_config_summary
 
         out["idp_authorizing_configuration"] = (
-            capo_quicksight.types.idp_authorizing_config_summary.deserialize_json(
+            capo_quicksight.types.idp_authorizing_config_summary._deserialize_json(
                 data["IdpAuthorizingConfiguration"]
             )
         )
@@ -143,7 +145,7 @@ def deserialize_json(data: dict) -> AccessControlApplicationSummary:
         import capo_quicksight.types.quick_authentication_config
 
         out["quick_authentication_configuration"] = (
-            capo_quicksight.types.quick_authentication_config.deserialize_json(
+            capo_quicksight.types.quick_authentication_config._deserialize_json(
                 data["QuickAuthenticationConfiguration"]
             )
         )

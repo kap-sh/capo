@@ -17,7 +17,7 @@ class GetExecutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetExecutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetExecutionRequest) -> dict:
     out: dict = {}
     out["ExportArn"] = value["export_arn"]
     out["ExecutionId"] = value["execution_id"]

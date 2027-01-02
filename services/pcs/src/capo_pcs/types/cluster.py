@@ -46,7 +46,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Cluster:
+def _deserialize_aws_json_1_0(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> Cluster:
     if data.get("status") is not None:
         import capo_pcs.types.cluster_status
 
-        out["status"] = capo_pcs.types.cluster_status.deserialize_aws_json_1_0(
+        out["status"] = capo_pcs.types.cluster_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> Cluster:
     if data.get("scheduler") is not None:
         import capo_pcs.types.scheduler
 
-        out["scheduler"] = capo_pcs.types.scheduler.deserialize_aws_json_1_0(
+        out["scheduler"] = capo_pcs.types.scheduler._deserialize_aws_json_1_0(
             data["scheduler"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> Cluster:
     if data.get("size") is not None:
         import capo_pcs.types.size
 
-        out["size"] = capo_pcs.types.size.deserialize_aws_json_1_0(data["size"])
+        out["size"] = capo_pcs.types.size._deserialize_aws_json_1_0(data["size"])
     else:
         import typing
 
@@ -112,14 +112,14 @@ def deserialize_aws_json_1_0(data: dict) -> Cluster:
         import capo_pcs.types.cluster_slurm_configuration
 
         out["slurm_configuration"] = (
-            capo_pcs.types.cluster_slurm_configuration.deserialize_aws_json_1_0(
+            capo_pcs.types.cluster_slurm_configuration._deserialize_aws_json_1_0(
                 data["slurmConfiguration"]
             )
         )
     if data.get("networking") is not None:
         import capo_pcs.types.networking
 
-        out["networking"] = capo_pcs.types.networking.deserialize_aws_json_1_0(
+        out["networking"] = capo_pcs.types.networking._deserialize_aws_json_1_0(
             data["networking"]
         )
     else:
@@ -127,13 +127,13 @@ def deserialize_aws_json_1_0(data: dict) -> Cluster:
     if data.get("endpoints") is not None:
         import capo_pcs.types.endpoints
 
-        out["endpoints"] = capo_pcs.types.endpoints.deserialize_aws_json_1_0(
+        out["endpoints"] = capo_pcs.types.endpoints._deserialize_aws_json_1_0(
             data["endpoints"]
         )
     if data.get("errorInfo") is not None:
         import capo_pcs.types.error_info_list
 
-        out["error_info"] = capo_pcs.types.error_info_list.deserialize_aws_json_1_0(
+        out["error_info"] = capo_pcs.types.error_info_list._deserialize_aws_json_1_0(
             data["errorInfo"]
         )
     return out

@@ -29,7 +29,7 @@ class CaseAttachmentAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CaseAttachmentAttributes:
+def _deserialize_json(data: dict) -> CaseAttachmentAttributes:
     out: CaseAttachmentAttributes = {}  # type: ignore[typeddict-item]
     if data.get("attachmentId") is not None:
         out["attachment_id"] = data["attachmentId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CaseAttachmentAttributes:
         import capo_security_ir.types.case_attachment_status
 
         out["attachment_status"] = (
-            capo_security_ir.types.case_attachment_status.deserialize_json(
+            capo_security_ir.types.case_attachment_status._deserialize_json(
                 data["attachmentStatus"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CaseAttachmentAttributes:
         import capo_security_ir.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_security_ir.types._prelude.timestamp.deserialize_json(
+            capo_security_ir.types._prelude.timestamp._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CaseAttachmentAttributes:
     return out
 
 
-def redact_sensitive(value: CaseAttachmentAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: CaseAttachmentAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_name" in value:
         out["file_name"] = "*** Sensitive Data Redacted ***"

@@ -19,7 +19,7 @@ class ModifyInstanceFleetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyInstanceFleetInput) -> dict:
+def _serialize_aws_json_1_1(value: ModifyInstanceFleetInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ModifyInstanceFleetInput) -> dict:
         import capo_emr.types.instance_fleet_modify_config
 
         out["InstanceFleet"] = (
-            capo_emr.types.instance_fleet_modify_config.serialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_modify_config._serialize_aws_json_1_1(
                 value["instance_fleet"]
             )
         )

@@ -35,7 +35,7 @@ class GetSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionResponse:
+def _deserialize_json(data: dict) -> GetSessionResponse:
     out: GetSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_bedrock_agent_runtime.types.session_status
 
         out["session_status"] = (
-            capo_bedrock_agent_runtime.types.session_status.deserialize_json(
+            capo_bedrock_agent_runtime.types.session_status._deserialize_json(
                 data["sessionStatus"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["last_updated_at"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GetSessionResponse:
         import capo_bedrock_agent_runtime.types.session_metadata_map
 
         out["session_metadata"] = (
-            capo_bedrock_agent_runtime.types.session_metadata_map.deserialize_json(
+            capo_bedrock_agent_runtime.types.session_metadata_map._deserialize_json(
                 data["sessionMetadata"]
             )
         )

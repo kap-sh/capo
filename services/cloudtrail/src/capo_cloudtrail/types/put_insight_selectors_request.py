@@ -26,14 +26,14 @@ class PutInsightSelectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutInsightSelectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutInsightSelectorsRequest) -> dict:
     out: dict = {}
     if "trail_name" in value:
         out["TrailName"] = value["trail_name"]
     import capo_cloudtrail.types.insight_selectors
 
     out["InsightSelectors"] = (
-        capo_cloudtrail.types.insight_selectors.serialize_aws_json_1_1(
+        capo_cloudtrail.types.insight_selectors._serialize_aws_json_1_1(
             value["insight_selectors"]
         )
     )

@@ -17,29 +17,29 @@ class AuthorizationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationConfig) -> dict:
+def _serialize_json(value: AuthorizationConfig) -> dict:
     out: dict = {}
     import capo_appsync.types.authorization_type
 
-    out["authorizationType"] = capo_appsync.types.authorization_type.serialize_json(
+    out["authorizationType"] = capo_appsync.types.authorization_type._serialize_json(
         value["authorization_type"]
     )
     if "aws_iam_config" in value:
         import capo_appsync.types.aws_iam_config
 
-        out["awsIamConfig"] = capo_appsync.types.aws_iam_config.serialize_json(
+        out["awsIamConfig"] = capo_appsync.types.aws_iam_config._serialize_json(
             value["aws_iam_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizationConfig:
+def _deserialize_json(data: dict) -> AuthorizationConfig:
     out: AuthorizationConfig = {}  # type: ignore[typeddict-item]
     if data.get("authorizationType") is not None:
         import capo_appsync.types.authorization_type
 
         out["authorization_type"] = (
-            capo_appsync.types.authorization_type.deserialize_json(
+            capo_appsync.types.authorization_type._deserialize_json(
                 data["authorizationType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AuthorizationConfig:
     if data.get("awsIamConfig") is not None:
         import capo_appsync.types.aws_iam_config
 
-        out["aws_iam_config"] = capo_appsync.types.aws_iam_config.deserialize_json(
+        out["aws_iam_config"] = capo_appsync.types.aws_iam_config._deserialize_json(
             data["awsIamConfig"]
         )
     return out

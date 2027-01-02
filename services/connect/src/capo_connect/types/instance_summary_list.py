@@ -11,20 +11,20 @@ InstanceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstanceSummaryList:
+def _deserialize_json(data: list) -> InstanceSummaryList:
     import capo_connect.types.instance_summary
 
     out: InstanceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.instance_summary.deserialize_json(item))
+        out.append(capo_connect.types.instance_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: InstanceSummaryList) -> list[Any]:
+def _redact_sensitive(value: InstanceSummaryList) -> list[Any]:
     import capo_connect.types.instance_summary
 
     return [
-        capo_connect.types.instance_summary.redact_sensitive(item) for item in value
+        capo_connect.types.instance_summary._redact_sensitive(item) for item in value
     ]

@@ -17,20 +17,20 @@ class DataIntegrationFlowFieldPriorityDedupeField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowFieldPriorityDedupeField) -> dict:
+def _serialize_json(value: DataIntegrationFlowFieldPriorityDedupeField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_supplychain.types.data_integration_flow_field_priority_dedupe_sort_order
 
     out["sortOrder"] = (
-        capo_supplychain.types.data_integration_flow_field_priority_dedupe_sort_order.serialize_json(
+        capo_supplychain.types.data_integration_flow_field_priority_dedupe_sort_order._serialize_json(
             value["sort_order"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowFieldPriorityDedupeField:
+def _deserialize_json(data: dict) -> DataIntegrationFlowFieldPriorityDedupeField:
     out: DataIntegrationFlowFieldPriorityDedupeField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowFieldPriorityDedupeField:
         import capo_supplychain.types.data_integration_flow_field_priority_dedupe_sort_order
 
         out["sort_order"] = (
-            capo_supplychain.types.data_integration_flow_field_priority_dedupe_sort_order.deserialize_json(
+            capo_supplychain.types.data_integration_flow_field_priority_dedupe_sort_order._deserialize_json(
                 data["sortOrder"]
             )
         )

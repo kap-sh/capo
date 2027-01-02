@@ -98,9 +98,9 @@ class ActResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.create_act_request
 
-            return capo_nova_act.types.create_act_request.redact_sensitive(input_)
+            return capo_nova_act.types.create_act_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAct", redact_input=_redact_input)
         )
         input_: capo_nova_act.types.create_act_request.CreateActRequest = {
@@ -168,7 +168,7 @@ class ActResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListActs")
         )
         input_: capo_nova_act.types.list_acts_request.ListActsRequest = {
@@ -244,16 +244,18 @@ class ActResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.invoke_act_step_request
 
-            return capo_nova_act.types.invoke_act_step_request.redact_sensitive(input_)
+            return capo_nova_act.types.invoke_act_step_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse",
         ) -> dict[str, Any]:
             import capo_nova_act.types.invoke_act_step_response
 
-            return capo_nova_act.types.invoke_act_step_response.redact_sensitive(output)
+            return capo_nova_act.types.invoke_act_step_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeActStep",
@@ -329,9 +331,9 @@ class ActResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.update_act_request
 
-            return capo_nova_act.types.update_act_request.redact_sensitive(input_)
+            return capo_nova_act.types.update_act_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAct", redact_input=_redact_input)
         )
         input_: capo_nova_act.types.update_act_request.UpdateActRequest = {
@@ -409,9 +411,9 @@ class AsyncActResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.create_act_request
 
-            return capo_nova_act.types.create_act_request.redact_sensitive(input_)
+            return capo_nova_act.types.create_act_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAct", redact_input=_redact_input)
         )
         input_: capo_nova_act.types.create_act_request.CreateActRequest = {
@@ -480,7 +482,7 @@ class AsyncActResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListActs")
         )
         input_: capo_nova_act.types.list_acts_request.ListActsRequest = {
@@ -557,16 +559,18 @@ class AsyncActResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.invoke_act_step_request
 
-            return capo_nova_act.types.invoke_act_step_request.redact_sensitive(input_)
+            return capo_nova_act.types.invoke_act_step_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_nova_act.types.invoke_act_step_response.InvokeActStepResponse",
         ) -> dict[str, Any]:
             import capo_nova_act.types.invoke_act_step_response
 
-            return capo_nova_act.types.invoke_act_step_response.redact_sensitive(output)
+            return capo_nova_act.types.invoke_act_step_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeActStep",
@@ -643,9 +647,9 @@ class AsyncActResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.update_act_request
 
-            return capo_nova_act.types.update_act_request.redact_sensitive(input_)
+            return capo_nova_act.types.update_act_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAct", redact_input=_redact_input)
         )
         input_: capo_nova_act.types.update_act_request.UpdateActRequest = {

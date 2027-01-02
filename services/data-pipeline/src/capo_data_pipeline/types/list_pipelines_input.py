@@ -14,7 +14,7 @@ class ListPipelinesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPipelinesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListPipelinesInput) -> dict:
     out: dict = {}
     if "marker" in value:
         out["marker"] = value["marker"]

@@ -26,7 +26,7 @@ class SendAlexaOfferToMasterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendAlexaOfferToMasterRequest) -> dict:
+def _serialize_json(value: SendAlexaOfferToMasterRequest) -> dict:
     out: dict = {}
     if "channel_arn" in value:
         out["ChannelARN"] = value["channel_arn"]

@@ -19,7 +19,7 @@ class DescribeServiceUpdatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeServiceUpdatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeServiceUpdatesResponse:
     out: DescribeServiceUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeServiceUpdatesResponse:
         import capo_memorydb.types.service_update_list
 
         out["service_updates"] = (
-            capo_memorydb.types.service_update_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.service_update_list._deserialize_aws_json_1_1(
                 data["ServiceUpdates"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeServiceUpdatesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeServiceUpdatesResponse:
+def _deserialize_cbor(data: dict) -> DescribeServiceUpdatesResponse:
     out: DescribeServiceUpdatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> DescribeServiceUpdatesResponse:
         import capo_memorydb.types.service_update_list
 
         out["service_updates"] = (
-            capo_memorydb.types.service_update_list.deserialize_cbor(
+            capo_memorydb.types.service_update_list._deserialize_cbor(
                 data["ServiceUpdates"]
             )
         )

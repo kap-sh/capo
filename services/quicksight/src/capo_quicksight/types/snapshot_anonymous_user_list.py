@@ -11,19 +11,19 @@ SnapshotAnonymousUserList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotAnonymousUserList) -> list:
+def _serialize_json(value: SnapshotAnonymousUserList) -> list:
     import capo_quicksight.types.snapshot_anonymous_user
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.snapshot_anonymous_user.serialize_json(item))
+        out.append(capo_quicksight.types.snapshot_anonymous_user._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: SnapshotAnonymousUserList) -> list[Any]:
+def _redact_sensitive(value: SnapshotAnonymousUserList) -> list[Any]:
     import capo_quicksight.types.snapshot_anonymous_user
 
     return [
-        capo_quicksight.types.snapshot_anonymous_user.redact_sensitive(item)
+        capo_quicksight.types.snapshot_anonymous_user._redact_sensitive(item)
         for item in value
     ]

@@ -69,7 +69,7 @@ class NotificationEventSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationEventSchema:
+def _deserialize_json(data: dict) -> NotificationEventSchema:
     out: NotificationEventSchema = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> NotificationEventSchema:
         import capo_notifications.types.source_event_metadata
 
         out["source_event_metadata"] = (
-            capo_notifications.types.source_event_metadata.deserialize_json(
+            capo_notifications.types.source_event_metadata._deserialize_json(
                 data["sourceEventMetadata"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> NotificationEventSchema:
         import capo_notifications.types.message_components
 
         out["message_components"] = (
-            capo_notifications.types.message_components.deserialize_json(
+            capo_notifications.types.message_components._deserialize_json(
                 data["messageComponents"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> NotificationEventSchema:
         import capo_notifications.types.aggregation_summary
 
         out["aggregation_summary"] = (
-            capo_notifications.types.aggregation_summary.deserialize_json(
+            capo_notifications.types.aggregation_summary._deserialize_json(
                 data["aggregationSummary"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> NotificationEventSchema:
     if data.get("textParts") is not None:
         import capo_notifications.types.text_parts
 
-        out["text_parts"] = capo_notifications.types.text_parts.deserialize_json(
+        out["text_parts"] = capo_notifications.types.text_parts._deserialize_json(
             data["textParts"]
         )
     else:
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> NotificationEventSchema:
     if data.get("media") is not None:
         import capo_notifications.types.media
 
-        out["media"] = capo_notifications.types.media.deserialize_json(data["media"])
+        out["media"] = capo_notifications.types.media._deserialize_json(data["media"])
     else:
         out["media"] = []
     if data.get("organizationalUnitId") is not None:

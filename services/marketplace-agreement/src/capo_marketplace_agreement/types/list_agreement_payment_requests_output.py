@@ -17,7 +17,7 @@ class ListAgreementPaymentRequestsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAgreementPaymentRequestsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListAgreementPaymentRequestsOutput:
     out: ListAgreementPaymentRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListAgreementPaymentRequestsOutput:
         import capo_marketplace_agreement.types.payment_request_summary_list
 
         out["items"] = (
-            capo_marketplace_agreement.types.payment_request_summary_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.payment_request_summary_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListAgreementPaymentRequestsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAgreementPaymentRequestsOutput:
+def _deserialize_cbor(data: dict) -> ListAgreementPaymentRequestsOutput:
     out: ListAgreementPaymentRequestsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ListAgreementPaymentRequestsOutput:
         import capo_marketplace_agreement.types.payment_request_summary_list
 
         out["items"] = (
-            capo_marketplace_agreement.types.payment_request_summary_list.deserialize_cbor(
+            capo_marketplace_agreement.types.payment_request_summary_list._deserialize_cbor(
                 data["items"]
             )
         )

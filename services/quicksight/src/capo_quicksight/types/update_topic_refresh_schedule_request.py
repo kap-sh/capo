@@ -25,12 +25,12 @@ class UpdateTopicRefreshScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTopicRefreshScheduleRequest) -> dict:
+def _serialize_json(value: UpdateTopicRefreshScheduleRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.topic_refresh_schedule
 
     out["RefreshSchedule"] = (
-        capo_quicksight.types.topic_refresh_schedule.serialize_json(
+        capo_quicksight.types.topic_refresh_schedule._serialize_json(
             value["refresh_schedule"]
         )
     )

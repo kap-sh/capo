@@ -20,7 +20,7 @@ class GetWorkUnitResultsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkUnitResultsRequest) -> dict:
+def _serialize_json(value: GetWorkUnitResultsRequest) -> dict:
     out: dict = {}
     out["QueryId"] = value["query_id"]
     out["WorkUnitId"] = value["work_unit_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: GetWorkUnitResultsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: GetWorkUnitResultsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetWorkUnitResultsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "work_unit_token" in value:
         out["work_unit_token"] = "*** Sensitive Data Redacted ***"

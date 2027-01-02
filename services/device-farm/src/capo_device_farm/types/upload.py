@@ -41,7 +41,7 @@ class Upload(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Upload:
+def _deserialize_aws_json_1_1(data: dict) -> Upload:
     out: Upload = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -50,19 +50,19 @@ def deserialize_aws_json_1_1(data: dict) -> Upload:
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("type") is not None:
         import capo_device_farm.types.upload_type
 
-        out["type"] = capo_device_farm.types.upload_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.upload_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("status") is not None:
         import capo_device_farm.types.upload_status
 
-        out["status"] = capo_device_farm.types.upload_status.deserialize_aws_json_1_1(
+        out["status"] = capo_device_farm.types.upload_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("url") is not None:
@@ -77,14 +77,14 @@ def deserialize_aws_json_1_1(data: dict) -> Upload:
         import capo_device_farm.types.upload_category
 
         out["category"] = (
-            capo_device_farm.types.upload_category.deserialize_aws_json_1_1(
+            capo_device_farm.types.upload_category._deserialize_aws_json_1_1(
                 data["category"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Upload) -> dict[str, Any]:
+def _redact_sensitive(value: Upload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

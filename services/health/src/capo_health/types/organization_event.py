@@ -49,7 +49,7 @@ class OrganizationEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
     out: OrganizationEvent = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
         import capo_health.types.event_type_category
 
         out["event_type_category"] = (
-            capo_health.types.event_type_category.deserialize_aws_json_1_1(
+            capo_health.types.event_type_category._deserialize_aws_json_1_1(
                 data["eventTypeCategory"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
         import capo_health.types.event_scope_code
 
         out["event_scope_code"] = (
-            capo_health.types.event_scope_code.deserialize_aws_json_1_1(
+            capo_health.types.event_scope_code._deserialize_aws_json_1_1(
                 data["eventScopeCode"]
             )
         )
@@ -78,26 +78,28 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
     if data.get("startTime") is not None:
         import capo_health.types.timestamp
 
-        out["start_time"] = capo_health.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_health.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_health.types.timestamp
 
-        out["end_time"] = capo_health.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_health.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_health.types.timestamp
 
-        out["last_updated_time"] = capo_health.types.timestamp.deserialize_aws_json_1_1(
-            data["lastUpdatedTime"]
+        out["last_updated_time"] = (
+            capo_health.types.timestamp._deserialize_aws_json_1_1(
+                data["lastUpdatedTime"]
+            )
         )
     if data.get("statusCode") is not None:
         import capo_health.types.event_status_code
 
         out["status_code"] = (
-            capo_health.types.event_status_code.deserialize_aws_json_1_1(
+            capo_health.types.event_status_code._deserialize_aws_json_1_1(
                 data["statusCode"]
             )
         )
@@ -105,21 +107,23 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationEvent:
         import capo_health.types.event_actionability
 
         out["actionability"] = (
-            capo_health.types.event_actionability.deserialize_aws_json_1_1(
+            capo_health.types.event_actionability._deserialize_aws_json_1_1(
                 data["actionability"]
             )
         )
     if data.get("personas") is not None:
         import capo_health.types.event_persona_list
 
-        out["personas"] = capo_health.types.event_persona_list.deserialize_aws_json_1_1(
-            data["personas"]
+        out["personas"] = (
+            capo_health.types.event_persona_list._deserialize_aws_json_1_1(
+                data["personas"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationEvent:
+def _deserialize_cbor(data: dict) -> OrganizationEvent:
     out: OrganizationEvent = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -131,14 +135,14 @@ def deserialize_cbor(data: dict) -> OrganizationEvent:
         import capo_health.types.event_type_category
 
         out["event_type_category"] = (
-            capo_health.types.event_type_category.deserialize_cbor(
+            capo_health.types.event_type_category._deserialize_cbor(
                 data["eventTypeCategory"]
             )
         )
     if data.get("eventScopeCode") is not None:
         import capo_health.types.event_scope_code
 
-        out["event_scope_code"] = capo_health.types.event_scope_code.deserialize_cbor(
+        out["event_scope_code"] = capo_health.types.event_scope_code._deserialize_cbor(
             data["eventScopeCode"]
         )
     if data.get("region") is not None:
@@ -146,35 +150,35 @@ def deserialize_cbor(data: dict) -> OrganizationEvent:
     if data.get("startTime") is not None:
         import capo_health.types.timestamp
 
-        out["start_time"] = capo_health.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_health.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_health.types.timestamp
 
-        out["end_time"] = capo_health.types.timestamp.deserialize_cbor(data["endTime"])
+        out["end_time"] = capo_health.types.timestamp._deserialize_cbor(data["endTime"])
     if data.get("lastUpdatedTime") is not None:
         import capo_health.types.timestamp
 
-        out["last_updated_time"] = capo_health.types.timestamp.deserialize_cbor(
+        out["last_updated_time"] = capo_health.types.timestamp._deserialize_cbor(
             data["lastUpdatedTime"]
         )
     if data.get("statusCode") is not None:
         import capo_health.types.event_status_code
 
-        out["status_code"] = capo_health.types.event_status_code.deserialize_cbor(
+        out["status_code"] = capo_health.types.event_status_code._deserialize_cbor(
             data["statusCode"]
         )
     if data.get("actionability") is not None:
         import capo_health.types.event_actionability
 
-        out["actionability"] = capo_health.types.event_actionability.deserialize_cbor(
+        out["actionability"] = capo_health.types.event_actionability._deserialize_cbor(
             data["actionability"]
         )
     if data.get("personas") is not None:
         import capo_health.types.event_persona_list
 
-        out["personas"] = capo_health.types.event_persona_list.deserialize_cbor(
+        out["personas"] = capo_health.types.event_persona_list._deserialize_cbor(
             data["personas"]
         )
     return out

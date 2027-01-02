@@ -32,14 +32,14 @@ class CreateNotifyCodeConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotifyCodeConfigurationInput) -> dict:
+def _serialize_json(value: CreateNotifyCodeConfigurationInput) -> dict:
     out: dict = {}
     out["notifyCodeConfigurationName"] = value["notify_code_configuration_name"]
     if "code_configuration_parameters" in value:
         import capo_endusermessaging.types.code_configuration_parameters
 
         out["codeConfigurationParameters"] = (
-            capo_endusermessaging.types.code_configuration_parameters.serialize_json(
+            capo_endusermessaging.types.code_configuration_parameters._serialize_json(
                 value["code_configuration_parameters"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: CreateNotifyCodeConfigurationInput) -> dict:
         import capo_endusermessaging.types.channel_parameters
 
         out["channelParameters"] = (
-            capo_endusermessaging.types.channel_parameters.serialize_json(
+            capo_endusermessaging.types.channel_parameters._serialize_json(
                 value["channel_parameters"]
             )
         )
@@ -58,17 +58,19 @@ def serialize_json(value: CreateNotifyCodeConfigurationInput) -> dict:
     if "tags" in value:
         import capo_endusermessaging.types.tag_list
 
-        out["tags"] = capo_endusermessaging.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_endusermessaging.types.tag_list._serialize_json(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateNotifyCodeConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNotifyCodeConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_parameters" in value:
         import capo_endusermessaging.types.channel_parameters
 
         out["channel_parameters"] = (
-            capo_endusermessaging.types.channel_parameters.redact_sensitive(
+            capo_endusermessaging.types.channel_parameters._redact_sensitive(
                 value["channel_parameters"]
             )
         )

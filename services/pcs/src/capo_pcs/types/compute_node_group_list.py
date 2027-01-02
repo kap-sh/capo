@@ -11,7 +11,7 @@ ComputeNodeGroupList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ComputeNodeGroupList:
+def _deserialize_aws_json_1_0(data: list) -> ComputeNodeGroupList:
     import capo_pcs.types.compute_node_group_summary
 
     out: ComputeNodeGroupList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> ComputeNodeGroupList:
         if item is None:
             continue
         out.append(
-            capo_pcs.types.compute_node_group_summary.deserialize_aws_json_1_0(item)
+            capo_pcs.types.compute_node_group_summary._deserialize_aws_json_1_0(item)
         )
     return out

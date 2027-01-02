@@ -22,28 +22,28 @@ class RecordingModeOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordingModeOverride) -> dict:
+def _serialize_aws_json_1_1(value: RecordingModeOverride) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_config_service.types.recording_mode_resource_types_list
 
     out["resourceTypes"] = (
-        capo_config_service.types.recording_mode_resource_types_list.serialize_aws_json_1_1(
+        capo_config_service.types.recording_mode_resource_types_list._serialize_aws_json_1_1(
             value["resource_types"]
         )
     )
     import capo_config_service.types.recording_frequency
 
     out["recordingFrequency"] = (
-        capo_config_service.types.recording_frequency.serialize_aws_json_1_1(
+        capo_config_service.types.recording_frequency._serialize_aws_json_1_1(
             value["recording_frequency"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordingModeOverride:
+def _deserialize_aws_json_1_1(data: dict) -> RecordingModeOverride:
     out: RecordingModeOverride = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordingModeOverride:
         import capo_config_service.types.recording_mode_resource_types_list
 
         out["resource_types"] = (
-            capo_config_service.types.recording_mode_resource_types_list.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_mode_resource_types_list._deserialize_aws_json_1_1(
                 data["resourceTypes"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecordingModeOverride:
         import capo_config_service.types.recording_frequency
 
         out["recording_frequency"] = (
-            capo_config_service.types.recording_frequency.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_frequency._deserialize_aws_json_1_1(
                 data["recordingFrequency"]
             )
         )

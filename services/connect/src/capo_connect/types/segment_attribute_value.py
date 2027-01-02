@@ -35,15 +35,17 @@ class SegmentAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentAttributeValue) -> dict:
+def _serialize_json(value: SegmentAttributeValue) -> dict:
     out: dict = {}
     if "value_string" in value:
         out["ValueString"] = value["value_string"]
     if "value_map" in value:
         import capo_connect.types.segment_attribute_value_map
 
-        out["ValueMap"] = capo_connect.types.segment_attribute_value_map.serialize_json(
-            value["value_map"]
+        out["ValueMap"] = (
+            capo_connect.types.segment_attribute_value_map._serialize_json(
+                value["value_map"]
+            )
         )
     if "value_integer" in value:
         out["ValueInteger"] = value["value_integer"]
@@ -51,7 +53,7 @@ def serialize_json(value: SegmentAttributeValue) -> dict:
         import capo_connect.types.segment_attribute_value_list
 
         out["ValueList"] = (
-            capo_connect.types.segment_attribute_value_list.serialize_json(
+            capo_connect.types.segment_attribute_value_list._serialize_json(
                 value["value_list"]
             )
         )
@@ -60,7 +62,7 @@ def serialize_json(value: SegmentAttributeValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SegmentAttributeValue:
+def _deserialize_json(data: dict) -> SegmentAttributeValue:
     out: SegmentAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("ValueString") is not None:
         out["value_string"] = data["ValueString"]
@@ -68,7 +70,7 @@ def deserialize_json(data: dict) -> SegmentAttributeValue:
         import capo_connect.types.segment_attribute_value_map
 
         out["value_map"] = (
-            capo_connect.types.segment_attribute_value_map.deserialize_json(
+            capo_connect.types.segment_attribute_value_map._deserialize_json(
                 data["ValueMap"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> SegmentAttributeValue:
         import capo_connect.types.segment_attribute_value_list
 
         out["value_list"] = (
-            capo_connect.types.segment_attribute_value_list.deserialize_json(
+            capo_connect.types.segment_attribute_value_list._deserialize_json(
                 data["ValueList"]
             )
         )

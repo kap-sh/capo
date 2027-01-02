@@ -105,50 +105,50 @@ class S3CopyObjectOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3CopyObjectOperation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3CopyObjectOperation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "target_resource" in value:
         SubElement(el, "TargetResource").text = str(value["target_resource"])
     if "canned_access_control_list" in value:
         import capo_s3_control.types.s3_canned_access_control_list
 
-        capo_s3_control.types.s3_canned_access_control_list.serialize_xml(
+        capo_s3_control.types.s3_canned_access_control_list._serialize_xml(
             value["canned_access_control_list"], el, "CannedAccessControlList"
         )
     if "access_control_grants" in value:
         import capo_s3_control.types.s3_grant_list
 
-        capo_s3_control.types.s3_grant_list.serialize_xml(
+        capo_s3_control.types.s3_grant_list._serialize_xml(
             value["access_control_grants"], el, "AccessControlGrants"
         )
     if "metadata_directive" in value:
         import capo_s3_control.types.s3_metadata_directive
 
-        capo_s3_control.types.s3_metadata_directive.serialize_xml(
+        capo_s3_control.types.s3_metadata_directive._serialize_xml(
             value["metadata_directive"], el, "MetadataDirective"
         )
     if "annotation_directive" in value:
         import capo_s3_control.types.s3_annotation_directive
 
-        capo_s3_control.types.s3_annotation_directive.serialize_xml(
+        capo_s3_control.types.s3_annotation_directive._serialize_xml(
             value["annotation_directive"], el, "AnnotationDirective"
         )
     if "modified_since_constraint" in value:
         import capo_s3_control.types.time_stamp
 
-        capo_s3_control.types.time_stamp.serialize_xml(
+        capo_s3_control.types.time_stamp._serialize_xml(
             value["modified_since_constraint"], el, "ModifiedSinceConstraint"
         )
     if "new_object_metadata" in value:
         import capo_s3_control.types.s3_object_metadata
 
-        capo_s3_control.types.s3_object_metadata.serialize_xml(
+        capo_s3_control.types.s3_object_metadata._serialize_xml(
             value["new_object_metadata"], el, "NewObjectMetadata"
         )
     if "new_object_tagging" in value:
         import capo_s3_control.types.s3_tag_set
 
-        capo_s3_control.types.s3_tag_set.serialize_xml(
+        capo_s3_control.types.s3_tag_set._serialize_xml(
             value["new_object_tagging"], el, "NewObjectTagging"
         )
     if "redirect_location" in value:
@@ -159,13 +159,13 @@ def serialize_xml(value: S3CopyObjectOperation, parent: Element, tag: str) -> No
     if "storage_class" in value:
         import capo_s3_control.types.s3_storage_class
 
-        capo_s3_control.types.s3_storage_class.serialize_xml(
+        capo_s3_control.types.s3_storage_class._serialize_xml(
             value["storage_class"], el, "StorageClass"
         )
     if "un_modified_since_constraint" in value:
         import capo_s3_control.types.time_stamp
 
-        capo_s3_control.types.time_stamp.serialize_xml(
+        capo_s3_control.types.time_stamp._serialize_xml(
             value["un_modified_since_constraint"], el, "UnModifiedSinceConstraint"
         )
     if "sse_aws_kms_key_id" in value:
@@ -175,19 +175,19 @@ def serialize_xml(value: S3CopyObjectOperation, parent: Element, tag: str) -> No
     if "object_lock_legal_hold_status" in value:
         import capo_s3_control.types.s3_object_lock_legal_hold_status
 
-        capo_s3_control.types.s3_object_lock_legal_hold_status.serialize_xml(
+        capo_s3_control.types.s3_object_lock_legal_hold_status._serialize_xml(
             value["object_lock_legal_hold_status"], el, "ObjectLockLegalHoldStatus"
         )
     if "object_lock_mode" in value:
         import capo_s3_control.types.s3_object_lock_mode
 
-        capo_s3_control.types.s3_object_lock_mode.serialize_xml(
+        capo_s3_control.types.s3_object_lock_mode._serialize_xml(
             value["object_lock_mode"], el, "ObjectLockMode"
         )
     if "object_lock_retain_until_date" in value:
         import capo_s3_control.types.time_stamp
 
-        capo_s3_control.types.time_stamp.serialize_xml(
+        capo_s3_control.types.time_stamp._serialize_xml(
             value["object_lock_retain_until_date"], el, "ObjectLockRetainUntilDate"
         )
     SubElement(el, "BucketKeyEnabled").text = (
@@ -196,24 +196,24 @@ def serialize_xml(value: S3CopyObjectOperation, parent: Element, tag: str) -> No
     if "checksum_algorithm" in value:
         import capo_s3_control.types.s3_checksum_algorithm
 
-        capo_s3_control.types.s3_checksum_algorithm.serialize_xml(
+        capo_s3_control.types.s3_checksum_algorithm._serialize_xml(
             value["checksum_algorithm"], el, "ChecksumAlgorithm"
         )
     if "object_lock_event_hold" in value:
         import capo_s3_control.types.s3_object_lock_event_hold
 
-        capo_s3_control.types.s3_object_lock_event_hold.serialize_xml(
+        capo_s3_control.types.s3_object_lock_event_hold._serialize_xml(
             value["object_lock_event_hold"], el, "ObjectLockEventHold"
         )
     if "object_lock_event_hold_duration" in value:
         import capo_s3_control.types.s3_object_lock_event_hold_duration
 
-        capo_s3_control.types.s3_object_lock_event_hold_duration.serialize_xml(
+        capo_s3_control.types.s3_object_lock_event_hold_duration._serialize_xml(
             value["object_lock_event_hold_duration"], el, "ObjectLockEventHoldDuration"
         )
 
 
-def deserialize_xml(el: Element) -> S3CopyObjectOperation:
+def _deserialize_xml(el: Element) -> S3CopyObjectOperation:
     out: S3CopyObjectOperation = {}  # type: ignore[typeddict-item]
     child_target_resource = el.find("TargetResource")
     if child_target_resource is not None:
@@ -223,7 +223,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_canned_access_control_list
 
         out["canned_access_control_list"] = (
-            capo_s3_control.types.s3_canned_access_control_list.deserialize_xml(
+            capo_s3_control.types.s3_canned_access_control_list._deserialize_xml(
                 child_canned_access_control_list
             )
         )
@@ -232,7 +232,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_grant_list
 
         out["access_control_grants"] = (
-            capo_s3_control.types.s3_grant_list.deserialize_xml(
+            capo_s3_control.types.s3_grant_list._deserialize_xml(
                 child_access_control_grants
             )
         )
@@ -241,7 +241,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_metadata_directive
 
         out["metadata_directive"] = (
-            capo_s3_control.types.s3_metadata_directive.deserialize_xml(
+            capo_s3_control.types.s3_metadata_directive._deserialize_xml(
                 child_metadata_directive
             )
         )
@@ -250,7 +250,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_annotation_directive
 
         out["annotation_directive"] = (
-            capo_s3_control.types.s3_annotation_directive.deserialize_xml(
+            capo_s3_control.types.s3_annotation_directive._deserialize_xml(
                 child_annotation_directive
             )
         )
@@ -259,7 +259,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.time_stamp
 
         out["modified_since_constraint"] = (
-            capo_s3_control.types.time_stamp.deserialize_xml(
+            capo_s3_control.types.time_stamp._deserialize_xml(
                 child_modified_since_constraint
             )
         )
@@ -268,7 +268,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_object_metadata
 
         out["new_object_metadata"] = (
-            capo_s3_control.types.s3_object_metadata.deserialize_xml(
+            capo_s3_control.types.s3_object_metadata._deserialize_xml(
                 child_new_object_metadata
             )
         )
@@ -276,7 +276,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
     if child_new_object_tagging is not None:
         import capo_s3_control.types.s3_tag_set
 
-        out["new_object_tagging"] = capo_s3_control.types.s3_tag_set.deserialize_xml(
+        out["new_object_tagging"] = capo_s3_control.types.s3_tag_set._deserialize_xml(
             child_new_object_tagging
         )
     child_redirect_location = el.find("RedirectLocation")
@@ -291,7 +291,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
     if child_storage_class is not None:
         import capo_s3_control.types.s3_storage_class
 
-        out["storage_class"] = capo_s3_control.types.s3_storage_class.deserialize_xml(
+        out["storage_class"] = capo_s3_control.types.s3_storage_class._deserialize_xml(
             child_storage_class
         )
     child_un_modified_since_constraint = el.find("UnModifiedSinceConstraint")
@@ -299,7 +299,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.time_stamp
 
         out["un_modified_since_constraint"] = (
-            capo_s3_control.types.time_stamp.deserialize_xml(
+            capo_s3_control.types.time_stamp._deserialize_xml(
                 child_un_modified_since_constraint
             )
         )
@@ -314,7 +314,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_object_lock_legal_hold_status
 
         out["object_lock_legal_hold_status"] = (
-            capo_s3_control.types.s3_object_lock_legal_hold_status.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_legal_hold_status._deserialize_xml(
                 child_object_lock_legal_hold_status
             )
         )
@@ -323,7 +323,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_object_lock_mode
 
         out["object_lock_mode"] = (
-            capo_s3_control.types.s3_object_lock_mode.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_mode._deserialize_xml(
                 child_object_lock_mode
             )
         )
@@ -332,7 +332,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.time_stamp
 
         out["object_lock_retain_until_date"] = (
-            capo_s3_control.types.time_stamp.deserialize_xml(
+            capo_s3_control.types.time_stamp._deserialize_xml(
                 child_object_lock_retain_until_date
             )
         )
@@ -348,7 +348,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_checksum_algorithm
 
         out["checksum_algorithm"] = (
-            capo_s3_control.types.s3_checksum_algorithm.deserialize_xml(
+            capo_s3_control.types.s3_checksum_algorithm._deserialize_xml(
                 child_checksum_algorithm
             )
         )
@@ -357,7 +357,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_object_lock_event_hold
 
         out["object_lock_event_hold"] = (
-            capo_s3_control.types.s3_object_lock_event_hold.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_event_hold._deserialize_xml(
                 child_object_lock_event_hold
             )
         )
@@ -366,7 +366,7 @@ def deserialize_xml(el: Element) -> S3CopyObjectOperation:
         import capo_s3_control.types.s3_object_lock_event_hold_duration
 
         out["object_lock_event_hold_duration"] = (
-            capo_s3_control.types.s3_object_lock_event_hold_duration.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_event_hold_duration._deserialize_xml(
                 child_object_lock_event_hold_duration
             )
         )

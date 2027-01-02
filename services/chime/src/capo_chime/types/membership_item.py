@@ -17,14 +17,14 @@ class MembershipItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MembershipItem) -> dict:
+def _serialize_json(value: MembershipItem) -> dict:
     out: dict = {}
     if "member_id" in value:
         out["MemberId"] = value["member_id"]
     if "role" in value:
         import capo_chime.types.room_membership_role
 
-        out["Role"] = capo_chime.types.room_membership_role.serialize_json(
+        out["Role"] = capo_chime.types.room_membership_role._serialize_json(
             value["role"]
         )
     return out

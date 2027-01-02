@@ -11,9 +11,9 @@ SubjectAlternativeNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubjectAlternativeNameList) -> list:
+def _serialize_json(value: SubjectAlternativeNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SubjectAlternativeNameList:
+def _deserialize_json(data: list) -> SubjectAlternativeNameList:
     return [item for item in data if item is not None]

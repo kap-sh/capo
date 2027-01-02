@@ -32,7 +32,7 @@ class IotSiteWiseAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotSiteWiseAction) -> dict:
+def _serialize_json(value: IotSiteWiseAction) -> dict:
     out: dict = {}
     if "entry_id" in value:
         out["entryId"] = value["entry_id"]
@@ -46,14 +46,14 @@ def serialize_json(value: IotSiteWiseAction) -> dict:
         import capo_iot_events.types.asset_property_value
 
         out["propertyValue"] = (
-            capo_iot_events.types.asset_property_value.serialize_json(
+            capo_iot_events.types.asset_property_value._serialize_json(
                 value["property_value"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IotSiteWiseAction:
+def _deserialize_json(data: dict) -> IotSiteWiseAction:
     out: IotSiteWiseAction = {}  # type: ignore[typeddict-item]
     if data.get("entryId") is not None:
         out["entry_id"] = data["entryId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> IotSiteWiseAction:
         import capo_iot_events.types.asset_property_value
 
         out["property_value"] = (
-            capo_iot_events.types.asset_property_value.deserialize_json(
+            capo_iot_events.types.asset_property_value._deserialize_json(
                 data["propertyValue"]
             )
         )

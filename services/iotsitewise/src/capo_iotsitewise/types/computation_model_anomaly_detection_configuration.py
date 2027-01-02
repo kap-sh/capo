@@ -17,14 +17,14 @@ class ComputationModelAnomalyDetectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputationModelAnomalyDetectionConfiguration) -> dict:
+def _serialize_json(value: ComputationModelAnomalyDetectionConfiguration) -> dict:
     out: dict = {}
     out["inputProperties"] = value["input_properties"]
     out["resultProperty"] = value["result_property"]
     return out
 
 
-def deserialize_json(data: dict) -> ComputationModelAnomalyDetectionConfiguration:
+def _deserialize_json(data: dict) -> ComputationModelAnomalyDetectionConfiguration:
     out: ComputationModelAnomalyDetectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("inputProperties") is not None:
         out["input_properties"] = data["inputProperties"]

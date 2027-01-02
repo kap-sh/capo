@@ -32,7 +32,7 @@ class DescribeTargetGroupsInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeTargetGroupsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,13 +41,13 @@ def serialize_query(
     if "target_group_arns" in value:
         import capo_elastic_load_balancing_v2.types.target_group_arns
 
-        capo_elastic_load_balancing_v2.types.target_group_arns.serialize_query(
+        capo_elastic_load_balancing_v2.types.target_group_arns._serialize_query(
             value["target_group_arns"], pairs, f"{key_prefix}TargetGroupArns"
         )
     if "names" in value:
         import capo_elastic_load_balancing_v2.types.target_group_names
 
-        capo_elastic_load_balancing_v2.types.target_group_names.serialize_query(
+        capo_elastic_load_balancing_v2.types.target_group_names._serialize_query(
             value["names"], pairs, f"{key_prefix}Names"
         )
     if "marker" in value:

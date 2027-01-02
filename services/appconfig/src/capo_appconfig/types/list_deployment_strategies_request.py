@@ -17,6 +17,6 @@ class ListDeploymentStrategiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDeploymentStrategiesRequest) -> dict:
+def _serialize_json(value: ListDeploymentStrategiesRequest) -> dict:
     out: dict = {}
     return out

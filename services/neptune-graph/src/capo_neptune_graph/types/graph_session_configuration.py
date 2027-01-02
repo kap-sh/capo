@@ -16,14 +16,14 @@ class GraphSessionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphSessionConfiguration) -> dict:
+def _serialize_json(value: GraphSessionConfiguration) -> dict:
     out: dict = {}
     if "min_memory" in value:
         out["minMemory"] = value["min_memory"]
     return out
 
 
-def deserialize_json(data: dict) -> GraphSessionConfiguration:
+def _deserialize_json(data: dict) -> GraphSessionConfiguration:
     out: GraphSessionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("minMemory") is not None:
         out["min_memory"] = data["minMemory"]

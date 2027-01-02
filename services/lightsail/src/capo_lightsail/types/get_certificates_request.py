@@ -29,13 +29,13 @@ class GetCertificatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCertificatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCertificatesRequest) -> dict:
     out: dict = {}
     if "certificate_statuses" in value:
         import capo_lightsail.types.certificate_status_list
 
         out["certificateStatuses"] = (
-            capo_lightsail.types.certificate_status_list.serialize_aws_json_1_1(
+            capo_lightsail.types.certificate_status_list._serialize_aws_json_1_1(
                 value["certificate_statuses"]
             )
         )

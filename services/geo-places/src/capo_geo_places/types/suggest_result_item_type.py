@@ -9,5 +9,5 @@ SuggestResultItemType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SuggestResultItemType:
+def _deserialize_json(data: str) -> SuggestResultItemType:
     return cast(SuggestResultItemType, data)

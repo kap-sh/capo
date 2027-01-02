@@ -23,7 +23,7 @@ class CreateGuardrailResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateGuardrailResponse:
+def _deserialize_json(data: dict) -> CreateGuardrailResponse:
     out: CreateGuardrailResponse = {}  # type: ignore[typeddict-item]
     if data.get("guardrailId") is not None:
         out["guardrail_id"] = data["guardrailId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CreateGuardrailResponse:
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:

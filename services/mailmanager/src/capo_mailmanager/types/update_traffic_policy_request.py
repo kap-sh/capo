@@ -32,7 +32,7 @@ class UpdateTrafficPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateTrafficPolicyRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateTrafficPolicyRequest) -> dict:
     out: dict = {}
     out["TrafficPolicyId"] = value["traffic_policy_id"]
     if "traffic_policy_name" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: UpdateTrafficPolicyRequest) -> dict:
         import capo_mailmanager.types.policy_statement_list
 
         out["PolicyStatements"] = (
-            capo_mailmanager.types.policy_statement_list.serialize_aws_json_1_0(
+            capo_mailmanager.types.policy_statement_list._serialize_aws_json_1_0(
                 value["policy_statements"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: UpdateTrafficPolicyRequest) -> dict:
         import capo_mailmanager.types.accept_action
 
         out["DefaultAction"] = (
-            capo_mailmanager.types.accept_action.serialize_aws_json_1_0(
+            capo_mailmanager.types.accept_action._serialize_aws_json_1_0(
                 value["default_action"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: UpdateTrafficPolicyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateTrafficPolicyRequest) -> dict:
+def _serialize_cbor(value: UpdateTrafficPolicyRequest) -> dict:
     out: dict = {}
     out["TrafficPolicyId"] = value["traffic_policy_id"]
     if "traffic_policy_name" in value:
@@ -68,14 +68,14 @@ def serialize_cbor(value: UpdateTrafficPolicyRequest) -> dict:
         import capo_mailmanager.types.policy_statement_list
 
         out["PolicyStatements"] = (
-            capo_mailmanager.types.policy_statement_list.serialize_cbor(
+            capo_mailmanager.types.policy_statement_list._serialize_cbor(
                 value["policy_statements"]
             )
         )
     if "default_action" in value:
         import capo_mailmanager.types.accept_action
 
-        out["DefaultAction"] = capo_mailmanager.types.accept_action.serialize_cbor(
+        out["DefaultAction"] = capo_mailmanager.types.accept_action._serialize_cbor(
             value["default_action"]
         )
     if "max_message_size_bytes" in value:

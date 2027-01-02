@@ -11,21 +11,21 @@ ProvenanceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvenanceList) -> list:
+def _serialize_json(value: ProvenanceList) -> list:
     import capo_agent_registry_control.types.provenance
 
     out: list = []
     for item in value:
-        out.append(capo_agent_registry_control.types.provenance.serialize_json(item))
+        out.append(capo_agent_registry_control.types.provenance._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ProvenanceList:
+def _deserialize_json(data: list) -> ProvenanceList:
     import capo_agent_registry_control.types.provenance
 
     out: ProvenanceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_agent_registry_control.types.provenance.deserialize_json(item))
+        out.append(capo_agent_registry_control.types.provenance._deserialize_json(item))
     return out

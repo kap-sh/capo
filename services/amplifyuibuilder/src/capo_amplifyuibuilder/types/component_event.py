@@ -20,7 +20,7 @@ class ComponentEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentEvent) -> dict:
+def _serialize_json(value: ComponentEvent) -> dict:
     out: dict = {}
     if "action" in value:
         out["action"] = value["action"]
@@ -28,7 +28,7 @@ def serialize_json(value: ComponentEvent) -> dict:
         import capo_amplifyuibuilder.types.action_parameters
 
         out["parameters"] = (
-            capo_amplifyuibuilder.types.action_parameters.serialize_json(
+            capo_amplifyuibuilder.types.action_parameters._serialize_json(
                 value["parameters"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: ComponentEvent) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentEvent:
+def _deserialize_json(data: dict) -> ComponentEvent:
     out: ComponentEvent = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         out["action"] = data["action"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ComponentEvent:
         import capo_amplifyuibuilder.types.action_parameters
 
         out["parameters"] = (
-            capo_amplifyuibuilder.types.action_parameters.deserialize_json(
+            capo_amplifyuibuilder.types.action_parameters._deserialize_json(
                 data["parameters"]
             )
         )

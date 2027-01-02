@@ -11,7 +11,7 @@ class TestRunSuccessRateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunSuccessRateDetails:
+def _deserialize_json(data: dict) -> TestRunSuccessRateDetails:
     out: TestRunSuccessRateDetails = {}  # type: ignore[typeddict-item]
     if data.get("totalTestRunCount") is not None:
         out["total_test_run_count"] = data["totalTestRunCount"]

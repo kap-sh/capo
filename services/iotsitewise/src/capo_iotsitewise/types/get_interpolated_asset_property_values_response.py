@@ -17,13 +17,13 @@ class GetInterpolatedAssetPropertyValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInterpolatedAssetPropertyValuesResponse:
+def _deserialize_json(data: dict) -> GetInterpolatedAssetPropertyValuesResponse:
     out: GetInterpolatedAssetPropertyValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("interpolatedAssetPropertyValues") is not None:
         import capo_iotsitewise.types.interpolated_asset_property_values
 
         out["interpolated_asset_property_values"] = (
-            capo_iotsitewise.types.interpolated_asset_property_values.deserialize_json(
+            capo_iotsitewise.types.interpolated_asset_property_values._deserialize_json(
                 data["interpolatedAssetPropertyValues"]
             )
         )

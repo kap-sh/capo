@@ -30,7 +30,7 @@ class VariantResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VariantResult:
+def _deserialize_json(data: dict) -> VariantResult:
     out: VariantResult = {}  # type: ignore[typeddict-item]
     if data.get("variantName") is not None:
         out["variant_name"] = data["variantName"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> VariantResult:
         import capo_bedrock_agentcore.types.confidence_interval
 
         out["confidence_interval"] = (
-            capo_bedrock_agentcore.types.confidence_interval.deserialize_json(
+            capo_bedrock_agentcore.types.confidence_interval._deserialize_json(
                 data["confidenceInterval"]
             )
         )

@@ -524,7 +524,7 @@ class AsyncGameLiftClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncGameLiftClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -625,9 +625,9 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.accept_match_input
 
-            return capo_gamelift.types.accept_match_input.redact_sensitive(input_)
+            return capo_gamelift.types.accept_match_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptMatch", redact_input=_redact_input),
         )
@@ -714,16 +714,18 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.claim_game_server_input
 
-            return capo_gamelift.types.claim_game_server_input.redact_sensitive(input_)
+            return capo_gamelift.types.claim_game_server_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_gamelift.types.claim_game_server_output.ClaimGameServerOutput",
         ) -> dict[str, Any]:
             import capo_gamelift.types.claim_game_server_output
 
-            return capo_gamelift.types.claim_game_server_output.redact_sensitive(output)
+            return capo_gamelift.types.claim_game_server_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ClaimGameServer",
@@ -809,7 +811,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_gamelift.types.create_alias_input.CreateAliasInput = {}
@@ -900,9 +902,9 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_build_output
 
-            return capo_gamelift.types.create_build_output.redact_sensitive(output)
+            return capo_gamelift.types.create_build_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBuild", redact_output=_redact_output),
         )
@@ -1040,7 +1042,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_container_fleet_input
 
-            return capo_gamelift.types.create_container_fleet_input.redact_sensitive(
+            return capo_gamelift.types.create_container_fleet_input._redact_sensitive(
                 input_
             )
 
@@ -1049,11 +1051,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_container_fleet_output
 
-            return capo_gamelift.types.create_container_fleet_output.redact_sensitive(
+            return capo_gamelift.types.create_container_fleet_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateContainerFleet",
@@ -1199,7 +1201,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_container_group_definition_input
 
-            return capo_gamelift.types.create_container_group_definition_input.redact_sensitive(
+            return capo_gamelift.types.create_container_group_definition_input._redact_sensitive(
                 input_
             )
 
@@ -1208,11 +1210,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_container_group_definition_output
 
-            return capo_gamelift.types.create_container_group_definition_output.redact_sensitive(
+            return capo_gamelift.types.create_container_group_definition_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateContainerGroupDefinition",
@@ -1394,9 +1396,9 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_fleet_input
 
-            return capo_gamelift.types.create_fleet_input.redact_sensitive(input_)
+            return capo_gamelift.types.create_fleet_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateFleet", redact_input=_redact_input),
         )
@@ -1519,7 +1521,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFleetLocations")
         )
         input_: capo_gamelift.types.create_fleet_locations_input.CreateFleetLocationsInput = {}
@@ -1617,7 +1619,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGameServerGroup")
         )
         input_: capo_gamelift.types.create_game_server_group_input.CreateGameServerGroupInput = {}
@@ -1744,7 +1746,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_game_session_input
 
-            return capo_gamelift.types.create_game_session_input.redact_sensitive(
+            return capo_gamelift.types.create_game_session_input._redact_sensitive(
                 input_
             )
 
@@ -1753,11 +1755,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_game_session_output
 
-            return capo_gamelift.types.create_game_session_output.redact_sensitive(
+            return capo_gamelift.types.create_game_session_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGameSession",
@@ -1884,8 +1886,10 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_game_session_queue_input
 
-            return capo_gamelift.types.create_game_session_queue_input.redact_sensitive(
-                input_
+            return (
+                capo_gamelift.types.create_game_session_queue_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -1894,12 +1898,12 @@ class AsyncGameLiftClient:
             import capo_gamelift.types.create_game_session_queue_output
 
             return (
-                capo_gamelift.types.create_game_session_queue_output.redact_sensitive(
+                capo_gamelift.types.create_game_session_queue_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGameSessionQueue",
@@ -1990,7 +1994,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocation")
         )
         input_: capo_gamelift.types.create_location_input.CreateLocationInput = {}
@@ -2116,7 +2120,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_matchmaking_configuration_input
 
-            return capo_gamelift.types.create_matchmaking_configuration_input.redact_sensitive(
+            return capo_gamelift.types.create_matchmaking_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -2125,11 +2129,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_matchmaking_configuration_output
 
-            return capo_gamelift.types.create_matchmaking_configuration_output.redact_sensitive(
+            return capo_gamelift.types.create_matchmaking_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMatchmakingConfiguration",
@@ -2230,7 +2234,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMatchmakingRuleSet")
         )
         input_: capo_gamelift.types.create_matchmaking_rule_set_input.CreateMatchmakingRuleSetInput = {}
@@ -2309,7 +2313,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_player_session_input
 
-            return capo_gamelift.types.create_player_session_input.redact_sensitive(
+            return capo_gamelift.types.create_player_session_input._redact_sensitive(
                 input_
             )
 
@@ -2318,11 +2322,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_player_session_output
 
-            return capo_gamelift.types.create_player_session_output.redact_sensitive(
+            return capo_gamelift.types.create_player_session_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePlayerSession",
@@ -2408,7 +2412,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_player_sessions_input
 
-            return capo_gamelift.types.create_player_sessions_input.redact_sensitive(
+            return capo_gamelift.types.create_player_sessions_input._redact_sensitive(
                 input_
             )
 
@@ -2417,11 +2421,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.create_player_sessions_output
 
-            return capo_gamelift.types.create_player_sessions_output.redact_sensitive(
+            return capo_gamelift.types.create_player_sessions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePlayerSessions",
@@ -2508,7 +2512,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScript")
         )
         input_: capo_gamelift.types.create_script_input.CreateScriptInput = {}
@@ -2585,7 +2589,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcPeeringAuthorization")
         )
         input_: capo_gamelift.types.create_vpc_peering_authorization_input.CreateVpcPeeringAuthorizationInput = {}
@@ -2656,7 +2660,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcPeeringConnection")
         )
         input_: capo_gamelift.types.create_vpc_peering_connection_input.CreateVpcPeeringConnectionInput = {}
@@ -2720,7 +2724,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_gamelift.types.delete_alias_input.DeleteAliasInput = {}
@@ -2780,7 +2784,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBuild")
         )
         input_: capo_gamelift.types.delete_build_input.DeleteBuildInput = {}
@@ -2843,7 +2847,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContainerFleet")
         )
         input_: capo_gamelift.types.delete_container_fleet_input.DeleteContainerFleetInput = {}
@@ -2916,7 +2920,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContainerGroupDefinition")
         )
         input_: capo_gamelift.types.delete_container_group_definition_input.DeleteContainerGroupDefinitionInput = {}
@@ -2981,7 +2985,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleet")
         )
         input_: capo_gamelift.types.delete_fleet_input.DeleteFleetInput = {}
@@ -3045,7 +3049,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleetLocations")
         )
         input_: capo_gamelift.types.delete_fleet_locations_input.DeleteFleetLocationsInput = {}
@@ -3114,7 +3118,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGameServerGroup")
         )
         input_: capo_gamelift.types.delete_game_server_group_input.DeleteGameServerGroupInput = {}
@@ -3180,7 +3184,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGameSessionQueue")
         )
         input_: capo_gamelift.types.delete_game_session_queue_input.DeleteGameSessionQueueInput = {}
@@ -3244,7 +3248,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLocation")
         )
         input_: capo_gamelift.types.delete_location_input.DeleteLocationInput = {}
@@ -3308,7 +3312,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMatchmakingConfiguration")
         )
         input_: capo_gamelift.types.delete_matchmaking_configuration_input.DeleteMatchmakingConfigurationInput = {}
@@ -3372,7 +3376,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMatchmakingRuleSet")
         )
         input_: capo_gamelift.types.delete_matchmaking_rule_set_input.DeleteMatchmakingRuleSetInput = {}
@@ -3436,7 +3440,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScalingPolicy")
         )
         input_: capo_gamelift.types.delete_scaling_policy_input.DeleteScalingPolicyInput = {}
@@ -3500,7 +3504,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScript")
         )
         input_: capo_gamelift.types.delete_script_input.DeleteScriptInput = {}
@@ -3567,7 +3571,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcPeeringAuthorization")
         )
         input_: capo_gamelift.types.delete_vpc_peering_authorization_input.DeleteVpcPeeringAuthorizationInput = {}
@@ -3634,7 +3638,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcPeeringConnection")
         )
         input_: capo_gamelift.types.delete_vpc_peering_connection_input.DeleteVpcPeeringConnectionInput = {}
@@ -3702,7 +3706,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterCompute")
         )
         input_: capo_gamelift.types.deregister_compute_input.DeregisterComputeInput = {}
@@ -3769,7 +3773,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterGameServer")
         )
         input_: capo_gamelift.types.deregister_game_server_input.DeregisterGameServerInput = {}
@@ -3832,7 +3836,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlias")
         )
         input_: capo_gamelift.types.describe_alias_input.DescribeAliasInput = {}
@@ -3893,7 +3897,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBuild")
         )
         input_: capo_gamelift.types.describe_build_input.DescribeBuildInput = {}
@@ -3964,9 +3968,9 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_compute_output
 
-            return capo_gamelift.types.describe_compute_output.redact_sensitive(output)
+            return capo_gamelift.types.describe_compute_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCompute", redact_output=_redact_output),
         )
@@ -4036,11 +4040,13 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_container_fleet_output
 
-            return capo_gamelift.types.describe_container_fleet_output.redact_sensitive(
-                output
+            return (
+                capo_gamelift.types.describe_container_fleet_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeContainerFleet", redact_output=_redact_output),
         )
@@ -4114,11 +4120,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_container_group_definition_output
 
-            return capo_gamelift.types.describe_container_group_definition_output.redact_sensitive(
+            return capo_gamelift.types.describe_container_group_definition_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeContainerGroupDefinition", redact_output=_redact_output
@@ -4205,11 +4211,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_container_group_port_mappings_output
 
-            return capo_gamelift.types.describe_container_group_port_mappings_output.redact_sensitive(
+            return capo_gamelift.types.describe_container_group_port_mappings_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeContainerGroupPortMappings", redact_output=_redact_output
@@ -4287,7 +4293,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEC2InstanceLimits")
         )
         input_: capo_gamelift.types.describe_ec2_instance_limits_input.DescribeEC2InstanceLimitsInput = {}
@@ -4358,7 +4364,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetAttributes")
         )
         input_: capo_gamelift.types.describe_fleet_attributes_input.DescribeFleetAttributesInput = {}
@@ -4462,7 +4468,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetCapacity")
         )
         input_: capo_gamelift.types.describe_fleet_capacity_input.DescribeFleetCapacityInput = {}
@@ -4560,7 +4566,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetDeployment")
         )
         input_: capo_gamelift.types.describe_fleet_deployment_input.DescribeFleetDeploymentInput = {}
@@ -4639,11 +4645,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_fleet_events_output
 
-            return capo_gamelift.types.describe_fleet_events_output.redact_sensitive(
+            return capo_gamelift.types.describe_fleet_events_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeFleetEvents", redact_output=_redact_output),
         )
@@ -4752,7 +4758,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetLocationAttributes")
         )
         input_: capo_gamelift.types.describe_fleet_location_attributes_input.DescribeFleetLocationAttributesInput = {}
@@ -4850,7 +4856,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetLocationCapacity")
         )
         input_: capo_gamelift.types.describe_fleet_location_capacity_input.DescribeFleetLocationCapacityInput = {}
@@ -4918,7 +4924,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetLocationUtilization")
         )
         input_: capo_gamelift.types.describe_fleet_location_utilization_input.DescribeFleetLocationUtilizationInput = {}
@@ -4991,11 +4997,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_fleet_port_settings_output
 
-            return capo_gamelift.types.describe_fleet_port_settings_output.redact_sensitive(
+            return capo_gamelift.types.describe_fleet_port_settings_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeFleetPortSettings", redact_output=_redact_output),
         )
@@ -5067,7 +5073,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetUtilization")
         )
         input_: capo_gamelift.types.describe_fleet_utilization_input.DescribeFleetUtilizationInput = {}
@@ -5171,11 +5177,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_game_server_output
 
-            return capo_gamelift.types.describe_game_server_output.redact_sensitive(
+            return capo_gamelift.types.describe_game_server_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeGameServer", redact_output=_redact_output),
         )
@@ -5241,7 +5247,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGameServerGroup")
         )
         input_: capo_gamelift.types.describe_game_server_group_input.DescribeGameServerGroupInput = {}
@@ -5314,7 +5320,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGameServerInstances")
         )
         input_: capo_gamelift.types.describe_game_server_instances_input.DescribeGameServerInstancesInput = {}
@@ -5440,11 +5446,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_game_session_details_output
 
-            return capo_gamelift.types.describe_game_session_details_output.redact_sensitive(
+            return capo_gamelift.types.describe_game_session_details_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeGameSessionDetails", redact_output=_redact_output
@@ -5567,11 +5573,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_game_session_placement_output
 
-            return capo_gamelift.types.describe_game_session_placement_output.redact_sensitive(
+            return capo_gamelift.types.describe_game_session_placement_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeGameSessionPlacement", redact_output=_redact_output
@@ -5648,11 +5654,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_game_session_queues_output
 
-            return capo_gamelift.types.describe_game_session_queues_output.redact_sensitive(
+            return capo_gamelift.types.describe_game_session_queues_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeGameSessionQueues", redact_output=_redact_output),
         )
@@ -5773,11 +5779,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_game_sessions_output
 
-            return capo_gamelift.types.describe_game_sessions_output.redact_sensitive(
+            return capo_gamelift.types.describe_game_sessions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeGameSessions", redact_output=_redact_output),
         )
@@ -5909,11 +5915,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_instances_output
 
-            return capo_gamelift.types.describe_instances_output.redact_sensitive(
+            return capo_gamelift.types.describe_instances_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeInstances", redact_output=_redact_output),
         )
@@ -6021,11 +6027,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_matchmaking_output
 
-            return capo_gamelift.types.describe_matchmaking_output.redact_sensitive(
+            return capo_gamelift.types.describe_matchmaking_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeMatchmaking", redact_output=_redact_output),
         )
@@ -6103,11 +6109,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_matchmaking_configurations_output
 
-            return capo_gamelift.types.describe_matchmaking_configurations_output.redact_sensitive(
+            return capo_gamelift.types.describe_matchmaking_configurations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeMatchmakingConfigurations", redact_output=_redact_output
@@ -6217,7 +6223,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMatchmakingRuleSets")
         )
         input_: capo_gamelift.types.describe_matchmaking_rule_sets_input.DescribeMatchmakingRuleSetsInput = {}
@@ -6333,7 +6339,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_player_sessions_input
 
-            return capo_gamelift.types.describe_player_sessions_input.redact_sensitive(
+            return capo_gamelift.types.describe_player_sessions_input._redact_sensitive(
                 input_
             )
 
@@ -6342,11 +6348,13 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.describe_player_sessions_output
 
-            return capo_gamelift.types.describe_player_sessions_output.redact_sensitive(
-                output
+            return (
+                capo_gamelift.types.describe_player_sessions_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribePlayerSessions",
@@ -6460,7 +6468,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuntimeConfiguration")
         )
         input_: capo_gamelift.types.describe_runtime_configuration_input.DescribeRuntimeConfigurationInput = {}
@@ -6536,7 +6544,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScalingPolicies")
         )
         input_: capo_gamelift.types.describe_scaling_policies_input.DescribeScalingPoliciesInput = {}
@@ -6641,7 +6649,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScript")
         )
         input_: capo_gamelift.types.describe_script_input.DescribeScriptInput = {}
@@ -6695,7 +6703,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcPeeringAuthorizations")
         )
         input_: capo_gamelift.types.describe_vpc_peering_authorizations_input.DescribeVpcPeeringAuthorizationsInput = {}
@@ -6754,7 +6762,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcPeeringConnections")
         )
         input_: capo_gamelift.types.describe_vpc_peering_connections_input.DescribeVpcPeeringConnectionsInput = {}
@@ -6825,11 +6833,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.get_compute_access_output
 
-            return capo_gamelift.types.get_compute_access_output.redact_sensitive(
+            return capo_gamelift.types.get_compute_access_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetComputeAccess", redact_output=_redact_output),
         )
@@ -6898,7 +6906,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComputeAuthToken")
         )
         input_: capo_gamelift.types.get_compute_auth_token_input.GetComputeAuthTokenInput = {}
@@ -6965,7 +6973,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGameSessionLogUrl")
         )
         input_: capo_gamelift.types.get_game_session_log_url_input.GetGameSessionLogUrlInput = {}
@@ -7033,11 +7041,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.get_instance_access_output
 
-            return capo_gamelift.types.get_instance_access_output.redact_sensitive(
+            return capo_gamelift.types.get_instance_access_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetInstanceAccess", redact_output=_redact_output),
         )
@@ -7113,7 +7121,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.get_player_connection_details_input
 
-            return capo_gamelift.types.get_player_connection_details_input.redact_sensitive(
+            return capo_gamelift.types.get_player_connection_details_input._redact_sensitive(
                 input_
             )
 
@@ -7122,11 +7130,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.get_player_connection_details_output
 
-            return capo_gamelift.types.get_player_connection_details_output.redact_sensitive(
+            return capo_gamelift.types.get_player_connection_details_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPlayerConnectionDetails",
@@ -7203,7 +7211,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_gamelift.types.list_aliases_input.ListAliasesInput = {}
@@ -7305,7 +7313,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBuilds")
         )
         input_: capo_gamelift.types.list_builds_input.ListBuildsInput = {}
@@ -7419,9 +7427,9 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.list_compute_output
 
-            return capo_gamelift.types.list_compute_output.redact_sensitive(output)
+            return capo_gamelift.types.list_compute_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCompute", redact_output=_redact_output),
         )
@@ -7544,11 +7552,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.list_container_fleets_output
 
-            return capo_gamelift.types.list_container_fleets_output.redact_sensitive(
+            return capo_gamelift.types.list_container_fleets_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListContainerFleets", redact_output=_redact_output),
         )
@@ -7657,11 +7665,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.list_container_group_definitions_output
 
-            return capo_gamelift.types.list_container_group_definitions_output.redact_sensitive(
+            return capo_gamelift.types.list_container_group_definitions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListContainerGroupDefinitions", redact_output=_redact_output
@@ -7775,11 +7783,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.list_container_group_definition_versions_output
 
-            return capo_gamelift.types.list_container_group_definition_versions_output.redact_sensitive(
+            return capo_gamelift.types.list_container_group_definition_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListContainerGroupDefinitionVersions", redact_output=_redact_output
@@ -7884,7 +7892,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFleetDeployments")
         )
         input_: capo_gamelift.types.list_fleet_deployments_input.ListFleetDeploymentsInput = {}
@@ -7985,7 +7993,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFleets")
         )
         input_: capo_gamelift.types.list_fleets_input.ListFleetsInput = {}
@@ -8087,7 +8095,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGameServerGroups")
         )
         input_: capo_gamelift.types.list_game_server_groups_input.ListGameServerGroupsInput = {}
@@ -8188,9 +8196,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.list_game_servers_output
 
-            return capo_gamelift.types.list_game_servers_output.redact_sensitive(output)
+            return capo_gamelift.types.list_game_servers_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListGameServers", redact_output=_redact_output),
         )
@@ -8297,7 +8307,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLocations")
         )
         input_: capo_gamelift.types.list_locations_input.ListLocationsInput = {}
@@ -8395,7 +8405,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScripts")
         )
         input_: capo_gamelift.types.list_scripts_input.ListScriptsInput = {}
@@ -8485,7 +8495,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_gamelift.types.list_tags_for_resource_request.ListTagsForResourceRequest = {}
@@ -8575,7 +8585,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutScalingPolicy")
         )
         input_: capo_gamelift.types.put_scaling_policy_input.PutScalingPolicyInput = {}
@@ -8676,16 +8686,16 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.register_compute_input
 
-            return capo_gamelift.types.register_compute_input.redact_sensitive(input_)
+            return capo_gamelift.types.register_compute_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_gamelift.types.register_compute_output.RegisterComputeOutput",
         ) -> dict[str, Any]:
             import capo_gamelift.types.register_compute_output
 
-            return capo_gamelift.types.register_compute_output.redact_sensitive(output)
+            return capo_gamelift.types.register_compute_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterCompute",
@@ -8785,7 +8795,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.register_game_server_input
 
-            return capo_gamelift.types.register_game_server_input.redact_sensitive(
+            return capo_gamelift.types.register_game_server_input._redact_sensitive(
                 input_
             )
 
@@ -8794,11 +8804,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.register_game_server_output
 
-            return capo_gamelift.types.register_game_server_output.redact_sensitive(
+            return capo_gamelift.types.register_game_server_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterGameServer",
@@ -8878,12 +8888,12 @@ class AsyncGameLiftClient:
             import capo_gamelift.types.request_upload_credentials_output
 
             return (
-                capo_gamelift.types.request_upload_credentials_output.redact_sensitive(
+                capo_gamelift.types.request_upload_credentials_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RequestUploadCredentials", redact_output=_redact_output),
         )
@@ -8946,7 +8956,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResolveAlias")
         )
         input_: capo_gamelift.types.resolve_alias_input.ResolveAliasInput = {}
@@ -9013,7 +9023,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeGameServerGroup")
         )
         input_: capo_gamelift.types.resume_game_server_group_input.ResumeGameServerGroupInput = {}
@@ -9103,11 +9113,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.search_game_sessions_output
 
-            return capo_gamelift.types.search_game_sessions_output.redact_sensitive(
+            return capo_gamelift.types.search_game_sessions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchGameSessions", redact_output=_redact_output),
         )
@@ -9230,7 +9240,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFleetActions")
         )
         input_: capo_gamelift.types.start_fleet_actions_input.StartFleetActionsInput = {}
@@ -9335,10 +9345,8 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.start_game_session_placement_input
 
-            return (
-                capo_gamelift.types.start_game_session_placement_input.redact_sensitive(
-                    input_
-                )
+            return capo_gamelift.types.start_game_session_placement_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -9346,11 +9354,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.start_game_session_placement_output
 
-            return capo_gamelift.types.start_game_session_placement_output.redact_sensitive(
+            return capo_gamelift.types.start_game_session_placement_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartGameSessionPlacement",
@@ -9449,7 +9457,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.start_match_backfill_input
 
-            return capo_gamelift.types.start_match_backfill_input.redact_sensitive(
+            return capo_gamelift.types.start_match_backfill_input._redact_sensitive(
                 input_
             )
 
@@ -9458,11 +9466,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.start_match_backfill_output
 
-            return capo_gamelift.types.start_match_backfill_output.redact_sensitive(
+            return capo_gamelift.types.start_match_backfill_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartMatchBackfill",
@@ -9547,16 +9555,18 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.start_matchmaking_input
 
-            return capo_gamelift.types.start_matchmaking_input.redact_sensitive(input_)
+            return capo_gamelift.types.start_matchmaking_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_gamelift.types.start_matchmaking_output.StartMatchmakingOutput",
         ) -> dict[str, Any]:
             import capo_gamelift.types.start_matchmaking_output
 
-            return capo_gamelift.types.start_matchmaking_output.redact_sensitive(output)
+            return capo_gamelift.types.start_matchmaking_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartMatchmaking",
@@ -9635,7 +9645,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopFleetActions")
         )
         input_: capo_gamelift.types.stop_fleet_actions_input.StopFleetActionsInput = {}
@@ -9707,13 +9717,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.stop_game_session_placement_output
 
-            return (
-                capo_gamelift.types.stop_game_session_placement_output.redact_sensitive(
-                    output
-                )
+            return capo_gamelift.types.stop_game_session_placement_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopGameSessionPlacement", redact_output=_redact_output),
         )
@@ -9777,7 +9785,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMatchmaking")
         )
         input_: capo_gamelift.types.stop_matchmaking_input.StopMatchmakingInput = {}
@@ -9844,7 +9852,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SuspendGameServerGroup")
         )
         input_: capo_gamelift.types.suspend_game_server_group_input.SuspendGameServerGroupInput = {}
@@ -9912,7 +9920,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_gamelift.types.tag_resource_request.TagResourceRequest = {}
@@ -9988,11 +9996,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.terminate_game_session_output
 
-            return capo_gamelift.types.terminate_game_session_output.redact_sensitive(
+            return capo_gamelift.types.terminate_game_session_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TerminateGameSession", redact_output=_redact_output),
         )
@@ -10061,7 +10069,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_gamelift.types.untag_resource_request.UntagResourceRequest = {}
@@ -10136,7 +10144,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_gamelift.types.update_alias_input.UpdateAliasInput = {}
@@ -10211,7 +10219,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBuild")
         )
         input_: capo_gamelift.types.update_build_input.UpdateBuildInput = {}
@@ -10336,7 +10344,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_container_fleet_input
 
-            return capo_gamelift.types.update_container_fleet_input.redact_sensitive(
+            return capo_gamelift.types.update_container_fleet_input._redact_sensitive(
                 input_
             )
 
@@ -10345,11 +10353,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_container_fleet_output
 
-            return capo_gamelift.types.update_container_fleet_output.redact_sensitive(
+            return capo_gamelift.types.update_container_fleet_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateContainerFleet",
@@ -10496,7 +10504,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_container_group_definition_input
 
-            return capo_gamelift.types.update_container_group_definition_input.redact_sensitive(
+            return capo_gamelift.types.update_container_group_definition_input._redact_sensitive(
                 input_
             )
 
@@ -10505,11 +10513,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_container_group_definition_output
 
-            return capo_gamelift.types.update_container_group_definition_output.redact_sensitive(
+            return capo_gamelift.types.update_container_group_definition_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateContainerGroupDefinition",
@@ -10622,7 +10630,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFleetAttributes")
         )
         input_: capo_gamelift.types.update_fleet_attributes_input.UpdateFleetAttributesInput = {}
@@ -10717,7 +10725,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFleetCapacity")
         )
         input_: capo_gamelift.types.update_fleet_capacity_input.UpdateFleetCapacityInput = {}
@@ -10805,12 +10813,12 @@ class AsyncGameLiftClient:
             import capo_gamelift.types.update_fleet_port_settings_input
 
             return (
-                capo_gamelift.types.update_fleet_port_settings_input.redact_sensitive(
+                capo_gamelift.types.update_fleet_port_settings_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateFleetPortSettings", redact_input=_redact_input),
         )
@@ -10901,18 +10909,20 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_game_server_input
 
-            return capo_gamelift.types.update_game_server_input.redact_sensitive(input_)
+            return capo_gamelift.types.update_game_server_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_gamelift.types.update_game_server_output.UpdateGameServerOutput",
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_game_server_output
 
-            return capo_gamelift.types.update_game_server_output.redact_sensitive(
+            return capo_gamelift.types.update_game_server_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGameServer",
@@ -11002,7 +11012,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGameServerGroup")
         )
         input_: capo_gamelift.types.update_game_server_group_input.UpdateGameServerGroupInput = {}
@@ -11101,7 +11111,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_game_session_input
 
-            return capo_gamelift.types.update_game_session_input.redact_sensitive(
+            return capo_gamelift.types.update_game_session_input._redact_sensitive(
                 input_
             )
 
@@ -11110,11 +11120,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_game_session_output
 
-            return capo_gamelift.types.update_game_session_output.redact_sensitive(
+            return capo_gamelift.types.update_game_session_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGameSession",
@@ -11233,8 +11243,10 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_game_session_queue_input
 
-            return capo_gamelift.types.update_game_session_queue_input.redact_sensitive(
-                input_
+            return (
+                capo_gamelift.types.update_game_session_queue_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -11243,12 +11255,12 @@ class AsyncGameLiftClient:
             import capo_gamelift.types.update_game_session_queue_output
 
             return (
-                capo_gamelift.types.update_game_session_queue_output.redact_sensitive(
+                capo_gamelift.types.update_game_session_queue_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGameSessionQueue",
@@ -11393,7 +11405,7 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_matchmaking_configuration_input
 
-            return capo_gamelift.types.update_matchmaking_configuration_input.redact_sensitive(
+            return capo_gamelift.types.update_matchmaking_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -11402,11 +11414,11 @@ class AsyncGameLiftClient:
         ) -> dict[str, Any]:
             import capo_gamelift.types.update_matchmaking_configuration_output
 
-            return capo_gamelift.types.update_matchmaking_configuration_output.redact_sensitive(
+            return capo_gamelift.types.update_matchmaking_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMatchmakingConfiguration",
@@ -11504,7 +11516,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuntimeConfiguration")
         )
         input_: capo_gamelift.types.update_runtime_configuration_input.UpdateRuntimeConfigurationInput = {}
@@ -11581,7 +11593,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScript")
         )
         input_: capo_gamelift.types.update_script_input.UpdateScriptInput = {}
@@ -11649,7 +11661,7 @@ class AsyncGameLiftClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateMatchmakingRuleSet")
         )
         input_: capo_gamelift.types.validate_matchmaking_rule_set_input.ValidateMatchmakingRuleSetInput = {}

@@ -30,7 +30,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInputException":
-            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_codebuild.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -40,7 +40,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.describe_code_coverages_output.DescribeCodeCoveragesOutput:
-    out: capo_codebuild.types.describe_code_coverages_output.DescribeCodeCoveragesOutput = capo_codebuild.types.describe_code_coverages_output.deserialize_cbor(
+    out: capo_codebuild.types.describe_code_coverages_output.DescribeCodeCoveragesOutput = capo_codebuild.types.describe_code_coverages_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -49,7 +49,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codebuild.types.describe_code_coverages_output.DescribeCodeCoveragesOutput:
-    out: capo_codebuild.types.describe_code_coverages_output.DescribeCodeCoveragesOutput = capo_codebuild.types.describe_code_coverages_output.deserialize_cbor(
+    out: capo_codebuild.types.describe_code_coverages_output.DescribeCodeCoveragesOutput = capo_codebuild.types.describe_code_coverages_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -104,7 +104,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codebuild.types.describe_code_coverages_input.serialize_cbor(input_)
+        capo_codebuild.types.describe_code_coverages_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

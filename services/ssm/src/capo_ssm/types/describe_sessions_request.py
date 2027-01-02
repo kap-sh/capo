@@ -23,11 +23,11 @@ class DescribeSessionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSessionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSessionsRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.session_state
 
-    out["State"] = capo_ssm.types.session_state.serialize_aws_json_1_1(value["state"])
+    out["State"] = capo_ssm.types.session_state._serialize_aws_json_1_1(value["state"])
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeSessionsRequest) -> dict:
     if "filters" in value:
         import capo_ssm.types.session_filter_list
 
-        out["Filters"] = capo_ssm.types.session_filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_ssm.types.session_filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

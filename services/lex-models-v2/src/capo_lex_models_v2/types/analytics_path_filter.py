@@ -22,21 +22,23 @@ class AnalyticsPathFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsPathFilter) -> dict:
+def _serialize_json(value: AnalyticsPathFilter) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.analytics_common_filter_name
 
-    out["name"] = capo_lex_models_v2.types.analytics_common_filter_name.serialize_json(
+    out["name"] = capo_lex_models_v2.types.analytics_common_filter_name._serialize_json(
         value["name"]
     )
     import capo_lex_models_v2.types.analytics_filter_operator
 
-    out["operator"] = capo_lex_models_v2.types.analytics_filter_operator.serialize_json(
-        value["operator"]
+    out["operator"] = (
+        capo_lex_models_v2.types.analytics_filter_operator._serialize_json(
+            value["operator"]
+        )
     )
     import capo_lex_models_v2.types.analytics_filter_values
 
-    out["values"] = capo_lex_models_v2.types.analytics_filter_values.serialize_json(
+    out["values"] = capo_lex_models_v2.types.analytics_filter_values._serialize_json(
         value["values"]
     )
     return out

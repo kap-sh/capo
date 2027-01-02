@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_iot.errors.internal_exception.InternalException.from_json(
+            raise capo_iot.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_iot.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_iot.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "NotConfiguredException":
-            raise capo_iot.errors.not_configured_exception.NotConfiguredException.from_json(
+            raise capo_iot.errors.not_configured_exception.NotConfiguredException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -101,7 +101,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iot.types.set_v2_logging_level_request.serialize_json(input_),
+        capo_iot.types.set_v2_logging_level_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

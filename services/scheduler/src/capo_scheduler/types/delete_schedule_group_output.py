@@ -8,6 +8,6 @@ class DeleteScheduleGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteScheduleGroupOutput:
+def _deserialize_json(data: dict) -> DeleteScheduleGroupOutput:
     out: DeleteScheduleGroupOutput = {}  # type: ignore[typeddict-item]
     return out

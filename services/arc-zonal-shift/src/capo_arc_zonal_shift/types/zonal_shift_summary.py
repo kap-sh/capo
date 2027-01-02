@@ -42,7 +42,7 @@ class ZonalShiftSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ZonalShiftSummary:
+def _deserialize_json(data: dict) -> ZonalShiftSummary:
     out: ZonalShiftSummary = {}  # type: ignore[typeddict-item]
     if data.get("zonalShiftId") is not None:
         out["zonal_shift_id"] = data["zonalShiftId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ZonalShiftSummary:
     if data.get("expiryTime") is not None:
         import capo_arc_zonal_shift.types.expiry_time
 
-        out["expiry_time"] = capo_arc_zonal_shift.types.expiry_time.deserialize_json(
+        out["expiry_time"] = capo_arc_zonal_shift.types.expiry_time._deserialize_json(
             data["expiryTime"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> ZonalShiftSummary:
     if data.get("startTime") is not None:
         import capo_arc_zonal_shift.types.start_time
 
-        out["start_time"] = capo_arc_zonal_shift.types.start_time.deserialize_json(
+        out["start_time"] = capo_arc_zonal_shift.types.start_time._deserialize_json(
             data["startTime"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ZonalShiftSummary:
     if data.get("status") is not None:
         import capo_arc_zonal_shift.types.zonal_shift_status
 
-        out["status"] = capo_arc_zonal_shift.types.zonal_shift_status.deserialize_json(
+        out["status"] = capo_arc_zonal_shift.types.zonal_shift_status._deserialize_json(
             data["status"]
         )
     else:
@@ -97,14 +97,14 @@ def deserialize_json(data: dict) -> ZonalShiftSummary:
     if data.get("shiftType") is not None:
         import capo_arc_zonal_shift.types.shift_type
 
-        out["shift_type"] = capo_arc_zonal_shift.types.shift_type.deserialize_json(
+        out["shift_type"] = capo_arc_zonal_shift.types.shift_type._deserialize_json(
             data["shiftType"]
         )
     if data.get("practiceRunOutcome") is not None:
         import capo_arc_zonal_shift.types.practice_run_outcome
 
         out["practice_run_outcome"] = (
-            capo_arc_zonal_shift.types.practice_run_outcome.deserialize_json(
+            capo_arc_zonal_shift.types.practice_run_outcome._deserialize_json(
                 data["practiceRunOutcome"]
             )
         )

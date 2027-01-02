@@ -11,5 +11,5 @@ ResourceProviderAgentUpgradeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceProviderAgentUpgradeStatus:
+def _deserialize_json(data: str) -> ResourceProviderAgentUpgradeStatus:
     return cast(ResourceProviderAgentUpgradeStatus, data)

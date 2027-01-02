@@ -32,7 +32,7 @@ class Message(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Message:
+def _deserialize_aws_json_1_0(data: dict) -> Message:
     out: Message = {}  # type: ignore[typeddict-item]
     if data.get("MessageId") is not None:
         out["message_id"] = data["MessageId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> Message:
         import capo_sqs.types.message_system_attribute_map
 
         out["attributes"] = (
-            capo_sqs.types.message_system_attribute_map.deserialize_aws_json_1_0(
+            capo_sqs.types.message_system_attribute_map._deserialize_aws_json_1_0(
                 data["Attributes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> Message:
         import capo_sqs.types.message_body_attribute_map
 
         out["message_attributes"] = (
-            capo_sqs.types.message_body_attribute_map.deserialize_aws_json_1_0(
+            capo_sqs.types.message_body_attribute_map._deserialize_aws_json_1_0(
                 data["MessageAttributes"]
             )
         )

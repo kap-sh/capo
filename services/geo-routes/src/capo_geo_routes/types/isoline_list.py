@@ -9,18 +9,18 @@ IsolineList: TypeAlias = list["capo_geo_routes.types.isoline.Isoline"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IsolineList:
+def _deserialize_json(data: list) -> IsolineList:
     import capo_geo_routes.types.isoline
 
     out: IsolineList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.isoline.deserialize_json(item))
+        out.append(capo_geo_routes.types.isoline._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: IsolineList) -> list[Any]:
+def _redact_sensitive(value: IsolineList) -> list[Any]:
     import capo_geo_routes.types.isoline
 
-    return [capo_geo_routes.types.isoline.redact_sensitive(item) for item in value]
+    return [capo_geo_routes.types.isoline._redact_sensitive(item) for item in value]

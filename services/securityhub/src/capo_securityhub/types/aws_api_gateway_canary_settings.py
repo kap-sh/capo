@@ -23,7 +23,7 @@ class AwsApiGatewayCanarySettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayCanarySettings) -> dict:
+def _serialize_json(value: AwsApiGatewayCanarySettings) -> dict:
     out: dict = {}
     if "percent_traffic" in value:
         out["PercentTraffic"] = (
@@ -40,15 +40,17 @@ def serialize_json(value: AwsApiGatewayCanarySettings) -> dict:
     if "stage_variable_overrides" in value:
         import capo_securityhub.types.field_map
 
-        out["StageVariableOverrides"] = capo_securityhub.types.field_map.serialize_json(
-            value["stage_variable_overrides"]
+        out["StageVariableOverrides"] = (
+            capo_securityhub.types.field_map._serialize_json(
+                value["stage_variable_overrides"]
+            )
         )
     if "use_stage_cache" in value:
         out["UseStageCache"] = value["use_stage_cache"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayCanarySettings:
+def _deserialize_json(data: dict) -> AwsApiGatewayCanarySettings:
     out: AwsApiGatewayCanarySettings = {}  # type: ignore[typeddict-item]
     if data.get("PercentTraffic") is not None:
         out["percent_traffic"] = float(data["PercentTraffic"])
@@ -58,7 +60,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayCanarySettings:
         import capo_securityhub.types.field_map
 
         out["stage_variable_overrides"] = (
-            capo_securityhub.types.field_map.deserialize_json(
+            capo_securityhub.types.field_map._deserialize_json(
                 data["StageVariableOverrides"]
             )
         )

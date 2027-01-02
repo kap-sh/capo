@@ -21,14 +21,14 @@ class GetBackendAPIModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackendAPIModelsResponse:
+def _deserialize_json(data: dict) -> GetBackendAPIModelsResponse:
     out: GetBackendAPIModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("models") is not None:
         out["models"] = data["models"]
     if data.get("status") is not None:
         import capo_amplifybackend.types.status
 
-        out["status"] = capo_amplifybackend.types.status.deserialize_json(
+        out["status"] = capo_amplifybackend.types.status._deserialize_json(
             data["status"]
         )
     if data.get("modelIntrospectionSchema") is not None:

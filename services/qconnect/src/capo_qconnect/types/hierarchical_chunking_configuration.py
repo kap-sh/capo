@@ -16,12 +16,12 @@ class HierarchicalChunkingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchicalChunkingConfiguration) -> dict:
+def _serialize_json(value: HierarchicalChunkingConfiguration) -> dict:
     out: dict = {}
     import capo_qconnect.types.hierarchical_chunking_level_configurations
 
     out["levelConfigurations"] = (
-        capo_qconnect.types.hierarchical_chunking_level_configurations.serialize_json(
+        capo_qconnect.types.hierarchical_chunking_level_configurations._serialize_json(
             value["level_configurations"]
         )
     )
@@ -29,13 +29,13 @@ def serialize_json(value: HierarchicalChunkingConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HierarchicalChunkingConfiguration:
+def _deserialize_json(data: dict) -> HierarchicalChunkingConfiguration:
     out: HierarchicalChunkingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("levelConfigurations") is not None:
         import capo_qconnect.types.hierarchical_chunking_level_configurations
 
         out["level_configurations"] = (
-            capo_qconnect.types.hierarchical_chunking_level_configurations.deserialize_json(
+            capo_qconnect.types.hierarchical_chunking_level_configurations._deserialize_json(
                 data["levelConfigurations"]
             )
         )

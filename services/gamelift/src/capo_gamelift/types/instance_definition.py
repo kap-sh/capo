@@ -21,13 +21,13 @@ class InstanceDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceDefinition) -> dict:
+def _serialize_aws_json_1_1(value: InstanceDefinition) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_gamelift.types.game_server_group_instance_type
 
         out["InstanceType"] = (
-            capo_gamelift.types.game_server_group_instance_type.serialize_aws_json_1_1(
+            capo_gamelift.types.game_server_group_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: InstanceDefinition) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceDefinition:
     out: InstanceDefinition = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_gamelift.types.game_server_group_instance_type
 
         out["instance_type"] = (
-            capo_gamelift.types.game_server_group_instance_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_group_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceDefinition) -> dict:
+def _serialize_cbor(value: InstanceDefinition) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_gamelift.types.game_server_group_instance_type
 
         out["InstanceType"] = (
-            capo_gamelift.types.game_server_group_instance_type.serialize_cbor(
+            capo_gamelift.types.game_server_group_instance_type._serialize_cbor(
                 value["instance_type"]
             )
         )
@@ -67,13 +67,13 @@ def serialize_cbor(value: InstanceDefinition) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> InstanceDefinition:
+def _deserialize_cbor(data: dict) -> InstanceDefinition:
     out: InstanceDefinition = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_gamelift.types.game_server_group_instance_type
 
         out["instance_type"] = (
-            capo_gamelift.types.game_server_group_instance_type.deserialize_cbor(
+            capo_gamelift.types.game_server_group_instance_type._deserialize_cbor(
                 data["InstanceType"]
             )
         )

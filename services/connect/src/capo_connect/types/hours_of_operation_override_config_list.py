@@ -11,18 +11,18 @@ HoursOfOperationOverrideConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationOverrideConfigList) -> list:
+def _serialize_json(value: HoursOfOperationOverrideConfigList) -> list:
     import capo_connect.types.hours_of_operation_override_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.hours_of_operation_override_config.serialize_json(item)
+            capo_connect.types.hours_of_operation_override_config._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> HoursOfOperationOverrideConfigList:
+def _deserialize_json(data: list) -> HoursOfOperationOverrideConfigList:
     import capo_connect.types.hours_of_operation_override_config
 
     out: HoursOfOperationOverrideConfigList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> HoursOfOperationOverrideConfigList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.hours_of_operation_override_config.deserialize_json(item)
+            capo_connect.types.hours_of_operation_override_config._deserialize_json(
+                item
+            )
         )
     return out

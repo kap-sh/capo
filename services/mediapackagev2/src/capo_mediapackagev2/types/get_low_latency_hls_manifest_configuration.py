@@ -37,7 +37,7 @@ class GetLowLatencyHlsManifestConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLowLatencyHlsManifestConfiguration:
+def _deserialize_json(data: dict) -> GetLowLatencyHlsManifestConfiguration:
     out: GetLowLatencyHlsManifestConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestName") is not None:
         out["manifest_name"] = data["ManifestName"]
@@ -58,21 +58,21 @@ def deserialize_json(data: dict) -> GetLowLatencyHlsManifestConfiguration:
     if data.get("ScteHls") is not None:
         import capo_mediapackagev2.types.scte_hls
 
-        out["scte_hls"] = capo_mediapackagev2.types.scte_hls.deserialize_json(
+        out["scte_hls"] = capo_mediapackagev2.types.scte_hls._deserialize_json(
             data["ScteHls"]
         )
     if data.get("FilterConfiguration") is not None:
         import capo_mediapackagev2.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_mediapackagev2.types.filter_configuration.deserialize_json(
+            capo_mediapackagev2.types.filter_configuration._deserialize_json(
                 data["FilterConfiguration"]
             )
         )
     if data.get("StartTag") is not None:
         import capo_mediapackagev2.types.start_tag
 
-        out["start_tag"] = capo_mediapackagev2.types.start_tag.deserialize_json(
+        out["start_tag"] = capo_mediapackagev2.types.start_tag._deserialize_json(
             data["StartTag"]
         )
     if data.get("UrlEncodeChildManifest") is not None:
@@ -80,7 +80,9 @@ def deserialize_json(data: dict) -> GetLowLatencyHlsManifestConfiguration:
     if data.get("UriPathType") is not None:
         import capo_mediapackagev2.types.uri_path_type
 
-        out["uri_path_type"] = capo_mediapackagev2.types.uri_path_type.deserialize_json(
-            data["UriPathType"]
+        out["uri_path_type"] = (
+            capo_mediapackagev2.types.uri_path_type._deserialize_json(
+                data["UriPathType"]
+            )
         )
     return out

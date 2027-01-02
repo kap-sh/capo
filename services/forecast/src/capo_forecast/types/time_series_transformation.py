@@ -19,38 +19,38 @@ class TimeSeriesTransformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesTransformation) -> dict:
+def _serialize_aws_json_1_1(value: TimeSeriesTransformation) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_forecast.types.action
 
-        out["Action"] = capo_forecast.types.action.serialize_aws_json_1_1(
+        out["Action"] = capo_forecast.types.action._serialize_aws_json_1_1(
             value["action"]
         )
     if "time_series_conditions" in value:
         import capo_forecast.types.time_series_conditions
 
         out["TimeSeriesConditions"] = (
-            capo_forecast.types.time_series_conditions.serialize_aws_json_1_1(
+            capo_forecast.types.time_series_conditions._serialize_aws_json_1_1(
                 value["time_series_conditions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeSeriesTransformation:
+def _deserialize_aws_json_1_1(data: dict) -> TimeSeriesTransformation:
     out: TimeSeriesTransformation = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_forecast.types.action
 
-        out["action"] = capo_forecast.types.action.deserialize_aws_json_1_1(
+        out["action"] = capo_forecast.types.action._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("TimeSeriesConditions") is not None:
         import capo_forecast.types.time_series_conditions
 
         out["time_series_conditions"] = (
-            capo_forecast.types.time_series_conditions.deserialize_aws_json_1_1(
+            capo_forecast.types.time_series_conditions._deserialize_aws_json_1_1(
                 data["TimeSeriesConditions"]
             )
         )

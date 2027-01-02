@@ -25,7 +25,7 @@ class HostProperties(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HostProperties:
+def _deserialize_ec2_query(el: Element) -> HostProperties:
     out: HostProperties = {}  # type: ignore[typeddict-item]
     child_cores = el.find("cores")
     if child_cores is not None:

@@ -14,13 +14,13 @@ class RelatedOpsItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RelatedOpsItem) -> dict:
+def _serialize_aws_json_1_1(value: RelatedOpsItem) -> dict:
     out: dict = {}
     out["OpsItemId"] = value["ops_item_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RelatedOpsItem:
+def _deserialize_aws_json_1_1(data: dict) -> RelatedOpsItem:
     out: RelatedOpsItem = {}  # type: ignore[typeddict-item]
     if data.get("OpsItemId") is not None:
         out["ops_item_id"] = data["OpsItemId"]

@@ -303,7 +303,7 @@ class AsyncPersonalizeClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncPersonalizeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -409,11 +409,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_batch_inference_job_request
 
-            return capo_personalize.types.create_batch_inference_job_request.redact_sensitive(
+            return capo_personalize.types.create_batch_inference_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBatchInferenceJob", redact_input=_redact_input),
         )
@@ -502,11 +502,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_batch_segment_job_request
 
-            return capo_personalize.types.create_batch_segment_job_request.redact_sensitive(
+            return capo_personalize.types.create_batch_segment_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBatchSegmentJob", redact_input=_redact_input),
         )
@@ -585,11 +585,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_campaign_request
 
-            return capo_personalize.types.create_campaign_request.redact_sensitive(
+            return capo_personalize.types.create_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -661,11 +661,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_data_deletion_job_request
 
-            return capo_personalize.types.create_data_deletion_job_request.redact_sensitive(
+            return capo_personalize.types.create_data_deletion_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataDeletionJob", redact_input=_redact_input),
         )
@@ -735,11 +735,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_dataset_request
 
-            return capo_personalize.types.create_dataset_request.redact_sensitive(
+            return capo_personalize.types.create_dataset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataset", redact_input=_redact_input),
         )
@@ -813,11 +813,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_dataset_export_job_request
 
-            return capo_personalize.types.create_dataset_export_job_request.redact_sensitive(
+            return capo_personalize.types.create_dataset_export_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDatasetExportJob", redact_input=_redact_input),
         )
@@ -887,11 +887,13 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_dataset_group_request
 
-            return capo_personalize.types.create_dataset_group_request.redact_sensitive(
-                input_
+            return (
+                capo_personalize.types.create_dataset_group_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDatasetGroup", redact_input=_redact_input),
         )
@@ -970,11 +972,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_dataset_import_job_request
 
-            return capo_personalize.types.create_dataset_import_job_request.redact_sensitive(
+            return capo_personalize.types.create_dataset_import_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDatasetImportJob", redact_input=_redact_input),
         )
@@ -1047,11 +1049,13 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_event_tracker_request
 
-            return capo_personalize.types.create_event_tracker_request.redact_sensitive(
-                input_
+            return (
+                capo_personalize.types.create_event_tracker_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEventTracker", redact_input=_redact_input),
         )
@@ -1116,9 +1120,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_filter_request
 
-            return capo_personalize.types.create_filter_request.redact_sensitive(input_)
+            return capo_personalize.types.create_filter_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateFilter", redact_input=_redact_input),
         )
@@ -1179,7 +1185,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMetricAttribution")
         )
         input_: capo_personalize.types.create_metric_attribution_request.CreateMetricAttributionRequest = {
@@ -1248,11 +1254,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_recommender_request
 
-            return capo_personalize.types.create_recommender_request.redact_sensitive(
+            return capo_personalize.types.create_recommender_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateRecommender", redact_input=_redact_input),
         )
@@ -1311,7 +1317,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchema")
         )
         input_: capo_personalize.types.create_schema_request.CreateSchemaRequest = {
@@ -1396,11 +1402,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_solution_request
 
-            return capo_personalize.types.create_solution_request.redact_sensitive(
+            return capo_personalize.types.create_solution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSolution", redact_input=_redact_input),
         )
@@ -1482,13 +1488,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.create_solution_version_request
 
-            return (
-                capo_personalize.types.create_solution_version_request.redact_sensitive(
-                    input_
-                )
+            return capo_personalize.types.create_solution_version_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSolutionVersion", redact_input=_redact_input),
         )
@@ -1541,7 +1545,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_personalize.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -1587,7 +1591,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_personalize.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -1633,7 +1637,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatasetGroup")
         )
         input_: capo_personalize.types.delete_dataset_group_request.DeleteDatasetGroupRequest = {
@@ -1679,7 +1683,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventTracker")
         )
         input_: capo_personalize.types.delete_event_tracker_request.DeleteEventTrackerRequest = {
@@ -1725,7 +1729,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFilter")
         )
         input_: capo_personalize.types.delete_filter_request.DeleteFilterRequest = {
@@ -1771,7 +1775,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMetricAttribution")
         )
         input_: capo_personalize.types.delete_metric_attribution_request.DeleteMetricAttributionRequest = {
@@ -1817,7 +1821,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecommender")
         )
         input_: capo_personalize.types.delete_recommender_request.DeleteRecommenderRequest = {
@@ -1863,7 +1867,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchema")
         )
         input_: capo_personalize.types.delete_schema_request.DeleteSchemaRequest = {
@@ -1909,7 +1913,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSolution")
         )
         input_: capo_personalize.types.delete_solution_request.DeleteSolutionRequest = {
@@ -1956,7 +1960,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAlgorithm")
         )
         input_: capo_personalize.types.describe_algorithm_request.DescribeAlgorithmRequest = {
@@ -2003,7 +2007,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBatchInferenceJob")
         )
         input_: capo_personalize.types.describe_batch_inference_job_request.DescribeBatchInferenceJobRequest = {
@@ -2050,7 +2054,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBatchSegmentJob")
         )
         input_: capo_personalize.types.describe_batch_segment_job_request.DescribeBatchSegmentJobRequest = {
@@ -2097,7 +2101,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCampaign")
         )
         input_: capo_personalize.types.describe_campaign_request.DescribeCampaignRequest = {
@@ -2144,7 +2148,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataDeletionJob")
         )
         input_: capo_personalize.types.describe_data_deletion_job_request.DescribeDataDeletionJobRequest = {
@@ -2191,7 +2195,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataset")
         )
         input_: capo_personalize.types.describe_dataset_request.DescribeDatasetRequest = {
@@ -2238,7 +2242,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDatasetExportJob")
         )
         input_: capo_personalize.types.describe_dataset_export_job_request.DescribeDatasetExportJobRequest = {
@@ -2285,7 +2289,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDatasetGroup")
         )
         input_: capo_personalize.types.describe_dataset_group_request.DescribeDatasetGroupRequest = {
@@ -2332,7 +2336,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDatasetImportJob")
         )
         input_: capo_personalize.types.describe_dataset_import_job_request.DescribeDatasetImportJobRequest = {
@@ -2379,7 +2383,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventTracker")
         )
         input_: capo_personalize.types.describe_event_tracker_request.DescribeEventTrackerRequest = {
@@ -2426,7 +2430,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFeatureTransformation")
         )
         input_: capo_personalize.types.describe_feature_transformation_request.DescribeFeatureTransformationRequest = {
@@ -2478,11 +2482,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.describe_filter_response
 
-            return capo_personalize.types.describe_filter_response.redact_sensitive(
+            return capo_personalize.types.describe_filter_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeFilter", redact_output=_redact_output),
         )
@@ -2530,7 +2534,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetricAttribution")
         )
         input_: capo_personalize.types.describe_metric_attribution_request.DescribeMetricAttributionRequest = {
@@ -2577,7 +2581,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecipe")
         )
         input_: capo_personalize.types.describe_recipe_request.DescribeRecipeRequest = {
@@ -2624,7 +2628,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecommender")
         )
         input_: capo_personalize.types.describe_recommender_request.DescribeRecommenderRequest = {
@@ -2671,7 +2675,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSchema")
         )
         input_: capo_personalize.types.describe_schema_request.DescribeSchemaRequest = {
@@ -2718,7 +2722,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSolution")
         )
         input_: capo_personalize.types.describe_solution_request.DescribeSolutionRequest = {
@@ -2765,7 +2769,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSolutionVersion")
         )
         input_: capo_personalize.types.describe_solution_version_request.DescribeSolutionVersionRequest = {
@@ -2813,7 +2817,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSolutionMetrics")
         )
         input_: capo_personalize.types.get_solution_metrics_request.GetSolutionMetricsRequest = {
@@ -2864,7 +2868,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchInferenceJobs")
         )
         input_: capo_personalize.types.list_batch_inference_jobs_request.ListBatchInferenceJobsRequest = {}
@@ -2943,7 +2947,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchSegmentJobs")
         )
         input_: capo_personalize.types.list_batch_segment_jobs_request.ListBatchSegmentJobsRequest = {}
@@ -3022,7 +3026,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_personalize.types.list_campaigns_request.ListCampaignsRequest = {}
@@ -3101,7 +3105,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataDeletionJobs")
         )
         input_: capo_personalize.types.list_data_deletion_jobs_request.ListDataDeletionJobsRequest = {}
@@ -3156,7 +3160,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetExportJobs")
         )
         input_: capo_personalize.types.list_dataset_export_jobs_request.ListDatasetExportJobsRequest = {}
@@ -3234,7 +3238,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetGroups")
         )
         input_: capo_personalize.types.list_dataset_groups_request.ListDatasetGroupsRequest = {}
@@ -3309,7 +3313,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetImportJobs")
         )
         input_: capo_personalize.types.list_dataset_import_jobs_request.ListDatasetImportJobsRequest = {}
@@ -3388,7 +3392,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_personalize.types.list_datasets_request.ListDatasetsRequest = {}
@@ -3469,7 +3473,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventTrackers")
         )
         input_: capo_personalize.types.list_event_trackers_request.ListEventTrackersRequest = {}
@@ -3548,7 +3552,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFilters")
         )
         input_: capo_personalize.types.list_filters_request.ListFiltersRequest = {}
@@ -3627,7 +3631,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetricAttributionMetrics")
         )
         input_: capo_personalize.types.list_metric_attribution_metrics_request.ListMetricAttributionMetricsRequest = {}
@@ -3706,7 +3710,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetricAttributions")
         )
         input_: capo_personalize.types.list_metric_attributions_request.ListMetricAttributionsRequest = {}
@@ -3789,7 +3793,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecipes")
         )
         input_: capo_personalize.types.list_recipes_request.ListRecipesRequest = {}
@@ -3874,7 +3878,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommenders")
         )
         input_: capo_personalize.types.list_recommenders_request.ListRecommendersRequest = {}
@@ -3950,7 +3954,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemas")
         )
         input_: capo_personalize.types.list_schemas_request.ListSchemasRequest = {}
@@ -4025,7 +4029,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSolutions")
         )
         input_: capo_personalize.types.list_solutions_request.ListSolutionsRequest = {}
@@ -4105,7 +4109,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSolutionVersions")
         )
         input_: capo_personalize.types.list_solution_versions_request.ListSolutionVersionsRequest = {}
@@ -4186,13 +4190,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.list_tags_for_resource_response
 
-            return (
-                capo_personalize.types.list_tags_for_resource_response.redact_sensitive(
-                    output
-                )
+            return capo_personalize.types.list_tags_for_resource_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -4241,7 +4243,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRecommender")
         )
         input_: capo_personalize.types.start_recommender_request.StartRecommenderRequest = {
@@ -4289,7 +4291,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRecommender")
         )
         input_: capo_personalize.types.stop_recommender_request.StopRecommenderRequest = {
@@ -4335,7 +4337,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSolutionVersionCreation")
         )
         input_: capo_personalize.types.stop_solution_version_creation_request.StopSolutionVersionCreationRequest = {
@@ -4392,9 +4394,9 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.tag_resource_request
 
-            return capo_personalize.types.tag_resource_request.redact_sensitive(input_)
+            return capo_personalize.types.tag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -4452,11 +4454,11 @@ class AsyncPersonalizeClient:
         ) -> dict[str, Any]:
             import capo_personalize.types.untag_resource_request
 
-            return capo_personalize.types.untag_resource_request.redact_sensitive(
+            return capo_personalize.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -4516,7 +4518,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCampaign")
         )
         input_: capo_personalize.types.update_campaign_request.UpdateCampaignRequest = {
@@ -4572,7 +4574,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataset")
         )
         input_: capo_personalize.types.update_dataset_request.UpdateDatasetRequest = {
@@ -4634,7 +4636,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMetricAttribution")
         )
         input_: capo_personalize.types.update_metric_attribution_request.UpdateMetricAttributionRequest = {}
@@ -4690,7 +4692,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecommender")
         )
         input_: capo_personalize.types.update_recommender_request.UpdateRecommenderRequest = {
@@ -4752,7 +4754,7 @@ class AsyncPersonalizeClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSolution")
         )
         input_: capo_personalize.types.update_solution_request.UpdateSolutionRequest = {

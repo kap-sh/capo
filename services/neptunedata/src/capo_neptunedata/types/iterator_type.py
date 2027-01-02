@@ -11,5 +11,5 @@ IteratorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IteratorType) -> str:
+def _serialize_json(value: IteratorType) -> str:
     return value

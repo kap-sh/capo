@@ -17,12 +17,12 @@ class DomainNames(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainNames:
+def _deserialize_json(data: dict) -> DomainNames:
     out: DomainNames = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_domain_name
 
-        out["items"] = capo_api_gateway.types.list_of_domain_name.deserialize_json(
+        out["items"] = capo_api_gateway.types.list_of_domain_name._deserialize_json(
             data["item"]
         )
     if data.get("position") is not None:

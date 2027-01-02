@@ -20,21 +20,21 @@ class CreateMonitorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMonitorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMonitorRequest) -> dict:
     out: dict = {}
     out["MonitorName"] = value["monitor_name"]
     out["ResourceArn"] = value["resource_arn"]
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["Tags"] = capo_forecast.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_forecast.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateMonitorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMonitorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_forecast.types.tags
 
-        out["tags"] = capo_forecast.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_forecast.types.tags._redact_sensitive(value["tags"])
     return out

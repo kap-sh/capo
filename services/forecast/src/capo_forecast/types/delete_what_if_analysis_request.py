@@ -14,7 +14,7 @@ class DeleteWhatIfAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWhatIfAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteWhatIfAnalysisRequest) -> dict:
     out: dict = {}
     out["WhatIfAnalysisArn"] = value["what_if_analysis_arn"]
     return out

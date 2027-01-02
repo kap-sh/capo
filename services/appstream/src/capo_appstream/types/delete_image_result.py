@@ -14,22 +14,22 @@ class DeleteImageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteImageResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteImageResult:
     out: DeleteImageResult = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:
         import capo_appstream.types.image
 
-        out["image"] = capo_appstream.types.image.deserialize_aws_json_1_1(
+        out["image"] = capo_appstream.types.image._deserialize_aws_json_1_1(
             data["Image"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteImageResult:
+def _deserialize_cbor(data: dict) -> DeleteImageResult:
     out: DeleteImageResult = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:
         import capo_appstream.types.image
 
-        out["image"] = capo_appstream.types.image.deserialize_cbor(data["Image"])
+        out["image"] = capo_appstream.types.image._deserialize_cbor(data["Image"])
     return out

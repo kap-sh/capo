@@ -50,7 +50,7 @@ class CapacityProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacityProvider:
+def _deserialize_json(data: dict) -> CapacityProvider:
     out: CapacityProvider = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviderArn") is not None:
         out["capacity_provider_arn"] = data["CapacityProviderArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> CapacityProvider:
     if data.get("State") is not None:
         import capo_lambda.types.capacity_provider_state
 
-        out["state"] = capo_lambda.types.capacity_provider_state.deserialize_json(
+        out["state"] = capo_lambda.types.capacity_provider_state._deserialize_json(
             data["State"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CapacityProvider:
         import capo_lambda.types.capacity_provider_vpc_config
 
         out["vpc_config"] = (
-            capo_lambda.types.capacity_provider_vpc_config.deserialize_json(
+            capo_lambda.types.capacity_provider_vpc_config._deserialize_json(
                 data["VpcConfig"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CapacityProvider:
         import capo_lambda.types.capacity_provider_permissions_config
 
         out["permissions_config"] = (
-            capo_lambda.types.capacity_provider_permissions_config.deserialize_json(
+            capo_lambda.types.capacity_provider_permissions_config._deserialize_json(
                 data["PermissionsConfig"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> CapacityProvider:
         import capo_lambda.types.instance_requirements
 
         out["instance_requirements"] = (
-            capo_lambda.types.instance_requirements.deserialize_json(
+            capo_lambda.types.instance_requirements._deserialize_json(
                 data["InstanceRequirements"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> CapacityProvider:
         import capo_lambda.types.capacity_provider_scaling_config
 
         out["capacity_provider_scaling_config"] = (
-            capo_lambda.types.capacity_provider_scaling_config.deserialize_json(
+            capo_lambda.types.capacity_provider_scaling_config._deserialize_json(
                 data["CapacityProviderScalingConfig"]
             )
         )
@@ -111,14 +111,14 @@ def deserialize_json(data: dict) -> CapacityProvider:
     if data.get("PropagateTags") is not None:
         import capo_lambda.types.propagate_tags
 
-        out["propagate_tags"] = capo_lambda.types.propagate_tags.deserialize_json(
+        out["propagate_tags"] = capo_lambda.types.propagate_tags._deserialize_json(
             data["PropagateTags"]
         )
     if data.get("TelemetryConfig") is not None:
         import capo_lambda.types.capacity_provider_telemetry_config
 
         out["telemetry_config"] = (
-            capo_lambda.types.capacity_provider_telemetry_config.deserialize_json(
+            capo_lambda.types.capacity_provider_telemetry_config._deserialize_json(
                 data["TelemetryConfig"]
             )
         )

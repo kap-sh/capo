@@ -20,6 +20,6 @@ class ListDataSetExportHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSetExportHistoryRequest) -> dict:
+def _serialize_json(value: ListDataSetExportHistoryRequest) -> dict:
     out: dict = {}
     return out

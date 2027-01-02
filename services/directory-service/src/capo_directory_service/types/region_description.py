@@ -45,7 +45,7 @@ class RegionDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
+def _deserialize_aws_json_1_1(data: dict) -> RegionDescription:
     out: RegionDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
         import capo_directory_service.types.region_type
 
         out["region_type"] = (
-            capo_directory_service.types.region_type.deserialize_aws_json_1_1(
+            capo_directory_service.types.region_type._deserialize_aws_json_1_1(
                 data["RegionType"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
         import capo_directory_service.types.directory_stage
 
         out["status"] = (
-            capo_directory_service.types.directory_stage.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_stage._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
         import capo_directory_service.types.directory_vpc_settings
 
         out["vpc_settings"] = (
-            capo_directory_service.types.directory_vpc_settings.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_vpc_settings._deserialize_aws_json_1_1(
                 data["VpcSettings"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
         import capo_directory_service.types.launch_time
 
         out["launch_time"] = (
-            capo_directory_service.types.launch_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.launch_time._deserialize_aws_json_1_1(
                 data["LaunchTime"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
         import capo_directory_service.types.state_last_updated_date_time
 
         out["status_last_updated_date_time"] = (
-            capo_directory_service.types.state_last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.state_last_updated_date_time._deserialize_aws_json_1_1(
                 data["StatusLastUpdatedDateTime"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> RegionDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RegionDescription:
+def _deserialize_cbor(data: dict) -> RegionDescription:
     out: RegionDescription = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -116,20 +116,20 @@ def deserialize_cbor(data: dict) -> RegionDescription:
     if data.get("RegionType") is not None:
         import capo_directory_service.types.region_type
 
-        out["region_type"] = capo_directory_service.types.region_type.deserialize_cbor(
+        out["region_type"] = capo_directory_service.types.region_type._deserialize_cbor(
             data["RegionType"]
         )
     if data.get("Status") is not None:
         import capo_directory_service.types.directory_stage
 
-        out["status"] = capo_directory_service.types.directory_stage.deserialize_cbor(
+        out["status"] = capo_directory_service.types.directory_stage._deserialize_cbor(
             data["Status"]
         )
     if data.get("VpcSettings") is not None:
         import capo_directory_service.types.directory_vpc_settings
 
         out["vpc_settings"] = (
-            capo_directory_service.types.directory_vpc_settings.deserialize_cbor(
+            capo_directory_service.types.directory_vpc_settings._deserialize_cbor(
                 data["VpcSettings"]
             )
         )
@@ -140,14 +140,14 @@ def deserialize_cbor(data: dict) -> RegionDescription:
     if data.get("LaunchTime") is not None:
         import capo_directory_service.types.launch_time
 
-        out["launch_time"] = capo_directory_service.types.launch_time.deserialize_cbor(
+        out["launch_time"] = capo_directory_service.types.launch_time._deserialize_cbor(
             data["LaunchTime"]
         )
     if data.get("StatusLastUpdatedDateTime") is not None:
         import capo_directory_service.types.state_last_updated_date_time
 
         out["status_last_updated_date_time"] = (
-            capo_directory_service.types.state_last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.state_last_updated_date_time._deserialize_cbor(
                 data["StatusLastUpdatedDateTime"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_cbor(data: dict) -> RegionDescription:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )

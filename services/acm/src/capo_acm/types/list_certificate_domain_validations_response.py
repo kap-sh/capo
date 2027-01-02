@@ -19,13 +19,13 @@ class ListCertificateDomainValidationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCertificateDomainValidationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCertificateDomainValidationsResponse:
     out: ListCertificateDomainValidationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainValidationSummaryList") is not None:
         import capo_acm.types.domain_validation_summary_list
 
         out["domain_validation_summary_list"] = (
-            capo_acm.types.domain_validation_summary_list.deserialize_aws_json_1_1(
+            capo_acm.types.domain_validation_summary_list._deserialize_aws_json_1_1(
                 data["DomainValidationSummaryList"]
             )
         )

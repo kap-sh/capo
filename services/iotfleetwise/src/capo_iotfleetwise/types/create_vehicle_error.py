@@ -19,7 +19,7 @@ class CreateVehicleError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateVehicleError:
+def _deserialize_aws_json_1_0(data: dict) -> CreateVehicleError:
     out: CreateVehicleError = {}  # type: ignore[typeddict-item]
     if data.get("vehicleName") is not None:
         out["vehicle_name"] = data["vehicleName"]

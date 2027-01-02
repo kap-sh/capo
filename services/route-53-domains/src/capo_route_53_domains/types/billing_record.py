@@ -26,7 +26,7 @@ class BillingRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BillingRecord:
+def _deserialize_aws_json_1_1(data: dict) -> BillingRecord:
     out: BillingRecord = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> BillingRecord:
         import capo_route_53_domains.types.operation_type
 
         out["operation"] = (
-            capo_route_53_domains.types.operation_type.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.operation_type._deserialize_aws_json_1_1(
                 data["Operation"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> BillingRecord:
         import capo_route_53_domains.types.timestamp
 
         out["bill_date"] = (
-            capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.timestamp._deserialize_aws_json_1_1(
                 data["BillDate"]
             )
         )
@@ -56,14 +56,14 @@ def deserialize_aws_json_1_1(data: dict) -> BillingRecord:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BillingRecord:
+def _deserialize_cbor(data: dict) -> BillingRecord:
     out: BillingRecord = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
     if data.get("Operation") is not None:
         import capo_route_53_domains.types.operation_type
 
-        out["operation"] = capo_route_53_domains.types.operation_type.deserialize_cbor(
+        out["operation"] = capo_route_53_domains.types.operation_type._deserialize_cbor(
             data["Operation"]
         )
     if data.get("InvoiceId") is not None:
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> BillingRecord:
     if data.get("BillDate") is not None:
         import capo_route_53_domains.types.timestamp
 
-        out["bill_date"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
+        out["bill_date"] = capo_route_53_domains.types.timestamp._deserialize_cbor(
             data["BillDate"]
         )
     if data.get("Price") is not None:

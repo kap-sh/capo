@@ -10,5 +10,5 @@ TableMaintenanceJobType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TableMaintenanceJobType:
+def _deserialize_json(data: str) -> TableMaintenanceJobType:
     return cast(TableMaintenanceJobType, data)

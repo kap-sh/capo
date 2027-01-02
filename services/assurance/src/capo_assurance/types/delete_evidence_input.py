@@ -19,7 +19,7 @@ class DeleteEvidenceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteEvidenceInput) -> dict:
+def _serialize_cbor(value: DeleteEvidenceInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["evidenceId"] = value["evidence_id"]

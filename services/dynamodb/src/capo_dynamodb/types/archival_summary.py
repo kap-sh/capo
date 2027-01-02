@@ -20,12 +20,12 @@ class ArchivalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ArchivalSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ArchivalSummary:
     out: ArchivalSummary = {}  # type: ignore[typeddict-item]
     if data.get("ArchivalDateTime") is not None:
         import capo_dynamodb.types.date
 
-        out["archival_date_time"] = capo_dynamodb.types.date.deserialize_aws_json_1_0(
+        out["archival_date_time"] = capo_dynamodb.types.date._deserialize_aws_json_1_0(
             data["ArchivalDateTime"]
         )
     if data.get("ArchivalReason") is not None:

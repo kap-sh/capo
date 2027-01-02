@@ -17,20 +17,22 @@ class ConfigurableUpfrontPricingTermConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ConfigurableUpfrontPricingTermConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ConfigurableUpfrontPricingTermConfiguration) -> dict:
     out: dict = {}
     out["selectorValue"] = value["selector_value"]
     import capo_marketplace_agreement.types.dimension_list
 
     out["dimensions"] = (
-        capo_marketplace_agreement.types.dimension_list.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.dimension_list._serialize_aws_json_1_0(
             value["dimensions"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTermConfiguration:
+def _deserialize_aws_json_1_0(
+    data: dict,
+) -> ConfigurableUpfrontPricingTermConfiguration:
     out: ConfigurableUpfrontPricingTermConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("selectorValue") is not None:
         out["selector_value"] = data["selectorValue"]
@@ -40,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTermConfig
         import capo_marketplace_agreement.types.dimension_list
 
         out["dimensions"] = (
-            capo_marketplace_agreement.types.dimension_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.dimension_list._deserialize_aws_json_1_0(
                 data["dimensions"]
             )
         )
@@ -50,18 +52,18 @@ def deserialize_aws_json_1_0(data: dict) -> ConfigurableUpfrontPricingTermConfig
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigurableUpfrontPricingTermConfiguration) -> dict:
+def _serialize_cbor(value: ConfigurableUpfrontPricingTermConfiguration) -> dict:
     out: dict = {}
     out["selectorValue"] = value["selector_value"]
     import capo_marketplace_agreement.types.dimension_list
 
-    out["dimensions"] = capo_marketplace_agreement.types.dimension_list.serialize_cbor(
+    out["dimensions"] = capo_marketplace_agreement.types.dimension_list._serialize_cbor(
         value["dimensions"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ConfigurableUpfrontPricingTermConfiguration:
+def _deserialize_cbor(data: dict) -> ConfigurableUpfrontPricingTermConfiguration:
     out: ConfigurableUpfrontPricingTermConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("selectorValue") is not None:
         out["selector_value"] = data["selectorValue"]
@@ -71,7 +73,7 @@ def deserialize_cbor(data: dict) -> ConfigurableUpfrontPricingTermConfiguration:
         import capo_marketplace_agreement.types.dimension_list
 
         out["dimensions"] = (
-            capo_marketplace_agreement.types.dimension_list.deserialize_cbor(
+            capo_marketplace_agreement.types.dimension_list._deserialize_cbor(
                 data["dimensions"]
             )
         )

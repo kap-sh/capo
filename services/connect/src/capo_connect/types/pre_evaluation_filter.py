@@ -27,37 +27,37 @@ class PreEvaluationFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreEvaluationFilter) -> dict:
+def _serialize_json(value: PreEvaluationFilter) -> dict:
     out: dict = {}
     import capo_connect.types.pre_evaluation_filter_resource_type
 
     out["ResourceType"] = (
-        capo_connect.types.pre_evaluation_filter_resource_type.serialize_json(
+        capo_connect.types.pre_evaluation_filter_resource_type._serialize_json(
             value["resource_type"]
         )
     )
     import capo_connect.types.pre_evaluation_filter_type
 
-    out["FilterType"] = capo_connect.types.pre_evaluation_filter_type.serialize_json(
+    out["FilterType"] = capo_connect.types.pre_evaluation_filter_type._serialize_json(
         value["filter_type"]
     )
     out["FilterKey"] = value["filter_key"]
     out["FilterValue"] = value["filter_value"]
     import capo_connect.types.pre_evaluation_filter_operator
 
-    out["Operator"] = capo_connect.types.pre_evaluation_filter_operator.serialize_json(
+    out["Operator"] = capo_connect.types.pre_evaluation_filter_operator._serialize_json(
         value["operator"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PreEvaluationFilter:
+def _deserialize_json(data: dict) -> PreEvaluationFilter:
     out: PreEvaluationFilter = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_connect.types.pre_evaluation_filter_resource_type
 
         out["resource_type"] = (
-            capo_connect.types.pre_evaluation_filter_resource_type.deserialize_json(
+            capo_connect.types.pre_evaluation_filter_resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> PreEvaluationFilter:
         import capo_connect.types.pre_evaluation_filter_type
 
         out["filter_type"] = (
-            capo_connect.types.pre_evaluation_filter_type.deserialize_json(
+            capo_connect.types.pre_evaluation_filter_type._deserialize_json(
                 data["FilterType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> PreEvaluationFilter:
         import capo_connect.types.pre_evaluation_filter_operator
 
         out["operator"] = (
-            capo_connect.types.pre_evaluation_filter_operator.deserialize_json(
+            capo_connect.types.pre_evaluation_filter_operator._deserialize_json(
                 data["Operator"]
             )
         )

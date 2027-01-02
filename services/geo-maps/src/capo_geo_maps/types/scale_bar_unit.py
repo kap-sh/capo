@@ -11,5 +11,5 @@ ScaleBarUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScaleBarUnit) -> str:
+def _serialize_json(value: ScaleBarUnit) -> str:
     return value

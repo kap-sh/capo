@@ -31,14 +31,14 @@ class JobListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> JobListEntry:
     out: JobListEntry = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
     if data.get("JobState") is not None:
         import capo_snowball.types.job_state
 
-        out["job_state"] = capo_snowball.types.job_state.deserialize_aws_json_1_1(
+        out["job_state"] = capo_snowball.types.job_state._deserialize_aws_json_1_1(
             data["JobState"]
         )
     if data.get("IsMaster") is not None:
@@ -48,21 +48,21 @@ def deserialize_aws_json_1_1(data: dict) -> JobListEntry:
     if data.get("JobType") is not None:
         import capo_snowball.types.job_type
 
-        out["job_type"] = capo_snowball.types.job_type.deserialize_aws_json_1_1(
+        out["job_type"] = capo_snowball.types.job_type._deserialize_aws_json_1_1(
             data["JobType"]
         )
     if data.get("SnowballType") is not None:
         import capo_snowball.types.snowball_type
 
         out["snowball_type"] = (
-            capo_snowball.types.snowball_type.deserialize_aws_json_1_1(
+            capo_snowball.types.snowball_type._deserialize_aws_json_1_1(
                 data["SnowballType"]
             )
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("Description") is not None:
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_1(data: dict) -> JobListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> JobListEntry:
+def _deserialize_cbor(data: dict) -> JobListEntry:
     out: JobListEntry = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
     if data.get("JobState") is not None:
         import capo_snowball.types.job_state
 
-        out["job_state"] = capo_snowball.types.job_state.deserialize_cbor(
+        out["job_state"] = capo_snowball.types.job_state._deserialize_cbor(
             data["JobState"]
         )
     if data.get("IsMaster") is not None:
@@ -88,17 +88,19 @@ def deserialize_cbor(data: dict) -> JobListEntry:
     if data.get("JobType") is not None:
         import capo_snowball.types.job_type
 
-        out["job_type"] = capo_snowball.types.job_type.deserialize_cbor(data["JobType"])
+        out["job_type"] = capo_snowball.types.job_type._deserialize_cbor(
+            data["JobType"]
+        )
     if data.get("SnowballType") is not None:
         import capo_snowball.types.snowball_type
 
-        out["snowball_type"] = capo_snowball.types.snowball_type.deserialize_cbor(
+        out["snowball_type"] = capo_snowball.types.snowball_type._deserialize_cbor(
             data["SnowballType"]
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_cbor(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_cbor(
             data["CreationDate"]
         )
     if data.get("Description") is not None:

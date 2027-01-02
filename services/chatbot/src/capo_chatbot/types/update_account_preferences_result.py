@@ -16,13 +16,13 @@ class UpdateAccountPreferencesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccountPreferencesResult:
+def _deserialize_json(data: dict) -> UpdateAccountPreferencesResult:
     out: UpdateAccountPreferencesResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountPreferences") is not None:
         import capo_chatbot.types.account_preferences
 
         out["account_preferences"] = (
-            capo_chatbot.types.account_preferences.deserialize_json(
+            capo_chatbot.types.account_preferences._deserialize_json(
                 data["AccountPreferences"]
             )
         )

@@ -9,12 +9,12 @@ SpaceList: TypeAlias = list["capo_sagemaker.types.space_details.SpaceDetails"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SpaceList:
+def _deserialize_aws_json_1_1(data: list) -> SpaceList:
     import capo_sagemaker.types.space_details
 
     out: SpaceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.space_details.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.space_details._deserialize_aws_json_1_1(item))
     return out

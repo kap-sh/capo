@@ -21,7 +21,7 @@ class UpdateDestinationEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDestinationEndpointRequest) -> dict:
+def _serialize_json(value: UpdateDestinationEndpointRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -29,7 +29,7 @@ def serialize_json(value: UpdateDestinationEndpointRequest) -> dict:
         import capo_mediaconnect.types.destination_endpoint_configuration
 
         out["configuration"] = (
-            capo_mediaconnect.types.destination_endpoint_configuration.serialize_json(
+            capo_mediaconnect.types.destination_endpoint_configuration._serialize_json(
                 value["configuration"]
             )
         )

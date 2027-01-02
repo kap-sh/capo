@@ -24,7 +24,7 @@ class GetPartitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPartitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetPartitionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -32,13 +32,13 @@ def serialize_aws_json_1_1(value: GetPartitionRequest) -> dict:
     out["TableName"] = value["table_name"]
     import capo_glue.types.value_string_list
 
-    out["PartitionValues"] = capo_glue.types.value_string_list.serialize_aws_json_1_1(
+    out["PartitionValues"] = capo_glue.types.value_string_list._serialize_aws_json_1_1(
         value["partition_values"]
     )
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     return out

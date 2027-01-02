@@ -32,38 +32,38 @@ class MskParameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MskParameters) -> dict:
+def _serialize_cbor(value: MskParameters) -> dict:
     out: dict = {}
     out["TopicName"] = value["topic_name"]
     if "compression" in value:
         import capo_eventbridgev2.types.msk_compression
 
-        out["Compression"] = capo_eventbridgev2.types.msk_compression.serialize_cbor(
+        out["Compression"] = capo_eventbridgev2.types.msk_compression._serialize_cbor(
             value["compression"]
         )
     if "acks" in value:
         import capo_eventbridgev2.types.msk_acks
 
-        out["Acks"] = capo_eventbridgev2.types.msk_acks.serialize_cbor(value["acks"])
+        out["Acks"] = capo_eventbridgev2.types.msk_acks._serialize_cbor(value["acks"])
     if "partition_key" in value:
         out["PartitionKey"] = value["partition_key"]
     if "headers" in value:
         import capo_eventbridgev2.types.msk_header_list
 
-        out["Headers"] = capo_eventbridgev2.types.msk_header_list.serialize_cbor(
+        out["Headers"] = capo_eventbridgev2.types.msk_header_list._serialize_cbor(
             value["headers"]
         )
     if "client_id" in value:
         out["ClientId"] = value["client_id"]
     import capo_eventbridgev2.types.msk_connectivity
 
-    out["Connectivity"] = capo_eventbridgev2.types.msk_connectivity.serialize_cbor(
+    out["Connectivity"] = capo_eventbridgev2.types.msk_connectivity._serialize_cbor(
         value["connectivity"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> MskParameters:
+def _deserialize_cbor(data: dict) -> MskParameters:
     out: MskParameters = {}  # type: ignore[typeddict-item]
     if data.get("TopicName") is not None:
         out["topic_name"] = data["TopicName"]
@@ -72,19 +72,19 @@ def deserialize_cbor(data: dict) -> MskParameters:
     if data.get("Compression") is not None:
         import capo_eventbridgev2.types.msk_compression
 
-        out["compression"] = capo_eventbridgev2.types.msk_compression.deserialize_cbor(
+        out["compression"] = capo_eventbridgev2.types.msk_compression._deserialize_cbor(
             data["Compression"]
         )
     if data.get("Acks") is not None:
         import capo_eventbridgev2.types.msk_acks
 
-        out["acks"] = capo_eventbridgev2.types.msk_acks.deserialize_cbor(data["Acks"])
+        out["acks"] = capo_eventbridgev2.types.msk_acks._deserialize_cbor(data["Acks"])
     if data.get("PartitionKey") is not None:
         out["partition_key"] = data["PartitionKey"]
     if data.get("Headers") is not None:
         import capo_eventbridgev2.types.msk_header_list
 
-        out["headers"] = capo_eventbridgev2.types.msk_header_list.deserialize_cbor(
+        out["headers"] = capo_eventbridgev2.types.msk_header_list._deserialize_cbor(
             data["Headers"]
         )
     if data.get("ClientId") is not None:
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> MskParameters:
         import capo_eventbridgev2.types.msk_connectivity
 
         out["connectivity"] = (
-            capo_eventbridgev2.types.msk_connectivity.deserialize_cbor(
+            capo_eventbridgev2.types.msk_connectivity._deserialize_cbor(
                 data["Connectivity"]
             )
         )

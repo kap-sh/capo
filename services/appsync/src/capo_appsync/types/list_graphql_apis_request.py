@@ -23,6 +23,6 @@ class ListGraphqlApisRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListGraphqlApisRequest) -> dict:
+def _serialize_json(value: ListGraphqlApisRequest) -> dict:
     out: dict = {}
     return out

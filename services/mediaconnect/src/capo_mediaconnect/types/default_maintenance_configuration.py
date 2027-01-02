@@ -8,11 +8,11 @@ class DefaultMaintenanceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultMaintenanceConfiguration) -> dict:
+def _serialize_json(value: DefaultMaintenanceConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> DefaultMaintenanceConfiguration:
+def _deserialize_json(data: dict) -> DefaultMaintenanceConfiguration:
     out: DefaultMaintenanceConfiguration = {}  # type: ignore[typeddict-item]
     return out

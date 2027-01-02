@@ -21,13 +21,13 @@ class StaticFileSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticFileSource) -> dict:
+def _serialize_json(value: StaticFileSource) -> dict:
     out: dict = {}
     if "url_options" in value:
         import capo_quicksight.types.static_file_url_source_options
 
         out["UrlOptions"] = (
-            capo_quicksight.types.static_file_url_source_options.serialize_json(
+            capo_quicksight.types.static_file_url_source_options._serialize_json(
                 value["url_options"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: StaticFileSource) -> dict:
         import capo_quicksight.types.static_file_s3_source_options
 
         out["S3Options"] = (
-            capo_quicksight.types.static_file_s3_source_options.serialize_json(
+            capo_quicksight.types.static_file_s3_source_options._serialize_json(
                 value["s3_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StaticFileSource:
+def _deserialize_json(data: dict) -> StaticFileSource:
     out: StaticFileSource = {}  # type: ignore[typeddict-item]
     if data.get("UrlOptions") is not None:
         import capo_quicksight.types.static_file_url_source_options
 
         out["url_options"] = (
-            capo_quicksight.types.static_file_url_source_options.deserialize_json(
+            capo_quicksight.types.static_file_url_source_options._deserialize_json(
                 data["UrlOptions"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StaticFileSource:
         import capo_quicksight.types.static_file_s3_source_options
 
         out["s3_options"] = (
-            capo_quicksight.types.static_file_s3_source_options.deserialize_json(
+            capo_quicksight.types.static_file_s3_source_options._deserialize_json(
                 data["S3Options"]
             )
         )

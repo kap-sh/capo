@@ -43,7 +43,7 @@ class AwsEventsEndpointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEventsEndpointDetails) -> dict:
+def _serialize_json(value: AwsEventsEndpointDetails) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]
@@ -57,7 +57,7 @@ def serialize_json(value: AwsEventsEndpointDetails) -> dict:
         import capo_securityhub.types.aws_events_endpoint_event_buses_list
 
         out["EventBuses"] = (
-            capo_securityhub.types.aws_events_endpoint_event_buses_list.serialize_json(
+            capo_securityhub.types.aws_events_endpoint_event_buses_list._serialize_json(
                 value["event_buses"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: AwsEventsEndpointDetails) -> dict:
         import capo_securityhub.types.aws_events_endpoint_replication_config_details
 
         out["ReplicationConfig"] = (
-            capo_securityhub.types.aws_events_endpoint_replication_config_details.serialize_json(
+            capo_securityhub.types.aws_events_endpoint_replication_config_details._serialize_json(
                 value["replication_config"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: AwsEventsEndpointDetails) -> dict:
         import capo_securityhub.types.aws_events_endpoint_routing_config_details
 
         out["RoutingConfig"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_details.serialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_details._serialize_json(
                 value["routing_config"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: AwsEventsEndpointDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEventsEndpointDetails:
+def _deserialize_json(data: dict) -> AwsEventsEndpointDetails:
     out: AwsEventsEndpointDetails = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> AwsEventsEndpointDetails:
         import capo_securityhub.types.aws_events_endpoint_event_buses_list
 
         out["event_buses"] = (
-            capo_securityhub.types.aws_events_endpoint_event_buses_list.deserialize_json(
+            capo_securityhub.types.aws_events_endpoint_event_buses_list._deserialize_json(
                 data["EventBuses"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> AwsEventsEndpointDetails:
         import capo_securityhub.types.aws_events_endpoint_replication_config_details
 
         out["replication_config"] = (
-            capo_securityhub.types.aws_events_endpoint_replication_config_details.deserialize_json(
+            capo_securityhub.types.aws_events_endpoint_replication_config_details._deserialize_json(
                 data["ReplicationConfig"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> AwsEventsEndpointDetails:
         import capo_securityhub.types.aws_events_endpoint_routing_config_details
 
         out["routing_config"] = (
-            capo_securityhub.types.aws_events_endpoint_routing_config_details.deserialize_json(
+            capo_securityhub.types.aws_events_endpoint_routing_config_details._deserialize_json(
                 data["RoutingConfig"]
             )
         )

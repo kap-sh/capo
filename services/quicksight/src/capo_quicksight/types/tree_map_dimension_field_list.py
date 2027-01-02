@@ -11,29 +11,29 @@ TreeMapDimensionFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreeMapDimensionFieldList) -> list:
+def _serialize_json(value: TreeMapDimensionFieldList) -> list:
     import capo_quicksight.types.dimension_field
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.dimension_field.serialize_json(item))
+        out.append(capo_quicksight.types.dimension_field._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TreeMapDimensionFieldList:
+def _deserialize_json(data: list) -> TreeMapDimensionFieldList:
     import capo_quicksight.types.dimension_field
 
     out: TreeMapDimensionFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.dimension_field.deserialize_json(item))
+        out.append(capo_quicksight.types.dimension_field._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: TreeMapDimensionFieldList) -> list[Any]:
+def _redact_sensitive(value: TreeMapDimensionFieldList) -> list[Any]:
     import capo_quicksight.types.dimension_field
 
     return [
-        capo_quicksight.types.dimension_field.redact_sensitive(item) for item in value
+        capo_quicksight.types.dimension_field._redact_sensitive(item) for item in value
     ]

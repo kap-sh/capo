@@ -11,5 +11,5 @@ FreeTierStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FreeTierStatus:
+def _deserialize_json(data: str) -> FreeTierStatus:
     return cast(FreeTierStatus, data)

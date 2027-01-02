@@ -14,7 +14,7 @@ class GetAutonomousDatabaseInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAutonomousDatabaseInput) -> dict:
+def _serialize_aws_json_1_0(value: GetAutonomousDatabaseInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     return out

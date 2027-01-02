@@ -16,6 +16,6 @@ class DeleteDocumentationVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDocumentationVersionRequest) -> dict:
+def _serialize_json(value: DeleteDocumentationVersionRequest) -> dict:
     out: dict = {}
     return out

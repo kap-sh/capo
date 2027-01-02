@@ -62,28 +62,28 @@ class CreateOTAUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOTAUpdateRequest) -> dict:
+def _serialize_json(value: CreateOTAUpdateRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_iot.types.targets
 
-    out["targets"] = capo_iot.types.targets.serialize_json(value["targets"])
+    out["targets"] = capo_iot.types.targets._serialize_json(value["targets"])
     if "protocols" in value:
         import capo_iot.types.protocols
 
-        out["protocols"] = capo_iot.types.protocols.serialize_json(value["protocols"])
+        out["protocols"] = capo_iot.types.protocols._serialize_json(value["protocols"])
     if "target_selection" in value:
         import capo_iot.types.target_selection
 
-        out["targetSelection"] = capo_iot.types.target_selection.serialize_json(
+        out["targetSelection"] = capo_iot.types.target_selection._serialize_json(
             value["target_selection"]
         )
     if "aws_job_executions_rollout_config" in value:
         import capo_iot.types.aws_job_executions_rollout_config
 
         out["awsJobExecutionsRolloutConfig"] = (
-            capo_iot.types.aws_job_executions_rollout_config.serialize_json(
+            capo_iot.types.aws_job_executions_rollout_config._serialize_json(
                 value["aws_job_executions_rollout_config"]
             )
         )
@@ -91,38 +91,38 @@ def serialize_json(value: CreateOTAUpdateRequest) -> dict:
         import capo_iot.types.aws_job_presigned_url_config
 
         out["awsJobPresignedUrlConfig"] = (
-            capo_iot.types.aws_job_presigned_url_config.serialize_json(
+            capo_iot.types.aws_job_presigned_url_config._serialize_json(
                 value["aws_job_presigned_url_config"]
             )
         )
     if "aws_job_abort_config" in value:
         import capo_iot.types.aws_job_abort_config
 
-        out["awsJobAbortConfig"] = capo_iot.types.aws_job_abort_config.serialize_json(
+        out["awsJobAbortConfig"] = capo_iot.types.aws_job_abort_config._serialize_json(
             value["aws_job_abort_config"]
         )
     if "aws_job_timeout_config" in value:
         import capo_iot.types.aws_job_timeout_config
 
         out["awsJobTimeoutConfig"] = (
-            capo_iot.types.aws_job_timeout_config.serialize_json(
+            capo_iot.types.aws_job_timeout_config._serialize_json(
                 value["aws_job_timeout_config"]
             )
         )
     import capo_iot.types.ota_update_files
 
-    out["files"] = capo_iot.types.ota_update_files.serialize_json(value["files"])
+    out["files"] = capo_iot.types.ota_update_files._serialize_json(value["files"])
     out["roleArn"] = value["role_arn"]
     if "additional_parameters" in value:
         import capo_iot.types.additional_parameter_map
 
         out["additionalParameters"] = (
-            capo_iot.types.additional_parameter_map.serialize_json(
+            capo_iot.types.additional_parameter_map._serialize_json(
                 value["additional_parameters"]
             )
         )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     return out

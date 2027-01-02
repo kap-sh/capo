@@ -94,7 +94,7 @@ class DistributionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionSummary:
+def _deserialize_xml(el: Element) -> DistributionSummary:
     out: DistributionSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -118,7 +118,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -136,21 +136,21 @@ def deserialize_xml(el: Element) -> DistributionSummary:
     if child_aliases is not None:
         import capo_cloudfront.types.aliases
 
-        out["aliases"] = capo_cloudfront.types.aliases.deserialize_xml(child_aliases)
+        out["aliases"] = capo_cloudfront.types.aliases._deserialize_xml(child_aliases)
     else:
         raise DeserializationError("DistributionSummary.aliases required")
     child_origins = el.find("Origins")
     if child_origins is not None:
         import capo_cloudfront.types.origins
 
-        out["origins"] = capo_cloudfront.types.origins.deserialize_xml(child_origins)
+        out["origins"] = capo_cloudfront.types.origins._deserialize_xml(child_origins)
     else:
         raise DeserializationError("DistributionSummary.origins required")
     child_origin_groups = el.find("OriginGroups")
     if child_origin_groups is not None:
         import capo_cloudfront.types.origin_groups
 
-        out["origin_groups"] = capo_cloudfront.types.origin_groups.deserialize_xml(
+        out["origin_groups"] = capo_cloudfront.types.origin_groups._deserialize_xml(
             child_origin_groups
         )
     child_default_cache_behavior = el.find("DefaultCacheBehavior")
@@ -158,7 +158,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
         import capo_cloudfront.types.default_cache_behavior
 
         out["default_cache_behavior"] = (
-            capo_cloudfront.types.default_cache_behavior.deserialize_xml(
+            capo_cloudfront.types.default_cache_behavior._deserialize_xml(
                 child_default_cache_behavior
             )
         )
@@ -170,7 +170,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
     if child_cache_behaviors is not None:
         import capo_cloudfront.types.cache_behaviors
 
-        out["cache_behaviors"] = capo_cloudfront.types.cache_behaviors.deserialize_xml(
+        out["cache_behaviors"] = capo_cloudfront.types.cache_behaviors._deserialize_xml(
             child_cache_behaviors
         )
     else:
@@ -180,7 +180,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
         import capo_cloudfront.types.custom_error_responses
 
         out["custom_error_responses"] = (
-            capo_cloudfront.types.custom_error_responses.deserialize_xml(
+            capo_cloudfront.types.custom_error_responses._deserialize_xml(
                 child_custom_error_responses
             )
         )
@@ -197,7 +197,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
     if child_price_class is not None:
         import capo_cloudfront.types.price_class
 
-        out["price_class"] = capo_cloudfront.types.price_class.deserialize_xml(
+        out["price_class"] = capo_cloudfront.types.price_class._deserialize_xml(
             child_price_class
         )
     else:
@@ -216,7 +216,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
         import capo_cloudfront.types.viewer_certificate
 
         out["viewer_certificate"] = (
-            capo_cloudfront.types.viewer_certificate.deserialize_xml(
+            capo_cloudfront.types.viewer_certificate._deserialize_xml(
                 child_viewer_certificate
             )
         )
@@ -226,7 +226,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
     if child_restrictions is not None:
         import capo_cloudfront.types.restrictions
 
-        out["restrictions"] = capo_cloudfront.types.restrictions.deserialize_xml(
+        out["restrictions"] = capo_cloudfront.types.restrictions._deserialize_xml(
             child_restrictions
         )
     else:
@@ -240,7 +240,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
     if child_http_version is not None:
         import capo_cloudfront.types.http_version
 
-        out["http_version"] = capo_cloudfront.types.http_version.deserialize_xml(
+        out["http_version"] = capo_cloudfront.types.http_version._deserialize_xml(
             child_http_version
         )
     else:
@@ -259,7 +259,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
         import capo_cloudfront.types.alias_icp_recordals
 
         out["alias_icp_recordals"] = (
-            capo_cloudfront.types.alias_icp_recordals.deserialize_xml(
+            capo_cloudfront.types.alias_icp_recordals._deserialize_xml(
                 child_alias_icp_recordals
             )
         )
@@ -272,7 +272,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
     if child_connection_mode is not None:
         import capo_cloudfront.types.connection_mode
 
-        out["connection_mode"] = capo_cloudfront.types.connection_mode.deserialize_xml(
+        out["connection_mode"] = capo_cloudfront.types.connection_mode._deserialize_xml(
             child_connection_mode
         )
     child_anycast_ip_list_id = el.find("AnycastIpListId")
@@ -283,7 +283,7 @@ def deserialize_xml(el: Element) -> DistributionSummary:
         import capo_cloudfront.types.viewer_mtls_config
 
         out["viewer_mtls_config"] = (
-            capo_cloudfront.types.viewer_mtls_config.deserialize_xml(
+            capo_cloudfront.types.viewer_mtls_config._deserialize_xml(
                 child_viewer_mtls_config
             )
         )
@@ -292,19 +292,19 @@ def deserialize_xml(el: Element) -> DistributionSummary:
         import capo_cloudfront.types.connection_function_association
 
         out["connection_function_association"] = (
-            capo_cloudfront.types.connection_function_association.deserialize_xml(
+            capo_cloudfront.types.connection_function_association._deserialize_xml(
                 child_connection_function_association
             )
         )
     return out
 
 
-def redact_sensitive(value: DistributionSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DistributionSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "origins" in value:
         import capo_cloudfront.types.origins
 
-        out["origins"] = capo_cloudfront.types.origins.redact_sensitive(
+        out["origins"] = capo_cloudfront.types.origins._redact_sensitive(
             value["origins"]
         )
     if "comment" in value:

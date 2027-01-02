@@ -14,12 +14,12 @@ class AnalysisConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnalysisConfiguration) -> dict:
+def _serialize_cbor(value: AnalysisConfiguration) -> dict:
     out: dict = {}
     if "emit_trace" in value:
         import capo_context.types.emit_trace
 
-        out["emitTrace"] = capo_context.types.emit_trace.serialize_cbor(
+        out["emitTrace"] = capo_context.types.emit_trace._serialize_cbor(
             value["emit_trace"]
         )
     return out

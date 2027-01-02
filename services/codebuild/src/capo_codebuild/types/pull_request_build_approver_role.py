@@ -21,18 +21,18 @@ PullRequestBuildApproverRole: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PullRequestBuildApproverRole) -> str:
+def _serialize_aws_json_1_1(value: PullRequestBuildApproverRole) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PullRequestBuildApproverRole:
+def _deserialize_aws_json_1_1(data: str) -> PullRequestBuildApproverRole:
     return cast(PullRequestBuildApproverRole, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PullRequestBuildApproverRole) -> str:
+def _serialize_cbor(value: PullRequestBuildApproverRole) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> PullRequestBuildApproverRole:
+def _deserialize_cbor(data: str) -> PullRequestBuildApproverRole:
     return cast(PullRequestBuildApproverRole, data)

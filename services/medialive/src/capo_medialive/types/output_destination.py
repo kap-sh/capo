@@ -44,7 +44,7 @@ class OutputDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputDestination) -> dict:
+def _serialize_json(value: OutputDestination) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -52,7 +52,7 @@ def serialize_json(value: OutputDestination) -> dict:
         import capo_medialive.types.__list_of_media_package_output_destination_settings
 
         out["mediaPackageSettings"] = (
-            capo_medialive.types.__list_of_media_package_output_destination_settings.serialize_json(
+            capo_medialive.types.__list_of_media_package_output_destination_settings._serialize_json(
                 value["media_package_settings"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: OutputDestination) -> dict:
         import capo_medialive.types.multiplex_program_channel_destination_settings
 
         out["multiplexSettings"] = (
-            capo_medialive.types.multiplex_program_channel_destination_settings.serialize_json(
+            capo_medialive.types.multiplex_program_channel_destination_settings._serialize_json(
                 value["multiplex_settings"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: OutputDestination) -> dict:
         import capo_medialive.types.__list_of_output_destination_settings
 
         out["settings"] = (
-            capo_medialive.types.__list_of_output_destination_settings.serialize_json(
+            capo_medialive.types.__list_of_output_destination_settings._serialize_json(
                 value["settings"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: OutputDestination) -> dict:
         import capo_medialive.types.__list_of_srt_output_destination_settings
 
         out["srtSettings"] = (
-            capo_medialive.types.__list_of_srt_output_destination_settings.serialize_json(
+            capo_medialive.types.__list_of_srt_output_destination_settings._serialize_json(
                 value["srt_settings"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: OutputDestination) -> dict:
         import capo_medialive.types.__list_of__string
 
         out["logicalInterfaceNames"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["logical_interface_names"]
             )
         )
@@ -92,14 +92,14 @@ def serialize_json(value: OutputDestination) -> dict:
         import capo_medialive.types.__list_of_media_connect_router_output_destination_settings
 
         out["mediaConnectRouterSettings"] = (
-            capo_medialive.types.__list_of_media_connect_router_output_destination_settings.serialize_json(
+            capo_medialive.types.__list_of_media_connect_router_output_destination_settings._serialize_json(
                 value["media_connect_router_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputDestination:
+def _deserialize_json(data: dict) -> OutputDestination:
     out: OutputDestination = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> OutputDestination:
         import capo_medialive.types.__list_of_media_package_output_destination_settings
 
         out["media_package_settings"] = (
-            capo_medialive.types.__list_of_media_package_output_destination_settings.deserialize_json(
+            capo_medialive.types.__list_of_media_package_output_destination_settings._deserialize_json(
                 data["mediaPackageSettings"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> OutputDestination:
         import capo_medialive.types.multiplex_program_channel_destination_settings
 
         out["multiplex_settings"] = (
-            capo_medialive.types.multiplex_program_channel_destination_settings.deserialize_json(
+            capo_medialive.types.multiplex_program_channel_destination_settings._deserialize_json(
                 data["multiplexSettings"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> OutputDestination:
         import capo_medialive.types.__list_of_output_destination_settings
 
         out["settings"] = (
-            capo_medialive.types.__list_of_output_destination_settings.deserialize_json(
+            capo_medialive.types.__list_of_output_destination_settings._deserialize_json(
                 data["settings"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> OutputDestination:
         import capo_medialive.types.__list_of_srt_output_destination_settings
 
         out["srt_settings"] = (
-            capo_medialive.types.__list_of_srt_output_destination_settings.deserialize_json(
+            capo_medialive.types.__list_of_srt_output_destination_settings._deserialize_json(
                 data["srtSettings"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> OutputDestination:
         import capo_medialive.types.__list_of__string
 
         out["logical_interface_names"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["logicalInterfaceNames"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> OutputDestination:
         import capo_medialive.types.__list_of_media_connect_router_output_destination_settings
 
         out["media_connect_router_settings"] = (
-            capo_medialive.types.__list_of_media_connect_router_output_destination_settings.deserialize_json(
+            capo_medialive.types.__list_of_media_connect_router_output_destination_settings._deserialize_json(
                 data["mediaConnectRouterSettings"]
             )
         )

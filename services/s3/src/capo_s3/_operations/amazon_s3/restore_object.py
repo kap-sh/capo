@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ObjectAlreadyInActiveTierError":
-            raise capo_s3.errors.object_already_in_active_tier_error.ObjectAlreadyInActiveTierError.from_xml(
+            raise capo_s3.errors.object_already_in_active_tier_error.ObjectAlreadyInActiveTierError._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> capo_s3.types.restore_object_output.RestoreObjectOutput:
     out: capo_s3.types.restore_object_output.RestoreObjectOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-restore-output-path" in response.headers:
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_s3.types.restore_object_output.RestoreObjectOutput:
     out: capo_s3.types.restore_object_output.RestoreObjectOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-restore-output-path" in response.headers:
@@ -154,18 +154,18 @@ def build_request(
         params.append(("versionId", input_["version_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "restore_request" in input_:
         payload_root = Element("_")
-        capo_s3.types.restore_request.serialize_xml(
+        capo_s3.types.restore_request._serialize_xml(
             input_["restore_request"], payload_root, "RestoreRequest"
         )
         body: bytes | None = tostring(payload_root[0])

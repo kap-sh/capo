@@ -25,12 +25,12 @@ class CreatePackageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePackageRequest) -> dict:
+def _serialize_json(value: CreatePackageRequest) -> dict:
     out: dict = {}
     out["PackageName"] = value["package_name"]
     import capo_elasticsearch_service.types.package_type
 
-    out["PackageType"] = capo_elasticsearch_service.types.package_type.serialize_json(
+    out["PackageType"] = capo_elasticsearch_service.types.package_type._serialize_json(
         value["package_type"]
     )
     if "package_description" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: CreatePackageRequest) -> dict:
     import capo_elasticsearch_service.types.package_source
 
     out["PackageSource"] = (
-        capo_elasticsearch_service.types.package_source.serialize_json(
+        capo_elasticsearch_service.types.package_source._serialize_json(
             value["package_source"]
         )
     )

@@ -21,7 +21,7 @@ class LeaderboardSortMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LeaderboardSortMetric) -> dict:
+def _serialize_aws_json_1_1(value: LeaderboardSortMetric) -> dict:
     out: dict = {}
     if "criterion_name" in value:
         out["CriterionName"] = value["criterion_name"]

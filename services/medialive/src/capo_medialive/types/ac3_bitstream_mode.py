@@ -16,9 +16,9 @@ Ac3BitstreamMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3BitstreamMode) -> str:
+def _serialize_json(value: Ac3BitstreamMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac3BitstreamMode:
+def _deserialize_json(data: str) -> Ac3BitstreamMode:
     return cast(Ac3BitstreamMode, data)

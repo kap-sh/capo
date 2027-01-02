@@ -11,7 +11,7 @@ FleetAttributeCapabilities: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FleetAttributeCapabilities:
+def _deserialize_json(data: list) -> FleetAttributeCapabilities:
     import capo_deadline.types.fleet_attribute_capability
 
     out: FleetAttributeCapabilities = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FleetAttributeCapabilities:
         if item is None:
             continue
         out.append(
-            capo_deadline.types.fleet_attribute_capability.deserialize_json(item)
+            capo_deadline.types.fleet_attribute_capability._deserialize_json(item)
         )
     return out

@@ -30,7 +30,7 @@ class BulkDeploymentResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BulkDeploymentResult:
+def _deserialize_json(data: dict) -> BulkDeploymentResult:
     out: BulkDeploymentResult = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:
         out["created_at"] = data["CreatedAt"]
@@ -43,13 +43,15 @@ def deserialize_json(data: dict) -> BulkDeploymentResult:
     if data.get("DeploymentType") is not None:
         import capo_greengrass.types.deployment_type
 
-        out["deployment_type"] = capo_greengrass.types.deployment_type.deserialize_json(
-            data["DeploymentType"]
+        out["deployment_type"] = (
+            capo_greengrass.types.deployment_type._deserialize_json(
+                data["DeploymentType"]
+            )
         )
     if data.get("ErrorDetails") is not None:
         import capo_greengrass.types.error_details
 
-        out["error_details"] = capo_greengrass.types.error_details.deserialize_json(
+        out["error_details"] = capo_greengrass.types.error_details._deserialize_json(
             data["ErrorDetails"]
         )
     if data.get("ErrorMessage") is not None:

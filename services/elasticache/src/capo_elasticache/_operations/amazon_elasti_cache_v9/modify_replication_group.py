@@ -59,67 +59,67 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CacheClusterNotFound":
-            raise capo_elasticache.errors.cache_cluster_not_found_fault.CacheClusterNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_cluster_not_found_fault.CacheClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CacheParameterGroupNotFound":
-            raise capo_elasticache.errors.cache_parameter_group_not_found_fault.CacheParameterGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_parameter_group_not_found_fault.CacheParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CacheSecurityGroupNotFound":
-            raise capo_elasticache.errors.cache_security_group_not_found_fault.CacheSecurityGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.cache_security_group_not_found_fault.CacheSecurityGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientCacheClusterCapacity":
-            raise capo_elasticache.errors.insufficient_cache_cluster_capacity_fault.InsufficientCacheClusterCapacityFault.from_query(
+            raise capo_elasticache.errors.insufficient_cache_cluster_capacity_fault.InsufficientCacheClusterCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidCacheClusterState":
-            raise capo_elasticache.errors.invalid_cache_cluster_state_fault.InvalidCacheClusterStateFault.from_query(
+            raise capo_elasticache.errors.invalid_cache_cluster_state_fault.InvalidCacheClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidCacheSecurityGroupState":
-            raise capo_elasticache.errors.invalid_cache_security_group_state_fault.InvalidCacheSecurityGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_cache_security_group_state_fault.InvalidCacheSecurityGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidKMSKeyFault":
-            raise capo_elasticache.errors.invalid_kms_key_fault.InvalidKMSKeyFault.from_query(
+            raise capo_elasticache.errors.invalid_kms_key_fault.InvalidKMSKeyFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "InvalidReplicationGroupState":
-            raise capo_elasticache.errors.invalid_replication_group_state_fault.InvalidReplicationGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_replication_group_state_fault.InvalidReplicationGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidUserGroupState":
-            raise capo_elasticache.errors.invalid_user_group_state_fault.InvalidUserGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_user_group_state_fault.InvalidUserGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_elasticache.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_elasticache.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "NodeQuotaForClusterExceeded":
-            raise capo_elasticache.errors.node_quota_for_cluster_exceeded_fault.NodeQuotaForClusterExceededFault.from_query(
+            raise capo_elasticache.errors.node_quota_for_cluster_exceeded_fault.NodeQuotaForClusterExceededFault._from_query(
                 error_el, message, response=response
             )
         case "NodeQuotaForCustomerExceeded":
-            raise capo_elasticache.errors.node_quota_for_customer_exceeded_fault.NodeQuotaForCustomerExceededFault.from_query(
+            raise capo_elasticache.errors.node_quota_for_customer_exceeded_fault.NodeQuotaForCustomerExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ReplicationGroupNotFoundFault":
-            raise capo_elasticache.errors.replication_group_not_found_fault.ReplicationGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.replication_group_not_found_fault.ReplicationGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UserGroupNotFound":
-            raise capo_elasticache.errors.user_group_not_found_fault.UserGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.user_group_not_found_fault.UserGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -133,7 +133,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("ModifyReplicationGroupResult")
-    out: capo_elasticache.types.modify_replication_group_result.ModifyReplicationGroupResult = capo_elasticache.types.modify_replication_group_result.deserialize_query(
+    out: capo_elasticache.types.modify_replication_group_result.ModifyReplicationGroupResult = capo_elasticache.types.modify_replication_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -146,7 +146,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("ModifyReplicationGroupResult")
-    out: capo_elasticache.types.modify_replication_group_result.ModifyReplicationGroupResult = capo_elasticache.types.modify_replication_group_result.deserialize_query(
+    out: capo_elasticache.types.modify_replication_group_result.ModifyReplicationGroupResult = capo_elasticache.types.modify_replication_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -198,7 +198,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyReplicationGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.modify_replication_group_message.serialize_query(
+    capo_elasticache.types.modify_replication_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

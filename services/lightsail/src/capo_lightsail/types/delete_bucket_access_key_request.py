@@ -17,7 +17,7 @@ class DeleteBucketAccessKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBucketAccessKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteBucketAccessKeyRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     out["accessKeyId"] = value["access_key_id"]

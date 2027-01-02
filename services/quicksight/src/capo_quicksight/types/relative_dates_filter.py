@@ -55,18 +55,18 @@ class RelativeDatesFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelativeDatesFilter) -> dict:
+def _serialize_json(value: RelativeDatesFilter) -> dict:
     out: dict = {}
     out["FilterId"] = value["filter_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     import capo_quicksight.types.anchor_date_configuration
 
     out["AnchorDateConfiguration"] = (
-        capo_quicksight.types.anchor_date_configuration.serialize_json(
+        capo_quicksight.types.anchor_date_configuration._serialize_json(
             value["anchor_date_configuration"]
         )
     )
@@ -74,18 +74,18 @@ def serialize_json(value: RelativeDatesFilter) -> dict:
         import capo_quicksight.types.time_granularity
 
         out["MinimumGranularity"] = (
-            capo_quicksight.types.time_granularity.serialize_json(
+            capo_quicksight.types.time_granularity._serialize_json(
                 value["minimum_granularity"]
             )
         )
     import capo_quicksight.types.time_granularity
 
-    out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+    out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
         value["time_granularity"]
     )
     import capo_quicksight.types.relative_date_type
 
-    out["RelativeDateType"] = capo_quicksight.types.relative_date_type.serialize_json(
+    out["RelativeDateType"] = capo_quicksight.types.relative_date_type._serialize_json(
         value["relative_date_type"]
     )
     if "relative_date_value" in value:
@@ -94,14 +94,14 @@ def serialize_json(value: RelativeDatesFilter) -> dict:
         out["ParameterName"] = value["parameter_name"]
     import capo_quicksight.types.filter_null_option
 
-    out["NullOption"] = capo_quicksight.types.filter_null_option.serialize_json(
+    out["NullOption"] = capo_quicksight.types.filter_null_option._serialize_json(
         value["null_option"]
     )
     if "exclude_period_configuration" in value:
         import capo_quicksight.types.exclude_period_configuration
 
         out["ExcludePeriodConfiguration"] = (
-            capo_quicksight.types.exclude_period_configuration.serialize_json(
+            capo_quicksight.types.exclude_period_configuration._serialize_json(
                 value["exclude_period_configuration"]
             )
         )
@@ -109,14 +109,14 @@ def serialize_json(value: RelativeDatesFilter) -> dict:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["DefaultFilterControlConfiguration"] = (
-            capo_quicksight.types.default_filter_control_configuration.serialize_json(
+            capo_quicksight.types.default_filter_control_configuration._serialize_json(
                 value["default_filter_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RelativeDatesFilter:
+def _deserialize_json(data: dict) -> RelativeDatesFilter:
     out: RelativeDatesFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterId") is not None:
         out["filter_id"] = data["FilterId"]
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
         import capo_quicksight.types.anchor_date_configuration
 
         out["anchor_date_configuration"] = (
-            capo_quicksight.types.anchor_date_configuration.deserialize_json(
+            capo_quicksight.types.anchor_date_configuration._deserialize_json(
                 data["AnchorDateConfiguration"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
         import capo_quicksight.types.time_granularity
 
         out["minimum_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["MinimumGranularity"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
         import capo_quicksight.types.relative_date_type
 
         out["relative_date_type"] = (
-            capo_quicksight.types.relative_date_type.deserialize_json(
+            capo_quicksight.types.relative_date_type._deserialize_json(
                 data["RelativeDateType"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
     if data.get("NullOption") is not None:
         import capo_quicksight.types.filter_null_option
 
-        out["null_option"] = capo_quicksight.types.filter_null_option.deserialize_json(
+        out["null_option"] = capo_quicksight.types.filter_null_option._deserialize_json(
             data["NullOption"]
         )
     else:
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
         import capo_quicksight.types.exclude_period_configuration
 
         out["exclude_period_configuration"] = (
-            capo_quicksight.types.exclude_period_configuration.deserialize_json(
+            capo_quicksight.types.exclude_period_configuration._deserialize_json(
                 data["ExcludePeriodConfiguration"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> RelativeDatesFilter:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["default_filter_control_configuration"] = (
-            capo_quicksight.types.default_filter_control_configuration.deserialize_json(
+            capo_quicksight.types.default_filter_control_configuration._deserialize_json(
                 data["DefaultFilterControlConfiguration"]
             )
         )

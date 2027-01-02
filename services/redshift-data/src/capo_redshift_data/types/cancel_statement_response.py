@@ -9,7 +9,7 @@ class CancelStatementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CancelStatementResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CancelStatementResponse:
     out: CancelStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

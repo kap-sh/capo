@@ -22,7 +22,7 @@ class MetricFilterMatchRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricFilterMatchRecord:
+def _deserialize_aws_json_1_1(data: dict) -> MetricFilterMatchRecord:
     out: MetricFilterMatchRecord = {}  # type: ignore[typeddict-item]
     if data.get("eventNumber") is not None:
         out["event_number"] = data["eventNumber"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricFilterMatchRecord:
         import capo_cloudwatch_logs.types.extracted_values
 
         out["extracted_values"] = (
-            capo_cloudwatch_logs.types.extracted_values.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.extracted_values._deserialize_aws_json_1_1(
                 data["extractedValues"]
             )
         )

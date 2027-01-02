@@ -13,26 +13,26 @@ TrustStoreAssociations: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrustStoreAssociations:
+def _deserialize_query(el: Element) -> TrustStoreAssociations:
     import capo_elastic_load_balancing_v2.types.trust_store_association
 
     out: TrustStoreAssociations = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.trust_store_association.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_store_association._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TrustStoreAssociations:
+def _deserialize_query_flat(parent: Element, tag: str) -> TrustStoreAssociations:
     import capo_elastic_load_balancing_v2.types.trust_store_association
 
     out: TrustStoreAssociations = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.trust_store_association.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_store_association._deserialize_query(
                 child
             )
         )

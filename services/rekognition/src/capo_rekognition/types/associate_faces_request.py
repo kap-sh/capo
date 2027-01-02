@@ -28,13 +28,13 @@ class AssociateFacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateFacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateFacesRequest) -> dict:
     out: dict = {}
     out["CollectionId"] = value["collection_id"]
     out["UserId"] = value["user_id"]
     import capo_rekognition.types.user_face_id_list
 
-    out["FaceIds"] = capo_rekognition.types.user_face_id_list.serialize_aws_json_1_1(
+    out["FaceIds"] = capo_rekognition.types.user_face_id_list._serialize_aws_json_1_1(
         value["face_ids"]
     )
     if "user_match_threshold" in value:

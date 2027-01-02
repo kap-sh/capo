@@ -15,5 +15,5 @@ APIName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APIName) -> str:
+def _serialize_json(value: APIName) -> str:
     return value

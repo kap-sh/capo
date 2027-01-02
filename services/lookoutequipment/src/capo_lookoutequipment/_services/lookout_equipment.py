@@ -253,7 +253,7 @@ class LookoutEquipmentClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LookoutEquipmentClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -339,7 +339,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataset")
         )
         input_: capo_lookoutequipment.types.create_dataset_request.CreateDatasetRequest = {
@@ -423,7 +423,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInferenceScheduler")
         )
         input_: capo_lookoutequipment.types.create_inference_scheduler_request.CreateInferenceSchedulerRequest = {
@@ -504,7 +504,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLabel")
         )
         input_: capo_lookoutequipment.types.create_label_request.CreateLabelRequest = {
@@ -576,7 +576,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLabelGroup")
         )
         input_: capo_lookoutequipment.types.create_label_group_request.CreateLabelGroupRequest = {
@@ -686,7 +686,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModel")
         )
         input_: capo_lookoutequipment.types.create_model_request.CreateModelRequest = {
@@ -792,7 +792,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRetrainingScheduler")
         )
         input_: capo_lookoutequipment.types.create_retraining_scheduler_request.CreateRetrainingSchedulerRequest = {
@@ -849,7 +849,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_lookoutequipment.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -897,7 +897,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInferenceScheduler")
         )
         input_: capo_lookoutequipment.types.delete_inference_scheduler_request.DeleteInferenceSchedulerRequest = {
@@ -947,7 +947,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLabel")
         )
         input_: capo_lookoutequipment.types.delete_label_request.DeleteLabelRequest = {
@@ -996,7 +996,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLabelGroup")
         )
         input_: capo_lookoutequipment.types.delete_label_group_request.DeleteLabelGroupRequest = {
@@ -1044,7 +1044,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModel")
         )
         input_: capo_lookoutequipment.types.delete_model_request.DeleteModelRequest = {
@@ -1092,7 +1092,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_lookoutequipment.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -1145,7 +1145,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRetrainingScheduler")
         )
         input_: capo_lookoutequipment.types.delete_retraining_scheduler_request.DeleteRetrainingSchedulerRequest = {
@@ -1194,7 +1194,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataIngestionJob")
         )
         input_: capo_lookoutequipment.types.describe_data_ingestion_job_request.DescribeDataIngestionJobRequest = {
@@ -1245,7 +1245,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataset")
         )
         input_: capo_lookoutequipment.types.describe_dataset_request.DescribeDatasetRequest = {
@@ -1294,7 +1294,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInferenceScheduler")
         )
         input_: capo_lookoutequipment.types.describe_inference_scheduler_request.DescribeInferenceSchedulerRequest = {
@@ -1345,7 +1345,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLabel")
         )
         input_: capo_lookoutequipment.types.describe_label_request.DescribeLabelRequest = {
@@ -1395,7 +1395,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLabelGroup")
         )
         input_: capo_lookoutequipment.types.describe_label_group_request.DescribeLabelGroupRequest = {
@@ -1444,7 +1444,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModel")
         )
         input_: capo_lookoutequipment.types.describe_model_request.DescribeModelRequest = {
@@ -1495,7 +1495,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModelVersion")
         )
         input_: capo_lookoutequipment.types.describe_model_version_request.DescribeModelVersionRequest = {
@@ -1545,7 +1545,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeResourcePolicy")
         )
         input_: capo_lookoutequipment.types.describe_resource_policy_request.DescribeResourcePolicyRequest = {
@@ -1599,7 +1599,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRetrainingScheduler")
         )
         input_: capo_lookoutequipment.types.describe_retraining_scheduler_request.DescribeRetrainingSchedulerRequest = {
@@ -1664,7 +1664,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportDataset")
         )
         input_: capo_lookoutequipment.types.import_dataset_request.ImportDatasetRequest = {
@@ -1749,7 +1749,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportModelVersion")
         )
         input_: capo_lookoutequipment.types.import_model_version_request.ImportModelVersionRequest = {
@@ -1825,7 +1825,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataIngestionJobs")
         )
         input_: capo_lookoutequipment.types.list_data_ingestion_jobs_request.ListDataIngestionJobsRequest = {}
@@ -1917,7 +1917,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_lookoutequipment.types.list_datasets_request.ListDatasetsRequest = {}
@@ -2006,7 +2006,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceEvents")
         )
         input_: capo_lookoutequipment.types.list_inference_events_request.ListInferenceEventsRequest = {
@@ -2107,7 +2107,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceExecutions")
         )
         input_: capo_lookoutequipment.types.list_inference_executions_request.ListInferenceExecutionsRequest = {
@@ -2215,7 +2215,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInferenceSchedulers")
         )
         input_: capo_lookoutequipment.types.list_inference_schedulers_request.ListInferenceSchedulersRequest = {}
@@ -2315,7 +2315,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLabelGroups")
         )
         input_: capo_lookoutequipment.types.list_label_groups_request.ListLabelGroupsRequest = {}
@@ -2411,7 +2411,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLabels")
         )
         input_: capo_lookoutequipment.types.list_labels_request.ListLabelsRequest = {
@@ -2523,7 +2523,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModels")
         )
         input_: capo_lookoutequipment.types.list_models_request.ListModelsRequest = {}
@@ -2644,7 +2644,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListModelVersions")
         )
         input_: capo_lookoutequipment.types.list_model_versions_request.ListModelVersionsRequest = {
@@ -2773,7 +2773,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRetrainingSchedulers")
         )
         input_: capo_lookoutequipment.types.list_retraining_schedulers_request.ListRetrainingSchedulersRequest = {}
@@ -2868,7 +2868,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSensorStatistics")
         )
         input_: capo_lookoutequipment.types.list_sensor_statistics_request.ListSensorStatisticsRequest = {
@@ -2951,7 +2951,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_lookoutequipment.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3012,7 +3012,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_lookoutequipment.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -3077,7 +3077,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataIngestionJob")
         )
         input_: capo_lookoutequipment.types.start_data_ingestion_job_request.StartDataIngestionJobRequest = {
@@ -3132,7 +3132,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInferenceScheduler")
         )
         input_: capo_lookoutequipment.types.start_inference_scheduler_request.StartInferenceSchedulerRequest = {
@@ -3187,7 +3187,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRetrainingScheduler")
         )
         input_: capo_lookoutequipment.types.start_retraining_scheduler_request.StartRetrainingSchedulerRequest = {
@@ -3237,7 +3237,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopInferenceScheduler")
         )
         input_: capo_lookoutequipment.types.stop_inference_scheduler_request.StopInferenceSchedulerRequest = {
@@ -3292,7 +3292,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRetrainingScheduler")
         )
         input_: capo_lookoutequipment.types.stop_retraining_scheduler_request.StopRetrainingSchedulerRequest = {
@@ -3344,7 +3344,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_lookoutequipment.types.tag_resource_request.TagResourceRequest = {
@@ -3396,7 +3396,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_lookoutequipment.types.untag_resource_request.UntagResourceRequest = {
@@ -3449,7 +3449,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateActiveModelVersion")
         )
         input_: capo_lookoutequipment.types.update_active_model_version_request.UpdateActiveModelVersionRequest = {
@@ -3518,7 +3518,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInferenceScheduler")
         )
         input_: capo_lookoutequipment.types.update_inference_scheduler_request.UpdateInferenceSchedulerRequest = {
@@ -3580,7 +3580,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLabelGroup")
         )
         input_: capo_lookoutequipment.types.update_label_group_request.UpdateLabelGroupRequest = {
@@ -3646,7 +3646,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModel")
         )
         input_: capo_lookoutequipment.types.update_model_request.UpdateModelRequest = {
@@ -3723,7 +3723,7 @@ class LookoutEquipmentClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRetrainingScheduler")
         )
         input_: capo_lookoutequipment.types.update_retraining_scheduler_request.UpdateRetrainingSchedulerRequest = {

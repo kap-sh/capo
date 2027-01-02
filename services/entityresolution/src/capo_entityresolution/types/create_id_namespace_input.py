@@ -36,7 +36,7 @@ class CreateIdNamespaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdNamespaceInput) -> dict:
+def _serialize_json(value: CreateIdNamespaceInput) -> dict:
     out: dict = {}
     out["idNamespaceName"] = value["id_namespace_name"]
     if "description" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: CreateIdNamespaceInput) -> dict:
         import capo_entityresolution.types.id_namespace_input_source_config
 
         out["inputSourceConfig"] = (
-            capo_entityresolution.types.id_namespace_input_source_config.serialize_json(
+            capo_entityresolution.types.id_namespace_input_source_config._serialize_json(
                 value["input_source_config"]
             )
         )
@@ -53,13 +53,13 @@ def serialize_json(value: CreateIdNamespaceInput) -> dict:
         import capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list
 
         out["idMappingWorkflowProperties"] = (
-            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list.serialize_json(
+            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties_list._serialize_json(
                 value["id_mapping_workflow_properties"]
             )
         )
     import capo_entityresolution.types.id_namespace_type
 
-    out["type"] = capo_entityresolution.types.id_namespace_type.serialize_json(
+    out["type"] = capo_entityresolution.types.id_namespace_type._serialize_json(
         value["type"]
     )
     if "role_arn" in value:
@@ -67,5 +67,5 @@ def serialize_json(value: CreateIdNamespaceInput) -> dict:
     if "tags" in value:
         import capo_entityresolution.types.tag_map
 
-        out["tags"] = capo_entityresolution.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_entityresolution.types.tag_map._serialize_json(value["tags"])
     return out

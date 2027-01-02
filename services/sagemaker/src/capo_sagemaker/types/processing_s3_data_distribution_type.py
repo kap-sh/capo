@@ -9,9 +9,9 @@ ProcessingS3DataDistributionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingS3DataDistributionType) -> str:
+def _serialize_aws_json_1_1(value: ProcessingS3DataDistributionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProcessingS3DataDistributionType:
+def _deserialize_aws_json_1_1(data: str) -> ProcessingS3DataDistributionType:
     return cast(ProcessingS3DataDistributionType, data)

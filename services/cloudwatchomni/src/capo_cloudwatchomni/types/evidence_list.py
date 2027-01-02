@@ -9,16 +9,16 @@ EvidenceList: TypeAlias = list["capo_cloudwatchomni.types.evidence.Evidence"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EvidenceList:
+def _deserialize_cbor(data: list) -> EvidenceList:
     import capo_cloudwatchomni.types.evidence
 
     out: EvidenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.evidence.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.evidence._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: EvidenceList) -> list[Any]:
+def _redact_sensitive(value: EvidenceList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

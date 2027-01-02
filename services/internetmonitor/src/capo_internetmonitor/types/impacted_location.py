@@ -51,7 +51,7 @@ class ImpactedLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImpactedLocation:
+def _deserialize_json(data: dict) -> ImpactedLocation:
     out: ImpactedLocation = {}  # type: ignore[typeddict-item]
     if data.get("ASName") is not None:
         out["as_name"] = data["ASName"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ImpactedLocation:
         import capo_internetmonitor.types.network_impairment
 
         out["caused_by"] = (
-            capo_internetmonitor.types.network_impairment.deserialize_json(
+            capo_internetmonitor.types.network_impairment._deserialize_json(
                 data["CausedBy"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ImpactedLocation:
         import capo_internetmonitor.types.internet_health
 
         out["internet_health"] = (
-            capo_internetmonitor.types.internet_health.deserialize_json(
+            capo_internetmonitor.types.internet_health._deserialize_json(
                 data["InternetHealth"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ImpactedLocation:
         import capo_internetmonitor.types.ipv4_prefix_list
 
         out["ipv4_prefixes"] = (
-            capo_internetmonitor.types.ipv4_prefix_list.deserialize_json(
+            capo_internetmonitor.types.ipv4_prefix_list._deserialize_json(
                 data["Ipv4Prefixes"]
             )
         )

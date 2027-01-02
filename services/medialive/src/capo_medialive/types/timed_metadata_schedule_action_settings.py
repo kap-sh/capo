@@ -14,14 +14,14 @@ class TimedMetadataScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimedMetadataScheduleActionSettings) -> dict:
+def _serialize_json(value: TimedMetadataScheduleActionSettings) -> dict:
     out: dict = {}
     if "id3" in value:
         out["id3"] = value["id3"]
     return out
 
 
-def deserialize_json(data: dict) -> TimedMetadataScheduleActionSettings:
+def _deserialize_json(data: dict) -> TimedMetadataScheduleActionSettings:
     out: TimedMetadataScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("id3") is not None:
         out["id3"] = data["id3"]

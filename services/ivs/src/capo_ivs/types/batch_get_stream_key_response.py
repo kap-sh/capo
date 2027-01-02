@@ -32,27 +32,27 @@ class BatchGetStreamKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetStreamKeyResponse:
+def _deserialize_json(data: dict) -> BatchGetStreamKeyResponse:
     out: BatchGetStreamKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("streamKeys") is not None:
         import capo_ivs.types.stream_keys
 
-        out["stream_keys"] = capo_ivs.types.stream_keys.deserialize_json(
+        out["stream_keys"] = capo_ivs.types.stream_keys._deserialize_json(
             data["streamKeys"]
         )
     if data.get("errors") is not None:
         import capo_ivs.types.batch_errors
 
-        out["errors"] = capo_ivs.types.batch_errors.deserialize_json(data["errors"])
+        out["errors"] = capo_ivs.types.batch_errors._deserialize_json(data["errors"])
     return out
 
 
-def redact_sensitive(value: BatchGetStreamKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetStreamKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream_keys" in value:
         import capo_ivs.types.stream_keys
 
-        out["stream_keys"] = capo_ivs.types.stream_keys.redact_sensitive(
+        out["stream_keys"] = capo_ivs.types.stream_keys._redact_sensitive(
             value["stream_keys"]
         )
     return out

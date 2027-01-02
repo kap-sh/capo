@@ -14,17 +14,17 @@ class RouteAvoidanceZoneCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAvoidanceZoneCategory) -> dict:
+def _serialize_json(value: RouteAvoidanceZoneCategory) -> dict:
     out: dict = {}
     import capo_geo_routes.types.route_zone_category
 
-    out["Category"] = capo_geo_routes.types.route_zone_category.serialize_json(
+    out["Category"] = capo_geo_routes.types.route_zone_category._serialize_json(
         value["category"]
     )
     return out
 
 
-def redact_sensitive(value: RouteAvoidanceZoneCategory) -> dict[str, Any]:
+def _redact_sensitive(value: RouteAvoidanceZoneCategory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "category" in value:
         out["category"] = "*** Sensitive Data Redacted ***"

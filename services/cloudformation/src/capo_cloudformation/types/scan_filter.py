@@ -18,26 +18,26 @@ class ScanFilter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScanFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "types" in value:
         import capo_cloudformation.types.resource_type_filters
 
-        capo_cloudformation.types.resource_type_filters.serialize_query(
+        capo_cloudformation.types.resource_type_filters._serialize_query(
             value["types"], pairs, f"{key_prefix}Types"
         )
 
 
-def deserialize_query(el: Element) -> ScanFilter:
+def _deserialize_query(el: Element) -> ScanFilter:
     out: ScanFilter = {}  # type: ignore[typeddict-item]
     child_types = el.find("Types")
     if child_types is not None:
         import capo_cloudformation.types.resource_type_filters
 
         out["types"] = (
-            capo_cloudformation.types.resource_type_filters.deserialize_query(
+            capo_cloudformation.types.resource_type_filters._deserialize_query(
                 child_types
             )
         )

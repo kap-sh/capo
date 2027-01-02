@@ -19,13 +19,13 @@ class ListAutomationRulesV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAutomationRulesV2Response:
+def _deserialize_json(data: dict) -> ListAutomationRulesV2Response:
     out: ListAutomationRulesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_securityhub.types.automation_rules_metadata_list_v2
 
         out["rules"] = (
-            capo_securityhub.types.automation_rules_metadata_list_v2.deserialize_json(
+            capo_securityhub.types.automation_rules_metadata_list_v2._deserialize_json(
                 data["Rules"]
             )
         )

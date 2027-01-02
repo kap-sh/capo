@@ -13,7 +13,7 @@ ResourceServerScopes: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceServerScopes:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceServerScopes:
     out: ResourceServerScopes = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceServerScopes:
         import capo_sso_admin.types.resource_server_scope_details
 
         out[key] = (
-            capo_sso_admin.types.resource_server_scope_details.deserialize_aws_json_1_1(
+            capo_sso_admin.types.resource_server_scope_details._deserialize_aws_json_1_1(
                 value
             )
         )

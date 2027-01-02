@@ -25,7 +25,7 @@ class ActionTypeUrls(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeUrls) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypeUrls) -> dict:
     out: dict = {}
     if "configuration_url" in value:
         out["configurationUrl"] = value["configuration_url"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ActionTypeUrls) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypeUrls:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypeUrls:
     out: ActionTypeUrls = {}  # type: ignore[typeddict-item]
     if data.get("configurationUrl") is not None:
         out["configuration_url"] = data["configurationUrl"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeUrls:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeUrls) -> dict:
+def _serialize_cbor(value: ActionTypeUrls) -> dict:
     out: dict = {}
     if "configuration_url" in value:
         out["configurationUrl"] = value["configuration_url"]
@@ -65,7 +65,7 @@ def serialize_cbor(value: ActionTypeUrls) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypeUrls:
+def _deserialize_cbor(data: dict) -> ActionTypeUrls:
     out: ActionTypeUrls = {}  # type: ignore[typeddict-item]
     if data.get("configurationUrl") is not None:
         out["configuration_url"] = data["configurationUrl"]

@@ -11,12 +11,12 @@ AuthorizedUrlConfigs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AuthorizedUrlConfigs:
+def _deserialize_aws_json_1_1(data: list) -> AuthorizedUrlConfigs:
     import capo_sagemaker.types.authorized_url
 
     out: AuthorizedUrlConfigs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.authorized_url.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.authorized_url._deserialize_aws_json_1_1(item))
     return out

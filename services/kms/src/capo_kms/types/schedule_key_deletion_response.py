@@ -25,20 +25,20 @@ class ScheduleKeyDeletionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScheduleKeyDeletionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ScheduleKeyDeletionResponse:
     out: ScheduleKeyDeletionResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("DeletionDate") is not None:
         import capo_kms.types.date_type
 
-        out["deletion_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["deletion_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["DeletionDate"]
         )
     if data.get("KeyState") is not None:
         import capo_kms.types.key_state
 
-        out["key_state"] = capo_kms.types.key_state.deserialize_aws_json_1_1(
+        out["key_state"] = capo_kms.types.key_state._deserialize_aws_json_1_1(
             data["KeyState"]
         )
     if data.get("PendingWindowInDays") is not None:

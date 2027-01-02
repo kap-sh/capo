@@ -23,7 +23,7 @@ class InventoryRetrievalJobDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InventoryRetrievalJobDescription:
+def _deserialize_json(data: dict) -> InventoryRetrievalJobDescription:
     out: InventoryRetrievalJobDescription = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         out["format"] = data["Format"]

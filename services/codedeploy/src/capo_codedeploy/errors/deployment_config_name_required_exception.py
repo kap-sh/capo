@@ -17,7 +17,7 @@ class DeploymentConfigNameRequiredException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeploymentConfigNameRequiredException_:
+def _deserialize_aws_json_1_1(data: dict) -> DeploymentConfigNameRequiredException_:
     out: DeploymentConfigNameRequiredException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeploymentConfigNameRequiredExceptio
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeploymentConfigNameRequiredException_:
+def _deserialize_cbor(data: dict) -> DeploymentConfigNameRequiredException_:
     out: DeploymentConfigNameRequiredException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -55,13 +55,13 @@ class DeploymentConfigNameRequiredException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DeploymentConfigNameRequiredException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DeploymentConfigNameRequiredException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

@@ -11,5 +11,5 @@ ContactAttributesToGet: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributesToGet) -> list:
+def _serialize_json(value: ContactAttributesToGet) -> list:
     return list(value)

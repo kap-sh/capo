@@ -19,13 +19,13 @@ class AssociateAwsAccountWithPartnerAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateAwsAccountWithPartnerAccountResponse:
+def _deserialize_json(data: dict) -> AssociateAwsAccountWithPartnerAccountResponse:
     out: AssociateAwsAccountWithPartnerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sidewalk") is not None:
         import capo_iot_wireless.types.sidewalk_account_info
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_account_info.deserialize_json(
+            capo_iot_wireless.types.sidewalk_account_info._deserialize_json(
                 data["Sidewalk"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AssociateAwsAccountWithPartnerAccountRespons
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AssociateAwsAccountWithPartnerAccountResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -42,7 +42,7 @@ def redact_sensitive(
         import capo_iot_wireless.types.sidewalk_account_info
 
         out["sidewalk"] = (
-            capo_iot_wireless.types.sidewalk_account_info.redact_sensitive(
+            capo_iot_wireless.types.sidewalk_account_info._redact_sensitive(
                 value["sidewalk"]
             )
         )

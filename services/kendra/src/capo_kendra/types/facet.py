@@ -22,14 +22,14 @@ class Facet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Facet) -> dict:
+def _serialize_aws_json_1_1(value: Facet) -> dict:
     out: dict = {}
     if "document_attribute_key" in value:
         out["DocumentAttributeKey"] = value["document_attribute_key"]
     if "facets" in value:
         import capo_kendra.types.facet_list
 
-        out["Facets"] = capo_kendra.types.facet_list.serialize_aws_json_1_1(
+        out["Facets"] = capo_kendra.types.facet_list._serialize_aws_json_1_1(
             value["facets"]
         )
     out["MaxResults"] = value.get("max_results", 0)

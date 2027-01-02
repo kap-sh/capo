@@ -9,24 +9,24 @@ LagList: TypeAlias = list["capo_direct_connect.types.lag.Lag"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LagList:
+def _deserialize_aws_json_1_1(data: list) -> LagList:
     import capo_direct_connect.types.lag
 
     out: LagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.lag.deserialize_aws_json_1_1(item))
+        out.append(capo_direct_connect.types.lag._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LagList:
+def _deserialize_cbor(data: list) -> LagList:
     import capo_direct_connect.types.lag
 
     out: LagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.lag.deserialize_cbor(item))
+        out.append(capo_direct_connect.types.lag._deserialize_cbor(item))
     return out

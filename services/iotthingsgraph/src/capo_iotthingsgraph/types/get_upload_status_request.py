@@ -14,7 +14,7 @@ class GetUploadStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUploadStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetUploadStatusRequest) -> dict:
     out: dict = {}
     out["uploadId"] = value["upload_id"]
     return out

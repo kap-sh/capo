@@ -17,12 +17,12 @@ class MacAlgorithmZkaVerify(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MacAlgorithmZkaVerify) -> dict:
+def _serialize_json(value: MacAlgorithmZkaVerify) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.zka_mac_algorithm
 
     out["Algorithm"] = (
-        capo_payment_cryptography_data.types.zka_mac_algorithm.serialize_json(
+        capo_payment_cryptography_data.types.zka_mac_algorithm._serialize_json(
             value["algorithm"]
         )
     )
@@ -30,7 +30,7 @@ def serialize_json(value: MacAlgorithmZkaVerify) -> dict:
     return out
 
 
-def redact_sensitive(value: MacAlgorithmZkaVerify) -> dict[str, Any]:
+def _redact_sensitive(value: MacAlgorithmZkaVerify) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "random_value" in value:
         out["random_value"] = "*** Sensitive Data Redacted ***"

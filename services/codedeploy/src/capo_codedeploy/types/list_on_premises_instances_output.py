@@ -19,13 +19,13 @@ class ListOnPremisesInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOnPremisesInstancesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListOnPremisesInstancesOutput:
     out: ListOnPremisesInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceNames") is not None:
         import capo_codedeploy.types.instance_name_list
 
         out["instance_names"] = (
-            capo_codedeploy.types.instance_name_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.instance_name_list._deserialize_aws_json_1_1(
                 data["instanceNames"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListOnPremisesInstancesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListOnPremisesInstancesOutput:
+def _deserialize_cbor(data: dict) -> ListOnPremisesInstancesOutput:
     out: ListOnPremisesInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("instanceNames") is not None:
         import capo_codedeploy.types.instance_name_list
 
         out["instance_names"] = (
-            capo_codedeploy.types.instance_name_list.deserialize_cbor(
+            capo_codedeploy.types.instance_name_list._deserialize_cbor(
                 data["instanceNames"]
             )
         )

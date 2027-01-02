@@ -17,12 +17,12 @@ class GuardrailTopicPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailTopicPolicy:
+def _deserialize_json(data: dict) -> GuardrailTopicPolicy:
     out: GuardrailTopicPolicy = {}  # type: ignore[typeddict-item]
     if data.get("topics") is not None:
         import capo_bedrock.types.guardrail_topics
 
-        out["topics"] = capo_bedrock.types.guardrail_topics.deserialize_json(
+        out["topics"] = capo_bedrock.types.guardrail_topics._deserialize_json(
             data["topics"]
         )
     else:
@@ -30,24 +30,24 @@ def deserialize_json(data: dict) -> GuardrailTopicPolicy:
     if data.get("tier") is not None:
         import capo_bedrock.types.guardrail_topics_tier
 
-        out["tier"] = capo_bedrock.types.guardrail_topics_tier.deserialize_json(
+        out["tier"] = capo_bedrock.types.guardrail_topics_tier._deserialize_json(
             data["tier"]
         )
     return out
 
 
-def redact_sensitive(value: GuardrailTopicPolicy) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailTopicPolicy) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "topics" in value:
         import capo_bedrock.types.guardrail_topics
 
-        out["topics"] = capo_bedrock.types.guardrail_topics.redact_sensitive(
+        out["topics"] = capo_bedrock.types.guardrail_topics._redact_sensitive(
             value["topics"]
         )
     if "tier" in value:
         import capo_bedrock.types.guardrail_topics_tier
 
-        out["tier"] = capo_bedrock.types.guardrail_topics_tier.redact_sensitive(
+        out["tier"] = capo_bedrock.types.guardrail_topics_tier._redact_sensitive(
             value["tier"]
         )
     return out

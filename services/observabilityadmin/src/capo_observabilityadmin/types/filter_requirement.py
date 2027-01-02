@@ -10,9 +10,9 @@ FilterRequirement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterRequirement) -> str:
+def _serialize_json(value: FilterRequirement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FilterRequirement:
+def _deserialize_json(data: str) -> FilterRequirement:
     return cast(FilterRequirement, data)

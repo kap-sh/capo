@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "OperationNotPermittedException":
-            raise capo_ram.errors.operation_not_permitted_exception.OperationNotPermittedException.from_json(
+            raise capo_ram.errors.operation_not_permitted_exception.OperationNotPermittedException._from_json(
                 data, message, response=response
             )
         case "ServerInternalException":
-            raise capo_ram.errors.server_internal_exception.ServerInternalException.from_json(
+            raise capo_ram.errors.server_internal_exception.ServerInternalException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.enable_sharing_with_aws_organization_response.EnableSharingWithAwsOrganizationResponse:
-    out: capo_ram.types.enable_sharing_with_aws_organization_response.EnableSharingWithAwsOrganizationResponse = capo_ram.types.enable_sharing_with_aws_organization_response.deserialize_json(
+    out: capo_ram.types.enable_sharing_with_aws_organization_response.EnableSharingWithAwsOrganizationResponse = capo_ram.types.enable_sharing_with_aws_organization_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -58,7 +58,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.enable_sharing_with_aws_organization_response.EnableSharingWithAwsOrganizationResponse:
-    out: capo_ram.types.enable_sharing_with_aws_organization_response.EnableSharingWithAwsOrganizationResponse = capo_ram.types.enable_sharing_with_aws_organization_response.deserialize_json(
+    out: capo_ram.types.enable_sharing_with_aws_organization_response.EnableSharingWithAwsOrganizationResponse = capo_ram.types.enable_sharing_with_aws_organization_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

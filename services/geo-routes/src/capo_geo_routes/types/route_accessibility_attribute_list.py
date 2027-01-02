@@ -11,16 +11,16 @@ RouteAccessibilityAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteAccessibilityAttributeList) -> list:
+def _serialize_json(value: RouteAccessibilityAttributeList) -> list:
     import capo_geo_routes.types.route_accessibility_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_routes.types.route_accessibility_attribute.serialize_json(item)
+            capo_geo_routes.types.route_accessibility_attribute._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RouteAccessibilityAttributeList) -> list[Any]:
+def _redact_sensitive(value: RouteAccessibilityAttributeList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

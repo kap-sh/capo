@@ -47,7 +47,7 @@ class ImageUsageReport(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageUsageReport:
+def _deserialize_ec2_query(el: Element) -> ImageUsageReport:
     out: ImageUsageReport = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("imageId")
     if child_image_id is not None:
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> ImageUsageReport:
         import capo_ec2.types.image_usage_resource_type_list
 
         out["resource_types"] = (
-            capo_ec2.types.image_usage_resource_type_list.deserialize_ec2_query(
+            capo_ec2.types.image_usage_resource_type_list._deserialize_ec2_query(
                 child_resource_types
             )
         )
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> ImageUsageReport:
     if child_account_ids is not None:
         import capo_ec2.types.user_id_list
 
-        out["account_ids"] = capo_ec2.types.user_id_list.deserialize_ec2_query(
+        out["account_ids"] = capo_ec2.types.user_id_list._deserialize_ec2_query(
             child_account_ids
         )
     child_state = el.find("state")
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> ImageUsageReport:
         import capo_ec2.types.millisecond_date_time
 
         out["creation_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_time
             )
         )
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> ImageUsageReport:
         import capo_ec2.types.millisecond_date_time
 
         out["expiration_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_expiration_time
             )
         )
@@ -99,5 +99,5 @@ def deserialize_ec2_query(el: Element) -> ImageUsageReport:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

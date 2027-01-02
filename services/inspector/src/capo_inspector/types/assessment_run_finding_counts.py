@@ -13,12 +13,12 @@ AssessmentRunFindingCounts: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentRunFindingCounts:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentRunFindingCounts:
     out: AssessmentRunFindingCounts = {}
     for key, value in data.items():
         import capo_inspector.types.severity
 
         if value is None:
             continue
-        out[capo_inspector.types.severity.deserialize_aws_json_1_1(key)] = value
+        out[capo_inspector.types.severity._deserialize_aws_json_1_1(key)] = value
     return out

@@ -11,5 +11,5 @@ ProfilingGroupNames: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfilingGroupNames:
+def _deserialize_json(data: list) -> ProfilingGroupNames:
     return [item for item in data if item is not None]

@@ -9,12 +9,12 @@ FindingDetails: TypeAlias = list["capo_inspector2.types.finding_detail.FindingDe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingDetails:
+def _deserialize_json(data: list) -> FindingDetails:
     import capo_inspector2.types.finding_detail
 
     out: FindingDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.finding_detail.deserialize_json(item))
+        out.append(capo_inspector2.types.finding_detail._deserialize_json(item))
     return out

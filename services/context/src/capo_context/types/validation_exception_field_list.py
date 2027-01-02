@@ -11,12 +11,14 @@ ValidationExceptionFieldList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ValidationExceptionFieldList:
+def _deserialize_cbor(data: list) -> ValidationExceptionFieldList:
     import capo_context.types.validation_exception_field
 
     out: ValidationExceptionFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.validation_exception_field.deserialize_cbor(item))
+        out.append(
+            capo_context.types.validation_exception_field._deserialize_cbor(item)
+        )
     return out

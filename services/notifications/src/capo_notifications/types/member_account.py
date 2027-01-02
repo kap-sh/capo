@@ -29,7 +29,7 @@ class MemberAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MemberAccount:
+def _deserialize_json(data: dict) -> MemberAccount:
     out: MemberAccount = {}  # type: ignore[typeddict-item]
     if data.get("notificationConfigurationArn") is not None:
         out["notification_configuration_arn"] = data["notificationConfigurationArn"]

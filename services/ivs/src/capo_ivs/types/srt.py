@@ -17,7 +17,7 @@ class Srt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Srt:
+def _deserialize_json(data: dict) -> Srt:
     out: Srt = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> Srt:
     return out
 
 
-def redact_sensitive(value: Srt) -> dict[str, Any]:
+def _redact_sensitive(value: Srt) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "passphrase" in value:
         out["passphrase"] = "*** Sensitive Data Redacted ***"

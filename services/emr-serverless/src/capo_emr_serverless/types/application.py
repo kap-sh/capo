@@ -112,7 +112,7 @@ class Application(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Application:
+def _deserialize_json(data: dict) -> Application:
     out: Application = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.initial_capacity_config_map
 
         out["initial_capacity"] = (
-            capo_emr_serverless.types.initial_capacity_config_map.deserialize_json(
+            capo_emr_serverless.types.initial_capacity_config_map._deserialize_json(
                 data["initialCapacity"]
             )
         )
@@ -150,14 +150,14 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.maximum_allowed_resources
 
         out["maximum_capacity"] = (
-            capo_emr_serverless.types.maximum_allowed_resources.deserialize_json(
+            capo_emr_serverless.types.maximum_allowed_resources._deserialize_json(
                 data["maximumCapacity"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["created_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["created_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> Application:
     if data.get("updatedAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["updated_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["updated_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -177,12 +177,12 @@ def deserialize_json(data: dict) -> Application:
     if data.get("tags") is not None:
         import capo_emr_serverless.types.tag_map
 
-        out["tags"] = capo_emr_serverless.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_emr_serverless.types.tag_map._deserialize_json(data["tags"])
     if data.get("autoStartConfiguration") is not None:
         import capo_emr_serverless.types.auto_start_config
 
         out["auto_start_configuration"] = (
-            capo_emr_serverless.types.auto_start_config.deserialize_json(
+            capo_emr_serverless.types.auto_start_config._deserialize_json(
                 data["autoStartConfiguration"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.auto_stop_config
 
         out["auto_stop_configuration"] = (
-            capo_emr_serverless.types.auto_stop_config.deserialize_json(
+            capo_emr_serverless.types.auto_stop_config._deserialize_json(
                 data["autoStopConfiguration"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.network_configuration
 
         out["network_configuration"] = (
-            capo_emr_serverless.types.network_configuration.deserialize_json(
+            capo_emr_serverless.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.image_configuration
 
         out["image_configuration"] = (
-            capo_emr_serverless.types.image_configuration.deserialize_json(
+            capo_emr_serverless.types.image_configuration._deserialize_json(
                 data["imageConfiguration"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.worker_type_specification_map
 
         out["worker_type_specifications"] = (
-            capo_emr_serverless.types.worker_type_specification_map.deserialize_json(
+            capo_emr_serverless.types.worker_type_specification_map._deserialize_json(
                 data["workerTypeSpecifications"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.configuration_list
 
         out["runtime_configuration"] = (
-            capo_emr_serverless.types.configuration_list.deserialize_json(
+            capo_emr_serverless.types.configuration_list._deserialize_json(
                 data["runtimeConfiguration"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_emr_serverless.types.monitoring_configuration.deserialize_json(
+            capo_emr_serverless.types.monitoring_configuration._deserialize_json(
                 data["monitoringConfiguration"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.disk_encryption_configuration
 
         out["disk_encryption_configuration"] = (
-            capo_emr_serverless.types.disk_encryption_configuration.deserialize_json(
+            capo_emr_serverless.types.disk_encryption_configuration._deserialize_json(
                 data["diskEncryptionConfiguration"]
             )
         )
@@ -248,7 +248,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.interactive_configuration
 
         out["interactive_configuration"] = (
-            capo_emr_serverless.types.interactive_configuration.deserialize_json(
+            capo_emr_serverless.types.interactive_configuration._deserialize_json(
                 data["interactiveConfiguration"]
             )
         )
@@ -256,7 +256,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.scheduler_configuration
 
         out["scheduler_configuration"] = (
-            capo_emr_serverless.types.scheduler_configuration.deserialize_json(
+            capo_emr_serverless.types.scheduler_configuration._deserialize_json(
                 data["schedulerConfiguration"]
             )
         )
@@ -264,7 +264,7 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_emr_serverless.types.identity_center_configuration.deserialize_json(
+            capo_emr_serverless.types.identity_center_configuration._deserialize_json(
                 data["identityCenterConfiguration"]
             )
         )
@@ -272,20 +272,20 @@ def deserialize_json(data: dict) -> Application:
         import capo_emr_serverless.types.job_level_cost_allocation_configuration
 
         out["job_level_cost_allocation_configuration"] = (
-            capo_emr_serverless.types.job_level_cost_allocation_configuration.deserialize_json(
+            capo_emr_serverless.types.job_level_cost_allocation_configuration._deserialize_json(
                 data["jobLevelCostAllocationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Application) -> dict[str, Any]:
+def _redact_sensitive(value: Application) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "runtime_configuration" in value:
         import capo_emr_serverless.types.configuration_list
 
         out["runtime_configuration"] = (
-            capo_emr_serverless.types.configuration_list.redact_sensitive(
+            capo_emr_serverless.types.configuration_list._redact_sensitive(
                 value["runtime_configuration"]
             )
         )

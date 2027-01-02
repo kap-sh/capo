@@ -59,7 +59,7 @@ class Job(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Job:
+def _deserialize_aws_json_1_1(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:
         out["job_name"] = data["JobName"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_sagemaker.types.job_category
 
         out["job_category"] = (
-            capo_sagemaker.types.job_category.deserialize_aws_json_1_1(
+            capo_sagemaker.types.job_category._deserialize_aws_json_1_1(
                 data["JobCategory"]
             )
         )
@@ -82,34 +82,34 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("JobStatus") is not None:
         import capo_sagemaker.types.job_status
 
-        out["job_status"] = capo_sagemaker.types.job_status.deserialize_aws_json_1_1(
+        out["job_status"] = capo_sagemaker.types.job_status._deserialize_aws_json_1_1(
             data["JobStatus"]
         )
     if data.get("SecondaryStatus") is not None:
         import capo_sagemaker.types.job_secondary_status
 
         out["secondary_status"] = (
-            capo_sagemaker.types.job_secondary_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.job_secondary_status._deserialize_aws_json_1_1(
                 data["SecondaryStatus"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_sagemaker.types.job_secondary_status_transitions
 
         out["secondary_status_transitions"] = (
-            capo_sagemaker.types.job_secondary_status_transitions.deserialize_aws_json_1_1(
+            capo_sagemaker.types.job_secondary_status_transitions._deserialize_aws_json_1_1(
                 data["SecondaryStatusTransitions"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

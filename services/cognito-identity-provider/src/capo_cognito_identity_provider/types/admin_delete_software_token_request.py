@@ -19,14 +19,14 @@ class AdminDeleteSoftwareTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminDeleteSoftwareTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminDeleteSoftwareTokenRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Username"] = value["username"]
     return out
 
 
-def redact_sensitive(value: AdminDeleteSoftwareTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminDeleteSoftwareTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

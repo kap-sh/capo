@@ -22,6 +22,6 @@ class GetDashboardForJobRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDashboardForJobRunRequest) -> dict:
+def _serialize_json(value: GetDashboardForJobRunRequest) -> dict:
     out: dict = {}
     return out

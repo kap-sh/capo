@@ -26,13 +26,13 @@ class ListAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAttributesRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     import capo_ecs.types.target_type
 
-    out["targetType"] = capo_ecs.types.target_type.serialize_aws_json_1_1(
+    out["targetType"] = capo_ecs.types.target_type._serialize_aws_json_1_1(
         value["target_type"]
     )
     if "attribute_name" in value:

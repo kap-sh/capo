@@ -21,13 +21,13 @@ class ControlSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlSortConfiguration) -> dict:
+def _serialize_json(value: ControlSortConfiguration) -> dict:
     out: dict = {}
     if "selectable_values_sort" in value:
         import capo_quicksight.types.selectable_values_sort
 
         out["SelectableValuesSort"] = (
-            capo_quicksight.types.selectable_values_sort.serialize_json(
+            capo_quicksight.types.selectable_values_sort._serialize_json(
                 value["selectable_values_sort"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ControlSortConfiguration) -> dict:
         import capo_quicksight.types.aggregation_sort_configuration
 
         out["ControlColumnSort"] = (
-            capo_quicksight.types.aggregation_sort_configuration.serialize_json(
+            capo_quicksight.types.aggregation_sort_configuration._serialize_json(
                 value["control_column_sort"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ControlSortConfiguration:
+def _deserialize_json(data: dict) -> ControlSortConfiguration:
     out: ControlSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SelectableValuesSort") is not None:
         import capo_quicksight.types.selectable_values_sort
 
         out["selectable_values_sort"] = (
-            capo_quicksight.types.selectable_values_sort.deserialize_json(
+            capo_quicksight.types.selectable_values_sort._deserialize_json(
                 data["SelectableValuesSort"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ControlSortConfiguration:
         import capo_quicksight.types.aggregation_sort_configuration
 
         out["control_column_sort"] = (
-            capo_quicksight.types.aggregation_sort_configuration.deserialize_json(
+            capo_quicksight.types.aggregation_sort_configuration._deserialize_json(
                 data["ControlColumnSort"]
             )
         )

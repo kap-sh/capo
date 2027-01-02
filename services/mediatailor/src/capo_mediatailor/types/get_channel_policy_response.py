@@ -14,7 +14,7 @@ class GetChannelPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChannelPolicyResponse:
+def _deserialize_json(data: dict) -> GetChannelPolicyResponse:
     out: GetChannelPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]

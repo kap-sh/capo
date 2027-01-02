@@ -11,20 +11,20 @@ FilledMapConditionalFormattingOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilledMapConditionalFormattingOptionList) -> list:
+def _serialize_json(value: FilledMapConditionalFormattingOptionList) -> list:
     import capo_quicksight.types.filled_map_conditional_formatting_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.filled_map_conditional_formatting_option.serialize_json(
+            capo_quicksight.types.filled_map_conditional_formatting_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> FilledMapConditionalFormattingOptionList:
+def _deserialize_json(data: list) -> FilledMapConditionalFormattingOptionList:
     import capo_quicksight.types.filled_map_conditional_formatting_option
 
     out: FilledMapConditionalFormattingOptionList = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> FilledMapConditionalFormattingOptionList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.filled_map_conditional_formatting_option.deserialize_json(
+            capo_quicksight.types.filled_map_conditional_formatting_option._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: FilledMapConditionalFormattingOptionList) -> list[Any]:
+def _redact_sensitive(value: FilledMapConditionalFormattingOptionList) -> list[Any]:
     import capo_quicksight.types.filled_map_conditional_formatting_option
 
     return [
-        capo_quicksight.types.filled_map_conditional_formatting_option.redact_sensitive(
+        capo_quicksight.types.filled_map_conditional_formatting_option._redact_sensitive(
             item
         )
         for item in value

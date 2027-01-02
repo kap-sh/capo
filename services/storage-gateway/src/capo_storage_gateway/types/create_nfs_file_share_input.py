@@ -92,14 +92,14 @@ class CreateNFSFileShareInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNFSFileShareInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateNFSFileShareInput) -> dict:
     out: dict = {}
     out["ClientToken"] = value["client_token"]
     if "nfs_file_share_defaults" in value:
         import capo_storage_gateway.types.nfs_file_share_defaults
 
         out["NFSFileShareDefaults"] = (
-            capo_storage_gateway.types.nfs_file_share_defaults.serialize_aws_json_1_1(
+            capo_storage_gateway.types.nfs_file_share_defaults._serialize_aws_json_1_1(
                 value["nfs_file_share_defaults"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: CreateNFSFileShareInput) -> dict:
         import capo_storage_gateway.types.encryption_type
 
         out["EncryptionType"] = (
-            capo_storage_gateway.types.encryption_type.serialize_aws_json_1_1(
+            capo_storage_gateway.types.encryption_type._serialize_aws_json_1_1(
                 value["encryption_type"]
             )
         )
@@ -123,14 +123,16 @@ def serialize_aws_json_1_1(value: CreateNFSFileShareInput) -> dict:
     if "object_acl" in value:
         import capo_storage_gateway.types.object_acl
 
-        out["ObjectACL"] = capo_storage_gateway.types.object_acl.serialize_aws_json_1_1(
-            value["object_acl"]
+        out["ObjectACL"] = (
+            capo_storage_gateway.types.object_acl._serialize_aws_json_1_1(
+                value["object_acl"]
+            )
         )
     if "client_list" in value:
         import capo_storage_gateway.types.file_share_client_list
 
         out["ClientList"] = (
-            capo_storage_gateway.types.file_share_client_list.serialize_aws_json_1_1(
+            capo_storage_gateway.types.file_share_client_list._serialize_aws_json_1_1(
                 value["client_list"]
             )
         )
@@ -145,7 +147,7 @@ def serialize_aws_json_1_1(value: CreateNFSFileShareInput) -> dict:
     if "tags" in value:
         import capo_storage_gateway.types.tags
 
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_storage_gateway.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "file_share_name" in value:
@@ -154,7 +156,7 @@ def serialize_aws_json_1_1(value: CreateNFSFileShareInput) -> dict:
         import capo_storage_gateway.types.cache_attributes
 
         out["CacheAttributes"] = (
-            capo_storage_gateway.types.cache_attributes.serialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._serialize_aws_json_1_1(
                 value["cache_attributes"]
             )
         )

@@ -51,7 +51,7 @@ class ListInsightsMetricDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInsightsMetricDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListInsightsMetricDataRequest) -> dict:
     out: dict = {}
     if "trail_name" in value:
         out["TrailName"] = value["trail_name"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: ListInsightsMetricDataRequest) -> dict:
     out["EventName"] = value["event_name"]
     import capo_cloudtrail.types.insight_type
 
-    out["InsightType"] = capo_cloudtrail.types.insight_type.serialize_aws_json_1_1(
+    out["InsightType"] = capo_cloudtrail.types.insight_type._serialize_aws_json_1_1(
         value["insight_type"]
     )
     if "error_code" in value:
@@ -67,13 +67,13 @@ def serialize_aws_json_1_1(value: ListInsightsMetricDataRequest) -> dict:
     if "start_time" in value:
         import capo_cloudtrail.types.date
 
-        out["StartTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["StartTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_cloudtrail.types.date
 
-        out["EndTime"] = capo_cloudtrail.types.date.serialize_aws_json_1_1(
+        out["EndTime"] = capo_cloudtrail.types.date._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "period" in value:
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: ListInsightsMetricDataRequest) -> dict:
         import capo_cloudtrail.types.insights_metric_data_type
 
         out["DataType"] = (
-            capo_cloudtrail.types.insights_metric_data_type.serialize_aws_json_1_1(
+            capo_cloudtrail.types.insights_metric_data_type._serialize_aws_json_1_1(
                 value["data_type"]
             )
         )

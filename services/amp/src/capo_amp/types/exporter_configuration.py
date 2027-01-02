@@ -30,7 +30,7 @@ ExporterConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExporterConfiguration) -> dict:
+def _serialize_json(value: ExporterConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ExporterConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: ExporterConfiguration) -> dict:
         import capo_amp.types.open_search_exporter_configuration
 
         return {
-            "openSearchConfiguration": capo_amp.types.open_search_exporter_configuration.serialize_json(
+            "openSearchConfiguration": capo_amp.types.open_search_exporter_configuration._serialize_json(
                 value["openSearchConfiguration"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: ExporterConfiguration) -> dict:
         import capo_amp.types.kafka_exporter_configuration
 
         return {
-            "kafkaConfiguration": capo_amp.types.kafka_exporter_configuration.serialize_json(
+            "kafkaConfiguration": capo_amp.types.kafka_exporter_configuration._serialize_json(
                 value["kafkaConfiguration"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: ExporterConfiguration) -> dict:
         raise SerializationError("ExporterConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ExporterConfiguration:
+def _deserialize_json(data: dict) -> ExporterConfiguration:
     if data.get("openSearchConfiguration") is not None:
         import capo_amp.types.open_search_exporter_configuration
 
         return {
-            "openSearchConfiguration": capo_amp.types.open_search_exporter_configuration.deserialize_json(
+            "openSearchConfiguration": capo_amp.types.open_search_exporter_configuration._deserialize_json(
                 data["openSearchConfiguration"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ExporterConfiguration:
         import capo_amp.types.kafka_exporter_configuration
 
         return {
-            "kafkaConfiguration": capo_amp.types.kafka_exporter_configuration.deserialize_json(
+            "kafkaConfiguration": capo_amp.types.kafka_exporter_configuration._deserialize_json(
                 data["kafkaConfiguration"]
             )
         }

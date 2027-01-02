@@ -30,7 +30,7 @@ class CommandParameterValueComparisonOperand(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandParameterValueComparisonOperand) -> dict:
+def _serialize_json(value: CommandParameterValueComparisonOperand) -> dict:
     out: dict = {}
     if "number" in value:
         out["number"] = value["number"]
@@ -38,7 +38,7 @@ def serialize_json(value: CommandParameterValueComparisonOperand) -> dict:
         import capo_iot.types.command_parameter_value_string_list
 
         out["numbers"] = (
-            capo_iot.types.command_parameter_value_string_list.serialize_json(
+            capo_iot.types.command_parameter_value_string_list._serialize_json(
                 value["numbers"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: CommandParameterValueComparisonOperand) -> dict:
         import capo_iot.types.command_parameter_value_string_list
 
         out["strings"] = (
-            capo_iot.types.command_parameter_value_string_list.serialize_json(
+            capo_iot.types.command_parameter_value_string_list._serialize_json(
                 value["strings"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_json(value: CommandParameterValueComparisonOperand) -> dict:
         import capo_iot.types.command_parameter_value_number_range
 
         out["numberRange"] = (
-            capo_iot.types.command_parameter_value_number_range.serialize_json(
+            capo_iot.types.command_parameter_value_number_range._serialize_json(
                 value["number_range"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CommandParameterValueComparisonOperand:
+def _deserialize_json(data: dict) -> CommandParameterValueComparisonOperand:
     out: CommandParameterValueComparisonOperand = {}  # type: ignore[typeddict-item]
     if data.get("number") is not None:
         out["number"] = data["number"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CommandParameterValueComparisonOperand:
         import capo_iot.types.command_parameter_value_string_list
 
         out["numbers"] = (
-            capo_iot.types.command_parameter_value_string_list.deserialize_json(
+            capo_iot.types.command_parameter_value_string_list._deserialize_json(
                 data["numbers"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CommandParameterValueComparisonOperand:
         import capo_iot.types.command_parameter_value_string_list
 
         out["strings"] = (
-            capo_iot.types.command_parameter_value_string_list.deserialize_json(
+            capo_iot.types.command_parameter_value_string_list._deserialize_json(
                 data["strings"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CommandParameterValueComparisonOperand:
         import capo_iot.types.command_parameter_value_number_range
 
         out["number_range"] = (
-            capo_iot.types.command_parameter_value_number_range.deserialize_json(
+            capo_iot.types.command_parameter_value_number_range._deserialize_json(
                 data["numberRange"]
             )
         )

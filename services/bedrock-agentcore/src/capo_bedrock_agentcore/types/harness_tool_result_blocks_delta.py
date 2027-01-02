@@ -11,7 +11,7 @@ HarnessToolResultBlocksDelta: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HarnessToolResultBlocksDelta:
+def _deserialize_json(data: list) -> HarnessToolResultBlocksDelta:
     import capo_bedrock_agentcore.types.harness_tool_result_block_delta
 
     out: HarnessToolResultBlocksDelta = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> HarnessToolResultBlocksDelta:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.harness_tool_result_block_delta.deserialize_json(
+            capo_bedrock_agentcore.types.harness_tool_result_block_delta._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: HarnessToolResultBlocksDelta) -> list[Any]:
+def _redact_sensitive(value: HarnessToolResultBlocksDelta) -> list[Any]:
     import capo_bedrock_agentcore.types.harness_tool_result_block_delta
 
     return [
-        capo_bedrock_agentcore.types.harness_tool_result_block_delta.redact_sensitive(
+        capo_bedrock_agentcore.types.harness_tool_result_block_delta._redact_sensitive(
             item
         )
         for item in value

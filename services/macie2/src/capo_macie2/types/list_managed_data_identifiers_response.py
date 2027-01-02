@@ -19,13 +19,13 @@ class ListManagedDataIdentifiersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedDataIdentifiersResponse:
+def _deserialize_json(data: dict) -> ListManagedDataIdentifiersResponse:
     out: ListManagedDataIdentifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_macie2.types.__list_of_managed_data_identifier_summary
 
         out["items"] = (
-            capo_macie2.types.__list_of_managed_data_identifier_summary.deserialize_json(
+            capo_macie2.types.__list_of_managed_data_identifier_summary._deserialize_json(
                 data["items"]
             )
         )

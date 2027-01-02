@@ -16,7 +16,7 @@ class ActionTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionTarget:
+def _deserialize_json(data: dict) -> ActionTarget:
     out: ActionTarget = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]

@@ -21,13 +21,13 @@ class UpdateGlobalSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGlobalSettingsRequest) -> dict:
+def _serialize_json(value: UpdateGlobalSettingsRequest) -> dict:
     out: dict = {}
     if "business_calling" in value:
         import capo_chime.types.business_calling_settings
 
         out["BusinessCalling"] = (
-            capo_chime.types.business_calling_settings.serialize_json(
+            capo_chime.types.business_calling_settings._serialize_json(
                 value["business_calling"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateGlobalSettingsRequest) -> dict:
         import capo_chime.types.voice_connector_settings
 
         out["VoiceConnector"] = (
-            capo_chime.types.voice_connector_settings.serialize_json(
+            capo_chime.types.voice_connector_settings._serialize_json(
                 value["voice_connector"]
             )
         )

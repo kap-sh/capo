@@ -25,14 +25,14 @@ class UpdateFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFindingsRequest) -> dict:
+def _serialize_json(value: UpdateFindingsRequest) -> dict:
     out: dict = {}
     out["analyzerArn"] = value["analyzer_arn"]
     out["status"] = value["status"]
     if "ids" in value:
         import capo_accessanalyzer.types.finding_id_list
 
-        out["ids"] = capo_accessanalyzer.types.finding_id_list.serialize_json(
+        out["ids"] = capo_accessanalyzer.types.finding_id_list._serialize_json(
             value["ids"]
         )
     if "resource_arn" in value:

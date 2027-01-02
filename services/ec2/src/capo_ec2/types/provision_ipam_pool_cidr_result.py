@@ -16,13 +16,13 @@ class ProvisionIpamPoolCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ProvisionIpamPoolCidrResult:
+def _deserialize_ec2_query(el: Element) -> ProvisionIpamPoolCidrResult:
     out: ProvisionIpamPoolCidrResult = {}  # type: ignore[typeddict-item]
     child_ipam_pool_cidr = el.find("ipamPoolCidr")
     if child_ipam_pool_cidr is not None:
         import capo_ec2.types.ipam_pool_cidr
 
-        out["ipam_pool_cidr"] = capo_ec2.types.ipam_pool_cidr.deserialize_ec2_query(
+        out["ipam_pool_cidr"] = capo_ec2.types.ipam_pool_cidr._deserialize_ec2_query(
             child_ipam_pool_cidr
         )
     return out

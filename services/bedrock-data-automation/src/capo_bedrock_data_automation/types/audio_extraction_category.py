@@ -21,18 +21,18 @@ class AudioExtractionCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioExtractionCategory) -> dict:
+def _serialize_json(value: AudioExtractionCategory) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.state
 
-    out["state"] = capo_bedrock_data_automation.types.state.serialize_json(
+    out["state"] = capo_bedrock_data_automation.types.state._serialize_json(
         value["state"]
     )
     if "types" in value:
         import capo_bedrock_data_automation.types.audio_extraction_category_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.audio_extraction_category_types.serialize_json(
+            capo_bedrock_data_automation.types.audio_extraction_category_types._serialize_json(
                 value["types"]
             )
         )
@@ -40,19 +40,19 @@ def serialize_json(value: AudioExtractionCategory) -> dict:
         import capo_bedrock_data_automation.types.audio_extraction_category_type_configuration
 
         out["typeConfiguration"] = (
-            capo_bedrock_data_automation.types.audio_extraction_category_type_configuration.serialize_json(
+            capo_bedrock_data_automation.types.audio_extraction_category_type_configuration._serialize_json(
                 value["type_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioExtractionCategory:
+def _deserialize_json(data: dict) -> AudioExtractionCategory:
     out: AudioExtractionCategory = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         import capo_bedrock_data_automation.types.state
 
-        out["state"] = capo_bedrock_data_automation.types.state.deserialize_json(
+        out["state"] = capo_bedrock_data_automation.types.state._deserialize_json(
             data["state"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AudioExtractionCategory:
         import capo_bedrock_data_automation.types.audio_extraction_category_types
 
         out["types"] = (
-            capo_bedrock_data_automation.types.audio_extraction_category_types.deserialize_json(
+            capo_bedrock_data_automation.types.audio_extraction_category_types._deserialize_json(
                 data["types"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AudioExtractionCategory:
         import capo_bedrock_data_automation.types.audio_extraction_category_type_configuration
 
         out["type_configuration"] = (
-            capo_bedrock_data_automation.types.audio_extraction_category_type_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.audio_extraction_category_type_configuration._deserialize_json(
                 data["typeConfiguration"]
             )
         )

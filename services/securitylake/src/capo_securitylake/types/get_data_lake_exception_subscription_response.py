@@ -21,7 +21,7 @@ class GetDataLakeExceptionSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataLakeExceptionSubscriptionResponse:
+def _deserialize_json(data: dict) -> GetDataLakeExceptionSubscriptionResponse:
     out: GetDataLakeExceptionSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("subscriptionProtocol") is not None:
         out["subscription_protocol"] = data["subscriptionProtocol"]

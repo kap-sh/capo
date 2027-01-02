@@ -19,12 +19,12 @@ class SearchGroupProfilesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchGroupProfilesOutput:
+def _deserialize_json(data: dict) -> SearchGroupProfilesOutput:
     out: SearchGroupProfilesOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.group_profile_summaries
 
-        out["items"] = capo_datazone.types.group_profile_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.group_profile_summaries._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> SearchGroupProfilesOutput:
     return out
 
 
-def redact_sensitive(value: SearchGroupProfilesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchGroupProfilesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.group_profile_summaries
 
-        out["items"] = capo_datazone.types.group_profile_summaries.redact_sensitive(
+        out["items"] = capo_datazone.types.group_profile_summaries._redact_sensitive(
             value["items"]
         )
     return out

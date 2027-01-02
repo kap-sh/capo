@@ -28,7 +28,7 @@ class GetResourceActivitiesQueryResultsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourceActivitiesQueryResultsInput) -> dict:
+def _serialize_cbor(value: GetResourceActivitiesQueryResultsInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]

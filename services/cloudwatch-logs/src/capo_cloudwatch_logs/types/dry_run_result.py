@@ -33,7 +33,7 @@ class DryRunResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DryRunResult:
+def _deserialize_aws_json_1_1(data: dict) -> DryRunResult:
     out: DryRunResult = {}  # type: ignore[typeddict-item]
     if data.get("totalMatchedLogGroups") is not None:
         out["total_matched_log_groups"] = data["totalMatchedLogGroups"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> DryRunResult:
         import capo_cloudwatch_logs.types.log_group_impacts
 
         out["top_log_groups_impacted"] = (
-            capo_cloudwatch_logs.types.log_group_impacts.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_impacts._deserialize_aws_json_1_1(
                 data["topLogGroupsImpacted"]
             )
         )

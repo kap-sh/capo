@@ -14,7 +14,7 @@ class EnableAWSServiceAccessRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnableAWSServiceAccessRequest) -> dict:
+def _serialize_aws_json_1_1(value: EnableAWSServiceAccessRequest) -> dict:
     out: dict = {}
     out["ServicePrincipal"] = value["service_principal"]
     return out

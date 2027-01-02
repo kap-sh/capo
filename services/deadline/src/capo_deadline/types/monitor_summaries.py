@@ -9,12 +9,12 @@ MonitorSummaries: TypeAlias = list["capo_deadline.types.monitor_summary.MonitorS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MonitorSummaries:
+def _deserialize_json(data: list) -> MonitorSummaries:
     import capo_deadline.types.monitor_summary
 
     out: MonitorSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.monitor_summary.deserialize_json(item))
+        out.append(capo_deadline.types.monitor_summary._deserialize_json(item))
     return out

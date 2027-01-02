@@ -29,14 +29,14 @@ class UpdateApplicationSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationSettingsInput) -> dict:
+def _serialize_json(value: UpdateApplicationSettingsInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     if "credentials_to_add_or_update" in value:
         import capo_ssm_sap.types.application_credential_list
 
         out["CredentialsToAddOrUpdate"] = (
-            capo_ssm_sap.types.application_credential_list.serialize_json(
+            capo_ssm_sap.types.application_credential_list._serialize_json(
                 value["credentials_to_add_or_update"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_json(value: UpdateApplicationSettingsInput) -> dict:
         import capo_ssm_sap.types.application_credential_list
 
         out["CredentialsToRemove"] = (
-            capo_ssm_sap.types.application_credential_list.serialize_json(
+            capo_ssm_sap.types.application_credential_list._serialize_json(
                 value["credentials_to_remove"]
             )
         )
     if "backint" in value:
         import capo_ssm_sap.types.backint_config
 
-        out["Backint"] = capo_ssm_sap.types.backint_config.serialize_json(
+        out["Backint"] = capo_ssm_sap.types.backint_config._serialize_json(
             value["backint"]
         )
     if "database_arn" in value:
@@ -59,13 +59,13 @@ def serialize_json(value: UpdateApplicationSettingsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateApplicationSettingsInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateApplicationSettingsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials_to_add_or_update" in value:
         import capo_ssm_sap.types.application_credential_list
 
         out["credentials_to_add_or_update"] = (
-            capo_ssm_sap.types.application_credential_list.redact_sensitive(
+            capo_ssm_sap.types.application_credential_list._redact_sensitive(
                 value["credentials_to_add_or_update"]
             )
         )
@@ -73,7 +73,7 @@ def redact_sensitive(value: UpdateApplicationSettingsInput) -> dict[str, Any]:
         import capo_ssm_sap.types.application_credential_list
 
         out["credentials_to_remove"] = (
-            capo_ssm_sap.types.application_credential_list.redact_sensitive(
+            capo_ssm_sap.types.application_credential_list._redact_sensitive(
                 value["credentials_to_remove"]
             )
         )

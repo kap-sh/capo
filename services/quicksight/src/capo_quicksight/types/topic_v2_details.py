@@ -27,7 +27,7 @@ class TopicV2Details(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicV2Details) -> dict:
+def _serialize_json(value: TopicV2Details) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: TopicV2Details) -> dict:
         import capo_quicksight.types.topic_v2_data_set_references
 
         out["DataSets"] = (
-            capo_quicksight.types.topic_v2_data_set_references.serialize_json(
+            capo_quicksight.types.topic_v2_data_set_references._serialize_json(
                 value["data_sets"]
             )
         )
@@ -44,14 +44,14 @@ def serialize_json(value: TopicV2Details) -> dict:
         import capo_quicksight.types.topic_v2_data_set_relation_list
 
         out["DataSetRelations"] = (
-            capo_quicksight.types.topic_v2_data_set_relation_list.serialize_json(
+            capo_quicksight.types.topic_v2_data_set_relation_list._serialize_json(
                 value["data_set_relations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicV2Details:
+def _deserialize_json(data: dict) -> TopicV2Details:
     out: TopicV2Details = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> TopicV2Details:
         import capo_quicksight.types.topic_v2_data_set_references
 
         out["data_sets"] = (
-            capo_quicksight.types.topic_v2_data_set_references.deserialize_json(
+            capo_quicksight.types.topic_v2_data_set_references._deserialize_json(
                 data["DataSets"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> TopicV2Details:
         import capo_quicksight.types.topic_v2_data_set_relation_list
 
         out["data_set_relations"] = (
-            capo_quicksight.types.topic_v2_data_set_relation_list.deserialize_json(
+            capo_quicksight.types.topic_v2_data_set_relation_list._deserialize_json(
                 data["DataSetRelations"]
             )
         )

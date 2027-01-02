@@ -34,7 +34,7 @@ class UpdateIntegrationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateIntegrationConfigurationRequest) -> dict:
     out: dict = {}
     if "integration_type_id" in value:
         out["IntegrationTypeId"] = value["integration_type_id"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateIntegrationConfigurationRequest) -> dict:
         import capo_amplifygen3.types.resource_configuration
 
         out["ResourceConfiguration"] = (
-            capo_amplifygen3.types.resource_configuration.serialize_json(
+            capo_amplifygen3.types.resource_configuration._serialize_json(
                 value["resource_configuration"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateIntegrationConfigurationRequest) -> dict:
         import capo_amplifygen3.types.integration_environment_variable_input_list
 
         out["EnvironmentVariables"] = (
-            capo_amplifygen3.types.integration_environment_variable_input_list.serialize_json(
+            capo_amplifygen3.types.integration_environment_variable_input_list._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -58,20 +58,20 @@ def serialize_json(value: UpdateIntegrationConfigurationRequest) -> dict:
         import capo_amplifygen3.types.integration_environment_variable_key_list
 
         out["RemoveEnvironmentVariableKeys"] = (
-            capo_amplifygen3.types.integration_environment_variable_key_list.serialize_json(
+            capo_amplifygen3.types.integration_environment_variable_key_list._serialize_json(
                 value["remove_environment_variable_keys"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateIntegrationConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIntegrationConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         import capo_amplifygen3.types.integration_environment_variable_input_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.integration_environment_variable_input_list.redact_sensitive(
+            capo_amplifygen3.types.integration_environment_variable_input_list._redact_sensitive(
                 value["environment_variables"]
             )
         )

@@ -16,12 +16,12 @@ class UpdateAgentGoalResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAgentGoalResponse:
+def _deserialize_json(data: dict) -> UpdateAgentGoalResponse:
     out: UpdateAgentGoalResponse = {}  # type: ignore[typeddict-item]
     if data.get("goal") is not None:
         import capo_wellarchitected.types.goal_summary
 
-        out["goal"] = capo_wellarchitected.types.goal_summary.deserialize_json(
+        out["goal"] = capo_wellarchitected.types.goal_summary._deserialize_json(
             data["goal"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> UpdateAgentGoalResponse:
     return out
 
 
-def redact_sensitive(value: UpdateAgentGoalResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentGoalResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "goal" in value:
         import capo_wellarchitected.types.goal_summary
 
-        out["goal"] = capo_wellarchitected.types.goal_summary.redact_sensitive(
+        out["goal"] = capo_wellarchitected.types.goal_summary._redact_sensitive(
             value["goal"]
         )
     return out

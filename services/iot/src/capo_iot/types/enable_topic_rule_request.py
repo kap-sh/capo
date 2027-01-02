@@ -14,6 +14,6 @@ class EnableTopicRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableTopicRuleRequest) -> dict:
+def _serialize_json(value: EnableTopicRuleRequest) -> dict:
     out: dict = {}
     return out

@@ -31,7 +31,7 @@ class TerminateInstanceInAutoScalingGroupType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TerminateInstanceInAutoScalingGroupType,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -42,7 +42,7 @@ def serialize_query(
     if "instance_ids" in value:
         import capo_auto_scaling.types.termination_instance_ids
 
-        capo_auto_scaling.types.termination_instance_ids.serialize_query(
+        capo_auto_scaling.types.termination_instance_ids._serialize_query(
             value["instance_ids"], pairs, f"{key_prefix}InstanceIds"
         )
     if "auto_scaling_group_name" in value:

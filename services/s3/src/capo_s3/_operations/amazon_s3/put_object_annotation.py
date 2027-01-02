@@ -59,31 +59,31 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AnnotationLimitExceeded":
-            raise capo_s3.errors.annotation_limit_exceeded.AnnotationLimitExceeded.from_xml(
+            raise capo_s3.errors.annotation_limit_exceeded.AnnotationLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "AnnotationNameTooLong":
-            raise capo_s3.errors.annotation_name_too_long.AnnotationNameTooLong.from_xml(
+            raise capo_s3.errors.annotation_name_too_long.AnnotationNameTooLong._from_xml(
                 error_el, message, response=response
             )
         case "InvalidAnnotationName":
-            raise capo_s3.errors.invalid_annotation_name.InvalidAnnotationName.from_xml(
+            raise capo_s3.errors.invalid_annotation_name.InvalidAnnotationName._from_xml(
                 error_el, message, response=response
             )
         case "InvalidRequest":
-            raise capo_s3.errors.invalid_request.InvalidRequest.from_xml(
+            raise capo_s3.errors.invalid_request.InvalidRequest._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchBucket":
-            raise capo_s3.errors.no_such_bucket.NoSuchBucket.from_xml(
+            raise capo_s3.errors.no_such_bucket.NoSuchBucket._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchKey":
-            raise capo_s3.errors.no_such_key.NoSuchKey.from_xml(
+            raise capo_s3.errors.no_such_key.NoSuchKey._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedMediaType":
-            raise capo_s3.errors.unsupported_media_type.UnsupportedMediaType.from_xml(
+            raise capo_s3.errors.unsupported_media_type.UnsupportedMediaType._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -94,7 +94,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.put_object_annotation_output.PutObjectAnnotationOutput:
     out: capo_s3.types.put_object_annotation_output.PutObjectAnnotationOutput = (
-        capo_s3.types.put_object_annotation_output.deserialize_xml(
+        capo_s3.types.put_object_annotation_output._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -123,17 +123,17 @@ def handle_response(
     if "x-amz-checksum-xxhash128" in response.headers:
         out["checksum_xxhash128"] = response.headers["x-amz-checksum-xxhash128"]
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -143,7 +143,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.put_object_annotation_output.PutObjectAnnotationOutput:
     out: capo_s3.types.put_object_annotation_output.PutObjectAnnotationOutput = (
-        capo_s3.types.put_object_annotation_output.deserialize_xml(
+        capo_s3.types.put_object_annotation_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -172,17 +172,17 @@ async def async_handle_response(
     if "x-amz-checksum-xxhash128" in response.headers:
         out["checksum_xxhash128"] = response.headers["x-amz-checksum-xxhash128"]
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -264,7 +264,7 @@ def build_request(
         headers["x-amz-object-if-match"] = input_["object_if_match"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "checksum_crc32" in input_:
         headers["x-amz-checksum-crc32"] = input_["checksum_crc32"]
@@ -289,7 +289,7 @@ def build_request(
     if "content_md5" in input_:
         headers["Content-MD5"] = input_["content_md5"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
@@ -373,7 +373,7 @@ async def async_build_request(
         headers["x-amz-object-if-match"] = input_["object_if_match"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "checksum_crc32" in input_:
         headers["x-amz-checksum-crc32"] = input_["checksum_crc32"]
@@ -398,7 +398,7 @@ async def async_build_request(
     if "content_md5" in input_:
         headers["Content-MD5"] = input_["content_md5"]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

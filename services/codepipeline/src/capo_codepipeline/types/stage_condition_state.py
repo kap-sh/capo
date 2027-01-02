@@ -21,13 +21,13 @@ class StageConditionState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StageConditionState:
+def _deserialize_aws_json_1_1(data: dict) -> StageConditionState:
     out: StageConditionState = {}  # type: ignore[typeddict-item]
     if data.get("latestExecution") is not None:
         import capo_codepipeline.types.stage_conditions_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.stage_conditions_execution.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_conditions_execution._deserialize_aws_json_1_1(
                 data["latestExecution"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> StageConditionState:
         import capo_codepipeline.types.condition_state_list
 
         out["condition_states"] = (
-            capo_codepipeline.types.condition_state_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.condition_state_list._deserialize_aws_json_1_1(
                 data["conditionStates"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> StageConditionState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StageConditionState:
+def _deserialize_cbor(data: dict) -> StageConditionState:
     out: StageConditionState = {}  # type: ignore[typeddict-item]
     if data.get("latestExecution") is not None:
         import capo_codepipeline.types.stage_conditions_execution
 
         out["latest_execution"] = (
-            capo_codepipeline.types.stage_conditions_execution.deserialize_cbor(
+            capo_codepipeline.types.stage_conditions_execution._deserialize_cbor(
                 data["latestExecution"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> StageConditionState:
         import capo_codepipeline.types.condition_state_list
 
         out["condition_states"] = (
-            capo_codepipeline.types.condition_state_list.deserialize_cbor(
+            capo_codepipeline.types.condition_state_list._deserialize_cbor(
                 data["conditionStates"]
             )
         )

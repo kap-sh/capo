@@ -33,18 +33,20 @@ UpdateTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTarget:
+def _deserialize_json(data: dict) -> UpdateTarget:
     if data.get("gateway") is not None:
         return {"gateway": None}
     elif data.get("link") is not None:
         import capo_rtbfabric.types.link_target
 
-        return {"link": capo_rtbfabric.types.link_target.deserialize_json(data["link"])}
+        return {
+            "link": capo_rtbfabric.types.link_target._deserialize_json(data["link"])
+        }
     elif data.get("routingRule") is not None:
         import capo_rtbfabric.types.routing_rule_target
 
         return {
-            "routingRule": capo_rtbfabric.types.routing_rule_target.deserialize_json(
+            "routingRule": capo_rtbfabric.types.routing_rule_target._deserialize_json(
                 data["routingRule"]
             )
         }

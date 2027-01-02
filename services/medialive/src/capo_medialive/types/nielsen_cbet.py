@@ -24,7 +24,7 @@ class NielsenCBET(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NielsenCBET) -> dict:
+def _serialize_json(value: NielsenCBET) -> dict:
     out: dict = {}
     if "cbet_check_digit_string" in value:
         out["cbetCheckDigitString"] = value["cbet_check_digit_string"]
@@ -32,7 +32,7 @@ def serialize_json(value: NielsenCBET) -> dict:
         import capo_medialive.types.nielsen_watermarks_cbet_stepaside
 
         out["cbetStepaside"] = (
-            capo_medialive.types.nielsen_watermarks_cbet_stepaside.serialize_json(
+            capo_medialive.types.nielsen_watermarks_cbet_stepaside._serialize_json(
                 value["cbet_stepaside"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: NielsenCBET) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NielsenCBET:
+def _deserialize_json(data: dict) -> NielsenCBET:
     out: NielsenCBET = {}  # type: ignore[typeddict-item]
     if data.get("cbetCheckDigitString") is not None:
         out["cbet_check_digit_string"] = data["cbetCheckDigitString"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> NielsenCBET:
         import capo_medialive.types.nielsen_watermarks_cbet_stepaside
 
         out["cbet_stepaside"] = (
-            capo_medialive.types.nielsen_watermarks_cbet_stepaside.deserialize_json(
+            capo_medialive.types.nielsen_watermarks_cbet_stepaside._deserialize_json(
                 data["cbetStepaside"]
             )
         )

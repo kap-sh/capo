@@ -29,7 +29,7 @@ class DomainMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DomainMembership:
+def _deserialize_query(el: Element) -> DomainMembership:
     out: DomainMembership = {}  # type: ignore[typeddict-item]
     child_domain = el.find("Domain")
     if child_domain is not None:
@@ -53,5 +53,5 @@ def deserialize_query(el: Element) -> DomainMembership:
     if child_dns_ips is not None:
         import capo_rds.types.string_list
 
-        out["dns_ips"] = capo_rds.types.string_list.deserialize_query(child_dns_ips)
+        out["dns_ips"] = capo_rds.types.string_list._deserialize_query(child_dns_ips)
     return out

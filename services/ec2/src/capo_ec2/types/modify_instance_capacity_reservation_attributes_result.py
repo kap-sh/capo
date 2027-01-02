@@ -19,7 +19,7 @@ ModifyInstanceCapacityReservationAttributesResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> ModifyInstanceCapacityReservationAttributesResult:
     out: ModifyInstanceCapacityReservationAttributesResult = {}  # type: ignore[typeddict-item]

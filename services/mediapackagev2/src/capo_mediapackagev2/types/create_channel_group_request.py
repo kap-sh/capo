@@ -27,7 +27,7 @@ class CreateChannelGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelGroupRequest) -> dict:
+def _serialize_json(value: CreateChannelGroupRequest) -> dict:
     out: dict = {}
     out["ChannelGroupName"] = value["channel_group_name"]
     if "description" in value:
@@ -35,5 +35,5 @@ def serialize_json(value: CreateChannelGroupRequest) -> dict:
     if "tags" in value:
         import capo_mediapackagev2.types.tag_map
 
-        out["tags"] = capo_mediapackagev2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_mediapackagev2.types.tag_map._serialize_json(value["tags"])
     return out

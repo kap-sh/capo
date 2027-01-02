@@ -22,7 +22,7 @@ class DestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DestinationSummary:
+def _deserialize_json(data: dict) -> DestinationSummary:
     out: DestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -35,11 +35,13 @@ def deserialize_json(data: dict) -> DestinationSummary:
     if data.get("startTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["start_time"] = capo_ivs_realtime.types.time.deserialize_json(
+        out["start_time"] = capo_ivs_realtime.types.time._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_ivs_realtime.types.time
 
-        out["end_time"] = capo_ivs_realtime.types.time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_ivs_realtime.types.time._deserialize_json(
+            data["endTime"]
+        )
     return out

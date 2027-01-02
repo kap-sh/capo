@@ -22,7 +22,7 @@ class TransposedTableOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransposedTableOption) -> dict:
+def _serialize_json(value: TransposedTableOption) -> dict:
     out: dict = {}
     if "column_index" in value:
         out["ColumnIndex"] = value["column_index"]
@@ -30,13 +30,13 @@ def serialize_json(value: TransposedTableOption) -> dict:
         out["ColumnWidth"] = value["column_width"]
     import capo_quicksight.types.transposed_column_type
 
-    out["ColumnType"] = capo_quicksight.types.transposed_column_type.serialize_json(
+    out["ColumnType"] = capo_quicksight.types.transposed_column_type._serialize_json(
         value["column_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> TransposedTableOption:
+def _deserialize_json(data: dict) -> TransposedTableOption:
     out: TransposedTableOption = {}  # type: ignore[typeddict-item]
     if data.get("ColumnIndex") is not None:
         out["column_index"] = data["ColumnIndex"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> TransposedTableOption:
         import capo_quicksight.types.transposed_column_type
 
         out["column_type"] = (
-            capo_quicksight.types.transposed_column_type.deserialize_json(
+            capo_quicksight.types.transposed_column_type._deserialize_json(
                 data["ColumnType"]
             )
         )

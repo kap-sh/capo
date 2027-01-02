@@ -11,7 +11,7 @@ BatchGetCalculatedAttributeForProfileErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetCalculatedAttributeForProfileErrorList:
+def _deserialize_json(data: list) -> BatchGetCalculatedAttributeForProfileErrorList:
     import capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error
 
     out: BatchGetCalculatedAttributeForProfileErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchGetCalculatedAttributeForProfileErrorLi
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error.deserialize_json(
+            capo_customer_profiles.types.batch_get_calculated_attribute_for_profile_error._deserialize_json(
                 item
             )
         )

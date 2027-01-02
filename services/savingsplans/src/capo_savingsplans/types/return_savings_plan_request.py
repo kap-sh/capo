@@ -17,7 +17,7 @@ class ReturnSavingsPlanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReturnSavingsPlanRequest) -> dict:
+def _serialize_json(value: ReturnSavingsPlanRequest) -> dict:
     out: dict = {}
     out["savingsPlanId"] = value["savings_plan_id"]
     if "client_token" in value:

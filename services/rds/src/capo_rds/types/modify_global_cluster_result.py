@@ -15,13 +15,13 @@ class ModifyGlobalClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyGlobalClusterResult:
+def _deserialize_query(el: Element) -> ModifyGlobalClusterResult:
     out: ModifyGlobalClusterResult = {}  # type: ignore[typeddict-item]
     child_global_cluster = el.find("GlobalCluster")
     if child_global_cluster is not None:
         import capo_rds.types.global_cluster
 
-        out["global_cluster"] = capo_rds.types.global_cluster.deserialize_query(
+        out["global_cluster"] = capo_rds.types.global_cluster._deserialize_query(
             child_global_cluster
         )
     return out

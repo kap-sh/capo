@@ -11,5 +11,5 @@ PolicyGenerationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PolicyGenerationStatus:
+def _deserialize_json(data: str) -> PolicyGenerationStatus:
     return cast(PolicyGenerationStatus, data)

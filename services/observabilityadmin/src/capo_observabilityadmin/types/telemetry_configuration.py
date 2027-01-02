@@ -42,7 +42,7 @@ class TelemetryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TelemetryConfiguration:
+def _deserialize_json(data: dict) -> TelemetryConfiguration:
     out: TelemetryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AccountIdentifier") is not None:
         out["account_identifier"] = data["AccountIdentifier"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TelemetryConfiguration:
         import capo_observabilityadmin.types.telemetry_configuration_state
 
         out["telemetry_configuration_state"] = (
-            capo_observabilityadmin.types.telemetry_configuration_state.deserialize_json(
+            capo_observabilityadmin.types.telemetry_configuration_state._deserialize_json(
                 data["TelemetryConfigurationState"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> TelemetryConfiguration:
         import capo_observabilityadmin.types.resource_type
 
         out["resource_type"] = (
-            capo_observabilityadmin.types.resource_type.deserialize_json(
+            capo_observabilityadmin.types.resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> TelemetryConfiguration:
         import capo_observabilityadmin.types.tag_map_output
 
         out["resource_tags"] = (
-            capo_observabilityadmin.types.tag_map_output.deserialize_json(
+            capo_observabilityadmin.types.tag_map_output._deserialize_json(
                 data["ResourceTags"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> TelemetryConfiguration:
         import capo_observabilityadmin.types.telemetry_source_type
 
         out["telemetry_source_type"] = (
-            capo_observabilityadmin.types.telemetry_source_type.deserialize_json(
+            capo_observabilityadmin.types.telemetry_source_type._deserialize_json(
                 data["TelemetrySourceType"]
             )
         )

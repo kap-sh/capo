@@ -38,7 +38,7 @@ class ListSolutionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListSolutionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListSolutionsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: ListSolutionsRequest) -> dict:
         import capo_partnercentral_selling.types.solution_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.solution_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.solution_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_0(value: ListSolutionsRequest) -> dict:
         import capo_partnercentral_selling.types.filter_status
 
         out["Status"] = (
-            capo_partnercentral_selling.types.filter_status.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: ListSolutionsRequest) -> dict:
         import capo_partnercentral_selling.types.solution_identifiers
 
         out["Identifier"] = (
-            capo_partnercentral_selling.types.solution_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.solution_identifiers._serialize_aws_json_1_0(
                 value["identifier"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: ListSolutionsRequest) -> dict:
         import capo_partnercentral_selling.types.string_list
 
         out["Category"] = (
-            capo_partnercentral_selling.types.string_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.string_list._serialize_aws_json_1_0(
                 value["category"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_0(value: ListSolutionsRequest) -> dict:
         import capo_partnercentral_selling.types.aws_marketplace_solution_arn_list
 
         out["AwsMarketplaceSolutionArn"] = (
-            capo_partnercentral_selling.types.aws_marketplace_solution_arn_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_marketplace_solution_arn_list._serialize_aws_json_1_0(
                 value["aws_marketplace_solution_arn"]
             )
         )

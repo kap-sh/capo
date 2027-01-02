@@ -17,24 +17,26 @@ class StreamingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingConfiguration) -> dict:
+def _serialize_json(value: StreamingConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.messaging_data_type
 
-    out["DataType"] = capo_chime_sdk_messaging.types.messaging_data_type.serialize_json(
-        value["data_type"]
+    out["DataType"] = (
+        capo_chime_sdk_messaging.types.messaging_data_type._serialize_json(
+            value["data_type"]
+        )
     )
     out["ResourceArn"] = value["resource_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> StreamingConfiguration:
+def _deserialize_json(data: dict) -> StreamingConfiguration:
     out: StreamingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataType") is not None:
         import capo_chime_sdk_messaging.types.messaging_data_type
 
         out["data_type"] = (
-            capo_chime_sdk_messaging.types.messaging_data_type.deserialize_json(
+            capo_chime_sdk_messaging.types.messaging_data_type._deserialize_json(
                 data["DataType"]
             )
         )

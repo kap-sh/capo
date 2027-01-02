@@ -11,7 +11,7 @@ ControlPlaneScalingTierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlPlaneScalingTierList:
+def _deserialize_json(data: list) -> ControlPlaneScalingTierList:
     import capo_eks.types.control_plane_scaling_tier_info
 
     out: ControlPlaneScalingTierList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ControlPlaneScalingTierList:
         if item is None:
             continue
         out.append(
-            capo_eks.types.control_plane_scaling_tier_info.deserialize_json(item)
+            capo_eks.types.control_plane_scaling_tier_info._deserialize_json(item)
         )
     return out

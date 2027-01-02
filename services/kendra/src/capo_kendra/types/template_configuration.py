@@ -14,14 +14,14 @@ class TemplateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TemplateConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TemplateConfiguration) -> dict:
     out: dict = {}
     if "template" in value:
         out["Template"] = value["template"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TemplateConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TemplateConfiguration:
     out: TemplateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Template") is not None:
         out["template"] = data["Template"]

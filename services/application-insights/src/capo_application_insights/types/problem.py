@@ -71,7 +71,7 @@ class Problem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Problem:
+def _deserialize_aws_json_1_1(data: dict) -> Problem:
     out: Problem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -84,8 +84,10 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
     if data.get("Status") is not None:
         import capo_application_insights.types.status
 
-        out["status"] = capo_application_insights.types.status.deserialize_aws_json_1_1(
-            data["Status"]
+        out["status"] = (
+            capo_application_insights.types.status._deserialize_aws_json_1_1(
+                data["Status"]
+            )
         )
     if data.get("AffectedResource") is not None:
         out["affected_resource"] = data["AffectedResource"]
@@ -93,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
         import capo_application_insights.types.start_time
 
         out["start_time"] = (
-            capo_application_insights.types.start_time.deserialize_aws_json_1_1(
+            capo_application_insights.types.start_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
         import capo_application_insights.types.end_time
 
         out["end_time"] = (
-            capo_application_insights.types.end_time.deserialize_aws_json_1_1(
+            capo_application_insights.types.end_time._deserialize_aws_json_1_1(
                 data["EndTime"]
             )
         )
@@ -109,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
         import capo_application_insights.types.severity_level
 
         out["severity_level"] = (
-            capo_application_insights.types.severity_level.deserialize_aws_json_1_1(
+            capo_application_insights.types.severity_level._deserialize_aws_json_1_1(
                 data["SeverityLevel"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
         import capo_application_insights.types.feedback
 
         out["feedback"] = (
-            capo_application_insights.types.feedback.deserialize_aws_json_1_1(
+            capo_application_insights.types.feedback._deserialize_aws_json_1_1(
                 data["Feedback"]
             )
         )
@@ -131,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
         import capo_application_insights.types.last_recurrence_time
 
         out["last_recurrence_time"] = (
-            capo_application_insights.types.last_recurrence_time.deserialize_aws_json_1_1(
+            capo_application_insights.types.last_recurrence_time._deserialize_aws_json_1_1(
                 data["LastRecurrenceTime"]
             )
         )
@@ -139,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
         import capo_application_insights.types.visibility
 
         out["visibility"] = (
-            capo_application_insights.types.visibility.deserialize_aws_json_1_1(
+            capo_application_insights.types.visibility._deserialize_aws_json_1_1(
                 data["Visibility"]
             )
         )
@@ -147,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
         import capo_application_insights.types.resolution_method
 
         out["resolution_method"] = (
-            capo_application_insights.types.resolution_method.deserialize_aws_json_1_1(
+            capo_application_insights.types.resolution_method._deserialize_aws_json_1_1(
                 data["ResolutionMethod"]
             )
         )
@@ -155,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> Problem:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Problem:
+def _deserialize_cbor(data: dict) -> Problem:
     out: Problem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -168,7 +170,7 @@ def deserialize_cbor(data: dict) -> Problem:
     if data.get("Status") is not None:
         import capo_application_insights.types.status
 
-        out["status"] = capo_application_insights.types.status.deserialize_cbor(
+        out["status"] = capo_application_insights.types.status._deserialize_cbor(
             data["Status"]
         )
     if data.get("AffectedResource") is not None:
@@ -176,20 +178,22 @@ def deserialize_cbor(data: dict) -> Problem:
     if data.get("StartTime") is not None:
         import capo_application_insights.types.start_time
 
-        out["start_time"] = capo_application_insights.types.start_time.deserialize_cbor(
-            data["StartTime"]
+        out["start_time"] = (
+            capo_application_insights.types.start_time._deserialize_cbor(
+                data["StartTime"]
+            )
         )
     if data.get("EndTime") is not None:
         import capo_application_insights.types.end_time
 
-        out["end_time"] = capo_application_insights.types.end_time.deserialize_cbor(
+        out["end_time"] = capo_application_insights.types.end_time._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("SeverityLevel") is not None:
         import capo_application_insights.types.severity_level
 
         out["severity_level"] = (
-            capo_application_insights.types.severity_level.deserialize_cbor(
+            capo_application_insights.types.severity_level._deserialize_cbor(
                 data["SeverityLevel"]
             )
         )
@@ -200,7 +204,7 @@ def deserialize_cbor(data: dict) -> Problem:
     if data.get("Feedback") is not None:
         import capo_application_insights.types.feedback
 
-        out["feedback"] = capo_application_insights.types.feedback.deserialize_cbor(
+        out["feedback"] = capo_application_insights.types.feedback._deserialize_cbor(
             data["Feedback"]
         )
     if data.get("RecurringCount") is not None:
@@ -209,21 +213,23 @@ def deserialize_cbor(data: dict) -> Problem:
         import capo_application_insights.types.last_recurrence_time
 
         out["last_recurrence_time"] = (
-            capo_application_insights.types.last_recurrence_time.deserialize_cbor(
+            capo_application_insights.types.last_recurrence_time._deserialize_cbor(
                 data["LastRecurrenceTime"]
             )
         )
     if data.get("Visibility") is not None:
         import capo_application_insights.types.visibility
 
-        out["visibility"] = capo_application_insights.types.visibility.deserialize_cbor(
-            data["Visibility"]
+        out["visibility"] = (
+            capo_application_insights.types.visibility._deserialize_cbor(
+                data["Visibility"]
+            )
         )
     if data.get("ResolutionMethod") is not None:
         import capo_application_insights.types.resolution_method
 
         out["resolution_method"] = (
-            capo_application_insights.types.resolution_method.deserialize_cbor(
+            capo_application_insights.types.resolution_method._deserialize_cbor(
                 data["ResolutionMethod"]
             )
         )

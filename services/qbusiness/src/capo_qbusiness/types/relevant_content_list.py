@@ -11,12 +11,12 @@ RelevantContentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RelevantContentList:
+def _deserialize_json(data: list) -> RelevantContentList:
     import capo_qbusiness.types.relevant_content
 
     out: RelevantContentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.relevant_content.deserialize_json(item))
+        out.append(capo_qbusiness.types.relevant_content._deserialize_json(item))
     return out

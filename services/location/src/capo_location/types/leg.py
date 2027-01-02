@@ -27,12 +27,12 @@ class Leg(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Leg:
+def _deserialize_json(data: dict) -> Leg:
     out: Leg = {}  # type: ignore[typeddict-item]
     if data.get("StartPosition") is not None:
         import capo_location.types.position
 
-        out["start_position"] = capo_location.types.position.deserialize_json(
+        out["start_position"] = capo_location.types.position._deserialize_json(
             data["StartPosition"]
         )
     else:
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> Leg:
     if data.get("EndPosition") is not None:
         import capo_location.types.position
 
-        out["end_position"] = capo_location.types.position.deserialize_json(
+        out["end_position"] = capo_location.types.position._deserialize_json(
             data["EndPosition"]
         )
     else:
@@ -56,19 +56,19 @@ def deserialize_json(data: dict) -> Leg:
     if data.get("Geometry") is not None:
         import capo_location.types.leg_geometry
 
-        out["geometry"] = capo_location.types.leg_geometry.deserialize_json(
+        out["geometry"] = capo_location.types.leg_geometry._deserialize_json(
             data["Geometry"]
         )
     if data.get("Steps") is not None:
         import capo_location.types.step_list
 
-        out["steps"] = capo_location.types.step_list.deserialize_json(data["Steps"])
+        out["steps"] = capo_location.types.step_list._deserialize_json(data["Steps"])
     else:
         out["steps"] = []
     return out
 
 
-def redact_sensitive(value: Leg) -> dict[str, Any]:
+def _redact_sensitive(value: Leg) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "start_position" in value:
         out["start_position"] = "*** Sensitive Data Redacted ***"
@@ -81,11 +81,11 @@ def redact_sensitive(value: Leg) -> dict[str, Any]:
     if "geometry" in value:
         import capo_location.types.leg_geometry
 
-        out["geometry"] = capo_location.types.leg_geometry.redact_sensitive(
+        out["geometry"] = capo_location.types.leg_geometry._redact_sensitive(
             value["geometry"]
         )
     if "steps" in value:
         import capo_location.types.step_list
 
-        out["steps"] = capo_location.types.step_list.redact_sensitive(value["steps"])
+        out["steps"] = capo_location.types.step_list._redact_sensitive(value["steps"])
     return out

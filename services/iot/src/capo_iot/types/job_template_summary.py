@@ -23,7 +23,7 @@ class JobTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobTemplateSummary:
+def _deserialize_json(data: dict) -> JobTemplateSummary:
     out: JobTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobTemplateArn") is not None:
         out["job_template_arn"] = data["jobTemplateArn"]
@@ -34,5 +34,7 @@ def deserialize_json(data: dict) -> JobTemplateSummary:
     if data.get("createdAt") is not None:
         import capo_iot.types.date_type
 
-        out["created_at"] = capo_iot.types.date_type.deserialize_json(data["createdAt"])
+        out["created_at"] = capo_iot.types.date_type._deserialize_json(
+            data["createdAt"]
+        )
     return out

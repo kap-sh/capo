@@ -16,14 +16,14 @@ class DvbTdtSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbTdtSettings) -> dict:
+def _serialize_json(value: DvbTdtSettings) -> dict:
     out: dict = {}
     if "rep_interval" in value:
         out["repInterval"] = value["rep_interval"]
     return out
 
 
-def deserialize_json(data: dict) -> DvbTdtSettings:
+def _deserialize_json(data: dict) -> DvbTdtSettings:
     out: DvbTdtSettings = {}  # type: ignore[typeddict-item]
     if data.get("repInterval") is not None:
         out["rep_interval"] = data["repInterval"]

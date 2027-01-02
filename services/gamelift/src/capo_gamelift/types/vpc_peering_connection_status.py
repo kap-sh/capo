@@ -18,7 +18,7 @@ class VpcPeeringConnectionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnectionStatus:
+def _deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnectionStatus:
     out: VpcPeeringConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnectionStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VpcPeeringConnectionStatus:
+def _deserialize_cbor(data: dict) -> VpcPeeringConnectionStatus:
     out: VpcPeeringConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

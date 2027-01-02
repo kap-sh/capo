@@ -18,21 +18,21 @@ class RtpRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtpRouterInputConfiguration) -> dict:
+def _serialize_json(value: RtpRouterInputConfiguration) -> dict:
     out: dict = {}
     out["port"] = value["port"]
     if "forward_error_correction" in value:
         import capo_mediaconnect.types.forward_error_correction_state
 
         out["forwardErrorCorrection"] = (
-            capo_mediaconnect.types.forward_error_correction_state.serialize_json(
+            capo_mediaconnect.types.forward_error_correction_state._serialize_json(
                 value["forward_error_correction"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RtpRouterInputConfiguration:
+def _deserialize_json(data: dict) -> RtpRouterInputConfiguration:
     out: RtpRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RtpRouterInputConfiguration:
         import capo_mediaconnect.types.forward_error_correction_state
 
         out["forward_error_correction"] = (
-            capo_mediaconnect.types.forward_error_correction_state.deserialize_json(
+            capo_mediaconnect.types.forward_error_correction_state._deserialize_json(
                 data["forwardErrorCorrection"]
             )
         )

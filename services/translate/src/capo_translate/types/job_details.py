@@ -18,7 +18,7 @@ class JobDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobDetails:
+def _deserialize_aws_json_1_1(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedDocumentsCount") is not None:
         out["translated_documents_count"] = data["TranslatedDocumentsCount"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> JobDetails:
+def _deserialize_cbor(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("TranslatedDocumentsCount") is not None:
         out["translated_documents_count"] = data["TranslatedDocumentsCount"]

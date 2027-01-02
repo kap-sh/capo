@@ -23,13 +23,13 @@ class ListLandingZoneOperationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLandingZoneOperationsInput) -> dict:
+def _serialize_json(value: ListLandingZoneOperationsInput) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_controltower.types.landing_zone_operation_filter
 
         out["filter"] = (
-            capo_controltower.types.landing_zone_operation_filter.serialize_json(
+            capo_controltower.types.landing_zone_operation_filter._serialize_json(
                 value["filter"]
             )
         )

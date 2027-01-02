@@ -18,14 +18,14 @@ class ModifyAquaOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyAquaOutputMessage:
+def _deserialize_query(el: Element) -> ModifyAquaOutputMessage:
     out: ModifyAquaOutputMessage = {}  # type: ignore[typeddict-item]
     child_aqua_configuration = el.find("AquaConfiguration")
     if child_aqua_configuration is not None:
         import capo_redshift.types.aqua_configuration
 
         out["aqua_configuration"] = (
-            capo_redshift.types.aqua_configuration.deserialize_query(
+            capo_redshift.types.aqua_configuration._deserialize_query(
                 child_aqua_configuration
             )
         )

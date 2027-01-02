@@ -16,7 +16,7 @@ class DeleteModelMonitorConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteModelMonitorConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteModelMonitorConfigRequest) -> dict:
     out: dict = {}
     if "model_monitor_config_name_or_arn" in value:
         out["ModelMonitorConfigNameOrArn"] = value["model_monitor_config_name_or_arn"]

@@ -21,13 +21,13 @@ class CostComparisonDriver(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostComparisonDriver:
+def _deserialize_aws_json_1_1(data: dict) -> CostComparisonDriver:
     out: CostComparisonDriver = {}  # type: ignore[typeddict-item]
     if data.get("CostSelector") is not None:
         import capo_cost_explorer.types.expression
 
         out["cost_selector"] = (
-            capo_cost_explorer.types.expression.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.expression._deserialize_aws_json_1_1(
                 data["CostSelector"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostComparisonDriver:
         import capo_cost_explorer.types.comparison_metrics
 
         out["metrics"] = (
-            capo_cost_explorer.types.comparison_metrics.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.comparison_metrics._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostComparisonDriver:
         import capo_cost_explorer.types.cost_drivers
 
         out["cost_drivers"] = (
-            capo_cost_explorer.types.cost_drivers.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_drivers._deserialize_aws_json_1_1(
                 data["CostDrivers"]
             )
         )

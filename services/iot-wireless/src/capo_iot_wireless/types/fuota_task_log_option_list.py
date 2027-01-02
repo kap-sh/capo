@@ -11,21 +11,23 @@ FuotaTaskLogOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FuotaTaskLogOptionList) -> list:
+def _serialize_json(value: FuotaTaskLogOptionList) -> list:
     import capo_iot_wireless.types.fuota_task_log_option
 
     out: list = []
     for item in value:
-        out.append(capo_iot_wireless.types.fuota_task_log_option.serialize_json(item))
+        out.append(capo_iot_wireless.types.fuota_task_log_option._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FuotaTaskLogOptionList:
+def _deserialize_json(data: list) -> FuotaTaskLogOptionList:
     import capo_iot_wireless.types.fuota_task_log_option
 
     out: FuotaTaskLogOptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot_wireless.types.fuota_task_log_option.deserialize_json(item))
+        out.append(
+            capo_iot_wireless.types.fuota_task_log_option._deserialize_json(item)
+        )
     return out

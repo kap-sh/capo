@@ -38,7 +38,7 @@ class PolicySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
+def _deserialize_aws_json_1_1(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
         import capo_fms.types.security_service_type
 
         out["security_service_type"] = (
-            capo_fms.types.security_service_type.deserialize_aws_json_1_1(
+            capo_fms.types.security_service_type._deserialize_aws_json_1_1(
                 data["SecurityServiceType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
         import capo_fms.types.customer_policy_status
 
         out["policy_status"] = (
-            capo_fms.types.customer_policy_status.deserialize_aws_json_1_1(
+            capo_fms.types.customer_policy_status._deserialize_aws_json_1_1(
                 data["PolicyStatus"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> PolicySummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PolicySummary:
+def _deserialize_cbor(data: dict) -> PolicySummary:
     out: PolicySummary = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> PolicySummary:
         import capo_fms.types.security_service_type
 
         out["security_service_type"] = (
-            capo_fms.types.security_service_type.deserialize_cbor(
+            capo_fms.types.security_service_type._deserialize_cbor(
                 data["SecurityServiceType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> PolicySummary:
     if data.get("PolicyStatus") is not None:
         import capo_fms.types.customer_policy_status
 
-        out["policy_status"] = capo_fms.types.customer_policy_status.deserialize_cbor(
+        out["policy_status"] = capo_fms.types.customer_policy_status._deserialize_cbor(
             data["PolicyStatus"]
         )
     return out

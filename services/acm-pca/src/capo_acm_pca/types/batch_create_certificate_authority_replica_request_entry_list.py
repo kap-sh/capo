@@ -11,7 +11,7 @@ BatchCreateCertificateAuthorityReplicaRequestEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: BatchCreateCertificateAuthorityReplicaRequestEntryList,
 ) -> list:
     import capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry
@@ -19,7 +19,7 @@ def serialize_aws_json_1_1(
     out: list = []
     for item in value:
         out.append(
-            capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry.serialize_aws_json_1_1(
+            capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry._serialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
+def _serialize_cbor(
     value: BatchCreateCertificateAuthorityReplicaRequestEntryList,
 ) -> list:
     import capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry
@@ -35,7 +35,7 @@ def serialize_cbor(
     out: list = []
     for item in value:
         out.append(
-            capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry.serialize_cbor(
+            capo_acm_pca.types.batch_create_certificate_authority_replica_request_entry._serialize_cbor(
                 item
             )
         )

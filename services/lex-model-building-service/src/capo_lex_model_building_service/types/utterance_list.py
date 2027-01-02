@@ -19,7 +19,7 @@ class UtteranceList(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UtteranceList:
+def _deserialize_json(data: dict) -> UtteranceList:
     out: UtteranceList = {}  # type: ignore[typeddict-item]
     if data.get("botVersion") is not None:
         out["bot_version"] = data["botVersion"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> UtteranceList:
         import capo_lex_model_building_service.types.list_of_utterance
 
         out["utterances"] = (
-            capo_lex_model_building_service.types.list_of_utterance.deserialize_json(
+            capo_lex_model_building_service.types.list_of_utterance._deserialize_json(
                 data["utterances"]
             )
         )

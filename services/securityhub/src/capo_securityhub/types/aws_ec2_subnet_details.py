@@ -49,7 +49,7 @@ class AwsEc2SubnetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2SubnetDetails) -> dict:
+def _serialize_json(value: AwsEc2SubnetDetails) -> dict:
     out: dict = {}
     if "assign_ipv6_address_on_creation" in value:
         out["AssignIpv6AddressOnCreation"] = value["assign_ipv6_address_on_creation"]
@@ -79,14 +79,14 @@ def serialize_json(value: AwsEc2SubnetDetails) -> dict:
         import capo_securityhub.types.ipv6_cidr_block_association_list
 
         out["Ipv6CidrBlockAssociationSet"] = (
-            capo_securityhub.types.ipv6_cidr_block_association_list.serialize_json(
+            capo_securityhub.types.ipv6_cidr_block_association_list._serialize_json(
                 value["ipv6_cidr_block_association_set"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2SubnetDetails:
+def _deserialize_json(data: dict) -> AwsEc2SubnetDetails:
     out: AwsEc2SubnetDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssignIpv6AddressOnCreation") is not None:
         out["assign_ipv6_address_on_creation"] = data["AssignIpv6AddressOnCreation"]
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> AwsEc2SubnetDetails:
         import capo_securityhub.types.ipv6_cidr_block_association_list
 
         out["ipv6_cidr_block_association_set"] = (
-            capo_securityhub.types.ipv6_cidr_block_association_list.deserialize_json(
+            capo_securityhub.types.ipv6_cidr_block_association_list._deserialize_json(
                 data["Ipv6CidrBlockAssociationSet"]
             )
         )

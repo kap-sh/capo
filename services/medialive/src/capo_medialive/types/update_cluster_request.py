@@ -21,7 +21,7 @@ class UpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterRequest) -> dict:
+def _serialize_json(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_json(value: UpdateClusterRequest) -> dict:
         import capo_medialive.types.cluster_network_settings_update_request
 
         out["networkSettings"] = (
-            capo_medialive.types.cluster_network_settings_update_request.serialize_json(
+            capo_medialive.types.cluster_network_settings_update_request._serialize_json(
                 value["network_settings"]
             )
         )

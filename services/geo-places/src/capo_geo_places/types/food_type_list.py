@@ -9,18 +9,18 @@ FoodTypeList: TypeAlias = list["capo_geo_places.types.food_type.FoodType"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FoodTypeList:
+def _deserialize_json(data: list) -> FoodTypeList:
     import capo_geo_places.types.food_type
 
     out: FoodTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.food_type.deserialize_json(item))
+        out.append(capo_geo_places.types.food_type._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: FoodTypeList) -> list[Any]:
+def _redact_sensitive(value: FoodTypeList) -> list[Any]:
     import capo_geo_places.types.food_type
 
-    return [capo_geo_places.types.food_type.redact_sensitive(item) for item in value]
+    return [capo_geo_places.types.food_type._redact_sensitive(item) for item in value]

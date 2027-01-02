@@ -19,7 +19,7 @@ class AssociateVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     out["connectionId"] = value["connection_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: AssociateVirtualInterfaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: AssociateVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["virtualInterfaceId"] = value["virtual_interface_id"]
     out["connectionId"] = value["connection_id"]

@@ -24,7 +24,7 @@ class InventoryAggregator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryAggregator) -> dict:
+def _serialize_aws_json_1_1(value: InventoryAggregator) -> dict:
     out: dict = {}
     if "expression" in value:
         out["Expression"] = value["expression"]
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: InventoryAggregator) -> dict:
         import capo_ssm.types.inventory_aggregator_list
 
         out["Aggregators"] = (
-            capo_ssm.types.inventory_aggregator_list.serialize_aws_json_1_1(
+            capo_ssm.types.inventory_aggregator_list._serialize_aws_json_1_1(
                 value["aggregators"]
             )
         )
     if "groups" in value:
         import capo_ssm.types.inventory_group_list
 
-        out["Groups"] = capo_ssm.types.inventory_group_list.serialize_aws_json_1_1(
+        out["Groups"] = capo_ssm.types.inventory_group_list._serialize_aws_json_1_1(
             value["groups"]
         )
     return out

@@ -11,9 +11,9 @@ SelectedQuestionIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedQuestionIds) -> list:
+def _serialize_json(value: SelectedQuestionIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SelectedQuestionIds:
+def _deserialize_json(data: list) -> SelectedQuestionIds:
     return [item for item in data if item is not None]

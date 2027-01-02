@@ -22,13 +22,15 @@ class InvocationCompletedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationCompletedDetails:
+def _deserialize_json(data: dict) -> InvocationCompletedDetails:
     out: InvocationCompletedDetails = {}  # type: ignore[typeddict-item]
     if data.get("StartTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["start_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
-            data["StartTimestamp"]
+        out["start_timestamp"] = (
+            capo_lambda.types.execution_timestamp._deserialize_json(
+                data["StartTimestamp"]
+            )
         )
     else:
         import datetime
@@ -39,7 +41,7 @@ def deserialize_json(data: dict) -> InvocationCompletedDetails:
     if data.get("EndTimestamp") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["end_timestamp"] = capo_lambda.types.execution_timestamp.deserialize_json(
+        out["end_timestamp"] = capo_lambda.types.execution_timestamp._deserialize_json(
             data["EndTimestamp"]
         )
     else:
@@ -55,14 +57,14 @@ def deserialize_json(data: dict) -> InvocationCompletedDetails:
     if data.get("Error") is not None:
         import capo_lambda.types.event_error
 
-        out["error"] = capo_lambda.types.event_error.deserialize_json(data["Error"])
+        out["error"] = capo_lambda.types.event_error._deserialize_json(data["Error"])
     return out
 
 
-def redact_sensitive(value: InvocationCompletedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationCompletedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         import capo_lambda.types.event_error
 
-        out["error"] = capo_lambda.types.event_error.redact_sensitive(value["error"])
+        out["error"] = capo_lambda.types.event_error._redact_sensitive(value["error"])
     return out

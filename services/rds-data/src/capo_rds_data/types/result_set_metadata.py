@@ -17,7 +17,7 @@ class ResultSetMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultSetMetadata:
+def _deserialize_json(data: dict) -> ResultSetMetadata:
     out: ResultSetMetadata = {}  # type: ignore[typeddict-item]
     if data.get("columnCount") is not None:
         out["column_count"] = data["columnCount"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ResultSetMetadata:
     if data.get("columnMetadata") is not None:
         import capo_rds_data.types.metadata
 
-        out["column_metadata"] = capo_rds_data.types.metadata.deserialize_json(
+        out["column_metadata"] = capo_rds_data.types.metadata._deserialize_json(
             data["columnMetadata"]
         )
     return out

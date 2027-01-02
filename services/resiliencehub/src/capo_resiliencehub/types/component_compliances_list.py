@@ -11,7 +11,7 @@ ComponentCompliancesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComponentCompliancesList:
+def _deserialize_json(data: list) -> ComponentCompliancesList:
     import capo_resiliencehub.types.app_component_compliance
 
     out: ComponentCompliancesList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ComponentCompliancesList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.app_component_compliance.deserialize_json(item)
+            capo_resiliencehub.types.app_component_compliance._deserialize_json(item)
         )
     return out

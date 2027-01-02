@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CloudHsmAccessDeniedException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_access_denied_exception.CloudHsmAccessDeniedException.from_aws_json_1_1(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_access_denied_exception.CloudHsmAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CloudHsmInternalFailureException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_internal_failure_exception.CloudHsmInternalFailureException.from_aws_json_1_1(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_internal_failure_exception.CloudHsmInternalFailureException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CloudHsmInvalidRequestException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_invalid_request_exception.CloudHsmInvalidRequestException.from_aws_json_1_1(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_invalid_request_exception.CloudHsmInvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CloudHsmServiceException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_service_exception.CloudHsmServiceException.from_aws_json_1_1(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_service_exception.CloudHsmServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CloudHsmTagException":
-            raise capo_cloudhsm_v2.errors.cloud_hsm_tag_exception.CloudHsmTagException.from_aws_json_1_1(
+            raise capo_cloudhsm_v2.errors.cloud_hsm_tag_exception.CloudHsmTagException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudhsm_v2.types.describe_clusters_response.DescribeClustersResponse:
     out: capo_cloudhsm_v2.types.describe_clusters_response.DescribeClustersResponse = (
-        capo_cloudhsm_v2.types.describe_clusters_response.deserialize_aws_json_1_1(
+        capo_cloudhsm_v2.types.describe_clusters_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudhsm_v2.types.describe_clusters_response.DescribeClustersResponse:
     out: capo_cloudhsm_v2.types.describe_clusters_response.DescribeClustersResponse = (
-        capo_cloudhsm_v2.types.describe_clusters_response.deserialize_aws_json_1_1(
+        capo_cloudhsm_v2.types.describe_clusters_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -125,7 +125,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "BaldrApiService.DescribeClusters"
     body: bytes | None = json.dumps(
-        capo_cloudhsm_v2.types.describe_clusters_request.serialize_aws_json_1_1(input_),
+        capo_cloudhsm_v2.types.describe_clusters_request._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

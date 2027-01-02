@@ -37,7 +37,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApplicationRequest) -> dict:
+def _serialize_json(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     if "author" in value:
         out["author"] = value["author"]
@@ -49,7 +49,7 @@ def serialize_json(value: UpdateApplicationRequest) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["labels"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._serialize_json(
                 value["labels"]
             )
         )

@@ -17,13 +17,13 @@ class BatchGetDocumentStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDocumentStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetDocumentStatusRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     import capo_kendra.types.document_info_list
 
     out["DocumentInfoList"] = (
-        capo_kendra.types.document_info_list.serialize_aws_json_1_1(
+        capo_kendra.types.document_info_list._serialize_aws_json_1_1(
             value["document_info_list"]
         )
     )

@@ -24,7 +24,7 @@ class StartFlowFlushResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartFlowFlushResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StartFlowFlushResponse:
     out: StartFlowFlushResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartFlowFlushResponse:
         import capo_network_firewall.types.flow_operation_status
 
         out["flow_operation_status"] = (
-            capo_network_firewall.types.flow_operation_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.flow_operation_status._deserialize_aws_json_1_0(
                 data["FlowOperationStatus"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartFlowFlushResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartFlowFlushResponse:
+def _deserialize_cbor(data: dict) -> StartFlowFlushResponse:
     out: StartFlowFlushResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> StartFlowFlushResponse:
         import capo_network_firewall.types.flow_operation_status
 
         out["flow_operation_status"] = (
-            capo_network_firewall.types.flow_operation_status.deserialize_cbor(
+            capo_network_firewall.types.flow_operation_status._deserialize_cbor(
                 data["FlowOperationStatus"]
             )
         )

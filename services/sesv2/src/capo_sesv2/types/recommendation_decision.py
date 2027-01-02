@@ -10,5 +10,5 @@ RecommendationDecision: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationDecision) -> str:
+def _serialize_json(value: RecommendationDecision) -> str:
     return value

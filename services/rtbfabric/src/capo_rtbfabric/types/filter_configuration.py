@@ -9,21 +9,21 @@ FilterConfiguration: TypeAlias = list["capo_rtbfabric.types.filter.Filter"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterConfiguration) -> list:
+def _serialize_json(value: FilterConfiguration) -> list:
     import capo_rtbfabric.types.filter
 
     out: list = []
     for item in value:
-        out.append(capo_rtbfabric.types.filter.serialize_json(item))
+        out.append(capo_rtbfabric.types.filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FilterConfiguration:
+def _deserialize_json(data: list) -> FilterConfiguration:
     import capo_rtbfabric.types.filter
 
     out: FilterConfiguration = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rtbfabric.types.filter.deserialize_json(item))
+        out.append(capo_rtbfabric.types.filter._deserialize_json(item))
     return out

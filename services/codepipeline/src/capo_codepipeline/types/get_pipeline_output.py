@@ -19,13 +19,13 @@ class GetPipelineOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPipelineOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetPipelineOutput:
     out: GetPipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipeline") is not None:
         import capo_codepipeline.types.pipeline_declaration
 
         out["pipeline"] = (
-            capo_codepipeline.types.pipeline_declaration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_declaration._deserialize_aws_json_1_1(
                 data["pipeline"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPipelineOutput:
         import capo_codepipeline.types.pipeline_metadata
 
         out["metadata"] = (
-            capo_codepipeline.types.pipeline_metadata.deserialize_aws_json_1_1(
+            capo_codepipeline.types.pipeline_metadata._deserialize_aws_json_1_1(
                 data["metadata"]
             )
         )
@@ -41,18 +41,20 @@ def deserialize_aws_json_1_1(data: dict) -> GetPipelineOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetPipelineOutput:
+def _deserialize_cbor(data: dict) -> GetPipelineOutput:
     out: GetPipelineOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipeline") is not None:
         import capo_codepipeline.types.pipeline_declaration
 
-        out["pipeline"] = capo_codepipeline.types.pipeline_declaration.deserialize_cbor(
-            data["pipeline"]
+        out["pipeline"] = (
+            capo_codepipeline.types.pipeline_declaration._deserialize_cbor(
+                data["pipeline"]
+            )
         )
     if data.get("metadata") is not None:
         import capo_codepipeline.types.pipeline_metadata
 
-        out["metadata"] = capo_codepipeline.types.pipeline_metadata.deserialize_cbor(
+        out["metadata"] = capo_codepipeline.types.pipeline_metadata._deserialize_cbor(
             data["metadata"]
         )
     return out

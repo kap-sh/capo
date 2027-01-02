@@ -11,9 +11,9 @@ AudioFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioFormat) -> str:
+def _serialize_json(value: AudioFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioFormat:
+def _deserialize_json(data: str) -> AudioFormat:
     return cast(AudioFormat, data)

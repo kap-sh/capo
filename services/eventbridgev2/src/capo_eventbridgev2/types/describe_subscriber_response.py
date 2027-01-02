@@ -81,7 +81,7 @@ class DescribeSubscriberResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
+def _deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
     out: DescribeSubscriberResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriberArn") is not None:
         out["subscriber_arn"] = data["SubscriberArn"]
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
         import capo_eventbridgev2.types.invoke_configuration
 
         out["invoke_configuration"] = (
-            capo_eventbridgev2.types.invoke_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.invoke_configuration._deserialize_cbor(
                 data["InvokeConfiguration"]
             )
         )
@@ -103,21 +103,21 @@ def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
         import capo_eventbridgev2.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_eventbridgev2.types.filter_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.filter_configuration._deserialize_cbor(
                 data["FilterConfiguration"]
             )
         )
     if data.get("Type") is not None:
         import capo_eventbridgev2.types.ordering_type
 
-        out["type"] = capo_eventbridgev2.types.ordering_type.deserialize_cbor(
+        out["type"] = capo_eventbridgev2.types.ordering_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("StartingPosition") is not None:
         import capo_eventbridgev2.types.starting_position
 
         out["starting_position"] = (
-            capo_eventbridgev2.types.starting_position.deserialize_cbor(
+            capo_eventbridgev2.types.starting_position._deserialize_cbor(
                 data["StartingPosition"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
         import capo_eventbridgev2.types.point_in_time_configuration
 
         out["point_in_time_configuration"] = (
-            capo_eventbridgev2.types.point_in_time_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.point_in_time_configuration._deserialize_cbor(
                 data["PointInTimeConfiguration"]
             )
         )
@@ -133,27 +133,27 @@ def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
         import capo_eventbridgev2.types.batch_configuration
 
         out["batch_configuration"] = (
-            capo_eventbridgev2.types.batch_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.batch_configuration._deserialize_cbor(
                 data["BatchConfiguration"]
             )
         )
     if data.get("Transformer") is not None:
         import capo_eventbridgev2.types.transformer
 
-        out["transformer"] = capo_eventbridgev2.types.transformer.deserialize_cbor(
+        out["transformer"] = capo_eventbridgev2.types.transformer._deserialize_cbor(
             data["Transformer"]
         )
     if data.get("RetryPolicy") is not None:
         import capo_eventbridgev2.types.retry_policy
 
-        out["retry_policy"] = capo_eventbridgev2.types.retry_policy.deserialize_cbor(
+        out["retry_policy"] = capo_eventbridgev2.types.retry_policy._deserialize_cbor(
             data["RetryPolicy"]
         )
     if data.get("OnFailureConfiguration") is not None:
         import capo_eventbridgev2.types.on_failure_configuration
 
         out["on_failure_configuration"] = (
-            capo_eventbridgev2.types.on_failure_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.on_failure_configuration._deserialize_cbor(
                 data["OnFailureConfiguration"]
             )
         )
@@ -161,14 +161,14 @@ def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
         import capo_eventbridgev2.types.log_configuration
 
         out["log_configuration"] = (
-            capo_eventbridgev2.types.log_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.log_configuration._deserialize_cbor(
                 data["LogConfiguration"]
             )
         )
     if data.get("State") is not None:
         import capo_eventbridgev2.types.subscriber_state
 
-        out["state"] = capo_eventbridgev2.types.subscriber_state.deserialize_cbor(
+        out["state"] = capo_eventbridgev2.types.subscriber_state._deserialize_cbor(
             data["State"]
         )
     if data.get("Revoked") is not None:
@@ -176,33 +176,35 @@ def deserialize_cbor(data: dict) -> DescribeSubscriberResponse:
     if data.get("CreationTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["creation_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_eventbridgev2.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["last_modified_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
-            data["LastModifiedTime"]
+        out["last_modified_time"] = (
+            capo_eventbridgev2.types.timestamp._deserialize_cbor(
+                data["LastModifiedTime"]
+            )
         )
     if data.get("SubscriberDetails") is not None:
         import capo_eventbridgev2.types.subscriber_details
 
         out["subscriber_details"] = (
-            capo_eventbridgev2.types.subscriber_details.deserialize_cbor(
+            capo_eventbridgev2.types.subscriber_details._deserialize_cbor(
                 data["SubscriberDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeSubscriberResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeSubscriberResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invoke_configuration" in value:
         import capo_eventbridgev2.types.invoke_configuration
 
         out["invoke_configuration"] = (
-            capo_eventbridgev2.types.invoke_configuration.redact_sensitive(
+            capo_eventbridgev2.types.invoke_configuration._redact_sensitive(
                 value["invoke_configuration"]
             )
         )
@@ -210,14 +212,14 @@ def redact_sensitive(value: DescribeSubscriberResponse) -> dict[str, Any]:
         import capo_eventbridgev2.types.filter_configuration
 
         out["filter_configuration"] = (
-            capo_eventbridgev2.types.filter_configuration.redact_sensitive(
+            capo_eventbridgev2.types.filter_configuration._redact_sensitive(
                 value["filter_configuration"]
             )
         )
     if "transformer" in value:
         import capo_eventbridgev2.types.transformer
 
-        out["transformer"] = capo_eventbridgev2.types.transformer.redact_sensitive(
+        out["transformer"] = capo_eventbridgev2.types.transformer._redact_sensitive(
             value["transformer"]
         )
     return out

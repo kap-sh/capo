@@ -8,6 +8,6 @@ class DeleteContactResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteContactResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteContactResult:
     out: DeleteContactResult = {}  # type: ignore[typeddict-item]
     return out

@@ -19,7 +19,7 @@ class RegistryId(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegistryId) -> dict:
+def _serialize_aws_json_1_1(value: RegistryId) -> dict:
     out: dict = {}
     if "registry_name" in value:
         out["RegistryName"] = value["registry_name"]

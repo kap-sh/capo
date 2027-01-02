@@ -16,13 +16,13 @@ class SyncInputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SyncInputConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SyncInputConfiguration) -> dict:
     out: dict = {}
     if "bytes" in value:
         import capo_bedrock_data_automation_runtime.types._prelude.blob
 
         out["bytes"] = (
-            capo_bedrock_data_automation_runtime.types._prelude.blob.serialize_aws_json_1_1(
+            capo_bedrock_data_automation_runtime.types._prelude.blob._serialize_aws_json_1_1(
                 value["bytes"]
             )
         )

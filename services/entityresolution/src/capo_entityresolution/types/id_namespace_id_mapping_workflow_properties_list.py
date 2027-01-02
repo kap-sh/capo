@@ -11,20 +11,20 @@ IdNamespaceIdMappingWorkflowPropertiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceIdMappingWorkflowPropertiesList) -> list:
+def _serialize_json(value: IdNamespaceIdMappingWorkflowPropertiesList) -> list:
     import capo_entityresolution.types.id_namespace_id_mapping_workflow_properties
 
     out: list = []
     for item in value:
         out.append(
-            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties.serialize_json(
+            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> IdNamespaceIdMappingWorkflowPropertiesList:
+def _deserialize_json(data: list) -> IdNamespaceIdMappingWorkflowPropertiesList:
     import capo_entityresolution.types.id_namespace_id_mapping_workflow_properties
 
     out: IdNamespaceIdMappingWorkflowPropertiesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> IdNamespaceIdMappingWorkflowPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties.deserialize_json(
+            capo_entityresolution.types.id_namespace_id_mapping_workflow_properties._deserialize_json(
                 item
             )
         )

@@ -11,20 +11,20 @@ AssetBundleImportJobFolderOverridePermissionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobFolderOverridePermissionsList) -> list:
+def _serialize_json(value: AssetBundleImportJobFolderOverridePermissionsList) -> list:
     import capo_quicksight.types.asset_bundle_import_job_folder_override_permissions
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions.serialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AssetBundleImportJobFolderOverridePermissionsList:
+def _deserialize_json(data: list) -> AssetBundleImportJobFolderOverridePermissionsList:
     import capo_quicksight.types.asset_bundle_import_job_folder_override_permissions
 
     out: AssetBundleImportJobFolderOverridePermissionsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AssetBundleImportJobFolderOverridePermission
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_import_job_folder_override_permissions._deserialize_json(
                 item
             )
         )

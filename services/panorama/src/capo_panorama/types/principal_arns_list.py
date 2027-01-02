@@ -9,5 +9,5 @@ PrincipalArnsList: TypeAlias = list["capo_panorama.types.principal_arn.Principal
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PrincipalArnsList:
+def _deserialize_json(data: list) -> PrincipalArnsList:
     return [item for item in data if item is not None]

@@ -14,7 +14,7 @@ class GlueDataCatalogConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GlueDataCatalogConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> GlueDataCatalogConfigurationDescription:
     out: GlueDataCatalogConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseARN") is not None:
         out["database_arn"] = data["DatabaseARN"]

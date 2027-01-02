@@ -19,13 +19,13 @@ class OutputSerialization(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OutputSerialization, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OutputSerialization, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "csv" in value:
         import capo_s3.types.csv_output
 
-        capo_s3.types.csv_output.serialize_xml(value["csv"], el, "CSV")
+        capo_s3.types.csv_output._serialize_xml(value["csv"], el, "CSV")
     if "json" in value:
         import capo_s3.types.json_output
 
-        capo_s3.types.json_output.serialize_xml(value["json"], el, "JSON")
+        capo_s3.types.json_output._serialize_xml(value["json"], el, "JSON")

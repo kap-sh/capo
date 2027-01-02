@@ -9,12 +9,12 @@ PricingOptionList: TypeAlias = list["capo_outposts.types.pricing_option.PricingO
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PricingOptionList:
+def _deserialize_json(data: list) -> PricingOptionList:
     import capo_outposts.types.pricing_option
 
     out: PricingOptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.pricing_option.deserialize_json(item))
+        out.append(capo_outposts.types.pricing_option._deserialize_json(item))
     return out

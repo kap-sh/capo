@@ -11,7 +11,7 @@ ReplicationConfigurationTemplates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReplicationConfigurationTemplates:
+def _deserialize_json(data: list) -> ReplicationConfigurationTemplates:
     import capo_drs.types.replication_configuration_template
 
     out: ReplicationConfigurationTemplates = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> ReplicationConfigurationTemplates:
         if item is None:
             continue
         out.append(
-            capo_drs.types.replication_configuration_template.deserialize_json(item)
+            capo_drs.types.replication_configuration_template._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ReplicationConfigurationTemplates) -> list[Any]:
+def _redact_sensitive(value: ReplicationConfigurationTemplates) -> list[Any]:
     import capo_drs.types.replication_configuration_template
 
     return [
-        capo_drs.types.replication_configuration_template.redact_sensitive(item)
+        capo_drs.types.replication_configuration_template._redact_sensitive(item)
         for item in value
     ]

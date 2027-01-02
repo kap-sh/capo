@@ -43,7 +43,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.describe_endpoint_config_output.DescribeEndpointConfigOutput:
-    out: capo_sagemaker.types.describe_endpoint_config_output.DescribeEndpointConfigOutput = capo_sagemaker.types.describe_endpoint_config_output.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.describe_endpoint_config_output.DescribeEndpointConfigOutput = capo_sagemaker.types.describe_endpoint_config_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -52,7 +52,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker.types.describe_endpoint_config_output.DescribeEndpointConfigOutput:
-    out: capo_sagemaker.types.describe_endpoint_config_output.DescribeEndpointConfigOutput = capo_sagemaker.types.describe_endpoint_config_output.deserialize_aws_json_1_1(
+    out: capo_sagemaker.types.describe_endpoint_config_output.DescribeEndpointConfigOutput = capo_sagemaker.types.describe_endpoint_config_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.DescribeEndpointConfig"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.describe_endpoint_config_input.serialize_aws_json_1_1(
+        capo_sagemaker.types.describe_endpoint_config_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

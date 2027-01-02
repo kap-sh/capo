@@ -14,7 +14,7 @@ class CreateEventIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEventIntegrationResponse:
+def _deserialize_json(data: dict) -> CreateEventIntegrationResponse:
     out: CreateEventIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventIntegrationArn") is not None:
         out["event_integration_arn"] = data["EventIntegrationArn"]

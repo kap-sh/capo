@@ -11,7 +11,7 @@ IdMappingTableSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IdMappingTableSummaryList:
+def _deserialize_json(data: list) -> IdMappingTableSummaryList:
     import capo_cleanrooms.types.id_mapping_table_summary
 
     out: IdMappingTableSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IdMappingTableSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.id_mapping_table_summary.deserialize_json(item)
+            capo_cleanrooms.types.id_mapping_table_summary._deserialize_json(item)
         )
     return out

@@ -28,13 +28,13 @@ class Achievability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Achievability:
+def _deserialize_json(data: dict) -> Achievability:
     out: Achievability = {}  # type: ignore[typeddict-item]
     if data.get("availabilitySlo") is not None:
         import capo_resiliencehubv2.types.achievability_status
 
         out["availability_slo"] = (
-            capo_resiliencehubv2.types.achievability_status.deserialize_json(
+            capo_resiliencehubv2.types.achievability_status._deserialize_json(
                 data["availabilitySlo"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Achievability:
         import capo_resiliencehubv2.types.achievability_status
 
         out["multi_az_rto_rpo"] = (
-            capo_resiliencehubv2.types.achievability_status.deserialize_json(
+            capo_resiliencehubv2.types.achievability_status._deserialize_json(
                 data["multiAzRtoRpo"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Achievability:
         import capo_resiliencehubv2.types.achievability_status
 
         out["multi_region_rto_rpo"] = (
-            capo_resiliencehubv2.types.achievability_status.deserialize_json(
+            capo_resiliencehubv2.types.achievability_status._deserialize_json(
                 data["multiRegionRtoRpo"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Achievability:
         import capo_resiliencehubv2.types.achievability_status
 
         out["data_recovery_time_between_backups"] = (
-            capo_resiliencehubv2.types.achievability_status.deserialize_json(
+            capo_resiliencehubv2.types.achievability_status._deserialize_json(
                 data["dataRecoveryTimeBetweenBackups"]
             )
         )

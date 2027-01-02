@@ -55,7 +55,7 @@ class JobFlowInstancesDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobFlowInstancesDetail:
+def _deserialize_aws_json_1_1(data: dict) -> JobFlowInstancesDetail:
     out: JobFlowInstancesDetail = {}  # type: ignore[typeddict-item]
     if data.get("MasterInstanceType") is not None:
         out["master_instance_type"] = data["MasterInstanceType"]
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobFlowInstancesDetail:
         import capo_emr.types.instance_group_detail_list
 
         out["instance_groups"] = (
-            capo_emr.types.instance_group_detail_list.deserialize_aws_json_1_1(
+            capo_emr.types.instance_group_detail_list._deserialize_aws_json_1_1(
                 data["InstanceGroups"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobFlowInstancesDetail:
     if data.get("Placement") is not None:
         import capo_emr.types.placement_type
 
-        out["placement"] = capo_emr.types.placement_type.deserialize_aws_json_1_1(
+        out["placement"] = capo_emr.types.placement_type._deserialize_aws_json_1_1(
             data["Placement"]
         )
     if data.get("KeepJobFlowAliveWhenNoSteps") is not None:

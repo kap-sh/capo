@@ -21,7 +21,7 @@ class DisableFederationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisableFederationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DisableFederationResponse:
     out: DisableFederationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventDataStoreArn") is not None:
         out["event_data_store_arn"] = data["EventDataStoreArn"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> DisableFederationResponse:
         import capo_cloudtrail.types.federation_status
 
         out["federation_status"] = (
-            capo_cloudtrail.types.federation_status.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.federation_status._deserialize_aws_json_1_1(
                 data["FederationStatus"]
             )
         )

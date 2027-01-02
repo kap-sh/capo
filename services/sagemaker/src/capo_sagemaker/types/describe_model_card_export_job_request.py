@@ -16,7 +16,7 @@ class DescribeModelCardExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeModelCardExportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeModelCardExportJobRequest) -> dict:
     out: dict = {}
     if "model_card_export_job_arn" in value:
         out["ModelCardExportJobArn"] = value["model_card_export_job_arn"]

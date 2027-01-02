@@ -18,7 +18,7 @@ class ExportIdleRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExportIdleRecommendationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ExportIdleRecommendationsResponse:
     out: ExportIdleRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportIdleRecommendationsResponse:
         import capo_compute_optimizer.types.s3_destination
 
         out["s3_destination"] = (
-            capo_compute_optimizer.types.s3_destination.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.s3_destination._deserialize_aws_json_1_0(
                 data["s3Destination"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExportIdleRecommendationsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExportIdleRecommendationsResponse:
+def _deserialize_cbor(data: dict) -> ExportIdleRecommendationsResponse:
     out: ExportIdleRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> ExportIdleRecommendationsResponse:
         import capo_compute_optimizer.types.s3_destination
 
         out["s3_destination"] = (
-            capo_compute_optimizer.types.s3_destination.deserialize_cbor(
+            capo_compute_optimizer.types.s3_destination._deserialize_cbor(
                 data["s3Destination"]
             )
         )

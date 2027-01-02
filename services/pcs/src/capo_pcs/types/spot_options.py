@@ -16,26 +16,26 @@ class SpotOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SpotOptions) -> dict:
+def _serialize_aws_json_1_0(value: SpotOptions) -> dict:
     out: dict = {}
     if "allocation_strategy" in value:
         import capo_pcs.types.spot_allocation_strategy
 
         out["allocationStrategy"] = (
-            capo_pcs.types.spot_allocation_strategy.serialize_aws_json_1_0(
+            capo_pcs.types.spot_allocation_strategy._serialize_aws_json_1_0(
                 value["allocation_strategy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SpotOptions:
+def _deserialize_aws_json_1_0(data: dict) -> SpotOptions:
     out: SpotOptions = {}  # type: ignore[typeddict-item]
     if data.get("allocationStrategy") is not None:
         import capo_pcs.types.spot_allocation_strategy
 
         out["allocation_strategy"] = (
-            capo_pcs.types.spot_allocation_strategy.deserialize_aws_json_1_0(
+            capo_pcs.types.spot_allocation_strategy._deserialize_aws_json_1_0(
                 data["allocationStrategy"]
             )
         )

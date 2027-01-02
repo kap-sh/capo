@@ -18,7 +18,7 @@ class Statistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Statistics:
+def _deserialize_json(data: dict) -> Statistics:
     out: Statistics = {}  # type: ignore[typeddict-item]
     if data.get("approximateNumberOfObjectsToProcess") is not None:
         out["approximate_number_of_objects_to_process"] = float(

@@ -43,7 +43,7 @@ class AbWatermarkingVmaskProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbWatermarkingVmaskProfile) -> dict:
+def _serialize_json(value: AbWatermarkingVmaskProfile) -> dict:
     out: dict = {}
     if "embedding_frequency" in value:
         out["embeddingFrequency"] = (
@@ -59,7 +59,7 @@ def serialize_json(value: AbWatermarkingVmaskProfile) -> dict:
         import capo_medialive.types.ab_watermarking_frequency_mode
 
         out["frequencyMode"] = (
-            capo_medialive.types.ab_watermarking_frequency_mode.serialize_json(
+            capo_medialive.types.ab_watermarking_frequency_mode._serialize_json(
                 value["frequency_mode"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: AbWatermarkingVmaskProfile) -> dict:
         import capo_medialive.types.ab_watermarking_vmask_preset
 
         out["preset"] = (
-            capo_medialive.types.ab_watermarking_vmask_preset.serialize_json(
+            capo_medialive.types.ab_watermarking_vmask_preset._serialize_json(
                 value["preset"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: AbWatermarkingVmaskProfile) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AbWatermarkingVmaskProfile:
+def _deserialize_json(data: dict) -> AbWatermarkingVmaskProfile:
     out: AbWatermarkingVmaskProfile = {}  # type: ignore[typeddict-item]
     if data.get("embeddingFrequency") is not None:
         out["embedding_frequency"] = float(data["embeddingFrequency"])
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> AbWatermarkingVmaskProfile:
         import capo_medialive.types.ab_watermarking_frequency_mode
 
         out["frequency_mode"] = (
-            capo_medialive.types.ab_watermarking_frequency_mode.deserialize_json(
+            capo_medialive.types.ab_watermarking_frequency_mode._deserialize_json(
                 data["frequencyMode"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> AbWatermarkingVmaskProfile:
         import capo_medialive.types.ab_watermarking_vmask_preset
 
         out["preset"] = (
-            capo_medialive.types.ab_watermarking_vmask_preset.deserialize_json(
+            capo_medialive.types.ab_watermarking_vmask_preset._deserialize_json(
                 data["preset"]
             )
         )

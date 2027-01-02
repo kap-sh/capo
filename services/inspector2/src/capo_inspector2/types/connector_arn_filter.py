@@ -17,11 +17,11 @@ class ConnectorArnFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorArnFilter) -> dict:
+def _serialize_json(value: ConnectorArnFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.connector_arn_comparison
 
-    out["comparison"] = capo_inspector2.types.connector_arn_comparison.serialize_json(
+    out["comparison"] = capo_inspector2.types.connector_arn_comparison._serialize_json(
         value["comparison"]
     )
     out["value"] = value["value"]

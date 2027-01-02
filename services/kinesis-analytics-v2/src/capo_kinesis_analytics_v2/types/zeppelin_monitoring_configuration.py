@@ -14,11 +14,11 @@ class ZeppelinMonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ZeppelinMonitoringConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ZeppelinMonitoringConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis_analytics_v2.types.log_level
 
-    out["LogLevel"] = capo_kinesis_analytics_v2.types.log_level.serialize_aws_json_1_1(
+    out["LogLevel"] = capo_kinesis_analytics_v2.types.log_level._serialize_aws_json_1_1(
         value["log_level"]
     )
     return out

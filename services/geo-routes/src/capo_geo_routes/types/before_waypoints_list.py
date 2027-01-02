@@ -11,5 +11,5 @@ BeforeWaypointsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BeforeWaypointsList) -> list:
+def _serialize_json(value: BeforeWaypointsList) -> list:
     return list(value)

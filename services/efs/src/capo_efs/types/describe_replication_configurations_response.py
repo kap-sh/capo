@@ -19,13 +19,13 @@ class DescribeReplicationConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeReplicationConfigurationsResponse:
+def _deserialize_json(data: dict) -> DescribeReplicationConfigurationsResponse:
     out: DescribeReplicationConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replications") is not None:
         import capo_efs.types.replication_configuration_descriptions
 
         out["replications"] = (
-            capo_efs.types.replication_configuration_descriptions.deserialize_json(
+            capo_efs.types.replication_configuration_descriptions._deserialize_json(
                 data["Replications"]
             )
         )

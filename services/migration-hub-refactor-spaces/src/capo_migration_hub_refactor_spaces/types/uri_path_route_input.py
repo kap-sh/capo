@@ -31,7 +31,7 @@ class UriPathRouteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UriPathRouteInput) -> dict:
+def _serialize_json(value: UriPathRouteInput) -> dict:
     out: dict = {}
     out["SourcePath"] = value["source_path"]
     out["ActivationState"] = value["activation_state"]
@@ -39,7 +39,7 @@ def serialize_json(value: UriPathRouteInput) -> dict:
         import capo_migration_hub_refactor_spaces.types.http_methods
 
         out["Methods"] = (
-            capo_migration_hub_refactor_spaces.types.http_methods.serialize_json(
+            capo_migration_hub_refactor_spaces.types.http_methods._serialize_json(
                 value["methods"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UriPathRouteInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UriPathRouteInput:
+def _deserialize_json(data: dict) -> UriPathRouteInput:
     out: UriPathRouteInput = {}  # type: ignore[typeddict-item]
     if data.get("SourcePath") is not None:
         out["source_path"] = data["SourcePath"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> UriPathRouteInput:
         import capo_migration_hub_refactor_spaces.types.http_methods
 
         out["methods"] = (
-            capo_migration_hub_refactor_spaces.types.http_methods.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.http_methods._deserialize_json(
                 data["Methods"]
             )
         )

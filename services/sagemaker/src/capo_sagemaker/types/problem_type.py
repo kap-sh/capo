@@ -10,9 +10,9 @@ ProblemType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProblemType) -> str:
+def _serialize_aws_json_1_1(value: ProblemType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProblemType:
+def _deserialize_aws_json_1_1(data: str) -> ProblemType:
     return cast(ProblemType, data)

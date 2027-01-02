@@ -45,7 +45,7 @@ class DescribeEmailAddressResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEmailAddressResponse:
+def _deserialize_json(data: dict) -> DescribeEmailAddressResponse:
     out: DescribeEmailAddressResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmailAddressId") is not None:
         out["email_address_id"] = data["EmailAddressId"]
@@ -65,18 +65,18 @@ def deserialize_json(data: dict) -> DescribeEmailAddressResponse:
         import capo_connect.types.alias_configuration_list
 
         out["alias_configurations"] = (
-            capo_connect.types.alias_configuration_list.deserialize_json(
+            capo_connect.types.alias_configuration_list._deserialize_json(
                 data["AliasConfigurations"]
             )
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: DescribeEmailAddressResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeEmailAddressResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

@@ -16,7 +16,7 @@ class AwsIamConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamConfig) -> dict:
+def _serialize_json(value: AwsIamConfig) -> dict:
     out: dict = {}
     if "signing_region" in value:
         out["signingRegion"] = value["signing_region"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsIamConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamConfig:
+def _deserialize_json(data: dict) -> AwsIamConfig:
     out: AwsIamConfig = {}  # type: ignore[typeddict-item]
     if data.get("signingRegion") is not None:
         out["signing_region"] = data["signingRegion"]

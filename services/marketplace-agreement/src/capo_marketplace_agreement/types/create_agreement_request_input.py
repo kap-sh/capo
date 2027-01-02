@@ -44,19 +44,19 @@ class CreateAgreementRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateAgreementRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateAgreementRequestInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_marketplace_agreement.types.intent
 
-    out["intent"] = capo_marketplace_agreement.types.intent.serialize_aws_json_1_0(
+    out["intent"] = capo_marketplace_agreement.types.intent._serialize_aws_json_1_0(
         value["intent"]
     )
     import capo_marketplace_agreement.types.requested_term_list
 
     out["requestedTerms"] = (
-        capo_marketplace_agreement.types.requested_term_list.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.requested_term_list._serialize_aws_json_1_0(
             value["requested_terms"]
         )
     )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: CreateAgreementRequestInput) -> dict:
         import capo_marketplace_agreement.types.tax_configuration
 
         out["taxConfiguration"] = (
-            capo_marketplace_agreement.types.tax_configuration.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.tax_configuration._serialize_aws_json_1_0(
                 value["tax_configuration"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_0(value: CreateAgreementRequestInput) -> dict:
         import capo_marketplace_agreement.types.acceptor_contact
 
         out["acceptorContact"] = (
-            capo_marketplace_agreement.types.acceptor_contact.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.acceptor_contact._serialize_aws_json_1_0(
                 value["acceptor_contact"]
             )
         )
@@ -84,19 +84,19 @@ def serialize_aws_json_1_0(value: CreateAgreementRequestInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAgreementRequestInput) -> dict:
+def _serialize_cbor(value: CreateAgreementRequestInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_marketplace_agreement.types.intent
 
-    out["intent"] = capo_marketplace_agreement.types.intent.serialize_cbor(
+    out["intent"] = capo_marketplace_agreement.types.intent._serialize_cbor(
         value["intent"]
     )
     import capo_marketplace_agreement.types.requested_term_list
 
     out["requestedTerms"] = (
-        capo_marketplace_agreement.types.requested_term_list.serialize_cbor(
+        capo_marketplace_agreement.types.requested_term_list._serialize_cbor(
             value["requested_terms"]
         )
     )
@@ -108,7 +108,7 @@ def serialize_cbor(value: CreateAgreementRequestInput) -> dict:
         import capo_marketplace_agreement.types.tax_configuration
 
         out["taxConfiguration"] = (
-            capo_marketplace_agreement.types.tax_configuration.serialize_cbor(
+            capo_marketplace_agreement.types.tax_configuration._serialize_cbor(
                 value["tax_configuration"]
             )
         )
@@ -116,14 +116,14 @@ def serialize_cbor(value: CreateAgreementRequestInput) -> dict:
         import capo_marketplace_agreement.types.acceptor_contact
 
         out["acceptorContact"] = (
-            capo_marketplace_agreement.types.acceptor_contact.serialize_cbor(
+            capo_marketplace_agreement.types.acceptor_contact._serialize_cbor(
                 value["acceptor_contact"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAgreementRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAgreementRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "acceptor_contact" in value:
         out["acceptor_contact"] = "*** Sensitive Data Redacted ***"

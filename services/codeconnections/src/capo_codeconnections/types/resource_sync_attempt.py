@@ -30,13 +30,13 @@ class ResourceSyncAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
     out: ResourceSyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_codeconnections.types.resource_sync_event_list
 
         out["events"] = (
-            capo_codeconnections.types.resource_sync_event_list.deserialize_aws_json_1_0(
+            capo_codeconnections.types.resource_sync_event_list._deserialize_aws_json_1_0(
                 data["Events"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codeconnections.types.revision
 
         out["initial_revision"] = (
-            capo_codeconnections.types.revision.deserialize_aws_json_1_0(
+            capo_codeconnections.types.revision._deserialize_aws_json_1_0(
                 data["InitialRevision"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codeconnections.types.timestamp
 
         out["started_at"] = (
-            capo_codeconnections.types.timestamp.deserialize_aws_json_1_0(
+            capo_codeconnections.types.timestamp._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codeconnections.types.resource_sync_status
 
         out["status"] = (
-            capo_codeconnections.types.resource_sync_status.deserialize_aws_json_1_0(
+            capo_codeconnections.types.resource_sync_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_codeconnections.types.revision
 
         out["target_revision"] = (
-            capo_codeconnections.types.revision.deserialize_aws_json_1_0(
+            capo_codeconnections.types.revision._deserialize_aws_json_1_0(
                 data["TargetRevision"]
             )
         )
@@ -96,13 +96,13 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceSyncAttempt:
+def _deserialize_cbor(data: dict) -> ResourceSyncAttempt:
     out: ResourceSyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_codeconnections.types.resource_sync_event_list
 
         out["events"] = (
-            capo_codeconnections.types.resource_sync_event_list.deserialize_cbor(
+            capo_codeconnections.types.resource_sync_event_list._deserialize_cbor(
                 data["Events"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> ResourceSyncAttempt:
     if data.get("InitialRevision") is not None:
         import capo_codeconnections.types.revision
 
-        out["initial_revision"] = capo_codeconnections.types.revision.deserialize_cbor(
+        out["initial_revision"] = capo_codeconnections.types.revision._deserialize_cbor(
             data["InitialRevision"]
         )
     else:
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> ResourceSyncAttempt:
     if data.get("StartedAt") is not None:
         import capo_codeconnections.types.timestamp
 
-        out["started_at"] = capo_codeconnections.types.timestamp.deserialize_cbor(
+        out["started_at"] = capo_codeconnections.types.timestamp._deserialize_cbor(
             data["StartedAt"]
         )
     else:
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> ResourceSyncAttempt:
         import capo_codeconnections.types.resource_sync_status
 
         out["status"] = (
-            capo_codeconnections.types.resource_sync_status.deserialize_cbor(
+            capo_codeconnections.types.resource_sync_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> ResourceSyncAttempt:
     if data.get("TargetRevision") is not None:
         import capo_codeconnections.types.revision
 
-        out["target_revision"] = capo_codeconnections.types.revision.deserialize_cbor(
+        out["target_revision"] = capo_codeconnections.types.revision._deserialize_cbor(
             data["TargetRevision"]
         )
     else:

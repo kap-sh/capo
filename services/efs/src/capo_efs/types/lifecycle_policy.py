@@ -26,19 +26,19 @@ class LifecyclePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicy) -> dict:
+def _serialize_json(value: LifecyclePolicy) -> dict:
     out: dict = {}
     if "transition_to_ia" in value:
         import capo_efs.types.transition_to_ia_rules
 
-        out["TransitionToIA"] = capo_efs.types.transition_to_ia_rules.serialize_json(
+        out["TransitionToIA"] = capo_efs.types.transition_to_ia_rules._serialize_json(
             value["transition_to_ia"]
         )
     if "transition_to_primary_storage_class" in value:
         import capo_efs.types.transition_to_primary_storage_class_rules
 
         out["TransitionToPrimaryStorageClass"] = (
-            capo_efs.types.transition_to_primary_storage_class_rules.serialize_json(
+            capo_efs.types.transition_to_primary_storage_class_rules._serialize_json(
                 value["transition_to_primary_storage_class"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_json(value: LifecyclePolicy) -> dict:
         import capo_efs.types.transition_to_archive_rules
 
         out["TransitionToArchive"] = (
-            capo_efs.types.transition_to_archive_rules.serialize_json(
+            capo_efs.types.transition_to_archive_rules._serialize_json(
                 value["transition_to_archive"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicy:
+def _deserialize_json(data: dict) -> LifecyclePolicy:
     out: LifecyclePolicy = {}  # type: ignore[typeddict-item]
     if data.get("TransitionToIA") is not None:
         import capo_efs.types.transition_to_ia_rules
 
         out["transition_to_ia"] = (
-            capo_efs.types.transition_to_ia_rules.deserialize_json(
+            capo_efs.types.transition_to_ia_rules._deserialize_json(
                 data["TransitionToIA"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> LifecyclePolicy:
         import capo_efs.types.transition_to_primary_storage_class_rules
 
         out["transition_to_primary_storage_class"] = (
-            capo_efs.types.transition_to_primary_storage_class_rules.deserialize_json(
+            capo_efs.types.transition_to_primary_storage_class_rules._deserialize_json(
                 data["TransitionToPrimaryStorageClass"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> LifecyclePolicy:
         import capo_efs.types.transition_to_archive_rules
 
         out["transition_to_archive"] = (
-            capo_efs.types.transition_to_archive_rules.deserialize_json(
+            capo_efs.types.transition_to_archive_rules._deserialize_json(
                 data["TransitionToArchive"]
             )
         )

@@ -16,7 +16,7 @@ class InvokeAsyncRequest(TypedDict, closed=True):
     """<p>The JSON that you want to provide to your Lambda function as input.</p>"""
 
 
-def redact_sensitive(value: InvokeAsyncRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeAsyncRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invoke_args" in value:
         out["invoke_args"] = "*** Streaming Data Redacted ***"

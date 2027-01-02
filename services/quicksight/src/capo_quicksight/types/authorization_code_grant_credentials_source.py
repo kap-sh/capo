@@ -6,9 +6,9 @@ AuthorizationCodeGrantCredentialsSource: TypeAlias = Literal["PLAIN_CREDENTIALS"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationCodeGrantCredentialsSource) -> str:
+def _serialize_json(value: AuthorizationCodeGrantCredentialsSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuthorizationCodeGrantCredentialsSource:
+def _deserialize_json(data: str) -> AuthorizationCodeGrantCredentialsSource:
     return cast(AuthorizationCodeGrantCredentialsSource, data)

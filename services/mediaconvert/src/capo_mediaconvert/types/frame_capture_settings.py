@@ -30,7 +30,7 @@ class FrameCaptureSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameCaptureSettings) -> dict:
+def _serialize_json(value: FrameCaptureSettings) -> dict:
     out: dict = {}
     if "framerate_denominator" in value:
         out["framerateDenominator"] = value["framerate_denominator"]
@@ -43,7 +43,7 @@ def serialize_json(value: FrameCaptureSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FrameCaptureSettings:
+def _deserialize_json(data: dict) -> FrameCaptureSettings:
     out: FrameCaptureSettings = {}  # type: ignore[typeddict-item]
     if data.get("framerateDenominator") is not None:
         out["framerate_denominator"] = data["framerateDenominator"]

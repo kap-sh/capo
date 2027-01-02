@@ -20,12 +20,12 @@ class DescribeAccountSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAccountSubscriptionResponse:
+def _deserialize_json(data: dict) -> DescribeAccountSubscriptionResponse:
     out: DescribeAccountSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AccountInfo") is not None:
         import capo_quicksight.types.account_info
 
-        out["account_info"] = capo_quicksight.types.account_info.deserialize_json(
+        out["account_info"] = capo_quicksight.types.account_info._deserialize_json(
             data["AccountInfo"]
         )
     if data.get("RequestId") is not None:

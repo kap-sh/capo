@@ -9,9 +9,9 @@ RowLevelPermissionPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowLevelPermissionPolicy) -> str:
+def _serialize_json(value: RowLevelPermissionPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RowLevelPermissionPolicy:
+def _deserialize_json(data: str) -> RowLevelPermissionPolicy:
     return cast(RowLevelPermissionPolicy, data)

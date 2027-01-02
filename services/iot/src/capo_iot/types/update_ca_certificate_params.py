@@ -14,22 +14,22 @@ class UpdateCACertificateParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCACertificateParams) -> dict:
+def _serialize_json(value: UpdateCACertificateParams) -> dict:
     out: dict = {}
     import capo_iot.types.ca_certificate_update_action
 
-    out["action"] = capo_iot.types.ca_certificate_update_action.serialize_json(
+    out["action"] = capo_iot.types.ca_certificate_update_action._serialize_json(
         value["action"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCACertificateParams:
+def _deserialize_json(data: dict) -> UpdateCACertificateParams:
     out: UpdateCACertificateParams = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_iot.types.ca_certificate_update_action
 
-        out["action"] = capo_iot.types.ca_certificate_update_action.deserialize_json(
+        out["action"] = capo_iot.types.ca_certificate_update_action._deserialize_json(
             data["action"]
         )
     else:

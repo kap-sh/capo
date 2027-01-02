@@ -17,21 +17,23 @@ class ImportSecurityRequirementsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportSecurityRequirementsInput) -> dict:
+def _serialize_json(value: ImportSecurityRequirementsInput) -> dict:
     out: dict = {}
     out["packId"] = value["pack_id"]
     import capo_securityagent.types.import_source
 
-    out["input"] = capo_securityagent.types.import_source.serialize_json(value["input"])
+    out["input"] = capo_securityagent.types.import_source._serialize_json(
+        value["input"]
+    )
     return out
 
 
-def redact_sensitive(value: ImportSecurityRequirementsInput) -> dict[str, Any]:
+def _redact_sensitive(value: ImportSecurityRequirementsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         import capo_securityagent.types.import_source
 
-        out["input"] = capo_securityagent.types.import_source.redact_sensitive(
+        out["input"] = capo_securityagent.types.import_source._redact_sensitive(
             value["input"]
         )
     return out

@@ -21,7 +21,7 @@ class ServiceNowDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceNowDetail:
+def _deserialize_json(data: dict) -> ServiceNowDetail:
     out: ServiceNowDetail = {}  # type: ignore[typeddict-item]
     if data.get("InstanceName") is not None:
         out["instance_name"] = data["InstanceName"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ServiceNowDetail:
         import capo_securityhub.types.connector_auth_status
 
         out["auth_status"] = (
-            capo_securityhub.types.connector_auth_status.deserialize_json(
+            capo_securityhub.types.connector_auth_status._deserialize_json(
                 data["AuthStatus"]
             )
         )

@@ -19,12 +19,12 @@ class MessageStopEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageStopEvent:
+def _deserialize_json(data: dict) -> MessageStopEvent:
     out: MessageStopEvent = {}  # type: ignore[typeddict-item]
     if data.get("stopReason") is not None:
         import capo_bedrock_runtime.types.stop_reason
 
-        out["stop_reason"] = capo_bedrock_runtime.types.stop_reason.deserialize_json(
+        out["stop_reason"] = capo_bedrock_runtime.types.stop_reason._deserialize_json(
             data["stopReason"]
         )
     else:
@@ -38,10 +38,10 @@ def deserialize_json(data: dict) -> MessageStopEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> MessageStopEvent:
+def _deserialize_event_json(message: Message) -> MessageStopEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: MessageStopEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

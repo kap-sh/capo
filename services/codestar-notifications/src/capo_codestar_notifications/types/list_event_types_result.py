@@ -19,13 +19,13 @@ class ListEventTypesResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventTypesResult:
+def _deserialize_json(data: dict) -> ListEventTypesResult:
     out: ListEventTypesResult = {}  # type: ignore[typeddict-item]
     if data.get("EventTypes") is not None:
         import capo_codestar_notifications.types.event_type_batch
 
         out["event_types"] = (
-            capo_codestar_notifications.types.event_type_batch.deserialize_json(
+            capo_codestar_notifications.types.event_type_batch._deserialize_json(
                 data["EventTypes"]
             )
         )

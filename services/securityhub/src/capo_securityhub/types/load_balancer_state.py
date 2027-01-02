@@ -16,7 +16,7 @@ class LoadBalancerState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoadBalancerState) -> dict:
+def _serialize_json(value: LoadBalancerState) -> dict:
     out: dict = {}
     if "code" in value:
         out["Code"] = value["code"]
@@ -25,7 +25,7 @@ def serialize_json(value: LoadBalancerState) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoadBalancerState:
+def _deserialize_json(data: dict) -> LoadBalancerState:
     out: LoadBalancerState = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

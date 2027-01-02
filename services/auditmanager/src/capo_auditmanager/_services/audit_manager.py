@@ -295,7 +295,7 @@ class AuditManagerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AuditManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -367,7 +367,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateAssessmentReportEvidenceFolder"),
         )
@@ -421,7 +421,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAssociateAssessmentReportEvidence")
         )
         input_: capo_auditmanager.types.batch_associate_assessment_report_evidence_request.BatchAssociateAssessmentReportEvidenceRequest = {
@@ -478,7 +478,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.batch_create_delegation_by_assessment_request
 
-            return capo_auditmanager.types.batch_create_delegation_by_assessment_request.redact_sensitive(
+            return capo_auditmanager.types.batch_create_delegation_by_assessment_request._redact_sensitive(
                 input_
             )
 
@@ -487,11 +487,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.batch_create_delegation_by_assessment_response
 
-            return capo_auditmanager.types.batch_create_delegation_by_assessment_response.redact_sensitive(
+            return capo_auditmanager.types.batch_create_delegation_by_assessment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchCreateDelegationByAssessment",
@@ -552,11 +552,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.batch_delete_delegation_by_assessment_response
 
-            return capo_auditmanager.types.batch_delete_delegation_by_assessment_response.redact_sensitive(
+            return capo_auditmanager.types.batch_delete_delegation_by_assessment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchDeleteDelegationByAssessment", redact_output=_redact_output
@@ -612,7 +612,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDisassociateAssessmentReportEvidence"),
         )
@@ -675,7 +675,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.batch_import_evidence_to_assessment_control_request
 
-            return capo_auditmanager.types.batch_import_evidence_to_assessment_control_request.redact_sensitive(
+            return capo_auditmanager.types.batch_import_evidence_to_assessment_control_request._redact_sensitive(
                 input_
             )
 
@@ -684,11 +684,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.batch_import_evidence_to_assessment_control_response
 
-            return capo_auditmanager.types.batch_import_evidence_to_assessment_control_response.redact_sensitive(
+            return capo_auditmanager.types.batch_import_evidence_to_assessment_control_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchImportEvidenceToAssessmentControl",
@@ -764,7 +764,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_assessment_request
 
-            return capo_auditmanager.types.create_assessment_request.redact_sensitive(
+            return capo_auditmanager.types.create_assessment_request._redact_sensitive(
                 input_
             )
 
@@ -773,11 +773,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_assessment_response
 
-            return capo_auditmanager.types.create_assessment_response.redact_sensitive(
+            return capo_auditmanager.types.create_assessment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssessment",
@@ -856,7 +856,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_assessment_framework_request
 
-            return capo_auditmanager.types.create_assessment_framework_request.redact_sensitive(
+            return capo_auditmanager.types.create_assessment_framework_request._redact_sensitive(
                 input_
             )
 
@@ -865,11 +865,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_assessment_framework_response
 
-            return capo_auditmanager.types.create_assessment_framework_response.redact_sensitive(
+            return capo_auditmanager.types.create_assessment_framework_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssessmentFramework",
@@ -944,7 +944,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_assessment_report_request
 
-            return capo_auditmanager.types.create_assessment_report_request.redact_sensitive(
+            return capo_auditmanager.types.create_assessment_report_request._redact_sensitive(
                 input_
             )
 
@@ -953,11 +953,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_assessment_report_response
 
-            return capo_auditmanager.types.create_assessment_report_response.redact_sensitive(
+            return capo_auditmanager.types.create_assessment_report_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAssessmentReport",
@@ -1041,7 +1041,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_control_request
 
-            return capo_auditmanager.types.create_control_request.redact_sensitive(
+            return capo_auditmanager.types.create_control_request._redact_sensitive(
                 input_
             )
 
@@ -1050,11 +1050,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.create_control_response
 
-            return capo_auditmanager.types.create_control_response.redact_sensitive(
+            return capo_auditmanager.types.create_control_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateControl",
@@ -1118,7 +1118,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessment")
         )
         input_: capo_auditmanager.types.delete_assessment_request.DeleteAssessmentRequest = {
@@ -1166,7 +1166,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessmentFramework")
         )
         input_: capo_auditmanager.types.delete_assessment_framework_request.DeleteAssessmentFrameworkRequest = {
@@ -1216,7 +1216,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessmentFrameworkShare")
         )
         input_: capo_auditmanager.types.delete_assessment_framework_share_request.DeleteAssessmentFrameworkShareRequest = {
@@ -1267,7 +1267,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessmentReport")
         )
         input_: capo_auditmanager.types.delete_assessment_report_request.DeleteAssessmentReportRequest = {
@@ -1316,7 +1316,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteControl")
         )
         input_: capo_auditmanager.types.delete_control_request.DeleteControlRequest = {
@@ -1360,7 +1360,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterAccount")
         )
         input_: capo_auditmanager.types.deregister_account_request.DeregisterAccountRequest = {}
@@ -1408,7 +1408,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterOrganizationAdminAccount")
         )
         input_: capo_auditmanager.types.deregister_organization_admin_account_request.DeregisterOrganizationAdminAccountRequest = {}
@@ -1458,7 +1458,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateAssessmentReportEvidenceFolder"),
         )
@@ -1499,7 +1499,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountStatus")
         )
         input_: capo_auditmanager.types.get_account_status_request.GetAccountStatusRequest = {}
@@ -1550,11 +1550,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.get_assessment_response
 
-            return capo_auditmanager.types.get_assessment_response.redact_sensitive(
+            return capo_auditmanager.types.get_assessment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssessment", redact_output=_redact_output),
         )
@@ -1608,11 +1608,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.get_assessment_framework_response
 
-            return capo_auditmanager.types.get_assessment_framework_response.redact_sensitive(
+            return capo_auditmanager.types.get_assessment_framework_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssessmentFramework", redact_output=_redact_output),
         )
@@ -1663,7 +1663,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssessmentReportUrl")
         )
         input_: capo_auditmanager.types.get_assessment_report_url_request.GetAssessmentReportUrlRequest = {
@@ -1722,7 +1722,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChangeLogs")
         )
         input_: capo_auditmanager.types.get_change_logs_request.GetChangeLogsRequest = {
@@ -1811,9 +1811,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.get_control_response
 
-            return capo_auditmanager.types.get_control_response.redact_sensitive(output)
+            return capo_auditmanager.types.get_control_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetControl", redact_output=_redact_output),
         )
@@ -1868,11 +1870,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.get_delegations_response
 
-            return capo_auditmanager.types.get_delegations_response.redact_sensitive(
+            return capo_auditmanager.types.get_delegations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDelegations", redact_output=_redact_output),
         )
@@ -1949,7 +1951,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvidence")
         )
         input_: capo_auditmanager.types.get_evidence_request.GetEvidenceRequest = {
@@ -2008,7 +2010,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvidenceByEvidenceFolder")
         )
         input_: capo_auditmanager.types.get_evidence_by_evidence_folder_request.GetEvidenceByEvidenceFolderRequest = {
@@ -2093,11 +2095,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.get_evidence_file_upload_url_request
 
-            return capo_auditmanager.types.get_evidence_file_upload_url_request.redact_sensitive(
+            return capo_auditmanager.types.get_evidence_file_upload_url_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEvidenceFileUploadUrl", redact_input=_redact_input),
         )
@@ -2152,7 +2154,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvidenceFolder")
         )
         input_: capo_auditmanager.types.get_evidence_folder_request.GetEvidenceFolderRequest = {
@@ -2206,7 +2208,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvidenceFoldersByAssessment")
         )
         input_: capo_auditmanager.types.get_evidence_folders_by_assessment_request.GetEvidenceFoldersByAssessmentRequest = {
@@ -2288,7 +2290,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvidenceFoldersByAssessmentControl")
         )
         input_: capo_auditmanager.types.get_evidence_folders_by_assessment_control_request.GetEvidenceFoldersByAssessmentControlRequest = {
@@ -2360,7 +2362,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsights")
         )
         input_: capo_auditmanager.types.get_insights_request.GetInsightsRequest = {}
@@ -2406,7 +2408,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInsightsByAssessment")
         )
         input_: capo_auditmanager.types.get_insights_by_assessment_request.GetInsightsByAssessmentRequest = {
@@ -2448,7 +2450,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOrganizationAdminAccount")
         )
         input_: capo_auditmanager.types.get_organization_admin_account_request.GetOrganizationAdminAccountRequest = {}
@@ -2487,7 +2489,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServicesInScope")
         )
         input_: capo_auditmanager.types.get_services_in_scope_request.GetServicesInScopeRequest = {}
@@ -2536,11 +2538,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.get_settings_response
 
-            return capo_auditmanager.types.get_settings_response.redact_sensitive(
+            return capo_auditmanager.types.get_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSettings", redact_output=_redact_output),
         )
@@ -2595,7 +2597,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssessmentControlInsightsByControlDomain"),
         )
@@ -2681,11 +2683,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.list_assessment_frameworks_response
 
-            return capo_auditmanager.types.list_assessment_frameworks_response.redact_sensitive(
+            return capo_auditmanager.types.list_assessment_frameworks_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssessmentFrameworks", redact_output=_redact_output),
         )
@@ -2768,11 +2770,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.list_assessment_framework_share_requests_response
 
-            return capo_auditmanager.types.list_assessment_framework_share_requests_response.redact_sensitive(
+            return capo_auditmanager.types.list_assessment_framework_share_requests_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAssessmentFrameworkShareRequests", redact_output=_redact_output
@@ -2855,11 +2857,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.list_assessment_reports_response
 
-            return capo_auditmanager.types.list_assessment_reports_response.redact_sensitive(
+            return capo_auditmanager.types.list_assessment_reports_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssessmentReports", redact_output=_redact_output),
         )
@@ -2940,11 +2942,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.list_assessments_response
 
-            return capo_auditmanager.types.list_assessments_response.redact_sensitive(
+            return capo_auditmanager.types.list_assessments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAssessments", redact_output=_redact_output),
         )
@@ -3023,7 +3025,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlDomainInsights")
         )
         input_: capo_auditmanager.types.list_control_domain_insights_request.ListControlDomainInsightsRequest = {}
@@ -3097,7 +3099,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlDomainInsightsByAssessment")
         )
         input_: capo_auditmanager.types.list_control_domain_insights_by_assessment_request.ListControlDomainInsightsByAssessmentRequest = {
@@ -3175,7 +3177,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlInsightsByControlDomain")
         )
         input_: capo_auditmanager.types.list_control_insights_by_control_domain_request.ListControlInsightsByControlDomainRequest = {
@@ -3256,7 +3258,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControls")
         )
         input_: capo_auditmanager.types.list_controls_request.ListControlsRequest = {
@@ -3341,7 +3343,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeywordsForDataSource")
         )
         input_: capo_auditmanager.types.list_keywords_for_data_source_request.ListKeywordsForDataSourceRequest = {
@@ -3423,11 +3425,13 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.list_notifications_response
 
-            return capo_auditmanager.types.list_notifications_response.redact_sensitive(
-                output
+            return (
+                capo_auditmanager.types.list_notifications_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListNotifications", redact_output=_redact_output),
         )
@@ -3497,7 +3501,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_auditmanager.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3550,7 +3554,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterAccount")
         )
         input_: capo_auditmanager.types.register_account_request.RegisterAccountRequest = {}
@@ -3601,7 +3605,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterOrganizationAdminAccount")
         )
         input_: capo_auditmanager.types.register_organization_admin_account_request.RegisterOrganizationAdminAccountRequest = {
@@ -3662,11 +3666,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.start_assessment_framework_share_response
 
-            return capo_auditmanager.types.start_assessment_framework_share_response.redact_sensitive(
+            return capo_auditmanager.types.start_assessment_framework_share_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartAssessmentFrameworkShare", redact_output=_redact_output
@@ -3722,7 +3726,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_auditmanager.types.tag_resource_request.TagResourceRequest = {
@@ -3772,7 +3776,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_auditmanager.types.untag_resource_request.UntagResourceRequest = {
@@ -3844,7 +3848,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_request
 
-            return capo_auditmanager.types.update_assessment_request.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_request._redact_sensitive(
                 input_
             )
 
@@ -3853,11 +3857,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_response
 
-            return capo_auditmanager.types.update_assessment_response.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssessment",
@@ -3936,7 +3940,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_control_request
 
-            return capo_auditmanager.types.update_assessment_control_request.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_control_request._redact_sensitive(
                 input_
             )
 
@@ -3945,11 +3949,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_control_response
 
-            return capo_auditmanager.types.update_assessment_control_response.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_control_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssessmentControl",
@@ -4019,7 +4023,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_control_set_status_request
 
-            return capo_auditmanager.types.update_assessment_control_set_status_request.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_control_set_status_request._redact_sensitive(
                 input_
             )
 
@@ -4028,11 +4032,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_control_set_status_response
 
-            return capo_auditmanager.types.update_assessment_control_set_status_response.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_control_set_status_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssessmentControlSetStatus",
@@ -4106,7 +4110,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_framework_request
 
-            return capo_auditmanager.types.update_assessment_framework_request.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_framework_request._redact_sensitive(
                 input_
             )
 
@@ -4115,11 +4119,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_framework_response
 
-            return capo_auditmanager.types.update_assessment_framework_response.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_framework_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssessmentFramework",
@@ -4188,11 +4192,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_framework_share_response
 
-            return capo_auditmanager.types.update_assessment_framework_share_response.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_framework_share_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAssessmentFrameworkShare", redact_output=_redact_output
@@ -4253,11 +4257,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_assessment_status_response
 
-            return capo_auditmanager.types.update_assessment_status_response.redact_sensitive(
+            return capo_auditmanager.types.update_assessment_status_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAssessmentStatus", redact_output=_redact_output),
         )
@@ -4332,7 +4336,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_control_request
 
-            return capo_auditmanager.types.update_control_request.redact_sensitive(
+            return capo_auditmanager.types.update_control_request._redact_sensitive(
                 input_
             )
 
@@ -4341,11 +4345,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_control_response
 
-            return capo_auditmanager.types.update_control_response.redact_sensitive(
+            return capo_auditmanager.types.update_control_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateControl",
@@ -4432,7 +4436,7 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_settings_request
 
-            return capo_auditmanager.types.update_settings_request.redact_sensitive(
+            return capo_auditmanager.types.update_settings_request._redact_sensitive(
                 input_
             )
 
@@ -4441,11 +4445,11 @@ class AuditManagerClient:
         ) -> dict[str, Any]:
             import capo_auditmanager.types.update_settings_response
 
-            return capo_auditmanager.types.update_settings_response.redact_sensitive(
+            return capo_auditmanager.types.update_settings_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSettings",
@@ -4512,7 +4516,7 @@ class AuditManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateAssessmentReportIntegrity")
         )
         input_: capo_auditmanager.types.validate_assessment_report_integrity_request.ValidateAssessmentReportIntegrityRequest = {

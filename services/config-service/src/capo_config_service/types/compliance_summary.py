@@ -23,13 +23,13 @@ class ComplianceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComplianceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceSummary:
     out: ComplianceSummary = {}  # type: ignore[typeddict-item]
     if data.get("CompliantResourceCount") is not None:
         import capo_config_service.types.compliance_contributor_count
 
         out["compliant_resource_count"] = (
-            capo_config_service.types.compliance_contributor_count.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_contributor_count._deserialize_aws_json_1_1(
                 data["CompliantResourceCount"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceSummary:
         import capo_config_service.types.compliance_contributor_count
 
         out["non_compliant_resource_count"] = (
-            capo_config_service.types.compliance_contributor_count.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_contributor_count._deserialize_aws_json_1_1(
                 data["NonCompliantResourceCount"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComplianceSummary:
         import capo_config_service.types.date
 
         out["compliance_summary_timestamp"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["ComplianceSummaryTimestamp"]
             )
         )

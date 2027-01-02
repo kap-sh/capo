@@ -11,7 +11,7 @@ BatchGetOfferResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetOfferResultList:
+def _deserialize_json(data: list) -> BatchGetOfferResultList:
     import capo_marketplace_discovery.types.get_offer_result
 
     out: BatchGetOfferResultList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchGetOfferResultList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.get_offer_result.deserialize_json(item)
+            capo_marketplace_discovery.types.get_offer_result._deserialize_json(item)
         )
     return out

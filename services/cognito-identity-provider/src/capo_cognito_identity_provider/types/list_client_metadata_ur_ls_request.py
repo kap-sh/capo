@@ -31,7 +31,7 @@ class ListClientMetadataURLsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListClientMetadataURLsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListClientMetadataURLsRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["CIMDPolicyId"] = value["cimd_policy_id"]

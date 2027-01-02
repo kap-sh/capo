@@ -21,14 +21,14 @@ class DescribeDataGroupRestoreWindowsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDataGroupRestoreWindowsResponse:
+def _deserialize_query(el: Element) -> DescribeDataGroupRestoreWindowsResponse:
     out: DescribeDataGroupRestoreWindowsResponse = {}  # type: ignore[typeddict-item]
     child_data_group_restore_windows = el.find("DataGroupRestoreWindows")
     if child_data_group_restore_windows is not None:
         import capo_rds.types.data_group_restore_window_list
 
         out["data_group_restore_windows"] = (
-            capo_rds.types.data_group_restore_window_list.deserialize_query(
+            capo_rds.types.data_group_restore_window_list._deserialize_query(
                 child_data_group_restore_windows
             )
         )

@@ -21,27 +21,27 @@ class GetDistributionConfigResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetDistributionConfigResult:
+def _deserialize_xml(el: Element) -> GetDistributionConfigResult:
     out: GetDistributionConfigResult = {}  # type: ignore[typeddict-item]
     child_distribution_config = el.find("DistributionConfig")
     if child_distribution_config is not None:
         import capo_cloudfront.types.distribution_config
 
         out["distribution_config"] = (
-            capo_cloudfront.types.distribution_config.deserialize_xml(
+            capo_cloudfront.types.distribution_config._deserialize_xml(
                 child_distribution_config
             )
         )
     return out
 
 
-def redact_sensitive(value: GetDistributionConfigResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetDistributionConfigResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distribution_config" in value:
         import capo_cloudfront.types.distribution_config
 
         out["distribution_config"] = (
-            capo_cloudfront.types.distribution_config.redact_sensitive(
+            capo_cloudfront.types.distribution_config._redact_sensitive(
                 value["distribution_config"]
             )
         )

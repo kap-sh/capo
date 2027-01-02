@@ -25,7 +25,7 @@ class PutAnomalyDetectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutAnomalyDetectorResponse:
+def _deserialize_json(data: dict) -> PutAnomalyDetectorResponse:
     out: PutAnomalyDetectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("anomalyDetectorId") is not None:
         out["anomaly_detector_id"] = data["anomalyDetectorId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> PutAnomalyDetectorResponse:
     if data.get("status") is not None:
         import capo_amp.types.anomaly_detector_status
 
-        out["status"] = capo_amp.types.anomaly_detector_status.deserialize_json(
+        out["status"] = capo_amp.types.anomaly_detector_status._deserialize_json(
             data["status"]
         )
     else:
@@ -46,5 +46,5 @@ def deserialize_json(data: dict) -> PutAnomalyDetectorResponse:
     if data.get("tags") is not None:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amp.types.tag_map._deserialize_json(data["tags"])
     return out

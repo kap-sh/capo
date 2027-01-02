@@ -16,7 +16,7 @@ class StopLabelingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopLabelingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopLabelingJobRequest) -> dict:
     out: dict = {}
     if "labeling_job_name" in value:
         out["LabelingJobName"] = value["labeling_job_name"]

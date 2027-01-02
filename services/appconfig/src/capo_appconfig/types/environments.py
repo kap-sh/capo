@@ -17,12 +17,12 @@ class Environments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Environments:
+def _deserialize_json(data: dict) -> Environments:
     out: Environments = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_appconfig.types.environment_list
 
-        out["items"] = capo_appconfig.types.environment_list.deserialize_json(
+        out["items"] = capo_appconfig.types.environment_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

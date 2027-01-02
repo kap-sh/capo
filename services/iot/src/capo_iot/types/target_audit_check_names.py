@@ -11,9 +11,9 @@ TargetAuditCheckNames: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetAuditCheckNames) -> list:
+def _serialize_json(value: TargetAuditCheckNames) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TargetAuditCheckNames:
+def _deserialize_json(data: list) -> TargetAuditCheckNames:
     return [item for item in data if item is not None]

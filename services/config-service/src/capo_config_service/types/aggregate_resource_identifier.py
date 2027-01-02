@@ -26,7 +26,7 @@ class AggregateResourceIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregateResourceIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: AggregateResourceIdentifier) -> dict:
     out: dict = {}
     out["SourceAccountId"] = value["source_account_id"]
     out["SourceRegion"] = value["source_region"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: AggregateResourceIdentifier) -> dict:
     import capo_config_service.types.resource_type
 
     out["ResourceType"] = (
-        capo_config_service.types.resource_type.serialize_aws_json_1_1(
+        capo_config_service.types.resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: AggregateResourceIdentifier) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AggregateResourceIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> AggregateResourceIdentifier:
     out: AggregateResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("SourceAccountId") is not None:
         out["source_account_id"] = data["SourceAccountId"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregateResourceIdentifier:
         import capo_config_service.types.resource_type
 
         out["resource_type"] = (
-            capo_config_service.types.resource_type.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )

@@ -28,7 +28,7 @@ class UpdateRepositoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRepositoryRequest) -> dict:
+def _serialize_json(value: UpdateRepositoryRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateRepositoryRequest) -> dict:
         import capo_codeartifact.types.upstream_repository_list
 
         out["upstreams"] = (
-            capo_codeartifact.types.upstream_repository_list.serialize_json(
+            capo_codeartifact.types.upstream_repository_list._serialize_json(
                 value["upstreams"]
             )
         )

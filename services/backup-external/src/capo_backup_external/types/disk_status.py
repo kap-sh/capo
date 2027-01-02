@@ -9,5 +9,5 @@ DiskStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DiskStatus:
+def _deserialize_json(data: str) -> DiskStatus:
     return cast(DiskStatus, data)

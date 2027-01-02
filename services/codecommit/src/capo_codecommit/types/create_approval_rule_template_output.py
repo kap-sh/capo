@@ -18,13 +18,13 @@ class CreateApprovalRuleTemplateOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateApprovalRuleTemplateOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateApprovalRuleTemplateOutput:
     out: CreateApprovalRuleTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("approvalRuleTemplate") is not None:
         import capo_codecommit.types.approval_rule_template
 
         out["approval_rule_template"] = (
-            capo_codecommit.types.approval_rule_template.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_rule_template._deserialize_aws_json_1_1(
                 data["approvalRuleTemplate"]
             )
         )

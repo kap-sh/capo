@@ -17,12 +17,12 @@ class RecordsEvent(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RecordsEvent:
+def _deserialize_xml(el: Element) -> RecordsEvent:
     out: RecordsEvent = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_xml(message: Message) -> RecordsEvent:
+def _deserialize_event_xml(message: Message) -> RecordsEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: RecordsEvent = {}  # type: ignore[typeddict-item]

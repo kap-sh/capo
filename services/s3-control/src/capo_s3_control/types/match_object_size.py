@@ -18,13 +18,13 @@ class MatchObjectSize(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MatchObjectSize, parent: Element, tag: str) -> None:
+def _serialize_xml(value: MatchObjectSize, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "BytesGreaterThan").text = str(value.get("bytes_greater_than", 0))
     SubElement(el, "BytesLessThan").text = str(value.get("bytes_less_than", 0))
 
 
-def deserialize_xml(el: Element) -> MatchObjectSize:
+def _deserialize_xml(el: Element) -> MatchObjectSize:
     out: MatchObjectSize = {}  # type: ignore[typeddict-item]
     child_bytes_greater_than = el.find("BytesGreaterThan")
     if child_bytes_greater_than is not None:

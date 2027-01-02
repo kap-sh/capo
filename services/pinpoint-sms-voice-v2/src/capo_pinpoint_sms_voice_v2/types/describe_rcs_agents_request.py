@@ -30,13 +30,13 @@ class DescribeRcsAgentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRcsAgentsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRcsAgentsRequest) -> dict:
     out: dict = {}
     if "rcs_agent_ids" in value:
         import capo_pinpoint_sms_voice_v2.types.rcs_agent_id_list
 
         out["RcsAgentIds"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_agent_id_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_agent_id_list._serialize_aws_json_1_0(
                 value["rcs_agent_ids"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: DescribeRcsAgentsRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_agent_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_agent_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_agent_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

@@ -25,7 +25,7 @@ class ListConnectionsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
     out: dict = {}
     if "host_arn_filter" in value:
         out["HostArnFilter"] = value["host_arn_filter"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
         import capo_codeconnections.types.provider_type
 
         out["ProviderTypeFilter"] = (
-            capo_codeconnections.types.provider_type.serialize_aws_json_1_0(
+            capo_codeconnections.types.provider_type._serialize_aws_json_1_0(
                 value["provider_type_filter"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ListConnectionsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListConnectionsInput) -> dict:
+def _serialize_cbor(value: ListConnectionsInput) -> dict:
     out: dict = {}
     if "host_arn_filter" in value:
         out["HostArnFilter"] = value["host_arn_filter"]
@@ -53,7 +53,7 @@ def serialize_cbor(value: ListConnectionsInput) -> dict:
         import capo_codeconnections.types.provider_type
 
         out["ProviderTypeFilter"] = (
-            capo_codeconnections.types.provider_type.serialize_cbor(
+            capo_codeconnections.types.provider_type._serialize_cbor(
                 value["provider_type_filter"]
             )
         )

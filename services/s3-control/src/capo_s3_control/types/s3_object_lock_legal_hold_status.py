@@ -11,19 +11,19 @@ S3ObjectLockLegalHoldStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: S3ObjectLockLegalHoldStatus) -> str:
+def _to_xml_text(value: S3ObjectLockLegalHoldStatus) -> str:
     return value
 
 
-def from_xml_text(text: str) -> S3ObjectLockLegalHoldStatus:
+def _from_xml_text(text: str) -> S3ObjectLockLegalHoldStatus:
     return cast(S3ObjectLockLegalHoldStatus, text)
 
 
-def serialize_xml(
+def _serialize_xml(
     value: S3ObjectLockLegalHoldStatus, parent: Element, tag: str
 ) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> S3ObjectLockLegalHoldStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> S3ObjectLockLegalHoldStatus:
+    return _from_xml_text(el.text or "")

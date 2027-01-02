@@ -11,21 +11,21 @@ AgenticRetrieveWarningList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgenticRetrieveWarningList:
+def _deserialize_cbor(data: list) -> AgenticRetrieveWarningList:
     import capo_context.types.agentic_retrieve_warning
 
     out: AgenticRetrieveWarningList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.agentic_retrieve_warning.deserialize_cbor(item))
+        out.append(capo_context.types.agentic_retrieve_warning._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveWarningList) -> list[Any]:
+def _redact_sensitive(value: AgenticRetrieveWarningList) -> list[Any]:
     import capo_context.types.agentic_retrieve_warning
 
     return [
-        capo_context.types.agentic_retrieve_warning.redact_sensitive(item)
+        capo_context.types.agentic_retrieve_warning._redact_sensitive(item)
         for item in value
     ]

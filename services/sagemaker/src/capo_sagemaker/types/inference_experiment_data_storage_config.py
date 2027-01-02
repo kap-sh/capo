@@ -21,7 +21,7 @@ class InferenceExperimentDataStorageConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceExperimentDataStorageConfig) -> dict:
+def _serialize_aws_json_1_1(value: InferenceExperimentDataStorageConfig) -> dict:
     out: dict = {}
     if "destination" in value:
         out["Destination"] = value["destination"]
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: InferenceExperimentDataStorageConfig) -> dict:
         import capo_sagemaker.types.capture_content_type_header
 
         out["ContentType"] = (
-            capo_sagemaker.types.capture_content_type_header.serialize_aws_json_1_1(
+            capo_sagemaker.types.capture_content_type_header._serialize_aws_json_1_1(
                 value["content_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentDataStorageConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceExperimentDataStorageConfig:
     out: InferenceExperimentDataStorageConfig = {}  # type: ignore[typeddict-item]
     if data.get("Destination") is not None:
         out["destination"] = data["Destination"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentDataStorageConfig
         import capo_sagemaker.types.capture_content_type_header
 
         out["content_type"] = (
-            capo_sagemaker.types.capture_content_type_header.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capture_content_type_header._deserialize_aws_json_1_1(
                 data["ContentType"]
             )
         )

@@ -29,7 +29,7 @@ class TestTemplateVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestTemplateVersionSummary:
+def _deserialize_json(data: dict) -> TestTemplateVersionSummary:
     out: TestTemplateVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("testTemplateArn") is not None:
         out["test_template_arn"] = data["testTemplateArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> TestTemplateVersionSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["version_created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["versionCreatedAt"]
             )
         )

@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchStreamingDistribution":
-            raise capo_cloudfront.errors.no_such_streaming_distribution.NoSuchStreamingDistribution.from_xml(
+            raise capo_cloudfront.errors.no_such_streaming_distribution.NoSuchStreamingDistribution._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     out: capo_cloudfront.types.get_streaming_distribution_config_result.GetStreamingDistributionConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["streaming_distribution_config"] = (
-            capo_cloudfront.types.streaming_distribution_config.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution_config._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -79,7 +79,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_streaming_distribution_config_result.GetStreamingDistributionConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["streaming_distribution_config"] = (
-            capo_cloudfront.types.streaming_distribution_config.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution_config._deserialize_xml(
                 fromstring(payload)
             )
         )

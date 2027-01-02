@@ -54,7 +54,7 @@ CitationLocation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CitationLocation) -> dict:
+def _serialize_json(value: CitationLocation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CitationLocation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -63,13 +63,13 @@ def serialize_json(value: CitationLocation) -> dict:
         import capo_bedrock_runtime.types.web_location
 
         return {
-            "web": capo_bedrock_runtime.types.web_location.serialize_json(value["web"])
+            "web": capo_bedrock_runtime.types.web_location._serialize_json(value["web"])
         }
     elif "documentChar" in value:
         import capo_bedrock_runtime.types.document_char_location
 
         return {
-            "documentChar": capo_bedrock_runtime.types.document_char_location.serialize_json(
+            "documentChar": capo_bedrock_runtime.types.document_char_location._serialize_json(
                 value["documentChar"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: CitationLocation) -> dict:
         import capo_bedrock_runtime.types.document_page_location
 
         return {
-            "documentPage": capo_bedrock_runtime.types.document_page_location.serialize_json(
+            "documentPage": capo_bedrock_runtime.types.document_page_location._serialize_json(
                 value["documentPage"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: CitationLocation) -> dict:
         import capo_bedrock_runtime.types.document_chunk_location
 
         return {
-            "documentChunk": capo_bedrock_runtime.types.document_chunk_location.serialize_json(
+            "documentChunk": capo_bedrock_runtime.types.document_chunk_location._serialize_json(
                 value["documentChunk"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: CitationLocation) -> dict:
         import capo_bedrock_runtime.types.search_result_location
 
         return {
-            "searchResultLocation": capo_bedrock_runtime.types.search_result_location.serialize_json(
+            "searchResultLocation": capo_bedrock_runtime.types.search_result_location._serialize_json(
                 value["searchResultLocation"]
             )
         }
@@ -101,18 +101,20 @@ def serialize_json(value: CitationLocation) -> dict:
         raise SerializationError("CitationLocation: no variant present")
 
 
-def deserialize_json(data: dict) -> CitationLocation:
+def _deserialize_json(data: dict) -> CitationLocation:
     if data.get("web") is not None:
         import capo_bedrock_runtime.types.web_location
 
         return {
-            "web": capo_bedrock_runtime.types.web_location.deserialize_json(data["web"])
+            "web": capo_bedrock_runtime.types.web_location._deserialize_json(
+                data["web"]
+            )
         }
     elif data.get("documentChar") is not None:
         import capo_bedrock_runtime.types.document_char_location
 
         return {
-            "documentChar": capo_bedrock_runtime.types.document_char_location.deserialize_json(
+            "documentChar": capo_bedrock_runtime.types.document_char_location._deserialize_json(
                 data["documentChar"]
             )
         }
@@ -120,7 +122,7 @@ def deserialize_json(data: dict) -> CitationLocation:
         import capo_bedrock_runtime.types.document_page_location
 
         return {
-            "documentPage": capo_bedrock_runtime.types.document_page_location.deserialize_json(
+            "documentPage": capo_bedrock_runtime.types.document_page_location._deserialize_json(
                 data["documentPage"]
             )
         }
@@ -128,7 +130,7 @@ def deserialize_json(data: dict) -> CitationLocation:
         import capo_bedrock_runtime.types.document_chunk_location
 
         return {
-            "documentChunk": capo_bedrock_runtime.types.document_chunk_location.deserialize_json(
+            "documentChunk": capo_bedrock_runtime.types.document_chunk_location._deserialize_json(
                 data["documentChunk"]
             )
         }
@@ -136,7 +138,7 @@ def deserialize_json(data: dict) -> CitationLocation:
         import capo_bedrock_runtime.types.search_result_location
 
         return {
-            "searchResultLocation": capo_bedrock_runtime.types.search_result_location.deserialize_json(
+            "searchResultLocation": capo_bedrock_runtime.types.search_result_location._deserialize_json(
                 data["searchResultLocation"]
             )
         }

@@ -17,16 +17,16 @@ class GenerationSortBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationSortBy) -> dict:
+def _serialize_json(value: GenerationSortBy) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.generation_sort_by_attribute
 
     out["attribute"] = (
-        capo_lex_models_v2.types.generation_sort_by_attribute.serialize_json(
+        capo_lex_models_v2.types.generation_sort_by_attribute._serialize_json(
             value["attribute"]
         )
     )
     import capo_lex_models_v2.types.sort_order
 
-    out["order"] = capo_lex_models_v2.types.sort_order.serialize_json(value["order"])
+    out["order"] = capo_lex_models_v2.types.sort_order._serialize_json(value["order"])
     return out

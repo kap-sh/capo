@@ -17,13 +17,13 @@ class ListAvailablePhoneNumbersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAvailablePhoneNumbersResult:
+def _deserialize_aws_json_1_0(data: dict) -> ListAvailablePhoneNumbersResult:
     out: ListAvailablePhoneNumbersResult = {}  # type: ignore[typeddict-item]
     if data.get("AvailablePhoneNumbers") is not None:
         import capo_pinpoint_sms_voice_v2.types.available_phone_number_list
 
         out["available_phone_numbers"] = (
-            capo_pinpoint_sms_voice_v2.types.available_phone_number_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.available_phone_number_list._deserialize_aws_json_1_0(
                 data["AvailablePhoneNumbers"]
             )
         )

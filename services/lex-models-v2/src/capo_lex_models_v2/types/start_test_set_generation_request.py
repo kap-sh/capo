@@ -31,7 +31,7 @@ class StartTestSetGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTestSetGenerationRequest) -> dict:
+def _serialize_json(value: StartTestSetGenerationRequest) -> dict:
     out: dict = {}
     out["testSetName"] = value["test_set_name"]
     if "description" in value:
@@ -39,14 +39,14 @@ def serialize_json(value: StartTestSetGenerationRequest) -> dict:
     import capo_lex_models_v2.types.test_set_storage_location
 
     out["storageLocation"] = (
-        capo_lex_models_v2.types.test_set_storage_location.serialize_json(
+        capo_lex_models_v2.types.test_set_storage_location._serialize_json(
             value["storage_location"]
         )
     )
     import capo_lex_models_v2.types.test_set_generation_data_source
 
     out["generationDataSource"] = (
-        capo_lex_models_v2.types.test_set_generation_data_source.serialize_json(
+        capo_lex_models_v2.types.test_set_generation_data_source._serialize_json(
             value["generation_data_source"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_json(value: StartTestSetGenerationRequest) -> dict:
     if "test_set_tags" in value:
         import capo_lex_models_v2.types.tag_map
 
-        out["testSetTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
+        out["testSetTags"] = capo_lex_models_v2.types.tag_map._serialize_json(
             value["test_set_tags"]
         )
     return out

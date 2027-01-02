@@ -25,7 +25,7 @@ class UpdateAdapterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAdapterRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     if "description" in value:
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: UpdateAdapterRequest) -> dict:
     if "auto_update" in value:
         import capo_textract.types.auto_update
 
-        out["AutoUpdate"] = capo_textract.types.auto_update.serialize_aws_json_1_1(
+        out["AutoUpdate"] = capo_textract.types.auto_update._serialize_aws_json_1_1(
             value["auto_update"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAdapterRequest) -> dict:
+def _serialize_cbor(value: UpdateAdapterRequest) -> dict:
     out: dict = {}
     out["AdapterId"] = value["adapter_id"]
     if "description" in value:
@@ -52,7 +52,7 @@ def serialize_cbor(value: UpdateAdapterRequest) -> dict:
     if "auto_update" in value:
         import capo_textract.types.auto_update
 
-        out["AutoUpdate"] = capo_textract.types.auto_update.serialize_cbor(
+        out["AutoUpdate"] = capo_textract.types.auto_update._serialize_cbor(
             value["auto_update"]
         )
     return out

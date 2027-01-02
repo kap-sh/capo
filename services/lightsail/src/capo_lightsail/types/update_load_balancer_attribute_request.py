@@ -22,13 +22,13 @@ class UpdateLoadBalancerAttributeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLoadBalancerAttributeRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLoadBalancerAttributeRequest) -> dict:
     out: dict = {}
     out["loadBalancerName"] = value["load_balancer_name"]
     import capo_lightsail.types.load_balancer_attribute_name
 
     out["attributeName"] = (
-        capo_lightsail.types.load_balancer_attribute_name.serialize_aws_json_1_1(
+        capo_lightsail.types.load_balancer_attribute_name._serialize_aws_json_1_1(
             value["attribute_name"]
         )
     )

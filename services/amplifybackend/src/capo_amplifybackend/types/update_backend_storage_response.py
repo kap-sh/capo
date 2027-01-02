@@ -20,7 +20,7 @@ class UpdateBackendStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBackendStorageResponse:
+def _deserialize_json(data: dict) -> UpdateBackendStorageResponse:
     out: UpdateBackendStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

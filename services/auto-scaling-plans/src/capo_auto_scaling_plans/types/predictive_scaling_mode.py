@@ -9,9 +9,9 @@ PredictiveScalingMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictiveScalingMode) -> str:
+def _serialize_aws_json_1_1(value: PredictiveScalingMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PredictiveScalingMode:
+def _deserialize_aws_json_1_1(data: str) -> PredictiveScalingMode:
     return cast(PredictiveScalingMode, data)

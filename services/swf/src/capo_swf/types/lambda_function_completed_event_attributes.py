@@ -19,7 +19,7 @@ class LambdaFunctionCompletedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionCompletedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaFunctionCompletedEventAttributes:
     out: LambdaFunctionCompletedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("scheduledEventId") is not None:
         out["scheduled_event_id"] = data["scheduledEventId"]

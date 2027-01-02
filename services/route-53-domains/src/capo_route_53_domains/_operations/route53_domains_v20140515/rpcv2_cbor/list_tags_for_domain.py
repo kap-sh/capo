@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "OperationLimitExceeded":
-            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded.from_cbor(
+            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_cbor(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
 ) -> (
     capo_route_53_domains.types.list_tags_for_domain_response.ListTagsForDomainResponse
 ):
-    out: capo_route_53_domains.types.list_tags_for_domain_response.ListTagsForDomainResponse = capo_route_53_domains.types.list_tags_for_domain_response.deserialize_cbor(
+    out: capo_route_53_domains.types.list_tags_for_domain_response.ListTagsForDomainResponse = capo_route_53_domains.types.list_tags_for_domain_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> (
     capo_route_53_domains.types.list_tags_for_domain_response.ListTagsForDomainResponse
 ):
-    out: capo_route_53_domains.types.list_tags_for_domain_response.ListTagsForDomainResponse = capo_route_53_domains.types.list_tags_for_domain_response.deserialize_cbor(
+    out: capo_route_53_domains.types.list_tags_for_domain_response.ListTagsForDomainResponse = capo_route_53_domains.types.list_tags_for_domain_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_route_53_domains.types.list_tags_for_domain_request.serialize_cbor(input_)
+        capo_route_53_domains.types.list_tags_for_domain_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

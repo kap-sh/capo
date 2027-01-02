@@ -20,6 +20,6 @@ class DescribeContactFlowAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeContactFlowAliasRequest) -> dict:
+def _serialize_json(value: DescribeContactFlowAliasRequest) -> dict:
     out: dict = {}
     return out

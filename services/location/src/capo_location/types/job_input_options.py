@@ -17,14 +17,14 @@ class JobInputOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobInputOptions) -> dict:
+def _serialize_json(value: JobInputOptions) -> dict:
     out: dict = {}
     out["Location"] = value["location"]
     out["Format"] = value["format"]
     return out
 
 
-def deserialize_json(data: dict) -> JobInputOptions:
+def _deserialize_json(data: dict) -> JobInputOptions:
     out: JobInputOptions = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]

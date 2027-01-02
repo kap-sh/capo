@@ -19,7 +19,7 @@ class ListDaemonDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDaemonDeploymentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDaemonDeploymentsResponse:
     out: ListDaemonDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListDaemonDeploymentsResponse:
         import capo_ecs.types.daemon_deployment_summary_list
 
         out["daemon_deployments"] = (
-            capo_ecs.types.daemon_deployment_summary_list.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_summary_list._deserialize_aws_json_1_1(
                 data["daemonDeployments"]
             )
         )

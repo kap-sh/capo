@@ -60,7 +60,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Device:
+def _deserialize_json(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("DeviceId") is not None:
         out["device_id"] = data["DeviceId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Device:
     if data.get("CreatedTime") is not None:
         import capo_panorama.types.created_time
 
-        out["created_time"] = capo_panorama.types.created_time.deserialize_json(
+        out["created_time"] = capo_panorama.types.created_time._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("ProvisioningStatus") is not None:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_panorama.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_panorama.types.last_updated_time.deserialize_json(
+            capo_panorama.types.last_updated_time._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_panorama.types.lease_expiration_time
 
         out["lease_expiration_time"] = (
-            capo_panorama.types.lease_expiration_time.deserialize_json(
+            capo_panorama.types.lease_expiration_time._deserialize_json(
                 data["LeaseExpirationTime"]
             )
         )
@@ -99,14 +99,14 @@ def deserialize_json(data: dict) -> Device:
     if data.get("Tags") is not None:
         import capo_panorama.types.tag_map
 
-        out["tags"] = capo_panorama.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_panorama.types.tag_map._deserialize_json(data["Tags"])
     if data.get("Type") is not None:
         out["type"] = data["Type"]
     if data.get("LatestDeviceJob") is not None:
         import capo_panorama.types.latest_device_job
 
         out["latest_device_job"] = (
-            capo_panorama.types.latest_device_job.deserialize_json(
+            capo_panorama.types.latest_device_job._deserialize_json(
                 data["LatestDeviceJob"]
             )
         )

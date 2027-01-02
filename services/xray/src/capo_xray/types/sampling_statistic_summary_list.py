@@ -11,12 +11,12 @@ SamplingStatisticSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SamplingStatisticSummaryList:
+def _deserialize_json(data: list) -> SamplingStatisticSummaryList:
     import capo_xray.types.sampling_statistic_summary
 
     out: SamplingStatisticSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.sampling_statistic_summary.deserialize_json(item))
+        out.append(capo_xray.types.sampling_statistic_summary._deserialize_json(item))
     return out

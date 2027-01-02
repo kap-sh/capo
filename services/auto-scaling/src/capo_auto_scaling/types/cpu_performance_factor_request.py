@@ -18,26 +18,26 @@ class CpuPerformanceFactorRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CpuPerformanceFactorRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "references" in value:
         import capo_auto_scaling.types.performance_factor_reference_set_request
 
-        capo_auto_scaling.types.performance_factor_reference_set_request.serialize_query(
+        capo_auto_scaling.types.performance_factor_reference_set_request._serialize_query(
             value["references"], pairs, f"{key_prefix}Reference"
         )
 
 
-def deserialize_query(el: Element) -> CpuPerformanceFactorRequest:
+def _deserialize_query(el: Element) -> CpuPerformanceFactorRequest:
     out: CpuPerformanceFactorRequest = {}  # type: ignore[typeddict-item]
     child_references = el.find("Reference")
     if child_references is not None:
         import capo_auto_scaling.types.performance_factor_reference_set_request
 
         out["references"] = (
-            capo_auto_scaling.types.performance_factor_reference_set_request.deserialize_query(
+            capo_auto_scaling.types.performance_factor_reference_set_request._deserialize_query(
                 child_references
             )
         )

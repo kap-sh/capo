@@ -14,7 +14,7 @@ class DeleteTelemetryRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTelemetryRuleInput) -> dict:
+def _serialize_json(value: DeleteTelemetryRuleInput) -> dict:
     out: dict = {}
     out["RuleIdentifier"] = value["rule_identifier"]
     return out

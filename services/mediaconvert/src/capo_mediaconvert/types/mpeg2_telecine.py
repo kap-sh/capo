@@ -11,9 +11,9 @@ Mpeg2Telecine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2Telecine) -> str:
+def _serialize_json(value: Mpeg2Telecine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2Telecine:
+def _deserialize_json(data: str) -> Mpeg2Telecine:
     return cast(Mpeg2Telecine, data)

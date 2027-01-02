@@ -17,12 +17,12 @@ class CreateTestSetDiscrepancyReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTestSetDiscrepancyReportRequest) -> dict:
+def _serialize_json(value: CreateTestSetDiscrepancyReportRequest) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.test_set_discrepancy_report_resource_target
 
     out["target"] = (
-        capo_lex_models_v2.types.test_set_discrepancy_report_resource_target.serialize_json(
+        capo_lex_models_v2.types.test_set_discrepancy_report_resource_target._serialize_json(
             value["target"]
         )
     )

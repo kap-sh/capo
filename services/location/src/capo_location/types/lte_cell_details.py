@@ -38,7 +38,7 @@ class LteCellDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LteCellDetails) -> dict:
+def _serialize_json(value: LteCellDetails) -> dict:
     out: dict = {}
     out["CellId"] = value.get("cell_id", 0)
     out["Mcc"] = value["mcc"]
@@ -46,14 +46,14 @@ def serialize_json(value: LteCellDetails) -> dict:
     if "local_id" in value:
         import capo_location.types.lte_local_id
 
-        out["LocalId"] = capo_location.types.lte_local_id.serialize_json(
+        out["LocalId"] = capo_location.types.lte_local_id._serialize_json(
             value["local_id"]
         )
     if "network_measurements" in value:
         import capo_location.types.lte_network_measurements_list
 
         out["NetworkMeasurements"] = (
-            capo_location.types.lte_network_measurements_list.serialize_json(
+            capo_location.types.lte_network_measurements_list._serialize_json(
                 value["network_measurements"]
             )
         )

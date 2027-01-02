@@ -9,9 +9,9 @@ QueueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueueType) -> str:
+def _serialize_json(value: QueueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> QueueType:
+def _deserialize_json(data: str) -> QueueType:
     return cast(QueueType, data)

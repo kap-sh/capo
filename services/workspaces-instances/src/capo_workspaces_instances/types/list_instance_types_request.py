@@ -24,7 +24,7 @@ class ListInstanceTypesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInstanceTypesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListInstanceTypesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: ListInstanceTypesRequest) -> dict:
         import capo_workspaces_instances.types.instance_configuration_filter
 
         out["InstanceConfigurationFilter"] = (
-            capo_workspaces_instances.types.instance_configuration_filter.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_configuration_filter._serialize_aws_json_1_0(
                 value["instance_configuration_filter"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: ListInstanceTypesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListInstanceTypesRequest) -> dict:
+def _serialize_cbor(value: ListInstanceTypesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -52,14 +52,14 @@ def serialize_cbor(value: ListInstanceTypesRequest) -> dict:
         import capo_workspaces_instances.types.instance_configuration_filter
 
         out["InstanceConfigurationFilter"] = (
-            capo_workspaces_instances.types.instance_configuration_filter.serialize_cbor(
+            capo_workspaces_instances.types.instance_configuration_filter._serialize_cbor(
                 value["instance_configuration_filter"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListInstanceTypesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListInstanceTypesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

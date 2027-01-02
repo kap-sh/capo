@@ -18,20 +18,20 @@ class ListGroupResourcesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupResourcesItem:
+def _deserialize_json(data: dict) -> ListGroupResourcesItem:
     out: ListGroupResourcesItem = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         import capo_resource_groups.types.resource_identifier
 
         out["identifier"] = (
-            capo_resource_groups.types.resource_identifier.deserialize_json(
+            capo_resource_groups.types.resource_identifier._deserialize_json(
                 data["Identifier"]
             )
         )
     if data.get("Status") is not None:
         import capo_resource_groups.types.resource_status
 
-        out["status"] = capo_resource_groups.types.resource_status.deserialize_json(
+        out["status"] = capo_resource_groups.types.resource_status._deserialize_json(
             data["Status"]
         )
     return out

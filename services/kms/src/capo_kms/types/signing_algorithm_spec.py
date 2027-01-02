@@ -20,9 +20,9 @@ SigningAlgorithmSpec: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SigningAlgorithmSpec) -> str:
+def _serialize_aws_json_1_1(value: SigningAlgorithmSpec) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SigningAlgorithmSpec:
+def _deserialize_aws_json_1_1(data: str) -> SigningAlgorithmSpec:
     return cast(SigningAlgorithmSpec, data)

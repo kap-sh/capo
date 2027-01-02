@@ -20,11 +20,11 @@ class WorkerComputeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerComputeConfiguration) -> dict:
+def _serialize_json(value: WorkerComputeConfiguration) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.worker_compute_type
 
-    out["type"] = capo_cleanroomsml.types.worker_compute_type.serialize_json(
+    out["type"] = capo_cleanroomsml.types.worker_compute_type._serialize_json(
         value.get("type", "CR.1X")
     )
     out["number"] = value.get("number", 16)
@@ -32,19 +32,19 @@ def serialize_json(value: WorkerComputeConfiguration) -> dict:
         import capo_cleanroomsml.types.worker_compute_configuration_properties
 
         out["properties"] = (
-            capo_cleanroomsml.types.worker_compute_configuration_properties.serialize_json(
+            capo_cleanroomsml.types.worker_compute_configuration_properties._serialize_json(
                 value["properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WorkerComputeConfiguration:
+def _deserialize_json(data: dict) -> WorkerComputeConfiguration:
     out: WorkerComputeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_cleanroomsml.types.worker_compute_type
 
-        out["type"] = capo_cleanroomsml.types.worker_compute_type.deserialize_json(
+        out["type"] = capo_cleanroomsml.types.worker_compute_type._deserialize_json(
             data["type"]
         )
     else:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> WorkerComputeConfiguration:
         import capo_cleanroomsml.types.worker_compute_configuration_properties
 
         out["properties"] = (
-            capo_cleanroomsml.types.worker_compute_configuration_properties.deserialize_json(
+            capo_cleanroomsml.types.worker_compute_configuration_properties._deserialize_json(
                 data["properties"]
             )
         )

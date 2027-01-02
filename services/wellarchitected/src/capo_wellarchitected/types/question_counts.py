@@ -13,12 +13,12 @@ QuestionCounts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuestionCounts:
+def _deserialize_json(data: dict) -> QuestionCounts:
     out: QuestionCounts = {}
     for key, value in data.items():
         import capo_wellarchitected.types.question
 
         if value is None:
             continue
-        out[capo_wellarchitected.types.question.deserialize_json(key)] = value
+        out[capo_wellarchitected.types.question._deserialize_json(key)] = value
     return out

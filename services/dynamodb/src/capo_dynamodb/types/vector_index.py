@@ -35,39 +35,39 @@ class VectorIndex(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VectorIndex) -> dict:
+def _serialize_aws_json_1_0(value: VectorIndex) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     import capo_dynamodb.types.vector_attribute_definition
 
     out["VectorAttribute"] = (
-        capo_dynamodb.types.vector_attribute_definition.serialize_aws_json_1_0(
+        capo_dynamodb.types.vector_attribute_definition._serialize_aws_json_1_0(
             value["vector_attribute"]
         )
     )
     if "search_schema" in value:
         import capo_dynamodb.types.search_schema
 
-        out["SearchSchema"] = capo_dynamodb.types.search_schema.serialize_aws_json_1_0(
+        out["SearchSchema"] = capo_dynamodb.types.search_schema._serialize_aws_json_1_0(
             value["search_schema"]
         )
     import capo_dynamodb.types.projection
 
-    out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
+    out["Projection"] = capo_dynamodb.types.projection._serialize_aws_json_1_0(
         value["projection"]
     )
     out["Dimensions"] = value["dimensions"]
     import capo_dynamodb.types.vector_distance_function
 
     out["DistanceFunction"] = (
-        capo_dynamodb.types.vector_distance_function.serialize_aws_json_1_0(
+        capo_dynamodb.types.vector_distance_function._serialize_aws_json_1_0(
             value["distance_function"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VectorIndex:
+def _deserialize_aws_json_1_0(data: dict) -> VectorIndex:
     out: VectorIndex = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> VectorIndex:
         import capo_dynamodb.types.vector_attribute_definition
 
         out["vector_attribute"] = (
-            capo_dynamodb.types.vector_attribute_definition.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_attribute_definition._deserialize_aws_json_1_0(
                 data["VectorAttribute"]
             )
         )
@@ -87,14 +87,14 @@ def deserialize_aws_json_1_0(data: dict) -> VectorIndex:
         import capo_dynamodb.types.search_schema
 
         out["search_schema"] = (
-            capo_dynamodb.types.search_schema.deserialize_aws_json_1_0(
+            capo_dynamodb.types.search_schema._deserialize_aws_json_1_0(
                 data["SearchSchema"]
             )
         )
     if data.get("Projection") is not None:
         import capo_dynamodb.types.projection
 
-        out["projection"] = capo_dynamodb.types.projection.deserialize_aws_json_1_0(
+        out["projection"] = capo_dynamodb.types.projection._deserialize_aws_json_1_0(
             data["Projection"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> VectorIndex:
         import capo_dynamodb.types.vector_distance_function
 
         out["distance_function"] = (
-            capo_dynamodb.types.vector_distance_function.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_distance_function._deserialize_aws_json_1_0(
                 data["DistanceFunction"]
             )
         )

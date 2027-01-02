@@ -11,7 +11,7 @@ RemoteAccessSessions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RemoteAccessSessions:
+def _deserialize_aws_json_1_1(data: list) -> RemoteAccessSessions:
     import capo_device_farm.types.remote_access_session
 
     out: RemoteAccessSessions = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> RemoteAccessSessions:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.remote_access_session.deserialize_aws_json_1_1(item)
+            capo_device_farm.types.remote_access_session._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: RemoteAccessSessions) -> list[Any]:
+def _redact_sensitive(value: RemoteAccessSessions) -> list[Any]:
     import capo_device_farm.types.remote_access_session
 
     return [
-        capo_device_farm.types.remote_access_session.redact_sensitive(item)
+        capo_device_farm.types.remote_access_session._redact_sensitive(item)
         for item in value
     ]

@@ -20,6 +20,6 @@ class GetIntrospectionSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntrospectionSchemaRequest) -> dict:
+def _serialize_json(value: GetIntrospectionSchemaRequest) -> dict:
     out: dict = {}
     return out

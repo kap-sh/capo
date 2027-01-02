@@ -16,14 +16,14 @@ class FlinkRunConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FlinkRunConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FlinkRunConfiguration) -> dict:
     out: dict = {}
     if "allow_non_restored_state" in value:
         out["AllowNonRestoredState"] = value["allow_non_restored_state"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FlinkRunConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FlinkRunConfiguration:
     out: FlinkRunConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AllowNonRestoredState") is not None:
         out["allow_non_restored_state"] = data["AllowNonRestoredState"]

@@ -19,7 +19,7 @@ class OptimizationObjective(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationObjective) -> dict:
+def _serialize_aws_json_1_1(value: OptimizationObjective) -> dict:
     out: dict = {}
     if "item_attribute" in value:
         out["itemAttribute"] = value["item_attribute"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: OptimizationObjective) -> dict:
         import capo_personalize.types.objective_sensitivity
 
         out["objectiveSensitivity"] = (
-            capo_personalize.types.objective_sensitivity.serialize_aws_json_1_1(
+            capo_personalize.types.objective_sensitivity._serialize_aws_json_1_1(
                 value["objective_sensitivity"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OptimizationObjective:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationObjective:
     out: OptimizationObjective = {}  # type: ignore[typeddict-item]
     if data.get("itemAttribute") is not None:
         out["item_attribute"] = data["itemAttribute"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> OptimizationObjective:
         import capo_personalize.types.objective_sensitivity
 
         out["objective_sensitivity"] = (
-            capo_personalize.types.objective_sensitivity.deserialize_aws_json_1_1(
+            capo_personalize.types.objective_sensitivity._deserialize_aws_json_1_1(
                 data["objectiveSensitivity"]
             )
         )

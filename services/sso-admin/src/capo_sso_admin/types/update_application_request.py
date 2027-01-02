@@ -28,7 +28,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     if "name" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     if "status" in value:
         import capo_sso_admin.types.application_status
 
-        out["Status"] = capo_sso_admin.types.application_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sso_admin.types.application_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "portal_options" in value:
         import capo_sso_admin.types.update_application_portal_options
 
         out["PortalOptions"] = (
-            capo_sso_admin.types.update_application_portal_options.serialize_aws_json_1_1(
+            capo_sso_admin.types.update_application_portal_options._serialize_aws_json_1_1(
                 value["portal_options"]
             )
         )

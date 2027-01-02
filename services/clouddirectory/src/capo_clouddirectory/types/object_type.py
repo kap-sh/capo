@@ -11,9 +11,9 @@ ObjectType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectType) -> str:
+def _serialize_json(value: ObjectType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ObjectType:
+def _deserialize_json(data: str) -> ObjectType:
     return cast(ObjectType, data)

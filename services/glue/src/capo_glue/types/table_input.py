@@ -57,7 +57,7 @@ class TableInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableInput) -> dict:
+def _serialize_aws_json_1_1(value: TableInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -67,13 +67,13 @@ def serialize_aws_json_1_1(value: TableInput) -> dict:
     if "last_access_time" in value:
         import capo_glue.types.timestamp
 
-        out["LastAccessTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastAccessTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_access_time"]
         )
     if "last_analyzed_time" in value:
         import capo_glue.types.timestamp
 
-        out["LastAnalyzedTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastAnalyzedTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_analyzed_time"]
         )
     out["Retention"] = value.get("retention", 0)
@@ -81,14 +81,14 @@ def serialize_aws_json_1_1(value: TableInput) -> dict:
         import capo_glue.types.storage_descriptor
 
         out["StorageDescriptor"] = (
-            capo_glue.types.storage_descriptor.serialize_aws_json_1_1(
+            capo_glue.types.storage_descriptor._serialize_aws_json_1_1(
                 value["storage_descriptor"]
             )
         )
     if "partition_keys" in value:
         import capo_glue.types.column_list
 
-        out["PartitionKeys"] = capo_glue.types.column_list.serialize_aws_json_1_1(
+        out["PartitionKeys"] = capo_glue.types.column_list._serialize_aws_json_1_1(
             value["partition_keys"]
         )
     if "view_original_text" in value:
@@ -100,26 +100,26 @@ def serialize_aws_json_1_1(value: TableInput) -> dict:
     if "parameters" in value:
         import capo_glue.types.parameters_map
 
-        out["Parameters"] = capo_glue.types.parameters_map.serialize_aws_json_1_1(
+        out["Parameters"] = capo_glue.types.parameters_map._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "target_table" in value:
         import capo_glue.types.table_identifier
 
-        out["TargetTable"] = capo_glue.types.table_identifier.serialize_aws_json_1_1(
+        out["TargetTable"] = capo_glue.types.table_identifier._serialize_aws_json_1_1(
             value["target_table"]
         )
     if "federated_table" in value:
         import capo_glue.types.federated_table
 
-        out["FederatedTable"] = capo_glue.types.federated_table.serialize_aws_json_1_1(
+        out["FederatedTable"] = capo_glue.types.federated_table._serialize_aws_json_1_1(
             value["federated_table"]
         )
     if "view_definition" in value:
         import capo_glue.types.view_definition_input
 
         out["ViewDefinition"] = (
-            capo_glue.types.view_definition_input.serialize_aws_json_1_1(
+            capo_glue.types.view_definition_input._serialize_aws_json_1_1(
                 value["view_definition"]
             )
         )

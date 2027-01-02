@@ -37,13 +37,13 @@ class StartProtectedQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartProtectedQueryInput) -> dict:
+def _serialize_json(value: StartProtectedQueryInput) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     import capo_cleanrooms.types.protected_query_sql_parameters
 
     out["sqlParameters"] = (
-        capo_cleanrooms.types.protected_query_sql_parameters.serialize_json(
+        capo_cleanrooms.types.protected_query_sql_parameters._serialize_json(
             value["sql_parameters"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: StartProtectedQueryInput) -> dict:
         import capo_cleanrooms.types.protected_query_result_configuration
 
         out["resultConfiguration"] = (
-            capo_cleanrooms.types.protected_query_result_configuration.serialize_json(
+            capo_cleanrooms.types.protected_query_result_configuration._serialize_json(
                 value["result_configuration"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: StartProtectedQueryInput) -> dict:
         import capo_cleanrooms.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_cleanrooms.types.compute_configuration.serialize_json(
+            capo_cleanrooms.types.compute_configuration._serialize_json(
                 value["compute_configuration"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: StartProtectedQueryInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartProtectedQueryInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartProtectedQueryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sql_parameters" in value:
         out["sql_parameters"] = "*** Sensitive Data Redacted ***"

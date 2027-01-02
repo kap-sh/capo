@@ -27,7 +27,7 @@ class ManagedRuleSetVersion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedRuleSetVersion:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedRuleSetVersion:
     out: ManagedRuleSetVersion = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedRuleGroupArn") is not None:
         out["associated_rule_group_arn"] = data["AssociatedRuleGroupArn"]
@@ -38,21 +38,21 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleSetVersion:
     if data.get("PublishTimestamp") is not None:
         import capo_wafv2.types.timestamp
 
-        out["publish_timestamp"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["publish_timestamp"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["PublishTimestamp"]
         )
     if data.get("LastUpdateTimestamp") is not None:
         import capo_wafv2.types.timestamp
 
         out["last_update_timestamp"] = (
-            capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+            capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdateTimestamp"]
             )
         )
     if data.get("ExpiryTimestamp") is not None:
         import capo_wafv2.types.timestamp
 
-        out["expiry_timestamp"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["expiry_timestamp"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["ExpiryTimestamp"]
         )
     return out

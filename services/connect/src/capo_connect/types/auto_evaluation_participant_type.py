@@ -9,9 +9,9 @@ AutoEvaluationParticipantType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoEvaluationParticipantType) -> str:
+def _serialize_json(value: AutoEvaluationParticipantType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoEvaluationParticipantType:
+def _deserialize_json(data: str) -> AutoEvaluationParticipantType:
     return cast(AutoEvaluationParticipantType, data)

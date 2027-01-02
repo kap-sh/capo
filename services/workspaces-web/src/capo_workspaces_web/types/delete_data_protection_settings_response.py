@@ -8,6 +8,6 @@ class DeleteDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataProtectionSettingsResponse:
+def _deserialize_json(data: dict) -> DeleteDataProtectionSettingsResponse:
     out: DeleteDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     return out

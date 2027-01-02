@@ -30,7 +30,7 @@ class ImportJobResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportJobResource:
+def _deserialize_json(data: dict) -> ImportJobResource:
     out: ImportJobResource = {}  # type: ignore[typeddict-item]
     if data.get("DefineSegment") is not None:
         out["define_segment"] = data["DefineSegment"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ImportJobResource:
     if data.get("Format") is not None:
         import capo_pinpoint.types.format
 
-        out["format"] = capo_pinpoint.types.format.deserialize_json(data["Format"])
+        out["format"] = capo_pinpoint.types.format._deserialize_json(data["Format"])
     if data.get("RegisterEndpoints") is not None:
         out["register_endpoints"] = data["RegisterEndpoints"]
     if data.get("RoleArn") is not None:

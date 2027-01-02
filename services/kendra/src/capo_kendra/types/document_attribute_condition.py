@@ -24,26 +24,26 @@ class DocumentAttributeCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentAttributeCondition) -> dict:
+def _serialize_aws_json_1_1(value: DocumentAttributeCondition) -> dict:
     out: dict = {}
     out["ConditionDocumentAttributeKey"] = value["condition_document_attribute_key"]
     import capo_kendra.types.condition_operator
 
-    out["Operator"] = capo_kendra.types.condition_operator.serialize_aws_json_1_1(
+    out["Operator"] = capo_kendra.types.condition_operator._serialize_aws_json_1_1(
         value["operator"]
     )
     if "condition_on_value" in value:
         import capo_kendra.types.document_attribute_value
 
         out["ConditionOnValue"] = (
-            capo_kendra.types.document_attribute_value.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value._serialize_aws_json_1_1(
                 value["condition_on_value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeCondition:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentAttributeCondition:
     out: DocumentAttributeCondition = {}  # type: ignore[typeddict-item]
     if data.get("ConditionDocumentAttributeKey") is not None:
         out["condition_document_attribute_key"] = data["ConditionDocumentAttributeKey"]
@@ -52,8 +52,10 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeCondition:
     if data.get("Operator") is not None:
         import capo_kendra.types.condition_operator
 
-        out["operator"] = capo_kendra.types.condition_operator.deserialize_aws_json_1_1(
-            data["Operator"]
+        out["operator"] = (
+            capo_kendra.types.condition_operator._deserialize_aws_json_1_1(
+                data["Operator"]
+            )
         )
     else:
         import typing
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeCondition:
         import capo_kendra.types.document_attribute_value
 
         out["condition_on_value"] = (
-            capo_kendra.types.document_attribute_value.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value._deserialize_aws_json_1_1(
                 data["ConditionOnValue"]
             )
         )

@@ -37,7 +37,7 @@ class AthenaConnectorSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AthenaConnectorSource) -> dict:
+def _serialize_aws_json_1_1(value: AthenaConnectorSource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ConnectionName"] = value["connection_name"]
@@ -49,13 +49,13 @@ def serialize_aws_json_1_1(value: AthenaConnectorSource) -> dict:
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AthenaConnectorSource:
+def _deserialize_aws_json_1_1(data: dict) -> AthenaConnectorSource:
     out: AthenaConnectorSource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> AthenaConnectorSource:
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

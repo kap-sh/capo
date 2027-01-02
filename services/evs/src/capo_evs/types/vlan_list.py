@@ -9,12 +9,12 @@ VlanList: TypeAlias = list["capo_evs.types.vlan.Vlan"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> VlanList:
+def _deserialize_aws_json_1_0(data: list) -> VlanList:
     import capo_evs.types.vlan
 
     out: VlanList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_evs.types.vlan.deserialize_aws_json_1_0(item))
+        out.append(capo_evs.types.vlan._deserialize_aws_json_1_0(item))
     return out

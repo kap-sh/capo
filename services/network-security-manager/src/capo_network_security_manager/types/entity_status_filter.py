@@ -10,5 +10,5 @@ EntityStatusFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityStatusFilter) -> str:
+def _serialize_json(value: EntityStatusFilter) -> str:
     return value

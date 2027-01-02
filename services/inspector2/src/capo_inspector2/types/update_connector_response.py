@@ -14,7 +14,7 @@ class UpdateConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConnectorResponse:
+def _deserialize_json(data: dict) -> UpdateConnectorResponse:
     out: UpdateConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectorArn") is not None:
         out["connector_arn"] = data["connectorArn"]

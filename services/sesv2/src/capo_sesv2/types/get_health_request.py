@@ -8,6 +8,6 @@ class GetHealthRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHealthRequest) -> dict:
+def _serialize_json(value: GetHealthRequest) -> dict:
     out: dict = {}
     return out

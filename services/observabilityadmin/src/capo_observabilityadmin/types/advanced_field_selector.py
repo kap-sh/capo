@@ -26,49 +26,51 @@ class AdvancedFieldSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdvancedFieldSelector) -> dict:
+def _serialize_json(value: AdvancedFieldSelector) -> dict:
     out: dict = {}
     out["Field"] = value["field"]
     if "equals" in value:
         import capo_observabilityadmin.types.string_list
 
-        out["Equals"] = capo_observabilityadmin.types.string_list.serialize_json(
+        out["Equals"] = capo_observabilityadmin.types.string_list._serialize_json(
             value["equals"]
         )
     if "starts_with" in value:
         import capo_observabilityadmin.types.string_list
 
-        out["StartsWith"] = capo_observabilityadmin.types.string_list.serialize_json(
+        out["StartsWith"] = capo_observabilityadmin.types.string_list._serialize_json(
             value["starts_with"]
         )
     if "ends_with" in value:
         import capo_observabilityadmin.types.string_list
 
-        out["EndsWith"] = capo_observabilityadmin.types.string_list.serialize_json(
+        out["EndsWith"] = capo_observabilityadmin.types.string_list._serialize_json(
             value["ends_with"]
         )
     if "not_equals" in value:
         import capo_observabilityadmin.types.string_list
 
-        out["NotEquals"] = capo_observabilityadmin.types.string_list.serialize_json(
+        out["NotEquals"] = capo_observabilityadmin.types.string_list._serialize_json(
             value["not_equals"]
         )
     if "not_starts_with" in value:
         import capo_observabilityadmin.types.string_list
 
-        out["NotStartsWith"] = capo_observabilityadmin.types.string_list.serialize_json(
-            value["not_starts_with"]
+        out["NotStartsWith"] = (
+            capo_observabilityadmin.types.string_list._serialize_json(
+                value["not_starts_with"]
+            )
         )
     if "not_ends_with" in value:
         import capo_observabilityadmin.types.string_list
 
-        out["NotEndsWith"] = capo_observabilityadmin.types.string_list.serialize_json(
+        out["NotEndsWith"] = capo_observabilityadmin.types.string_list._serialize_json(
             value["not_ends_with"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AdvancedFieldSelector:
+def _deserialize_json(data: dict) -> AdvancedFieldSelector:
     out: AdvancedFieldSelector = {}  # type: ignore[typeddict-item]
     if data.get("Field") is not None:
         out["field"] = data["Field"]
@@ -77,32 +79,34 @@ def deserialize_json(data: dict) -> AdvancedFieldSelector:
     if data.get("Equals") is not None:
         import capo_observabilityadmin.types.string_list
 
-        out["equals"] = capo_observabilityadmin.types.string_list.deserialize_json(
+        out["equals"] = capo_observabilityadmin.types.string_list._deserialize_json(
             data["Equals"]
         )
     if data.get("StartsWith") is not None:
         import capo_observabilityadmin.types.string_list
 
-        out["starts_with"] = capo_observabilityadmin.types.string_list.deserialize_json(
-            data["StartsWith"]
+        out["starts_with"] = (
+            capo_observabilityadmin.types.string_list._deserialize_json(
+                data["StartsWith"]
+            )
         )
     if data.get("EndsWith") is not None:
         import capo_observabilityadmin.types.string_list
 
-        out["ends_with"] = capo_observabilityadmin.types.string_list.deserialize_json(
+        out["ends_with"] = capo_observabilityadmin.types.string_list._deserialize_json(
             data["EndsWith"]
         )
     if data.get("NotEquals") is not None:
         import capo_observabilityadmin.types.string_list
 
-        out["not_equals"] = capo_observabilityadmin.types.string_list.deserialize_json(
+        out["not_equals"] = capo_observabilityadmin.types.string_list._deserialize_json(
             data["NotEquals"]
         )
     if data.get("NotStartsWith") is not None:
         import capo_observabilityadmin.types.string_list
 
         out["not_starts_with"] = (
-            capo_observabilityadmin.types.string_list.deserialize_json(
+            capo_observabilityadmin.types.string_list._deserialize_json(
                 data["NotStartsWith"]
             )
         )
@@ -110,7 +114,7 @@ def deserialize_json(data: dict) -> AdvancedFieldSelector:
         import capo_observabilityadmin.types.string_list
 
         out["not_ends_with"] = (
-            capo_observabilityadmin.types.string_list.deserialize_json(
+            capo_observabilityadmin.types.string_list._deserialize_json(
                 data["NotEndsWith"]
             )
         )

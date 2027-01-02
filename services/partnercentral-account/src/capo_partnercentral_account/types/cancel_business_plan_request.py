@@ -22,7 +22,7 @@ class CancelBusinessPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CancelBusinessPlanRequest) -> dict:
+def _serialize_aws_json_1_0(value: CancelBusinessPlanRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]

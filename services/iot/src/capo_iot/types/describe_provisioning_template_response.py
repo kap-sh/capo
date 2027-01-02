@@ -47,7 +47,7 @@ class DescribeProvisioningTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeProvisioningTemplateResponse:
+def _deserialize_json(data: dict) -> DescribeProvisioningTemplateResponse:
     out: DescribeProvisioningTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("templateArn") is not None:
         out["template_arn"] = data["templateArn"]
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> DescribeProvisioningTemplateResponse:
     if data.get("creationDate") is not None:
         import capo_iot.types.date_type
 
-        out["creation_date"] = capo_iot.types.date_type.deserialize_json(
+        out["creation_date"] = capo_iot.types.date_type._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_modified_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("defaultVersionId") is not None:
@@ -79,12 +79,12 @@ def deserialize_json(data: dict) -> DescribeProvisioningTemplateResponse:
         import capo_iot.types.provisioning_hook
 
         out["pre_provisioning_hook"] = (
-            capo_iot.types.provisioning_hook.deserialize_json(
+            capo_iot.types.provisioning_hook._deserialize_json(
                 data["preProvisioningHook"]
             )
         )
     if data.get("type") is not None:
         import capo_iot.types.template_type
 
-        out["type"] = capo_iot.types.template_type.deserialize_json(data["type"])
+        out["type"] = capo_iot.types.template_type._deserialize_json(data["type"])
     return out

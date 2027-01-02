@@ -19,7 +19,7 @@ class ListIncidentFindingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIncidentFindingsInput) -> dict:
+def _serialize_json(value: ListIncidentFindingsInput) -> dict:
     out: dict = {}
     out["incidentRecordArn"] = value["incident_record_arn"]
     if "max_results" in value:

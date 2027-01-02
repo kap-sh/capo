@@ -16,7 +16,7 @@ class AzureManagementGroupsQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureManagementGroupsQuery) -> dict:
+def _serialize_json(value: AzureManagementGroupsQuery) -> dict:
     out: dict = {}
     if "parent_management_group_id" in value:
         out["ParentManagementGroupId"] = value["parent_management_group_id"]

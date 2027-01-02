@@ -17,7 +17,7 @@ class StepDetailsIdentifiers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepDetailsIdentifiers) -> dict:
+def _serialize_json(value: StepDetailsIdentifiers) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     out["stepId"] = value["step_id"]

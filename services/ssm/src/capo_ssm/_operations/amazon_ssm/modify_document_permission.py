@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DocumentLimitExceeded":
-            raise capo_ssm.errors.document_limit_exceeded.DocumentLimitExceeded.from_aws_json_1_1(
+            raise capo_ssm.errors.document_limit_exceeded.DocumentLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DocumentPermissionLimit":
-            raise capo_ssm.errors.document_permission_limit.DocumentPermissionLimit.from_aws_json_1_1(
+            raise capo_ssm.errors.document_permission_limit.DocumentPermissionLimit._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDocument":
-            raise capo_ssm.errors.invalid_document.InvalidDocument.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_document.InvalidDocument._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPermissionType":
-            raise capo_ssm.errors.invalid_permission_type.InvalidPermissionType.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_permission_type.InvalidPermissionType._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.ModifyDocumentPermission"
     body: bytes | None = json.dumps(
-        capo_ssm.types.modify_document_permission_request.serialize_aws_json_1_1(
+        capo_ssm.types.modify_document_permission_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

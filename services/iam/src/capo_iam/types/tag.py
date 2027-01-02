@@ -19,13 +19,13 @@ class Tag(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Tag, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Key", str(value["key"])))
     pairs.append((f"{key_prefix}Value", str(value["value"])))
 
 
-def deserialize_query(el: Element) -> Tag:
+def _deserialize_query(el: Element) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

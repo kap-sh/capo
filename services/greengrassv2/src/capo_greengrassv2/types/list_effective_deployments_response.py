@@ -19,13 +19,13 @@ class ListEffectiveDeploymentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEffectiveDeploymentsResponse:
+def _deserialize_json(data: dict) -> ListEffectiveDeploymentsResponse:
     out: ListEffectiveDeploymentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("effectiveDeployments") is not None:
         import capo_greengrassv2.types.effective_deployments_list
 
         out["effective_deployments"] = (
-            capo_greengrassv2.types.effective_deployments_list.deserialize_json(
+            capo_greengrassv2.types.effective_deployments_list._deserialize_json(
                 data["effectiveDeployments"]
             )
         )

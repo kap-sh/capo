@@ -17,7 +17,7 @@ class CreateOpsItemResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateOpsItemResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateOpsItemResponse:
     out: CreateOpsItemResponse = {}  # type: ignore[typeddict-item]
     if data.get("OpsItemId") is not None:
         out["ops_item_id"] = data["OpsItemId"]

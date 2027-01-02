@@ -46,7 +46,7 @@ ExportTask = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportTask:
+def _deserialize_aws_json_1_1(data: dict) -> ExportTask:
     out: ExportTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportTask:
         import capo_cloudwatch_logs.types.export_task_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.export_task_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.export_task_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExportTask:
         import capo_cloudwatch_logs.types.export_task_execution_info
 
         out["execution_info"] = (
-            capo_cloudwatch_logs.types.export_task_execution_info.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.export_task_execution_info._deserialize_aws_json_1_1(
                 data["executionInfo"]
             )
         )

@@ -38,7 +38,7 @@ class CreateDeploymentStrategyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentStrategyRequest) -> dict:
+def _serialize_json(value: CreateDeploymentStrategyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -58,17 +58,17 @@ def serialize_json(value: CreateDeploymentStrategyRequest) -> dict:
     if "growth_type" in value:
         import capo_appconfig.types.growth_type
 
-        out["GrowthType"] = capo_appconfig.types.growth_type.serialize_json(
+        out["GrowthType"] = capo_appconfig.types.growth_type._serialize_json(
             value["growth_type"]
         )
     if "replicate_to" in value:
         import capo_appconfig.types.replicate_to
 
-        out["ReplicateTo"] = capo_appconfig.types.replicate_to.serialize_json(
+        out["ReplicateTo"] = capo_appconfig.types.replicate_to._serialize_json(
             value["replicate_to"]
         )
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     return out

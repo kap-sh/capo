@@ -14,6 +14,6 @@ class DescribeSigningJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSigningJobRequest) -> dict:
+def _serialize_json(value: DescribeSigningJobRequest) -> dict:
     out: dict = {}
     return out

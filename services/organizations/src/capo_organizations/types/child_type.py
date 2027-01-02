@@ -9,9 +9,9 @@ ChildType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChildType) -> str:
+def _serialize_aws_json_1_1(value: ChildType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ChildType:
+def _deserialize_aws_json_1_1(data: str) -> ChildType:
     return cast(ChildType, data)

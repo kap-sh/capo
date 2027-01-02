@@ -23,7 +23,7 @@ class PutTablePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTablePolicyRequest) -> dict:
+def _serialize_json(value: PutTablePolicyRequest) -> dict:
     out: dict = {}
     out["resourcePolicy"] = value["resource_policy"]
     return out

@@ -17,14 +17,14 @@ class DisassociateVirtualMachinesFromCloudVmClusterInput(TypedDict, closed=True)
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: DisassociateVirtualMachinesFromCloudVmClusterInput,
 ) -> dict:
     out: dict = {}
     out["cloudVmClusterId"] = value["cloud_vm_cluster_id"]
     import capo_odb.types.string_list
 
-    out["dbServers"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+    out["dbServers"] = capo_odb.types.string_list._serialize_aws_json_1_0(
         value["db_servers"]
     )
     return out

@@ -261,7 +261,7 @@ class CodePipelineClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodePipelineClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -346,7 +346,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcknowledgeJob")
         )
         input_: capo_codepipeline.types.acknowledge_job_input.AcknowledgeJobInput = {
@@ -410,7 +410,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcknowledgeThirdPartyJob")
         )
         input_: capo_codepipeline.types.acknowledge_third_party_job_input.AcknowledgeThirdPartyJobInput = {
@@ -490,7 +490,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomActionType")
         )
         input_: capo_codepipeline.types.create_custom_action_type_input.CreateCustomActionTypeInput = {
@@ -567,7 +567,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePipeline")
         )
         input_: capo_codepipeline.types.create_pipeline_input.CreatePipelineInput = {
@@ -628,7 +628,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomActionType")
         )
         input_: capo_codepipeline.types.delete_custom_action_type_input.DeleteCustomActionTypeInput = {
@@ -685,7 +685,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePipeline")
         )
         input_: capo_codepipeline.types.delete_pipeline_input.DeletePipelineInput = {
@@ -742,7 +742,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebhook")
         )
         input_: capo_codepipeline.types.delete_webhook_input.DeleteWebhookInput = {
@@ -801,7 +801,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterWebhookWithThirdParty")
         )
         input_: capo_codepipeline.types.deregister_webhook_with_third_party_input.DeregisterWebhookWithThirdPartyInput = {}
@@ -863,7 +863,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableStageTransition")
         )
         input_: capo_codepipeline.types.disable_stage_transition_input.DisableStageTransitionInput = {
@@ -926,7 +926,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableStageTransition")
         )
         input_: capo_codepipeline.types.enable_stage_transition_input.EnableStageTransitionInput = {
@@ -991,7 +991,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetActionType")
         )
         input_: capo_codepipeline.types.get_action_type_input.GetActionTypeInput = {
@@ -1056,11 +1056,11 @@ class CodePipelineClient:
         ) -> dict[str, Any]:
             import capo_codepipeline.types.get_job_details_output
 
-            return capo_codepipeline.types.get_job_details_output.redact_sensitive(
+            return capo_codepipeline.types.get_job_details_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetJobDetails", redact_output=_redact_output),
         )
@@ -1123,7 +1123,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPipeline")
         )
         input_: capo_codepipeline.types.get_pipeline_input.GetPipelineInput = {
@@ -1185,7 +1185,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPipelineExecution")
         )
         input_: capo_codepipeline.types.get_pipeline_execution_input.GetPipelineExecutionInput = {
@@ -1243,7 +1243,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPipelineState")
         )
         input_: capo_codepipeline.types.get_pipeline_state_input.GetPipelineStateInput = {
@@ -1309,11 +1309,11 @@ class CodePipelineClient:
         ) -> dict[str, Any]:
             import capo_codepipeline.types.get_third_party_job_details_output
 
-            return capo_codepipeline.types.get_third_party_job_details_output.redact_sensitive(
+            return capo_codepipeline.types.get_third_party_job_details_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetThirdPartyJobDetails", redact_output=_redact_output),
         )
@@ -1382,7 +1382,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActionExecutions")
         )
         input_: capo_codepipeline.types.list_action_executions_input.ListActionExecutionsInput = {
@@ -1481,7 +1481,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActionTypes")
         )
         input_: capo_codepipeline.types.list_action_types_input.ListActionTypesInput = {}
@@ -1584,7 +1584,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployActionExecutionTargets")
         )
         input_: capo_codepipeline.types.list_deploy_action_execution_targets_input.ListDeployActionExecutionTargetsInput = {
@@ -1690,7 +1690,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelineExecutions")
         )
         input_: capo_codepipeline.types.list_pipeline_executions_input.ListPipelineExecutionsInput = {
@@ -1785,7 +1785,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPipelines")
         )
         input_: capo_codepipeline.types.list_pipelines_input.ListPipelinesInput = {}
@@ -1878,7 +1878,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleExecutions")
         )
         input_: capo_codepipeline.types.list_rule_executions_input.ListRuleExecutionsInput = {
@@ -1975,7 +1975,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleTypes")
         )
         input_: capo_codepipeline.types.list_rule_types_input.ListRuleTypesInput = {}
@@ -2040,7 +2040,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codepipeline.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -2127,7 +2127,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebhooks")
         )
         input_: capo_codepipeline.types.list_webhooks_input.ListWebhooksInput = {}
@@ -2217,7 +2217,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("OverrideStageCondition")
         )
         input_: capo_codepipeline.types.override_stage_condition_input.OverrideStageConditionInput = {
@@ -2290,9 +2290,11 @@ class CodePipelineClient:
         ) -> dict[str, Any]:
             import capo_codepipeline.types.poll_for_jobs_output
 
-            return capo_codepipeline.types.poll_for_jobs_output.redact_sensitive(output)
+            return capo_codepipeline.types.poll_for_jobs_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PollForJobs", redact_output=_redact_output),
         )
@@ -2358,7 +2360,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PollForThirdPartyJobs")
         )
         input_: capo_codepipeline.types.poll_for_third_party_jobs_input.PollForThirdPartyJobsInput = {
@@ -2426,7 +2428,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutActionRevision")
         )
         input_: capo_codepipeline.types.put_action_revision_input.PutActionRevisionInput = {
@@ -2498,7 +2500,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutApprovalResult")
         )
         input_: capo_codepipeline.types.put_approval_result_input.PutApprovalResultInput = {
@@ -2560,7 +2562,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutJobFailureResult")
         )
         input_: capo_codepipeline.types.put_job_failure_result_input.PutJobFailureResultInput = {
@@ -2634,7 +2636,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutJobSuccessResult")
         )
         input_: capo_codepipeline.types.put_job_success_result_input.PutJobSuccessResultInput = {
@@ -2703,7 +2705,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutThirdPartyJobFailureResult")
         )
         input_: capo_codepipeline.types.put_third_party_job_failure_result_input.PutThirdPartyJobFailureResultInput = {
@@ -2776,7 +2778,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutThirdPartyJobSuccessResult")
         )
         input_: capo_codepipeline.types.put_third_party_job_success_result_input.PutThirdPartyJobSuccessResultInput = {
@@ -2848,7 +2850,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutWebhook")
         )
         input_: capo_codepipeline.types.put_webhook_input.PutWebhookInput = {
@@ -2909,7 +2911,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterWebhookWithThirdParty")
         )
         input_: capo_codepipeline.types.register_webhook_with_third_party_input.RegisterWebhookWithThirdPartyInput = {}
@@ -2979,7 +2981,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RetryStageExecution")
         )
         input_: capo_codepipeline.types.retry_stage_execution_input.RetryStageExecutionInput = {
@@ -3048,7 +3050,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RollbackStage")
         )
         input_: capo_codepipeline.types.rollback_stage_input.RollbackStageInput = {
@@ -3121,7 +3123,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPipelineExecution")
         )
         input_: capo_codepipeline.types.start_pipeline_execution_input.StartPipelineExecutionInput = {
@@ -3196,7 +3198,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopPipelineExecution")
         )
         input_: capo_codepipeline.types.stop_pipeline_execution_input.StopPipelineExecutionInput = {
@@ -3264,7 +3266,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codepipeline.types.tag_resource_input.TagResourceInput = {
@@ -3327,7 +3329,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codepipeline.types.untag_resource_input.UntagResourceInput = {
@@ -3384,7 +3386,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateActionType")
         )
         input_: capo_codepipeline.types.update_action_type_input.UpdateActionTypeInput = {
@@ -3445,7 +3447,7 @@ class CodePipelineClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePipeline")
         )
         input_: capo_codepipeline.types.update_pipeline_input.UpdatePipelineInput = {

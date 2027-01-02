@@ -14,11 +14,11 @@ class LifecycleManagement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LifecycleManagement) -> dict:
+def _serialize_aws_json_1_1(value: LifecycleManagement) -> dict:
     out: dict = {}
     import capo_acm.types.lifecycle_management_status
 
-    out["Status"] = capo_acm.types.lifecycle_management_status.serialize_aws_json_1_1(
+    out["Status"] = capo_acm.types.lifecycle_management_status._serialize_aws_json_1_1(
         value["status"]
     )
     return out

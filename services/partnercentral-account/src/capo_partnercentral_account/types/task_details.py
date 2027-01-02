@@ -44,7 +44,7 @@ class TaskDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TaskDetails) -> dict:
+def _serialize_aws_json_1_0(value: TaskDetails) -> dict:
     out: dict = {}
     out["DisplayName"] = value["display_name"]
     out["Description"] = value["description"]
@@ -53,14 +53,14 @@ def serialize_aws_json_1_0(value: TaskDetails) -> dict:
     import capo_partnercentral_account.types.primary_solution_type
 
     out["PrimarySolutionType"] = (
-        capo_partnercentral_account.types.primary_solution_type.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.primary_solution_type._serialize_aws_json_1_0(
             value["primary_solution_type"]
         )
     )
     import capo_partnercentral_account.types.industry_segment_list
 
     out["IndustrySegments"] = (
-        capo_partnercentral_account.types.industry_segment_list.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.industry_segment_list._serialize_aws_json_1_0(
             value["industry_segments"]
         )
     )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: TaskDetails) -> dict:
         import capo_partnercentral_account.types.localized_content_list
 
         out["LocalizedContents"] = (
-            capo_partnercentral_account.types.localized_content_list.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.localized_content_list._serialize_aws_json_1_0(
                 value["localized_contents"]
             )
         )
@@ -77,14 +77,14 @@ def serialize_aws_json_1_0(value: TaskDetails) -> dict:
         import capo_partnercentral_account.types.headquarters
 
         out["Headquarters"] = (
-            capo_partnercentral_account.types.headquarters.serialize_aws_json_1_0(
+            capo_partnercentral_account.types.headquarters._serialize_aws_json_1_0(
                 value["headquarters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TaskDetails:
+def _deserialize_aws_json_1_0(data: dict) -> TaskDetails:
     out: TaskDetails = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:
         out["display_name"] = data["DisplayName"]
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> TaskDetails:
         import capo_partnercentral_account.types.primary_solution_type
 
         out["primary_solution_type"] = (
-            capo_partnercentral_account.types.primary_solution_type.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.primary_solution_type._deserialize_aws_json_1_0(
                 data["PrimarySolutionType"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> TaskDetails:
         import capo_partnercentral_account.types.industry_segment_list
 
         out["industry_segments"] = (
-            capo_partnercentral_account.types.industry_segment_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.industry_segment_list._deserialize_aws_json_1_0(
                 data["IndustrySegments"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_0(data: dict) -> TaskDetails:
         import capo_partnercentral_account.types.localized_content_list
 
         out["localized_contents"] = (
-            capo_partnercentral_account.types.localized_content_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.localized_content_list._deserialize_aws_json_1_0(
                 data["LocalizedContents"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_0(data: dict) -> TaskDetails:
         import capo_partnercentral_account.types.headquarters
 
         out["headquarters"] = (
-            capo_partnercentral_account.types.headquarters.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.headquarters._deserialize_aws_json_1_0(
                 data["Headquarters"]
             )
         )

@@ -28,7 +28,7 @@ CloudConnectorConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudConnectorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CloudConnectorConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CloudConnectorConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: CloudConnectorConfiguration) -> dict:
         import capo_ssm.types.azure_configuration
 
         return {
-            "AzureConfiguration": capo_ssm.types.azure_configuration.serialize_aws_json_1_1(
+            "AzureConfiguration": capo_ssm.types.azure_configuration._serialize_aws_json_1_1(
                 value["AzureConfiguration"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: CloudConnectorConfiguration) -> dict:
         import capo_ssm.types.gcp_configuration
 
         return {
-            "GcpConfiguration": capo_ssm.types.gcp_configuration.serialize_aws_json_1_1(
+            "GcpConfiguration": capo_ssm.types.gcp_configuration._serialize_aws_json_1_1(
                 value["GcpConfiguration"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_aws_json_1_1(value: CloudConnectorConfiguration) -> dict:
         raise SerializationError("CloudConnectorConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudConnectorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CloudConnectorConfiguration:
     if data.get("AzureConfiguration") is not None:
         import capo_ssm.types.azure_configuration
 
         return {
-            "AzureConfiguration": capo_ssm.types.azure_configuration.deserialize_aws_json_1_1(
+            "AzureConfiguration": capo_ssm.types.azure_configuration._deserialize_aws_json_1_1(
                 data["AzureConfiguration"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> CloudConnectorConfiguration:
         import capo_ssm.types.gcp_configuration
 
         return {
-            "GcpConfiguration": capo_ssm.types.gcp_configuration.deserialize_aws_json_1_1(
+            "GcpConfiguration": capo_ssm.types.gcp_configuration._deserialize_aws_json_1_1(
                 data["GcpConfiguration"]
             )
         }

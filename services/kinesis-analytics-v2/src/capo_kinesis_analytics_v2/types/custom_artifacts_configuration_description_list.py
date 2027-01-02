@@ -11,7 +11,9 @@ CustomArtifactsConfigurationDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CustomArtifactsConfigurationDescriptionList:
+def _deserialize_aws_json_1_1(
+    data: list,
+) -> CustomArtifactsConfigurationDescriptionList:
     import capo_kinesis_analytics_v2.types.custom_artifact_configuration_description
 
     out: CustomArtifactsConfigurationDescriptionList = []
@@ -19,7 +21,7 @@ def deserialize_aws_json_1_1(data: list) -> CustomArtifactsConfigurationDescript
         if item is None:
             continue
         out.append(
-            capo_kinesis_analytics_v2.types.custom_artifact_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.custom_artifact_configuration_description._deserialize_aws_json_1_1(
                 item
             )
         )

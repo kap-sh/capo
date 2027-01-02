@@ -78,7 +78,7 @@ AttributeValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AttributeValue) -> dict:
+def _serialize_aws_json_1_0(value: AttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_verifiedpermissions.types.entity_identifier
 
         return {
-            "entityIdentifier": capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            "entityIdentifier": capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["entityIdentifier"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_verifiedpermissions.types.set_attribute
 
         return {
-            "set": capo_verifiedpermissions.types.set_attribute.serialize_aws_json_1_0(
+            "set": capo_verifiedpermissions.types.set_attribute._serialize_aws_json_1_0(
                 value["set"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         import capo_verifiedpermissions.types.record_attribute
 
         return {
-            "record": capo_verifiedpermissions.types.record_attribute.serialize_aws_json_1_0(
+            "record": capo_verifiedpermissions.types.record_attribute._serialize_aws_json_1_0(
                 value["record"]
             )
         }
@@ -125,14 +125,14 @@ def serialize_aws_json_1_0(value: AttributeValue) -> dict:
         raise SerializationError("AttributeValue: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
+def _deserialize_aws_json_1_0(data: dict) -> AttributeValue:
     if data.get("boolean") is not None:
         return {"boolean": data["boolean"]}
     elif data.get("entityIdentifier") is not None:
         import capo_verifiedpermissions.types.entity_identifier
 
         return {
-            "entityIdentifier": capo_verifiedpermissions.types.entity_identifier.deserialize_aws_json_1_0(
+            "entityIdentifier": capo_verifiedpermissions.types.entity_identifier._deserialize_aws_json_1_0(
                 data["entityIdentifier"]
             )
         }
@@ -144,7 +144,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_verifiedpermissions.types.set_attribute
 
         return {
-            "set": capo_verifiedpermissions.types.set_attribute.deserialize_aws_json_1_0(
+            "set": capo_verifiedpermissions.types.set_attribute._deserialize_aws_json_1_0(
                 data["set"]
             )
         }
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         import capo_verifiedpermissions.types.record_attribute
 
         return {
-            "record": capo_verifiedpermissions.types.record_attribute.deserialize_aws_json_1_0(
+            "record": capo_verifiedpermissions.types.record_attribute._deserialize_aws_json_1_0(
                 data["record"]
             )
         }
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_0(data: dict) -> AttributeValue:
         raise DeserializationError("AttributeValue: no recognized variant key")
 
 
-def redact_sensitive(value: AttributeValue) -> dict[str, Any]:
+def _redact_sensitive(value: AttributeValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "boolean" in value:
         out["boolean"] = "*** Sensitive Data Redacted ***"
@@ -181,7 +181,7 @@ def redact_sensitive(value: AttributeValue) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["entityIdentifier"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["entityIdentifier"]
             )
         )
@@ -192,14 +192,14 @@ def redact_sensitive(value: AttributeValue) -> dict[str, Any]:
     if "set" in value:
         import capo_verifiedpermissions.types.set_attribute
 
-        out["set"] = capo_verifiedpermissions.types.set_attribute.redact_sensitive(
+        out["set"] = capo_verifiedpermissions.types.set_attribute._redact_sensitive(
             value["set"]
         )
     if "record" in value:
         import capo_verifiedpermissions.types.record_attribute
 
         out["record"] = (
-            capo_verifiedpermissions.types.record_attribute.redact_sensitive(
+            capo_verifiedpermissions.types.record_attribute._redact_sensitive(
                 value["record"]
             )
         )

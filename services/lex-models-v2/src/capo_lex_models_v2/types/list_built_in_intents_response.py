@@ -22,13 +22,13 @@ class ListBuiltInIntentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBuiltInIntentsResponse:
+def _deserialize_json(data: dict) -> ListBuiltInIntentsResponse:
     out: ListBuiltInIntentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("builtInIntentSummaries") is not None:
         import capo_lex_models_v2.types.built_in_intent_summary_list
 
         out["built_in_intent_summaries"] = (
-            capo_lex_models_v2.types.built_in_intent_summary_list.deserialize_json(
+            capo_lex_models_v2.types.built_in_intent_summary_list._deserialize_json(
                 data["builtInIntentSummaries"]
             )
         )

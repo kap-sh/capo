@@ -19,12 +19,12 @@ class TokenExchangeGrantTypeConfigType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenExchangeGrantTypeConfigType) -> dict:
+def _serialize_json(value: TokenExchangeGrantTypeConfigType) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.actor_token_content_type
 
     out["actorTokenContent"] = (
-        capo_bedrock_agentcore_control.types.actor_token_content_type.serialize_json(
+        capo_bedrock_agentcore_control.types.actor_token_content_type._serialize_json(
             value["actor_token_content"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: TokenExchangeGrantTypeConfigType) -> dict:
         import capo_bedrock_agentcore_control.types.scopes_list_type
 
         out["actorTokenScopes"] = (
-            capo_bedrock_agentcore_control.types.scopes_list_type.serialize_json(
+            capo_bedrock_agentcore_control.types.scopes_list_type._serialize_json(
                 value["actor_token_scopes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TokenExchangeGrantTypeConfigType:
+def _deserialize_json(data: dict) -> TokenExchangeGrantTypeConfigType:
     out: TokenExchangeGrantTypeConfigType = {}  # type: ignore[typeddict-item]
     if data.get("actorTokenContent") is not None:
         import capo_bedrock_agentcore_control.types.actor_token_content_type
 
         out["actor_token_content"] = (
-            capo_bedrock_agentcore_control.types.actor_token_content_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.actor_token_content_type._deserialize_json(
                 data["actorTokenContent"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> TokenExchangeGrantTypeConfigType:
         import capo_bedrock_agentcore_control.types.scopes_list_type
 
         out["actor_token_scopes"] = (
-            capo_bedrock_agentcore_control.types.scopes_list_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.scopes_list_type._deserialize_json(
                 data["actorTokenScopes"]
             )
         )

@@ -11,7 +11,7 @@ BuildBatchPhases: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BuildBatchPhases:
+def _deserialize_aws_json_1_1(data: list) -> BuildBatchPhases:
     import capo_codebuild.types.build_batch_phase
 
     out: BuildBatchPhases = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> BuildBatchPhases:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.build_batch_phase.deserialize_aws_json_1_1(item)
+            capo_codebuild.types.build_batch_phase._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BuildBatchPhases:
+def _deserialize_cbor(data: list) -> BuildBatchPhases:
     import capo_codebuild.types.build_batch_phase
 
     out: BuildBatchPhases = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.build_batch_phase.deserialize_cbor(item))
+        out.append(capo_codebuild.types.build_batch_phase._deserialize_cbor(item))
     return out

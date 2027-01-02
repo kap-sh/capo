@@ -18,12 +18,12 @@ class MetadataAttributeSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataAttributeSchema) -> dict:
+def _serialize_json(value: MetadataAttributeSchema) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_bedrock_agent_runtime.types.attribute_type
 
-    out["type"] = capo_bedrock_agent_runtime.types.attribute_type.serialize_json(
+    out["type"] = capo_bedrock_agent_runtime.types.attribute_type._serialize_json(
         value["type"]
     )
     out["description"] = value["description"]

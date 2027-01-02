@@ -30,17 +30,19 @@ class TimeSeriesServiceStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimeSeriesServiceStatistics:
+def _deserialize_json(data: dict) -> TimeSeriesServiceStatistics:
     out: TimeSeriesServiceStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_xray.types.timestamp
 
-        out["timestamp"] = capo_xray.types.timestamp.deserialize_json(data["Timestamp"])
+        out["timestamp"] = capo_xray.types.timestamp._deserialize_json(
+            data["Timestamp"]
+        )
     if data.get("EdgeSummaryStatistics") is not None:
         import capo_xray.types.edge_statistics
 
         out["edge_summary_statistics"] = (
-            capo_xray.types.edge_statistics.deserialize_json(
+            capo_xray.types.edge_statistics._deserialize_json(
                 data["EdgeSummaryStatistics"]
             )
         )
@@ -48,7 +50,7 @@ def deserialize_json(data: dict) -> TimeSeriesServiceStatistics:
         import capo_xray.types.service_statistics
 
         out["service_summary_statistics"] = (
-            capo_xray.types.service_statistics.deserialize_json(
+            capo_xray.types.service_statistics._deserialize_json(
                 data["ServiceSummaryStatistics"]
             )
         )
@@ -56,14 +58,14 @@ def deserialize_json(data: dict) -> TimeSeriesServiceStatistics:
         import capo_xray.types.forecast_statistics
 
         out["service_forecast_statistics"] = (
-            capo_xray.types.forecast_statistics.deserialize_json(
+            capo_xray.types.forecast_statistics._deserialize_json(
                 data["ServiceForecastStatistics"]
             )
         )
     if data.get("ResponseTimeHistogram") is not None:
         import capo_xray.types.histogram
 
-        out["response_time_histogram"] = capo_xray.types.histogram.deserialize_json(
+        out["response_time_histogram"] = capo_xray.types.histogram._deserialize_json(
             data["ResponseTimeHistogram"]
         )
     return out

@@ -9,9 +9,9 @@ CommitMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommitMode) -> str:
+def _serialize_json(value: CommitMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CommitMode:
+def _deserialize_json(data: str) -> CommitMode:
     return cast(CommitMode, data)

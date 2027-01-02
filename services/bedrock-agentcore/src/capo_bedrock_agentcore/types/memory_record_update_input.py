@@ -40,31 +40,33 @@ class MemoryRecordUpdateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemoryRecordUpdateInput) -> dict:
+def _serialize_json(value: MemoryRecordUpdateInput) -> dict:
     out: dict = {}
     out["memoryRecordId"] = value["memory_record_id"]
     import capo_bedrock_agentcore.types._prelude.timestamp
 
-    out["timestamp"] = capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
+    out["timestamp"] = capo_bedrock_agentcore.types._prelude.timestamp._serialize_json(
         value["timestamp"]
     )
     if "content" in value:
         import capo_bedrock_agentcore.types.memory_content
 
-        out["content"] = capo_bedrock_agentcore.types.memory_content.serialize_json(
+        out["content"] = capo_bedrock_agentcore.types.memory_content._serialize_json(
             value["content"]
         )
     if "namespaces" in value:
         import capo_bedrock_agentcore.types.namespaces_list
 
-        out["namespaces"] = capo_bedrock_agentcore.types.namespaces_list.serialize_json(
-            value["namespaces"]
+        out["namespaces"] = (
+            capo_bedrock_agentcore.types.namespaces_list._serialize_json(
+                value["namespaces"]
+            )
         )
     if "source_namespaces" in value:
         import capo_bedrock_agentcore.types.namespaces_list
 
         out["sourceNamespaces"] = (
-            capo_bedrock_agentcore.types.namespaces_list.serialize_json(
+            capo_bedrock_agentcore.types.namespaces_list._serialize_json(
                 value["source_namespaces"]
             )
         )
@@ -74,19 +76,19 @@ def serialize_json(value: MemoryRecordUpdateInput) -> dict:
         import capo_bedrock_agentcore.types.memory_record_metadata_map
 
         out["metadata"] = (
-            capo_bedrock_agentcore.types.memory_record_metadata_map.serialize_json(
+            capo_bedrock_agentcore.types.memory_record_metadata_map._serialize_json(
                 value["metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MemoryRecordUpdateInput) -> dict[str, Any]:
+def _redact_sensitive(value: MemoryRecordUpdateInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agentcore.types.memory_content
 
-        out["content"] = capo_bedrock_agentcore.types.memory_content.redact_sensitive(
+        out["content"] = capo_bedrock_agentcore.types.memory_content._redact_sensitive(
             value["content"]
         )
     return out

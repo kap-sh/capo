@@ -11,12 +11,12 @@ ScheduledActionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScheduledActionsList:
+def _deserialize_json(data: list) -> ScheduledActionsList:
     import capo_opensearch.types.scheduled_action
 
     out: ScheduledActionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.scheduled_action.deserialize_json(item))
+        out.append(capo_opensearch.types.scheduled_action._deserialize_json(item))
     return out

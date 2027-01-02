@@ -9,9 +9,9 @@ StreamingMediaFileConditioning: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamingMediaFileConditioning) -> str:
+def _serialize_json(value: StreamingMediaFileConditioning) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StreamingMediaFileConditioning:
+def _deserialize_json(data: str) -> StreamingMediaFileConditioning:
     return cast(StreamingMediaFileConditioning, data)

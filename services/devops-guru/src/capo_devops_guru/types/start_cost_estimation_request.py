@@ -17,12 +17,12 @@ class StartCostEstimationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartCostEstimationRequest) -> dict:
+def _serialize_json(value: StartCostEstimationRequest) -> dict:
     out: dict = {}
     import capo_devops_guru.types.cost_estimation_resource_collection_filter
 
     out["ResourceCollection"] = (
-        capo_devops_guru.types.cost_estimation_resource_collection_filter.serialize_json(
+        capo_devops_guru.types.cost_estimation_resource_collection_filter._serialize_json(
             value["resource_collection"]
         )
     )

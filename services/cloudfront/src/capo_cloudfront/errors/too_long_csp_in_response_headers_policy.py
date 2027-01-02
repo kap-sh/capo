@@ -17,7 +17,7 @@ class TooLongCSPInResponseHeadersPolicy_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TooLongCSPInResponseHeadersPolicy_:
+def _deserialize_xml(el: Element) -> TooLongCSPInResponseHeadersPolicy_:
     out: TooLongCSPInResponseHeadersPolicy_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class TooLongCSPInResponseHeadersPolicy(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TooLongCSPInResponseHeadersPolicy":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

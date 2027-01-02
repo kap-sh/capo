@@ -19,13 +19,13 @@ class BatchGetDataQualityResultResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetDataQualityResultResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetDataQualityResultResponse:
     out: BatchGetDataQualityResultResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_glue.types.data_quality_results_list
 
         out["results"] = (
-            capo_glue.types.data_quality_results_list.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_results_list._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )
@@ -35,19 +35,19 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetDataQualityResultResponse:
         import capo_glue.types.data_quality_result_ids
 
         out["results_not_found"] = (
-            capo_glue.types.data_quality_result_ids.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_result_ids._deserialize_aws_json_1_1(
                 data["ResultsNotFound"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchGetDataQualityResultResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetDataQualityResultResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_glue.types.data_quality_results_list
 
-        out["results"] = capo_glue.types.data_quality_results_list.redact_sensitive(
+        out["results"] = capo_glue.types.data_quality_results_list._redact_sensitive(
             value["results"]
         )
     return out

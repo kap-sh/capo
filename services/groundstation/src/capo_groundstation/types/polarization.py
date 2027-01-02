@@ -10,9 +10,9 @@ Polarization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Polarization) -> str:
+def _serialize_json(value: Polarization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Polarization:
+def _deserialize_json(data: str) -> Polarization:
     return cast(Polarization, data)

@@ -11,9 +11,9 @@ DistanceThresholdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DistanceThresholdList) -> list:
+def _serialize_json(value: DistanceThresholdList) -> list:
     return list(value)
 
 
-def redact_sensitive(value: DistanceThresholdList) -> list[Any]:
+def _redact_sensitive(value: DistanceThresholdList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

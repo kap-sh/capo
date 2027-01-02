@@ -19,12 +19,12 @@ class CreateAnomalyMonitorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAnomalyMonitorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAnomalyMonitorRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.anomaly_monitor
 
     out["AnomalyMonitor"] = (
-        capo_cost_explorer.types.anomaly_monitor.serialize_aws_json_1_1(
+        capo_cost_explorer.types.anomaly_monitor._serialize_aws_json_1_1(
             value["anomaly_monitor"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CreateAnomalyMonitorRequest) -> dict:
         import capo_cost_explorer.types.resource_tag_list
 
         out["ResourceTags"] = (
-            capo_cost_explorer.types.resource_tag_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_tag_list._serialize_aws_json_1_1(
                 value["resource_tags"]
             )
         )

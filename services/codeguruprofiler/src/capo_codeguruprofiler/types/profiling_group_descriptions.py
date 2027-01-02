@@ -11,7 +11,7 @@ ProfilingGroupDescriptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfilingGroupDescriptions:
+def _deserialize_json(data: list) -> ProfilingGroupDescriptions:
     import capo_codeguruprofiler.types.profiling_group_description
 
     out: ProfilingGroupDescriptions = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProfilingGroupDescriptions:
         if item is None:
             continue
         out.append(
-            capo_codeguruprofiler.types.profiling_group_description.deserialize_json(
+            capo_codeguruprofiler.types.profiling_group_description._deserialize_json(
                 item
             )
         )

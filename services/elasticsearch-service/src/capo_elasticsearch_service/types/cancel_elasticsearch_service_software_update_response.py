@@ -16,13 +16,13 @@ class CancelElasticsearchServiceSoftwareUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelElasticsearchServiceSoftwareUpdateResponse:
+def _deserialize_json(data: dict) -> CancelElasticsearchServiceSoftwareUpdateResponse:
     out: CancelElasticsearchServiceSoftwareUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("ServiceSoftwareOptions") is not None:
         import capo_elasticsearch_service.types.service_software_options
 
         out["service_software_options"] = (
-            capo_elasticsearch_service.types.service_software_options.deserialize_json(
+            capo_elasticsearch_service.types.service_software_options._deserialize_json(
                 data["ServiceSoftwareOptions"]
             )
         )

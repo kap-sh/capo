@@ -16,11 +16,11 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptionConfiguration) -> dict:
+def _serialize_json(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_s3tables.types.sse_algorithm
 
-    out["sseAlgorithm"] = capo_s3tables.types.sse_algorithm.serialize_json(
+    out["sseAlgorithm"] = capo_s3tables.types.sse_algorithm._serialize_json(
         value["sse_algorithm"]
     )
     if "kms_key_arn" in value:
@@ -28,12 +28,12 @@ def serialize_json(value: EncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EncryptionConfiguration:
+def _deserialize_json(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sseAlgorithm") is not None:
         import capo_s3tables.types.sse_algorithm
 
-        out["sse_algorithm"] = capo_s3tables.types.sse_algorithm.deserialize_json(
+        out["sse_algorithm"] = capo_s3tables.types.sse_algorithm._deserialize_json(
             data["sseAlgorithm"]
         )
     else:

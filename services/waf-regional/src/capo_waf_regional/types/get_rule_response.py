@@ -14,12 +14,12 @@ class GetRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRuleResponse:
     out: GetRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rule") is not None:
         import capo_waf_regional.types.rule
 
-        out["rule"] = capo_waf_regional.types.rule.deserialize_aws_json_1_1(
+        out["rule"] = capo_waf_regional.types.rule._deserialize_aws_json_1_1(
             data["Rule"]
         )
     return out

@@ -17,7 +17,7 @@ class AssociatedRepository(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociatedRepository:
+def _deserialize_aws_json_1_1(data: dict) -> AssociatedRepository:
     out: AssociatedRepository = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociatedRepository:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )

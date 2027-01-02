@@ -13,9 +13,9 @@ DvbSubSubtitleFallbackFont: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubSubtitleFallbackFont) -> str:
+def _serialize_json(value: DvbSubSubtitleFallbackFont) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DvbSubSubtitleFallbackFont:
+def _deserialize_json(data: str) -> DvbSubSubtitleFallbackFont:
     return cast(DvbSubSubtitleFallbackFont, data)

@@ -19,13 +19,15 @@ class ListOutboundResponsibilityTransfersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListOutboundResponsibilityTransfersResponse:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ListOutboundResponsibilityTransfersResponse:
     out: ListOutboundResponsibilityTransfersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponsibilityTransfers") is not None:
         import capo_organizations.types.responsibility_transfers
 
         out["responsibility_transfers"] = (
-            capo_organizations.types.responsibility_transfers.deserialize_aws_json_1_1(
+            capo_organizations.types.responsibility_transfers._deserialize_aws_json_1_1(
                 data["ResponsibilityTransfers"]
             )
         )
@@ -34,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListOutboundResponsibilityTransfersR
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListOutboundResponsibilityTransfersResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -42,7 +44,7 @@ def redact_sensitive(
         import capo_organizations.types.responsibility_transfers
 
         out["responsibility_transfers"] = (
-            capo_organizations.types.responsibility_transfers.redact_sensitive(
+            capo_organizations.types.responsibility_transfers._redact_sensitive(
                 value["responsibility_transfers"]
             )
         )

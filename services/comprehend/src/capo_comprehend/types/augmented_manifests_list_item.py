@@ -29,19 +29,19 @@ class AugmentedManifestsListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AugmentedManifestsListItem) -> dict:
+def _serialize_aws_json_1_1(value: AugmentedManifestsListItem) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "split" in value:
         import capo_comprehend.types.split
 
-        out["Split"] = capo_comprehend.types.split.serialize_aws_json_1_1(
+        out["Split"] = capo_comprehend.types.split._serialize_aws_json_1_1(
             value["split"]
         )
     import capo_comprehend.types.attribute_names_list
 
     out["AttributeNames"] = (
-        capo_comprehend.types.attribute_names_list.serialize_aws_json_1_1(
+        capo_comprehend.types.attribute_names_list._serialize_aws_json_1_1(
             value["attribute_names"]
         )
     )
@@ -53,14 +53,14 @@ def serialize_aws_json_1_1(value: AugmentedManifestsListItem) -> dict:
         import capo_comprehend.types.augmented_manifests_document_type_format
 
         out["DocumentType"] = (
-            capo_comprehend.types.augmented_manifests_document_type_format.serialize_aws_json_1_1(
+            capo_comprehend.types.augmented_manifests_document_type_format._serialize_aws_json_1_1(
                 value["document_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AugmentedManifestsListItem:
+def _deserialize_aws_json_1_1(data: dict) -> AugmentedManifestsListItem:
     out: AugmentedManifestsListItem = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -69,14 +69,14 @@ def deserialize_aws_json_1_1(data: dict) -> AugmentedManifestsListItem:
     if data.get("Split") is not None:
         import capo_comprehend.types.split
 
-        out["split"] = capo_comprehend.types.split.deserialize_aws_json_1_1(
+        out["split"] = capo_comprehend.types.split._deserialize_aws_json_1_1(
             data["Split"]
         )
     if data.get("AttributeNames") is not None:
         import capo_comprehend.types.attribute_names_list
 
         out["attribute_names"] = (
-            capo_comprehend.types.attribute_names_list.deserialize_aws_json_1_1(
+            capo_comprehend.types.attribute_names_list._deserialize_aws_json_1_1(
                 data["AttributeNames"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> AugmentedManifestsListItem:
         import capo_comprehend.types.augmented_manifests_document_type_format
 
         out["document_type"] = (
-            capo_comprehend.types.augmented_manifests_document_type_format.deserialize_aws_json_1_1(
+            capo_comprehend.types.augmented_manifests_document_type_format._deserialize_aws_json_1_1(
                 data["DocumentType"]
             )
         )
@@ -98,16 +98,16 @@ def deserialize_aws_json_1_1(data: dict) -> AugmentedManifestsListItem:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AugmentedManifestsListItem) -> dict:
+def _serialize_cbor(value: AugmentedManifestsListItem) -> dict:
     out: dict = {}
     out["S3Uri"] = value["s3_uri"]
     if "split" in value:
         import capo_comprehend.types.split
 
-        out["Split"] = capo_comprehend.types.split.serialize_cbor(value["split"])
+        out["Split"] = capo_comprehend.types.split._serialize_cbor(value["split"])
     import capo_comprehend.types.attribute_names_list
 
-    out["AttributeNames"] = capo_comprehend.types.attribute_names_list.serialize_cbor(
+    out["AttributeNames"] = capo_comprehend.types.attribute_names_list._serialize_cbor(
         value["attribute_names"]
     )
     if "annotation_data_s3_uri" in value:
@@ -118,14 +118,14 @@ def serialize_cbor(value: AugmentedManifestsListItem) -> dict:
         import capo_comprehend.types.augmented_manifests_document_type_format
 
         out["DocumentType"] = (
-            capo_comprehend.types.augmented_manifests_document_type_format.serialize_cbor(
+            capo_comprehend.types.augmented_manifests_document_type_format._serialize_cbor(
                 value["document_type"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AugmentedManifestsListItem:
+def _deserialize_cbor(data: dict) -> AugmentedManifestsListItem:
     out: AugmentedManifestsListItem = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -134,12 +134,12 @@ def deserialize_cbor(data: dict) -> AugmentedManifestsListItem:
     if data.get("Split") is not None:
         import capo_comprehend.types.split
 
-        out["split"] = capo_comprehend.types.split.deserialize_cbor(data["Split"])
+        out["split"] = capo_comprehend.types.split._deserialize_cbor(data["Split"])
     if data.get("AttributeNames") is not None:
         import capo_comprehend.types.attribute_names_list
 
         out["attribute_names"] = (
-            capo_comprehend.types.attribute_names_list.deserialize_cbor(
+            capo_comprehend.types.attribute_names_list._deserialize_cbor(
                 data["AttributeNames"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_cbor(data: dict) -> AugmentedManifestsListItem:
         import capo_comprehend.types.augmented_manifests_document_type_format
 
         out["document_type"] = (
-            capo_comprehend.types.augmented_manifests_document_type_format.deserialize_cbor(
+            capo_comprehend.types.augmented_manifests_document_type_format._deserialize_cbor(
                 data["DocumentType"]
             )
         )

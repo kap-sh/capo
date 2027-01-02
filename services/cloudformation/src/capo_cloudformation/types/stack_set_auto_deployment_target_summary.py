@@ -21,7 +21,7 @@ class StackSetAutoDeploymentTargetSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSetAutoDeploymentTargetSummary:
+def _deserialize_query(el: Element) -> StackSetAutoDeploymentTargetSummary:
     out: StackSetAutoDeploymentTargetSummary = {}  # type: ignore[typeddict-item]
     child_organizational_unit_id = el.find("OrganizationalUnitId")
     if child_organizational_unit_id is not None:
@@ -30,7 +30,7 @@ def deserialize_query(el: Element) -> StackSetAutoDeploymentTargetSummary:
     if child_regions is not None:
         import capo_cloudformation.types.region_list
 
-        out["regions"] = capo_cloudformation.types.region_list.deserialize_query(
+        out["regions"] = capo_cloudformation.types.region_list._deserialize_query(
             child_regions
         )
     return out

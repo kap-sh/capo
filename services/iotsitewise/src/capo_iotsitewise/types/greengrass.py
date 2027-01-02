@@ -14,13 +14,13 @@ class Greengrass(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Greengrass) -> dict:
+def _serialize_json(value: Greengrass) -> dict:
     out: dict = {}
     out["groupArn"] = value["group_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> Greengrass:
+def _deserialize_json(data: dict) -> Greengrass:
     out: Greengrass = {}  # type: ignore[typeddict-item]
     if data.get("groupArn") is not None:
         out["group_arn"] = data["groupArn"]

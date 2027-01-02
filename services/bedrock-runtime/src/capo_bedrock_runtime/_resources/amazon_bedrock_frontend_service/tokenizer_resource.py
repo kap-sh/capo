@@ -75,11 +75,11 @@ class TokenizerResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.count_tokens_request
 
-            return capo_bedrock_runtime.types.count_tokens_request.redact_sensitive(
+            return capo_bedrock_runtime.types.count_tokens_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CountTokens", redact_input=_redact_input),
         )
@@ -144,11 +144,11 @@ class AsyncTokenizerResource:
         ) -> dict[str, Any]:
             import capo_bedrock_runtime.types.count_tokens_request
 
-            return capo_bedrock_runtime.types.count_tokens_request.redact_sensitive(
+            return capo_bedrock_runtime.types.count_tokens_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CountTokens", redact_input=_redact_input),
         )

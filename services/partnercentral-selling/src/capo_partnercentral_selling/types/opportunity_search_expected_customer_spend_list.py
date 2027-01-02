@@ -11,7 +11,7 @@ OpportunitySearchExpectedCustomerSpendList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> OpportunitySearchExpectedCustomerSpendList:
+def _deserialize_aws_json_1_0(data: list) -> OpportunitySearchExpectedCustomerSpendList:
     import capo_partnercentral_selling.types.opportunity_search_expected_customer_spend
 
     out: OpportunitySearchExpectedCustomerSpendList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> OpportunitySearchExpectedCustomerSpe
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.opportunity_search_expected_customer_spend.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_expected_customer_spend._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchExpectedCustomerSpendList) -> list[Any]:
+def _redact_sensitive(value: OpportunitySearchExpectedCustomerSpendList) -> list[Any]:
     import capo_partnercentral_selling.types.opportunity_search_expected_customer_spend
 
     return [
-        capo_partnercentral_selling.types.opportunity_search_expected_customer_spend.redact_sensitive(
+        capo_partnercentral_selling.types.opportunity_search_expected_customer_spend._redact_sensitive(
             item
         )
         for item in value

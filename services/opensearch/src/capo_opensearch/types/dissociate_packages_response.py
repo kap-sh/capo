@@ -16,13 +16,13 @@ class DissociatePackagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DissociatePackagesResponse:
+def _deserialize_json(data: dict) -> DissociatePackagesResponse:
     out: DissociatePackagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPackageDetailsList") is not None:
         import capo_opensearch.types.domain_package_details_list
 
         out["domain_package_details_list"] = (
-            capo_opensearch.types.domain_package_details_list.deserialize_json(
+            capo_opensearch.types.domain_package_details_list._deserialize_json(
                 data["DomainPackageDetailsList"]
             )
         )

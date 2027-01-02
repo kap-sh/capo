@@ -8,6 +8,6 @@ class DeleteAuthorizerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAuthorizerResponse:
+def _deserialize_json(data: dict) -> DeleteAuthorizerResponse:
     out: DeleteAuthorizerResponse = {}  # type: ignore[typeddict-item]
     return out

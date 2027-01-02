@@ -26,7 +26,7 @@ class SummarizedCounter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SummarizedCounter:
+def _deserialize_aws_json_1_1(data: dict) -> SummarizedCounter:
     out: SummarizedCounter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> SummarizedCounter:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SummarizedCounter:
+def _deserialize_cbor(data: dict) -> SummarizedCounter:
     out: SummarizedCounter = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

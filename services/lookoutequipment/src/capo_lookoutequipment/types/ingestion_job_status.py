@@ -11,9 +11,9 @@ IngestionJobStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngestionJobStatus) -> str:
+def _serialize_aws_json_1_0(value: IngestionJobStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> IngestionJobStatus:
+def _deserialize_aws_json_1_0(data: str) -> IngestionJobStatus:
     return cast(IngestionJobStatus, data)

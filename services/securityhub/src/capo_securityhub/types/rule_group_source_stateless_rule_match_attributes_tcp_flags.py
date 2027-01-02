@@ -20,35 +20,37 @@ class RuleGroupSourceStatelessRuleMatchAttributesTcpFlags(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributesTcpFlags) -> dict:
+def _serialize_json(value: RuleGroupSourceStatelessRuleMatchAttributesTcpFlags) -> dict:
     out: dict = {}
     if "flags" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Flags"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Flags"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["flags"]
         )
     if "masks" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Masks"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Masks"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["masks"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceStatelessRuleMatchAttributesTcpFlags:
+def _deserialize_json(
+    data: dict,
+) -> RuleGroupSourceStatelessRuleMatchAttributesTcpFlags:
     out: RuleGroupSourceStatelessRuleMatchAttributesTcpFlags = {}  # type: ignore[typeddict-item]
     if data.get("Flags") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["flags"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["flags"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Flags"]
         )
     if data.get("Masks") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["masks"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["masks"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Masks"]
         )
     return out

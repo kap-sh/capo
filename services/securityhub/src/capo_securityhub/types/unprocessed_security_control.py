@@ -23,7 +23,7 @@ class UnprocessedSecurityControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedSecurityControl:
+def _deserialize_json(data: dict) -> UnprocessedSecurityControl:
     out: UnprocessedSecurityControl = {}  # type: ignore[typeddict-item]
     if data.get("SecurityControlId") is not None:
         out["security_control_id"] = data["SecurityControlId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> UnprocessedSecurityControl:
         import capo_securityhub.types.unprocessed_error_code
 
         out["error_code"] = (
-            capo_securityhub.types.unprocessed_error_code.deserialize_json(
+            capo_securityhub.types.unprocessed_error_code._deserialize_json(
                 data["ErrorCode"]
             )
         )

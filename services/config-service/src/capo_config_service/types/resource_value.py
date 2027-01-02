@@ -14,23 +14,25 @@ class ResourceValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceValue) -> dict:
+def _serialize_aws_json_1_1(value: ResourceValue) -> dict:
     out: dict = {}
     import capo_config_service.types.resource_value_type
 
-    out["Value"] = capo_config_service.types.resource_value_type.serialize_aws_json_1_1(
-        value["value"]
+    out["Value"] = (
+        capo_config_service.types.resource_value_type._serialize_aws_json_1_1(
+            value["value"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceValue:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceValue:
     out: ResourceValue = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         import capo_config_service.types.resource_value_type
 
         out["value"] = (
-            capo_config_service.types.resource_value_type.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_value_type._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

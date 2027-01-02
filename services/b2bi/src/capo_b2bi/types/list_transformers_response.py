@@ -17,13 +17,15 @@ class ListTransformersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListTransformersResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListTransformersResponse:
     out: ListTransformersResponse = {}  # type: ignore[typeddict-item]
     if data.get("transformers") is not None:
         import capo_b2bi.types.transformer_list
 
-        out["transformers"] = capo_b2bi.types.transformer_list.deserialize_aws_json_1_0(
-            data["transformers"]
+        out["transformers"] = (
+            capo_b2bi.types.transformer_list._deserialize_aws_json_1_0(
+                data["transformers"]
+            )
         )
     else:
         out["transformers"] = []

@@ -10,9 +10,9 @@ ChoiceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChoiceStatus) -> str:
+def _serialize_json(value: ChoiceStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChoiceStatus:
+def _deserialize_json(data: str) -> ChoiceStatus:
     return cast(ChoiceStatus, data)

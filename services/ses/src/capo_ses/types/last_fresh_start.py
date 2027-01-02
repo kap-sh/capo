@@ -9,9 +9,9 @@ LastFreshStart: TypeAlias = datetime.datetime
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> LastFreshStart:
+def _from_query_text(text: str) -> LastFreshStart:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def deserialize_query(el: Element) -> LastFreshStart:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> LastFreshStart:
+    return _from_query_text(el.text or "")

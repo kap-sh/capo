@@ -84,7 +84,7 @@ class Volume(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Volume:
+def _deserialize_ec2_query(el: Element) -> Volume:
     out: Volume = {}  # type: ignore[typeddict-item]
     child_availability_zone_id = el.find("availabilityZoneId")
     if child_availability_zone_id is not None:
@@ -102,12 +102,12 @@ def deserialize_ec2_query(el: Element) -> Volume:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_volume_type = el.find("volumeType")
     if child_volume_type is not None:
         import capo_ec2.types.volume_type
 
-        out["volume_type"] = capo_ec2.types.volume_type.deserialize_ec2_query(
+        out["volume_type"] = capo_ec2.types.volume_type._deserialize_ec2_query(
             child_volume_type
         )
     child_fast_restored = el.find("fastRestored")
@@ -125,12 +125,12 @@ def deserialize_ec2_query(el: Element) -> Volume:
     if child_sse_type is not None:
         import capo_ec2.types.sse_type
 
-        out["sse_type"] = capo_ec2.types.sse_type.deserialize_ec2_query(child_sse_type)
+        out["sse_type"] = capo_ec2.types.sse_type._deserialize_ec2_query(child_sse_type)
     child_operator = el.find("operator")
     if child_operator is not None:
         import capo_ec2.types.operator_response
 
-        out["operator"] = capo_ec2.types.operator_response.deserialize_ec2_query(
+        out["operator"] = capo_ec2.types.operator_response._deserialize_ec2_query(
             child_operator
         )
     child_volume_initialization_rate = el.find("volumeInitializationRate")
@@ -143,7 +143,7 @@ def deserialize_ec2_query(el: Element) -> Volume:
         import capo_ec2.types.volume_placement_response
 
         out["volume_placement"] = (
-            capo_ec2.types.volume_placement_response.deserialize_ec2_query(
+            capo_ec2.types.volume_placement_response._deserialize_ec2_query(
                 child_volume_placement
             )
         )
@@ -160,7 +160,7 @@ def deserialize_ec2_query(el: Element) -> Volume:
         import capo_ec2.types.multi_availability_zone_volume_configuration
 
         out["multi_availability_zone_configuration"] = (
-            capo_ec2.types.multi_availability_zone_volume_configuration.deserialize_ec2_query(
+            capo_ec2.types.multi_availability_zone_volume_configuration._deserialize_ec2_query(
                 child_multi_availability_zone_configuration
             )
         )
@@ -168,7 +168,7 @@ def deserialize_ec2_query(el: Element) -> Volume:
     if child_trim_on_attach is not None:
         import capo_ec2.types.trim_on_attach
 
-        out["trim_on_attach"] = capo_ec2.types.trim_on_attach.deserialize_ec2_query(
+        out["trim_on_attach"] = capo_ec2.types.trim_on_attach._deserialize_ec2_query(
             child_trim_on_attach
         )
     child_volume_id = el.find("volumeId")
@@ -187,12 +187,12 @@ def deserialize_ec2_query(el: Element) -> Volume:
     if child_state is not None:
         import capo_ec2.types.volume_state
 
-        out["state"] = capo_ec2.types.volume_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.volume_state._deserialize_ec2_query(child_state)
     child_create_time = el.find("createTime")
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_attachments = el.find("attachmentSet")
@@ -200,7 +200,7 @@ def deserialize_ec2_query(el: Element) -> Volume:
         import capo_ec2.types.volume_attachment_list
 
         out["attachments"] = (
-            capo_ec2.types.volume_attachment_list.deserialize_ec2_query(
+            capo_ec2.types.volume_attachment_list._deserialize_ec2_query(
                 child_attachments
             )
         )

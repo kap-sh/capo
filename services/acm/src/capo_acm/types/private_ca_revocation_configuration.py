@@ -21,13 +21,13 @@ class PrivateCaRevocationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PrivateCaRevocationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PrivateCaRevocationConfiguration) -> dict:
     out: dict = {}
     if "crl_configuration" in value:
         import capo_acm.types.private_ca_crl_configuration
 
         out["CrlConfiguration"] = (
-            capo_acm.types.private_ca_crl_configuration.serialize_aws_json_1_1(
+            capo_acm.types.private_ca_crl_configuration._serialize_aws_json_1_1(
                 value["crl_configuration"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: PrivateCaRevocationConfiguration) -> dict:
         import capo_acm.types.private_ca_ocsp_configuration
 
         out["OcspConfiguration"] = (
-            capo_acm.types.private_ca_ocsp_configuration.serialize_aws_json_1_1(
+            capo_acm.types.private_ca_ocsp_configuration._serialize_aws_json_1_1(
                 value["ocsp_configuration"]
             )
         )

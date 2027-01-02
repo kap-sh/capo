@@ -14,7 +14,7 @@ class GetOdbNetworkInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetOdbNetworkInput) -> dict:
+def _serialize_aws_json_1_0(value: GetOdbNetworkInput) -> dict:
     out: dict = {}
     out["odbNetworkId"] = value["odb_network_id"]
     return out

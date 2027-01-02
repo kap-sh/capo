@@ -33,7 +33,7 @@ class OtaTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OtaTaskSummary:
+def _deserialize_json(data: dict) -> OtaTaskSummary:
     out: OtaTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("TaskId") is not None:
         out["task_id"] = data["TaskId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> OtaTaskSummary:
         import capo_iot_managed_integrations.types.created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.created_at.deserialize_json(
+            capo_iot_managed_integrations.types.created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> OtaTaskSummary:
         import capo_iot_managed_integrations.types.last_updated_at
 
         out["last_updated_at"] = (
-            capo_iot_managed_integrations.types.last_updated_at.deserialize_json(
+            capo_iot_managed_integrations.types.last_updated_at._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -60,7 +60,9 @@ def deserialize_json(data: dict) -> OtaTaskSummary:
     if data.get("Status") is not None:
         import capo_iot_managed_integrations.types.ota_status
 
-        out["status"] = capo_iot_managed_integrations.types.ota_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_iot_managed_integrations.types.ota_status._deserialize_json(
+                data["Status"]
+            )
         )
     return out

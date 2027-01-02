@@ -65,7 +65,7 @@ class ScanJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScanJob:
+def _deserialize_json(data: dict) -> ScanJob:
     out: ScanJob = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -82,14 +82,14 @@ def deserialize_json(data: dict) -> ScanJob:
     if data.get("CompletionDate") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["completion_date"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["completion_date"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CompletionDate"]
         )
     if data.get("ContinuousScanEndTime") is not None:
         import capo_backup.types._prelude.timestamp
 
         out["continuous_scan_end_time"] = (
-            capo_backup.types._prelude.timestamp.deserialize_json(
+            capo_backup.types._prelude.timestamp._deserialize_json(
                 data["ContinuousScanEndTime"]
             )
         )
@@ -97,14 +97,14 @@ def deserialize_json(data: dict) -> ScanJob:
         import capo_backup.types._prelude.timestamp
 
         out["continuous_scan_start_time"] = (
-            capo_backup.types._prelude.timestamp.deserialize_json(
+            capo_backup.types._prelude.timestamp._deserialize_json(
                 data["ContinuousScanStartTime"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_backup.types.scan_job_creator
 
-        out["created_by"] = capo_backup.types.scan_job_creator.deserialize_json(
+        out["created_by"] = capo_backup.types.scan_job_creator._deserialize_json(
             data["CreatedBy"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> ScanJob:
     if data.get("CreationDate") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["creation_date"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CreationDate"]
         )
     else:
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> ScanJob:
     if data.get("MalwareScanner") is not None:
         import capo_backup.types.malware_scanner
 
-        out["malware_scanner"] = capo_backup.types.malware_scanner.deserialize_json(
+        out["malware_scanner"] = capo_backup.types.malware_scanner._deserialize_json(
             data["MalwareScanner"]
         )
     else:
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> ScanJob:
     if data.get("ResourceType") is not None:
         import capo_backup.types.scan_resource_type
 
-        out["resource_type"] = capo_backup.types.scan_resource_type.deserialize_json(
+        out["resource_type"] = capo_backup.types.scan_resource_type._deserialize_json(
             data["ResourceType"]
         )
     else:
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> ScanJob:
     if data.get("ScanMode") is not None:
         import capo_backup.types.scan_mode
 
-        out["scan_mode"] = capo_backup.types.scan_mode.deserialize_json(
+        out["scan_mode"] = capo_backup.types.scan_mode._deserialize_json(
             data["ScanMode"]
         )
     else:
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> ScanJob:
     if data.get("ScanResult") is not None:
         import capo_backup.types.scan_result_info
 
-        out["scan_result"] = capo_backup.types.scan_result_info.deserialize_json(
+        out["scan_result"] = capo_backup.types.scan_result_info._deserialize_json(
             data["ScanResult"]
         )
     if data.get("ScannerRoleArn") is not None:
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> ScanJob:
     if data.get("State") is not None:
         import capo_backup.types.scan_state
 
-        out["state"] = capo_backup.types.scan_state.deserialize_json(data["State"])
+        out["state"] = capo_backup.types.scan_state._deserialize_json(data["State"])
     if data.get("StatusMessage") is not None:
         out["status_message"] = data["StatusMessage"]
     return out

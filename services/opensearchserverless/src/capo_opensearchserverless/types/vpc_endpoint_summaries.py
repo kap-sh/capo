@@ -11,7 +11,7 @@ VpcEndpointSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> VpcEndpointSummaries:
+def _deserialize_aws_json_1_0(data: list) -> VpcEndpointSummaries:
     import capo_opensearchserverless.types.vpc_endpoint_summary
 
     out: VpcEndpointSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> VpcEndpointSummaries:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.vpc_endpoint_summary.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.vpc_endpoint_summary._deserialize_aws_json_1_0(
                 item
             )
         )

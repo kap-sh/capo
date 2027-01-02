@@ -33,7 +33,7 @@ class FlowDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowDefinition) -> dict:
+def _serialize_json(value: FlowDefinition) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -42,16 +42,16 @@ def serialize_json(value: FlowDefinition) -> dict:
     import capo_customer_profiles.types.source_flow_config
 
     out["SourceFlowConfig"] = (
-        capo_customer_profiles.types.source_flow_config.serialize_json(
+        capo_customer_profiles.types.source_flow_config._serialize_json(
             value["source_flow_config"]
         )
     )
     import capo_customer_profiles.types.tasks
 
-    out["Tasks"] = capo_customer_profiles.types.tasks.serialize_json(value["tasks"])
+    out["Tasks"] = capo_customer_profiles.types.tasks._serialize_json(value["tasks"])
     import capo_customer_profiles.types.trigger_config
 
-    out["TriggerConfig"] = capo_customer_profiles.types.trigger_config.serialize_json(
+    out["TriggerConfig"] = capo_customer_profiles.types.trigger_config._serialize_json(
         value["trigger_config"]
     )
     return out

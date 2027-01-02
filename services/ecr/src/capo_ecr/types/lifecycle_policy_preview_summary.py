@@ -19,7 +19,7 @@ class LifecyclePolicyPreviewSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LifecyclePolicyPreviewSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LifecyclePolicyPreviewSummary:
     out: LifecyclePolicyPreviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("expiringImageTotalCount") is not None:
         out["expiring_image_total_count"] = data["expiringImageTotalCount"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> LifecyclePolicyPreviewSummary:
         import capo_ecr.types.transitioning_image_total_counts
 
         out["transitioning_image_total_counts"] = (
-            capo_ecr.types.transitioning_image_total_counts.deserialize_aws_json_1_1(
+            capo_ecr.types.transitioning_image_total_counts._deserialize_aws_json_1_1(
                 data["transitioningImageTotalCounts"]
             )
         )

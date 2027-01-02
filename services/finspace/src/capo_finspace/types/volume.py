@@ -17,14 +17,14 @@ class Volume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Volume:
+def _deserialize_json(data: dict) -> Volume:
     out: Volume = {}  # type: ignore[typeddict-item]
     if data.get("volumeName") is not None:
         out["volume_name"] = data["volumeName"]
     if data.get("volumeType") is not None:
         import capo_finspace.types.volume_type
 
-        out["volume_type"] = capo_finspace.types.volume_type.deserialize_json(
+        out["volume_type"] = capo_finspace.types.volume_type._deserialize_json(
             data["volumeType"]
         )
     return out

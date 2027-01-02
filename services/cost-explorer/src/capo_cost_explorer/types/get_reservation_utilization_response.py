@@ -26,13 +26,13 @@ class GetReservationUtilizationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetReservationUtilizationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetReservationUtilizationResponse:
     out: GetReservationUtilizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("UtilizationsByTime") is not None:
         import capo_cost_explorer.types.utilizations_by_time
 
         out["utilizations_by_time"] = (
-            capo_cost_explorer.types.utilizations_by_time.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.utilizations_by_time._deserialize_aws_json_1_1(
                 data["UtilizationsByTime"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetReservationUtilizationResponse:
         import capo_cost_explorer.types.reservation_aggregates
 
         out["total"] = (
-            capo_cost_explorer.types.reservation_aggregates.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.reservation_aggregates._deserialize_aws_json_1_1(
                 data["Total"]
             )
         )

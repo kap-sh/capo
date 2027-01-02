@@ -24,13 +24,13 @@ class WarmPoolStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WarmPoolStatus:
+def _deserialize_aws_json_1_1(data: dict) -> WarmPoolStatus:
     out: WarmPoolStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.warm_pool_resource_status
 
         out["status"] = (
-            capo_sagemaker.types.warm_pool_resource_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.warm_pool_resource_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

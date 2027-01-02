@@ -39,7 +39,7 @@ class FleetUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FleetUtilization:
+def _deserialize_aws_json_1_1(data: dict) -> FleetUtilization:
     out: FleetUtilization = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetUtilization:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FleetUtilization:
+def _deserialize_cbor(data: dict) -> FleetUtilization:
     out: FleetUtilization = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]

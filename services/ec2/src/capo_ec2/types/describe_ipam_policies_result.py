@@ -19,7 +19,7 @@ class DescribeIpamPoliciesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeIpamPoliciesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeIpamPoliciesResult:
     out: DescribeIpamPoliciesResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribeIpamPoliciesResult:
     if child_ipam_policies is not None:
         import capo_ec2.types.ipam_policy_set
 
-        out["ipam_policies"] = capo_ec2.types.ipam_policy_set.deserialize_ec2_query(
+        out["ipam_policies"] = capo_ec2.types.ipam_policy_set._deserialize_ec2_query(
             child_ipam_policies
         )
     return out

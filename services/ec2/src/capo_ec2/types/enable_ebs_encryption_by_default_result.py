@@ -16,7 +16,7 @@ class EnableEbsEncryptionByDefaultResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableEbsEncryptionByDefaultResult:
+def _deserialize_ec2_query(el: Element) -> EnableEbsEncryptionByDefaultResult:
     out: EnableEbsEncryptionByDefaultResult = {}  # type: ignore[typeddict-item]
     child_ebs_encryption_by_default = el.find("ebsEncryptionByDefault")
     if child_ebs_encryption_by_default is not None:

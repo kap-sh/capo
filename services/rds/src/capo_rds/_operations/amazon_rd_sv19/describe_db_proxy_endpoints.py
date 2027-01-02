@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBProxyEndpointNotFoundFault":
-            raise capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyNotFoundFault":
-            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DescribeDBProxyEndpointsResult")
-    out: capo_rds.types.describe_db_proxy_endpoints_response.DescribeDBProxyEndpointsResponse = capo_rds.types.describe_db_proxy_endpoints_response.deserialize_query(
+    out: capo_rds.types.describe_db_proxy_endpoints_response.DescribeDBProxyEndpointsResponse = capo_rds.types.describe_db_proxy_endpoints_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DescribeDBProxyEndpointsResult")
-    out: capo_rds.types.describe_db_proxy_endpoints_response.DescribeDBProxyEndpointsResponse = capo_rds.types.describe_db_proxy_endpoints_response.deserialize_query(
+    out: capo_rds.types.describe_db_proxy_endpoints_response.DescribeDBProxyEndpointsResponse = capo_rds.types.describe_db_proxy_endpoints_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBProxyEndpoints"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_proxy_endpoints_request.serialize_query(
+    capo_rds.types.describe_db_proxy_endpoints_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

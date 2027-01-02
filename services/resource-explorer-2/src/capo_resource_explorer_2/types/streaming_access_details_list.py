@@ -11,7 +11,7 @@ StreamingAccessDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StreamingAccessDetailsList:
+def _deserialize_json(data: list) -> StreamingAccessDetailsList:
     import capo_resource_explorer_2.types.streaming_access_details
 
     out: StreamingAccessDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> StreamingAccessDetailsList:
         if item is None:
             continue
         out.append(
-            capo_resource_explorer_2.types.streaming_access_details.deserialize_json(
+            capo_resource_explorer_2.types.streaming_access_details._deserialize_json(
                 item
             )
         )

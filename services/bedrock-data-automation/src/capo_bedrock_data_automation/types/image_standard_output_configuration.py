@@ -19,13 +19,13 @@ class ImageStandardOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageStandardOutputConfiguration) -> dict:
+def _serialize_json(value: ImageStandardOutputConfiguration) -> dict:
     out: dict = {}
     if "extraction" in value:
         import capo_bedrock_data_automation.types.image_standard_extraction
 
         out["extraction"] = (
-            capo_bedrock_data_automation.types.image_standard_extraction.serialize_json(
+            capo_bedrock_data_automation.types.image_standard_extraction._serialize_json(
                 value["extraction"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_json(value: ImageStandardOutputConfiguration) -> dict:
         import capo_bedrock_data_automation.types.image_standard_generative_field
 
         out["generativeField"] = (
-            capo_bedrock_data_automation.types.image_standard_generative_field.serialize_json(
+            capo_bedrock_data_automation.types.image_standard_generative_field._serialize_json(
                 value["generative_field"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageStandardOutputConfiguration:
+def _deserialize_json(data: dict) -> ImageStandardOutputConfiguration:
     out: ImageStandardOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("extraction") is not None:
         import capo_bedrock_data_automation.types.image_standard_extraction
 
         out["extraction"] = (
-            capo_bedrock_data_automation.types.image_standard_extraction.deserialize_json(
+            capo_bedrock_data_automation.types.image_standard_extraction._deserialize_json(
                 data["extraction"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ImageStandardOutputConfiguration:
         import capo_bedrock_data_automation.types.image_standard_generative_field
 
         out["generative_field"] = (
-            capo_bedrock_data_automation.types.image_standard_generative_field.deserialize_json(
+            capo_bedrock_data_automation.types.image_standard_generative_field._deserialize_json(
                 data["generativeField"]
             )
         )

@@ -21,7 +21,7 @@ class ProtectedQuerySQLParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedQuerySQLParameters) -> dict:
+def _serialize_json(value: ProtectedQuerySQLParameters) -> dict:
     out: dict = {}
     if "query_string" in value:
         out["queryString"] = value["query_string"]
@@ -30,13 +30,13 @@ def serialize_json(value: ProtectedQuerySQLParameters) -> dict:
     if "parameters" in value:
         import capo_cleanrooms.types.parameter_map
 
-        out["parameters"] = capo_cleanrooms.types.parameter_map.serialize_json(
+        out["parameters"] = capo_cleanrooms.types.parameter_map._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProtectedQuerySQLParameters:
+def _deserialize_json(data: dict) -> ProtectedQuerySQLParameters:
     out: ProtectedQuerySQLParameters = {}  # type: ignore[typeddict-item]
     if data.get("queryString") is not None:
         out["query_string"] = data["queryString"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ProtectedQuerySQLParameters:
     if data.get("parameters") is not None:
         import capo_cleanrooms.types.parameter_map
 
-        out["parameters"] = capo_cleanrooms.types.parameter_map.deserialize_json(
+        out["parameters"] = capo_cleanrooms.types.parameter_map._deserialize_json(
             data["parameters"]
         )
     return out

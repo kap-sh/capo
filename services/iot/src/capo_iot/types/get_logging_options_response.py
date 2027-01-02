@@ -17,12 +17,12 @@ class GetLoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLoggingOptionsResponse:
+def _deserialize_json(data: dict) -> GetLoggingOptionsResponse:
     out: GetLoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
     if data.get("logLevel") is not None:
         import capo_iot.types.log_level
 
-        out["log_level"] = capo_iot.types.log_level.deserialize_json(data["logLevel"])
+        out["log_level"] = capo_iot.types.log_level._deserialize_json(data["logLevel"])
     return out

@@ -46,7 +46,7 @@ class OntologySummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OntologySummary:
+def _deserialize_cbor(data: dict) -> OntologySummary:
     out: OntologySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> OntologySummary:
     if data.get("status") is not None:
         import capo_context.types.ontology_status
 
-        out["status"] = capo_context.types.ontology_status.deserialize_cbor(
+        out["status"] = capo_context.types.ontology_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> OntologySummary:
     if data.get("updatedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["updated_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_cbor(data: dict) -> OntologySummary:
     if data.get("publishedAt") is not None:
         import capo_context.types._prelude.timestamp
 
-        out["published_at"] = capo_context.types._prelude.timestamp.deserialize_cbor(
+        out["published_at"] = capo_context.types._prelude.timestamp._deserialize_cbor(
             data["publishedAt"]
         )
     if data.get("nodeTypeCount") is not None:

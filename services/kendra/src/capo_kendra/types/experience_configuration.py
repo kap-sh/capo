@@ -21,13 +21,13 @@ class ExperienceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExperienceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExperienceConfiguration) -> dict:
     out: dict = {}
     if "content_source_configuration" in value:
         import capo_kendra.types.content_source_configuration
 
         out["ContentSourceConfiguration"] = (
-            capo_kendra.types.content_source_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.content_source_configuration._serialize_aws_json_1_1(
                 value["content_source_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ExperienceConfiguration) -> dict:
         import capo_kendra.types.user_identity_configuration
 
         out["UserIdentityConfiguration"] = (
-            capo_kendra.types.user_identity_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.user_identity_configuration._serialize_aws_json_1_1(
                 value["user_identity_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExperienceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExperienceConfiguration:
     out: ExperienceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ContentSourceConfiguration") is not None:
         import capo_kendra.types.content_source_configuration
 
         out["content_source_configuration"] = (
-            capo_kendra.types.content_source_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.content_source_configuration._deserialize_aws_json_1_1(
                 data["ContentSourceConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExperienceConfiguration:
         import capo_kendra.types.user_identity_configuration
 
         out["user_identity_configuration"] = (
-            capo_kendra.types.user_identity_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.user_identity_configuration._deserialize_aws_json_1_1(
                 data["UserIdentityConfiguration"]
             )
         )

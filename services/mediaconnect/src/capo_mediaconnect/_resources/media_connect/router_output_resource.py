@@ -129,7 +129,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRouterOutput")
         )
         input_: capo_mediaconnect.types.create_router_output_request.CreateRouterOutputRequest = {
@@ -199,7 +199,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRouterOutput")
         )
         input_: capo_mediaconnect.types.get_router_output_request.GetRouterOutputRequest = {
@@ -278,7 +278,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRouterOutput")
         )
         input_: capo_mediaconnect.types.update_router_output_request.UpdateRouterOutputRequest = {
@@ -345,7 +345,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRouterOutput")
         )
         input_: capo_mediaconnect.types.delete_router_output_request.DeleteRouterOutputRequest = {
@@ -402,7 +402,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRouterOutputs")
         )
         input_: capo_mediaconnect.types.list_router_outputs_request.ListRouterOutputsRequest = {}
@@ -457,7 +457,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestartRouterOutput")
         )
         input_: capo_mediaconnect.types.restart_router_output_request.RestartRouterOutputRequest = {
@@ -510,7 +510,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartRouterOutput")
         )
         input_: capo_mediaconnect.types.start_router_output_request.StartRouterOutputRequest = {
@@ -561,7 +561,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopRouterOutput")
         )
         input_: capo_mediaconnect.types.stop_router_output_request.StopRouterOutputRequest = {
@@ -616,7 +616,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TakeRouterInput")
         )
         input_: capo_mediaconnect.types.take_router_input_request.TakeRouterInputRequest = {
@@ -667,7 +667,7 @@ class RouterOutputResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetRouterOutput")
         )
         input_: capo_mediaconnect.types.batch_get_router_output_request.BatchGetRouterOutputRequest = {
@@ -754,7 +754,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRouterOutput")
         )
         input_: capo_mediaconnect.types.create_router_output_request.CreateRouterOutputRequest = {
@@ -825,7 +825,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRouterOutput")
         )
         input_: capo_mediaconnect.types.get_router_output_request.GetRouterOutputRequest = {
@@ -905,7 +905,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRouterOutput")
         )
         input_: capo_mediaconnect.types.update_router_output_request.UpdateRouterOutputRequest = {
@@ -973,7 +973,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRouterOutput")
         )
         input_: capo_mediaconnect.types.delete_router_output_request.DeleteRouterOutputRequest = {
@@ -1031,7 +1031,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRouterOutputs")
         )
         input_: capo_mediaconnect.types.list_router_outputs_request.ListRouterOutputsRequest = {}
@@ -1087,7 +1087,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestartRouterOutput")
         )
         input_: capo_mediaconnect.types.restart_router_output_request.RestartRouterOutputRequest = {
@@ -1141,7 +1141,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartRouterOutput")
         )
         input_: capo_mediaconnect.types.start_router_output_request.StartRouterOutputRequest = {
@@ -1193,7 +1193,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopRouterOutput")
         )
         input_: capo_mediaconnect.types.stop_router_output_request.StopRouterOutputRequest = {
@@ -1249,7 +1249,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("TakeRouterInput")
         )
         input_: capo_mediaconnect.types.take_router_input_request.TakeRouterInputRequest = {
@@ -1301,7 +1301,7 @@ class AsyncRouterOutputResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetRouterOutput")
         )
         input_: capo_mediaconnect.types.batch_get_router_output_request.BatchGetRouterOutputRequest = {

@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "RequestError":
-            raise capo_mturk.errors.request_error.RequestError.from_aws_json_1_1(
+            raise capo_mturk.errors.request_error.RequestError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceFault":
-            raise capo_mturk.errors.service_fault.ServiceFault.from_aws_json_1_1(
+            raise capo_mturk.errors.service_fault.ServiceFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def build_request(
         "MTurkRequesterServiceV20170117.AcceptQualificationRequest"
     )
     body: bytes | None = json.dumps(
-        capo_mturk.types.accept_qualification_request_request.serialize_aws_json_1_1(
+        capo_mturk.types.accept_qualification_request_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

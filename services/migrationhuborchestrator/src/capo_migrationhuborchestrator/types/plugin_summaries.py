@@ -11,7 +11,7 @@ PluginSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PluginSummaries:
+def _deserialize_json(data: list) -> PluginSummaries:
     import capo_migrationhuborchestrator.types.plugin_summary
 
     out: PluginSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PluginSummaries:
         if item is None:
             continue
         out.append(
-            capo_migrationhuborchestrator.types.plugin_summary.deserialize_json(item)
+            capo_migrationhuborchestrator.types.plugin_summary._deserialize_json(item)
         )
     return out

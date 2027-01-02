@@ -17,72 +17,72 @@ class AgentAccessSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentAccessSetting) -> dict:
+def _serialize_aws_json_1_1(value: AgentAccessSetting) -> dict:
     out: dict = {}
     if "agent_action" in value:
         import capo_appstream.types.agent_action
 
-        out["AgentAction"] = capo_appstream.types.agent_action.serialize_aws_json_1_1(
+        out["AgentAction"] = capo_appstream.types.agent_action._serialize_aws_json_1_1(
             value["agent_action"]
         )
     if "permission" in value:
         import capo_appstream.types.permission
 
-        out["Permission"] = capo_appstream.types.permission.serialize_aws_json_1_1(
+        out["Permission"] = capo_appstream.types.permission._serialize_aws_json_1_1(
             value["permission"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AgentAccessSetting:
+def _deserialize_aws_json_1_1(data: dict) -> AgentAccessSetting:
     out: AgentAccessSetting = {}  # type: ignore[typeddict-item]
     if data.get("AgentAction") is not None:
         import capo_appstream.types.agent_action
 
         out["agent_action"] = (
-            capo_appstream.types.agent_action.deserialize_aws_json_1_1(
+            capo_appstream.types.agent_action._deserialize_aws_json_1_1(
                 data["AgentAction"]
             )
         )
     if data.get("Permission") is not None:
         import capo_appstream.types.permission
 
-        out["permission"] = capo_appstream.types.permission.deserialize_aws_json_1_1(
+        out["permission"] = capo_appstream.types.permission._deserialize_aws_json_1_1(
             data["Permission"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentAccessSetting) -> dict:
+def _serialize_cbor(value: AgentAccessSetting) -> dict:
     out: dict = {}
     if "agent_action" in value:
         import capo_appstream.types.agent_action
 
-        out["AgentAction"] = capo_appstream.types.agent_action.serialize_cbor(
+        out["AgentAction"] = capo_appstream.types.agent_action._serialize_cbor(
             value["agent_action"]
         )
     if "permission" in value:
         import capo_appstream.types.permission
 
-        out["Permission"] = capo_appstream.types.permission.serialize_cbor(
+        out["Permission"] = capo_appstream.types.permission._serialize_cbor(
             value["permission"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AgentAccessSetting:
+def _deserialize_cbor(data: dict) -> AgentAccessSetting:
     out: AgentAccessSetting = {}  # type: ignore[typeddict-item]
     if data.get("AgentAction") is not None:
         import capo_appstream.types.agent_action
 
-        out["agent_action"] = capo_appstream.types.agent_action.deserialize_cbor(
+        out["agent_action"] = capo_appstream.types.agent_action._deserialize_cbor(
             data["AgentAction"]
         )
     if data.get("Permission") is not None:
         import capo_appstream.types.permission
 
-        out["permission"] = capo_appstream.types.permission.deserialize_cbor(
+        out["permission"] = capo_appstream.types.permission._deserialize_cbor(
             data["Permission"]
         )
     return out

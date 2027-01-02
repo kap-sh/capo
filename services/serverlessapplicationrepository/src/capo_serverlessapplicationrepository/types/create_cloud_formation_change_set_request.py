@@ -66,13 +66,13 @@ class CreateCloudFormationChangeSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
+def _serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
     out: dict = {}
     if "capabilities" in value:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["capabilities"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._serialize_json(
                 value["capabilities"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["notificationArns"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._serialize_json(
                 value["notification_arns"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of_parameter_value
 
         out["parameterOverrides"] = (
-            capo_serverlessapplicationrepository.types.__list_of_parameter_value.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of_parameter_value._serialize_json(
                 value["parameter_overrides"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["resourceTypes"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._serialize_json(
                 value["resource_types"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
         import capo_serverlessapplicationrepository.types.rollback_configuration
 
         out["rollbackConfiguration"] = (
-            capo_serverlessapplicationrepository.types.rollback_configuration.serialize_json(
+            capo_serverlessapplicationrepository.types.rollback_configuration._serialize_json(
                 value["rollback_configuration"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: CreateCloudFormationChangeSetRequest) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of_tag
 
         out["tags"] = (
-            capo_serverlessapplicationrepository.types.__list_of_tag.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of_tag._serialize_json(
                 value["tags"]
             )
         )

@@ -11,20 +11,20 @@ TrafficSplitEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficSplitEntries) -> list:
+def _serialize_json(value: TrafficSplitEntries) -> list:
     import capo_bedrock_agentcore_control.types.traffic_split_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.traffic_split_entry.serialize_json(
+            capo_bedrock_agentcore_control.types.traffic_split_entry._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> TrafficSplitEntries:
+def _deserialize_json(data: list) -> TrafficSplitEntries:
     import capo_bedrock_agentcore_control.types.traffic_split_entry
 
     out: TrafficSplitEntries = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> TrafficSplitEntries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.traffic_split_entry.deserialize_json(
+            capo_bedrock_agentcore_control.types.traffic_split_entry._deserialize_json(
                 item
             )
         )

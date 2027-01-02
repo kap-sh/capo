@@ -18,7 +18,7 @@ class UpdateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationRequest) -> dict:
     out: dict = {}
     if "data" in value:
         out["data"] = value["data"]

@@ -11,18 +11,18 @@ ContributionAnalysisDefaultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContributionAnalysisDefaultList) -> list:
+def _serialize_json(value: ContributionAnalysisDefaultList) -> list:
     import capo_quicksight.types.contribution_analysis_default
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.contribution_analysis_default.serialize_json(item)
+            capo_quicksight.types.contribution_analysis_default._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ContributionAnalysisDefaultList:
+def _deserialize_json(data: list) -> ContributionAnalysisDefaultList:
     import capo_quicksight.types.contribution_analysis_default
 
     out: ContributionAnalysisDefaultList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ContributionAnalysisDefaultList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.contribution_analysis_default.deserialize_json(item)
+            capo_quicksight.types.contribution_analysis_default._deserialize_json(item)
         )
     return out

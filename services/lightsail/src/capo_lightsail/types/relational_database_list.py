@@ -11,7 +11,7 @@ RelationalDatabaseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseList:
+def _deserialize_aws_json_1_1(data: list) -> RelationalDatabaseList:
     import capo_lightsail.types.relational_database
 
     out: RelationalDatabaseList = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.relational_database.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.relational_database._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: RelationalDatabaseList) -> list[Any]:
+def _redact_sensitive(value: RelationalDatabaseList) -> list[Any]:
     import capo_lightsail.types.relational_database
 
     return [
-        capo_lightsail.types.relational_database.redact_sensitive(item)
+        capo_lightsail.types.relational_database._redact_sensitive(item)
         for item in value
     ]

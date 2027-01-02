@@ -29,12 +29,12 @@ class SendManagedThingCommandRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendManagedThingCommandRequest) -> dict:
+def _serialize_json(value: SendManagedThingCommandRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.command_endpoints
 
     out["Endpoints"] = (
-        capo_iot_managed_integrations.types.command_endpoints.serialize_json(
+        capo_iot_managed_integrations.types.command_endpoints._serialize_json(
             value["endpoints"]
         )
     )
@@ -45,13 +45,13 @@ def serialize_json(value: SendManagedThingCommandRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SendManagedThingCommandRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SendManagedThingCommandRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_iot_managed_integrations.types.command_endpoints
 
         out["endpoints"] = (
-            capo_iot_managed_integrations.types.command_endpoints.redact_sensitive(
+            capo_iot_managed_integrations.types.command_endpoints._redact_sensitive(
                 value["endpoints"]
             )
         )

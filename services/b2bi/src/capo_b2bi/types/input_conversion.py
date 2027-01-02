@@ -20,36 +20,36 @@ class InputConversion(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InputConversion) -> dict:
+def _serialize_aws_json_1_0(value: InputConversion) -> dict:
     out: dict = {}
     import capo_b2bi.types.from_format
 
-    out["fromFormat"] = capo_b2bi.types.from_format.serialize_aws_json_1_0(
+    out["fromFormat"] = capo_b2bi.types.from_format._serialize_aws_json_1_0(
         value["from_format"]
     )
     if "format_options" in value:
         import capo_b2bi.types.format_options
 
-        out["formatOptions"] = capo_b2bi.types.format_options.serialize_aws_json_1_0(
+        out["formatOptions"] = capo_b2bi.types.format_options._serialize_aws_json_1_0(
             value["format_options"]
         )
     if "advanced_options" in value:
         import capo_b2bi.types.advanced_options
 
         out["advancedOptions"] = (
-            capo_b2bi.types.advanced_options.serialize_aws_json_1_0(
+            capo_b2bi.types.advanced_options._serialize_aws_json_1_0(
                 value["advanced_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InputConversion:
+def _deserialize_aws_json_1_0(data: dict) -> InputConversion:
     out: InputConversion = {}  # type: ignore[typeddict-item]
     if data.get("fromFormat") is not None:
         import capo_b2bi.types.from_format
 
-        out["from_format"] = capo_b2bi.types.from_format.deserialize_aws_json_1_0(
+        out["from_format"] = capo_b2bi.types.from_format._deserialize_aws_json_1_0(
             data["fromFormat"]
         )
     else:
@@ -59,14 +59,16 @@ def deserialize_aws_json_1_0(data: dict) -> InputConversion:
     if data.get("formatOptions") is not None:
         import capo_b2bi.types.format_options
 
-        out["format_options"] = capo_b2bi.types.format_options.deserialize_aws_json_1_0(
-            data["formatOptions"]
+        out["format_options"] = (
+            capo_b2bi.types.format_options._deserialize_aws_json_1_0(
+                data["formatOptions"]
+            )
         )
     if data.get("advancedOptions") is not None:
         import capo_b2bi.types.advanced_options
 
         out["advanced_options"] = (
-            capo_b2bi.types.advanced_options.deserialize_aws_json_1_0(
+            capo_b2bi.types.advanced_options._deserialize_aws_json_1_0(
                 data["advancedOptions"]
             )
         )

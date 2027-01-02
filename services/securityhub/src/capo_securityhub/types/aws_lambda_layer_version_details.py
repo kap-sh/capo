@@ -24,7 +24,7 @@ class AwsLambdaLayerVersionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaLayerVersionDetails) -> dict:
+def _serialize_json(value: AwsLambdaLayerVersionDetails) -> dict:
     out: dict = {}
     if "version" in value:
         out["Version"] = value["version"]
@@ -32,7 +32,7 @@ def serialize_json(value: AwsLambdaLayerVersionDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["CompatibleRuntimes"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["compatible_runtimes"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: AwsLambdaLayerVersionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaLayerVersionDetails:
+def _deserialize_json(data: dict) -> AwsLambdaLayerVersionDetails:
     out: AwsLambdaLayerVersionDetails = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         out["version"] = data["Version"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> AwsLambdaLayerVersionDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["compatible_runtimes"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["CompatibleRuntimes"]
             )
         )

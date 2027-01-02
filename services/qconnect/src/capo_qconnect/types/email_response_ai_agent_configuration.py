@@ -28,7 +28,7 @@ class EmailResponseAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailResponseAIAgentConfiguration) -> dict:
+def _serialize_json(value: EmailResponseAIAgentConfiguration) -> dict:
     out: dict = {}
     if "email_response_ai_prompt_id" in value:
         out["emailResponseAIPromptId"] = value["email_response_ai_prompt_id"]
@@ -42,14 +42,14 @@ def serialize_json(value: EmailResponseAIAgentConfiguration) -> dict:
         import capo_qconnect.types.association_configuration_list
 
         out["associationConfigurations"] = (
-            capo_qconnect.types.association_configuration_list.serialize_json(
+            capo_qconnect.types.association_configuration_list._serialize_json(
                 value["association_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmailResponseAIAgentConfiguration:
+def _deserialize_json(data: dict) -> EmailResponseAIAgentConfiguration:
     out: EmailResponseAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("emailResponseAIPromptId") is not None:
         out["email_response_ai_prompt_id"] = data["emailResponseAIPromptId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> EmailResponseAIAgentConfiguration:
         import capo_qconnect.types.association_configuration_list
 
         out["association_configurations"] = (
-            capo_qconnect.types.association_configuration_list.deserialize_json(
+            capo_qconnect.types.association_configuration_list._deserialize_json(
                 data["associationConfigurations"]
             )
         )

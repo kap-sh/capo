@@ -10,6 +10,6 @@ class RegisterTargetsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegisterTargetsOutput:
+def _deserialize_query(el: Element) -> RegisterTargetsOutput:
     out: RegisterTargetsOutput = {}  # type: ignore[typeddict-item]
     return out

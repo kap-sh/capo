@@ -20,22 +20,22 @@ class OpsItemEventFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsItemEventFilter) -> dict:
+def _serialize_aws_json_1_1(value: OpsItemEventFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.ops_item_event_filter_key
 
-    out["Key"] = capo_ssm.types.ops_item_event_filter_key.serialize_aws_json_1_1(
+    out["Key"] = capo_ssm.types.ops_item_event_filter_key._serialize_aws_json_1_1(
         value["key"]
     )
     import capo_ssm.types.ops_item_event_filter_values
 
-    out["Values"] = capo_ssm.types.ops_item_event_filter_values.serialize_aws_json_1_1(
+    out["Values"] = capo_ssm.types.ops_item_event_filter_values._serialize_aws_json_1_1(
         value["values"]
     )
     import capo_ssm.types.ops_item_event_filter_operator
 
     out["Operator"] = (
-        capo_ssm.types.ops_item_event_filter_operator.serialize_aws_json_1_1(
+        capo_ssm.types.ops_item_event_filter_operator._serialize_aws_json_1_1(
             value["operator"]
         )
     )

@@ -13,23 +13,23 @@ GlobalReplicationGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalReplicationGroupList:
+def _deserialize_query(el: Element) -> GlobalReplicationGroupList:
     import capo_elasticache.types.global_replication_group
 
     out: GlobalReplicationGroupList = []
     for child in el.findall("GlobalReplicationGroup"):
         out.append(
-            capo_elasticache.types.global_replication_group.deserialize_query(child)
+            capo_elasticache.types.global_replication_group._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> GlobalReplicationGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> GlobalReplicationGroupList:
     import capo_elasticache.types.global_replication_group
 
     out: GlobalReplicationGroupList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.global_replication_group.deserialize_query(child)
+            capo_elasticache.types.global_replication_group._deserialize_query(child)
         )
     return out

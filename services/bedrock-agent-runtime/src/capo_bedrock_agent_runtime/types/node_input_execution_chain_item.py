@@ -19,7 +19,7 @@ class NodeInputExecutionChainItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeInputExecutionChainItem:
+def _deserialize_json(data: dict) -> NodeInputExecutionChainItem:
     out: NodeInputExecutionChainItem = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> NodeInputExecutionChainItem:
         import capo_bedrock_agent_runtime.types.flow_control_node_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.flow_control_node_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_control_node_type._deserialize_json(
                 data["type"]
             )
         )

@@ -75,7 +75,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "SageMaker.StopNotebookInstance"
     body: bytes | None = json.dumps(
-        capo_sagemaker.types.stop_notebook_instance_input.serialize_aws_json_1_1(
+        capo_sagemaker.types.stop_notebook_instance_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

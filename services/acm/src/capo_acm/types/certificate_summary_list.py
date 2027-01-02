@@ -11,12 +11,12 @@ CertificateSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CertificateSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> CertificateSummaryList:
     import capo_acm.types.certificate_summary
 
     out: CertificateSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm.types.certificate_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_acm.types.certificate_summary._deserialize_aws_json_1_1(item))
     return out

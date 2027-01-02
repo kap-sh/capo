@@ -20,7 +20,7 @@ class EventInformation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EventInformation:
+def _deserialize_ec2_query(el: Element) -> EventInformation:
     out: EventInformation = {}  # type: ignore[typeddict-item]
     child_event_description = el.find("eventDescription")
     if child_event_description is not None:

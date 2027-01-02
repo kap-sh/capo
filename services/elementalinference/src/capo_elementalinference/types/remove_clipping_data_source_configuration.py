@@ -14,13 +14,13 @@ class RemoveClippingDataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveClippingDataSourceConfiguration) -> dict:
+def _serialize_json(value: RemoveClippingDataSourceConfiguration) -> dict:
     out: dict = {}
     out["outputName"] = value["output_name"]
     return out
 
 
-def deserialize_json(data: dict) -> RemoveClippingDataSourceConfiguration:
+def _deserialize_json(data: dict) -> RemoveClippingDataSourceConfiguration:
     out: RemoveClippingDataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("outputName") is not None:
         out["output_name"] = data["outputName"]

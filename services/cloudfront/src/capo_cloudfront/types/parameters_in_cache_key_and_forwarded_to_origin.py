@@ -32,7 +32,7 @@ class ParametersInCacheKeyAndForwardedToOrigin(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ParametersInCacheKeyAndForwardedToOrigin, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -45,22 +45,22 @@ def serialize_xml(
         )
     import capo_cloudfront.types.cache_policy_headers_config
 
-    capo_cloudfront.types.cache_policy_headers_config.serialize_xml(
+    capo_cloudfront.types.cache_policy_headers_config._serialize_xml(
         value["headers_config"], el, "HeadersConfig"
     )
     import capo_cloudfront.types.cache_policy_cookies_config
 
-    capo_cloudfront.types.cache_policy_cookies_config.serialize_xml(
+    capo_cloudfront.types.cache_policy_cookies_config._serialize_xml(
         value["cookies_config"], el, "CookiesConfig"
     )
     import capo_cloudfront.types.cache_policy_query_strings_config
 
-    capo_cloudfront.types.cache_policy_query_strings_config.serialize_xml(
+    capo_cloudfront.types.cache_policy_query_strings_config._serialize_xml(
         value["query_strings_config"], el, "QueryStringsConfig"
     )
 
 
-def deserialize_xml(el: Element) -> ParametersInCacheKeyAndForwardedToOrigin:
+def _deserialize_xml(el: Element) -> ParametersInCacheKeyAndForwardedToOrigin:
     out: ParametersInCacheKeyAndForwardedToOrigin = {}  # type: ignore[typeddict-item]
     child_enable_accept_encoding_gzip = el.find("EnableAcceptEncodingGzip")
     if child_enable_accept_encoding_gzip is not None:
@@ -79,7 +79,7 @@ def deserialize_xml(el: Element) -> ParametersInCacheKeyAndForwardedToOrigin:
         import capo_cloudfront.types.cache_policy_headers_config
 
         out["headers_config"] = (
-            capo_cloudfront.types.cache_policy_headers_config.deserialize_xml(
+            capo_cloudfront.types.cache_policy_headers_config._deserialize_xml(
                 child_headers_config
             )
         )
@@ -92,7 +92,7 @@ def deserialize_xml(el: Element) -> ParametersInCacheKeyAndForwardedToOrigin:
         import capo_cloudfront.types.cache_policy_cookies_config
 
         out["cookies_config"] = (
-            capo_cloudfront.types.cache_policy_cookies_config.deserialize_xml(
+            capo_cloudfront.types.cache_policy_cookies_config._deserialize_xml(
                 child_cookies_config
             )
         )
@@ -105,7 +105,7 @@ def deserialize_xml(el: Element) -> ParametersInCacheKeyAndForwardedToOrigin:
         import capo_cloudfront.types.cache_policy_query_strings_config
 
         out["query_strings_config"] = (
-            capo_cloudfront.types.cache_policy_query_strings_config.deserialize_xml(
+            capo_cloudfront.types.cache_policy_query_strings_config._deserialize_xml(
                 child_query_strings_config
             )
         )

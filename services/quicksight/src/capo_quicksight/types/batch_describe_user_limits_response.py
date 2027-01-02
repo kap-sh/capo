@@ -17,12 +17,12 @@ class BatchDescribeUserLimitsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDescribeUserLimitsResponse:
+def _deserialize_json(data: dict) -> BatchDescribeUserLimitsResponse:
     out: BatchDescribeUserLimitsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userLimits") is not None:
         import capo_quicksight.types.user_limits_list
 
-        out["user_limits"] = capo_quicksight.types.user_limits_list.deserialize_json(
+        out["user_limits"] = capo_quicksight.types.user_limits_list._deserialize_json(
             data["userLimits"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> BatchDescribeUserLimitsResponse:
         import capo_quicksight.types.batch_describe_user_limits_error_list
 
         out["errors"] = (
-            capo_quicksight.types.batch_describe_user_limits_error_list.deserialize_json(
+            capo_quicksight.types.batch_describe_user_limits_error_list._deserialize_json(
                 data["errors"]
             )
         )

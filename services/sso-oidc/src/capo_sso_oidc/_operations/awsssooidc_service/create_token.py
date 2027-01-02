@@ -39,47 +39,47 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_sso_oidc.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_sso_oidc.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "AuthorizationPendingException":
-            raise capo_sso_oidc.errors.authorization_pending_exception.AuthorizationPendingException.from_json(
+            raise capo_sso_oidc.errors.authorization_pending_exception.AuthorizationPendingException._from_json(
                 data, message, response=response
             )
         case "ExpiredTokenException":
-            raise capo_sso_oidc.errors.expired_token_exception.ExpiredTokenException.from_json(
+            raise capo_sso_oidc.errors.expired_token_exception.ExpiredTokenException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_sso_oidc.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_sso_oidc.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidClientException":
-            raise capo_sso_oidc.errors.invalid_client_exception.InvalidClientException.from_json(
+            raise capo_sso_oidc.errors.invalid_client_exception.InvalidClientException._from_json(
                 data, message, response=response
             )
         case "InvalidGrantException":
-            raise capo_sso_oidc.errors.invalid_grant_exception.InvalidGrantException.from_json(
+            raise capo_sso_oidc.errors.invalid_grant_exception.InvalidGrantException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_sso_oidc.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_sso_oidc.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "InvalidScopeException":
-            raise capo_sso_oidc.errors.invalid_scope_exception.InvalidScopeException.from_json(
+            raise capo_sso_oidc.errors.invalid_scope_exception.InvalidScopeException._from_json(
                 data, message, response=response
             )
         case "SlowDownException":
-            raise capo_sso_oidc.errors.slow_down_exception.SlowDownException.from_json(
+            raise capo_sso_oidc.errors.slow_down_exception.SlowDownException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedClientException":
-            raise capo_sso_oidc.errors.unauthorized_client_exception.UnauthorizedClientException.from_json(
+            raise capo_sso_oidc.errors.unauthorized_client_exception.UnauthorizedClientException._from_json(
                 data, message, response=response
             )
         case "UnsupportedGrantTypeException":
-            raise capo_sso_oidc.errors.unsupported_grant_type_exception.UnsupportedGrantTypeException.from_json(
+            raise capo_sso_oidc.errors.unsupported_grant_type_exception.UnsupportedGrantTypeException._from_json(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sso_oidc.types.create_token_response.CreateTokenResponse:
     out: capo_sso_oidc.types.create_token_response.CreateTokenResponse = (
-        capo_sso_oidc.types.create_token_response.deserialize_json(
+        capo_sso_oidc.types.create_token_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -101,7 +101,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sso_oidc.types.create_token_response.CreateTokenResponse:
     out: capo_sso_oidc.types.create_token_response.CreateTokenResponse = (
-        capo_sso_oidc.types.create_token_response.deserialize_json(
+        capo_sso_oidc.types.create_token_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -124,7 +124,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_sso_oidc.types.create_token_request.serialize_json(input_), allow_nan=False
+        capo_sso_oidc.types.create_token_request._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     normalized_url = zapros.URL(url)

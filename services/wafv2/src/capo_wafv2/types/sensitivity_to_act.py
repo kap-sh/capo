@@ -10,9 +10,9 @@ SensitivityToAct: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SensitivityToAct) -> str:
+def _serialize_aws_json_1_1(value: SensitivityToAct) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SensitivityToAct:
+def _deserialize_aws_json_1_1(data: str) -> SensitivityToAct:
     return cast(SensitivityToAct, data)

@@ -21,30 +21,30 @@ class RecipeStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecipeStep) -> dict:
+def _serialize_aws_json_1_1(value: RecipeStep) -> dict:
     out: dict = {}
     import capo_glue.types.recipe_action
 
-    out["Action"] = capo_glue.types.recipe_action.serialize_aws_json_1_1(
+    out["Action"] = capo_glue.types.recipe_action._serialize_aws_json_1_1(
         value["action"]
     )
     if "condition_expressions" in value:
         import capo_glue.types.condition_expression_list
 
         out["ConditionExpressions"] = (
-            capo_glue.types.condition_expression_list.serialize_aws_json_1_1(
+            capo_glue.types.condition_expression_list._serialize_aws_json_1_1(
                 value["condition_expressions"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecipeStep:
+def _deserialize_aws_json_1_1(data: dict) -> RecipeStep:
     out: RecipeStep = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_glue.types.recipe_action
 
-        out["action"] = capo_glue.types.recipe_action.deserialize_aws_json_1_1(
+        out["action"] = capo_glue.types.recipe_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecipeStep:
         import capo_glue.types.condition_expression_list
 
         out["condition_expressions"] = (
-            capo_glue.types.condition_expression_list.deserialize_aws_json_1_1(
+            capo_glue.types.condition_expression_list._deserialize_aws_json_1_1(
                 data["ConditionExpressions"]
             )
         )

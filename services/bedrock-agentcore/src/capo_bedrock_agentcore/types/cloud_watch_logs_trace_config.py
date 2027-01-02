@@ -28,19 +28,21 @@ class CloudWatchLogsTraceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsTraceConfig) -> dict:
+def _serialize_json(value: CloudWatchLogsTraceConfig) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.log_group_arn_list
 
     out["logGroupArns"] = (
-        capo_bedrock_agentcore.types.log_group_arn_list.serialize_json(
+        capo_bedrock_agentcore.types.log_group_arn_list._serialize_json(
             value["log_group_arns"]
         )
     )
     import capo_bedrock_agentcore.types.service_name_list
 
-    out["serviceNames"] = capo_bedrock_agentcore.types.service_name_list.serialize_json(
-        value["service_names"]
+    out["serviceNames"] = (
+        capo_bedrock_agentcore.types.service_name_list._serialize_json(
+            value["service_names"]
+        )
     )
     import capo_bedrock_agentcore._protocol.serialize
 
@@ -55,19 +57,21 @@ def serialize_json(value: CloudWatchLogsTraceConfig) -> dict:
     if "rule" in value:
         import capo_bedrock_agentcore.types.cloud_watch_logs_rule
 
-        out["rule"] = capo_bedrock_agentcore.types.cloud_watch_logs_rule.serialize_json(
-            value["rule"]
+        out["rule"] = (
+            capo_bedrock_agentcore.types.cloud_watch_logs_rule._serialize_json(
+                value["rule"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchLogsTraceConfig:
+def _deserialize_json(data: dict) -> CloudWatchLogsTraceConfig:
     out: CloudWatchLogsTraceConfig = {}  # type: ignore[typeddict-item]
     if data.get("logGroupArns") is not None:
         import capo_bedrock_agentcore.types.log_group_arn_list
 
         out["log_group_arns"] = (
-            capo_bedrock_agentcore.types.log_group_arn_list.deserialize_json(
+            capo_bedrock_agentcore.types.log_group_arn_list._deserialize_json(
                 data["logGroupArns"]
             )
         )
@@ -77,7 +81,7 @@ def deserialize_json(data: dict) -> CloudWatchLogsTraceConfig:
         import capo_bedrock_agentcore.types.service_name_list
 
         out["service_names"] = (
-            capo_bedrock_agentcore.types.service_name_list.deserialize_json(
+            capo_bedrock_agentcore.types.service_name_list._deserialize_json(
                 data["serviceNames"]
             )
         )
@@ -107,7 +111,7 @@ def deserialize_json(data: dict) -> CloudWatchLogsTraceConfig:
         import capo_bedrock_agentcore.types.cloud_watch_logs_rule
 
         out["rule"] = (
-            capo_bedrock_agentcore.types.cloud_watch_logs_rule.deserialize_json(
+            capo_bedrock_agentcore.types.cloud_watch_logs_rule._deserialize_json(
                 data["rule"]
             )
         )

@@ -11,5 +11,5 @@ EvaluationBedrockKnowledgeBaseIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationBedrockKnowledgeBaseIdentifiers:
+def _deserialize_json(data: list) -> EvaluationBedrockKnowledgeBaseIdentifiers:
     return [item for item in data if item is not None]

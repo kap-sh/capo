@@ -19,16 +19,16 @@ class Paths(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Paths, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Paths, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Quantity").text = str(value["quantity"])
     if "items" in value:
         import capo_cloudfront.types.path_list
 
-        capo_cloudfront.types.path_list.serialize_xml(value["items"], el, "Items")
+        capo_cloudfront.types.path_list._serialize_xml(value["items"], el, "Items")
 
 
-def deserialize_xml(el: Element) -> Paths:
+def _deserialize_xml(el: Element) -> Paths:
     out: Paths = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -39,5 +39,5 @@ def deserialize_xml(el: Element) -> Paths:
     if child_items is not None:
         import capo_cloudfront.types.path_list
 
-        out["items"] = capo_cloudfront.types.path_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.path_list._deserialize_xml(child_items)
     return out

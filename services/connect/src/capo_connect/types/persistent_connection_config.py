@@ -19,21 +19,21 @@ class PersistentConnectionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersistentConnectionConfig) -> dict:
+def _serialize_json(value: PersistentConnectionConfig) -> dict:
     out: dict = {}
     import capo_connect.types.channel
 
-    out["Channel"] = capo_connect.types.channel.serialize_json(value["channel"])
+    out["Channel"] = capo_connect.types.channel._serialize_json(value["channel"])
     out["PersistentConnection"] = value["persistent_connection"]
     return out
 
 
-def deserialize_json(data: dict) -> PersistentConnectionConfig:
+def _deserialize_json(data: dict) -> PersistentConnectionConfig:
     out: PersistentConnectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     else:
         import typing
 

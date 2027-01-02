@@ -24,14 +24,14 @@ class ModifyReservedInstancesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyReservedInstancesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "reserved_instances_ids" in value:
         import capo_ec2.types.reserved_instances_id_string_list
 
-        capo_ec2.types.reserved_instances_id_string_list.serialize_ec2_query(
+        capo_ec2.types.reserved_instances_id_string_list._serialize_ec2_query(
             value["reserved_instances_ids"], pairs, f"{key_prefix}ReservedInstancesId"
         )
     if "client_token" in value:
@@ -39,7 +39,7 @@ def serialize_ec2_query(
     if "target_configurations" in value:
         import capo_ec2.types.reserved_instances_configuration_list
 
-        capo_ec2.types.reserved_instances_configuration_list.serialize_ec2_query(
+        capo_ec2.types.reserved_instances_configuration_list._serialize_ec2_query(
             value["target_configurations"],
             pairs,
             f"{key_prefix}ReservedInstancesConfigurationSetItemType",

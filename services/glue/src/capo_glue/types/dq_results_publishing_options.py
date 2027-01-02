@@ -30,7 +30,7 @@ class DQResultsPublishingOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DQResultsPublishingOptions) -> dict:
+def _serialize_aws_json_1_1(value: DQResultsPublishingOptions) -> dict:
     out: dict = {}
     if "evaluation_context" in value:
         out["EvaluationContext"] = value["evaluation_context"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DQResultsPublishingOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DQResultsPublishingOptions:
+def _deserialize_aws_json_1_1(data: dict) -> DQResultsPublishingOptions:
     out: DQResultsPublishingOptions = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationContext") is not None:
         out["evaluation_context"] = data["EvaluationContext"]

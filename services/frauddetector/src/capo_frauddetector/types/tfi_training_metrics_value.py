@@ -21,13 +21,13 @@ class TFITrainingMetricsValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TFITrainingMetricsValue:
+def _deserialize_aws_json_1_1(data: dict) -> TFITrainingMetricsValue:
     out: TFITrainingMetricsValue = {}  # type: ignore[typeddict-item]
     if data.get("metricDataPoints") is not None:
         import capo_frauddetector.types.tfi_metric_data_points_list
 
         out["metric_data_points"] = (
-            capo_frauddetector.types.tfi_metric_data_points_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.tfi_metric_data_points_list._deserialize_aws_json_1_1(
                 data["metricDataPoints"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> TFITrainingMetricsValue:
         import capo_frauddetector.types.tfi_model_performance
 
         out["model_performance"] = (
-            capo_frauddetector.types.tfi_model_performance.deserialize_aws_json_1_1(
+            capo_frauddetector.types.tfi_model_performance._deserialize_aws_json_1_1(
                 data["modelPerformance"]
             )
         )

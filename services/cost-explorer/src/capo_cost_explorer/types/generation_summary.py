@@ -34,7 +34,7 @@ class GenerationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GenerationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> GenerationSummary:
     out: GenerationSummary = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
         out["recommendation_id"] = data["RecommendationId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> GenerationSummary:
         import capo_cost_explorer.types.generation_status
 
         out["generation_status"] = (
-            capo_cost_explorer.types.generation_status.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.generation_status._deserialize_aws_json_1_1(
                 data["GenerationStatus"]
             )
         )

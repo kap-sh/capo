@@ -25,7 +25,7 @@ class GetResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: GetResourceInput) -> dict:
     out: dict = {}
     out["TypeName"] = value["type_name"]
     if "type_version_id" in value:

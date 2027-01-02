@@ -70,7 +70,7 @@ class TableEncryptionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableEncryption")
         )
         input_: capo_s3tables.types.get_table_encryption_request.GetTableEncryptionRequest = {
@@ -132,7 +132,7 @@ class AsyncTableEncryptionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTableEncryption")
         )
         input_: capo_s3tables.types.get_table_encryption_request.GetTableEncryptionRequest = {

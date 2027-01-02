@@ -24,13 +24,13 @@ class SearchEvaluationFormsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchEvaluationFormsResponse:
+def _deserialize_json(data: dict) -> SearchEvaluationFormsResponse:
     out: SearchEvaluationFormsResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormSearchSummaryList") is not None:
         import capo_connect.types.evaluation_form_search_summary_list
 
         out["evaluation_form_search_summary_list"] = (
-            capo_connect.types.evaluation_form_search_summary_list.deserialize_json(
+            capo_connect.types.evaluation_form_search_summary_list._deserialize_json(
                 data["EvaluationFormSearchSummaryList"]
             )
         )

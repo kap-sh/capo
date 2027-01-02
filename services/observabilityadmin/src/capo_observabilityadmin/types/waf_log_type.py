@@ -7,9 +7,9 @@ WAFLogType: TypeAlias = Literal["WAF_LOGS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WAFLogType) -> str:
+def _serialize_json(value: WAFLogType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WAFLogType:
+def _deserialize_json(data: str) -> WAFLogType:
     return cast(WAFLogType, data)

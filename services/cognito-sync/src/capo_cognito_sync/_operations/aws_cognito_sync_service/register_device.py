@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException.from_json(
+            raise capo_cognito_sync.errors.internal_error_exception.InternalErrorException._from_json(
                 data, message, response=response
             )
         case "InvalidConfigurationException":
-            raise capo_cognito_sync.errors.invalid_configuration_exception.InvalidConfigurationException.from_json(
+            raise capo_cognito_sync.errors.invalid_configuration_exception.InvalidConfigurationException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_cognito_sync.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_cognito_sync.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cognito_sync.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_cognito_sync.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_cognito_sync.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_cognito_sync.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.register_device_response.RegisterDeviceResponse:
     out: capo_cognito_sync.types.register_device_response.RegisterDeviceResponse = (
-        capo_cognito_sync.types.register_device_response.deserialize_json(
+        capo_cognito_sync.types.register_device_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cognito_sync.types.register_device_response.RegisterDeviceResponse:
     out: capo_cognito_sync.types.register_device_response.RegisterDeviceResponse = (
-        capo_cognito_sync.types.register_device_response.deserialize_json(
+        capo_cognito_sync.types.register_device_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_cognito_sync.types.register_device_request.serialize_json(input_),
+        capo_cognito_sync.types.register_device_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

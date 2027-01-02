@@ -9,9 +9,9 @@ AppSecurityGroupManagement: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AppSecurityGroupManagement) -> str:
+def _serialize_aws_json_1_1(value: AppSecurityGroupManagement) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AppSecurityGroupManagement:
+def _deserialize_aws_json_1_1(data: str) -> AppSecurityGroupManagement:
     return cast(AppSecurityGroupManagement, data)

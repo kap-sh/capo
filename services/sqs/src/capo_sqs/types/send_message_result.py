@@ -22,7 +22,7 @@ class SendMessageResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SendMessageResult:
+def _deserialize_aws_json_1_0(data: dict) -> SendMessageResult:
     out: SendMessageResult = {}  # type: ignore[typeddict-item]
     if data.get("MD5OfMessageBody") is not None:
         out["md5_of_message_body"] = data["MD5OfMessageBody"]

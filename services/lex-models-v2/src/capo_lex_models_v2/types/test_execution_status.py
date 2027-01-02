@@ -14,5 +14,5 @@ TestExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TestExecutionStatus:
+def _deserialize_json(data: str) -> TestExecutionStatus:
     return cast(TestExecutionStatus, data)

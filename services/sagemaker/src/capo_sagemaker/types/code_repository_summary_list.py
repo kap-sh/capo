@@ -11,7 +11,7 @@ CodeRepositorySummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CodeRepositorySummaryList:
+def _deserialize_aws_json_1_1(data: list) -> CodeRepositorySummaryList:
     import capo_sagemaker.types.code_repository_summary
 
     out: CodeRepositorySummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> CodeRepositorySummaryList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.code_repository_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.code_repository_summary._deserialize_aws_json_1_1(item)
         )
     return out

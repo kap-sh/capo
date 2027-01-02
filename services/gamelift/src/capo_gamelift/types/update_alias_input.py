@@ -29,7 +29,7 @@ class UpdateAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAliasInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAliasInput) -> dict:
     out: dict = {}
     if "alias_id" in value:
         out["AliasId"] = value["alias_id"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: UpdateAliasInput) -> dict:
         import capo_gamelift.types.routing_strategy
 
         out["RoutingStrategy"] = (
-            capo_gamelift.types.routing_strategy.serialize_aws_json_1_1(
+            capo_gamelift.types.routing_strategy._serialize_aws_json_1_1(
                 value["routing_strategy"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: UpdateAliasInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAliasInput) -> dict:
+def _serialize_cbor(value: UpdateAliasInput) -> dict:
     out: dict = {}
     if "alias_id" in value:
         out["AliasId"] = value["alias_id"]
@@ -60,7 +60,7 @@ def serialize_cbor(value: UpdateAliasInput) -> dict:
     if "routing_strategy" in value:
         import capo_gamelift.types.routing_strategy
 
-        out["RoutingStrategy"] = capo_gamelift.types.routing_strategy.serialize_cbor(
+        out["RoutingStrategy"] = capo_gamelift.types.routing_strategy._serialize_cbor(
             value["routing_strategy"]
         )
     return out

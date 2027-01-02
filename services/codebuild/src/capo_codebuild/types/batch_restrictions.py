@@ -22,7 +22,7 @@ class BatchRestrictions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchRestrictions) -> dict:
+def _serialize_aws_json_1_1(value: BatchRestrictions) -> dict:
     out: dict = {}
     if "maximum_builds_allowed" in value:
         out["maximumBuildsAllowed"] = value["maximum_builds_allowed"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: BatchRestrictions) -> dict:
         import capo_codebuild.types.compute_types_allowed
 
         out["computeTypesAllowed"] = (
-            capo_codebuild.types.compute_types_allowed.serialize_aws_json_1_1(
+            capo_codebuild.types.compute_types_allowed._serialize_aws_json_1_1(
                 value["compute_types_allowed"]
             )
         )
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: BatchRestrictions) -> dict:
         import capo_codebuild.types.fleets_allowed
 
         out["fleetsAllowed"] = (
-            capo_codebuild.types.fleets_allowed.serialize_aws_json_1_1(
+            capo_codebuild.types.fleets_allowed._serialize_aws_json_1_1(
                 value["fleets_allowed"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchRestrictions:
+def _deserialize_aws_json_1_1(data: dict) -> BatchRestrictions:
     out: BatchRestrictions = {}  # type: ignore[typeddict-item]
     if data.get("maximumBuildsAllowed") is not None:
         out["maximum_builds_allowed"] = data["maximumBuildsAllowed"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchRestrictions:
         import capo_codebuild.types.compute_types_allowed
 
         out["compute_types_allowed"] = (
-            capo_codebuild.types.compute_types_allowed.deserialize_aws_json_1_1(
+            capo_codebuild.types.compute_types_allowed._deserialize_aws_json_1_1(
                 data["computeTypesAllowed"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchRestrictions:
         import capo_codebuild.types.fleets_allowed
 
         out["fleets_allowed"] = (
-            capo_codebuild.types.fleets_allowed.deserialize_aws_json_1_1(
+            capo_codebuild.types.fleets_allowed._deserialize_aws_json_1_1(
                 data["fleetsAllowed"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchRestrictions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchRestrictions) -> dict:
+def _serialize_cbor(value: BatchRestrictions) -> dict:
     out: dict = {}
     if "maximum_builds_allowed" in value:
         out["maximumBuildsAllowed"] = value["maximum_builds_allowed"]
@@ -77,20 +77,20 @@ def serialize_cbor(value: BatchRestrictions) -> dict:
         import capo_codebuild.types.compute_types_allowed
 
         out["computeTypesAllowed"] = (
-            capo_codebuild.types.compute_types_allowed.serialize_cbor(
+            capo_codebuild.types.compute_types_allowed._serialize_cbor(
                 value["compute_types_allowed"]
             )
         )
     if "fleets_allowed" in value:
         import capo_codebuild.types.fleets_allowed
 
-        out["fleetsAllowed"] = capo_codebuild.types.fleets_allowed.serialize_cbor(
+        out["fleetsAllowed"] = capo_codebuild.types.fleets_allowed._serialize_cbor(
             value["fleets_allowed"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> BatchRestrictions:
+def _deserialize_cbor(data: dict) -> BatchRestrictions:
     out: BatchRestrictions = {}  # type: ignore[typeddict-item]
     if data.get("maximumBuildsAllowed") is not None:
         out["maximum_builds_allowed"] = data["maximumBuildsAllowed"]
@@ -98,14 +98,14 @@ def deserialize_cbor(data: dict) -> BatchRestrictions:
         import capo_codebuild.types.compute_types_allowed
 
         out["compute_types_allowed"] = (
-            capo_codebuild.types.compute_types_allowed.deserialize_cbor(
+            capo_codebuild.types.compute_types_allowed._deserialize_cbor(
                 data["computeTypesAllowed"]
             )
         )
     if data.get("fleetsAllowed") is not None:
         import capo_codebuild.types.fleets_allowed
 
-        out["fleets_allowed"] = capo_codebuild.types.fleets_allowed.deserialize_cbor(
+        out["fleets_allowed"] = capo_codebuild.types.fleets_allowed._deserialize_cbor(
             data["fleetsAllowed"]
         )
     return out

@@ -18,7 +18,7 @@ class ContextAttribute(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ContextAttribute:
+def _deserialize_query(el: Element) -> ContextAttribute:
     out: ContextAttribute = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

@@ -16,13 +16,13 @@ class DescribeCertificateAuthorityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeCertificateAuthorityResponse:
+def _deserialize_json(data: dict) -> DescribeCertificateAuthorityResponse:
     out: DescribeCertificateAuthorityResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateAuthority") is not None:
         import capo_eks.types.certificate_authority
 
         out["certificate_authority"] = (
-            capo_eks.types.certificate_authority.deserialize_json(
+            capo_eks.types.certificate_authority._deserialize_json(
                 data["certificateAuthority"]
             )
         )

@@ -17,12 +17,12 @@ class ListAssociationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssociationsResult:
+def _deserialize_json(data: dict) -> ListAssociationsResult:
     out: ListAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_chatbot.types.association_list
 
-        out["associations"] = capo_chatbot.types.association_list.deserialize_json(
+        out["associations"] = capo_chatbot.types.association_list._deserialize_json(
             data["Associations"]
         )
     else:

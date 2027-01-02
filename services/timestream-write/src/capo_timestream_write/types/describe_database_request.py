@@ -14,7 +14,7 @@ class DescribeDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeDatabaseRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeDatabaseRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     return out

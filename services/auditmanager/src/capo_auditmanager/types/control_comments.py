@@ -11,20 +11,21 @@ ControlComments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlComments:
+def _deserialize_json(data: list) -> ControlComments:
     import capo_auditmanager.types.control_comment
 
     out: ControlComments = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.control_comment.deserialize_json(item))
+        out.append(capo_auditmanager.types.control_comment._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ControlComments) -> list[Any]:
+def _redact_sensitive(value: ControlComments) -> list[Any]:
     import capo_auditmanager.types.control_comment
 
     return [
-        capo_auditmanager.types.control_comment.redact_sensitive(item) for item in value
+        capo_auditmanager.types.control_comment._redact_sensitive(item)
+        for item in value
     ]

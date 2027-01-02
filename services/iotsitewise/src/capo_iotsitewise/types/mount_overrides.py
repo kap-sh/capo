@@ -14,23 +14,25 @@ class MountOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MountOverrides) -> dict:
+def _serialize_json(value: MountOverrides) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.compute_node_mounts_map
 
-    out["computeNodes"] = capo_iotsitewise.types.compute_node_mounts_map.serialize_json(
-        value["compute_nodes"]
+    out["computeNodes"] = (
+        capo_iotsitewise.types.compute_node_mounts_map._serialize_json(
+            value["compute_nodes"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MountOverrides:
+def _deserialize_json(data: dict) -> MountOverrides:
     out: MountOverrides = {}  # type: ignore[typeddict-item]
     if data.get("computeNodes") is not None:
         import capo_iotsitewise.types.compute_node_mounts_map
 
         out["compute_nodes"] = (
-            capo_iotsitewise.types.compute_node_mounts_map.deserialize_json(
+            capo_iotsitewise.types.compute_node_mounts_map._deserialize_json(
                 data["computeNodes"]
             )
         )

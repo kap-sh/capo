@@ -38,7 +38,7 @@ class UpdateBackendAuthOAuthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
+def _serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
     out: dict = {}
     if "domain_prefix" in value:
         out["domainPrefix"] = value["domain_prefix"]
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
         import capo_amplifybackend.types.o_auth_grant_type
 
         out["oAuthGrantType"] = (
-            capo_amplifybackend.types.o_auth_grant_type.serialize_json(
+            capo_amplifybackend.types.o_auth_grant_type._serialize_json(
                 value["o_auth_grant_type"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
         import capo_amplifybackend.types.list_of_o_auth_scopes_element
 
         out["oAuthScopes"] = (
-            capo_amplifybackend.types.list_of_o_auth_scopes_element.serialize_json(
+            capo_amplifybackend.types.list_of_o_auth_scopes_element._serialize_json(
                 value["o_auth_scopes"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
         import capo_amplifybackend.types.list_of__string
 
         out["redirectSignInURIs"] = (
-            capo_amplifybackend.types.list_of__string.serialize_json(
+            capo_amplifybackend.types.list_of__string._serialize_json(
                 value["redirect_sign_in_ur_is"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
         import capo_amplifybackend.types.list_of__string
 
         out["redirectSignOutURIs"] = (
-            capo_amplifybackend.types.list_of__string.serialize_json(
+            capo_amplifybackend.types.list_of__string._serialize_json(
                 value["redirect_sign_out_ur_is"]
             )
         )
@@ -78,20 +78,20 @@ def serialize_json(value: UpdateBackendAuthOAuthConfig) -> dict:
         import capo_amplifybackend.types.social_provider_settings
 
         out["socialProviderSettings"] = (
-            capo_amplifybackend.types.social_provider_settings.serialize_json(
+            capo_amplifybackend.types.social_provider_settings._serialize_json(
                 value["social_provider_settings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateBackendAuthOAuthConfig) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBackendAuthOAuthConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "social_provider_settings" in value:
         import capo_amplifybackend.types.social_provider_settings
 
         out["social_provider_settings"] = (
-            capo_amplifybackend.types.social_provider_settings.redact_sensitive(
+            capo_amplifybackend.types.social_provider_settings._redact_sensitive(
                 value["social_provider_settings"]
             )
         )

@@ -20,7 +20,7 @@ class GetSinkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSinkOutput:
+def _deserialize_json(data: dict) -> GetSinkOutput:
     out: GetSinkOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -31,5 +31,5 @@ def deserialize_json(data: dict) -> GetSinkOutput:
     if data.get("Tags") is not None:
         import capo_oam.types.tag_map_output
 
-        out["tags"] = capo_oam.types.tag_map_output.deserialize_json(data["Tags"])
+        out["tags"] = capo_oam.types.tag_map_output._deserialize_json(data["Tags"])
     return out

@@ -26,7 +26,7 @@ class Entity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Entity:
+def _deserialize_json(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = float(data["StartTime"])

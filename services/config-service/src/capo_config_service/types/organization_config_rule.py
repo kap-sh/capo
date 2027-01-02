@@ -42,7 +42,7 @@ class OrganizationConfigRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
     out: OrganizationConfigRule = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConfigRuleName") is not None:
         out["organization_config_rule_name"] = data["OrganizationConfigRuleName"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
         import capo_config_service.types.organization_managed_rule_metadata
 
         out["organization_managed_rule_metadata"] = (
-            capo_config_service.types.organization_managed_rule_metadata.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_managed_rule_metadata._deserialize_aws_json_1_1(
                 data["OrganizationManagedRuleMetadata"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
         import capo_config_service.types.organization_custom_rule_metadata
 
         out["organization_custom_rule_metadata"] = (
-            capo_config_service.types.organization_custom_rule_metadata.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_custom_rule_metadata._deserialize_aws_json_1_1(
                 data["OrganizationCustomRuleMetadata"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
         import capo_config_service.types.excluded_accounts
 
         out["excluded_accounts"] = (
-            capo_config_service.types.excluded_accounts.deserialize_aws_json_1_1(
+            capo_config_service.types.excluded_accounts._deserialize_aws_json_1_1(
                 data["ExcludedAccounts"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
         import capo_config_service.types.date
 
         out["last_update_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["LastUpdateTime"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationConfigRule:
         import capo_config_service.types.organization_custom_policy_rule_metadata_no_policy
 
         out["organization_custom_policy_rule_metadata"] = (
-            capo_config_service.types.organization_custom_policy_rule_metadata_no_policy.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_custom_policy_rule_metadata_no_policy._deserialize_aws_json_1_1(
                 data["OrganizationCustomPolicyRuleMetadata"]
             )
         )

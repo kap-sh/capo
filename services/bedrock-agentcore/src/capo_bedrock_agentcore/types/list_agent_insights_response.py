@@ -17,13 +17,13 @@ class ListAgentInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAgentInsightsResponse:
+def _deserialize_json(data: dict) -> ListAgentInsightsResponse:
     out: ListAgentInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentInsights") is not None:
         import capo_bedrock_agentcore.types.agent_insight_summary_list
 
         out["agent_insights"] = (
-            capo_bedrock_agentcore.types.agent_insight_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.agent_insight_summary_list._deserialize_json(
                 data["agentInsights"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAgentInsightsResponse:
     return out
 
 
-def redact_sensitive(value: ListAgentInsightsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAgentInsightsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent_insights" in value:
         import capo_bedrock_agentcore.types.agent_insight_summary_list
 
         out["agent_insights"] = (
-            capo_bedrock_agentcore.types.agent_insight_summary_list.redact_sensitive(
+            capo_bedrock_agentcore.types.agent_insight_summary_list._redact_sensitive(
                 value["agent_insights"]
             )
         )

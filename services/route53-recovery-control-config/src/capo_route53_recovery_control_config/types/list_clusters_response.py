@@ -21,13 +21,13 @@ class ListClustersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListClustersResponse:
+def _deserialize_json(data: dict) -> ListClustersResponse:
     out: ListClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Clusters") is not None:
         import capo_route53_recovery_control_config.types.__list_of_cluster
 
         out["clusters"] = (
-            capo_route53_recovery_control_config.types.__list_of_cluster.deserialize_json(
+            capo_route53_recovery_control_config.types.__list_of_cluster._deserialize_json(
                 data["Clusters"]
             )
         )

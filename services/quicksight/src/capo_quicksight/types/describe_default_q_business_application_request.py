@@ -17,6 +17,6 @@ class DescribeDefaultQBusinessApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDefaultQBusinessApplicationRequest) -> dict:
+def _serialize_json(value: DescribeDefaultQBusinessApplicationRequest) -> dict:
     out: dict = {}
     return out

@@ -66,7 +66,7 @@ class Solution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Solution:
+def _deserialize_aws_json_1_1(data: dict) -> Solution:
     out: Solution = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> Solution:
         import capo_personalize.types.solution_config
 
         out["solution_config"] = (
-            capo_personalize.types.solution_config.deserialize_aws_json_1_1(
+            capo_personalize.types.solution_config._deserialize_aws_json_1_1(
                 data["solutionConfig"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> Solution:
         import capo_personalize.types.auto_ml_result
 
         out["auto_ml_result"] = (
-            capo_personalize.types.auto_ml_result.deserialize_aws_json_1_1(
+            capo_personalize.types.auto_ml_result._deserialize_aws_json_1_1(
                 data["autoMLResult"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> Solution:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_aws_json_1_1(data: dict) -> Solution:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> Solution:
         import capo_personalize.types.solution_version_summary
 
         out["latest_solution_version"] = (
-            capo_personalize.types.solution_version_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.solution_version_summary._deserialize_aws_json_1_1(
                 data["latestSolutionVersion"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> Solution:
         import capo_personalize.types.solution_update_summary
 
         out["latest_solution_update"] = (
-            capo_personalize.types.solution_update_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.solution_update_summary._deserialize_aws_json_1_1(
                 data["latestSolutionUpdate"]
             )
         )

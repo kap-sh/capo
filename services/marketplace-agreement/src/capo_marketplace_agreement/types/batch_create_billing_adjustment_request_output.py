@@ -17,13 +17,13 @@ class BatchCreateBillingAdjustmentRequestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentRequestOutput:
+def _deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentRequestOutput:
     out: BatchCreateBillingAdjustmentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list
 
         out["items"] = (
-            capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentRequestO
         import capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list
 
         out["errors"] = (
-            capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_0(data: dict) -> BatchCreateBillingAdjustmentRequestO
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchCreateBillingAdjustmentRequestOutput:
+def _deserialize_cbor(data: dict) -> BatchCreateBillingAdjustmentRequestOutput:
     out: BatchCreateBillingAdjustmentRequestOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list
 
         out["items"] = (
-            capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list.deserialize_cbor(
+            capo_marketplace_agreement.types.batch_create_billing_adjustment_item_list._deserialize_cbor(
                 data["items"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_cbor(data: dict) -> BatchCreateBillingAdjustmentRequestOutput:
         import capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list
 
         out["errors"] = (
-            capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list.deserialize_cbor(
+            capo_marketplace_agreement.types.batch_create_billing_adjustment_error_list._deserialize_cbor(
                 data["errors"]
             )
         )

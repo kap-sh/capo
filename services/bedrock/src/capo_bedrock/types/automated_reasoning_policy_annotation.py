@@ -100,7 +100,7 @@ AutomatedReasoningPolicyAnnotation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AutomatedReasoningPolicyAnnotation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -109,7 +109,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_add_type_annotation
 
         return {
-            "addType": capo_bedrock.types.automated_reasoning_policy_add_type_annotation.serialize_json(
+            "addType": capo_bedrock.types.automated_reasoning_policy_add_type_annotation._serialize_json(
                 value["addType"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_update_type_annotation
 
         return {
-            "updateType": capo_bedrock.types.automated_reasoning_policy_update_type_annotation.serialize_json(
+            "updateType": capo_bedrock.types.automated_reasoning_policy_update_type_annotation._serialize_json(
                 value["updateType"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_delete_type_annotation
 
         return {
-            "deleteType": capo_bedrock.types.automated_reasoning_policy_delete_type_annotation.serialize_json(
+            "deleteType": capo_bedrock.types.automated_reasoning_policy_delete_type_annotation._serialize_json(
                 value["deleteType"]
             )
         }
@@ -133,7 +133,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_add_variable_annotation
 
         return {
-            "addVariable": capo_bedrock.types.automated_reasoning_policy_add_variable_annotation.serialize_json(
+            "addVariable": capo_bedrock.types.automated_reasoning_policy_add_variable_annotation._serialize_json(
                 value["addVariable"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_update_variable_annotation
 
         return {
-            "updateVariable": capo_bedrock.types.automated_reasoning_policy_update_variable_annotation.serialize_json(
+            "updateVariable": capo_bedrock.types.automated_reasoning_policy_update_variable_annotation._serialize_json(
                 value["updateVariable"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation
 
         return {
-            "deleteVariable": capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation.serialize_json(
+            "deleteVariable": capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation._serialize_json(
                 value["deleteVariable"]
             )
         }
@@ -157,7 +157,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_add_rule_annotation
 
         return {
-            "addRule": capo_bedrock.types.automated_reasoning_policy_add_rule_annotation.serialize_json(
+            "addRule": capo_bedrock.types.automated_reasoning_policy_add_rule_annotation._serialize_json(
                 value["addRule"]
             )
         }
@@ -165,7 +165,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_update_rule_annotation
 
         return {
-            "updateRule": capo_bedrock.types.automated_reasoning_policy_update_rule_annotation.serialize_json(
+            "updateRule": capo_bedrock.types.automated_reasoning_policy_update_rule_annotation._serialize_json(
                 value["updateRule"]
             )
         }
@@ -173,7 +173,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_delete_rule_annotation
 
         return {
-            "deleteRule": capo_bedrock.types.automated_reasoning_policy_delete_rule_annotation.serialize_json(
+            "deleteRule": capo_bedrock.types.automated_reasoning_policy_delete_rule_annotation._serialize_json(
                 value["deleteRule"]
             )
         }
@@ -181,7 +181,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation
 
         return {
-            "addRuleFromNaturalLanguage": capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation.serialize_json(
+            "addRuleFromNaturalLanguage": capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation._serialize_json(
                 value["addRuleFromNaturalLanguage"]
             )
         }
@@ -189,7 +189,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation
 
         return {
-            "updateFromRulesFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation.serialize_json(
+            "updateFromRulesFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation._serialize_json(
                 value["updateFromRulesFeedback"]
             )
         }
@@ -197,7 +197,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation
 
         return {
-            "updateFromScenarioFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation.serialize_json(
+            "updateFromScenarioFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation._serialize_json(
                 value["updateFromScenarioFeedback"]
             )
         }
@@ -205,7 +205,7 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         import capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation
 
         return {
-            "ingestContent": capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation.serialize_json(
+            "ingestContent": capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation._serialize_json(
                 value["ingestContent"]
             )
         }
@@ -215,12 +215,12 @@ def serialize_json(value: AutomatedReasoningPolicyAnnotation) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
     if data.get("addType") is not None:
         import capo_bedrock.types.automated_reasoning_policy_add_type_annotation
 
         return {
-            "addType": capo_bedrock.types.automated_reasoning_policy_add_type_annotation.deserialize_json(
+            "addType": capo_bedrock.types.automated_reasoning_policy_add_type_annotation._deserialize_json(
                 data["addType"]
             )
         }
@@ -228,7 +228,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_update_type_annotation
 
         return {
-            "updateType": capo_bedrock.types.automated_reasoning_policy_update_type_annotation.deserialize_json(
+            "updateType": capo_bedrock.types.automated_reasoning_policy_update_type_annotation._deserialize_json(
                 data["updateType"]
             )
         }
@@ -236,7 +236,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_delete_type_annotation
 
         return {
-            "deleteType": capo_bedrock.types.automated_reasoning_policy_delete_type_annotation.deserialize_json(
+            "deleteType": capo_bedrock.types.automated_reasoning_policy_delete_type_annotation._deserialize_json(
                 data["deleteType"]
             )
         }
@@ -244,7 +244,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_add_variable_annotation
 
         return {
-            "addVariable": capo_bedrock.types.automated_reasoning_policy_add_variable_annotation.deserialize_json(
+            "addVariable": capo_bedrock.types.automated_reasoning_policy_add_variable_annotation._deserialize_json(
                 data["addVariable"]
             )
         }
@@ -252,7 +252,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_update_variable_annotation
 
         return {
-            "updateVariable": capo_bedrock.types.automated_reasoning_policy_update_variable_annotation.deserialize_json(
+            "updateVariable": capo_bedrock.types.automated_reasoning_policy_update_variable_annotation._deserialize_json(
                 data["updateVariable"]
             )
         }
@@ -260,7 +260,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation
 
         return {
-            "deleteVariable": capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation.deserialize_json(
+            "deleteVariable": capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation._deserialize_json(
                 data["deleteVariable"]
             )
         }
@@ -268,7 +268,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_add_rule_annotation
 
         return {
-            "addRule": capo_bedrock.types.automated_reasoning_policy_add_rule_annotation.deserialize_json(
+            "addRule": capo_bedrock.types.automated_reasoning_policy_add_rule_annotation._deserialize_json(
                 data["addRule"]
             )
         }
@@ -276,7 +276,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_update_rule_annotation
 
         return {
-            "updateRule": capo_bedrock.types.automated_reasoning_policy_update_rule_annotation.deserialize_json(
+            "updateRule": capo_bedrock.types.automated_reasoning_policy_update_rule_annotation._deserialize_json(
                 data["updateRule"]
             )
         }
@@ -284,7 +284,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_delete_rule_annotation
 
         return {
-            "deleteRule": capo_bedrock.types.automated_reasoning_policy_delete_rule_annotation.deserialize_json(
+            "deleteRule": capo_bedrock.types.automated_reasoning_policy_delete_rule_annotation._deserialize_json(
                 data["deleteRule"]
             )
         }
@@ -292,7 +292,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation
 
         return {
-            "addRuleFromNaturalLanguage": capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation.deserialize_json(
+            "addRuleFromNaturalLanguage": capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation._deserialize_json(
                 data["addRuleFromNaturalLanguage"]
             )
         }
@@ -300,7 +300,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation
 
         return {
-            "updateFromRulesFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation.deserialize_json(
+            "updateFromRulesFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation._deserialize_json(
                 data["updateFromRulesFeedback"]
             )
         }
@@ -308,7 +308,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation
 
         return {
-            "updateFromScenarioFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation.deserialize_json(
+            "updateFromScenarioFeedback": capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation._deserialize_json(
                 data["updateFromScenarioFeedback"]
             )
         }
@@ -316,7 +316,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         import capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation
 
         return {
-            "ingestContent": capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation.deserialize_json(
+            "ingestContent": capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation._deserialize_json(
                 data["ingestContent"]
             )
         }
@@ -331,13 +331,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotation:
         )
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "addType" in value:
         import capo_bedrock.types.automated_reasoning_policy_add_type_annotation
 
         out["addType"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_type_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_type_annotation._redact_sensitive(
                 value["addType"]
             )
         )
@@ -345,7 +345,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_update_type_annotation
 
         out["updateType"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_type_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_type_annotation._redact_sensitive(
                 value["updateType"]
             )
         )
@@ -353,7 +353,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_delete_type_annotation
 
         out["deleteType"] = (
-            capo_bedrock.types.automated_reasoning_policy_delete_type_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_delete_type_annotation._redact_sensitive(
                 value["deleteType"]
             )
         )
@@ -361,7 +361,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_add_variable_annotation
 
         out["addVariable"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_variable_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_variable_annotation._redact_sensitive(
                 value["addVariable"]
             )
         )
@@ -369,7 +369,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_update_variable_annotation
 
         out["updateVariable"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_variable_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_variable_annotation._redact_sensitive(
                 value["updateVariable"]
             )
         )
@@ -377,7 +377,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation
 
         out["deleteVariable"] = (
-            capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_delete_variable_annotation._redact_sensitive(
                 value["deleteVariable"]
             )
         )
@@ -385,7 +385,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_add_rule_annotation
 
         out["addRule"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_rule_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_rule_annotation._redact_sensitive(
                 value["addRule"]
             )
         )
@@ -393,7 +393,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_update_rule_annotation
 
         out["updateRule"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_rule_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_rule_annotation._redact_sensitive(
                 value["updateRule"]
             )
         )
@@ -401,7 +401,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation
 
         out["addRuleFromNaturalLanguage"] = (
-            capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_add_rule_from_natural_language_annotation._redact_sensitive(
                 value["addRuleFromNaturalLanguage"]
             )
         )
@@ -409,7 +409,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation
 
         out["updateFromRulesFeedback"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_from_rule_feedback_annotation._redact_sensitive(
                 value["updateFromRulesFeedback"]
             )
         )
@@ -417,7 +417,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation
 
         out["updateFromScenarioFeedback"] = (
-            capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_update_from_scenario_feedback_annotation._redact_sensitive(
                 value["updateFromScenarioFeedback"]
             )
         )
@@ -425,7 +425,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyAnnotation) -> dict[str, Any
         import capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation
 
         out["ingestContent"] = (
-            capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_ingest_content_annotation._redact_sensitive(
                 value["ingestContent"]
             )
         )

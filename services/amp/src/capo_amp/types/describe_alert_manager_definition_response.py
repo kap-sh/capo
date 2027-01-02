@@ -16,13 +16,13 @@ class DescribeAlertManagerDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAlertManagerDefinitionResponse:
+def _deserialize_json(data: dict) -> DescribeAlertManagerDefinitionResponse:
     out: DescribeAlertManagerDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("alertManagerDefinition") is not None:
         import capo_amp.types.alert_manager_definition_description
 
         out["alert_manager_definition"] = (
-            capo_amp.types.alert_manager_definition_description.deserialize_json(
+            capo_amp.types.alert_manager_definition_description._deserialize_json(
                 data["alertManagerDefinition"]
             )
         )

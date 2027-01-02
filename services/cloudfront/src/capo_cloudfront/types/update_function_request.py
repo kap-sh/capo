@@ -25,21 +25,21 @@ class UpdateFunctionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: UpdateFunctionRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: UpdateFunctionRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.function_config
 
-    capo_cloudfront.types.function_config.serialize_xml(
+    capo_cloudfront.types.function_config._serialize_xml(
         value["function_config"], el, "FunctionConfig"
     )
     import capo_cloudfront.types.function_blob
 
-    capo_cloudfront.types.function_blob.serialize_xml(
+    capo_cloudfront.types.function_blob._serialize_xml(
         value["function_code"], el, "FunctionCode"
     )
 
 
-def redact_sensitive(value: UpdateFunctionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "function_code" in value:
         out["function_code"] = "*** Sensitive Data Redacted ***"

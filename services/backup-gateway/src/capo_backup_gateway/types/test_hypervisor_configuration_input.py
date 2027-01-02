@@ -23,7 +23,7 @@ class TestHypervisorConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestHypervisorConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: TestHypervisorConfigurationInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     out["Host"] = value["host"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: TestHypervisorConfigurationInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TestHypervisorConfigurationInput) -> dict:
+def _serialize_cbor(value: TestHypervisorConfigurationInput) -> dict:
     out: dict = {}
     out["GatewayArn"] = value["gateway_arn"]
     out["Host"] = value["host"]
@@ -46,7 +46,7 @@ def serialize_cbor(value: TestHypervisorConfigurationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: TestHypervisorConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: TestHypervisorConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"

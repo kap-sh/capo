@@ -24,13 +24,13 @@ class CreateSegmentEstimateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSegmentEstimateRequest) -> dict:
+def _serialize_json(value: CreateSegmentEstimateRequest) -> dict:
     out: dict = {}
     if "segment_query" in value:
         import capo_customer_profiles.types.segment_group_structure
 
         out["SegmentQuery"] = (
-            capo_customer_profiles.types.segment_group_structure.serialize_json(
+            capo_customer_profiles.types.segment_group_structure._serialize_json(
                 value["segment_query"]
             )
         )
@@ -39,13 +39,13 @@ def serialize_json(value: CreateSegmentEstimateRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateSegmentEstimateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSegmentEstimateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "segment_query" in value:
         import capo_customer_profiles.types.segment_group_structure
 
         out["segment_query"] = (
-            capo_customer_profiles.types.segment_group_structure.redact_sensitive(
+            capo_customer_profiles.types.segment_group_structure._redact_sensitive(
                 value["segment_query"]
             )
         )

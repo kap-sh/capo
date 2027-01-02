@@ -32,7 +32,7 @@ class ListResourcesAssociatedToCustomLineItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesAssociatedToCustomLineItemInput) -> dict:
+def _serialize_json(value: ListResourcesAssociatedToCustomLineItemInput) -> dict:
     out: dict = {}
     if "billing_period" in value:
         out["BillingPeriod"] = value["billing_period"]
@@ -45,7 +45,7 @@ def serialize_json(value: ListResourcesAssociatedToCustomLineItemInput) -> dict:
         import capo_billingconductor.types.list_resources_associated_to_custom_line_item_filter
 
         out["Filters"] = (
-            capo_billingconductor.types.list_resources_associated_to_custom_line_item_filter.serialize_json(
+            capo_billingconductor.types.list_resources_associated_to_custom_line_item_filter._serialize_json(
                 value["filters"]
             )
         )

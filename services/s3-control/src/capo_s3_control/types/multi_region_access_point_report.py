@@ -40,7 +40,7 @@ class MultiRegionAccessPointReport(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MultiRegionAccessPointReport:
+def _deserialize_xml(el: Element) -> MultiRegionAccessPointReport:
     out: MultiRegionAccessPointReport = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -52,7 +52,7 @@ def deserialize_xml(el: Element) -> MultiRegionAccessPointReport:
     if child_created_at is not None:
         import capo_s3_control.types.creation_timestamp
 
-        out["created_at"] = capo_s3_control.types.creation_timestamp.deserialize_xml(
+        out["created_at"] = capo_s3_control.types.creation_timestamp._deserialize_xml(
             child_created_at
         )
     child_public_access_block = el.find("PublicAccessBlock")
@@ -60,7 +60,7 @@ def deserialize_xml(el: Element) -> MultiRegionAccessPointReport:
         import capo_s3_control.types.public_access_block_configuration
 
         out["public_access_block"] = (
-            capo_s3_control.types.public_access_block_configuration.deserialize_xml(
+            capo_s3_control.types.public_access_block_configuration._deserialize_xml(
                 child_public_access_block
             )
         )
@@ -69,7 +69,7 @@ def deserialize_xml(el: Element) -> MultiRegionAccessPointReport:
         import capo_s3_control.types.multi_region_access_point_status
 
         out["status"] = (
-            capo_s3_control.types.multi_region_access_point_status.deserialize_xml(
+            capo_s3_control.types.multi_region_access_point_status._deserialize_xml(
                 child_status
             )
         )
@@ -77,7 +77,7 @@ def deserialize_xml(el: Element) -> MultiRegionAccessPointReport:
     if child_regions is not None:
         import capo_s3_control.types.region_report_list
 
-        out["regions"] = capo_s3_control.types.region_report_list.deserialize_xml(
+        out["regions"] = capo_s3_control.types.region_report_list._deserialize_xml(
             child_regions
         )
     return out

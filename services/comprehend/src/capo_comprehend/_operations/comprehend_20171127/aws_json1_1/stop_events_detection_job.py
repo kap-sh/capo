@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_comprehend.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_comprehend.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_comprehend.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "JobNotFoundException":
-            raise capo_comprehend.errors.job_not_found_exception.JobNotFoundException.from_aws_json_1_1(
+            raise capo_comprehend.errors.job_not_found_exception.JobNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.stop_events_detection_job_response.StopEventsDetectionJobResponse:
-    out: capo_comprehend.types.stop_events_detection_job_response.StopEventsDetectionJobResponse = capo_comprehend.types.stop_events_detection_job_response.deserialize_aws_json_1_1(
+    out: capo_comprehend.types.stop_events_detection_job_response.StopEventsDetectionJobResponse = capo_comprehend.types.stop_events_detection_job_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehend.types.stop_events_detection_job_response.StopEventsDetectionJobResponse:
-    out: capo_comprehend.types.stop_events_detection_job_response.StopEventsDetectionJobResponse = capo_comprehend.types.stop_events_detection_job_response.deserialize_aws_json_1_1(
+    out: capo_comprehend.types.stop_events_detection_job_response.StopEventsDetectionJobResponse = capo_comprehend.types.stop_events_detection_job_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Comprehend_20171127.StopEventsDetectionJob"
     body: bytes | None = json.dumps(
-        capo_comprehend.types.stop_events_detection_job_request.serialize_aws_json_1_1(
+        capo_comprehend.types.stop_events_detection_job_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

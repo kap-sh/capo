@@ -28,13 +28,13 @@ class AWSConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSConfiguration) -> dict:
+def _serialize_json(value: AWSConfiguration) -> dict:
     out: dict = {}
     out["assumableRoleArn"] = value["assumable_role_arn"]
     out["accountId"] = value["account_id"]
     import capo_devops_agent.types.monitor_account_type
 
-    out["accountType"] = capo_devops_agent.types.monitor_account_type.serialize_json(
+    out["accountType"] = capo_devops_agent.types.monitor_account_type._serialize_json(
         value["account_type"]
     )
     if "agent_elevated_role_arn" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: AWSConfiguration) -> dict:
         import capo_devops_agent.types.validation_status
 
         out["agentElevatedRoleArnStatus"] = (
-            capo_devops_agent.types.validation_status.serialize_json(
+            capo_devops_agent.types.validation_status._serialize_json(
                 value["agent_elevated_role_arn_status"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: AWSConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AWSConfiguration:
+def _deserialize_json(data: dict) -> AWSConfiguration:
     out: AWSConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("assumableRoleArn") is not None:
         out["assumable_role_arn"] = data["assumableRoleArn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AWSConfiguration:
         import capo_devops_agent.types.monitor_account_type
 
         out["account_type"] = (
-            capo_devops_agent.types.monitor_account_type.deserialize_json(
+            capo_devops_agent.types.monitor_account_type._deserialize_json(
                 data["accountType"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AWSConfiguration:
         import capo_devops_agent.types.validation_status
 
         out["agent_elevated_role_arn_status"] = (
-            capo_devops_agent.types.validation_status.deserialize_json(
+            capo_devops_agent.types.validation_status._deserialize_json(
                 data["agentElevatedRoleArnStatus"]
             )
         )

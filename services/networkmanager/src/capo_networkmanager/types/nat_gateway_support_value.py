@@ -9,5 +9,5 @@ NatGatewaySupportValue: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NatGatewaySupportValue) -> str:
+def _serialize_json(value: NatGatewaySupportValue) -> str:
     return value

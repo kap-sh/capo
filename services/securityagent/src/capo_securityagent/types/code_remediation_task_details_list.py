@@ -11,7 +11,7 @@ CodeRemediationTaskDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeRemediationTaskDetailsList:
+def _deserialize_json(data: list) -> CodeRemediationTaskDetailsList:
     import capo_securityagent.types.code_remediation_task_details
 
     out: CodeRemediationTaskDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CodeRemediationTaskDetailsList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.code_remediation_task_details.deserialize_json(
+            capo_securityagent.types.code_remediation_task_details._deserialize_json(
                 item
             )
         )

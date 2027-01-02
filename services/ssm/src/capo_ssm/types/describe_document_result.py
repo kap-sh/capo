@@ -14,12 +14,12 @@ class DescribeDocumentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDocumentResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDocumentResult:
     out: DescribeDocumentResult = {}  # type: ignore[typeddict-item]
     if data.get("Document") is not None:
         import capo_ssm.types.document_description
 
-        out["document"] = capo_ssm.types.document_description.deserialize_aws_json_1_1(
+        out["document"] = capo_ssm.types.document_description._deserialize_aws_json_1_1(
             data["Document"]
         )
     return out

@@ -19,13 +19,13 @@ class FlowFailureEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowFailureEvent:
+def _deserialize_json(data: dict) -> FlowFailureEvent:
     out: FlowFailureEvent = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["timestamp"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["timestamp"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> FlowFailureEvent:
         import capo_bedrock_agent_runtime.types.flow_error_code
 
         out["error_code"] = (
-            capo_bedrock_agent_runtime.types.flow_error_code.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

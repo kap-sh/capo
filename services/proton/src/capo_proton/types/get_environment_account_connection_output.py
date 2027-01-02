@@ -18,13 +18,13 @@ class GetEnvironmentAccountConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEnvironmentAccountConnectionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetEnvironmentAccountConnectionOutput:
     out: GetEnvironmentAccountConnectionOutput = {}  # type: ignore[typeddict-item]
     if data.get("environmentAccountConnection") is not None:
         import capo_proton.types.environment_account_connection
 
         out["environment_account_connection"] = (
-            capo_proton.types.environment_account_connection.deserialize_aws_json_1_0(
+            capo_proton.types.environment_account_connection._deserialize_aws_json_1_0(
                 data["environmentAccountConnection"]
             )
         )

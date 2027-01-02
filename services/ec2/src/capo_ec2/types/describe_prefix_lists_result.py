@@ -19,7 +19,7 @@ class DescribePrefixListsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribePrefixListsResult:
+def _deserialize_ec2_query(el: Element) -> DescribePrefixListsResult:
     out: DescribePrefixListsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribePrefixListsResult:
     if child_prefix_lists is not None:
         import capo_ec2.types.prefix_list_set
 
-        out["prefix_lists"] = capo_ec2.types.prefix_list_set.deserialize_ec2_query(
+        out["prefix_lists"] = capo_ec2.types.prefix_list_set._deserialize_ec2_query(
             child_prefix_lists
         )
     return out

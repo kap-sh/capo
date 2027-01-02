@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DirectConnectClientException":
-            raise capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException.from_cbor(
+            raise capo_direct_connect.errors.direct_connect_client_exception.DirectConnectClientException._from_cbor(
                 data, message, response=response
             )
         case "DirectConnectServerException":
-            raise capo_direct_connect.errors.direct_connect_server_exception.DirectConnectServerException.from_cbor(
+            raise capo_direct_connect.errors.direct_connect_server_exception.DirectConnectServerException._from_cbor(
                 data, message, response=response
             )
         case "DuplicateTagKeysException":
-            raise capo_direct_connect.errors.duplicate_tag_keys_exception.DuplicateTagKeysException.from_cbor(
+            raise capo_direct_connect.errors.duplicate_tag_keys_exception.DuplicateTagKeysException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_direct_connect.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_direct_connect.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_direct_connect.errors.too_many_tags_exception.TooManyTagsException.from_cbor(
+            raise capo_direct_connect.errors.too_many_tags_exception.TooManyTagsException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_direct_connect.types.virtual_interface.VirtualInterface:
     out: capo_direct_connect.types.virtual_interface.VirtualInterface = (
-        capo_direct_connect.types.virtual_interface.deserialize_cbor(
+        capo_direct_connect.types.virtual_interface._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_direct_connect.types.virtual_interface.VirtualInterface:
     out: capo_direct_connect.types.virtual_interface.VirtualInterface = (
-        capo_direct_connect.types.virtual_interface.deserialize_cbor(
+        capo_direct_connect.types.virtual_interface._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -131,7 +131,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_direct_connect.types.allocate_public_virtual_interface_request.serialize_cbor(
+        capo_direct_connect.types.allocate_public_virtual_interface_request._serialize_cbor(
             input_
         )
     )

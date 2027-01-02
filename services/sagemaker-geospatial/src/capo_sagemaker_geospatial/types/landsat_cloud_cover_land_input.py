@@ -11,7 +11,7 @@ class LandsatCloudCoverLandInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LandsatCloudCoverLandInput) -> dict:
+def _serialize_json(value: LandsatCloudCoverLandInput) -> dict:
     out: dict = {}
     out["LowerBound"] = (
         "NaN"
@@ -34,7 +34,7 @@ def serialize_json(value: LandsatCloudCoverLandInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LandsatCloudCoverLandInput:
+def _deserialize_json(data: dict) -> LandsatCloudCoverLandInput:
     out: LandsatCloudCoverLandInput = {}  # type: ignore[typeddict-item]
     if data.get("LowerBound") is not None:
         out["lower_bound"] = float(data["LowerBound"])

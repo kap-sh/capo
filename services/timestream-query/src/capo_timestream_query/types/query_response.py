@@ -33,7 +33,7 @@ class QueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> QueryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> QueryResponse:
     out: QueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryResponse:
     if data.get("Rows") is not None:
         import capo_timestream_query.types.row_list
 
-        out["rows"] = capo_timestream_query.types.row_list.deserialize_aws_json_1_0(
+        out["rows"] = capo_timestream_query.types.row_list._deserialize_aws_json_1_0(
             data["Rows"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryResponse:
         import capo_timestream_query.types.column_info_list
 
         out["column_info"] = (
-            capo_timestream_query.types.column_info_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.column_info_list._deserialize_aws_json_1_0(
                 data["ColumnInfo"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryResponse:
         import capo_timestream_query.types.query_status
 
         out["query_status"] = (
-            capo_timestream_query.types.query_status.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_status._deserialize_aws_json_1_0(
                 data["QueryStatus"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> QueryResponse:
         import capo_timestream_query.types.query_insights_response
 
         out["query_insights_response"] = (
-            capo_timestream_query.types.query_insights_response.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_insights_response._deserialize_aws_json_1_0(
                 data["QueryInsightsResponse"]
             )
         )

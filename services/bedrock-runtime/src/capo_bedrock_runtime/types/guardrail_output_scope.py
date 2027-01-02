@@ -9,5 +9,5 @@ GuardrailOutputScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailOutputScope) -> str:
+def _serialize_json(value: GuardrailOutputScope) -> str:
     return value

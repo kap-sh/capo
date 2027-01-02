@@ -14,12 +14,12 @@ class StateChangeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StateChangeConfiguration:
+def _deserialize_json(data: dict) -> StateChangeConfiguration:
     out: StateChangeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("triggerType") is not None:
         import capo_iot_events_data.types.trigger_type
 
-        out["trigger_type"] = capo_iot_events_data.types.trigger_type.deserialize_json(
+        out["trigger_type"] = capo_iot_events_data.types.trigger_type._deserialize_json(
             data["triggerType"]
         )
     return out

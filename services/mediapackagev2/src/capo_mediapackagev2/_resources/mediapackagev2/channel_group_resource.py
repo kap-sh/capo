@@ -98,7 +98,7 @@ class ChannelGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateChannelGroup")
         )
         input_: capo_mediapackagev2.types.create_channel_group_request.CreateChannelGroupRequest = {
@@ -159,7 +159,7 @@ class ChannelGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChannelGroup")
         )
         input_: capo_mediapackagev2.types.get_channel_group_request.GetChannelGroupRequest = {
@@ -220,7 +220,7 @@ class ChannelGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateChannelGroup")
         )
         input_: capo_mediapackagev2.types.update_channel_group_request.UpdateChannelGroupRequest = {
@@ -278,7 +278,7 @@ class ChannelGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteChannelGroup")
         )
         input_: capo_mediapackagev2.types.delete_channel_group_request.DeleteChannelGroupRequest = {
@@ -335,7 +335,7 @@ class ChannelGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListChannelGroups")
         )
         input_: capo_mediapackagev2.types.list_channel_groups_request.ListChannelGroupsRequest = {}
@@ -409,7 +409,7 @@ class AsyncChannelGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateChannelGroup")
         )
         input_: capo_mediapackagev2.types.create_channel_group_request.CreateChannelGroupRequest = {
@@ -471,7 +471,7 @@ class AsyncChannelGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetChannelGroup")
         )
         input_: capo_mediapackagev2.types.get_channel_group_request.GetChannelGroupRequest = {
@@ -533,7 +533,7 @@ class AsyncChannelGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateChannelGroup")
         )
         input_: capo_mediapackagev2.types.update_channel_group_request.UpdateChannelGroupRequest = {
@@ -592,7 +592,7 @@ class AsyncChannelGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteChannelGroup")
         )
         input_: capo_mediapackagev2.types.delete_channel_group_request.DeleteChannelGroupRequest = {
@@ -650,7 +650,7 @@ class AsyncChannelGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListChannelGroups")
         )
         input_: capo_mediapackagev2.types.list_channel_groups_request.ListChannelGroupsRequest = {}

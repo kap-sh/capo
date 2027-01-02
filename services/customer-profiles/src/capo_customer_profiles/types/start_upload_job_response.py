@@ -8,6 +8,6 @@ class StartUploadJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartUploadJobResponse:
+def _deserialize_json(data: dict) -> StartUploadJobResponse:
     out: StartUploadJobResponse = {}  # type: ignore[typeddict-item]
     return out

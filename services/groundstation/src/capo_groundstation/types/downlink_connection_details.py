@@ -21,32 +21,32 @@ class DownlinkConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DownlinkConnectionDetails) -> dict:
+def _serialize_json(value: DownlinkConnectionDetails) -> dict:
     out: dict = {}
     import capo_groundstation.types.ranged_connection_details
 
     out["agentIpAndPortAddress"] = (
-        capo_groundstation.types.ranged_connection_details.serialize_json(
+        capo_groundstation.types.ranged_connection_details._serialize_json(
             value["agent_ip_and_port_address"]
         )
     )
     import capo_groundstation.types.connection_details
 
     out["egressAddressAndPort"] = (
-        capo_groundstation.types.connection_details.serialize_json(
+        capo_groundstation.types.connection_details._serialize_json(
             value["egress_address_and_port"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DownlinkConnectionDetails:
+def _deserialize_json(data: dict) -> DownlinkConnectionDetails:
     out: DownlinkConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("agentIpAndPortAddress") is not None:
         import capo_groundstation.types.ranged_connection_details
 
         out["agent_ip_and_port_address"] = (
-            capo_groundstation.types.ranged_connection_details.deserialize_json(
+            capo_groundstation.types.ranged_connection_details._deserialize_json(
                 data["agentIpAndPortAddress"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DownlinkConnectionDetails:
         import capo_groundstation.types.connection_details
 
         out["egress_address_and_port"] = (
-            capo_groundstation.types.connection_details.deserialize_json(
+            capo_groundstation.types.connection_details._deserialize_json(
                 data["egressAddressAndPort"]
             )
         )

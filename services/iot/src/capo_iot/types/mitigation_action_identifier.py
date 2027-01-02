@@ -22,7 +22,7 @@ class MitigationActionIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MitigationActionIdentifier:
+def _deserialize_json(data: dict) -> MitigationActionIdentifier:
     out: MitigationActionIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> MitigationActionIdentifier:
     if data.get("creationDate") is not None:
         import capo_iot.types.timestamp
 
-        out["creation_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iot.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     return out

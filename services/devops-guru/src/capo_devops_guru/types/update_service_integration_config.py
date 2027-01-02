@@ -25,13 +25,13 @@ class UpdateServiceIntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceIntegrationConfig) -> dict:
+def _serialize_json(value: UpdateServiceIntegrationConfig) -> dict:
     out: dict = {}
     if "ops_center" in value:
         import capo_devops_guru.types.ops_center_integration_config
 
         out["OpsCenter"] = (
-            capo_devops_guru.types.ops_center_integration_config.serialize_json(
+            capo_devops_guru.types.ops_center_integration_config._serialize_json(
                 value["ops_center"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateServiceIntegrationConfig) -> dict:
         import capo_devops_guru.types.logs_anomaly_detection_integration_config
 
         out["LogsAnomalyDetection"] = (
-            capo_devops_guru.types.logs_anomaly_detection_integration_config.serialize_json(
+            capo_devops_guru.types.logs_anomaly_detection_integration_config._serialize_json(
                 value["logs_anomaly_detection"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: UpdateServiceIntegrationConfig) -> dict:
         import capo_devops_guru.types.kms_server_side_encryption_integration_config
 
         out["KMSServerSideEncryption"] = (
-            capo_devops_guru.types.kms_server_side_encryption_integration_config.serialize_json(
+            capo_devops_guru.types.kms_server_side_encryption_integration_config._serialize_json(
                 value["kms_server_side_encryption"]
             )
         )

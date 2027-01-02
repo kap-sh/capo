@@ -11,7 +11,7 @@ SensorStatisticsSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SensorStatisticsSummaries:
+def _deserialize_aws_json_1_0(data: list) -> SensorStatisticsSummaries:
     import capo_lookoutequipment.types.sensor_statistics_summary
 
     out: SensorStatisticsSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SensorStatisticsSummaries:
         if item is None:
             continue
         out.append(
-            capo_lookoutequipment.types.sensor_statistics_summary.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.sensor_statistics_summary._deserialize_aws_json_1_0(
                 item
             )
         )

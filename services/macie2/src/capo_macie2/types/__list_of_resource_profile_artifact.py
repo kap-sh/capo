@@ -11,12 +11,12 @@ __listOfResourceProfileArtifact: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfResourceProfileArtifact:
+def _deserialize_json(data: list) -> __listOfResourceProfileArtifact:
     import capo_macie2.types.resource_profile_artifact
 
     out: __listOfResourceProfileArtifact = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.resource_profile_artifact.deserialize_json(item))
+        out.append(capo_macie2.types.resource_profile_artifact._deserialize_json(item))
     return out

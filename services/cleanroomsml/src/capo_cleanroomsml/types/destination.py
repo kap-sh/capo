@@ -15,22 +15,22 @@ class Destination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
+def _serialize_json(value: Destination) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.s3_config_map
 
-    out["s3Destination"] = capo_cleanroomsml.types.s3_config_map.serialize_json(
+    out["s3Destination"] = capo_cleanroomsml.types.s3_config_map._serialize_json(
         value["s3_destination"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Destination:
+def _deserialize_json(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("s3Destination") is not None:
         import capo_cleanroomsml.types.s3_config_map
 
-        out["s3_destination"] = capo_cleanroomsml.types.s3_config_map.deserialize_json(
+        out["s3_destination"] = capo_cleanroomsml.types.s3_config_map._deserialize_json(
             data["s3Destination"]
         )
     else:

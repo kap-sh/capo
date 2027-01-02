@@ -38,7 +38,7 @@ class UpdateGlobalResolverInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGlobalResolverInput) -> dict:
+def _serialize_json(value: UpdateGlobalResolverInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateGlobalResolverInput) -> dict:
         import capo_route53globalresolver.types.global_resolver_ip_address_type
 
         out["ipAddressType"] = (
-            capo_route53globalresolver.types.global_resolver_ip_address_type.serialize_json(
+            capo_route53globalresolver.types.global_resolver_ip_address_type._serialize_json(
                 value["ip_address_type"]
             )
         )
@@ -58,14 +58,14 @@ def serialize_json(value: UpdateGlobalResolverInput) -> dict:
         import capo_route53globalresolver.types.public_ip_status
 
         out["publicIpStatus"] = (
-            capo_route53globalresolver.types.public_ip_status.serialize_json(
+            capo_route53globalresolver.types.public_ip_status._serialize_json(
                 value["public_ip_status"]
             )
         )
     if "regions" in value:
         import capo_route53globalresolver.types.regions
 
-        out["regions"] = capo_route53globalresolver.types.regions.serialize_json(
+        out["regions"] = capo_route53globalresolver.types.regions._serialize_json(
             value["regions"]
         )
     return out

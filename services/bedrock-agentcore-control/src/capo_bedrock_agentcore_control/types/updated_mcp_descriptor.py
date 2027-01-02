@@ -16,13 +16,13 @@ class UpdatedMcpDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedMcpDescriptor) -> dict:
+def _serialize_json(value: UpdatedMcpDescriptor) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_bedrock_agentcore_control.types.updated_mcp_descriptor_fields
 
         out["optionalValue"] = (
-            capo_bedrock_agentcore_control.types.updated_mcp_descriptor_fields.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_mcp_descriptor_fields._serialize_json(
                 value["optional_value"]
             )
         )

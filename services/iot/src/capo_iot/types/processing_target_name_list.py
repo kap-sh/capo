@@ -11,5 +11,5 @@ ProcessingTargetNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProcessingTargetNameList:
+def _deserialize_json(data: list) -> ProcessingTargetNameList:
     return [item for item in data if item is not None]

@@ -28,7 +28,7 @@ class DataProviderDescriptor(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataProviderDescriptor:
+def _deserialize_aws_json_1_1(data: dict) -> DataProviderDescriptor:
     out: DataProviderDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("SecretsManagerSecretId") is not None:
         out["secrets_manager_secret_id"] = data["SecretsManagerSecretId"]

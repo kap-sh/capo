@@ -18,13 +18,13 @@ class ListRegisteredSubscriptionProvidersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRegisteredSubscriptionProvidersResponse:
+def _deserialize_json(data: dict) -> ListRegisteredSubscriptionProvidersResponse:
     out: ListRegisteredSubscriptionProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("RegisteredSubscriptionProviders") is not None:
         import capo_license_manager_linux_subscriptions.types.registered_subscription_provider_list
 
         out["registered_subscription_providers"] = (
-            capo_license_manager_linux_subscriptions.types.registered_subscription_provider_list.deserialize_json(
+            capo_license_manager_linux_subscriptions.types.registered_subscription_provider_list._deserialize_json(
                 data["RegisteredSubscriptionProviders"]
             )
         )

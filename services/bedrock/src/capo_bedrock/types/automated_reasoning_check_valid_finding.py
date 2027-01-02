@@ -31,13 +31,13 @@ class AutomatedReasoningCheckValidFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckValidFinding:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckValidFinding:
     out: AutomatedReasoningCheckValidFinding = {}  # type: ignore[typeddict-item]
     if data.get("translation") is not None:
         import capo_bedrock.types.automated_reasoning_check_translation
 
         out["translation"] = (
-            capo_bedrock.types.automated_reasoning_check_translation.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_translation._deserialize_json(
                 data["translation"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckValidFinding:
         import capo_bedrock.types.automated_reasoning_check_scenario
 
         out["claims_true_scenario"] = (
-            capo_bedrock.types.automated_reasoning_check_scenario.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_scenario._deserialize_json(
                 data["claimsTrueScenario"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckValidFinding:
         import capo_bedrock.types.automated_reasoning_check_rule_list
 
         out["supporting_rules"] = (
-            capo_bedrock.types.automated_reasoning_check_rule_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_rule_list._deserialize_json(
                 data["supportingRules"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> AutomatedReasoningCheckValidFinding:
         import capo_bedrock.types.automated_reasoning_check_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_logic_warning._deserialize_json(
                 data["logicWarning"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningCheckValidFinding) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningCheckValidFinding) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "translation" in value:
         import capo_bedrock.types.automated_reasoning_check_translation
 
         out["translation"] = (
-            capo_bedrock.types.automated_reasoning_check_translation.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_translation._redact_sensitive(
                 value["translation"]
             )
         )
@@ -82,7 +82,7 @@ def redact_sensitive(value: AutomatedReasoningCheckValidFinding) -> dict[str, An
         import capo_bedrock.types.automated_reasoning_check_scenario
 
         out["claims_true_scenario"] = (
-            capo_bedrock.types.automated_reasoning_check_scenario.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_scenario._redact_sensitive(
                 value["claims_true_scenario"]
             )
         )
@@ -90,7 +90,7 @@ def redact_sensitive(value: AutomatedReasoningCheckValidFinding) -> dict[str, An
         import capo_bedrock.types.automated_reasoning_check_logic_warning
 
         out["logic_warning"] = (
-            capo_bedrock.types.automated_reasoning_check_logic_warning.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_logic_warning._redact_sensitive(
                 value["logic_warning"]
             )
         )

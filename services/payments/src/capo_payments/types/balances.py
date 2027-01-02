@@ -22,13 +22,13 @@ class Balances(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Balances:
+def _deserialize_aws_json_1_0(data: dict) -> Balances:
     out: Balances = {}  # type: ignore[typeddict-item]
     if data.get("outstanding") is not None:
         import capo_payments.types.currency_amount
 
         out["outstanding"] = (
-            capo_payments.types.currency_amount.deserialize_aws_json_1_0(
+            capo_payments.types.currency_amount._deserialize_aws_json_1_0(
                 data["outstanding"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> Balances:
         import capo_payments.types.currency_amount
 
         out["processing"] = (
-            capo_payments.types.currency_amount.deserialize_aws_json_1_0(
+            capo_payments.types.currency_amount._deserialize_aws_json_1_0(
                 data["processing"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> Balances:
     if data.get("settled") is not None:
         import capo_payments.types.currency_amount
 
-        out["settled"] = capo_payments.types.currency_amount.deserialize_aws_json_1_0(
+        out["settled"] = capo_payments.types.currency_amount._deserialize_aws_json_1_0(
             data["settled"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> Balances:
     if data.get("canceled") is not None:
         import capo_payments.types.currency_amount
 
-        out["canceled"] = capo_payments.types.currency_amount.deserialize_aws_json_1_0(
+        out["canceled"] = capo_payments.types.currency_amount._deserialize_aws_json_1_0(
             data["canceled"]
         )
     else:

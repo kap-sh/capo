@@ -24,7 +24,7 @@ ContextFulfillmentConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextFulfillmentConfiguration) -> dict:
+def _serialize_json(value: ContextFulfillmentConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContextFulfillmentConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: ContextFulfillmentConfiguration) -> dict:
         import capo_qconnect.types.data_request_fulfillment_configuration
 
         return {
-            "dataRequestFulfillmentConfiguration": capo_qconnect.types.data_request_fulfillment_configuration.serialize_json(
+            "dataRequestFulfillmentConfiguration": capo_qconnect.types.data_request_fulfillment_configuration._serialize_json(
                 value["dataRequestFulfillmentConfiguration"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: ContextFulfillmentConfiguration) -> dict:
         raise SerializationError("ContextFulfillmentConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ContextFulfillmentConfiguration:
+def _deserialize_json(data: dict) -> ContextFulfillmentConfiguration:
     if data.get("dataRequestFulfillmentConfiguration") is not None:
         import capo_qconnect.types.data_request_fulfillment_configuration
 
         return {
-            "dataRequestFulfillmentConfiguration": capo_qconnect.types.data_request_fulfillment_configuration.deserialize_json(
+            "dataRequestFulfillmentConfiguration": capo_qconnect.types.data_request_fulfillment_configuration._deserialize_json(
                 data["dataRequestFulfillmentConfiguration"]
             )
         }

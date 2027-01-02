@@ -14,7 +14,7 @@ class PublishSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublishSchemaResponse:
+def _deserialize_json(data: dict) -> PublishSchemaResponse:
     out: PublishSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("PublishedSchemaArn") is not None:
         out["published_schema_arn"] = data["PublishedSchemaArn"]

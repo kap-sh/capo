@@ -16,26 +16,26 @@ class LexTranscriptFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexTranscriptFilter) -> dict:
+def _serialize_json(value: LexTranscriptFilter) -> dict:
     out: dict = {}
     if "date_range_filter" in value:
         import capo_lex_models_v2.types.date_range_filter
 
         out["dateRangeFilter"] = (
-            capo_lex_models_v2.types.date_range_filter.serialize_json(
+            capo_lex_models_v2.types.date_range_filter._serialize_json(
                 value["date_range_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LexTranscriptFilter:
+def _deserialize_json(data: dict) -> LexTranscriptFilter:
     out: LexTranscriptFilter = {}  # type: ignore[typeddict-item]
     if data.get("dateRangeFilter") is not None:
         import capo_lex_models_v2.types.date_range_filter
 
         out["date_range_filter"] = (
-            capo_lex_models_v2.types.date_range_filter.deserialize_json(
+            capo_lex_models_v2.types.date_range_filter._deserialize_json(
                 data["dateRangeFilter"]
             )
         )

@@ -49,12 +49,12 @@ class SampledHTTPRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
+def _deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
     out: SampledHTTPRequest = {}  # type: ignore[typeddict-item]
     if data.get("Request") is not None:
         import capo_wafv2.types.http_request
 
-        out["request"] = capo_wafv2.types.http_request.deserialize_aws_json_1_1(
+        out["request"] = capo_wafv2.types.http_request._deserialize_aws_json_1_1(
             data["Request"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
     if data.get("Timestamp") is not None:
         import capo_wafv2.types.timestamp
 
-        out["timestamp"] = capo_wafv2.types.timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_wafv2.types.timestamp._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     if data.get("Action") is not None:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
         import capo_wafv2.types.http_headers
 
         out["request_headers_inserted"] = (
-            capo_wafv2.types.http_headers.deserialize_aws_json_1_1(
+            capo_wafv2.types.http_headers._deserialize_aws_json_1_1(
                 data["RequestHeadersInserted"]
             )
         )
@@ -86,12 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
     if data.get("Labels") is not None:
         import capo_wafv2.types.labels
 
-        out["labels"] = capo_wafv2.types.labels.deserialize_aws_json_1_1(data["Labels"])
+        out["labels"] = capo_wafv2.types.labels._deserialize_aws_json_1_1(
+            data["Labels"]
+        )
     if data.get("CaptchaResponse") is not None:
         import capo_wafv2.types.captcha_response
 
         out["captcha_response"] = (
-            capo_wafv2.types.captcha_response.deserialize_aws_json_1_1(
+            capo_wafv2.types.captcha_response._deserialize_aws_json_1_1(
                 data["CaptchaResponse"]
             )
         )
@@ -99,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> SampledHTTPRequest:
         import capo_wafv2.types.challenge_response
 
         out["challenge_response"] = (
-            capo_wafv2.types.challenge_response.deserialize_aws_json_1_1(
+            capo_wafv2.types.challenge_response._deserialize_aws_json_1_1(
                 data["ChallengeResponse"]
             )
         )

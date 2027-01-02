@@ -19,7 +19,7 @@ class GetResourcePoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponse:
     out: GetResourcePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourcePoliciesResponse:
         import capo_ssm.types.get_resource_policies_response_entries
 
         out["policies"] = (
-            capo_ssm.types.get_resource_policies_response_entries.deserialize_aws_json_1_1(
+            capo_ssm.types.get_resource_policies_response_entries._deserialize_aws_json_1_1(
                 data["Policies"]
             )
         )

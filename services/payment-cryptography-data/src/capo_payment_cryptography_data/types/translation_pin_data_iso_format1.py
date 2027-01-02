@@ -8,6 +8,6 @@ class TranslationPinDataIsoFormat1(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslationPinDataIsoFormat1) -> dict:
+def _serialize_json(value: TranslationPinDataIsoFormat1) -> dict:
     out: dict = {}
     return out

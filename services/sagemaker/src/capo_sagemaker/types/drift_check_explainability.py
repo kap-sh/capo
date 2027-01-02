@@ -17,37 +17,39 @@ class DriftCheckExplainability(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DriftCheckExplainability) -> dict:
+def _serialize_aws_json_1_1(value: DriftCheckExplainability) -> dict:
     out: dict = {}
     if "constraints" in value:
         import capo_sagemaker.types.metrics_source
 
-        out["Constraints"] = capo_sagemaker.types.metrics_source.serialize_aws_json_1_1(
-            value["constraints"]
+        out["Constraints"] = (
+            capo_sagemaker.types.metrics_source._serialize_aws_json_1_1(
+                value["constraints"]
+            )
         )
     if "config_file" in value:
         import capo_sagemaker.types.file_source
 
-        out["ConfigFile"] = capo_sagemaker.types.file_source.serialize_aws_json_1_1(
+        out["ConfigFile"] = capo_sagemaker.types.file_source._serialize_aws_json_1_1(
             value["config_file"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DriftCheckExplainability:
+def _deserialize_aws_json_1_1(data: dict) -> DriftCheckExplainability:
     out: DriftCheckExplainability = {}  # type: ignore[typeddict-item]
     if data.get("Constraints") is not None:
         import capo_sagemaker.types.metrics_source
 
         out["constraints"] = (
-            capo_sagemaker.types.metrics_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metrics_source._deserialize_aws_json_1_1(
                 data["Constraints"]
             )
         )
     if data.get("ConfigFile") is not None:
         import capo_sagemaker.types.file_source
 
-        out["config_file"] = capo_sagemaker.types.file_source.deserialize_aws_json_1_1(
+        out["config_file"] = capo_sagemaker.types.file_source._deserialize_aws_json_1_1(
             data["ConfigFile"]
         )
     return out

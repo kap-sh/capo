@@ -20,12 +20,12 @@ class DnsPrevalidationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DnsPrevalidationDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DnsPrevalidationDetails:
     out: DnsPrevalidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("DomainScope") is not None:
         import capo_acm.types.domain_scope
 
-        out["domain_scope"] = capo_acm.types.domain_scope.deserialize_aws_json_1_1(
+        out["domain_scope"] = capo_acm.types.domain_scope._deserialize_aws_json_1_1(
             data["DomainScope"]
         )
     if data.get("HostedZoneId") is not None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsPrevalidationDetails:
         import capo_acm.types.resource_record
 
         out["resource_record"] = (
-            capo_acm.types.resource_record.deserialize_aws_json_1_1(
+            capo_acm.types.resource_record._deserialize_aws_json_1_1(
                 data["ResourceRecord"]
             )
         )

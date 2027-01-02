@@ -34,7 +34,7 @@ class TrafficMirrorTarget(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TrafficMirrorTarget:
+def _deserialize_ec2_query(el: Element) -> TrafficMirrorTarget:
     out: TrafficMirrorTarget = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_target_id = el.find("trafficMirrorTargetId")
     if child_traffic_mirror_target_id is not None:
@@ -51,7 +51,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorTarget:
     if child_type is not None:
         import capo_ec2.types.traffic_mirror_target_type
 
-        out["type"] = capo_ec2.types.traffic_mirror_target_type.deserialize_ec2_query(
+        out["type"] = capo_ec2.types.traffic_mirror_target_type._deserialize_ec2_query(
             child_type
         )
     child_description = el.find("description")
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> TrafficMirrorTarget:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_gateway_load_balancer_endpoint_id = el.find("gatewayLoadBalancerEndpointId")
     if child_gateway_load_balancer_endpoint_id is not None:
         out["gateway_load_balancer_endpoint_id"] = str(

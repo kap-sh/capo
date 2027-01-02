@@ -16,13 +16,13 @@ class ModifyInstanceEventStartTimeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyInstanceEventStartTimeResult:
+def _deserialize_ec2_query(el: Element) -> ModifyInstanceEventStartTimeResult:
     out: ModifyInstanceEventStartTimeResult = {}  # type: ignore[typeddict-item]
     child_event = el.find("event")
     if child_event is not None:
         import capo_ec2.types.instance_status_event
 
-        out["event"] = capo_ec2.types.instance_status_event.deserialize_ec2_query(
+        out["event"] = capo_ec2.types.instance_status_event._deserialize_ec2_query(
             child_event
         )
     return out

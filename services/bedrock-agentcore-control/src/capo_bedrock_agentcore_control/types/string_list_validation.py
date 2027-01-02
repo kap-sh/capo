@@ -18,13 +18,13 @@ class StringListValidation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringListValidation) -> dict:
+def _serialize_json(value: StringListValidation) -> dict:
     out: dict = {}
     if "allowed_values" in value:
         import capo_bedrock_agentcore_control.types.allowed_string_list_values_list
 
         out["allowedValues"] = (
-            capo_bedrock_agentcore_control.types.allowed_string_list_values_list.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_string_list_values_list._serialize_json(
                 value["allowed_values"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_json(value: StringListValidation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StringListValidation:
+def _deserialize_json(data: dict) -> StringListValidation:
     out: StringListValidation = {}  # type: ignore[typeddict-item]
     if data.get("allowedValues") is not None:
         import capo_bedrock_agentcore_control.types.allowed_string_list_values_list
 
         out["allowed_values"] = (
-            capo_bedrock_agentcore_control.types.allowed_string_list_values_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_string_list_values_list._deserialize_json(
                 data["allowedValues"]
             )
         )

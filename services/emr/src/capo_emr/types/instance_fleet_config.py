@@ -41,7 +41,7 @@ class InstanceFleetConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceFleetConfig) -> dict:
+def _serialize_aws_json_1_1(value: InstanceFleetConfig) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: InstanceFleetConfig) -> dict:
         import capo_emr.types.instance_fleet_type
 
         out["InstanceFleetType"] = (
-            capo_emr.types.instance_fleet_type.serialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_type._serialize_aws_json_1_1(
                 value["instance_fleet_type"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: InstanceFleetConfig) -> dict:
         import capo_emr.types.instance_type_config_list
 
         out["InstanceTypeConfigs"] = (
-            capo_emr.types.instance_type_config_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_type_config_list._serialize_aws_json_1_1(
                 value["instance_type_configs"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: InstanceFleetConfig) -> dict:
         import capo_emr.types.instance_fleet_provisioning_specifications
 
         out["LaunchSpecifications"] = (
-            capo_emr.types.instance_fleet_provisioning_specifications.serialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_provisioning_specifications._serialize_aws_json_1_1(
                 value["launch_specifications"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: InstanceFleetConfig) -> dict:
         import capo_emr.types.instance_fleet_resizing_specifications
 
         out["ResizeSpecifications"] = (
-            capo_emr.types.instance_fleet_resizing_specifications.serialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_resizing_specifications._serialize_aws_json_1_1(
                 value["resize_specifications"]
             )
         )

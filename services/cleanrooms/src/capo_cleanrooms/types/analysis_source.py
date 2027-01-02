@@ -28,7 +28,7 @@ AnalysisSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisSource) -> dict:
+def _serialize_json(value: AnalysisSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AnalysisSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: AnalysisSource) -> dict:
         import capo_cleanrooms.types.analysis_template_artifacts
 
         return {
-            "artifacts": capo_cleanrooms.types.analysis_template_artifacts.serialize_json(
+            "artifacts": capo_cleanrooms.types.analysis_template_artifacts._serialize_json(
                 value["artifacts"]
             )
         }
@@ -47,14 +47,14 @@ def serialize_json(value: AnalysisSource) -> dict:
         raise SerializationError("AnalysisSource: no variant present")
 
 
-def deserialize_json(data: dict) -> AnalysisSource:
+def _deserialize_json(data: dict) -> AnalysisSource:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("artifacts") is not None:
         import capo_cleanrooms.types.analysis_template_artifacts
 
         return {
-            "artifacts": capo_cleanrooms.types.analysis_template_artifacts.deserialize_json(
+            "artifacts": capo_cleanrooms.types.analysis_template_artifacts._deserialize_json(
                 data["artifacts"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> AnalysisSource:
         raise DeserializationError("AnalysisSource: no recognized variant key")
 
 
-def redact_sensitive(value: AnalysisSource) -> dict[str, Any]:
+def _redact_sensitive(value: AnalysisSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

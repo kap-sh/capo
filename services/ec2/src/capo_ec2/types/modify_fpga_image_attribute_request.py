@@ -48,7 +48,7 @@ class ModifyFpgaImageAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyFpgaImageAttributeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -59,37 +59,37 @@ def serialize_ec2_query(
     if "attribute" in value:
         import capo_ec2.types.fpga_image_attribute_name
 
-        capo_ec2.types.fpga_image_attribute_name.serialize_ec2_query(
+        capo_ec2.types.fpga_image_attribute_name._serialize_ec2_query(
             value["attribute"], pairs, f"{key_prefix}Attribute"
         )
     if "operation_type" in value:
         import capo_ec2.types.operation_type
 
-        capo_ec2.types.operation_type.serialize_ec2_query(
+        capo_ec2.types.operation_type._serialize_ec2_query(
             value["operation_type"], pairs, f"{key_prefix}OperationType"
         )
     if "user_ids" in value:
         import capo_ec2.types.user_id_string_list
 
-        capo_ec2.types.user_id_string_list.serialize_ec2_query(
+        capo_ec2.types.user_id_string_list._serialize_ec2_query(
             value["user_ids"], pairs, f"{key_prefix}UserId"
         )
     if "user_groups" in value:
         import capo_ec2.types.user_group_string_list
 
-        capo_ec2.types.user_group_string_list.serialize_ec2_query(
+        capo_ec2.types.user_group_string_list._serialize_ec2_query(
             value["user_groups"], pairs, f"{key_prefix}UserGroup"
         )
     if "product_codes" in value:
         import capo_ec2.types.product_code_string_list
 
-        capo_ec2.types.product_code_string_list.serialize_ec2_query(
+        capo_ec2.types.product_code_string_list._serialize_ec2_query(
             value["product_codes"], pairs, f"{key_prefix}ProductCode"
         )
     if "load_permission" in value:
         import capo_ec2.types.load_permission_modifications
 
-        capo_ec2.types.load_permission_modifications.serialize_ec2_query(
+        capo_ec2.types.load_permission_modifications._serialize_ec2_query(
             value["load_permission"], pairs, f"{key_prefix}LoadPermission"
         )
     if "description" in value:

@@ -12,9 +12,9 @@ FailureCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureCategory) -> str:
+def _serialize_json(value: FailureCategory) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FailureCategory:
+def _deserialize_json(data: str) -> FailureCategory:
     return cast(FailureCategory, data)

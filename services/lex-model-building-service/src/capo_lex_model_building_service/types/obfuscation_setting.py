@@ -9,9 +9,9 @@ ObfuscationSetting: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObfuscationSetting) -> str:
+def _serialize_json(value: ObfuscationSetting) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ObfuscationSetting:
+def _deserialize_json(data: str) -> ObfuscationSetting:
     return cast(ObfuscationSetting, data)

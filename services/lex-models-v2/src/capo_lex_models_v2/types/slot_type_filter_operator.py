@@ -9,5 +9,5 @@ SlotTypeFilterOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotTypeFilterOperator) -> str:
+def _serialize_json(value: SlotTypeFilterOperator) -> str:
     return value

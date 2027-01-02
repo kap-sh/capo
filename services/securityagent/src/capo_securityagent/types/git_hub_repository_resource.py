@@ -17,7 +17,7 @@ class GitHubRepositoryResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitHubRepositoryResource) -> dict:
+def _serialize_json(value: GitHubRepositoryResource) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["owner"] = value["owner"]

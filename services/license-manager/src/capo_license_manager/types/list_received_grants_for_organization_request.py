@@ -23,13 +23,13 @@ class ListReceivedGrantsForOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReceivedGrantsForOrganizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListReceivedGrantsForOrganizationRequest) -> dict:
     out: dict = {}
     out["LicenseArn"] = value["license_arn"]
     if "filters" in value:
         import capo_license_manager.types.filter_list
 
-        out["Filters"] = capo_license_manager.types.filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_license_manager.types.filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "next_token" in value:

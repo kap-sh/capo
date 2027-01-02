@@ -202,7 +202,7 @@ class AsyncAppIntegrationsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAppIntegrationsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -330,7 +330,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplication")
         )
         input_: capo_appintegrations.types.create_application_request.CreateApplicationRequest = {
@@ -434,7 +434,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataIntegration")
         )
         input_: capo_appintegrations.types.create_data_integration_request.CreateDataIntegrationRequest = {
@@ -522,7 +522,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataIntegrationAssociation")
         )
         input_: capo_appintegrations.types.create_data_integration_association_request.CreateDataIntegrationAssociationRequest = {
@@ -600,7 +600,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventIntegration")
         )
         input_: capo_appintegrations.types.create_event_integration_request.CreateEventIntegrationRequest = {
@@ -667,7 +667,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_appintegrations.types.delete_application_request.DeleteApplicationRequest = {
@@ -719,7 +719,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataIntegration")
         )
         input_: capo_appintegrations.types.delete_data_integration_request.DeleteDataIntegrationRequest = {
@@ -769,7 +769,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventIntegration")
         )
         input_: capo_appintegrations.types.delete_event_integration_request.DeleteEventIntegrationRequest = {
@@ -825,7 +825,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_appintegrations.types.get_application_request.GetApplicationRequest = {
@@ -875,7 +875,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataIntegration")
         )
         input_: capo_appintegrations.types.get_data_integration_request.GetDataIntegrationRequest = {
@@ -925,7 +925,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventIntegration")
         )
         input_: capo_appintegrations.types.get_event_integration_request.GetEventIntegrationRequest = {
@@ -987,7 +987,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationAssociations")
         )
         input_: capo_appintegrations.types.list_application_associations_request.ListApplicationAssociationsRequest = {
@@ -1082,7 +1082,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_appintegrations.types.list_applications_request.ListApplicationsRequest = {}
@@ -1170,7 +1170,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataIntegrationAssociations")
         )
         input_: capo_appintegrations.types.list_data_integration_associations_request.ListDataIntegrationAssociationsRequest = {
@@ -1253,7 +1253,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataIntegrations")
         )
         input_: capo_appintegrations.types.list_data_integrations_request.ListDataIntegrationsRequest = {}
@@ -1335,7 +1335,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventIntegrationAssociations")
         )
         input_: capo_appintegrations.types.list_event_integration_associations_request.ListEventIntegrationAssociationsRequest = {
@@ -1418,7 +1418,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventIntegrations")
         )
         input_: capo_appintegrations.types.list_event_integrations_request.ListEventIntegrationsRequest = {}
@@ -1494,7 +1494,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_appintegrations.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1547,7 +1547,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_appintegrations.types.tag_resource_request.TagResourceRequest = {
@@ -1601,7 +1601,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_appintegrations.types.untag_resource_request.UntagResourceRequest = {
@@ -1706,7 +1706,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_appintegrations.types.update_application_request.UpdateApplicationRequest = {
@@ -1786,7 +1786,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataIntegration")
         )
         input_: capo_appintegrations.types.update_data_integration_request.UpdateDataIntegrationRequest = {
@@ -1844,7 +1844,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataIntegrationAssociation")
         )
         input_: capo_appintegrations.types.update_data_integration_association_request.UpdateDataIntegrationAssociationRequest = {
@@ -1900,7 +1900,7 @@ class AsyncAppIntegrationsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventIntegration")
         )
         input_: capo_appintegrations.types.update_event_integration_request.UpdateEventIntegrationRequest = {

@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidDomainName":
-            raise capo_route_53.errors.invalid_domain_name.InvalidDomainName.from_xml(
+            raise capo_route_53.errors.invalid_domain_name.InvalidDomainName._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
 ) -> (
     capo_route_53.types.list_hosted_zones_by_name_response.ListHostedZonesByNameResponse
 ):
-    out: capo_route_53.types.list_hosted_zones_by_name_response.ListHostedZonesByNameResponse = capo_route_53.types.list_hosted_zones_by_name_response.deserialize_xml(
+    out: capo_route_53.types.list_hosted_zones_by_name_response.ListHostedZonesByNameResponse = capo_route_53.types.list_hosted_zones_by_name_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -65,7 +65,7 @@ async def async_handle_response(
 ) -> (
     capo_route_53.types.list_hosted_zones_by_name_response.ListHostedZonesByNameResponse
 ):
-    out: capo_route_53.types.list_hosted_zones_by_name_response.ListHostedZonesByNameResponse = capo_route_53.types.list_hosted_zones_by_name_response.deserialize_xml(
+    out: capo_route_53.types.list_hosted_zones_by_name_response.ListHostedZonesByNameResponse = capo_route_53.types.list_hosted_zones_by_name_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

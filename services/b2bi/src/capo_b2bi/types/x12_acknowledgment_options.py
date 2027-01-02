@@ -21,32 +21,32 @@ class X12AcknowledgmentOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12AcknowledgmentOptions) -> dict:
+def _serialize_aws_json_1_0(value: X12AcknowledgmentOptions) -> dict:
     out: dict = {}
     import capo_b2bi.types.x12_functional_acknowledgment
 
     out["functionalAcknowledgment"] = (
-        capo_b2bi.types.x12_functional_acknowledgment.serialize_aws_json_1_0(
+        capo_b2bi.types.x12_functional_acknowledgment._serialize_aws_json_1_0(
             value["functional_acknowledgment"]
         )
     )
     import capo_b2bi.types.x12_technical_acknowledgment
 
     out["technicalAcknowledgment"] = (
-        capo_b2bi.types.x12_technical_acknowledgment.serialize_aws_json_1_0(
+        capo_b2bi.types.x12_technical_acknowledgment._serialize_aws_json_1_0(
             value["technical_acknowledgment"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> X12AcknowledgmentOptions:
+def _deserialize_aws_json_1_0(data: dict) -> X12AcknowledgmentOptions:
     out: X12AcknowledgmentOptions = {}  # type: ignore[typeddict-item]
     if data.get("functionalAcknowledgment") is not None:
         import capo_b2bi.types.x12_functional_acknowledgment
 
         out["functional_acknowledgment"] = (
-            capo_b2bi.types.x12_functional_acknowledgment.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_functional_acknowledgment._deserialize_aws_json_1_0(
                 data["functionalAcknowledgment"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> X12AcknowledgmentOptions:
         import capo_b2bi.types.x12_technical_acknowledgment
 
         out["technical_acknowledgment"] = (
-            capo_b2bi.types.x12_technical_acknowledgment.deserialize_aws_json_1_0(
+            capo_b2bi.types.x12_technical_acknowledgment._deserialize_aws_json_1_0(
                 data["technicalAcknowledgment"]
             )
         )

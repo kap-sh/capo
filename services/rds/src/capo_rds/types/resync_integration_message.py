@@ -22,7 +22,7 @@ class ResyncIntegrationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ResyncIntegrationMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -32,7 +32,7 @@ def serialize_query(
     if "tables" in value:
         import capo_rds.types.table_identifier_list
 
-        capo_rds.types.table_identifier_list.serialize_query(
+        capo_rds.types.table_identifier_list._serialize_query(
             value["tables"], pairs, f"{key_prefix}Tables"
         )
     if "full_resync" in value:

@@ -16,7 +16,7 @@ class RelatedFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedFinding) -> dict:
+def _serialize_json(value: RelatedFinding) -> dict:
     out: dict = {}
     if "product_arn" in value:
         out["ProductArn"] = value["product_arn"]
@@ -25,7 +25,7 @@ def serialize_json(value: RelatedFinding) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RelatedFinding:
+def _deserialize_json(data: dict) -> RelatedFinding:
     out: RelatedFinding = {}  # type: ignore[typeddict-item]
     if data.get("ProductArn") is not None:
         out["product_arn"] = data["ProductArn"]

@@ -25,23 +25,23 @@ ReplicationRuleFilter = TypedDict(
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ReplicationRuleFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ReplicationRuleFilter, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "prefix" in value:
         SubElement(el, "Prefix").text = str(value["prefix"])
     if "tag" in value:
         import capo_s3_control.types.s3_tag
 
-        capo_s3_control.types.s3_tag.serialize_xml(value["tag"], el, "Tag")
+        capo_s3_control.types.s3_tag._serialize_xml(value["tag"], el, "Tag")
     if "and" in value:
         import capo_s3_control.types.replication_rule_and_operator
 
-        capo_s3_control.types.replication_rule_and_operator.serialize_xml(
+        capo_s3_control.types.replication_rule_and_operator._serialize_xml(
             value["and"], el, "And"
         )
 
 
-def deserialize_xml(el: Element) -> ReplicationRuleFilter:
+def _deserialize_xml(el: Element) -> ReplicationRuleFilter:
     out: ReplicationRuleFilter = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("Prefix")
     if child_prefix is not None:
@@ -50,13 +50,13 @@ def deserialize_xml(el: Element) -> ReplicationRuleFilter:
     if child_tag is not None:
         import capo_s3_control.types.s3_tag
 
-        out["tag"] = capo_s3_control.types.s3_tag.deserialize_xml(child_tag)
+        out["tag"] = capo_s3_control.types.s3_tag._deserialize_xml(child_tag)
     child_and = el.find("And")
     if child_and is not None:
         import capo_s3_control.types.replication_rule_and_operator
 
         out["and"] = (
-            capo_s3_control.types.replication_rule_and_operator.deserialize_xml(
+            capo_s3_control.types.replication_rule_and_operator._deserialize_xml(
                 child_and
             )
         )

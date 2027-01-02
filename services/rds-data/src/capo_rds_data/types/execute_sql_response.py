@@ -16,13 +16,13 @@ class ExecuteSqlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteSqlResponse:
+def _deserialize_json(data: dict) -> ExecuteSqlResponse:
     out: ExecuteSqlResponse = {}  # type: ignore[typeddict-item]
     if data.get("sqlStatementResults") is not None:
         import capo_rds_data.types.sql_statement_results
 
         out["sql_statement_results"] = (
-            capo_rds_data.types.sql_statement_results.deserialize_json(
+            capo_rds_data.types.sql_statement_results._deserialize_json(
                 data["sqlStatementResults"]
             )
         )

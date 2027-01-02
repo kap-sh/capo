@@ -22,7 +22,7 @@ class PutPremiumRepositoryProductsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutPremiumRepositoryProductsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutPremiumRepositoryProductsRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: PutPremiumRepositoryProductsRequest) -> dict:
     import capo_ecr_public.types.marketplace_product_id_list
 
     out["marketplaceProducts"] = (
-        capo_ecr_public.types.marketplace_product_id_list.serialize_aws_json_1_1(
+        capo_ecr_public.types.marketplace_product_id_list._serialize_aws_json_1_1(
             value["marketplace_products"]
         )
     )

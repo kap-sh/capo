@@ -11,20 +11,20 @@ EnvironmentConfigurationUserParametersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentConfigurationUserParametersList) -> list:
+def _serialize_json(value: EnvironmentConfigurationUserParametersList) -> list:
     import capo_datazone.types.environment_configuration_user_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_datazone.types.environment_configuration_user_parameter.serialize_json(
+            capo_datazone.types.environment_configuration_user_parameter._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EnvironmentConfigurationUserParametersList:
+def _deserialize_json(data: list) -> EnvironmentConfigurationUserParametersList:
     import capo_datazone.types.environment_configuration_user_parameter
 
     out: EnvironmentConfigurationUserParametersList = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> EnvironmentConfigurationUserParametersList:
         if item is None:
             continue
         out.append(
-            capo_datazone.types.environment_configuration_user_parameter.deserialize_json(
+            capo_datazone.types.environment_configuration_user_parameter._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentConfigurationUserParametersList) -> list[Any]:
+def _redact_sensitive(value: EnvironmentConfigurationUserParametersList) -> list[Any]:
     import capo_datazone.types.environment_configuration_user_parameter
 
     return [
-        capo_datazone.types.environment_configuration_user_parameter.redact_sensitive(
+        capo_datazone.types.environment_configuration_user_parameter._redact_sensitive(
             item
         )
         for item in value

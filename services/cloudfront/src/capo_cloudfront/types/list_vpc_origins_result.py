@@ -16,13 +16,13 @@ class ListVpcOriginsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListVpcOriginsResult:
+def _deserialize_xml(el: Element) -> ListVpcOriginsResult:
     out: ListVpcOriginsResult = {}  # type: ignore[typeddict-item]
     child_vpc_origin_list = el.find("VpcOriginList")
     if child_vpc_origin_list is not None:
         import capo_cloudfront.types.vpc_origin_list
 
-        out["vpc_origin_list"] = capo_cloudfront.types.vpc_origin_list.deserialize_xml(
+        out["vpc_origin_list"] = capo_cloudfront.types.vpc_origin_list._deserialize_xml(
             child_vpc_origin_list
         )
     return out

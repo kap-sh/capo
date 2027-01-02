@@ -38,35 +38,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iot_data_plane.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iot_data_plane.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot_data_plane.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot_data_plane.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "MethodNotAllowedException":
-            raise capo_iot_data_plane.errors.method_not_allowed_exception.MethodNotAllowedException.from_json(
+            raise capo_iot_data_plane.errors.method_not_allowed_exception.MethodNotAllowedException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_iot_data_plane.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_iot_data_plane.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_iot_data_plane.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_iot_data_plane.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot_data_plane.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot_data_plane.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_iot_data_plane.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_iot_data_plane.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case "UnsupportedDocumentEncodingException":
-            raise capo_iot_data_plane.errors.unsupported_document_encoding_exception.UnsupportedDocumentEncodingException.from_json(
+            raise capo_iot_data_plane.errors.unsupported_document_encoding_exception.UnsupportedDocumentEncodingException._from_json(
                 data, message, response=response
             )
         case _:

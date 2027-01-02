@@ -36,7 +36,7 @@ class CreateCustomVerificationEmailTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomVerificationEmailTemplateRequest) -> dict:
+def _serialize_json(value: CreateCustomVerificationEmailTemplateRequest) -> dict:
     out: dict = {}
     out["TemplateName"] = value["template_name"]
     out["FromEmailAddress"] = value["from_email_address"]
@@ -45,7 +45,7 @@ def serialize_json(value: CreateCustomVerificationEmailTemplateRequest) -> dict:
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     out["SuccessRedirectionURL"] = value["success_redirection_url"]
     out["FailureRedirectionURL"] = value["failure_redirection_url"]
     return out

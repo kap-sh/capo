@@ -118,7 +118,7 @@ class DocumentDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
     out: DocumentDescription = {}  # type: ignore[typeddict-item]
     if data.get("Sha1") is not None:
         out["sha1"] = data["Sha1"]
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
     if data.get("HashType") is not None:
         import capo_ssm.types.document_hash_type
 
-        out["hash_type"] = capo_ssm.types.document_hash_type.deserialize_aws_json_1_1(
+        out["hash_type"] = capo_ssm.types.document_hash_type._deserialize_aws_json_1_1(
             data["HashType"]
         )
     if data.get("Name") is not None:
@@ -141,13 +141,13 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
     if data.get("CreatedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["created_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("Status") is not None:
         import capo_ssm.types.document_status
 
-        out["status"] = capo_ssm.types.document_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.document_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusInformation") is not None:
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
         import capo_ssm.types.document_parameter_list
 
         out["parameters"] = (
-            capo_ssm.types.document_parameter_list.deserialize_aws_json_1_1(
+            capo_ssm.types.document_parameter_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -168,14 +168,14 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
         import capo_ssm.types.platform_type_list
 
         out["platform_types"] = (
-            capo_ssm.types.platform_type_list.deserialize_aws_json_1_1(
+            capo_ssm.types.platform_type_list._deserialize_aws_json_1_1(
                 data["PlatformTypes"]
             )
         )
     if data.get("DocumentType") is not None:
         import capo_ssm.types.document_type
 
-        out["document_type"] = capo_ssm.types.document_type.deserialize_aws_json_1_1(
+        out["document_type"] = capo_ssm.types.document_type._deserialize_aws_json_1_1(
             data["DocumentType"]
         )
     if data.get("SchemaVersion") is not None:
@@ -188,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
         import capo_ssm.types.document_format
 
         out["document_format"] = (
-            capo_ssm.types.document_format.deserialize_aws_json_1_1(
+            capo_ssm.types.document_format._deserialize_aws_json_1_1(
                 data["DocumentFormat"]
             )
         )
@@ -197,12 +197,12 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
     if data.get("Tags") is not None:
         import capo_ssm.types.tag_list
 
-        out["tags"] = capo_ssm.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_ssm.types.tag_list._deserialize_aws_json_1_1(data["Tags"])
     if data.get("AttachmentsInformation") is not None:
         import capo_ssm.types.attachment_information_list
 
         out["attachments_information"] = (
-            capo_ssm.types.attachment_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.attachment_information_list._deserialize_aws_json_1_1(
                 data["AttachmentsInformation"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
         import capo_ssm.types.document_requires_list
 
         out["requires"] = (
-            capo_ssm.types.document_requires_list.deserialize_aws_json_1_1(
+            capo_ssm.types.document_requires_list._deserialize_aws_json_1_1(
                 data["Requires"]
             )
         )
@@ -220,7 +220,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
         import capo_ssm.types.review_information_list
 
         out["review_information"] = (
-            capo_ssm.types.review_information_list.deserialize_aws_json_1_1(
+            capo_ssm.types.review_information_list._deserialize_aws_json_1_1(
                 data["ReviewInformation"]
             )
         )
@@ -231,20 +231,20 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
     if data.get("ReviewStatus") is not None:
         import capo_ssm.types.review_status
 
-        out["review_status"] = capo_ssm.types.review_status.deserialize_aws_json_1_1(
+        out["review_status"] = capo_ssm.types.review_status._deserialize_aws_json_1_1(
             data["ReviewStatus"]
         )
     if data.get("Category") is not None:
         import capo_ssm.types.category_list
 
-        out["category"] = capo_ssm.types.category_list.deserialize_aws_json_1_1(
+        out["category"] = capo_ssm.types.category_list._deserialize_aws_json_1_1(
             data["Category"]
         )
     if data.get("CategoryEnum") is not None:
         import capo_ssm.types.category_enum_list
 
         out["category_enum"] = (
-            capo_ssm.types.category_enum_list.deserialize_aws_json_1_1(
+            capo_ssm.types.category_enum_list._deserialize_aws_json_1_1(
                 data["CategoryEnum"]
             )
         )
@@ -252,7 +252,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentDescription:
         import capo_ssm.types.cloud_provider_list
 
         out["cloud_providers"] = (
-            capo_ssm.types.cloud_provider_list.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_provider_list._deserialize_aws_json_1_1(
                 data["CloudProviders"]
             )
         )

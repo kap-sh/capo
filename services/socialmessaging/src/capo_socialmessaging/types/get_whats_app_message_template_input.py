@@ -29,6 +29,6 @@ class GetWhatsAppMessageTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWhatsAppMessageTemplateInput) -> dict:
+def _serialize_json(value: GetWhatsAppMessageTemplateInput) -> dict:
     out: dict = {}
     return out

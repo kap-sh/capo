@@ -17,14 +17,14 @@ class FilterAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterAttribute) -> dict:
+def _serialize_json(value: FilterAttribute) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
     return out
 
 
-def redact_sensitive(value: FilterAttribute) -> dict[str, Any]:
+def _redact_sensitive(value: FilterAttribute) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

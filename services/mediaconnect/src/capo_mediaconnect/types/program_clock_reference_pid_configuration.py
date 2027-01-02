@@ -28,7 +28,7 @@ ProgramClockReferencePidConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProgramClockReferencePidConfiguration) -> dict:
+def _serialize_json(value: ProgramClockReferencePidConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProgramClockReferencePidConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: ProgramClockReferencePidConfiguration) -> dict:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "passthrough": capo_mediaconnect.types.passthrough.serialize_json(
+            "passthrough": capo_mediaconnect.types.passthrough._serialize_json(
                 value["Passthrough"]
             )
         }
@@ -49,12 +49,12 @@ def serialize_json(value: ProgramClockReferencePidConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> ProgramClockReferencePidConfiguration:
+def _deserialize_json(data: dict) -> ProgramClockReferencePidConfiguration:
     if data.get("passthrough") is not None:
         import capo_mediaconnect.types.passthrough
 
         return {
-            "Passthrough": capo_mediaconnect.types.passthrough.deserialize_json(
+            "Passthrough": capo_mediaconnect.types.passthrough._deserialize_json(
                 data["passthrough"]
             )
         }

@@ -13,19 +13,19 @@ CidrBlockSummaries: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CidrBlockSummaries:
+def _deserialize_xml(el: Element) -> CidrBlockSummaries:
     import capo_route_53.types.cidr_block_summary
 
     out: CidrBlockSummaries = []
     for child in el.findall("member"):
-        out.append(capo_route_53.types.cidr_block_summary.deserialize_xml(child))
+        out.append(capo_route_53.types.cidr_block_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> CidrBlockSummaries:
+def _deserialize_xml_flat(parent: Element, tag: str) -> CidrBlockSummaries:
     import capo_route_53.types.cidr_block_summary
 
     out: CidrBlockSummaries = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.cidr_block_summary.deserialize_xml(child))
+        out.append(capo_route_53.types.cidr_block_summary._deserialize_xml(child))
     return out

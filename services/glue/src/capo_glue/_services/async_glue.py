@@ -1087,7 +1087,7 @@ class AsyncGlueClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncGlueClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -1172,7 +1172,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateGlossaryTerms")
         )
         input_: capo_glue.types.associate_glossary_terms_request.AssociateGlossaryTermsRequest = {
@@ -1241,7 +1241,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreatePartition")
         )
         input_: capo_glue.types.batch_create_partition_request.BatchCreatePartitionRequest = {
@@ -1298,7 +1298,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteConnection")
         )
         input_: capo_glue.types.batch_delete_connection_request.BatchDeleteConnectionRequest = {
@@ -1358,7 +1358,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeletePartition")
         )
         input_: capo_glue.types.batch_delete_partition_request.BatchDeletePartitionRequest = {
@@ -1424,7 +1424,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteTable")
         )
         input_: capo_glue.types.batch_delete_table_request.BatchDeleteTableRequest = {
@@ -1486,7 +1486,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteTableVersion")
         )
         input_: capo_glue.types.batch_delete_table_version_request.BatchDeleteTableVersionRequest = {
@@ -1546,7 +1546,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetBlueprints")
         )
         input_: capo_glue.types.batch_get_blueprints_request.BatchGetBlueprintsRequest = {
@@ -1597,7 +1597,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCrawlers")
         )
         input_: capo_glue.types.batch_get_crawlers_request.BatchGetCrawlersRequest = {
@@ -1645,7 +1645,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCustomEntityTypes")
         )
         input_: capo_glue.types.batch_get_custom_entity_types_request.BatchGetCustomEntityTypesRequest = {
@@ -1698,13 +1698,11 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.batch_get_data_quality_result_response
 
-            return (
-                capo_glue.types.batch_get_data_quality_result_response.redact_sensitive(
-                    output
-                )
+            return capo_glue.types.batch_get_data_quality_result_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetDataQualityResult", redact_output=_redact_output),
         )
@@ -1758,11 +1756,11 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.batch_get_data_quality_result_v2_response
 
-            return capo_glue.types.batch_get_data_quality_result_v2_response.redact_sensitive(
+            return capo_glue.types.batch_get_data_quality_result_v2_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchGetDataQualityResultV2", redact_output=_redact_output
@@ -1813,7 +1811,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetDataQualityRulesetEvaluationRun"),
         )
@@ -1865,7 +1863,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetDevEndpoints")
         )
         input_: capo_glue.types.batch_get_dev_endpoints_request.BatchGetDevEndpointsRequest = {
@@ -1919,7 +1917,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetIterableForms")
         )
         input_: capo_glue.types.batch_get_iterable_forms_request.BatchGetIterableFormsRequest = {
@@ -1974,9 +1972,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.batch_get_jobs_response
 
-            return capo_glue.types.batch_get_jobs_response.redact_sensitive(output)
+            return capo_glue.types.batch_get_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetJobs", redact_output=_redact_output),
         )
@@ -2042,7 +2040,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetPartition")
         )
         input_: capo_glue.types.batch_get_partition_request.BatchGetPartitionRequest = {
@@ -2100,7 +2098,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetTableOptimizer")
         )
         input_: capo_glue.types.batch_get_table_optimizer_request.BatchGetTableOptimizerRequest = {
@@ -2148,7 +2146,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetTriggers")
         )
         input_: capo_glue.types.batch_get_triggers_request.BatchGetTriggersRequest = {
@@ -2200,7 +2198,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetWorkflows")
         )
         input_: capo_glue.types.batch_get_workflows_request.BatchGetWorkflowsRequest = {
@@ -2253,7 +2251,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutDataQualityStatisticAnnotation")
         )
         input_: capo_glue.types.batch_put_data_quality_statistic_annotation_request.BatchPutDataQualityStatisticAnnotationRequest = {
@@ -2305,7 +2303,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchStopJobRun")
         )
         input_: capo_glue.types.batch_stop_job_run_request.BatchStopJobRunRequest = {
@@ -2365,7 +2363,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdatePartition")
         )
         input_: capo_glue.types.batch_update_partition_request.BatchUpdatePartitionRequest = {
@@ -2418,7 +2416,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDataQualityRuleRecommendationRun")
         )
         input_: capo_glue.types.cancel_data_quality_rule_recommendation_run_request.CancelDataQualityRuleRecommendationRunRequest = {
@@ -2467,7 +2465,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDataQualityRulesetEvaluationRun")
         )
         input_: capo_glue.types.cancel_data_quality_ruleset_evaluation_run_request.CancelDataQualityRulesetEvaluationRunRequest = {
@@ -2518,7 +2516,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMLTaskRun")
         )
         input_: capo_glue.types.cancel_ml_task_run_request.CancelMLTaskRunRequest = {
@@ -2576,7 +2574,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelStatement")
         )
         input_: capo_glue.types.cancel_statement_request.CancelStatementRequest = {
@@ -2629,7 +2627,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckSchemaVersionValidity")
         )
         input_: capo_glue.types.check_schema_version_validity_input.CheckSchemaVersionValidityInput = {
@@ -2688,7 +2686,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBlueprint")
         )
         input_: capo_glue.types.create_blueprint_request.CreateBlueprintRequest = {
@@ -2753,7 +2751,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCatalog")
         )
         input_: capo_glue.types.create_catalog_request.CreateCatalogRequest = {
@@ -2818,7 +2816,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClassifier")
         )
         input_: capo_glue.types.create_classifier_request.CreateClassifierRequest = {}
@@ -2900,7 +2898,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateColumnStatisticsTaskSettings")
         )
         input_: capo_glue.types.create_column_statistics_task_settings_request.CreateColumnStatisticsTaskSettingsRequest = {
@@ -2975,9 +2973,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.create_connection_request
 
-            return capo_glue.types.create_connection_request.redact_sensitive(input_)
+            return capo_glue.types.create_connection_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateConnection", redact_input=_redact_input),
         )
@@ -3077,7 +3075,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCrawler")
         )
         input_: capo_glue.types.create_crawler_request.CreateCrawlerRequest = {
@@ -3163,7 +3161,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomEntityType")
         )
         input_: capo_glue.types.create_custom_entity_type_request.CreateCustomEntityTypeRequest = {
@@ -3229,7 +3227,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDatabase")
         )
         input_: capo_glue.types.create_database_request.CreateDatabaseRequest = {
@@ -3330,7 +3328,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataQualityEvaluationConfig")
         )
         input_: capo_glue.types.create_data_quality_evaluation_config_request.CreateDataQualityEvaluationConfigRequest = {
@@ -3426,7 +3424,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataQualityRuleset")
         )
         input_: capo_glue.types.create_data_quality_ruleset_request.CreateDataQualityRulesetRequest = {
@@ -3530,7 +3528,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDevEndpoint")
         )
         input_: capo_glue.types.create_dev_endpoint_request.CreateDevEndpointRequest = {
@@ -3614,7 +3612,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlossary")
         )
         input_: capo_glue.types.create_glossary_request.CreateGlossaryRequest = {
@@ -3683,7 +3681,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlossaryTerm")
         )
         input_: capo_glue.types.create_glossary_term_request.CreateGlossaryTermRequest = {
@@ -3750,7 +3748,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlueIdentityCenterConfiguration")
         )
         input_: capo_glue.types.create_glue_identity_center_configuration_request.CreateGlueIdentityCenterConfigurationRequest = {
@@ -3837,7 +3835,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegration")
         )
         input_: capo_glue.types.create_integration_request.CreateIntegrationRequest = {
@@ -3916,7 +3914,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegrationResourceProperty")
         )
         input_: capo_glue.types.create_integration_resource_property_request.CreateIntegrationResourcePropertyRequest = {
@@ -3984,7 +3982,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegrationTableProperties")
         )
         input_: capo_glue.types.create_integration_table_properties_request.CreateIntegrationTablePropertiesRequest = {
@@ -4122,9 +4120,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.create_job_request
 
-            return capo_glue.types.create_job_request.redact_sensitive(input_)
+            return capo_glue.types.create_job_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob", redact_input=_redact_input)
         )
         input_: capo_glue.types.create_job_request.CreateJobRequest = {
@@ -4256,7 +4254,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMLTransform")
         )
         input_: capo_glue.types.create_ml_transform_request.CreateMLTransformRequest = {
@@ -4337,7 +4335,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePartition")
         )
         input_: capo_glue.types.create_partition_request.CreatePartitionRequest = {
@@ -4401,7 +4399,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePartitionIndex")
         )
         input_: capo_glue.types.create_partition_index_request.CreatePartitionIndexRequest = {
@@ -4462,7 +4460,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegistry")
         )
         input_: capo_glue.types.create_registry_input.CreateRegistryInput = {
@@ -4534,7 +4532,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchema")
         )
         input_: capo_glue.types.create_schema_input.CreateSchemaInput = {
@@ -4597,7 +4595,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScript")
         )
         input_: capo_glue.types.create_script_request.CreateScriptRequest = {}
@@ -4653,7 +4651,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityConfiguration")
         )
         input_: capo_glue.types.create_security_configuration_request.CreateSecurityConfigurationRequest = {
@@ -4752,7 +4750,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_glue.types.create_session_request.CreateSessionRequest = {
@@ -4856,7 +4854,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTable")
         )
         input_: capo_glue.types.create_table_request.CreateTableRequest = {
@@ -4928,7 +4926,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTableOptimizer")
         )
         input_: capo_glue.types.create_table_optimizer_request.CreateTableOptimizerRequest = {
@@ -5009,7 +5007,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrigger")
         )
         input_: capo_glue.types.create_trigger_request.CreateTriggerRequest = {
@@ -5084,7 +5082,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUsageProfile")
         )
         input_: capo_glue.types.create_usage_profile_request.CreateUsageProfileRequest = {
@@ -5147,7 +5145,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUserDefinedFunction")
         )
         input_: capo_glue.types.create_user_defined_function_request.CreateUserDefinedFunctionRequest = {
@@ -5215,7 +5213,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_glue.types.create_workflow_request.CreateWorkflowRequest = {
@@ -5273,7 +5271,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAsset")
         )
         input_: capo_glue.types.delete_asset_request.DeleteAssetRequest = {
@@ -5334,7 +5332,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttachment")
         )
         input_: capo_glue.types.delete_attachment_request.DeleteAttachmentRequest = {
@@ -5387,7 +5385,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBlueprint")
         )
         input_: capo_glue.types.delete_blueprint_request.DeleteBlueprintRequest = {
@@ -5440,7 +5438,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCatalog")
         )
         input_: capo_glue.types.delete_catalog_request.DeleteCatalogRequest = {
@@ -5487,7 +5485,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClassifier")
         )
         input_: capo_glue.types.delete_classifier_request.DeleteClassifierRequest = {
@@ -5547,7 +5545,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteColumnStatisticsForPartition")
         )
         input_: capo_glue.types.delete_column_statistics_for_partition_request.DeleteColumnStatisticsForPartitionRequest = {
@@ -5610,7 +5608,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteColumnStatisticsForTable")
         )
         input_: capo_glue.types.delete_column_statistics_for_table_request.DeleteColumnStatisticsForTableRequest = {
@@ -5668,7 +5666,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteColumnStatisticsTaskSettings")
         )
         input_: capo_glue.types.delete_column_statistics_task_settings_request.DeleteColumnStatisticsTaskSettingsRequest = {
@@ -5722,7 +5720,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_glue.types.delete_connection_request.DeleteConnectionRequest = {
@@ -5775,7 +5773,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectionType")
         )
         input_: capo_glue.types.delete_connection_type_request.DeleteConnectionTypeRequest = {
@@ -5824,7 +5822,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCrawler")
         )
         input_: capo_glue.types.delete_crawler_request.DeleteCrawlerRequest = {
@@ -5874,7 +5872,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomEntityType")
         )
         input_: capo_glue.types.delete_custom_entity_type_request.DeleteCustomEntityTypeRequest = {
@@ -5930,7 +5928,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatabase")
         )
         input_: capo_glue.types.delete_database_request.DeleteDatabaseRequest = {
@@ -5982,7 +5980,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataQualityEvaluationConfig")
         )
         input_: capo_glue.types.delete_data_quality_evaluation_config_request.DeleteDataQualityEvaluationConfigRequest = {
@@ -6031,7 +6029,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataQualityRuleset")
         )
         input_: capo_glue.types.delete_data_quality_ruleset_request.DeleteDataQualityRulesetRequest = {
@@ -6080,7 +6078,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDevEndpoint")
         )
         input_: capo_glue.types.delete_dev_endpoint_request.DeleteDevEndpointRequest = {
@@ -6131,7 +6129,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFormType")
         )
         input_: capo_glue.types.delete_form_type_request.DeleteFormTypeRequest = {
@@ -6182,7 +6180,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlossary")
         )
         input_: capo_glue.types.delete_glossary_request.DeleteGlossaryRequest = {
@@ -6233,7 +6231,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlossaryTerm")
         )
         input_: capo_glue.types.delete_glossary_term_request.DeleteGlossaryTermRequest = {
@@ -6278,7 +6276,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlueIdentityCenterConfiguration")
         )
         input_: capo_glue.types.delete_glue_identity_center_configuration_request.DeleteGlueIdentityCenterConfigurationRequest = {}
@@ -6332,7 +6330,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_glue.types.delete_integration_request.DeleteIntegrationRequest = {
@@ -6384,7 +6382,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationResourceProperty")
         )
         input_: capo_glue.types.delete_integration_resource_property_request.DeleteIntegrationResourcePropertyRequest = {
@@ -6438,7 +6436,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationTableProperties")
         )
         input_: capo_glue.types.delete_integration_table_properties_request.DeleteIntegrationTablePropertiesRequest = {
@@ -6487,7 +6485,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJob")
         )
         input_: capo_glue.types.delete_job_request.DeleteJobRequest = {
@@ -6536,7 +6534,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMLTransform")
         )
         input_: capo_glue.types.delete_ml_transform_request.DeleteMLTransformRequest = {
@@ -6593,7 +6591,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePartition")
         )
         input_: capo_glue.types.delete_partition_request.DeletePartitionRequest = {
@@ -6656,7 +6654,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePartitionIndex")
         )
         input_: capo_glue.types.delete_partition_index_request.DeletePartitionIndexRequest = {
@@ -6709,7 +6707,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistry")
         )
         input_: capo_glue.types.delete_registry_input.DeleteRegistryInput = {
@@ -6765,7 +6763,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_glue.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {}
@@ -6816,7 +6814,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchema")
         )
         input_: capo_glue.types.delete_schema_input.DeleteSchemaInput = {
@@ -6867,7 +6865,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchemaVersions")
         )
         input_: capo_glue.types.delete_schema_versions_input.DeleteSchemaVersionsInput = {
@@ -6917,7 +6915,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityConfiguration")
         )
         input_: capo_glue.types.delete_security_configuration_request.DeleteSecurityConfigurationRequest = {
@@ -6972,7 +6970,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSession")
         )
         input_: capo_glue.types.delete_session_request.DeleteSessionRequest = {"id": id}
@@ -7035,7 +7033,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTable")
         )
         input_: capo_glue.types.delete_table_request.DeleteTableRequest = {
@@ -7096,7 +7094,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTableOptimizer")
         )
         input_: capo_glue.types.delete_table_optimizer_request.DeleteTableOptimizerRequest = {
@@ -7156,7 +7154,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTableVersion")
         )
         input_: capo_glue.types.delete_table_version_request.DeleteTableVersionRequest = {
@@ -7209,7 +7207,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrigger")
         )
         input_: capo_glue.types.delete_trigger_request.DeleteTriggerRequest = {
@@ -7258,7 +7256,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUsageProfile")
         )
         input_: capo_glue.types.delete_usage_profile_request.DeleteUsageProfileRequest = {
@@ -7313,7 +7311,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserDefinedFunction")
         )
         input_: capo_glue.types.delete_user_defined_function_request.DeleteUserDefinedFunctionRequest = {
@@ -7365,7 +7363,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_glue.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -7414,7 +7412,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConnectionType")
         )
         input_: capo_glue.types.describe_connection_type_request.DescribeConnectionTypeRequest = {
@@ -7478,7 +7476,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEntity")
         )
         input_: capo_glue.types.describe_entity_request.DescribeEntityRequest = {
@@ -7579,7 +7577,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInboundIntegrations")
         )
         input_: capo_glue.types.describe_inbound_integrations_request.DescribeInboundIntegrationsRequest = {}
@@ -7647,7 +7645,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIntegrations")
         )
         input_: capo_glue.types.describe_integrations_request.DescribeIntegrationsRequest = {}
@@ -7716,7 +7714,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateGlossaryTerms")
         )
         input_: capo_glue.types.disassociate_glossary_terms_request.DisassociateGlossaryTermsRequest = {
@@ -7772,7 +7770,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAsset")
         )
         input_: capo_glue.types.get_asset_input.GetAssetInput = {
@@ -7822,7 +7820,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssetType")
         )
         input_: capo_glue.types.get_asset_type_request.GetAssetTypeRequest = {
@@ -7879,7 +7877,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlueprint")
         )
         input_: capo_glue.types.get_blueprint_request.GetBlueprintRequest = {
@@ -7933,7 +7931,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlueprintRun")
         )
         input_: capo_glue.types.get_blueprint_run_request.GetBlueprintRunRequest = {
@@ -7987,7 +7985,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlueprintRuns")
         )
         input_: capo_glue.types.get_blueprint_runs_request.GetBlueprintRunsRequest = {
@@ -8066,7 +8064,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCatalog")
         )
         input_: capo_glue.types.get_catalog_request.GetCatalogRequest = {
@@ -8108,7 +8106,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCatalogDiscovery")
         )
         input_: capo_glue.types.get_catalog_discovery_input.GetCatalogDiscoveryInput = {}
@@ -8155,7 +8153,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCatalogImportStatus")
         )
         input_: capo_glue.types.get_catalog_import_status_request.GetCatalogImportStatusRequest = {}
@@ -8224,7 +8222,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCatalogs")
         )
         input_: capo_glue.types.get_catalogs_request.GetCatalogsRequest = {}
@@ -8281,7 +8279,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClassifier")
         )
         input_: capo_glue.types.get_classifier_request.GetClassifierRequest = {
@@ -8329,7 +8327,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClassifiers")
         )
         input_: capo_glue.types.get_classifiers_request.GetClassifiersRequest = {}
@@ -8413,7 +8411,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetColumnStatisticsForPartition")
         )
         input_: capo_glue.types.get_column_statistics_for_partition_request.GetColumnStatisticsForPartitionRequest = {
@@ -8476,7 +8474,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetColumnStatisticsForTable")
         )
         input_: capo_glue.types.get_column_statistics_for_table_request.GetColumnStatisticsForTableRequest = {
@@ -8528,7 +8526,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetColumnStatisticsTaskRun")
         )
         input_: capo_glue.types.get_column_statistics_task_run_request.GetColumnStatisticsTaskRunRequest = {
@@ -8584,7 +8582,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetColumnStatisticsTaskRuns")
         )
         input_: capo_glue.types.get_column_statistics_task_runs_request.GetColumnStatisticsTaskRunsRequest = {
@@ -8673,7 +8671,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetColumnStatisticsTaskSettings")
         )
         input_: capo_glue.types.get_column_statistics_task_settings_request.GetColumnStatisticsTaskSettingsRequest = {
@@ -8735,7 +8733,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnection")
         )
         input_: capo_glue.types.get_connection_request.GetConnectionRequest = {
@@ -8804,7 +8802,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnections")
         )
         input_: capo_glue.types.get_connections_request.GetConnectionsRequest = {}
@@ -8891,7 +8889,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCrawler")
         )
         input_: capo_glue.types.get_crawler_request.GetCrawlerRequest = {"name": name}
@@ -8941,7 +8939,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCrawlerMetrics")
         )
         input_: capo_glue.types.get_crawler_metrics_request.GetCrawlerMetricsRequest = {}
@@ -9017,7 +9015,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCrawlers")
         )
         input_: capo_glue.types.get_crawlers_request.GetCrawlersRequest = {}
@@ -9089,7 +9087,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomEntityType")
         )
         input_: capo_glue.types.get_custom_entity_type_request.GetCustomEntityTypeRequest = {
@@ -9150,9 +9148,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.get_dashboard_url_response
 
-            return capo_glue.types.get_dashboard_url_response.redact_sensitive(output)
+            return capo_glue.types.get_dashboard_url_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDashboardUrl", redact_output=_redact_output),
         )
@@ -9212,7 +9210,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDatabase")
         )
         input_: capo_glue.types.get_database_request.GetDatabaseRequest = {"name": name}
@@ -9280,7 +9278,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDatabases")
         )
         input_: capo_glue.types.get_databases_request.GetDatabasesRequest = {}
@@ -9372,7 +9370,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataCatalogEncryptionSettings")
         )
         input_: capo_glue.types.get_data_catalog_encryption_settings_request.GetDataCatalogEncryptionSettingsRequest = {}
@@ -9416,7 +9414,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataCatalogExportConfiguration")
         )
         input_: capo_glue.types.get_data_catalog_export_configuration_input.GetDataCatalogExportConfigurationInput = {}
@@ -9462,7 +9460,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataflowGraph")
         )
         input_: capo_glue.types.get_dataflow_graph_request.GetDataflowGraphRequest = {}
@@ -9512,7 +9510,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataQualityEvaluationConfig")
         )
         input_: capo_glue.types.get_data_quality_evaluation_config_request.GetDataQualityEvaluationConfigRequest = {
@@ -9563,7 +9561,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataQualityModel")
         )
         input_: capo_glue.types.get_data_quality_model_request.GetDataQualityModelRequest = {
@@ -9616,7 +9614,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataQualityModelResult")
         )
         input_: capo_glue.types.get_data_quality_model_result_request.GetDataQualityModelResultRequest = {
@@ -9673,11 +9671,11 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.get_data_quality_result_response
 
-            return capo_glue.types.get_data_quality_result_response.redact_sensitive(
+            return capo_glue.types.get_data_quality_result_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataQualityResult", redact_output=_redact_output),
         )
@@ -9732,11 +9730,13 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.get_data_quality_result_v2_response
 
-            return capo_glue.types.get_data_quality_result_v2_response.redact_sensitive(
-                output
+            return (
+                capo_glue.types.get_data_quality_result_v2_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataQualityResultV2", redact_output=_redact_output),
         )
@@ -9786,7 +9786,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataQualityRuleRecommendationRun")
         )
         input_: capo_glue.types.get_data_quality_rule_recommendation_run_request.GetDataQualityRuleRecommendationRunRequest = {
@@ -9835,7 +9835,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataQualityRuleset")
         )
         input_: capo_glue.types.get_data_quality_ruleset_request.GetDataQualityRulesetRequest = {
@@ -9884,7 +9884,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataQualityRulesetEvaluationRun")
         )
         input_: capo_glue.types.get_data_quality_ruleset_evaluation_run_request.GetDataQualityRulesetEvaluationRunRequest = {
@@ -9933,7 +9933,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDevEndpoint")
         )
         input_: capo_glue.types.get_dev_endpoint_request.GetDevEndpointRequest = {
@@ -9984,7 +9984,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDevEndpoints")
         )
         input_: capo_glue.types.get_dev_endpoints_request.GetDevEndpointsRequest = {}
@@ -10091,9 +10091,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.get_entity_records_response
 
-            return capo_glue.types.get_entity_records_response.redact_sensitive(output)
+            return capo_glue.types.get_entity_records_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEntityRecords", redact_output=_redact_output),
         )
@@ -10161,7 +10161,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFormType")
         )
         input_: capo_glue.types.get_form_type_request.GetFormTypeRequest = {
@@ -10211,7 +10211,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGlossary")
         )
         input_: capo_glue.types.get_glossary_request.GetGlossaryRequest = {
@@ -10261,7 +10261,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGlossaryTerm")
         )
         input_: capo_glue.types.get_glossary_term_request.GetGlossaryTermRequest = {
@@ -10306,7 +10306,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGlueIdentityCenterConfiguration")
         )
         input_: capo_glue.types.get_glue_identity_center_configuration_request.GetGlueIdentityCenterConfigurationRequest = {}
@@ -10356,7 +10356,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegrationResourceProperty")
         )
         input_: capo_glue.types.get_integration_resource_property_request.GetIntegrationResourcePropertyRequest = {
@@ -10410,7 +10410,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegrationTableProperties")
         )
         input_: capo_glue.types.get_integration_table_properties_request.GetIntegrationTablePropertiesRequest = {
@@ -10463,9 +10463,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.get_job_response
 
-            return capo_glue.types.get_job_response.redact_sensitive(output)
+            return capo_glue.types.get_job_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob", redact_output=_redact_output)
         )
         input_: capo_glue.types.get_job_request.GetJobRequest = {"job_name": job_name}
@@ -10515,7 +10515,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobBookmark")
         )
         input_: capo_glue.types.get_job_bookmark_request.GetJobBookmarkRequest = {
@@ -10572,7 +10572,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobRun")
         )
         input_: capo_glue.types.get_job_run_request.GetJobRunRequest = {
@@ -10630,7 +10630,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobRuns")
         )
         input_: capo_glue.types.get_job_runs_request.GetJobRunsRequest = {
@@ -10716,9 +10716,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.get_jobs_response
 
-            return capo_glue.types.get_jobs_response.redact_sensitive(output)
+            return capo_glue.types.get_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobs", redact_output=_redact_output)
         )
         input_: capo_glue.types.get_jobs_request.GetJobsRequest = {}
@@ -10794,7 +10794,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobUpgradeAnalysis")
         )
         input_: capo_glue.types.get_job_upgrade_analysis_request.GetJobUpgradeAnalysisRequest = {
@@ -10845,7 +10845,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLineageNode")
         )
         input_: capo_glue.types.get_lineage_node_request.GetLineageNodeRequest = {
@@ -10898,7 +10898,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMapping")
         )
         input_: capo_glue.types.get_mapping_request.GetMappingRequest = {
@@ -10953,7 +10953,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMaterializedViewRefreshTaskRun")
         )
         input_: capo_glue.types.get_materialized_view_refresh_task_run_request.GetMaterializedViewRefreshTaskRunRequest = {
@@ -11005,7 +11005,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLTaskRun")
         )
         input_: capo_glue.types.get_ml_task_run_request.GetMLTaskRunRequest = {
@@ -11067,7 +11067,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLTaskRuns")
         )
         input_: capo_glue.types.get_ml_task_runs_request.GetMLTaskRunsRequest = {
@@ -11156,7 +11156,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLTransform")
         )
         input_: capo_glue.types.get_ml_transform_request.GetMLTransformRequest = {
@@ -11215,7 +11215,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLTransforms")
         )
         input_: capo_glue.types.get_ml_transforms_request.GetMLTransformsRequest = {}
@@ -11310,7 +11310,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPartition")
         )
         input_: capo_glue.types.get_partition_request.GetPartitionRequest = {
@@ -11374,7 +11374,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPartitionIndexes")
         )
         input_: capo_glue.types.get_partition_indexes_request.GetPartitionIndexesRequest = {
@@ -11486,7 +11486,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPartitions")
         )
         input_: capo_glue.types.get_partitions_request.GetPartitionsRequest = {
@@ -11609,7 +11609,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPlan")
         )
         input_: capo_glue.types.get_plan_request.GetPlanRequest = {
@@ -11667,7 +11667,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegistry")
         )
         input_: capo_glue.types.get_registry_input.GetRegistryInput = {
@@ -11718,7 +11718,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicies")
         )
         input_: capo_glue.types.get_resource_policies_request.GetResourcePoliciesRequest = {}
@@ -11793,7 +11793,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_glue.types.get_resource_policy_request.GetResourcePolicyRequest = {}
@@ -11842,7 +11842,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchema")
         )
         input_: capo_glue.types.get_schema_input.GetSchemaInput = {
@@ -11893,7 +11893,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaByDefinition")
         )
         input_: capo_glue.types.get_schema_by_definition_input.GetSchemaByDefinitionInput = {
@@ -11951,7 +11951,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaVersion")
         )
         input_: capo_glue.types.get_schema_version_input.GetSchemaVersionInput = {}
@@ -12010,7 +12010,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSchemaVersionsDiff")
         )
         input_: capo_glue.types.get_schema_versions_diff_input.GetSchemaVersionsDiffInput = {
@@ -12062,7 +12062,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityConfiguration")
         )
         input_: capo_glue.types.get_security_configuration_request.GetSecurityConfigurationRequest = {
@@ -12113,7 +12113,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityConfigurations")
         )
         input_: capo_glue.types.get_security_configurations_request.GetSecurityConfigurationsRequest = {}
@@ -12191,7 +12191,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_glue.types.get_session_request.GetSessionRequest = {"id": id}
@@ -12248,11 +12248,11 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.get_session_endpoint_response
 
-            return capo_glue.types.get_session_endpoint_response.redact_sensitive(
+            return capo_glue.types.get_session_endpoint_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSessionEndpoint", redact_output=_redact_output),
         )
@@ -12310,7 +12310,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStatement")
         )
         input_: capo_glue.types.get_statement_request.GetStatementRequest = {
@@ -12365,7 +12365,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemLogsForJobRun")
         )
         input_: capo_glue.types.get_system_logs_for_job_run_request.GetSystemLogsForJobRunRequest = {
@@ -12415,7 +12415,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemLogsForSession")
         )
         input_: capo_glue.types.get_system_logs_for_session_request.GetSystemLogsForSessionRequest = {
@@ -12465,7 +12465,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemTable")
         )
         input_: capo_glue.types.get_system_table_request.GetSystemTableRequest = {
@@ -12540,7 +12540,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTable")
         )
         input_: capo_glue.types.get_table_request.GetTableRequest = {
@@ -12609,7 +12609,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTableOptimizer")
         )
         input_: capo_glue.types.get_table_optimizer_request.GetTableOptimizerRequest = {
@@ -12696,7 +12696,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTables")
         )
         input_: capo_glue.types.get_tables_request.GetTablesRequest = {
@@ -12825,7 +12825,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTableVersion")
         )
         input_: capo_glue.types.get_table_version_request.GetTableVersionRequest = {
@@ -12895,7 +12895,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTableVersions")
         )
         input_: capo_glue.types.get_table_versions_request.GetTableVersionsRequest = {
@@ -12985,7 +12985,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTags")
         )
         input_: capo_glue.types.get_tags_request.GetTagsRequest = {
@@ -13034,7 +13034,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrigger")
         )
         input_: capo_glue.types.get_trigger_request.GetTriggerRequest = {"name": name}
@@ -13087,7 +13087,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTriggers")
         )
         input_: capo_glue.types.get_triggers_request.GetTriggersRequest = {}
@@ -13186,7 +13186,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUnfilteredPartitionMetadata")
         )
         input_: capo_glue.types.get_unfiltered_partition_metadata_request.GetUnfilteredPartitionMetadataRequest = {
@@ -13271,7 +13271,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUnfilteredPartitionsMetadata")
         )
         input_: capo_glue.types.get_unfiltered_partitions_metadata_request.GetUnfilteredPartitionsMetadataRequest = {
@@ -13405,7 +13405,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUnfilteredTableMetadata")
         )
         input_: capo_glue.types.get_unfiltered_table_metadata_request.GetUnfilteredTableMetadataRequest = {
@@ -13472,7 +13472,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUsageProfile")
         )
         input_: capo_glue.types.get_usage_profile_request.GetUsageProfileRequest = {
@@ -13528,7 +13528,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserDefinedFunction")
         )
         input_: capo_glue.types.get_user_defined_function_request.GetUserDefinedFunctionRequest = {
@@ -13595,7 +13595,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserDefinedFunctions")
         )
         input_: capo_glue.types.get_user_defined_functions_request.GetUserDefinedFunctionsRequest = {
@@ -13690,7 +13690,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflow")
         )
         input_: capo_glue.types.get_workflow_request.GetWorkflowRequest = {"name": name}
@@ -13745,7 +13745,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowRun")
         )
         input_: capo_glue.types.get_workflow_run_request.GetWorkflowRunRequest = {
@@ -13799,7 +13799,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowRunProperties")
         )
         input_: capo_glue.types.get_workflow_run_properties_request.GetWorkflowRunPropertiesRequest = {
@@ -13857,7 +13857,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkflowRuns")
         )
         input_: capo_glue.types.get_workflow_runs_request.GetWorkflowRunsRequest = {
@@ -13940,7 +13940,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportCatalogToGlue")
         )
         input_: capo_glue.types.import_catalog_to_glue_request.ImportCatalogToGlueRequest = {}
@@ -13993,7 +13993,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssetTypes")
         )
         input_: capo_glue.types.list_asset_types_request.ListAssetTypesRequest = {}
@@ -14073,7 +14073,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBlueprints")
         )
         input_: capo_glue.types.list_blueprints_request.ListBlueprintsRequest = {}
@@ -14151,7 +14151,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListColumnStatisticsTaskRuns")
         )
         input_: capo_glue.types.list_column_statistics_task_runs_request.ListColumnStatisticsTaskRunsRequest = {}
@@ -14222,7 +14222,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectionTypes")
         )
         input_: capo_glue.types.list_connection_types_request.ListConnectionTypesRequest = {}
@@ -14296,7 +14296,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCrawlers")
         )
         input_: capo_glue.types.list_crawlers_request.ListCrawlersRequest = {}
@@ -14376,7 +14376,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCrawls")
         )
         input_: capo_glue.types.list_crawls_request.ListCrawlsRequest = {
@@ -14434,7 +14434,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomEntityTypes")
         )
         input_: capo_glue.types.list_custom_entity_types_request.ListCustomEntityTypesRequest = {}
@@ -14517,7 +14517,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityEvaluationConfigs")
         )
         input_: capo_glue.types.list_data_quality_evaluation_configs_request.ListDataQualityEvaluationConfigsRequest = {}
@@ -14603,7 +14603,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityResults")
         )
         input_: capo_glue.types.list_data_quality_results_request.ListDataQualityResultsRequest = {}
@@ -14685,7 +14685,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityResultsV2")
         )
         input_: capo_glue.types.list_data_quality_results_v2_request.ListDataQualityResultsV2Request = {}
@@ -14771,7 +14771,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityRuleRecommendationRuns")
         )
         input_: capo_glue.types.list_data_quality_rule_recommendation_runs_request.ListDataQualityRuleRecommendationRunsRequest = {}
@@ -14857,7 +14857,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityRulesetEvaluationRuns")
         )
         input_: capo_glue.types.list_data_quality_ruleset_evaluation_runs_request.ListDataQualityRulesetEvaluationRunsRequest = {}
@@ -14942,7 +14942,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityRulesets")
         )
         input_: capo_glue.types.list_data_quality_rulesets_request.ListDataQualityRulesetsRequest = {}
@@ -15031,7 +15031,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataQualityStatisticAnnotations")
         )
         input_: capo_glue.types.list_data_quality_statistic_annotations_request.ListDataQualityStatisticAnnotationsRequest = {}
@@ -15103,12 +15103,12 @@ class AsyncGlueClient:
             import capo_glue.types.list_data_quality_statistics_response
 
             return (
-                capo_glue.types.list_data_quality_statistics_response.redact_sensitive(
+                capo_glue.types.list_data_quality_statistics_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDataQualityStatistics", redact_output=_redact_output),
         )
@@ -15170,7 +15170,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevEndpoints")
         )
         input_: capo_glue.types.list_dev_endpoints_request.ListDevEndpointsRequest = {}
@@ -15260,7 +15260,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntities")
         )
         input_: capo_glue.types.list_entities_request.ListEntitiesRequest = {}
@@ -15353,7 +15353,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFormTypes")
         )
         input_: capo_glue.types.list_form_types_request.ListFormTypesRequest = {}
@@ -15432,7 +15432,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGlossaries")
         )
         input_: capo_glue.types.list_glossaries_request.ListGlossariesRequest = {}
@@ -15513,7 +15513,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGlossaryTerms")
         )
         input_: capo_glue.types.list_glossary_terms_request.ListGlossaryTermsRequest = {
@@ -15603,7 +15603,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrationResourceProperties")
         )
         input_: capo_glue.types.list_integration_resource_properties_request.ListIntegrationResourcePropertiesRequest = {}
@@ -15667,7 +15667,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIntegrationTableProperties")
         )
         input_: capo_glue.types.list_integration_table_properties_request.ListIntegrationTablePropertiesRequest = {}
@@ -15727,7 +15727,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIterableForms")
         )
         input_: capo_glue.types.list_iterable_forms_request.ListIterableFormsRequest = {
@@ -15811,7 +15811,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_glue.types.list_jobs_request.ListJobsRequest = {}
@@ -15895,7 +15895,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMaterializedViewRefreshTaskRuns")
         )
         input_: capo_glue.types.list_materialized_view_refresh_task_runs_request.ListMaterializedViewRefreshTaskRunsRequest = {
@@ -15992,7 +15992,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMLTransforms")
         )
         input_: capo_glue.types.list_ml_transforms_request.ListMLTransformsRequest = {}
@@ -16084,7 +16084,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegistries")
         )
         input_: capo_glue.types.list_registries_input.ListRegistriesInput = {}
@@ -16169,7 +16169,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemas")
         )
         input_: capo_glue.types.list_schemas_input.ListSchemasInput = {}
@@ -16258,7 +16258,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemaVersions")
         )
         input_: capo_glue.types.list_schema_versions_input.ListSchemaVersionsInput = {
@@ -16351,7 +16351,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_glue.types.list_sessions_request.ListSessionsRequest = {}
@@ -16444,7 +16444,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStatements")
         )
         input_: capo_glue.types.list_statements_request.ListStatementsRequest = {
@@ -16513,7 +16513,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTableOptimizerRuns")
         )
         input_: capo_glue.types.list_table_optimizer_runs_request.ListTableOptimizerRunsRequest = {
@@ -16611,7 +16611,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTriggers")
         )
         input_: capo_glue.types.list_triggers_request.ListTriggersRequest = {}
@@ -16700,7 +16700,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsageProfiles")
         )
         input_: capo_glue.types.list_usage_profiles_request.ListUsageProfilesRequest = {}
@@ -16782,7 +16782,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_glue.types.list_workflows_request.ListWorkflowsRequest = {}
@@ -16876,7 +16876,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIntegration")
         )
         input_: capo_glue.types.modify_integration_request.ModifyIntegrationRequest = {
@@ -16940,9 +16940,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.post_lineage_event_request
 
-            return capo_glue.types.post_lineage_event_request.redact_sensitive(input_)
+            return capo_glue.types.post_lineage_event_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PostLineageEvent", redact_input=_redact_input),
         )
@@ -17050,13 +17050,11 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.publish_data_quality_result_v2_request
 
-            return (
-                capo_glue.types.publish_data_quality_result_v2_request.redact_sensitive(
-                    input_
-                )
+            return capo_glue.types.publish_data_quality_result_v2_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PublishDataQualityResultV2", redact_input=_redact_input),
         )
@@ -17154,7 +17152,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAsset")
         )
         input_: capo_glue.types.put_asset_request.PutAssetRequest = {
@@ -17232,7 +17230,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAttachment")
         )
         input_: capo_glue.types.put_attachment_request.PutAttachmentRequest = {
@@ -17295,7 +17293,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCatalogDiscovery")
         )
         input_: capo_glue.types.put_catalog_discovery_input.PutCatalogDiscoveryInput = {}
@@ -17347,7 +17345,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataCatalogEncryptionSettings")
         )
         input_: capo_glue.types.put_data_catalog_encryption_settings_request.PutDataCatalogEncryptionSettingsRequest = {
@@ -17411,7 +17409,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataCatalogExportConfiguration")
         )
         input_: capo_glue.types.put_data_catalog_export_configuration_input.PutDataCatalogExportConfigurationInput = {}
@@ -17470,7 +17468,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDataQualityProfileAnnotation")
         )
         input_: capo_glue.types.put_data_quality_profile_annotation_request.PutDataQualityProfileAnnotationRequest = {
@@ -17525,7 +17523,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFormType")
         )
         input_: capo_glue.types.put_form_type_request.PutFormTypeRequest = {
@@ -17595,7 +17593,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_glue.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -17663,7 +17661,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSchemaVersionMetadata")
         )
         input_: capo_glue.types.put_schema_version_metadata_input.PutSchemaVersionMetadataInput = {
@@ -17725,7 +17723,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutWorkflowRunProperties")
         )
         input_: capo_glue.types.put_workflow_run_properties_request.PutWorkflowRunPropertiesRequest = {
@@ -17793,7 +17791,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("QuerySchemaVersionMetadata")
         )
         input_: capo_glue.types.query_schema_version_metadata_input.QuerySchemaVersionMetadataInput = {}
@@ -17866,7 +17864,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterConnectionType")
         )
         input_: capo_glue.types.register_connection_type_request.RegisterConnectionTypeRequest = {
@@ -17929,7 +17927,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterSchemaVersion")
         )
         input_: capo_glue.types.register_schema_version_input.RegisterSchemaVersionInput = {
@@ -17988,7 +17986,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveSchemaVersionMetadata")
         )
         input_: capo_glue.types.remove_schema_version_metadata_input.RemoveSchemaVersionMetadataInput = {
@@ -18045,7 +18043,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetJobBookmark")
         )
         input_: capo_glue.types.reset_job_bookmark_request.ResetJobBookmarkRequest = {
@@ -18102,7 +18100,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResumeWorkflowRun")
         )
         input_: capo_glue.types.resume_workflow_run_request.ResumeWorkflowRunRequest = {
@@ -18165,7 +18163,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RunStatement")
         )
         input_: capo_glue.types.run_statement_request.RunStatementRequest = {
@@ -18231,7 +18229,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchAssets")
         )
         input_: capo_glue.types.search_assets_input.SearchAssetsInput = {}
@@ -18343,7 +18341,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchTables")
         )
         input_: capo_glue.types.search_tables_request.SearchTablesRequest = {}
@@ -18454,7 +18452,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBlueprintRun")
         )
         input_: capo_glue.types.start_blueprint_run_request.StartBlueprintRunRequest = {
@@ -18528,7 +18526,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartColumnStatisticsTaskRun")
         )
         input_: capo_glue.types.start_column_statistics_task_run_request.StartColumnStatisticsTaskRunRequest = {
@@ -18593,7 +18591,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartColumnStatisticsTaskRunSchedule")
         )
         input_: capo_glue.types.start_column_statistics_task_run_schedule_request.StartColumnStatisticsTaskRunScheduleRequest = {
@@ -18644,7 +18642,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCrawler")
         )
         input_: capo_glue.types.start_crawler_request.StartCrawlerRequest = {
@@ -18694,7 +18692,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCrawlerSchedule")
         )
         input_: capo_glue.types.start_crawler_schedule_request.StartCrawlerScheduleRequest = {
@@ -18767,7 +18765,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataQualityRuleRecommendationRun")
         )
         input_: capo_glue.types.start_data_quality_rule_recommendation_run_request.StartDataQualityRuleRecommendationRunRequest = {
@@ -18854,7 +18852,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataQualityRulesetEvaluationRun")
         )
         input_: capo_glue.types.start_data_quality_ruleset_evaluation_run_request.StartDataQualityRulesetEvaluationRunRequest = {
@@ -18917,7 +18915,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartExportLabelsTaskRun")
         )
         input_: capo_glue.types.start_export_labels_task_run_request.StartExportLabelsTaskRunRequest = {
@@ -18974,7 +18972,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImportLabelsTaskRun")
         )
         input_: capo_glue.types.start_import_labels_task_run_request.StartImportLabelsTaskRunRequest = {
@@ -19066,7 +19064,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartJobRun")
         )
         input_: capo_glue.types.start_job_run_request.StartJobRunRequest = {
@@ -19148,7 +19146,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartJobUpgradeAnalysis")
         )
         input_: capo_glue.types.start_job_upgrade_analysis_request.StartJobUpgradeAnalysisRequest = {
@@ -19211,7 +19209,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMaterializedViewRefreshTaskRun")
         )
         input_: capo_glue.types.start_materialized_view_refresh_task_run_request.StartMaterializedViewRefreshTaskRunRequest = {
@@ -19266,7 +19264,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMLEvaluationTaskRun")
         )
         input_: capo_glue.types.start_ml_evaluation_task_run_request.StartMLEvaluationTaskRunRequest = {
@@ -19318,7 +19316,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMLLabelingSetGenerationTaskRun")
         )
         input_: capo_glue.types.start_ml_labeling_set_generation_task_run_request.StartMLLabelingSetGenerationTaskRunRequest = {
@@ -19370,7 +19368,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTrigger")
         )
         input_: capo_glue.types.start_trigger_request.StartTriggerRequest = {
@@ -19425,7 +19423,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartWorkflowRun")
         )
         input_: capo_glue.types.start_workflow_run_request.StartWorkflowRunRequest = {
@@ -19482,7 +19480,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopColumnStatisticsTaskRun")
         )
         input_: capo_glue.types.stop_column_statistics_task_run_request.StopColumnStatisticsTaskRunRequest = {
@@ -19539,7 +19537,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopColumnStatisticsTaskRunSchedule")
         )
         input_: capo_glue.types.stop_column_statistics_task_run_schedule_request.StopColumnStatisticsTaskRunScheduleRequest = {
@@ -19591,7 +19589,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCrawler")
         )
         input_: capo_glue.types.stop_crawler_request.StopCrawlerRequest = {"name": name}
@@ -19638,7 +19636,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCrawlerSchedule")
         )
         input_: capo_glue.types.stop_crawler_schedule_request.StopCrawlerScheduleRequest = {
@@ -19691,7 +19689,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopJobUpgradeAnalysis")
         )
         input_: capo_glue.types.stop_job_upgrade_analysis_request.StopJobUpgradeAnalysisRequest = {
@@ -19746,7 +19744,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopMaterializedViewRefreshTaskRun")
         )
         input_: capo_glue.types.stop_materialized_view_refresh_task_run_request.StopMaterializedViewRefreshTaskRunRequest = {
@@ -19803,7 +19801,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopSession")
         )
         input_: capo_glue.types.stop_session_request.StopSessionRequest = {"id": id}
@@ -19853,7 +19851,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTrigger")
         )
         input_: capo_glue.types.stop_trigger_request.StopTriggerRequest = {"name": name}
@@ -19903,7 +19901,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopWorkflowRun")
         )
         input_: capo_glue.types.stop_workflow_run_request.StopWorkflowRunRequest = {
@@ -19955,7 +19953,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_glue.types.tag_resource_request.TagResourceRequest = {
@@ -20023,9 +20021,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.test_connection_request
 
-            return capo_glue.types.test_connection_request.redact_sensitive(input_)
+            return capo_glue.types.test_connection_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TestConnection", redact_input=_redact_input),
         )
@@ -20081,7 +20079,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_glue.types.untag_resource_request.UntagResourceRequest = {
@@ -20141,7 +20139,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAsset")
         )
         input_: capo_glue.types.update_asset_request.UpdateAssetRequest = {
@@ -20205,7 +20203,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBlueprint")
         )
         input_: capo_glue.types.update_blueprint_request.UpdateBlueprintRequest = {
@@ -20263,7 +20261,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCatalog")
         )
         input_: capo_glue.types.update_catalog_request.UpdateCatalogRequest = {
@@ -20327,7 +20325,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClassifier")
         )
         input_: capo_glue.types.update_classifier_request.UpdateClassifierRequest = {}
@@ -20393,7 +20391,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateColumnStatisticsForPartition")
         )
         input_: capo_glue.types.update_column_statistics_for_partition_request.UpdateColumnStatisticsForPartitionRequest = {
@@ -20456,7 +20454,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateColumnStatisticsForTable")
         )
         input_: capo_glue.types.update_column_statistics_for_table_request.UpdateColumnStatisticsForTableRequest = {
@@ -20532,7 +20530,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateColumnStatisticsTaskSettings")
         )
         input_: capo_glue.types.update_column_statistics_task_settings_request.UpdateColumnStatisticsTaskSettingsRequest = {
@@ -20605,9 +20603,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.update_connection_request
 
-            return capo_glue.types.update_connection_request.redact_sensitive(input_)
+            return capo_glue.types.update_connection_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnection", redact_input=_redact_input),
         )
@@ -20705,7 +20703,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCrawler")
         )
         input_: capo_glue.types.update_crawler_request.UpdateCrawlerRequest = {
@@ -20787,7 +20785,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCrawlerSchedule")
         )
         input_: capo_glue.types.update_crawler_schedule_request.UpdateCrawlerScheduleRequest = {
@@ -20849,7 +20847,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDatabase")
         )
         input_: capo_glue.types.update_database_request.UpdateDatabaseRequest = {
@@ -20943,7 +20941,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataQualityEvaluationConfig")
         )
         input_: capo_glue.types.update_data_quality_evaluation_config_request.UpdateDataQualityEvaluationConfigRequest = {
@@ -21029,7 +21027,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataQualityRuleset")
         )
         input_: capo_glue.types.update_data_quality_ruleset_request.UpdateDataQualityRulesetRequest = {
@@ -21105,7 +21103,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDevEndpoint")
         )
         input_: capo_glue.types.update_dev_endpoint_request.UpdateDevEndpointRequest = {
@@ -21179,7 +21177,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlossary")
         )
         input_: capo_glue.types.update_glossary_request.UpdateGlossaryRequest = {
@@ -21250,7 +21248,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlossaryTerm")
         )
         input_: capo_glue.types.update_glossary_term_request.UpdateGlossaryTermRequest = {
@@ -21316,7 +21314,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlueIdentityCenterConfiguration")
         )
         input_: capo_glue.types.update_glue_identity_center_configuration_request.UpdateGlueIdentityCenterConfigurationRequest = {}
@@ -21380,7 +21378,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegrationResourceProperty")
         )
         input_: capo_glue.types.update_integration_resource_property_request.UpdateIntegrationResourcePropertyRequest = {
@@ -21446,7 +21444,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegrationTableProperties")
         )
         input_: capo_glue.types.update_integration_table_properties_request.UpdateIntegrationTablePropertiesRequest = {
@@ -21508,9 +21506,9 @@ class AsyncGlueClient:
         ) -> dict[str, Any]:
             import capo_glue.types.update_job_request
 
-            return capo_glue.types.update_job_request.redact_sensitive(input_)
+            return capo_glue.types.update_job_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJob", redact_input=_redact_input)
         )
         input_: capo_glue.types.update_job_request.UpdateJobRequest = {
@@ -21585,7 +21583,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobFromSourceControl")
         )
         input_: capo_glue.types.update_job_from_source_control_request.UpdateJobFromSourceControlRequest = {}
@@ -21681,7 +21679,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMLTransform")
         )
         input_: capo_glue.types.update_ml_transform_request.UpdateMLTransformRequest = {
@@ -21761,7 +21759,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePartition")
         )
         input_: capo_glue.types.update_partition_request.UpdatePartitionRequest = {
@@ -21818,7 +21816,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegistry")
         )
         input_: capo_glue.types.update_registry_input.UpdateRegistryInput = {
@@ -21879,7 +21877,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchema")
         )
         input_: capo_glue.types.update_schema_input.UpdateSchemaInput = {
@@ -21959,7 +21957,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSourceControlFromJob")
         )
         input_: capo_glue.types.update_source_control_from_job_request.UpdateSourceControlFromJobRequest = {}
@@ -22038,7 +22036,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSystemTable")
         )
         input_: capo_glue.types.update_system_table_request.UpdateSystemTableRequest = {
@@ -22127,7 +22125,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTable")
         )
         input_: capo_glue.types.update_table_request.UpdateTableRequest = {
@@ -22205,7 +22203,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTableOptimizer")
         )
         input_: capo_glue.types.update_table_optimizer_request.UpdateTableOptimizerRequest = {
@@ -22261,7 +22259,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrigger")
         )
         input_: capo_glue.types.update_trigger_request.UpdateTriggerRequest = {
@@ -22319,7 +22317,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUsageProfile")
         )
         input_: capo_glue.types.update_usage_profile_request.UpdateUsageProfileRequest = {
@@ -22380,7 +22378,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUserDefinedFunction")
         )
         input_: capo_glue.types.update_user_defined_function_request.UpdateUserDefinedFunctionRequest = {
@@ -22446,7 +22444,7 @@ class AsyncGlueClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkflow")
         )
         input_: capo_glue.types.update_workflow_request.UpdateWorkflowRequest = {

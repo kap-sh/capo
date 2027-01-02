@@ -14,14 +14,14 @@ class NodeExporterInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeExporterInfo) -> dict:
+def _serialize_json(value: NodeExporterInfo) -> dict:
     out: dict = {}
     if "enabled_in_broker" in value:
         out["enabledInBroker"] = value["enabled_in_broker"]
     return out
 
 
-def deserialize_json(data: dict) -> NodeExporterInfo:
+def _deserialize_json(data: dict) -> NodeExporterInfo:
     out: NodeExporterInfo = {}  # type: ignore[typeddict-item]
     if data.get("enabledInBroker") is not None:
         out["enabled_in_broker"] = data["enabledInBroker"]

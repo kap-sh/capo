@@ -136,7 +136,7 @@ class Environment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Environment:
+def _deserialize_json(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> Environment:
     if data.get("CreatedAt") is not None:
         import capo_mwaa.types.created_at
 
-        out["created_at"] = capo_mwaa.types.created_at.deserialize_json(
+        out["created_at"] = capo_mwaa.types.created_at._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("WebserverUrl") is not None:
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_mwaa.types.airflow_configuration_options
 
         out["airflow_configuration_options"] = (
-            capo_mwaa.types.airflow_configuration_options.deserialize_json(
+            capo_mwaa.types.airflow_configuration_options._deserialize_json(
                 data["AirflowConfigurationOptions"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> Environment:
         import capo_mwaa.types.network_configuration
 
         out["network_configuration"] = (
-            capo_mwaa.types.network_configuration.deserialize_json(
+            capo_mwaa.types.network_configuration._deserialize_json(
                 data["NetworkConfiguration"]
             )
         )
@@ -200,14 +200,14 @@ def deserialize_json(data: dict) -> Environment:
         import capo_mwaa.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_mwaa.types.logging_configuration.deserialize_json(
+            capo_mwaa.types.logging_configuration._deserialize_json(
                 data["LoggingConfiguration"]
             )
         )
     if data.get("LastUpdate") is not None:
         import capo_mwaa.types.last_update
 
-        out["last_update"] = capo_mwaa.types.last_update.deserialize_json(
+        out["last_update"] = capo_mwaa.types.last_update._deserialize_json(
             data["LastUpdate"]
         )
     if data.get("WeeklyMaintenanceWindowStart") is not None:
@@ -215,7 +215,7 @@ def deserialize_json(data: dict) -> Environment:
     if data.get("Tags") is not None:
         import capo_mwaa.types.tag_map
 
-        out["tags"] = capo_mwaa.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_mwaa.types.tag_map._deserialize_json(data["Tags"])
     if data.get("WebserverAccessMode") is not None:
         out["webserver_access_mode"] = data["WebserverAccessMode"]
     if data.get("MinWorkers") is not None:
@@ -238,18 +238,18 @@ def deserialize_json(data: dict) -> Environment:
         import capo_mwaa.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_mwaa.types.identity_center_configuration.deserialize_json(
+            capo_mwaa.types.identity_center_configuration._deserialize_json(
                 data["IdentityCenterConfiguration"]
             )
         )
     if data.get("Teams") is not None:
         import capo_mwaa.types.team_map
 
-        out["teams"] = capo_mwaa.types.team_map.deserialize_json(data["Teams"])
+        out["teams"] = capo_mwaa.types.team_map._deserialize_json(data["Teams"])
     return out
 
 
-def redact_sensitive(value: Environment) -> dict[str, Any]:
+def _redact_sensitive(value: Environment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "airflow_configuration_options" in value:
         out["airflow_configuration_options"] = "*** Sensitive Data Redacted ***"

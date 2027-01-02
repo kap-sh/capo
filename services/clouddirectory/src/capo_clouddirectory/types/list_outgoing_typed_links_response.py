@@ -19,13 +19,13 @@ class ListOutgoingTypedLinksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOutgoingTypedLinksResponse:
+def _deserialize_json(data: dict) -> ListOutgoingTypedLinksResponse:
     out: ListOutgoingTypedLinksResponse = {}  # type: ignore[typeddict-item]
     if data.get("TypedLinkSpecifiers") is not None:
         import capo_clouddirectory.types.typed_link_specifier_list
 
         out["typed_link_specifiers"] = (
-            capo_clouddirectory.types.typed_link_specifier_list.deserialize_json(
+            capo_clouddirectory.types.typed_link_specifier_list._deserialize_json(
                 data["TypedLinkSpecifiers"]
             )
         )

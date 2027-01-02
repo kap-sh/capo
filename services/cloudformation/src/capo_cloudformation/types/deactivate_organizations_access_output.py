@@ -10,6 +10,6 @@ class DeactivateOrganizationsAccessOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeactivateOrganizationsAccessOutput:
+def _deserialize_query(el: Element) -> DeactivateOrganizationsAccessOutput:
     out: DeactivateOrganizationsAccessOutput = {}  # type: ignore[typeddict-item]
     return out

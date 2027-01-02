@@ -14,7 +14,7 @@ class DescribeAlgorithmRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAlgorithmRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAlgorithmRequest) -> dict:
     out: dict = {}
     out["algorithmArn"] = value["algorithm_arn"]
     return out

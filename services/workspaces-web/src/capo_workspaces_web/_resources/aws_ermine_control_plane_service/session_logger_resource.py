@@ -121,11 +121,11 @@ class SessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_session_logger_request
 
-            return capo_workspaces_web.types.create_session_logger_request.redact_sensitive(
+            return capo_workspaces_web.types.create_session_logger_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSessionLogger", redact_input=_redact_input),
         )
@@ -205,12 +205,12 @@ class SessionLoggerResource:
             import capo_workspaces_web.types.get_session_logger_response
 
             return (
-                capo_workspaces_web.types.get_session_logger_response.redact_sensitive(
+                capo_workspaces_web.types.get_session_logger_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSessionLogger", redact_output=_redact_output),
         )
@@ -287,7 +287,7 @@ class SessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_session_logger_request
 
-            return capo_workspaces_web.types.update_session_logger_request.redact_sensitive(
+            return capo_workspaces_web.types.update_session_logger_request._redact_sensitive(
                 input_
             )
 
@@ -296,11 +296,11 @@ class SessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_session_logger_response
 
-            return capo_workspaces_web.types.update_session_logger_response.redact_sensitive(
+            return capo_workspaces_web.types.update_session_logger_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSessionLogger",
@@ -366,7 +366,7 @@ class SessionLoggerResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSessionLogger")
         )
         input_: capo_workspaces_web.types.delete_session_logger_request.DeleteSessionLoggerRequest = {
@@ -435,11 +435,11 @@ class SessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.list_session_loggers_response
 
-            return capo_workspaces_web.types.list_session_loggers_response.redact_sensitive(
+            return capo_workspaces_web.types.list_session_loggers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListSessionLoggers", redact_output=_redact_output),
         )
@@ -533,11 +533,11 @@ class AsyncSessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.create_session_logger_request
 
-            return capo_workspaces_web.types.create_session_logger_request.redact_sensitive(
+            return capo_workspaces_web.types.create_session_logger_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateSessionLogger", redact_input=_redact_input),
         )
@@ -618,12 +618,12 @@ class AsyncSessionLoggerResource:
             import capo_workspaces_web.types.get_session_logger_response
 
             return (
-                capo_workspaces_web.types.get_session_logger_response.redact_sensitive(
+                capo_workspaces_web.types.get_session_logger_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetSessionLogger", redact_output=_redact_output),
         )
@@ -701,7 +701,7 @@ class AsyncSessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_session_logger_request
 
-            return capo_workspaces_web.types.update_session_logger_request.redact_sensitive(
+            return capo_workspaces_web.types.update_session_logger_request._redact_sensitive(
                 input_
             )
 
@@ -710,11 +710,11 @@ class AsyncSessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.update_session_logger_response
 
-            return capo_workspaces_web.types.update_session_logger_response.redact_sensitive(
+            return capo_workspaces_web.types.update_session_logger_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSessionLogger",
@@ -781,7 +781,7 @@ class AsyncSessionLoggerResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSessionLogger")
         )
         input_: capo_workspaces_web.types.delete_session_logger_request.DeleteSessionLoggerRequest = {
@@ -851,11 +851,11 @@ class AsyncSessionLoggerResource:
         ) -> dict[str, Any]:
             import capo_workspaces_web.types.list_session_loggers_response
 
-            return capo_workspaces_web.types.list_session_loggers_response.redact_sensitive(
+            return capo_workspaces_web.types.list_session_loggers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListSessionLoggers", redact_output=_redact_output),
         )

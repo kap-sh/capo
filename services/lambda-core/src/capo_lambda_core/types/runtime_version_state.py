@@ -13,5 +13,5 @@ RuntimeVersionState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuntimeVersionState:
+def _deserialize_json(data: str) -> RuntimeVersionState:
     return cast(RuntimeVersionState, data)

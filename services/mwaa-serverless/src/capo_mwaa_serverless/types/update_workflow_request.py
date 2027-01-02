@@ -56,20 +56,20 @@ class UpdateWorkflowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
     out: dict = {}
     out["WorkflowArn"] = value["workflow_arn"]
     import capo_mwaa_serverless.types.definition_s3_location
 
     out["DefinitionS3Location"] = (
-        capo_mwaa_serverless.types.definition_s3_location.serialize_aws_json_1_0(
+        capo_mwaa_serverless.types.definition_s3_location._serialize_aws_json_1_0(
             value["definition_s3_location"]
         )
     )
     if "code" in value:
         import capo_mwaa_serverless.types.code
 
-        out["Code"] = capo_mwaa_serverless.types.code.serialize_aws_json_1_0(
+        out["Code"] = capo_mwaa_serverless.types.code._serialize_aws_json_1_0(
             value["code"]
         )
     out["RoleArn"] = value["role_arn"]
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
         import capo_mwaa_serverless.types.logging_configuration
 
         out["LoggingConfiguration"] = (
-            capo_mwaa_serverless.types.logging_configuration.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.logging_configuration._serialize_aws_json_1_0(
                 value["logging_configuration"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
         import capo_mwaa_serverless.types.engine_version
 
         out["EngineVersion"] = (
-            capo_mwaa_serverless.types.engine_version.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.engine_version._serialize_aws_json_1_0(
                 value["engine_version"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
         import capo_mwaa_serverless.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_mwaa_serverless.types.network_configuration.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.network_configuration._serialize_aws_json_1_0(
                 value["network_configuration"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
         import capo_mwaa_serverless.types.environment
 
         out["Environment"] = (
-            capo_mwaa_serverless.types.environment.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.environment._serialize_aws_json_1_0(
                 value["environment"]
             )
         )
@@ -113,19 +113,19 @@ def serialize_aws_json_1_0(value: UpdateWorkflowRequest) -> dict:
         import capo_mwaa_serverless.types.on_behalf_of_identity
 
         out["OnBehalfOf"] = (
-            capo_mwaa_serverless.types.on_behalf_of_identity.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.on_behalf_of_identity._serialize_aws_json_1_0(
                 value["on_behalf_of"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateWorkflowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateWorkflowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         import capo_mwaa_serverless.types.environment
 
-        out["environment"] = capo_mwaa_serverless.types.environment.redact_sensitive(
+        out["environment"] = capo_mwaa_serverless.types.environment._redact_sensitive(
             value["environment"]
         )
     return out

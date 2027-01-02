@@ -14,13 +14,13 @@ class WithdrawByoipCidrResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WithdrawByoipCidrResponse:
+def _deserialize_aws_json_1_1(data: dict) -> WithdrawByoipCidrResponse:
     out: WithdrawByoipCidrResponse = {}  # type: ignore[typeddict-item]
     if data.get("ByoipCidr") is not None:
         import capo_global_accelerator.types.byoip_cidr
 
         out["byoip_cidr"] = (
-            capo_global_accelerator.types.byoip_cidr.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.byoip_cidr._deserialize_aws_json_1_1(
                 data["ByoipCidr"]
             )
         )

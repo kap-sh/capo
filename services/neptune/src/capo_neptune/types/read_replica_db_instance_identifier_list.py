@@ -13,14 +13,14 @@ ReadReplicaDBInstanceIdentifierList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReadReplicaDBInstanceIdentifierList:
+def _deserialize_query(el: Element) -> ReadReplicaDBInstanceIdentifierList:
     out: ReadReplicaDBInstanceIdentifierList = []
     for child in el.findall("ReadReplicaDBInstanceIdentifier"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ReadReplicaDBInstanceIdentifierList:
     out: ReadReplicaDBInstanceIdentifierList = []

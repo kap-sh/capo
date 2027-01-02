@@ -14,7 +14,7 @@ class HumanLoopOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HumanLoopOutput:
+def _deserialize_json(data: dict) -> HumanLoopOutput:
     out: HumanLoopOutput = {}  # type: ignore[typeddict-item]
     if data.get("OutputS3Uri") is not None:
         out["output_s3_uri"] = data["OutputS3Uri"]

@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InsufficientPermissionsException":
-            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException.from_aws_json_1_1(
+            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchRemediationConfigurationException":
-            raise capo_config_service.errors.no_such_remediation_configuration_exception.NoSuchRemediationConfigurationException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_such_remediation_configuration_exception.NoSuchRemediationConfigurationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RemediationInProgressException":
-            raise capo_config_service.errors.remediation_in_progress_exception.RemediationInProgressException.from_aws_json_1_1(
+            raise capo_config_service.errors.remediation_in_progress_exception.RemediationInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.DeleteRemediationConfiguration"
     body: bytes | None = json.dumps(
-        capo_config_service.types.delete_remediation_configuration_request.serialize_aws_json_1_1(
+        capo_config_service.types.delete_remediation_configuration_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

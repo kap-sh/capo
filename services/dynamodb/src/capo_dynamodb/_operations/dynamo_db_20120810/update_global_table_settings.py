@@ -40,31 +40,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "GlobalTableNotFoundException":
-            raise capo_dynamodb.errors.global_table_not_found_exception.GlobalTableNotFoundException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.global_table_not_found_exception.GlobalTableNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "IndexNotFoundException":
-            raise capo_dynamodb.errors.index_not_found_exception.IndexNotFoundException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.index_not_found_exception.IndexNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_dynamodb.errors.internal_server_error.InternalServerError.from_aws_json_1_0(
+            raise capo_dynamodb.errors.internal_server_error.InternalServerError._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidEndpointException":
-            raise capo_dynamodb.errors.invalid_endpoint_exception.InvalidEndpointException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.invalid_endpoint_exception.InvalidEndpointException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_dynamodb.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ReplicaNotFoundException":
-            raise capo_dynamodb.errors.replica_not_found_exception.ReplicaNotFoundException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.replica_not_found_exception.ReplicaNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_dynamodb.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_0(
+            raise capo_dynamodb.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -74,7 +74,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.update_global_table_settings_output.UpdateGlobalTableSettingsOutput:
-    out: capo_dynamodb.types.update_global_table_settings_output.UpdateGlobalTableSettingsOutput = capo_dynamodb.types.update_global_table_settings_output.deserialize_aws_json_1_0(
+    out: capo_dynamodb.types.update_global_table_settings_output.UpdateGlobalTableSettingsOutput = capo_dynamodb.types.update_global_table_settings_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -83,7 +83,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.update_global_table_settings_output.UpdateGlobalTableSettingsOutput:
-    out: capo_dynamodb.types.update_global_table_settings_output.UpdateGlobalTableSettingsOutput = capo_dynamodb.types.update_global_table_settings_output.deserialize_aws_json_1_0(
+    out: capo_dynamodb.types.update_global_table_settings_output.UpdateGlobalTableSettingsOutput = capo_dynamodb.types.update_global_table_settings_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -139,7 +139,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DynamoDB_20120810.UpdateGlobalTableSettings"
     body: bytes | None = json.dumps(
-        capo_dynamodb.types.update_global_table_settings_input.serialize_aws_json_1_0(
+        capo_dynamodb.types.update_global_table_settings_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

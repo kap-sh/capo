@@ -26,7 +26,7 @@ class GetWhatsAppCallPermissionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWhatsAppCallPermissionInput) -> dict:
+def _serialize_json(value: GetWhatsAppCallPermissionInput) -> dict:
     out: dict = {}
     out["originationPhoneNumberId"] = value["origination_phone_number_id"]
     if "destination_phone_number" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: GetWhatsAppCallPermissionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: GetWhatsAppCallPermissionInput) -> dict[str, Any]:
+def _redact_sensitive(value: GetWhatsAppCallPermissionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_phone_number" in value:
         out["destination_phone_number"] = "*** Sensitive Data Redacted ***"

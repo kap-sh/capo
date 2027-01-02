@@ -11,7 +11,7 @@ class GetIamPortalLoginUrlOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIamPortalLoginUrlOutput:
+def _deserialize_json(data: dict) -> GetIamPortalLoginUrlOutput:
     out: GetIamPortalLoginUrlOutput = {}  # type: ignore[typeddict-item]
     if data.get("authCodeUrl") is not None:
         out["auth_code_url"] = data["authCodeUrl"]

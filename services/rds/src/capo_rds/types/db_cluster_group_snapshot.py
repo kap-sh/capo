@@ -70,7 +70,7 @@ class DBClusterGroupSnapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterGroupSnapshot:
+def _deserialize_query(el: Element) -> DBClusterGroupSnapshot:
     out: DBClusterGroupSnapshot = {}  # type: ignore[typeddict-item]
     child_db_cluster_group_snapshot_identifier = el.find(
         "DBClusterGroupSnapshotIdentifier"
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> DBClusterGroupSnapshot:
         import capo_rds.types.db_cluster_group_snapshot_type
 
         out["snapshot_type"] = (
-            capo_rds.types.db_cluster_group_snapshot_type.deserialize_query(
+            capo_rds.types.db_cluster_group_snapshot_type._deserialize_query(
                 child_snapshot_type
             )
         )
@@ -107,14 +107,14 @@ def deserialize_query(el: Element) -> DBClusterGroupSnapshot:
     if child_snapshot_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["snapshot_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["snapshot_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_snapshot_create_time
         )
     child_engine = el.find("Engine")
     if child_engine is not None:
         import capo_rds.types.db_cluster_group_engine
 
-        out["engine"] = capo_rds.types.db_cluster_group_engine.deserialize_query(
+        out["engine"] = capo_rds.types.db_cluster_group_engine._deserialize_query(
             child_engine
         )
     child_status = el.find("Status")
@@ -122,7 +122,7 @@ def deserialize_query(el: Element) -> DBClusterGroupSnapshot:
         import capo_rds.types.db_cluster_group_snapshot_status
 
         out["status"] = (
-            capo_rds.types.db_cluster_group_snapshot_status.deserialize_query(
+            capo_rds.types.db_cluster_group_snapshot_status._deserialize_query(
                 child_status
             )
         )
@@ -130,7 +130,7 @@ def deserialize_query(el: Element) -> DBClusterGroupSnapshot:
     if child_snapshot_database_time is not None:
         import capo_rds.types.t_stamp
 
-        out["snapshot_database_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["snapshot_database_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_snapshot_database_time
         )
     child_db_cluster_group_member_snapshots = el.find("DBClusterGroupMemberSnapshots")
@@ -138,7 +138,7 @@ def deserialize_query(el: Element) -> DBClusterGroupSnapshot:
         import capo_rds.types.db_cluster_group_member_snapshot_list
 
         out["db_cluster_group_member_snapshots"] = (
-            capo_rds.types.db_cluster_group_member_snapshot_list.deserialize_query(
+            capo_rds.types.db_cluster_group_member_snapshot_list._deserialize_query(
                 child_db_cluster_group_member_snapshots
             )
         )
@@ -155,5 +155,5 @@ def deserialize_query(el: Element) -> DBClusterGroupSnapshot:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out

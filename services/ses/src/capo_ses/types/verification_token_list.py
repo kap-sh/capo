@@ -13,14 +13,14 @@ VerificationTokenList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VerificationTokenList:
+def _deserialize_query(el: Element) -> VerificationTokenList:
     out: VerificationTokenList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> VerificationTokenList:
+def _deserialize_query_flat(parent: Element, tag: str) -> VerificationTokenList:
     out: VerificationTokenList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

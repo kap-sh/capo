@@ -31,13 +31,13 @@ class AgenticRetrieveAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveAction:
+def _deserialize_json(data: dict) -> AgenticRetrieveAction:
     out: AgenticRetrieveAction = {}  # type: ignore[typeddict-item]
     if data.get("retrieve") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_action_details
 
         out["retrieve"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_action_details.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_action_details._deserialize_json(
                 data["retrieve"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveAction:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_full_doc_expansion_details
 
         out["full_document_expansion"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_full_doc_expansion_details.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_full_doc_expansion_details._deserialize_json(
                 data["fullDocumentExpansion"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveAction:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details
 
         out["memory_retrieve"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details._deserialize_json(
                 data["memoryRetrieve"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> AgenticRetrieveAction:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_details
 
         out["code_execution"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_details.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_code_execution_details._deserialize_json(
                 data["codeExecution"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveAction) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "retrieve" in value:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_action_details
 
         out["retrieve"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_action_details.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_action_details._redact_sensitive(
                 value["retrieve"]
             )
         )
@@ -82,7 +82,7 @@ def redact_sensitive(value: AgenticRetrieveAction) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details
 
         out["memory_retrieve"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieve_details._redact_sensitive(
                 value["memory_retrieve"]
             )
         )

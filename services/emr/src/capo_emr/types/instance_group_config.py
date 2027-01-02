@@ -43,20 +43,20 @@ class InstanceGroupConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceGroupConfig) -> dict:
+def _serialize_aws_json_1_1(value: InstanceGroupConfig) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "market" in value:
         import capo_emr.types.market_type
 
-        out["Market"] = capo_emr.types.market_type.serialize_aws_json_1_1(
+        out["Market"] = capo_emr.types.market_type._serialize_aws_json_1_1(
             value["market"]
         )
     if "instance_role" in value:
         import capo_emr.types.instance_role_type
 
-        out["InstanceRole"] = capo_emr.types.instance_role_type.serialize_aws_json_1_1(
+        out["InstanceRole"] = capo_emr.types.instance_role_type._serialize_aws_json_1_1(
             value["instance_role"]
         )
     if "bid_price" in value:
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: InstanceGroupConfig) -> dict:
         import capo_emr.types.configuration_list
 
         out["Configurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.configuration_list._serialize_aws_json_1_1(
                 value["configurations"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: InstanceGroupConfig) -> dict:
         import capo_emr.types.ebs_configuration
 
         out["EbsConfiguration"] = (
-            capo_emr.types.ebs_configuration.serialize_aws_json_1_1(
+            capo_emr.types.ebs_configuration._serialize_aws_json_1_1(
                 value["ebs_configuration"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: InstanceGroupConfig) -> dict:
         import capo_emr.types.auto_scaling_policy
 
         out["AutoScalingPolicy"] = (
-            capo_emr.types.auto_scaling_policy.serialize_aws_json_1_1(
+            capo_emr.types.auto_scaling_policy._serialize_aws_json_1_1(
                 value["auto_scaling_policy"]
             )
         )

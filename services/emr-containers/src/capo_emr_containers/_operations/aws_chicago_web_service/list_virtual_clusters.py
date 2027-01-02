@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_emr_containers.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_emr_containers.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_emr_containers.errors.validation_exception.ValidationException.from_json(
+            raise capo_emr_containers.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
 ) -> (
     capo_emr_containers.types.list_virtual_clusters_response.ListVirtualClustersResponse
 ):
-    out: capo_emr_containers.types.list_virtual_clusters_response.ListVirtualClustersResponse = capo_emr_containers.types.list_virtual_clusters_response.deserialize_json(
+    out: capo_emr_containers.types.list_virtual_clusters_response.ListVirtualClustersResponse = capo_emr_containers.types.list_virtual_clusters_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -61,7 +61,7 @@ async def async_handle_response(
 ) -> (
     capo_emr_containers.types.list_virtual_clusters_response.ListVirtualClustersResponse
 ):
-    out: capo_emr_containers.types.list_virtual_clusters_response.ListVirtualClustersResponse = capo_emr_containers.types.list_virtual_clusters_response.deserialize_json(
+    out: capo_emr_containers.types.list_virtual_clusters_response.ListVirtualClustersResponse = capo_emr_containers.types.list_virtual_clusters_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
         params.append(
             (
                 "containerProviderType",
-                capo_emr_containers.types.container_provider_type.serialize_json(
+                capo_emr_containers.types.container_provider_type._serialize_json(
                     input_["container_provider_type"]
                 ),
             )
@@ -147,7 +147,7 @@ def build_request(
             params.append(
                 (
                     "states",
-                    capo_emr_containers.types.virtual_cluster_state.serialize_json(
+                    capo_emr_containers.types.virtual_cluster_state._serialize_json(
                         item
                     ),
                 )

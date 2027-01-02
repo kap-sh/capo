@@ -10,5 +10,5 @@ CustomModelDeploymentUpdateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CustomModelDeploymentUpdateStatus:
+def _deserialize_json(data: str) -> CustomModelDeploymentUpdateStatus:
     return cast(CustomModelDeploymentUpdateStatus, data)

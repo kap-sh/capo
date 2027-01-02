@@ -57,7 +57,7 @@ class Activity(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Activity:
+def _deserialize_query(el: Element) -> Activity:
     out: Activity = {}  # type: ignore[typeddict-item]
     child_activity_id = el.find("ActivityId")
     if child_activity_id is not None:
@@ -75,14 +75,14 @@ def deserialize_query(el: Element) -> Activity:
     if child_start_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["start_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["start_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_start_time
         )
     child_end_time = el.find("EndTime")
     if child_end_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["end_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["end_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_end_time
         )
     child_status_code = el.find("StatusCode")
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> Activity:
         import capo_auto_scaling.types.scaling_activity_status_code
 
         out["status_code"] = (
-            capo_auto_scaling.types.scaling_activity_status_code.deserialize_query(
+            capo_auto_scaling.types.scaling_activity_status_code._deserialize_query(
                 child_status_code
             )
         )

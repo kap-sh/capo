@@ -18,7 +18,7 @@ class CustomDBEngineVersionAMI(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CustomDBEngineVersionAMI:
+def _deserialize_query(el: Element) -> CustomDBEngineVersionAMI:
     out: CustomDBEngineVersionAMI = {}  # type: ignore[typeddict-item]
     child_image_id = el.find("ImageId")
     if child_image_id is not None:

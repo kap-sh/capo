@@ -123,7 +123,7 @@ class StartStreamTranscriptionResponse(TypedDict, closed=True):
     """<p>Provides the transcript format that you specified in your request.</p>"""
 
 
-def redact_sensitive(value: StartStreamTranscriptionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartStreamTranscriptionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transcript_result_stream" in value:
         out["transcript_result_stream"] = "*** Streaming Data Redacted ***"

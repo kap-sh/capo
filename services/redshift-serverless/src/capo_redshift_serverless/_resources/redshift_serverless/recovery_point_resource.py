@@ -83,7 +83,7 @@ class RecoveryPointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ConvertRecoveryPointToSnapshot")
         )
         input_: capo_redshift_serverless.types.convert_recovery_point_to_snapshot_request.ConvertRecoveryPointToSnapshotRequest = {
@@ -136,7 +136,7 @@ class RecoveryPointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRecoveryPoint")
         )
         input_: capo_redshift_serverless.types.get_recovery_point_request.GetRecoveryPointRequest = {
@@ -194,7 +194,7 @@ class RecoveryPointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRecoveryPoints")
         )
         input_: capo_redshift_serverless.types.list_recovery_points_request.ListRecoveryPointsRequest = {}
@@ -263,11 +263,11 @@ class RecoveryPointResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.restore_from_recovery_point_response
 
-            return capo_redshift_serverless.types.restore_from_recovery_point_response.redact_sensitive(
+            return capo_redshift_serverless.types.restore_from_recovery_point_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RestoreFromRecoveryPoint", redact_output=_redact_output),
         )
@@ -338,7 +338,7 @@ class RecoveryPointResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreTableFromRecoveryPoint")
         )
         input_: capo_redshift_serverless.types.restore_table_from_recovery_point_request.RestoreTableFromRecoveryPointRequest = {
@@ -415,7 +415,7 @@ class AsyncRecoveryPointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ConvertRecoveryPointToSnapshot")
         )
         input_: capo_redshift_serverless.types.convert_recovery_point_to_snapshot_request.ConvertRecoveryPointToSnapshotRequest = {
@@ -469,7 +469,7 @@ class AsyncRecoveryPointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRecoveryPoint")
         )
         input_: capo_redshift_serverless.types.get_recovery_point_request.GetRecoveryPointRequest = {
@@ -528,7 +528,7 @@ class AsyncRecoveryPointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRecoveryPoints")
         )
         input_: capo_redshift_serverless.types.list_recovery_points_request.ListRecoveryPointsRequest = {}
@@ -598,11 +598,11 @@ class AsyncRecoveryPointResource:
         ) -> dict[str, Any]:
             import capo_redshift_serverless.types.restore_from_recovery_point_response
 
-            return capo_redshift_serverless.types.restore_from_recovery_point_response.redact_sensitive(
+            return capo_redshift_serverless.types.restore_from_recovery_point_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("RestoreFromRecoveryPoint", redact_output=_redact_output),
         )
@@ -674,7 +674,7 @@ class AsyncRecoveryPointResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreTableFromRecoveryPoint")
         )
         input_: capo_redshift_serverless.types.restore_table_from_recovery_point_request.RestoreTableFromRecoveryPointRequest = {

@@ -85,7 +85,7 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_appintegrations.types.application_source_config
 
         out["application_source_config"] = (
-            capo_appintegrations.types.application_source_config.deserialize_json(
+            capo_appintegrations.types.application_source_config._deserialize_json(
                 data["ApplicationSourceConfig"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_appintegrations.types.subscription_list
 
         out["subscriptions"] = (
-            capo_appintegrations.types.subscription_list.deserialize_json(
+            capo_appintegrations.types.subscription_list._deserialize_json(
                 data["Subscriptions"]
             )
         )
@@ -117,21 +117,21 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_appintegrations.types.publication_list
 
         out["publications"] = (
-            capo_appintegrations.types.publication_list.deserialize_json(
+            capo_appintegrations.types.publication_list._deserialize_json(
                 data["Publications"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appintegrations.types.timestamp
 
-        out["created_time"] = capo_appintegrations.types.timestamp.deserialize_json(
+        out["created_time"] = capo_appintegrations.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_appintegrations.types.timestamp
 
         out["last_modified_time"] = (
-            capo_appintegrations.types.timestamp.deserialize_json(
+            capo_appintegrations.types.timestamp._deserialize_json(
                 data["LastModifiedTime"]
             )
         )
@@ -140,12 +140,12 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("Tags") is not None:
         import capo_appintegrations.types.tag_map
 
-        out["tags"] = capo_appintegrations.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_appintegrations.types.tag_map._deserialize_json(data["Tags"])
     if data.get("Permissions") is not None:
         import capo_appintegrations.types.permission_list
 
         out["permissions"] = (
-            capo_appintegrations.types.permission_list.deserialize_json(
+            capo_appintegrations.types.permission_list._deserialize_json(
                 data["Permissions"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_appintegrations.types.application_config
 
         out["application_config"] = (
-            capo_appintegrations.types.application_config.deserialize_json(
+            capo_appintegrations.types.application_config._deserialize_json(
                 data["ApplicationConfig"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_appintegrations.types.iframe_config
 
         out["iframe_config"] = (
-            capo_appintegrations.types.iframe_config.deserialize_json(
+            capo_appintegrations.types.iframe_config._deserialize_json(
                 data["IframeConfig"]
             )
         )
@@ -175,14 +175,14 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_appintegrations.types.application_type
 
         out["application_type"] = (
-            capo_appintegrations.types.application_type.deserialize_json(
+            capo_appintegrations.types.application_type._deserialize_json(
                 data["ApplicationType"]
             )
         )
     if data.get("AuthConfig") is not None:
         import capo_appintegrations.types.auth_config
 
-        out["auth_config"] = capo_appintegrations.types.auth_config.deserialize_json(
+        out["auth_config"] = capo_appintegrations.types.auth_config._deserialize_json(
             data["AuthConfig"]
         )
     return out

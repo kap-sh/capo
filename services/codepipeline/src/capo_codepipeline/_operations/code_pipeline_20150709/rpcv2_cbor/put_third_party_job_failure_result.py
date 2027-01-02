@@ -30,19 +30,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidClientTokenException":
-            raise capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException.from_cbor(
+            raise capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException._from_cbor(
                 data, message, response=response
             )
         case "InvalidJobStateException":
-            raise capo_codepipeline.errors.invalid_job_state_exception.InvalidJobStateException.from_cbor(
+            raise capo_codepipeline.errors.invalid_job_state_exception.InvalidJobStateException._from_cbor(
                 data, message, response=response
             )
         case "JobNotFoundException":
-            raise capo_codepipeline.errors.job_not_found_exception.JobNotFoundException.from_cbor(
+            raise capo_codepipeline.errors.job_not_found_exception.JobNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -98,7 +98,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codepipeline.types.put_third_party_job_failure_result_input.serialize_cbor(
+        capo_codepipeline.types.put_third_party_job_failure_result_input._serialize_cbor(
             input_
         )
     )

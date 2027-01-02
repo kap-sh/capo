@@ -18,7 +18,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Resource) -> dict:
+def _serialize_aws_json_1_1(value: Resource) -> dict:
     out: dict = {}
     out["EndpointId"] = value.get("endpoint_id", "")
     if "cidr" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: Resource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Resource:
+def _deserialize_aws_json_1_1(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("EndpointId") is not None:
         out["endpoint_id"] = data["EndpointId"]

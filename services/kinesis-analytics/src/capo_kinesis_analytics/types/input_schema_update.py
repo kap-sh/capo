@@ -26,13 +26,13 @@ class InputSchemaUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InputSchemaUpdate) -> dict:
+def _serialize_aws_json_1_1(value: InputSchemaUpdate) -> dict:
     out: dict = {}
     if "record_format_update" in value:
         import capo_kinesis_analytics.types.record_format
 
         out["RecordFormatUpdate"] = (
-            capo_kinesis_analytics.types.record_format.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.record_format._serialize_aws_json_1_1(
                 value["record_format_update"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: InputSchemaUpdate) -> dict:
         import capo_kinesis_analytics.types.record_columns
 
         out["RecordColumnUpdates"] = (
-            capo_kinesis_analytics.types.record_columns.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.record_columns._serialize_aws_json_1_1(
                 value["record_column_updates"]
             )
         )

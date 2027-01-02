@@ -8,6 +8,6 @@ class DeleteEncoderConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteEncoderConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteEncoderConfigurationResponse:
     out: DeleteEncoderConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

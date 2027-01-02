@@ -11,7 +11,7 @@ SearchedLogStreams: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SearchedLogStreams:
+def _deserialize_aws_json_1_1(data: list) -> SearchedLogStreams:
     import capo_cloudwatch_logs.types.searched_log_stream
 
     out: SearchedLogStreams = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SearchedLogStreams:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.searched_log_stream.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.searched_log_stream._deserialize_aws_json_1_1(
                 item
             )
         )

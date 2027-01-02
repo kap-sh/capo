@@ -13,19 +13,19 @@ PlacementStrategy: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: PlacementStrategy) -> str:
+def _to_ec2_query_text(value: PlacementStrategy) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> PlacementStrategy:
+def _from_ec2_query_text(text: str) -> PlacementStrategy:
     return cast(PlacementStrategy, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: PlacementStrategy, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> PlacementStrategy:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> PlacementStrategy:
+    return _from_ec2_query_text(el.text or "")

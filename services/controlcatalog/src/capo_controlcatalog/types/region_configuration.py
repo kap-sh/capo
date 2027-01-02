@@ -19,12 +19,12 @@ class RegionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegionConfiguration:
+def _deserialize_json(data: dict) -> RegionConfiguration:
     out: RegionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Scope") is not None:
         import capo_controlcatalog.types.control_scope
 
-        out["scope"] = capo_controlcatalog.types.control_scope.deserialize_json(
+        out["scope"] = capo_controlcatalog.types.control_scope._deserialize_json(
             data["Scope"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RegionConfiguration:
         import capo_controlcatalog.types.deployable_regions
 
         out["deployable_regions"] = (
-            capo_controlcatalog.types.deployable_regions.deserialize_json(
+            capo_controlcatalog.types.deployable_regions._deserialize_json(
                 data["DeployableRegions"]
             )
         )

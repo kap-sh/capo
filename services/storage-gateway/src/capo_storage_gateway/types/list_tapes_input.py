@@ -21,12 +21,12 @@ class ListTapesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTapesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListTapesInput) -> dict:
     out: dict = {}
     if "tape_ar_ns" in value:
         import capo_storage_gateway.types.tape_ar_ns
 
-        out["TapeARNs"] = capo_storage_gateway.types.tape_ar_ns.serialize_aws_json_1_1(
+        out["TapeARNs"] = capo_storage_gateway.types.tape_ar_ns._serialize_aws_json_1_1(
             value["tape_ar_ns"]
         )
     if "marker" in value:

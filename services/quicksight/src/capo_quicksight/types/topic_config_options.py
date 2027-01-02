@@ -16,14 +16,14 @@ class TopicConfigOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicConfigOptions) -> dict:
+def _serialize_json(value: TopicConfigOptions) -> dict:
     out: dict = {}
     if "q_business_insights_enabled" in value:
         out["QBusinessInsightsEnabled"] = value["q_business_insights_enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> TopicConfigOptions:
+def _deserialize_json(data: dict) -> TopicConfigOptions:
     out: TopicConfigOptions = {}  # type: ignore[typeddict-item]
     if data.get("QBusinessInsightsEnabled") is not None:
         out["q_business_insights_enabled"] = data["QBusinessInsightsEnabled"]

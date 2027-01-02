@@ -9,5 +9,5 @@ DiffStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DiffStatus:
+def _deserialize_json(data: str) -> DiffStatus:
     return cast(DiffStatus, data)

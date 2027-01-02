@@ -26,14 +26,14 @@ class PutOrganizationEnrollmentConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: PutOrganizationEnrollmentConfigurationRequest,
 ) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.organization_target
 
     out["target"] = (
-        capo_compute_optimizer_automation.types.organization_target.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.organization_target._serialize_aws_json_1_0(
             value["target"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organizationRuleMode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode._serialize_aws_json_1_0(
                 value["organization_rule_mode"]
             )
         )
@@ -51,12 +51,12 @@ def serialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutOrganizationEnrollmentConfigurationRequest) -> dict:
+def _serialize_cbor(value: PutOrganizationEnrollmentConfigurationRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.organization_target
 
     out["target"] = (
-        capo_compute_optimizer_automation.types.organization_target.serialize_cbor(
+        capo_compute_optimizer_automation.types.organization_target._serialize_cbor(
             value["target"]
         )
     )
@@ -64,7 +64,7 @@ def serialize_cbor(value: PutOrganizationEnrollmentConfigurationRequest) -> dict
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organizationRuleMode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode._serialize_cbor(
                 value["organization_rule_mode"]
             )
         )

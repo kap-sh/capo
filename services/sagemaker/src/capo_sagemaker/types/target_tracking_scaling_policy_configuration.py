@@ -19,13 +19,13 @@ class TargetTrackingScalingPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingPolicyConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TargetTrackingScalingPolicyConfiguration:
     out: TargetTrackingScalingPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MetricSpecification") is not None:
         import capo_sagemaker.types.metric_specification
 
         out["metric_specification"] = (
-            capo_sagemaker.types.metric_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metric_specification._deserialize_aws_json_1_1(
                 data["MetricSpecification"]
             )
         )

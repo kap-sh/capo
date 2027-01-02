@@ -16,26 +16,26 @@ class ContentFeatures(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentFeatures) -> dict:
+def _serialize_json(value: ContentFeatures) -> dict:
     out: dict = {}
     if "max_resolution" in value:
         import capo_chime_sdk_meetings.types.content_resolution
 
         out["MaxResolution"] = (
-            capo_chime_sdk_meetings.types.content_resolution.serialize_json(
+            capo_chime_sdk_meetings.types.content_resolution._serialize_json(
                 value["max_resolution"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContentFeatures:
+def _deserialize_json(data: dict) -> ContentFeatures:
     out: ContentFeatures = {}  # type: ignore[typeddict-item]
     if data.get("MaxResolution") is not None:
         import capo_chime_sdk_meetings.types.content_resolution
 
         out["max_resolution"] = (
-            capo_chime_sdk_meetings.types.content_resolution.deserialize_json(
+            capo_chime_sdk_meetings.types.content_resolution._deserialize_json(
                 data["MaxResolution"]
             )
         )

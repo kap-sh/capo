@@ -29,7 +29,7 @@ class EFSVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EFSVolumeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EFSVolumeConfiguration) -> dict:
     out: dict = {}
     out["fileSystemId"] = value["file_system_id"]
     if "root_directory" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: EFSVolumeConfiguration) -> dict:
         import capo_ecs.types.efs_transit_encryption
 
         out["transitEncryption"] = (
-            capo_ecs.types.efs_transit_encryption.serialize_aws_json_1_1(
+            capo_ecs.types.efs_transit_encryption._serialize_aws_json_1_1(
                 value["transit_encryption"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: EFSVolumeConfiguration) -> dict:
         import capo_ecs.types.efs_authorization_config
 
         out["authorizationConfig"] = (
-            capo_ecs.types.efs_authorization_config.serialize_aws_json_1_1(
+            capo_ecs.types.efs_authorization_config._serialize_aws_json_1_1(
                 value["authorization_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EFSVolumeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EFSVolumeConfiguration:
     out: EFSVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemId") is not None:
         out["file_system_id"] = data["fileSystemId"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> EFSVolumeConfiguration:
         import capo_ecs.types.efs_transit_encryption
 
         out["transit_encryption"] = (
-            capo_ecs.types.efs_transit_encryption.deserialize_aws_json_1_1(
+            capo_ecs.types.efs_transit_encryption._deserialize_aws_json_1_1(
                 data["transitEncryption"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> EFSVolumeConfiguration:
         import capo_ecs.types.efs_authorization_config
 
         out["authorization_config"] = (
-            capo_ecs.types.efs_authorization_config.deserialize_aws_json_1_1(
+            capo_ecs.types.efs_authorization_config._deserialize_aws_json_1_1(
                 data["authorizationConfig"]
             )
         )

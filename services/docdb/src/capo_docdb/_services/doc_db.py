@@ -263,7 +263,7 @@ class DocDBClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DocDBClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -333,7 +333,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddSourceIdentifierToSubscription")
         )
         input_: capo_docdb.types.add_source_identifier_to_subscription_message.AddSourceIdentifierToSubscriptionMessage = {}
@@ -382,7 +382,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_docdb.types.add_tags_to_resource_message.AddTagsToResourceMessage = {}
@@ -435,7 +435,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ApplyPendingMaintenanceAction")
         )
         input_: capo_docdb.types.apply_pending_maintenance_action_message.ApplyPendingMaintenanceActionMessage = {}
@@ -498,7 +498,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyDBClusterParameterGroup")
         )
         input_: capo_docdb.types.copy_db_cluster_parameter_group_message.CopyDBClusterParameterGroupMessage = {}
@@ -574,7 +574,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyDBClusterSnapshot")
         )
         input_: capo_docdb.types.copy_db_cluster_snapshot_message.CopyDBClusterSnapshotMessage = {}
@@ -724,7 +724,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBCluster")
         )
         input_: capo_docdb.types.create_db_cluster_message.CreateDBClusterMessage = {}
@@ -830,7 +830,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterParameterGroup")
         )
         input_: capo_docdb.types.create_db_cluster_parameter_group_message.CreateDBClusterParameterGroupMessage = {}
@@ -891,7 +891,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBClusterSnapshot")
         )
         input_: capo_docdb.types.create_db_cluster_snapshot_message.CreateDBClusterSnapshotMessage = {}
@@ -988,7 +988,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBInstance")
         )
         input_: capo_docdb.types.create_db_instance_message.CreateDBInstanceMessage = {}
@@ -1069,7 +1069,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDBSubnetGroup")
         )
         input_: capo_docdb.types.create_db_subnet_group_message.CreateDBSubnetGroupMessage = {}
@@ -1140,7 +1140,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventSubscription")
         )
         input_: capo_docdb.types.create_event_subscription_message.CreateEventSubscriptionMessage = {}
@@ -1218,7 +1218,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlobalCluster")
         )
         input_: capo_docdb.types.create_global_cluster_message.CreateGlobalClusterMessage = {}
@@ -1283,7 +1283,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBCluster")
         )
         input_: capo_docdb.types.delete_db_cluster_message.DeleteDBClusterMessage = {}
@@ -1333,7 +1333,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterParameterGroup")
         )
         input_: capo_docdb.types.delete_db_cluster_parameter_group_message.DeleteDBClusterParameterGroupMessage = {}
@@ -1381,7 +1381,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBClusterSnapshot")
         )
         input_: capo_docdb.types.delete_db_cluster_snapshot_message.DeleteDBClusterSnapshotMessage = {}
@@ -1430,7 +1430,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBInstance")
         )
         input_: capo_docdb.types.delete_db_instance_message.DeleteDBInstanceMessage = {}
@@ -1475,7 +1475,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDBSubnetGroup")
         )
         input_: capo_docdb.types.delete_db_subnet_group_message.DeleteDBSubnetGroupMessage = {}
@@ -1521,7 +1521,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventSubscription")
         )
         input_: capo_docdb.types.delete_event_subscription_message.DeleteEventSubscriptionMessage = {}
@@ -1569,7 +1569,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlobalCluster")
         )
         input_: capo_docdb.types.delete_global_cluster_message.DeleteGlobalClusterMessage = {}
@@ -1622,7 +1622,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCertificates")
         )
         input_: capo_docdb.types.describe_certificates_message.DescribeCertificatesMessage = {}
@@ -1711,7 +1711,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterParameterGroups")
         )
         input_: capo_docdb.types.describe_db_cluster_parameter_groups_message.DescribeDBClusterParameterGroupsMessage = {}
@@ -1806,7 +1806,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterParameters")
         )
         input_: capo_docdb.types.describe_db_cluster_parameters_message.DescribeDBClusterParametersMessage = {}
@@ -1897,7 +1897,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusters")
         )
         input_: capo_docdb.types.describe_db_clusters_message.DescribeDBClustersMessage = {}
@@ -1978,7 +1978,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterSnapshotAttributes")
         )
         input_: capo_docdb.types.describe_db_cluster_snapshot_attributes_message.DescribeDBClusterSnapshotAttributesMessage = {}
@@ -2041,7 +2041,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBClusterSnapshots")
         )
         input_: capo_docdb.types.describe_db_cluster_snapshots_message.DescribeDBClusterSnapshotsMessage = {}
@@ -2159,7 +2159,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBEngineVersions")
         )
         input_: capo_docdb.types.describe_db_engine_versions_message.DescribeDBEngineVersionsMessage = {}
@@ -2270,7 +2270,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBInstances")
         )
         input_: capo_docdb.types.describe_db_instances_message.DescribeDBInstancesMessage = {}
@@ -2558,7 +2558,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDBSubnetGroups")
         )
         input_: capo_docdb.types.describe_db_subnet_groups_message.DescribeDBSubnetGroupsMessage = {}
@@ -2644,7 +2644,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEngineDefaultClusterParameters")
         )
         input_: capo_docdb.types.describe_engine_default_cluster_parameters_message.DescribeEngineDefaultClusterParametersMessage = {}
@@ -2696,7 +2696,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventCategories")
         )
         input_: capo_docdb.types.describe_event_categories_message.DescribeEventCategoriesMessage = {}
@@ -2760,7 +2760,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvents")
         )
         input_: capo_docdb.types.describe_events_message.DescribeEventsMessage = {}
@@ -2869,7 +2869,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventSubscriptions")
         )
         input_: capo_docdb.types.describe_event_subscriptions_message.DescribeEventSubscriptionsMessage = {}
@@ -2958,7 +2958,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalClusters")
         )
         input_: capo_docdb.types.describe_global_clusters_message.DescribeGlobalClustersMessage = {}
@@ -3054,7 +3054,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOrderableDBInstanceOptions")
         )
         input_: capo_docdb.types.describe_orderable_db_instance_options_message.DescribeOrderableDBInstanceOptionsMessage = {}
@@ -3157,7 +3157,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePendingMaintenanceActions")
         )
         input_: capo_docdb.types.describe_pending_maintenance_actions_message.DescribePendingMaintenanceActionsMessage = {}
@@ -3255,7 +3255,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServerlessV2PlatformVersions")
         )
         input_: capo_docdb.types.describe_serverless_v2_platform_versions_message.DescribeServerlessV2PlatformVersionsMessage = {}
@@ -3358,7 +3358,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverDBCluster")
         )
         input_: capo_docdb.types.failover_db_cluster_message.FailoverDBClusterMessage = {}
@@ -3422,7 +3422,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverGlobalCluster")
         )
         input_: capo_docdb.types.failover_global_cluster_message.FailoverGlobalClusterMessage = {}
@@ -3475,7 +3475,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_docdb.types.list_tags_for_resource_message.ListTagsForResourceMessage = {}
@@ -3595,7 +3595,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBCluster")
         )
         input_: capo_docdb.types.modify_db_cluster_message.ModifyDBClusterMessage = {}
@@ -3689,7 +3689,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterParameterGroup")
         )
         input_: capo_docdb.types.modify_db_cluster_parameter_group_message.ModifyDBClusterParameterGroupMessage = {}
@@ -3750,7 +3750,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBClusterSnapshotAttribute")
         )
         input_: capo_docdb.types.modify_db_cluster_snapshot_attribute_message.ModifyDBClusterSnapshotAttributeMessage = {}
@@ -3847,7 +3847,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBInstance")
         )
         input_: capo_docdb.types.modify_db_instance_message.ModifyDBInstanceMessage = {}
@@ -3924,7 +3924,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDBSubnetGroup")
         )
         input_: capo_docdb.types.modify_db_subnet_group_message.ModifyDBSubnetGroupMessage = {}
@@ -3988,7 +3988,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEventSubscription")
         )
         input_: capo_docdb.types.modify_event_subscription_message.ModifyEventSubscriptionMessage = {}
@@ -4052,7 +4052,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyGlobalCluster")
         )
         input_: capo_docdb.types.modify_global_cluster_message.ModifyGlobalClusterMessage = {}
@@ -4106,7 +4106,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootDBInstance")
         )
         input_: capo_docdb.types.reboot_db_instance_message.RebootDBInstanceMessage = {}
@@ -4159,7 +4159,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveFromGlobalCluster")
         )
         input_: capo_docdb.types.remove_from_global_cluster_message.RemoveFromGlobalClusterMessage = {}
@@ -4209,7 +4209,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveSourceIdentifierFromSubscription")
         )
         input_: capo_docdb.types.remove_source_identifier_from_subscription_message.RemoveSourceIdentifierFromSubscriptionMessage = {}
@@ -4258,7 +4258,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_docdb.types.remove_tags_from_resource_message.RemoveTagsFromResourceMessage = {}
@@ -4312,7 +4312,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetDBClusterParameterGroup")
         )
         input_: capo_docdb.types.reset_db_cluster_parameter_group_message.ResetDBClusterParameterGroupMessage = {}
@@ -4421,7 +4421,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreDBClusterFromSnapshot")
         )
         input_: capo_docdb.types.restore_db_cluster_from_snapshot_message.RestoreDBClusterFromSnapshotMessage = {}
@@ -4555,7 +4555,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreDBClusterToPointInTime")
         )
         input_: capo_docdb.types.restore_db_cluster_to_point_in_time_message.RestoreDBClusterToPointInTimeMessage = {}
@@ -4634,7 +4634,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDBCluster")
         )
         input_: capo_docdb.types.start_db_cluster_message.StartDBClusterMessage = {}
@@ -4681,7 +4681,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDBCluster")
         )
         input_: capo_docdb.types.stop_db_cluster_message.StopDBClusterMessage = {}
@@ -4735,7 +4735,7 @@ class DocDBClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SwitchoverGlobalCluster")
         )
         input_: capo_docdb.types.switchover_global_cluster_message.SwitchoverGlobalClusterMessage = {}

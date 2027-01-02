@@ -14,12 +14,12 @@ class GetSessionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSessionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetSessionOutput:
     out: GetSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Session") is not None:
         import capo_emr.types.session
 
-        out["session"] = capo_emr.types.session.deserialize_aws_json_1_1(
+        out["session"] = capo_emr.types.session._deserialize_aws_json_1_1(
             data["Session"]
         )
     return out

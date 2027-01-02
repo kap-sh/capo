@@ -44,7 +44,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.retrieve_environment_info_result_message.RetrieveEnvironmentInfoResultMessage:
     root = fromstring(response.read())
     result = root.find("RetrieveEnvironmentInfoResult")
-    out: capo_elastic_beanstalk.types.retrieve_environment_info_result_message.RetrieveEnvironmentInfoResultMessage = capo_elastic_beanstalk.types.retrieve_environment_info_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.retrieve_environment_info_result_message.RetrieveEnvironmentInfoResultMessage = capo_elastic_beanstalk.types.retrieve_environment_info_result_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.retrieve_environment_info_result_message.RetrieveEnvironmentInfoResultMessage:
     root = fromstring(await response.aread())
     result = root.find("RetrieveEnvironmentInfoResult")
-    out: capo_elastic_beanstalk.types.retrieve_environment_info_result_message.RetrieveEnvironmentInfoResultMessage = capo_elastic_beanstalk.types.retrieve_environment_info_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.retrieve_environment_info_result_message.RetrieveEnvironmentInfoResultMessage = capo_elastic_beanstalk.types.retrieve_environment_info_result_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RetrieveEnvironmentInfo"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.retrieve_environment_info_message.serialize_query(
+    capo_elastic_beanstalk.types.retrieve_environment_info_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

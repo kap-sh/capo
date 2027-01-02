@@ -10,9 +10,9 @@ BusinessType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BusinessType) -> str:
+def _serialize_json(value: BusinessType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BusinessType:
+def _deserialize_json(data: str) -> BusinessType:
     return cast(BusinessType, data)

@@ -40,24 +40,24 @@ class IssueCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IssueCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: IssueCertificateRequest) -> dict:
     out: dict = {}
     if "api_passthrough" in value:
         import capo_acm_pca.types.api_passthrough
 
         out["ApiPassthrough"] = (
-            capo_acm_pca.types.api_passthrough.serialize_aws_json_1_1(
+            capo_acm_pca.types.api_passthrough._serialize_aws_json_1_1(
                 value["api_passthrough"]
             )
         )
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     import capo_acm_pca.types.csr_blob
 
-    out["Csr"] = capo_acm_pca.types.csr_blob.serialize_aws_json_1_1(value["csr"])
+    out["Csr"] = capo_acm_pca.types.csr_blob._serialize_aws_json_1_1(value["csr"])
     import capo_acm_pca.types.signing_algorithm
 
     out["SigningAlgorithm"] = (
-        capo_acm_pca.types.signing_algorithm.serialize_aws_json_1_1(
+        capo_acm_pca.types.signing_algorithm._serialize_aws_json_1_1(
             value["signing_algorithm"]
         )
     )
@@ -65,13 +65,13 @@ def serialize_aws_json_1_1(value: IssueCertificateRequest) -> dict:
         out["TemplateArn"] = value["template_arn"]
     import capo_acm_pca.types.validity
 
-    out["Validity"] = capo_acm_pca.types.validity.serialize_aws_json_1_1(
+    out["Validity"] = capo_acm_pca.types.validity._serialize_aws_json_1_1(
         value["validity"]
     )
     if "validity_not_before" in value:
         import capo_acm_pca.types.validity
 
-        out["ValidityNotBefore"] = capo_acm_pca.types.validity.serialize_aws_json_1_1(
+        out["ValidityNotBefore"] = capo_acm_pca.types.validity._serialize_aws_json_1_1(
             value["validity_not_before"]
         )
     if "idempotency_token" in value:
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: IssueCertificateRequest) -> dict:
         import capo_acm_pca.types.issue_certificate_return_value
 
         out["ReturnValues"] = (
-            capo_acm_pca.types.issue_certificate_return_value.serialize_aws_json_1_1(
+            capo_acm_pca.types.issue_certificate_return_value._serialize_aws_json_1_1(
                 value["return_values"]
             )
         )
@@ -88,32 +88,32 @@ def serialize_aws_json_1_1(value: IssueCertificateRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IssueCertificateRequest) -> dict:
+def _serialize_cbor(value: IssueCertificateRequest) -> dict:
     out: dict = {}
     if "api_passthrough" in value:
         import capo_acm_pca.types.api_passthrough
 
-        out["ApiPassthrough"] = capo_acm_pca.types.api_passthrough.serialize_cbor(
+        out["ApiPassthrough"] = capo_acm_pca.types.api_passthrough._serialize_cbor(
             value["api_passthrough"]
         )
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     import capo_acm_pca.types.csr_blob
 
-    out["Csr"] = capo_acm_pca.types.csr_blob.serialize_cbor(value["csr"])
+    out["Csr"] = capo_acm_pca.types.csr_blob._serialize_cbor(value["csr"])
     import capo_acm_pca.types.signing_algorithm
 
-    out["SigningAlgorithm"] = capo_acm_pca.types.signing_algorithm.serialize_cbor(
+    out["SigningAlgorithm"] = capo_acm_pca.types.signing_algorithm._serialize_cbor(
         value["signing_algorithm"]
     )
     if "template_arn" in value:
         out["TemplateArn"] = value["template_arn"]
     import capo_acm_pca.types.validity
 
-    out["Validity"] = capo_acm_pca.types.validity.serialize_cbor(value["validity"])
+    out["Validity"] = capo_acm_pca.types.validity._serialize_cbor(value["validity"])
     if "validity_not_before" in value:
         import capo_acm_pca.types.validity
 
-        out["ValidityNotBefore"] = capo_acm_pca.types.validity.serialize_cbor(
+        out["ValidityNotBefore"] = capo_acm_pca.types.validity._serialize_cbor(
             value["validity_not_before"]
         )
     if "idempotency_token" in value:
@@ -122,7 +122,7 @@ def serialize_cbor(value: IssueCertificateRequest) -> dict:
         import capo_acm_pca.types.issue_certificate_return_value
 
         out["ReturnValues"] = (
-            capo_acm_pca.types.issue_certificate_return_value.serialize_cbor(
+            capo_acm_pca.types.issue_certificate_return_value._serialize_cbor(
                 value["return_values"]
             )
         )

@@ -19,13 +19,13 @@ class ListAvailableResourceMetricsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceMetricsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceMetricsResponse:
     out: ListAvailableResourceMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_pi.types.response_resource_metric_list
 
         out["metrics"] = (
-            capo_pi.types.response_resource_metric_list.deserialize_aws_json_1_1(
+            capo_pi.types.response_resource_metric_list._deserialize_aws_json_1_1(
                 data["Metrics"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAvailableResourceMetricsResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAvailableResourceMetricsResponse:
+def _deserialize_cbor(data: dict) -> ListAvailableResourceMetricsResponse:
     out: ListAvailableResourceMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metrics") is not None:
         import capo_pi.types.response_resource_metric_list
 
-        out["metrics"] = capo_pi.types.response_resource_metric_list.deserialize_cbor(
+        out["metrics"] = capo_pi.types.response_resource_metric_list._deserialize_cbor(
             data["Metrics"]
         )
     if data.get("NextToken") is not None:

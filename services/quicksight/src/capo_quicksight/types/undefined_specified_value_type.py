@@ -9,9 +9,9 @@ UndefinedSpecifiedValueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UndefinedSpecifiedValueType) -> str:
+def _serialize_json(value: UndefinedSpecifiedValueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UndefinedSpecifiedValueType:
+def _deserialize_json(data: str) -> UndefinedSpecifiedValueType:
     return cast(UndefinedSpecifiedValueType, data)

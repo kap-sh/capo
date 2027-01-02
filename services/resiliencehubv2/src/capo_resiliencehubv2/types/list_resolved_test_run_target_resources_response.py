@@ -16,13 +16,13 @@ class ListResolvedTestRunTargetResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResolvedTestRunTargetResourcesResponse:
+def _deserialize_json(data: dict) -> ListResolvedTestRunTargetResourcesResponse:
     out: ListResolvedTestRunTargetResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("resolvedTargetResources") is not None:
         import capo_resiliencehubv2.types.resolved_target_resource_list
 
         out["resolved_target_resources"] = (
-            capo_resiliencehubv2.types.resolved_target_resource_list.deserialize_json(
+            capo_resiliencehubv2.types.resolved_target_resource_list._deserialize_json(
                 data["resolvedTargetResources"]
             )
         )

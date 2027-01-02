@@ -17,14 +17,14 @@ class SparkParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkParameters) -> dict:
+def _serialize_json(value: SparkParameters) -> dict:
     out: dict = {}
     out["Host"] = value["host"]
     out["Port"] = value["port"]
     return out
 
 
-def deserialize_json(data: dict) -> SparkParameters:
+def _deserialize_json(data: dict) -> SparkParameters:
     out: SparkParameters = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]

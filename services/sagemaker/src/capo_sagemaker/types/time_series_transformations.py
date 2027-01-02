@@ -21,13 +21,13 @@ class TimeSeriesTransformations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeSeriesTransformations) -> dict:
+def _serialize_aws_json_1_1(value: TimeSeriesTransformations) -> dict:
     out: dict = {}
     if "filling" in value:
         import capo_sagemaker.types.filling_transformations
 
         out["Filling"] = (
-            capo_sagemaker.types.filling_transformations.serialize_aws_json_1_1(
+            capo_sagemaker.types.filling_transformations._serialize_aws_json_1_1(
                 value["filling"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: TimeSeriesTransformations) -> dict:
         import capo_sagemaker.types.aggregation_transformations
 
         out["Aggregation"] = (
-            capo_sagemaker.types.aggregation_transformations.serialize_aws_json_1_1(
+            capo_sagemaker.types.aggregation_transformations._serialize_aws_json_1_1(
                 value["aggregation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TimeSeriesTransformations:
+def _deserialize_aws_json_1_1(data: dict) -> TimeSeriesTransformations:
     out: TimeSeriesTransformations = {}  # type: ignore[typeddict-item]
     if data.get("Filling") is not None:
         import capo_sagemaker.types.filling_transformations
 
         out["filling"] = (
-            capo_sagemaker.types.filling_transformations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.filling_transformations._deserialize_aws_json_1_1(
                 data["Filling"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> TimeSeriesTransformations:
         import capo_sagemaker.types.aggregation_transformations
 
         out["aggregation"] = (
-            capo_sagemaker.types.aggregation_transformations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.aggregation_transformations._deserialize_aws_json_1_1(
                 data["Aggregation"]
             )
         )

@@ -44,7 +44,7 @@ class DescribeDeviceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDeviceResponse:
     out: DescribeDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeviceArn") is not None:
         out["device_arn"] = data["DeviceArn"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceResponse:
         import capo_sagemaker.types.timestamp
 
         out["registration_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["RegistrationTime"]
             )
         )
@@ -68,14 +68,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDeviceResponse:
         import capo_sagemaker.types.timestamp
 
         out["latest_heartbeat"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LatestHeartbeat"]
             )
         )
     if data.get("Models") is not None:
         import capo_sagemaker.types.edge_models
 
-        out["models"] = capo_sagemaker.types.edge_models.deserialize_aws_json_1_1(
+        out["models"] = capo_sagemaker.types.edge_models._deserialize_aws_json_1_1(
             data["Models"]
         )
     if data.get("MaxModels") is not None:

@@ -11,7 +11,7 @@ ExtractionJobMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExtractionJobMetadataList:
+def _deserialize_json(data: list) -> ExtractionJobMetadataList:
     import capo_bedrock_agentcore.types.extraction_job_metadata
 
     out: ExtractionJobMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ExtractionJobMetadataList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.extraction_job_metadata.deserialize_json(item)
+            capo_bedrock_agentcore.types.extraction_job_metadata._deserialize_json(item)
         )
     return out

@@ -16,12 +16,12 @@ class CoinbaseCdpRotationTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoinbaseCdpRotationTargets) -> dict:
+def _serialize_json(value: CoinbaseCdpRotationTargets) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.coinbase_cdp_secrets
 
     out["secrets"] = (
-        capo_bedrock_agentcore_control.types.coinbase_cdp_secrets.serialize_json(
+        capo_bedrock_agentcore_control.types.coinbase_cdp_secrets._serialize_json(
             value["secrets"]
         )
     )

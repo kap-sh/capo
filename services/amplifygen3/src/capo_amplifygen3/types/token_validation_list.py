@@ -6,9 +6,9 @@ TokenValidationList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenValidationList) -> list:
+def _serialize_json(value: TokenValidationList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TokenValidationList:
+def _deserialize_json(data: list) -> TokenValidationList:
     return [item for item in data if item is not None]

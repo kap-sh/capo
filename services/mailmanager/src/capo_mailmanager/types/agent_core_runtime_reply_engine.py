@@ -19,7 +19,7 @@ class AgentCoreRuntimeReplyEngine(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgentCoreRuntimeReplyEngine) -> dict:
+def _serialize_aws_json_1_0(value: AgentCoreRuntimeReplyEngine) -> dict:
     out: dict = {}
     out["AgentRuntimeArn"] = value["agent_runtime_arn"]
     if "runtime_qualifier" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: AgentCoreRuntimeReplyEngine) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AgentCoreRuntimeReplyEngine:
+def _deserialize_aws_json_1_0(data: dict) -> AgentCoreRuntimeReplyEngine:
     out: AgentCoreRuntimeReplyEngine = {}  # type: ignore[typeddict-item]
     if data.get("AgentRuntimeArn") is not None:
         out["agent_runtime_arn"] = data["AgentRuntimeArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgentCoreRuntimeReplyEngine:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgentCoreRuntimeReplyEngine) -> dict:
+def _serialize_cbor(value: AgentCoreRuntimeReplyEngine) -> dict:
     out: dict = {}
     out["AgentRuntimeArn"] = value["agent_runtime_arn"]
     if "runtime_qualifier" in value:
@@ -47,7 +47,7 @@ def serialize_cbor(value: AgentCoreRuntimeReplyEngine) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AgentCoreRuntimeReplyEngine:
+def _deserialize_cbor(data: dict) -> AgentCoreRuntimeReplyEngine:
     out: AgentCoreRuntimeReplyEngine = {}  # type: ignore[typeddict-item]
     if data.get("AgentRuntimeArn") is not None:
         out["agent_runtime_arn"] = data["AgentRuntimeArn"]

@@ -10,9 +10,9 @@ AmountMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmountMode) -> str:
+def _serialize_json(value: AmountMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AmountMode:
+def _deserialize_json(data: str) -> AmountMode:
     return cast(AmountMode, data)

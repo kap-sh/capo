@@ -8,6 +8,6 @@ class WorkflowRunSortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowRunSortCriteria) -> dict:
+def _serialize_json(value: WorkflowRunSortCriteria) -> dict:
     out: dict = {}
     return out

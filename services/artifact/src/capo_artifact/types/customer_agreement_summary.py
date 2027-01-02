@@ -60,7 +60,7 @@ class CustomerAgreementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomerAgreementSummary:
+def _deserialize_json(data: dict) -> CustomerAgreementSummary:
     out: CustomerAgreementSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -78,20 +78,22 @@ def deserialize_json(data: dict) -> CustomerAgreementSummary:
         import capo_artifact.types.timestamp_attribute
 
         out["effective_start"] = (
-            capo_artifact.types.timestamp_attribute.deserialize_json(
+            capo_artifact.types.timestamp_attribute._deserialize_json(
                 data["effectiveStart"]
             )
         )
     if data.get("effectiveEnd") is not None:
         import capo_artifact.types.timestamp_attribute
 
-        out["effective_end"] = capo_artifact.types.timestamp_attribute.deserialize_json(
-            data["effectiveEnd"]
+        out["effective_end"] = (
+            capo_artifact.types.timestamp_attribute._deserialize_json(
+                data["effectiveEnd"]
+            )
         )
     if data.get("state") is not None:
         import capo_artifact.types.customer_agreement_state
 
-        out["state"] = capo_artifact.types.customer_agreement_state.deserialize_json(
+        out["state"] = capo_artifact.types.customer_agreement_state._deserialize_json(
             data["state"]
         )
     if data.get("description") is not None:
@@ -99,17 +101,17 @@ def deserialize_json(data: dict) -> CustomerAgreementSummary:
     if data.get("acceptanceTerms") is not None:
         import capo_artifact.types.agreement_terms
 
-        out["acceptance_terms"] = capo_artifact.types.agreement_terms.deserialize_json(
+        out["acceptance_terms"] = capo_artifact.types.agreement_terms._deserialize_json(
             data["acceptanceTerms"]
         )
     if data.get("terminateTerms") is not None:
         import capo_artifact.types.agreement_terms
 
-        out["terminate_terms"] = capo_artifact.types.agreement_terms.deserialize_json(
+        out["terminate_terms"] = capo_artifact.types.agreement_terms._deserialize_json(
             data["terminateTerms"]
         )
     if data.get("type") is not None:
         import capo_artifact.types.agreement_type
 
-        out["type"] = capo_artifact.types.agreement_type.deserialize_json(data["type"])
+        out["type"] = capo_artifact.types.agreement_type._deserialize_json(data["type"])
     return out

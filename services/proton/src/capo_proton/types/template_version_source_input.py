@@ -21,7 +21,7 @@ TemplateVersionSourceInput: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TemplateVersionSourceInput) -> dict:
+def _serialize_aws_json_1_0(value: TemplateVersionSourceInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TemplateVersionSourceInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,9 @@ def serialize_aws_json_1_0(value: TemplateVersionSourceInput) -> dict:
         import capo_proton.types.s3_object_source
 
         return {
-            "s3": capo_proton.types.s3_object_source.serialize_aws_json_1_0(value["s3"])
+            "s3": capo_proton.types.s3_object_source._serialize_aws_json_1_0(
+                value["s3"]
+            )
         }
     else:
         raise SerializationError("TemplateVersionSourceInput: no variant present")

@@ -37,7 +37,7 @@ class CreateAccountAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAccountAssociationRequest) -> dict:
+def _serialize_json(value: CreateAccountAssociationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -49,21 +49,21 @@ def serialize_json(value: CreateAccountAssociationRequest) -> dict:
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     if "general_authorization" in value:
         import capo_iot_managed_integrations.types.general_authorization_name
 
         out["GeneralAuthorization"] = (
-            capo_iot_managed_integrations.types.general_authorization_name.serialize_json(
+            capo_iot_managed_integrations.types.general_authorization_name._serialize_json(
                 value["general_authorization"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAccountAssociationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAccountAssociationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

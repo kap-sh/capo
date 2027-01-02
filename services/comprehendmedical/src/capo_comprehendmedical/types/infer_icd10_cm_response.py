@@ -19,13 +19,13 @@ class InferICD10CMResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferICD10CMResponse:
+def _deserialize_aws_json_1_1(data: dict) -> InferICD10CMResponse:
     out: InferICD10CMResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.icd10_cm_entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.icd10_cm_entity_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.icd10_cm_entity_list._deserialize_aws_json_1_1(
                 data["Entities"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_1(data: dict) -> InferICD10CMResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InferICD10CMResponse:
+def _deserialize_cbor(data: dict) -> InferICD10CMResponse:
     out: InferICD10CMResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entities") is not None:
         import capo_comprehendmedical.types.icd10_cm_entity_list
 
         out["entities"] = (
-            capo_comprehendmedical.types.icd10_cm_entity_list.deserialize_cbor(
+            capo_comprehendmedical.types.icd10_cm_entity_list._deserialize_cbor(
                 data["Entities"]
             )
         )

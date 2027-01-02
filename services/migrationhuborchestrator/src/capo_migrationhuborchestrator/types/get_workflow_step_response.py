@@ -69,7 +69,7 @@ class GetWorkflowStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkflowStepResponse:
+def _deserialize_json(data: dict) -> GetWorkflowStepResponse:
     out: GetWorkflowStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepResponse:
         import capo_migrationhuborchestrator.types.workflow_step_automation_configuration
 
         out["workflow_step_automation_configuration"] = (
-            capo_migrationhuborchestrator.types.workflow_step_automation_configuration.deserialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_automation_configuration._deserialize_json(
                 data["workflowStepAutomationConfiguration"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepResponse:
         import capo_migrationhuborchestrator.types.string_list
 
         out["step_target"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["stepTarget"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepResponse:
         import capo_migrationhuborchestrator.types.workflow_step_output_list
 
         out["outputs"] = (
-            capo_migrationhuborchestrator.types.workflow_step_output_list.deserialize_json(
+            capo_migrationhuborchestrator.types.workflow_step_output_list._deserialize_json(
                 data["outputs"]
             )
         )
@@ -113,14 +113,14 @@ def deserialize_json(data: dict) -> GetWorkflowStepResponse:
         import capo_migrationhuborchestrator.types.string_list
 
         out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["previous"]
             )
         )
     if data.get("next") is not None:
         import capo_migrationhuborchestrator.types.string_list
 
-        out["next"] = capo_migrationhuborchestrator.types.string_list.deserialize_json(
+        out["next"] = capo_migrationhuborchestrator.types.string_list._deserialize_json(
             data["next"]
         )
     if data.get("status") is not None:
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["last_start_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["lastStartTime"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_json(data: dict) -> GetWorkflowStepResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["endTime"]
             )
         )

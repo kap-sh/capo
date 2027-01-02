@@ -9,5 +9,5 @@ ContentClassifier: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentClassifier) -> str:
+def _serialize_json(value: ContentClassifier) -> str:
     return value

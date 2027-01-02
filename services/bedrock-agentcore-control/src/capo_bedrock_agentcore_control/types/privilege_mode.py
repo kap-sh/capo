@@ -10,9 +10,9 @@ PrivilegeMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivilegeMode) -> str:
+def _serialize_json(value: PrivilegeMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrivilegeMode:
+def _deserialize_json(data: str) -> PrivilegeMode:
     return cast(PrivilegeMode, data)

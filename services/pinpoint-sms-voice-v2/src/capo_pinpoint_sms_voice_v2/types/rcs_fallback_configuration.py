@@ -29,7 +29,7 @@ class RcsFallbackConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsFallbackConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: RcsFallbackConfiguration) -> dict:
     out: dict = {}
     out["Channel"] = value["channel"]
     if "message_body" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: RcsFallbackConfiguration) -> dict:
         import capo_pinpoint_sms_voice_v2.types.media_url_list
 
         out["MediaUrls"] = (
-            capo_pinpoint_sms_voice_v2.types.media_url_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.media_url_list._serialize_aws_json_1_0(
                 value["media_urls"]
             )
         )

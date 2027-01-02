@@ -25,14 +25,14 @@ class InstanceEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceEntry) -> dict:
+def _serialize_aws_json_1_1(value: InstanceEntry) -> dict:
     out: dict = {}
     out["sourceName"] = value["source_name"]
     out["instanceType"] = value["instance_type"]
     import capo_lightsail.types.port_info_source_type
 
     out["portInfoSource"] = (
-        capo_lightsail.types.port_info_source_type.serialize_aws_json_1_1(
+        capo_lightsail.types.port_info_source_type._serialize_aws_json_1_1(
             value["port_info_source"]
         )
     )

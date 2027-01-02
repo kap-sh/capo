@@ -54,7 +54,7 @@ class CreateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDataSourceRequest) -> dict:
+def _serialize_json(value: CreateDataSourceRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     out["configuration"] = value["configuration"]
@@ -62,7 +62,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_qbusiness.types.data_source_vpc_configuration
 
         out["vpcConfiguration"] = (
-            capo_qbusiness.types.data_source_vpc_configuration.serialize_json(
+            capo_qbusiness.types.data_source_vpc_configuration._serialize_json(
                 value["vpc_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
     if "tags" in value:
         import capo_qbusiness.types.tags
 
-        out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qbusiness.types.tags._serialize_json(value["tags"])
     if "sync_schedule" in value:
         out["syncSchedule"] = value["sync_schedule"]
     if "role_arn" in value:
@@ -82,7 +82,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_qbusiness.types.document_enrichment_configuration
 
         out["documentEnrichmentConfiguration"] = (
-            capo_qbusiness.types.document_enrichment_configuration.serialize_json(
+            capo_qbusiness.types.document_enrichment_configuration._serialize_json(
                 value["document_enrichment_configuration"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: CreateDataSourceRequest) -> dict:
         import capo_qbusiness.types.media_extraction_configuration
 
         out["mediaExtractionConfiguration"] = (
-            capo_qbusiness.types.media_extraction_configuration.serialize_json(
+            capo_qbusiness.types.media_extraction_configuration._serialize_json(
                 value["media_extraction_configuration"]
             )
         )

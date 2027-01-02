@@ -21,13 +21,13 @@ class ListProxySessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProxySessionsResponse:
+def _deserialize_json(data: dict) -> ListProxySessionsResponse:
     out: ListProxySessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProxySessions") is not None:
         import capo_chime_sdk_voice.types.proxy_sessions
 
         out["proxy_sessions"] = (
-            capo_chime_sdk_voice.types.proxy_sessions.deserialize_json(
+            capo_chime_sdk_voice.types.proxy_sessions._deserialize_json(
                 data["ProxySessions"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListProxySessionsResponse:
     return out
 
 
-def redact_sensitive(value: ListProxySessionsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListProxySessionsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "proxy_sessions" in value:
         import capo_chime_sdk_voice.types.proxy_sessions
 
         out["proxy_sessions"] = (
-            capo_chime_sdk_voice.types.proxy_sessions.redact_sensitive(
+            capo_chime_sdk_voice.types.proxy_sessions._redact_sensitive(
                 value["proxy_sessions"]
             )
         )

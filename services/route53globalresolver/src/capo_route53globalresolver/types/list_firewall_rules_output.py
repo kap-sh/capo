@@ -16,7 +16,7 @@ class ListFirewallRulesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFirewallRulesOutput:
+def _deserialize_json(data: dict) -> ListFirewallRulesOutput:
     out: ListFirewallRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListFirewallRulesOutput:
         import capo_route53globalresolver.types.firewall_rules
 
         out["firewall_rules"] = (
-            capo_route53globalresolver.types.firewall_rules.deserialize_json(
+            capo_route53globalresolver.types.firewall_rules._deserialize_json(
                 data["firewallRules"]
             )
         )

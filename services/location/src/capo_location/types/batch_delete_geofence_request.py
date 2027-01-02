@@ -17,11 +17,11 @@ class BatchDeleteGeofenceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteGeofenceRequest) -> dict:
+def _serialize_json(value: BatchDeleteGeofenceRequest) -> dict:
     out: dict = {}
     import capo_location.types.id_list
 
-    out["GeofenceIds"] = capo_location.types.id_list.serialize_json(
+    out["GeofenceIds"] = capo_location.types.id_list._serialize_json(
         value["geofence_ids"]
     )
     return out

@@ -11,12 +11,12 @@ __listOfInputDestinationRoute: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfInputDestinationRoute:
+def _deserialize_json(data: list) -> __listOfInputDestinationRoute:
     import capo_medialive.types.input_destination_route
 
     out: __listOfInputDestinationRoute = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_medialive.types.input_destination_route.deserialize_json(item))
+        out.append(capo_medialive.types.input_destination_route._deserialize_json(item))
     return out

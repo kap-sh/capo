@@ -44,7 +44,7 @@ class DataSourceRunActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceRunActivity:
+def _deserialize_json(data: dict) -> DataSourceRunActivity:
     out: DataSourceRunActivity = {}  # type: ignore[typeddict-item]
     if data.get("database") is not None:
         out["database"] = data["database"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> DataSourceRunActivity:
         import capo_datazone.types.data_asset_activity_status
 
         out["data_asset_status"] = (
-            capo_datazone.types.data_asset_activity_status.deserialize_json(
+            capo_datazone.types.data_asset_activity_status._deserialize_json(
                 data["dataAssetStatus"]
             )
         )
@@ -84,20 +84,20 @@ def deserialize_json(data: dict) -> DataSourceRunActivity:
         import capo_datazone.types.data_source_error_message
 
         out["error_message"] = (
-            capo_datazone.types.data_source_error_message.deserialize_json(
+            capo_datazone.types.data_source_error_message._deserialize_json(
                 data["errorMessage"]
             )
         )
     if data.get("lineageSummary") is not None:
         import capo_datazone.types.lineage_info
 
-        out["lineage_summary"] = capo_datazone.types.lineage_info.deserialize_json(
+        out["lineage_summary"] = capo_datazone.types.lineage_info._deserialize_json(
             data["lineageSummary"]
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.date_time
 
-        out["created_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["created_at"] = capo_datazone.types.date_time._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> DataSourceRunActivity:
     if data.get("updatedAt") is not None:
         import capo_datazone.types.date_time
 
-        out["updated_at"] = capo_datazone.types.date_time.deserialize_json(
+        out["updated_at"] = capo_datazone.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> DataSourceRunActivity:
     return out
 
 
-def redact_sensitive(value: DataSourceRunActivity) -> dict[str, Any]:
+def _redact_sensitive(value: DataSourceRunActivity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "database" in value:
         out["database"] = "*** Sensitive Data Redacted ***"

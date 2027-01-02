@@ -19,26 +19,26 @@ class CommandEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandEndpoint) -> dict:
+def _serialize_json(value: CommandEndpoint) -> dict:
     out: dict = {}
     out["endpointId"] = value["endpoint_id"]
     import capo_iot_managed_integrations.types.command_capabilities
 
     out["capabilities"] = (
-        capo_iot_managed_integrations.types.command_capabilities.serialize_json(
+        capo_iot_managed_integrations.types.command_capabilities._serialize_json(
             value["capabilities"]
         )
     )
     return out
 
 
-def redact_sensitive(value: CommandEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: CommandEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "capabilities" in value:
         import capo_iot_managed_integrations.types.command_capabilities
 
         out["capabilities"] = (
-            capo_iot_managed_integrations.types.command_capabilities.redact_sensitive(
+            capo_iot_managed_integrations.types.command_capabilities._redact_sensitive(
                 value["capabilities"]
             )
         )

@@ -17,11 +17,11 @@ class BatchSuspendUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchSuspendUserRequest) -> dict:
+def _serialize_json(value: BatchSuspendUserRequest) -> dict:
     out: dict = {}
     import capo_chime.types.user_id_list
 
-    out["UserIdList"] = capo_chime.types.user_id_list.serialize_json(
+    out["UserIdList"] = capo_chime.types.user_id_list._serialize_json(
         value["user_id_list"]
     )
     return out

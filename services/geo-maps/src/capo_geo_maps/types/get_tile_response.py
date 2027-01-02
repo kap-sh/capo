@@ -17,10 +17,10 @@ class GetTileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTileResponse:
+def _deserialize_json(data: dict) -> GetTileResponse:
     out: GetTileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blob") is not None:
         import capo_geo_maps.types._prelude.blob
 
-        out["blob"] = capo_geo_maps.types._prelude.blob.deserialize_json(data["Blob"])
+        out["blob"] = capo_geo_maps.types._prelude.blob._deserialize_json(data["Blob"])
     return out

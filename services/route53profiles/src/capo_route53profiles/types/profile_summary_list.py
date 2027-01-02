@@ -11,12 +11,12 @@ ProfileSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileSummaryList:
+def _deserialize_json(data: list) -> ProfileSummaryList:
     import capo_route53profiles.types.profile_summary
 
     out: ProfileSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_route53profiles.types.profile_summary.deserialize_json(item))
+        out.append(capo_route53profiles.types.profile_summary._deserialize_json(item))
     return out

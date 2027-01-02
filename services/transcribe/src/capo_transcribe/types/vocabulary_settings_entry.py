@@ -22,11 +22,11 @@ class VocabularySettingsEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VocabularySettingsEntry) -> dict:
+def _serialize_aws_json_1_1(value: VocabularySettingsEntry) -> dict:
     out: dict = {}
     import capo_transcribe.types.sync_language
 
-    out["Language"] = capo_transcribe.types.sync_language.serialize_aws_json_1_1(
+    out["Language"] = capo_transcribe.types.sync_language._serialize_aws_json_1_1(
         value["language"]
     )
     if "vocabulary_name" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: VocabularySettingsEntry) -> dict:
         import capo_transcribe.types.vocabulary_phrase_list
 
         out["Phrases"] = (
-            capo_transcribe.types.vocabulary_phrase_list.serialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_phrase_list._serialize_aws_json_1_1(
                 value["phrases"]
             )
         )
@@ -43,11 +43,11 @@ def serialize_aws_json_1_1(value: VocabularySettingsEntry) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VocabularySettingsEntry) -> dict:
+def _serialize_cbor(value: VocabularySettingsEntry) -> dict:
     out: dict = {}
     import capo_transcribe.types.sync_language
 
-    out["Language"] = capo_transcribe.types.sync_language.serialize_cbor(
+    out["Language"] = capo_transcribe.types.sync_language._serialize_cbor(
         value["language"]
     )
     if "vocabulary_name" in value:
@@ -55,7 +55,7 @@ def serialize_cbor(value: VocabularySettingsEntry) -> dict:
     if "phrases" in value:
         import capo_transcribe.types.vocabulary_phrase_list
 
-        out["Phrases"] = capo_transcribe.types.vocabulary_phrase_list.serialize_cbor(
+        out["Phrases"] = capo_transcribe.types.vocabulary_phrase_list._serialize_cbor(
             value["phrases"]
         )
     return out

@@ -9,9 +9,9 @@ ServiceLevelIndicatorMetricType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelIndicatorMetricType) -> str:
+def _serialize_json(value: ServiceLevelIndicatorMetricType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ServiceLevelIndicatorMetricType:
+def _deserialize_json(data: str) -> ServiceLevelIndicatorMetricType:
     return cast(ServiceLevelIndicatorMetricType, data)

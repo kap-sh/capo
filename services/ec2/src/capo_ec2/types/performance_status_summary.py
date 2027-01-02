@@ -24,13 +24,13 @@ class PerformanceStatusSummary(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PerformanceStatusSummary:
+def _deserialize_ec2_query(el: Element) -> PerformanceStatusSummary:
     out: PerformanceStatusSummary = {}  # type: ignore[typeddict-item]
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.summary_status
 
-        out["status"] = capo_ec2.types.summary_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.summary_status._deserialize_ec2_query(
             child_status
         )
     child_impaired_since = el.find("impairedSince")
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> PerformanceStatusSummary:
         import capo_ec2.types.millisecond_date_time
 
         out["impaired_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_impaired_since
             )
         )

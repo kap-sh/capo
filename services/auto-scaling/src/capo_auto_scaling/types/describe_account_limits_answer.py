@@ -33,7 +33,7 @@ class DescribeAccountLimitsAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAccountLimitsAnswer:
+def _deserialize_query(el: Element) -> DescribeAccountLimitsAnswer:
     out: DescribeAccountLimitsAnswer = {}  # type: ignore[typeddict-item]
     child_max_number_of_auto_scaling_groups = el.find("MaxNumberOfAutoScalingGroups")
     if child_max_number_of_auto_scaling_groups is not None:

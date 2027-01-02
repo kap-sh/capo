@@ -24,25 +24,25 @@ class RenameColumnsOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenameColumnsOperation) -> dict:
+def _serialize_json(value: RenameColumnsOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.transform_operation_source
 
-    out["Source"] = capo_quicksight.types.transform_operation_source.serialize_json(
+    out["Source"] = capo_quicksight.types.transform_operation_source._serialize_json(
         value["source"]
     )
     import capo_quicksight.types.rename_column_operation_list
 
     out["RenameColumnOperations"] = (
-        capo_quicksight.types.rename_column_operation_list.serialize_json(
+        capo_quicksight.types.rename_column_operation_list._serialize_json(
             value["rename_column_operations"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RenameColumnsOperation:
+def _deserialize_json(data: dict) -> RenameColumnsOperation:
     out: RenameColumnsOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> RenameColumnsOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["source"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> RenameColumnsOperation:
         import capo_quicksight.types.rename_column_operation_list
 
         out["rename_column_operations"] = (
-            capo_quicksight.types.rename_column_operation_list.deserialize_json(
+            capo_quicksight.types.rename_column_operation_list._deserialize_json(
                 data["RenameColumnOperations"]
             )
         )

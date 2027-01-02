@@ -25,7 +25,7 @@ class DistributionBundle(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DistributionBundle:
+def _deserialize_aws_json_1_1(data: dict) -> DistributionBundle:
     out: DistributionBundle = {}  # type: ignore[typeddict-item]
     if data.get("bundleId") is not None:
         out["bundle_id"] = data["bundleId"]

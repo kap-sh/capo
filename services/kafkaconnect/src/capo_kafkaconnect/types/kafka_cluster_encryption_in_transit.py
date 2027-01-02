@@ -14,7 +14,7 @@ class KafkaClusterEncryptionInTransit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterEncryptionInTransit) -> dict:
+def _serialize_json(value: KafkaClusterEncryptionInTransit) -> dict:
     out: dict = {}
     out["encryptionType"] = value["encryption_type"]
     return out

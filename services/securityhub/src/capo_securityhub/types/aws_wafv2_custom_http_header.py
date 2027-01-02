@@ -16,7 +16,7 @@ class AwsWafv2CustomHttpHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2CustomHttpHeader) -> dict:
+def _serialize_json(value: AwsWafv2CustomHttpHeader) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsWafv2CustomHttpHeader) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2CustomHttpHeader:
+def _deserialize_json(data: dict) -> AwsWafv2CustomHttpHeader:
     out: AwsWafv2CustomHttpHeader = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

@@ -19,7 +19,7 @@ class SpendSummaryCreditsResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SpendSummaryCreditsResult:
+def _deserialize_cbor(data: dict) -> SpendSummaryCreditsResult:
     out: SpendSummaryCreditsResult = {}  # type: ignore[typeddict-item]
     if data.get("balance") is not None:
         out["balance"] = data["balance"]

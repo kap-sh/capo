@@ -11,7 +11,7 @@ __listOfMediaStreamSourceConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMediaStreamSourceConfiguration:
+def _deserialize_json(data: list) -> __listOfMediaStreamSourceConfiguration:
     import capo_mediaconnect.types.media_stream_source_configuration
 
     out: __listOfMediaStreamSourceConfiguration = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfMediaStreamSourceConfiguration:
         if item is None:
             continue
         out.append(
-            capo_mediaconnect.types.media_stream_source_configuration.deserialize_json(
+            capo_mediaconnect.types.media_stream_source_configuration._deserialize_json(
                 item
             )
         )

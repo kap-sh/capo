@@ -17,7 +17,7 @@ class Attribute(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Attribute) -> dict:
+def _serialize_cbor(value: Attribute) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]

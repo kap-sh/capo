@@ -21,13 +21,13 @@ class DataCatalogEncryptionSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataCatalogEncryptionSettings) -> dict:
+def _serialize_aws_json_1_1(value: DataCatalogEncryptionSettings) -> dict:
     out: dict = {}
     if "encryption_at_rest" in value:
         import capo_glue.types.encryption_at_rest
 
         out["EncryptionAtRest"] = (
-            capo_glue.types.encryption_at_rest.serialize_aws_json_1_1(
+            capo_glue.types.encryption_at_rest._serialize_aws_json_1_1(
                 value["encryption_at_rest"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: DataCatalogEncryptionSettings) -> dict:
         import capo_glue.types.connection_password_encryption
 
         out["ConnectionPasswordEncryption"] = (
-            capo_glue.types.connection_password_encryption.serialize_aws_json_1_1(
+            capo_glue.types.connection_password_encryption._serialize_aws_json_1_1(
                 value["connection_password_encryption"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataCatalogEncryptionSettings:
+def _deserialize_aws_json_1_1(data: dict) -> DataCatalogEncryptionSettings:
     out: DataCatalogEncryptionSettings = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionAtRest") is not None:
         import capo_glue.types.encryption_at_rest
 
         out["encryption_at_rest"] = (
-            capo_glue.types.encryption_at_rest.deserialize_aws_json_1_1(
+            capo_glue.types.encryption_at_rest._deserialize_aws_json_1_1(
                 data["EncryptionAtRest"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataCatalogEncryptionSettings:
         import capo_glue.types.connection_password_encryption
 
         out["connection_password_encryption"] = (
-            capo_glue.types.connection_password_encryption.deserialize_aws_json_1_1(
+            capo_glue.types.connection_password_encryption._deserialize_aws_json_1_1(
                 data["ConnectionPasswordEncryption"]
             )
         )

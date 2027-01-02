@@ -19,7 +19,7 @@ class RuleGroupSourceStatelessRulesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatelessRulesDetails) -> dict:
+def _serialize_json(value: RuleGroupSourceStatelessRulesDetails) -> dict:
     out: dict = {}
     if "priority" in value:
         out["Priority"] = value["priority"]
@@ -27,14 +27,14 @@ def serialize_json(value: RuleGroupSourceStatelessRulesDetails) -> dict:
         import capo_securityhub.types.rule_group_source_stateless_rule_definition
 
         out["RuleDefinition"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_definition.serialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_definition._serialize_json(
                 value["rule_definition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceStatelessRulesDetails:
+def _deserialize_json(data: dict) -> RuleGroupSourceStatelessRulesDetails:
     out: RuleGroupSourceStatelessRulesDetails = {}  # type: ignore[typeddict-item]
     if data.get("Priority") is not None:
         out["priority"] = data["Priority"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatelessRulesDetails:
         import capo_securityhub.types.rule_group_source_stateless_rule_definition
 
         out["rule_definition"] = (
-            capo_securityhub.types.rule_group_source_stateless_rule_definition.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateless_rule_definition._deserialize_json(
                 data["RuleDefinition"]
             )
         )

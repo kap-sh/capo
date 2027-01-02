@@ -24,13 +24,13 @@ class ListDocumentClassifiersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDocumentClassifiersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDocumentClassifiersRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.document_classifier_filter
 
         out["Filter"] = (
-            capo_comprehend.types.document_classifier_filter.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classifier_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,13 +42,15 @@ def serialize_aws_json_1_1(value: ListDocumentClassifiersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDocumentClassifiersRequest) -> dict:
+def _serialize_cbor(value: ListDocumentClassifiersRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.document_classifier_filter
 
-        out["Filter"] = capo_comprehend.types.document_classifier_filter.serialize_cbor(
-            value["filter"]
+        out["Filter"] = (
+            capo_comprehend.types.document_classifier_filter._serialize_cbor(
+                value["filter"]
+            )
         )
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

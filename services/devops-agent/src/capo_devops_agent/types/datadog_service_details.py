@@ -23,7 +23,7 @@ class DatadogServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatadogServiceDetails) -> dict:
+def _serialize_json(value: DatadogServiceDetails) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["endpoint"] = value["endpoint"]
@@ -32,14 +32,14 @@ def serialize_json(value: DatadogServiceDetails) -> dict:
     import capo_devops_agent.types.datadog_authorization_config
 
     out["authorizationConfig"] = (
-        capo_devops_agent.types.datadog_authorization_config.serialize_json(
+        capo_devops_agent.types.datadog_authorization_config._serialize_json(
             value["authorization_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: DatadogServiceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: DatadogServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

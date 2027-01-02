@@ -11,7 +11,7 @@ FailedSpaceResourceOperations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedSpaceResourceOperations:
+def _deserialize_json(data: list) -> FailedSpaceResourceOperations:
     import capo_quicksight.types.failed_space_resource_operation
 
     out: FailedSpaceResourceOperations = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> FailedSpaceResourceOperations:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.failed_space_resource_operation.deserialize_json(item)
+            capo_quicksight.types.failed_space_resource_operation._deserialize_json(
+                item
+            )
         )
     return out

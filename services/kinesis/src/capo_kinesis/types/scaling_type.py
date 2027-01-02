@@ -6,5 +6,5 @@ ScalingType: TypeAlias = Literal["UNIFORM_SCALING",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScalingType) -> str:
+def _serialize_aws_json_1_1(value: ScalingType) -> str:
     return value

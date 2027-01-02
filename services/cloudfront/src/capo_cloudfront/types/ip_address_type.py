@@ -12,17 +12,17 @@ IpAddressType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: IpAddressType) -> str:
+def _to_xml_text(value: IpAddressType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> IpAddressType:
+def _from_xml_text(text: str) -> IpAddressType:
     return cast(IpAddressType, text)
 
 
-def serialize_xml(value: IpAddressType, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: IpAddressType, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> IpAddressType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> IpAddressType:
+    return _from_xml_text(el.text or "")

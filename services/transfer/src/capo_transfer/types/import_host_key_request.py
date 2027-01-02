@@ -33,7 +33,7 @@ class ImportHostKeyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportHostKeyRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportHostKeyRequest) -> dict:
     out: dict = {}
     out["ServerId"] = value["server_id"]
     out["HostKeyBody"] = value["host_key_body"]
@@ -42,12 +42,12 @@ def serialize_aws_json_1_1(value: ImportHostKeyRequest) -> dict:
     if "tags" in value:
         import capo_transfer.types.tags
 
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_transfer.types.tags._serialize_aws_json_1_1(value["tags"])
     if "storage_type" in value:
         import capo_transfer.types.host_key_storage_type
 
         out["StorageType"] = (
-            capo_transfer.types.host_key_storage_type.serialize_aws_json_1_1(
+            capo_transfer.types.host_key_storage_type._serialize_aws_json_1_1(
                 value["storage_type"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: ImportHostKeyRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ImportHostKeyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportHostKeyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "host_key_body" in value:
         out["host_key_body"] = "*** Sensitive Data Redacted ***"

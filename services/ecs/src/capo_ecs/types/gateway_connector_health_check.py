@@ -39,13 +39,13 @@ class GatewayConnectorHealthCheck(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayConnectorHealthCheck) -> dict:
+def _serialize_aws_json_1_1(value: GatewayConnectorHealthCheck) -> dict:
     out: dict = {}
     if "health_check_protocol" in value:
         import capo_ecs.types.gateway_connector_health_check_protocol
 
         out["healthCheckProtocol"] = (
-            capo_ecs.types.gateway_connector_health_check_protocol.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_health_check_protocol._serialize_aws_json_1_1(
                 value["health_check_protocol"]
             )
         )
@@ -65,20 +65,20 @@ def serialize_aws_json_1_1(value: GatewayConnectorHealthCheck) -> dict:
         import capo_ecs.types.gateway_connector_health_check_matcher
 
         out["matcher"] = (
-            capo_ecs.types.gateway_connector_health_check_matcher.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_health_check_matcher._serialize_aws_json_1_1(
                 value["matcher"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnectorHealthCheck:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnectorHealthCheck:
     out: GatewayConnectorHealthCheck = {}  # type: ignore[typeddict-item]
     if data.get("healthCheckProtocol") is not None:
         import capo_ecs.types.gateway_connector_health_check_protocol
 
         out["health_check_protocol"] = (
-            capo_ecs.types.gateway_connector_health_check_protocol.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_health_check_protocol._deserialize_aws_json_1_1(
                 data["healthCheckProtocol"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayConnectorHealthCheck:
         import capo_ecs.types.gateway_connector_health_check_matcher
 
         out["matcher"] = (
-            capo_ecs.types.gateway_connector_health_check_matcher.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_health_check_matcher._deserialize_aws_json_1_1(
                 data["matcher"]
             )
         )

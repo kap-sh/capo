@@ -9,18 +9,18 @@ TaskDocumentList: TypeAlias = list["capo_context.types.task_document.TaskDocumen
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TaskDocumentList:
+def _deserialize_cbor(data: list) -> TaskDocumentList:
     import capo_context.types.task_document
 
     out: TaskDocumentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.task_document.deserialize_cbor(item))
+        out.append(capo_context.types.task_document._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: TaskDocumentList) -> list[Any]:
+def _redact_sensitive(value: TaskDocumentList) -> list[Any]:
     import capo_context.types.task_document
 
-    return [capo_context.types.task_document.redact_sensitive(item) for item in value]
+    return [capo_context.types.task_document._redact_sensitive(item) for item in value]

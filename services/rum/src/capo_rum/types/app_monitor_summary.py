@@ -28,7 +28,7 @@ class AppMonitorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppMonitorSummary:
+def _deserialize_json(data: dict) -> AppMonitorSummary:
     out: AppMonitorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

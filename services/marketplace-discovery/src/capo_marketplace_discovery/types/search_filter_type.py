@@ -23,5 +23,5 @@ SearchFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilterType) -> str:
+def _serialize_json(value: SearchFilterType) -> str:
     return value

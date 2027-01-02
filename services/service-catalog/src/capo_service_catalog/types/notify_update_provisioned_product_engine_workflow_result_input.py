@@ -33,7 +33,7 @@ class NotifyUpdateProvisionedProductEngineWorkflowResultInput(TypedDict, closed=
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: NotifyUpdateProvisionedProductEngineWorkflowResultInput,
 ) -> dict:
     out: dict = {}
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(
     import capo_service_catalog.types.engine_workflow_status
 
     out["Status"] = (
-        capo_service_catalog.types.engine_workflow_status.serialize_aws_json_1_1(
+        capo_service_catalog.types.engine_workflow_status._serialize_aws_json_1_1(
             value["status"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(
         import capo_service_catalog.types.record_outputs
 
         out["Outputs"] = (
-            capo_service_catalog.types.record_outputs.serialize_aws_json_1_1(
+            capo_service_catalog.types.record_outputs._serialize_aws_json_1_1(
                 value["outputs"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(
+def _serialize_cbor(
     value: NotifyUpdateProvisionedProductEngineWorkflowResultInput,
 ) -> dict:
     out: dict = {}
@@ -69,7 +69,7 @@ def serialize_cbor(
     out["RecordId"] = value["record_id"]
     import capo_service_catalog.types.engine_workflow_status
 
-    out["Status"] = capo_service_catalog.types.engine_workflow_status.serialize_cbor(
+    out["Status"] = capo_service_catalog.types.engine_workflow_status._serialize_cbor(
         value["status"]
     )
     if "failure_reason" in value:
@@ -77,7 +77,7 @@ def serialize_cbor(
     if "outputs" in value:
         import capo_service_catalog.types.record_outputs
 
-        out["Outputs"] = capo_service_catalog.types.record_outputs.serialize_cbor(
+        out["Outputs"] = capo_service_catalog.types.record_outputs._serialize_cbor(
             value["outputs"]
         )
     out["IdempotencyToken"] = value["idempotency_token"]

@@ -6,5 +6,5 @@ SourceAccountIdList: TypeAlias = list["str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SourceAccountIdList) -> list:
+def _serialize_cbor(value: SourceAccountIdList) -> list:
     return list(value)

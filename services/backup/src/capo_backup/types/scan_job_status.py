@@ -15,9 +15,9 @@ ScanJobStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanJobStatus) -> str:
+def _serialize_json(value: ScanJobStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScanJobStatus:
+def _deserialize_json(data: str) -> ScanJobStatus:
     return cast(ScanJobStatus, data)

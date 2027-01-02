@@ -11,18 +11,18 @@ FallbackErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FallbackErrors) -> list:
+def _serialize_json(value: FallbackErrors) -> list:
     import capo_bedrock_agentcore_control.types.fallback_error
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.fallback_error.serialize_json(item)
+            capo_bedrock_agentcore_control.types.fallback_error._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> FallbackErrors:
+def _deserialize_json(data: list) -> FallbackErrors:
     import capo_bedrock_agentcore_control.types.fallback_error
 
     out: FallbackErrors = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> FallbackErrors:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.fallback_error.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.fallback_error._deserialize_json(item)
         )
     return out

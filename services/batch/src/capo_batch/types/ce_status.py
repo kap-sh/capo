@@ -13,5 +13,5 @@ CEStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CEStatus:
+def _deserialize_json(data: str) -> CEStatus:
     return cast(CEStatus, data)

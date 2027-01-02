@@ -43,7 +43,7 @@ class DescribeEventBusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEventBusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEventBusResponse:
     out: DescribeEventBusResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventBusResponse:
         import capo_eventbridge.types.dead_letter_config
 
         out["dead_letter_config"] = (
-            capo_eventbridge.types.dead_letter_config.deserialize_aws_json_1_1(
+            capo_eventbridge.types.dead_letter_config._deserialize_aws_json_1_1(
                 data["DeadLetterConfig"]
             )
         )
@@ -66,14 +66,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventBusResponse:
     if data.get("LogConfig") is not None:
         import capo_eventbridge.types.log_config
 
-        out["log_config"] = capo_eventbridge.types.log_config.deserialize_aws_json_1_1(
+        out["log_config"] = capo_eventbridge.types.log_config._deserialize_aws_json_1_1(
             data["LogConfig"]
         )
     if data.get("CreationTime") is not None:
         import capo_eventbridge.types.timestamp
 
         out["creation_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEventBusResponse:
         import capo_eventbridge.types.timestamp
 
         out["last_modified_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

@@ -16,14 +16,14 @@ class GetCisScanReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCisScanReportResponse:
+def _deserialize_json(data: dict) -> GetCisScanReportResponse:
     out: GetCisScanReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]
     if data.get("status") is not None:
         import capo_inspector2.types.cis_report_status
 
-        out["status"] = capo_inspector2.types.cis_report_status.deserialize_json(
+        out["status"] = capo_inspector2.types.cis_report_status._deserialize_json(
             data["status"]
         )
     return out

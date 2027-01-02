@@ -11,12 +11,12 @@ DurableExecutionJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DurableExecutionJobList:
+def _deserialize_json(data: list) -> DurableExecutionJobList:
     import capo_lambda.types.durable_execution_job
 
     out: DurableExecutionJobList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.durable_execution_job.deserialize_json(item))
+        out.append(capo_lambda.types.durable_execution_job._deserialize_json(item))
     return out

@@ -18,7 +18,7 @@ class SetTypeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetTypeConfigurationOutput:
+def _deserialize_query(el: Element) -> SetTypeConfigurationOutput:
     out: SetTypeConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_configuration_arn = el.find("ConfigurationArn")
     if child_configuration_arn is not None:

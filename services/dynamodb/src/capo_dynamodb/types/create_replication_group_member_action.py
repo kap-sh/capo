@@ -37,7 +37,7 @@ class CreateReplicationGroupMemberAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateReplicationGroupMemberAction) -> dict:
+def _serialize_aws_json_1_0(value: CreateReplicationGroupMemberAction) -> dict:
     out: dict = {}
     out["RegionName"] = value["region_name"]
     if "kms_master_key_id" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: CreateReplicationGroupMemberAction) -> dict:
         import capo_dynamodb.types.provisioned_throughput_override
 
         out["ProvisionedThroughputOverride"] = (
-            capo_dynamodb.types.provisioned_throughput_override.serialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput_override._serialize_aws_json_1_0(
                 value["provisioned_throughput_override"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: CreateReplicationGroupMemberAction) -> dict:
         import capo_dynamodb.types.on_demand_throughput_override
 
         out["OnDemandThroughputOverride"] = (
-            capo_dynamodb.types.on_demand_throughput_override.serialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput_override._serialize_aws_json_1_0(
                 value["on_demand_throughput_override"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: CreateReplicationGroupMemberAction) -> dict:
         import capo_dynamodb.types.replica_global_secondary_index_list
 
         out["GlobalSecondaryIndexes"] = (
-            capo_dynamodb.types.replica_global_secondary_index_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.replica_global_secondary_index_list._serialize_aws_json_1_0(
                 value["global_secondary_indexes"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: CreateReplicationGroupMemberAction) -> dict:
         import capo_dynamodb.types.table_class
 
         out["TableClassOverride"] = (
-            capo_dynamodb.types.table_class.serialize_aws_json_1_0(
+            capo_dynamodb.types.table_class._serialize_aws_json_1_0(
                 value["table_class_override"]
             )
         )

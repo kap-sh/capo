@@ -40,20 +40,20 @@ class MetricDatum(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricDatum) -> dict:
+def _serialize_aws_json_1_0(value: MetricDatum) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "timestamp" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["Timestamp"] = capo_cloudwatch.types.timestamp.serialize_aws_json_1_0(
+        out["Timestamp"] = capo_cloudwatch.types.timestamp._serialize_aws_json_1_0(
             value["timestamp"]
         )
     if "value" in value:
@@ -70,26 +70,26 @@ def serialize_aws_json_1_0(value: MetricDatum) -> dict:
         import capo_cloudwatch.types.statistic_set
 
         out["StatisticValues"] = (
-            capo_cloudwatch.types.statistic_set.serialize_aws_json_1_0(
+            capo_cloudwatch.types.statistic_set._serialize_aws_json_1_0(
                 value["statistic_values"]
             )
         )
     if "values" in value:
         import capo_cloudwatch.types.values
 
-        out["Values"] = capo_cloudwatch.types.values.serialize_aws_json_1_0(
+        out["Values"] = capo_cloudwatch.types.values._serialize_aws_json_1_0(
             value["values"]
         )
     if "counts" in value:
         import capo_cloudwatch.types.counts
 
-        out["Counts"] = capo_cloudwatch.types.counts.serialize_aws_json_1_0(
+        out["Counts"] = capo_cloudwatch.types.counts._serialize_aws_json_1_0(
             value["counts"]
         )
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_aws_json_1_0(
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_aws_json_1_0(
             value["unit"]
         )
     if "storage_resolution" in value:
@@ -98,7 +98,7 @@ def serialize_aws_json_1_0(value: MetricDatum) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricDatum, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -107,13 +107,13 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "timestamp" in value:
         import capo_cloudwatch.types.timestamp
 
-        capo_cloudwatch.types.timestamp.serialize_query(
+        capo_cloudwatch.types.timestamp._serialize_query(
             value["timestamp"], pairs, f"{key_prefix}Timestamp"
         )
     if "value" in value:
@@ -134,25 +134,25 @@ def serialize_query(
     if "statistic_values" in value:
         import capo_cloudwatch.types.statistic_set
 
-        capo_cloudwatch.types.statistic_set.serialize_query(
+        capo_cloudwatch.types.statistic_set._serialize_query(
             value["statistic_values"], pairs, f"{key_prefix}StatisticValues"
         )
     if "values" in value:
         import capo_cloudwatch.types.values
 
-        capo_cloudwatch.types.values.serialize_query(
+        capo_cloudwatch.types.values._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
     if "counts" in value:
         import capo_cloudwatch.types.counts
 
-        capo_cloudwatch.types.counts.serialize_query(
+        capo_cloudwatch.types.counts._serialize_query(
             value["counts"], pairs, f"{key_prefix}Counts"
         )
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        capo_cloudwatch.types.standard_unit.serialize_query(
+        capo_cloudwatch.types.standard_unit._serialize_query(
             value["unit"], pairs, f"{key_prefix}Unit"
         )
     if "storage_resolution" in value:
@@ -162,20 +162,20 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricDatum) -> dict:
+def _serialize_cbor(value: MetricDatum) -> dict:
     out: dict = {}
     if "metric_name" in value:
         out["MetricName"] = value["metric_name"]
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     if "timestamp" in value:
         import capo_cloudwatch.types.timestamp
 
-        out["Timestamp"] = capo_cloudwatch.types.timestamp.serialize_cbor(
+        out["Timestamp"] = capo_cloudwatch.types.timestamp._serialize_cbor(
             value["timestamp"]
         )
     if "value" in value:
@@ -183,21 +183,21 @@ def serialize_cbor(value: MetricDatum) -> dict:
     if "statistic_values" in value:
         import capo_cloudwatch.types.statistic_set
 
-        out["StatisticValues"] = capo_cloudwatch.types.statistic_set.serialize_cbor(
+        out["StatisticValues"] = capo_cloudwatch.types.statistic_set._serialize_cbor(
             value["statistic_values"]
         )
     if "values" in value:
         import capo_cloudwatch.types.values
 
-        out["Values"] = capo_cloudwatch.types.values.serialize_cbor(value["values"])
+        out["Values"] = capo_cloudwatch.types.values._serialize_cbor(value["values"])
     if "counts" in value:
         import capo_cloudwatch.types.counts
 
-        out["Counts"] = capo_cloudwatch.types.counts.serialize_cbor(value["counts"])
+        out["Counts"] = capo_cloudwatch.types.counts._serialize_cbor(value["counts"])
     if "unit" in value:
         import capo_cloudwatch.types.standard_unit
 
-        out["Unit"] = capo_cloudwatch.types.standard_unit.serialize_cbor(value["unit"])
+        out["Unit"] = capo_cloudwatch.types.standard_unit._serialize_cbor(value["unit"])
     if "storage_resolution" in value:
         out["StorageResolution"] = value["storage_resolution"]
     return out

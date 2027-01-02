@@ -17,14 +17,14 @@ class MetricsExportConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricsExportConfig) -> dict:
+def _serialize_json(value: MetricsExportConfig) -> dict:
     out: dict = {}
     out["mqttTopic"] = value["mqtt_topic"]
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> MetricsExportConfig:
+def _deserialize_json(data: dict) -> MetricsExportConfig:
     out: MetricsExportConfig = {}  # type: ignore[typeddict-item]
     if data.get("mqttTopic") is not None:
         out["mqtt_topic"] = data["mqttTopic"]

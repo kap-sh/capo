@@ -25,13 +25,13 @@ class DescribeStorageVirtualMachinePeersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeStorageVirtualMachinePeersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeStorageVirtualMachinePeersRequest) -> dict:
     out: dict = {}
     if "storage_virtual_machine_peer_ids" in value:
         import capo_fsx.types.storage_virtual_machine_peer_ids
 
         out["StorageVirtualMachinePeerIds"] = (
-            capo_fsx.types.storage_virtual_machine_peer_ids.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_ids._serialize_aws_json_1_1(
                 value["storage_virtual_machine_peer_ids"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeStorageVirtualMachinePeersRequest) -> 
         import capo_fsx.types.storage_virtual_machine_peer_filters
 
         out["Filters"] = (
-            capo_fsx.types.storage_virtual_machine_peer_filters.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

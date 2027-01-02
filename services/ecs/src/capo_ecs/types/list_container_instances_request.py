@@ -26,7 +26,7 @@ class ListContainerInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContainerInstancesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListContainerInstancesRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
@@ -39,7 +39,9 @@ def serialize_aws_json_1_1(value: ListContainerInstancesRequest) -> dict:
     if "status" in value:
         import capo_ecs.types.container_instance_status
 
-        out["status"] = capo_ecs.types.container_instance_status.serialize_aws_json_1_1(
-            value["status"]
+        out["status"] = (
+            capo_ecs.types.container_instance_status._serialize_aws_json_1_1(
+                value["status"]
+            )
         )
     return out

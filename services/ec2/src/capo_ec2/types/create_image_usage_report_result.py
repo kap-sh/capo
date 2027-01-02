@@ -16,7 +16,7 @@ class CreateImageUsageReportResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateImageUsageReportResult:
+def _deserialize_ec2_query(el: Element) -> CreateImageUsageReportResult:
     out: CreateImageUsageReportResult = {}  # type: ignore[typeddict-item]
     child_report_id = el.find("reportId")
     if child_report_id is not None:

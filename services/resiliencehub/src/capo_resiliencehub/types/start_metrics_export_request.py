@@ -17,7 +17,7 @@ class StartMetricsExportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMetricsExportRequest) -> dict:
+def _serialize_json(value: StartMetricsExportRequest) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["bucketName"] = value["bucket_name"]

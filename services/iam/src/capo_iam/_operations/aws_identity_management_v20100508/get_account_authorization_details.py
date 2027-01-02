@@ -39,7 +39,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
 ) -> capo_iam.types.get_account_authorization_details_response.GetAccountAuthorizationDetailsResponse:
     root = fromstring(response.read())
     result = root.find("GetAccountAuthorizationDetailsResult")
-    out: capo_iam.types.get_account_authorization_details_response.GetAccountAuthorizationDetailsResponse = capo_iam.types.get_account_authorization_details_response.deserialize_query(
+    out: capo_iam.types.get_account_authorization_details_response.GetAccountAuthorizationDetailsResponse = capo_iam.types.get_account_authorization_details_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> capo_iam.types.get_account_authorization_details_response.GetAccountAuthorizationDetailsResponse:
     root = fromstring(await response.aread())
     result = root.find("GetAccountAuthorizationDetailsResult")
-    out: capo_iam.types.get_account_authorization_details_response.GetAccountAuthorizationDetailsResponse = capo_iam.types.get_account_authorization_details_response.deserialize_query(
+    out: capo_iam.types.get_account_authorization_details_response.GetAccountAuthorizationDetailsResponse = capo_iam.types.get_account_authorization_details_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetAccountAuthorizationDetails"))
     pairs.append(("Version", "2010-05-08"))
-    capo_iam.types.get_account_authorization_details_request.serialize_query(
+    capo_iam.types.get_account_authorization_details_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

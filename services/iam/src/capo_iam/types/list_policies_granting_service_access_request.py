@@ -22,7 +22,7 @@ class ListPoliciesGrantingServiceAccessRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListPoliciesGrantingServiceAccessRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -33,6 +33,6 @@ def serialize_query(
     pairs.append((f"{key_prefix}Arn", str(value["arn"])))
     import capo_iam.types.service_namespace_list_type
 
-    capo_iam.types.service_namespace_list_type.serialize_query(
+    capo_iam.types.service_namespace_list_type._serialize_query(
         value["service_namespaces"], pairs, f"{key_prefix}ServiceNamespaces"
     )

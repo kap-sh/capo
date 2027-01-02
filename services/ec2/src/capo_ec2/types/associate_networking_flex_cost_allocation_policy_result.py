@@ -23,7 +23,7 @@ class AssociateNetworkingFlexCostAllocationPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> AssociateNetworkingFlexCostAllocationPolicyResult:
     out: AssociateNetworkingFlexCostAllocationPolicyResult = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.flex_cost_allocation_policy_association_set
 
         out["fca_policy_associations"] = (
-            capo_ec2.types.flex_cost_allocation_policy_association_set.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_policy_association_set._deserialize_ec2_query(
                 child_fca_policy_associations
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.flex_cost_allocation_operation_failure_list
 
         out["fca_policy_association_failures"] = (
-            capo_ec2.types.flex_cost_allocation_operation_failure_list.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_operation_failure_list._deserialize_ec2_query(
                 child_fca_policy_association_failures
             )
         )

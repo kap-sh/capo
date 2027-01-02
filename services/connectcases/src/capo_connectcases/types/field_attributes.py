@@ -19,7 +19,7 @@ FieldAttributes: TypeAlias = FieldAttributesTextMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldAttributes) -> dict:
+def _serialize_json(value: FieldAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FieldAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: FieldAttributes) -> dict:
         import capo_connectcases.types.text_attributes
 
         return {
-            "text": capo_connectcases.types.text_attributes.serialize_json(
+            "text": capo_connectcases.types.text_attributes._serialize_json(
                 value["text"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: FieldAttributes) -> dict:
         raise SerializationError("FieldAttributes: no variant present")
 
 
-def deserialize_json(data: dict) -> FieldAttributes:
+def _deserialize_json(data: dict) -> FieldAttributes:
     if data.get("text") is not None:
         import capo_connectcases.types.text_attributes
 
         return {
-            "text": capo_connectcases.types.text_attributes.deserialize_json(
+            "text": capo_connectcases.types.text_attributes._deserialize_json(
                 data["text"]
             )
         }

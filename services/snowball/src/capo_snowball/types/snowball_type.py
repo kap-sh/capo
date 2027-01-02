@@ -17,18 +17,18 @@ SnowballType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnowballType) -> str:
+def _serialize_aws_json_1_1(value: SnowballType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnowballType:
+def _deserialize_aws_json_1_1(data: str) -> SnowballType:
     return cast(SnowballType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SnowballType) -> str:
+def _serialize_cbor(value: SnowballType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> SnowballType:
+def _deserialize_cbor(data: str) -> SnowballType:
     return cast(SnowballType, data)

@@ -25,19 +25,19 @@ class CreateMediaConcatenationPipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMediaConcatenationPipelineRequest) -> dict:
+def _serialize_json(value: CreateMediaConcatenationPipelineRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.concatenation_source_list
 
     out["Sources"] = (
-        capo_chime_sdk_media_pipelines.types.concatenation_source_list.serialize_json(
+        capo_chime_sdk_media_pipelines.types.concatenation_source_list._serialize_json(
             value["sources"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.concatenation_sink_list
 
     out["Sinks"] = (
-        capo_chime_sdk_media_pipelines.types.concatenation_sink_list.serialize_json(
+        capo_chime_sdk_media_pipelines.types.concatenation_sink_list._serialize_json(
             value["sinks"]
         )
     )
@@ -46,19 +46,19 @@ def serialize_json(value: CreateMediaConcatenationPipelineRequest) -> dict:
     if "tags" in value:
         import capo_chime_sdk_media_pipelines.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMediaConcatenationPipelineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMediaConcatenationPipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sources" in value:
         import capo_chime_sdk_media_pipelines.types.concatenation_source_list
 
         out["sources"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_source_list.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.concatenation_source_list._redact_sensitive(
                 value["sources"]
             )
         )
@@ -66,7 +66,7 @@ def redact_sensitive(value: CreateMediaConcatenationPipelineRequest) -> dict[str
         import capo_chime_sdk_media_pipelines.types.concatenation_sink_list
 
         out["sinks"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_sink_list.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.concatenation_sink_list._redact_sensitive(
                 value["sinks"]
             )
         )

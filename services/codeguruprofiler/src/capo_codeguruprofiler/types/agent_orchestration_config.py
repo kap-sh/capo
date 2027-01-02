@@ -9,13 +9,13 @@ class AgentOrchestrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentOrchestrationConfig) -> dict:
+def _serialize_json(value: AgentOrchestrationConfig) -> dict:
     out: dict = {}
     out["profilingEnabled"] = value["profiling_enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> AgentOrchestrationConfig:
+def _deserialize_json(data: dict) -> AgentOrchestrationConfig:
     out: AgentOrchestrationConfig = {}  # type: ignore[typeddict-item]
     if data.get("profilingEnabled") is not None:
         out["profiling_enabled"] = data["profilingEnabled"]

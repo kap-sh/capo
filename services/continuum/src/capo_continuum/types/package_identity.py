@@ -25,7 +25,7 @@ class PackageIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageIdentity) -> dict:
+def _serialize_json(value: PackageIdentity) -> dict:
     out: dict = {}
     out["ecosystem"] = value["ecosystem"]
     out["name"] = value["name"]
@@ -36,7 +36,7 @@ def serialize_json(value: PackageIdentity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PackageIdentity:
+def _deserialize_json(data: dict) -> PackageIdentity:
     out: PackageIdentity = {}  # type: ignore[typeddict-item]
     if data.get("ecosystem") is not None:
         out["ecosystem"] = data["ecosystem"]

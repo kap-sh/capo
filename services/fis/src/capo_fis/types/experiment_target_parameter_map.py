@@ -13,7 +13,7 @@ ExperimentTargetParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTargetParameterMap:
+def _deserialize_json(data: dict) -> ExperimentTargetParameterMap:
     out: ExperimentTargetParameterMap = {}
     for key, value in data.items():
         if value is None:

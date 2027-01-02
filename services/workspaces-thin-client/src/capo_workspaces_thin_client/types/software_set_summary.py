@@ -31,7 +31,7 @@ class SoftwareSetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SoftwareSetSummary:
+def _deserialize_json(data: dict) -> SoftwareSetSummary:
     out: SoftwareSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> SoftwareSetSummary:
         import capo_workspaces_thin_client.types.timestamp
 
         out["released_at"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["releasedAt"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SoftwareSetSummary:
         import capo_workspaces_thin_client.types.timestamp
 
         out["supported_until"] = (
-            capo_workspaces_thin_client.types.timestamp.deserialize_json(
+            capo_workspaces_thin_client.types.timestamp._deserialize_json(
                 data["supportedUntil"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> SoftwareSetSummary:
         import capo_workspaces_thin_client.types.software_set_validation_status
 
         out["validation_status"] = (
-            capo_workspaces_thin_client.types.software_set_validation_status.deserialize_json(
+            capo_workspaces_thin_client.types.software_set_validation_status._deserialize_json(
                 data["validationStatus"]
             )
         )

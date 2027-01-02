@@ -58,7 +58,7 @@ class PipelineExecutionStep(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionStep:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineExecutionStep:
     out: PipelineExecutionStep = {}  # type: ignore[typeddict-item]
     if data.get("StepName") is not None:
         out["step_name"] = data["StepName"]
@@ -69,26 +69,26 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionStep:
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("StepStatus") is not None:
         import capo_sagemaker.types.step_status
 
-        out["step_status"] = capo_sagemaker.types.step_status.deserialize_aws_json_1_1(
+        out["step_status"] = capo_sagemaker.types.step_status._deserialize_aws_json_1_1(
             data["StepStatus"]
         )
     if data.get("CacheHitResult") is not None:
         import capo_sagemaker.types.cache_hit_result
 
         out["cache_hit_result"] = (
-            capo_sagemaker.types.cache_hit_result.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cache_hit_result._deserialize_aws_json_1_1(
                 data["CacheHitResult"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionStep:
         import capo_sagemaker.types.pipeline_execution_step_metadata
 
         out["metadata"] = (
-            capo_sagemaker.types.pipeline_execution_step_metadata.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_execution_step_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionStep:
         import capo_sagemaker.types.selective_execution_result
 
         out["selective_execution_result"] = (
-            capo_sagemaker.types.selective_execution_result.deserialize_aws_json_1_1(
+            capo_sagemaker.types.selective_execution_result._deserialize_aws_json_1_1(
                 data["SelectiveExecutionResult"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineExecutionStep:
         import capo_sagemaker.types.iteration_context
 
         out["iteration_context"] = (
-            capo_sagemaker.types.iteration_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.iteration_context._deserialize_aws_json_1_1(
                 data["IterationContext"]
             )
         )

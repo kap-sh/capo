@@ -10,9 +10,9 @@ HlsCaptionSegmentLengthControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsCaptionSegmentLengthControl) -> str:
+def _serialize_json(value: HlsCaptionSegmentLengthControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsCaptionSegmentLengthControl:
+def _deserialize_json(data: str) -> HlsCaptionSegmentLengthControl:
     return cast(HlsCaptionSegmentLengthControl, data)

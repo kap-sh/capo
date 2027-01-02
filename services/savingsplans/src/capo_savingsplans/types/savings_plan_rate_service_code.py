@@ -22,9 +22,9 @@ SavingsPlanRateServiceCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SavingsPlanRateServiceCode) -> str:
+def _serialize_json(value: SavingsPlanRateServiceCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SavingsPlanRateServiceCode:
+def _deserialize_json(data: str) -> SavingsPlanRateServiceCode:
     return cast(SavingsPlanRateServiceCode, data)

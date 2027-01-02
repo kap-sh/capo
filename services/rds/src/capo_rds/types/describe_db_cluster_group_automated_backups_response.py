@@ -21,14 +21,14 @@ class DescribeDBClusterGroupAutomatedBackupsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBClusterGroupAutomatedBackupsResponse:
+def _deserialize_query(el: Element) -> DescribeDBClusterGroupAutomatedBackupsResponse:
     out: DescribeDBClusterGroupAutomatedBackupsResponse = {}  # type: ignore[typeddict-item]
     child_db_cluster_group_automated_backups = el.find("DBClusterGroupAutomatedBackups")
     if child_db_cluster_group_automated_backups is not None:
         import capo_rds.types.db_cluster_group_automated_backup_list
 
         out["db_cluster_group_automated_backups"] = (
-            capo_rds.types.db_cluster_group_automated_backup_list.deserialize_query(
+            capo_rds.types.db_cluster_group_automated_backup_list._deserialize_query(
                 child_db_cluster_group_automated_backups
             )
         )

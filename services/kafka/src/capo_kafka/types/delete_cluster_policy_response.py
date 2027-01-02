@@ -8,6 +8,6 @@ class DeleteClusterPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteClusterPolicyResponse:
+def _deserialize_json(data: dict) -> DeleteClusterPolicyResponse:
     out: DeleteClusterPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -24,11 +24,11 @@ class UpdateAgentRecommendationStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentRecommendationStatusRequest) -> dict:
+def _serialize_json(value: UpdateAgentRecommendationStatusRequest) -> dict:
     out: dict = {}
     import capo_wellarchitected.types.recommendation_status
 
-    out["status"] = capo_wellarchitected.types.recommendation_status.serialize_json(
+    out["status"] = capo_wellarchitected.types.recommendation_status._serialize_json(
         value["status"]
     )
     if "update_reason" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateAgentRecommendationStatusRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateAgentRecommendationStatusRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentRecommendationStatusRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "update_reason" in value:
         out["update_reason"] = "*** Sensitive Data Redacted ***"

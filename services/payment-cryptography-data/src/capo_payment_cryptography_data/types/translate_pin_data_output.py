@@ -27,7 +27,7 @@ class TranslatePinDataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TranslatePinDataOutput:
+def _deserialize_json(data: dict) -> TranslatePinDataOutput:
     out: TranslatePinDataOutput = {}  # type: ignore[typeddict-item]
     if data.get("PinBlock") is not None:
         out["pin_block"] = data["PinBlock"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> TranslatePinDataOutput:
     return out
 
 
-def redact_sensitive(value: TranslatePinDataOutput) -> dict[str, Any]:
+def _redact_sensitive(value: TranslatePinDataOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pin_block" in value:
         out["pin_block"] = "*** Sensitive Data Redacted ***"

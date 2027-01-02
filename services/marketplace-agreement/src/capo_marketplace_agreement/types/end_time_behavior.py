@@ -24,13 +24,13 @@ class EndTimeBehavior(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EndTimeBehavior:
+def _deserialize_aws_json_1_0(data: dict) -> EndTimeBehavior:
     out: EndTimeBehavior = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_marketplace_agreement.types.end_time_behavior_type
 
         out["type"] = (
-            capo_marketplace_agreement.types.end_time_behavior_type.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.end_time_behavior_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> EndTimeBehavior:
         import capo_marketplace_agreement.types.end_time_behavior_reason_code
 
         out["reason_code"] = (
-            capo_marketplace_agreement.types.end_time_behavior_reason_code.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.end_time_behavior_reason_code._deserialize_aws_json_1_0(
                 data["reasonCode"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> EndTimeBehavior:
         import capo_marketplace_agreement.types.renewal_summary
 
         out["renewal_summary"] = (
-            capo_marketplace_agreement.types.renewal_summary.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.renewal_summary._deserialize_aws_json_1_0(
                 data["renewalSummary"]
             )
         )
@@ -61,13 +61,13 @@ def deserialize_aws_json_1_0(data: dict) -> EndTimeBehavior:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EndTimeBehavior:
+def _deserialize_cbor(data: dict) -> EndTimeBehavior:
     out: EndTimeBehavior = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_marketplace_agreement.types.end_time_behavior_type
 
         out["type"] = (
-            capo_marketplace_agreement.types.end_time_behavior_type.deserialize_cbor(
+            capo_marketplace_agreement.types.end_time_behavior_type._deserialize_cbor(
                 data["type"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> EndTimeBehavior:
         import capo_marketplace_agreement.types.end_time_behavior_reason_code
 
         out["reason_code"] = (
-            capo_marketplace_agreement.types.end_time_behavior_reason_code.deserialize_cbor(
+            capo_marketplace_agreement.types.end_time_behavior_reason_code._deserialize_cbor(
                 data["reasonCode"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> EndTimeBehavior:
         import capo_marketplace_agreement.types.renewal_summary
 
         out["renewal_summary"] = (
-            capo_marketplace_agreement.types.renewal_summary.deserialize_cbor(
+            capo_marketplace_agreement.types.renewal_summary._deserialize_cbor(
                 data["renewalSummary"]
             )
         )

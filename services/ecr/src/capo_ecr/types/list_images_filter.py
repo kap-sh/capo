@@ -17,18 +17,18 @@ class ListImagesFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImagesFilter) -> dict:
+def _serialize_aws_json_1_1(value: ListImagesFilter) -> dict:
     out: dict = {}
     if "tag_status" in value:
         import capo_ecr.types.tag_status
 
-        out["tagStatus"] = capo_ecr.types.tag_status.serialize_aws_json_1_1(
+        out["tagStatus"] = capo_ecr.types.tag_status._serialize_aws_json_1_1(
             value["tag_status"]
         )
     if "image_status" in value:
         import capo_ecr.types.image_status_filter
 
-        out["imageStatus"] = capo_ecr.types.image_status_filter.serialize_aws_json_1_1(
+        out["imageStatus"] = capo_ecr.types.image_status_filter._serialize_aws_json_1_1(
             value["image_status"]
         )
     return out

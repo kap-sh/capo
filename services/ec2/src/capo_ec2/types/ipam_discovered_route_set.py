@@ -13,19 +13,19 @@ IpamDiscoveredRouteSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamDiscoveredRouteSet:
+def _deserialize_ec2_query(el: Element) -> IpamDiscoveredRouteSet:
     import capo_ec2.types.ipam_discovered_route
 
     out: IpamDiscoveredRouteSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ipam_discovered_route.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_discovered_route._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamDiscoveredRouteSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IpamDiscoveredRouteSet:
     import capo_ec2.types.ipam_discovered_route
 
     out: IpamDiscoveredRouteSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ipam_discovered_route.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ipam_discovered_route._deserialize_ec2_query(child))
     return out

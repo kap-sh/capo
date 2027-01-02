@@ -26,13 +26,13 @@ class TargetAudience(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetAudience) -> dict:
+def _serialize_cbor(value: TargetAudience) -> dict:
     out: dict = {}
     if "industries" in value:
         import capo_partnercentral_marketing.types.industry_list
 
         out["Industries"] = (
-            capo_partnercentral_marketing.types.industry_list.serialize_cbor(
+            capo_partnercentral_marketing.types.industry_list._serialize_cbor(
                 value["industries"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_cbor(value: TargetAudience) -> dict:
         import capo_partnercentral_marketing.types.company_size_list
 
         out["CompanySizes"] = (
-            capo_partnercentral_marketing.types.company_size_list.serialize_cbor(
+            capo_partnercentral_marketing.types.company_size_list._serialize_cbor(
                 value["company_sizes"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_cbor(value: TargetAudience) -> dict:
         import capo_partnercentral_marketing.types.country_code_list
 
         out["Countries"] = (
-            capo_partnercentral_marketing.types.country_code_list.serialize_cbor(
+            capo_partnercentral_marketing.types.country_code_list._serialize_cbor(
                 value["countries"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TargetAudience:
+def _deserialize_cbor(data: dict) -> TargetAudience:
     out: TargetAudience = {}  # type: ignore[typeddict-item]
     if data.get("Industries") is not None:
         import capo_partnercentral_marketing.types.industry_list
 
         out["industries"] = (
-            capo_partnercentral_marketing.types.industry_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.industry_list._deserialize_cbor(
                 data["Industries"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> TargetAudience:
         import capo_partnercentral_marketing.types.company_size_list
 
         out["company_sizes"] = (
-            capo_partnercentral_marketing.types.company_size_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.company_size_list._deserialize_cbor(
                 data["CompanySizes"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> TargetAudience:
         import capo_partnercentral_marketing.types.country_code_list
 
         out["countries"] = (
-            capo_partnercentral_marketing.types.country_code_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.country_code_list._deserialize_cbor(
                 data["Countries"]
             )
         )

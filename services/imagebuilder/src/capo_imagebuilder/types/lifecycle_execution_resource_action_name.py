@@ -11,5 +11,5 @@ LifecycleExecutionResourceActionName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LifecycleExecutionResourceActionName:
+def _deserialize_json(data: str) -> LifecycleExecutionResourceActionName:
     return cast(LifecycleExecutionResourceActionName, data)

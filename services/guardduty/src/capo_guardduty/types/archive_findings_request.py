@@ -17,12 +17,12 @@ class ArchiveFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveFindingsRequest) -> dict:
+def _serialize_json(value: ArchiveFindingsRequest) -> dict:
     out: dict = {}
     if "finding_ids" in value:
         import capo_guardduty.types.finding_ids
 
-        out["findingIds"] = capo_guardduty.types.finding_ids.serialize_json(
+        out["findingIds"] = capo_guardduty.types.finding_ids._serialize_json(
             value["finding_ids"]
         )
     return out

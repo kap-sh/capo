@@ -57,14 +57,14 @@ class CreateNatGatewayRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateNatGatewayRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "availability_mode" in value:
         import capo_ec2.types.availability_mode
 
-        capo_ec2.types.availability_mode.serialize_ec2_query(
+        capo_ec2.types.availability_mode._serialize_ec2_query(
             value["availability_mode"], pairs, f"{key_prefix}AvailabilityMode"
         )
     if "allocation_id" in value:
@@ -80,7 +80,7 @@ def serialize_ec2_query(
     if "availability_zone_addresses" in value:
         import capo_ec2.types.availability_zone_addresses
 
-        capo_ec2.types.availability_zone_addresses.serialize_ec2_query(
+        capo_ec2.types.availability_zone_addresses._serialize_ec2_query(
             value["availability_zone_addresses"],
             pairs,
             f"{key_prefix}AvailabilityZoneAddress",
@@ -88,13 +88,13 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "connectivity_type" in value:
         import capo_ec2.types.connectivity_type
 
-        capo_ec2.types.connectivity_type.serialize_ec2_query(
+        capo_ec2.types.connectivity_type._serialize_ec2_query(
             value["connectivity_type"], pairs, f"{key_prefix}ConnectivityType"
         )
     if "private_ip_address" in value:
@@ -104,7 +104,7 @@ def serialize_ec2_query(
     if "secondary_allocation_ids" in value:
         import capo_ec2.types.allocation_id_list
 
-        capo_ec2.types.allocation_id_list.serialize_ec2_query(
+        capo_ec2.types.allocation_id_list._serialize_ec2_query(
             value["secondary_allocation_ids"],
             pairs,
             f"{key_prefix}SecondaryAllocationId",
@@ -112,7 +112,7 @@ def serialize_ec2_query(
     if "secondary_private_ip_addresses" in value:
         import capo_ec2.types.ip_list
 
-        capo_ec2.types.ip_list.serialize_ec2_query(
+        capo_ec2.types.ip_list._serialize_ec2_query(
             value["secondary_private_ip_addresses"],
             pairs,
             f"{key_prefix}SecondaryPrivateIpAddress",

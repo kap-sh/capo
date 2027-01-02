@@ -21,18 +21,18 @@ class ResponderErrorMaskingForHttpCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponderErrorMaskingForHttpCode) -> dict:
+def _serialize_json(value: ResponderErrorMaskingForHttpCode) -> dict:
     out: dict = {}
     out["httpCode"] = value["http_code"]
     import capo_rtbfabric.types.responder_error_masking_action
 
-    out["action"] = capo_rtbfabric.types.responder_error_masking_action.serialize_json(
+    out["action"] = capo_rtbfabric.types.responder_error_masking_action._serialize_json(
         value["action"]
     )
     import capo_rtbfabric.types.responder_error_masking_logging_types
 
     out["loggingTypes"] = (
-        capo_rtbfabric.types.responder_error_masking_logging_types.serialize_json(
+        capo_rtbfabric.types.responder_error_masking_logging_types._serialize_json(
             value["logging_types"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: ResponderErrorMaskingForHttpCode) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResponderErrorMaskingForHttpCode:
+def _deserialize_json(data: dict) -> ResponderErrorMaskingForHttpCode:
     out: ResponderErrorMaskingForHttpCode = {}  # type: ignore[typeddict-item]
     if data.get("httpCode") is not None:
         out["http_code"] = data["httpCode"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ResponderErrorMaskingForHttpCode:
         import capo_rtbfabric.types.responder_error_masking_action
 
         out["action"] = (
-            capo_rtbfabric.types.responder_error_masking_action.deserialize_json(
+            capo_rtbfabric.types.responder_error_masking_action._deserialize_json(
                 data["action"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ResponderErrorMaskingForHttpCode:
         import capo_rtbfabric.types.responder_error_masking_logging_types
 
         out["logging_types"] = (
-            capo_rtbfabric.types.responder_error_masking_logging_types.deserialize_json(
+            capo_rtbfabric.types.responder_error_masking_logging_types._deserialize_json(
                 data["loggingTypes"]
             )
         )

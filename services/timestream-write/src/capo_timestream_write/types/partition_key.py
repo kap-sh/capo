@@ -22,12 +22,14 @@ class PartitionKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PartitionKey) -> dict:
+def _serialize_aws_json_1_0(value: PartitionKey) -> dict:
     out: dict = {}
     import capo_timestream_write.types.partition_key_type
 
-    out["Type"] = capo_timestream_write.types.partition_key_type.serialize_aws_json_1_0(
-        value["type"]
+    out["Type"] = (
+        capo_timestream_write.types.partition_key_type._serialize_aws_json_1_0(
+            value["type"]
+        )
     )
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,20 +37,20 @@ def serialize_aws_json_1_0(value: PartitionKey) -> dict:
         import capo_timestream_write.types.partition_key_enforcement_level
 
         out["EnforcementInRecord"] = (
-            capo_timestream_write.types.partition_key_enforcement_level.serialize_aws_json_1_0(
+            capo_timestream_write.types.partition_key_enforcement_level._serialize_aws_json_1_0(
                 value["enforcement_in_record"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PartitionKey:
+def _deserialize_aws_json_1_0(data: dict) -> PartitionKey:
     out: PartitionKey = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_timestream_write.types.partition_key_type
 
         out["type"] = (
-            capo_timestream_write.types.partition_key_type.deserialize_aws_json_1_0(
+            capo_timestream_write.types.partition_key_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -64,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> PartitionKey:
         import capo_timestream_write.types.partition_key_enforcement_level
 
         out["enforcement_in_record"] = (
-            capo_timestream_write.types.partition_key_enforcement_level.deserialize_aws_json_1_0(
+            capo_timestream_write.types.partition_key_enforcement_level._deserialize_aws_json_1_0(
                 data["EnforcementInRecord"]
             )
         )

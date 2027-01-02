@@ -11,5 +11,5 @@ GuardrailContentFilterConfidence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GuardrailContentFilterConfidence:
+def _deserialize_json(data: str) -> GuardrailContentFilterConfidence:
     return cast(GuardrailContentFilterConfidence, data)

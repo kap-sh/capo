@@ -22,7 +22,7 @@ class UpdateCollectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCollectorInput) -> dict:
+def _serialize_json(value: UpdateCollectorInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -30,20 +30,20 @@ def serialize_json(value: UpdateCollectorInput) -> dict:
         import capo_continuum.types.kubernetes_cluster_role_update
 
         out["k8ClusterRole"] = (
-            capo_continuum.types.kubernetes_cluster_role_update.serialize_json(
+            capo_continuum.types.kubernetes_cluster_role_update._serialize_json(
                 value["kubernetes_cluster_role"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateCollectorInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateCollectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kubernetes_cluster_role" in value:
         import capo_continuum.types.kubernetes_cluster_role_update
 
         out["kubernetes_cluster_role"] = (
-            capo_continuum.types.kubernetes_cluster_role_update.redact_sensitive(
+            capo_continuum.types.kubernetes_cluster_role_update._redact_sensitive(
                 value["kubernetes_cluster_role"]
             )
         )

@@ -16,7 +16,7 @@ class CidrAuthorizationContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CidrAuthorizationContext) -> dict:
+def _serialize_aws_json_1_1(value: CidrAuthorizationContext) -> dict:
     out: dict = {}
     out["Message"] = value["message"]
     out["Signature"] = value["signature"]

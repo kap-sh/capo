@@ -13,14 +13,14 @@ ConstructProperties: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ConstructProperties) -> dict:
+def _serialize_json(input_to_serialize: ConstructProperties) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ConstructProperties:
+def _deserialize_json(data: dict) -> ConstructProperties:
     out: ConstructProperties = {}
     for key, value in data.items():
         if value is None:

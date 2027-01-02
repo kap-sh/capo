@@ -32,19 +32,19 @@ class AgenticRetrieveStreamRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgenticRetrieveStreamRequest) -> dict:
+def _serialize_cbor(value: AgenticRetrieveStreamRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     import capo_context.types.message_list
 
-    out["messages"] = capo_context.types.message_list.serialize_cbor(value["messages"])
+    out["messages"] = capo_context.types.message_list._serialize_cbor(value["messages"])
     if "session_id" in value:
         out["sessionId"] = value["session_id"]
     if "analysis_configuration" in value:
         import capo_context.types.analysis_configuration
 
         out["analysisConfiguration"] = (
-            capo_context.types.analysis_configuration.serialize_cbor(
+            capo_context.types.analysis_configuration._serialize_cbor(
                 value["analysis_configuration"]
             )
         )
@@ -52,19 +52,19 @@ def serialize_cbor(value: AgenticRetrieveStreamRequest) -> dict:
         import capo_context.types.stream_retrieval_configuration
 
         out["retrievalConfiguration"] = (
-            capo_context.types.stream_retrieval_configuration.serialize_cbor(
+            capo_context.types.stream_retrieval_configuration._serialize_cbor(
                 value["retrieval_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveStreamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_context.types.message_list
 
-        out["messages"] = capo_context.types.message_list.redact_sensitive(
+        out["messages"] = capo_context.types.message_list._redact_sensitive(
             value["messages"]
         )
     return out

@@ -42,13 +42,13 @@ class GaugeChartConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GaugeChartConfiguration) -> dict:
+def _serialize_json(value: GaugeChartConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.gauge_chart_field_wells
 
         out["FieldWells"] = (
-            capo_quicksight.types.gauge_chart_field_wells.serialize_json(
+            capo_quicksight.types.gauge_chart_field_wells._serialize_json(
                 value["field_wells"]
             )
         )
@@ -56,33 +56,33 @@ def serialize_json(value: GaugeChartConfiguration) -> dict:
         import capo_quicksight.types.gauge_chart_options
 
         out["GaugeChartOptions"] = (
-            capo_quicksight.types.gauge_chart_options.serialize_json(
+            capo_quicksight.types.gauge_chart_options._serialize_json(
                 value["gauge_chart_options"]
             )
         )
     if "data_labels" in value:
         import capo_quicksight.types.data_label_options
 
-        out["DataLabels"] = capo_quicksight.types.data_label_options.serialize_json(
+        out["DataLabels"] = capo_quicksight.types.data_label_options._serialize_json(
             value["data_labels"]
         )
     if "tooltip_options" in value:
         import capo_quicksight.types.tooltip_options
 
-        out["TooltipOptions"] = capo_quicksight.types.tooltip_options.serialize_json(
+        out["TooltipOptions"] = capo_quicksight.types.tooltip_options._serialize_json(
             value["tooltip_options"]
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["VisualPalette"] = capo_quicksight.types.visual_palette.serialize_json(
+        out["VisualPalette"] = capo_quicksight.types.visual_palette._serialize_json(
             value["visual_palette"]
         )
     if "color_configuration" in value:
         import capo_quicksight.types.gauge_chart_color_configuration
 
         out["ColorConfiguration"] = (
-            capo_quicksight.types.gauge_chart_color_configuration.serialize_json(
+            capo_quicksight.types.gauge_chart_color_configuration._serialize_json(
                 value["color_configuration"]
             )
         )
@@ -90,20 +90,20 @@ def serialize_json(value: GaugeChartConfiguration) -> dict:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GaugeChartConfiguration:
+def _deserialize_json(data: dict) -> GaugeChartConfiguration:
     out: GaugeChartConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.gauge_chart_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.gauge_chart_field_wells.deserialize_json(
+            capo_quicksight.types.gauge_chart_field_wells._deserialize_json(
                 data["FieldWells"]
             )
         )
@@ -111,33 +111,35 @@ def deserialize_json(data: dict) -> GaugeChartConfiguration:
         import capo_quicksight.types.gauge_chart_options
 
         out["gauge_chart_options"] = (
-            capo_quicksight.types.gauge_chart_options.deserialize_json(
+            capo_quicksight.types.gauge_chart_options._deserialize_json(
                 data["GaugeChartOptions"]
             )
         )
     if data.get("DataLabels") is not None:
         import capo_quicksight.types.data_label_options
 
-        out["data_labels"] = capo_quicksight.types.data_label_options.deserialize_json(
+        out["data_labels"] = capo_quicksight.types.data_label_options._deserialize_json(
             data["DataLabels"]
         )
     if data.get("TooltipOptions") is not None:
         import capo_quicksight.types.tooltip_options
 
-        out["tooltip_options"] = capo_quicksight.types.tooltip_options.deserialize_json(
-            data["TooltipOptions"]
+        out["tooltip_options"] = (
+            capo_quicksight.types.tooltip_options._deserialize_json(
+                data["TooltipOptions"]
+            )
         )
     if data.get("VisualPalette") is not None:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.deserialize_json(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._deserialize_json(
             data["VisualPalette"]
         )
     if data.get("ColorConfiguration") is not None:
         import capo_quicksight.types.gauge_chart_color_configuration
 
         out["color_configuration"] = (
-            capo_quicksight.types.gauge_chart_color_configuration.deserialize_json(
+            capo_quicksight.types.gauge_chart_color_configuration._deserialize_json(
                 data["ColorConfiguration"]
             )
         )
@@ -145,20 +147,20 @@ def deserialize_json(data: dict) -> GaugeChartConfiguration:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GaugeChartConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GaugeChartConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.gauge_chart_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.gauge_chart_field_wells.redact_sensitive(
+            capo_quicksight.types.gauge_chart_field_wells._redact_sensitive(
                 value["field_wells"]
             )
         )
@@ -166,20 +168,20 @@ def redact_sensitive(value: GaugeChartConfiguration) -> dict[str, Any]:
         import capo_quicksight.types.gauge_chart_options
 
         out["gauge_chart_options"] = (
-            capo_quicksight.types.gauge_chart_options.redact_sensitive(
+            capo_quicksight.types.gauge_chart_options._redact_sensitive(
                 value["gauge_chart_options"]
             )
         )
     if "data_labels" in value:
         import capo_quicksight.types.data_label_options
 
-        out["data_labels"] = capo_quicksight.types.data_label_options.redact_sensitive(
+        out["data_labels"] = capo_quicksight.types.data_label_options._redact_sensitive(
             value["data_labels"]
         )
     if "visual_palette" in value:
         import capo_quicksight.types.visual_palette
 
-        out["visual_palette"] = capo_quicksight.types.visual_palette.redact_sensitive(
+        out["visual_palette"] = capo_quicksight.types.visual_palette._redact_sensitive(
             value["visual_palette"]
         )
     return out

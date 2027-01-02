@@ -17,7 +17,7 @@ class CreateAliasRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAliasRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAliasRequest) -> dict:
     out: dict = {}
     out["AliasName"] = value["alias_name"]
     out["TargetKeyId"] = value["target_key_id"]

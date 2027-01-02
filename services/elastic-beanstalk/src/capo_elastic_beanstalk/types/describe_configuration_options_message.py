@@ -39,7 +39,7 @@ class DescribeConfigurationOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeConfigurationOptionsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -60,6 +60,6 @@ def serialize_query(
     if "options" in value:
         import capo_elastic_beanstalk.types.options_specifier_list
 
-        capo_elastic_beanstalk.types.options_specifier_list.serialize_query(
+        capo_elastic_beanstalk.types.options_specifier_list._serialize_query(
             value["options"], pairs, f"{key_prefix}Options"
         )

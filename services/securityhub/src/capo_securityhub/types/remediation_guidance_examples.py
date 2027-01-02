@@ -30,7 +30,7 @@ class RemediationGuidanceExamples(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationGuidanceExamples:
+def _deserialize_json(data: dict) -> RemediationGuidanceExamples:
     out: RemediationGuidanceExamples = {}  # type: ignore[typeddict-item]
     if data.get("AwsCli") is not None:
         out["aws_cli"] = data["AwsCli"]

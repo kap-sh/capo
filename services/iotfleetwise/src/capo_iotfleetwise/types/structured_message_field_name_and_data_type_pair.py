@@ -17,18 +17,20 @@ class StructuredMessageFieldNameAndDataTypePair(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StructuredMessageFieldNameAndDataTypePair) -> dict:
+def _serialize_aws_json_1_0(value: StructuredMessageFieldNameAndDataTypePair) -> dict:
     out: dict = {}
     out["fieldName"] = value["field_name"]
     import capo_iotfleetwise.types.structured_message
 
-    out["dataType"] = capo_iotfleetwise.types.structured_message.serialize_aws_json_1_0(
-        value["data_type"]
+    out["dataType"] = (
+        capo_iotfleetwise.types.structured_message._serialize_aws_json_1_0(
+            value["data_type"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StructuredMessageFieldNameAndDataTypePair:
+def _deserialize_aws_json_1_0(data: dict) -> StructuredMessageFieldNameAndDataTypePair:
     out: StructuredMessageFieldNameAndDataTypePair = {}  # type: ignore[typeddict-item]
     if data.get("fieldName") is not None:
         out["field_name"] = data["fieldName"]
@@ -38,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> StructuredMessageFieldNameAndDataTyp
         import capo_iotfleetwise.types.structured_message
 
         out["data_type"] = (
-            capo_iotfleetwise.types.structured_message.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.structured_message._deserialize_aws_json_1_0(
                 data["dataType"]
             )
         )

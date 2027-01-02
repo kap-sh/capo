@@ -14,12 +14,12 @@ class EtcdPlacementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EtcdPlacementResponse:
+def _deserialize_json(data: dict) -> EtcdPlacementResponse:
     out: EtcdPlacementResponse = {}  # type: ignore[typeddict-item]
     if data.get("spreadLevel") is not None:
         import capo_eks.types.spread_level
 
-        out["spread_level"] = capo_eks.types.spread_level.deserialize_json(
+        out["spread_level"] = capo_eks.types.spread_level._deserialize_json(
             data["spreadLevel"]
         )
     return out

@@ -49,7 +49,7 @@ class CreateAIPromptRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAIPromptRequest) -> dict:
+def _serialize_json(value: CreateAIPromptRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -58,7 +58,7 @@ def serialize_json(value: CreateAIPromptRequest) -> dict:
     import capo_qconnect.types.ai_prompt_template_configuration
 
     out["templateConfiguration"] = (
-        capo_qconnect.types.ai_prompt_template_configuration.serialize_json(
+        capo_qconnect.types.ai_prompt_template_configuration._serialize_json(
             value["template_configuration"]
         )
     )
@@ -69,27 +69,27 @@ def serialize_json(value: CreateAIPromptRequest) -> dict:
     if "tags" in value:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qconnect.types.tags._serialize_json(value["tags"])
     if "description" in value:
         out["description"] = value["description"]
     if "inference_configuration" in value:
         import capo_qconnect.types.ai_prompt_inference_configuration
 
         out["inferenceConfiguration"] = (
-            capo_qconnect.types.ai_prompt_inference_configuration.serialize_json(
+            capo_qconnect.types.ai_prompt_inference_configuration._serialize_json(
                 value["inference_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAIPromptRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAIPromptRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_configuration" in value:
         import capo_qconnect.types.ai_prompt_template_configuration
 
         out["template_configuration"] = (
-            capo_qconnect.types.ai_prompt_template_configuration.redact_sensitive(
+            capo_qconnect.types.ai_prompt_template_configuration._redact_sensitive(
                 value["template_configuration"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: CreateAIPromptRequest) -> dict[str, Any]:
         import capo_qconnect.types.ai_prompt_inference_configuration
 
         out["inference_configuration"] = (
-            capo_qconnect.types.ai_prompt_inference_configuration.redact_sensitive(
+            capo_qconnect.types.ai_prompt_inference_configuration._redact_sensitive(
                 value["inference_configuration"]
             )
         )

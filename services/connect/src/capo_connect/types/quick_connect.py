@@ -39,7 +39,7 @@ class QuickConnect(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickConnect:
+def _deserialize_json(data: dict) -> QuickConnect:
     out: QuickConnect = {}  # type: ignore[typeddict-item]
     if data.get("QuickConnectARN") is not None:
         out["quick_connect_arn"] = data["QuickConnectARN"]
@@ -53,18 +53,18 @@ def deserialize_json(data: dict) -> QuickConnect:
         import capo_connect.types.quick_connect_config
 
         out["quick_connect_config"] = (
-            capo_connect.types.quick_connect_config.deserialize_json(
+            capo_connect.types.quick_connect_config._deserialize_json(
                 data["QuickConnectConfig"]
             )
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

@@ -11,5 +11,5 @@ QueueFleetAssociationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QueueFleetAssociationStatus:
+def _deserialize_json(data: str) -> QueueFleetAssociationStatus:
     return cast(QueueFleetAssociationStatus, data)

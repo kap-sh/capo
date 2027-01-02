@@ -21,7 +21,7 @@ ParticipatingResourceID: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParticipatingResourceID:
+def _deserialize_json(data: dict) -> ParticipatingResourceID:
     if data.get("sourceNetworkID") is not None:
         return {"sourceNetworkID": data["sourceNetworkID"]}
     else:

@@ -27,7 +27,7 @@ class SearchUsersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchUsersRequest) -> dict:
+def _serialize_json(value: SearchUsersRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "next_token" in value:
@@ -37,13 +37,13 @@ def serialize_json(value: SearchUsersRequest) -> dict:
     if "search_filter" in value:
         import capo_connect.types.user_search_filter
 
-        out["SearchFilter"] = capo_connect.types.user_search_filter.serialize_json(
+        out["SearchFilter"] = capo_connect.types.user_search_filter._serialize_json(
             value["search_filter"]
         )
     if "search_criteria" in value:
         import capo_connect.types.user_search_criteria
 
-        out["SearchCriteria"] = capo_connect.types.user_search_criteria.serialize_json(
+        out["SearchCriteria"] = capo_connect.types.user_search_criteria._serialize_json(
             value["search_criteria"]
         )
     return out

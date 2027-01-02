@@ -22,7 +22,7 @@ class StartContentUploadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartContentUploadRequest) -> dict:
+def _serialize_json(value: StartContentUploadRequest) -> dict:
     out: dict = {}
     out["contentType"] = value["content_type"]
     if "presigned_url_time_to_live" in value:

@@ -14,6 +14,6 @@ class GetGlobalResolverInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGlobalResolverInput) -> dict:
+def _serialize_json(value: GetGlobalResolverInput) -> dict:
     out: dict = {}
     return out

@@ -17,18 +17,18 @@ class FindingAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingAction:
+def _deserialize_json(data: dict) -> FindingAction:
     out: FindingAction = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         import capo_macie2.types.finding_action_type
 
-        out["action_type"] = capo_macie2.types.finding_action_type.deserialize_json(
+        out["action_type"] = capo_macie2.types.finding_action_type._deserialize_json(
             data["actionType"]
         )
     if data.get("apiCallDetails") is not None:
         import capo_macie2.types.api_call_details
 
-        out["api_call_details"] = capo_macie2.types.api_call_details.deserialize_json(
+        out["api_call_details"] = capo_macie2.types.api_call_details._deserialize_json(
             data["apiCallDetails"]
         )
     return out

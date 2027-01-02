@@ -15,13 +15,13 @@ class CopySnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CopySnapshotResult:
+def _deserialize_query(el: Element) -> CopySnapshotResult:
     out: CopySnapshotResult = {}  # type: ignore[typeddict-item]
     child_snapshot = el.find("Snapshot")
     if child_snapshot is not None:
         import capo_elasticache.types.snapshot
 
-        out["snapshot"] = capo_elasticache.types.snapshot.deserialize_query(
+        out["snapshot"] = capo_elasticache.types.snapshot._deserialize_query(
             child_snapshot
         )
     return out

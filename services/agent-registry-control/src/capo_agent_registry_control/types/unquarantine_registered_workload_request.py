@@ -19,6 +19,6 @@ class UnquarantineRegisteredWorkloadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnquarantineRegisteredWorkloadRequest) -> dict:
+def _serialize_json(value: UnquarantineRegisteredWorkloadRequest) -> dict:
     out: dict = {}
     return out

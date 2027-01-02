@@ -16,7 +16,7 @@ class ParentHoursOfOperationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParentHoursOfOperationConfig) -> dict:
+def _serialize_json(value: ParentHoursOfOperationConfig) -> dict:
     out: dict = {}
     if "hours_of_operation_id" in value:
         out["HoursOfOperationId"] = value["hours_of_operation_id"]

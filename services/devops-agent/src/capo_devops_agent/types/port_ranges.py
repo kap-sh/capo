@@ -9,5 +9,5 @@ PortRanges: TypeAlias = list["capo_devops_agent.types.port_range.PortRange"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortRanges) -> list:
+def _serialize_json(value: PortRanges) -> list:
     return list(value)

@@ -17,13 +17,13 @@ class ListHypervisorsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListHypervisorsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListHypervisorsOutput:
     out: ListHypervisorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hypervisors") is not None:
         import capo_backup_gateway.types.hypervisors
 
         out["hypervisors"] = (
-            capo_backup_gateway.types.hypervisors.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.hypervisors._deserialize_aws_json_1_0(
                 data["Hypervisors"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListHypervisorsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListHypervisorsOutput:
+def _deserialize_cbor(data: dict) -> ListHypervisorsOutput:
     out: ListHypervisorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Hypervisors") is not None:
         import capo_backup_gateway.types.hypervisors
 
-        out["hypervisors"] = capo_backup_gateway.types.hypervisors.deserialize_cbor(
+        out["hypervisors"] = capo_backup_gateway.types.hypervisors._deserialize_cbor(
             data["Hypervisors"]
         )
     if data.get("NextToken") is not None:

@@ -20,18 +20,18 @@ class ExcelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExcelOptions) -> dict:
+def _serialize_json(value: ExcelOptions) -> dict:
     out: dict = {}
     if "sheet_names" in value:
         import capo_databrew.types.sheet_name_list
 
-        out["SheetNames"] = capo_databrew.types.sheet_name_list.serialize_json(
+        out["SheetNames"] = capo_databrew.types.sheet_name_list._serialize_json(
             value["sheet_names"]
         )
     if "sheet_indexes" in value:
         import capo_databrew.types.sheet_index_list
 
-        out["SheetIndexes"] = capo_databrew.types.sheet_index_list.serialize_json(
+        out["SheetIndexes"] = capo_databrew.types.sheet_index_list._serialize_json(
             value["sheet_indexes"]
         )
     if "header_row" in value:
@@ -39,18 +39,18 @@ def serialize_json(value: ExcelOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ExcelOptions:
+def _deserialize_json(data: dict) -> ExcelOptions:
     out: ExcelOptions = {}  # type: ignore[typeddict-item]
     if data.get("SheetNames") is not None:
         import capo_databrew.types.sheet_name_list
 
-        out["sheet_names"] = capo_databrew.types.sheet_name_list.deserialize_json(
+        out["sheet_names"] = capo_databrew.types.sheet_name_list._deserialize_json(
             data["SheetNames"]
         )
     if data.get("SheetIndexes") is not None:
         import capo_databrew.types.sheet_index_list
 
-        out["sheet_indexes"] = capo_databrew.types.sheet_index_list.deserialize_json(
+        out["sheet_indexes"] = capo_databrew.types.sheet_index_list._deserialize_json(
             data["SheetIndexes"]
         )
     if data.get("HeaderRow") is not None:

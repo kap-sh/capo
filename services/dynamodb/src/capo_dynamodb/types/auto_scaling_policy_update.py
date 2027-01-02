@@ -19,14 +19,14 @@ class AutoScalingPolicyUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AutoScalingPolicyUpdate) -> dict:
+def _serialize_aws_json_1_0(value: AutoScalingPolicyUpdate) -> dict:
     out: dict = {}
     if "policy_name" in value:
         out["PolicyName"] = value["policy_name"]
     import capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_update
 
     out["TargetTrackingScalingPolicyConfiguration"] = (
-        capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_update.serialize_aws_json_1_0(
+        capo_dynamodb.types.auto_scaling_target_tracking_scaling_policy_configuration_update._serialize_aws_json_1_0(
             value["target_tracking_scaling_policy_configuration"]
         )
     )

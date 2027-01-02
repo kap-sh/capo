@@ -13,12 +13,12 @@ class UpdateReservationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateReservationResponse:
+def _deserialize_json(data: dict) -> UpdateReservationResponse:
     out: UpdateReservationResponse = {}  # type: ignore[typeddict-item]
     if data.get("reservation") is not None:
         import capo_medialive.types.reservation
 
-        out["reservation"] = capo_medialive.types.reservation.deserialize_json(
+        out["reservation"] = capo_medialive.types.reservation._deserialize_json(
             data["reservation"]
         )
     return out

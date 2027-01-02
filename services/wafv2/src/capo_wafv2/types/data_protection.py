@@ -24,16 +24,16 @@ class DataProtection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProtection) -> dict:
+def _serialize_aws_json_1_1(value: DataProtection) -> dict:
     out: dict = {}
     import capo_wafv2.types.field_to_protect
 
-    out["Field"] = capo_wafv2.types.field_to_protect.serialize_aws_json_1_1(
+    out["Field"] = capo_wafv2.types.field_to_protect._serialize_aws_json_1_1(
         value["field"]
     )
     import capo_wafv2.types.data_protection_action
 
-    out["Action"] = capo_wafv2.types.data_protection_action.serialize_aws_json_1_1(
+    out["Action"] = capo_wafv2.types.data_protection_action._serialize_aws_json_1_1(
         value["action"]
     )
     out["ExcludeRuleMatchDetails"] = value.get("exclude_rule_match_details", False)
@@ -41,12 +41,12 @@ def serialize_aws_json_1_1(value: DataProtection) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataProtection:
+def _deserialize_aws_json_1_1(data: dict) -> DataProtection:
     out: DataProtection = {}  # type: ignore[typeddict-item]
     if data.get("Field") is not None:
         import capo_wafv2.types.field_to_protect
 
-        out["field"] = capo_wafv2.types.field_to_protect.deserialize_aws_json_1_1(
+        out["field"] = capo_wafv2.types.field_to_protect._deserialize_aws_json_1_1(
             data["Field"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataProtection:
         import capo_wafv2.types.data_protection_action
 
         out["action"] = (
-            capo_wafv2.types.data_protection_action.deserialize_aws_json_1_1(
+            capo_wafv2.types.data_protection_action._deserialize_aws_json_1_1(
                 data["Action"]
             )
         )

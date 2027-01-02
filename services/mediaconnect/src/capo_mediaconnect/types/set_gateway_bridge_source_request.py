@@ -18,7 +18,7 @@ class SetGatewayBridgeSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetGatewayBridgeSourceRequest) -> dict:
+def _serialize_json(value: SetGatewayBridgeSourceRequest) -> dict:
     out: dict = {}
     if "bridge_arn" in value:
         out["bridgeArn"] = value["bridge_arn"]
@@ -26,7 +26,7 @@ def serialize_json(value: SetGatewayBridgeSourceRequest) -> dict:
         import capo_mediaconnect.types.vpc_interface_attachment
 
         out["vpcInterfaceAttachment"] = (
-            capo_mediaconnect.types.vpc_interface_attachment.serialize_json(
+            capo_mediaconnect.types.vpc_interface_attachment._serialize_json(
                 value["vpc_interface_attachment"]
             )
         )

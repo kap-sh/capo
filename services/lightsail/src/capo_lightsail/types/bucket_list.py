@@ -9,12 +9,12 @@ BucketList: TypeAlias = list["capo_lightsail.types.bucket.Bucket"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BucketList:
+def _deserialize_aws_json_1_1(data: list) -> BucketList:
     import capo_lightsail.types.bucket
 
     out: BucketList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.bucket.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.bucket._deserialize_aws_json_1_1(item))
     return out

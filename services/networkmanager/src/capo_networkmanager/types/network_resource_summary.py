@@ -34,7 +34,7 @@ class NetworkResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkResourceSummary:
+def _deserialize_json(data: dict) -> NetworkResourceSummary:
     out: NetworkResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("RegisteredGatewayArn") is not None:
         out["registered_gateway_arn"] = data["RegisteredGatewayArn"]

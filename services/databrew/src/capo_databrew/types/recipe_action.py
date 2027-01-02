@@ -17,19 +17,19 @@ class RecipeAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipeAction) -> dict:
+def _serialize_json(value: RecipeAction) -> dict:
     out: dict = {}
     out["Operation"] = value["operation"]
     if "parameters" in value:
         import capo_databrew.types.parameter_map
 
-        out["Parameters"] = capo_databrew.types.parameter_map.serialize_json(
+        out["Parameters"] = capo_databrew.types.parameter_map._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RecipeAction:
+def _deserialize_json(data: dict) -> RecipeAction:
     out: RecipeAction = {}  # type: ignore[typeddict-item]
     if data.get("Operation") is not None:
         out["operation"] = data["Operation"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RecipeAction:
     if data.get("Parameters") is not None:
         import capo_databrew.types.parameter_map
 
-        out["parameters"] = capo_databrew.types.parameter_map.deserialize_json(
+        out["parameters"] = capo_databrew.types.parameter_map._deserialize_json(
             data["Parameters"]
         )
     return out

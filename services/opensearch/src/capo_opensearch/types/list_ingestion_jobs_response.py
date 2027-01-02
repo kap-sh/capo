@@ -19,13 +19,13 @@ class ListIngestionJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIngestionJobsResponse:
+def _deserialize_json(data: dict) -> ListIngestionJobsResponse:
     out: ListIngestionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IngestionJobSummaries") is not None:
         import capo_opensearch.types.ingestion_job_summaries
 
         out["ingestion_job_summaries"] = (
-            capo_opensearch.types.ingestion_job_summaries.deserialize_json(
+            capo_opensearch.types.ingestion_job_summaries._deserialize_json(
                 data["IngestionJobSummaries"]
             )
         )

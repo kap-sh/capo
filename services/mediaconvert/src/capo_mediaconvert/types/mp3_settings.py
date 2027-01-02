@@ -36,7 +36,7 @@ class Mp3Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp3Settings) -> dict:
+def _serialize_json(value: Mp3Settings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = value["bitrate"]
@@ -46,7 +46,7 @@ def serialize_json(value: Mp3Settings) -> dict:
         import capo_mediaconvert.types.mp3_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_mediaconvert.types.mp3_rate_control_mode.serialize_json(
+            capo_mediaconvert.types.mp3_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: Mp3Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Mp3Settings:
+def _deserialize_json(data: dict) -> Mp3Settings:
     out: Mp3Settings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = data["bitrate"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> Mp3Settings:
         import capo_mediaconvert.types.mp3_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_mediaconvert.types.mp3_rate_control_mode.deserialize_json(
+            capo_mediaconvert.types.mp3_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )

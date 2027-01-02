@@ -17,12 +17,12 @@ class StorageMinimumTimeToLive(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StorageMinimumTimeToLive) -> dict:
+def _serialize_aws_json_1_0(value: StorageMinimumTimeToLive) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.storage_minimum_time_to_live_unit
 
     out["unit"] = (
-        capo_iotfleetwise.types.storage_minimum_time_to_live_unit.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.storage_minimum_time_to_live_unit._serialize_aws_json_1_0(
             value["unit"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_0(value: StorageMinimumTimeToLive) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StorageMinimumTimeToLive:
+def _deserialize_aws_json_1_0(data: dict) -> StorageMinimumTimeToLive:
     out: StorageMinimumTimeToLive = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         import capo_iotfleetwise.types.storage_minimum_time_to_live_unit
 
         out["unit"] = (
-            capo_iotfleetwise.types.storage_minimum_time_to_live_unit.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.storage_minimum_time_to_live_unit._deserialize_aws_json_1_0(
                 data["unit"]
             )
         )

@@ -14,11 +14,13 @@ class ManagedTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedTemplate) -> dict:
+def _serialize_json(value: ManagedTemplate) -> dict:
     out: dict = {}
     import capo_connecthealth.types.managed_note_template
 
-    out["templateType"] = capo_connecthealth.types.managed_note_template.serialize_json(
-        value["template_type"]
+    out["templateType"] = (
+        capo_connecthealth.types.managed_note_template._serialize_json(
+            value["template_type"]
+        )
     )
     return out

@@ -231,7 +231,7 @@ class AsyncSSMIncidentsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSSMIncidentsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -305,7 +305,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetIncidentFindings")
         )
         input_: capo_ssm_incidents.types.batch_get_incident_findings_input.BatchGetIncidentFindingsInput = {
@@ -363,7 +363,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicationSet")
         )
         input_: capo_ssm_incidents.types.create_replication_set_input.CreateReplicationSetInput = {
@@ -447,7 +447,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResponsePlan")
         )
         input_: capo_ssm_incidents.types.create_response_plan_input.CreateResponsePlanInput = {
@@ -528,7 +528,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTimelineEvent")
         )
         input_: capo_ssm_incidents.types.create_timeline_event_input.CreateTimelineEventInput = {
@@ -585,7 +585,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIncidentRecord")
         )
         input_: capo_ssm_incidents.types.delete_incident_record_input.DeleteIncidentRecordInput = {
@@ -635,7 +635,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationSet")
         )
         input_: capo_ssm_incidents.types.delete_replication_set_input.DeleteReplicationSetInput = {
@@ -687,7 +687,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_ssm_incidents.types.delete_resource_policy_input.DeleteResourcePolicyInput = {
@@ -739,7 +739,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResponsePlan")
         )
         input_: capo_ssm_incidents.types.delete_response_plan_input.DeleteResponsePlanInput = {
@@ -790,7 +790,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTimelineEvent")
         )
         input_: capo_ssm_incidents.types.delete_timeline_event_input.DeleteTimelineEventInput = {
@@ -841,7 +841,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIncidentRecord")
         )
         input_: capo_ssm_incidents.types.get_incident_record_input.GetIncidentRecordInput = {
@@ -891,7 +891,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReplicationSet")
         )
         input_: capo_ssm_incidents.types.get_replication_set_input.GetReplicationSetInput = {
@@ -1075,7 +1075,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicies")
         )
         input_: capo_ssm_incidents.types.get_resource_policies_input.GetResourcePoliciesInput = {
@@ -1153,7 +1153,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResponsePlan")
         )
         input_: capo_ssm_incidents.types.get_response_plan_input.GetResponsePlanInput = {
@@ -1205,7 +1205,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTimelineEvent")
         )
         input_: capo_ssm_incidents.types.get_timeline_event_input.GetTimelineEventInput = {
@@ -1260,7 +1260,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIncidentFindings")
         )
         input_: capo_ssm_incidents.types.list_incident_findings_input.ListIncidentFindingsInput = {
@@ -1341,7 +1341,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIncidentRecords")
         )
         input_: capo_ssm_incidents.types.list_incident_records_input.ListIncidentRecordsInput = {}
@@ -1422,7 +1422,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRelatedItems")
         )
         input_: capo_ssm_incidents.types.list_related_items_input.ListRelatedItemsInput = {
@@ -1501,7 +1501,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReplicationSets")
         )
         input_: capo_ssm_incidents.types.list_replication_sets_input.ListReplicationSetsInput = {}
@@ -1576,7 +1576,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResponsePlans")
         )
         input_: capo_ssm_incidents.types.list_response_plans_input.ListResponsePlansInput = {}
@@ -1650,7 +1650,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ssm_incidents.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1713,7 +1713,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTimelineEvents")
         )
         input_: capo_ssm_incidents.types.list_timeline_events_input.ListTimelineEventsInput = {
@@ -1807,7 +1807,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_ssm_incidents.types.put_resource_policy_input.PutResourcePolicyInput = {
@@ -1875,7 +1875,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartIncident")
         )
         input_: capo_ssm_incidents.types.start_incident_input.StartIncidentInput = {
@@ -1940,7 +1940,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ssm_incidents.types.tag_resource_request.TagResourceRequest = {
@@ -1994,7 +1994,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ssm_incidents.types.untag_resource_request.UntagResourceRequest = {
@@ -2051,7 +2051,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeletionProtection")
         )
         input_: capo_ssm_incidents.types.update_deletion_protection_input.UpdateDeletionProtectionInput = {
@@ -2130,7 +2130,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIncidentRecord")
         )
         input_: capo_ssm_incidents.types.update_incident_record_input.UpdateIncidentRecordInput = {
@@ -2204,7 +2204,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRelatedItems")
         )
         input_: capo_ssm_incidents.types.update_related_items_input.UpdateRelatedItemsInput = {
@@ -2265,7 +2265,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReplicationSet")
         )
         input_: capo_ssm_incidents.types.update_replication_set_input.UpdateReplicationSetInput = {
@@ -2368,7 +2368,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResponsePlan")
         )
         input_: capo_ssm_incidents.types.update_response_plan_input.UpdateResponsePlanInput = {
@@ -2464,7 +2464,7 @@ class AsyncSSMIncidentsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTimelineEvent")
         )
         input_: capo_ssm_incidents.types.update_timeline_event_input.UpdateTimelineEventInput = {

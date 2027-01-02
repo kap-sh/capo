@@ -24,7 +24,7 @@ class DocumentAttributeTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentAttributeTarget) -> dict:
+def _serialize_aws_json_1_1(value: DocumentAttributeTarget) -> dict:
     out: dict = {}
     if "target_document_attribute_key" in value:
         out["TargetDocumentAttributeKey"] = value["target_document_attribute_key"]
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: DocumentAttributeTarget) -> dict:
         import capo_kendra.types.document_attribute_value
 
         out["TargetDocumentAttributeValue"] = (
-            capo_kendra.types.document_attribute_value.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value._serialize_aws_json_1_1(
                 value["target_document_attribute_value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeTarget:
+def _deserialize_aws_json_1_1(data: dict) -> DocumentAttributeTarget:
     out: DocumentAttributeTarget = {}  # type: ignore[typeddict-item]
     if data.get("TargetDocumentAttributeKey") is not None:
         out["target_document_attribute_key"] = data["TargetDocumentAttributeKey"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DocumentAttributeTarget:
         import capo_kendra.types.document_attribute_value
 
         out["target_document_attribute_value"] = (
-            capo_kendra.types.document_attribute_value.deserialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_value._deserialize_aws_json_1_1(
                 data["TargetDocumentAttributeValue"]
             )
         )

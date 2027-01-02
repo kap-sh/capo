@@ -22,51 +22,51 @@ class PathOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathOptions) -> dict:
+def _serialize_json(value: PathOptions) -> dict:
     out: dict = {}
     if "last_modified_date_condition" in value:
         import capo_databrew.types.filter_expression
 
         out["LastModifiedDateCondition"] = (
-            capo_databrew.types.filter_expression.serialize_json(
+            capo_databrew.types.filter_expression._serialize_json(
                 value["last_modified_date_condition"]
             )
         )
     if "files_limit" in value:
         import capo_databrew.types.files_limit
 
-        out["FilesLimit"] = capo_databrew.types.files_limit.serialize_json(
+        out["FilesLimit"] = capo_databrew.types.files_limit._serialize_json(
             value["files_limit"]
         )
     if "parameters" in value:
         import capo_databrew.types.path_parameters_map
 
-        out["Parameters"] = capo_databrew.types.path_parameters_map.serialize_json(
+        out["Parameters"] = capo_databrew.types.path_parameters_map._serialize_json(
             value["parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PathOptions:
+def _deserialize_json(data: dict) -> PathOptions:
     out: PathOptions = {}  # type: ignore[typeddict-item]
     if data.get("LastModifiedDateCondition") is not None:
         import capo_databrew.types.filter_expression
 
         out["last_modified_date_condition"] = (
-            capo_databrew.types.filter_expression.deserialize_json(
+            capo_databrew.types.filter_expression._deserialize_json(
                 data["LastModifiedDateCondition"]
             )
         )
     if data.get("FilesLimit") is not None:
         import capo_databrew.types.files_limit
 
-        out["files_limit"] = capo_databrew.types.files_limit.deserialize_json(
+        out["files_limit"] = capo_databrew.types.files_limit._deserialize_json(
             data["FilesLimit"]
         )
     if data.get("Parameters") is not None:
         import capo_databrew.types.path_parameters_map
 
-        out["parameters"] = capo_databrew.types.path_parameters_map.deserialize_json(
+        out["parameters"] = capo_databrew.types.path_parameters_map._deserialize_json(
             data["Parameters"]
         )
     return out

@@ -50,7 +50,7 @@ class SchemaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SchemaSummary:
+def _deserialize_json(data: dict) -> SchemaSummary:
     out: SchemaSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> SchemaSummary:
     if data.get("type") is not None:
         import capo_cleanrooms.types.schema_type
 
-        out["type"] = capo_cleanrooms.types.schema_type.deserialize_json(data["type"])
+        out["type"] = capo_cleanrooms.types.schema_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> SchemaSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> SchemaSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> SchemaSummary:
         import capo_cleanrooms.types.analysis_rule_type_list
 
         out["analysis_rule_types"] = (
-            capo_cleanrooms.types.analysis_rule_type_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_type_list._deserialize_json(
                 data["analysisRuleTypes"]
             )
         )
@@ -113,8 +113,10 @@ def deserialize_json(data: dict) -> SchemaSummary:
     if data.get("analysisMethod") is not None:
         import capo_cleanrooms.types.analysis_method
 
-        out["analysis_method"] = capo_cleanrooms.types.analysis_method.deserialize_json(
-            data["analysisMethod"]
+        out["analysis_method"] = (
+            capo_cleanrooms.types.analysis_method._deserialize_json(
+                data["analysisMethod"]
+            )
         )
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -122,7 +124,7 @@ def deserialize_json(data: dict) -> SchemaSummary:
         import capo_cleanrooms.types.selected_analysis_methods
 
         out["selected_analysis_methods"] = (
-            capo_cleanrooms.types.selected_analysis_methods.deserialize_json(
+            capo_cleanrooms.types.selected_analysis_methods._deserialize_json(
                 data["selectedAnalysisMethods"]
             )
         )

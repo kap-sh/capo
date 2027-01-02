@@ -58,7 +58,7 @@ class CreateNamespaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNamespaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateNamespaceRequest) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     if "admin_username" in value:
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: CreateNamespaceRequest) -> dict:
         import capo_redshift_serverless.types.iam_role_arn_list
 
         out["iamRoles"] = (
-            capo_redshift_serverless.types.iam_role_arn_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.iam_role_arn_list._serialize_aws_json_1_1(
                 value["iam_roles"]
             )
         )
@@ -83,14 +83,14 @@ def serialize_aws_json_1_1(value: CreateNamespaceRequest) -> dict:
         import capo_redshift_serverless.types.log_export_list
 
         out["logExports"] = (
-            capo_redshift_serverless.types.log_export_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.log_export_list._serialize_aws_json_1_1(
                 value["log_exports"]
             )
         )
     if "tags" in value:
         import capo_redshift_serverless.types.tag_list
 
-        out["tags"] = capo_redshift_serverless.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_redshift_serverless.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "manage_admin_password" in value:
@@ -103,14 +103,14 @@ def serialize_aws_json_1_1(value: CreateNamespaceRequest) -> dict:
         import capo_redshift_serverless.types.identity_configuration
 
         out["identityConfiguration"] = (
-            capo_redshift_serverless.types.identity_configuration.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.identity_configuration._serialize_aws_json_1_1(
                 value["identity_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateNamespaceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNamespaceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin_username" in value:
         out["admin_username"] = "*** Sensitive Data Redacted ***"

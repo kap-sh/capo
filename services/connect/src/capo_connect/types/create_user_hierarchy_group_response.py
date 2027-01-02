@@ -19,7 +19,7 @@ class CreateUserHierarchyGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateUserHierarchyGroupResponse:
+def _deserialize_json(data: dict) -> CreateUserHierarchyGroupResponse:
     out: CreateUserHierarchyGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("HierarchyGroupId") is not None:
         out["hierarchy_group_id"] = data["HierarchyGroupId"]

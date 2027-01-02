@@ -8,6 +8,6 @@ class StopApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopApplicationResponse:
+def _deserialize_json(data: dict) -> StopApplicationResponse:
     out: StopApplicationResponse = {}  # type: ignore[typeddict-item]
     return out

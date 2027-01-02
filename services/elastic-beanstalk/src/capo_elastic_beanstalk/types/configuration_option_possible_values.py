@@ -13,14 +13,14 @@ ConfigurationOptionPossibleValues: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigurationOptionPossibleValues:
+def _deserialize_query(el: Element) -> ConfigurationOptionPossibleValues:
     out: ConfigurationOptionPossibleValues = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> ConfigurationOptionPossibleValues:
     out: ConfigurationOptionPossibleValues = []

@@ -16,7 +16,7 @@ class ReferenceMaterial(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReferenceMaterial:
+def _deserialize_cbor(data: dict) -> ReferenceMaterial:
     out: ReferenceMaterial = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

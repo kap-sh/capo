@@ -39,7 +39,7 @@ class Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Result:
+def _deserialize_json(data: dict) -> Result:
     out: Result = {}  # type: ignore[typeddict-item]
     if data.get("ResultId") is not None:
         out["result_id"] = data["ResultId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> Result:
         import capo_transcribe_streaming.types.alternative_list
 
         out["alternatives"] = (
-            capo_transcribe_streaming.types.alternative_list.deserialize_json(
+            capo_transcribe_streaming.types.alternative_list._deserialize_json(
                 data["Alternatives"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Result:
         import capo_transcribe_streaming.types.language_code
 
         out["language_code"] = (
-            capo_transcribe_streaming.types.language_code.deserialize_json(
+            capo_transcribe_streaming.types.language_code._deserialize_json(
                 data["LanguageCode"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Result:
         import capo_transcribe_streaming.types.language_identification
 
         out["language_identification"] = (
-            capo_transcribe_streaming.types.language_identification.deserialize_json(
+            capo_transcribe_streaming.types.language_identification._deserialize_json(
                 data["LanguageIdentification"]
             )
         )

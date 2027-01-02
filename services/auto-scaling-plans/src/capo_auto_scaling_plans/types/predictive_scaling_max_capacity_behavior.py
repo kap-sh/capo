@@ -10,9 +10,9 @@ PredictiveScalingMaxCapacityBehavior: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictiveScalingMaxCapacityBehavior) -> str:
+def _serialize_aws_json_1_1(value: PredictiveScalingMaxCapacityBehavior) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> PredictiveScalingMaxCapacityBehavior:
+def _deserialize_aws_json_1_1(data: str) -> PredictiveScalingMaxCapacityBehavior:
     return cast(PredictiveScalingMaxCapacityBehavior, data)

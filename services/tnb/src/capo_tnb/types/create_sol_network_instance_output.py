@@ -25,7 +25,7 @@ class CreateSolNetworkInstanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSolNetworkInstanceOutput:
+def _deserialize_json(data: dict) -> CreateSolNetworkInstanceOutput:
     out: CreateSolNetworkInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -46,11 +46,11 @@ def deserialize_json(data: dict) -> CreateSolNetworkInstanceOutput:
     if data.get("tags") is not None:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_tnb.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: CreateSolNetworkInstanceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSolNetworkInstanceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

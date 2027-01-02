@@ -19,6 +19,6 @@ class GetDatasetGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDatasetGenerationRequest) -> dict:
+def _serialize_json(value: GetDatasetGenerationRequest) -> dict:
     out: dict = {}
     return out

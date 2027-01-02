@@ -17,7 +17,7 @@ class HarnessTokenUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessTokenUsage:
+def _deserialize_json(data: dict) -> HarnessTokenUsage:
     out: HarnessTokenUsage = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:
         out["input_tokens"] = data["inputTokens"]

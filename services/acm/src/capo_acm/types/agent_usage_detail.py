@@ -28,12 +28,12 @@ AgentUsageDetail: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentUsageDetail:
+def _deserialize_aws_json_1_1(data: dict) -> AgentUsageDetail:
     if data.get("Discovery") is not None:
         import capo_acm.types.agent_discovery_detail
 
         return {
-            "Discovery": capo_acm.types.agent_discovery_detail.deserialize_aws_json_1_1(
+            "Discovery": capo_acm.types.agent_discovery_detail._deserialize_aws_json_1_1(
                 data["Discovery"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> AgentUsageDetail:
         import capo_acm.types.agent_automation_detail
 
         return {
-            "Automation": capo_acm.types.agent_automation_detail.deserialize_aws_json_1_1(
+            "Automation": capo_acm.types.agent_automation_detail._deserialize_aws_json_1_1(
                 data["Automation"]
             )
         }

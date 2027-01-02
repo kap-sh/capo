@@ -29,14 +29,14 @@ class DescribeRouterConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRouterConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRouterConfigurationResponse:
     out: DescribeRouterConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("customerRouterConfig") is not None:
         out["customer_router_config"] = data["customerRouterConfig"]
     if data.get("router") is not None:
         import capo_direct_connect.types.router_type
 
-        out["router"] = capo_direct_connect.types.router_type.deserialize_aws_json_1_1(
+        out["router"] = capo_direct_connect.types.router_type._deserialize_aws_json_1_1(
             data["router"]
         )
     if data.get("virtualInterfaceId") is not None:
@@ -47,14 +47,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRouterConfigurationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRouterConfigurationResponse:
+def _deserialize_cbor(data: dict) -> DescribeRouterConfigurationResponse:
     out: DescribeRouterConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("customerRouterConfig") is not None:
         out["customer_router_config"] = data["customerRouterConfig"]
     if data.get("router") is not None:
         import capo_direct_connect.types.router_type
 
-        out["router"] = capo_direct_connect.types.router_type.deserialize_cbor(
+        out["router"] = capo_direct_connect.types.router_type._deserialize_cbor(
             data["router"]
         )
     if data.get("virtualInterfaceId") is not None:

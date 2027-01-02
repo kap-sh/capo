@@ -19,13 +19,13 @@ class PricingUnit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PricingUnit:
+def _deserialize_json(data: dict) -> PricingUnit:
     out: PricingUnit = {}  # type: ignore[typeddict-item]
     if data.get("pricingUnitType") is not None:
         import capo_marketplace_discovery.types.pricing_unit_type
 
         out["pricing_unit_type"] = (
-            capo_marketplace_discovery.types.pricing_unit_type.deserialize_json(
+            capo_marketplace_discovery.types.pricing_unit_type._deserialize_json(
                 data["pricingUnitType"]
             )
         )

@@ -19,7 +19,7 @@ class DescribeLunaClientRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeLunaClientRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeLunaClientRequest) -> dict:
     out: dict = {}
     if "client_arn" in value:
         out["ClientArn"] = value["client_arn"]

@@ -19,19 +19,19 @@ class ResourceRequestStatusFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceRequestStatusFilter) -> dict:
+def _serialize_aws_json_1_0(value: ResourceRequestStatusFilter) -> dict:
     out: dict = {}
     if "operations" in value:
         import capo_cloudcontrol.types.operations
 
-        out["Operations"] = capo_cloudcontrol.types.operations.serialize_aws_json_1_0(
+        out["Operations"] = capo_cloudcontrol.types.operations._serialize_aws_json_1_0(
             value["operations"]
         )
     if "operation_statuses" in value:
         import capo_cloudcontrol.types.operation_statuses
 
         out["OperationStatuses"] = (
-            capo_cloudcontrol.types.operation_statuses.serialize_aws_json_1_0(
+            capo_cloudcontrol.types.operation_statuses._serialize_aws_json_1_0(
                 value["operation_statuses"]
             )
         )

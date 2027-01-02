@@ -16,7 +16,7 @@ class UnusedIamUserAccessKeyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnusedIamUserAccessKeyDetails:
+def _deserialize_json(data: dict) -> UnusedIamUserAccessKeyDetails:
     out: UnusedIamUserAccessKeyDetails = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyId") is not None:
         out["access_key_id"] = data["accessKeyId"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> UnusedIamUserAccessKeyDetails:
     if data.get("lastAccessed") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["last_accessed"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["last_accessed"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["lastAccessed"]
         )
     return out

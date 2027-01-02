@@ -21,7 +21,7 @@ class ThemeFooterLink(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThemeFooterLink) -> dict:
+def _serialize_aws_json_1_1(value: ThemeFooterLink) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ThemeFooterLink) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ThemeFooterLink:
+def _deserialize_aws_json_1_1(data: dict) -> ThemeFooterLink:
     out: ThemeFooterLink = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:
         out["display_name"] = data["DisplayName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ThemeFooterLink:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThemeFooterLink) -> dict:
+def _serialize_cbor(value: ThemeFooterLink) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["DisplayName"] = value["display_name"]
@@ -49,7 +49,7 @@ def serialize_cbor(value: ThemeFooterLink) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ThemeFooterLink:
+def _deserialize_cbor(data: dict) -> ThemeFooterLink:
     out: ThemeFooterLink = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:
         out["display_name"] = data["DisplayName"]

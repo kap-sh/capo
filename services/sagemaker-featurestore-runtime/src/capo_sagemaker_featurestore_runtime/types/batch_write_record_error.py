@@ -26,13 +26,13 @@ class BatchWriteRecordError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchWriteRecordError:
+def _deserialize_json(data: dict) -> BatchWriteRecordError:
     out: BatchWriteRecordError = {}  # type: ignore[typeddict-item]
     if data.get("Entry") is not None:
         import capo_sagemaker_featurestore_runtime.types.batch_write_record_entry
 
         out["entry"] = (
-            capo_sagemaker_featurestore_runtime.types.batch_write_record_entry.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_write_record_entry._deserialize_json(
                 data["Entry"]
             )
         )

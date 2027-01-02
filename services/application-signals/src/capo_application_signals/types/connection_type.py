@@ -9,5 +9,5 @@ ConnectionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConnectionType:
+def _deserialize_json(data: str) -> ConnectionType:
     return cast(ConnectionType, data)

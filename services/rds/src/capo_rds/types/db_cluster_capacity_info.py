@@ -27,7 +27,7 @@ class DBClusterCapacityInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterCapacityInfo:
+def _deserialize_query(el: Element) -> DBClusterCapacityInfo:
     out: DBClusterCapacityInfo = {}  # type: ignore[typeddict-item]
     child_db_cluster_identifier = el.find("DBClusterIdentifier")
     if child_db_cluster_identifier is not None:

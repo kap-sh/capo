@@ -19,13 +19,13 @@ class ListLabelingJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLabelingJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLabelingJobsResponse:
     out: ListLabelingJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LabelingJobSummaryList") is not None:
         import capo_sagemaker.types.labeling_job_summary_list
 
         out["labeling_job_summary_list"] = (
-            capo_sagemaker.types.labeling_job_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.labeling_job_summary_list._deserialize_aws_json_1_1(
                 data["LabelingJobSummaryList"]
             )
         )

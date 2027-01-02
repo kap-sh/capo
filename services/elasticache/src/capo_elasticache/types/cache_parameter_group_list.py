@@ -13,23 +13,23 @@ CacheParameterGroupList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheParameterGroupList:
+def _deserialize_query(el: Element) -> CacheParameterGroupList:
     import capo_elasticache.types.cache_parameter_group
 
     out: CacheParameterGroupList = []
     for child in el.findall("CacheParameterGroup"):
         out.append(
-            capo_elasticache.types.cache_parameter_group.deserialize_query(child)
+            capo_elasticache.types.cache_parameter_group._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CacheParameterGroupList:
+def _deserialize_query_flat(parent: Element, tag: str) -> CacheParameterGroupList:
     import capo_elasticache.types.cache_parameter_group
 
     out: CacheParameterGroupList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.cache_parameter_group.deserialize_query(child)
+            capo_elasticache.types.cache_parameter_group._deserialize_query(child)
         )
     return out

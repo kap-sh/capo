@@ -25,13 +25,13 @@ class GetAnomalySubscriptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAnomalySubscriptionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAnomalySubscriptionsRequest) -> dict:
     out: dict = {}
     if "subscription_arn_list" in value:
         import capo_cost_explorer.types.values
 
         out["SubscriptionArnList"] = (
-            capo_cost_explorer.types.values.serialize_aws_json_1_1(
+            capo_cost_explorer.types.values._serialize_aws_json_1_1(
                 value["subscription_arn_list"]
             )
         )

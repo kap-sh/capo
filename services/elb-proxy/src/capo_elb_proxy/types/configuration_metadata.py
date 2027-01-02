@@ -20,7 +20,7 @@ class ConfigurationMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConfigurationMetadata:
+def _deserialize_cbor(data: dict) -> ConfigurationMetadata:
     out: ConfigurationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("configFileHash") is not None:
         out["config_file_hash"] = data["configFileHash"]
@@ -30,7 +30,7 @@ def deserialize_cbor(data: dict) -> ConfigurationMetadata:
         import capo_elb_proxy.types._prelude.timestamp
 
         out["config_file_last_updated_at"] = (
-            capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+            capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
                 data["configFileLastUpdatedAt"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> ConfigurationMetadata:
         import capo_elb_proxy.types._prelude.timestamp
 
         out["config_archive_last_updated_at"] = (
-            capo_elb_proxy.types._prelude.timestamp.deserialize_cbor(
+            capo_elb_proxy.types._prelude.timestamp._deserialize_cbor(
                 data["configArchiveLastUpdatedAt"]
             )
         )

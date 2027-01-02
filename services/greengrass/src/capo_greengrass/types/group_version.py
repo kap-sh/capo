@@ -38,7 +38,7 @@ class GroupVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupVersion) -> dict:
+def _serialize_json(value: GroupVersion) -> dict:
     out: dict = {}
     if "connector_definition_version_arn" in value:
         out["ConnectorDefinitionVersionArn"] = value["connector_definition_version_arn"]
@@ -59,7 +59,7 @@ def serialize_json(value: GroupVersion) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GroupVersion:
+def _deserialize_json(data: dict) -> GroupVersion:
     out: GroupVersion = {}  # type: ignore[typeddict-item]
     if data.get("ConnectorDefinitionVersionArn") is not None:
         out["connector_definition_version_arn"] = data["ConnectorDefinitionVersionArn"]

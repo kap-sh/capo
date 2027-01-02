@@ -9,5 +9,5 @@ LifeCycleStates: TypeAlias = list["capo_mgn.types.life_cycle_state.LifeCycleStat
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifeCycleStates) -> list:
+def _serialize_json(value: LifeCycleStates) -> list:
     return list(value)

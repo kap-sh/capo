@@ -16,14 +16,14 @@ class ListEventLogsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventLogsResponse:
+def _deserialize_json(data: dict) -> ListEventLogsResponse:
     out: ListEventLogsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_codecatalyst.types.event_log_entries
 
-        out["items"] = capo_codecatalyst.types.event_log_entries.deserialize_json(
+        out["items"] = capo_codecatalyst.types.event_log_entries._deserialize_json(
             data["items"]
         )
     else:

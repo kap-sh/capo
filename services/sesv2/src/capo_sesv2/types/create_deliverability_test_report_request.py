@@ -23,16 +23,16 @@ class CreateDeliverabilityTestReportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeliverabilityTestReportRequest) -> dict:
+def _serialize_json(value: CreateDeliverabilityTestReportRequest) -> dict:
     out: dict = {}
     if "report_name" in value:
         out["ReportName"] = value["report_name"]
     out["FromEmailAddress"] = value["from_email_address"]
     import capo_sesv2.types.email_content
 
-    out["Content"] = capo_sesv2.types.email_content.serialize_json(value["content"])
+    out["Content"] = capo_sesv2.types.email_content._serialize_json(value["content"])
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     return out

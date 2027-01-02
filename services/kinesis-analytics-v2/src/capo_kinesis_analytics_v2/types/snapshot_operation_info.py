@@ -29,7 +29,7 @@ class SnapshotOperationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfo:
     out: SnapshotOperationInfo = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotOperationId") is not None:
         out["snapshot_operation_id"] = data["SnapshotOperationId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfo:
         import capo_kinesis_analytics_v2.types.snapshot_operation
 
         out["snapshot_operation"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation._deserialize_aws_json_1_1(
                 data["SnapshotOperation"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfo:
         import capo_kinesis_analytics_v2.types.snapshot_operation_status
 
         out["snapshot_operation_status"] = (
-            capo_kinesis_analytics_v2.types.snapshot_operation_status.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_operation_status._deserialize_aws_json_1_1(
                 data["SnapshotOperationStatus"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfo:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["start_time"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> SnapshotOperationInfo:
         import capo_kinesis_analytics_v2.types.timestamp
 
         out["end_time"] = (
-            capo_kinesis_analytics_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["EndTime"]
             )
         )

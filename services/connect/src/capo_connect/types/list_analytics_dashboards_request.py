@@ -25,6 +25,6 @@ class ListAnalyticsDashboardsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnalyticsDashboardsRequest) -> dict:
+def _serialize_json(value: ListAnalyticsDashboardsRequest) -> dict:
     out: dict = {}
     return out

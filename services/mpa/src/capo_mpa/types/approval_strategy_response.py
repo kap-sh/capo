@@ -21,12 +21,12 @@ ApprovalStrategyResponse: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApprovalStrategyResponse:
+def _deserialize_json(data: dict) -> ApprovalStrategyResponse:
     if data.get("MofN") is not None:
         import capo_mpa.types.mof_n_approval_strategy
 
         return {
-            "MofN": capo_mpa.types.mof_n_approval_strategy.deserialize_json(
+            "MofN": capo_mpa.types.mof_n_approval_strategy._deserialize_json(
                 data["MofN"]
             )
         }

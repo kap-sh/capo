@@ -20,13 +20,13 @@ class DocumentAcl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentAcl:
+def _deserialize_json(data: dict) -> DocumentAcl:
     out: DocumentAcl = {}  # type: ignore[typeddict-item]
     if data.get("allowList") is not None:
         import capo_bedrock_agent_runtime.types.document_acl_membership
 
         out["allow_list"] = (
-            capo_bedrock_agent_runtime.types.document_acl_membership.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl_membership._deserialize_json(
                 data["allowList"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DocumentAcl:
         import capo_bedrock_agent_runtime.types.document_acl_membership
 
         out["deny_list"] = (
-            capo_bedrock_agent_runtime.types.document_acl_membership.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl_membership._deserialize_json(
                 data["denyList"]
             )
         )

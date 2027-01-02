@@ -26,13 +26,13 @@ class GetCostAndUsageComparisonsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageComparisonsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageComparisonsResponse:
     out: GetCostAndUsageComparisonsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CostAndUsageComparisons") is not None:
         import capo_cost_explorer.types.cost_and_usage_comparisons
 
         out["cost_and_usage_comparisons"] = (
-            capo_cost_explorer.types.cost_and_usage_comparisons.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_and_usage_comparisons._deserialize_aws_json_1_1(
                 data["CostAndUsageComparisons"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCostAndUsageComparisonsResponse:
         import capo_cost_explorer.types.comparison_metrics
 
         out["total_cost_and_usage"] = (
-            capo_cost_explorer.types.comparison_metrics.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.comparison_metrics._deserialize_aws_json_1_1(
                 data["TotalCostAndUsage"]
             )
         )

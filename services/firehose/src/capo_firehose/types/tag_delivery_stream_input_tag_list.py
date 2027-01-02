@@ -9,10 +9,10 @@ TagDeliveryStreamInputTagList: TypeAlias = list["capo_firehose.types.tag.Tag"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagDeliveryStreamInputTagList) -> list:
+def _serialize_aws_json_1_1(value: TagDeliveryStreamInputTagList) -> list:
     import capo_firehose.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_firehose.types.tag.serialize_aws_json_1_1(item))
+        out.append(capo_firehose.types.tag._serialize_aws_json_1_1(item))
     return out

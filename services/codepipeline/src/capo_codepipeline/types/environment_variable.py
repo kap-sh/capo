@@ -22,7 +22,7 @@ class EnvironmentVariable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EnvironmentVariable) -> dict:
+def _serialize_aws_json_1_1(value: EnvironmentVariable) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
@@ -30,14 +30,14 @@ def serialize_aws_json_1_1(value: EnvironmentVariable) -> dict:
         import capo_codepipeline.types.environment_variable_type
 
         out["type"] = (
-            capo_codepipeline.types.environment_variable_type.serialize_aws_json_1_1(
+            capo_codepipeline.types.environment_variable_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentVariable:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentVariable:
     out: EnvironmentVariable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> EnvironmentVariable:
         import capo_codepipeline.types.environment_variable_type
 
         out["type"] = (
-            capo_codepipeline.types.environment_variable_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.environment_variable_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )
@@ -59,20 +59,20 @@ def deserialize_aws_json_1_1(data: dict) -> EnvironmentVariable:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnvironmentVariable) -> dict:
+def _serialize_cbor(value: EnvironmentVariable) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
     if "type" in value:
         import capo_codepipeline.types.environment_variable_type
 
-        out["type"] = capo_codepipeline.types.environment_variable_type.serialize_cbor(
+        out["type"] = capo_codepipeline.types.environment_variable_type._serialize_cbor(
             value["type"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> EnvironmentVariable:
+def _deserialize_cbor(data: dict) -> EnvironmentVariable:
     out: EnvironmentVariable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -86,7 +86,7 @@ def deserialize_cbor(data: dict) -> EnvironmentVariable:
         import capo_codepipeline.types.environment_variable_type
 
         out["type"] = (
-            capo_codepipeline.types.environment_variable_type.deserialize_cbor(
+            capo_codepipeline.types.environment_variable_type._deserialize_cbor(
                 data["type"]
             )
         )

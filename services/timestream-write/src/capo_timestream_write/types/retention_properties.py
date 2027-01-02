@@ -17,7 +17,7 @@ class RetentionProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RetentionProperties) -> dict:
+def _serialize_aws_json_1_0(value: RetentionProperties) -> dict:
     out: dict = {}
     out["MemoryStoreRetentionPeriodInHours"] = value[
         "memory_store_retention_period_in_hours"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: RetentionProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RetentionProperties:
+def _deserialize_aws_json_1_0(data: dict) -> RetentionProperties:
     out: RetentionProperties = {}  # type: ignore[typeddict-item]
     if data.get("MemoryStoreRetentionPeriodInHours") is not None:
         out["memory_store_retention_period_in_hours"] = data[

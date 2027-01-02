@@ -16,13 +16,13 @@ class GetCompatibleElasticsearchVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCompatibleElasticsearchVersionsResponse:
+def _deserialize_json(data: dict) -> GetCompatibleElasticsearchVersionsResponse:
     out: GetCompatibleElasticsearchVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CompatibleElasticsearchVersions") is not None:
         import capo_elasticsearch_service.types.compatible_elasticsearch_versions_list
 
         out["compatible_elasticsearch_versions"] = (
-            capo_elasticsearch_service.types.compatible_elasticsearch_versions_list.deserialize_json(
+            capo_elasticsearch_service.types.compatible_elasticsearch_versions_list._deserialize_json(
                 data["CompatibleElasticsearchVersions"]
             )
         )

@@ -7,9 +7,9 @@ DefaultCategoryEffect: TypeAlias = Literal["DENY_BY_DEFAULT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultCategoryEffect) -> str:
+def _serialize_json(value: DefaultCategoryEffect) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DefaultCategoryEffect:
+def _deserialize_json(data: str) -> DefaultCategoryEffect:
     return cast(DefaultCategoryEffect, data)

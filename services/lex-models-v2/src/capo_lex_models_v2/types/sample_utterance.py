@@ -14,13 +14,13 @@ class SampleUtterance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SampleUtterance) -> dict:
+def _serialize_json(value: SampleUtterance) -> dict:
     out: dict = {}
     out["utterance"] = value["utterance"]
     return out
 
 
-def deserialize_json(data: dict) -> SampleUtterance:
+def _deserialize_json(data: dict) -> SampleUtterance:
     out: SampleUtterance = {}  # type: ignore[typeddict-item]
     if data.get("utterance") is not None:
         out["utterance"] = data["utterance"]

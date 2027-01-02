@@ -25,13 +25,13 @@ class GetPropertygraphStreamOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPropertygraphStreamOutput:
+def _deserialize_json(data: dict) -> GetPropertygraphStreamOutput:
     out: GetPropertygraphStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("lastEventId") is not None:
         import capo_neptunedata.types.string_valued_map
 
         out["last_event_id"] = (
-            capo_neptunedata.types.string_valued_map.deserialize_json(
+            capo_neptunedata.types.string_valued_map._deserialize_json(
                 data["lastEventId"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> GetPropertygraphStreamOutput:
         import capo_neptunedata.types.propertygraph_records_list
 
         out["records"] = (
-            capo_neptunedata.types.propertygraph_records_list.deserialize_json(
+            capo_neptunedata.types.propertygraph_records_list._deserialize_json(
                 data["records"]
             )
         )

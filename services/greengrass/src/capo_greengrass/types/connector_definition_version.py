@@ -16,23 +16,23 @@ class ConnectorDefinitionVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorDefinitionVersion) -> dict:
+def _serialize_json(value: ConnectorDefinitionVersion) -> dict:
     out: dict = {}
     if "connectors" in value:
         import capo_greengrass.types.__list_of_connector
 
-        out["Connectors"] = capo_greengrass.types.__list_of_connector.serialize_json(
+        out["Connectors"] = capo_greengrass.types.__list_of_connector._serialize_json(
             value["connectors"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorDefinitionVersion:
+def _deserialize_json(data: dict) -> ConnectorDefinitionVersion:
     out: ConnectorDefinitionVersion = {}  # type: ignore[typeddict-item]
     if data.get("Connectors") is not None:
         import capo_greengrass.types.__list_of_connector
 
-        out["connectors"] = capo_greengrass.types.__list_of_connector.deserialize_json(
+        out["connectors"] = capo_greengrass.types.__list_of_connector._deserialize_json(
             data["Connectors"]
         )
     return out

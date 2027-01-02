@@ -26,13 +26,13 @@ class GetSpaceDataAccessInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetSpaceDataAccessInput) -> dict:
+def _serialize_cbor(value: GetSpaceDataAccessInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     import capo_cloudwatchomni.types.data_access_target_list
 
     out["targetScopes"] = (
-        capo_cloudwatchomni.types.data_access_target_list.serialize_cbor(
+        capo_cloudwatchomni.types.data_access_target_list._serialize_cbor(
             value["target_scopes"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_cbor(value: GetSpaceDataAccessInput) -> dict:
         import capo_cloudwatchomni.types.data_access_audit_context
 
         out["auditContext"] = (
-            capo_cloudwatchomni.types.data_access_audit_context.serialize_cbor(
+            capo_cloudwatchomni.types.data_access_audit_context._serialize_cbor(
                 value["audit_context"]
             )
         )

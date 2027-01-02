@@ -12,9 +12,9 @@ AnalyticsIntentMetricName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsIntentMetricName) -> str:
+def _serialize_json(value: AnalyticsIntentMetricName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsIntentMetricName:
+def _deserialize_json(data: str) -> AnalyticsIntentMetricName:
     return cast(AnalyticsIntentMetricName, data)

@@ -11,21 +11,21 @@ WafExcludedRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafExcludedRuleList) -> list:
+def _serialize_json(value: WafExcludedRuleList) -> list:
     import capo_securityhub.types.waf_excluded_rule
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.waf_excluded_rule.serialize_json(item))
+        out.append(capo_securityhub.types.waf_excluded_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> WafExcludedRuleList:
+def _deserialize_json(data: list) -> WafExcludedRuleList:
     import capo_securityhub.types.waf_excluded_rule
 
     out: WafExcludedRuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.waf_excluded_rule.deserialize_json(item))
+        out.append(capo_securityhub.types.waf_excluded_rule._deserialize_json(item))
     return out

@@ -16,7 +16,7 @@ class ConnectivityResourceConfigurationArn(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectivityResourceConfigurationArn) -> dict:
+def _serialize_aws_json_1_1(value: ConnectivityResourceConfigurationArn) -> dict:
     out: dict = {}
     out["ResourceConfigurationArn"] = value["resource_configuration_arn"]
     return out

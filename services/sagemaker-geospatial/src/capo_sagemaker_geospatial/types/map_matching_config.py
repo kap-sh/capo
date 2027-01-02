@@ -15,7 +15,7 @@ class MapMatchingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MapMatchingConfig) -> dict:
+def _serialize_json(value: MapMatchingConfig) -> dict:
     out: dict = {}
     out["IdAttributeName"] = value["id_attribute_name"]
     out["YAttributeName"] = value["y_attribute_name"]
@@ -24,7 +24,7 @@ def serialize_json(value: MapMatchingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MapMatchingConfig:
+def _deserialize_json(data: dict) -> MapMatchingConfig:
     out: MapMatchingConfig = {}  # type: ignore[typeddict-item]
     if data.get("IdAttributeName") is not None:
         out["id_attribute_name"] = data["IdAttributeName"]

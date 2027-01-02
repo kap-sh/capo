@@ -21,13 +21,13 @@ class NamespaceProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NamespaceProperties:
+def _deserialize_aws_json_1_1(data: dict) -> NamespaceProperties:
     out: NamespaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("DnsProperties") is not None:
         import capo_servicediscovery.types.dns_properties
 
         out["dns_properties"] = (
-            capo_servicediscovery.types.dns_properties.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.dns_properties._deserialize_aws_json_1_1(
                 data["DnsProperties"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> NamespaceProperties:
         import capo_servicediscovery.types.http_properties
 
         out["http_properties"] = (
-            capo_servicediscovery.types.http_properties.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.http_properties._deserialize_aws_json_1_1(
                 data["HttpProperties"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> NamespaceProperties:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NamespaceProperties:
+def _deserialize_cbor(data: dict) -> NamespaceProperties:
     out: NamespaceProperties = {}  # type: ignore[typeddict-item]
     if data.get("DnsProperties") is not None:
         import capo_servicediscovery.types.dns_properties
 
         out["dns_properties"] = (
-            capo_servicediscovery.types.dns_properties.deserialize_cbor(
+            capo_servicediscovery.types.dns_properties._deserialize_cbor(
                 data["DnsProperties"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> NamespaceProperties:
         import capo_servicediscovery.types.http_properties
 
         out["http_properties"] = (
-            capo_servicediscovery.types.http_properties.deserialize_cbor(
+            capo_servicediscovery.types.http_properties._deserialize_cbor(
                 data["HttpProperties"]
             )
         )

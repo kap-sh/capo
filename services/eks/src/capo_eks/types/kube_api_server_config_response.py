@@ -19,7 +19,7 @@ class KubeApiServerConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubeApiServerConfigResponse:
+def _deserialize_json(data: dict) -> KubeApiServerConfigResponse:
     out: KubeApiServerConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTtl") is not None:
         out["event_ttl"] = data["eventTtl"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> KubeApiServerConfigResponse:
         import capo_eks.types.service_node_port_range
 
         out["service_node_port_range"] = (
-            capo_eks.types.service_node_port_range.deserialize_json(
+            capo_eks.types.service_node_port_range._deserialize_json(
                 data["serviceNodePortRange"]
             )
         )

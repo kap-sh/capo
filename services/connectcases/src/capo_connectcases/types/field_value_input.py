@@ -19,18 +19,18 @@ class FieldValueInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldValueInput) -> dict:
+def _serialize_json(value: FieldValueInput) -> dict:
     out: dict = {}
     import capo_connectcases.types.field_identifier_union
 
     out["fieldIdentifier"] = (
-        capo_connectcases.types.field_identifier_union.serialize_json(
+        capo_connectcases.types.field_identifier_union._serialize_json(
             value["field_identifier"]
         )
     )
     import capo_connectcases.types.field_value_union
 
-    out["value"] = capo_connectcases.types.field_value_union.serialize_json(
+    out["value"] = capo_connectcases.types.field_value_union._serialize_json(
         value["value"]
     )
     return out

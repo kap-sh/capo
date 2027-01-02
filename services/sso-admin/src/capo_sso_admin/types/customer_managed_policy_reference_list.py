@@ -11,7 +11,7 @@ CustomerManagedPolicyReferenceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CustomerManagedPolicyReferenceList:
+def _deserialize_aws_json_1_1(data: list) -> CustomerManagedPolicyReferenceList:
     import capo_sso_admin.types.customer_managed_policy_reference
 
     out: CustomerManagedPolicyReferenceList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CustomerManagedPolicyReferenceList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.customer_managed_policy_reference.deserialize_aws_json_1_1(
+            capo_sso_admin.types.customer_managed_policy_reference._deserialize_aws_json_1_1(
                 item
             )
         )

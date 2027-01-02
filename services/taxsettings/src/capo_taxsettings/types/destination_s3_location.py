@@ -17,7 +17,7 @@ class DestinationS3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationS3Location) -> dict:
+def _serialize_json(value: DestinationS3Location) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     if "prefix" in value:

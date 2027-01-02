@@ -17,13 +17,13 @@ class DescribeEvaluationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEvaluationsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEvaluationsOutput:
     out: DescribeEvaluationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_machine_learning.types.evaluations
 
         out["results"] = (
-            capo_machine_learning.types.evaluations.deserialize_aws_json_1_1(
+            capo_machine_learning.types.evaluations._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )

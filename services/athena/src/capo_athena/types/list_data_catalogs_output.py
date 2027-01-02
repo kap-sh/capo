@@ -19,13 +19,13 @@ class ListDataCatalogsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataCatalogsOutput:
+def _deserialize_json(data: dict) -> ListDataCatalogsOutput:
     out: ListDataCatalogsOutput = {}  # type: ignore[typeddict-item]
     if data.get("DataCatalogsSummary") is not None:
         import capo_athena.types.data_catalog_summary_list
 
         out["data_catalogs_summary"] = (
-            capo_athena.types.data_catalog_summary_list.deserialize_json(
+            capo_athena.types.data_catalog_summary_list._deserialize_json(
                 data["DataCatalogsSummary"]
             )
         )

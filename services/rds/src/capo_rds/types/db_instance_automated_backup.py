@@ -101,7 +101,7 @@ class DBInstanceAutomatedBackup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
+def _deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
     out: DBInstanceAutomatedBackup = {}  # type: ignore[typeddict-item]
     child_db_instance_arn = el.find("DBInstanceArn")
     if child_db_instance_arn is not None:
@@ -119,7 +119,7 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
     if child_restore_window is not None:
         import capo_rds.types.restore_window
 
-        out["restore_window"] = capo_rds.types.restore_window.deserialize_query(
+        out["restore_window"] = capo_rds.types.restore_window._deserialize_query(
             child_restore_window
         )
     child_allocated_storage = el.find("AllocatedStorage")
@@ -141,7 +141,7 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
     if child_instance_create_time is not None:
         import capo_rds.types.t_stamp
 
-        out["instance_create_time"] = capo_rds.types.t_stamp.deserialize_query(
+        out["instance_create_time"] = capo_rds.types.t_stamp._deserialize_query(
             child_instance_create_time
         )
     child_master_username = el.find("MasterUsername")
@@ -176,7 +176,7 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -214,7 +214,7 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
         import capo_rds.types.db_instance_automated_backups_replication_list
 
         out["db_instance_automated_backups_replications"] = (
-            capo_rds.types.db_instance_automated_backups_replication_list.deserialize_query(
+            capo_rds.types.db_instance_automated_backups_replication_list._deserialize_query(
                 child_db_instance_automated_backups_replications
             )
         )
@@ -233,7 +233,7 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     child_dedicated_log_volume = el.find("DedicatedLogVolume")
     if child_dedicated_log_volume is not None:
         out["dedicated_log_volume"] = (
@@ -244,7 +244,7 @@ def deserialize_query(el: Element) -> DBInstanceAutomatedBackup:
         import capo_rds.types.additional_storage_volumes_list
 
         out["additional_storage_volumes"] = (
-            capo_rds.types.additional_storage_volumes_list.deserialize_query(
+            capo_rds.types.additional_storage_volumes_list._deserialize_query(
                 child_additional_storage_volumes
             )
         )

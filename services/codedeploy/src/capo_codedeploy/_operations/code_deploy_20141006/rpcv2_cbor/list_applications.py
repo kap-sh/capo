@@ -28,7 +28,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidNextTokenException":
-            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_codedeploy.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -39,7 +39,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_applications_output.ListApplicationsOutput:
     out: capo_codedeploy.types.list_applications_output.ListApplicationsOutput = (
-        capo_codedeploy.types.list_applications_output.deserialize_cbor(
+        capo_codedeploy.types.list_applications_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -50,7 +50,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.list_applications_output.ListApplicationsOutput:
     out: capo_codedeploy.types.list_applications_output.ListApplicationsOutput = (
-        capo_codedeploy.types.list_applications_output.deserialize_cbor(
+        capo_codedeploy.types.list_applications_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -106,7 +106,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.list_applications_input.serialize_cbor(input_)
+        capo_codedeploy.types.list_applications_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

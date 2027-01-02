@@ -24,7 +24,7 @@ class AssociatedCoreNetwork(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociatedCoreNetwork:
+def _deserialize_aws_json_1_1(data: dict) -> AssociatedCoreNetwork:
     out: AssociatedCoreNetwork = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociatedCoreNetwork:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociatedCoreNetwork:
+def _deserialize_cbor(data: dict) -> AssociatedCoreNetwork:
     out: AssociatedCoreNetwork = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

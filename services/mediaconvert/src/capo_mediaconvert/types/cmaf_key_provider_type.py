@@ -10,9 +10,9 @@ CmafKeyProviderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafKeyProviderType) -> str:
+def _serialize_json(value: CmafKeyProviderType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafKeyProviderType:
+def _deserialize_json(data: str) -> CmafKeyProviderType:
     return cast(CmafKeyProviderType, data)

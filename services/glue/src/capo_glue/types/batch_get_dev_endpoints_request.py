@@ -14,11 +14,13 @@ class BatchGetDevEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDevEndpointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetDevEndpointsRequest) -> dict:
     out: dict = {}
     import capo_glue.types.dev_endpoint_names
 
-    out["DevEndpointNames"] = capo_glue.types.dev_endpoint_names.serialize_aws_json_1_1(
-        value["dev_endpoint_names"]
+    out["DevEndpointNames"] = (
+        capo_glue.types.dev_endpoint_names._serialize_aws_json_1_1(
+            value["dev_endpoint_names"]
+        )
     )
     return out

@@ -40,7 +40,7 @@ class ECSExpressGatewayService(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ECSExpressGatewayService:
+def _deserialize_aws_json_1_1(data: dict) -> ECSExpressGatewayService:
     out: ECSExpressGatewayService = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:
         out["cluster"] = data["cluster"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ECSExpressGatewayService:
         import capo_ecs.types.express_gateway_service_status
 
         out["status"] = (
-            capo_ecs.types.express_gateway_service_status.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -64,36 +64,36 @@ def deserialize_aws_json_1_1(data: dict) -> ECSExpressGatewayService:
         import capo_ecs.types.express_gateway_service_configurations
 
         out["active_configurations"] = (
-            capo_ecs.types.express_gateway_service_configurations.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_configurations._deserialize_aws_json_1_1(
                 data["activeConfigurations"]
             )
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: ECSExpressGatewayService) -> dict[str, Any]:
+def _redact_sensitive(value: ECSExpressGatewayService) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "active_configurations" in value:
         import capo_ecs.types.express_gateway_service_configurations
 
         out["active_configurations"] = (
-            capo_ecs.types.express_gateway_service_configurations.redact_sensitive(
+            capo_ecs.types.express_gateway_service_configurations._redact_sensitive(
                 value["active_configurations"]
             )
         )

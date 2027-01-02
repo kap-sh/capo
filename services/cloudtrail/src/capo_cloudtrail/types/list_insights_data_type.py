@@ -6,5 +6,5 @@ ListInsightsDataType: TypeAlias = Literal["InsightsEvents",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInsightsDataType) -> str:
+def _serialize_aws_json_1_1(value: ListInsightsDataType) -> str:
     return value

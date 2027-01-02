@@ -19,12 +19,12 @@ class ListDatabasesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatabasesOutput:
+def _deserialize_json(data: dict) -> ListDatabasesOutput:
     out: ListDatabasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Databases") is not None:
         import capo_ssm_sap.types.database_summary_list
 
-        out["databases"] = capo_ssm_sap.types.database_summary_list.deserialize_json(
+        out["databases"] = capo_ssm_sap.types.database_summary_list._deserialize_json(
             data["Databases"]
         )
     if data.get("NextToken") is not None:

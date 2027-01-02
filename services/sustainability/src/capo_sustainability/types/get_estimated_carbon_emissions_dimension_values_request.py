@@ -23,16 +23,16 @@ class GetEstimatedCarbonEmissionsDimensionValuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEstimatedCarbonEmissionsDimensionValuesRequest) -> dict:
+def _serialize_json(value: GetEstimatedCarbonEmissionsDimensionValuesRequest) -> dict:
     out: dict = {}
     import capo_sustainability.types.time_period
 
-    out["TimePeriod"] = capo_sustainability.types.time_period.serialize_json(
+    out["TimePeriod"] = capo_sustainability.types.time_period._serialize_json(
         value["time_period"]
     )
     import capo_sustainability.types.dimension_list
 
-    out["Dimensions"] = capo_sustainability.types.dimension_list.serialize_json(
+    out["Dimensions"] = capo_sustainability.types.dimension_list._serialize_json(
         value["dimensions"]
     )
     if "max_results" in value:

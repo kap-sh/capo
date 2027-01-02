@@ -16,7 +16,7 @@ class S3RecordingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3RecordingDetails:
+def _deserialize_json(data: dict) -> S3RecordingDetails:
     out: S3RecordingDetails = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]

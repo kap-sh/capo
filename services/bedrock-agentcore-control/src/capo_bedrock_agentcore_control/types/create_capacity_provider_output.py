@@ -27,7 +27,7 @@ class CreateCapacityProviderOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCapacityProviderOutput:
+def _deserialize_json(data: dict) -> CreateCapacityProviderOutput:
     out: CreateCapacityProviderOutput = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderId") is not None:
         out["capacity_provider_id"] = data["capacityProviderId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreateCapacityProviderOutput:
         import capo_bedrock_agentcore_control.types.capacity_provider_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.capacity_provider_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_provider_status._deserialize_json(
                 data["status"]
             )
         )

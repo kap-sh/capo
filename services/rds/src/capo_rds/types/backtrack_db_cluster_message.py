@@ -24,7 +24,7 @@ class BacktrackDBClusterMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BacktrackDBClusterMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,7 +35,7 @@ def serialize_query(
     if "backtrack_to" in value:
         import capo_rds.types.t_stamp
 
-        capo_rds.types.t_stamp.serialize_query(
+        capo_rds.types.t_stamp._serialize_query(
             value["backtrack_to"], pairs, f"{key_prefix}BacktrackTo"
         )
     if "force" in value:

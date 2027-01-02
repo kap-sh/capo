@@ -17,7 +17,7 @@ class ModuleLoggingConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModuleLoggingConfigurationInput) -> dict:
+def _serialize_json(value: ModuleLoggingConfigurationInput) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     out["LogLevel"] = value["log_level"]

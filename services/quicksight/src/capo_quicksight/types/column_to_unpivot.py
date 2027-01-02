@@ -17,7 +17,7 @@ class ColumnToUnpivot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnToUnpivot) -> dict:
+def _serialize_json(value: ColumnToUnpivot) -> dict:
     out: dict = {}
     if "column_name" in value:
         out["ColumnName"] = value["column_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: ColumnToUnpivot) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ColumnToUnpivot:
+def _deserialize_json(data: dict) -> ColumnToUnpivot:
     out: ColumnToUnpivot = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]

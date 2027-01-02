@@ -9,5 +9,5 @@ TagsToAddFilterList: TypeAlias = list["capo_dlm.types.tag_filter.TagFilter"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagsToAddFilterList) -> list:
+def _serialize_json(value: TagsToAddFilterList) -> list:
     return list(value)

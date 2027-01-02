@@ -88,7 +88,7 @@ class UploadPartRequest(TypedDict, closed=True):
     """<p>The account ID of the expected bucket owner. If the account ID that you provide does not match the actual owner of the bucket, the request fails with the HTTP status code <code>403 Forbidden</code> (access denied).</p>"""
 
 
-def redact_sensitive(value: UploadPartRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UploadPartRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

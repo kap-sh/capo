@@ -17,7 +17,7 @@ class AssociateWirelessGatewayWithThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWirelessGatewayWithThingRequest) -> dict:
+def _serialize_json(value: AssociateWirelessGatewayWithThingRequest) -> dict:
     out: dict = {}
     out["ThingArn"] = value["thing_arn"]
     return out

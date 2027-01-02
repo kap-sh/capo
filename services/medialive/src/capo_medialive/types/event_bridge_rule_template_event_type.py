@@ -21,9 +21,9 @@ EventBridgeRuleTemplateEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeRuleTemplateEventType) -> str:
+def _serialize_json(value: EventBridgeRuleTemplateEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventBridgeRuleTemplateEventType:
+def _deserialize_json(data: str) -> EventBridgeRuleTemplateEventType:
     return cast(EventBridgeRuleTemplateEventType, data)

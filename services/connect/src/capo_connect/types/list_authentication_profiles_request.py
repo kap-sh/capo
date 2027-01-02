@@ -20,6 +20,6 @@ class ListAuthenticationProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuthenticationProfilesRequest) -> dict:
+def _serialize_json(value: ListAuthenticationProfilesRequest) -> dict:
     out: dict = {}
     return out

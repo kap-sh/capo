@@ -19,13 +19,13 @@ class ListSSERegionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSSERegionsResponse:
+def _deserialize_json(data: dict) -> ListSSERegionsResponse:
     out: ListSSERegionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_networkmanager.types.external_region_code_list
 
         out["regions"] = (
-            capo_networkmanager.types.external_region_code_list.deserialize_json(
+            capo_networkmanager.types.external_region_code_list._deserialize_json(
                 data["Regions"]
             )
         )

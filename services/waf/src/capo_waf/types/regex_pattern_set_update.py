@@ -17,10 +17,12 @@ class RegexPatternSetUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegexPatternSetUpdate) -> dict:
+def _serialize_aws_json_1_1(value: RegexPatternSetUpdate) -> dict:
     out: dict = {}
     import capo_waf.types.change_action
 
-    out["Action"] = capo_waf.types.change_action.serialize_aws_json_1_1(value["action"])
+    out["Action"] = capo_waf.types.change_action._serialize_aws_json_1_1(
+        value["action"]
+    )
     out["RegexPatternString"] = value["regex_pattern_string"]
     return out

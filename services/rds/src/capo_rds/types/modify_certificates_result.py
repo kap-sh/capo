@@ -15,13 +15,13 @@ class ModifyCertificatesResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyCertificatesResult:
+def _deserialize_query(el: Element) -> ModifyCertificatesResult:
     out: ModifyCertificatesResult = {}  # type: ignore[typeddict-item]
     child_certificate = el.find("Certificate")
     if child_certificate is not None:
         import capo_rds.types.certificate
 
-        out["certificate"] = capo_rds.types.certificate.deserialize_query(
+        out["certificate"] = capo_rds.types.certificate._deserialize_query(
             child_certificate
         )
     return out

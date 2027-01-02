@@ -61,25 +61,25 @@ class RateBasedStatementCustomKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateBasedStatementCustomKey) -> dict:
+def _serialize_aws_json_1_1(value: RateBasedStatementCustomKey) -> dict:
     out: dict = {}
     if "header" in value:
         import capo_wafv2.types.rate_limit_header
 
-        out["Header"] = capo_wafv2.types.rate_limit_header.serialize_aws_json_1_1(
+        out["Header"] = capo_wafv2.types.rate_limit_header._serialize_aws_json_1_1(
             value["header"]
         )
     if "cookie" in value:
         import capo_wafv2.types.rate_limit_cookie
 
-        out["Cookie"] = capo_wafv2.types.rate_limit_cookie.serialize_aws_json_1_1(
+        out["Cookie"] = capo_wafv2.types.rate_limit_cookie._serialize_aws_json_1_1(
             value["cookie"]
         )
     if "query_argument" in value:
         import capo_wafv2.types.rate_limit_query_argument
 
         out["QueryArgument"] = (
-            capo_wafv2.types.rate_limit_query_argument.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_query_argument._serialize_aws_json_1_1(
                 value["query_argument"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: RateBasedStatementCustomKey) -> dict:
         import capo_wafv2.types.rate_limit_query_string
 
         out["QueryString"] = (
-            capo_wafv2.types.rate_limit_query_string.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_query_string._serialize_aws_json_1_1(
                 value["query_string"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: RateBasedStatementCustomKey) -> dict:
         import capo_wafv2.types.rate_limit_http_method
 
         out["HTTPMethod"] = (
-            capo_wafv2.types.rate_limit_http_method.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_http_method._serialize_aws_json_1_1(
                 value["http_method"]
             )
         )
@@ -103,33 +103,33 @@ def serialize_aws_json_1_1(value: RateBasedStatementCustomKey) -> dict:
         import capo_wafv2.types.rate_limit_forwarded_ip
 
         out["ForwardedIP"] = (
-            capo_wafv2.types.rate_limit_forwarded_ip.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_forwarded_ip._serialize_aws_json_1_1(
                 value["forwarded_ip"]
             )
         )
     if "ip" in value:
         import capo_wafv2.types.rate_limit_ip
 
-        out["IP"] = capo_wafv2.types.rate_limit_ip.serialize_aws_json_1_1(value["ip"])
+        out["IP"] = capo_wafv2.types.rate_limit_ip._serialize_aws_json_1_1(value["ip"])
     if "label_namespace" in value:
         import capo_wafv2.types.rate_limit_label_namespace
 
         out["LabelNamespace"] = (
-            capo_wafv2.types.rate_limit_label_namespace.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_label_namespace._serialize_aws_json_1_1(
                 value["label_namespace"]
             )
         )
     if "uri_path" in value:
         import capo_wafv2.types.rate_limit_uri_path
 
-        out["UriPath"] = capo_wafv2.types.rate_limit_uri_path.serialize_aws_json_1_1(
+        out["UriPath"] = capo_wafv2.types.rate_limit_uri_path._serialize_aws_json_1_1(
             value["uri_path"]
         )
     if "ja3_fingerprint" in value:
         import capo_wafv2.types.rate_limit_ja3_fingerprint
 
         out["JA3Fingerprint"] = (
-            capo_wafv2.types.rate_limit_ja3_fingerprint.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_ja3_fingerprint._serialize_aws_json_1_1(
                 value["ja3_fingerprint"]
             )
         )
@@ -137,38 +137,38 @@ def serialize_aws_json_1_1(value: RateBasedStatementCustomKey) -> dict:
         import capo_wafv2.types.rate_limit_ja4_fingerprint
 
         out["JA4Fingerprint"] = (
-            capo_wafv2.types.rate_limit_ja4_fingerprint.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_ja4_fingerprint._serialize_aws_json_1_1(
                 value["ja4_fingerprint"]
             )
         )
     if "asn" in value:
         import capo_wafv2.types.rate_limit_asn
 
-        out["ASN"] = capo_wafv2.types.rate_limit_asn.serialize_aws_json_1_1(
+        out["ASN"] = capo_wafv2.types.rate_limit_asn._serialize_aws_json_1_1(
             value["asn"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RateBasedStatementCustomKey:
+def _deserialize_aws_json_1_1(data: dict) -> RateBasedStatementCustomKey:
     out: RateBasedStatementCustomKey = {}  # type: ignore[typeddict-item]
     if data.get("Header") is not None:
         import capo_wafv2.types.rate_limit_header
 
-        out["header"] = capo_wafv2.types.rate_limit_header.deserialize_aws_json_1_1(
+        out["header"] = capo_wafv2.types.rate_limit_header._deserialize_aws_json_1_1(
             data["Header"]
         )
     if data.get("Cookie") is not None:
         import capo_wafv2.types.rate_limit_cookie
 
-        out["cookie"] = capo_wafv2.types.rate_limit_cookie.deserialize_aws_json_1_1(
+        out["cookie"] = capo_wafv2.types.rate_limit_cookie._deserialize_aws_json_1_1(
             data["Cookie"]
         )
     if data.get("QueryArgument") is not None:
         import capo_wafv2.types.rate_limit_query_argument
 
         out["query_argument"] = (
-            capo_wafv2.types.rate_limit_query_argument.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_query_argument._deserialize_aws_json_1_1(
                 data["QueryArgument"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatementCustomKey:
         import capo_wafv2.types.rate_limit_query_string
 
         out["query_string"] = (
-            capo_wafv2.types.rate_limit_query_string.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_query_string._deserialize_aws_json_1_1(
                 data["QueryString"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatementCustomKey:
         import capo_wafv2.types.rate_limit_http_method
 
         out["http_method"] = (
-            capo_wafv2.types.rate_limit_http_method.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_http_method._deserialize_aws_json_1_1(
                 data["HTTPMethod"]
             )
         )
@@ -192,33 +192,35 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatementCustomKey:
         import capo_wafv2.types.rate_limit_forwarded_ip
 
         out["forwarded_ip"] = (
-            capo_wafv2.types.rate_limit_forwarded_ip.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_forwarded_ip._deserialize_aws_json_1_1(
                 data["ForwardedIP"]
             )
         )
     if data.get("IP") is not None:
         import capo_wafv2.types.rate_limit_ip
 
-        out["ip"] = capo_wafv2.types.rate_limit_ip.deserialize_aws_json_1_1(data["IP"])
+        out["ip"] = capo_wafv2.types.rate_limit_ip._deserialize_aws_json_1_1(data["IP"])
     if data.get("LabelNamespace") is not None:
         import capo_wafv2.types.rate_limit_label_namespace
 
         out["label_namespace"] = (
-            capo_wafv2.types.rate_limit_label_namespace.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_label_namespace._deserialize_aws_json_1_1(
                 data["LabelNamespace"]
             )
         )
     if data.get("UriPath") is not None:
         import capo_wafv2.types.rate_limit_uri_path
 
-        out["uri_path"] = capo_wafv2.types.rate_limit_uri_path.deserialize_aws_json_1_1(
-            data["UriPath"]
+        out["uri_path"] = (
+            capo_wafv2.types.rate_limit_uri_path._deserialize_aws_json_1_1(
+                data["UriPath"]
+            )
         )
     if data.get("JA3Fingerprint") is not None:
         import capo_wafv2.types.rate_limit_ja3_fingerprint
 
         out["ja3_fingerprint"] = (
-            capo_wafv2.types.rate_limit_ja3_fingerprint.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_ja3_fingerprint._deserialize_aws_json_1_1(
                 data["JA3Fingerprint"]
             )
         )
@@ -226,14 +228,14 @@ def deserialize_aws_json_1_1(data: dict) -> RateBasedStatementCustomKey:
         import capo_wafv2.types.rate_limit_ja4_fingerprint
 
         out["ja4_fingerprint"] = (
-            capo_wafv2.types.rate_limit_ja4_fingerprint.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_limit_ja4_fingerprint._deserialize_aws_json_1_1(
                 data["JA4Fingerprint"]
             )
         )
     if data.get("ASN") is not None:
         import capo_wafv2.types.rate_limit_asn
 
-        out["asn"] = capo_wafv2.types.rate_limit_asn.deserialize_aws_json_1_1(
+        out["asn"] = capo_wafv2.types.rate_limit_asn._deserialize_aws_json_1_1(
             data["ASN"]
         )
     return out

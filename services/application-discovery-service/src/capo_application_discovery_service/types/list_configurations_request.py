@@ -30,12 +30,12 @@ class ListConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListConfigurationsRequest) -> dict:
     out: dict = {}
     import capo_application_discovery_service.types.configuration_item_type
 
     out["configurationType"] = (
-        capo_application_discovery_service.types.configuration_item_type.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.configuration_item_type._serialize_aws_json_1_1(
             value["configuration_type"]
         )
     )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: ListConfigurationsRequest) -> dict:
         import capo_application_discovery_service.types.filters
 
         out["filters"] = (
-            capo_application_discovery_service.types.filters.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ListConfigurationsRequest) -> dict:
         import capo_application_discovery_service.types.order_by_list
 
         out["orderBy"] = (
-            capo_application_discovery_service.types.order_by_list.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.order_by_list._serialize_aws_json_1_1(
                 value["order_by"]
             )
         )

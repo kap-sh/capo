@@ -16,13 +16,13 @@ class UpdateServiceLevelObjectiveOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateServiceLevelObjectiveOutput:
+def _deserialize_json(data: dict) -> UpdateServiceLevelObjectiveOutput:
     out: UpdateServiceLevelObjectiveOutput = {}  # type: ignore[typeddict-item]
     if data.get("Slo") is not None:
         import capo_application_signals.types.service_level_objective
 
         out["slo"] = (
-            capo_application_signals.types.service_level_objective.deserialize_json(
+            capo_application_signals.types.service_level_objective._deserialize_json(
                 data["Slo"]
             )
         )

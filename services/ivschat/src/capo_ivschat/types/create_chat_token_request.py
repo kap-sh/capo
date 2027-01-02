@@ -32,28 +32,30 @@ class CreateChatTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChatTokenRequest) -> dict:
+def _serialize_json(value: CreateChatTokenRequest) -> dict:
     out: dict = {}
     out["roomIdentifier"] = value["room_identifier"]
     out["userId"] = value["user_id"]
     if "capabilities" in value:
         import capo_ivschat.types.chat_token_capabilities
 
-        out["capabilities"] = capo_ivschat.types.chat_token_capabilities.serialize_json(
-            value["capabilities"]
+        out["capabilities"] = (
+            capo_ivschat.types.chat_token_capabilities._serialize_json(
+                value["capabilities"]
+            )
         )
     if "session_duration_in_minutes" in value:
         out["sessionDurationInMinutes"] = value["session_duration_in_minutes"]
     if "attributes" in value:
         import capo_ivschat.types.chat_token_attributes
 
-        out["attributes"] = capo_ivschat.types.chat_token_attributes.serialize_json(
+        out["attributes"] = capo_ivschat.types.chat_token_attributes._serialize_json(
             value["attributes"]
         )
     return out
 
 
-def redact_sensitive(value: CreateChatTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChatTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_id" in value:
         out["user_id"] = "*** Sensitive Data Redacted ***"

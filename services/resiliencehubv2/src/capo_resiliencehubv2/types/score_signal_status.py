@@ -10,5 +10,5 @@ ScoreSignalStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScoreSignalStatus:
+def _deserialize_json(data: str) -> ScoreSignalStatus:
     return cast(ScoreSignalStatus, data)

@@ -27,19 +27,19 @@ class UpdateSessionLoggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSessionLoggerRequest) -> dict:
+def _serialize_json(value: UpdateSessionLoggerRequest) -> dict:
     out: dict = {}
     if "event_filter" in value:
         import capo_workspaces_web.types.event_filter
 
-        out["eventFilter"] = capo_workspaces_web.types.event_filter.serialize_json(
+        out["eventFilter"] = capo_workspaces_web.types.event_filter._serialize_json(
             value["event_filter"]
         )
     if "log_configuration" in value:
         import capo_workspaces_web.types.log_configuration
 
         out["logConfiguration"] = (
-            capo_workspaces_web.types.log_configuration.serialize_json(
+            capo_workspaces_web.types.log_configuration._serialize_json(
                 value["log_configuration"]
             )
         )
@@ -48,13 +48,13 @@ def serialize_json(value: UpdateSessionLoggerRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateSessionLoggerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSessionLoggerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "log_configuration" in value:
         import capo_workspaces_web.types.log_configuration
 
         out["log_configuration"] = (
-            capo_workspaces_web.types.log_configuration.redact_sensitive(
+            capo_workspaces_web.types.log_configuration._redact_sensitive(
                 value["log_configuration"]
             )
         )

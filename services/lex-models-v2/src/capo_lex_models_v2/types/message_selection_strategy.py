@@ -9,9 +9,9 @@ MessageSelectionStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageSelectionStrategy) -> str:
+def _serialize_json(value: MessageSelectionStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MessageSelectionStrategy:
+def _deserialize_json(data: str) -> MessageSelectionStrategy:
     return cast(MessageSelectionStrategy, data)

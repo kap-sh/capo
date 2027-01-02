@@ -46,13 +46,13 @@ class AudioNormalizationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioNormalizationSettings) -> dict:
+def _serialize_json(value: AudioNormalizationSettings) -> dict:
     out: dict = {}
     if "algorithm" in value:
         import capo_mediaconvert.types.audio_normalization_algorithm
 
         out["algorithm"] = (
-            capo_mediaconvert.types.audio_normalization_algorithm.serialize_json(
+            capo_mediaconvert.types.audio_normalization_algorithm._serialize_json(
                 value["algorithm"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: AudioNormalizationSettings) -> dict:
         import capo_mediaconvert.types.audio_normalization_algorithm_control
 
         out["algorithmControl"] = (
-            capo_mediaconvert.types.audio_normalization_algorithm_control.serialize_json(
+            capo_mediaconvert.types.audio_normalization_algorithm_control._serialize_json(
                 value["algorithm_control"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: AudioNormalizationSettings) -> dict:
         import capo_mediaconvert.types.audio_normalization_loudness_logging
 
         out["loudnessLogging"] = (
-            capo_mediaconvert.types.audio_normalization_loudness_logging.serialize_json(
+            capo_mediaconvert.types.audio_normalization_loudness_logging._serialize_json(
                 value["loudness_logging"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: AudioNormalizationSettings) -> dict:
         import capo_mediaconvert.types.audio_normalization_peak_calculation
 
         out["peakCalculation"] = (
-            capo_mediaconvert.types.audio_normalization_peak_calculation.serialize_json(
+            capo_mediaconvert.types.audio_normalization_peak_calculation._serialize_json(
                 value["peak_calculation"]
             )
         )
@@ -106,13 +106,13 @@ def serialize_json(value: AudioNormalizationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioNormalizationSettings:
+def _deserialize_json(data: dict) -> AudioNormalizationSettings:
     out: AudioNormalizationSettings = {}  # type: ignore[typeddict-item]
     if data.get("algorithm") is not None:
         import capo_mediaconvert.types.audio_normalization_algorithm
 
         out["algorithm"] = (
-            capo_mediaconvert.types.audio_normalization_algorithm.deserialize_json(
+            capo_mediaconvert.types.audio_normalization_algorithm._deserialize_json(
                 data["algorithm"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> AudioNormalizationSettings:
         import capo_mediaconvert.types.audio_normalization_algorithm_control
 
         out["algorithm_control"] = (
-            capo_mediaconvert.types.audio_normalization_algorithm_control.deserialize_json(
+            capo_mediaconvert.types.audio_normalization_algorithm_control._deserialize_json(
                 data["algorithmControl"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> AudioNormalizationSettings:
         import capo_mediaconvert.types.audio_normalization_loudness_logging
 
         out["loudness_logging"] = (
-            capo_mediaconvert.types.audio_normalization_loudness_logging.deserialize_json(
+            capo_mediaconvert.types.audio_normalization_loudness_logging._deserialize_json(
                 data["loudnessLogging"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> AudioNormalizationSettings:
         import capo_mediaconvert.types.audio_normalization_peak_calculation
 
         out["peak_calculation"] = (
-            capo_mediaconvert.types.audio_normalization_peak_calculation.deserialize_json(
+            capo_mediaconvert.types.audio_normalization_peak_calculation._deserialize_json(
                 data["peakCalculation"]
             )
         )

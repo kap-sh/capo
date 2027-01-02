@@ -9,9 +9,9 @@ ViewType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewType) -> str:
+def _serialize_json(value: ViewType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ViewType:
+def _deserialize_json(data: str) -> ViewType:
     return cast(ViewType, data)

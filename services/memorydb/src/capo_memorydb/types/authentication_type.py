@@ -10,10 +10,10 @@ AuthenticationType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> AuthenticationType:
+def _deserialize_aws_json_1_1(data: str) -> AuthenticationType:
     return cast(AuthenticationType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AuthenticationType:
+def _deserialize_cbor(data: str) -> AuthenticationType:
     return cast(AuthenticationType, data)

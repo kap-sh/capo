@@ -17,27 +17,27 @@ class ListDistributionsByConnectionModeResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListDistributionsByConnectionModeResult:
+def _deserialize_xml(el: Element) -> ListDistributionsByConnectionModeResult:
     out: ListDistributionsByConnectionModeResult = {}  # type: ignore[typeddict-item]
     child_distribution_list = el.find("DistributionList")
     if child_distribution_list is not None:
         import capo_cloudfront.types.distribution_list
 
         out["distribution_list"] = (
-            capo_cloudfront.types.distribution_list.deserialize_xml(
+            capo_cloudfront.types.distribution_list._deserialize_xml(
                 child_distribution_list
             )
         )
     return out
 
 
-def redact_sensitive(value: ListDistributionsByConnectionModeResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListDistributionsByConnectionModeResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "distribution_list" in value:
         import capo_cloudfront.types.distribution_list
 
         out["distribution_list"] = (
-            capo_cloudfront.types.distribution_list.redact_sensitive(
+            capo_cloudfront.types.distribution_list._redact_sensitive(
                 value["distribution_list"]
             )
         )

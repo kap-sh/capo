@@ -9,9 +9,9 @@ DashAudioTimelinePattern: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashAudioTimelinePattern) -> str:
+def _serialize_json(value: DashAudioTimelinePattern) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashAudioTimelinePattern:
+def _deserialize_json(data: str) -> DashAudioTimelinePattern:
     return cast(DashAudioTimelinePattern, data)

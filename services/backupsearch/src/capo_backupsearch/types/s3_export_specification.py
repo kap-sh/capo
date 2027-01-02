@@ -11,7 +11,7 @@ class S3ExportSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ExportSpecification) -> dict:
+def _serialize_json(value: S3ExportSpecification) -> dict:
     out: dict = {}
     out["DestinationBucket"] = value["destination_bucket"]
     if "destination_prefix" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: S3ExportSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3ExportSpecification:
+def _deserialize_json(data: dict) -> S3ExportSpecification:
     out: S3ExportSpecification = {}  # type: ignore[typeddict-item]
     if data.get("DestinationBucket") is not None:
         out["destination_bucket"] = data["DestinationBucket"]

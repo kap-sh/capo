@@ -6,9 +6,9 @@ __PeriodTriggersElement: TypeAlias = Literal["ADS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __PeriodTriggersElement) -> str:
+def _serialize_json(value: __PeriodTriggersElement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> __PeriodTriggersElement:
+def _deserialize_json(data: str) -> __PeriodTriggersElement:
     return cast(__PeriodTriggersElement, data)

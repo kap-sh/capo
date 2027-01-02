@@ -14,7 +14,7 @@ class StartDataSourceSyncJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDataSourceSyncJobResponse:
+def _deserialize_json(data: dict) -> StartDataSourceSyncJobResponse:
     out: StartDataSourceSyncJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]

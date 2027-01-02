@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ClusterOnLatestRevision":
-            raise capo_redshift.errors.cluster_on_latest_revision_fault.ClusterOnLatestRevisionFault.from_query(
+            raise capo_redshift.errors.cluster_on_latest_revision_fault.ClusterOnLatestRevisionFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidClusterState":
-            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_query(
+            raise capo_redshift.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("ModifyClusterDbRevisionResult")
-    out: capo_redshift.types.modify_cluster_db_revision_result.ModifyClusterDbRevisionResult = capo_redshift.types.modify_cluster_db_revision_result.deserialize_query(
+    out: capo_redshift.types.modify_cluster_db_revision_result.ModifyClusterDbRevisionResult = capo_redshift.types.modify_cluster_db_revision_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -77,7 +77,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("ModifyClusterDbRevisionResult")
-    out: capo_redshift.types.modify_cluster_db_revision_result.ModifyClusterDbRevisionResult = capo_redshift.types.modify_cluster_db_revision_result.deserialize_query(
+    out: capo_redshift.types.modify_cluster_db_revision_result.ModifyClusterDbRevisionResult = capo_redshift.types.modify_cluster_db_revision_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -129,7 +129,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyClusterDbRevision"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.modify_cluster_db_revision_message.serialize_query(
+    capo_redshift.types.modify_cluster_db_revision_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -11,20 +11,20 @@ HostingEnvironmentListType: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HostingEnvironmentListType) -> list:
+def _serialize_json(value: HostingEnvironmentListType) -> list:
     import capo_bedrock_agentcore_control.types.hosting_environment
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.hosting_environment.serialize_json(
+            capo_bedrock_agentcore_control.types.hosting_environment._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> HostingEnvironmentListType:
+def _deserialize_json(data: list) -> HostingEnvironmentListType:
     import capo_bedrock_agentcore_control.types.hosting_environment
 
     out: HostingEnvironmentListType = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> HostingEnvironmentListType:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.hosting_environment.deserialize_json(
+            capo_bedrock_agentcore_control.types.hosting_environment._deserialize_json(
                 item
             )
         )

@@ -11,7 +11,7 @@ SystemInstanceSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SystemInstanceSummaries:
+def _deserialize_aws_json_1_1(data: list) -> SystemInstanceSummaries:
     import capo_iotthingsgraph.types.system_instance_summary
 
     out: SystemInstanceSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SystemInstanceSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotthingsgraph.types.system_instance_summary.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.system_instance_summary._deserialize_aws_json_1_1(
                 item
             )
         )

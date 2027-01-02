@@ -6,5 +6,5 @@ IntentFilterName: TypeAlias = Literal["IntentName",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentFilterName) -> str:
+def _serialize_json(value: IntentFilterName) -> str:
     return value

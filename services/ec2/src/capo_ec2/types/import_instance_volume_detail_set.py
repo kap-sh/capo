@@ -13,20 +13,20 @@ ImportInstanceVolumeDetailSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportInstanceVolumeDetailSet:
+def _deserialize_ec2_query(el: Element) -> ImportInstanceVolumeDetailSet:
     import capo_ec2.types.import_instance_volume_detail_item
 
     out: ImportInstanceVolumeDetailSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.import_instance_volume_detail_item.deserialize_ec2_query(
+            capo_ec2.types.import_instance_volume_detail_item._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ImportInstanceVolumeDetailSet:
     import capo_ec2.types.import_instance_volume_detail_item
@@ -34,17 +34,17 @@ def deserialize_ec2_query_flat(
     out: ImportInstanceVolumeDetailSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.import_instance_volume_detail_item.deserialize_ec2_query(
+            capo_ec2.types.import_instance_volume_detail_item._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def redact_sensitive(value: ImportInstanceVolumeDetailSet) -> list[Any]:
+def _redact_sensitive(value: ImportInstanceVolumeDetailSet) -> list[Any]:
     import capo_ec2.types.import_instance_volume_detail_item
 
     return [
-        capo_ec2.types.import_instance_volume_detail_item.redact_sensitive(item)
+        capo_ec2.types.import_instance_volume_detail_item._redact_sensitive(item)
         for item in value
     ]

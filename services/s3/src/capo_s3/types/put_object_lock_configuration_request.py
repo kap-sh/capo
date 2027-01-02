@@ -37,13 +37,13 @@ class PutObjectLockConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutObjectLockConfigurationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "object_lock_configuration" in value:
         import capo_s3.types.object_lock_configuration
 
-        capo_s3.types.object_lock_configuration.serialize_xml(
+        capo_s3.types.object_lock_configuration._serialize_xml(
             value["object_lock_configuration"], el, "ObjectLockConfiguration"
         )

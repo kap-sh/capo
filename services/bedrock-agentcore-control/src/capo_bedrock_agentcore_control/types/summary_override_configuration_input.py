@@ -16,26 +16,26 @@ class SummaryOverrideConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SummaryOverrideConfigurationInput) -> dict:
+def _serialize_json(value: SummaryOverrideConfigurationInput) -> dict:
     out: dict = {}
     if "consolidation" in value:
         import capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input._serialize_json(
                 value["consolidation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SummaryOverrideConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: SummaryOverrideConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "consolidation" in value:
         import capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input._redact_sensitive(
                 value["consolidation"]
             )
         )

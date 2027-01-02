@@ -27,14 +27,14 @@ class AWSManagedRulesATPRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AWSManagedRulesATPRuleSet) -> dict:
+def _serialize_aws_json_1_1(value: AWSManagedRulesATPRuleSet) -> dict:
     out: dict = {}
     out["LoginPath"] = value["login_path"]
     if "request_inspection" in value:
         import capo_wafv2.types.request_inspection
 
         out["RequestInspection"] = (
-            capo_wafv2.types.request_inspection.serialize_aws_json_1_1(
+            capo_wafv2.types.request_inspection._serialize_aws_json_1_1(
                 value["request_inspection"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: AWSManagedRulesATPRuleSet) -> dict:
         import capo_wafv2.types.response_inspection
 
         out["ResponseInspection"] = (
-            capo_wafv2.types.response_inspection.serialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection._serialize_aws_json_1_1(
                 value["response_inspection"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: AWSManagedRulesATPRuleSet) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesATPRuleSet:
+def _deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesATPRuleSet:
     out: AWSManagedRulesATPRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("LoginPath") is not None:
         out["login_path"] = data["LoginPath"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesATPRuleSet:
         import capo_wafv2.types.request_inspection
 
         out["request_inspection"] = (
-            capo_wafv2.types.request_inspection.deserialize_aws_json_1_1(
+            capo_wafv2.types.request_inspection._deserialize_aws_json_1_1(
                 data["RequestInspection"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> AWSManagedRulesATPRuleSet:
         import capo_wafv2.types.response_inspection
 
         out["response_inspection"] = (
-            capo_wafv2.types.response_inspection.deserialize_aws_json_1_1(
+            capo_wafv2.types.response_inspection._deserialize_aws_json_1_1(
                 data["ResponseInspection"]
             )
         )

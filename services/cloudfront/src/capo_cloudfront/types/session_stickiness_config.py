@@ -18,13 +18,13 @@ class SessionStickinessConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: SessionStickinessConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: SessionStickinessConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "IdleTTL").text = str(value["idle_ttl"])
     SubElement(el, "MaximumTTL").text = str(value["maximum_ttl"])
 
 
-def deserialize_xml(el: Element) -> SessionStickinessConfig:
+def _deserialize_xml(el: Element) -> SessionStickinessConfig:
     out: SessionStickinessConfig = {}  # type: ignore[typeddict-item]
     child_idle_ttl = el.find("IdleTTL")
     if child_idle_ttl is not None:

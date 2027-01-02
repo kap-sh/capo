@@ -31,19 +31,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "ParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.describe_parameters_response.DescribeParametersResponse:
     out: capo_memorydb.types.describe_parameters_response.DescribeParametersResponse = (
-        capo_memorydb.types.describe_parameters_response.deserialize_cbor(
+        capo_memorydb.types.describe_parameters_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.describe_parameters_response.DescribeParametersResponse:
     out: capo_memorydb.types.describe_parameters_response.DescribeParametersResponse = (
-        capo_memorydb.types.describe_parameters_response.deserialize_cbor(
+        capo_memorydb.types.describe_parameters_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.describe_parameters_request.serialize_cbor(input_)
+        capo_memorydb.types.describe_parameters_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -16,16 +16,16 @@ class ControlBound(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ControlBound) -> dict:
+def _serialize_cbor(value: ControlBound) -> dict:
     out: dict = {}
     out["minDelta"] = value["min_delta"]
     import capo_cloudwatchomni.types.delta_mode
 
-    out["mode"] = capo_cloudwatchomni.types.delta_mode.serialize_cbor(value["mode"])
+    out["mode"] = capo_cloudwatchomni.types.delta_mode._serialize_cbor(value["mode"])
     return out
 
 
-def deserialize_cbor(data: dict) -> ControlBound:
+def _deserialize_cbor(data: dict) -> ControlBound:
     out: ControlBound = {}  # type: ignore[typeddict-item]
     if data.get("minDelta") is not None:
         out["min_delta"] = float(data["minDelta"])
@@ -34,7 +34,7 @@ def deserialize_cbor(data: dict) -> ControlBound:
     if data.get("mode") is not None:
         import capo_cloudwatchomni.types.delta_mode
 
-        out["mode"] = capo_cloudwatchomni.types.delta_mode.deserialize_cbor(
+        out["mode"] = capo_cloudwatchomni.types.delta_mode._deserialize_cbor(
             data["mode"]
         )
     else:

@@ -9,16 +9,16 @@ AgentTraces: TypeAlias = list["capo_bedrock_agent_runtime.types.trace_part.Trace
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentTraces:
+def _deserialize_json(data: list) -> AgentTraces:
     import capo_bedrock_agent_runtime.types.trace_part
 
     out: AgentTraces = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent_runtime.types.trace_part.deserialize_json(item))
+        out.append(capo_bedrock_agent_runtime.types.trace_part._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AgentTraces) -> list[Any]:
+def _redact_sensitive(value: AgentTraces) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

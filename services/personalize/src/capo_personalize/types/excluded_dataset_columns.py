@@ -13,25 +13,25 @@ ExcludedDatasetColumns: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ExcludedDatasetColumns) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: ExcludedDatasetColumns) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_personalize.types.column_names_list
 
-        out[key] = capo_personalize.types.column_names_list.serialize_aws_json_1_1(
+        out[key] = capo_personalize.types.column_names_list._serialize_aws_json_1_1(
             value
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExcludedDatasetColumns:
+def _deserialize_aws_json_1_1(data: dict) -> ExcludedDatasetColumns:
     out: ExcludedDatasetColumns = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_personalize.types.column_names_list
 
-        out[key] = capo_personalize.types.column_names_list.deserialize_aws_json_1_1(
+        out[key] = capo_personalize.types.column_names_list._deserialize_aws_json_1_1(
             value
         )
     return out

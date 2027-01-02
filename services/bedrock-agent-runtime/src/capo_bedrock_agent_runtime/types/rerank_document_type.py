@@ -9,9 +9,9 @@ RerankDocumentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankDocumentType) -> str:
+def _serialize_json(value: RerankDocumentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RerankDocumentType:
+def _deserialize_json(data: str) -> RerankDocumentType:
     return cast(RerankDocumentType, data)

@@ -27,7 +27,7 @@ class CreateViewVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateViewVersionRequest) -> dict:
+def _serialize_json(value: CreateViewVersionRequest) -> dict:
     out: dict = {}
     if "version_description" in value:
         out["VersionDescription"] = value["version_description"]

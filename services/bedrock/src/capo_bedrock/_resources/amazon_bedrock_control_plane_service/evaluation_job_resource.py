@@ -102,10 +102,8 @@ class EvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.batch_delete_evaluation_job_request
 
-            return (
-                capo_bedrock.types.batch_delete_evaluation_job_request.redact_sensitive(
-                    input_
-                )
+            return capo_bedrock.types.batch_delete_evaluation_job_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -113,11 +111,11 @@ class EvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.batch_delete_evaluation_job_response
 
-            return capo_bedrock.types.batch_delete_evaluation_job_response.redact_sensitive(
+            return capo_bedrock.types.batch_delete_evaluation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchDeleteEvaluationJob",
@@ -206,11 +204,11 @@ class EvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_evaluation_job_request
 
-            return capo_bedrock.types.create_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.create_evaluation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEvaluationJob", redact_input=_redact_input),
         )
@@ -280,7 +278,7 @@ class EvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_evaluation_job_request
 
-            return capo_bedrock.types.get_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.get_evaluation_job_request._redact_sensitive(
                 input_
             )
 
@@ -289,11 +287,11 @@ class EvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_evaluation_job_response
 
-            return capo_bedrock.types.get_evaluation_job_response.redact_sensitive(
+            return capo_bedrock.types.get_evaluation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetEvaluationJob",
@@ -370,7 +368,7 @@ class EvaluationJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEvaluationJobs")
         )
         input_: capo_bedrock.types.list_evaluation_jobs_request.ListEvaluationJobsRequest = {}
@@ -441,11 +439,11 @@ class EvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.stop_evaluation_job_request
 
-            return capo_bedrock.types.stop_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.stop_evaluation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopEvaluationJob", redact_input=_redact_input),
         )
@@ -513,10 +511,8 @@ class AsyncEvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.batch_delete_evaluation_job_request
 
-            return (
-                capo_bedrock.types.batch_delete_evaluation_job_request.redact_sensitive(
-                    input_
-                )
+            return capo_bedrock.types.batch_delete_evaluation_job_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -524,11 +520,11 @@ class AsyncEvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.batch_delete_evaluation_job_response
 
-            return capo_bedrock.types.batch_delete_evaluation_job_response.redact_sensitive(
+            return capo_bedrock.types.batch_delete_evaluation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "BatchDeleteEvaluationJob",
@@ -618,11 +614,11 @@ class AsyncEvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.create_evaluation_job_request
 
-            return capo_bedrock.types.create_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.create_evaluation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEvaluationJob", redact_input=_redact_input),
         )
@@ -693,7 +689,7 @@ class AsyncEvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_evaluation_job_request
 
-            return capo_bedrock.types.get_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.get_evaluation_job_request._redact_sensitive(
                 input_
             )
 
@@ -702,11 +698,11 @@ class AsyncEvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.get_evaluation_job_response
 
-            return capo_bedrock.types.get_evaluation_job_response.redact_sensitive(
+            return capo_bedrock.types.get_evaluation_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetEvaluationJob",
@@ -784,7 +780,7 @@ class AsyncEvaluationJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEvaluationJobs")
         )
         input_: capo_bedrock.types.list_evaluation_jobs_request.ListEvaluationJobsRequest = {}
@@ -856,11 +852,11 @@ class AsyncEvaluationJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock.types.stop_evaluation_job_request
 
-            return capo_bedrock.types.stop_evaluation_job_request.redact_sensitive(
+            return capo_bedrock.types.stop_evaluation_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopEvaluationJob", redact_input=_redact_input),
         )

@@ -11,12 +11,12 @@ ReasonSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReasonSummaryList:
+def _deserialize_json(data: list) -> ReasonSummaryList:
     import capo_accessanalyzer.types.reason_summary
 
     out: ReasonSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_accessanalyzer.types.reason_summary.deserialize_json(item))
+        out.append(capo_accessanalyzer.types.reason_summary._deserialize_json(item))
     return out

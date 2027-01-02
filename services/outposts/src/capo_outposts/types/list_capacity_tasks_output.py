@@ -18,13 +18,15 @@ class ListCapacityTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCapacityTasksOutput:
+def _deserialize_json(data: dict) -> ListCapacityTasksOutput:
     out: ListCapacityTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("CapacityTasks") is not None:
         import capo_outposts.types.capacity_task_list
 
-        out["capacity_tasks"] = capo_outposts.types.capacity_task_list.deserialize_json(
-            data["CapacityTasks"]
+        out["capacity_tasks"] = (
+            capo_outposts.types.capacity_task_list._deserialize_json(
+                data["CapacityTasks"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

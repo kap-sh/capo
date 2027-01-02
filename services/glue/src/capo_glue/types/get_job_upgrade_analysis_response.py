@@ -33,7 +33,7 @@ class GetJobUpgradeAnalysisResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetJobUpgradeAnalysisResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetJobUpgradeAnalysisResponse:
     out: GetJobUpgradeAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobName") is not None:
         out["job_name"] = data["jobName"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetJobUpgradeAnalysisResponse:
     if data.get("status") is not None:
         import capo_glue.types.status
 
-        out["status"] = capo_glue.types.status.deserialize_aws_json_1_1(data["status"])
+        out["status"] = capo_glue.types.status._deserialize_aws_json_1_1(data["status"])
     else:
         import typing
 
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetJobUpgradeAnalysisResponse:
     if data.get("analysisType") is not None:
         import capo_glue.types.analysis_type
 
-        out["analysis_type"] = capo_glue.types.analysis_type.deserialize_aws_json_1_1(
+        out["analysis_type"] = capo_glue.types.analysis_type._deserialize_aws_json_1_1(
             data["analysisType"]
         )
     if data.get("autoUpgradeEvaluationSummary") is not None:

@@ -17,24 +17,24 @@ class BatchDescribeGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchDescribeGroupsRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchDescribeGroupsRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     import capo_kiro_admin.types.external_ids
 
-    out["groupIds"] = capo_kiro_admin.types.external_ids.serialize_aws_json_1_0(
+    out["groupIds"] = capo_kiro_admin.types.external_ids._serialize_aws_json_1_0(
         value["group_ids"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDescribeGroupsRequest) -> dict:
+def _serialize_cbor(value: BatchDescribeGroupsRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     import capo_kiro_admin.types.external_ids
 
-    out["groupIds"] = capo_kiro_admin.types.external_ids.serialize_cbor(
+    out["groupIds"] = capo_kiro_admin.types.external_ids._serialize_cbor(
         value["group_ids"]
     )
     return out

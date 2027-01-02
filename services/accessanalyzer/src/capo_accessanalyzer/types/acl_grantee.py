@@ -24,7 +24,7 @@ AclGrantee: TypeAlias = AclGranteeIdMember | AclGranteeUriMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AclGrantee) -> dict:
+def _serialize_json(value: AclGrantee) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AclGrantee: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: AclGrantee) -> dict:
         raise SerializationError("AclGrantee: no variant present")
 
 
-def deserialize_json(data: dict) -> AclGrantee:
+def _deserialize_json(data: dict) -> AclGrantee:
     if data.get("id") is not None:
         return {"id": data["id"]}
     elif data.get("uri") is not None:

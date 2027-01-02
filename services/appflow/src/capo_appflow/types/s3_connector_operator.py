@@ -27,9 +27,9 @@ S3ConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3ConnectorOperator) -> str:
+def _serialize_json(value: S3ConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> S3ConnectorOperator:
+def _deserialize_json(data: str) -> S3ConnectorOperator:
     return cast(S3ConnectorOperator, data)

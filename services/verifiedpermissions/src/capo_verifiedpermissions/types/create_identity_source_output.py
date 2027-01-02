@@ -24,13 +24,13 @@ class CreateIdentitySourceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateIdentitySourceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateIdentitySourceOutput:
     out: CreateIdentitySourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("createdDate") is not None:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdDate"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateIdentitySourceOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["last_updated_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["lastUpdatedDate"]
             )
         )

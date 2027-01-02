@@ -21,13 +21,13 @@ class BodySectionRepeatDimensionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BodySectionRepeatDimensionConfiguration) -> dict:
+def _serialize_json(value: BodySectionRepeatDimensionConfiguration) -> dict:
     out: dict = {}
     if "dynamic_category_dimension_configuration" in value:
         import capo_quicksight.types.body_section_dynamic_category_dimension_configuration
 
         out["DynamicCategoryDimensionConfiguration"] = (
-            capo_quicksight.types.body_section_dynamic_category_dimension_configuration.serialize_json(
+            capo_quicksight.types.body_section_dynamic_category_dimension_configuration._serialize_json(
                 value["dynamic_category_dimension_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BodySectionRepeatDimensionConfiguration) -> dict:
         import capo_quicksight.types.body_section_dynamic_numeric_dimension_configuration
 
         out["DynamicNumericDimensionConfiguration"] = (
-            capo_quicksight.types.body_section_dynamic_numeric_dimension_configuration.serialize_json(
+            capo_quicksight.types.body_section_dynamic_numeric_dimension_configuration._serialize_json(
                 value["dynamic_numeric_dimension_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BodySectionRepeatDimensionConfiguration:
+def _deserialize_json(data: dict) -> BodySectionRepeatDimensionConfiguration:
     out: BodySectionRepeatDimensionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DynamicCategoryDimensionConfiguration") is not None:
         import capo_quicksight.types.body_section_dynamic_category_dimension_configuration
 
         out["dynamic_category_dimension_configuration"] = (
-            capo_quicksight.types.body_section_dynamic_category_dimension_configuration.deserialize_json(
+            capo_quicksight.types.body_section_dynamic_category_dimension_configuration._deserialize_json(
                 data["DynamicCategoryDimensionConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> BodySectionRepeatDimensionConfiguration:
         import capo_quicksight.types.body_section_dynamic_numeric_dimension_configuration
 
         out["dynamic_numeric_dimension_configuration"] = (
-            capo_quicksight.types.body_section_dynamic_numeric_dimension_configuration.deserialize_json(
+            capo_quicksight.types.body_section_dynamic_numeric_dimension_configuration._deserialize_json(
                 data["DynamicNumericDimensionConfiguration"]
             )
         )

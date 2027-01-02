@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyBuildResultAssetManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssetManifest:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssetManifest:
     out: AutomatedReasoningPolicyBuildResultAssetManifest = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list
 
         out["entries"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list._deserialize_json(
                 data["entries"]
             )
         )
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssetMani
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyBuildResultAssetManifest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -37,7 +37,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list
 
         out["entries"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_list._redact_sensitive(
                 value["entries"]
             )
         )

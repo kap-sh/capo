@@ -19,12 +19,12 @@ class GroupSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupSetting:
+def _deserialize_json(data: dict) -> GroupSetting:
     out: GroupSetting = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:
         import capo_cloudextensions.types.setting_list
 
-        out["settings"] = capo_cloudextensions.types.setting_list.deserialize_json(
+        out["settings"] = capo_cloudextensions.types.setting_list._deserialize_json(
             data["settings"]
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GroupSetting:
         import capo_cloudextensions.types.capability_list
 
         out["capabilities"] = (
-            capo_cloudextensions.types.capability_list.deserialize_json(
+            capo_cloudextensions.types.capability_list._deserialize_json(
                 data["capabilities"]
             )
         )

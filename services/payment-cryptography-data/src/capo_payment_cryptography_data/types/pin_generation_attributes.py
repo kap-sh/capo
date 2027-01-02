@@ -60,7 +60,7 @@ PinGenerationAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PinGenerationAttributes) -> dict:
+def _serialize_json(value: PinGenerationAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PinGenerationAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -69,7 +69,7 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.visa_pin
 
         return {
-            "VisaPin": capo_payment_cryptography_data.types.visa_pin.serialize_json(
+            "VisaPin": capo_payment_cryptography_data.types.visa_pin._serialize_json(
                 value["VisaPin"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.visa_pin_verification_value
 
         return {
-            "VisaPinVerificationValue": capo_payment_cryptography_data.types.visa_pin_verification_value.serialize_json(
+            "VisaPinVerificationValue": capo_payment_cryptography_data.types.visa_pin_verification_value._serialize_json(
                 value["VisaPinVerificationValue"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.ibm3624_pin_offset
 
         return {
-            "Ibm3624PinOffset": capo_payment_cryptography_data.types.ibm3624_pin_offset.serialize_json(
+            "Ibm3624PinOffset": capo_payment_cryptography_data.types.ibm3624_pin_offset._serialize_json(
                 value["Ibm3624PinOffset"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.ibm3624_natural_pin
 
         return {
-            "Ibm3624NaturalPin": capo_payment_cryptography_data.types.ibm3624_natural_pin.serialize_json(
+            "Ibm3624NaturalPin": capo_payment_cryptography_data.types.ibm3624_natural_pin._serialize_json(
                 value["Ibm3624NaturalPin"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.ibm3624_random_pin
 
         return {
-            "Ibm3624RandomPin": capo_payment_cryptography_data.types.ibm3624_random_pin.serialize_json(
+            "Ibm3624RandomPin": capo_payment_cryptography_data.types.ibm3624_random_pin._serialize_json(
                 value["Ibm3624RandomPin"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         import capo_payment_cryptography_data.types.ibm3624_pin_from_offset
 
         return {
-            "Ibm3624PinFromOffset": capo_payment_cryptography_data.types.ibm3624_pin_from_offset.serialize_json(
+            "Ibm3624PinFromOffset": capo_payment_cryptography_data.types.ibm3624_pin_from_offset._serialize_json(
                 value["Ibm3624PinFromOffset"]
             )
         }
@@ -117,13 +117,13 @@ def serialize_json(value: PinGenerationAttributes) -> dict:
         raise SerializationError("PinGenerationAttributes: no variant present")
 
 
-def redact_sensitive(value: PinGenerationAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: PinGenerationAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "VisaPinVerificationValue" in value:
         import capo_payment_cryptography_data.types.visa_pin_verification_value
 
         out["VisaPinVerificationValue"] = (
-            capo_payment_cryptography_data.types.visa_pin_verification_value.redact_sensitive(
+            capo_payment_cryptography_data.types.visa_pin_verification_value._redact_sensitive(
                 value["VisaPinVerificationValue"]
             )
         )
@@ -131,7 +131,7 @@ def redact_sensitive(value: PinGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.ibm3624_pin_offset
 
         out["Ibm3624PinOffset"] = (
-            capo_payment_cryptography_data.types.ibm3624_pin_offset.redact_sensitive(
+            capo_payment_cryptography_data.types.ibm3624_pin_offset._redact_sensitive(
                 value["Ibm3624PinOffset"]
             )
         )
@@ -139,7 +139,7 @@ def redact_sensitive(value: PinGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.ibm3624_natural_pin
 
         out["Ibm3624NaturalPin"] = (
-            capo_payment_cryptography_data.types.ibm3624_natural_pin.redact_sensitive(
+            capo_payment_cryptography_data.types.ibm3624_natural_pin._redact_sensitive(
                 value["Ibm3624NaturalPin"]
             )
         )
@@ -147,7 +147,7 @@ def redact_sensitive(value: PinGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.ibm3624_random_pin
 
         out["Ibm3624RandomPin"] = (
-            capo_payment_cryptography_data.types.ibm3624_random_pin.redact_sensitive(
+            capo_payment_cryptography_data.types.ibm3624_random_pin._redact_sensitive(
                 value["Ibm3624RandomPin"]
             )
         )
@@ -155,7 +155,7 @@ def redact_sensitive(value: PinGenerationAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.ibm3624_pin_from_offset
 
         out["Ibm3624PinFromOffset"] = (
-            capo_payment_cryptography_data.types.ibm3624_pin_from_offset.redact_sensitive(
+            capo_payment_cryptography_data.types.ibm3624_pin_from_offset._redact_sensitive(
                 value["Ibm3624PinFromOffset"]
             )
         )

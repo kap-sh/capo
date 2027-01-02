@@ -9,12 +9,12 @@ ActionSummaryList: TypeAlias = list["capo_fis.types.action_summary.ActionSummary
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ActionSummaryList:
+def _deserialize_json(data: list) -> ActionSummaryList:
     import capo_fis.types.action_summary
 
     out: ActionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fis.types.action_summary.deserialize_json(item))
+        out.append(capo_fis.types.action_summary._deserialize_json(item))
     return out

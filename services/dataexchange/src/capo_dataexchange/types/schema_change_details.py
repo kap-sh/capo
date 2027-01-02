@@ -19,7 +19,7 @@ class SchemaChangeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaChangeDetails) -> dict:
+def _serialize_json(value: SchemaChangeDetails) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Type"] = value["type"]

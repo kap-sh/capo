@@ -36,7 +36,7 @@ class HostedZone(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HostedZone:
+def _deserialize_xml(el: Element) -> HostedZone:
     out: HostedZone = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -57,7 +57,7 @@ def deserialize_xml(el: Element) -> HostedZone:
     if child_config is not None:
         import capo_route_53.types.hosted_zone_config
 
-        out["config"] = capo_route_53.types.hosted_zone_config.deserialize_xml(
+        out["config"] = capo_route_53.types.hosted_zone_config._deserialize_xml(
             child_config
         )
     child_resource_record_set_count = el.find("ResourceRecordSetCount")
@@ -69,14 +69,14 @@ def deserialize_xml(el: Element) -> HostedZone:
     if child_linked_service is not None:
         import capo_route_53.types.linked_service
 
-        out["linked_service"] = capo_route_53.types.linked_service.deserialize_xml(
+        out["linked_service"] = capo_route_53.types.linked_service._deserialize_xml(
             child_linked_service
         )
     child_features = el.find("Features")
     if child_features is not None:
         import capo_route_53.types.hosted_zone_features
 
-        out["features"] = capo_route_53.types.hosted_zone_features.deserialize_xml(
+        out["features"] = capo_route_53.types.hosted_zone_features._deserialize_xml(
             child_features
         )
     return out

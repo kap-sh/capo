@@ -25,14 +25,14 @@ class CreateCaseRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCaseRuleRequest) -> dict:
+def _serialize_json(value: CreateCaseRuleRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_connectcases.types.case_rule_details
 
-    out["rule"] = capo_connectcases.types.case_rule_details.serialize_json(
+    out["rule"] = capo_connectcases.types.case_rule_details._serialize_json(
         value["rule"]
     )
     return out

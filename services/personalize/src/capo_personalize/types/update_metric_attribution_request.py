@@ -29,13 +29,13 @@ class UpdateMetricAttributionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateMetricAttributionRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateMetricAttributionRequest) -> dict:
     out: dict = {}
     if "add_metrics" in value:
         import capo_personalize.types.metric_attributes
 
         out["addMetrics"] = (
-            capo_personalize.types.metric_attributes.serialize_aws_json_1_1(
+            capo_personalize.types.metric_attributes._serialize_aws_json_1_1(
                 value["add_metrics"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateMetricAttributionRequest) -> dict:
         import capo_personalize.types.metric_attributes_names_list
 
         out["removeMetrics"] = (
-            capo_personalize.types.metric_attributes_names_list.serialize_aws_json_1_1(
+            capo_personalize.types.metric_attributes_names_list._serialize_aws_json_1_1(
                 value["remove_metrics"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateMetricAttributionRequest) -> dict:
         import capo_personalize.types.metric_attribution_output
 
         out["metricsOutputConfig"] = (
-            capo_personalize.types.metric_attribution_output.serialize_aws_json_1_1(
+            capo_personalize.types.metric_attribution_output._serialize_aws_json_1_1(
                 value["metrics_output_config"]
             )
         )

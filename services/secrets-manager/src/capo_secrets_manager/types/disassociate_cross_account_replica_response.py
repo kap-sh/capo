@@ -18,7 +18,7 @@ class DisassociateCrossAccountReplicaResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisassociateCrossAccountReplicaResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DisassociateCrossAccountReplicaResponse:
     out: DisassociateCrossAccountReplicaResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]

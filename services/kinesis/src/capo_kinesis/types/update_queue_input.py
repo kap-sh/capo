@@ -17,12 +17,14 @@ class UpdateQueueInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateQueueInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateQueueInput) -> dict:
     out: dict = {}
     out["QueueARN"] = value["queue_arn"]
     import capo_kinesis.types.queue_attributes
 
-    out["QueueAttributes"] = capo_kinesis.types.queue_attributes.serialize_aws_json_1_1(
-        value["queue_attributes"]
+    out["QueueAttributes"] = (
+        capo_kinesis.types.queue_attributes._serialize_aws_json_1_1(
+            value["queue_attributes"]
+        )
     )
     return out

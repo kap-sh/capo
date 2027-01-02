@@ -22,13 +22,13 @@ class GetContactMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetContactMetricsResponse:
+def _deserialize_json(data: dict) -> GetContactMetricsResponse:
     out: GetContactMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetricResults") is not None:
         import capo_connect.types.contact_metric_results
 
         out["metric_results"] = (
-            capo_connect.types.contact_metric_results.deserialize_json(
+            capo_connect.types.contact_metric_results._deserialize_json(
                 data["MetricResults"]
             )
         )

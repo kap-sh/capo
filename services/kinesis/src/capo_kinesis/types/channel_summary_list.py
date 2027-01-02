@@ -11,12 +11,12 @@ ChannelSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ChannelSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> ChannelSummaryList:
     import capo_kinesis.types.channel_summary
 
     out: ChannelSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kinesis.types.channel_summary.deserialize_aws_json_1_1(item))
+        out.append(capo_kinesis.types.channel_summary._deserialize_aws_json_1_1(item))
     return out

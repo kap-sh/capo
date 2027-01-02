@@ -11,12 +11,12 @@ NotificationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotificationSummaryList:
+def _deserialize_json(data: list) -> NotificationSummaryList:
     import capo_connect.types.notification
 
     out: NotificationSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.notification.deserialize_json(item))
+        out.append(capo_connect.types.notification._deserialize_json(item))
     return out

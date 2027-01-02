@@ -14,11 +14,11 @@ class UpdateOrganizationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateOrganizationConfigurationRequest) -> dict:
     out: dict = {}
     import capo_inspector2.types.auto_enable
 
-    out["autoEnable"] = capo_inspector2.types.auto_enable.serialize_json(
+    out["autoEnable"] = capo_inspector2.types.auto_enable._serialize_json(
         value["auto_enable"]
     )
     return out

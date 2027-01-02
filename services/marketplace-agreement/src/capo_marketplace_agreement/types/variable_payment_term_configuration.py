@@ -19,12 +19,12 @@ class VariablePaymentTermConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VariablePaymentTermConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: VariablePaymentTermConfiguration) -> dict:
     out: dict = {}
     import capo_marketplace_agreement.types.payment_request_approval_strategy
 
     out["paymentRequestApprovalStrategy"] = (
-        capo_marketplace_agreement.types.payment_request_approval_strategy.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.payment_request_approval_strategy._serialize_aws_json_1_0(
             value["payment_request_approval_strategy"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_0(value: VariablePaymentTermConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VariablePaymentTermConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> VariablePaymentTermConfiguration:
     out: VariablePaymentTermConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("paymentRequestApprovalStrategy") is not None:
         import capo_marketplace_agreement.types.payment_request_approval_strategy
 
         out["payment_request_approval_strategy"] = (
-            capo_marketplace_agreement.types.payment_request_approval_strategy.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.payment_request_approval_strategy._deserialize_aws_json_1_0(
                 data["paymentRequestApprovalStrategy"]
             )
         )
@@ -56,12 +56,12 @@ def deserialize_aws_json_1_0(data: dict) -> VariablePaymentTermConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VariablePaymentTermConfiguration) -> dict:
+def _serialize_cbor(value: VariablePaymentTermConfiguration) -> dict:
     out: dict = {}
     import capo_marketplace_agreement.types.payment_request_approval_strategy
 
     out["paymentRequestApprovalStrategy"] = (
-        capo_marketplace_agreement.types.payment_request_approval_strategy.serialize_cbor(
+        capo_marketplace_agreement.types.payment_request_approval_strategy._serialize_cbor(
             value["payment_request_approval_strategy"]
         )
     )
@@ -70,13 +70,13 @@ def serialize_cbor(value: VariablePaymentTermConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> VariablePaymentTermConfiguration:
+def _deserialize_cbor(data: dict) -> VariablePaymentTermConfiguration:
     out: VariablePaymentTermConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("paymentRequestApprovalStrategy") is not None:
         import capo_marketplace_agreement.types.payment_request_approval_strategy
 
         out["payment_request_approval_strategy"] = (
-            capo_marketplace_agreement.types.payment_request_approval_strategy.deserialize_cbor(
+            capo_marketplace_agreement.types.payment_request_approval_strategy._deserialize_cbor(
                 data["paymentRequestApprovalStrategy"]
             )
         )

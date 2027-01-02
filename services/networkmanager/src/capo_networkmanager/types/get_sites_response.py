@@ -17,12 +17,12 @@ class GetSitesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSitesResponse:
+def _deserialize_json(data: dict) -> GetSitesResponse:
     out: GetSitesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sites") is not None:
         import capo_networkmanager.types.site_list
 
-        out["sites"] = capo_networkmanager.types.site_list.deserialize_json(
+        out["sites"] = capo_networkmanager.types.site_list._deserialize_json(
             data["Sites"]
         )
     if data.get("NextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> GetSitesResponse:
     return out
 
 
-def redact_sensitive(value: GetSitesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSitesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sites" in value:
         import capo_networkmanager.types.site_list
 
-        out["sites"] = capo_networkmanager.types.site_list.redact_sensitive(
+        out["sites"] = capo_networkmanager.types.site_list._redact_sensitive(
             value["sites"]
         )
     return out

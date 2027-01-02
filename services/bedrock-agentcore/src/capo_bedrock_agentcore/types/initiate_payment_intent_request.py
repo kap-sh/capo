@@ -30,7 +30,7 @@ class InitiatePaymentIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiatePaymentIntentRequest) -> dict:
+def _serialize_json(value: InitiatePaymentIntentRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentIntentId"] = value["payment_intent_id"]

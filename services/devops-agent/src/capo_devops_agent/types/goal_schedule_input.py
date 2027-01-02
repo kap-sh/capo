@@ -14,11 +14,11 @@ class GoalScheduleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoalScheduleInput) -> dict:
+def _serialize_json(value: GoalScheduleInput) -> dict:
     out: dict = {}
     import capo_devops_agent.types.scheduler_state
 
-    out["state"] = capo_devops_agent.types.scheduler_state.serialize_json(
+    out["state"] = capo_devops_agent.types.scheduler_state._serialize_json(
         value["state"]
     )
     return out

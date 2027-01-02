@@ -9,9 +9,9 @@ LogSubscription: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogSubscription) -> str:
+def _serialize_json(value: LogSubscription) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LogSubscription:
+def _deserialize_json(data: str) -> LogSubscription:
     return cast(LogSubscription, data)

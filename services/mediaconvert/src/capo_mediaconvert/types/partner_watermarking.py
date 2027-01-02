@@ -16,26 +16,26 @@ class PartnerWatermarking(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PartnerWatermarking) -> dict:
+def _serialize_json(value: PartnerWatermarking) -> dict:
     out: dict = {}
     if "nexguard_file_marker_settings" in value:
         import capo_mediaconvert.types.nex_guard_file_marker_settings
 
         out["nexguardFileMarkerSettings"] = (
-            capo_mediaconvert.types.nex_guard_file_marker_settings.serialize_json(
+            capo_mediaconvert.types.nex_guard_file_marker_settings._serialize_json(
                 value["nexguard_file_marker_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PartnerWatermarking:
+def _deserialize_json(data: dict) -> PartnerWatermarking:
     out: PartnerWatermarking = {}  # type: ignore[typeddict-item]
     if data.get("nexguardFileMarkerSettings") is not None:
         import capo_mediaconvert.types.nex_guard_file_marker_settings
 
         out["nexguard_file_marker_settings"] = (
-            capo_mediaconvert.types.nex_guard_file_marker_settings.deserialize_json(
+            capo_mediaconvert.types.nex_guard_file_marker_settings._deserialize_json(
                 data["nexguardFileMarkerSettings"]
             )
         )

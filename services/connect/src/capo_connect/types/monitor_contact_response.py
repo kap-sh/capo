@@ -17,7 +17,7 @@ class MonitorContactResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MonitorContactResponse:
+def _deserialize_json(data: dict) -> MonitorContactResponse:
     out: MonitorContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactId") is not None:
         out["contact_id"] = data["ContactId"]

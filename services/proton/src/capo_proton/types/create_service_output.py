@@ -16,12 +16,12 @@ class CreateServiceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateServiceOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateServiceOutput:
     out: CreateServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         import capo_proton.types.service
 
-        out["service"] = capo_proton.types.service.deserialize_aws_json_1_0(
+        out["service"] = capo_proton.types.service._deserialize_aws_json_1_0(
             data["service"]
         )
     else:
@@ -29,10 +29,10 @@ def deserialize_aws_json_1_0(data: dict) -> CreateServiceOutput:
     return out
 
 
-def redact_sensitive(value: CreateServiceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateServiceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "service" in value:
         import capo_proton.types.service
 
-        out["service"] = capo_proton.types.service.redact_sensitive(value["service"])
+        out["service"] = capo_proton.types.service._redact_sensitive(value["service"])
     return out

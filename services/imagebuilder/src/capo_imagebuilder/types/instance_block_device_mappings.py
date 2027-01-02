@@ -11,18 +11,18 @@ InstanceBlockDeviceMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceBlockDeviceMappings) -> list:
+def _serialize_json(value: InstanceBlockDeviceMappings) -> list:
     import capo_imagebuilder.types.instance_block_device_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_imagebuilder.types.instance_block_device_mapping.serialize_json(item)
+            capo_imagebuilder.types.instance_block_device_mapping._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> InstanceBlockDeviceMappings:
+def _deserialize_json(data: list) -> InstanceBlockDeviceMappings:
     import capo_imagebuilder.types.instance_block_device_mapping
 
     out: InstanceBlockDeviceMappings = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> InstanceBlockDeviceMappings:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.instance_block_device_mapping.deserialize_json(item)
+            capo_imagebuilder.types.instance_block_device_mapping._deserialize_json(
+                item
+            )
         )
     return out

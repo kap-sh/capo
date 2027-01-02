@@ -21,7 +21,7 @@ class AssociationOverview(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociationOverview:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationOverview:
     out: AssociationOverview = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationOverview:
         import capo_ssm.types.association_status_aggregated_count
 
         out["association_status_aggregated_count"] = (
-            capo_ssm.types.association_status_aggregated_count.deserialize_aws_json_1_1(
+            capo_ssm.types.association_status_aggregated_count._deserialize_aws_json_1_1(
                 data["AssociationStatusAggregatedCount"]
             )
         )

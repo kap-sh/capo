@@ -13,9 +13,9 @@ NotebookInstanceAcceleratorType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookInstanceAcceleratorType) -> str:
+def _serialize_aws_json_1_1(value: NotebookInstanceAcceleratorType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> NotebookInstanceAcceleratorType:
+def _deserialize_aws_json_1_1(data: str) -> NotebookInstanceAcceleratorType:
     return cast(NotebookInstanceAcceleratorType, data)

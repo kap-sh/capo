@@ -219,7 +219,7 @@ class AsyncMediaConvertClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMediaConvertClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -293,7 +293,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCertificate")
         )
         input_: capo_mediaconvert.types.associate_certificate_request.AssociateCertificateRequest = {}
@@ -345,7 +345,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelJob")
         )
         input_: capo_mediaconvert.types.cancel_job_request.CancelJobRequest = {"id": id}
@@ -445,7 +445,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJob")
         )
         input_: capo_mediaconvert.types.create_job_request.CreateJobRequest = {}
@@ -562,7 +562,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJobTemplate")
         )
         input_: capo_mediaconvert.types.create_job_template_request.CreateJobTemplateRequest = {}
@@ -646,7 +646,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePreset")
         )
         input_: capo_mediaconvert.types.create_preset_request.CreatePresetRequest = {}
@@ -728,7 +728,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQueue")
         )
         input_: capo_mediaconvert.types.create_queue_request.CreateQueueRequest = {}
@@ -796,7 +796,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceShare")
         )
         input_: capo_mediaconvert.types.create_resource_share_request.CreateResourceShareRequest = {}
@@ -852,7 +852,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJobTemplate")
         )
         input_: capo_mediaconvert.types.delete_job_template_request.DeleteJobTemplateRequest = {
@@ -898,7 +898,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_mediaconvert.types.delete_policy_request.DeletePolicyRequest = {}
@@ -948,7 +948,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePreset")
         )
         input_: capo_mediaconvert.types.delete_preset_request.DeletePresetRequest = {
@@ -1000,7 +1000,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueue")
         )
         input_: capo_mediaconvert.types.delete_queue_request.DeleteQueueRequest = {
@@ -1060,7 +1060,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEndpoints")
         )
         input_: capo_mediaconvert.types.describe_endpoints_request.DescribeEndpointsRequest = {}
@@ -1142,7 +1142,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCertificate")
         )
         input_: capo_mediaconvert.types.disassociate_certificate_request.DisassociateCertificateRequest = {
@@ -1194,7 +1194,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob")
         )
         input_: capo_mediaconvert.types.get_job_request.GetJobRequest = {"id": id}
@@ -1244,7 +1244,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobsQueryResults")
         )
         input_: capo_mediaconvert.types.get_jobs_query_results_request.GetJobsQueryResultsRequest = {
@@ -1296,7 +1296,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJobTemplate")
         )
         input_: capo_mediaconvert.types.get_job_template_request.GetJobTemplateRequest = {
@@ -1342,7 +1342,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_mediaconvert.types.get_policy_request.GetPolicyRequest = {}
@@ -1392,7 +1392,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPreset")
         )
         input_: capo_mediaconvert.types.get_preset_request.GetPresetRequest = {
@@ -1444,7 +1444,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQueue")
         )
         input_: capo_mediaconvert.types.get_queue_request.GetQueueRequest = {
@@ -1506,7 +1506,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_mediaconvert.types.list_jobs_request.ListJobsRequest = {}
@@ -1608,7 +1608,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobTemplates")
         )
         input_: capo_mediaconvert.types.list_job_templates_request.ListJobTemplatesRequest = {}
@@ -1710,7 +1710,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPresets")
         )
         input_: capo_mediaconvert.types.list_presets_request.ListPresetsRequest = {}
@@ -1808,7 +1808,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueues")
         )
         input_: capo_mediaconvert.types.list_queues_request.ListQueuesRequest = {}
@@ -1894,7 +1894,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_mediaconvert.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1950,7 +1950,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVersions")
         )
         input_: capo_mediaconvert.types.list_versions_request.ListVersionsRequest = {}
@@ -2031,7 +2031,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Probe")
         )
         input_: capo_mediaconvert.types.probe_request.ProbeRequest = {}
@@ -2083,7 +2083,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPolicy")
         )
         input_: capo_mediaconvert.types.put_policy_request.PutPolicyRequest = {}
@@ -2147,7 +2147,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchJobs")
         )
         input_: capo_mediaconvert.types.search_jobs_request.SearchJobsRequest = {}
@@ -2251,7 +2251,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartJobsQuery")
         )
         input_: capo_mediaconvert.types.start_jobs_query_request.StartJobsQueryRequest = {}
@@ -2313,7 +2313,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_mediaconvert.types.tag_resource_request.TagResourceRequest = {}
@@ -2371,7 +2371,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_mediaconvert.types.untag_resource_request.UntagResourceRequest = {
@@ -2457,7 +2457,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateJobTemplate")
         )
         input_: capo_mediaconvert.types.update_job_template_request.UpdateJobTemplateRequest = {
@@ -2535,7 +2535,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePreset")
         )
         input_: capo_mediaconvert.types.update_preset_request.UpdatePresetRequest = {
@@ -2607,7 +2607,7 @@ class AsyncMediaConvertClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQueue")
         )
         input_: capo_mediaconvert.types.update_queue_request.UpdateQueueRequest = {

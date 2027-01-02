@@ -18,24 +18,24 @@ class PartitionedPrefix(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PartitionedPrefix, parent: Element, tag: str) -> None:
+def _serialize_xml(value: PartitionedPrefix, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "partition_date_source" in value:
         import capo_s3.types.partition_date_source
 
-        capo_s3.types.partition_date_source.serialize_xml(
+        capo_s3.types.partition_date_source._serialize_xml(
             value["partition_date_source"], el, "PartitionDateSource"
         )
 
 
-def deserialize_xml(el: Element) -> PartitionedPrefix:
+def _deserialize_xml(el: Element) -> PartitionedPrefix:
     out: PartitionedPrefix = {}  # type: ignore[typeddict-item]
     child_partition_date_source = el.find("PartitionDateSource")
     if child_partition_date_source is not None:
         import capo_s3.types.partition_date_source
 
         out["partition_date_source"] = (
-            capo_s3.types.partition_date_source.deserialize_xml(
+            capo_s3.types.partition_date_source._deserialize_xml(
                 child_partition_date_source
             )
         )

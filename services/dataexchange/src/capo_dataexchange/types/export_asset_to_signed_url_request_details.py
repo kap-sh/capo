@@ -18,7 +18,7 @@ class ExportAssetToSignedUrlRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportAssetToSignedUrlRequestDetails) -> dict:
+def _serialize_json(value: ExportAssetToSignedUrlRequestDetails) -> dict:
     out: dict = {}
     out["AssetId"] = value["asset_id"]
     out["DataSetId"] = value["data_set_id"]

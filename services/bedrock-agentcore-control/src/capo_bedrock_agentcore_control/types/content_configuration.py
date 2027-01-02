@@ -17,28 +17,28 @@ class ContentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentConfiguration) -> dict:
+def _serialize_json(value: ContentConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.content_type
 
-    out["type"] = capo_bedrock_agentcore_control.types.content_type.serialize_json(
+    out["type"] = capo_bedrock_agentcore_control.types.content_type._serialize_json(
         value["type"]
     )
     import capo_bedrock_agentcore_control.types.content_level
 
-    out["level"] = capo_bedrock_agentcore_control.types.content_level.serialize_json(
+    out["level"] = capo_bedrock_agentcore_control.types.content_level._serialize_json(
         value.get("level", "METADATA_ONLY")
     )
     return out
 
 
-def deserialize_json(data: dict) -> ContentConfiguration:
+def _deserialize_json(data: dict) -> ContentConfiguration:
     out: ContentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore_control.types.content_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.content_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.content_type._deserialize_json(
                 data["type"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ContentConfiguration:
         import capo_bedrock_agentcore_control.types.content_level
 
         out["level"] = (
-            capo_bedrock_agentcore_control.types.content_level.deserialize_json(
+            capo_bedrock_agentcore_control.types.content_level._deserialize_json(
                 data["level"]
             )
         )

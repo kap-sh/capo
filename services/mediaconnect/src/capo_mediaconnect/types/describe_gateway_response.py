@@ -14,12 +14,12 @@ class DescribeGatewayResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeGatewayResponse:
+def _deserialize_json(data: dict) -> DescribeGatewayResponse:
     out: DescribeGatewayResponse = {}  # type: ignore[typeddict-item]
     if data.get("gateway") is not None:
         import capo_mediaconnect.types.gateway
 
-        out["gateway"] = capo_mediaconnect.types.gateway.deserialize_json(
+        out["gateway"] = capo_mediaconnect.types.gateway._deserialize_json(
             data["gateway"]
         )
     return out

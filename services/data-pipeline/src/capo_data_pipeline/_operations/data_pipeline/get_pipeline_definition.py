@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceError":
-            raise capo_data_pipeline.errors.internal_service_error.InternalServiceError.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.internal_service_error.InternalServiceError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_data_pipeline.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineDeletedException":
-            raise capo_data_pipeline.errors.pipeline_deleted_exception.PipelineDeletedException.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.pipeline_deleted_exception.PipelineDeletedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_data_pipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_aws_json_1_1(
+            raise capo_data_pipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
 ) -> (
     capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput
 ):
-    out: capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput = capo_data_pipeline.types.get_pipeline_definition_output.deserialize_aws_json_1_1(
+    out: capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput = capo_data_pipeline.types.get_pipeline_definition_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
 ) -> (
     capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput
 ):
-    out: capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput = capo_data_pipeline.types.get_pipeline_definition_output.deserialize_aws_json_1_1(
+    out: capo_data_pipeline.types.get_pipeline_definition_output.GetPipelineDefinitionOutput = capo_data_pipeline.types.get_pipeline_definition_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DataPipeline.GetPipelineDefinition"
     body: bytes | None = json.dumps(
-        capo_data_pipeline.types.get_pipeline_definition_input.serialize_aws_json_1_1(
+        capo_data_pipeline.types.get_pipeline_definition_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

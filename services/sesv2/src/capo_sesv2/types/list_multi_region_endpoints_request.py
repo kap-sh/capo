@@ -17,6 +17,6 @@ class ListMultiRegionEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMultiRegionEndpointsRequest) -> dict:
+def _serialize_json(value: ListMultiRegionEndpointsRequest) -> dict:
     out: dict = {}
     return out

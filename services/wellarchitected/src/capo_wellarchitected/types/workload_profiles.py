@@ -11,12 +11,12 @@ WorkloadProfiles: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkloadProfiles:
+def _deserialize_json(data: list) -> WorkloadProfiles:
     import capo_wellarchitected.types.workload_profile
 
     out: WorkloadProfiles = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.workload_profile.deserialize_json(item))
+        out.append(capo_wellarchitected.types.workload_profile._deserialize_json(item))
     return out

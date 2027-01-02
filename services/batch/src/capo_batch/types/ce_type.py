@@ -9,9 +9,9 @@ CEType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CEType) -> str:
+def _serialize_json(value: CEType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CEType:
+def _deserialize_json(data: str) -> CEType:
     return cast(CEType, data)

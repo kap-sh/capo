@@ -11,21 +11,21 @@ ExpirationDataRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpirationDataRuleList) -> list:
+def _serialize_json(value: ExpirationDataRuleList) -> list:
     import capo_s3files.types.expiration_data_rule
 
     out: list = []
     for item in value:
-        out.append(capo_s3files.types.expiration_data_rule.serialize_json(item))
+        out.append(capo_s3files.types.expiration_data_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ExpirationDataRuleList:
+def _deserialize_json(data: list) -> ExpirationDataRuleList:
     import capo_s3files.types.expiration_data_rule
 
     out: ExpirationDataRuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_s3files.types.expiration_data_rule.deserialize_json(item))
+        out.append(capo_s3files.types.expiration_data_rule._deserialize_json(item))
     return out

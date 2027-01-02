@@ -22,13 +22,13 @@ class PutHypervisorPropertyMappingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutHypervisorPropertyMappingsInput) -> dict:
+def _serialize_aws_json_1_0(value: PutHypervisorPropertyMappingsInput) -> dict:
     out: dict = {}
     out["HypervisorArn"] = value["hypervisor_arn"]
     import capo_backup_gateway.types.vmware_to_aws_tag_mappings
 
     out["VmwareToAwsTagMappings"] = (
-        capo_backup_gateway.types.vmware_to_aws_tag_mappings.serialize_aws_json_1_0(
+        capo_backup_gateway.types.vmware_to_aws_tag_mappings._serialize_aws_json_1_0(
             value["vmware_to_aws_tag_mappings"]
         )
     )
@@ -37,13 +37,13 @@ def serialize_aws_json_1_0(value: PutHypervisorPropertyMappingsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutHypervisorPropertyMappingsInput) -> dict:
+def _serialize_cbor(value: PutHypervisorPropertyMappingsInput) -> dict:
     out: dict = {}
     out["HypervisorArn"] = value["hypervisor_arn"]
     import capo_backup_gateway.types.vmware_to_aws_tag_mappings
 
     out["VmwareToAwsTagMappings"] = (
-        capo_backup_gateway.types.vmware_to_aws_tag_mappings.serialize_cbor(
+        capo_backup_gateway.types.vmware_to_aws_tag_mappings._serialize_cbor(
             value["vmware_to_aws_tag_mappings"]
         )
     )

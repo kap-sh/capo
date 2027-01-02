@@ -18,14 +18,14 @@ class DeleteLocalGatewayRouteTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteLocalGatewayRouteTableResult:
+def _deserialize_ec2_query(el: Element) -> DeleteLocalGatewayRouteTableResult:
     out: DeleteLocalGatewayRouteTableResult = {}  # type: ignore[typeddict-item]
     child_local_gateway_route_table = el.find("localGatewayRouteTable")
     if child_local_gateway_route_table is not None:
         import capo_ec2.types.local_gateway_route_table
 
         out["local_gateway_route_table"] = (
-            capo_ec2.types.local_gateway_route_table.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_route_table._deserialize_ec2_query(
                 child_local_gateway_route_table
             )
         )

@@ -16,7 +16,7 @@ class BulkOperationBytes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BulkOperationBytes:
+def _deserialize_aws_json_1_0(data: dict) -> BulkOperationBytes:
     out: BulkOperationBytes = {}  # type: ignore[typeddict-item]
     if data.get("BulkPutBytes") is not None:
         out["bulk_put_bytes"] = data["BulkPutBytes"]

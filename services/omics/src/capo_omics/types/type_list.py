@@ -9,5 +9,5 @@ TypeList: TypeAlias = list["capo_omics.types.share_resource_type.ShareResourceTy
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypeList) -> list:
+def _serialize_json(value: TypeList) -> list:
     return list(value)

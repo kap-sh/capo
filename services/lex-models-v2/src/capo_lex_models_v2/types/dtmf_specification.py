@@ -22,7 +22,7 @@ class DTMFSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DTMFSpecification) -> dict:
+def _serialize_json(value: DTMFSpecification) -> dict:
     out: dict = {}
     out["maxLength"] = value["max_length"]
     out["endTimeoutMs"] = value["end_timeout_ms"]
@@ -31,7 +31,7 @@ def serialize_json(value: DTMFSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DTMFSpecification:
+def _deserialize_json(data: dict) -> DTMFSpecification:
     out: DTMFSpecification = {}  # type: ignore[typeddict-item]
     if data.get("maxLength") is not None:
         out["max_length"] = data["maxLength"]

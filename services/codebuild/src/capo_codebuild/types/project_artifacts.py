@@ -44,11 +44,11 @@ class ProjectArtifacts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectArtifacts) -> dict:
+def _serialize_aws_json_1_1(value: ProjectArtifacts) -> dict:
     out: dict = {}
     import capo_codebuild.types.artifacts_type
 
-    out["type"] = capo_codebuild.types.artifacts_type.serialize_aws_json_1_1(
+    out["type"] = capo_codebuild.types.artifacts_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "location" in value:
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: ProjectArtifacts) -> dict:
         import capo_codebuild.types.artifact_namespace
 
         out["namespaceType"] = (
-            capo_codebuild.types.artifact_namespace.serialize_aws_json_1_1(
+            capo_codebuild.types.artifact_namespace._serialize_aws_json_1_1(
                 value["namespace_type"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: ProjectArtifacts) -> dict:
         import capo_codebuild.types.artifact_packaging
 
         out["packaging"] = (
-            capo_codebuild.types.artifact_packaging.serialize_aws_json_1_1(
+            capo_codebuild.types.artifact_packaging._serialize_aws_json_1_1(
                 value["packaging"]
             )
         )
@@ -83,19 +83,19 @@ def serialize_aws_json_1_1(value: ProjectArtifacts) -> dict:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucketOwnerAccess"] = (
-            capo_codebuild.types.bucket_owner_access.serialize_aws_json_1_1(
+            capo_codebuild.types.bucket_owner_access._serialize_aws_json_1_1(
                 value["bucket_owner_access"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProjectArtifacts:
+def _deserialize_aws_json_1_1(data: dict) -> ProjectArtifacts:
     out: ProjectArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.artifacts_type
 
-        out["type"] = capo_codebuild.types.artifacts_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.artifacts_type._deserialize_aws_json_1_1(
             data["type"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectArtifacts:
         import capo_codebuild.types.artifact_namespace
 
         out["namespace_type"] = (
-            capo_codebuild.types.artifact_namespace.deserialize_aws_json_1_1(
+            capo_codebuild.types.artifact_namespace._deserialize_aws_json_1_1(
                 data["namespaceType"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectArtifacts:
         import capo_codebuild.types.artifact_packaging
 
         out["packaging"] = (
-            capo_codebuild.types.artifact_packaging.deserialize_aws_json_1_1(
+            capo_codebuild.types.artifact_packaging._deserialize_aws_json_1_1(
                 data["packaging"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectArtifacts:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucket_owner_access"] = (
-            capo_codebuild.types.bucket_owner_access.deserialize_aws_json_1_1(
+            capo_codebuild.types.bucket_owner_access._deserialize_aws_json_1_1(
                 data["bucketOwnerAccess"]
             )
         )
@@ -144,11 +144,11 @@ def deserialize_aws_json_1_1(data: dict) -> ProjectArtifacts:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProjectArtifacts) -> dict:
+def _serialize_cbor(value: ProjectArtifacts) -> dict:
     out: dict = {}
     import capo_codebuild.types.artifacts_type
 
-    out["type"] = capo_codebuild.types.artifacts_type.serialize_cbor(value["type"])
+    out["type"] = capo_codebuild.types.artifacts_type._serialize_cbor(value["type"])
     if "location" in value:
         out["location"] = value["location"]
     if "path" in value:
@@ -156,7 +156,7 @@ def serialize_cbor(value: ProjectArtifacts) -> dict:
     if "namespace_type" in value:
         import capo_codebuild.types.artifact_namespace
 
-        out["namespaceType"] = capo_codebuild.types.artifact_namespace.serialize_cbor(
+        out["namespaceType"] = capo_codebuild.types.artifact_namespace._serialize_cbor(
             value["namespace_type"]
         )
     if "name" in value:
@@ -164,7 +164,7 @@ def serialize_cbor(value: ProjectArtifacts) -> dict:
     if "packaging" in value:
         import capo_codebuild.types.artifact_packaging
 
-        out["packaging"] = capo_codebuild.types.artifact_packaging.serialize_cbor(
+        out["packaging"] = capo_codebuild.types.artifact_packaging._serialize_cbor(
             value["packaging"]
         )
     if "override_artifact_name" in value:
@@ -177,19 +177,21 @@ def serialize_cbor(value: ProjectArtifacts) -> dict:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucketOwnerAccess"] = (
-            capo_codebuild.types.bucket_owner_access.serialize_cbor(
+            capo_codebuild.types.bucket_owner_access._serialize_cbor(
                 value["bucket_owner_access"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ProjectArtifacts:
+def _deserialize_cbor(data: dict) -> ProjectArtifacts:
     out: ProjectArtifacts = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.artifacts_type
 
-        out["type"] = capo_codebuild.types.artifacts_type.deserialize_cbor(data["type"])
+        out["type"] = capo_codebuild.types.artifacts_type._deserialize_cbor(
+            data["type"]
+        )
     else:
         import typing
 
@@ -204,7 +206,7 @@ def deserialize_cbor(data: dict) -> ProjectArtifacts:
         import capo_codebuild.types.artifact_namespace
 
         out["namespace_type"] = (
-            capo_codebuild.types.artifact_namespace.deserialize_cbor(
+            capo_codebuild.types.artifact_namespace._deserialize_cbor(
                 data["namespaceType"]
             )
         )
@@ -213,7 +215,7 @@ def deserialize_cbor(data: dict) -> ProjectArtifacts:
     if data.get("packaging") is not None:
         import capo_codebuild.types.artifact_packaging
 
-        out["packaging"] = capo_codebuild.types.artifact_packaging.deserialize_cbor(
+        out["packaging"] = capo_codebuild.types.artifact_packaging._deserialize_cbor(
             data["packaging"]
         )
     if data.get("overrideArtifactName") is not None:
@@ -226,7 +228,7 @@ def deserialize_cbor(data: dict) -> ProjectArtifacts:
         import capo_codebuild.types.bucket_owner_access
 
         out["bucket_owner_access"] = (
-            capo_codebuild.types.bucket_owner_access.deserialize_cbor(
+            capo_codebuild.types.bucket_owner_access._deserialize_cbor(
                 data["bucketOwnerAccess"]
             )
         )

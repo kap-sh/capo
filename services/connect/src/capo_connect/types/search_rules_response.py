@@ -22,12 +22,12 @@ class SearchRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchRulesResponse:
+def _deserialize_json(data: dict) -> SearchRulesResponse:
     out: SearchRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_connect.types.rule_search_summary_list
 
-        out["rules"] = capo_connect.types.rule_search_summary_list.deserialize_json(
+        out["rules"] = capo_connect.types.rule_search_summary_list._deserialize_json(
             data["Rules"]
         )
     else:

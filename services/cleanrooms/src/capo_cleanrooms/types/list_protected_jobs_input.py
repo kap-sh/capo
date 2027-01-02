@@ -25,6 +25,6 @@ class ListProtectedJobsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProtectedJobsInput) -> dict:
+def _serialize_json(value: ListProtectedJobsInput) -> dict:
     out: dict = {}
     return out

@@ -14,6 +14,6 @@ class GetDataAutomationLibraryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataAutomationLibraryRequest) -> dict:
+def _serialize_json(value: GetDataAutomationLibraryRequest) -> dict:
     out: dict = {}
     return out

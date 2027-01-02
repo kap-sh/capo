@@ -15,7 +15,7 @@ class Positioning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Positioning) -> dict:
+def _serialize_json(value: Positioning) -> dict:
     out: dict = {}
     if "clock_sync" in value:
         out["ClockSync"] = value["clock_sync"]
@@ -26,7 +26,7 @@ def serialize_json(value: Positioning) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Positioning:
+def _deserialize_json(data: dict) -> Positioning:
     out: Positioning = {}  # type: ignore[typeddict-item]
     if data.get("ClockSync") is not None:
         out["clock_sync"] = data["ClockSync"]

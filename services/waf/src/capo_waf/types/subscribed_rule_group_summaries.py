@@ -11,7 +11,7 @@ SubscribedRuleGroupSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SubscribedRuleGroupSummaries:
+def _deserialize_aws_json_1_1(data: list) -> SubscribedRuleGroupSummaries:
     import capo_waf.types.subscribed_rule_group_summary
 
     out: SubscribedRuleGroupSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SubscribedRuleGroupSummaries:
         if item is None:
             continue
         out.append(
-            capo_waf.types.subscribed_rule_group_summary.deserialize_aws_json_1_1(item)
+            capo_waf.types.subscribed_rule_group_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -21,7 +21,7 @@ class ListInboundConnectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInboundConnectorsResponse:
+def _deserialize_json(data: dict) -> ListInboundConnectorsResponse:
     out: ListInboundConnectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ListInboundConnectorsResponse:
         import capo_quicksight.types.inbound_connector_summary_list
 
         out["inbound_connector_summaries"] = (
-            capo_quicksight.types.inbound_connector_summary_list.deserialize_json(
+            capo_quicksight.types.inbound_connector_summary_list._deserialize_json(
                 data["InboundConnectorSummaries"]
             )
         )

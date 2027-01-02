@@ -16,13 +16,13 @@ class CreateTargetAccountConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTargetAccountConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateTargetAccountConfigurationResponse:
     out: CreateTargetAccountConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("targetAccountConfiguration") is not None:
         import capo_fis.types.target_account_configuration
 
         out["target_account_configuration"] = (
-            capo_fis.types.target_account_configuration.deserialize_json(
+            capo_fis.types.target_account_configuration._deserialize_json(
                 data["targetAccountConfiguration"]
             )
         )

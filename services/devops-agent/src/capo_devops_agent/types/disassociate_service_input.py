@@ -17,6 +17,6 @@ class DisassociateServiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateServiceInput) -> dict:
+def _serialize_json(value: DisassociateServiceInput) -> dict:
     out: dict = {}
     return out

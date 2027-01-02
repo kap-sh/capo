@@ -19,13 +19,13 @@ class AssociateSourceViewsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateSourceViewsRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssociateSourceViewsRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     import capo_billing.types.billing_view_source_views_list
 
     out["sourceViews"] = (
-        capo_billing.types.billing_view_source_views_list.serialize_aws_json_1_0(
+        capo_billing.types.billing_view_source_views_list._serialize_aws_json_1_0(
             value["source_views"]
         )
     )

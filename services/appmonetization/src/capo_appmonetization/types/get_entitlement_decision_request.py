@@ -31,20 +31,20 @@ class GetEntitlementDecisionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEntitlementDecisionRequest) -> dict:
+def _serialize_json(value: GetEntitlementDecisionRequest) -> dict:
     out: dict = {}
     out["userId"] = value["user_id"]
     out["eventType"] = value["event_type"]
     import capo_appmonetization.types.request_scope
 
-    out["scope"] = capo_appmonetization.types.request_scope.serialize_json(
+    out["scope"] = capo_appmonetization.types.request_scope._serialize_json(
         value["scope"]
     )
     out["quantity"] = value["quantity"]
     if "properties" in value:
         import capo_appmonetization.types.event_properties
 
-        out["properties"] = capo_appmonetization.types.event_properties.serialize_json(
+        out["properties"] = capo_appmonetization.types.event_properties._serialize_json(
             value["properties"]
         )
     return out

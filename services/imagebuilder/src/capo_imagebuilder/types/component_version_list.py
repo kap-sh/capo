@@ -11,12 +11,12 @@ ComponentVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComponentVersionList:
+def _deserialize_json(data: list) -> ComponentVersionList:
     import capo_imagebuilder.types.component_version
 
     out: ComponentVersionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_imagebuilder.types.component_version.deserialize_json(item))
+        out.append(capo_imagebuilder.types.component_version._deserialize_json(item))
     return out

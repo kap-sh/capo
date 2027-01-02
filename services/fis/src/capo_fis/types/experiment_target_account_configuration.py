@@ -22,7 +22,7 @@ class ExperimentTargetAccountConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentTargetAccountConfiguration:
+def _deserialize_json(data: dict) -> ExperimentTargetAccountConfiguration:
     out: ExperimentTargetAccountConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

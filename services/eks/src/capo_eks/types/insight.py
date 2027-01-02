@@ -46,7 +46,7 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Insight:
+def _deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -55,19 +55,19 @@ def deserialize_json(data: dict) -> Insight:
     if data.get("category") is not None:
         import capo_eks.types.category
 
-        out["category"] = capo_eks.types.category.deserialize_json(data["category"])
+        out["category"] = capo_eks.types.category._deserialize_json(data["category"])
     if data.get("kubernetesVersion") is not None:
         out["kubernetes_version"] = data["kubernetesVersion"]
     if data.get("lastRefreshTime") is not None:
         import capo_eks.types.timestamp
 
-        out["last_refresh_time"] = capo_eks.types.timestamp.deserialize_json(
+        out["last_refresh_time"] = capo_eks.types.timestamp._deserialize_json(
             data["lastRefreshTime"]
         )
     if data.get("lastTransitionTime") is not None:
         import capo_eks.types.timestamp
 
-        out["last_transition_time"] = capo_eks.types.timestamp.deserialize_json(
+        out["last_transition_time"] = capo_eks.types.timestamp._deserialize_json(
             data["lastTransitionTime"]
         )
     if data.get("description") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Insight:
     if data.get("insightStatus") is not None:
         import capo_eks.types.insight_status
 
-        out["insight_status"] = capo_eks.types.insight_status.deserialize_json(
+        out["insight_status"] = capo_eks.types.insight_status._deserialize_json(
             data["insightStatus"]
         )
     if data.get("recommendation") is not None:
@@ -83,20 +83,20 @@ def deserialize_json(data: dict) -> Insight:
     if data.get("additionalInfo") is not None:
         import capo_eks.types.additional_info_map
 
-        out["additional_info"] = capo_eks.types.additional_info_map.deserialize_json(
+        out["additional_info"] = capo_eks.types.additional_info_map._deserialize_json(
             data["additionalInfo"]
         )
     if data.get("resources") is not None:
         import capo_eks.types.insight_resource_details
 
-        out["resources"] = capo_eks.types.insight_resource_details.deserialize_json(
+        out["resources"] = capo_eks.types.insight_resource_details._deserialize_json(
             data["resources"]
         )
     if data.get("categorySpecificSummary") is not None:
         import capo_eks.types.insight_category_specific_summary
 
         out["category_specific_summary"] = (
-            capo_eks.types.insight_category_specific_summary.deserialize_json(
+            capo_eks.types.insight_category_specific_summary._deserialize_json(
                 data["categorySpecificSummary"]
             )
         )

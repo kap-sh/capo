@@ -16,13 +16,13 @@ class IdcTrustedTokenIssuerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdcTrustedTokenIssuerConfig) -> dict:
+def _serialize_json(value: IdcTrustedTokenIssuerConfig) -> dict:
     out: dict = {}
     out["IdcTrustedTokenIssuerArn"] = value["idc_trusted_token_issuer_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> IdcTrustedTokenIssuerConfig:
+def _deserialize_json(data: dict) -> IdcTrustedTokenIssuerConfig:
     out: IdcTrustedTokenIssuerConfig = {}  # type: ignore[typeddict-item]
     if data.get("IdcTrustedTokenIssuerArn") is not None:
         out["idc_trusted_token_issuer_arn"] = data["IdcTrustedTokenIssuerArn"]

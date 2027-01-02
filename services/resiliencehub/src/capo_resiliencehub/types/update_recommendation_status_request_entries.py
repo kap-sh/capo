@@ -11,13 +11,13 @@ UpdateRecommendationStatusRequestEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecommendationStatusRequestEntries) -> list:
+def _serialize_json(value: UpdateRecommendationStatusRequestEntries) -> list:
     import capo_resiliencehub.types.update_recommendation_status_request_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_resiliencehub.types.update_recommendation_status_request_entry.serialize_json(
+            capo_resiliencehub.types.update_recommendation_status_request_entry._serialize_json(
                 item
             )
         )

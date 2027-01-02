@@ -17,12 +17,12 @@ class ListApiKeysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApiKeysResponse:
+def _deserialize_json(data: dict) -> ListApiKeysResponse:
     out: ListApiKeysResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApiKeys") is not None:
         import capo_amplifygen3.types.api_key_summary_list
 
-        out["api_keys"] = capo_amplifygen3.types.api_key_summary_list.deserialize_json(
+        out["api_keys"] = capo_amplifygen3.types.api_key_summary_list._deserialize_json(
             data["ApiKeys"]
         )
     else:

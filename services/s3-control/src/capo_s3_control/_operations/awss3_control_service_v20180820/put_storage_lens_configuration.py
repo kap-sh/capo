@@ -99,11 +99,11 @@ def build_request(
 
     root = Element("PutStorageLensConfigurationRequest")
     if "storage_lens_configuration" in input_:
-        capo_s3_control.types.storage_lens_configuration.serialize_xml(
+        capo_s3_control.types.storage_lens_configuration._serialize_xml(
             input_["storage_lens_configuration"], root, "StorageLensConfiguration"
         )
     if "tags" in input_:
-        capo_s3_control.types.storage_lens_tags.serialize_xml(
+        capo_s3_control.types.storage_lens_tags._serialize_xml(
             input_["tags"], root, "Tags"
         )
     body: bytes | None = tostring(root)

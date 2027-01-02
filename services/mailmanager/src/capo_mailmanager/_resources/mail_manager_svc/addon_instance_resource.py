@@ -93,7 +93,7 @@ class AddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAddonInstance")
         )
         input_: capo_mailmanager.types.create_addon_instance_request.CreateAddonInstanceRequest = {
@@ -155,7 +155,7 @@ class AddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAddonInstance")
         )
         input_: capo_mailmanager.types.get_addon_instance_request.GetAddonInstanceRequest = {
@@ -212,7 +212,7 @@ class AddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAddonInstance")
         )
         input_: capo_mailmanager.types.delete_addon_instance_request.DeleteAddonInstanceRequest = {
@@ -272,7 +272,7 @@ class AddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAddonInstances")
         )
         input_: capo_mailmanager.types.list_addon_instances_request.ListAddonInstancesRequest = {}
@@ -346,7 +346,7 @@ class AsyncAddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAddonInstance")
         )
         input_: capo_mailmanager.types.create_addon_instance_request.CreateAddonInstanceRequest = {
@@ -410,7 +410,7 @@ class AsyncAddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAddonInstance")
         )
         input_: capo_mailmanager.types.get_addon_instance_request.GetAddonInstanceRequest = {
@@ -469,7 +469,7 @@ class AsyncAddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAddonInstance")
         )
         input_: capo_mailmanager.types.delete_addon_instance_request.DeleteAddonInstanceRequest = {
@@ -531,7 +531,7 @@ class AsyncAddonInstanceResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAddonInstances")
         )
         input_: capo_mailmanager.types.list_addon_instances_request.ListAddonInstancesRequest = {}

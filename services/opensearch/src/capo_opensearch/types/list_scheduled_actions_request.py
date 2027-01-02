@@ -20,6 +20,6 @@ class ListScheduledActionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListScheduledActionsRequest) -> dict:
+def _serialize_json(value: ListScheduledActionsRequest) -> dict:
     out: dict = {}
     return out

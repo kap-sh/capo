@@ -34,7 +34,7 @@ class UpdateRegistryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRegistryRequest) -> dict:
+def _serialize_json(value: UpdateRegistryRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_description._serialize_json(
                 value["description"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_bedrock_agentcore_control.types.updated_authorizer_configuration
 
         out["authorizerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.updated_authorizer_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_authorizer_configuration._serialize_json(
                 value["authorizer_configuration"]
             )
         )
@@ -58,20 +58,20 @@ def serialize_json(value: UpdateRegistryRequest) -> dict:
         import capo_bedrock_agentcore_control.types.updated_approval_configuration
 
         out["approvalConfiguration"] = (
-            capo_bedrock_agentcore_control.types.updated_approval_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_approval_configuration._serialize_json(
                 value["approval_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateRegistryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.redact_sensitive(
+            capo_bedrock_agentcore_control.types.updated_description._redact_sensitive(
                 value["description"]
             )
         )

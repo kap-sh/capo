@@ -28,11 +28,11 @@ class GetCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseRequest) -> dict:
+def _serialize_json(value: GetCaseRequest) -> dict:
     out: dict = {}
     import capo_connectcases.types.field_identifier_list
 
-    out["fields"] = capo_connectcases.types.field_identifier_list.serialize_json(
+    out["fields"] = capo_connectcases.types.field_identifier_list._serialize_json(
         value.get("fields", [])
     )
     if "next_token" in value:

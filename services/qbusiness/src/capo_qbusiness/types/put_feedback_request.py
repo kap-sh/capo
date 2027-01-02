@@ -31,19 +31,19 @@ class PutFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFeedbackRequest) -> dict:
+def _serialize_json(value: PutFeedbackRequest) -> dict:
     out: dict = {}
     if "message_copied_at" in value:
         import capo_qbusiness.types.timestamp
 
-        out["messageCopiedAt"] = capo_qbusiness.types.timestamp.serialize_json(
+        out["messageCopiedAt"] = capo_qbusiness.types.timestamp._serialize_json(
             value["message_copied_at"]
         )
     if "message_usefulness" in value:
         import capo_qbusiness.types.message_usefulness_feedback
 
         out["messageUsefulness"] = (
-            capo_qbusiness.types.message_usefulness_feedback.serialize_json(
+            capo_qbusiness.types.message_usefulness_feedback._serialize_json(
                 value["message_usefulness"]
             )
         )

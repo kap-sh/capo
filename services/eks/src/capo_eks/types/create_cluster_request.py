@@ -102,7 +102,7 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterRequest) -> dict:
+def _serialize_json(value: CreateClusterRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "version" in value:
@@ -110,44 +110,44 @@ def serialize_json(value: CreateClusterRequest) -> dict:
     out["roleArn"] = value["role_arn"]
     import capo_eks.types.vpc_config_request
 
-    out["resourcesVpcConfig"] = capo_eks.types.vpc_config_request.serialize_json(
+    out["resourcesVpcConfig"] = capo_eks.types.vpc_config_request._serialize_json(
         value["resources_vpc_config"]
     )
     if "kubernetes_network_config" in value:
         import capo_eks.types.kubernetes_network_config_request
 
         out["kubernetesNetworkConfig"] = (
-            capo_eks.types.kubernetes_network_config_request.serialize_json(
+            capo_eks.types.kubernetes_network_config_request._serialize_json(
                 value["kubernetes_network_config"]
             )
         )
     if "logging" in value:
         import capo_eks.types.logging
 
-        out["logging"] = capo_eks.types.logging.serialize_json(value["logging"])
+        out["logging"] = capo_eks.types.logging._serialize_json(value["logging"])
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     if "encryption_config" in value:
         import capo_eks.types.encryption_config_list
 
-        out["encryptionConfig"] = capo_eks.types.encryption_config_list.serialize_json(
+        out["encryptionConfig"] = capo_eks.types.encryption_config_list._serialize_json(
             value["encryption_config"]
         )
     if "outpost_config" in value:
         import capo_eks.types.outpost_config_request
 
-        out["outpostConfig"] = capo_eks.types.outpost_config_request.serialize_json(
+        out["outpostConfig"] = capo_eks.types.outpost_config_request._serialize_json(
             value["outpost_config"]
         )
     if "access_config" in value:
         import capo_eks.types.create_access_config_request
 
         out["accessConfig"] = (
-            capo_eks.types.create_access_config_request.serialize_json(
+            capo_eks.types.create_access_config_request._serialize_json(
                 value["access_config"]
             )
         )
@@ -156,14 +156,14 @@ def serialize_json(value: CreateClusterRequest) -> dict:
     if "upgrade_policy" in value:
         import capo_eks.types.upgrade_policy_request
 
-        out["upgradePolicy"] = capo_eks.types.upgrade_policy_request.serialize_json(
+        out["upgradePolicy"] = capo_eks.types.upgrade_policy_request._serialize_json(
             value["upgrade_policy"]
         )
     if "zonal_shift_config" in value:
         import capo_eks.types.zonal_shift_config_request
 
         out["zonalShiftConfig"] = (
-            capo_eks.types.zonal_shift_config_request.serialize_json(
+            capo_eks.types.zonal_shift_config_request._serialize_json(
                 value["zonal_shift_config"]
             )
         )
@@ -171,20 +171,20 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_eks.types.remote_network_config_request
 
         out["remoteNetworkConfig"] = (
-            capo_eks.types.remote_network_config_request.serialize_json(
+            capo_eks.types.remote_network_config_request._serialize_json(
                 value["remote_network_config"]
             )
         )
     if "compute_config" in value:
         import capo_eks.types.compute_config_request
 
-        out["computeConfig"] = capo_eks.types.compute_config_request.serialize_json(
+        out["computeConfig"] = capo_eks.types.compute_config_request._serialize_json(
             value["compute_config"]
         )
     if "storage_config" in value:
         import capo_eks.types.storage_config_request
 
-        out["storageConfig"] = capo_eks.types.storage_config_request.serialize_json(
+        out["storageConfig"] = capo_eks.types.storage_config_request._serialize_json(
             value["storage_config"]
         )
     if "deletion_protection" in value:
@@ -193,7 +193,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_eks.types.control_plane_scaling_config
 
         out["controlPlaneScalingConfig"] = (
-            capo_eks.types.control_plane_scaling_config.serialize_json(
+            capo_eks.types.control_plane_scaling_config._serialize_json(
                 value["control_plane_scaling_config"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_eks.types.kube_api_server_config_request
 
         out["kubeApiServerConfig"] = (
-            capo_eks.types.kube_api_server_config_request.serialize_json(
+            capo_eks.types.kube_api_server_config_request._serialize_json(
                 value["kube_api_server_config"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_eks.types.kube_scheduler_config_request
 
         out["kubeSchedulerConfig"] = (
-            capo_eks.types.kube_scheduler_config_request.serialize_json(
+            capo_eks.types.kube_scheduler_config_request._serialize_json(
                 value["kube_scheduler_config"]
             )
         )
@@ -217,7 +217,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_eks.types.kube_controller_manager_config_request
 
         out["kubeControllerManagerConfig"] = (
-            capo_eks.types.kube_controller_manager_config_request.serialize_json(
+            capo_eks.types.kube_controller_manager_config_request._serialize_json(
                 value["kube_controller_manager_config"]
             )
         )

@@ -28,7 +28,7 @@ class SignalExternalWorkflowExecutionFailedEventAttributes(TypedDict, closed=Tru
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> SignalExternalWorkflowExecutionFailedEventAttributes:
     out: SignalExternalWorkflowExecutionFailedEventAttributes = {}  # type: ignore[typeddict-item]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(
         import capo_swf.types.signal_external_workflow_execution_failed_cause
 
         out["cause"] = (
-            capo_swf.types.signal_external_workflow_execution_failed_cause.deserialize_aws_json_1_0(
+            capo_swf.types.signal_external_workflow_execution_failed_cause._deserialize_aws_json_1_0(
                 data["cause"]
             )
         )

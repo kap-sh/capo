@@ -32,23 +32,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "IncompatibleImageException":
-            raise capo_appstream.errors.incompatible_image_exception.IncompatibleImageException.from_cbor(
+            raise capo_appstream.errors.incompatible_image_exception.IncompatibleImageException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_appstream.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -118,7 +118,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.associate_software_to_image_builder_request.serialize_cbor(
+        capo_appstream.types.associate_software_to_image_builder_request._serialize_cbor(
             input_
         )
     )

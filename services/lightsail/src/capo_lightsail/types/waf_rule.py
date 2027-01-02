@@ -25,33 +25,35 @@ class WafRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WafRule) -> dict:
+def _serialize_aws_json_1_1(value: WafRule) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "atp_config" in value:
         import capo_lightsail.types.waf_atp_config
 
-        out["atpConfig"] = capo_lightsail.types.waf_atp_config.serialize_aws_json_1_1(
+        out["atpConfig"] = capo_lightsail.types.waf_atp_config._serialize_aws_json_1_1(
             value["atp_config"]
         )
     if "acfp_config" in value:
         import capo_lightsail.types.waf_acfp_config
 
-        out["acfpConfig"] = capo_lightsail.types.waf_acfp_config.serialize_aws_json_1_1(
-            value["acfp_config"]
+        out["acfpConfig"] = (
+            capo_lightsail.types.waf_acfp_config._serialize_aws_json_1_1(
+                value["acfp_config"]
+            )
         )
     if "bot_control_config" in value:
         import capo_lightsail.types.waf_bot_control_config
 
         out["botControlConfig"] = (
-            capo_lightsail.types.waf_bot_control_config.serialize_aws_json_1_1(
+            capo_lightsail.types.waf_bot_control_config._serialize_aws_json_1_1(
                 value["bot_control_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WafRule:
+def _deserialize_aws_json_1_1(data: dict) -> WafRule:
     out: WafRule = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -61,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> WafRule:
         import capo_lightsail.types.waf_atp_config
 
         out["atp_config"] = (
-            capo_lightsail.types.waf_atp_config.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_atp_config._deserialize_aws_json_1_1(
                 data["atpConfig"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> WafRule:
         import capo_lightsail.types.waf_acfp_config
 
         out["acfp_config"] = (
-            capo_lightsail.types.waf_acfp_config.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_acfp_config._deserialize_aws_json_1_1(
                 data["acfpConfig"]
             )
         )
@@ -77,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> WafRule:
         import capo_lightsail.types.waf_bot_control_config
 
         out["bot_control_config"] = (
-            capo_lightsail.types.waf_bot_control_config.deserialize_aws_json_1_1(
+            capo_lightsail.types.waf_bot_control_config._deserialize_aws_json_1_1(
                 data["botControlConfig"]
             )
         )

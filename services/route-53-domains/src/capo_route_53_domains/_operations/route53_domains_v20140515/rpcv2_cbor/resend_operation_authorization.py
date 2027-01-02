@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "TLDInMaintenance":
-            raise capo_route_53_domains.errors.tld_in_maintenance.TLDInMaintenance.from_cbor(
+            raise capo_route_53_domains.errors.tld_in_maintenance.TLDInMaintenance._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_route_53_domains.types.resend_operation_authorization_request.serialize_cbor(
+        capo_route_53_domains.types.resend_operation_authorization_request._serialize_cbor(
             input_
         )
     )

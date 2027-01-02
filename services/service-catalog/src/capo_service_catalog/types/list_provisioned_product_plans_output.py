@@ -19,13 +19,13 @@ class ListProvisionedProductPlansOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListProvisionedProductPlansOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListProvisionedProductPlansOutput:
     out: ListProvisionedProductPlansOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductPlans") is not None:
         import capo_service_catalog.types.provisioned_product_plans
 
         out["provisioned_product_plans"] = (
-            capo_service_catalog.types.provisioned_product_plans.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_plans._deserialize_aws_json_1_1(
                 data["ProvisionedProductPlans"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListProvisionedProductPlansOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProvisionedProductPlansOutput:
+def _deserialize_cbor(data: dict) -> ListProvisionedProductPlansOutput:
     out: ListProvisionedProductPlansOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisionedProductPlans") is not None:
         import capo_service_catalog.types.provisioned_product_plans
 
         out["provisioned_product_plans"] = (
-            capo_service_catalog.types.provisioned_product_plans.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_plans._deserialize_cbor(
                 data["ProvisionedProductPlans"]
             )
         )

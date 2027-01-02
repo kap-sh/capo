@@ -19,31 +19,31 @@ class EnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentResponse:
+def _deserialize_json(data: dict) -> EnvironmentResponse:
     out: EnvironmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("Variables") is not None:
         import capo_lambda.types.environment_variables
 
-        out["variables"] = capo_lambda.types.environment_variables.deserialize_json(
+        out["variables"] = capo_lambda.types.environment_variables._deserialize_json(
             data["Variables"]
         )
     if data.get("Error") is not None:
         import capo_lambda.types.environment_error
 
-        out["error"] = capo_lambda.types.environment_error.deserialize_json(
+        out["error"] = capo_lambda.types.environment_error._deserialize_json(
             data["Error"]
         )
     return out
 
 
-def redact_sensitive(value: EnvironmentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: EnvironmentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "variables" in value:
         out["variables"] = "*** Sensitive Data Redacted ***"
     if "error" in value:
         import capo_lambda.types.environment_error
 
-        out["error"] = capo_lambda.types.environment_error.redact_sensitive(
+        out["error"] = capo_lambda.types.environment_error._redact_sensitive(
             value["error"]
         )
     return out

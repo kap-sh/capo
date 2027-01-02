@@ -26,7 +26,7 @@ AutomatedEvaluationCustomMetricSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedEvaluationCustomMetricSource) -> dict:
+def _serialize_json(value: AutomatedEvaluationCustomMetricSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AutomatedEvaluationCustomMetricSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: AutomatedEvaluationCustomMetricSource) -> dict:
         import capo_bedrock.types.custom_metric_definition
 
         return {
-            "customMetricDefinition": capo_bedrock.types.custom_metric_definition.serialize_json(
+            "customMetricDefinition": capo_bedrock.types.custom_metric_definition._serialize_json(
                 value["customMetricDefinition"]
             )
         }
@@ -45,12 +45,12 @@ def serialize_json(value: AutomatedEvaluationCustomMetricSource) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> AutomatedEvaluationCustomMetricSource:
+def _deserialize_json(data: dict) -> AutomatedEvaluationCustomMetricSource:
     if data.get("customMetricDefinition") is not None:
         import capo_bedrock.types.custom_metric_definition
 
         return {
-            "customMetricDefinition": capo_bedrock.types.custom_metric_definition.deserialize_json(
+            "customMetricDefinition": capo_bedrock.types.custom_metric_definition._deserialize_json(
                 data["customMetricDefinition"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AutomatedEvaluationCustomMetricSource:
         )
 
 
-def redact_sensitive(value: AutomatedEvaluationCustomMetricSource) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedEvaluationCustomMetricSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customMetricDefinition" in value:
         out["customMetricDefinition"] = "*** Sensitive Data Redacted ***"

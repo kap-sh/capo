@@ -51,7 +51,7 @@ class RunListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunListItem:
+def _deserialize_json(data: dict) -> RunListItem:
     out: RunListItem = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -72,19 +72,19 @@ def deserialize_json(data: dict) -> RunListItem:
     if data.get("creationTime") is not None:
         import capo_omics.types.run_timestamp
 
-        out["creation_time"] = capo_omics.types.run_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.run_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("startTime") is not None:
         import capo_omics.types.run_timestamp
 
-        out["start_time"] = capo_omics.types.run_timestamp.deserialize_json(
+        out["start_time"] = capo_omics.types.run_timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("stopTime") is not None:
         import capo_omics.types.run_timestamp
 
-        out["stop_time"] = capo_omics.types.run_timestamp.deserialize_json(
+        out["stop_time"] = capo_omics.types.run_timestamp._deserialize_json(
             data["stopTime"]
         )
     if data.get("storageType") is not None:

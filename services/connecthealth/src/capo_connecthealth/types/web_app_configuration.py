@@ -13,7 +13,7 @@ class WebAppConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WebAppConfiguration:
+def _deserialize_json(data: dict) -> WebAppConfiguration:
     out: WebAppConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ehrRole") is not None:
         out["ehr_role"] = data["ehrRole"]

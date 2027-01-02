@@ -22,7 +22,7 @@ class ResponseCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponseCard:
+def _deserialize_json(data: dict) -> ResponseCard:
     out: ResponseCard = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ResponseCard:
         import capo_lex_runtime_service.types.content_type
 
         out["content_type"] = (
-            capo_lex_runtime_service.types.content_type.deserialize_json(
+            capo_lex_runtime_service.types.content_type._deserialize_json(
                 data["contentType"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ResponseCard:
         import capo_lex_runtime_service.types.generic_attachment_list
 
         out["generic_attachments"] = (
-            capo_lex_runtime_service.types.generic_attachment_list.deserialize_json(
+            capo_lex_runtime_service.types.generic_attachment_list._deserialize_json(
                 data["genericAttachments"]
             )
         )

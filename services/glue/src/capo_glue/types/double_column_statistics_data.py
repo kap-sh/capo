@@ -21,7 +21,7 @@ class DoubleColumnStatisticsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DoubleColumnStatisticsData) -> dict:
+def _serialize_aws_json_1_1(value: DoubleColumnStatisticsData) -> dict:
     out: dict = {}
     out["MinimumValue"] = (
         "NaN"
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DoubleColumnStatisticsData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DoubleColumnStatisticsData:
+def _deserialize_aws_json_1_1(data: dict) -> DoubleColumnStatisticsData:
     out: DoubleColumnStatisticsData = {}  # type: ignore[typeddict-item]
     if data.get("MinimumValue") is not None:
         out["minimum_value"] = float(data["MinimumValue"])

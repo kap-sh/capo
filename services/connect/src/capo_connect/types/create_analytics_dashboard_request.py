@@ -66,14 +66,14 @@ class CreateAnalyticsDashboardRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalyticsDashboardRequest) -> dict:
+def _serialize_json(value: CreateAnalyticsDashboardRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_connect.types.analytics_dashboard_status
 
-    out["Status"] = capo_connect.types.analytics_dashboard_status.serialize_json(
+    out["Status"] = capo_connect.types.analytics_dashboard_status._serialize_json(
         value["status"]
     )
     if "owner_id" in value:
@@ -82,7 +82,7 @@ def serialize_json(value: CreateAnalyticsDashboardRequest) -> dict:
         import capo_connect.types.analytics_data_segment_list
 
         out["DataSegments"] = (
-            capo_connect.types.analytics_data_segment_list.serialize_json(
+            capo_connect.types.analytics_data_segment_list._serialize_json(
                 value["data_segments"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: CreateAnalyticsDashboardRequest) -> dict:
         import capo_connect.types.analytics_filter_search_criteria
 
         out["Filters"] = (
-            capo_connect.types.analytics_filter_search_criteria.serialize_json(
+            capo_connect.types.analytics_filter_search_criteria._serialize_json(
                 value["filters"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: CreateAnalyticsDashboardRequest) -> dict:
         import capo_connect.types.analytics_filter_option_list
 
         out["FilterOptions"] = (
-            capo_connect.types.analytics_filter_option_list.serialize_json(
+            capo_connect.types.analytics_filter_option_list._serialize_json(
                 value["filter_options"]
             )
         )
@@ -109,12 +109,12 @@ def serialize_json(value: CreateAnalyticsDashboardRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "widgets" in value:
         import capo_connect.types.analytics_dashboard_widget_list
 
         out["Widgets"] = (
-            capo_connect.types.analytics_dashboard_widget_list.serialize_json(
+            capo_connect.types.analytics_dashboard_widget_list._serialize_json(
                 value["widgets"]
             )
         )

@@ -39,7 +39,7 @@ class RestoreGraphFromSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreGraphFromSnapshotInput) -> dict:
+def _serialize_json(value: RestoreGraphFromSnapshotInput) -> dict:
     out: dict = {}
     out["graphName"] = value["graph_name"]
     if "provisioned_memory" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: RestoreGraphFromSnapshotInput) -> dict:
         import capo_neptune_graph.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_neptune_graph.types.compute_configuration.serialize_json(
+            capo_neptune_graph.types.compute_configuration._serialize_json(
                 value["compute_configuration"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: RestoreGraphFromSnapshotInput) -> dict:
     if "tags" in value:
         import capo_neptune_graph.types.tag_map
 
-        out["tags"] = capo_neptune_graph.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_neptune_graph.types.tag_map._serialize_json(value["tags"])
     if "replica_count" in value:
         out["replicaCount"] = value["replica_count"]
     if "public_connectivity" in value:

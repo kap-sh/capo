@@ -45,7 +45,7 @@ class SendBulkTemplatedEmailRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SendBulkTemplatedEmailRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -55,7 +55,7 @@ def serialize_query(
     if "reply_to_addresses" in value:
         import capo_ses.types.address_list
 
-        capo_ses.types.address_list.serialize_query(
+        capo_ses.types.address_list._serialize_query(
             value["reply_to_addresses"], pairs, f"{key_prefix}ReplyToAddresses"
         )
     if "return_path" in value:
@@ -69,7 +69,7 @@ def serialize_query(
     if "default_tags" in value:
         import capo_ses.types.message_tag_list
 
-        capo_ses.types.message_tag_list.serialize_query(
+        capo_ses.types.message_tag_list._serialize_query(
             value["default_tags"], pairs, f"{key_prefix}DefaultTags"
         )
     pairs.append((f"{key_prefix}Template", str(value["template"])))
@@ -80,6 +80,6 @@ def serialize_query(
     )
     import capo_ses.types.bulk_email_destination_list
 
-    capo_ses.types.bulk_email_destination_list.serialize_query(
+    capo_ses.types.bulk_email_destination_list._serialize_query(
         value["destinations"], pairs, f"{key_prefix}Destinations"
     )

@@ -31,13 +31,13 @@ class Mp2Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp2Settings) -> dict:
+def _serialize_json(value: Mp2Settings) -> dict:
     out: dict = {}
     if "audio_description_mix" in value:
         import capo_mediaconvert.types.mp2_audio_description_mix
 
         out["audioDescriptionMix"] = (
-            capo_mediaconvert.types.mp2_audio_description_mix.serialize_json(
+            capo_mediaconvert.types.mp2_audio_description_mix._serialize_json(
                 value["audio_description_mix"]
             )
         )
@@ -50,13 +50,13 @@ def serialize_json(value: Mp2Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Mp2Settings:
+def _deserialize_json(data: dict) -> Mp2Settings:
     out: Mp2Settings = {}  # type: ignore[typeddict-item]
     if data.get("audioDescriptionMix") is not None:
         import capo_mediaconvert.types.mp2_audio_description_mix
 
         out["audio_description_mix"] = (
-            capo_mediaconvert.types.mp2_audio_description_mix.deserialize_json(
+            capo_mediaconvert.types.mp2_audio_description_mix._deserialize_json(
                 data["audioDescriptionMix"]
             )
         )

@@ -9,5 +9,5 @@ UpdateDataRetentionOperation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDataRetentionOperation) -> str:
+def _serialize_json(value: UpdateDataRetentionOperation) -> str:
     return value

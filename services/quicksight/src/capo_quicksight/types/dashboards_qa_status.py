@@ -9,9 +9,9 @@ DashboardsQAStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardsQAStatus) -> str:
+def _serialize_json(value: DashboardsQAStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashboardsQAStatus:
+def _deserialize_json(data: str) -> DashboardsQAStatus:
     return cast(DashboardsQAStatus, data)

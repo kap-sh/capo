@@ -35,13 +35,13 @@ class GetIdleRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetIdleRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetIdleRecommendationsRequest) -> dict:
     out: dict = {}
     if "resource_arns" in value:
         import capo_compute_optimizer.types.resource_arns
 
         out["resourceArns"] = (
-            capo_compute_optimizer.types.resource_arns.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.resource_arns._serialize_aws_json_1_0(
                 value["resource_arns"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: GetIdleRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.idle_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.idle_recommendation_filters.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_recommendation_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -61,27 +61,29 @@ def serialize_aws_json_1_0(value: GetIdleRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
     if "order_by" in value:
         import capo_compute_optimizer.types.order_by
 
-        out["orderBy"] = capo_compute_optimizer.types.order_by.serialize_aws_json_1_0(
+        out["orderBy"] = capo_compute_optimizer.types.order_by._serialize_aws_json_1_0(
             value["order_by"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetIdleRecommendationsRequest) -> dict:
+def _serialize_cbor(value: GetIdleRecommendationsRequest) -> dict:
     out: dict = {}
     if "resource_arns" in value:
         import capo_compute_optimizer.types.resource_arns
 
-        out["resourceArns"] = capo_compute_optimizer.types.resource_arns.serialize_cbor(
-            value["resource_arns"]
+        out["resourceArns"] = (
+            capo_compute_optimizer.types.resource_arns._serialize_cbor(
+                value["resource_arns"]
+            )
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -91,20 +93,20 @@ def serialize_cbor(value: GetIdleRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.idle_recommendation_filters
 
         out["filters"] = (
-            capo_compute_optimizer.types.idle_recommendation_filters.serialize_cbor(
+            capo_compute_optimizer.types.idle_recommendation_filters._serialize_cbor(
                 value["filters"]
             )
         )
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     if "order_by" in value:
         import capo_compute_optimizer.types.order_by
 
-        out["orderBy"] = capo_compute_optimizer.types.order_by.serialize_cbor(
+        out["orderBy"] = capo_compute_optimizer.types.order_by._serialize_cbor(
             value["order_by"]
         )
     return out

@@ -100,11 +100,11 @@ class IntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.create_integration_configuration_request
 
-            return capo_amplifygen3.types.create_integration_configuration_request.redact_sensitive(
+            return capo_amplifygen3.types.create_integration_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateIntegrationConfiguration", redact_input=_redact_input
@@ -168,11 +168,11 @@ class IntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_integration_configuration_response
 
-            return capo_amplifygen3.types.get_integration_configuration_response.redact_sensitive(
+            return capo_amplifygen3.types.get_integration_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetIntegrationConfiguration", redact_output=_redact_output
@@ -245,11 +245,11 @@ class IntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.update_integration_configuration_request
 
-            return capo_amplifygen3.types.update_integration_configuration_request.redact_sensitive(
+            return capo_amplifygen3.types.update_integration_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateIntegrationConfiguration", redact_input=_redact_input
@@ -312,7 +312,7 @@ class IntegrationConfiguration:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationConfiguration")
         )
         input_: capo_amplifygen3.types.delete_integration_configuration_request.DeleteIntegrationConfigurationRequest = {
@@ -367,11 +367,11 @@ class IntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.list_integration_configurations_response
 
-            return capo_amplifygen3.types.list_integration_configurations_response.redact_sensitive(
+            return capo_amplifygen3.types.list_integration_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListIntegrationConfigurations", redact_output=_redact_output
@@ -449,11 +449,11 @@ class AsyncIntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.create_integration_configuration_request
 
-            return capo_amplifygen3.types.create_integration_configuration_request.redact_sensitive(
+            return capo_amplifygen3.types.create_integration_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateIntegrationConfiguration", redact_input=_redact_input
@@ -518,11 +518,11 @@ class AsyncIntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.get_integration_configuration_response
 
-            return capo_amplifygen3.types.get_integration_configuration_response.redact_sensitive(
+            return capo_amplifygen3.types.get_integration_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetIntegrationConfiguration", redact_output=_redact_output
@@ -596,11 +596,11 @@ class AsyncIntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.update_integration_configuration_request
 
-            return capo_amplifygen3.types.update_integration_configuration_request.redact_sensitive(
+            return capo_amplifygen3.types.update_integration_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateIntegrationConfiguration", redact_input=_redact_input
@@ -664,7 +664,7 @@ class AsyncIntegrationConfiguration:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationConfiguration")
         )
         input_: capo_amplifygen3.types.delete_integration_configuration_request.DeleteIntegrationConfigurationRequest = {
@@ -720,11 +720,11 @@ class AsyncIntegrationConfiguration:
         ) -> dict[str, Any]:
             import capo_amplifygen3.types.list_integration_configurations_response
 
-            return capo_amplifygen3.types.list_integration_configurations_response.redact_sensitive(
+            return capo_amplifygen3.types.list_integration_configurations_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListIntegrationConfigurations", redact_output=_redact_output

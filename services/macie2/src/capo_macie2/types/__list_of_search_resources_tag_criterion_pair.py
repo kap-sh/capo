@@ -11,12 +11,12 @@ __listOfSearchResourcesTagCriterionPair: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfSearchResourcesTagCriterionPair) -> list:
+def _serialize_json(value: __listOfSearchResourcesTagCriterionPair) -> list:
     import capo_macie2.types.search_resources_tag_criterion_pair
 
     out: list = []
     for item in value:
         out.append(
-            capo_macie2.types.search_resources_tag_criterion_pair.serialize_json(item)
+            capo_macie2.types.search_resources_tag_criterion_pair._serialize_json(item)
         )
     return out

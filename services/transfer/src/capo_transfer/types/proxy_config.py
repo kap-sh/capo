@@ -14,23 +14,23 @@ class ProxyConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProxyConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProxyConfig) -> dict:
     out: dict = {}
     if "sftp_mode" in value:
         import capo_transfer.types.proxy_mode
 
-        out["SftpMode"] = capo_transfer.types.proxy_mode.serialize_aws_json_1_1(
+        out["SftpMode"] = capo_transfer.types.proxy_mode._serialize_aws_json_1_1(
             value["sftp_mode"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProxyConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProxyConfig:
     out: ProxyConfig = {}  # type: ignore[typeddict-item]
     if data.get("SftpMode") is not None:
         import capo_transfer.types.proxy_mode
 
-        out["sftp_mode"] = capo_transfer.types.proxy_mode.deserialize_aws_json_1_1(
+        out["sftp_mode"] = capo_transfer.types.proxy_mode._deserialize_aws_json_1_1(
             data["SftpMode"]
         )
     return out

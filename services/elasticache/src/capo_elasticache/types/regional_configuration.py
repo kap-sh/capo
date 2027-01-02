@@ -21,7 +21,7 @@ class RegionalConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RegionalConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -39,7 +39,7 @@ def serialize_query(
     if "resharding_configuration" in value:
         import capo_elasticache.types.resharding_configuration_list
 
-        capo_elasticache.types.resharding_configuration_list.serialize_query(
+        capo_elasticache.types.resharding_configuration_list._serialize_query(
             value["resharding_configuration"],
             pairs,
             f"{key_prefix}ReshardingConfiguration",

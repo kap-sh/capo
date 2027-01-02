@@ -14,13 +14,13 @@ class TimeBasedCollectionScheme(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TimeBasedCollectionScheme) -> dict:
+def _serialize_aws_json_1_0(value: TimeBasedCollectionScheme) -> dict:
     out: dict = {}
     out["periodMs"] = value["period_ms"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> TimeBasedCollectionScheme:
+def _deserialize_aws_json_1_0(data: dict) -> TimeBasedCollectionScheme:
     out: TimeBasedCollectionScheme = {}  # type: ignore[typeddict-item]
     if data.get("periodMs") is not None:
         out["period_ms"] = data["periodMs"]

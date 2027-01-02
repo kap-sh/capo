@@ -23,7 +23,7 @@ class FlowOutputEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowOutputEvent:
+def _deserialize_json(data: dict) -> FlowOutputEvent:
     out: FlowOutputEvent = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> FlowOutputEvent:
     if data.get("nodeType") is not None:
         import capo_bedrock_agent_runtime.types.node_type
 
-        out["node_type"] = capo_bedrock_agent_runtime.types.node_type.deserialize_json(
+        out["node_type"] = capo_bedrock_agent_runtime.types.node_type._deserialize_json(
             data["nodeType"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FlowOutputEvent:
         import capo_bedrock_agent_runtime.types.flow_output_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.flow_output_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_output_content._deserialize_json(
                 data["content"]
             )
         )
@@ -54,10 +54,10 @@ def deserialize_json(data: dict) -> FlowOutputEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> FlowOutputEvent:
+def _deserialize_event_json(message: Message) -> FlowOutputEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: FlowOutputEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

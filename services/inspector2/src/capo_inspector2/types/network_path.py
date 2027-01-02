@@ -14,10 +14,10 @@ class NetworkPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkPath:
+def _deserialize_json(data: dict) -> NetworkPath:
     out: NetworkPath = {}  # type: ignore[typeddict-item]
     if data.get("steps") is not None:
         import capo_inspector2.types.step_list
 
-        out["steps"] = capo_inspector2.types.step_list.deserialize_json(data["steps"])
+        out["steps"] = capo_inspector2.types.step_list._deserialize_json(data["steps"])
     return out

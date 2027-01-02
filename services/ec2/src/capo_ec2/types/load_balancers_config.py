@@ -23,14 +23,14 @@ class LoadBalancersConfig(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LoadBalancersConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "classic_load_balancers_config" in value:
         import capo_ec2.types.classic_load_balancers_config
 
-        capo_ec2.types.classic_load_balancers_config.serialize_ec2_query(
+        capo_ec2.types.classic_load_balancers_config._serialize_ec2_query(
             value["classic_load_balancers_config"],
             pairs,
             f"{key_prefix}ClassicLoadBalancersConfig",
@@ -38,19 +38,19 @@ def serialize_ec2_query(
     if "target_groups_config" in value:
         import capo_ec2.types.target_groups_config
 
-        capo_ec2.types.target_groups_config.serialize_ec2_query(
+        capo_ec2.types.target_groups_config._serialize_ec2_query(
             value["target_groups_config"], pairs, f"{key_prefix}TargetGroupsConfig"
         )
 
 
-def deserialize_ec2_query(el: Element) -> LoadBalancersConfig:
+def _deserialize_ec2_query(el: Element) -> LoadBalancersConfig:
     out: LoadBalancersConfig = {}  # type: ignore[typeddict-item]
     child_classic_load_balancers_config = el.find("classicLoadBalancersConfig")
     if child_classic_load_balancers_config is not None:
         import capo_ec2.types.classic_load_balancers_config
 
         out["classic_load_balancers_config"] = (
-            capo_ec2.types.classic_load_balancers_config.deserialize_ec2_query(
+            capo_ec2.types.classic_load_balancers_config._deserialize_ec2_query(
                 child_classic_load_balancers_config
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> LoadBalancersConfig:
         import capo_ec2.types.target_groups_config
 
         out["target_groups_config"] = (
-            capo_ec2.types.target_groups_config.deserialize_ec2_query(
+            capo_ec2.types.target_groups_config._deserialize_ec2_query(
                 child_target_groups_config
             )
         )

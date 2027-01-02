@@ -19,13 +19,13 @@ class ListDaemonTaskDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDaemonTaskDefinitionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDaemonTaskDefinitionsResponse:
     out: ListDaemonTaskDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("daemonTaskDefinitions") is not None:
         import capo_ecs.types.daemon_task_definition_summaries
 
         out["daemon_task_definitions"] = (
-            capo_ecs.types.daemon_task_definition_summaries.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_task_definition_summaries._deserialize_aws_json_1_1(
                 data["daemonTaskDefinitions"]
             )
         )

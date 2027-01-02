@@ -15,9 +15,9 @@ TopicTimeGranularity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicTimeGranularity) -> str:
+def _serialize_json(value: TopicTimeGranularity) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopicTimeGranularity:
+def _deserialize_json(data: str) -> TopicTimeGranularity:
     return cast(TopicTimeGranularity, data)

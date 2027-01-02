@@ -22,7 +22,7 @@ class ModifySecurityGroupRulesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifySecurityGroupRulesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_ec2_query(
     if "security_group_rules" in value:
         import capo_ec2.types.security_group_rule_update_list
 
-        capo_ec2.types.security_group_rule_update_list.serialize_ec2_query(
+        capo_ec2.types.security_group_rule_update_list._serialize_ec2_query(
             value["security_group_rules"], pairs, f"{key_prefix}SecurityGroupRule"
         )
     if "dry_run" in value:

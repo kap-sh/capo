@@ -42,7 +42,7 @@ class ModifyIpamResourceDiscoveryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyIpamResourceDiscoveryRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -60,13 +60,13 @@ def serialize_ec2_query(
     if "add_operating_regions" in value:
         import capo_ec2.types.add_ipam_operating_region_set
 
-        capo_ec2.types.add_ipam_operating_region_set.serialize_ec2_query(
+        capo_ec2.types.add_ipam_operating_region_set._serialize_ec2_query(
             value["add_operating_regions"], pairs, f"{key_prefix}AddOperatingRegion"
         )
     if "remove_operating_regions" in value:
         import capo_ec2.types.remove_ipam_operating_region_set
 
-        capo_ec2.types.remove_ipam_operating_region_set.serialize_ec2_query(
+        capo_ec2.types.remove_ipam_operating_region_set._serialize_ec2_query(
             value["remove_operating_regions"],
             pairs,
             f"{key_prefix}RemoveOperatingRegion",
@@ -74,7 +74,7 @@ def serialize_ec2_query(
     if "add_organizational_unit_exclusions" in value:
         import capo_ec2.types.add_ipam_organizational_unit_exclusion_set
 
-        capo_ec2.types.add_ipam_organizational_unit_exclusion_set.serialize_ec2_query(
+        capo_ec2.types.add_ipam_organizational_unit_exclusion_set._serialize_ec2_query(
             value["add_organizational_unit_exclusions"],
             pairs,
             f"{key_prefix}AddOrganizationalUnitExclusion",
@@ -82,7 +82,7 @@ def serialize_ec2_query(
     if "remove_organizational_unit_exclusions" in value:
         import capo_ec2.types.remove_ipam_organizational_unit_exclusion_set
 
-        capo_ec2.types.remove_ipam_organizational_unit_exclusion_set.serialize_ec2_query(
+        capo_ec2.types.remove_ipam_organizational_unit_exclusion_set._serialize_ec2_query(
             value["remove_organizational_unit_exclusions"],
             pairs,
             f"{key_prefix}RemoveOrganizationalUnitExclusion",

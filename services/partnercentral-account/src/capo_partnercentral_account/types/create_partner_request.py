@@ -38,7 +38,7 @@ class CreatePartnerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreatePartnerRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreatePartnerRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "client_token" in value:
@@ -47,14 +47,14 @@ def serialize_aws_json_1_0(value: CreatePartnerRequest) -> dict:
     import capo_partnercentral_account.types.primary_solution_type
 
     out["PrimarySolutionType"] = (
-        capo_partnercentral_account.types.primary_solution_type.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.primary_solution_type._serialize_aws_json_1_0(
             value["primary_solution_type"]
         )
     )
     import capo_partnercentral_account.types.alliance_lead_contact
 
     out["AllianceLeadContact"] = (
-        capo_partnercentral_account.types.alliance_lead_contact.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.alliance_lead_contact._serialize_aws_json_1_0(
             value["alliance_lead_contact"]
         )
     )
@@ -62,13 +62,15 @@ def serialize_aws_json_1_0(value: CreatePartnerRequest) -> dict:
     if "tags" in value:
         import capo_partnercentral_account.types.tag_list
 
-        out["Tags"] = capo_partnercentral_account.types.tag_list.serialize_aws_json_1_0(
-            value["tags"]
+        out["Tags"] = (
+            capo_partnercentral_account.types.tag_list._serialize_aws_json_1_0(
+                value["tags"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: CreatePartnerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePartnerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "legal_name" in value:
         out["legal_name"] = "*** Sensitive Data Redacted ***"
@@ -76,7 +78,7 @@ def redact_sensitive(value: CreatePartnerRequest) -> dict[str, Any]:
         import capo_partnercentral_account.types.alliance_lead_contact
 
         out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.redact_sensitive(
+            capo_partnercentral_account.types.alliance_lead_contact._redact_sensitive(
                 value["alliance_lead_contact"]
             )
         )

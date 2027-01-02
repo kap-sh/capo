@@ -59,7 +59,7 @@ class GetMonitorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMonitorOutput:
+def _deserialize_json(data: dict) -> GetMonitorOutput:
     out: GetMonitorOutput = {}  # type: ignore[typeddict-item]
     if data.get("MonitorName") is not None:
         out["monitor_name"] = data["MonitorName"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetMonitorOutput:
     if data.get("Resources") is not None:
         import capo_internetmonitor.types.set_of_ar_ns
 
-        out["resources"] = capo_internetmonitor.types.set_of_ar_ns.deserialize_json(
+        out["resources"] = capo_internetmonitor.types.set_of_ar_ns._deserialize_json(
             data["Resources"]
         )
     else:
@@ -110,14 +110,14 @@ def deserialize_json(data: dict) -> GetMonitorOutput:
     if data.get("Tags") is not None:
         import capo_internetmonitor.types.tag_map
 
-        out["tags"] = capo_internetmonitor.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_internetmonitor.types.tag_map._deserialize_json(data["Tags"])
     if data.get("MaxCityNetworksToMonitor") is not None:
         out["max_city_networks_to_monitor"] = data["MaxCityNetworksToMonitor"]
     if data.get("InternetMeasurementsLogDelivery") is not None:
         import capo_internetmonitor.types.internet_measurements_log_delivery
 
         out["internet_measurements_log_delivery"] = (
-            capo_internetmonitor.types.internet_measurements_log_delivery.deserialize_json(
+            capo_internetmonitor.types.internet_measurements_log_delivery._deserialize_json(
                 data["InternetMeasurementsLogDelivery"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> GetMonitorOutput:
         import capo_internetmonitor.types.health_events_config
 
         out["health_events_config"] = (
-            capo_internetmonitor.types.health_events_config.deserialize_json(
+            capo_internetmonitor.types.health_events_config._deserialize_json(
                 data["HealthEventsConfig"]
             )
         )

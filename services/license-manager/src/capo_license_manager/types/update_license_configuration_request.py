@@ -45,14 +45,14 @@ class UpdateLicenseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLicenseConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLicenseConfigurationRequest) -> dict:
     out: dict = {}
     out["LicenseConfigurationArn"] = value["license_configuration_arn"]
     if "license_configuration_status" in value:
         import capo_license_manager.types.license_configuration_status
 
         out["LicenseConfigurationStatus"] = (
-            capo_license_manager.types.license_configuration_status.serialize_aws_json_1_1(
+            capo_license_manager.types.license_configuration_status._serialize_aws_json_1_1(
                 value["license_configuration_status"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateLicenseConfigurationRequest) -> dict:
         import capo_license_manager.types.string_list
 
         out["LicenseRules"] = (
-            capo_license_manager.types.string_list.serialize_aws_json_1_1(
+            capo_license_manager.types.string_list._serialize_aws_json_1_1(
                 value["license_rules"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: UpdateLicenseConfigurationRequest) -> dict:
         import capo_license_manager.types.product_information_list
 
         out["ProductInformationList"] = (
-            capo_license_manager.types.product_information_list.serialize_aws_json_1_1(
+            capo_license_manager.types.product_information_list._serialize_aws_json_1_1(
                 value["product_information_list"]
             )
         )

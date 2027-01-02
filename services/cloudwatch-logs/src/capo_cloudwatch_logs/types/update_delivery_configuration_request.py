@@ -27,14 +27,14 @@ class UpdateDeliveryConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDeliveryConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDeliveryConfigurationRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "record_fields" in value:
         import capo_cloudwatch_logs.types.record_fields
 
         out["recordFields"] = (
-            capo_cloudwatch_logs.types.record_fields.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.record_fields._serialize_aws_json_1_1(
                 value["record_fields"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateDeliveryConfigurationRequest) -> dict:
         import capo_cloudwatch_logs.types.s3_delivery_configuration
 
         out["s3DeliveryConfiguration"] = (
-            capo_cloudwatch_logs.types.s3_delivery_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_delivery_configuration._serialize_aws_json_1_1(
                 value["s3_delivery_configuration"]
             )
         )

@@ -37,7 +37,7 @@ class GetProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProfileOutput:
+def _deserialize_json(data: dict) -> GetProfileOutput:
     out: GetProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetProfileOutput:
     if data.get("createdAt") is not None:
         import capo_cloudextensions.types.iso_timestamp
 
-        out["created_at"] = capo_cloudextensions.types.iso_timestamp.deserialize_json(
+        out["created_at"] = capo_cloudextensions.types.iso_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GetProfileOutput:
     if data.get("updatedAt") is not None:
         import capo_cloudextensions.types.iso_timestamp
 
-        out["updated_at"] = capo_cloudextensions.types.iso_timestamp.deserialize_json(
+        out["updated_at"] = capo_cloudextensions.types.iso_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -81,20 +81,20 @@ def deserialize_json(data: dict) -> GetProfileOutput:
         import capo_cloudextensions.types.extension_defaults
 
         out["extension_defaults"] = (
-            capo_cloudextensions.types.extension_defaults.deserialize_json(
+            capo_cloudextensions.types.extension_defaults._deserialize_json(
                 data["extensionDefaults"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetProfileOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetProfileOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extension_defaults" in value:
         import capo_cloudextensions.types.extension_defaults
 
         out["extension_defaults"] = (
-            capo_cloudextensions.types.extension_defaults.redact_sensitive(
+            capo_cloudextensions.types.extension_defaults._redact_sensitive(
                 value["extension_defaults"]
             )
         )

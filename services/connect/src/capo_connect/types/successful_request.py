@@ -19,7 +19,7 @@ class SuccessfulRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuccessfulRequest:
+def _deserialize_json(data: dict) -> SuccessfulRequest:
     out: SuccessfulRequest = {}  # type: ignore[typeddict-item]
     if data.get("RequestIdentifier") is not None:
         out["request_identifier"] = data["RequestIdentifier"]

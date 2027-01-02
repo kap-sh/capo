@@ -31,13 +31,13 @@ class UpdatedDescriptorsUnion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedDescriptorsUnion) -> dict:
+def _serialize_json(value: UpdatedDescriptorsUnion) -> dict:
     out: dict = {}
     if "mcp" in value:
         import capo_bedrock_agentcore_control.types.updated_mcp_descriptor
 
         out["mcp"] = (
-            capo_bedrock_agentcore_control.types.updated_mcp_descriptor.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_mcp_descriptor._serialize_json(
                 value["mcp"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: UpdatedDescriptorsUnion) -> dict:
         import capo_bedrock_agentcore_control.types.updated_a2a_descriptor
 
         out["a2a"] = (
-            capo_bedrock_agentcore_control.types.updated_a2a_descriptor.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_a2a_descriptor._serialize_json(
                 value["a2a"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: UpdatedDescriptorsUnion) -> dict:
         import capo_bedrock_agentcore_control.types.updated_custom_descriptor
 
         out["custom"] = (
-            capo_bedrock_agentcore_control.types.updated_custom_descriptor.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_custom_descriptor._serialize_json(
                 value["custom"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: UpdatedDescriptorsUnion) -> dict:
         import capo_bedrock_agentcore_control.types.updated_agent_skills_descriptor
 
         out["agentSkills"] = (
-            capo_bedrock_agentcore_control.types.updated_agent_skills_descriptor.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_agent_skills_descriptor._serialize_json(
                 value["agent_skills"]
             )
         )

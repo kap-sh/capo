@@ -19,6 +19,6 @@ class GetLensReviewReportInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLensReviewReportInput) -> dict:
+def _serialize_json(value: GetLensReviewReportInput) -> dict:
     out: dict = {}
     return out

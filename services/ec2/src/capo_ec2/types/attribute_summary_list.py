@@ -13,19 +13,19 @@ AttributeSummaryList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AttributeSummaryList:
+def _deserialize_ec2_query(el: Element) -> AttributeSummaryList:
     import capo_ec2.types.attribute_summary
 
     out: AttributeSummaryList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.attribute_summary.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.attribute_summary._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AttributeSummaryList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AttributeSummaryList:
     import capo_ec2.types.attribute_summary
 
     out: AttributeSummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.attribute_summary.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.attribute_summary._deserialize_ec2_query(child))
     return out

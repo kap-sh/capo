@@ -13,9 +13,9 @@ DataSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSource) -> str:
+def _serialize_json(value: DataSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataSource:
+def _deserialize_json(data: str) -> DataSource:
     return cast(DataSource, data)

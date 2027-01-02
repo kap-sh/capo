@@ -62,38 +62,38 @@ class StorageLensConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StorageLensConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StorageLensConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Id").text = str(value["id"])
     import capo_s3_control.types.account_level
 
-    capo_s3_control.types.account_level.serialize_xml(
+    capo_s3_control.types.account_level._serialize_xml(
         value["account_level"], el, "AccountLevel"
     )
     if "include" in value:
         import capo_s3_control.types.include
 
-        capo_s3_control.types.include.serialize_xml(value["include"], el, "Include")
+        capo_s3_control.types.include._serialize_xml(value["include"], el, "Include")
     if "exclude" in value:
         import capo_s3_control.types.exclude
 
-        capo_s3_control.types.exclude.serialize_xml(value["exclude"], el, "Exclude")
+        capo_s3_control.types.exclude._serialize_xml(value["exclude"], el, "Exclude")
     if "data_export" in value:
         import capo_s3_control.types.storage_lens_data_export
 
-        capo_s3_control.types.storage_lens_data_export.serialize_xml(
+        capo_s3_control.types.storage_lens_data_export._serialize_xml(
             value["data_export"], el, "DataExport"
         )
     if "expanded_prefixes_data_export" in value:
         import capo_s3_control.types.storage_lens_expanded_prefixes_data_export
 
-        capo_s3_control.types.storage_lens_expanded_prefixes_data_export.serialize_xml(
+        capo_s3_control.types.storage_lens_expanded_prefixes_data_export._serialize_xml(
             value["expanded_prefixes_data_export"], el, "ExpandedPrefixesDataExport"
         )
     if "cost_and_usage_reports_publish" in value:
         import capo_s3_control.types.storage_lens_cost_and_usage_reports_publish
 
-        capo_s3_control.types.storage_lens_cost_and_usage_reports_publish.serialize_xml(
+        capo_s3_control.types.storage_lens_cost_and_usage_reports_publish._serialize_xml(
             value["cost_and_usage_reports_publish"], el, "CostAndUsageReportsPublish"
         )
     SubElement(el, "IsEnabled").text = (
@@ -102,7 +102,7 @@ def serialize_xml(value: StorageLensConfiguration, parent: Element, tag: str) ->
     if "aws_org" in value:
         import capo_s3_control.types.storage_lens_aws_org
 
-        capo_s3_control.types.storage_lens_aws_org.serialize_xml(
+        capo_s3_control.types.storage_lens_aws_org._serialize_xml(
             value["aws_org"], el, "AwsOrg"
         )
     if "storage_lens_arn" in value:
@@ -112,12 +112,12 @@ def serialize_xml(value: StorageLensConfiguration, parent: Element, tag: str) ->
     if "int_access_tiers" in value:
         import capo_s3_control.types.int_access_tiers
 
-        capo_s3_control.types.int_access_tiers.serialize_xml(
+        capo_s3_control.types.int_access_tiers._serialize_xml(
             value["int_access_tiers"], el, "IntAccessTiers"
         )
 
 
-def deserialize_xml(el: Element) -> StorageLensConfiguration:
+def _deserialize_xml(el: Element) -> StorageLensConfiguration:
     out: StorageLensConfiguration = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -128,7 +128,7 @@ def deserialize_xml(el: Element) -> StorageLensConfiguration:
     if child_account_level is not None:
         import capo_s3_control.types.account_level
 
-        out["account_level"] = capo_s3_control.types.account_level.deserialize_xml(
+        out["account_level"] = capo_s3_control.types.account_level._deserialize_xml(
             child_account_level
         )
     else:
@@ -137,18 +137,18 @@ def deserialize_xml(el: Element) -> StorageLensConfiguration:
     if child_include is not None:
         import capo_s3_control.types.include
 
-        out["include"] = capo_s3_control.types.include.deserialize_xml(child_include)
+        out["include"] = capo_s3_control.types.include._deserialize_xml(child_include)
     child_exclude = el.find("Exclude")
     if child_exclude is not None:
         import capo_s3_control.types.exclude
 
-        out["exclude"] = capo_s3_control.types.exclude.deserialize_xml(child_exclude)
+        out["exclude"] = capo_s3_control.types.exclude._deserialize_xml(child_exclude)
     child_data_export = el.find("DataExport")
     if child_data_export is not None:
         import capo_s3_control.types.storage_lens_data_export
 
         out["data_export"] = (
-            capo_s3_control.types.storage_lens_data_export.deserialize_xml(
+            capo_s3_control.types.storage_lens_data_export._deserialize_xml(
                 child_data_export
             )
         )
@@ -157,7 +157,7 @@ def deserialize_xml(el: Element) -> StorageLensConfiguration:
         import capo_s3_control.types.storage_lens_expanded_prefixes_data_export
 
         out["expanded_prefixes_data_export"] = (
-            capo_s3_control.types.storage_lens_expanded_prefixes_data_export.deserialize_xml(
+            capo_s3_control.types.storage_lens_expanded_prefixes_data_export._deserialize_xml(
                 child_expanded_prefixes_data_export
             )
         )
@@ -166,7 +166,7 @@ def deserialize_xml(el: Element) -> StorageLensConfiguration:
         import capo_s3_control.types.storage_lens_cost_and_usage_reports_publish
 
         out["cost_and_usage_reports_publish"] = (
-            capo_s3_control.types.storage_lens_cost_and_usage_reports_publish.deserialize_xml(
+            capo_s3_control.types.storage_lens_cost_and_usage_reports_publish._deserialize_xml(
                 child_cost_and_usage_reports_publish
             )
         )
@@ -179,7 +179,7 @@ def deserialize_xml(el: Element) -> StorageLensConfiguration:
     if child_aws_org is not None:
         import capo_s3_control.types.storage_lens_aws_org
 
-        out["aws_org"] = capo_s3_control.types.storage_lens_aws_org.deserialize_xml(
+        out["aws_org"] = capo_s3_control.types.storage_lens_aws_org._deserialize_xml(
             child_aws_org
         )
     child_storage_lens_arn = el.find("StorageLensArn")
@@ -193,7 +193,7 @@ def deserialize_xml(el: Element) -> StorageLensConfiguration:
         import capo_s3_control.types.int_access_tiers
 
         out["int_access_tiers"] = (
-            capo_s3_control.types.int_access_tiers.deserialize_xml(
+            capo_s3_control.types.int_access_tiers._deserialize_xml(
                 child_int_access_tiers
             )
         )

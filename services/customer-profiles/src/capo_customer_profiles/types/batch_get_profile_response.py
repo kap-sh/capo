@@ -19,31 +19,31 @@ class BatchGetProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetProfileResponse:
+def _deserialize_json(data: dict) -> BatchGetProfileResponse:
     out: BatchGetProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_customer_profiles.types.batch_get_profile_error_list
 
         out["errors"] = (
-            capo_customer_profiles.types.batch_get_profile_error_list.deserialize_json(
+            capo_customer_profiles.types.batch_get_profile_error_list._deserialize_json(
                 data["Errors"]
             )
         )
     if data.get("Profiles") is not None:
         import capo_customer_profiles.types.profile_list
 
-        out["profiles"] = capo_customer_profiles.types.profile_list.deserialize_json(
+        out["profiles"] = capo_customer_profiles.types.profile_list._deserialize_json(
             data["Profiles"]
         )
     return out
 
 
-def redact_sensitive(value: BatchGetProfileResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetProfileResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profiles" in value:
         import capo_customer_profiles.types.profile_list
 
-        out["profiles"] = capo_customer_profiles.types.profile_list.redact_sensitive(
+        out["profiles"] = capo_customer_profiles.types.profile_list._redact_sensitive(
             value["profiles"]
         )
     return out

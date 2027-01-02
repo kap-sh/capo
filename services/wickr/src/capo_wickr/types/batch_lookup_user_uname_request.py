@@ -20,15 +20,15 @@ class BatchLookupUserUnameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchLookupUserUnameRequest) -> dict:
+def _serialize_json(value: BatchLookupUserUnameRequest) -> dict:
     out: dict = {}
     import capo_wickr.types.unames
 
-    out["unames"] = capo_wickr.types.unames.serialize_json(value["unames"])
+    out["unames"] = capo_wickr.types.unames._serialize_json(value["unames"])
     return out
 
 
-def redact_sensitive(value: BatchLookupUserUnameRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchLookupUserUnameRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

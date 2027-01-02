@@ -41,12 +41,12 @@ class GetBackupPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackupPlanOutput:
+def _deserialize_json(data: dict) -> GetBackupPlanOutput:
     out: GetBackupPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlan") is not None:
         import capo_backup.types.backup_plan
 
-        out["backup_plan"] = capo_backup.types.backup_plan.deserialize_json(
+        out["backup_plan"] = capo_backup.types.backup_plan._deserialize_json(
             data["BackupPlan"]
         )
     if data.get("BackupPlanId") is not None:
@@ -60,26 +60,26 @@ def deserialize_json(data: dict) -> GetBackupPlanOutput:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("DeletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["deletion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["deletion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["DeletionDate"]
         )
     if data.get("LastExecutionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["last_execution_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["last_execution_date"] = capo_backup.types.timestamp._deserialize_json(
             data["LastExecutionDate"]
         )
     if data.get("AdvancedBackupSettings") is not None:
         import capo_backup.types.advanced_backup_settings
 
         out["advanced_backup_settings"] = (
-            capo_backup.types.advanced_backup_settings.deserialize_json(
+            capo_backup.types.advanced_backup_settings._deserialize_json(
                 data["AdvancedBackupSettings"]
             )
         )
@@ -87,19 +87,19 @@ def deserialize_json(data: dict) -> GetBackupPlanOutput:
         import capo_backup.types.scheduled_runs_preview
 
         out["scheduled_runs_preview"] = (
-            capo_backup.types.scheduled_runs_preview.deserialize_json(
+            capo_backup.types.scheduled_runs_preview._deserialize_json(
                 data["ScheduledRunsPreview"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetBackupPlanOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetBackupPlanOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_plan" in value:
         import capo_backup.types.backup_plan
 
-        out["backup_plan"] = capo_backup.types.backup_plan.redact_sensitive(
+        out["backup_plan"] = capo_backup.types.backup_plan._redact_sensitive(
             value["backup_plan"]
         )
     return out

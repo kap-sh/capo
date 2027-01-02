@@ -19,7 +19,7 @@ class ListProtectedJobsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProtectedJobsOutput:
+def _deserialize_json(data: dict) -> ListProtectedJobsOutput:
     out: ListProtectedJobsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListProtectedJobsOutput:
         import capo_cleanrooms.types.protected_job_summary_list
 
         out["protected_jobs"] = (
-            capo_cleanrooms.types.protected_job_summary_list.deserialize_json(
+            capo_cleanrooms.types.protected_job_summary_list._deserialize_json(
                 data["protectedJobs"]
             )
         )

@@ -9,5 +9,5 @@ ColorScheme: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorScheme) -> str:
+def _serialize_json(value: ColorScheme) -> str:
     return value

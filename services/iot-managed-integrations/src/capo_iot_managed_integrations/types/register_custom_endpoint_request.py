@@ -8,6 +8,6 @@ class RegisterCustomEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterCustomEndpointRequest) -> dict:
+def _serialize_json(value: RegisterCustomEndpointRequest) -> dict:
     out: dict = {}
     return out

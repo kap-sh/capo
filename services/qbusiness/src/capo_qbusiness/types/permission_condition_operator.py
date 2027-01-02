@@ -6,5 +6,5 @@ PermissionConditionOperator: TypeAlias = Literal["StringEquals",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionConditionOperator) -> str:
+def _serialize_json(value: PermissionConditionOperator) -> str:
     return value

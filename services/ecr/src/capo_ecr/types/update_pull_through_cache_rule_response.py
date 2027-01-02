@@ -34,7 +34,7 @@ class UpdatePullThroughCacheRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePullThroughCacheRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePullThroughCacheRuleResponse:
     out: UpdatePullThroughCacheRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ecrRepositoryPrefix") is not None:
         out["ecr_repository_prefix"] = data["ecrRepositoryPrefix"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePullThroughCacheRuleResponse:
     if data.get("updatedAt") is not None:
         import capo_ecr.types.updated_timestamp
 
-        out["updated_at"] = capo_ecr.types.updated_timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecr.types.updated_timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     if data.get("credentialArn") is not None:

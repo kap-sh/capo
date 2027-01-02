@@ -53,7 +53,7 @@ class GetImportFileTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImportFileTaskResponse:
+def _deserialize_json(data: dict) -> GetImportFileTaskResponse:
     out: GetImportFileTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -62,8 +62,10 @@ def deserialize_json(data: dict) -> GetImportFileTaskResponse:
     if data.get("startTime") is not None:
         import capo_migrationhubstrategy.types.time_stamp
 
-        out["start_time"] = capo_migrationhubstrategy.types.time_stamp.deserialize_json(
-            data["startTime"]
+        out["start_time"] = (
+            capo_migrationhubstrategy.types.time_stamp._deserialize_json(
+                data["startTime"]
+            )
         )
     if data.get("inputS3Bucket") is not None:
         out["input_s3_bucket"] = data["inputS3Bucket"]
@@ -77,7 +79,7 @@ def deserialize_json(data: dict) -> GetImportFileTaskResponse:
         import capo_migrationhubstrategy.types.time_stamp
 
         out["completion_time"] = (
-            capo_migrationhubstrategy.types.time_stamp.deserialize_json(
+            capo_migrationhubstrategy.types.time_stamp._deserialize_json(
                 data["completionTime"]
             )
         )

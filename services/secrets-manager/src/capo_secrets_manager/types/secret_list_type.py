@@ -11,7 +11,7 @@ SecretListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SecretListType:
+def _deserialize_aws_json_1_1(data: list) -> SecretListType:
     import capo_secrets_manager.types.secret_list_entry
 
     out: SecretListType = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SecretListType:
         if item is None:
             continue
         out.append(
-            capo_secrets_manager.types.secret_list_entry.deserialize_aws_json_1_1(item)
+            capo_secrets_manager.types.secret_list_entry._deserialize_aws_json_1_1(item)
         )
     return out

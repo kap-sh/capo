@@ -22,12 +22,12 @@ class UpdateRewardRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRewardRequest) -> dict:
+def _serialize_json(value: UpdateRewardRequest) -> dict:
     out: dict = {}
     out["TrajectoryId"] = value["trajectory_id"]
     import capo_sagemakerjobruntime.types.double_list
 
-    out["Rewards"] = capo_sagemakerjobruntime.types.double_list.serialize_json(
+    out["Rewards"] = capo_sagemakerjobruntime.types.double_list._serialize_json(
         value["rewards"]
     )
     if "client_token" in value:

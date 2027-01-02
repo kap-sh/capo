@@ -9,5 +9,5 @@ LogicalOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogicalOperator) -> str:
+def _serialize_json(value: LogicalOperator) -> str:
     return value

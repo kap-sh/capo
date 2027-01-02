@@ -11,5 +11,5 @@ SourceFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceFields) -> list:
+def _serialize_json(value: SourceFields) -> list:
     return list(value)

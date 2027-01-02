@@ -16,12 +16,12 @@ class ExpectedContractDuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExpectedContractDuration) -> dict:
+def _serialize_aws_json_1_0(value: ExpectedContractDuration) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.expected_contract_duration_term
 
     out["Term"] = (
-        capo_partnercentral_selling.types.expected_contract_duration_term.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.expected_contract_duration_term._serialize_aws_json_1_0(
             value["term"]
         )
     )
@@ -29,13 +29,13 @@ def serialize_aws_json_1_0(value: ExpectedContractDuration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ExpectedContractDuration:
+def _deserialize_aws_json_1_0(data: dict) -> ExpectedContractDuration:
     out: ExpectedContractDuration = {}  # type: ignore[typeddict-item]
     if data.get("Term") is not None:
         import capo_partnercentral_selling.types.expected_contract_duration_term
 
         out["term"] = (
-            capo_partnercentral_selling.types.expected_contract_duration_term.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_contract_duration_term._deserialize_aws_json_1_0(
                 data["Term"]
             )
         )

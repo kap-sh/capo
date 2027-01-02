@@ -40,21 +40,21 @@ class CreatePaymentInstrumentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePaymentInstrumentRequest) -> dict:
+def _serialize_json(value: CreatePaymentInstrumentRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentConnectorId"] = value["payment_connector_id"]
     import capo_bedrock_agentcore.types.payment_instrument_type
 
     out["paymentInstrumentType"] = (
-        capo_bedrock_agentcore.types.payment_instrument_type.serialize_json(
+        capo_bedrock_agentcore.types.payment_instrument_type._serialize_json(
             value["payment_instrument_type"]
         )
     )
     import capo_bedrock_agentcore.types.payment_instrument_details
 
     out["paymentInstrumentDetails"] = (
-        capo_bedrock_agentcore.types.payment_instrument_details.serialize_json(
+        capo_bedrock_agentcore.types.payment_instrument_details._serialize_json(
             value["payment_instrument_details"]
         )
     )
@@ -63,13 +63,13 @@ def serialize_json(value: CreatePaymentInstrumentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePaymentInstrumentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePaymentInstrumentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payment_instrument_details" in value:
         import capo_bedrock_agentcore.types.payment_instrument_details
 
         out["payment_instrument_details"] = (
-            capo_bedrock_agentcore.types.payment_instrument_details.redact_sensitive(
+            capo_bedrock_agentcore.types.payment_instrument_details._redact_sensitive(
                 value["payment_instrument_details"]
             )
         )

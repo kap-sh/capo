@@ -20,13 +20,13 @@ class RevenueShareProductAccountDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RevenueShareProductAccountDetail:
+def _deserialize_cbor(data: dict) -> RevenueShareProductAccountDetail:
     out: RevenueShareProductAccountDetail = {}  # type: ignore[typeddict-item]
     if data.get("AccountType") is not None:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type
 
         out["account_type"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type._deserialize_cbor(
                 data["AccountType"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> RevenueShareProductAccountDetail:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list
 
         out["account_ids"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list._deserialize_cbor(
                 data["AccountIds"]
             )
         )
@@ -54,13 +54,13 @@ def deserialize_cbor(data: dict) -> RevenueShareProductAccountDetail:
     return out
 
 
-def redact_sensitive(value: RevenueShareProductAccountDetail) -> dict[str, Any]:
+def _redact_sensitive(value: RevenueShareProductAccountDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_ids" in value:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list
 
         out["account_ids"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list._redact_sensitive(
                 value["account_ids"]
             )
         )

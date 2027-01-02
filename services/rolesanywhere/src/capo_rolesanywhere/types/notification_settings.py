@@ -11,10 +11,10 @@ NotificationSettings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationSettings) -> list:
+def _serialize_json(value: NotificationSettings) -> list:
     import capo_rolesanywhere.types.notification_setting
 
     out: list = []
     for item in value:
-        out.append(capo_rolesanywhere.types.notification_setting.serialize_json(item))
+        out.append(capo_rolesanywhere.types.notification_setting._serialize_json(item))
     return out

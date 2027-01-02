@@ -19,13 +19,13 @@ class StartADAssessmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartADAssessmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartADAssessmentRequest) -> dict:
     out: dict = {}
     if "assessment_configuration" in value:
         import capo_directory_service.types.assessment_configuration
 
         out["AssessmentConfiguration"] = (
-            capo_directory_service.types.assessment_configuration.serialize_aws_json_1_1(
+            capo_directory_service.types.assessment_configuration._serialize_aws_json_1_1(
                 value["assessment_configuration"]
             )
         )
@@ -35,13 +35,13 @@ def serialize_aws_json_1_1(value: StartADAssessmentRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartADAssessmentRequest) -> dict:
+def _serialize_cbor(value: StartADAssessmentRequest) -> dict:
     out: dict = {}
     if "assessment_configuration" in value:
         import capo_directory_service.types.assessment_configuration
 
         out["AssessmentConfiguration"] = (
-            capo_directory_service.types.assessment_configuration.serialize_cbor(
+            capo_directory_service.types.assessment_configuration._serialize_cbor(
                 value["assessment_configuration"]
             )
         )

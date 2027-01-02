@@ -22,7 +22,7 @@ class SuspendedProcess(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SuspendedProcess:
+def _deserialize_query(el: Element) -> SuspendedProcess:
     out: SuspendedProcess = {}  # type: ignore[typeddict-item]
     child_process_name = el.find("ProcessName")
     if child_process_name is not None:

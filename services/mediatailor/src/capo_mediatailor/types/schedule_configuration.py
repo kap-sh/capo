@@ -17,17 +17,17 @@ class ScheduleConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleConfiguration) -> dict:
+def _serialize_json(value: ScheduleConfiguration) -> dict:
     out: dict = {}
     import capo_mediatailor.types.transition
 
-    out["Transition"] = capo_mediatailor.types.transition.serialize_json(
+    out["Transition"] = capo_mediatailor.types.transition._serialize_json(
         value["transition"]
     )
     if "clip_range" in value:
         import capo_mediatailor.types.clip_range
 
-        out["ClipRange"] = capo_mediatailor.types.clip_range.serialize_json(
+        out["ClipRange"] = capo_mediatailor.types.clip_range._serialize_json(
             value["clip_range"]
         )
     return out

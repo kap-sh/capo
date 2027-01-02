@@ -11,19 +11,19 @@ TagDescriptionList: TypeAlias = list["capo_ec2.types.tag_description.TagDescript
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TagDescriptionList:
+def _deserialize_ec2_query(el: Element) -> TagDescriptionList:
     import capo_ec2.types.tag_description
 
     out: TagDescriptionList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.tag_description.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.tag_description._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> TagDescriptionList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> TagDescriptionList:
     import capo_ec2.types.tag_description
 
     out: TagDescriptionList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.tag_description.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.tag_description._deserialize_ec2_query(child))
     return out

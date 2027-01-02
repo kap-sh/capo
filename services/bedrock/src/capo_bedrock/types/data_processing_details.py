@@ -19,24 +19,24 @@ class DataProcessingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataProcessingDetails:
+def _deserialize_json(data: dict) -> DataProcessingDetails:
     out: DataProcessingDetails = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock.types.job_status_details
 
-        out["status"] = capo_bedrock.types.job_status_details.deserialize_json(
+        out["status"] = capo_bedrock.types.job_status_details._deserialize_json(
             data["status"]
         )
     if data.get("creationTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["creation_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastModifiedTime") is not None:
         import capo_bedrock.types.timestamp
 
-        out["last_modified_time"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_bedrock.types.timestamp._deserialize_json(
             data["lastModifiedTime"]
         )
     return out

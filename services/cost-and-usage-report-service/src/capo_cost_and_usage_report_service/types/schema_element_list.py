@@ -11,20 +11,20 @@ SchemaElementList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaElementList) -> list:
+def _serialize_aws_json_1_1(value: SchemaElementList) -> list:
     import capo_cost_and_usage_report_service.types.schema_element
 
     out: list = []
     for item in value:
         out.append(
-            capo_cost_and_usage_report_service.types.schema_element.serialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.schema_element._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SchemaElementList:
+def _deserialize_aws_json_1_1(data: list) -> SchemaElementList:
     import capo_cost_and_usage_report_service.types.schema_element
 
     out: SchemaElementList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> SchemaElementList:
         if item is None:
             continue
         out.append(
-            capo_cost_and_usage_report_service.types.schema_element.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.schema_element._deserialize_aws_json_1_1(
                 item
             )
         )

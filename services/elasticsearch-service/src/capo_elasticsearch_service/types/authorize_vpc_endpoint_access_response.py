@@ -18,13 +18,13 @@ class AuthorizeVpcEndpointAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizeVpcEndpointAccessResponse:
+def _deserialize_json(data: dict) -> AuthorizeVpcEndpointAccessResponse:
     out: AuthorizeVpcEndpointAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedPrincipal") is not None:
         import capo_elasticsearch_service.types.authorized_principal
 
         out["authorized_principal"] = (
-            capo_elasticsearch_service.types.authorized_principal.deserialize_json(
+            capo_elasticsearch_service.types.authorized_principal._deserialize_json(
                 data["AuthorizedPrincipal"]
             )
         )

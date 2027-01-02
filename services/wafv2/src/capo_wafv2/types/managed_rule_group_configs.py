@@ -11,18 +11,18 @@ ManagedRuleGroupConfigs: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedRuleGroupConfigs) -> list:
+def _serialize_aws_json_1_1(value: ManagedRuleGroupConfigs) -> list:
     import capo_wafv2.types.managed_rule_group_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_wafv2.types.managed_rule_group_config.serialize_aws_json_1_1(item)
+            capo_wafv2.types.managed_rule_group_config._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupConfigs:
+def _deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupConfigs:
     import capo_wafv2.types.managed_rule_group_config
 
     out: ManagedRuleGroupConfigs = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> ManagedRuleGroupConfigs:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.managed_rule_group_config.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.managed_rule_group_config._deserialize_aws_json_1_1(item)
         )
     return out

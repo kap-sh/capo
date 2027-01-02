@@ -118,7 +118,7 @@ class CreateModelPackageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
     out: dict = {}
     if "model_package_name" in value:
         out["ModelPackageName"] = value["model_package_name"]
@@ -130,7 +130,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_package_registration_type
 
         out["ModelPackageRegistrationType"] = (
-            capo_sagemaker.types.model_package_registration_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_registration_type._serialize_aws_json_1_1(
                 value["model_package_registration_type"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.inference_specification
 
         out["InferenceSpecification"] = (
-            capo_sagemaker.types.inference_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_specification._serialize_aws_json_1_1(
                 value["inference_specification"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_package_validation_specification
 
         out["ValidationSpecification"] = (
-            capo_sagemaker.types.model_package_validation_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_validation_specification._serialize_aws_json_1_1(
                 value["validation_specification"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.source_algorithm_specification
 
         out["SourceAlgorithmSpecification"] = (
-            capo_sagemaker.types.source_algorithm_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.source_algorithm_specification._serialize_aws_json_1_1(
                 value["source_algorithm_specification"]
             )
         )
@@ -163,14 +163,14 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "model_approval_status" in value:
         import capo_sagemaker.types.model_approval_status
 
         out["ModelApprovalStatus"] = (
-            capo_sagemaker.types.model_approval_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_approval_status._serialize_aws_json_1_1(
                 value["model_approval_status"]
             )
         )
@@ -178,15 +178,17 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.metadata_properties
 
         out["MetadataProperties"] = (
-            capo_sagemaker.types.metadata_properties.serialize_aws_json_1_1(
+            capo_sagemaker.types.metadata_properties._serialize_aws_json_1_1(
                 value["metadata_properties"]
             )
         )
     if "model_metrics" in value:
         import capo_sagemaker.types.model_metrics
 
-        out["ModelMetrics"] = capo_sagemaker.types.model_metrics.serialize_aws_json_1_1(
-            value["model_metrics"]
+        out["ModelMetrics"] = (
+            capo_sagemaker.types.model_metrics._serialize_aws_json_1_1(
+                value["model_metrics"]
+            )
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -200,7 +202,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.customer_metadata_map
 
         out["CustomerMetadataProperties"] = (
-            capo_sagemaker.types.customer_metadata_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.customer_metadata_map._serialize_aws_json_1_1(
                 value["customer_metadata_properties"]
             )
         )
@@ -208,7 +210,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.drift_check_baselines
 
         out["DriftCheckBaselines"] = (
-            capo_sagemaker.types.drift_check_baselines.serialize_aws_json_1_1(
+            capo_sagemaker.types.drift_check_baselines._serialize_aws_json_1_1(
                 value["drift_check_baselines"]
             )
         )
@@ -216,7 +218,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.additional_inference_specifications
 
         out["AdditionalInferenceSpecifications"] = (
-            capo_sagemaker.types.additional_inference_specifications.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_inference_specifications._serialize_aws_json_1_1(
                 value["additional_inference_specifications"]
             )
         )
@@ -224,7 +226,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.skip_model_validation
 
         out["SkipModelValidation"] = (
-            capo_sagemaker.types.skip_model_validation.serialize_aws_json_1_1(
+            capo_sagemaker.types.skip_model_validation._serialize_aws_json_1_1(
                 value["skip_model_validation"]
             )
         )
@@ -234,7 +236,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_package_security_config
 
         out["SecurityConfig"] = (
-            capo_sagemaker.types.model_package_security_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_security_config._serialize_aws_json_1_1(
                 value["security_config"]
             )
         )
@@ -242,7 +244,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_package_model_card
 
         out["ModelCard"] = (
-            capo_sagemaker.types.model_package_model_card.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_model_card._serialize_aws_json_1_1(
                 value["model_card"]
             )
         )
@@ -250,7 +252,7 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_life_cycle
 
         out["ModelLifeCycle"] = (
-            capo_sagemaker.types.model_life_cycle.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_life_cycle._serialize_aws_json_1_1(
                 value["model_life_cycle"]
             )
         )
@@ -258,20 +260,20 @@ def serialize_aws_json_1_1(value: CreateModelPackageInput) -> dict:
         import capo_sagemaker.types.managed_storage_type
 
         out["ManagedStorageType"] = (
-            capo_sagemaker.types.managed_storage_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.managed_storage_type._serialize_aws_json_1_1(
                 value["managed_storage_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateModelPackageInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateModelPackageInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model_card" in value:
         import capo_sagemaker.types.model_package_model_card
 
         out["model_card"] = (
-            capo_sagemaker.types.model_package_model_card.redact_sensitive(
+            capo_sagemaker.types.model_package_model_card._redact_sensitive(
                 value["model_card"]
             )
         )

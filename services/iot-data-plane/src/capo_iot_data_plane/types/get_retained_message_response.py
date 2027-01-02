@@ -28,14 +28,14 @@ class GetRetainedMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRetainedMessageResponse:
+def _deserialize_json(data: dict) -> GetRetainedMessageResponse:
     out: GetRetainedMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("topic") is not None:
         out["topic"] = data["topic"]
     if data.get("payload") is not None:
         import capo_iot_data_plane.types.payload
 
-        out["payload"] = capo_iot_data_plane.types.payload.deserialize_json(
+        out["payload"] = capo_iot_data_plane.types.payload._deserialize_json(
             data["payload"]
         )
     if data.get("qos") is not None:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetRetainedMessageResponse:
         import capo_iot_data_plane.types.user_properties_blob
 
         out["user_properties"] = (
-            capo_iot_data_plane.types.user_properties_blob.deserialize_json(
+            capo_iot_data_plane.types.user_properties_blob._deserialize_json(
                 data["userProperties"]
             )
         )

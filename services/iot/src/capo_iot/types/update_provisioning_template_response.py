@@ -8,6 +8,6 @@ class UpdateProvisioningTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProvisioningTemplateResponse:
+def _deserialize_json(data: dict) -> UpdateProvisioningTemplateResponse:
     out: UpdateProvisioningTemplateResponse = {}  # type: ignore[typeddict-item]
     return out

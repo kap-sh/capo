@@ -26,13 +26,13 @@ class GetMonitorScopeSuggestionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMonitorScopeSuggestionsOutput:
+def _deserialize_json(data: dict) -> GetMonitorScopeSuggestionsOutput:
     out: GetMonitorScopeSuggestionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_networkflowmonitor.types.scope_coverage_status
 
         out["status"] = (
-            capo_networkflowmonitor.types.scope_coverage_status.deserialize_json(
+            capo_networkflowmonitor.types.scope_coverage_status._deserialize_json(
                 data["status"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetMonitorScopeSuggestionsOutput:
         import capo_networkflowmonitor.types.account_to_add_list
 
         out["accounts_to_add"] = (
-            capo_networkflowmonitor.types.account_to_add_list.deserialize_json(
+            capo_networkflowmonitor.types.account_to_add_list._deserialize_json(
                 data["accountsToAdd"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetMonitorScopeSuggestionsOutput:
         import capo_networkflowmonitor.types.iso8601_timestamp
 
         out["updated_at"] = (
-            capo_networkflowmonitor.types.iso8601_timestamp.deserialize_json(
+            capo_networkflowmonitor.types.iso8601_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

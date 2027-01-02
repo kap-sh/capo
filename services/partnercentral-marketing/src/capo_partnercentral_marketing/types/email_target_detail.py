@@ -27,13 +27,13 @@ class EmailTargetDetail(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EmailTargetDetail:
+def _deserialize_cbor(data: dict) -> EmailTargetDetail:
     out: EmailTargetDetail = {}  # type: ignore[typeddict-item]
     if data.get("ScanStatus") is not None:
         import capo_partnercentral_marketing.types.scan_status
 
         out["scan_status"] = (
-            capo_partnercentral_marketing.types.scan_status.deserialize_cbor(
+            capo_partnercentral_marketing.types.scan_status._deserialize_cbor(
                 data["ScanStatus"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_cbor(data: dict) -> EmailTargetDetail:
         import capo_partnercentral_marketing.types.timestamp
 
         out["attached_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["AttachedAt"]
             )
         )

@@ -21,7 +21,7 @@ class GetSynchronizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSynchronizationConfigurationResponse:
+def _deserialize_json(data: dict) -> GetSynchronizationConfigurationResponse:
     out: GetSynchronizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("latestVersionNumber") is not None:
         out["latest_version_number"] = data["latestVersionNumber"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GetSynchronizationConfigurationResponse:
         import capo_s3files.types.import_data_rule_list
 
         out["import_data_rules"] = (
-            capo_s3files.types.import_data_rule_list.deserialize_json(
+            capo_s3files.types.import_data_rule_list._deserialize_json(
                 data["importDataRules"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetSynchronizationConfigurationResponse:
         import capo_s3files.types.expiration_data_rule_list
 
         out["expiration_data_rules"] = (
-            capo_s3files.types.expiration_data_rule_list.deserialize_json(
+            capo_s3files.types.expiration_data_rule_list._deserialize_json(
                 data["expirationDataRules"]
             )
         )

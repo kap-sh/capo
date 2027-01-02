@@ -23,21 +23,21 @@ class Variant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Variant) -> dict:
+def _serialize_json(value: Variant) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["weight"] = value["weight"]
     import capo_bedrock_agentcore.types.variant_configuration
 
     out["variantConfiguration"] = (
-        capo_bedrock_agentcore.types.variant_configuration.serialize_json(
+        capo_bedrock_agentcore.types.variant_configuration._serialize_json(
             value["variant_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> Variant:
+def _deserialize_json(data: dict) -> Variant:
     out: Variant = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> Variant:
         import capo_bedrock_agentcore.types.variant_configuration
 
         out["variant_configuration"] = (
-            capo_bedrock_agentcore.types.variant_configuration.deserialize_json(
+            capo_bedrock_agentcore.types.variant_configuration._deserialize_json(
                 data["variantConfiguration"]
             )
         )

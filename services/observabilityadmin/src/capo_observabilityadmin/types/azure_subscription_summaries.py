@@ -11,7 +11,7 @@ AzureSubscriptionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AzureSubscriptionSummaries:
+def _deserialize_json(data: list) -> AzureSubscriptionSummaries:
     import capo_observabilityadmin.types.azure_subscription_summary
 
     out: AzureSubscriptionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AzureSubscriptionSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_subscription_summary.deserialize_json(
+            capo_observabilityadmin.types.azure_subscription_summary._deserialize_json(
                 item
             )
         )

@@ -16,7 +16,7 @@ class DisassociateGatewayFromClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateGatewayFromClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateGatewayFromClusterRequest) -> dict:
     out: dict = {}
     out["gateway"] = value["gateway"]
     out["cluster"] = value["cluster"]

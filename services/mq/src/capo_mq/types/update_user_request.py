@@ -26,14 +26,14 @@ class UpdateUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateUserRequest) -> dict:
+def _serialize_json(value: UpdateUserRequest) -> dict:
     out: dict = {}
     if "console_access" in value:
         out["consoleAccess"] = value["console_access"]
     if "groups" in value:
         import capo_mq.types.__list_of__string
 
-        out["groups"] = capo_mq.types.__list_of__string.serialize_json(value["groups"])
+        out["groups"] = capo_mq.types.__list_of__string._serialize_json(value["groups"])
     if "password" in value:
         out["password"] = value["password"]
     if "replication_user" in value:

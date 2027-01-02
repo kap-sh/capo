@@ -50,18 +50,18 @@ class CreateCapacityProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCapacityProviderRequest) -> dict:
+def _serialize_json(value: CreateCapacityProviderRequest) -> dict:
     out: dict = {}
     out["CapacityProviderName"] = value["capacity_provider_name"]
     import capo_lambda.types.capacity_provider_vpc_config
 
-    out["VpcConfig"] = capo_lambda.types.capacity_provider_vpc_config.serialize_json(
+    out["VpcConfig"] = capo_lambda.types.capacity_provider_vpc_config._serialize_json(
         value["vpc_config"]
     )
     import capo_lambda.types.capacity_provider_permissions_config
 
     out["PermissionsConfig"] = (
-        capo_lambda.types.capacity_provider_permissions_config.serialize_json(
+        capo_lambda.types.capacity_provider_permissions_config._serialize_json(
             value["permissions_config"]
         )
     )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateCapacityProviderRequest) -> dict:
         import capo_lambda.types.instance_requirements
 
         out["InstanceRequirements"] = (
-            capo_lambda.types.instance_requirements.serialize_json(
+            capo_lambda.types.instance_requirements._serialize_json(
                 value["instance_requirements"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: CreateCapacityProviderRequest) -> dict:
         import capo_lambda.types.capacity_provider_scaling_config
 
         out["CapacityProviderScalingConfig"] = (
-            capo_lambda.types.capacity_provider_scaling_config.serialize_json(
+            capo_lambda.types.capacity_provider_scaling_config._serialize_json(
                 value["capacity_provider_scaling_config"]
             )
         )
@@ -86,18 +86,18 @@ def serialize_json(value: CreateCapacityProviderRequest) -> dict:
     if "tags" in value:
         import capo_lambda.types.tags
 
-        out["Tags"] = capo_lambda.types.tags.serialize_json(value["tags"])
+        out["Tags"] = capo_lambda.types.tags._serialize_json(value["tags"])
     if "propagate_tags" in value:
         import capo_lambda.types.propagate_tags
 
-        out["PropagateTags"] = capo_lambda.types.propagate_tags.serialize_json(
+        out["PropagateTags"] = capo_lambda.types.propagate_tags._serialize_json(
             value["propagate_tags"]
         )
     if "telemetry_config" in value:
         import capo_lambda.types.capacity_provider_telemetry_config
 
         out["TelemetryConfig"] = (
-            capo_lambda.types.capacity_provider_telemetry_config.serialize_json(
+            capo_lambda.types.capacity_provider_telemetry_config._serialize_json(
                 value["telemetry_config"]
             )
         )

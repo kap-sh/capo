@@ -12,9 +12,9 @@ AudioOnlyHlsTrackType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioOnlyHlsTrackType) -> str:
+def _serialize_json(value: AudioOnlyHlsTrackType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioOnlyHlsTrackType:
+def _deserialize_json(data: str) -> AudioOnlyHlsTrackType:
     return cast(AudioOnlyHlsTrackType, data)

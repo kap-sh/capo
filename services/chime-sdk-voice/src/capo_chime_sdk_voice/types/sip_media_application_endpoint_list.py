@@ -11,20 +11,20 @@ SipMediaApplicationEndpointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SipMediaApplicationEndpointList) -> list:
+def _serialize_json(value: SipMediaApplicationEndpointList) -> list:
     import capo_chime_sdk_voice.types.sip_media_application_endpoint
 
     out: list = []
     for item in value:
         out.append(
-            capo_chime_sdk_voice.types.sip_media_application_endpoint.serialize_json(
+            capo_chime_sdk_voice.types.sip_media_application_endpoint._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> SipMediaApplicationEndpointList:
+def _deserialize_json(data: list) -> SipMediaApplicationEndpointList:
     import capo_chime_sdk_voice.types.sip_media_application_endpoint
 
     out: SipMediaApplicationEndpointList = []
@@ -32,17 +32,19 @@ def deserialize_json(data: list) -> SipMediaApplicationEndpointList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.sip_media_application_endpoint.deserialize_json(
+            capo_chime_sdk_voice.types.sip_media_application_endpoint._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: SipMediaApplicationEndpointList) -> list[Any]:
+def _redact_sensitive(value: SipMediaApplicationEndpointList) -> list[Any]:
     import capo_chime_sdk_voice.types.sip_media_application_endpoint
 
     return [
-        capo_chime_sdk_voice.types.sip_media_application_endpoint.redact_sensitive(item)
+        capo_chime_sdk_voice.types.sip_media_application_endpoint._redact_sensitive(
+            item
+        )
         for item in value
     ]

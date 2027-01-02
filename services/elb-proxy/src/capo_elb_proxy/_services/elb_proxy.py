@@ -181,7 +181,7 @@ class ELBProxyClient:
         # resources
         self.proxy = Proxy(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ELBProxyClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -257,7 +257,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProxyVersions")
         )
         input_: capo_elb_proxy.types.list_proxy_versions_request.ListProxyVersionsRequest = {
@@ -339,7 +339,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_elb_proxy.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -397,7 +397,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_elb_proxy.types.tag_resource_input.TagResourceInput = {
@@ -455,7 +455,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_elb_proxy.types.untag_resource_input.UntagResourceInput = {
@@ -540,9 +540,9 @@ class ELBProxyClient:
         ) -> dict[str, Any]:
             import capo_elb_proxy.types.create_proxy_request
 
-            return capo_elb_proxy.types.create_proxy_request.redact_sensitive(input_)
+            return capo_elb_proxy.types.create_proxy_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateProxy", redact_input=_redact_input),
         )
@@ -611,7 +611,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProxy")
         )
         input_: capo_elb_proxy.types.get_proxy_request.GetProxyRequest = {
@@ -771,7 +771,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProxy")
         )
         input_: capo_elb_proxy.types.delete_proxy_request.DeleteProxyRequest = {
@@ -826,7 +826,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProxies")
         )
         input_: capo_elb_proxy.types.list_proxies_request.ListProxiesRequest = {}
@@ -909,7 +909,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCertificate")
         )
         input_: capo_elb_proxy.types.associate_certificate_request.AssociateCertificateRequest = {
@@ -968,7 +968,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCertificate")
         )
         input_: capo_elb_proxy.types.disassociate_certificate_request.DisassociateCertificateRequest = {
@@ -1025,7 +1025,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProxyAttributes")
         )
         input_: capo_elb_proxy.types.get_proxy_attributes_request.GetProxyAttributesRequest = {
@@ -1089,11 +1089,11 @@ class ELBProxyClient:
         ) -> dict[str, Any]:
             import capo_elb_proxy.types.get_proxy_configuration_contents_response
 
-            return capo_elb_proxy.types.get_proxy_configuration_contents_response.redact_sensitive(
+            return capo_elb_proxy.types.get_proxy_configuration_contents_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetProxyConfigurationContents", redact_output=_redact_output
@@ -1157,7 +1157,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProxyUpdate")
         )
         input_: capo_elb_proxy.types.get_proxy_update_request.GetProxyUpdateRequest = {
@@ -1304,7 +1304,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificateAssociations")
         )
         input_: capo_elb_proxy.types.list_certificate_associations_request.ListCertificateAssociationsRequest = {
@@ -1393,7 +1393,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProxyUpdates")
         )
         input_: capo_elb_proxy.types.list_proxy_updates_request.ListProxyUpdatesRequest = {
@@ -1489,7 +1489,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProxyAttributes")
         )
         input_: capo_elb_proxy.types.update_proxy_attributes_request.UpdateProxyAttributesRequest = {
@@ -1567,11 +1567,11 @@ class ELBProxyClient:
         ) -> dict[str, Any]:
             import capo_elb_proxy.types.update_proxy_configuration_request
 
-            return capo_elb_proxy.types.update_proxy_configuration_request.redact_sensitive(
+            return capo_elb_proxy.types.update_proxy_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProxyConfiguration", redact_input=_redact_input),
         )
@@ -1639,7 +1639,7 @@ class ELBProxyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProxyNetworkConfiguration")
         )
         input_: capo_elb_proxy.types.update_proxy_network_configuration_request.UpdateProxyNetworkConfigurationRequest = {

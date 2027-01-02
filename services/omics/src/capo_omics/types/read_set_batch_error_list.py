@@ -11,12 +11,12 @@ ReadSetBatchErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReadSetBatchErrorList:
+def _deserialize_json(data: list) -> ReadSetBatchErrorList:
     import capo_omics.types.read_set_batch_error
 
     out: ReadSetBatchErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.read_set_batch_error.deserialize_json(item))
+        out.append(capo_omics.types.read_set_batch_error._deserialize_json(item))
     return out

@@ -32,12 +32,12 @@ class CapabilitySchemaItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilitySchemaItem) -> dict:
+def _serialize_json(value: CapabilitySchemaItem) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.schema_version_format
 
     out["Format"] = (
-        capo_iot_managed_integrations.types.schema_version_format.serialize_json(
+        capo_iot_managed_integrations.types.schema_version_format._serialize_json(
             value["format"]
         )
     )

@@ -21,7 +21,7 @@ class RemediationExceptionResourceKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemediationExceptionResourceKey) -> dict:
+def _serialize_aws_json_1_1(value: RemediationExceptionResourceKey) -> dict:
     out: dict = {}
     if "resource_type" in value:
         out["ResourceType"] = value["resource_type"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: RemediationExceptionResourceKey) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RemediationExceptionResourceKey:
+def _deserialize_aws_json_1_1(data: dict) -> RemediationExceptionResourceKey:
     out: RemediationExceptionResourceKey = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]

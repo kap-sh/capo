@@ -25,7 +25,7 @@ class CreateAccessProfileInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateAccessProfileInput) -> dict:
+def _serialize_cbor(value: CreateAccessProfileInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["name"] = value["name"]
@@ -34,7 +34,7 @@ def serialize_cbor(value: CreateAccessProfileInput) -> dict:
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

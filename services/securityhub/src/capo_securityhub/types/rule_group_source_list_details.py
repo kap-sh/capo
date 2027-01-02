@@ -25,7 +25,7 @@ class RuleGroupSourceListDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceListDetails) -> dict:
+def _serialize_json(value: RuleGroupSourceListDetails) -> dict:
     out: dict = {}
     if "generated_rules_type" in value:
         out["GeneratedRulesType"] = value["generated_rules_type"]
@@ -33,20 +33,20 @@ def serialize_json(value: RuleGroupSourceListDetails) -> dict:
         import capo_securityhub.types.non_empty_string_list
 
         out["TargetTypes"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["target_types"]
             )
         )
     if "targets" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Targets"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Targets"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["targets"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceListDetails:
+def _deserialize_json(data: dict) -> RuleGroupSourceListDetails:
     out: RuleGroupSourceListDetails = {}  # type: ignore[typeddict-item]
     if data.get("GeneratedRulesType") is not None:
         out["generated_rules_type"] = data["GeneratedRulesType"]
@@ -54,14 +54,14 @@ def deserialize_json(data: dict) -> RuleGroupSourceListDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["target_types"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["TargetTypes"]
             )
         )
     if data.get("Targets") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["targets"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["targets"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Targets"]
         )
     return out

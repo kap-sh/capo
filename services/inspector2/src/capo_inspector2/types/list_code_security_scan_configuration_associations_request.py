@@ -21,7 +21,9 @@ class ListCodeSecurityScanConfigurationAssociationsRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeSecurityScanConfigurationAssociationsRequest) -> dict:
+def _serialize_json(
+    value: ListCodeSecurityScanConfigurationAssociationsRequest,
+) -> dict:
     out: dict = {}
     out["scanConfigurationArn"] = value["scan_configuration_arn"]
     return out

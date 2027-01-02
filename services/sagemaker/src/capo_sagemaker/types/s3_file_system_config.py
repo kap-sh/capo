@@ -17,7 +17,7 @@ class S3FileSystemConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3FileSystemConfig) -> dict:
+def _serialize_aws_json_1_1(value: S3FileSystemConfig) -> dict:
     out: dict = {}
     if "mount_path" in value:
         out["MountPath"] = value["mount_path"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: S3FileSystemConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3FileSystemConfig:
+def _deserialize_aws_json_1_1(data: dict) -> S3FileSystemConfig:
     out: S3FileSystemConfig = {}  # type: ignore[typeddict-item]
     if data.get("MountPath") is not None:
         out["mount_path"] = data["MountPath"]

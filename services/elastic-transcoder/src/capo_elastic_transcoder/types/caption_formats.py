@@ -11,21 +11,21 @@ CaptionFormats: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionFormats) -> list:
+def _serialize_json(value: CaptionFormats) -> list:
     import capo_elastic_transcoder.types.caption_format
 
     out: list = []
     for item in value:
-        out.append(capo_elastic_transcoder.types.caption_format.serialize_json(item))
+        out.append(capo_elastic_transcoder.types.caption_format._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CaptionFormats:
+def _deserialize_json(data: list) -> CaptionFormats:
     import capo_elastic_transcoder.types.caption_format
 
     out: CaptionFormats = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_elastic_transcoder.types.caption_format.deserialize_json(item))
+        out.append(capo_elastic_transcoder.types.caption_format._deserialize_json(item))
     return out

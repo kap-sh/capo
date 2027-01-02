@@ -10,9 +10,9 @@ HashAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HashAlgorithm) -> str:
+def _serialize_json(value: HashAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HashAlgorithm:
+def _deserialize_json(data: str) -> HashAlgorithm:
     return cast(HashAlgorithm, data)

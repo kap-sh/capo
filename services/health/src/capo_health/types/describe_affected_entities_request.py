@@ -25,11 +25,11 @@ class DescribeAffectedEntitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAffectedEntitiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAffectedEntitiesRequest) -> dict:
     out: dict = {}
     import capo_health.types.entity_filter
 
-    out["filter"] = capo_health.types.entity_filter.serialize_aws_json_1_1(
+    out["filter"] = capo_health.types.entity_filter._serialize_aws_json_1_1(
         value["filter"]
     )
     if "locale" in value:
@@ -42,11 +42,11 @@ def serialize_aws_json_1_1(value: DescribeAffectedEntitiesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeAffectedEntitiesRequest) -> dict:
+def _serialize_cbor(value: DescribeAffectedEntitiesRequest) -> dict:
     out: dict = {}
     import capo_health.types.entity_filter
 
-    out["filter"] = capo_health.types.entity_filter.serialize_cbor(value["filter"])
+    out["filter"] = capo_health.types.entity_filter._serialize_cbor(value["filter"])
     if "locale" in value:
         out["locale"] = value["locale"]
     if "next_token" in value:

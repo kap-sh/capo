@@ -9,12 +9,12 @@ ImageFailureList: TypeAlias = list["capo_ecr_public.types.image_failure.ImageFai
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImageFailureList:
+def _deserialize_aws_json_1_1(data: list) -> ImageFailureList:
     import capo_ecr_public.types.image_failure
 
     out: ImageFailureList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecr_public.types.image_failure.deserialize_aws_json_1_1(item))
+        out.append(capo_ecr_public.types.image_failure._deserialize_aws_json_1_1(item))
     return out

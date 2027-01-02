@@ -39,7 +39,7 @@ class AnalyzedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyzedResource:
+def _deserialize_json(data: dict) -> AnalyzedResource:
     out: AnalyzedResource = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AnalyzedResource:
     if data.get("createdAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["created_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> AnalyzedResource:
     if data.get("analyzedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["analyzed_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["analyzed_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["analyzedAt"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AnalyzedResource:
     if data.get("updatedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["updated_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -88,13 +88,13 @@ def deserialize_json(data: dict) -> AnalyzedResource:
     if data.get("actions") is not None:
         import capo_accessanalyzer.types.action_list
 
-        out["actions"] = capo_accessanalyzer.types.action_list.deserialize_json(
+        out["actions"] = capo_accessanalyzer.types.action_list._deserialize_json(
             data["actions"]
         )
     if data.get("sharedVia") is not None:
         import capo_accessanalyzer.types.shared_via_list
 
-        out["shared_via"] = capo_accessanalyzer.types.shared_via_list.deserialize_json(
+        out["shared_via"] = capo_accessanalyzer.types.shared_via_list._deserialize_json(
             data["sharedVia"]
         )
     if data.get("status") is not None:

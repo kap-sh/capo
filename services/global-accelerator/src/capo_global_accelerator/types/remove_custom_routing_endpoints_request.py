@@ -17,12 +17,12 @@ class RemoveCustomRoutingEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RemoveCustomRoutingEndpointsRequest) -> dict:
+def _serialize_aws_json_1_1(value: RemoveCustomRoutingEndpointsRequest) -> dict:
     out: dict = {}
     import capo_global_accelerator.types.endpoint_ids
 
     out["EndpointIds"] = (
-        capo_global_accelerator.types.endpoint_ids.serialize_aws_json_1_1(
+        capo_global_accelerator.types.endpoint_ids._serialize_aws_json_1_1(
             value["endpoint_ids"]
         )
     )

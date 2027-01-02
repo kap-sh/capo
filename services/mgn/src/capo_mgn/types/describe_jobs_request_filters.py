@@ -23,13 +23,13 @@ class DescribeJobsRequestFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeJobsRequestFilters) -> dict:
+def _serialize_json(value: DescribeJobsRequestFilters) -> dict:
     out: dict = {}
     if "job_i_ds" in value:
         import capo_mgn.types.describe_jobs_request_filters_job_i_ds
 
         out["jobIDs"] = (
-            capo_mgn.types.describe_jobs_request_filters_job_i_ds.serialize_json(
+            capo_mgn.types.describe_jobs_request_filters_job_i_ds._serialize_json(
                 value["job_i_ds"]
             )
         )

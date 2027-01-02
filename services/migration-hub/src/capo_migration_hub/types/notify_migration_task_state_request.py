@@ -35,17 +35,17 @@ class NotifyMigrationTaskStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyMigrationTaskStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: NotifyMigrationTaskStateRequest) -> dict:
     out: dict = {}
     out["ProgressUpdateStream"] = value["progress_update_stream"]
     out["MigrationTaskName"] = value["migration_task_name"]
     import capo_migration_hub.types.task
 
-    out["Task"] = capo_migration_hub.types.task.serialize_aws_json_1_1(value["task"])
+    out["Task"] = capo_migration_hub.types.task._serialize_aws_json_1_1(value["task"])
     import capo_migration_hub.types.update_date_time
 
     out["UpdateDateTime"] = (
-        capo_migration_hub.types.update_date_time.serialize_aws_json_1_1(
+        capo_migration_hub.types.update_date_time._serialize_aws_json_1_1(
             value["update_date_time"]
         )
     )

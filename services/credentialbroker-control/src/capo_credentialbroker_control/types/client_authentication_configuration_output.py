@@ -34,13 +34,13 @@ class ClientAuthenticationConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClientAuthenticationConfigurationOutput:
+def _deserialize_json(data: dict) -> ClientAuthenticationConfigurationOutput:
     out: ClientAuthenticationConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("clientAuthenticationMethod") is not None:
         import capo_credentialbroker_control.types.client_authentication_method
 
         out["client_authentication_method"] = (
-            capo_credentialbroker_control.types.client_authentication_method.deserialize_json(
+            capo_credentialbroker_control.types.client_authentication_method._deserialize_json(
                 data["clientAuthenticationMethod"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ClientAuthenticationConfigurationOutput:
         import capo_credentialbroker_control.types.client_secret_source
 
         out["client_secret_source"] = (
-            capo_credentialbroker_control.types.client_secret_source.deserialize_json(
+            capo_credentialbroker_control.types.client_secret_source._deserialize_json(
                 data["clientSecretSource"]
             )
         )

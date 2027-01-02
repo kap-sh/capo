@@ -44,7 +44,7 @@ class ModifyVerifiedAccessTrustProviderRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVerifiedAccessTrustProviderRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -60,13 +60,13 @@ def serialize_ec2_query(
     if "oidc_options" in value:
         import capo_ec2.types.modify_verified_access_trust_provider_oidc_options
 
-        capo_ec2.types.modify_verified_access_trust_provider_oidc_options.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_trust_provider_oidc_options._serialize_ec2_query(
             value["oidc_options"], pairs, f"{key_prefix}OidcOptions"
         )
     if "device_options" in value:
         import capo_ec2.types.modify_verified_access_trust_provider_device_options
 
-        capo_ec2.types.modify_verified_access_trust_provider_device_options.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_trust_provider_device_options._serialize_ec2_query(
             value["device_options"], pairs, f"{key_prefix}DeviceOptions"
         )
     if "description" in value:
@@ -78,26 +78,28 @@ def serialize_ec2_query(
     if "sse_specification" in value:
         import capo_ec2.types.verified_access_sse_specification_request
 
-        capo_ec2.types.verified_access_sse_specification_request.serialize_ec2_query(
+        capo_ec2.types.verified_access_sse_specification_request._serialize_ec2_query(
             value["sse_specification"], pairs, f"{key_prefix}SseSpecification"
         )
     if "native_application_oidc_options" in value:
         import capo_ec2.types.modify_verified_access_native_application_oidc_options
 
-        capo_ec2.types.modify_verified_access_native_application_oidc_options.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_native_application_oidc_options._serialize_ec2_query(
             value["native_application_oidc_options"],
             pairs,
             f"{key_prefix}NativeApplicationOidcOptions",
         )
 
 
-def redact_sensitive(value: ModifyVerifiedAccessTrustProviderRequest) -> dict[str, Any]:
+def _redact_sensitive(
+    value: ModifyVerifiedAccessTrustProviderRequest,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oidc_options" in value:
         import capo_ec2.types.modify_verified_access_trust_provider_oidc_options
 
         out["oidc_options"] = (
-            capo_ec2.types.modify_verified_access_trust_provider_oidc_options.redact_sensitive(
+            capo_ec2.types.modify_verified_access_trust_provider_oidc_options._redact_sensitive(
                 value["oidc_options"]
             )
         )
@@ -105,7 +107,7 @@ def redact_sensitive(value: ModifyVerifiedAccessTrustProviderRequest) -> dict[st
         import capo_ec2.types.modify_verified_access_native_application_oidc_options
 
         out["native_application_oidc_options"] = (
-            capo_ec2.types.modify_verified_access_native_application_oidc_options.redact_sensitive(
+            capo_ec2.types.modify_verified_access_native_application_oidc_options._redact_sensitive(
                 value["native_application_oidc_options"]
             )
         )

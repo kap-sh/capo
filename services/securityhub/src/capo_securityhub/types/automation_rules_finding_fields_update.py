@@ -38,23 +38,23 @@ class AutomationRulesFindingFieldsUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesFindingFieldsUpdate) -> dict:
+def _serialize_json(value: AutomationRulesFindingFieldsUpdate) -> dict:
     out: dict = {}
     if "note" in value:
         import capo_securityhub.types.note_update
 
-        out["Note"] = capo_securityhub.types.note_update.serialize_json(value["note"])
+        out["Note"] = capo_securityhub.types.note_update._serialize_json(value["note"])
     if "severity" in value:
         import capo_securityhub.types.severity_update
 
-        out["Severity"] = capo_securityhub.types.severity_update.serialize_json(
+        out["Severity"] = capo_securityhub.types.severity_update._serialize_json(
             value["severity"]
         )
     if "verification_state" in value:
         import capo_securityhub.types.verification_state
 
         out["VerificationState"] = (
-            capo_securityhub.types.verification_state.serialize_json(
+            capo_securityhub.types.verification_state._serialize_json(
                 value["verification_state"]
             )
         )
@@ -65,47 +65,47 @@ def serialize_json(value: AutomationRulesFindingFieldsUpdate) -> dict:
     if "types" in value:
         import capo_securityhub.types.type_list
 
-        out["Types"] = capo_securityhub.types.type_list.serialize_json(value["types"])
+        out["Types"] = capo_securityhub.types.type_list._serialize_json(value["types"])
     if "user_defined_fields" in value:
         import capo_securityhub.types.field_map
 
-        out["UserDefinedFields"] = capo_securityhub.types.field_map.serialize_json(
+        out["UserDefinedFields"] = capo_securityhub.types.field_map._serialize_json(
             value["user_defined_fields"]
         )
     if "workflow" in value:
         import capo_securityhub.types.workflow_update
 
-        out["Workflow"] = capo_securityhub.types.workflow_update.serialize_json(
+        out["Workflow"] = capo_securityhub.types.workflow_update._serialize_json(
             value["workflow"]
         )
     if "related_findings" in value:
         import capo_securityhub.types.related_finding_list
 
         out["RelatedFindings"] = (
-            capo_securityhub.types.related_finding_list.serialize_json(
+            capo_securityhub.types.related_finding_list._serialize_json(
                 value["related_findings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomationRulesFindingFieldsUpdate:
+def _deserialize_json(data: dict) -> AutomationRulesFindingFieldsUpdate:
     out: AutomationRulesFindingFieldsUpdate = {}  # type: ignore[typeddict-item]
     if data.get("Note") is not None:
         import capo_securityhub.types.note_update
 
-        out["note"] = capo_securityhub.types.note_update.deserialize_json(data["Note"])
+        out["note"] = capo_securityhub.types.note_update._deserialize_json(data["Note"])
     if data.get("Severity") is not None:
         import capo_securityhub.types.severity_update
 
-        out["severity"] = capo_securityhub.types.severity_update.deserialize_json(
+        out["severity"] = capo_securityhub.types.severity_update._deserialize_json(
             data["Severity"]
         )
     if data.get("VerificationState") is not None:
         import capo_securityhub.types.verification_state
 
         out["verification_state"] = (
-            capo_securityhub.types.verification_state.deserialize_json(
+            capo_securityhub.types.verification_state._deserialize_json(
                 data["VerificationState"]
             )
         )
@@ -116,24 +116,24 @@ def deserialize_json(data: dict) -> AutomationRulesFindingFieldsUpdate:
     if data.get("Types") is not None:
         import capo_securityhub.types.type_list
 
-        out["types"] = capo_securityhub.types.type_list.deserialize_json(data["Types"])
+        out["types"] = capo_securityhub.types.type_list._deserialize_json(data["Types"])
     if data.get("UserDefinedFields") is not None:
         import capo_securityhub.types.field_map
 
-        out["user_defined_fields"] = capo_securityhub.types.field_map.deserialize_json(
+        out["user_defined_fields"] = capo_securityhub.types.field_map._deserialize_json(
             data["UserDefinedFields"]
         )
     if data.get("Workflow") is not None:
         import capo_securityhub.types.workflow_update
 
-        out["workflow"] = capo_securityhub.types.workflow_update.deserialize_json(
+        out["workflow"] = capo_securityhub.types.workflow_update._deserialize_json(
             data["Workflow"]
         )
     if data.get("RelatedFindings") is not None:
         import capo_securityhub.types.related_finding_list
 
         out["related_findings"] = (
-            capo_securityhub.types.related_finding_list.deserialize_json(
+            capo_securityhub.types.related_finding_list._deserialize_json(
                 data["RelatedFindings"]
             )
         )

@@ -33,14 +33,14 @@ class CreateVolumeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateVolumeRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateVolumeRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     if "volume_type" in value:
         import capo_fsx.types.volume_type
 
-        out["VolumeType"] = capo_fsx.types.volume_type.serialize_aws_json_1_1(
+        out["VolumeType"] = capo_fsx.types.volume_type._serialize_aws_json_1_1(
             value["volume_type"]
         )
     if "name" in value:
@@ -49,19 +49,19 @@ def serialize_aws_json_1_1(value: CreateVolumeRequest) -> dict:
         import capo_fsx.types.create_ontap_volume_configuration
 
         out["OntapConfiguration"] = (
-            capo_fsx.types.create_ontap_volume_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_ontap_volume_configuration._serialize_aws_json_1_1(
                 value["ontap_configuration"]
             )
         )
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     if "open_zfs_configuration" in value:
         import capo_fsx.types.create_open_zfs_volume_configuration
 
         out["OpenZFSConfiguration"] = (
-            capo_fsx.types.create_open_zfs_volume_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_open_zfs_volume_configuration._serialize_aws_json_1_1(
                 value["open_zfs_configuration"]
             )
         )

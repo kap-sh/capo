@@ -29,7 +29,7 @@ class AppInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInstance:
+def _deserialize_json(data: dict) -> AppInstance:
     out: AppInstance = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceArn") is not None:
         out["app_instance_arn"] = data["AppInstanceArn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> AppInstance:
         import capo_chime_sdk_identity.types.timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AppInstance:
         import capo_chime_sdk_identity.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_chime_sdk_identity.types.timestamp.deserialize_json(
+            capo_chime_sdk_identity.types.timestamp._deserialize_json(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AppInstance:
     return out
 
 
-def redact_sensitive(value: AppInstance) -> dict[str, Any]:
+def _redact_sensitive(value: AppInstance) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

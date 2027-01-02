@@ -17,6 +17,6 @@ class DeleteBranchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBranchRequest) -> dict:
+def _serialize_json(value: DeleteBranchRequest) -> dict:
     out: dict = {}
     return out

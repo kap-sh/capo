@@ -9,5 +9,5 @@ DependenciesList: TypeAlias = list["capo_deadline.types.step_id.StepId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DependenciesList:
+def _deserialize_json(data: list) -> DependenciesList:
     return [item for item in data if item is not None]

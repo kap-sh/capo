@@ -14,23 +14,23 @@ class UpdateAIAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAIAgentResponse:
+def _deserialize_json(data: dict) -> UpdateAIAgentResponse:
     out: UpdateAIAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiAgent") is not None:
         import capo_qconnect.types.ai_agent_data
 
-        out["ai_agent"] = capo_qconnect.types.ai_agent_data.deserialize_json(
+        out["ai_agent"] = capo_qconnect.types.ai_agent_data._deserialize_json(
             data["aiAgent"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateAIAgentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAIAgentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ai_agent" in value:
         import capo_qconnect.types.ai_agent_data
 
-        out["ai_agent"] = capo_qconnect.types.ai_agent_data.redact_sensitive(
+        out["ai_agent"] = capo_qconnect.types.ai_agent_data._redact_sensitive(
             value["ai_agent"]
         )
     return out

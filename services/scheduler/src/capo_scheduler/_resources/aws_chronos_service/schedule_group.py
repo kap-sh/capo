@@ -83,7 +83,7 @@ class ScheduleGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScheduleGroup")
         )
         input_: capo_scheduler.types.create_schedule_group_input.CreateScheduleGroupInput = {
@@ -136,7 +136,7 @@ class ScheduleGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScheduleGroup")
         )
         input_: capo_scheduler.types.get_schedule_group_input.GetScheduleGroupInput = {
@@ -187,7 +187,7 @@ class ScheduleGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScheduleGroup")
         )
         input_: capo_scheduler.types.delete_schedule_group_input.DeleteScheduleGroupInput = {
@@ -243,7 +243,7 @@ class ScheduleGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScheduleGroups")
         )
         input_: capo_scheduler.types.list_schedule_groups_input.ListScheduleGroupsInput = {}
@@ -306,7 +306,7 @@ class AsyncScheduleGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScheduleGroup")
         )
         input_: capo_scheduler.types.create_schedule_group_input.CreateScheduleGroupInput = {
@@ -360,7 +360,7 @@ class AsyncScheduleGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScheduleGroup")
         )
         input_: capo_scheduler.types.get_schedule_group_input.GetScheduleGroupInput = {
@@ -412,7 +412,7 @@ class AsyncScheduleGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScheduleGroup")
         )
         input_: capo_scheduler.types.delete_schedule_group_input.DeleteScheduleGroupInput = {
@@ -469,7 +469,7 @@ class AsyncScheduleGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScheduleGroups")
         )
         input_: capo_scheduler.types.list_schedule_groups_input.ListScheduleGroupsInput = {}

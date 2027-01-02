@@ -21,13 +21,13 @@ class GuardrailCoverage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailCoverage:
+def _deserialize_json(data: dict) -> GuardrailCoverage:
     out: GuardrailCoverage = {}  # type: ignore[typeddict-item]
     if data.get("textCharacters") is not None:
         import capo_bedrock_runtime.types.guardrail_text_characters_coverage
 
         out["text_characters"] = (
-            capo_bedrock_runtime.types.guardrail_text_characters_coverage.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_text_characters_coverage._deserialize_json(
                 data["textCharacters"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> GuardrailCoverage:
         import capo_bedrock_runtime.types.guardrail_image_coverage
 
         out["images"] = (
-            capo_bedrock_runtime.types.guardrail_image_coverage.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_image_coverage._deserialize_json(
                 data["images"]
             )
         )

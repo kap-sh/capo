@@ -34,7 +34,7 @@ class GetHostedZoneAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetHostedZoneAssociationOutput:
+def _deserialize_json(data: dict) -> GetHostedZoneAssociationOutput:
     out: GetHostedZoneAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GetHostedZoneAssociationOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["created_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> GetHostedZoneAssociationOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["updated_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> GetHostedZoneAssociationOutput:
         import capo_route53globalresolver.types.hosted_zone_association_status
 
         out["status"] = (
-            capo_route53globalresolver.types.hosted_zone_association_status.deserialize_json(
+            capo_route53globalresolver.types.hosted_zone_association_status._deserialize_json(
                 data["status"]
             )
         )

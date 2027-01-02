@@ -56,7 +56,7 @@ class CreateFunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateFunctionResponse:
+def _deserialize_json(data: dict) -> CreateFunctionResponse:
     out: CreateFunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CreateFunctionResponse:
     if data.get("target") is not None:
         import capo_elementalinference.types.function_target
 
-        out["target"] = capo_elementalinference.types.function_target.deserialize_json(
+        out["target"] = capo_elementalinference.types.function_target._deserialize_json(
             data["target"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> CreateFunctionResponse:
         import capo_elementalinference.types.event_bridge_delivery_mode
 
         out["event_bridge_delivery"] = (
-            capo_elementalinference.types.event_bridge_delivery_mode.deserialize_json(
+            capo_elementalinference.types.event_bridge_delivery_mode._deserialize_json(
                 data["eventBridgeDelivery"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> CreateFunctionResponse:
     if data.get("status") is not None:
         import capo_elementalinference.types.function_status
 
-        out["status"] = capo_elementalinference.types.function_status.deserialize_json(
+        out["status"] = capo_elementalinference.types.function_status._deserialize_json(
             data["status"]
         )
     else:
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> CreateFunctionResponse:
         import capo_elementalinference.types.feed_references
 
         out["references"] = (
-            capo_elementalinference.types.feed_references.deserialize_json(
+            capo_elementalinference.types.feed_references._deserialize_json(
                 data["references"]
             )
         )
@@ -120,20 +120,20 @@ def deserialize_json(data: dict) -> CreateFunctionResponse:
         import capo_elementalinference.types.context_type_list
 
         out["context_types"] = (
-            capo_elementalinference.types.context_type_list.deserialize_json(
+            capo_elementalinference.types.context_type_list._deserialize_json(
                 data["contextTypes"]
             )
         )
     if data.get("tags") is not None:
         import capo_elementalinference.types.tag_map
 
-        out["tags"] = capo_elementalinference.types.tag_map.deserialize_json(
+        out["tags"] = capo_elementalinference.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateFunctionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFunctionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_expression" in value:
         out["request_expression"] = "*** Sensitive Data Redacted ***"

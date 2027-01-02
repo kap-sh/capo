@@ -19,14 +19,14 @@ class GetIngressPointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetIngressPointRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetIngressPointRequest) -> dict:
     out: dict = {}
     out["IngressPointId"] = value["ingress_point_id"]
     if "include_trust_store_contents" in value:
         import capo_mailmanager.types.trust_store_response_option
 
         out["IncludeTrustStoreContents"] = (
-            capo_mailmanager.types.trust_store_response_option.serialize_aws_json_1_0(
+            capo_mailmanager.types.trust_store_response_option._serialize_aws_json_1_0(
                 value["include_trust_store_contents"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_0(value: GetIngressPointRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetIngressPointRequest) -> dict:
+def _serialize_cbor(value: GetIngressPointRequest) -> dict:
     out: dict = {}
     out["IngressPointId"] = value["ingress_point_id"]
     if "include_trust_store_contents" in value:
         import capo_mailmanager.types.trust_store_response_option
 
         out["IncludeTrustStoreContents"] = (
-            capo_mailmanager.types.trust_store_response_option.serialize_cbor(
+            capo_mailmanager.types.trust_store_response_option._serialize_cbor(
                 value["include_trust_store_contents"]
             )
         )

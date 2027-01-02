@@ -32,12 +32,12 @@ IdpAuthorizingConfigurationSummaryDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdpAuthorizingConfigurationSummaryDetail:
+def _deserialize_json(data: dict) -> IdpAuthorizingConfigurationSummaryDetail:
     if data.get("ExternalIdpPublicAuthCode") is not None:
         import capo_quicksight.types.external_idp_public_auth_code_authorizing_config
 
         return {
-            "ExternalIdpPublicAuthCode": capo_quicksight.types.external_idp_public_auth_code_authorizing_config.deserialize_json(
+            "ExternalIdpPublicAuthCode": capo_quicksight.types.external_idp_public_auth_code_authorizing_config._deserialize_json(
                 data["ExternalIdpPublicAuthCode"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> IdpAuthorizingConfigurationSummaryDetail:
         import capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config_summary
 
         return {
-            "ExternalIdpConfidentialAuthCode": capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config_summary.deserialize_json(
+            "ExternalIdpConfidentialAuthCode": capo_quicksight.types.external_idp_confidential_auth_code_authorizing_config_summary._deserialize_json(
                 data["ExternalIdpConfidentialAuthCode"]
             )
         }

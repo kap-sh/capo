@@ -19,7 +19,7 @@ class ListDataflowEndpointGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataflowEndpointGroupsResponse:
+def _deserialize_json(data: dict) -> ListDataflowEndpointGroupsResponse:
     out: ListDataflowEndpointGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListDataflowEndpointGroupsResponse:
         import capo_groundstation.types.dataflow_endpoint_group_list
 
         out["dataflow_endpoint_group_list"] = (
-            capo_groundstation.types.dataflow_endpoint_group_list.deserialize_json(
+            capo_groundstation.types.dataflow_endpoint_group_list._deserialize_json(
                 data["dataflowEndpointGroupList"]
             )
         )

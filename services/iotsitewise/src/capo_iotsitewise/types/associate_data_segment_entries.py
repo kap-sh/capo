@@ -11,12 +11,12 @@ AssociateDataSegmentEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateDataSegmentEntries) -> list:
+def _serialize_json(value: AssociateDataSegmentEntries) -> list:
     import capo_iotsitewise.types.associate_data_segment_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotsitewise.types.associate_data_segment_entry.serialize_json(item)
+            capo_iotsitewise.types.associate_data_segment_entry._serialize_json(item)
         )
     return out

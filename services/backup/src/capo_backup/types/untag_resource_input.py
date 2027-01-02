@@ -17,17 +17,17 @@ class UntagResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceInput) -> dict:
+def _serialize_json(value: UntagResourceInput) -> dict:
     out: dict = {}
     import capo_backup.types.tag_key_list
 
-    out["TagKeyList"] = capo_backup.types.tag_key_list.serialize_json(
+    out["TagKeyList"] = capo_backup.types.tag_key_list._serialize_json(
         value["tag_key_list"]
     )
     return out
 
 
-def redact_sensitive(value: UntagResourceInput) -> dict[str, Any]:
+def _redact_sensitive(value: UntagResourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tag_key_list" in value:
         out["tag_key_list"] = "*** Sensitive Data Redacted ***"

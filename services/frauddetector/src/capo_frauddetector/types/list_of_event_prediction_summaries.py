@@ -11,7 +11,7 @@ ListOfEventPredictionSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfEventPredictionSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ListOfEventPredictionSummaries:
     import capo_frauddetector.types.event_prediction_summary
 
     out: ListOfEventPredictionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ListOfEventPredictionSummaries:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.event_prediction_summary.deserialize_aws_json_1_1(
+            capo_frauddetector.types.event_prediction_summary._deserialize_aws_json_1_1(
                 item
             )
         )

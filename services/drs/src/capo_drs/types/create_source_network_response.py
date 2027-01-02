@@ -14,7 +14,7 @@ class CreateSourceNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSourceNetworkResponse:
+def _deserialize_json(data: dict) -> CreateSourceNetworkResponse:
     out: CreateSourceNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceNetworkID") is not None:
         out["source_network_id"] = data["sourceNetworkID"]

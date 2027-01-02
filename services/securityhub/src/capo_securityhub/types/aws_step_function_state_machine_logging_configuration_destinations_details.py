@@ -18,7 +18,7 @@ class AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails,
 ) -> dict:
     out: dict = {}
@@ -26,14 +26,14 @@ def serialize_json(
         import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_cloud_watch_logs_log_group_details
 
         out["CloudWatchLogsLogGroup"] = (
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_cloud_watch_logs_log_group_details.serialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_cloud_watch_logs_log_group_details._serialize_json(
                 value["cloud_watch_logs_log_group"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails:
     out: AwsStepFunctionStateMachineLoggingConfigurationDestinationsDetails = {}  # type: ignore[typeddict-item]
@@ -41,7 +41,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_cloud_watch_logs_log_group_details
 
         out["cloud_watch_logs_log_group"] = (
-            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_cloud_watch_logs_log_group_details.deserialize_json(
+            capo_securityhub.types.aws_step_function_state_machine_logging_configuration_destinations_cloud_watch_logs_log_group_details._deserialize_json(
                 data["CloudWatchLogsLogGroup"]
             )
         )

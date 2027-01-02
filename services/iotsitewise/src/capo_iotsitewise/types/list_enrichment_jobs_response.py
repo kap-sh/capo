@@ -17,12 +17,12 @@ class ListEnrichmentJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnrichmentJobsResponse:
+def _deserialize_json(data: dict) -> ListEnrichmentJobsResponse:
     out: ListEnrichmentJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobs") is not None:
         import capo_iotsitewise.types.enrichment_job_summaries
 
-        out["jobs"] = capo_iotsitewise.types.enrichment_job_summaries.deserialize_json(
+        out["jobs"] = capo_iotsitewise.types.enrichment_job_summaries._deserialize_json(
             data["jobs"]
         )
     else:

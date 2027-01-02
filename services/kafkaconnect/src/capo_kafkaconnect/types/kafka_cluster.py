@@ -16,12 +16,12 @@ class KafkaCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaCluster) -> dict:
+def _serialize_json(value: KafkaCluster) -> dict:
     out: dict = {}
     import capo_kafkaconnect.types.apache_kafka_cluster
 
     out["apacheKafkaCluster"] = (
-        capo_kafkaconnect.types.apache_kafka_cluster.serialize_json(
+        capo_kafkaconnect.types.apache_kafka_cluster._serialize_json(
             value["apache_kafka_cluster"]
         )
     )

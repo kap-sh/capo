@@ -22,15 +22,15 @@ class GetInsightImpactGraphRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightImpactGraphRequest) -> dict:
+def _serialize_json(value: GetInsightImpactGraphRequest) -> dict:
     out: dict = {}
     out["InsightId"] = value["insight_id"]
     import capo_xray.types.timestamp
 
-    out["StartTime"] = capo_xray.types.timestamp.serialize_json(value["start_time"])
+    out["StartTime"] = capo_xray.types.timestamp._serialize_json(value["start_time"])
     import capo_xray.types.timestamp
 
-    out["EndTime"] = capo_xray.types.timestamp.serialize_json(value["end_time"])
+    out["EndTime"] = capo_xray.types.timestamp._serialize_json(value["end_time"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     return out

@@ -14,6 +14,6 @@ class DescribeDashboardsQAConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDashboardsQAConfigurationRequest) -> dict:
+def _serialize_json(value: DescribeDashboardsQAConfigurationRequest) -> dict:
     out: dict = {}
     return out

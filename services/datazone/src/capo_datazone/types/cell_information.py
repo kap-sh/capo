@@ -8,11 +8,11 @@ class CellInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CellInformation) -> dict:
+def _serialize_json(value: CellInformation) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> CellInformation:
+def _deserialize_json(data: dict) -> CellInformation:
     out: CellInformation = {}  # type: ignore[typeddict-item]
     return out

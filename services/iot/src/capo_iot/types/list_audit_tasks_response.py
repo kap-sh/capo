@@ -17,12 +17,12 @@ class ListAuditTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAuditTasksResponse:
+def _deserialize_json(data: dict) -> ListAuditTasksResponse:
     out: ListAuditTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("tasks") is not None:
         import capo_iot.types.audit_task_metadata_list
 
-        out["tasks"] = capo_iot.types.audit_task_metadata_list.deserialize_json(
+        out["tasks"] = capo_iot.types.audit_task_metadata_list._deserialize_json(
             data["tasks"]
         )
     if data.get("nextToken") is not None:

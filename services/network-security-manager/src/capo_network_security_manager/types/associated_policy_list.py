@@ -11,7 +11,7 @@ AssociatedPolicyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedPolicyList:
+def _deserialize_json(data: list) -> AssociatedPolicyList:
     import capo_network_security_manager.types.associated_policy
 
     out: AssociatedPolicyList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> AssociatedPolicyList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.associated_policy.deserialize_json(item)
+            capo_network_security_manager.types.associated_policy._deserialize_json(
+                item
+            )
         )
     return out

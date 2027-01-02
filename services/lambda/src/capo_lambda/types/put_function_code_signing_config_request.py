@@ -19,7 +19,7 @@ class PutFunctionCodeSigningConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFunctionCodeSigningConfigRequest) -> dict:
+def _serialize_json(value: PutFunctionCodeSigningConfigRequest) -> dict:
     out: dict = {}
     out["CodeSigningConfigArn"] = value["code_signing_config_arn"]
     return out

@@ -11,19 +11,19 @@ DimensionList: TypeAlias = list["capo_route_53.types.dimension.Dimension"]
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DimensionList:
+def _deserialize_xml(el: Element) -> DimensionList:
     import capo_route_53.types.dimension
 
     out: DimensionList = []
     for child in el.findall("Dimension"):
-        out.append(capo_route_53.types.dimension.deserialize_xml(child))
+        out.append(capo_route_53.types.dimension._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> DimensionList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> DimensionList:
     import capo_route_53.types.dimension
 
     out: DimensionList = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.dimension.deserialize_xml(child))
+        out.append(capo_route_53.types.dimension._deserialize_xml(child))
     return out

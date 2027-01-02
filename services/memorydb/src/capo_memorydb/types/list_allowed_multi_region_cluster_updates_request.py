@@ -14,14 +14,14 @@ class ListAllowedMultiRegionClusterUpdatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAllowedMultiRegionClusterUpdatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAllowedMultiRegionClusterUpdatesRequest) -> dict:
     out: dict = {}
     out["MultiRegionClusterName"] = value["multi_region_cluster_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAllowedMultiRegionClusterUpdatesRequest) -> dict:
+def _serialize_cbor(value: ListAllowedMultiRegionClusterUpdatesRequest) -> dict:
     out: dict = {}
     out["MultiRegionClusterName"] = value["multi_region_cluster_name"]
     return out

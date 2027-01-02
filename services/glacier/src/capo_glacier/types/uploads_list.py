@@ -11,12 +11,12 @@ UploadsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UploadsList:
+def _deserialize_json(data: list) -> UploadsList:
     import capo_glacier.types.upload_list_element
 
     out: UploadsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glacier.types.upload_list_element.deserialize_json(item))
+        out.append(capo_glacier.types.upload_list_element._deserialize_json(item))
     return out

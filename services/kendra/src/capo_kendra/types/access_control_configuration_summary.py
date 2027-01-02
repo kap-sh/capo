@@ -14,7 +14,7 @@ class AccessControlConfigurationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccessControlConfigurationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AccessControlConfigurationSummary:
     out: AccessControlConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

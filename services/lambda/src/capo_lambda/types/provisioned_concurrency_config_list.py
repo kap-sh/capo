@@ -11,7 +11,7 @@ ProvisionedConcurrencyConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProvisionedConcurrencyConfigList:
+def _deserialize_json(data: list) -> ProvisionedConcurrencyConfigList:
     import capo_lambda.types.provisioned_concurrency_config_list_item
 
     out: ProvisionedConcurrencyConfigList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProvisionedConcurrencyConfigList:
         if item is None:
             continue
         out.append(
-            capo_lambda.types.provisioned_concurrency_config_list_item.deserialize_json(
+            capo_lambda.types.provisioned_concurrency_config_list_item._deserialize_json(
                 item
             )
         )

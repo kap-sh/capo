@@ -31,7 +31,7 @@ class TestDNSAnswerResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TestDNSAnswerResponse:
+def _deserialize_xml(el: Element) -> TestDNSAnswerResponse:
     out: TestDNSAnswerResponse = {}  # type: ignore[typeddict-item]
     child_nameserver = el.find("Nameserver")
     if child_nameserver is not None:
@@ -47,7 +47,7 @@ def deserialize_xml(el: Element) -> TestDNSAnswerResponse:
     if child_record_type is not None:
         import capo_route_53.types.rr_type
 
-        out["record_type"] = capo_route_53.types.rr_type.deserialize_xml(
+        out["record_type"] = capo_route_53.types.rr_type._deserialize_xml(
             child_record_type
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_xml(el: Element) -> TestDNSAnswerResponse:
     if child_record_data is not None:
         import capo_route_53.types.record_data
 
-        out["record_data"] = capo_route_53.types.record_data.deserialize_xml(
+        out["record_data"] = capo_route_53.types.record_data._deserialize_xml(
             child_record_data
         )
     else:

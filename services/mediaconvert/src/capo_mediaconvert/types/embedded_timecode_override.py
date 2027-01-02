@@ -10,9 +10,9 @@ EmbeddedTimecodeOverride: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedTimecodeOverride) -> str:
+def _serialize_json(value: EmbeddedTimecodeOverride) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmbeddedTimecodeOverride:
+def _deserialize_json(data: str) -> EmbeddedTimecodeOverride:
     return cast(EmbeddedTimecodeOverride, data)

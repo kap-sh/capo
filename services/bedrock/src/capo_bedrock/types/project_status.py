@@ -10,9 +10,9 @@ ProjectStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectStatus) -> str:
+def _serialize_json(value: ProjectStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProjectStatus:
+def _deserialize_json(data: str) -> ProjectStatus:
     return cast(ProjectStatus, data)

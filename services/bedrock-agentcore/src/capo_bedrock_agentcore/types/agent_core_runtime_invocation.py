@@ -19,7 +19,7 @@ class AgentCoreRuntimeInvocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentCoreRuntimeInvocation) -> dict:
+def _serialize_json(value: AgentCoreRuntimeInvocation) -> dict:
     out: dict = {}
     out["agentRuntimeEndpointArn"] = value["agent_runtime_endpoint_arn"]
     if "request_template" in value:

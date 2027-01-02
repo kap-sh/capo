@@ -29,19 +29,19 @@ class CreateListingChangeSetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateListingChangeSetInput) -> dict:
+def _serialize_json(value: CreateListingChangeSetInput) -> dict:
     out: dict = {}
     out["entityIdentifier"] = value["entity_identifier"]
     import capo_datazone.types.entity_type
 
-    out["entityType"] = capo_datazone.types.entity_type.serialize_json(
+    out["entityType"] = capo_datazone.types.entity_type._serialize_json(
         value["entity_type"]
     )
     if "entity_revision" in value:
         out["entityRevision"] = value["entity_revision"]
     import capo_datazone.types.change_action
 
-    out["action"] = capo_datazone.types.change_action.serialize_json(value["action"])
+    out["action"] = capo_datazone.types.change_action._serialize_json(value["action"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

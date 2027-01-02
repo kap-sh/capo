@@ -26,14 +26,14 @@ class StartSigningJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSigningJobRequest) -> dict:
+def _serialize_json(value: StartSigningJobRequest) -> dict:
     out: dict = {}
     import capo_signer.types.source
 
-    out["source"] = capo_signer.types.source.serialize_json(value["source"])
+    out["source"] = capo_signer.types.source._serialize_json(value["source"])
     import capo_signer.types.destination
 
-    out["destination"] = capo_signer.types.destination.serialize_json(
+    out["destination"] = capo_signer.types.destination._serialize_json(
         value["destination"]
     )
     out["profileName"] = value["profile_name"]

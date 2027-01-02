@@ -21,14 +21,14 @@ class DescribeDBLogFilesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBLogFilesResponse:
+def _deserialize_query(el: Element) -> DescribeDBLogFilesResponse:
     out: DescribeDBLogFilesResponse = {}  # type: ignore[typeddict-item]
     child_describe_db_log_files = el.find("DescribeDBLogFiles")
     if child_describe_db_log_files is not None:
         import capo_rds.types.describe_db_log_files_list
 
         out["describe_db_log_files"] = (
-            capo_rds.types.describe_db_log_files_list.deserialize_query(
+            capo_rds.types.describe_db_log_files_list._deserialize_query(
                 child_describe_db_log_files
             )
         )

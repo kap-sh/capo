@@ -23,12 +23,12 @@ BadRequestDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BadRequestDetails:
+def _deserialize_json(data: dict) -> BadRequestDetails:
     if data.get("InvalidParameters") is not None:
         import capo_appconfigdata.types.invalid_parameter_map
 
         return {
-            "InvalidParameters": capo_appconfigdata.types.invalid_parameter_map.deserialize_json(
+            "InvalidParameters": capo_appconfigdata.types.invalid_parameter_map._deserialize_json(
                 data["InvalidParameters"]
             )
         }

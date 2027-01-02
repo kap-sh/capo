@@ -11,7 +11,7 @@ DomainDeliverabilityCampaignList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DomainDeliverabilityCampaignList:
+def _deserialize_json(data: list) -> DomainDeliverabilityCampaignList:
     import capo_sesv2.types.domain_deliverability_campaign
 
     out: DomainDeliverabilityCampaignList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DomainDeliverabilityCampaignList:
         if item is None:
             continue
         out.append(
-            capo_sesv2.types.domain_deliverability_campaign.deserialize_json(item)
+            capo_sesv2.types.domain_deliverability_campaign._deserialize_json(item)
         )
     return out

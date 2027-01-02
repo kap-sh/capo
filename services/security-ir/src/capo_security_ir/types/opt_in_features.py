@@ -9,21 +9,21 @@ OptInFeatures: TypeAlias = list["capo_security_ir.types.opt_in_feature.OptInFeat
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OptInFeatures) -> list:
+def _serialize_json(value: OptInFeatures) -> list:
     import capo_security_ir.types.opt_in_feature
 
     out: list = []
     for item in value:
-        out.append(capo_security_ir.types.opt_in_feature.serialize_json(item))
+        out.append(capo_security_ir.types.opt_in_feature._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> OptInFeatures:
+def _deserialize_json(data: list) -> OptInFeatures:
     import capo_security_ir.types.opt_in_feature
 
     out: OptInFeatures = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_security_ir.types.opt_in_feature.deserialize_json(item))
+        out.append(capo_security_ir.types.opt_in_feature._deserialize_json(item))
     return out

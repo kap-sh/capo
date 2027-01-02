@@ -45,7 +45,7 @@ class MediaConcatenationPipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaConcatenationPipeline:
+def _deserialize_json(data: dict) -> MediaConcatenationPipeline:
     out: MediaConcatenationPipeline = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipelineId") is not None:
         out["media_pipeline_id"] = data["MediaPipelineId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> MediaConcatenationPipeline:
         import capo_chime_sdk_media_pipelines.types.concatenation_source_list
 
         out["sources"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_source_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.concatenation_source_list._deserialize_json(
                 data["Sources"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> MediaConcatenationPipeline:
         import capo_chime_sdk_media_pipelines.types.concatenation_sink_list
 
         out["sinks"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_sink_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.concatenation_sink_list._deserialize_json(
                 data["Sinks"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> MediaConcatenationPipeline:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_status
 
         out["status"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_status.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> MediaConcatenationPipeline:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -87,20 +87,20 @@ def deserialize_json(data: dict) -> MediaConcatenationPipeline:
         import capo_chime_sdk_media_pipelines.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_media_pipelines.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MediaConcatenationPipeline) -> dict[str, Any]:
+def _redact_sensitive(value: MediaConcatenationPipeline) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sources" in value:
         import capo_chime_sdk_media_pipelines.types.concatenation_source_list
 
         out["sources"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_source_list.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.concatenation_source_list._redact_sensitive(
                 value["sources"]
             )
         )
@@ -108,7 +108,7 @@ def redact_sensitive(value: MediaConcatenationPipeline) -> dict[str, Any]:
         import capo_chime_sdk_media_pipelines.types.concatenation_sink_list
 
         out["sinks"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_sink_list.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.concatenation_sink_list._redact_sensitive(
                 value["sinks"]
             )
         )

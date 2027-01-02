@@ -13,14 +13,14 @@ SupportedAddonList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SupportedAddonList:
+def _deserialize_query(el: Element) -> SupportedAddonList:
     out: SupportedAddonList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SupportedAddonList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SupportedAddonList:
     out: SupportedAddonList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

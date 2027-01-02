@@ -14,7 +14,7 @@ class RetryPolicyExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetryPolicyExecution:
+def _deserialize_json(data: dict) -> RetryPolicyExecution:
     out: RetryPolicyExecution = {}  # type: ignore[typeddict-item]
     if data.get("currentAttemptCount") is not None:
         out["current_attempt_count"] = data["currentAttemptCount"]

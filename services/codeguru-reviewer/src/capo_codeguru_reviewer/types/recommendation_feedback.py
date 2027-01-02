@@ -32,7 +32,7 @@ class RecommendationFeedback(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationFeedback:
+def _deserialize_json(data: dict) -> RecommendationFeedback:
     out: RecommendationFeedback = {}  # type: ignore[typeddict-item]
     if data.get("CodeReviewArn") is not None:
         out["code_review_arn"] = data["CodeReviewArn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> RecommendationFeedback:
     if data.get("Reactions") is not None:
         import capo_codeguru_reviewer.types.reactions
 
-        out["reactions"] = capo_codeguru_reviewer.types.reactions.deserialize_json(
+        out["reactions"] = capo_codeguru_reviewer.types.reactions._deserialize_json(
             data["Reactions"]
         )
     if data.get("UserId") is not None:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> RecommendationFeedback:
         import capo_codeguru_reviewer.types.time_stamp
 
         out["created_time_stamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.deserialize_json(
+            capo_codeguru_reviewer.types.time_stamp._deserialize_json(
                 data["CreatedTimeStamp"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> RecommendationFeedback:
         import capo_codeguru_reviewer.types.time_stamp
 
         out["last_updated_time_stamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.deserialize_json(
+            capo_codeguru_reviewer.types.time_stamp._deserialize_json(
                 data["LastUpdatedTimeStamp"]
             )
         )

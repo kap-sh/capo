@@ -16,14 +16,14 @@ class AllowedInputTypes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedInputTypes) -> dict:
+def _serialize_json(value: AllowedInputTypes) -> dict:
     out: dict = {}
     out["allowAudioInput"] = value["allow_audio_input"]
     out["allowDTMFInput"] = value["allow_dtmf_input"]
     return out
 
 
-def deserialize_json(data: dict) -> AllowedInputTypes:
+def _deserialize_json(data: dict) -> AllowedInputTypes:
     out: AllowedInputTypes = {}  # type: ignore[typeddict-item]
     if data.get("allowAudioInput") is not None:
         out["allow_audio_input"] = data["allowAudioInput"]

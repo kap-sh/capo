@@ -11,12 +11,14 @@ RecommendationTemplateStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationTemplateStatusList) -> list:
+def _serialize_json(value: RecommendationTemplateStatusList) -> list:
     import capo_resiliencehub.types.recommendation_template_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_resiliencehub.types.recommendation_template_status.serialize_json(item)
+            capo_resiliencehub.types.recommendation_template_status._serialize_json(
+                item
+            )
         )
     return out

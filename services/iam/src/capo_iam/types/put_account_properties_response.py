@@ -10,6 +10,6 @@ class PutAccountPropertiesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutAccountPropertiesResponse:
+def _deserialize_query(el: Element) -> PutAccountPropertiesResponse:
     out: PutAccountPropertiesResponse = {}  # type: ignore[typeddict-item]
     return out

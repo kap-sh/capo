@@ -35,7 +35,7 @@ class ParentSavingsPlanOffering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParentSavingsPlanOffering:
+def _deserialize_json(data: dict) -> ParentSavingsPlanOffering:
     out: ParentSavingsPlanOffering = {}  # type: ignore[typeddict-item]
     if data.get("offeringId") is not None:
         out["offering_id"] = data["offeringId"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> ParentSavingsPlanOffering:
         import capo_savingsplans.types.savings_plan_payment_option
 
         out["payment_option"] = (
-            capo_savingsplans.types.savings_plan_payment_option.deserialize_json(
+            capo_savingsplans.types.savings_plan_payment_option._deserialize_json(
                 data["paymentOption"]
             )
         )
     if data.get("planType") is not None:
         import capo_savingsplans.types.savings_plan_type
 
-        out["plan_type"] = capo_savingsplans.types.savings_plan_type.deserialize_json(
+        out["plan_type"] = capo_savingsplans.types.savings_plan_type._deserialize_json(
             data["planType"]
         )
     if data.get("durationSeconds") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ParentSavingsPlanOffering:
     if data.get("currency") is not None:
         import capo_savingsplans.types.currency_code
 
-        out["currency"] = capo_savingsplans.types.currency_code.deserialize_json(
+        out["currency"] = capo_savingsplans.types.currency_code._deserialize_json(
             data["currency"]
         )
     if data.get("planDescription") is not None:

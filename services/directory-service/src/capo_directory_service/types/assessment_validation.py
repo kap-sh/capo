@@ -45,7 +45,7 @@ class AssessmentValidation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentValidation:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentValidation:
     out: AssessmentValidation = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         out["category"] = data["Category"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentValidation:
         import capo_directory_service.types.assessment_validation_time_stamp
 
         out["start_time"] = (
-            capo_directory_service.types.assessment_validation_time_stamp.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_validation_time_stamp._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentValidation:
         import capo_directory_service.types.assessment_validation_time_stamp
 
         out["last_update_date_time"] = (
-            capo_directory_service.types.assessment_validation_time_stamp.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_validation_time_stamp._deserialize_aws_json_1_1(
                 data["LastUpdateDateTime"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentValidation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssessmentValidation:
+def _deserialize_cbor(data: dict) -> AssessmentValidation:
     out: AssessmentValidation = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         out["category"] = data["Category"]
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> AssessmentValidation:
         import capo_directory_service.types.assessment_validation_time_stamp
 
         out["start_time"] = (
-            capo_directory_service.types.assessment_validation_time_stamp.deserialize_cbor(
+            capo_directory_service.types.assessment_validation_time_stamp._deserialize_cbor(
                 data["StartTime"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_cbor(data: dict) -> AssessmentValidation:
         import capo_directory_service.types.assessment_validation_time_stamp
 
         out["last_update_date_time"] = (
-            capo_directory_service.types.assessment_validation_time_stamp.deserialize_cbor(
+            capo_directory_service.types.assessment_validation_time_stamp._deserialize_cbor(
                 data["LastUpdateDateTime"]
             )
         )

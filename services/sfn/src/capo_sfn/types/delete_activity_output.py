@@ -8,6 +8,6 @@ class DeleteActivityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteActivityOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteActivityOutput:
     out: DeleteActivityOutput = {}  # type: ignore[typeddict-item]
     return out

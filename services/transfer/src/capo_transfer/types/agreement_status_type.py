@@ -9,9 +9,9 @@ AgreementStatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgreementStatusType) -> str:
+def _serialize_aws_json_1_1(value: AgreementStatusType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AgreementStatusType:
+def _deserialize_aws_json_1_1(data: str) -> AgreementStatusType:
     return cast(AgreementStatusType, data)

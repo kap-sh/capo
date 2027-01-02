@@ -10,9 +10,9 @@ ExportFilesStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportFilesStatus) -> str:
+def _serialize_json(value: ExportFilesStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExportFilesStatus:
+def _deserialize_json(data: str) -> ExportFilesStatus:
     return cast(ExportFilesStatus, data)

@@ -17,12 +17,12 @@ class DatabaseCloneConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DatabaseCloneConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: DatabaseCloneConfiguration) -> dict:
     out: dict = {}
     out["sourceAutonomousDatabaseId"] = value["source_autonomous_database_id"]
     import capo_odb.types.clone_type
 
-    out["cloneType"] = capo_odb.types.clone_type.serialize_aws_json_1_0(
+    out["cloneType"] = capo_odb.types.clone_type._serialize_aws_json_1_0(
         value["clone_type"]
     )
     return out

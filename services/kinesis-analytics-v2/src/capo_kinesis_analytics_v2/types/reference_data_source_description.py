@@ -27,7 +27,7 @@ class ReferenceDataSourceDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReferenceDataSourceDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ReferenceDataSourceDescription:
     out: ReferenceDataSourceDescription = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceId") is not None:
         out["reference_id"] = data["ReferenceId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReferenceDataSourceDescription:
         import capo_kinesis_analytics_v2.types.s3_reference_data_source_description
 
         out["s3_reference_data_source_description"] = (
-            capo_kinesis_analytics_v2.types.s3_reference_data_source_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.s3_reference_data_source_description._deserialize_aws_json_1_1(
                 data["S3ReferenceDataSourceDescription"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReferenceDataSourceDescription:
         import capo_kinesis_analytics_v2.types.source_schema
 
         out["reference_schema"] = (
-            capo_kinesis_analytics_v2.types.source_schema.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.source_schema._deserialize_aws_json_1_1(
                 data["ReferenceSchema"]
             )
         )

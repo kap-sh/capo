@@ -21,7 +21,7 @@ class RowFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowFilter) -> dict:
+def _serialize_json(value: RowFilter) -> dict:
     out: dict = {}
     if "filter_expression" in value:
         out["FilterExpression"] = value["filter_expression"]
@@ -29,14 +29,14 @@ def serialize_json(value: RowFilter) -> dict:
         import capo_lakeformation.types.all_rows_wildcard
 
         out["AllRowsWildcard"] = (
-            capo_lakeformation.types.all_rows_wildcard.serialize_json(
+            capo_lakeformation.types.all_rows_wildcard._serialize_json(
                 value["all_rows_wildcard"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RowFilter:
+def _deserialize_json(data: dict) -> RowFilter:
     out: RowFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterExpression") is not None:
         out["filter_expression"] = data["FilterExpression"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RowFilter:
         import capo_lakeformation.types.all_rows_wildcard
 
         out["all_rows_wildcard"] = (
-            capo_lakeformation.types.all_rows_wildcard.deserialize_json(
+            capo_lakeformation.types.all_rows_wildcard._deserialize_json(
                 data["AllRowsWildcard"]
             )
         )

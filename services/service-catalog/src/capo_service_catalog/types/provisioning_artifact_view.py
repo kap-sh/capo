@@ -21,13 +21,13 @@ class ProvisioningArtifactView(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactView:
+def _deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactView:
     out: ProvisioningArtifactView = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
         import capo_service_catalog.types.product_view_summary
 
         out["product_view_summary"] = (
-            capo_service_catalog.types.product_view_summary.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_summary._deserialize_aws_json_1_1(
                 data["ProductViewSummary"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactView:
         import capo_service_catalog.types.provisioning_artifact
 
         out["provisioning_artifact"] = (
-            capo_service_catalog.types.provisioning_artifact.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact._deserialize_aws_json_1_1(
                 data["ProvisioningArtifact"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_aws_json_1_1(data: dict) -> ProvisioningArtifactView:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProvisioningArtifactView:
+def _deserialize_cbor(data: dict) -> ProvisioningArtifactView:
     out: ProvisioningArtifactView = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
         import capo_service_catalog.types.product_view_summary
 
         out["product_view_summary"] = (
-            capo_service_catalog.types.product_view_summary.deserialize_cbor(
+            capo_service_catalog.types.product_view_summary._deserialize_cbor(
                 data["ProductViewSummary"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> ProvisioningArtifactView:
         import capo_service_catalog.types.provisioning_artifact
 
         out["provisioning_artifact"] = (
-            capo_service_catalog.types.provisioning_artifact.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact._deserialize_cbor(
                 data["ProvisioningArtifact"]
             )
         )

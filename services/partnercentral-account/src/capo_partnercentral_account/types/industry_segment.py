@@ -44,9 +44,9 @@ IndustrySegment: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IndustrySegment) -> str:
+def _serialize_aws_json_1_0(value: IndustrySegment) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> IndustrySegment:
+def _deserialize_aws_json_1_0(data: str) -> IndustrySegment:
     return cast(IndustrySegment, data)

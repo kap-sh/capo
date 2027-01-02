@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     out: capo_cloudfront.types.get_connection_group_result.GetConnectionGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_group"] = (
-            capo_cloudfront.types.connection_group.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.connection_group._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -77,7 +77,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_connection_group_result.GetConnectionGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["connection_group"] = (
-            capo_cloudfront.types.connection_group.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.connection_group._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]

@@ -17,14 +17,14 @@ class GetGeoLocationResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetGeoLocationResponse:
+def _deserialize_xml(el: Element) -> GetGeoLocationResponse:
     out: GetGeoLocationResponse = {}  # type: ignore[typeddict-item]
     child_geo_location_details = el.find("GeoLocationDetails")
     if child_geo_location_details is not None:
         import capo_route_53.types.geo_location_details
 
         out["geo_location_details"] = (
-            capo_route_53.types.geo_location_details.deserialize_xml(
+            capo_route_53.types.geo_location_details._deserialize_xml(
                 child_geo_location_details
             )
         )

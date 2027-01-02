@@ -22,13 +22,13 @@ class ConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationDetails:
+def _deserialize_json(data: dict) -> ConfigurationDetails:
     out: ConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("configurationStatus") is not None:
         import capo_iot.types.configuration_status
 
         out["configuration_status"] = (
-            capo_iot.types.configuration_status.deserialize_json(
+            capo_iot.types.configuration_status._deserialize_json(
                 data["configurationStatus"]
             )
         )

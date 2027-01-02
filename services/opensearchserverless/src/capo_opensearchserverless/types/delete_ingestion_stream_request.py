@@ -24,7 +24,7 @@ class DeleteIngestionStreamRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteIngestionStreamRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteIngestionStreamRequest) -> dict:
     out: dict = {}
     out["collectionId"] = value["collection_id"]
     out["ingestionStreamId"] = value["ingestion_stream_id"]

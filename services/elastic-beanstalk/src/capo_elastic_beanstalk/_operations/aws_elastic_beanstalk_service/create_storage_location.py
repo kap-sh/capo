@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InsufficientPrivilegesException":
-            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException.from_query(
+            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException._from_query(
                 error_el, message, response=response
             )
         case "S3SubscriptionRequiredException":
-            raise capo_elastic_beanstalk.errors.s3_subscription_required_exception.S3SubscriptionRequiredException.from_query(
+            raise capo_elastic_beanstalk.errors.s3_subscription_required_exception.S3SubscriptionRequiredException._from_query(
                 error_el, message, response=response
             )
         case "TooManyBucketsException":
-            raise capo_elastic_beanstalk.errors.too_many_buckets_exception.TooManyBucketsException.from_query(
+            raise capo_elastic_beanstalk.errors.too_many_buckets_exception.TooManyBucketsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.create_storage_location_result_message.CreateStorageLocationResultMessage:
     root = fromstring(response.read())
     result = root.find("CreateStorageLocationResult")
-    out: capo_elastic_beanstalk.types.create_storage_location_result_message.CreateStorageLocationResultMessage = capo_elastic_beanstalk.types.create_storage_location_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.create_storage_location_result_message.CreateStorageLocationResultMessage = capo_elastic_beanstalk.types.create_storage_location_result_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.create_storage_location_result_message.CreateStorageLocationResultMessage:
     root = fromstring(await response.aread())
     result = root.find("CreateStorageLocationResult")
-    out: capo_elastic_beanstalk.types.create_storage_location_result_message.CreateStorageLocationResultMessage = capo_elastic_beanstalk.types.create_storage_location_result_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.create_storage_location_result_message.CreateStorageLocationResultMessage = capo_elastic_beanstalk.types.create_storage_location_result_message._deserialize_query(
         result if result is not None else root
     )
     return out

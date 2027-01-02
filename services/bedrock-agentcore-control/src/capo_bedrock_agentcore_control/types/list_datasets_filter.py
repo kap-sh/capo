@@ -16,13 +16,13 @@ class ListDatasetsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDatasetsFilter) -> dict:
+def _serialize_json(value: ListDatasetsFilter) -> dict:
     out: dict = {}
     if "example_count_by_field" in value:
         import capo_bedrock_agentcore_control.types.example_count_by_field_condition_list
 
         out["exampleCountByField"] = (
-            capo_bedrock_agentcore_control.types.example_count_by_field_condition_list.serialize_json(
+            capo_bedrock_agentcore_control.types.example_count_by_field_condition_list._serialize_json(
                 value["example_count_by_field"]
             )
         )

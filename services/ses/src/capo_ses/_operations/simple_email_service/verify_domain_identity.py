@@ -40,7 +40,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("VerifyDomainIdentityResult")
     out: capo_ses.types.verify_domain_identity_response.VerifyDomainIdentityResponse = (
-        capo_ses.types.verify_domain_identity_response.deserialize_query(
+        capo_ses.types.verify_domain_identity_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -53,7 +53,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("VerifyDomainIdentityResult")
     out: capo_ses.types.verify_domain_identity_response.VerifyDomainIdentityResponse = (
-        capo_ses.types.verify_domain_identity_response.deserialize_query(
+        capo_ses.types.verify_domain_identity_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -106,7 +106,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "VerifyDomainIdentity"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.verify_domain_identity_request.serialize_query(input_, pairs, "")
+    capo_ses.types.verify_domain_identity_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

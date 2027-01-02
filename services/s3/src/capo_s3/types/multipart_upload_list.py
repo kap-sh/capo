@@ -11,19 +11,19 @@ MultipartUploadList: TypeAlias = list["capo_s3.types.multipart_upload.MultipartU
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MultipartUploadList:
+def _deserialize_xml(el: Element) -> MultipartUploadList:
     import capo_s3.types.multipart_upload
 
     out: MultipartUploadList = []
     for child in el.findall("member"):
-        out.append(capo_s3.types.multipart_upload.deserialize_xml(child))
+        out.append(capo_s3.types.multipart_upload._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> MultipartUploadList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> MultipartUploadList:
     import capo_s3.types.multipart_upload
 
     out: MultipartUploadList = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.multipart_upload.deserialize_xml(child))
+        out.append(capo_s3.types.multipart_upload._deserialize_xml(child))
     return out

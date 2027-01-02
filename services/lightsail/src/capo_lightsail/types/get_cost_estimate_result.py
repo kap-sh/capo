@@ -16,13 +16,13 @@ class GetCostEstimateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCostEstimateResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetCostEstimateResult:
     out: GetCostEstimateResult = {}  # type: ignore[typeddict-item]
     if data.get("resourcesBudgetEstimate") is not None:
         import capo_lightsail.types.resources_budget_estimate
 
         out["resources_budget_estimate"] = (
-            capo_lightsail.types.resources_budget_estimate.deserialize_aws_json_1_1(
+            capo_lightsail.types.resources_budget_estimate._deserialize_aws_json_1_1(
                 data["resourcesBudgetEstimate"]
             )
         )

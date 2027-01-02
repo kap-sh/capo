@@ -13,5 +13,5 @@ RecommendationVerdict: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommendationVerdict:
+def _deserialize_json(data: str) -> RecommendationVerdict:
     return cast(RecommendationVerdict, data)

@@ -11,9 +11,9 @@ HorizontalTextAlignment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HorizontalTextAlignment) -> str:
+def _serialize_json(value: HorizontalTextAlignment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HorizontalTextAlignment:
+def _deserialize_json(data: str) -> HorizontalTextAlignment:
     return cast(HorizontalTextAlignment, data)

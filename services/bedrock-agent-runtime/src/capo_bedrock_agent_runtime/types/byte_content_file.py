@@ -17,18 +17,18 @@ class ByteContentFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ByteContentFile) -> dict:
+def _serialize_json(value: ByteContentFile) -> dict:
     out: dict = {}
     out["mediaType"] = value["media_type"]
     import capo_bedrock_agent_runtime.types.byte_content_blob
 
-    out["data"] = capo_bedrock_agent_runtime.types.byte_content_blob.serialize_json(
+    out["data"] = capo_bedrock_agent_runtime.types.byte_content_blob._serialize_json(
         value["data"]
     )
     return out
 
 
-def redact_sensitive(value: ByteContentFile) -> dict[str, Any]:
+def _redact_sensitive(value: ByteContentFile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         out["data"] = "*** Sensitive Data Redacted ***"

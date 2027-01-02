@@ -19,7 +19,7 @@ class GetRegistryScanningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRegistryScanningConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetRegistryScanningConfigurationResponse:
     out: GetRegistryScanningConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRegistryScanningConfigurationResp
         import capo_ecr.types.registry_scanning_configuration
 
         out["scanning_configuration"] = (
-            capo_ecr.types.registry_scanning_configuration.deserialize_aws_json_1_1(
+            capo_ecr.types.registry_scanning_configuration._deserialize_aws_json_1_1(
                 data["scanningConfiguration"]
             )
         )

@@ -18,7 +18,7 @@ class SystemUserJourneyDeletedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SystemUserJourneyDeletedMetadata:
+def _deserialize_json(data: dict) -> SystemUserJourneyDeletedMetadata:
     out: SystemUserJourneyDeletedMetadata = {}  # type: ignore[typeddict-item]
     if data.get("userJourneyName") is not None:
         out["user_journey_name"] = data["userJourneyName"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> SystemUserJourneyDeletedMetadata:
         import capo_resiliencehubv2.types.service_reference_list
 
         out["associated_services_at_deletion"] = (
-            capo_resiliencehubv2.types.service_reference_list.deserialize_json(
+            capo_resiliencehubv2.types.service_reference_list._deserialize_json(
                 data["associatedServicesAtDeletion"]
             )
         )

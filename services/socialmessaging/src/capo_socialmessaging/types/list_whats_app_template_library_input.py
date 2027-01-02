@@ -23,7 +23,7 @@ class ListWhatsAppTemplateLibraryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWhatsAppTemplateLibraryInput) -> dict:
+def _serialize_json(value: ListWhatsAppTemplateLibraryInput) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_json(value: ListWhatsAppTemplateLibraryInput) -> dict:
     if "filters" in value:
         import capo_socialmessaging.types.filter
 
-        out["filters"] = capo_socialmessaging.types.filter.serialize_json(
+        out["filters"] = capo_socialmessaging.types.filter._serialize_json(
             value["filters"]
         )
     return out

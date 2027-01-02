@@ -87,7 +87,7 @@ class DICOMTags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DICOMTags:
+def _deserialize_json(data: dict) -> DICOMTags:
     out: DICOMTags = {}  # type: ignore[typeddict-item]
     if data.get("DICOMPatientId") is not None:
         out["dicom_patient_id"] = data["DICOMPatientId"]
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> DICOMTags:
     return out
 
 
-def redact_sensitive(value: DICOMTags) -> dict[str, Any]:
+def _redact_sensitive(value: DICOMTags) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dicom_patient_id" in value:
         out["dicom_patient_id"] = "*** Sensitive Data Redacted ***"

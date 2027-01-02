@@ -17,6 +17,6 @@ class GetFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFlowRequest) -> dict:
+def _serialize_json(value: GetFlowRequest) -> dict:
     out: dict = {}
     return out

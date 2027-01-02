@@ -21,13 +21,13 @@ class BatchGetCollectionGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchGetCollectionGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchGetCollectionGroupRequest) -> dict:
     out: dict = {}
     if "ids" in value:
         import capo_opensearchserverless.types.collection_group_ids
 
         out["ids"] = (
-            capo_opensearchserverless.types.collection_group_ids.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_ids._serialize_aws_json_1_0(
                 value["ids"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: BatchGetCollectionGroupRequest) -> dict:
         import capo_opensearchserverless.types.collection_group_names
 
         out["names"] = (
-            capo_opensearchserverless.types.collection_group_names.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_names._serialize_aws_json_1_0(
                 value["names"]
             )
         )

@@ -24,24 +24,24 @@ class WorkerLogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkerLogDelivery) -> dict:
+def _serialize_json(value: WorkerLogDelivery) -> dict:
     out: dict = {}
     if "cloud_watch_logs" in value:
         import capo_kafkaconnect.types.cloud_watch_logs_log_delivery
 
         out["cloudWatchLogs"] = (
-            capo_kafkaconnect.types.cloud_watch_logs_log_delivery.serialize_json(
+            capo_kafkaconnect.types.cloud_watch_logs_log_delivery._serialize_json(
                 value["cloud_watch_logs"]
             )
         )
     if "firehose" in value:
         import capo_kafkaconnect.types.firehose_log_delivery
 
-        out["firehose"] = capo_kafkaconnect.types.firehose_log_delivery.serialize_json(
+        out["firehose"] = capo_kafkaconnect.types.firehose_log_delivery._serialize_json(
             value["firehose"]
         )
     if "s3" in value:
         import capo_kafkaconnect.types.s3_log_delivery
 
-        out["s3"] = capo_kafkaconnect.types.s3_log_delivery.serialize_json(value["s3"])
+        out["s3"] = capo_kafkaconnect.types.s3_log_delivery._serialize_json(value["s3"])
     return out

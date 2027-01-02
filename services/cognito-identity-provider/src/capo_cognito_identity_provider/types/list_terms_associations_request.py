@@ -29,7 +29,7 @@ class ListTermsAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTermsAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTermsAssociationsRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["TermsId"] = value["terms_id"]

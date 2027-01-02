@@ -18,9 +18,9 @@ InventoryKeyAlgorithm: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryKeyAlgorithm) -> str:
+def _serialize_aws_json_1_1(value: InventoryKeyAlgorithm) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InventoryKeyAlgorithm:
+def _deserialize_aws_json_1_1(data: str) -> InventoryKeyAlgorithm:
     return cast(InventoryKeyAlgorithm, data)

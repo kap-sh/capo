@@ -51,7 +51,7 @@ class AdminGetUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
     out: AdminGetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:
         out["username"] = data["Username"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_list_type._deserialize_aws_json_1_1(
                 data["UserAttributes"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
         import capo_cognito_identity_provider.types.date_type
 
         out["user_create_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["UserCreateDate"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
         import capo_cognito_identity_provider.types.date_type
 
         out["user_last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["UserLastModifiedDate"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
         import capo_cognito_identity_provider.types.user_status_type
 
         out["user_status"] = (
-            capo_cognito_identity_provider.types.user_status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_status_type._deserialize_aws_json_1_1(
                 data["UserStatus"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
         import capo_cognito_identity_provider.types.mfa_option_list_type
 
         out["mfa_options"] = (
-            capo_cognito_identity_provider.types.mfa_option_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.mfa_option_list_type._deserialize_aws_json_1_1(
                 data["MFAOptions"]
             )
         )
@@ -107,14 +107,14 @@ def deserialize_aws_json_1_1(data: dict) -> AdminGetUserResponse:
         import capo_cognito_identity_provider.types.user_mfa_setting_list_type
 
         out["user_mfa_setting_list"] = (
-            capo_cognito_identity_provider.types.user_mfa_setting_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_mfa_setting_list_type._deserialize_aws_json_1_1(
                 data["UserMFASettingList"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminGetUserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AdminGetUserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"
@@ -122,7 +122,7 @@ def redact_sensitive(value: AdminGetUserResponse) -> dict[str, Any]:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["user_attributes"]
             )
         )

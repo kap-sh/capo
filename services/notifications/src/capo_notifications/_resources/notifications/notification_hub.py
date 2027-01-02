@@ -73,7 +73,7 @@ class NotificationHub:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterNotificationHub")
         )
         input_: capo_notifications.types.register_notification_hub_request.RegisterNotificationHubRequest = {
@@ -123,7 +123,7 @@ class NotificationHub:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterNotificationHub")
         )
         input_: capo_notifications.types.deregister_notification_hub_request.DeregisterNotificationHubRequest = {
@@ -173,7 +173,7 @@ class NotificationHub:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationHubs")
         )
         input_: capo_notifications.types.list_notification_hubs_request.ListNotificationHubsRequest = {}
@@ -231,7 +231,7 @@ class AsyncNotificationHub:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RegisterNotificationHub")
         )
         input_: capo_notifications.types.register_notification_hub_request.RegisterNotificationHubRequest = {
@@ -282,7 +282,7 @@ class AsyncNotificationHub:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeregisterNotificationHub")
         )
         input_: capo_notifications.types.deregister_notification_hub_request.DeregisterNotificationHubRequest = {
@@ -333,7 +333,7 @@ class AsyncNotificationHub:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListNotificationHubs")
         )
         input_: capo_notifications.types.list_notification_hubs_request.ListNotificationHubsRequest = {}

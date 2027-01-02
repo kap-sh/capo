@@ -29,28 +29,28 @@ class CreateSipMediaApplicationCallRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSipMediaApplicationCallRequest) -> dict:
+def _serialize_json(value: CreateSipMediaApplicationCallRequest) -> dict:
     out: dict = {}
     out["FromPhoneNumber"] = value["from_phone_number"]
     out["ToPhoneNumber"] = value["to_phone_number"]
     if "sip_headers" in value:
         import capo_chime_sdk_voice.types.sip_headers_map
 
-        out["SipHeaders"] = capo_chime_sdk_voice.types.sip_headers_map.serialize_json(
+        out["SipHeaders"] = capo_chime_sdk_voice.types.sip_headers_map._serialize_json(
             value["sip_headers"]
         )
     if "arguments_map" in value:
         import capo_chime_sdk_voice.types.sma_create_call_arguments_map
 
         out["ArgumentsMap"] = (
-            capo_chime_sdk_voice.types.sma_create_call_arguments_map.serialize_json(
+            capo_chime_sdk_voice.types.sma_create_call_arguments_map._serialize_json(
                 value["arguments_map"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateSipMediaApplicationCallRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSipMediaApplicationCallRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_phone_number" in value:
         out["from_phone_number"] = "*** Sensitive Data Redacted ***"

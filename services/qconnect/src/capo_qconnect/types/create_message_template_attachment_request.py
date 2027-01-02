@@ -29,7 +29,7 @@ class CreateMessageTemplateAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMessageTemplateAttachmentRequest) -> dict:
+def _serialize_json(value: CreateMessageTemplateAttachmentRequest) -> dict:
     out: dict = {}
     out["contentDisposition"] = value["content_disposition"]
     out["name"] = value["name"]
@@ -39,7 +39,7 @@ def serialize_json(value: CreateMessageTemplateAttachmentRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateMessageTemplateAttachmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMessageTemplateAttachmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

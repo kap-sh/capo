@@ -16,7 +16,7 @@ class GetAgentOrganizationalReportDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentOrganizationalReportDataResponse:
+def _deserialize_json(data: dict) -> GetAgentOrganizationalReportDataResponse:
     out: GetAgentOrganizationalReportDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("downloadUrl") is not None:
         out["download_url"] = data["downloadUrl"]

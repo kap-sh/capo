@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CustomDomainAssociationNotFoundFault":
-            raise capo_redshift.errors.custom_domain_association_not_found_fault.CustomDomainAssociationNotFoundFault.from_query(
+            raise capo_redshift.errors.custom_domain_association_not_found_fault.CustomDomainAssociationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_redshift.types.custom_domain_associations_message.CustomDomainAssociationsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeCustomDomainAssociationsResult")
-    out: capo_redshift.types.custom_domain_associations_message.CustomDomainAssociationsMessage = capo_redshift.types.custom_domain_associations_message.deserialize_query(
+    out: capo_redshift.types.custom_domain_associations_message.CustomDomainAssociationsMessage = capo_redshift.types.custom_domain_associations_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_redshift.types.custom_domain_associations_message.CustomDomainAssociationsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeCustomDomainAssociationsResult")
-    out: capo_redshift.types.custom_domain_associations_message.CustomDomainAssociationsMessage = capo_redshift.types.custom_domain_associations_message.deserialize_query(
+    out: capo_redshift.types.custom_domain_associations_message.CustomDomainAssociationsMessage = capo_redshift.types.custom_domain_associations_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeCustomDomainAssociations"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_custom_domain_associations_message.serialize_query(
+    capo_redshift.types.describe_custom_domain_associations_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -11,20 +11,20 @@ ConnectionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectionSummaries:
+def _deserialize_json(data: list) -> ConnectionSummaries:
     import capo_datazone.types.connection_summary
 
     out: ConnectionSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.connection_summary.deserialize_json(item))
+        out.append(capo_datazone.types.connection_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ConnectionSummaries) -> list[Any]:
+def _redact_sensitive(value: ConnectionSummaries) -> list[Any]:
     import capo_datazone.types.connection_summary
 
     return [
-        capo_datazone.types.connection_summary.redact_sensitive(item) for item in value
+        capo_datazone.types.connection_summary._redact_sensitive(item) for item in value
     ]

@@ -32,23 +32,23 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_workspaces.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_workspaces.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_workspaces.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_workspaces.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_workspaces.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_workspaces.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.delete_account_link_invitation_result.DeleteAccountLinkInvitationResult:
-    out: capo_workspaces.types.delete_account_link_invitation_result.DeleteAccountLinkInvitationResult = capo_workspaces.types.delete_account_link_invitation_result.deserialize_cbor(
+    out: capo_workspaces.types.delete_account_link_invitation_result.DeleteAccountLinkInvitationResult = capo_workspaces.types.delete_account_link_invitation_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -67,7 +67,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.delete_account_link_invitation_result.DeleteAccountLinkInvitationResult:
-    out: capo_workspaces.types.delete_account_link_invitation_result.DeleteAccountLinkInvitationResult = capo_workspaces.types.delete_account_link_invitation_result.deserialize_cbor(
+    out: capo_workspaces.types.delete_account_link_invitation_result.DeleteAccountLinkInvitationResult = capo_workspaces.types.delete_account_link_invitation_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -122,7 +122,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_workspaces.types.delete_account_link_invitation_request.serialize_cbor(
+        capo_workspaces.types.delete_account_link_invitation_request._serialize_cbor(
             input_
         )
     )

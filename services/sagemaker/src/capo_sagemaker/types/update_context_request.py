@@ -29,7 +29,7 @@ class UpdateContextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContextRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContextRequest) -> dict:
     out: dict = {}
     if "context_name" in value:
         out["ContextName"] = value["context_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateContextRequest) -> dict:
         import capo_sagemaker.types.lineage_entity_parameters
 
         out["Properties"] = (
-            capo_sagemaker.types.lineage_entity_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.lineage_entity_parameters._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: UpdateContextRequest) -> dict:
         import capo_sagemaker.types.list_lineage_entity_parameter_key
 
         out["PropertiesToRemove"] = (
-            capo_sagemaker.types.list_lineage_entity_parameter_key.serialize_aws_json_1_1(
+            capo_sagemaker.types.list_lineage_entity_parameter_key._serialize_aws_json_1_1(
                 value["properties_to_remove"]
             )
         )

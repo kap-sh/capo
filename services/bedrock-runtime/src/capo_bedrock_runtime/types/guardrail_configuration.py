@@ -22,13 +22,13 @@ class GuardrailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailConfiguration) -> dict:
+def _serialize_json(value: GuardrailConfiguration) -> dict:
     out: dict = {}
     out["guardrailIdentifier"] = value.get("guardrail_identifier", "")
     out["guardrailVersion"] = value.get("guardrail_version", "")
     import capo_bedrock_runtime.types.guardrail_trace
 
-    out["trace"] = capo_bedrock_runtime.types.guardrail_trace.serialize_json(
+    out["trace"] = capo_bedrock_runtime.types.guardrail_trace._serialize_json(
         value.get("trace", "disabled")
     )
     return out

@@ -11,9 +11,9 @@ ObservationSeverity: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ObservationSeverity) -> str:
+def _serialize_cbor(value: ObservationSeverity) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ObservationSeverity:
+def _deserialize_cbor(data: str) -> ObservationSeverity:
     return cast(ObservationSeverity, data)

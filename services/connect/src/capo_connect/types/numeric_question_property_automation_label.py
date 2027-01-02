@@ -32,9 +32,9 @@ NumericQuestionPropertyAutomationLabel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericQuestionPropertyAutomationLabel) -> str:
+def _serialize_json(value: NumericQuestionPropertyAutomationLabel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NumericQuestionPropertyAutomationLabel:
+def _deserialize_json(data: str) -> NumericQuestionPropertyAutomationLabel:
     return cast(NumericQuestionPropertyAutomationLabel, data)

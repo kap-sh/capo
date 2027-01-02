@@ -16,7 +16,7 @@ class DestinationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DestinationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationInfo:
     out: DestinationInfo = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

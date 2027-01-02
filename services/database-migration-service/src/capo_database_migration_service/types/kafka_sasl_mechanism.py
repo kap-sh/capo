@@ -9,9 +9,9 @@ KafkaSaslMechanism: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KafkaSaslMechanism) -> str:
+def _serialize_aws_json_1_1(value: KafkaSaslMechanism) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> KafkaSaslMechanism:
+def _deserialize_aws_json_1_1(data: str) -> KafkaSaslMechanism:
     return cast(KafkaSaslMechanism, data)

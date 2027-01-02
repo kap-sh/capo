@@ -99,7 +99,7 @@ class GetWorkflowResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
     out: GetWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["created_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["modified_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["ModifiedAt"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_mwaa_serverless.types.encryption_configuration.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.encryption_configuration._deserialize_aws_json_1_0(
                 data["EncryptionConfiguration"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_mwaa_serverless.types.logging_configuration.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.logging_configuration._deserialize_aws_json_1_0(
                 data["LoggingConfiguration"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.engine_version
 
         out["engine_version"] = (
-            capo_mwaa_serverless.types.engine_version.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.engine_version._deserialize_aws_json_1_0(
                 data["EngineVersion"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.workflow_status
 
         out["workflow_status"] = (
-            capo_mwaa_serverless.types.workflow_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_status._deserialize_aws_json_1_0(
                 data["WorkflowStatus"]
             )
         )
@@ -163,21 +163,21 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.definition_s3_location
 
         out["definition_s3_location"] = (
-            capo_mwaa_serverless.types.definition_s3_location.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.definition_s3_location._deserialize_aws_json_1_0(
                 data["DefinitionS3Location"]
             )
         )
     if data.get("Code") is not None:
         import capo_mwaa_serverless.types.code
 
-        out["code"] = capo_mwaa_serverless.types.code.deserialize_aws_json_1_0(
+        out["code"] = capo_mwaa_serverless.types.code._deserialize_aws_json_1_0(
             data["Code"]
         )
     if data.get("CodeSnapshottedAt") is not None:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["code_snapshotted_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CodeSnapshottedAt"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_mwaa_serverless.types.schedule_configuration.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.schedule_configuration._deserialize_aws_json_1_0(
                 data["ScheduleConfiguration"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.network_configuration
 
         out["network_configuration"] = (
-            capo_mwaa_serverless.types.network_configuration.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.network_configuration._deserialize_aws_json_1_0(
                 data["NetworkConfiguration"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.environment
 
         out["environment"] = (
-            capo_mwaa_serverless.types.environment.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.environment._deserialize_aws_json_1_0(
                 data["Environment"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.on_behalf_of_details
 
         out["on_behalf_of"] = (
-            capo_mwaa_serverless.types.on_behalf_of_details.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.on_behalf_of_details._deserialize_aws_json_1_0(
                 data["OnBehalfOf"]
             )
         )
@@ -223,26 +223,26 @@ def deserialize_aws_json_1_0(data: dict) -> GetWorkflowResponse:
         import capo_mwaa_serverless.types.identity_context_status
 
         out["identity_context_status"] = (
-            capo_mwaa_serverless.types.identity_context_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.identity_context_status._deserialize_aws_json_1_0(
                 data["IdentityContextStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetWorkflowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetWorkflowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         import capo_mwaa_serverless.types.environment
 
-        out["environment"] = capo_mwaa_serverless.types.environment.redact_sensitive(
+        out["environment"] = capo_mwaa_serverless.types.environment._redact_sensitive(
             value["environment"]
         )
     if "on_behalf_of" in value:
         import capo_mwaa_serverless.types.on_behalf_of_details
 
         out["on_behalf_of"] = (
-            capo_mwaa_serverless.types.on_behalf_of_details.redact_sensitive(
+            capo_mwaa_serverless.types.on_behalf_of_details._redact_sensitive(
                 value["on_behalf_of"]
             )
         )

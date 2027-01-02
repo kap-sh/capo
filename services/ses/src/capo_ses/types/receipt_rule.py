@@ -30,7 +30,7 @@ class ReceiptRule(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ReceiptRule, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -41,19 +41,19 @@ def serialize_query(
     if "tls_policy" in value:
         import capo_ses.types.tls_policy
 
-        capo_ses.types.tls_policy.serialize_query(
+        capo_ses.types.tls_policy._serialize_query(
             value["tls_policy"], pairs, f"{key_prefix}TlsPolicy"
         )
     if "recipients" in value:
         import capo_ses.types.recipients_list
 
-        capo_ses.types.recipients_list.serialize_query(
+        capo_ses.types.recipients_list._serialize_query(
             value["recipients"], pairs, f"{key_prefix}Recipients"
         )
     if "actions" in value:
         import capo_ses.types.receipt_actions_list
 
-        capo_ses.types.receipt_actions_list.serialize_query(
+        capo_ses.types.receipt_actions_list._serialize_query(
             value["actions"], pairs, f"{key_prefix}Actions"
         )
     pairs.append(
@@ -64,7 +64,7 @@ def serialize_query(
     )
 
 
-def deserialize_query(el: Element) -> ReceiptRule:
+def _deserialize_query(el: Element) -> ReceiptRule:
     out: ReceiptRule = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -80,21 +80,21 @@ def deserialize_query(el: Element) -> ReceiptRule:
     if child_tls_policy is not None:
         import capo_ses.types.tls_policy
 
-        out["tls_policy"] = capo_ses.types.tls_policy.deserialize_query(
+        out["tls_policy"] = capo_ses.types.tls_policy._deserialize_query(
             child_tls_policy
         )
     child_recipients = el.find("Recipients")
     if child_recipients is not None:
         import capo_ses.types.recipients_list
 
-        out["recipients"] = capo_ses.types.recipients_list.deserialize_query(
+        out["recipients"] = capo_ses.types.recipients_list._deserialize_query(
             child_recipients
         )
     child_actions = el.find("Actions")
     if child_actions is not None:
         import capo_ses.types.receipt_actions_list
 
-        out["actions"] = capo_ses.types.receipt_actions_list.deserialize_query(
+        out["actions"] = capo_ses.types.receipt_actions_list._deserialize_query(
             child_actions
         )
     child_scan_enabled = el.find("ScanEnabled")

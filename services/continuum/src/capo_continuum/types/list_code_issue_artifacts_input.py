@@ -28,6 +28,6 @@ class ListCodeIssueArtifactsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCodeIssueArtifactsInput) -> dict:
+def _serialize_json(value: ListCodeIssueArtifactsInput) -> dict:
     out: dict = {}
     return out

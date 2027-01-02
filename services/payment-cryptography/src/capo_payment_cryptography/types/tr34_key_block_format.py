@@ -6,5 +6,5 @@ Tr34KeyBlockFormat: TypeAlias = Literal["X9_TR34_2012",]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Tr34KeyBlockFormat) -> str:
+def _serialize_aws_json_1_0(value: Tr34KeyBlockFormat) -> str:
     return value

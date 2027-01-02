@@ -14,5 +14,5 @@ ThreatEntitySetStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ThreatEntitySetStatus:
+def _deserialize_json(data: str) -> ThreatEntitySetStatus:
     return cast(ThreatEntitySetStatus, data)

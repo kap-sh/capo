@@ -10,5 +10,5 @@ VanityDomainStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VanityDomainStatus:
+def _deserialize_json(data: str) -> VanityDomainStatus:
     return cast(VanityDomainStatus, data)

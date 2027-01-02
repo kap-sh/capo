@@ -23,7 +23,7 @@ class EnvironmentS3IntegrationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentS3IntegrationSource) -> dict:
+def _serialize_json(value: EnvironmentS3IntegrationSource) -> dict:
     out: dict = {}
     out["integrationId"] = value["integration_id"]
     if "code_prefix" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: EnvironmentS3IntegrationSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentS3IntegrationSource:
+def _deserialize_json(data: dict) -> EnvironmentS3IntegrationSource:
     out: EnvironmentS3IntegrationSource = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]

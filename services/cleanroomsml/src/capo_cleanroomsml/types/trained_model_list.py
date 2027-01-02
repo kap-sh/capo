@@ -11,12 +11,14 @@ TrainedModelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TrainedModelList:
+def _deserialize_json(data: list) -> TrainedModelList:
     import capo_cleanroomsml.types.trained_model_summary
 
     out: TrainedModelList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanroomsml.types.trained_model_summary.deserialize_json(item))
+        out.append(
+            capo_cleanroomsml.types.trained_model_summary._deserialize_json(item)
+        )
     return out

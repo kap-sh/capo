@@ -59,7 +59,7 @@ class DescribeModelQualityJobDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionResponse:
     out: DescribeModelQualityJobDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobDefinitionArn") is not None:
         out["job_definition_arn"] = data["JobDefinitionArn"]
@@ -68,14 +68,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionRes
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ModelQualityBaselineConfig") is not None:
         import capo_sagemaker.types.model_quality_baseline_config
 
         out["model_quality_baseline_config"] = (
-            capo_sagemaker.types.model_quality_baseline_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_quality_baseline_config._deserialize_aws_json_1_1(
                 data["ModelQualityBaselineConfig"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionRes
         import capo_sagemaker.types.model_quality_app_specification
 
         out["model_quality_app_specification"] = (
-            capo_sagemaker.types.model_quality_app_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_quality_app_specification._deserialize_aws_json_1_1(
                 data["ModelQualityAppSpecification"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionRes
         import capo_sagemaker.types.model_quality_job_input
 
         out["model_quality_job_input"] = (
-            capo_sagemaker.types.model_quality_job_input.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_quality_job_input._deserialize_aws_json_1_1(
                 data["ModelQualityJobInput"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionRes
         import capo_sagemaker.types.monitoring_output_config
 
         out["model_quality_job_output_config"] = (
-            capo_sagemaker.types.monitoring_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_output_config._deserialize_aws_json_1_1(
                 data["ModelQualityJobOutputConfig"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionRes
         import capo_sagemaker.types.monitoring_resources
 
         out["job_resources"] = (
-            capo_sagemaker.types.monitoring_resources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_resources._deserialize_aws_json_1_1(
                 data["JobResources"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionRes
         import capo_sagemaker.types.monitoring_network_config
 
         out["network_config"] = (
-            capo_sagemaker.types.monitoring_network_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_network_config._deserialize_aws_json_1_1(
                 data["NetworkConfig"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeModelQualityJobDefinitionRes
         import capo_sagemaker.types.monitoring_stopping_condition
 
         out["stopping_condition"] = (
-            capo_sagemaker.types.monitoring_stopping_condition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_stopping_condition._deserialize_aws_json_1_1(
                 data["StoppingCondition"]
             )
         )

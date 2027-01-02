@@ -13,7 +13,7 @@ PerformanceFactorReferenceSetRequest: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PerformanceFactorReferenceSetRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -24,25 +24,25 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.performance_factor_reference_request.serialize_query(
+        capo_auto_scaling.types.performance_factor_reference_request._serialize_query(
             item, pairs, f"{prefix}.item.{n}"
         )
 
 
-def deserialize_query(el: Element) -> PerformanceFactorReferenceSetRequest:
+def _deserialize_query(el: Element) -> PerformanceFactorReferenceSetRequest:
     import capo_auto_scaling.types.performance_factor_reference_request
 
     out: PerformanceFactorReferenceSetRequest = []
     for child in el.findall("item"):
         out.append(
-            capo_auto_scaling.types.performance_factor_reference_request.deserialize_query(
+            capo_auto_scaling.types.performance_factor_reference_request._deserialize_query(
                 child
             )
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: PerformanceFactorReferenceSetRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -53,12 +53,12 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_auto_scaling.types.performance_factor_reference_request.serialize_query(
+        capo_auto_scaling.types.performance_factor_reference_request._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> PerformanceFactorReferenceSetRequest:
     import capo_auto_scaling.types.performance_factor_reference_request
@@ -66,7 +66,7 @@ def deserialize_query_flat(
     out: PerformanceFactorReferenceSetRequest = []
     for child in parent.findall(tag):
         out.append(
-            capo_auto_scaling.types.performance_factor_reference_request.deserialize_query(
+            capo_auto_scaling.types.performance_factor_reference_request._deserialize_query(
                 child
             )
         )

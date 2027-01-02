@@ -9,9 +9,9 @@ ExecutionIds: TypeAlias = list["capo_appflow.types.execution_id.ExecutionId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionIds) -> list:
+def _serialize_json(value: ExecutionIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ExecutionIds:
+def _deserialize_json(data: list) -> ExecutionIds:
     return [item for item in data if item is not None]

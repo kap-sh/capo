@@ -33,7 +33,7 @@ class PostCommentForPullRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PostCommentForPullRequestInput) -> dict:
+def _serialize_aws_json_1_1(value: PostCommentForPullRequestInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     out["repositoryName"] = value["repository_name"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: PostCommentForPullRequestInput) -> dict:
     if "location" in value:
         import capo_codecommit.types.location
 
-        out["location"] = capo_codecommit.types.location.serialize_aws_json_1_1(
+        out["location"] = capo_codecommit.types.location._serialize_aws_json_1_1(
             value["location"]
         )
     out["content"] = value["content"]

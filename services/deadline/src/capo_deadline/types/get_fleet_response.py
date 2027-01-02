@@ -72,7 +72,7 @@ class GetFleetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFleetResponse:
+def _deserialize_json(data: dict) -> GetFleetResponse:
     out: GetFleetResponse = {}  # type: ignore[typeddict-item]
     if data.get("fleetId") is not None:
         out["fleet_id"] = data["fleetId"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> GetFleetResponse:
     if data.get("status") is not None:
         import capo_deadline.types.fleet_status
 
-        out["status"] = capo_deadline.types.fleet_status.deserialize_json(
+        out["status"] = capo_deadline.types.fleet_status._deserialize_json(
             data["status"]
         )
     else:
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetFleetResponse:
         import capo_deadline.types.auto_scaling_status
 
         out["auto_scaling_status"] = (
-            capo_deadline.types.auto_scaling_status.deserialize_json(
+            capo_deadline.types.auto_scaling_status._deserialize_json(
                 data["autoScalingStatus"]
             )
         )
@@ -123,15 +123,17 @@ def deserialize_json(data: dict) -> GetFleetResponse:
     if data.get("configuration") is not None:
         import capo_deadline.types.fleet_configuration
 
-        out["configuration"] = capo_deadline.types.fleet_configuration.deserialize_json(
-            data["configuration"]
+        out["configuration"] = (
+            capo_deadline.types.fleet_configuration._deserialize_json(
+                data["configuration"]
+            )
         )
     else:
         out["configuration"] = {"$unknown": {"name": ""}}
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -145,7 +147,7 @@ def deserialize_json(data: dict) -> GetFleetResponse:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -156,14 +158,14 @@ def deserialize_json(data: dict) -> GetFleetResponse:
         import capo_deadline.types.host_configuration
 
         out["host_configuration"] = (
-            capo_deadline.types.host_configuration.deserialize_json(
+            capo_deadline.types.host_configuration._deserialize_json(
                 data["hostConfiguration"]
             )
         )
     if data.get("capabilities") is not None:
         import capo_deadline.types.fleet_capabilities
 
-        out["capabilities"] = capo_deadline.types.fleet_capabilities.deserialize_json(
+        out["capabilities"] = capo_deadline.types.fleet_capabilities._deserialize_json(
             data["capabilities"]
         )
     if data.get("roleArn") is not None:
@@ -173,7 +175,7 @@ def deserialize_json(data: dict) -> GetFleetResponse:
     return out
 
 
-def redact_sensitive(value: GetFleetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFleetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -181,7 +183,7 @@ def redact_sensitive(value: GetFleetResponse) -> dict[str, Any]:
         import capo_deadline.types.host_configuration
 
         out["host_configuration"] = (
-            capo_deadline.types.host_configuration.redact_sensitive(
+            capo_deadline.types.host_configuration._redact_sensitive(
                 value["host_configuration"]
             )
         )

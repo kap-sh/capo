@@ -11,21 +11,21 @@ HoursOfOperationConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HoursOfOperationConfigList) -> list:
+def _serialize_json(value: HoursOfOperationConfigList) -> list:
     import capo_connect.types.hours_of_operation_config
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.hours_of_operation_config.serialize_json(item))
+        out.append(capo_connect.types.hours_of_operation_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> HoursOfOperationConfigList:
+def _deserialize_json(data: list) -> HoursOfOperationConfigList:
     import capo_connect.types.hours_of_operation_config
 
     out: HoursOfOperationConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.hours_of_operation_config.deserialize_json(item))
+        out.append(capo_connect.types.hours_of_operation_config._deserialize_json(item))
     return out

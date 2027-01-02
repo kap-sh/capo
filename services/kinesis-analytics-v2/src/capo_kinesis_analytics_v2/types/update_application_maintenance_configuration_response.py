@@ -21,7 +21,7 @@ class UpdateApplicationMaintenanceConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> UpdateApplicationMaintenanceConfigurationResponse:
     out: UpdateApplicationMaintenanceConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(
         import capo_kinesis_analytics_v2.types.application_maintenance_configuration_description
 
         out["application_maintenance_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_maintenance_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_maintenance_configuration_description._deserialize_aws_json_1_1(
                 data["ApplicationMaintenanceConfigurationDescription"]
             )
         )

@@ -19,14 +19,14 @@ class StartInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartInstanceRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     if "attribute_updates" in value:
         import capo_lightsail.types.instance_attribute_updates
 
         out["attributeUpdates"] = (
-            capo_lightsail.types.instance_attribute_updates.serialize_aws_json_1_1(
+            capo_lightsail.types.instance_attribute_updates._serialize_aws_json_1_1(
                 value["attribute_updates"]
             )
         )

@@ -17,14 +17,14 @@ class PathSegment(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PathSegment) -> dict:
+def _serialize_cbor(value: PathSegment) -> dict:
     out: dict = {}
     out["level"] = value["level"]
     out["id"] = value["id"]
     return out
 
 
-def deserialize_cbor(data: dict) -> PathSegment:
+def _deserialize_cbor(data: dict) -> PathSegment:
     out: PathSegment = {}  # type: ignore[typeddict-item]
     if data.get("level") is not None:
         out["level"] = data["level"]

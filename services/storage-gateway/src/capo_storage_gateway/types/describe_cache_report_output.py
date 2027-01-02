@@ -16,13 +16,13 @@ class DescribeCacheReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCacheReportOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCacheReportOutput:
     out: DescribeCacheReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("CacheReportInfo") is not None:
         import capo_storage_gateway.types.cache_report_info
 
         out["cache_report_info"] = (
-            capo_storage_gateway.types.cache_report_info.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_report_info._deserialize_aws_json_1_1(
                 data["CacheReportInfo"]
             )
         )

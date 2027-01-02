@@ -17,7 +17,7 @@ class RevokeVpcEndpointAccessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeVpcEndpointAccessRequest) -> dict:
+def _serialize_json(value: RevokeVpcEndpointAccessRequest) -> dict:
     out: dict = {}
     out["Account"] = value["account"]
     return out

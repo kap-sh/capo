@@ -42,7 +42,7 @@ class ContextStore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContextStore:
+def _deserialize_json(data: dict) -> ContextStore:
     out: ContextStore = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:
         out["global_network_id"] = data["GlobalNetworkId"]
@@ -55,17 +55,17 @@ def deserialize_json(data: dict) -> ContextStore:
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("State") is not None:
         import capo_networkmanager.types.context_store_state
 
-        out["state"] = capo_networkmanager.types.context_store_state.deserialize_json(
+        out["state"] = capo_networkmanager.types.context_store_state._deserialize_json(
             data["State"]
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     return out

@@ -20,7 +20,7 @@ class UpdateWorkspaceAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspaceAliasRequest) -> dict:
+def _serialize_json(value: UpdateWorkspaceAliasRequest) -> dict:
     out: dict = {}
     if "alias" in value:
         out["alias"] = value["alias"]

@@ -31,7 +31,7 @@ class OriginAccessControlList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> OriginAccessControlList:
+def _deserialize_xml(el: Element) -> OriginAccessControlList:
     out: OriginAccessControlList = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> OriginAccessControlList:
         import capo_cloudfront.types.origin_access_control_summary_list
 
         out["items"] = (
-            capo_cloudfront.types.origin_access_control_summary_list.deserialize_xml(
+            capo_cloudfront.types.origin_access_control_summary_list._deserialize_xml(
                 child_items
             )
         )

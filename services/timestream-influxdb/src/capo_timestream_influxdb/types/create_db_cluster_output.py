@@ -21,7 +21,7 @@ class CreateDbClusterOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateDbClusterOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateDbClusterOutput:
     out: CreateDbClusterOutput = {}  # type: ignore[typeddict-item]
     if data.get("dbClusterId") is not None:
         out["db_cluster_id"] = data["dbClusterId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateDbClusterOutput:
         import capo_timestream_influxdb.types.cluster_status
 
         out["db_cluster_status"] = (
-            capo_timestream_influxdb.types.cluster_status.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.cluster_status._deserialize_aws_json_1_0(
                 data["dbClusterStatus"]
             )
         )

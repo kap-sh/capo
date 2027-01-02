@@ -11,7 +11,7 @@ ExecutionStepResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExecutionStepResults:
+def _deserialize_aws_json_1_1(data: list) -> ExecutionStepResults:
     import capo_transfer.types.execution_step_result
 
     out: ExecutionStepResults = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ExecutionStepResults:
         if item is None:
             continue
         out.append(
-            capo_transfer.types.execution_step_result.deserialize_aws_json_1_1(item)
+            capo_transfer.types.execution_step_result._deserialize_aws_json_1_1(item)
         )
     return out

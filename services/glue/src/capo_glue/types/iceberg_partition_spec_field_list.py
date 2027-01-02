@@ -11,16 +11,18 @@ IcebergPartitionSpecFieldList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergPartitionSpecFieldList) -> list:
+def _serialize_aws_json_1_1(value: IcebergPartitionSpecFieldList) -> list:
     import capo_glue.types.iceberg_partition_field
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.iceberg_partition_field.serialize_aws_json_1_1(item))
+        out.append(
+            capo_glue.types.iceberg_partition_field._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> IcebergPartitionSpecFieldList:
+def _deserialize_aws_json_1_1(data: list) -> IcebergPartitionSpecFieldList:
     import capo_glue.types.iceberg_partition_field
 
     out: IcebergPartitionSpecFieldList = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> IcebergPartitionSpecFieldList:
         if item is None:
             continue
         out.append(
-            capo_glue.types.iceberg_partition_field.deserialize_aws_json_1_1(item)
+            capo_glue.types.iceberg_partition_field._deserialize_aws_json_1_1(item)
         )
     return out

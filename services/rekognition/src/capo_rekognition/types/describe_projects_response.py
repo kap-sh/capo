@@ -21,13 +21,13 @@ class DescribeProjectsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeProjectsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeProjectsResponse:
     out: DescribeProjectsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectDescriptions") is not None:
         import capo_rekognition.types.project_descriptions
 
         out["project_descriptions"] = (
-            capo_rekognition.types.project_descriptions.deserialize_aws_json_1_1(
+            capo_rekognition.types.project_descriptions._deserialize_aws_json_1_1(
                 data["ProjectDescriptions"]
             )
         )

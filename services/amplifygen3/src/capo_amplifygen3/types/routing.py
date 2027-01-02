@@ -24,7 +24,7 @@ Routing: TypeAlias = RoutingAliasMember | RoutingRedirectMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Routing) -> dict:
+def _serialize_json(value: Routing) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Routing: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,13 +33,15 @@ def serialize_json(value: Routing) -> dict:
         import capo_amplifygen3.types.alias_routing
 
         return {
-            "alias": capo_amplifygen3.types.alias_routing.serialize_json(value["alias"])
+            "alias": capo_amplifygen3.types.alias_routing._serialize_json(
+                value["alias"]
+            )
         }
     elif "redirect" in value:
         import capo_amplifygen3.types.redirect_routing
 
         return {
-            "redirect": capo_amplifygen3.types.redirect_routing.serialize_json(
+            "redirect": capo_amplifygen3.types.redirect_routing._serialize_json(
                 value["redirect"]
             )
         }
@@ -47,12 +49,12 @@ def serialize_json(value: Routing) -> dict:
         raise SerializationError("Routing: no variant present")
 
 
-def deserialize_json(data: dict) -> Routing:
+def _deserialize_json(data: dict) -> Routing:
     if data.get("alias") is not None:
         import capo_amplifygen3.types.alias_routing
 
         return {
-            "alias": capo_amplifygen3.types.alias_routing.deserialize_json(
+            "alias": capo_amplifygen3.types.alias_routing._deserialize_json(
                 data["alias"]
             )
         }
@@ -60,7 +62,7 @@ def deserialize_json(data: dict) -> Routing:
         import capo_amplifygen3.types.redirect_routing
 
         return {
-            "redirect": capo_amplifygen3.types.redirect_routing.deserialize_json(
+            "redirect": capo_amplifygen3.types.redirect_routing._deserialize_json(
                 data["redirect"]
             )
         }

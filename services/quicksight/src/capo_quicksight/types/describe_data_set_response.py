@@ -20,12 +20,12 @@ class DescribeDataSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDataSetResponse:
+def _deserialize_json(data: dict) -> DescribeDataSetResponse:
     out: DescribeDataSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSet") is not None:
         import capo_quicksight.types.data_set
 
-        out["data_set"] = capo_quicksight.types.data_set.deserialize_json(
+        out["data_set"] = capo_quicksight.types.data_set._deserialize_json(
             data["DataSet"]
         )
     if data.get("RequestId") is not None:
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> DescribeDataSetResponse:
     return out
 
 
-def redact_sensitive(value: DescribeDataSetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeDataSetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_set" in value:
         import capo_quicksight.types.data_set
 
-        out["data_set"] = capo_quicksight.types.data_set.redact_sensitive(
+        out["data_set"] = capo_quicksight.types.data_set._redact_sensitive(
             value["data_set"]
         )
     return out

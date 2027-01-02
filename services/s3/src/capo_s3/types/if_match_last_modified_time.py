@@ -10,7 +10,7 @@ IfMatchLastModifiedTime: TypeAlias = datetime.datetime
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: IfMatchLastModifiedTime) -> str:
+def _to_xml_text(value: IfMatchLastModifiedTime) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -19,5 +19,5 @@ def to_xml_text(value: IfMatchLastModifiedTime) -> str:
     return _fmt_http(value, usegmt=True)
 
 
-def serialize_xml(value: IfMatchLastModifiedTime, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: IfMatchLastModifiedTime, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)

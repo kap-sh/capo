@@ -44,7 +44,7 @@ class JobTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobTemplate:
+def _deserialize_json(data: dict) -> JobTemplate:
     out: JobTemplate = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> JobTemplate:
     if data.get("createdAt") is not None:
         import capo_emr_containers.types.date
 
-        out["created_at"] = capo_emr_containers.types.date.deserialize_json(
+        out["created_at"] = capo_emr_containers.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -63,12 +63,12 @@ def deserialize_json(data: dict) -> JobTemplate:
     if data.get("tags") is not None:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._deserialize_json(data["tags"])
     if data.get("jobTemplateData") is not None:
         import capo_emr_containers.types.job_template_data
 
         out["job_template_data"] = (
-            capo_emr_containers.types.job_template_data.deserialize_json(
+            capo_emr_containers.types.job_template_data._deserialize_json(
                 data["jobTemplateData"]
             )
         )
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> JobTemplate:
     return out
 
 
-def redact_sensitive(value: JobTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: JobTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_template_data" in value:
         import capo_emr_containers.types.job_template_data
 
         out["job_template_data"] = (
-            capo_emr_containers.types.job_template_data.redact_sensitive(
+            capo_emr_containers.types.job_template_data._redact_sensitive(
                 value["job_template_data"]
             )
         )

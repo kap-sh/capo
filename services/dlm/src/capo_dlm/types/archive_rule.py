@@ -14,23 +14,23 @@ class ArchiveRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArchiveRule) -> dict:
+def _serialize_json(value: ArchiveRule) -> dict:
     out: dict = {}
     if "retain_rule" in value:
         import capo_dlm.types.archive_retain_rule
 
-        out["RetainRule"] = capo_dlm.types.archive_retain_rule.serialize_json(
+        out["RetainRule"] = capo_dlm.types.archive_retain_rule._serialize_json(
             value["retain_rule"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ArchiveRule:
+def _deserialize_json(data: dict) -> ArchiveRule:
     out: ArchiveRule = {}  # type: ignore[typeddict-item]
     if data.get("RetainRule") is not None:
         import capo_dlm.types.archive_retain_rule
 
-        out["retain_rule"] = capo_dlm.types.archive_retain_rule.deserialize_json(
+        out["retain_rule"] = capo_dlm.types.archive_retain_rule._deserialize_json(
             data["RetainRule"]
         )
     return out

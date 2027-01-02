@@ -14,7 +14,9 @@ class IncompatibleConnectionDataTypeFlowValidationDetails(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IncompatibleConnectionDataTypeFlowValidationDetails:
+def _deserialize_json(
+    data: dict,
+) -> IncompatibleConnectionDataTypeFlowValidationDetails:
     out: IncompatibleConnectionDataTypeFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
         out["connection"] = data["connection"]

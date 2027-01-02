@@ -22,7 +22,7 @@ class LeadAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LeadAddress) -> dict:
+def _serialize_aws_json_1_0(value: LeadAddress) -> dict:
     out: dict = {}
     if "city" in value:
         out["City"] = value["city"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: LeadAddress) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LeadAddress:
+def _deserialize_aws_json_1_0(data: dict) -> LeadAddress:
     out: LeadAddress = {}  # type: ignore[typeddict-item]
     if data.get("City") is not None:
         out["city"] = data["City"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadAddress:
     return out
 
 
-def redact_sensitive(value: LeadAddress) -> dict[str, Any]:
+def _redact_sensitive(value: LeadAddress) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country_code" in value:
         out["country_code"] = "*** Sensitive Data Redacted ***"

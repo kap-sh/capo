@@ -11,12 +11,12 @@ LocationStates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LocationStates:
+def _deserialize_json(data: list) -> LocationStates:
     import capo_gameliftstreams.types.location_state
 
     out: LocationStates = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gameliftstreams.types.location_state.deserialize_json(item))
+        out.append(capo_gameliftstreams.types.location_state._deserialize_json(item))
     return out

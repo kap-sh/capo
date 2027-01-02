@@ -73,7 +73,7 @@ class RestoreJobsListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreJobsListMember:
+def _deserialize_json(data: dict) -> RestoreJobsListMember:
     out: RestoreJobsListMember = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -88,19 +88,19 @@ def deserialize_json(data: dict) -> RestoreJobsListMember:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("CompletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["completion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["completion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CompletionDate"]
         )
     if data.get("Status") is not None:
         import capo_backup.types.restore_job_status
 
-        out["status"] = capo_backup.types.restore_job_status.deserialize_json(
+        out["status"] = capo_backup.types.restore_job_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> RestoreJobsListMember:
         import capo_backup.types.timestamp
 
         out["recovery_point_creation_date"] = (
-            capo_backup.types.timestamp.deserialize_json(
+            capo_backup.types.timestamp._deserialize_json(
                 data["RecoveryPointCreationDate"]
             )
         )
@@ -134,14 +134,14 @@ def deserialize_json(data: dict) -> RestoreJobsListMember:
     if data.get("CreatedBy") is not None:
         import capo_backup.types.restore_job_creator
 
-        out["created_by"] = capo_backup.types.restore_job_creator.deserialize_json(
+        out["created_by"] = capo_backup.types.restore_job_creator._deserialize_json(
             data["CreatedBy"]
         )
     if data.get("ValidationStatus") is not None:
         import capo_backup.types.restore_validation_status
 
         out["validation_status"] = (
-            capo_backup.types.restore_validation_status.deserialize_json(
+            capo_backup.types.restore_validation_status._deserialize_json(
                 data["ValidationStatus"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> RestoreJobsListMember:
         import capo_backup.types.restore_deletion_status
 
         out["deletion_status"] = (
-            capo_backup.types.restore_deletion_status.deserialize_json(
+            capo_backup.types.restore_deletion_status._deserialize_json(
                 data["DeletionStatus"]
             )
         )

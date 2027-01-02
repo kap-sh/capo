@@ -9,5 +9,5 @@ ApplicationArnList: TypeAlias = list["capo_ssm_sap.types.ssm_sap_arn.SsmSapArn"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationArnList:
+def _deserialize_json(data: list) -> ApplicationArnList:
     return [item for item in data if item is not None]

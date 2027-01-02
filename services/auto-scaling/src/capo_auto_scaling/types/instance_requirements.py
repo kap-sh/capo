@@ -132,38 +132,38 @@ class InstanceRequirements(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: InstanceRequirements, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "v_cpu_count" in value:
         import capo_auto_scaling.types.v_cpu_count_request
 
-        capo_auto_scaling.types.v_cpu_count_request.serialize_query(
+        capo_auto_scaling.types.v_cpu_count_request._serialize_query(
             value["v_cpu_count"], pairs, f"{key_prefix}VCpuCount"
         )
     if "memory_mi_b" in value:
         import capo_auto_scaling.types.memory_mi_b_request
 
-        capo_auto_scaling.types.memory_mi_b_request.serialize_query(
+        capo_auto_scaling.types.memory_mi_b_request._serialize_query(
             value["memory_mi_b"], pairs, f"{key_prefix}MemoryMiB"
         )
     if "cpu_manufacturers" in value:
         import capo_auto_scaling.types.cpu_manufacturers
 
-        capo_auto_scaling.types.cpu_manufacturers.serialize_query(
+        capo_auto_scaling.types.cpu_manufacturers._serialize_query(
             value["cpu_manufacturers"], pairs, f"{key_prefix}CpuManufacturers"
         )
     if "memory_gi_b_per_v_cpu" in value:
         import capo_auto_scaling.types.memory_gi_b_per_v_cpu_request
 
-        capo_auto_scaling.types.memory_gi_b_per_v_cpu_request.serialize_query(
+        capo_auto_scaling.types.memory_gi_b_per_v_cpu_request._serialize_query(
             value["memory_gi_b_per_v_cpu"], pairs, f"{key_prefix}MemoryGiBPerVCpu"
         )
     if "excluded_instance_types" in value:
         import capo_auto_scaling.types.excluded_instance_types
 
-        capo_auto_scaling.types.excluded_instance_types.serialize_query(
+        capo_auto_scaling.types.excluded_instance_types._serialize_query(
             value["excluded_instance_types"],
             pairs,
             f"{key_prefix}ExcludedInstanceTypes",
@@ -171,7 +171,7 @@ def serialize_query(
     if "instance_generations" in value:
         import capo_auto_scaling.types.instance_generations
 
-        capo_auto_scaling.types.instance_generations.serialize_query(
+        capo_auto_scaling.types.instance_generations._serialize_query(
             value["instance_generations"], pairs, f"{key_prefix}InstanceGenerations"
         )
     if "spot_max_price_percentage_over_lowest_price" in value:
@@ -198,13 +198,13 @@ def serialize_query(
     if "bare_metal" in value:
         import capo_auto_scaling.types.bare_metal
 
-        capo_auto_scaling.types.bare_metal.serialize_query(
+        capo_auto_scaling.types.bare_metal._serialize_query(
             value["bare_metal"], pairs, f"{key_prefix}BareMetal"
         )
     if "burstable_performance" in value:
         import capo_auto_scaling.types.burstable_performance
 
-        capo_auto_scaling.types.burstable_performance.serialize_query(
+        capo_auto_scaling.types.burstable_performance._serialize_query(
             value["burstable_performance"], pairs, f"{key_prefix}BurstablePerformance"
         )
     if "require_hibernate_support" in value:
@@ -217,7 +217,7 @@ def serialize_query(
     if "network_interface_count" in value:
         import capo_auto_scaling.types.network_interface_count_request
 
-        capo_auto_scaling.types.network_interface_count_request.serialize_query(
+        capo_auto_scaling.types.network_interface_count_request._serialize_query(
             value["network_interface_count"],
             pairs,
             f"{key_prefix}NetworkInterfaceCount",
@@ -225,25 +225,25 @@ def serialize_query(
     if "local_storage" in value:
         import capo_auto_scaling.types.local_storage
 
-        capo_auto_scaling.types.local_storage.serialize_query(
+        capo_auto_scaling.types.local_storage._serialize_query(
             value["local_storage"], pairs, f"{key_prefix}LocalStorage"
         )
     if "local_storage_types" in value:
         import capo_auto_scaling.types.local_storage_types
 
-        capo_auto_scaling.types.local_storage_types.serialize_query(
+        capo_auto_scaling.types.local_storage_types._serialize_query(
             value["local_storage_types"], pairs, f"{key_prefix}LocalStorageTypes"
         )
     if "total_local_storage_gb" in value:
         import capo_auto_scaling.types.total_local_storage_gb_request
 
-        capo_auto_scaling.types.total_local_storage_gb_request.serialize_query(
+        capo_auto_scaling.types.total_local_storage_gb_request._serialize_query(
             value["total_local_storage_gb"], pairs, f"{key_prefix}TotalLocalStorageGB"
         )
     if "baseline_ebs_bandwidth_mbps" in value:
         import capo_auto_scaling.types.baseline_ebs_bandwidth_mbps_request
 
-        capo_auto_scaling.types.baseline_ebs_bandwidth_mbps_request.serialize_query(
+        capo_auto_scaling.types.baseline_ebs_bandwidth_mbps_request._serialize_query(
             value["baseline_ebs_bandwidth_mbps"],
             pairs,
             f"{key_prefix}BaselineEbsBandwidthMbps",
@@ -251,19 +251,19 @@ def serialize_query(
     if "accelerator_types" in value:
         import capo_auto_scaling.types.accelerator_types
 
-        capo_auto_scaling.types.accelerator_types.serialize_query(
+        capo_auto_scaling.types.accelerator_types._serialize_query(
             value["accelerator_types"], pairs, f"{key_prefix}AcceleratorTypes"
         )
     if "accelerator_count" in value:
         import capo_auto_scaling.types.accelerator_count_request
 
-        capo_auto_scaling.types.accelerator_count_request.serialize_query(
+        capo_auto_scaling.types.accelerator_count_request._serialize_query(
             value["accelerator_count"], pairs, f"{key_prefix}AcceleratorCount"
         )
     if "accelerator_manufacturers" in value:
         import capo_auto_scaling.types.accelerator_manufacturers
 
-        capo_auto_scaling.types.accelerator_manufacturers.serialize_query(
+        capo_auto_scaling.types.accelerator_manufacturers._serialize_query(
             value["accelerator_manufacturers"],
             pairs,
             f"{key_prefix}AcceleratorManufacturers",
@@ -271,13 +271,13 @@ def serialize_query(
     if "accelerator_names" in value:
         import capo_auto_scaling.types.accelerator_names
 
-        capo_auto_scaling.types.accelerator_names.serialize_query(
+        capo_auto_scaling.types.accelerator_names._serialize_query(
             value["accelerator_names"], pairs, f"{key_prefix}AcceleratorNames"
         )
     if "accelerator_total_memory_mi_b" in value:
         import capo_auto_scaling.types.accelerator_total_memory_mi_b_request
 
-        capo_auto_scaling.types.accelerator_total_memory_mi_b_request.serialize_query(
+        capo_auto_scaling.types.accelerator_total_memory_mi_b_request._serialize_query(
             value["accelerator_total_memory_mi_b"],
             pairs,
             f"{key_prefix}AcceleratorTotalMemoryMiB",
@@ -285,33 +285,33 @@ def serialize_query(
     if "network_bandwidth_gbps" in value:
         import capo_auto_scaling.types.network_bandwidth_gbps_request
 
-        capo_auto_scaling.types.network_bandwidth_gbps_request.serialize_query(
+        capo_auto_scaling.types.network_bandwidth_gbps_request._serialize_query(
             value["network_bandwidth_gbps"], pairs, f"{key_prefix}NetworkBandwidthGbps"
         )
     if "allowed_instance_types" in value:
         import capo_auto_scaling.types.allowed_instance_types
 
-        capo_auto_scaling.types.allowed_instance_types.serialize_query(
+        capo_auto_scaling.types.allowed_instance_types._serialize_query(
             value["allowed_instance_types"], pairs, f"{key_prefix}AllowedInstanceTypes"
         )
     if "baseline_performance_factors" in value:
         import capo_auto_scaling.types.baseline_performance_factors_request
 
-        capo_auto_scaling.types.baseline_performance_factors_request.serialize_query(
+        capo_auto_scaling.types.baseline_performance_factors_request._serialize_query(
             value["baseline_performance_factors"],
             pairs,
             f"{key_prefix}BaselinePerformanceFactors",
         )
 
 
-def deserialize_query(el: Element) -> InstanceRequirements:
+def _deserialize_query(el: Element) -> InstanceRequirements:
     out: InstanceRequirements = {}  # type: ignore[typeddict-item]
     child_v_cpu_count = el.find("VCpuCount")
     if child_v_cpu_count is not None:
         import capo_auto_scaling.types.v_cpu_count_request
 
         out["v_cpu_count"] = (
-            capo_auto_scaling.types.v_cpu_count_request.deserialize_query(
+            capo_auto_scaling.types.v_cpu_count_request._deserialize_query(
                 child_v_cpu_count
             )
         )
@@ -320,7 +320,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.memory_mi_b_request
 
         out["memory_mi_b"] = (
-            capo_auto_scaling.types.memory_mi_b_request.deserialize_query(
+            capo_auto_scaling.types.memory_mi_b_request._deserialize_query(
                 child_memory_mi_b
             )
         )
@@ -329,7 +329,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.cpu_manufacturers
 
         out["cpu_manufacturers"] = (
-            capo_auto_scaling.types.cpu_manufacturers.deserialize_query(
+            capo_auto_scaling.types.cpu_manufacturers._deserialize_query(
                 child_cpu_manufacturers
             )
         )
@@ -338,7 +338,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.memory_gi_b_per_v_cpu_request
 
         out["memory_gi_b_per_v_cpu"] = (
-            capo_auto_scaling.types.memory_gi_b_per_v_cpu_request.deserialize_query(
+            capo_auto_scaling.types.memory_gi_b_per_v_cpu_request._deserialize_query(
                 child_memory_gi_b_per_v_cpu
             )
         )
@@ -347,7 +347,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.excluded_instance_types
 
         out["excluded_instance_types"] = (
-            capo_auto_scaling.types.excluded_instance_types.deserialize_query(
+            capo_auto_scaling.types.excluded_instance_types._deserialize_query(
                 child_excluded_instance_types
             )
         )
@@ -356,7 +356,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.instance_generations
 
         out["instance_generations"] = (
-            capo_auto_scaling.types.instance_generations.deserialize_query(
+            capo_auto_scaling.types.instance_generations._deserialize_query(
                 child_instance_generations
             )
         )
@@ -385,7 +385,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
     if child_bare_metal is not None:
         import capo_auto_scaling.types.bare_metal
 
-        out["bare_metal"] = capo_auto_scaling.types.bare_metal.deserialize_query(
+        out["bare_metal"] = capo_auto_scaling.types.bare_metal._deserialize_query(
             child_bare_metal
         )
     child_burstable_performance = el.find("BurstablePerformance")
@@ -393,7 +393,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.burstable_performance
 
         out["burstable_performance"] = (
-            capo_auto_scaling.types.burstable_performance.deserialize_query(
+            capo_auto_scaling.types.burstable_performance._deserialize_query(
                 child_burstable_performance
             )
         )
@@ -407,7 +407,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.network_interface_count_request
 
         out["network_interface_count"] = (
-            capo_auto_scaling.types.network_interface_count_request.deserialize_query(
+            capo_auto_scaling.types.network_interface_count_request._deserialize_query(
                 child_network_interface_count
             )
         )
@@ -415,7 +415,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
     if child_local_storage is not None:
         import capo_auto_scaling.types.local_storage
 
-        out["local_storage"] = capo_auto_scaling.types.local_storage.deserialize_query(
+        out["local_storage"] = capo_auto_scaling.types.local_storage._deserialize_query(
             child_local_storage
         )
     child_local_storage_types = el.find("LocalStorageTypes")
@@ -423,7 +423,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.local_storage_types
 
         out["local_storage_types"] = (
-            capo_auto_scaling.types.local_storage_types.deserialize_query(
+            capo_auto_scaling.types.local_storage_types._deserialize_query(
                 child_local_storage_types
             )
         )
@@ -432,7 +432,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.total_local_storage_gb_request
 
         out["total_local_storage_gb"] = (
-            capo_auto_scaling.types.total_local_storage_gb_request.deserialize_query(
+            capo_auto_scaling.types.total_local_storage_gb_request._deserialize_query(
                 child_total_local_storage_gb
             )
         )
@@ -441,7 +441,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.baseline_ebs_bandwidth_mbps_request
 
         out["baseline_ebs_bandwidth_mbps"] = (
-            capo_auto_scaling.types.baseline_ebs_bandwidth_mbps_request.deserialize_query(
+            capo_auto_scaling.types.baseline_ebs_bandwidth_mbps_request._deserialize_query(
                 child_baseline_ebs_bandwidth_mbps
             )
         )
@@ -450,7 +450,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.accelerator_types
 
         out["accelerator_types"] = (
-            capo_auto_scaling.types.accelerator_types.deserialize_query(
+            capo_auto_scaling.types.accelerator_types._deserialize_query(
                 child_accelerator_types
             )
         )
@@ -459,7 +459,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.accelerator_count_request
 
         out["accelerator_count"] = (
-            capo_auto_scaling.types.accelerator_count_request.deserialize_query(
+            capo_auto_scaling.types.accelerator_count_request._deserialize_query(
                 child_accelerator_count
             )
         )
@@ -468,7 +468,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.accelerator_manufacturers
 
         out["accelerator_manufacturers"] = (
-            capo_auto_scaling.types.accelerator_manufacturers.deserialize_query(
+            capo_auto_scaling.types.accelerator_manufacturers._deserialize_query(
                 child_accelerator_manufacturers
             )
         )
@@ -477,7 +477,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.accelerator_names
 
         out["accelerator_names"] = (
-            capo_auto_scaling.types.accelerator_names.deserialize_query(
+            capo_auto_scaling.types.accelerator_names._deserialize_query(
                 child_accelerator_names
             )
         )
@@ -486,7 +486,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.accelerator_total_memory_mi_b_request
 
         out["accelerator_total_memory_mi_b"] = (
-            capo_auto_scaling.types.accelerator_total_memory_mi_b_request.deserialize_query(
+            capo_auto_scaling.types.accelerator_total_memory_mi_b_request._deserialize_query(
                 child_accelerator_total_memory_mi_b
             )
         )
@@ -495,7 +495,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.network_bandwidth_gbps_request
 
         out["network_bandwidth_gbps"] = (
-            capo_auto_scaling.types.network_bandwidth_gbps_request.deserialize_query(
+            capo_auto_scaling.types.network_bandwidth_gbps_request._deserialize_query(
                 child_network_bandwidth_gbps
             )
         )
@@ -504,7 +504,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.allowed_instance_types
 
         out["allowed_instance_types"] = (
-            capo_auto_scaling.types.allowed_instance_types.deserialize_query(
+            capo_auto_scaling.types.allowed_instance_types._deserialize_query(
                 child_allowed_instance_types
             )
         )
@@ -513,7 +513,7 @@ def deserialize_query(el: Element) -> InstanceRequirements:
         import capo_auto_scaling.types.baseline_performance_factors_request
 
         out["baseline_performance_factors"] = (
-            capo_auto_scaling.types.baseline_performance_factors_request.deserialize_query(
+            capo_auto_scaling.types.baseline_performance_factors_request._deserialize_query(
                 child_baseline_performance_factors
             )
         )

@@ -22,7 +22,7 @@ class LocationModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LocationModel:
+def _deserialize_aws_json_1_1(data: dict) -> LocationModel:
     out: LocationModel = {}  # type: ignore[typeddict-item]
     if data.get("LocationName") is not None:
         out["location_name"] = data["LocationName"]
@@ -31,14 +31,14 @@ def deserialize_aws_json_1_1(data: dict) -> LocationModel:
     if data.get("PingBeacon") is not None:
         import capo_gamelift.types.ping_beacon
 
-        out["ping_beacon"] = capo_gamelift.types.ping_beacon.deserialize_aws_json_1_1(
+        out["ping_beacon"] = capo_gamelift.types.ping_beacon._deserialize_aws_json_1_1(
             data["PingBeacon"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LocationModel:
+def _deserialize_cbor(data: dict) -> LocationModel:
     out: LocationModel = {}  # type: ignore[typeddict-item]
     if data.get("LocationName") is not None:
         out["location_name"] = data["LocationName"]
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> LocationModel:
     if data.get("PingBeacon") is not None:
         import capo_gamelift.types.ping_beacon
 
-        out["ping_beacon"] = capo_gamelift.types.ping_beacon.deserialize_cbor(
+        out["ping_beacon"] = capo_gamelift.types.ping_beacon._deserialize_cbor(
             data["PingBeacon"]
         )
     return out

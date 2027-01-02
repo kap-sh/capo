@@ -30,13 +30,13 @@ class DescribeSenderIdsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeSenderIdsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeSenderIdsRequest) -> dict:
     out: dict = {}
     if "sender_ids" in value:
         import capo_pinpoint_sms_voice_v2.types.sender_id_list
 
         out["SenderIds"] = (
-            capo_pinpoint_sms_voice_v2.types.sender_id_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.sender_id_list._serialize_aws_json_1_0(
                 value["sender_ids"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: DescribeSenderIdsRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.sender_id_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.sender_id_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.sender_id_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

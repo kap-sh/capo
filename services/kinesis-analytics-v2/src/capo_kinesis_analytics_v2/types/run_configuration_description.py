@@ -20,13 +20,13 @@ class RunConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RunConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> RunConfigurationDescription:
     out: RunConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationRestoreConfigurationDescription") is not None:
         import capo_kinesis_analytics_v2.types.application_restore_configuration
 
         out["application_restore_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.application_restore_configuration.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_restore_configuration._deserialize_aws_json_1_1(
                 data["ApplicationRestoreConfigurationDescription"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> RunConfigurationDescription:
         import capo_kinesis_analytics_v2.types.flink_run_configuration
 
         out["flink_run_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.flink_run_configuration.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.flink_run_configuration._deserialize_aws_json_1_1(
                 data["FlinkRunConfigurationDescription"]
             )
         )

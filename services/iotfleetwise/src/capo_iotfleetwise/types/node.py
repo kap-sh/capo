@@ -52,7 +52,7 @@ Node: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Node) -> dict:
+def _serialize_aws_json_1_0(value: Node) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Node: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: Node) -> dict:
         import capo_iotfleetwise.types.branch
 
         return {
-            "branch": capo_iotfleetwise.types.branch.serialize_aws_json_1_0(
+            "branch": capo_iotfleetwise.types.branch._serialize_aws_json_1_0(
                 value["branch"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: Node) -> dict:
         import capo_iotfleetwise.types.sensor
 
         return {
-            "sensor": capo_iotfleetwise.types.sensor.serialize_aws_json_1_0(
+            "sensor": capo_iotfleetwise.types.sensor._serialize_aws_json_1_0(
                 value["sensor"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: Node) -> dict:
         import capo_iotfleetwise.types.actuator
 
         return {
-            "actuator": capo_iotfleetwise.types.actuator.serialize_aws_json_1_0(
+            "actuator": capo_iotfleetwise.types.actuator._serialize_aws_json_1_0(
                 value["actuator"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: Node) -> dict:
         import capo_iotfleetwise.types.attribute
 
         return {
-            "attribute": capo_iotfleetwise.types.attribute.serialize_aws_json_1_0(
+            "attribute": capo_iotfleetwise.types.attribute._serialize_aws_json_1_0(
                 value["attribute"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: Node) -> dict:
         import capo_iotfleetwise.types.custom_struct
 
         return {
-            "struct": capo_iotfleetwise.types.custom_struct.serialize_aws_json_1_0(
+            "struct": capo_iotfleetwise.types.custom_struct._serialize_aws_json_1_0(
                 value["struct"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_aws_json_1_0(value: Node) -> dict:
         import capo_iotfleetwise.types.custom_property
 
         return {
-            "property": capo_iotfleetwise.types.custom_property.serialize_aws_json_1_0(
+            "property": capo_iotfleetwise.types.custom_property._serialize_aws_json_1_0(
                 value["property"]
             )
         }
@@ -109,12 +109,12 @@ def serialize_aws_json_1_0(value: Node) -> dict:
         raise SerializationError("Node: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> Node:
+def _deserialize_aws_json_1_0(data: dict) -> Node:
     if data.get("branch") is not None:
         import capo_iotfleetwise.types.branch
 
         return {
-            "branch": capo_iotfleetwise.types.branch.deserialize_aws_json_1_0(
+            "branch": capo_iotfleetwise.types.branch._deserialize_aws_json_1_0(
                 data["branch"]
             )
         }
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_0(data: dict) -> Node:
         import capo_iotfleetwise.types.sensor
 
         return {
-            "sensor": capo_iotfleetwise.types.sensor.deserialize_aws_json_1_0(
+            "sensor": capo_iotfleetwise.types.sensor._deserialize_aws_json_1_0(
                 data["sensor"]
             )
         }
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> Node:
         import capo_iotfleetwise.types.actuator
 
         return {
-            "actuator": capo_iotfleetwise.types.actuator.deserialize_aws_json_1_0(
+            "actuator": capo_iotfleetwise.types.actuator._deserialize_aws_json_1_0(
                 data["actuator"]
             )
         }
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> Node:
         import capo_iotfleetwise.types.attribute
 
         return {
-            "attribute": capo_iotfleetwise.types.attribute.deserialize_aws_json_1_0(
+            "attribute": capo_iotfleetwise.types.attribute._deserialize_aws_json_1_0(
                 data["attribute"]
             )
         }
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_0(data: dict) -> Node:
         import capo_iotfleetwise.types.custom_struct
 
         return {
-            "struct": capo_iotfleetwise.types.custom_struct.deserialize_aws_json_1_0(
+            "struct": capo_iotfleetwise.types.custom_struct._deserialize_aws_json_1_0(
                 data["struct"]
             )
         }
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_0(data: dict) -> Node:
         import capo_iotfleetwise.types.custom_property
 
         return {
-            "property": capo_iotfleetwise.types.custom_property.deserialize_aws_json_1_0(
+            "property": capo_iotfleetwise.types.custom_property._deserialize_aws_json_1_0(
                 data["property"]
             )
         }

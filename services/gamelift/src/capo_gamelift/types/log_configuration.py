@@ -22,13 +22,13 @@ class LogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LogConfiguration) -> dict:
     out: dict = {}
     if "log_destination" in value:
         import capo_gamelift.types.log_destination
 
         out["LogDestination"] = (
-            capo_gamelift.types.log_destination.serialize_aws_json_1_1(
+            capo_gamelift.types.log_destination._serialize_aws_json_1_1(
                 value["log_destination"]
             )
         )
@@ -39,13 +39,13 @@ def serialize_aws_json_1_1(value: LogConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogDestination") is not None:
         import capo_gamelift.types.log_destination
 
         out["log_destination"] = (
-            capo_gamelift.types.log_destination.deserialize_aws_json_1_1(
+            capo_gamelift.types.log_destination._deserialize_aws_json_1_1(
                 data["LogDestination"]
             )
         )
@@ -57,12 +57,12 @@ def deserialize_aws_json_1_1(data: dict) -> LogConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogConfiguration) -> dict:
+def _serialize_cbor(value: LogConfiguration) -> dict:
     out: dict = {}
     if "log_destination" in value:
         import capo_gamelift.types.log_destination
 
-        out["LogDestination"] = capo_gamelift.types.log_destination.serialize_cbor(
+        out["LogDestination"] = capo_gamelift.types.log_destination._serialize_cbor(
             value["log_destination"]
         )
     if "s3_bucket_name" in value:
@@ -72,12 +72,12 @@ def serialize_cbor(value: LogConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> LogConfiguration:
+def _deserialize_cbor(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogDestination") is not None:
         import capo_gamelift.types.log_destination
 
-        out["log_destination"] = capo_gamelift.types.log_destination.deserialize_cbor(
+        out["log_destination"] = capo_gamelift.types.log_destination._deserialize_cbor(
             data["LogDestination"]
         )
     if data.get("S3BucketName") is not None:

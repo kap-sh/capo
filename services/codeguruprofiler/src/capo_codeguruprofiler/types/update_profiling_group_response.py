@@ -16,13 +16,13 @@ class UpdateProfilingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProfilingGroupResponse:
+def _deserialize_json(data: dict) -> UpdateProfilingGroupResponse:
     out: UpdateProfilingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("profilingGroup") is not None:
         import capo_codeguruprofiler.types.profiling_group_description
 
         out["profiling_group"] = (
-            capo_codeguruprofiler.types.profiling_group_description.deserialize_json(
+            capo_codeguruprofiler.types.profiling_group_description._deserialize_json(
                 data["profilingGroup"]
             )
         )

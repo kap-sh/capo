@@ -24,7 +24,7 @@ class DataSetNumericFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetNumericFilterCondition) -> dict:
+def _serialize_json(value: DataSetNumericFilterCondition) -> dict:
     out: dict = {}
     if "column_name" in value:
         out["ColumnName"] = value["column_name"]
@@ -32,7 +32,7 @@ def serialize_json(value: DataSetNumericFilterCondition) -> dict:
         import capo_quicksight.types.data_set_numeric_comparison_filter_condition
 
         out["ComparisonFilterCondition"] = (
-            capo_quicksight.types.data_set_numeric_comparison_filter_condition.serialize_json(
+            capo_quicksight.types.data_set_numeric_comparison_filter_condition._serialize_json(
                 value["comparison_filter_condition"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: DataSetNumericFilterCondition) -> dict:
         import capo_quicksight.types.data_set_numeric_range_filter_condition
 
         out["RangeFilterCondition"] = (
-            capo_quicksight.types.data_set_numeric_range_filter_condition.serialize_json(
+            capo_quicksight.types.data_set_numeric_range_filter_condition._serialize_json(
                 value["range_filter_condition"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSetNumericFilterCondition:
+def _deserialize_json(data: dict) -> DataSetNumericFilterCondition:
     out: DataSetNumericFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DataSetNumericFilterCondition:
         import capo_quicksight.types.data_set_numeric_comparison_filter_condition
 
         out["comparison_filter_condition"] = (
-            capo_quicksight.types.data_set_numeric_comparison_filter_condition.deserialize_json(
+            capo_quicksight.types.data_set_numeric_comparison_filter_condition._deserialize_json(
                 data["ComparisonFilterCondition"]
             )
         )
@@ -63,20 +63,20 @@ def deserialize_json(data: dict) -> DataSetNumericFilterCondition:
         import capo_quicksight.types.data_set_numeric_range_filter_condition
 
         out["range_filter_condition"] = (
-            capo_quicksight.types.data_set_numeric_range_filter_condition.deserialize_json(
+            capo_quicksight.types.data_set_numeric_range_filter_condition._deserialize_json(
                 data["RangeFilterCondition"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSetNumericFilterCondition) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetNumericFilterCondition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comparison_filter_condition" in value:
         import capo_quicksight.types.data_set_numeric_comparison_filter_condition
 
         out["comparison_filter_condition"] = (
-            capo_quicksight.types.data_set_numeric_comparison_filter_condition.redact_sensitive(
+            capo_quicksight.types.data_set_numeric_comparison_filter_condition._redact_sensitive(
                 value["comparison_filter_condition"]
             )
         )
@@ -84,7 +84,7 @@ def redact_sensitive(value: DataSetNumericFilterCondition) -> dict[str, Any]:
         import capo_quicksight.types.data_set_numeric_range_filter_condition
 
         out["range_filter_condition"] = (
-            capo_quicksight.types.data_set_numeric_range_filter_condition.redact_sensitive(
+            capo_quicksight.types.data_set_numeric_range_filter_condition._redact_sensitive(
                 value["range_filter_condition"]
             )
         )

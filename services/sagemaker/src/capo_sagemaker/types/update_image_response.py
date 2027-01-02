@@ -14,7 +14,7 @@ class UpdateImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateImageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateImageResponse:
     out: UpdateImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImageArn") is not None:
         out["image_arn"] = data["ImageArn"]

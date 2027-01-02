@@ -21,7 +21,7 @@ class EncounterContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncounterContext) -> dict:
+def _serialize_json(value: EncounterContext) -> dict:
     out: dict = {}
     if "unstructured_context" in value:
         out["unstructuredContext"] = value["unstructured_context"]
@@ -29,14 +29,14 @@ def serialize_json(value: EncounterContext) -> dict:
         import capo_connecthealth.types.medical_coding_context
 
         out["medicalCodingContext"] = (
-            capo_connecthealth.types.medical_coding_context.serialize_json(
+            capo_connecthealth.types.medical_coding_context._serialize_json(
                 value["medical_coding_context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EncounterContext) -> dict[str, Any]:
+def _redact_sensitive(value: EncounterContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "unstructured_context" in value:
         out["unstructured_context"] = "*** Sensitive Data Redacted ***"
@@ -44,7 +44,7 @@ def redact_sensitive(value: EncounterContext) -> dict[str, Any]:
         import capo_connecthealth.types.medical_coding_context
 
         out["medical_coding_context"] = (
-            capo_connecthealth.types.medical_coding_context.redact_sensitive(
+            capo_connecthealth.types.medical_coding_context._redact_sensitive(
                 value["medical_coding_context"]
             )
         )

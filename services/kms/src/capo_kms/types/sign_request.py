@@ -29,30 +29,30 @@ class SignRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SignRequest) -> dict:
+def _serialize_aws_json_1_1(value: SignRequest) -> dict:
     out: dict = {}
     out["KeyId"] = value["key_id"]
     import capo_kms.types.plaintext_type
 
-    out["Message"] = capo_kms.types.plaintext_type.serialize_aws_json_1_1(
+    out["Message"] = capo_kms.types.plaintext_type._serialize_aws_json_1_1(
         value["message"]
     )
     if "message_type" in value:
         import capo_kms.types.message_type
 
-        out["MessageType"] = capo_kms.types.message_type.serialize_aws_json_1_1(
+        out["MessageType"] = capo_kms.types.message_type._serialize_aws_json_1_1(
             value["message_type"]
         )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     import capo_kms.types.signing_algorithm_spec
 
     out["SigningAlgorithm"] = (
-        capo_kms.types.signing_algorithm_spec.serialize_aws_json_1_1(
+        capo_kms.types.signing_algorithm_spec._serialize_aws_json_1_1(
             value["signing_algorithm"]
         )
     )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: SignRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SignRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SignRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

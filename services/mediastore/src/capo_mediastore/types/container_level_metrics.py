@@ -9,9 +9,9 @@ ContainerLevelMetrics: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerLevelMetrics) -> str:
+def _serialize_aws_json_1_1(value: ContainerLevelMetrics) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ContainerLevelMetrics:
+def _deserialize_aws_json_1_1(data: str) -> ContainerLevelMetrics:
     return cast(ContainerLevelMetrics, data)

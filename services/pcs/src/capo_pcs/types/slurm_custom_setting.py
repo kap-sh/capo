@@ -11,14 +11,14 @@ class SlurmCustomSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SlurmCustomSetting) -> dict:
+def _serialize_aws_json_1_0(value: SlurmCustomSetting) -> dict:
     out: dict = {}
     out["parameterName"] = value["parameter_name"]
     out["parameterValue"] = value["parameter_value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SlurmCustomSetting:
+def _deserialize_aws_json_1_0(data: dict) -> SlurmCustomSetting:
     out: SlurmCustomSetting = {}  # type: ignore[typeddict-item]
     if data.get("parameterName") is not None:
         out["parameter_name"] = data["parameterName"]

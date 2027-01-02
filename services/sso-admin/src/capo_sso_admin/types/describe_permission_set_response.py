@@ -14,13 +14,13 @@ class DescribePermissionSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePermissionSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePermissionSetResponse:
     out: DescribePermissionSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("PermissionSet") is not None:
         import capo_sso_admin.types.permission_set
 
         out["permission_set"] = (
-            capo_sso_admin.types.permission_set.deserialize_aws_json_1_1(
+            capo_sso_admin.types.permission_set._deserialize_aws_json_1_1(
                 data["PermissionSet"]
             )
         )

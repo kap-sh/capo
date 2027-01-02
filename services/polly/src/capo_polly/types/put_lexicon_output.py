@@ -8,6 +8,6 @@ class PutLexiconOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutLexiconOutput:
+def _deserialize_json(data: dict) -> PutLexiconOutput:
     out: PutLexiconOutput = {}  # type: ignore[typeddict-item]
     return out

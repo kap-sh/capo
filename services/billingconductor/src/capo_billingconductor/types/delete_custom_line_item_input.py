@@ -18,14 +18,14 @@ class DeleteCustomLineItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCustomLineItemInput) -> dict:
+def _serialize_json(value: DeleteCustomLineItemInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "billing_period_range" in value:
         import capo_billingconductor.types.custom_line_item_billing_period_range
 
         out["BillingPeriodRange"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.serialize_json(
+            capo_billingconductor.types.custom_line_item_billing_period_range._serialize_json(
                 value["billing_period_range"]
             )
         )

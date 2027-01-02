@@ -51,7 +51,7 @@ _AgentOutputMessageStream: TypeAlias = (
 AgentOutputMessageStream: TypeAlias = AnyIterator[_AgentOutputMessageStream]
 
 
-def deserialize_event_aws_json_1_0(
+def _deserialize_event_aws_json_1_0(
     message: Message, *, response: zapros.Response
 ) -> _AgentOutputMessageStream:
     headers = message.headers
@@ -75,7 +75,7 @@ def deserialize_event_aws_json_1_0(
             import capo_healthlake.types.text_message_event
 
             return {
-                "TextMessageEvent": capo_healthlake.types.text_message_event.deserialize_event_aws_json_1_0(
+                "TextMessageEvent": capo_healthlake.types.text_message_event._deserialize_event_aws_json_1_0(
                     message
                 )
             }
@@ -83,7 +83,7 @@ def deserialize_event_aws_json_1_0(
             import capo_healthlake.types.progress_event
 
             return {
-                "ProgressEvent": capo_healthlake.types.progress_event.deserialize_event_aws_json_1_0(
+                "ProgressEvent": capo_healthlake.types.progress_event._deserialize_event_aws_json_1_0(
                     message
                 )
             }
@@ -91,7 +91,7 @@ def deserialize_event_aws_json_1_0(
             import capo_healthlake.types.heartbeat_event
 
             return {
-                "HeartbeatEvent": capo_healthlake.types.heartbeat_event.deserialize_event_aws_json_1_0(
+                "HeartbeatEvent": capo_healthlake.types.heartbeat_event._deserialize_event_aws_json_1_0(
                     message
                 )
             }
@@ -99,7 +99,7 @@ def deserialize_event_aws_json_1_0(
             import capo_healthlake.types.error_event
 
             return {
-                "ErrorEvent": capo_healthlake.types.error_event.deserialize_event_aws_json_1_0(
+                "ErrorEvent": capo_healthlake.types.error_event._deserialize_event_aws_json_1_0(
                     message
                 )
             }
@@ -107,7 +107,7 @@ def deserialize_event_aws_json_1_0(
             import capo_healthlake.types.end_of_output_event
 
             return {
-                "EndOfOutputEvent": capo_healthlake.types.end_of_output_event.deserialize_event_aws_json_1_0(
+                "EndOfOutputEvent": capo_healthlake.types.end_of_output_event._deserialize_event_aws_json_1_0(
                     message
                 )
             }

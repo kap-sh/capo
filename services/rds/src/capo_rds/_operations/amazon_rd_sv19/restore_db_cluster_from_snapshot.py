@@ -68,99 +68,99 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterAlreadyExistsFault":
-            raise capo_rds.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_cluster_already_exists_fault.DBClusterAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterParameterGroupNotFound":
-            raise capo_rds.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterQuotaExceededFault":
-            raise capo_rds.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterRoleQuotaExceeded":
-            raise capo_rds.errors.db_cluster_role_quota_exceeded_fault.DBClusterRoleQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_cluster_role_quota_exceeded_fault.DBClusterRoleQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterSnapshotNotFoundFault":
-            raise capo_rds.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSnapshotNotFound":
-            raise capo_rds.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault.from_query(
+            raise capo_rds.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupDoesNotCoverEnoughAZs":
-            raise capo_rds.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs.from_query(
+            raise capo_rds.errors.db_subnet_group_does_not_cover_enough_a_zs.DBSubnetGroupDoesNotCoverEnoughAZs._from_query(
                 error_el, message, response=response
             )
         case "DBSubnetGroupNotFoundFault":
-            raise capo_rds.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DomainNotFoundFault":
-            raise capo_rds.errors.domain_not_found_fault.DomainNotFoundFault.from_query(
+            raise capo_rds.errors.domain_not_found_fault.DomainNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientDBClusterCapacityFault":
-            raise capo_rds.errors.insufficient_db_cluster_capacity_fault.InsufficientDBClusterCapacityFault.from_query(
+            raise capo_rds.errors.insufficient_db_cluster_capacity_fault.InsufficientDBClusterCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientDBInstanceCapacity":
-            raise capo_rds.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault.from_query(
+            raise capo_rds.errors.insufficient_db_instance_capacity_fault.InsufficientDBInstanceCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InsufficientStorageClusterCapacity":
-            raise capo_rds.errors.insufficient_storage_cluster_capacity_fault.InsufficientStorageClusterCapacityFault.from_query(
+            raise capo_rds.errors.insufficient_storage_cluster_capacity_fault.InsufficientStorageClusterCapacityFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterSnapshotStateFault":
-            raise capo_rds.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_snapshot_state_fault.InvalidDBClusterSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSnapshotState":
-            raise capo_rds.errors.invalid_db_snapshot_state_fault.InvalidDBSnapshotStateFault.from_query(
+            raise capo_rds.errors.invalid_db_snapshot_state_fault.InvalidDBSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidRestoreFault":
-            raise capo_rds.errors.invalid_restore_fault.InvalidRestoreFault.from_query(
+            raise capo_rds.errors.invalid_restore_fault.InvalidRestoreFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSubnet":
-            raise capo_rds.errors.invalid_subnet.InvalidSubnet.from_query(
+            raise capo_rds.errors.invalid_subnet.InvalidSubnet._from_query(
                 error_el, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_query(
+            raise capo_rds.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_query(
                 error_el, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_query(
+            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_query(
                 error_el, message, response=response
             )
         case "NetworkTypeNotSupported":
-            raise capo_rds.errors.network_type_not_supported.NetworkTypeNotSupported.from_query(
+            raise capo_rds.errors.network_type_not_supported.NetworkTypeNotSupported._from_query(
                 error_el, message, response=response
             )
         case "OptionGroupNotFoundFault":
-            raise capo_rds.errors.option_group_not_found_fault.OptionGroupNotFoundFault.from_query(
+            raise capo_rds.errors.option_group_not_found_fault.OptionGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "StorageQuotaExceeded":
-            raise capo_rds.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault.from_query(
+            raise capo_rds.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "StorageTypeNotSupported":
-            raise capo_rds.errors.storage_type_not_supported_fault.StorageTypeNotSupportedFault.from_query(
+            raise capo_rds.errors.storage_type_not_supported_fault.StorageTypeNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case "VpcEncryptionControlViolationException":
-            raise capo_rds.errors.vpc_encryption_control_violation_exception.VpcEncryptionControlViolationException.from_query(
+            raise capo_rds.errors.vpc_encryption_control_violation_exception.VpcEncryptionControlViolationException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -172,7 +172,7 @@ def handle_response(
 ) -> capo_rds.types.restore_db_cluster_from_snapshot_result.RestoreDBClusterFromSnapshotResult:
     root = fromstring(response.read())
     result = root.find("RestoreDBClusterFromSnapshotResult")
-    out: capo_rds.types.restore_db_cluster_from_snapshot_result.RestoreDBClusterFromSnapshotResult = capo_rds.types.restore_db_cluster_from_snapshot_result.deserialize_query(
+    out: capo_rds.types.restore_db_cluster_from_snapshot_result.RestoreDBClusterFromSnapshotResult = capo_rds.types.restore_db_cluster_from_snapshot_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -183,7 +183,7 @@ async def async_handle_response(
 ) -> capo_rds.types.restore_db_cluster_from_snapshot_result.RestoreDBClusterFromSnapshotResult:
     root = fromstring(await response.aread())
     result = root.find("RestoreDBClusterFromSnapshotResult")
-    out: capo_rds.types.restore_db_cluster_from_snapshot_result.RestoreDBClusterFromSnapshotResult = capo_rds.types.restore_db_cluster_from_snapshot_result.deserialize_query(
+    out: capo_rds.types.restore_db_cluster_from_snapshot_result.RestoreDBClusterFromSnapshotResult = capo_rds.types.restore_db_cluster_from_snapshot_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -235,7 +235,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RestoreDBClusterFromSnapshot"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.restore_db_cluster_from_snapshot_message.serialize_query(
+    capo_rds.types.restore_db_cluster_from_snapshot_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

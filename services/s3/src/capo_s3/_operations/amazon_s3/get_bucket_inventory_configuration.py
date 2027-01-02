@@ -45,7 +45,7 @@ def handle_response(
     out: capo_s3.types.get_bucket_inventory_configuration_output.GetBucketInventoryConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["inventory_configuration"] = (
-            capo_s3.types.inventory_configuration.deserialize_xml(fromstring(payload))
+            capo_s3.types.inventory_configuration._deserialize_xml(fromstring(payload))
         )
     return out
 
@@ -57,7 +57,7 @@ async def async_handle_response(
     out: capo_s3.types.get_bucket_inventory_configuration_output.GetBucketInventoryConfigurationOutput = {}  # type: ignore[typeddict-item]
     if payload:
         out["inventory_configuration"] = (
-            capo_s3.types.inventory_configuration.deserialize_xml(fromstring(payload))
+            capo_s3.types.inventory_configuration._deserialize_xml(fromstring(payload))
         )
     return out
 

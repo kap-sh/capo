@@ -52,27 +52,27 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "CachePolicyInUse":
-            raise capo_cloudfront.errors.cache_policy_in_use.CachePolicyInUse.from_xml(
+            raise capo_cloudfront.errors.cache_policy_in_use.CachePolicyInUse._from_xml(
                 error_el, message, response=response
             )
         case "IllegalDelete":
-            raise capo_cloudfront.errors.illegal_delete.IllegalDelete.from_xml(
+            raise capo_cloudfront.errors.illegal_delete.IllegalDelete._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchCachePolicy":
-            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy.from_xml(
+            raise capo_cloudfront.errors.no_such_cache_policy.NoSuchCachePolicy._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case _:

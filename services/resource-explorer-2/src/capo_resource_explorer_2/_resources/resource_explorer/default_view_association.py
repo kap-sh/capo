@@ -65,7 +65,7 @@ class DefaultViewAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateDefaultView")
         )
         input_: capo_resource_explorer_2.types.associate_default_view_input.AssociateDefaultViewInput = {
@@ -120,7 +120,7 @@ class AsyncDefaultViewAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateDefaultView")
         )
         input_: capo_resource_explorer_2.types.associate_default_view_input.AssociateDefaultViewInput = {

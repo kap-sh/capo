@@ -11,12 +11,12 @@ ScheduledAuditMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScheduledAuditMetadataList:
+def _deserialize_json(data: list) -> ScheduledAuditMetadataList:
     import capo_iot.types.scheduled_audit_metadata
 
     out: ScheduledAuditMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.scheduled_audit_metadata.deserialize_json(item))
+        out.append(capo_iot.types.scheduled_audit_metadata._deserialize_json(item))
     return out

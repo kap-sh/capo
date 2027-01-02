@@ -14,7 +14,7 @@ class DescribeWhatIfForecastExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWhatIfForecastExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWhatIfForecastExportRequest) -> dict:
     out: dict = {}
     out["WhatIfForecastExportArn"] = value["what_if_forecast_export_arn"]
     return out

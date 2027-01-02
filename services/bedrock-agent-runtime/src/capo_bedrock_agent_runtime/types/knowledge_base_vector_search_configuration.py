@@ -33,14 +33,14 @@ class KnowledgeBaseVectorSearchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseVectorSearchConfiguration) -> dict:
+def _serialize_json(value: KnowledgeBaseVectorSearchConfiguration) -> dict:
     out: dict = {}
     out["numberOfResults"] = value.get("number_of_results", 5)
     if "override_search_type" in value:
         import capo_bedrock_agent_runtime.types.search_type
 
         out["overrideSearchType"] = (
-            capo_bedrock_agent_runtime.types.search_type.serialize_json(
+            capo_bedrock_agent_runtime.types.search_type._serialize_json(
                 value["override_search_type"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: KnowledgeBaseVectorSearchConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.retrieval_filter
 
         out["filter"] = (
-            capo_bedrock_agent_runtime.types.retrieval_filter.serialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_filter._serialize_json(
                 value["filter"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: KnowledgeBaseVectorSearchConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.vector_search_reranking_configuration
 
         out["rerankingConfiguration"] = (
-            capo_bedrock_agent_runtime.types.vector_search_reranking_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.vector_search_reranking_configuration._serialize_json(
                 value["reranking_configuration"]
             )
         )
@@ -64,14 +64,14 @@ def serialize_json(value: KnowledgeBaseVectorSearchConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.implicit_filter_configuration
 
         out["implicitFilterConfiguration"] = (
-            capo_bedrock_agent_runtime.types.implicit_filter_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.implicit_filter_configuration._serialize_json(
                 value["implicit_filter_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseVectorSearchConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseVectorSearchConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:
         out["filter"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: KnowledgeBaseVectorSearchConfiguration) -> dict[str,
         import capo_bedrock_agent_runtime.types.vector_search_reranking_configuration
 
         out["reranking_configuration"] = (
-            capo_bedrock_agent_runtime.types.vector_search_reranking_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.vector_search_reranking_configuration._redact_sensitive(
                 value["reranking_configuration"]
             )
         )
@@ -87,7 +87,7 @@ def redact_sensitive(value: KnowledgeBaseVectorSearchConfiguration) -> dict[str,
         import capo_bedrock_agent_runtime.types.implicit_filter_configuration
 
         out["implicit_filter_configuration"] = (
-            capo_bedrock_agent_runtime.types.implicit_filter_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.implicit_filter_configuration._redact_sensitive(
                 value["implicit_filter_configuration"]
             )
         )

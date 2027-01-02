@@ -21,13 +21,13 @@ class AcmMetadataCertificateOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificateOptions:
+def _deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificateOptions:
     out: AcmMetadataCertificateOptions = {}  # type: ignore[typeddict-item]
     if data.get("Export") is not None:
         import capo_acm.types.acm_metadata_certificate_export
 
         out["export"] = (
-            capo_acm.types.acm_metadata_certificate_export.deserialize_aws_json_1_1(
+            capo_acm.types.acm_metadata_certificate_export._deserialize_aws_json_1_1(
                 data["Export"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcmMetadataCertificateOptions:
         import capo_acm.types.acm_metadata_validation_method
 
         out["validation_method"] = (
-            capo_acm.types.acm_metadata_validation_method.deserialize_aws_json_1_1(
+            capo_acm.types.acm_metadata_validation_method._deserialize_aws_json_1_1(
                 data["ValidationMethod"]
             )
         )

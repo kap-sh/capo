@@ -21,13 +21,13 @@ class TrafficSplitOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrafficSplitOptions:
+def _deserialize_json(data: dict) -> TrafficSplitOptions:
     out: TrafficSplitOptions = {}  # type: ignore[typeddict-item]
     if data.get("Current") is not None:
         import capo_elasticsearch_service.types.traffic_percents
 
         out["current"] = (
-            capo_elasticsearch_service.types.traffic_percents.deserialize_json(
+            capo_elasticsearch_service.types.traffic_percents._deserialize_json(
                 data["Current"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> TrafficSplitOptions:
         import capo_elasticsearch_service.types.traffic_percents
 
         out["target"] = (
-            capo_elasticsearch_service.types.traffic_percents.deserialize_json(
+            capo_elasticsearch_service.types.traffic_percents._deserialize_json(
                 data["Target"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> TrafficSplitOptions:
         import capo_elasticsearch_service.types.traffic_split_status
 
         out["status"] = (
-            capo_elasticsearch_service.types.traffic_split_status.deserialize_json(
+            capo_elasticsearch_service.types.traffic_split_status._deserialize_json(
                 data["Status"]
             )
         )

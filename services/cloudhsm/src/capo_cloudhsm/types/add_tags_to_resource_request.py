@@ -17,12 +17,12 @@ class AddTagsToResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsToResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsToResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_cloudhsm.types.tag_list
 
-    out["TagList"] = capo_cloudhsm.types.tag_list.serialize_aws_json_1_1(
+    out["TagList"] = capo_cloudhsm.types.tag_list._serialize_aws_json_1_1(
         value["tag_list"]
     )
     return out

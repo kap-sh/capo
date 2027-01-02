@@ -22,7 +22,7 @@ class GetAssetTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAssetTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetAssetTypeResponse:
     out: GetAssetTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetAssetTypeResponse:
         import capo_glue.types.asset_type_form_output_map
 
         out["forms"] = (
-            capo_glue.types.asset_type_form_output_map.deserialize_aws_json_1_1(
+            capo_glue.types.asset_type_form_output_map._deserialize_aws_json_1_1(
                 data["Forms"]
             )
         )

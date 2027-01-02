@@ -16,13 +16,13 @@ class AnomalyDetectorStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnomalyDetectorStatus:
+def _deserialize_json(data: dict) -> AnomalyDetectorStatus:
     out: AnomalyDetectorStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         import capo_amp.types.anomaly_detector_status_code
 
         out["status_code"] = (
-            capo_amp.types.anomaly_detector_status_code.deserialize_json(
+            capo_amp.types.anomaly_detector_status_code._deserialize_json(
                 data["statusCode"]
             )
         )

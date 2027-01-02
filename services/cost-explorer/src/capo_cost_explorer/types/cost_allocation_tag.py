@@ -31,7 +31,7 @@ class CostAllocationTag(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostAllocationTag:
+def _deserialize_aws_json_1_1(data: dict) -> CostAllocationTag:
     out: CostAllocationTag = {}  # type: ignore[typeddict-item]
     if data.get("TagKey") is not None:
         out["tag_key"] = data["TagKey"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostAllocationTag:
         import capo_cost_explorer.types.cost_allocation_tag_type
 
         out["type"] = (
-            capo_cost_explorer.types.cost_allocation_tag_type.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_allocation_tag_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> CostAllocationTag:
         import capo_cost_explorer.types.cost_allocation_tag_status
 
         out["status"] = (
-            capo_cost_explorer.types.cost_allocation_tag_status.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_allocation_tag_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

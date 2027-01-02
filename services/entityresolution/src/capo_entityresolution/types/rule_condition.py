@@ -11,14 +11,14 @@ class RuleCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleCondition) -> dict:
+def _serialize_json(value: RuleCondition) -> dict:
     out: dict = {}
     out["ruleName"] = value["rule_name"]
     out["condition"] = value["condition"]
     return out
 
 
-def deserialize_json(data: dict) -> RuleCondition:
+def _deserialize_json(data: dict) -> RuleCondition:
     out: RuleCondition = {}  # type: ignore[typeddict-item]
     if data.get("ruleName") is not None:
         out["rule_name"] = data["ruleName"]

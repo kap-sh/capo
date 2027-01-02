@@ -45,7 +45,7 @@ class GetNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
+def _deserialize_json(data: dict) -> GetNetworkConnectorResponse:
     out: GetNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkConnectorName") is not None:
         out["network_connector_name"] = data["NetworkConnectorName"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
     if data.get("SubnetIds") is not None:
         import capo_amplifygen3.types.subnet_id_list
 
-        out["subnet_ids"] = capo_amplifygen3.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_amplifygen3.types.subnet_id_list._deserialize_json(
             data["SubnetIds"]
         )
     else:
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
         import capo_amplifygen3.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_amplifygen3.types.security_group_id_list.deserialize_json(
+            capo_amplifygen3.types.security_group_id_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
         import capo_amplifygen3.types.network_connector_status
 
         out["status"] = (
-            capo_amplifygen3.types.network_connector_status.deserialize_json(
+            capo_amplifygen3.types.network_connector_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetNetworkConnectorResponse:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

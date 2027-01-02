@@ -21,7 +21,7 @@ class TransactionCanceledException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TransactionCanceledException_:
+def _deserialize_aws_json_1_0(data: dict) -> TransactionCanceledException_:
     out: TransactionCanceledException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> TransactionCanceledException_:
         import capo_dynamodb.types.cancellation_reason_list
 
         out["cancellation_reasons"] = (
-            capo_dynamodb.types.cancellation_reason_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.cancellation_reason_list._deserialize_aws_json_1_0(
                 data["CancellationReasons"]
             )
         )
@@ -59,7 +59,7 @@ class TransactionCanceledException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "TransactionCanceledException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

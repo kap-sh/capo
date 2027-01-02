@@ -49,7 +49,7 @@ class InstanceProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
     out: InstanceProfile = {}  # type: ignore[typeddict-item]
     if data.get("InstanceProfileArn") is not None:
         out["instance_profile_arn"] = data["InstanceProfileArn"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["instance_profile_creation_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["InstanceProfileCreationTime"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> InstanceProfile:
         import capo_database_migration_service.types.string_list
 
         out["vpc_security_groups"] = (
-            capo_database_migration_service.types.string_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.string_list._deserialize_aws_json_1_1(
                 data["VpcSecurityGroups"]
             )
         )

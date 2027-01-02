@@ -34,13 +34,13 @@ class AutomatedAbrRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedAbrRule) -> dict:
+def _serialize_json(value: AutomatedAbrRule) -> dict:
     out: dict = {}
     if "allowed_renditions" in value:
         import capo_mediaconvert.types.__list_of_allowed_rendition_size
 
         out["allowedRenditions"] = (
-            capo_mediaconvert.types.__list_of_allowed_rendition_size.serialize_json(
+            capo_mediaconvert.types.__list_of_allowed_rendition_size._serialize_json(
                 value["allowed_renditions"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: AutomatedAbrRule) -> dict:
         import capo_mediaconvert.types.__list_of_force_include_rendition_size
 
         out["forceIncludeRenditions"] = (
-            capo_mediaconvert.types.__list_of_force_include_rendition_size.serialize_json(
+            capo_mediaconvert.types.__list_of_force_include_rendition_size._serialize_json(
                 value["force_include_renditions"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: AutomatedAbrRule) -> dict:
         import capo_mediaconvert.types.min_bottom_rendition_size
 
         out["minBottomRenditionSize"] = (
-            capo_mediaconvert.types.min_bottom_rendition_size.serialize_json(
+            capo_mediaconvert.types.min_bottom_rendition_size._serialize_json(
                 value["min_bottom_rendition_size"]
             )
         )
@@ -64,24 +64,24 @@ def serialize_json(value: AutomatedAbrRule) -> dict:
         import capo_mediaconvert.types.min_top_rendition_size
 
         out["minTopRenditionSize"] = (
-            capo_mediaconvert.types.min_top_rendition_size.serialize_json(
+            capo_mediaconvert.types.min_top_rendition_size._serialize_json(
                 value["min_top_rendition_size"]
             )
         )
     if "type" in value:
         import capo_mediaconvert.types.rule_type
 
-        out["type"] = capo_mediaconvert.types.rule_type.serialize_json(value["type"])
+        out["type"] = capo_mediaconvert.types.rule_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedAbrRule:
+def _deserialize_json(data: dict) -> AutomatedAbrRule:
     out: AutomatedAbrRule = {}  # type: ignore[typeddict-item]
     if data.get("allowedRenditions") is not None:
         import capo_mediaconvert.types.__list_of_allowed_rendition_size
 
         out["allowed_renditions"] = (
-            capo_mediaconvert.types.__list_of_allowed_rendition_size.deserialize_json(
+            capo_mediaconvert.types.__list_of_allowed_rendition_size._deserialize_json(
                 data["allowedRenditions"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> AutomatedAbrRule:
         import capo_mediaconvert.types.__list_of_force_include_rendition_size
 
         out["force_include_renditions"] = (
-            capo_mediaconvert.types.__list_of_force_include_rendition_size.deserialize_json(
+            capo_mediaconvert.types.__list_of_force_include_rendition_size._deserialize_json(
                 data["forceIncludeRenditions"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> AutomatedAbrRule:
         import capo_mediaconvert.types.min_bottom_rendition_size
 
         out["min_bottom_rendition_size"] = (
-            capo_mediaconvert.types.min_bottom_rendition_size.deserialize_json(
+            capo_mediaconvert.types.min_bottom_rendition_size._deserialize_json(
                 data["minBottomRenditionSize"]
             )
         )
@@ -105,12 +105,12 @@ def deserialize_json(data: dict) -> AutomatedAbrRule:
         import capo_mediaconvert.types.min_top_rendition_size
 
         out["min_top_rendition_size"] = (
-            capo_mediaconvert.types.min_top_rendition_size.deserialize_json(
+            capo_mediaconvert.types.min_top_rendition_size._deserialize_json(
                 data["minTopRenditionSize"]
             )
         )
     if data.get("type") is not None:
         import capo_mediaconvert.types.rule_type
 
-        out["type"] = capo_mediaconvert.types.rule_type.deserialize_json(data["type"])
+        out["type"] = capo_mediaconvert.types.rule_type._deserialize_json(data["type"])
     return out

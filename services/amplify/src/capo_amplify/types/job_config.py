@@ -14,23 +14,23 @@ class JobConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobConfig) -> dict:
+def _serialize_json(value: JobConfig) -> dict:
     out: dict = {}
     import capo_amplify.types.build_compute_type
 
-    out["buildComputeType"] = capo_amplify.types.build_compute_type.serialize_json(
+    out["buildComputeType"] = capo_amplify.types.build_compute_type._serialize_json(
         value["build_compute_type"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> JobConfig:
+def _deserialize_json(data: dict) -> JobConfig:
     out: JobConfig = {}  # type: ignore[typeddict-item]
     if data.get("buildComputeType") is not None:
         import capo_amplify.types.build_compute_type
 
         out["build_compute_type"] = (
-            capo_amplify.types.build_compute_type.deserialize_json(
+            capo_amplify.types.build_compute_type._deserialize_json(
                 data["buildComputeType"]
             )
         )

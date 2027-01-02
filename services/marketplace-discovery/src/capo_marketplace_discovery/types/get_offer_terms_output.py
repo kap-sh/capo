@@ -20,7 +20,7 @@ class GetOfferTermsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetOfferTermsOutput:
+def _deserialize_json(data: dict) -> GetOfferTermsOutput:
     out: GetOfferTermsOutput = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:
         out["locale"] = data["locale"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> GetOfferTermsOutput:
         import capo_marketplace_discovery.types.offer_terms_list
 
         out["offer_terms"] = (
-            capo_marketplace_discovery.types.offer_terms_list.deserialize_json(
+            capo_marketplace_discovery.types.offer_terms_list._deserialize_json(
                 data["offerTerms"]
             )
         )

@@ -6,9 +6,9 @@ InvocationType: TypeAlias = Literal["ASYNC",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationType) -> str:
+def _serialize_json(value: InvocationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InvocationType:
+def _deserialize_json(data: str) -> InvocationType:
     return cast(InvocationType, data)

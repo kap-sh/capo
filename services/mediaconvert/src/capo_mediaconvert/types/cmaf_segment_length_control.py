@@ -11,9 +11,9 @@ CmafSegmentLengthControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafSegmentLengthControl) -> str:
+def _serialize_json(value: CmafSegmentLengthControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafSegmentLengthControl:
+def _deserialize_json(data: str) -> CmafSegmentLengthControl:
     return cast(CmafSegmentLengthControl, data)

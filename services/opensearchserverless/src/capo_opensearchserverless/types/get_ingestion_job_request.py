@@ -17,7 +17,7 @@ class GetIngestionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetIngestionJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetIngestionJobRequest) -> dict:
     out: dict = {}
     out["collectionId"] = value["collection_id"]
     out["ingestionJobId"] = value["ingestion_job_id"]

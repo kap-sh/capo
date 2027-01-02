@@ -23,13 +23,13 @@ class WindowsAuditLogCreateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WindowsAuditLogCreateConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: WindowsAuditLogCreateConfiguration) -> dict:
     out: dict = {}
     if "file_access_audit_log_level" in value:
         import capo_fsx.types.windows_access_audit_log_level
 
         out["FileAccessAuditLogLevel"] = (
-            capo_fsx.types.windows_access_audit_log_level.serialize_aws_json_1_1(
+            capo_fsx.types.windows_access_audit_log_level._serialize_aws_json_1_1(
                 value["file_access_audit_log_level"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: WindowsAuditLogCreateConfiguration) -> dict:
         import capo_fsx.types.windows_access_audit_log_level
 
         out["FileShareAccessAuditLogLevel"] = (
-            capo_fsx.types.windows_access_audit_log_level.serialize_aws_json_1_1(
+            capo_fsx.types.windows_access_audit_log_level._serialize_aws_json_1_1(
                 value["file_share_access_audit_log_level"]
             )
         )

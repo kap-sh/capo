@@ -14,9 +14,9 @@ NetworkConnectorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectorStatus) -> str:
+def _serialize_json(value: NetworkConnectorStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NetworkConnectorStatus:
+def _deserialize_json(data: str) -> NetworkConnectorStatus:
     return cast(NetworkConnectorStatus, data)

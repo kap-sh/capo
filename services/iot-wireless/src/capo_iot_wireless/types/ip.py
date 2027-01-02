@@ -14,7 +14,7 @@ class Ip(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ip) -> dict:
+def _serialize_json(value: Ip) -> dict:
     out: dict = {}
     out["IpAddress"] = value["ip_address"]
     return out

@@ -22,13 +22,15 @@ class IdFormat(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IdFormat:
+def _deserialize_ec2_query(el: Element) -> IdFormat:
     out: IdFormat = {}  # type: ignore[typeddict-item]
     child_deadline = el.find("deadline")
     if child_deadline is not None:
         import capo_ec2.types.date_time
 
-        out["deadline"] = capo_ec2.types.date_time.deserialize_ec2_query(child_deadline)
+        out["deadline"] = capo_ec2.types.date_time._deserialize_ec2_query(
+            child_deadline
+        )
     child_resource = el.find("resource")
     if child_resource is not None:
         out["resource"] = str(child_resource.text or "")

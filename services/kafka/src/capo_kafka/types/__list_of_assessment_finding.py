@@ -11,12 +11,12 @@ __listOfAssessmentFinding: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfAssessmentFinding:
+def _deserialize_json(data: list) -> __listOfAssessmentFinding:
     import capo_kafka.types.assessment_finding
 
     out: __listOfAssessmentFinding = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.assessment_finding.deserialize_json(item))
+        out.append(capo_kafka.types.assessment_finding._deserialize_json(item))
     return out

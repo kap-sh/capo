@@ -26,13 +26,13 @@ class HarvestedManifests(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarvestedManifests) -> dict:
+def _serialize_json(value: HarvestedManifests) -> dict:
     out: dict = {}
     if "hls_manifests" in value:
         import capo_mediapackagev2.types.harvested_hls_manifests_list
 
         out["HlsManifests"] = (
-            capo_mediapackagev2.types.harvested_hls_manifests_list.serialize_json(
+            capo_mediapackagev2.types.harvested_hls_manifests_list._serialize_json(
                 value["hls_manifests"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: HarvestedManifests) -> dict:
         import capo_mediapackagev2.types.harvested_dash_manifests_list
 
         out["DashManifests"] = (
-            capo_mediapackagev2.types.harvested_dash_manifests_list.serialize_json(
+            capo_mediapackagev2.types.harvested_dash_manifests_list._serialize_json(
                 value["dash_manifests"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: HarvestedManifests) -> dict:
         import capo_mediapackagev2.types.harvested_low_latency_hls_manifests_list
 
         out["LowLatencyHlsManifests"] = (
-            capo_mediapackagev2.types.harvested_low_latency_hls_manifests_list.serialize_json(
+            capo_mediapackagev2.types.harvested_low_latency_hls_manifests_list._serialize_json(
                 value["low_latency_hls_manifests"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HarvestedManifests:
+def _deserialize_json(data: dict) -> HarvestedManifests:
     out: HarvestedManifests = {}  # type: ignore[typeddict-item]
     if data.get("HlsManifests") is not None:
         import capo_mediapackagev2.types.harvested_hls_manifests_list
 
         out["hls_manifests"] = (
-            capo_mediapackagev2.types.harvested_hls_manifests_list.deserialize_json(
+            capo_mediapackagev2.types.harvested_hls_manifests_list._deserialize_json(
                 data["HlsManifests"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> HarvestedManifests:
         import capo_mediapackagev2.types.harvested_dash_manifests_list
 
         out["dash_manifests"] = (
-            capo_mediapackagev2.types.harvested_dash_manifests_list.deserialize_json(
+            capo_mediapackagev2.types.harvested_dash_manifests_list._deserialize_json(
                 data["DashManifests"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> HarvestedManifests:
         import capo_mediapackagev2.types.harvested_low_latency_hls_manifests_list
 
         out["low_latency_hls_manifests"] = (
-            capo_mediapackagev2.types.harvested_low_latency_hls_manifests_list.deserialize_json(
+            capo_mediapackagev2.types.harvested_low_latency_hls_manifests_list._deserialize_json(
                 data["LowLatencyHlsManifests"]
             )
         )

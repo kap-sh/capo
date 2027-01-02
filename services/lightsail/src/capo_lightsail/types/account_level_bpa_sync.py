@@ -25,27 +25,27 @@ class AccountLevelBpaSync(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountLevelBpaSync:
+def _deserialize_aws_json_1_1(data: dict) -> AccountLevelBpaSync:
     out: AccountLevelBpaSync = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_lightsail.types.account_level_bpa_sync_status
 
         out["status"] = (
-            capo_lightsail.types.account_level_bpa_sync_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.account_level_bpa_sync_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("lastSyncedAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["last_synced_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["last_synced_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["lastSyncedAt"]
         )
     if data.get("message") is not None:
         import capo_lightsail.types.bpa_status_message
 
         out["message"] = (
-            capo_lightsail.types.bpa_status_message.deserialize_aws_json_1_1(
+            capo_lightsail.types.bpa_status_message._deserialize_aws_json_1_1(
                 data["message"]
             )
         )

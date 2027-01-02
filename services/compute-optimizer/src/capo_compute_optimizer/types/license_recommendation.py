@@ -48,7 +48,7 @@ class LicenseRecommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendation:
+def _deserialize_aws_json_1_0(data: dict) -> LicenseRecommendation:
     out: LicenseRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.license_configuration
 
         out["current_license_configuration"] = (
-            capo_compute_optimizer.types.license_configuration.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_configuration._deserialize_aws_json_1_0(
                 data["currentLicenseConfiguration"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_aws_json_1_0(
                 data["lastRefreshTimestamp"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.license_finding
 
         out["finding"] = (
-            capo_compute_optimizer.types.license_finding.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_finding._deserialize_aws_json_1_0(
                 data["finding"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.license_finding_reason_codes
 
         out["finding_reason_codes"] = (
-            capo_compute_optimizer.types.license_finding_reason_codes.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_finding_reason_codes._deserialize_aws_json_1_0(
                 data["findingReasonCodes"]
             )
         )
@@ -94,21 +94,21 @@ def deserialize_aws_json_1_0(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.license_recommendation_options
 
         out["license_recommendation_options"] = (
-            capo_compute_optimizer.types.license_recommendation_options.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.license_recommendation_options._deserialize_aws_json_1_0(
                 data["licenseRecommendationOptions"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_aws_json_1_0(
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_aws_json_1_0(
             data["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LicenseRecommendation:
+def _deserialize_cbor(data: dict) -> LicenseRecommendation:
     out: LicenseRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.license_configuration
 
         out["current_license_configuration"] = (
-            capo_compute_optimizer.types.license_configuration.deserialize_cbor(
+            capo_compute_optimizer.types.license_configuration._deserialize_cbor(
                 data["currentLicenseConfiguration"]
             )
         )
@@ -130,21 +130,21 @@ def deserialize_cbor(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.last_refresh_timestamp
 
         out["last_refresh_timestamp"] = (
-            capo_compute_optimizer.types.last_refresh_timestamp.deserialize_cbor(
+            capo_compute_optimizer.types.last_refresh_timestamp._deserialize_cbor(
                 data["lastRefreshTimestamp"]
             )
         )
     if data.get("finding") is not None:
         import capo_compute_optimizer.types.license_finding
 
-        out["finding"] = capo_compute_optimizer.types.license_finding.deserialize_cbor(
+        out["finding"] = capo_compute_optimizer.types.license_finding._deserialize_cbor(
             data["finding"]
         )
     if data.get("findingReasonCodes") is not None:
         import capo_compute_optimizer.types.license_finding_reason_codes
 
         out["finding_reason_codes"] = (
-            capo_compute_optimizer.types.license_finding_reason_codes.deserialize_cbor(
+            capo_compute_optimizer.types.license_finding_reason_codes._deserialize_cbor(
                 data["findingReasonCodes"]
             )
         )
@@ -152,12 +152,12 @@ def deserialize_cbor(data: dict) -> LicenseRecommendation:
         import capo_compute_optimizer.types.license_recommendation_options
 
         out["license_recommendation_options"] = (
-            capo_compute_optimizer.types.license_recommendation_options.deserialize_cbor(
+            capo_compute_optimizer.types.license_recommendation_options._deserialize_cbor(
                 data["licenseRecommendationOptions"]
             )
         )
     if data.get("tags") is not None:
         import capo_compute_optimizer.types.tags
 
-        out["tags"] = capo_compute_optimizer.types.tags.deserialize_cbor(data["tags"])
+        out["tags"] = capo_compute_optimizer.types.tags._deserialize_cbor(data["tags"])
     return out

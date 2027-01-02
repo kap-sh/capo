@@ -14,14 +14,14 @@ class DeleteKeyspaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteKeyspaceRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteKeyspaceRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteKeyspaceRequest) -> dict:
+def _serialize_cbor(value: DeleteKeyspaceRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     return out

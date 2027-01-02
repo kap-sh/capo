@@ -16,7 +16,7 @@ class TimestampValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimestampValue) -> dict:
+def _serialize_json(value: TimestampValue) -> dict:
     out: dict = {}
     if "time_in_millis" in value:
         out["timeInMillis"] = value["time_in_millis"]

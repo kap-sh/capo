@@ -19,25 +19,25 @@ class BatchEvaluateGeofencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchEvaluateGeofencesRequest) -> dict:
+def _serialize_json(value: BatchEvaluateGeofencesRequest) -> dict:
     out: dict = {}
     import capo_location.types.device_position_update_list
 
     out["DevicePositionUpdates"] = (
-        capo_location.types.device_position_update_list.serialize_json(
+        capo_location.types.device_position_update_list._serialize_json(
             value["device_position_updates"]
         )
     )
     return out
 
 
-def redact_sensitive(value: BatchEvaluateGeofencesRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchEvaluateGeofencesRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device_position_updates" in value:
         import capo_location.types.device_position_update_list
 
         out["device_position_updates"] = (
-            capo_location.types.device_position_update_list.redact_sensitive(
+            capo_location.types.device_position_update_list._redact_sensitive(
                 value["device_position_updates"]
             )
         )

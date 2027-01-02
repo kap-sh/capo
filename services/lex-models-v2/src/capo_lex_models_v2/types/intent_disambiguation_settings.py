@@ -24,7 +24,7 @@ class IntentDisambiguationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentDisambiguationSettings) -> dict:
+def _serialize_json(value: IntentDisambiguationSettings) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "max_disambiguation_intents" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: IntentDisambiguationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IntentDisambiguationSettings:
+def _deserialize_json(data: dict) -> IntentDisambiguationSettings:
     out: IntentDisambiguationSettings = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

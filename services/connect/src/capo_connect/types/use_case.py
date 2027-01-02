@@ -20,7 +20,7 @@ class UseCase(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UseCase:
+def _deserialize_json(data: dict) -> UseCase:
     out: UseCase = {}  # type: ignore[typeddict-item]
     if data.get("UseCaseId") is not None:
         out["use_case_id"] = data["UseCaseId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> UseCase:
     if data.get("UseCaseType") is not None:
         import capo_connect.types.use_case_type
 
-        out["use_case_type"] = capo_connect.types.use_case_type.deserialize_json(
+        out["use_case_type"] = capo_connect.types.use_case_type._deserialize_json(
             data["UseCaseType"]
         )
     return out

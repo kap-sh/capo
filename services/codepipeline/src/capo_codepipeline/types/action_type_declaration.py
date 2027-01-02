@@ -46,33 +46,33 @@ class ActionTypeDeclaration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeDeclaration) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypeDeclaration) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_codepipeline.types.action_type_executor
 
     out["executor"] = (
-        capo_codepipeline.types.action_type_executor.serialize_aws_json_1_1(
+        capo_codepipeline.types.action_type_executor._serialize_aws_json_1_1(
             value["executor"]
         )
     )
     import capo_codepipeline.types.action_type_identifier
 
-    out["id"] = capo_codepipeline.types.action_type_identifier.serialize_aws_json_1_1(
+    out["id"] = capo_codepipeline.types.action_type_identifier._serialize_aws_json_1_1(
         value["id"]
     )
     import capo_codepipeline.types.action_type_artifact_details
 
     out["inputArtifactDetails"] = (
-        capo_codepipeline.types.action_type_artifact_details.serialize_aws_json_1_1(
+        capo_codepipeline.types.action_type_artifact_details._serialize_aws_json_1_1(
             value["input_artifact_details"]
         )
     )
     import capo_codepipeline.types.action_type_artifact_details
 
     out["outputArtifactDetails"] = (
-        capo_codepipeline.types.action_type_artifact_details.serialize_aws_json_1_1(
+        capo_codepipeline.types.action_type_artifact_details._serialize_aws_json_1_1(
             value["output_artifact_details"]
         )
     )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: ActionTypeDeclaration) -> dict:
         import capo_codepipeline.types.action_type_permissions
 
         out["permissions"] = (
-            capo_codepipeline.types.action_type_permissions.serialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_permissions._serialize_aws_json_1_1(
                 value["permissions"]
             )
         )
@@ -88,20 +88,20 @@ def serialize_aws_json_1_1(value: ActionTypeDeclaration) -> dict:
         import capo_codepipeline.types.action_type_properties
 
         out["properties"] = (
-            capo_codepipeline.types.action_type_properties.serialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_properties._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
     if "urls" in value:
         import capo_codepipeline.types.action_type_urls
 
-        out["urls"] = capo_codepipeline.types.action_type_urls.serialize_aws_json_1_1(
+        out["urls"] = capo_codepipeline.types.action_type_urls._serialize_aws_json_1_1(
             value["urls"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
     out: ActionTypeDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_executor
 
         out["executor"] = (
-            capo_codepipeline.types.action_type_executor.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_executor._deserialize_aws_json_1_1(
                 data["executor"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_identifier
 
         out["id"] = (
-            capo_codepipeline.types.action_type_identifier.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_identifier._deserialize_aws_json_1_1(
                 data["id"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_artifact_details
 
         out["input_artifact_details"] = (
-            capo_codepipeline.types.action_type_artifact_details.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_artifact_details._deserialize_aws_json_1_1(
                 data["inputArtifactDetails"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_artifact_details
 
         out["output_artifact_details"] = (
-            capo_codepipeline.types.action_type_artifact_details.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_artifact_details._deserialize_aws_json_1_1(
                 data["outputArtifactDetails"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_permissions
 
         out["permissions"] = (
-            capo_codepipeline.types.action_type_permissions.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_permissions._deserialize_aws_json_1_1(
                 data["permissions"]
             )
         )
@@ -161,45 +161,47 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_properties
 
         out["properties"] = (
-            capo_codepipeline.types.action_type_properties.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_properties._deserialize_aws_json_1_1(
                 data["properties"]
             )
         )
     if data.get("urls") is not None:
         import capo_codepipeline.types.action_type_urls
 
-        out["urls"] = capo_codepipeline.types.action_type_urls.deserialize_aws_json_1_1(
-            data["urls"]
+        out["urls"] = (
+            capo_codepipeline.types.action_type_urls._deserialize_aws_json_1_1(
+                data["urls"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeDeclaration) -> dict:
+def _serialize_cbor(value: ActionTypeDeclaration) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_codepipeline.types.action_type_executor
 
-    out["executor"] = capo_codepipeline.types.action_type_executor.serialize_cbor(
+    out["executor"] = capo_codepipeline.types.action_type_executor._serialize_cbor(
         value["executor"]
     )
     import capo_codepipeline.types.action_type_identifier
 
-    out["id"] = capo_codepipeline.types.action_type_identifier.serialize_cbor(
+    out["id"] = capo_codepipeline.types.action_type_identifier._serialize_cbor(
         value["id"]
     )
     import capo_codepipeline.types.action_type_artifact_details
 
     out["inputArtifactDetails"] = (
-        capo_codepipeline.types.action_type_artifact_details.serialize_cbor(
+        capo_codepipeline.types.action_type_artifact_details._serialize_cbor(
             value["input_artifact_details"]
         )
     )
     import capo_codepipeline.types.action_type_artifact_details
 
     out["outputArtifactDetails"] = (
-        capo_codepipeline.types.action_type_artifact_details.serialize_cbor(
+        capo_codepipeline.types.action_type_artifact_details._serialize_cbor(
             value["output_artifact_details"]
         )
     )
@@ -207,7 +209,7 @@ def serialize_cbor(value: ActionTypeDeclaration) -> dict:
         import capo_codepipeline.types.action_type_permissions
 
         out["permissions"] = (
-            capo_codepipeline.types.action_type_permissions.serialize_cbor(
+            capo_codepipeline.types.action_type_permissions._serialize_cbor(
                 value["permissions"]
             )
         )
@@ -215,35 +217,37 @@ def serialize_cbor(value: ActionTypeDeclaration) -> dict:
         import capo_codepipeline.types.action_type_properties
 
         out["properties"] = (
-            capo_codepipeline.types.action_type_properties.serialize_cbor(
+            capo_codepipeline.types.action_type_properties._serialize_cbor(
                 value["properties"]
             )
         )
     if "urls" in value:
         import capo_codepipeline.types.action_type_urls
 
-        out["urls"] = capo_codepipeline.types.action_type_urls.serialize_cbor(
+        out["urls"] = capo_codepipeline.types.action_type_urls._serialize_cbor(
             value["urls"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypeDeclaration:
+def _deserialize_cbor(data: dict) -> ActionTypeDeclaration:
     out: ActionTypeDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("executor") is not None:
         import capo_codepipeline.types.action_type_executor
 
-        out["executor"] = capo_codepipeline.types.action_type_executor.deserialize_cbor(
-            data["executor"]
+        out["executor"] = (
+            capo_codepipeline.types.action_type_executor._deserialize_cbor(
+                data["executor"]
+            )
         )
     else:
         raise DeserializationError("ActionTypeDeclaration.executor required")
     if data.get("id") is not None:
         import capo_codepipeline.types.action_type_identifier
 
-        out["id"] = capo_codepipeline.types.action_type_identifier.deserialize_cbor(
+        out["id"] = capo_codepipeline.types.action_type_identifier._deserialize_cbor(
             data["id"]
         )
     else:
@@ -252,7 +256,7 @@ def deserialize_cbor(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_artifact_details
 
         out["input_artifact_details"] = (
-            capo_codepipeline.types.action_type_artifact_details.deserialize_cbor(
+            capo_codepipeline.types.action_type_artifact_details._deserialize_cbor(
                 data["inputArtifactDetails"]
             )
         )
@@ -264,7 +268,7 @@ def deserialize_cbor(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_artifact_details
 
         out["output_artifact_details"] = (
-            capo_codepipeline.types.action_type_artifact_details.deserialize_cbor(
+            capo_codepipeline.types.action_type_artifact_details._deserialize_cbor(
                 data["outputArtifactDetails"]
             )
         )
@@ -276,7 +280,7 @@ def deserialize_cbor(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_permissions
 
         out["permissions"] = (
-            capo_codepipeline.types.action_type_permissions.deserialize_cbor(
+            capo_codepipeline.types.action_type_permissions._deserialize_cbor(
                 data["permissions"]
             )
         )
@@ -284,14 +288,14 @@ def deserialize_cbor(data: dict) -> ActionTypeDeclaration:
         import capo_codepipeline.types.action_type_properties
 
         out["properties"] = (
-            capo_codepipeline.types.action_type_properties.deserialize_cbor(
+            capo_codepipeline.types.action_type_properties._deserialize_cbor(
                 data["properties"]
             )
         )
     if data.get("urls") is not None:
         import capo_codepipeline.types.action_type_urls
 
-        out["urls"] = capo_codepipeline.types.action_type_urls.deserialize_cbor(
+        out["urls"] = capo_codepipeline.types.action_type_urls._deserialize_cbor(
             data["urls"]
         )
     return out

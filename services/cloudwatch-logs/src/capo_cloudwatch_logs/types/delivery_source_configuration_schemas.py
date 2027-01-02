@@ -11,7 +11,7 @@ DeliverySourceConfigurationSchemas: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeliverySourceConfigurationSchemas:
+def _deserialize_aws_json_1_1(data: list) -> DeliverySourceConfigurationSchemas:
     import capo_cloudwatch_logs.types.delivery_source_configuration_schema
 
     out: DeliverySourceConfigurationSchemas = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DeliverySourceConfigurationSchemas:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.delivery_source_configuration_schema.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_configuration_schema._deserialize_aws_json_1_1(
                 item
             )
         )

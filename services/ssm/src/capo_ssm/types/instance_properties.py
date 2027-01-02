@@ -11,18 +11,18 @@ InstanceProperties: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceProperties:
+def _deserialize_aws_json_1_1(data: list) -> InstanceProperties:
     import capo_ssm.types.instance_property
 
     out: InstanceProperties = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.instance_property.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.instance_property._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: InstanceProperties) -> list[Any]:
+def _redact_sensitive(value: InstanceProperties) -> list[Any]:
     import capo_ssm.types.instance_property
 
-    return [capo_ssm.types.instance_property.redact_sensitive(item) for item in value]
+    return [capo_ssm.types.instance_property._redact_sensitive(item) for item in value]

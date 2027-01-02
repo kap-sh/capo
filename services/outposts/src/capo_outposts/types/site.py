@@ -45,7 +45,7 @@ class Site(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Site:
+def _deserialize_json(data: dict) -> Site:
     out: Site = {}  # type: ignore[typeddict-item]
     if data.get("SiteId") is not None:
         out["site_id"] = data["SiteId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Site:
     if data.get("Tags") is not None:
         import capo_outposts.types.tag_map
 
-        out["tags"] = capo_outposts.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_outposts.types.tag_map._deserialize_json(data["Tags"])
     if data.get("SiteArn") is not None:
         out["site_arn"] = data["SiteArn"]
     if data.get("Notes") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Site:
         import capo_outposts.types.rack_physical_properties
 
         out["rack_physical_properties"] = (
-            capo_outposts.types.rack_physical_properties.deserialize_json(
+            capo_outposts.types.rack_physical_properties._deserialize_json(
                 data["RackPhysicalProperties"]
             )
         )

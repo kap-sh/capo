@@ -28,12 +28,12 @@ ApiAccessConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiAccessConfiguration:
+def _deserialize_json(data: dict) -> ApiAccessConfiguration:
     if data.get("registrationWithSeller") is not None:
         import capo_marketplace_discovery.types.api_registration_with_seller_configuration
 
         return {
-            "registrationWithSeller": capo_marketplace_discovery.types.api_registration_with_seller_configuration.deserialize_json(
+            "registrationWithSeller": capo_marketplace_discovery.types.api_registration_with_seller_configuration._deserialize_json(
                 data["registrationWithSeller"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ApiAccessConfiguration:
         import capo_marketplace_discovery.types.api_agentic_commerce_configuration
 
         return {
-            "agenticCommerce": capo_marketplace_discovery.types.api_agentic_commerce_configuration.deserialize_json(
+            "agenticCommerce": capo_marketplace_discovery.types.api_agentic_commerce_configuration._deserialize_json(
                 data["agenticCommerce"]
             )
         }

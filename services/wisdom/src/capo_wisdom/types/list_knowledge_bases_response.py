@@ -17,13 +17,13 @@ class ListKnowledgeBasesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
+def _deserialize_json(data: dict) -> ListKnowledgeBasesResponse:
     out: ListKnowledgeBasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseSummaries") is not None:
         import capo_wisdom.types.knowledge_base_list
 
         out["knowledge_base_summaries"] = (
-            capo_wisdom.types.knowledge_base_list.deserialize_json(
+            capo_wisdom.types.knowledge_base_list._deserialize_json(
                 data["knowledgeBaseSummaries"]
             )
         )

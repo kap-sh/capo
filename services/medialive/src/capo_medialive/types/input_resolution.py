@@ -11,9 +11,9 @@ InputResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputResolution) -> str:
+def _serialize_json(value: InputResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InputResolution:
+def _deserialize_json(data: str) -> InputResolution:
     return cast(InputResolution, data)

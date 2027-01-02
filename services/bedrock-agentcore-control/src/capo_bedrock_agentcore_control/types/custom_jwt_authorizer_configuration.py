@@ -58,14 +58,14 @@ class CustomJWTAuthorizerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
+def _serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
     out: dict = {}
     out["discoveryUrl"] = value["discovery_url"]
     if "allowed_audience" in value:
         import capo_bedrock_agentcore_control.types.allowed_audience_list
 
         out["allowedAudience"] = (
-            capo_bedrock_agentcore_control.types.allowed_audience_list.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_audience_list._serialize_json(
                 value["allowed_audience"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.allowed_clients_list
 
         out["allowedClients"] = (
-            capo_bedrock_agentcore_control.types.allowed_clients_list.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_clients_list._serialize_json(
                 value["allowed_clients"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.allowed_scopes_type
 
         out["allowedScopes"] = (
-            capo_bedrock_agentcore_control.types.allowed_scopes_type.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_scopes_type._serialize_json(
                 value["allowed_scopes"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.advertised_scope_mapping_type
 
         out["advertisedScopeMapping"] = (
-            capo_bedrock_agentcore_control.types.advertised_scope_mapping_type.serialize_json(
+            capo_bedrock_agentcore_control.types.advertised_scope_mapping_type._serialize_json(
                 value["advertised_scope_mapping"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.custom_claim_validations_type
 
         out["customClaims"] = (
-            capo_bedrock_agentcore_control.types.custom_claim_validations_type.serialize_json(
+            capo_bedrock_agentcore_control.types.custom_claim_validations_type._serialize_json(
                 value["custom_claims"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.private_endpoint
 
         out["privateEndpoint"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint.serialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint._serialize_json(
                 value["private_endpoint"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.private_endpoint_overrides
 
         out["privateEndpointOverrides"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint_overrides.serialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint_overrides._serialize_json(
                 value["private_endpoint_overrides"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.certificate_configuration_list
 
         out["certificateConfigurations"] = (
-            capo_bedrock_agentcore_control.types.certificate_configuration_list.serialize_json(
+            capo_bedrock_agentcore_control.types.certificate_configuration_list._serialize_json(
                 value["certificate_configurations"]
             )
         )
@@ -129,14 +129,14 @@ def serialize_json(value: CustomJWTAuthorizerConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.allowed_workload_configuration
 
         out["allowedWorkloadConfiguration"] = (
-            capo_bedrock_agentcore_control.types.allowed_workload_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.allowed_workload_configuration._serialize_json(
                 value["allowed_workload_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
+def _deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
     out: CustomJWTAuthorizerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("discoveryUrl") is not None:
         out["discovery_url"] = data["discoveryUrl"]
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.allowed_audience_list
 
         out["allowed_audience"] = (
-            capo_bedrock_agentcore_control.types.allowed_audience_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_audience_list._deserialize_json(
                 data["allowedAudience"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.allowed_clients_list
 
         out["allowed_clients"] = (
-            capo_bedrock_agentcore_control.types.allowed_clients_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_clients_list._deserialize_json(
                 data["allowedClients"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.allowed_scopes_type
 
         out["allowed_scopes"] = (
-            capo_bedrock_agentcore_control.types.allowed_scopes_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_scopes_type._deserialize_json(
                 data["allowedScopes"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.advertised_scope_mapping_type
 
         out["advertised_scope_mapping"] = (
-            capo_bedrock_agentcore_control.types.advertised_scope_mapping_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.advertised_scope_mapping_type._deserialize_json(
                 data["advertisedScopeMapping"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.custom_claim_validations_type
 
         out["custom_claims"] = (
-            capo_bedrock_agentcore_control.types.custom_claim_validations_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.custom_claim_validations_type._deserialize_json(
                 data["customClaims"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.private_endpoint
 
         out["private_endpoint"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint._deserialize_json(
                 data["privateEndpoint"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.private_endpoint_overrides
 
         out["private_endpoint_overrides"] = (
-            capo_bedrock_agentcore_control.types.private_endpoint_overrides.deserialize_json(
+            capo_bedrock_agentcore_control.types.private_endpoint_overrides._deserialize_json(
                 data["privateEndpointOverrides"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.certificate_configuration_list
 
         out["certificate_configurations"] = (
-            capo_bedrock_agentcore_control.types.certificate_configuration_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.certificate_configuration_list._deserialize_json(
                 data["certificateConfigurations"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> CustomJWTAuthorizerConfiguration:
         import capo_bedrock_agentcore_control.types.allowed_workload_configuration
 
         out["allowed_workload_configuration"] = (
-            capo_bedrock_agentcore_control.types.allowed_workload_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.allowed_workload_configuration._deserialize_json(
                 data["allowedWorkloadConfiguration"]
             )
         )

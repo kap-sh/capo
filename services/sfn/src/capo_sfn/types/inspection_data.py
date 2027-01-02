@@ -64,7 +64,7 @@ class InspectionData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InspectionData:
+def _deserialize_aws_json_1_0(data: dict) -> InspectionData:
     out: InspectionData = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         out["input"] = data["input"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> InspectionData:
         import capo_sfn.types.inspection_data_request
 
         out["request"] = (
-            capo_sfn.types.inspection_data_request.deserialize_aws_json_1_0(
+            capo_sfn.types.inspection_data_request._deserialize_aws_json_1_0(
                 data["request"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> InspectionData:
         import capo_sfn.types.inspection_data_response
 
         out["response"] = (
-            capo_sfn.types.inspection_data_response.deserialize_aws_json_1_0(
+            capo_sfn.types.inspection_data_response._deserialize_aws_json_1_0(
                 data["response"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> InspectionData:
         import capo_sfn.types.inspection_error_details
 
         out["error_details"] = (
-            capo_sfn.types.inspection_error_details.deserialize_aws_json_1_0(
+            capo_sfn.types.inspection_error_details._deserialize_aws_json_1_0(
                 data["errorDetails"]
             )
         )

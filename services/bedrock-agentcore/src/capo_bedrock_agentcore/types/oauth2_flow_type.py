@@ -10,5 +10,5 @@ Oauth2FlowType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Oauth2FlowType) -> str:
+def _serialize_json(value: Oauth2FlowType) -> str:
     return value

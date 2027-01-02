@@ -11,9 +11,9 @@ MatchPathPatterns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchPathPatterns) -> list:
+def _serialize_json(value: MatchPathPatterns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> MatchPathPatterns:
+def _deserialize_json(data: list) -> MatchPathPatterns:
     return [item for item in data if item is not None]

@@ -20,6 +20,6 @@ class GetServerDetailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetServerDetailsRequest) -> dict:
+def _serialize_json(value: GetServerDetailsRequest) -> dict:
     out: dict = {}
     return out

@@ -31,7 +31,9 @@ class CreateDirectConnectGatewayAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDirectConnectGatewayAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: CreateDirectConnectGatewayAssociationRequest,
+) -> dict:
     out: dict = {}
     out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
     if "gateway_id" in value:
@@ -40,7 +42,7 @@ def serialize_aws_json_1_1(value: CreateDirectConnectGatewayAssociationRequest) 
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["addAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_aws_json_1_1(
                 value["add_allowed_prefixes_to_direct_connect_gateway"]
             )
         )
@@ -50,7 +52,7 @@ def serialize_aws_json_1_1(value: CreateDirectConnectGatewayAssociationRequest) 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDirectConnectGatewayAssociationRequest) -> dict:
+def _serialize_cbor(value: CreateDirectConnectGatewayAssociationRequest) -> dict:
     out: dict = {}
     out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
     if "gateway_id" in value:
@@ -59,7 +61,7 @@ def serialize_cbor(value: CreateDirectConnectGatewayAssociationRequest) -> dict:
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["addAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_cbor(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_cbor(
                 value["add_allowed_prefixes_to_direct_connect_gateway"]
             )
         )

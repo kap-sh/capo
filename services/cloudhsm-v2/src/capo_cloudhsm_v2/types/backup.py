@@ -49,7 +49,7 @@ class Backup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Backup:
+def _deserialize_aws_json_1_1(data: dict) -> Backup:
     out: Backup = {}  # type: ignore[typeddict-item]
     if data.get("BackupId") is not None:
         out["backup_id"] = data["BackupId"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
         import capo_cloudhsm_v2.types.backup_state
 
         out["backup_state"] = (
-            capo_cloudhsm_v2.types.backup_state.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.backup_state._deserialize_aws_json_1_1(
                 data["BackupState"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
         import capo_cloudhsm_v2.types.timestamp
 
         out["create_timestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateTimestamp"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
         import capo_cloudhsm_v2.types.timestamp
 
         out["copy_timestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["CopyTimestamp"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
         import capo_cloudhsm_v2.types.timestamp
 
         out["delete_timestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["DeleteTimestamp"]
             )
         )
     if data.get("TagList") is not None:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["tag_list"] = capo_cloudhsm_v2.types.tag_list.deserialize_aws_json_1_1(
+        out["tag_list"] = capo_cloudhsm_v2.types.tag_list._deserialize_aws_json_1_1(
             data["TagList"]
         )
     if data.get("HsmType") is not None:
@@ -110,14 +110,14 @@ def deserialize_aws_json_1_1(data: dict) -> Backup:
     if data.get("Mode") is not None:
         import capo_cloudhsm_v2.types.cluster_mode
 
-        out["mode"] = capo_cloudhsm_v2.types.cluster_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_cloudhsm_v2.types.cluster_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Backup:
+def _deserialize_cbor(data: dict) -> Backup:
     out: Backup = {}  # type: ignore[typeddict-item]
     if data.get("BackupId") is not None:
         out["backup_id"] = data["BackupId"]
@@ -128,7 +128,7 @@ def deserialize_cbor(data: dict) -> Backup:
     if data.get("BackupState") is not None:
         import capo_cloudhsm_v2.types.backup_state
 
-        out["backup_state"] = capo_cloudhsm_v2.types.backup_state.deserialize_cbor(
+        out["backup_state"] = capo_cloudhsm_v2.types.backup_state._deserialize_cbor(
             data["BackupState"]
         )
     if data.get("ClusterId") is not None:
@@ -136,13 +136,13 @@ def deserialize_cbor(data: dict) -> Backup:
     if data.get("CreateTimestamp") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
-        out["create_timestamp"] = capo_cloudhsm_v2.types.timestamp.deserialize_cbor(
+        out["create_timestamp"] = capo_cloudhsm_v2.types.timestamp._deserialize_cbor(
             data["CreateTimestamp"]
         )
     if data.get("CopyTimestamp") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
-        out["copy_timestamp"] = capo_cloudhsm_v2.types.timestamp.deserialize_cbor(
+        out["copy_timestamp"] = capo_cloudhsm_v2.types.timestamp._deserialize_cbor(
             data["CopyTimestamp"]
         )
     if data.get("NeverExpires") is not None:
@@ -156,13 +156,13 @@ def deserialize_cbor(data: dict) -> Backup:
     if data.get("DeleteTimestamp") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
-        out["delete_timestamp"] = capo_cloudhsm_v2.types.timestamp.deserialize_cbor(
+        out["delete_timestamp"] = capo_cloudhsm_v2.types.timestamp._deserialize_cbor(
             data["DeleteTimestamp"]
         )
     if data.get("TagList") is not None:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["tag_list"] = capo_cloudhsm_v2.types.tag_list.deserialize_cbor(
+        out["tag_list"] = capo_cloudhsm_v2.types.tag_list._deserialize_cbor(
             data["TagList"]
         )
     if data.get("HsmType") is not None:
@@ -170,5 +170,7 @@ def deserialize_cbor(data: dict) -> Backup:
     if data.get("Mode") is not None:
         import capo_cloudhsm_v2.types.cluster_mode
 
-        out["mode"] = capo_cloudhsm_v2.types.cluster_mode.deserialize_cbor(data["Mode"])
+        out["mode"] = capo_cloudhsm_v2.types.cluster_mode._deserialize_cbor(
+            data["Mode"]
+        )
     return out

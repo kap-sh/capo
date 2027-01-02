@@ -19,19 +19,19 @@ class BatchDeleteByResourceArns(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteByResourceArns) -> dict:
+def _serialize_json(value: BatchDeleteByResourceArns) -> dict:
     out: dict = {}
     import capo_application_signals.types.batch_delete_resource_arn_list
 
     out["ResourceArns"] = (
-        capo_application_signals.types.batch_delete_resource_arn_list.serialize_json(
+        capo_application_signals.types.batch_delete_resource_arn_list._serialize_json(
             value["resource_arns"]
         )
     )
     import capo_application_signals.types.instrumentation_type
 
     out["InstrumentationType"] = (
-        capo_application_signals.types.instrumentation_type.serialize_json(
+        capo_application_signals.types.instrumentation_type._serialize_json(
             value["instrumentation_type"]
         )
     )

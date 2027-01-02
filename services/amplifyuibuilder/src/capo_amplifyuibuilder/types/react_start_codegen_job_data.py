@@ -34,24 +34,24 @@ class ReactStartCodegenJobData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReactStartCodegenJobData) -> dict:
+def _serialize_json(value: ReactStartCodegenJobData) -> dict:
     out: dict = {}
     if "module" in value:
         import capo_amplifyuibuilder.types.js_module
 
-        out["module"] = capo_amplifyuibuilder.types.js_module.serialize_json(
+        out["module"] = capo_amplifyuibuilder.types.js_module._serialize_json(
             value["module"]
         )
     if "target" in value:
         import capo_amplifyuibuilder.types.js_target
 
-        out["target"] = capo_amplifyuibuilder.types.js_target.serialize_json(
+        out["target"] = capo_amplifyuibuilder.types.js_target._serialize_json(
             value["target"]
         )
     if "script" in value:
         import capo_amplifyuibuilder.types.js_script
 
-        out["script"] = capo_amplifyuibuilder.types.js_script.serialize_json(
+        out["script"] = capo_amplifyuibuilder.types.js_script._serialize_json(
             value["script"]
         )
     out["renderTypeDeclarations"] = value.get("render_type_declarations", False)
@@ -60,7 +60,7 @@ def serialize_json(value: ReactStartCodegenJobData) -> dict:
         import capo_amplifyuibuilder.types.api_configuration
 
         out["apiConfiguration"] = (
-            capo_amplifyuibuilder.types.api_configuration.serialize_json(
+            capo_amplifyuibuilder.types.api_configuration._serialize_json(
                 value["api_configuration"]
             )
         )
@@ -68,31 +68,31 @@ def serialize_json(value: ReactStartCodegenJobData) -> dict:
         import capo_amplifyuibuilder.types.react_codegen_dependencies
 
         out["dependencies"] = (
-            capo_amplifyuibuilder.types.react_codegen_dependencies.serialize_json(
+            capo_amplifyuibuilder.types.react_codegen_dependencies._serialize_json(
                 value["dependencies"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReactStartCodegenJobData:
+def _deserialize_json(data: dict) -> ReactStartCodegenJobData:
     out: ReactStartCodegenJobData = {}  # type: ignore[typeddict-item]
     if data.get("module") is not None:
         import capo_amplifyuibuilder.types.js_module
 
-        out["module"] = capo_amplifyuibuilder.types.js_module.deserialize_json(
+        out["module"] = capo_amplifyuibuilder.types.js_module._deserialize_json(
             data["module"]
         )
     if data.get("target") is not None:
         import capo_amplifyuibuilder.types.js_target
 
-        out["target"] = capo_amplifyuibuilder.types.js_target.deserialize_json(
+        out["target"] = capo_amplifyuibuilder.types.js_target._deserialize_json(
             data["target"]
         )
     if data.get("script") is not None:
         import capo_amplifyuibuilder.types.js_script
 
-        out["script"] = capo_amplifyuibuilder.types.js_script.deserialize_json(
+        out["script"] = capo_amplifyuibuilder.types.js_script._deserialize_json(
             data["script"]
         )
     if data.get("renderTypeDeclarations") is not None:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> ReactStartCodegenJobData:
         import capo_amplifyuibuilder.types.api_configuration
 
         out["api_configuration"] = (
-            capo_amplifyuibuilder.types.api_configuration.deserialize_json(
+            capo_amplifyuibuilder.types.api_configuration._deserialize_json(
                 data["apiConfiguration"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> ReactStartCodegenJobData:
         import capo_amplifyuibuilder.types.react_codegen_dependencies
 
         out["dependencies"] = (
-            capo_amplifyuibuilder.types.react_codegen_dependencies.deserialize_json(
+            capo_amplifyuibuilder.types.react_codegen_dependencies._deserialize_json(
                 data["dependencies"]
             )
         )

@@ -11,12 +11,12 @@ InstalledComponentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstalledComponentList:
+def _deserialize_json(data: list) -> InstalledComponentList:
     import capo_greengrassv2.types.installed_component
 
     out: InstalledComponentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrassv2.types.installed_component.deserialize_json(item))
+        out.append(capo_greengrassv2.types.installed_component._deserialize_json(item))
     return out

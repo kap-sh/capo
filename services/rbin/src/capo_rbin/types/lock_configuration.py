@@ -16,22 +16,22 @@ class LockConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LockConfiguration) -> dict:
+def _serialize_json(value: LockConfiguration) -> dict:
     out: dict = {}
     import capo_rbin.types.unlock_delay
 
-    out["UnlockDelay"] = capo_rbin.types.unlock_delay.serialize_json(
+    out["UnlockDelay"] = capo_rbin.types.unlock_delay._serialize_json(
         value["unlock_delay"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> LockConfiguration:
+def _deserialize_json(data: dict) -> LockConfiguration:
     out: LockConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("UnlockDelay") is not None:
         import capo_rbin.types.unlock_delay
 
-        out["unlock_delay"] = capo_rbin.types.unlock_delay.deserialize_json(
+        out["unlock_delay"] = capo_rbin.types.unlock_delay._deserialize_json(
             data["UnlockDelay"]
         )
     else:

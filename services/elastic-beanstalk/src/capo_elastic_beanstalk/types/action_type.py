@@ -12,9 +12,9 @@ ActionType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ActionType:
+def _from_query_text(text: str) -> ActionType:
     return cast(ActionType, text)
 
 
-def deserialize_query(el: Element) -> ActionType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ActionType:
+    return _from_query_text(el.text or "")

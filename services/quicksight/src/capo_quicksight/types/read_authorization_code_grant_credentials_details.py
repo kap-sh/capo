@@ -24,12 +24,12 @@ ReadAuthorizationCodeGrantCredentialsDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadAuthorizationCodeGrantCredentialsDetails:
+def _deserialize_json(data: dict) -> ReadAuthorizationCodeGrantCredentialsDetails:
     if data.get("ReadAuthorizationCodeGrantDetails") is not None:
         import capo_quicksight.types.read_authorization_code_grant_details
 
         return {
-            "ReadAuthorizationCodeGrantDetails": capo_quicksight.types.read_authorization_code_grant_details.deserialize_json(
+            "ReadAuthorizationCodeGrantDetails": capo_quicksight.types.read_authorization_code_grant_details._deserialize_json(
                 data["ReadAuthorizationCodeGrantDetails"]
             )
         }

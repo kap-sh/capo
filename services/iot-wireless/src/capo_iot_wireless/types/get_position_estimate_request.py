@@ -38,47 +38,49 @@ class GetPositionEstimateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPositionEstimateRequest) -> dict:
+def _serialize_json(value: GetPositionEstimateRequest) -> dict:
     out: dict = {}
     if "wi_fi_access_points" in value:
         import capo_iot_wireless.types.wi_fi_access_points
 
         out["WiFiAccessPoints"] = (
-            capo_iot_wireless.types.wi_fi_access_points.serialize_json(
+            capo_iot_wireless.types.wi_fi_access_points._serialize_json(
                 value["wi_fi_access_points"]
             )
         )
     if "cell_towers" in value:
         import capo_iot_wireless.types.cell_towers
 
-        out["CellTowers"] = capo_iot_wireless.types.cell_towers.serialize_json(
+        out["CellTowers"] = capo_iot_wireless.types.cell_towers._serialize_json(
             value["cell_towers"]
         )
     if "ip" in value:
         import capo_iot_wireless.types.ip
 
-        out["Ip"] = capo_iot_wireless.types.ip.serialize_json(value["ip"])
+        out["Ip"] = capo_iot_wireless.types.ip._serialize_json(value["ip"])
     if "gnss" in value:
         import capo_iot_wireless.types.gnss
 
-        out["Gnss"] = capo_iot_wireless.types.gnss.serialize_json(value["gnss"])
+        out["Gnss"] = capo_iot_wireless.types.gnss._serialize_json(value["gnss"])
     if "gnss_multi_frame" in value:
         import capo_iot_wireless.types.gnss_multi_frame
 
-        out["GnssMultiFrame"] = capo_iot_wireless.types.gnss_multi_frame.serialize_json(
-            value["gnss_multi_frame"]
+        out["GnssMultiFrame"] = (
+            capo_iot_wireless.types.gnss_multi_frame._serialize_json(
+                value["gnss_multi_frame"]
+            )
         )
     if "timestamp" in value:
         import capo_iot_wireless.types.creation_date
 
-        out["Timestamp"] = capo_iot_wireless.types.creation_date.serialize_json(
+        out["Timestamp"] = capo_iot_wireless.types.creation_date._serialize_json(
             value["timestamp"]
         )
     if "advanced_configuration" in value:
         import capo_iot_wireless.types.advanced_configuration
 
         out["AdvancedConfiguration"] = (
-            capo_iot_wireless.types.advanced_configuration.serialize_json(
+            capo_iot_wireless.types.advanced_configuration._serialize_json(
                 value["advanced_configuration"]
             )
         )

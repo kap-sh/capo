@@ -14,6 +14,6 @@ class GetQuoteInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQuoteInput) -> dict:
+def _serialize_json(value: GetQuoteInput) -> dict:
     out: dict = {}
     return out

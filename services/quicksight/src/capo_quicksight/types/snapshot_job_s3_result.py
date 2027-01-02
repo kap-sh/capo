@@ -24,13 +24,13 @@ class SnapshotJobS3Result(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnapshotJobS3Result:
+def _deserialize_json(data: dict) -> SnapshotJobS3Result:
     out: SnapshotJobS3Result = {}  # type: ignore[typeddict-item]
     if data.get("S3DestinationConfiguration") is not None:
         import capo_quicksight.types.snapshot_s3_destination_configuration
 
         out["s3_destination_configuration"] = (
-            capo_quicksight.types.snapshot_s3_destination_configuration.deserialize_json(
+            capo_quicksight.types.snapshot_s3_destination_configuration._deserialize_json(
                 data["S3DestinationConfiguration"]
             )
         )
@@ -40,14 +40,14 @@ def deserialize_json(data: dict) -> SnapshotJobS3Result:
         import capo_quicksight.types.snapshot_job_result_error_info_list
 
         out["error_info"] = (
-            capo_quicksight.types.snapshot_job_result_error_info_list.deserialize_json(
+            capo_quicksight.types.snapshot_job_result_error_info_list._deserialize_json(
                 data["ErrorInfo"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnapshotJobS3Result) -> dict[str, Any]:
+def _redact_sensitive(value: SnapshotJobS3Result) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3_uri" in value:
         out["s3_uri"] = "*** Sensitive Data Redacted ***"

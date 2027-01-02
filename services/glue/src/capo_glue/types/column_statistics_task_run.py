@@ -67,7 +67,7 @@ class ColumnStatisticsTaskRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskRun:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskRun:
     out: ColumnStatisticsTaskRun = {}  # type: ignore[typeddict-item]
     if data.get("CustomerId") is not None:
         out["customer_id"] = data["CustomerId"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskRun:
         import capo_glue.types.column_name_list
 
         out["column_name_list"] = (
-            capo_glue.types.column_name_list.deserialize_aws_json_1_1(
+            capo_glue.types.column_name_list._deserialize_aws_json_1_1(
                 data["ColumnNameList"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskRun:
         import capo_glue.types.computation_type
 
         out["computation_type"] = (
-            capo_glue.types.computation_type.deserialize_aws_json_1_1(
+            capo_glue.types.computation_type._deserialize_aws_json_1_1(
                 data["ComputationType"]
             )
         )
@@ -113,32 +113,32 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskRun:
         import capo_glue.types.column_statistics_state
 
         out["status"] = (
-            capo_glue.types.column_statistics_state.deserialize_aws_json_1_1(
+            capo_glue.types.column_statistics_state._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_glue.types.timestamp
 
-        out["creation_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastUpdated") is not None:
         import capo_glue.types.timestamp
 
-        out["last_updated"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_updated"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastUpdated"]
         )
     if data.get("StartTime") is not None:
         import capo_glue.types.timestamp
 
-        out["start_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_glue.types.timestamp
 
-        out["end_time"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("ErrorMessage") is not None:

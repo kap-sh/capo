@@ -14,12 +14,12 @@ class UpdateAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAttributesRequest) -> dict:
+def _serialize_json(value: UpdateAttributesRequest) -> dict:
     out: dict = {}
     if "blacklist" in value:
         import capo_pinpoint.types.list_of__string
 
-        out["Blacklist"] = capo_pinpoint.types.list_of__string.serialize_json(
+        out["Blacklist"] = capo_pinpoint.types.list_of__string._serialize_json(
             value["blacklist"]
         )
     return out

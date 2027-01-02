@@ -14,13 +14,13 @@ class FilterByComponentType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterByComponentType) -> dict:
+def _serialize_json(value: FilterByComponentType) -> dict:
     out: dict = {}
     out["componentTypeId"] = value["component_type_id"]
     return out
 
 
-def deserialize_json(data: dict) -> FilterByComponentType:
+def _deserialize_json(data: dict) -> FilterByComponentType:
     out: FilterByComponentType = {}  # type: ignore[typeddict-item]
     if data.get("componentTypeId") is not None:
         out["component_type_id"] = data["componentTypeId"]

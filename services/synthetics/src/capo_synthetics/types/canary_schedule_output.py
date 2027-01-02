@@ -24,7 +24,7 @@ class CanaryScheduleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CanaryScheduleOutput:
+def _deserialize_json(data: dict) -> CanaryScheduleOutput:
     out: CanaryScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> CanaryScheduleOutput:
         import capo_synthetics.types.retry_config_output
 
         out["retry_config"] = (
-            capo_synthetics.types.retry_config_output.deserialize_json(
+            capo_synthetics.types.retry_config_output._deserialize_json(
                 data["RetryConfig"]
             )
         )

@@ -9,9 +9,9 @@ AuthResources: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthResources) -> str:
+def _serialize_json(value: AuthResources) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuthResources:
+def _deserialize_json(data: str) -> AuthResources:
     return cast(AuthResources, data)

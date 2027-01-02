@@ -9,13 +9,13 @@ class SearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilter) -> dict:
+def _serialize_json(value: SearchFilter) -> dict:
     out: dict = {}
     out["FilterString"] = value["filter_string"]
     return out
 
 
-def deserialize_json(data: dict) -> SearchFilter:
+def _deserialize_json(data: dict) -> SearchFilter:
     out: SearchFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterString") is not None:
         out["filter_string"] = data["FilterString"]

@@ -24,7 +24,7 @@ class DashboardVisualId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashboardVisualId) -> dict:
+def _serialize_json(value: DashboardVisualId) -> dict:
     out: dict = {}
     out["DashboardId"] = value["dashboard_id"]
     out["SheetId"] = value["sheet_id"]

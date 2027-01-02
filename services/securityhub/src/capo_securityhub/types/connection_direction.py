@@ -9,9 +9,9 @@ ConnectionDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionDirection) -> str:
+def _serialize_json(value: ConnectionDirection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConnectionDirection:
+def _deserialize_json(data: str) -> ConnectionDirection:
     return cast(ConnectionDirection, data)

@@ -24,7 +24,7 @@ class DiscoveryStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DiscoveryStatus:
+def _deserialize_json(data: dict) -> DiscoveryStatus:
     out: DiscoveryStatus = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> DiscoveryStatus:
         import capo_apiportal.types.discovery_source
 
         out["discovery_source"] = (
-            capo_apiportal.types.discovery_source.deserialize_json(
+            capo_apiportal.types.discovery_source._deserialize_json(
                 data["discoverySource"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DiscoveryStatus:
     if data.get("status") is not None:
         import capo_apiportal.types.discovery_status_value
 
-        out["status"] = capo_apiportal.types.discovery_status_value.deserialize_json(
+        out["status"] = capo_apiportal.types.discovery_status_value._deserialize_json(
             data["status"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DiscoveryStatus:
         import capo_apiportal.types.discovery_failure_reason
 
         out["failure_reason"] = (
-            capo_apiportal.types.discovery_failure_reason.deserialize_json(
+            capo_apiportal.types.discovery_failure_reason._deserialize_json(
                 data["failureReason"]
             )
         )

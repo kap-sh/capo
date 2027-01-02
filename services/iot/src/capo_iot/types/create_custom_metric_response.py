@@ -17,7 +17,7 @@ class CreateCustomMetricResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCustomMetricResponse:
+def _deserialize_json(data: dict) -> CreateCustomMetricResponse:
     out: CreateCustomMetricResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         out["metric_name"] = data["metricName"]

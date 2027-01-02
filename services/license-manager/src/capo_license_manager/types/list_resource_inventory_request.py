@@ -22,7 +22,7 @@ class ListResourceInventoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListResourceInventoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListResourceInventoryRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListResourceInventoryRequest) -> dict:
         import capo_license_manager.types.inventory_filter_list
 
         out["Filters"] = (
-            capo_license_manager.types.inventory_filter_list.serialize_aws_json_1_1(
+            capo_license_manager.types.inventory_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

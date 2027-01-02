@@ -14,7 +14,7 @@ class DescribeAutoMLJobV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAutoMLJobV2Request) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAutoMLJobV2Request) -> dict:
     out: dict = {}
     if "auto_ml_job_name" in value:
         out["AutoMLJobName"] = value["auto_ml_job_name"]

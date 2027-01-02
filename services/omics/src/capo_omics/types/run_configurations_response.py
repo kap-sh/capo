@@ -14,12 +14,12 @@ class RunConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunConfigurationsResponse:
+def _deserialize_json(data: dict) -> RunConfigurationsResponse:
     out: RunConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConfig") is not None:
         import capo_omics.types.vpc_config_response
 
-        out["vpc_config"] = capo_omics.types.vpc_config_response.deserialize_json(
+        out["vpc_config"] = capo_omics.types.vpc_config_response._deserialize_json(
             data["vpcConfig"]
         )
     return out

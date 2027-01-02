@@ -9,5 +9,5 @@ AccountIDs: TypeAlias = list["capo_drs.types.account_id.AccountID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccountIDs) -> list:
+def _serialize_json(value: AccountIDs) -> list:
     return list(value)

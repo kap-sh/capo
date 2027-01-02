@@ -52,13 +52,13 @@ class CreateAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentRequest) -> dict:
+def _serialize_json(value: CreateAgentRequest) -> dict:
     out: dict = {}
     if "spaces" in value:
         import capo_quicksight.types.create_agent_request_spaces_list
 
         out["Spaces"] = (
-            capo_quicksight.types.create_agent_request_spaces_list.serialize_json(
+            capo_quicksight.types.create_agent_request_spaces_list._serialize_json(
                 value["spaces"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: CreateAgentRequest) -> dict:
         import capo_quicksight.types.create_agent_request_action_connectors_list
 
         out["ActionConnectors"] = (
-            capo_quicksight.types.create_agent_request_action_connectors_list.serialize_json(
+            capo_quicksight.types.create_agent_request_action_connectors_list._serialize_json(
                 value["action_connectors"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: CreateAgentRequest) -> dict:
         import capo_quicksight.types.starter_prompt_list
 
         out["StarterPrompts"] = (
-            capo_quicksight.types.starter_prompt_list.serialize_json(
+            capo_quicksight.types.starter_prompt_list._serialize_json(
                 value["starter_prompts"]
             )
         )
@@ -89,21 +89,21 @@ def serialize_json(value: CreateAgentRequest) -> dict:
     if "agent_lifecycle" in value:
         import capo_quicksight.types.agent_lifecycle
 
-        out["AgentLifecycle"] = capo_quicksight.types.agent_lifecycle.serialize_json(
+        out["AgentLifecycle"] = capo_quicksight.types.agent_lifecycle._serialize_json(
             value["agent_lifecycle"]
         )
     if "custom_prompt_input" in value:
         import capo_quicksight.types.custom_prompt_input
 
         out["CustomPromptInput"] = (
-            capo_quicksight.types.custom_prompt_input.serialize_json(
+            capo_quicksight.types.custom_prompt_input._serialize_json(
                 value["custom_prompt_input"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAgentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAgentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "starter_prompts" in value:
         out["starter_prompts"] = "*** Sensitive Data Redacted ***"

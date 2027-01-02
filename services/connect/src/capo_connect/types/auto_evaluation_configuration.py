@@ -14,7 +14,7 @@ class AutoEvaluationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoEvaluationConfiguration) -> dict:
+def _serialize_json(value: AutoEvaluationConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out

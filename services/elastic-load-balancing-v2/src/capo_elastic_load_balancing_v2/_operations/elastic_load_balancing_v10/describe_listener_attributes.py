@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ListenerNotFound":
-            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.listener_not_found_exception.ListenerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.DescribeListenerAttributesOutput:
     root = fromstring(response.read())
     result = root.find("DescribeListenerAttributesResult")
-    out: capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.DescribeListenerAttributesOutput = capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.DescribeListenerAttributesOutput = capo_elastic_load_balancing_v2.types.describe_listener_attributes_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -61,7 +61,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.DescribeListenerAttributesOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeListenerAttributesResult")
-    out: capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.DescribeListenerAttributesOutput = capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.describe_listener_attributes_output.DescribeListenerAttributesOutput = capo_elastic_load_balancing_v2.types.describe_listener_attributes_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeListenerAttributes"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.describe_listener_attributes_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.describe_listener_attributes_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

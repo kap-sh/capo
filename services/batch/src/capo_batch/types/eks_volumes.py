@@ -9,21 +9,21 @@ EksVolumes: TypeAlias = list["capo_batch.types.eks_volume.EksVolume"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksVolumes) -> list:
+def _serialize_json(value: EksVolumes) -> list:
     import capo_batch.types.eks_volume
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.eks_volume.serialize_json(item))
+        out.append(capo_batch.types.eks_volume._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EksVolumes:
+def _deserialize_json(data: list) -> EksVolumes:
     import capo_batch.types.eks_volume
 
     out: EksVolumes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.eks_volume.deserialize_json(item))
+        out.append(capo_batch.types.eks_volume._deserialize_json(item))
     return out

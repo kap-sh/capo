@@ -38,23 +38,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DuplicateRequest":
-            raise capo_route_53_domains.errors.duplicate_request.DuplicateRequest.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.duplicate_request.DuplicateRequest._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53_domains.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationLimitExceeded":
-            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.operation_limit_exceeded.OperationLimitExceeded._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TLDRulesViolation":
-            raise capo_route_53_domains.errors.tld_rules_violation.TLDRulesViolation.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.tld_rules_violation.TLDRulesViolation._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedTLD":
-            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD.from_aws_json_1_1(
+            raise capo_route_53_domains.errors.unsupported_tld.UnsupportedTLD._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.update_domain_contact_response.UpdateDomainContactResponse:
-    out: capo_route_53_domains.types.update_domain_contact_response.UpdateDomainContactResponse = capo_route_53_domains.types.update_domain_contact_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.update_domain_contact_response.UpdateDomainContactResponse = capo_route_53_domains.types.update_domain_contact_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -73,7 +73,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53_domains.types.update_domain_contact_response.UpdateDomainContactResponse:
-    out: capo_route_53_domains.types.update_domain_contact_response.UpdateDomainContactResponse = capo_route_53_domains.types.update_domain_contact_response.deserialize_aws_json_1_1(
+    out: capo_route_53_domains.types.update_domain_contact_response.UpdateDomainContactResponse = capo_route_53_domains.types.update_domain_contact_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53Domains_v20140515.UpdateDomainContact"
     body: bytes | None = json.dumps(
-        capo_route_53_domains.types.update_domain_contact_request.serialize_aws_json_1_1(
+        capo_route_53_domains.types.update_domain_contact_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

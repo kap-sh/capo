@@ -17,19 +17,21 @@ class DestinationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DestinationConfig) -> dict:
+def _serialize_aws_json_1_1(value: DestinationConfig) -> dict:
     out: dict = {}
     if "thing_name" in value:
         out["thingName"] = value["thing_name"]
     import capo_iotsecuretunneling.types.service_list
 
-    out["services"] = capo_iotsecuretunneling.types.service_list.serialize_aws_json_1_1(
-        value["services"]
+    out["services"] = (
+        capo_iotsecuretunneling.types.service_list._serialize_aws_json_1_1(
+            value["services"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DestinationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationConfig:
     out: DestinationConfig = {}  # type: ignore[typeddict-item]
     if data.get("thingName") is not None:
         out["thing_name"] = data["thingName"]
@@ -37,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationConfig:
         import capo_iotsecuretunneling.types.service_list
 
         out["services"] = (
-            capo_iotsecuretunneling.types.service_list.deserialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.service_list._deserialize_aws_json_1_1(
                 data["services"]
             )
         )

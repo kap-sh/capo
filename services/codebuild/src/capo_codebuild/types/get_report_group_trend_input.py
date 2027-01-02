@@ -22,7 +22,7 @@ class GetReportGroupTrendInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetReportGroupTrendInput) -> dict:
+def _serialize_aws_json_1_1(value: GetReportGroupTrendInput) -> dict:
     out: dict = {}
     out["reportGroupArn"] = value["report_group_arn"]
     if "num_of_reports" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: GetReportGroupTrendInput) -> dict:
     import capo_codebuild.types.report_group_trend_field_type
 
     out["trendField"] = (
-        capo_codebuild.types.report_group_trend_field_type.serialize_aws_json_1_1(
+        capo_codebuild.types.report_group_trend_field_type._serialize_aws_json_1_1(
             value["trend_field"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: GetReportGroupTrendInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetReportGroupTrendInput) -> dict:
+def _serialize_cbor(value: GetReportGroupTrendInput) -> dict:
     out: dict = {}
     out["reportGroupArn"] = value["report_group_arn"]
     if "num_of_reports" in value:
@@ -46,7 +46,7 @@ def serialize_cbor(value: GetReportGroupTrendInput) -> dict:
     import capo_codebuild.types.report_group_trend_field_type
 
     out["trendField"] = (
-        capo_codebuild.types.report_group_trend_field_type.serialize_cbor(
+        capo_codebuild.types.report_group_trend_field_type._serialize_cbor(
             value["trend_field"]
         )
     )

@@ -9,12 +9,12 @@ TargetFrames: TypeAlias = list["capo_codeguruprofiler.types.target_frame.TargetF
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TargetFrames:
+def _deserialize_json(data: list) -> TargetFrames:
     import capo_codeguruprofiler.types.target_frame
 
     out: TargetFrames = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeguruprofiler.types.target_frame.deserialize_json(item))
+        out.append(capo_codeguruprofiler.types.target_frame._deserialize_json(item))
     return out

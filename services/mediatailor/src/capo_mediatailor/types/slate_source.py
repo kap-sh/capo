@@ -16,7 +16,7 @@ class SlateSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlateSource) -> dict:
+def _serialize_json(value: SlateSource) -> dict:
     out: dict = {}
     if "source_location_name" in value:
         out["SourceLocationName"] = value["source_location_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: SlateSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SlateSource:
+def _deserialize_json(data: dict) -> SlateSource:
     out: SlateSource = {}  # type: ignore[typeddict-item]
     if data.get("SourceLocationName") is not None:
         out["source_location_name"] = data["SourceLocationName"]

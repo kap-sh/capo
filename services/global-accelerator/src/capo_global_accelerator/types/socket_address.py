@@ -19,7 +19,7 @@ class SocketAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SocketAddress:
+def _deserialize_aws_json_1_1(data: dict) -> SocketAddress:
     out: SocketAddress = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:
         out["ip_address"] = data["IpAddress"]

@@ -30,7 +30,7 @@ class InputS3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InputS3Configuration) -> dict:
+def _serialize_aws_json_1_0(value: InputS3Configuration) -> dict:
     out: dict = {}
     if "s3_bucket_owner" in value:
         out["S3BucketOwner"] = value["s3_bucket_owner"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: InputS3Configuration) -> dict:
     import capo_dynamodb.types.bulk_operation_input_format
 
     out["InputFormat"] = (
-        capo_dynamodb.types.bulk_operation_input_format.serialize_aws_json_1_0(
+        capo_dynamodb.types.bulk_operation_input_format._serialize_aws_json_1_0(
             value["input_format"]
         )
     )
@@ -48,14 +48,14 @@ def serialize_aws_json_1_0(value: InputS3Configuration) -> dict:
         import capo_dynamodb.types.input_compression_type
 
         out["InputCompressionType"] = (
-            capo_dynamodb.types.input_compression_type.serialize_aws_json_1_0(
+            capo_dynamodb.types.input_compression_type._serialize_aws_json_1_0(
                 value["input_compression_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InputS3Configuration:
+def _deserialize_aws_json_1_0(data: dict) -> InputS3Configuration:
     out: InputS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketOwner") is not None:
         out["s3_bucket_owner"] = data["S3BucketOwner"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> InputS3Configuration:
         import capo_dynamodb.types.bulk_operation_input_format
 
         out["input_format"] = (
-            capo_dynamodb.types.bulk_operation_input_format.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_input_format._deserialize_aws_json_1_0(
                 data["InputFormat"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> InputS3Configuration:
         import capo_dynamodb.types.input_compression_type
 
         out["input_compression_type"] = (
-            capo_dynamodb.types.input_compression_type.deserialize_aws_json_1_0(
+            capo_dynamodb.types.input_compression_type._deserialize_aws_json_1_0(
                 data["InputCompressionType"]
             )
         )

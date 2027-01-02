@@ -25,7 +25,7 @@ class DesiredWeightAndCapacity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DesiredWeightAndCapacity) -> dict:
+def _serialize_aws_json_1_1(value: DesiredWeightAndCapacity) -> dict:
     out: dict = {}
     if "variant_name" in value:
         out["VariantName"] = value["variant_name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DesiredWeightAndCapacity) -> dict:
         import capo_sagemaker.types.production_variant_serverless_update_config
 
         out["ServerlessUpdateConfig"] = (
-            capo_sagemaker.types.production_variant_serverless_update_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_update_config._serialize_aws_json_1_1(
                 value["serverless_update_config"]
             )
         )

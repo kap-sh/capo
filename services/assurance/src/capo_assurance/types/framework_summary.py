@@ -31,12 +31,14 @@ class FrameworkSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FrameworkSummary:
+def _deserialize_cbor(data: dict) -> FrameworkSummary:
     out: FrameworkSummary = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_assurance.types.framework_type
 
-        out["type"] = capo_assurance.types.framework_type.deserialize_cbor(data["type"])
+        out["type"] = capo_assurance.types.framework_type._deserialize_cbor(
+            data["type"]
+        )
     else:
         import typing
 
@@ -54,7 +56,7 @@ def deserialize_cbor(data: dict) -> FrameworkSummary:
     if data.get("status") is not None:
         import capo_assurance.types.release_status
 
-        out["status"] = capo_assurance.types.release_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.release_status._deserialize_cbor(
             data["status"]
         )
     return out

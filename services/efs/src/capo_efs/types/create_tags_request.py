@@ -17,9 +17,9 @@ class CreateTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTagsRequest) -> dict:
+def _serialize_json(value: CreateTagsRequest) -> dict:
     out: dict = {}
     import capo_efs.types.tags
 
-    out["Tags"] = capo_efs.types.tags.serialize_json(value["tags"])
+    out["Tags"] = capo_efs.types.tags._serialize_json(value["tags"])
     return out

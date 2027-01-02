@@ -27,7 +27,7 @@ class ExecutorsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutorsSummary:
+def _deserialize_json(data: dict) -> ExecutorsSummary:
     out: ExecutorsSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExecutorId") is not None:
         out["executor_id"] = data["ExecutorId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ExecutorsSummary:
     if data.get("ExecutorType") is not None:
         import capo_athena.types.executor_type
 
-        out["executor_type"] = capo_athena.types.executor_type.deserialize_json(
+        out["executor_type"] = capo_athena.types.executor_type._deserialize_json(
             data["ExecutorType"]
         )
     if data.get("StartDateTime") is not None:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ExecutorsSummary:
     if data.get("ExecutorState") is not None:
         import capo_athena.types.executor_state
 
-        out["executor_state"] = capo_athena.types.executor_state.deserialize_json(
+        out["executor_state"] = capo_athena.types.executor_state._deserialize_json(
             data["ExecutorState"]
         )
     if data.get("ExecutorSize") is not None:

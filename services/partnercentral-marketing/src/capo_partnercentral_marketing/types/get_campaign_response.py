@@ -16,25 +16,29 @@ class GetCampaignResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetCampaignResponse:
+def _deserialize_cbor(data: dict) -> GetCampaignResponse:
     out: GetCampaignResponse = {}  # type: ignore[typeddict-item]
     if data.get("Campaign") is not None:
         import capo_partnercentral_marketing.types.campaign
 
-        out["campaign"] = capo_partnercentral_marketing.types.campaign.deserialize_cbor(
-            data["Campaign"]
+        out["campaign"] = (
+            capo_partnercentral_marketing.types.campaign._deserialize_cbor(
+                data["Campaign"]
+            )
         )
     else:
         raise DeserializationError("GetCampaignResponse.campaign required")
     return out
 
 
-def redact_sensitive(value: GetCampaignResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetCampaignResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "campaign" in value:
         import capo_partnercentral_marketing.types.campaign
 
-        out["campaign"] = capo_partnercentral_marketing.types.campaign.redact_sensitive(
-            value["campaign"]
+        out["campaign"] = (
+            capo_partnercentral_marketing.types.campaign._redact_sensitive(
+                value["campaign"]
+            )
         )
     return out

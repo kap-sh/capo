@@ -11,7 +11,7 @@ ListApplicationComponentSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListApplicationComponentSummary:
+def _deserialize_json(data: list) -> ListApplicationComponentSummary:
     import capo_migrationhubstrategy.types.application_component_summary
 
     out: ListApplicationComponentSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListApplicationComponentSummary:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.application_component_summary.deserialize_json(
+            capo_migrationhubstrategy.types.application_component_summary._deserialize_json(
                 item
             )
         )

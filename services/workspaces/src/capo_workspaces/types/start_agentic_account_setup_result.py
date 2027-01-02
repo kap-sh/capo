@@ -18,13 +18,13 @@ class StartAgenticAccountSetupResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartAgenticAccountSetupResult:
+def _deserialize_aws_json_1_1(data: dict) -> StartAgenticAccountSetupResult:
     out: StartAgenticAccountSetupResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticAccountSetup") is not None:
         import capo_workspaces.types.agentic_account_setup
 
         out["agentic_account_setup"] = (
-            capo_workspaces.types.agentic_account_setup.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_account_setup._deserialize_aws_json_1_1(
                 data["AgenticAccountSetup"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_1(data: dict) -> StartAgenticAccountSetupResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartAgenticAccountSetupResult:
+def _deserialize_cbor(data: dict) -> StartAgenticAccountSetupResult:
     out: StartAgenticAccountSetupResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticAccountSetup") is not None:
         import capo_workspaces.types.agentic_account_setup
 
         out["agentic_account_setup"] = (
-            capo_workspaces.types.agentic_account_setup.deserialize_cbor(
+            capo_workspaces.types.agentic_account_setup._deserialize_cbor(
                 data["AgenticAccountSetup"]
             )
         )

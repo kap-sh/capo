@@ -16,14 +16,14 @@ class WindowsUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WindowsUser) -> dict:
+def _serialize_json(value: WindowsUser) -> dict:
     out: dict = {}
     out["user"] = value["user"]
     out["passwordArn"] = value["password_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> WindowsUser:
+def _deserialize_json(data: dict) -> WindowsUser:
     out: WindowsUser = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:
         out["user"] = data["user"]

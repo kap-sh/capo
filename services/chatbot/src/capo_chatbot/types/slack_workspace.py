@@ -23,7 +23,7 @@ class SlackWorkspace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlackWorkspace:
+def _deserialize_json(data: dict) -> SlackWorkspace:
     out: SlackWorkspace = {}  # type: ignore[typeddict-item]
     if data.get("SlackTeamId") is not None:
         out["slack_team_id"] = data["SlackTeamId"]

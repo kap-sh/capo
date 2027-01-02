@@ -23,7 +23,7 @@ class CIDRSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CIDRSummary:
+def _deserialize_aws_json_1_0(data: dict) -> CIDRSummary:
     out: CIDRSummary = {}  # type: ignore[typeddict-item]
     if data.get("AvailableCIDRCount") is not None:
         out["available_cidr_count"] = data["AvailableCIDRCount"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> CIDRSummary:
         import capo_network_firewall.types.ip_set_metadata_map
 
         out["ip_set_references"] = (
-            capo_network_firewall.types.ip_set_metadata_map.deserialize_aws_json_1_0(
+            capo_network_firewall.types.ip_set_metadata_map._deserialize_aws_json_1_0(
                 data["IPSetReferences"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> CIDRSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CIDRSummary:
+def _deserialize_cbor(data: dict) -> CIDRSummary:
     out: CIDRSummary = {}  # type: ignore[typeddict-item]
     if data.get("AvailableCIDRCount") is not None:
         out["available_cidr_count"] = data["AvailableCIDRCount"]
@@ -51,7 +51,7 @@ def deserialize_cbor(data: dict) -> CIDRSummary:
         import capo_network_firewall.types.ip_set_metadata_map
 
         out["ip_set_references"] = (
-            capo_network_firewall.types.ip_set_metadata_map.deserialize_cbor(
+            capo_network_firewall.types.ip_set_metadata_map._deserialize_cbor(
                 data["IPSetReferences"]
             )
         )

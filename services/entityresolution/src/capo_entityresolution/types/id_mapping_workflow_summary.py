@@ -25,7 +25,7 @@ class IdMappingWorkflowSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdMappingWorkflowSummary:
+def _deserialize_json(data: dict) -> IdMappingWorkflowSummary:
     out: IdMappingWorkflowSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowName") is not None:
         out["workflow_name"] = data["workflowName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> IdMappingWorkflowSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> IdMappingWorkflowSummary:
         import capo_entityresolution.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_entityresolution.types._prelude.timestamp.deserialize_json(
+            capo_entityresolution.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -19,7 +19,7 @@ class NetworkAccessConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkAccessConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkAccessConfiguration:
     out: NetworkAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EniPrivateIpAddress") is not None:
         out["eni_private_ip_address"] = data["EniPrivateIpAddress"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAccessConfiguration:
         import capo_appstream.types.string_list
 
         out["eni_ipv6_addresses"] = (
-            capo_appstream.types.string_list.deserialize_aws_json_1_1(
+            capo_appstream.types.string_list._deserialize_aws_json_1_1(
                 data["EniIpv6Addresses"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkAccessConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkAccessConfiguration:
+def _deserialize_cbor(data: dict) -> NetworkAccessConfiguration:
     out: NetworkAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EniPrivateIpAddress") is not None:
         out["eni_private_ip_address"] = data["EniPrivateIpAddress"]
     if data.get("EniIpv6Addresses") is not None:
         import capo_appstream.types.string_list
 
-        out["eni_ipv6_addresses"] = capo_appstream.types.string_list.deserialize_cbor(
+        out["eni_ipv6_addresses"] = capo_appstream.types.string_list._deserialize_cbor(
             data["EniIpv6Addresses"]
         )
     if data.get("EniId") is not None:

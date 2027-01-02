@@ -19,7 +19,7 @@ class As2AsyncMdnConnectorConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: As2AsyncMdnConnectorConfig) -> dict:
+def _serialize_aws_json_1_1(value: As2AsyncMdnConnectorConfig) -> dict:
     out: dict = {}
     if "url" in value:
         out["Url"] = value["url"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: As2AsyncMdnConnectorConfig) -> dict:
         import capo_transfer.types.as2_async_mdn_server_ids
 
         out["ServerIds"] = (
-            capo_transfer.types.as2_async_mdn_server_ids.serialize_aws_json_1_1(
+            capo_transfer.types.as2_async_mdn_server_ids._serialize_aws_json_1_1(
                 value["server_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> As2AsyncMdnConnectorConfig:
+def _deserialize_aws_json_1_1(data: dict) -> As2AsyncMdnConnectorConfig:
     out: As2AsyncMdnConnectorConfig = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> As2AsyncMdnConnectorConfig:
         import capo_transfer.types.as2_async_mdn_server_ids
 
         out["server_ids"] = (
-            capo_transfer.types.as2_async_mdn_server_ids.deserialize_aws_json_1_1(
+            capo_transfer.types.as2_async_mdn_server_ids._deserialize_aws_json_1_1(
                 data["ServerIds"]
             )
         )

@@ -8,6 +8,6 @@ class DeleteCrawlerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteCrawlerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteCrawlerResponse:
     out: DeleteCrawlerResponse = {}  # type: ignore[typeddict-item]
     return out

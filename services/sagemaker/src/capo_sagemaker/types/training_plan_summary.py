@@ -80,7 +80,7 @@ class TrainingPlanSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingPlanSummary:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingPlanSummary:
     out: TrainingPlanSummary = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanArn") is not None:
         out["training_plan_arn"] = data["TrainingPlanArn"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanSummary:
         import capo_sagemaker.types.training_plan_status
 
         out["status"] = (
-            capo_sagemaker.types.training_plan_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -103,13 +103,13 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanSummary:
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("UpfrontFee") is not None:
@@ -128,7 +128,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanSummary:
         import capo_sagemaker.types.sage_maker_resource_names
 
         out["target_resources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_resource_names._deserialize_aws_json_1_1(
                 data["TargetResources"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingPlanSummary:
         import capo_sagemaker.types.reserved_capacity_summaries
 
         out["reserved_capacity_summaries"] = (
-            capo_sagemaker.types.reserved_capacity_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_summaries._deserialize_aws_json_1_1(
                 data["ReservedCapacitySummaries"]
             )
         )

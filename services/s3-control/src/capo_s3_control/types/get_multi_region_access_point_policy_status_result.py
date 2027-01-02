@@ -15,13 +15,13 @@ class GetMultiRegionAccessPointPolicyStatusResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetMultiRegionAccessPointPolicyStatusResult:
+def _deserialize_xml(el: Element) -> GetMultiRegionAccessPointPolicyStatusResult:
     out: GetMultiRegionAccessPointPolicyStatusResult = {}  # type: ignore[typeddict-item]
     child_established = el.find("Established")
     if child_established is not None:
         import capo_s3_control.types.policy_status
 
-        out["established"] = capo_s3_control.types.policy_status.deserialize_xml(
+        out["established"] = capo_s3_control.types.policy_status._deserialize_xml(
             child_established
         )
     return out

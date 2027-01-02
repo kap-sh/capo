@@ -51,7 +51,7 @@ class RxNormEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
+def _deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
     out: RxNormEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_entity_category
 
         out["category"] = (
-            capo_comprehendmedical.types.rx_norm_entity_category.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_entity_category._deserialize_aws_json_1_1(
                 data["Category"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_entity_type
 
         out["type"] = (
-            capo_comprehendmedical.types.rx_norm_entity_type.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_entity_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_attribute_list
 
         out["attributes"] = (
-            capo_comprehendmedical.types.rx_norm_attribute_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_attribute_list._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.rx_norm_trait_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_trait_list._deserialize_aws_json_1_1(
                 data["Traits"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_concept_list
 
         out["rx_norm_concepts"] = (
-            capo_comprehendmedical.types.rx_norm_concept_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_concept_list._deserialize_aws_json_1_1(
                 data["RxNormConcepts"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormEntity:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RxNormEntity:
+def _deserialize_cbor(data: dict) -> RxNormEntity:
     out: RxNormEntity = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -117,15 +117,17 @@ def deserialize_cbor(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_entity_category
 
         out["category"] = (
-            capo_comprehendmedical.types.rx_norm_entity_category.deserialize_cbor(
+            capo_comprehendmedical.types.rx_norm_entity_category._deserialize_cbor(
                 data["Category"]
             )
         )
     if data.get("Type") is not None:
         import capo_comprehendmedical.types.rx_norm_entity_type
 
-        out["type"] = capo_comprehendmedical.types.rx_norm_entity_type.deserialize_cbor(
-            data["Type"]
+        out["type"] = (
+            capo_comprehendmedical.types.rx_norm_entity_type._deserialize_cbor(
+                data["Type"]
+            )
         )
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
@@ -137,7 +139,7 @@ def deserialize_cbor(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_attribute_list
 
         out["attributes"] = (
-            capo_comprehendmedical.types.rx_norm_attribute_list.deserialize_cbor(
+            capo_comprehendmedical.types.rx_norm_attribute_list._deserialize_cbor(
                 data["Attributes"]
             )
         )
@@ -145,7 +147,7 @@ def deserialize_cbor(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_trait_list
 
         out["traits"] = (
-            capo_comprehendmedical.types.rx_norm_trait_list.deserialize_cbor(
+            capo_comprehendmedical.types.rx_norm_trait_list._deserialize_cbor(
                 data["Traits"]
             )
         )
@@ -153,7 +155,7 @@ def deserialize_cbor(data: dict) -> RxNormEntity:
         import capo_comprehendmedical.types.rx_norm_concept_list
 
         out["rx_norm_concepts"] = (
-            capo_comprehendmedical.types.rx_norm_concept_list.deserialize_cbor(
+            capo_comprehendmedical.types.rx_norm_concept_list._deserialize_cbor(
                 data["RxNormConcepts"]
             )
         )

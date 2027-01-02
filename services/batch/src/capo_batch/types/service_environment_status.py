@@ -13,5 +13,5 @@ ServiceEnvironmentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServiceEnvironmentStatus:
+def _deserialize_json(data: str) -> ServiceEnvironmentStatus:
     return cast(ServiceEnvironmentStatus, data)

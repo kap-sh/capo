@@ -24,7 +24,7 @@ class ResolverDnssecConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolverDnssecConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ResolverDnssecConfig:
     out: ResolverDnssecConfig = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverDnssecConfig:
         import capo_route53resolver.types.resolver_dnssec_validation_status
 
         out["validation_status"] = (
-            capo_route53resolver.types.resolver_dnssec_validation_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_dnssec_validation_status._deserialize_aws_json_1_1(
                 data["ValidationStatus"]
             )
         )

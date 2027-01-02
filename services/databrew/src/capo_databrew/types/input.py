@@ -27,19 +27,19 @@ class Input(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Input) -> dict:
+def _serialize_json(value: Input) -> dict:
     out: dict = {}
     if "s3_input_definition" in value:
         import capo_databrew.types.s3_location
 
-        out["S3InputDefinition"] = capo_databrew.types.s3_location.serialize_json(
+        out["S3InputDefinition"] = capo_databrew.types.s3_location._serialize_json(
             value["s3_input_definition"]
         )
     if "data_catalog_input_definition" in value:
         import capo_databrew.types.data_catalog_input_definition
 
         out["DataCatalogInputDefinition"] = (
-            capo_databrew.types.data_catalog_input_definition.serialize_json(
+            capo_databrew.types.data_catalog_input_definition._serialize_json(
                 value["data_catalog_input_definition"]
             )
         )
@@ -47,30 +47,32 @@ def serialize_json(value: Input) -> dict:
         import capo_databrew.types.database_input_definition
 
         out["DatabaseInputDefinition"] = (
-            capo_databrew.types.database_input_definition.serialize_json(
+            capo_databrew.types.database_input_definition._serialize_json(
                 value["database_input_definition"]
             )
         )
     if "metadata" in value:
         import capo_databrew.types.metadata
 
-        out["Metadata"] = capo_databrew.types.metadata.serialize_json(value["metadata"])
+        out["Metadata"] = capo_databrew.types.metadata._serialize_json(
+            value["metadata"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> Input:
+def _deserialize_json(data: dict) -> Input:
     out: Input = {}  # type: ignore[typeddict-item]
     if data.get("S3InputDefinition") is not None:
         import capo_databrew.types.s3_location
 
-        out["s3_input_definition"] = capo_databrew.types.s3_location.deserialize_json(
+        out["s3_input_definition"] = capo_databrew.types.s3_location._deserialize_json(
             data["S3InputDefinition"]
         )
     if data.get("DataCatalogInputDefinition") is not None:
         import capo_databrew.types.data_catalog_input_definition
 
         out["data_catalog_input_definition"] = (
-            capo_databrew.types.data_catalog_input_definition.deserialize_json(
+            capo_databrew.types.data_catalog_input_definition._deserialize_json(
                 data["DataCatalogInputDefinition"]
             )
         )
@@ -78,14 +80,14 @@ def deserialize_json(data: dict) -> Input:
         import capo_databrew.types.database_input_definition
 
         out["database_input_definition"] = (
-            capo_databrew.types.database_input_definition.deserialize_json(
+            capo_databrew.types.database_input_definition._deserialize_json(
                 data["DatabaseInputDefinition"]
             )
         )
     if data.get("Metadata") is not None:
         import capo_databrew.types.metadata
 
-        out["metadata"] = capo_databrew.types.metadata.deserialize_json(
+        out["metadata"] = capo_databrew.types.metadata._deserialize_json(
             data["Metadata"]
         )
     return out

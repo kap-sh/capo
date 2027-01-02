@@ -17,12 +17,12 @@ class Authorizers(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Authorizers:
+def _deserialize_json(data: dict) -> Authorizers:
     out: Authorizers = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_authorizer
 
-        out["items"] = capo_api_gateway.types.list_of_authorizer.deserialize_json(
+        out["items"] = capo_api_gateway.types.list_of_authorizer._deserialize_json(
             data["item"]
         )
     if data.get("position") is not None:

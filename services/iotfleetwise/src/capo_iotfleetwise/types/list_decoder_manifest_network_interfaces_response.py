@@ -19,7 +19,7 @@ class ListDecoderManifestNetworkInterfacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListDecoderManifestNetworkInterfacesResponse:
     out: ListDecoderManifestNetworkInterfacesResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(
         import capo_iotfleetwise.types.network_interfaces
 
         out["network_interfaces"] = (
-            capo_iotfleetwise.types.network_interfaces.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.network_interfaces._deserialize_aws_json_1_0(
                 data["networkInterfaces"]
             )
         )

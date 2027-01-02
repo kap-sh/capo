@@ -23,14 +23,14 @@ class ListAccessPointsForDirectoryBucketsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListAccessPointsForDirectoryBucketsResult:
+def _deserialize_xml(el: Element) -> ListAccessPointsForDirectoryBucketsResult:
     out: ListAccessPointsForDirectoryBucketsResult = {}  # type: ignore[typeddict-item]
     child_access_point_list = el.find("AccessPointList")
     if child_access_point_list is not None:
         import capo_s3_control.types.access_point_list
 
         out["access_point_list"] = (
-            capo_s3_control.types.access_point_list.deserialize_xml(
+            capo_s3_control.types.access_point_list._deserialize_xml(
                 child_access_point_list
             )
         )

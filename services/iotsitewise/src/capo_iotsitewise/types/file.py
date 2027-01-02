@@ -28,7 +28,7 @@ class File(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: File) -> dict:
+def _serialize_json(value: File) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     out["key"] = value["key"]
@@ -39,19 +39,19 @@ def serialize_json(value: File) -> dict:
     if "start_time" in value:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["startTime"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+        out["startTime"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
             value["start_time"]
         )
     if "file_format" in value:
         import capo_iotsitewise.types.file_format
 
-        out["fileFormat"] = capo_iotsitewise.types.file_format.serialize_json(
+        out["fileFormat"] = capo_iotsitewise.types.file_format._serialize_json(
             value["file_format"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> File:
+def _deserialize_json(data: dict) -> File:
     out: File = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -68,13 +68,13 @@ def deserialize_json(data: dict) -> File:
     if data.get("startTime") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["start_time"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["start_time"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["startTime"]
         )
     if data.get("fileFormat") is not None:
         import capo_iotsitewise.types.file_format
 
-        out["file_format"] = capo_iotsitewise.types.file_format.deserialize_json(
+        out["file_format"] = capo_iotsitewise.types.file_format._deserialize_json(
             data["fileFormat"]
         )
     return out

@@ -20,20 +20,20 @@ class GetDNSSECResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetDNSSECResponse:
+def _deserialize_xml(el: Element) -> GetDNSSECResponse:
     out: GetDNSSECResponse = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_route_53.types.dnssec_status
 
-        out["status"] = capo_route_53.types.dnssec_status.deserialize_xml(child_status)
+        out["status"] = capo_route_53.types.dnssec_status._deserialize_xml(child_status)
     else:
         raise DeserializationError("GetDNSSECResponse.status required")
     child_key_signing_keys = el.find("KeySigningKeys")
     if child_key_signing_keys is not None:
         import capo_route_53.types.key_signing_keys
 
-        out["key_signing_keys"] = capo_route_53.types.key_signing_keys.deserialize_xml(
+        out["key_signing_keys"] = capo_route_53.types.key_signing_keys._deserialize_xml(
             child_key_signing_keys
         )
     else:

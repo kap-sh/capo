@@ -11,20 +11,20 @@ ResourceLogicalExpressionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceLogicalExpressionList) -> list:
+def _serialize_json(value: ResourceLogicalExpressionList) -> list:
     import capo_network_security_manager.types.resource_logical_expression
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_security_manager.types.resource_logical_expression.serialize_json(
+            capo_network_security_manager.types.resource_logical_expression._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ResourceLogicalExpressionList:
+def _deserialize_json(data: list) -> ResourceLogicalExpressionList:
     import capo_network_security_manager.types.resource_logical_expression
 
     out: ResourceLogicalExpressionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ResourceLogicalExpressionList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.resource_logical_expression.deserialize_json(
+            capo_network_security_manager.types.resource_logical_expression._deserialize_json(
                 item
             )
         )

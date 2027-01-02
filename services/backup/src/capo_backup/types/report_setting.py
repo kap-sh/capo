@@ -26,36 +26,36 @@ class ReportSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportSetting) -> dict:
+def _serialize_json(value: ReportSetting) -> dict:
     out: dict = {}
     out["ReportTemplate"] = value["report_template"]
     if "framework_arns" in value:
         import capo_backup.types.string_list
 
-        out["FrameworkArns"] = capo_backup.types.string_list.serialize_json(
+        out["FrameworkArns"] = capo_backup.types.string_list._serialize_json(
             value["framework_arns"]
         )
     out["NumberOfFrameworks"] = value.get("number_of_frameworks", 0)
     if "accounts" in value:
         import capo_backup.types.string_list
 
-        out["Accounts"] = capo_backup.types.string_list.serialize_json(
+        out["Accounts"] = capo_backup.types.string_list._serialize_json(
             value["accounts"]
         )
     if "organization_units" in value:
         import capo_backup.types.string_list
 
-        out["OrganizationUnits"] = capo_backup.types.string_list.serialize_json(
+        out["OrganizationUnits"] = capo_backup.types.string_list._serialize_json(
             value["organization_units"]
         )
     if "regions" in value:
         import capo_backup.types.string_list
 
-        out["Regions"] = capo_backup.types.string_list.serialize_json(value["regions"])
+        out["Regions"] = capo_backup.types.string_list._serialize_json(value["regions"])
     return out
 
 
-def deserialize_json(data: dict) -> ReportSetting:
+def _deserialize_json(data: dict) -> ReportSetting:
     out: ReportSetting = {}  # type: ignore[typeddict-item]
     if data.get("ReportTemplate") is not None:
         out["report_template"] = data["ReportTemplate"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ReportSetting:
     if data.get("FrameworkArns") is not None:
         import capo_backup.types.string_list
 
-        out["framework_arns"] = capo_backup.types.string_list.deserialize_json(
+        out["framework_arns"] = capo_backup.types.string_list._deserialize_json(
             data["FrameworkArns"]
         )
     if data.get("NumberOfFrameworks") is not None:
@@ -74,17 +74,19 @@ def deserialize_json(data: dict) -> ReportSetting:
     if data.get("Accounts") is not None:
         import capo_backup.types.string_list
 
-        out["accounts"] = capo_backup.types.string_list.deserialize_json(
+        out["accounts"] = capo_backup.types.string_list._deserialize_json(
             data["Accounts"]
         )
     if data.get("OrganizationUnits") is not None:
         import capo_backup.types.string_list
 
-        out["organization_units"] = capo_backup.types.string_list.deserialize_json(
+        out["organization_units"] = capo_backup.types.string_list._deserialize_json(
             data["OrganizationUnits"]
         )
     if data.get("Regions") is not None:
         import capo_backup.types.string_list
 
-        out["regions"] = capo_backup.types.string_list.deserialize_json(data["Regions"])
+        out["regions"] = capo_backup.types.string_list._deserialize_json(
+            data["Regions"]
+        )
     return out

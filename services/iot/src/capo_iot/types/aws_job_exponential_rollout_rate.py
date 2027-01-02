@@ -28,7 +28,7 @@ class AwsJobExponentialRolloutRate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsJobExponentialRolloutRate) -> dict:
+def _serialize_json(value: AwsJobExponentialRolloutRate) -> dict:
     out: dict = {}
     out["baseRatePerMinute"] = value["base_rate_per_minute"]
     out["incrementFactor"] = (
@@ -43,14 +43,14 @@ def serialize_json(value: AwsJobExponentialRolloutRate) -> dict:
     import capo_iot.types.aws_job_rate_increase_criteria
 
     out["rateIncreaseCriteria"] = (
-        capo_iot.types.aws_job_rate_increase_criteria.serialize_json(
+        capo_iot.types.aws_job_rate_increase_criteria._serialize_json(
             value["rate_increase_criteria"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AwsJobExponentialRolloutRate:
+def _deserialize_json(data: dict) -> AwsJobExponentialRolloutRate:
     out: AwsJobExponentialRolloutRate = {}  # type: ignore[typeddict-item]
     if data.get("baseRatePerMinute") is not None:
         out["base_rate_per_minute"] = data["baseRatePerMinute"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AwsJobExponentialRolloutRate:
         import capo_iot.types.aws_job_rate_increase_criteria
 
         out["rate_increase_criteria"] = (
-            capo_iot.types.aws_job_rate_increase_criteria.deserialize_json(
+            capo_iot.types.aws_job_rate_increase_criteria._deserialize_json(
                 data["rateIncreaseCriteria"]
             )
         )

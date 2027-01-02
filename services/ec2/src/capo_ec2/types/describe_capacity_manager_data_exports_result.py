@@ -21,14 +21,14 @@ class DescribeCapacityManagerDataExportsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeCapacityManagerDataExportsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeCapacityManagerDataExportsResult:
     out: DescribeCapacityManagerDataExportsResult = {}  # type: ignore[typeddict-item]
     child_capacity_manager_data_exports = el.find("capacityManagerDataExportSet")
     if child_capacity_manager_data_exports is not None:
         import capo_ec2.types.capacity_manager_data_export_response_set
 
         out["capacity_manager_data_exports"] = (
-            capo_ec2.types.capacity_manager_data_export_response_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_data_export_response_set._deserialize_ec2_query(
                 child_capacity_manager_data_exports
             )
         )

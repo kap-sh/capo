@@ -10,9 +10,9 @@ M3u8TimedMetadataBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M3u8TimedMetadataBehavior) -> str:
+def _serialize_json(value: M3u8TimedMetadataBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M3u8TimedMetadataBehavior:
+def _deserialize_json(data: str) -> M3u8TimedMetadataBehavior:
     return cast(M3u8TimedMetadataBehavior, data)

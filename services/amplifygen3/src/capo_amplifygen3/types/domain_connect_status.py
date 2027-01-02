@@ -9,5 +9,5 @@ DomainConnectStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DomainConnectStatus:
+def _deserialize_json(data: str) -> DomainConnectStatus:
     return cast(DomainConnectStatus, data)

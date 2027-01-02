@@ -11,12 +11,12 @@ LandingZoneSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LandingZoneSummaries:
+def _deserialize_json(data: list) -> LandingZoneSummaries:
     import capo_controltower.types.landing_zone_summary
 
     out: LandingZoneSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_controltower.types.landing_zone_summary.deserialize_json(item))
+        out.append(capo_controltower.types.landing_zone_summary._deserialize_json(item))
     return out

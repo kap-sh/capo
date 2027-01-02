@@ -17,24 +17,24 @@ class ExtraParam(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtraParam) -> dict:
+def _serialize_aws_json_1_1(value: ExtraParam) -> dict:
     out: dict = {}
     import capo_route_53_domains.types.extra_param_name
 
-    out["Name"] = capo_route_53_domains.types.extra_param_name.serialize_aws_json_1_1(
+    out["Name"] = capo_route_53_domains.types.extra_param_name._serialize_aws_json_1_1(
         value["name"]
     )
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExtraParam:
+def _deserialize_aws_json_1_1(data: dict) -> ExtraParam:
     out: ExtraParam = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_route_53_domains.types.extra_param_name
 
         out["name"] = (
-            capo_route_53_domains.types.extra_param_name.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.extra_param_name._deserialize_aws_json_1_1(
                 data["Name"]
             )
         )
@@ -52,23 +52,23 @@ def deserialize_aws_json_1_1(data: dict) -> ExtraParam:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExtraParam) -> dict:
+def _serialize_cbor(value: ExtraParam) -> dict:
     out: dict = {}
     import capo_route_53_domains.types.extra_param_name
 
-    out["Name"] = capo_route_53_domains.types.extra_param_name.serialize_cbor(
+    out["Name"] = capo_route_53_domains.types.extra_param_name._serialize_cbor(
         value["name"]
     )
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ExtraParam:
+def _deserialize_cbor(data: dict) -> ExtraParam:
     out: ExtraParam = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_route_53_domains.types.extra_param_name
 
-        out["name"] = capo_route_53_domains.types.extra_param_name.deserialize_cbor(
+        out["name"] = capo_route_53_domains.types.extra_param_name._deserialize_cbor(
             data["Name"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> ExtraParam:
     return out
 
 
-def redact_sensitive(value: ExtraParam) -> dict[str, Any]:
+def _redact_sensitive(value: ExtraParam) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

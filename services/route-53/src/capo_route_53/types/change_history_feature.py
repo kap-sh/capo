@@ -19,20 +19,20 @@ class ChangeHistoryFeature(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ChangeHistoryFeature:
+def _deserialize_xml(el: Element) -> ChangeHistoryFeature:
     out: ChangeHistoryFeature = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_route_53.types.feature_enablement
 
-        out["status"] = capo_route_53.types.feature_enablement.deserialize_xml(
+        out["status"] = capo_route_53.types.feature_enablement._deserialize_xml(
             child_status
         )
     child_retention_starts_at = el.find("RetentionStartsAt")
     if child_retention_starts_at is not None:
         import capo_route_53.types.time_stamp
 
-        out["retention_starts_at"] = capo_route_53.types.time_stamp.deserialize_xml(
+        out["retention_starts_at"] = capo_route_53.types.time_stamp._deserialize_xml(
             child_retention_starts_at
         )
     return out

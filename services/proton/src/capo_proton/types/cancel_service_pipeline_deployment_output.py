@@ -16,12 +16,12 @@ class CancelServicePipelineDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelServicePipelineDeploymentOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CancelServicePipelineDeploymentOutput:
     out: CancelServicePipelineDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("pipeline") is not None:
         import capo_proton.types.service_pipeline
 
-        out["pipeline"] = capo_proton.types.service_pipeline.deserialize_aws_json_1_0(
+        out["pipeline"] = capo_proton.types.service_pipeline._deserialize_aws_json_1_0(
             data["pipeline"]
         )
     else:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_0(data: dict) -> CancelServicePipelineDeploymentOutpu
     return out
 
 
-def redact_sensitive(value: CancelServicePipelineDeploymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CancelServicePipelineDeploymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pipeline" in value:
         import capo_proton.types.service_pipeline
 
-        out["pipeline"] = capo_proton.types.service_pipeline.redact_sensitive(
+        out["pipeline"] = capo_proton.types.service_pipeline._redact_sensitive(
             value["pipeline"]
         )
     return out

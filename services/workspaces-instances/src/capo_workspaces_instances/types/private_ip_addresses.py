@@ -11,13 +11,13 @@ PrivateIpAddresses: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrivateIpAddresses) -> list:
+def _serialize_aws_json_1_0(value: PrivateIpAddresses) -> list:
     import capo_workspaces_instances.types.private_ip_address_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.private_ip_address_specification.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.private_ip_address_specification._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,24 +25,24 @@ def serialize_aws_json_1_0(value: PrivateIpAddresses) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PrivateIpAddresses) -> list:
+def _serialize_cbor(value: PrivateIpAddresses) -> list:
     import capo_workspaces_instances.types.private_ip_address_specification
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.private_ip_address_specification.serialize_cbor(
+            capo_workspaces_instances.types.private_ip_address_specification._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: PrivateIpAddresses) -> list[Any]:
+def _redact_sensitive(value: PrivateIpAddresses) -> list[Any]:
     import capo_workspaces_instances.types.private_ip_address_specification
 
     return [
-        capo_workspaces_instances.types.private_ip_address_specification.redact_sensitive(
+        capo_workspaces_instances.types.private_ip_address_specification._redact_sensitive(
             item
         )
         for item in value

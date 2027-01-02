@@ -60,7 +60,7 @@ class WorkspacesPool(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
     out: WorkspacesPool = {}  # type: ignore[typeddict-item]
     if data.get("PoolId") is not None:
         out["pool_id"] = data["PoolId"]
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
         import capo_workspaces.types.capacity_status
 
         out["capacity_status"] = (
-            capo_workspaces.types.capacity_status.deserialize_aws_json_1_1(
+            capo_workspaces.types.capacity_status._deserialize_aws_json_1_1(
                 data["CapacityStatus"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
         import capo_workspaces.types.workspaces_pool_state
 
         out["state"] = (
-            capo_workspaces.types.workspaces_pool_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspaces_pool_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     else:
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
         import capo_workspaces.types.workspaces_pool_errors
 
         out["errors"] = (
-            capo_workspaces.types.workspaces_pool_errors.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspaces_pool_errors._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
         import capo_workspaces.types.application_settings_response
 
         out["application_settings"] = (
-            capo_workspaces.types.application_settings_response.deserialize_aws_json_1_1(
+            capo_workspaces.types.application_settings_response._deserialize_aws_json_1_1(
                 data["ApplicationSettings"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
         import capo_workspaces.types.timeout_settings
 
         out["timeout_settings"] = (
-            capo_workspaces.types.timeout_settings.deserialize_aws_json_1_1(
+            capo_workspaces.types.timeout_settings._deserialize_aws_json_1_1(
                 data["TimeoutSettings"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
         import capo_workspaces.types.pools_running_mode
 
         out["running_mode"] = (
-            capo_workspaces.types.pools_running_mode.deserialize_aws_json_1_1(
+            capo_workspaces.types.pools_running_mode._deserialize_aws_json_1_1(
                 data["RunningMode"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspacesPool:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspacesPool:
+def _deserialize_cbor(data: dict) -> WorkspacesPool:
     out: WorkspacesPool = {}  # type: ignore[typeddict-item]
     if data.get("PoolId") is not None:
         out["pool_id"] = data["PoolId"]
@@ -169,8 +169,10 @@ def deserialize_cbor(data: dict) -> WorkspacesPool:
     if data.get("CapacityStatus") is not None:
         import capo_workspaces.types.capacity_status
 
-        out["capacity_status"] = capo_workspaces.types.capacity_status.deserialize_cbor(
-            data["CapacityStatus"]
+        out["capacity_status"] = (
+            capo_workspaces.types.capacity_status._deserialize_cbor(
+                data["CapacityStatus"]
+            )
         )
     else:
         raise DeserializationError("WorkspacesPool.capacity_status required")
@@ -183,7 +185,7 @@ def deserialize_cbor(data: dict) -> WorkspacesPool:
     if data.get("State") is not None:
         import capo_workspaces.types.workspaces_pool_state
 
-        out["state"] = capo_workspaces.types.workspaces_pool_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.workspaces_pool_state._deserialize_cbor(
             data["State"]
         )
     else:
@@ -195,7 +197,7 @@ def deserialize_cbor(data: dict) -> WorkspacesPool:
     if data.get("CreatedAt") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created_at"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     else:
@@ -213,14 +215,14 @@ def deserialize_cbor(data: dict) -> WorkspacesPool:
     if data.get("Errors") is not None:
         import capo_workspaces.types.workspaces_pool_errors
 
-        out["errors"] = capo_workspaces.types.workspaces_pool_errors.deserialize_cbor(
+        out["errors"] = capo_workspaces.types.workspaces_pool_errors._deserialize_cbor(
             data["Errors"]
         )
     if data.get("ApplicationSettings") is not None:
         import capo_workspaces.types.application_settings_response
 
         out["application_settings"] = (
-            capo_workspaces.types.application_settings_response.deserialize_cbor(
+            capo_workspaces.types.application_settings_response._deserialize_cbor(
                 data["ApplicationSettings"]
             )
         )
@@ -228,15 +230,17 @@ def deserialize_cbor(data: dict) -> WorkspacesPool:
         import capo_workspaces.types.timeout_settings
 
         out["timeout_settings"] = (
-            capo_workspaces.types.timeout_settings.deserialize_cbor(
+            capo_workspaces.types.timeout_settings._deserialize_cbor(
                 data["TimeoutSettings"]
             )
         )
     if data.get("RunningMode") is not None:
         import capo_workspaces.types.pools_running_mode
 
-        out["running_mode"] = capo_workspaces.types.pools_running_mode.deserialize_cbor(
-            data["RunningMode"]
+        out["running_mode"] = (
+            capo_workspaces.types.pools_running_mode._deserialize_cbor(
+                data["RunningMode"]
+            )
         )
     else:
         out["running_mode"] = "AUTO_STOP"

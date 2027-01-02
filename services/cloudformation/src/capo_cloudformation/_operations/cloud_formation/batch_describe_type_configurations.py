@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CFNRegistryException":
-            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException.from_query(
+            raise capo_cloudformation.errors.cfn_registry_exception.CFNRegistryException._from_query(
                 error_el, message, response=response
             )
         case "TypeConfigurationNotFoundException":
-            raise capo_cloudformation.errors.type_configuration_not_found_exception.TypeConfigurationNotFoundException.from_query(
+            raise capo_cloudformation.errors.type_configuration_not_found_exception.TypeConfigurationNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_response(
 ) -> capo_cloudformation.types.batch_describe_type_configurations_output.BatchDescribeTypeConfigurationsOutput:
     root = fromstring(response.read())
     result = root.find("BatchDescribeTypeConfigurationsResult")
-    out: capo_cloudformation.types.batch_describe_type_configurations_output.BatchDescribeTypeConfigurationsOutput = capo_cloudformation.types.batch_describe_type_configurations_output.deserialize_query(
+    out: capo_cloudformation.types.batch_describe_type_configurations_output.BatchDescribeTypeConfigurationsOutput = capo_cloudformation.types.batch_describe_type_configurations_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -66,7 +66,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.batch_describe_type_configurations_output.BatchDescribeTypeConfigurationsOutput:
     root = fromstring(await response.aread())
     result = root.find("BatchDescribeTypeConfigurationsResult")
-    out: capo_cloudformation.types.batch_describe_type_configurations_output.BatchDescribeTypeConfigurationsOutput = capo_cloudformation.types.batch_describe_type_configurations_output.deserialize_query(
+    out: capo_cloudformation.types.batch_describe_type_configurations_output.BatchDescribeTypeConfigurationsOutput = capo_cloudformation.types.batch_describe_type_configurations_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "BatchDescribeTypeConfigurations"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.batch_describe_type_configurations_input.serialize_query(
+    capo_cloudformation.types.batch_describe_type_configurations_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -19,7 +19,7 @@ class BlockingInstance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BlockingInstance:
+def _deserialize_json(data: dict) -> BlockingInstance:
     out: BlockingInstance = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]
@@ -28,7 +28,9 @@ def deserialize_json(data: dict) -> BlockingInstance:
     if data.get("AwsServiceName") is not None:
         import capo_outposts.types.aws_service_name
 
-        out["aws_service_name"] = capo_outposts.types.aws_service_name.deserialize_json(
-            data["AwsServiceName"]
+        out["aws_service_name"] = (
+            capo_outposts.types.aws_service_name._deserialize_json(
+                data["AwsServiceName"]
+            )
         )
     return out

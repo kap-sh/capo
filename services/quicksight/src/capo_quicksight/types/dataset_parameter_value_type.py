@@ -10,9 +10,9 @@ DatasetParameterValueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetParameterValueType) -> str:
+def _serialize_json(value: DatasetParameterValueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatasetParameterValueType:
+def _deserialize_json(data: str) -> DatasetParameterValueType:
     return cast(DatasetParameterValueType, data)

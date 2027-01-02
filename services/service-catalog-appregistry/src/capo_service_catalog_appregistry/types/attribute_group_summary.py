@@ -43,7 +43,7 @@ class AttributeGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttributeGroupSummary:
+def _deserialize_json(data: dict) -> AttributeGroupSummary:
     out: AttributeGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AttributeGroupSummary:
         import capo_service_catalog_appregistry.types.timestamp
 
         out["creation_time"] = (
-            capo_service_catalog_appregistry.types.timestamp.deserialize_json(
+            capo_service_catalog_appregistry.types.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AttributeGroupSummary:
         import capo_service_catalog_appregistry.types.timestamp
 
         out["last_update_time"] = (
-            capo_service_catalog_appregistry.types.timestamp.deserialize_json(
+            capo_service_catalog_appregistry.types.timestamp._deserialize_json(
                 data["lastUpdateTime"]
             )
         )

@@ -19,13 +19,13 @@ class ListPortfoliosForProductOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPortfoliosForProductOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListPortfoliosForProductOutput:
     out: ListPortfoliosForProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetails") is not None:
         import capo_service_catalog.types.portfolio_details
 
         out["portfolio_details"] = (
-            capo_service_catalog.types.portfolio_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.portfolio_details._deserialize_aws_json_1_1(
                 data["PortfolioDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListPortfoliosForProductOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPortfoliosForProductOutput:
+def _deserialize_cbor(data: dict) -> ListPortfoliosForProductOutput:
     out: ListPortfoliosForProductOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetails") is not None:
         import capo_service_catalog.types.portfolio_details
 
         out["portfolio_details"] = (
-            capo_service_catalog.types.portfolio_details.deserialize_cbor(
+            capo_service_catalog.types.portfolio_details._deserialize_cbor(
                 data["PortfolioDetails"]
             )
         )

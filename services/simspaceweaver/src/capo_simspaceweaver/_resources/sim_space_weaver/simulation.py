@@ -131,11 +131,11 @@ class Simulation:
         ) -> dict[str, Any]:
             import capo_simspaceweaver.types.start_simulation_input
 
-            return capo_simspaceweaver.types.start_simulation_input.redact_sensitive(
+            return capo_simspaceweaver.types.start_simulation_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartSimulation", redact_input=_redact_input),
         )
@@ -200,7 +200,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeSimulation")
         )
         input_: capo_simspaceweaver.types.describe_simulation_input.DescribeSimulationInput = {
@@ -249,7 +249,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopSimulation")
         )
         input_: capo_simspaceweaver.types.stop_simulation_input.StopSimulationInput = {
@@ -298,7 +298,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSimulation")
         )
         input_: capo_simspaceweaver.types.delete_simulation_input.DeleteSimulationInput = {
@@ -351,7 +351,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSimulations")
         )
         input_: capo_simspaceweaver.types.list_simulations_input.ListSimulationsInput = {}
@@ -404,7 +404,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_simspaceweaver.types.create_snapshot_input.CreateSnapshotInput = {
@@ -458,7 +458,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_simspaceweaver.types.delete_app_input.DeleteAppInput = {
@@ -512,7 +512,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeApp")
         )
         input_: capo_simspaceweaver.types.describe_app_input.DescribeAppInput = {
@@ -574,7 +574,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_simspaceweaver.types.list_apps_input.ListAppsInput = {
@@ -649,9 +649,9 @@ class Simulation:
         ) -> dict[str, Any]:
             import capo_simspaceweaver.types.start_app_input
 
-            return capo_simspaceweaver.types.start_app_input.redact_sensitive(input_)
+            return capo_simspaceweaver.types.start_app_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartApp", redact_input=_redact_input)
         )
         input_: capo_simspaceweaver.types.start_app_input.StartAppInput = {
@@ -709,7 +709,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartClock")
         )
         input_: capo_simspaceweaver.types.start_clock_input.StartClockInput = {
@@ -762,7 +762,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopApp")
         )
         input_: capo_simspaceweaver.types.stop_app_input.StopAppInput = {
@@ -813,7 +813,7 @@ class Simulation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopClock")
         )
         input_: capo_simspaceweaver.types.stop_clock_input.StopClockInput = {
@@ -897,11 +897,11 @@ class AsyncSimulation:
         ) -> dict[str, Any]:
             import capo_simspaceweaver.types.start_simulation_input
 
-            return capo_simspaceweaver.types.start_simulation_input.redact_sensitive(
+            return capo_simspaceweaver.types.start_simulation_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StartSimulation", redact_input=_redact_input),
         )
@@ -967,7 +967,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeSimulation")
         )
         input_: capo_simspaceweaver.types.describe_simulation_input.DescribeSimulationInput = {
@@ -1017,7 +1017,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopSimulation")
         )
         input_: capo_simspaceweaver.types.stop_simulation_input.StopSimulationInput = {
@@ -1067,7 +1067,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSimulation")
         )
         input_: capo_simspaceweaver.types.delete_simulation_input.DeleteSimulationInput = {
@@ -1121,7 +1121,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSimulations")
         )
         input_: capo_simspaceweaver.types.list_simulations_input.ListSimulationsInput = {}
@@ -1175,7 +1175,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_simspaceweaver.types.create_snapshot_input.CreateSnapshotInput = {
@@ -1230,7 +1230,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_simspaceweaver.types.delete_app_input.DeleteAppInput = {
@@ -1285,7 +1285,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeApp")
         )
         input_: capo_simspaceweaver.types.describe_app_input.DescribeAppInput = {
@@ -1348,7 +1348,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_simspaceweaver.types.list_apps_input.ListAppsInput = {
@@ -1424,9 +1424,9 @@ class AsyncSimulation:
         ) -> dict[str, Any]:
             import capo_simspaceweaver.types.start_app_input
 
-            return capo_simspaceweaver.types.start_app_input.redact_sensitive(input_)
+            return capo_simspaceweaver.types.start_app_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartApp", redact_input=_redact_input)
         )
         input_: capo_simspaceweaver.types.start_app_input.StartAppInput = {
@@ -1485,7 +1485,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartClock")
         )
         input_: capo_simspaceweaver.types.start_clock_input.StartClockInput = {
@@ -1539,7 +1539,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopApp")
         )
         input_: capo_simspaceweaver.types.stop_app_input.StopAppInput = {
@@ -1591,7 +1591,7 @@ class AsyncSimulation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopClock")
         )
         input_: capo_simspaceweaver.types.stop_clock_input.StopClockInput = {

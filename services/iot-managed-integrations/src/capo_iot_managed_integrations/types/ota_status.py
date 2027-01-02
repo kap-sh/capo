@@ -12,5 +12,5 @@ OtaStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> OtaStatus:
+def _deserialize_json(data: str) -> OtaStatus:
     return cast(OtaStatus, data)

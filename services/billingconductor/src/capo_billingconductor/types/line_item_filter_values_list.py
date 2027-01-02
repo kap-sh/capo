@@ -11,18 +11,18 @@ LineItemFilterValuesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineItemFilterValuesList) -> list:
+def _serialize_json(value: LineItemFilterValuesList) -> list:
     import capo_billingconductor.types.line_item_filter_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_billingconductor.types.line_item_filter_value.serialize_json(item)
+            capo_billingconductor.types.line_item_filter_value._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> LineItemFilterValuesList:
+def _deserialize_json(data: list) -> LineItemFilterValuesList:
     import capo_billingconductor.types.line_item_filter_value
 
     out: LineItemFilterValuesList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> LineItemFilterValuesList:
         if item is None:
             continue
         out.append(
-            capo_billingconductor.types.line_item_filter_value.deserialize_json(item)
+            capo_billingconductor.types.line_item_filter_value._deserialize_json(item)
         )
     return out

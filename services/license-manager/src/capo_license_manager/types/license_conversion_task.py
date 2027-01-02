@@ -44,7 +44,7 @@ class LicenseConversionTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LicenseConversionTask:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseConversionTask:
     out: LicenseConversionTask = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConversionTaskId") is not None:
         out["license_conversion_task_id"] = data["LicenseConversionTaskId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConversionTask:
         import capo_license_manager.types.license_conversion_context
 
         out["source_license_context"] = (
-            capo_license_manager.types.license_conversion_context.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_conversion_context._deserialize_aws_json_1_1(
                 data["SourceLicenseContext"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConversionTask:
         import capo_license_manager.types.license_conversion_context
 
         out["destination_license_context"] = (
-            capo_license_manager.types.license_conversion_context.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_conversion_context._deserialize_aws_json_1_1(
                 data["DestinationLicenseContext"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConversionTask:
         import capo_license_manager.types.license_conversion_task_status
 
         out["status"] = (
-            capo_license_manager.types.license_conversion_task_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_conversion_task_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConversionTask:
         import capo_license_manager.types.date_time
 
         out["start_time"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["StartTime"]
             )
         )
@@ -88,14 +88,16 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseConversionTask:
         import capo_license_manager.types.date_time
 
         out["license_conversion_time"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["LicenseConversionTime"]
             )
         )
     if data.get("EndTime") is not None:
         import capo_license_manager.types.date_time
 
-        out["end_time"] = capo_license_manager.types.date_time.deserialize_aws_json_1_1(
-            data["EndTime"]
+        out["end_time"] = (
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
+                data["EndTime"]
+            )
         )
     return out

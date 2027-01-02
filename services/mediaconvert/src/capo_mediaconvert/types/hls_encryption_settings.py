@@ -46,7 +46,7 @@ class HlsEncryptionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsEncryptionSettings) -> dict:
+def _serialize_json(value: HlsEncryptionSettings) -> dict:
     out: dict = {}
     if "constant_initialization_vector" in value:
         out["constantInitializationVector"] = value["constant_initialization_vector"]
@@ -54,7 +54,7 @@ def serialize_json(value: HlsEncryptionSettings) -> dict:
         import capo_mediaconvert.types.hls_encryption_type
 
         out["encryptionMethod"] = (
-            capo_mediaconvert.types.hls_encryption_type.serialize_json(
+            capo_mediaconvert.types.hls_encryption_type._serialize_json(
                 value["encryption_method"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: HlsEncryptionSettings) -> dict:
         import capo_mediaconvert.types.hls_initialization_vector_in_manifest
 
         out["initializationVectorInManifest"] = (
-            capo_mediaconvert.types.hls_initialization_vector_in_manifest.serialize_json(
+            capo_mediaconvert.types.hls_initialization_vector_in_manifest._serialize_json(
                 value["initialization_vector_in_manifest"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: HlsEncryptionSettings) -> dict:
         import capo_mediaconvert.types.hls_offline_encrypted
 
         out["offlineEncrypted"] = (
-            capo_mediaconvert.types.hls_offline_encrypted.serialize_json(
+            capo_mediaconvert.types.hls_offline_encrypted._serialize_json(
                 value["offline_encrypted"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: HlsEncryptionSettings) -> dict:
         import capo_mediaconvert.types.speke_key_provider
 
         out["spekeKeyProvider"] = (
-            capo_mediaconvert.types.speke_key_provider.serialize_json(
+            capo_mediaconvert.types.speke_key_provider._serialize_json(
                 value["speke_key_provider"]
             )
         )
@@ -86,20 +86,20 @@ def serialize_json(value: HlsEncryptionSettings) -> dict:
         import capo_mediaconvert.types.static_key_provider
 
         out["staticKeyProvider"] = (
-            capo_mediaconvert.types.static_key_provider.serialize_json(
+            capo_mediaconvert.types.static_key_provider._serialize_json(
                 value["static_key_provider"]
             )
         )
     if "type" in value:
         import capo_mediaconvert.types.hls_key_provider_type
 
-        out["type"] = capo_mediaconvert.types.hls_key_provider_type.serialize_json(
+        out["type"] = capo_mediaconvert.types.hls_key_provider_type._serialize_json(
             value["type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsEncryptionSettings:
+def _deserialize_json(data: dict) -> HlsEncryptionSettings:
     out: HlsEncryptionSettings = {}  # type: ignore[typeddict-item]
     if data.get("constantInitializationVector") is not None:
         out["constant_initialization_vector"] = data["constantInitializationVector"]
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> HlsEncryptionSettings:
         import capo_mediaconvert.types.hls_encryption_type
 
         out["encryption_method"] = (
-            capo_mediaconvert.types.hls_encryption_type.deserialize_json(
+            capo_mediaconvert.types.hls_encryption_type._deserialize_json(
                 data["encryptionMethod"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> HlsEncryptionSettings:
         import capo_mediaconvert.types.hls_initialization_vector_in_manifest
 
         out["initialization_vector_in_manifest"] = (
-            capo_mediaconvert.types.hls_initialization_vector_in_manifest.deserialize_json(
+            capo_mediaconvert.types.hls_initialization_vector_in_manifest._deserialize_json(
                 data["initializationVectorInManifest"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> HlsEncryptionSettings:
         import capo_mediaconvert.types.hls_offline_encrypted
 
         out["offline_encrypted"] = (
-            capo_mediaconvert.types.hls_offline_encrypted.deserialize_json(
+            capo_mediaconvert.types.hls_offline_encrypted._deserialize_json(
                 data["offlineEncrypted"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> HlsEncryptionSettings:
         import capo_mediaconvert.types.speke_key_provider
 
         out["speke_key_provider"] = (
-            capo_mediaconvert.types.speke_key_provider.deserialize_json(
+            capo_mediaconvert.types.speke_key_provider._deserialize_json(
                 data["spekeKeyProvider"]
             )
         )
@@ -139,14 +139,14 @@ def deserialize_json(data: dict) -> HlsEncryptionSettings:
         import capo_mediaconvert.types.static_key_provider
 
         out["static_key_provider"] = (
-            capo_mediaconvert.types.static_key_provider.deserialize_json(
+            capo_mediaconvert.types.static_key_provider._deserialize_json(
                 data["staticKeyProvider"]
             )
         )
     if data.get("type") is not None:
         import capo_mediaconvert.types.hls_key_provider_type
 
-        out["type"] = capo_mediaconvert.types.hls_key_provider_type.deserialize_json(
+        out["type"] = capo_mediaconvert.types.hls_key_provider_type._deserialize_json(
             data["type"]
         )
     return out

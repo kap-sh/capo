@@ -10,9 +10,9 @@ FocusMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FocusMode) -> str:
+def _serialize_json(value: FocusMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FocusMode:
+def _deserialize_json(data: str) -> FocusMode:
     return cast(FocusMode, data)

@@ -19,38 +19,38 @@ class PortalTheme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalTheme) -> dict:
+def _serialize_json(value: PortalTheme) -> dict:
     out: dict = {}
     if "custom_colors" in value:
         import capo_apigatewayv2.types.custom_colors
 
-        out["customColors"] = capo_apigatewayv2.types.custom_colors.serialize_json(
+        out["customColors"] = capo_apigatewayv2.types.custom_colors._serialize_json(
             value["custom_colors"]
         )
     if "logo_last_uploaded" in value:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["logoLastUploaded"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.serialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._serialize_json(
                 value["logo_last_uploaded"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PortalTheme:
+def _deserialize_json(data: dict) -> PortalTheme:
     out: PortalTheme = {}  # type: ignore[typeddict-item]
     if data.get("customColors") is not None:
         import capo_apigatewayv2.types.custom_colors
 
-        out["custom_colors"] = capo_apigatewayv2.types.custom_colors.deserialize_json(
+        out["custom_colors"] = capo_apigatewayv2.types.custom_colors._deserialize_json(
             data["customColors"]
         )
     if data.get("logoLastUploaded") is not None:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["logo_last_uploaded"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["logoLastUploaded"]
             )
         )

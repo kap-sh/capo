@@ -19,12 +19,12 @@ class KekValidationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KekValidationRequest) -> dict:
+def _serialize_json(value: KekValidationRequest) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.symmetric_key_algorithm
 
     out["DeriveKeyAlgorithm"] = (
-        capo_payment_cryptography_data.types.symmetric_key_algorithm.serialize_json(
+        capo_payment_cryptography_data.types.symmetric_key_algorithm._serialize_json(
             value["derive_key_algorithm"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_json(value: KekValidationRequest) -> dict:
         import capo_payment_cryptography_data.types.random_key_max_length
 
         out["RandomKeyMaxLength"] = (
-            capo_payment_cryptography_data.types.random_key_max_length.serialize_json(
+            capo_payment_cryptography_data.types.random_key_max_length._serialize_json(
                 value["random_key_max_length"]
             )
         )

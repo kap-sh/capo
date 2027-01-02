@@ -42,7 +42,7 @@ class EbsCardInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EbsCardInfo:
+def _deserialize_ec2_query(el: Element) -> EbsCardInfo:
     out: EbsCardInfo = {}  # type: ignore[typeddict-item]
     child_ebs_card_index = el.find("ebsCardIndex")
     if child_ebs_card_index is not None:

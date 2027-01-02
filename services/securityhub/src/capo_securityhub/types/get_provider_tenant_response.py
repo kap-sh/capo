@@ -48,7 +48,7 @@ class GetProviderTenantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProviderTenantResponse:
+def _deserialize_json(data: dict) -> GetProviderTenantResponse:
     out: GetProviderTenantResponse = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]
@@ -59,14 +59,14 @@ def deserialize_json(data: dict) -> GetProviderTenantResponse:
     if data.get("TenantData") is not None:
         import capo_securityhub.types.tenant_data_list
 
-        out["tenant_data"] = capo_securityhub.types.tenant_data_list.deserialize_json(
+        out["tenant_data"] = capo_securityhub.types.tenant_data_list._deserialize_json(
             data["TenantData"]
         )
     if data.get("EncryptionKeyType") is not None:
         import capo_securityhub.types.encryption_key_type
 
         out["encryption_key_type"] = (
-            capo_securityhub.types.encryption_key_type.deserialize_json(
+            capo_securityhub.types.encryption_key_type._deserialize_json(
                 data["EncryptionKeyType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetProviderTenantResponse:
     if data.get("TenantStatus") is not None:
         import capo_securityhub.types.tenant_status
 
-        out["tenant_status"] = capo_securityhub.types.tenant_status.deserialize_json(
+        out["tenant_status"] = capo_securityhub.types.tenant_status._deserialize_json(
             data["TenantStatus"]
         )
     if data.get("TenantStatusReason") is not None:
@@ -83,24 +83,24 @@ def deserialize_json(data: dict) -> GetProviderTenantResponse:
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetProviderTenantResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetProviderTenantResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tenant_data" in value:
         import capo_securityhub.types.tenant_data_list
 
-        out["tenant_data"] = capo_securityhub.types.tenant_data_list.redact_sensitive(
+        out["tenant_data"] = capo_securityhub.types.tenant_data_list._redact_sensitive(
             value["tenant_data"]
         )
     return out

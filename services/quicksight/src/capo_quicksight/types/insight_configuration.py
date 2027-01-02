@@ -24,19 +24,19 @@ class InsightConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightConfiguration) -> dict:
+def _serialize_json(value: InsightConfiguration) -> dict:
     out: dict = {}
     if "computations" in value:
         import capo_quicksight.types.computation_list
 
-        out["Computations"] = capo_quicksight.types.computation_list.serialize_json(
+        out["Computations"] = capo_quicksight.types.computation_list._serialize_json(
             value["computations"]
         )
     if "custom_narrative" in value:
         import capo_quicksight.types.custom_narrative_options
 
         out["CustomNarrative"] = (
-            capo_quicksight.types.custom_narrative_options.serialize_json(
+            capo_quicksight.types.custom_narrative_options._serialize_json(
                 value["custom_narrative"]
             )
         )
@@ -44,26 +44,26 @@ def serialize_json(value: InsightConfiguration) -> dict:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InsightConfiguration:
+def _deserialize_json(data: dict) -> InsightConfiguration:
     out: InsightConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Computations") is not None:
         import capo_quicksight.types.computation_list
 
-        out["computations"] = capo_quicksight.types.computation_list.deserialize_json(
+        out["computations"] = capo_quicksight.types.computation_list._deserialize_json(
             data["Computations"]
         )
     if data.get("CustomNarrative") is not None:
         import capo_quicksight.types.custom_narrative_options
 
         out["custom_narrative"] = (
-            capo_quicksight.types.custom_narrative_options.deserialize_json(
+            capo_quicksight.types.custom_narrative_options._deserialize_json(
                 data["CustomNarrative"]
             )
         )
@@ -71,19 +71,19 @@ def deserialize_json(data: dict) -> InsightConfiguration:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InsightConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: InsightConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "computations" in value:
         import capo_quicksight.types.computation_list
 
-        out["computations"] = capo_quicksight.types.computation_list.redact_sensitive(
+        out["computations"] = capo_quicksight.types.computation_list._redact_sensitive(
             value["computations"]
         )
     return out

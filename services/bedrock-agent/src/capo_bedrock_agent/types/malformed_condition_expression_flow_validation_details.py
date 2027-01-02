@@ -20,7 +20,7 @@ class MalformedConditionExpressionFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MalformedConditionExpressionFlowValidationDetails:
+def _deserialize_json(data: dict) -> MalformedConditionExpressionFlowValidationDetails:
     out: MalformedConditionExpressionFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("node") is not None:
         out["node"] = data["node"]

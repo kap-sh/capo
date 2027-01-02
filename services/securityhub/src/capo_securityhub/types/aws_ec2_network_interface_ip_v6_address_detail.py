@@ -14,14 +14,14 @@ class AwsEc2NetworkInterfaceIpV6AddressDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2NetworkInterfaceIpV6AddressDetail) -> dict:
+def _serialize_json(value: AwsEc2NetworkInterfaceIpV6AddressDetail) -> dict:
     out: dict = {}
     if "ip_v6_address" in value:
         out["IpV6Address"] = value["ip_v6_address"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2NetworkInterfaceIpV6AddressDetail:
+def _deserialize_json(data: dict) -> AwsEc2NetworkInterfaceIpV6AddressDetail:
     out: AwsEc2NetworkInterfaceIpV6AddressDetail = {}  # type: ignore[typeddict-item]
     if data.get("IpV6Address") is not None:
         out["ip_v6_address"] = data["IpV6Address"]

@@ -11,20 +11,20 @@ CredentialProviderConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialProviderConfigurations) -> list:
+def _serialize_json(value: CredentialProviderConfigurations) -> list:
     import capo_bedrock_agentcore_control.types.credential_provider_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.credential_provider_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> CredentialProviderConfigurations:
+def _deserialize_json(data: list) -> CredentialProviderConfigurations:
     import capo_bedrock_agentcore_control.types.credential_provider_configuration
 
     out: CredentialProviderConfigurations = []
@@ -32,18 +32,18 @@ def deserialize_json(data: list) -> CredentialProviderConfigurations:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.credential_provider_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.credential_provider_configuration._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CredentialProviderConfigurations) -> list[Any]:
+def _redact_sensitive(value: CredentialProviderConfigurations) -> list[Any]:
     import capo_bedrock_agentcore_control.types.credential_provider_configuration
 
     return [
-        capo_bedrock_agentcore_control.types.credential_provider_configuration.redact_sensitive(
+        capo_bedrock_agentcore_control.types.credential_provider_configuration._redact_sensitive(
             item
         )
         for item in value

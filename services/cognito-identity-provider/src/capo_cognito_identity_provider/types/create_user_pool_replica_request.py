@@ -24,7 +24,7 @@ class CreateUserPoolReplicaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserPoolReplicaRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserPoolReplicaRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["RegionName"] = value["region_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CreateUserPoolReplicaRequest) -> dict:
         import capo_cognito_identity_provider.types.user_pool_tags_type
 
         out["UserPoolTags"] = (
-            capo_cognito_identity_provider.types.user_pool_tags_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_tags_type._serialize_aws_json_1_1(
                 value["user_pool_tags"]
             )
         )

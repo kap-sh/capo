@@ -26,24 +26,24 @@ class CalculationStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculationStatus:
+def _deserialize_json(data: dict) -> CalculationStatus:
     out: CalculationStatus = {}  # type: ignore[typeddict-item]
     if data.get("SubmissionDateTime") is not None:
         import capo_athena.types.date
 
-        out["submission_date_time"] = capo_athena.types.date.deserialize_json(
+        out["submission_date_time"] = capo_athena.types.date._deserialize_json(
             data["SubmissionDateTime"]
         )
     if data.get("CompletionDateTime") is not None:
         import capo_athena.types.date
 
-        out["completion_date_time"] = capo_athena.types.date.deserialize_json(
+        out["completion_date_time"] = capo_athena.types.date._deserialize_json(
             data["CompletionDateTime"]
         )
     if data.get("State") is not None:
         import capo_athena.types.calculation_execution_state
 
-        out["state"] = capo_athena.types.calculation_execution_state.deserialize_json(
+        out["state"] = capo_athena.types.calculation_execution_state._deserialize_json(
             data["State"]
         )
     if data.get("StateChangeReason") is not None:

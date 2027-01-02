@@ -17,12 +17,12 @@ class GetClassifiersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetClassifiersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetClassifiersResponse:
     out: GetClassifiersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Classifiers") is not None:
         import capo_glue.types.classifier_list
 
-        out["classifiers"] = capo_glue.types.classifier_list.deserialize_aws_json_1_1(
+        out["classifiers"] = capo_glue.types.classifier_list._deserialize_aws_json_1_1(
             data["Classifiers"]
         )
     if data.get("NextToken") is not None:

@@ -12,9 +12,9 @@ SSEType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> SSEType:
+def _from_ec2_query_text(text: str) -> SSEType:
     return cast(SSEType, text)
 
 
-def deserialize_ec2_query(el: Element) -> SSEType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> SSEType:
+    return _from_ec2_query_text(el.text or "")

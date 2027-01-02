@@ -43,7 +43,7 @@ class UpdateProductResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateProductResponse:
+def _deserialize_json(data: dict) -> UpdateProductResponse:
     out: UpdateProductResponse = {}  # type: ignore[typeddict-item]
     if data.get("productId") is not None:
         out["product_id"] = data["productId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> UpdateProductResponse:
     if data.get("displayOrder") is not None:
         import capo_apiportal.types.display_order
 
-        out["display_order"] = capo_apiportal.types.display_order.deserialize_json(
+        out["display_order"] = capo_apiportal.types.display_order._deserialize_json(
             data["displayOrder"]
         )
     if data.get("description") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> UpdateProductResponse:
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -79,21 +79,21 @@ def deserialize_json(data: dict) -> UpdateProductResponse:
         import capo_apiportal.types.api_selection_configuration
 
         out["api_selection_configuration"] = (
-            capo_apiportal.types.api_selection_configuration.deserialize_json(
+            capo_apiportal.types.api_selection_configuration._deserialize_json(
                 data["apiSelectionConfiguration"]
             )
         )
     if data.get("status") is not None:
         import capo_apiportal.types.product_status
 
-        out["status"] = capo_apiportal.types.product_status.deserialize_json(
+        out["status"] = capo_apiportal.types.product_status._deserialize_json(
             data["status"]
         )
     if data.get("failureReason") is not None:
         import capo_apiportal.types.product_failure_reason
 
         out["failure_reason"] = (
-            capo_apiportal.types.product_failure_reason.deserialize_json(
+            capo_apiportal.types.product_failure_reason._deserialize_json(
                 data["failureReason"]
             )
         )

@@ -66,7 +66,7 @@ class MetaLibraryTemplateDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetaLibraryTemplateDefinition:
+def _deserialize_json(data: dict) -> MetaLibraryTemplateDefinition:
     out: MetaLibraryTemplateDefinition = {}  # type: ignore[typeddict-item]
     if data.get("templateName") is not None:
         out["template_name"] = data["templateName"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> MetaLibraryTemplateDefinition:
         import capo_socialmessaging.types.meta_industries
 
         out["template_industry"] = (
-            capo_socialmessaging.types.meta_industries.deserialize_json(
+            capo_socialmessaging.types.meta_industries._deserialize_json(
                 data["templateIndustry"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> MetaLibraryTemplateDefinition:
         import capo_socialmessaging.types.meta_library_template_button_list
 
         out["template_buttons"] = (
-            capo_socialmessaging.types.meta_library_template_button_list.deserialize_json(
+            capo_socialmessaging.types.meta_library_template_button_list._deserialize_json(
                 data["templateButtons"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> MetaLibraryTemplateDefinition:
         import capo_socialmessaging.types.meta_template_body_example_params
 
         out["template_body_example_params"] = (
-            capo_socialmessaging.types.meta_template_body_example_params.deserialize_json(
+            capo_socialmessaging.types.meta_template_body_example_params._deserialize_json(
                 data["templateBodyExampleParams"]
             )
         )

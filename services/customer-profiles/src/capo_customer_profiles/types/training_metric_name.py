@@ -20,5 +20,5 @@ TrainingMetricName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TrainingMetricName:
+def _deserialize_json(data: str) -> TrainingMetricName:
     return cast(TrainingMetricName, data)

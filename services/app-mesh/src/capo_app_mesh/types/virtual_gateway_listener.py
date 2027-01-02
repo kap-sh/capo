@@ -33,47 +33,47 @@ class VirtualGatewayListener(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayListener) -> dict:
+def _serialize_json(value: VirtualGatewayListener) -> dict:
     out: dict = {}
     if "health_check" in value:
         import capo_app_mesh.types.virtual_gateway_health_check_policy
 
         out["healthCheck"] = (
-            capo_app_mesh.types.virtual_gateway_health_check_policy.serialize_json(
+            capo_app_mesh.types.virtual_gateway_health_check_policy._serialize_json(
                 value["health_check"]
             )
         )
     import capo_app_mesh.types.virtual_gateway_port_mapping
 
     out["portMapping"] = (
-        capo_app_mesh.types.virtual_gateway_port_mapping.serialize_json(
+        capo_app_mesh.types.virtual_gateway_port_mapping._serialize_json(
             value["port_mapping"]
         )
     )
     if "tls" in value:
         import capo_app_mesh.types.virtual_gateway_listener_tls
 
-        out["tls"] = capo_app_mesh.types.virtual_gateway_listener_tls.serialize_json(
+        out["tls"] = capo_app_mesh.types.virtual_gateway_listener_tls._serialize_json(
             value["tls"]
         )
     if "connection_pool" in value:
         import capo_app_mesh.types.virtual_gateway_connection_pool
 
         out["connectionPool"] = (
-            capo_app_mesh.types.virtual_gateway_connection_pool.serialize_json(
+            capo_app_mesh.types.virtual_gateway_connection_pool._serialize_json(
                 value["connection_pool"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayListener:
+def _deserialize_json(data: dict) -> VirtualGatewayListener:
     out: VirtualGatewayListener = {}  # type: ignore[typeddict-item]
     if data.get("healthCheck") is not None:
         import capo_app_mesh.types.virtual_gateway_health_check_policy
 
         out["health_check"] = (
-            capo_app_mesh.types.virtual_gateway_health_check_policy.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_health_check_policy._deserialize_json(
                 data["healthCheck"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> VirtualGatewayListener:
         import capo_app_mesh.types.virtual_gateway_port_mapping
 
         out["port_mapping"] = (
-            capo_app_mesh.types.virtual_gateway_port_mapping.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_port_mapping._deserialize_json(
                 data["portMapping"]
             )
         )
@@ -90,14 +90,14 @@ def deserialize_json(data: dict) -> VirtualGatewayListener:
     if data.get("tls") is not None:
         import capo_app_mesh.types.virtual_gateway_listener_tls
 
-        out["tls"] = capo_app_mesh.types.virtual_gateway_listener_tls.deserialize_json(
+        out["tls"] = capo_app_mesh.types.virtual_gateway_listener_tls._deserialize_json(
             data["tls"]
         )
     if data.get("connectionPool") is not None:
         import capo_app_mesh.types.virtual_gateway_connection_pool
 
         out["connection_pool"] = (
-            capo_app_mesh.types.virtual_gateway_connection_pool.deserialize_json(
+            capo_app_mesh.types.virtual_gateway_connection_pool._deserialize_json(
                 data["connectionPool"]
             )
         )

@@ -19,13 +19,13 @@ class ListMediaPipelinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMediaPipelinesResponse:
+def _deserialize_json(data: dict) -> ListMediaPipelinesResponse:
     out: ListMediaPipelinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("MediaPipelines") is not None:
         import capo_chime_sdk_media_pipelines.types.media_pipeline_list
 
         out["media_pipelines"] = (
-            capo_chime_sdk_media_pipelines.types.media_pipeline_list.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_pipeline_list._deserialize_json(
                 data["MediaPipelines"]
             )
         )

@@ -19,7 +19,7 @@ class DashboardValidationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DashboardValidationMessage:
+def _deserialize_aws_json_1_0(data: dict) -> DashboardValidationMessage:
     out: DashboardValidationMessage = {}  # type: ignore[typeddict-item]
     if data.get("DataPath") is not None:
         out["data_path"] = data["DataPath"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardValidationMessage:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DashboardValidationMessage:
+def _deserialize_query(el: Element) -> DashboardValidationMessage:
     out: DashboardValidationMessage = {}  # type: ignore[typeddict-item]
     child_data_path = el.find("DataPath")
     if child_data_path is not None:
@@ -41,7 +41,7 @@ def deserialize_query(el: Element) -> DashboardValidationMessage:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DashboardValidationMessage:
+def _deserialize_cbor(data: dict) -> DashboardValidationMessage:
     out: DashboardValidationMessage = {}  # type: ignore[typeddict-item]
     if data.get("DataPath") is not None:
         out["data_path"] = data["DataPath"]

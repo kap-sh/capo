@@ -24,7 +24,7 @@ class UnsuccessfulSuppressionResponseObject(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnsuccessfulSuppressionResponseObject:
+def _deserialize_ec2_query(el: Element) -> UnsuccessfulSuppressionResponseObject:
     out: UnsuccessfulSuppressionResponseObject = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -33,14 +33,16 @@ def deserialize_ec2_query(el: Element) -> UnsuccessfulSuppressionResponseObject:
     if child_suppress_at is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["suppress_at"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_suppress_at
+        out["suppress_at"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_suppress_at
+            )
         )
     child_resume_at = el.find("resumeAt")
     if child_resume_at is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["resume_at"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["resume_at"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_resume_at
         )
     child_reason = el.find("reason")

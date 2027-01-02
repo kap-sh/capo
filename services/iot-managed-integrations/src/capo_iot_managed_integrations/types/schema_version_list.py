@@ -11,7 +11,7 @@ SchemaVersionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SchemaVersionList:
+def _deserialize_json(data: list) -> SchemaVersionList:
     import capo_iot_managed_integrations.types.schema_version_list_item
 
     out: SchemaVersionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SchemaVersionList:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.schema_version_list_item.deserialize_json(
+            capo_iot_managed_integrations.types.schema_version_list_item._deserialize_json(
                 item
             )
         )

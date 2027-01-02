@@ -21,7 +21,7 @@ class HttpGatewayRoutePrefixRewrite(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpGatewayRoutePrefixRewrite) -> dict:
+def _serialize_json(value: HttpGatewayRoutePrefixRewrite) -> dict:
     out: dict = {}
     if "default_prefix" in value:
         out["defaultPrefix"] = value["default_prefix"]
@@ -30,7 +30,7 @@ def serialize_json(value: HttpGatewayRoutePrefixRewrite) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HttpGatewayRoutePrefixRewrite:
+def _deserialize_json(data: dict) -> HttpGatewayRoutePrefixRewrite:
     out: HttpGatewayRoutePrefixRewrite = {}  # type: ignore[typeddict-item]
     if data.get("defaultPrefix") is not None:
         out["default_prefix"] = data["defaultPrefix"]

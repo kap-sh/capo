@@ -19,7 +19,7 @@ class GetReservedNodeExchangeOfferingsInputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetReservedNodeExchangeOfferingsInputMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

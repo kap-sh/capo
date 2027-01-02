@@ -19,7 +19,7 @@ class InputLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputLocation) -> dict:
+def _serialize_json(value: InputLocation) -> dict:
     out: dict = {}
     if "password_param" in value:
         out["passwordParam"] = value["password_param"]
@@ -30,7 +30,7 @@ def serialize_json(value: InputLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputLocation:
+def _deserialize_json(data: dict) -> InputLocation:
     out: InputLocation = {}  # type: ignore[typeddict-item]
     if data.get("passwordParam") is not None:
         out["password_param"] = data["passwordParam"]

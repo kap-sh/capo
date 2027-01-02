@@ -26,7 +26,7 @@ class ListScheduledQueriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListScheduledQueriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListScheduledQueriesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListScheduledQueriesRequest) -> dict:
         import capo_cloudwatch_logs.types.scheduled_query_state
 
         out["state"] = (
-            capo_cloudwatch_logs.types.scheduled_query_state.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.scheduled_query_state._serialize_aws_json_1_1(
                 value["state"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListScheduledQueriesRequest) -> dict:
         import capo_cloudwatch_logs.types.schedule_type
 
         out["scheduleType"] = (
-            capo_cloudwatch_logs.types.schedule_type.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.schedule_type._serialize_aws_json_1_1(
                 value["schedule_type"]
             )
         )

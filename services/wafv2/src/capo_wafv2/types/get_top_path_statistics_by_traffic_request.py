@@ -41,17 +41,17 @@ class GetTopPathStatisticsByTrafficRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTopPathStatisticsByTrafficRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTopPathStatisticsByTrafficRequest) -> dict:
     out: dict = {}
     out["WebAclArn"] = value["web_acl_arn"]
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     if "uri_path_prefix" in value:
         out["UriPathPrefix"] = value["uri_path_prefix"]
     import capo_wafv2.types.time_window
 
-    out["TimeWindow"] = capo_wafv2.types.time_window.serialize_aws_json_1_1(
+    out["TimeWindow"] = capo_wafv2.types.time_window._serialize_aws_json_1_1(
         value["time_window"]
     )
     if "bot_category" in value:

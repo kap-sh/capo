@@ -16,7 +16,7 @@ class CreateCrossAccountAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCrossAccountAuthorizationResponse:
+def _deserialize_json(data: dict) -> CreateCrossAccountAuthorizationResponse:
     out: CreateCrossAccountAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountAuthorization") is not None:
         out["cross_account_authorization"] = data["crossAccountAuthorization"]

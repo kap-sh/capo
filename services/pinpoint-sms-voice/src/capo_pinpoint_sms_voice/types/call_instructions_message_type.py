@@ -14,7 +14,7 @@ class CallInstructionsMessageType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CallInstructionsMessageType) -> dict:
+def _serialize_json(value: CallInstructionsMessageType) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]

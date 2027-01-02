@@ -24,7 +24,7 @@ class DeleteLineageEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLineageEventOutput:
+def _deserialize_json(data: dict) -> DeleteLineageEventOutput:
     out: DeleteLineageEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DeleteLineageEventOutput:
         import capo_datazone.types.lineage_event_processing_status
 
         out["processing_status"] = (
-            capo_datazone.types.lineage_event_processing_status.deserialize_json(
+            capo_datazone.types.lineage_event_processing_status._deserialize_json(
                 data["processingStatus"]
             )
         )

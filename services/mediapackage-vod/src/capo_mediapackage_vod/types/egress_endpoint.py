@@ -20,7 +20,7 @@ class EgressEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EgressEndpoint:
+def _deserialize_json(data: dict) -> EgressEndpoint:
     out: EgressEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("packagingConfigurationId") is not None:
         out["packaging_configuration_id"] = data["packagingConfigurationId"]

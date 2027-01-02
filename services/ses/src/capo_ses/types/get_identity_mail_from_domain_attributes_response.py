@@ -18,14 +18,14 @@ class GetIdentityMailFromDomainAttributesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetIdentityMailFromDomainAttributesResponse:
+def _deserialize_query(el: Element) -> GetIdentityMailFromDomainAttributesResponse:
     out: GetIdentityMailFromDomainAttributesResponse = {}  # type: ignore[typeddict-item]
     child_mail_from_domain_attributes = el.find("MailFromDomainAttributes")
     if child_mail_from_domain_attributes is not None:
         import capo_ses.types.mail_from_domain_attributes
 
         out["mail_from_domain_attributes"] = (
-            capo_ses.types.mail_from_domain_attributes.deserialize_query(
+            capo_ses.types.mail_from_domain_attributes._deserialize_query(
                 child_mail_from_domain_attributes
             )
         )

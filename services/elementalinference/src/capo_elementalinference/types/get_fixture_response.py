@@ -27,7 +27,7 @@ class GetFixtureResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFixtureResponse:
+def _deserialize_json(data: dict) -> GetFixtureResponse:
     out: GetFixtureResponse = {}  # type: ignore[typeddict-item]
     if data.get("fixtureId") is not None:
         out["fixture_id"] = data["fixtureId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> GetFixtureResponse:
         import capo_elementalinference.types.competitor_list
 
         out["competitors"] = (
-            capo_elementalinference.types.competitor_list.deserialize_json(
+            capo_elementalinference.types.competitor_list._deserialize_json(
                 data["competitors"]
             )
         )

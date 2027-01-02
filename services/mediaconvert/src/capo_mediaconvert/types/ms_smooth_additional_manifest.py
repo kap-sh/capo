@@ -21,7 +21,7 @@ class MsSmoothAdditionalManifest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MsSmoothAdditionalManifest) -> dict:
+def _serialize_json(value: MsSmoothAdditionalManifest) -> dict:
     out: dict = {}
     if "manifest_name_modifier" in value:
         out["manifestNameModifier"] = value["manifest_name_modifier"]
@@ -29,14 +29,14 @@ def serialize_json(value: MsSmoothAdditionalManifest) -> dict:
         import capo_mediaconvert.types.__list_of__string_min1
 
         out["selectedOutputs"] = (
-            capo_mediaconvert.types.__list_of__string_min1.serialize_json(
+            capo_mediaconvert.types.__list_of__string_min1._serialize_json(
                 value["selected_outputs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MsSmoothAdditionalManifest:
+def _deserialize_json(data: dict) -> MsSmoothAdditionalManifest:
     out: MsSmoothAdditionalManifest = {}  # type: ignore[typeddict-item]
     if data.get("manifestNameModifier") is not None:
         out["manifest_name_modifier"] = data["manifestNameModifier"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> MsSmoothAdditionalManifest:
         import capo_mediaconvert.types.__list_of__string_min1
 
         out["selected_outputs"] = (
-            capo_mediaconvert.types.__list_of__string_min1.deserialize_json(
+            capo_mediaconvert.types.__list_of__string_min1._deserialize_json(
                 data["selectedOutputs"]
             )
         )

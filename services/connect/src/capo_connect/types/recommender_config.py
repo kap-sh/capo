@@ -20,14 +20,14 @@ class RecommenderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderConfig) -> dict:
+def _serialize_json(value: RecommenderConfig) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["RecommenderName"] = value["recommender_name"]
     if "context" in value:
         import capo_connect.types.recommender_context
 
-        out["Context"] = capo_connect.types.recommender_context.serialize_json(
+        out["Context"] = capo_connect.types.recommender_context._serialize_json(
             value["context"]
         )
     return out

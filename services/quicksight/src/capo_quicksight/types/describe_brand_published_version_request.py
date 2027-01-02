@@ -19,6 +19,6 @@ class DescribeBrandPublishedVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBrandPublishedVersionRequest) -> dict:
+def _serialize_json(value: DescribeBrandPublishedVersionRequest) -> dict:
     out: dict = {}
     return out

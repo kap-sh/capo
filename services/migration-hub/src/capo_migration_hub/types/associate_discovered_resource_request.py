@@ -29,14 +29,14 @@ class AssociateDiscoveredResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateDiscoveredResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateDiscoveredResourceRequest) -> dict:
     out: dict = {}
     out["ProgressUpdateStream"] = value["progress_update_stream"]
     out["MigrationTaskName"] = value["migration_task_name"]
     import capo_migration_hub.types.discovered_resource
 
     out["DiscoveredResource"] = (
-        capo_migration_hub.types.discovered_resource.serialize_aws_json_1_1(
+        capo_migration_hub.types.discovered_resource._serialize_aws_json_1_1(
             value["discovered_resource"]
         )
     )

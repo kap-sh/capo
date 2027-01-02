@@ -18,14 +18,14 @@ class GuardrailTextBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTextBlock) -> dict:
+def _serialize_json(value: GuardrailTextBlock) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "qualifiers" in value:
         import capo_bedrock_runtime.types.guardrail_content_qualifier_list
 
         out["qualifiers"] = (
-            capo_bedrock_runtime.types.guardrail_content_qualifier_list.serialize_json(
+            capo_bedrock_runtime.types.guardrail_content_qualifier_list._serialize_json(
                 value["qualifiers"]
             )
         )

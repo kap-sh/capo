@@ -9,14 +9,14 @@ class InferenceContainerExecutionParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceContainerExecutionParameters) -> dict:
+def _serialize_json(value: InferenceContainerExecutionParameters) -> dict:
     out: dict = {}
     if "max_payload_in_mb" in value:
         out["maxPayloadInMB"] = value["max_payload_in_mb"]
     return out
 
 
-def deserialize_json(data: dict) -> InferenceContainerExecutionParameters:
+def _deserialize_json(data: dict) -> InferenceContainerExecutionParameters:
     out: InferenceContainerExecutionParameters = {}  # type: ignore[typeddict-item]
     if data.get("maxPayloadInMB") is not None:
         out["max_payload_in_mb"] = data["maxPayloadInMB"]

@@ -17,12 +17,12 @@ class SortCriterion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortCriterion) -> dict:
+def _serialize_aws_json_1_1(value: SortCriterion) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
     if "sort" in value:
         import capo_glue.types.sort
 
-        out["Sort"] = capo_glue.types.sort.serialize_aws_json_1_1(value["sort"])
+        out["Sort"] = capo_glue.types.sort._serialize_aws_json_1_1(value["sort"])
     return out

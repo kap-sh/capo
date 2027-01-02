@@ -41,7 +41,7 @@ MetricsFilter: TypeAlias = (
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MetricsFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: MetricsFilter, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "$unknown" in value:
         raise SerializationError(
@@ -52,31 +52,31 @@ def serialize_xml(value: MetricsFilter, parent: Element, tag: str) -> None:
     elif "Tag" in value:
         import capo_s3.types.tag
 
-        capo_s3.types.tag.serialize_xml(value["Tag"], el, "Tag")
+        capo_s3.types.tag._serialize_xml(value["Tag"], el, "Tag")
     elif "AccessPointArn" in value:
         SubElement(el, "AccessPointArn").text = str(value["AccessPointArn"])
     elif "And" in value:
         import capo_s3.types.metrics_and_operator
 
-        capo_s3.types.metrics_and_operator.serialize_xml(value["And"], el, "And")
+        capo_s3.types.metrics_and_operator._serialize_xml(value["And"], el, "And")
     else:
         raise SerializationError("MetricsFilter: no variant present")
 
 
-def deserialize_xml(el: Element) -> MetricsFilter:
+def _deserialize_xml(el: Element) -> MetricsFilter:
     for child in el:
         if child.tag == "Prefix":
             return {"Prefix": str(child.text or "")}
         elif child.tag == "Tag":
             import capo_s3.types.tag
 
-            return {"Tag": capo_s3.types.tag.deserialize_xml(child)}
+            return {"Tag": capo_s3.types.tag._deserialize_xml(child)}
         elif child.tag == "AccessPointArn":
             return {"AccessPointArn": str(child.text or "")}
         elif child.tag == "And":
             import capo_s3.types.metrics_and_operator
 
-            return {"And": capo_s3.types.metrics_and_operator.deserialize_xml(child)}
+            return {"And": capo_s3.types.metrics_and_operator._deserialize_xml(child)}
         else:
             return {"$unknown": {"name": child.tag}}
     raise DeserializationError("MetricsFilter: no recognized variant element")

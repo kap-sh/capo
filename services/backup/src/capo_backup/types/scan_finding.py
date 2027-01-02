@@ -6,5 +6,5 @@ ScanFinding: TypeAlias = Literal["MALWARE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScanFinding:
+def _deserialize_json(data: str) -> ScanFinding:
     return cast(ScanFinding, data)

@@ -16,7 +16,7 @@ class CreateProfileShareOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProfileShareOutput:
+def _deserialize_json(data: dict) -> CreateProfileShareOutput:
     out: CreateProfileShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("ShareId") is not None:
         out["share_id"] = data["ShareId"]

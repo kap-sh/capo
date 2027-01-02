@@ -19,7 +19,7 @@ class TrialComponentArtifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrialComponentArtifact) -> dict:
+def _serialize_aws_json_1_1(value: TrialComponentArtifact) -> dict:
     out: dict = {}
     if "media_type" in value:
         out["MediaType"] = value["media_type"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: TrialComponentArtifact) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrialComponentArtifact:
+def _deserialize_aws_json_1_1(data: dict) -> TrialComponentArtifact:
     out: TrialComponentArtifact = {}  # type: ignore[typeddict-item]
     if data.get("MediaType") is not None:
         out["media_type"] = data["MediaType"]

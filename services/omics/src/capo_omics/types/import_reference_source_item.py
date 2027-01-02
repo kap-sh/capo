@@ -36,7 +36,7 @@ class ImportReferenceSourceItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportReferenceSourceItem:
+def _deserialize_json(data: dict) -> ImportReferenceSourceItem:
     out: ImportReferenceSourceItem = {}  # type: ignore[typeddict-item]
     if data.get("sourceFile") is not None:
         out["source_file"] = data["sourceFile"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ImportReferenceSourceItem:
     if data.get("tags") is not None:
         import capo_omics.types.tag_map
 
-        out["tags"] = capo_omics.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_omics.types.tag_map._deserialize_json(data["tags"])
     if data.get("referenceId") is not None:
         out["reference_id"] = data["referenceId"]
     return out

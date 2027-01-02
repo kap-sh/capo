@@ -39,7 +39,7 @@ class UpdateProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileRequest) -> dict:
+def _serialize_json(value: UpdateProfileRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -48,14 +48,14 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
     if "role_arns" in value:
         import capo_rolesanywhere.types.role_arn_list
 
-        out["roleArns"] = capo_rolesanywhere.types.role_arn_list.serialize_json(
+        out["roleArns"] = capo_rolesanywhere.types.role_arn_list._serialize_json(
             value["role_arns"]
         )
     if "managed_policy_arns" in value:
         import capo_rolesanywhere.types.managed_policy_list
 
         out["managedPolicyArns"] = (
-            capo_rolesanywhere.types.managed_policy_list.serialize_json(
+            capo_rolesanywhere.types.managed_policy_list._serialize_json(
                 value["managed_policy_arns"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: UpdateProfileRequest) -> dict:
         import capo_rolesanywhere.types.tip_configuration
 
         out["tipConfiguration"] = (
-            capo_rolesanywhere.types.tip_configuration.serialize_json(
+            capo_rolesanywhere.types.tip_configuration._serialize_json(
                 value["tip_configuration"]
             )
         )

@@ -11,12 +11,12 @@ OperationEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OperationEventList:
+def _deserialize_json(data: list) -> OperationEventList:
     import capo_ssm_sap.types.operation_event
 
     out: OperationEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_sap.types.operation_event.deserialize_json(item))
+        out.append(capo_ssm_sap.types.operation_event._deserialize_json(item))
     return out

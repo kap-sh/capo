@@ -27,7 +27,7 @@ class DescribePortfolioShareStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioShareStatusOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePortfolioShareStatusOutput:
     out: DescribePortfolioShareStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:
         out["portfolio_share_token"] = data["PortfolioShareToken"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioShareStatusOutput:
         import capo_service_catalog.types.share_status
 
         out["status"] = (
-            capo_service_catalog.types.share_status.deserialize_aws_json_1_1(
+            capo_service_catalog.types.share_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioShareStatusOutput:
         import capo_service_catalog.types.share_details
 
         out["share_details"] = (
-            capo_service_catalog.types.share_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.share_details._deserialize_aws_json_1_1(
                 data["ShareDetails"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioShareStatusOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribePortfolioShareStatusOutput:
+def _deserialize_cbor(data: dict) -> DescribePortfolioShareStatusOutput:
     out: DescribePortfolioShareStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioShareToken") is not None:
         out["portfolio_share_token"] = data["PortfolioShareToken"]
@@ -66,14 +66,14 @@ def deserialize_cbor(data: dict) -> DescribePortfolioShareStatusOutput:
     if data.get("Status") is not None:
         import capo_service_catalog.types.share_status
 
-        out["status"] = capo_service_catalog.types.share_status.deserialize_cbor(
+        out["status"] = capo_service_catalog.types.share_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("ShareDetails") is not None:
         import capo_service_catalog.types.share_details
 
         out["share_details"] = (
-            capo_service_catalog.types.share_details.deserialize_cbor(
+            capo_service_catalog.types.share_details._deserialize_cbor(
                 data["ShareDetails"]
             )
         )

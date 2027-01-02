@@ -16,13 +16,13 @@ class PredictorExecutionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PredictorExecutionDetails:
+def _deserialize_aws_json_1_1(data: dict) -> PredictorExecutionDetails:
     out: PredictorExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("PredictorExecutions") is not None:
         import capo_forecast.types.predictor_executions
 
         out["predictor_executions"] = (
-            capo_forecast.types.predictor_executions.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_executions._deserialize_aws_json_1_1(
                 data["PredictorExecutions"]
             )
         )

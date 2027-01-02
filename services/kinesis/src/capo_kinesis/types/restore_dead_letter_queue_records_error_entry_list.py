@@ -11,7 +11,9 @@ RestoreDeadLetterQueueRecordsErrorEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RestoreDeadLetterQueueRecordsErrorEntryList:
+def _deserialize_aws_json_1_1(
+    data: list,
+) -> RestoreDeadLetterQueueRecordsErrorEntryList:
     import capo_kinesis.types.restore_dead_letter_queue_records_error_entry
 
     out: RestoreDeadLetterQueueRecordsErrorEntryList = []
@@ -19,7 +21,7 @@ def deserialize_aws_json_1_1(data: list) -> RestoreDeadLetterQueueRecordsErrorEn
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.restore_dead_letter_queue_records_error_entry.deserialize_aws_json_1_1(
+            capo_kinesis.types.restore_dead_letter_queue_records_error_entry._deserialize_aws_json_1_1(
                 item
             )
         )

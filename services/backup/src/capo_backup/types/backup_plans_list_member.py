@@ -36,7 +36,7 @@ class BackupPlansListMember(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BackupPlansListMember:
+def _deserialize_json(data: dict) -> BackupPlansListMember:
     out: BackupPlansListMember = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanArn") is not None:
         out["backup_plan_arn"] = data["BackupPlanArn"]
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> BackupPlansListMember:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("DeletionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["deletion_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["deletion_date"] = capo_backup.types.timestamp._deserialize_json(
             data["DeletionDate"]
         )
     if data.get("VersionId") is not None:
@@ -63,14 +63,14 @@ def deserialize_json(data: dict) -> BackupPlansListMember:
     if data.get("LastExecutionDate") is not None:
         import capo_backup.types.timestamp
 
-        out["last_execution_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["last_execution_date"] = capo_backup.types.timestamp._deserialize_json(
             data["LastExecutionDate"]
         )
     if data.get("AdvancedBackupSettings") is not None:
         import capo_backup.types.advanced_backup_settings
 
         out["advanced_backup_settings"] = (
-            capo_backup.types.advanced_backup_settings.deserialize_json(
+            capo_backup.types.advanced_backup_settings._deserialize_json(
                 data["AdvancedBackupSettings"]
             )
         )

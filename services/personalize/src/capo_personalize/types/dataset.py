@@ -40,7 +40,7 @@ class Dataset(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Dataset:
+def _deserialize_aws_json_1_1(data: dict) -> Dataset:
     out: Dataset = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> Dataset:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> Dataset:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Dataset:
         import capo_personalize.types.dataset_update_summary
 
         out["latest_dataset_update"] = (
-            capo_personalize.types.dataset_update_summary.deserialize_aws_json_1_1(
+            capo_personalize.types.dataset_update_summary._deserialize_aws_json_1_1(
                 data["latestDatasetUpdate"]
             )
         )

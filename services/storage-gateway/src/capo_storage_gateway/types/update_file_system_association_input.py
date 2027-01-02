@@ -31,7 +31,7 @@ class UpdateFileSystemAssociationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFileSystemAssociationInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFileSystemAssociationInput) -> dict:
     out: dict = {}
     out["FileSystemAssociationARN"] = value["file_system_association_arn"]
     if "user_name" in value:
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: UpdateFileSystemAssociationInput) -> dict:
         import capo_storage_gateway.types.cache_attributes
 
         out["CacheAttributes"] = (
-            capo_storage_gateway.types.cache_attributes.serialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._serialize_aws_json_1_1(
                 value["cache_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateFileSystemAssociationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFileSystemAssociationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

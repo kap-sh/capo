@@ -34,12 +34,12 @@ EvidenceDetails: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EvidenceDetails:
+def _deserialize_cbor(data: dict) -> EvidenceDetails:
     if data.get("log") is not None:
         import capo_cloudwatchomni.types.log_evidence_details
 
         return {
-            "log": capo_cloudwatchomni.types.log_evidence_details.deserialize_cbor(
+            "log": capo_cloudwatchomni.types.log_evidence_details._deserialize_cbor(
                 data["log"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> EvidenceDetails:
         import capo_cloudwatchomni.types.metric_evidence_details
 
         return {
-            "metric": capo_cloudwatchomni.types.metric_evidence_details.deserialize_cbor(
+            "metric": capo_cloudwatchomni.types.metric_evidence_details._deserialize_cbor(
                 data["metric"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> EvidenceDetails:
         import capo_cloudwatchomni.types.trace_evidence_details
 
         return {
-            "trace": capo_cloudwatchomni.types.trace_evidence_details.deserialize_cbor(
+            "trace": capo_cloudwatchomni.types.trace_evidence_details._deserialize_cbor(
                 data["trace"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> EvidenceDetails:
         raise DeserializationError("EvidenceDetails: no recognized variant key")
 
 
-def redact_sensitive(value: EvidenceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: EvidenceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "log" in value:
         out["log"] = "*** Sensitive Data Redacted ***"

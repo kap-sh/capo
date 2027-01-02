@@ -27,14 +27,14 @@ class LicenseEndpointSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LicenseEndpointSummary:
+def _deserialize_json(data: dict) -> LicenseEndpointSummary:
     out: LicenseEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("licenseEndpointId") is not None:
         out["license_endpoint_id"] = data["licenseEndpointId"]
     if data.get("status") is not None:
         import capo_deadline.types.license_endpoint_status
 
-        out["status"] = capo_deadline.types.license_endpoint_status.deserialize_json(
+        out["status"] = capo_deadline.types.license_endpoint_status._deserialize_json(
             data["status"]
         )
     if data.get("statusMessage") is not None:

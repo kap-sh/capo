@@ -19,12 +19,12 @@ class InAppMessageHeaderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InAppMessageHeaderConfig) -> dict:
+def _serialize_json(value: InAppMessageHeaderConfig) -> dict:
     out: dict = {}
     if "alignment" in value:
         import capo_pinpoint.types.alignment
 
-        out["Alignment"] = capo_pinpoint.types.alignment.serialize_json(
+        out["Alignment"] = capo_pinpoint.types.alignment._serialize_json(
             value["alignment"]
         )
     if "header" in value:
@@ -34,12 +34,12 @@ def serialize_json(value: InAppMessageHeaderConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InAppMessageHeaderConfig:
+def _deserialize_json(data: dict) -> InAppMessageHeaderConfig:
     out: InAppMessageHeaderConfig = {}  # type: ignore[typeddict-item]
     if data.get("Alignment") is not None:
         import capo_pinpoint.types.alignment
 
-        out["alignment"] = capo_pinpoint.types.alignment.deserialize_json(
+        out["alignment"] = capo_pinpoint.types.alignment._deserialize_json(
             data["Alignment"]
         )
     if data.get("Header") is not None:

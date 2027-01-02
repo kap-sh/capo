@@ -16,13 +16,13 @@ class DescribeMediaStorageConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeMediaStorageConfigurationOutput:
+def _deserialize_json(data: dict) -> DescribeMediaStorageConfigurationOutput:
     out: DescribeMediaStorageConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("MediaStorageConfiguration") is not None:
         import capo_kinesis_video.types.media_storage_configuration
 
         out["media_storage_configuration"] = (
-            capo_kinesis_video.types.media_storage_configuration.deserialize_json(
+            capo_kinesis_video.types.media_storage_configuration._deserialize_json(
                 data["MediaStorageConfiguration"]
             )
         )

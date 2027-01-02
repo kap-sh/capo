@@ -16,13 +16,13 @@ class MinimalWorkflow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MinimalWorkflow:
+def _deserialize_aws_json_1_0(data: dict) -> MinimalWorkflow:
     out: MinimalWorkflow = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_arc_region_switch.types.execution_action
 
         out["action"] = (
-            capo_arc_region_switch.types.execution_action.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.execution_action._deserialize_aws_json_1_0(
                 data["action"]
             )
         )
@@ -32,12 +32,12 @@ def deserialize_aws_json_1_0(data: dict) -> MinimalWorkflow:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MinimalWorkflow:
+def _deserialize_cbor(data: dict) -> MinimalWorkflow:
     out: MinimalWorkflow = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_arc_region_switch.types.execution_action
 
-        out["action"] = capo_arc_region_switch.types.execution_action.deserialize_cbor(
+        out["action"] = capo_arc_region_switch.types.execution_action._deserialize_cbor(
             data["action"]
         )
     if data.get("name") is not None:

@@ -14,7 +14,7 @@ class GetSystemLogsForJobRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSystemLogsForJobRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSystemLogsForJobRunResponse:
     out: GetSystemLogsForJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("SystemLogsUrl") is not None:
         out["system_logs_url"] = data["SystemLogsUrl"]

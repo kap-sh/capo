@@ -16,13 +16,13 @@ class PutReplicationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutReplicationConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutReplicationConfigurationResponse:
     out: PutReplicationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("replicationConfiguration") is not None:
         import capo_ecr.types.replication_configuration
 
         out["replication_configuration"] = (
-            capo_ecr.types.replication_configuration.deserialize_aws_json_1_1(
+            capo_ecr.types.replication_configuration._deserialize_aws_json_1_1(
                 data["replicationConfiguration"]
             )
         )

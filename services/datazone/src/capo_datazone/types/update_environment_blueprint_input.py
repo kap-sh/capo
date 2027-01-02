@@ -34,7 +34,7 @@ class UpdateEnvironmentBlueprintInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentBlueprintInput) -> dict:
+def _serialize_json(value: UpdateEnvironmentBlueprintInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateEnvironmentBlueprintInput) -> dict:
         import capo_datazone.types.provisioning_properties
 
         out["provisioningProperties"] = (
-            capo_datazone.types.provisioning_properties.serialize_json(
+            capo_datazone.types.provisioning_properties._serialize_json(
                 value["provisioning_properties"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateEnvironmentBlueprintInput) -> dict:
         import capo_datazone.types.custom_parameter_list
 
         out["userParameters"] = (
-            capo_datazone.types.custom_parameter_list.serialize_json(
+            capo_datazone.types.custom_parameter_list._serialize_json(
                 value["user_parameters"]
             )
         )
@@ -58,20 +58,20 @@ def serialize_json(value: UpdateEnvironmentBlueprintInput) -> dict:
         import capo_datazone.types.blueprint_category
 
         out["blueprintCategory"] = (
-            capo_datazone.types.blueprint_category.serialize_json(
+            capo_datazone.types.blueprint_category._serialize_json(
                 value["blueprint_category"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateEnvironmentBlueprintInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEnvironmentBlueprintInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_parameters" in value:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.redact_sensitive(
+            capo_datazone.types.custom_parameter_list._redact_sensitive(
                 value["user_parameters"]
             )
         )

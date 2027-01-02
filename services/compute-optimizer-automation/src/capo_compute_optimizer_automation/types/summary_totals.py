@@ -17,7 +17,7 @@ class SummaryTotals(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SummaryTotals:
+def _deserialize_aws_json_1_0(data: dict) -> SummaryTotals:
     out: SummaryTotals = {}  # type: ignore[typeddict-item]
     if data.get("automationEventCount") is not None:
         out["automation_event_count"] = data["automationEventCount"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> SummaryTotals:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_aws_json_1_0(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> SummaryTotals:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SummaryTotals:
+def _deserialize_cbor(data: dict) -> SummaryTotals:
     out: SummaryTotals = {}  # type: ignore[typeddict-item]
     if data.get("automationEventCount") is not None:
         out["automation_event_count"] = data["automationEventCount"]
@@ -41,7 +41,7 @@ def deserialize_cbor(data: dict) -> SummaryTotals:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_cbor(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_cbor(
                 data["estimatedMonthlySavings"]
             )
         )

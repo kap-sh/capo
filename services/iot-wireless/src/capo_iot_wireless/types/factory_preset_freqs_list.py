@@ -11,9 +11,9 @@ FactoryPresetFreqsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FactoryPresetFreqsList) -> list:
+def _serialize_json(value: FactoryPresetFreqsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FactoryPresetFreqsList:
+def _deserialize_json(data: list) -> FactoryPresetFreqsList:
     return [item for item in data if item is not None]

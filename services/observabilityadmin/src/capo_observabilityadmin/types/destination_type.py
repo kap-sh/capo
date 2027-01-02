@@ -6,9 +6,9 @@ DestinationType: TypeAlias = Literal["cloud-watch-logs",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationType) -> str:
+def _serialize_json(value: DestinationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DestinationType:
+def _deserialize_json(data: str) -> DestinationType:
     return cast(DestinationType, data)

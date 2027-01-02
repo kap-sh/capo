@@ -13,9 +13,9 @@ DataLabelPosition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLabelPosition) -> str:
+def _serialize_json(value: DataLabelPosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataLabelPosition:
+def _deserialize_json(data: str) -> DataLabelPosition:
     return cast(DataLabelPosition, data)

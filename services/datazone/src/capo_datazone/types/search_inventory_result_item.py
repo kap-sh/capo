@@ -42,12 +42,12 @@ SearchInventoryResultItem: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchInventoryResultItem:
+def _deserialize_json(data: dict) -> SearchInventoryResultItem:
     if data.get("glossaryItem") is not None:
         import capo_datazone.types.glossary_item
 
         return {
-            "glossaryItem": capo_datazone.types.glossary_item.deserialize_json(
+            "glossaryItem": capo_datazone.types.glossary_item._deserialize_json(
                 data["glossaryItem"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SearchInventoryResultItem:
         import capo_datazone.types.glossary_term_item
 
         return {
-            "glossaryTermItem": capo_datazone.types.glossary_term_item.deserialize_json(
+            "glossaryTermItem": capo_datazone.types.glossary_term_item._deserialize_json(
                 data["glossaryTermItem"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SearchInventoryResultItem:
         import capo_datazone.types.asset_item
 
         return {
-            "assetItem": capo_datazone.types.asset_item.deserialize_json(
+            "assetItem": capo_datazone.types.asset_item._deserialize_json(
                 data["assetItem"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> SearchInventoryResultItem:
         import capo_datazone.types.data_product_result_item
 
         return {
-            "dataProductItem": capo_datazone.types.data_product_result_item.deserialize_json(
+            "dataProductItem": capo_datazone.types.data_product_result_item._deserialize_json(
                 data["dataProductItem"]
             )
         }
@@ -86,33 +86,33 @@ def deserialize_json(data: dict) -> SearchInventoryResultItem:
         )
 
 
-def redact_sensitive(value: SearchInventoryResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: SearchInventoryResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "glossaryItem" in value:
         import capo_datazone.types.glossary_item
 
-        out["glossaryItem"] = capo_datazone.types.glossary_item.redact_sensitive(
+        out["glossaryItem"] = capo_datazone.types.glossary_item._redact_sensitive(
             value["glossaryItem"]
         )
     if "glossaryTermItem" in value:
         import capo_datazone.types.glossary_term_item
 
         out["glossaryTermItem"] = (
-            capo_datazone.types.glossary_term_item.redact_sensitive(
+            capo_datazone.types.glossary_term_item._redact_sensitive(
                 value["glossaryTermItem"]
             )
         )
     if "assetItem" in value:
         import capo_datazone.types.asset_item
 
-        out["assetItem"] = capo_datazone.types.asset_item.redact_sensitive(
+        out["assetItem"] = capo_datazone.types.asset_item._redact_sensitive(
             value["assetItem"]
         )
     if "dataProductItem" in value:
         import capo_datazone.types.data_product_result_item
 
         out["dataProductItem"] = (
-            capo_datazone.types.data_product_result_item.redact_sensitive(
+            capo_datazone.types.data_product_result_item._redact_sensitive(
                 value["dataProductItem"]
             )
         )

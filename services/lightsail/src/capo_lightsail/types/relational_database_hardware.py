@@ -19,7 +19,7 @@ class RelationalDatabaseHardware(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseHardware:
+def _deserialize_aws_json_1_1(data: dict) -> RelationalDatabaseHardware:
     out: RelationalDatabaseHardware = {}  # type: ignore[typeddict-item]
     if data.get("cpuCount") is not None:
         out["cpu_count"] = data["cpuCount"]

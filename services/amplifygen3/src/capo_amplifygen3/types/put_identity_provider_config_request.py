@@ -25,13 +25,13 @@ class PutIdentityProviderConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutIdentityProviderConfigRequest) -> dict:
+def _serialize_json(value: PutIdentityProviderConfigRequest) -> dict:
     out: dict = {}
     out["IdentityProviderName"] = value["identity_provider_name"]
     import capo_amplifygen3.types.identity_provider_config_request
 
     out["IdentityProviderConfig"] = (
-        capo_amplifygen3.types.identity_provider_config_request.serialize_json(
+        capo_amplifygen3.types.identity_provider_config_request._serialize_json(
             value["identity_provider_config"]
         )
     )
@@ -40,13 +40,13 @@ def serialize_json(value: PutIdentityProviderConfigRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutIdentityProviderConfigRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutIdentityProviderConfigRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_provider_config" in value:
         import capo_amplifygen3.types.identity_provider_config_request
 
         out["identity_provider_config"] = (
-            capo_amplifygen3.types.identity_provider_config_request.redact_sensitive(
+            capo_amplifygen3.types.identity_provider_config_request._redact_sensitive(
                 value["identity_provider_config"]
             )
         )

@@ -14,18 +14,18 @@ class WaypointOptimizationAvoidanceAreaGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaypointOptimizationAvoidanceAreaGeometry) -> dict:
+def _serialize_json(value: WaypointOptimizationAvoidanceAreaGeometry) -> dict:
     out: dict = {}
     if "bounding_box" in value:
         import capo_geo_routes.types.bounding_box
 
-        out["BoundingBox"] = capo_geo_routes.types.bounding_box.serialize_json(
+        out["BoundingBox"] = capo_geo_routes.types.bounding_box._serialize_json(
             value["bounding_box"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: WaypointOptimizationAvoidanceAreaGeometry,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

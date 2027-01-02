@@ -24,7 +24,7 @@ class SelfManagedKafkaEventSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedKafkaEventSourceConfig) -> dict:
+def _serialize_json(value: SelfManagedKafkaEventSourceConfig) -> dict:
     out: dict = {}
     if "consumer_group_id" in value:
         out["ConsumerGroupId"] = value["consumer_group_id"]
@@ -32,7 +32,7 @@ def serialize_json(value: SelfManagedKafkaEventSourceConfig) -> dict:
         import capo_lambda.types.kafka_schema_registry_config
 
         out["SchemaRegistryConfig"] = (
-            capo_lambda.types.kafka_schema_registry_config.serialize_json(
+            capo_lambda.types.kafka_schema_registry_config._serialize_json(
                 value["schema_registry_config"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: SelfManagedKafkaEventSourceConfig) -> dict:
         import capo_lambda.types.kafka_event_source_mapping_consumption_mode
 
         out["ConsumptionMode"] = (
-            capo_lambda.types.kafka_event_source_mapping_consumption_mode.serialize_json(
+            capo_lambda.types.kafka_event_source_mapping_consumption_mode._serialize_json(
                 value["consumption_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SelfManagedKafkaEventSourceConfig:
+def _deserialize_json(data: dict) -> SelfManagedKafkaEventSourceConfig:
     out: SelfManagedKafkaEventSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("ConsumerGroupId") is not None:
         out["consumer_group_id"] = data["ConsumerGroupId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SelfManagedKafkaEventSourceConfig:
         import capo_lambda.types.kafka_schema_registry_config
 
         out["schema_registry_config"] = (
-            capo_lambda.types.kafka_schema_registry_config.deserialize_json(
+            capo_lambda.types.kafka_schema_registry_config._deserialize_json(
                 data["SchemaRegistryConfig"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SelfManagedKafkaEventSourceConfig:
         import capo_lambda.types.kafka_event_source_mapping_consumption_mode
 
         out["consumption_mode"] = (
-            capo_lambda.types.kafka_event_source_mapping_consumption_mode.deserialize_json(
+            capo_lambda.types.kafka_event_source_mapping_consumption_mode._deserialize_json(
                 data["ConsumptionMode"]
             )
         )

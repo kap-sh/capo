@@ -27,7 +27,7 @@ class HttpHeaderConditionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: HttpHeaderConditionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -36,18 +36,18 @@ def serialize_query(
     if "values" in value:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
-        capo_elastic_load_balancing_v2.types.list_of_string.serialize_query(
+        capo_elastic_load_balancing_v2.types.list_of_string._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
     if "regex_values" in value:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
-        capo_elastic_load_balancing_v2.types.list_of_string.serialize_query(
+        capo_elastic_load_balancing_v2.types.list_of_string._serialize_query(
             value["regex_values"], pairs, f"{key_prefix}RegexValues"
         )
 
 
-def deserialize_query(el: Element) -> HttpHeaderConditionConfig:
+def _deserialize_query(el: Element) -> HttpHeaderConditionConfig:
     out: HttpHeaderConditionConfig = {}  # type: ignore[typeddict-item]
     child_http_header_name = el.find("HttpHeaderName")
     if child_http_header_name is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> HttpHeaderConditionConfig:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
         out["values"] = (
-            capo_elastic_load_balancing_v2.types.list_of_string.deserialize_query(
+            capo_elastic_load_balancing_v2.types.list_of_string._deserialize_query(
                 child_values
             )
         )
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> HttpHeaderConditionConfig:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
         out["regex_values"] = (
-            capo_elastic_load_balancing_v2.types.list_of_string.deserialize_query(
+            capo_elastic_load_balancing_v2.types.list_of_string._deserialize_query(
                 child_regex_values
             )
         )

@@ -22,13 +22,13 @@ class DeploymentCoverageEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentCoverageEntry:
+def _deserialize_json(data: dict) -> DeploymentCoverageEntry:
     out: DeploymentCoverageEntry = {}  # type: ignore[typeddict-item]
     if data.get("firewallType") is not None:
         import capo_network_security_manager.types.policy_firewall_type
 
         out["firewall_type"] = (
-            capo_network_security_manager.types.policy_firewall_type.deserialize_json(
+            capo_network_security_manager.types.policy_firewall_type._deserialize_json(
                 data["firewallType"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DeploymentCoverageEntry:
         import capo_network_security_manager.types.deployment_policy_arn_list
 
         out["policy_arns"] = (
-            capo_network_security_manager.types.deployment_policy_arn_list.deserialize_json(
+            capo_network_security_manager.types.deployment_policy_arn_list._deserialize_json(
                 data["policyArns"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DeploymentCoverageEntry:
         import capo_network_security_manager.types.deployment_resource_type_list
 
         out["in_scope_resource_types"] = (
-            capo_network_security_manager.types.deployment_resource_type_list.deserialize_json(
+            capo_network_security_manager.types.deployment_resource_type_list._deserialize_json(
                 data["inScopeResourceTypes"]
             )
         )

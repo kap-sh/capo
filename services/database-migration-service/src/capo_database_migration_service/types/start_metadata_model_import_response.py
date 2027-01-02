@@ -16,7 +16,7 @@ class StartMetadataModelImportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartMetadataModelImportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartMetadataModelImportResponse:
     out: StartMetadataModelImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestIdentifier") is not None:
         out["request_identifier"] = data["RequestIdentifier"]

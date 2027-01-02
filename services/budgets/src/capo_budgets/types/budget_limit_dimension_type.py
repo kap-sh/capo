@@ -7,9 +7,9 @@ BudgetLimitDimensionType: TypeAlias = Literal["DIMENSION",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BudgetLimitDimensionType) -> str:
+def _serialize_aws_json_1_1(value: BudgetLimitDimensionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> BudgetLimitDimensionType:
+def _deserialize_aws_json_1_1(data: str) -> BudgetLimitDimensionType:
     return cast(BudgetLimitDimensionType, data)

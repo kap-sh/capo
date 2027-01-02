@@ -55,7 +55,7 @@ class StartJobRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartJobRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartJobRunRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     if "job_run_queuing_enabled" in value:
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: StartJobRunRequest) -> dict:
     if "arguments" in value:
         import capo_glue.types.generic_map
 
-        out["Arguments"] = capo_glue.types.generic_map.serialize_aws_json_1_1(
+        out["Arguments"] = capo_glue.types.generic_map._serialize_aws_json_1_1(
             value["arguments"]
         )
     if "allocated_capacity" in value:
@@ -88,14 +88,14 @@ def serialize_aws_json_1_1(value: StartJobRunRequest) -> dict:
         import capo_glue.types.notification_property
 
         out["NotificationProperty"] = (
-            capo_glue.types.notification_property.serialize_aws_json_1_1(
+            capo_glue.types.notification_property._serialize_aws_json_1_1(
                 value["notification_property"]
             )
         )
     if "worker_type" in value:
         import capo_glue.types.worker_type
 
-        out["WorkerType"] = capo_glue.types.worker_type.serialize_aws_json_1_1(
+        out["WorkerType"] = capo_glue.types.worker_type._serialize_aws_json_1_1(
             value["worker_type"]
         )
     if "number_of_workers" in value:
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: StartJobRunRequest) -> dict:
     if "execution_class" in value:
         import capo_glue.types.execution_class
 
-        out["ExecutionClass"] = capo_glue.types.execution_class.serialize_aws_json_1_1(
+        out["ExecutionClass"] = capo_glue.types.execution_class._serialize_aws_json_1_1(
             value["execution_class"]
         )
     if "execution_role_session_policy" in value:

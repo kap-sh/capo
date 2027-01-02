@@ -20,13 +20,13 @@ class AssociateSourceServersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSourceServersRequest) -> dict:
+def _serialize_json(value: AssociateSourceServersRequest) -> dict:
     out: dict = {}
     out["applicationID"] = value["application_id"]
     import capo_mgn.types.associate_source_servers_request_source_server_i_ds
 
     out["sourceServerIDs"] = (
-        capo_mgn.types.associate_source_servers_request_source_server_i_ds.serialize_json(
+        capo_mgn.types.associate_source_servers_request_source_server_i_ds._serialize_json(
             value["source_server_i_ds"]
         )
     )

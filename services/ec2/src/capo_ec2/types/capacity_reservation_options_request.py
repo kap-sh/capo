@@ -16,13 +16,13 @@ class CapacityReservationOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CapacityReservationOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "usage_strategy" in value:
         import capo_ec2.types.fleet_capacity_reservation_usage_strategy
 
-        capo_ec2.types.fleet_capacity_reservation_usage_strategy.serialize_ec2_query(
+        capo_ec2.types.fleet_capacity_reservation_usage_strategy._serialize_ec2_query(
             value["usage_strategy"], pairs, f"{key_prefix}UsageStrategy"
         )

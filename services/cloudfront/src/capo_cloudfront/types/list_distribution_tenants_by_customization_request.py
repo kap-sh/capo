@@ -23,7 +23,7 @@ class ListDistributionTenantsByCustomizationRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ListDistributionTenantsByCustomizationRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

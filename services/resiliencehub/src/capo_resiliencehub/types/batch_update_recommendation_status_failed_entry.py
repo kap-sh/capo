@@ -17,7 +17,7 @@ class BatchUpdateRecommendationStatusFailedEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateRecommendationStatusFailedEntry:
+def _deserialize_json(data: dict) -> BatchUpdateRecommendationStatusFailedEntry:
     out: BatchUpdateRecommendationStatusFailedEntry = {}  # type: ignore[typeddict-item]
     if data.get("entryId") is not None:
         out["entry_id"] = data["entryId"]

@@ -17,12 +17,12 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_glue.types.tags_map
 
-    out["TagsToAdd"] = capo_glue.types.tags_map.serialize_aws_json_1_1(
+    out["TagsToAdd"] = capo_glue.types.tags_map._serialize_aws_json_1_1(
         value["tags_to_add"]
     )
     return out

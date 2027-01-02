@@ -24,7 +24,7 @@ class ApiKeySecretOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiKeySecretOutput:
+def _deserialize_json(data: dict) -> ApiKeySecretOutput:
     out: ApiKeySecretOutput = {}  # type: ignore[typeddict-item]
     if data.get("apiKeySecretArn") is not None:
         out["api_key_secret_arn"] = data["apiKeySecretArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ApiKeySecretOutput:
         import capo_credentialbroker_control.types.secret_source
 
         out["api_key_secret_source"] = (
-            capo_credentialbroker_control.types.secret_source.deserialize_json(
+            capo_credentialbroker_control.types.secret_source._deserialize_json(
                 data["apiKeySecretSource"]
             )
         )

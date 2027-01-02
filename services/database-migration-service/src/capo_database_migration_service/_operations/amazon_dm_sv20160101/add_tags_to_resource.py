@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidResourceStateFault":
-            raise capo_database_migration_service.errors.invalid_resource_state_fault.InvalidResourceStateFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.invalid_resource_state_fault.InvalidResourceStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundFault":
-            raise capo_database_migration_service.errors.resource_not_found_fault.ResourceNotFoundFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.resource_not_found_fault.ResourceNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -106,7 +106,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonDMSv20160101.AddTagsToResource"
     body: bytes | None = json.dumps(
-        capo_database_migration_service.types.add_tags_to_resource_message.serialize_aws_json_1_1(
+        capo_database_migration_service.types.add_tags_to_resource_message._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

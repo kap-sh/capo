@@ -9,12 +9,12 @@ Activities: TypeAlias = list["capo_guardduty.types.activity.Activity"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Activities:
+def _deserialize_json(data: list) -> Activities:
     import capo_guardduty.types.activity
 
     out: Activities = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.activity.deserialize_json(item))
+        out.append(capo_guardduty.types.activity._deserialize_json(item))
     return out

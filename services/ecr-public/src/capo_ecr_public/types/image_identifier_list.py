@@ -11,16 +11,16 @@ ImageIdentifierList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageIdentifierList) -> list:
+def _serialize_aws_json_1_1(value: ImageIdentifierList) -> list:
     import capo_ecr_public.types.image_identifier
 
     out: list = []
     for item in value:
-        out.append(capo_ecr_public.types.image_identifier.serialize_aws_json_1_1(item))
+        out.append(capo_ecr_public.types.image_identifier._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ImageIdentifierList:
+def _deserialize_aws_json_1_1(data: list) -> ImageIdentifierList:
     import capo_ecr_public.types.image_identifier
 
     out: ImageIdentifierList = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_1(data: list) -> ImageIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.image_identifier.deserialize_aws_json_1_1(item)
+            capo_ecr_public.types.image_identifier._deserialize_aws_json_1_1(item)
         )
     return out

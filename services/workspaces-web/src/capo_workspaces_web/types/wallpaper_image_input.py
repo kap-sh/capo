@@ -26,7 +26,7 @@ WallpaperImageInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WallpaperImageInput) -> dict:
+def _serialize_json(value: WallpaperImageInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WallpaperImageInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: WallpaperImageInput) -> dict:
         import capo_workspaces_web.types.wallpaper_image
 
         return {
-            "blob": capo_workspaces_web.types.wallpaper_image.serialize_json(
+            "blob": capo_workspaces_web.types.wallpaper_image._serialize_json(
                 value["blob"]
             )
         }

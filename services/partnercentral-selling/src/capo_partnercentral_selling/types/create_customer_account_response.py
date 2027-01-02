@@ -31,7 +31,7 @@ class CreateCustomerAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateCustomerAccountResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateCustomerAccountResponse:
     out: CreateCustomerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateCustomerAccountResponse:
         import capo_partnercentral_selling.types.enrichment_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.enrichment_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.enrichment_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateCustomerAccountResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )

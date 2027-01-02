@@ -26,12 +26,14 @@ class ListControlMappingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListControlMappingsRequest) -> dict:
+def _serialize_json(value: ListControlMappingsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_controlcatalog.types.control_mapping_filter
 
-        out["Filter"] = capo_controlcatalog.types.control_mapping_filter.serialize_json(
-            value["filter"]
+        out["Filter"] = (
+            capo_controlcatalog.types.control_mapping_filter._serialize_json(
+                value["filter"]
+            )
         )
     return out

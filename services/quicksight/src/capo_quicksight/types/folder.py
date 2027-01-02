@@ -36,7 +36,7 @@ class Folder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Folder:
+def _deserialize_json(data: dict) -> Folder:
     out: Folder = {}  # type: ignore[typeddict-item]
     if data.get("FolderId") is not None:
         out["folder_id"] = data["FolderId"]
@@ -47,31 +47,31 @@ def deserialize_json(data: dict) -> Folder:
     if data.get("FolderType") is not None:
         import capo_quicksight.types.folder_type
 
-        out["folder_type"] = capo_quicksight.types.folder_type.deserialize_json(
+        out["folder_type"] = capo_quicksight.types.folder_type._deserialize_json(
             data["FolderType"]
         )
     if data.get("FolderPath") is not None:
         import capo_quicksight.types.path
 
-        out["folder_path"] = capo_quicksight.types.path.deserialize_json(
+        out["folder_path"] = capo_quicksight.types.path._deserialize_json(
             data["FolderPath"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("SharingModel") is not None:
         import capo_quicksight.types.sharing_model
 
-        out["sharing_model"] = capo_quicksight.types.sharing_model.deserialize_json(
+        out["sharing_model"] = capo_quicksight.types.sharing_model._deserialize_json(
             data["SharingModel"]
         )
     return out

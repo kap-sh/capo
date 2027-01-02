@@ -11,7 +11,7 @@ class KeyPressArguments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyPressArguments) -> dict:
+def _serialize_json(value: KeyPressArguments) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "presses" in value:

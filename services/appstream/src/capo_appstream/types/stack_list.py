@@ -9,24 +9,24 @@ StackList: TypeAlias = list["capo_appstream.types.stack.Stack"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StackList:
+def _deserialize_aws_json_1_1(data: list) -> StackList:
     import capo_appstream.types.stack
 
     out: StackList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.stack.deserialize_aws_json_1_1(item))
+        out.append(capo_appstream.types.stack._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> StackList:
+def _deserialize_cbor(data: list) -> StackList:
     import capo_appstream.types.stack
 
     out: StackList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.stack.deserialize_cbor(item))
+        out.append(capo_appstream.types.stack._deserialize_cbor(item))
     return out

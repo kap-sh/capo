@@ -11,17 +11,17 @@ LocationType: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: LocationType) -> str:
+def _to_xml_text(value: LocationType) -> str:
     return value
 
 
-def from_xml_text(text: str) -> LocationType:
+def _from_xml_text(text: str) -> LocationType:
     return cast(LocationType, text)
 
 
-def serialize_xml(value: LocationType, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: LocationType, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> LocationType:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> LocationType:
+    return _from_xml_text(el.text or "")

@@ -36,7 +36,7 @@ class ListInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListInstancesInput) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ListInstancesInput) -> dict:
         import capo_emr.types.instance_group_type_list
 
         out["InstanceGroupTypes"] = (
-            capo_emr.types.instance_group_type_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_group_type_list._serialize_aws_json_1_1(
                 value["instance_group_types"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: ListInstancesInput) -> dict:
         import capo_emr.types.instance_fleet_type
 
         out["InstanceFleetType"] = (
-            capo_emr.types.instance_fleet_type.serialize_aws_json_1_1(
+            capo_emr.types.instance_fleet_type._serialize_aws_json_1_1(
                 value["instance_fleet_type"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: ListInstancesInput) -> dict:
         import capo_emr.types.instance_state_list
 
         out["InstanceStates"] = (
-            capo_emr.types.instance_state_list.serialize_aws_json_1_1(
+            capo_emr.types.instance_state_list._serialize_aws_json_1_1(
                 value["instance_states"]
             )
         )

@@ -18,7 +18,7 @@ class DeleteNetworkInsightsAnalysisResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteNetworkInsightsAnalysisResult:
+def _deserialize_ec2_query(el: Element) -> DeleteNetworkInsightsAnalysisResult:
     out: DeleteNetworkInsightsAnalysisResult = {}  # type: ignore[typeddict-item]
     child_network_insights_analysis_id = el.find("networkInsightsAnalysisId")
     if child_network_insights_analysis_id is not None:

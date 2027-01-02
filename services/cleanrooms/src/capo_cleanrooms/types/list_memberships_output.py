@@ -19,7 +19,7 @@ class ListMembershipsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMembershipsOutput:
+def _deserialize_json(data: dict) -> ListMembershipsOutput:
     out: ListMembershipsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListMembershipsOutput:
         import capo_cleanrooms.types.membership_summary_list
 
         out["membership_summaries"] = (
-            capo_cleanrooms.types.membership_summary_list.deserialize_json(
+            capo_cleanrooms.types.membership_summary_list._deserialize_json(
                 data["membershipSummaries"]
             )
         )

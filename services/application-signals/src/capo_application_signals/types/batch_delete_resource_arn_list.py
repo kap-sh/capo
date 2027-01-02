@@ -6,5 +6,5 @@ BatchDeleteResourceArnList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteResourceArnList) -> list:
+def _serialize_json(value: BatchDeleteResourceArnList) -> list:
     return list(value)

@@ -19,7 +19,7 @@ Identifier: TypeAlias = IdentifierDomainMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Identifier) -> dict:
+def _serialize_json(value: Identifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Identifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: Identifier) -> dict:
         raise SerializationError("Identifier: no variant present")
 
 
-def deserialize_json(data: dict) -> Identifier:
+def _deserialize_json(data: dict) -> Identifier:
     if data.get("domain") is not None:
         return {"domain": data["domain"]}
     else:

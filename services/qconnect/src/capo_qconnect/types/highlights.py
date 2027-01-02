@@ -9,12 +9,12 @@ Highlights: TypeAlias = list["capo_qconnect.types.highlight.Highlight"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Highlights:
+def _deserialize_json(data: list) -> Highlights:
     import capo_qconnect.types.highlight
 
     out: Highlights = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.highlight.deserialize_json(item))
+        out.append(capo_qconnect.types.highlight._deserialize_json(item))
     return out

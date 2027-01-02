@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_bedrock.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_bedrock.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_bedrock.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_bedrock.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_bedrock.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_bedrock.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_bedrock.errors.validation_exception.ValidationException.from_json(
+            raise capo_bedrock.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -115,7 +115,7 @@ def build_request(
     url = url.replace(
         "{modelProvider}",
         quote(
-            capo_bedrock.types.data_retention_storage_model_provider.serialize_json(
+            capo_bedrock.types.data_retention_storage_model_provider._serialize_json(
                 input_["model_provider"]
             ),
             safe="",

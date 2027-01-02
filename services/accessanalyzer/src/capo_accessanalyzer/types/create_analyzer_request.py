@@ -32,7 +32,7 @@ class CreateAnalyzerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAnalyzerRequest) -> dict:
+def _serialize_json(value: CreateAnalyzerRequest) -> dict:
     out: dict = {}
     out["analyzerName"] = value["analyzer_name"]
     out["type"] = value["type"]
@@ -40,21 +40,21 @@ def serialize_json(value: CreateAnalyzerRequest) -> dict:
         import capo_accessanalyzer.types.inline_archive_rules_list
 
         out["archiveRules"] = (
-            capo_accessanalyzer.types.inline_archive_rules_list.serialize_json(
+            capo_accessanalyzer.types.inline_archive_rules_list._serialize_json(
                 value["archive_rules"]
             )
         )
     if "tags" in value:
         import capo_accessanalyzer.types.tags_map
 
-        out["tags"] = capo_accessanalyzer.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_accessanalyzer.types.tags_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "configuration" in value:
         import capo_accessanalyzer.types.analyzer_configuration
 
         out["configuration"] = (
-            capo_accessanalyzer.types.analyzer_configuration.serialize_json(
+            capo_accessanalyzer.types.analyzer_configuration._serialize_json(
                 value["configuration"]
             )
         )

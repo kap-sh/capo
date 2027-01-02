@@ -9,5 +9,5 @@ QuestionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QuestionType:
+def _deserialize_json(data: str) -> QuestionType:
     return cast(QuestionType, data)

@@ -13,7 +13,7 @@ RewriteConfigList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RewriteConfigList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing_v2.types.rewrite_config
@@ -22,23 +22,25 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.rewrite_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.rewrite_config._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def deserialize_query(el: Element) -> RewriteConfigList:
+def _deserialize_query(el: Element) -> RewriteConfigList:
     import capo_elastic_load_balancing_v2.types.rewrite_config
 
     out: RewriteConfigList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing_v2.types.rewrite_config.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.rewrite_config._deserialize_query(
+                child
+            )
         )
     return out
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: RewriteConfigList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing_v2.types.rewrite_config
@@ -47,17 +49,19 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing_v2.types.rewrite_config.serialize_query(
+        capo_elastic_load_balancing_v2.types.rewrite_config._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> RewriteConfigList:
+def _deserialize_query_flat(parent: Element, tag: str) -> RewriteConfigList:
     import capo_elastic_load_balancing_v2.types.rewrite_config
 
     out: RewriteConfigList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing_v2.types.rewrite_config.deserialize_query(child)
+            capo_elastic_load_balancing_v2.types.rewrite_config._deserialize_query(
+                child
+            )
         )
     return out

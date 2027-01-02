@@ -14,7 +14,7 @@ class ResetEnabledControlInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetEnabledControlInput) -> dict:
+def _serialize_json(value: ResetEnabledControlInput) -> dict:
     out: dict = {}
     out["enabledControlIdentifier"] = value["enabled_control_identifier"]
     return out

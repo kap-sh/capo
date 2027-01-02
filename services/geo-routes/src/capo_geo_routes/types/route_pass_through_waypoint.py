@@ -18,14 +18,14 @@ class RoutePassThroughWaypoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoutePassThroughWaypoint:
+def _deserialize_json(data: dict) -> RoutePassThroughWaypoint:
     out: RoutePassThroughWaypoint = {}  # type: ignore[typeddict-item]
     if data.get("GeometryOffset") is not None:
         out["geometry_offset"] = data["GeometryOffset"]
     if data.get("Place") is not None:
         import capo_geo_routes.types.route_pass_through_place
 
-        out["place"] = capo_geo_routes.types.route_pass_through_place.deserialize_json(
+        out["place"] = capo_geo_routes.types.route_pass_through_place._deserialize_json(
             data["Place"]
         )
     else:
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> RoutePassThroughWaypoint:
     return out
 
 
-def redact_sensitive(value: RoutePassThroughWaypoint) -> dict[str, Any]:
+def _redact_sensitive(value: RoutePassThroughWaypoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place" in value:
         import capo_geo_routes.types.route_pass_through_place
 
-        out["place"] = capo_geo_routes.types.route_pass_through_place.redact_sensitive(
+        out["place"] = capo_geo_routes.types.route_pass_through_place._redact_sensitive(
             value["place"]
         )
     return out

@@ -11,13 +11,13 @@ CidrList: TypeAlias = list["capo_route_53.types.cidr.Cidr"]
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CidrList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CidrList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for item in value:
         SubElement(el, "Cidr").text = str(item)
 
 
-def serialize_xml_flat(value: CidrList, parent: Element, tag: str) -> None:
+def _serialize_xml_flat(value: CidrList, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         SubElement(parent, tag).text = str(item)

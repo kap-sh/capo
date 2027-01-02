@@ -11,18 +11,18 @@ OnStartDeepHealthChecks: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnStartDeepHealthChecks) -> list:
+def _serialize_aws_json_1_1(value: OnStartDeepHealthChecks) -> list:
     import capo_sagemaker.types.deep_health_check_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.deep_health_check_type.serialize_aws_json_1_1(item)
+            capo_sagemaker.types.deep_health_check_type._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> OnStartDeepHealthChecks:
+def _deserialize_aws_json_1_1(data: list) -> OnStartDeepHealthChecks:
     import capo_sagemaker.types.deep_health_check_type
 
     out: OnStartDeepHealthChecks = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> OnStartDeepHealthChecks:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.deep_health_check_type.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.deep_health_check_type._deserialize_aws_json_1_1(item)
         )
     return out

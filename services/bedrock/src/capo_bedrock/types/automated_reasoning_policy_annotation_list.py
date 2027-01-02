@@ -11,20 +11,20 @@ AutomatedReasoningPolicyAnnotationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAnnotationList) -> list:
+def _serialize_json(value: AutomatedReasoningPolicyAnnotationList) -> list:
     import capo_bedrock.types.automated_reasoning_policy_annotation
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_annotation.serialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotation._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotationList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotationList:
     import capo_bedrock.types.automated_reasoning_policy_annotation
 
     out: AutomatedReasoningPolicyAnnotationList = []
@@ -32,17 +32,17 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyAnnotationList:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_annotation.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_annotation._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAnnotationList) -> list[Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAnnotationList) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_annotation
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_annotation.redact_sensitive(item)
+        capo_bedrock.types.automated_reasoning_policy_annotation._redact_sensitive(item)
         for item in value
     ]

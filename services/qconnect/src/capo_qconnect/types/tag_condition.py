@@ -17,7 +17,7 @@ class TagCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCondition) -> dict:
+def _serialize_json(value: TagCondition) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "value" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: TagCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TagCondition:
+def _deserialize_json(data: dict) -> TagCondition:
     out: TagCondition = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

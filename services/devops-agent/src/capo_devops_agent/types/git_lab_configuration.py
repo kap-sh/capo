@@ -25,7 +25,7 @@ class GitLabConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabConfiguration) -> dict:
+def _serialize_json(value: GitLabConfiguration) -> dict:
     out: dict = {}
     out["projectId"] = value["project_id"]
     out["projectPath"] = value["project_path"]
@@ -40,7 +40,7 @@ def serialize_json(value: GitLabConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GitLabConfiguration:
+def _deserialize_json(data: dict) -> GitLabConfiguration:
     out: GitLabConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("projectId") is not None:
         out["project_id"] = data["projectId"]

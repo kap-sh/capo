@@ -25,7 +25,7 @@ class SearchSpacesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSpacesRequest) -> dict:
+def _serialize_json(value: SearchSpacesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -34,7 +34,7 @@ def serialize_json(value: SearchSpacesRequest) -> dict:
     import capo_quicksight.types.space_quicksight_search_filters
 
     out["Filters"] = (
-        capo_quicksight.types.space_quicksight_search_filters.serialize_json(
+        capo_quicksight.types.space_quicksight_search_filters._serialize_json(
             value["filters"]
         )
     )

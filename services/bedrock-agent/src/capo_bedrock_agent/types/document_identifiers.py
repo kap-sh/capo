@@ -11,10 +11,10 @@ DocumentIdentifiers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentIdentifiers) -> list:
+def _serialize_json(value: DocumentIdentifiers) -> list:
     import capo_bedrock_agent.types.document_identifier
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.document_identifier.serialize_json(item))
+        out.append(capo_bedrock_agent.types.document_identifier._serialize_json(item))
     return out

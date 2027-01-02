@@ -11,7 +11,7 @@ AssociationVersionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssociationVersionList:
+def _deserialize_aws_json_1_1(data: list) -> AssociationVersionList:
     import capo_ssm.types.association_version_info
 
     out: AssociationVersionList = []
@@ -19,14 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> AssociationVersionList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.association_version_info.deserialize_aws_json_1_1(item)
+            capo_ssm.types.association_version_info._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: AssociationVersionList) -> list[Any]:
+def _redact_sensitive(value: AssociationVersionList) -> list[Any]:
     import capo_ssm.types.association_version_info
 
     return [
-        capo_ssm.types.association_version_info.redact_sensitive(item) for item in value
+        capo_ssm.types.association_version_info._redact_sensitive(item)
+        for item in value
     ]

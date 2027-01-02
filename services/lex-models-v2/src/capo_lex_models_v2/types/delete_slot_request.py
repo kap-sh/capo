@@ -24,6 +24,6 @@ class DeleteSlotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSlotRequest) -> dict:
+def _serialize_json(value: DeleteSlotRequest) -> dict:
     out: dict = {}
     return out

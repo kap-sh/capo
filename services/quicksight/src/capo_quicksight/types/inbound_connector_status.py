@@ -10,9 +10,9 @@ InboundConnectorStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundConnectorStatus) -> str:
+def _serialize_json(value: InboundConnectorStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InboundConnectorStatus:
+def _deserialize_json(data: str) -> InboundConnectorStatus:
     return cast(InboundConnectorStatus, data)

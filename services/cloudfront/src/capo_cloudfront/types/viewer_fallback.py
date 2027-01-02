@@ -16,13 +16,13 @@ class ViewerFallback(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ViewerFallback, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ViewerFallback, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "distribution_id" in value:
         SubElement(el, "DistributionId").text = str(value["distribution_id"])
 
 
-def deserialize_xml(el: Element) -> ViewerFallback:
+def _deserialize_xml(el: Element) -> ViewerFallback:
     out: ViewerFallback = {}  # type: ignore[typeddict-item]
     child_distribution_id = el.find("DistributionId")
     if child_distribution_id is not None:

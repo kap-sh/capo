@@ -17,13 +17,13 @@ class ModifyReportDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyReportDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyReportDefinitionRequest) -> dict:
     out: dict = {}
     out["ReportName"] = value["report_name"]
     import capo_cost_and_usage_report_service.types.report_definition
 
     out["ReportDefinition"] = (
-        capo_cost_and_usage_report_service.types.report_definition.serialize_aws_json_1_1(
+        capo_cost_and_usage_report_service.types.report_definition._serialize_aws_json_1_1(
             value["report_definition"]
         )
     )

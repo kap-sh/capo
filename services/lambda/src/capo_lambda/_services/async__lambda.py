@@ -503,7 +503,7 @@ class AsyncLambdaClient:
         self.permission = AsyncPermission(self)
         self.provisioned_concurrency_config = AsyncProvisionedConcurrencyConfig(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncLambdaClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -585,7 +585,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_lambda.types.delete_function_request.DeleteFunctionRequest = {
@@ -645,7 +645,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunctionEventInvokeConfig")
         )
         input_: capo_lambda.types.delete_function_event_invoke_config_request.DeleteFunctionEventInvokeConfigRequest = {
@@ -698,7 +698,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_lambda.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -748,7 +748,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_lambda.types.get_account_settings_request.GetAccountSettingsRequest = {}
@@ -805,7 +805,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunctionEventInvokeConfig")
         )
         input_: capo_lambda.types.get_function_event_invoke_config_request.GetFunctionEventInvokeConfigRequest = {
@@ -856,7 +856,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_lambda.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -917,7 +917,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFunctionEventInvokeConfigs")
         )
         input_: capo_lambda.types.list_function_event_invoke_configs_request.ListFunctionEventInvokeConfigsRequest = {
@@ -1002,7 +1002,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTags")
         )
         input_: capo_lambda.types.list_tags_request.ListTagsRequest = {
@@ -1074,7 +1074,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFunctionEventInvokeConfig")
         )
         input_: capo_lambda.types.put_function_event_invoke_config_request.PutFunctionEventInvokeConfigRequest = {
@@ -1139,7 +1139,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_lambda.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1203,11 +1203,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.send_durable_execution_callback_failure_request
 
-            return capo_lambda.types.send_durable_execution_callback_failure_request.redact_sensitive(
+            return capo_lambda.types.send_durable_execution_callback_failure_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SendDurableExecutionCallbackFailure", redact_input=_redact_input
@@ -1262,7 +1262,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDurableExecutionCallbackHeartbeat")
         )
         input_: capo_lambda.types.send_durable_execution_callback_heartbeat_request.SendDurableExecutionCallbackHeartbeatRequest = {
@@ -1325,11 +1325,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.send_durable_execution_callback_success_request
 
-            return capo_lambda.types.send_durable_execution_callback_success_request.redact_sensitive(
+            return capo_lambda.types.send_durable_execution_callback_success_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SendDurableExecutionCallbackSuccess", redact_input=_redact_input
@@ -1390,7 +1390,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_lambda.types.tag_resource_request.TagResourceRequest = {
@@ -1447,7 +1447,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_lambda.types.untag_resource_request.UntagResourceRequest = {
@@ -1520,7 +1520,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFunctionEventInvokeConfig")
         )
         input_: capo_lambda.types.update_function_event_invoke_config_request.UpdateFunctionEventInvokeConfigRequest = {
@@ -1604,7 +1604,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapacityProvider")
         )
         input_: capo_lambda.types.create_capacity_provider_request.CreateCapacityProviderRequest = {
@@ -1669,7 +1669,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityProvider")
         )
         input_: capo_lambda.types.get_capacity_provider_request.GetCapacityProviderRequest = {
@@ -1730,7 +1730,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCapacityProvider")
         )
         input_: capo_lambda.types.update_capacity_provider_request.UpdateCapacityProviderRequest = {
@@ -1788,7 +1788,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProvider")
         )
         input_: capo_lambda.types.delete_capacity_provider_request.DeleteCapacityProviderRequest = {
@@ -1844,7 +1844,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapacityProviders")
         )
         input_: capo_lambda.types.list_capacity_providers_request.ListCapacityProvidersRequest = {}
@@ -1931,7 +1931,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFunctionVersionsByCapacityProvider")
         )
         input_: capo_lambda.types.list_function_versions_by_capacity_provider_request.ListFunctionVersionsByCapacityProviderRequest = {
@@ -2016,7 +2016,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCodeSigningConfig")
         )
         input_: capo_lambda.types.create_code_signing_config_request.CreateCodeSigningConfigRequest = {
@@ -2071,7 +2071,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeSigningConfigs")
         )
         input_: capo_lambda.types.list_code_signing_configs_request.ListCodeSigningConfigsRequest = {}
@@ -2144,7 +2144,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCodeSigningConfig")
         )
         input_: capo_lambda.types.delete_code_signing_config_request.DeleteCodeSigningConfigRequest = {
@@ -2192,7 +2192,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeSigningConfig")
         )
         input_: capo_lambda.types.get_code_signing_config_request.GetCodeSigningConfigRequest = {
@@ -2244,7 +2244,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFunctionsByCodeSigningConfig")
         )
         input_: capo_lambda.types.list_functions_by_code_signing_config_request.ListFunctionsByCodeSigningConfigRequest = {
@@ -2330,7 +2330,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCodeSigningConfig")
         )
         input_: capo_lambda.types.update_code_signing_config_request.UpdateCodeSigningConfigRequest = {
@@ -2398,11 +2398,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_response
 
-            return capo_lambda.types.get_durable_execution_response.redact_sensitive(
+            return capo_lambda.types.get_durable_execution_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDurableExecution", redact_output=_redact_output),
         )
@@ -2470,10 +2470,8 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.checkpoint_durable_execution_request
 
-            return (
-                capo_lambda.types.checkpoint_durable_execution_request.redact_sensitive(
-                    input_
-                )
+            return capo_lambda.types.checkpoint_durable_execution_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -2481,11 +2479,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.checkpoint_durable_execution_response
 
-            return capo_lambda.types.checkpoint_durable_execution_response.redact_sensitive(
+            return capo_lambda.types.checkpoint_durable_execution_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CheckpointDurableExecution",
@@ -2546,7 +2544,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDurableExecution")
         )
         input_: capo_lambda.types.delete_durable_execution_request.DeleteDurableExecutionRequest = {
@@ -2614,11 +2612,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_history_response
 
-            return capo_lambda.types.get_durable_execution_history_response.redact_sensitive(
+            return capo_lambda.types.get_durable_execution_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDurableExecutionHistory", redact_output=_redact_output
@@ -2722,13 +2720,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_state_response
 
-            return (
-                capo_lambda.types.get_durable_execution_state_response.redact_sensitive(
-                    output
-                )
+            return capo_lambda.types.get_durable_execution_state_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDurableExecutionState", redact_output=_redact_output),
         )
@@ -2828,11 +2824,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.pause_durable_execution_request
 
-            return capo_lambda.types.pause_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.pause_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PauseDurableExecution", redact_input=_redact_input),
         )
@@ -2903,11 +2899,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.resume_durable_execution_request
 
-            return capo_lambda.types.resume_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.resume_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResumeDurableExecution", redact_input=_redact_input),
         )
@@ -2975,11 +2971,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.stop_durable_execution_request
 
-            return capo_lambda.types.stop_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.stop_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopDurableExecution", redact_input=_redact_input),
         )
@@ -3130,7 +3126,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEventSourceMapping")
         )
         input_: capo_lambda.types.create_event_source_mapping_request.CreateEventSourceMappingRequest = {
@@ -3245,7 +3241,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventSourceMapping")
         )
         input_: capo_lambda.types.get_event_source_mapping_request.GetEventSourceMappingRequest = {
@@ -3377,7 +3373,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventSourceMapping")
         )
         input_: capo_lambda.types.update_event_source_mapping_request.UpdateEventSourceMappingRequest = {
@@ -3482,7 +3478,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventSourceMapping")
         )
         input_: capo_lambda.types.delete_event_source_mapping_request.DeleteEventSourceMappingRequest = {
@@ -3545,7 +3541,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventSourceMappings")
         )
         input_: capo_lambda.types.list_event_source_mappings_request.ListEventSourceMappingsRequest = {}
@@ -3729,16 +3725,16 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.create_function_request
 
-            return capo_lambda.types.create_function_request.redact_sensitive(input_)
+            return capo_lambda.types.create_function_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_lambda.types.function_configuration.FunctionConfiguration",
         ) -> dict[str, Any]:
             import capo_lambda.types.function_configuration
 
-            return capo_lambda.types.function_configuration.redact_sensitive(output)
+            return capo_lambda.types.function_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFunction",
@@ -3866,9 +3862,9 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.list_functions_response
 
-            return capo_lambda.types.list_functions_response.redact_sensitive(output)
+            return capo_lambda.types.list_functions_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListFunctions", redact_output=_redact_output),
         )
@@ -3959,7 +3955,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunctionConcurrency")
         )
         input_: capo_lambda.types.delete_function_concurrency_request.DeleteFunctionConcurrencyRequest = {
@@ -4014,7 +4010,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunctionConcurrency")
         )
         input_: capo_lambda.types.get_function_concurrency_request.GetFunctionConcurrencyRequest = {
@@ -4075,7 +4071,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProvisionedConcurrencyConfigs")
         )
         input_: capo_lambda.types.list_provisioned_concurrency_configs_request.ListProvisionedConcurrencyConfigsRequest = {
@@ -4161,7 +4157,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFunctionConcurrency")
         )
         input_: capo_lambda.types.put_function_concurrency_request.PutFunctionConcurrencyRequest = {
@@ -4260,7 +4256,7 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.update_function_code_request
 
-            return capo_lambda.types.update_function_code_request.redact_sensitive(
+            return capo_lambda.types.update_function_code_request._redact_sensitive(
                 input_
             )
 
@@ -4269,9 +4265,9 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.function_configuration
 
-            return capo_lambda.types.function_configuration.redact_sensitive(output)
+            return capo_lambda.types.function_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFunctionCode",
@@ -4427,7 +4423,7 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.update_function_configuration_request
 
-            return capo_lambda.types.update_function_configuration_request.redact_sensitive(
+            return capo_lambda.types.update_function_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -4436,9 +4432,9 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.function_configuration
 
-            return capo_lambda.types.function_configuration.redact_sensitive(output)
+            return capo_lambda.types.function_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFunctionConfiguration",
@@ -4539,7 +4535,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDurableExecutionJob")
         )
         input_: capo_lambda.types.cancel_durable_execution_job_request.CancelDurableExecutionJobRequest = {
@@ -4600,7 +4596,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFunctionUrlConfig")
         )
         input_: capo_lambda.types.create_function_url_config_request.CreateFunctionUrlConfigRequest = {
@@ -4656,7 +4652,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunctionCodeSigningConfig")
         )
         input_: capo_lambda.types.delete_function_code_signing_config_request.DeleteFunctionCodeSigningConfigRequest = {
@@ -4708,7 +4704,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunctionUrlConfig")
         )
         input_: capo_lambda.types.delete_function_url_config_request.DeleteFunctionUrlConfigRequest = {
@@ -4761,7 +4757,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDurableExecutionJob")
         )
         input_: capo_lambda.types.get_durable_execution_job_request.GetDurableExecutionJobRequest = {
@@ -4826,9 +4822,9 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_function_response
 
-            return capo_lambda.types.get_function_response.redact_sensitive(output)
+            return capo_lambda.types.get_function_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFunction", redact_output=_redact_output),
         )
@@ -5068,7 +5064,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunctionCodeSigningConfig")
         )
         input_: capo_lambda.types.get_function_code_signing_config_request.GetFunctionCodeSigningConfigRequest = {
@@ -5132,9 +5128,9 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.function_configuration
 
-            return capo_lambda.types.function_configuration.redact_sensitive(output)
+            return capo_lambda.types.function_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFunctionConfiguration", redact_output=_redact_output),
         )
@@ -5378,7 +5374,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunctionRecursionConfig")
         )
         input_: capo_lambda.types.get_function_recursion_config_request.GetFunctionRecursionConfigRequest = {
@@ -5429,7 +5425,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunctionScalingConfig")
         )
         input_: capo_lambda.types.get_function_scaling_config_request.GetFunctionScalingConfigRequest = {
@@ -5483,7 +5479,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFunctionUrlConfig")
         )
         input_: capo_lambda.types.get_function_url_config_request.GetFunctionUrlConfigRequest = {
@@ -5544,7 +5540,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_lambda.types.get_policy_request.GetPolicyRequest = {
@@ -5599,7 +5595,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRuntimeManagementConfig")
         )
         input_: capo_lambda.types.get_runtime_management_config_request.GetRuntimeManagementConfigRequest = {
@@ -5726,16 +5722,16 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.invocation_request
 
-            return capo_lambda.types.invocation_request.redact_sensitive(input_)
+            return capo_lambda.types.invocation_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_lambda.types.invocation_response.InvocationResponse",
         ) -> dict[str, Any]:
             import capo_lambda.types.invocation_response
 
-            return capo_lambda.types.invocation_response.redact_sensitive(output)
+            return capo_lambda.types.invocation_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Invoke", redact_input=_redact_input, redact_output=_redact_output
@@ -5839,9 +5835,9 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.invoke_async_request
 
-            return capo_lambda.types.invoke_async_request.redact_sensitive(input_)
+            return capo_lambda.types.invoke_async_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("InvokeAsync", redact_input=_redact_input),
         )
@@ -5955,7 +5951,7 @@ class AsyncLambdaClient:
             import capo_lambda.types.invoke_with_response_stream_request
 
             return (
-                capo_lambda.types.invoke_with_response_stream_request.redact_sensitive(
+                capo_lambda.types.invoke_with_response_stream_request._redact_sensitive(
                     input_
                 )
             )
@@ -5965,13 +5961,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.invoke_with_response_stream_response
 
-            return (
-                capo_lambda.types.invoke_with_response_stream_response.redact_sensitive(
-                    output
-                )
+            return capo_lambda.types.invoke_with_response_stream_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeWithResponseStream",
@@ -6059,7 +6053,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDurableExecutionJobs")
         )
         input_: capo_lambda.types.list_durable_execution_jobs_request.ListDurableExecutionJobsRequest = {
@@ -6186,7 +6180,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDurableExecutionsByFunction")
         )
         input_: capo_lambda.types.list_durable_executions_by_function_request.ListDurableExecutionsByFunctionRequest = {
@@ -6301,7 +6295,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFunctionUrlConfigs")
         )
         input_: capo_lambda.types.list_function_url_configs_request.ListFunctionUrlConfigsRequest = {
@@ -6382,7 +6376,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFunctionCodeSigningConfig")
         )
         input_: capo_lambda.types.put_function_code_signing_config_request.PutFunctionCodeSigningConfigRequest = {
@@ -6435,7 +6429,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFunctionRecursionConfig")
         )
         input_: capo_lambda.types.put_function_recursion_config_request.PutFunctionRecursionConfigRequest = {
@@ -6492,7 +6486,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFunctionScalingConfig")
         )
         input_: capo_lambda.types.put_function_scaling_config_request.PutFunctionScalingConfigRequest = {
@@ -6555,7 +6549,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRuntimeManagementConfig")
         )
         input_: capo_lambda.types.put_runtime_management_config_request.PutRuntimeManagementConfigRequest = {
@@ -6624,7 +6618,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDurableExecutionsByFunction")
         )
         input_: capo_lambda.types.stop_durable_executions_by_function_request.StopDurableExecutionsByFunctionRequest = {
@@ -6695,7 +6689,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFunctionUrlConfig")
         )
         input_: capo_lambda.types.update_function_url_config_request.UpdateFunctionUrlConfigRequest = {
@@ -6770,7 +6764,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_lambda.types.create_alias_request.CreateAliasRequest = {
@@ -6833,7 +6827,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAlias")
         )
         input_: capo_lambda.types.get_alias_request.GetAliasRequest = {
@@ -6905,7 +6899,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAlias")
         )
         input_: capo_lambda.types.update_alias_request.UpdateAliasRequest = {
@@ -6970,7 +6964,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlias")
         )
         input_: capo_lambda.types.delete_alias_request.DeleteAliasRequest = {
@@ -7034,7 +7028,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAliases")
         )
         input_: capo_lambda.types.list_aliases_request.ListAliasesRequest = {
@@ -7142,9 +7136,9 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.function_configuration
 
-            return capo_lambda.types.function_configuration.redact_sensitive(output)
+            return capo_lambda.types.function_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PublishVersion", redact_output=_redact_output),
         )
@@ -7218,12 +7212,12 @@ class AsyncLambdaClient:
             import capo_lambda.types.list_versions_by_function_response
 
             return (
-                capo_lambda.types.list_versions_by_function_response.redact_sensitive(
+                capo_lambda.types.list_versions_by_function_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListVersionsByFunction", redact_output=_redact_output),
         )
@@ -7307,7 +7301,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLayer")
         )
         input_: capo_lambda.types.create_layer_request.CreateLayerRequest = {
@@ -7360,7 +7354,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLayer")
         )
         input_: capo_lambda.types.get_layer_request.GetLayerRequest = {
@@ -7529,7 +7523,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLayer")
         )
         input_: capo_lambda.types.update_layer_request.UpdateLayerRequest = {
@@ -7581,7 +7575,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLayer")
         )
         input_: capo_lambda.types.delete_layer_request.DeleteLayerRequest = {
@@ -7649,7 +7643,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLayers")
         )
         input_: capo_lambda.types.list_layers_request.ListLayersRequest = {}
@@ -7758,7 +7752,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLayerVersions")
         )
         input_: capo_lambda.types.list_layer_versions_request.ListLayerVersionsRequest = {
@@ -7870,7 +7864,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddLayerVersionPermission")
         )
         input_: capo_lambda.types.add_layer_version_permission_request.AddLayerVersionPermissionRequest = {
@@ -7933,7 +7927,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLayerVersion")
         )
         input_: capo_lambda.types.delete_layer_version_request.DeleteLayerVersionRequest = {
@@ -7991,7 +7985,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLayerVersion")
         )
         input_: capo_lambda.types.get_layer_version_request.GetLayerVersionRequest = {
@@ -8047,7 +8041,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLayerVersionByArn")
         )
         input_: capo_lambda.types.get_layer_version_by_arn_request.GetLayerVersionByArnRequest = {
@@ -8098,7 +8092,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLayerVersionPolicy")
         )
         input_: capo_lambda.types.get_layer_version_policy_request.GetLayerVersionPolicyRequest = {
@@ -8174,11 +8168,11 @@ class AsyncLambdaClient:
         ) -> dict[str, Any]:
             import capo_lambda.types.publish_layer_version_request
 
-            return capo_lambda.types.publish_layer_version_request.redact_sensitive(
+            return capo_lambda.types.publish_layer_version_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PublishLayerVersion", redact_input=_redact_input),
         )
@@ -8249,7 +8243,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveLayerVersionPermission")
         )
         input_: capo_lambda.types.remove_layer_version_permission_request.RemoveLayerVersionPermissionRequest = {
@@ -8348,7 +8342,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddPermission")
         )
         input_: capo_lambda.types.add_permission_request.AddPermissionRequest = {
@@ -8431,7 +8425,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemovePermission")
         )
         input_: capo_lambda.types.remove_permission_request.RemovePermissionRequest = {
@@ -8496,7 +8490,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutProvisionedConcurrencyConfig")
         )
         input_: capo_lambda.types.put_provisioned_concurrency_config_request.PutProvisionedConcurrencyConfigRequest = {
@@ -8560,7 +8554,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProvisionedConcurrencyConfig")
         )
         input_: capo_lambda.types.get_provisioned_concurrency_config_request.GetProvisionedConcurrencyConfigRequest = {
@@ -8617,7 +8611,7 @@ class AsyncLambdaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProvisionedConcurrencyConfig")
         )
         input_: capo_lambda.types.delete_provisioned_concurrency_config_request.DeleteProvisionedConcurrencyConfigRequest = {

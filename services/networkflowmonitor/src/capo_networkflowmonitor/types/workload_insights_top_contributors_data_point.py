@@ -19,13 +19,13 @@ class WorkloadInsightsTopContributorsDataPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkloadInsightsTopContributorsDataPoint:
+def _deserialize_json(data: dict) -> WorkloadInsightsTopContributorsDataPoint:
     out: WorkloadInsightsTopContributorsDataPoint = {}  # type: ignore[typeddict-item]
     if data.get("timestamps") is not None:
         import capo_networkflowmonitor.types.workload_insights_top_contributors_timestamps_list
 
         out["timestamps"] = (
-            capo_networkflowmonitor.types.workload_insights_top_contributors_timestamps_list.deserialize_json(
+            capo_networkflowmonitor.types.workload_insights_top_contributors_timestamps_list._deserialize_json(
                 data["timestamps"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> WorkloadInsightsTopContributorsDataPoint:
         import capo_networkflowmonitor.types.workload_insights_top_contributors_values_list
 
         out["values"] = (
-            capo_networkflowmonitor.types.workload_insights_top_contributors_values_list.deserialize_json(
+            capo_networkflowmonitor.types.workload_insights_top_contributors_values_list._deserialize_json(
                 data["values"]
             )
         )

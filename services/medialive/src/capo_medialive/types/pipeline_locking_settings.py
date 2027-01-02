@@ -19,13 +19,13 @@ class PipelineLockingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineLockingSettings) -> dict:
+def _serialize_json(value: PipelineLockingSettings) -> dict:
     out: dict = {}
     if "pipeline_locking_method" in value:
         import capo_medialive.types.pipeline_locking_method
 
         out["pipelineLockingMethod"] = (
-            capo_medialive.types.pipeline_locking_method.serialize_json(
+            capo_medialive.types.pipeline_locking_method._serialize_json(
                 value["pipeline_locking_method"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: PipelineLockingSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipelineLockingSettings:
+def _deserialize_json(data: dict) -> PipelineLockingSettings:
     out: PipelineLockingSettings = {}  # type: ignore[typeddict-item]
     if data.get("pipelineLockingMethod") is not None:
         import capo_medialive.types.pipeline_locking_method
 
         out["pipeline_locking_method"] = (
-            capo_medialive.types.pipeline_locking_method.deserialize_json(
+            capo_medialive.types.pipeline_locking_method._deserialize_json(
                 data["pipelineLockingMethod"]
             )
         )

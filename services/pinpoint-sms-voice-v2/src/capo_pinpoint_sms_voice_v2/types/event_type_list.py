@@ -9,9 +9,9 @@ EventTypeList: TypeAlias = list["capo_pinpoint_sms_voice_v2.types.event_type.Eve
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EventTypeList) -> list:
+def _serialize_aws_json_1_0(value: EventTypeList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> EventTypeList:
+def _deserialize_aws_json_1_0(data: list) -> EventTypeList:
     return [item for item in data if item is not None]

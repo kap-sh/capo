@@ -9,7 +9,7 @@ FilterList: TypeAlias = list["capo_neptune.types.filter.Filter"]
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: FilterList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_neptune.types.filter
@@ -18,10 +18,10 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_neptune.types.filter.serialize_query(item, pairs, f"{prefix}.Filter.{n}")
+        capo_neptune.types.filter._serialize_query(item, pairs, f"{prefix}.Filter.{n}")
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: FilterList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_neptune.types.filter
@@ -30,4 +30,4 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_neptune.types.filter.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_neptune.types.filter._serialize_query(item, pairs, f"{prefix}.{n}")

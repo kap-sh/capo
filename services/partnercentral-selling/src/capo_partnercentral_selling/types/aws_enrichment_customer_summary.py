@@ -29,7 +29,7 @@ class AwsEnrichmentCustomerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentCustomerSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentCustomerSummary:
     out: AwsEnrichmentCustomerSummary = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:
         out["industry"] = data["Industry"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsEnrichmentCustomerSummary:
         import capo_partnercentral_selling.types.eligible_program_list
 
         out["eligible_programs"] = (
-            capo_partnercentral_selling.types.eligible_program_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.eligible_program_list._deserialize_aws_json_1_0(
                 data["EligiblePrograms"]
             )
         )

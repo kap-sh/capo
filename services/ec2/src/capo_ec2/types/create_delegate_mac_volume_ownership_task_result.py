@@ -18,14 +18,14 @@ class CreateDelegateMacVolumeOwnershipTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateDelegateMacVolumeOwnershipTaskResult:
+def _deserialize_ec2_query(el: Element) -> CreateDelegateMacVolumeOwnershipTaskResult:
     out: CreateDelegateMacVolumeOwnershipTaskResult = {}  # type: ignore[typeddict-item]
     child_mac_modification_task = el.find("macModificationTask")
     if child_mac_modification_task is not None:
         import capo_ec2.types.mac_modification_task
 
         out["mac_modification_task"] = (
-            capo_ec2.types.mac_modification_task.deserialize_ec2_query(
+            capo_ec2.types.mac_modification_task._deserialize_ec2_query(
                 child_mac_modification_task
             )
         )

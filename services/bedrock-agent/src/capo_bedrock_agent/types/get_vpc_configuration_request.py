@@ -19,6 +19,6 @@ class GetVpcConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetVpcConfigurationRequest) -> dict:
+def _serialize_json(value: GetVpcConfigurationRequest) -> dict:
     out: dict = {}
     return out

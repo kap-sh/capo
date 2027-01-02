@@ -9,5 +9,5 @@ EmvEncryptionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmvEncryptionMode) -> str:
+def _serialize_json(value: EmvEncryptionMode) -> str:
     return value

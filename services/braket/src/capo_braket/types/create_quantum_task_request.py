@@ -42,7 +42,7 @@ class CreateQuantumTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQuantumTaskRequest) -> dict:
+def _serialize_json(value: CreateQuantumTaskRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     out["deviceArn"] = value["device_arn"]
@@ -55,20 +55,20 @@ def serialize_json(value: CreateQuantumTaskRequest) -> dict:
     if "tags" in value:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_braket.types.tags_map._serialize_json(value["tags"])
     if "job_token" in value:
         out["jobToken"] = value["job_token"]
     if "associations" in value:
         import capo_braket.types.associations
 
-        out["associations"] = capo_braket.types.associations.serialize_json(
+        out["associations"] = capo_braket.types.associations._serialize_json(
             value["associations"]
         )
     if "experimental_capabilities" in value:
         import capo_braket.types.experimental_capabilities
 
         out["experimentalCapabilities"] = (
-            capo_braket.types.experimental_capabilities.serialize_json(
+            capo_braket.types.experimental_capabilities._serialize_json(
                 value["experimental_capabilities"]
             )
         )

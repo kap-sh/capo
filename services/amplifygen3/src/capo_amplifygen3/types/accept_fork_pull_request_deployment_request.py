@@ -25,7 +25,7 @@ class AcceptForkPullRequestDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptForkPullRequestDeploymentRequest) -> dict:
+def _serialize_json(value: AcceptForkPullRequestDeploymentRequest) -> dict:
     out: dict = {}
     out["EnvironmentName"] = value["environment_name"]
     out["CommitSha"] = value["commit_sha"]

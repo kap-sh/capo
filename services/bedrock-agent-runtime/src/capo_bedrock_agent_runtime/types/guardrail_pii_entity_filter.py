@@ -23,13 +23,13 @@ class GuardrailPiiEntityFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailPiiEntityFilter:
+def _deserialize_json(data: dict) -> GuardrailPiiEntityFilter:
     out: GuardrailPiiEntityFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent_runtime.types.guardrail_pii_entity_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.guardrail_pii_entity_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_pii_entity_type._deserialize_json(
                 data["type"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GuardrailPiiEntityFilter:
         import capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_action
 
         out["action"] = (
-            capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_action.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_sensitive_information_policy_action._deserialize_json(
                 data["action"]
             )
         )

@@ -31,13 +31,13 @@ class RecommenderConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommenderConfig) -> dict:
+def _serialize_aws_json_1_1(value: RecommenderConfig) -> dict:
     out: dict = {}
     if "item_exploration_config" in value:
         import capo_personalize.types.hyper_parameters
 
         out["itemExplorationConfig"] = (
-            capo_personalize.types.hyper_parameters.serialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._serialize_aws_json_1_1(
                 value["item_exploration_config"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: RecommenderConfig) -> dict:
         import capo_personalize.types.training_data_config
 
         out["trainingDataConfig"] = (
-            capo_personalize.types.training_data_config.serialize_aws_json_1_1(
+            capo_personalize.types.training_data_config._serialize_aws_json_1_1(
                 value["training_data_config"]
             )
         )
@@ -60,13 +60,13 @@ def serialize_aws_json_1_1(value: RecommenderConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommenderConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RecommenderConfig:
     out: RecommenderConfig = {}  # type: ignore[typeddict-item]
     if data.get("itemExplorationConfig") is not None:
         import capo_personalize.types.hyper_parameters
 
         out["item_exploration_config"] = (
-            capo_personalize.types.hyper_parameters.deserialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameters._deserialize_aws_json_1_1(
                 data["itemExplorationConfig"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommenderConfig:
         import capo_personalize.types.training_data_config
 
         out["training_data_config"] = (
-            capo_personalize.types.training_data_config.deserialize_aws_json_1_1(
+            capo_personalize.types.training_data_config._deserialize_aws_json_1_1(
                 data["trainingDataConfig"]
             )
         )

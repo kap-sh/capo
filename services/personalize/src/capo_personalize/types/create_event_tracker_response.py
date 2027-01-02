@@ -17,7 +17,7 @@ class CreateEventTrackerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateEventTrackerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateEventTrackerResponse:
     out: CreateEventTrackerResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventTrackerArn") is not None:
         out["event_tracker_arn"] = data["eventTrackerArn"]

@@ -80,7 +80,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mediapackage_vod.types.tag_resource_request.serialize_json(input_),
+        capo_mediapackage_vod.types.tag_resource_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

@@ -62,7 +62,7 @@ class UpdateAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAuthorizerRequest) -> dict:
+def _serialize_json(value: UpdateAuthorizerRequest) -> dict:
     out: dict = {}
     if "authorizer_credentials_arn" in value:
         out["authorizerCredentialsArn"] = value["authorizer_credentials_arn"]
@@ -75,7 +75,7 @@ def serialize_json(value: UpdateAuthorizerRequest) -> dict:
     if "authorizer_type" in value:
         import capo_apigatewayv2.types.authorizer_type
 
-        out["authorizerType"] = capo_apigatewayv2.types.authorizer_type.serialize_json(
+        out["authorizerType"] = capo_apigatewayv2.types.authorizer_type._serialize_json(
             value["authorizer_type"]
         )
     if "authorizer_uri" in value:
@@ -86,7 +86,7 @@ def serialize_json(value: UpdateAuthorizerRequest) -> dict:
         import capo_apigatewayv2.types.identity_source_list
 
         out["identitySource"] = (
-            capo_apigatewayv2.types.identity_source_list.serialize_json(
+            capo_apigatewayv2.types.identity_source_list._serialize_json(
                 value["identity_source"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: UpdateAuthorizerRequest) -> dict:
         import capo_apigatewayv2.types.jwt_configuration
 
         out["jwtConfiguration"] = (
-            capo_apigatewayv2.types.jwt_configuration.serialize_json(
+            capo_apigatewayv2.types.jwt_configuration._serialize_json(
                 value["jwt_configuration"]
             )
         )

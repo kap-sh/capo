@@ -33,7 +33,7 @@ class SourceEventMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SourceEventMetadata:
+def _deserialize_json(data: dict) -> SourceEventMetadata:
     out: SourceEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("eventTypeVersion") is not None:
         out["event_type_version"] = data["eventTypeVersion"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> SourceEventMetadata:
     if data.get("relatedResources") is not None:
         import capo_notifications.types.resources
 
-        out["related_resources"] = capo_notifications.types.resources.deserialize_json(
+        out["related_resources"] = capo_notifications.types.resources._deserialize_json(
             data["relatedResources"]
         )
     else:

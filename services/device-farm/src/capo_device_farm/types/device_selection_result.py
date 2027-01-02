@@ -19,13 +19,15 @@ class DeviceSelectionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeviceSelectionResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceSelectionResult:
     out: DeviceSelectionResult = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:
         import capo_device_farm.types.device_filters
 
-        out["filters"] = capo_device_farm.types.device_filters.deserialize_aws_json_1_1(
-            data["filters"]
+        out["filters"] = (
+            capo_device_farm.types.device_filters._deserialize_aws_json_1_1(
+                data["filters"]
+            )
         )
     if data.get("matchedDevicesCount") is not None:
         out["matched_devices_count"] = data["matchedDevicesCount"]

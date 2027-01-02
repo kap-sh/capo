@@ -10,9 +10,9 @@ OfflineStoreStatusValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OfflineStoreStatusValue) -> str:
+def _serialize_aws_json_1_1(value: OfflineStoreStatusValue) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OfflineStoreStatusValue:
+def _deserialize_aws_json_1_1(data: str) -> OfflineStoreStatusValue:
     return cast(OfflineStoreStatusValue, data)

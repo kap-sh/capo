@@ -10,9 +10,9 @@ AgentRuntimeArchitecture: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentRuntimeArchitecture) -> str:
+def _serialize_json(value: AgentRuntimeArchitecture) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentRuntimeArchitecture:
+def _deserialize_json(data: str) -> AgentRuntimeArchitecture:
     return cast(AgentRuntimeArchitecture, data)

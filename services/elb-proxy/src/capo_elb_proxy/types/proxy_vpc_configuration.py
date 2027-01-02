@@ -21,7 +21,7 @@ class ProxyVpcConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProxyVpcConfiguration:
+def _deserialize_cbor(data: dict) -> ProxyVpcConfiguration:
     out: ProxyVpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
@@ -29,7 +29,7 @@ def deserialize_cbor(data: dict) -> ProxyVpcConfiguration:
         import capo_elb_proxy.types.subnet_and_zone_list
 
         out["availability_zones"] = (
-            capo_elb_proxy.types.subnet_and_zone_list.deserialize_cbor(
+            capo_elb_proxy.types.subnet_and_zone_list._deserialize_cbor(
                 data["availabilityZones"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_cbor(data: dict) -> ProxyVpcConfiguration:
         import capo_elb_proxy.types.security_group_details_list
 
         out["security_groups"] = (
-            capo_elb_proxy.types.security_group_details_list.deserialize_cbor(
+            capo_elb_proxy.types.security_group_details_list._deserialize_cbor(
                 data["securityGroups"]
             )
         )

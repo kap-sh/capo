@@ -14,10 +14,10 @@ class GetFormResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFormResponse:
+def _deserialize_json(data: dict) -> GetFormResponse:
     out: GetFormResponse = {}  # type: ignore[typeddict-item]
     if data.get("form") is not None:
         import capo_amplifyuibuilder.types.form
 
-        out["form"] = capo_amplifyuibuilder.types.form.deserialize_json(data["form"])
+        out["form"] = capo_amplifyuibuilder.types.form._deserialize_json(data["form"])
     return out

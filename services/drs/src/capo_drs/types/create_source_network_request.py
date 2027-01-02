@@ -23,7 +23,7 @@ class CreateSourceNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSourceNetworkRequest) -> dict:
+def _serialize_json(value: CreateSourceNetworkRequest) -> dict:
     out: dict = {}
     out["vpcID"] = value["vpc_id"]
     out["originAccountID"] = value["origin_account_id"]
@@ -31,11 +31,11 @@ def serialize_json(value: CreateSourceNetworkRequest) -> dict:
     if "tags" in value:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_drs.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateSourceNetworkRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSourceNetworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

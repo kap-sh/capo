@@ -11,19 +11,19 @@ HealthChecks: TypeAlias = list["capo_route_53.types.health_check.HealthCheck"]
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HealthChecks:
+def _deserialize_xml(el: Element) -> HealthChecks:
     import capo_route_53.types.health_check
 
     out: HealthChecks = []
     for child in el.findall("HealthCheck"):
-        out.append(capo_route_53.types.health_check.deserialize_xml(child))
+        out.append(capo_route_53.types.health_check._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> HealthChecks:
+def _deserialize_xml_flat(parent: Element, tag: str) -> HealthChecks:
     import capo_route_53.types.health_check
 
     out: HealthChecks = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.health_check.deserialize_xml(child))
+        out.append(capo_route_53.types.health_check._deserialize_xml(child))
     return out

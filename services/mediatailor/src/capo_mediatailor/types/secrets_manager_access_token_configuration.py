@@ -18,7 +18,7 @@ class SecretsManagerAccessTokenConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretsManagerAccessTokenConfiguration) -> dict:
+def _serialize_json(value: SecretsManagerAccessTokenConfiguration) -> dict:
     out: dict = {}
     if "header_name" in value:
         out["HeaderName"] = value["header_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: SecretsManagerAccessTokenConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SecretsManagerAccessTokenConfiguration:
+def _deserialize_json(data: dict) -> SecretsManagerAccessTokenConfiguration:
     out: SecretsManagerAccessTokenConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("HeaderName") is not None:
         out["header_name"] = data["HeaderName"]

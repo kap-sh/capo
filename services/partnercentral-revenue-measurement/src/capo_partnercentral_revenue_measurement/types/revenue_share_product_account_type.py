@@ -9,9 +9,9 @@ RevenueShareProductAccountType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueShareProductAccountType) -> str:
+def _serialize_cbor(value: RevenueShareProductAccountType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RevenueShareProductAccountType:
+def _deserialize_cbor(data: str) -> RevenueShareProductAccountType:
     return cast(RevenueShareProductAccountType, data)

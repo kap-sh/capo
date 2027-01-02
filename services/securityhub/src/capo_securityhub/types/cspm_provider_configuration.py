@@ -30,7 +30,7 @@ CspmProviderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CspmProviderConfiguration) -> dict:
+def _serialize_json(value: CspmProviderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CspmProviderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: CspmProviderConfiguration) -> dict:
         import capo_securityhub.types.azure_provider_configuration
 
         return {
-            "Azure": capo_securityhub.types.azure_provider_configuration.serialize_json(
+            "Azure": capo_securityhub.types.azure_provider_configuration._serialize_json(
                 value["Azure"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: CspmProviderConfiguration) -> dict:
         import capo_securityhub.types.gcp_provider_configuration
 
         return {
-            "GCP": capo_securityhub.types.gcp_provider_configuration.serialize_json(
+            "GCP": capo_securityhub.types.gcp_provider_configuration._serialize_json(
                 value["GCP"]
             )
         }

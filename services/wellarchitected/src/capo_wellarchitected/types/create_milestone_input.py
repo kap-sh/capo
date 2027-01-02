@@ -21,7 +21,7 @@ class CreateMilestoneInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMilestoneInput) -> dict:
+def _serialize_json(value: CreateMilestoneInput) -> dict:
     out: dict = {}
     if "milestone_name" in value:
         out["MilestoneName"] = value["milestone_name"]

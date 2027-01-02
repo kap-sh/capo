@@ -14,12 +14,14 @@ class DescribeCertificateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCertificateResponse:
     out: DescribeCertificateResponse = {}  # type: ignore[typeddict-item]
     if data.get("Certificate") is not None:
         import capo_acm.types.certificate_detail
 
-        out["certificate"] = capo_acm.types.certificate_detail.deserialize_aws_json_1_1(
-            data["Certificate"]
+        out["certificate"] = (
+            capo_acm.types.certificate_detail._deserialize_aws_json_1_1(
+                data["Certificate"]
+            )
         )
     return out

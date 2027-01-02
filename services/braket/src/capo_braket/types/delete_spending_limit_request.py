@@ -14,6 +14,6 @@ class DeleteSpendingLimitRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSpendingLimitRequest) -> dict:
+def _serialize_json(value: DeleteSpendingLimitRequest) -> dict:
     out: dict = {}
     return out

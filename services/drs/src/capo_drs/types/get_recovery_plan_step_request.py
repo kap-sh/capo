@@ -14,7 +14,7 @@ class GetRecoveryPlanStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecoveryPlanStepRequest) -> dict:
+def _serialize_json(value: GetRecoveryPlanStepRequest) -> dict:
     out: dict = {}
     out["recoveryPlanStepArn"] = value["recovery_plan_step_arn"]
     return out

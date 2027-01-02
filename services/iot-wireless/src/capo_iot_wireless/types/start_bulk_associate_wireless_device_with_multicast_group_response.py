@@ -10,7 +10,7 @@ class StartBulkAssociateWirelessDeviceWithMulticastGroupResponse(
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> StartBulkAssociateWirelessDeviceWithMulticastGroupResponse:
     out: StartBulkAssociateWirelessDeviceWithMulticastGroupResponse = {}  # type: ignore[typeddict-item]

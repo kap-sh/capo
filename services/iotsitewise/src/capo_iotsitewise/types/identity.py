@@ -23,57 +23,59 @@ class Identity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Identity) -> dict:
+def _serialize_json(value: Identity) -> dict:
     out: dict = {}
     if "user" in value:
         import capo_iotsitewise.types.user_identity
 
-        out["user"] = capo_iotsitewise.types.user_identity.serialize_json(value["user"])
+        out["user"] = capo_iotsitewise.types.user_identity._serialize_json(
+            value["user"]
+        )
     if "group" in value:
         import capo_iotsitewise.types.group_identity
 
-        out["group"] = capo_iotsitewise.types.group_identity.serialize_json(
+        out["group"] = capo_iotsitewise.types.group_identity._serialize_json(
             value["group"]
         )
     if "iam_user" in value:
         import capo_iotsitewise.types.iam_user_identity
 
-        out["iamUser"] = capo_iotsitewise.types.iam_user_identity.serialize_json(
+        out["iamUser"] = capo_iotsitewise.types.iam_user_identity._serialize_json(
             value["iam_user"]
         )
     if "iam_role" in value:
         import capo_iotsitewise.types.iam_role_identity
 
-        out["iamRole"] = capo_iotsitewise.types.iam_role_identity.serialize_json(
+        out["iamRole"] = capo_iotsitewise.types.iam_role_identity._serialize_json(
             value["iam_role"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Identity:
+def _deserialize_json(data: dict) -> Identity:
     out: Identity = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:
         import capo_iotsitewise.types.user_identity
 
-        out["user"] = capo_iotsitewise.types.user_identity.deserialize_json(
+        out["user"] = capo_iotsitewise.types.user_identity._deserialize_json(
             data["user"]
         )
     if data.get("group") is not None:
         import capo_iotsitewise.types.group_identity
 
-        out["group"] = capo_iotsitewise.types.group_identity.deserialize_json(
+        out["group"] = capo_iotsitewise.types.group_identity._deserialize_json(
             data["group"]
         )
     if data.get("iamUser") is not None:
         import capo_iotsitewise.types.iam_user_identity
 
-        out["iam_user"] = capo_iotsitewise.types.iam_user_identity.deserialize_json(
+        out["iam_user"] = capo_iotsitewise.types.iam_user_identity._deserialize_json(
             data["iamUser"]
         )
     if data.get("iamRole") is not None:
         import capo_iotsitewise.types.iam_role_identity
 
-        out["iam_role"] = capo_iotsitewise.types.iam_role_identity.deserialize_json(
+        out["iam_role"] = capo_iotsitewise.types.iam_role_identity._deserialize_json(
             data["iamRole"]
         )
     return out

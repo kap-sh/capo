@@ -14,24 +14,24 @@ class ReplaceRecipientAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplaceRecipientAction) -> dict:
+def _serialize_aws_json_1_0(value: ReplaceRecipientAction) -> dict:
     out: dict = {}
     if "replace_with" in value:
         import capo_mailmanager.types.recipients
 
-        out["ReplaceWith"] = capo_mailmanager.types.recipients.serialize_aws_json_1_0(
+        out["ReplaceWith"] = capo_mailmanager.types.recipients._serialize_aws_json_1_0(
             value["replace_with"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ReplaceRecipientAction:
+def _deserialize_aws_json_1_0(data: dict) -> ReplaceRecipientAction:
     out: ReplaceRecipientAction = {}  # type: ignore[typeddict-item]
     if data.get("ReplaceWith") is not None:
         import capo_mailmanager.types.recipients
 
         out["replace_with"] = (
-            capo_mailmanager.types.recipients.deserialize_aws_json_1_0(
+            capo_mailmanager.types.recipients._deserialize_aws_json_1_0(
                 data["ReplaceWith"]
             )
         )
@@ -39,34 +39,34 @@ def deserialize_aws_json_1_0(data: dict) -> ReplaceRecipientAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplaceRecipientAction) -> dict:
+def _serialize_cbor(value: ReplaceRecipientAction) -> dict:
     out: dict = {}
     if "replace_with" in value:
         import capo_mailmanager.types.recipients
 
-        out["ReplaceWith"] = capo_mailmanager.types.recipients.serialize_cbor(
+        out["ReplaceWith"] = capo_mailmanager.types.recipients._serialize_cbor(
             value["replace_with"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ReplaceRecipientAction:
+def _deserialize_cbor(data: dict) -> ReplaceRecipientAction:
     out: ReplaceRecipientAction = {}  # type: ignore[typeddict-item]
     if data.get("ReplaceWith") is not None:
         import capo_mailmanager.types.recipients
 
-        out["replace_with"] = capo_mailmanager.types.recipients.deserialize_cbor(
+        out["replace_with"] = capo_mailmanager.types.recipients._deserialize_cbor(
             data["ReplaceWith"]
         )
     return out
 
 
-def redact_sensitive(value: ReplaceRecipientAction) -> dict[str, Any]:
+def _redact_sensitive(value: ReplaceRecipientAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "replace_with" in value:
         import capo_mailmanager.types.recipients
 
-        out["replace_with"] = capo_mailmanager.types.recipients.redact_sensitive(
+        out["replace_with"] = capo_mailmanager.types.recipients._redact_sensitive(
             value["replace_with"]
         )
     return out

@@ -16,7 +16,7 @@ class KMSKey(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> KMSKey:
+def _deserialize_aws_json_1_1(data: dict) -> KMSKey:
     out: KMSKey = {}  # type: ignore[typeddict-item]
     if data.get("kmsEncryptionKeyArn") is not None:
         out["kms_encryption_key_arn"] = data["kmsEncryptionKeyArn"]

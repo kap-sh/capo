@@ -20,7 +20,7 @@ class ResumeContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResumeContactRequest) -> dict:
+def _serialize_json(value: ResumeContactRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     out["InstanceId"] = value["instance_id"]

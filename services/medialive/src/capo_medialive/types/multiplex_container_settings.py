@@ -15,26 +15,26 @@ class MultiplexContainerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexContainerSettings) -> dict:
+def _serialize_json(value: MultiplexContainerSettings) -> dict:
     out: dict = {}
     if "multiplex_m2ts_settings" in value:
         import capo_medialive.types.multiplex_m2ts_settings
 
         out["multiplexM2tsSettings"] = (
-            capo_medialive.types.multiplex_m2ts_settings.serialize_json(
+            capo_medialive.types.multiplex_m2ts_settings._serialize_json(
                 value["multiplex_m2ts_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexContainerSettings:
+def _deserialize_json(data: dict) -> MultiplexContainerSettings:
     out: MultiplexContainerSettings = {}  # type: ignore[typeddict-item]
     if data.get("multiplexM2tsSettings") is not None:
         import capo_medialive.types.multiplex_m2ts_settings
 
         out["multiplex_m2ts_settings"] = (
-            capo_medialive.types.multiplex_m2ts_settings.deserialize_json(
+            capo_medialive.types.multiplex_m2ts_settings._deserialize_json(
                 data["multiplexM2tsSettings"]
             )
         )

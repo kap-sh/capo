@@ -39,13 +39,13 @@ class ResourcesCompositeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesCompositeFilter) -> dict:
+def _serialize_json(value: ResourcesCompositeFilter) -> dict:
     out: dict = {}
     if "string_filters" in value:
         import capo_securityhub.types.resources_string_filter_list
 
         out["StringFilters"] = (
-            capo_securityhub.types.resources_string_filter_list.serialize_json(
+            capo_securityhub.types.resources_string_filter_list._serialize_json(
                 value["string_filters"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: ResourcesCompositeFilter) -> dict:
         import capo_securityhub.types.resources_date_filter_list
 
         out["DateFilters"] = (
-            capo_securityhub.types.resources_date_filter_list.serialize_json(
+            capo_securityhub.types.resources_date_filter_list._serialize_json(
                 value["date_filters"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: ResourcesCompositeFilter) -> dict:
         import capo_securityhub.types.resources_number_filter_list
 
         out["NumberFilters"] = (
-            capo_securityhub.types.resources_number_filter_list.serialize_json(
+            capo_securityhub.types.resources_number_filter_list._serialize_json(
                 value["number_filters"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: ResourcesCompositeFilter) -> dict:
         import capo_securityhub.types.resources_map_filter_list
 
         out["MapFilters"] = (
-            capo_securityhub.types.resources_map_filter_list.serialize_json(
+            capo_securityhub.types.resources_map_filter_list._serialize_json(
                 value["map_filters"]
             )
         )
@@ -77,26 +77,26 @@ def serialize_json(value: ResourcesCompositeFilter) -> dict:
         import capo_securityhub.types.resources_composite_filter_list
 
         out["NestedCompositeFilters"] = (
-            capo_securityhub.types.resources_composite_filter_list.serialize_json(
+            capo_securityhub.types.resources_composite_filter_list._serialize_json(
                 value["nested_composite_filters"]
             )
         )
     if "operator" in value:
         import capo_securityhub.types.allowed_operators
 
-        out["Operator"] = capo_securityhub.types.allowed_operators.serialize_json(
+        out["Operator"] = capo_securityhub.types.allowed_operators._serialize_json(
             value["operator"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourcesCompositeFilter:
+def _deserialize_json(data: dict) -> ResourcesCompositeFilter:
     out: ResourcesCompositeFilter = {}  # type: ignore[typeddict-item]
     if data.get("StringFilters") is not None:
         import capo_securityhub.types.resources_string_filter_list
 
         out["string_filters"] = (
-            capo_securityhub.types.resources_string_filter_list.deserialize_json(
+            capo_securityhub.types.resources_string_filter_list._deserialize_json(
                 data["StringFilters"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> ResourcesCompositeFilter:
         import capo_securityhub.types.resources_date_filter_list
 
         out["date_filters"] = (
-            capo_securityhub.types.resources_date_filter_list.deserialize_json(
+            capo_securityhub.types.resources_date_filter_list._deserialize_json(
                 data["DateFilters"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> ResourcesCompositeFilter:
         import capo_securityhub.types.resources_number_filter_list
 
         out["number_filters"] = (
-            capo_securityhub.types.resources_number_filter_list.deserialize_json(
+            capo_securityhub.types.resources_number_filter_list._deserialize_json(
                 data["NumberFilters"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> ResourcesCompositeFilter:
         import capo_securityhub.types.resources_map_filter_list
 
         out["map_filters"] = (
-            capo_securityhub.types.resources_map_filter_list.deserialize_json(
+            capo_securityhub.types.resources_map_filter_list._deserialize_json(
                 data["MapFilters"]
             )
         )
@@ -128,14 +128,14 @@ def deserialize_json(data: dict) -> ResourcesCompositeFilter:
         import capo_securityhub.types.resources_composite_filter_list
 
         out["nested_composite_filters"] = (
-            capo_securityhub.types.resources_composite_filter_list.deserialize_json(
+            capo_securityhub.types.resources_composite_filter_list._deserialize_json(
                 data["NestedCompositeFilters"]
             )
         )
     if data.get("Operator") is not None:
         import capo_securityhub.types.allowed_operators
 
-        out["operator"] = capo_securityhub.types.allowed_operators.deserialize_json(
+        out["operator"] = capo_securityhub.types.allowed_operators._deserialize_json(
             data["Operator"]
         )
     return out

@@ -8,6 +8,6 @@ class DeleteRouteCalculatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteRouteCalculatorResponse:
+def _deserialize_json(data: dict) -> DeleteRouteCalculatorResponse:
     out: DeleteRouteCalculatorResponse = {}  # type: ignore[typeddict-item]
     return out

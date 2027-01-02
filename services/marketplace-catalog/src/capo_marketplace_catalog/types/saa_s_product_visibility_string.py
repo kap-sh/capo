@@ -11,9 +11,9 @@ SaaSProductVisibilityString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaaSProductVisibilityString) -> str:
+def _serialize_json(value: SaaSProductVisibilityString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SaaSProductVisibilityString:
+def _deserialize_json(data: str) -> SaaSProductVisibilityString:
     return cast(SaaSProductVisibilityString, data)

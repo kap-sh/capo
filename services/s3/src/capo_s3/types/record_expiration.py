@@ -19,22 +19,22 @@ class RecordExpiration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: RecordExpiration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: RecordExpiration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.expiration_state
 
-    capo_s3.types.expiration_state.serialize_xml(value["expiration"], el, "Expiration")
+    capo_s3.types.expiration_state._serialize_xml(value["expiration"], el, "Expiration")
     if "days" in value:
         SubElement(el, "Days").text = str(value["days"])
 
 
-def deserialize_xml(el: Element) -> RecordExpiration:
+def _deserialize_xml(el: Element) -> RecordExpiration:
     out: RecordExpiration = {}  # type: ignore[typeddict-item]
     child_expiration = el.find("Expiration")
     if child_expiration is not None:
         import capo_s3.types.expiration_state
 
-        out["expiration"] = capo_s3.types.expiration_state.deserialize_xml(
+        out["expiration"] = capo_s3.types.expiration_state._deserialize_xml(
             child_expiration
         )
     else:

@@ -16,13 +16,15 @@ class DependencyInsight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DependencyInsight:
+def _deserialize_json(data: dict) -> DependencyInsight:
     out: DependencyInsight = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_resiliencehubv2.types.insights_category
 
-        out["category"] = capo_resiliencehubv2.types.insights_category.deserialize_json(
-            data["category"]
+        out["category"] = (
+            capo_resiliencehubv2.types.insights_category._deserialize_json(
+                data["category"]
+            )
         )
     else:
         import typing

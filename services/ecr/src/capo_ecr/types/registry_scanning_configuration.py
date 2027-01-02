@@ -19,19 +19,19 @@ class RegistryScanningConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegistryScanningConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RegistryScanningConfiguration:
     out: RegistryScanningConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scanType") is not None:
         import capo_ecr.types.scan_type
 
-        out["scan_type"] = capo_ecr.types.scan_type.deserialize_aws_json_1_1(
+        out["scan_type"] = capo_ecr.types.scan_type._deserialize_aws_json_1_1(
             data["scanType"]
         )
     if data.get("rules") is not None:
         import capo_ecr.types.registry_scanning_rule_list
 
         out["rules"] = (
-            capo_ecr.types.registry_scanning_rule_list.deserialize_aws_json_1_1(
+            capo_ecr.types.registry_scanning_rule_list._deserialize_aws_json_1_1(
                 data["rules"]
             )
         )

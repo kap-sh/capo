@@ -163,7 +163,7 @@ class OAMClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[OAMClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -242,7 +242,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLink")
         )
         input_: capo_oam.types.create_link_input.CreateLinkInput = {
@@ -297,7 +297,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSink")
         )
         input_: capo_oam.types.create_sink_input.CreateSinkInput = {"name": name}
@@ -343,7 +343,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLink")
         )
         input_: capo_oam.types.delete_link_input.DeleteLinkInput = {
@@ -390,7 +390,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSink")
         )
         input_: capo_oam.types.delete_sink_input.DeleteSinkInput = {
@@ -436,7 +436,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLink")
         )
         input_: capo_oam.types.get_link_input.GetLinkInput = {"identifier": identifier}
@@ -482,7 +482,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSink")
         )
         input_: capo_oam.types.get_sink_input.GetSinkInput = {"identifier": identifier}
@@ -530,7 +530,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSinkPolicy")
         )
         input_: capo_oam.types.get_sink_policy_input.GetSinkPolicyInput = {
@@ -584,7 +584,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachedLinks")
         )
         input_: capo_oam.types.list_attached_links_input.ListAttachedLinksInput = {
@@ -663,7 +663,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLinks")
         )
         input_: capo_oam.types.list_links_input.ListLinksInput = {}
@@ -738,7 +738,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSinks")
         )
         input_: capo_oam.types.list_sinks_input.ListSinksInput = {}
@@ -810,7 +810,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_oam.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -860,7 +860,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSinkPolicy")
         )
         input_: capo_oam.types.put_sink_policy_input.PutSinkPolicyInput = {
@@ -908,7 +908,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_oam.types.tag_resource_input.TagResourceInput = {
@@ -957,7 +957,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_oam.types.untag_resource_input.UntagResourceInput = {
@@ -1012,7 +1012,7 @@ class OAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLink")
         )
         input_: capo_oam.types.update_link_input.UpdateLinkInput = {

@@ -14,12 +14,12 @@ class CreateSipRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSipRuleResponse:
+def _deserialize_json(data: dict) -> CreateSipRuleResponse:
     out: CreateSipRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("SipRule") is not None:
         import capo_chime_sdk_voice.types.sip_rule
 
-        out["sip_rule"] = capo_chime_sdk_voice.types.sip_rule.deserialize_json(
+        out["sip_rule"] = capo_chime_sdk_voice.types.sip_rule._deserialize_json(
             data["SipRule"]
         )
     return out

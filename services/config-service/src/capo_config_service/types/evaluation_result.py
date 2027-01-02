@@ -34,13 +34,13 @@ class EvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationResultIdentifier") is not None:
         import capo_config_service.types.evaluation_result_identifier
 
         out["evaluation_result_identifier"] = (
-            capo_config_service.types.evaluation_result_identifier.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_result_identifier._deserialize_aws_json_1_1(
                 data["EvaluationResultIdentifier"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
         import capo_config_service.types.compliance_type
 
         out["compliance_type"] = (
-            capo_config_service.types.compliance_type.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_type._deserialize_aws_json_1_1(
                 data["ComplianceType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
         import capo_config_service.types.date
 
         out["result_recorded_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["ResultRecordedTime"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
         import capo_config_service.types.date
 
         out["config_rule_invoked_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["ConfigRuleInvokedTime"]
             )
         )

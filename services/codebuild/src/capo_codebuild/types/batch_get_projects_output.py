@@ -17,19 +17,19 @@ class BatchGetProjectsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetProjectsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetProjectsOutput:
     out: BatchGetProjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("projects") is not None:
         import capo_codebuild.types.projects
 
-        out["projects"] = capo_codebuild.types.projects.deserialize_aws_json_1_1(
+        out["projects"] = capo_codebuild.types.projects._deserialize_aws_json_1_1(
             data["projects"]
         )
     if data.get("projectsNotFound") is not None:
         import capo_codebuild.types.project_names
 
         out["projects_not_found"] = (
-            capo_codebuild.types.project_names.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_names._deserialize_aws_json_1_1(
                 data["projectsNotFound"]
             )
         )
@@ -37,18 +37,20 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetProjectsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetProjectsOutput:
+def _deserialize_cbor(data: dict) -> BatchGetProjectsOutput:
     out: BatchGetProjectsOutput = {}  # type: ignore[typeddict-item]
     if data.get("projects") is not None:
         import capo_codebuild.types.projects
 
-        out["projects"] = capo_codebuild.types.projects.deserialize_cbor(
+        out["projects"] = capo_codebuild.types.projects._deserialize_cbor(
             data["projects"]
         )
     if data.get("projectsNotFound") is not None:
         import capo_codebuild.types.project_names
 
-        out["projects_not_found"] = capo_codebuild.types.project_names.deserialize_cbor(
-            data["projectsNotFound"]
+        out["projects_not_found"] = (
+            capo_codebuild.types.project_names._deserialize_cbor(
+                data["projectsNotFound"]
+            )
         )
     return out

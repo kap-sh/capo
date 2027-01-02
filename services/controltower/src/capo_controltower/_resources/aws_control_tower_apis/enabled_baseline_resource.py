@@ -95,7 +95,7 @@ class EnabledBaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableBaseline")
         )
         input_: capo_controltower.types.enable_baseline_input.EnableBaselineInput = {
@@ -150,7 +150,7 @@ class EnabledBaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnabledBaseline")
         )
         input_: capo_controltower.types.get_enabled_baseline_input.GetEnabledBaselineInput = {
@@ -207,7 +207,7 @@ class EnabledBaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnabledBaseline")
         )
         input_: capo_controltower.types.update_enabled_baseline_input.UpdateEnabledBaselineInput = {
@@ -261,7 +261,7 @@ class EnabledBaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableBaseline")
         )
         input_: capo_controltower.types.disable_baseline_input.DisableBaselineInput = {
@@ -321,7 +321,7 @@ class EnabledBaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnabledBaselines")
         )
         input_: capo_controltower.types.list_enabled_baselines_input.ListEnabledBaselinesInput = {}
@@ -378,7 +378,7 @@ class EnabledBaselineResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResetEnabledBaseline")
         )
         input_: capo_controltower.types.reset_enabled_baseline_input.ResetEnabledBaselineInput = {
@@ -445,7 +445,7 @@ class AsyncEnabledBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("EnableBaseline")
         )
         input_: capo_controltower.types.enable_baseline_input.EnableBaselineInput = {
@@ -501,7 +501,7 @@ class AsyncEnabledBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEnabledBaseline")
         )
         input_: capo_controltower.types.get_enabled_baseline_input.GetEnabledBaselineInput = {
@@ -559,7 +559,7 @@ class AsyncEnabledBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEnabledBaseline")
         )
         input_: capo_controltower.types.update_enabled_baseline_input.UpdateEnabledBaselineInput = {
@@ -614,7 +614,7 @@ class AsyncEnabledBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisableBaseline")
         )
         input_: capo_controltower.types.disable_baseline_input.DisableBaselineInput = {
@@ -675,7 +675,7 @@ class AsyncEnabledBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEnabledBaselines")
         )
         input_: capo_controltower.types.list_enabled_baselines_input.ListEnabledBaselinesInput = {}
@@ -733,7 +733,7 @@ class AsyncEnabledBaselineResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResetEnabledBaseline")
         )
         input_: capo_controltower.types.reset_enabled_baseline_input.ResetEnabledBaselineInput = {

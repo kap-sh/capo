@@ -18,13 +18,13 @@ class UpdateIdNamespaceAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateIdNamespaceAssociationOutput:
+def _deserialize_json(data: dict) -> UpdateIdNamespaceAssociationOutput:
     out: UpdateIdNamespaceAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("idNamespaceAssociation") is not None:
         import capo_cleanrooms.types.id_namespace_association
 
         out["id_namespace_association"] = (
-            capo_cleanrooms.types.id_namespace_association.deserialize_json(
+            capo_cleanrooms.types.id_namespace_association._deserialize_json(
                 data["idNamespaceAssociation"]
             )
         )

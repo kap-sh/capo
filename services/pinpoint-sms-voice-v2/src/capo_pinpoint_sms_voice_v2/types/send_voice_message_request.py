@@ -59,7 +59,7 @@ class SendVoiceMessageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendVoiceMessageRequest) -> dict:
+def _serialize_aws_json_1_0(value: SendVoiceMessageRequest) -> dict:
     out: dict = {}
     out["DestinationPhoneNumber"] = value["destination_phone_number"]
     out["OriginationIdentity"] = value["origination_identity"]
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: SendVoiceMessageRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.context_map
 
         out["Context"] = (
-            capo_pinpoint_sms_voice_v2.types.context_map.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.context_map._serialize_aws_json_1_0(
                 value["context"]
             )
         )

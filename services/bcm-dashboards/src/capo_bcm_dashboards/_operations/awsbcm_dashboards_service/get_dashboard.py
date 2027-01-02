@@ -36,23 +36,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_0(
+            raise capo_bcm_dashboards.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_bcm_dashboards.errors.internal_server_exception.InternalServerException.from_aws_json_1_0(
+            raise capo_bcm_dashboards.errors.internal_server_exception.InternalServerException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_bcm_dashboards.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_bcm_dashboards.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_bcm_dashboards.errors.throttling_exception.ThrottlingException.from_aws_json_1_0(
+            raise capo_bcm_dashboards.errors.throttling_exception.ThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_bcm_dashboards.errors.validation_exception.ValidationException.from_aws_json_1_0(
+            raise capo_bcm_dashboards.errors.validation_exception.ValidationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_bcm_dashboards.types.get_dashboard_response.GetDashboardResponse:
     out: capo_bcm_dashboards.types.get_dashboard_response.GetDashboardResponse = (
-        capo_bcm_dashboards.types.get_dashboard_response.deserialize_aws_json_1_0(
+        capo_bcm_dashboards.types.get_dashboard_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -74,7 +74,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_bcm_dashboards.types.get_dashboard_response.GetDashboardResponse:
     out: capo_bcm_dashboards.types.get_dashboard_response.GetDashboardResponse = (
-        capo_bcm_dashboards.types.get_dashboard_response.deserialize_aws_json_1_0(
+        capo_bcm_dashboards.types.get_dashboard_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSBCMDashboardsService.GetDashboard"
     body: bytes | None = json.dumps(
-        capo_bcm_dashboards.types.get_dashboard_request.serialize_aws_json_1_0(input_),
+        capo_bcm_dashboards.types.get_dashboard_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

@@ -17,12 +17,12 @@ class StartMeetingTranscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMeetingTranscriptionRequest) -> dict:
+def _serialize_json(value: StartMeetingTranscriptionRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_meetings.types.transcription_configuration
 
     out["TranscriptionConfiguration"] = (
-        capo_chime_sdk_meetings.types.transcription_configuration.serialize_json(
+        capo_chime_sdk_meetings.types.transcription_configuration._serialize_json(
             value["transcription_configuration"]
         )
     )

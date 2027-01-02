@@ -19,13 +19,13 @@ class FlowCompletionEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowCompletionEvent:
+def _deserialize_json(data: dict) -> FlowCompletionEvent:
     out: FlowCompletionEvent = {}  # type: ignore[typeddict-item]
     if data.get("completionReason") is not None:
         import capo_bedrock_agent_runtime.types.flow_completion_reason
 
         out["completion_reason"] = (
-            capo_bedrock_agent_runtime.types.flow_completion_reason.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_completion_reason._deserialize_json(
                 data["completionReason"]
             )
         )
@@ -39,10 +39,10 @@ def deserialize_json(data: dict) -> FlowCompletionEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> FlowCompletionEvent:
+def _deserialize_event_json(message: Message) -> FlowCompletionEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: FlowCompletionEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

@@ -9,9 +9,9 @@ SynonymList: TypeAlias = list["capo_lex_model_building_service.types.value.Value
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynonymList) -> list:
+def _serialize_json(value: SynonymList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SynonymList:
+def _deserialize_json(data: list) -> SynonymList:
     return [item for item in data if item is not None]

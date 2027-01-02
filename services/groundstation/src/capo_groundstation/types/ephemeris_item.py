@@ -37,7 +37,7 @@ class EphemerisItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EphemerisItem:
+def _deserialize_json(data: dict) -> EphemerisItem:
     out: EphemerisItem = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:
         out["ephemeris_id"] = data["ephemerisId"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> EphemerisItem:
         import capo_groundstation.types.ephemeris_type
 
         out["ephemeris_type"] = (
-            capo_groundstation.types.ephemeris_type.deserialize_json(
+            capo_groundstation.types.ephemeris_type._deserialize_json(
                 data["ephemerisType"]
             )
         )
     if data.get("status") is not None:
         import capo_groundstation.types.ephemeris_status
 
-        out["status"] = capo_groundstation.types.ephemeris_status.deserialize_json(
+        out["status"] = capo_groundstation.types.ephemeris_status._deserialize_json(
             data["status"]
         )
     if data.get("priority") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> EphemerisItem:
         import capo_groundstation.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_groundstation.types._prelude.timestamp.deserialize_json(
+            capo_groundstation.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> EphemerisItem:
     if data.get("sourceS3Object") is not None:
         import capo_groundstation.types.s3_object
 
-        out["source_s3_object"] = capo_groundstation.types.s3_object.deserialize_json(
+        out["source_s3_object"] = capo_groundstation.types.s3_object._deserialize_json(
             data["sourceS3Object"]
         )
     return out

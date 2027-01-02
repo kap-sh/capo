@@ -24,7 +24,7 @@ class PropagatingAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropagatingAttribute) -> dict:
+def _serialize_json(value: PropagatingAttribute) -> dict:
     out: dict = {}
     if "user_property_key" in value:
         out["userPropertyKey"] = value["user_property_key"]
@@ -35,7 +35,7 @@ def serialize_json(value: PropagatingAttribute) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PropagatingAttribute:
+def _deserialize_json(data: dict) -> PropagatingAttribute:
     out: PropagatingAttribute = {}  # type: ignore[typeddict-item]
     if data.get("userPropertyKey") is not None:
         out["user_property_key"] = data["userPropertyKey"]

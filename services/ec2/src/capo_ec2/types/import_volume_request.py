@@ -30,7 +30,7 @@ class ImportVolumeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImportVolumeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,7 +45,7 @@ def serialize_ec2_query(
     if "image" in value:
         import capo_ec2.types.disk_image_detail
 
-        capo_ec2.types.disk_image_detail.serialize_ec2_query(
+        capo_ec2.types.disk_image_detail._serialize_ec2_query(
             value["image"], pairs, f"{key_prefix}Image"
         )
     if "description" in value:
@@ -53,15 +53,17 @@ def serialize_ec2_query(
     if "volume" in value:
         import capo_ec2.types.volume_detail
 
-        capo_ec2.types.volume_detail.serialize_ec2_query(
+        capo_ec2.types.volume_detail._serialize_ec2_query(
             value["volume"], pairs, f"{key_prefix}Volume"
         )
 
 
-def redact_sensitive(value: ImportVolumeRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportVolumeRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image" in value:
         import capo_ec2.types.disk_image_detail
 
-        out["image"] = capo_ec2.types.disk_image_detail.redact_sensitive(value["image"])
+        out["image"] = capo_ec2.types.disk_image_detail._redact_sensitive(
+            value["image"]
+        )
     return out

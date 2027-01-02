@@ -17,7 +17,7 @@ class ThreatActorIp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatActorIp) -> dict:
+def _serialize_json(value: ThreatActorIp) -> dict:
     out: dict = {}
     out["ipAddress"] = value["ip_address"]
     if "user_agent" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ThreatActorIp) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ThreatActorIp:
+def _deserialize_json(data: dict) -> ThreatActorIp:
     out: ThreatActorIp = {}  # type: ignore[typeddict-item]
     if data.get("ipAddress") is not None:
         out["ip_address"] = data["ipAddress"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ThreatActorIp:
     return out
 
 
-def redact_sensitive(value: ThreatActorIp) -> dict[str, Any]:
+def _redact_sensitive(value: ThreatActorIp) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address" in value:
         out["ip_address"] = "*** Sensitive Data Redacted ***"

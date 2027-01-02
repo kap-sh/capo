@@ -24,7 +24,7 @@ class CoreNetworkNetworkFunctionGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkNetworkFunctionGroup:
+def _deserialize_json(data: dict) -> CoreNetworkNetworkFunctionGroup:
     out: CoreNetworkNetworkFunctionGroup = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CoreNetworkNetworkFunctionGroup:
         import capo_networkmanager.types.external_region_code_list
 
         out["edge_locations"] = (
-            capo_networkmanager.types.external_region_code_list.deserialize_json(
+            capo_networkmanager.types.external_region_code_list._deserialize_json(
                 data["EdgeLocations"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> CoreNetworkNetworkFunctionGroup:
         import capo_networkmanager.types.service_insertion_segments
 
         out["segments"] = (
-            capo_networkmanager.types.service_insertion_segments.deserialize_json(
+            capo_networkmanager.types.service_insertion_segments._deserialize_json(
                 data["Segments"]
             )
         )

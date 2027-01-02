@@ -9,12 +9,12 @@ UpdateParams: TypeAlias = list["capo_eks.types.update_param.UpdateParam"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpdateParams:
+def _deserialize_json(data: list) -> UpdateParams:
     import capo_eks.types.update_param
 
     out: UpdateParams = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.update_param.deserialize_json(item))
+        out.append(capo_eks.types.update_param._deserialize_json(item))
     return out

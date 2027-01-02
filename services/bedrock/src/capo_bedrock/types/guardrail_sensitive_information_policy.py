@@ -19,20 +19,20 @@ class GuardrailSensitiveInformationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailSensitiveInformationPolicy:
+def _deserialize_json(data: dict) -> GuardrailSensitiveInformationPolicy:
     out: GuardrailSensitiveInformationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("piiEntities") is not None:
         import capo_bedrock.types.guardrail_pii_entities
 
         out["pii_entities"] = (
-            capo_bedrock.types.guardrail_pii_entities.deserialize_json(
+            capo_bedrock.types.guardrail_pii_entities._deserialize_json(
                 data["piiEntities"]
             )
         )
     if data.get("regexes") is not None:
         import capo_bedrock.types.guardrail_regexes
 
-        out["regexes"] = capo_bedrock.types.guardrail_regexes.deserialize_json(
+        out["regexes"] = capo_bedrock.types.guardrail_regexes._deserialize_json(
             data["regexes"]
         )
     return out

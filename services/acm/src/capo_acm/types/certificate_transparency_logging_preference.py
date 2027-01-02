@@ -9,9 +9,9 @@ CertificateTransparencyLoggingPreference: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateTransparencyLoggingPreference) -> str:
+def _serialize_aws_json_1_1(value: CertificateTransparencyLoggingPreference) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CertificateTransparencyLoggingPreference:
+def _deserialize_aws_json_1_1(data: str) -> CertificateTransparencyLoggingPreference:
     return cast(CertificateTransparencyLoggingPreference, data)

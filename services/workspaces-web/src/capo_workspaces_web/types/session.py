@@ -33,7 +33,7 @@ class Session(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Session:
+def _deserialize_json(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("portalArn") is not None:
         out["portal_arn"] = data["portalArn"]
@@ -45,32 +45,32 @@ def deserialize_json(data: dict) -> Session:
         import capo_workspaces_web.types.ip_address_list
 
         out["client_ip_addresses"] = (
-            capo_workspaces_web.types.ip_address_list.deserialize_json(
+            capo_workspaces_web.types.ip_address_list._deserialize_json(
                 data["clientIpAddresses"]
             )
         )
     if data.get("status") is not None:
         import capo_workspaces_web.types.session_status
 
-        out["status"] = capo_workspaces_web.types.session_status.deserialize_json(
+        out["status"] = capo_workspaces_web.types.session_status._deserialize_json(
             data["status"]
         )
     if data.get("startTime") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["start_time"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["start_time"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["end_time"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["end_time"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["endTime"]
         )
     return out
 
 
-def redact_sensitive(value: Session) -> dict[str, Any]:
+def _redact_sensitive(value: Session) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"
@@ -78,7 +78,7 @@ def redact_sensitive(value: Session) -> dict[str, Any]:
         import capo_workspaces_web.types.ip_address_list
 
         out["client_ip_addresses"] = (
-            capo_workspaces_web.types.ip_address_list.redact_sensitive(
+            capo_workspaces_web.types.ip_address_list._redact_sensitive(
                 value["client_ip_addresses"]
             )
         )

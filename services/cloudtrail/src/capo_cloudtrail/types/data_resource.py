@@ -17,7 +17,7 @@ class DataResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataResource) -> dict:
+def _serialize_aws_json_1_1(value: DataResource) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
@@ -25,14 +25,14 @@ def serialize_aws_json_1_1(value: DataResource) -> dict:
         import capo_cloudtrail.types.data_resource_values
 
         out["Values"] = (
-            capo_cloudtrail.types.data_resource_values.serialize_aws_json_1_1(
+            capo_cloudtrail.types.data_resource_values._serialize_aws_json_1_1(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataResource:
+def _deserialize_aws_json_1_1(data: dict) -> DataResource:
     out: DataResource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataResource:
         import capo_cloudtrail.types.data_resource_values
 
         out["values"] = (
-            capo_cloudtrail.types.data_resource_values.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.data_resource_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

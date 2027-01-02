@@ -17,23 +17,23 @@ class AuditLogProcessingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditLogProcessingConfiguration) -> dict:
+def _serialize_json(value: AuditLogProcessingConfiguration) -> dict:
     out: dict = {}
     import capo_appfabric.types.schema
 
-    out["schema"] = capo_appfabric.types.schema.serialize_json(value["schema"])
+    out["schema"] = capo_appfabric.types.schema._serialize_json(value["schema"])
     import capo_appfabric.types.format
 
-    out["format"] = capo_appfabric.types.format.serialize_json(value["format"])
+    out["format"] = capo_appfabric.types.format._serialize_json(value["format"])
     return out
 
 
-def deserialize_json(data: dict) -> AuditLogProcessingConfiguration:
+def _deserialize_json(data: dict) -> AuditLogProcessingConfiguration:
     out: AuditLogProcessingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("schema") is not None:
         import capo_appfabric.types.schema
 
-        out["schema"] = capo_appfabric.types.schema.deserialize_json(data["schema"])
+        out["schema"] = capo_appfabric.types.schema._deserialize_json(data["schema"])
     else:
         import typing
 
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AuditLogProcessingConfiguration:
     if data.get("format") is not None:
         import capo_appfabric.types.format
 
-        out["format"] = capo_appfabric.types.format.deserialize_json(data["format"])
+        out["format"] = capo_appfabric.types.format._deserialize_json(data["format"])
     else:
         import typing
 

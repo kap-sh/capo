@@ -29,14 +29,14 @@ class PivotTableCellConditionalFormatting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableCellConditionalFormatting) -> dict:
+def _serialize_json(value: PivotTableCellConditionalFormatting) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "text_format" in value:
         import capo_quicksight.types.text_conditional_format
 
         out["TextFormat"] = (
-            capo_quicksight.types.text_conditional_format.serialize_json(
+            capo_quicksight.types.text_conditional_format._serialize_json(
                 value["text_format"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: PivotTableCellConditionalFormatting) -> dict:
         import capo_quicksight.types.pivot_table_conditional_formatting_scope
 
         out["Scope"] = (
-            capo_quicksight.types.pivot_table_conditional_formatting_scope.serialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope._serialize_json(
                 value["scope"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_json(value: PivotTableCellConditionalFormatting) -> dict:
         import capo_quicksight.types.pivot_table_conditional_formatting_scope_list
 
         out["Scopes"] = (
-            capo_quicksight.types.pivot_table_conditional_formatting_scope_list.serialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope_list._serialize_json(
                 value["scopes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableCellConditionalFormatting:
+def _deserialize_json(data: dict) -> PivotTableCellConditionalFormatting:
     out: PivotTableCellConditionalFormatting = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PivotTableCellConditionalFormatting:
         import capo_quicksight.types.text_conditional_format
 
         out["text_format"] = (
-            capo_quicksight.types.text_conditional_format.deserialize_json(
+            capo_quicksight.types.text_conditional_format._deserialize_json(
                 data["TextFormat"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> PivotTableCellConditionalFormatting:
         import capo_quicksight.types.pivot_table_conditional_formatting_scope
 
         out["scope"] = (
-            capo_quicksight.types.pivot_table_conditional_formatting_scope.deserialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope._deserialize_json(
                 data["Scope"]
             )
         )
@@ -85,20 +85,20 @@ def deserialize_json(data: dict) -> PivotTableCellConditionalFormatting:
         import capo_quicksight.types.pivot_table_conditional_formatting_scope_list
 
         out["scopes"] = (
-            capo_quicksight.types.pivot_table_conditional_formatting_scope_list.deserialize_json(
+            capo_quicksight.types.pivot_table_conditional_formatting_scope_list._deserialize_json(
                 data["Scopes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PivotTableCellConditionalFormatting) -> dict[str, Any]:
+def _redact_sensitive(value: PivotTableCellConditionalFormatting) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_format" in value:
         import capo_quicksight.types.text_conditional_format
 
         out["text_format"] = (
-            capo_quicksight.types.text_conditional_format.redact_sensitive(
+            capo_quicksight.types.text_conditional_format._redact_sensitive(
                 value["text_format"]
             )
         )

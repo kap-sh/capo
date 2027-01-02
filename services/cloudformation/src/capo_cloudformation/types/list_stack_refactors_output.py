@@ -21,14 +21,14 @@ class ListStackRefactorsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListStackRefactorsOutput:
+def _deserialize_query(el: Element) -> ListStackRefactorsOutput:
     out: ListStackRefactorsOutput = {}  # type: ignore[typeddict-item]
     child_stack_refactor_summaries = el.find("StackRefactorSummaries")
     if child_stack_refactor_summaries is not None:
         import capo_cloudformation.types.stack_refactor_summaries
 
         out["stack_refactor_summaries"] = (
-            capo_cloudformation.types.stack_refactor_summaries.deserialize_query(
+            capo_cloudformation.types.stack_refactor_summaries._deserialize_query(
                 child_stack_refactor_summaries
             )
         )

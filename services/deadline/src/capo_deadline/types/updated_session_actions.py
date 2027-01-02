@@ -13,19 +13,21 @@ UpdatedSessionActions: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: UpdatedSessionActions) -> dict:
+def _serialize_json(input_to_serialize: UpdatedSessionActions) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_deadline.types.updated_session_action_info
 
-        out[key] = capo_deadline.types.updated_session_action_info.serialize_json(value)
+        out[key] = capo_deadline.types.updated_session_action_info._serialize_json(
+            value
+        )
     return out
 
 
-def redact_sensitive(value: UpdatedSessionActions) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedSessionActions) -> dict[str, Any]:
     import capo_deadline.types.updated_session_action_info
 
     return {
-        key: capo_deadline.types.updated_session_action_info.redact_sensitive(item)
+        key: capo_deadline.types.updated_session_action_info._redact_sensitive(item)
         for key, item in value.items()
     }

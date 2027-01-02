@@ -11,7 +11,7 @@ CollaborationMLInputChannelsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CollaborationMLInputChannelsList:
+def _deserialize_json(data: list) -> CollaborationMLInputChannelsList:
     import capo_cleanroomsml.types.collaboration_ml_input_channel_summary
 
     out: CollaborationMLInputChannelsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CollaborationMLInputChannelsList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.collaboration_ml_input_channel_summary.deserialize_json(
+            capo_cleanroomsml.types.collaboration_ml_input_channel_summary._deserialize_json(
                 item
             )
         )

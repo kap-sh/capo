@@ -36,13 +36,13 @@ class CreateDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentRequest) -> dict:
+def _serialize_json(value: CreateDeploymentRequest) -> dict:
     out: dict = {}
     if "source_config" in value:
         import capo_amplifygen3.types.deployment_source_config_request
 
         out["SourceConfig"] = (
-            capo_amplifygen3.types.deployment_source_config_request.serialize_json(
+            capo_amplifygen3.types.deployment_source_config_request._serialize_json(
                 value["source_config"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
     if "tags" in value:
         import capo_amplifygen3.types.tag_map
 
-        out["Tags"] = capo_amplifygen3.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_amplifygen3.types.tag_map._serialize_json(value["tags"])
     if "branch_arn" in value:
         out["BranchArn"] = value["branch_arn"]
     if "publishable_key_action" in value:
         import capo_amplifygen3.types.publishable_key_action
 
         out["PublishableKeyAction"] = (
-            capo_amplifygen3.types.publishable_key_action.serialize_json(
+            capo_amplifygen3.types.publishable_key_action._serialize_json(
                 value["publishable_key_action"]
             )
         )

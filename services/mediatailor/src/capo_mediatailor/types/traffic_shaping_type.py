@@ -9,9 +9,9 @@ TrafficShapingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficShapingType) -> str:
+def _serialize_json(value: TrafficShapingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TrafficShapingType:
+def _deserialize_json(data: str) -> TrafficShapingType:
     return cast(TrafficShapingType, data)

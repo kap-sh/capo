@@ -14,13 +14,13 @@ class JsonataConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JsonataConfiguration) -> dict:
+def _serialize_cbor(value: JsonataConfiguration) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     return out
 
 
-def deserialize_cbor(data: dict) -> JsonataConfiguration:
+def _deserialize_cbor(data: dict) -> JsonataConfiguration:
     out: JsonataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]

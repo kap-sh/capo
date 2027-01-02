@@ -14,13 +14,13 @@ class PriorityBalancedSchedulingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PriorityBalancedSchedulingConfiguration) -> dict:
+def _serialize_json(value: PriorityBalancedSchedulingConfiguration) -> dict:
     out: dict = {}
     out["renderingTaskBuffer"] = value.get("rendering_task_buffer", 1)
     return out
 
 
-def deserialize_json(data: dict) -> PriorityBalancedSchedulingConfiguration:
+def _deserialize_json(data: dict) -> PriorityBalancedSchedulingConfiguration:
     out: PriorityBalancedSchedulingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("renderingTaskBuffer") is not None:
         out["rendering_task_buffer"] = data["renderingTaskBuffer"]

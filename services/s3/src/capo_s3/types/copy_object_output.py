@@ -55,19 +55,19 @@ class CopyObjectOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CopyObjectOutput:
+def _deserialize_xml(el: Element) -> CopyObjectOutput:
     out: CopyObjectOutput = {}  # type: ignore[typeddict-item]
     child_copy_object_result = el.find("CopyObjectResult")
     if child_copy_object_result is not None:
         import capo_s3.types.copy_object_result
 
-        out["copy_object_result"] = capo_s3.types.copy_object_result.deserialize_xml(
+        out["copy_object_result"] = capo_s3.types.copy_object_result._deserialize_xml(
             child_copy_object_result
         )
     return out
 
 
-def redact_sensitive(value: CopyObjectOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CopyObjectOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:
         out["ssekms_key_id"] = "*** Sensitive Data Redacted ***"

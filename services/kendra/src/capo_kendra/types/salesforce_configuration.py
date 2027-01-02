@@ -49,7 +49,7 @@ class SalesforceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
     out: dict = {}
     out["ServerUrl"] = value["server_url"]
     out["SecretArn"] = value["secret_arn"]
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
         import capo_kendra.types.salesforce_standard_object_configuration_list
 
         out["StandardObjectConfigurations"] = (
-            capo_kendra.types.salesforce_standard_object_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_object_configuration_list._serialize_aws_json_1_1(
                 value["standard_object_configurations"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
         import capo_kendra.types.salesforce_knowledge_article_configuration
 
         out["KnowledgeArticleConfiguration"] = (
-            capo_kendra.types.salesforce_knowledge_article_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_knowledge_article_configuration._serialize_aws_json_1_1(
                 value["knowledge_article_configuration"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
         import capo_kendra.types.salesforce_chatter_feed_configuration
 
         out["ChatterFeedConfiguration"] = (
-            capo_kendra.types.salesforce_chatter_feed_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_chatter_feed_configuration._serialize_aws_json_1_1(
                 value["chatter_feed_configuration"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
         import capo_kendra.types.salesforce_standard_object_attachment_configuration
 
         out["StandardObjectAttachmentConfiguration"] = (
-            capo_kendra.types.salesforce_standard_object_attachment_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_object_attachment_configuration._serialize_aws_json_1_1(
                 value["standard_object_attachment_configuration"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["IncludeAttachmentFilePatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["include_attachment_file_patterns"]
             )
         )
@@ -98,14 +98,14 @@ def serialize_aws_json_1_1(value: SalesforceConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExcludeAttachmentFilePatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclude_attachment_file_patterns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
     out: SalesforceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ServerUrl") is not None:
         out["server_url"] = data["ServerUrl"]
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
         import capo_kendra.types.salesforce_standard_object_configuration_list
 
         out["standard_object_configurations"] = (
-            capo_kendra.types.salesforce_standard_object_configuration_list.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_object_configuration_list._deserialize_aws_json_1_1(
                 data["StandardObjectConfigurations"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
         import capo_kendra.types.salesforce_knowledge_article_configuration
 
         out["knowledge_article_configuration"] = (
-            capo_kendra.types.salesforce_knowledge_article_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_knowledge_article_configuration._deserialize_aws_json_1_1(
                 data["KnowledgeArticleConfiguration"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
         import capo_kendra.types.salesforce_chatter_feed_configuration
 
         out["chatter_feed_configuration"] = (
-            capo_kendra.types.salesforce_chatter_feed_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_chatter_feed_configuration._deserialize_aws_json_1_1(
                 data["ChatterFeedConfiguration"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
         import capo_kendra.types.salesforce_standard_object_attachment_configuration
 
         out["standard_object_attachment_configuration"] = (
-            capo_kendra.types.salesforce_standard_object_attachment_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_standard_object_attachment_configuration._deserialize_aws_json_1_1(
                 data["StandardObjectAttachmentConfiguration"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["include_attachment_file_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["IncludeAttachmentFilePatterns"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_1(data: dict) -> SalesforceConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclude_attachment_file_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExcludeAttachmentFilePatterns"]
             )
         )

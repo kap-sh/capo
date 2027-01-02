@@ -6,18 +6,18 @@ ImageAssociatedResourceType: TypeAlias = Literal["APPLICATION",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageAssociatedResourceType) -> str:
+def _serialize_aws_json_1_1(value: ImageAssociatedResourceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ImageAssociatedResourceType:
+def _deserialize_aws_json_1_1(data: str) -> ImageAssociatedResourceType:
     return cast(ImageAssociatedResourceType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImageAssociatedResourceType) -> str:
+def _serialize_cbor(value: ImageAssociatedResourceType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ImageAssociatedResourceType:
+def _deserialize_cbor(data: str) -> ImageAssociatedResourceType:
     return cast(ImageAssociatedResourceType, data)

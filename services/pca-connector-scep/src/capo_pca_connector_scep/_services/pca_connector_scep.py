@@ -159,7 +159,7 @@ class PcaConnectorScepClient:
         self.challenge_resource = ChallengeResource(self)
         self.connector_resource = ConnectorResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PcaConnectorScepClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -230,7 +230,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_pca_connector_scep.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -279,7 +279,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_pca_connector_scep.types.tag_resource_request.TagResourceRequest = {
@@ -329,7 +329,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_pca_connector_scep.types.untag_resource_request.UntagResourceRequest = {
@@ -393,11 +393,11 @@ class PcaConnectorScepClient:
         ) -> dict[str, Any]:
             import capo_pca_connector_scep.types.create_challenge_response
 
-            return capo_pca_connector_scep.types.create_challenge_response.redact_sensitive(
+            return capo_pca_connector_scep.types.create_challenge_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateChallenge", redact_output=_redact_output),
         )
@@ -452,7 +452,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChallengeMetadata")
         )
         input_: capo_pca_connector_scep.types.get_challenge_metadata_request.GetChallengeMetadataRequest = {
@@ -500,7 +500,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChallenge")
         )
         input_: capo_pca_connector_scep.types.delete_challenge_request.DeleteChallengeRequest = {
@@ -557,7 +557,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChallengeMetadata")
         )
         input_: capo_pca_connector_scep.types.list_challenge_metadata_request.ListChallengeMetadataRequest = {
@@ -643,11 +643,11 @@ class PcaConnectorScepClient:
         ) -> dict[str, Any]:
             import capo_pca_connector_scep.types.get_challenge_password_response
 
-            return capo_pca_connector_scep.types.get_challenge_password_response.redact_sensitive(
+            return capo_pca_connector_scep.types.get_challenge_password_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetChallengePassword", redact_output=_redact_output),
         )
@@ -713,7 +713,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnector")
         )
         input_: capo_pca_connector_scep.types.create_connector_request.CreateConnectorRequest = {
@@ -771,7 +771,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnector")
         )
         input_: capo_pca_connector_scep.types.get_connector_request.GetConnectorRequest = {
@@ -819,7 +819,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_pca_connector_scep.types.delete_connector_request.DeleteConnectorRequest = {
@@ -875,7 +875,7 @@ class PcaConnectorScepClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectors")
         )
         input_: capo_pca_connector_scep.types.list_connectors_request.ListConnectorsRequest = {}

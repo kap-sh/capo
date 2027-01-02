@@ -17,7 +17,7 @@ class SubmitContactEvaluationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubmitContactEvaluationResponse:
+def _deserialize_json(data: dict) -> SubmitContactEvaluationResponse:
     out: SubmitContactEvaluationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:
         out["evaluation_id"] = data["EvaluationId"]

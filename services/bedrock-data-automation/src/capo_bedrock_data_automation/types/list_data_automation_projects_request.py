@@ -33,7 +33,7 @@ class ListDataAutomationProjectsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataAutomationProjectsRequest) -> dict:
+def _serialize_json(value: ListDataAutomationProjectsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -43,7 +43,7 @@ def serialize_json(value: ListDataAutomationProjectsRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_project_stage_filter
 
         out["projectStageFilter"] = (
-            capo_bedrock_data_automation.types.data_automation_project_stage_filter.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_project_stage_filter._serialize_json(
                 value["project_stage_filter"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: ListDataAutomationProjectsRequest) -> dict:
         import capo_bedrock_data_automation.types.blueprint_filter
 
         out["blueprintFilter"] = (
-            capo_bedrock_data_automation.types.blueprint_filter.serialize_json(
+            capo_bedrock_data_automation.types.blueprint_filter._serialize_json(
                 value["blueprint_filter"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: ListDataAutomationProjectsRequest) -> dict:
         import capo_bedrock_data_automation.types.resource_owner
 
         out["resourceOwner"] = (
-            capo_bedrock_data_automation.types.resource_owner.serialize_json(
+            capo_bedrock_data_automation.types.resource_owner._serialize_json(
                 value["resource_owner"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: ListDataAutomationProjectsRequest) -> dict:
         import capo_bedrock_data_automation.types.data_automation_library_filter
 
         out["libraryFilter"] = (
-            capo_bedrock_data_automation.types.data_automation_library_filter.serialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_filter._serialize_json(
                 value["library_filter"]
             )
         )

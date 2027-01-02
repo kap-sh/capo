@@ -9,5 +9,5 @@ TaskIdList: TypeAlias = list["capo_appfabric.types.uuid.UUID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskIdList) -> list:
+def _serialize_json(value: TaskIdList) -> list:
     return list(value)

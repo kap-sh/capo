@@ -8,6 +8,6 @@ class UpdateResponsePlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateResponsePlanOutput:
+def _deserialize_json(data: dict) -> UpdateResponsePlanOutput:
     out: UpdateResponsePlanOutput = {}  # type: ignore[typeddict-item]
     return out

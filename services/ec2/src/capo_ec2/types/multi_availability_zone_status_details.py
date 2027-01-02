@@ -29,14 +29,14 @@ class MultiAvailabilityZoneStatusDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MultiAvailabilityZoneStatusDetails:
+def _deserialize_ec2_query(el: Element) -> MultiAvailabilityZoneStatusDetails:
     out: MultiAvailabilityZoneStatusDetails = {}  # type: ignore[typeddict-item]
     child_replication_data_state = el.find("replicationDataState")
     if child_replication_data_state is not None:
         import capo_ec2.types.replication_data_state
 
         out["replication_data_state"] = (
-            capo_ec2.types.replication_data_state.deserialize_ec2_query(
+            capo_ec2.types.replication_data_state._deserialize_ec2_query(
                 child_replication_data_state
             )
         )
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> MultiAvailabilityZoneStatusDetails:
         import capo_ec2.types.failover_readiness
 
         out["failover_readiness"] = (
-            capo_ec2.types.failover_readiness.deserialize_ec2_query(
+            capo_ec2.types.failover_readiness._deserialize_ec2_query(
                 child_failover_readiness
             )
         )

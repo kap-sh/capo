@@ -23,7 +23,7 @@ class UpdateAssetOwnerInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetOwnerInput) -> dict:
+def _serialize_json(value: UpdateAssetOwnerInput) -> dict:
     out: dict = {}
     out["targetProjectIdentifier"] = value["target_project_identifier"]
     if "client_token" in value:

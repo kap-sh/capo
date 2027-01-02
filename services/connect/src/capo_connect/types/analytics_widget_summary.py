@@ -32,7 +32,7 @@ class AnalyticsWidgetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsWidgetSummary:
+def _deserialize_json(data: dict) -> AnalyticsWidgetSummary:
     out: AnalyticsWidgetSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetSummary:
     if data.get("Status") is not None:
         import capo_connect.types.analytics_widget_status
 
-        out["status"] = capo_connect.types.analytics_widget_status.deserialize_json(
+        out["status"] = capo_connect.types.analytics_widget_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetSummary:
     if data.get("Type") is not None:
         import capo_connect.types.analytics_widget_type
 
-        out["type"] = capo_connect.types.analytics_widget_type.deserialize_json(
+        out["type"] = capo_connect.types.analytics_widget_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> AnalyticsWidgetSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     return out

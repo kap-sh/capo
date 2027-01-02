@@ -21,7 +21,7 @@ PromptInferenceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptInferenceConfiguration) -> dict:
+def _serialize_json(value: PromptInferenceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PromptInferenceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: PromptInferenceConfiguration) -> dict:
         import capo_bedrock_agent.types.prompt_model_inference_configuration
 
         return {
-            "text": capo_bedrock_agent.types.prompt_model_inference_configuration.serialize_json(
+            "text": capo_bedrock_agent.types.prompt_model_inference_configuration._serialize_json(
                 value["text"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: PromptInferenceConfiguration) -> dict:
         raise SerializationError("PromptInferenceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> PromptInferenceConfiguration:
+def _deserialize_json(data: dict) -> PromptInferenceConfiguration:
     if data.get("text") is not None:
         import capo_bedrock_agent.types.prompt_model_inference_configuration
 
         return {
-            "text": capo_bedrock_agent.types.prompt_model_inference_configuration.deserialize_json(
+            "text": capo_bedrock_agent.types.prompt_model_inference_configuration._deserialize_json(
                 data["text"]
             )
         }

@@ -30,7 +30,7 @@ EvaluationConfig: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationConfig) -> dict:
+def _serialize_aws_json_1_1(value: EvaluationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: EvaluationConfig) -> dict:
         import capo_sagemaker.types.eval_criteria_config
 
         return {
-            "EvalCriteria": capo_sagemaker.types.eval_criteria_config.serialize_aws_json_1_1(
+            "EvalCriteria": capo_sagemaker.types.eval_criteria_config._serialize_aws_json_1_1(
                 value["EvalCriteria"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: EvaluationConfig) -> dict:
         import capo_sagemaker.types.eval_criteria_config_list
 
         return {
-            "EvalCriteriaList": capo_sagemaker.types.eval_criteria_config_list.serialize_aws_json_1_1(
+            "EvalCriteriaList": capo_sagemaker.types.eval_criteria_config_list._serialize_aws_json_1_1(
                 value["EvalCriteriaList"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_aws_json_1_1(value: EvaluationConfig) -> dict:
         raise SerializationError("EvaluationConfig: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> EvaluationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationConfig:
     if data.get("EvalCriteria") is not None:
         import capo_sagemaker.types.eval_criteria_config
 
         return {
-            "EvalCriteria": capo_sagemaker.types.eval_criteria_config.deserialize_aws_json_1_1(
+            "EvalCriteria": capo_sagemaker.types.eval_criteria_config._deserialize_aws_json_1_1(
                 data["EvalCriteria"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationConfig:
         import capo_sagemaker.types.eval_criteria_config_list
 
         return {
-            "EvalCriteriaList": capo_sagemaker.types.eval_criteria_config_list.deserialize_aws_json_1_1(
+            "EvalCriteriaList": capo_sagemaker.types.eval_criteria_config_list._deserialize_aws_json_1_1(
                 data["EvalCriteriaList"]
             )
         }

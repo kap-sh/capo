@@ -17,13 +17,13 @@ class BatchUpdateDataTableValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateDataTableValueResponse:
+def _deserialize_json(data: dict) -> BatchUpdateDataTableValueResponse:
     out: BatchUpdateDataTableValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:
         import capo_connect.types.batch_update_data_table_value_success_result_list
 
         out["successful"] = (
-            capo_connect.types.batch_update_data_table_value_success_result_list.deserialize_json(
+            capo_connect.types.batch_update_data_table_value_success_result_list._deserialize_json(
                 data["Successful"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchUpdateDataTableValueResponse:
         import capo_connect.types.batch_update_data_table_value_failure_result_list
 
         out["failed"] = (
-            capo_connect.types.batch_update_data_table_value_failure_result_list.deserialize_json(
+            capo_connect.types.batch_update_data_table_value_failure_result_list._deserialize_json(
                 data["Failed"]
             )
         )

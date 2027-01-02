@@ -21,13 +21,13 @@ class AttributeSuggestionsDescribeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttributeSuggestionsDescribeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AttributeSuggestionsDescribeConfig:
     out: AttributeSuggestionsDescribeConfig = {}  # type: ignore[typeddict-item]
     if data.get("SuggestableConfigList") is not None:
         import capo_kendra.types.suggestable_config_list
 
         out["suggestable_config_list"] = (
-            capo_kendra.types.suggestable_config_list.deserialize_aws_json_1_1(
+            capo_kendra.types.suggestable_config_list._deserialize_aws_json_1_1(
                 data["SuggestableConfigList"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttributeSuggestionsDescribeConfig:
         import capo_kendra.types.attribute_suggestions_mode
 
         out["attribute_suggestions_mode"] = (
-            capo_kendra.types.attribute_suggestions_mode.deserialize_aws_json_1_1(
+            capo_kendra.types.attribute_suggestions_mode._deserialize_aws_json_1_1(
                 data["AttributeSuggestionsMode"]
             )
         )

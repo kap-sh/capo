@@ -34,18 +34,18 @@ class UnpivotOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnpivotOperation) -> dict:
+def _serialize_json(value: UnpivotOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.transform_operation_source
 
-    out["Source"] = capo_quicksight.types.transform_operation_source.serialize_json(
+    out["Source"] = capo_quicksight.types.transform_operation_source._serialize_json(
         value["source"]
     )
     import capo_quicksight.types.column_to_unpivot_list
 
     out["ColumnsToUnpivot"] = (
-        capo_quicksight.types.column_to_unpivot_list.serialize_json(
+        capo_quicksight.types.column_to_unpivot_list._serialize_json(
             value["columns_to_unpivot"]
         )
     )
@@ -56,7 +56,7 @@ def serialize_json(value: UnpivotOperation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UnpivotOperation:
+def _deserialize_json(data: dict) -> UnpivotOperation:
     out: UnpivotOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> UnpivotOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["source"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["Source"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> UnpivotOperation:
         import capo_quicksight.types.column_to_unpivot_list
 
         out["columns_to_unpivot"] = (
-            capo_quicksight.types.column_to_unpivot_list.deserialize_json(
+            capo_quicksight.types.column_to_unpivot_list._deserialize_json(
                 data["ColumnsToUnpivot"]
             )
         )

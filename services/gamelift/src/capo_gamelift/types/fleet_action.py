@@ -6,18 +6,18 @@ FleetAction: TypeAlias = Literal["AUTO_SCALING",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FleetAction) -> str:
+def _serialize_aws_json_1_1(value: FleetAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FleetAction:
+def _deserialize_aws_json_1_1(data: str) -> FleetAction:
     return cast(FleetAction, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FleetAction) -> str:
+def _serialize_cbor(value: FleetAction) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> FleetAction:
+def _deserialize_cbor(data: str) -> FleetAction:
     return cast(FleetAction, data)

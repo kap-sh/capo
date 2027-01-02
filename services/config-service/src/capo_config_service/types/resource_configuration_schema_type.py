@@ -6,9 +6,9 @@ ResourceConfigurationSchemaType: TypeAlias = Literal["CFN_RESOURCE_SCHEMA",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceConfigurationSchemaType) -> str:
+def _serialize_aws_json_1_1(value: ResourceConfigurationSchemaType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ResourceConfigurationSchemaType:
+def _deserialize_aws_json_1_1(data: str) -> ResourceConfigurationSchemaType:
     return cast(ResourceConfigurationSchemaType, data)

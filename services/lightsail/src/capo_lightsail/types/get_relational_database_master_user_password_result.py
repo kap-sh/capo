@@ -19,7 +19,7 @@ class GetRelationalDatabaseMasterUserPasswordResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetRelationalDatabaseMasterUserPasswordResult:
     out: GetRelationalDatabaseMasterUserPasswordResult = {}  # type: ignore[typeddict-item]
@@ -28,13 +28,13 @@ def deserialize_aws_json_1_1(
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetRelationalDatabaseMasterUserPasswordResult,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

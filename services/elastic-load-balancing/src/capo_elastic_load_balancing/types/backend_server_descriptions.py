@@ -13,26 +13,26 @@ BackendServerDescriptions: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BackendServerDescriptions:
+def _deserialize_query(el: Element) -> BackendServerDescriptions:
     import capo_elastic_load_balancing.types.backend_server_description
 
     out: BackendServerDescriptions = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_load_balancing.types.backend_server_description.deserialize_query(
+            capo_elastic_load_balancing.types.backend_server_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> BackendServerDescriptions:
+def _deserialize_query_flat(parent: Element, tag: str) -> BackendServerDescriptions:
     import capo_elastic_load_balancing.types.backend_server_description
 
     out: BackendServerDescriptions = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_load_balancing.types.backend_server_description.deserialize_query(
+            capo_elastic_load_balancing.types.backend_server_description._deserialize_query(
                 child
             )
         )

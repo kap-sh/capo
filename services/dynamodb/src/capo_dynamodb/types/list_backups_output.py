@@ -19,13 +19,13 @@ class ListBackupsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBackupsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListBackupsOutput:
     out: ListBackupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupSummaries") is not None:
         import capo_dynamodb.types.backup_summaries
 
         out["backup_summaries"] = (
-            capo_dynamodb.types.backup_summaries.deserialize_aws_json_1_0(
+            capo_dynamodb.types.backup_summaries._deserialize_aws_json_1_0(
                 data["BackupSummaries"]
             )
         )

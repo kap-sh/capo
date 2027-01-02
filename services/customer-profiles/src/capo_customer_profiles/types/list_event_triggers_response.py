@@ -19,13 +19,13 @@ class ListEventTriggersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEventTriggersResponse:
+def _deserialize_json(data: dict) -> ListEventTriggersResponse:
     out: ListEventTriggersResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.event_trigger_summary_list
 
         out["items"] = (
-            capo_customer_profiles.types.event_trigger_summary_list.deserialize_json(
+            capo_customer_profiles.types.event_trigger_summary_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListEventTriggersResponse:
     return out
 
 
-def redact_sensitive(value: ListEventTriggersResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEventTriggersResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         out["items"] = "*** Sensitive Data Redacted ***"

@@ -11,5 +11,5 @@ AddressTranslationComponent: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddressTranslationComponent) -> str:
+def _serialize_json(value: AddressTranslationComponent) -> str:
     return value

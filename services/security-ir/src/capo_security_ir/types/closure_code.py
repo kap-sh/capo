@@ -11,5 +11,5 @@ ClosureCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ClosureCode:
+def _deserialize_json(data: str) -> ClosureCode:
     return cast(ClosureCode, data)

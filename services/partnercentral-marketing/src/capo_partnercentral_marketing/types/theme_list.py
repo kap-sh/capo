@@ -9,12 +9,12 @@ ThemeList: TypeAlias = list["capo_partnercentral_marketing.types.theme.Theme"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ThemeList:
+def _deserialize_cbor(data: list) -> ThemeList:
     import capo_partnercentral_marketing.types.theme
 
     out: ThemeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_partnercentral_marketing.types.theme.deserialize_cbor(item))
+        out.append(capo_partnercentral_marketing.types.theme._deserialize_cbor(item))
     return out

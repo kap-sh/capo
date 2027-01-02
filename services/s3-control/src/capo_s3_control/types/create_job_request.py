@@ -54,7 +54,7 @@ class CreateJobRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateJobRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateJobRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "confirmation_required" in value:
         SubElement(el, "ConfirmationRequired").text = (
@@ -62,17 +62,17 @@ def serialize_xml(value: CreateJobRequest, parent: Element, tag: str) -> None:
         )
     import capo_s3_control.types.job_operation
 
-    capo_s3_control.types.job_operation.serialize_xml(
+    capo_s3_control.types.job_operation._serialize_xml(
         value["operation"], el, "Operation"
     )
     import capo_s3_control.types.job_report
 
-    capo_s3_control.types.job_report.serialize_xml(value["report"], el, "Report")
+    capo_s3_control.types.job_report._serialize_xml(value["report"], el, "Report")
     SubElement(el, "ClientRequestToken").text = str(value["client_request_token"])
     if "manifest" in value:
         import capo_s3_control.types.job_manifest
 
-        capo_s3_control.types.job_manifest.serialize_xml(
+        capo_s3_control.types.job_manifest._serialize_xml(
             value["manifest"], el, "Manifest"
         )
     if "description" in value:
@@ -82,10 +82,10 @@ def serialize_xml(value: CreateJobRequest, parent: Element, tag: str) -> None:
     if "tags" in value:
         import capo_s3_control.types.s3_tag_set
 
-        capo_s3_control.types.s3_tag_set.serialize_xml(value["tags"], el, "Tags")
+        capo_s3_control.types.s3_tag_set._serialize_xml(value["tags"], el, "Tags")
     if "manifest_generator" in value:
         import capo_s3_control.types.job_manifest_generator
 
-        capo_s3_control.types.job_manifest_generator.serialize_xml(
+        capo_s3_control.types.job_manifest_generator._serialize_xml(
             value["manifest_generator"], el, "ManifestGenerator"
         )

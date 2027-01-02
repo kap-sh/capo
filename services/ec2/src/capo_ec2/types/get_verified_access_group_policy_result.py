@@ -19,7 +19,7 @@ class GetVerifiedAccessGroupPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetVerifiedAccessGroupPolicyResult:
+def _deserialize_ec2_query(el: Element) -> GetVerifiedAccessGroupPolicyResult:
     out: GetVerifiedAccessGroupPolicyResult = {}  # type: ignore[typeddict-item]
     child_policy_enabled = el.find("policyEnabled")
     if child_policy_enabled is not None:

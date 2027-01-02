@@ -48,7 +48,7 @@ class AgreementAcceptance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgreementAcceptance:
+def _deserialize_json(data: dict) -> AgreementAcceptance:
     out: AgreementAcceptance = {}  # type: ignore[typeddict-item]
     if data.get("acceptanceId") is not None:
         out["acceptance_id"] = data["acceptanceId"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AgreementAcceptance:
         import capo_endusermessaging.types.acceptance_status
 
         out["acceptance_status"] = (
-            capo_endusermessaging.types.acceptance_status.deserialize_json(
+            capo_endusermessaging.types.acceptance_status._deserialize_json(
                 data["acceptanceStatus"]
             )
         )
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> AgreementAcceptance:
     if data.get("agreement") is not None:
         import capo_endusermessaging.types.agreement
 
-        out["agreement"] = capo_endusermessaging.types.agreement.deserialize_json(
+        out["agreement"] = capo_endusermessaging.types.agreement._deserialize_json(
             data["agreement"]
         )
     if data.get("createdAt") is not None:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -108,25 +108,25 @@ def deserialize_json(data: dict) -> AgreementAcceptance:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
     if data.get("tags") is not None:
         import capo_endusermessaging.types.tag_list
 
-        out["tags"] = capo_endusermessaging.types.tag_list.deserialize_json(
+        out["tags"] = capo_endusermessaging.types.tag_list._deserialize_json(
             data["tags"]
         )
     return out
 
 
-def redact_sensitive(value: AgreementAcceptance) -> dict[str, Any]:
+def _redact_sensitive(value: AgreementAcceptance) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agreement" in value:
         import capo_endusermessaging.types.agreement
 
-        out["agreement"] = capo_endusermessaging.types.agreement.redact_sensitive(
+        out["agreement"] = capo_endusermessaging.types.agreement._redact_sensitive(
             value["agreement"]
         )
     return out

@@ -29,13 +29,13 @@ class ConsumableDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConsumableDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ConsumableDetails:
     out: ConsumableDetails = {}  # type: ignore[typeddict-item]
     if data.get("AllocatedAmount") is not None:
         import capo_partnercentral_benefits.types.monetary_value
 
         out["allocated_amount"] = (
-            capo_partnercentral_benefits.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.monetary_value._deserialize_aws_json_1_0(
                 data["AllocatedAmount"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConsumableDetails:
         import capo_partnercentral_benefits.types.monetary_value
 
         out["remaining_amount"] = (
-            capo_partnercentral_benefits.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.monetary_value._deserialize_aws_json_1_0(
                 data["RemainingAmount"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConsumableDetails:
         import capo_partnercentral_benefits.types.monetary_value
 
         out["utilized_amount"] = (
-            capo_partnercentral_benefits.types.monetary_value.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.monetary_value._deserialize_aws_json_1_0(
                 data["UtilizedAmount"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ConsumableDetails:
         import capo_partnercentral_benefits.types.issuance_detail
 
         out["issuance_details"] = (
-            capo_partnercentral_benefits.types.issuance_detail.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.issuance_detail._deserialize_aws_json_1_0(
                 data["IssuanceDetails"]
             )
         )

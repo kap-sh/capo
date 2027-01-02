@@ -25,14 +25,14 @@ class UpdateArchiveResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateArchiveResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateArchiveResponse:
     out: UpdateArchiveResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArchiveArn") is not None:
         out["archive_arn"] = data["ArchiveArn"]
     if data.get("State") is not None:
         import capo_eventbridge.types.archive_state
 
-        out["state"] = capo_eventbridge.types.archive_state.deserialize_aws_json_1_1(
+        out["state"] = capo_eventbridge.types.archive_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateReason") is not None:
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateArchiveResponse:
         import capo_eventbridge.types.timestamp
 
         out["creation_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )

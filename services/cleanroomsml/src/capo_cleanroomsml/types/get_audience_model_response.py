@@ -49,7 +49,7 @@ class GetAudienceModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAudienceModelResponse:
+def _deserialize_json(data: dict) -> GetAudienceModelResponse:
     out: GetAudienceModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetAudienceModelResponse:
     if data.get("status") is not None:
         import capo_cleanroomsml.types.audience_model_status
 
-        out["status"] = capo_cleanroomsml.types.audience_model_status.deserialize_json(
+        out["status"] = capo_cleanroomsml.types.audience_model_status._deserialize_json(
             data["status"]
         )
     else:
@@ -114,15 +114,17 @@ def deserialize_json(data: dict) -> GetAudienceModelResponse:
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("kmsKeyArn") is not None:
         out["kms_key_arn"] = data["kmsKeyArn"]
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     if data.get("description") is not None:
         out["description"] = data["description"]
     return out

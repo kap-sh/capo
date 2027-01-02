@@ -28,7 +28,7 @@ class CreateCloudFormationChangeSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCloudFormationChangeSetResponse:
+def _deserialize_json(data: dict) -> CreateCloudFormationChangeSetResponse:
     out: CreateCloudFormationChangeSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]

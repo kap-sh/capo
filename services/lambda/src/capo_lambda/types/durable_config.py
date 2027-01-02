@@ -24,7 +24,7 @@ class DurableConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DurableConfig) -> dict:
+def _serialize_json(value: DurableConfig) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["KMSKeyArn"] = value["kms_key_arn"]
@@ -35,7 +35,7 @@ def serialize_json(value: DurableConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DurableConfig:
+def _deserialize_json(data: dict) -> DurableConfig:
     out: DurableConfig = {}  # type: ignore[typeddict-item]
     if data.get("KMSKeyArn") is not None:
         out["kms_key_arn"] = data["KMSKeyArn"]

@@ -16,7 +16,7 @@ class ListPendingMessagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPendingMessagesRequest) -> dict:
+def _serialize_json(value: ListPendingMessagesRequest) -> dict:
     out: dict = {}
     out["executionId"] = value["execution_id"]
     return out

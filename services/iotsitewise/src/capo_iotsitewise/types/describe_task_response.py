@@ -39,7 +39,7 @@ class DescribeTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeTaskResponse:
+def _deserialize_json(data: dict) -> DescribeTaskResponse:
     out: DescribeTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceName") is not None:
         out["workspace_name"] = data["workspaceName"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DescribeTaskResponse:
         import capo_iotsitewise.types.task_configuration
 
         out["task_configuration"] = (
-            capo_iotsitewise.types.task_configuration.deserialize_json(
+            capo_iotsitewise.types.task_configuration._deserialize_json(
                 data["taskConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DescribeTaskResponse:
     if data.get("status") is not None:
         import capo_iotsitewise.types.resource_status
 
-        out["status"] = capo_iotsitewise.types.resource_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.resource_status._deserialize_json(
             data["status"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DescribeTaskResponse:
     if data.get("createdAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["created_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["created_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> DescribeTaskResponse:
     if data.get("updatedAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["updated_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -100,13 +100,13 @@ def deserialize_json(data: dict) -> DescribeTaskResponse:
     return out
 
 
-def redact_sensitive(value: DescribeTaskResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeTaskResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_configuration" in value:
         import capo_iotsitewise.types.task_configuration
 
         out["task_configuration"] = (
-            capo_iotsitewise.types.task_configuration.redact_sensitive(
+            capo_iotsitewise.types.task_configuration._redact_sensitive(
                 value["task_configuration"]
             )
         )

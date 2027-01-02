@@ -22,13 +22,13 @@ class ListApplicationStatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListApplicationStatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListApplicationStatesRequest) -> dict:
     out: dict = {}
     if "application_ids" in value:
         import capo_migration_hub.types.application_ids
 
         out["ApplicationIds"] = (
-            capo_migration_hub.types.application_ids.serialize_aws_json_1_1(
+            capo_migration_hub.types.application_ids._serialize_aws_json_1_1(
                 value["application_ids"]
             )
         )

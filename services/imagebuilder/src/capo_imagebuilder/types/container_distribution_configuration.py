@@ -24,41 +24,41 @@ class ContainerDistributionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerDistributionConfiguration) -> dict:
+def _serialize_json(value: ContainerDistributionConfiguration) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "container_tags" in value:
         import capo_imagebuilder.types.string_list
 
-        out["containerTags"] = capo_imagebuilder.types.string_list.serialize_json(
+        out["containerTags"] = capo_imagebuilder.types.string_list._serialize_json(
             value["container_tags"]
         )
     import capo_imagebuilder.types.target_container_repository
 
     out["targetRepository"] = (
-        capo_imagebuilder.types.target_container_repository.serialize_json(
+        capo_imagebuilder.types.target_container_repository._serialize_json(
             value["target_repository"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ContainerDistributionConfiguration:
+def _deserialize_json(data: dict) -> ContainerDistributionConfiguration:
     out: ContainerDistributionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
     if data.get("containerTags") is not None:
         import capo_imagebuilder.types.string_list
 
-        out["container_tags"] = capo_imagebuilder.types.string_list.deserialize_json(
+        out["container_tags"] = capo_imagebuilder.types.string_list._deserialize_json(
             data["containerTags"]
         )
     if data.get("targetRepository") is not None:
         import capo_imagebuilder.types.target_container_repository
 
         out["target_repository"] = (
-            capo_imagebuilder.types.target_container_repository.deserialize_json(
+            capo_imagebuilder.types.target_container_repository._deserialize_json(
                 data["targetRepository"]
             )
         )

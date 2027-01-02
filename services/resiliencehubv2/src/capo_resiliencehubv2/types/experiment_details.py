@@ -16,7 +16,7 @@ class ExperimentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentDetails:
+def _deserialize_json(data: dict) -> ExperimentDetails:
     out: ExperimentDetails = {}  # type: ignore[typeddict-item]
     if data.get("experimentArn") is not None:
         out["experiment_arn"] = data["experimentArn"]

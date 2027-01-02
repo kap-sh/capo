@@ -21,13 +21,13 @@ class BatchAssociateResourcesToCustomLineItemInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchAssociateResourcesToCustomLineItemInput) -> dict:
+def _serialize_json(value: BatchAssociateResourcesToCustomLineItemInput) -> dict:
     out: dict = {}
     out["TargetArn"] = value["target_arn"]
     import capo_billingconductor.types.custom_line_item_batch_associations_list
 
     out["ResourceArns"] = (
-        capo_billingconductor.types.custom_line_item_batch_associations_list.serialize_json(
+        capo_billingconductor.types.custom_line_item_batch_associations_list._serialize_json(
             value["resource_arns"]
         )
     )
@@ -35,7 +35,7 @@ def serialize_json(value: BatchAssociateResourcesToCustomLineItemInput) -> dict:
         import capo_billingconductor.types.custom_line_item_billing_period_range
 
         out["BillingPeriodRange"] = (
-            capo_billingconductor.types.custom_line_item_billing_period_range.serialize_json(
+            capo_billingconductor.types.custom_line_item_billing_period_range._serialize_json(
                 value["billing_period_range"]
             )
         )

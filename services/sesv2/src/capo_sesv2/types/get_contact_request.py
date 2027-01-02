@@ -17,6 +17,6 @@ class GetContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContactRequest) -> dict:
+def _serialize_json(value: GetContactRequest) -> dict:
     out: dict = {}
     return out

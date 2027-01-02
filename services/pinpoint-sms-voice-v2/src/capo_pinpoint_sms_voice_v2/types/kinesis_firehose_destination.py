@@ -19,14 +19,14 @@ class KinesisFirehoseDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KinesisFirehoseDestination) -> dict:
+def _serialize_aws_json_1_0(value: KinesisFirehoseDestination) -> dict:
     out: dict = {}
     out["IamRoleArn"] = value["iam_role_arn"]
     out["DeliveryStreamArn"] = value["delivery_stream_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KinesisFirehoseDestination:
+def _deserialize_aws_json_1_0(data: dict) -> KinesisFirehoseDestination:
     out: KinesisFirehoseDestination = {}  # type: ignore[typeddict-item]
     if data.get("IamRoleArn") is not None:
         out["iam_role_arn"] = data["IamRoleArn"]

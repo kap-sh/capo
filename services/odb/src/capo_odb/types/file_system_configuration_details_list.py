@@ -11,20 +11,20 @@ FileSystemConfigurationDetailsList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FileSystemConfigurationDetailsList) -> list:
+def _serialize_aws_json_1_0(value: FileSystemConfigurationDetailsList) -> list:
     import capo_odb.types.file_system_configuration_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_odb.types.file_system_configuration_details.serialize_aws_json_1_0(
+            capo_odb.types.file_system_configuration_details._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> FileSystemConfigurationDetailsList:
+def _deserialize_aws_json_1_0(data: list) -> FileSystemConfigurationDetailsList:
     import capo_odb.types.file_system_configuration_details
 
     out: FileSystemConfigurationDetailsList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> FileSystemConfigurationDetailsList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.file_system_configuration_details.deserialize_aws_json_1_0(
+            capo_odb.types.file_system_configuration_details._deserialize_aws_json_1_0(
                 item
             )
         )

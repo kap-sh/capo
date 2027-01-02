@@ -17,7 +17,7 @@ class Authority(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authority) -> dict:
+def _serialize_json(value: Authority) -> dict:
     out: dict = {}
     out["country"] = value["country"]
     if "state" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: Authority) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Authority:
+def _deserialize_json(data: dict) -> Authority:
     out: Authority = {}  # type: ignore[typeddict-item]
     if data.get("country") is not None:
         out["country"] = data["country"]

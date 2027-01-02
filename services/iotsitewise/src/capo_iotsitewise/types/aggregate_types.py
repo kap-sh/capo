@@ -9,10 +9,10 @@ AggregateTypes: TypeAlias = list["capo_iotsitewise.types.aggregate_type.Aggregat
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregateTypes) -> list:
+def _serialize_json(value: AggregateTypes) -> list:
     import capo_iotsitewise.types.aggregate_type
 
     out: list = []
     for item in value:
-        out.append(capo_iotsitewise.types.aggregate_type.serialize_json(item))
+        out.append(capo_iotsitewise.types.aggregate_type._serialize_json(item))
     return out

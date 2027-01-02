@@ -56,12 +56,12 @@ class DescribeReplicatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeReplicatorResponse:
+def _deserialize_json(data: dict) -> DescribeReplicatorResponse:
     out: DescribeReplicatorResponse = {}  # type: ignore[typeddict-item]
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("currentVersion") is not None:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> DescribeReplicatorResponse:
         import capo_kafka.types.__list_of_kafka_cluster_description
 
         out["kafka_clusters"] = (
-            capo_kafka.types.__list_of_kafka_cluster_description.deserialize_json(
+            capo_kafka.types.__list_of_kafka_cluster_description._deserialize_json(
                 data["kafkaClusters"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DescribeReplicatorResponse:
         import capo_kafka.types.__list_of_replication_info_description
 
         out["replication_info_list"] = (
-            capo_kafka.types.__list_of_replication_info_description.deserialize_json(
+            capo_kafka.types.__list_of_replication_info_description._deserialize_json(
                 data["replicationInfoList"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> DescribeReplicatorResponse:
     if data.get("replicatorState") is not None:
         import capo_kafka.types.replicator_state
 
-        out["replicator_state"] = capo_kafka.types.replicator_state.deserialize_json(
+        out["replicator_state"] = capo_kafka.types.replicator_state._deserialize_json(
             data["replicatorState"]
         )
     if data.get("serviceExecutionRoleArn") is not None:
@@ -103,17 +103,17 @@ def deserialize_json(data: dict) -> DescribeReplicatorResponse:
     if data.get("stateInfo") is not None:
         import capo_kafka.types.replication_state_info
 
-        out["state_info"] = capo_kafka.types.replication_state_info.deserialize_json(
+        out["state_info"] = capo_kafka.types.replication_state_info._deserialize_json(
             data["stateInfo"]
         )
     if data.get("tags") is not None:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._deserialize_json(data["tags"])
     if data.get("logDelivery") is not None:
         import capo_kafka.types.log_delivery
 
-        out["log_delivery"] = capo_kafka.types.log_delivery.deserialize_json(
+        out["log_delivery"] = capo_kafka.types.log_delivery._deserialize_json(
             data["logDelivery"]
         )
     return out

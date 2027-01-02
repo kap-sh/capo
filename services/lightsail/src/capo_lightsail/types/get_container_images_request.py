@@ -14,7 +14,7 @@ class GetContainerImagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetContainerImagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetContainerImagesRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     return out

@@ -19,13 +19,13 @@ class ListAnomalyDetectorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnomalyDetectorsResponse:
+def _deserialize_json(data: dict) -> ListAnomalyDetectorsResponse:
     out: ListAnomalyDetectorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("anomalyDetectors") is not None:
         import capo_amp.types.anomaly_detector_summary_list
 
         out["anomaly_detectors"] = (
-            capo_amp.types.anomaly_detector_summary_list.deserialize_json(
+            capo_amp.types.anomaly_detector_summary_list._deserialize_json(
                 data["anomalyDetectors"]
             )
         )

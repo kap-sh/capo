@@ -66,7 +66,7 @@ class ContainerInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerInstance:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerInstance:
     out: ContainerInstance = {}  # type: ignore[typeddict-item]
     if data.get("containerInstanceArn") is not None:
         out["container_instance_arn"] = data["containerInstanceArn"]
@@ -81,20 +81,22 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerInstance:
     if data.get("versionInfo") is not None:
         import capo_ecs.types.version_info
 
-        out["version_info"] = capo_ecs.types.version_info.deserialize_aws_json_1_1(
+        out["version_info"] = capo_ecs.types.version_info._deserialize_aws_json_1_1(
             data["versionInfo"]
         )
     if data.get("remainingResources") is not None:
         import capo_ecs.types.resources
 
-        out["remaining_resources"] = capo_ecs.types.resources.deserialize_aws_json_1_1(
+        out["remaining_resources"] = capo_ecs.types.resources._deserialize_aws_json_1_1(
             data["remainingResources"]
         )
     if data.get("registeredResources") is not None:
         import capo_ecs.types.resources
 
-        out["registered_resources"] = capo_ecs.types.resources.deserialize_aws_json_1_1(
-            data["registeredResources"]
+        out["registered_resources"] = (
+            capo_ecs.types.resources._deserialize_aws_json_1_1(
+                data["registeredResources"]
+            )
         )
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -116,44 +118,44 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerInstance:
         import capo_ecs.types.agent_update_status
 
         out["agent_update_status"] = (
-            capo_ecs.types.agent_update_status.deserialize_aws_json_1_1(
+            capo_ecs.types.agent_update_status._deserialize_aws_json_1_1(
                 data["agentUpdateStatus"]
             )
         )
     if data.get("attributes") is not None:
         import capo_ecs.types.attributes
 
-        out["attributes"] = capo_ecs.types.attributes.deserialize_aws_json_1_1(
+        out["attributes"] = capo_ecs.types.attributes._deserialize_aws_json_1_1(
             data["attributes"]
         )
     if data.get("registeredAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["registered_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["registered_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["registeredAt"]
         )
     if data.get("attachments") is not None:
         import capo_ecs.types.attachments
 
-        out["attachments"] = capo_ecs.types.attachments.deserialize_aws_json_1_1(
+        out["attachments"] = capo_ecs.types.attachments._deserialize_aws_json_1_1(
             data["attachments"]
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("healthStatus") is not None:
         import capo_ecs.types.container_instance_health_status
 
         out["health_status"] = (
-            capo_ecs.types.container_instance_health_status.deserialize_aws_json_1_1(
+            capo_ecs.types.container_instance_health_status._deserialize_aws_json_1_1(
                 data["healthStatus"]
             )
         )
     if data.get("gpuDevices") is not None:
         import capo_ecs.types.gpu_devices
 
-        out["gpu_devices"] = capo_ecs.types.gpu_devices.deserialize_aws_json_1_1(
+        out["gpu_devices"] = capo_ecs.types.gpu_devices._deserialize_aws_json_1_1(
             data["gpuDevices"]
         )
     return out

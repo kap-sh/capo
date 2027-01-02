@@ -44,7 +44,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobArn") is not None:
         out["job_arn"] = data["jobArn"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("commitTime") is not None:
         import capo_amplify.types.commit_time
 
-        out["commit_time"] = capo_amplify.types.commit_time.deserialize_json(
+        out["commit_time"] = capo_amplify.types.commit_time._deserialize_json(
             data["commitTime"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("startTime") is not None:
         import capo_amplify.types.start_time
 
-        out["start_time"] = capo_amplify.types.start_time.deserialize_json(
+        out["start_time"] = capo_amplify.types.start_time._deserialize_json(
             data["startTime"]
         )
     else:
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("status") is not None:
         import capo_amplify.types.job_status
 
-        out["status"] = capo_amplify.types.job_status.deserialize_json(data["status"])
+        out["status"] = capo_amplify.types.job_status._deserialize_json(data["status"])
     else:
         import typing
 
@@ -95,11 +95,11 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("endTime") is not None:
         import capo_amplify.types.end_time
 
-        out["end_time"] = capo_amplify.types.end_time.deserialize_json(data["endTime"])
+        out["end_time"] = capo_amplify.types.end_time._deserialize_json(data["endTime"])
     if data.get("jobType") is not None:
         import capo_amplify.types.job_type
 
-        out["job_type"] = capo_amplify.types.job_type.deserialize_json(data["jobType"])
+        out["job_type"] = capo_amplify.types.job_type._deserialize_json(data["jobType"])
     else:
         import typing
 
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("sourceUrlType") is not None:
         import capo_amplify.types.source_url_type
 
-        out["source_url_type"] = capo_amplify.types.source_url_type.deserialize_json(
+        out["source_url_type"] = capo_amplify.types.source_url_type._deserialize_json(
             data["sourceUrlType"]
         )
     return out

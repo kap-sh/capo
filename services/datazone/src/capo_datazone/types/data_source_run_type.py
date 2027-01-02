@@ -9,5 +9,5 @@ DataSourceRunType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DataSourceRunType:
+def _deserialize_json(data: str) -> DataSourceRunType:
     return cast(DataSourceRunType, data)

@@ -17,13 +17,13 @@ class GetAccountPasswordPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetAccountPasswordPolicyResponse:
+def _deserialize_query(el: Element) -> GetAccountPasswordPolicyResponse:
     out: GetAccountPasswordPolicyResponse = {}  # type: ignore[typeddict-item]
     child_password_policy = el.find("PasswordPolicy")
     if child_password_policy is not None:
         import capo_iam.types.password_policy
 
-        out["password_policy"] = capo_iam.types.password_policy.deserialize_query(
+        out["password_policy"] = capo_iam.types.password_policy._deserialize_query(
             child_password_policy
         )
     else:

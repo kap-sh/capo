@@ -42,24 +42,24 @@ class ListMlflowAppsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListMlflowAppsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListMlflowAppsRequest) -> dict:
     out: dict = {}
     if "created_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "created_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "status" in value:
         import capo_sagemaker.types.mlflow_app_status
 
-        out["Status"] = capo_sagemaker.types.mlflow_app_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sagemaker.types.mlflow_app_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "mlflow_version" in value:
@@ -70,20 +70,20 @@ def serialize_aws_json_1_1(value: ListMlflowAppsRequest) -> dict:
         import capo_sagemaker.types.account_default_status
 
         out["AccountDefaultStatus"] = (
-            capo_sagemaker.types.account_default_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.account_default_status._serialize_aws_json_1_1(
                 value["account_default_status"]
             )
         )
     if "sort_by" in value:
         import capo_sagemaker.types.sort_mlflow_app_by
 
-        out["SortBy"] = capo_sagemaker.types.sort_mlflow_app_by.serialize_aws_json_1_1(
+        out["SortBy"] = capo_sagemaker.types.sort_mlflow_app_by._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:

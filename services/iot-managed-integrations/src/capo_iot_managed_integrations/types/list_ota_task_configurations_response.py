@@ -19,13 +19,13 @@ class ListOtaTaskConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOtaTaskConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListOtaTaskConfigurationsResponse:
     out: ListOtaTaskConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_iot_managed_integrations.types.ota_task_configuration_list_definition
 
         out["items"] = (
-            capo_iot_managed_integrations.types.ota_task_configuration_list_definition.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_configuration_list_definition._deserialize_json(
                 data["Items"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListOtaTaskConfigurationsResponse:
     return out
 
 
-def redact_sensitive(value: ListOtaTaskConfigurationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListOtaTaskConfigurationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_iot_managed_integrations.types.ota_task_configuration_list_definition
 
         out["items"] = (
-            capo_iot_managed_integrations.types.ota_task_configuration_list_definition.redact_sensitive(
+            capo_iot_managed_integrations.types.ota_task_configuration_list_definition._redact_sensitive(
                 value["items"]
             )
         )

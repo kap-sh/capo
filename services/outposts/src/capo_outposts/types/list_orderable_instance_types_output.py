@@ -19,13 +19,13 @@ class ListOrderableInstanceTypesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOrderableInstanceTypesOutput:
+def _deserialize_json(data: dict) -> ListOrderableInstanceTypesOutput:
     out: ListOrderableInstanceTypesOutput = {}  # type: ignore[typeddict-item]
     if data.get("InstanceTypes") is not None:
         import capo_outposts.types.detailed_instance_type_list_definition
 
         out["instance_types"] = (
-            capo_outposts.types.detailed_instance_type_list_definition.deserialize_json(
+            capo_outposts.types.detailed_instance_type_list_definition._deserialize_json(
                 data["InstanceTypes"]
             )
         )

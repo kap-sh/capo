@@ -11,7 +11,7 @@ SoftwareAssociationsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SoftwareAssociationsList:
+def _deserialize_aws_json_1_1(data: list) -> SoftwareAssociationsList:
     import capo_appstream.types.software_associations
 
     out: SoftwareAssociationsList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> SoftwareAssociationsList:
         if item is None:
             continue
         out.append(
-            capo_appstream.types.software_associations.deserialize_aws_json_1_1(item)
+            capo_appstream.types.software_associations._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SoftwareAssociationsList:
+def _deserialize_cbor(data: list) -> SoftwareAssociationsList:
     import capo_appstream.types.software_associations
 
     out: SoftwareAssociationsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appstream.types.software_associations.deserialize_cbor(item))
+        out.append(capo_appstream.types.software_associations._deserialize_cbor(item))
     return out

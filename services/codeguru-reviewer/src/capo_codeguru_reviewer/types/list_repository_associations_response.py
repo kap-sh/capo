@@ -19,13 +19,13 @@ class ListRepositoryAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRepositoryAssociationsResponse:
+def _deserialize_json(data: dict) -> ListRepositoryAssociationsResponse:
     out: ListRepositoryAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("RepositoryAssociationSummaries") is not None:
         import capo_codeguru_reviewer.types.repository_association_summaries
 
         out["repository_association_summaries"] = (
-            capo_codeguru_reviewer.types.repository_association_summaries.deserialize_json(
+            capo_codeguru_reviewer.types.repository_association_summaries._deserialize_json(
                 data["RepositoryAssociationSummaries"]
             )
         )

@@ -17,12 +17,12 @@ class FilterRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterRule) -> dict:
+def _serialize_aws_json_1_1(value: FilterRule) -> dict:
     out: dict = {}
     if "filter_type" in value:
         import capo_datasync.types.filter_type
 
-        out["FilterType"] = capo_datasync.types.filter_type.serialize_aws_json_1_1(
+        out["FilterType"] = capo_datasync.types.filter_type._serialize_aws_json_1_1(
             value["filter_type"]
         )
     if "value" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: FilterRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FilterRule:
+def _deserialize_aws_json_1_1(data: dict) -> FilterRule:
     out: FilterRule = {}  # type: ignore[typeddict-item]
     if data.get("FilterType") is not None:
         import capo_datasync.types.filter_type
 
-        out["filter_type"] = capo_datasync.types.filter_type.deserialize_aws_json_1_1(
+        out["filter_type"] = capo_datasync.types.filter_type._deserialize_aws_json_1_1(
             data["FilterType"]
         )
     if data.get("Value") is not None:
@@ -44,12 +44,12 @@ def deserialize_aws_json_1_1(data: dict) -> FilterRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterRule) -> dict:
+def _serialize_cbor(value: FilterRule) -> dict:
     out: dict = {}
     if "filter_type" in value:
         import capo_datasync.types.filter_type
 
-        out["FilterType"] = capo_datasync.types.filter_type.serialize_cbor(
+        out["FilterType"] = capo_datasync.types.filter_type._serialize_cbor(
             value["filter_type"]
         )
     if "value" in value:
@@ -57,12 +57,12 @@ def serialize_cbor(value: FilterRule) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> FilterRule:
+def _deserialize_cbor(data: dict) -> FilterRule:
     out: FilterRule = {}  # type: ignore[typeddict-item]
     if data.get("FilterType") is not None:
         import capo_datasync.types.filter_type
 
-        out["filter_type"] = capo_datasync.types.filter_type.deserialize_cbor(
+        out["filter_type"] = capo_datasync.types.filter_type._deserialize_cbor(
             data["FilterType"]
         )
     if data.get("Value") is not None:

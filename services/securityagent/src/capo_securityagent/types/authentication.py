@@ -18,13 +18,13 @@ class Authentication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authentication) -> dict:
+def _serialize_json(value: Authentication) -> dict:
     out: dict = {}
     if "provider_type" in value:
         import capo_securityagent.types.authentication_provider_type
 
         out["providerType"] = (
-            capo_securityagent.types.authentication_provider_type.serialize_json(
+            capo_securityagent.types.authentication_provider_type._serialize_json(
                 value["provider_type"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_json(value: Authentication) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Authentication:
+def _deserialize_json(data: dict) -> Authentication:
     out: Authentication = {}  # type: ignore[typeddict-item]
     if data.get("providerType") is not None:
         import capo_securityagent.types.authentication_provider_type
 
         out["provider_type"] = (
-            capo_securityagent.types.authentication_provider_type.deserialize_json(
+            capo_securityagent.types.authentication_provider_type._deserialize_json(
                 data["providerType"]
             )
         )

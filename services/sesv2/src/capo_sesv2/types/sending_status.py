@@ -11,9 +11,9 @@ SendingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendingStatus) -> str:
+def _serialize_json(value: SendingStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SendingStatus:
+def _deserialize_json(data: str) -> SendingStatus:
     return cast(SendingStatus, data)

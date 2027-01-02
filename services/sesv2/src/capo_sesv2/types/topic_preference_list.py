@@ -11,21 +11,21 @@ TopicPreferenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicPreferenceList) -> list:
+def _serialize_json(value: TopicPreferenceList) -> list:
     import capo_sesv2.types.topic_preference
 
     out: list = []
     for item in value:
-        out.append(capo_sesv2.types.topic_preference.serialize_json(item))
+        out.append(capo_sesv2.types.topic_preference._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TopicPreferenceList:
+def _deserialize_json(data: list) -> TopicPreferenceList:
     import capo_sesv2.types.topic_preference
 
     out: TopicPreferenceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.topic_preference.deserialize_json(item))
+        out.append(capo_sesv2.types.topic_preference._deserialize_json(item))
     return out

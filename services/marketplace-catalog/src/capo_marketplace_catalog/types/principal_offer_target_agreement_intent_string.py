@@ -6,9 +6,9 @@ PrincipalOfferTargetAgreementIntentString: TypeAlias = Literal["Amend",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrincipalOfferTargetAgreementIntentString) -> str:
+def _serialize_json(value: PrincipalOfferTargetAgreementIntentString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PrincipalOfferTargetAgreementIntentString:
+def _deserialize_json(data: str) -> PrincipalOfferTargetAgreementIntentString:
     return cast(PrincipalOfferTargetAgreementIntentString, data)

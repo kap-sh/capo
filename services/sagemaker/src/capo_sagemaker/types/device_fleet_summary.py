@@ -24,7 +24,7 @@ class DeviceFleetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeviceFleetSummary:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceFleetSummary:
     out: DeviceFleetSummary = {}  # type: ignore[typeddict-item]
     if data.get("DeviceFleetArn") is not None:
         out["device_fleet_arn"] = data["DeviceFleetArn"]
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceFleetSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

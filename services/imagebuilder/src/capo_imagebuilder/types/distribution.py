@@ -49,14 +49,14 @@ class Distribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Distribution) -> dict:
+def _serialize_json(value: Distribution) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     if "ami_distribution_configuration" in value:
         import capo_imagebuilder.types.ami_distribution_configuration
 
         out["amiDistributionConfiguration"] = (
-            capo_imagebuilder.types.ami_distribution_configuration.serialize_json(
+            capo_imagebuilder.types.ami_distribution_configuration._serialize_json(
                 value["ami_distribution_configuration"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: Distribution) -> dict:
         import capo_imagebuilder.types.container_distribution_configuration
 
         out["containerDistributionConfiguration"] = (
-            capo_imagebuilder.types.container_distribution_configuration.serialize_json(
+            capo_imagebuilder.types.container_distribution_configuration._serialize_json(
                 value["container_distribution_configuration"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: Distribution) -> dict:
         import capo_imagebuilder.types.license_configuration_arn_list
 
         out["licenseConfigurationArns"] = (
-            capo_imagebuilder.types.license_configuration_arn_list.serialize_json(
+            capo_imagebuilder.types.license_configuration_arn_list._serialize_json(
                 value["license_configuration_arns"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: Distribution) -> dict:
         import capo_imagebuilder.types.launch_template_configuration_list
 
         out["launchTemplateConfigurations"] = (
-            capo_imagebuilder.types.launch_template_configuration_list.serialize_json(
+            capo_imagebuilder.types.launch_template_configuration_list._serialize_json(
                 value["launch_template_configurations"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: Distribution) -> dict:
         import capo_imagebuilder.types.s3_export_configuration
 
         out["s3ExportConfiguration"] = (
-            capo_imagebuilder.types.s3_export_configuration.serialize_json(
+            capo_imagebuilder.types.s3_export_configuration._serialize_json(
                 value["s3_export_configuration"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_json(value: Distribution) -> dict:
         import capo_imagebuilder.types.fast_launch_configuration_list
 
         out["fastLaunchConfigurations"] = (
-            capo_imagebuilder.types.fast_launch_configuration_list.serialize_json(
+            capo_imagebuilder.types.fast_launch_configuration_list._serialize_json(
                 value["fast_launch_configurations"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_json(value: Distribution) -> dict:
         import capo_imagebuilder.types.ssm_parameter_configuration_list
 
         out["ssmParameterConfigurations"] = (
-            capo_imagebuilder.types.ssm_parameter_configuration_list.serialize_json(
+            capo_imagebuilder.types.ssm_parameter_configuration_list._serialize_json(
                 value["ssm_parameter_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Distribution:
+def _deserialize_json(data: dict) -> Distribution:
     out: Distribution = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_imagebuilder.types.ami_distribution_configuration
 
         out["ami_distribution_configuration"] = (
-            capo_imagebuilder.types.ami_distribution_configuration.deserialize_json(
+            capo_imagebuilder.types.ami_distribution_configuration._deserialize_json(
                 data["amiDistributionConfiguration"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_imagebuilder.types.container_distribution_configuration
 
         out["container_distribution_configuration"] = (
-            capo_imagebuilder.types.container_distribution_configuration.deserialize_json(
+            capo_imagebuilder.types.container_distribution_configuration._deserialize_json(
                 data["containerDistributionConfiguration"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_imagebuilder.types.license_configuration_arn_list
 
         out["license_configuration_arns"] = (
-            capo_imagebuilder.types.license_configuration_arn_list.deserialize_json(
+            capo_imagebuilder.types.license_configuration_arn_list._deserialize_json(
                 data["licenseConfigurationArns"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_imagebuilder.types.launch_template_configuration_list
 
         out["launch_template_configurations"] = (
-            capo_imagebuilder.types.launch_template_configuration_list.deserialize_json(
+            capo_imagebuilder.types.launch_template_configuration_list._deserialize_json(
                 data["launchTemplateConfigurations"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_imagebuilder.types.s3_export_configuration
 
         out["s3_export_configuration"] = (
-            capo_imagebuilder.types.s3_export_configuration.deserialize_json(
+            capo_imagebuilder.types.s3_export_configuration._deserialize_json(
                 data["s3ExportConfiguration"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_imagebuilder.types.fast_launch_configuration_list
 
         out["fast_launch_configurations"] = (
-            capo_imagebuilder.types.fast_launch_configuration_list.deserialize_json(
+            capo_imagebuilder.types.fast_launch_configuration_list._deserialize_json(
                 data["fastLaunchConfigurations"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> Distribution:
         import capo_imagebuilder.types.ssm_parameter_configuration_list
 
         out["ssm_parameter_configurations"] = (
-            capo_imagebuilder.types.ssm_parameter_configuration_list.deserialize_json(
+            capo_imagebuilder.types.ssm_parameter_configuration_list._deserialize_json(
                 data["ssmParameterConfigurations"]
             )
         )

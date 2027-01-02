@@ -41,27 +41,29 @@ class ScheduledQueryRunSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryRunSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduledQueryRunSummary:
     out: ScheduledQueryRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("InvocationTime") is not None:
         import capo_timestream_query.types.time
 
         out["invocation_time"] = (
-            capo_timestream_query.types.time.deserialize_aws_json_1_0(
+            capo_timestream_query.types.time._deserialize_aws_json_1_0(
                 data["InvocationTime"]
             )
         )
     if data.get("TriggerTime") is not None:
         import capo_timestream_query.types.time
 
-        out["trigger_time"] = capo_timestream_query.types.time.deserialize_aws_json_1_0(
-            data["TriggerTime"]
+        out["trigger_time"] = (
+            capo_timestream_query.types.time._deserialize_aws_json_1_0(
+                data["TriggerTime"]
+            )
         )
     if data.get("RunStatus") is not None:
         import capo_timestream_query.types.scheduled_query_run_status
 
         out["run_status"] = (
-            capo_timestream_query.types.scheduled_query_run_status.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_run_status._deserialize_aws_json_1_0(
                 data["RunStatus"]
             )
         )
@@ -69,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryRunSummary:
         import capo_timestream_query.types.execution_stats
 
         out["execution_stats"] = (
-            capo_timestream_query.types.execution_stats.deserialize_aws_json_1_0(
+            capo_timestream_query.types.execution_stats._deserialize_aws_json_1_0(
                 data["ExecutionStats"]
             )
         )
@@ -77,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryRunSummary:
         import capo_timestream_query.types.scheduled_query_insights_response
 
         out["query_insights_response"] = (
-            capo_timestream_query.types.scheduled_query_insights_response.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_insights_response._deserialize_aws_json_1_0(
                 data["QueryInsightsResponse"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryRunSummary:
         import capo_timestream_query.types.error_report_location
 
         out["error_report_location"] = (
-            capo_timestream_query.types.error_report_location.deserialize_aws_json_1_0(
+            capo_timestream_query.types.error_report_location._deserialize_aws_json_1_0(
                 data["ErrorReportLocation"]
             )
         )

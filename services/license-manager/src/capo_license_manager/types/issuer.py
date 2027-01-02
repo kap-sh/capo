@@ -16,7 +16,7 @@ class Issuer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Issuer) -> dict:
+def _serialize_aws_json_1_1(value: Issuer) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "sign_key" in value:

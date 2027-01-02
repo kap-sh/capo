@@ -18,7 +18,7 @@ class AgenticRetrieveCitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveCitation:
+def _deserialize_json(data: dict) -> AgenticRetrieveCitation:
     out: AgenticRetrieveCitation = {}  # type: ignore[typeddict-item]
     if data.get("startIndex") is not None:
         out["start_index"] = data["startIndex"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveCitation:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference_list
 
         out["references"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_citation_reference_list._deserialize_json(
                 data["references"]
             )
         )

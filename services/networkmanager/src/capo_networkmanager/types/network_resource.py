@@ -55,7 +55,7 @@ class NetworkResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkResource:
+def _deserialize_json(data: dict) -> NetworkResource:
     out: NetworkResource = {}  # type: ignore[typeddict-item]
     if data.get("RegisteredGatewayArn") is not None:
         out["registered_gateway_arn"] = data["RegisteredGatewayArn"]
@@ -77,19 +77,19 @@ def deserialize_json(data: dict) -> NetworkResource:
         import capo_networkmanager.types.date_time
 
         out["definition_timestamp"] = (
-            capo_networkmanager.types.date_time.deserialize_json(
+            capo_networkmanager.types.date_time._deserialize_json(
                 data["DefinitionTimestamp"]
             )
         )
     if data.get("Tags") is not None:
         import capo_networkmanager.types.tag_list
 
-        out["tags"] = capo_networkmanager.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_networkmanager.types.tag_list._deserialize_json(data["Tags"])
     if data.get("Metadata") is not None:
         import capo_networkmanager.types.network_resource_metadata_map
 
         out["metadata"] = (
-            capo_networkmanager.types.network_resource_metadata_map.deserialize_json(
+            capo_networkmanager.types.network_resource_metadata_map._deserialize_json(
                 data["Metadata"]
             )
         )

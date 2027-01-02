@@ -23,13 +23,13 @@ class BatchGetAssetPropertyValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAssetPropertyValueResponse:
+def _deserialize_json(data: dict) -> BatchGetAssetPropertyValueResponse:
     out: BatchGetAssetPropertyValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("errorEntries") is not None:
         import capo_iotsitewise.types.batch_get_asset_property_value_error_entries
 
         out["error_entries"] = (
-            capo_iotsitewise.types.batch_get_asset_property_value_error_entries.deserialize_json(
+            capo_iotsitewise.types.batch_get_asset_property_value_error_entries._deserialize_json(
                 data["errorEntries"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> BatchGetAssetPropertyValueResponse:
         import capo_iotsitewise.types.batch_get_asset_property_value_success_entries
 
         out["success_entries"] = (
-            capo_iotsitewise.types.batch_get_asset_property_value_success_entries.deserialize_json(
+            capo_iotsitewise.types.batch_get_asset_property_value_success_entries._deserialize_json(
                 data["successEntries"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> BatchGetAssetPropertyValueResponse:
         import capo_iotsitewise.types.batch_get_asset_property_value_skipped_entries
 
         out["skipped_entries"] = (
-            capo_iotsitewise.types.batch_get_asset_property_value_skipped_entries.deserialize_json(
+            capo_iotsitewise.types.batch_get_asset_property_value_skipped_entries._deserialize_json(
                 data["skippedEntries"]
             )
         )

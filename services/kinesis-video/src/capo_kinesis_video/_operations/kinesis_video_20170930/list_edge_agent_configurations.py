@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientLimitExceededException":
-            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException.from_json(
+            raise capo_kinesis_video.errors.client_limit_exceeded_exception.ClientLimitExceededException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_kinesis_video.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_kinesis_video.errors.not_authorized_exception.NotAuthorizedException.from_json(
+            raise capo_kinesis_video.errors.not_authorized_exception.NotAuthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video.types.list_edge_agent_configurations_output.ListEdgeAgentConfigurationsOutput:
-    out: capo_kinesis_video.types.list_edge_agent_configurations_output.ListEdgeAgentConfigurationsOutput = capo_kinesis_video.types.list_edge_agent_configurations_output.deserialize_json(
+    out: capo_kinesis_video.types.list_edge_agent_configurations_output.ListEdgeAgentConfigurationsOutput = capo_kinesis_video.types.list_edge_agent_configurations_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kinesis_video.types.list_edge_agent_configurations_output.ListEdgeAgentConfigurationsOutput:
-    out: capo_kinesis_video.types.list_edge_agent_configurations_output.ListEdgeAgentConfigurationsOutput = capo_kinesis_video.types.list_edge_agent_configurations_output.deserialize_json(
+    out: capo_kinesis_video.types.list_edge_agent_configurations_output.ListEdgeAgentConfigurationsOutput = capo_kinesis_video.types.list_edge_agent_configurations_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -109,7 +109,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_kinesis_video.types.list_edge_agent_configurations_input.serialize_json(
+        capo_kinesis_video.types.list_edge_agent_configurations_input._serialize_json(
             input_
         ),
         allow_nan=False,

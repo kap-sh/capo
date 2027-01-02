@@ -46,7 +46,7 @@ class Vlan(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Vlan:
+def _deserialize_aws_json_1_0(data: dict) -> Vlan:
     out: Vlan = {}  # type: ignore[typeddict-item]
     if data.get("vlanId") is not None:
         out["vlan_id"] = data["vlanId"]
@@ -61,19 +61,21 @@ def deserialize_aws_json_1_0(data: dict) -> Vlan:
     if data.get("createdAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["created_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     if data.get("modifiedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["modified_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
-            data["modifiedAt"]
+        out["modified_at"] = (
+            capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
+                data["modifiedAt"]
+            )
         )
     if data.get("vlanState") is not None:
         import capo_evs.types.vlan_state
 
-        out["vlan_state"] = capo_evs.types.vlan_state.deserialize_aws_json_1_0(
+        out["vlan_state"] = capo_evs.types.vlan_state._deserialize_aws_json_1_0(
             data["vlanState"]
         )
     if data.get("stateDetails") is not None:
@@ -82,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> Vlan:
         import capo_evs.types.eip_association_list
 
         out["eip_associations"] = (
-            capo_evs.types.eip_association_list.deserialize_aws_json_1_0(
+            capo_evs.types.eip_association_list._deserialize_aws_json_1_0(
                 data["eipAssociations"]
             )
         )

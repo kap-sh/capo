@@ -53,18 +53,18 @@ class GetResourceOauth2TokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceOauth2TokenRequest) -> dict:
+def _serialize_json(value: GetResourceOauth2TokenRequest) -> dict:
     out: dict = {}
     out["workloadIdentityToken"] = value["workload_identity_token"]
     out["resourceCredentialProviderName"] = value["resource_credential_provider_name"]
     import capo_bedrock_agentcore.types.scopes_list_type
 
-    out["scopes"] = capo_bedrock_agentcore.types.scopes_list_type.serialize_json(
+    out["scopes"] = capo_bedrock_agentcore.types.scopes_list_type._serialize_json(
         value["scopes"]
     )
     import capo_bedrock_agentcore.types.oauth2_flow_type
 
-    out["oauth2Flow"] = capo_bedrock_agentcore.types.oauth2_flow_type.serialize_json(
+    out["oauth2Flow"] = capo_bedrock_agentcore.types.oauth2_flow_type._serialize_json(
         value["oauth2_flow"]
     )
     if "session_uri" in value:
@@ -77,7 +77,7 @@ def serialize_json(value: GetResourceOauth2TokenRequest) -> dict:
         import capo_bedrock_agentcore.types.custom_request_parameters_type
 
         out["customParameters"] = (
-            capo_bedrock_agentcore.types.custom_request_parameters_type.serialize_json(
+            capo_bedrock_agentcore.types.custom_request_parameters_type._serialize_json(
                 value["custom_parameters"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: GetResourceOauth2TokenRequest) -> dict:
         import capo_bedrock_agentcore.types.resources_list_type
 
         out["resources"] = (
-            capo_bedrock_agentcore.types.resources_list_type.serialize_json(
+            capo_bedrock_agentcore.types.resources_list_type._serialize_json(
                 value["resources"]
             )
         )
@@ -95,14 +95,14 @@ def serialize_json(value: GetResourceOauth2TokenRequest) -> dict:
         import capo_bedrock_agentcore.types.audiences_list_type
 
         out["audiences"] = (
-            capo_bedrock_agentcore.types.audiences_list_type.serialize_json(
+            capo_bedrock_agentcore.types.audiences_list_type._serialize_json(
                 value["audiences"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetResourceOauth2TokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceOauth2TokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workload_identity_token" in value:
         out["workload_identity_token"] = "*** Sensitive Data Redacted ***"
@@ -110,7 +110,7 @@ def redact_sensitive(value: GetResourceOauth2TokenRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.custom_request_parameters_type
 
         out["custom_parameters"] = (
-            capo_bedrock_agentcore.types.custom_request_parameters_type.redact_sensitive(
+            capo_bedrock_agentcore.types.custom_request_parameters_type._redact_sensitive(
                 value["custom_parameters"]
             )
         )

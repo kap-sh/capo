@@ -82,7 +82,7 @@ class UpdateServerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
     out: dict = {}
     if "certificate" in value:
         out["Certificate"] = value["certificate"]
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.protocol_details
 
         out["ProtocolDetails"] = (
-            capo_transfer.types.protocol_details.serialize_aws_json_1_1(
+            capo_transfer.types.protocol_details._serialize_aws_json_1_1(
                 value["protocol_details"]
             )
         )
@@ -98,14 +98,14 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.endpoint_details
 
         out["EndpointDetails"] = (
-            capo_transfer.types.endpoint_details.serialize_aws_json_1_1(
+            capo_transfer.types.endpoint_details._serialize_aws_json_1_1(
                 value["endpoint_details"]
             )
         )
     if "endpoint_type" in value:
         import capo_transfer.types.endpoint_type
 
-        out["EndpointType"] = capo_transfer.types.endpoint_type.serialize_aws_json_1_1(
+        out["EndpointType"] = capo_transfer.types.endpoint_type._serialize_aws_json_1_1(
             value["endpoint_type"]
         )
     if "host_key" in value:
@@ -114,7 +114,7 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.identity_provider_details
 
         out["IdentityProviderDetails"] = (
-            capo_transfer.types.identity_provider_details.serialize_aws_json_1_1(
+            capo_transfer.types.identity_provider_details._serialize_aws_json_1_1(
                 value["identity_provider_details"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
     if "protocols" in value:
         import capo_transfer.types.protocols
 
-        out["Protocols"] = capo_transfer.types.protocols.serialize_aws_json_1_1(
+        out["Protocols"] = capo_transfer.types.protocols._serialize_aws_json_1_1(
             value["protocols"]
         )
     if "security_policy_name" in value:
@@ -137,7 +137,7 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.workflow_details
 
         out["WorkflowDetails"] = (
-            capo_transfer.types.workflow_details.serialize_aws_json_1_1(
+            capo_transfer.types.workflow_details._serialize_aws_json_1_1(
                 value["workflow_details"]
             )
         )
@@ -145,7 +145,7 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.structured_log_destinations
 
         out["StructuredLogDestinations"] = (
-            capo_transfer.types.structured_log_destinations.serialize_aws_json_1_1(
+            capo_transfer.types.structured_log_destinations._serialize_aws_json_1_1(
                 value["structured_log_destinations"]
             )
         )
@@ -153,7 +153,7 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.s3_storage_options
 
         out["S3StorageOptions"] = (
-            capo_transfer.types.s3_storage_options.serialize_aws_json_1_1(
+            capo_transfer.types.s3_storage_options._serialize_aws_json_1_1(
                 value["s3_storage_options"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.ip_address_type
 
         out["IpAddressType"] = (
-            capo_transfer.types.ip_address_type.serialize_aws_json_1_1(
+            capo_transfer.types.ip_address_type._serialize_aws_json_1_1(
                 value["ip_address_type"]
             )
         )
@@ -169,14 +169,14 @@ def serialize_aws_json_1_1(value: UpdateServerRequest) -> dict:
         import capo_transfer.types.identity_provider_type
 
         out["IdentityProviderType"] = (
-            capo_transfer.types.identity_provider_type.serialize_aws_json_1_1(
+            capo_transfer.types.identity_provider_type._serialize_aws_json_1_1(
                 value["identity_provider_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateServerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateServerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "host_key" in value:
         out["host_key"] = "*** Sensitive Data Redacted ***"

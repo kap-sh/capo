@@ -14,7 +14,7 @@ class RegisterCrossAccountAccessRoleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterCrossAccountAccessRoleRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterCrossAccountAccessRoleRequest) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     return out

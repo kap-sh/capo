@@ -22,6 +22,6 @@ class ListResolversRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResolversRequest) -> dict:
+def _serialize_json(value: ListResolversRequest) -> dict:
     out: dict = {}
     return out

@@ -16,7 +16,7 @@ class AgeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgeRange:
+def _deserialize_aws_json_1_1(data: dict) -> AgeRange:
     out: AgeRange = {}  # type: ignore[typeddict-item]
     if data.get("Low") is not None:
         out["low"] = data["Low"]

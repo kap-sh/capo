@@ -9,5 +9,5 @@ FormNameList: TypeAlias = list["capo_datazone.types.form_name.FormName"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormNameList) -> list:
+def _serialize_json(value: FormNameList) -> list:
     return list(value)

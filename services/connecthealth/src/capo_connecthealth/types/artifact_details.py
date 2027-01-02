@@ -22,7 +22,7 @@ class ArtifactDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ArtifactDetails:
+def _deserialize_json(data: dict) -> ArtifactDetails:
     out: ArtifactDetails = {}  # type: ignore[typeddict-item]
     if data.get("outputLocation") is not None:
         out["output_location"] = data["outputLocation"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ArtifactDetails:
         import capo_connecthealth.types.post_stream_artifact_generation_status
 
         out["status"] = (
-            capo_connecthealth.types.post_stream_artifact_generation_status.deserialize_json(
+            capo_connecthealth.types.post_stream_artifact_generation_status._deserialize_json(
                 data["status"]
             )
         )

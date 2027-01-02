@@ -69,7 +69,7 @@ class UpdateManagedThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateManagedThingRequest) -> dict:
+def _serialize_json(value: UpdateManagedThingRequest) -> dict:
     out: dict = {}
     if "owner" in value:
         out["Owner"] = value["owner"]
@@ -81,7 +81,7 @@ def serialize_json(value: UpdateManagedThingRequest) -> dict:
         import capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration
 
         out["WiFiSimpleSetupConfiguration"] = (
-            capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration.serialize_json(
+            capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration._serialize_json(
                 value["wi_fi_simple_setup_configuration"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: UpdateManagedThingRequest) -> dict:
         import capo_iot_managed_integrations.types.capability_report
 
         out["CapabilityReport"] = (
-            capo_iot_managed_integrations.types.capability_report.serialize_json(
+            capo_iot_managed_integrations.types.capability_report._serialize_json(
                 value["capability_report"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: UpdateManagedThingRequest) -> dict:
         import capo_iot_managed_integrations.types.capability_schemas
 
         out["CapabilitySchemas"] = (
-            capo_iot_managed_integrations.types.capability_schemas.serialize_json(
+            capo_iot_managed_integrations.types.capability_schemas._serialize_json(
                 value["capability_schemas"]
             )
         )
@@ -115,20 +115,20 @@ def serialize_json(value: UpdateManagedThingRequest) -> dict:
         import capo_iot_managed_integrations.types.hub_network_mode
 
         out["HubNetworkMode"] = (
-            capo_iot_managed_integrations.types.hub_network_mode.serialize_json(
+            capo_iot_managed_integrations.types.hub_network_mode._serialize_json(
                 value["hub_network_mode"]
             )
         )
     if "meta_data" in value:
         import capo_iot_managed_integrations.types.meta_data
 
-        out["MetaData"] = capo_iot_managed_integrations.types.meta_data.serialize_json(
+        out["MetaData"] = capo_iot_managed_integrations.types.meta_data._serialize_json(
             value["meta_data"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateManagedThingRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateManagedThingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner" in value:
         out["owner"] = "*** Sensitive Data Redacted ***"

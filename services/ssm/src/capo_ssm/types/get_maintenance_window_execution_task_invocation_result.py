@@ -64,7 +64,7 @@ class GetMaintenanceWindowExecutionTaskInvocationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetMaintenanceWindowExecutionTaskInvocationResult:
     out: GetMaintenanceWindowExecutionTaskInvocationResult = {}  # type: ignore[typeddict-item]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(
         import capo_ssm.types.maintenance_window_task_type
 
         out["task_type"] = (
-            capo_ssm.types.maintenance_window_task_type.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_type._deserialize_aws_json_1_1(
                 data["TaskType"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(
         import capo_ssm.types.maintenance_window_execution_status
 
         out["status"] = (
-            capo_ssm.types.maintenance_window_execution_status.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -99,13 +99,13 @@ def deserialize_aws_json_1_1(
     if data.get("StartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("OwnerInformation") is not None:
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetMaintenanceWindowExecutionTaskInvocationResult,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

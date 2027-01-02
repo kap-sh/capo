@@ -16,7 +16,7 @@ class S3SourceAdditionalOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3SourceAdditionalOptions) -> dict:
+def _serialize_aws_json_1_1(value: S3SourceAdditionalOptions) -> dict:
     out: dict = {}
     if "bounded_size" in value:
         out["BoundedSize"] = value["bounded_size"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: S3SourceAdditionalOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3SourceAdditionalOptions:
+def _deserialize_aws_json_1_1(data: dict) -> S3SourceAdditionalOptions:
     out: S3SourceAdditionalOptions = {}  # type: ignore[typeddict-item]
     if data.get("BoundedSize") is not None:
         out["bounded_size"] = data["BoundedSize"]

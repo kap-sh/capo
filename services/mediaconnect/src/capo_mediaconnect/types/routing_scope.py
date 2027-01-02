@@ -9,9 +9,9 @@ RoutingScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingScope) -> str:
+def _serialize_json(value: RoutingScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RoutingScope:
+def _deserialize_json(data: str) -> RoutingScope:
     return cast(RoutingScope, data)

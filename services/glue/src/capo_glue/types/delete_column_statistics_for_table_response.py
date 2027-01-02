@@ -8,6 +8,6 @@ class DeleteColumnStatisticsForTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteColumnStatisticsForTableResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteColumnStatisticsForTableResponse:
     out: DeleteColumnStatisticsForTableResponse = {}  # type: ignore[typeddict-item]
     return out

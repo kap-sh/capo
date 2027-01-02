@@ -21,13 +21,13 @@ class EvaluationSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationSearchFilter) -> dict:
+def _serialize_json(value: EvaluationSearchFilter) -> dict:
     out: dict = {}
     if "attribute_filter" in value:
         import capo_connect.types.control_plane_attribute_filter
 
         out["AttributeFilter"] = (
-            capo_connect.types.control_plane_attribute_filter.serialize_json(
+            capo_connect.types.control_plane_attribute_filter._serialize_json(
                 value["attribute_filter"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: EvaluationSearchFilter) -> dict:
         import capo_connect.types.contact_evaluation_attribute_filter
 
         out["ContactEvaluationAttributeFilter"] = (
-            capo_connect.types.contact_evaluation_attribute_filter.serialize_json(
+            capo_connect.types.contact_evaluation_attribute_filter._serialize_json(
                 value["contact_evaluation_attribute_filter"]
             )
         )

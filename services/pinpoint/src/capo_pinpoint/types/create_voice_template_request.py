@@ -18,13 +18,13 @@ class CreateVoiceTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVoiceTemplateRequest) -> dict:
+def _serialize_json(value: CreateVoiceTemplateRequest) -> dict:
     out: dict = {}
     if "voice_template_request" in value:
         import capo_pinpoint.types.voice_template_request
 
         out["VoiceTemplateRequest"] = (
-            capo_pinpoint.types.voice_template_request.serialize_json(
+            capo_pinpoint.types.voice_template_request._serialize_json(
                 value["voice_template_request"]
             )
         )

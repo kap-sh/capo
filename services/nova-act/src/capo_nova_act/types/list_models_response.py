@@ -24,12 +24,12 @@ class ListModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListModelsResponse:
+def _deserialize_json(data: dict) -> ListModelsResponse:
     out: ListModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("modelSummaries") is not None:
         import capo_nova_act.types.model_summaries
 
-        out["model_summaries"] = capo_nova_act.types.model_summaries.deserialize_json(
+        out["model_summaries"] = capo_nova_act.types.model_summaries._deserialize_json(
             data["modelSummaries"]
         )
     else:
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ListModelsResponse:
     if data.get("modelAliases") is not None:
         import capo_nova_act.types.model_aliases
 
-        out["model_aliases"] = capo_nova_act.types.model_aliases.deserialize_json(
+        out["model_aliases"] = capo_nova_act.types.model_aliases._deserialize_json(
             data["modelAliases"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ListModelsResponse:
         import capo_nova_act.types.compatibility_information
 
         out["compatibility_information"] = (
-            capo_nova_act.types.compatibility_information.deserialize_json(
+            capo_nova_act.types.compatibility_information._deserialize_json(
                 data["compatibilityInformation"]
             )
         )

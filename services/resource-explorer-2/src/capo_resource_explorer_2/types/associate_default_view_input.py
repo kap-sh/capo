@@ -9,7 +9,7 @@ class AssociateDefaultViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateDefaultViewInput) -> dict:
+def _serialize_json(value: AssociateDefaultViewInput) -> dict:
     out: dict = {}
     out["ViewArn"] = value["view_arn"]
     return out

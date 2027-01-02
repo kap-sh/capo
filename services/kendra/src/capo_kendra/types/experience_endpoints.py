@@ -11,12 +11,14 @@ ExperienceEndpoints: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExperienceEndpoints:
+def _deserialize_aws_json_1_1(data: list) -> ExperienceEndpoints:
     import capo_kendra.types.experience_endpoint
 
     out: ExperienceEndpoints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kendra.types.experience_endpoint.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_kendra.types.experience_endpoint._deserialize_aws_json_1_1(item)
+        )
     return out

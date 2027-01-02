@@ -23,7 +23,7 @@ class Region(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Region:
+def _deserialize_ec2_query(el: Element) -> Region:
     out: Region = {}  # type: ignore[typeddict-item]
     child_opt_in_status = el.find("optInStatus")
     if child_opt_in_status is not None:
@@ -32,7 +32,7 @@ def deserialize_ec2_query(el: Element) -> Region:
     if child_geography is not None:
         import capo_ec2.types.region_geography_list
 
-        out["geography"] = capo_ec2.types.region_geography_list.deserialize_ec2_query(
+        out["geography"] = capo_ec2.types.region_geography_list._deserialize_ec2_query(
             child_geography
         )
     child_region_name = el.find("regionName")

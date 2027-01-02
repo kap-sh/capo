@@ -14,7 +14,7 @@ class DeleteWorkloadIdentityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteWorkloadIdentityProviderRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

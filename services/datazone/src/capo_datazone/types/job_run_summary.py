@@ -40,7 +40,7 @@ class JobRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobRunSummary:
+def _deserialize_json(data: dict) -> JobRunSummary:
     out: JobRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -49,43 +49,47 @@ def deserialize_json(data: dict) -> JobRunSummary:
     if data.get("jobType") is not None:
         import capo_datazone.types.job_type
 
-        out["job_type"] = capo_datazone.types.job_type.deserialize_json(data["jobType"])
+        out["job_type"] = capo_datazone.types.job_type._deserialize_json(
+            data["jobType"]
+        )
     if data.get("runId") is not None:
         out["run_id"] = data["runId"]
     if data.get("runMode") is not None:
         import capo_datazone.types.job_run_mode
 
-        out["run_mode"] = capo_datazone.types.job_run_mode.deserialize_json(
+        out["run_mode"] = capo_datazone.types.job_run_mode._deserialize_json(
             data["runMode"]
         )
     if data.get("status") is not None:
         import capo_datazone.types.job_run_status
 
-        out["status"] = capo_datazone.types.job_run_status.deserialize_json(
+        out["status"] = capo_datazone.types.job_run_status._deserialize_json(
             data["status"]
         )
     if data.get("error") is not None:
         import capo_datazone.types.job_run_error
 
-        out["error"] = capo_datazone.types.job_run_error.deserialize_json(data["error"])
+        out["error"] = capo_datazone.types.job_run_error._deserialize_json(
+            data["error"]
+        )
     if data.get("createdBy") is not None:
         out["created_by"] = data["createdBy"]
     if data.get("createdAt") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["created_at"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("startTime") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["start_time"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["start_time"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["end_time"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["endTime"]
         )
     return out

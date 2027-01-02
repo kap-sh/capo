@@ -34,7 +34,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.list_hosts_output.ListHostsOutput:
     out: capo_codeconnections.types.list_hosts_output.ListHostsOutput = (
-        capo_codeconnections.types.list_hosts_output.deserialize_cbor(
+        capo_codeconnections.types.list_hosts_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -45,7 +45,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.list_hosts_output.ListHostsOutput:
     out: capo_codeconnections.types.list_hosts_output.ListHostsOutput = (
-        capo_codeconnections.types.list_hosts_output.deserialize_cbor(
+        capo_codeconnections.types.list_hosts_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -101,7 +101,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codeconnections.types.list_hosts_input.serialize_cbor(input_)
+        capo_codeconnections.types.list_hosts_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

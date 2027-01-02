@@ -17,7 +17,7 @@ class AssetModelPropertyPathSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetModelPropertyPathSegment) -> dict:
+def _serialize_json(value: AssetModelPropertyPathSegment) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -26,7 +26,7 @@ def serialize_json(value: AssetModelPropertyPathSegment) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AssetModelPropertyPathSegment:
+def _deserialize_json(data: dict) -> AssetModelPropertyPathSegment:
     out: AssetModelPropertyPathSegment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

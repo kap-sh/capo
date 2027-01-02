@@ -11,7 +11,7 @@ AzureManagementGroupSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AzureManagementGroupSummaries:
+def _deserialize_json(data: list) -> AzureManagementGroupSummaries:
     import capo_observabilityadmin.types.azure_management_group_summary
 
     out: AzureManagementGroupSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AzureManagementGroupSummaries:
         if item is None:
             continue
         out.append(
-            capo_observabilityadmin.types.azure_management_group_summary.deserialize_json(
+            capo_observabilityadmin.types.azure_management_group_summary._deserialize_json(
                 item
             )
         )

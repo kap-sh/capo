@@ -9,13 +9,13 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LoggingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: LoggingConfiguration) -> dict:
     out: dict = {}
     out["LogGroupName"] = value["log_group_name"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogGroupName") is not None:
         out["log_group_name"] = data["LogGroupName"]

@@ -9,9 +9,9 @@ HealthCheckProtocol: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HealthCheckProtocol) -> str:
+def _serialize_aws_json_1_0(value: HealthCheckProtocol) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> HealthCheckProtocol:
+def _deserialize_aws_json_1_0(data: str) -> HealthCheckProtocol:
     return cast(HealthCheckProtocol, data)

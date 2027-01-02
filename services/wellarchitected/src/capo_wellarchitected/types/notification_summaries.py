@@ -11,7 +11,7 @@ NotificationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotificationSummaries:
+def _deserialize_json(data: list) -> NotificationSummaries:
     import capo_wellarchitected.types.notification_summary
 
     out: NotificationSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> NotificationSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.notification_summary.deserialize_json(item)
+            capo_wellarchitected.types.notification_summary._deserialize_json(item)
         )
     return out

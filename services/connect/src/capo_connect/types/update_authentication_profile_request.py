@@ -49,7 +49,7 @@ class UpdateAuthenticationProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAuthenticationProfileRequest) -> dict:
+def _serialize_json(value: UpdateAuthenticationProfileRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -58,13 +58,13 @@ def serialize_json(value: UpdateAuthenticationProfileRequest) -> dict:
     if "allowed_ips" in value:
         import capo_connect.types.ip_cidr_list
 
-        out["AllowedIps"] = capo_connect.types.ip_cidr_list.serialize_json(
+        out["AllowedIps"] = capo_connect.types.ip_cidr_list._serialize_json(
             value["allowed_ips"]
         )
     if "blocked_ips" in value:
         import capo_connect.types.ip_cidr_list
 
-        out["BlockedIps"] = capo_connect.types.ip_cidr_list.serialize_json(
+        out["BlockedIps"] = capo_connect.types.ip_cidr_list._serialize_json(
             value["blocked_ips"]
         )
     if "periodic_session_duration" in value:

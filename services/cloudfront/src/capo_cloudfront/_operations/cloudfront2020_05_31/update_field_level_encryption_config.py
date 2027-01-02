@@ -56,47 +56,47 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "IllegalUpdate":
-            raise capo_cloudfront.errors.illegal_update.IllegalUpdate.from_xml(
+            raise capo_cloudfront.errors.illegal_update.IllegalUpdate._from_xml(
                 error_el, message, response=response
             )
         case "InconsistentQuantities":
-            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities.from_xml(
+            raise capo_cloudfront.errors.inconsistent_quantities.InconsistentQuantities._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchFieldLevelEncryptionConfig":
-            raise capo_cloudfront.errors.no_such_field_level_encryption_config.NoSuchFieldLevelEncryptionConfig.from_xml(
+            raise capo_cloudfront.errors.no_such_field_level_encryption_config.NoSuchFieldLevelEncryptionConfig._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchFieldLevelEncryptionProfile":
-            raise capo_cloudfront.errors.no_such_field_level_encryption_profile.NoSuchFieldLevelEncryptionProfile.from_xml(
+            raise capo_cloudfront.errors.no_such_field_level_encryption_profile.NoSuchFieldLevelEncryptionProfile._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case "QueryArgProfileEmpty":
-            raise capo_cloudfront.errors.query_arg_profile_empty.QueryArgProfileEmpty.from_xml(
+            raise capo_cloudfront.errors.query_arg_profile_empty.QueryArgProfileEmpty._from_xml(
                 error_el, message, response=response
             )
         case "TooManyFieldLevelEncryptionContentTypeProfiles":
-            raise capo_cloudfront.errors.too_many_field_level_encryption_content_type_profiles.TooManyFieldLevelEncryptionContentTypeProfiles.from_xml(
+            raise capo_cloudfront.errors.too_many_field_level_encryption_content_type_profiles.TooManyFieldLevelEncryptionContentTypeProfiles._from_xml(
                 error_el, message, response=response
             )
         case "TooManyFieldLevelEncryptionQueryArgProfiles":
-            raise capo_cloudfront.errors.too_many_field_level_encryption_query_arg_profiles.TooManyFieldLevelEncryptionQueryArgProfiles.from_xml(
+            raise capo_cloudfront.errors.too_many_field_level_encryption_query_arg_profiles.TooManyFieldLevelEncryptionQueryArgProfiles._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -110,7 +110,7 @@ def handle_response(
     out: capo_cloudfront.types.update_field_level_encryption_config_result.UpdateFieldLevelEncryptionConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["field_level_encryption"] = (
-            capo_cloudfront.types.field_level_encryption.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -126,7 +126,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.update_field_level_encryption_config_result.UpdateFieldLevelEncryptionConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["field_level_encryption"] = (
-            capo_cloudfront.types.field_level_encryption.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -182,7 +182,7 @@ def build_request(
     if "if_match" in input_:
         headers["If-Match"] = input_["if_match"]
     payload_root = Element("_")
-    capo_cloudfront.types.field_level_encryption_config.serialize_xml(
+    capo_cloudfront.types.field_level_encryption_config._serialize_xml(
         input_["field_level_encryption_config"],
         payload_root,
         "FieldLevelEncryptionConfig",

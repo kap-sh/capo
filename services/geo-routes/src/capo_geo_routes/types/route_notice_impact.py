@@ -9,5 +9,5 @@ RouteNoticeImpact: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteNoticeImpact:
+def _deserialize_json(data: str) -> RouteNoticeImpact:
     return cast(RouteNoticeImpact, data)

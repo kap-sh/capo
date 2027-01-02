@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_amplifyuibuilder.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_amplifyuibuilder.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_amplifyuibuilder.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_amplifyuibuilder.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     payload = response.read()
     out: capo_amplifyuibuilder.types.update_theme_response.UpdateThemeResponse = {}  # type: ignore[typeddict-item]
     if payload:
-        out["entity"] = capo_amplifyuibuilder.types.theme.deserialize_json(
+        out["entity"] = capo_amplifyuibuilder.types.theme._deserialize_json(
             json.loads(payload)
         )
     return out
@@ -70,7 +70,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_amplifyuibuilder.types.update_theme_response.UpdateThemeResponse = {}  # type: ignore[typeddict-item]
     if payload:
-        out["entity"] = capo_amplifyuibuilder.types.theme.deserialize_json(
+        out["entity"] = capo_amplifyuibuilder.types.theme._deserialize_json(
             json.loads(payload)
         )
     return out
@@ -128,7 +128,7 @@ def build_request(
         params.append(("clientToken", input_["client_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_amplifyuibuilder.types.update_theme_data.serialize_json(
+        capo_amplifyuibuilder.types.update_theme_data._serialize_json(
             input_["updated_theme"]
         ),
         allow_nan=False,

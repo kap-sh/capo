@@ -57,7 +57,7 @@ class RouteAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteAnalysis:
+def _deserialize_json(data: dict) -> RouteAnalysis:
     out: RouteAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:
         out["global_network_id"] = data["GlobalNetworkId"]
@@ -68,14 +68,14 @@ def deserialize_json(data: dict) -> RouteAnalysis:
     if data.get("StartTimestamp") is not None:
         import capo_networkmanager.types.date_time
 
-        out["start_timestamp"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["start_timestamp"] = capo_networkmanager.types.date_time._deserialize_json(
             data["StartTimestamp"]
         )
     if data.get("Status") is not None:
         import capo_networkmanager.types.route_analysis_status
 
         out["status"] = (
-            capo_networkmanager.types.route_analysis_status.deserialize_json(
+            capo_networkmanager.types.route_analysis_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> RouteAnalysis:
         import capo_networkmanager.types.route_analysis_endpoint_options
 
         out["source"] = (
-            capo_networkmanager.types.route_analysis_endpoint_options.deserialize_json(
+            capo_networkmanager.types.route_analysis_endpoint_options._deserialize_json(
                 data["Source"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RouteAnalysis:
         import capo_networkmanager.types.route_analysis_endpoint_options
 
         out["destination"] = (
-            capo_networkmanager.types.route_analysis_endpoint_options.deserialize_json(
+            capo_networkmanager.types.route_analysis_endpoint_options._deserialize_json(
                 data["Destination"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> RouteAnalysis:
         import capo_networkmanager.types.route_analysis_path
 
         out["forward_path"] = (
-            capo_networkmanager.types.route_analysis_path.deserialize_json(
+            capo_networkmanager.types.route_analysis_path._deserialize_json(
                 data["ForwardPath"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> RouteAnalysis:
         import capo_networkmanager.types.route_analysis_path
 
         out["return_path"] = (
-            capo_networkmanager.types.route_analysis_path.deserialize_json(
+            capo_networkmanager.types.route_analysis_path._deserialize_json(
                 data["ReturnPath"]
             )
         )

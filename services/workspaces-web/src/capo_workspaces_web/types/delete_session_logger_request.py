@@ -14,6 +14,6 @@ class DeleteSessionLoggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSessionLoggerRequest) -> dict:
+def _serialize_json(value: DeleteSessionLoggerRequest) -> dict:
     out: dict = {}
     return out

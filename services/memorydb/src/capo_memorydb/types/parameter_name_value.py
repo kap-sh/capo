@@ -16,7 +16,7 @@ class ParameterNameValue(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterNameValue) -> dict:
+def _serialize_aws_json_1_1(value: ParameterNameValue) -> dict:
     out: dict = {}
     if "parameter_name" in value:
         out["ParameterName"] = value["parameter_name"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ParameterNameValue) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ParameterNameValue) -> dict:
+def _serialize_cbor(value: ParameterNameValue) -> dict:
     out: dict = {}
     if "parameter_name" in value:
         out["ParameterName"] = value["parameter_name"]

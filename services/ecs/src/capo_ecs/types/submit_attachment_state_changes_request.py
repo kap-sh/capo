@@ -17,13 +17,15 @@ class SubmitAttachmentStateChangesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubmitAttachmentStateChangesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SubmitAttachmentStateChangesRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
     import capo_ecs.types.attachment_state_changes
 
-    out["attachments"] = capo_ecs.types.attachment_state_changes.serialize_aws_json_1_1(
-        value["attachments"]
+    out["attachments"] = (
+        capo_ecs.types.attachment_state_changes._serialize_aws_json_1_1(
+            value["attachments"]
+        )
     )
     return out

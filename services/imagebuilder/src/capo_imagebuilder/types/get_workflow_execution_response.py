@@ -61,7 +61,7 @@ class GetWorkflowExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkflowExecutionResponse:
+def _deserialize_json(data: dict) -> GetWorkflowExecutionResponse:
     out: GetWorkflowExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("requestId") is not None:
         out["request_id"] = data["requestId"]
@@ -74,14 +74,14 @@ def deserialize_json(data: dict) -> GetWorkflowExecutionResponse:
     if data.get("type") is not None:
         import capo_imagebuilder.types.workflow_type
 
-        out["type"] = capo_imagebuilder.types.workflow_type.deserialize_json(
+        out["type"] = capo_imagebuilder.types.workflow_type._deserialize_json(
             data["type"]
         )
     if data.get("status") is not None:
         import capo_imagebuilder.types.workflow_execution_status
 
         out["status"] = (
-            capo_imagebuilder.types.workflow_execution_status.deserialize_json(
+            capo_imagebuilder.types.workflow_execution_status._deserialize_json(
                 data["status"]
             )
         )

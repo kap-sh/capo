@@ -19,13 +19,13 @@ class ListCandidatesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCandidatesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCandidatesResponse:
     out: ListCandidatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_sagemaker.types.leaderboard_candidate_summary_list
 
         out["items"] = (
-            capo_sagemaker.types.leaderboard_candidate_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_summary_list._deserialize_aws_json_1_1(
                 data["Items"]
             )
         )

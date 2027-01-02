@@ -40,19 +40,19 @@ class DescribeBudgetSpendResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendResponse:
     out: DescribeBudgetSpendResponse = {}  # type: ignore[typeddict-item]
     if data.get("BudgetLimit") is not None:
         import capo_budgets.types.spend
 
-        out["budget_limit"] = capo_budgets.types.spend.deserialize_aws_json_1_1(
+        out["budget_limit"] = capo_budgets.types.spend._deserialize_aws_json_1_1(
             data["BudgetLimit"]
         )
     if data.get("BudgetLimitDimensions") is not None:
         import capo_budgets.types.budget_limit_dimensions
 
         out["budget_limit_dimensions"] = (
-            capo_budgets.types.budget_limit_dimensions.deserialize_aws_json_1_1(
+            capo_budgets.types.budget_limit_dimensions._deserialize_aws_json_1_1(
                 data["BudgetLimitDimensions"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendResponse:
         import capo_budgets.types.group_definitions
 
         out["group_definitions"] = (
-            capo_budgets.types.group_definitions.deserialize_aws_json_1_1(
+            capo_budgets.types.group_definitions._deserialize_aws_json_1_1(
                 data["GroupDefinitions"]
             )
         )
@@ -68,21 +68,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendResponse:
         import capo_budgets.types.spend_group_list
 
         out["spend_by_group"] = (
-            capo_budgets.types.spend_group_list.deserialize_aws_json_1_1(
+            capo_budgets.types.spend_group_list._deserialize_aws_json_1_1(
                 data["SpendByGroup"]
             )
         )
     if data.get("TimePeriod") is not None:
         import capo_budgets.types.time_period
 
-        out["time_period"] = capo_budgets.types.time_period.deserialize_aws_json_1_1(
+        out["time_period"] = capo_budgets.types.time_period._deserialize_aws_json_1_1(
             data["TimePeriod"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_budgets.types.generic_timestamp
 
         out["last_updated_time"] = (
-            capo_budgets.types.generic_timestamp.deserialize_aws_json_1_1(
+            capo_budgets.types.generic_timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
@@ -91,12 +91,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetSpendResponse:
     return out
 
 
-def redact_sensitive(value: DescribeBudgetSpendResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeBudgetSpendResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spend_by_group" in value:
         import capo_budgets.types.spend_group_list
 
-        out["spend_by_group"] = capo_budgets.types.spend_group_list.redact_sensitive(
+        out["spend_by_group"] = capo_budgets.types.spend_group_list._redact_sensitive(
             value["spend_by_group"]
         )
     if "next_token" in value:

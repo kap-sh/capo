@@ -36,7 +36,7 @@ class GetBusinessPlanSubmissionTaskResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSubmissionTaskResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSubmissionTaskResponse:
     out: GetBusinessPlanSubmissionTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSubmissionTaskRespons
         import capo_partnercentral_account.types.business_plan_submission_task_status
 
         out["status"] = (
-            capo_partnercentral_account.types.business_plan_submission_task_status.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_submission_task_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSubmissionTaskRespons
         import capo_partnercentral_account.types.date_time
 
         out["started_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["StartedAt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSubmissionTaskRespons
         import capo_partnercentral_account.types.date_time
 
         out["ended_at"] = (
-            capo_partnercentral_account.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.date_time._deserialize_aws_json_1_0(
                 data["EndedAt"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetBusinessPlanSubmissionTaskRespons
         import capo_partnercentral_account.types.business_plan_error_detail_list
 
         out["error_detail_list"] = (
-            capo_partnercentral_account.types.business_plan_error_detail_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_error_detail_list._deserialize_aws_json_1_0(
                 data["ErrorDetailList"]
             )
         )

@@ -22,12 +22,12 @@ class DeleteModelVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteModelVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteModelVersionRequest) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     import capo_frauddetector.types.model_type_enum
 
-    out["modelType"] = capo_frauddetector.types.model_type_enum.serialize_aws_json_1_1(
+    out["modelType"] = capo_frauddetector.types.model_type_enum._serialize_aws_json_1_1(
         value["model_type"]
     )
     out["modelVersionNumber"] = value["model_version_number"]

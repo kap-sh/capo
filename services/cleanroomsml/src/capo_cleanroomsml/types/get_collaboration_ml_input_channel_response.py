@@ -65,7 +65,7 @@ class GetCollaborationMLInputChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
+def _deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
     out: GetCollaborationMLInputChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("membershipIdentifier") is not None:
         out["membership_identifier"] = data["membershipIdentifier"]
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
         import capo_cleanroomsml.types.configured_model_algorithm_association_arn_list
 
         out["configured_model_algorithm_associations"] = (
-            capo_cleanroomsml.types.configured_model_algorithm_association_arn_list.deserialize_json(
+            capo_cleanroomsml.types.configured_model_algorithm_association_arn_list._deserialize_json(
                 data["configuredModelAlgorithmAssociations"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
         import capo_cleanroomsml.types.ml_input_channel_status
 
         out["status"] = (
-            capo_cleanroomsml.types.ml_input_channel_status.deserialize_json(
+            capo_cleanroomsml.types.ml_input_channel_status._deserialize_json(
                 data["status"]
             )
         )
@@ -110,8 +110,10 @@ def deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("retentionInDays") is not None:
         out["retention_in_days"] = data["retentionInDays"]
@@ -123,7 +125,7 @@ def deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
         import capo_cleanroomsml.types.privacy_budgets
 
         out["privacy_budgets"] = (
-            capo_cleanroomsml.types.privacy_budgets.deserialize_json(
+            capo_cleanroomsml.types.privacy_budgets._deserialize_json(
                 data["privacyBudgets"]
             )
         )
@@ -133,7 +135,7 @@ def deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
         import capo_cleanroomsml.types.synthetic_data_configuration
 
         out["synthetic_data_configuration"] = (
-            capo_cleanroomsml.types.synthetic_data_configuration.deserialize_json(
+            capo_cleanroomsml.types.synthetic_data_configuration._deserialize_json(
                 data["syntheticDataConfiguration"]
             )
         )
@@ -141,7 +143,7 @@ def deserialize_json(data: dict) -> GetCollaborationMLInputChannelResponse:
         import capo_cleanroomsml.types.payer_configuration
 
         out["payer_configuration"] = (
-            capo_cleanroomsml.types.payer_configuration.deserialize_json(
+            capo_cleanroomsml.types.payer_configuration._deserialize_json(
                 data["payerConfiguration"]
             )
         )

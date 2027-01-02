@@ -16,6 +16,6 @@ class StopQueryWorkloadInsightsTopContributorsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopQueryWorkloadInsightsTopContributorsInput) -> dict:
+def _serialize_json(value: StopQueryWorkloadInsightsTopContributorsInput) -> dict:
     out: dict = {}
     return out

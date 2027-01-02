@@ -21,13 +21,13 @@ class AggregatorFilterServicePrincipal(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatorFilterServicePrincipal) -> dict:
+def _serialize_aws_json_1_1(value: AggregatorFilterServicePrincipal) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_config_service.types.aggregator_filter_type
 
         out["Type"] = (
-            capo_config_service.types.aggregator_filter_type.serialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: AggregatorFilterServicePrincipal) -> dict:
         import capo_config_service.types.service_principal_value_list
 
         out["Value"] = (
-            capo_config_service.types.service_principal_value_list.serialize_aws_json_1_1(
+            capo_config_service.types.service_principal_value_list._serialize_aws_json_1_1(
                 value["value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AggregatorFilterServicePrincipal:
+def _deserialize_aws_json_1_1(data: dict) -> AggregatorFilterServicePrincipal:
     out: AggregatorFilterServicePrincipal = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_config_service.types.aggregator_filter_type
 
         out["type"] = (
-            capo_config_service.types.aggregator_filter_type.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregatorFilterServicePrincipal:
         import capo_config_service.types.service_principal_value_list
 
         out["value"] = (
-            capo_config_service.types.service_principal_value_list.deserialize_aws_json_1_1(
+            capo_config_service.types.service_principal_value_list._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

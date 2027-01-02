@@ -16,12 +16,12 @@ class CreateEventOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEventOutput:
+def _deserialize_json(data: dict) -> CreateEventOutput:
     out: CreateEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:
         import capo_bedrock_agentcore.types.event
 
-        out["event"] = capo_bedrock_agentcore.types.event.deserialize_json(
+        out["event"] = capo_bedrock_agentcore.types.event._deserialize_json(
             data["event"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> CreateEventOutput:
     return out
 
 
-def redact_sensitive(value: CreateEventOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEventOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "event" in value:
         import capo_bedrock_agentcore.types.event
 
-        out["event"] = capo_bedrock_agentcore.types.event.redact_sensitive(
+        out["event"] = capo_bedrock_agentcore.types.event._redact_sensitive(
             value["event"]
         )
     return out

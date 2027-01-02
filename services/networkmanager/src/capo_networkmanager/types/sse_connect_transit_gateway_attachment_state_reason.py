@@ -21,13 +21,13 @@ class SseConnectTransitGatewayAttachmentStateReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SseConnectTransitGatewayAttachmentStateReason:
+def _deserialize_json(data: dict) -> SseConnectTransitGatewayAttachmentStateReason:
     out: SseConnectTransitGatewayAttachmentStateReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason_code
 
         out["code"] = (
-            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason_code.deserialize_json(
+            capo_networkmanager.types.sse_connect_transit_gateway_attachment_state_reason_code._deserialize_json(
                 data["Code"]
             )
         )

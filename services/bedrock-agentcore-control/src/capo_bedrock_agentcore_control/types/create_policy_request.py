@@ -42,13 +42,13 @@ class CreatePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePolicyRequest) -> dict:
+def _serialize_json(value: CreatePolicyRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agentcore_control.types.policy_definition
 
     out["definition"] = (
-        capo_bedrock_agentcore_control.types.policy_definition.serialize_json(
+        capo_bedrock_agentcore_control.types.policy_definition._serialize_json(
             value["definition"]
         )
     )
@@ -58,7 +58,7 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
         import capo_bedrock_agentcore_control.types.policy_validation_mode
 
         out["validationMode"] = (
-            capo_bedrock_agentcore_control.types.policy_validation_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.policy_validation_mode._serialize_json(
                 value["validation_mode"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
         import capo_bedrock_agentcore_control.types.enforcement_mode
 
         out["enforcementMode"] = (
-            capo_bedrock_agentcore_control.types.enforcement_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.enforcement_mode._serialize_json(
                 value["enforcement_mode"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreatePolicyRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreatePolicyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePolicyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

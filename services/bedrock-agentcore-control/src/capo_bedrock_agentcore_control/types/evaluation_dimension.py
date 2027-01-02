@@ -20,21 +20,21 @@ class EvaluationDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationDimension) -> dict:
+def _serialize_json(value: EvaluationDimension) -> dict:
     out: dict = {}
     out["dimensionName"] = value["dimension_name"]
     out["dimensionInstruction"] = value["dimension_instruction"]
     import capo_bedrock_agentcore_control.types.dimension_rating_scale
 
     out["dimensionRatingScale"] = (
-        capo_bedrock_agentcore_control.types.dimension_rating_scale.serialize_json(
+        capo_bedrock_agentcore_control.types.dimension_rating_scale._serialize_json(
             value["dimension_rating_scale"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationDimension:
+def _deserialize_json(data: dict) -> EvaluationDimension:
     out: EvaluationDimension = {}  # type: ignore[typeddict-item]
     if data.get("dimensionName") is not None:
         out["dimension_name"] = data["dimensionName"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> EvaluationDimension:
         import capo_bedrock_agentcore_control.types.dimension_rating_scale
 
         out["dimension_rating_scale"] = (
-            capo_bedrock_agentcore_control.types.dimension_rating_scale.deserialize_json(
+            capo_bedrock_agentcore_control.types.dimension_rating_scale._deserialize_json(
                 data["dimensionRatingScale"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> EvaluationDimension:
     return out
 
 
-def redact_sensitive(value: EvaluationDimension) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluationDimension) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dimension_instruction" in value:
         out["dimension_instruction"] = "*** Sensitive Data Redacted ***"

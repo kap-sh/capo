@@ -19,7 +19,7 @@ class CreateS3BucketResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateS3BucketResource) -> dict:
+def _serialize_json(value: CreateS3BucketResource) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["bucketName"] = value["bucket_name"]
@@ -27,14 +27,14 @@ def serialize_json(value: CreateS3BucketResource) -> dict:
         import capo_guardduty.types.malware_protection_plan_object_prefixes_list
 
         out["objectPrefixes"] = (
-            capo_guardduty.types.malware_protection_plan_object_prefixes_list.serialize_json(
+            capo_guardduty.types.malware_protection_plan_object_prefixes_list._serialize_json(
                 value["object_prefixes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CreateS3BucketResource:
+def _deserialize_json(data: dict) -> CreateS3BucketResource:
     out: CreateS3BucketResource = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CreateS3BucketResource:
         import capo_guardduty.types.malware_protection_plan_object_prefixes_list
 
         out["object_prefixes"] = (
-            capo_guardduty.types.malware_protection_plan_object_prefixes_list.deserialize_json(
+            capo_guardduty.types.malware_protection_plan_object_prefixes_list._deserialize_json(
                 data["objectPrefixes"]
             )
         )

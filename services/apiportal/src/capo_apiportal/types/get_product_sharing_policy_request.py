@@ -14,6 +14,6 @@ class GetProductSharingPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProductSharingPolicyRequest) -> dict:
+def _serialize_json(value: GetProductSharingPolicyRequest) -> dict:
     out: dict = {}
     return out

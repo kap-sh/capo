@@ -44,7 +44,7 @@ class DescribeApplicableIndividualAssessmentsMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeApplicableIndividualAssessmentsMessage,
 ) -> dict:
     out: dict = {}
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(
         import capo_database_migration_service.types.migration_type_value
 
         out["MigrationType"] = (
-            capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._serialize_aws_json_1_1(
                 value["migration_type"]
             )
         )

@@ -9,5 +9,5 @@ DataSourceIds: TypeAlias = list["capo_qbusiness.types.data_source_id.DataSourceI
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceIds) -> list:
+def _serialize_json(value: DataSourceIds) -> list:
     return list(value)

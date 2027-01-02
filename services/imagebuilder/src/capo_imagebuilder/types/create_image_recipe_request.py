@@ -59,7 +59,7 @@ class CreateImageRecipeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateImageRecipeRequest) -> dict:
+def _serialize_json(value: CreateImageRecipeRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: CreateImageRecipeRequest) -> dict:
         import capo_imagebuilder.types.component_configuration_list
 
         out["components"] = (
-            capo_imagebuilder.types.component_configuration_list.serialize_json(
+            capo_imagebuilder.types.component_configuration_list._serialize_json(
                 value["components"]
             )
         )
@@ -78,35 +78,35 @@ def serialize_json(value: CreateImageRecipeRequest) -> dict:
         import capo_imagebuilder.types.instance_block_device_mappings
 
         out["blockDeviceMappings"] = (
-            capo_imagebuilder.types.instance_block_device_mappings.serialize_json(
+            capo_imagebuilder.types.instance_block_device_mappings._serialize_json(
                 value["block_device_mappings"]
             )
         )
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     if "working_directory" in value:
         out["workingDirectory"] = value["working_directory"]
     if "additional_instance_configuration" in value:
         import capo_imagebuilder.types.additional_instance_configuration
 
         out["additionalInstanceConfiguration"] = (
-            capo_imagebuilder.types.additional_instance_configuration.serialize_json(
+            capo_imagebuilder.types.additional_instance_configuration._serialize_json(
                 value["additional_instance_configuration"]
             )
         )
     if "ami_tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["amiTags"] = capo_imagebuilder.types.tag_map.serialize_json(
+        out["amiTags"] = capo_imagebuilder.types.tag_map._serialize_json(
             value["ami_tags"]
         )
     if "ami_watermarks" in value:
         import capo_imagebuilder.types.ami_watermarks_list
 
         out["amiWatermarks"] = (
-            capo_imagebuilder.types.ami_watermarks_list.serialize_json(
+            capo_imagebuilder.types.ami_watermarks_list._serialize_json(
                 value["ami_watermarks"]
             )
         )

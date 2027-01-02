@@ -10,9 +10,9 @@ AacLoudnessMeasurementMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacLoudnessMeasurementMode) -> str:
+def _serialize_json(value: AacLoudnessMeasurementMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AacLoudnessMeasurementMode:
+def _deserialize_json(data: str) -> AacLoudnessMeasurementMode:
     return cast(AacLoudnessMeasurementMode, data)

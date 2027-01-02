@@ -18,26 +18,26 @@ class ResourceMetricSelection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceMetricSelection) -> dict:
+def _serialize_aws_json_1_0(value: ResourceMetricSelection) -> dict:
     out: dict = {}
     if "include_metrics" in value:
         import capo_cloudwatch.types.metric_name_list
 
         out["IncludeMetrics"] = (
-            capo_cloudwatch.types.metric_name_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_name_list._serialize_aws_json_1_0(
                 value["include_metrics"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ResourceMetricSelection:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceMetricSelection:
     out: ResourceMetricSelection = {}  # type: ignore[typeddict-item]
     if data.get("IncludeMetrics") is not None:
         import capo_cloudwatch.types.metric_name_list
 
         out["include_metrics"] = (
-            capo_cloudwatch.types.metric_name_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_name_list._deserialize_aws_json_1_0(
                 data["IncludeMetrics"]
             )
         )
@@ -45,26 +45,26 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceMetricSelection:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ResourceMetricSelection, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "include_metrics" in value:
         import capo_cloudwatch.types.metric_name_list
 
-        capo_cloudwatch.types.metric_name_list.serialize_query(
+        capo_cloudwatch.types.metric_name_list._serialize_query(
             value["include_metrics"], pairs, f"{key_prefix}IncludeMetrics"
         )
 
 
-def deserialize_query(el: Element) -> ResourceMetricSelection:
+def _deserialize_query(el: Element) -> ResourceMetricSelection:
     out: ResourceMetricSelection = {}  # type: ignore[typeddict-item]
     child_include_metrics = el.find("IncludeMetrics")
     if child_include_metrics is not None:
         import capo_cloudwatch.types.metric_name_list
 
         out["include_metrics"] = (
-            capo_cloudwatch.types.metric_name_list.deserialize_query(
+            capo_cloudwatch.types.metric_name_list._deserialize_query(
                 child_include_metrics
             )
         )
@@ -72,24 +72,24 @@ def deserialize_query(el: Element) -> ResourceMetricSelection:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceMetricSelection) -> dict:
+def _serialize_cbor(value: ResourceMetricSelection) -> dict:
     out: dict = {}
     if "include_metrics" in value:
         import capo_cloudwatch.types.metric_name_list
 
-        out["IncludeMetrics"] = capo_cloudwatch.types.metric_name_list.serialize_cbor(
+        out["IncludeMetrics"] = capo_cloudwatch.types.metric_name_list._serialize_cbor(
             value["include_metrics"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ResourceMetricSelection:
+def _deserialize_cbor(data: dict) -> ResourceMetricSelection:
     out: ResourceMetricSelection = {}  # type: ignore[typeddict-item]
     if data.get("IncludeMetrics") is not None:
         import capo_cloudwatch.types.metric_name_list
 
         out["include_metrics"] = (
-            capo_cloudwatch.types.metric_name_list.deserialize_cbor(
+            capo_cloudwatch.types.metric_name_list._deserialize_cbor(
                 data["IncludeMetrics"]
             )
         )

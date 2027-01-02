@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDeletionIdException":
-            raise capo_ssm.errors.invalid_deletion_id_exception.InvalidDeletionIdException.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_deletion_id_exception.InvalidDeletionIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextToken":
-            raise capo_ssm.errors.invalid_next_token.InvalidNextToken.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_next_token.InvalidNextToken._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> (
     capo_ssm.types.describe_inventory_deletions_result.DescribeInventoryDeletionsResult
 ):
-    out: capo_ssm.types.describe_inventory_deletions_result.DescribeInventoryDeletionsResult = capo_ssm.types.describe_inventory_deletions_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.describe_inventory_deletions_result.DescribeInventoryDeletionsResult = capo_ssm.types.describe_inventory_deletions_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> (
     capo_ssm.types.describe_inventory_deletions_result.DescribeInventoryDeletionsResult
 ):
-    out: capo_ssm.types.describe_inventory_deletions_result.DescribeInventoryDeletionsResult = capo_ssm.types.describe_inventory_deletions_result.deserialize_aws_json_1_1(
+    out: capo_ssm.types.describe_inventory_deletions_result.DescribeInventoryDeletionsResult = capo_ssm.types.describe_inventory_deletions_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.DescribeInventoryDeletions"
     body: bytes | None = json.dumps(
-        capo_ssm.types.describe_inventory_deletions_request.serialize_aws_json_1_1(
+        capo_ssm.types.describe_inventory_deletions_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

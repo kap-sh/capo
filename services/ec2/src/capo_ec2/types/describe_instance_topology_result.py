@@ -19,13 +19,13 @@ class DescribeInstanceTopologyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeInstanceTopologyResult:
+def _deserialize_ec2_query(el: Element) -> DescribeInstanceTopologyResult:
     out: DescribeInstanceTopologyResult = {}  # type: ignore[typeddict-item]
     child_instances = el.find("instanceSet")
     if child_instances is not None:
         import capo_ec2.types.instance_set
 
-        out["instances"] = capo_ec2.types.instance_set.deserialize_ec2_query(
+        out["instances"] = capo_ec2.types.instance_set._deserialize_ec2_query(
             child_instances
         )
     child_next_token = el.find("nextToken")

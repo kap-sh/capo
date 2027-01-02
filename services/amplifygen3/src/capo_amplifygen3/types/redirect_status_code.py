@@ -11,9 +11,9 @@ RedirectStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedirectStatusCode) -> str:
+def _serialize_json(value: RedirectStatusCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RedirectStatusCode:
+def _deserialize_json(data: str) -> RedirectStatusCode:
     return cast(RedirectStatusCode, data)

@@ -19,13 +19,13 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
+def _serialize_aws_json_1_0(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_pinpoint_sms_voice_v2.types.non_empty_tag_list
 
     out["Tags"] = (
-        capo_pinpoint_sms_voice_v2.types.non_empty_tag_list.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.non_empty_tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     )

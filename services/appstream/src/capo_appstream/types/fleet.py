@@ -93,7 +93,7 @@ class Fleet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Fleet:
+def _deserialize_aws_json_1_1(data: dict) -> Fleet:
     out: Fleet = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -112,14 +112,14 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
     if data.get("FleetType") is not None:
         import capo_appstream.types.fleet_type
 
-        out["fleet_type"] = capo_appstream.types.fleet_type.deserialize_aws_json_1_1(
+        out["fleet_type"] = capo_appstream.types.fleet_type._deserialize_aws_json_1_1(
             data["FleetType"]
         )
     if data.get("ComputeCapacityStatus") is not None:
         import capo_appstream.types.compute_capacity_status
 
         out["compute_capacity_status"] = (
-            capo_appstream.types.compute_capacity_status.deserialize_aws_json_1_1(
+            capo_appstream.types.compute_capacity_status._deserialize_aws_json_1_1(
                 data["ComputeCapacityStatus"]
             )
         )
@@ -130,26 +130,26 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
     if data.get("State") is not None:
         import capo_appstream.types.fleet_state
 
-        out["state"] = capo_appstream.types.fleet_state.deserialize_aws_json_1_1(
+        out["state"] = capo_appstream.types.fleet_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("VpcConfig") is not None:
         import capo_appstream.types.vpc_config
 
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_appstream.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("FleetErrors") is not None:
         import capo_appstream.types.fleet_errors
 
         out["fleet_errors"] = (
-            capo_appstream.types.fleet_errors.deserialize_aws_json_1_1(
+            capo_appstream.types.fleet_errors._deserialize_aws_json_1_1(
                 data["FleetErrors"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_appstream.types.domain_join_info
 
         out["domain_join_info"] = (
-            capo_appstream.types.domain_join_info.deserialize_aws_json_1_1(
+            capo_appstream.types.domain_join_info._deserialize_aws_json_1_1(
                 data["DomainJoinInfo"]
             )
         )
@@ -172,13 +172,13 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
     if data.get("StreamView") is not None:
         import capo_appstream.types.stream_view
 
-        out["stream_view"] = capo_appstream.types.stream_view.deserialize_aws_json_1_1(
+        out["stream_view"] = capo_appstream.types.stream_view._deserialize_aws_json_1_1(
             data["StreamView"]
         )
     if data.get("Platform") is not None:
         import capo_appstream.types.platform_type
 
-        out["platform"] = capo_appstream.types.platform_type.deserialize_aws_json_1_1(
+        out["platform"] = capo_appstream.types.platform_type._deserialize_aws_json_1_1(
             data["Platform"]
         )
     if data.get("MaxConcurrentSessions") is not None:
@@ -187,7 +187,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_appstream.types.usb_device_filter_strings
 
         out["usb_device_filter_strings"] = (
-            capo_appstream.types.usb_device_filter_strings.deserialize_aws_json_1_1(
+            capo_appstream.types.usb_device_filter_strings._deserialize_aws_json_1_1(
                 data["UsbDeviceFilterStrings"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_appstream.types.s3_location
 
         out["session_script_s3_location"] = (
-            capo_appstream.types.s3_location.deserialize_aws_json_1_1(
+            capo_appstream.types.s3_location._deserialize_aws_json_1_1(
                 data["SessionScriptS3Location"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
         import capo_appstream.types.volume_config
 
         out["root_volume_config"] = (
-            capo_appstream.types.volume_config.deserialize_aws_json_1_1(
+            capo_appstream.types.volume_config._deserialize_aws_json_1_1(
                 data["RootVolumeConfig"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_aws_json_1_1(data: dict) -> Fleet:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Fleet:
+def _deserialize_cbor(data: dict) -> Fleet:
     out: Fleet = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -234,14 +234,14 @@ def deserialize_cbor(data: dict) -> Fleet:
     if data.get("FleetType") is not None:
         import capo_appstream.types.fleet_type
 
-        out["fleet_type"] = capo_appstream.types.fleet_type.deserialize_cbor(
+        out["fleet_type"] = capo_appstream.types.fleet_type._deserialize_cbor(
             data["FleetType"]
         )
     if data.get("ComputeCapacityStatus") is not None:
         import capo_appstream.types.compute_capacity_status
 
         out["compute_capacity_status"] = (
-            capo_appstream.types.compute_capacity_status.deserialize_cbor(
+            capo_appstream.types.compute_capacity_status._deserialize_cbor(
                 data["ComputeCapacityStatus"]
             )
         )
@@ -252,23 +252,23 @@ def deserialize_cbor(data: dict) -> Fleet:
     if data.get("State") is not None:
         import capo_appstream.types.fleet_state
 
-        out["state"] = capo_appstream.types.fleet_state.deserialize_cbor(data["State"])
+        out["state"] = capo_appstream.types.fleet_state._deserialize_cbor(data["State"])
     if data.get("VpcConfig") is not None:
         import capo_appstream.types.vpc_config
 
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_appstream.types.vpc_config._deserialize_cbor(
             data["VpcConfig"]
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("FleetErrors") is not None:
         import capo_appstream.types.fleet_errors
 
-        out["fleet_errors"] = capo_appstream.types.fleet_errors.deserialize_cbor(
+        out["fleet_errors"] = capo_appstream.types.fleet_errors._deserialize_cbor(
             data["FleetErrors"]
         )
     if data.get("EnableDefaultInternetAccess") is not None:
@@ -277,7 +277,7 @@ def deserialize_cbor(data: dict) -> Fleet:
         import capo_appstream.types.domain_join_info
 
         out["domain_join_info"] = (
-            capo_appstream.types.domain_join_info.deserialize_cbor(
+            capo_appstream.types.domain_join_info._deserialize_cbor(
                 data["DomainJoinInfo"]
             )
         )
@@ -290,13 +290,13 @@ def deserialize_cbor(data: dict) -> Fleet:
     if data.get("StreamView") is not None:
         import capo_appstream.types.stream_view
 
-        out["stream_view"] = capo_appstream.types.stream_view.deserialize_cbor(
+        out["stream_view"] = capo_appstream.types.stream_view._deserialize_cbor(
             data["StreamView"]
         )
     if data.get("Platform") is not None:
         import capo_appstream.types.platform_type
 
-        out["platform"] = capo_appstream.types.platform_type.deserialize_cbor(
+        out["platform"] = capo_appstream.types.platform_type._deserialize_cbor(
             data["Platform"]
         )
     if data.get("MaxConcurrentSessions") is not None:
@@ -305,7 +305,7 @@ def deserialize_cbor(data: dict) -> Fleet:
         import capo_appstream.types.usb_device_filter_strings
 
         out["usb_device_filter_strings"] = (
-            capo_appstream.types.usb_device_filter_strings.deserialize_cbor(
+            capo_appstream.types.usb_device_filter_strings._deserialize_cbor(
                 data["UsbDeviceFilterStrings"]
             )
         )
@@ -313,7 +313,7 @@ def deserialize_cbor(data: dict) -> Fleet:
         import capo_appstream.types.s3_location
 
         out["session_script_s3_location"] = (
-            capo_appstream.types.s3_location.deserialize_cbor(
+            capo_appstream.types.s3_location._deserialize_cbor(
                 data["SessionScriptS3Location"]
             )
         )
@@ -324,7 +324,9 @@ def deserialize_cbor(data: dict) -> Fleet:
     if data.get("RootVolumeConfig") is not None:
         import capo_appstream.types.volume_config
 
-        out["root_volume_config"] = capo_appstream.types.volume_config.deserialize_cbor(
-            data["RootVolumeConfig"]
+        out["root_volume_config"] = (
+            capo_appstream.types.volume_config._deserialize_cbor(
+                data["RootVolumeConfig"]
+            )
         )
     return out

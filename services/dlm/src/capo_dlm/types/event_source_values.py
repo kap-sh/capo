@@ -6,9 +6,9 @@ EventSourceValues: TypeAlias = Literal["MANAGED_CWE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventSourceValues) -> str:
+def _serialize_json(value: EventSourceValues) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventSourceValues:
+def _deserialize_json(data: str) -> EventSourceValues:
     return cast(EventSourceValues, data)

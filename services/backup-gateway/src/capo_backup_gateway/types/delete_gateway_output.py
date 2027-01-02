@@ -14,7 +14,7 @@ class DeleteGatewayOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteGatewayOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteGatewayOutput:
     out: DeleteGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> DeleteGatewayOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteGatewayOutput:
+def _deserialize_cbor(data: dict) -> DeleteGatewayOutput:
     out: DeleteGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]

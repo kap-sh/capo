@@ -85,13 +85,13 @@ class Statement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Statement) -> dict:
+def _serialize_aws_json_1_1(value: Statement) -> dict:
     out: dict = {}
     if "byte_match_statement" in value:
         import capo_wafv2.types.byte_match_statement
 
         out["ByteMatchStatement"] = (
-            capo_wafv2.types.byte_match_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.byte_match_statement._serialize_aws_json_1_1(
                 value["byte_match_statement"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.sqli_match_statement
 
         out["SqliMatchStatement"] = (
-            capo_wafv2.types.sqli_match_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.sqli_match_statement._serialize_aws_json_1_1(
                 value["sqli_match_statement"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.xss_match_statement
 
         out["XssMatchStatement"] = (
-            capo_wafv2.types.xss_match_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.xss_match_statement._serialize_aws_json_1_1(
                 value["xss_match_statement"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.size_constraint_statement
 
         out["SizeConstraintStatement"] = (
-            capo_wafv2.types.size_constraint_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.size_constraint_statement._serialize_aws_json_1_1(
                 value["size_constraint_statement"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.geo_match_statement
 
         out["GeoMatchStatement"] = (
-            capo_wafv2.types.geo_match_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.geo_match_statement._serialize_aws_json_1_1(
                 value["geo_match_statement"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.rule_group_reference_statement
 
         out["RuleGroupReferenceStatement"] = (
-            capo_wafv2.types.rule_group_reference_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.rule_group_reference_statement._serialize_aws_json_1_1(
                 value["rule_group_reference_statement"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.ip_set_reference_statement
 
         out["IPSetReferenceStatement"] = (
-            capo_wafv2.types.ip_set_reference_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.ip_set_reference_statement._serialize_aws_json_1_1(
                 value["ip_set_reference_statement"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.regex_pattern_set_reference_statement
 
         out["RegexPatternSetReferenceStatement"] = (
-            capo_wafv2.types.regex_pattern_set_reference_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.regex_pattern_set_reference_statement._serialize_aws_json_1_1(
                 value["regex_pattern_set_reference_statement"]
             )
         )
@@ -155,33 +155,33 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.rate_based_statement
 
         out["RateBasedStatement"] = (
-            capo_wafv2.types.rate_based_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.rate_based_statement._serialize_aws_json_1_1(
                 value["rate_based_statement"]
             )
         )
     if "and_statement" in value:
         import capo_wafv2.types.and_statement
 
-        out["AndStatement"] = capo_wafv2.types.and_statement.serialize_aws_json_1_1(
+        out["AndStatement"] = capo_wafv2.types.and_statement._serialize_aws_json_1_1(
             value["and_statement"]
         )
     if "or_statement" in value:
         import capo_wafv2.types.or_statement
 
-        out["OrStatement"] = capo_wafv2.types.or_statement.serialize_aws_json_1_1(
+        out["OrStatement"] = capo_wafv2.types.or_statement._serialize_aws_json_1_1(
             value["or_statement"]
         )
     if "not_statement" in value:
         import capo_wafv2.types.not_statement
 
-        out["NotStatement"] = capo_wafv2.types.not_statement.serialize_aws_json_1_1(
+        out["NotStatement"] = capo_wafv2.types.not_statement._serialize_aws_json_1_1(
             value["not_statement"]
         )
     if "managed_rule_group_statement" in value:
         import capo_wafv2.types.managed_rule_group_statement
 
         out["ManagedRuleGroupStatement"] = (
-            capo_wafv2.types.managed_rule_group_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_group_statement._serialize_aws_json_1_1(
                 value["managed_rule_group_statement"]
             )
         )
@@ -189,7 +189,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.label_match_statement
 
         out["LabelMatchStatement"] = (
-            capo_wafv2.types.label_match_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.label_match_statement._serialize_aws_json_1_1(
                 value["label_match_statement"]
             )
         )
@@ -197,7 +197,7 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.regex_match_statement
 
         out["RegexMatchStatement"] = (
-            capo_wafv2.types.regex_match_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.regex_match_statement._serialize_aws_json_1_1(
                 value["regex_match_statement"]
             )
         )
@@ -205,20 +205,20 @@ def serialize_aws_json_1_1(value: Statement) -> dict:
         import capo_wafv2.types.asn_match_statement
 
         out["AsnMatchStatement"] = (
-            capo_wafv2.types.asn_match_statement.serialize_aws_json_1_1(
+            capo_wafv2.types.asn_match_statement._serialize_aws_json_1_1(
                 value["asn_match_statement"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Statement:
+def _deserialize_aws_json_1_1(data: dict) -> Statement:
     out: Statement = {}  # type: ignore[typeddict-item]
     if data.get("ByteMatchStatement") is not None:
         import capo_wafv2.types.byte_match_statement
 
         out["byte_match_statement"] = (
-            capo_wafv2.types.byte_match_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.byte_match_statement._deserialize_aws_json_1_1(
                 data["ByteMatchStatement"]
             )
         )
@@ -226,7 +226,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.sqli_match_statement
 
         out["sqli_match_statement"] = (
-            capo_wafv2.types.sqli_match_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.sqli_match_statement._deserialize_aws_json_1_1(
                 data["SqliMatchStatement"]
             )
         )
@@ -234,7 +234,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.xss_match_statement
 
         out["xss_match_statement"] = (
-            capo_wafv2.types.xss_match_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.xss_match_statement._deserialize_aws_json_1_1(
                 data["XssMatchStatement"]
             )
         )
@@ -242,7 +242,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.size_constraint_statement
 
         out["size_constraint_statement"] = (
-            capo_wafv2.types.size_constraint_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.size_constraint_statement._deserialize_aws_json_1_1(
                 data["SizeConstraintStatement"]
             )
         )
@@ -250,7 +250,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.geo_match_statement
 
         out["geo_match_statement"] = (
-            capo_wafv2.types.geo_match_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.geo_match_statement._deserialize_aws_json_1_1(
                 data["GeoMatchStatement"]
             )
         )
@@ -258,7 +258,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.rule_group_reference_statement
 
         out["rule_group_reference_statement"] = (
-            capo_wafv2.types.rule_group_reference_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.rule_group_reference_statement._deserialize_aws_json_1_1(
                 data["RuleGroupReferenceStatement"]
             )
         )
@@ -266,7 +266,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.ip_set_reference_statement
 
         out["ip_set_reference_statement"] = (
-            capo_wafv2.types.ip_set_reference_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.ip_set_reference_statement._deserialize_aws_json_1_1(
                 data["IPSetReferenceStatement"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.regex_pattern_set_reference_statement
 
         out["regex_pattern_set_reference_statement"] = (
-            capo_wafv2.types.regex_pattern_set_reference_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.regex_pattern_set_reference_statement._deserialize_aws_json_1_1(
                 data["RegexPatternSetReferenceStatement"]
             )
         )
@@ -282,33 +282,33 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.rate_based_statement
 
         out["rate_based_statement"] = (
-            capo_wafv2.types.rate_based_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.rate_based_statement._deserialize_aws_json_1_1(
                 data["RateBasedStatement"]
             )
         )
     if data.get("AndStatement") is not None:
         import capo_wafv2.types.and_statement
 
-        out["and_statement"] = capo_wafv2.types.and_statement.deserialize_aws_json_1_1(
+        out["and_statement"] = capo_wafv2.types.and_statement._deserialize_aws_json_1_1(
             data["AndStatement"]
         )
     if data.get("OrStatement") is not None:
         import capo_wafv2.types.or_statement
 
-        out["or_statement"] = capo_wafv2.types.or_statement.deserialize_aws_json_1_1(
+        out["or_statement"] = capo_wafv2.types.or_statement._deserialize_aws_json_1_1(
             data["OrStatement"]
         )
     if data.get("NotStatement") is not None:
         import capo_wafv2.types.not_statement
 
-        out["not_statement"] = capo_wafv2.types.not_statement.deserialize_aws_json_1_1(
+        out["not_statement"] = capo_wafv2.types.not_statement._deserialize_aws_json_1_1(
             data["NotStatement"]
         )
     if data.get("ManagedRuleGroupStatement") is not None:
         import capo_wafv2.types.managed_rule_group_statement
 
         out["managed_rule_group_statement"] = (
-            capo_wafv2.types.managed_rule_group_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_group_statement._deserialize_aws_json_1_1(
                 data["ManagedRuleGroupStatement"]
             )
         )
@@ -316,7 +316,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.label_match_statement
 
         out["label_match_statement"] = (
-            capo_wafv2.types.label_match_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.label_match_statement._deserialize_aws_json_1_1(
                 data["LabelMatchStatement"]
             )
         )
@@ -324,7 +324,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.regex_match_statement
 
         out["regex_match_statement"] = (
-            capo_wafv2.types.regex_match_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.regex_match_statement._deserialize_aws_json_1_1(
                 data["RegexMatchStatement"]
             )
         )
@@ -332,7 +332,7 @@ def deserialize_aws_json_1_1(data: dict) -> Statement:
         import capo_wafv2.types.asn_match_statement
 
         out["asn_match_statement"] = (
-            capo_wafv2.types.asn_match_statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.asn_match_statement._deserialize_aws_json_1_1(
                 data["AsnMatchStatement"]
             )
         )

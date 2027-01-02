@@ -16,6 +16,6 @@ class DeletePermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePermissionRequest) -> dict:
+def _serialize_json(value: DeletePermissionRequest) -> dict:
     out: dict = {}
     return out

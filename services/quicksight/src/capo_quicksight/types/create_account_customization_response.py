@@ -31,7 +31,7 @@ class CreateAccountCustomizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAccountCustomizationResponse:
+def _deserialize_json(data: dict) -> CreateAccountCustomizationResponse:
     out: CreateAccountCustomizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreateAccountCustomizationResponse:
         import capo_quicksight.types.account_customization
 
         out["account_customization"] = (
-            capo_quicksight.types.account_customization.deserialize_json(
+            capo_quicksight.types.account_customization._deserialize_json(
                 data["AccountCustomization"]
             )
         )

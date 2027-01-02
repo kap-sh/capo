@@ -40,7 +40,7 @@ class QuotaUtilizationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QuotaUtilizationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> QuotaUtilizationInfo:
     out: QuotaUtilizationInfo = {}  # type: ignore[typeddict-item]
     if data.get("QuotaCode") is not None:
         out["quota_code"] = data["QuotaCode"]

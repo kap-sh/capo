@@ -11,12 +11,12 @@ __listOfDiscovererSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfDiscovererSummary:
+def _deserialize_json(data: list) -> __listOfDiscovererSummary:
     import capo_schemas.types.discoverer_summary
 
     out: __listOfDiscovererSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_schemas.types.discoverer_summary.deserialize_json(item))
+        out.append(capo_schemas.types.discoverer_summary._deserialize_json(item))
     return out

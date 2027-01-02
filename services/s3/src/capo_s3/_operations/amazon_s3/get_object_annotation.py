@@ -49,15 +49,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "NoSuchAnnotation":
-            raise capo_s3.errors.no_such_annotation.NoSuchAnnotation.from_xml(
+            raise capo_s3.errors.no_such_annotation.NoSuchAnnotation._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchBucket":
-            raise capo_s3.errors.no_such_bucket.NoSuchBucket.from_xml(
+            raise capo_s3.errors.no_such_bucket.NoSuchBucket._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchKey":
-            raise capo_s3.errors.no_such_key.NoSuchKey.from_xml(
+            raise capo_s3.errors.no_such_key.NoSuchKey._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -100,21 +100,21 @@ def handle_response(
     if "x-amz-checksum-xxhash128" in response.headers:
         out["checksum_xxhash128"] = response.headers["x-amz-checksum-xxhash128"]
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-replication-status" in response.headers:
-        out["replication_status"] = capo_s3.types.replication_status.from_xml_text(
+        out["replication_status"] = capo_s3.types.replication_status._from_xml_text(
             response.headers["x-amz-replication-status"]
         )
     return out
@@ -156,21 +156,21 @@ async def async_handle_response(
     if "x-amz-checksum-xxhash128" in response.headers:
         out["checksum_xxhash128"] = response.headers["x-amz-checksum-xxhash128"]
     if "x-amz-checksum-type" in response.headers:
-        out["checksum_type"] = capo_s3.types.checksum_type.from_xml_text(
+        out["checksum_type"] = capo_s3.types.checksum_type._from_xml_text(
             response.headers["x-amz-checksum-type"]
         )
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-replication-status" in response.headers:
-        out["replication_status"] = capo_s3.types.replication_status.from_xml_text(
+        out["replication_status"] = capo_s3.types.replication_status._from_xml_text(
             response.headers["x-amz-replication-status"]
         )
     return out
@@ -249,13 +249,13 @@ def build_request(
         params.append(("versionId", input_["version_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     if "checksum_mode" in input_:
-        headers["x-amz-checksum-mode"] = capo_s3.types.checksum_mode.to_xml_text(
+        headers["x-amz-checksum-mode"] = capo_s3.types.checksum_mode._to_xml_text(
             input_["checksum_mode"]
         )
     body: bytes | None = None

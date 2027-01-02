@@ -39,7 +39,7 @@ class ResourceSnapshotSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotSummary:
     out: ResourceSnapshotSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotSummary:
         import capo_partnercentral_selling.types.resource_type
 
         out["resource_type"] = (
-            capo_partnercentral_selling.types.resource_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_type._deserialize_aws_json_1_0(
                 data["ResourceType"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSnapshotSummary:
     return out
 
 
-def redact_sensitive(value: ResourceSnapshotSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ResourceSnapshotSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:
         out["created_by"] = "*** Sensitive Data Redacted ***"

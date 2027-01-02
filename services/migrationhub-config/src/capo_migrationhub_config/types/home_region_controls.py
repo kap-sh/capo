@@ -11,7 +11,7 @@ HomeRegionControls: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> HomeRegionControls:
+def _deserialize_aws_json_1_1(data: list) -> HomeRegionControls:
     import capo_migrationhub_config.types.home_region_control
 
     out: HomeRegionControls = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> HomeRegionControls:
         if item is None:
             continue
         out.append(
-            capo_migrationhub_config.types.home_region_control.deserialize_aws_json_1_1(
+            capo_migrationhub_config.types.home_region_control._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -21,14 +21,14 @@ class ApplicationSnapshotConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSnapshotConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationSnapshotConfigurationUpdate) -> dict:
     out: dict = {}
     out["SnapshotsEnabledUpdate"] = value["snapshots_enabled_update"]
     if "snapshot_mode_update" in value:
         import capo_kinesis_analytics_v2.types.snapshot_mode
 
         out["SnapshotModeUpdate"] = (
-            capo_kinesis_analytics_v2.types.snapshot_mode.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_mode._serialize_aws_json_1_1(
                 value["snapshot_mode_update"]
             )
         )

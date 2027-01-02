@@ -19,18 +19,18 @@ JoinColumn = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JoinColumn) -> dict:
+def _serialize_aws_json_1_1(value: JoinColumn) -> dict:
     out: dict = {}
     out["From"] = value["from"]
     import capo_glue.types.glue_studio_path_list
 
-    out["Keys"] = capo_glue.types.glue_studio_path_list.serialize_aws_json_1_1(
+    out["Keys"] = capo_glue.types.glue_studio_path_list._serialize_aws_json_1_1(
         value["keys"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JoinColumn:
+def _deserialize_aws_json_1_1(data: dict) -> JoinColumn:
     out: JoinColumn = {}  # type: ignore[typeddict-item]
     if data.get("From") is not None:
         out["from"] = data["From"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> JoinColumn:
     if data.get("Keys") is not None:
         import capo_glue.types.glue_studio_path_list
 
-        out["keys"] = capo_glue.types.glue_studio_path_list.deserialize_aws_json_1_1(
+        out["keys"] = capo_glue.types.glue_studio_path_list._deserialize_aws_json_1_1(
             data["Keys"]
         )
     else:

@@ -9,21 +9,21 @@ ActionsList: TypeAlias = list["capo_ssm_incidents.types.action.Action"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionsList) -> list:
+def _serialize_json(value: ActionsList) -> list:
     import capo_ssm_incidents.types.action
 
     out: list = []
     for item in value:
-        out.append(capo_ssm_incidents.types.action.serialize_json(item))
+        out.append(capo_ssm_incidents.types.action._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ActionsList:
+def _deserialize_json(data: list) -> ActionsList:
     import capo_ssm_incidents.types.action
 
     out: ActionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm_incidents.types.action.deserialize_json(item))
+        out.append(capo_ssm_incidents.types.action._deserialize_json(item))
     return out

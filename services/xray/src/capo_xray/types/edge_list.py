@@ -9,12 +9,12 @@ EdgeList: TypeAlias = list["capo_xray.types.edge.Edge"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EdgeList:
+def _deserialize_json(data: list) -> EdgeList:
     import capo_xray.types.edge
 
     out: EdgeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.edge.deserialize_json(item))
+        out.append(capo_xray.types.edge._deserialize_json(item))
     return out

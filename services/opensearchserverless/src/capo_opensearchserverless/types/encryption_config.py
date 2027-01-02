@@ -11,7 +11,7 @@ class EncryptionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionConfig) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionConfig) -> dict:
     out: dict = {}
     if "a_ws_owned_key" in value:
         out["aWSOwnedKey"] = value["a_ws_owned_key"]

@@ -26,13 +26,13 @@ class NotificationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationDetails) -> dict:
+def _serialize_json(value: NotificationDetails) -> dict:
     out: dict = {}
     if "data_update" in value:
         import capo_dataexchange.types.data_update_request_details
 
         out["DataUpdate"] = (
-            capo_dataexchange.types.data_update_request_details.serialize_json(
+            capo_dataexchange.types.data_update_request_details._serialize_json(
                 value["data_update"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: NotificationDetails) -> dict:
         import capo_dataexchange.types.deprecation_request_details
 
         out["Deprecation"] = (
-            capo_dataexchange.types.deprecation_request_details.serialize_json(
+            capo_dataexchange.types.deprecation_request_details._serialize_json(
                 value["deprecation"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: NotificationDetails) -> dict:
         import capo_dataexchange.types.schema_change_request_details
 
         out["SchemaChange"] = (
-            capo_dataexchange.types.schema_change_request_details.serialize_json(
+            capo_dataexchange.types.schema_change_request_details._serialize_json(
                 value["schema_change"]
             )
         )

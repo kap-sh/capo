@@ -40,18 +40,18 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Subscription:
+def _deserialize_aws_json_1_1(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_shield.types.timestamp
 
-        out["start_time"] = capo_shield.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_shield.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_shield.types.timestamp
 
-        out["end_time"] = capo_shield.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_shield.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("TimeCommitmentInSeconds") is not None:
@@ -61,20 +61,20 @@ def deserialize_aws_json_1_1(data: dict) -> Subscription:
     if data.get("AutoRenew") is not None:
         import capo_shield.types.auto_renew
 
-        out["auto_renew"] = capo_shield.types.auto_renew.deserialize_aws_json_1_1(
+        out["auto_renew"] = capo_shield.types.auto_renew._deserialize_aws_json_1_1(
             data["AutoRenew"]
         )
     if data.get("Limits") is not None:
         import capo_shield.types.limits
 
-        out["limits"] = capo_shield.types.limits.deserialize_aws_json_1_1(
+        out["limits"] = capo_shield.types.limits._deserialize_aws_json_1_1(
             data["Limits"]
         )
     if data.get("ProactiveEngagementStatus") is not None:
         import capo_shield.types.proactive_engagement_status
 
         out["proactive_engagement_status"] = (
-            capo_shield.types.proactive_engagement_status.deserialize_aws_json_1_1(
+            capo_shield.types.proactive_engagement_status._deserialize_aws_json_1_1(
                 data["ProactiveEngagementStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> Subscription:
         import capo_shield.types.subscription_limits
 
         out["subscription_limits"] = (
-            capo_shield.types.subscription_limits.deserialize_aws_json_1_1(
+            capo_shield.types.subscription_limits._deserialize_aws_json_1_1(
                 data["SubscriptionLimits"]
             )
         )
@@ -94,18 +94,18 @@ def deserialize_aws_json_1_1(data: dict) -> Subscription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Subscription:
+def _deserialize_cbor(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_shield.types.timestamp
 
-        out["start_time"] = capo_shield.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_shield.types.timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_shield.types.timestamp
 
-        out["end_time"] = capo_shield.types.timestamp.deserialize_cbor(data["EndTime"])
+        out["end_time"] = capo_shield.types.timestamp._deserialize_cbor(data["EndTime"])
     if data.get("TimeCommitmentInSeconds") is not None:
         out["time_commitment_in_seconds"] = data["TimeCommitmentInSeconds"]
     else:
@@ -113,18 +113,18 @@ def deserialize_cbor(data: dict) -> Subscription:
     if data.get("AutoRenew") is not None:
         import capo_shield.types.auto_renew
 
-        out["auto_renew"] = capo_shield.types.auto_renew.deserialize_cbor(
+        out["auto_renew"] = capo_shield.types.auto_renew._deserialize_cbor(
             data["AutoRenew"]
         )
     if data.get("Limits") is not None:
         import capo_shield.types.limits
 
-        out["limits"] = capo_shield.types.limits.deserialize_cbor(data["Limits"])
+        out["limits"] = capo_shield.types.limits._deserialize_cbor(data["Limits"])
     if data.get("ProactiveEngagementStatus") is not None:
         import capo_shield.types.proactive_engagement_status
 
         out["proactive_engagement_status"] = (
-            capo_shield.types.proactive_engagement_status.deserialize_cbor(
+            capo_shield.types.proactive_engagement_status._deserialize_cbor(
                 data["ProactiveEngagementStatus"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_cbor(data: dict) -> Subscription:
         import capo_shield.types.subscription_limits
 
         out["subscription_limits"] = (
-            capo_shield.types.subscription_limits.deserialize_cbor(
+            capo_shield.types.subscription_limits._deserialize_cbor(
                 data["SubscriptionLimits"]
             )
         )

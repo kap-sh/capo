@@ -28,14 +28,14 @@ class SetSubnetsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetSubnetsOutput:
+def _deserialize_query(el: Element) -> SetSubnetsOutput:
     out: SetSubnetsOutput = {}  # type: ignore[typeddict-item]
     child_availability_zones = el.find("AvailabilityZones")
     if child_availability_zones is not None:
         import capo_elastic_load_balancing_v2.types.availability_zones
 
         out["availability_zones"] = (
-            capo_elastic_load_balancing_v2.types.availability_zones.deserialize_query(
+            capo_elastic_load_balancing_v2.types.availability_zones._deserialize_query(
                 child_availability_zones
             )
         )
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> SetSubnetsOutput:
         import capo_elastic_load_balancing_v2.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_elastic_load_balancing_v2.types.ip_address_type.deserialize_query(
+            capo_elastic_load_balancing_v2.types.ip_address_type._deserialize_query(
                 child_ip_address_type
             )
         )
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> SetSubnetsOutput:
         import capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum
 
         out["enable_prefix_for_ipv6_source_nat"] = (
-            capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.enable_prefix_for_ipv6_source_nat_enum._deserialize_query(
                 child_enable_prefix_for_ipv6_source_nat
             )
         )

@@ -21,13 +21,13 @@ class ListDefaultVocabulariesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDefaultVocabulariesResponse:
+def _deserialize_json(data: dict) -> ListDefaultVocabulariesResponse:
     out: ListDefaultVocabulariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DefaultVocabularyList") is not None:
         import capo_connect.types.default_vocabulary_list
 
         out["default_vocabulary_list"] = (
-            capo_connect.types.default_vocabulary_list.deserialize_json(
+            capo_connect.types.default_vocabulary_list._deserialize_json(
                 data["DefaultVocabularyList"]
             )
         )

@@ -11,7 +11,7 @@ SimulationAppList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SimulationAppList:
+def _deserialize_json(data: list) -> SimulationAppList:
     import capo_simspaceweaver.types.simulation_app_metadata
 
     out: SimulationAppList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SimulationAppList:
         if item is None:
             continue
         out.append(
-            capo_simspaceweaver.types.simulation_app_metadata.deserialize_json(item)
+            capo_simspaceweaver.types.simulation_app_metadata._deserialize_json(item)
         )
     return out

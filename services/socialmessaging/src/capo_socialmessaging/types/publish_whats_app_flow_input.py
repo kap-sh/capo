@@ -17,7 +17,7 @@ class PublishWhatsAppFlowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishWhatsAppFlowInput) -> dict:
+def _serialize_json(value: PublishWhatsAppFlowInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["flowId"] = value["flow_id"]

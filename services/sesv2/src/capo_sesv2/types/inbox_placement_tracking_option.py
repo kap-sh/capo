@@ -19,19 +19,19 @@ InboxPlacementTrackingOption = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboxPlacementTrackingOption) -> dict:
+def _serialize_json(value: InboxPlacementTrackingOption) -> dict:
     out: dict = {}
     out["Global"] = value.get("global", False)
     if "tracked_isps" in value:
         import capo_sesv2.types.isp_name_list
 
-        out["TrackedIsps"] = capo_sesv2.types.isp_name_list.serialize_json(
+        out["TrackedIsps"] = capo_sesv2.types.isp_name_list._serialize_json(
             value["tracked_isps"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InboxPlacementTrackingOption:
+def _deserialize_json(data: dict) -> InboxPlacementTrackingOption:
     out: InboxPlacementTrackingOption = {}  # type: ignore[typeddict-item]
     if data.get("Global") is not None:
         out["global"] = data["Global"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> InboxPlacementTrackingOption:
     if data.get("TrackedIsps") is not None:
         import capo_sesv2.types.isp_name_list
 
-        out["tracked_isps"] = capo_sesv2.types.isp_name_list.deserialize_json(
+        out["tracked_isps"] = capo_sesv2.types.isp_name_list._deserialize_json(
             data["TrackedIsps"]
         )
     return out

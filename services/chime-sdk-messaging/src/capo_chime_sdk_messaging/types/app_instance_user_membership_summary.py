@@ -26,13 +26,13 @@ class AppInstanceUserMembershipSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInstanceUserMembershipSummary:
+def _deserialize_json(data: dict) -> AppInstanceUserMembershipSummary:
     out: AppInstanceUserMembershipSummary = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_chime_sdk_messaging.types.channel_membership_type
 
         out["type"] = (
-            capo_chime_sdk_messaging.types.channel_membership_type.deserialize_json(
+            capo_chime_sdk_messaging.types.channel_membership_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AppInstanceUserMembershipSummary:
         import capo_chime_sdk_messaging.types.timestamp
 
         out["read_marker_timestamp"] = (
-            capo_chime_sdk_messaging.types.timestamp.deserialize_json(
+            capo_chime_sdk_messaging.types.timestamp._deserialize_json(
                 data["ReadMarkerTimestamp"]
             )
         )

@@ -13,7 +13,7 @@ class ListFlexComponentsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListFlexComponentsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListFlexComponentsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

@@ -18,7 +18,7 @@ class OptionGroupMembership(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroupMembership:
+def _deserialize_query(el: Element) -> OptionGroupMembership:
     out: OptionGroupMembership = {}  # type: ignore[typeddict-item]
     child_option_group_name = el.find("OptionGroupName")
     if child_option_group_name is not None:

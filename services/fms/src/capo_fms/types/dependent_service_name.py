@@ -11,10 +11,10 @@ DependentServiceName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> DependentServiceName:
+def _deserialize_aws_json_1_1(data: str) -> DependentServiceName:
     return cast(DependentServiceName, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> DependentServiceName:
+def _deserialize_cbor(data: str) -> DependentServiceName:
     return cast(DependentServiceName, data)

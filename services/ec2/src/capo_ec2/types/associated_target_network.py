@@ -21,7 +21,7 @@ class AssociatedTargetNetwork(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociatedTargetNetwork:
+def _deserialize_ec2_query(el: Element) -> AssociatedTargetNetwork:
     out: AssociatedTargetNetwork = {}  # type: ignore[typeddict-item]
     child_network_id = el.find("networkId")
     if child_network_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> AssociatedTargetNetwork:
         import capo_ec2.types.associated_network_type
 
         out["network_type"] = (
-            capo_ec2.types.associated_network_type.deserialize_ec2_query(
+            capo_ec2.types.associated_network_type._deserialize_ec2_query(
                 child_network_type
             )
         )

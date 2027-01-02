@@ -21,7 +21,7 @@ class UpdateInferenceComponentRuntimeConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInferenceComponentRuntimeConfigInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateInferenceComponentRuntimeConfigInput) -> dict:
     out: dict = {}
     if "inference_component_name" in value:
         out["InferenceComponentName"] = value["inference_component_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: UpdateInferenceComponentRuntimeConfigInput) ->
         import capo_sagemaker.types.inference_component_runtime_config
 
         out["DesiredRuntimeConfig"] = (
-            capo_sagemaker.types.inference_component_runtime_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_runtime_config._serialize_aws_json_1_1(
                 value["desired_runtime_config"]
             )
         )

@@ -19,14 +19,14 @@ class KinesisDataStreamData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisDataStreamData) -> dict:
+def _serialize_json(value: KinesisDataStreamData) -> dict:
     out: dict = {}
     out["kinesisRoleArn"] = value["kinesis_role_arn"]
     out["kinesisDataStreamArn"] = value["kinesis_data_stream_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> KinesisDataStreamData:
+def _deserialize_json(data: dict) -> KinesisDataStreamData:
     out: KinesisDataStreamData = {}  # type: ignore[typeddict-item]
     if data.get("kinesisRoleArn") is not None:
         out["kinesis_role_arn"] = data["kinesisRoleArn"]

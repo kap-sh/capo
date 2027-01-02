@@ -33,7 +33,7 @@ class ConnectorOperationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorOperationSummary:
+def _deserialize_json(data: dict) -> ConnectorOperationSummary:
     out: ConnectorOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("connectorOperationArn") is not None:
         out["connector_operation_arn"] = data["connectorOperationArn"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> ConnectorOperationSummary:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
         out["creation_time"] = (
-            capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+            capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
                 data["creationTime"]
             )
         )
     if data.get("endTime") is not None:
         import capo_kafkaconnect.types.__timestamp_iso8601
 
-        out["end_time"] = capo_kafkaconnect.types.__timestamp_iso8601.deserialize_json(
+        out["end_time"] = capo_kafkaconnect.types.__timestamp_iso8601._deserialize_json(
             data["endTime"]
         )
     return out

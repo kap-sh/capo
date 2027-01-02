@@ -33,7 +33,7 @@ class Route53HealthCheckConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Route53HealthCheckConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: Route53HealthCheckConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -46,14 +46,14 @@ def serialize_aws_json_1_0(value: Route53HealthCheckConfiguration) -> dict:
         import capo_arc_region_switch.types.route53_resource_record_set_list
 
         out["recordSets"] = (
-            capo_arc_region_switch.types.route53_resource_record_set_list.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.route53_resource_record_set_list._serialize_aws_json_1_0(
                 value["record_sets"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Route53HealthCheckConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> Route53HealthCheckConfiguration:
     out: Route53HealthCheckConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> Route53HealthCheckConfiguration:
         import capo_arc_region_switch.types.route53_resource_record_set_list
 
         out["record_sets"] = (
-            capo_arc_region_switch.types.route53_resource_record_set_list.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.route53_resource_record_set_list._deserialize_aws_json_1_0(
                 data["recordSets"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> Route53HealthCheckConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Route53HealthCheckConfiguration) -> dict:
+def _serialize_cbor(value: Route53HealthCheckConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -96,14 +96,14 @@ def serialize_cbor(value: Route53HealthCheckConfiguration) -> dict:
         import capo_arc_region_switch.types.route53_resource_record_set_list
 
         out["recordSets"] = (
-            capo_arc_region_switch.types.route53_resource_record_set_list.serialize_cbor(
+            capo_arc_region_switch.types.route53_resource_record_set_list._serialize_cbor(
                 value["record_sets"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Route53HealthCheckConfiguration:
+def _deserialize_cbor(data: dict) -> Route53HealthCheckConfiguration:
     out: Route53HealthCheckConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -125,7 +125,7 @@ def deserialize_cbor(data: dict) -> Route53HealthCheckConfiguration:
         import capo_arc_region_switch.types.route53_resource_record_set_list
 
         out["record_sets"] = (
-            capo_arc_region_switch.types.route53_resource_record_set_list.deserialize_cbor(
+            capo_arc_region_switch.types.route53_resource_record_set_list._deserialize_cbor(
                 data["recordSets"]
             )
         )

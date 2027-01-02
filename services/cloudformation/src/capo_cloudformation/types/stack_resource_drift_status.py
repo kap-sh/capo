@@ -15,19 +15,19 @@ StackResourceDriftStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: StackResourceDriftStatus) -> str:
+def _to_query_text(value: StackResourceDriftStatus) -> str:
     return value
 
 
-def from_query_text(text: str) -> StackResourceDriftStatus:
+def _from_query_text(text: str) -> StackResourceDriftStatus:
     return cast(StackResourceDriftStatus, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: StackResourceDriftStatus, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> StackResourceDriftStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StackResourceDriftStatus:
+    return _from_query_text(el.text or "")

@@ -8,6 +8,6 @@ class PardotMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PardotMetadata:
+def _deserialize_json(data: dict) -> PardotMetadata:
     out: PardotMetadata = {}  # type: ignore[typeddict-item]
     return out

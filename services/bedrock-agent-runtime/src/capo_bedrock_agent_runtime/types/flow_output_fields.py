@@ -11,7 +11,7 @@ FlowOutputFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowOutputFields:
+def _deserialize_json(data: list) -> FlowOutputFields:
     import capo_bedrock_agent_runtime.types.flow_output_field
 
     out: FlowOutputFields = []
@@ -19,10 +19,10 @@ def deserialize_json(data: list) -> FlowOutputFields:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_output_field.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.flow_output_field._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: FlowOutputFields) -> list[Any]:
+def _redact_sensitive(value: FlowOutputFields) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -11,10 +11,10 @@ SqlTableReferenceList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlTableReferenceList) -> list:
+def _serialize_cbor(value: SqlTableReferenceList) -> list:
     import capo_context.types.sql_table_reference
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.sql_table_reference.serialize_cbor(item))
+        out.append(capo_context.types.sql_table_reference._serialize_cbor(item))
     return out

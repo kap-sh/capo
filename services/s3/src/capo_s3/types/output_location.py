@@ -16,18 +16,18 @@ class OutputLocation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OutputLocation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OutputLocation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "s3" in value:
         import capo_s3.types.s3_location
 
-        capo_s3.types.s3_location.serialize_xml(value["s3"], el, "S3")
+        capo_s3.types.s3_location._serialize_xml(value["s3"], el, "S3")
 
 
-def redact_sensitive(value: OutputLocation) -> dict[str, Any]:
+def _redact_sensitive(value: OutputLocation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3" in value:
         import capo_s3.types.s3_location
 
-        out["s3"] = capo_s3.types.s3_location.redact_sensitive(value["s3"])
+        out["s3"] = capo_s3.types.s3_location._redact_sensitive(value["s3"])
     return out

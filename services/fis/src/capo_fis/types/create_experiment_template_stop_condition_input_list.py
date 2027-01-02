@@ -11,13 +11,13 @@ CreateExperimentTemplateStopConditionInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExperimentTemplateStopConditionInputList) -> list:
+def _serialize_json(value: CreateExperimentTemplateStopConditionInputList) -> list:
     import capo_fis.types.create_experiment_template_stop_condition_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_fis.types.create_experiment_template_stop_condition_input.serialize_json(
+            capo_fis.types.create_experiment_template_stop_condition_input._serialize_json(
                 item
             )
         )

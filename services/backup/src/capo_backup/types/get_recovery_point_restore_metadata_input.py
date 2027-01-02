@@ -20,6 +20,6 @@ class GetRecoveryPointRestoreMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecoveryPointRestoreMetadataInput) -> dict:
+def _serialize_json(value: GetRecoveryPointRestoreMetadataInput) -> dict:
     out: dict = {}
     return out

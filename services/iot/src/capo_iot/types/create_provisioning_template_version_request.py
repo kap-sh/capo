@@ -20,7 +20,7 @@ class CreateProvisioningTemplateVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProvisioningTemplateVersionRequest) -> dict:
+def _serialize_json(value: CreateProvisioningTemplateVersionRequest) -> dict:
     out: dict = {}
     out["templateBody"] = value["template_body"]
     return out

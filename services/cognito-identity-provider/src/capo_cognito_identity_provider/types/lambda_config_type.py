@@ -68,7 +68,7 @@ class LambdaConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaConfigType) -> dict:
+def _serialize_aws_json_1_1(value: LambdaConfigType) -> dict:
     out: dict = {}
     if "pre_sign_up" in value:
         out["PreSignUp"] = value["pre_sign_up"]
@@ -94,7 +94,7 @@ def serialize_aws_json_1_1(value: LambdaConfigType) -> dict:
         import capo_cognito_identity_provider.types.pre_token_generation_version_config_type
 
         out["PreTokenGenerationConfig"] = (
-            capo_cognito_identity_provider.types.pre_token_generation_version_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.pre_token_generation_version_config_type._serialize_aws_json_1_1(
                 value["pre_token_generation_config"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: LambdaConfigType) -> dict:
         import capo_cognito_identity_provider.types.custom_sms_lambda_version_config_type
 
         out["CustomSMSSender"] = (
-            capo_cognito_identity_provider.types.custom_sms_lambda_version_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.custom_sms_lambda_version_config_type._serialize_aws_json_1_1(
                 value["custom_sms_sender"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_1(value: LambdaConfigType) -> dict:
         import capo_cognito_identity_provider.types.custom_email_lambda_version_config_type
 
         out["CustomEmailSender"] = (
-            capo_cognito_identity_provider.types.custom_email_lambda_version_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.custom_email_lambda_version_config_type._serialize_aws_json_1_1(
                 value["custom_email_sender"]
             )
         )
@@ -120,14 +120,14 @@ def serialize_aws_json_1_1(value: LambdaConfigType) -> dict:
         import capo_cognito_identity_provider.types.inbound_federation_lambda_type
 
         out["InboundFederation"] = (
-            capo_cognito_identity_provider.types.inbound_federation_lambda_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.inbound_federation_lambda_type._serialize_aws_json_1_1(
                 value["inbound_federation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LambdaConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> LambdaConfigType:
     out: LambdaConfigType = {}  # type: ignore[typeddict-item]
     if data.get("PreSignUp") is not None:
         out["pre_sign_up"] = data["PreSignUp"]
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaConfigType:
         import capo_cognito_identity_provider.types.pre_token_generation_version_config_type
 
         out["pre_token_generation_config"] = (
-            capo_cognito_identity_provider.types.pre_token_generation_version_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.pre_token_generation_version_config_type._deserialize_aws_json_1_1(
                 data["PreTokenGenerationConfig"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaConfigType:
         import capo_cognito_identity_provider.types.custom_sms_lambda_version_config_type
 
         out["custom_sms_sender"] = (
-            capo_cognito_identity_provider.types.custom_sms_lambda_version_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.custom_sms_lambda_version_config_type._deserialize_aws_json_1_1(
                 data["CustomSMSSender"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaConfigType:
         import capo_cognito_identity_provider.types.custom_email_lambda_version_config_type
 
         out["custom_email_sender"] = (
-            capo_cognito_identity_provider.types.custom_email_lambda_version_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.custom_email_lambda_version_config_type._deserialize_aws_json_1_1(
                 data["CustomEmailSender"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_1(data: dict) -> LambdaConfigType:
         import capo_cognito_identity_provider.types.inbound_federation_lambda_type
 
         out["inbound_federation"] = (
-            capo_cognito_identity_provider.types.inbound_federation_lambda_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.inbound_federation_lambda_type._deserialize_aws_json_1_1(
                 data["InboundFederation"]
             )
         )

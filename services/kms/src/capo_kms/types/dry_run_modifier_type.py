@@ -6,5 +6,5 @@ DryRunModifierType: TypeAlias = Literal["IGNORE_CIPHERTEXT",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DryRunModifierType) -> str:
+def _serialize_aws_json_1_1(value: DryRunModifierType) -> str:
     return value

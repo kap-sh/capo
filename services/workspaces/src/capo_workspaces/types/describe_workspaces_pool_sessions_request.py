@@ -25,7 +25,7 @@ class DescribeWorkspacesPoolSessionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspacesPoolSessionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspacesPoolSessionsRequest) -> dict:
     out: dict = {}
     out["PoolId"] = value["pool_id"]
     if "user_id" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: DescribeWorkspacesPoolSessionsRequest) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspacesPoolSessionsRequest) -> dict:
+def _serialize_cbor(value: DescribeWorkspacesPoolSessionsRequest) -> dict:
     out: dict = {}
     out["PoolId"] = value["pool_id"]
     if "user_id" in value:

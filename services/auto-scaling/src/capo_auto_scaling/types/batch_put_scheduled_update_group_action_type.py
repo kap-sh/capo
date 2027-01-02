@@ -21,7 +21,7 @@ class BatchPutScheduledUpdateGroupActionType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BatchPutScheduledUpdateGroupActionType,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -34,7 +34,7 @@ def serialize_query(
     if "scheduled_update_group_actions" in value:
         import capo_auto_scaling.types.scheduled_update_group_action_requests
 
-        capo_auto_scaling.types.scheduled_update_group_action_requests.serialize_query(
+        capo_auto_scaling.types.scheduled_update_group_action_requests._serialize_query(
             value["scheduled_update_group_actions"],
             pairs,
             f"{key_prefix}ScheduledUpdateGroupActions",

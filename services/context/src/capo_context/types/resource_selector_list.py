@@ -11,21 +11,21 @@ ResourceSelectorList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceSelectorList) -> list:
+def _serialize_cbor(value: ResourceSelectorList) -> list:
     import capo_context.types.resource_selector
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.resource_selector.serialize_cbor(item))
+        out.append(capo_context.types.resource_selector._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> ResourceSelectorList:
+def _deserialize_cbor(data: list) -> ResourceSelectorList:
     import capo_context.types.resource_selector
 
     out: ResourceSelectorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.resource_selector.deserialize_cbor(item))
+        out.append(capo_context.types.resource_selector._deserialize_cbor(item))
     return out

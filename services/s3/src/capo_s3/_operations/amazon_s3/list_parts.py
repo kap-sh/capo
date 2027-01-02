@@ -52,14 +52,14 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_parts_output.ListPartsOutput:
     out: capo_s3.types.list_parts_output.ListPartsOutput = (
-        capo_s3.types.list_parts_output.deserialize_xml(fromstring(response.read()))
+        capo_s3.types.list_parts_output._deserialize_xml(fromstring(response.read()))
     )
     if "x-amz-abort-date" in response.headers:
         out["abort_date"] = _parse_http_date(response.headers["x-amz-abort-date"])
     if "x-amz-abort-rule-id" in response.headers:
         out["abort_rule_id"] = response.headers["x-amz-abort-rule-id"]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.list_parts_output.ListPartsOutput:
     out: capo_s3.types.list_parts_output.ListPartsOutput = (
-        capo_s3.types.list_parts_output.deserialize_xml(
+        capo_s3.types.list_parts_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )
@@ -80,7 +80,7 @@ async def async_handle_response(
     if "x-amz-abort-rule-id" in response.headers:
         out["abort_rule_id"] = response.headers["x-amz-abort-rule-id"]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -162,7 +162,7 @@ def build_request(
         params.append(("uploadId", input_["upload_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

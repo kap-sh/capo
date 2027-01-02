@@ -17,7 +17,7 @@ class DeleteAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAgentResponse:
+def _deserialize_json(data: dict) -> DeleteAgentResponse:
     out: DeleteAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> DeleteAgentResponse:
     if data.get("agentStatus") is not None:
         import capo_bedrock_agent.types.agent_status
 
-        out["agent_status"] = capo_bedrock_agent.types.agent_status.deserialize_json(
+        out["agent_status"] = capo_bedrock_agent.types.agent_status._deserialize_json(
             data["agentStatus"]
         )
     else:

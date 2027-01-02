@@ -22,14 +22,14 @@ class UpdateSchemaMappingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSchemaMappingInput) -> dict:
+def _serialize_json(value: UpdateSchemaMappingInput) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     import capo_entityresolution.types.schema_input_attributes
 
     out["mappedInputFields"] = (
-        capo_entityresolution.types.schema_input_attributes.serialize_json(
+        capo_entityresolution.types.schema_input_attributes._serialize_json(
             value["mapped_input_fields"]
         )
     )

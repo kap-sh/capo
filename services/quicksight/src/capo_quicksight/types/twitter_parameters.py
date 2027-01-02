@@ -17,14 +17,14 @@ class TwitterParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TwitterParameters) -> dict:
+def _serialize_json(value: TwitterParameters) -> dict:
     out: dict = {}
     out["Query"] = value["query"]
     out["MaxRows"] = value["max_rows"]
     return out
 
 
-def deserialize_json(data: dict) -> TwitterParameters:
+def _deserialize_json(data: dict) -> TwitterParameters:
     out: TwitterParameters = {}  # type: ignore[typeddict-item]
     if data.get("Query") is not None:
         out["query"] = data["Query"]

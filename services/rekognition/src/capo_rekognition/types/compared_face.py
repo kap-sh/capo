@@ -32,13 +32,13 @@ class ComparedFace(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComparedFace:
+def _deserialize_aws_json_1_1(data: dict) -> ComparedFace:
     out: ComparedFace = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_rekognition.types.bounding_box
 
         out["bounding_box"] = (
-            capo_rekognition.types.bounding_box.deserialize_aws_json_1_1(
+            capo_rekognition.types.bounding_box._deserialize_aws_json_1_1(
                 data["BoundingBox"]
             )
         )
@@ -47,29 +47,31 @@ def deserialize_aws_json_1_1(data: dict) -> ComparedFace:
     if data.get("Landmarks") is not None:
         import capo_rekognition.types.landmarks
 
-        out["landmarks"] = capo_rekognition.types.landmarks.deserialize_aws_json_1_1(
+        out["landmarks"] = capo_rekognition.types.landmarks._deserialize_aws_json_1_1(
             data["Landmarks"]
         )
     if data.get("Pose") is not None:
         import capo_rekognition.types.pose
 
-        out["pose"] = capo_rekognition.types.pose.deserialize_aws_json_1_1(data["Pose"])
+        out["pose"] = capo_rekognition.types.pose._deserialize_aws_json_1_1(
+            data["Pose"]
+        )
     if data.get("Quality") is not None:
         import capo_rekognition.types.image_quality
 
-        out["quality"] = capo_rekognition.types.image_quality.deserialize_aws_json_1_1(
+        out["quality"] = capo_rekognition.types.image_quality._deserialize_aws_json_1_1(
             data["Quality"]
         )
     if data.get("Emotions") is not None:
         import capo_rekognition.types.emotions
 
-        out["emotions"] = capo_rekognition.types.emotions.deserialize_aws_json_1_1(
+        out["emotions"] = capo_rekognition.types.emotions._deserialize_aws_json_1_1(
             data["Emotions"]
         )
     if data.get("Smile") is not None:
         import capo_rekognition.types.smile
 
-        out["smile"] = capo_rekognition.types.smile.deserialize_aws_json_1_1(
+        out["smile"] = capo_rekognition.types.smile._deserialize_aws_json_1_1(
             data["Smile"]
         )
     return out

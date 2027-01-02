@@ -27,7 +27,7 @@ class UpdateClientMetadataURLStateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClientMetadataURLStateRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClientMetadataURLStateRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["CIMDPolicyId"] = value["cimd_policy_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateClientMetadataURLStateRequest) -> dict:
     import capo_cognito_identity_provider.types.cimd_cache_action_type
 
     out["Action"] = (
-        capo_cognito_identity_provider.types.cimd_cache_action_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.cimd_cache_action_type._serialize_aws_json_1_1(
             value["action"]
         )
     )

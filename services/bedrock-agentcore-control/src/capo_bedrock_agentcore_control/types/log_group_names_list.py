@@ -11,9 +11,9 @@ LogGroupNamesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogGroupNamesList) -> list:
+def _serialize_json(value: LogGroupNamesList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LogGroupNamesList:
+def _deserialize_json(data: list) -> LogGroupNamesList:
     return [item for item in data if item is not None]

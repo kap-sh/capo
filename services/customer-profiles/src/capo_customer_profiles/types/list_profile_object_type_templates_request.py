@@ -17,6 +17,6 @@ class ListProfileObjectTypeTemplatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListProfileObjectTypeTemplatesRequest) -> dict:
+def _serialize_json(value: ListProfileObjectTypeTemplatesRequest) -> dict:
     out: dict = {}
     return out

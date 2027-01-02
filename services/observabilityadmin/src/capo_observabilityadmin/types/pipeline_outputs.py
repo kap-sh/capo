@@ -11,12 +11,14 @@ PipelineOutputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PipelineOutputs:
+def _deserialize_json(data: list) -> PipelineOutputs:
     import capo_observabilityadmin.types.pipeline_output
 
     out: PipelineOutputs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_observabilityadmin.types.pipeline_output.deserialize_json(item))
+        out.append(
+            capo_observabilityadmin.types.pipeline_output._deserialize_json(item)
+        )
     return out

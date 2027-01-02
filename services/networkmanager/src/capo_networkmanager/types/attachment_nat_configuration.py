@@ -29,7 +29,7 @@ class AttachmentNatConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachmentNatConfiguration:
+def _deserialize_json(data: dict) -> AttachmentNatConfiguration:
     out: AttachmentNatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AttachmentId") is not None:
         out["attachment_id"] = data["AttachmentId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> AttachmentNatConfiguration:
         import capo_networkmanager.types.nat_gateway_support_state
 
         out["nat_gateway_support"] = (
-            capo_networkmanager.types.nat_gateway_support_state.deserialize_json(
+            capo_networkmanager.types.nat_gateway_support_state._deserialize_json(
                 data["NatGatewaySupport"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AttachmentNatConfiguration:
         import capo_networkmanager.types.nat_rule_list
 
         out["nat_gateway_rules"] = (
-            capo_networkmanager.types.nat_rule_list.deserialize_json(
+            capo_networkmanager.types.nat_rule_list._deserialize_json(
                 data["NatGatewayRules"]
             )
         )

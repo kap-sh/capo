@@ -29,13 +29,13 @@ class BatchDeleteClusterNodesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesResponse:
     out: BatchDeleteClusterNodesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Failed") is not None:
         import capo_sagemaker.types.batch_delete_cluster_nodes_error_list
 
         out["failed"] = (
-            capo_sagemaker.types.batch_delete_cluster_nodes_error_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_delete_cluster_nodes_error_list._deserialize_aws_json_1_1(
                 data["Failed"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesResponse:
         import capo_sagemaker.types.cluster_node_ids
 
         out["successful"] = (
-            capo_sagemaker.types.cluster_node_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_ids._deserialize_aws_json_1_1(
                 data["Successful"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesResponse:
         import capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error_list
 
         out["failed_node_logical_ids"] = (
-            capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_delete_cluster_node_logical_ids_error_list._deserialize_aws_json_1_1(
                 data["FailedNodeLogicalIds"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodesResponse:
         import capo_sagemaker.types.cluster_node_logical_id_list
 
         out["successful_node_logical_ids"] = (
-            capo_sagemaker.types.cluster_node_logical_id_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_logical_id_list._deserialize_aws_json_1_1(
                 data["SuccessfulNodeLogicalIds"]
             )
         )

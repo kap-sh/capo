@@ -27,7 +27,7 @@ class JournalRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JournalRecord:
+def _deserialize_json(data: dict) -> JournalRecord:
     out: JournalRecord = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> JournalRecord:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types.journal_timestamp
 
-        out["created_at"] = capo_devops_agent.types.journal_timestamp.deserialize_json(
+        out["created_at"] = capo_devops_agent.types.journal_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -62,7 +62,9 @@ def deserialize_json(data: dict) -> JournalRecord:
     if data.get("userReference") is not None:
         import capo_devops_agent.types.user_reference
 
-        out["user_reference"] = capo_devops_agent.types.user_reference.deserialize_json(
-            data["userReference"]
+        out["user_reference"] = (
+            capo_devops_agent.types.user_reference._deserialize_json(
+                data["userReference"]
+            )
         )
     return out

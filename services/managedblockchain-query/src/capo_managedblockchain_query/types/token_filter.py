@@ -24,7 +24,7 @@ class TokenFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TokenFilter) -> dict:
+def _serialize_json(value: TokenFilter) -> dict:
     out: dict = {}
     out["network"] = value["network"]
     if "contract_address" in value:

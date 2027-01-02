@@ -17,12 +17,12 @@ class PutCorsPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutCorsPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: PutCorsPolicyInput) -> dict:
     out: dict = {}
     out["ContainerName"] = value["container_name"]
     import capo_mediastore.types.cors_policy
 
-    out["CorsPolicy"] = capo_mediastore.types.cors_policy.serialize_aws_json_1_1(
+    out["CorsPolicy"] = capo_mediastore.types.cors_policy._serialize_aws_json_1_1(
         value["cors_policy"]
     )
     return out

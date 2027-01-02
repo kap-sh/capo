@@ -16,7 +16,7 @@ class StopHumanLoopRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopHumanLoopRequest) -> dict:
+def _serialize_json(value: StopHumanLoopRequest) -> dict:
     out: dict = {}
     if "human_loop_name" in value:
         out["HumanLoopName"] = value["human_loop_name"]

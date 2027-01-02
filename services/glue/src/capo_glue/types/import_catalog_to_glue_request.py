@@ -14,7 +14,7 @@ class ImportCatalogToGlueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportCatalogToGlueRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportCatalogToGlueRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]

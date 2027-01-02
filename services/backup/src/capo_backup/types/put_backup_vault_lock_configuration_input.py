@@ -21,7 +21,7 @@ class PutBackupVaultLockConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutBackupVaultLockConfigurationInput) -> dict:
+def _serialize_json(value: PutBackupVaultLockConfigurationInput) -> dict:
     out: dict = {}
     if "min_retention_days" in value:
         out["MinRetentionDays"] = value["min_retention_days"]

@@ -98,7 +98,7 @@ class AnnotationImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAnnotationImportJob")
         )
         input_: capo_omics.types.start_annotation_import_request.StartAnnotationImportRequest = {
@@ -157,7 +157,7 @@ class AnnotationImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnnotationImportJob")
         )
         input_: capo_omics.types.get_annotation_import_request.GetAnnotationImportRequest = {
@@ -206,7 +206,7 @@ class AnnotationImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelAnnotationImportJob")
         )
         input_: capo_omics.types.cancel_annotation_import_request.CancelAnnotationImportRequest = {
@@ -263,7 +263,7 @@ class AnnotationImportJob:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnnotationImportJobs")
         )
         input_: capo_omics.types.list_annotation_import_jobs_request.ListAnnotationImportJobsRequest = {}
@@ -343,7 +343,7 @@ class AsyncAnnotationImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartAnnotationImportJob")
         )
         input_: capo_omics.types.start_annotation_import_request.StartAnnotationImportRequest = {
@@ -403,7 +403,7 @@ class AsyncAnnotationImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAnnotationImportJob")
         )
         input_: capo_omics.types.get_annotation_import_request.GetAnnotationImportRequest = {
@@ -453,7 +453,7 @@ class AsyncAnnotationImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelAnnotationImportJob")
         )
         input_: capo_omics.types.cancel_annotation_import_request.CancelAnnotationImportRequest = {
@@ -511,7 +511,7 @@ class AsyncAnnotationImportJob:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAnnotationImportJobs")
         )
         input_: capo_omics.types.list_annotation_import_jobs_request.ListAnnotationImportJobsRequest = {}

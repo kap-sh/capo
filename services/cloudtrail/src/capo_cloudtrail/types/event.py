@@ -32,7 +32,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Event:
+def _deserialize_aws_json_1_1(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
     if data.get("EventTime") is not None:
         import capo_cloudtrail.types.date
 
-        out["event_time"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["event_time"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["EventTime"]
         )
     if data.get("EventSource") is not None:
@@ -55,8 +55,10 @@ def deserialize_aws_json_1_1(data: dict) -> Event:
     if data.get("Resources") is not None:
         import capo_cloudtrail.types.resource_list
 
-        out["resources"] = capo_cloudtrail.types.resource_list.deserialize_aws_json_1_1(
-            data["Resources"]
+        out["resources"] = (
+            capo_cloudtrail.types.resource_list._deserialize_aws_json_1_1(
+                data["Resources"]
+            )
         )
     if data.get("CloudTrailEvent") is not None:
         out["cloud_trail_event"] = data["CloudTrailEvent"]

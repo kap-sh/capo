@@ -18,13 +18,15 @@ class GetSendStatisticsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetSendStatisticsResponse:
+def _deserialize_query(el: Element) -> GetSendStatisticsResponse:
     out: GetSendStatisticsResponse = {}  # type: ignore[typeddict-item]
     child_send_data_points = el.find("SendDataPoints")
     if child_send_data_points is not None:
         import capo_ses.types.send_data_point_list
 
-        out["send_data_points"] = capo_ses.types.send_data_point_list.deserialize_query(
-            child_send_data_points
+        out["send_data_points"] = (
+            capo_ses.types.send_data_point_list._deserialize_query(
+                child_send_data_points
+            )
         )
     return out

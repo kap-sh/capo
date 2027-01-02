@@ -30,7 +30,7 @@ class UpdateBucketMetadataInventoryTableConfigurationRequest(TypedDict, closed=T
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateBucketMetadataInventoryTableConfigurationRequest,
     parent: Element,
     tag: str,
@@ -38,6 +38,6 @@ def serialize_xml(
     el = SubElement(parent, tag)
     import capo_s3.types.inventory_table_configuration_updates
 
-    capo_s3.types.inventory_table_configuration_updates.serialize_xml(
+    capo_s3.types.inventory_table_configuration_updates._serialize_xml(
         value["inventory_table_configuration"], el, "InventoryTableConfiguration"
     )

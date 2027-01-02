@@ -11,12 +11,12 @@ EksAnywhereSubscriptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EksAnywhereSubscriptionList:
+def _deserialize_json(data: list) -> EksAnywhereSubscriptionList:
     import capo_eks.types.eks_anywhere_subscription
 
     out: EksAnywhereSubscriptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.eks_anywhere_subscription.deserialize_json(item))
+        out.append(capo_eks.types.eks_anywhere_subscription._deserialize_json(item))
     return out

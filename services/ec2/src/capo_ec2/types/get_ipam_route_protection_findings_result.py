@@ -24,7 +24,7 @@ class GetIpamRouteProtectionFindingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamRouteProtectionFindingsResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamRouteProtectionFindingsResult:
     out: GetIpamRouteProtectionFindingsResult = {}  # type: ignore[typeddict-item]
     child_ipam_id = el.find("ipamId")
     if child_ipam_id is not None:
@@ -34,7 +34,7 @@ def deserialize_ec2_query(el: Element) -> GetIpamRouteProtectionFindingsResult:
         import capo_ec2.types.ipam_route_protection_finding_set
 
         out["route_protection_findings"] = (
-            capo_ec2.types.ipam_route_protection_finding_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_route_protection_finding_set._deserialize_ec2_query(
                 child_route_protection_findings
             )
         )

@@ -24,7 +24,7 @@ class RouteServerRouteInstallationDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RouteServerRouteInstallationDetail:
+def _deserialize_ec2_query(el: Element) -> RouteServerRouteInstallationDetail:
     out: RouteServerRouteInstallationDetail = {}  # type: ignore[typeddict-item]
     child_route_table_id = el.find("routeTableId")
     if child_route_table_id is not None:
@@ -34,7 +34,7 @@ def deserialize_ec2_query(el: Element) -> RouteServerRouteInstallationDetail:
         import capo_ec2.types.route_server_route_installation_status
 
         out["route_installation_status"] = (
-            capo_ec2.types.route_server_route_installation_status.deserialize_ec2_query(
+            capo_ec2.types.route_server_route_installation_status._deserialize_ec2_query(
                 child_route_installation_status
             )
         )

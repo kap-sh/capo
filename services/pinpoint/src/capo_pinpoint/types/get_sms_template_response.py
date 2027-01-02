@@ -15,13 +15,13 @@ class GetSmsTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSmsTemplateResponse:
+def _deserialize_json(data: dict) -> GetSmsTemplateResponse:
     out: GetSmsTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("SMSTemplateResponse") is not None:
         import capo_pinpoint.types.sms_template_response
 
         out["sms_template_response"] = (
-            capo_pinpoint.types.sms_template_response.deserialize_json(
+            capo_pinpoint.types.sms_template_response._deserialize_json(
                 data["SMSTemplateResponse"]
             )
         )

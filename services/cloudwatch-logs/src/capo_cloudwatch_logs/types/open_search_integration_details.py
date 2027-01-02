@@ -51,13 +51,13 @@ class OpenSearchIntegrationDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
+def _deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
     out: OpenSearchIntegrationDetails = {}  # type: ignore[typeddict-item]
     if data.get("dataSource") is not None:
         import capo_cloudwatch_logs.types.open_search_data_source
 
         out["data_source"] = (
-            capo_cloudwatch_logs.types.open_search_data_source.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_data_source._deserialize_aws_json_1_1(
                 data["dataSource"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
         import capo_cloudwatch_logs.types.open_search_application
 
         out["application"] = (
-            capo_cloudwatch_logs.types.open_search_application.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_application._deserialize_aws_json_1_1(
                 data["application"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
         import capo_cloudwatch_logs.types.open_search_collection
 
         out["collection"] = (
-            capo_cloudwatch_logs.types.open_search_collection.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_collection._deserialize_aws_json_1_1(
                 data["collection"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
         import capo_cloudwatch_logs.types.open_search_workspace
 
         out["workspace"] = (
-            capo_cloudwatch_logs.types.open_search_workspace.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_workspace._deserialize_aws_json_1_1(
                 data["workspace"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
         import capo_cloudwatch_logs.types.open_search_encryption_policy
 
         out["encryption_policy"] = (
-            capo_cloudwatch_logs.types.open_search_encryption_policy.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_encryption_policy._deserialize_aws_json_1_1(
                 data["encryptionPolicy"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
         import capo_cloudwatch_logs.types.open_search_network_policy
 
         out["network_policy"] = (
-            capo_cloudwatch_logs.types.open_search_network_policy.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_network_policy._deserialize_aws_json_1_1(
                 data["networkPolicy"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
         import capo_cloudwatch_logs.types.open_search_data_access_policy
 
         out["access_policy"] = (
-            capo_cloudwatch_logs.types.open_search_data_access_policy.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_data_access_policy._deserialize_aws_json_1_1(
                 data["accessPolicy"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchIntegrationDetails:
         import capo_cloudwatch_logs.types.open_search_lifecycle_policy
 
         out["lifecycle_policy"] = (
-            capo_cloudwatch_logs.types.open_search_lifecycle_policy.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_lifecycle_policy._deserialize_aws_json_1_1(
                 data["lifecyclePolicy"]
             )
         )

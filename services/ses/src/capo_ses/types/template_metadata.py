@@ -19,7 +19,7 @@ class TemplateMetadata(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TemplateMetadata:
+def _deserialize_query(el: Element) -> TemplateMetadata:
     out: TemplateMetadata = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> TemplateMetadata:
     if child_created_timestamp is not None:
         import capo_ses.types.timestamp
 
-        out["created_timestamp"] = capo_ses.types.timestamp.deserialize_query(
+        out["created_timestamp"] = capo_ses.types.timestamp._deserialize_query(
             child_created_timestamp
         )
     return out

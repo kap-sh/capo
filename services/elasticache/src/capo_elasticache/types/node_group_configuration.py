@@ -40,7 +40,7 @@ class NodeGroupConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: NodeGroupConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -60,7 +60,7 @@ def serialize_query(
     if "replica_availability_zones" in value:
         import capo_elasticache.types.availability_zones_list
 
-        capo_elasticache.types.availability_zones_list.serialize_query(
+        capo_elasticache.types.availability_zones_list._serialize_query(
             value["replica_availability_zones"],
             pairs,
             f"{key_prefix}ReplicaAvailabilityZones",
@@ -72,12 +72,12 @@ def serialize_query(
     if "replica_outpost_arns" in value:
         import capo_elasticache.types.outpost_arns_list
 
-        capo_elasticache.types.outpost_arns_list.serialize_query(
+        capo_elasticache.types.outpost_arns_list._serialize_query(
             value["replica_outpost_arns"], pairs, f"{key_prefix}ReplicaOutpostArns"
         )
 
 
-def deserialize_query(el: Element) -> NodeGroupConfiguration:
+def _deserialize_query(el: Element) -> NodeGroupConfiguration:
     out: NodeGroupConfiguration = {}  # type: ignore[typeddict-item]
     child_node_group_id = el.find("NodeGroupId")
     if child_node_group_id is not None:
@@ -98,7 +98,7 @@ def deserialize_query(el: Element) -> NodeGroupConfiguration:
         import capo_elasticache.types.availability_zones_list
 
         out["replica_availability_zones"] = (
-            capo_elasticache.types.availability_zones_list.deserialize_query(
+            capo_elasticache.types.availability_zones_list._deserialize_query(
                 child_replica_availability_zones
             )
         )
@@ -110,7 +110,7 @@ def deserialize_query(el: Element) -> NodeGroupConfiguration:
         import capo_elasticache.types.outpost_arns_list
 
         out["replica_outpost_arns"] = (
-            capo_elasticache.types.outpost_arns_list.deserialize_query(
+            capo_elasticache.types.outpost_arns_list._deserialize_query(
                 child_replica_outpost_arns
             )
         )

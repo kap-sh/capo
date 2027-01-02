@@ -26,7 +26,7 @@ class VpnAdditionalKeyExchangeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: VpnAdditionalKeyExchangeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,12 +40,12 @@ def serialize_ec2_query(
     if "key_exchange_methods" in value:
         import capo_ec2.types.additional_key_exchange_methods_request_list
 
-        capo_ec2.types.additional_key_exchange_methods_request_list.serialize_ec2_query(
+        capo_ec2.types.additional_key_exchange_methods_request_list._serialize_ec2_query(
             value["key_exchange_methods"], pairs, f"{key_prefix}KeyExchangeMethod"
         )
     if "requirement" in value:
         import capo_ec2.types.additional_key_exchange_requirement
 
-        capo_ec2.types.additional_key_exchange_requirement.serialize_ec2_query(
+        capo_ec2.types.additional_key_exchange_requirement._serialize_ec2_query(
             value["requirement"], pairs, f"{key_prefix}Requirement"
         )

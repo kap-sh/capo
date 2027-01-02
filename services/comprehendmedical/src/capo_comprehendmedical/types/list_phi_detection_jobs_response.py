@@ -19,13 +19,13 @@ class ListPHIDetectionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPHIDetectionJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListPHIDetectionJobsResponse:
     out: ListPHIDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobPropertiesList") is not None:
         import capo_comprehendmedical.types.comprehend_medical_async_job_properties_list
 
         out["comprehend_medical_async_job_properties_list"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties_list.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.comprehend_medical_async_job_properties_list._deserialize_aws_json_1_1(
                 data["ComprehendMedicalAsyncJobPropertiesList"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListPHIDetectionJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPHIDetectionJobsResponse:
+def _deserialize_cbor(data: dict) -> ListPHIDetectionJobsResponse:
     out: ListPHIDetectionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ComprehendMedicalAsyncJobPropertiesList") is not None:
         import capo_comprehendmedical.types.comprehend_medical_async_job_properties_list
 
         out["comprehend_medical_async_job_properties_list"] = (
-            capo_comprehendmedical.types.comprehend_medical_async_job_properties_list.deserialize_cbor(
+            capo_comprehendmedical.types.comprehend_medical_async_job_properties_list._deserialize_cbor(
                 data["ComprehendMedicalAsyncJobPropertiesList"]
             )
         )

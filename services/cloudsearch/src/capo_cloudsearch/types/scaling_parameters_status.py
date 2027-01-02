@@ -18,13 +18,13 @@ class ScalingParametersStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScalingParametersStatus:
+def _deserialize_query(el: Element) -> ScalingParametersStatus:
     out: ScalingParametersStatus = {}  # type: ignore[typeddict-item]
     child_options = el.find("Options")
     if child_options is not None:
         import capo_cloudsearch.types.scaling_parameters
 
-        out["options"] = capo_cloudsearch.types.scaling_parameters.deserialize_query(
+        out["options"] = capo_cloudsearch.types.scaling_parameters._deserialize_query(
             child_options
         )
     else:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> ScalingParametersStatus:
     if child_status is not None:
         import capo_cloudsearch.types.option_status
 
-        out["status"] = capo_cloudsearch.types.option_status.deserialize_query(
+        out["status"] = capo_cloudsearch.types.option_status._deserialize_query(
             child_status
         )
     else:

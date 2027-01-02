@@ -9,12 +9,12 @@ SchemaList: TypeAlias = list["capo_cleanrooms.types.schema.Schema"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SchemaList:
+def _deserialize_json(data: list) -> SchemaList:
     import capo_cleanrooms.types.schema
 
     out: SchemaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.schema.deserialize_json(item))
+        out.append(capo_cleanrooms.types.schema._deserialize_json(item))
     return out

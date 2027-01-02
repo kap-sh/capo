@@ -17,9 +17,9 @@ TopicIRFilterFunction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIRFilterFunction) -> str:
+def _serialize_json(value: TopicIRFilterFunction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TopicIRFilterFunction:
+def _deserialize_json(data: str) -> TopicIRFilterFunction:
     return cast(TopicIRFilterFunction, data)

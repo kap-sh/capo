@@ -32,7 +32,7 @@ class CreateAssessmentTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAssessmentTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAssessmentTemplateRequest) -> dict:
     out: dict = {}
     out["assessmentTargetArn"] = value["assessment_target_arn"]
     out["assessmentTemplateName"] = value["assessment_template_name"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: CreateAssessmentTemplateRequest) -> dict:
     import capo_inspector.types.assessment_template_rules_package_arn_list
 
     out["rulesPackageArns"] = (
-        capo_inspector.types.assessment_template_rules_package_arn_list.serialize_aws_json_1_1(
+        capo_inspector.types.assessment_template_rules_package_arn_list._serialize_aws_json_1_1(
             value["rules_package_arns"]
         )
     )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: CreateAssessmentTemplateRequest) -> dict:
         import capo_inspector.types.user_attribute_list
 
         out["userAttributesForFindings"] = (
-            capo_inspector.types.user_attribute_list.serialize_aws_json_1_1(
+            capo_inspector.types.user_attribute_list._serialize_aws_json_1_1(
                 value["user_attributes_for_findings"]
             )
         )

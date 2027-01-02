@@ -11,12 +11,12 @@ GroupByAttributesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupByAttributesList) -> list:
+def _serialize_json(value: GroupByAttributesList) -> list:
     import capo_billingconductor.types.group_by_attribute_name
 
     out: list = []
     for item in value:
         out.append(
-            capo_billingconductor.types.group_by_attribute_name.serialize_json(item)
+            capo_billingconductor.types.group_by_attribute_name._serialize_json(item)
         )
     return out

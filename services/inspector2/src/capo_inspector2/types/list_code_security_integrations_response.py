@@ -18,13 +18,13 @@ class ListCodeSecurityIntegrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCodeSecurityIntegrationsResponse:
+def _deserialize_json(data: dict) -> ListCodeSecurityIntegrationsResponse:
     out: ListCodeSecurityIntegrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrations") is not None:
         import capo_inspector2.types.integration_summaries
 
         out["integrations"] = (
-            capo_inspector2.types.integration_summaries.deserialize_json(
+            capo_inspector2.types.integration_summaries._deserialize_json(
                 data["integrations"]
             )
         )

@@ -11,20 +11,20 @@ EvaluationDimensions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationDimensions) -> list:
+def _serialize_json(value: EvaluationDimensions) -> list:
     import capo_bedrock_agentcore_control.types.evaluation_dimension
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.evaluation_dimension.serialize_json(
+            capo_bedrock_agentcore_control.types.evaluation_dimension._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluationDimensions:
+def _deserialize_json(data: list) -> EvaluationDimensions:
     import capo_bedrock_agentcore_control.types.evaluation_dimension
 
     out: EvaluationDimensions = []
@@ -32,17 +32,19 @@ def deserialize_json(data: list) -> EvaluationDimensions:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.evaluation_dimension.deserialize_json(
+            capo_bedrock_agentcore_control.types.evaluation_dimension._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluationDimensions) -> list[Any]:
+def _redact_sensitive(value: EvaluationDimensions) -> list[Any]:
     import capo_bedrock_agentcore_control.types.evaluation_dimension
 
     return [
-        capo_bedrock_agentcore_control.types.evaluation_dimension.redact_sensitive(item)
+        capo_bedrock_agentcore_control.types.evaluation_dimension._redact_sensitive(
+            item
+        )
         for item in value
     ]

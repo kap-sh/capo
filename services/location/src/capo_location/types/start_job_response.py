@@ -23,12 +23,12 @@ class StartJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartJobResponse:
+def _deserialize_json(data: dict) -> StartJobResponse:
     out: StartJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreatedAt") is not None:
         import capo_location.types.timestamp
 
-        out["created_at"] = capo_location.types.timestamp.deserialize_json(
+        out["created_at"] = capo_location.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> StartJobResponse:
     return out
 
 
-def redact_sensitive(value: StartJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_at" in value:
         out["created_at"] = "*** Sensitive Data Redacted ***"

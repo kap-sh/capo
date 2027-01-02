@@ -22,13 +22,13 @@ class MultiConditionalSplitActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiConditionalSplitActivity) -> dict:
+def _serialize_json(value: MultiConditionalSplitActivity) -> dict:
     out: dict = {}
     if "branches" in value:
         import capo_pinpoint.types.list_of_multi_conditional_branch
 
         out["Branches"] = (
-            capo_pinpoint.types.list_of_multi_conditional_branch.serialize_json(
+            capo_pinpoint.types.list_of_multi_conditional_branch._serialize_json(
                 value["branches"]
             )
         )
@@ -37,19 +37,19 @@ def serialize_json(value: MultiConditionalSplitActivity) -> dict:
     if "evaluation_wait_time" in value:
         import capo_pinpoint.types.wait_time
 
-        out["EvaluationWaitTime"] = capo_pinpoint.types.wait_time.serialize_json(
+        out["EvaluationWaitTime"] = capo_pinpoint.types.wait_time._serialize_json(
             value["evaluation_wait_time"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiConditionalSplitActivity:
+def _deserialize_json(data: dict) -> MultiConditionalSplitActivity:
     out: MultiConditionalSplitActivity = {}  # type: ignore[typeddict-item]
     if data.get("Branches") is not None:
         import capo_pinpoint.types.list_of_multi_conditional_branch
 
         out["branches"] = (
-            capo_pinpoint.types.list_of_multi_conditional_branch.deserialize_json(
+            capo_pinpoint.types.list_of_multi_conditional_branch._deserialize_json(
                 data["Branches"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> MultiConditionalSplitActivity:
     if data.get("EvaluationWaitTime") is not None:
         import capo_pinpoint.types.wait_time
 
-        out["evaluation_wait_time"] = capo_pinpoint.types.wait_time.deserialize_json(
+        out["evaluation_wait_time"] = capo_pinpoint.types.wait_time._deserialize_json(
             data["EvaluationWaitTime"]
         )
     return out

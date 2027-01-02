@@ -21,13 +21,13 @@ class GeneratedPolicyResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeneratedPolicyResult:
+def _deserialize_json(data: dict) -> GeneratedPolicyResult:
     out: GeneratedPolicyResult = {}  # type: ignore[typeddict-item]
     if data.get("properties") is not None:
         import capo_accessanalyzer.types.generated_policy_properties
 
         out["properties"] = (
-            capo_accessanalyzer.types.generated_policy_properties.deserialize_json(
+            capo_accessanalyzer.types.generated_policy_properties._deserialize_json(
                 data["properties"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GeneratedPolicyResult:
         import capo_accessanalyzer.types.generated_policy_list
 
         out["generated_policies"] = (
-            capo_accessanalyzer.types.generated_policy_list.deserialize_json(
+            capo_accessanalyzer.types.generated_policy_list._deserialize_json(
                 data["generatedPolicies"]
             )
         )

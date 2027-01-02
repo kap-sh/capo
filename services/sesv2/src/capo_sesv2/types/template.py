@@ -33,7 +33,7 @@ class Template(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Template) -> dict:
+def _serialize_json(value: Template) -> dict:
     out: dict = {}
     if "template_name" in value:
         out["TemplateName"] = value["template_name"]
@@ -42,21 +42,23 @@ def serialize_json(value: Template) -> dict:
     if "template_content" in value:
         import capo_sesv2.types.email_template_content
 
-        out["TemplateContent"] = capo_sesv2.types.email_template_content.serialize_json(
-            value["template_content"]
+        out["TemplateContent"] = (
+            capo_sesv2.types.email_template_content._serialize_json(
+                value["template_content"]
+            )
         )
     if "template_data" in value:
         out["TemplateData"] = value["template_data"]
     if "headers" in value:
         import capo_sesv2.types.message_header_list
 
-        out["Headers"] = capo_sesv2.types.message_header_list.serialize_json(
+        out["Headers"] = capo_sesv2.types.message_header_list._serialize_json(
             value["headers"]
         )
     if "attachments" in value:
         import capo_sesv2.types.attachment_list
 
-        out["Attachments"] = capo_sesv2.types.attachment_list.serialize_json(
+        out["Attachments"] = capo_sesv2.types.attachment_list._serialize_json(
             value["attachments"]
         )
     return out

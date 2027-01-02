@@ -14,6 +14,6 @@ class GetRuntimeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRuntimeRequest) -> dict:
+def _serialize_json(value: GetRuntimeRequest) -> dict:
     out: dict = {}
     return out

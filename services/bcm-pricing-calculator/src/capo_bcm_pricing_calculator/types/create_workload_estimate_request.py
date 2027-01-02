@@ -29,7 +29,7 @@ class CreateWorkloadEstimateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateWorkloadEstimateRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateWorkloadEstimateRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "client_token" in value:
@@ -38,14 +38,14 @@ def serialize_aws_json_1_0(value: CreateWorkloadEstimateRequest) -> dict:
         import capo_bcm_pricing_calculator.types.workload_estimate_rate_type
 
         out["rateType"] = (
-            capo_bcm_pricing_calculator.types.workload_estimate_rate_type.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.workload_estimate_rate_type._serialize_aws_json_1_0(
                 value["rate_type"]
             )
         )
     if "tags" in value:
         import capo_bcm_pricing_calculator.types.tags
 
-        out["tags"] = capo_bcm_pricing_calculator.types.tags.serialize_aws_json_1_0(
+        out["tags"] = capo_bcm_pricing_calculator.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

@@ -9,9 +9,9 @@ SelectedChoices: TypeAlias = list["capo_wellarchitected.types.choice_id.ChoiceId
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelectedChoices) -> list:
+def _serialize_json(value: SelectedChoices) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SelectedChoices:
+def _deserialize_json(data: list) -> SelectedChoices:
     return [item for item in data if item is not None]

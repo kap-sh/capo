@@ -21,7 +21,7 @@ class ListCidrBlocksResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListCidrBlocksResponse:
+def _deserialize_xml(el: Element) -> ListCidrBlocksResponse:
     out: ListCidrBlocksResponse = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -30,7 +30,7 @@ def deserialize_xml(el: Element) -> ListCidrBlocksResponse:
     if child_cidr_blocks is not None:
         import capo_route_53.types.cidr_block_summaries
 
-        out["cidr_blocks"] = capo_route_53.types.cidr_block_summaries.deserialize_xml(
+        out["cidr_blocks"] = capo_route_53.types.cidr_block_summaries._deserialize_xml(
             child_cidr_blocks
         )
     return out

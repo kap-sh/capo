@@ -19,13 +19,13 @@ class ListAggregateDiscoveredResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAggregateDiscoveredResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAggregateDiscoveredResourcesResponse:
     out: ListAggregateDiscoveredResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdentifiers") is not None:
         import capo_config_service.types.discovered_resource_identifier_list
 
         out["resource_identifiers"] = (
-            capo_config_service.types.discovered_resource_identifier_list.deserialize_aws_json_1_1(
+            capo_config_service.types.discovered_resource_identifier_list._deserialize_aws_json_1_1(
                 data["ResourceIdentifiers"]
             )
         )

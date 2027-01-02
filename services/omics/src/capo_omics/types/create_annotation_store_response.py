@@ -34,7 +34,7 @@ class CreateAnnotationStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAnnotationStoreResponse:
+def _deserialize_json(data: dict) -> CreateAnnotationStoreResponse:
     out: CreateAnnotationStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreateAnnotationStoreResponse:
     if data.get("reference") is not None:
         import capo_omics.types.reference_item
 
-        out["reference"] = capo_omics.types.reference_item.deserialize_json(
+        out["reference"] = capo_omics.types.reference_item._deserialize_json(
             data["reference"]
         )
     if data.get("storeFormat") is not None:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CreateAnnotationStoreResponse:
     if data.get("storeOptions") is not None:
         import capo_omics.types.store_options
 
-        out["store_options"] = capo_omics.types.store_options.deserialize_json(
+        out["store_options"] = capo_omics.types.store_options._deserialize_json(
             data["storeOptions"]
         )
     if data.get("status") is not None:
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> CreateAnnotationStoreResponse:
     if data.get("creationTime") is not None:
         import capo_omics.types.creation_time
 
-        out["creation_time"] = capo_omics.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_omics.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     else:

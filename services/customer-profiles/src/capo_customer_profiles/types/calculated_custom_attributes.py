@@ -13,20 +13,20 @@ CalculatedCustomAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: CalculatedCustomAttributes) -> dict:
+def _serialize_json(input_to_serialize: CalculatedCustomAttributes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_customer_profiles.types.calculated_attribute_dimension
 
         out[key] = (
-            capo_customer_profiles.types.calculated_attribute_dimension.serialize_json(
+            capo_customer_profiles.types.calculated_attribute_dimension._serialize_json(
                 value
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CalculatedCustomAttributes:
+def _deserialize_json(data: dict) -> CalculatedCustomAttributes:
     out: CalculatedCustomAttributes = {}
     for key, value in data.items():
         if value is None:
@@ -34,18 +34,18 @@ def deserialize_json(data: dict) -> CalculatedCustomAttributes:
         import capo_customer_profiles.types.calculated_attribute_dimension
 
         out[key] = (
-            capo_customer_profiles.types.calculated_attribute_dimension.deserialize_json(
+            capo_customer_profiles.types.calculated_attribute_dimension._deserialize_json(
                 value
             )
         )
     return out
 
 
-def redact_sensitive(value: CalculatedCustomAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: CalculatedCustomAttributes) -> dict[str, Any]:
     import capo_customer_profiles.types.calculated_attribute_dimension
 
     return {
-        key: capo_customer_profiles.types.calculated_attribute_dimension.redact_sensitive(
+        key: capo_customer_profiles.types.calculated_attribute_dimension._redact_sensitive(
             item
         )
         for key, item in value.items()

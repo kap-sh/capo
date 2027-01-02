@@ -10,9 +10,9 @@ VendorName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VendorName) -> str:
+def _serialize_json(value: VendorName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VendorName:
+def _deserialize_json(data: str) -> VendorName:
     return cast(VendorName, data)

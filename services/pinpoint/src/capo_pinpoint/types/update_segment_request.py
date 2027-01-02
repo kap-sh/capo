@@ -20,13 +20,13 @@ class UpdateSegmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSegmentRequest) -> dict:
+def _serialize_json(value: UpdateSegmentRequest) -> dict:
     out: dict = {}
     if "write_segment_request" in value:
         import capo_pinpoint.types.write_segment_request
 
         out["WriteSegmentRequest"] = (
-            capo_pinpoint.types.write_segment_request.serialize_json(
+            capo_pinpoint.types.write_segment_request._serialize_json(
                 value["write_segment_request"]
             )
         )

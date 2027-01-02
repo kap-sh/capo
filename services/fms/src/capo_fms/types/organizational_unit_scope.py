@@ -21,13 +21,13 @@ class OrganizationalUnitScope(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationalUnitScope) -> dict:
+def _serialize_aws_json_1_1(value: OrganizationalUnitScope) -> dict:
     out: dict = {}
     if "organizational_units" in value:
         import capo_fms.types.organizational_unit_id_list
 
         out["OrganizationalUnits"] = (
-            capo_fms.types.organizational_unit_id_list.serialize_aws_json_1_1(
+            capo_fms.types.organizational_unit_id_list._serialize_aws_json_1_1(
                 value["organizational_units"]
             )
         )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: OrganizationalUnitScope) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OrganizationalUnitScope:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationalUnitScope:
     out: OrganizationalUnitScope = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationalUnits") is not None:
         import capo_fms.types.organizational_unit_id_list
 
         out["organizational_units"] = (
-            capo_fms.types.organizational_unit_id_list.deserialize_aws_json_1_1(
+            capo_fms.types.organizational_unit_id_list._deserialize_aws_json_1_1(
                 data["OrganizationalUnits"]
             )
         )
@@ -64,13 +64,13 @@ def deserialize_aws_json_1_1(data: dict) -> OrganizationalUnitScope:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationalUnitScope) -> dict:
+def _serialize_cbor(value: OrganizationalUnitScope) -> dict:
     out: dict = {}
     if "organizational_units" in value:
         import capo_fms.types.organizational_unit_id_list
 
         out["OrganizationalUnits"] = (
-            capo_fms.types.organizational_unit_id_list.serialize_cbor(
+            capo_fms.types.organizational_unit_id_list._serialize_cbor(
                 value["organizational_units"]
             )
         )
@@ -83,13 +83,13 @@ def serialize_cbor(value: OrganizationalUnitScope) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> OrganizationalUnitScope:
+def _deserialize_cbor(data: dict) -> OrganizationalUnitScope:
     out: OrganizationalUnitScope = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationalUnits") is not None:
         import capo_fms.types.organizational_unit_id_list
 
         out["organizational_units"] = (
-            capo_fms.types.organizational_unit_id_list.deserialize_cbor(
+            capo_fms.types.organizational_unit_id_list._deserialize_cbor(
                 data["OrganizationalUnits"]
             )
         )

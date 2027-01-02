@@ -17,7 +17,7 @@ class EntityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityRequest) -> dict:
+def _serialize_json(value: EntityRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["EntityId"] = value["entity_id"]

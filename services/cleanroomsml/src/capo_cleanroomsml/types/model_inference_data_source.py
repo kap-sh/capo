@@ -16,13 +16,13 @@ class ModelInferenceDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInferenceDataSource) -> dict:
+def _serialize_json(value: ModelInferenceDataSource) -> dict:
     out: dict = {}
     out["mlInputChannelArn"] = value["ml_input_channel_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ModelInferenceDataSource:
+def _deserialize_json(data: dict) -> ModelInferenceDataSource:
     out: ModelInferenceDataSource = {}  # type: ignore[typeddict-item]
     if data.get("mlInputChannelArn") is not None:
         out["ml_input_channel_arn"] = data["mlInputChannelArn"]

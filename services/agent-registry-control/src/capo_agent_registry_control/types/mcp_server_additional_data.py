@@ -16,39 +16,39 @@ class McpServerAdditionalData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpServerAdditionalData) -> dict:
+def _serialize_json(value: McpServerAdditionalData) -> dict:
     out: dict = {}
     if "tools" in value:
         import capo_agent_registry_control.types.mcp_tools_descriptor
 
         out["tools"] = (
-            capo_agent_registry_control.types.mcp_tools_descriptor.serialize_json(
+            capo_agent_registry_control.types.mcp_tools_descriptor._serialize_json(
                 value["tools"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> McpServerAdditionalData:
+def _deserialize_json(data: dict) -> McpServerAdditionalData:
     out: McpServerAdditionalData = {}  # type: ignore[typeddict-item]
     if data.get("tools") is not None:
         import capo_agent_registry_control.types.mcp_tools_descriptor
 
         out["tools"] = (
-            capo_agent_registry_control.types.mcp_tools_descriptor.deserialize_json(
+            capo_agent_registry_control.types.mcp_tools_descriptor._deserialize_json(
                 data["tools"]
             )
         )
     return out
 
 
-def redact_sensitive(value: McpServerAdditionalData) -> dict[str, Any]:
+def _redact_sensitive(value: McpServerAdditionalData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tools" in value:
         import capo_agent_registry_control.types.mcp_tools_descriptor
 
         out["tools"] = (
-            capo_agent_registry_control.types.mcp_tools_descriptor.redact_sensitive(
+            capo_agent_registry_control.types.mcp_tools_descriptor._redact_sensitive(
                 value["tools"]
             )
         )

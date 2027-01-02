@@ -9,9 +9,9 @@ ActionImpression: TypeAlias = list["capo_personalize_events.types.action_id.Acti
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionImpression) -> list:
+def _serialize_json(value: ActionImpression) -> list:
     return list(value)
 
 
-def redact_sensitive(value: ActionImpression) -> list[Any]:
+def _redact_sensitive(value: ActionImpression) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

@@ -9,5 +9,5 @@ SizingNodeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingNodeType) -> str:
+def _serialize_json(value: SizingNodeType) -> str:
     return value

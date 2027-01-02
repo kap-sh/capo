@@ -11,7 +11,7 @@ IncompatibilityMessages: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IncompatibilityMessages:
+def _deserialize_aws_json_1_1(data: list) -> IncompatibilityMessages:
     import capo_device_farm.types.incompatibility_message
 
     out: IncompatibilityMessages = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> IncompatibilityMessages:
         if item is None:
             continue
         out.append(
-            capo_device_farm.types.incompatibility_message.deserialize_aws_json_1_1(
+            capo_device_farm.types.incompatibility_message._deserialize_aws_json_1_1(
                 item
             )
         )

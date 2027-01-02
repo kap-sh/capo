@@ -40,12 +40,12 @@ UpdateParameters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateParameters:
+def _deserialize_json(data: dict) -> UpdateParameters:
     if data.get("responderGatewayConfig") is not None:
         import capo_rtbfabric.types.responder_gateway_config_parameters
 
         return {
-            "responderGatewayConfig": capo_rtbfabric.types.responder_gateway_config_parameters.deserialize_json(
+            "responderGatewayConfig": capo_rtbfabric.types.responder_gateway_config_parameters._deserialize_json(
                 data["responderGatewayConfig"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> UpdateParameters:
         import capo_rtbfabric.types.link_config_parameters
 
         return {
-            "linkConfig": capo_rtbfabric.types.link_config_parameters.deserialize_json(
+            "linkConfig": capo_rtbfabric.types.link_config_parameters._deserialize_json(
                 data["linkConfig"]
             )
         }
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> UpdateParameters:
         import capo_rtbfabric.types.link_flow_parameters
 
         return {
-            "linkFlow": capo_rtbfabric.types.link_flow_parameters.deserialize_json(
+            "linkFlow": capo_rtbfabric.types.link_flow_parameters._deserialize_json(
                 data["linkFlow"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> UpdateParameters:
         import capo_rtbfabric.types.routing_rule_parameters
 
         return {
-            "routingRule": capo_rtbfabric.types.routing_rule_parameters.deserialize_json(
+            "routingRule": capo_rtbfabric.types.routing_rule_parameters._deserialize_json(
                 data["routingRule"]
             )
         }
@@ -82,13 +82,13 @@ def deserialize_json(data: dict) -> UpdateParameters:
         raise DeserializationError("UpdateParameters: no recognized variant key")
 
 
-def redact_sensitive(value: UpdateParameters) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "responderGatewayConfig" in value:
         import capo_rtbfabric.types.responder_gateway_config_parameters
 
         out["responderGatewayConfig"] = (
-            capo_rtbfabric.types.responder_gateway_config_parameters.redact_sensitive(
+            capo_rtbfabric.types.responder_gateway_config_parameters._redact_sensitive(
                 value["responderGatewayConfig"]
             )
         )

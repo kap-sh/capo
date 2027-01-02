@@ -32,7 +32,7 @@ class Theme(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Theme:
+def _deserialize_json(data: dict) -> Theme:
     out: Theme = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -43,23 +43,23 @@ def deserialize_json(data: dict) -> Theme:
     if data.get("Version") is not None:
         import capo_quicksight.types.theme_version
 
-        out["version"] = capo_quicksight.types.theme_version.deserialize_json(
+        out["version"] = capo_quicksight.types.theme_version._deserialize_json(
             data["Version"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("Type") is not None:
         import capo_quicksight.types.theme_type
 
-        out["type"] = capo_quicksight.types.theme_type.deserialize_json(data["Type"])
+        out["type"] = capo_quicksight.types.theme_type._deserialize_json(data["Type"])
     return out

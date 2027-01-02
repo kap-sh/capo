@@ -11,7 +11,7 @@ ResourceActivitiesEntryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResourceActivitiesEntryList:
+def _deserialize_cbor(data: list) -> ResourceActivitiesEntryList:
     import capo_assurance.types.resource_activities_entry
 
     out: ResourceActivitiesEntryList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> ResourceActivitiesEntryList:
         if item is None:
             continue
         out.append(
-            capo_assurance.types.resource_activities_entry.deserialize_cbor(item)
+            capo_assurance.types.resource_activities_entry._deserialize_cbor(item)
         )
     return out

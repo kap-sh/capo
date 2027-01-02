@@ -8,6 +8,6 @@ class SendTestEventNotificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SendTestEventNotificationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SendTestEventNotificationResponse:
     out: SendTestEventNotificationResponse = {}  # type: ignore[typeddict-item]
     return out

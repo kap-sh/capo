@@ -21,30 +21,32 @@ class ItemFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemFilters) -> dict:
+def _serialize_json(value: ItemFilters) -> dict:
     out: dict = {}
     if "s3_item_filters" in value:
         import capo_backupsearch.types.s3_item_filters
 
-        out["S3ItemFilters"] = capo_backupsearch.types.s3_item_filters.serialize_json(
+        out["S3ItemFilters"] = capo_backupsearch.types.s3_item_filters._serialize_json(
             value["s3_item_filters"]
         )
     if "ebs_item_filters" in value:
         import capo_backupsearch.types.ebs_item_filters
 
-        out["EBSItemFilters"] = capo_backupsearch.types.ebs_item_filters.serialize_json(
-            value["ebs_item_filters"]
+        out["EBSItemFilters"] = (
+            capo_backupsearch.types.ebs_item_filters._serialize_json(
+                value["ebs_item_filters"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ItemFilters:
+def _deserialize_json(data: dict) -> ItemFilters:
     out: ItemFilters = {}  # type: ignore[typeddict-item]
     if data.get("S3ItemFilters") is not None:
         import capo_backupsearch.types.s3_item_filters
 
         out["s3_item_filters"] = (
-            capo_backupsearch.types.s3_item_filters.deserialize_json(
+            capo_backupsearch.types.s3_item_filters._deserialize_json(
                 data["S3ItemFilters"]
             )
         )
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> ItemFilters:
         import capo_backupsearch.types.ebs_item_filters
 
         out["ebs_item_filters"] = (
-            capo_backupsearch.types.ebs_item_filters.deserialize_json(
+            capo_backupsearch.types.ebs_item_filters._deserialize_json(
                 data["EBSItemFilters"]
             )
         )

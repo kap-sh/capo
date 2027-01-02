@@ -6,5 +6,5 @@ Buildings: TypeAlias = Literal["Buildings3D",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Buildings) -> str:
+def _serialize_json(value: Buildings) -> str:
     return value

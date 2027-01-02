@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceInUse":
-            raise capo_elastic_load_balancing_v2.errors.resource_in_use_exception.ResourceInUseException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.resource_in_use_exception.ResourceInUseException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteTargetGroup"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.delete_target_group_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.delete_target_group_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

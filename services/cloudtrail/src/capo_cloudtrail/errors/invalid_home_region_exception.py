@@ -17,7 +17,7 @@ class InvalidHomeRegionException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidHomeRegionException_:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidHomeRegionException_:
     out: InvalidHomeRegionException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -47,7 +47,7 @@ class InvalidHomeRegionException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidHomeRegionException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

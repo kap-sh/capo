@@ -10,9 +10,9 @@ Eac3LfeControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eac3LfeControl) -> str:
+def _serialize_json(value: Eac3LfeControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Eac3LfeControl:
+def _deserialize_json(data: str) -> Eac3LfeControl:
     return cast(Eac3LfeControl, data)

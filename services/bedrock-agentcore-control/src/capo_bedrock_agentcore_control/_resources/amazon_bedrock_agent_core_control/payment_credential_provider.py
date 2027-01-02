@@ -95,11 +95,11 @@ class PaymentCredentialProvider:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_payment_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.create_payment_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_payment_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePaymentCredentialProvider", redact_input=_redact_input
@@ -157,7 +157,7 @@ class PaymentCredentialProvider:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.get_payment_credential_provider_request.GetPaymentCredentialProviderRequest = {
@@ -220,11 +220,11 @@ class PaymentCredentialProvider:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_payment_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.update_payment_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_payment_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePaymentCredentialProvider", redact_input=_redact_input
@@ -279,7 +279,7 @@ class PaymentCredentialProvider:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePaymentCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_payment_credential_provider_request.DeletePaymentCredentialProviderRequest = {
@@ -331,7 +331,7 @@ class PaymentCredentialProvider:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPaymentCredentialProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_payment_credential_providers_request.ListPaymentCredentialProvidersRequest = {}
@@ -405,11 +405,11 @@ class AsyncPaymentCredentialProvider:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_payment_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.create_payment_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_payment_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePaymentCredentialProvider", redact_input=_redact_input
@@ -468,7 +468,7 @@ class AsyncPaymentCredentialProvider:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPaymentCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.get_payment_credential_provider_request.GetPaymentCredentialProviderRequest = {
@@ -532,11 +532,11 @@ class AsyncPaymentCredentialProvider:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_payment_credential_provider_request
 
-            return capo_bedrock_agentcore_control.types.update_payment_credential_provider_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_payment_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePaymentCredentialProvider", redact_input=_redact_input
@@ -592,7 +592,7 @@ class AsyncPaymentCredentialProvider:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePaymentCredentialProvider")
         )
         input_: capo_bedrock_agentcore_control.types.delete_payment_credential_provider_request.DeletePaymentCredentialProviderRequest = {
@@ -645,7 +645,7 @@ class AsyncPaymentCredentialProvider:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPaymentCredentialProviders")
         )
         input_: capo_bedrock_agentcore_control.types.list_payment_credential_providers_request.ListPaymentCredentialProvidersRequest = {}

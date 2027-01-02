@@ -17,7 +17,7 @@ class CreateDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDestinationResponse:
+def _deserialize_json(data: dict) -> CreateDestinationResponse:
     out: CreateDestinationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

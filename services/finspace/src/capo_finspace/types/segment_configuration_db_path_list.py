@@ -9,9 +9,9 @@ SegmentConfigurationDbPathList: TypeAlias = list["capo_finspace.types.db_path.Db
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentConfigurationDbPathList) -> list:
+def _serialize_json(value: SegmentConfigurationDbPathList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SegmentConfigurationDbPathList:
+def _deserialize_json(data: list) -> SegmentConfigurationDbPathList:
     return [item for item in data if item is not None]

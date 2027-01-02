@@ -21,7 +21,7 @@ class AdamParamsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdamParamsConfig) -> dict:
+def _serialize_json(value: AdamParamsConfig) -> dict:
     out: dict = {}
     out["learningRate"] = (
         "NaN"

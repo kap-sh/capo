@@ -31,7 +31,7 @@ class InsightRootCause(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightRootCause:
+def _deserialize_json(data: dict) -> InsightRootCause:
     out: InsightRootCause = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> InsightRootCause:
         import capo_bedrock_agentcore.types.insight_sample_session_list
 
         out["sample_sessions"] = (
-            capo_bedrock_agentcore.types.insight_sample_session_list.deserialize_json(
+            capo_bedrock_agentcore.types.insight_sample_session_list._deserialize_json(
                 data["sampleSessions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InsightRootCause) -> dict[str, Any]:
+def _redact_sensitive(value: InsightRootCause) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -68,7 +68,7 @@ def redact_sensitive(value: InsightRootCause) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.insight_sample_session_list
 
         out["sample_sessions"] = (
-            capo_bedrock_agentcore.types.insight_sample_session_list.redact_sensitive(
+            capo_bedrock_agentcore.types.insight_sample_session_list._redact_sensitive(
                 value["sample_sessions"]
             )
         )

@@ -23,7 +23,7 @@ class Root(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Root:
+def _deserialize_aws_json_1_1(data: dict) -> Root:
     out: Root = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> Root:
         import capo_organizations.types.policy_types
 
         out["policy_types"] = (
-            capo_organizations.types.policy_types.deserialize_aws_json_1_1(
+            capo_organizations.types.policy_types._deserialize_aws_json_1_1(
                 data["PolicyTypes"]
             )
         )

@@ -43,7 +43,7 @@ class DataQualityRuleResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityRuleResult) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityRuleResult) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: DataQualityRuleResult) -> dict:
         import capo_glue.types.data_quality_rule_result_status
 
         out["Result"] = (
-            capo_glue.types.data_quality_rule_result_status.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_result_status._serialize_aws_json_1_1(
                 value["result"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: DataQualityRuleResult) -> dict:
         import capo_glue.types.evaluated_metrics_map
 
         out["EvaluatedMetrics"] = (
-            capo_glue.types.evaluated_metrics_map.serialize_aws_json_1_1(
+            capo_glue.types.evaluated_metrics_map._serialize_aws_json_1_1(
                 value["evaluated_metrics"]
             )
         )
@@ -72,17 +72,17 @@ def serialize_aws_json_1_1(value: DataQualityRuleResult) -> dict:
     if "rule_metrics" in value:
         import capo_glue.types.rule_metrics_map
 
-        out["RuleMetrics"] = capo_glue.types.rule_metrics_map.serialize_aws_json_1_1(
+        out["RuleMetrics"] = capo_glue.types.rule_metrics_map._serialize_aws_json_1_1(
             value["rule_metrics"]
         )
     if "labels" in value:
         import capo_glue.types.labels
 
-        out["Labels"] = capo_glue.types.labels.serialize_aws_json_1_1(value["labels"])
+        out["Labels"] = capo_glue.types.labels._serialize_aws_json_1_1(value["labels"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityRuleResult:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityRuleResult:
     out: DataQualityRuleResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityRuleResult:
         import capo_glue.types.data_quality_rule_result_status
 
         out["result"] = (
-            capo_glue.types.data_quality_rule_result_status.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_result_status._deserialize_aws_json_1_1(
                 data["Result"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityRuleResult:
         import capo_glue.types.evaluated_metrics_map
 
         out["evaluated_metrics"] = (
-            capo_glue.types.evaluated_metrics_map.deserialize_aws_json_1_1(
+            capo_glue.types.evaluated_metrics_map._deserialize_aws_json_1_1(
                 data["EvaluatedMetrics"]
             )
         )
@@ -111,17 +111,19 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityRuleResult:
     if data.get("RuleMetrics") is not None:
         import capo_glue.types.rule_metrics_map
 
-        out["rule_metrics"] = capo_glue.types.rule_metrics_map.deserialize_aws_json_1_1(
-            data["RuleMetrics"]
+        out["rule_metrics"] = (
+            capo_glue.types.rule_metrics_map._deserialize_aws_json_1_1(
+                data["RuleMetrics"]
+            )
         )
     if data.get("Labels") is not None:
         import capo_glue.types.labels
 
-        out["labels"] = capo_glue.types.labels.deserialize_aws_json_1_1(data["Labels"])
+        out["labels"] = capo_glue.types.labels._deserialize_aws_json_1_1(data["Labels"])
     return out
 
 
-def redact_sensitive(value: DataQualityRuleResult) -> dict[str, Any]:
+def _redact_sensitive(value: DataQualityRuleResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

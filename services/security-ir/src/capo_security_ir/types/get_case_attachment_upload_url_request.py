@@ -22,7 +22,7 @@ class GetCaseAttachmentUploadUrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCaseAttachmentUploadUrlRequest) -> dict:
+def _serialize_json(value: GetCaseAttachmentUploadUrlRequest) -> dict:
     out: dict = {}
     out["fileName"] = value["file_name"]
     out["contentLength"] = value["content_length"]
@@ -31,7 +31,7 @@ def serialize_json(value: GetCaseAttachmentUploadUrlRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: GetCaseAttachmentUploadUrlRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetCaseAttachmentUploadUrlRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_name" in value:
         out["file_name"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class WorkerConfigurationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkerConfigurationDescription:
+def _deserialize_json(data: dict) -> WorkerConfigurationDescription:
     out: WorkerConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("revision") is not None:
         out["revision"] = data["revision"]

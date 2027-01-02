@@ -8,6 +8,6 @@ class DeleteConnectorProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConnectorProfileResponse:
+def _deserialize_json(data: dict) -> DeleteConnectorProfileResponse:
     out: DeleteConnectorProfileResponse = {}  # type: ignore[typeddict-item]
     return out

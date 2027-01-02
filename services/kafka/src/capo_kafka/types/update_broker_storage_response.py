@@ -16,7 +16,7 @@ class UpdateBrokerStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBrokerStorageResponse:
+def _deserialize_json(data: dict) -> UpdateBrokerStorageResponse:
     out: UpdateBrokerStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]

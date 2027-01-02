@@ -17,13 +17,13 @@ class ListAppsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppsResponse:
+def _deserialize_json(data: dict) -> ListAppsResponse:
     out: ListAppsResponse = {}  # type: ignore[typeddict-item]
     if data.get("appSummaries") is not None:
         import capo_resiliencehub.types.app_summary_list
 
         out["app_summaries"] = (
-            capo_resiliencehub.types.app_summary_list.deserialize_json(
+            capo_resiliencehub.types.app_summary_list._deserialize_json(
                 data["appSummaries"]
             )
         )

@@ -11,7 +11,7 @@ class ServiceLevelObjectiveEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelObjectiveEntity) -> dict:
+def _serialize_json(value: ServiceLevelObjectiveEntity) -> dict:
     out: dict = {}
     if "slo_name" in value:
         out["SloName"] = value["slo_name"]

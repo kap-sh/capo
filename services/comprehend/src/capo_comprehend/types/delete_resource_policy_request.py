@@ -19,7 +19,7 @@ class DeleteResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteResourcePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteResourcePolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "policy_revision_id" in value:
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: DeleteResourcePolicyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteResourcePolicyRequest) -> dict:
+def _serialize_cbor(value: DeleteResourcePolicyRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "policy_revision_id" in value:

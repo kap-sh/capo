@@ -11,7 +11,7 @@ ATIMetricDataPointsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ATIMetricDataPointsList:
+def _deserialize_aws_json_1_1(data: list) -> ATIMetricDataPointsList:
     import capo_frauddetector.types.ati_metric_data_point
 
     out: ATIMetricDataPointsList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ATIMetricDataPointsList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.ati_metric_data_point.deserialize_aws_json_1_1(
+            capo_frauddetector.types.ati_metric_data_point._deserialize_aws_json_1_1(
                 item
             )
         )

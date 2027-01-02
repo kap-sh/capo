@@ -51,7 +51,7 @@ class ServiceLinkVirtualInterface(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ServiceLinkVirtualInterface:
+def _deserialize_ec2_query(el: Element) -> ServiceLinkVirtualInterface:
     out: ServiceLinkVirtualInterface = {}  # type: ignore[typeddict-item]
     child_service_link_virtual_interface_id = el.find("serviceLinkVirtualInterfaceId")
     if child_service_link_virtual_interface_id is not None:
@@ -91,13 +91,13 @@ def deserialize_ec2_query(el: Element) -> ServiceLinkVirtualInterface:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_configuration_state = el.find("configurationState")
     if child_configuration_state is not None:
         import capo_ec2.types.service_link_virtual_interface_configuration_state
 
         out["configuration_state"] = (
-            capo_ec2.types.service_link_virtual_interface_configuration_state.deserialize_ec2_query(
+            capo_ec2.types.service_link_virtual_interface_configuration_state._deserialize_ec2_query(
                 child_configuration_state
             )
         )

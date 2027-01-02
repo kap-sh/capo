@@ -16,20 +16,20 @@ class OpportunitySearchAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAddress:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAddress:
     out: OpportunitySearchAddress = {}  # type: ignore[typeddict-item]
     if data.get("CountryCode") is not None:
         import capo_partnercentral_selling.types.country_code
 
         out["country_code"] = (
-            capo_partnercentral_selling.types.country_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.country_code._deserialize_aws_json_1_0(
                 data["CountryCode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchAddress) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySearchAddress) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "country_code" in value:
         out["country_code"] = "*** Sensitive Data Redacted ***"

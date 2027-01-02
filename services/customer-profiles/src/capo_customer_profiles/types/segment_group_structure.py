@@ -19,30 +19,30 @@ class SegmentGroupStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentGroupStructure) -> dict:
+def _serialize_json(value: SegmentGroupStructure) -> dict:
     out: dict = {}
     if "groups" in value:
         import capo_customer_profiles.types.segment_group_list
 
-        out["Groups"] = capo_customer_profiles.types.segment_group_list.serialize_json(
+        out["Groups"] = capo_customer_profiles.types.segment_group_list._serialize_json(
             value["groups"]
         )
     if "include" in value:
         import capo_customer_profiles.types.include_options
 
-        out["Include"] = capo_customer_profiles.types.include_options.serialize_json(
+        out["Include"] = capo_customer_profiles.types.include_options._serialize_json(
             value["include"]
         )
     return out
 
 
-def redact_sensitive(value: SegmentGroupStructure) -> dict[str, Any]:
+def _redact_sensitive(value: SegmentGroupStructure) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "groups" in value:
         import capo_customer_profiles.types.segment_group_list
 
         out["groups"] = (
-            capo_customer_profiles.types.segment_group_list.redact_sensitive(
+            capo_customer_profiles.types.segment_group_list._redact_sensitive(
                 value["groups"]
             )
         )

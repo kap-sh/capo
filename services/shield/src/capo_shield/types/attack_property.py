@@ -28,19 +28,19 @@ class AttackProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttackProperty:
+def _deserialize_aws_json_1_1(data: dict) -> AttackProperty:
     out: AttackProperty = {}  # type: ignore[typeddict-item]
     if data.get("AttackLayer") is not None:
         import capo_shield.types.attack_layer
 
-        out["attack_layer"] = capo_shield.types.attack_layer.deserialize_aws_json_1_1(
+        out["attack_layer"] = capo_shield.types.attack_layer._deserialize_aws_json_1_1(
             data["AttackLayer"]
         )
     if data.get("AttackPropertyIdentifier") is not None:
         import capo_shield.types.attack_property_identifier
 
         out["attack_property_identifier"] = (
-            capo_shield.types.attack_property_identifier.deserialize_aws_json_1_1(
+            capo_shield.types.attack_property_identifier._deserialize_aws_json_1_1(
                 data["AttackPropertyIdentifier"]
             )
         )
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> AttackProperty:
         import capo_shield.types.top_contributors
 
         out["top_contributors"] = (
-            capo_shield.types.top_contributors.deserialize_aws_json_1_1(
+            capo_shield.types.top_contributors._deserialize_aws_json_1_1(
                 data["TopContributors"]
             )
         )
     if data.get("Unit") is not None:
         import capo_shield.types.unit
 
-        out["unit"] = capo_shield.types.unit.deserialize_aws_json_1_1(data["Unit"])
+        out["unit"] = capo_shield.types.unit._deserialize_aws_json_1_1(data["Unit"])
     if data.get("Total") is not None:
         out["total"] = data["Total"]
     else:
@@ -64,32 +64,32 @@ def deserialize_aws_json_1_1(data: dict) -> AttackProperty:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AttackProperty:
+def _deserialize_cbor(data: dict) -> AttackProperty:
     out: AttackProperty = {}  # type: ignore[typeddict-item]
     if data.get("AttackLayer") is not None:
         import capo_shield.types.attack_layer
 
-        out["attack_layer"] = capo_shield.types.attack_layer.deserialize_cbor(
+        out["attack_layer"] = capo_shield.types.attack_layer._deserialize_cbor(
             data["AttackLayer"]
         )
     if data.get("AttackPropertyIdentifier") is not None:
         import capo_shield.types.attack_property_identifier
 
         out["attack_property_identifier"] = (
-            capo_shield.types.attack_property_identifier.deserialize_cbor(
+            capo_shield.types.attack_property_identifier._deserialize_cbor(
                 data["AttackPropertyIdentifier"]
             )
         )
     if data.get("TopContributors") is not None:
         import capo_shield.types.top_contributors
 
-        out["top_contributors"] = capo_shield.types.top_contributors.deserialize_cbor(
+        out["top_contributors"] = capo_shield.types.top_contributors._deserialize_cbor(
             data["TopContributors"]
         )
     if data.get("Unit") is not None:
         import capo_shield.types.unit
 
-        out["unit"] = capo_shield.types.unit.deserialize_cbor(data["Unit"])
+        out["unit"] = capo_shield.types.unit._deserialize_cbor(data["Unit"])
     if data.get("Total") is not None:
         out["total"] = data["Total"]
     else:

@@ -11,7 +11,7 @@ RuleGroups: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RuleGroups:
+def _deserialize_aws_json_1_0(data: list) -> RuleGroups:
     import capo_network_firewall.types.rule_group_metadata
 
     out: RuleGroups = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RuleGroups:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.rule_group_metadata.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_metadata._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RuleGroups:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RuleGroups:
+def _deserialize_cbor(data: list) -> RuleGroups:
     import capo_network_firewall.types.rule_group_metadata
 
     out: RuleGroups = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> RuleGroups:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.rule_group_metadata.deserialize_cbor(item)
+            capo_network_firewall.types.rule_group_metadata._deserialize_cbor(item)
         )
     return out

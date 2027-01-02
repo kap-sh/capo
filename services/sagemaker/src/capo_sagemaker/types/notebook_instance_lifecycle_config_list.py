@@ -11,20 +11,20 @@ NotebookInstanceLifecycleConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotebookInstanceLifecycleConfigList) -> list:
+def _serialize_aws_json_1_1(value: NotebookInstanceLifecycleConfigList) -> list:
     import capo_sagemaker.types.notebook_instance_lifecycle_hook
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.notebook_instance_lifecycle_hook.serialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_lifecycle_hook._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> NotebookInstanceLifecycleConfigList:
+def _deserialize_aws_json_1_1(data: list) -> NotebookInstanceLifecycleConfigList:
     import capo_sagemaker.types.notebook_instance_lifecycle_hook
 
     out: NotebookInstanceLifecycleConfigList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> NotebookInstanceLifecycleConfigList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.notebook_instance_lifecycle_hook.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_lifecycle_hook._deserialize_aws_json_1_1(
                 item
             )
         )

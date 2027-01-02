@@ -13,19 +13,19 @@ ResourceScopeMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResourceScopeMap) -> dict:
+def _serialize_json(input_to_serialize: ResourceScopeMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_network_security_manager.types.resource_scope
         import capo_network_security_manager.types.scope_resource_type
 
         out[
-            capo_network_security_manager.types.scope_resource_type.serialize_json(key)
-        ] = capo_network_security_manager.types.resource_scope.serialize_json(value)
+            capo_network_security_manager.types.scope_resource_type._serialize_json(key)
+        ] = capo_network_security_manager.types.resource_scope._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ResourceScopeMap:
+def _deserialize_json(data: dict) -> ResourceScopeMap:
     out: ResourceScopeMap = {}
     for key, value in data.items():
         import capo_network_security_manager.types.scope_resource_type
@@ -35,8 +35,8 @@ def deserialize_json(data: dict) -> ResourceScopeMap:
         import capo_network_security_manager.types.resource_scope
 
         out[
-            capo_network_security_manager.types.scope_resource_type.deserialize_json(
+            capo_network_security_manager.types.scope_resource_type._deserialize_json(
                 key
             )
-        ] = capo_network_security_manager.types.resource_scope.deserialize_json(value)
+        ] = capo_network_security_manager.types.resource_scope._deserialize_json(value)
     return out

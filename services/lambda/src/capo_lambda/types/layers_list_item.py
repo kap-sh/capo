@@ -28,7 +28,7 @@ class LayersListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LayersListItem:
+def _deserialize_json(data: dict) -> LayersListItem:
     out: LayersListItem = {}  # type: ignore[typeddict-item]
     if data.get("LayerName") is not None:
         out["layer_name"] = data["LayerName"]
@@ -39,12 +39,12 @@ def deserialize_json(data: dict) -> LayersListItem:
     if data.get("State") is not None:
         import capo_lambda.types.layer_state
 
-        out["state"] = capo_lambda.types.layer_state.deserialize_json(data["State"])
+        out["state"] = capo_lambda.types.layer_state._deserialize_json(data["State"])
     if data.get("LatestMatchingVersion") is not None:
         import capo_lambda.types.layer_versions_list_item
 
         out["latest_matching_version"] = (
-            capo_lambda.types.layer_versions_list_item.deserialize_json(
+            capo_lambda.types.layer_versions_list_item._deserialize_json(
                 data["LatestMatchingVersion"]
             )
         )

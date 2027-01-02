@@ -19,7 +19,7 @@ class InvalidNetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvalidNetworkInterface:
+def _deserialize_aws_json_1_0(data: dict) -> InvalidNetworkInterface:
     out: InvalidNetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("interfaceId") is not None:
         out["interface_id"] = data["interfaceId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvalidNetworkInterface:
         import capo_iotfleetwise.types.network_interface_failure_reason
 
         out["reason"] = (
-            capo_iotfleetwise.types.network_interface_failure_reason.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.network_interface_failure_reason._deserialize_aws_json_1_0(
                 data["reason"]
             )
         )

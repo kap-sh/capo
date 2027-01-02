@@ -11,13 +11,13 @@ TaskRunManifestPropertiesListRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskRunManifestPropertiesListRequest) -> list:
+def _serialize_json(value: TaskRunManifestPropertiesListRequest) -> list:
     import capo_deadline.types.task_run_manifest_properties_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_deadline.types.task_run_manifest_properties_request.serialize_json(
+            capo_deadline.types.task_run_manifest_properties_request._serialize_json(
                 item
             )
         )

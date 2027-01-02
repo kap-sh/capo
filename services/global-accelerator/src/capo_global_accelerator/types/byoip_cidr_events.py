@@ -11,7 +11,7 @@ ByoipCidrEvents: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ByoipCidrEvents:
+def _deserialize_aws_json_1_1(data: list) -> ByoipCidrEvents:
     import capo_global_accelerator.types.byoip_cidr_event
 
     out: ByoipCidrEvents = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ByoipCidrEvents:
         if item is None:
             continue
         out.append(
-            capo_global_accelerator.types.byoip_cidr_event.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.byoip_cidr_event._deserialize_aws_json_1_1(
                 item
             )
         )

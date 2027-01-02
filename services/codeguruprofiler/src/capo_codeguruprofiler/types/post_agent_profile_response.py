@@ -8,6 +8,6 @@ class PostAgentProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PostAgentProfileResponse:
+def _deserialize_json(data: dict) -> PostAgentProfileResponse:
     out: PostAgentProfileResponse = {}  # type: ignore[typeddict-item]
     return out

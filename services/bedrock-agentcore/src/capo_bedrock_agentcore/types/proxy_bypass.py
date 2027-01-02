@@ -16,26 +16,26 @@ class ProxyBypass(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProxyBypass) -> dict:
+def _serialize_json(value: ProxyBypass) -> dict:
     out: dict = {}
     if "domain_patterns" in value:
         import capo_bedrock_agentcore.types.domain_patterns
 
         out["domainPatterns"] = (
-            capo_bedrock_agentcore.types.domain_patterns.serialize_json(
+            capo_bedrock_agentcore.types.domain_patterns._serialize_json(
                 value["domain_patterns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProxyBypass:
+def _deserialize_json(data: dict) -> ProxyBypass:
     out: ProxyBypass = {}  # type: ignore[typeddict-item]
     if data.get("domainPatterns") is not None:
         import capo_bedrock_agentcore.types.domain_patterns
 
         out["domain_patterns"] = (
-            capo_bedrock_agentcore.types.domain_patterns.deserialize_json(
+            capo_bedrock_agentcore.types.domain_patterns._deserialize_json(
                 data["domainPatterns"]
             )
         )

@@ -14,13 +14,13 @@ class AclConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AclConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AclConfiguration) -> dict:
     out: dict = {}
     out["AllowedGroupsColumnName"] = value["allowed_groups_column_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AclConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AclConfiguration:
     out: AclConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AllowedGroupsColumnName") is not None:
         out["allowed_groups_column_name"] = data["AllowedGroupsColumnName"]

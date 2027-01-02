@@ -48,7 +48,7 @@ class Comment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Comment:
+def _deserialize_aws_json_1_1(data: dict) -> Comment:
     out: Comment = {}  # type: ignore[typeddict-item]
     if data.get("commentId") is not None:
         out["comment_id"] = data["commentId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Comment:
         import capo_codecommit.types.creation_date
 
         out["creation_date"] = (
-            capo_codecommit.types.creation_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.creation_date._deserialize_aws_json_1_1(
                 data["creationDate"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> Comment:
         import capo_codecommit.types.last_modified_date
 
         out["last_modified_date"] = (
-            capo_codecommit.types.last_modified_date.deserialize_aws_json_1_1(
+            capo_codecommit.types.last_modified_date._deserialize_aws_json_1_1(
                 data["lastModifiedDate"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Comment:
         import capo_codecommit.types.caller_reactions
 
         out["caller_reactions"] = (
-            capo_codecommit.types.caller_reactions.deserialize_aws_json_1_1(
+            capo_codecommit.types.caller_reactions._deserialize_aws_json_1_1(
                 data["callerReactions"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> Comment:
         import capo_codecommit.types.reaction_counts_map
 
         out["reaction_counts"] = (
-            capo_codecommit.types.reaction_counts_map.deserialize_aws_json_1_1(
+            capo_codecommit.types.reaction_counts_map._deserialize_aws_json_1_1(
                 data["reactionCounts"]
             )
         )

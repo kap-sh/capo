@@ -19,27 +19,27 @@ class EFSAuthorizationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EFSAuthorizationConfig) -> dict:
+def _serialize_json(value: EFSAuthorizationConfig) -> dict:
     out: dict = {}
     if "access_point_id" in value:
         out["accessPointId"] = value["access_point_id"]
     if "iam" in value:
         import capo_batch.types.efs_authorization_config_iam
 
-        out["iam"] = capo_batch.types.efs_authorization_config_iam.serialize_json(
+        out["iam"] = capo_batch.types.efs_authorization_config_iam._serialize_json(
             value["iam"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EFSAuthorizationConfig:
+def _deserialize_json(data: dict) -> EFSAuthorizationConfig:
     out: EFSAuthorizationConfig = {}  # type: ignore[typeddict-item]
     if data.get("accessPointId") is not None:
         out["access_point_id"] = data["accessPointId"]
     if data.get("iam") is not None:
         import capo_batch.types.efs_authorization_config_iam
 
-        out["iam"] = capo_batch.types.efs_authorization_config_iam.deserialize_json(
+        out["iam"] = capo_batch.types.efs_authorization_config_iam._deserialize_json(
             data["iam"]
         )
     return out

@@ -19,7 +19,7 @@ ReferenceItem: TypeAlias = ReferenceItemReferenceArnMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceItem) -> dict:
+def _serialize_json(value: ReferenceItem) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReferenceItem: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ReferenceItem) -> dict:
         raise SerializationError("ReferenceItem: no variant present")
 
 
-def deserialize_json(data: dict) -> ReferenceItem:
+def _deserialize_json(data: dict) -> ReferenceItem:
     if data.get("referenceArn") is not None:
         return {"referenceArn": data["referenceArn"]}
     else:

@@ -26,7 +26,7 @@ class GetPercentilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPercentilesRequest) -> dict:
+def _serialize_json(value: GetPercentilesRequest) -> dict:
     out: dict = {}
     if "index_name" in value:
         out["indexName"] = value["index_name"]
@@ -38,5 +38,5 @@ def serialize_json(value: GetPercentilesRequest) -> dict:
     if "percents" in value:
         import capo_iot.types.percent_list
 
-        out["percents"] = capo_iot.types.percent_list.serialize_json(value["percents"])
+        out["percents"] = capo_iot.types.percent_list._serialize_json(value["percents"])
     return out

@@ -27,7 +27,7 @@ class ListDeploymentInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDeploymentInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListDeploymentInstancesInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     if "next_token" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListDeploymentInstancesInput) -> dict:
         import capo_codedeploy.types.instance_status_list
 
         out["instanceStatusFilter"] = (
-            capo_codedeploy.types.instance_status_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.instance_status_list._serialize_aws_json_1_1(
                 value["instance_status_filter"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ListDeploymentInstancesInput) -> dict:
         import capo_codedeploy.types.instance_type_list
 
         out["instanceTypeFilter"] = (
-            capo_codedeploy.types.instance_type_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.instance_type_list._serialize_aws_json_1_1(
                 value["instance_type_filter"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ListDeploymentInstancesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDeploymentInstancesInput) -> dict:
+def _serialize_cbor(value: ListDeploymentInstancesInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     if "next_token" in value:
@@ -61,7 +61,7 @@ def serialize_cbor(value: ListDeploymentInstancesInput) -> dict:
         import capo_codedeploy.types.instance_status_list
 
         out["instanceStatusFilter"] = (
-            capo_codedeploy.types.instance_status_list.serialize_cbor(
+            capo_codedeploy.types.instance_status_list._serialize_cbor(
                 value["instance_status_filter"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_cbor(value: ListDeploymentInstancesInput) -> dict:
         import capo_codedeploy.types.instance_type_list
 
         out["instanceTypeFilter"] = (
-            capo_codedeploy.types.instance_type_list.serialize_cbor(
+            capo_codedeploy.types.instance_type_list._serialize_cbor(
                 value["instance_type_filter"]
             )
         )

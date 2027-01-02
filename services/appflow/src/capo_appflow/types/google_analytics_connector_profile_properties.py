@@ -8,11 +8,11 @@ class GoogleAnalyticsConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GoogleAnalyticsConnectorProfileProperties) -> dict:
+def _serialize_json(value: GoogleAnalyticsConnectorProfileProperties) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> GoogleAnalyticsConnectorProfileProperties:
+def _deserialize_json(data: dict) -> GoogleAnalyticsConnectorProfileProperties:
     out: GoogleAnalyticsConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     return out

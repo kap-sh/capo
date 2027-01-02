@@ -35,7 +35,7 @@ class UpdateNotificationRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNotificationRuleRequest) -> dict:
+def _serialize_json(value: UpdateNotificationRuleRequest) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     if "name" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateNotificationRuleRequest) -> dict:
         import capo_codestar_notifications.types.notification_rule_status
 
         out["Status"] = (
-            capo_codestar_notifications.types.notification_rule_status.serialize_json(
+            capo_codestar_notifications.types.notification_rule_status._serialize_json(
                 value["status"]
             )
         )
@@ -52,35 +52,35 @@ def serialize_json(value: UpdateNotificationRuleRequest) -> dict:
         import capo_codestar_notifications.types.event_type_ids
 
         out["EventTypeIds"] = (
-            capo_codestar_notifications.types.event_type_ids.serialize_json(
+            capo_codestar_notifications.types.event_type_ids._serialize_json(
                 value["event_type_ids"]
             )
         )
     if "targets" in value:
         import capo_codestar_notifications.types.targets
 
-        out["Targets"] = capo_codestar_notifications.types.targets.serialize_json(
+        out["Targets"] = capo_codestar_notifications.types.targets._serialize_json(
             value["targets"]
         )
     if "detail_type" in value:
         import capo_codestar_notifications.types.detail_type
 
         out["DetailType"] = (
-            capo_codestar_notifications.types.detail_type.serialize_json(
+            capo_codestar_notifications.types.detail_type._serialize_json(
                 value["detail_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateNotificationRuleRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateNotificationRuleRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
     if "targets" in value:
         import capo_codestar_notifications.types.targets
 
-        out["targets"] = capo_codestar_notifications.types.targets.redact_sensitive(
+        out["targets"] = capo_codestar_notifications.types.targets._redact_sensitive(
             value["targets"]
         )
     return out

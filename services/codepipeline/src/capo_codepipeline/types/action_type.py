@@ -31,12 +31,12 @@ class ActionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionType:
+def _deserialize_aws_json_1_1(data: dict) -> ActionType:
     out: ActionType = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         import capo_codepipeline.types.action_type_id
 
-        out["id"] = capo_codepipeline.types.action_type_id.deserialize_aws_json_1_1(
+        out["id"] = capo_codepipeline.types.action_type_id._deserialize_aws_json_1_1(
             data["id"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionType:
         import capo_codepipeline.types.action_type_settings
 
         out["settings"] = (
-            capo_codepipeline.types.action_type_settings.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_settings._deserialize_aws_json_1_1(
                 data["settings"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionType:
         import capo_codepipeline.types.action_configuration_property_list
 
         out["action_configuration_properties"] = (
-            capo_codepipeline.types.action_configuration_property_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_configuration_property_list._deserialize_aws_json_1_1(
                 data["actionConfigurationProperties"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionType:
         import capo_codepipeline.types.artifact_details
 
         out["input_artifact_details"] = (
-            capo_codepipeline.types.artifact_details.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_details._deserialize_aws_json_1_1(
                 data["inputArtifactDetails"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionType:
         import capo_codepipeline.types.artifact_details
 
         out["output_artifact_details"] = (
-            capo_codepipeline.types.artifact_details.deserialize_aws_json_1_1(
+            capo_codepipeline.types.artifact_details._deserialize_aws_json_1_1(
                 data["outputArtifactDetails"]
             )
         )
@@ -81,25 +81,27 @@ def deserialize_aws_json_1_1(data: dict) -> ActionType:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActionType:
+def _deserialize_cbor(data: dict) -> ActionType:
     out: ActionType = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         import capo_codepipeline.types.action_type_id
 
-        out["id"] = capo_codepipeline.types.action_type_id.deserialize_cbor(data["id"])
+        out["id"] = capo_codepipeline.types.action_type_id._deserialize_cbor(data["id"])
     else:
         raise DeserializationError("ActionType.id required")
     if data.get("settings") is not None:
         import capo_codepipeline.types.action_type_settings
 
-        out["settings"] = capo_codepipeline.types.action_type_settings.deserialize_cbor(
-            data["settings"]
+        out["settings"] = (
+            capo_codepipeline.types.action_type_settings._deserialize_cbor(
+                data["settings"]
+            )
         )
     if data.get("actionConfigurationProperties") is not None:
         import capo_codepipeline.types.action_configuration_property_list
 
         out["action_configuration_properties"] = (
-            capo_codepipeline.types.action_configuration_property_list.deserialize_cbor(
+            capo_codepipeline.types.action_configuration_property_list._deserialize_cbor(
                 data["actionConfigurationProperties"]
             )
         )
@@ -107,7 +109,7 @@ def deserialize_cbor(data: dict) -> ActionType:
         import capo_codepipeline.types.artifact_details
 
         out["input_artifact_details"] = (
-            capo_codepipeline.types.artifact_details.deserialize_cbor(
+            capo_codepipeline.types.artifact_details._deserialize_cbor(
                 data["inputArtifactDetails"]
             )
         )
@@ -117,7 +119,7 @@ def deserialize_cbor(data: dict) -> ActionType:
         import capo_codepipeline.types.artifact_details
 
         out["output_artifact_details"] = (
-            capo_codepipeline.types.artifact_details.deserialize_cbor(
+            capo_codepipeline.types.artifact_details._deserialize_cbor(
                 data["outputArtifactDetails"]
             )
         )

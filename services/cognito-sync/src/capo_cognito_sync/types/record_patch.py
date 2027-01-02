@@ -26,11 +26,11 @@ class RecordPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordPatch) -> dict:
+def _serialize_json(value: RecordPatch) -> dict:
     out: dict = {}
     import capo_cognito_sync.types.operation
 
-    out["Op"] = capo_cognito_sync.types.operation.serialize_json(value["op"])
+    out["Op"] = capo_cognito_sync.types.operation._serialize_json(value["op"])
     out["Key"] = value["key"]
     if "value" in value:
         out["Value"] = value["value"]
@@ -38,7 +38,7 @@ def serialize_json(value: RecordPatch) -> dict:
     if "device_last_modified_date" in value:
         import capo_cognito_sync.types.date
 
-        out["DeviceLastModifiedDate"] = capo_cognito_sync.types.date.serialize_json(
+        out["DeviceLastModifiedDate"] = capo_cognito_sync.types.date._serialize_json(
             value["device_last_modified_date"]
         )
     return out

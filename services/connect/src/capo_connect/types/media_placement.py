@@ -22,7 +22,7 @@ class MediaPlacement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaPlacement:
+def _deserialize_json(data: dict) -> MediaPlacement:
     out: MediaPlacement = {}  # type: ignore[typeddict-item]
     if data.get("AudioHostUrl") is not None:
         out["audio_host_url"] = data["AudioHostUrl"]

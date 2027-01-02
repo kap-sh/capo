@@ -8,6 +8,6 @@ class GetIntelligenceConfigurationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetIntelligenceConfigurationInput) -> dict:
+def _serialize_cbor(value: GetIntelligenceConfigurationInput) -> dict:
     out: dict = {}
     return out

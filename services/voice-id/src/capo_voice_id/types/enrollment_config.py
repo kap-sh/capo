@@ -21,7 +21,7 @@ class EnrollmentConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnrollmentConfig) -> dict:
+def _serialize_aws_json_1_0(value: EnrollmentConfig) -> dict:
     out: dict = {}
     if "existing_enrollment_action" in value:
         out["ExistingEnrollmentAction"] = value["existing_enrollment_action"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_0(value: EnrollmentConfig) -> dict:
         import capo_voice_id.types.enrollment_job_fraud_detection_config
 
         out["FraudDetectionConfig"] = (
-            capo_voice_id.types.enrollment_job_fraud_detection_config.serialize_aws_json_1_0(
+            capo_voice_id.types.enrollment_job_fraud_detection_config._serialize_aws_json_1_0(
                 value["fraud_detection_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EnrollmentConfig:
+def _deserialize_aws_json_1_0(data: dict) -> EnrollmentConfig:
     out: EnrollmentConfig = {}  # type: ignore[typeddict-item]
     if data.get("ExistingEnrollmentAction") is not None:
         out["existing_enrollment_action"] = data["ExistingEnrollmentAction"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> EnrollmentConfig:
         import capo_voice_id.types.enrollment_job_fraud_detection_config
 
         out["fraud_detection_config"] = (
-            capo_voice_id.types.enrollment_job_fraud_detection_config.deserialize_aws_json_1_0(
+            capo_voice_id.types.enrollment_job_fraud_detection_config._deserialize_aws_json_1_0(
                 data["FraudDetectionConfig"]
             )
         )

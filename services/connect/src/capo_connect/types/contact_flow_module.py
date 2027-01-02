@@ -65,7 +65,7 @@ class ContactFlowModule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactFlowModule:
+def _deserialize_json(data: dict) -> ContactFlowModule:
     out: ContactFlowModule = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -80,19 +80,19 @@ def deserialize_json(data: dict) -> ContactFlowModule:
     if data.get("State") is not None:
         import capo_connect.types.contact_flow_module_state
 
-        out["state"] = capo_connect.types.contact_flow_module_state.deserialize_json(
+        out["state"] = capo_connect.types.contact_flow_module_state._deserialize_json(
             data["State"]
         )
     if data.get("Status") is not None:
         import capo_connect.types.contact_flow_module_status
 
-        out["status"] = capo_connect.types.contact_flow_module_status.deserialize_json(
+        out["status"] = capo_connect.types.contact_flow_module_status._deserialize_json(
             data["Status"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("FlowModuleContentSha256") is not None:
         out["flow_module_content_sha256"] = data["FlowModuleContentSha256"]
     if data.get("Version") is not None:
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ContactFlowModule:
         import capo_connect.types.external_invocation_configuration
 
         out["external_invocation_configuration"] = (
-            capo_connect.types.external_invocation_configuration.deserialize_json(
+            capo_connect.types.external_invocation_configuration._deserialize_json(
                 data["ExternalInvocationConfiguration"]
             )
         )

@@ -29,7 +29,7 @@ class ListTableOptimizerRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTableOptimizerRunsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTableOptimizerRunsResponse:
     out: ListTableOptimizerRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListTableOptimizerRunsResponse:
         import capo_glue.types.table_optimizer_runs
 
         out["table_optimizer_runs"] = (
-            capo_glue.types.table_optimizer_runs.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer_runs._deserialize_aws_json_1_1(
                 data["TableOptimizerRuns"]
             )
         )

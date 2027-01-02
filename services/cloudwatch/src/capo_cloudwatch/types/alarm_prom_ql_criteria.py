@@ -22,7 +22,7 @@ class AlarmPromQLCriteria(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AlarmPromQLCriteria) -> dict:
+def _serialize_aws_json_1_0(value: AlarmPromQLCriteria) -> dict:
     out: dict = {}
     if "query" in value:
         out["Query"] = value["query"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: AlarmPromQLCriteria) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AlarmPromQLCriteria:
+def _deserialize_aws_json_1_0(data: dict) -> AlarmPromQLCriteria:
     out: AlarmPromQLCriteria = {}  # type: ignore[typeddict-item]
     if data.get("Query") is not None:
         out["query"] = data["Query"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmPromQLCriteria:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AlarmPromQLCriteria, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -57,7 +57,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}RecoveryPeriod", str(value["recovery_period"])))
 
 
-def deserialize_query(el: Element) -> AlarmPromQLCriteria:
+def _deserialize_query(el: Element) -> AlarmPromQLCriteria:
     out: AlarmPromQLCriteria = {}  # type: ignore[typeddict-item]
     child_query = el.find("Query")
     if child_query is not None:
@@ -72,7 +72,7 @@ def deserialize_query(el: Element) -> AlarmPromQLCriteria:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlarmPromQLCriteria) -> dict:
+def _serialize_cbor(value: AlarmPromQLCriteria) -> dict:
     out: dict = {}
     if "query" in value:
         out["Query"] = value["query"]
@@ -83,7 +83,7 @@ def serialize_cbor(value: AlarmPromQLCriteria) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AlarmPromQLCriteria:
+def _deserialize_cbor(data: dict) -> AlarmPromQLCriteria:
     out: AlarmPromQLCriteria = {}  # type: ignore[typeddict-item]
     if data.get("Query") is not None:
         out["query"] = data["Query"]

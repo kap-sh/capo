@@ -26,30 +26,32 @@ class OpenLineageRunEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OpenLineageRunEventSummary:
+def _deserialize_json(data: dict) -> OpenLineageRunEventSummary:
     out: OpenLineageRunEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("eventType") is not None:
         import capo_datazone.types.open_lineage_run_state
 
-        out["event_type"] = capo_datazone.types.open_lineage_run_state.deserialize_json(
-            data["eventType"]
+        out["event_type"] = (
+            capo_datazone.types.open_lineage_run_state._deserialize_json(
+                data["eventType"]
+            )
         )
     if data.get("runId") is not None:
         out["run_id"] = data["runId"]
     if data.get("job") is not None:
         import capo_datazone.types.name_identifier
 
-        out["job"] = capo_datazone.types.name_identifier.deserialize_json(data["job"])
+        out["job"] = capo_datazone.types.name_identifier._deserialize_json(data["job"])
     if data.get("inputs") is not None:
         import capo_datazone.types.name_identifiers
 
-        out["inputs"] = capo_datazone.types.name_identifiers.deserialize_json(
+        out["inputs"] = capo_datazone.types.name_identifiers._deserialize_json(
             data["inputs"]
         )
     if data.get("outputs") is not None:
         import capo_datazone.types.name_identifiers
 
-        out["outputs"] = capo_datazone.types.name_identifiers.deserialize_json(
+        out["outputs"] = capo_datazone.types.name_identifiers._deserialize_json(
             data["outputs"]
         )
     return out

@@ -81,7 +81,7 @@ class TaskSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskSet:
+def _deserialize_aws_json_1_1(data: dict) -> TaskSet:
     out: TaskSet = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -114,26 +114,26 @@ def deserialize_aws_json_1_1(data: dict) -> TaskSet:
     if data.get("createdAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["created_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     if data.get("launchType") is not None:
         import capo_ecs.types.launch_type
 
-        out["launch_type"] = capo_ecs.types.launch_type.deserialize_aws_json_1_1(
+        out["launch_type"] = capo_ecs.types.launch_type._deserialize_aws_json_1_1(
             data["launchType"]
         )
     if data.get("capacityProviderStrategy") is not None:
         import capo_ecs.types.capacity_provider_strategy
 
         out["capacity_provider_strategy"] = (
-            capo_ecs.types.capacity_provider_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_strategy._deserialize_aws_json_1_1(
                 data["capacityProviderStrategy"]
             )
         )
@@ -145,51 +145,51 @@ def deserialize_aws_json_1_1(data: dict) -> TaskSet:
         import capo_ecs.types.network_configuration
 
         out["network_configuration"] = (
-            capo_ecs.types.network_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.network_configuration._deserialize_aws_json_1_1(
                 data["networkConfiguration"]
             )
         )
     if data.get("loadBalancers") is not None:
         import capo_ecs.types.load_balancers
 
-        out["load_balancers"] = capo_ecs.types.load_balancers.deserialize_aws_json_1_1(
+        out["load_balancers"] = capo_ecs.types.load_balancers._deserialize_aws_json_1_1(
             data["loadBalancers"]
         )
     if data.get("serviceRegistries") is not None:
         import capo_ecs.types.service_registries
 
         out["service_registries"] = (
-            capo_ecs.types.service_registries.deserialize_aws_json_1_1(
+            capo_ecs.types.service_registries._deserialize_aws_json_1_1(
                 data["serviceRegistries"]
             )
         )
     if data.get("scale") is not None:
         import capo_ecs.types.scale
 
-        out["scale"] = capo_ecs.types.scale.deserialize_aws_json_1_1(data["scale"])
+        out["scale"] = capo_ecs.types.scale._deserialize_aws_json_1_1(data["scale"])
     if data.get("stabilityStatus") is not None:
         import capo_ecs.types.stability_status
 
         out["stability_status"] = (
-            capo_ecs.types.stability_status.deserialize_aws_json_1_1(
+            capo_ecs.types.stability_status._deserialize_aws_json_1_1(
                 data["stabilityStatus"]
             )
         )
     if data.get("stabilityStatusAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["stability_status_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["stability_status_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["stabilityStatusAt"]
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("fargateEphemeralStorage") is not None:
         import capo_ecs.types.deployment_ephemeral_storage
 
         out["fargate_ephemeral_storage"] = (
-            capo_ecs.types.deployment_ephemeral_storage.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_ephemeral_storage._deserialize_aws_json_1_1(
                 data["fargateEphemeralStorage"]
             )
         )

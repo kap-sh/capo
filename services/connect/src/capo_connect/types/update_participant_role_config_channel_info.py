@@ -21,7 +21,7 @@ UpdateParticipantRoleConfigChannelInfo: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateParticipantRoleConfigChannelInfo) -> dict:
+def _serialize_json(value: UpdateParticipantRoleConfigChannelInfo) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdateParticipantRoleConfigChannelInfo: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateParticipantRoleConfigChannelInfo) -> dict:
         import capo_connect.types.chat_participant_role_config
 
         return {
-            "Chat": capo_connect.types.chat_participant_role_config.serialize_json(
+            "Chat": capo_connect.types.chat_participant_role_config._serialize_json(
                 value["Chat"]
             )
         }

@@ -28,9 +28,9 @@ class PutRestApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRestApiRequest) -> dict:
+def _serialize_json(value: PutRestApiRequest) -> dict:
     out: dict = {}
     import capo_api_gateway.types.blob
 
-    out["body"] = capo_api_gateway.types.blob.serialize_json(value["body"])
+    out["body"] = capo_api_gateway.types.blob._serialize_json(value["body"])
     return out

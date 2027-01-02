@@ -11,10 +11,10 @@ GatewayRouteStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayRouteStatusList) -> list:
+def _serialize_aws_json_1_1(value: GatewayRouteStatusList) -> list:
     import capo_ecs.types.gateway_route_status
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.gateway_route_status.serialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.gateway_route_status._serialize_aws_json_1_1(item))
     return out

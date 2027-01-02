@@ -16,26 +16,26 @@ class EnvironmentAliasConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentAliasConfig) -> dict:
+def _serialize_json(value: EnvironmentAliasConfig) -> dict:
     out: dict = {}
     if "routing_mode" in value:
         import capo_amplifygen3.types.environment_alias_routing_mode
 
         out["RoutingMode"] = (
-            capo_amplifygen3.types.environment_alias_routing_mode.serialize_json(
+            capo_amplifygen3.types.environment_alias_routing_mode._serialize_json(
                 value["routing_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentAliasConfig:
+def _deserialize_json(data: dict) -> EnvironmentAliasConfig:
     out: EnvironmentAliasConfig = {}  # type: ignore[typeddict-item]
     if data.get("RoutingMode") is not None:
         import capo_amplifygen3.types.environment_alias_routing_mode
 
         out["routing_mode"] = (
-            capo_amplifygen3.types.environment_alias_routing_mode.deserialize_json(
+            capo_amplifygen3.types.environment_alias_routing_mode._deserialize_json(
                 data["RoutingMode"]
             )
         )

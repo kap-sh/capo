@@ -19,14 +19,14 @@ class RequestedTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RequestedTerm) -> dict:
+def _serialize_aws_json_1_0(value: RequestedTerm) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "configuration" in value:
         import capo_marketplace_agreement.types.requested_term_configuration
 
         out["configuration"] = (
-            capo_marketplace_agreement.types.requested_term_configuration.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.requested_term_configuration._serialize_aws_json_1_0(
                 value["configuration"]
             )
         )
@@ -34,14 +34,14 @@ def serialize_aws_json_1_0(value: RequestedTerm) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RequestedTerm) -> dict:
+def _serialize_cbor(value: RequestedTerm) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "configuration" in value:
         import capo_marketplace_agreement.types.requested_term_configuration
 
         out["configuration"] = (
-            capo_marketplace_agreement.types.requested_term_configuration.serialize_cbor(
+            capo_marketplace_agreement.types.requested_term_configuration._serialize_cbor(
                 value["configuration"]
             )
         )

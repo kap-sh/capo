@@ -9,9 +9,9 @@ HyperParameterTuningJobObjectiveType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterTuningJobObjectiveType) -> str:
+def _serialize_aws_json_1_1(value: HyperParameterTuningJobObjectiveType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> HyperParameterTuningJobObjectiveType:
+def _deserialize_aws_json_1_1(data: str) -> HyperParameterTuningJobObjectiveType:
     return cast(HyperParameterTuningJobObjectiveType, data)

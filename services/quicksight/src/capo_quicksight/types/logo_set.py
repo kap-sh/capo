@@ -18,12 +18,12 @@ class LogoSet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogoSet:
+def _deserialize_json(data: dict) -> LogoSet:
     out: LogoSet = {}  # type: ignore[typeddict-item]
     if data.get("Primary") is not None:
         import capo_quicksight.types.image_set
 
-        out["primary"] = capo_quicksight.types.image_set.deserialize_json(
+        out["primary"] = capo_quicksight.types.image_set._deserialize_json(
             data["Primary"]
         )
     else:
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> LogoSet:
     if data.get("Favicon") is not None:
         import capo_quicksight.types.image_set
 
-        out["favicon"] = capo_quicksight.types.image_set.deserialize_json(
+        out["favicon"] = capo_quicksight.types.image_set._deserialize_json(
             data["Favicon"]
         )
     return out

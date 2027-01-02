@@ -19,7 +19,7 @@ class GetTaxRegistrationDocumentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTaxRegistrationDocumentResponse:
+def _deserialize_json(data: dict) -> GetTaxRegistrationDocumentResponse:
     out: GetTaxRegistrationDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("destinationFilePath") is not None:
         out["destination_file_path"] = data["destinationFilePath"]

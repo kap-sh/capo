@@ -20,7 +20,7 @@ class GetSessionEmbedUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionEmbedUrlResponse:
+def _deserialize_json(data: dict) -> GetSessionEmbedUrlResponse:
     out: GetSessionEmbedUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmbedUrl") is not None:
         out["embed_url"] = data["EmbedUrl"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GetSessionEmbedUrlResponse:
     return out
 
 
-def redact_sensitive(value: GetSessionEmbedUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionEmbedUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "embed_url" in value:
         out["embed_url"] = "*** Sensitive Data Redacted ***"

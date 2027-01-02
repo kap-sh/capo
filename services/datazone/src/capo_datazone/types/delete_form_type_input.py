@@ -17,6 +17,6 @@ class DeleteFormTypeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFormTypeInput) -> dict:
+def _serialize_json(value: DeleteFormTypeInput) -> dict:
     out: dict = {}
     return out

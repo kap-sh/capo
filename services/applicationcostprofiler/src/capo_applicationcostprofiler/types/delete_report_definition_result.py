@@ -14,7 +14,7 @@ class DeleteReportDefinitionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteReportDefinitionResult:
+def _deserialize_json(data: dict) -> DeleteReportDefinitionResult:
     out: DeleteReportDefinitionResult = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]

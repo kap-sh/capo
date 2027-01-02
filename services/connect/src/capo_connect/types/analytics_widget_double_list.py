@@ -9,7 +9,7 @@ AnalyticsWidgetDoubleList: TypeAlias = list["capo_connect.types.double.Double"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetDoubleList) -> list:
+def _serialize_json(value: AnalyticsWidgetDoubleList) -> list:
     return [
         (
             "NaN"
@@ -24,5 +24,5 @@ def serialize_json(value: AnalyticsWidgetDoubleList) -> list:
     ]
 
 
-def deserialize_json(data: list) -> AnalyticsWidgetDoubleList:
+def _deserialize_json(data: list) -> AnalyticsWidgetDoubleList:
     return [float(item) for item in data if item is not None]

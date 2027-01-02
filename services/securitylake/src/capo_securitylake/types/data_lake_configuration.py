@@ -29,14 +29,14 @@ class DataLakeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeConfiguration) -> dict:
+def _serialize_json(value: DataLakeConfiguration) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     if "encryption_configuration" in value:
         import capo_securitylake.types.data_lake_encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_securitylake.types.data_lake_encryption_configuration.serialize_json(
+            capo_securitylake.types.data_lake_encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: DataLakeConfiguration) -> dict:
         import capo_securitylake.types.data_lake_lifecycle_configuration
 
         out["lifecycleConfiguration"] = (
-            capo_securitylake.types.data_lake_lifecycle_configuration.serialize_json(
+            capo_securitylake.types.data_lake_lifecycle_configuration._serialize_json(
                 value["lifecycle_configuration"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: DataLakeConfiguration) -> dict:
         import capo_securitylake.types.data_lake_replication_configuration
 
         out["replicationConfiguration"] = (
-            capo_securitylake.types.data_lake_replication_configuration.serialize_json(
+            capo_securitylake.types.data_lake_replication_configuration._serialize_json(
                 value["replication_configuration"]
             )
         )

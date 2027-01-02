@@ -14,7 +14,7 @@ class DeleteCloudExadataInfrastructureInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteCloudExadataInfrastructureInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteCloudExadataInfrastructureInput) -> dict:
     out: dict = {}
     out["cloudExadataInfrastructureId"] = value["cloud_exadata_infrastructure_id"]
     return out

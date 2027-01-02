@@ -9,9 +9,9 @@ SubnetArnList: TypeAlias = list["capo_networkmanager.types.subnet_arn.SubnetArn"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubnetArnList) -> list:
+def _serialize_json(value: SubnetArnList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SubnetArnList:
+def _deserialize_json(data: list) -> SubnetArnList:
     return [item for item in data if item is not None]

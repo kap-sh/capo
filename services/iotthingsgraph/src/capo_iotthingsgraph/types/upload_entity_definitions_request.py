@@ -26,13 +26,13 @@ class UploadEntityDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UploadEntityDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UploadEntityDefinitionsRequest) -> dict:
     out: dict = {}
     if "document" in value:
         import capo_iotthingsgraph.types.definition_document
 
         out["document"] = (
-            capo_iotthingsgraph.types.definition_document.serialize_aws_json_1_1(
+            capo_iotthingsgraph.types.definition_document._serialize_aws_json_1_1(
                 value["document"]
             )
         )

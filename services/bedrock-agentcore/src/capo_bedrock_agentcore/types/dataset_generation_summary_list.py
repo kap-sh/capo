@@ -11,7 +11,7 @@ DatasetGenerationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatasetGenerationSummaryList:
+def _deserialize_json(data: list) -> DatasetGenerationSummaryList:
     import capo_bedrock_agentcore.types.dataset_generation_summary
 
     out: DatasetGenerationSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DatasetGenerationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.dataset_generation_summary.deserialize_json(
+            capo_bedrock_agentcore.types.dataset_generation_summary._deserialize_json(
                 item
             )
         )

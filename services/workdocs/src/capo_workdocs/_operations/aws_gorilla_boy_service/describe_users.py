@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EntityNotExistsException":
-            raise capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException.from_json(
+            raise capo_workdocs.errors.entity_not_exists_exception.EntityNotExistsException._from_json(
                 data, message, response=response
             )
         case "FailedDependencyException":
-            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException.from_json(
+            raise capo_workdocs.errors.failed_dependency_exception.FailedDependencyException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_workdocs.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "RequestedEntityTooLargeException":
-            raise capo_workdocs.errors.requested_entity_too_large_exception.RequestedEntityTooLargeException.from_json(
+            raise capo_workdocs.errors.requested_entity_too_large_exception.RequestedEntityTooLargeException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_workdocs.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedOperationException":
-            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException.from_json(
+            raise capo_workdocs.errors.unauthorized_operation_exception.UnauthorizedOperationException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedResourceAccessException":
-            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException.from_json(
+            raise capo_workdocs.errors.unauthorized_resource_access_exception.UnauthorizedResourceAccessException._from_json(
                 data, message, response=response
             )
         case _:
@@ -74,7 +74,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.describe_users_response.DescribeUsersResponse:
     out: capo_workdocs.types.describe_users_response.DescribeUsersResponse = (
-        capo_workdocs.types.describe_users_response.deserialize_json(
+        capo_workdocs.types.describe_users_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -85,7 +85,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workdocs.types.describe_users_response.DescribeUsersResponse:
     out: capo_workdocs.types.describe_users_response.DescribeUsersResponse = (
-        capo_workdocs.types.describe_users_response.deserialize_json(
+        capo_workdocs.types.describe_users_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -148,16 +148,16 @@ def build_request(
         params.append(
             (
                 "include",
-                capo_workdocs.types.user_filter_type.serialize_json(input_["include"]),
+                capo_workdocs.types.user_filter_type._serialize_json(input_["include"]),
             )
         )
     if "order" in input_:
         params.append(
-            ("order", capo_workdocs.types.order_type.serialize_json(input_["order"]))
+            ("order", capo_workdocs.types.order_type._serialize_json(input_["order"]))
         )
     if "sort" in input_:
         params.append(
-            ("sort", capo_workdocs.types.user_sort_type.serialize_json(input_["sort"]))
+            ("sort", capo_workdocs.types.user_sort_type._serialize_json(input_["sort"]))
         )
     if "marker" in input_:
         params.append(("marker", input_["marker"]))

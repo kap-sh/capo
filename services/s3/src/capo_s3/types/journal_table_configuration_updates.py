@@ -16,12 +16,12 @@ class JournalTableConfigurationUpdates(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: JournalTableConfigurationUpdates, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.record_expiration
 
-    capo_s3.types.record_expiration.serialize_xml(
+    capo_s3.types.record_expiration._serialize_xml(
         value["record_expiration"], el, "RecordExpiration"
     )

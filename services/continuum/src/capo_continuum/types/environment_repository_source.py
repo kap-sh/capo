@@ -22,7 +22,7 @@ class EnvironmentRepositorySource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentRepositorySource) -> dict:
+def _serialize_json(value: EnvironmentRepositorySource) -> dict:
     out: dict = {}
     out["integrationId"] = value["integration_id"]
     out["repository"] = value["repository"]
@@ -31,7 +31,7 @@ def serialize_json(value: EnvironmentRepositorySource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentRepositorySource:
+def _deserialize_json(data: dict) -> EnvironmentRepositorySource:
     out: EnvironmentRepositorySource = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]

@@ -28,18 +28,18 @@ class DirectoryConnectSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DirectoryConnectSettings) -> dict:
+def _serialize_aws_json_1_1(value: DirectoryConnectSettings) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_directory_service.types.subnet_ids
 
-    out["SubnetIds"] = capo_directory_service.types.subnet_ids.serialize_aws_json_1_1(
+    out["SubnetIds"] = capo_directory_service.types.subnet_ids._serialize_aws_json_1_1(
         value["subnet_ids"]
     )
     import capo_directory_service.types.dns_ip_addrs
 
     out["CustomerDnsIps"] = (
-        capo_directory_service.types.dns_ip_addrs.serialize_aws_json_1_1(
+        capo_directory_service.types.dns_ip_addrs._serialize_aws_json_1_1(
             value.get("customer_dns_ips", [])
         )
     )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: DirectoryConnectSettings) -> dict:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["CustomerDnsIpsV6"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_aws_json_1_1(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_aws_json_1_1(
                 value["customer_dns_ips_v6"]
             )
         )
@@ -56,24 +56,24 @@ def serialize_aws_json_1_1(value: DirectoryConnectSettings) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DirectoryConnectSettings) -> dict:
+def _serialize_cbor(value: DirectoryConnectSettings) -> dict:
     out: dict = {}
     out["VpcId"] = value["vpc_id"]
     import capo_directory_service.types.subnet_ids
 
-    out["SubnetIds"] = capo_directory_service.types.subnet_ids.serialize_cbor(
+    out["SubnetIds"] = capo_directory_service.types.subnet_ids._serialize_cbor(
         value["subnet_ids"]
     )
     import capo_directory_service.types.dns_ip_addrs
 
-    out["CustomerDnsIps"] = capo_directory_service.types.dns_ip_addrs.serialize_cbor(
+    out["CustomerDnsIps"] = capo_directory_service.types.dns_ip_addrs._serialize_cbor(
         value.get("customer_dns_ips", [])
     )
     if "customer_dns_ips_v6" in value:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["CustomerDnsIpsV6"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_cbor(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_cbor(
                 value["customer_dns_ips_v6"]
             )
         )

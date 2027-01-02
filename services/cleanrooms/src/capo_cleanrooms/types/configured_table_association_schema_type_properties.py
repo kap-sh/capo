@@ -14,7 +14,7 @@ class ConfiguredTableAssociationSchemaTypeProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfiguredTableAssociationSchemaTypeProperties:
+def _deserialize_json(data: dict) -> ConfiguredTableAssociationSchemaTypeProperties:
     out: ConfiguredTableAssociationSchemaTypeProperties = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableAssociationId") is not None:
         out["configured_table_association_id"] = data["configuredTableAssociationId"]

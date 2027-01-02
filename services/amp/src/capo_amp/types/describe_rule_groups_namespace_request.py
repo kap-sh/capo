@@ -17,6 +17,6 @@ class DescribeRuleGroupsNamespaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRuleGroupsNamespaceRequest) -> dict:
+def _serialize_json(value: DescribeRuleGroupsNamespaceRequest) -> dict:
     out: dict = {}
     return out

@@ -20,13 +20,13 @@ class GenerateMappingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GenerateMappingRequest) -> dict:
+def _serialize_aws_json_1_0(value: GenerateMappingRequest) -> dict:
     out: dict = {}
     out["inputFileContent"] = value["input_file_content"]
     out["outputFileContent"] = value["output_file_content"]
     import capo_b2bi.types.mapping_type
 
-    out["mappingType"] = capo_b2bi.types.mapping_type.serialize_aws_json_1_0(
+    out["mappingType"] = capo_b2bi.types.mapping_type._serialize_aws_json_1_0(
         value["mapping_type"]
     )
     return out

@@ -11,20 +11,20 @@ RetryConfigCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryConfigCriteriaList) -> list:
+def _serialize_json(value: RetryConfigCriteriaList) -> list:
     import capo_iot_managed_integrations.types.retry_config_criteria
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.retry_config_criteria.serialize_json(
+            capo_iot_managed_integrations.types.retry_config_criteria._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> RetryConfigCriteriaList:
+def _deserialize_json(data: list) -> RetryConfigCriteriaList:
     import capo_iot_managed_integrations.types.retry_config_criteria
 
     out: RetryConfigCriteriaList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> RetryConfigCriteriaList:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.retry_config_criteria.deserialize_json(
+            capo_iot_managed_integrations.types.retry_config_criteria._deserialize_json(
                 item
             )
         )

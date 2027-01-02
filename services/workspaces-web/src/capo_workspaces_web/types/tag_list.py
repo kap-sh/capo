@@ -9,25 +9,25 @@ TagList: TypeAlias = list["capo_workspaces_web.types.tag.Tag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagList) -> list:
+def _serialize_json(value: TagList) -> list:
     import capo_workspaces_web.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces_web.types.tag.serialize_json(item))
+        out.append(capo_workspaces_web.types.tag._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TagList:
+def _deserialize_json(data: list) -> TagList:
     import capo_workspaces_web.types.tag
 
     out: TagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workspaces_web.types.tag.deserialize_json(item))
+        out.append(capo_workspaces_web.types.tag._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: TagList) -> list[Any]:
+def _redact_sensitive(value: TagList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

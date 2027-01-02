@@ -222,7 +222,7 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Cluster:
+def _deserialize_query(el: Element) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")
     if child_cluster_identifier is not None:
@@ -232,7 +232,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.identity_configuration
 
         out["identity_configuration"] = (
-            capo_redshift.types.identity_configuration.deserialize_query(
+            capo_redshift.types.identity_configuration._deserialize_query(
                 child_identity_configuration
             )
         )
@@ -260,12 +260,14 @@ def deserialize_query(el: Element) -> Cluster:
     if child_endpoint is not None:
         import capo_redshift.types.endpoint
 
-        out["endpoint"] = capo_redshift.types.endpoint.deserialize_query(child_endpoint)
+        out["endpoint"] = capo_redshift.types.endpoint._deserialize_query(
+            child_endpoint
+        )
     child_cluster_create_time = el.find("ClusterCreateTime")
     if child_cluster_create_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["cluster_create_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["cluster_create_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_cluster_create_time
         )
     child_automated_snapshot_retention_period = el.find(
@@ -285,7 +287,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.cluster_security_group_membership_list
 
         out["cluster_security_groups"] = (
-            capo_redshift.types.cluster_security_group_membership_list.deserialize_query(
+            capo_redshift.types.cluster_security_group_membership_list._deserialize_query(
                 child_cluster_security_groups
             )
         )
@@ -294,7 +296,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_redshift.types.vpc_security_group_membership_list.deserialize_query(
+            capo_redshift.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -303,7 +305,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.cluster_parameter_group_status_list
 
         out["cluster_parameter_groups"] = (
-            capo_redshift.types.cluster_parameter_group_status_list.deserialize_query(
+            capo_redshift.types.cluster_parameter_group_status_list._deserialize_query(
                 child_cluster_parameter_groups
             )
         )
@@ -328,7 +330,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_redshift.types.pending_modified_values.deserialize_query(
+            capo_redshift.types.pending_modified_values._deserialize_query(
                 child_pending_modified_values
             )
         )
@@ -355,7 +357,7 @@ def deserialize_query(el: Element) -> Cluster:
     if child_restore_status is not None:
         import capo_redshift.types.restore_status
 
-        out["restore_status"] = capo_redshift.types.restore_status.deserialize_query(
+        out["restore_status"] = capo_redshift.types.restore_status._deserialize_query(
             child_restore_status
         )
     child_data_transfer_progress = el.find("DataTransferProgress")
@@ -363,7 +365,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.data_transfer_progress
 
         out["data_transfer_progress"] = (
-            capo_redshift.types.data_transfer_progress.deserialize_query(
+            capo_redshift.types.data_transfer_progress._deserialize_query(
                 child_data_transfer_progress
             )
         )
@@ -371,7 +373,7 @@ def deserialize_query(el: Element) -> Cluster:
     if child_hsm_status is not None:
         import capo_redshift.types.hsm_status
 
-        out["hsm_status"] = capo_redshift.types.hsm_status.deserialize_query(
+        out["hsm_status"] = capo_redshift.types.hsm_status._deserialize_query(
             child_hsm_status
         )
     child_cluster_snapshot_copy_status = el.find("ClusterSnapshotCopyStatus")
@@ -379,7 +381,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.cluster_snapshot_copy_status
 
         out["cluster_snapshot_copy_status"] = (
-            capo_redshift.types.cluster_snapshot_copy_status.deserialize_query(
+            capo_redshift.types.cluster_snapshot_copy_status._deserialize_query(
                 child_cluster_snapshot_copy_status
             )
         )
@@ -390,15 +392,17 @@ def deserialize_query(el: Element) -> Cluster:
     if child_cluster_nodes is not None:
         import capo_redshift.types.cluster_nodes_list
 
-        out["cluster_nodes"] = capo_redshift.types.cluster_nodes_list.deserialize_query(
-            child_cluster_nodes
+        out["cluster_nodes"] = (
+            capo_redshift.types.cluster_nodes_list._deserialize_query(
+                child_cluster_nodes
+            )
         )
     child_elastic_ip_status = el.find("ElasticIpStatus")
     if child_elastic_ip_status is not None:
         import capo_redshift.types.elastic_ip_status
 
         out["elastic_ip_status"] = (
-            capo_redshift.types.elastic_ip_status.deserialize_query(
+            capo_redshift.types.elastic_ip_status._deserialize_query(
                 child_elastic_ip_status
             )
         )
@@ -409,7 +413,7 @@ def deserialize_query(el: Element) -> Cluster:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     child_kms_key_id = el.find("KmsKeyId")
     if child_kms_key_id is not None:
         out["kms_key_id"] = str(child_kms_key_id.text or "")
@@ -422,7 +426,7 @@ def deserialize_query(el: Element) -> Cluster:
     if child_iam_roles is not None:
         import capo_redshift.types.cluster_iam_role_list
 
-        out["iam_roles"] = capo_redshift.types.cluster_iam_role_list.deserialize_query(
+        out["iam_roles"] = capo_redshift.types.cluster_iam_role_list._deserialize_query(
             child_iam_roles
         )
     child_pending_actions = el.find("PendingActions")
@@ -430,7 +434,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.pending_actions_list
 
         out["pending_actions"] = (
-            capo_redshift.types.pending_actions_list.deserialize_query(
+            capo_redshift.types.pending_actions_list._deserialize_query(
                 child_pending_actions
             )
         )
@@ -449,7 +453,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.deferred_maintenance_windows_list
 
         out["deferred_maintenance_windows"] = (
-            capo_redshift.types.deferred_maintenance_windows_list.deserialize_query(
+            capo_redshift.types.deferred_maintenance_windows_list._deserialize_query(
                 child_deferred_maintenance_windows
             )
         )
@@ -463,7 +467,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.schedule_state
 
         out["snapshot_schedule_state"] = (
-            capo_redshift.types.schedule_state.deserialize_query(
+            capo_redshift.types.schedule_state._deserialize_query(
                 child_snapshot_schedule_state
             )
         )
@@ -474,7 +478,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.t_stamp
 
         out["expected_next_snapshot_schedule_time"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_expected_next_snapshot_schedule_time
             )
         )
@@ -490,7 +494,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.t_stamp
 
         out["next_maintenance_window_start_time"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_next_maintenance_window_start_time
             )
         )
@@ -498,7 +502,7 @@ def deserialize_query(el: Element) -> Cluster:
     if child_resize_info is not None:
         import capo_redshift.types.resize_info
 
-        out["resize_info"] = capo_redshift.types.resize_info.deserialize_query(
+        out["resize_info"] = capo_redshift.types.resize_info._deserialize_query(
             child_resize_info
         )
     child_availability_zone_relocation_status = el.find(
@@ -523,7 +527,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.aqua_configuration
 
         out["aqua_configuration"] = (
-            capo_redshift.types.aqua_configuration.deserialize_query(
+            capo_redshift.types.aqua_configuration._deserialize_query(
                 child_aqua_configuration
             )
         )
@@ -535,7 +539,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.reserved_node_exchange_status
 
         out["reserved_node_exchange_status"] = (
-            capo_redshift.types.reserved_node_exchange_status.deserialize_query(
+            capo_redshift.types.reserved_node_exchange_status._deserialize_query(
                 child_reserved_node_exchange_status
             )
         )
@@ -554,7 +558,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.t_stamp
 
         out["custom_domain_certificate_expiry_date"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_custom_domain_certificate_expiry_date
             )
         )
@@ -579,7 +583,7 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.secondary_cluster_info
 
         out["multi_az_secondary"] = (
-            capo_redshift.types.secondary_cluster_info.deserialize_query(
+            capo_redshift.types.secondary_cluster_info._deserialize_query(
                 child_multi_az_secondary
             )
         )
@@ -603,20 +607,20 @@ def deserialize_query(el: Element) -> Cluster:
         import capo_redshift.types.logging_publish_status
 
         out["logging_publish_status"] = (
-            capo_redshift.types.logging_publish_status.deserialize_query(
+            capo_redshift.types.logging_publish_status._deserialize_query(
                 child_logging_publish_status
             )
         )
     return out
 
 
-def redact_sensitive(value: Cluster) -> dict[str, Any]:
+def _redact_sensitive(value: Cluster) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pending_modified_values" in value:
         import capo_redshift.types.pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_redshift.types.pending_modified_values.redact_sensitive(
+            capo_redshift.types.pending_modified_values._redact_sensitive(
                 value["pending_modified_values"]
             )
         )

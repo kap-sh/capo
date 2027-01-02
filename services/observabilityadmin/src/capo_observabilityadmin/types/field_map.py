@@ -6,7 +6,7 @@ FieldMap: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FieldMap:
+def _deserialize_json(data: dict) -> FieldMap:
     out: FieldMap = {}
     for key, value in data.items():
         if value is None:

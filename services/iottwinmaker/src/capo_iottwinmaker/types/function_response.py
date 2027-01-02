@@ -25,13 +25,13 @@ class FunctionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionResponse:
+def _deserialize_json(data: dict) -> FunctionResponse:
     out: FunctionResponse = {}  # type: ignore[typeddict-item]
     if data.get("requiredProperties") is not None:
         import capo_iottwinmaker.types.required_properties
 
         out["required_properties"] = (
-            capo_iottwinmaker.types.required_properties.deserialize_json(
+            capo_iottwinmaker.types.required_properties._deserialize_json(
                 data["requiredProperties"]
             )
         )
@@ -40,8 +40,10 @@ def deserialize_json(data: dict) -> FunctionResponse:
     if data.get("implementedBy") is not None:
         import capo_iottwinmaker.types.data_connector
 
-        out["implemented_by"] = capo_iottwinmaker.types.data_connector.deserialize_json(
-            data["implementedBy"]
+        out["implemented_by"] = (
+            capo_iottwinmaker.types.data_connector._deserialize_json(
+                data["implementedBy"]
+            )
         )
     if data.get("isInherited") is not None:
         out["is_inherited"] = data["isInherited"]

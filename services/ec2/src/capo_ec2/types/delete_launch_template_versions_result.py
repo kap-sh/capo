@@ -23,7 +23,7 @@ class DeleteLaunchTemplateVersionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateVersionsResult:
+def _deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateVersionsResult:
     out: DeleteLaunchTemplateVersionsResult = {}  # type: ignore[typeddict-item]
     child_successfully_deleted_launch_template_versions = el.find(
         "successfullyDeletedLaunchTemplateVersionSet"
@@ -32,7 +32,7 @@ def deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateVersionsResult:
         import capo_ec2.types.delete_launch_template_versions_response_success_set
 
         out["successfully_deleted_launch_template_versions"] = (
-            capo_ec2.types.delete_launch_template_versions_response_success_set.deserialize_ec2_query(
+            capo_ec2.types.delete_launch_template_versions_response_success_set._deserialize_ec2_query(
                 child_successfully_deleted_launch_template_versions
             )
         )
@@ -43,7 +43,7 @@ def deserialize_ec2_query(el: Element) -> DeleteLaunchTemplateVersionsResult:
         import capo_ec2.types.delete_launch_template_versions_response_error_set
 
         out["unsuccessfully_deleted_launch_template_versions"] = (
-            capo_ec2.types.delete_launch_template_versions_response_error_set.deserialize_ec2_query(
+            capo_ec2.types.delete_launch_template_versions_response_error_set._deserialize_ec2_query(
                 child_unsuccessfully_deleted_launch_template_versions
             )
         )

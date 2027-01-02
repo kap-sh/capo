@@ -29,12 +29,12 @@ class AccessBudgetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessBudgetDetails:
+def _deserialize_json(data: dict) -> AccessBudgetDetails:
     out: AccessBudgetDetails = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["start_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["start_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["startTime"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AccessBudgetDetails:
     if data.get("endTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["end_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("remainingBudget") is not None:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AccessBudgetDetails:
     if data.get("budgetType") is not None:
         import capo_cleanrooms.types.access_budget_type
 
-        out["budget_type"] = capo_cleanrooms.types.access_budget_type.deserialize_json(
+        out["budget_type"] = capo_cleanrooms.types.access_budget_type._deserialize_json(
             data["budgetType"]
         )
     else:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AccessBudgetDetails:
     if data.get("autoRefresh") is not None:
         import capo_cleanrooms.types.auto_refresh_mode
 
-        out["auto_refresh"] = capo_cleanrooms.types.auto_refresh_mode.deserialize_json(
+        out["auto_refresh"] = capo_cleanrooms.types.auto_refresh_mode._deserialize_json(
             data["autoRefresh"]
         )
     return out

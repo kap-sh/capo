@@ -17,16 +17,18 @@ class AzElSegments(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzElSegments) -> dict:
+def _serialize_json(value: AzElSegments) -> dict:
     out: dict = {}
     import capo_groundstation.types.angle_units
 
-    out["angleUnit"] = capo_groundstation.types.angle_units.serialize_json(
+    out["angleUnit"] = capo_groundstation.types.angle_units._serialize_json(
         value["angle_unit"]
     )
     import capo_groundstation.types.az_el_segment_list
 
-    out["azElSegmentList"] = capo_groundstation.types.az_el_segment_list.serialize_json(
-        value["az_el_segment_list"]
+    out["azElSegmentList"] = (
+        capo_groundstation.types.az_el_segment_list._serialize_json(
+            value["az_el_segment_list"]
+        )
     )
     return out

@@ -19,13 +19,13 @@ class ListNotebookSessionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNotebookSessionsResponse:
+def _deserialize_json(data: dict) -> ListNotebookSessionsResponse:
     out: ListNotebookSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NotebookSessionsList") is not None:
         import capo_athena.types.notebook_sessions_list
 
         out["notebook_sessions_list"] = (
-            capo_athena.types.notebook_sessions_list.deserialize_json(
+            capo_athena.types.notebook_sessions_list._deserialize_json(
                 data["NotebookSessionsList"]
             )
         )

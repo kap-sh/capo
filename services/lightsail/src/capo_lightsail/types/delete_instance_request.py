@@ -17,7 +17,7 @@ class DeleteInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteInstanceRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     if "force_delete_add_ons" in value:

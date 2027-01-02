@@ -14,7 +14,7 @@ class CreateExportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateExportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateExportResponse:
     out: CreateExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExportArn") is not None:
         out["export_arn"] = data["ExportArn"]

@@ -19,7 +19,7 @@ class DataSourceIntrospectionModelIndex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceIntrospectionModelIndex:
+def _deserialize_json(data: dict) -> DataSourceIntrospectionModelIndex:
     out: DataSourceIntrospectionModelIndex = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DataSourceIntrospectionModelIndex:
         import capo_appsync.types.data_source_introspection_model_index_fields
 
         out["fields"] = (
-            capo_appsync.types.data_source_introspection_model_index_fields.deserialize_json(
+            capo_appsync.types.data_source_introspection_model_index_fields._deserialize_json(
                 data["fields"]
             )
         )

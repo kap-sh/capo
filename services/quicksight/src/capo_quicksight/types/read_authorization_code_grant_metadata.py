@@ -26,7 +26,7 @@ class ReadAuthorizationCodeGrantMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadAuthorizationCodeGrantMetadata:
+def _deserialize_json(data: dict) -> ReadAuthorizationCodeGrantMetadata:
     out: ReadAuthorizationCodeGrantMetadata = {}  # type: ignore[typeddict-item]
     if data.get("BaseEndpoint") is not None:
         out["base_endpoint"] = data["BaseEndpoint"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ReadAuthorizationCodeGrantMetadata:
         import capo_quicksight.types.read_authorization_code_grant_credentials_details
 
         out["read_authorization_code_grant_credentials_details"] = (
-            capo_quicksight.types.read_authorization_code_grant_credentials_details.deserialize_json(
+            capo_quicksight.types.read_authorization_code_grant_credentials_details._deserialize_json(
                 data["ReadAuthorizationCodeGrantCredentialsDetails"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ReadAuthorizationCodeGrantMetadata:
         import capo_quicksight.types.authorization_code_grant_credentials_source
 
         out["authorization_code_grant_credentials_source"] = (
-            capo_quicksight.types.authorization_code_grant_credentials_source.deserialize_json(
+            capo_quicksight.types.authorization_code_grant_credentials_source._deserialize_json(
                 data["AuthorizationCodeGrantCredentialsSource"]
             )
         )

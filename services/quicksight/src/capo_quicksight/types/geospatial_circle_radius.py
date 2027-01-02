@@ -14,7 +14,7 @@ class GeospatialCircleRadius(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialCircleRadius) -> dict:
+def _serialize_json(value: GeospatialCircleRadius) -> dict:
     out: dict = {}
     if "radius" in value:
         out["Radius"] = (
@@ -29,7 +29,7 @@ def serialize_json(value: GeospatialCircleRadius) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialCircleRadius:
+def _deserialize_json(data: dict) -> GeospatialCircleRadius:
     out: GeospatialCircleRadius = {}  # type: ignore[typeddict-item]
     if data.get("Radius") is not None:
         out["radius"] = float(data["Radius"])

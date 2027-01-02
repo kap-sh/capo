@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalErrorException":
-            raise capo_fms.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_fms.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidOperationException":
-            raise capo_fms.errors.invalid_operation_exception.InvalidOperationException.from_aws_json_1_1(
+            raise capo_fms.errors.invalid_operation_exception.InvalidOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_fms.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_fms.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_fms.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_fms.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_fms.types.list_admin_accounts_for_organization_response.ListAdminAccountsForOrganizationResponse:
-    out: capo_fms.types.list_admin_accounts_for_organization_response.ListAdminAccountsForOrganizationResponse = capo_fms.types.list_admin_accounts_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_fms.types.list_admin_accounts_for_organization_response.ListAdminAccountsForOrganizationResponse = capo_fms.types.list_admin_accounts_for_organization_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_fms.types.list_admin_accounts_for_organization_response.ListAdminAccountsForOrganizationResponse:
-    out: capo_fms.types.list_admin_accounts_for_organization_response.ListAdminAccountsForOrganizationResponse = capo_fms.types.list_admin_accounts_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_fms.types.list_admin_accounts_for_organization_response.ListAdminAccountsForOrganizationResponse = capo_fms.types.list_admin_accounts_for_organization_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSFMS_20180101.ListAdminAccountsForOrganization"
     body: bytes | None = json.dumps(
-        capo_fms.types.list_admin_accounts_for_organization_request.serialize_aws_json_1_1(
+        capo_fms.types.list_admin_accounts_for_organization_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

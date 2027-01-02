@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParameterValueException":
-            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_cloudwatch.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "MissingRequiredParameterException":
-            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException.from_cbor(
+            raise capo_cloudwatch.errors.missing_required_parameter_exception.MissingRequiredParameterException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_response(
 ) -> (
     capo_cloudwatch.types.put_managed_insight_rules_output.PutManagedInsightRulesOutput
 ):
-    out: capo_cloudwatch.types.put_managed_insight_rules_output.PutManagedInsightRulesOutput = capo_cloudwatch.types.put_managed_insight_rules_output.deserialize_cbor(
+    out: capo_cloudwatch.types.put_managed_insight_rules_output.PutManagedInsightRulesOutput = capo_cloudwatch.types.put_managed_insight_rules_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> (
     capo_cloudwatch.types.put_managed_insight_rules_output.PutManagedInsightRulesOutput
 ):
-    out: capo_cloudwatch.types.put_managed_insight_rules_output.PutManagedInsightRulesOutput = capo_cloudwatch.types.put_managed_insight_rules_output.deserialize_cbor(
+    out: capo_cloudwatch.types.put_managed_insight_rules_output.PutManagedInsightRulesOutput = capo_cloudwatch.types.put_managed_insight_rules_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.put_managed_insight_rules_input.serialize_cbor(input_)
+        capo_cloudwatch.types.put_managed_insight_rules_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

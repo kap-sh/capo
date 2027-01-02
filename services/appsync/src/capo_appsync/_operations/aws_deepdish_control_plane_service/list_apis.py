@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_appsync.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_appsync.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_appsync.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_appsync.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_appsync.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_appsync.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.list_apis_response.ListApisResponse:
     out: capo_appsync.types.list_apis_response.ListApisResponse = (
-        capo_appsync.types.list_apis_response.deserialize_json(
+        capo_appsync.types.list_apis_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.list_apis_response.ListApisResponse:
     out: capo_appsync.types.list_apis_response.ListApisResponse = (
-        capo_appsync.types.list_apis_response.deserialize_json(
+        capo_appsync.types.list_apis_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

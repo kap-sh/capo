@@ -17,13 +17,13 @@ class ListDatasetGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDatasetGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDatasetGroupsResponse:
     out: ListDatasetGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetGroups") is not None:
         import capo_personalize.types.dataset_groups
 
         out["dataset_groups"] = (
-            capo_personalize.types.dataset_groups.deserialize_aws_json_1_1(
+            capo_personalize.types.dataset_groups._deserialize_aws_json_1_1(
                 data["datasetGroups"]
             )
         )

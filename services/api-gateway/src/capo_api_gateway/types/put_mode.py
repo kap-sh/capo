@@ -9,5 +9,5 @@ PutMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMode) -> str:
+def _serialize_json(value: PutMode) -> str:
     return value

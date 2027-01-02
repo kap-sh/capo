@@ -36,7 +36,7 @@ class S3ManifestOutputLocation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3ManifestOutputLocation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3ManifestOutputLocation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "expected_manifest_bucket_owner" in value:
         SubElement(el, "ExpectedManifestBucketOwner").text = str(
@@ -48,17 +48,17 @@ def serialize_xml(value: S3ManifestOutputLocation, parent: Element, tag: str) ->
     if "manifest_encryption" in value:
         import capo_s3_control.types.generated_manifest_encryption
 
-        capo_s3_control.types.generated_manifest_encryption.serialize_xml(
+        capo_s3_control.types.generated_manifest_encryption._serialize_xml(
             value["manifest_encryption"], el, "ManifestEncryption"
         )
     import capo_s3_control.types.generated_manifest_format
 
-    capo_s3_control.types.generated_manifest_format.serialize_xml(
+    capo_s3_control.types.generated_manifest_format._serialize_xml(
         value["manifest_format"], el, "ManifestFormat"
     )
 
 
-def deserialize_xml(el: Element) -> S3ManifestOutputLocation:
+def _deserialize_xml(el: Element) -> S3ManifestOutputLocation:
     out: S3ManifestOutputLocation = {}  # type: ignore[typeddict-item]
     child_expected_manifest_bucket_owner = el.find("ExpectedManifestBucketOwner")
     if child_expected_manifest_bucket_owner is not None:
@@ -78,7 +78,7 @@ def deserialize_xml(el: Element) -> S3ManifestOutputLocation:
         import capo_s3_control.types.generated_manifest_encryption
 
         out["manifest_encryption"] = (
-            capo_s3_control.types.generated_manifest_encryption.deserialize_xml(
+            capo_s3_control.types.generated_manifest_encryption._deserialize_xml(
                 child_manifest_encryption
             )
         )
@@ -87,7 +87,7 @@ def deserialize_xml(el: Element) -> S3ManifestOutputLocation:
         import capo_s3_control.types.generated_manifest_format
 
         out["manifest_format"] = (
-            capo_s3_control.types.generated_manifest_format.deserialize_xml(
+            capo_s3_control.types.generated_manifest_format._deserialize_xml(
                 child_manifest_format
             )
         )

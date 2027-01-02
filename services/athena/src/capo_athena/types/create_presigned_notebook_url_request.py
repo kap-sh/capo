@@ -14,6 +14,6 @@ class CreatePresignedNotebookUrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePresignedNotebookUrlRequest) -> dict:
+def _serialize_json(value: CreatePresignedNotebookUrlRequest) -> dict:
     out: dict = {}
     return out

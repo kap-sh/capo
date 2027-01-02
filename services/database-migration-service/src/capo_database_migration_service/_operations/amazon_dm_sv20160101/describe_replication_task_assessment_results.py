@@ -33,7 +33,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundFault":
-            raise capo_database_migration_service.errors.resource_not_found_fault.ResourceNotFoundFault.from_aws_json_1_1(
+            raise capo_database_migration_service.errors.resource_not_found_fault.ResourceNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -43,7 +43,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_replication_task_assessment_results_response.DescribeReplicationTaskAssessmentResultsResponse:
-    out: capo_database_migration_service.types.describe_replication_task_assessment_results_response.DescribeReplicationTaskAssessmentResultsResponse = capo_database_migration_service.types.describe_replication_task_assessment_results_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.describe_replication_task_assessment_results_response.DescribeReplicationTaskAssessmentResultsResponse = capo_database_migration_service.types.describe_replication_task_assessment_results_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -52,7 +52,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_database_migration_service.types.describe_replication_task_assessment_results_response.DescribeReplicationTaskAssessmentResultsResponse:
-    out: capo_database_migration_service.types.describe_replication_task_assessment_results_response.DescribeReplicationTaskAssessmentResultsResponse = capo_database_migration_service.types.describe_replication_task_assessment_results_response.deserialize_aws_json_1_1(
+    out: capo_database_migration_service.types.describe_replication_task_assessment_results_response.DescribeReplicationTaskAssessmentResultsResponse = capo_database_migration_service.types.describe_replication_task_assessment_results_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -107,7 +107,7 @@ def build_request(
         "AmazonDMSv20160101.DescribeReplicationTaskAssessmentResults"
     )
     body: bytes | None = json.dumps(
-        capo_database_migration_service.types.describe_replication_task_assessment_results_message.serialize_aws_json_1_1(
+        capo_database_migration_service.types.describe_replication_task_assessment_results_message._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

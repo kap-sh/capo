@@ -29,7 +29,7 @@ class AdminAccountSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdminAccountSummary:
+def _deserialize_json(data: dict) -> AdminAccountSummary:
     out: AdminAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AdminAccountSummary:
     return out
 
 
-def redact_sensitive(value: AdminAccountSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AdminAccountSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

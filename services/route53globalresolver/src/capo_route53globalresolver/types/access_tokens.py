@@ -11,7 +11,7 @@ AccessTokens: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessTokens:
+def _deserialize_json(data: list) -> AccessTokens:
     import capo_route53globalresolver.types.access_token_item
 
     out: AccessTokens = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AccessTokens:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.access_token_item.deserialize_json(item)
+            capo_route53globalresolver.types.access_token_item._deserialize_json(item)
         )
     return out

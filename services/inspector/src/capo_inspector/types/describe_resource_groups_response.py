@@ -17,13 +17,13 @@ class DescribeResourceGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeResourceGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeResourceGroupsResponse:
     out: DescribeResourceGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceGroups") is not None:
         import capo_inspector.types.resource_group_list
 
         out["resource_groups"] = (
-            capo_inspector.types.resource_group_list.deserialize_aws_json_1_1(
+            capo_inspector.types.resource_group_list._deserialize_aws_json_1_1(
                 data["resourceGroups"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeResourceGroupsResponse:
         import capo_inspector.types.failed_items
 
         out["failed_items"] = (
-            capo_inspector.types.failed_items.deserialize_aws_json_1_1(
+            capo_inspector.types.failed_items._deserialize_aws_json_1_1(
                 data["failedItems"]
             )
         )

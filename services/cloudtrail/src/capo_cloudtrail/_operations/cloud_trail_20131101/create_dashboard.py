@@ -41,35 +41,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_cloudtrail.errors.conflict_exception.ConflictException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.conflict_exception.ConflictException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EventDataStoreNotFoundException":
-            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InactiveEventDataStoreException":
-            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InsufficientEncryptionPolicyException":
-            raise capo_cloudtrail.errors.insufficient_encryption_policy_exception.InsufficientEncryptionPolicyException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.insufficient_encryption_policy_exception.InsufficientEncryptionPolicyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidQueryStatementException":
-            raise capo_cloudtrail.errors.invalid_query_statement_exception.InvalidQueryStatementException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_query_statement_exception.InvalidQueryStatementException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTagParameterException":
-            raise capo_cloudtrail.errors.invalid_tag_parameter_exception.InvalidTagParameterException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_tag_parameter_exception.InvalidTagParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_cloudtrail.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -80,7 +80,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.create_dashboard_response.CreateDashboardResponse:
     out: capo_cloudtrail.types.create_dashboard_response.CreateDashboardResponse = (
-        capo_cloudtrail.types.create_dashboard_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.create_dashboard_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -91,7 +91,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.create_dashboard_response.CreateDashboardResponse:
     out: capo_cloudtrail.types.create_dashboard_response.CreateDashboardResponse = (
-        capo_cloudtrail.types.create_dashboard_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.create_dashboard_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -143,7 +143,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.CreateDashboard"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.create_dashboard_request.serialize_aws_json_1_1(input_),
+        capo_cloudtrail.types.create_dashboard_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

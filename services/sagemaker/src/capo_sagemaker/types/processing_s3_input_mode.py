@@ -9,9 +9,9 @@ ProcessingS3InputMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProcessingS3InputMode) -> str:
+def _serialize_aws_json_1_1(value: ProcessingS3InputMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProcessingS3InputMode:
+def _deserialize_aws_json_1_1(data: str) -> ProcessingS3InputMode:
     return cast(ProcessingS3InputMode, data)

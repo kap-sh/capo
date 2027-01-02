@@ -57,7 +57,7 @@ class CompilationJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
     out: CompilationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("CompilationJobName") is not None:
         out["compilation_job_name"] = data["CompilationJobName"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.timestamp
 
         out["compilation_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CompilationStartTime"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.timestamp
 
         out["compilation_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CompilationEndTime"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.target_device
 
         out["compilation_target_device"] = (
-            capo_sagemaker.types.target_device.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_device._deserialize_aws_json_1_1(
                 data["CompilationTargetDevice"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.target_platform_os
 
         out["compilation_target_platform_os"] = (
-            capo_sagemaker.types.target_platform_os.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform_os._deserialize_aws_json_1_1(
                 data["CompilationTargetPlatformOs"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.target_platform_arch
 
         out["compilation_target_platform_arch"] = (
-            capo_sagemaker.types.target_platform_arch.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform_arch._deserialize_aws_json_1_1(
                 data["CompilationTargetPlatformArch"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.target_platform_accelerator
 
         out["compilation_target_platform_accelerator"] = (
-            capo_sagemaker.types.target_platform_accelerator.deserialize_aws_json_1_1(
+            capo_sagemaker.types.target_platform_accelerator._deserialize_aws_json_1_1(
                 data["CompilationTargetPlatformAccelerator"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_aws_json_1_1(data: dict) -> CompilationJobSummary:
         import capo_sagemaker.types.compilation_job_status
 
         out["compilation_job_status"] = (
-            capo_sagemaker.types.compilation_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compilation_job_status._deserialize_aws_json_1_1(
                 data["CompilationJobStatus"]
             )
         )

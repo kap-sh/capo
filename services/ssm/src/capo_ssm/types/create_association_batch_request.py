@@ -19,12 +19,12 @@ class CreateAssociationBatchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAssociationBatchRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAssociationBatchRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.create_association_batch_request_entries
 
     out["Entries"] = (
-        capo_ssm.types.create_association_batch_request_entries.serialize_aws_json_1_1(
+        capo_ssm.types.create_association_batch_request_entries._serialize_aws_json_1_1(
             value["entries"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: CreateAssociationBatchRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateAssociationBatchRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAssociationBatchRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_ssm.types.create_association_batch_request_entries
 
         out["entries"] = (
-            capo_ssm.types.create_association_batch_request_entries.redact_sensitive(
+            capo_ssm.types.create_association_batch_request_entries._redact_sensitive(
                 value["entries"]
             )
         )

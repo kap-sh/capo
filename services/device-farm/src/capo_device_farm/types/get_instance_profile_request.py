@@ -14,7 +14,7 @@ class GetInstanceProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInstanceProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetInstanceProfileRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

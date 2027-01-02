@@ -14,12 +14,12 @@ class DeleteInvitationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInvitationsRequest) -> dict:
+def _serialize_json(value: DeleteInvitationsRequest) -> dict:
     out: dict = {}
     if "account_ids" in value:
         import capo_macie2.types.__list_of__string
 
-        out["accountIds"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["accountIds"] = capo_macie2.types.__list_of__string._serialize_json(
             value["account_ids"]
         )
     return out

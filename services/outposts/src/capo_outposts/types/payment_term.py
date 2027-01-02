@@ -10,9 +10,9 @@ PaymentTerm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentTerm) -> str:
+def _serialize_json(value: PaymentTerm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PaymentTerm:
+def _deserialize_json(data: str) -> PaymentTerm:
     return cast(PaymentTerm, data)

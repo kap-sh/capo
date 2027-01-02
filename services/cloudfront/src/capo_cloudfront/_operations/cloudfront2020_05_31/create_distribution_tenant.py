@@ -58,35 +58,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "CNAMEAlreadyExists":
-            raise capo_cloudfront.errors.cname_already_exists.CNAMEAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.cname_already_exists.CNAMEAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityAlreadyExists":
-            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.entity_already_exists.EntityAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidAssociation":
-            raise capo_cloudfront.errors.invalid_association.InvalidAssociation.from_xml(
+            raise capo_cloudfront.errors.invalid_association.InvalidAssociation._from_xml(
                 error_el, message, response=response
             )
         case "InvalidTagging":
-            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging.from_xml(
+            raise capo_cloudfront.errors.invalid_tagging.InvalidTagging._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def handle_response(
     out: capo_cloudfront.types.create_distribution_tenant_result.CreateDistributionTenantResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_tenant"] = (
-            capo_cloudfront.types.distribution_tenant.deserialize_xml(
+            capo_cloudfront.types.distribution_tenant._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -116,7 +116,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_distribution_tenant_result.CreateDistributionTenantResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_tenant"] = (
-            capo_cloudfront.types.distribution_tenant.deserialize_xml(
+            capo_cloudfront.types.distribution_tenant._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -181,29 +181,29 @@ def build_request(
     if "name" in input_:
         SubElement(root, "Name").text = input_["name"]
     if "domains" in input_:
-        capo_cloudfront.types.domain_list.serialize_xml(
+        capo_cloudfront.types.domain_list._serialize_xml(
             input_["domains"], root, "Domains"
         )
     if "tags" in input_:
-        capo_cloudfront.types.tags.serialize_xml(input_["tags"], root, "Tags")
+        capo_cloudfront.types.tags._serialize_xml(input_["tags"], root, "Tags")
     if "customizations" in input_:
-        capo_cloudfront.types.customizations.serialize_xml(
+        capo_cloudfront.types.customizations._serialize_xml(
             input_["customizations"], root, "Customizations"
         )
     if "parameters" in input_:
-        capo_cloudfront.types.parameters.serialize_xml(
+        capo_cloudfront.types.parameters._serialize_xml(
             input_["parameters"], root, "Parameters"
         )
     if "connection_group_id" in input_:
         SubElement(root, "ConnectionGroupId").text = input_["connection_group_id"]
     if "managed_certificate_request" in input_:
-        capo_cloudfront.types.managed_certificate_request.serialize_xml(
+        capo_cloudfront.types.managed_certificate_request._serialize_xml(
             input_["managed_certificate_request"], root, "ManagedCertificateRequest"
         )
     if "enabled" in input_:
         SubElement(root, "Enabled").text = "true" if input_["enabled"] else "false"
     if "on_domain_takeover" in input_:
-        capo_cloudfront.types.on_domain_takeover.serialize_xml(
+        capo_cloudfront.types.on_domain_takeover._serialize_xml(
             input_["on_domain_takeover"], root, "OnDomainTakeover"
         )
     body: bytes | None = tostring(root)

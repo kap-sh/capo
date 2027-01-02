@@ -11,9 +11,9 @@ EncodingName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncodingName) -> str:
+def _serialize_json(value: EncodingName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncodingName:
+def _deserialize_json(data: str) -> EncodingName:
     return cast(EncodingName, data)

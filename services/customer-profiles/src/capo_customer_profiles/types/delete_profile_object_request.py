@@ -23,7 +23,7 @@ class DeleteProfileObjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProfileObjectRequest) -> dict:
+def _serialize_json(value: DeleteProfileObjectRequest) -> dict:
     out: dict = {}
     out["ProfileId"] = value["profile_id"]
     out["ProfileObjectUniqueKey"] = value["profile_object_unique_key"]

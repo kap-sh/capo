@@ -9,12 +9,12 @@ AgentSummaryList: TypeAlias = list["capo_quicksight.types.agent_summary.AgentSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentSummaryList:
+def _deserialize_json(data: list) -> AgentSummaryList:
     import capo_quicksight.types.agent_summary
 
     out: AgentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.agent_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.agent_summary._deserialize_json(item))
     return out

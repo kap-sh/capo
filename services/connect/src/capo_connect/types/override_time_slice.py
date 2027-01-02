@@ -17,14 +17,14 @@ class OverrideTimeSlice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverrideTimeSlice) -> dict:
+def _serialize_json(value: OverrideTimeSlice) -> dict:
     out: dict = {}
     out["Hours"] = value["hours"]
     out["Minutes"] = value["minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> OverrideTimeSlice:
+def _deserialize_json(data: dict) -> OverrideTimeSlice:
     out: OverrideTimeSlice = {}  # type: ignore[typeddict-item]
     if data.get("Hours") is not None:
         out["hours"] = data["Hours"]

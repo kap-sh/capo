@@ -8,6 +8,6 @@ class DescribeAccountAuditConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAccountAuditConfigurationRequest) -> dict:
+def _serialize_json(value: DescribeAccountAuditConfigurationRequest) -> dict:
     out: dict = {}
     return out

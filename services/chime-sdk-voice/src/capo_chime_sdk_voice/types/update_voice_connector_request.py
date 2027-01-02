@@ -20,7 +20,7 @@ class UpdateVoiceConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVoiceConnectorRequest) -> dict:
+def _serialize_json(value: UpdateVoiceConnectorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["RequireEncryption"] = value["require_encryption"]

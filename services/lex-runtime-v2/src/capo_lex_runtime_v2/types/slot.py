@@ -23,49 +23,51 @@ class Slot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Slot) -> dict:
+def _serialize_json(value: Slot) -> dict:
     out: dict = {}
     if "value" in value:
         import capo_lex_runtime_v2.types.value
 
-        out["value"] = capo_lex_runtime_v2.types.value.serialize_json(value["value"])
+        out["value"] = capo_lex_runtime_v2.types.value._serialize_json(value["value"])
     if "shape" in value:
         import capo_lex_runtime_v2.types.shape
 
-        out["shape"] = capo_lex_runtime_v2.types.shape.serialize_json(value["shape"])
+        out["shape"] = capo_lex_runtime_v2.types.shape._serialize_json(value["shape"])
     if "values" in value:
         import capo_lex_runtime_v2.types.values
 
-        out["values"] = capo_lex_runtime_v2.types.values.serialize_json(value["values"])
+        out["values"] = capo_lex_runtime_v2.types.values._serialize_json(
+            value["values"]
+        )
     if "sub_slots" in value:
         import capo_lex_runtime_v2.types.slots
 
-        out["subSlots"] = capo_lex_runtime_v2.types.slots.serialize_json(
+        out["subSlots"] = capo_lex_runtime_v2.types.slots._serialize_json(
             value["sub_slots"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Slot:
+def _deserialize_json(data: dict) -> Slot:
     out: Slot = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_lex_runtime_v2.types.value
 
-        out["value"] = capo_lex_runtime_v2.types.value.deserialize_json(data["value"])
+        out["value"] = capo_lex_runtime_v2.types.value._deserialize_json(data["value"])
     if data.get("shape") is not None:
         import capo_lex_runtime_v2.types.shape
 
-        out["shape"] = capo_lex_runtime_v2.types.shape.deserialize_json(data["shape"])
+        out["shape"] = capo_lex_runtime_v2.types.shape._deserialize_json(data["shape"])
     if data.get("values") is not None:
         import capo_lex_runtime_v2.types.values
 
-        out["values"] = capo_lex_runtime_v2.types.values.deserialize_json(
+        out["values"] = capo_lex_runtime_v2.types.values._deserialize_json(
             data["values"]
         )
     if data.get("subSlots") is not None:
         import capo_lex_runtime_v2.types.slots
 
-        out["sub_slots"] = capo_lex_runtime_v2.types.slots.deserialize_json(
+        out["sub_slots"] = capo_lex_runtime_v2.types.slots._deserialize_json(
             data["subSlots"]
         )
     return out

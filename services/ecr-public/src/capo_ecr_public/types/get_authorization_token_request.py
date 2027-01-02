@@ -8,6 +8,6 @@ class GetAuthorizationTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAuthorizationTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAuthorizationTokenRequest) -> dict:
     out: dict = {}
     return out

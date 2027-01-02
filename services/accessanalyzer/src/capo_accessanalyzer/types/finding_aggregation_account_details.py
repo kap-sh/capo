@@ -20,7 +20,7 @@ class FindingAggregationAccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingAggregationAccountDetails:
+def _deserialize_json(data: dict) -> FindingAggregationAccountDetails:
     out: FindingAggregationAccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("account") is not None:
         out["account"] = data["account"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> FindingAggregationAccountDetails:
         import capo_accessanalyzer.types.finding_aggregation_account_details_map
 
         out["details"] = (
-            capo_accessanalyzer.types.finding_aggregation_account_details_map.deserialize_json(
+            capo_accessanalyzer.types.finding_aggregation_account_details_map._deserialize_json(
                 data["details"]
             )
         )

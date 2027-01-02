@@ -46,7 +46,7 @@ class Analysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Analysis:
+def _deserialize_json(data: dict) -> Analysis:
     out: Analysis = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisId") is not None:
         out["analysis_id"] = data["AnalysisId"]
@@ -57,27 +57,27 @@ def deserialize_json(data: dict) -> Analysis:
     if data.get("Status") is not None:
         import capo_quicksight.types.resource_status
 
-        out["status"] = capo_quicksight.types.resource_status.deserialize_json(
+        out["status"] = capo_quicksight.types.resource_status._deserialize_json(
             data["Status"]
         )
     if data.get("Errors") is not None:
         import capo_quicksight.types.analysis_error_list
 
-        out["errors"] = capo_quicksight.types.analysis_error_list.deserialize_json(
+        out["errors"] = capo_quicksight.types.analysis_error_list._deserialize_json(
             data["Errors"]
         )
     if data.get("DataSetArns") is not None:
         import capo_quicksight.types.data_set_arns_list
 
         out["data_set_arns"] = (
-            capo_quicksight.types.data_set_arns_list.deserialize_json(
+            capo_quicksight.types.data_set_arns_list._deserialize_json(
                 data["DataSetArns"]
             )
         )
     if data.get("TopicArns") is not None:
         import capo_quicksight.types.topic_arns_list
 
-        out["topic_arns"] = capo_quicksight.types.topic_arns_list.deserialize_json(
+        out["topic_arns"] = capo_quicksight.types.topic_arns_list._deserialize_json(
             data["TopicArns"]
         )
     if data.get("ThemeArn") is not None:
@@ -85,30 +85,30 @@ def deserialize_json(data: dict) -> Analysis:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("Sheets") is not None:
         import capo_quicksight.types.sheet_list
 
-        out["sheets"] = capo_quicksight.types.sheet_list.deserialize_json(
+        out["sheets"] = capo_quicksight.types.sheet_list._deserialize_json(
             data["Sheets"]
         )
     return out
 
 
-def redact_sensitive(value: Analysis) -> dict[str, Any]:
+def _redact_sensitive(value: Analysis) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sheets" in value:
         import capo_quicksight.types.sheet_list
 
-        out["sheets"] = capo_quicksight.types.sheet_list.redact_sensitive(
+        out["sheets"] = capo_quicksight.types.sheet_list._redact_sensitive(
             value["sheets"]
         )
     return out

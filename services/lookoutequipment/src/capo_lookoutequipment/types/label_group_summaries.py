@@ -11,7 +11,7 @@ LabelGroupSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> LabelGroupSummaries:
+def _deserialize_aws_json_1_0(data: list) -> LabelGroupSummaries:
     import capo_lookoutequipment.types.label_group_summary
 
     out: LabelGroupSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> LabelGroupSummaries:
         if item is None:
             continue
         out.append(
-            capo_lookoutequipment.types.label_group_summary.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.label_group_summary._deserialize_aws_json_1_0(
                 item
             )
         )

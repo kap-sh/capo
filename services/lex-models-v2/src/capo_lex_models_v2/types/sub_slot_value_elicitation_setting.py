@@ -30,20 +30,20 @@ class SubSlotValueElicitationSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubSlotValueElicitationSetting) -> dict:
+def _serialize_json(value: SubSlotValueElicitationSetting) -> dict:
     out: dict = {}
     if "default_value_specification" in value:
         import capo_lex_models_v2.types.slot_default_value_specification
 
         out["defaultValueSpecification"] = (
-            capo_lex_models_v2.types.slot_default_value_specification.serialize_json(
+            capo_lex_models_v2.types.slot_default_value_specification._serialize_json(
                 value["default_value_specification"]
             )
         )
     import capo_lex_models_v2.types.prompt_specification
 
     out["promptSpecification"] = (
-        capo_lex_models_v2.types.prompt_specification.serialize_json(
+        capo_lex_models_v2.types.prompt_specification._serialize_json(
             value["prompt_specification"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: SubSlotValueElicitationSetting) -> dict:
         import capo_lex_models_v2.types.sample_utterances_list
 
         out["sampleUtterances"] = (
-            capo_lex_models_v2.types.sample_utterances_list.serialize_json(
+            capo_lex_models_v2.types.sample_utterances_list._serialize_json(
                 value["sample_utterances"]
             )
         )
@@ -59,20 +59,20 @@ def serialize_json(value: SubSlotValueElicitationSetting) -> dict:
         import capo_lex_models_v2.types.wait_and_continue_specification
 
         out["waitAndContinueSpecification"] = (
-            capo_lex_models_v2.types.wait_and_continue_specification.serialize_json(
+            capo_lex_models_v2.types.wait_and_continue_specification._serialize_json(
                 value["wait_and_continue_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SubSlotValueElicitationSetting:
+def _deserialize_json(data: dict) -> SubSlotValueElicitationSetting:
     out: SubSlotValueElicitationSetting = {}  # type: ignore[typeddict-item]
     if data.get("defaultValueSpecification") is not None:
         import capo_lex_models_v2.types.slot_default_value_specification
 
         out["default_value_specification"] = (
-            capo_lex_models_v2.types.slot_default_value_specification.deserialize_json(
+            capo_lex_models_v2.types.slot_default_value_specification._deserialize_json(
                 data["defaultValueSpecification"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> SubSlotValueElicitationSetting:
         import capo_lex_models_v2.types.prompt_specification
 
         out["prompt_specification"] = (
-            capo_lex_models_v2.types.prompt_specification.deserialize_json(
+            capo_lex_models_v2.types.prompt_specification._deserialize_json(
                 data["promptSpecification"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> SubSlotValueElicitationSetting:
         import capo_lex_models_v2.types.sample_utterances_list
 
         out["sample_utterances"] = (
-            capo_lex_models_v2.types.sample_utterances_list.deserialize_json(
+            capo_lex_models_v2.types.sample_utterances_list._deserialize_json(
                 data["sampleUtterances"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> SubSlotValueElicitationSetting:
         import capo_lex_models_v2.types.wait_and_continue_specification
 
         out["wait_and_continue_specification"] = (
-            capo_lex_models_v2.types.wait_and_continue_specification.deserialize_json(
+            capo_lex_models_v2.types.wait_and_continue_specification._deserialize_json(
                 data["waitAndContinueSpecification"]
             )
         )

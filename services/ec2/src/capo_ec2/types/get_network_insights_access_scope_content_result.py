@@ -18,7 +18,7 @@ class GetNetworkInsightsAccessScopeContentResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetNetworkInsightsAccessScopeContentResult:
+def _deserialize_ec2_query(el: Element) -> GetNetworkInsightsAccessScopeContentResult:
     out: GetNetworkInsightsAccessScopeContentResult = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scope_content = el.find(
         "networkInsightsAccessScopeContent"
@@ -27,7 +27,7 @@ def deserialize_ec2_query(el: Element) -> GetNetworkInsightsAccessScopeContentRe
         import capo_ec2.types.network_insights_access_scope_content
 
         out["network_insights_access_scope_content"] = (
-            capo_ec2.types.network_insights_access_scope_content.deserialize_ec2_query(
+            capo_ec2.types.network_insights_access_scope_content._deserialize_ec2_query(
                 child_network_insights_access_scope_content
             )
         )

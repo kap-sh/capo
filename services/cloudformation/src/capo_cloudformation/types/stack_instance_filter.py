@@ -21,14 +21,14 @@ class StackInstanceFilter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StackInstanceFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "name" in value:
         import capo_cloudformation.types.stack_instance_filter_name
 
-        capo_cloudformation.types.stack_instance_filter_name.serialize_query(
+        capo_cloudformation.types.stack_instance_filter_name._serialize_query(
             value["name"], pairs, f"{key_prefix}Name"
         )
     if "values" in value:

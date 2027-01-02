@@ -28,7 +28,7 @@ class GetAwsNetworkPerformanceDataRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetAwsNetworkPerformanceDataRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -37,19 +37,19 @@ def serialize_ec2_query(
     if "data_queries" in value:
         import capo_ec2.types.data_queries
 
-        capo_ec2.types.data_queries.serialize_ec2_query(
+        capo_ec2.types.data_queries._serialize_ec2_query(
             value["data_queries"], pairs, f"{key_prefix}DataQuery"
         )
     if "start_time" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "max_results" in value:

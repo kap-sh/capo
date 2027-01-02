@@ -26,7 +26,7 @@ class TokenBalance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenBalance:
+def _deserialize_json(data: dict) -> TokenBalance:
     out: TokenBalance = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = data["amount"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> TokenBalance:
         import capo_bedrock_agentcore.types.instrument_balance_token
 
         out["token"] = (
-            capo_bedrock_agentcore.types.instrument_balance_token.deserialize_json(
+            capo_bedrock_agentcore.types.instrument_balance_token._deserialize_json(
                 data["token"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TokenBalance:
         import capo_bedrock_agentcore.types.crypto_wallet_network
 
         out["network"] = (
-            capo_bedrock_agentcore.types.crypto_wallet_network.deserialize_json(
+            capo_bedrock_agentcore.types.crypto_wallet_network._deserialize_json(
                 data["network"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> TokenBalance:
         import capo_bedrock_agentcore.types.blockchain_chain_id
 
         out["chain"] = (
-            capo_bedrock_agentcore.types.blockchain_chain_id.deserialize_json(
+            capo_bedrock_agentcore.types.blockchain_chain_id._deserialize_json(
                 data["chain"]
             )
         )

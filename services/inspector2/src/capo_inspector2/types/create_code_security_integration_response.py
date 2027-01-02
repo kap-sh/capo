@@ -24,7 +24,7 @@ class CreateCodeSecurityIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCodeSecurityIntegrationResponse:
+def _deserialize_json(data: dict) -> CreateCodeSecurityIntegrationResponse:
     out: CreateCodeSecurityIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:
         out["integration_arn"] = data["integrationArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CreateCodeSecurityIntegrationResponse:
     if data.get("status") is not None:
         import capo_inspector2.types.integration_status
 
-        out["status"] = capo_inspector2.types.integration_status.deserialize_json(
+        out["status"] = capo_inspector2.types.integration_status._deserialize_json(
             data["status"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CreateCodeSecurityIntegrationResponse:
     return out
 
 
-def redact_sensitive(value: CreateCodeSecurityIntegrationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCodeSecurityIntegrationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_url" in value:
         out["authorization_url"] = "*** Sensitive Data Redacted ***"

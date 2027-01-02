@@ -17,12 +17,12 @@ class SubmissionMutation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmissionMutation) -> dict:
+def _serialize_json(value: SubmissionMutation) -> dict:
     out: dict = {}
     out["submissionId"] = value["submission_id"]
     import capo_qapps.types.submission_mutation_kind
 
-    out["mutationType"] = capo_qapps.types.submission_mutation_kind.serialize_json(
+    out["mutationType"] = capo_qapps.types.submission_mutation_kind._serialize_json(
         value["mutation_type"]
     )
     return out

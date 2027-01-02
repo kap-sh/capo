@@ -25,53 +25,57 @@ class MessageAttributeValue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageAttributeValue) -> dict:
+def _serialize_aws_json_1_0(value: MessageAttributeValue) -> dict:
     out: dict = {}
     if "string_value" in value:
         out["StringValue"] = value["string_value"]
     if "binary_value" in value:
         import capo_sqs.types.binary
 
-        out["BinaryValue"] = capo_sqs.types.binary.serialize_aws_json_1_0(
+        out["BinaryValue"] = capo_sqs.types.binary._serialize_aws_json_1_0(
             value["binary_value"]
         )
     if "string_list_values" in value:
         import capo_sqs.types.string_list
 
-        out["StringListValues"] = capo_sqs.types.string_list.serialize_aws_json_1_0(
+        out["StringListValues"] = capo_sqs.types.string_list._serialize_aws_json_1_0(
             value["string_list_values"]
         )
     if "binary_list_values" in value:
         import capo_sqs.types.binary_list
 
-        out["BinaryListValues"] = capo_sqs.types.binary_list.serialize_aws_json_1_0(
+        out["BinaryListValues"] = capo_sqs.types.binary_list._serialize_aws_json_1_0(
             value["binary_list_values"]
         )
     out["DataType"] = value["data_type"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MessageAttributeValue:
+def _deserialize_aws_json_1_0(data: dict) -> MessageAttributeValue:
     out: MessageAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("StringValue") is not None:
         out["string_value"] = data["StringValue"]
     if data.get("BinaryValue") is not None:
         import capo_sqs.types.binary
 
-        out["binary_value"] = capo_sqs.types.binary.deserialize_aws_json_1_0(
+        out["binary_value"] = capo_sqs.types.binary._deserialize_aws_json_1_0(
             data["BinaryValue"]
         )
     if data.get("StringListValues") is not None:
         import capo_sqs.types.string_list
 
-        out["string_list_values"] = capo_sqs.types.string_list.deserialize_aws_json_1_0(
-            data["StringListValues"]
+        out["string_list_values"] = (
+            capo_sqs.types.string_list._deserialize_aws_json_1_0(
+                data["StringListValues"]
+            )
         )
     if data.get("BinaryListValues") is not None:
         import capo_sqs.types.binary_list
 
-        out["binary_list_values"] = capo_sqs.types.binary_list.deserialize_aws_json_1_0(
-            data["BinaryListValues"]
+        out["binary_list_values"] = (
+            capo_sqs.types.binary_list._deserialize_aws_json_1_0(
+                data["BinaryListValues"]
+            )
         )
     if data.get("DataType") is not None:
         out["data_type"] = data["DataType"]

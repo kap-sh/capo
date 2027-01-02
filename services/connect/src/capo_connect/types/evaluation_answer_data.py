@@ -46,7 +46,7 @@ EvaluationAnswerData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationAnswerData) -> dict:
+def _serialize_json(value: EvaluationAnswerData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationAnswerData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -69,7 +69,7 @@ def serialize_json(value: EvaluationAnswerData) -> dict:
         import capo_connect.types.evaluation_answer_data_string_value_list
 
         return {
-            "StringValues": capo_connect.types.evaluation_answer_data_string_value_list.serialize_json(
+            "StringValues": capo_connect.types.evaluation_answer_data_string_value_list._serialize_json(
                 value["StringValues"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: EvaluationAnswerData) -> dict:
         raise SerializationError("EvaluationAnswerData: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluationAnswerData:
+def _deserialize_json(data: dict) -> EvaluationAnswerData:
     if data.get("StringValue") is not None:
         return {"StringValue": data["StringValue"]}
     elif data.get("NumericValue") is not None:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> EvaluationAnswerData:
         import capo_connect.types.evaluation_answer_data_string_value_list
 
         return {
-            "StringValues": capo_connect.types.evaluation_answer_data_string_value_list.deserialize_json(
+            "StringValues": capo_connect.types.evaluation_answer_data_string_value_list._deserialize_json(
                 data["StringValues"]
             )
         }

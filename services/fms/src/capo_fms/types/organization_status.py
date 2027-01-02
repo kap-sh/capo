@@ -11,10 +11,10 @@ OrganizationStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> OrganizationStatus:
+def _deserialize_aws_json_1_1(data: str) -> OrganizationStatus:
     return cast(OrganizationStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> OrganizationStatus:
+def _deserialize_cbor(data: str) -> OrganizationStatus:
     return cast(OrganizationStatus, data)

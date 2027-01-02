@@ -94,13 +94,13 @@ class NFSFileShareInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NFSFileShareInfo:
+def _deserialize_aws_json_1_1(data: dict) -> NFSFileShareInfo:
     out: NFSFileShareInfo = {}  # type: ignore[typeddict-item]
     if data.get("NFSFileShareDefaults") is not None:
         import capo_storage_gateway.types.nfs_file_share_defaults
 
         out["nfs_file_share_defaults"] = (
-            capo_storage_gateway.types.nfs_file_share_defaults.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.nfs_file_share_defaults._deserialize_aws_json_1_1(
                 data["NFSFileShareDefaults"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> NFSFileShareInfo:
         import capo_storage_gateway.types.encryption_type
 
         out["encryption_type"] = (
-            capo_storage_gateway.types.encryption_type.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.encryption_type._deserialize_aws_json_1_1(
                 data["EncryptionType"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> NFSFileShareInfo:
         import capo_storage_gateway.types.object_acl
 
         out["object_acl"] = (
-            capo_storage_gateway.types.object_acl.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.object_acl._deserialize_aws_json_1_1(
                 data["ObjectACL"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> NFSFileShareInfo:
         import capo_storage_gateway.types.file_share_client_list
 
         out["client_list"] = (
-            capo_storage_gateway.types.file_share_client_list.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.file_share_client_list._deserialize_aws_json_1_1(
                 data["ClientList"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_aws_json_1_1(data: dict) -> NFSFileShareInfo:
     if data.get("Tags") is not None:
         import capo_storage_gateway.types.tags
 
-        out["tags"] = capo_storage_gateway.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_storage_gateway.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("FileShareName") is not None:
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> NFSFileShareInfo:
         import capo_storage_gateway.types.cache_attributes
 
         out["cache_attributes"] = (
-            capo_storage_gateway.types.cache_attributes.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._deserialize_aws_json_1_1(
                 data["CacheAttributes"]
             )
         )

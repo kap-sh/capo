@@ -11,7 +11,7 @@ class AwsEcsMetadataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsEcsMetadataDetails:
+def _deserialize_json(data: dict) -> AwsEcsMetadataDetails:
     out: AwsEcsMetadataDetails = {}  # type: ignore[typeddict-item]
     if data.get("detailsGroup") is not None:
         out["details_group"] = data["detailsGroup"]

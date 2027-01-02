@@ -20,7 +20,7 @@ class CreateLicenseVersionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLicenseVersionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLicenseVersionResponse:
     out: CreateLicenseVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseArn") is not None:
         out["license_arn"] = data["LicenseArn"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLicenseVersionResponse:
         import capo_license_manager.types.license_status
 
         out["status"] = (
-            capo_license_manager.types.license_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

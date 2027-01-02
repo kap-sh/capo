@@ -14,7 +14,7 @@ class SyncInputJobAttachmentsSessionActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SyncInputJobAttachmentsSessionActionDefinition:
+def _deserialize_json(data: dict) -> SyncInputJobAttachmentsSessionActionDefinition:
     out: SyncInputJobAttachmentsSessionActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("stepId") is not None:
         out["step_id"] = data["stepId"]

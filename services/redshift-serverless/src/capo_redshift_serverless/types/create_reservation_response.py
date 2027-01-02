@@ -14,13 +14,13 @@ class CreateReservationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateReservationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateReservationResponse:
     out: CreateReservationResponse = {}  # type: ignore[typeddict-item]
     if data.get("reservation") is not None:
         import capo_redshift_serverless.types.reservation
 
         out["reservation"] = (
-            capo_redshift_serverless.types.reservation.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.reservation._deserialize_aws_json_1_1(
                 data["reservation"]
             )
         )

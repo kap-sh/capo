@@ -23,7 +23,7 @@ class UpdateScopeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateScopeOutput:
+def _deserialize_json(data: dict) -> UpdateScopeOutput:
     out: UpdateScopeOutput = {}  # type: ignore[typeddict-item]
     if data.get("scopeId") is not None:
         out["scope_id"] = data["scopeId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> UpdateScopeOutput:
     if data.get("status") is not None:
         import capo_networkflowmonitor.types.scope_status
 
-        out["status"] = capo_networkflowmonitor.types.scope_status.deserialize_json(
+        out["status"] = capo_networkflowmonitor.types.scope_status._deserialize_json(
             data["status"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> UpdateScopeOutput:
     if data.get("tags") is not None:
         import capo_networkflowmonitor.types.tag_map
 
-        out["tags"] = capo_networkflowmonitor.types.tag_map.deserialize_json(
+        out["tags"] = capo_networkflowmonitor.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out

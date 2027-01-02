@@ -14,14 +14,14 @@ class ComputeScalingPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeScalingPolicy) -> dict:
+def _serialize_json(value: ComputeScalingPolicy) -> dict:
     out: dict = {}
     if "min_scale_down_delay_minutes" in value:
         out["minScaleDownDelayMinutes"] = value["min_scale_down_delay_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> ComputeScalingPolicy:
+def _deserialize_json(data: dict) -> ComputeScalingPolicy:
     out: ComputeScalingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("minScaleDownDelayMinutes") is not None:
         out["min_scale_down_delay_minutes"] = data["minScaleDownDelayMinutes"]

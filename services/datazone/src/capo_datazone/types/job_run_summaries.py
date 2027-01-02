@@ -9,12 +9,12 @@ JobRunSummaries: TypeAlias = list["capo_datazone.types.job_run_summary.JobRunSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobRunSummaries:
+def _deserialize_json(data: list) -> JobRunSummaries:
     import capo_datazone.types.job_run_summary
 
     out: JobRunSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.job_run_summary.deserialize_json(item))
+        out.append(capo_datazone.types.job_run_summary._deserialize_json(item))
     return out

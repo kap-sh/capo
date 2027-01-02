@@ -9,9 +9,9 @@ ItemIds: TypeAlias = list["capo_wellarchitected.types.item_id.ItemId"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ItemIds) -> list:
+def _serialize_json(value: ItemIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ItemIds:
+def _deserialize_json(data: list) -> ItemIds:
     return [item for item in data if item is not None]

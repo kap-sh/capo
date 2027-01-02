@@ -17,32 +17,32 @@ class RevenueShareProductAccountEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevenueShareProductAccountEntry) -> dict:
+def _serialize_cbor(value: RevenueShareProductAccountEntry) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type
 
     out["AccountType"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.revenue_share_product_account_type._serialize_cbor(
             value["account_type"]
         )
     )
     import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list
 
     out["AccountIds"] = (
-        capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list._serialize_cbor(
             value["account_ids"]
         )
     )
     return out
 
 
-def redact_sensitive(value: RevenueShareProductAccountEntry) -> dict[str, Any]:
+def _redact_sensitive(value: RevenueShareProductAccountEntry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account_ids" in value:
         import capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list
 
         out["account_ids"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.revenue_share_product_account_id_list._redact_sensitive(
                 value["account_ids"]
             )
         )

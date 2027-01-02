@@ -23,7 +23,7 @@ class ListFacetAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFacetAttributesRequest) -> dict:
+def _serialize_json(value: ListFacetAttributesRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "next_token" in value:

@@ -14,7 +14,7 @@ class DeleteWorkforceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWorkforceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteWorkforceRequest) -> dict:
     out: dict = {}
     if "workforce_name" in value:
         out["WorkforceName"] = value["workforce_name"]

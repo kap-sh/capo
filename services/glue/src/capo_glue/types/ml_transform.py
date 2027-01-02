@@ -70,7 +70,7 @@ class MLTransform(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MLTransform:
+def _deserialize_aws_json_1_1(data: dict) -> MLTransform:
     out: MLTransform = {}  # type: ignore[typeddict-item]
     if data.get("TransformId") is not None:
         out["transform_id"] = data["TransformId"]
@@ -81,26 +81,26 @@ def deserialize_aws_json_1_1(data: dict) -> MLTransform:
     if data.get("Status") is not None:
         import capo_glue.types.transform_status_type
 
-        out["status"] = capo_glue.types.transform_status_type.deserialize_aws_json_1_1(
+        out["status"] = capo_glue.types.transform_status_type._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["created_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp
 
-        out["last_modified_on"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified_on"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastModifiedOn"]
         )
     if data.get("InputRecordTables") is not None:
         import capo_glue.types.glue_tables
 
         out["input_record_tables"] = (
-            capo_glue.types.glue_tables.deserialize_aws_json_1_1(
+            capo_glue.types.glue_tables._deserialize_aws_json_1_1(
                 data["InputRecordTables"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLTransform:
         import capo_glue.types.transform_parameters
 
         out["parameters"] = (
-            capo_glue.types.transform_parameters.deserialize_aws_json_1_1(
+            capo_glue.types.transform_parameters._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLTransform:
         import capo_glue.types.evaluation_metrics
 
         out["evaluation_metrics"] = (
-            capo_glue.types.evaluation_metrics.deserialize_aws_json_1_1(
+            capo_glue.types.evaluation_metrics._deserialize_aws_json_1_1(
                 data["EvaluationMetrics"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLTransform:
     if data.get("Schema") is not None:
         import capo_glue.types.transform_schema
 
-        out["schema"] = capo_glue.types.transform_schema.deserialize_aws_json_1_1(
+        out["schema"] = capo_glue.types.transform_schema._deserialize_aws_json_1_1(
             data["Schema"]
         )
     if data.get("Role") is not None:
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLTransform:
     if data.get("WorkerType") is not None:
         import capo_glue.types.worker_type
 
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
+        out["worker_type"] = capo_glue.types.worker_type._deserialize_aws_json_1_1(
             data["WorkerType"]
         )
     if data.get("NumberOfWorkers") is not None:
@@ -152,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> MLTransform:
         import capo_glue.types.transform_encryption
 
         out["transform_encryption"] = (
-            capo_glue.types.transform_encryption.deserialize_aws_json_1_1(
+            capo_glue.types.transform_encryption._deserialize_aws_json_1_1(
                 data["TransformEncryption"]
             )
         )

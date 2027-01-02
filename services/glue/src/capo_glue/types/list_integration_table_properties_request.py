@@ -22,7 +22,7 @@ class ListIntegrationTablePropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIntegrationTablePropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListIntegrationTablePropertiesRequest) -> dict:
     out: dict = {}
     if "marker" in value:
         out["Marker"] = value["marker"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ListIntegrationTablePropertiesRequest) -> dict
         import capo_glue.types.integration_table_properties_filter_list
 
         out["Filters"] = (
-            capo_glue.types.integration_table_properties_filter_list.serialize_aws_json_1_1(
+            capo_glue.types.integration_table_properties_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

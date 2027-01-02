@@ -9,9 +9,9 @@ WorkloadLenses: TypeAlias = list["capo_wellarchitected.types.lens_alias.LensAlia
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkloadLenses) -> list:
+def _serialize_json(value: WorkloadLenses) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> WorkloadLenses:
+def _deserialize_json(data: list) -> WorkloadLenses:
     return [item for item in data if item is not None]

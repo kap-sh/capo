@@ -59,7 +59,7 @@ class ModifyVpcEndpointServiceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcEndpointServiceConfigurationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -88,7 +88,7 @@ def serialize_ec2_query(
     if "add_network_load_balancer_arns" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["add_network_load_balancer_arns"],
             pairs,
             f"{key_prefix}AddNetworkLoadBalancerArn",
@@ -96,7 +96,7 @@ def serialize_ec2_query(
     if "remove_network_load_balancer_arns" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["remove_network_load_balancer_arns"],
             pairs,
             f"{key_prefix}RemoveNetworkLoadBalancerArn",
@@ -104,7 +104,7 @@ def serialize_ec2_query(
     if "add_gateway_load_balancer_arns" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["add_gateway_load_balancer_arns"],
             pairs,
             f"{key_prefix}AddGatewayLoadBalancerArn",
@@ -112,7 +112,7 @@ def serialize_ec2_query(
     if "remove_gateway_load_balancer_arns" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["remove_gateway_load_balancer_arns"],
             pairs,
             f"{key_prefix}RemoveGatewayLoadBalancerArn",
@@ -120,7 +120,7 @@ def serialize_ec2_query(
     if "add_supported_ip_address_types" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["add_supported_ip_address_types"],
             pairs,
             f"{key_prefix}AddSupportedIpAddressType",
@@ -128,7 +128,7 @@ def serialize_ec2_query(
     if "remove_supported_ip_address_types" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["remove_supported_ip_address_types"],
             pairs,
             f"{key_prefix}RemoveSupportedIpAddressType",
@@ -136,13 +136,13 @@ def serialize_ec2_query(
     if "add_supported_regions" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["add_supported_regions"], pairs, f"{key_prefix}AddSupportedRegion"
         )
     if "remove_supported_regions" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["remove_supported_regions"],
             pairs,
             f"{key_prefix}RemoveSupportedRegion",

@@ -28,22 +28,22 @@ class MetadataConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MetadataConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: MetadataConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.journal_table_configuration
 
-    capo_s3.types.journal_table_configuration.serialize_xml(
+    capo_s3.types.journal_table_configuration._serialize_xml(
         value["journal_table_configuration"], el, "JournalTableConfiguration"
     )
     if "inventory_table_configuration" in value:
         import capo_s3.types.inventory_table_configuration
 
-        capo_s3.types.inventory_table_configuration.serialize_xml(
+        capo_s3.types.inventory_table_configuration._serialize_xml(
             value["inventory_table_configuration"], el, "InventoryTableConfiguration"
         )
     if "annotation_table_configuration" in value:
         import capo_s3.types.annotation_table_configuration
 
-        capo_s3.types.annotation_table_configuration.serialize_xml(
+        capo_s3.types.annotation_table_configuration._serialize_xml(
             value["annotation_table_configuration"], el, "AnnotationTableConfiguration"
         )

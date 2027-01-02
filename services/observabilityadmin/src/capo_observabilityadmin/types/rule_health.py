@@ -10,5 +10,5 @@ RuleHealth: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuleHealth:
+def _deserialize_json(data: str) -> RuleHealth:
     return cast(RuleHealth, data)

@@ -9,12 +9,12 @@ TaxExemptions: TypeAlias = list["capo_taxsettings.types.tax_exemption.TaxExempti
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TaxExemptions:
+def _deserialize_json(data: list) -> TaxExemptions:
     import capo_taxsettings.types.tax_exemption
 
     out: TaxExemptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_taxsettings.types.tax_exemption.deserialize_json(item))
+        out.append(capo_taxsettings.types.tax_exemption._deserialize_json(item))
     return out

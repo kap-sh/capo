@@ -9,27 +9,27 @@ TagList: TypeAlias = list["capo_chime_sdk_identity.types.tag.Tag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagList) -> list:
+def _serialize_json(value: TagList) -> list:
     import capo_chime_sdk_identity.types.tag
 
     out: list = []
     for item in value:
-        out.append(capo_chime_sdk_identity.types.tag.serialize_json(item))
+        out.append(capo_chime_sdk_identity.types.tag._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TagList:
+def _deserialize_json(data: list) -> TagList:
     import capo_chime_sdk_identity.types.tag
 
     out: TagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime_sdk_identity.types.tag.deserialize_json(item))
+        out.append(capo_chime_sdk_identity.types.tag._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: TagList) -> list[Any]:
+def _redact_sensitive(value: TagList) -> list[Any]:
     import capo_chime_sdk_identity.types.tag
 
-    return [capo_chime_sdk_identity.types.tag.redact_sensitive(item) for item in value]
+    return [capo_chime_sdk_identity.types.tag._redact_sensitive(item) for item in value]

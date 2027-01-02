@@ -17,13 +17,13 @@ class ListAddressListsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAddressListsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAddressListsResponse:
     out: ListAddressListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressLists") is not None:
         import capo_mailmanager.types.address_lists
 
         out["address_lists"] = (
-            capo_mailmanager.types.address_lists.deserialize_aws_json_1_0(
+            capo_mailmanager.types.address_lists._deserialize_aws_json_1_0(
                 data["AddressLists"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListAddressListsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAddressListsResponse:
+def _deserialize_cbor(data: dict) -> ListAddressListsResponse:
     out: ListAddressListsResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddressLists") is not None:
         import capo_mailmanager.types.address_lists
 
-        out["address_lists"] = capo_mailmanager.types.address_lists.deserialize_cbor(
+        out["address_lists"] = capo_mailmanager.types.address_lists._deserialize_cbor(
             data["AddressLists"]
         )
     else:

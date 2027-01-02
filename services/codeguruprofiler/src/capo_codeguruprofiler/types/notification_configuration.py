@@ -14,12 +14,12 @@ class NotificationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationConfiguration:
+def _deserialize_json(data: dict) -> NotificationConfiguration:
     out: NotificationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         import capo_codeguruprofiler.types.channels
 
-        out["channels"] = capo_codeguruprofiler.types.channels.deserialize_json(
+        out["channels"] = capo_codeguruprofiler.types.channels._deserialize_json(
             data["channels"]
         )
     return out

@@ -71,17 +71,17 @@ class CreateCollaborationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCollaborationInput) -> dict:
+def _serialize_json(value: CreateCollaborationInput) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.member_list
 
-    out["members"] = capo_cleanrooms.types.member_list.serialize_json(value["members"])
+    out["members"] = capo_cleanrooms.types.member_list._serialize_json(value["members"])
     out["name"] = value["name"]
     out["description"] = value.get("description", "")
     import capo_cleanrooms.types.member_abilities
 
     out["creatorMemberAbilities"] = (
-        capo_cleanrooms.types.member_abilities.serialize_json(
+        capo_cleanrooms.types.member_abilities._serialize_json(
             value["creator_member_abilities"]
         )
     )
@@ -89,7 +89,7 @@ def serialize_json(value: CreateCollaborationInput) -> dict:
         import capo_cleanrooms.types.ml_member_abilities
 
         out["creatorMLMemberAbilities"] = (
-            capo_cleanrooms.types.ml_member_abilities.serialize_json(
+            capo_cleanrooms.types.ml_member_abilities._serialize_json(
                 value["creator_ml_member_abilities"]
             )
         )
@@ -98,14 +98,14 @@ def serialize_json(value: CreateCollaborationInput) -> dict:
         import capo_cleanrooms.types.data_encryption_metadata
 
         out["dataEncryptionMetadata"] = (
-            capo_cleanrooms.types.data_encryption_metadata.serialize_json(
+            capo_cleanrooms.types.data_encryption_metadata._serialize_json(
                 value["data_encryption_metadata"]
             )
         )
     import capo_cleanrooms.types.collaboration_query_log_status
 
     out["queryLogStatus"] = (
-        capo_cleanrooms.types.collaboration_query_log_status.serialize_json(
+        capo_cleanrooms.types.collaboration_query_log_status._serialize_json(
             value["query_log_status"]
         )
     )
@@ -113,33 +113,33 @@ def serialize_json(value: CreateCollaborationInput) -> dict:
         import capo_cleanrooms.types.collaboration_job_log_status
 
         out["jobLogStatus"] = (
-            capo_cleanrooms.types.collaboration_job_log_status.serialize_json(
+            capo_cleanrooms.types.collaboration_job_log_status._serialize_json(
                 value["job_log_status"]
             )
         )
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     if "creator_payment_configuration" in value:
         import capo_cleanrooms.types.payment_configuration
 
         out["creatorPaymentConfiguration"] = (
-            capo_cleanrooms.types.payment_configuration.serialize_json(
+            capo_cleanrooms.types.payment_configuration._serialize_json(
                 value["creator_payment_configuration"]
             )
         )
     if "analytics_engine" in value:
         import capo_cleanrooms.types.analytics_engine
 
-        out["analyticsEngine"] = capo_cleanrooms.types.analytics_engine.serialize_json(
+        out["analyticsEngine"] = capo_cleanrooms.types.analytics_engine._serialize_json(
             value["analytics_engine"]
         )
     if "auto_approved_change_request_types" in value:
         import capo_cleanrooms.types.auto_approved_change_type_list
 
         out["autoApprovedChangeRequestTypes"] = (
-            capo_cleanrooms.types.auto_approved_change_type_list.serialize_json(
+            capo_cleanrooms.types.auto_approved_change_type_list._serialize_json(
                 value["auto_approved_change_request_types"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_json(value: CreateCollaborationInput) -> dict:
         import capo_cleanrooms.types.allowed_result_regions
 
         out["allowedResultRegions"] = (
-            capo_cleanrooms.types.allowed_result_regions.serialize_json(
+            capo_cleanrooms.types.allowed_result_regions._serialize_json(
                 value["allowed_result_regions"]
             )
         )

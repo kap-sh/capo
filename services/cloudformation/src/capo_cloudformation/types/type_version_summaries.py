@@ -13,23 +13,23 @@ TypeVersionSummaries: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TypeVersionSummaries:
+def _deserialize_query(el: Element) -> TypeVersionSummaries:
     import capo_cloudformation.types.type_version_summary
 
     out: TypeVersionSummaries = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudformation.types.type_version_summary.deserialize_query(child)
+            capo_cloudformation.types.type_version_summary._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TypeVersionSummaries:
+def _deserialize_query_flat(parent: Element, tag: str) -> TypeVersionSummaries:
     import capo_cloudformation.types.type_version_summary
 
     out: TypeVersionSummaries = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudformation.types.type_version_summary.deserialize_query(child)
+            capo_cloudformation.types.type_version_summary._deserialize_query(child)
         )
     return out

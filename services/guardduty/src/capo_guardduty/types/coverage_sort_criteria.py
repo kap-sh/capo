@@ -19,16 +19,18 @@ class CoverageSortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageSortCriteria) -> dict:
+def _serialize_json(value: CoverageSortCriteria) -> dict:
     out: dict = {}
     if "attribute_name" in value:
         import capo_guardduty.types.coverage_sort_key
 
-        out["attributeName"] = capo_guardduty.types.coverage_sort_key.serialize_json(
+        out["attributeName"] = capo_guardduty.types.coverage_sort_key._serialize_json(
             value["attribute_name"]
         )
     if "order_by" in value:
         import capo_guardduty.types.order_by
 
-        out["orderBy"] = capo_guardduty.types.order_by.serialize_json(value["order_by"])
+        out["orderBy"] = capo_guardduty.types.order_by._serialize_json(
+            value["order_by"]
+        )
     return out

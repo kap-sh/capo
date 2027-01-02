@@ -10,6 +10,6 @@ class DeleteLifecycleHookAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteLifecycleHookAnswer:
+def _deserialize_query(el: Element) -> DeleteLifecycleHookAnswer:
     out: DeleteLifecycleHookAnswer = {}  # type: ignore[typeddict-item]
     return out

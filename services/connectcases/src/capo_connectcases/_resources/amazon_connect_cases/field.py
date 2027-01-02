@@ -103,7 +103,7 @@ class Field:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateField")
         )
         input_: capo_connectcases.types.create_field_request.CreateFieldRequest = {
@@ -175,7 +175,7 @@ class Field:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateField")
         )
         input_: capo_connectcases.types.update_field_request.UpdateFieldRequest = {
@@ -241,7 +241,7 @@ class Field:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteField")
         )
         input_: capo_connectcases.types.delete_field_request.DeleteFieldRequest = {
@@ -297,7 +297,7 @@ class Field:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFields")
         )
         input_: capo_connectcases.types.list_fields_request.ListFieldsRequest = {
@@ -355,7 +355,7 @@ class Field:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchPutFieldOptions")
         )
         input_: capo_connectcases.types.batch_put_field_options_request.BatchPutFieldOptionsRequest = {
@@ -414,7 +414,7 @@ class Field:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFieldOptions")
         )
         input_: capo_connectcases.types.list_field_options_request.ListFieldOptionsRequest = {
@@ -472,7 +472,7 @@ class Field:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetField")
         )
         input_: capo_connectcases.types.batch_get_field_request.BatchGetFieldRequest = {
@@ -542,7 +542,7 @@ class AsyncField:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateField")
         )
         input_: capo_connectcases.types.create_field_request.CreateFieldRequest = {
@@ -615,7 +615,7 @@ class AsyncField:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateField")
         )
         input_: capo_connectcases.types.update_field_request.UpdateFieldRequest = {
@@ -682,7 +682,7 @@ class AsyncField:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteField")
         )
         input_: capo_connectcases.types.delete_field_request.DeleteFieldRequest = {
@@ -739,7 +739,7 @@ class AsyncField:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFields")
         )
         input_: capo_connectcases.types.list_fields_request.ListFieldsRequest = {
@@ -798,7 +798,7 @@ class AsyncField:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchPutFieldOptions")
         )
         input_: capo_connectcases.types.batch_put_field_options_request.BatchPutFieldOptionsRequest = {
@@ -858,7 +858,7 @@ class AsyncField:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListFieldOptions")
         )
         input_: capo_connectcases.types.list_field_options_request.ListFieldOptionsRequest = {
@@ -917,7 +917,7 @@ class AsyncField:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("BatchGetField")
         )
         input_: capo_connectcases.types.batch_get_field_request.BatchGetFieldRequest = {

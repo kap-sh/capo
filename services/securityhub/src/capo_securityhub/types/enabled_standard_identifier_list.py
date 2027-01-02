@@ -11,9 +11,9 @@ EnabledStandardIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledStandardIdentifierList) -> list:
+def _serialize_json(value: EnabledStandardIdentifierList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EnabledStandardIdentifierList:
+def _deserialize_json(data: list) -> EnabledStandardIdentifierList:
     return [item for item in data if item is not None]

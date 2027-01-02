@@ -29,13 +29,13 @@ class GetConnectorTelemetrySetupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectorTelemetrySetupOutput:
+def _deserialize_json(data: dict) -> GetConnectorTelemetrySetupOutput:
     out: GetConnectorTelemetrySetupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Artifacts") is not None:
         import capo_observabilityadmin.types.setup_artifact_list
 
         out["artifacts"] = (
-            capo_observabilityadmin.types.setup_artifact_list.deserialize_json(
+            capo_observabilityadmin.types.setup_artifact_list._deserialize_json(
                 data["Artifacts"]
             )
         )
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> GetConnectorTelemetrySetupOutput:
         import capo_observabilityadmin.types.permission_list
 
         out["required_permissions_to_apply"] = (
-            capo_observabilityadmin.types.permission_list.deserialize_json(
+            capo_observabilityadmin.types.permission_list._deserialize_json(
                 data["RequiredPermissionsToApply"]
             )
         )
     if data.get("Format") is not None:
         import capo_observabilityadmin.types.setup_format
 
-        out["format"] = capo_observabilityadmin.types.setup_format.deserialize_json(
+        out["format"] = capo_observabilityadmin.types.setup_format._deserialize_json(
             data["Format"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> GetConnectorTelemetrySetupOutput:
         import capo_observabilityadmin.types.connector_provider
 
         out["provider"] = (
-            capo_observabilityadmin.types.connector_provider.deserialize_json(
+            capo_observabilityadmin.types.connector_provider._deserialize_json(
                 data["Provider"]
             )
         )

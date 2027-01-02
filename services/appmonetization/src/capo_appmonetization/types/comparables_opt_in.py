@@ -10,5 +10,5 @@ ComparablesOptIn: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComparablesOptIn) -> str:
+def _serialize_json(value: ComparablesOptIn) -> str:
     return value

@@ -29,13 +29,13 @@ class TopicRelativeDateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicRelativeDateFilter) -> dict:
+def _serialize_json(value: TopicRelativeDateFilter) -> dict:
     out: dict = {}
     if "time_granularity" in value:
         import capo_quicksight.types.topic_time_granularity
 
         out["TimeGranularity"] = (
-            capo_quicksight.types.topic_time_granularity.serialize_json(
+            capo_quicksight.types.topic_time_granularity._serialize_json(
                 value["time_granularity"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: TopicRelativeDateFilter) -> dict:
         import capo_quicksight.types.topic_relative_date_filter_function
 
         out["RelativeDateFilterFunction"] = (
-            capo_quicksight.types.topic_relative_date_filter_function.serialize_json(
+            capo_quicksight.types.topic_relative_date_filter_function._serialize_json(
                 value["relative_date_filter_function"]
             )
         )
@@ -51,26 +51,26 @@ def serialize_json(value: TopicRelativeDateFilter) -> dict:
         import capo_quicksight.types.topic_singular_filter_constant
 
         out["Constant"] = (
-            capo_quicksight.types.topic_singular_filter_constant.serialize_json(
+            capo_quicksight.types.topic_singular_filter_constant._serialize_json(
                 value["constant"]
             )
         )
     if "null_filter" in value:
         import capo_quicksight.types.null_filter_type
 
-        out["NullFilter"] = capo_quicksight.types.null_filter_type.serialize_json(
+        out["NullFilter"] = capo_quicksight.types.null_filter_type._serialize_json(
             value["null_filter"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicRelativeDateFilter:
+def _deserialize_json(data: dict) -> TopicRelativeDateFilter:
     out: TopicRelativeDateFilter = {}  # type: ignore[typeddict-item]
     if data.get("TimeGranularity") is not None:
         import capo_quicksight.types.topic_time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.topic_time_granularity.deserialize_json(
+            capo_quicksight.types.topic_time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> TopicRelativeDateFilter:
         import capo_quicksight.types.topic_relative_date_filter_function
 
         out["relative_date_filter_function"] = (
-            capo_quicksight.types.topic_relative_date_filter_function.deserialize_json(
+            capo_quicksight.types.topic_relative_date_filter_function._deserialize_json(
                 data["RelativeDateFilterFunction"]
             )
         )
@@ -86,20 +86,20 @@ def deserialize_json(data: dict) -> TopicRelativeDateFilter:
         import capo_quicksight.types.topic_singular_filter_constant
 
         out["constant"] = (
-            capo_quicksight.types.topic_singular_filter_constant.deserialize_json(
+            capo_quicksight.types.topic_singular_filter_constant._deserialize_json(
                 data["Constant"]
             )
         )
     if data.get("NullFilter") is not None:
         import capo_quicksight.types.null_filter_type
 
-        out["null_filter"] = capo_quicksight.types.null_filter_type.deserialize_json(
+        out["null_filter"] = capo_quicksight.types.null_filter_type._deserialize_json(
             data["NullFilter"]
         )
     return out
 
 
-def redact_sensitive(value: TopicRelativeDateFilter) -> dict[str, Any]:
+def _redact_sensitive(value: TopicRelativeDateFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "constant" in value:
         out["constant"] = "*** Sensitive Data Redacted ***"

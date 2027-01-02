@@ -17,13 +17,13 @@ class GetSubscriptionHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSubscriptionHistoryResponse:
+def _deserialize_json(data: dict) -> GetSubscriptionHistoryResponse:
     out: GetSubscriptionHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_appmonetization.types.subscription_record_list
 
         out["items"] = (
-            capo_appmonetization.types.subscription_record_list.deserialize_json(
+            capo_appmonetization.types.subscription_record_list._deserialize_json(
                 data["items"]
             )
         )

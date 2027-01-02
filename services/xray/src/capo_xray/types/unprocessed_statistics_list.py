@@ -11,12 +11,12 @@ UnprocessedStatisticsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedStatisticsList:
+def _deserialize_json(data: list) -> UnprocessedStatisticsList:
     import capo_xray.types.unprocessed_statistics
 
     out: UnprocessedStatisticsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.unprocessed_statistics.deserialize_json(item))
+        out.append(capo_xray.types.unprocessed_statistics._deserialize_json(item))
     return out

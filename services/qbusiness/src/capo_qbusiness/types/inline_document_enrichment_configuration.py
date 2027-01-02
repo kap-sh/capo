@@ -24,54 +24,56 @@ class InlineDocumentEnrichmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineDocumentEnrichmentConfiguration) -> dict:
+def _serialize_json(value: InlineDocumentEnrichmentConfiguration) -> dict:
     out: dict = {}
     if "condition" in value:
         import capo_qbusiness.types.document_attribute_condition
 
         out["condition"] = (
-            capo_qbusiness.types.document_attribute_condition.serialize_json(
+            capo_qbusiness.types.document_attribute_condition._serialize_json(
                 value["condition"]
             )
         )
     if "target" in value:
         import capo_qbusiness.types.document_attribute_target
 
-        out["target"] = capo_qbusiness.types.document_attribute_target.serialize_json(
+        out["target"] = capo_qbusiness.types.document_attribute_target._serialize_json(
             value["target"]
         )
     if "document_content_operator" in value:
         import capo_qbusiness.types.document_content_operator
 
         out["documentContentOperator"] = (
-            capo_qbusiness.types.document_content_operator.serialize_json(
+            capo_qbusiness.types.document_content_operator._serialize_json(
                 value["document_content_operator"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InlineDocumentEnrichmentConfiguration:
+def _deserialize_json(data: dict) -> InlineDocumentEnrichmentConfiguration:
     out: InlineDocumentEnrichmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("condition") is not None:
         import capo_qbusiness.types.document_attribute_condition
 
         out["condition"] = (
-            capo_qbusiness.types.document_attribute_condition.deserialize_json(
+            capo_qbusiness.types.document_attribute_condition._deserialize_json(
                 data["condition"]
             )
         )
     if data.get("target") is not None:
         import capo_qbusiness.types.document_attribute_target
 
-        out["target"] = capo_qbusiness.types.document_attribute_target.deserialize_json(
-            data["target"]
+        out["target"] = (
+            capo_qbusiness.types.document_attribute_target._deserialize_json(
+                data["target"]
+            )
         )
     if data.get("documentContentOperator") is not None:
         import capo_qbusiness.types.document_content_operator
 
         out["document_content_operator"] = (
-            capo_qbusiness.types.document_content_operator.deserialize_json(
+            capo_qbusiness.types.document_content_operator._deserialize_json(
                 data["documentContentOperator"]
             )
         )

@@ -9,10 +9,10 @@ RejectChoices: TypeAlias = list["capo_datazone.types.reject_choice.RejectChoice"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectChoices) -> list:
+def _serialize_json(value: RejectChoices) -> list:
     import capo_datazone.types.reject_choice
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.reject_choice.serialize_json(item))
+        out.append(capo_datazone.types.reject_choice._serialize_json(item))
     return out

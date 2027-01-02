@@ -11,7 +11,7 @@ SuccessfulKeyRegistrationEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SuccessfulKeyRegistrationEntries:
+def _deserialize_json(data: list) -> SuccessfulKeyRegistrationEntries:
     import capo_quicksight.types.successful_key_registration_entry
 
     out: SuccessfulKeyRegistrationEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SuccessfulKeyRegistrationEntries:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.successful_key_registration_entry.deserialize_json(
+            capo_quicksight.types.successful_key_registration_entry._deserialize_json(
                 item
             )
         )

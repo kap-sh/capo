@@ -19,38 +19,38 @@ class AlbConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlbConfiguration) -> dict:
+def _serialize_json(value: AlbConfiguration) -> dict:
     out: dict = {}
     if "scheme" in value:
         import capo_network_security_manager.types.scheme
 
-        out["scheme"] = capo_network_security_manager.types.scheme.serialize_json(
+        out["scheme"] = capo_network_security_manager.types.scheme._serialize_json(
             value["scheme"]
         )
     if "ip_address_type" in value:
         import capo_network_security_manager.types.ip_address_type
 
         out["ipAddressType"] = (
-            capo_network_security_manager.types.ip_address_type.serialize_json(
+            capo_network_security_manager.types.ip_address_type._serialize_json(
                 value["ip_address_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AlbConfiguration:
+def _deserialize_json(data: dict) -> AlbConfiguration:
     out: AlbConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scheme") is not None:
         import capo_network_security_manager.types.scheme
 
-        out["scheme"] = capo_network_security_manager.types.scheme.deserialize_json(
+        out["scheme"] = capo_network_security_manager.types.scheme._deserialize_json(
             data["scheme"]
         )
     if data.get("ipAddressType") is not None:
         import capo_network_security_manager.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_network_security_manager.types.ip_address_type.deserialize_json(
+            capo_network_security_manager.types.ip_address_type._deserialize_json(
                 data["ipAddressType"]
             )
         )

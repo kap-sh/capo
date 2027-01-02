@@ -22,13 +22,13 @@ class ListAnnotationStoreVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAnnotationStoreVersionsRequest) -> dict:
+def _serialize_json(value: ListAnnotationStoreVersionsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_omics.types.list_annotation_store_versions_filter
 
         out["filter"] = (
-            capo_omics.types.list_annotation_store_versions_filter.serialize_json(
+            capo_omics.types.list_annotation_store_versions_filter._serialize_json(
                 value["filter"]
             )
         )

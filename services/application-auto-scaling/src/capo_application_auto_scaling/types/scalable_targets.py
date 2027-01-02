@@ -11,7 +11,7 @@ ScalableTargets: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ScalableTargets:
+def _deserialize_aws_json_1_1(data: list) -> ScalableTargets:
     import capo_application_auto_scaling.types.scalable_target
 
     out: ScalableTargets = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ScalableTargets:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.scalable_target.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scalable_target._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -21,13 +21,13 @@ class CloudTrailProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CloudTrailProperties:
+def _deserialize_json(data: dict) -> CloudTrailProperties:
     out: CloudTrailProperties = {}  # type: ignore[typeddict-item]
     if data.get("trailProperties") is not None:
         import capo_accessanalyzer.types.trail_properties_list
 
         out["trail_properties"] = (
-            capo_accessanalyzer.types.trail_properties_list.deserialize_json(
+            capo_accessanalyzer.types.trail_properties_list._deserialize_json(
                 data["trailProperties"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> CloudTrailProperties:
     if data.get("startTime") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["start_time"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["start_time"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["startTime"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CloudTrailProperties:
     if data.get("endTime") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["end_time"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["end_time"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["endTime"]
         )
     else:

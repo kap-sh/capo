@@ -13,12 +13,12 @@ CountByCoverageStatus: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CountByCoverageStatus:
+def _deserialize_json(data: dict) -> CountByCoverageStatus:
     out: CountByCoverageStatus = {}
     for key, value in data.items():
         import capo_guardduty.types.coverage_status
 
         if value is None:
             continue
-        out[capo_guardduty.types.coverage_status.deserialize_json(key)] = value
+        out[capo_guardduty.types.coverage_status._deserialize_json(key)] = value
     return out

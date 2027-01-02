@@ -429,7 +429,7 @@ class QBusinessClient:
         # resources
         self.application_resource = ApplicationResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[QBusinessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -511,7 +511,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociatePermission")
         )
         input_: capo_qbusiness.types.associate_permission_request.AssociatePermissionRequest = {
@@ -574,7 +574,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteDocument")
         )
         input_: capo_qbusiness.types.batch_delete_document_request.BatchDeleteDocumentRequest = {
@@ -639,7 +639,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutDocument")
         )
         input_: capo_qbusiness.types.batch_put_document_request.BatchPutDocumentRequest = {
@@ -696,7 +696,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSubscription")
         )
         input_: capo_qbusiness.types.cancel_subscription_request.CancelSubscriptionRequest = {
@@ -768,16 +768,16 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.chat_input
 
-            return capo_qbusiness.types.chat_input.redact_sensitive(input_)
+            return capo_qbusiness.types.chat_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_qbusiness.types.chat_output.ChatOutput",
         ) -> dict[str, Any]:
             import capo_qbusiness.types.chat_output
 
-            return capo_qbusiness.types.chat_output.redact_sensitive(output)
+            return capo_qbusiness.types.chat_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Chat", redact_input=_redact_input, redact_output=_redact_output
@@ -881,7 +881,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ChatSync")
         )
         input_: capo_qbusiness.types.chat_sync_input.ChatSyncInput = {
@@ -965,7 +965,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CheckDocumentAccess")
         )
         input_: capo_qbusiness.types.check_document_access_request.CheckDocumentAccessRequest = {
@@ -1026,7 +1026,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAnonymousWebExperienceUrl")
         )
         input_: capo_qbusiness.types.create_anonymous_web_experience_url_request.CreateAnonymousWebExperienceUrlRequest = {
@@ -1088,7 +1088,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChatResponseConfiguration")
         )
         input_: capo_qbusiness.types.create_chat_response_configuration_request.CreateChatResponseConfigurationRequest = {
@@ -1151,7 +1151,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubscription")
         )
         input_: capo_qbusiness.types.create_subscription_request.CreateSubscriptionRequest = {
@@ -1213,7 +1213,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_qbusiness.types.create_user_request.CreateUserRequest = {
@@ -1275,7 +1275,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttachment")
         )
         input_: capo_qbusiness.types.delete_attachment_request.DeleteAttachmentRequest = {
@@ -1328,7 +1328,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChatControlsConfiguration")
         )
         input_: capo_qbusiness.types.delete_chat_controls_configuration_request.DeleteChatControlsConfigurationRequest = {
@@ -1380,7 +1380,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChatResponseConfiguration")
         )
         input_: capo_qbusiness.types.delete_chat_response_configuration_request.DeleteChatResponseConfigurationRequest = {
@@ -1436,7 +1436,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConversation")
         )
         input_: capo_qbusiness.types.delete_conversation_request.DeleteConversationRequest = {
@@ -1497,7 +1497,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_qbusiness.types.delete_group_request.DeleteGroupRequest = {
@@ -1553,7 +1553,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_qbusiness.types.delete_user_request.DeleteUserRequest = {
@@ -1606,7 +1606,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociatePermission")
         )
         input_: capo_qbusiness.types.disassociate_permission_request.DisassociatePermissionRequest = {
@@ -1662,7 +1662,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChatControlsConfiguration")
         )
         input_: capo_qbusiness.types.get_chat_controls_configuration_request.GetChatControlsConfigurationRequest = {
@@ -1743,7 +1743,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChatResponseConfiguration")
         )
         input_: capo_qbusiness.types.get_chat_response_configuration_request.GetChatResponseConfigurationRequest = {
@@ -1807,7 +1807,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDocumentContent")
         )
         input_: capo_qbusiness.types.get_document_content_request.GetDocumentContentRequest = {
@@ -1871,7 +1871,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroup")
         )
         input_: capo_qbusiness.types.get_group_request.GetGroupRequest = {
@@ -1932,7 +1932,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMedia")
         )
         input_: capo_qbusiness.types.get_media_request.GetMediaRequest = {
@@ -1984,7 +1984,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_qbusiness.types.get_policy_request.GetPolicyRequest = {
@@ -2036,7 +2036,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUser")
         )
         input_: capo_qbusiness.types.get_user_request.GetUserRequest = {
@@ -2099,7 +2099,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachments")
         )
         input_: capo_qbusiness.types.list_attachments_request.ListAttachmentsRequest = {
@@ -2192,7 +2192,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChatResponseConfigurations")
         )
         input_: capo_qbusiness.types.list_chat_response_configurations_request.ListChatResponseConfigurationsRequest = {
@@ -2278,7 +2278,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConversations")
         )
         input_: capo_qbusiness.types.list_conversations_request.ListConversationsRequest = {
@@ -2380,7 +2380,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSourceSyncJobs")
         )
         input_: capo_qbusiness.types.list_data_source_sync_jobs_request.ListDataSourceSyncJobsRequest = {
@@ -2491,7 +2491,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDocuments")
         )
         input_: capo_qbusiness.types.list_documents_request.ListDocumentsRequest = {
@@ -2594,7 +2594,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_qbusiness.types.list_groups_request.ListGroupsRequest = {
@@ -2696,7 +2696,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMessages")
         )
         input_: capo_qbusiness.types.list_messages_request.ListMessagesRequest = {
@@ -2790,7 +2790,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPluginActions")
         )
         input_: capo_qbusiness.types.list_plugin_actions_request.ListPluginActionsRequest = {
@@ -2877,7 +2877,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPluginTypeActions")
         )
         input_: capo_qbusiness.types.list_plugin_type_actions_request.ListPluginTypeActionsRequest = {
@@ -2959,7 +2959,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPluginTypeMetadata")
         )
         input_: capo_qbusiness.types.list_plugin_type_metadata_request.ListPluginTypeMetadataRequest = {}
@@ -3041,7 +3041,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscriptions")
         )
         input_: capo_qbusiness.types.list_subscriptions_request.ListSubscriptionsRequest = {
@@ -3120,7 +3120,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_qbusiness.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3179,7 +3179,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFeedback")
         )
         input_: capo_qbusiness.types.put_feedback_request.PutFeedbackRequest = {
@@ -3251,7 +3251,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutGroup")
         )
         input_: capo_qbusiness.types.put_group_request.PutGroupRequest = {
@@ -3320,7 +3320,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchRelevantContent")
         )
         input_: capo_qbusiness.types.search_relevant_content_request.SearchRelevantContentRequest = {
@@ -3415,7 +3415,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDataSourceSyncJob")
         )
         input_: capo_qbusiness.types.start_data_source_sync_job_request.StartDataSourceSyncJobRequest = {
@@ -3471,7 +3471,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDataSourceSyncJob")
         )
         input_: capo_qbusiness.types.stop_data_source_sync_job_request.StopDataSourceSyncJobRequest = {
@@ -3525,7 +3525,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_qbusiness.types.tag_resource_request.TagResourceRequest = {
@@ -3577,7 +3577,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_qbusiness.types.untag_resource_request.UntagResourceRequest = {
@@ -3659,7 +3659,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChatControlsConfiguration")
         )
         input_: capo_qbusiness.types.update_chat_controls_configuration_request.UpdateChatControlsConfigurationRequest = {
@@ -3740,7 +3740,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChatResponseConfiguration")
         )
         input_: capo_qbusiness.types.update_chat_response_configuration_request.UpdateChatResponseConfigurationRequest = {
@@ -3801,7 +3801,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSubscription")
         )
         input_: capo_qbusiness.types.update_subscription_request.UpdateSubscriptionRequest = {
@@ -3864,7 +3864,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_qbusiness.types.update_user_request.UpdateUserRequest = {
@@ -3969,11 +3969,11 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.create_application_request
 
-            return capo_qbusiness.types.create_application_request.redact_sensitive(
+            return capo_qbusiness.types.create_application_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateApplication", redact_input=_redact_input),
         )
@@ -4055,11 +4055,11 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.get_application_response
 
-            return capo_qbusiness.types.get_application_response.redact_sensitive(
+            return capo_qbusiness.types.get_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetApplication", redact_output=_redact_output),
         )
@@ -4138,7 +4138,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApplication")
         )
         input_: capo_qbusiness.types.update_application_request.UpdateApplicationRequest = {
@@ -4204,7 +4204,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_qbusiness.types.delete_application_request.DeleteApplicationRequest = {
@@ -4256,7 +4256,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_qbusiness.types.list_applications_request.ListApplicationsRequest = {}
@@ -4354,11 +4354,11 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.create_data_accessor_request
 
-            return capo_qbusiness.types.create_data_accessor_request.redact_sensitive(
+            return capo_qbusiness.types.create_data_accessor_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataAccessor", redact_input=_redact_input),
         )
@@ -4425,11 +4425,11 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.get_data_accessor_response
 
-            return capo_qbusiness.types.get_data_accessor_response.redact_sensitive(
+            return capo_qbusiness.types.get_data_accessor_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDataAccessor", redact_output=_redact_output),
         )
@@ -4500,11 +4500,11 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.update_data_accessor_request
 
-            return capo_qbusiness.types.update_data_accessor_request.redact_sensitive(
+            return capo_qbusiness.types.update_data_accessor_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateDataAccessor", redact_input=_redact_input),
         )
@@ -4565,7 +4565,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataAccessor")
         )
         input_: capo_qbusiness.types.delete_data_accessor_request.DeleteDataAccessorRequest = {
@@ -4628,11 +4628,11 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.list_data_accessors_response
 
-            return capo_qbusiness.types.list_data_accessors_response.redact_sensitive(
+            return capo_qbusiness.types.list_data_accessors_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDataAccessors", redact_output=_redact_output),
         )
@@ -4730,7 +4730,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_qbusiness.types.create_index_request.CreateIndexRequest = {
@@ -4793,7 +4793,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIndex")
         )
         input_: capo_qbusiness.types.get_index_request.GetIndexRequest = {
@@ -4861,7 +4861,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIndex")
         )
         input_: capo_qbusiness.types.update_index_request.UpdateIndexRequest = {
@@ -4924,7 +4924,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_qbusiness.types.delete_index_request.DeleteIndexRequest = {
@@ -4980,7 +4980,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIndices")
         )
         input_: capo_qbusiness.types.list_indices_request.ListIndicesRequest = {
@@ -5090,7 +5090,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSource")
         )
         input_: capo_qbusiness.types.create_data_source_request.CreateDataSourceRequest = {
@@ -5165,7 +5165,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSource")
         )
         input_: capo_qbusiness.types.get_data_source_request.GetDataSourceRequest = {
@@ -5246,7 +5246,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSource")
         )
         input_: capo_qbusiness.types.update_data_source_request.UpdateDataSourceRequest = {
@@ -5320,7 +5320,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSource")
         )
         input_: capo_qbusiness.types.delete_data_source_request.DeleteDataSourceRequest = {
@@ -5379,7 +5379,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataSources")
         )
         input_: capo_qbusiness.types.list_data_sources_request.ListDataSourcesRequest = {
@@ -5483,9 +5483,9 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.create_plugin_request
 
-            return capo_qbusiness.types.create_plugin_request.redact_sensitive(input_)
+            return capo_qbusiness.types.create_plugin_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePlugin", redact_input=_redact_input),
         )
@@ -5554,9 +5554,9 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.get_plugin_response
 
-            return capo_qbusiness.types.get_plugin_response.redact_sensitive(output)
+            return capo_qbusiness.types.get_plugin_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPlugin", redact_output=_redact_output),
         )
@@ -5630,9 +5630,9 @@ class QBusinessClient:
         ) -> dict[str, Any]:
             import capo_qbusiness.types.update_plugin_request
 
-            return capo_qbusiness.types.update_plugin_request.redact_sensitive(input_)
+            return capo_qbusiness.types.update_plugin_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePlugin", redact_input=_redact_input),
         )
@@ -5696,7 +5696,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlugin")
         )
         input_: capo_qbusiness.types.delete_plugin_request.DeletePluginRequest = {
@@ -5752,7 +5752,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPlugins")
         )
         input_: capo_qbusiness.types.list_plugins_request.ListPluginsRequest = {
@@ -5844,7 +5844,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRetriever")
         )
         input_: capo_qbusiness.types.create_retriever_request.CreateRetrieverRequest = {
@@ -5905,7 +5905,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRetriever")
         )
         input_: capo_qbusiness.types.get_retriever_request.GetRetrieverRequest = {
@@ -5968,7 +5968,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRetriever")
         )
         input_: capo_qbusiness.types.update_retriever_request.UpdateRetrieverRequest = {
@@ -6027,7 +6027,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRetriever")
         )
         input_: capo_qbusiness.types.delete_retriever_request.DeleteRetrieverRequest = {
@@ -6083,7 +6083,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRetrievers")
         )
         input_: capo_qbusiness.types.list_retrievers_request.ListRetrieversRequest = {
@@ -6202,7 +6202,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebExperience")
         )
         input_: capo_qbusiness.types.create_web_experience_request.CreateWebExperienceRequest = {
@@ -6276,7 +6276,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebExperience")
         )
         input_: capo_qbusiness.types.get_web_experience_request.GetWebExperienceRequest = {
@@ -6367,7 +6367,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWebExperience")
         )
         input_: capo_qbusiness.types.update_web_experience_request.UpdateWebExperienceRequest = {
@@ -6440,7 +6440,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebExperience")
         )
         input_: capo_qbusiness.types.delete_web_experience_request.DeleteWebExperienceRequest = {
@@ -6498,7 +6498,7 @@ class QBusinessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebExperiences")
         )
         input_: capo_qbusiness.types.list_web_experiences_request.ListWebExperiencesRequest = {

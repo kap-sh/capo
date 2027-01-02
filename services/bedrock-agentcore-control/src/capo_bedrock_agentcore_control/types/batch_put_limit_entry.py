@@ -27,7 +27,7 @@ class BatchPutLimitEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutLimitEntry) -> dict:
+def _serialize_json(value: BatchPutLimitEntry) -> dict:
     out: dict = {}
     if "rate_limit_id" in value:
         out["rateLimitId"] = value["rate_limit_id"]
@@ -36,13 +36,13 @@ def serialize_json(value: BatchPutLimitEntry) -> dict:
     import capo_bedrock_agentcore_control.types.dimension_keys
 
     out["dimensionKeys"] = (
-        capo_bedrock_agentcore_control.types.dimension_keys.serialize_json(
+        capo_bedrock_agentcore_control.types.dimension_keys._serialize_json(
             value["dimension_keys"]
         )
     )
     import capo_bedrock_agentcore_control.types.limit_entries
 
-    out["entries"] = capo_bedrock_agentcore_control.types.limit_entries.serialize_json(
+    out["entries"] = capo_bedrock_agentcore_control.types.limit_entries._serialize_json(
         value["entries"]
     )
     return out

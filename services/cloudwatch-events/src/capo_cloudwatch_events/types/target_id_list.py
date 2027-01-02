@@ -9,5 +9,5 @@ TargetIdList: TypeAlias = list["capo_cloudwatch_events.types.target_id.TargetId"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetIdList) -> list:
+def _serialize_aws_json_1_1(value: TargetIdList) -> list:
     return list(value)

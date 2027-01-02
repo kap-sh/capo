@@ -64,7 +64,7 @@ class ReportSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportSummary:
+def _deserialize_json(data: dict) -> ReportSummary:
     out: ReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ReportSummary:
     if data.get("state") is not None:
         import capo_artifact.types.published_state
 
-        out["state"] = capo_artifact.types.published_state.deserialize_json(
+        out["state"] = capo_artifact.types.published_state._deserialize_json(
             data["state"]
         )
     if data.get("arn") is not None:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ReportSummary:
     if data.get("uploadState") is not None:
         import capo_artifact.types.upload_state
 
-        out["upload_state"] = capo_artifact.types.upload_state.deserialize_json(
+        out["upload_state"] = capo_artifact.types.upload_state._deserialize_json(
             data["uploadState"]
         )
     if data.get("description") is not None:
@@ -91,13 +91,13 @@ def deserialize_json(data: dict) -> ReportSummary:
     if data.get("periodStart") is not None:
         import capo_artifact.types.timestamp_attribute
 
-        out["period_start"] = capo_artifact.types.timestamp_attribute.deserialize_json(
+        out["period_start"] = capo_artifact.types.timestamp_attribute._deserialize_json(
             data["periodStart"]
         )
     if data.get("periodEnd") is not None:
         import capo_artifact.types.timestamp_attribute
 
-        out["period_end"] = capo_artifact.types.timestamp_attribute.deserialize_json(
+        out["period_end"] = capo_artifact.types.timestamp_attribute._deserialize_json(
             data["periodEnd"]
         )
     if data.get("series") is not None:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> ReportSummary:
     if data.get("acceptanceType") is not None:
         import capo_artifact.types.acceptance_type
 
-        out["acceptance_type"] = capo_artifact.types.acceptance_type.deserialize_json(
+        out["acceptance_type"] = capo_artifact.types.acceptance_type._deserialize_json(
             data["acceptanceType"]
         )
     return out

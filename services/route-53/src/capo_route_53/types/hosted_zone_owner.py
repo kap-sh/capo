@@ -21,7 +21,7 @@ class HostedZoneOwner(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HostedZoneOwner:
+def _deserialize_xml(el: Element) -> HostedZoneOwner:
     out: HostedZoneOwner = {}  # type: ignore[typeddict-item]
     child_owning_account = el.find("OwningAccount")
     if child_owning_account is not None:

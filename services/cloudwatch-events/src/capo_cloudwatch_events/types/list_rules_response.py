@@ -19,13 +19,13 @@ class ListRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRulesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListRulesResponse:
     out: ListRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_cloudwatch_events.types.rule_response_list
 
         out["rules"] = (
-            capo_cloudwatch_events.types.rule_response_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.rule_response_list._deserialize_aws_json_1_1(
                 data["Rules"]
             )
         )

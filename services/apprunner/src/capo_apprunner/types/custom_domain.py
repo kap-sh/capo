@@ -25,7 +25,7 @@ class CustomDomain(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CustomDomain:
+def _deserialize_aws_json_1_0(data: dict) -> CustomDomain:
     out: CustomDomain = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomDomain:
         import capo_apprunner.types.certificate_validation_record_list
 
         out["certificate_validation_records"] = (
-            capo_apprunner.types.certificate_validation_record_list.deserialize_aws_json_1_0(
+            capo_apprunner.types.certificate_validation_record_list._deserialize_aws_json_1_0(
                 data["CertificateValidationRecords"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomDomain:
         import capo_apprunner.types.custom_domain_association_status
 
         out["status"] = (
-            capo_apprunner.types.custom_domain_association_status.deserialize_aws_json_1_0(
+            capo_apprunner.types.custom_domain_association_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

@@ -25,7 +25,7 @@ class ListSignalCatalogNodesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListSignalCatalogNodesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListSignalCatalogNodesRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "next_token" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: ListSignalCatalogNodesRequest) -> dict:
         import capo_iotfleetwise.types.signal_node_type
 
         out["signalNodeType"] = (
-            capo_iotfleetwise.types.signal_node_type.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_node_type._serialize_aws_json_1_0(
                 value["signal_node_type"]
             )
         )

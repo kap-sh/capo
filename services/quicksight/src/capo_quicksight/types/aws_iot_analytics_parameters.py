@@ -14,13 +14,13 @@ class AwsIotAnalyticsParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIotAnalyticsParameters) -> dict:
+def _serialize_json(value: AwsIotAnalyticsParameters) -> dict:
     out: dict = {}
     out["DataSetName"] = value["data_set_name"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsIotAnalyticsParameters:
+def _deserialize_json(data: dict) -> AwsIotAnalyticsParameters:
     out: AwsIotAnalyticsParameters = {}  # type: ignore[typeddict-item]
     if data.get("DataSetName") is not None:
         out["data_set_name"] = data["DataSetName"]

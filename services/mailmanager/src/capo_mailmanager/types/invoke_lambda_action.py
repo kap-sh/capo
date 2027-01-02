@@ -32,13 +32,13 @@ class InvokeLambdaAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InvokeLambdaAction) -> dict:
+def _serialize_aws_json_1_0(value: InvokeLambdaAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._serialize_aws_json_1_0(
                 value["action_failure_policy"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: InvokeLambdaAction) -> dict:
     import capo_mailmanager.types.lambda_invocation_type
 
     out["InvocationType"] = (
-        capo_mailmanager.types.lambda_invocation_type.serialize_aws_json_1_0(
+        capo_mailmanager.types.lambda_invocation_type._serialize_aws_json_1_0(
             value["invocation_type"]
         )
     )
@@ -56,13 +56,13 @@ def serialize_aws_json_1_0(value: InvokeLambdaAction) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InvokeLambdaAction:
+def _deserialize_aws_json_1_0(data: dict) -> InvokeLambdaAction:
     out: InvokeLambdaAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._deserialize_aws_json_1_0(
                 data["ActionFailurePolicy"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvokeLambdaAction:
         import capo_mailmanager.types.lambda_invocation_type
 
         out["invocation_type"] = (
-            capo_mailmanager.types.lambda_invocation_type.deserialize_aws_json_1_0(
+            capo_mailmanager.types.lambda_invocation_type._deserialize_aws_json_1_0(
                 data["InvocationType"]
             )
         )
@@ -94,13 +94,13 @@ def deserialize_aws_json_1_0(data: dict) -> InvokeLambdaAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InvokeLambdaAction) -> dict:
+def _serialize_cbor(value: InvokeLambdaAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_cbor(
+            capo_mailmanager.types.action_failure_policy._serialize_cbor(
                 value["action_failure_policy"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_cbor(value: InvokeLambdaAction) -> dict:
     import capo_mailmanager.types.lambda_invocation_type
 
     out["InvocationType"] = (
-        capo_mailmanager.types.lambda_invocation_type.serialize_cbor(
+        capo_mailmanager.types.lambda_invocation_type._serialize_cbor(
             value["invocation_type"]
         )
     )
@@ -118,13 +118,13 @@ def serialize_cbor(value: InvokeLambdaAction) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> InvokeLambdaAction:
+def _deserialize_cbor(data: dict) -> InvokeLambdaAction:
     out: InvokeLambdaAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_cbor(
+            capo_mailmanager.types.action_failure_policy._deserialize_cbor(
                 data["ActionFailurePolicy"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_cbor(data: dict) -> InvokeLambdaAction:
         import capo_mailmanager.types.lambda_invocation_type
 
         out["invocation_type"] = (
-            capo_mailmanager.types.lambda_invocation_type.deserialize_cbor(
+            capo_mailmanager.types.lambda_invocation_type._deserialize_cbor(
                 data["InvocationType"]
             )
         )

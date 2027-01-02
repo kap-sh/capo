@@ -25,30 +25,30 @@ class Occurrences(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Occurrences:
+def _deserialize_json(data: dict) -> Occurrences:
     out: Occurrences = {}  # type: ignore[typeddict-item]
     if data.get("cells") is not None:
         import capo_macie2.types.cells
 
-        out["cells"] = capo_macie2.types.cells.deserialize_json(data["cells"])
+        out["cells"] = capo_macie2.types.cells._deserialize_json(data["cells"])
     if data.get("lineRanges") is not None:
         import capo_macie2.types.ranges
 
-        out["line_ranges"] = capo_macie2.types.ranges.deserialize_json(
+        out["line_ranges"] = capo_macie2.types.ranges._deserialize_json(
             data["lineRanges"]
         )
     if data.get("offsetRanges") is not None:
         import capo_macie2.types.ranges
 
-        out["offset_ranges"] = capo_macie2.types.ranges.deserialize_json(
+        out["offset_ranges"] = capo_macie2.types.ranges._deserialize_json(
             data["offsetRanges"]
         )
     if data.get("pages") is not None:
         import capo_macie2.types.pages
 
-        out["pages"] = capo_macie2.types.pages.deserialize_json(data["pages"])
+        out["pages"] = capo_macie2.types.pages._deserialize_json(data["pages"])
     if data.get("records") is not None:
         import capo_macie2.types.records
 
-        out["records"] = capo_macie2.types.records.deserialize_json(data["records"])
+        out["records"] = capo_macie2.types.records._deserialize_json(data["records"])
     return out

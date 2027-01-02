@@ -25,6 +25,6 @@ class ListDomainDeliverabilityCampaignsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDomainDeliverabilityCampaignsRequest) -> dict:
+def _serialize_json(value: ListDomainDeliverabilityCampaignsRequest) -> dict:
     out: dict = {}
     return out

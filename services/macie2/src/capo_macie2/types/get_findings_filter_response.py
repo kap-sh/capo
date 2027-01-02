@@ -32,12 +32,12 @@ class GetFindingsFilterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingsFilterResponse:
+def _deserialize_json(data: dict) -> GetFindingsFilterResponse:
     out: GetFindingsFilterResponse = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_macie2.types.findings_filter_action
 
-        out["action"] = capo_macie2.types.findings_filter_action.deserialize_json(
+        out["action"] = capo_macie2.types.findings_filter_action._deserialize_json(
             data["action"]
         )
     if data.get("arn") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetFindingsFilterResponse:
     if data.get("findingCriteria") is not None:
         import capo_macie2.types.finding_criteria
 
-        out["finding_criteria"] = capo_macie2.types.finding_criteria.deserialize_json(
+        out["finding_criteria"] = capo_macie2.types.finding_criteria._deserialize_json(
             data["findingCriteria"]
         )
     if data.get("id") is not None:
@@ -59,5 +59,5 @@ def deserialize_json(data: dict) -> GetFindingsFilterResponse:
     if data.get("tags") is not None:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_macie2.types.tag_map._deserialize_json(data["tags"])
     return out

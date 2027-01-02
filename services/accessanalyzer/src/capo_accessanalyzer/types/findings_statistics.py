@@ -34,12 +34,12 @@ FindingsStatistics: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingsStatistics:
+def _deserialize_json(data: dict) -> FindingsStatistics:
     if data.get("externalAccessFindingsStatistics") is not None:
         import capo_accessanalyzer.types.external_access_findings_statistics
 
         return {
-            "externalAccessFindingsStatistics": capo_accessanalyzer.types.external_access_findings_statistics.deserialize_json(
+            "externalAccessFindingsStatistics": capo_accessanalyzer.types.external_access_findings_statistics._deserialize_json(
                 data["externalAccessFindingsStatistics"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> FindingsStatistics:
         import capo_accessanalyzer.types.internal_access_findings_statistics
 
         return {
-            "internalAccessFindingsStatistics": capo_accessanalyzer.types.internal_access_findings_statistics.deserialize_json(
+            "internalAccessFindingsStatistics": capo_accessanalyzer.types.internal_access_findings_statistics._deserialize_json(
                 data["internalAccessFindingsStatistics"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> FindingsStatistics:
         import capo_accessanalyzer.types.unused_access_findings_statistics
 
         return {
-            "unusedAccessFindingsStatistics": capo_accessanalyzer.types.unused_access_findings_statistics.deserialize_json(
+            "unusedAccessFindingsStatistics": capo_accessanalyzer.types.unused_access_findings_statistics._deserialize_json(
                 data["unusedAccessFindingsStatistics"]
             )
         }

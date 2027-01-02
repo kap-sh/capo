@@ -12,9 +12,9 @@ AttachmentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentType) -> str:
+def _serialize_json(value: AttachmentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AttachmentType:
+def _deserialize_json(data: str) -> AttachmentType:
     return cast(AttachmentType, data)

@@ -20,13 +20,13 @@ class SingleSelectQuestionRuleCategoryAutomation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleSelectQuestionRuleCategoryAutomation) -> dict:
+def _serialize_json(value: SingleSelectQuestionRuleCategoryAutomation) -> dict:
     out: dict = {}
     out["Category"] = value["category"]
     import capo_connect.types.single_select_question_rule_category_automation_condition
 
     out["Condition"] = (
-        capo_connect.types.single_select_question_rule_category_automation_condition.serialize_json(
+        capo_connect.types.single_select_question_rule_category_automation_condition._serialize_json(
             value["condition"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: SingleSelectQuestionRuleCategoryAutomation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SingleSelectQuestionRuleCategoryAutomation:
+def _deserialize_json(data: dict) -> SingleSelectQuestionRuleCategoryAutomation:
     out: SingleSelectQuestionRuleCategoryAutomation = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         out["category"] = data["Category"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SingleSelectQuestionRuleCategoryAutomation:
         import capo_connect.types.single_select_question_rule_category_automation_condition
 
         out["condition"] = (
-            capo_connect.types.single_select_question_rule_category_automation_condition.deserialize_json(
+            capo_connect.types.single_select_question_rule_category_automation_condition._deserialize_json(
                 data["Condition"]
             )
         )

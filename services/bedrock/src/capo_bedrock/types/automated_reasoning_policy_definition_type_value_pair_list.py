@@ -11,7 +11,9 @@ AutomatedReasoningPolicyDefinitionTypeValuePairList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyDefinitionTypeValuePairList:
+def _deserialize_json(
+    data: list,
+) -> AutomatedReasoningPolicyDefinitionTypeValuePairList:
     import capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair
 
     out: AutomatedReasoningPolicyDefinitionTypeValuePairList = []
@@ -19,20 +21,20 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyDefinitionTypeValueP
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyDefinitionTypeValuePairList,
 ) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_definition_type_value_pair._redact_sensitive(
             item
         )
         for item in value

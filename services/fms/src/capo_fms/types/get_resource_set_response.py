@@ -19,12 +19,12 @@ class GetResourceSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResourceSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResourceSetResponse:
     out: GetResourceSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSet") is not None:
         import capo_fms.types.resource_set
 
-        out["resource_set"] = capo_fms.types.resource_set.deserialize_aws_json_1_1(
+        out["resource_set"] = capo_fms.types.resource_set._deserialize_aws_json_1_1(
             data["ResourceSet"]
         )
     else:
@@ -37,12 +37,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetResourceSetResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetResourceSetResponse:
+def _deserialize_cbor(data: dict) -> GetResourceSetResponse:
     out: GetResourceSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSet") is not None:
         import capo_fms.types.resource_set
 
-        out["resource_set"] = capo_fms.types.resource_set.deserialize_cbor(
+        out["resource_set"] = capo_fms.types.resource_set._deserialize_cbor(
             data["ResourceSet"]
         )
     else:

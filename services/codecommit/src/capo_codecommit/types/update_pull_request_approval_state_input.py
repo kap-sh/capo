@@ -20,13 +20,13 @@ class UpdatePullRequestApprovalStateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePullRequestApprovalStateInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePullRequestApprovalStateInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     out["revisionId"] = value["revision_id"]
     import capo_codecommit.types.approval_state
 
-    out["approvalState"] = capo_codecommit.types.approval_state.serialize_aws_json_1_1(
+    out["approvalState"] = capo_codecommit.types.approval_state._serialize_aws_json_1_1(
         value["approval_state"]
     )
     return out

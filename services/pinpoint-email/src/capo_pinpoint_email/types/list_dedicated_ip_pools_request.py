@@ -17,6 +17,6 @@ class ListDedicatedIpPoolsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDedicatedIpPoolsRequest) -> dict:
+def _serialize_json(value: ListDedicatedIpPoolsRequest) -> dict:
     out: dict = {}
     return out

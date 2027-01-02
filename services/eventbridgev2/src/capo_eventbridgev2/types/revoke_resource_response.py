@@ -16,7 +16,7 @@ class RevokeResourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RevokeResourceResponse:
+def _deserialize_cbor(data: dict) -> RevokeResourceResponse:
     out: RevokeResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

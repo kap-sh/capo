@@ -73,7 +73,7 @@ class UpdateReplicationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReplicationConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateReplicationConfigurationRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "name" in value:
@@ -86,7 +86,7 @@ def serialize_json(value: UpdateReplicationConfigurationRequest) -> dict:
         import capo_drs.types.replication_servers_security_groups_i_ds
 
         out["replicationServersSecurityGroupsIDs"] = (
-            capo_drs.types.replication_servers_security_groups_i_ds.serialize_json(
+            capo_drs.types.replication_servers_security_groups_i_ds._serialize_json(
                 value["replication_servers_security_groups_i_ds"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_json(value: UpdateReplicationConfigurationRequest) -> dict:
         import capo_drs.types.replication_configuration_replicated_disks
 
         out["replicatedDisks"] = (
-            capo_drs.types.replication_configuration_replicated_disks.serialize_json(
+            capo_drs.types.replication_configuration_replicated_disks._serialize_json(
                 value["replicated_disks"]
             )
         )
@@ -116,13 +116,15 @@ def serialize_json(value: UpdateReplicationConfigurationRequest) -> dict:
     if "staging_area_tags" in value:
         import capo_drs.types.tags_map
 
-        out["stagingAreaTags"] = capo_drs.types.tags_map.serialize_json(
+        out["stagingAreaTags"] = capo_drs.types.tags_map._serialize_json(
             value["staging_area_tags"]
         )
     if "pit_policy" in value:
         import capo_drs.types.pit_policy
 
-        out["pitPolicy"] = capo_drs.types.pit_policy.serialize_json(value["pit_policy"])
+        out["pitPolicy"] = capo_drs.types.pit_policy._serialize_json(
+            value["pit_policy"]
+        )
     if "auto_replicate_new_disks" in value:
         out["autoReplicateNewDisks"] = value["auto_replicate_new_disks"]
     if "internet_protocol" in value:
@@ -130,7 +132,7 @@ def serialize_json(value: UpdateReplicationConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateReplicationConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateReplicationConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "staging_area_tags" in value:
         out["staging_area_tags"] = "*** Sensitive Data Redacted ***"

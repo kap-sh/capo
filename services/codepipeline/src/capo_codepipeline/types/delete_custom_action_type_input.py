@@ -20,11 +20,11 @@ class DeleteCustomActionTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCustomActionTypeInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCustomActionTypeInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_category
 
-    out["category"] = capo_codepipeline.types.action_category.serialize_aws_json_1_1(
+    out["category"] = capo_codepipeline.types.action_category._serialize_aws_json_1_1(
         value["category"]
     )
     out["provider"] = value["provider"]
@@ -33,11 +33,11 @@ def serialize_aws_json_1_1(value: DeleteCustomActionTypeInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteCustomActionTypeInput) -> dict:
+def _serialize_cbor(value: DeleteCustomActionTypeInput) -> dict:
     out: dict = {}
     import capo_codepipeline.types.action_category
 
-    out["category"] = capo_codepipeline.types.action_category.serialize_cbor(
+    out["category"] = capo_codepipeline.types.action_category._serialize_cbor(
         value["category"]
     )
     out["provider"] = value["provider"]

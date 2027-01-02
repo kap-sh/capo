@@ -33,7 +33,7 @@ class UpdateChannelMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelMessageRequest) -> dict:
+def _serialize_json(value: UpdateChannelMessageRequest) -> dict:
     out: dict = {}
     out["Content"] = value["content"]
     if "metadata" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateChannelMessageRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateChannelMessageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateChannelMessageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

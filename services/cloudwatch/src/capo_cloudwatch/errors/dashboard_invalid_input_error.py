@@ -23,7 +23,7 @@ class DashboardInvalidInputError_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DashboardInvalidInputError_:
+def _deserialize_aws_json_1_0(data: dict) -> DashboardInvalidInputError_:
     out: DashboardInvalidInputError_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardInvalidInputError_:
         import capo_cloudwatch.types.dashboard_validation_messages
 
         out["dashboard_validation_messages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.dashboard_validation_messages._deserialize_aws_json_1_0(
                 data["dashboardValidationMessages"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardInvalidInputError_:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DashboardInvalidInputError_:
+def _deserialize_query(el: Element) -> DashboardInvalidInputError_:
     out: DashboardInvalidInputError_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -49,7 +49,7 @@ def deserialize_query(el: Element) -> DashboardInvalidInputError_:
         import capo_cloudwatch.types.dashboard_validation_messages
 
         out["dashboard_validation_messages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.deserialize_query(
+            capo_cloudwatch.types.dashboard_validation_messages._deserialize_query(
                 child_dashboard_validation_messages
             )
         )
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> DashboardInvalidInputError_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DashboardInvalidInputError_:
+def _deserialize_cbor(data: dict) -> DashboardInvalidInputError_:
     out: DashboardInvalidInputError_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -65,7 +65,7 @@ def deserialize_cbor(data: dict) -> DashboardInvalidInputError_:
         import capo_cloudwatch.types.dashboard_validation_messages
 
         out["dashboard_validation_messages"] = (
-            capo_cloudwatch.types.dashboard_validation_messages.deserialize_cbor(
+            capo_cloudwatch.types.dashboard_validation_messages._deserialize_cbor(
                 data["dashboardValidationMessages"]
             )
         )
@@ -95,19 +95,19 @@ class DashboardInvalidInputError(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DashboardInvalidInputError":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "DashboardInvalidInputError":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "DashboardInvalidInputError":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

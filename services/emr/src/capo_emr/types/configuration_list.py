@@ -9,21 +9,21 @@ ConfigurationList: TypeAlias = list["capo_emr.types.configuration.Configuration"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: ConfigurationList) -> list:
     import capo_emr.types.configuration
 
     out: list = []
     for item in value:
-        out.append(capo_emr.types.configuration.serialize_aws_json_1_1(item))
+        out.append(capo_emr.types.configuration._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> ConfigurationList:
     import capo_emr.types.configuration
 
     out: ConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr.types.configuration.deserialize_aws_json_1_1(item))
+        out.append(capo_emr.types.configuration._deserialize_aws_json_1_1(item))
     return out

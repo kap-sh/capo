@@ -24,13 +24,13 @@ class ConfigurationTemplateDeliveryConfigValues(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplateDeliveryConfigValues:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplateDeliveryConfigValues:
     out: ConfigurationTemplateDeliveryConfigValues = {}  # type: ignore[typeddict-item]
     if data.get("recordFields") is not None:
         import capo_cloudwatch_logs.types.record_fields
 
         out["record_fields"] = (
-            capo_cloudwatch_logs.types.record_fields.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.record_fields._deserialize_aws_json_1_1(
                 data["recordFields"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplateDeliveryConfigV
         import capo_cloudwatch_logs.types.s3_delivery_configuration
 
         out["s3_delivery_configuration"] = (
-            capo_cloudwatch_logs.types.s3_delivery_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_delivery_configuration._deserialize_aws_json_1_1(
                 data["s3DeliveryConfiguration"]
             )
         )

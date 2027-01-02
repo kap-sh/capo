@@ -12,5 +12,5 @@ EmailHeaderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailHeaderType) -> str:
+def _serialize_json(value: EmailHeaderType) -> str:
     return value

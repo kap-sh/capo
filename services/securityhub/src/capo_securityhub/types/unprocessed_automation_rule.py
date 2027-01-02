@@ -19,7 +19,7 @@ class UnprocessedAutomationRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedAutomationRule:
+def _deserialize_json(data: dict) -> UnprocessedAutomationRule:
     out: UnprocessedAutomationRule = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:
         out["rule_arn"] = data["RuleArn"]

@@ -34,7 +34,7 @@ class EvaluationScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationScore:
+def _deserialize_json(data: dict) -> EvaluationScore:
     out: EvaluationScore = {}  # type: ignore[typeddict-item]
     if data.get("Percentage") is not None:
         out["percentage"] = float(data["Percentage"])
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> EvaluationScore:
         import capo_connect.types.performance_category_name
 
         out["performance_category"] = (
-            capo_connect.types.performance_category_name.deserialize_json(
+            capo_connect.types.performance_category_name._deserialize_json(
                 data["PerformanceCategory"]
             )
         )

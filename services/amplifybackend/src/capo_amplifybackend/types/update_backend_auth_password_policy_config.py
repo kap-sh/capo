@@ -19,13 +19,13 @@ class UpdateBackendAuthPasswordPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendAuthPasswordPolicyConfig) -> dict:
+def _serialize_json(value: UpdateBackendAuthPasswordPolicyConfig) -> dict:
     out: dict = {}
     if "additional_constraints" in value:
         import capo_amplifybackend.types.list_of_additional_constraints_element
 
         out["additionalConstraints"] = (
-            capo_amplifybackend.types.list_of_additional_constraints_element.serialize_json(
+            capo_amplifybackend.types.list_of_additional_constraints_element._serialize_json(
                 value["additional_constraints"]
             )
         )

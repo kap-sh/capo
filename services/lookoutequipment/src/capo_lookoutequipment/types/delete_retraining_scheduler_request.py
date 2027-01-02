@@ -14,7 +14,7 @@ class DeleteRetrainingSchedulerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRetrainingSchedulerRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRetrainingSchedulerRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     return out

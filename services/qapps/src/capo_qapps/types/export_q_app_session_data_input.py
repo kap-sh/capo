@@ -17,7 +17,7 @@ class ExportQAppSessionDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportQAppSessionDataInput) -> dict:
+def _serialize_json(value: ExportQAppSessionDataInput) -> dict:
     out: dict = {}
     out["sessionId"] = value["session_id"]
     return out

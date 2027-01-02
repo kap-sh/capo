@@ -55,7 +55,7 @@ class UpgradeTarget(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpgradeTarget:
+def _deserialize_query(el: Element) -> UpgradeTarget:
     out: UpgradeTarget = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -79,7 +79,7 @@ def deserialize_query(el: Element) -> UpgradeTarget:
         import capo_rds.types.engine_mode_list
 
         out["supported_engine_modes"] = (
-            capo_rds.types.engine_mode_list.deserialize_query(
+            capo_rds.types.engine_mode_list._deserialize_query(
                 child_supported_engine_modes
             )
         )

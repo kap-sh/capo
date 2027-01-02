@@ -17,7 +17,7 @@ class AssociateProtectConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateProtectConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssociateProtectConfigurationRequest) -> dict:
     out: dict = {}
     out["ProtectConfigurationId"] = value["protect_configuration_id"]
     out["ConfigurationSetName"] = value["configuration_set_name"]

@@ -23,7 +23,7 @@ class EvaluatorMetric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluatorMetric:
+def _deserialize_json(data: dict) -> EvaluatorMetric:
     out: EvaluatorMetric = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorArn") is not None:
         out["evaluator_arn"] = data["evaluatorArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> EvaluatorMetric:
         import capo_bedrock_agentcore.types.control_stats
 
         out["control_stats"] = (
-            capo_bedrock_agentcore.types.control_stats.deserialize_json(
+            capo_bedrock_agentcore.types.control_stats._deserialize_json(
                 data["controlStats"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> EvaluatorMetric:
         import capo_bedrock_agentcore.types.variant_result_list
 
         out["variant_results"] = (
-            capo_bedrock_agentcore.types.variant_result_list.deserialize_json(
+            capo_bedrock_agentcore.types.variant_result_list._deserialize_json(
                 data["variantResults"]
             )
         )

@@ -16,12 +16,12 @@ class BatchGetDataQualityResultV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDataQualityResultV2Request) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetDataQualityResultV2Request) -> dict:
     out: dict = {}
     import capo_glue.types.data_quality_result_v2_id_list
 
     out["ResultIds"] = (
-        capo_glue.types.data_quality_result_v2_id_list.serialize_aws_json_1_1(
+        capo_glue.types.data_quality_result_v2_id_list._serialize_aws_json_1_1(
             value["result_ids"]
         )
     )

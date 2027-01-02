@@ -19,13 +19,13 @@ class GetBatchPredictionJobsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBatchPredictionJobsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetBatchPredictionJobsResult:
     out: GetBatchPredictionJobsResult = {}  # type: ignore[typeddict-item]
     if data.get("batchPredictions") is not None:
         import capo_frauddetector.types.batch_prediction_list
 
         out["batch_predictions"] = (
-            capo_frauddetector.types.batch_prediction_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.batch_prediction_list._deserialize_aws_json_1_1(
                 data["batchPredictions"]
             )
         )

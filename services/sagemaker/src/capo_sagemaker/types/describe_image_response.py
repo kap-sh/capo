@@ -39,12 +39,12 @@ class DescribeImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImageResponse:
     out: DescribeImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("Description") is not None:
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageResponse:
         import capo_sagemaker.types.image_status
 
         out["image_status"] = (
-            capo_sagemaker.types.image_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.image_status._deserialize_aws_json_1_1(
                 data["ImageStatus"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeImageResponse:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

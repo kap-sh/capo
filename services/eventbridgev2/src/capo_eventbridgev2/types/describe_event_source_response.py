@@ -45,7 +45,7 @@ class DescribeEventSourceResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeEventSourceResponse:
+def _deserialize_cbor(data: dict) -> DescribeEventSourceResponse:
     out: DescribeEventSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventSourceArn") is not None:
         out["event_source_arn"] = data["EventSourceArn"]
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> DescribeEventSourceResponse:
         import capo_eventbridgev2.types.event_source_configuration
 
         out["configuration"] = (
-            capo_eventbridgev2.types.event_source_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.event_source_configuration._deserialize_cbor(
                 data["Configuration"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> DescribeEventSourceResponse:
     if data.get("State") is not None:
         import capo_eventbridgev2.types.event_source_state
 
-        out["state"] = capo_eventbridgev2.types.event_source_state.deserialize_cbor(
+        out["state"] = capo_eventbridgev2.types.event_source_state._deserialize_cbor(
             data["State"]
         )
     if data.get("Revoked") is not None:
@@ -75,32 +75,34 @@ def deserialize_cbor(data: dict) -> DescribeEventSourceResponse:
         import capo_eventbridgev2.types.event_source_details
 
         out["event_source_details"] = (
-            capo_eventbridgev2.types.event_source_details.deserialize_cbor(
+            capo_eventbridgev2.types.event_source_details._deserialize_cbor(
                 data["EventSourceDetails"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["creation_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_eventbridgev2.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["last_modified_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
-            data["LastModifiedTime"]
+        out["last_modified_time"] = (
+            capo_eventbridgev2.types.timestamp._deserialize_cbor(
+                data["LastModifiedTime"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: DescribeEventSourceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeEventSourceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_eventbridgev2.types.event_source_configuration
 
         out["configuration"] = (
-            capo_eventbridgev2.types.event_source_configuration.redact_sensitive(
+            capo_eventbridgev2.types.event_source_configuration._redact_sensitive(
                 value["configuration"]
             )
         )
@@ -108,7 +110,7 @@ def redact_sensitive(value: DescribeEventSourceResponse) -> dict[str, Any]:
         import capo_eventbridgev2.types.event_source_details
 
         out["event_source_details"] = (
-            capo_eventbridgev2.types.event_source_details.redact_sensitive(
+            capo_eventbridgev2.types.event_source_details._redact_sensitive(
                 value["event_source_details"]
             )
         )

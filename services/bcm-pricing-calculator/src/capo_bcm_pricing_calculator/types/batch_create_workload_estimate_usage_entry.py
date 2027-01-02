@@ -36,7 +36,7 @@ class BatchCreateWorkloadEstimateUsageEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchCreateWorkloadEstimateUsageEntry) -> dict:
+def _serialize_aws_json_1_0(value: BatchCreateWorkloadEstimateUsageEntry) -> dict:
     out: dict = {}
     out["serviceCode"] = value["service_code"]
     out["usageType"] = value["usage_type"]
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: BatchCreateWorkloadEstimateUsageEntry) -> dict
         import capo_bcm_pricing_calculator.types.historical_usage_entity
 
         out["historicalUsage"] = (
-            capo_bcm_pricing_calculator.types.historical_usage_entity.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.historical_usage_entity._serialize_aws_json_1_0(
                 value["historical_usage"]
             )
         )

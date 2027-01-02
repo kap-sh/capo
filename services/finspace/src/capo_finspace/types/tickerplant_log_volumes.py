@@ -9,9 +9,9 @@ TickerplantLogVolumes: TypeAlias = list["capo_finspace.types.volume_name.VolumeN
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TickerplantLogVolumes) -> list:
+def _serialize_json(value: TickerplantLogVolumes) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TickerplantLogVolumes:
+def _deserialize_json(data: list) -> TickerplantLogVolumes:
     return [item for item in data if item is not None]

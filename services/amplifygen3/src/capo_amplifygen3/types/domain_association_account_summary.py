@@ -25,7 +25,7 @@ class DomainAssociationAccountSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainAssociationAccountSummary:
+def _deserialize_json(data: dict) -> DomainAssociationAccountSummary:
     out: DomainAssociationAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DomainAssociationAccountSummary:
         import capo_amplifygen3.types.domain_association_status
 
         out["domain_status"] = (
-            capo_amplifygen3.types.domain_association_status.deserialize_json(
+            capo_amplifygen3.types.domain_association_status._deserialize_json(
                 data["DomainStatus"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> DomainAssociationAccountSummary:
     if data.get("Routing") is not None:
         import capo_amplifygen3.types.routing
 
-        out["routing"] = capo_amplifygen3.types.routing.deserialize_json(
+        out["routing"] = capo_amplifygen3.types.routing._deserialize_json(
             data["Routing"]
         )
     else:

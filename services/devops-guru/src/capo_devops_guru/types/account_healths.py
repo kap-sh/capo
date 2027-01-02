@@ -9,12 +9,12 @@ AccountHealths: TypeAlias = list["capo_devops_guru.types.account_health.AccountH
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccountHealths:
+def _deserialize_json(data: list) -> AccountHealths:
     import capo_devops_guru.types.account_health
 
     out: AccountHealths = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.account_health.deserialize_json(item))
+        out.append(capo_devops_guru.types.account_health._deserialize_json(item))
     return out

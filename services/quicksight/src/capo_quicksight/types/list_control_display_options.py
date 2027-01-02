@@ -29,13 +29,13 @@ class ListControlDisplayOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListControlDisplayOptions) -> dict:
+def _serialize_json(value: ListControlDisplayOptions) -> dict:
     out: dict = {}
     if "search_options" in value:
         import capo_quicksight.types.list_control_search_options
 
         out["SearchOptions"] = (
-            capo_quicksight.types.list_control_search_options.serialize_json(
+            capo_quicksight.types.list_control_search_options._serialize_json(
                 value["search_options"]
             )
         )
@@ -43,34 +43,34 @@ def serialize_json(value: ListControlDisplayOptions) -> dict:
         import capo_quicksight.types.list_control_select_all_options
 
         out["SelectAllOptions"] = (
-            capo_quicksight.types.list_control_select_all_options.serialize_json(
+            capo_quicksight.types.list_control_select_all_options._serialize_json(
                 value["select_all_options"]
             )
         )
     if "title_options" in value:
         import capo_quicksight.types.label_options
 
-        out["TitleOptions"] = capo_quicksight.types.label_options.serialize_json(
+        out["TitleOptions"] = capo_quicksight.types.label_options._serialize_json(
             value["title_options"]
         )
     if "info_icon_label_options" in value:
         import capo_quicksight.types.sheet_control_info_icon_label_options
 
         out["InfoIconLabelOptions"] = (
-            capo_quicksight.types.sheet_control_info_icon_label_options.serialize_json(
+            capo_quicksight.types.sheet_control_info_icon_label_options._serialize_json(
                 value["info_icon_label_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ListControlDisplayOptions:
+def _deserialize_json(data: dict) -> ListControlDisplayOptions:
     out: ListControlDisplayOptions = {}  # type: ignore[typeddict-item]
     if data.get("SearchOptions") is not None:
         import capo_quicksight.types.list_control_search_options
 
         out["search_options"] = (
-            capo_quicksight.types.list_control_search_options.deserialize_json(
+            capo_quicksight.types.list_control_search_options._deserialize_json(
                 data["SearchOptions"]
             )
         )
@@ -78,21 +78,21 @@ def deserialize_json(data: dict) -> ListControlDisplayOptions:
         import capo_quicksight.types.list_control_select_all_options
 
         out["select_all_options"] = (
-            capo_quicksight.types.list_control_select_all_options.deserialize_json(
+            capo_quicksight.types.list_control_select_all_options._deserialize_json(
                 data["SelectAllOptions"]
             )
         )
     if data.get("TitleOptions") is not None:
         import capo_quicksight.types.label_options
 
-        out["title_options"] = capo_quicksight.types.label_options.deserialize_json(
+        out["title_options"] = capo_quicksight.types.label_options._deserialize_json(
             data["TitleOptions"]
         )
     if data.get("InfoIconLabelOptions") is not None:
         import capo_quicksight.types.sheet_control_info_icon_label_options
 
         out["info_icon_label_options"] = (
-            capo_quicksight.types.sheet_control_info_icon_label_options.deserialize_json(
+            capo_quicksight.types.sheet_control_info_icon_label_options._deserialize_json(
                 data["InfoIconLabelOptions"]
             )
         )

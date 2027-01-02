@@ -21,13 +21,13 @@ class PhoneNumberStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhoneNumberStatus:
+def _deserialize_json(data: dict) -> PhoneNumberStatus:
     out: PhoneNumberStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_connect.types.phone_number_workflow_status
 
         out["status"] = (
-            capo_connect.types.phone_number_workflow_status.deserialize_json(
+            capo_connect.types.phone_number_workflow_status._deserialize_json(
                 data["Status"]
             )
         )

@@ -11,21 +11,23 @@ BucketCorsRules: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BucketCorsRules) -> list:
+def _serialize_aws_json_1_1(value: BucketCorsRules) -> list:
     import capo_lightsail.types.bucket_cors_rule
 
     out: list = []
     for item in value:
-        out.append(capo_lightsail.types.bucket_cors_rule.serialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.bucket_cors_rule._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> BucketCorsRules:
+def _deserialize_aws_json_1_1(data: list) -> BucketCorsRules:
     import capo_lightsail.types.bucket_cors_rule
 
     out: BucketCorsRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.bucket_cors_rule.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_lightsail.types.bucket_cors_rule._deserialize_aws_json_1_1(item)
+        )
     return out

@@ -18,14 +18,14 @@ class LaunchTemplateNetworkPerformanceOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateNetworkPerformanceOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateNetworkPerformanceOptions:
     out: LaunchTemplateNetworkPerformanceOptions = {}  # type: ignore[typeddict-item]
     child_bandwidth_weighting = el.find("bandwidthWeighting")
     if child_bandwidth_weighting is not None:
         import capo_ec2.types.instance_bandwidth_weighting
 
         out["bandwidth_weighting"] = (
-            capo_ec2.types.instance_bandwidth_weighting.deserialize_ec2_query(
+            capo_ec2.types.instance_bandwidth_weighting._deserialize_ec2_query(
                 child_bandwidth_weighting
             )
         )

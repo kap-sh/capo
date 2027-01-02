@@ -37,7 +37,7 @@ class ImageResourceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageResourceAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> ImageResourceAssociation:
     out: ImageResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedResourceId") is not None:
         out["associated_resource_id"] = data["AssociatedResourceId"]
@@ -45,21 +45,21 @@ def deserialize_aws_json_1_1(data: dict) -> ImageResourceAssociation:
         import capo_workspaces.types.image_associated_resource_type
 
         out["associated_resource_type"] = (
-            capo_workspaces.types.image_associated_resource_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.image_associated_resource_type._deserialize_aws_json_1_1(
                 data["AssociatedResourceType"]
             )
         )
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["Created"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_workspaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )
@@ -68,14 +68,16 @@ def deserialize_aws_json_1_1(data: dict) -> ImageResourceAssociation:
     if data.get("State") is not None:
         import capo_workspaces.types.association_state
 
-        out["state"] = capo_workspaces.types.association_state.deserialize_aws_json_1_1(
-            data["State"]
+        out["state"] = (
+            capo_workspaces.types.association_state._deserialize_aws_json_1_1(
+                data["State"]
+            )
         )
     if data.get("StateReason") is not None:
         import capo_workspaces.types.association_state_reason
 
         out["state_reason"] = (
-            capo_workspaces.types.association_state_reason.deserialize_aws_json_1_1(
+            capo_workspaces.types.association_state_reason._deserialize_aws_json_1_1(
                 data["StateReason"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageResourceAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ImageResourceAssociation:
+def _deserialize_cbor(data: dict) -> ImageResourceAssociation:
     out: ImageResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedResourceId") is not None:
         out["associated_resource_id"] = data["AssociatedResourceId"]
@@ -91,20 +93,20 @@ def deserialize_cbor(data: dict) -> ImageResourceAssociation:
         import capo_workspaces.types.image_associated_resource_type
 
         out["associated_resource_type"] = (
-            capo_workspaces.types.image_associated_resource_type.deserialize_cbor(
+            capo_workspaces.types.image_associated_resource_type._deserialize_cbor(
                 data["AssociatedResourceType"]
             )
         )
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["Created"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_workspaces.types.timestamp
 
-        out["last_updated_time"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["last_updated_time"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["LastUpdatedTime"]
         )
     if data.get("ImageId") is not None:
@@ -112,14 +114,14 @@ def deserialize_cbor(data: dict) -> ImageResourceAssociation:
     if data.get("State") is not None:
         import capo_workspaces.types.association_state
 
-        out["state"] = capo_workspaces.types.association_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.association_state._deserialize_cbor(
             data["State"]
         )
     if data.get("StateReason") is not None:
         import capo_workspaces.types.association_state_reason
 
         out["state_reason"] = (
-            capo_workspaces.types.association_state_reason.deserialize_cbor(
+            capo_workspaces.types.association_state_reason._deserialize_cbor(
                 data["StateReason"]
             )
         )

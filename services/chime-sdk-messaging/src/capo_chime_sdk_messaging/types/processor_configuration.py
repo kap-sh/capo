@@ -19,23 +19,23 @@ ProcessorConfiguration = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProcessorConfiguration) -> dict:
+def _serialize_json(value: ProcessorConfiguration) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.lambda_configuration
 
-    out["Lambda"] = capo_chime_sdk_messaging.types.lambda_configuration.serialize_json(
+    out["Lambda"] = capo_chime_sdk_messaging.types.lambda_configuration._serialize_json(
         value["lambda"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ProcessorConfiguration:
+def _deserialize_json(data: dict) -> ProcessorConfiguration:
     out: ProcessorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Lambda") is not None:
         import capo_chime_sdk_messaging.types.lambda_configuration
 
         out["lambda"] = (
-            capo_chime_sdk_messaging.types.lambda_configuration.deserialize_json(
+            capo_chime_sdk_messaging.types.lambda_configuration._deserialize_json(
                 data["Lambda"]
             )
         )

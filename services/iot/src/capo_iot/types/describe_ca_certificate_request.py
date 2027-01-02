@@ -14,6 +14,6 @@ class DescribeCACertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCACertificateRequest) -> dict:
+def _serialize_json(value: DescribeCACertificateRequest) -> dict:
     out: dict = {}
     return out

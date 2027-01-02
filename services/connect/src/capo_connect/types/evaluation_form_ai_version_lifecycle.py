@@ -19,13 +19,13 @@ class EvaluationFormAIVersionLifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationFormAIVersionLifecycle:
+def _deserialize_json(data: dict) -> EvaluationFormAIVersionLifecycle:
     out: EvaluationFormAIVersionLifecycle = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_connect.types.evaluation_form_ai_version_status
 
         out["status"] = (
-            capo_connect.types.evaluation_form_ai_version_status.deserialize_json(
+            capo_connect.types.evaluation_form_ai_version_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> EvaluationFormAIVersionLifecycle:
     if data.get("StartOfLifeTime") is not None:
         import capo_connect.types.timestamp
 
-        out["start_of_life_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["start_of_life_time"] = capo_connect.types.timestamp._deserialize_json(
             data["StartOfLifeTime"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> EvaluationFormAIVersionLifecycle:
     if data.get("EndOfLifeTime") is not None:
         import capo_connect.types.timestamp
 
-        out["end_of_life_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["end_of_life_time"] = capo_connect.types.timestamp._deserialize_json(
             data["EndOfLifeTime"]
         )
     return out

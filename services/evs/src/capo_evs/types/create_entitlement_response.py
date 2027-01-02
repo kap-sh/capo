@@ -14,13 +14,13 @@ class CreateEntitlementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateEntitlementResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateEntitlementResponse:
     out: CreateEntitlementResponse = {}  # type: ignore[typeddict-item]
     if data.get("entitlements") is not None:
         import capo_evs.types.vm_entitlement_list
 
         out["entitlements"] = (
-            capo_evs.types.vm_entitlement_list.deserialize_aws_json_1_0(
+            capo_evs.types.vm_entitlement_list._deserialize_aws_json_1_0(
                 data["entitlements"]
             )
         )

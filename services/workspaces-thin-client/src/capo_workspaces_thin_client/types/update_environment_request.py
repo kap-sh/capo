@@ -52,7 +52,7 @@ class UpdateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnvironmentRequest) -> dict:
+def _serialize_json(value: UpdateEnvironmentRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_workspaces_thin_client.types.software_set_update_schedule
 
         out["softwareSetUpdateSchedule"] = (
-            capo_workspaces_thin_client.types.software_set_update_schedule.serialize_json(
+            capo_workspaces_thin_client.types.software_set_update_schedule._serialize_json(
                 value["software_set_update_schedule"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_workspaces_thin_client.types.maintenance_window
 
         out["maintenanceWindow"] = (
-            capo_workspaces_thin_client.types.maintenance_window.serialize_json(
+            capo_workspaces_thin_client.types.maintenance_window._serialize_json(
                 value["maintenance_window"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_workspaces_thin_client.types.software_set_update_mode
 
         out["softwareSetUpdateMode"] = (
-            capo_workspaces_thin_client.types.software_set_update_mode.serialize_json(
+            capo_workspaces_thin_client.types.software_set_update_mode._serialize_json(
                 value["software_set_update_mode"]
             )
         )
@@ -90,14 +90,14 @@ def serialize_json(value: UpdateEnvironmentRequest) -> dict:
         import capo_workspaces_thin_client.types.device_creation_tags_map
 
         out["deviceCreationTags"] = (
-            capo_workspaces_thin_client.types.device_creation_tags_map.serialize_json(
+            capo_workspaces_thin_client.types.device_creation_tags_map._serialize_json(
                 value["device_creation_tags"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateEnvironmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

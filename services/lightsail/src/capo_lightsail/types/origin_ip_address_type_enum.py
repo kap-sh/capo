@@ -10,9 +10,9 @@ OriginIpAddressTypeEnum: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OriginIpAddressTypeEnum) -> str:
+def _serialize_aws_json_1_1(value: OriginIpAddressTypeEnum) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OriginIpAddressTypeEnum:
+def _deserialize_aws_json_1_1(data: str) -> OriginIpAddressTypeEnum:
     return cast(OriginIpAddressTypeEnum, data)

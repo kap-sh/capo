@@ -33,7 +33,7 @@ class AnnotationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnnotationSummary:
+def _deserialize_cbor(data: dict) -> AnnotationSummary:
     out: AnnotationSummary = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         out["environment"] = data["environment"]

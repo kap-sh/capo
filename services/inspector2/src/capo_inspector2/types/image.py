@@ -41,7 +41,7 @@ class Image(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Image:
+def _deserialize_json(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Image:
     if data.get("imageTags") is not None:
         import capo_inspector2.types.image_tag_list
 
-        out["image_tags"] = capo_inspector2.types.image_tag_list.deserialize_json(
+        out["image_tags"] = capo_inspector2.types.image_tag_list._deserialize_json(
             data["imageTags"]
         )
     if data.get("imageDigest") is not None:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Image:
     if data.get("pushedAt") is not None:
         import capo_inspector2.types.date_time_timestamp
 
-        out["pushed_at"] = capo_inspector2.types.date_time_timestamp.deserialize_json(
+        out["pushed_at"] = capo_inspector2.types.date_time_timestamp._deserialize_json(
             data["pushedAt"]
         )
     if data.get("architecture") is not None:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_inspector2.types.date_time_timestamp
 
         out["last_in_use_at"] = (
-            capo_inspector2.types.date_time_timestamp.deserialize_json(
+            capo_inspector2.types.date_time_timestamp._deserialize_json(
                 data["lastInUseAt"]
             )
         )

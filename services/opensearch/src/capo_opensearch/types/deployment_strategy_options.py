@@ -14,25 +14,25 @@ class DeploymentStrategyOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentStrategyOptions) -> dict:
+def _serialize_json(value: DeploymentStrategyOptions) -> dict:
     out: dict = {}
     import capo_opensearch.types.deployment_strategy
 
     out["DeploymentStrategy"] = (
-        capo_opensearch.types.deployment_strategy.serialize_json(
+        capo_opensearch.types.deployment_strategy._serialize_json(
             value["deployment_strategy"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentStrategyOptions:
+def _deserialize_json(data: dict) -> DeploymentStrategyOptions:
     out: DeploymentStrategyOptions = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentStrategy") is not None:
         import capo_opensearch.types.deployment_strategy
 
         out["deployment_strategy"] = (
-            capo_opensearch.types.deployment_strategy.deserialize_json(
+            capo_opensearch.types.deployment_strategy._deserialize_json(
                 data["DeploymentStrategy"]
             )
         )

@@ -19,7 +19,7 @@ class AutoDataQuality(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoDataQuality) -> dict:
+def _serialize_aws_json_1_1(value: AutoDataQuality) -> dict:
     out: dict = {}
     out["IsEnabled"] = value.get("is_enabled", False)
     if "evaluation_context" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: AutoDataQuality) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoDataQuality:
+def _deserialize_aws_json_1_1(data: dict) -> AutoDataQuality:
     out: AutoDataQuality = {}  # type: ignore[typeddict-item]
     if data.get("IsEnabled") is not None:
         out["is_enabled"] = data["IsEnabled"]

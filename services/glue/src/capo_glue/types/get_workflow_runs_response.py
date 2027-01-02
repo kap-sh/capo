@@ -17,12 +17,12 @@ class GetWorkflowRunsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetWorkflowRunsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetWorkflowRunsResponse:
     out: GetWorkflowRunsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Runs") is not None:
         import capo_glue.types.workflow_runs
 
-        out["runs"] = capo_glue.types.workflow_runs.deserialize_aws_json_1_1(
+        out["runs"] = capo_glue.types.workflow_runs._deserialize_aws_json_1_1(
             data["Runs"]
         )
     if data.get("NextToken") is not None:

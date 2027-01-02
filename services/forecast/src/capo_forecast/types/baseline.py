@@ -16,13 +16,13 @@ class Baseline(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Baseline:
+def _deserialize_aws_json_1_1(data: dict) -> Baseline:
     out: Baseline = {}  # type: ignore[typeddict-item]
     if data.get("PredictorBaseline") is not None:
         import capo_forecast.types.predictor_baseline
 
         out["predictor_baseline"] = (
-            capo_forecast.types.predictor_baseline.deserialize_aws_json_1_1(
+            capo_forecast.types.predictor_baseline._deserialize_aws_json_1_1(
                 data["PredictorBaseline"]
             )
         )

@@ -17,16 +17,16 @@ class SearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchCriteria) -> dict:
+def _serialize_json(value: SearchCriteria) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_medical_imaging.types.search_filters
 
-        out["filters"] = capo_medical_imaging.types.search_filters.serialize_json(
+        out["filters"] = capo_medical_imaging.types.search_filters._serialize_json(
             value["filters"]
         )
     if "sort" in value:
         import capo_medical_imaging.types.sort
 
-        out["sort"] = capo_medical_imaging.types.sort.serialize_json(value["sort"])
+        out["sort"] = capo_medical_imaging.types.sort._serialize_json(value["sort"])
     return out

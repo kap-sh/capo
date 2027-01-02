@@ -57,7 +57,7 @@ class CoreNetworkPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkPolicy:
+def _deserialize_json(data: dict) -> CoreNetworkPolicy:
     out: CoreNetworkPolicy = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> CoreNetworkPolicy:
         import capo_networkmanager.types.core_network_policy_alias
 
         out["alias"] = (
-            capo_networkmanager.types.core_network_policy_alias.deserialize_json(
+            capo_networkmanager.types.core_network_policy_alias._deserialize_json(
                 data["Alias"]
             )
         )
@@ -76,14 +76,14 @@ def deserialize_json(data: dict) -> CoreNetworkPolicy:
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("ChangeSetState") is not None:
         import capo_networkmanager.types.change_set_state
 
         out["change_set_state"] = (
-            capo_networkmanager.types.change_set_state.deserialize_json(
+            capo_networkmanager.types.change_set_state._deserialize_json(
                 data["ChangeSetState"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> CoreNetworkPolicy:
         import capo_networkmanager.types.core_network_policy_error_list
 
         out["policy_errors"] = (
-            capo_networkmanager.types.core_network_policy_error_list.deserialize_json(
+            capo_networkmanager.types.core_network_policy_error_list._deserialize_json(
                 data["PolicyErrors"]
             )
         )
@@ -100,14 +100,16 @@ def deserialize_json(data: dict) -> CoreNetworkPolicy:
     if data.get("DryRunState") is not None:
         import capo_networkmanager.types.dry_run_state
 
-        out["dry_run_state"] = capo_networkmanager.types.dry_run_state.deserialize_json(
-            data["DryRunState"]
+        out["dry_run_state"] = (
+            capo_networkmanager.types.dry_run_state._deserialize_json(
+                data["DryRunState"]
+            )
         )
     if data.get("DryRunUpdatedAt") is not None:
         import capo_networkmanager.types.date_time
 
         out["dry_run_updated_at"] = (
-            capo_networkmanager.types.date_time.deserialize_json(
+            capo_networkmanager.types.date_time._deserialize_json(
                 data["DryRunUpdatedAt"]
             )
         )

@@ -11,7 +11,7 @@ ApplicationComponentStrategies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationComponentStrategies:
+def _deserialize_json(data: list) -> ApplicationComponentStrategies:
     import capo_migrationhubstrategy.types.application_component_strategy
 
     out: ApplicationComponentStrategies = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ApplicationComponentStrategies:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.application_component_strategy.deserialize_json(
+            capo_migrationhubstrategy.types.application_component_strategy._deserialize_json(
                 item
             )
         )

@@ -26,7 +26,7 @@ class Lifecycle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Lifecycle) -> dict:
+def _serialize_json(value: Lifecycle) -> dict:
     out: dict = {}
     if "move_to_cold_storage_after_days" in value:
         out["MoveToColdStorageAfterDays"] = value["move_to_cold_storage_after_days"]
@@ -40,14 +40,14 @@ def serialize_json(value: Lifecycle) -> dict:
         import capo_backup.types.lifecycle_delete_after_event
 
         out["DeleteAfterEvent"] = (
-            capo_backup.types.lifecycle_delete_after_event.serialize_json(
+            capo_backup.types.lifecycle_delete_after_event._serialize_json(
                 value["delete_after_event"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Lifecycle:
+def _deserialize_json(data: dict) -> Lifecycle:
     out: Lifecycle = {}  # type: ignore[typeddict-item]
     if data.get("MoveToColdStorageAfterDays") is not None:
         out["move_to_cold_storage_after_days"] = data["MoveToColdStorageAfterDays"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Lifecycle:
         import capo_backup.types.lifecycle_delete_after_event
 
         out["delete_after_event"] = (
-            capo_backup.types.lifecycle_delete_after_event.deserialize_json(
+            capo_backup.types.lifecycle_delete_after_event._deserialize_json(
                 data["DeleteAfterEvent"]
             )
         )

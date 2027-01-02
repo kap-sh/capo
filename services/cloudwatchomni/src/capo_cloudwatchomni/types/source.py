@@ -20,9 +20,9 @@ Source: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Source) -> str:
+def _serialize_cbor(value: Source) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Source:
+def _deserialize_cbor(data: str) -> Source:
     return cast(Source, data)

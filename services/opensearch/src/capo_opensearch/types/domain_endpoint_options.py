@@ -29,7 +29,7 @@ class DomainEndpointOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainEndpointOptions) -> dict:
+def _serialize_json(value: DomainEndpointOptions) -> dict:
     out: dict = {}
     if "enforce_https" in value:
         out["EnforceHTTPS"] = value["enforce_https"]
@@ -37,7 +37,7 @@ def serialize_json(value: DomainEndpointOptions) -> dict:
         import capo_opensearch.types.tls_security_policy
 
         out["TLSSecurityPolicy"] = (
-            capo_opensearch.types.tls_security_policy.serialize_json(
+            capo_opensearch.types.tls_security_policy._serialize_json(
                 value["tls_security_policy"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: DomainEndpointOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DomainEndpointOptions:
+def _deserialize_json(data: dict) -> DomainEndpointOptions:
     out: DomainEndpointOptions = {}  # type: ignore[typeddict-item]
     if data.get("EnforceHTTPS") is not None:
         out["enforce_https"] = data["EnforceHTTPS"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DomainEndpointOptions:
         import capo_opensearch.types.tls_security_policy
 
         out["tls_security_policy"] = (
-            capo_opensearch.types.tls_security_policy.deserialize_json(
+            capo_opensearch.types.tls_security_policy._deserialize_json(
                 data["TLSSecurityPolicy"]
             )
         )

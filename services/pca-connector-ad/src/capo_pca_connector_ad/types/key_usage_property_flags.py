@@ -13,7 +13,7 @@ class KeyUsagePropertyFlags(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyUsagePropertyFlags) -> dict:
+def _serialize_json(value: KeyUsagePropertyFlags) -> dict:
     out: dict = {}
     if "decrypt" in value:
         out["Decrypt"] = value["decrypt"]
@@ -24,7 +24,7 @@ def serialize_json(value: KeyUsagePropertyFlags) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KeyUsagePropertyFlags:
+def _deserialize_json(data: dict) -> KeyUsagePropertyFlags:
     out: KeyUsagePropertyFlags = {}  # type: ignore[typeddict-item]
     if data.get("Decrypt") is not None:
         out["decrypt"] = data["Decrypt"]

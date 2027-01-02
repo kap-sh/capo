@@ -25,7 +25,7 @@ class DescribeScalingPlanResourcesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeScalingPlanResourcesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeScalingPlanResourcesRequest) -> dict:
     out: dict = {}
     out["ScalingPlanName"] = value["scaling_plan_name"]
     out["ScalingPlanVersion"] = value["scaling_plan_version"]

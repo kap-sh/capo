@@ -21,7 +21,7 @@ class ComputeQuotaTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeQuotaTarget) -> dict:
+def _serialize_aws_json_1_1(value: ComputeQuotaTarget) -> dict:
     out: dict = {}
     if "team_name" in value:
         out["TeamName"] = value["team_name"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ComputeQuotaTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComputeQuotaTarget:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeQuotaTarget:
     out: ComputeQuotaTarget = {}  # type: ignore[typeddict-item]
     if data.get("TeamName") is not None:
         out["team_name"] = data["TeamName"]

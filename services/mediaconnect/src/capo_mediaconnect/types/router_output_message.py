@@ -11,7 +11,7 @@ class RouterOutputMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterOutputMessage:
+def _deserialize_json(data: dict) -> RouterOutputMessage:
     out: RouterOutputMessage = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

@@ -32,7 +32,7 @@ class ConnectionAlias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectionAlias:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionAlias:
     out: ConnectionAlias = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionString") is not None:
         out["connection_string"] = data["ConnectionString"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionAlias:
         import capo_workspaces.types.connection_alias_state
 
         out["state"] = (
-            capo_workspaces.types.connection_alias_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.connection_alias_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionAlias:
         import capo_workspaces.types.connection_alias_association_list
 
         out["associations"] = (
-            capo_workspaces.types.connection_alias_association_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.connection_alias_association_list._deserialize_aws_json_1_1(
                 data["Associations"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionAlias:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConnectionAlias:
+def _deserialize_cbor(data: dict) -> ConnectionAlias:
     out: ConnectionAlias = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionString") is not None:
         out["connection_string"] = data["ConnectionString"]
@@ -69,7 +69,7 @@ def deserialize_cbor(data: dict) -> ConnectionAlias:
     if data.get("State") is not None:
         import capo_workspaces.types.connection_alias_state
 
-        out["state"] = capo_workspaces.types.connection_alias_state.deserialize_cbor(
+        out["state"] = capo_workspaces.types.connection_alias_state._deserialize_cbor(
             data["State"]
         )
     if data.get("OwnerAccountId") is not None:
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> ConnectionAlias:
         import capo_workspaces.types.connection_alias_association_list
 
         out["associations"] = (
-            capo_workspaces.types.connection_alias_association_list.deserialize_cbor(
+            capo_workspaces.types.connection_alias_association_list._deserialize_cbor(
                 data["Associations"]
             )
         )

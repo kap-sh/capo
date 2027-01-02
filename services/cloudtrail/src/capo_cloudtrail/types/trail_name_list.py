@@ -9,5 +9,5 @@ TrailNameList: TypeAlias = list["capo_cloudtrail.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrailNameList) -> list:
+def _serialize_aws_json_1_1(value: TrailNameList) -> list:
     return list(value)

@@ -11,9 +11,9 @@ RegionalScopeMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegionalScopeMode) -> str:
+def _serialize_aws_json_1_1(value: RegionalScopeMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RegionalScopeMode:
+def _deserialize_aws_json_1_1(data: str) -> RegionalScopeMode:
     return cast(RegionalScopeMode, data)

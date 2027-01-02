@@ -19,19 +19,19 @@ class BrokerEngineType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrokerEngineType:
+def _deserialize_json(data: dict) -> BrokerEngineType:
     out: BrokerEngineType = {}  # type: ignore[typeddict-item]
     if data.get("engineType") is not None:
         import capo_mq.types.engine_type
 
-        out["engine_type"] = capo_mq.types.engine_type.deserialize_json(
+        out["engine_type"] = capo_mq.types.engine_type._deserialize_json(
             data["engineType"]
         )
     if data.get("engineVersions") is not None:
         import capo_mq.types.__list_of_engine_version
 
         out["engine_versions"] = (
-            capo_mq.types.__list_of_engine_version.deserialize_json(
+            capo_mq.types.__list_of_engine_version._deserialize_json(
                 data["engineVersions"]
             )
         )

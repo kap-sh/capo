@@ -42,7 +42,7 @@ class ABTestSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ABTestSummary:
+def _deserialize_json(data: dict) -> ABTestSummary:
     out: ABTestSummary = {}  # type: ignore[typeddict-item]
     if data.get("abTestId") is not None:
         out["ab_test_id"] = data["abTestId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ABTestSummary:
     if data.get("status") is not None:
         import capo_bedrock_agentcore.types.ab_test_status
 
-        out["status"] = capo_bedrock_agentcore.types.ab_test_status.deserialize_json(
+        out["status"] = capo_bedrock_agentcore.types.ab_test_status._deserialize_json(
             data["status"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ABTestSummary:
         import capo_bedrock_agentcore.types.ab_test_execution_status
 
         out["execution_status"] = (
-            capo_bedrock_agentcore.types.ab_test_execution_status.deserialize_json(
+            capo_bedrock_agentcore.types.ab_test_execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ABTestSummary:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ABTestSummary:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

@@ -17,14 +17,14 @@ class CreateCacheParameterGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateCacheParameterGroupResult:
+def _deserialize_query(el: Element) -> CreateCacheParameterGroupResult:
     out: CreateCacheParameterGroupResult = {}  # type: ignore[typeddict-item]
     child_cache_parameter_group = el.find("CacheParameterGroup")
     if child_cache_parameter_group is not None:
         import capo_elasticache.types.cache_parameter_group
 
         out["cache_parameter_group"] = (
-            capo_elasticache.types.cache_parameter_group.deserialize_query(
+            capo_elasticache.types.cache_parameter_group._deserialize_query(
                 child_cache_parameter_group
             )
         )

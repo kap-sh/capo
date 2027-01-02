@@ -68,7 +68,7 @@ class VideoParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoParameters) -> dict:
+def _serialize_json(value: VideoParameters) -> dict:
     out: dict = {}
     if "codec" in value:
         out["Codec"] = value["codec"]
@@ -76,7 +76,7 @@ def serialize_json(value: VideoParameters) -> dict:
         import capo_elastic_transcoder.types.codec_options
 
         out["CodecOptions"] = (
-            capo_elastic_transcoder.types.codec_options.serialize_json(
+            capo_elastic_transcoder.types.codec_options._serialize_json(
                 value["codec_options"]
             )
         )
@@ -108,14 +108,14 @@ def serialize_json(value: VideoParameters) -> dict:
         import capo_elastic_transcoder.types.preset_watermarks
 
         out["Watermarks"] = (
-            capo_elastic_transcoder.types.preset_watermarks.serialize_json(
+            capo_elastic_transcoder.types.preset_watermarks._serialize_json(
                 value["watermarks"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoParameters:
+def _deserialize_json(data: dict) -> VideoParameters:
     out: VideoParameters = {}  # type: ignore[typeddict-item]
     if data.get("Codec") is not None:
         out["codec"] = data["Codec"]
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> VideoParameters:
         import capo_elastic_transcoder.types.codec_options
 
         out["codec_options"] = (
-            capo_elastic_transcoder.types.codec_options.deserialize_json(
+            capo_elastic_transcoder.types.codec_options._deserialize_json(
                 data["CodecOptions"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> VideoParameters:
         import capo_elastic_transcoder.types.preset_watermarks
 
         out["watermarks"] = (
-            capo_elastic_transcoder.types.preset_watermarks.deserialize_json(
+            capo_elastic_transcoder.types.preset_watermarks._deserialize_json(
                 data["Watermarks"]
             )
         )

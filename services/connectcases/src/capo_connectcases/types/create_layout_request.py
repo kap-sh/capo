@@ -20,12 +20,12 @@ class CreateLayoutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLayoutRequest) -> dict:
+def _serialize_json(value: CreateLayoutRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_connectcases.types.layout_content
 
-    out["content"] = capo_connectcases.types.layout_content.serialize_json(
+    out["content"] = capo_connectcases.types.layout_content._serialize_json(
         value["content"]
     )
     return out

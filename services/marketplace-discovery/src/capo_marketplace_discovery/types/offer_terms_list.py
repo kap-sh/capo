@@ -11,12 +11,12 @@ OfferTermsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OfferTermsList:
+def _deserialize_json(data: list) -> OfferTermsList:
     import capo_marketplace_discovery.types.offer_term
 
     out: OfferTermsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_marketplace_discovery.types.offer_term.deserialize_json(item))
+        out.append(capo_marketplace_discovery.types.offer_term._deserialize_json(item))
     return out

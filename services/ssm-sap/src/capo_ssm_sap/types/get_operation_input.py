@@ -14,7 +14,7 @@ class GetOperationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOperationInput) -> dict:
+def _serialize_json(value: GetOperationInput) -> dict:
     out: dict = {}
     out["OperationId"] = value["operation_id"]
     return out

@@ -29,7 +29,7 @@ class ConnectionItem(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConnectionItem:
+def _deserialize_cbor(data: dict) -> ConnectionItem:
     out: ConnectionItem = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -38,7 +38,7 @@ def deserialize_cbor(data: dict) -> ConnectionItem:
     if data.get("kind") is not None:
         import capo_assurance.types.connection_item_kind
 
-        out["kind"] = capo_assurance.types.connection_item_kind.deserialize_cbor(
+        out["kind"] = capo_assurance.types.connection_item_kind._deserialize_cbor(
             data["kind"]
         )
     else:
@@ -58,13 +58,13 @@ def deserialize_cbor(data: dict) -> ConnectionItem:
     if data.get("updatedAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["updated_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: ConnectionItem) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "id" in value:
         out["id"] = "*** Sensitive Data Redacted ***"

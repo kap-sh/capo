@@ -17,7 +17,7 @@ class UpdateChapCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateChapCredentialsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateChapCredentialsOutput:
     out: UpdateChapCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("TargetARN") is not None:
         out["target_arn"] = data["TargetARN"]

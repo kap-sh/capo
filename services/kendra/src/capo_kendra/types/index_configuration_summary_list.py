@@ -11,7 +11,7 @@ IndexConfigurationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IndexConfigurationSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> IndexConfigurationSummaryList:
     import capo_kendra.types.index_configuration_summary
 
     out: IndexConfigurationSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> IndexConfigurationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.index_configuration_summary.deserialize_aws_json_1_1(item)
+            capo_kendra.types.index_configuration_summary._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

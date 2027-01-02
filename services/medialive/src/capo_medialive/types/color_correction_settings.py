@@ -16,26 +16,26 @@ class ColorCorrectionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorCorrectionSettings) -> dict:
+def _serialize_json(value: ColorCorrectionSettings) -> dict:
     out: dict = {}
     if "global_color_corrections" in value:
         import capo_medialive.types.__list_of_color_correction
 
         out["globalColorCorrections"] = (
-            capo_medialive.types.__list_of_color_correction.serialize_json(
+            capo_medialive.types.__list_of_color_correction._serialize_json(
                 value["global_color_corrections"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColorCorrectionSettings:
+def _deserialize_json(data: dict) -> ColorCorrectionSettings:
     out: ColorCorrectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("globalColorCorrections") is not None:
         import capo_medialive.types.__list_of_color_correction
 
         out["global_color_corrections"] = (
-            capo_medialive.types.__list_of_color_correction.deserialize_json(
+            capo_medialive.types.__list_of_color_correction._deserialize_json(
                 data["globalColorCorrections"]
             )
         )

@@ -16,26 +16,26 @@ class SchemaUnion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaUnion) -> dict:
+def _serialize_json(value: SchemaUnion) -> dict:
     out: dict = {}
     if "tabular_schema_config" in value:
         import capo_finspace_data.types.schema_definition
 
         out["tabularSchemaConfig"] = (
-            capo_finspace_data.types.schema_definition.serialize_json(
+            capo_finspace_data.types.schema_definition._serialize_json(
                 value["tabular_schema_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SchemaUnion:
+def _deserialize_json(data: dict) -> SchemaUnion:
     out: SchemaUnion = {}  # type: ignore[typeddict-item]
     if data.get("tabularSchemaConfig") is not None:
         import capo_finspace_data.types.schema_definition
 
         out["tabular_schema_config"] = (
-            capo_finspace_data.types.schema_definition.deserialize_json(
+            capo_finspace_data.types.schema_definition._deserialize_json(
                 data["tabularSchemaConfig"]
             )
         )

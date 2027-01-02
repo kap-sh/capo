@@ -33,7 +33,7 @@ class UpdateContactFlowAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactFlowAliasRequest) -> dict:
+def _serialize_json(value: UpdateContactFlowAliasRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]

@@ -27,17 +27,17 @@ class CreateCustomMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomMetadataRequest) -> dict:
+def _serialize_json(value: CreateCustomMetadataRequest) -> dict:
     out: dict = {}
     import capo_workdocs.types.custom_metadata_map
 
-    out["CustomMetadata"] = capo_workdocs.types.custom_metadata_map.serialize_json(
+    out["CustomMetadata"] = capo_workdocs.types.custom_metadata_map._serialize_json(
         value["custom_metadata"]
     )
     return out
 
 
-def redact_sensitive(value: CreateCustomMetadataRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCustomMetadataRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

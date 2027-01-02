@@ -14,7 +14,7 @@ class GetOauth2CredentialProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOauth2CredentialProviderRequest) -> dict:
+def _serialize_json(value: GetOauth2CredentialProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

@@ -39,7 +39,7 @@ class JobReportMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobReportMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> JobReportMetrics:
     out: JobReportMetrics = {}  # type: ignore[typeddict-item]
     if data.get("jobsTotal") is not None:
         out["jobs_total"] = data["jobsTotal"]

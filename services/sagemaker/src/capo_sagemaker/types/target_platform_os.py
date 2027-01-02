@@ -9,9 +9,9 @@ TargetPlatformOs: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetPlatformOs) -> str:
+def _serialize_aws_json_1_1(value: TargetPlatformOs) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TargetPlatformOs:
+def _deserialize_aws_json_1_1(data: str) -> TargetPlatformOs:
     return cast(TargetPlatformOs, data)

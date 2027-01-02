@@ -9,9 +9,9 @@ BooleanArray: TypeAlias = list["capo_rds_data.types.boxed_boolean.BoxedBoolean |
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanArray) -> list:
+def _serialize_json(value: BooleanArray) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> BooleanArray:
+def _deserialize_json(data: list) -> BooleanArray:
     return list(data)

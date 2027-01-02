@@ -34,7 +34,7 @@ class RateCardItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RateCardItem:
+def _deserialize_json(data: dict) -> RateCardItem:
     out: RateCardItem = {}  # type: ignore[typeddict-item]
     if data.get("dimensionKey") is not None:
         out["dimension_key"] = data["dimensionKey"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> RateCardItem:
         import capo_marketplace_discovery.types.dimension_label_list
 
         out["dimension_labels"] = (
-            capo_marketplace_discovery.types.dimension_label_list.deserialize_json(
+            capo_marketplace_discovery.types.dimension_label_list._deserialize_json(
                 data["dimensionLabels"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> RateCardItem:
         import capo_marketplace_discovery.types.regional_price_list
 
         out["regional_prices"] = (
-            capo_marketplace_discovery.types.regional_price_list.deserialize_json(
+            capo_marketplace_discovery.types.regional_price_list._deserialize_json(
                 data["regionalPrices"]
             )
         )

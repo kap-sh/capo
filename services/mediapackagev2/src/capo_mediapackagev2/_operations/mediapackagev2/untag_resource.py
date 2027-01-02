@@ -30,7 +30,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ValidationException":
-            raise capo_mediapackagev2.errors.validation_exception.ValidationException.from_json(
+            raise capo_mediapackagev2.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:

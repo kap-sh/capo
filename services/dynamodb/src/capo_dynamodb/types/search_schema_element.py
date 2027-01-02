@@ -19,20 +19,20 @@ class SearchSchemaElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchSchemaElement) -> dict:
+def _serialize_aws_json_1_0(value: SearchSchemaElement) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_dynamodb.types.search_schema_element_type
 
     out["SearchSchemaElementType"] = (
-        capo_dynamodb.types.search_schema_element_type.serialize_aws_json_1_0(
+        capo_dynamodb.types.search_schema_element_type._serialize_aws_json_1_0(
             value["search_schema_element_type"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SearchSchemaElement:
+def _deserialize_aws_json_1_0(data: dict) -> SearchSchemaElement:
     out: SearchSchemaElement = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> SearchSchemaElement:
         import capo_dynamodb.types.search_schema_element_type
 
         out["search_schema_element_type"] = (
-            capo_dynamodb.types.search_schema_element_type.deserialize_aws_json_1_0(
+            capo_dynamodb.types.search_schema_element_type._deserialize_aws_json_1_0(
                 data["SearchSchemaElementType"]
             )
         )

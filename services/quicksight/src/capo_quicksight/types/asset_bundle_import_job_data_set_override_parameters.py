@@ -21,7 +21,7 @@ class AssetBundleImportJobDataSetOverrideParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobDataSetOverrideParameters) -> dict:
+def _serialize_json(value: AssetBundleImportJobDataSetOverrideParameters) -> dict:
     out: dict = {}
     out["DataSetId"] = value["data_set_id"]
     if "name" in value:
@@ -30,14 +30,14 @@ def serialize_json(value: AssetBundleImportJobDataSetOverrideParameters) -> dict
         import capo_quicksight.types.data_set_refresh_properties
 
         out["DataSetRefreshProperties"] = (
-            capo_quicksight.types.data_set_refresh_properties.serialize_json(
+            capo_quicksight.types.data_set_refresh_properties._serialize_json(
                 value["data_set_refresh_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobDataSetOverrideParameters:
+def _deserialize_json(data: dict) -> AssetBundleImportJobDataSetOverrideParameters:
     out: AssetBundleImportJobDataSetOverrideParameters = {}  # type: ignore[typeddict-item]
     if data.get("DataSetId") is not None:
         out["data_set_id"] = data["DataSetId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobDataSetOverrideParameter
         import capo_quicksight.types.data_set_refresh_properties
 
         out["data_set_refresh_properties"] = (
-            capo_quicksight.types.data_set_refresh_properties.deserialize_json(
+            capo_quicksight.types.data_set_refresh_properties._deserialize_json(
                 data["DataSetRefreshProperties"]
             )
         )

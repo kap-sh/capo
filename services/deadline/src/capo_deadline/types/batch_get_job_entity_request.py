@@ -23,11 +23,11 @@ class BatchGetJobEntityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetJobEntityRequest) -> dict:
+def _serialize_json(value: BatchGetJobEntityRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.job_entity_identifiers
 
-    out["identifiers"] = capo_deadline.types.job_entity_identifiers.serialize_json(
+    out["identifiers"] = capo_deadline.types.job_entity_identifiers._serialize_json(
         value["identifiers"]
     )
     return out

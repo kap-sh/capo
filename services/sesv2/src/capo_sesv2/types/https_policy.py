@@ -11,9 +11,9 @@ HttpsPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpsPolicy) -> str:
+def _serialize_json(value: HttpsPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HttpsPolicy:
+def _deserialize_json(data: str) -> HttpsPolicy:
     return cast(HttpsPolicy, data)

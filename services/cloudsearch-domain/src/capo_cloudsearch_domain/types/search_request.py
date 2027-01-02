@@ -49,6 +49,6 @@ SearchRequest = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchRequest) -> dict:
+def _serialize_json(value: SearchRequest) -> dict:
     out: dict = {}
     return out

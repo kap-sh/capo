@@ -20,6 +20,6 @@ class ListControlDomainInsightsByAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListControlDomainInsightsByAssessmentRequest) -> dict:
+def _serialize_json(value: ListControlDomainInsightsByAssessmentRequest) -> dict:
     out: dict = {}
     return out

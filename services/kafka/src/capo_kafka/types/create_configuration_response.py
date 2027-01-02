@@ -29,21 +29,21 @@ class CreateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateConfigurationResponse:
     out: CreateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("latestRevision") is not None:
         import capo_kafka.types.configuration_revision
 
         out["latest_revision"] = (
-            capo_kafka.types.configuration_revision.deserialize_json(
+            capo_kafka.types.configuration_revision._deserialize_json(
                 data["latestRevision"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CreateConfigurationResponse:
     if data.get("state") is not None:
         import capo_kafka.types.configuration_state
 
-        out["state"] = capo_kafka.types.configuration_state.deserialize_json(
+        out["state"] = capo_kafka.types.configuration_state._deserialize_json(
             data["state"]
         )
     return out

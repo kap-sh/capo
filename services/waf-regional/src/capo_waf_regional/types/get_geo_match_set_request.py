@@ -14,7 +14,7 @@ class GetGeoMatchSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGeoMatchSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetGeoMatchSetRequest) -> dict:
     out: dict = {}
     out["GeoMatchSetId"] = value["geo_match_set_id"]
     return out

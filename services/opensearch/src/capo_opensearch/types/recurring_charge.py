@@ -17,7 +17,7 @@ class RecurringCharge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecurringCharge:
+def _deserialize_json(data: dict) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     if data.get("RecurringChargeAmount") is not None:
         out["recurring_charge_amount"] = float(data["RecurringChargeAmount"])

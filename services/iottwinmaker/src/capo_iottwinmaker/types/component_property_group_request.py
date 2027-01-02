@@ -22,14 +22,14 @@ class ComponentPropertyGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentPropertyGroupRequest) -> dict:
+def _serialize_json(value: ComponentPropertyGroupRequest) -> dict:
     out: dict = {}
     if "group_type" in value:
         out["groupType"] = value["group_type"]
     if "property_names" in value:
         import capo_iottwinmaker.types.property_names
 
-        out["propertyNames"] = capo_iottwinmaker.types.property_names.serialize_json(
+        out["propertyNames"] = capo_iottwinmaker.types.property_names._serialize_json(
             value["property_names"]
         )
     if "update_type" in value:

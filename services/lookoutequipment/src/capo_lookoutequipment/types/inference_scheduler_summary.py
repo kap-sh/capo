@@ -47,7 +47,7 @@ class InferenceSchedulerSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InferenceSchedulerSummary:
+def _deserialize_aws_json_1_0(data: dict) -> InferenceSchedulerSummary:
     out: InferenceSchedulerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ModelName") is not None:
         out["model_name"] = data["ModelName"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceSchedulerSummary:
         import capo_lookoutequipment.types.inference_scheduler_status
 
         out["status"] = (
-            capo_lookoutequipment.types.inference_scheduler_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_scheduler_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceSchedulerSummary:
         import capo_lookoutequipment.types.data_upload_frequency
 
         out["data_upload_frequency"] = (
-            capo_lookoutequipment.types.data_upload_frequency.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_upload_frequency._deserialize_aws_json_1_0(
                 data["DataUploadFrequency"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> InferenceSchedulerSummary:
         import capo_lookoutequipment.types.latest_inference_result
 
         out["latest_inference_result"] = (
-            capo_lookoutequipment.types.latest_inference_result.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.latest_inference_result._deserialize_aws_json_1_0(
                 data["LatestInferenceResult"]
             )
         )

@@ -20,7 +20,7 @@ class CloudwatchLogsAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudwatchLogsAction) -> dict:
+def _serialize_json(value: CloudwatchLogsAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["logGroupName"] = value["log_group_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: CloudwatchLogsAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CloudwatchLogsAction:
+def _deserialize_json(data: dict) -> CloudwatchLogsAction:
     out: CloudwatchLogsAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

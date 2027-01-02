@@ -6,5 +6,5 @@ BytesMeasure: TypeAlias = Literal["KILOBYTES",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BytesMeasure:
+def _deserialize_json(data: str) -> BytesMeasure:
     return cast(BytesMeasure, data)

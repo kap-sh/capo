@@ -17,14 +17,14 @@ class PromptMetadataEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptMetadataEntry) -> dict:
+def _serialize_json(value: PromptMetadataEntry) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> PromptMetadataEntry:
+def _deserialize_json(data: dict) -> PromptMetadataEntry:
     out: PromptMetadataEntry = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

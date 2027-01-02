@@ -21,13 +21,13 @@ class ListDataProtectionSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataProtectionSettingsResponse:
+def _deserialize_json(data: dict) -> ListDataProtectionSettingsResponse:
     out: ListDataProtectionSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataProtectionSettings") is not None:
         import capo_workspaces_web.types.data_protection_settings_list
 
         out["data_protection_settings"] = (
-            capo_workspaces_web.types.data_protection_settings_list.deserialize_json(
+            capo_workspaces_web.types.data_protection_settings_list._deserialize_json(
                 data["dataProtectionSettings"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListDataProtectionSettingsResponse:
     return out
 
 
-def redact_sensitive(value: ListDataProtectionSettingsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDataProtectionSettingsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_protection_settings" in value:
         import capo_workspaces_web.types.data_protection_settings_list
 
         out["data_protection_settings"] = (
-            capo_workspaces_web.types.data_protection_settings_list.redact_sensitive(
+            capo_workspaces_web.types.data_protection_settings_list._redact_sensitive(
                 value["data_protection_settings"]
             )
         )

@@ -17,14 +17,14 @@ class SaaSConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SaaSConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SaaSConfiguration) -> dict:
     out: dict = {}
     out["OrganizationName"] = value["organization_name"]
     out["HostUrl"] = value["host_url"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SaaSConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SaaSConfiguration:
     out: SaaSConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationName") is not None:
         out["organization_name"] = data["OrganizationName"]

@@ -14,23 +14,23 @@ class CacheBehavior(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CacheBehavior) -> dict:
+def _serialize_aws_json_1_1(value: CacheBehavior) -> dict:
     out: dict = {}
     if "behavior" in value:
         import capo_lightsail.types.behavior_enum
 
-        out["behavior"] = capo_lightsail.types.behavior_enum.serialize_aws_json_1_1(
+        out["behavior"] = capo_lightsail.types.behavior_enum._serialize_aws_json_1_1(
             value["behavior"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CacheBehavior:
+def _deserialize_aws_json_1_1(data: dict) -> CacheBehavior:
     out: CacheBehavior = {}  # type: ignore[typeddict-item]
     if data.get("behavior") is not None:
         import capo_lightsail.types.behavior_enum
 
-        out["behavior"] = capo_lightsail.types.behavior_enum.deserialize_aws_json_1_1(
+        out["behavior"] = capo_lightsail.types.behavior_enum._deserialize_aws_json_1_1(
             data["behavior"]
         )
     return out

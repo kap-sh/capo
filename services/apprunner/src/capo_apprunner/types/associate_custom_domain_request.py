@@ -22,7 +22,7 @@ class AssociateCustomDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociateCustomDomainRequest) -> dict:
+def _serialize_aws_json_1_0(value: AssociateCustomDomainRequest) -> dict:
     out: dict = {}
     out["ServiceArn"] = value["service_arn"]
     out["DomainName"] = value["domain_name"]

@@ -11,7 +11,7 @@ ColumnStatisticsErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ColumnStatisticsErrors:
+def _deserialize_aws_json_1_1(data: list) -> ColumnStatisticsErrors:
     import capo_glue.types.column_statistics_error
 
     out: ColumnStatisticsErrors = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ColumnStatisticsErrors:
         if item is None:
             continue
         out.append(
-            capo_glue.types.column_statistics_error.deserialize_aws_json_1_1(item)
+            capo_glue.types.column_statistics_error._deserialize_aws_json_1_1(item)
         )
     return out

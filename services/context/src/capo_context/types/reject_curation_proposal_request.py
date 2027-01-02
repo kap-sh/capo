@@ -27,7 +27,7 @@ class RejectCurationProposalRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RejectCurationProposalRequest) -> dict:
+def _serialize_cbor(value: RejectCurationProposalRequest) -> dict:
     out: dict = {}
     out["curationProposalId"] = value["curation_proposal_id"]
     out["agentContextId"] = value["agent_context_id"]

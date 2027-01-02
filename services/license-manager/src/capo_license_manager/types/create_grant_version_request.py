@@ -38,7 +38,7 @@ class CreateGrantVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGrantVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGrantVersionRequest) -> dict:
     out: dict = {}
     out["ClientToken"] = value["client_token"]
     out["GrantArn"] = value["grant_arn"]
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: CreateGrantVersionRequest) -> dict:
         import capo_license_manager.types.allowed_operation_list
 
         out["AllowedOperations"] = (
-            capo_license_manager.types.allowed_operation_list.serialize_aws_json_1_1(
+            capo_license_manager.types.allowed_operation_list._serialize_aws_json_1_1(
                 value["allowed_operations"]
             )
         )
     if "status" in value:
         import capo_license_manager.types.grant_status
 
-        out["Status"] = capo_license_manager.types.grant_status.serialize_aws_json_1_1(
+        out["Status"] = capo_license_manager.types.grant_status._serialize_aws_json_1_1(
             value["status"]
         )
     if "status_reason" in value:
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: CreateGrantVersionRequest) -> dict:
     if "options" in value:
         import capo_license_manager.types.options
 
-        out["Options"] = capo_license_manager.types.options.serialize_aws_json_1_1(
+        out["Options"] = capo_license_manager.types.options._serialize_aws_json_1_1(
             value["options"]
         )
     return out

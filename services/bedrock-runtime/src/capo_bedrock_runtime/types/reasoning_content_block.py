@@ -27,7 +27,7 @@ ReasoningContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReasoningContentBlock) -> dict:
+def _serialize_json(value: ReasoningContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReasoningContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: ReasoningContentBlock) -> dict:
         import capo_bedrock_runtime.types.reasoning_text_block
 
         return {
-            "reasoningText": capo_bedrock_runtime.types.reasoning_text_block.serialize_json(
+            "reasoningText": capo_bedrock_runtime.types.reasoning_text_block._serialize_json(
                 value["reasoningText"]
             )
         }
@@ -44,7 +44,7 @@ def serialize_json(value: ReasoningContentBlock) -> dict:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "redactedContent": capo_bedrock_runtime.types._prelude.blob.serialize_json(
+            "redactedContent": capo_bedrock_runtime.types._prelude.blob._serialize_json(
                 value["redactedContent"]
             )
         }
@@ -52,12 +52,12 @@ def serialize_json(value: ReasoningContentBlock) -> dict:
         raise SerializationError("ReasoningContentBlock: no variant present")
 
 
-def deserialize_json(data: dict) -> ReasoningContentBlock:
+def _deserialize_json(data: dict) -> ReasoningContentBlock:
     if data.get("reasoningText") is not None:
         import capo_bedrock_runtime.types.reasoning_text_block
 
         return {
-            "reasoningText": capo_bedrock_runtime.types.reasoning_text_block.deserialize_json(
+            "reasoningText": capo_bedrock_runtime.types.reasoning_text_block._deserialize_json(
                 data["reasoningText"]
             )
         }
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ReasoningContentBlock:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "redactedContent": capo_bedrock_runtime.types._prelude.blob.deserialize_json(
+            "redactedContent": capo_bedrock_runtime.types._prelude.blob._deserialize_json(
                 data["redactedContent"]
             )
         }

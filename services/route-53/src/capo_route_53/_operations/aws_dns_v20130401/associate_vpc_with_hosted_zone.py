@@ -54,35 +54,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ConflictingDomainExists":
-            raise capo_route_53.errors.conflicting_domain_exists.ConflictingDomainExists.from_xml(
+            raise capo_route_53.errors.conflicting_domain_exists.ConflictingDomainExists._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidVPCId":
-            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId.from_xml(
+            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId._from_xml(
                 error_el, message, response=response
             )
         case "LimitsExceeded":
-            raise capo_route_53.errors.limits_exceeded.LimitsExceeded.from_xml(
+            raise capo_route_53.errors.limits_exceeded.LimitsExceeded._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_route_53.errors.not_authorized_exception.NotAuthorizedException.from_xml(
+            raise capo_route_53.errors.not_authorized_exception.NotAuthorizedException._from_xml(
                 error_el, message, response=response
             )
         case "PriorRequestNotComplete":
-            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete.from_xml(
+            raise capo_route_53.errors.prior_request_not_complete.PriorRequestNotComplete._from_xml(
                 error_el, message, response=response
             )
         case "PublicZoneVPCAssociation":
-            raise capo_route_53.errors.public_zone_vpc_association.PublicZoneVPCAssociation.from_xml(
+            raise capo_route_53.errors.public_zone_vpc_association.PublicZoneVPCAssociation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -92,7 +92,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.associate_vpc_with_hosted_zone_response.AssociateVPCWithHostedZoneResponse:
-    out: capo_route_53.types.associate_vpc_with_hosted_zone_response.AssociateVPCWithHostedZoneResponse = capo_route_53.types.associate_vpc_with_hosted_zone_response.deserialize_xml(
+    out: capo_route_53.types.associate_vpc_with_hosted_zone_response.AssociateVPCWithHostedZoneResponse = capo_route_53.types.associate_vpc_with_hosted_zone_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -101,7 +101,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.associate_vpc_with_hosted_zone_response.AssociateVPCWithHostedZoneResponse:
-    out: capo_route_53.types.associate_vpc_with_hosted_zone_response.AssociateVPCWithHostedZoneResponse = capo_route_53.types.associate_vpc_with_hosted_zone_response.deserialize_xml(
+    out: capo_route_53.types.associate_vpc_with_hosted_zone_response.AssociateVPCWithHostedZoneResponse = capo_route_53.types.associate_vpc_with_hosted_zone_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -160,7 +160,7 @@ def build_request(
 
     root = Element("AssociateVPCWithHostedZoneRequest")
     if "vpc" in input_:
-        capo_route_53.types.vpc.serialize_xml(input_["vpc"], root, "VPC")
+        capo_route_53.types.vpc._serialize_xml(input_["vpc"], root, "VPC")
     if "comment" in input_:
         SubElement(root, "Comment").text = input_["comment"]
     body: bytes | None = tostring(root)

@@ -12,12 +12,12 @@ PropertyTableValue: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyTableValue:
+def _deserialize_json(data: dict) -> PropertyTableValue:
     out: PropertyTableValue = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_iottwinmaker.types.data_value
 
-        out[key] = capo_iottwinmaker.types.data_value.deserialize_json(value)
+        out[key] = capo_iottwinmaker.types.data_value._deserialize_json(value)
     return out

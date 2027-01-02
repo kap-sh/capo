@@ -11,7 +11,7 @@ RelationalDatabaseEventList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseEventList:
+def _deserialize_aws_json_1_1(data: list) -> RelationalDatabaseEventList:
     import capo_lightsail.types.relational_database_event
 
     out: RelationalDatabaseEventList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RelationalDatabaseEventList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.relational_database_event.deserialize_aws_json_1_1(
+            capo_lightsail.types.relational_database_event._deserialize_aws_json_1_1(
                 item
             )
         )

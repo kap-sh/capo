@@ -16,5 +16,5 @@ FieldValidationCode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> FieldValidationCode:
+def _deserialize_cbor(data: str) -> FieldValidationCode:
     return cast(FieldValidationCode, data)

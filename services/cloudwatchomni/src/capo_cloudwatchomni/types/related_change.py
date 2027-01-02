@@ -32,7 +32,7 @@ class RelatedChange(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RelatedChange:
+def _deserialize_cbor(data: dict) -> RelatedChange:
     out: RelatedChange = {}  # type: ignore[typeddict-item]
     if data.get("changeId") is not None:
         out["change_id"] = data["changeId"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> RelatedChange:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["changed_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["changedAt"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_cbor(data: dict) -> RelatedChange:
     if data.get("type") is not None:
         import capo_cloudwatchomni.types.related_change_type
 
-        out["type"] = capo_cloudwatchomni.types.related_change_type.deserialize_cbor(
+        out["type"] = capo_cloudwatchomni.types.related_change_type._deserialize_cbor(
             data["type"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> RelatedChange:
     if data.get("node") is not None:
         import capo_cloudwatchomni.types.observation_node
 
-        out["node"] = capo_cloudwatchomni.types.observation_node.deserialize_cbor(
+        out["node"] = capo_cloudwatchomni.types.observation_node._deserialize_cbor(
             data["node"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_cbor(data: dict) -> RelatedChange:
     return out
 
 
-def redact_sensitive(value: RelatedChange) -> dict[str, Any]:
+def _redact_sensitive(value: RelatedChange) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "summary" in value:
         out["summary"] = "*** Sensitive Data Redacted ***"

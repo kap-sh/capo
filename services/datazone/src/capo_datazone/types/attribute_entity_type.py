@@ -9,5 +9,5 @@ AttributeEntityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeEntityType) -> str:
+def _serialize_json(value: AttributeEntityType) -> str:
     return value

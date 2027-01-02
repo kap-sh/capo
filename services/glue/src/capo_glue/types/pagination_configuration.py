@@ -21,13 +21,13 @@ class PaginationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PaginationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PaginationConfiguration) -> dict:
     out: dict = {}
     if "cursor_configuration" in value:
         import capo_glue.types.cursor_configuration
 
         out["CursorConfiguration"] = (
-            capo_glue.types.cursor_configuration.serialize_aws_json_1_1(
+            capo_glue.types.cursor_configuration._serialize_aws_json_1_1(
                 value["cursor_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: PaginationConfiguration) -> dict:
         import capo_glue.types.offset_configuration
 
         out["OffsetConfiguration"] = (
-            capo_glue.types.offset_configuration.serialize_aws_json_1_1(
+            capo_glue.types.offset_configuration._serialize_aws_json_1_1(
                 value["offset_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PaginationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> PaginationConfiguration:
     out: PaginationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CursorConfiguration") is not None:
         import capo_glue.types.cursor_configuration
 
         out["cursor_configuration"] = (
-            capo_glue.types.cursor_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.cursor_configuration._deserialize_aws_json_1_1(
                 data["CursorConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> PaginationConfiguration:
         import capo_glue.types.offset_configuration
 
         out["offset_configuration"] = (
-            capo_glue.types.offset_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.offset_configuration._deserialize_aws_json_1_1(
                 data["OffsetConfiguration"]
             )
         )

@@ -7,5 +7,5 @@ ConfigurationSetFilterKey: TypeAlias = Literal["CONFIGURATION_SET_NAME_CONTAINS"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationSetFilterKey) -> str:
+def _serialize_json(value: ConfigurationSetFilterKey) -> str:
     return value

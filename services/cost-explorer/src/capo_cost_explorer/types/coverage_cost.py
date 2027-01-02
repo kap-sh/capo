@@ -14,7 +14,7 @@ class CoverageCost(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CoverageCost:
+def _deserialize_aws_json_1_1(data: dict) -> CoverageCost:
     out: CoverageCost = {}  # type: ignore[typeddict-item]
     if data.get("OnDemandCost") is not None:
         out["on_demand_cost"] = data["OnDemandCost"]

@@ -21,7 +21,7 @@ class DeleteSyslogConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteSyslogConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteSyslogConfigurationRequest) -> dict:
     out: dict = {}
     out["logGroupIdentifier"] = value["log_group_identifier"]
     if "vpc_endpoint_id" in value:

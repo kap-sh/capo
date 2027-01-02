@@ -24,13 +24,13 @@ class ClusterAutoScalingConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterAutoScalingConfigOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterAutoScalingConfigOutput:
     out: ClusterAutoScalingConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_sagemaker.types.cluster_auto_scaling_mode
 
         out["mode"] = (
-            capo_sagemaker.types.cluster_auto_scaling_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_scaling_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterAutoScalingConfigOutput:
         import capo_sagemaker.types.cluster_auto_scaler_type
 
         out["auto_scaler_type"] = (
-            capo_sagemaker.types.cluster_auto_scaler_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_scaler_type._deserialize_aws_json_1_1(
                 data["AutoScalerType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterAutoScalingConfigOutput:
         import capo_sagemaker.types.cluster_auto_scaling_status
 
         out["status"] = (
-            capo_sagemaker.types.cluster_auto_scaling_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_auto_scaling_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

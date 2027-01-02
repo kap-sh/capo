@@ -14,10 +14,10 @@ class DataStorage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataStorage:
+def _deserialize_json(data: dict) -> DataStorage:
     out: DataStorage = {}  # type: ignore[typeddict-item]
     if data.get("CwLog") is not None:
         import capo_rum.types.cw_log
 
-        out["cw_log"] = capo_rum.types.cw_log.deserialize_json(data["CwLog"])
+        out["cw_log"] = capo_rum.types.cw_log._deserialize_json(data["CwLog"])
     return out

@@ -17,18 +17,18 @@ class UpdateSolNetworkInstanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSolNetworkInstanceOutput:
+def _deserialize_json(data: dict) -> UpdateSolNetworkInstanceOutput:
     out: UpdateSolNetworkInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("nsLcmOpOccId") is not None:
         out["ns_lcm_op_occ_id"] = data["nsLcmOpOccId"]
     if data.get("tags") is not None:
         import capo_tnb.types.tag_map
 
-        out["tags"] = capo_tnb.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_tnb.types.tag_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: UpdateSolNetworkInstanceOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSolNetworkInstanceOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

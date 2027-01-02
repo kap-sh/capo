@@ -34,11 +34,11 @@ class SourceFlowConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceFlowConfig) -> dict:
+def _serialize_json(value: SourceFlowConfig) -> dict:
     out: dict = {}
     import capo_appflow.types.connector_type
 
-    out["connectorType"] = capo_appflow.types.connector_type.serialize_json(
+    out["connectorType"] = capo_appflow.types.connector_type._serialize_json(
         value["connector_type"]
     )
     if "api_version" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: SourceFlowConfig) -> dict:
     import capo_appflow.types.source_connector_properties
 
     out["sourceConnectorProperties"] = (
-        capo_appflow.types.source_connector_properties.serialize_json(
+        capo_appflow.types.source_connector_properties._serialize_json(
             value["source_connector_properties"]
         )
     )
@@ -56,19 +56,19 @@ def serialize_json(value: SourceFlowConfig) -> dict:
         import capo_appflow.types.incremental_pull_config
 
         out["incrementalPullConfig"] = (
-            capo_appflow.types.incremental_pull_config.serialize_json(
+            capo_appflow.types.incremental_pull_config._serialize_json(
                 value["incremental_pull_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceFlowConfig:
+def _deserialize_json(data: dict) -> SourceFlowConfig:
     out: SourceFlowConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectorType") is not None:
         import capo_appflow.types.connector_type
 
-        out["connector_type"] = capo_appflow.types.connector_type.deserialize_json(
+        out["connector_type"] = capo_appflow.types.connector_type._deserialize_json(
             data["connectorType"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> SourceFlowConfig:
         import capo_appflow.types.source_connector_properties
 
         out["source_connector_properties"] = (
-            capo_appflow.types.source_connector_properties.deserialize_json(
+            capo_appflow.types.source_connector_properties._deserialize_json(
                 data["sourceConnectorProperties"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> SourceFlowConfig:
         import capo_appflow.types.incremental_pull_config
 
         out["incremental_pull_config"] = (
-            capo_appflow.types.incremental_pull_config.deserialize_json(
+            capo_appflow.types.incremental_pull_config._deserialize_json(
                 data["incrementalPullConfig"]
             )
         )

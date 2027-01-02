@@ -14,13 +14,13 @@ class AdditionalRecipient(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AdditionalRecipient) -> dict:
+def _serialize_aws_json_1_0(value: AdditionalRecipient) -> dict:
     out: dict = {}
     out["email"] = value["email"]
     return out
 
 
-def redact_sensitive(value: AdditionalRecipient) -> dict[str, Any]:
+def _redact_sensitive(value: AdditionalRecipient) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

@@ -9,7 +9,7 @@ S3ObjectTagList: TypeAlias = list["capo_ec2.types.s3_object_tag.S3ObjectTag"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: S3ObjectTagList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -17,4 +17,4 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.s3_object_tag
 
-        capo_ec2.types.s3_object_tag.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
+        capo_ec2.types.s3_object_tag._serialize_ec2_query(item, pairs, f"{prefix}.{n}")

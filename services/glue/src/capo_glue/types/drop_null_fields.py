@@ -25,30 +25,30 @@ class DropNullFields(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DropNullFields) -> dict:
+def _serialize_aws_json_1_1(value: DropNullFields) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     if "null_check_box_list" in value:
         import capo_glue.types.null_check_box_list
 
         out["NullCheckBoxList"] = (
-            capo_glue.types.null_check_box_list.serialize_aws_json_1_1(
+            capo_glue.types.null_check_box_list._serialize_aws_json_1_1(
                 value["null_check_box_list"]
             )
         )
     if "null_text_list" in value:
         import capo_glue.types.null_value_fields
 
-        out["NullTextList"] = capo_glue.types.null_value_fields.serialize_aws_json_1_1(
+        out["NullTextList"] = capo_glue.types.null_value_fields._serialize_aws_json_1_1(
             value["null_text_list"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DropNullFields:
+def _deserialize_aws_json_1_1(data: dict) -> DropNullFields:
     out: DropNullFields = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> DropNullFields:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> DropNullFields:
         import capo_glue.types.null_check_box_list
 
         out["null_check_box_list"] = (
-            capo_glue.types.null_check_box_list.deserialize_aws_json_1_1(
+            capo_glue.types.null_check_box_list._deserialize_aws_json_1_1(
                 data["NullCheckBoxList"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DropNullFields:
         import capo_glue.types.null_value_fields
 
         out["null_text_list"] = (
-            capo_glue.types.null_value_fields.deserialize_aws_json_1_1(
+            capo_glue.types.null_value_fields._deserialize_aws_json_1_1(
                 data["NullTextList"]
             )
         )

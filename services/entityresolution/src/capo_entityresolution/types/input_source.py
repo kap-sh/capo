@@ -19,7 +19,7 @@ class InputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSource) -> dict:
+def _serialize_json(value: InputSource) -> dict:
     out: dict = {}
     out["inputSourceARN"] = value["input_source_arn"]
     out["schemaName"] = value["schema_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: InputSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputSource:
+def _deserialize_json(data: dict) -> InputSource:
     out: InputSource = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceARN") is not None:
         out["input_source_arn"] = data["inputSourceARN"]

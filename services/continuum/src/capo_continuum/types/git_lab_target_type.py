@@ -10,9 +10,9 @@ GitLabTargetType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabTargetType) -> str:
+def _serialize_json(value: GitLabTargetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GitLabTargetType:
+def _deserialize_json(data: str) -> GitLabTargetType:
     return cast(GitLabTargetType, data)

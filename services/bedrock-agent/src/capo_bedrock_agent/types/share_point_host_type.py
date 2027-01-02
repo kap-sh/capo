@@ -6,9 +6,9 @@ SharePointHostType: TypeAlias = Literal["ONLINE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharePointHostType) -> str:
+def _serialize_json(value: SharePointHostType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SharePointHostType:
+def _deserialize_json(data: str) -> SharePointHostType:
     return cast(SharePointHostType, data)

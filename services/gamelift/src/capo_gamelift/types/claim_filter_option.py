@@ -16,13 +16,13 @@ class ClaimFilterOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClaimFilterOption) -> dict:
+def _serialize_aws_json_1_1(value: ClaimFilterOption) -> dict:
     out: dict = {}
     if "instance_statuses" in value:
         import capo_gamelift.types.filter_instance_statuses
 
         out["InstanceStatuses"] = (
-            capo_gamelift.types.filter_instance_statuses.serialize_aws_json_1_1(
+            capo_gamelift.types.filter_instance_statuses._serialize_aws_json_1_1(
                 value["instance_statuses"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: ClaimFilterOption) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClaimFilterOption) -> dict:
+def _serialize_cbor(value: ClaimFilterOption) -> dict:
     out: dict = {}
     if "instance_statuses" in value:
         import capo_gamelift.types.filter_instance_statuses
 
         out["InstanceStatuses"] = (
-            capo_gamelift.types.filter_instance_statuses.serialize_cbor(
+            capo_gamelift.types.filter_instance_statuses._serialize_cbor(
                 value["instance_statuses"]
             )
         )

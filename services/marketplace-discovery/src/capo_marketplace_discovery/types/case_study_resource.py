@@ -23,13 +23,13 @@ class CaseStudyResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CaseStudyResource:
+def _deserialize_json(data: dict) -> CaseStudyResource:
     out: CaseStudyResource = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:
         import capo_marketplace_discovery.types.resource_content_type
 
         out["content_type"] = (
-            capo_marketplace_discovery.types.resource_content_type.deserialize_json(
+            capo_marketplace_discovery.types.resource_content_type._deserialize_json(
                 data["contentType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> CaseStudyResource:
         import capo_marketplace_discovery.types.case_study_resource_type
 
         out["resource_type"] = (
-            capo_marketplace_discovery.types.case_study_resource_type.deserialize_json(
+            capo_marketplace_discovery.types.case_study_resource_type._deserialize_json(
                 data["resourceType"]
             )
         )

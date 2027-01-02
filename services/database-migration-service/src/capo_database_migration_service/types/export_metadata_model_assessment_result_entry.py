@@ -16,7 +16,7 @@ class ExportMetadataModelAssessmentResultEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExportMetadataModelAssessmentResultEntry:
+def _deserialize_aws_json_1_1(data: dict) -> ExportMetadataModelAssessmentResultEntry:
     out: ExportMetadataModelAssessmentResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("S3ObjectKey") is not None:
         out["s3_object_key"] = data["S3ObjectKey"]

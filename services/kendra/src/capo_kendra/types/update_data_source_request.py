@@ -47,7 +47,7 @@ class UpdateDataSourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDataSourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDataSourceRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: UpdateDataSourceRequest) -> dict:
         import capo_kendra.types.data_source_configuration
 
         out["Configuration"] = (
-            capo_kendra.types.data_source_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: UpdateDataSourceRequest) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: UpdateDataSourceRequest) -> dict:
         import capo_kendra.types.custom_document_enrichment_configuration
 
         out["CustomDocumentEnrichmentConfiguration"] = (
-            capo_kendra.types.custom_document_enrichment_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.custom_document_enrichment_configuration._serialize_aws_json_1_1(
                 value["custom_document_enrichment_configuration"]
             )
         )

@@ -30,13 +30,13 @@ class GroupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GroupConfiguration:
+def _deserialize_json(data: dict) -> GroupConfiguration:
     out: GroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_resource_groups.types.group_configuration_list
 
         out["configuration"] = (
-            capo_resource_groups.types.group_configuration_list.deserialize_json(
+            capo_resource_groups.types.group_configuration_list._deserialize_json(
                 data["Configuration"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> GroupConfiguration:
         import capo_resource_groups.types.group_configuration_list
 
         out["proposed_configuration"] = (
-            capo_resource_groups.types.group_configuration_list.deserialize_json(
+            capo_resource_groups.types.group_configuration_list._deserialize_json(
                 data["ProposedConfiguration"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GroupConfiguration:
         import capo_resource_groups.types.group_configuration_status
 
         out["status"] = (
-            capo_resource_groups.types.group_configuration_status.deserialize_json(
+            capo_resource_groups.types.group_configuration_status._deserialize_json(
                 data["Status"]
             )
         )

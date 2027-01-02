@@ -21,13 +21,13 @@ class MediaResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MediaResource:
+def _deserialize_json(data: dict) -> MediaResource:
     out: MediaResource = {}  # type: ignore[typeddict-item]
     if data.get("destinations") is not None:
         import capo_medialive.types.__list_of_media_resource_neighbor
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_media_resource_neighbor.deserialize_json(
+            capo_medialive.types.__list_of_media_resource_neighbor._deserialize_json(
                 data["destinations"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> MediaResource:
         import capo_medialive.types.__list_of_media_resource_neighbor
 
         out["sources"] = (
-            capo_medialive.types.__list_of_media_resource_neighbor.deserialize_json(
+            capo_medialive.types.__list_of_media_resource_neighbor._deserialize_json(
                 data["sources"]
             )
         )

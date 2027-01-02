@@ -22,7 +22,7 @@ class InvalidClientMetadataException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidClientMetadataException_:
+def _deserialize_json(data: dict) -> InvalidClientMetadataException_:
     out: InvalidClientMetadataException_ = {}  # type: ignore[typeddict-item]
     if data.get("error") is not None:
         out["error"] = data["error"]
@@ -54,7 +54,7 @@ class InvalidClientMetadataException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidClientMetadataException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

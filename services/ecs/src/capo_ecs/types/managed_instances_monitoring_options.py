@@ -9,9 +9,9 @@ ManagedInstancesMonitoringOptions: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedInstancesMonitoringOptions) -> str:
+def _serialize_aws_json_1_1(value: ManagedInstancesMonitoringOptions) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ManagedInstancesMonitoringOptions:
+def _deserialize_aws_json_1_1(data: str) -> ManagedInstancesMonitoringOptions:
     return cast(ManagedInstancesMonitoringOptions, data)

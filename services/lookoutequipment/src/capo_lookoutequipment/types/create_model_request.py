@@ -71,7 +71,7 @@ class CreateModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     out["DatasetName"] = value["dataset_name"]
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.dataset_schema
 
         out["DatasetSchema"] = (
-            capo_lookoutequipment.types.dataset_schema.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.dataset_schema._serialize_aws_json_1_0(
                 value["dataset_schema"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.labels_input_configuration
 
         out["LabelsInputConfiguration"] = (
-            capo_lookoutequipment.types.labels_input_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.labels_input_configuration._serialize_aws_json_1_0(
                 value["labels_input_configuration"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["TrainingDataStartTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["training_data_start_time"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["TrainingDataEndTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["training_data_end_time"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["EvaluationDataStartTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["evaluation_data_start_time"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.timestamp
 
         out["EvaluationDataEndTime"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["evaluation_data_end_time"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.data_pre_processing_configuration
 
         out["DataPreProcessingConfiguration"] = (
-            capo_lookoutequipment.types.data_pre_processing_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_pre_processing_configuration._serialize_aws_json_1_0(
                 value["data_pre_processing_configuration"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
     if "tags" in value:
         import capo_lookoutequipment.types.tag_list
 
-        out["Tags"] = capo_lookoutequipment.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_lookoutequipment.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "off_condition" in value:
@@ -148,7 +148,7 @@ def serialize_aws_json_1_0(value: CreateModelRequest) -> dict:
         import capo_lookoutequipment.types.model_diagnostics_output_configuration
 
         out["ModelDiagnosticsOutputConfiguration"] = (
-            capo_lookoutequipment.types.model_diagnostics_output_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_diagnostics_output_configuration._serialize_aws_json_1_0(
                 value["model_diagnostics_output_configuration"]
             )
         )

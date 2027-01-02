@@ -17,13 +17,13 @@ class UpdateQueueRecordsVisibilityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateQueueRecordsVisibilityInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateQueueRecordsVisibilityInput) -> dict:
     out: dict = {}
     out["QueueARN"] = value["queue_arn"]
     import capo_kinesis.types.update_queue_records_visibility_request_entry_list
 
     out["Entries"] = (
-        capo_kinesis.types.update_queue_records_visibility_request_entry_list.serialize_aws_json_1_1(
+        capo_kinesis.types.update_queue_records_visibility_request_entry_list._serialize_aws_json_1_1(
             value["entries"]
         )
     )

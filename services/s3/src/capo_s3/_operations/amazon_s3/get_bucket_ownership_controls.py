@@ -46,7 +46,7 @@ def handle_response(
     payload = response.read()
     out: capo_s3.types.get_bucket_ownership_controls_output.GetBucketOwnershipControlsOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["ownership_controls"] = capo_s3.types.ownership_controls.deserialize_xml(
+        out["ownership_controls"] = capo_s3.types.ownership_controls._deserialize_xml(
             fromstring(payload)
         )
     return out
@@ -60,7 +60,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_s3.types.get_bucket_ownership_controls_output.GetBucketOwnershipControlsOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["ownership_controls"] = capo_s3.types.ownership_controls.deserialize_xml(
+        out["ownership_controls"] = capo_s3.types.ownership_controls._deserialize_xml(
             fromstring(payload)
         )
     return out

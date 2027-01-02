@@ -27,7 +27,7 @@ class AwsSqsQueueDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSqsQueueDetails) -> dict:
+def _serialize_json(value: AwsSqsQueueDetails) -> dict:
     out: dict = {}
     if "kms_data_key_reuse_period_seconds" in value:
         out["KmsDataKeyReusePeriodSeconds"] = value["kms_data_key_reuse_period_seconds"]
@@ -40,7 +40,7 @@ def serialize_json(value: AwsSqsQueueDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsSqsQueueDetails:
+def _deserialize_json(data: dict) -> AwsSqsQueueDetails:
     out: AwsSqsQueueDetails = {}  # type: ignore[typeddict-item]
     if data.get("KmsDataKeyReusePeriodSeconds") is not None:
         out["kms_data_key_reuse_period_seconds"] = data["KmsDataKeyReusePeriodSeconds"]

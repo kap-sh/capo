@@ -19,7 +19,7 @@ class GenerateServiceLastAccessedDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GenerateServiceLastAccessedDetailsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -29,6 +29,6 @@ def serialize_query(
     if "granularity" in value:
         import capo_iam.types.access_advisor_usage_granularity_type
 
-        capo_iam.types.access_advisor_usage_granularity_type.serialize_query(
+        capo_iam.types.access_advisor_usage_granularity_type._serialize_query(
             value["granularity"], pairs, f"{key_prefix}Granularity"
         )

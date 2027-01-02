@@ -14,7 +14,7 @@ class CancelImportTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelImportTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelImportTaskRequest) -> dict:
     out: dict = {}
     out["importId"] = value["import_id"]
     return out

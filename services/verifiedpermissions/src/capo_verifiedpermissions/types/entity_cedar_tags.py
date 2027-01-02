@@ -11,21 +11,23 @@ EntityCedarTags: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: EntityCedarTags) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: EntityCedarTags) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_verifiedpermissions.types.cedar_tag_value
 
         out[key] = (
-            capo_verifiedpermissions.types.cedar_tag_value.serialize_aws_json_1_0(value)
+            capo_verifiedpermissions.types.cedar_tag_value._serialize_aws_json_1_0(
+                value
+            )
         )
     return out
 
 
-def redact_sensitive(value: EntityCedarTags) -> dict[str, Any]:
+def _redact_sensitive(value: EntityCedarTags) -> dict[str, Any]:
     import capo_verifiedpermissions.types.cedar_tag_value
 
     return {
-        key: capo_verifiedpermissions.types.cedar_tag_value.redact_sensitive(item)
+        key: capo_verifiedpermissions.types.cedar_tag_value._redact_sensitive(item)
         for key, item in value.items()
     }

@@ -25,7 +25,7 @@ class DescribeVaultOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeVaultOutput:
+def _deserialize_json(data: dict) -> DescribeVaultOutput:
     out: DescribeVaultOutput = {}  # type: ignore[typeddict-item]
     if data.get("VaultARN") is not None:
         out["vault_arn"] = data["VaultARN"]

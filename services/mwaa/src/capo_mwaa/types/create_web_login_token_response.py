@@ -23,7 +23,7 @@ class CreateWebLoginTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWebLoginTokenResponse:
+def _deserialize_json(data: dict) -> CreateWebLoginTokenResponse:
     out: CreateWebLoginTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("WebToken") is not None:
         out["web_token"] = data["WebToken"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> CreateWebLoginTokenResponse:
     return out
 
 
-def redact_sensitive(value: CreateWebLoginTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWebLoginTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "web_token" in value:
         out["web_token"] = "*** Sensitive Data Redacted ***"

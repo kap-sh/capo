@@ -24,7 +24,7 @@ class DeleteInventoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteInventoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteInventoryResult:
     out: DeleteInventoryResult = {}  # type: ignore[typeddict-item]
     if data.get("DeletionId") is not None:
         out["deletion_id"] = data["DeletionId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteInventoryResult:
         import capo_ssm.types.inventory_deletion_summary
 
         out["deletion_summary"] = (
-            capo_ssm.types.inventory_deletion_summary.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_deletion_summary._deserialize_aws_json_1_1(
                 data["DeletionSummary"]
             )
         )

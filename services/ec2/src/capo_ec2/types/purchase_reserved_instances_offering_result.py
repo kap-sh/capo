@@ -16,7 +16,7 @@ class PurchaseReservedInstancesOfferingResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PurchaseReservedInstancesOfferingResult:
+def _deserialize_ec2_query(el: Element) -> PurchaseReservedInstancesOfferingResult:
     out: PurchaseReservedInstancesOfferingResult = {}  # type: ignore[typeddict-item]
     child_reserved_instances_id = el.find("reservedInstancesId")
     if child_reserved_instances_id is not None:

@@ -18,13 +18,13 @@ class UpdateApnsChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateApnsChannelRequest) -> dict:
+def _serialize_json(value: UpdateApnsChannelRequest) -> dict:
     out: dict = {}
     if "apns_channel_request" in value:
         import capo_pinpoint.types.apns_channel_request
 
         out["APNSChannelRequest"] = (
-            capo_pinpoint.types.apns_channel_request.serialize_json(
+            capo_pinpoint.types.apns_channel_request._serialize_json(
                 value["apns_channel_request"]
             )
         )

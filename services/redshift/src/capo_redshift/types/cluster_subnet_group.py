@@ -33,7 +33,7 @@ class ClusterSubnetGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSubnetGroup:
+def _deserialize_query(el: Element) -> ClusterSubnetGroup:
     out: ClusterSubnetGroup = {}  # type: ignore[typeddict-item]
     child_cluster_subnet_group_name = el.find("ClusterSubnetGroupName")
     if child_cluster_subnet_group_name is not None:
@@ -53,20 +53,20 @@ def deserialize_query(el: Element) -> ClusterSubnetGroup:
     if child_subnets is not None:
         import capo_redshift.types.subnet_list
 
-        out["subnets"] = capo_redshift.types.subnet_list.deserialize_query(
+        out["subnets"] = capo_redshift.types.subnet_list._deserialize_query(
             child_subnets
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     child_supported_cluster_ip_address_types = el.find("SupportedClusterIpAddressTypes")
     if child_supported_cluster_ip_address_types is not None:
         import capo_redshift.types.value_string_list
 
         out["supported_cluster_ip_address_types"] = (
-            capo_redshift.types.value_string_list.deserialize_query(
+            capo_redshift.types.value_string_list._deserialize_query(
                 child_supported_cluster_ip_address_types
             )
         )

@@ -12,7 +12,7 @@ IntegrationAdditionalEncryptionContextMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     input_to_serialize: IntegrationAdditionalEncryptionContextMap,
 ) -> dict:
     out: dict = {}
@@ -21,7 +21,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IntegrationAdditionalEncryptionContextMap:
+def _deserialize_aws_json_1_1(data: dict) -> IntegrationAdditionalEncryptionContextMap:
     out: IntegrationAdditionalEncryptionContextMap = {}
     for key, value in data.items():
         if value is None:

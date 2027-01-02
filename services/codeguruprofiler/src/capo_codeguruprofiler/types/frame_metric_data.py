@@ -11,7 +11,7 @@ FrameMetricData: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FrameMetricData:
+def _deserialize_json(data: list) -> FrameMetricData:
     import capo_codeguruprofiler.types.frame_metric_datum
 
     out: FrameMetricData = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FrameMetricData:
         if item is None:
             continue
         out.append(
-            capo_codeguruprofiler.types.frame_metric_datum.deserialize_json(item)
+            capo_codeguruprofiler.types.frame_metric_datum._deserialize_json(item)
         )
     return out

@@ -26,7 +26,7 @@ class DictionarySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DictionarySummary:
+def _deserialize_json(data: dict) -> DictionarySummary:
     out: DictionarySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DictionarySummary:
         import capo_elementalinference.types.dictionary_language
 
         out["language"] = (
-            capo_elementalinference.types.dictionary_language.deserialize_json(
+            capo_elementalinference.types.dictionary_language._deserialize_json(
                 data["language"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> DictionarySummary:
         import capo_elementalinference.types.dictionary_status
 
         out["status"] = (
-            capo_elementalinference.types.dictionary_status.deserialize_json(
+            capo_elementalinference.types.dictionary_status._deserialize_json(
                 data["status"]
             )
         )

@@ -18,7 +18,7 @@ class SloReportBurnRate(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SloReportBurnRate:
+def _deserialize_cbor(data: dict) -> SloReportBurnRate:
     out: SloReportBurnRate = {}  # type: ignore[typeddict-item]
     if data.get("windowMinutes") is not None:
         out["window_minutes"] = data["windowMinutes"]
@@ -30,7 +30,7 @@ def deserialize_cbor(data: dict) -> SloReportBurnRate:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["estimated_exhaustion_time"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["estimatedExhaustionTime"]
             )
         )

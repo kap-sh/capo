@@ -9,9 +9,9 @@ RStudioServerProAccessStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RStudioServerProAccessStatus) -> str:
+def _serialize_aws_json_1_1(value: RStudioServerProAccessStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> RStudioServerProAccessStatus:
+def _deserialize_aws_json_1_1(data: str) -> RStudioServerProAccessStatus:
     return cast(RStudioServerProAccessStatus, data)

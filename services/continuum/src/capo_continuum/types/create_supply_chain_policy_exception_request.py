@@ -22,19 +22,19 @@ class CreateSupplyChainPolicyExceptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSupplyChainPolicyExceptionRequest) -> dict:
+def _serialize_json(value: CreateSupplyChainPolicyExceptionRequest) -> dict:
     out: dict = {}
     import capo_continuum.types.supply_chain_policy_exception
 
     out["exception"] = (
-        capo_continuum.types.supply_chain_policy_exception.serialize_json(
+        capo_continuum.types.supply_chain_policy_exception._serialize_json(
             value["exception"]
         )
     )
     if "tags" in value:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_continuum.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

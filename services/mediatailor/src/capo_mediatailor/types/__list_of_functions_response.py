@@ -9,12 +9,12 @@ __listOfFunctionsResponse: TypeAlias = list["capo_mediatailor.types.function.Fun
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfFunctionsResponse:
+def _deserialize_json(data: list) -> __listOfFunctionsResponse:
     import capo_mediatailor.types.function
 
     out: __listOfFunctionsResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.function.deserialize_json(item))
+        out.append(capo_mediatailor.types.function._deserialize_json(item))
     return out

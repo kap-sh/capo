@@ -11,19 +11,19 @@ AddressList: TypeAlias = list["capo_ec2.types.address.Address"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AddressList:
+def _deserialize_ec2_query(el: Element) -> AddressList:
     import capo_ec2.types.address
 
     out: AddressList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.address.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.address._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AddressList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AddressList:
     import capo_ec2.types.address
 
     out: AddressList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.address.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.address._deserialize_ec2_query(child))
     return out

@@ -58,7 +58,7 @@ class GetResourceSnapshotResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotResponse:
     out: GetResourceSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_at"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotResponse:
         import capo_partnercentral_selling.types.resource_type
 
         out["resource_type"] = (
-            capo_partnercentral_selling.types.resource_type.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_type._deserialize_aws_json_1_0(
                 data["ResourceType"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotResponse:
         import capo_partnercentral_selling.types.resource_snapshot_payload
 
         out["payload"] = (
-            capo_partnercentral_selling.types.resource_snapshot_payload.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.resource_snapshot_payload._deserialize_aws_json_1_0(
                 data["Payload"]
             )
         )
@@ -104,14 +104,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetResourceSnapshotResponse:
         import capo_partnercentral_selling.types.aws_account_id_or_alias_list
 
         out["target_member_accounts"] = (
-            capo_partnercentral_selling.types.aws_account_id_or_alias_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_account_id_or_alias_list._deserialize_aws_json_1_0(
                 data["TargetMemberAccounts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetResourceSnapshotResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourceSnapshotResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "created_by" in value:
         out["created_by"] = "*** Sensitive Data Redacted ***"
@@ -119,7 +119,7 @@ def redact_sensitive(value: GetResourceSnapshotResponse) -> dict[str, Any]:
         import capo_partnercentral_selling.types.resource_snapshot_payload
 
         out["payload"] = (
-            capo_partnercentral_selling.types.resource_snapshot_payload.redact_sensitive(
+            capo_partnercentral_selling.types.resource_snapshot_payload._redact_sensitive(
                 value["payload"]
             )
         )
@@ -127,7 +127,7 @@ def redact_sensitive(value: GetResourceSnapshotResponse) -> dict[str, Any]:
         import capo_partnercentral_selling.types.aws_account_id_or_alias_list
 
         out["target_member_accounts"] = (
-            capo_partnercentral_selling.types.aws_account_id_or_alias_list.redact_sensitive(
+            capo_partnercentral_selling.types.aws_account_id_or_alias_list._redact_sensitive(
                 value["target_member_accounts"]
             )
         )

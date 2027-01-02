@@ -14,13 +14,13 @@ class OrganizationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OrganizationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OrganizationConfiguration) -> dict:
     out: dict = {}
     out["EnableIntegration"] = value.get("enable_integration", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OrganizationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationConfiguration:
     out: OrganizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EnableIntegration") is not None:
         out["enable_integration"] = data["EnableIntegration"]

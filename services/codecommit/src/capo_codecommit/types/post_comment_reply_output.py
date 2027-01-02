@@ -14,12 +14,12 @@ class PostCommentReplyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PostCommentReplyOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PostCommentReplyOutput:
     out: PostCommentReplyOutput = {}  # type: ignore[typeddict-item]
     if data.get("comment") is not None:
         import capo_codecommit.types.comment
 
-        out["comment"] = capo_codecommit.types.comment.deserialize_aws_json_1_1(
+        out["comment"] = capo_codecommit.types.comment._deserialize_aws_json_1_1(
             data["comment"]
         )
     return out

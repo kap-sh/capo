@@ -15,9 +15,9 @@ CurationProposalStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CurationProposalStatus) -> str:
+def _serialize_cbor(value: CurationProposalStatus) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> CurationProposalStatus:
+def _deserialize_cbor(data: str) -> CurationProposalStatus:
     return cast(CurationProposalStatus, data)

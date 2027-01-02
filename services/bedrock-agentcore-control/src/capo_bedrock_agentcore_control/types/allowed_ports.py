@@ -11,18 +11,18 @@ AllowedPorts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedPorts) -> list:
+def _serialize_json(value: AllowedPorts) -> list:
     import capo_bedrock_agentcore_control.types.allowed_port
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.allowed_port.serialize_json(item)
+            capo_bedrock_agentcore_control.types.allowed_port._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AllowedPorts:
+def _deserialize_json(data: list) -> AllowedPorts:
     import capo_bedrock_agentcore_control.types.allowed_port
 
     out: AllowedPorts = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AllowedPorts:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.allowed_port.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.allowed_port._deserialize_json(item)
         )
     return out

@@ -11,10 +11,10 @@ ExecutionStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecutionStatusList) -> list:
+def _serialize_json(value: ExecutionStatusList) -> list:
     import capo_lambda.types.execution_status
 
     out: list = []
     for item in value:
-        out.append(capo_lambda.types.execution_status.serialize_json(item))
+        out.append(capo_lambda.types.execution_status._serialize_json(item))
     return out

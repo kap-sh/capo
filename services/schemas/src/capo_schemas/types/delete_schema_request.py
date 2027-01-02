@@ -16,6 +16,6 @@ class DeleteSchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSchemaRequest) -> dict:
+def _serialize_json(value: DeleteSchemaRequest) -> dict:
     out: dict = {}
     return out

@@ -27,12 +27,12 @@ class GetTelemetryEvaluationStatusOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTelemetryEvaluationStatusOutput:
+def _deserialize_json(data: dict) -> GetTelemetryEvaluationStatusOutput:
     out: GetTelemetryEvaluationStatusOutput = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_observabilityadmin.types.status
 
-        out["status"] = capo_observabilityadmin.types.status.deserialize_json(
+        out["status"] = capo_observabilityadmin.types.status._deserialize_json(
             data["Status"]
         )
     if data.get("FailureReason") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetTelemetryEvaluationStatusOutput:
         import capo_observabilityadmin.types.region_statuses
 
         out["region_statuses"] = (
-            capo_observabilityadmin.types.region_statuses.deserialize_json(
+            capo_observabilityadmin.types.region_statuses._deserialize_json(
                 data["RegionStatuses"]
             )
         )

@@ -22,12 +22,14 @@ class Setting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Setting:
+def _deserialize_aws_json_1_1(data: dict) -> Setting:
     out: Setting = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_ecs.types.setting_name
 
-        out["name"] = capo_ecs.types.setting_name.deserialize_aws_json_1_1(data["name"])
+        out["name"] = capo_ecs.types.setting_name._deserialize_aws_json_1_1(
+            data["name"]
+        )
     if data.get("value") is not None:
         out["value"] = data["value"]
     if data.get("principalArn") is not None:
@@ -35,5 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> Setting:
     if data.get("type") is not None:
         import capo_ecs.types.setting_type
 
-        out["type"] = capo_ecs.types.setting_type.deserialize_aws_json_1_1(data["type"])
+        out["type"] = capo_ecs.types.setting_type._deserialize_aws_json_1_1(
+            data["type"]
+        )
     return out

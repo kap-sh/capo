@@ -16,7 +16,7 @@ class CreateFeatureGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateFeatureGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFeatureGroupResponse:
     out: CreateFeatureGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupArn") is not None:
         out["feature_group_arn"] = data["FeatureGroupArn"]

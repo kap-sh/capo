@@ -19,7 +19,7 @@ class ListPermissionVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPermissionVersionsRequest) -> dict:
+def _serialize_json(value: ListPermissionVersionsRequest) -> dict:
     out: dict = {}
     out["permissionArn"] = value["permission_arn"]
     if "next_token" in value:

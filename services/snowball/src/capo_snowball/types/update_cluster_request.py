@@ -39,7 +39,7 @@ class UpdateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterId"] = value["cluster_id"]
     if "role_arn" in value:
@@ -49,14 +49,14 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
     if "resources" in value:
         import capo_snowball.types.job_resource
 
-        out["Resources"] = capo_snowball.types.job_resource.serialize_aws_json_1_1(
+        out["Resources"] = capo_snowball.types.job_resource._serialize_aws_json_1_1(
             value["resources"]
         )
     if "on_device_service_configuration" in value:
         import capo_snowball.types.on_device_service_configuration
 
         out["OnDeviceServiceConfiguration"] = (
-            capo_snowball.types.on_device_service_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.on_device_service_configuration._serialize_aws_json_1_1(
                 value["on_device_service_configuration"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
         import capo_snowball.types.shipping_option
 
         out["ShippingOption"] = (
-            capo_snowball.types.shipping_option.serialize_aws_json_1_1(
+            capo_snowball.types.shipping_option._serialize_aws_json_1_1(
                 value["shipping_option"]
             )
         )
     if "notification" in value:
         import capo_snowball.types.notification
 
-        out["Notification"] = capo_snowball.types.notification.serialize_aws_json_1_1(
+        out["Notification"] = capo_snowball.types.notification._serialize_aws_json_1_1(
             value["notification"]
         )
     if "forwarding_address_id" in value:
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: UpdateClusterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateClusterRequest) -> dict:
+def _serialize_cbor(value: UpdateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterId"] = value["cluster_id"]
     if "role_arn" in value:
@@ -92,14 +92,14 @@ def serialize_cbor(value: UpdateClusterRequest) -> dict:
     if "resources" in value:
         import capo_snowball.types.job_resource
 
-        out["Resources"] = capo_snowball.types.job_resource.serialize_cbor(
+        out["Resources"] = capo_snowball.types.job_resource._serialize_cbor(
             value["resources"]
         )
     if "on_device_service_configuration" in value:
         import capo_snowball.types.on_device_service_configuration
 
         out["OnDeviceServiceConfiguration"] = (
-            capo_snowball.types.on_device_service_configuration.serialize_cbor(
+            capo_snowball.types.on_device_service_configuration._serialize_cbor(
                 value["on_device_service_configuration"]
             )
         )
@@ -108,13 +108,13 @@ def serialize_cbor(value: UpdateClusterRequest) -> dict:
     if "shipping_option" in value:
         import capo_snowball.types.shipping_option
 
-        out["ShippingOption"] = capo_snowball.types.shipping_option.serialize_cbor(
+        out["ShippingOption"] = capo_snowball.types.shipping_option._serialize_cbor(
             value["shipping_option"]
         )
     if "notification" in value:
         import capo_snowball.types.notification
 
-        out["Notification"] = capo_snowball.types.notification.serialize_cbor(
+        out["Notification"] = capo_snowball.types.notification._serialize_cbor(
             value["notification"]
         )
     if "forwarding_address_id" in value:

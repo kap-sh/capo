@@ -16,7 +16,7 @@ class AssignedPrivateIpAddress(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssignedPrivateIpAddress:
+def _deserialize_ec2_query(el: Element) -> AssignedPrivateIpAddress:
     out: AssignedPrivateIpAddress = {}  # type: ignore[typeddict-item]
     child_private_ip_address = el.find("privateIpAddress")
     if child_private_ip_address is not None:

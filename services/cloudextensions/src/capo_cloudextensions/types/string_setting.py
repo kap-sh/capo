@@ -31,14 +31,14 @@ class StringSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StringSetting:
+def _deserialize_json(data: dict) -> StringSetting:
     out: StringSetting = {}  # type: ignore[typeddict-item]
     if data.get("default") is not None:
         out["default"] = data["default"]
     if data.get("format") is not None:
         import capo_cloudextensions.types.format_type
 
-        out["format"] = capo_cloudextensions.types.format_type.deserialize_json(
+        out["format"] = capo_cloudextensions.types.format_type._deserialize_json(
             data["format"]
         )
     if data.get("pattern") is not None:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> StringSetting:
     if data.get("enum") is not None:
         import capo_cloudextensions.types.string_enum_list
 
-        out["enum"] = capo_cloudextensions.types.string_enum_list.deserialize_json(
+        out["enum"] = capo_cloudextensions.types.string_enum_list._deserialize_json(
             data["enum"]
         )
     if data.get("minLength") is not None:

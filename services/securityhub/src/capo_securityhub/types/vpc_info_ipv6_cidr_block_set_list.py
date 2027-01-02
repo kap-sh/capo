@@ -11,20 +11,20 @@ VpcInfoIpv6CidrBlockSetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInfoIpv6CidrBlockSetList) -> list:
+def _serialize_json(value: VpcInfoIpv6CidrBlockSetList) -> list:
     import capo_securityhub.types.vpc_info_ipv6_cidr_block_set_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_details.serialize_json(
+            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> VpcInfoIpv6CidrBlockSetList:
+def _deserialize_json(data: list) -> VpcInfoIpv6CidrBlockSetList:
     import capo_securityhub.types.vpc_info_ipv6_cidr_block_set_details
 
     out: VpcInfoIpv6CidrBlockSetList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> VpcInfoIpv6CidrBlockSetList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_details.deserialize_json(
+            capo_securityhub.types.vpc_info_ipv6_cidr_block_set_details._deserialize_json(
                 item
             )
         )

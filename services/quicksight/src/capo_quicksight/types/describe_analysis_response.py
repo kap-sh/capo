@@ -20,12 +20,12 @@ class DescribeAnalysisResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAnalysisResponse:
+def _deserialize_json(data: dict) -> DescribeAnalysisResponse:
     out: DescribeAnalysisResponse = {}  # type: ignore[typeddict-item]
     if data.get("Analysis") is not None:
         import capo_quicksight.types.analysis
 
-        out["analysis"] = capo_quicksight.types.analysis.deserialize_json(
+        out["analysis"] = capo_quicksight.types.analysis._deserialize_json(
             data["Analysis"]
         )
     if data.get("RequestId") is not None:
@@ -33,12 +33,12 @@ def deserialize_json(data: dict) -> DescribeAnalysisResponse:
     return out
 
 
-def redact_sensitive(value: DescribeAnalysisResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAnalysisResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "analysis" in value:
         import capo_quicksight.types.analysis
 
-        out["analysis"] = capo_quicksight.types.analysis.redact_sensitive(
+        out["analysis"] = capo_quicksight.types.analysis._redact_sensitive(
             value["analysis"]
         )
     return out

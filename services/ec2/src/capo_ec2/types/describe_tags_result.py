@@ -19,7 +19,7 @@ class DescribeTagsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeTagsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeTagsResult:
     out: DescribeTagsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribeTagsResult:
     if child_tags is not None:
         import capo_ec2.types.tag_description_list
 
-        out["tags"] = capo_ec2.types.tag_description_list.deserialize_ec2_query(
+        out["tags"] = capo_ec2.types.tag_description_list._deserialize_ec2_query(
             child_tags
         )
     return out

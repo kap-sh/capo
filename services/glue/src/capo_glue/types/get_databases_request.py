@@ -32,7 +32,7 @@ class GetDatabasesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDatabasesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDatabasesRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: GetDatabasesRequest) -> dict:
         import capo_glue.types.resource_share_type
 
         out["ResourceShareType"] = (
-            capo_glue.types.resource_share_type.serialize_aws_json_1_1(
+            capo_glue.types.resource_share_type._serialize_aws_json_1_1(
                 value["resource_share_type"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: GetDatabasesRequest) -> dict:
         import capo_glue.types.database_attributes_list
 
         out["AttributesToGet"] = (
-            capo_glue.types.database_attributes_list.serialize_aws_json_1_1(
+            capo_glue.types.database_attributes_list._serialize_aws_json_1_1(
                 value["attributes_to_get"]
             )
         )

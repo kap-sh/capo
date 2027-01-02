@@ -22,24 +22,24 @@ class InAppMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InAppMessage:
+def _deserialize_json(data: dict) -> InAppMessage:
     out: InAppMessage = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         import capo_pinpoint.types.list_of_in_app_message_content
 
         out["content"] = (
-            capo_pinpoint.types.list_of_in_app_message_content.deserialize_json(
+            capo_pinpoint.types.list_of_in_app_message_content._deserialize_json(
                 data["Content"]
             )
         )
     if data.get("CustomConfig") is not None:
         import capo_pinpoint.types.map_of__string
 
-        out["custom_config"] = capo_pinpoint.types.map_of__string.deserialize_json(
+        out["custom_config"] = capo_pinpoint.types.map_of__string._deserialize_json(
             data["CustomConfig"]
         )
     if data.get("Layout") is not None:
         import capo_pinpoint.types.layout
 
-        out["layout"] = capo_pinpoint.types.layout.deserialize_json(data["Layout"])
+        out["layout"] = capo_pinpoint.types.layout._deserialize_json(data["Layout"])
     return out

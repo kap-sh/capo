@@ -9,9 +9,9 @@ SourceIdsList: TypeAlias = list["capo_database_migration_service.types.string.St
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceIdsList) -> list:
+def _serialize_aws_json_1_1(value: SourceIdsList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> SourceIdsList:
+def _deserialize_aws_json_1_1(data: list) -> SourceIdsList:
     return [item for item in data if item is not None]

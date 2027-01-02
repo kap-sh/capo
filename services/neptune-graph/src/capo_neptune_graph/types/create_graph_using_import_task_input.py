@@ -62,13 +62,13 @@ class CreateGraphUsingImportTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGraphUsingImportTaskInput) -> dict:
+def _serialize_json(value: CreateGraphUsingImportTaskInput) -> dict:
     out: dict = {}
     out["graphName"] = value["graph_name"]
     if "tags" in value:
         import capo_neptune_graph.types.tag_map
 
-        out["tags"] = capo_neptune_graph.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_neptune_graph.types.tag_map._serialize_json(value["tags"])
     if "public_connectivity" in value:
         out["publicConnectivity"] = value["public_connectivity"]
     if "kms_key_identifier" in value:
@@ -77,7 +77,7 @@ def serialize_json(value: CreateGraphUsingImportTaskInput) -> dict:
         import capo_neptune_graph.types.vector_search_configuration
 
         out["vectorSearchConfiguration"] = (
-            capo_neptune_graph.types.vector_search_configuration.serialize_json(
+            capo_neptune_graph.types.vector_search_configuration._serialize_json(
                 value["vector_search_configuration"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_json(value: CreateGraphUsingImportTaskInput) -> dict:
     if "import_options" in value:
         import capo_neptune_graph.types.import_options
 
-        out["importOptions"] = capo_neptune_graph.types.import_options.serialize_json(
+        out["importOptions"] = capo_neptune_graph.types.import_options._serialize_json(
             value["import_options"]
         )
     if "max_provisioned_memory" in value:
@@ -101,18 +101,18 @@ def serialize_json(value: CreateGraphUsingImportTaskInput) -> dict:
     if "format" in value:
         import capo_neptune_graph.types.format
 
-        out["format"] = capo_neptune_graph.types.format.serialize_json(value["format"])
+        out["format"] = capo_neptune_graph.types.format._serialize_json(value["format"])
     if "parquet_type" in value:
         import capo_neptune_graph.types.parquet_type
 
-        out["parquetType"] = capo_neptune_graph.types.parquet_type.serialize_json(
+        out["parquetType"] = capo_neptune_graph.types.parquet_type._serialize_json(
             value["parquet_type"]
         )
     if "blank_node_handling" in value:
         import capo_neptune_graph.types.blank_node_handling
 
         out["blankNodeHandling"] = (
-            capo_neptune_graph.types.blank_node_handling.serialize_json(
+            capo_neptune_graph.types.blank_node_handling._serialize_json(
                 value["blank_node_handling"]
             )
         )

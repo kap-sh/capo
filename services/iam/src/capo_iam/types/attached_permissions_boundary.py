@@ -21,14 +21,14 @@ class AttachedPermissionsBoundary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AttachedPermissionsBoundary:
+def _deserialize_query(el: Element) -> AttachedPermissionsBoundary:
     out: AttachedPermissionsBoundary = {}  # type: ignore[typeddict-item]
     child_permissions_boundary_type = el.find("PermissionsBoundaryType")
     if child_permissions_boundary_type is not None:
         import capo_iam.types.permissions_boundary_attachment_type
 
         out["permissions_boundary_type"] = (
-            capo_iam.types.permissions_boundary_attachment_type.deserialize_query(
+            capo_iam.types.permissions_boundary_attachment_type._deserialize_query(
                 child_permissions_boundary_type
             )
         )

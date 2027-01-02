@@ -16,7 +16,7 @@ class ImagesLogo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImagesLogo) -> dict:
+def _serialize_json(value: ImagesLogo) -> dict:
     out: dict = {}
     if "default" in value:
         out["Default"] = value["default"]
@@ -25,7 +25,7 @@ def serialize_json(value: ImagesLogo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ImagesLogo:
+def _deserialize_json(data: dict) -> ImagesLogo:
     out: ImagesLogo = {}  # type: ignore[typeddict-item]
     if data.get("Default") is not None:
         out["default"] = data["Default"]

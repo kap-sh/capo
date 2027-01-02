@@ -16,13 +16,13 @@ class ACLPendingChanges(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ACLPendingChanges:
+def _deserialize_aws_json_1_1(data: dict) -> ACLPendingChanges:
     out: ACLPendingChanges = {}  # type: ignore[typeddict-item]
     if data.get("UserNamesToRemove") is not None:
         import capo_memorydb.types.user_name_list
 
         out["user_names_to_remove"] = (
-            capo_memorydb.types.user_name_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.user_name_list._deserialize_aws_json_1_1(
                 data["UserNamesToRemove"]
             )
         )
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> ACLPendingChanges:
         import capo_memorydb.types.user_name_list
 
         out["user_names_to_add"] = (
-            capo_memorydb.types.user_name_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.user_name_list._deserialize_aws_json_1_1(
                 data["UserNamesToAdd"]
             )
         )
@@ -38,20 +38,20 @@ def deserialize_aws_json_1_1(data: dict) -> ACLPendingChanges:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ACLPendingChanges:
+def _deserialize_cbor(data: dict) -> ACLPendingChanges:
     out: ACLPendingChanges = {}  # type: ignore[typeddict-item]
     if data.get("UserNamesToRemove") is not None:
         import capo_memorydb.types.user_name_list
 
         out["user_names_to_remove"] = (
-            capo_memorydb.types.user_name_list.deserialize_cbor(
+            capo_memorydb.types.user_name_list._deserialize_cbor(
                 data["UserNamesToRemove"]
             )
         )
     if data.get("UserNamesToAdd") is not None:
         import capo_memorydb.types.user_name_list
 
-        out["user_names_to_add"] = capo_memorydb.types.user_name_list.deserialize_cbor(
+        out["user_names_to_add"] = capo_memorydb.types.user_name_list._deserialize_cbor(
             data["UserNamesToAdd"]
         )
     return out

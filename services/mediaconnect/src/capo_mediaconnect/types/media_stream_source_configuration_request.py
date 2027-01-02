@@ -21,19 +21,19 @@ class MediaStreamSourceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaStreamSourceConfigurationRequest) -> dict:
+def _serialize_json(value: MediaStreamSourceConfigurationRequest) -> dict:
     out: dict = {}
     if "encoding_name" in value:
         import capo_mediaconnect.types.encoding_name
 
-        out["encodingName"] = capo_mediaconnect.types.encoding_name.serialize_json(
+        out["encodingName"] = capo_mediaconnect.types.encoding_name._serialize_json(
             value["encoding_name"]
         )
     if "input_configurations" in value:
         import capo_mediaconnect.types.__list_of_input_configuration_request
 
         out["inputConfigurations"] = (
-            capo_mediaconnect.types.__list_of_input_configuration_request.serialize_json(
+            capo_mediaconnect.types.__list_of_input_configuration_request._serialize_json(
                 value["input_configurations"]
             )
         )

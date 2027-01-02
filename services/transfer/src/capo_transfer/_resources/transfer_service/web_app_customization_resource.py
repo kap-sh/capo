@@ -72,11 +72,11 @@ class WebAppCustomizationResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.describe_web_app_customization_response
 
-            return capo_transfer.types.describe_web_app_customization_response.redact_sensitive(
+            return capo_transfer.types.describe_web_app_customization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeWebAppCustomization", redact_output=_redact_output
@@ -144,11 +144,11 @@ class WebAppCustomizationResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.update_web_app_customization_request
 
-            return capo_transfer.types.update_web_app_customization_request.redact_sensitive(
+            return capo_transfer.types.update_web_app_customization_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateWebAppCustomization", redact_input=_redact_input),
         )
@@ -203,7 +203,7 @@ class WebAppCustomizationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWebAppCustomization")
         )
         input_: capo_transfer.types.delete_web_app_customization_request.DeleteWebAppCustomizationRequest = {
@@ -263,11 +263,11 @@ class AsyncWebAppCustomizationResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.describe_web_app_customization_response
 
-            return capo_transfer.types.describe_web_app_customization_response.redact_sensitive(
+            return capo_transfer.types.describe_web_app_customization_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeWebAppCustomization", redact_output=_redact_output
@@ -336,11 +336,11 @@ class AsyncWebAppCustomizationResource:
         ) -> dict[str, Any]:
             import capo_transfer.types.update_web_app_customization_request
 
-            return capo_transfer.types.update_web_app_customization_request.redact_sensitive(
+            return capo_transfer.types.update_web_app_customization_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateWebAppCustomization", redact_input=_redact_input),
         )
@@ -396,7 +396,7 @@ class AsyncWebAppCustomizationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWebAppCustomization")
         )
         input_: capo_transfer.types.delete_web_app_customization_request.DeleteWebAppCustomizationRequest = {

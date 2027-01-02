@@ -14,6 +14,6 @@ class GetTopicRuleDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTopicRuleDestinationRequest) -> dict:
+def _serialize_json(value: GetTopicRuleDestinationRequest) -> dict:
     out: dict = {}
     return out

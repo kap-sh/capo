@@ -44,31 +44,35 @@ class CreateFormData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFormData) -> dict:
+def _serialize_json(value: CreateFormData) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_amplifyuibuilder.types.form_data_type_config
 
-    out["dataType"] = capo_amplifyuibuilder.types.form_data_type_config.serialize_json(
+    out["dataType"] = capo_amplifyuibuilder.types.form_data_type_config._serialize_json(
         value["data_type"]
     )
     import capo_amplifyuibuilder.types.form_action_type
 
-    out["formActionType"] = capo_amplifyuibuilder.types.form_action_type.serialize_json(
-        value["form_action_type"]
+    out["formActionType"] = (
+        capo_amplifyuibuilder.types.form_action_type._serialize_json(
+            value["form_action_type"]
+        )
     )
     import capo_amplifyuibuilder.types.fields_map
 
-    out["fields"] = capo_amplifyuibuilder.types.fields_map.serialize_json(
+    out["fields"] = capo_amplifyuibuilder.types.fields_map._serialize_json(
         value["fields"]
     )
     import capo_amplifyuibuilder.types.form_style
 
-    out["style"] = capo_amplifyuibuilder.types.form_style.serialize_json(value["style"])
+    out["style"] = capo_amplifyuibuilder.types.form_style._serialize_json(
+        value["style"]
+    )
     import capo_amplifyuibuilder.types.sectional_element_map
 
     out["sectionalElements"] = (
-        capo_amplifyuibuilder.types.sectional_element_map.serialize_json(
+        capo_amplifyuibuilder.types.sectional_element_map._serialize_json(
             value["sectional_elements"]
         )
     )
@@ -76,11 +80,11 @@ def serialize_json(value: CreateFormData) -> dict:
     if "cta" in value:
         import capo_amplifyuibuilder.types.form_cta
 
-        out["cta"] = capo_amplifyuibuilder.types.form_cta.serialize_json(value["cta"])
+        out["cta"] = capo_amplifyuibuilder.types.form_cta._serialize_json(value["cta"])
     if "tags" in value:
         import capo_amplifyuibuilder.types.tags
 
-        out["tags"] = capo_amplifyuibuilder.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_amplifyuibuilder.types.tags._serialize_json(value["tags"])
     if "label_decorator" in value:
         out["labelDecorator"] = value["label_decorator"]
     return out

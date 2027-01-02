@@ -9,13 +9,13 @@ class RedshiftClusterStorage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftClusterStorage) -> dict:
+def _serialize_json(value: RedshiftClusterStorage) -> dict:
     out: dict = {}
     out["clusterName"] = value["cluster_name"]
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftClusterStorage:
+def _deserialize_json(data: dict) -> RedshiftClusterStorage:
     out: RedshiftClusterStorage = {}  # type: ignore[typeddict-item]
     if data.get("clusterName") is not None:
         out["cluster_name"] = data["clusterName"]

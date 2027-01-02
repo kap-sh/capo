@@ -32,20 +32,20 @@ class ArgoCdConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArgoCdConfigRequest) -> dict:
+def _serialize_json(value: ArgoCdConfigRequest) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
     import capo_eks.types.argo_cd_aws_idc_config_request
 
-    out["awsIdc"] = capo_eks.types.argo_cd_aws_idc_config_request.serialize_json(
+    out["awsIdc"] = capo_eks.types.argo_cd_aws_idc_config_request._serialize_json(
         value["aws_idc"]
     )
     if "rbac_role_mappings" in value:
         import capo_eks.types.argo_cd_role_mapping_list
 
         out["rbacRoleMappings"] = (
-            capo_eks.types.argo_cd_role_mapping_list.serialize_json(
+            capo_eks.types.argo_cd_role_mapping_list._serialize_json(
                 value["rbac_role_mappings"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: ArgoCdConfigRequest) -> dict:
         import capo_eks.types.argo_cd_network_access_config_request
 
         out["networkAccess"] = (
-            capo_eks.types.argo_cd_network_access_config_request.serialize_json(
+            capo_eks.types.argo_cd_network_access_config_request._serialize_json(
                 value["network_access"]
             )
         )

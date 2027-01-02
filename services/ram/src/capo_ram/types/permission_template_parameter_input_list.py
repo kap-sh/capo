@@ -11,12 +11,12 @@ PermissionTemplateParameterInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionTemplateParameterInputList) -> list:
+def _serialize_json(value: PermissionTemplateParameterInputList) -> list:
     import capo_ram.types.permission_template_parameter_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_ram.types.permission_template_parameter_input.serialize_json(item)
+            capo_ram.types.permission_template_parameter_input._serialize_json(item)
         )
     return out

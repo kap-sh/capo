@@ -14,23 +14,25 @@ class ValidationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ValidationSettings) -> dict:
+def _serialize_aws_json_1_0(value: ValidationSettings) -> dict:
     out: dict = {}
     import capo_verifiedpermissions.types.validation_mode
 
-    out["mode"] = capo_verifiedpermissions.types.validation_mode.serialize_aws_json_1_0(
-        value["mode"]
+    out["mode"] = (
+        capo_verifiedpermissions.types.validation_mode._serialize_aws_json_1_0(
+            value["mode"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ValidationSettings:
+def _deserialize_aws_json_1_0(data: dict) -> ValidationSettings:
     out: ValidationSettings = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_verifiedpermissions.types.validation_mode
 
         out["mode"] = (
-            capo_verifiedpermissions.types.validation_mode.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.validation_mode._deserialize_aws_json_1_0(
                 data["mode"]
             )
         )

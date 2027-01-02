@@ -26,7 +26,7 @@ class DeleteLayerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteLayerResponse:
+def _deserialize_json(data: dict) -> DeleteLayerResponse:
     out: DeleteLayerResponse = {}  # type: ignore[typeddict-item]
     if data.get("LayerName") is not None:
         out["layer_name"] = data["LayerName"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DeleteLayerResponse:
     if data.get("State") is not None:
         import capo_lambda.types.layer_state
 
-        out["state"] = capo_lambda.types.layer_state.deserialize_json(data["State"])
+        out["state"] = capo_lambda.types.layer_state._deserialize_json(data["State"])
     if data.get("LastModified") is not None:
         out["last_modified"] = data["LastModified"]
     return out

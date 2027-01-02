@@ -22,12 +22,12 @@ class ListChannelBansRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChannelBansRequest) -> dict:
+def _serialize_json(value: ListChannelBansRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: ListChannelBansRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelBansRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

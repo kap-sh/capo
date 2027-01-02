@@ -17,13 +17,13 @@ class EntityTypeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EntityTypeInfo:
+def _deserialize_json(data: dict) -> EntityTypeInfo:
     out: EntityTypeInfo = {}  # type: ignore[typeddict-item]
     if data.get("entityType") is not None:
         import capo_bedrock_data_automation.types.entity_type
 
         out["entity_type"] = (
-            capo_bedrock_data_automation.types.entity_type.deserialize_json(
+            capo_bedrock_data_automation.types.entity_type._deserialize_json(
                 data["entityType"]
             )
         )

@@ -34,26 +34,26 @@ class AssetType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssetType) -> dict:
+def _serialize_aws_json_1_1(value: AssetType) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.asset_category_type
 
     out["Category"] = (
-        capo_cognito_identity_provider.types.asset_category_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.asset_category_type._serialize_aws_json_1_1(
             value["category"]
         )
     )
     import capo_cognito_identity_provider.types.color_scheme_mode_type
 
     out["ColorMode"] = (
-        capo_cognito_identity_provider.types.color_scheme_mode_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.color_scheme_mode_type._serialize_aws_json_1_1(
             value["color_mode"]
         )
     )
     import capo_cognito_identity_provider.types.asset_extension_type
 
     out["Extension"] = (
-        capo_cognito_identity_provider.types.asset_extension_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.asset_extension_type._serialize_aws_json_1_1(
             value["extension"]
         )
     )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: AssetType) -> dict:
         import capo_cognito_identity_provider.types.asset_bytes_type
 
         out["Bytes"] = (
-            capo_cognito_identity_provider.types.asset_bytes_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.asset_bytes_type._serialize_aws_json_1_1(
                 value["bytes"]
             )
         )
@@ -70,13 +70,13 @@ def serialize_aws_json_1_1(value: AssetType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssetType:
+def _deserialize_aws_json_1_1(data: dict) -> AssetType:
     out: AssetType = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         import capo_cognito_identity_provider.types.asset_category_type
 
         out["category"] = (
-            capo_cognito_identity_provider.types.asset_category_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.asset_category_type._deserialize_aws_json_1_1(
                 data["Category"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssetType:
         import capo_cognito_identity_provider.types.color_scheme_mode_type
 
         out["color_mode"] = (
-            capo_cognito_identity_provider.types.color_scheme_mode_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.color_scheme_mode_type._deserialize_aws_json_1_1(
                 data["ColorMode"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssetType:
         import capo_cognito_identity_provider.types.asset_extension_type
 
         out["extension"] = (
-            capo_cognito_identity_provider.types.asset_extension_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.asset_extension_type._deserialize_aws_json_1_1(
                 data["Extension"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssetType:
         import capo_cognito_identity_provider.types.asset_bytes_type
 
         out["bytes"] = (
-            capo_cognito_identity_provider.types.asset_bytes_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.asset_bytes_type._deserialize_aws_json_1_1(
                 data["Bytes"]
             )
         )

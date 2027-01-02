@@ -14,12 +14,12 @@ class TelemetryConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelemetryConfigurationUpdate) -> dict:
+def _serialize_json(value: TelemetryConfigurationUpdate) -> dict:
     out: dict = {}
     if "telemetry" in value:
         import capo_greengrass.types.telemetry
 
-        out["Telemetry"] = capo_greengrass.types.telemetry.serialize_json(
+        out["Telemetry"] = capo_greengrass.types.telemetry._serialize_json(
             value["telemetry"]
         )
     return out

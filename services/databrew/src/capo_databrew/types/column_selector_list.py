@@ -11,21 +11,21 @@ ColumnSelectorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnSelectorList) -> list:
+def _serialize_json(value: ColumnSelectorList) -> list:
     import capo_databrew.types.column_selector
 
     out: list = []
     for item in value:
-        out.append(capo_databrew.types.column_selector.serialize_json(item))
+        out.append(capo_databrew.types.column_selector._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ColumnSelectorList:
+def _deserialize_json(data: list) -> ColumnSelectorList:
     import capo_databrew.types.column_selector
 
     out: ColumnSelectorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_databrew.types.column_selector.deserialize_json(item))
+        out.append(capo_databrew.types.column_selector._deserialize_json(item))
     return out

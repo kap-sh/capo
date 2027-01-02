@@ -34,13 +34,13 @@ class ListCostAllocationTagsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCostAllocationTagsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCostAllocationTagsRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_cost_explorer.types.cost_allocation_tag_status
 
         out["Status"] = (
-            capo_cost_explorer.types.cost_allocation_tag_status.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_allocation_tag_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: ListCostAllocationTagsRequest) -> dict:
         import capo_cost_explorer.types.cost_allocation_tag_key_list
 
         out["TagKeys"] = (
-            capo_cost_explorer.types.cost_allocation_tag_key_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_allocation_tag_key_list._serialize_aws_json_1_1(
                 value["tag_keys"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: ListCostAllocationTagsRequest) -> dict:
         import capo_cost_explorer.types.cost_allocation_tag_type
 
         out["Type"] = (
-            capo_cost_explorer.types.cost_allocation_tag_type.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_allocation_tag_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )

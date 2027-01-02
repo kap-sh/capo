@@ -29,13 +29,13 @@ class UpdateAppPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppPermissionsRequest) -> dict:
+def _serialize_json(value: UpdateAppPermissionsRequest) -> dict:
     out: dict = {}
     if "grant_permissions" in value:
         import capo_quicksight.types.resource_permission_list
 
         out["GrantPermissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["grant_permissions"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_json(value: UpdateAppPermissionsRequest) -> dict:
         import capo_quicksight.types.resource_permission_list
 
         out["RevokePermissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["revoke_permissions"]
             )
         )
     if "visibility" in value:
         import capo_quicksight.types.app_visibility
 
-        out["Visibility"] = capo_quicksight.types.app_visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.app_visibility._serialize_json(
             value["visibility"]
         )
     return out

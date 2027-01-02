@@ -11,9 +11,9 @@ BurnInBackgroundColor: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnInBackgroundColor) -> str:
+def _serialize_json(value: BurnInBackgroundColor) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurnInBackgroundColor:
+def _deserialize_json(data: str) -> BurnInBackgroundColor:
     return cast(BurnInBackgroundColor, data)

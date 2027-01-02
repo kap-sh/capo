@@ -11,13 +11,13 @@ Ipv6Addresses: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Ipv6Addresses) -> list:
+def _serialize_aws_json_1_0(value: Ipv6Addresses) -> list:
     import capo_workspaces_instances.types.instance_ipv6_address
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.instance_ipv6_address.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_ipv6_address._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,21 +25,21 @@ def serialize_aws_json_1_0(value: Ipv6Addresses) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Ipv6Addresses) -> list:
+def _serialize_cbor(value: Ipv6Addresses) -> list:
     import capo_workspaces_instances.types.instance_ipv6_address
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.instance_ipv6_address.serialize_cbor(item)
+            capo_workspaces_instances.types.instance_ipv6_address._serialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: Ipv6Addresses) -> list[Any]:
+def _redact_sensitive(value: Ipv6Addresses) -> list[Any]:
     import capo_workspaces_instances.types.instance_ipv6_address
 
     return [
-        capo_workspaces_instances.types.instance_ipv6_address.redact_sensitive(item)
+        capo_workspaces_instances.types.instance_ipv6_address._redact_sensitive(item)
         for item in value
     ]

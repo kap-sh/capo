@@ -13,27 +13,27 @@ SpotInstanceRequestList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotInstanceRequestList:
+def _deserialize_ec2_query(el: Element) -> SpotInstanceRequestList:
     import capo_ec2.types.spot_instance_request
 
     out: SpotInstanceRequestList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.spot_instance_request.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.spot_instance_request._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SpotInstanceRequestList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SpotInstanceRequestList:
     import capo_ec2.types.spot_instance_request
 
     out: SpotInstanceRequestList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.spot_instance_request.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.spot_instance_request._deserialize_ec2_query(child))
     return out
 
 
-def redact_sensitive(value: SpotInstanceRequestList) -> list[Any]:
+def _redact_sensitive(value: SpotInstanceRequestList) -> list[Any]:
     import capo_ec2.types.spot_instance_request
 
     return [
-        capo_ec2.types.spot_instance_request.redact_sensitive(item) for item in value
+        capo_ec2.types.spot_instance_request._redact_sensitive(item) for item in value
     ]

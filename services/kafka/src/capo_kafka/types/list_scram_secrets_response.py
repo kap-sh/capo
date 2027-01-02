@@ -17,14 +17,14 @@ class ListScramSecretsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListScramSecretsResponse:
+def _deserialize_json(data: dict) -> ListScramSecretsResponse:
     out: ListScramSecretsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("secretArnList") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["secret_arn_list"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["secret_arn_list"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["secretArnList"]
         )
     return out

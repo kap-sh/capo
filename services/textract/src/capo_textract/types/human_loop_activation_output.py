@@ -24,7 +24,7 @@ class HumanLoopActivationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationOutput:
     out: HumanLoopActivationOutput = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopArn") is not None:
         out["human_loop_arn"] = data["HumanLoopArn"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationOutput:
         import capo_textract.types.human_loop_activation_reasons
 
         out["human_loop_activation_reasons"] = (
-            capo_textract.types.human_loop_activation_reasons.deserialize_aws_json_1_1(
+            capo_textract.types.human_loop_activation_reasons._deserialize_aws_json_1_1(
                 data["HumanLoopActivationReasons"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> HumanLoopActivationOutput:
+def _deserialize_cbor(data: dict) -> HumanLoopActivationOutput:
     out: HumanLoopActivationOutput = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopArn") is not None:
         out["human_loop_arn"] = data["HumanLoopArn"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> HumanLoopActivationOutput:
         import capo_textract.types.human_loop_activation_reasons
 
         out["human_loop_activation_reasons"] = (
-            capo_textract.types.human_loop_activation_reasons.deserialize_cbor(
+            capo_textract.types.human_loop_activation_reasons._deserialize_cbor(
                 data["HumanLoopActivationReasons"]
             )
         )

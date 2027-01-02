@@ -19,7 +19,7 @@ class NoncurrentVersionExpiration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: NoncurrentVersionExpiration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -31,7 +31,7 @@ def serialize_xml(
         )
 
 
-def deserialize_xml(el: Element) -> NoncurrentVersionExpiration:
+def _deserialize_xml(el: Element) -> NoncurrentVersionExpiration:
     out: NoncurrentVersionExpiration = {}  # type: ignore[typeddict-item]
     child_noncurrent_days = el.find("NoncurrentDays")
     if child_noncurrent_days is not None:

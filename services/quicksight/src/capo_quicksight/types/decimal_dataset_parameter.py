@@ -27,14 +27,14 @@ class DecimalDatasetParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecimalDatasetParameter) -> dict:
+def _serialize_json(value: DecimalDatasetParameter) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["Name"] = value["name"]
     import capo_quicksight.types.dataset_parameter_value_type
 
     out["ValueType"] = (
-        capo_quicksight.types.dataset_parameter_value_type.serialize_json(
+        capo_quicksight.types.dataset_parameter_value_type._serialize_json(
             value["value_type"]
         )
     )
@@ -42,14 +42,14 @@ def serialize_json(value: DecimalDatasetParameter) -> dict:
         import capo_quicksight.types.decimal_dataset_parameter_default_values
 
         out["DefaultValues"] = (
-            capo_quicksight.types.decimal_dataset_parameter_default_values.serialize_json(
+            capo_quicksight.types.decimal_dataset_parameter_default_values._serialize_json(
                 value["default_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DecimalDatasetParameter:
+def _deserialize_json(data: dict) -> DecimalDatasetParameter:
     out: DecimalDatasetParameter = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> DecimalDatasetParameter:
         import capo_quicksight.types.dataset_parameter_value_type
 
         out["value_type"] = (
-            capo_quicksight.types.dataset_parameter_value_type.deserialize_json(
+            capo_quicksight.types.dataset_parameter_value_type._deserialize_json(
                 data["ValueType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> DecimalDatasetParameter:
         import capo_quicksight.types.decimal_dataset_parameter_default_values
 
         out["default_values"] = (
-            capo_quicksight.types.decimal_dataset_parameter_default_values.deserialize_json(
+            capo_quicksight.types.decimal_dataset_parameter_default_values._deserialize_json(
                 data["DefaultValues"]
             )
         )

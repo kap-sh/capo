@@ -44,7 +44,7 @@ class CreateKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -55,7 +55,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
     import capo_bedrock_agent.types.knowledge_base_configuration
 
     out["knowledgeBaseConfiguration"] = (
-        capo_bedrock_agent.types.knowledge_base_configuration.serialize_json(
+        capo_bedrock_agent.types.knowledge_base_configuration._serialize_json(
             value["knowledge_base_configuration"]
         )
     )
@@ -63,7 +63,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_bedrock_agent.types.storage_configuration
 
         out["storageConfiguration"] = (
-            capo_bedrock_agent.types.storage_configuration.serialize_json(
+            capo_bedrock_agent.types.storage_configuration._serialize_json(
                 value["storage_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_bedrock_agent.types.user_context_mode_for_retrieval
 
         out["userContextModeForRetrieval"] = (
-            capo_bedrock_agent.types.user_context_mode_for_retrieval.serialize_json(
+            capo_bedrock_agent.types.user_context_mode_for_retrieval._serialize_json(
                 value["user_context_mode_for_retrieval"]
             )
         )
@@ -79,24 +79,24 @@ def serialize_json(value: CreateKnowledgeBaseRequest) -> dict:
         import capo_bedrock_agent.types.trusted_identity_sources
 
         out["trustedIdentitySources"] = (
-            capo_bedrock_agent.types.trusted_identity_sources.serialize_json(
+            capo_bedrock_agent.types.trusted_identity_sources._serialize_json(
                 value["trusted_identity_sources"]
             )
         )
     if "tags" in value:
         import capo_bedrock_agent.types.tags_map
 
-        out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock_agent.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:
         import capo_bedrock_agent.types.knowledge_base_configuration
 
         out["knowledge_base_configuration"] = (
-            capo_bedrock_agent.types.knowledge_base_configuration.redact_sensitive(
+            capo_bedrock_agent.types.knowledge_base_configuration._redact_sensitive(
                 value["knowledge_base_configuration"]
             )
         )
@@ -104,7 +104,7 @@ def redact_sensitive(value: CreateKnowledgeBaseRequest) -> dict[str, Any]:
         import capo_bedrock_agent.types.storage_configuration
 
         out["storage_configuration"] = (
-            capo_bedrock_agent.types.storage_configuration.redact_sensitive(
+            capo_bedrock_agent.types.storage_configuration._redact_sensitive(
                 value["storage_configuration"]
             )
         )

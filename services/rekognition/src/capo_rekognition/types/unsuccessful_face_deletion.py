@@ -22,7 +22,7 @@ class UnsuccessfulFaceDeletion(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UnsuccessfulFaceDeletion:
+def _deserialize_aws_json_1_1(data: dict) -> UnsuccessfulFaceDeletion:
     out: UnsuccessfulFaceDeletion = {}  # type: ignore[typeddict-item]
     if data.get("FaceId") is not None:
         out["face_id"] = data["FaceId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> UnsuccessfulFaceDeletion:
         import capo_rekognition.types.unsuccessful_face_deletion_reasons
 
         out["reasons"] = (
-            capo_rekognition.types.unsuccessful_face_deletion_reasons.deserialize_aws_json_1_1(
+            capo_rekognition.types.unsuccessful_face_deletion_reasons._deserialize_aws_json_1_1(
                 data["Reasons"]
             )
         )

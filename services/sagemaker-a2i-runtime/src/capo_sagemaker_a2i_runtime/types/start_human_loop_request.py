@@ -31,7 +31,7 @@ class StartHumanLoopRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartHumanLoopRequest) -> dict:
+def _serialize_json(value: StartHumanLoopRequest) -> dict:
     out: dict = {}
     if "human_loop_name" in value:
         out["HumanLoopName"] = value["human_loop_name"]
@@ -41,7 +41,7 @@ def serialize_json(value: StartHumanLoopRequest) -> dict:
         import capo_sagemaker_a2i_runtime.types.human_loop_input
 
         out["HumanLoopInput"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_input.serialize_json(
+            capo_sagemaker_a2i_runtime.types.human_loop_input._serialize_json(
                 value["human_loop_input"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: StartHumanLoopRequest) -> dict:
         import capo_sagemaker_a2i_runtime.types.human_loop_data_attributes
 
         out["DataAttributes"] = (
-            capo_sagemaker_a2i_runtime.types.human_loop_data_attributes.serialize_json(
+            capo_sagemaker_a2i_runtime.types.human_loop_data_attributes._serialize_json(
                 value["data_attributes"]
             )
         )

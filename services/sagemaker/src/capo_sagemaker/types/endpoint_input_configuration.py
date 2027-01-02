@@ -30,13 +30,13 @@ class EndpointInputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointInputConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EndpointInputConfiguration) -> dict:
     out: dict = {}
     if "instance_type" in value:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: EndpointInputConfiguration) -> dict:
         import capo_sagemaker.types.production_variant_serverless_config
 
         out["ServerlessConfig"] = (
-            capo_sagemaker.types.production_variant_serverless_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_config._serialize_aws_json_1_1(
                 value["serverless_config"]
             )
         )
@@ -54,20 +54,20 @@ def serialize_aws_json_1_1(value: EndpointInputConfiguration) -> dict:
         import capo_sagemaker.types.environment_parameter_ranges
 
         out["EnvironmentParameterRanges"] = (
-            capo_sagemaker.types.environment_parameter_ranges.serialize_aws_json_1_1(
+            capo_sagemaker.types.environment_parameter_ranges._serialize_aws_json_1_1(
                 value["environment_parameter_ranges"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EndpointInputConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointInputConfiguration:
     out: EndpointInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.production_variant_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointInputConfiguration:
         import capo_sagemaker.types.production_variant_serverless_config
 
         out["serverless_config"] = (
-            capo_sagemaker.types.production_variant_serverless_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_config._deserialize_aws_json_1_1(
                 data["ServerlessConfig"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointInputConfiguration:
         import capo_sagemaker.types.environment_parameter_ranges
 
         out["environment_parameter_ranges"] = (
-            capo_sagemaker.types.environment_parameter_ranges.deserialize_aws_json_1_1(
+            capo_sagemaker.types.environment_parameter_ranges._deserialize_aws_json_1_1(
                 data["EnvironmentParameterRanges"]
             )
         )

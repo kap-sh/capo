@@ -19,7 +19,7 @@ class ListResourcePoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourcePoliciesResponse:
+def _deserialize_json(data: dict) -> ListResourcePoliciesResponse:
     out: ListResourcePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListResourcePoliciesResponse:
         import capo_mpa.types.list_resource_policies_response_resource_policies
 
         out["resource_policies"] = (
-            capo_mpa.types.list_resource_policies_response_resource_policies.deserialize_json(
+            capo_mpa.types.list_resource_policies_response_resource_policies._deserialize_json(
                 data["ResourcePolicies"]
             )
         )

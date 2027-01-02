@@ -11,7 +11,7 @@ FlowTraceNodeOutputNextList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowTraceNodeOutputNextList:
+def _deserialize_json(data: list) -> FlowTraceNodeOutputNextList:
     import capo_bedrock_agent_runtime.types.flow_trace_node_output_next
 
     out: FlowTraceNodeOutputNextList = []
@@ -19,12 +19,12 @@ def deserialize_json(data: list) -> FlowTraceNodeOutputNextList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.flow_trace_node_output_next.deserialize_json(
+            capo_bedrock_agent_runtime.types.flow_trace_node_output_next._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: FlowTraceNodeOutputNextList) -> list[Any]:
+def _redact_sensitive(value: FlowTraceNodeOutputNextList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

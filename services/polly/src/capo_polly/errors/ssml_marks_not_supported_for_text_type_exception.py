@@ -16,7 +16,7 @@ class SsmlMarksNotSupportedForTextTypeException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SsmlMarksNotSupportedForTextTypeException_:
+def _deserialize_json(data: dict) -> SsmlMarksNotSupportedForTextTypeException_:
     out: SsmlMarksNotSupportedForTextTypeException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -46,7 +46,7 @@ class SsmlMarksNotSupportedForTextTypeException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "SsmlMarksNotSupportedForTextTypeException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

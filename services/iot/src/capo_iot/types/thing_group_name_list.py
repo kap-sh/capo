@@ -9,5 +9,5 @@ ThingGroupNameList: TypeAlias = list["capo_iot.types.thing_group_name.ThingGroup
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThingGroupNameList:
+def _deserialize_json(data: list) -> ThingGroupNameList:
     return [item for item in data if item is not None]

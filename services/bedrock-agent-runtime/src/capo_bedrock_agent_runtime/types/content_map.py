@@ -11,12 +11,12 @@ ContentMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContentMap:
+def _deserialize_json(data: dict) -> ContentMap:
     out: ContentMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_bedrock_agent_runtime.types.parameters
 
-        out[key] = capo_bedrock_agent_runtime.types.parameters.deserialize_json(value)
+        out[key] = capo_bedrock_agent_runtime.types.parameters._deserialize_json(value)
     return out

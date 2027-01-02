@@ -11,7 +11,7 @@ ScalingActivities: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ScalingActivities:
+def _deserialize_aws_json_1_1(data: list) -> ScalingActivities:
     import capo_application_auto_scaling.types.scaling_activity
 
     out: ScalingActivities = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ScalingActivities:
         if item is None:
             continue
         out.append(
-            capo_application_auto_scaling.types.scaling_activity.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scaling_activity._deserialize_aws_json_1_1(
                 item
             )
         )

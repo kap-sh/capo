@@ -19,13 +19,13 @@ class MetricValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MetricValue:
+def _deserialize_ec2_query(el: Element) -> MetricValue:
     out: MetricValue = {}  # type: ignore[typeddict-item]
     child_metric = el.find("metric")
     if child_metric is not None:
         import capo_ec2.types.metric
 
-        out["metric"] = capo_ec2.types.metric.deserialize_ec2_query(child_metric)
+        out["metric"] = capo_ec2.types.metric._deserialize_ec2_query(child_metric)
     child_value = el.find("value")
     if child_value is not None:
         out["value"] = float(child_value.text or "")

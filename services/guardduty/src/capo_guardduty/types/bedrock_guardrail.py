@@ -16,7 +16,7 @@ class BedrockGuardrail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BedrockGuardrail:
+def _deserialize_json(data: dict) -> BedrockGuardrail:
     out: BedrockGuardrail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

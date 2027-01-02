@@ -18,12 +18,12 @@ class CreateInvitationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateInvitationOutput:
+def _deserialize_cbor(data: dict) -> CreateInvitationOutput:
     out: CreateInvitationOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_assurance.types.invitation_status
 
-        out["status"] = capo_assurance.types.invitation_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.invitation_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_cbor(data: dict) -> CreateInvitationOutput:
     if data.get("expiresAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["expires_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["expires_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["expiresAt"]
         )
     return out

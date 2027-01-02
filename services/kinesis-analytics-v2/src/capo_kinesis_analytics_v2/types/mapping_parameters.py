@@ -21,13 +21,13 @@ class MappingParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MappingParameters) -> dict:
+def _serialize_aws_json_1_1(value: MappingParameters) -> dict:
     out: dict = {}
     if "json_mapping_parameters" in value:
         import capo_kinesis_analytics_v2.types.json_mapping_parameters
 
         out["JSONMappingParameters"] = (
-            capo_kinesis_analytics_v2.types.json_mapping_parameters.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.json_mapping_parameters._serialize_aws_json_1_1(
                 value["json_mapping_parameters"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: MappingParameters) -> dict:
         import capo_kinesis_analytics_v2.types.csv_mapping_parameters
 
         out["CSVMappingParameters"] = (
-            capo_kinesis_analytics_v2.types.csv_mapping_parameters.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.csv_mapping_parameters._serialize_aws_json_1_1(
                 value["csv_mapping_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MappingParameters:
+def _deserialize_aws_json_1_1(data: dict) -> MappingParameters:
     out: MappingParameters = {}  # type: ignore[typeddict-item]
     if data.get("JSONMappingParameters") is not None:
         import capo_kinesis_analytics_v2.types.json_mapping_parameters
 
         out["json_mapping_parameters"] = (
-            capo_kinesis_analytics_v2.types.json_mapping_parameters.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.json_mapping_parameters._deserialize_aws_json_1_1(
                 data["JSONMappingParameters"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> MappingParameters:
         import capo_kinesis_analytics_v2.types.csv_mapping_parameters
 
         out["csv_mapping_parameters"] = (
-            capo_kinesis_analytics_v2.types.csv_mapping_parameters.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.csv_mapping_parameters._deserialize_aws_json_1_1(
                 data["CSVMappingParameters"]
             )
         )

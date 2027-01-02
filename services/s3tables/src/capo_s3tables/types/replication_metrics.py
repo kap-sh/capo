@@ -14,23 +14,25 @@ class ReplicationMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationMetrics) -> dict:
+def _serialize_json(value: ReplicationMetrics) -> dict:
     out: dict = {}
     import capo_s3tables.types.replication_metrics_status
 
-    out["status"] = capo_s3tables.types.replication_metrics_status.serialize_json(
+    out["status"] = capo_s3tables.types.replication_metrics_status._serialize_json(
         value["status"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ReplicationMetrics:
+def _deserialize_json(data: dict) -> ReplicationMetrics:
     out: ReplicationMetrics = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_s3tables.types.replication_metrics_status
 
-        out["status"] = capo_s3tables.types.replication_metrics_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_s3tables.types.replication_metrics_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing

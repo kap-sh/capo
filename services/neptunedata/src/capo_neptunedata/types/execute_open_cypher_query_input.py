@@ -11,7 +11,7 @@ class ExecuteOpenCypherQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteOpenCypherQueryInput) -> dict:
+def _serialize_json(value: ExecuteOpenCypherQueryInput) -> dict:
     out: dict = {}
     out["query"] = value["open_cypher_query"]
     if "parameters" in value:

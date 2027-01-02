@@ -183,12 +183,12 @@ class GetCodeFindingOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCodeFindingOutput:
+def _deserialize_json(data: dict) -> GetCodeFindingOutput:
     out: GetCodeFindingOutput = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_continuum.types.finding_type
 
-        out["type"] = capo_continuum.types.finding_type.deserialize_json(data["type"])
+        out["type"] = capo_continuum.types.finding_type._deserialize_json(data["type"])
     else:
         import typing
 
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
     if data.get("severity") is not None:
         import capo_continuum.types.finding_severity_id
 
-        out["severity"] = capo_continuum.types.finding_severity_id.deserialize_json(
+        out["severity"] = capo_continuum.types.finding_severity_id._deserialize_json(
             data["severity"]
         )
     else:
@@ -220,7 +220,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
     if data.get("cweIds") is not None:
         import capo_continuum.types.cwe_id_list
 
-        out["cwe_ids"] = capo_continuum.types.cwe_id_list.deserialize_json(
+        out["cwe_ids"] = capo_continuum.types.cwe_id_list._deserialize_json(
             data["cweIds"]
         )
     if data.get("owaspCategory") is not None:
@@ -239,7 +239,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.affected_package_list
 
         out["affected_packages"] = (
-            capo_continuum.types.affected_package_list.deserialize_json(
+            capo_continuum.types.affected_package_list._deserialize_json(
                 data["affectedPackages"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.finding_string_list
 
         out["relevant_inputs"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["relevantInputs"]
             )
         )
@@ -257,14 +257,14 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.finding_string_list
 
         out["steps_to_reproduce"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["stepsToReproduce"]
             )
         )
     if data.get("validation") is not None:
         import capo_continuum.types.finding_validation
 
-        out["validation"] = capo_continuum.types.finding_validation.deserialize_json(
+        out["validation"] = capo_continuum.types.finding_validation._deserialize_json(
             data["validation"]
         )
     if data.get("endLine") is not None:
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.finding_string_list
 
         out["mitre_techniques"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["mitreTechniques"]
             )
         )
@@ -281,14 +281,14 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.finding_string_list
 
         out["remediation_references"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["remediationReferences"]
             )
         )
     if data.get("ocsfClass") is not None:
         import capo_continuum.types.finding_ocsf_class
 
-        out["ocsf_class"] = capo_continuum.types.finding_ocsf_class.deserialize_json(
+        out["ocsf_class"] = capo_continuum.types.finding_ocsf_class._deserialize_json(
             data["ocsfClass"]
         )
     if data.get("ocsfSchemaVersion") is not None:
@@ -313,7 +313,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.finding_string_list
 
         out["finding_types"] = (
-            capo_continuum.types.finding_string_list.deserialize_json(
+            capo_continuum.types.finding_string_list._deserialize_json(
                 data["findingTypes"]
             )
         )
@@ -321,20 +321,20 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.finding_vulnerability_list
 
         out["vulnerabilities"] = (
-            capo_continuum.types.finding_vulnerability_list.deserialize_json(
+            capo_continuum.types.finding_vulnerability_list._deserialize_json(
                 data["vulnerabilities"]
             )
         )
     if data.get("resources") is not None:
         import capo_continuum.types.finding_resource_list
 
-        out["resources"] = capo_continuum.types.finding_resource_list.deserialize_json(
+        out["resources"] = capo_continuum.types.finding_resource_list._deserialize_json(
             data["resources"]
         )
     if data.get("posture") is not None:
         import capo_continuum.types.finding_posture
 
-        out["posture"] = capo_continuum.types.finding_posture.deserialize_json(
+        out["posture"] = capo_continuum.types.finding_posture._deserialize_json(
             data["posture"]
         )
     if data.get("findingId") is not None:
@@ -372,7 +372,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
     if data.get("status") is not None:
         import capo_continuum.types.finding_status
 
-        out["status"] = capo_continuum.types.finding_status.deserialize_json(
+        out["status"] = capo_continuum.types.finding_status._deserialize_json(
             data["status"]
         )
     else:
@@ -411,7 +411,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.finding_discard_reason
 
         out["discard_reason"] = (
-            capo_continuum.types.finding_discard_reason.deserialize_json(
+            capo_continuum.types.finding_discard_reason._deserialize_json(
                 data["discardReason"]
             )
         )
@@ -431,7 +431,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.code_source_repository
 
         out["source_repository"] = (
-            capo_continuum.types.code_source_repository.deserialize_json(
+            capo_continuum.types.code_source_repository._deserialize_json(
                 data["sourceRepository"]
             )
         )
@@ -439,7 +439,7 @@ def deserialize_json(data: dict) -> GetCodeFindingOutput:
         import capo_continuum.types.not_pursued_reason
 
         out["not_pursued_reason"] = (
-            capo_continuum.types.not_pursued_reason.deserialize_json(
+            capo_continuum.types.not_pursued_reason._deserialize_json(
                 data["notPursuedReason"]
             )
         )

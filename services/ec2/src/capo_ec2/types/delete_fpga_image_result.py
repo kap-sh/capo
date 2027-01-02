@@ -19,7 +19,7 @@ DeleteFpgaImageResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteFpgaImageResult:
+def _deserialize_ec2_query(el: Element) -> DeleteFpgaImageResult:
     out: DeleteFpgaImageResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

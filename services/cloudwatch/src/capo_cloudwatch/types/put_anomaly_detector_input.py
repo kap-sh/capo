@@ -45,7 +45,7 @@ class PutAnomalyDetectorInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
+def _serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_aws_json_1_0(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_aws_json_1_0(
             value["dimensions"]
         )
     if "stat" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.anomaly_detector_configuration
 
         out["Configuration"] = (
-            capo_cloudwatch.types.anomaly_detector_configuration.serialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_configuration._serialize_aws_json_1_0(
                 value["configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.metric_characteristics
 
         out["MetricCharacteristics"] = (
-            capo_cloudwatch.types.metric_characteristics.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_characteristics._serialize_aws_json_1_0(
                 value["metric_characteristics"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.single_metric_anomaly_detector
 
         out["SingleMetricAnomalyDetector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.serialize_aws_json_1_0(
+            capo_cloudwatch.types.single_metric_anomaly_detector._serialize_aws_json_1_0(
                 value["single_metric_anomaly_detector"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.metric_math_anomaly_detector
 
         out["MetricMathAnomalyDetector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_math_anomaly_detector._serialize_aws_json_1_0(
                 value["metric_math_anomaly_detector"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_0(value: PutAnomalyDetectorInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutAnomalyDetectorInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -106,7 +106,7 @@ def serialize_query(
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        capo_cloudwatch.types.dimensions.serialize_query(
+        capo_cloudwatch.types.dimensions._serialize_query(
             value["dimensions"], pairs, f"{key_prefix}Dimensions"
         )
     if "stat" in value:
@@ -114,19 +114,19 @@ def serialize_query(
     if "configuration" in value:
         import capo_cloudwatch.types.anomaly_detector_configuration
 
-        capo_cloudwatch.types.anomaly_detector_configuration.serialize_query(
+        capo_cloudwatch.types.anomaly_detector_configuration._serialize_query(
             value["configuration"], pairs, f"{key_prefix}Configuration"
         )
     if "metric_characteristics" in value:
         import capo_cloudwatch.types.metric_characteristics
 
-        capo_cloudwatch.types.metric_characteristics.serialize_query(
+        capo_cloudwatch.types.metric_characteristics._serialize_query(
             value["metric_characteristics"], pairs, f"{key_prefix}MetricCharacteristics"
         )
     if "single_metric_anomaly_detector" in value:
         import capo_cloudwatch.types.single_metric_anomaly_detector
 
-        capo_cloudwatch.types.single_metric_anomaly_detector.serialize_query(
+        capo_cloudwatch.types.single_metric_anomaly_detector._serialize_query(
             value["single_metric_anomaly_detector"],
             pairs,
             f"{key_prefix}SingleMetricAnomalyDetector",
@@ -134,7 +134,7 @@ def serialize_query(
     if "metric_math_anomaly_detector" in value:
         import capo_cloudwatch.types.metric_math_anomaly_detector
 
-        capo_cloudwatch.types.metric_math_anomaly_detector.serialize_query(
+        capo_cloudwatch.types.metric_math_anomaly_detector._serialize_query(
             value["metric_math_anomaly_detector"],
             pairs,
             f"{key_prefix}MetricMathAnomalyDetector",
@@ -142,7 +142,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutAnomalyDetectorInput) -> dict:
+def _serialize_cbor(value: PutAnomalyDetectorInput) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -151,7 +151,7 @@ def serialize_cbor(value: PutAnomalyDetectorInput) -> dict:
     if "dimensions" in value:
         import capo_cloudwatch.types.dimensions
 
-        out["Dimensions"] = capo_cloudwatch.types.dimensions.serialize_cbor(
+        out["Dimensions"] = capo_cloudwatch.types.dimensions._serialize_cbor(
             value["dimensions"]
         )
     if "stat" in value:
@@ -160,7 +160,7 @@ def serialize_cbor(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.anomaly_detector_configuration
 
         out["Configuration"] = (
-            capo_cloudwatch.types.anomaly_detector_configuration.serialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_configuration._serialize_cbor(
                 value["configuration"]
             )
         )
@@ -168,7 +168,7 @@ def serialize_cbor(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.metric_characteristics
 
         out["MetricCharacteristics"] = (
-            capo_cloudwatch.types.metric_characteristics.serialize_cbor(
+            capo_cloudwatch.types.metric_characteristics._serialize_cbor(
                 value["metric_characteristics"]
             )
         )
@@ -176,7 +176,7 @@ def serialize_cbor(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.single_metric_anomaly_detector
 
         out["SingleMetricAnomalyDetector"] = (
-            capo_cloudwatch.types.single_metric_anomaly_detector.serialize_cbor(
+            capo_cloudwatch.types.single_metric_anomaly_detector._serialize_cbor(
                 value["single_metric_anomaly_detector"]
             )
         )
@@ -184,7 +184,7 @@ def serialize_cbor(value: PutAnomalyDetectorInput) -> dict:
         import capo_cloudwatch.types.metric_math_anomaly_detector
 
         out["MetricMathAnomalyDetector"] = (
-            capo_cloudwatch.types.metric_math_anomaly_detector.serialize_cbor(
+            capo_cloudwatch.types.metric_math_anomaly_detector._serialize_cbor(
                 value["metric_math_anomaly_detector"]
             )
         )

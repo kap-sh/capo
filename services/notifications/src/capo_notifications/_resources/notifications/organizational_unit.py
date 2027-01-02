@@ -76,7 +76,7 @@ class OrganizationalUnit:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateOrganizationalUnit")
         )
         input_: capo_notifications.types.associate_organizational_unit_request.AssociateOrganizationalUnitRequest = {
@@ -128,7 +128,7 @@ class OrganizationalUnit:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateOrganizationalUnit")
         )
         input_: capo_notifications.types.disassociate_organizational_unit_request.DisassociateOrganizationalUnitRequest = {
@@ -182,7 +182,7 @@ class OrganizationalUnit:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOrganizationalUnits")
         )
         input_: capo_notifications.types.list_organizational_units_request.ListOrganizationalUnitsRequest = {
@@ -245,7 +245,7 @@ class AsyncOrganizationalUnit:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateOrganizationalUnit")
         )
         input_: capo_notifications.types.associate_organizational_unit_request.AssociateOrganizationalUnitRequest = {
@@ -298,7 +298,7 @@ class AsyncOrganizationalUnit:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateOrganizationalUnit")
         )
         input_: capo_notifications.types.disassociate_organizational_unit_request.DisassociateOrganizationalUnitRequest = {
@@ -353,7 +353,7 @@ class AsyncOrganizationalUnit:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListOrganizationalUnits")
         )
         input_: capo_notifications.types.list_organizational_units_request.ListOrganizationalUnitsRequest = {

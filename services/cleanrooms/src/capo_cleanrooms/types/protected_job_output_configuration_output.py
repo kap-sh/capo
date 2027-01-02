@@ -36,12 +36,12 @@ ProtectedJobOutputConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobOutputConfigurationOutput:
+def _deserialize_json(data: dict) -> ProtectedJobOutputConfigurationOutput:
     if data.get("s3") is not None:
         import capo_cleanrooms.types.protected_job_s3_output_configuration_output
 
         return {
-            "s3": capo_cleanrooms.types.protected_job_s3_output_configuration_output.deserialize_json(
+            "s3": capo_cleanrooms.types.protected_job_s3_output_configuration_output._deserialize_json(
                 data["s3"]
             )
         }
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ProtectedJobOutputConfigurationOutput:
         import capo_cleanrooms.types.protected_job_member_output_configuration_output
 
         return {
-            "member": capo_cleanrooms.types.protected_job_member_output_configuration_output.deserialize_json(
+            "member": capo_cleanrooms.types.protected_job_member_output_configuration_output._deserialize_json(
                 data["member"]
             )
         }
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ProtectedJobOutputConfigurationOutput:
         import capo_cleanrooms.types.intermediate_table_output_configuration
 
         return {
-            "intermediateTable": capo_cleanrooms.types.intermediate_table_output_configuration.deserialize_json(
+            "intermediateTable": capo_cleanrooms.types.intermediate_table_output_configuration._deserialize_json(
                 data["intermediateTable"]
             )
         }

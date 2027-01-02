@@ -11,12 +11,12 @@ MatchRationale: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MatchRationale:
+def _deserialize_json(data: list) -> MatchRationale:
     import capo_datazone.types.match_rationale_item
 
     out: MatchRationale = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.match_rationale_item.deserialize_json(item))
+        out.append(capo_datazone.types.match_rationale_item._deserialize_json(item))
     return out

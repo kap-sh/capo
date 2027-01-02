@@ -8,6 +8,6 @@ class PutLoggingOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutLoggingOptionsResponse:
+def _deserialize_json(data: dict) -> PutLoggingOptionsResponse:
     out: PutLoggingOptionsResponse = {}  # type: ignore[typeddict-item]
     return out

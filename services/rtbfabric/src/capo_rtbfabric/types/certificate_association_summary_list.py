@@ -11,7 +11,7 @@ CertificateAssociationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CertificateAssociationSummaryList:
+def _deserialize_json(data: list) -> CertificateAssociationSummaryList:
     import capo_rtbfabric.types.certificate_association_summary
 
     out: CertificateAssociationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CertificateAssociationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_rtbfabric.types.certificate_association_summary.deserialize_json(item)
+            capo_rtbfabric.types.certificate_association_summary._deserialize_json(item)
         )
     return out

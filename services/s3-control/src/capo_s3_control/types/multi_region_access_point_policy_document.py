@@ -23,14 +23,14 @@ class MultiRegionAccessPointPolicyDocument(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MultiRegionAccessPointPolicyDocument:
+def _deserialize_xml(el: Element) -> MultiRegionAccessPointPolicyDocument:
     out: MultiRegionAccessPointPolicyDocument = {}  # type: ignore[typeddict-item]
     child_established = el.find("Established")
     if child_established is not None:
         import capo_s3_control.types.established_multi_region_access_point_policy
 
         out["established"] = (
-            capo_s3_control.types.established_multi_region_access_point_policy.deserialize_xml(
+            capo_s3_control.types.established_multi_region_access_point_policy._deserialize_xml(
                 child_established
             )
         )
@@ -39,7 +39,7 @@ def deserialize_xml(el: Element) -> MultiRegionAccessPointPolicyDocument:
         import capo_s3_control.types.proposed_multi_region_access_point_policy
 
         out["proposed"] = (
-            capo_s3_control.types.proposed_multi_region_access_point_policy.deserialize_xml(
+            capo_s3_control.types.proposed_multi_region_access_point_policy._deserialize_xml(
                 child_proposed
             )
         )

@@ -10,9 +10,9 @@ MappingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MappingType) -> str:
+def _serialize_json(value: MappingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MappingType:
+def _deserialize_json(data: str) -> MappingType:
     return cast(MappingType, data)

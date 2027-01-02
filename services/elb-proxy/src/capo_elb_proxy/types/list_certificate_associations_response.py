@@ -19,13 +19,13 @@ class ListCertificateAssociationsResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCertificateAssociationsResponse:
+def _deserialize_cbor(data: dict) -> ListCertificateAssociationsResponse:
     out: ListCertificateAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_elb_proxy.types.certificate_association_list
 
         out["items"] = (
-            capo_elb_proxy.types.certificate_association_list.deserialize_cbor(
+            capo_elb_proxy.types.certificate_association_list._deserialize_cbor(
                 data["items"]
             )
         )

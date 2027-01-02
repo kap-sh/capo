@@ -12,19 +12,19 @@ ServiceUpdateStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ServiceUpdateStatus) -> str:
+def _to_query_text(value: ServiceUpdateStatus) -> str:
     return value
 
 
-def from_query_text(text: str) -> ServiceUpdateStatus:
+def _from_query_text(text: str) -> ServiceUpdateStatus:
     return cast(ServiceUpdateStatus, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: ServiceUpdateStatus, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> ServiceUpdateStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ServiceUpdateStatus:
+    return _from_query_text(el.text or "")

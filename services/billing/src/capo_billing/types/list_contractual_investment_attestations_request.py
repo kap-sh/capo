@@ -24,7 +24,9 @@ class ListContractualInvestmentAttestationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListContractualInvestmentAttestationsRequest) -> dict:
+def _serialize_aws_json_1_0(
+    value: ListContractualInvestmentAttestationsRequest,
+) -> dict:
     out: dict = {}
     out["contractArn"] = value["contract_arn"]
     if "investment_summary_id" in value:

@@ -92,13 +92,13 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("accessKeyDetails") is not None:
         import capo_guardduty.types.access_key_details
 
         out["access_key_details"] = (
-            capo_guardduty.types.access_key_details.deserialize_json(
+            capo_guardduty.types.access_key_details._deserialize_json(
                 data["accessKeyDetails"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.s3_bucket_details
 
         out["s3_bucket_details"] = (
-            capo_guardduty.types.s3_bucket_details.deserialize_json(
+            capo_guardduty.types.s3_bucket_details._deserialize_json(
                 data["s3BucketDetails"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.instance_details
 
         out["instance_details"] = (
-            capo_guardduty.types.instance_details.deserialize_json(
+            capo_guardduty.types.instance_details._deserialize_json(
                 data["instanceDetails"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.eks_cluster_details
 
         out["eks_cluster_details"] = (
-            capo_guardduty.types.eks_cluster_details.deserialize_json(
+            capo_guardduty.types.eks_cluster_details._deserialize_json(
                 data["eksClusterDetails"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.kubernetes_details
 
         out["kubernetes_details"] = (
-            capo_guardduty.types.kubernetes_details.deserialize_json(
+            capo_guardduty.types.kubernetes_details._deserialize_json(
                 data["kubernetesDetails"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.ebs_volume_details
 
         out["ebs_volume_details"] = (
-            capo_guardduty.types.ebs_volume_details.deserialize_json(
+            capo_guardduty.types.ebs_volume_details._deserialize_json(
                 data["ebsVolumeDetails"]
             )
         )
@@ -148,27 +148,27 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.ecs_cluster_details
 
         out["ecs_cluster_details"] = (
-            capo_guardduty.types.ecs_cluster_details.deserialize_json(
+            capo_guardduty.types.ecs_cluster_details._deserialize_json(
                 data["ecsClusterDetails"]
             )
         )
     if data.get("containerDetails") is not None:
         import capo_guardduty.types.container
 
-        out["container_details"] = capo_guardduty.types.container.deserialize_json(
+        out["container_details"] = capo_guardduty.types.container._deserialize_json(
             data["containerDetails"]
         )
     if data.get("lambdaDetails") is not None:
         import capo_guardduty.types.lambda_details
 
-        out["lambda_details"] = capo_guardduty.types.lambda_details.deserialize_json(
+        out["lambda_details"] = capo_guardduty.types.lambda_details._deserialize_json(
             data["lambdaDetails"]
         )
     if data.get("rdsDbInstanceDetails") is not None:
         import capo_guardduty.types.rds_db_instance_details
 
         out["rds_db_instance_details"] = (
-            capo_guardduty.types.rds_db_instance_details.deserialize_json(
+            capo_guardduty.types.rds_db_instance_details._deserialize_json(
                 data["rdsDbInstanceDetails"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.rds_limitless_db_details
 
         out["rds_limitless_db_details"] = (
-            capo_guardduty.types.rds_limitless_db_details.deserialize_json(
+            capo_guardduty.types.rds_limitless_db_details._deserialize_json(
                 data["rdsLimitlessDbDetails"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.rds_db_user_details
 
         out["rds_db_user_details"] = (
-            capo_guardduty.types.rds_db_user_details.deserialize_json(
+            capo_guardduty.types.rds_db_user_details._deserialize_json(
                 data["rdsDbUserDetails"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.ebs_snapshot_details
 
         out["ebs_snapshot_details"] = (
-            capo_guardduty.types.ebs_snapshot_details.deserialize_json(
+            capo_guardduty.types.ebs_snapshot_details._deserialize_json(
                 data["ebsSnapshotDetails"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.ec2_image_details
 
         out["ec2_image_details"] = (
-            capo_guardduty.types.ec2_image_details.deserialize_json(
+            capo_guardduty.types.ec2_image_details._deserialize_json(
                 data["ec2ImageDetails"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.recovery_point_details
 
         out["recovery_point_details"] = (
-            capo_guardduty.types.recovery_point_details.deserialize_json(
+            capo_guardduty.types.recovery_point_details._deserialize_json(
                 data["recoveryPointDetails"]
             )
         )
@@ -216,26 +216,26 @@ def deserialize_json(data: dict) -> Resource:
         import capo_guardduty.types.bedrock_guardrail_details
 
         out["bedrock_guardrail_details"] = (
-            capo_guardduty.types.bedrock_guardrail_details.deserialize_json(
+            capo_guardduty.types.bedrock_guardrail_details._deserialize_json(
                 data["bedrockGuardrailDetails"]
             )
         )
     if data.get("modelDetails") is not None:
         import capo_guardduty.types.model_details
 
-        out["model_details"] = capo_guardduty.types.model_details.deserialize_json(
+        out["model_details"] = capo_guardduty.types.model_details._deserialize_json(
             data["modelDetails"]
         )
     return out
 
 
-def redact_sensitive(value: Resource) -> dict[str, Any]:
+def _redact_sensitive(value: Resource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_details" in value:
         import capo_guardduty.types.instance_details
 
         out["instance_details"] = (
-            capo_guardduty.types.instance_details.redact_sensitive(
+            capo_guardduty.types.instance_details._redact_sensitive(
                 value["instance_details"]
             )
         )

@@ -14,12 +14,12 @@ class RunConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RunConfigurations) -> dict:
+def _serialize_json(value: RunConfigurations) -> dict:
     out: dict = {}
     if "vpc_config" in value:
         import capo_omics.types.vpc_config
 
-        out["vpcConfig"] = capo_omics.types.vpc_config.serialize_json(
+        out["vpcConfig"] = capo_omics.types.vpc_config._serialize_json(
             value["vpc_config"]
         )
     return out

@@ -13,7 +13,7 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Schedule) -> dict:
+def _serialize_aws_json_1_0(value: Schedule) -> dict:
     out: dict = {}
     if "schedule_expression" in value:
         out["scheduleExpression"] = value["schedule_expression"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_0(value: Schedule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Schedule:
+def _deserialize_aws_json_1_0(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("scheduleExpression") is not None:
         out["schedule_expression"] = data["scheduleExpression"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> Schedule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Schedule) -> dict:
+def _serialize_cbor(value: Schedule) -> dict:
     out: dict = {}
     if "schedule_expression" in value:
         out["scheduleExpression"] = value["schedule_expression"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: Schedule) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Schedule:
+def _deserialize_cbor(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("scheduleExpression") is not None:
         out["schedule_expression"] = data["scheduleExpression"]

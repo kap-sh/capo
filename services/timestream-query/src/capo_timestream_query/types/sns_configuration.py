@@ -14,13 +14,13 @@ class SnsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SnsConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: SnsConfiguration) -> dict:
     out: dict = {}
     out["TopicArn"] = value["topic_arn"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SnsConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SnsConfiguration:
     out: SnsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TopicArn") is not None:
         out["topic_arn"] = data["TopicArn"]

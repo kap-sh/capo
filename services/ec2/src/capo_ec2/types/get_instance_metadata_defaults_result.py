@@ -18,14 +18,14 @@ class GetInstanceMetadataDefaultsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetInstanceMetadataDefaultsResult:
+def _deserialize_ec2_query(el: Element) -> GetInstanceMetadataDefaultsResult:
     out: GetInstanceMetadataDefaultsResult = {}  # type: ignore[typeddict-item]
     child_account_level = el.find("accountLevel")
     if child_account_level is not None:
         import capo_ec2.types.instance_metadata_defaults_response
 
         out["account_level"] = (
-            capo_ec2.types.instance_metadata_defaults_response.deserialize_ec2_query(
+            capo_ec2.types.instance_metadata_defaults_response._deserialize_ec2_query(
                 child_account_level
             )
         )

@@ -30,7 +30,7 @@ AssistantAssociationInputData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssistantAssociationInputData) -> dict:
+def _serialize_json(value: AssistantAssociationInputData) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AssistantAssociationInputData: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: AssistantAssociationInputData) -> dict:
         import capo_qconnect.types.external_bedrock_knowledge_base_config
 
         return {
-            "externalBedrockKnowledgeBaseConfig": capo_qconnect.types.external_bedrock_knowledge_base_config.serialize_json(
+            "externalBedrockKnowledgeBaseConfig": capo_qconnect.types.external_bedrock_knowledge_base_config._serialize_json(
                 value["externalBedrockKnowledgeBaseConfig"]
             )
         }

@@ -16,26 +16,26 @@ class SynchronizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SynchronizationConfiguration) -> dict:
+def _serialize_json(value: SynchronizationConfiguration) -> dict:
     out: dict = {}
     if "from_url" in value:
         import capo_bedrock_agentcore_control.types.from_url_synchronization_configuration
 
         out["fromUrl"] = (
-            capo_bedrock_agentcore_control.types.from_url_synchronization_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.from_url_synchronization_configuration._serialize_json(
                 value["from_url"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SynchronizationConfiguration:
+def _deserialize_json(data: dict) -> SynchronizationConfiguration:
     out: SynchronizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fromUrl") is not None:
         import capo_bedrock_agentcore_control.types.from_url_synchronization_configuration
 
         out["from_url"] = (
-            capo_bedrock_agentcore_control.types.from_url_synchronization_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.from_url_synchronization_configuration._deserialize_json(
                 data["fromUrl"]
             )
         )

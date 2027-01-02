@@ -9,5 +9,5 @@ EnabledControlIdentifiers: TypeAlias = list["capo_controltower.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledControlIdentifiers) -> list:
+def _serialize_json(value: EnabledControlIdentifiers) -> list:
     return list(value)

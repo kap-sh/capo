@@ -16,13 +16,13 @@ class GetIngestedDocumentAclResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIngestedDocumentAclResponse:
+def _deserialize_json(data: dict) -> GetIngestedDocumentAclResponse:
     out: GetIngestedDocumentAclResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentAcl") is not None:
         import capo_bedrock_agent_runtime.types.document_acl
 
         out["document_acl"] = (
-            capo_bedrock_agent_runtime.types.document_acl.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl._deserialize_json(
                 data["documentAcl"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GetIngestedDocumentAclResponse:
     return out
 
 
-def redact_sensitive(value: GetIngestedDocumentAclResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetIngestedDocumentAclResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document_acl" in value:
         out["document_acl"] = "*** Sensitive Data Redacted ***"

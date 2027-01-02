@@ -16,13 +16,13 @@ class GetServerStrategiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServerStrategiesResponse:
+def _deserialize_json(data: dict) -> GetServerStrategiesResponse:
     out: GetServerStrategiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("serverStrategies") is not None:
         import capo_migrationhubstrategy.types.server_strategies
 
         out["server_strategies"] = (
-            capo_migrationhubstrategy.types.server_strategies.deserialize_json(
+            capo_migrationhubstrategy.types.server_strategies._deserialize_json(
                 data["serverStrategies"]
             )
         )

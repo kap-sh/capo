@@ -39,7 +39,7 @@ class CreateJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateJobResponse:
+def _deserialize_json(data: dict) -> CreateJobResponse:
     out: CreateJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -47,26 +47,26 @@ def deserialize_json(data: dict) -> CreateJobResponse:
         import capo_dataexchange.types.asset_configuration
 
         out["asset_configuration"] = (
-            capo_dataexchange.types.asset_configuration.deserialize_json(
+            capo_dataexchange.types.asset_configuration._deserialize_json(
                 data["AssetConfiguration"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["created_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["created_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("Details") is not None:
         import capo_dataexchange.types.response_details
 
-        out["details"] = capo_dataexchange.types.response_details.deserialize_json(
+        out["details"] = capo_dataexchange.types.response_details._deserialize_json(
             data["Details"]
         )
     if data.get("Errors") is not None:
         import capo_dataexchange.types.list_of_job_error
 
-        out["errors"] = capo_dataexchange.types.list_of_job_error.deserialize_json(
+        out["errors"] = capo_dataexchange.types.list_of_job_error._deserialize_json(
             data["Errors"]
         )
     if data.get("Id") is not None:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> CreateJobResponse:
     if data.get("UpdatedAt") is not None:
         import capo_dataexchange.types.timestamp
 
-        out["updated_at"] = capo_dataexchange.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_dataexchange.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

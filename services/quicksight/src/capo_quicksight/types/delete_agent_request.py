@@ -11,6 +11,6 @@ class DeleteAgentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAgentRequest) -> dict:
+def _serialize_json(value: DeleteAgentRequest) -> dict:
     out: dict = {}
     return out

@@ -19,18 +19,20 @@ class OffPeakWindowOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OffPeakWindowOptionsStatus:
+def _deserialize_json(data: dict) -> OffPeakWindowOptionsStatus:
     out: OffPeakWindowOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.off_peak_window_options
 
-        out["options"] = capo_opensearch.types.off_peak_window_options.deserialize_json(
-            data["Options"]
+        out["options"] = (
+            capo_opensearch.types.off_peak_window_options._deserialize_json(
+                data["Options"]
+            )
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     return out

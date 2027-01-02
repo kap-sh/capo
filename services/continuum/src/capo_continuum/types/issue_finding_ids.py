@@ -9,5 +9,5 @@ IssueFindingIds: TypeAlias = list["capo_continuum.types.finding_id.FindingId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IssueFindingIds:
+def _deserialize_json(data: list) -> IssueFindingIds:
     return [item for item in data if item is not None]

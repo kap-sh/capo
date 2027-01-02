@@ -29,33 +29,37 @@ class AppQuota(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppQuota) -> dict:
+def _serialize_json(value: AppQuota) -> dict:
     out: dict = {}
     out["includedQuantity"] = value["included_quantity"]
     if "overage_policy" in value:
         import capo_appmonetization.types.overage_policy
 
-        out["overagePolicy"] = capo_appmonetization.types.overage_policy.serialize_json(
-            value["overage_policy"]
+        out["overagePolicy"] = (
+            capo_appmonetization.types.overage_policy._serialize_json(
+                value["overage_policy"]
+            )
         )
     if "overage_price" in value:
         import capo_appmonetization.types.price
 
-        out["overagePrice"] = capo_appmonetization.types.price.serialize_json(
+        out["overagePrice"] = capo_appmonetization.types.price._serialize_json(
             value["overage_price"]
         )
     if "tiered_overage" in value:
         import capo_appmonetization.types.tiered_overage
 
-        out["tieredOverage"] = capo_appmonetization.types.tiered_overage.serialize_json(
-            value["tiered_overage"]
+        out["tieredOverage"] = (
+            capo_appmonetization.types.tiered_overage._serialize_json(
+                value["tiered_overage"]
+            )
         )
     if "max_quantity" in value:
         out["maxQuantity"] = value["max_quantity"]
     return out
 
 
-def deserialize_json(data: dict) -> AppQuota:
+def _deserialize_json(data: dict) -> AppQuota:
     out: AppQuota = {}  # type: ignore[typeddict-item]
     if data.get("includedQuantity") is not None:
         out["included_quantity"] = data["includedQuantity"]
@@ -65,21 +69,21 @@ def deserialize_json(data: dict) -> AppQuota:
         import capo_appmonetization.types.overage_policy
 
         out["overage_policy"] = (
-            capo_appmonetization.types.overage_policy.deserialize_json(
+            capo_appmonetization.types.overage_policy._deserialize_json(
                 data["overagePolicy"]
             )
         )
     if data.get("overagePrice") is not None:
         import capo_appmonetization.types.price
 
-        out["overage_price"] = capo_appmonetization.types.price.deserialize_json(
+        out["overage_price"] = capo_appmonetization.types.price._deserialize_json(
             data["overagePrice"]
         )
     if data.get("tieredOverage") is not None:
         import capo_appmonetization.types.tiered_overage
 
         out["tiered_overage"] = (
-            capo_appmonetization.types.tiered_overage.deserialize_json(
+            capo_appmonetization.types.tiered_overage._deserialize_json(
                 data["tieredOverage"]
             )
         )

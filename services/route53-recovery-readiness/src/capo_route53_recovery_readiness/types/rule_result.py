@@ -27,13 +27,13 @@ class RuleResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RuleResult:
+def _deserialize_json(data: dict) -> RuleResult:
     out: RuleResult = {}  # type: ignore[typeddict-item]
     if data.get("lastCheckedTimestamp") is not None:
         import capo_route53_recovery_readiness.types.readiness_check_timestamp
 
         out["last_checked_timestamp"] = (
-            capo_route53_recovery_readiness.types.readiness_check_timestamp.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness_check_timestamp._deserialize_json(
                 data["lastCheckedTimestamp"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> RuleResult:
         import capo_route53_recovery_readiness.types.__list_of_message
 
         out["messages"] = (
-            capo_route53_recovery_readiness.types.__list_of_message.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of_message._deserialize_json(
                 data["messages"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> RuleResult:
         import capo_route53_recovery_readiness.types.readiness
 
         out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness._deserialize_json(
                 data["readiness"]
             )
         )

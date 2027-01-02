@@ -13,19 +13,19 @@ InstanceStateChangeList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceStateChangeList:
+def _deserialize_ec2_query(el: Element) -> InstanceStateChangeList:
     import capo_ec2.types.instance_state_change
 
     out: InstanceStateChangeList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_state_change.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_state_change._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceStateChangeList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceStateChangeList:
     import capo_ec2.types.instance_state_change
 
     out: InstanceStateChangeList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_state_change.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_state_change._deserialize_ec2_query(child))
     return out

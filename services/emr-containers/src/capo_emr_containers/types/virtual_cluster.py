@@ -63,7 +63,7 @@ class VirtualCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VirtualCluster:
+def _deserialize_json(data: dict) -> VirtualCluster:
     out: VirtualCluster = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -74,27 +74,29 @@ def deserialize_json(data: dict) -> VirtualCluster:
     if data.get("state") is not None:
         import capo_emr_containers.types.virtual_cluster_state
 
-        out["state"] = capo_emr_containers.types.virtual_cluster_state.deserialize_json(
-            data["state"]
+        out["state"] = (
+            capo_emr_containers.types.virtual_cluster_state._deserialize_json(
+                data["state"]
+            )
         )
     if data.get("containerProvider") is not None:
         import capo_emr_containers.types.container_provider
 
         out["container_provider"] = (
-            capo_emr_containers.types.container_provider.deserialize_json(
+            capo_emr_containers.types.container_provider._deserialize_json(
                 data["containerProvider"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_emr_containers.types.date
 
-        out["created_at"] = capo_emr_containers.types.date.deserialize_json(
+        out["created_at"] = capo_emr_containers.types.date._deserialize_json(
             data["createdAt"]
         )
     if data.get("tags") is not None:
         import capo_emr_containers.types.tag_map
 
-        out["tags"] = capo_emr_containers.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_emr_containers.types.tag_map._deserialize_json(data["tags"])
     if data.get("securityConfigurationId") is not None:
         out["security_configuration_id"] = data["securityConfigurationId"]
     if data.get("sessionEnabled") is not None:
@@ -103,7 +105,7 @@ def deserialize_json(data: dict) -> VirtualCluster:
         import capo_emr_containers.types.scheduler_configuration
 
         out["scheduler_configuration"] = (
-            capo_emr_containers.types.scheduler_configuration.deserialize_json(
+            capo_emr_containers.types.scheduler_configuration._deserialize_json(
                 data["schedulerConfiguration"]
             )
         )
@@ -111,7 +113,7 @@ def deserialize_json(data: dict) -> VirtualCluster:
         import capo_emr_containers.types.scheduler_status
 
         out["scheduler_status"] = (
-            capo_emr_containers.types.scheduler_status.deserialize_json(
+            capo_emr_containers.types.scheduler_status._deserialize_json(
                 data["schedulerStatus"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_json(data: dict) -> VirtualCluster:
         import capo_emr_containers.types.failure_reason
 
         out["failure_reason"] = (
-            capo_emr_containers.types.failure_reason.deserialize_json(
+            capo_emr_containers.types.failure_reason._deserialize_json(
                 data["failureReason"]
             )
         )

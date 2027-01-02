@@ -22,13 +22,13 @@ class ConnectorHealth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorHealth:
+def _deserialize_json(data: dict) -> ConnectorHealth:
     out: ConnectorHealth = {}  # type: ignore[typeddict-item]
     if data.get("connectorStatus") is not None:
         import capo_inspector2.types.connector_health_status
 
         out["connector_status"] = (
-            capo_inspector2.types.connector_health_status.deserialize_json(
+            capo_inspector2.types.connector_health_status._deserialize_json(
                 data["connectorStatus"]
             )
         )

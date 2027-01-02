@@ -24,21 +24,21 @@ class AccountFreeTrialStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountFreeTrialStatus:
+def _deserialize_json(data: dict) -> AccountFreeTrialStatus:
     out: AccountFreeTrialStatus = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
     if data.get("EvaluatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["evaluated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["evaluated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["EvaluatedAt"]
         )
     if data.get("FreeTrialStatuses") is not None:
         import capo_securityhub.types.free_trial_status_list
 
         out["free_trial_statuses"] = (
-            capo_securityhub.types.free_trial_status_list.deserialize_json(
+            capo_securityhub.types.free_trial_status_list._deserialize_json(
                 data["FreeTrialStatuses"]
             )
         )

@@ -19,20 +19,20 @@ class ScoringStrategyConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScoringStrategyConstraints:
+def _deserialize_json(data: dict) -> ScoringStrategyConstraints:
     out: ScoringStrategyConstraints = {}  # type: ignore[typeddict-item]
     if data.get("scoringStrategy") is not None:
         import capo_eks.types.allowed_values_constraint
 
         out["scoring_strategy"] = (
-            capo_eks.types.allowed_values_constraint.deserialize_json(
+            capo_eks.types.allowed_values_constraint._deserialize_json(
                 data["scoringStrategy"]
             )
         )
     if data.get("resources") is not None:
         import capo_eks.types.resource_constraints
 
-        out["resources"] = capo_eks.types.resource_constraints.deserialize_json(
+        out["resources"] = capo_eks.types.resource_constraints._deserialize_json(
             data["resources"]
         )
     return out

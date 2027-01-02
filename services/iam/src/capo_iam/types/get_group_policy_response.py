@@ -22,7 +22,7 @@ class GetGroupPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetGroupPolicyResponse:
+def _deserialize_query(el: Element) -> GetGroupPolicyResponse:
     out: GetGroupPolicyResponse = {}  # type: ignore[typeddict-item]
     child_group_name = el.find("GroupName")
     if child_group_name is not None:

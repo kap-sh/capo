@@ -17,7 +17,7 @@ class GetRotationOverrideRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetRotationOverrideRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetRotationOverrideRequest) -> dict:
     out: dict = {}
     out["RotationId"] = value["rotation_id"]
     out["RotationOverrideId"] = value["rotation_override_id"]

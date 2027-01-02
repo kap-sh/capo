@@ -9,9 +9,9 @@ SnaplockType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnaplockType) -> str:
+def _serialize_aws_json_1_1(value: SnaplockType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnaplockType:
+def _deserialize_aws_json_1_1(data: str) -> SnaplockType:
     return cast(SnaplockType, data)

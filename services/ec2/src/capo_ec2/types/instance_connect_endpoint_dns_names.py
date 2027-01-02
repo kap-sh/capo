@@ -18,7 +18,7 @@ class InstanceConnectEndpointDnsNames(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceConnectEndpointDnsNames:
+def _deserialize_ec2_query(el: Element) -> InstanceConnectEndpointDnsNames:
     out: InstanceConnectEndpointDnsNames = {}  # type: ignore[typeddict-item]
     child_dns_name = el.find("dnsName")
     if child_dns_name is not None:

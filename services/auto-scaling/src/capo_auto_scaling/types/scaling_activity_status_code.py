@@ -25,9 +25,9 @@ ScalingActivityStatusCode: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ScalingActivityStatusCode:
+def _from_query_text(text: str) -> ScalingActivityStatusCode:
     return cast(ScalingActivityStatusCode, text)
 
 
-def deserialize_query(el: Element) -> ScalingActivityStatusCode:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ScalingActivityStatusCode:
+    return _from_query_text(el.text or "")

@@ -18,7 +18,7 @@ class CostAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CostAmount:
+def _deserialize_aws_json_1_0(data: dict) -> CostAmount:
     out: CostAmount = {}  # type: ignore[typeddict-item]
     if data.get("amount") is not None:
         out["amount"] = float(data["amount"])
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> CostAmount:
         import capo_bcm_pricing_calculator.types.currency_code
 
         out["currency"] = (
-            capo_bcm_pricing_calculator.types.currency_code.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.currency_code._deserialize_aws_json_1_0(
                 data["currency"]
             )
         )

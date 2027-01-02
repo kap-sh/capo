@@ -32,7 +32,7 @@ class CreateExperimentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateExperimentInput) -> dict:
+def _serialize_cbor(value: CreateExperimentInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -42,29 +42,29 @@ def serialize_cbor(value: CreateExperimentInput) -> dict:
         out["description"] = value["description"]
     import capo_cloudwatchomni.types.experiment_target
 
-    out["target"] = capo_cloudwatchomni.types.experiment_target.serialize_cbor(
+    out["target"] = capo_cloudwatchomni.types.experiment_target._serialize_cbor(
         value["target"]
     )
     import capo_cloudwatchomni.types.experiment_type
 
-    out["experimentType"] = capo_cloudwatchomni.types.experiment_type.serialize_cbor(
+    out["experimentType"] = capo_cloudwatchomni.types.experiment_type._serialize_cbor(
         value["experiment_type"]
     )
     import capo_cloudwatchomni.types.experiment_config
 
     out["experimentConfig"] = (
-        capo_cloudwatchomni.types.experiment_config.serialize_cbor(
+        capo_cloudwatchomni.types.experiment_config._serialize_cbor(
             value["experiment_config"]
         )
     )
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateExperimentInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateExperimentInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

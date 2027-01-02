@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ActionExecutionNotFoundException":
-            raise capo_codepipeline.errors.action_execution_not_found_exception.ActionExecutionNotFoundException.from_cbor(
+            raise capo_codepipeline.errors.action_execution_not_found_exception.ActionExecutionNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException.from_cbor(
+            raise capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException._from_cbor(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_cbor(
+            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.list_deploy_action_execution_targets_output.ListDeployActionExecutionTargetsOutput:
-    out: capo_codepipeline.types.list_deploy_action_execution_targets_output.ListDeployActionExecutionTargetsOutput = capo_codepipeline.types.list_deploy_action_execution_targets_output.deserialize_cbor(
+    out: capo_codepipeline.types.list_deploy_action_execution_targets_output.ListDeployActionExecutionTargetsOutput = capo_codepipeline.types.list_deploy_action_execution_targets_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -63,7 +63,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.list_deploy_action_execution_targets_output.ListDeployActionExecutionTargetsOutput:
-    out: capo_codepipeline.types.list_deploy_action_execution_targets_output.ListDeployActionExecutionTargetsOutput = capo_codepipeline.types.list_deploy_action_execution_targets_output.deserialize_cbor(
+    out: capo_codepipeline.types.list_deploy_action_execution_targets_output.ListDeployActionExecutionTargetsOutput = capo_codepipeline.types.list_deploy_action_execution_targets_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -118,7 +118,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codepipeline.types.list_deploy_action_execution_targets_input.serialize_cbor(
+        capo_codepipeline.types.list_deploy_action_execution_targets_input._serialize_cbor(
             input_
         )
     )

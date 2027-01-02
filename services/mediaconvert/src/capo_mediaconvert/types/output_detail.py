@@ -17,14 +17,14 @@ class OutputDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutputDetail:
+def _deserialize_json(data: dict) -> OutputDetail:
     out: OutputDetail = {}  # type: ignore[typeddict-item]
     if data.get("durationInMs") is not None:
         out["duration_in_ms"] = data["durationInMs"]
     if data.get("videoDetails") is not None:
         import capo_mediaconvert.types.video_detail
 
-        out["video_details"] = capo_mediaconvert.types.video_detail.deserialize_json(
+        out["video_details"] = capo_mediaconvert.types.video_detail._deserialize_json(
             data["videoDetails"]
         )
     return out

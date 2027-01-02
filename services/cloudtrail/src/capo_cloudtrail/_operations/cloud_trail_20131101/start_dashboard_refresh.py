@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "EventDataStoreNotFoundException":
-            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InactiveEventDataStoreException":
-            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.inactive_event_data_store_exception.InactiveEventDataStoreException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_cloudtrail.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_cloudtrail.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
 ) -> (
     capo_cloudtrail.types.start_dashboard_refresh_response.StartDashboardRefreshResponse
 ):
-    out: capo_cloudtrail.types.start_dashboard_refresh_response.StartDashboardRefreshResponse = capo_cloudtrail.types.start_dashboard_refresh_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.start_dashboard_refresh_response.StartDashboardRefreshResponse = capo_cloudtrail.types.start_dashboard_refresh_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -73,7 +73,7 @@ async def async_handle_response(
 ) -> (
     capo_cloudtrail.types.start_dashboard_refresh_response.StartDashboardRefreshResponse
 ):
-    out: capo_cloudtrail.types.start_dashboard_refresh_response.StartDashboardRefreshResponse = capo_cloudtrail.types.start_dashboard_refresh_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.start_dashboard_refresh_response.StartDashboardRefreshResponse = capo_cloudtrail.types.start_dashboard_refresh_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.StartDashboardRefresh"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.start_dashboard_refresh_request.serialize_aws_json_1_1(
+        capo_cloudtrail.types.start_dashboard_refresh_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

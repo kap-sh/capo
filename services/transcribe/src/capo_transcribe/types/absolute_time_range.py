@@ -28,7 +28,7 @@ class AbsoluteTimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AbsoluteTimeRange) -> dict:
+def _serialize_aws_json_1_1(value: AbsoluteTimeRange) -> dict:
     out: dict = {}
     if "start_time" in value:
         out["StartTime"] = value["start_time"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: AbsoluteTimeRange) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AbsoluteTimeRange:
+def _deserialize_aws_json_1_1(data: dict) -> AbsoluteTimeRange:
     out: AbsoluteTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = data["StartTime"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> AbsoluteTimeRange:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AbsoluteTimeRange) -> dict:
+def _serialize_cbor(value: AbsoluteTimeRange) -> dict:
     out: dict = {}
     if "start_time" in value:
         out["StartTime"] = value["start_time"]
@@ -68,7 +68,7 @@ def serialize_cbor(value: AbsoluteTimeRange) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AbsoluteTimeRange:
+def _deserialize_cbor(data: dict) -> AbsoluteTimeRange:
     out: AbsoluteTimeRange = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         out["start_time"] = data["StartTime"]

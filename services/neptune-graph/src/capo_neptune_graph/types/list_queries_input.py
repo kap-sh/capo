@@ -19,6 +19,6 @@ class ListQueriesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListQueriesInput) -> dict:
+def _serialize_json(value: ListQueriesInput) -> dict:
     out: dict = {}
     return out

@@ -44,7 +44,7 @@ class ExternalModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExternalModel:
+def _deserialize_aws_json_1_1(data: dict) -> ExternalModel:
     out: ExternalModel = {}  # type: ignore[typeddict-item]
     if data.get("modelEndpoint") is not None:
         out["model_endpoint"] = data["modelEndpoint"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExternalModel:
         import capo_frauddetector.types.model_source
 
         out["model_source"] = (
-            capo_frauddetector.types.model_source.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_source._deserialize_aws_json_1_1(
                 data["modelSource"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExternalModel:
         import capo_frauddetector.types.model_input_configuration
 
         out["input_configuration"] = (
-            capo_frauddetector.types.model_input_configuration.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_input_configuration._deserialize_aws_json_1_1(
                 data["inputConfiguration"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExternalModel:
         import capo_frauddetector.types.model_output_configuration
 
         out["output_configuration"] = (
-            capo_frauddetector.types.model_output_configuration.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_output_configuration._deserialize_aws_json_1_1(
                 data["outputConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExternalModel:
         import capo_frauddetector.types.model_endpoint_status
 
         out["model_endpoint_status"] = (
-            capo_frauddetector.types.model_endpoint_status.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_endpoint_status._deserialize_aws_json_1_1(
                 data["modelEndpointStatus"]
             )
         )

@@ -324,7 +324,7 @@ class OpenSearchServerlessClient:
         self.security_policy = SecurityPolicy(self)
         self.vpc_endpoint = VpcEndpoint(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[OpenSearchServerlessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -398,7 +398,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCollection")
         )
         input_: capo_opensearchserverless.types.batch_get_collection_request.BatchGetCollectionRequest = {}
@@ -452,7 +452,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetCollectionGroup")
         )
         input_: capo_opensearchserverless.types.batch_get_collection_group_request.BatchGetCollectionGroupRequest = {}
@@ -500,7 +500,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetEffectiveLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.batch_get_effective_lifecycle_policy_request.BatchGetEffectiveLifecyclePolicyRequest = {
@@ -546,7 +546,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.batch_get_lifecycle_policy_request.BatchGetLifecyclePolicyRequest = {
@@ -592,7 +592,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.batch_get_vpc_endpoint_request.BatchGetVpcEndpointRequest = {
@@ -652,7 +652,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.create_lifecycle_policy_request.CreateLifecyclePolicyRequest = {
@@ -719,7 +719,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.create_security_policy_request.CreateSecurityPolicyRequest = {
@@ -766,7 +766,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_opensearchserverless.types.get_account_settings_request.GetAccountSettingsRequest = {}
@@ -803,7 +803,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPoliciesStats")
         )
         input_: capo_opensearchserverless.types.get_policies_stats_request.GetPoliciesStatsRequest = {}
@@ -848,7 +848,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_opensearchserverless.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -899,7 +899,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_opensearchserverless.types.tag_resource_request.TagResourceRequest = {
@@ -952,7 +952,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_opensearchserverless.types.untag_resource_request.UntagResourceRequest = {
@@ -999,7 +999,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_opensearchserverless.types.update_account_settings_request.UpdateAccountSettingsRequest = {}
@@ -1066,7 +1066,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.update_vpc_endpoint_request.UpdateVpcEndpointRequest = {
@@ -1137,7 +1137,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.create_access_policy_request.CreateAccessPolicyRequest = {
@@ -1193,7 +1193,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPolicy")
         )
         input_: capo_opensearchserverless.types.get_access_policy_request.GetAccessPolicyRequest = {
@@ -1258,7 +1258,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.update_access_policy_request.UpdateAccessPolicyRequest = {
@@ -1321,7 +1321,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPolicy")
         )
         input_: capo_opensearchserverless.types.delete_access_policy_request.DeleteAccessPolicyRequest = {
@@ -1379,7 +1379,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPolicies")
         )
         input_: capo_opensearchserverless.types.list_access_policies_request.ListAccessPoliciesRequest = {
@@ -1492,7 +1492,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCollection")
         )
         input_: capo_opensearchserverless.types.create_collection_request.CreateCollectionRequest = {
@@ -1575,7 +1575,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCollection")
         )
         input_: capo_opensearchserverless.types.update_collection_request.UpdateCollectionRequest = {
@@ -1638,7 +1638,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCollection")
         )
         input_: capo_opensearchserverless.types.delete_collection_request.DeleteCollectionRequest = {
@@ -1693,7 +1693,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollections")
         )
         input_: capo_opensearchserverless.types.list_collections_request.ListCollectionsRequest = {}
@@ -1787,7 +1787,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.create_collection_group_request.CreateCollectionGroupRequest = {
@@ -1857,7 +1857,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.update_collection_group_request.UpdateCollectionGroupRequest = {
@@ -1916,7 +1916,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCollectionGroup")
         )
         input_: capo_opensearchserverless.types.delete_collection_group_request.DeleteCollectionGroupRequest = {
@@ -1967,7 +1967,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollectionGroups")
         )
         input_: capo_opensearchserverless.types.list_collection_groups_request.ListCollectionGroupsRequest = {}
@@ -2043,7 +2043,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIndex")
         )
         input_: capo_opensearchserverless.types.create_index_request.CreateIndexRequest = {
@@ -2095,7 +2095,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIndex")
         )
         input_: capo_opensearchserverless.types.get_index_request.GetIndexRequest = {
@@ -2149,7 +2149,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIndex")
         )
         input_: capo_opensearchserverless.types.update_index_request.UpdateIndexRequest = {
@@ -2201,7 +2201,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIndex")
         )
         input_: capo_opensearchserverless.types.delete_index_request.DeleteIndexRequest = {
@@ -2267,7 +2267,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestionJob")
         )
         input_: capo_opensearchserverless.types.create_ingestion_job_request.CreateIngestionJobRequest = {
@@ -2326,7 +2326,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestionJob")
         )
         input_: capo_opensearchserverless.types.get_ingestion_job_request.GetIngestionJobRequest = {
@@ -2378,7 +2378,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestionJobs")
         )
         input_: capo_opensearchserverless.types.list_ingestion_jobs_request.ListIngestionJobsRequest = {
@@ -2460,7 +2460,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelIngestionJob")
         )
         input_: capo_opensearchserverless.types.cancel_ingestion_job_request.CancelIngestionJobRequest = {
@@ -2531,7 +2531,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIngestionStream")
         )
         input_: capo_opensearchserverless.types.create_ingestion_stream_request.CreateIngestionStreamRequest = {
@@ -2591,7 +2591,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIngestionStream")
         )
         input_: capo_opensearchserverless.types.get_ingestion_stream_request.GetIngestionStreamRequest = {
@@ -2646,7 +2646,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIngestionStream")
         )
         input_: capo_opensearchserverless.types.delete_ingestion_stream_request.DeleteIngestionStreamRequest = {
@@ -2701,7 +2701,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIngestionStreams")
         )
         input_: capo_opensearchserverless.types.list_ingestion_streams_request.ListIngestionStreamsRequest = {
@@ -2794,7 +2794,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.update_lifecycle_policy_request.UpdateLifecyclePolicyRequest = {
@@ -2857,7 +2857,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLifecyclePolicy")
         )
         input_: capo_opensearchserverless.types.delete_lifecycle_policy_request.DeleteLifecyclePolicyRequest = {
@@ -2915,7 +2915,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLifecyclePolicies")
         )
         input_: capo_opensearchserverless.types.list_lifecycle_policies_request.ListLifecyclePoliciesRequest = {
@@ -3017,7 +3017,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.create_security_config_request.CreateSecurityConfigRequest = {
@@ -3076,7 +3076,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityConfig")
         )
         input_: capo_opensearchserverless.types.get_security_config_request.GetSecurityConfigRequest = {
@@ -3146,7 +3146,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityConfig")
         )
         input_: capo_opensearchserverless.types.update_security_config_request.UpdateSecurityConfigRequest = {
@@ -3212,7 +3212,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityConfig")
         )
         input_: capo_opensearchserverless.types.delete_security_config_request.DeleteSecurityConfigRequest = {
@@ -3265,7 +3265,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityConfigs")
         )
         input_: capo_opensearchserverless.types.list_security_configs_request.ListSecurityConfigsRequest = {
@@ -3340,7 +3340,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.get_security_policy_request.GetSecurityPolicyRequest = {
@@ -3406,7 +3406,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.update_security_policy_request.UpdateSecurityPolicyRequest = {
@@ -3469,7 +3469,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityPolicy")
         )
         input_: capo_opensearchserverless.types.delete_security_policy_request.DeleteSecurityPolicyRequest = {
@@ -3527,7 +3527,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityPolicies")
         )
         input_: capo_opensearchserverless.types.list_security_policies_request.ListSecurityPoliciesRequest = {
@@ -3619,7 +3619,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.create_vpc_endpoint_request.CreateVpcEndpointRequest = {
@@ -3678,7 +3678,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpoint")
         )
         input_: capo_opensearchserverless.types.delete_vpc_endpoint_request.DeleteVpcEndpointRequest = {
@@ -3733,7 +3733,7 @@ class OpenSearchServerlessClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcEndpoints")
         )
         input_: capo_opensearchserverless.types.list_vpc_endpoints_request.ListVpcEndpointsRequest = {}

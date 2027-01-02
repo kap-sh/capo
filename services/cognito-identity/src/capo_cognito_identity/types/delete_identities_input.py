@@ -16,12 +16,12 @@ class DeleteIdentitiesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteIdentitiesInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteIdentitiesInput) -> dict:
     out: dict = {}
     import capo_cognito_identity.types.identity_id_list
 
     out["IdentityIdsToDelete"] = (
-        capo_cognito_identity.types.identity_id_list.serialize_aws_json_1_1(
+        capo_cognito_identity.types.identity_id_list._serialize_aws_json_1_1(
             value["identity_ids_to_delete"]
         )
     )

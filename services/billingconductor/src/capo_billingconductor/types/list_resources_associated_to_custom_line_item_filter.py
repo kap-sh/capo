@@ -16,13 +16,13 @@ class ListResourcesAssociatedToCustomLineItemFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourcesAssociatedToCustomLineItemFilter) -> dict:
+def _serialize_json(value: ListResourcesAssociatedToCustomLineItemFilter) -> dict:
     out: dict = {}
     if "relationship" in value:
         import capo_billingconductor.types.custom_line_item_relationship
 
         out["Relationship"] = (
-            capo_billingconductor.types.custom_line_item_relationship.serialize_json(
+            capo_billingconductor.types.custom_line_item_relationship._serialize_json(
                 value["relationship"]
             )
         )

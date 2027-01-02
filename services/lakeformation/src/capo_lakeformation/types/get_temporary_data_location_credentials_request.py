@@ -28,27 +28,29 @@ class GetTemporaryDataLocationCredentialsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemporaryDataLocationCredentialsRequest) -> dict:
+def _serialize_json(value: GetTemporaryDataLocationCredentialsRequest) -> dict:
     out: dict = {}
     if "duration_seconds" in value:
         out["DurationSeconds"] = value["duration_seconds"]
     if "audit_context" in value:
         import capo_lakeformation.types.audit_context
 
-        out["AuditContext"] = capo_lakeformation.types.audit_context.serialize_json(
+        out["AuditContext"] = capo_lakeformation.types.audit_context._serialize_json(
             value["audit_context"]
         )
     if "data_locations" in value:
         import capo_lakeformation.types.path_string_list
 
-        out["DataLocations"] = capo_lakeformation.types.path_string_list.serialize_json(
-            value["data_locations"]
+        out["DataLocations"] = (
+            capo_lakeformation.types.path_string_list._serialize_json(
+                value["data_locations"]
+            )
         )
     if "credentials_scope" in value:
         import capo_lakeformation.types.credentials_scope
 
         out["CredentialsScope"] = (
-            capo_lakeformation.types.credentials_scope.serialize_json(
+            capo_lakeformation.types.credentials_scope._serialize_json(
                 value["credentials_scope"]
             )
         )

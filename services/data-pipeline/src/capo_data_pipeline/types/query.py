@@ -14,13 +14,13 @@ class Query(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Query) -> dict:
+def _serialize_aws_json_1_1(value: Query) -> dict:
     out: dict = {}
     if "selectors" in value:
         import capo_data_pipeline.types.selector_list
 
         out["selectors"] = (
-            capo_data_pipeline.types.selector_list.serialize_aws_json_1_1(
+            capo_data_pipeline.types.selector_list._serialize_aws_json_1_1(
                 value["selectors"]
             )
         )

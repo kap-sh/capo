@@ -21,7 +21,7 @@ class DataReplicationInitiationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataReplicationInitiationStep:
+def _deserialize_json(data: dict) -> DataReplicationInitiationStep:
     out: DataReplicationInitiationStep = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

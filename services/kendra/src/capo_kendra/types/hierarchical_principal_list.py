@@ -11,18 +11,18 @@ HierarchicalPrincipalList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HierarchicalPrincipalList) -> list:
+def _serialize_aws_json_1_1(value: HierarchicalPrincipalList) -> list:
     import capo_kendra.types.hierarchical_principal
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.hierarchical_principal.serialize_aws_json_1_1(item)
+            capo_kendra.types.hierarchical_principal._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HierarchicalPrincipalList:
+def _deserialize_aws_json_1_1(data: list) -> HierarchicalPrincipalList:
     import capo_kendra.types.hierarchical_principal
 
     out: HierarchicalPrincipalList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> HierarchicalPrincipalList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.hierarchical_principal.deserialize_aws_json_1_1(item)
+            capo_kendra.types.hierarchical_principal._deserialize_aws_json_1_1(item)
         )
     return out

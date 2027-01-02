@@ -25,13 +25,13 @@ class ListLicenseConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLicenseConfigurationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLicenseConfigurationsRequest) -> dict:
     out: dict = {}
     if "license_configuration_arns" in value:
         import capo_license_manager.types.string_list
 
         out["LicenseConfigurationArns"] = (
-            capo_license_manager.types.string_list.serialize_aws_json_1_1(
+            capo_license_manager.types.string_list._serialize_aws_json_1_1(
                 value["license_configuration_arns"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ListLicenseConfigurationsRequest) -> dict:
     if "filters" in value:
         import capo_license_manager.types.filters
 
-        out["Filters"] = capo_license_manager.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_license_manager.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

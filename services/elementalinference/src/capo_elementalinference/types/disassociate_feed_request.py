@@ -21,7 +21,7 @@ class DisassociateFeedRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateFeedRequest) -> dict:
+def _serialize_json(value: DisassociateFeedRequest) -> dict:
     out: dict = {}
     out["associatedResourceName"] = value["associated_resource_name"]
     if "dry_run" in value:

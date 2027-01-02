@@ -62,7 +62,7 @@ class PhoneNumber(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhoneNumber:
+def _deserialize_json(data: dict) -> PhoneNumber:
     out: PhoneNumber = {}  # type: ignore[typeddict-item]
     if data.get("PhoneNumberId") is not None:
         out["phone_number_id"] = data["PhoneNumberId"]
@@ -73,26 +73,26 @@ def deserialize_json(data: dict) -> PhoneNumber:
     if data.get("Type") is not None:
         import capo_chime.types.phone_number_type
 
-        out["type"] = capo_chime.types.phone_number_type.deserialize_json(data["Type"])
+        out["type"] = capo_chime.types.phone_number_type._deserialize_json(data["Type"])
     if data.get("ProductType") is not None:
         import capo_chime.types.phone_number_product_type
 
         out["product_type"] = (
-            capo_chime.types.phone_number_product_type.deserialize_json(
+            capo_chime.types.phone_number_product_type._deserialize_json(
                 data["ProductType"]
             )
         )
     if data.get("Status") is not None:
         import capo_chime.types.phone_number_status
 
-        out["status"] = capo_chime.types.phone_number_status.deserialize_json(
+        out["status"] = capo_chime.types.phone_number_status._deserialize_json(
             data["Status"]
         )
     if data.get("Capabilities") is not None:
         import capo_chime.types.phone_number_capabilities
 
         out["capabilities"] = (
-            capo_chime.types.phone_number_capabilities.deserialize_json(
+            capo_chime.types.phone_number_capabilities._deserialize_json(
                 data["Capabilities"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> PhoneNumber:
         import capo_chime.types.phone_number_association_list
 
         out["associations"] = (
-            capo_chime.types.phone_number_association_list.deserialize_json(
+            capo_chime.types.phone_number_association_list._deserialize_json(
                 data["Associations"]
             )
         )
@@ -110,32 +110,34 @@ def deserialize_json(data: dict) -> PhoneNumber:
         import capo_chime.types.calling_name_status
 
         out["calling_name_status"] = (
-            capo_chime.types.calling_name_status.deserialize_json(
+            capo_chime.types.calling_name_status._deserialize_json(
                 data["CallingNameStatus"]
             )
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["created_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["created_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("UpdatedTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
+        out["updated_timestamp"] = capo_chime.types.iso8601_timestamp._deserialize_json(
             data["UpdatedTimestamp"]
         )
     if data.get("DeletionTimestamp") is not None:
         import capo_chime.types.iso8601_timestamp
 
-        out["deletion_timestamp"] = capo_chime.types.iso8601_timestamp.deserialize_json(
-            data["DeletionTimestamp"]
+        out["deletion_timestamp"] = (
+            capo_chime.types.iso8601_timestamp._deserialize_json(
+                data["DeletionTimestamp"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: PhoneNumber) -> dict[str, Any]:
+def _redact_sensitive(value: PhoneNumber) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "e164_phone_number" in value:
         out["e164_phone_number"] = "*** Sensitive Data Redacted ***"

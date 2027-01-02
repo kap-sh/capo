@@ -17,7 +17,7 @@ class Sort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sort) -> dict:
+def _serialize_json(value: Sort) -> dict:
     out: dict = {}
     out["fieldId"] = value["field_id"]
     out["sortOrder"] = value["sort_order"]

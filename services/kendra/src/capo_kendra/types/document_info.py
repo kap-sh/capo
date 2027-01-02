@@ -19,14 +19,14 @@ class DocumentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentInfo) -> dict:
+def _serialize_aws_json_1_1(value: DocumentInfo) -> dict:
     out: dict = {}
     out["DocumentId"] = value["document_id"]
     if "attributes" in value:
         import capo_kendra.types.document_attribute_list
 
         out["Attributes"] = (
-            capo_kendra.types.document_attribute_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_attribute_list._serialize_aws_json_1_1(
                 value["attributes"]
             )
         )

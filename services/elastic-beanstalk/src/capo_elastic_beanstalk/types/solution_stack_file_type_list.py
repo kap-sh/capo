@@ -13,14 +13,14 @@ SolutionStackFileTypeList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SolutionStackFileTypeList:
+def _deserialize_query(el: Element) -> SolutionStackFileTypeList:
     out: SolutionStackFileTypeList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SolutionStackFileTypeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SolutionStackFileTypeList:
     out: SolutionStackFileTypeList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

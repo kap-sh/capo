@@ -19,13 +19,13 @@ class FindingHistoryUpdateSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingHistoryUpdateSource:
+def _deserialize_json(data: dict) -> FindingHistoryUpdateSource:
     out: FindingHistoryUpdateSource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_securityhub.types.finding_history_update_source_type
 
         out["type"] = (
-            capo_securityhub.types.finding_history_update_source_type.deserialize_json(
+            capo_securityhub.types.finding_history_update_source_type._deserialize_json(
                 data["Type"]
             )
         )

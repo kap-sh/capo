@@ -16,26 +16,26 @@ class DomainInformationContainer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainInformationContainer) -> dict:
+def _serialize_json(value: DomainInformationContainer) -> dict:
     out: dict = {}
     if "aws_domain_information" in value:
         import capo_opensearch.types.aws_domain_information
 
         out["AWSDomainInformation"] = (
-            capo_opensearch.types.aws_domain_information.serialize_json(
+            capo_opensearch.types.aws_domain_information._serialize_json(
                 value["aws_domain_information"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DomainInformationContainer:
+def _deserialize_json(data: dict) -> DomainInformationContainer:
     out: DomainInformationContainer = {}  # type: ignore[typeddict-item]
     if data.get("AWSDomainInformation") is not None:
         import capo_opensearch.types.aws_domain_information
 
         out["aws_domain_information"] = (
-            capo_opensearch.types.aws_domain_information.deserialize_json(
+            capo_opensearch.types.aws_domain_information._deserialize_json(
                 data["AWSDomainInformation"]
             )
         )

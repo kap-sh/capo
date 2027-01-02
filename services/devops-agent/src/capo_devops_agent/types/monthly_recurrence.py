@@ -9,13 +9,13 @@ class MonthlyRecurrence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonthlyRecurrence) -> dict:
+def _serialize_json(value: MonthlyRecurrence) -> dict:
     out: dict = {}
     out["dayOfMonth"] = value["day_of_month"]
     return out
 
 
-def deserialize_json(data: dict) -> MonthlyRecurrence:
+def _deserialize_json(data: dict) -> MonthlyRecurrence:
     out: MonthlyRecurrence = {}  # type: ignore[typeddict-item]
     if data.get("dayOfMonth") is not None:
         out["day_of_month"] = data["dayOfMonth"]

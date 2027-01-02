@@ -88,7 +88,7 @@ class Stream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateStream")
         )
         input_: capo_dsql.types.create_stream_input.CreateStreamInput = {
@@ -143,7 +143,7 @@ class Stream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStream")
         )
         input_: capo_dsql.types.get_stream_input.GetStreamInput = {
@@ -198,7 +198,7 @@ class Stream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStream")
         )
         input_: capo_dsql.types.delete_stream_input.DeleteStreamInput = {
@@ -253,7 +253,7 @@ class Stream:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_dsql.types.list_streams_input.ListStreamsInput = {
@@ -324,7 +324,7 @@ class AsyncStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateStream")
         )
         input_: capo_dsql.types.create_stream_input.CreateStreamInput = {
@@ -384,7 +384,7 @@ class AsyncStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetStream")
         )
         input_: capo_dsql.types.get_stream_input.GetStreamInput = {
@@ -440,7 +440,7 @@ class AsyncStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteStream")
         )
         input_: capo_dsql.types.delete_stream_input.DeleteStreamInput = {
@@ -498,7 +498,7 @@ class AsyncStream:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListStreams")
         )
         input_: capo_dsql.types.list_streams_input.ListStreamsInput = {

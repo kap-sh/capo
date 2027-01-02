@@ -9,21 +9,21 @@ SeverityLevelList: TypeAlias = list["capo_macie2.types.severity_level.SeverityLe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SeverityLevelList) -> list:
+def _serialize_json(value: SeverityLevelList) -> list:
     import capo_macie2.types.severity_level
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.severity_level.serialize_json(item))
+        out.append(capo_macie2.types.severity_level._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SeverityLevelList:
+def _deserialize_json(data: list) -> SeverityLevelList:
     import capo_macie2.types.severity_level
 
     out: SeverityLevelList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.severity_level.deserialize_json(item))
+        out.append(capo_macie2.types.severity_level._deserialize_json(item))
     return out

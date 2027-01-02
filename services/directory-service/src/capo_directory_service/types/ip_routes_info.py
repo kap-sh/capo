@@ -9,7 +9,7 @@ IpRoutesInfo: TypeAlias = list["capo_directory_service.types.ip_route_info.IpRou
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IpRoutesInfo:
+def _deserialize_aws_json_1_1(data: list) -> IpRoutesInfo:
     import capo_directory_service.types.ip_route_info
 
     out: IpRoutesInfo = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_1(data: list) -> IpRoutesInfo:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.ip_route_info.deserialize_aws_json_1_1(item)
+            capo_directory_service.types.ip_route_info._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> IpRoutesInfo:
+def _deserialize_cbor(data: list) -> IpRoutesInfo:
     import capo_directory_service.types.ip_route_info
 
     out: IpRoutesInfo = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_directory_service.types.ip_route_info.deserialize_cbor(item))
+        out.append(capo_directory_service.types.ip_route_info._deserialize_cbor(item))
     return out

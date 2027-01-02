@@ -16,13 +16,13 @@ class UpdatedAutoDetectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedAutoDetectionConfiguration) -> dict:
+def _serialize_json(value: UpdatedAutoDetectionConfiguration) -> dict:
     out: dict = {}
     if "optional_value" in value:
         import capo_agent_registry_control.types.auto_detection_configuration
 
         out["optionalValue"] = (
-            capo_agent_registry_control.types.auto_detection_configuration.serialize_json(
+            capo_agent_registry_control.types.auto_detection_configuration._serialize_json(
                 value["optional_value"]
             )
         )

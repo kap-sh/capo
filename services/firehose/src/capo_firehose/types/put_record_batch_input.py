@@ -17,13 +17,13 @@ class PutRecordBatchInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordBatchInput) -> dict:
+def _serialize_aws_json_1_1(value: PutRecordBatchInput) -> dict:
     out: dict = {}
     out["DeliveryStreamName"] = value["delivery_stream_name"]
     import capo_firehose.types.put_record_batch_request_entry_list
 
     out["Records"] = (
-        capo_firehose.types.put_record_batch_request_entry_list.serialize_aws_json_1_1(
+        capo_firehose.types.put_record_batch_request_entry_list._serialize_aws_json_1_1(
             value["records"]
         )
     )

@@ -44,18 +44,18 @@ class DataSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfiguration) -> dict:
+def _serialize_json(value: DataSourceConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.data_source_type
 
-    out["type"] = capo_bedrock_agent.types.data_source_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.data_source_type._serialize_json(
         value["type"]
     )
     if "managed_knowledge_base_connector_configuration" in value:
         import capo_bedrock_agent.types.managed_knowledge_base_connector_configuration
 
         out["managedKnowledgeBaseConnectorConfiguration"] = (
-            capo_bedrock_agent.types.managed_knowledge_base_connector_configuration.serialize_json(
+            capo_bedrock_agent.types.managed_knowledge_base_connector_configuration._serialize_json(
                 value["managed_knowledge_base_connector_configuration"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: DataSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.s3_data_source_configuration
 
         out["s3Configuration"] = (
-            capo_bedrock_agent.types.s3_data_source_configuration.serialize_json(
+            capo_bedrock_agent.types.s3_data_source_configuration._serialize_json(
                 value["s3_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: DataSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.web_data_source_configuration
 
         out["webConfiguration"] = (
-            capo_bedrock_agent.types.web_data_source_configuration.serialize_json(
+            capo_bedrock_agent.types.web_data_source_configuration._serialize_json(
                 value["web_configuration"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: DataSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.confluence_data_source_configuration
 
         out["confluenceConfiguration"] = (
-            capo_bedrock_agent.types.confluence_data_source_configuration.serialize_json(
+            capo_bedrock_agent.types.confluence_data_source_configuration._serialize_json(
                 value["confluence_configuration"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: DataSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.salesforce_data_source_configuration
 
         out["salesforceConfiguration"] = (
-            capo_bedrock_agent.types.salesforce_data_source_configuration.serialize_json(
+            capo_bedrock_agent.types.salesforce_data_source_configuration._serialize_json(
                 value["salesforce_configuration"]
             )
         )
@@ -95,19 +95,19 @@ def serialize_json(value: DataSourceConfiguration) -> dict:
         import capo_bedrock_agent.types.share_point_data_source_configuration
 
         out["sharePointConfiguration"] = (
-            capo_bedrock_agent.types.share_point_data_source_configuration.serialize_json(
+            capo_bedrock_agent.types.share_point_data_source_configuration._serialize_json(
                 value["share_point_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSourceConfiguration:
+def _deserialize_json(data: dict) -> DataSourceConfiguration:
     out: DataSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.data_source_type
 
-        out["type"] = capo_bedrock_agent.types.data_source_type.deserialize_json(
+        out["type"] = capo_bedrock_agent.types.data_source_type._deserialize_json(
             data["type"]
         )
     else:
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_bedrock_agent.types.managed_knowledge_base_connector_configuration
 
         out["managed_knowledge_base_connector_configuration"] = (
-            capo_bedrock_agent.types.managed_knowledge_base_connector_configuration.deserialize_json(
+            capo_bedrock_agent.types.managed_knowledge_base_connector_configuration._deserialize_json(
                 data["managedKnowledgeBaseConnectorConfiguration"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_bedrock_agent.types.s3_data_source_configuration
 
         out["s3_configuration"] = (
-            capo_bedrock_agent.types.s3_data_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.s3_data_source_configuration._deserialize_json(
                 data["s3Configuration"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_bedrock_agent.types.web_data_source_configuration
 
         out["web_configuration"] = (
-            capo_bedrock_agent.types.web_data_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.web_data_source_configuration._deserialize_json(
                 data["webConfiguration"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_bedrock_agent.types.confluence_data_source_configuration
 
         out["confluence_configuration"] = (
-            capo_bedrock_agent.types.confluence_data_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.confluence_data_source_configuration._deserialize_json(
                 data["confluenceConfiguration"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_bedrock_agent.types.salesforce_data_source_configuration
 
         out["salesforce_configuration"] = (
-            capo_bedrock_agent.types.salesforce_data_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.salesforce_data_source_configuration._deserialize_json(
                 data["salesforceConfiguration"]
             )
         )
@@ -160,20 +160,20 @@ def deserialize_json(data: dict) -> DataSourceConfiguration:
         import capo_bedrock_agent.types.share_point_data_source_configuration
 
         out["share_point_configuration"] = (
-            capo_bedrock_agent.types.share_point_data_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.share_point_data_source_configuration._deserialize_json(
                 data["sharePointConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: DataSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3_configuration" in value:
         import capo_bedrock_agent.types.s3_data_source_configuration
 
         out["s3_configuration"] = (
-            capo_bedrock_agent.types.s3_data_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.s3_data_source_configuration._redact_sensitive(
                 value["s3_configuration"]
             )
         )
@@ -181,7 +181,7 @@ def redact_sensitive(value: DataSourceConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.web_data_source_configuration
 
         out["web_configuration"] = (
-            capo_bedrock_agent.types.web_data_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.web_data_source_configuration._redact_sensitive(
                 value["web_configuration"]
             )
         )
@@ -189,7 +189,7 @@ def redact_sensitive(value: DataSourceConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.confluence_data_source_configuration
 
         out["confluence_configuration"] = (
-            capo_bedrock_agent.types.confluence_data_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.confluence_data_source_configuration._redact_sensitive(
                 value["confluence_configuration"]
             )
         )
@@ -197,7 +197,7 @@ def redact_sensitive(value: DataSourceConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.salesforce_data_source_configuration
 
         out["salesforce_configuration"] = (
-            capo_bedrock_agent.types.salesforce_data_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.salesforce_data_source_configuration._redact_sensitive(
                 value["salesforce_configuration"]
             )
         )
@@ -205,7 +205,7 @@ def redact_sensitive(value: DataSourceConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.share_point_data_source_configuration
 
         out["share_point_configuration"] = (
-            capo_bedrock_agent.types.share_point_data_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.share_point_data_source_configuration._redact_sensitive(
                 value["share_point_configuration"]
             )
         )

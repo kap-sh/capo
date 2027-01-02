@@ -11,7 +11,7 @@ RepositoryScanningConfigurationFailureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RepositoryScanningConfigurationFailureList:
+def _deserialize_aws_json_1_1(data: list) -> RepositoryScanningConfigurationFailureList:
     import capo_ecr.types.repository_scanning_configuration_failure
 
     out: RepositoryScanningConfigurationFailureList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RepositoryScanningConfigurationFailu
         if item is None:
             continue
         out.append(
-            capo_ecr.types.repository_scanning_configuration_failure.deserialize_aws_json_1_1(
+            capo_ecr.types.repository_scanning_configuration_failure._deserialize_aws_json_1_1(
                 item
             )
         )

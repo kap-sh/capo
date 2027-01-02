@@ -16,7 +16,7 @@ class CreateOtaTaskConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOtaTaskConfigurationResponse:
+def _deserialize_json(data: dict) -> CreateOtaTaskConfigurationResponse:
     out: CreateOtaTaskConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("TaskConfigurationId") is not None:
         out["task_configuration_id"] = data["TaskConfigurationId"]

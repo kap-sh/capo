@@ -17,18 +17,18 @@ class Price(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Price) -> dict:
+def _serialize_aws_json_1_1(value: Price) -> dict:
     out: dict = {}
     out["Amount"] = value["amount"]
     import capo_wafv2.types.crypto_currency
 
-    out["Currency"] = capo_wafv2.types.crypto_currency.serialize_aws_json_1_1(
+    out["Currency"] = capo_wafv2.types.crypto_currency._serialize_aws_json_1_1(
         value["currency"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Price:
+def _deserialize_aws_json_1_1(data: dict) -> Price:
     out: Price = {}  # type: ignore[typeddict-item]
     if data.get("Amount") is not None:
         out["amount"] = data["Amount"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> Price:
     if data.get("Currency") is not None:
         import capo_wafv2.types.crypto_currency
 
-        out["currency"] = capo_wafv2.types.crypto_currency.deserialize_aws_json_1_1(
+        out["currency"] = capo_wafv2.types.crypto_currency._deserialize_aws_json_1_1(
             data["Currency"]
         )
     else:

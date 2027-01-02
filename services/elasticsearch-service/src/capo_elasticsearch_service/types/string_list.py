@@ -9,9 +9,9 @@ StringList: TypeAlias = list["capo_elasticsearch_service.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringList) -> list:
+def _serialize_json(value: StringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> StringList:
+def _deserialize_json(data: list) -> StringList:
     return [item for item in data if item is not None]

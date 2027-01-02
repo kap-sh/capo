@@ -17,7 +17,7 @@ class FirewallPolicyV2Metadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2Metadata:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2Metadata:
     out: FirewallPolicyV2Metadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicyV2Metadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FirewallPolicyV2Metadata:
+def _deserialize_cbor(data: dict) -> FirewallPolicyV2Metadata:
     out: FirewallPolicyV2Metadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

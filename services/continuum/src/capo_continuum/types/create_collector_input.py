@@ -27,17 +27,17 @@ class CreateCollectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCollectorInput) -> dict:
+def _serialize_json(value: CreateCollectorInput) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_continuum.types.collector_type
 
-        out["type"] = capo_continuum.types.collector_type.serialize_json(value["type"])
+        out["type"] = capo_continuum.types.collector_type._serialize_json(value["type"])
     if "kubernetes_cluster_role" in value:
         import capo_continuum.types.kubernetes_cluster_role_configuration
 
         out["k8ClusterRole"] = (
-            capo_continuum.types.kubernetes_cluster_role_configuration.serialize_json(
+            capo_continuum.types.kubernetes_cluster_role_configuration._serialize_json(
                 value["kubernetes_cluster_role"]
             )
         )
@@ -46,17 +46,17 @@ def serialize_json(value: CreateCollectorInput) -> dict:
     if "tags" in value:
         import capo_continuum.types.tag_map
 
-        out["tags"] = capo_continuum.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_continuum.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateCollectorInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCollectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kubernetes_cluster_role" in value:
         import capo_continuum.types.kubernetes_cluster_role_configuration
 
         out["kubernetes_cluster_role"] = (
-            capo_continuum.types.kubernetes_cluster_role_configuration.redact_sensitive(
+            capo_continuum.types.kubernetes_cluster_role_configuration._redact_sensitive(
                 value["kubernetes_cluster_role"]
             )
         )

@@ -29,12 +29,12 @@ class CategoryDiffResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CategoryDiffResult:
+def _deserialize_json(data: dict) -> CategoryDiffResult:
     out: CategoryDiffResult = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_opensearch.types.diff_status
 
-        out["status"] = capo_opensearch.types.diff_status.deserialize_json(
+        out["status"] = capo_opensearch.types.diff_status._deserialize_json(
             data["Status"]
         )
     if data.get("InSync") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CategoryDiffResult:
     if data.get("Items") is not None:
         import capo_opensearch.types.diff_items
 
-        out["items"] = capo_opensearch.types.diff_items.deserialize_json(data["Items"])
+        out["items"] = capo_opensearch.types.diff_items._deserialize_json(data["Items"])
     if data.get("Truncated") is not None:
         out["truncated"] = data["Truncated"]
     return out

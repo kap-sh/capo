@@ -17,7 +17,7 @@ class NotificationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationOptions) -> dict:
+def _serialize_json(value: NotificationOptions) -> dict:
     out: dict = {}
     out["SendEmail"] = value.get("send_email", False)
     if "email_message" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: NotificationOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: NotificationOptions) -> dict[str, Any]:
+def _redact_sensitive(value: NotificationOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_message" in value:
         out["email_message"] = "*** Sensitive Data Redacted ***"

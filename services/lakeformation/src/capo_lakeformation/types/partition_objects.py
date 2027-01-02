@@ -19,20 +19,20 @@ class PartitionObjects(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PartitionObjects:
+def _deserialize_json(data: dict) -> PartitionObjects:
     out: PartitionObjects = {}  # type: ignore[typeddict-item]
     if data.get("PartitionValues") is not None:
         import capo_lakeformation.types.partition_values_list
 
         out["partition_values"] = (
-            capo_lakeformation.types.partition_values_list.deserialize_json(
+            capo_lakeformation.types.partition_values_list._deserialize_json(
                 data["PartitionValues"]
             )
         )
     if data.get("Objects") is not None:
         import capo_lakeformation.types.table_object_list
 
-        out["objects"] = capo_lakeformation.types.table_object_list.deserialize_json(
+        out["objects"] = capo_lakeformation.types.table_object_list._deserialize_json(
             data["Objects"]
         )
     return out

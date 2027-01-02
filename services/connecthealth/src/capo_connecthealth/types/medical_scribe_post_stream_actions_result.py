@@ -21,13 +21,13 @@ class MedicalScribePostStreamActionsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribePostStreamActionsResult:
+def _deserialize_json(data: dict) -> MedicalScribePostStreamActionsResult:
     out: MedicalScribePostStreamActionsResult = {}  # type: ignore[typeddict-item]
     if data.get("clinicalNoteGenerationResult") is not None:
         import capo_connecthealth.types.clinical_note_generation_result
 
         out["clinical_note_generation_result"] = (
-            capo_connecthealth.types.clinical_note_generation_result.deserialize_json(
+            capo_connecthealth.types.clinical_note_generation_result._deserialize_json(
                 data["clinicalNoteGenerationResult"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> MedicalScribePostStreamActionsResult:
         import capo_connecthealth.types.medical_code_generation_result
 
         out["medical_code_generation_result"] = (
-            capo_connecthealth.types.medical_code_generation_result.deserialize_json(
+            capo_connecthealth.types.medical_code_generation_result._deserialize_json(
                 data["medicalCodeGenerationResult"]
             )
         )

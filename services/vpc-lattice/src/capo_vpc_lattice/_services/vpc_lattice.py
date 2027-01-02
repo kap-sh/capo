@@ -396,7 +396,7 @@ class VPCLatticeClient:
         self.service_network_vpc_association = ServiceNetworkVpcAssociation(self)
         self.target_group = TargetGroup(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[VPCLatticeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -472,7 +472,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateRule")
         )
         input_: capo_vpc_lattice.types.batch_update_rule_request.BatchUpdateRuleRequest = {
@@ -523,7 +523,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAuthPolicy")
         )
         input_: capo_vpc_lattice.types.delete_auth_policy_request.DeleteAuthPolicyRequest = {
@@ -572,7 +572,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_vpc_lattice.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -621,7 +621,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthPolicy")
         )
         input_: capo_vpc_lattice.types.get_auth_policy_request.GetAuthPolicyRequest = {
@@ -672,7 +672,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_vpc_lattice.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -724,7 +724,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServiceNetworkVpcEndpointAssociations"),
         )
@@ -801,7 +801,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_vpc_lattice.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -852,7 +852,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAuthPolicy")
         )
         input_: capo_vpc_lattice.types.put_auth_policy_request.PutAuthPolicyRequest = {
@@ -906,7 +906,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_vpc_lattice.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -958,7 +958,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_vpc_lattice.types.tag_resource_request.TagResourceRequest = {
@@ -1009,7 +1009,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_vpc_lattice.types.untag_resource_request.UntagResourceRequest = {
@@ -1072,7 +1072,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessLogSubscription")
         )
         input_: capo_vpc_lattice.types.create_access_log_subscription_request.CreateAccessLogSubscriptionRequest = {
@@ -1129,7 +1129,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessLogSubscription")
         )
         input_: capo_vpc_lattice.types.get_access_log_subscription_request.GetAccessLogSubscriptionRequest = {
@@ -1181,7 +1181,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessLogSubscription")
         )
         input_: capo_vpc_lattice.types.update_access_log_subscription_request.UpdateAccessLogSubscriptionRequest = {
@@ -1231,7 +1231,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessLogSubscription")
         )
         input_: capo_vpc_lattice.types.delete_access_log_subscription_request.DeleteAccessLogSubscriptionRequest = {
@@ -1283,7 +1283,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessLogSubscriptions")
         )
         input_: capo_vpc_lattice.types.list_access_log_subscriptions_request.ListAccessLogSubscriptionsRequest = {
@@ -1367,7 +1367,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDomainVerification")
         )
         input_: capo_vpc_lattice.types.start_domain_verification_request.StartDomainVerificationRequest = {
@@ -1421,7 +1421,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainVerification")
         )
         input_: capo_vpc_lattice.types.get_domain_verification_request.GetDomainVerificationRequest = {
@@ -1470,7 +1470,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainVerification")
         )
         input_: capo_vpc_lattice.types.delete_domain_verification_request.DeleteDomainVerificationRequest = {
@@ -1521,7 +1521,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainVerifications")
         )
         input_: capo_vpc_lattice.types.list_domain_verifications_request.ListDomainVerificationsRequest = {}
@@ -1610,7 +1610,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateListener")
         )
         input_: capo_vpc_lattice.types.create_listener_request.CreateListenerRequest = {
@@ -1671,7 +1671,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetListener")
         )
         input_: capo_vpc_lattice.types.get_listener_request.GetListenerRequest = {
@@ -1727,7 +1727,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateListener")
         )
         input_: capo_vpc_lattice.types.update_listener_request.UpdateListenerRequest = {
@@ -1781,7 +1781,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteListener")
         )
         input_: capo_vpc_lattice.types.delete_listener_request.DeleteListenerRequest = {
@@ -1835,7 +1835,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListListeners")
         )
         input_: capo_vpc_lattice.types.list_listeners_request.ListListenersRequest = {
@@ -1954,7 +1954,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceConfiguration")
         )
         input_: capo_vpc_lattice.types.create_resource_configuration_request.CreateResourceConfigurationRequest = {
@@ -2033,7 +2033,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceConfiguration")
         )
         input_: capo_vpc_lattice.types.get_resource_configuration_request.GetResourceConfigurationRequest = {
@@ -2096,7 +2096,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceConfiguration")
         )
         input_: capo_vpc_lattice.types.update_resource_configuration_request.UpdateResourceConfigurationRequest = {
@@ -2156,7 +2156,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceConfiguration")
         )
         input_: capo_vpc_lattice.types.delete_resource_configuration_request.DeleteResourceConfigurationRequest = {
@@ -2218,7 +2218,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceConfigurations")
         )
         input_: capo_vpc_lattice.types.list_resource_configurations_request.ListResourceConfigurationsRequest = {}
@@ -2311,7 +2311,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceEndpointAssociation")
         )
         input_: capo_vpc_lattice.types.delete_resource_endpoint_association_request.DeleteResourceEndpointAssociationRequest = {
@@ -2375,7 +2375,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceEndpointAssociations")
         )
         input_: capo_vpc_lattice.types.list_resource_endpoint_associations_request.ListResourceEndpointAssociationsRequest = {
@@ -2500,7 +2500,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateResourceGateway")
         )
         input_: capo_vpc_lattice.types.create_resource_gateway_request.CreateResourceGatewayRequest = {
@@ -2566,7 +2566,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceGateway")
         )
         input_: capo_vpc_lattice.types.get_resource_gateway_request.GetResourceGatewayRequest = {
@@ -2624,7 +2624,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceGateway")
         )
         input_: capo_vpc_lattice.types.update_resource_gateway_request.UpdateResourceGatewayRequest = {
@@ -2678,7 +2678,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceGateway")
         )
         input_: capo_vpc_lattice.types.delete_resource_gateway_request.DeleteResourceGatewayRequest = {
@@ -2728,7 +2728,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceGateways")
         )
         input_: capo_vpc_lattice.types.list_resource_gateways_request.ListResourceGatewaysRequest = {}
@@ -2819,7 +2819,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_vpc_lattice.types.create_rule_request.CreateRuleRequest = {
@@ -2882,7 +2882,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_vpc_lattice.types.get_rule_request.GetRuleRequest = {
@@ -2945,7 +2945,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_vpc_lattice.types.update_rule_request.UpdateRuleRequest = {
@@ -3007,7 +3007,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_vpc_lattice.types.delete_rule_request.DeleteRuleRequest = {
@@ -3064,7 +3064,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_vpc_lattice.types.list_rules_request.ListRulesRequest = {
@@ -3170,7 +3170,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateService")
         )
         input_: capo_vpc_lattice.types.create_service_request.CreateServiceRequest = {
@@ -3234,7 +3234,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetService")
         )
         input_: capo_vpc_lattice.types.get_service_request.GetServiceRequest = {
@@ -3299,7 +3299,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateService")
         )
         input_: capo_vpc_lattice.types.update_service_request.UpdateServiceRequest = {
@@ -3357,7 +3357,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_vpc_lattice.types.delete_service_request.DeleteServiceRequest = {
@@ -3407,7 +3407,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_vpc_lattice.types.list_services_request.ListServicesRequest = {}
@@ -3494,7 +3494,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceNetwork")
         )
         input_: capo_vpc_lattice.types.create_service_network_request.CreateServiceNetworkRequest = {
@@ -3554,7 +3554,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceNetwork")
         )
         input_: capo_vpc_lattice.types.get_service_network_request.GetServiceNetworkRequest = {
@@ -3606,7 +3606,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceNetwork")
         )
         input_: capo_vpc_lattice.types.update_service_network_request.UpdateServiceNetworkRequest = {
@@ -3657,7 +3657,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceNetwork")
         )
         input_: capo_vpc_lattice.types.delete_service_network_request.DeleteServiceNetworkRequest = {
@@ -3707,7 +3707,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceNetworks")
         )
         input_: capo_vpc_lattice.types.list_service_networks_request.ListServiceNetworksRequest = {}
@@ -3794,7 +3794,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateServiceNetworkResourceAssociation"),
         )
@@ -3852,7 +3852,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceNetworkResourceAssociation")
         )
         input_: capo_vpc_lattice.types.get_service_network_resource_association_request.GetServiceNetworkResourceAssociationRequest = {
@@ -3902,7 +3902,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteServiceNetworkResourceAssociation"),
         )
@@ -3963,7 +3963,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceNetworkResourceAssociations")
         )
         input_: capo_vpc_lattice.types.list_service_network_resource_associations_request.ListServiceNetworkResourceAssociationsRequest = {}
@@ -4064,7 +4064,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceNetworkServiceAssociation")
         )
         input_: capo_vpc_lattice.types.create_service_network_service_association_request.CreateServiceNetworkServiceAssociationRequest = {
@@ -4119,7 +4119,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceNetworkServiceAssociation")
         )
         input_: capo_vpc_lattice.types.get_service_network_service_association_request.GetServiceNetworkServiceAssociationRequest = {
@@ -4169,7 +4169,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceNetworkServiceAssociation")
         )
         input_: capo_vpc_lattice.types.delete_service_network_service_association_request.DeleteServiceNetworkServiceAssociationRequest = {
@@ -4227,7 +4227,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceNetworkServiceAssociations")
         )
         input_: capo_vpc_lattice.types.list_service_network_service_associations_request.ListServiceNetworkServiceAssociationsRequest = {}
@@ -4330,7 +4330,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.create_service_network_vpc_association_request.CreateServiceNetworkVpcAssociationRequest = {
@@ -4391,7 +4391,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.get_service_network_vpc_association_request.GetServiceNetworkVpcAssociationRequest = {
@@ -4449,7 +4449,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.update_service_network_vpc_association_request.UpdateServiceNetworkVpcAssociationRequest = {
@@ -4505,7 +4505,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceNetworkVpcAssociation")
         )
         input_: capo_vpc_lattice.types.delete_service_network_vpc_association_request.DeleteServiceNetworkVpcAssociationRequest = {
@@ -4561,7 +4561,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceNetworkVpcAssociations")
         )
         input_: capo_vpc_lattice.types.list_service_network_vpc_associations_request.ListServiceNetworkVpcAssociationsRequest = {}
@@ -4660,7 +4660,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTargetGroup")
         )
         input_: capo_vpc_lattice.types.create_target_group_request.CreateTargetGroupRequest = {
@@ -4717,7 +4717,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTargetGroup")
         )
         input_: capo_vpc_lattice.types.get_target_group_request.GetTargetGroupRequest = {
@@ -4772,7 +4772,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTargetGroup")
         )
         input_: capo_vpc_lattice.types.update_target_group_request.UpdateTargetGroupRequest = {
@@ -4824,7 +4824,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTargetGroup")
         )
         input_: capo_vpc_lattice.types.delete_target_group_request.DeleteTargetGroupRequest = {
@@ -4880,7 +4880,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargetGroups")
         )
         input_: capo_vpc_lattice.types.list_target_groups_request.ListTargetGroupsRequest = {}
@@ -4966,7 +4966,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterTargets")
         )
         input_: capo_vpc_lattice.types.deregister_targets_request.DeregisterTargetsRequest = {
@@ -5022,7 +5022,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTargets")
         )
         input_: capo_vpc_lattice.types.list_targets_request.ListTargetsRequest = {
@@ -5107,7 +5107,7 @@ class VPCLatticeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterTargets")
         )
         input_: capo_vpc_lattice.types.register_targets_request.RegisterTargetsRequest = {

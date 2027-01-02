@@ -14,13 +14,13 @@ class RejectedEntityInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RejectedEntityInfo:
+def _deserialize_aws_json_1_1(data: dict) -> RejectedEntityInfo:
     out: RejectedEntityInfo = {}  # type: ignore[typeddict-item]
     if data.get("errorType") is not None:
         import capo_cloudwatch_logs.types.entity_rejection_error_type
 
         out["error_type"] = (
-            capo_cloudwatch_logs.types.entity_rejection_error_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.entity_rejection_error_type._deserialize_aws_json_1_1(
                 data["errorType"]
             )
         )

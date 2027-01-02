@@ -21,18 +21,20 @@ class SearchableAgentCriteriaStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableAgentCriteriaStep) -> dict:
+def _serialize_json(value: SearchableAgentCriteriaStep) -> dict:
     out: dict = {}
     if "agent_ids" in value:
         import capo_connect.types.agent_resource_id_list
 
-        out["AgentIds"] = capo_connect.types.agent_resource_id_list.serialize_json(
+        out["AgentIds"] = capo_connect.types.agent_resource_id_list._serialize_json(
             value["agent_ids"]
         )
     if "match_type" in value:
         import capo_connect.types.search_contacts_match_type
 
-        out["MatchType"] = capo_connect.types.search_contacts_match_type.serialize_json(
-            value["match_type"]
+        out["MatchType"] = (
+            capo_connect.types.search_contacts_match_type._serialize_json(
+                value["match_type"]
+            )
         )
     return out

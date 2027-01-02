@@ -20,18 +20,18 @@ class EventParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventParameters) -> dict:
+def _serialize_json(value: EventParameters) -> dict:
     out: dict = {}
     if "event_type" in value:
         import capo_dlm.types.event_type_values
 
-        out["EventType"] = capo_dlm.types.event_type_values.serialize_json(
+        out["EventType"] = capo_dlm.types.event_type_values._serialize_json(
             value["event_type"]
         )
     if "snapshot_owner" in value:
         import capo_dlm.types.snapshot_owner_list
 
-        out["SnapshotOwner"] = capo_dlm.types.snapshot_owner_list.serialize_json(
+        out["SnapshotOwner"] = capo_dlm.types.snapshot_owner_list._serialize_json(
             value["snapshot_owner"]
         )
     if "description_regex" in value:
@@ -39,18 +39,18 @@ def serialize_json(value: EventParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EventParameters:
+def _deserialize_json(data: dict) -> EventParameters:
     out: EventParameters = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:
         import capo_dlm.types.event_type_values
 
-        out["event_type"] = capo_dlm.types.event_type_values.deserialize_json(
+        out["event_type"] = capo_dlm.types.event_type_values._deserialize_json(
             data["EventType"]
         )
     if data.get("SnapshotOwner") is not None:
         import capo_dlm.types.snapshot_owner_list
 
-        out["snapshot_owner"] = capo_dlm.types.snapshot_owner_list.deserialize_json(
+        out["snapshot_owner"] = capo_dlm.types.snapshot_owner_list._deserialize_json(
             data["SnapshotOwner"]
         )
     if data.get("DescriptionRegex") is not None:

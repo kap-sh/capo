@@ -11,9 +11,9 @@ LineageType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LineageType) -> str:
+def _serialize_aws_json_1_1(value: LineageType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LineageType:
+def _deserialize_aws_json_1_1(data: str) -> LineageType:
     return cast(LineageType, data)

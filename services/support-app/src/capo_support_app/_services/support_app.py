@@ -144,7 +144,7 @@ class SupportAppClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SupportAppClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -237,7 +237,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSlackChannelConfiguration")
         )
         input_: capo_support_app.types.create_slack_channel_configuration_request.CreateSlackChannelConfigurationRequest = {
@@ -291,7 +291,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountAlias")
         )
         input_: capo_support_app.types.delete_account_alias_request.DeleteAccountAliasRequest = {}
@@ -340,7 +340,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlackChannelConfiguration")
         )
         input_: capo_support_app.types.delete_slack_channel_configuration_request.DeleteSlackChannelConfigurationRequest = {
@@ -390,7 +390,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlackWorkspaceConfiguration")
         )
         input_: capo_support_app.types.delete_slack_workspace_configuration_request.DeleteSlackWorkspaceConfigurationRequest = {
@@ -429,7 +429,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountAlias")
         )
         input_: capo_support_app.types.get_account_alias_request.GetAccountAliasRequest = {}
@@ -475,7 +475,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSlackChannelConfigurations")
         )
         input_: capo_support_app.types.list_slack_channel_configurations_request.ListSlackChannelConfigurationsRequest = {}
@@ -543,7 +543,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSlackWorkspaceConfigurations")
         )
         input_: capo_support_app.types.list_slack_workspace_configurations_request.ListSlackWorkspaceConfigurationsRequest = {}
@@ -610,7 +610,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountAlias")
         )
         input_: capo_support_app.types.put_account_alias_request.PutAccountAliasRequest = {
@@ -659,7 +659,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterSlackWorkspaceForOrganization")
         )
         input_: capo_support_app.types.register_slack_workspace_for_organization_request.RegisterSlackWorkspaceForOrganizationRequest = {
@@ -732,7 +732,7 @@ class SupportAppClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSlackChannelConfiguration")
         )
         input_: capo_support_app.types.update_slack_channel_configuration_request.UpdateSlackChannelConfigurationRequest = {

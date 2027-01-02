@@ -11,20 +11,20 @@ RuleGroupSourceCustomActionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceCustomActionsList) -> list:
+def _serialize_json(value: RuleGroupSourceCustomActionsList) -> list:
     import capo_securityhub.types.rule_group_source_custom_actions_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.rule_group_source_custom_actions_details.serialize_json(
+            capo_securityhub.types.rule_group_source_custom_actions_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> RuleGroupSourceCustomActionsList:
+def _deserialize_json(data: list) -> RuleGroupSourceCustomActionsList:
     import capo_securityhub.types.rule_group_source_custom_actions_details
 
     out: RuleGroupSourceCustomActionsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> RuleGroupSourceCustomActionsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.rule_group_source_custom_actions_details.deserialize_json(
+            capo_securityhub.types.rule_group_source_custom_actions_details._deserialize_json(
                 item
             )
         )

@@ -38,7 +38,7 @@ class TargetNetwork(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TargetNetwork:
+def _deserialize_ec2_query(el: Element) -> TargetNetwork:
     out: TargetNetwork = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -56,22 +56,24 @@ def deserialize_ec2_query(el: Element) -> TargetNetwork:
     if child_status is not None:
         import capo_ec2.types.association_status
 
-        out["status"] = capo_ec2.types.association_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.association_status._deserialize_ec2_query(
             child_status
         )
     child_security_groups = el.find("securityGroups")
     if child_security_groups is not None:
         import capo_ec2.types.value_string_list
 
-        out["security_groups"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
-            child_security_groups
+        out["security_groups"] = (
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
+                child_security_groups
+            )
         )
     child_availability_zones = el.find("availabilityZoneSet")
     if child_availability_zones is not None:
         import capo_ec2.types.client_vpn_availability_zone_set
 
         out["availability_zones"] = (
-            capo_ec2.types.client_vpn_availability_zone_set.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_availability_zone_set._deserialize_ec2_query(
                 child_availability_zones
             )
         )
@@ -80,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> TargetNetwork:
         import capo_ec2.types.client_vpn_availability_zone_id_set
 
         out["availability_zone_ids"] = (
-            capo_ec2.types.client_vpn_availability_zone_id_set.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_availability_zone_id_set._deserialize_ec2_query(
                 child_availability_zone_ids
             )
         )

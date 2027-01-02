@@ -19,7 +19,7 @@ class S3Object(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Object) -> dict:
+def _serialize_json(value: S3Object) -> dict:
     out: dict = {}
     out["s3Uri"] = value["s3_uri"]
     if "version" in value:
@@ -27,7 +27,7 @@ def serialize_json(value: S3Object) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Object:
+def _deserialize_json(data: dict) -> S3Object:
     out: S3Object = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:
         out["s3_uri"] = data["s3Uri"]

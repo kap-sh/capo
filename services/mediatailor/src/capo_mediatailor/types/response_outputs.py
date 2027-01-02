@@ -11,12 +11,12 @@ ResponseOutputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResponseOutputs:
+def _deserialize_json(data: list) -> ResponseOutputs:
     import capo_mediatailor.types.response_output_item
 
     out: ResponseOutputs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.response_output_item.deserialize_json(item))
+        out.append(capo_mediatailor.types.response_output_item._deserialize_json(item))
     return out

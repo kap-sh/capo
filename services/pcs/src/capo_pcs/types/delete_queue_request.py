@@ -20,7 +20,7 @@ class DeleteQueueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteQueueRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteQueueRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     out["queueIdentifier"] = value["queue_identifier"]

@@ -34,7 +34,7 @@ AdminScopeFilterInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminScopeFilterInput) -> dict:
+def _serialize_json(value: AdminScopeFilterInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AdminScopeFilterInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: AdminScopeFilterInput) -> dict:
         import capo_network_security_manager.types.admin_scope_selection_input
 
         return {
-            "includeOnly": capo_network_security_manager.types.admin_scope_selection_input.serialize_json(
+            "includeOnly": capo_network_security_manager.types.admin_scope_selection_input._serialize_json(
                 value["includeOnly"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: AdminScopeFilterInput) -> dict:
         import capo_network_security_manager.types.admin_scope_selection_input
 
         return {
-            "excludeOnly": capo_network_security_manager.types.admin_scope_selection_input.serialize_json(
+            "excludeOnly": capo_network_security_manager.types.admin_scope_selection_input._serialize_json(
                 value["excludeOnly"]
             )
         }

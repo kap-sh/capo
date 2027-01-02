@@ -18,7 +18,7 @@ class MongoDbAtlasFieldMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MongoDbAtlasFieldMapping) -> dict:
+def _serialize_json(value: MongoDbAtlasFieldMapping) -> dict:
     out: dict = {}
     out["vectorField"] = value["vector_field"]
     out["textField"] = value["text_field"]
@@ -26,7 +26,7 @@ def serialize_json(value: MongoDbAtlasFieldMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MongoDbAtlasFieldMapping:
+def _deserialize_json(data: dict) -> MongoDbAtlasFieldMapping:
     out: MongoDbAtlasFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("vectorField") is not None:
         out["vector_field"] = data["vectorField"]

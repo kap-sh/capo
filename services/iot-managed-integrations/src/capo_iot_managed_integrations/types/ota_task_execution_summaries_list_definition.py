@@ -11,7 +11,7 @@ OtaTaskExecutionSummariesListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OtaTaskExecutionSummariesListDefinition:
+def _deserialize_json(data: list) -> OtaTaskExecutionSummariesListDefinition:
     import capo_iot_managed_integrations.types.ota_task_execution_summaries
 
     out: OtaTaskExecutionSummariesListDefinition = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> OtaTaskExecutionSummariesListDefinition:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.ota_task_execution_summaries.deserialize_json(
+            capo_iot_managed_integrations.types.ota_task_execution_summaries._deserialize_json(
                 item
             )
         )

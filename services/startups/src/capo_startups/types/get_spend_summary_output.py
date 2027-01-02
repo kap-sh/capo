@@ -26,12 +26,12 @@ class GetSpendSummaryOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetSpendSummaryOutput:
+def _deserialize_cbor(data: dict) -> GetSpendSummaryOutput:
     out: GetSpendSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("currencyUnit") is not None:
         import capo_startups.types.currency_unit
 
-        out["currency_unit"] = capo_startups.types.currency_unit.deserialize_cbor(
+        out["currency_unit"] = capo_startups.types.currency_unit._deserialize_cbor(
             data["currencyUnit"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> GetSpendSummaryOutput:
     if data.get("credits") is not None:
         import capo_startups.types.spend_summary_credits
 
-        out["credits"] = capo_startups.types.spend_summary_credits.deserialize_cbor(
+        out["credits"] = capo_startups.types.spend_summary_credits._deserialize_cbor(
             data["credits"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> GetSpendSummaryOutput:
     if data.get("cost") is not None:
         import capo_startups.types.spend_summary_cost
 
-        out["cost"] = capo_startups.types.spend_summary_cost.deserialize_cbor(
+        out["cost"] = capo_startups.types.spend_summary_cost._deserialize_cbor(
             data["cost"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> GetSpendSummaryOutput:
     if data.get("forecast") is not None:
         import capo_startups.types.spend_summary_forecast
 
-        out["forecast"] = capo_startups.types.spend_summary_forecast.deserialize_cbor(
+        out["forecast"] = capo_startups.types.spend_summary_forecast._deserialize_cbor(
             data["forecast"]
         )
     else:

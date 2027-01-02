@@ -42,13 +42,13 @@ class CreateGraphInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGraphInput) -> dict:
+def _serialize_json(value: CreateGraphInput) -> dict:
     out: dict = {}
     out["graphName"] = value["graph_name"]
     if "tags" in value:
         import capo_neptune_graph.types.tag_map
 
-        out["tags"] = capo_neptune_graph.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_neptune_graph.types.tag_map._serialize_json(value["tags"])
     if "public_connectivity" in value:
         out["publicConnectivity"] = value["public_connectivity"]
     if "kms_key_identifier" in value:
@@ -57,7 +57,7 @@ def serialize_json(value: CreateGraphInput) -> dict:
         import capo_neptune_graph.types.vector_search_configuration
 
         out["vectorSearchConfiguration"] = (
-            capo_neptune_graph.types.vector_search_configuration.serialize_json(
+            capo_neptune_graph.types.vector_search_configuration._serialize_json(
                 value["vector_search_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateGraphInput) -> dict:
         import capo_neptune_graph.types.compute_configuration
 
         out["computeConfiguration"] = (
-            capo_neptune_graph.types.compute_configuration.serialize_json(
+            capo_neptune_graph.types.compute_configuration._serialize_json(
                 value["compute_configuration"]
             )
         )

@@ -45,7 +45,7 @@ class GetIdentityResolutionJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIdentityResolutionJobResponse:
+def _deserialize_json(data: dict) -> GetIdentityResolutionJobResponse:
     out: GetIdentityResolutionJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetIdentityResolutionJobResponse:
         import capo_customer_profiles.types.identity_resolution_job_status
 
         out["status"] = (
-            capo_customer_profiles.types.identity_resolution_job_status.deserialize_json(
+            capo_customer_profiles.types.identity_resolution_job_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -64,20 +64,22 @@ def deserialize_json(data: dict) -> GetIdentityResolutionJobResponse:
     if data.get("JobStartTime") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["job_start_time"] = capo_customer_profiles.types.timestamp.deserialize_json(
-            data["JobStartTime"]
+        out["job_start_time"] = (
+            capo_customer_profiles.types.timestamp._deserialize_json(
+                data["JobStartTime"]
+            )
         )
     if data.get("JobEndTime") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["job_end_time"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["job_end_time"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["JobEndTime"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> GetIdentityResolutionJobResponse:
         import capo_customer_profiles.types.timestamp
 
         out["job_expiration_time"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["JobExpirationTime"]
             )
         )
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> GetIdentityResolutionJobResponse:
         import capo_customer_profiles.types.auto_merging
 
         out["auto_merging"] = (
-            capo_customer_profiles.types.auto_merging.deserialize_json(
+            capo_customer_profiles.types.auto_merging._deserialize_json(
                 data["AutoMerging"]
             )
         )
@@ -101,14 +103,14 @@ def deserialize_json(data: dict) -> GetIdentityResolutionJobResponse:
         import capo_customer_profiles.types.exporting_location
 
         out["exporting_location"] = (
-            capo_customer_profiles.types.exporting_location.deserialize_json(
+            capo_customer_profiles.types.exporting_location._deserialize_json(
                 data["ExportingLocation"]
             )
         )
     if data.get("JobStats") is not None:
         import capo_customer_profiles.types.job_stats
 
-        out["job_stats"] = capo_customer_profiles.types.job_stats.deserialize_json(
+        out["job_stats"] = capo_customer_profiles.types.job_stats._deserialize_json(
             data["JobStats"]
         )
     return out

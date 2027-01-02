@@ -38,19 +38,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AuthorizationErrorException":
-            raise capo_application_discovery_service.errors.authorization_error_exception.AuthorizationErrorException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.authorization_error_exception.AuthorizationErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "HomeRegionNotSetException":
-            raise capo_application_discovery_service.errors.home_region_not_set_exception.HomeRegionNotSetException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.home_region_not_set_exception.HomeRegionNotSetException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_application_discovery_service.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerInternalErrorException":
-            raise capo_application_discovery_service.errors.server_internal_error_exception.ServerInternalErrorException.from_aws_json_1_1(
+            raise capo_application_discovery_service.errors.server_internal_error_exception.ServerInternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.DescribeBatchDeleteConfigurationTaskResponse:
-    out: capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.DescribeBatchDeleteConfigurationTaskResponse = capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.deserialize_aws_json_1_1(
+    out: capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.DescribeBatchDeleteConfigurationTaskResponse = capo_application_discovery_service.types.describe_batch_delete_configuration_task_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -69,7 +69,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.DescribeBatchDeleteConfigurationTaskResponse:
-    out: capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.DescribeBatchDeleteConfigurationTaskResponse = capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.deserialize_aws_json_1_1(
+    out: capo_application_discovery_service.types.describe_batch_delete_configuration_task_response.DescribeBatchDeleteConfigurationTaskResponse = capo_application_discovery_service.types.describe_batch_delete_configuration_task_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -124,7 +124,7 @@ def build_request(
         "AWSPoseidonService_V2015_11_01.DescribeBatchDeleteConfigurationTask"
     )
     body: bytes | None = json.dumps(
-        capo_application_discovery_service.types.describe_batch_delete_configuration_task_request.serialize_aws_json_1_1(
+        capo_application_discovery_service.types.describe_batch_delete_configuration_task_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

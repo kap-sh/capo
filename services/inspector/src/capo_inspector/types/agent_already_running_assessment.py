@@ -17,7 +17,7 @@ class AgentAlreadyRunningAssessment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AgentAlreadyRunningAssessment:
+def _deserialize_aws_json_1_1(data: dict) -> AgentAlreadyRunningAssessment:
     out: AgentAlreadyRunningAssessment = {}  # type: ignore[typeddict-item]
     if data.get("agentId") is not None:
         out["agent_id"] = data["agentId"]

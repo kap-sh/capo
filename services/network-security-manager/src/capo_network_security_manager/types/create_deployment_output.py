@@ -76,7 +76,7 @@ class CreateDeploymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDeploymentOutput:
+def _deserialize_json(data: dict) -> CreateDeploymentOutput:
     out: CreateDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> CreateDeploymentOutput:
         import capo_network_security_manager.types.entity_status
 
         out["status"] = (
-            capo_network_security_manager.types.entity_status.deserialize_json(
+            capo_network_security_manager.types.entity_status._deserialize_json(
                 data["status"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> CreateDeploymentOutput:
         import capo_network_security_manager.types.deployment_configuration
 
         out["deployment_configuration"] = (
-            capo_network_security_manager.types.deployment_configuration.deserialize_json(
+            capo_network_security_manager.types.deployment_configuration._deserialize_json(
                 data["deploymentConfiguration"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> CreateDeploymentOutput:
         import capo_network_security_manager.types.associated_policy_list
 
         out["associated_policy_list"] = (
-            capo_network_security_manager.types.associated_policy_list.deserialize_json(
+            capo_network_security_manager.types.associated_policy_list._deserialize_json(
                 data["associatedPolicyList"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> CreateDeploymentOutput:
         import capo_network_security_manager.types.associated_scope_list
 
         out["associated_scope_list"] = (
-            capo_network_security_manager.types.associated_scope_list.deserialize_json(
+            capo_network_security_manager.types.associated_scope_list._deserialize_json(
                 data["associatedScopeList"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> CreateDeploymentOutput:
         import capo_network_security_manager.types.deployment_coverage_list
 
         out["deployment_coverage"] = (
-            capo_network_security_manager.types.deployment_coverage_list.deserialize_json(
+            capo_network_security_manager.types.deployment_coverage_list._deserialize_json(
                 data["deploymentCoverage"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> CreateDeploymentOutput:
         import capo_network_security_manager.types.deployment_warning_list
 
         out["warnings"] = (
-            capo_network_security_manager.types.deployment_warning_list.deserialize_json(
+            capo_network_security_manager.types.deployment_warning_list._deserialize_json(
                 data["warnings"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> CreateDeploymentOutput:
         import capo_network_security_manager.types.date_timestamp
 
         out["updated_at"] = (
-            capo_network_security_manager.types.date_timestamp.deserialize_json(
+            capo_network_security_manager.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

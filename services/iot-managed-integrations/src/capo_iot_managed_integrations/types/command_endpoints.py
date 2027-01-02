@@ -11,21 +11,21 @@ CommandEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CommandEndpoints) -> list:
+def _serialize_json(value: CommandEndpoints) -> list:
     import capo_iot_managed_integrations.types.command_endpoint
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.command_endpoint.serialize_json(item)
+            capo_iot_managed_integrations.types.command_endpoint._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: CommandEndpoints) -> list[Any]:
+def _redact_sensitive(value: CommandEndpoints) -> list[Any]:
     import capo_iot_managed_integrations.types.command_endpoint
 
     return [
-        capo_iot_managed_integrations.types.command_endpoint.redact_sensitive(item)
+        capo_iot_managed_integrations.types.command_endpoint._redact_sensitive(item)
         for item in value
     ]

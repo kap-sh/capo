@@ -9,13 +9,13 @@ class FixedIntervalTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedIntervalTrigger) -> dict:
+def _serialize_json(value: FixedIntervalTrigger) -> dict:
     out: dict = {}
     out["intervalSeconds"] = value["interval_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> FixedIntervalTrigger:
+def _deserialize_json(data: dict) -> FixedIntervalTrigger:
     out: FixedIntervalTrigger = {}  # type: ignore[typeddict-item]
     if data.get("intervalSeconds") is not None:
         out["interval_seconds"] = data["intervalSeconds"]

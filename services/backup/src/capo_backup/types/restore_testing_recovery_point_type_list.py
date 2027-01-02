@@ -11,18 +11,18 @@ RestoreTestingRecoveryPointTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestoreTestingRecoveryPointTypeList) -> list:
+def _serialize_json(value: RestoreTestingRecoveryPointTypeList) -> list:
     import capo_backup.types.restore_testing_recovery_point_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_backup.types.restore_testing_recovery_point_type.serialize_json(item)
+            capo_backup.types.restore_testing_recovery_point_type._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RestoreTestingRecoveryPointTypeList:
+def _deserialize_json(data: list) -> RestoreTestingRecoveryPointTypeList:
     import capo_backup.types.restore_testing_recovery_point_type
 
     out: RestoreTestingRecoveryPointTypeList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> RestoreTestingRecoveryPointTypeList:
         if item is None:
             continue
         out.append(
-            capo_backup.types.restore_testing_recovery_point_type.deserialize_json(item)
+            capo_backup.types.restore_testing_recovery_point_type._deserialize_json(
+                item
+            )
         )
     return out

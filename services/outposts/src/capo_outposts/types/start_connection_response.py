@@ -19,7 +19,7 @@ class StartConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartConnectionResponse:
+def _deserialize_json(data: dict) -> StartConnectionResponse:
     out: StartConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionId") is not None:
         out["connection_id"] = data["ConnectionId"]

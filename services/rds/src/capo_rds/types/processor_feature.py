@@ -18,7 +18,7 @@ class ProcessorFeature(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ProcessorFeature, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,7 +28,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Value", str(value["value"])))
 
 
-def deserialize_query(el: Element) -> ProcessorFeature:
+def _deserialize_query(el: Element) -> ProcessorFeature:
     out: ProcessorFeature = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

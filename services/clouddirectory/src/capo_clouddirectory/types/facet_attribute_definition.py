@@ -25,18 +25,18 @@ class FacetAttributeDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FacetAttributeDefinition) -> dict:
+def _serialize_json(value: FacetAttributeDefinition) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.facet_attribute_type
 
-    out["Type"] = capo_clouddirectory.types.facet_attribute_type.serialize_json(
+    out["Type"] = capo_clouddirectory.types.facet_attribute_type._serialize_json(
         value["type"]
     )
     if "default_value" in value:
         import capo_clouddirectory.types.typed_attribute_value
 
         out["DefaultValue"] = (
-            capo_clouddirectory.types.typed_attribute_value.serialize_json(
+            capo_clouddirectory.types.typed_attribute_value._serialize_json(
                 value["default_value"]
             )
         )
@@ -44,16 +44,18 @@ def serialize_json(value: FacetAttributeDefinition) -> dict:
     if "rules" in value:
         import capo_clouddirectory.types.rule_map
 
-        out["Rules"] = capo_clouddirectory.types.rule_map.serialize_json(value["rules"])
+        out["Rules"] = capo_clouddirectory.types.rule_map._serialize_json(
+            value["rules"]
+        )
     return out
 
 
-def deserialize_json(data: dict) -> FacetAttributeDefinition:
+def _deserialize_json(data: dict) -> FacetAttributeDefinition:
     out: FacetAttributeDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_clouddirectory.types.facet_attribute_type
 
-        out["type"] = capo_clouddirectory.types.facet_attribute_type.deserialize_json(
+        out["type"] = capo_clouddirectory.types.facet_attribute_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> FacetAttributeDefinition:
         import capo_clouddirectory.types.typed_attribute_value
 
         out["default_value"] = (
-            capo_clouddirectory.types.typed_attribute_value.deserialize_json(
+            capo_clouddirectory.types.typed_attribute_value._deserialize_json(
                 data["DefaultValue"]
             )
         )
@@ -77,7 +79,7 @@ def deserialize_json(data: dict) -> FacetAttributeDefinition:
     if data.get("Rules") is not None:
         import capo_clouddirectory.types.rule_map
 
-        out["rules"] = capo_clouddirectory.types.rule_map.deserialize_json(
+        out["rules"] = capo_clouddirectory.types.rule_map._deserialize_json(
             data["Rules"]
         )
     return out

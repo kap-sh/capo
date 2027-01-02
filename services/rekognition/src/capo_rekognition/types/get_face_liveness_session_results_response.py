@@ -35,7 +35,7 @@ class GetFaceLivenessSessionResultsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetFaceLivenessSessionResultsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetFaceLivenessSessionResultsResponse:
     out: GetFaceLivenessSessionResultsResponse = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFaceLivenessSessionResultsRespons
         import capo_rekognition.types.liveness_session_status
 
         out["status"] = (
-            capo_rekognition.types.liveness_session_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.liveness_session_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetFaceLivenessSessionResultsRespons
         import capo_rekognition.types.audit_image
 
         out["reference_image"] = (
-            capo_rekognition.types.audit_image.deserialize_aws_json_1_1(
+            capo_rekognition.types.audit_image._deserialize_aws_json_1_1(
                 data["ReferenceImage"]
             )
         )
@@ -69,45 +69,47 @@ def deserialize_aws_json_1_1(data: dict) -> GetFaceLivenessSessionResultsRespons
         import capo_rekognition.types.audit_images
 
         out["audit_images"] = (
-            capo_rekognition.types.audit_images.deserialize_aws_json_1_1(
+            capo_rekognition.types.audit_images._deserialize_aws_json_1_1(
                 data["AuditImages"]
             )
         )
     if data.get("Challenge") is not None:
         import capo_rekognition.types.challenge
 
-        out["challenge"] = capo_rekognition.types.challenge.deserialize_aws_json_1_1(
+        out["challenge"] = capo_rekognition.types.challenge._deserialize_aws_json_1_1(
             data["Challenge"]
         )
     if data.get("Feedback") is not None:
         import capo_rekognition.types.feedback_list
 
-        out["feedback"] = capo_rekognition.types.feedback_list.deserialize_aws_json_1_1(
-            data["Feedback"]
+        out["feedback"] = (
+            capo_rekognition.types.feedback_list._deserialize_aws_json_1_1(
+                data["Feedback"]
+            )
         )
     if data.get("Metadata") is not None:
         import capo_rekognition.types.session_metadata
 
         out["metadata"] = (
-            capo_rekognition.types.session_metadata.deserialize_aws_json_1_1(
+            capo_rekognition.types.session_metadata._deserialize_aws_json_1_1(
                 data["Metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetFaceLivenessSessionResultsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFaceLivenessSessionResultsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reference_image" in value:
         import capo_rekognition.types.audit_image
 
-        out["reference_image"] = capo_rekognition.types.audit_image.redact_sensitive(
+        out["reference_image"] = capo_rekognition.types.audit_image._redact_sensitive(
             value["reference_image"]
         )
     if "audit_images" in value:
         import capo_rekognition.types.audit_images
 
-        out["audit_images"] = capo_rekognition.types.audit_images.redact_sensitive(
+        out["audit_images"] = capo_rekognition.types.audit_images._redact_sensitive(
             value["audit_images"]
         )
     return out

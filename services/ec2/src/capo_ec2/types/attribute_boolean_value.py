@@ -16,7 +16,7 @@ class AttributeBooleanValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AttributeBooleanValue, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_ec2_query(
         pairs.append((f"{key_prefix}Value", "true" if value["value"] else "false"))
 
 
-def deserialize_ec2_query(el: Element) -> AttributeBooleanValue:
+def _deserialize_ec2_query(el: Element) -> AttributeBooleanValue:
     out: AttributeBooleanValue = {}  # type: ignore[typeddict-item]
     child_value = el.find("value")
     if child_value is not None:

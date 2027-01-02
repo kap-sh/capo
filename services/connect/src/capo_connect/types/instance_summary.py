@@ -46,7 +46,7 @@ class InstanceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceSummary:
+def _deserialize_json(data: dict) -> InstanceSummary:
     out: InstanceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> InstanceSummary:
         import capo_connect.types.directory_type
 
         out["identity_management_type"] = (
-            capo_connect.types.directory_type.deserialize_json(
+            capo_connect.types.directory_type._deserialize_json(
                 data["IdentityManagementType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> InstanceSummary:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("ServiceRole") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> InstanceSummary:
     if data.get("InstanceStatus") is not None:
         import capo_connect.types.instance_status
 
-        out["instance_status"] = capo_connect.types.instance_status.deserialize_json(
+        out["instance_status"] = capo_connect.types.instance_status._deserialize_json(
             data["InstanceStatus"]
         )
     if data.get("InboundCallsEnabled") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> InstanceSummary:
     return out
 
 
-def redact_sensitive(value: InstanceSummary) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_alias" in value:
         out["instance_alias"] = "*** Sensitive Data Redacted ***"

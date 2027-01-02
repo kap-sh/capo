@@ -9,12 +9,12 @@ CustomLabels: TypeAlias = list["capo_rekognition.types.custom_label.CustomLabel"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CustomLabels:
+def _deserialize_aws_json_1_1(data: list) -> CustomLabels:
     import capo_rekognition.types.custom_label
 
     out: CustomLabels = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.custom_label.deserialize_aws_json_1_1(item))
+        out.append(capo_rekognition.types.custom_label._deserialize_aws_json_1_1(item))
     return out

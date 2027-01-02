@@ -16,26 +16,26 @@ class KPISortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KPISortConfiguration) -> dict:
+def _serialize_json(value: KPISortConfiguration) -> dict:
     out: dict = {}
     if "trend_group_sort" in value:
         import capo_quicksight.types.field_sort_options_list
 
         out["TrendGroupSort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["trend_group_sort"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KPISortConfiguration:
+def _deserialize_json(data: dict) -> KPISortConfiguration:
     out: KPISortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TrendGroupSort") is not None:
         import capo_quicksight.types.field_sort_options_list
 
         out["trend_group_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["TrendGroupSort"]
             )
         )

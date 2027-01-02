@@ -22,7 +22,7 @@ class AwsLambdaFunctionCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionCode) -> dict:
+def _serialize_json(value: AwsLambdaFunctionCode) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
@@ -35,7 +35,7 @@ def serialize_json(value: AwsLambdaFunctionCode) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaFunctionCode:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionCode:
     out: AwsLambdaFunctionCode = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]

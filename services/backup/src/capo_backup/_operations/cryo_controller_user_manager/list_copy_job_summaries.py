@@ -33,11 +33,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_copy_job_summaries_output.ListCopyJobSummariesOutput:
     out: capo_backup.types.list_copy_job_summaries_output.ListCopyJobSummariesOutput = (
-        capo_backup.types.list_copy_job_summaries_output.deserialize_json(
+        capo_backup.types.list_copy_job_summaries_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -59,7 +59,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_copy_job_summaries_output.ListCopyJobSummariesOutput:
     out: capo_backup.types.list_copy_job_summaries_output.ListCopyJobSummariesOutput = (
-        capo_backup.types.list_copy_job_summaries_output.deserialize_json(
+        capo_backup.types.list_copy_job_summaries_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -115,7 +115,10 @@ def build_request(
         params.append(("AccountId", input_["account_id"]))
     if "state" in input_:
         params.append(
-            ("State", capo_backup.types.copy_job_status.serialize_json(input_["state"]))
+            (
+                "State",
+                capo_backup.types.copy_job_status._serialize_json(input_["state"]),
+            )
         )
     if "resource_type" in input_:
         params.append(("ResourceType", input_["resource_type"]))
@@ -125,7 +128,7 @@ def build_request(
         params.append(
             (
                 "AggregationPeriod",
-                capo_backup.types.aggregation_period.serialize_json(
+                capo_backup.types.aggregation_period._serialize_json(
                     input_["aggregation_period"]
                 ),
             )

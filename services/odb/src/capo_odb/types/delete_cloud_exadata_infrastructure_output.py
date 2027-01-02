@@ -8,6 +8,6 @@ class DeleteCloudExadataInfrastructureOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteCloudExadataInfrastructureOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteCloudExadataInfrastructureOutput:
     out: DeleteCloudExadataInfrastructureOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -14,6 +14,6 @@ class DescribeInputDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeInputDeviceRequest) -> dict:
+def _serialize_json(value: DescribeInputDeviceRequest) -> dict:
     out: dict = {}
     return out

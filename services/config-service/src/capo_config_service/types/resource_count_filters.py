@@ -20,13 +20,13 @@ class ResourceCountFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceCountFilters) -> dict:
+def _serialize_aws_json_1_1(value: ResourceCountFilters) -> dict:
     out: dict = {}
     if "resource_type" in value:
         import capo_config_service.types.resource_type
 
         out["ResourceType"] = (
-            capo_config_service.types.resource_type.serialize_aws_json_1_1(
+            capo_config_service.types.resource_type._serialize_aws_json_1_1(
                 value["resource_type"]
             )
         )

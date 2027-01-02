@@ -10,9 +10,9 @@ ClarifyTextGranularity: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyTextGranularity) -> str:
+def _serialize_aws_json_1_1(value: ClarifyTextGranularity) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ClarifyTextGranularity:
+def _deserialize_aws_json_1_1(data: str) -> ClarifyTextGranularity:
     return cast(ClarifyTextGranularity, data)

@@ -11,12 +11,12 @@ CertificateKeyPairOrigins: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateKeyPairOrigins) -> list:
+def _serialize_aws_json_1_1(value: CertificateKeyPairOrigins) -> list:
     import capo_acm.types.certificate_key_pair_origin
 
     out: list = []
     for item in value:
         out.append(
-            capo_acm.types.certificate_key_pair_origin.serialize_aws_json_1_1(item)
+            capo_acm.types.certificate_key_pair_origin._serialize_aws_json_1_1(item)
         )
     return out

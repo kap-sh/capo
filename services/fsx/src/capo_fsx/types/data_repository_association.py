@@ -67,7 +67,7 @@ class DataRepositoryAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataRepositoryAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> DataRepositoryAssociation:
     out: DataRepositoryAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryAssociation:
         import capo_fsx.types.data_repository_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.data_repository_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryAssociation:
         import capo_fsx.types.data_repository_failure_details
 
         out["failure_details"] = (
-            capo_fsx.types.data_repository_failure_details.deserialize_aws_json_1_1(
+            capo_fsx.types.data_repository_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
@@ -103,18 +103,18 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryAssociation:
         import capo_fsx.types.s3_data_repository_configuration
 
         out["s3"] = (
-            capo_fsx.types.s3_data_repository_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_data_repository_configuration._deserialize_aws_json_1_1(
                 data["S3"]
             )
         )
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FileCacheId") is not None:
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryAssociation:
         import capo_fsx.types.sub_directories_paths
 
         out["data_repository_subdirectories"] = (
-            capo_fsx.types.sub_directories_paths.deserialize_aws_json_1_1(
+            capo_fsx.types.sub_directories_paths._deserialize_aws_json_1_1(
                 data["DataRepositorySubdirectories"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryAssociation:
         import capo_fsx.types.nfs_data_repository_configuration
 
         out["nfs"] = (
-            capo_fsx.types.nfs_data_repository_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.nfs_data_repository_configuration._deserialize_aws_json_1_1(
                 data["NFS"]
             )
         )

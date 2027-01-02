@@ -9,9 +9,9 @@ TableOrientation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableOrientation) -> str:
+def _serialize_json(value: TableOrientation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TableOrientation:
+def _deserialize_json(data: str) -> TableOrientation:
     return cast(TableOrientation, data)

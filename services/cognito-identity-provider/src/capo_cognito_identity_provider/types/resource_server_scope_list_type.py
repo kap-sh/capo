@@ -11,20 +11,20 @@ ResourceServerScopeListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceServerScopeListType) -> list:
+def _serialize_aws_json_1_1(value: ResourceServerScopeListType) -> list:
     import capo_cognito_identity_provider.types.resource_server_scope_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.resource_server_scope_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.resource_server_scope_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ResourceServerScopeListType:
+def _deserialize_aws_json_1_1(data: list) -> ResourceServerScopeListType:
     import capo_cognito_identity_provider.types.resource_server_scope_type
 
     out: ResourceServerScopeListType = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ResourceServerScopeListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.resource_server_scope_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.resource_server_scope_type._deserialize_aws_json_1_1(
                 item
             )
         )

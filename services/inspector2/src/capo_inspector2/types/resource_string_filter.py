@@ -19,14 +19,14 @@ class ResourceStringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceStringFilter) -> dict:
+def _serialize_json(value: ResourceStringFilter) -> dict:
     out: dict = {}
     out["comparison"] = value["comparison"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> ResourceStringFilter:
+def _deserialize_json(data: dict) -> ResourceStringFilter:
     out: ResourceStringFilter = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         out["comparison"] = data["comparison"]

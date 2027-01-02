@@ -11,7 +11,7 @@ DeploymentLifecycleHookDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeploymentLifecycleHookDetailList:
+def _deserialize_aws_json_1_1(data: list) -> DeploymentLifecycleHookDetailList:
     import capo_ecs.types.deployment_lifecycle_hook_detail
 
     out: DeploymentLifecycleHookDetailList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DeploymentLifecycleHookDetailList:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.deployment_lifecycle_hook_detail.deserialize_aws_json_1_1(
+            capo_ecs.types.deployment_lifecycle_hook_detail._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -22,7 +22,7 @@ class ActiveTrustedKeyGroups(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ActiveTrustedKeyGroups:
+def _deserialize_xml(el: Element) -> ActiveTrustedKeyGroups:
     out: ActiveTrustedKeyGroups = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:
@@ -38,7 +38,7 @@ def deserialize_xml(el: Element) -> ActiveTrustedKeyGroups:
     if child_items is not None:
         import capo_cloudfront.types.kg_key_pair_ids_list
 
-        out["items"] = capo_cloudfront.types.kg_key_pair_ids_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.kg_key_pair_ids_list._deserialize_xml(
             child_items
         )
     return out

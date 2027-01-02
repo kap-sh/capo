@@ -19,7 +19,7 @@ class SynthesizeSpeechOutput(TypedDict, closed=True):
     """<p>Number of characters synthesized.</p>"""
 
 
-def redact_sensitive(value: SynthesizeSpeechOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SynthesizeSpeechOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "audio_stream" in value:
         out["audio_stream"] = "*** Streaming Data Redacted ***"

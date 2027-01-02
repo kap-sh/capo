@@ -24,7 +24,7 @@ GatewayProtocolConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayProtocolConfiguration) -> dict:
+def _serialize_json(value: GatewayProtocolConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GatewayProtocolConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: GatewayProtocolConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.mcp_gateway_configuration
 
         return {
-            "mcp": capo_bedrock_agentcore_control.types.mcp_gateway_configuration.serialize_json(
+            "mcp": capo_bedrock_agentcore_control.types.mcp_gateway_configuration._serialize_json(
                 value["mcp"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: GatewayProtocolConfiguration) -> dict:
         raise SerializationError("GatewayProtocolConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> GatewayProtocolConfiguration:
+def _deserialize_json(data: dict) -> GatewayProtocolConfiguration:
     if data.get("mcp") is not None:
         import capo_bedrock_agentcore_control.types.mcp_gateway_configuration
 
         return {
-            "mcp": capo_bedrock_agentcore_control.types.mcp_gateway_configuration.deserialize_json(
+            "mcp": capo_bedrock_agentcore_control.types.mcp_gateway_configuration._deserialize_json(
                 data["mcp"]
             )
         }
@@ -61,13 +61,13 @@ def deserialize_json(data: dict) -> GatewayProtocolConfiguration:
         )
 
 
-def redact_sensitive(value: GatewayProtocolConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: GatewayProtocolConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mcp" in value:
         import capo_bedrock_agentcore_control.types.mcp_gateway_configuration
 
         out["mcp"] = (
-            capo_bedrock_agentcore_control.types.mcp_gateway_configuration.redact_sensitive(
+            capo_bedrock_agentcore_control.types.mcp_gateway_configuration._redact_sensitive(
                 value["mcp"]
             )
         )

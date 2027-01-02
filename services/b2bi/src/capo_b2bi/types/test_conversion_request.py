@@ -17,16 +17,16 @@ class TestConversionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestConversionRequest) -> dict:
+def _serialize_aws_json_1_0(value: TestConversionRequest) -> dict:
     out: dict = {}
     import capo_b2bi.types.conversion_source
 
-    out["source"] = capo_b2bi.types.conversion_source.serialize_aws_json_1_0(
+    out["source"] = capo_b2bi.types.conversion_source._serialize_aws_json_1_0(
         value["source"]
     )
     import capo_b2bi.types.conversion_target
 
-    out["target"] = capo_b2bi.types.conversion_target.serialize_aws_json_1_0(
+    out["target"] = capo_b2bi.types.conversion_target._serialize_aws_json_1_0(
         value["target"]
     )
     return out

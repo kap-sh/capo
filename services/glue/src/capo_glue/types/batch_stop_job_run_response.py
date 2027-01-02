@@ -21,13 +21,13 @@ class BatchStopJobRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchStopJobRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchStopJobRunResponse:
     out: BatchStopJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("SuccessfulSubmissions") is not None:
         import capo_glue.types.batch_stop_job_run_successful_submission_list
 
         out["successful_submissions"] = (
-            capo_glue.types.batch_stop_job_run_successful_submission_list.deserialize_aws_json_1_1(
+            capo_glue.types.batch_stop_job_run_successful_submission_list._deserialize_aws_json_1_1(
                 data["SuccessfulSubmissions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchStopJobRunResponse:
         import capo_glue.types.batch_stop_job_run_error_list
 
         out["errors"] = (
-            capo_glue.types.batch_stop_job_run_error_list.deserialize_aws_json_1_1(
+            capo_glue.types.batch_stop_job_run_error_list._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )

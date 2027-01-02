@@ -30,13 +30,13 @@ class ProvisionedThroughputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProvisionedThroughputDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ProvisionedThroughputDescription:
     out: ProvisionedThroughputDescription = {}  # type: ignore[typeddict-item]
     if data.get("LastIncreaseDateTime") is not None:
         import capo_dynamodb.types.date
 
         out["last_increase_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["LastIncreaseDateTime"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProvisionedThroughputDescription:
         import capo_dynamodb.types.date
 
         out["last_decrease_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["LastDecreaseDateTime"]
             )
         )

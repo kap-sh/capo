@@ -21,7 +21,7 @@ GroupPolicyGrantPrincipal: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupPolicyGrantPrincipal) -> dict:
+def _serialize_json(value: GroupPolicyGrantPrincipal) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GroupPolicyGrantPrincipal: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: GroupPolicyGrantPrincipal) -> dict:
         raise SerializationError("GroupPolicyGrantPrincipal: no variant present")
 
 
-def deserialize_json(data: dict) -> GroupPolicyGrantPrincipal:
+def _deserialize_json(data: dict) -> GroupPolicyGrantPrincipal:
     if data.get("groupIdentifier") is not None:
         return {"groupIdentifier": data["groupIdentifier"]}
     else:

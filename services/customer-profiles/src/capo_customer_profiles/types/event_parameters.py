@@ -22,7 +22,7 @@ class EventParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventParameters) -> dict:
+def _serialize_json(value: EventParameters) -> dict:
     out: dict = {}
     out["EventType"] = value["event_type"]
     if "event_value_threshold" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: EventParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EventParameters:
+def _deserialize_json(data: dict) -> EventParameters:
     out: EventParameters = {}  # type: ignore[typeddict-item]
     if data.get("EventType") is not None:
         out["event_type"] = data["EventType"]

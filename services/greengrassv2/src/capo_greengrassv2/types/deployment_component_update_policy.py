@@ -21,7 +21,7 @@ class DeploymentComponentUpdatePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentComponentUpdatePolicy) -> dict:
+def _serialize_json(value: DeploymentComponentUpdatePolicy) -> dict:
     out: dict = {}
     if "timeout_in_seconds" in value:
         out["timeoutInSeconds"] = value["timeout_in_seconds"]
@@ -29,14 +29,14 @@ def serialize_json(value: DeploymentComponentUpdatePolicy) -> dict:
         import capo_greengrassv2.types.deployment_component_update_policy_action
 
         out["action"] = (
-            capo_greengrassv2.types.deployment_component_update_policy_action.serialize_json(
+            capo_greengrassv2.types.deployment_component_update_policy_action._serialize_json(
                 value["action"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentComponentUpdatePolicy:
+def _deserialize_json(data: dict) -> DeploymentComponentUpdatePolicy:
     out: DeploymentComponentUpdatePolicy = {}  # type: ignore[typeddict-item]
     if data.get("timeoutInSeconds") is not None:
         out["timeout_in_seconds"] = data["timeoutInSeconds"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DeploymentComponentUpdatePolicy:
         import capo_greengrassv2.types.deployment_component_update_policy_action
 
         out["action"] = (
-            capo_greengrassv2.types.deployment_component_update_policy_action.deserialize_json(
+            capo_greengrassv2.types.deployment_component_update_policy_action._deserialize_json(
                 data["action"]
             )
         )

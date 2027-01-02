@@ -19,13 +19,13 @@ class NotifyWorkersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotifyWorkersRequest) -> dict:
+def _serialize_aws_json_1_1(value: NotifyWorkersRequest) -> dict:
     out: dict = {}
     out["Subject"] = value["subject"]
     out["MessageText"] = value["message_text"]
     import capo_mturk.types.customer_id_list
 
-    out["WorkerIds"] = capo_mturk.types.customer_id_list.serialize_aws_json_1_1(
+    out["WorkerIds"] = capo_mturk.types.customer_id_list._serialize_aws_json_1_1(
         value["worker_ids"]
     )
     return out

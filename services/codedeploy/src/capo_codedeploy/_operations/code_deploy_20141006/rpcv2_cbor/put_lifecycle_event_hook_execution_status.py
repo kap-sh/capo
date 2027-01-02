@@ -34,31 +34,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DeploymentDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentIdRequiredException":
-            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentIdException":
-            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException._from_cbor(
                 data, message, response=response
             )
         case "InvalidLifecycleEventHookExecutionIdException":
-            raise capo_codedeploy.errors.invalid_lifecycle_event_hook_execution_id_exception.InvalidLifecycleEventHookExecutionIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_lifecycle_event_hook_execution_id_exception.InvalidLifecycleEventHookExecutionIdException._from_cbor(
                 data, message, response=response
             )
         case "InvalidLifecycleEventHookExecutionStatusException":
-            raise capo_codedeploy.errors.invalid_lifecycle_event_hook_execution_status_exception.InvalidLifecycleEventHookExecutionStatusException.from_cbor(
+            raise capo_codedeploy.errors.invalid_lifecycle_event_hook_execution_status_exception.InvalidLifecycleEventHookExecutionStatusException._from_cbor(
                 data, message, response=response
             )
         case "LifecycleEventAlreadyCompletedException":
-            raise capo_codedeploy.errors.lifecycle_event_already_completed_exception.LifecycleEventAlreadyCompletedException.from_cbor(
+            raise capo_codedeploy.errors.lifecycle_event_already_completed_exception.LifecycleEventAlreadyCompletedException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedActionForDeploymentTypeException":
-            raise capo_codedeploy.errors.unsupported_action_for_deployment_type_exception.UnsupportedActionForDeploymentTypeException.from_cbor(
+            raise capo_codedeploy.errors.unsupported_action_for_deployment_type_exception.UnsupportedActionForDeploymentTypeException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.PutLifecycleEventHookExecutionStatusOutput:
-    out: capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.PutLifecycleEventHookExecutionStatusOutput = capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.deserialize_cbor(
+    out: capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.PutLifecycleEventHookExecutionStatusOutput = capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -77,7 +77,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.PutLifecycleEventHookExecutionStatusOutput:
-    out: capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.PutLifecycleEventHookExecutionStatusOutput = capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.deserialize_cbor(
+    out: capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output.PutLifecycleEventHookExecutionStatusOutput = capo_codedeploy.types.put_lifecycle_event_hook_execution_status_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -132,7 +132,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.put_lifecycle_event_hook_execution_status_input.serialize_cbor(
+        capo_codedeploy.types.put_lifecycle_event_hook_execution_status_input._serialize_cbor(
             input_
         )
     )

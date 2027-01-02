@@ -323,7 +323,7 @@ class AsyncEMRClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncEMRClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -398,7 +398,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddInstanceFleet")
         )
         input_: capo_emr.types.add_instance_fleet_input.AddInstanceFleetInput = {}
@@ -452,7 +452,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddInstanceGroups")
         )
         input_: capo_emr.types.add_instance_groups_input.AddInstanceGroupsInput = {}
@@ -506,7 +506,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddJobFlowSteps")
         )
         input_: capo_emr.types.add_job_flow_steps_input.AddJobFlowStepsInput = {}
@@ -559,7 +559,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_emr.types.add_tags_input.AddTagsInput = {}
@@ -618,7 +618,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSteps")
         )
         input_: capo_emr.types.cancel_steps_input.CancelStepsInput = {}
@@ -679,7 +679,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePersistentAppUI")
         )
         input_: capo_emr.types.create_persistent_app_ui_input.CreatePersistentAppUIInput = {}
@@ -736,7 +736,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityConfiguration")
         )
         input_: capo_emr.types.create_security_configuration_input.CreateSecurityConfigurationInput = {}
@@ -833,7 +833,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStudio")
         )
         input_: capo_emr.types.create_studio_input.CreateStudioInput = {}
@@ -928,7 +928,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStudioSessionMapping")
         )
         input_: capo_emr.types.create_studio_session_mapping_input.CreateStudioSessionMappingInput = {}
@@ -983,7 +983,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityConfiguration")
         )
         input_: capo_emr.types.delete_security_configuration_input.DeleteSecurityConfigurationInput = {}
@@ -1030,7 +1030,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStudio")
         )
         input_: capo_emr.types.delete_studio_input.DeleteStudioInput = {}
@@ -1087,7 +1087,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStudioSessionMapping")
         )
         input_: capo_emr.types.delete_studio_session_mapping_input.DeleteStudioSessionMappingInput = {}
@@ -1140,7 +1140,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCluster")
         )
         input_: capo_emr.types.describe_cluster_input.DescribeClusterInput = {}
@@ -1330,7 +1330,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobFlows")
         )
         input_: capo_emr.types.describe_job_flows_input.DescribeJobFlowsInput = {}
@@ -1385,7 +1385,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNotebookExecution")
         )
         input_: capo_emr.types.describe_notebook_execution_input.DescribeNotebookExecutionInput = {}
@@ -1436,7 +1436,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePersistentAppUI")
         )
         input_: capo_emr.types.describe_persistent_app_ui_input.DescribePersistentAppUIInput = {}
@@ -1489,7 +1489,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReleaseLabel")
         )
         input_: capo_emr.types.describe_release_label_input.DescribeReleaseLabelInput = {}
@@ -1540,7 +1540,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityConfiguration")
         )
         input_: capo_emr.types.describe_security_configuration_input.DescribeSecurityConfigurationInput = {}
@@ -1589,7 +1589,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStep")
         )
         input_: capo_emr.types.describe_step_input.DescribeStepInput = {}
@@ -1709,7 +1709,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStudio")
         )
         input_: capo_emr.types.describe_studio_input.DescribeStudioInput = {}
@@ -1754,7 +1754,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutoTerminationPolicy")
         )
         input_: capo_emr.types.get_auto_termination_policy_input.GetAutoTerminationPolicyInput = {}
@@ -1795,7 +1795,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBlockPublicAccessConfiguration")
         )
         input_: capo_emr.types.get_block_public_access_configuration_input.GetBlockPublicAccessConfigurationInput = {}
@@ -1850,12 +1850,12 @@ class AsyncEMRClient:
             import capo_emr.types.get_cluster_session_credentials_output
 
             return (
-                capo_emr.types.get_cluster_session_credentials_output.redact_sensitive(
+                capo_emr.types.get_cluster_session_credentials_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetClusterSessionCredentials", redact_output=_redact_output
@@ -1907,7 +1907,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedScalingPolicy")
         )
         input_: capo_emr.types.get_managed_scaling_policy_input.GetManagedScalingPolicyInput = {}
@@ -1968,7 +1968,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOnClusterAppUIPresignedURL")
         )
         input_: capo_emr.types.get_on_cluster_app_ui_presigned_url_input.GetOnClusterAppUIPresignedURLInput = {}
@@ -2037,7 +2037,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPersistentAppUIPresignedURL")
         )
         input_: capo_emr.types.get_persistent_app_ui_presigned_url_input.GetPersistentAppUIPresignedURLInput = {}
@@ -2094,7 +2094,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSession")
         )
         input_: capo_emr.types.get_session_input.GetSessionInput = {}
@@ -2150,9 +2150,9 @@ class AsyncEMRClient:
         ) -> dict[str, Any]:
             import capo_emr.types.get_session_endpoint_output
 
-            return capo_emr.types.get_session_endpoint_output.redact_sensitive(output)
+            return capo_emr.types.get_session_endpoint_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSessionEndpoint", redact_output=_redact_output),
         )
@@ -2216,7 +2216,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStudioSessionMapping")
         )
         input_: capo_emr.types.get_studio_session_mapping_input.GetStudioSessionMappingInput = {}
@@ -2273,7 +2273,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSystemTablesConfiguration")
         )
         input_: capo_emr.types.get_system_tables_configuration_input.GetSystemTablesConfigurationInput = {}
@@ -2322,7 +2322,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBootstrapActions")
         )
         input_: capo_emr.types.list_bootstrap_actions_input.ListBootstrapActionsInput = {}
@@ -2401,7 +2401,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_emr.types.list_clusters_input.ListClustersInput = {}
@@ -2484,7 +2484,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceFleets")
         )
         input_: capo_emr.types.list_instance_fleets_input.ListInstanceFleetsInput = {}
@@ -2557,7 +2557,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceGroups")
         )
         input_: capo_emr.types.list_instance_groups_input.ListInstanceGroupsInput = {}
@@ -2650,7 +2650,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstances")
         )
         input_: capo_emr.types.list_instances_input.ListInstancesInput = {}
@@ -2765,7 +2765,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNotebookExecutions")
         )
         input_: capo_emr.types.list_notebook_executions_input.ListNotebookExecutionsInput = {}
@@ -2864,7 +2864,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReleaseLabels")
         )
         input_: capo_emr.types.list_release_labels_input.ListReleaseLabelsInput = {}
@@ -2941,7 +2941,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecurityConfigurations")
         )
         input_: capo_emr.types.list_security_configurations_input.ListSecurityConfigurationsInput = {}
@@ -3018,7 +3018,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_emr.types.list_sessions_input.ListSessionsInput = {}
@@ -3105,7 +3105,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSteps")
         )
         input_: capo_emr.types.list_steps_input.ListStepsInput = {}
@@ -3184,7 +3184,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStudios")
         )
         input_: capo_emr.types.list_studios_input.ListStudiosInput = {}
@@ -3257,7 +3257,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStudioSessionMappings")
         )
         input_: capo_emr.types.list_studio_session_mappings_input.ListStudioSessionMappingsInput = {}
@@ -3336,7 +3336,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSupportedInstanceTypes")
         )
         input_: capo_emr.types.list_supported_instance_types_input.ListSupportedInstanceTypesInput = {}
@@ -3411,7 +3411,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCluster")
         )
         input_: capo_emr.types.modify_cluster_input.ModifyClusterInput = {}
@@ -3464,7 +3464,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceFleet")
         )
         input_: capo_emr.types.modify_instance_fleet_input.ModifyInstanceFleetInput = {}
@@ -3514,7 +3514,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceGroups")
         )
         input_: capo_emr.types.modify_instance_groups_input.ModifyInstanceGroupsInput = {}
@@ -3569,7 +3569,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAutoScalingPolicy")
         )
         input_: capo_emr.types.put_auto_scaling_policy_input.PutAutoScalingPolicyInput = {}
@@ -3622,7 +3622,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAutoTerminationPolicy")
         )
         input_: capo_emr.types.put_auto_termination_policy_input.PutAutoTerminationPolicyInput = {}
@@ -3673,7 +3673,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutBlockPublicAccessConfiguration")
         )
         input_: capo_emr.types.put_block_public_access_configuration_input.PutBlockPublicAccessConfigurationInput = {}
@@ -3726,7 +3726,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutManagedScalingPolicy")
         )
         input_: capo_emr.types.put_managed_scaling_policy_input.PutManagedScalingPolicyInput = {}
@@ -3780,7 +3780,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSystemTablesConfiguration")
         )
         input_: capo_emr.types.put_system_tables_configuration_input.PutSystemTablesConfigurationInput = {}
@@ -3831,7 +3831,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAutoScalingPolicy")
         )
         input_: capo_emr.types.remove_auto_scaling_policy_input.RemoveAutoScalingPolicyInput = {}
@@ -3878,7 +3878,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAutoTerminationPolicy")
         )
         input_: capo_emr.types.remove_auto_termination_policy_input.RemoveAutoTerminationPolicyInput = {}
@@ -3923,7 +3923,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveManagedScalingPolicy")
         )
         input_: capo_emr.types.remove_managed_scaling_policy_input.RemoveManagedScalingPolicyInput = {}
@@ -3974,7 +3974,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTags")
         )
         input_: capo_emr.types.remove_tags_input.RemoveTagsInput = {}
@@ -4131,7 +4131,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RunJobFlow")
         )
         input_: capo_emr.types.run_job_flow_input.RunJobFlowInput = {}
@@ -4247,7 +4247,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetKeepJobFlowAliveWhenNoSteps")
         )
         input_: capo_emr.types.set_keep_job_flow_alive_when_no_steps_input.SetKeepJobFlowAliveWhenNoStepsInput = {}
@@ -4297,7 +4297,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetTerminationProtection")
         )
         input_: capo_emr.types.set_termination_protection_input.SetTerminationProtectionInput = {}
@@ -4347,7 +4347,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetUnhealthyNodeReplacement")
         )
         input_: capo_emr.types.set_unhealthy_node_replacement_input.SetUnhealthyNodeReplacementInput = {}
@@ -4395,7 +4395,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetVisibleToAllUsers")
         )
         input_: capo_emr.types.set_visible_to_all_users_input.SetVisibleToAllUsersInput = {}
@@ -4482,7 +4482,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNotebookExecution")
         )
         input_: capo_emr.types.start_notebook_execution_input.StartNotebookExecutionInput = {}
@@ -4575,7 +4575,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSession")
         )
         input_: capo_emr.types.start_session_input.StartSessionInput = {}
@@ -4636,7 +4636,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopNotebookExecution")
         )
         input_: capo_emr.types.stop_notebook_execution_input.StopNotebookExecutionInput = {}
@@ -4680,7 +4680,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateJobFlows")
         )
         input_: capo_emr.types.terminate_job_flows_input.TerminateJobFlowsInput = {}
@@ -4729,7 +4729,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateSession")
         )
         input_: capo_emr.types.terminate_session_input.TerminateSessionInput = {}
@@ -4792,7 +4792,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStudio")
         )
         input_: capo_emr.types.update_studio_input.UpdateStudioInput = {}
@@ -4863,7 +4863,7 @@ class AsyncEMRClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStudioSessionMapping")
         )
         input_: capo_emr.types.update_studio_session_mapping_input.UpdateStudioSessionMappingInput = {}

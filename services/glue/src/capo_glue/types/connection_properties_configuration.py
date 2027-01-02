@@ -19,19 +19,19 @@ class ConnectionPropertiesConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionPropertiesConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionPropertiesConfiguration) -> dict:
     out: dict = {}
     if "url" in value:
         import capo_glue.types.connector_property
 
-        out["Url"] = capo_glue.types.connector_property.serialize_aws_json_1_1(
+        out["Url"] = capo_glue.types.connector_property._serialize_aws_json_1_1(
             value["url"]
         )
     if "additional_request_parameters" in value:
         import capo_glue.types.connector_property_list
 
         out["AdditionalRequestParameters"] = (
-            capo_glue.types.connector_property_list.serialize_aws_json_1_1(
+            capo_glue.types.connector_property_list._serialize_aws_json_1_1(
                 value["additional_request_parameters"]
             )
         )

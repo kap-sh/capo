@@ -35,7 +35,7 @@ class SalesforceConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceConnectorProfileCredentials) -> dict:
+def _serialize_json(value: SalesforceConnectorProfileCredentials) -> dict:
     out: dict = {}
     if "access_token" in value:
         out["accessToken"] = value["access_token"]
@@ -45,7 +45,7 @@ def serialize_json(value: SalesforceConnectorProfileCredentials) -> dict:
         import capo_appflow.types.connector_o_auth_request
 
         out["oAuthRequest"] = (
-            capo_appflow.types.connector_o_auth_request.serialize_json(
+            capo_appflow.types.connector_o_auth_request._serialize_json(
                 value["o_auth_request"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_json(value: SalesforceConnectorProfileCredentials) -> dict:
     if "o_auth2_grant_type" in value:
         import capo_appflow.types.o_auth2_grant_type
 
-        out["oAuth2GrantType"] = capo_appflow.types.o_auth2_grant_type.serialize_json(
+        out["oAuth2GrantType"] = capo_appflow.types.o_auth2_grant_type._serialize_json(
             value["o_auth2_grant_type"]
         )
     if "jwt_token" in value:
@@ -62,7 +62,7 @@ def serialize_json(value: SalesforceConnectorProfileCredentials) -> dict:
     return out
 
 
-def redact_sensitive(value: SalesforceConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: SalesforceConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_token" in value:
         out["access_token"] = "*** Sensitive Data Redacted ***"
@@ -70,7 +70,7 @@ def redact_sensitive(value: SalesforceConnectorProfileCredentials) -> dict[str, 
         import capo_appflow.types.connector_o_auth_request
 
         out["o_auth_request"] = (
-            capo_appflow.types.connector_o_auth_request.redact_sensitive(
+            capo_appflow.types.connector_o_auth_request._redact_sensitive(
                 value["o_auth_request"]
             )
         )

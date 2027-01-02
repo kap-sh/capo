@@ -92,7 +92,7 @@ class StackEvent(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackEvent:
+def _deserialize_query(el: Element) -> StackEvent:
     out: StackEvent = {}  # type: ignore[typeddict-item]
     child_stack_id = el.find("StackId")
     if child_stack_id is not None:
@@ -119,7 +119,7 @@ def deserialize_query(el: Element) -> StackEvent:
     if child_timestamp is not None:
         import capo_cloudformation.types.timestamp
 
-        out["timestamp"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["timestamp"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_timestamp
         )
     child_resource_status = el.find("ResourceStatus")
@@ -127,7 +127,7 @@ def deserialize_query(el: Element) -> StackEvent:
         import capo_cloudformation.types.resource_status
 
         out["resource_status"] = (
-            capo_cloudformation.types.resource_status.deserialize_query(
+            capo_cloudformation.types.resource_status._deserialize_query(
                 child_resource_status
             )
         )
@@ -147,7 +147,7 @@ def deserialize_query(el: Element) -> StackEvent:
     if child_hook_status is not None:
         import capo_cloudformation.types.hook_status
 
-        out["hook_status"] = capo_cloudformation.types.hook_status.deserialize_query(
+        out["hook_status"] = capo_cloudformation.types.hook_status._deserialize_query(
             child_hook_status
         )
     child_hook_status_reason = el.find("HookStatusReason")
@@ -158,7 +158,7 @@ def deserialize_query(el: Element) -> StackEvent:
         import capo_cloudformation.types.hook_invocation_point
 
         out["hook_invocation_point"] = (
-            capo_cloudformation.types.hook_invocation_point.deserialize_query(
+            capo_cloudformation.types.hook_invocation_point._deserialize_query(
                 child_hook_invocation_point
             )
         )
@@ -170,7 +170,7 @@ def deserialize_query(el: Element) -> StackEvent:
         import capo_cloudformation.types.hook_failure_mode
 
         out["hook_failure_mode"] = (
-            capo_cloudformation.types.hook_failure_mode.deserialize_query(
+            capo_cloudformation.types.hook_failure_mode._deserialize_query(
                 child_hook_failure_mode
             )
         )
@@ -179,7 +179,7 @@ def deserialize_query(el: Element) -> StackEvent:
         import capo_cloudformation.types.detailed_status
 
         out["detailed_status"] = (
-            capo_cloudformation.types.detailed_status.deserialize_query(
+            capo_cloudformation.types.detailed_status._deserialize_query(
                 child_detailed_status
             )
         )

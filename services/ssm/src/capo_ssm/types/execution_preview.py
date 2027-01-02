@@ -19,12 +19,12 @@ ExecutionPreview: TypeAlias = ExecutionPreviewAutomationMember | UnknownUnionMem
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExecutionPreview:
+def _deserialize_aws_json_1_1(data: dict) -> ExecutionPreview:
     if data.get("Automation") is not None:
         import capo_ssm.types.automation_execution_preview
 
         return {
-            "Automation": capo_ssm.types.automation_execution_preview.deserialize_aws_json_1_1(
+            "Automation": capo_ssm.types.automation_execution_preview._deserialize_aws_json_1_1(
                 data["Automation"]
             )
         }

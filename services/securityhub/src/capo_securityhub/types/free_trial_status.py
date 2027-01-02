@@ -24,30 +24,32 @@ class FreeTrialStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FreeTrialStatus:
+def _deserialize_json(data: dict) -> FreeTrialStatus:
     out: FreeTrialStatus = {}  # type: ignore[typeddict-item]
     if data.get("FeatureType") is not None:
         import capo_securityhub.types.free_trial_type
 
-        out["feature_type"] = capo_securityhub.types.free_trial_type.deserialize_json(
+        out["feature_type"] = capo_securityhub.types.free_trial_type._deserialize_json(
             data["FeatureType"]
         )
     if data.get("Status") is not None:
         import capo_securityhub.types.free_trial_status_value
 
-        out["status"] = capo_securityhub.types.free_trial_status_value.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_securityhub.types.free_trial_status_value._deserialize_json(
+                data["Status"]
+            )
         )
     if data.get("StartedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["started_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["started_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["StartedAt"]
         )
     if data.get("ExpiresAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["expires_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["expires_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["ExpiresAt"]
         )
     return out

@@ -9,12 +9,12 @@ PathStatisticsList: TypeAlias = list["capo_wafv2.types.path_statistics.PathStati
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PathStatisticsList:
+def _deserialize_aws_json_1_1(data: list) -> PathStatisticsList:
     import capo_wafv2.types.path_statistics
 
     out: PathStatisticsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.path_statistics.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.path_statistics._deserialize_aws_json_1_1(item))
     return out

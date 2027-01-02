@@ -11,13 +11,13 @@ AcceptGroupingRecommendationEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptGroupingRecommendationEntries) -> list:
+def _serialize_json(value: AcceptGroupingRecommendationEntries) -> list:
     import capo_resiliencehub.types.accept_grouping_recommendation_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_resiliencehub.types.accept_grouping_recommendation_entry.serialize_json(
+            capo_resiliencehub.types.accept_grouping_recommendation_entry._serialize_json(
                 item
             )
         )

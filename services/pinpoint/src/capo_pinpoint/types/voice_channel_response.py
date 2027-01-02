@@ -34,7 +34,7 @@ class VoiceChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoiceChannelResponse:
+def _deserialize_json(data: dict) -> VoiceChannelResponse:
     out: VoiceChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]

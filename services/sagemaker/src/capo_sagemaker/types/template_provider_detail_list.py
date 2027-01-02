@@ -11,7 +11,7 @@ TemplateProviderDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TemplateProviderDetailList:
+def _deserialize_aws_json_1_1(data: list) -> TemplateProviderDetailList:
     import capo_sagemaker.types.template_provider_detail
 
     out: TemplateProviderDetailList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> TemplateProviderDetailList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.template_provider_detail.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.template_provider_detail._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

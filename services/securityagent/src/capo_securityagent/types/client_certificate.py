@@ -19,21 +19,21 @@ class ClientCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCertificate) -> dict:
+def _serialize_json(value: ClientCertificate) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["secretArn"] = value["secret_arn"]
     import capo_securityagent.types.client_certificate_origin_list
 
     out["origins"] = (
-        capo_securityagent.types.client_certificate_origin_list.serialize_json(
+        capo_securityagent.types.client_certificate_origin_list._serialize_json(
             value["origins"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ClientCertificate:
+def _deserialize_json(data: dict) -> ClientCertificate:
     out: ClientCertificate = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ClientCertificate:
         import capo_securityagent.types.client_certificate_origin_list
 
         out["origins"] = (
-            capo_securityagent.types.client_certificate_origin_list.deserialize_json(
+            capo_securityagent.types.client_certificate_origin_list._deserialize_json(
                 data["origins"]
             )
         )

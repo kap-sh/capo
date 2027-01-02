@@ -33,7 +33,7 @@ class Repository(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Repository:
+def _deserialize_aws_json_1_1(data: dict) -> Repository:
     out: Repository = {}  # type: ignore[typeddict-item]
     if data.get("repositoryArn") is not None:
         out["repository_arn"] = data["repositoryArn"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> Repository:
         import capo_ecr_public.types.creation_timestamp
 
         out["created_at"] = (
-            capo_ecr_public.types.creation_timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.creation_timestamp._deserialize_aws_json_1_1(
                 data["createdAt"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> Repository:
         import capo_ecr_public.types.associated_repository_list
 
         out["associated_repositories"] = (
-            capo_ecr_public.types.associated_repository_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.associated_repository_list._deserialize_aws_json_1_1(
                 data["associatedRepositories"]
             )
         )

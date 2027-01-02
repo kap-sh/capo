@@ -10,9 +10,9 @@ VideoSelectorColorSpaceUsage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSelectorColorSpaceUsage) -> str:
+def _serialize_json(value: VideoSelectorColorSpaceUsage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoSelectorColorSpaceUsage:
+def _deserialize_json(data: str) -> VideoSelectorColorSpaceUsage:
     return cast(VideoSelectorColorSpaceUsage, data)

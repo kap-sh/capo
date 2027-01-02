@@ -36,7 +36,7 @@ class DestinationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DestinationSummary:
+def _deserialize_json(data: dict) -> DestinationSummary:
     out: DestinationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> DestinationSummary:
         import capo_iot_managed_integrations.types.delivery_destination_type
 
         out["delivery_destination_type"] = (
-            capo_iot_managed_integrations.types.delivery_destination_type.deserialize_json(
+            capo_iot_managed_integrations.types.delivery_destination_type._deserialize_json(
                 data["DeliveryDestinationType"]
             )
         )

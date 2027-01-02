@@ -11,7 +11,7 @@ AnalyticsDashboardDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyticsDashboardDefinitionList:
+def _deserialize_json(data: list) -> AnalyticsDashboardDefinitionList:
     import capo_connect.types.analytics_dashboard_definition
 
     out: AnalyticsDashboardDefinitionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AnalyticsDashboardDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.analytics_dashboard_definition.deserialize_json(item)
+            capo_connect.types.analytics_dashboard_definition._deserialize_json(item)
         )
     return out

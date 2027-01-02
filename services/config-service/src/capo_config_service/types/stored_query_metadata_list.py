@@ -11,7 +11,7 @@ StoredQueryMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> StoredQueryMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> StoredQueryMetadataList:
     import capo_config_service.types.stored_query_metadata
 
     out: StoredQueryMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> StoredQueryMetadataList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.stored_query_metadata.deserialize_aws_json_1_1(
+            capo_config_service.types.stored_query_metadata._deserialize_aws_json_1_1(
                 item
             )
         )

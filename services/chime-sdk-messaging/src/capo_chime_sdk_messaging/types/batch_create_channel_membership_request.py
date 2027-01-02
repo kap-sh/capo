@@ -29,19 +29,19 @@ class BatchCreateChannelMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateChannelMembershipRequest) -> dict:
+def _serialize_json(value: BatchCreateChannelMembershipRequest) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_chime_sdk_messaging.types.channel_membership_type
 
         out["Type"] = (
-            capo_chime_sdk_messaging.types.channel_membership_type.serialize_json(
+            capo_chime_sdk_messaging.types.channel_membership_type._serialize_json(
                 value["type"]
             )
         )
     import capo_chime_sdk_messaging.types.member_arns
 
-    out["MemberArns"] = capo_chime_sdk_messaging.types.member_arns.serialize_json(
+    out["MemberArns"] = capo_chime_sdk_messaging.types.member_arns._serialize_json(
         value["member_arns"]
     )
     if "sub_channel_id" in value:

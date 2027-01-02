@@ -19,7 +19,7 @@ class AzureDevOpsIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureDevOpsIntegrationInput) -> dict:
+def _serialize_json(value: AzureDevOpsIntegrationInput) -> dict:
     out: dict = {}
     out["code"] = value["code"]
     out["state"] = value["state"]

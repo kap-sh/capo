@@ -17,20 +17,20 @@ class IndexedKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexedKey) -> dict:
+def _serialize_json(value: IndexedKey) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_bedrock_agentcore_control.types.metadata_value_type
 
     out["type"] = (
-        capo_bedrock_agentcore_control.types.metadata_value_type.serialize_json(
+        capo_bedrock_agentcore_control.types.metadata_value_type._serialize_json(
             value["type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> IndexedKey:
+def _deserialize_json(data: dict) -> IndexedKey:
     out: IndexedKey = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> IndexedKey:
         import capo_bedrock_agentcore_control.types.metadata_value_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.metadata_value_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.metadata_value_type._deserialize_json(
                 data["type"]
             )
         )

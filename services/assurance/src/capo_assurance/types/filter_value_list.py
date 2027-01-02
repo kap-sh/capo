@@ -9,5 +9,5 @@ FilterValueList: TypeAlias = list["capo_assurance.types.filter_value.FilterValue
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterValueList) -> list:
+def _serialize_cbor(value: FilterValueList) -> list:
     return list(value)

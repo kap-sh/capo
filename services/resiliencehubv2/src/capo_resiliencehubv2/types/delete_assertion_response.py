@@ -14,7 +14,7 @@ class DeleteAssertionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAssertionResponse:
+def _deserialize_json(data: dict) -> DeleteAssertionResponse:
     out: DeleteAssertionResponse = {}  # type: ignore[typeddict-item]
     if data.get("assertionId") is not None:
         out["assertion_id"] = data["assertionId"]

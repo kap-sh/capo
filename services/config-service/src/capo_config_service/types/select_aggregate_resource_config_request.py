@@ -25,7 +25,7 @@ class SelectAggregateResourceConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SelectAggregateResourceConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: SelectAggregateResourceConfigRequest) -> dict:
     out: dict = {}
     out["Expression"] = value["expression"]
     out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]

@@ -22,13 +22,13 @@ class CalculateRoutesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculateRoutesResponse:
+def _deserialize_json(data: dict) -> CalculateRoutesResponse:
     out: CalculateRoutesResponse = {}  # type: ignore[typeddict-item]
     if data.get("LegGeometryFormat") is not None:
         import capo_geo_routes.types.geometry_format
 
         out["leg_geometry_format"] = (
-            capo_geo_routes.types.geometry_format.deserialize_json(
+            capo_geo_routes.types.geometry_format._deserialize_json(
                 data["LegGeometryFormat"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> CalculateRoutesResponse:
         import capo_geo_routes.types.route_response_notice_list
 
         out["notices"] = (
-            capo_geo_routes.types.route_response_notice_list.deserialize_json(
+            capo_geo_routes.types.route_response_notice_list._deserialize_json(
                 data["Notices"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CalculateRoutesResponse:
     if data.get("Routes") is not None:
         import capo_geo_routes.types.route_list
 
-        out["routes"] = capo_geo_routes.types.route_list.deserialize_json(
+        out["routes"] = capo_geo_routes.types.route_list._deserialize_json(
             data["Routes"]
         )
     else:
@@ -59,12 +59,12 @@ def deserialize_json(data: dict) -> CalculateRoutesResponse:
     return out
 
 
-def redact_sensitive(value: CalculateRoutesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRoutesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "routes" in value:
         import capo_geo_routes.types.route_list
 
-        out["routes"] = capo_geo_routes.types.route_list.redact_sensitive(
+        out["routes"] = capo_geo_routes.types.route_list._redact_sensitive(
             value["routes"]
         )
     return out

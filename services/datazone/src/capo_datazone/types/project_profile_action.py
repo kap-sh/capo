@@ -6,5 +6,5 @@ ProjectProfileAction: TypeAlias = Literal["DISASSOCIATE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectProfileAction) -> str:
+def _serialize_json(value: ProjectProfileAction) -> str:
     return value

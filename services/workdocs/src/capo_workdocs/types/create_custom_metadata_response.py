@@ -8,6 +8,6 @@ class CreateCustomMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCustomMetadataResponse:
+def _deserialize_json(data: dict) -> CreateCustomMetadataResponse:
     out: CreateCustomMetadataResponse = {}  # type: ignore[typeddict-item]
     return out

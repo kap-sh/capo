@@ -39,31 +39,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_chime_sdk_media_pipelines.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_chime_sdk_media_pipelines.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_chime_sdk_media_pipelines.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "ResourceLimitExceededException":
-            raise capo_chime_sdk_media_pipelines.errors.resource_limit_exceeded_exception.ResourceLimitExceededException.from_json(
+            raise capo_chime_sdk_media_pipelines.errors.resource_limit_exceeded_exception.ResourceLimitExceededException._from_json(
                 data, message, response=response
             )
         case "ServiceFailureException":
-            raise capo_chime_sdk_media_pipelines.errors.service_failure_exception.ServiceFailureException.from_json(
+            raise capo_chime_sdk_media_pipelines.errors.service_failure_exception.ServiceFailureException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_chime_sdk_media_pipelines.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_chime_sdk_media_pipelines.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottledClientException":
-            raise capo_chime_sdk_media_pipelines.errors.throttled_client_exception.ThrottledClientException.from_json(
+            raise capo_chime_sdk_media_pipelines.errors.throttled_client_exception.ThrottledClientException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedClientException":
-            raise capo_chime_sdk_media_pipelines.errors.unauthorized_client_exception.UnauthorizedClientException.from_json(
+            raise capo_chime_sdk_media_pipelines.errors.unauthorized_client_exception.UnauthorizedClientException._from_json(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.ListMediaInsightsPipelineConfigurationsResponse:
-    out: capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.ListMediaInsightsPipelineConfigurationsResponse = capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.deserialize_json(
+    out: capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.ListMediaInsightsPipelineConfigurationsResponse = capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -82,7 +82,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.ListMediaInsightsPipelineConfigurationsResponse:
-    out: capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.ListMediaInsightsPipelineConfigurationsResponse = capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.deserialize_json(
+    out: capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response.ListMediaInsightsPipelineConfigurationsResponse = capo_chime_sdk_media_pipelines.types.list_media_insights_pipeline_configurations_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

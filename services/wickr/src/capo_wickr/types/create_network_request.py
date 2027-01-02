@@ -27,12 +27,12 @@ class CreateNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkRequest) -> dict:
+def _serialize_json(value: CreateNetworkRequest) -> dict:
     out: dict = {}
     out["networkName"] = value["network_name"]
     import capo_wickr.types.access_level
 
-    out["accessLevel"] = capo_wickr.types.access_level.serialize_json(
+    out["accessLevel"] = capo_wickr.types.access_level._serialize_json(
         value["access_level"]
     )
     if "enable_premium_free_trial" in value:
@@ -42,11 +42,11 @@ def serialize_json(value: CreateNetworkRequest) -> dict:
     if "tags" in value:
         import capo_wickr.types.network_tags
 
-        out["tags"] = capo_wickr.types.network_tags.serialize_json(value["tags"])
+        out["tags"] = capo_wickr.types.network_tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateNetworkRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNetworkRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

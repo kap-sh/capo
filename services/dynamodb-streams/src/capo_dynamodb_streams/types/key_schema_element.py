@@ -19,7 +19,7 @@ class KeySchemaElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeySchemaElement:
+def _deserialize_aws_json_1_0(data: dict) -> KeySchemaElement:
     out: KeySchemaElement = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -28,8 +28,10 @@ def deserialize_aws_json_1_0(data: dict) -> KeySchemaElement:
     if data.get("KeyType") is not None:
         import capo_dynamodb_streams.types.key_type
 
-        out["key_type"] = capo_dynamodb_streams.types.key_type.deserialize_aws_json_1_0(
-            data["KeyType"]
+        out["key_type"] = (
+            capo_dynamodb_streams.types.key_type._deserialize_aws_json_1_0(
+                data["KeyType"]
+            )
         )
     else:
         import typing

@@ -16,6 +16,6 @@ class DeleteAttendeeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAttendeeRequest) -> dict:
+def _serialize_json(value: DeleteAttendeeRequest) -> dict:
     out: dict = {}
     return out

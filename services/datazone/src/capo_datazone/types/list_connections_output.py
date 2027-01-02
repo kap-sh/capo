@@ -17,12 +17,12 @@ class ListConnectionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConnectionsOutput:
+def _deserialize_json(data: dict) -> ListConnectionsOutput:
     out: ListConnectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.connection_summaries
 
-        out["items"] = capo_datazone.types.connection_summaries.deserialize_json(
+        out["items"] = capo_datazone.types.connection_summaries._deserialize_json(
             data["items"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListConnectionsOutput:
     return out
 
 
-def redact_sensitive(value: ListConnectionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListConnectionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.connection_summaries
 
-        out["items"] = capo_datazone.types.connection_summaries.redact_sensitive(
+        out["items"] = capo_datazone.types.connection_summaries._redact_sensitive(
             value["items"]
         )
     return out

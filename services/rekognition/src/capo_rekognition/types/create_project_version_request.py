@@ -42,33 +42,35 @@ class CreateProjectVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProjectVersionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProjectVersionRequest) -> dict:
     out: dict = {}
     out["ProjectArn"] = value["project_arn"]
     out["VersionName"] = value["version_name"]
     import capo_rekognition.types.output_config
 
-    out["OutputConfig"] = capo_rekognition.types.output_config.serialize_aws_json_1_1(
+    out["OutputConfig"] = capo_rekognition.types.output_config._serialize_aws_json_1_1(
         value["output_config"]
     )
     if "training_data" in value:
         import capo_rekognition.types.training_data
 
         out["TrainingData"] = (
-            capo_rekognition.types.training_data.serialize_aws_json_1_1(
+            capo_rekognition.types.training_data._serialize_aws_json_1_1(
                 value["training_data"]
             )
         )
     if "testing_data" in value:
         import capo_rekognition.types.testing_data
 
-        out["TestingData"] = capo_rekognition.types.testing_data.serialize_aws_json_1_1(
-            value["testing_data"]
+        out["TestingData"] = (
+            capo_rekognition.types.testing_data._serialize_aws_json_1_1(
+                value["testing_data"]
+            )
         )
     if "tags" in value:
         import capo_rekognition.types.tag_map
 
-        out["Tags"] = capo_rekognition.types.tag_map.serialize_aws_json_1_1(
+        out["Tags"] = capo_rekognition.types.tag_map._serialize_aws_json_1_1(
             value["tags"]
         )
     if "kms_key_id" in value:
@@ -79,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateProjectVersionRequest) -> dict:
         import capo_rekognition.types.customization_feature_config
 
         out["FeatureConfig"] = (
-            capo_rekognition.types.customization_feature_config.serialize_aws_json_1_1(
+            capo_rekognition.types.customization_feature_config._serialize_aws_json_1_1(
                 value["feature_config"]
             )
         )

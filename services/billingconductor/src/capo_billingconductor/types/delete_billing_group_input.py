@@ -14,7 +14,7 @@ class DeleteBillingGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBillingGroupInput) -> dict:
+def _serialize_json(value: DeleteBillingGroupInput) -> dict:
     out: dict = {}
     out["Arn"] = value["arn"]
     return out

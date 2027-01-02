@@ -19,13 +19,13 @@ class ListMatchingWorkflowsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMatchingWorkflowsOutput:
+def _deserialize_json(data: dict) -> ListMatchingWorkflowsOutput:
     out: ListMatchingWorkflowsOutput = {}  # type: ignore[typeddict-item]
     if data.get("workflowSummaries") is not None:
         import capo_entityresolution.types.matching_workflow_list
 
         out["workflow_summaries"] = (
-            capo_entityresolution.types.matching_workflow_list.deserialize_json(
+            capo_entityresolution.types.matching_workflow_list._deserialize_json(
                 data["workflowSummaries"]
             )
         )

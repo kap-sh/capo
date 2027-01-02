@@ -25,7 +25,7 @@ class KxDataviewConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDataviewConfiguration) -> dict:
+def _serialize_json(value: KxDataviewConfiguration) -> dict:
     out: dict = {}
     if "dataview_name" in value:
         out["dataviewName"] = value["dataview_name"]
@@ -37,14 +37,14 @@ def serialize_json(value: KxDataviewConfiguration) -> dict:
         import capo_finspace.types.kx_dataview_segment_configuration_list
 
         out["segmentConfigurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.serialize_json(
+            capo_finspace.types.kx_dataview_segment_configuration_list._serialize_json(
                 value["segment_configurations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> KxDataviewConfiguration:
+def _deserialize_json(data: dict) -> KxDataviewConfiguration:
     out: KxDataviewConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dataviewName") is not None:
         out["dataview_name"] = data["dataviewName"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> KxDataviewConfiguration:
         import capo_finspace.types.kx_dataview_segment_configuration_list
 
         out["segment_configurations"] = (
-            capo_finspace.types.kx_dataview_segment_configuration_list.deserialize_json(
+            capo_finspace.types.kx_dataview_segment_configuration_list._deserialize_json(
                 data["segmentConfigurations"]
             )
         )

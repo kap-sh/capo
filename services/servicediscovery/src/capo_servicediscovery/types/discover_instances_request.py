@@ -39,7 +39,7 @@ class DiscoverInstancesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverInstancesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DiscoverInstancesRequest) -> dict:
     out: dict = {}
     out["NamespaceName"] = value["namespace_name"]
     out["ServiceName"] = value["service_name"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: DiscoverInstancesRequest) -> dict:
         import capo_servicediscovery.types.attributes
 
         out["QueryParameters"] = (
-            capo_servicediscovery.types.attributes.serialize_aws_json_1_1(
+            capo_servicediscovery.types.attributes._serialize_aws_json_1_1(
                 value["query_parameters"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: DiscoverInstancesRequest) -> dict:
         import capo_servicediscovery.types.attributes
 
         out["OptionalParameters"] = (
-            capo_servicediscovery.types.attributes.serialize_aws_json_1_1(
+            capo_servicediscovery.types.attributes._serialize_aws_json_1_1(
                 value["optional_parameters"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: DiscoverInstancesRequest) -> dict:
         import capo_servicediscovery.types.health_status_filter
 
         out["HealthStatus"] = (
-            capo_servicediscovery.types.health_status_filter.serialize_aws_json_1_1(
+            capo_servicediscovery.types.health_status_filter._serialize_aws_json_1_1(
                 value["health_status"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: DiscoverInstancesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DiscoverInstancesRequest) -> dict:
+def _serialize_cbor(value: DiscoverInstancesRequest) -> dict:
     out: dict = {}
     out["NamespaceName"] = value["namespace_name"]
     out["ServiceName"] = value["service_name"]
@@ -84,14 +84,14 @@ def serialize_cbor(value: DiscoverInstancesRequest) -> dict:
     if "query_parameters" in value:
         import capo_servicediscovery.types.attributes
 
-        out["QueryParameters"] = capo_servicediscovery.types.attributes.serialize_cbor(
+        out["QueryParameters"] = capo_servicediscovery.types.attributes._serialize_cbor(
             value["query_parameters"]
         )
     if "optional_parameters" in value:
         import capo_servicediscovery.types.attributes
 
         out["OptionalParameters"] = (
-            capo_servicediscovery.types.attributes.serialize_cbor(
+            capo_servicediscovery.types.attributes._serialize_cbor(
                 value["optional_parameters"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_cbor(value: DiscoverInstancesRequest) -> dict:
         import capo_servicediscovery.types.health_status_filter
 
         out["HealthStatus"] = (
-            capo_servicediscovery.types.health_status_filter.serialize_cbor(
+            capo_servicediscovery.types.health_status_filter._serialize_cbor(
                 value["health_status"]
             )
         )

@@ -11,13 +11,13 @@ IntegerDefaultValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegerDefaultValueList) -> list:
+def _serialize_json(value: IntegerDefaultValueList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IntegerDefaultValueList:
+def _deserialize_json(data: list) -> IntegerDefaultValueList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: IntegerDefaultValueList) -> list[Any]:
+def _redact_sensitive(value: IntegerDefaultValueList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

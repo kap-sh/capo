@@ -11,9 +11,9 @@ AvailabilityZoneIds: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvailabilityZoneIds) -> list:
+def _serialize_json(value: AvailabilityZoneIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AvailabilityZoneIds:
+def _deserialize_json(data: list) -> AvailabilityZoneIds:
     return [item for item in data if item is not None]

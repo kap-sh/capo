@@ -22,7 +22,7 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskSummary:
+def _deserialize_json(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> TaskSummary:
     if data.get("tags") is not None:
         import capo_snow_device_management.types.tag_map
 
-        out["tags"] = capo_snow_device_management.types.tag_map.deserialize_json(
+        out["tags"] = capo_snow_device_management.types.tag_map._deserialize_json(
             data["tags"]
         )
     return out

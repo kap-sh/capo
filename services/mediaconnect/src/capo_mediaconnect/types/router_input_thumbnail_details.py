@@ -24,13 +24,13 @@ class RouterInputThumbnailDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterInputThumbnailDetails:
+def _deserialize_json(data: dict) -> RouterInputThumbnailDetails:
     out: RouterInputThumbnailDetails = {}  # type: ignore[typeddict-item]
     if data.get("thumbnailMessages") is not None:
         import capo_mediaconnect.types.router_input_messages
 
         out["thumbnail_messages"] = (
-            capo_mediaconnect.types.router_input_messages.deserialize_json(
+            capo_mediaconnect.types.router_input_messages._deserialize_json(
                 data["thumbnailMessages"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> RouterInputThumbnailDetails:
     if data.get("thumbnail") is not None:
         import capo_mediaconnect.types._prelude.blob
 
-        out["thumbnail"] = capo_mediaconnect.types._prelude.blob.deserialize_json(
+        out["thumbnail"] = capo_mediaconnect.types._prelude.blob._deserialize_json(
             data["thumbnail"]
         )
     if data.get("timecode") is not None:

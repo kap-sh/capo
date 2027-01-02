@@ -11,9 +11,9 @@ MFADeleteStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> MFADeleteStatus:
+def _from_xml_text(text: str) -> MFADeleteStatus:
     return cast(MFADeleteStatus, text)
 
 
-def deserialize_xml(el: Element) -> MFADeleteStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> MFADeleteStatus:
+    return _from_xml_text(el.text or "")

@@ -14,23 +14,23 @@ class CryptoConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CryptoConfig) -> dict:
+def _serialize_aws_json_1_1(value: CryptoConfig) -> dict:
     out: dict = {}
     import capo_wafv2.types.payment_networks
 
-    out["PaymentNetworks"] = capo_wafv2.types.payment_networks.serialize_aws_json_1_1(
+    out["PaymentNetworks"] = capo_wafv2.types.payment_networks._serialize_aws_json_1_1(
         value["payment_networks"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CryptoConfig:
+def _deserialize_aws_json_1_1(data: dict) -> CryptoConfig:
     out: CryptoConfig = {}  # type: ignore[typeddict-item]
     if data.get("PaymentNetworks") is not None:
         import capo_wafv2.types.payment_networks
 
         out["payment_networks"] = (
-            capo_wafv2.types.payment_networks.deserialize_aws_json_1_1(
+            capo_wafv2.types.payment_networks._deserialize_aws_json_1_1(
                 data["PaymentNetworks"]
             )
         )

@@ -11,12 +11,12 @@ __listOfRouteResponse: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfRouteResponse:
+def _deserialize_json(data: list) -> __listOfRouteResponse:
     import capo_apigatewayv2.types.route_response
 
     out: __listOfRouteResponse = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apigatewayv2.types.route_response.deserialize_json(item))
+        out.append(capo_apigatewayv2.types.route_response._deserialize_json(item))
     return out

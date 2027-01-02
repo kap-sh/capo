@@ -20,7 +20,7 @@ class ContainerEnvironment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerEnvironment) -> dict:
+def _serialize_aws_json_1_1(value: ContainerEnvironment) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ContainerEnvironment) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerEnvironment:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerEnvironment:
     out: ContainerEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerEnvironment:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerEnvironment) -> dict:
+def _serialize_cbor(value: ContainerEnvironment) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -48,7 +48,7 @@ def serialize_cbor(value: ContainerEnvironment) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ContainerEnvironment:
+def _deserialize_cbor(data: dict) -> ContainerEnvironment:
     out: ContainerEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

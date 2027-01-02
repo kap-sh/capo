@@ -16,26 +16,26 @@ class InternalAccessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InternalAccessConfiguration) -> dict:
+def _serialize_json(value: InternalAccessConfiguration) -> dict:
     out: dict = {}
     if "analysis_rule" in value:
         import capo_accessanalyzer.types.internal_access_analysis_rule
 
         out["analysisRule"] = (
-            capo_accessanalyzer.types.internal_access_analysis_rule.serialize_json(
+            capo_accessanalyzer.types.internal_access_analysis_rule._serialize_json(
                 value["analysis_rule"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InternalAccessConfiguration:
+def _deserialize_json(data: dict) -> InternalAccessConfiguration:
     out: InternalAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("analysisRule") is not None:
         import capo_accessanalyzer.types.internal_access_analysis_rule
 
         out["analysis_rule"] = (
-            capo_accessanalyzer.types.internal_access_analysis_rule.deserialize_json(
+            capo_accessanalyzer.types.internal_access_analysis_rule._deserialize_json(
                 data["analysisRule"]
             )
         )

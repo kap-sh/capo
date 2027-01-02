@@ -16,7 +16,7 @@ class ScalarReferenceDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScalarReferenceDetails:
+def _deserialize_query(el: Element) -> ScalarReferenceDetails:
     out: ScalarReferenceDetails = {}  # type: ignore[typeddict-item]
     child_value = el.find("Value")
     if child_value is not None:

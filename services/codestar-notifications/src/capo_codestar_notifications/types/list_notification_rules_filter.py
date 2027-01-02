@@ -17,12 +17,12 @@ class ListNotificationRulesFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNotificationRulesFilter) -> dict:
+def _serialize_json(value: ListNotificationRulesFilter) -> dict:
     out: dict = {}
     import capo_codestar_notifications.types.list_notification_rules_filter_name
 
     out["Name"] = (
-        capo_codestar_notifications.types.list_notification_rules_filter_name.serialize_json(
+        capo_codestar_notifications.types.list_notification_rules_filter_name._serialize_json(
             value["name"]
         )
     )

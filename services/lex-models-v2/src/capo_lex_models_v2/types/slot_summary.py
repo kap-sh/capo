@@ -38,7 +38,7 @@ class SlotSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlotSummary:
+def _deserialize_json(data: dict) -> SlotSummary:
     out: SlotSummary = {}  # type: ignore[typeddict-item]
     if data.get("slotId") is not None:
         out["slot_id"] = data["slotId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SlotSummary:
         import capo_lex_models_v2.types.slot_constraint
 
         out["slot_constraint"] = (
-            capo_lex_models_v2.types.slot_constraint.deserialize_json(
+            capo_lex_models_v2.types.slot_constraint._deserialize_json(
                 data["slotConstraint"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> SlotSummary:
         import capo_lex_models_v2.types.prompt_specification
 
         out["value_elicitation_prompt_specification"] = (
-            capo_lex_models_v2.types.prompt_specification.deserialize_json(
+            capo_lex_models_v2.types.prompt_specification._deserialize_json(
                 data["valueElicitationPromptSpecification"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> SlotSummary:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

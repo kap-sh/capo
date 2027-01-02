@@ -10,5 +10,5 @@ ConnectorOAuth2GrantType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorOAuth2GrantType) -> str:
+def _serialize_aws_json_1_1(value: ConnectorOAuth2GrantType) -> str:
     return value

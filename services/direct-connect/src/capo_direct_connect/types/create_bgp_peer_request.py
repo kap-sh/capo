@@ -19,7 +19,7 @@ class CreateBGPPeerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBGPPeerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBGPPeerRequest) -> dict:
     out: dict = {}
     if "virtual_interface_id" in value:
         out["virtualInterfaceId"] = value["virtual_interface_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: CreateBGPPeerRequest) -> dict:
         import capo_direct_connect.types.new_bgp_peer
 
         out["newBGPPeer"] = (
-            capo_direct_connect.types.new_bgp_peer.serialize_aws_json_1_1(
+            capo_direct_connect.types.new_bgp_peer._serialize_aws_json_1_1(
                 value["new_bgp_peer"]
             )
         )
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: CreateBGPPeerRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateBGPPeerRequest) -> dict:
+def _serialize_cbor(value: CreateBGPPeerRequest) -> dict:
     out: dict = {}
     if "virtual_interface_id" in value:
         out["virtualInterfaceId"] = value["virtual_interface_id"]
     if "new_bgp_peer" in value:
         import capo_direct_connect.types.new_bgp_peer
 
-        out["newBGPPeer"] = capo_direct_connect.types.new_bgp_peer.serialize_cbor(
+        out["newBGPPeer"] = capo_direct_connect.types.new_bgp_peer._serialize_cbor(
             value["new_bgp_peer"]
         )
     return out

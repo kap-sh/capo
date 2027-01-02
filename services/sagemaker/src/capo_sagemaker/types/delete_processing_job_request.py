@@ -16,7 +16,7 @@ class DeleteProcessingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteProcessingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteProcessingJobRequest) -> dict:
     out: dict = {}
     if "processing_job_name" in value:
         out["ProcessingJobName"] = value["processing_job_name"]

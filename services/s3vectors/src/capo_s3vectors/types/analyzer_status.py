@@ -10,9 +10,9 @@ AnalyzerStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzerStatus) -> str:
+def _serialize_json(value: AnalyzerStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyzerStatus:
+def _deserialize_json(data: str) -> AnalyzerStatus:
     return cast(AnalyzerStatus, data)

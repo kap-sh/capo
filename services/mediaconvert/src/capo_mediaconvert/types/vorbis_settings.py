@@ -26,7 +26,7 @@ class VorbisSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VorbisSettings) -> dict:
+def _serialize_json(value: VorbisSettings) -> dict:
     out: dict = {}
     if "channels" in value:
         out["channels"] = value["channels"]
@@ -37,7 +37,7 @@ def serialize_json(value: VorbisSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VorbisSettings:
+def _deserialize_json(data: dict) -> VorbisSettings:
     out: VorbisSettings = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         out["channels"] = data["channels"]

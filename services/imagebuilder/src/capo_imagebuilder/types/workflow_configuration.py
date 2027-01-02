@@ -27,14 +27,14 @@ class WorkflowConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowConfiguration) -> dict:
+def _serialize_json(value: WorkflowConfiguration) -> dict:
     out: dict = {}
     out["workflowArn"] = value["workflow_arn"]
     if "parameters" in value:
         import capo_imagebuilder.types.workflow_parameter_list
 
         out["parameters"] = (
-            capo_imagebuilder.types.workflow_parameter_list.serialize_json(
+            capo_imagebuilder.types.workflow_parameter_list._serialize_json(
                 value["parameters"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_json(value: WorkflowConfiguration) -> dict:
     if "on_failure" in value:
         import capo_imagebuilder.types.on_workflow_failure
 
-        out["onFailure"] = capo_imagebuilder.types.on_workflow_failure.serialize_json(
+        out["onFailure"] = capo_imagebuilder.types.on_workflow_failure._serialize_json(
             value["on_failure"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> WorkflowConfiguration:
+def _deserialize_json(data: dict) -> WorkflowConfiguration:
     out: WorkflowConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workflowArn") is not None:
         out["workflow_arn"] = data["workflowArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> WorkflowConfiguration:
         import capo_imagebuilder.types.workflow_parameter_list
 
         out["parameters"] = (
-            capo_imagebuilder.types.workflow_parameter_list.deserialize_json(
+            capo_imagebuilder.types.workflow_parameter_list._deserialize_json(
                 data["parameters"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> WorkflowConfiguration:
         import capo_imagebuilder.types.on_workflow_failure
 
         out["on_failure"] = (
-            capo_imagebuilder.types.on_workflow_failure.deserialize_json(
+            capo_imagebuilder.types.on_workflow_failure._deserialize_json(
                 data["onFailure"]
             )
         )

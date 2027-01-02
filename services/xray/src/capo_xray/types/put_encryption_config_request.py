@@ -17,11 +17,11 @@ class PutEncryptionConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEncryptionConfigRequest) -> dict:
+def _serialize_json(value: PutEncryptionConfigRequest) -> dict:
     out: dict = {}
     if "key_id" in value:
         out["KeyId"] = value["key_id"]
     import capo_xray.types.encryption_type
 
-    out["Type"] = capo_xray.types.encryption_type.serialize_json(value["type"])
+    out["Type"] = capo_xray.types.encryption_type._serialize_json(value["type"])
     return out

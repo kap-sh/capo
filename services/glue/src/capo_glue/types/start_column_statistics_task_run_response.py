@@ -14,7 +14,7 @@ class StartColumnStatisticsTaskRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartColumnStatisticsTaskRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartColumnStatisticsTaskRunResponse:
     out: StartColumnStatisticsTaskRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("ColumnStatisticsTaskRunId") is not None:
         out["column_statistics_task_run_id"] = data["ColumnStatisticsTaskRunId"]

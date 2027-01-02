@@ -19,7 +19,7 @@ class ListComponentProvisionedResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListComponentProvisionedResourcesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListComponentProvisionedResourcesOutput:
     out: ListComponentProvisionedResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListComponentProvisionedResourcesOut
         import capo_proton.types.provisioned_resource_list
 
         out["provisioned_resources"] = (
-            capo_proton.types.provisioned_resource_list.deserialize_aws_json_1_0(
+            capo_proton.types.provisioned_resource_list._deserialize_aws_json_1_0(
                 data["provisionedResources"]
             )
         )

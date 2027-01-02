@@ -22,7 +22,7 @@ class CreateRoomRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRoomRequest) -> dict:
+def _serialize_json(value: CreateRoomRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "client_request_token" in value:
@@ -30,7 +30,7 @@ def serialize_json(value: CreateRoomRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRoomRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRoomRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

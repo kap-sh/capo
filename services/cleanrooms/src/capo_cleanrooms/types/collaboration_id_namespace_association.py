@@ -52,7 +52,7 @@ class CollaborationIdNamespaceAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociation:
+def _deserialize_json(data: dict) -> CollaborationIdNamespaceAssociation:
     out: CollaborationIdNamespaceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociation:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociation:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociation:
         import capo_cleanrooms.types.id_namespace_association_input_reference_config
 
         out["input_reference_config"] = (
-            capo_cleanrooms.types.id_namespace_association_input_reference_config.deserialize_json(
+            capo_cleanrooms.types.id_namespace_association_input_reference_config._deserialize_json(
                 data["inputReferenceConfig"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociation:
         import capo_cleanrooms.types.id_namespace_association_input_reference_properties
 
         out["input_reference_properties"] = (
-            capo_cleanrooms.types.id_namespace_association_input_reference_properties.deserialize_json(
+            capo_cleanrooms.types.id_namespace_association_input_reference_properties._deserialize_json(
                 data["inputReferenceProperties"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociation:
         import capo_cleanrooms.types.id_mapping_config
 
         out["id_mapping_config"] = (
-            capo_cleanrooms.types.id_mapping_config.deserialize_json(
+            capo_cleanrooms.types.id_mapping_config._deserialize_json(
                 data["idMappingConfig"]
             )
         )

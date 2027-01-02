@@ -16,7 +16,7 @@ class IsolineGranularityOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IsolineGranularityOptions) -> dict:
+def _serialize_json(value: IsolineGranularityOptions) -> dict:
     out: dict = {}
     if "max_points" in value:
         out["MaxPoints"] = value["max_points"]
@@ -24,7 +24,7 @@ def serialize_json(value: IsolineGranularityOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: IsolineGranularityOptions) -> dict[str, Any]:
+def _redact_sensitive(value: IsolineGranularityOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "max_resolution" in value:
         out["max_resolution"] = "*** Sensitive Data Redacted ***"

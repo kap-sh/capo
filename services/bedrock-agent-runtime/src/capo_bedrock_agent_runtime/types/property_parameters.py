@@ -16,13 +16,13 @@ class PropertyParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyParameters:
+def _deserialize_json(data: dict) -> PropertyParameters:
     out: PropertyParameters = {}  # type: ignore[typeddict-item]
     if data.get("properties") is not None:
         import capo_bedrock_agent_runtime.types.parameter_list
 
         out["properties"] = (
-            capo_bedrock_agent_runtime.types.parameter_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.parameter_list._deserialize_json(
                 data["properties"]
             )
         )

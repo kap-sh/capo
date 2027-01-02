@@ -21,21 +21,21 @@ class DescribeImageReplicationStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeImageReplicationStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeImageReplicationStatusResponse:
     out: DescribeImageReplicationStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
     if data.get("imageId") is not None:
         import capo_ecr.types.image_identifier
 
-        out["image_id"] = capo_ecr.types.image_identifier.deserialize_aws_json_1_1(
+        out["image_id"] = capo_ecr.types.image_identifier._deserialize_aws_json_1_1(
             data["imageId"]
         )
     if data.get("replicationStatuses") is not None:
         import capo_ecr.types.image_replication_status_list
 
         out["replication_statuses"] = (
-            capo_ecr.types.image_replication_status_list.deserialize_aws_json_1_1(
+            capo_ecr.types.image_replication_status_list._deserialize_aws_json_1_1(
                 data["replicationStatuses"]
             )
         )

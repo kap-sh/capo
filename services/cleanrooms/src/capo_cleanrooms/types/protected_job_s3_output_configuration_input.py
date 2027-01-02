@@ -19,12 +19,12 @@ class ProtectedJobS3OutputConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProtectedJobS3OutputConfigurationInput) -> dict:
+def _serialize_json(value: ProtectedJobS3OutputConfigurationInput) -> dict:
     out: dict = {}
     if "result_format" in value:
         import capo_cleanrooms.types.result_format
 
-        out["resultFormat"] = capo_cleanrooms.types.result_format.serialize_json(
+        out["resultFormat"] = capo_cleanrooms.types.result_format._serialize_json(
             value["result_format"]
         )
     out["bucket"] = value["bucket"]
@@ -33,12 +33,12 @@ def serialize_json(value: ProtectedJobS3OutputConfigurationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProtectedJobS3OutputConfigurationInput:
+def _deserialize_json(data: dict) -> ProtectedJobS3OutputConfigurationInput:
     out: ProtectedJobS3OutputConfigurationInput = {}  # type: ignore[typeddict-item]
     if data.get("resultFormat") is not None:
         import capo_cleanrooms.types.result_format
 
-        out["result_format"] = capo_cleanrooms.types.result_format.deserialize_json(
+        out["result_format"] = capo_cleanrooms.types.result_format._deserialize_json(
             data["resultFormat"]
         )
     if data.get("bucket") is not None:

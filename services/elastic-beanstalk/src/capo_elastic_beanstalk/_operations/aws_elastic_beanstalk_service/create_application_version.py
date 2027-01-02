@@ -47,23 +47,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CodeBuildNotInServiceRegionException":
-            raise capo_elastic_beanstalk.errors.code_build_not_in_service_region_exception.CodeBuildNotInServiceRegionException.from_query(
+            raise capo_elastic_beanstalk.errors.code_build_not_in_service_region_exception.CodeBuildNotInServiceRegionException._from_query(
                 error_el, message, response=response
             )
         case "InsufficientPrivilegesException":
-            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException.from_query(
+            raise capo_elastic_beanstalk.errors.insufficient_privileges_exception.InsufficientPrivilegesException._from_query(
                 error_el, message, response=response
             )
         case "S3LocationNotInServiceRegionException":
-            raise capo_elastic_beanstalk.errors.s3_location_not_in_service_region_exception.S3LocationNotInServiceRegionException.from_query(
+            raise capo_elastic_beanstalk.errors.s3_location_not_in_service_region_exception.S3LocationNotInServiceRegionException._from_query(
                 error_el, message, response=response
             )
         case "TooManyApplicationsException":
-            raise capo_elastic_beanstalk.errors.too_many_applications_exception.TooManyApplicationsException.from_query(
+            raise capo_elastic_beanstalk.errors.too_many_applications_exception.TooManyApplicationsException._from_query(
                 error_el, message, response=response
             )
         case "TooManyApplicationVersionsException":
-            raise capo_elastic_beanstalk.errors.too_many_application_versions_exception.TooManyApplicationVersionsException.from_query(
+            raise capo_elastic_beanstalk.errors.too_many_application_versions_exception.TooManyApplicationVersionsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.application_version_description_message.ApplicationVersionDescriptionMessage:
     root = fromstring(response.read())
     result = root.find("CreateApplicationVersionResult")
-    out: capo_elastic_beanstalk.types.application_version_description_message.ApplicationVersionDescriptionMessage = capo_elastic_beanstalk.types.application_version_description_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.application_version_description_message.ApplicationVersionDescriptionMessage = capo_elastic_beanstalk.types.application_version_description_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -86,7 +86,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.application_version_description_message.ApplicationVersionDescriptionMessage:
     root = fromstring(await response.aread())
     result = root.find("CreateApplicationVersionResult")
-    out: capo_elastic_beanstalk.types.application_version_description_message.ApplicationVersionDescriptionMessage = capo_elastic_beanstalk.types.application_version_description_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.application_version_description_message.ApplicationVersionDescriptionMessage = capo_elastic_beanstalk.types.application_version_description_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -138,7 +138,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateApplicationVersion"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.create_application_version_message.serialize_query(
+    capo_elastic_beanstalk.types.create_application_version_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

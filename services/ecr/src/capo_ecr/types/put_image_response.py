@@ -14,10 +14,10 @@ class PutImageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutImageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutImageResponse:
     out: PutImageResponse = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:
         import capo_ecr.types.image
 
-        out["image"] = capo_ecr.types.image.deserialize_aws_json_1_1(data["image"])
+        out["image"] = capo_ecr.types.image._deserialize_aws_json_1_1(data["image"])
     return out

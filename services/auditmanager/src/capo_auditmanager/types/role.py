@@ -17,23 +17,23 @@ class Role(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Role) -> dict:
+def _serialize_json(value: Role) -> dict:
     out: dict = {}
     import capo_auditmanager.types.role_type
 
-    out["roleType"] = capo_auditmanager.types.role_type.serialize_json(
+    out["roleType"] = capo_auditmanager.types.role_type._serialize_json(
         value["role_type"]
     )
     out["roleArn"] = value["role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> Role:
+def _deserialize_json(data: dict) -> Role:
     out: Role = {}  # type: ignore[typeddict-item]
     if data.get("roleType") is not None:
         import capo_auditmanager.types.role_type
 
-        out["role_type"] = capo_auditmanager.types.role_type.deserialize_json(
+        out["role_type"] = capo_auditmanager.types.role_type._deserialize_json(
             data["roleType"]
         )
     else:

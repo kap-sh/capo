@@ -43,7 +43,7 @@ class AnalysisRouteTableRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AnalysisRouteTableRoute:
+def _deserialize_ec2_query(el: Element) -> AnalysisRouteTableRoute:
     out: AnalysisRouteTableRoute = {}  # type: ignore[typeddict-item]
     child_destination_cidr = el.find("destinationCidr")
     if child_destination_cidr is not None:

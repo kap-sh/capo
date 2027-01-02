@@ -10,5 +10,5 @@ ApplicationTagStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ApplicationTagStatus:
+def _deserialize_json(data: str) -> ApplicationTagStatus:
     return cast(ApplicationTagStatus, data)

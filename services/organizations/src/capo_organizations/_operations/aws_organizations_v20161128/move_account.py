@@ -37,43 +37,43 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_organizations.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_organizations.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AccountNotFoundException":
-            raise capo_organizations.errors.account_not_found_exception.AccountNotFoundException.from_aws_json_1_1(
+            raise capo_organizations.errors.account_not_found_exception.AccountNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AWSOrganizationsNotInUseException":
-            raise capo_organizations.errors.aws_organizations_not_in_use_exception.AWSOrganizationsNotInUseException.from_aws_json_1_1(
+            raise capo_organizations.errors.aws_organizations_not_in_use_exception.AWSOrganizationsNotInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ConcurrentModificationException":
-            raise capo_organizations.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_1(
+            raise capo_organizations.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DestinationParentNotFoundException":
-            raise capo_organizations.errors.destination_parent_not_found_exception.DestinationParentNotFoundException.from_aws_json_1_1(
+            raise capo_organizations.errors.destination_parent_not_found_exception.DestinationParentNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DuplicateAccountException":
-            raise capo_organizations.errors.duplicate_account_exception.DuplicateAccountException.from_aws_json_1_1(
+            raise capo_organizations.errors.duplicate_account_exception.DuplicateAccountException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_organizations.errors.invalid_input_exception.InvalidInputException.from_aws_json_1_1(
+            raise capo_organizations.errors.invalid_input_exception.InvalidInputException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_organizations.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_organizations.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "SourceParentNotFoundException":
-            raise capo_organizations.errors.source_parent_not_found_exception.SourceParentNotFoundException.from_aws_json_1_1(
+            raise capo_organizations.errors.source_parent_not_found_exception.SourceParentNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException.from_aws_json_1_1(
+            raise capo_organizations.errors.too_many_requests_exception.TooManyRequestsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSOrganizationsV20161128.MoveAccount"
     body: bytes | None = json.dumps(
-        capo_organizations.types.move_account_request.serialize_aws_json_1_1(input_),
+        capo_organizations.types.move_account_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

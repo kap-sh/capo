@@ -11,19 +11,19 @@ ByoasnSet: TypeAlias = list["capo_ec2.types.byoasn.Byoasn"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ByoasnSet:
+def _deserialize_ec2_query(el: Element) -> ByoasnSet:
     import capo_ec2.types.byoasn
 
     out: ByoasnSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.byoasn.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.byoasn._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ByoasnSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ByoasnSet:
     import capo_ec2.types.byoasn
 
     out: ByoasnSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.byoasn.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.byoasn._deserialize_ec2_query(child))
     return out

@@ -21,18 +21,18 @@ class RelatedFindings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RelatedFindings:
+def _deserialize_json(data: dict) -> RelatedFindings:
     out: RelatedFindings = {}  # type: ignore[typeddict-item]
     if data.get("correlated") is not None:
         import capo_guardduty.types.correlated_findings
 
-        out["correlated"] = capo_guardduty.types.correlated_findings.deserialize_json(
+        out["correlated"] = capo_guardduty.types.correlated_findings._deserialize_json(
             data["correlated"]
         )
     if data.get("observed") is not None:
         import capo_guardduty.types.observed_finding_types
 
-        out["observed"] = capo_guardduty.types.observed_finding_types.deserialize_json(
+        out["observed"] = capo_guardduty.types.observed_finding_types._deserialize_json(
             data["observed"]
         )
     return out

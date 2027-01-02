@@ -9,21 +9,21 @@ taintsList: TypeAlias = list["capo_eks.types.taint.Taint"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: taintsList) -> list:
+def _serialize_json(value: taintsList) -> list:
     import capo_eks.types.taint
 
     out: list = []
     for item in value:
-        out.append(capo_eks.types.taint.serialize_json(item))
+        out.append(capo_eks.types.taint._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> taintsList:
+def _deserialize_json(data: list) -> taintsList:
     import capo_eks.types.taint
 
     out: taintsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.taint.deserialize_json(item))
+        out.append(capo_eks.types.taint._deserialize_json(item))
     return out

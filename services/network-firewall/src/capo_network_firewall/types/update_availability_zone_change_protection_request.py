@@ -23,7 +23,7 @@ class UpdateAvailabilityZoneChangeProtectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: UpdateAvailabilityZoneChangeProtectionRequest,
 ) -> dict:
     out: dict = {}
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAvailabilityZoneChangeProtectionRequest) -> dict:
+def _serialize_cbor(value: UpdateAvailabilityZoneChangeProtectionRequest) -> dict:
     out: dict = {}
     if "update_token" in value:
         out["UpdateToken"] = value["update_token"]

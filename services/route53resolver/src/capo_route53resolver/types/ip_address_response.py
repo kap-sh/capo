@@ -40,7 +40,7 @@ class IpAddressResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IpAddressResponse:
+def _deserialize_aws_json_1_1(data: dict) -> IpAddressResponse:
     out: IpAddressResponse = {}  # type: ignore[typeddict-item]
     if data.get("IpId") is not None:
         out["ip_id"] = data["IpId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> IpAddressResponse:
         import capo_route53resolver.types.ip_address_status
 
         out["status"] = (
-            capo_route53resolver.types.ip_address_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.ip_address_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

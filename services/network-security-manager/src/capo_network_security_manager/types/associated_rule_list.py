@@ -11,7 +11,7 @@ AssociatedRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedRuleList:
+def _deserialize_json(data: list) -> AssociatedRuleList:
     import capo_network_security_manager.types.associated_rule
 
     out: AssociatedRuleList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AssociatedRuleList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.associated_rule.deserialize_json(item)
+            capo_network_security_manager.types.associated_rule._deserialize_json(item)
         )
     return out

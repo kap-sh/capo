@@ -28,26 +28,28 @@ class UpdateMonitoringRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMonitoringRequest) -> dict:
+def _serialize_json(value: UpdateMonitoringRequest) -> dict:
     out: dict = {}
     if "current_version" in value:
         out["currentVersion"] = value["current_version"]
     if "enhanced_monitoring" in value:
         import capo_kafka.types.enhanced_monitoring
 
-        out["enhancedMonitoring"] = capo_kafka.types.enhanced_monitoring.serialize_json(
-            value["enhanced_monitoring"]
+        out["enhancedMonitoring"] = (
+            capo_kafka.types.enhanced_monitoring._serialize_json(
+                value["enhanced_monitoring"]
+            )
         )
     if "open_monitoring" in value:
         import capo_kafka.types.open_monitoring_info
 
-        out["openMonitoring"] = capo_kafka.types.open_monitoring_info.serialize_json(
+        out["openMonitoring"] = capo_kafka.types.open_monitoring_info._serialize_json(
             value["open_monitoring"]
         )
     if "logging_info" in value:
         import capo_kafka.types.logging_info
 
-        out["loggingInfo"] = capo_kafka.types.logging_info.serialize_json(
+        out["loggingInfo"] = capo_kafka.types.logging_info._serialize_json(
             value["logging_info"]
         )
     return out

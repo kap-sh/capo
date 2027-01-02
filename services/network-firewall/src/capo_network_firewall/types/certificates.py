@@ -11,7 +11,7 @@ Certificates: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> Certificates:
+def _deserialize_aws_json_1_0(data: list) -> Certificates:
     import capo_network_firewall.types.tls_certificate_data
 
     out: Certificates = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> Certificates:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.tls_certificate_data.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_certificate_data._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> Certificates:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Certificates:
+def _deserialize_cbor(data: list) -> Certificates:
     import capo_network_firewall.types.tls_certificate_data
 
     out: Certificates = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> Certificates:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.tls_certificate_data.deserialize_cbor(item)
+            capo_network_firewall.types.tls_certificate_data._deserialize_cbor(item)
         )
     return out

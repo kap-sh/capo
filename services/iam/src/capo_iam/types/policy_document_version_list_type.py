@@ -13,19 +13,19 @@ policyDocumentVersionListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> policyDocumentVersionListType:
+def _deserialize_query(el: Element) -> policyDocumentVersionListType:
     import capo_iam.types.policy_version
 
     out: policyDocumentVersionListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.policy_version.deserialize_query(child))
+        out.append(capo_iam.types.policy_version._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> policyDocumentVersionListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> policyDocumentVersionListType:
     import capo_iam.types.policy_version
 
     out: policyDocumentVersionListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.policy_version.deserialize_query(child))
+        out.append(capo_iam.types.policy_version._deserialize_query(child))
     return out

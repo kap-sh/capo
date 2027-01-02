@@ -37,7 +37,7 @@ class GroupDetail(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GroupDetail:
+def _deserialize_query(el: Element) -> GroupDetail:
     out: GroupDetail = {}  # type: ignore[typeddict-item]
     child_path = el.find("Path")
     if child_path is not None:
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> GroupDetail:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_group_policy_list = el.find("GroupPolicyList")
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> GroupDetail:
         import capo_iam.types.policy_detail_list_type
 
         out["group_policy_list"] = (
-            capo_iam.types.policy_detail_list_type.deserialize_query(
+            capo_iam.types.policy_detail_list_type._deserialize_query(
                 child_group_policy_list
             )
         )
@@ -72,7 +72,7 @@ def deserialize_query(el: Element) -> GroupDetail:
         import capo_iam.types.attached_policies_list_type
 
         out["attached_managed_policies"] = (
-            capo_iam.types.attached_policies_list_type.deserialize_query(
+            capo_iam.types.attached_policies_list_type._deserialize_query(
                 child_attached_managed_policies
             )
         )

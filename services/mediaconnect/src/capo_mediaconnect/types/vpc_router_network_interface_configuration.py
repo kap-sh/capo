@@ -18,12 +18,12 @@ class VpcRouterNetworkInterfaceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcRouterNetworkInterfaceConfiguration) -> dict:
+def _serialize_json(value: VpcRouterNetworkInterfaceConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.security_group_id_list
 
     out["securityGroupIds"] = (
-        capo_mediaconnect.types.security_group_id_list.serialize_json(
+        capo_mediaconnect.types.security_group_id_list._serialize_json(
             value["security_group_ids"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_json(value: VpcRouterNetworkInterfaceConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VpcRouterNetworkInterfaceConfiguration:
+def _deserialize_json(data: dict) -> VpcRouterNetworkInterfaceConfiguration:
     out: VpcRouterNetworkInterfaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("securityGroupIds") is not None:
         import capo_mediaconnect.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_mediaconnect.types.security_group_id_list.deserialize_json(
+            capo_mediaconnect.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )

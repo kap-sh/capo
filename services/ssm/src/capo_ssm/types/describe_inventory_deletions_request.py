@@ -20,7 +20,7 @@ class DescribeInventoryDeletionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInventoryDeletionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInventoryDeletionsRequest) -> dict:
     out: dict = {}
     if "deletion_id" in value:
         out["DeletionId"] = value["deletion_id"]

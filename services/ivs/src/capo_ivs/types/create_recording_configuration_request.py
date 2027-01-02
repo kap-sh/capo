@@ -37,26 +37,26 @@ class CreateRecordingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecordingConfigurationRequest) -> dict:
+def _serialize_json(value: CreateRecordingConfigurationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     import capo_ivs.types.destination_configuration
 
     out["destinationConfiguration"] = (
-        capo_ivs.types.destination_configuration.serialize_json(
+        capo_ivs.types.destination_configuration._serialize_json(
             value["destination_configuration"]
         )
     )
     if "tags" in value:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_ivs.types.tags._serialize_json(value["tags"])
     if "thumbnail_configuration" in value:
         import capo_ivs.types.thumbnail_configuration
 
         out["thumbnailConfiguration"] = (
-            capo_ivs.types.thumbnail_configuration.serialize_json(
+            capo_ivs.types.thumbnail_configuration._serialize_json(
                 value["thumbnail_configuration"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_json(value: CreateRecordingConfigurationRequest) -> dict:
         import capo_ivs.types.rendition_configuration
 
         out["renditionConfiguration"] = (
-            capo_ivs.types.rendition_configuration.serialize_json(
+            capo_ivs.types.rendition_configuration._serialize_json(
                 value["rendition_configuration"]
             )
         )

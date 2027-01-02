@@ -9,12 +9,12 @@ ColumnErrors: TypeAlias = list["capo_glue.types.column_error.ColumnError"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ColumnErrors:
+def _deserialize_aws_json_1_1(data: list) -> ColumnErrors:
     import capo_glue.types.column_error
 
     out: ColumnErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.column_error.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.column_error._deserialize_aws_json_1_1(item))
     return out

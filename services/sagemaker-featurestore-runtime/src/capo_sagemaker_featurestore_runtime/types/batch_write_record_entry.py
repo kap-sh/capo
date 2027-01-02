@@ -29,21 +29,23 @@ class BatchWriteRecordEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchWriteRecordEntry) -> dict:
+def _serialize_json(value: BatchWriteRecordEntry) -> dict:
     out: dict = {}
     if "feature_group_name" in value:
         out["FeatureGroupName"] = value["feature_group_name"]
     if "record" in value:
         import capo_sagemaker_featurestore_runtime.types.record
 
-        out["Record"] = capo_sagemaker_featurestore_runtime.types.record.serialize_json(
-            value["record"]
+        out["Record"] = (
+            capo_sagemaker_featurestore_runtime.types.record._serialize_json(
+                value["record"]
+            )
         )
     if "target_stores" in value:
         import capo_sagemaker_featurestore_runtime.types.target_stores
 
         out["TargetStores"] = (
-            capo_sagemaker_featurestore_runtime.types.target_stores.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.target_stores._serialize_json(
                 value["target_stores"]
             )
         )
@@ -51,14 +53,14 @@ def serialize_json(value: BatchWriteRecordEntry) -> dict:
         import capo_sagemaker_featurestore_runtime.types.ttl_duration
 
         out["TtlDuration"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.ttl_duration._serialize_json(
                 value["ttl_duration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BatchWriteRecordEntry:
+def _deserialize_json(data: dict) -> BatchWriteRecordEntry:
     out: BatchWriteRecordEntry = {}  # type: ignore[typeddict-item]
     if data.get("FeatureGroupName") is not None:
         out["feature_group_name"] = data["FeatureGroupName"]
@@ -66,7 +68,7 @@ def deserialize_json(data: dict) -> BatchWriteRecordEntry:
         import capo_sagemaker_featurestore_runtime.types.record
 
         out["record"] = (
-            capo_sagemaker_featurestore_runtime.types.record.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.record._deserialize_json(
                 data["Record"]
             )
         )
@@ -74,7 +76,7 @@ def deserialize_json(data: dict) -> BatchWriteRecordEntry:
         import capo_sagemaker_featurestore_runtime.types.target_stores
 
         out["target_stores"] = (
-            capo_sagemaker_featurestore_runtime.types.target_stores.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.target_stores._deserialize_json(
                 data["TargetStores"]
             )
         )
@@ -82,7 +84,7 @@ def deserialize_json(data: dict) -> BatchWriteRecordEntry:
         import capo_sagemaker_featurestore_runtime.types.ttl_duration
 
         out["ttl_duration"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration.deserialize_json(
+            capo_sagemaker_featurestore_runtime.types.ttl_duration._deserialize_json(
                 data["TtlDuration"]
             )
         )

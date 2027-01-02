@@ -19,7 +19,7 @@ class InvalidLoopBoundaryFlowValidationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvalidLoopBoundaryFlowValidationDetails:
+def _deserialize_json(data: dict) -> InvalidLoopBoundaryFlowValidationDetails:
     out: InvalidLoopBoundaryFlowValidationDetails = {}  # type: ignore[typeddict-item]
     if data.get("connection") is not None:
         out["connection"] = data["connection"]

@@ -17,6 +17,6 @@ class GetAgentSpaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAgentSpaceInput) -> dict:
+def _serialize_json(value: GetAgentSpaceInput) -> dict:
     out: dict = {}
     return out

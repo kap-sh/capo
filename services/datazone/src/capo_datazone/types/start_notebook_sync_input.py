@@ -35,18 +35,18 @@ class StartNotebookSyncInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNotebookSyncInput) -> dict:
+def _serialize_json(value: StartNotebookSyncInput) -> dict:
     out: dict = {}
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
     import capo_datazone.types.source_location
 
-    out["sourceLocation"] = capo_datazone.types.source_location.serialize_json(
+    out["sourceLocation"] = capo_datazone.types.source_location._serialize_json(
         value["source_location"]
     )
     if "git_metadata" in value:
         import capo_datazone.types.git_metadata
 
-        out["gitMetadata"] = capo_datazone.types.git_metadata.serialize_json(
+        out["gitMetadata"] = capo_datazone.types.git_metadata._serialize_json(
             value["git_metadata"]
         )
     if "notebook_id" in value:
@@ -60,18 +60,18 @@ def serialize_json(value: StartNotebookSyncInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StartNotebookSyncInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartNotebookSyncInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_location" in value:
         import capo_datazone.types.source_location
 
-        out["source_location"] = capo_datazone.types.source_location.redact_sensitive(
+        out["source_location"] = capo_datazone.types.source_location._redact_sensitive(
             value["source_location"]
         )
     if "git_metadata" in value:
         import capo_datazone.types.git_metadata
 
-        out["git_metadata"] = capo_datazone.types.git_metadata.redact_sensitive(
+        out["git_metadata"] = capo_datazone.types.git_metadata._redact_sensitive(
             value["git_metadata"]
         )
     if "name" in value:

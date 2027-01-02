@@ -73,7 +73,7 @@ class PackageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageDetails:
+def _deserialize_json(data: dict) -> PackageDetails:
     out: PackageDetails = {}  # type: ignore[typeddict-item]
     if data.get("PackageID") is not None:
         out["package_id"] = data["PackageID"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> PackageDetails:
     if data.get("PackageType") is not None:
         import capo_opensearch.types.package_type
 
-        out["package_type"] = capo_opensearch.types.package_type.deserialize_json(
+        out["package_type"] = capo_opensearch.types.package_type._deserialize_json(
             data["PackageType"]
         )
     if data.get("PackageDescription") is not None:
@@ -90,19 +90,19 @@ def deserialize_json(data: dict) -> PackageDetails:
     if data.get("PackageStatus") is not None:
         import capo_opensearch.types.package_status
 
-        out["package_status"] = capo_opensearch.types.package_status.deserialize_json(
+        out["package_status"] = capo_opensearch.types.package_status._deserialize_json(
             data["PackageStatus"]
         )
     if data.get("CreatedAt") is not None:
         import capo_opensearch.types.created_at
 
-        out["created_at"] = capo_opensearch.types.created_at.deserialize_json(
+        out["created_at"] = capo_opensearch.types.created_at._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_opensearch.types.last_updated
 
-        out["last_updated_at"] = capo_opensearch.types.last_updated.deserialize_json(
+        out["last_updated_at"] = capo_opensearch.types.last_updated._deserialize_json(
             data["LastUpdatedAt"]
         )
     if data.get("AvailablePackageVersion") is not None:
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> PackageDetails:
     if data.get("ErrorDetails") is not None:
         import capo_opensearch.types.error_details
 
-        out["error_details"] = capo_opensearch.types.error_details.deserialize_json(
+        out["error_details"] = capo_opensearch.types.error_details._deserialize_json(
             data["ErrorDetails"]
         )
     if data.get("EngineVersion") is not None:
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> PackageDetails:
         import capo_opensearch.types.plugin_properties
 
         out["available_plugin_properties"] = (
-            capo_opensearch.types.plugin_properties.deserialize_json(
+            capo_opensearch.types.plugin_properties._deserialize_json(
                 data["AvailablePluginProperties"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> PackageDetails:
         import capo_opensearch.types.package_configuration
 
         out["available_package_configuration"] = (
-            capo_opensearch.types.package_configuration.deserialize_json(
+            capo_opensearch.types.package_configuration._deserialize_json(
                 data["AvailablePackageConfiguration"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> PackageDetails:
         import capo_opensearch.types.package_user_list
 
         out["allow_listed_user_list"] = (
-            capo_opensearch.types.package_user_list.deserialize_json(
+            capo_opensearch.types.package_user_list._deserialize_json(
                 data["AllowListedUserList"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> PackageDetails:
         import capo_opensearch.types.package_vending_options
 
         out["package_vending_options"] = (
-            capo_opensearch.types.package_vending_options.deserialize_json(
+            capo_opensearch.types.package_vending_options._deserialize_json(
                 data["PackageVendingOptions"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> PackageDetails:
         import capo_opensearch.types.package_encryption_options
 
         out["package_encryption_options"] = (
-            capo_opensearch.types.package_encryption_options.deserialize_json(
+            capo_opensearch.types.package_encryption_options._deserialize_json(
                 data["PackageEncryptionOptions"]
             )
         )

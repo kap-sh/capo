@@ -42,12 +42,12 @@ class GetFindingV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFindingV2Response:
+def _deserialize_json(data: dict) -> GetFindingV2Response:
     out: GetFindingV2Response = {}  # type: ignore[typeddict-item]
     if data.get("analyzedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["analyzed_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["analyzed_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["analyzedAt"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetFindingV2Response:
     if data.get("createdAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["created_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["created_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GetFindingV2Response:
     if data.get("updatedAt") is not None:
         import capo_accessanalyzer.types.timestamp
 
-        out["updated_at"] = capo_accessanalyzer.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_accessanalyzer.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetFindingV2Response:
         import capo_accessanalyzer.types.finding_details_list
 
         out["finding_details"] = (
-            capo_accessanalyzer.types.finding_details_list.deserialize_json(
+            capo_accessanalyzer.types.finding_details_list._deserialize_json(
                 data["findingDetails"]
             )
         )

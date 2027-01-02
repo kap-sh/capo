@@ -16,7 +16,7 @@ class DocumentAclUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DocumentAclUser:
+def _deserialize_json(data: dict) -> DocumentAclUser:
     out: DocumentAclUser = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> DocumentAclUser:
         import capo_bedrock_agent_runtime.types.document_acl_membership_type
 
         out["type"] = (
-            capo_bedrock_agent_runtime.types.document_acl_membership_type.deserialize_json(
+            capo_bedrock_agent_runtime.types.document_acl_membership_type._deserialize_json(
                 data["type"]
             )
         )

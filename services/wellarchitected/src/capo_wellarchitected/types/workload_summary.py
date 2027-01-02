@@ -39,7 +39,7 @@ class WorkloadSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkloadSummary:
+def _deserialize_json(data: dict) -> WorkloadSummary:
     out: WorkloadSummary = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]
@@ -53,41 +53,43 @@ def deserialize_json(data: dict) -> WorkloadSummary:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
     if data.get("Lenses") is not None:
         import capo_wellarchitected.types.workload_lenses
 
-        out["lenses"] = capo_wellarchitected.types.workload_lenses.deserialize_json(
+        out["lenses"] = capo_wellarchitected.types.workload_lenses._deserialize_json(
             data["Lenses"]
         )
     if data.get("RiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
-        out["risk_counts"] = capo_wellarchitected.types.risk_counts.deserialize_json(
+        out["risk_counts"] = capo_wellarchitected.types.risk_counts._deserialize_json(
             data["RiskCounts"]
         )
     if data.get("ImprovementStatus") is not None:
         import capo_wellarchitected.types.workload_improvement_status
 
         out["improvement_status"] = (
-            capo_wellarchitected.types.workload_improvement_status.deserialize_json(
+            capo_wellarchitected.types.workload_improvement_status._deserialize_json(
                 data["ImprovementStatus"]
             )
         )
     if data.get("Profiles") is not None:
         import capo_wellarchitected.types.workload_profiles
 
-        out["profiles"] = capo_wellarchitected.types.workload_profiles.deserialize_json(
-            data["Profiles"]
+        out["profiles"] = (
+            capo_wellarchitected.types.workload_profiles._deserialize_json(
+                data["Profiles"]
+            )
         )
     if data.get("PrioritizedRiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
         out["prioritized_risk_counts"] = (
-            capo_wellarchitected.types.risk_counts.deserialize_json(
+            capo_wellarchitected.types.risk_counts._deserialize_json(
                 data["PrioritizedRiskCounts"]
             )
         )

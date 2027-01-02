@@ -14,7 +14,7 @@ class DescribeFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFeedbackRequest) -> dict:
+def _serialize_json(value: DescribeFeedbackRequest) -> dict:
     out: dict = {}
     if "insight_id" in value:
         out["InsightId"] = value["insight_id"]

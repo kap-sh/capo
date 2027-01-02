@@ -46,7 +46,7 @@ class KnowledgeBaseSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseSummary:
+def _deserialize_json(data: dict) -> KnowledgeBaseSummary:
     out: KnowledgeBaseSummary = {}  # type: ignore[typeddict-item]
     if data.get("KnowledgeBaseArn") is not None:
         out["knowledge_base_arn"] = data["KnowledgeBaseArn"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     if data.get("Status") is not None:
         import capo_quicksight.types.data_set_status
 
-        out["status"] = capo_quicksight.types.data_set_status.deserialize_json(
+        out["status"] = capo_quicksight.types.data_set_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     if data.get("CreatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("KnowledgeBaseSizeBytes") is not None:
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseSummary:
     return out
 
 
-def redact_sensitive(value: KnowledgeBaseSummary) -> dict[str, Any]:
+def _redact_sensitive(value: KnowledgeBaseSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_owner_username" in value:
         out["primary_owner_username"] = "*** Sensitive Data Redacted ***"

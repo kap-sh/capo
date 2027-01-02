@@ -17,9 +17,9 @@ class DeleteTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTagsRequest) -> dict:
+def _serialize_json(value: DeleteTagsRequest) -> dict:
     out: dict = {}
     import capo_efs.types.tag_keys
 
-    out["TagKeys"] = capo_efs.types.tag_keys.serialize_json(value["tag_keys"])
+    out["TagKeys"] = capo_efs.types.tag_keys._serialize_json(value["tag_keys"])
     return out

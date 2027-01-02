@@ -16,39 +16,39 @@ class SMSMessageTemplateContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SMSMessageTemplateContent) -> dict:
+def _serialize_json(value: SMSMessageTemplateContent) -> dict:
     out: dict = {}
     if "body" in value:
         import capo_qconnect.types.sms_message_template_content_body
 
         out["body"] = (
-            capo_qconnect.types.sms_message_template_content_body.serialize_json(
+            capo_qconnect.types.sms_message_template_content_body._serialize_json(
                 value["body"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SMSMessageTemplateContent:
+def _deserialize_json(data: dict) -> SMSMessageTemplateContent:
     out: SMSMessageTemplateContent = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:
         import capo_qconnect.types.sms_message_template_content_body
 
         out["body"] = (
-            capo_qconnect.types.sms_message_template_content_body.deserialize_json(
+            capo_qconnect.types.sms_message_template_content_body._deserialize_json(
                 data["body"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SMSMessageTemplateContent) -> dict[str, Any]:
+def _redact_sensitive(value: SMSMessageTemplateContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         import capo_qconnect.types.sms_message_template_content_body
 
         out["body"] = (
-            capo_qconnect.types.sms_message_template_content_body.redact_sensitive(
+            capo_qconnect.types.sms_message_template_content_body._redact_sensitive(
                 value["body"]
             )
         )

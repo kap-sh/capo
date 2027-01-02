@@ -11,7 +11,7 @@ InsightsFailureSignalList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InsightsFailureSignalList:
+def _deserialize_json(data: list) -> InsightsFailureSignalList:
     import capo_bedrock_agentcore.types.insights_failure_signal
 
     out: InsightsFailureSignalList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> InsightsFailureSignalList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.insights_failure_signal.deserialize_json(item)
+            capo_bedrock_agentcore.types.insights_failure_signal._deserialize_json(item)
         )
     return out

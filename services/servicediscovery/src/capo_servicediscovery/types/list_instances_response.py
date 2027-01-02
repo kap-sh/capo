@@ -24,7 +24,7 @@ class ListInstancesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceOwner") is not None:
         out["resource_owner"] = data["ResourceOwner"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
         import capo_servicediscovery.types.instance_summary_list
 
         out["instances"] = (
-            capo_servicediscovery.types.instance_summary_list.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.instance_summary_list._deserialize_aws_json_1_1(
                 data["Instances"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListInstancesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListInstancesResponse:
+def _deserialize_cbor(data: dict) -> ListInstancesResponse:
     out: ListInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceOwner") is not None:
         out["resource_owner"] = data["ResourceOwner"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> ListInstancesResponse:
         import capo_servicediscovery.types.instance_summary_list
 
         out["instances"] = (
-            capo_servicediscovery.types.instance_summary_list.deserialize_cbor(
+            capo_servicediscovery.types.instance_summary_list._deserialize_cbor(
                 data["Instances"]
             )
         )

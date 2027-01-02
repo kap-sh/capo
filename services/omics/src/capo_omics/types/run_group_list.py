@@ -9,12 +9,12 @@ RunGroupList: TypeAlias = list["capo_omics.types.run_group_list_item.RunGroupLis
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RunGroupList:
+def _deserialize_json(data: list) -> RunGroupList:
     import capo_omics.types.run_group_list_item
 
     out: RunGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.run_group_list_item.deserialize_json(item))
+        out.append(capo_omics.types.run_group_list_item._deserialize_json(item))
     return out

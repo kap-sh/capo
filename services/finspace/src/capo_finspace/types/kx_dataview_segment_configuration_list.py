@@ -11,18 +11,18 @@ KxDataviewSegmentConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxDataviewSegmentConfigurationList) -> list:
+def _serialize_json(value: KxDataviewSegmentConfigurationList) -> list:
     import capo_finspace.types.kx_dataview_segment_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_finspace.types.kx_dataview_segment_configuration.serialize_json(item)
+            capo_finspace.types.kx_dataview_segment_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> KxDataviewSegmentConfigurationList:
+def _deserialize_json(data: list) -> KxDataviewSegmentConfigurationList:
     import capo_finspace.types.kx_dataview_segment_configuration
 
     out: KxDataviewSegmentConfigurationList = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> KxDataviewSegmentConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_finspace.types.kx_dataview_segment_configuration.deserialize_json(item)
+            capo_finspace.types.kx_dataview_segment_configuration._deserialize_json(
+                item
+            )
         )
     return out

@@ -14,7 +14,7 @@ class DeleteRegistrationAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRegistrationAttachmentRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRegistrationAttachmentRequest) -> dict:
     out: dict = {}
     out["RegistrationAttachmentId"] = value["registration_attachment_id"]
     return out

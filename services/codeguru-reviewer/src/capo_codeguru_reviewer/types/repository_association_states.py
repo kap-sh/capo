@@ -11,13 +11,13 @@ RepositoryAssociationStates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RepositoryAssociationStates) -> list:
+def _serialize_json(value: RepositoryAssociationStates) -> list:
     import capo_codeguru_reviewer.types.repository_association_state
 
     out: list = []
     for item in value:
         out.append(
-            capo_codeguru_reviewer.types.repository_association_state.serialize_json(
+            capo_codeguru_reviewer.types.repository_association_state._serialize_json(
                 item
             )
         )

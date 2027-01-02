@@ -17,7 +17,7 @@ class DeleteResourcePermissionStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteResourcePermissionStatementInput) -> dict:
+def _serialize_json(value: DeleteResourcePermissionStatementInput) -> dict:
     out: dict = {}
     out["statementId"] = value["statement_id"]
     if "client_token" in value:

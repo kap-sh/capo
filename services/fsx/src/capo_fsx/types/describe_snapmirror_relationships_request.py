@@ -25,13 +25,13 @@ class DescribeSnapmirrorRelationshipsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeSnapmirrorRelationshipsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeSnapmirrorRelationshipsRequest) -> dict:
     out: dict = {}
     if "snapmirror_relationship_ids" in value:
         import capo_fsx.types.snapmirror_relationship_ids
 
         out["SnapmirrorRelationshipIds"] = (
-            capo_fsx.types.snapmirror_relationship_ids.serialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationship_ids._serialize_aws_json_1_1(
                 value["snapmirror_relationship_ids"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeSnapmirrorRelationshipsRequest) -> dic
         import capo_fsx.types.snapmirror_relationship_filters
 
         out["Filters"] = (
-            capo_fsx.types.snapmirror_relationship_filters.serialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_relationship_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

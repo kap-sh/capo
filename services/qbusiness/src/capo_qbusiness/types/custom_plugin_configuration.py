@@ -20,24 +20,24 @@ class CustomPluginConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPluginConfiguration) -> dict:
+def _serialize_json(value: CustomPluginConfiguration) -> dict:
     out: dict = {}
     out["description"] = value["description"]
     import capo_qbusiness.types.api_schema_type
 
-    out["apiSchemaType"] = capo_qbusiness.types.api_schema_type.serialize_json(
+    out["apiSchemaType"] = capo_qbusiness.types.api_schema_type._serialize_json(
         value["api_schema_type"]
     )
     if "api_schema" in value:
         import capo_qbusiness.types.api_schema
 
-        out["apiSchema"] = capo_qbusiness.types.api_schema.serialize_json(
+        out["apiSchema"] = capo_qbusiness.types.api_schema._serialize_json(
             value["api_schema"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomPluginConfiguration:
+def _deserialize_json(data: dict) -> CustomPluginConfiguration:
     out: CustomPluginConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CustomPluginConfiguration:
     if data.get("apiSchemaType") is not None:
         import capo_qbusiness.types.api_schema_type
 
-        out["api_schema_type"] = capo_qbusiness.types.api_schema_type.deserialize_json(
+        out["api_schema_type"] = capo_qbusiness.types.api_schema_type._deserialize_json(
             data["apiSchemaType"]
         )
     else:
@@ -58,18 +58,18 @@ def deserialize_json(data: dict) -> CustomPluginConfiguration:
     if data.get("apiSchema") is not None:
         import capo_qbusiness.types.api_schema
 
-        out["api_schema"] = capo_qbusiness.types.api_schema.deserialize_json(
+        out["api_schema"] = capo_qbusiness.types.api_schema._deserialize_json(
             data["apiSchema"]
         )
     return out
 
 
-def redact_sensitive(value: CustomPluginConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: CustomPluginConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_schema" in value:
         import capo_qbusiness.types.api_schema
 
-        out["api_schema"] = capo_qbusiness.types.api_schema.redact_sensitive(
+        out["api_schema"] = capo_qbusiness.types.api_schema._redact_sensitive(
             value["api_schema"]
         )
     return out

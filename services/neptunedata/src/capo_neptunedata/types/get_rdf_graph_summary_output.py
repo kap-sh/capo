@@ -18,13 +18,13 @@ class GetRDFGraphSummaryOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRDFGraphSummaryOutput:
+def _deserialize_json(data: dict) -> GetRDFGraphSummaryOutput:
     out: GetRDFGraphSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("payload") is not None:
         import capo_neptunedata.types.rdf_graph_summary_value_map
 
         out["payload"] = (
-            capo_neptunedata.types.rdf_graph_summary_value_map.deserialize_json(
+            capo_neptunedata.types.rdf_graph_summary_value_map._deserialize_json(
                 data["payload"]
             )
         )

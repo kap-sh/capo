@@ -23,12 +23,12 @@ class ListReportsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReportsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListReportsInput) -> dict:
     out: dict = {}
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_aws_json_1_1(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -38,19 +38,19 @@ def serialize_aws_json_1_1(value: ListReportsInput) -> dict:
     if "filter" in value:
         import capo_codebuild.types.report_filter
 
-        out["filter"] = capo_codebuild.types.report_filter.serialize_aws_json_1_1(
+        out["filter"] = capo_codebuild.types.report_filter._serialize_aws_json_1_1(
             value["filter"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListReportsInput) -> dict:
+def _serialize_cbor(value: ListReportsInput) -> dict:
     out: dict = {}
     if "sort_order" in value:
         import capo_codebuild.types.sort_order_type
 
-        out["sortOrder"] = capo_codebuild.types.sort_order_type.serialize_cbor(
+        out["sortOrder"] = capo_codebuild.types.sort_order_type._serialize_cbor(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -60,7 +60,7 @@ def serialize_cbor(value: ListReportsInput) -> dict:
     if "filter" in value:
         import capo_codebuild.types.report_filter
 
-        out["filter"] = capo_codebuild.types.report_filter.serialize_cbor(
+        out["filter"] = capo_codebuild.types.report_filter._serialize_cbor(
             value["filter"]
         )
     return out

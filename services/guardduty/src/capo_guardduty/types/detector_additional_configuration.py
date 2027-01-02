@@ -19,20 +19,20 @@ class DetectorAdditionalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorAdditionalConfiguration) -> dict:
+def _serialize_json(value: DetectorAdditionalConfiguration) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_guardduty.types.feature_additional_configuration
 
         out["name"] = (
-            capo_guardduty.types.feature_additional_configuration.serialize_json(
+            capo_guardduty.types.feature_additional_configuration._serialize_json(
                 value["name"]
             )
         )
     if "status" in value:
         import capo_guardduty.types.feature_status
 
-        out["status"] = capo_guardduty.types.feature_status.serialize_json(
+        out["status"] = capo_guardduty.types.feature_status._serialize_json(
             value["status"]
         )
     return out

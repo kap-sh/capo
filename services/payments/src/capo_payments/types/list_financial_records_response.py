@@ -19,13 +19,13 @@ class ListFinancialRecordsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFinancialRecordsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListFinancialRecordsResponse:
     out: ListFinancialRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("financialRecordSummaries") is not None:
         import capo_payments.types.financial_record_summary_list
 
         out["financial_record_summaries"] = (
-            capo_payments.types.financial_record_summary_list.deserialize_aws_json_1_0(
+            capo_payments.types.financial_record_summary_list._deserialize_aws_json_1_0(
                 data["financialRecordSummaries"]
             )
         )

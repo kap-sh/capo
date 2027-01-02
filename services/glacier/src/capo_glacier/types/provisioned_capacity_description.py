@@ -18,7 +18,7 @@ class ProvisionedCapacityDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProvisionedCapacityDescription:
+def _deserialize_json(data: dict) -> ProvisionedCapacityDescription:
     out: ProvisionedCapacityDescription = {}  # type: ignore[typeddict-item]
     if data.get("CapacityId") is not None:
         out["capacity_id"] = data["CapacityId"]

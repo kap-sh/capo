@@ -11,12 +11,12 @@ SdiSourceMappingsUpdateRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SdiSourceMappingsUpdateRequest) -> list:
+def _serialize_json(value: SdiSourceMappingsUpdateRequest) -> list:
     import capo_medialive.types.sdi_source_mapping_update_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_medialive.types.sdi_source_mapping_update_request.serialize_json(item)
+            capo_medialive.types.sdi_source_mapping_update_request._serialize_json(item)
         )
     return out

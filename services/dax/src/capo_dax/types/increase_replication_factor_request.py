@@ -22,7 +22,7 @@ class IncreaseReplicationFactorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IncreaseReplicationFactorRequest) -> dict:
+def _serialize_aws_json_1_1(value: IncreaseReplicationFactorRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     out["NewReplicationFactor"] = value["new_replication_factor"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: IncreaseReplicationFactorRequest) -> dict:
         import capo_dax.types.availability_zone_list
 
         out["AvailabilityZones"] = (
-            capo_dax.types.availability_zone_list.serialize_aws_json_1_1(
+            capo_dax.types.availability_zone_list._serialize_aws_json_1_1(
                 value["availability_zones"]
             )
         )

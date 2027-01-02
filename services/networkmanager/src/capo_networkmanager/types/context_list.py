@@ -9,12 +9,12 @@ ContextList: TypeAlias = list["capo_networkmanager.types.context_entry.ContextEn
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContextList:
+def _deserialize_json(data: list) -> ContextList:
     import capo_networkmanager.types.context_entry
 
     out: ContextList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.context_entry.deserialize_json(item))
+        out.append(capo_networkmanager.types.context_entry._deserialize_json(item))
     return out

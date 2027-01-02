@@ -11,20 +11,20 @@ AwsElbLbCookieStickinessPolicies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLbCookieStickinessPolicies) -> list:
+def _serialize_json(value: AwsElbLbCookieStickinessPolicies) -> list:
     import capo_securityhub.types.aws_elb_lb_cookie_stickiness_policy
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policy.serialize_json(
+            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policy._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsElbLbCookieStickinessPolicies:
+def _deserialize_json(data: list) -> AwsElbLbCookieStickinessPolicies:
     import capo_securityhub.types.aws_elb_lb_cookie_stickiness_policy
 
     out: AwsElbLbCookieStickinessPolicies = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsElbLbCookieStickinessPolicies:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policy.deserialize_json(
+            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policy._deserialize_json(
                 item
             )
         )

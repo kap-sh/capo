@@ -6,9 +6,9 @@ NotificationDeliveryType: TypeAlias = Literal["EMAIL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationDeliveryType) -> str:
+def _serialize_json(value: NotificationDeliveryType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NotificationDeliveryType:
+def _deserialize_json(data: str) -> NotificationDeliveryType:
     return cast(NotificationDeliveryType, data)

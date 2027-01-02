@@ -20,7 +20,7 @@ class ImportBackendStorageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportBackendStorageResponse:
+def _deserialize_json(data: dict) -> ImportBackendStorageResponse:
     out: ImportBackendStorageResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

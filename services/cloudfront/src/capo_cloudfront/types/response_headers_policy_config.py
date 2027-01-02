@@ -43,7 +43,7 @@ class ResponseHeadersPolicyConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicyConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -53,36 +53,36 @@ def serialize_xml(
     if "cors_config" in value:
         import capo_cloudfront.types.response_headers_policy_cors_config
 
-        capo_cloudfront.types.response_headers_policy_cors_config.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_cors_config._serialize_xml(
             value["cors_config"], el, "CorsConfig"
         )
     if "security_headers_config" in value:
         import capo_cloudfront.types.response_headers_policy_security_headers_config
 
-        capo_cloudfront.types.response_headers_policy_security_headers_config.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_security_headers_config._serialize_xml(
             value["security_headers_config"], el, "SecurityHeadersConfig"
         )
     if "server_timing_headers_config" in value:
         import capo_cloudfront.types.response_headers_policy_server_timing_headers_config
 
-        capo_cloudfront.types.response_headers_policy_server_timing_headers_config.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_server_timing_headers_config._serialize_xml(
             value["server_timing_headers_config"], el, "ServerTimingHeadersConfig"
         )
     if "custom_headers_config" in value:
         import capo_cloudfront.types.response_headers_policy_custom_headers_config
 
-        capo_cloudfront.types.response_headers_policy_custom_headers_config.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_custom_headers_config._serialize_xml(
             value["custom_headers_config"], el, "CustomHeadersConfig"
         )
     if "remove_headers_config" in value:
         import capo_cloudfront.types.response_headers_policy_remove_headers_config
 
-        capo_cloudfront.types.response_headers_policy_remove_headers_config.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_remove_headers_config._serialize_xml(
             value["remove_headers_config"], el, "RemoveHeadersConfig"
         )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicyConfig:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicyConfig:
     out: ResponseHeadersPolicyConfig = {}  # type: ignore[typeddict-item]
     child_comment = el.find("Comment")
     if child_comment is not None:
@@ -97,7 +97,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyConfig:
         import capo_cloudfront.types.response_headers_policy_cors_config
 
         out["cors_config"] = (
-            capo_cloudfront.types.response_headers_policy_cors_config.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_cors_config._deserialize_xml(
                 child_cors_config
             )
         )
@@ -106,7 +106,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyConfig:
         import capo_cloudfront.types.response_headers_policy_security_headers_config
 
         out["security_headers_config"] = (
-            capo_cloudfront.types.response_headers_policy_security_headers_config.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_security_headers_config._deserialize_xml(
                 child_security_headers_config
             )
         )
@@ -115,7 +115,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyConfig:
         import capo_cloudfront.types.response_headers_policy_server_timing_headers_config
 
         out["server_timing_headers_config"] = (
-            capo_cloudfront.types.response_headers_policy_server_timing_headers_config.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_server_timing_headers_config._deserialize_xml(
                 child_server_timing_headers_config
             )
         )
@@ -124,7 +124,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyConfig:
         import capo_cloudfront.types.response_headers_policy_custom_headers_config
 
         out["custom_headers_config"] = (
-            capo_cloudfront.types.response_headers_policy_custom_headers_config.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_custom_headers_config._deserialize_xml(
                 child_custom_headers_config
             )
         )
@@ -133,7 +133,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicyConfig:
         import capo_cloudfront.types.response_headers_policy_remove_headers_config
 
         out["remove_headers_config"] = (
-            capo_cloudfront.types.response_headers_policy_remove_headers_config.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_remove_headers_config._deserialize_xml(
                 child_remove_headers_config
             )
         )

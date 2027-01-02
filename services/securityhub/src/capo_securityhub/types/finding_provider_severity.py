@@ -17,12 +17,12 @@ class FindingProviderSeverity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingProviderSeverity) -> dict:
+def _serialize_json(value: FindingProviderSeverity) -> dict:
     out: dict = {}
     if "label" in value:
         import capo_securityhub.types.severity_label
 
-        out["Label"] = capo_securityhub.types.severity_label.serialize_json(
+        out["Label"] = capo_securityhub.types.severity_label._serialize_json(
             value["label"]
         )
     if "original" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: FindingProviderSeverity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FindingProviderSeverity:
+def _deserialize_json(data: dict) -> FindingProviderSeverity:
     out: FindingProviderSeverity = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         import capo_securityhub.types.severity_label
 
-        out["label"] = capo_securityhub.types.severity_label.deserialize_json(
+        out["label"] = capo_securityhub.types.severity_label._deserialize_json(
             data["Label"]
         )
     if data.get("Original") is not None:

@@ -46,14 +46,14 @@ class SparkEmrPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SparkEmrPropertiesOutput:
+def _deserialize_json(data: dict) -> SparkEmrPropertiesOutput:
     out: SparkEmrPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("computeArn") is not None:
         out["compute_arn"] = data["computeArn"]
     if data.get("credentials") is not None:
         import capo_datazone.types.username_password
 
-        out["credentials"] = capo_datazone.types.username_password.deserialize_json(
+        out["credentials"] = capo_datazone.types.username_password._deserialize_json(
             data["credentials"]
         )
     if data.get("credentialsExpiration") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> SparkEmrPropertiesOutput:
     if data.get("governanceType") is not None:
         import capo_datazone.types.governance_type
 
-        out["governance_type"] = capo_datazone.types.governance_type.deserialize_json(
+        out["governance_type"] = capo_datazone.types.governance_type._deserialize_json(
             data["governanceType"]
         )
     if data.get("instanceProfileArn") is not None:
@@ -90,14 +90,14 @@ def deserialize_json(data: dict) -> SparkEmrPropertiesOutput:
         import capo_datazone.types.managed_endpoint_credentials
 
         out["managed_endpoint_credentials"] = (
-            capo_datazone.types.managed_endpoint_credentials.deserialize_json(
+            capo_datazone.types.managed_endpoint_credentials._deserialize_json(
                 data["managedEndpointCredentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SparkEmrPropertiesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SparkEmrPropertiesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

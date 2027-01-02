@@ -18,7 +18,7 @@ class RestoreAutonomousDatabaseInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreAutonomousDatabaseInput) -> dict:
+def _serialize_aws_json_1_0(value: RestoreAutonomousDatabaseInput) -> dict:
     out: dict = {}
     out["autonomousDatabaseId"] = value["autonomous_database_id"]
     import capo_odb._protocol.serialize

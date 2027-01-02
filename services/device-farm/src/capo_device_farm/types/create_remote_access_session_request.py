@@ -40,7 +40,7 @@ class CreateRemoteAccessSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRemoteAccessSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateRemoteAccessSessionRequest) -> dict:
     out: dict = {}
     out["projectArn"] = value["project_arn"]
     out["deviceArn"] = value["device_arn"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CreateRemoteAccessSessionRequest) -> dict:
         import capo_device_farm.types.create_remote_access_session_configuration
 
         out["configuration"] = (
-            capo_device_farm.types.create_remote_access_session_configuration.serialize_aws_json_1_1(
+            capo_device_farm.types.create_remote_access_session_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: CreateRemoteAccessSessionRequest) -> dict:
         import capo_device_farm.types.interaction_mode
 
         out["interactionMode"] = (
-            capo_device_farm.types.interaction_mode.serialize_aws_json_1_1(
+            capo_device_farm.types.interaction_mode._serialize_aws_json_1_1(
                 value["interaction_mode"]
             )
         )

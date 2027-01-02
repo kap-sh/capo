@@ -20,12 +20,12 @@ class ServiceLevelIndicatorConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceLevelIndicatorConfig) -> dict:
+def _serialize_json(value: ServiceLevelIndicatorConfig) -> dict:
     out: dict = {}
     import capo_application_signals.types.service_level_indicator_metric_config
 
     out["SliMetricConfig"] = (
-        capo_application_signals.types.service_level_indicator_metric_config.serialize_json(
+        capo_application_signals.types.service_level_indicator_metric_config._serialize_json(
             value["sli_metric_config"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_json(value: ServiceLevelIndicatorConfig) -> dict:
     import capo_application_signals.types.service_level_indicator_comparison_operator
 
     out["ComparisonOperator"] = (
-        capo_application_signals.types.service_level_indicator_comparison_operator.serialize_json(
+        capo_application_signals.types.service_level_indicator_comparison_operator._serialize_json(
             value.get("comparison_operator", "LessThan")
         )
     )

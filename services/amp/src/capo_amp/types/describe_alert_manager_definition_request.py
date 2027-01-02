@@ -14,6 +14,6 @@ class DescribeAlertManagerDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAlertManagerDefinitionRequest) -> dict:
+def _serialize_json(value: DescribeAlertManagerDefinitionRequest) -> dict:
     out: dict = {}
     return out

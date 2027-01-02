@@ -24,7 +24,7 @@ class InvalidRequestException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
+def _deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
         import capo_comprehend.types.invalid_request_reason
 
         out["reason"] = (
-            capo_comprehend.types.invalid_request_reason.deserialize_aws_json_1_1(
+            capo_comprehend.types.invalid_request_reason._deserialize_aws_json_1_1(
                 data["Reason"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
         import capo_comprehend.types.invalid_request_detail
 
         out["detail"] = (
-            capo_comprehend.types.invalid_request_detail.deserialize_aws_json_1_1(
+            capo_comprehend.types.invalid_request_detail._deserialize_aws_json_1_1(
                 data["Detail"]
             )
         )
@@ -48,20 +48,20 @@ def deserialize_aws_json_1_1(data: dict) -> InvalidRequestException_:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InvalidRequestException_:
+def _deserialize_cbor(data: dict) -> InvalidRequestException_:
     out: InvalidRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
     if data.get("Reason") is not None:
         import capo_comprehend.types.invalid_request_reason
 
-        out["reason"] = capo_comprehend.types.invalid_request_reason.deserialize_cbor(
+        out["reason"] = capo_comprehend.types.invalid_request_reason._deserialize_cbor(
             data["Reason"]
         )
     if data.get("Detail") is not None:
         import capo_comprehend.types.invalid_request_detail
 
-        out["detail"] = capo_comprehend.types.invalid_request_detail.deserialize_cbor(
+        out["detail"] = capo_comprehend.types.invalid_request_detail._deserialize_cbor(
             data["Detail"]
         )
     return out
@@ -90,13 +90,13 @@ class InvalidRequestException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidRequestException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidRequestException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

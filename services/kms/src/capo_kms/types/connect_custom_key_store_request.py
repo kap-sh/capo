@@ -14,7 +14,7 @@ class ConnectCustomKeyStoreRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectCustomKeyStoreRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConnectCustomKeyStoreRequest) -> dict:
     out: dict = {}
     out["CustomKeyStoreId"] = value["custom_key_store_id"]
     return out

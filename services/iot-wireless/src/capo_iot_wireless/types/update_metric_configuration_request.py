@@ -16,13 +16,13 @@ class UpdateMetricConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMetricConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateMetricConfigurationRequest) -> dict:
     out: dict = {}
     if "summary_metric" in value:
         import capo_iot_wireless.types.summary_metric_configuration
 
         out["SummaryMetric"] = (
-            capo_iot_wireless.types.summary_metric_configuration.serialize_json(
+            capo_iot_wireless.types.summary_metric_configuration._serialize_json(
                 value["summary_metric"]
             )
         )

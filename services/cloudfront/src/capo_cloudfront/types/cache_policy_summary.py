@@ -20,13 +20,13 @@ class CachePolicySummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CachePolicySummary:
+def _deserialize_xml(el: Element) -> CachePolicySummary:
     out: CachePolicySummary = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_cloudfront.types.cache_policy_type
 
-        out["type"] = capo_cloudfront.types.cache_policy_type.deserialize_xml(
+        out["type"] = capo_cloudfront.types.cache_policy_type._deserialize_xml(
             child_type
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_xml(el: Element) -> CachePolicySummary:
     if child_cache_policy is not None:
         import capo_cloudfront.types.cache_policy
 
-        out["cache_policy"] = capo_cloudfront.types.cache_policy.deserialize_xml(
+        out["cache_policy"] = capo_cloudfront.types.cache_policy._deserialize_xml(
             child_cache_policy
         )
     else:

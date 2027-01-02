@@ -22,12 +22,12 @@ class GetBucketsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetBucketsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetBucketsResult:
     out: GetBucketsResult = {}  # type: ignore[typeddict-item]
     if data.get("buckets") is not None:
         import capo_lightsail.types.bucket_list
 
-        out["buckets"] = capo_lightsail.types.bucket_list.deserialize_aws_json_1_1(
+        out["buckets"] = capo_lightsail.types.bucket_list._deserialize_aws_json_1_1(
             data["buckets"]
         )
     if data.get("nextPageToken") is not None:
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetBucketsResult:
         import capo_lightsail.types.account_level_bpa_sync
 
         out["account_level_bpa_sync"] = (
-            capo_lightsail.types.account_level_bpa_sync.deserialize_aws_json_1_1(
+            capo_lightsail.types.account_level_bpa_sync._deserialize_aws_json_1_1(
                 data["accountLevelBpaSync"]
             )
         )

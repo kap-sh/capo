@@ -24,13 +24,13 @@ class EvaluationResultIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluationResultIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationResultIdentifier:
     out: EvaluationResultIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationResultQualifier") is not None:
         import capo_config_service.types.evaluation_result_qualifier
 
         out["evaluation_result_qualifier"] = (
-            capo_config_service.types.evaluation_result_qualifier.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_result_qualifier._deserialize_aws_json_1_1(
                 data["EvaluationResultQualifier"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationResultIdentifier:
         import capo_config_service.types.date
 
         out["ordering_timestamp"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["OrderingTimestamp"]
             )
         )

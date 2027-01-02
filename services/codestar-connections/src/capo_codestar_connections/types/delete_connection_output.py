@@ -8,6 +8,6 @@ class DeleteConnectionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteConnectionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteConnectionOutput:
     out: DeleteConnectionOutput = {}  # type: ignore[typeddict-item]
     return out

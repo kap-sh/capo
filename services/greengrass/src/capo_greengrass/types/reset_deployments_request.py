@@ -19,7 +19,7 @@ class ResetDeploymentsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResetDeploymentsRequest) -> dict:
+def _serialize_json(value: ResetDeploymentsRequest) -> dict:
     out: dict = {}
     if "force" in value:
         out["Force"] = value["force"]

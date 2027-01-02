@@ -11,20 +11,20 @@ DynamicInstrumentationAttributeFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicInstrumentationAttributeFilters) -> list:
+def _serialize_json(value: DynamicInstrumentationAttributeFilters) -> list:
     import capo_application_signals.types.dynamic_instrumentation_attribute_filter_group
 
     out: list = []
     for item in value:
         out.append(
-            capo_application_signals.types.dynamic_instrumentation_attribute_filter_group.serialize_json(
+            capo_application_signals.types.dynamic_instrumentation_attribute_filter_group._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> DynamicInstrumentationAttributeFilters:
+def _deserialize_json(data: list) -> DynamicInstrumentationAttributeFilters:
     import capo_application_signals.types.dynamic_instrumentation_attribute_filter_group
 
     out: DynamicInstrumentationAttributeFilters = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> DynamicInstrumentationAttributeFilters:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.dynamic_instrumentation_attribute_filter_group.deserialize_json(
+            capo_application_signals.types.dynamic_instrumentation_attribute_filter_group._deserialize_json(
                 item
             )
         )

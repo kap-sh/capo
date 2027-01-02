@@ -20,13 +20,13 @@ class UpdateShareInvitationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateShareInvitationInput) -> dict:
+def _serialize_json(value: UpdateShareInvitationInput) -> dict:
     out: dict = {}
     if "share_invitation_action" in value:
         import capo_wellarchitected.types.share_invitation_action
 
         out["ShareInvitationAction"] = (
-            capo_wellarchitected.types.share_invitation_action.serialize_json(
+            capo_wellarchitected.types.share_invitation_action._serialize_json(
                 value["share_invitation_action"]
             )
         )

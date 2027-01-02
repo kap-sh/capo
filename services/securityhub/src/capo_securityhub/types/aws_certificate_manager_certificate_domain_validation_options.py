@@ -11,7 +11,7 @@ AwsCertificateManagerCertificateDomainValidationOptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsCertificateManagerCertificateDomainValidationOptions,
 ) -> list:
     import capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_option
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_option.serialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_option._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsCertificateManagerCertificateDomainValidationOptions:
     import capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_option
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_option.deserialize_json(
+            capo_securityhub.types.aws_certificate_manager_certificate_domain_validation_option._deserialize_json(
                 item
             )
         )

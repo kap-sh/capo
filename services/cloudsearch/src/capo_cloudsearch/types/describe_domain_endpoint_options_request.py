@@ -17,7 +17,7 @@ class DescribeDomainEndpointOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeDomainEndpointOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

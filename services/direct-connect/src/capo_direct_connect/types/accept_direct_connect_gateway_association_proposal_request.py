@@ -29,7 +29,7 @@ class AcceptDirectConnectGatewayAssociationProposalRequest(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: AcceptDirectConnectGatewayAssociationProposalRequest,
 ) -> dict:
     out: dict = {}
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["overrideAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_aws_json_1_1(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_aws_json_1_1(
                 value["override_allowed_prefixes_to_direct_connect_gateway"]
             )
         )
@@ -48,7 +48,9 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptDirectConnectGatewayAssociationProposalRequest) -> dict:
+def _serialize_cbor(
+    value: AcceptDirectConnectGatewayAssociationProposalRequest,
+) -> dict:
     out: dict = {}
     out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
     out["proposalId"] = value["proposal_id"]
@@ -57,7 +59,7 @@ def serialize_cbor(value: AcceptDirectConnectGatewayAssociationProposalRequest) 
         import capo_direct_connect.types.route_filter_prefix_list
 
         out["overrideAllowedPrefixesToDirectConnectGateway"] = (
-            capo_direct_connect.types.route_filter_prefix_list.serialize_cbor(
+            capo_direct_connect.types.route_filter_prefix_list._serialize_cbor(
                 value["override_allowed_prefixes_to_direct_connect_gateway"]
             )
         )

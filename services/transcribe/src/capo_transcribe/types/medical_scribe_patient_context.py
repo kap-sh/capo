@@ -14,30 +14,30 @@ class MedicalScribePatientContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MedicalScribePatientContext) -> dict:
+def _serialize_aws_json_1_1(value: MedicalScribePatientContext) -> dict:
     out: dict = {}
     if "pronouns" in value:
         import capo_transcribe.types.pronouns
 
-        out["Pronouns"] = capo_transcribe.types.pronouns.serialize_aws_json_1_1(
+        out["Pronouns"] = capo_transcribe.types.pronouns._serialize_aws_json_1_1(
             value["pronouns"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MedicalScribePatientContext) -> dict:
+def _serialize_cbor(value: MedicalScribePatientContext) -> dict:
     out: dict = {}
     if "pronouns" in value:
         import capo_transcribe.types.pronouns
 
-        out["Pronouns"] = capo_transcribe.types.pronouns.serialize_cbor(
+        out["Pronouns"] = capo_transcribe.types.pronouns._serialize_cbor(
             value["pronouns"]
         )
     return out
 
 
-def redact_sensitive(value: MedicalScribePatientContext) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribePatientContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pronouns" in value:
         out["pronouns"] = "*** Sensitive Data Redacted ***"

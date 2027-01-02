@@ -11,21 +11,21 @@ PreEvaluationFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PreEvaluationFilterList) -> list:
+def _serialize_json(value: PreEvaluationFilterList) -> list:
     import capo_connect.types.pre_evaluation_filter
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.pre_evaluation_filter.serialize_json(item))
+        out.append(capo_connect.types.pre_evaluation_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PreEvaluationFilterList:
+def _deserialize_json(data: list) -> PreEvaluationFilterList:
     import capo_connect.types.pre_evaluation_filter
 
     out: PreEvaluationFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.pre_evaluation_filter.deserialize_json(item))
+        out.append(capo_connect.types.pre_evaluation_filter._deserialize_json(item))
     return out

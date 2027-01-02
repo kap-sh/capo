@@ -17,7 +17,7 @@ class ListBusinessPlanAttachmentImportTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListBusinessPlanAttachmentImportTasksResponse:
     out: ListBusinessPlanAttachmentImportTasksResponse = {}  # type: ignore[typeddict-item]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(
         import capo_partnercentral_account.types.business_plan_attachment_import_task_list
 
         out["tasks"] = (
-            capo_partnercentral_account.types.business_plan_attachment_import_task_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_attachment_import_task_list._deserialize_aws_json_1_0(
                 data["Tasks"]
             )
         )

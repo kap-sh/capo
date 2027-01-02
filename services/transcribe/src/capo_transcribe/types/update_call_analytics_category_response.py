@@ -16,13 +16,13 @@ class UpdateCallAnalyticsCategoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateCallAnalyticsCategoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateCallAnalyticsCategoryResponse:
     out: UpdateCallAnalyticsCategoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("CategoryProperties") is not None:
         import capo_transcribe.types.category_properties
 
         out["category_properties"] = (
-            capo_transcribe.types.category_properties.deserialize_aws_json_1_1(
+            capo_transcribe.types.category_properties._deserialize_aws_json_1_1(
                 data["CategoryProperties"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateCallAnalyticsCategoryResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateCallAnalyticsCategoryResponse:
+def _deserialize_cbor(data: dict) -> UpdateCallAnalyticsCategoryResponse:
     out: UpdateCallAnalyticsCategoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("CategoryProperties") is not None:
         import capo_transcribe.types.category_properties
 
         out["category_properties"] = (
-            capo_transcribe.types.category_properties.deserialize_cbor(
+            capo_transcribe.types.category_properties._deserialize_cbor(
                 data["CategoryProperties"]
             )
         )

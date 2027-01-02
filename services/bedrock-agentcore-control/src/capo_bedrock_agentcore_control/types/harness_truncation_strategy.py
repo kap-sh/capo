@@ -10,9 +10,9 @@ HarnessTruncationStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessTruncationStrategy) -> str:
+def _serialize_json(value: HarnessTruncationStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HarnessTruncationStrategy:
+def _deserialize_json(data: str) -> HarnessTruncationStrategy:
     return cast(HarnessTruncationStrategy, data)

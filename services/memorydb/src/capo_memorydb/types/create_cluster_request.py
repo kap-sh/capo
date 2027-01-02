@@ -82,7 +82,7 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     out["NodeType"] = value["node_type"]
@@ -102,7 +102,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_memorydb.types.security_group_ids_list
 
         out["SecurityGroupIds"] = (
-            capo_memorydb.types.security_group_ids_list.serialize_aws_json_1_1(
+            capo_memorydb.types.security_group_ids_list._serialize_aws_json_1_1(
                 value["security_group_ids"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
         import capo_memorydb.types.snapshot_arns_list
 
         out["SnapshotArns"] = (
-            capo_memorydb.types.snapshot_arns_list.serialize_aws_json_1_1(
+            capo_memorydb.types.snapshot_arns_list._serialize_aws_json_1_1(
                 value["snapshot_arns"]
             )
         )
@@ -131,7 +131,9 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     if "snapshot_window" in value:
         out["SnapshotWindow"] = value["snapshot_window"]
     out["ACLName"] = value["acl_name"]
@@ -146,20 +148,20 @@ def serialize_aws_json_1_1(value: CreateClusterRequest) -> dict:
     if "network_type" in value:
         import capo_memorydb.types.network_type
 
-        out["NetworkType"] = capo_memorydb.types.network_type.serialize_aws_json_1_1(
+        out["NetworkType"] = capo_memorydb.types.network_type._serialize_aws_json_1_1(
             value["network_type"]
         )
     if "ip_discovery" in value:
         import capo_memorydb.types.ip_discovery
 
-        out["IpDiscovery"] = capo_memorydb.types.ip_discovery.serialize_aws_json_1_1(
+        out["IpDiscovery"] = capo_memorydb.types.ip_discovery._serialize_aws_json_1_1(
             value["ip_discovery"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateClusterRequest) -> dict:
+def _serialize_cbor(value: CreateClusterRequest) -> dict:
     out: dict = {}
     out["ClusterName"] = value["cluster_name"]
     out["NodeType"] = value["node_type"]
@@ -179,7 +181,7 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
         import capo_memorydb.types.security_group_ids_list
 
         out["SecurityGroupIds"] = (
-            capo_memorydb.types.security_group_ids_list.serialize_cbor(
+            capo_memorydb.types.security_group_ids_list._serialize_cbor(
                 value["security_group_ids"]
             )
         )
@@ -196,7 +198,7 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
     if "snapshot_arns" in value:
         import capo_memorydb.types.snapshot_arns_list
 
-        out["SnapshotArns"] = capo_memorydb.types.snapshot_arns_list.serialize_cbor(
+        out["SnapshotArns"] = capo_memorydb.types.snapshot_arns_list._serialize_cbor(
             value["snapshot_arns"]
         )
     if "snapshot_name" in value:
@@ -206,7 +208,7 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_cbor(value["tags"])
     if "snapshot_window" in value:
         out["SnapshotWindow"] = value["snapshot_window"]
     out["ACLName"] = value["acl_name"]
@@ -221,13 +223,13 @@ def serialize_cbor(value: CreateClusterRequest) -> dict:
     if "network_type" in value:
         import capo_memorydb.types.network_type
 
-        out["NetworkType"] = capo_memorydb.types.network_type.serialize_cbor(
+        out["NetworkType"] = capo_memorydb.types.network_type._serialize_cbor(
             value["network_type"]
         )
     if "ip_discovery" in value:
         import capo_memorydb.types.ip_discovery
 
-        out["IpDiscovery"] = capo_memorydb.types.ip_discovery.serialize_cbor(
+        out["IpDiscovery"] = capo_memorydb.types.ip_discovery._serialize_cbor(
             value["ip_discovery"]
         )
     return out

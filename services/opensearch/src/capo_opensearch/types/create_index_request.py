@@ -19,7 +19,7 @@ class CreateIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIndexRequest) -> dict:
+def _serialize_json(value: CreateIndexRequest) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     out["IndexSchema"] = value["index_schema"]

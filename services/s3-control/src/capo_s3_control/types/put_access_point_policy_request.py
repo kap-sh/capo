@@ -22,7 +22,7 @@ class PutAccessPointPolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutAccessPointPolicyRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

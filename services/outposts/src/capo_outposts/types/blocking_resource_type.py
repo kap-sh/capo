@@ -14,5 +14,5 @@ BlockingResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BlockingResourceType:
+def _deserialize_json(data: str) -> BlockingResourceType:
     return cast(BlockingResourceType, data)

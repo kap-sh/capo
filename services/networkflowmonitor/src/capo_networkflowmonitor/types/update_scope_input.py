@@ -23,13 +23,13 @@ class UpdateScopeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateScopeInput) -> dict:
+def _serialize_json(value: UpdateScopeInput) -> dict:
     out: dict = {}
     if "resources_to_add" in value:
         import capo_networkflowmonitor.types.target_resource_list
 
         out["resourcesToAdd"] = (
-            capo_networkflowmonitor.types.target_resource_list.serialize_json(
+            capo_networkflowmonitor.types.target_resource_list._serialize_json(
                 value["resources_to_add"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: UpdateScopeInput) -> dict:
         import capo_networkflowmonitor.types.target_resource_list
 
         out["resourcesToDelete"] = (
-            capo_networkflowmonitor.types.target_resource_list.serialize_json(
+            capo_networkflowmonitor.types.target_resource_list._serialize_json(
                 value["resources_to_delete"]
             )
         )

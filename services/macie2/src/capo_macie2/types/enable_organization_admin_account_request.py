@@ -16,7 +16,7 @@ class EnableOrganizationAdminAccountRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnableOrganizationAdminAccountRequest) -> dict:
+def _serialize_json(value: EnableOrganizationAdminAccountRequest) -> dict:
     out: dict = {}
     if "admin_account_id" in value:
         out["adminAccountId"] = value["admin_account_id"]

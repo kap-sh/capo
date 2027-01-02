@@ -22,17 +22,17 @@ class TestConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestConnectionInput) -> dict:
+def _serialize_aws_json_1_1(value: TestConnectionInput) -> dict:
     out: dict = {}
     import capo_glue.types.connection_type
 
-    out["ConnectionType"] = capo_glue.types.connection_type.serialize_aws_json_1_1(
+    out["ConnectionType"] = capo_glue.types.connection_type._serialize_aws_json_1_1(
         value["connection_type"]
     )
     import capo_glue.types.connection_properties
 
     out["ConnectionProperties"] = (
-        capo_glue.types.connection_properties.serialize_aws_json_1_1(
+        capo_glue.types.connection_properties._serialize_aws_json_1_1(
             value["connection_properties"]
         )
     )
@@ -40,20 +40,20 @@ def serialize_aws_json_1_1(value: TestConnectionInput) -> dict:
         import capo_glue.types.authentication_configuration_input
 
         out["AuthenticationConfiguration"] = (
-            capo_glue.types.authentication_configuration_input.serialize_aws_json_1_1(
+            capo_glue.types.authentication_configuration_input._serialize_aws_json_1_1(
                 value["authentication_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TestConnectionInput) -> dict[str, Any]:
+def _redact_sensitive(value: TestConnectionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_configuration" in value:
         import capo_glue.types.authentication_configuration_input
 
         out["authentication_configuration"] = (
-            capo_glue.types.authentication_configuration_input.redact_sensitive(
+            capo_glue.types.authentication_configuration_input._redact_sensitive(
                 value["authentication_configuration"]
             )
         )

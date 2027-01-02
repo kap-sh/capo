@@ -19,18 +19,18 @@ class GetComplianceInquiryMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetComplianceInquiryMetadataResponse:
+def _deserialize_json(data: dict) -> GetComplianceInquiryMetadataResponse:
     out: GetComplianceInquiryMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("complianceInquiryDetail") is not None:
         import capo_artifact.types.inquiry_detail
 
         out["compliance_inquiry_detail"] = (
-            capo_artifact.types.inquiry_detail.deserialize_json(
+            capo_artifact.types.inquiry_detail._deserialize_json(
                 data["complianceInquiryDetail"]
             )
         )
     if data.get("tags") is not None:
         import capo_artifact.types.tags_map
 
-        out["tags"] = capo_artifact.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_artifact.types.tags_map._deserialize_json(data["tags"])
     return out

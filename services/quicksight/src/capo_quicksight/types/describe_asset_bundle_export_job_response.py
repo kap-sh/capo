@@ -83,13 +83,13 @@ class DescribeAssetBundleExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
+def _deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
     out: DescribeAssetBundleExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_quicksight.types.asset_bundle_export_job_status
 
         out["job_status"] = (
-            capo_quicksight.types.asset_bundle_export_job_status.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_status._deserialize_json(
                 data["JobStatus"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
         import capo_quicksight.types.asset_bundle_export_job_error_list
 
         out["errors"] = (
-            capo_quicksight.types.asset_bundle_export_job_error_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("AssetBundleExportJobId") is not None:
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
         import capo_quicksight.types.asset_bundle_resource_arns
 
         out["resource_arns"] = (
-            capo_quicksight.types.asset_bundle_resource_arns.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_arns._deserialize_json(
                 data["ResourceArns"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
         import capo_quicksight.types.asset_bundle_export_format
 
         out["export_format"] = (
-            capo_quicksight.types.asset_bundle_export_format.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_format._deserialize_json(
                 data["ExportFormat"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
         import capo_quicksight.types.asset_bundle_cloud_formation_override_property_configuration
 
         out["cloud_formation_override_property_configuration"] = (
-            capo_quicksight.types.asset_bundle_cloud_formation_override_property_configuration.deserialize_json(
+            capo_quicksight.types.asset_bundle_cloud_formation_override_property_configuration._deserialize_json(
                 data["CloudFormationOverridePropertyConfiguration"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
         import capo_quicksight.types.asset_bundle_export_job_validation_strategy
 
         out["validation_strategy"] = (
-            capo_quicksight.types.asset_bundle_export_job_validation_strategy.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_validation_strategy._deserialize_json(
                 data["ValidationStrategy"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
         import capo_quicksight.types.asset_bundle_export_job_warning_list
 
         out["warnings"] = (
-            capo_quicksight.types.asset_bundle_export_job_warning_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_warning_list._deserialize_json(
                 data["Warnings"]
             )
         )
@@ -177,14 +177,14 @@ def deserialize_json(data: dict) -> DescribeAssetBundleExportJobResponse:
         import capo_quicksight.types.include_folder_members
 
         out["include_folder_members"] = (
-            capo_quicksight.types.include_folder_members.deserialize_json(
+            capo_quicksight.types.include_folder_members._deserialize_json(
                 data["IncludeFolderMembers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeAssetBundleExportJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAssetBundleExportJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "download_url" in value:
         out["download_url"] = "*** Sensitive Data Redacted ***"

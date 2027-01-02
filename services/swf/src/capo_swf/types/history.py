@@ -17,12 +17,12 @@ class History(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> History:
+def _deserialize_aws_json_1_0(data: dict) -> History:
     out: History = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_swf.types.history_event_list
 
-        out["events"] = capo_swf.types.history_event_list.deserialize_aws_json_1_0(
+        out["events"] = capo_swf.types.history_event_list._deserialize_aws_json_1_0(
             data["events"]
         )
     else:

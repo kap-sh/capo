@@ -9,7 +9,7 @@ class TransportableTablespace(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TransportableTablespace) -> dict:
+def _serialize_aws_json_1_0(value: TransportableTablespace) -> dict:
     out: dict = {}
     if "tts_bundle_url" in value:
         out["ttsBundleUrl"] = value["tts_bundle_url"]

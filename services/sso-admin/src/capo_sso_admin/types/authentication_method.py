@@ -19,7 +19,7 @@ AuthenticationMethod: TypeAlias = AuthenticationMethodIamMember | UnknownUnionMe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationMethod) -> dict:
+def _serialize_aws_json_1_1(value: AuthenticationMethod) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AuthenticationMethod: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: AuthenticationMethod) -> dict:
         import capo_sso_admin.types.iam_authentication_method
 
         return {
-            "Iam": capo_sso_admin.types.iam_authentication_method.serialize_aws_json_1_1(
+            "Iam": capo_sso_admin.types.iam_authentication_method._serialize_aws_json_1_1(
                 value["Iam"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: AuthenticationMethod) -> dict:
         raise SerializationError("AuthenticationMethod: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> AuthenticationMethod:
+def _deserialize_aws_json_1_1(data: dict) -> AuthenticationMethod:
     if data.get("Iam") is not None:
         import capo_sso_admin.types.iam_authentication_method
 
         return {
-            "Iam": capo_sso_admin.types.iam_authentication_method.deserialize_aws_json_1_1(
+            "Iam": capo_sso_admin.types.iam_authentication_method._deserialize_aws_json_1_1(
                 data["Iam"]
             )
         }

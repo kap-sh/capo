@@ -19,7 +19,7 @@ class RuleGroupSourceStatefulRulesOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleGroupSourceStatefulRulesOptionsDetails) -> dict:
+def _serialize_json(value: RuleGroupSourceStatefulRulesOptionsDetails) -> dict:
     out: dict = {}
     if "keyword" in value:
         out["Keyword"] = value["keyword"]
@@ -27,14 +27,14 @@ def serialize_json(value: RuleGroupSourceStatefulRulesOptionsDetails) -> dict:
         import capo_securityhub.types.rule_group_source_stateful_rules_rule_options_settings_list
 
         out["Settings"] = (
-            capo_securityhub.types.rule_group_source_stateful_rules_rule_options_settings_list.serialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_rule_options_settings_list._serialize_json(
                 value["settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleGroupSourceStatefulRulesOptionsDetails:
+def _deserialize_json(data: dict) -> RuleGroupSourceStatefulRulesOptionsDetails:
     out: RuleGroupSourceStatefulRulesOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("Keyword") is not None:
         out["keyword"] = data["Keyword"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RuleGroupSourceStatefulRulesOptionsDetails:
         import capo_securityhub.types.rule_group_source_stateful_rules_rule_options_settings_list
 
         out["settings"] = (
-            capo_securityhub.types.rule_group_source_stateful_rules_rule_options_settings_list.deserialize_json(
+            capo_securityhub.types.rule_group_source_stateful_rules_rule_options_settings_list._deserialize_json(
                 data["Settings"]
             )
         )

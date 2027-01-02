@@ -70,7 +70,7 @@ class DescribeInferenceSchedulerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
     out: DescribeInferenceSchedulerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelArn") is not None:
         out["model_arn"] = data["ModelArn"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
         import capo_lookoutequipment.types.inference_scheduler_status
 
         out["status"] = (
-            capo_lookoutequipment.types.inference_scheduler_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_scheduler_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
         import capo_lookoutequipment.types.data_upload_frequency
 
         out["data_upload_frequency"] = (
-            capo_lookoutequipment.types.data_upload_frequency.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_upload_frequency._deserialize_aws_json_1_0(
                 data["DataUploadFrequency"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["created_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
         import capo_lookoutequipment.types.timestamp
 
         out["updated_at"] = (
-            capo_lookoutequipment.types.timestamp.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
         import capo_lookoutequipment.types.inference_input_configuration
 
         out["data_input_configuration"] = (
-            capo_lookoutequipment.types.inference_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_input_configuration._deserialize_aws_json_1_0(
                 data["DataInputConfiguration"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
         import capo_lookoutequipment.types.inference_output_configuration
 
         out["data_output_configuration"] = (
-            capo_lookoutequipment.types.inference_output_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_output_configuration._deserialize_aws_json_1_0(
                 data["DataOutputConfiguration"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInferenceSchedulerResponse:
         import capo_lookoutequipment.types.latest_inference_result
 
         out["latest_inference_result"] = (
-            capo_lookoutequipment.types.latest_inference_result.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.latest_inference_result._deserialize_aws_json_1_0(
                 data["LatestInferenceResult"]
             )
         )

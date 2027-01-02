@@ -17,7 +17,7 @@ class ApprovalTeamRequestApprover(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalTeamRequestApprover) -> dict:
+def _serialize_json(value: ApprovalTeamRequestApprover) -> dict:
     out: dict = {}
     out["PrimaryIdentityId"] = value["primary_identity_id"]
     out["PrimaryIdentitySourceArn"] = value["primary_identity_source_arn"]

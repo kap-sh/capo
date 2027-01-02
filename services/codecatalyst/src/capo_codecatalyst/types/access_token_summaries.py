@@ -11,12 +11,12 @@ AccessTokenSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessTokenSummaries:
+def _deserialize_json(data: list) -> AccessTokenSummaries:
     import capo_codecatalyst.types.access_token_summary
 
     out: AccessTokenSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codecatalyst.types.access_token_summary.deserialize_json(item))
+        out.append(capo_codecatalyst.types.access_token_summary._deserialize_json(item))
     return out

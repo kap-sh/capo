@@ -30,7 +30,7 @@ class SupplementalTaxRegistration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SupplementalTaxRegistration:
+def _deserialize_json(data: dict) -> SupplementalTaxRegistration:
     out: SupplementalTaxRegistration = {}  # type: ignore[typeddict-item]
     if data.get("registrationId") is not None:
         out["registration_id"] = data["registrationId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> SupplementalTaxRegistration:
         import capo_taxsettings.types.supplemental_tax_registration_type
 
         out["registration_type"] = (
-            capo_taxsettings.types.supplemental_tax_registration_type.deserialize_json(
+            capo_taxsettings.types.supplemental_tax_registration_type._deserialize_json(
                 data["registrationType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> SupplementalTaxRegistration:
     if data.get("address") is not None:
         import capo_taxsettings.types.address
 
-        out["address"] = capo_taxsettings.types.address.deserialize_json(
+        out["address"] = capo_taxsettings.types.address._deserialize_json(
             data["address"]
         )
     else:
@@ -70,8 +70,10 @@ def deserialize_json(data: dict) -> SupplementalTaxRegistration:
     if data.get("status") is not None:
         import capo_taxsettings.types.tax_registration_status
 
-        out["status"] = capo_taxsettings.types.tax_registration_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_taxsettings.types.tax_registration_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing

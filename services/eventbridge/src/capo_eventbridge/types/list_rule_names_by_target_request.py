@@ -25,7 +25,7 @@ class ListRuleNamesByTargetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRuleNamesByTargetRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRuleNamesByTargetRequest) -> dict:
     out: dict = {}
     out["TargetArn"] = value["target_arn"]
     if "event_bus_name" in value:

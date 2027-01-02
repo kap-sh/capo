@@ -44,7 +44,7 @@ class AssetModelPropertySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetModelPropertySummary:
+def _deserialize_json(data: dict) -> AssetModelPropertySummary:
     out: AssetModelPropertySummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AssetModelPropertySummary:
     if data.get("dataType") is not None:
         import capo_iotsitewise.types.property_data_type
 
-        out["data_type"] = capo_iotsitewise.types.property_data_type.deserialize_json(
+        out["data_type"] = capo_iotsitewise.types.property_data_type._deserialize_json(
             data["dataType"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AssetModelPropertySummary:
     if data.get("type") is not None:
         import capo_iotsitewise.types.property_type
 
-        out["type"] = capo_iotsitewise.types.property_type.deserialize_json(
+        out["type"] = capo_iotsitewise.types.property_type._deserialize_json(
             data["type"]
         )
     else:
@@ -83,14 +83,16 @@ def deserialize_json(data: dict) -> AssetModelPropertySummary:
     if data.get("path") is not None:
         import capo_iotsitewise.types.asset_model_property_path
 
-        out["path"] = capo_iotsitewise.types.asset_model_property_path.deserialize_json(
-            data["path"]
+        out["path"] = (
+            capo_iotsitewise.types.asset_model_property_path._deserialize_json(
+                data["path"]
+            )
         )
     if data.get("interfaceSummaries") is not None:
         import capo_iotsitewise.types.interface_summaries
 
         out["interface_summaries"] = (
-            capo_iotsitewise.types.interface_summaries.deserialize_json(
+            capo_iotsitewise.types.interface_summaries._deserialize_json(
                 data["interfaceSummaries"]
             )
         )

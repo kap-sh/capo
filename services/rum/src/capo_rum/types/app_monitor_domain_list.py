@@ -11,9 +11,9 @@ AppMonitorDomainList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppMonitorDomainList) -> list:
+def _serialize_json(value: AppMonitorDomainList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AppMonitorDomainList:
+def _deserialize_json(data: list) -> AppMonitorDomainList:
     return [item for item in data if item is not None]

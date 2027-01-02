@@ -17,6 +17,6 @@ class PutMeteredProductRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMeteredProductRequest) -> dict:
+def _serialize_json(value: PutMeteredProductRequest) -> dict:
     out: dict = {}
     return out

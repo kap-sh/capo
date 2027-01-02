@@ -17,14 +17,16 @@ class RuleUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleUpdate) -> dict:
+def _serialize_aws_json_1_1(value: RuleUpdate) -> dict:
     out: dict = {}
     import capo_waf.types.change_action
 
-    out["Action"] = capo_waf.types.change_action.serialize_aws_json_1_1(value["action"])
+    out["Action"] = capo_waf.types.change_action._serialize_aws_json_1_1(
+        value["action"]
+    )
     import capo_waf.types.predicate
 
-    out["Predicate"] = capo_waf.types.predicate.serialize_aws_json_1_1(
+    out["Predicate"] = capo_waf.types.predicate._serialize_aws_json_1_1(
         value["predicate"]
     )
     return out

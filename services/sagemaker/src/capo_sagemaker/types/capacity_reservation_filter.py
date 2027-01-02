@@ -21,13 +21,13 @@ class CapacityReservationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CapacityReservationFilter) -> dict:
+def _serialize_aws_json_1_1(value: CapacityReservationFilter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_sagemaker.types.capacity_reservation_filter_name
 
         out["Name"] = (
-            capo_sagemaker.types.capacity_reservation_filter_name.serialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_filter_name._serialize_aws_json_1_1(
                 value["name"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: CapacityReservationFilter) -> dict:
         import capo_sagemaker.types.capacity_reservation_filter_values
 
         out["Values"] = (
-            capo_sagemaker.types.capacity_reservation_filter_values.serialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_filter_values._serialize_aws_json_1_1(
                 value["values"]
             )
         )

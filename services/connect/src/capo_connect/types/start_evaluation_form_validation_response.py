@@ -20,7 +20,7 @@ class StartEvaluationFormValidationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartEvaluationFormValidationResponse:
+def _deserialize_json(data: dict) -> StartEvaluationFormValidationResponse:
     out: StartEvaluationFormValidationResponse = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationFormId") is not None:
         out["evaluation_form_id"] = data["EvaluationFormId"]

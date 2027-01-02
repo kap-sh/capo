@@ -14,13 +14,13 @@ class LambdaDataSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaDataSourceConfig) -> dict:
+def _serialize_json(value: LambdaDataSourceConfig) -> dict:
     out: dict = {}
     out["lambdaFunctionArn"] = value["lambda_function_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> LambdaDataSourceConfig:
+def _deserialize_json(data: dict) -> LambdaDataSourceConfig:
     out: LambdaDataSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("lambdaFunctionArn") is not None:
         out["lambda_function_arn"] = data["lambdaFunctionArn"]

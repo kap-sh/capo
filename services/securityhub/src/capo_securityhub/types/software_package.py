@@ -42,7 +42,7 @@ class SoftwarePackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SoftwarePackage) -> dict:
+def _serialize_json(value: SoftwarePackage) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -69,7 +69,7 @@ def serialize_json(value: SoftwarePackage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SoftwarePackage:
+def _deserialize_json(data: dict) -> SoftwarePackage:
     out: SoftwarePackage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

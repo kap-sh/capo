@@ -17,12 +17,12 @@ class ListDurableExecutionJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDurableExecutionJobsResponse:
+def _deserialize_json(data: dict) -> ListDurableExecutionJobsResponse:
     out: ListDurableExecutionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:
         import capo_lambda.types.durable_execution_job_list
 
-        out["jobs"] = capo_lambda.types.durable_execution_job_list.deserialize_json(
+        out["jobs"] = capo_lambda.types.durable_execution_job_list._deserialize_json(
             data["Jobs"]
         )
     else:

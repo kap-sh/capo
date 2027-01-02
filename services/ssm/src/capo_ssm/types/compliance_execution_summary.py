@@ -24,11 +24,11 @@ class ComplianceExecutionSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComplianceExecutionSummary) -> dict:
+def _serialize_aws_json_1_1(value: ComplianceExecutionSummary) -> dict:
     out: dict = {}
     import capo_ssm.types.date_time
 
-    out["ExecutionTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+    out["ExecutionTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
         value["execution_time"]
     )
     if "execution_id" in value:
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: ComplianceExecutionSummary) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComplianceExecutionSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ComplianceExecutionSummary:
     out: ComplianceExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionTime") is not None:
         import capo_ssm.types.date_time
 
-        out["execution_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["execution_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ExecutionTime"]
         )
     else:

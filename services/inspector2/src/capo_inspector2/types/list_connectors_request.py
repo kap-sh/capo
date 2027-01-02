@@ -23,7 +23,7 @@ class ListConnectorsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListConnectorsRequest) -> dict:
+def _serialize_json(value: ListConnectorsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -33,14 +33,14 @@ def serialize_json(value: ListConnectorsRequest) -> dict:
         import capo_inspector2.types.connector_filter_criteria
 
         out["filterCriteria"] = (
-            capo_inspector2.types.connector_filter_criteria.serialize_json(
+            capo_inspector2.types.connector_filter_criteria._serialize_json(
                 value["filter_criteria"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListConnectorsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListConnectorsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

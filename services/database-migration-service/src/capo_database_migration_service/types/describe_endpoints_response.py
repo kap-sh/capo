@@ -19,7 +19,7 @@ class DescribeEndpointsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEndpointsResponse:
     out: DescribeEndpointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Marker") is not None:
         out["marker"] = data["Marker"]
@@ -27,20 +27,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEndpointsResponse:
         import capo_database_migration_service.types.endpoint_list
 
         out["endpoints"] = (
-            capo_database_migration_service.types.endpoint_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.endpoint_list._deserialize_aws_json_1_1(
                 data["Endpoints"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeEndpointsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeEndpointsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_database_migration_service.types.endpoint_list
 
         out["endpoints"] = (
-            capo_database_migration_service.types.endpoint_list.redact_sensitive(
+            capo_database_migration_service.types.endpoint_list._redact_sensitive(
                 value["endpoints"]
             )
         )

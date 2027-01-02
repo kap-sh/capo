@@ -11,19 +11,19 @@ AccessAdvisorUsageGranularityType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: AccessAdvisorUsageGranularityType) -> str:
+def _to_query_text(value: AccessAdvisorUsageGranularityType) -> str:
     return value
 
 
-def from_query_text(text: str) -> AccessAdvisorUsageGranularityType:
+def _from_query_text(text: str) -> AccessAdvisorUsageGranularityType:
     return cast(AccessAdvisorUsageGranularityType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: AccessAdvisorUsageGranularityType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> AccessAdvisorUsageGranularityType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AccessAdvisorUsageGranularityType:
+    return _from_query_text(el.text or "")

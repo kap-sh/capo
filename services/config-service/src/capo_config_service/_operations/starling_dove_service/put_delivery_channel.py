@@ -36,35 +36,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InsufficientDeliveryPolicyException":
-            raise capo_config_service.errors.insufficient_delivery_policy_exception.InsufficientDeliveryPolicyException.from_aws_json_1_1(
+            raise capo_config_service.errors.insufficient_delivery_policy_exception.InsufficientDeliveryPolicyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidDeliveryChannelNameException":
-            raise capo_config_service.errors.invalid_delivery_channel_name_exception.InvalidDeliveryChannelNameException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_delivery_channel_name_exception.InvalidDeliveryChannelNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidS3KeyPrefixException":
-            raise capo_config_service.errors.invalid_s3_key_prefix_exception.InvalidS3KeyPrefixException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_s3_key_prefix_exception.InvalidS3KeyPrefixException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidS3KmsKeyArnException":
-            raise capo_config_service.errors.invalid_s3_kms_key_arn_exception.InvalidS3KmsKeyArnException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_s3_kms_key_arn_exception.InvalidS3KmsKeyArnException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidSNSTopicARNException":
-            raise capo_config_service.errors.invalid_sns_topic_arn_exception.InvalidSNSTopicARNException.from_aws_json_1_1(
+            raise capo_config_service.errors.invalid_sns_topic_arn_exception.InvalidSNSTopicARNException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxNumberOfDeliveryChannelsExceededException":
-            raise capo_config_service.errors.max_number_of_delivery_channels_exceeded_exception.MaxNumberOfDeliveryChannelsExceededException.from_aws_json_1_1(
+            raise capo_config_service.errors.max_number_of_delivery_channels_exceeded_exception.MaxNumberOfDeliveryChannelsExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoAvailableConfigurationRecorderException":
-            raise capo_config_service.errors.no_available_configuration_recorder_exception.NoAvailableConfigurationRecorderException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_available_configuration_recorder_exception.NoAvailableConfigurationRecorderException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoSuchBucketException":
-            raise capo_config_service.errors.no_such_bucket_exception.NoSuchBucketException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_such_bucket_exception.NoSuchBucketException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -116,7 +116,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutDeliveryChannel"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_delivery_channel_request.serialize_aws_json_1_1(
+        capo_config_service.types.put_delivery_channel_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

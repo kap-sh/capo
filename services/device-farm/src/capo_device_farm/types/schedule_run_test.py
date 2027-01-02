@@ -29,11 +29,13 @@ class ScheduleRunTest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScheduleRunTest) -> dict:
+def _serialize_aws_json_1_1(value: ScheduleRunTest) -> dict:
     out: dict = {}
     import capo_device_farm.types.test_type
 
-    out["type"] = capo_device_farm.types.test_type.serialize_aws_json_1_1(value["type"])
+    out["type"] = capo_device_farm.types.test_type._serialize_aws_json_1_1(
+        value["type"]
+    )
     if "test_package_arn" in value:
         out["testPackageArn"] = value["test_package_arn"]
     if "test_spec_arn" in value:
@@ -44,7 +46,7 @@ def serialize_aws_json_1_1(value: ScheduleRunTest) -> dict:
         import capo_device_farm.types.test_parameters
 
         out["parameters"] = (
-            capo_device_farm.types.test_parameters.serialize_aws_json_1_1(
+            capo_device_farm.types.test_parameters._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )

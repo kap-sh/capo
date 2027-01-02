@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ReservedDBInstanceAlreadyExists":
-            raise capo_rds.errors.reserved_db_instance_already_exists_fault.ReservedDBInstanceAlreadyExistsFault.from_query(
+            raise capo_rds.errors.reserved_db_instance_already_exists_fault.ReservedDBInstanceAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedDBInstanceQuotaExceeded":
-            raise capo_rds.errors.reserved_db_instance_quota_exceeded_fault.ReservedDBInstanceQuotaExceededFault.from_query(
+            raise capo_rds.errors.reserved_db_instance_quota_exceeded_fault.ReservedDBInstanceQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "ReservedDBInstancesOfferingNotFound":
-            raise capo_rds.errors.reserved_db_instances_offering_not_found_fault.ReservedDBInstancesOfferingNotFoundFault.from_query(
+            raise capo_rds.errors.reserved_db_instances_offering_not_found_fault.ReservedDBInstancesOfferingNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_rds.types.purchase_reserved_db_instances_offering_result.PurchaseReservedDBInstancesOfferingResult:
     root = fromstring(response.read())
     result = root.find("PurchaseReservedDBInstancesOfferingResult")
-    out: capo_rds.types.purchase_reserved_db_instances_offering_result.PurchaseReservedDBInstancesOfferingResult = capo_rds.types.purchase_reserved_db_instances_offering_result.deserialize_query(
+    out: capo_rds.types.purchase_reserved_db_instances_offering_result.PurchaseReservedDBInstancesOfferingResult = capo_rds.types.purchase_reserved_db_instances_offering_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_rds.types.purchase_reserved_db_instances_offering_result.PurchaseReservedDBInstancesOfferingResult:
     root = fromstring(await response.aread())
     result = root.find("PurchaseReservedDBInstancesOfferingResult")
-    out: capo_rds.types.purchase_reserved_db_instances_offering_result.PurchaseReservedDBInstancesOfferingResult = capo_rds.types.purchase_reserved_db_instances_offering_result.deserialize_query(
+    out: capo_rds.types.purchase_reserved_db_instances_offering_result.PurchaseReservedDBInstancesOfferingResult = capo_rds.types.purchase_reserved_db_instances_offering_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PurchaseReservedDBInstancesOffering"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.purchase_reserved_db_instances_offering_message.serialize_query(
+    capo_rds.types.purchase_reserved_db_instances_offering_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

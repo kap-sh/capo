@@ -56,12 +56,12 @@ AzureConnectorQueryResults: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AzureConnectorQueryResults:
+def _deserialize_json(data: dict) -> AzureConnectorQueryResults:
     if data.get("ManagementGroups") is not None:
         import capo_observabilityadmin.types.azure_management_group_summaries
 
         return {
-            "ManagementGroups": capo_observabilityadmin.types.azure_management_group_summaries.deserialize_json(
+            "ManagementGroups": capo_observabilityadmin.types.azure_management_group_summaries._deserialize_json(
                 data["ManagementGroups"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AzureConnectorQueryResults:
         import capo_observabilityadmin.types.azure_subscription_summaries
 
         return {
-            "Subscriptions": capo_observabilityadmin.types.azure_subscription_summaries.deserialize_json(
+            "Subscriptions": capo_observabilityadmin.types.azure_subscription_summaries._deserialize_json(
                 data["Subscriptions"]
             )
         }
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> AzureConnectorQueryResults:
         import capo_observabilityadmin.types.azure_resource_type_list
 
         return {
-            "ResourceTypes": capo_observabilityadmin.types.azure_resource_type_list.deserialize_json(
+            "ResourceTypes": capo_observabilityadmin.types.azure_resource_type_list._deserialize_json(
                 data["ResourceTypes"]
             )
         }
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> AzureConnectorQueryResults:
         import capo_observabilityadmin.types.azure_region_list
 
         return {
-            "Regions": capo_observabilityadmin.types.azure_region_list.deserialize_json(
+            "Regions": capo_observabilityadmin.types.azure_region_list._deserialize_json(
                 data["Regions"]
             )
         }
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> AzureConnectorQueryResults:
         import capo_observabilityadmin.types.azure_resource_identifier_summaries
 
         return {
-            "ResourceIds": capo_observabilityadmin.types.azure_resource_identifier_summaries.deserialize_json(
+            "ResourceIds": capo_observabilityadmin.types.azure_resource_identifier_summaries._deserialize_json(
                 data["ResourceIds"]
             )
         }
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> AzureConnectorQueryResults:
         import capo_observabilityadmin.types.azure_event_hub_summaries
 
         return {
-            "EventHubs": capo_observabilityadmin.types.azure_event_hub_summaries.deserialize_json(
+            "EventHubs": capo_observabilityadmin.types.azure_event_hub_summaries._deserialize_json(
                 data["EventHubs"]
             )
         }

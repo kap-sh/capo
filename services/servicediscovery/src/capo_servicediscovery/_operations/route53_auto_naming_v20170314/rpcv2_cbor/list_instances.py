@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_cbor(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.list_instances_response.ListInstancesResponse:
     out: capo_servicediscovery.types.list_instances_response.ListInstancesResponse = (
-        capo_servicediscovery.types.list_instances_response.deserialize_cbor(
+        capo_servicediscovery.types.list_instances_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.list_instances_response.ListInstancesResponse:
     out: capo_servicediscovery.types.list_instances_response.ListInstancesResponse = (
-        capo_servicediscovery.types.list_instances_response.deserialize_cbor(
+        capo_servicediscovery.types.list_instances_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.list_instances_request.serialize_cbor(input_)
+        capo_servicediscovery.types.list_instances_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

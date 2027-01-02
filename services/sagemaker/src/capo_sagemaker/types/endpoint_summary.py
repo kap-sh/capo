@@ -25,7 +25,7 @@ class EndpointSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EndpointSummary:
+def _deserialize_aws_json_1_1(data: dict) -> EndpointSummary:
     out: EndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]
@@ -34,14 +34,14 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> EndpointSummary:
         import capo_sagemaker.types.endpoint_status
 
         out["endpoint_status"] = (
-            capo_sagemaker.types.endpoint_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_status._deserialize_aws_json_1_1(
                 data["EndpointStatus"]
             )
         )

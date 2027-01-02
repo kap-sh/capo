@@ -24,7 +24,7 @@ class Component(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Component:
+def _deserialize_json(data: dict) -> Component:
     out: Component = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> Component:
         import capo_greengrassv2.types.component_latest_version
 
         out["latest_version"] = (
-            capo_greengrassv2.types.component_latest_version.deserialize_json(
+            capo_greengrassv2.types.component_latest_version._deserialize_json(
                 data["latestVersion"]
             )
         )

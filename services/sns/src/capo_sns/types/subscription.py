@@ -28,7 +28,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Subscription:
+def _deserialize_query(el: Element) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     child_subscription_arn = el.find("SubscriptionArn")
     if child_subscription_arn is not None:

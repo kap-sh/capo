@@ -15,13 +15,13 @@ class GetBucketLoggingOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketLoggingOutput:
+def _deserialize_xml(el: Element) -> GetBucketLoggingOutput:
     out: GetBucketLoggingOutput = {}  # type: ignore[typeddict-item]
     child_logging_enabled = el.find("LoggingEnabled")
     if child_logging_enabled is not None:
         import capo_s3.types.logging_enabled
 
-        out["logging_enabled"] = capo_s3.types.logging_enabled.deserialize_xml(
+        out["logging_enabled"] = capo_s3.types.logging_enabled._deserialize_xml(
             child_logging_enabled
         )
     return out

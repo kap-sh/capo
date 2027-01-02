@@ -11,7 +11,7 @@ ModifyingPropertiesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModifyingPropertiesList:
+def _deserialize_json(data: list) -> ModifyingPropertiesList:
     import capo_elasticsearch_service.types.modifying_properties
 
     out: ModifyingPropertiesList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> ModifyingPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.modifying_properties.deserialize_json(item)
+            capo_elasticsearch_service.types.modifying_properties._deserialize_json(
+                item
+            )
         )
     return out

@@ -11,10 +11,10 @@ PermissionTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionTypeList) -> list:
+def _serialize_json(value: PermissionTypeList) -> list:
     import capo_lakeformation.types.permission_type
 
     out: list = []
     for item in value:
-        out.append(capo_lakeformation.types.permission_type.serialize_json(item))
+        out.append(capo_lakeformation.types.permission_type._serialize_json(item))
     return out

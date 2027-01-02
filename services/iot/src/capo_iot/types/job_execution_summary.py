@@ -27,26 +27,28 @@ class JobExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobExecutionSummary:
+def _deserialize_json(data: dict) -> JobExecutionSummary:
     out: JobExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_iot.types.job_execution_status
 
-        out["status"] = capo_iot.types.job_execution_status.deserialize_json(
+        out["status"] = capo_iot.types.job_execution_status._deserialize_json(
             data["status"]
         )
     if data.get("queuedAt") is not None:
         import capo_iot.types.date_type
 
-        out["queued_at"] = capo_iot.types.date_type.deserialize_json(data["queuedAt"])
+        out["queued_at"] = capo_iot.types.date_type._deserialize_json(data["queuedAt"])
     if data.get("startedAt") is not None:
         import capo_iot.types.date_type
 
-        out["started_at"] = capo_iot.types.date_type.deserialize_json(data["startedAt"])
+        out["started_at"] = capo_iot.types.date_type._deserialize_json(
+            data["startedAt"]
+        )
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.date_type
 
-        out["last_updated_at"] = capo_iot.types.date_type.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.date_type._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("executionNumber") is not None:

@@ -29,46 +29,46 @@ class AggregationThreshold(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationThreshold) -> dict:
+def _serialize_json(value: AggregationThreshold) -> dict:
     out: dict = {}
     import capo_cleanrooms.types.analysis_rule_column_list
 
     out["identityColumns"] = (
-        capo_cleanrooms.types.analysis_rule_column_list.serialize_json(
+        capo_cleanrooms.types.analysis_rule_column_list._serialize_json(
             value["identity_columns"]
         )
     )
     out["minimumIdentityCount"] = value["minimum_identity_count"]
     import capo_cleanrooms.types.aggregation_threshold_type
 
-    out["type"] = capo_cleanrooms.types.aggregation_threshold_type.serialize_json(
+    out["type"] = capo_cleanrooms.types.aggregation_threshold_type._serialize_json(
         value["type"]
     )
     if "output_column_thresholds" in value:
         import capo_cleanrooms.types.output_column_threshold_list
 
         out["outputColumnThresholds"] = (
-            capo_cleanrooms.types.output_column_threshold_list.serialize_json(
+            capo_cleanrooms.types.output_column_threshold_list._serialize_json(
                 value["output_column_thresholds"]
             )
         )
     import capo_cleanrooms.types.allowed_aggregate_expression_type
 
     out["allowedAggregateExpressionType"] = (
-        capo_cleanrooms.types.allowed_aggregate_expression_type.serialize_json(
+        capo_cleanrooms.types.allowed_aggregate_expression_type._serialize_json(
             value["allowed_aggregate_expression_type"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AggregationThreshold:
+def _deserialize_json(data: dict) -> AggregationThreshold:
     out: AggregationThreshold = {}  # type: ignore[typeddict-item]
     if data.get("identityColumns") is not None:
         import capo_cleanrooms.types.analysis_rule_column_list
 
         out["identity_columns"] = (
-            capo_cleanrooms.types.analysis_rule_column_list.deserialize_json(
+            capo_cleanrooms.types.analysis_rule_column_list._deserialize_json(
                 data["identityColumns"]
             )
         )
@@ -81,8 +81,10 @@ def deserialize_json(data: dict) -> AggregationThreshold:
     if data.get("type") is not None:
         import capo_cleanrooms.types.aggregation_threshold_type
 
-        out["type"] = capo_cleanrooms.types.aggregation_threshold_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_cleanrooms.types.aggregation_threshold_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -95,7 +97,7 @@ def deserialize_json(data: dict) -> AggregationThreshold:
         import capo_cleanrooms.types.output_column_threshold_list
 
         out["output_column_thresholds"] = (
-            capo_cleanrooms.types.output_column_threshold_list.deserialize_json(
+            capo_cleanrooms.types.output_column_threshold_list._deserialize_json(
                 data["outputColumnThresholds"]
             )
         )
@@ -103,7 +105,7 @@ def deserialize_json(data: dict) -> AggregationThreshold:
         import capo_cleanrooms.types.allowed_aggregate_expression_type
 
         out["allowed_aggregate_expression_type"] = (
-            capo_cleanrooms.types.allowed_aggregate_expression_type.deserialize_json(
+            capo_cleanrooms.types.allowed_aggregate_expression_type._deserialize_json(
                 data["allowedAggregateExpressionType"]
             )
         )

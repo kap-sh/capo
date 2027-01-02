@@ -17,27 +17,27 @@ class AccessRestriction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessRestriction:
+def _deserialize_json(data: dict) -> AccessRestriction:
     out: AccessRestriction = {}  # type: ignore[typeddict-item]
     if data.get("Restricted") is not None:
         out["restricted"] = data["Restricted"]
     if data.get("Categories") is not None:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.deserialize_json(
+        out["categories"] = capo_geo_places.types.category_list._deserialize_json(
             data["Categories"]
         )
     return out
 
 
-def redact_sensitive(value: AccessRestriction) -> dict[str, Any]:
+def _redact_sensitive(value: AccessRestriction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "restricted" in value:
         out["restricted"] = "*** Sensitive Data Redacted ***"
     if "categories" in value:
         import capo_geo_places.types.category_list
 
-        out["categories"] = capo_geo_places.types.category_list.redact_sensitive(
+        out["categories"] = capo_geo_places.types.category_list._redact_sensitive(
             value["categories"]
         )
     return out

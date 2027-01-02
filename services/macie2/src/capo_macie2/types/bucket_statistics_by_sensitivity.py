@@ -28,13 +28,13 @@ class BucketStatisticsBySensitivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BucketStatisticsBySensitivity:
+def _deserialize_json(data: dict) -> BucketStatisticsBySensitivity:
     out: BucketStatisticsBySensitivity = {}  # type: ignore[typeddict-item]
     if data.get("classificationError") is not None:
         import capo_macie2.types.sensitivity_aggregations
 
         out["classification_error"] = (
-            capo_macie2.types.sensitivity_aggregations.deserialize_json(
+            capo_macie2.types.sensitivity_aggregations._deserialize_json(
                 data["classificationError"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> BucketStatisticsBySensitivity:
         import capo_macie2.types.sensitivity_aggregations
 
         out["not_classified"] = (
-            capo_macie2.types.sensitivity_aggregations.deserialize_json(
+            capo_macie2.types.sensitivity_aggregations._deserialize_json(
                 data["notClassified"]
             )
         )
@@ -50,14 +50,14 @@ def deserialize_json(data: dict) -> BucketStatisticsBySensitivity:
         import capo_macie2.types.sensitivity_aggregations
 
         out["not_sensitive"] = (
-            capo_macie2.types.sensitivity_aggregations.deserialize_json(
+            capo_macie2.types.sensitivity_aggregations._deserialize_json(
                 data["notSensitive"]
             )
         )
     if data.get("sensitive") is not None:
         import capo_macie2.types.sensitivity_aggregations
 
-        out["sensitive"] = capo_macie2.types.sensitivity_aggregations.deserialize_json(
+        out["sensitive"] = capo_macie2.types.sensitivity_aggregations._deserialize_json(
             data["sensitive"]
         )
     return out

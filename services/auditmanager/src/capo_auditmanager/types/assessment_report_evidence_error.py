@@ -20,7 +20,7 @@ class AssessmentReportEvidenceError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentReportEvidenceError:
+def _deserialize_json(data: dict) -> AssessmentReportEvidenceError:
     out: AssessmentReportEvidenceError = {}  # type: ignore[typeddict-item]
     if data.get("evidenceId") is not None:
         out["evidence_id"] = data["evidenceId"]

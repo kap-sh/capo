@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBParameterGroupNotFound":
-            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("DescribeDBClusterParametersResult")
-    out: capo_neptune.types.db_cluster_parameter_group_details.DBClusterParameterGroupDetails = capo_neptune.types.db_cluster_parameter_group_details.deserialize_query(
+    out: capo_neptune.types.db_cluster_parameter_group_details.DBClusterParameterGroupDetails = capo_neptune.types.db_cluster_parameter_group_details._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("DescribeDBClusterParametersResult")
-    out: capo_neptune.types.db_cluster_parameter_group_details.DBClusterParameterGroupDetails = capo_neptune.types.db_cluster_parameter_group_details.deserialize_query(
+    out: capo_neptune.types.db_cluster_parameter_group_details.DBClusterParameterGroupDetails = capo_neptune.types.db_cluster_parameter_group_details._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBClusterParameters"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.describe_db_cluster_parameters_message.serialize_query(
+    capo_neptune.types.describe_db_cluster_parameters_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

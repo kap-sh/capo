@@ -23,7 +23,7 @@ class UpdateAccountSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
+def _serialize_json(value: UpdateAccountSettingsRequest) -> dict:
     out: dict = {}
     out["DefaultNamespace"] = value["default_namespace"]
     if "notification_email" in value:

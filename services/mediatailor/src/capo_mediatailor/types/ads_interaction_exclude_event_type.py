@@ -56,9 +56,9 @@ AdsInteractionExcludeEventType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdsInteractionExcludeEventType) -> str:
+def _serialize_json(value: AdsInteractionExcludeEventType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AdsInteractionExcludeEventType:
+def _deserialize_json(data: str) -> AdsInteractionExcludeEventType:
     return cast(AdsInteractionExcludeEventType, data)

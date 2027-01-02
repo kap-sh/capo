@@ -38,6 +38,6 @@ class ListDataSourceSyncJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSourceSyncJobsRequest) -> dict:
+def _serialize_json(value: ListDataSourceSyncJobsRequest) -> dict:
     out: dict = {}
     return out

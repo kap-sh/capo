@@ -16,7 +16,7 @@ class AppUnitError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppUnitError:
+def _deserialize_json(data: dict) -> AppUnitError:
     out: AppUnitError = {}  # type: ignore[typeddict-item]
     if data.get("appUnitErrorCategory") is not None:
         out["app_unit_error_category"] = data["appUnitErrorCategory"]

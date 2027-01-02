@@ -40,7 +40,7 @@ class HlsContentProtection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsContentProtection) -> dict:
+def _serialize_json(value: HlsContentProtection) -> dict:
     out: dict = {}
     if "method" in value:
         out["Method"] = value["method"]
@@ -57,7 +57,7 @@ def serialize_json(value: HlsContentProtection) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsContentProtection:
+def _deserialize_json(data: dict) -> HlsContentProtection:
     out: HlsContentProtection = {}  # type: ignore[typeddict-item]
     if data.get("Method") is not None:
         out["method"] = data["Method"]

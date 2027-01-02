@@ -19,12 +19,12 @@ class GuardrailAutomatedReasoningPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailAutomatedReasoningPolicyConfig) -> dict:
+def _serialize_json(value: GuardrailAutomatedReasoningPolicyConfig) -> dict:
     out: dict = {}
     import capo_bedrock.types.automated_reasoning_policy_arn_list
 
     out["policies"] = (
-        capo_bedrock.types.automated_reasoning_policy_arn_list.serialize_json(
+        capo_bedrock.types.automated_reasoning_policy_arn_list._serialize_json(
             value["policies"]
         )
     )

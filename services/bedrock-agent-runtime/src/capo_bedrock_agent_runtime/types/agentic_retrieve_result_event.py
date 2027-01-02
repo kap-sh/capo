@@ -25,13 +25,13 @@ class AgenticRetrieveResultEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveResultEvent:
+def _deserialize_json(data: dict) -> AgenticRetrieveResultEvent:
     out: AgenticRetrieveResultEvent = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_results
 
         out["results"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_results.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_results._deserialize_json(
                 data["results"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveResultEvent:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_generated_response
 
         out["generated_response"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_generated_response.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_generated_response._deserialize_json(
                 data["generatedResponse"]
             )
         )
@@ -50,10 +50,10 @@ def deserialize_json(data: dict) -> AgenticRetrieveResultEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> AgenticRetrieveResultEvent:
+def _deserialize_event_json(message: Message) -> AgenticRetrieveResultEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: AgenticRetrieveResultEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

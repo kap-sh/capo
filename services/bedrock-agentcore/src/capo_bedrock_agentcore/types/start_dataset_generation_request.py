@@ -33,7 +33,7 @@ class StartDatasetGenerationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDatasetGenerationRequest) -> dict:
+def _serialize_json(value: StartDatasetGenerationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -41,12 +41,14 @@ def serialize_json(value: StartDatasetGenerationRequest) -> dict:
     if "scenario_type" in value:
         import capo_bedrock_agentcore.types.scenario_type
 
-        out["scenarioType"] = capo_bedrock_agentcore.types.scenario_type.serialize_json(
-            value["scenario_type"]
+        out["scenarioType"] = (
+            capo_bedrock_agentcore.types.scenario_type._serialize_json(
+                value["scenario_type"]
+            )
         )
     import capo_bedrock_agentcore.types.generation_source
 
-    out["source"] = capo_bedrock_agentcore.types.generation_source.serialize_json(
+    out["source"] = capo_bedrock_agentcore.types.generation_source._serialize_json(
         value["source"]
     )
     if "client_token" in value:

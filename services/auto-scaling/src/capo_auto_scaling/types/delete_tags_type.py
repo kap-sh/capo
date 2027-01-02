@@ -14,13 +14,13 @@ class DeleteTagsType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteTagsType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "tags" in value:
         import capo_auto_scaling.types.tags
 
-        capo_auto_scaling.types.tags.serialize_query(
+        capo_auto_scaling.types.tags._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

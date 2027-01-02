@@ -14,9 +14,9 @@ SummaryStatus: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> SummaryStatus:
+def _from_ec2_query_text(text: str) -> SummaryStatus:
     return cast(SummaryStatus, text)
 
 
-def deserialize_ec2_query(el: Element) -> SummaryStatus:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> SummaryStatus:
+    return _from_ec2_query_text(el.text or "")

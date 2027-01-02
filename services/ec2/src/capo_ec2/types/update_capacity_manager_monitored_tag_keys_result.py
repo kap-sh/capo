@@ -18,14 +18,14 @@ class UpdateCapacityManagerMonitoredTagKeysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UpdateCapacityManagerMonitoredTagKeysResult:
+def _deserialize_ec2_query(el: Element) -> UpdateCapacityManagerMonitoredTagKeysResult:
     out: UpdateCapacityManagerMonitoredTagKeysResult = {}  # type: ignore[typeddict-item]
     child_capacity_manager_tag_keys = el.find("capacityManagerTagKeySet")
     if child_capacity_manager_tag_keys is not None:
         import capo_ec2.types.capacity_manager_monitored_tag_key_list
 
         out["capacity_manager_tag_keys"] = (
-            capo_ec2.types.capacity_manager_monitored_tag_key_list.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_monitored_tag_key_list._deserialize_ec2_query(
                 child_capacity_manager_tag_keys
             )
         )

@@ -26,13 +26,13 @@ class UpdateResourceGatewayRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceGatewayRequest) -> dict:
+def _serialize_json(value: UpdateResourceGatewayRequest) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_vpc_lattice.types.security_group_list
 
         out["securityGroupIds"] = (
-            capo_vpc_lattice.types.security_group_list.serialize_json(
+            capo_vpc_lattice.types.security_group_list._serialize_json(
                 value["security_group_ids"]
             )
         )

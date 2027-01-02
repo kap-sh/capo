@@ -22,13 +22,13 @@ class FailedCreateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailedCreateWorkspaceRequest:
+def _deserialize_aws_json_1_1(data: dict) -> FailedCreateWorkspaceRequest:
     out: FailedCreateWorkspaceRequest = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceRequest") is not None:
         import capo_workspaces.types.workspace_request
 
         out["workspace_request"] = (
-            capo_workspaces.types.workspace_request.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_request._deserialize_aws_json_1_1(
                 data["WorkspaceRequest"]
             )
         )
@@ -40,13 +40,13 @@ def deserialize_aws_json_1_1(data: dict) -> FailedCreateWorkspaceRequest:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FailedCreateWorkspaceRequest:
+def _deserialize_cbor(data: dict) -> FailedCreateWorkspaceRequest:
     out: FailedCreateWorkspaceRequest = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceRequest") is not None:
         import capo_workspaces.types.workspace_request
 
         out["workspace_request"] = (
-            capo_workspaces.types.workspace_request.deserialize_cbor(
+            capo_workspaces.types.workspace_request._deserialize_cbor(
                 data["WorkspaceRequest"]
             )
         )

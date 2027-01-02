@@ -19,7 +19,7 @@ class DiskMap(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiskMap) -> dict:
+def _serialize_aws_json_1_1(value: DiskMap) -> dict:
     out: dict = {}
     if "original_disk_path" in value:
         out["originalDiskPath"] = value["original_disk_path"]

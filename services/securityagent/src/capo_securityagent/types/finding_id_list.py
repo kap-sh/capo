@@ -6,9 +6,9 @@ FindingIdList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingIdList) -> list:
+def _serialize_json(value: FindingIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> FindingIdList:
+def _deserialize_json(data: list) -> FindingIdList:
     return [item for item in data if item is not None]

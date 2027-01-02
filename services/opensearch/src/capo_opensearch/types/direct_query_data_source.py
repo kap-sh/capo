@@ -37,7 +37,7 @@ class DirectQueryDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DirectQueryDataSource:
+def _deserialize_json(data: dict) -> DirectQueryDataSource:
     out: DirectQueryDataSource = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceName") is not None:
         out["data_source_name"] = data["DataSourceName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DirectQueryDataSource:
         import capo_opensearch.types.direct_query_data_source_type
 
         out["data_source_type"] = (
-            capo_opensearch.types.direct_query_data_source_type.deserialize_json(
+            capo_opensearch.types.direct_query_data_source_type._deserialize_json(
                 data["DataSourceType"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DirectQueryDataSource:
         import capo_opensearch.types.direct_query_open_search_arn_list
 
         out["open_search_arns"] = (
-            capo_opensearch.types.direct_query_open_search_arn_list.deserialize_json(
+            capo_opensearch.types.direct_query_open_search_arn_list._deserialize_json(
                 data["OpenSearchArns"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DirectQueryDataSource:
     if data.get("TagList") is not None:
         import capo_opensearch.types.tag_list
 
-        out["tag_list"] = capo_opensearch.types.tag_list.deserialize_json(
+        out["tag_list"] = capo_opensearch.types.tag_list._deserialize_json(
             data["TagList"]
         )
     return out

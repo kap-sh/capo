@@ -38,7 +38,7 @@ class ResourceShareAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceShareAssociation:
+def _deserialize_json(data: dict) -> ResourceShareAssociation:
     out: ResourceShareAssociation = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareArn") is not None:
         out["resource_share_arn"] = data["resourceShareArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ResourceShareAssociation:
         import capo_ram.types.resource_share_association_type
 
         out["association_type"] = (
-            capo_ram.types.resource_share_association_type.deserialize_json(
+            capo_ram.types.resource_share_association_type._deserialize_json(
                 data["associationType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ResourceShareAssociation:
         import capo_ram.types.resource_share_association_status
 
         out["status"] = (
-            capo_ram.types.resource_share_association_status.deserialize_json(
+            capo_ram.types.resource_share_association_status._deserialize_json(
                 data["status"]
             )
         )
@@ -67,13 +67,13 @@ def deserialize_json(data: dict) -> ResourceShareAssociation:
     if data.get("creationTime") is not None:
         import capo_ram.types.date_time
 
-        out["creation_time"] = capo_ram.types.date_time.deserialize_json(
+        out["creation_time"] = capo_ram.types.date_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_ram.types.date_time
 
-        out["last_updated_time"] = capo_ram.types.date_time.deserialize_json(
+        out["last_updated_time"] = capo_ram.types.date_time._deserialize_json(
             data["lastUpdatedTime"]
         )
     if data.get("external") is not None:

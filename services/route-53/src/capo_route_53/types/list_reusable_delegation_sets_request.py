@@ -18,7 +18,7 @@ class ListReusableDelegationSetsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ListReusableDelegationSetsRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

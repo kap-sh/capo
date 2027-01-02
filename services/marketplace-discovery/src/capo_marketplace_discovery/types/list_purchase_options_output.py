@@ -19,13 +19,13 @@ class ListPurchaseOptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPurchaseOptionsOutput:
+def _deserialize_json(data: dict) -> ListPurchaseOptionsOutput:
     out: ListPurchaseOptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("purchaseOptions") is not None:
         import capo_marketplace_discovery.types.purchase_option_summary_list
 
         out["purchase_options"] = (
-            capo_marketplace_discovery.types.purchase_option_summary_list.deserialize_json(
+            capo_marketplace_discovery.types.purchase_option_summary_list._deserialize_json(
                 data["purchaseOptions"]
             )
         )

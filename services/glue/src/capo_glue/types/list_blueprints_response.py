@@ -17,12 +17,12 @@ class ListBlueprintsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListBlueprintsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListBlueprintsResponse:
     out: ListBlueprintsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:
         import capo_glue.types.blueprint_names
 
-        out["blueprints"] = capo_glue.types.blueprint_names.deserialize_aws_json_1_1(
+        out["blueprints"] = capo_glue.types.blueprint_names._deserialize_aws_json_1_1(
             data["Blueprints"]
         )
     if data.get("NextToken") is not None:

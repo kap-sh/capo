@@ -20,6 +20,6 @@ class GetHostedConfigurationVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHostedConfigurationVersionRequest) -> dict:
+def _serialize_json(value: GetHostedConfigurationVersionRequest) -> dict:
     out: dict = {}
     return out

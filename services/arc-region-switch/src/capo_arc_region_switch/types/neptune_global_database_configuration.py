@@ -36,7 +36,7 @@ class NeptuneGlobalDatabaseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NeptuneGlobalDatabaseConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: NeptuneGlobalDatabaseConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: NeptuneGlobalDatabaseConfiguration) -> dict:
     import capo_arc_region_switch.types.neptune_default_behavior
 
     out["behavior"] = (
-        capo_arc_region_switch.types.neptune_default_behavior.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.neptune_default_behavior._serialize_aws_json_1_0(
             value.get("behavior", "switchoverOnly")
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: NeptuneGlobalDatabaseConfiguration) -> dict:
         import capo_arc_region_switch.types.neptune_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.neptune_ungraceful._serialize_aws_json_1_0(
                 value["ungraceful"]
             )
         )
@@ -62,14 +62,14 @@ def serialize_aws_json_1_0(value: NeptuneGlobalDatabaseConfiguration) -> dict:
     import capo_arc_region_switch.types.region_neptune_cluster_arn_map
 
     out["regionDatabaseClusterArns"] = (
-        capo_arc_region_switch.types.region_neptune_cluster_arn_map.serialize_aws_json_1_0(
+        capo_arc_region_switch.types.region_neptune_cluster_arn_map._serialize_aws_json_1_0(
             value["region_database_cluster_arns"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NeptuneGlobalDatabaseConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> NeptuneGlobalDatabaseConfiguration:
     out: NeptuneGlobalDatabaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> NeptuneGlobalDatabaseConfiguration:
         import capo_arc_region_switch.types.neptune_default_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.neptune_default_behavior.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.neptune_default_behavior._deserialize_aws_json_1_0(
                 data["behavior"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> NeptuneGlobalDatabaseConfiguration:
         import capo_arc_region_switch.types.neptune_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.neptune_ungraceful._deserialize_aws_json_1_0(
                 data["ungraceful"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_0(data: dict) -> NeptuneGlobalDatabaseConfiguration:
         import capo_arc_region_switch.types.region_neptune_cluster_arn_map
 
         out["region_database_cluster_arns"] = (
-            capo_arc_region_switch.types.region_neptune_cluster_arn_map.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.region_neptune_cluster_arn_map._deserialize_aws_json_1_0(
                 data["regionDatabaseClusterArns"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> NeptuneGlobalDatabaseConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NeptuneGlobalDatabaseConfiguration) -> dict:
+def _serialize_cbor(value: NeptuneGlobalDatabaseConfiguration) -> dict:
     out: dict = {}
     out["timeoutMinutes"] = value.get("timeout_minutes", 60)
     if "cross_account_role" in value:
@@ -125,7 +125,7 @@ def serialize_cbor(value: NeptuneGlobalDatabaseConfiguration) -> dict:
     import capo_arc_region_switch.types.neptune_default_behavior
 
     out["behavior"] = (
-        capo_arc_region_switch.types.neptune_default_behavior.serialize_cbor(
+        capo_arc_region_switch.types.neptune_default_behavior._serialize_cbor(
             value.get("behavior", "switchoverOnly")
         )
     )
@@ -133,7 +133,7 @@ def serialize_cbor(value: NeptuneGlobalDatabaseConfiguration) -> dict:
         import capo_arc_region_switch.types.neptune_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful.serialize_cbor(
+            capo_arc_region_switch.types.neptune_ungraceful._serialize_cbor(
                 value["ungraceful"]
             )
         )
@@ -141,14 +141,14 @@ def serialize_cbor(value: NeptuneGlobalDatabaseConfiguration) -> dict:
     import capo_arc_region_switch.types.region_neptune_cluster_arn_map
 
     out["regionDatabaseClusterArns"] = (
-        capo_arc_region_switch.types.region_neptune_cluster_arn_map.serialize_cbor(
+        capo_arc_region_switch.types.region_neptune_cluster_arn_map._serialize_cbor(
             value["region_database_cluster_arns"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> NeptuneGlobalDatabaseConfiguration:
+def _deserialize_cbor(data: dict) -> NeptuneGlobalDatabaseConfiguration:
     out: NeptuneGlobalDatabaseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMinutes") is not None:
         out["timeout_minutes"] = data["timeoutMinutes"]
@@ -162,7 +162,7 @@ def deserialize_cbor(data: dict) -> NeptuneGlobalDatabaseConfiguration:
         import capo_arc_region_switch.types.neptune_default_behavior
 
         out["behavior"] = (
-            capo_arc_region_switch.types.neptune_default_behavior.deserialize_cbor(
+            capo_arc_region_switch.types.neptune_default_behavior._deserialize_cbor(
                 data["behavior"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_cbor(data: dict) -> NeptuneGlobalDatabaseConfiguration:
         import capo_arc_region_switch.types.neptune_ungraceful
 
         out["ungraceful"] = (
-            capo_arc_region_switch.types.neptune_ungraceful.deserialize_cbor(
+            capo_arc_region_switch.types.neptune_ungraceful._deserialize_cbor(
                 data["ungraceful"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_cbor(data: dict) -> NeptuneGlobalDatabaseConfiguration:
         import capo_arc_region_switch.types.region_neptune_cluster_arn_map
 
         out["region_database_cluster_arns"] = (
-            capo_arc_region_switch.types.region_neptune_cluster_arn_map.deserialize_cbor(
+            capo_arc_region_switch.types.region_neptune_cluster_arn_map._deserialize_cbor(
                 data["regionDatabaseClusterArns"]
             )
         )

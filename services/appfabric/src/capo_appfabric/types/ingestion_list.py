@@ -11,12 +11,12 @@ IngestionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IngestionList:
+def _deserialize_json(data: list) -> IngestionList:
     import capo_appfabric.types.ingestion_summary
 
     out: IngestionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appfabric.types.ingestion_summary.deserialize_json(item))
+        out.append(capo_appfabric.types.ingestion_summary._deserialize_json(item))
     return out

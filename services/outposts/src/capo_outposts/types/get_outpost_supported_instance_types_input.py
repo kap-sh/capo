@@ -24,6 +24,6 @@ class GetOutpostSupportedInstanceTypesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOutpostSupportedInstanceTypesInput) -> dict:
+def _serialize_json(value: GetOutpostSupportedInstanceTypesInput) -> dict:
     out: dict = {}
     return out

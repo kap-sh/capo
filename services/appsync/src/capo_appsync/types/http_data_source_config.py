@@ -19,7 +19,7 @@ class HttpDataSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpDataSourceConfig) -> dict:
+def _serialize_json(value: HttpDataSourceConfig) -> dict:
     out: dict = {}
     if "endpoint" in value:
         out["endpoint"] = value["endpoint"]
@@ -27,14 +27,14 @@ def serialize_json(value: HttpDataSourceConfig) -> dict:
         import capo_appsync.types.authorization_config
 
         out["authorizationConfig"] = (
-            capo_appsync.types.authorization_config.serialize_json(
+            capo_appsync.types.authorization_config._serialize_json(
                 value["authorization_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HttpDataSourceConfig:
+def _deserialize_json(data: dict) -> HttpDataSourceConfig:
     out: HttpDataSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> HttpDataSourceConfig:
         import capo_appsync.types.authorization_config
 
         out["authorization_config"] = (
-            capo_appsync.types.authorization_config.deserialize_json(
+            capo_appsync.types.authorization_config._deserialize_json(
                 data["authorizationConfig"]
             )
         )

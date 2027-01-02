@@ -63,7 +63,7 @@ class ResourceConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceConfigurationSummary:
+def _deserialize_json(data: dict) -> ResourceConfigurationSummary:
     out: ResourceConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> ResourceConfigurationSummary:
         import capo_vpc_lattice.types.resource_configuration_type
 
         out["type"] = (
-            capo_vpc_lattice.types.resource_configuration_type.deserialize_json(
+            capo_vpc_lattice.types.resource_configuration_type._deserialize_json(
                 data["type"]
             )
         )
@@ -90,13 +90,13 @@ def deserialize_json(data: dict) -> ResourceConfigurationSummary:
     if data.get("createdAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["created_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["created_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_vpc_lattice.types.timestamp
 
-        out["last_updated_at"] = capo_vpc_lattice.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_vpc_lattice.types.timestamp._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("customDomainName") is not None:

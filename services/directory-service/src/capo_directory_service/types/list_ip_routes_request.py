@@ -20,7 +20,7 @@ class ListIpRoutesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListIpRoutesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListIpRoutesRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "next_token" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ListIpRoutesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListIpRoutesRequest) -> dict:
+def _serialize_cbor(value: ListIpRoutesRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "next_token" in value:

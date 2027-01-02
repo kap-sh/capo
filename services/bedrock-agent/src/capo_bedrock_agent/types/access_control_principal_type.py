@@ -7,5 +7,5 @@ AccessControlPrincipalType: TypeAlias = Literal["USER",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessControlPrincipalType) -> str:
+def _serialize_json(value: AccessControlPrincipalType) -> str:
     return value

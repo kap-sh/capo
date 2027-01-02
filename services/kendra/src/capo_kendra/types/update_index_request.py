@@ -48,7 +48,7 @@ class UpdateIndexRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateIndexRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateIndexRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "name" in value:
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: UpdateIndexRequest) -> dict:
         import capo_kendra.types.document_metadata_configuration_list
 
         out["DocumentMetadataConfigurationUpdates"] = (
-            capo_kendra.types.document_metadata_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.document_metadata_configuration_list._serialize_aws_json_1_1(
                 value["document_metadata_configuration_updates"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: UpdateIndexRequest) -> dict:
         import capo_kendra.types.capacity_units_configuration
 
         out["CapacityUnits"] = (
-            capo_kendra.types.capacity_units_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.capacity_units_configuration._serialize_aws_json_1_1(
                 value["capacity_units"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: UpdateIndexRequest) -> dict:
         import capo_kendra.types.user_token_configuration_list
 
         out["UserTokenConfigurations"] = (
-            capo_kendra.types.user_token_configuration_list.serialize_aws_json_1_1(
+            capo_kendra.types.user_token_configuration_list._serialize_aws_json_1_1(
                 value["user_token_configurations"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: UpdateIndexRequest) -> dict:
         import capo_kendra.types.user_context_policy
 
         out["UserContextPolicy"] = (
-            capo_kendra.types.user_context_policy.serialize_aws_json_1_1(
+            capo_kendra.types.user_context_policy._serialize_aws_json_1_1(
                 value["user_context_policy"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: UpdateIndexRequest) -> dict:
         import capo_kendra.types.user_group_resolution_configuration
 
         out["UserGroupResolutionConfiguration"] = (
-            capo_kendra.types.user_group_resolution_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.user_group_resolution_configuration._serialize_aws_json_1_1(
                 value["user_group_resolution_configuration"]
             )
         )

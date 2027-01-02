@@ -33,7 +33,7 @@ class DescribeAccessPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
+def _deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
     out: DescribeAccessPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPolicyId") is not None:
         out["access_policy_id"] = data["accessPolicyId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
         import capo_iotsitewise.types.identity
 
         out["access_policy_identity"] = (
-            capo_iotsitewise.types.identity.deserialize_json(
+            capo_iotsitewise.types.identity._deserialize_json(
                 data["accessPolicyIdentity"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
         import capo_iotsitewise.types.resource
 
         out["access_policy_resource"] = (
-            capo_iotsitewise.types.resource.deserialize_json(
+            capo_iotsitewise.types.resource._deserialize_json(
                 data["accessPolicyResource"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
         import capo_iotsitewise.types.permission
 
         out["access_policy_permission"] = (
-            capo_iotsitewise.types.permission.deserialize_json(
+            capo_iotsitewise.types.permission._deserialize_json(
                 data["accessPolicyPermission"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
         import capo_iotsitewise.types.timestamp
 
         out["access_policy_creation_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["accessPolicyCreationDate"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> DescribeAccessPolicyResponse:
         import capo_iotsitewise.types.timestamp
 
         out["access_policy_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["accessPolicyLastUpdateDate"]
             )
         )

@@ -21,14 +21,14 @@ class ScheduleConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleConfig) -> dict:
+def _serialize_json(value: ScheduleConfig) -> dict:
     out: dict = {}
     out["ScheduleExpression"] = value["schedule_expression"]
     out["DurationInSeconds"] = value["duration_in_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> ScheduleConfig:
+def _deserialize_json(data: dict) -> ScheduleConfig:
     out: ScheduleConfig = {}  # type: ignore[typeddict-item]
     if data.get("ScheduleExpression") is not None:
         out["schedule_expression"] = data["ScheduleExpression"]

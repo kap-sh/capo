@@ -33,7 +33,7 @@ class UpdateLakehouseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLakehouseConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLakehouseConfigurationRequest) -> dict:
     out: dict = {}
     out["namespaceName"] = value["namespace_name"]
     if "lakehouse_registration" in value:

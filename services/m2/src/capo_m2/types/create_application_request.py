@@ -34,7 +34,7 @@ class CreateApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateApplicationRequest) -> dict:
+def _serialize_json(value: CreateApplicationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -42,11 +42,11 @@ def serialize_json(value: CreateApplicationRequest) -> dict:
     out["engineType"] = value["engine_type"]
     import capo_m2.types.definition
 
-    out["definition"] = capo_m2.types.definition.serialize_json(value["definition"])
+    out["definition"] = capo_m2.types.definition._serialize_json(value["definition"])
     if "tags" in value:
         import capo_m2.types.tag_map
 
-        out["tags"] = capo_m2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_m2.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "kms_key_id" in value:

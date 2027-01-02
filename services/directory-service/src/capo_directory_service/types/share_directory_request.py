@@ -23,7 +23,7 @@ class ShareDirectoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ShareDirectoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: ShareDirectoryRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "share_notes" in value:
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: ShareDirectoryRequest) -> dict:
     import capo_directory_service.types.share_target
 
     out["ShareTarget"] = (
-        capo_directory_service.types.share_target.serialize_aws_json_1_1(
+        capo_directory_service.types.share_target._serialize_aws_json_1_1(
             value["share_target"]
         )
     )
     import capo_directory_service.types.share_method
 
     out["ShareMethod"] = (
-        capo_directory_service.types.share_method.serialize_aws_json_1_1(
+        capo_directory_service.types.share_method._serialize_aws_json_1_1(
             value["share_method"]
         )
     )
@@ -46,25 +46,25 @@ def serialize_aws_json_1_1(value: ShareDirectoryRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ShareDirectoryRequest) -> dict:
+def _serialize_cbor(value: ShareDirectoryRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     if "share_notes" in value:
         out["ShareNotes"] = value["share_notes"]
     import capo_directory_service.types.share_target
 
-    out["ShareTarget"] = capo_directory_service.types.share_target.serialize_cbor(
+    out["ShareTarget"] = capo_directory_service.types.share_target._serialize_cbor(
         value["share_target"]
     )
     import capo_directory_service.types.share_method
 
-    out["ShareMethod"] = capo_directory_service.types.share_method.serialize_cbor(
+    out["ShareMethod"] = capo_directory_service.types.share_method._serialize_cbor(
         value["share_method"]
     )
     return out
 
 
-def redact_sensitive(value: ShareDirectoryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ShareDirectoryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "share_notes" in value:
         out["share_notes"] = "*** Sensitive Data Redacted ***"

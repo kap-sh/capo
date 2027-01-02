@@ -11,7 +11,7 @@ BotVersionReplicaSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BotVersionReplicaSummaryList:
+def _deserialize_json(data: list) -> BotVersionReplicaSummaryList:
     import capo_lex_models_v2.types.bot_version_replica_summary
 
     out: BotVersionReplicaSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BotVersionReplicaSummaryList:
         if item is None:
             continue
         out.append(
-            capo_lex_models_v2.types.bot_version_replica_summary.deserialize_json(item)
+            capo_lex_models_v2.types.bot_version_replica_summary._deserialize_json(item)
         )
     return out

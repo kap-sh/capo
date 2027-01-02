@@ -9,9 +9,9 @@ SourceFields: TypeAlias = list["capo_appflow.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceFields) -> list:
+def _serialize_json(value: SourceFields) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SourceFields:
+def _deserialize_json(data: list) -> SourceFields:
     return [item for item in data if item is not None]

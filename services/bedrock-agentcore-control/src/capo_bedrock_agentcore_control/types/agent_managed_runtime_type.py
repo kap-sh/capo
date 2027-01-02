@@ -13,9 +13,9 @@ AgentManagedRuntimeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentManagedRuntimeType) -> str:
+def _serialize_json(value: AgentManagedRuntimeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentManagedRuntimeType:
+def _deserialize_json(data: str) -> AgentManagedRuntimeType:
     return cast(AgentManagedRuntimeType, data)

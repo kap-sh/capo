@@ -11,15 +11,15 @@ class ContinuationEvent(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ContinuationEvent:
+def _deserialize_xml(el: Element) -> ContinuationEvent:
     out: ContinuationEvent = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_xml(message: Message) -> ContinuationEvent:
+def _deserialize_event_xml(message: Message) -> ContinuationEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ContinuationEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_xml(fromstring(payload))
+        out = _deserialize_xml(fromstring(payload))
     return out

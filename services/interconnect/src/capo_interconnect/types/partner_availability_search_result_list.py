@@ -11,7 +11,7 @@ PartnerAvailabilitySearchResultList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PartnerAvailabilitySearchResultList:
+def _deserialize_aws_json_1_0(data: list) -> PartnerAvailabilitySearchResultList:
     import capo_interconnect.types.partner_availability_search_result
 
     out: PartnerAvailabilitySearchResultList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> PartnerAvailabilitySearchResultList:
         if item is None:
             continue
         out.append(
-            capo_interconnect.types.partner_availability_search_result.deserialize_aws_json_1_0(
+            capo_interconnect.types.partner_availability_search_result._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> PartnerAvailabilitySearchResultList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PartnerAvailabilitySearchResultList:
+def _deserialize_cbor(data: list) -> PartnerAvailabilitySearchResultList:
     import capo_interconnect.types.partner_availability_search_result
 
     out: PartnerAvailabilitySearchResultList = []
@@ -35,18 +35,18 @@ def deserialize_cbor(data: list) -> PartnerAvailabilitySearchResultList:
         if item is None:
             continue
         out.append(
-            capo_interconnect.types.partner_availability_search_result.deserialize_cbor(
+            capo_interconnect.types.partner_availability_search_result._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: PartnerAvailabilitySearchResultList) -> list[Any]:
+def _redact_sensitive(value: PartnerAvailabilitySearchResultList) -> list[Any]:
     import capo_interconnect.types.partner_availability_search_result
 
     return [
-        capo_interconnect.types.partner_availability_search_result.redact_sensitive(
+        capo_interconnect.types.partner_availability_search_result._redact_sensitive(
             item
         )
         for item in value

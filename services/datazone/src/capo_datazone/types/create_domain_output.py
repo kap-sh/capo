@@ -45,7 +45,7 @@ class CreateDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDomainOutput:
+def _deserialize_json(data: dict) -> CreateDomainOutput:
     out: CreateDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CreateDomainOutput:
     if data.get("singleSignOn") is not None:
         import capo_datazone.types.single_sign_on
 
-        out["single_sign_on"] = capo_datazone.types.single_sign_on.deserialize_json(
+        out["single_sign_on"] = capo_datazone.types.single_sign_on._deserialize_json(
             data["singleSignOn"]
         )
     if data.get("domainExecutionRole") is not None:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> CreateDomainOutput:
     if data.get("status") is not None:
         import capo_datazone.types.domain_status
 
-        out["status"] = capo_datazone.types.domain_status.deserialize_json(
+        out["status"] = capo_datazone.types.domain_status._deserialize_json(
             data["status"]
         )
     if data.get("portalUrl") is not None:
@@ -80,11 +80,11 @@ def deserialize_json(data: dict) -> CreateDomainOutput:
     if data.get("tags") is not None:
         import capo_datazone.types.tags
 
-        out["tags"] = capo_datazone.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_datazone.types.tags._deserialize_json(data["tags"])
     if data.get("domainVersion") is not None:
         import capo_datazone.types.domain_version
 
-        out["domain_version"] = capo_datazone.types.domain_version.deserialize_json(
+        out["domain_version"] = capo_datazone.types.domain_version._deserialize_json(
             data["domainVersion"]
         )
     if data.get("serviceRole") is not None:

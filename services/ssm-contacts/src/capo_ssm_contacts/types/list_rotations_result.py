@@ -17,14 +17,14 @@ class ListRotationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRotationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListRotationsResult:
     out: ListRotationsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("Rotations") is not None:
         import capo_ssm_contacts.types.rotations
 
-        out["rotations"] = capo_ssm_contacts.types.rotations.deserialize_aws_json_1_1(
+        out["rotations"] = capo_ssm_contacts.types.rotations._deserialize_aws_json_1_1(
             data["Rotations"]
         )
     else:

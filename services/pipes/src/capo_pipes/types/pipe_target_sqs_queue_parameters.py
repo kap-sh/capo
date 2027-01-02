@@ -19,7 +19,7 @@ class PipeTargetSqsQueueParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetSqsQueueParameters) -> dict:
+def _serialize_json(value: PipeTargetSqsQueueParameters) -> dict:
     out: dict = {}
     if "message_group_id" in value:
         out["MessageGroupId"] = value["message_group_id"]
@@ -28,7 +28,7 @@ def serialize_json(value: PipeTargetSqsQueueParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetSqsQueueParameters:
+def _deserialize_json(data: dict) -> PipeTargetSqsQueueParameters:
     out: PipeTargetSqsQueueParameters = {}  # type: ignore[typeddict-item]
     if data.get("MessageGroupId") is not None:
         out["message_group_id"] = data["MessageGroupId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> PipeTargetSqsQueueParameters:
     return out
 
 
-def redact_sensitive(value: PipeTargetSqsQueueParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetSqsQueueParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_group_id" in value:
         out["message_group_id"] = "*** Sensitive Data Redacted ***"

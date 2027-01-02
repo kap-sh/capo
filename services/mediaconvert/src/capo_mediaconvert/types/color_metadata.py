@@ -10,9 +10,9 @@ ColorMetadata: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorMetadata) -> str:
+def _serialize_json(value: ColorMetadata) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ColorMetadata:
+def _deserialize_json(data: str) -> ColorMetadata:
     return cast(ColorMetadata, data)

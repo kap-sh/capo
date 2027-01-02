@@ -37,35 +37,37 @@ class NodePropertyOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodePropertyOverride) -> dict:
+def _serialize_json(value: NodePropertyOverride) -> dict:
     out: dict = {}
     if "target_nodes" in value:
         out["targetNodes"] = value["target_nodes"]
     if "container_overrides" in value:
         import capo_batch.types.container_overrides
 
-        out["containerOverrides"] = capo_batch.types.container_overrides.serialize_json(
-            value["container_overrides"]
+        out["containerOverrides"] = (
+            capo_batch.types.container_overrides._serialize_json(
+                value["container_overrides"]
+            )
         )
     if "ecs_properties_override" in value:
         import capo_batch.types.ecs_properties_override
 
         out["ecsPropertiesOverride"] = (
-            capo_batch.types.ecs_properties_override.serialize_json(
+            capo_batch.types.ecs_properties_override._serialize_json(
                 value["ecs_properties_override"]
             )
         )
     if "instance_types" in value:
         import capo_batch.types.string_list
 
-        out["instanceTypes"] = capo_batch.types.string_list.serialize_json(
+        out["instanceTypes"] = capo_batch.types.string_list._serialize_json(
             value["instance_types"]
         )
     if "eks_properties_override" in value:
         import capo_batch.types.eks_properties_override
 
         out["eksPropertiesOverride"] = (
-            capo_batch.types.eks_properties_override.serialize_json(
+            capo_batch.types.eks_properties_override._serialize_json(
                 value["eks_properties_override"]
             )
         )
@@ -73,7 +75,7 @@ def serialize_json(value: NodePropertyOverride) -> dict:
         import capo_batch.types.consumable_resource_properties
 
         out["consumableResourcePropertiesOverride"] = (
-            capo_batch.types.consumable_resource_properties.serialize_json(
+            capo_batch.types.consumable_resource_properties._serialize_json(
                 value["consumable_resource_properties_override"]
             )
         )

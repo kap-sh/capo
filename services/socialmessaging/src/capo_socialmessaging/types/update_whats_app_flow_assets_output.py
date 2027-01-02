@@ -16,13 +16,13 @@ class UpdateWhatsAppFlowAssetsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWhatsAppFlowAssetsOutput:
+def _deserialize_json(data: dict) -> UpdateWhatsAppFlowAssetsOutput:
     out: UpdateWhatsAppFlowAssetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("validationErrors") is not None:
         import capo_socialmessaging.types.validation_error_list
 
         out["validation_errors"] = (
-            capo_socialmessaging.types.validation_error_list.deserialize_json(
+            capo_socialmessaging.types.validation_error_list._deserialize_json(
                 data["validationErrors"]
             )
         )

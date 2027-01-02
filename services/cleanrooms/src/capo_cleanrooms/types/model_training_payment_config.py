@@ -9,13 +9,13 @@ class ModelTrainingPaymentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelTrainingPaymentConfig) -> dict:
+def _serialize_json(value: ModelTrainingPaymentConfig) -> dict:
     out: dict = {}
     out["isResponsible"] = value["is_responsible"]
     return out
 
 
-def deserialize_json(data: dict) -> ModelTrainingPaymentConfig:
+def _deserialize_json(data: dict) -> ModelTrainingPaymentConfig:
     out: ModelTrainingPaymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("isResponsible") is not None:
         out["is_responsible"] = data["isResponsible"]

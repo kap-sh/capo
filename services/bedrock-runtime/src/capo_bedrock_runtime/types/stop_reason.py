@@ -16,5 +16,5 @@ StopReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StopReason:
+def _deserialize_json(data: str) -> StopReason:
     return cast(StopReason, data)

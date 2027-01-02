@@ -17,12 +17,12 @@ class StartIntegrationAuthorizationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartIntegrationAuthorizationInput) -> dict:
+def _serialize_json(value: StartIntegrationAuthorizationInput) -> dict:
     out: dict = {}
     import capo_continuum.types.integration_authorization_provider_type
 
     out["providerType"] = (
-        capo_continuum.types.integration_authorization_provider_type.serialize_json(
+        capo_continuum.types.integration_authorization_provider_type._serialize_json(
             value["provider_type"]
         )
     )

@@ -21,14 +21,14 @@ class AwsLambdaTransformation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AwsLambdaTransformation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: AwsLambdaTransformation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "FunctionArn").text = str(value["function_arn"])
     if "function_payload" in value:
         SubElement(el, "FunctionPayload").text = str(value["function_payload"])
 
 
-def deserialize_xml(el: Element) -> AwsLambdaTransformation:
+def _deserialize_xml(el: Element) -> AwsLambdaTransformation:
     out: AwsLambdaTransformation = {}  # type: ignore[typeddict-item]
     child_function_arn = el.find("FunctionArn")
     if child_function_arn is not None:

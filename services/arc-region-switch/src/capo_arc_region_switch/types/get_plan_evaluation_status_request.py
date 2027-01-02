@@ -20,7 +20,7 @@ class GetPlanEvaluationStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPlanEvaluationStatusRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetPlanEvaluationStatusRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     if "max_results" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: GetPlanEvaluationStatusRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetPlanEvaluationStatusRequest) -> dict:
+def _serialize_cbor(value: GetPlanEvaluationStatusRequest) -> dict:
     out: dict = {}
     out["planArn"] = value["plan_arn"]
     if "max_results" in value:

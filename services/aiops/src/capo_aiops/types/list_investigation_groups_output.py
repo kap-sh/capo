@@ -21,7 +21,7 @@ class ListInvestigationGroupsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInvestigationGroupsOutput:
+def _deserialize_json(data: dict) -> ListInvestigationGroupsOutput:
     out: ListInvestigationGroupsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,14 +29,14 @@ def deserialize_json(data: dict) -> ListInvestigationGroupsOutput:
         import capo_aiops.types.investigation_groups
 
         out["investigation_groups"] = (
-            capo_aiops.types.investigation_groups.deserialize_json(
+            capo_aiops.types.investigation_groups._deserialize_json(
                 data["investigationGroups"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ListInvestigationGroupsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListInvestigationGroupsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

@@ -15,9 +15,9 @@ ExecutionStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> ExecutionStatus:
+def _from_query_text(text: str) -> ExecutionStatus:
     return cast(ExecutionStatus, text)
 
 
-def deserialize_query(el: Element) -> ExecutionStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ExecutionStatus:
+    return _from_query_text(el.text or "")

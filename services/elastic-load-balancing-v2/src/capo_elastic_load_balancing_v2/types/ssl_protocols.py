@@ -13,14 +13,14 @@ SslProtocols: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SslProtocols:
+def _deserialize_query(el: Element) -> SslProtocols:
     out: SslProtocols = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SslProtocols:
+def _deserialize_query_flat(parent: Element, tag: str) -> SslProtocols:
     out: SslProtocols = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

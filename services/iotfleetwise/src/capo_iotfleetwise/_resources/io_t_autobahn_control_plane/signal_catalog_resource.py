@@ -95,7 +95,7 @@ class SignalCatalogResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSignalCatalog")
         )
         input_: capo_iotfleetwise.types.create_signal_catalog_request.CreateSignalCatalogRequest = {
@@ -150,7 +150,7 @@ class SignalCatalogResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSignalCatalog")
         )
         input_: capo_iotfleetwise.types.get_signal_catalog_request.GetSignalCatalogRequest = {
@@ -213,7 +213,7 @@ class SignalCatalogResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSignalCatalog")
         )
         input_: capo_iotfleetwise.types.update_signal_catalog_request.UpdateSignalCatalogRequest = {
@@ -270,7 +270,7 @@ class SignalCatalogResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSignalCatalog")
         )
         input_: capo_iotfleetwise.types.delete_signal_catalog_request.DeleteSignalCatalogRequest = {
@@ -320,7 +320,7 @@ class SignalCatalogResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSignalCatalogs")
         )
         input_: capo_iotfleetwise.types.list_signal_catalogs_request.ListSignalCatalogsRequest = {}
@@ -380,7 +380,7 @@ class SignalCatalogResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportSignalCatalog")
         )
         input_: capo_iotfleetwise.types.import_signal_catalog_request.ImportSignalCatalogRequest = {
@@ -444,7 +444,7 @@ class SignalCatalogResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSignalCatalogNodes")
         )
         input_: capo_iotfleetwise.types.list_signal_catalog_nodes_request.ListSignalCatalogNodesRequest = {
@@ -514,7 +514,7 @@ class AsyncSignalCatalogResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSignalCatalog")
         )
         input_: capo_iotfleetwise.types.create_signal_catalog_request.CreateSignalCatalogRequest = {
@@ -570,7 +570,7 @@ class AsyncSignalCatalogResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSignalCatalog")
         )
         input_: capo_iotfleetwise.types.get_signal_catalog_request.GetSignalCatalogRequest = {
@@ -634,7 +634,7 @@ class AsyncSignalCatalogResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSignalCatalog")
         )
         input_: capo_iotfleetwise.types.update_signal_catalog_request.UpdateSignalCatalogRequest = {
@@ -692,7 +692,7 @@ class AsyncSignalCatalogResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSignalCatalog")
         )
         input_: capo_iotfleetwise.types.delete_signal_catalog_request.DeleteSignalCatalogRequest = {
@@ -743,7 +743,7 @@ class AsyncSignalCatalogResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSignalCatalogs")
         )
         input_: capo_iotfleetwise.types.list_signal_catalogs_request.ListSignalCatalogsRequest = {}
@@ -804,7 +804,7 @@ class AsyncSignalCatalogResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ImportSignalCatalog")
         )
         input_: capo_iotfleetwise.types.import_signal_catalog_request.ImportSignalCatalogRequest = {
@@ -869,7 +869,7 @@ class AsyncSignalCatalogResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSignalCatalogNodes")
         )
         input_: capo_iotfleetwise.types.list_signal_catalog_nodes_request.ListSignalCatalogNodesRequest = {

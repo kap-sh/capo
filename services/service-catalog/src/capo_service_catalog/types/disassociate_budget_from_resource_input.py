@@ -17,7 +17,7 @@ class DisassociateBudgetFromResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateBudgetFromResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateBudgetFromResourceInput) -> dict:
     out: dict = {}
     out["BudgetName"] = value["budget_name"]
     out["ResourceId"] = value["resource_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: DisassociateBudgetFromResourceInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateBudgetFromResourceInput) -> dict:
+def _serialize_cbor(value: DisassociateBudgetFromResourceInput) -> dict:
     out: dict = {}
     out["BudgetName"] = value["budget_name"]
     out["ResourceId"] = value["resource_id"]

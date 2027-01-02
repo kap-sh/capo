@@ -20,7 +20,7 @@ class CreateImportTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateImportTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateImportTaskRequest) -> dict:
     out: dict = {}
     out["importSourceArn"] = value["import_source_arn"]
     out["importRoleArn"] = value["import_role_arn"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CreateImportTaskRequest) -> dict:
         import capo_cloudwatch_logs.types.import_filter
 
         out["importFilter"] = (
-            capo_cloudwatch_logs.types.import_filter.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.import_filter._serialize_aws_json_1_1(
                 value["import_filter"]
             )
         )

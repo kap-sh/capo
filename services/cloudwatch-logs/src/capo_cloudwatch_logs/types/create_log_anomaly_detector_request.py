@@ -40,12 +40,12 @@ class CreateLogAnomalyDetectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLogAnomalyDetectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLogAnomalyDetectorRequest) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.log_group_arn_list
 
     out["logGroupArnList"] = (
-        capo_cloudwatch_logs.types.log_group_arn_list.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.log_group_arn_list._serialize_aws_json_1_1(
             value["log_group_arn_list"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CreateLogAnomalyDetectorRequest) -> dict:
         import capo_cloudwatch_logs.types.evaluation_frequency
 
         out["evaluationFrequency"] = (
-            capo_cloudwatch_logs.types.evaluation_frequency.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.evaluation_frequency._serialize_aws_json_1_1(
                 value["evaluation_frequency"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateLogAnomalyDetectorRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

@@ -9,5 +9,5 @@ RevocationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevocationMode) -> str:
+def _serialize_json(value: RevocationMode) -> str:
     return value

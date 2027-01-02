@@ -21,7 +21,7 @@ class VideoBlackFailoverSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoBlackFailoverSettings) -> dict:
+def _serialize_json(value: VideoBlackFailoverSettings) -> dict:
     out: dict = {}
     if "black_detect_threshold" in value:
         out["blackDetectThreshold"] = (
@@ -38,7 +38,7 @@ def serialize_json(value: VideoBlackFailoverSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoBlackFailoverSettings:
+def _deserialize_json(data: dict) -> VideoBlackFailoverSettings:
     out: VideoBlackFailoverSettings = {}  # type: ignore[typeddict-item]
     if data.get("blackDetectThreshold") is not None:
         out["black_detect_threshold"] = float(data["blackDetectThreshold"])

@@ -9,12 +9,12 @@ SizeConstraints: TypeAlias = list["capo_waf.types.size_constraint.SizeConstraint
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SizeConstraints:
+def _deserialize_aws_json_1_1(data: list) -> SizeConstraints:
     import capo_waf.types.size_constraint
 
     out: SizeConstraints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_waf.types.size_constraint.deserialize_aws_json_1_1(item))
+        out.append(capo_waf.types.size_constraint._deserialize_aws_json_1_1(item))
     return out

@@ -13,21 +13,21 @@ LogTypesMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: LogTypesMap) -> dict:
+def _serialize_json(input_to_serialize: LogTypesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_athena.types.log_type_values_list
 
-        out[key] = capo_athena.types.log_type_values_list.serialize_json(value)
+        out[key] = capo_athena.types.log_type_values_list._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> LogTypesMap:
+def _deserialize_json(data: dict) -> LogTypesMap:
     out: LogTypesMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_athena.types.log_type_values_list
 
-        out[key] = capo_athena.types.log_type_values_list.deserialize_json(value)
+        out[key] = capo_athena.types.log_type_values_list._deserialize_json(value)
     return out

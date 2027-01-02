@@ -17,12 +17,12 @@ class AssociateSourceToS3TableIntegrationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateSourceToS3TableIntegrationRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateSourceToS3TableIntegrationRequest) -> dict:
     out: dict = {}
     out["integrationArn"] = value["integration_arn"]
     import capo_cloudwatch_logs.types.data_source
 
-    out["dataSource"] = capo_cloudwatch_logs.types.data_source.serialize_aws_json_1_1(
+    out["dataSource"] = capo_cloudwatch_logs.types.data_source._serialize_aws_json_1_1(
         value["data_source"]
     )
     return out

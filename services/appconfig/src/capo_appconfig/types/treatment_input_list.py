@@ -11,10 +11,10 @@ TreatmentInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreatmentInputList) -> list:
+def _serialize_json(value: TreatmentInputList) -> list:
     import capo_appconfig.types.treatment_input
 
     out: list = []
     for item in value:
-        out.append(capo_appconfig.types.treatment_input.serialize_json(item))
+        out.append(capo_appconfig.types.treatment_input._serialize_json(item))
     return out

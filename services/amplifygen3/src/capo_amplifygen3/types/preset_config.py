@@ -14,22 +14,22 @@ class PresetConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PresetConfig) -> dict:
+def _serialize_json(value: PresetConfig) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.rollout_preset
 
-    out["Preset"] = capo_amplifygen3.types.rollout_preset.serialize_json(
+    out["Preset"] = capo_amplifygen3.types.rollout_preset._serialize_json(
         value["preset"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PresetConfig:
+def _deserialize_json(data: dict) -> PresetConfig:
     out: PresetConfig = {}  # type: ignore[typeddict-item]
     if data.get("Preset") is not None:
         import capo_amplifygen3.types.rollout_preset
 
-        out["preset"] = capo_amplifygen3.types.rollout_preset.deserialize_json(
+        out["preset"] = capo_amplifygen3.types.rollout_preset._deserialize_json(
             data["Preset"]
         )
     else:

@@ -19,26 +19,26 @@ class GetGroupIdRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetGroupIdRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetGroupIdRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     import capo_identitystore.types.alternate_identifier
 
     out["AlternateIdentifier"] = (
-        capo_identitystore.types.alternate_identifier.serialize_aws_json_1_1(
+        capo_identitystore.types.alternate_identifier._serialize_aws_json_1_1(
             value["alternate_identifier"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GetGroupIdRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetGroupIdRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alternate_identifier" in value:
         import capo_identitystore.types.alternate_identifier
 
         out["alternate_identifier"] = (
-            capo_identitystore.types.alternate_identifier.redact_sensitive(
+            capo_identitystore.types.alternate_identifier._redact_sensitive(
                 value["alternate_identifier"]
             )
         )

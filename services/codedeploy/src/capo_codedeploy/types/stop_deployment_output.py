@@ -17,12 +17,12 @@ class StopDeploymentOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StopDeploymentOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StopDeploymentOutput:
     out: StopDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codedeploy.types.stop_status
 
-        out["status"] = capo_codedeploy.types.stop_status.deserialize_aws_json_1_1(
+        out["status"] = capo_codedeploy.types.stop_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("statusMessage") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> StopDeploymentOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopDeploymentOutput:
+def _deserialize_cbor(data: dict) -> StopDeploymentOutput:
     out: StopDeploymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_codedeploy.types.stop_status
 
-        out["status"] = capo_codedeploy.types.stop_status.deserialize_cbor(
+        out["status"] = capo_codedeploy.types.stop_status._deserialize_cbor(
             data["status"]
         )
     if data.get("statusMessage") is not None:

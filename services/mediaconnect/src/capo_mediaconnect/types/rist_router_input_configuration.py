@@ -11,14 +11,14 @@ class RistRouterInputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RistRouterInputConfiguration) -> dict:
+def _serialize_json(value: RistRouterInputConfiguration) -> dict:
     out: dict = {}
     out["port"] = value["port"]
     out["recoveryLatencyMilliseconds"] = value["recovery_latency_milliseconds"]
     return out
 
 
-def deserialize_json(data: dict) -> RistRouterInputConfiguration:
+def _deserialize_json(data: dict) -> RistRouterInputConfiguration:
     out: RistRouterInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("port") is not None:
         out["port"] = data["port"]

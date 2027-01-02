@@ -7,9 +7,9 @@ CollectorType: TypeAlias = Literal["AWS_COLLECTOR",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollectorType) -> str:
+def _serialize_json(value: CollectorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CollectorType:
+def _deserialize_json(data: str) -> CollectorType:
     return cast(CollectorType, data)

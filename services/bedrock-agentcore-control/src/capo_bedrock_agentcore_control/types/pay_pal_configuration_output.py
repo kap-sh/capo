@@ -34,7 +34,7 @@ class PayPalConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PayPalConfigurationOutput:
+def _deserialize_json(data: dict) -> PayPalConfigurationOutput:
     out: PayPalConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("clientId") is not None:
         out["client_id"] = data["clientId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> PayPalConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret
 
         out["client_secret_arn"] = (
-            capo_bedrock_agentcore_control.types.secret.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret._deserialize_json(
                 data["clientSecretArn"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> PayPalConfigurationOutput:
         import capo_bedrock_agentcore_control.types.secret_source_type
 
         out["client_secret_source"] = (
-            capo_bedrock_agentcore_control.types.secret_source_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.secret_source_type._deserialize_json(
                 data["clientSecretSource"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PayPalConfigurationOutput:
         import capo_bedrock_agentcore_control.types.pay_pal_environment_type
 
         out["environment"] = (
-            capo_bedrock_agentcore_control.types.pay_pal_environment_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.pay_pal_environment_type._deserialize_json(
                 data["environment"]
             )
         )

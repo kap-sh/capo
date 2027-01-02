@@ -24,13 +24,13 @@ class AgenticRetrieveMemoryRetrieveDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveMemoryRetrieveDetails:
+def _deserialize_json(data: dict) -> AgenticRetrieveMemoryRetrieveDetails:
     out: AgenticRetrieveMemoryRetrieveDetails = {}  # type: ignore[typeddict-item]
     if data.get("inputQuery") is not None:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_message_content
 
         out["input_query"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_message_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_message_content._deserialize_json(
                 data["inputQuery"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveMemoryRetrieveDetails:
     return out
 
 
-def redact_sensitive(value: AgenticRetrieveMemoryRetrieveDetails) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveMemoryRetrieveDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_query" in value:
         out["input_query"] = "*** Sensitive Data Redacted ***"

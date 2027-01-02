@@ -32,7 +32,7 @@ class DescribeScalingPoliciesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeScalingPoliciesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeScalingPoliciesInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DescribeScalingPoliciesInput) -> dict:
         import capo_gamelift.types.scaling_status_type
 
         out["StatusFilter"] = (
-            capo_gamelift.types.scaling_status_type.serialize_aws_json_1_1(
+            capo_gamelift.types.scaling_status_type._serialize_aws_json_1_1(
                 value["status_filter"]
             )
         )
@@ -54,14 +54,14 @@ def serialize_aws_json_1_1(value: DescribeScalingPoliciesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeScalingPoliciesInput) -> dict:
+def _serialize_cbor(value: DescribeScalingPoliciesInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
     if "status_filter" in value:
         import capo_gamelift.types.scaling_status_type
 
-        out["StatusFilter"] = capo_gamelift.types.scaling_status_type.serialize_cbor(
+        out["StatusFilter"] = capo_gamelift.types.scaling_status_type._serialize_cbor(
             value["status_filter"]
         )
     if "limit" in value:

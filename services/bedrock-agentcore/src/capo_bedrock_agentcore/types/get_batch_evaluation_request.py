@@ -16,6 +16,6 @@ class GetBatchEvaluationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBatchEvaluationRequest) -> dict:
+def _serialize_json(value: GetBatchEvaluationRequest) -> dict:
     out: dict = {}
     return out

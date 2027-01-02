@@ -14,6 +14,6 @@ class DeleteApnsVoipChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteApnsVoipChannelRequest) -> dict:
+def _serialize_json(value: DeleteApnsVoipChannelRequest) -> dict:
     out: dict = {}
     return out

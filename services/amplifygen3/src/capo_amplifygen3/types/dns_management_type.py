@@ -10,9 +10,9 @@ DnsManagementType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsManagementType) -> str:
+def _serialize_json(value: DnsManagementType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DnsManagementType:
+def _deserialize_json(data: str) -> DnsManagementType:
     return cast(DnsManagementType, data)

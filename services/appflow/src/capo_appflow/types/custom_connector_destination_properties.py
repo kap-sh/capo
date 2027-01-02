@@ -32,14 +32,14 @@ class CustomConnectorDestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomConnectorDestinationProperties) -> dict:
+def _serialize_json(value: CustomConnectorDestinationProperties) -> dict:
     out: dict = {}
     out["entityName"] = value["entity_name"]
     if "error_handling_config" in value:
         import capo_appflow.types.error_handling_config
 
         out["errorHandlingConfig"] = (
-            capo_appflow.types.error_handling_config.serialize_json(
+            capo_appflow.types.error_handling_config._serialize_json(
                 value["error_handling_config"]
             )
         )
@@ -47,26 +47,26 @@ def serialize_json(value: CustomConnectorDestinationProperties) -> dict:
         import capo_appflow.types.write_operation_type
 
         out["writeOperationType"] = (
-            capo_appflow.types.write_operation_type.serialize_json(
+            capo_appflow.types.write_operation_type._serialize_json(
                 value["write_operation_type"]
             )
         )
     if "id_field_names" in value:
         import capo_appflow.types.id_field_name_list
 
-        out["idFieldNames"] = capo_appflow.types.id_field_name_list.serialize_json(
+        out["idFieldNames"] = capo_appflow.types.id_field_name_list._serialize_json(
             value["id_field_names"]
         )
     if "custom_properties" in value:
         import capo_appflow.types.custom_properties
 
-        out["customProperties"] = capo_appflow.types.custom_properties.serialize_json(
+        out["customProperties"] = capo_appflow.types.custom_properties._serialize_json(
             value["custom_properties"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomConnectorDestinationProperties:
+def _deserialize_json(data: dict) -> CustomConnectorDestinationProperties:
     out: CustomConnectorDestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("entityName") is not None:
         out["entity_name"] = data["entityName"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> CustomConnectorDestinationProperties:
         import capo_appflow.types.error_handling_config
 
         out["error_handling_config"] = (
-            capo_appflow.types.error_handling_config.deserialize_json(
+            capo_appflow.types.error_handling_config._deserialize_json(
                 data["errorHandlingConfig"]
             )
         )
@@ -84,21 +84,21 @@ def deserialize_json(data: dict) -> CustomConnectorDestinationProperties:
         import capo_appflow.types.write_operation_type
 
         out["write_operation_type"] = (
-            capo_appflow.types.write_operation_type.deserialize_json(
+            capo_appflow.types.write_operation_type._deserialize_json(
                 data["writeOperationType"]
             )
         )
     if data.get("idFieldNames") is not None:
         import capo_appflow.types.id_field_name_list
 
-        out["id_field_names"] = capo_appflow.types.id_field_name_list.deserialize_json(
+        out["id_field_names"] = capo_appflow.types.id_field_name_list._deserialize_json(
             data["idFieldNames"]
         )
     if data.get("customProperties") is not None:
         import capo_appflow.types.custom_properties
 
         out["custom_properties"] = (
-            capo_appflow.types.custom_properties.deserialize_json(
+            capo_appflow.types.custom_properties._deserialize_json(
                 data["customProperties"]
             )
         )

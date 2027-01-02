@@ -25,13 +25,13 @@ class GuardrailAutomatedReasoningLogicWarning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailAutomatedReasoningLogicWarning:
+def _deserialize_json(data: dict) -> GuardrailAutomatedReasoningLogicWarning:
     out: GuardrailAutomatedReasoningLogicWarning = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning_type
 
         out["type"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning_type.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_logic_warning_type._deserialize_json(
                 data["type"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningLogicWarning:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["premises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._deserialize_json(
                 data["premises"]
             )
         )
@@ -47,20 +47,20 @@ def deserialize_json(data: dict) -> GuardrailAutomatedReasoningLogicWarning:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["claims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._deserialize_json(
                 data["claims"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailAutomatedReasoningLogicWarning) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailAutomatedReasoningLogicWarning) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "premises" in value:
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["premises"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._redact_sensitive(
                 value["premises"]
             )
         )
@@ -68,7 +68,7 @@ def redact_sensitive(value: GuardrailAutomatedReasoningLogicWarning) -> dict[str
         import capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list
 
         out["claims"] = (
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_statement_list._redact_sensitive(
                 value["claims"]
             )
         )

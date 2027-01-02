@@ -16,13 +16,13 @@ class ClusterInstanceRequirements(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterInstanceRequirements) -> dict:
+def _serialize_aws_json_1_1(value: ClusterInstanceRequirements) -> dict:
     out: dict = {}
     if "instance_types" in value:
         import capo_sagemaker.types.cluster_instance_types
 
         out["InstanceTypes"] = (
-            capo_sagemaker.types.cluster_instance_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_instance_types._serialize_aws_json_1_1(
                 value["instance_types"]
             )
         )

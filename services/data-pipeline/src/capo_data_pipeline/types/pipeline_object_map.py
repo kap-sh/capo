@@ -13,14 +13,14 @@ PipelineObjectMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PipelineObjectMap:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineObjectMap:
     out: PipelineObjectMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_data_pipeline.types.pipeline_object
 
-        out[key] = capo_data_pipeline.types.pipeline_object.deserialize_aws_json_1_1(
+        out[key] = capo_data_pipeline.types.pipeline_object._deserialize_aws_json_1_1(
             value
         )
     return out

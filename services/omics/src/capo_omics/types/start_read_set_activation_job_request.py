@@ -20,14 +20,14 @@ class StartReadSetActivationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartReadSetActivationJobRequest) -> dict:
+def _serialize_json(value: StartReadSetActivationJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_omics.types.start_read_set_activation_job_source_list
 
     out["sources"] = (
-        capo_omics.types.start_read_set_activation_job_source_list.serialize_json(
+        capo_omics.types.start_read_set_activation_job_source_list._serialize_json(
             value["sources"]
         )
     )

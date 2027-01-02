@@ -11,7 +11,7 @@ NotebookExecutionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NotebookExecutionSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> NotebookExecutionSummaryList:
     import capo_emr.types.notebook_execution_summary
 
     out: NotebookExecutionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> NotebookExecutionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_emr.types.notebook_execution_summary.deserialize_aws_json_1_1(item)
+            capo_emr.types.notebook_execution_summary._deserialize_aws_json_1_1(item)
         )
     return out

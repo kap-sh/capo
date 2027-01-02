@@ -19,7 +19,7 @@ IdentitySource: TypeAlias = IdentitySourceIdentityCenterMember | UnknownUnionMem
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentitySource) -> dict:
+def _serialize_json(value: IdentitySource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IdentitySource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: IdentitySource) -> dict:
         import capo_account_access.types.identity_center
 
         return {
-            "identityCenter": capo_account_access.types.identity_center.serialize_json(
+            "identityCenter": capo_account_access.types.identity_center._serialize_json(
                 value["identityCenter"]
             )
         }

@@ -11,20 +11,20 @@ PrimaryNeedsFromAws: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PrimaryNeedsFromAws) -> list:
+def _serialize_aws_json_1_0(value: PrimaryNeedsFromAws) -> list:
     import capo_partnercentral_selling.types.primary_need_from_aws
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.primary_need_from_aws.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.primary_need_from_aws._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> PrimaryNeedsFromAws:
+def _deserialize_aws_json_1_0(data: list) -> PrimaryNeedsFromAws:
     import capo_partnercentral_selling.types.primary_need_from_aws
 
     out: PrimaryNeedsFromAws = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> PrimaryNeedsFromAws:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.primary_need_from_aws.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.primary_need_from_aws._deserialize_aws_json_1_0(
                 item
             )
         )

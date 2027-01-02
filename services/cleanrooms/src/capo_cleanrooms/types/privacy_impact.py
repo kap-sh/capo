@@ -19,12 +19,12 @@ PrivacyImpact: TypeAlias = PrivacyImpactDifferentialPrivacyMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivacyImpact:
+def _deserialize_json(data: dict) -> PrivacyImpact:
     if data.get("differentialPrivacy") is not None:
         import capo_cleanrooms.types.differential_privacy_privacy_impact
 
         return {
-            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_privacy_impact.deserialize_json(
+            "differentialPrivacy": capo_cleanrooms.types.differential_privacy_privacy_impact._deserialize_json(
                 data["differentialPrivacy"]
             )
         }

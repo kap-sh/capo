@@ -22,13 +22,13 @@ class Change(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Change:
+def _deserialize_json(data: dict) -> Change:
     out: Change = {}  # type: ignore[typeddict-item]
     if data.get("specificationType") is not None:
         import capo_cleanrooms.types.change_specification_type
 
         out["specification_type"] = (
-            capo_cleanrooms.types.change_specification_type.deserialize_json(
+            capo_cleanrooms.types.change_specification_type._deserialize_json(
                 data["specificationType"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> Change:
         import capo_cleanrooms.types.change_specification
 
         out["specification"] = (
-            capo_cleanrooms.types.change_specification.deserialize_json(
+            capo_cleanrooms.types.change_specification._deserialize_json(
                 data["specification"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> Change:
     if data.get("types") is not None:
         import capo_cleanrooms.types.change_type_list
 
-        out["types"] = capo_cleanrooms.types.change_type_list.deserialize_json(
+        out["types"] = capo_cleanrooms.types.change_type_list._deserialize_json(
             data["types"]
         )
     else:

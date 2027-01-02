@@ -19,14 +19,16 @@ class GetQuerySuggestionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetQuerySuggestionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetQuerySuggestionsResponse:
     out: GetQuerySuggestionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("QuerySuggestionsId") is not None:
         out["query_suggestions_id"] = data["QuerySuggestionsId"]
     if data.get("Suggestions") is not None:
         import capo_kendra.types.suggestion_list
 
-        out["suggestions"] = capo_kendra.types.suggestion_list.deserialize_aws_json_1_1(
-            data["Suggestions"]
+        out["suggestions"] = (
+            capo_kendra.types.suggestion_list._deserialize_aws_json_1_1(
+                data["Suggestions"]
+            )
         )
     return out

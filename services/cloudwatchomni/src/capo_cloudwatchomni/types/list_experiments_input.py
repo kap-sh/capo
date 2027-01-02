@@ -29,7 +29,7 @@ class ListExperimentsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListExperimentsInput) -> dict:
+def _serialize_cbor(value: ListExperimentsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -39,7 +39,7 @@ def serialize_cbor(value: ListExperimentsInput) -> dict:
         import capo_cloudwatchomni.types.experiment_type
 
         out["experimentType"] = (
-            capo_cloudwatchomni.types.experiment_type.serialize_cbor(
+            capo_cloudwatchomni.types.experiment_type._serialize_cbor(
                 value["experiment_type"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_cbor(value: ListExperimentsInput) -> dict:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["createdAfter"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
                 value["created_after"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_cbor(value: ListExperimentsInput) -> dict:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["createdBefore"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.serialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._serialize_cbor(
                 value["created_before"]
             )
         )

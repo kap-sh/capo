@@ -14,6 +14,6 @@ class DeleteExperimentTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteExperimentTemplateRequest) -> dict:
+def _serialize_json(value: DeleteExperimentTemplateRequest) -> dict:
     out: dict = {}
     return out

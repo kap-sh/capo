@@ -17,12 +17,12 @@ class CreateByteMatchSetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateByteMatchSetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateByteMatchSetResponse:
     out: CreateByteMatchSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("ByteMatchSet") is not None:
         import capo_waf.types.byte_match_set
 
-        out["byte_match_set"] = capo_waf.types.byte_match_set.deserialize_aws_json_1_1(
+        out["byte_match_set"] = capo_waf.types.byte_match_set._deserialize_aws_json_1_1(
             data["ByteMatchSet"]
         )
     if data.get("ChangeToken") is not None:

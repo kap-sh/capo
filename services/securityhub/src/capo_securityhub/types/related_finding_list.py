@@ -11,21 +11,21 @@ RelatedFindingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedFindingList) -> list:
+def _serialize_json(value: RelatedFindingList) -> list:
     import capo_securityhub.types.related_finding
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.related_finding.serialize_json(item))
+        out.append(capo_securityhub.types.related_finding._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RelatedFindingList:
+def _deserialize_json(data: list) -> RelatedFindingList:
     import capo_securityhub.types.related_finding
 
     out: RelatedFindingList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.related_finding.deserialize_json(item))
+        out.append(capo_securityhub.types.related_finding._deserialize_json(item))
     return out

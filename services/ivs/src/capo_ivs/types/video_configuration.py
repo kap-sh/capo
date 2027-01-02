@@ -35,7 +35,7 @@ class VideoConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VideoConfiguration:
+def _deserialize_json(data: dict) -> VideoConfiguration:
     out: VideoConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("avcProfile") is not None:
         out["avc_profile"] = data["avcProfile"]

@@ -32,7 +32,7 @@ class UpdateDomainOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDomainOutput:
+def _deserialize_json(data: dict) -> UpdateDomainOutput:
     out: UpdateDomainOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> UpdateDomainOutput:
     if data.get("singleSignOn") is not None:
         import capo_datazone.types.single_sign_on
 
-        out["single_sign_on"] = capo_datazone.types.single_sign_on.deserialize_json(
+        out["single_sign_on"] = capo_datazone.types.single_sign_on._deserialize_json(
             data["singleSignOn"]
         )
     if data.get("domainExecutionRole") is not None:
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> UpdateDomainOutput:
     if data.get("lastUpdatedAt") is not None:
         import capo_datazone.types.updated_at
 
-        out["last_updated_at"] = capo_datazone.types.updated_at.deserialize_json(
+        out["last_updated_at"] = capo_datazone.types.updated_at._deserialize_json(
             data["lastUpdatedAt"]
         )
     return out

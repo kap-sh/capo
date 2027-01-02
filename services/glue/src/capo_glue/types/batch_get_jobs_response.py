@@ -17,25 +17,25 @@ class BatchGetJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetJobsResponse:
     out: BatchGetJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Jobs") is not None:
         import capo_glue.types.job_list
 
-        out["jobs"] = capo_glue.types.job_list.deserialize_aws_json_1_1(data["Jobs"])
+        out["jobs"] = capo_glue.types.job_list._deserialize_aws_json_1_1(data["Jobs"])
     if data.get("JobsNotFound") is not None:
         import capo_glue.types.job_name_list
 
-        out["jobs_not_found"] = capo_glue.types.job_name_list.deserialize_aws_json_1_1(
+        out["jobs_not_found"] = capo_glue.types.job_name_list._deserialize_aws_json_1_1(
             data["JobsNotFound"]
         )
     return out
 
 
-def redact_sensitive(value: BatchGetJobsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetJobsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "jobs" in value:
         import capo_glue.types.job_list
 
-        out["jobs"] = capo_glue.types.job_list.redact_sensitive(value["jobs"])
+        out["jobs"] = capo_glue.types.job_list._redact_sensitive(value["jobs"])
     return out

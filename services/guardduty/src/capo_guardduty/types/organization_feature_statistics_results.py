@@ -11,7 +11,7 @@ OrganizationFeatureStatisticsResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OrganizationFeatureStatisticsResults:
+def _deserialize_json(data: list) -> OrganizationFeatureStatisticsResults:
     import capo_guardduty.types.organization_feature_statistics
 
     out: OrganizationFeatureStatisticsResults = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> OrganizationFeatureStatisticsResults:
         if item is None:
             continue
         out.append(
-            capo_guardduty.types.organization_feature_statistics.deserialize_json(item)
+            capo_guardduty.types.organization_feature_statistics._deserialize_json(item)
         )
     return out

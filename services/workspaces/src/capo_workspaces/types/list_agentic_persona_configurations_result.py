@@ -17,13 +17,13 @@ class ListAgenticPersonaConfigurationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAgenticPersonaConfigurationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAgenticPersonaConfigurationsResult:
     out: ListAgenticPersonaConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationSummaries") is not None:
         import capo_workspaces.types.agentic_persona_configuration_summary_page
 
         out["agentic_persona_configuration_summaries"] = (
-            capo_workspaces.types.agentic_persona_configuration_summary_page.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_persona_configuration_summary_page._deserialize_aws_json_1_1(
                 data["AgenticPersonaConfigurationSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListAgenticPersonaConfigurationsResu
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAgenticPersonaConfigurationsResult:
+def _deserialize_cbor(data: dict) -> ListAgenticPersonaConfigurationsResult:
     out: ListAgenticPersonaConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticPersonaConfigurationSummaries") is not None:
         import capo_workspaces.types.agentic_persona_configuration_summary_page
 
         out["agentic_persona_configuration_summaries"] = (
-            capo_workspaces.types.agentic_persona_configuration_summary_page.deserialize_cbor(
+            capo_workspaces.types.agentic_persona_configuration_summary_page._deserialize_cbor(
                 data["AgenticPersonaConfigurationSummaries"]
             )
         )

@@ -20,7 +20,7 @@ class AgentAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentAttributes) -> dict:
+def _serialize_json(value: AgentAttributes) -> dict:
     out: dict = {}
     if "first_name" in value:
         out["firstName"] = value["first_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: AgentAttributes) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AgentAttributes:
+def _deserialize_json(data: dict) -> AgentAttributes:
     out: AgentAttributes = {}  # type: ignore[typeddict-item]
     if data.get("firstName") is not None:
         out["first_name"] = data["firstName"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AgentAttributes:
     return out
 
 
-def redact_sensitive(value: AgentAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: AgentAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

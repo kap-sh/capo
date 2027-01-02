@@ -16,12 +16,12 @@ class StartScanJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartScanJobOutput:
+def _deserialize_json(data: dict) -> StartScanJobOutput:
     out: StartScanJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("CreationDate") is not None:
         import capo_backup.types._prelude.timestamp
 
-        out["creation_date"] = capo_backup.types._prelude.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types._prelude.timestamp._deserialize_json(
             data["CreationDate"]
         )
     else:

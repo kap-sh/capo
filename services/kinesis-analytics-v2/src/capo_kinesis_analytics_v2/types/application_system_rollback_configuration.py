@@ -14,7 +14,7 @@ class ApplicationSystemRollbackConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationSystemRollbackConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationSystemRollbackConfiguration) -> dict:
     out: dict = {}
     out["RollbackEnabled"] = value["rollback_enabled"]
     return out

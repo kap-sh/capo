@@ -11,7 +11,7 @@ LatestResourceAttributeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LatestResourceAttributeList:
+def _deserialize_aws_json_1_1(data: list) -> LatestResourceAttributeList:
     import capo_migration_hub.types.resource_attribute
 
     out: LatestResourceAttributeList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> LatestResourceAttributeList:
         if item is None:
             continue
         out.append(
-            capo_migration_hub.types.resource_attribute.deserialize_aws_json_1_1(item)
+            capo_migration_hub.types.resource_attribute._deserialize_aws_json_1_1(item)
         )
     return out

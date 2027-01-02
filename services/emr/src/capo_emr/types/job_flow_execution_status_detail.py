@@ -26,36 +26,38 @@ class JobFlowExecutionStatusDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobFlowExecutionStatusDetail:
+def _deserialize_aws_json_1_1(data: dict) -> JobFlowExecutionStatusDetail:
     out: JobFlowExecutionStatusDetail = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_emr.types.job_flow_execution_state
 
-        out["state"] = capo_emr.types.job_flow_execution_state.deserialize_aws_json_1_1(
-            data["State"]
+        out["state"] = (
+            capo_emr.types.job_flow_execution_state._deserialize_aws_json_1_1(
+                data["State"]
+            )
         )
     if data.get("CreationDateTime") is not None:
         import capo_emr.types.date
 
-        out["creation_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["creation_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["CreationDateTime"]
         )
     if data.get("StartDateTime") is not None:
         import capo_emr.types.date
 
-        out["start_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["start_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["StartDateTime"]
         )
     if data.get("ReadyDateTime") is not None:
         import capo_emr.types.date
 
-        out["ready_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["ready_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["ReadyDateTime"]
         )
     if data.get("EndDateTime") is not None:
         import capo_emr.types.date
 
-        out["end_date_time"] = capo_emr.types.date.deserialize_aws_json_1_1(
+        out["end_date_time"] = capo_emr.types.date._deserialize_aws_json_1_1(
             data["EndDateTime"]
         )
     if data.get("LastStateChangeReason") is not None:

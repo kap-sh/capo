@@ -9,5 +9,5 @@ VmIdList: TypeAlias = list["capo_evs.types.vm_id.VmId"]
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VmIdList) -> list:
+def _serialize_aws_json_1_0(value: VmIdList) -> list:
     return list(value)

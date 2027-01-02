@@ -11,7 +11,7 @@ BusinessPlanSubmissionTaskList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BusinessPlanSubmissionTaskList:
+def _deserialize_aws_json_1_0(data: list) -> BusinessPlanSubmissionTaskList:
     import capo_partnercentral_account.types.business_plan_submission_task
 
     out: BusinessPlanSubmissionTaskList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BusinessPlanSubmissionTaskList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.business_plan_submission_task.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_submission_task._deserialize_aws_json_1_0(
                 item
             )
         )

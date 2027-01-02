@@ -11,16 +11,16 @@ DocumentAccessControlList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAccessControlList) -> list:
+def _serialize_json(value: DocumentAccessControlList) -> list:
     import capo_bedrock_agent.types.document_access_control_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent.types.document_access_control_entry.serialize_json(item)
+            capo_bedrock_agent.types.document_access_control_entry._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: DocumentAccessControlList) -> list[Any]:
+def _redact_sensitive(value: DocumentAccessControlList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

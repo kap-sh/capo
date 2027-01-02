@@ -19,7 +19,7 @@ class PutContainerRecipePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutContainerRecipePolicyRequest) -> dict:
+def _serialize_json(value: PutContainerRecipePolicyRequest) -> dict:
     out: dict = {}
     out["containerRecipeArn"] = value["container_recipe_arn"]
     out["policy"] = value["policy"]

@@ -23,7 +23,7 @@ class DeleteMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMembershipRequest) -> dict:
+def _serialize_json(value: DeleteMembershipRequest) -> dict:
     out: dict = {}
     out["applicationId"] = value["application_id"]
     out["agentSpaceId"] = value["agent_space_id"]
@@ -31,7 +31,7 @@ def serialize_json(value: DeleteMembershipRequest) -> dict:
     if "member_type" in value:
         import capo_securityagent.types.membership_type
 
-        out["memberType"] = capo_securityagent.types.membership_type.serialize_json(
+        out["memberType"] = capo_securityagent.types.membership_type._serialize_json(
             value["member_type"]
         )
     return out

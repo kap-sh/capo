@@ -17,7 +17,7 @@ class DeleteIngestConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIngestConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteIngestConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "force" in value:

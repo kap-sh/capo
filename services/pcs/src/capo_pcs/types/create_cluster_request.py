@@ -34,27 +34,27 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateClusterRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateClusterRequest) -> dict:
     out: dict = {}
     out["clusterName"] = value["cluster_name"]
     import capo_pcs.types.scheduler_request
 
-    out["scheduler"] = capo_pcs.types.scheduler_request.serialize_aws_json_1_0(
+    out["scheduler"] = capo_pcs.types.scheduler_request._serialize_aws_json_1_0(
         value["scheduler"]
     )
     import capo_pcs.types.size
 
-    out["size"] = capo_pcs.types.size.serialize_aws_json_1_0(value["size"])
+    out["size"] = capo_pcs.types.size._serialize_aws_json_1_0(value["size"])
     import capo_pcs.types.networking_request
 
-    out["networking"] = capo_pcs.types.networking_request.serialize_aws_json_1_0(
+    out["networking"] = capo_pcs.types.networking_request._serialize_aws_json_1_0(
         value["networking"]
     )
     if "slurm_configuration" in value:
         import capo_pcs.types.cluster_slurm_configuration_request
 
         out["slurmConfiguration"] = (
-            capo_pcs.types.cluster_slurm_configuration_request.serialize_aws_json_1_0(
+            capo_pcs.types.cluster_slurm_configuration_request._serialize_aws_json_1_0(
                 value["slurm_configuration"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: CreateClusterRequest) -> dict:
     if "tags" in value:
         import capo_pcs.types.request_tag_map
 
-        out["tags"] = capo_pcs.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_pcs.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

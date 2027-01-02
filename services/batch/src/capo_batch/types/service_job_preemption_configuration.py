@@ -16,7 +16,7 @@ class ServiceJobPreemptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceJobPreemptionConfiguration) -> dict:
+def _serialize_json(value: ServiceJobPreemptionConfiguration) -> dict:
     out: dict = {}
     if "preemption_retries_before_termination" in value:
         out["preemptionRetriesBeforeTermination"] = value[
@@ -25,7 +25,7 @@ def serialize_json(value: ServiceJobPreemptionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServiceJobPreemptionConfiguration:
+def _deserialize_json(data: dict) -> ServiceJobPreemptionConfiguration:
     out: ServiceJobPreemptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("preemptionRetriesBeforeTermination") is not None:
         out["preemption_retries_before_termination"] = data[

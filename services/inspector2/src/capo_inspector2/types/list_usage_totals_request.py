@@ -26,7 +26,7 @@ class ListUsageTotalsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListUsageTotalsRequest) -> dict:
+def _serialize_json(value: ListUsageTotalsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -35,7 +35,7 @@ def serialize_json(value: ListUsageTotalsRequest) -> dict:
     if "account_ids" in value:
         import capo_inspector2.types.usage_account_id_list
 
-        out["accountIds"] = capo_inspector2.types.usage_account_id_list.serialize_json(
+        out["accountIds"] = capo_inspector2.types.usage_account_id_list._serialize_json(
             value["account_ids"]
         )
     return out

@@ -57,7 +57,7 @@ class IpamDiscoveredResourceCidr(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamDiscoveredResourceCidr:
+def _deserialize_ec2_query(el: Element) -> IpamDiscoveredResourceCidr:
     out: IpamDiscoveredResourceCidr = {}  # type: ignore[typeddict-item]
     child_ipam_resource_discovery_id = el.find("ipamResourceDiscoveryId")
     if child_ipam_resource_discovery_id is not None:
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredResourceCidr:
         import capo_ec2.types.ipam_resource_cidr_ip_source
 
         out["ip_source"] = (
-            capo_ec2.types.ipam_resource_cidr_ip_source.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_cidr_ip_source._deserialize_ec2_query(
                 child_ip_source
             )
         )
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredResourceCidr:
     if child_resource_type is not None:
         import capo_ec2.types.ipam_resource_type
 
-        out["resource_type"] = capo_ec2.types.ipam_resource_type.deserialize_ec2_query(
+        out["resource_type"] = capo_ec2.types.ipam_resource_type._deserialize_ec2_query(
             child_resource_type
         )
     child_resource_tags = el.find("resourceTagSet")
@@ -97,7 +97,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredResourceCidr:
         import capo_ec2.types.ipam_resource_tag_list
 
         out["resource_tags"] = (
-            capo_ec2.types.ipam_resource_tag_list.deserialize_ec2_query(
+            capo_ec2.types.ipam_resource_tag_list._deserialize_ec2_query(
                 child_resource_tags
             )
         )
@@ -117,7 +117,7 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredResourceCidr:
         import capo_ec2.types.ipam_network_interface_attachment_status
 
         out["network_interface_attachment_status"] = (
-            capo_ec2.types.ipam_network_interface_attachment_status.deserialize_ec2_query(
+            capo_ec2.types.ipam_network_interface_attachment_status._deserialize_ec2_query(
                 child_network_interface_attachment_status
             )
         )
@@ -125,8 +125,10 @@ def deserialize_ec2_query(el: Element) -> IpamDiscoveredResourceCidr:
     if child_sample_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["sample_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
-            child_sample_time
+        out["sample_time"] = (
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
+                child_sample_time
+            )
         )
     child_availability_zone_id = el.find("availabilityZoneId")
     if child_availability_zone_id is not None:

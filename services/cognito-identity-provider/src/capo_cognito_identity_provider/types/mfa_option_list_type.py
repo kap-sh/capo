@@ -11,20 +11,20 @@ MFAOptionListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MFAOptionListType) -> list:
+def _serialize_aws_json_1_1(value: MFAOptionListType) -> list:
     import capo_cognito_identity_provider.types.mfa_option_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_cognito_identity_provider.types.mfa_option_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.mfa_option_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MFAOptionListType:
+def _deserialize_aws_json_1_1(data: list) -> MFAOptionListType:
     import capo_cognito_identity_provider.types.mfa_option_type
 
     out: MFAOptionListType = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> MFAOptionListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.mfa_option_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.mfa_option_type._deserialize_aws_json_1_1(
                 item
             )
         )

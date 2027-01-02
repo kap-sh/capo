@@ -10,5 +10,5 @@ RealTimeContactAnalysisSentimentLabel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RealTimeContactAnalysisSentimentLabel:
+def _deserialize_json(data: str) -> RealTimeContactAnalysisSentimentLabel:
     return cast(RealTimeContactAnalysisSentimentLabel, data)

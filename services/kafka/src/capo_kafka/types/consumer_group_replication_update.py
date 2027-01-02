@@ -29,13 +29,13 @@ class ConsumerGroupReplicationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumerGroupReplicationUpdate) -> dict:
+def _serialize_json(value: ConsumerGroupReplicationUpdate) -> dict:
     out: dict = {}
     if "consumer_groups_to_exclude" in value:
         import capo_kafka.types.__list_of__string_max256
 
         out["consumerGroupsToExclude"] = (
-            capo_kafka.types.__list_of__string_max256.serialize_json(
+            capo_kafka.types.__list_of__string_max256._serialize_json(
                 value["consumer_groups_to_exclude"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: ConsumerGroupReplicationUpdate) -> dict:
         import capo_kafka.types.__list_of__string_max256
 
         out["consumerGroupsToReplicate"] = (
-            capo_kafka.types.__list_of__string_max256.serialize_json(
+            capo_kafka.types.__list_of__string_max256._serialize_json(
                 value["consumer_groups_to_replicate"]
             )
         )

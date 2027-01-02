@@ -23,14 +23,14 @@ class InferenceAcceleratorInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InferenceAcceleratorInfo:
+def _deserialize_ec2_query(el: Element) -> InferenceAcceleratorInfo:
     out: InferenceAcceleratorInfo = {}  # type: ignore[typeddict-item]
     child_accelerators = el.find("accelerators")
     if child_accelerators is not None:
         import capo_ec2.types.inference_device_info_list
 
         out["accelerators"] = (
-            capo_ec2.types.inference_device_info_list.deserialize_ec2_query(
+            capo_ec2.types.inference_device_info_list._deserialize_ec2_query(
                 child_accelerators
             )
         )

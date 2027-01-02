@@ -23,6 +23,6 @@ class ListSigningPlatformsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSigningPlatformsRequest) -> dict:
+def _serialize_json(value: ListSigningPlatformsRequest) -> dict:
     out: dict = {}
     return out

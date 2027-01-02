@@ -17,13 +17,13 @@ class StartRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartRecommendationsRequest) -> dict:
     out: dict = {}
     out["DatabaseId"] = value["database_id"]
     import capo_database_migration_service.types.recommendation_settings
 
     out["Settings"] = (
-        capo_database_migration_service.types.recommendation_settings.serialize_aws_json_1_1(
+        capo_database_migration_service.types.recommendation_settings._serialize_aws_json_1_1(
             value["settings"]
         )
     )

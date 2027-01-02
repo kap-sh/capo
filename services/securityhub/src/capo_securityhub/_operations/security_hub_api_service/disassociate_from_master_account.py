@@ -33,23 +33,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalException":
-            raise capo_securityhub.errors.internal_exception.InternalException.from_json(
+            raise capo_securityhub.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidAccessException":
-            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException.from_json(
+            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException._from_json(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_securityhub.errors.invalid_input_exception.InvalidInputException.from_json(
+            raise capo_securityhub.errors.invalid_input_exception.InvalidInputException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:

@@ -14,7 +14,7 @@ class ModifyHsmResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModifyHsmResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ModifyHsmResponse:
     out: ModifyHsmResponse = {}  # type: ignore[typeddict-item]
     if data.get("HsmArn") is not None:
         out["hsm_arn"] = data["HsmArn"]

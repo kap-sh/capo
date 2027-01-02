@@ -104,16 +104,16 @@ class Partnership:
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_partnership_request
 
-            return capo_b2bi.types.create_partnership_request.redact_sensitive(input_)
+            return capo_b2bi.types.create_partnership_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.create_partnership_response.CreatePartnershipResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_partnership_response
 
-            return capo_b2bi.types.create_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.create_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePartnership",
@@ -189,9 +189,9 @@ class Partnership:
         ) -> dict[str, Any]:
             import capo_b2bi.types.get_partnership_response
 
-            return capo_b2bi.types.get_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.get_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPartnership", redact_output=_redact_output),
         )
@@ -263,9 +263,9 @@ class Partnership:
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_partnership_response
 
-            return capo_b2bi.types.update_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.update_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdatePartnership", redact_output=_redact_output),
         )
@@ -325,7 +325,7 @@ class Partnership:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePartnership")
         )
         input_: capo_b2bi.types.delete_partnership_request.DeletePartnershipRequest = {
@@ -383,7 +383,7 @@ class Partnership:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPartnerships")
         )
         input_: capo_b2bi.types.list_partnerships_request.ListPartnershipsRequest = {}
@@ -470,16 +470,16 @@ class AsyncPartnership:
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_partnership_request
 
-            return capo_b2bi.types.create_partnership_request.redact_sensitive(input_)
+            return capo_b2bi.types.create_partnership_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_b2bi.types.create_partnership_response.CreatePartnershipResponse",
         ) -> dict[str, Any]:
             import capo_b2bi.types.create_partnership_response
 
-            return capo_b2bi.types.create_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.create_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePartnership",
@@ -556,9 +556,9 @@ class AsyncPartnership:
         ) -> dict[str, Any]:
             import capo_b2bi.types.get_partnership_response
 
-            return capo_b2bi.types.get_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.get_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetPartnership", redact_output=_redact_output),
         )
@@ -631,9 +631,9 @@ class AsyncPartnership:
         ) -> dict[str, Any]:
             import capo_b2bi.types.update_partnership_response
 
-            return capo_b2bi.types.update_partnership_response.redact_sensitive(output)
+            return capo_b2bi.types.update_partnership_response._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdatePartnership", redact_output=_redact_output),
         )
@@ -694,7 +694,7 @@ class AsyncPartnership:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePartnership")
         )
         input_: capo_b2bi.types.delete_partnership_request.DeletePartnershipRequest = {
@@ -753,7 +753,7 @@ class AsyncPartnership:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPartnerships")
         )
         input_: capo_b2bi.types.list_partnerships_request.ListPartnershipsRequest = {}

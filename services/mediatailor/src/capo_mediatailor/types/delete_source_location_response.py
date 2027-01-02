@@ -8,6 +8,6 @@ class DeleteSourceLocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSourceLocationResponse:
+def _deserialize_json(data: dict) -> DeleteSourceLocationResponse:
     out: DeleteSourceLocationResponse = {}  # type: ignore[typeddict-item]
     return out

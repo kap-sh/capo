@@ -17,12 +17,12 @@ class ReviewDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReviewDetails:
+def _deserialize_json(data: dict) -> ReviewDetails:
     out: ReviewDetails = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sesv2.types.review_status
 
-        out["status"] = capo_sesv2.types.review_status.deserialize_json(data["Status"])
+        out["status"] = capo_sesv2.types.review_status._deserialize_json(data["Status"])
     if data.get("CaseId") is not None:
         out["case_id"] = data["CaseId"]
     return out

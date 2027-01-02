@@ -17,7 +17,7 @@ class ModifyClusterParameterGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyClusterParameterGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,6 +28,6 @@ def serialize_query(
     if "parameters" in value:
         import capo_redshift.types.parameters_list
 
-        capo_redshift.types.parameters_list.serialize_query(
+        capo_redshift.types.parameters_list._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )

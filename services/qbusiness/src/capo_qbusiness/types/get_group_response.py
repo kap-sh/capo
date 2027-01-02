@@ -19,19 +19,19 @@ class GetGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGroupResponse:
+def _deserialize_json(data: dict) -> GetGroupResponse:
     out: GetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_qbusiness.types.group_status_detail
 
-        out["status"] = capo_qbusiness.types.group_status_detail.deserialize_json(
+        out["status"] = capo_qbusiness.types.group_status_detail._deserialize_json(
             data["status"]
         )
     if data.get("statusHistory") is not None:
         import capo_qbusiness.types.group_status_details
 
         out["status_history"] = (
-            capo_qbusiness.types.group_status_details.deserialize_json(
+            capo_qbusiness.types.group_status_details._deserialize_json(
                 data["statusHistory"]
             )
         )

@@ -19,13 +19,13 @@ class SourceKeyword(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceKeyword) -> dict:
+def _serialize_json(value: SourceKeyword) -> dict:
     out: dict = {}
     if "keyword_input_type" in value:
         import capo_auditmanager.types.keyword_input_type
 
         out["keywordInputType"] = (
-            capo_auditmanager.types.keyword_input_type.serialize_json(
+            capo_auditmanager.types.keyword_input_type._serialize_json(
                 value["keyword_input_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: SourceKeyword) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SourceKeyword:
+def _deserialize_json(data: dict) -> SourceKeyword:
     out: SourceKeyword = {}  # type: ignore[typeddict-item]
     if data.get("keywordInputType") is not None:
         import capo_auditmanager.types.keyword_input_type
 
         out["keyword_input_type"] = (
-            capo_auditmanager.types.keyword_input_type.deserialize_json(
+            capo_auditmanager.types.keyword_input_type._deserialize_json(
                 data["keywordInputType"]
             )
         )

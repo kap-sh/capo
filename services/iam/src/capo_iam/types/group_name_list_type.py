@@ -11,14 +11,14 @@ groupNameListType: TypeAlias = list["capo_iam.types.group_name_type.groupNameTyp
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> groupNameListType:
+def _deserialize_query(el: Element) -> groupNameListType:
     out: groupNameListType = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> groupNameListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> groupNameListType:
     out: groupNameListType = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

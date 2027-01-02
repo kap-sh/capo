@@ -19,14 +19,14 @@ class ConnectorTypeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorTypeFilter) -> dict:
+def _serialize_json(value: ConnectorTypeFilter) -> dict:
     out: dict = {}
     import capo_inspector2.types.connector_type_comparison
 
-    out["comparison"] = capo_inspector2.types.connector_type_comparison.serialize_json(
+    out["comparison"] = capo_inspector2.types.connector_type_comparison._serialize_json(
         value["comparison"]
     )
     import capo_inspector2.types.connector_type
 
-    out["value"] = capo_inspector2.types.connector_type.serialize_json(value["value"])
+    out["value"] = capo_inspector2.types.connector_type._serialize_json(value["value"])
     return out

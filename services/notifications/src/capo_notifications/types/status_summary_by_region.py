@@ -13,14 +13,14 @@ StatusSummaryByRegion: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StatusSummaryByRegion:
+def _deserialize_json(data: dict) -> StatusSummaryByRegion:
     out: StatusSummaryByRegion = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_notifications.types.event_rule_status_summary
 
-        out[key] = capo_notifications.types.event_rule_status_summary.deserialize_json(
+        out[key] = capo_notifications.types.event_rule_status_summary._deserialize_json(
             value
         )
     return out

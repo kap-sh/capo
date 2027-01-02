@@ -34,7 +34,7 @@ ToolChoice: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolChoice) -> dict:
+def _serialize_json(value: ToolChoice) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolChoice: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: ToolChoice) -> dict:
         import capo_bedrock_runtime.types.auto_tool_choice
 
         return {
-            "auto": capo_bedrock_runtime.types.auto_tool_choice.serialize_json(
+            "auto": capo_bedrock_runtime.types.auto_tool_choice._serialize_json(
                 value["auto"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: ToolChoice) -> dict:
         import capo_bedrock_runtime.types.any_tool_choice
 
         return {
-            "any": capo_bedrock_runtime.types.any_tool_choice.serialize_json(
+            "any": capo_bedrock_runtime.types.any_tool_choice._serialize_json(
                 value["any"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: ToolChoice) -> dict:
         import capo_bedrock_runtime.types.specific_tool_choice
 
         return {
-            "tool": capo_bedrock_runtime.types.specific_tool_choice.serialize_json(
+            "tool": capo_bedrock_runtime.types.specific_tool_choice._serialize_json(
                 value["tool"]
             )
         }

@@ -16,6 +16,6 @@ class ListMeshesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMeshesInput) -> dict:
+def _serialize_json(value: ListMeshesInput) -> dict:
     out: dict = {}
     return out

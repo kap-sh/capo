@@ -31,7 +31,7 @@ class GetPersistentAppUIPresignedURLInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetPersistentAppUIPresignedURLInput) -> dict:
+def _serialize_aws_json_1_1(value: GetPersistentAppUIPresignedURLInput) -> dict:
     out: dict = {}
     if "persistent_app_ui_id" in value:
         out["PersistentAppUIId"] = value["persistent_app_ui_id"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: GetPersistentAppUIPresignedURLInput) -> dict:
         import capo_emr.types.persistent_app_ui_type
 
         out["PersistentAppUIType"] = (
-            capo_emr.types.persistent_app_ui_type.serialize_aws_json_1_1(
+            capo_emr.types.persistent_app_ui_type._serialize_aws_json_1_1(
                 value["persistent_app_ui_type"]
             )
         )

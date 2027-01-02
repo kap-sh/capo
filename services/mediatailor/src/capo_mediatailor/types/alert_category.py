@@ -10,5 +10,5 @@ AlertCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AlertCategory:
+def _deserialize_json(data: str) -> AlertCategory:
     return cast(AlertCategory, data)

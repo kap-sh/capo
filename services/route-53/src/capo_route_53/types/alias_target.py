@@ -24,7 +24,7 @@ class AliasTarget(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: AliasTarget, parent: Element, tag: str) -> None:
+def _serialize_xml(value: AliasTarget, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "HostedZoneId").text = str(value["hosted_zone_id"])
     SubElement(el, "DNSName").text = str(value["dns_name"])
@@ -33,7 +33,7 @@ def serialize_xml(value: AliasTarget, parent: Element, tag: str) -> None:
     )
 
 
-def deserialize_xml(el: Element) -> AliasTarget:
+def _deserialize_xml(el: Element) -> AliasTarget:
     out: AliasTarget = {}  # type: ignore[typeddict-item]
     child_hosted_zone_id = el.find("HostedZoneId")
     if child_hosted_zone_id is not None:

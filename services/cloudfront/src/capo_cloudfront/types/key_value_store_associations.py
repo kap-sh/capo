@@ -21,18 +21,18 @@ class KeyValueStoreAssociations(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KeyValueStoreAssociations, parent: Element, tag: str) -> None:
+def _serialize_xml(value: KeyValueStoreAssociations, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Quantity").text = str(value["quantity"])
     if "items" in value:
         import capo_cloudfront.types.key_value_store_association_list
 
-        capo_cloudfront.types.key_value_store_association_list.serialize_xml(
+        capo_cloudfront.types.key_value_store_association_list._serialize_xml(
             value["items"], el, "Items"
         )
 
 
-def deserialize_xml(el: Element) -> KeyValueStoreAssociations:
+def _deserialize_xml(el: Element) -> KeyValueStoreAssociations:
     out: KeyValueStoreAssociations = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -44,7 +44,7 @@ def deserialize_xml(el: Element) -> KeyValueStoreAssociations:
         import capo_cloudfront.types.key_value_store_association_list
 
         out["items"] = (
-            capo_cloudfront.types.key_value_store_association_list.deserialize_xml(
+            capo_cloudfront.types.key_value_store_association_list._deserialize_xml(
                 child_items
             )
         )

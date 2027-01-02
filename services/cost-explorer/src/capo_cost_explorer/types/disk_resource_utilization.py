@@ -28,7 +28,7 @@ class DiskResourceUtilization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DiskResourceUtilization:
+def _deserialize_aws_json_1_1(data: dict) -> DiskResourceUtilization:
     out: DiskResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("DiskReadOpsPerSecond") is not None:
         out["disk_read_ops_per_second"] = data["DiskReadOpsPerSecond"]

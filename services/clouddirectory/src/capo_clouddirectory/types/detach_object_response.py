@@ -16,7 +16,7 @@ class DetachObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetachObjectResponse:
+def _deserialize_json(data: dict) -> DetachObjectResponse:
     out: DetachObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("DetachedObjectIdentifier") is not None:
         out["detached_object_identifier"] = data["DetachedObjectIdentifier"]

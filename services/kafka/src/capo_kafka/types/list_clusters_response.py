@@ -19,13 +19,13 @@ class ListClustersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListClustersResponse:
+def _deserialize_json(data: dict) -> ListClustersResponse:
     out: ListClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterInfoList") is not None:
         import capo_kafka.types.__list_of_cluster_info
 
         out["cluster_info_list"] = (
-            capo_kafka.types.__list_of_cluster_info.deserialize_json(
+            capo_kafka.types.__list_of_cluster_info._deserialize_json(
                 data["clusterInfoList"]
             )
         )

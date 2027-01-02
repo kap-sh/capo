@@ -21,7 +21,7 @@ class GeospatialCoordinateBounds(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialCoordinateBounds) -> dict:
+def _serialize_json(value: GeospatialCoordinateBounds) -> dict:
     out: dict = {}
     out["North"] = (
         "NaN"
@@ -62,7 +62,7 @@ def serialize_json(value: GeospatialCoordinateBounds) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialCoordinateBounds:
+def _deserialize_json(data: dict) -> GeospatialCoordinateBounds:
     out: GeospatialCoordinateBounds = {}  # type: ignore[typeddict-item]
     if data.get("North") is not None:
         out["north"] = float(data["North"])

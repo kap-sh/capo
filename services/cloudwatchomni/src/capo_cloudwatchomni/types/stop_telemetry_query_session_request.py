@@ -9,7 +9,7 @@ class StopTelemetryQuerySessionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopTelemetryQuerySessionRequest) -> dict:
+def _serialize_cbor(value: StopTelemetryQuerySessionRequest) -> dict:
     out: dict = {}
     out["sessionId"] = value["session_id"]
     return out

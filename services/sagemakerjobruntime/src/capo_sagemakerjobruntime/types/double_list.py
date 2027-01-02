@@ -6,7 +6,7 @@ DoubleList: TypeAlias = list["float"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DoubleList) -> list:
+def _serialize_json(value: DoubleList) -> list:
     return [
         (
             "NaN"

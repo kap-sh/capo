@@ -10,9 +10,9 @@ CaptionSourceByteRateLimit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSourceByteRateLimit) -> str:
+def _serialize_json(value: CaptionSourceByteRateLimit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CaptionSourceByteRateLimit:
+def _deserialize_json(data: str) -> CaptionSourceByteRateLimit:
     return cast(CaptionSourceByteRateLimit, data)

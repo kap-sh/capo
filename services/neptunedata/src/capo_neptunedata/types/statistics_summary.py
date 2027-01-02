@@ -13,7 +13,7 @@ class StatisticsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StatisticsSummary:
+def _deserialize_json(data: dict) -> StatisticsSummary:
     out: StatisticsSummary = {}  # type: ignore[typeddict-item]
     if data.get("signatureCount") is not None:
         out["signature_count"] = data["signatureCount"]

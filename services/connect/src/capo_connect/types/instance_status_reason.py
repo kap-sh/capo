@@ -14,7 +14,7 @@ class InstanceStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceStatusReason:
+def _deserialize_json(data: dict) -> InstanceStatusReason:
     out: InstanceStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

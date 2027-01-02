@@ -19,13 +19,13 @@ class ListSupplementalTaxRegistrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSupplementalTaxRegistrationsResponse:
+def _deserialize_json(data: dict) -> ListSupplementalTaxRegistrationsResponse:
     out: ListSupplementalTaxRegistrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("taxRegistrations") is not None:
         import capo_taxsettings.types.supplemental_tax_registration_list
 
         out["tax_registrations"] = (
-            capo_taxsettings.types.supplemental_tax_registration_list.deserialize_json(
+            capo_taxsettings.types.supplemental_tax_registration_list._deserialize_json(
                 data["taxRegistrations"]
             )
         )
@@ -36,13 +36,15 @@ def deserialize_json(data: dict) -> ListSupplementalTaxRegistrationsResponse:
     return out
 
 
-def redact_sensitive(value: ListSupplementalTaxRegistrationsResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: ListSupplementalTaxRegistrationsResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tax_registrations" in value:
         import capo_taxsettings.types.supplemental_tax_registration_list
 
         out["tax_registrations"] = (
-            capo_taxsettings.types.supplemental_tax_registration_list.redact_sensitive(
+            capo_taxsettings.types.supplemental_tax_registration_list._redact_sensitive(
                 value["tax_registrations"]
             )
         )

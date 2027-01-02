@@ -50,7 +50,7 @@ class EnvironmentResourceDescription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EnvironmentResourceDescription:
+def _deserialize_query(el: Element) -> EnvironmentResourceDescription:
     out: EnvironmentResourceDescription = {}  # type: ignore[typeddict-item]
     child_environment_name = el.find("EnvironmentName")
     if child_environment_name is not None:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> EnvironmentResourceDescription:
         import capo_elastic_beanstalk.types.auto_scaling_group_list
 
         out["auto_scaling_groups"] = (
-            capo_elastic_beanstalk.types.auto_scaling_group_list.deserialize_query(
+            capo_elastic_beanstalk.types.auto_scaling_group_list._deserialize_query(
                 child_auto_scaling_groups
             )
         )
@@ -68,22 +68,24 @@ def deserialize_query(el: Element) -> EnvironmentResourceDescription:
     if child_cluster is not None:
         import capo_elastic_beanstalk.types.cluster
 
-        out["cluster"] = capo_elastic_beanstalk.types.cluster.deserialize_query(
+        out["cluster"] = capo_elastic_beanstalk.types.cluster._deserialize_query(
             child_cluster
         )
     child_instances = el.find("Instances")
     if child_instances is not None:
         import capo_elastic_beanstalk.types.instance_list
 
-        out["instances"] = capo_elastic_beanstalk.types.instance_list.deserialize_query(
-            child_instances
+        out["instances"] = (
+            capo_elastic_beanstalk.types.instance_list._deserialize_query(
+                child_instances
+            )
         )
     child_launch_configurations = el.find("LaunchConfigurations")
     if child_launch_configurations is not None:
         import capo_elastic_beanstalk.types.launch_configuration_list
 
         out["launch_configurations"] = (
-            capo_elastic_beanstalk.types.launch_configuration_list.deserialize_query(
+            capo_elastic_beanstalk.types.launch_configuration_list._deserialize_query(
                 child_launch_configurations
             )
         )
@@ -92,7 +94,7 @@ def deserialize_query(el: Element) -> EnvironmentResourceDescription:
         import capo_elastic_beanstalk.types.launch_template_list
 
         out["launch_templates"] = (
-            capo_elastic_beanstalk.types.launch_template_list.deserialize_query(
+            capo_elastic_beanstalk.types.launch_template_list._deserialize_query(
                 child_launch_templates
             )
         )
@@ -101,7 +103,7 @@ def deserialize_query(el: Element) -> EnvironmentResourceDescription:
         import capo_elastic_beanstalk.types.load_balancer_list
 
         out["load_balancers"] = (
-            capo_elastic_beanstalk.types.load_balancer_list.deserialize_query(
+            capo_elastic_beanstalk.types.load_balancer_list._deserialize_query(
                 child_load_balancers
             )
         )
@@ -109,14 +111,14 @@ def deserialize_query(el: Element) -> EnvironmentResourceDescription:
     if child_triggers is not None:
         import capo_elastic_beanstalk.types.trigger_list
 
-        out["triggers"] = capo_elastic_beanstalk.types.trigger_list.deserialize_query(
+        out["triggers"] = capo_elastic_beanstalk.types.trigger_list._deserialize_query(
             child_triggers
         )
     child_queues = el.find("Queues")
     if child_queues is not None:
         import capo_elastic_beanstalk.types.queue_list
 
-        out["queues"] = capo_elastic_beanstalk.types.queue_list.deserialize_query(
+        out["queues"] = capo_elastic_beanstalk.types.queue_list._deserialize_query(
             child_queues
         )
     return out

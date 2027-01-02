@@ -36,19 +36,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_outposts.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_outposts.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_outposts.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_outposts.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_outposts.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_outposts.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_outposts.errors.validation_exception.ValidationException.from_json(
+            raise capo_outposts.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_outposts.types.list_catalog_items_output.ListCatalogItemsOutput:
     out: capo_outposts.types.list_catalog_items_output.ListCatalogItemsOutput = (
-        capo_outposts.types.list_catalog_items_output.deserialize_json(
+        capo_outposts.types.list_catalog_items_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -70,7 +70,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_outposts.types.list_catalog_items_output.ListCatalogItemsOutput:
     out: capo_outposts.types.list_catalog_items_output.ListCatalogItemsOutput = (
-        capo_outposts.types.list_catalog_items_output.deserialize_json(
+        capo_outposts.types.list_catalog_items_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -131,7 +131,7 @@ def build_request(
             params.append(
                 (
                     "ItemClassFilter",
-                    capo_outposts.types.catalog_item_class.serialize_json(item),
+                    capo_outposts.types.catalog_item_class._serialize_json(item),
                 )
             )
     if "supported_storage_filter" in input_:
@@ -139,7 +139,7 @@ def build_request(
             params.append(
                 (
                     "SupportedStorageFilter",
-                    capo_outposts.types.supported_storage_enum.serialize_json(item),
+                    capo_outposts.types.supported_storage_enum._serialize_json(item),
                 )
             )
     if "ec2_family_filter" in input_:

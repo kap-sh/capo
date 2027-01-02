@@ -48,7 +48,7 @@ class ScalingPlan(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
     out: ScalingPlan = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPlanName") is not None:
         out["scaling_plan_name"] = data["ScalingPlanName"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
         import capo_auto_scaling_plans.types.application_source
 
         out["application_source"] = (
-            capo_auto_scaling_plans.types.application_source.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.application_source._deserialize_aws_json_1_1(
                 data["ApplicationSource"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
         import capo_auto_scaling_plans.types.scaling_instructions
 
         out["scaling_instructions"] = (
-            capo_auto_scaling_plans.types.scaling_instructions.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_instructions._deserialize_aws_json_1_1(
                 data["ScalingInstructions"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
         import capo_auto_scaling_plans.types.scaling_plan_status_code
 
         out["status_code"] = (
-            capo_auto_scaling_plans.types.scaling_plan_status_code.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_plan_status_code._deserialize_aws_json_1_1(
                 data["StatusCode"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
         import capo_auto_scaling_plans.types.timestamp_type
 
         out["status_start_time"] = (
-            capo_auto_scaling_plans.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.timestamp_type._deserialize_aws_json_1_1(
                 data["StatusStartTime"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlan:
         import capo_auto_scaling_plans.types.timestamp_type
 
         out["creation_time"] = (
-            capo_auto_scaling_plans.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.timestamp_type._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )

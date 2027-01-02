@@ -39,7 +39,7 @@ class EndpointAccess(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EndpointAccess:
+def _deserialize_query(el: Element) -> EndpointAccess:
     out: EndpointAccess = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")
     if child_cluster_identifier is not None:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> EndpointAccess:
     if child_endpoint_create_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["endpoint_create_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["endpoint_create_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_endpoint_create_time
         )
     child_port = el.find("Port")
@@ -74,7 +74,7 @@ def deserialize_query(el: Element) -> EndpointAccess:
         import capo_redshift.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_redshift.types.vpc_security_group_membership_list.deserialize_query(
+            capo_redshift.types.vpc_security_group_membership_list._deserialize_query(
                 child_vpc_security_groups
             )
         )
@@ -82,7 +82,7 @@ def deserialize_query(el: Element) -> EndpointAccess:
     if child_vpc_endpoint is not None:
         import capo_redshift.types.vpc_endpoint
 
-        out["vpc_endpoint"] = capo_redshift.types.vpc_endpoint.deserialize_query(
+        out["vpc_endpoint"] = capo_redshift.types.vpc_endpoint._deserialize_query(
             child_vpc_endpoint
         )
     return out

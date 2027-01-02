@@ -18,5 +18,5 @@ RecommendationCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommendationCategory:
+def _deserialize_json(data: str) -> RecommendationCategory:
     return cast(RecommendationCategory, data)

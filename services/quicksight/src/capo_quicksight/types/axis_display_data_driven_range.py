@@ -8,11 +8,11 @@ class AxisDisplayDataDrivenRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisDisplayDataDrivenRange) -> dict:
+def _serialize_json(value: AxisDisplayDataDrivenRange) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AxisDisplayDataDrivenRange:
+def _deserialize_json(data: dict) -> AxisDisplayDataDrivenRange:
     out: AxisDisplayDataDrivenRange = {}  # type: ignore[typeddict-item]
     return out

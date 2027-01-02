@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CrawlerRunningException":
-            raise capo_glue.errors.crawler_running_exception.CrawlerRunningException.from_aws_json_1_1(
+            raise capo_glue.errors.crawler_running_exception.CrawlerRunningException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException.from_aws_json_1_1(
+            raise capo_glue.errors.entity_not_found_exception.EntityNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationTimeoutException":
-            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException.from_aws_json_1_1(
+            raise capo_glue.errors.operation_timeout_exception.OperationTimeoutException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -105,7 +105,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSGlue.StartCrawler"
     body: bytes | None = json.dumps(
-        capo_glue.types.start_crawler_request.serialize_aws_json_1_1(input_),
+        capo_glue.types.start_crawler_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

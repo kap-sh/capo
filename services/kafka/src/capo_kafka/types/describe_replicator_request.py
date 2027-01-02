@@ -14,6 +14,6 @@ class DescribeReplicatorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeReplicatorRequest) -> dict:
+def _serialize_json(value: DescribeReplicatorRequest) -> dict:
     out: dict = {}
     return out

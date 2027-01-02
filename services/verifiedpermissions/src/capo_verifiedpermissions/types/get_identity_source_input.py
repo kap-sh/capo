@@ -19,7 +19,7 @@ class GetIdentitySourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetIdentitySourceInput) -> dict:
+def _serialize_aws_json_1_0(value: GetIdentitySourceInput) -> dict:
     out: dict = {}
     out["policyStoreId"] = value["policy_store_id"]
     out["identitySourceId"] = value["identity_source_id"]

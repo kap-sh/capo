@@ -9,5 +9,5 @@ InitiateAs: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiateAs) -> str:
+def _serialize_json(value: InitiateAs) -> str:
     return value

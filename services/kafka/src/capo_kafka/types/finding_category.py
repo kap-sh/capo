@@ -13,5 +13,5 @@ FindingCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FindingCategory:
+def _deserialize_json(data: str) -> FindingCategory:
     return cast(FindingCategory, data)

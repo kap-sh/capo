@@ -16,14 +16,14 @@ class AudioSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSpecification) -> dict:
+def _serialize_json(value: AudioSpecification) -> dict:
     out: dict = {}
     out["maxLengthMs"] = value["max_length_ms"]
     out["endTimeoutMs"] = value["end_timeout_ms"]
     return out
 
 
-def deserialize_json(data: dict) -> AudioSpecification:
+def _deserialize_json(data: dict) -> AudioSpecification:
     out: AudioSpecification = {}  # type: ignore[typeddict-item]
     if data.get("maxLengthMs") is not None:
         out["max_length_ms"] = data["maxLengthMs"]

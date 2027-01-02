@@ -32,7 +32,7 @@ ParticipantTimerValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantTimerValue) -> dict:
+def _serialize_json(value: ParticipantTimerValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ParticipantTimerValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: ParticipantTimerValue) -> dict:
         import capo_connect.types.participant_timer_action
 
         return {
-            "ParticipantTimerAction": capo_connect.types.participant_timer_action.serialize_json(
+            "ParticipantTimerAction": capo_connect.types.participant_timer_action._serialize_json(
                 value["ParticipantTimerAction"]
             )
         }

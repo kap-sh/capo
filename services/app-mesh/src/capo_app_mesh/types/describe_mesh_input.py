@@ -17,6 +17,6 @@ class DescribeMeshInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMeshInput) -> dict:
+def _serialize_json(value: DescribeMeshInput) -> dict:
     out: dict = {}
     return out

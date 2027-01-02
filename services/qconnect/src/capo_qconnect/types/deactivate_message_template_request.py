@@ -20,7 +20,7 @@ class DeactivateMessageTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeactivateMessageTemplateRequest) -> dict:
+def _serialize_json(value: DeactivateMessageTemplateRequest) -> dict:
     out: dict = {}
     out["versionNumber"] = value["version_number"]
     return out

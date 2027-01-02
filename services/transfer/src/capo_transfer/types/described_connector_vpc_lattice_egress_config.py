@@ -17,7 +17,7 @@ class DescribedConnectorVpcLatticeEgressConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedConnectorVpcLatticeEgressConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedConnectorVpcLatticeEgressConfig:
     out: DescribedConnectorVpcLatticeEgressConfig = {}  # type: ignore[typeddict-item]
     if data.get("ResourceConfigurationArn") is not None:
         out["resource_configuration_arn"] = data["ResourceConfigurationArn"]

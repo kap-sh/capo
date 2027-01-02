@@ -17,7 +17,7 @@ class DryRunConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DryRunConfigOutput:
+def _deserialize_json(data: dict) -> DryRunConfigOutput:
     out: DryRunConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("DryRunId") is not None:
         out["dry_run_id"] = data["DryRunId"]

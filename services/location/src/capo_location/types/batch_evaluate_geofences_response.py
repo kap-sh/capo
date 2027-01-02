@@ -14,13 +14,13 @@ class BatchEvaluateGeofencesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchEvaluateGeofencesResponse:
+def _deserialize_json(data: dict) -> BatchEvaluateGeofencesResponse:
     out: BatchEvaluateGeofencesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_location.types.batch_evaluate_geofences_error_list
 
         out["errors"] = (
-            capo_location.types.batch_evaluate_geofences_error_list.deserialize_json(
+            capo_location.types.batch_evaluate_geofences_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> BatchEvaluateGeofencesResponse:
     return out
 
 
-def redact_sensitive(value: BatchEvaluateGeofencesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchEvaluateGeofencesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "errors" in value:
         import capo_location.types.batch_evaluate_geofences_error_list
 
         out["errors"] = (
-            capo_location.types.batch_evaluate_geofences_error_list.redact_sensitive(
+            capo_location.types.batch_evaluate_geofences_error_list._redact_sensitive(
                 value["errors"]
             )
         )

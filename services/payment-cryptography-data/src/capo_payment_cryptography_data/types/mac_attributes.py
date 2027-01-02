@@ -64,7 +64,7 @@ MacAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MacAttributes) -> dict:
+def _serialize_json(value: MacAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MacAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -73,7 +73,7 @@ def serialize_json(value: MacAttributes) -> dict:
         import capo_payment_cryptography_data.types.mac_algorithm
 
         return {
-            "Algorithm": capo_payment_cryptography_data.types.mac_algorithm.serialize_json(
+            "Algorithm": capo_payment_cryptography_data.types.mac_algorithm._serialize_json(
                 value["Algorithm"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_json(value: MacAttributes) -> dict:
         import capo_payment_cryptography_data.types.mac_algorithm_emv
 
         return {
-            "EmvMac": capo_payment_cryptography_data.types.mac_algorithm_emv.serialize_json(
+            "EmvMac": capo_payment_cryptography_data.types.mac_algorithm_emv._serialize_json(
                 value["EmvMac"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_json(value: MacAttributes) -> dict:
         import capo_payment_cryptography_data.types.mac_algorithm_dukpt
 
         return {
-            "DukptIso9797Algorithm1": capo_payment_cryptography_data.types.mac_algorithm_dukpt.serialize_json(
+            "DukptIso9797Algorithm1": capo_payment_cryptography_data.types.mac_algorithm_dukpt._serialize_json(
                 value["DukptIso9797Algorithm1"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_json(value: MacAttributes) -> dict:
         import capo_payment_cryptography_data.types.mac_algorithm_dukpt
 
         return {
-            "DukptIso9797Algorithm3": capo_payment_cryptography_data.types.mac_algorithm_dukpt.serialize_json(
+            "DukptIso9797Algorithm3": capo_payment_cryptography_data.types.mac_algorithm_dukpt._serialize_json(
                 value["DukptIso9797Algorithm3"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_json(value: MacAttributes) -> dict:
         import capo_payment_cryptography_data.types.mac_algorithm_dukpt
 
         return {
-            "DukptCmac": capo_payment_cryptography_data.types.mac_algorithm_dukpt.serialize_json(
+            "DukptCmac": capo_payment_cryptography_data.types.mac_algorithm_dukpt._serialize_json(
                 value["DukptCmac"]
             )
         }
@@ -113,7 +113,7 @@ def serialize_json(value: MacAttributes) -> dict:
         import capo_payment_cryptography_data.types.mac_algorithm_zka_generate
 
         return {
-            "ZkaGenerate": capo_payment_cryptography_data.types.mac_algorithm_zka_generate.serialize_json(
+            "ZkaGenerate": capo_payment_cryptography_data.types.mac_algorithm_zka_generate._serialize_json(
                 value["ZkaGenerate"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_json(value: MacAttributes) -> dict:
         import capo_payment_cryptography_data.types.mac_algorithm_zka_verify
 
         return {
-            "ZkaVerify": capo_payment_cryptography_data.types.mac_algorithm_zka_verify.serialize_json(
+            "ZkaVerify": capo_payment_cryptography_data.types.mac_algorithm_zka_verify._serialize_json(
                 value["ZkaVerify"]
             )
         }
@@ -129,13 +129,13 @@ def serialize_json(value: MacAttributes) -> dict:
         raise SerializationError("MacAttributes: no variant present")
 
 
-def redact_sensitive(value: MacAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: MacAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "EmvMac" in value:
         import capo_payment_cryptography_data.types.mac_algorithm_emv
 
         out["EmvMac"] = (
-            capo_payment_cryptography_data.types.mac_algorithm_emv.redact_sensitive(
+            capo_payment_cryptography_data.types.mac_algorithm_emv._redact_sensitive(
                 value["EmvMac"]
             )
         )
@@ -143,7 +143,7 @@ def redact_sensitive(value: MacAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.mac_algorithm_zka_generate
 
         out["ZkaGenerate"] = (
-            capo_payment_cryptography_data.types.mac_algorithm_zka_generate.redact_sensitive(
+            capo_payment_cryptography_data.types.mac_algorithm_zka_generate._redact_sensitive(
                 value["ZkaGenerate"]
             )
         )
@@ -151,7 +151,7 @@ def redact_sensitive(value: MacAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.mac_algorithm_zka_verify
 
         out["ZkaVerify"] = (
-            capo_payment_cryptography_data.types.mac_algorithm_zka_verify.redact_sensitive(
+            capo_payment_cryptography_data.types.mac_algorithm_zka_verify._redact_sensitive(
                 value["ZkaVerify"]
             )
         )

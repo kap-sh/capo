@@ -36,19 +36,19 @@ class RegisterTargetWithMaintenanceWindowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterTargetWithMaintenanceWindowRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterTargetWithMaintenanceWindowRequest) -> dict:
     out: dict = {}
     out["WindowId"] = value["window_id"]
     import capo_ssm.types.maintenance_window_resource_type
 
     out["ResourceType"] = (
-        capo_ssm.types.maintenance_window_resource_type.serialize_aws_json_1_1(
+        capo_ssm.types.maintenance_window_resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )
     import capo_ssm.types.targets
 
-    out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+    out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(value["targets"])
     if "owner_information" in value:
         out["OwnerInformation"] = value["owner_information"]
     if "name" in value:
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: RegisterTargetWithMaintenanceWindowRequest) ->
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: RegisterTargetWithMaintenanceWindowRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

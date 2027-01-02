@@ -19,7 +19,7 @@ class CancelLifecycleExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelLifecycleExecutionRequest) -> dict:
+def _serialize_json(value: CancelLifecycleExecutionRequest) -> dict:
     out: dict = {}
     out["lifecycleExecutionId"] = value["lifecycle_execution_id"]
     out["clientToken"] = value["client_token"]

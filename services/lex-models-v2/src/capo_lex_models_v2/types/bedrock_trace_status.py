@@ -9,9 +9,9 @@ BedrockTraceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockTraceStatus) -> str:
+def _serialize_json(value: BedrockTraceStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BedrockTraceStatus:
+def _deserialize_json(data: str) -> BedrockTraceStatus:
     return cast(BedrockTraceStatus, data)

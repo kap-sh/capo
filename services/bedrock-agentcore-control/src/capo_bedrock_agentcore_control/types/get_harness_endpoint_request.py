@@ -19,6 +19,6 @@ class GetHarnessEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHarnessEndpointRequest) -> dict:
+def _serialize_json(value: GetHarnessEndpointRequest) -> dict:
     out: dict = {}
     return out

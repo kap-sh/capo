@@ -10,9 +10,9 @@ FirewallFailOpenStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FirewallFailOpenStatus) -> str:
+def _serialize_aws_json_1_1(value: FirewallFailOpenStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FirewallFailOpenStatus:
+def _deserialize_aws_json_1_1(data: str) -> FirewallFailOpenStatus:
     return cast(FirewallFailOpenStatus, data)

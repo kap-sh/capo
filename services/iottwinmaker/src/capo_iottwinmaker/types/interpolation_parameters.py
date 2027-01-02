@@ -21,7 +21,7 @@ class InterpolationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterpolationParameters) -> dict:
+def _serialize_json(value: InterpolationParameters) -> dict:
     out: dict = {}
     if "interpolation_type" in value:
         out["interpolationType"] = value["interpolation_type"]

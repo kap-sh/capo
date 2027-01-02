@@ -20,7 +20,7 @@ class StorageProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StorageProfileSummary:
+def _deserialize_json(data: dict) -> StorageProfileSummary:
     out: StorageProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("storageProfileId") is not None:
         out["storage_profile_id"] = data["storageProfileId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> StorageProfileSummary:
         import capo_deadline.types.storage_profile_operating_system_family
 
         out["os_family"] = (
-            capo_deadline.types.storage_profile_operating_system_family.deserialize_json(
+            capo_deadline.types.storage_profile_operating_system_family._deserialize_json(
                 data["osFamily"]
             )
         )

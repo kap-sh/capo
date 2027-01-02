@@ -35,7 +35,7 @@ class ImprovementSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImprovementSummary:
+def _deserialize_json(data: dict) -> ImprovementSummary:
     out: ImprovementSummary = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:
         out["question_id"] = data["QuestionId"]
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> ImprovementSummary:
     if data.get("Risk") is not None:
         import capo_wellarchitected.types.risk
 
-        out["risk"] = capo_wellarchitected.types.risk.deserialize_json(data["Risk"])
+        out["risk"] = capo_wellarchitected.types.risk._deserialize_json(data["Risk"])
     if data.get("ImprovementPlanUrl") is not None:
         out["improvement_plan_url"] = data["ImprovementPlanUrl"]
     if data.get("ImprovementPlans") is not None:
         import capo_wellarchitected.types.choice_improvement_plans
 
         out["improvement_plans"] = (
-            capo_wellarchitected.types.choice_improvement_plans.deserialize_json(
+            capo_wellarchitected.types.choice_improvement_plans._deserialize_json(
                 data["ImprovementPlans"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ImprovementSummary:
         import capo_wellarchitected.types.jira_configuration
 
         out["jira_configuration"] = (
-            capo_wellarchitected.types.jira_configuration.deserialize_json(
+            capo_wellarchitected.types.jira_configuration._deserialize_json(
                 data["JiraConfiguration"]
             )
         )

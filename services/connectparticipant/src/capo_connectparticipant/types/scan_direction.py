@@ -9,5 +9,5 @@ ScanDirection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanDirection) -> str:
+def _serialize_json(value: ScanDirection) -> str:
     return value

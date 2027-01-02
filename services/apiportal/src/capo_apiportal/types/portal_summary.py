@@ -59,7 +59,7 @@ class PortalSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PortalSummary:
+def _deserialize_json(data: dict) -> PortalSummary:
     out: PortalSummary = {}  # type: ignore[typeddict-item]
     if data.get("portalId") is not None:
         out["portal_id"] = data["portalId"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> PortalSummary:
         import capo_apiportal.types.endpoint_configuration_response
 
         out["endpoint_configuration"] = (
-            capo_apiportal.types.endpoint_configuration_response.deserialize_json(
+            capo_apiportal.types.endpoint_configuration_response._deserialize_json(
                 data["endpointConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> PortalSummary:
     if data.get("authorization") is not None:
         import capo_apiportal.types.authorization
 
-        out["authorization"] = capo_apiportal.types.authorization.deserialize_json(
+        out["authorization"] = capo_apiportal.types.authorization._deserialize_json(
             data["authorization"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> PortalSummary:
     if data.get("portalContent") is not None:
         import capo_apiportal.types.portal_content
 
-        out["portal_content"] = capo_apiportal.types.portal_content.deserialize_json(
+        out["portal_content"] = capo_apiportal.types.portal_content._deserialize_json(
             data["portalContent"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> PortalSummary:
         import capo_apiportal.types.included_product_arns
 
         out["included_product_arns"] = (
-            capo_apiportal.types.included_product_arns.deserialize_json(
+            capo_apiportal.types.included_product_arns._deserialize_json(
                 data["includedProductArns"]
             )
         )
@@ -108,21 +108,21 @@ def deserialize_json(data: dict) -> PortalSummary:
     if data.get("publishStatus") is not None:
         import capo_apiportal.types.publish_status
 
-        out["publish_status"] = capo_apiportal.types.publish_status.deserialize_json(
+        out["publish_status"] = capo_apiportal.types.publish_status._deserialize_json(
             data["publishStatus"]
         )
     if data.get("statusException") is not None:
         import capo_apiportal.types.portal_status_exception
 
         out["status_exception"] = (
-            capo_apiportal.types.portal_status_exception.deserialize_json(
+            capo_apiportal.types.portal_status_exception._deserialize_json(
                 data["statusException"]
             )
         )
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> PortalSummary:
     if data.get("publishedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["published_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["published_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["publishedAt"]
         )
     if data.get("publishDescription") is not None:
@@ -142,5 +142,5 @@ def deserialize_json(data: dict) -> PortalSummary:
     if data.get("preview") is not None:
         import capo_apiportal.types.preview
 
-        out["preview"] = capo_apiportal.types.preview.deserialize_json(data["preview"])
+        out["preview"] = capo_apiportal.types.preview._deserialize_json(data["preview"])
     return out

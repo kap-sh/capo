@@ -14,7 +14,7 @@ class SpaceDataAccessRole(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SpaceDataAccessRole:
+def _deserialize_cbor(data: dict) -> SpaceDataAccessRole:
     out: SpaceDataAccessRole = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

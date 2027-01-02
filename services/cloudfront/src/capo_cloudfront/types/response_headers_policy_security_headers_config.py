@@ -43,56 +43,56 @@ class ResponseHeadersPolicySecurityHeadersConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ResponseHeadersPolicySecurityHeadersConfig, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "xss_protection" in value:
         import capo_cloudfront.types.response_headers_policy_xss_protection
 
-        capo_cloudfront.types.response_headers_policy_xss_protection.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_xss_protection._serialize_xml(
             value["xss_protection"], el, "XSSProtection"
         )
     if "frame_options" in value:
         import capo_cloudfront.types.response_headers_policy_frame_options
 
-        capo_cloudfront.types.response_headers_policy_frame_options.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_frame_options._serialize_xml(
             value["frame_options"], el, "FrameOptions"
         )
     if "referrer_policy" in value:
         import capo_cloudfront.types.response_headers_policy_referrer_policy
 
-        capo_cloudfront.types.response_headers_policy_referrer_policy.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_referrer_policy._serialize_xml(
             value["referrer_policy"], el, "ReferrerPolicy"
         )
     if "content_security_policy" in value:
         import capo_cloudfront.types.response_headers_policy_content_security_policy
 
-        capo_cloudfront.types.response_headers_policy_content_security_policy.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_content_security_policy._serialize_xml(
             value["content_security_policy"], el, "ContentSecurityPolicy"
         )
     if "content_type_options" in value:
         import capo_cloudfront.types.response_headers_policy_content_type_options
 
-        capo_cloudfront.types.response_headers_policy_content_type_options.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_content_type_options._serialize_xml(
             value["content_type_options"], el, "ContentTypeOptions"
         )
     if "strict_transport_security" in value:
         import capo_cloudfront.types.response_headers_policy_strict_transport_security
 
-        capo_cloudfront.types.response_headers_policy_strict_transport_security.serialize_xml(
+        capo_cloudfront.types.response_headers_policy_strict_transport_security._serialize_xml(
             value["strict_transport_security"], el, "StrictTransportSecurity"
         )
 
 
-def deserialize_xml(el: Element) -> ResponseHeadersPolicySecurityHeadersConfig:
+def _deserialize_xml(el: Element) -> ResponseHeadersPolicySecurityHeadersConfig:
     out: ResponseHeadersPolicySecurityHeadersConfig = {}  # type: ignore[typeddict-item]
     child_xss_protection = el.find("XSSProtection")
     if child_xss_protection is not None:
         import capo_cloudfront.types.response_headers_policy_xss_protection
 
         out["xss_protection"] = (
-            capo_cloudfront.types.response_headers_policy_xss_protection.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_xss_protection._deserialize_xml(
                 child_xss_protection
             )
         )
@@ -101,7 +101,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicySecurityHeadersConfig:
         import capo_cloudfront.types.response_headers_policy_frame_options
 
         out["frame_options"] = (
-            capo_cloudfront.types.response_headers_policy_frame_options.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_frame_options._deserialize_xml(
                 child_frame_options
             )
         )
@@ -110,7 +110,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicySecurityHeadersConfig:
         import capo_cloudfront.types.response_headers_policy_referrer_policy
 
         out["referrer_policy"] = (
-            capo_cloudfront.types.response_headers_policy_referrer_policy.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_referrer_policy._deserialize_xml(
                 child_referrer_policy
             )
         )
@@ -119,7 +119,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicySecurityHeadersConfig:
         import capo_cloudfront.types.response_headers_policy_content_security_policy
 
         out["content_security_policy"] = (
-            capo_cloudfront.types.response_headers_policy_content_security_policy.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_content_security_policy._deserialize_xml(
                 child_content_security_policy
             )
         )
@@ -128,7 +128,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicySecurityHeadersConfig:
         import capo_cloudfront.types.response_headers_policy_content_type_options
 
         out["content_type_options"] = (
-            capo_cloudfront.types.response_headers_policy_content_type_options.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_content_type_options._deserialize_xml(
                 child_content_type_options
             )
         )
@@ -137,7 +137,7 @@ def deserialize_xml(el: Element) -> ResponseHeadersPolicySecurityHeadersConfig:
         import capo_cloudfront.types.response_headers_policy_strict_transport_security
 
         out["strict_transport_security"] = (
-            capo_cloudfront.types.response_headers_policy_strict_transport_security.deserialize_xml(
+            capo_cloudfront.types.response_headers_policy_strict_transport_security._deserialize_xml(
                 child_strict_transport_security
             )
         )

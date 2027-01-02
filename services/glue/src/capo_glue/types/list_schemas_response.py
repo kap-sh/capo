@@ -19,13 +19,13 @@ class ListSchemasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSchemasResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSchemasResponse:
     out: ListSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("Schemas") is not None:
         import capo_glue.types.schema_list_definition
 
         out["schemas"] = (
-            capo_glue.types.schema_list_definition.deserialize_aws_json_1_1(
+            capo_glue.types.schema_list_definition._deserialize_aws_json_1_1(
                 data["Schemas"]
             )
         )

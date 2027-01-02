@@ -16,26 +16,26 @@ class TsId3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TsId3Configuration) -> dict:
+def _serialize_json(value: TsId3Configuration) -> dict:
     out: dict = {}
     if "sample_aes_audio_setup_information_tag" in value:
         import capo_mediapackagev2.types.sample_aes_audio_setup_information_tag
 
         out["SampleAesAudioSetupInformationTag"] = (
-            capo_mediapackagev2.types.sample_aes_audio_setup_information_tag.serialize_json(
+            capo_mediapackagev2.types.sample_aes_audio_setup_information_tag._serialize_json(
                 value["sample_aes_audio_setup_information_tag"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TsId3Configuration:
+def _deserialize_json(data: dict) -> TsId3Configuration:
     out: TsId3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("SampleAesAudioSetupInformationTag") is not None:
         import capo_mediapackagev2.types.sample_aes_audio_setup_information_tag
 
         out["sample_aes_audio_setup_information_tag"] = (
-            capo_mediapackagev2.types.sample_aes_audio_setup_information_tag.deserialize_json(
+            capo_mediapackagev2.types.sample_aes_audio_setup_information_tag._deserialize_json(
                 data["SampleAesAudioSetupInformationTag"]
             )
         )

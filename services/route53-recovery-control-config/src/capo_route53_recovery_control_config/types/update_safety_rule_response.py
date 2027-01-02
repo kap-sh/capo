@@ -21,13 +21,13 @@ class UpdateSafetyRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSafetyRuleResponse:
+def _deserialize_json(data: dict) -> UpdateSafetyRuleResponse:
     out: UpdateSafetyRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("AssertionRule") is not None:
         import capo_route53_recovery_control_config.types.assertion_rule
 
         out["assertion_rule"] = (
-            capo_route53_recovery_control_config.types.assertion_rule.deserialize_json(
+            capo_route53_recovery_control_config.types.assertion_rule._deserialize_json(
                 data["AssertionRule"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> UpdateSafetyRuleResponse:
         import capo_route53_recovery_control_config.types.gating_rule
 
         out["gating_rule"] = (
-            capo_route53_recovery_control_config.types.gating_rule.deserialize_json(
+            capo_route53_recovery_control_config.types.gating_rule._deserialize_json(
                 data["GatingRule"]
             )
         )

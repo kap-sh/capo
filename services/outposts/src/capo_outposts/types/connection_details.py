@@ -31,7 +31,7 @@ class ConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectionDetails:
+def _deserialize_json(data: dict) -> ConnectionDetails:
     out: ConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("ClientPublicKey") is not None:
         out["client_public_key"] = data["ClientPublicKey"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ConnectionDetails:
     if data.get("AllowedIps") is not None:
         import capo_outposts.types.cidr_list
 
-        out["allowed_ips"] = capo_outposts.types.cidr_list.deserialize_json(
+        out["allowed_ips"] = capo_outposts.types.cidr_list._deserialize_json(
             data["AllowedIps"]
         )
     return out

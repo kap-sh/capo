@@ -21,7 +21,7 @@ class NotificationRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotificationRuleSummary:
+def _deserialize_json(data: dict) -> NotificationRuleSummary:
     out: NotificationRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

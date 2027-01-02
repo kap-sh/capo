@@ -17,7 +17,7 @@ class UpdateProjectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateProjectResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateProjectResponse:
     out: UpdateProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -26,14 +26,14 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateProjectResponse:
     if data.get("Status") is not None:
         import capo_textract.types.project_status
 
-        out["status"] = capo_textract.types.project_status.deserialize_aws_json_1_1(
+        out["status"] = capo_textract.types.project_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateProjectResponse:
+def _deserialize_cbor(data: dict) -> UpdateProjectResponse:
     out: UpdateProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProjectArn") is not None:
         out["project_arn"] = data["ProjectArn"]
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> UpdateProjectResponse:
     if data.get("Status") is not None:
         import capo_textract.types.project_status
 
-        out["status"] = capo_textract.types.project_status.deserialize_cbor(
+        out["status"] = capo_textract.types.project_status._deserialize_cbor(
             data["Status"]
         )
     return out

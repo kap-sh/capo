@@ -17,7 +17,7 @@ class Expression(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Expression, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -25,7 +25,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}ExpressionValue", str(value["expression_value"])))
 
 
-def deserialize_query(el: Element) -> Expression:
+def _deserialize_query(el: Element) -> Expression:
     out: Expression = {}  # type: ignore[typeddict-item]
     child_expression_name = el.find("ExpressionName")
     if child_expression_name is not None:

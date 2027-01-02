@@ -14,12 +14,14 @@ class GetDefaultPatchBaselineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDefaultPatchBaselineRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDefaultPatchBaselineRequest) -> dict:
     out: dict = {}
     if "operating_system" in value:
         import capo_ssm.types.operating_system
 
-        out["OperatingSystem"] = capo_ssm.types.operating_system.serialize_aws_json_1_1(
-            value["operating_system"]
+        out["OperatingSystem"] = (
+            capo_ssm.types.operating_system._serialize_aws_json_1_1(
+                value["operating_system"]
+            )
         )
     return out

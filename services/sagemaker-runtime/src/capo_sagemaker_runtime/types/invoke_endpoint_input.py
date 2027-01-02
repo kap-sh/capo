@@ -65,18 +65,18 @@ class InvokeEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeEndpointInput) -> dict:
+def _serialize_json(value: InvokeEndpointInput) -> dict:
     out: dict = {}
     if "body" in value:
         import capo_sagemaker_runtime.types.body_blob
 
-        out["Body"] = capo_sagemaker_runtime.types.body_blob.serialize_json(
+        out["Body"] = capo_sagemaker_runtime.types.body_blob._serialize_json(
             value["body"]
         )
     return out
 
 
-def redact_sensitive(value: InvokeEndpointInput) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeEndpointInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

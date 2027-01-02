@@ -14,12 +14,12 @@ class DatasetChanges(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetChanges) -> dict:
+def _serialize_aws_json_1_1(value: DatasetChanges) -> dict:
     out: dict = {}
     import capo_rekognition.types.ground_truth_blob
 
     out["GroundTruth"] = (
-        capo_rekognition.types.ground_truth_blob.serialize_aws_json_1_1(
+        capo_rekognition.types.ground_truth_blob._serialize_aws_json_1_1(
             value["ground_truth"]
         )
     )

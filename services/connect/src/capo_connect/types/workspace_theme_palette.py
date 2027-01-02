@@ -23,59 +23,59 @@ class WorkspaceThemePalette(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkspaceThemePalette) -> dict:
+def _serialize_json(value: WorkspaceThemePalette) -> dict:
     out: dict = {}
     if "header" in value:
         import capo_connect.types.palette_header
 
-        out["Header"] = capo_connect.types.palette_header.serialize_json(
+        out["Header"] = capo_connect.types.palette_header._serialize_json(
             value["header"]
         )
     if "navigation" in value:
         import capo_connect.types.palette_navigation
 
-        out["Navigation"] = capo_connect.types.palette_navigation.serialize_json(
+        out["Navigation"] = capo_connect.types.palette_navigation._serialize_json(
             value["navigation"]
         )
     if "canvas" in value:
         import capo_connect.types.palette_canvas
 
-        out["Canvas"] = capo_connect.types.palette_canvas.serialize_json(
+        out["Canvas"] = capo_connect.types.palette_canvas._serialize_json(
             value["canvas"]
         )
     if "primary" in value:
         import capo_connect.types.palette_primary
 
-        out["Primary"] = capo_connect.types.palette_primary.serialize_json(
+        out["Primary"] = capo_connect.types.palette_primary._serialize_json(
             value["primary"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> WorkspaceThemePalette:
+def _deserialize_json(data: dict) -> WorkspaceThemePalette:
     out: WorkspaceThemePalette = {}  # type: ignore[typeddict-item]
     if data.get("Header") is not None:
         import capo_connect.types.palette_header
 
-        out["header"] = capo_connect.types.palette_header.deserialize_json(
+        out["header"] = capo_connect.types.palette_header._deserialize_json(
             data["Header"]
         )
     if data.get("Navigation") is not None:
         import capo_connect.types.palette_navigation
 
-        out["navigation"] = capo_connect.types.palette_navigation.deserialize_json(
+        out["navigation"] = capo_connect.types.palette_navigation._deserialize_json(
             data["Navigation"]
         )
     if data.get("Canvas") is not None:
         import capo_connect.types.palette_canvas
 
-        out["canvas"] = capo_connect.types.palette_canvas.deserialize_json(
+        out["canvas"] = capo_connect.types.palette_canvas._deserialize_json(
             data["Canvas"]
         )
     if data.get("Primary") is not None:
         import capo_connect.types.palette_primary
 
-        out["primary"] = capo_connect.types.palette_primary.deserialize_json(
+        out["primary"] = capo_connect.types.palette_primary._deserialize_json(
             data["Primary"]
         )
     return out

@@ -26,7 +26,7 @@ class DataRepositoryTaskStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTaskStatus:
+def _deserialize_aws_json_1_1(data: dict) -> DataRepositoryTaskStatus:
     out: DataRepositoryTaskStatus = {}  # type: ignore[typeddict-item]
     if data.get("TotalCount") is not None:
         out["total_count"] = data["TotalCount"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataRepositoryTaskStatus:
         import capo_fsx.types.last_updated_time
 
         out["last_updated_time"] = (
-            capo_fsx.types.last_updated_time.deserialize_aws_json_1_1(
+            capo_fsx.types.last_updated_time._deserialize_aws_json_1_1(
                 data["LastUpdatedTime"]
             )
         )

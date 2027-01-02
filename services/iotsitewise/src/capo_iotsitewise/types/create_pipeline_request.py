@@ -39,7 +39,7 @@ class CreatePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePipelineRequest) -> dict:
+def _serialize_json(value: CreatePipelineRequest) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     if "description" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: CreatePipelineRequest) -> dict:
         import capo_iotsitewise.types.environment_variables_map
 
         out["environmentVariables"] = (
-            capo_iotsitewise.types.environment_variables_map.serialize_json(
+            capo_iotsitewise.types.environment_variables_map._serialize_json(
                 value["environment_variables"]
             )
         )
@@ -56,32 +56,34 @@ def serialize_json(value: CreatePipelineRequest) -> dict:
         import capo_iotsitewise.types.artifacts_persistence_configuration
 
         out["artifactsPersistenceConfiguration"] = (
-            capo_iotsitewise.types.artifacts_persistence_configuration.serialize_json(
+            capo_iotsitewise.types.artifacts_persistence_configuration._serialize_json(
                 value["artifacts_persistence_configuration"]
             )
         )
     import capo_iotsitewise.types.compute_node_list
 
-    out["computations"] = capo_iotsitewise.types.compute_node_list.serialize_json(
+    out["computations"] = capo_iotsitewise.types.compute_node_list._serialize_json(
         value["computations"]
     )
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreatePipelineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePipelineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         out["environment_variables"] = "*** Sensitive Data Redacted ***"
     if "computations" in value:
         import capo_iotsitewise.types.compute_node_list
 
-        out["computations"] = capo_iotsitewise.types.compute_node_list.redact_sensitive(
-            value["computations"]
+        out["computations"] = (
+            capo_iotsitewise.types.compute_node_list._redact_sensitive(
+                value["computations"]
+            )
         )
     return out

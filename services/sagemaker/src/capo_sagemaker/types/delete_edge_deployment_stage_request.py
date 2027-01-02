@@ -18,7 +18,7 @@ class DeleteEdgeDeploymentStageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEdgeDeploymentStageRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEdgeDeploymentStageRequest) -> dict:
     out: dict = {}
     if "edge_deployment_plan_name" in value:
         out["EdgeDeploymentPlanName"] = value["edge_deployment_plan_name"]

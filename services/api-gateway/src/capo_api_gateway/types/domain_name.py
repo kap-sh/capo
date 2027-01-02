@@ -80,7 +80,7 @@ class DomainName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainName:
+def _deserialize_json(data: dict) -> DomainName:
     out: DomainName = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> DomainName:
         import capo_api_gateway.types.timestamp
 
         out["certificate_upload_date"] = (
-            capo_api_gateway.types.timestamp.deserialize_json(
+            capo_api_gateway.types.timestamp._deserialize_json(
                 data["certificateUploadDate"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> DomainName:
         import capo_api_gateway.types.endpoint_configuration
 
         out["endpoint_configuration"] = (
-            capo_api_gateway.types.endpoint_configuration.deserialize_json(
+            capo_api_gateway.types.endpoint_configuration._deserialize_json(
                 data["endpointConfiguration"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> DomainName:
         import capo_api_gateway.types.domain_name_status
 
         out["domain_name_status"] = (
-            capo_api_gateway.types.domain_name_status.deserialize_json(
+            capo_api_gateway.types.domain_name_status._deserialize_json(
                 data["domainNameStatus"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> DomainName:
         import capo_api_gateway.types.security_policy
 
         out["security_policy"] = (
-            capo_api_gateway.types.security_policy.deserialize_json(
+            capo_api_gateway.types.security_policy._deserialize_json(
                 data["securityPolicy"]
             )
         )
@@ -142,21 +142,21 @@ def deserialize_json(data: dict) -> DomainName:
         import capo_api_gateway.types.endpoint_access_mode
 
         out["endpoint_access_mode"] = (
-            capo_api_gateway.types.endpoint_access_mode.deserialize_json(
+            capo_api_gateway.types.endpoint_access_mode._deserialize_json(
                 data["endpointAccessMode"]
             )
         )
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     if data.get("mutualTlsAuthentication") is not None:
         import capo_api_gateway.types.mutual_tls_authentication
 
         out["mutual_tls_authentication"] = (
-            capo_api_gateway.types.mutual_tls_authentication.deserialize_json(
+            capo_api_gateway.types.mutual_tls_authentication._deserialize_json(
                 data["mutualTlsAuthentication"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> DomainName:
     if data.get("routingMode") is not None:
         import capo_api_gateway.types.routing_mode
 
-        out["routing_mode"] = capo_api_gateway.types.routing_mode.deserialize_json(
+        out["routing_mode"] = capo_api_gateway.types.routing_mode._deserialize_json(
             data["routingMode"]
         )
     return out

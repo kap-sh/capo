@@ -16,13 +16,13 @@ class RulesExtractionDefinitionIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RulesExtractionDefinitionIdentifier) -> dict:
+def _serialize_json(value: RulesExtractionDefinitionIdentifier) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> RulesExtractionDefinitionIdentifier:
+def _deserialize_json(data: dict) -> RulesExtractionDefinitionIdentifier:
     out: RulesExtractionDefinitionIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]

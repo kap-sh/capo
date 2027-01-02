@@ -13,5 +13,5 @@ DialogState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DialogState:
+def _deserialize_json(data: str) -> DialogState:
     return cast(DialogState, data)

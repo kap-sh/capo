@@ -9,13 +9,13 @@ class IdMappingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingConfig) -> dict:
+def _serialize_json(value: IdMappingConfig) -> dict:
     out: dict = {}
     out["allowUseAsDimensionColumn"] = value.get("allow_use_as_dimension_column", False)
     return out
 
 
-def deserialize_json(data: dict) -> IdMappingConfig:
+def _deserialize_json(data: dict) -> IdMappingConfig:
     out: IdMappingConfig = {}  # type: ignore[typeddict-item]
     if data.get("allowUseAsDimensionColumn") is not None:
         out["allow_use_as_dimension_column"] = data["allowUseAsDimensionColumn"]

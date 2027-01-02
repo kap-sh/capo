@@ -19,7 +19,7 @@ class BatchAssociateApprovalRuleTemplateWithRepositoriesInput(TypedDict, closed=
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: BatchAssociateApprovalRuleTemplateWithRepositoriesInput,
 ) -> dict:
     out: dict = {}
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(
     import capo_codecommit.types.repository_name_list
 
     out["repositoryNames"] = (
-        capo_codecommit.types.repository_name_list.serialize_aws_json_1_1(
+        capo_codecommit.types.repository_name_list._serialize_aws_json_1_1(
             value["repository_names"]
         )
     )

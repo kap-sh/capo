@@ -11,18 +11,18 @@ AutoInvestigationEntryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoInvestigationEntryList) -> list:
+def _serialize_cbor(value: AutoInvestigationEntryList) -> list:
     import capo_cloudwatchomni.types.auto_investigation_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatchomni.types.auto_investigation_entry.serialize_cbor(item)
+            capo_cloudwatchomni.types.auto_investigation_entry._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> AutoInvestigationEntryList:
+def _deserialize_cbor(data: list) -> AutoInvestigationEntryList:
     import capo_cloudwatchomni.types.auto_investigation_entry
 
     out: AutoInvestigationEntryList = []
@@ -30,6 +30,6 @@ def deserialize_cbor(data: list) -> AutoInvestigationEntryList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.auto_investigation_entry.deserialize_cbor(item)
+            capo_cloudwatchomni.types.auto_investigation_entry._deserialize_cbor(item)
         )
     return out

@@ -11,7 +11,7 @@ class ShredderSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShredderSettings) -> dict:
+def _serialize_json(value: ShredderSettings) -> dict:
     out: dict = {}
     if "can_process_manually" in value:
         out["canProcessManually"] = value["can_process_manually"]
@@ -20,7 +20,7 @@ def serialize_json(value: ShredderSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ShredderSettings:
+def _deserialize_json(data: dict) -> ShredderSettings:
     out: ShredderSettings = {}  # type: ignore[typeddict-item]
     if data.get("canProcessManually") is not None:
         out["can_process_manually"] = data["canProcessManually"]

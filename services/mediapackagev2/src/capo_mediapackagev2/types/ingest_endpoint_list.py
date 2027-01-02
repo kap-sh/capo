@@ -11,12 +11,12 @@ IngestEndpointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IngestEndpointList:
+def _deserialize_json(data: list) -> IngestEndpointList:
     import capo_mediapackagev2.types.ingest_endpoint
 
     out: IngestEndpointList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackagev2.types.ingest_endpoint.deserialize_json(item))
+        out.append(capo_mediapackagev2.types.ingest_endpoint._deserialize_json(item))
     return out

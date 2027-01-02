@@ -31,13 +31,13 @@ class ConformancePackEvaluationFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackEvaluationFilters) -> dict:
+def _serialize_aws_json_1_1(value: ConformancePackEvaluationFilters) -> dict:
     out: dict = {}
     if "config_rule_names" in value:
         import capo_config_service.types.conformance_pack_config_rule_names
 
         out["ConfigRuleNames"] = (
-            capo_config_service.types.conformance_pack_config_rule_names.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_config_rule_names._serialize_aws_json_1_1(
                 value["config_rule_names"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ConformancePackEvaluationFilters) -> dict:
         import capo_config_service.types.conformance_pack_compliance_type
 
         out["ComplianceType"] = (
-            capo_config_service.types.conformance_pack_compliance_type.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_compliance_type._serialize_aws_json_1_1(
                 value["compliance_type"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ConformancePackEvaluationFilters) -> dict:
         import capo_config_service.types.conformance_pack_compliance_resource_ids
 
         out["ResourceIds"] = (
-            capo_config_service.types.conformance_pack_compliance_resource_ids.serialize_aws_json_1_1(
+            capo_config_service.types.conformance_pack_compliance_resource_ids._serialize_aws_json_1_1(
                 value["resource_ids"]
             )
         )

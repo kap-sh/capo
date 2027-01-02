@@ -11,7 +11,7 @@ CachediSCSIVolumes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CachediSCSIVolumes:
+def _deserialize_aws_json_1_1(data: list) -> CachediSCSIVolumes:
     import capo_storage_gateway.types.cachedi_scsi_volume
 
     out: CachediSCSIVolumes = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CachediSCSIVolumes:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.cachedi_scsi_volume.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.cachedi_scsi_volume._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -15,7 +15,7 @@ Metadata: TypeAlias = dict[
 
 
 # --- restXml ser/de ---
-def serialize_xml(input_to_serialize: Metadata, parent: Element, tag: str) -> None:
+def _serialize_xml(input_to_serialize: Metadata, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for key, value in input_to_serialize.items():
         entry = SubElement(el, "entry")
@@ -23,7 +23,7 @@ def serialize_xml(input_to_serialize: Metadata, parent: Element, tag: str) -> No
         SubElement(entry, "value").text = str(value)
 
 
-def deserialize_xml(el: Element) -> Metadata:
+def _deserialize_xml(el: Element) -> Metadata:
     out: Metadata = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -36,14 +36,16 @@ def deserialize_xml(el: Element) -> Metadata:
     return out
 
 
-def serialize_xml_flat(input_to_serialize: Metadata, parent: Element, tag: str) -> None:
+def _serialize_xml_flat(
+    input_to_serialize: Metadata, parent: Element, tag: str
+) -> None:
     for key, value in input_to_serialize.items():
         entry = SubElement(parent, tag)
         SubElement(entry, "key").text = str(key)
         SubElement(entry, "value").text = str(value)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> Metadata:
+def _deserialize_xml_flat(parent: Element, tag: str) -> Metadata:
     out: Metadata = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

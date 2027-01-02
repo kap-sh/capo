@@ -17,18 +17,18 @@ class CustomLogSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomLogSourceConfiguration) -> dict:
+def _serialize_json(value: CustomLogSourceConfiguration) -> dict:
     out: dict = {}
     import capo_securitylake.types.custom_log_source_crawler_configuration
 
     out["crawlerConfiguration"] = (
-        capo_securitylake.types.custom_log_source_crawler_configuration.serialize_json(
+        capo_securitylake.types.custom_log_source_crawler_configuration._serialize_json(
             value["crawler_configuration"]
         )
     )
     import capo_securitylake.types.aws_identity
 
-    out["providerIdentity"] = capo_securitylake.types.aws_identity.serialize_json(
+    out["providerIdentity"] = capo_securitylake.types.aws_identity._serialize_json(
         value["provider_identity"]
     )
     return out

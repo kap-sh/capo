@@ -23,14 +23,14 @@ class DisableFastSnapshotRestoresResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisableFastSnapshotRestoresResult:
+def _deserialize_ec2_query(el: Element) -> DisableFastSnapshotRestoresResult:
     out: DisableFastSnapshotRestoresResult = {}  # type: ignore[typeddict-item]
     child_successful = el.find("successful")
     if child_successful is not None:
         import capo_ec2.types.disable_fast_snapshot_restore_success_set
 
         out["successful"] = (
-            capo_ec2.types.disable_fast_snapshot_restore_success_set.deserialize_ec2_query(
+            capo_ec2.types.disable_fast_snapshot_restore_success_set._deserialize_ec2_query(
                 child_successful
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> DisableFastSnapshotRestoresResult:
         import capo_ec2.types.disable_fast_snapshot_restore_error_set
 
         out["unsuccessful"] = (
-            capo_ec2.types.disable_fast_snapshot_restore_error_set.deserialize_ec2_query(
+            capo_ec2.types.disable_fast_snapshot_restore_error_set._deserialize_ec2_query(
                 child_unsuccessful
             )
         )

@@ -8,11 +8,11 @@ class LandCoverSegmentationConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LandCoverSegmentationConfigInput) -> dict:
+def _serialize_json(value: LandCoverSegmentationConfigInput) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> LandCoverSegmentationConfigInput:
+def _deserialize_json(data: dict) -> LandCoverSegmentationConfigInput:
     out: LandCoverSegmentationConfigInput = {}  # type: ignore[typeddict-item]
     return out

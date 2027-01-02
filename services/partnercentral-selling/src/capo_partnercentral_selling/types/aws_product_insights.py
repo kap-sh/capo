@@ -36,13 +36,13 @@ class AwsProductInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsProductInsights:
+def _deserialize_aws_json_1_0(data: dict) -> AwsProductInsights:
     out: AwsProductInsights = {}  # type: ignore[typeddict-item]
     if data.get("CurrencyCode") is not None:
         import capo_partnercentral_selling.types.currency_code
 
         out["currency_code"] = (
-            capo_partnercentral_selling.types.currency_code.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.currency_code._deserialize_aws_json_1_0(
                 data["CurrencyCode"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductInsights:
         import capo_partnercentral_selling.types.payment_frequency
 
         out["frequency"] = (
-            capo_partnercentral_selling.types.payment_frequency.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.payment_frequency._deserialize_aws_json_1_0(
                 data["Frequency"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductInsights:
         import capo_partnercentral_selling.types.amount_map
 
         out["total_amount_by_category"] = (
-            capo_partnercentral_selling.types.amount_map.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.amount_map._deserialize_aws_json_1_0(
                 data["TotalAmountByCategory"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductInsights:
         import capo_partnercentral_selling.types.aws_products_list
 
         out["aws_products"] = (
-            capo_partnercentral_selling.types.aws_products_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_products_list._deserialize_aws_json_1_0(
                 data["AwsProducts"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> AwsProductInsights:
     return out
 
 
-def redact_sensitive(value: AwsProductInsights) -> dict[str, Any]:
+def _redact_sensitive(value: AwsProductInsights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "currency_code" in value:
         out["currency_code"] = "*** Sensitive Data Redacted ***"
@@ -109,7 +109,7 @@ def redact_sensitive(value: AwsProductInsights) -> dict[str, Any]:
         import capo_partnercentral_selling.types.amount_map
 
         out["total_amount_by_category"] = (
-            capo_partnercentral_selling.types.amount_map.redact_sensitive(
+            capo_partnercentral_selling.types.amount_map._redact_sensitive(
                 value["total_amount_by_category"]
             )
         )
@@ -117,7 +117,7 @@ def redact_sensitive(value: AwsProductInsights) -> dict[str, Any]:
         import capo_partnercentral_selling.types.aws_products_list
 
         out["aws_products"] = (
-            capo_partnercentral_selling.types.aws_products_list.redact_sensitive(
+            capo_partnercentral_selling.types.aws_products_list._redact_sensitive(
                 value["aws_products"]
             )
         )

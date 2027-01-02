@@ -20,7 +20,7 @@ class GenerateEmbedUrlForRegisteredUserWithIdentityResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> GenerateEmbedUrlForRegisteredUserWithIdentityResponse:
     out: GenerateEmbedUrlForRegisteredUserWithIdentityResponse = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_json(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GenerateEmbedUrlForRegisteredUserWithIdentityResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

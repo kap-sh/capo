@@ -11,5 +11,5 @@ PricingPreferenceOutcome: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PricingPreferenceOutcome:
+def _deserialize_json(data: str) -> PricingPreferenceOutcome:
     return cast(PricingPreferenceOutcome, data)

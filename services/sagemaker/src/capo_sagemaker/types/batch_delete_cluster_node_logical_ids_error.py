@@ -24,13 +24,13 @@ class BatchDeleteClusterNodeLogicalIdsError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodeLogicalIdsError:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteClusterNodeLogicalIdsError:
     out: BatchDeleteClusterNodeLogicalIdsError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_sagemaker.types.batch_delete_cluster_nodes_error_code
 
         out["code"] = (
-            capo_sagemaker.types.batch_delete_cluster_nodes_error_code.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_delete_cluster_nodes_error_code._deserialize_aws_json_1_1(
                 data["Code"]
             )
         )

@@ -54,7 +54,7 @@ class ManagedNotificationChildEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedNotificationChildEvent:
+def _deserialize_json(data: dict) -> ManagedNotificationChildEvent:
     out: ManagedNotificationChildEvent = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ManagedNotificationChildEvent:
         import capo_notifications.types.message_components
 
         out["message_components"] = (
-            capo_notifications.types.message_components.deserialize_json(
+            capo_notifications.types.message_components._deserialize_json(
                 data["messageComponents"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> ManagedNotificationChildEvent:
     if data.get("textParts") is not None:
         import capo_notifications.types.text_parts
 
-        out["text_parts"] = capo_notifications.types.text_parts.deserialize_json(
+        out["text_parts"] = capo_notifications.types.text_parts._deserialize_json(
             data["textParts"]
         )
     else:
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> ManagedNotificationChildEvent:
         import capo_notifications.types.aggregation_detail
 
         out["aggregation_detail"] = (
-            capo_notifications.types.aggregation_detail.deserialize_json(
+            capo_notifications.types.aggregation_detail._deserialize_json(
                 data["aggregationDetail"]
             )
         )

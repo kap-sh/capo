@@ -9,5 +9,5 @@ TimerEligibleParticipantRoles: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimerEligibleParticipantRoles) -> str:
+def _serialize_json(value: TimerEligibleParticipantRoles) -> str:
     return value

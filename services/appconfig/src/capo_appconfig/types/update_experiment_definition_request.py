@@ -34,18 +34,18 @@ class UpdateExperimentDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExperimentDefinitionRequest) -> dict:
+def _serialize_json(value: UpdateExperimentDefinitionRequest) -> dict:
     out: dict = {}
     if "treatments" in value:
         import capo_appconfig.types.treatment_input_list
 
-        out["Treatments"] = capo_appconfig.types.treatment_input_list.serialize_json(
+        out["Treatments"] = capo_appconfig.types.treatment_input_list._serialize_json(
             value["treatments"]
         )
     if "control" in value:
         import capo_appconfig.types.treatment_input
 
-        out["Control"] = capo_appconfig.types.treatment_input.serialize_json(
+        out["Control"] = capo_appconfig.types.treatment_input._serialize_json(
             value["control"]
         )
     if "hypothesis" in value:

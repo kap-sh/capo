@@ -13,7 +13,7 @@ EntityKeyAttributesMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: EntityKeyAttributesMap) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: EntityKeyAttributesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
@@ -21,7 +21,7 @@ def serialize_aws_json_1_0(input_to_serialize: EntityKeyAttributesMap) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     input_to_serialize: EntityKeyAttributesMap,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -31,7 +31,7 @@ def serialize_query(
         pairs.append((f"{prefix}.entry.{n}.value", str(value)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     input_to_serialize: EntityKeyAttributesMap,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -42,7 +42,7 @@ def serialize_query_flat(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: EntityKeyAttributesMap) -> dict:
+def _serialize_cbor(input_to_serialize: EntityKeyAttributesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

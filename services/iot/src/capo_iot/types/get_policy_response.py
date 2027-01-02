@@ -31,7 +31,7 @@ class GetPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPolicyResponse:
+def _deserialize_json(data: dict) -> GetPolicyResponse:
     out: GetPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:
         out["policy_name"] = data["policyName"]
@@ -44,13 +44,13 @@ def deserialize_json(data: dict) -> GetPolicyResponse:
     if data.get("creationDate") is not None:
         import capo_iot.types.date_type
 
-        out["creation_date"] = capo_iot.types.date_type.deserialize_json(
+        out["creation_date"] = capo_iot.types.date_type._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_modified_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("generationId") is not None:

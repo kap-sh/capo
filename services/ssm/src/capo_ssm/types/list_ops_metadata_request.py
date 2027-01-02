@@ -24,13 +24,15 @@ class ListOpsMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOpsMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListOpsMetadataRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_ssm.types.ops_metadata_filter_list
 
-        out["Filters"] = capo_ssm.types.ops_metadata_filter_list.serialize_aws_json_1_1(
-            value["filters"]
+        out["Filters"] = (
+            capo_ssm.types.ops_metadata_filter_list._serialize_aws_json_1_1(
+                value["filters"]
+            )
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

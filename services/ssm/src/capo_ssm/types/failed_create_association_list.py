@@ -11,7 +11,7 @@ FailedCreateAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FailedCreateAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> FailedCreateAssociationList:
     import capo_ssm.types.failed_create_association
 
     out: FailedCreateAssociationList = []
@@ -19,15 +19,15 @@ def deserialize_aws_json_1_1(data: list) -> FailedCreateAssociationList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.failed_create_association.deserialize_aws_json_1_1(item)
+            capo_ssm.types.failed_create_association._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: FailedCreateAssociationList) -> list[Any]:
+def _redact_sensitive(value: FailedCreateAssociationList) -> list[Any]:
     import capo_ssm.types.failed_create_association
 
     return [
-        capo_ssm.types.failed_create_association.redact_sensitive(item)
+        capo_ssm.types.failed_create_association._redact_sensitive(item)
         for item in value
     ]

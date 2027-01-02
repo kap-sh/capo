@@ -140,7 +140,7 @@ class RestoreDBClusterFromSnapshotMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RestoreDBClusterFromSnapshotMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -149,7 +149,7 @@ def serialize_query(
     if "availability_zones" in value:
         import capo_rds.types.availability_zones
 
-        capo_rds.types.availability_zones.serialize_query(
+        capo_rds.types.availability_zones._serialize_query(
             value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
         )
     if "db_cluster_identifier" in value:
@@ -177,13 +177,13 @@ def serialize_query(
     if "vpc_security_group_ids" in value:
         import capo_rds.types.vpc_security_group_id_list
 
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
+        capo_rds.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "kms_key_id" in value:
@@ -200,7 +200,7 @@ def serialize_query(
     if "enable_cloudwatch_logs_exports" in value:
         import capo_rds.types.log_type_list
 
-        capo_rds.types.log_type_list.serialize_query(
+        capo_rds.types.log_type_list._serialize_query(
             value["enable_cloudwatch_logs_exports"],
             pairs,
             f"{key_prefix}EnableCloudwatchLogsExports",
@@ -210,7 +210,7 @@ def serialize_query(
     if "scaling_configuration" in value:
         import capo_rds.types.scaling_configuration
 
-        capo_rds.types.scaling_configuration.serialize_query(
+        capo_rds.types.scaling_configuration._serialize_query(
             value["scaling_configuration"], pairs, f"{key_prefix}ScalingConfiguration"
         )
     if "db_cluster_parameter_group_name" in value:
@@ -263,7 +263,7 @@ def serialize_query(
     if "serverless_v2_scaling_configuration" in value:
         import capo_rds.types.serverless_v2_scaling_configuration
 
-        capo_rds.types.serverless_v2_scaling_configuration.serialize_query(
+        capo_rds.types.serverless_v2_scaling_configuration._serialize_query(
             value["serverless_v2_scaling_configuration"],
             pairs,
             f"{key_prefix}ServerlessV2ScalingConfiguration",
@@ -271,7 +271,7 @@ def serialize_query(
     if "rds_custom_cluster_configuration" in value:
         import capo_rds.types.rds_custom_cluster_configuration
 
-        capo_rds.types.rds_custom_cluster_configuration.serialize_query(
+        capo_rds.types.rds_custom_cluster_configuration._serialize_query(
             value["rds_custom_cluster_configuration"],
             pairs,
             f"{key_prefix}RdsCustomClusterConfiguration",
@@ -329,7 +329,7 @@ def serialize_query(
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "enable_vpc_networking" in value:
@@ -349,13 +349,13 @@ def serialize_query(
     if "associated_roles" in value:
         import capo_rds.types.db_cluster_associated_roles
 
-        capo_rds.types.db_cluster_associated_roles.serialize_query(
+        capo_rds.types.db_cluster_associated_roles._serialize_query(
             value["associated_roles"], pairs, f"{key_prefix}AssociatedRoles"
         )
     if "data_group_restore_configurations" in value:
         import capo_rds.types.data_group_restore_configuration_list
 
-        capo_rds.types.data_group_restore_configuration_list.serialize_query(
+        capo_rds.types.data_group_restore_configuration_list._serialize_query(
             value["data_group_restore_configurations"],
             pairs,
             f"{key_prefix}DataGroupRestoreConfigurations",

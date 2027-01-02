@@ -11,7 +11,7 @@ ProfileNotificationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileNotificationSummaries:
+def _deserialize_json(data: list) -> ProfileNotificationSummaries:
     import capo_wellarchitected.types.profile_notification_summary
 
     out: ProfileNotificationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProfileNotificationSummaries:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.profile_notification_summary.deserialize_json(
+            capo_wellarchitected.types.profile_notification_summary._deserialize_json(
                 item
             )
         )

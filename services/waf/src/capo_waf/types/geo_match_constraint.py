@@ -17,28 +17,30 @@ class GeoMatchConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GeoMatchConstraint) -> dict:
+def _serialize_aws_json_1_1(value: GeoMatchConstraint) -> dict:
     out: dict = {}
     import capo_waf.types.geo_match_constraint_type
 
-    out["Type"] = capo_waf.types.geo_match_constraint_type.serialize_aws_json_1_1(
+    out["Type"] = capo_waf.types.geo_match_constraint_type._serialize_aws_json_1_1(
         value["type"]
     )
     import capo_waf.types.geo_match_constraint_value
 
-    out["Value"] = capo_waf.types.geo_match_constraint_value.serialize_aws_json_1_1(
+    out["Value"] = capo_waf.types.geo_match_constraint_value._serialize_aws_json_1_1(
         value["value"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GeoMatchConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> GeoMatchConstraint:
     out: GeoMatchConstraint = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_waf.types.geo_match_constraint_type
 
-        out["type"] = capo_waf.types.geo_match_constraint_type.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_waf.types.geo_match_constraint_type._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     else:
         import typing
@@ -50,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> GeoMatchConstraint:
         import capo_waf.types.geo_match_constraint_value
 
         out["value"] = (
-            capo_waf.types.geo_match_constraint_value.deserialize_aws_json_1_1(
+            capo_waf.types.geo_match_constraint_value._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

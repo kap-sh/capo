@@ -13,12 +13,14 @@ SlotHintsSlotMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlotHintsSlotMap:
+def _deserialize_json(data: dict) -> SlotHintsSlotMap:
     out: SlotHintsSlotMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_lex_models_v2.types.runtime_hint_details
 
-        out[key] = capo_lex_models_v2.types.runtime_hint_details.deserialize_json(value)
+        out[key] = capo_lex_models_v2.types.runtime_hint_details._deserialize_json(
+            value
+        )
     return out

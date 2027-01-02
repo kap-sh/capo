@@ -14,7 +14,7 @@ class DeregisterResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterResourceRequest) -> dict:
+def _serialize_json(value: DeregisterResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     return out

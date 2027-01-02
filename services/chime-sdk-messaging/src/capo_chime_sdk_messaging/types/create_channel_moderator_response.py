@@ -17,7 +17,7 @@ class CreateChannelModeratorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateChannelModeratorResponse:
+def _deserialize_json(data: dict) -> CreateChannelModeratorResponse:
     out: CreateChannelModeratorResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
@@ -25,20 +25,20 @@ def deserialize_json(data: dict) -> CreateChannelModeratorResponse:
         import capo_chime_sdk_messaging.types.identity
 
         out["channel_moderator"] = (
-            capo_chime_sdk_messaging.types.identity.deserialize_json(
+            capo_chime_sdk_messaging.types.identity._deserialize_json(
                 data["ChannelModerator"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateChannelModeratorResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateChannelModeratorResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_moderator" in value:
         import capo_chime_sdk_messaging.types.identity
 
         out["channel_moderator"] = (
-            capo_chime_sdk_messaging.types.identity.redact_sensitive(
+            capo_chime_sdk_messaging.types.identity._redact_sensitive(
                 value["channel_moderator"]
             )
         )

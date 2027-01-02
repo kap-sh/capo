@@ -84,7 +84,7 @@ class App(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> App:
+def _deserialize_json(data: dict) -> App:
     out: App = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> App:
     if data.get("creationTime") is not None:
         import capo_resiliencehub.types.time_stamp
 
-        out["creation_time"] = capo_resiliencehub.types.time_stamp.deserialize_json(
+        out["creation_time"] = capo_resiliencehub.types.time_stamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -113,14 +113,14 @@ def deserialize_json(data: dict) -> App:
     if data.get("status") is not None:
         import capo_resiliencehub.types.app_status_type
 
-        out["status"] = capo_resiliencehub.types.app_status_type.deserialize_json(
+        out["status"] = capo_resiliencehub.types.app_status_type._deserialize_json(
             data["status"]
         )
     if data.get("complianceStatus") is not None:
         import capo_resiliencehub.types.app_compliance_status_type
 
         out["compliance_status"] = (
-            capo_resiliencehub.types.app_compliance_status_type.deserialize_json(
+            capo_resiliencehub.types.app_compliance_status_type._deserialize_json(
                 data["complianceStatus"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> App:
         import capo_resiliencehub.types.time_stamp
 
         out["last_app_compliance_evaluation_time"] = (
-            capo_resiliencehub.types.time_stamp.deserialize_json(
+            capo_resiliencehub.types.time_stamp._deserialize_json(
                 data["lastAppComplianceEvaluationTime"]
             )
         )
@@ -140,19 +140,19 @@ def deserialize_json(data: dict) -> App:
         import capo_resiliencehub.types.time_stamp
 
         out["last_resiliency_score_evaluation_time"] = (
-            capo_resiliencehub.types.time_stamp.deserialize_json(
+            capo_resiliencehub.types.time_stamp._deserialize_json(
                 data["lastResiliencyScoreEvaluationTime"]
             )
         )
     if data.get("tags") is not None:
         import capo_resiliencehub.types.tag_map
 
-        out["tags"] = capo_resiliencehub.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_resiliencehub.types.tag_map._deserialize_json(data["tags"])
     if data.get("assessmentSchedule") is not None:
         import capo_resiliencehub.types.app_assessment_schedule_type
 
         out["assessment_schedule"] = (
-            capo_resiliencehub.types.app_assessment_schedule_type.deserialize_json(
+            capo_resiliencehub.types.app_assessment_schedule_type._deserialize_json(
                 data["assessmentSchedule"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> App:
         import capo_resiliencehub.types.permission_model
 
         out["permission_model"] = (
-            capo_resiliencehub.types.permission_model.deserialize_json(
+            capo_resiliencehub.types.permission_model._deserialize_json(
                 data["permissionModel"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> App:
         import capo_resiliencehub.types.event_subscription_list
 
         out["event_subscriptions"] = (
-            capo_resiliencehub.types.event_subscription_list.deserialize_json(
+            capo_resiliencehub.types.event_subscription_list._deserialize_json(
                 data["eventSubscriptions"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> App:
         import capo_resiliencehub.types.app_drift_status_type
 
         out["drift_status"] = (
-            capo_resiliencehub.types.app_drift_status_type.deserialize_json(
+            capo_resiliencehub.types.app_drift_status_type._deserialize_json(
                 data["driftStatus"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> App:
         import capo_resiliencehub.types.time_stamp
 
         out["last_drift_evaluation_time"] = (
-            capo_resiliencehub.types.time_stamp.deserialize_json(
+            capo_resiliencehub.types.time_stamp._deserialize_json(
                 data["lastDriftEvaluationTime"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_json(data: dict) -> App:
     return out
 
 
-def redact_sensitive(value: App) -> dict[str, Any]:
+def _redact_sensitive(value: App) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

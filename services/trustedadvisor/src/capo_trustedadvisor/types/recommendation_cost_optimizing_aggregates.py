@@ -11,7 +11,7 @@ class RecommendationCostOptimizingAggregates(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationCostOptimizingAggregates:
+def _deserialize_json(data: dict) -> RecommendationCostOptimizingAggregates:
     out: RecommendationCostOptimizingAggregates = {}  # type: ignore[typeddict-item]
     if data.get("estimatedMonthlySavings") is not None:
         out["estimated_monthly_savings"] = float(data["estimatedMonthlySavings"])

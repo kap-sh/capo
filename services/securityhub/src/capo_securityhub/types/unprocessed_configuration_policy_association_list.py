@@ -11,7 +11,7 @@ UnprocessedConfigurationPolicyAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedConfigurationPolicyAssociationList:
+def _deserialize_json(data: list) -> UnprocessedConfigurationPolicyAssociationList:
     import capo_securityhub.types.unprocessed_configuration_policy_association
 
     out: UnprocessedConfigurationPolicyAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UnprocessedConfigurationPolicyAssociationLis
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.unprocessed_configuration_policy_association.deserialize_json(
+            capo_securityhub.types.unprocessed_configuration_policy_association._deserialize_json(
                 item
             )
         )

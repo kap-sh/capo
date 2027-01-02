@@ -22,26 +22,26 @@ class PersonasSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PersonasSummary:
+def _deserialize_aws_json_1_1(data: dict) -> PersonasSummary:
     out: PersonasSummary = {}  # type: ignore[typeddict-item]
     if data.get("EntityId") is not None:
         out["entity_id"] = data["EntityId"]
     if data.get("Persona") is not None:
         import capo_kendra.types.persona
 
-        out["persona"] = capo_kendra.types.persona.deserialize_aws_json_1_1(
+        out["persona"] = capo_kendra.types.persona._deserialize_aws_json_1_1(
             data["Persona"]
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

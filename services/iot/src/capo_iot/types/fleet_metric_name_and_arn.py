@@ -17,7 +17,7 @@ class FleetMetricNameAndArn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FleetMetricNameAndArn:
+def _deserialize_json(data: dict) -> FleetMetricNameAndArn:
     out: FleetMetricNameAndArn = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         out["metric_name"] = data["metricName"]

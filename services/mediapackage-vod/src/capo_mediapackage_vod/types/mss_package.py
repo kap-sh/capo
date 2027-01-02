@@ -23,19 +23,19 @@ class MssPackage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MssPackage) -> dict:
+def _serialize_json(value: MssPackage) -> dict:
     out: dict = {}
     if "encryption" in value:
         import capo_mediapackage_vod.types.mss_encryption
 
-        out["encryption"] = capo_mediapackage_vod.types.mss_encryption.serialize_json(
+        out["encryption"] = capo_mediapackage_vod.types.mss_encryption._serialize_json(
             value["encryption"]
         )
     if "mss_manifests" in value:
         import capo_mediapackage_vod.types.__list_of_mss_manifest
 
         out["mssManifests"] = (
-            capo_mediapackage_vod.types.__list_of_mss_manifest.serialize_json(
+            capo_mediapackage_vod.types.__list_of_mss_manifest._serialize_json(
                 value["mss_manifests"]
             )
         )
@@ -44,19 +44,21 @@ def serialize_json(value: MssPackage) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MssPackage:
+def _deserialize_json(data: dict) -> MssPackage:
     out: MssPackage = {}  # type: ignore[typeddict-item]
     if data.get("encryption") is not None:
         import capo_mediapackage_vod.types.mss_encryption
 
-        out["encryption"] = capo_mediapackage_vod.types.mss_encryption.deserialize_json(
-            data["encryption"]
+        out["encryption"] = (
+            capo_mediapackage_vod.types.mss_encryption._deserialize_json(
+                data["encryption"]
+            )
         )
     if data.get("mssManifests") is not None:
         import capo_mediapackage_vod.types.__list_of_mss_manifest
 
         out["mss_manifests"] = (
-            capo_mediapackage_vod.types.__list_of_mss_manifest.deserialize_json(
+            capo_mediapackage_vod.types.__list_of_mss_manifest._deserialize_json(
                 data["mssManifests"]
             )
         )

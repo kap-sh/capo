@@ -19,7 +19,7 @@ StoreOptions: TypeAlias = StoreOptionsTsvStoreOptionsMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StoreOptions) -> dict:
+def _serialize_json(value: StoreOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StoreOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: StoreOptions) -> dict:
         import capo_omics.types.tsv_store_options
 
         return {
-            "tsvStoreOptions": capo_omics.types.tsv_store_options.serialize_json(
+            "tsvStoreOptions": capo_omics.types.tsv_store_options._serialize_json(
                 value["tsvStoreOptions"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: StoreOptions) -> dict:
         raise SerializationError("StoreOptions: no variant present")
 
 
-def deserialize_json(data: dict) -> StoreOptions:
+def _deserialize_json(data: dict) -> StoreOptions:
     if data.get("tsvStoreOptions") is not None:
         import capo_omics.types.tsv_store_options
 
         return {
-            "tsvStoreOptions": capo_omics.types.tsv_store_options.deserialize_json(
+            "tsvStoreOptions": capo_omics.types.tsv_store_options._deserialize_json(
                 data["tsvStoreOptions"]
             )
         }

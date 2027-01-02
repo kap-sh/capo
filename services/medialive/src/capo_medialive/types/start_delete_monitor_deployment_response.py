@@ -82,7 +82,7 @@ class StartDeleteMonitorDeploymentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
+def _deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
     out: StartDeleteMonitorDeploymentResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -90,14 +90,14 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
         import capo_medialive.types.__list_of__string_min7_max11_pattern_aws097
 
         out["cloud_watch_alarm_template_group_ids"] = (
-            capo_medialive.types.__list_of__string_min7_max11_pattern_aws097.deserialize_json(
+            capo_medialive.types.__list_of__string_min7_max11_pattern_aws097._deserialize_json(
                 data["cloudWatchAlarmTemplateGroupIds"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_medialive.types.__timestamp_iso8601
 
-        out["created_at"] = capo_medialive.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_medialive.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("description") is not None:
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
         import capo_medialive.types.__list_of__string_min7_max11_pattern_aws097
 
         out["event_bridge_rule_template_group_ids"] = (
-            capo_medialive.types.__list_of__string_min7_max11_pattern_aws097.deserialize_json(
+            capo_medialive.types.__list_of__string_min7_max11_pattern_aws097._deserialize_json(
                 data["eventBridgeRuleTemplateGroupIds"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
         import capo_medialive.types.failed_media_resource_map
 
         out["failed_media_resource_map"] = (
-            capo_medialive.types.failed_media_resource_map.deserialize_json(
+            capo_medialive.types.failed_media_resource_map._deserialize_json(
                 data["failedMediaResourceMap"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
         import capo_medialive.types.__timestamp_iso8601
 
         out["last_discovered_at"] = (
-            capo_medialive.types.__timestamp_iso8601.deserialize_json(
+            capo_medialive.types.__timestamp_iso8601._deserialize_json(
                 data["lastDiscoveredAt"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
         import capo_medialive.types.successful_monitor_deployment
 
         out["last_successful_monitor_deployment"] = (
-            capo_medialive.types.successful_monitor_deployment.deserialize_json(
+            capo_medialive.types.successful_monitor_deployment._deserialize_json(
                 data["lastSuccessfulMonitorDeployment"]
             )
         )
@@ -144,14 +144,14 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
         import capo_medialive.types.media_resource_map
 
         out["media_resource_map"] = (
-            capo_medialive.types.media_resource_map.deserialize_json(
+            capo_medialive.types.media_resource_map._deserialize_json(
                 data["mediaResourceMap"]
             )
         )
     if data.get("modifiedAt") is not None:
         import capo_medialive.types.__timestamp_iso8601
 
-        out["modified_at"] = capo_medialive.types.__timestamp_iso8601.deserialize_json(
+        out["modified_at"] = capo_medialive.types.__timestamp_iso8601._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("monitorChangesPendingDeployment") is not None:
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
         import capo_medialive.types.monitor_deployment
 
         out["monitor_deployment"] = (
-            capo_medialive.types.monitor_deployment.deserialize_json(
+            capo_medialive.types.monitor_deployment._deserialize_json(
                 data["monitorDeployment"]
             )
         )
@@ -171,11 +171,11 @@ def deserialize_json(data: dict) -> StartDeleteMonitorDeploymentResponse:
     if data.get("status") is not None:
         import capo_medialive.types.signal_map_status
 
-        out["status"] = capo_medialive.types.signal_map_status.deserialize_json(
+        out["status"] = capo_medialive.types.signal_map_status._deserialize_json(
             data["status"]
         )
     if data.get("tags") is not None:
         import capo_medialive.types.tag_map
 
-        out["tags"] = capo_medialive.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tag_map._deserialize_json(data["tags"])
     return out

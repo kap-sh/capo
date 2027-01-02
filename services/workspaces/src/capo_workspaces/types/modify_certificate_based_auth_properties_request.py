@@ -24,14 +24,14 @@ class ModifyCertificateBasedAuthPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyCertificateBasedAuthPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyCertificateBasedAuthPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "certificate_based_auth_properties" in value:
         import capo_workspaces.types.certificate_based_auth_properties
 
         out["CertificateBasedAuthProperties"] = (
-            capo_workspaces.types.certificate_based_auth_properties.serialize_aws_json_1_1(
+            capo_workspaces.types.certificate_based_auth_properties._serialize_aws_json_1_1(
                 value["certificate_based_auth_properties"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ModifyCertificateBasedAuthPropertiesRequest) -
         import capo_workspaces.types.deletable_certificate_based_auth_properties_list
 
         out["PropertiesToDelete"] = (
-            capo_workspaces.types.deletable_certificate_based_auth_properties_list.serialize_aws_json_1_1(
+            capo_workspaces.types.deletable_certificate_based_auth_properties_list._serialize_aws_json_1_1(
                 value["properties_to_delete"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: ModifyCertificateBasedAuthPropertiesRequest) -
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyCertificateBasedAuthPropertiesRequest) -> dict:
+def _serialize_cbor(value: ModifyCertificateBasedAuthPropertiesRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "certificate_based_auth_properties" in value:
         import capo_workspaces.types.certificate_based_auth_properties
 
         out["CertificateBasedAuthProperties"] = (
-            capo_workspaces.types.certificate_based_auth_properties.serialize_cbor(
+            capo_workspaces.types.certificate_based_auth_properties._serialize_cbor(
                 value["certificate_based_auth_properties"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_cbor(value: ModifyCertificateBasedAuthPropertiesRequest) -> dict:
         import capo_workspaces.types.deletable_certificate_based_auth_properties_list
 
         out["PropertiesToDelete"] = (
-            capo_workspaces.types.deletable_certificate_based_auth_properties_list.serialize_cbor(
+            capo_workspaces.types.deletable_certificate_based_auth_properties_list._serialize_cbor(
                 value["properties_to_delete"]
             )
         )

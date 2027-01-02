@@ -23,14 +23,14 @@ class UpdateActionResultsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateActionResultsMessage:
+def _deserialize_query(el: Element) -> UpdateActionResultsMessage:
     out: UpdateActionResultsMessage = {}  # type: ignore[typeddict-item]
     child_processed_update_actions = el.find("ProcessedUpdateActions")
     if child_processed_update_actions is not None:
         import capo_elasticache.types.processed_update_action_list
 
         out["processed_update_actions"] = (
-            capo_elasticache.types.processed_update_action_list.deserialize_query(
+            capo_elasticache.types.processed_update_action_list._deserialize_query(
                 child_processed_update_actions
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> UpdateActionResultsMessage:
         import capo_elasticache.types.unprocessed_update_action_list
 
         out["unprocessed_update_actions"] = (
-            capo_elasticache.types.unprocessed_update_action_list.deserialize_query(
+            capo_elasticache.types.unprocessed_update_action_list._deserialize_query(
                 child_unprocessed_update_actions
             )
         )

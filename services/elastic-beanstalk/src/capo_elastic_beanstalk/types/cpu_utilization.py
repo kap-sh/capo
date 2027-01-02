@@ -32,7 +32,7 @@ class CPUUtilization(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CPUUtilization:
+def _deserialize_query(el: Element) -> CPUUtilization:
     out: CPUUtilization = {}  # type: ignore[typeddict-item]
     child_user = el.find("User")
     if child_user is not None:

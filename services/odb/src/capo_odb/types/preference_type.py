@@ -9,9 +9,9 @@ PreferenceType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PreferenceType) -> str:
+def _serialize_aws_json_1_0(value: PreferenceType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> PreferenceType:
+def _deserialize_aws_json_1_0(data: str) -> PreferenceType:
     return cast(PreferenceType, data)

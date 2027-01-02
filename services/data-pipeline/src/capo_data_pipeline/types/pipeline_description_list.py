@@ -11,7 +11,7 @@ PipelineDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PipelineDescriptionList:
+def _deserialize_aws_json_1_1(data: list) -> PipelineDescriptionList:
     import capo_data_pipeline.types.pipeline_description
 
     out: PipelineDescriptionList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> PipelineDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_data_pipeline.types.pipeline_description.deserialize_aws_json_1_1(item)
+            capo_data_pipeline.types.pipeline_description._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

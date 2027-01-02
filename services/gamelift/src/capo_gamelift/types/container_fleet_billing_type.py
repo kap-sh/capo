@@ -9,18 +9,18 @@ ContainerFleetBillingType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerFleetBillingType) -> str:
+def _serialize_aws_json_1_1(value: ContainerFleetBillingType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ContainerFleetBillingType:
+def _deserialize_aws_json_1_1(data: str) -> ContainerFleetBillingType:
     return cast(ContainerFleetBillingType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerFleetBillingType) -> str:
+def _serialize_cbor(value: ContainerFleetBillingType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> ContainerFleetBillingType:
+def _deserialize_cbor(data: str) -> ContainerFleetBillingType:
     return cast(ContainerFleetBillingType, data)

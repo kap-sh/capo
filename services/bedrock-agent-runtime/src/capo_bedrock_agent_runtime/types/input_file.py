@@ -19,28 +19,28 @@ class InputFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputFile) -> dict:
+def _serialize_json(value: InputFile) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agent_runtime.types.file_source
 
-    out["source"] = capo_bedrock_agent_runtime.types.file_source.serialize_json(
+    out["source"] = capo_bedrock_agent_runtime.types.file_source._serialize_json(
         value["source"]
     )
     import capo_bedrock_agent_runtime.types.file_use_case
 
-    out["useCase"] = capo_bedrock_agent_runtime.types.file_use_case.serialize_json(
+    out["useCase"] = capo_bedrock_agent_runtime.types.file_use_case._serialize_json(
         value["use_case"]
     )
     return out
 
 
-def redact_sensitive(value: InputFile) -> dict[str, Any]:
+def _redact_sensitive(value: InputFile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_bedrock_agent_runtime.types.file_source
 
-        out["source"] = capo_bedrock_agent_runtime.types.file_source.redact_sensitive(
+        out["source"] = capo_bedrock_agent_runtime.types.file_source._redact_sensitive(
             value["source"]
         )
     return out

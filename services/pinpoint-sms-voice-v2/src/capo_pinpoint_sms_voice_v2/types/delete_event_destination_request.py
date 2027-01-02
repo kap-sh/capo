@@ -19,7 +19,7 @@ class DeleteEventDestinationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteEventDestinationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteEventDestinationRequest) -> dict:
     out: dict = {}
     out["ConfigurationSetName"] = value["configuration_set_name"]
     out["EventDestinationName"] = value["event_destination_name"]

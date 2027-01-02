@@ -8,6 +8,6 @@ class DeleteEnvironmentConnectionOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteEnvironmentConnectionOutput:
+def _deserialize_cbor(data: dict) -> DeleteEnvironmentConnectionOutput:
     out: DeleteEnvironmentConnectionOutput = {}  # type: ignore[typeddict-item]
     return out

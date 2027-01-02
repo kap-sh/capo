@@ -117,7 +117,7 @@ class PostgreSQLSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PostgreSQLSettings) -> dict:
+def _serialize_aws_json_1_1(value: PostgreSQLSettings) -> dict:
     out: dict = {}
     if "after_connect_script" in value:
         out["AfterConnectScript"] = value["after_connect_script"]
@@ -153,7 +153,7 @@ def serialize_aws_json_1_1(value: PostgreSQLSettings) -> dict:
         import capo_database_migration_service.types.plugin_name_value
 
         out["PluginName"] = (
-            capo_database_migration_service.types.plugin_name_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.plugin_name_value._serialize_aws_json_1_1(
                 value["plugin_name"]
             )
         )
@@ -171,7 +171,7 @@ def serialize_aws_json_1_1(value: PostgreSQLSettings) -> dict:
         import capo_database_migration_service.types.long_varchar_mapping_type
 
         out["MapLongVarcharAs"] = (
-            capo_database_migration_service.types.long_varchar_mapping_type.serialize_aws_json_1_1(
+            capo_database_migration_service.types.long_varchar_mapping_type._serialize_aws_json_1_1(
                 value["map_long_varchar_as"]
             )
         )
@@ -179,7 +179,7 @@ def serialize_aws_json_1_1(value: PostgreSQLSettings) -> dict:
         import capo_database_migration_service.types.database_mode
 
         out["DatabaseMode"] = (
-            capo_database_migration_service.types.database_mode.serialize_aws_json_1_1(
+            capo_database_migration_service.types.database_mode._serialize_aws_json_1_1(
                 value["database_mode"]
             )
         )
@@ -193,14 +193,14 @@ def serialize_aws_json_1_1(value: PostgreSQLSettings) -> dict:
         import capo_database_migration_service.types.postgre_sql_authentication_method
 
         out["AuthenticationMethod"] = (
-            capo_database_migration_service.types.postgre_sql_authentication_method.serialize_aws_json_1_1(
+            capo_database_migration_service.types.postgre_sql_authentication_method._serialize_aws_json_1_1(
                 value["authentication_method"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PostgreSQLSettings:
+def _deserialize_aws_json_1_1(data: dict) -> PostgreSQLSettings:
     out: PostgreSQLSettings = {}  # type: ignore[typeddict-item]
     if data.get("AfterConnectScript") is not None:
         out["after_connect_script"] = data["AfterConnectScript"]
@@ -236,7 +236,7 @@ def deserialize_aws_json_1_1(data: dict) -> PostgreSQLSettings:
         import capo_database_migration_service.types.plugin_name_value
 
         out["plugin_name"] = (
-            capo_database_migration_service.types.plugin_name_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.plugin_name_value._deserialize_aws_json_1_1(
                 data["PluginName"]
             )
         )
@@ -254,7 +254,7 @@ def deserialize_aws_json_1_1(data: dict) -> PostgreSQLSettings:
         import capo_database_migration_service.types.long_varchar_mapping_type
 
         out["map_long_varchar_as"] = (
-            capo_database_migration_service.types.long_varchar_mapping_type.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.long_varchar_mapping_type._deserialize_aws_json_1_1(
                 data["MapLongVarcharAs"]
             )
         )
@@ -262,7 +262,7 @@ def deserialize_aws_json_1_1(data: dict) -> PostgreSQLSettings:
         import capo_database_migration_service.types.database_mode
 
         out["database_mode"] = (
-            capo_database_migration_service.types.database_mode.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.database_mode._deserialize_aws_json_1_1(
                 data["DatabaseMode"]
             )
         )
@@ -276,14 +276,14 @@ def deserialize_aws_json_1_1(data: dict) -> PostgreSQLSettings:
         import capo_database_migration_service.types.postgre_sql_authentication_method
 
         out["authentication_method"] = (
-            capo_database_migration_service.types.postgre_sql_authentication_method.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.postgre_sql_authentication_method._deserialize_aws_json_1_1(
                 data["AuthenticationMethod"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PostgreSQLSettings) -> dict[str, Any]:
+def _redact_sensitive(value: PostgreSQLSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

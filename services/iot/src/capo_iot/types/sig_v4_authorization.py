@@ -20,7 +20,7 @@ class SigV4Authorization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigV4Authorization) -> dict:
+def _serialize_json(value: SigV4Authorization) -> dict:
     out: dict = {}
     out["signingRegion"] = value["signing_region"]
     out["serviceName"] = value["service_name"]
@@ -28,7 +28,7 @@ def serialize_json(value: SigV4Authorization) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SigV4Authorization:
+def _deserialize_json(data: dict) -> SigV4Authorization:
     out: SigV4Authorization = {}  # type: ignore[typeddict-item]
     if data.get("signingRegion") is not None:
         out["signing_region"] = data["signingRegion"]

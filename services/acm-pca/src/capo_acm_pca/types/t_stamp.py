@@ -7,10 +7,10 @@ TStamp: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: float) -> TStamp:
+def _deserialize_aws_json_1_1(data: float) -> TStamp:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: TStamp) -> TStamp:
+def _deserialize_cbor(data: TStamp) -> TStamp:
     return data

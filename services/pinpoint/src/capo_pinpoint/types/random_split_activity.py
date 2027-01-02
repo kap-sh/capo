@@ -16,24 +16,26 @@ class RandomSplitActivity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RandomSplitActivity) -> dict:
+def _serialize_json(value: RandomSplitActivity) -> dict:
     out: dict = {}
     if "branches" in value:
         import capo_pinpoint.types.list_of_random_split_entry
 
-        out["Branches"] = capo_pinpoint.types.list_of_random_split_entry.serialize_json(
-            value["branches"]
+        out["Branches"] = (
+            capo_pinpoint.types.list_of_random_split_entry._serialize_json(
+                value["branches"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RandomSplitActivity:
+def _deserialize_json(data: dict) -> RandomSplitActivity:
     out: RandomSplitActivity = {}  # type: ignore[typeddict-item]
     if data.get("Branches") is not None:
         import capo_pinpoint.types.list_of_random_split_entry
 
         out["branches"] = (
-            capo_pinpoint.types.list_of_random_split_entry.deserialize_json(
+            capo_pinpoint.types.list_of_random_split_entry._deserialize_json(
                 data["Branches"]
             )
         )

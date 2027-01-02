@@ -20,7 +20,7 @@ class ResetPasswordRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResetPasswordRequest) -> dict:
+def _serialize_aws_json_1_1(value: ResetPasswordRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["UserId"] = value["user_id"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ResetPasswordRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ResetPasswordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ResetPasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

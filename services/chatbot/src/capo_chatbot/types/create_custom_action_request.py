@@ -33,11 +33,11 @@ class CreateCustomActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomActionRequest) -> dict:
+def _serialize_json(value: CreateCustomActionRequest) -> dict:
     out: dict = {}
     import capo_chatbot.types.custom_action_definition
 
-    out["Definition"] = capo_chatbot.types.custom_action_definition.serialize_json(
+    out["Definition"] = capo_chatbot.types.custom_action_definition._serialize_json(
         value["definition"]
     )
     if "alias_name" in value:
@@ -46,14 +46,14 @@ def serialize_json(value: CreateCustomActionRequest) -> dict:
         import capo_chatbot.types.custom_action_attachment_list
 
         out["Attachments"] = (
-            capo_chatbot.types.custom_action_attachment_list.serialize_json(
+            capo_chatbot.types.custom_action_attachment_list._serialize_json(
                 value["attachments"]
             )
         )
     if "tags" in value:
         import capo_chatbot.types.tag_list
 
-        out["Tags"] = capo_chatbot.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_chatbot.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["ActionName"] = value["action_name"]

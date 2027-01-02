@@ -11,30 +11,30 @@ HierarchyFilterNodeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyFilterNodeList) -> list:
+def _serialize_json(value: HierarchyFilterNodeList) -> list:
     import capo_quicksight.types.hierarchy_filter_node
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.hierarchy_filter_node.serialize_json(item))
+        out.append(capo_quicksight.types.hierarchy_filter_node._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> HierarchyFilterNodeList:
+def _deserialize_json(data: list) -> HierarchyFilterNodeList:
     import capo_quicksight.types.hierarchy_filter_node
 
     out: HierarchyFilterNodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.hierarchy_filter_node.deserialize_json(item))
+        out.append(capo_quicksight.types.hierarchy_filter_node._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: HierarchyFilterNodeList) -> list[Any]:
+def _redact_sensitive(value: HierarchyFilterNodeList) -> list[Any]:
     import capo_quicksight.types.hierarchy_filter_node
 
     return [
-        capo_quicksight.types.hierarchy_filter_node.redact_sensitive(item)
+        capo_quicksight.types.hierarchy_filter_node._redact_sensitive(item)
         for item in value
     ]

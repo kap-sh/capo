@@ -42,7 +42,7 @@ class ConfigurationCheckOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationCheckOperation:
+def _deserialize_json(data: dict) -> ConfigurationCheckOperation:
     out: ConfigurationCheckOperation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ConfigurationCheckOperation:
     if data.get("Status") is not None:
         import capo_ssm_sap.types.operation_status
 
-        out["status"] = capo_ssm_sap.types.operation_status.deserialize_json(
+        out["status"] = capo_ssm_sap.types.operation_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ConfigurationCheckOperation:
         import capo_ssm_sap.types.configuration_check_type
 
         out["configuration_check_id"] = (
-            capo_ssm_sap.types.configuration_check_type.deserialize_json(
+            capo_ssm_sap.types.configuration_check_type._deserialize_json(
                 data["ConfigurationCheckId"]
             )
         )
@@ -71,20 +71,20 @@ def deserialize_json(data: dict) -> ConfigurationCheckOperation:
     if data.get("StartTime") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["start_time"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["start_time"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_ssm_sap.types._prelude.timestamp
 
-        out["end_time"] = capo_ssm_sap.types._prelude.timestamp.deserialize_json(
+        out["end_time"] = capo_ssm_sap.types._prelude.timestamp._deserialize_json(
             data["EndTime"]
         )
     if data.get("RuleStatusCounts") is not None:
         import capo_ssm_sap.types.rule_status_counts
 
         out["rule_status_counts"] = (
-            capo_ssm_sap.types.rule_status_counts.deserialize_json(
+            capo_ssm_sap.types.rule_status_counts._deserialize_json(
                 data["RuleStatusCounts"]
             )
         )

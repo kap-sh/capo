@@ -17,13 +17,13 @@ class BatchRemoveChannelRoleFromAccessorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchRemoveChannelRoleFromAccessorsOutput:
+def _deserialize_json(data: dict) -> BatchRemoveChannelRoleFromAccessorsOutput:
     out: BatchRemoveChannelRoleFromAccessorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("removedAccessorIds") is not None:
         import capo_repostspace.types.accessor_id_list
 
         out["removed_accessor_ids"] = (
-            capo_repostspace.types.accessor_id_list.deserialize_json(
+            capo_repostspace.types.accessor_id_list._deserialize_json(
                 data["removedAccessorIds"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BatchRemoveChannelRoleFromAccessorsOutput:
     if data.get("errors") is not None:
         import capo_repostspace.types.batch_error_list
 
-        out["errors"] = capo_repostspace.types.batch_error_list.deserialize_json(
+        out["errors"] = capo_repostspace.types.batch_error_list._deserialize_json(
             data["errors"]
         )
     else:

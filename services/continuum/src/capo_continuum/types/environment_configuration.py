@@ -30,13 +30,13 @@ class EnvironmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentConfiguration) -> dict:
+def _serialize_json(value: EnvironmentConfiguration) -> dict:
     out: dict = {}
     if "network" in value:
         import capo_continuum.types.environment_network_configuration
 
         out["network"] = (
-            capo_continuum.types.environment_network_configuration.serialize_json(
+            capo_continuum.types.environment_network_configuration._serialize_json(
                 value["network"]
             )
         )
@@ -46,32 +46,32 @@ def serialize_json(value: EnvironmentConfiguration) -> dict:
         import capo_continuum.types.patch_creation_policy
 
         out["patchCreationPolicy"] = (
-            capo_continuum.types.patch_creation_policy.serialize_json(
+            capo_continuum.types.patch_creation_policy._serialize_json(
                 value["patch_creation_policy"]
             )
         )
     if "focus_mode" in value:
         import capo_continuum.types.focus_mode
 
-        out["focusMode"] = capo_continuum.types.focus_mode.serialize_json(
+        out["focusMode"] = capo_continuum.types.focus_mode._serialize_json(
             value["focus_mode"]
         )
     if "issue_budget" in value:
         import capo_continuum.types.issue_budget
 
-        out["issueBudget"] = capo_continuum.types.issue_budget.serialize_json(
+        out["issueBudget"] = capo_continuum.types.issue_budget._serialize_json(
             value["issue_budget"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EnvironmentConfiguration:
+def _deserialize_json(data: dict) -> EnvironmentConfiguration:
     out: EnvironmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:
         import capo_continuum.types.environment_network_configuration
 
         out["network"] = (
-            capo_continuum.types.environment_network_configuration.deserialize_json(
+            capo_continuum.types.environment_network_configuration._deserialize_json(
                 data["network"]
             )
         )
@@ -81,20 +81,20 @@ def deserialize_json(data: dict) -> EnvironmentConfiguration:
         import capo_continuum.types.patch_creation_policy
 
         out["patch_creation_policy"] = (
-            capo_continuum.types.patch_creation_policy.deserialize_json(
+            capo_continuum.types.patch_creation_policy._deserialize_json(
                 data["patchCreationPolicy"]
             )
         )
     if data.get("focusMode") is not None:
         import capo_continuum.types.focus_mode
 
-        out["focus_mode"] = capo_continuum.types.focus_mode.deserialize_json(
+        out["focus_mode"] = capo_continuum.types.focus_mode._deserialize_json(
             data["focusMode"]
         )
     if data.get("issueBudget") is not None:
         import capo_continuum.types.issue_budget
 
-        out["issue_budget"] = capo_continuum.types.issue_budget.deserialize_json(
+        out["issue_budget"] = capo_continuum.types.issue_budget._deserialize_json(
             data["issueBudget"]
         )
     return out

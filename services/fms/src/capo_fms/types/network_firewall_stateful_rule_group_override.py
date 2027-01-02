@@ -16,13 +16,13 @@ class NetworkFirewallStatefulRuleGroupOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallStatefulRuleGroupOverride:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkFirewallStatefulRuleGroupOverride:
     out: NetworkFirewallStatefulRuleGroupOverride = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_fms.types.network_firewall_override_action
 
         out["action"] = (
-            capo_fms.types.network_firewall_override_action.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_override_action._deserialize_aws_json_1_1(
                 data["Action"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallStatefulRuleGroupOver
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkFirewallStatefulRuleGroupOverride:
+def _deserialize_cbor(data: dict) -> NetworkFirewallStatefulRuleGroupOverride:
     out: NetworkFirewallStatefulRuleGroupOverride = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_fms.types.network_firewall_override_action
 
         out["action"] = (
-            capo_fms.types.network_firewall_override_action.deserialize_cbor(
+            capo_fms.types.network_firewall_override_action._deserialize_cbor(
                 data["Action"]
             )
         )

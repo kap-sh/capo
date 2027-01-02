@@ -11,7 +11,7 @@ __listOfReadinessCheckSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfReadinessCheckSummary:
+def _deserialize_json(data: list) -> __listOfReadinessCheckSummary:
     import capo_route53_recovery_readiness.types.readiness_check_summary
 
     out: __listOfReadinessCheckSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfReadinessCheckSummary:
         if item is None:
             continue
         out.append(
-            capo_route53_recovery_readiness.types.readiness_check_summary.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness_check_summary._deserialize_json(
                 item
             )
         )

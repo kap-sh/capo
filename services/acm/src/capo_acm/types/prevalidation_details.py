@@ -21,12 +21,12 @@ PrevalidationDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PrevalidationDetails:
+def _deserialize_aws_json_1_1(data: dict) -> PrevalidationDetails:
     if data.get("DnsPrevalidation") is not None:
         import capo_acm.types.dns_prevalidation_details
 
         return {
-            "DnsPrevalidation": capo_acm.types.dns_prevalidation_details.deserialize_aws_json_1_1(
+            "DnsPrevalidation": capo_acm.types.dns_prevalidation_details._deserialize_aws_json_1_1(
                 data["DnsPrevalidation"]
             )
         }

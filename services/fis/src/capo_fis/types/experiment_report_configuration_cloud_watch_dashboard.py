@@ -16,7 +16,7 @@ class ExperimentReportConfigurationCloudWatchDashboard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentReportConfigurationCloudWatchDashboard:
+def _deserialize_json(data: dict) -> ExperimentReportConfigurationCloudWatchDashboard:
     out: ExperimentReportConfigurationCloudWatchDashboard = {}  # type: ignore[typeddict-item]
     if data.get("dashboardIdentifier") is not None:
         out["dashboard_identifier"] = data["dashboardIdentifier"]

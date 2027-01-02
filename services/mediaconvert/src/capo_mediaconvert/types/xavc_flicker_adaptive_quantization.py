@@ -10,9 +10,9 @@ XavcFlickerAdaptiveQuantization: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcFlickerAdaptiveQuantization) -> str:
+def _serialize_json(value: XavcFlickerAdaptiveQuantization) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcFlickerAdaptiveQuantization:
+def _deserialize_json(data: str) -> XavcFlickerAdaptiveQuantization:
     return cast(XavcFlickerAdaptiveQuantization, data)

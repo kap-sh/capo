@@ -10,9 +10,9 @@ Scte35InputMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Scte35InputMode) -> str:
+def _serialize_json(value: Scte35InputMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Scte35InputMode:
+def _deserialize_json(data: str) -> Scte35InputMode:
     return cast(Scte35InputMode, data)

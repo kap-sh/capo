@@ -11,20 +11,20 @@ AwsElasticBeanstalkEnvironmentOptionSettings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticBeanstalkEnvironmentOptionSettings) -> list:
+def _serialize_json(value: AwsElasticBeanstalkEnvironmentOptionSettings) -> list:
     import capo_securityhub.types.aws_elastic_beanstalk_environment_option_setting
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_elastic_beanstalk_environment_option_setting.serialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_option_setting._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsElasticBeanstalkEnvironmentOptionSettings:
+def _deserialize_json(data: list) -> AwsElasticBeanstalkEnvironmentOptionSettings:
     import capo_securityhub.types.aws_elastic_beanstalk_environment_option_setting
 
     out: AwsElasticBeanstalkEnvironmentOptionSettings = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsElasticBeanstalkEnvironmentOptionSettings
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_elastic_beanstalk_environment_option_setting.deserialize_json(
+            capo_securityhub.types.aws_elastic_beanstalk_environment_option_setting._deserialize_json(
                 item
             )
         )

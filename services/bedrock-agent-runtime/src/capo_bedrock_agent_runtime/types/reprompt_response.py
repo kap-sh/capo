@@ -16,14 +16,14 @@ class RepromptResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RepromptResponse:
+def _deserialize_json(data: dict) -> RepromptResponse:
     out: RepromptResponse = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
     if data.get("source") is not None:
         import capo_bedrock_agent_runtime.types.source
 
-        out["source"] = capo_bedrock_agent_runtime.types.source.deserialize_json(
+        out["source"] = capo_bedrock_agent_runtime.types.source._deserialize_json(
             data["source"]
         )
     return out

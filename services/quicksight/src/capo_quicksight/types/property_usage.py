@@ -10,9 +10,9 @@ PropertyUsage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyUsage) -> str:
+def _serialize_json(value: PropertyUsage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PropertyUsage:
+def _deserialize_json(data: str) -> PropertyUsage:
     return cast(PropertyUsage, data)

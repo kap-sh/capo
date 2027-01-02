@@ -55,7 +55,7 @@ class Network(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Network:
+def _deserialize_json(data: dict) -> Network:
     out: Network = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> Network:
     if data.get("Framework") is not None:
         import capo_managedblockchain.types.framework
 
-        out["framework"] = capo_managedblockchain.types.framework.deserialize_json(
+        out["framework"] = capo_managedblockchain.types.framework._deserialize_json(
             data["Framework"]
         )
     if data.get("FrameworkVersion") is not None:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> Network:
         import capo_managedblockchain.types.network_framework_attributes
 
         out["framework_attributes"] = (
-            capo_managedblockchain.types.network_framework_attributes.deserialize_json(
+            capo_managedblockchain.types.network_framework_attributes._deserialize_json(
                 data["FrameworkAttributes"]
             )
         )
@@ -85,26 +85,26 @@ def deserialize_json(data: dict) -> Network:
         import capo_managedblockchain.types.voting_policy
 
         out["voting_policy"] = (
-            capo_managedblockchain.types.voting_policy.deserialize_json(
+            capo_managedblockchain.types.voting_policy._deserialize_json(
                 data["VotingPolicy"]
             )
         )
     if data.get("Status") is not None:
         import capo_managedblockchain.types.network_status
 
-        out["status"] = capo_managedblockchain.types.network_status.deserialize_json(
+        out["status"] = capo_managedblockchain.types.network_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreationDate") is not None:
         import capo_managedblockchain.types.timestamp
 
-        out["creation_date"] = capo_managedblockchain.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_managedblockchain.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("Tags") is not None:
         import capo_managedblockchain.types.output_tag_map
 
-        out["tags"] = capo_managedblockchain.types.output_tag_map.deserialize_json(
+        out["tags"] = capo_managedblockchain.types.output_tag_map._deserialize_json(
             data["Tags"]
         )
     if data.get("Arn") is not None:

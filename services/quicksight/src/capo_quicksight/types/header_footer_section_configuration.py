@@ -26,24 +26,24 @@ class HeaderFooterSectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeaderFooterSectionConfiguration) -> dict:
+def _serialize_json(value: HeaderFooterSectionConfiguration) -> dict:
     out: dict = {}
     out["SectionId"] = value["section_id"]
     import capo_quicksight.types.section_layout_configuration
 
-    out["Layout"] = capo_quicksight.types.section_layout_configuration.serialize_json(
+    out["Layout"] = capo_quicksight.types.section_layout_configuration._serialize_json(
         value["layout"]
     )
     if "style" in value:
         import capo_quicksight.types.section_style
 
-        out["Style"] = capo_quicksight.types.section_style.serialize_json(
+        out["Style"] = capo_quicksight.types.section_style._serialize_json(
             value["style"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HeaderFooterSectionConfiguration:
+def _deserialize_json(data: dict) -> HeaderFooterSectionConfiguration:
     out: HeaderFooterSectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SectionId") is not None:
         out["section_id"] = data["SectionId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> HeaderFooterSectionConfiguration:
         import capo_quicksight.types.section_layout_configuration
 
         out["layout"] = (
-            capo_quicksight.types.section_layout_configuration.deserialize_json(
+            capo_quicksight.types.section_layout_configuration._deserialize_json(
                 data["Layout"]
             )
         )
@@ -62,19 +62,19 @@ def deserialize_json(data: dict) -> HeaderFooterSectionConfiguration:
     if data.get("Style") is not None:
         import capo_quicksight.types.section_style
 
-        out["style"] = capo_quicksight.types.section_style.deserialize_json(
+        out["style"] = capo_quicksight.types.section_style._deserialize_json(
             data["Style"]
         )
     return out
 
 
-def redact_sensitive(value: HeaderFooterSectionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: HeaderFooterSectionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "layout" in value:
         import capo_quicksight.types.section_layout_configuration
 
         out["layout"] = (
-            capo_quicksight.types.section_layout_configuration.redact_sensitive(
+            capo_quicksight.types.section_layout_configuration._redact_sensitive(
                 value["layout"]
             )
         )

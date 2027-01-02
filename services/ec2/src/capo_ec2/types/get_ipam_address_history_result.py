@@ -21,14 +21,14 @@ class GetIpamAddressHistoryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetIpamAddressHistoryResult:
+def _deserialize_ec2_query(el: Element) -> GetIpamAddressHistoryResult:
     out: GetIpamAddressHistoryResult = {}  # type: ignore[typeddict-item]
     child_history_records = el.find("historyRecordSet")
     if child_history_records is not None:
         import capo_ec2.types.ipam_address_history_record_set
 
         out["history_records"] = (
-            capo_ec2.types.ipam_address_history_record_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_address_history_record_set._deserialize_ec2_query(
                 child_history_records
             )
         )

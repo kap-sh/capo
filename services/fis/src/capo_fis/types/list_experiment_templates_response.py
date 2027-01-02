@@ -19,13 +19,13 @@ class ListExperimentTemplatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExperimentTemplatesResponse:
+def _deserialize_json(data: dict) -> ListExperimentTemplatesResponse:
     out: ListExperimentTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("experimentTemplates") is not None:
         import capo_fis.types.experiment_template_summary_list
 
         out["experiment_templates"] = (
-            capo_fis.types.experiment_template_summary_list.deserialize_json(
+            capo_fis.types.experiment_template_summary_list._deserialize_json(
                 data["experimentTemplates"]
             )
         )

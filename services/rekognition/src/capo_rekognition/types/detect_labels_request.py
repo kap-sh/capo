@@ -30,11 +30,11 @@ class DetectLabelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectLabelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectLabelsRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.image
 
-    out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
+    out["Image"] = capo_rekognition.types.image._serialize_aws_json_1_1(value["image"])
     if "max_labels" in value:
         out["MaxLabels"] = value["max_labels"]
     if "min_confidence" in value:
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: DetectLabelsRequest) -> dict:
         import capo_rekognition.types.detect_labels_feature_list
 
         out["Features"] = (
-            capo_rekognition.types.detect_labels_feature_list.serialize_aws_json_1_1(
+            capo_rekognition.types.detect_labels_feature_list._serialize_aws_json_1_1(
                 value["features"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: DetectLabelsRequest) -> dict:
         import capo_rekognition.types.detect_labels_settings
 
         out["Settings"] = (
-            capo_rekognition.types.detect_labels_settings.serialize_aws_json_1_1(
+            capo_rekognition.types.detect_labels_settings._serialize_aws_json_1_1(
                 value["settings"]
             )
         )

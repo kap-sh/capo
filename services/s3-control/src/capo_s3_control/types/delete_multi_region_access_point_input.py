@@ -16,14 +16,14 @@ class DeleteMultiRegionAccessPointInput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteMultiRegionAccessPointInput, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
 
 
-def deserialize_xml(el: Element) -> DeleteMultiRegionAccessPointInput:
+def _deserialize_xml(el: Element) -> DeleteMultiRegionAccessPointInput:
     out: DeleteMultiRegionAccessPointInput = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

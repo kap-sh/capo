@@ -39,7 +39,7 @@ class AacSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AacSettings) -> dict:
+def _serialize_json(value: AacSettings) -> dict:
     out: dict = {}
     if "bitrate" in value:
         out["bitrate"] = (
@@ -54,33 +54,33 @@ def serialize_json(value: AacSettings) -> dict:
     if "coding_mode" in value:
         import capo_medialive.types.aac_coding_mode
 
-        out["codingMode"] = capo_medialive.types.aac_coding_mode.serialize_json(
+        out["codingMode"] = capo_medialive.types.aac_coding_mode._serialize_json(
             value["coding_mode"]
         )
     if "input_type" in value:
         import capo_medialive.types.aac_input_type
 
-        out["inputType"] = capo_medialive.types.aac_input_type.serialize_json(
+        out["inputType"] = capo_medialive.types.aac_input_type._serialize_json(
             value["input_type"]
         )
     if "profile" in value:
         import capo_medialive.types.aac_profile
 
-        out["profile"] = capo_medialive.types.aac_profile.serialize_json(
+        out["profile"] = capo_medialive.types.aac_profile._serialize_json(
             value["profile"]
         )
     if "rate_control_mode" in value:
         import capo_medialive.types.aac_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_medialive.types.aac_rate_control_mode.serialize_json(
+            capo_medialive.types.aac_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
     if "raw_format" in value:
         import capo_medialive.types.aac_raw_format
 
-        out["rawFormat"] = capo_medialive.types.aac_raw_format.serialize_json(
+        out["rawFormat"] = capo_medialive.types.aac_raw_format._serialize_json(
             value["raw_format"]
         )
     if "sample_rate" in value:
@@ -96,50 +96,50 @@ def serialize_json(value: AacSettings) -> dict:
     if "spec" in value:
         import capo_medialive.types.aac_spec
 
-        out["spec"] = capo_medialive.types.aac_spec.serialize_json(value["spec"])
+        out["spec"] = capo_medialive.types.aac_spec._serialize_json(value["spec"])
     if "vbr_quality" in value:
         import capo_medialive.types.aac_vbr_quality
 
-        out["vbrQuality"] = capo_medialive.types.aac_vbr_quality.serialize_json(
+        out["vbrQuality"] = capo_medialive.types.aac_vbr_quality._serialize_json(
             value["vbr_quality"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AacSettings:
+def _deserialize_json(data: dict) -> AacSettings:
     out: AacSettings = {}  # type: ignore[typeddict-item]
     if data.get("bitrate") is not None:
         out["bitrate"] = float(data["bitrate"])
     if data.get("codingMode") is not None:
         import capo_medialive.types.aac_coding_mode
 
-        out["coding_mode"] = capo_medialive.types.aac_coding_mode.deserialize_json(
+        out["coding_mode"] = capo_medialive.types.aac_coding_mode._deserialize_json(
             data["codingMode"]
         )
     if data.get("inputType") is not None:
         import capo_medialive.types.aac_input_type
 
-        out["input_type"] = capo_medialive.types.aac_input_type.deserialize_json(
+        out["input_type"] = capo_medialive.types.aac_input_type._deserialize_json(
             data["inputType"]
         )
     if data.get("profile") is not None:
         import capo_medialive.types.aac_profile
 
-        out["profile"] = capo_medialive.types.aac_profile.deserialize_json(
+        out["profile"] = capo_medialive.types.aac_profile._deserialize_json(
             data["profile"]
         )
     if data.get("rateControlMode") is not None:
         import capo_medialive.types.aac_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_medialive.types.aac_rate_control_mode.deserialize_json(
+            capo_medialive.types.aac_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )
     if data.get("rawFormat") is not None:
         import capo_medialive.types.aac_raw_format
 
-        out["raw_format"] = capo_medialive.types.aac_raw_format.deserialize_json(
+        out["raw_format"] = capo_medialive.types.aac_raw_format._deserialize_json(
             data["rawFormat"]
         )
     if data.get("sampleRate") is not None:
@@ -147,11 +147,11 @@ def deserialize_json(data: dict) -> AacSettings:
     if data.get("spec") is not None:
         import capo_medialive.types.aac_spec
 
-        out["spec"] = capo_medialive.types.aac_spec.deserialize_json(data["spec"])
+        out["spec"] = capo_medialive.types.aac_spec._deserialize_json(data["spec"])
     if data.get("vbrQuality") is not None:
         import capo_medialive.types.aac_vbr_quality
 
-        out["vbr_quality"] = capo_medialive.types.aac_vbr_quality.deserialize_json(
+        out["vbr_quality"] = capo_medialive.types.aac_vbr_quality._deserialize_json(
             data["vbrQuality"]
         )
     return out

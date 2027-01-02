@@ -22,21 +22,21 @@ class ListAccountsWithInvalidEffectivePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListAccountsWithInvalidEffectivePolicyResponse:
     out: ListAccountsWithInvalidEffectivePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Accounts") is not None:
         import capo_organizations.types.accounts
 
-        out["accounts"] = capo_organizations.types.accounts.deserialize_aws_json_1_1(
+        out["accounts"] = capo_organizations.types.accounts._deserialize_aws_json_1_1(
             data["Accounts"]
         )
     if data.get("PolicyType") is not None:
         import capo_organizations.types.effective_policy_type
 
         out["policy_type"] = (
-            capo_organizations.types.effective_policy_type.deserialize_aws_json_1_1(
+            capo_organizations.types.effective_policy_type._deserialize_aws_json_1_1(
                 data["PolicyType"]
             )
         )
@@ -45,14 +45,14 @@ def deserialize_aws_json_1_1(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ListAccountsWithInvalidEffectivePolicyResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "accounts" in value:
         import capo_organizations.types.accounts
 
-        out["accounts"] = capo_organizations.types.accounts.redact_sensitive(
+        out["accounts"] = capo_organizations.types.accounts._redact_sensitive(
             value["accounts"]
         )
     return out

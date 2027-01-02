@@ -18,7 +18,7 @@ class AuditMergeMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditMergeMetadata:
+def _deserialize_json(data: dict) -> AuditMergeMetadata:
     out: AuditMergeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("mergeEventId") is not None:
         out["merge_event_id"] = data["mergeEventId"]

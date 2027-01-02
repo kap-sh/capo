@@ -19,13 +19,13 @@ class ListServersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServersResponse:
+def _deserialize_json(data: dict) -> ListServersResponse:
     out: ListServersResponse = {}  # type: ignore[typeddict-item]
     if data.get("serverInfos") is not None:
         import capo_migrationhubstrategy.types.server_details
 
         out["server_infos"] = (
-            capo_migrationhubstrategy.types.server_details.deserialize_json(
+            capo_migrationhubstrategy.types.server_details._deserialize_json(
                 data["serverInfos"]
             )
         )

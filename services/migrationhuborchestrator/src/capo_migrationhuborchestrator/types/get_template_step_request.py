@@ -20,6 +20,6 @@ class GetTemplateStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTemplateStepRequest) -> dict:
+def _serialize_json(value: GetTemplateStepRequest) -> dict:
     out: dict = {}
     return out

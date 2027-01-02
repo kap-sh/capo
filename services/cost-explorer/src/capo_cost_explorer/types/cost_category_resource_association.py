@@ -21,7 +21,7 @@ class CostCategoryResourceAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CostCategoryResourceAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategoryResourceAssociation:
     out: CostCategoryResourceAssociation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]

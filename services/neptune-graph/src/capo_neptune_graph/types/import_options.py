@@ -19,7 +19,7 @@ ImportOptions: TypeAlias = ImportOptionsNeptuneMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportOptions) -> dict:
+def _serialize_json(value: ImportOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImportOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ImportOptions) -> dict:
         import capo_neptune_graph.types.neptune_import_options
 
         return {
-            "neptune": capo_neptune_graph.types.neptune_import_options.serialize_json(
+            "neptune": capo_neptune_graph.types.neptune_import_options._serialize_json(
                 value["neptune"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: ImportOptions) -> dict:
         raise SerializationError("ImportOptions: no variant present")
 
 
-def deserialize_json(data: dict) -> ImportOptions:
+def _deserialize_json(data: dict) -> ImportOptions:
     if data.get("neptune") is not None:
         import capo_neptune_graph.types.neptune_import_options
 
         return {
-            "neptune": capo_neptune_graph.types.neptune_import_options.deserialize_json(
+            "neptune": capo_neptune_graph.types.neptune_import_options._deserialize_json(
                 data["neptune"]
             )
         }

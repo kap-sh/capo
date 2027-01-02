@@ -28,7 +28,7 @@ AzureFlowLogsInfrastructure: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureFlowLogsInfrastructure) -> dict:
+def _serialize_json(value: AzureFlowLogsInfrastructure) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AzureFlowLogsInfrastructure: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: AzureFlowLogsInfrastructure) -> dict:
         import capo_observabilityadmin.types.azure_customer_managed_flow_logs
 
         return {
-            "CustomerManaged": capo_observabilityadmin.types.azure_customer_managed_flow_logs.serialize_json(
+            "CustomerManaged": capo_observabilityadmin.types.azure_customer_managed_flow_logs._serialize_json(
                 value["CustomerManaged"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: AzureFlowLogsInfrastructure) -> dict:
         import capo_observabilityadmin.types.azure_aws_managed_flow_logs
 
         return {
-            "AwsManaged": capo_observabilityadmin.types.azure_aws_managed_flow_logs.serialize_json(
+            "AwsManaged": capo_observabilityadmin.types.azure_aws_managed_flow_logs._serialize_json(
                 value["AwsManaged"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: AzureFlowLogsInfrastructure) -> dict:
         raise SerializationError("AzureFlowLogsInfrastructure: no variant present")
 
 
-def deserialize_json(data: dict) -> AzureFlowLogsInfrastructure:
+def _deserialize_json(data: dict) -> AzureFlowLogsInfrastructure:
     if data.get("CustomerManaged") is not None:
         import capo_observabilityadmin.types.azure_customer_managed_flow_logs
 
         return {
-            "CustomerManaged": capo_observabilityadmin.types.azure_customer_managed_flow_logs.deserialize_json(
+            "CustomerManaged": capo_observabilityadmin.types.azure_customer_managed_flow_logs._deserialize_json(
                 data["CustomerManaged"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AzureFlowLogsInfrastructure:
         import capo_observabilityadmin.types.azure_aws_managed_flow_logs
 
         return {
-            "AwsManaged": capo_observabilityadmin.types.azure_aws_managed_flow_logs.deserialize_json(
+            "AwsManaged": capo_observabilityadmin.types.azure_aws_managed_flow_logs._deserialize_json(
                 data["AwsManaged"]
             )
         }

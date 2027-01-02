@@ -19,7 +19,7 @@ class DBSnapshotMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBSnapshotMessage:
+def _deserialize_query(el: Element) -> DBSnapshotMessage:
     out: DBSnapshotMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> DBSnapshotMessage:
     if child_db_snapshots is not None:
         import capo_rds.types.db_snapshot_list
 
-        out["db_snapshots"] = capo_rds.types.db_snapshot_list.deserialize_query(
+        out["db_snapshots"] = capo_rds.types.db_snapshot_list._deserialize_query(
             child_db_snapshots
         )
     return out

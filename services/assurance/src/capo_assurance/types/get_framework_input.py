@@ -20,7 +20,7 @@ class GetFrameworkInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetFrameworkInput) -> dict:
+def _serialize_cbor(value: GetFrameworkInput) -> dict:
     out: dict = {}
     out["framework"] = value["framework"]
     out["environmentArn"] = value["environment_arn"]

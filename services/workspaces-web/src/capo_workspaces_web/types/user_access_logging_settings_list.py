@@ -11,7 +11,7 @@ UserAccessLoggingSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserAccessLoggingSettingsList:
+def _deserialize_json(data: list) -> UserAccessLoggingSettingsList:
     import capo_workspaces_web.types.user_access_logging_settings_summary
 
     out: UserAccessLoggingSettingsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UserAccessLoggingSettingsList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.user_access_logging_settings_summary.deserialize_json(
+            capo_workspaces_web.types.user_access_logging_settings_summary._deserialize_json(
                 item
             )
         )

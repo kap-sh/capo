@@ -16,7 +16,7 @@ class WaitTime(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaitTime) -> dict:
+def _serialize_json(value: WaitTime) -> dict:
     out: dict = {}
     if "wait_for" in value:
         out["WaitFor"] = value["wait_for"]
@@ -25,7 +25,7 @@ def serialize_json(value: WaitTime) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaitTime:
+def _deserialize_json(data: dict) -> WaitTime:
     out: WaitTime = {}  # type: ignore[typeddict-item]
     if data.get("WaitFor") is not None:
         out["wait_for"] = data["WaitFor"]

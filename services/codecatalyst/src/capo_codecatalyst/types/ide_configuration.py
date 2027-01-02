@@ -11,7 +11,7 @@ class IdeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdeConfiguration) -> dict:
+def _serialize_json(value: IdeConfiguration) -> dict:
     out: dict = {}
     if "runtime" in value:
         out["runtime"] = value["runtime"]
@@ -20,7 +20,7 @@ def serialize_json(value: IdeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdeConfiguration:
+def _deserialize_json(data: dict) -> IdeConfiguration:
     out: IdeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("runtime") is not None:
         out["runtime"] = data["runtime"]

@@ -9,9 +9,9 @@ SubscriptionGrantCreationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubscriptionGrantCreationMode) -> str:
+def _serialize_json(value: SubscriptionGrantCreationMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SubscriptionGrantCreationMode:
+def _deserialize_json(data: str) -> SubscriptionGrantCreationMode:
     return cast(SubscriptionGrantCreationMode, data)

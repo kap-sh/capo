@@ -11,5 +11,5 @@ DryRunFilterValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DryRunFilterValues) -> list:
+def _serialize_json(value: DryRunFilterValues) -> list:
     return list(value)

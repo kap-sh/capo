@@ -20,7 +20,7 @@ class AttachManagedPolicyToPermissionSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttachManagedPolicyToPermissionSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: AttachManagedPolicyToPermissionSetRequest) -> dict:
     out: dict = {}
     out["InstanceArn"] = value["instance_arn"]
     out["PermissionSetArn"] = value["permission_set_arn"]

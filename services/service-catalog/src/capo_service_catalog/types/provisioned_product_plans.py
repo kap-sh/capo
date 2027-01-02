@@ -11,7 +11,7 @@ ProvisionedProductPlans: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProvisionedProductPlans:
+def _deserialize_aws_json_1_1(data: list) -> ProvisionedProductPlans:
     import capo_service_catalog.types.provisioned_product_plan_summary
 
     out: ProvisionedProductPlans = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProvisionedProductPlans:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.provisioned_product_plan_summary.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioned_product_plan_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ProvisionedProductPlans:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ProvisionedProductPlans:
+def _deserialize_cbor(data: list) -> ProvisionedProductPlans:
     import capo_service_catalog.types.provisioned_product_plan_summary
 
     out: ProvisionedProductPlans = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ProvisionedProductPlans:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.provisioned_product_plan_summary.deserialize_cbor(
+            capo_service_catalog.types.provisioned_product_plan_summary._deserialize_cbor(
                 item
             )
         )

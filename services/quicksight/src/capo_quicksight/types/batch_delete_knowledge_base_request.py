@@ -17,12 +17,12 @@ class BatchDeleteKnowledgeBaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteKnowledgeBaseRequest) -> dict:
+def _serialize_json(value: BatchDeleteKnowledgeBaseRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.batch_delete_knowledge_base_request_knowledge_base_ids_list
 
     out["KnowledgeBaseIds"] = (
-        capo_quicksight.types.batch_delete_knowledge_base_request_knowledge_base_ids_list.serialize_json(
+        capo_quicksight.types.batch_delete_knowledge_base_request_knowledge_base_ids_list._serialize_json(
             value["knowledge_base_ids"]
         )
     )

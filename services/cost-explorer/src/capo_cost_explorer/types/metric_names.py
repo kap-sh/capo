@@ -9,5 +9,5 @@ MetricNames: TypeAlias = list["capo_cost_explorer.types.metric_name.MetricName"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricNames) -> list:
+def _serialize_aws_json_1_1(value: MetricNames) -> list:
     return list(value)

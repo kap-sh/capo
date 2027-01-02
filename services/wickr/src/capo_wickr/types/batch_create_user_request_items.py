@@ -11,19 +11,21 @@ BatchCreateUserRequestItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateUserRequestItems) -> list:
+def _serialize_json(value: BatchCreateUserRequestItems) -> list:
     import capo_wickr.types.batch_create_user_request_item
 
     out: list = []
     for item in value:
-        out.append(capo_wickr.types.batch_create_user_request_item.serialize_json(item))
+        out.append(
+            capo_wickr.types.batch_create_user_request_item._serialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: BatchCreateUserRequestItems) -> list[Any]:
+def _redact_sensitive(value: BatchCreateUserRequestItems) -> list[Any]:
     import capo_wickr.types.batch_create_user_request_item
 
     return [
-        capo_wickr.types.batch_create_user_request_item.redact_sensitive(item)
+        capo_wickr.types.batch_create_user_request_item._redact_sensitive(item)
         for item in value
     ]

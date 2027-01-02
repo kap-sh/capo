@@ -46,7 +46,7 @@ class ClusterVersionInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterVersionInformation:
+def _deserialize_json(data: dict) -> ClusterVersionInformation:
     out: ClusterVersionInformation = {}  # type: ignore[typeddict-item]
     if data.get("clusterVersion") is not None:
         out["cluster_version"] = data["clusterVersion"]
@@ -61,31 +61,31 @@ def deserialize_json(data: dict) -> ClusterVersionInformation:
     if data.get("releaseDate") is not None:
         import capo_eks.types.timestamp
 
-        out["release_date"] = capo_eks.types.timestamp.deserialize_json(
+        out["release_date"] = capo_eks.types.timestamp._deserialize_json(
             data["releaseDate"]
         )
     if data.get("endOfStandardSupportDate") is not None:
         import capo_eks.types.timestamp
 
-        out["end_of_standard_support_date"] = capo_eks.types.timestamp.deserialize_json(
-            data["endOfStandardSupportDate"]
+        out["end_of_standard_support_date"] = (
+            capo_eks.types.timestamp._deserialize_json(data["endOfStandardSupportDate"])
         )
     if data.get("endOfExtendedSupportDate") is not None:
         import capo_eks.types.timestamp
 
-        out["end_of_extended_support_date"] = capo_eks.types.timestamp.deserialize_json(
-            data["endOfExtendedSupportDate"]
+        out["end_of_extended_support_date"] = (
+            capo_eks.types.timestamp._deserialize_json(data["endOfExtendedSupportDate"])
         )
     if data.get("status") is not None:
         import capo_eks.types.cluster_version_status
 
-        out["status"] = capo_eks.types.cluster_version_status.deserialize_json(
+        out["status"] = capo_eks.types.cluster_version_status._deserialize_json(
             data["status"]
         )
     if data.get("versionStatus") is not None:
         import capo_eks.types.version_status
 
-        out["version_status"] = capo_eks.types.version_status.deserialize_json(
+        out["version_status"] = capo_eks.types.version_status._deserialize_json(
             data["versionStatus"]
         )
     if data.get("kubernetesPatchVersion") is not None:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> ClusterVersionInformation:
         import capo_eks.types.control_plane_scaling_tier_list
 
         out["control_plane_scaling_tiers"] = (
-            capo_eks.types.control_plane_scaling_tier_list.deserialize_json(
+            capo_eks.types.control_plane_scaling_tier_list._deserialize_json(
                 data["controlPlaneScalingTiers"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> ClusterVersionInformation:
         import capo_eks.types.control_plane_config_info
 
         out["control_plane_component_config"] = (
-            capo_eks.types.control_plane_config_info.deserialize_json(
+            capo_eks.types.control_plane_config_info._deserialize_json(
                 data["controlPlaneComponentConfig"]
             )
         )

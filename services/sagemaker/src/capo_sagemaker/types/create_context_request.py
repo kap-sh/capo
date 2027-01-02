@@ -33,14 +33,14 @@ class CreateContextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContextRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateContextRequest) -> dict:
     out: dict = {}
     if "context_name" in value:
         out["ContextName"] = value["context_name"]
     if "source" in value:
         import capo_sagemaker.types.context_source
 
-        out["Source"] = capo_sagemaker.types.context_source.serialize_aws_json_1_1(
+        out["Source"] = capo_sagemaker.types.context_source._serialize_aws_json_1_1(
             value["source"]
         )
     if "context_type" in value:
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: CreateContextRequest) -> dict:
         import capo_sagemaker.types.lineage_entity_parameters
 
         out["Properties"] = (
-            capo_sagemaker.types.lineage_entity_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.lineage_entity_parameters._serialize_aws_json_1_1(
                 value["properties"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

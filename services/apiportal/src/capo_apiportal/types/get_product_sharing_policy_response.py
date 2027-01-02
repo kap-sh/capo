@@ -19,7 +19,7 @@ class GetProductSharingPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProductSharingPolicyResponse:
+def _deserialize_json(data: dict) -> GetProductSharingPolicyResponse:
     out: GetProductSharingPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("productId") is not None:
         out["product_id"] = data["productId"]
@@ -32,5 +32,5 @@ def deserialize_json(data: dict) -> GetProductSharingPolicyResponse:
     if data.get("tags") is not None:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apiportal.types.tags._deserialize_json(data["tags"])
     return out

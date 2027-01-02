@@ -7,5 +7,5 @@ CompletionTime: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CompletionTime:
+def _deserialize_json(data: str) -> CompletionTime:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

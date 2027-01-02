@@ -237,7 +237,7 @@ class ControlTowerClient:
         self.landing_zone_resource = LandingZoneResource(self)
         self.tagging_resource = TaggingResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ControlTowerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -318,7 +318,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableControl")
         )
         input_: capo_controltower.types.disable_control_input.DisableControlInput = {}
@@ -371,7 +371,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBaselineOperation")
         )
         input_: capo_controltower.types.get_baseline_operation_input.GetBaselineOperationInput = {
@@ -420,7 +420,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBaseline")
         )
         input_: capo_controltower.types.get_baseline_input.GetBaselineInput = {
@@ -472,7 +472,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBaselines")
         )
         input_: capo_controltower.types.list_baselines_input.ListBaselinesInput = {}
@@ -549,7 +549,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetControlOperation")
         )
         input_: capo_controltower.types.get_control_operation_input.GetControlOperationInput = {
@@ -607,7 +607,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListControlOperations")
         )
         input_: capo_controltower.types.list_control_operations_input.ListControlOperationsInput = {}
@@ -702,7 +702,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableBaseline")
         )
         input_: capo_controltower.types.enable_baseline_input.EnableBaselineInput = {
@@ -757,7 +757,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnabledBaseline")
         )
         input_: capo_controltower.types.get_enabled_baseline_input.GetEnabledBaselineInput = {
@@ -814,7 +814,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnabledBaseline")
         )
         input_: capo_controltower.types.update_enabled_baseline_input.UpdateEnabledBaselineInput = {
@@ -868,7 +868,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableBaseline")
         )
         input_: capo_controltower.types.disable_baseline_input.DisableBaselineInput = {
@@ -928,7 +928,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnabledBaselines")
         )
         input_: capo_controltower.types.list_enabled_baselines_input.ListEnabledBaselinesInput = {}
@@ -1017,7 +1017,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetEnabledBaseline")
         )
         input_: capo_controltower.types.reset_enabled_baseline_input.ResetEnabledBaselineInput = {
@@ -1076,7 +1076,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableControl")
         )
         input_: capo_controltower.types.enable_control_input.EnableControlInput = {
@@ -1130,7 +1130,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnabledControl")
         )
         input_: capo_controltower.types.get_enabled_control_input.GetEnabledControlInput = {
@@ -1183,7 +1183,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnabledControl")
         )
         input_: capo_controltower.types.update_enabled_control_input.UpdateEnabledControlInput = {
@@ -1247,7 +1247,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnabledControls")
         )
         input_: capo_controltower.types.list_enabled_controls_input.ListEnabledControlsInput = {}
@@ -1340,7 +1340,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetEnabledControl")
         )
         input_: capo_controltower.types.reset_enabled_control_input.ResetEnabledControlInput = {
@@ -1389,7 +1389,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLandingZoneOperation")
         )
         input_: capo_controltower.types.get_landing_zone_operation_input.GetLandingZoneOperationInput = {
@@ -1445,7 +1445,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLandingZoneOperations")
         )
         input_: capo_controltower.types.list_landing_zone_operations_input.ListLandingZoneOperationsInput = {}
@@ -1534,7 +1534,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLandingZone")
         )
         input_: capo_controltower.types.create_landing_zone_input.CreateLandingZoneInput = {
@@ -1589,7 +1589,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLandingZone")
         )
         input_: capo_controltower.types.get_landing_zone_input.GetLandingZoneInput = {
@@ -1647,7 +1647,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLandingZone")
         )
         input_: capo_controltower.types.update_landing_zone_input.UpdateLandingZoneInput = {
@@ -1702,7 +1702,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLandingZone")
         )
         input_: capo_controltower.types.delete_landing_zone_input.DeleteLandingZoneInput = {
@@ -1754,7 +1754,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLandingZones")
         )
         input_: capo_controltower.types.list_landing_zones_input.ListLandingZonesInput = {}
@@ -1830,7 +1830,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetLandingZone")
         )
         input_: capo_controltower.types.reset_landing_zone_input.ResetLandingZoneInput = {
@@ -1877,7 +1877,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_controltower.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1926,7 +1926,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_controltower.types.tag_resource_input.TagResourceInput = {
@@ -1976,7 +1976,7 @@ class ControlTowerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_controltower.types.untag_resource_input.UntagResourceInput = {

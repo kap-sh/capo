@@ -11,7 +11,7 @@ BatchDeleteAdvancedPromptOptimizationJobItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteAdvancedPromptOptimizationJobItems:
+def _deserialize_json(data: list) -> BatchDeleteAdvancedPromptOptimizationJobItems:
     import capo_bedrock.types.batch_delete_advanced_prompt_optimization_job_item
 
     out: BatchDeleteAdvancedPromptOptimizationJobItems = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeleteAdvancedPromptOptimizationJobItem
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.batch_delete_advanced_prompt_optimization_job_item.deserialize_json(
+            capo_bedrock.types.batch_delete_advanced_prompt_optimization_job_item._deserialize_json(
                 item
             )
         )

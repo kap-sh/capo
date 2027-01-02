@@ -19,7 +19,7 @@ class ContextStore(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContextStore:
+def _deserialize_aws_json_1_0(data: dict) -> ContextStore:
     out: ContextStore = {}  # type: ignore[typeddict-item]
     if data.get("ContextStoreId") is not None:
         out["context_store_id"] = data["ContextStoreId"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContextStore:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContextStore:
+def _deserialize_cbor(data: dict) -> ContextStore:
     out: ContextStore = {}  # type: ignore[typeddict-item]
     if data.get("ContextStoreId") is not None:
         out["context_store_id"] = data["ContextStoreId"]

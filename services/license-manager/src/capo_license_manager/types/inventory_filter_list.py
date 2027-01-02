@@ -11,12 +11,12 @@ InventoryFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryFilterList) -> list:
+def _serialize_aws_json_1_1(value: InventoryFilterList) -> list:
     import capo_license_manager.types.inventory_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_license_manager.types.inventory_filter.serialize_aws_json_1_1(item)
+            capo_license_manager.types.inventory_filter._serialize_aws_json_1_1(item)
         )
     return out

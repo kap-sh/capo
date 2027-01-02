@@ -14,26 +14,26 @@ class FilterConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: FilterConfiguration) -> dict:
     out: dict = {}
     if "allowed_locations" in value:
         import capo_gamelift.types.location_list
 
         out["AllowedLocations"] = (
-            capo_gamelift.types.location_list.serialize_aws_json_1_1(
+            capo_gamelift.types.location_list._serialize_aws_json_1_1(
                 value["allowed_locations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
     out: FilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AllowedLocations") is not None:
         import capo_gamelift.types.location_list
 
         out["allowed_locations"] = (
-            capo_gamelift.types.location_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_list._deserialize_aws_json_1_1(
                 data["AllowedLocations"]
             )
         )
@@ -41,23 +41,23 @@ def deserialize_aws_json_1_1(data: dict) -> FilterConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterConfiguration) -> dict:
+def _serialize_cbor(value: FilterConfiguration) -> dict:
     out: dict = {}
     if "allowed_locations" in value:
         import capo_gamelift.types.location_list
 
-        out["AllowedLocations"] = capo_gamelift.types.location_list.serialize_cbor(
+        out["AllowedLocations"] = capo_gamelift.types.location_list._serialize_cbor(
             value["allowed_locations"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FilterConfiguration:
+def _deserialize_cbor(data: dict) -> FilterConfiguration:
     out: FilterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AllowedLocations") is not None:
         import capo_gamelift.types.location_list
 
-        out["allowed_locations"] = capo_gamelift.types.location_list.deserialize_cbor(
+        out["allowed_locations"] = capo_gamelift.types.location_list._deserialize_cbor(
             data["AllowedLocations"]
         )
     return out

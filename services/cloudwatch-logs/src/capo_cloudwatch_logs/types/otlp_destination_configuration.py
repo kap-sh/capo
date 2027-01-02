@@ -35,7 +35,7 @@ class OtlpDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OtlpDestinationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OtlpDestinationConfiguration) -> dict:
     out: dict = {}
     if "endpoint" in value:
         out["endpoint"] = value["endpoint"]
@@ -48,20 +48,22 @@ def serialize_aws_json_1_1(value: OtlpDestinationConfiguration) -> dict:
     if "headers" in value:
         import capo_cloudwatch_logs.types.http_headers
 
-        out["headers"] = capo_cloudwatch_logs.types.http_headers.serialize_aws_json_1_1(
-            value["headers"]
+        out["headers"] = (
+            capo_cloudwatch_logs.types.http_headers._serialize_aws_json_1_1(
+                value["headers"]
+            )
         )
     import capo_cloudwatch_logs.types.http_authentication
 
     out["authentication"] = (
-        capo_cloudwatch_logs.types.http_authentication.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.http_authentication._serialize_aws_json_1_1(
             value["authentication"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OtlpDestinationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OtlpDestinationConfiguration:
     out: OtlpDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("endpoint") is not None:
         out["endpoint"] = data["endpoint"]
@@ -75,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> OtlpDestinationConfiguration:
         import capo_cloudwatch_logs.types.http_headers
 
         out["headers"] = (
-            capo_cloudwatch_logs.types.http_headers.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.http_headers._deserialize_aws_json_1_1(
                 data["headers"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> OtlpDestinationConfiguration:
         import capo_cloudwatch_logs.types.http_authentication
 
         out["authentication"] = (
-            capo_cloudwatch_logs.types.http_authentication.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.http_authentication._deserialize_aws_json_1_1(
                 data["authentication"]
             )
         )

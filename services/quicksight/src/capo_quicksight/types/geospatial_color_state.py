@@ -9,9 +9,9 @@ GeospatialColorState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialColorState) -> str:
+def _serialize_json(value: GeospatialColorState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GeospatialColorState:
+def _deserialize_json(data: str) -> GeospatialColorState:
     return cast(GeospatialColorState, data)

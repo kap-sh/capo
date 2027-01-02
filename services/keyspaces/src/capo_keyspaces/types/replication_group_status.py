@@ -22,7 +22,7 @@ class ReplicationGroupStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicationGroupStatus:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicationGroupStatus:
     out: ReplicationGroupStatus = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicationGroupStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReplicationGroupStatus:
+def _deserialize_cbor(data: dict) -> ReplicationGroupStatus:
     out: ReplicationGroupStatus = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]

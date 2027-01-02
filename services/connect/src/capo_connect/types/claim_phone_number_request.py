@@ -31,7 +31,7 @@ class ClaimPhoneNumberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClaimPhoneNumberRequest) -> dict:
+def _serialize_json(value: ClaimPhoneNumberRequest) -> dict:
     out: dict = {}
     if "target_arn" in value:
         out["TargetArn"] = value["target_arn"]
@@ -43,7 +43,7 @@ def serialize_json(value: ClaimPhoneNumberRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

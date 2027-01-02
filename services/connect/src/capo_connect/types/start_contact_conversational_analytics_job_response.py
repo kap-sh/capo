@@ -17,7 +17,7 @@ class StartContactConversationalAnalyticsJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartContactConversationalAnalyticsJobResponse:
+def _deserialize_json(data: dict) -> StartContactConversationalAnalyticsJobResponse:
     out: StartContactConversationalAnalyticsJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]

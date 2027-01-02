@@ -24,7 +24,7 @@ class Notification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Notification) -> dict:
+def _serialize_aws_json_1_1(value: Notification) -> dict:
     out: dict = {}
     if "sns_topic_arn" in value:
         out["SnsTopicARN"] = value["sns_topic_arn"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: Notification) -> dict:
         import capo_snowball.types.job_state_list
 
         out["JobStatesToNotify"] = (
-            capo_snowball.types.job_state_list.serialize_aws_json_1_1(
+            capo_snowball.types.job_state_list._serialize_aws_json_1_1(
                 value["job_states_to_notify"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: Notification) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Notification:
+def _deserialize_aws_json_1_1(data: dict) -> Notification:
     out: Notification = {}  # type: ignore[typeddict-item]
     if data.get("SnsTopicARN") is not None:
         out["sns_topic_arn"] = data["SnsTopicARN"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> Notification:
         import capo_snowball.types.job_state_list
 
         out["job_states_to_notify"] = (
-            capo_snowball.types.job_state_list.deserialize_aws_json_1_1(
+            capo_snowball.types.job_state_list._deserialize_aws_json_1_1(
                 data["JobStatesToNotify"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_aws_json_1_1(data: dict) -> Notification:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Notification) -> dict:
+def _serialize_cbor(value: Notification) -> dict:
     out: dict = {}
     if "sns_topic_arn" in value:
         out["SnsTopicARN"] = value["sns_topic_arn"]
     if "job_states_to_notify" in value:
         import capo_snowball.types.job_state_list
 
-        out["JobStatesToNotify"] = capo_snowball.types.job_state_list.serialize_cbor(
+        out["JobStatesToNotify"] = capo_snowball.types.job_state_list._serialize_cbor(
             value["job_states_to_notify"]
         )
     out["NotifyAll"] = value.get("notify_all", False)
@@ -80,7 +80,7 @@ def serialize_cbor(value: Notification) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Notification:
+def _deserialize_cbor(data: dict) -> Notification:
     out: Notification = {}  # type: ignore[typeddict-item]
     if data.get("SnsTopicARN") is not None:
         out["sns_topic_arn"] = data["SnsTopicARN"]
@@ -88,7 +88,7 @@ def deserialize_cbor(data: dict) -> Notification:
         import capo_snowball.types.job_state_list
 
         out["job_states_to_notify"] = (
-            capo_snowball.types.job_state_list.deserialize_cbor(
+            capo_snowball.types.job_state_list._deserialize_cbor(
                 data["JobStatesToNotify"]
             )
         )

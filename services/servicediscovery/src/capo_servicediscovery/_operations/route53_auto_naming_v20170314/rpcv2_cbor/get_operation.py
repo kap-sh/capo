@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_cbor(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_cbor(
                 data, message, response=response
             )
         case "OperationNotFound":
-            raise capo_servicediscovery.errors.operation_not_found.OperationNotFound.from_cbor(
+            raise capo_servicediscovery.errors.operation_not_found.OperationNotFound._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.get_operation_response.GetOperationResponse:
     out: capo_servicediscovery.types.get_operation_response.GetOperationResponse = (
-        capo_servicediscovery.types.get_operation_response.deserialize_cbor(
+        capo_servicediscovery.types.get_operation_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -58,7 +58,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.get_operation_response.GetOperationResponse:
     out: capo_servicediscovery.types.get_operation_response.GetOperationResponse = (
-        capo_servicediscovery.types.get_operation_response.deserialize_cbor(
+        capo_servicediscovery.types.get_operation_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -114,7 +114,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_servicediscovery.types.get_operation_request.serialize_cbor(input_)
+        capo_servicediscovery.types.get_operation_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

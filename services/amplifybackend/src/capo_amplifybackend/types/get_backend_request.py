@@ -16,7 +16,7 @@ class GetBackendRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBackendRequest) -> dict:
+def _serialize_json(value: GetBackendRequest) -> dict:
     out: dict = {}
     if "backend_environment_name" in value:
         out["backendEnvironmentName"] = value["backend_environment_name"]

@@ -20,7 +20,7 @@ class VolumeStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VolumeStatistics:
+def _deserialize_json(data: dict) -> VolumeStatistics:
     out: VolumeStatistics = {}  # type: ignore[typeddict-item]
     if data.get("InboxRawCount") is not None:
         out["inbox_raw_count"] = data["InboxRawCount"]

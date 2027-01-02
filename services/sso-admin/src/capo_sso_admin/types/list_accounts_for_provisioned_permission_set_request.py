@@ -28,7 +28,7 @@ class ListAccountsForProvisionedPermissionSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListAccountsForProvisionedPermissionSetRequest,
 ) -> dict:
     out: dict = {}
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(
         import capo_sso_admin.types.provisioning_status
 
         out["ProvisioningStatus"] = (
-            capo_sso_admin.types.provisioning_status.serialize_aws_json_1_1(
+            capo_sso_admin.types.provisioning_status._serialize_aws_json_1_1(
                 value["provisioning_status"]
             )
         )

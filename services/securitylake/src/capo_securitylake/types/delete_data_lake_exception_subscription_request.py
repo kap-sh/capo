@@ -8,6 +8,6 @@ class DeleteDataLakeExceptionSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataLakeExceptionSubscriptionRequest) -> dict:
+def _serialize_json(value: DeleteDataLakeExceptionSubscriptionRequest) -> dict:
     out: dict = {}
     return out

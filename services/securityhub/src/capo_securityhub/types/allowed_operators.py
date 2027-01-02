@@ -9,9 +9,9 @@ AllowedOperators: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedOperators) -> str:
+def _serialize_json(value: AllowedOperators) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AllowedOperators:
+def _deserialize_json(data: str) -> AllowedOperators:
     return cast(AllowedOperators, data)

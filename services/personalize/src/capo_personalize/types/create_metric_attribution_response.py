@@ -14,7 +14,7 @@ class CreateMetricAttributionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateMetricAttributionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateMetricAttributionResponse:
     out: CreateMetricAttributionResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricAttributionArn") is not None:
         out["metric_attribution_arn"] = data["metricAttributionArn"]

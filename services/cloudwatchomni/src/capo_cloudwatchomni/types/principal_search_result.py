@@ -23,7 +23,7 @@ class PrincipalSearchResult(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PrincipalSearchResult:
+def _deserialize_cbor(data: dict) -> PrincipalSearchResult:
     out: PrincipalSearchResult = {}  # type: ignore[typeddict-item]
     if data.get("principalId") is not None:
         out["principal_id"] = data["principalId"]
@@ -33,7 +33,7 @@ def deserialize_cbor(data: dict) -> PrincipalSearchResult:
         import capo_cloudwatchomni.types.principal_type
 
         out["principal_type"] = (
-            capo_cloudwatchomni.types.principal_type.deserialize_cbor(
+            capo_cloudwatchomni.types.principal_type._deserialize_cbor(
                 data["principalType"]
             )
         )

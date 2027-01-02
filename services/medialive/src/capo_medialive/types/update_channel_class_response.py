@@ -13,10 +13,10 @@ class UpdateChannelClassResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateChannelClassResponse:
+def _deserialize_json(data: dict) -> UpdateChannelClassResponse:
     out: UpdateChannelClassResponse = {}  # type: ignore[typeddict-item]
     if data.get("channel") is not None:
         import capo_medialive.types.channel
 
-        out["channel"] = capo_medialive.types.channel.deserialize_json(data["channel"])
+        out["channel"] = capo_medialive.types.channel._deserialize_json(data["channel"])
     return out

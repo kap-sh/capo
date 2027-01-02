@@ -17,13 +17,13 @@ class ListBusinessPlanHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanHistoryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanHistoryResponse:
     out: ListBusinessPlanHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Entries") is not None:
         import capo_partnercentral_account.types.business_plan_history_entry_list
 
         out["entries"] = (
-            capo_partnercentral_account.types.business_plan_history_entry_list.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.business_plan_history_entry_list._deserialize_aws_json_1_0(
                 data["Entries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListBusinessPlanHistoryResponse:
     return out
 
 
-def redact_sensitive(value: ListBusinessPlanHistoryResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListBusinessPlanHistoryResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_partnercentral_account.types.business_plan_history_entry_list
 
         out["entries"] = (
-            capo_partnercentral_account.types.business_plan_history_entry_list.redact_sensitive(
+            capo_partnercentral_account.types.business_plan_history_entry_list._redact_sensitive(
                 value["entries"]
             )
         )

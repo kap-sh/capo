@@ -16,7 +16,7 @@ class PutOrganizationConfigRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutOrganizationConfigRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutOrganizationConfigRuleResponse:
     out: PutOrganizationConfigRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationConfigRuleArn") is not None:
         out["organization_config_rule_arn"] = data["OrganizationConfigRuleArn"]

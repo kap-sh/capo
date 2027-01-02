@@ -11,12 +11,14 @@ ListSolFunctionPackageResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListSolFunctionPackageResources:
+def _deserialize_json(data: list) -> ListSolFunctionPackageResources:
     import capo_tnb.types.list_sol_function_package_info
 
     out: ListSolFunctionPackageResources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_tnb.types.list_sol_function_package_info.deserialize_json(item))
+        out.append(
+            capo_tnb.types.list_sol_function_package_info._deserialize_json(item)
+        )
     return out

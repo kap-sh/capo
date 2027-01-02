@@ -18,13 +18,13 @@ class ListAnnotationStoreVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAnnotationStoreVersionsResponse:
+def _deserialize_json(data: dict) -> ListAnnotationStoreVersionsResponse:
     out: ListAnnotationStoreVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("annotationStoreVersions") is not None:
         import capo_omics.types.annotation_store_version_items
 
         out["annotation_store_versions"] = (
-            capo_omics.types.annotation_store_version_items.deserialize_json(
+            capo_omics.types.annotation_store_version_items._deserialize_json(
                 data["annotationStoreVersions"]
             )
         )

@@ -9,7 +9,7 @@ class AthenaPropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AthenaPropertiesOutput:
+def _deserialize_json(data: dict) -> AthenaPropertiesOutput:
     out: AthenaPropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("workgroupName") is not None:
         out["workgroup_name"] = data["workgroupName"]

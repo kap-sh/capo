@@ -14,12 +14,12 @@ class CreateDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDomainResponse:
+def _deserialize_json(data: dict) -> CreateDomainResponse:
     out: CreateDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainStatus") is not None:
         import capo_opensearch.types.domain_status
 
-        out["domain_status"] = capo_opensearch.types.domain_status.deserialize_json(
+        out["domain_status"] = capo_opensearch.types.domain_status._deserialize_json(
             data["DomainStatus"]
         )
     return out

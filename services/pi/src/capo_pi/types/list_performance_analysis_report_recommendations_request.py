@@ -31,13 +31,13 @@ class ListPerformanceAnalysisReportRecommendationsRequest(TypedDict, closed=True
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListPerformanceAnalysisReportRecommendationsRequest,
 ) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(
         import capo_pi.types.recommendation_id_list
 
         out["RecommendationIds"] = (
-            capo_pi.types.recommendation_id_list.serialize_aws_json_1_1(
+            capo_pi.types.recommendation_id_list._serialize_aws_json_1_1(
                 value["recommendation_ids"]
             )
         )
@@ -58,11 +58,11 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListPerformanceAnalysisReportRecommendationsRequest) -> dict:
+def _serialize_cbor(value: ListPerformanceAnalysisReportRecommendationsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
@@ -70,7 +70,7 @@ def serialize_cbor(value: ListPerformanceAnalysisReportRecommendationsRequest) -
     if "recommendation_ids" in value:
         import capo_pi.types.recommendation_id_list
 
-        out["RecommendationIds"] = capo_pi.types.recommendation_id_list.serialize_cbor(
+        out["RecommendationIds"] = capo_pi.types.recommendation_id_list._serialize_cbor(
             value["recommendation_ids"]
         )
     if "max_results" in value:

@@ -56,7 +56,7 @@ _ChatInputStream: TypeAlias = (
 ChatInputStream: TypeAlias = AnyIterator[_ChatInputStream]
 
 
-def serialize_event_json(value: _ChatInputStream) -> bytes:
+def _serialize_event_json(value: _ChatInputStream) -> bytes:
     match value:
         case {"$unknown": {"name": name}}:
             raise ValueError(
@@ -65,36 +65,36 @@ def serialize_event_json(value: _ChatInputStream) -> bytes:
         case {"configurationEvent": payload}:
             import capo_qbusiness.types.configuration_event
 
-            return capo_qbusiness.types.configuration_event.serialize_event_json(
+            return capo_qbusiness.types.configuration_event._serialize_event_json(
                 payload
             )
         case {"textEvent": payload}:
             import capo_qbusiness.types.text_input_event
 
-            return capo_qbusiness.types.text_input_event.serialize_event_json(payload)
+            return capo_qbusiness.types.text_input_event._serialize_event_json(payload)
         case {"attachmentEvent": payload}:
             import capo_qbusiness.types.attachment_input_event
 
-            return capo_qbusiness.types.attachment_input_event.serialize_event_json(
+            return capo_qbusiness.types.attachment_input_event._serialize_event_json(
                 payload
             )
         case {"actionExecutionEvent": payload}:
             import capo_qbusiness.types.action_execution_event
 
-            return capo_qbusiness.types.action_execution_event.serialize_event_json(
+            return capo_qbusiness.types.action_execution_event._serialize_event_json(
                 payload
             )
         case {"endOfInputEvent": payload}:
             import capo_qbusiness.types.end_of_input_event
 
-            return capo_qbusiness.types.end_of_input_event.serialize_event_json(payload)
+            return capo_qbusiness.types.end_of_input_event._serialize_event_json(
+                payload
+            )
         case {"authChallengeResponseEvent": payload}:
             import capo_qbusiness.types.auth_challenge_response_event
 
-            return (
-                capo_qbusiness.types.auth_challenge_response_event.serialize_event_json(
-                    payload
-                )
+            return capo_qbusiness.types.auth_challenge_response_event._serialize_event_json(
+                payload
             )
         case _:
             raise ValueError(f"ChatInputStream: unrecognized variant {value!r}")

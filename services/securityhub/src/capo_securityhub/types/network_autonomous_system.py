@@ -17,7 +17,7 @@ class NetworkAutonomousSystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkAutonomousSystem) -> dict:
+def _serialize_json(value: NetworkAutonomousSystem) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -26,7 +26,7 @@ def serialize_json(value: NetworkAutonomousSystem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NetworkAutonomousSystem:
+def _deserialize_json(data: dict) -> NetworkAutonomousSystem:
     out: NetworkAutonomousSystem = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

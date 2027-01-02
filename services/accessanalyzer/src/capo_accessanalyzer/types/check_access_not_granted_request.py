@@ -22,19 +22,19 @@ class CheckAccessNotGrantedRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckAccessNotGrantedRequest) -> dict:
+def _serialize_json(value: CheckAccessNotGrantedRequest) -> dict:
     out: dict = {}
     out["policyDocument"] = value["policy_document"]
     import capo_accessanalyzer.types.access_list
 
-    out["access"] = capo_accessanalyzer.types.access_list.serialize_json(
+    out["access"] = capo_accessanalyzer.types.access_list._serialize_json(
         value["access"]
     )
     out["policyType"] = value["policy_type"]
     return out
 
 
-def redact_sensitive(value: CheckAccessNotGrantedRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CheckAccessNotGrantedRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_document" in value:
         out["policy_document"] = "*** Sensitive Data Redacted ***"

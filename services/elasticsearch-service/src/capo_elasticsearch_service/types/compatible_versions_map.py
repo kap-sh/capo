@@ -20,7 +20,7 @@ class CompatibleVersionsMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompatibleVersionsMap:
+def _deserialize_json(data: dict) -> CompatibleVersionsMap:
     out: CompatibleVersionsMap = {}  # type: ignore[typeddict-item]
     if data.get("SourceVersion") is not None:
         out["source_version"] = data["SourceVersion"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> CompatibleVersionsMap:
         import capo_elasticsearch_service.types.elasticsearch_version_list
 
         out["target_versions"] = (
-            capo_elasticsearch_service.types.elasticsearch_version_list.deserialize_json(
+            capo_elasticsearch_service.types.elasticsearch_version_list._deserialize_json(
                 data["TargetVersions"]
             )
         )

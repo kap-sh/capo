@@ -8,6 +8,6 @@ class UpdateLoggerDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLoggerDefinitionResponse:
+def _deserialize_json(data: dict) -> UpdateLoggerDefinitionResponse:
     out: UpdateLoggerDefinitionResponse = {}  # type: ignore[typeddict-item]
     return out

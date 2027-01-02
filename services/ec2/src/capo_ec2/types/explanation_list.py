@@ -11,19 +11,19 @@ ExplanationList: TypeAlias = list["capo_ec2.types.explanation.Explanation"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ExplanationList:
+def _deserialize_ec2_query(el: Element) -> ExplanationList:
     import capo_ec2.types.explanation
 
     out: ExplanationList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.explanation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.explanation._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ExplanationList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ExplanationList:
     import capo_ec2.types.explanation
 
     out: ExplanationList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.explanation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.explanation._deserialize_ec2_query(child))
     return out

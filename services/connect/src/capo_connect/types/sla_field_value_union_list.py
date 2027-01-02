@@ -11,21 +11,21 @@ SlaFieldValueUnionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlaFieldValueUnionList) -> list:
+def _serialize_json(value: SlaFieldValueUnionList) -> list:
     import capo_connect.types.field_value_union
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.field_value_union.serialize_json(item))
+        out.append(capo_connect.types.field_value_union._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> SlaFieldValueUnionList:
+def _deserialize_json(data: list) -> SlaFieldValueUnionList:
     import capo_connect.types.field_value_union
 
     out: SlaFieldValueUnionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.field_value_union.deserialize_json(item))
+        out.append(capo_connect.types.field_value_union._deserialize_json(item))
     return out

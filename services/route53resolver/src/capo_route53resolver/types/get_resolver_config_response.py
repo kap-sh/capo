@@ -16,13 +16,13 @@ class GetResolverConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResolverConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResolverConfigResponse:
     out: GetResolverConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResolverConfig") is not None:
         import capo_route53resolver.types.resolver_config
 
         out["resolver_config"] = (
-            capo_route53resolver.types.resolver_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_config._deserialize_aws_json_1_1(
                 data["ResolverConfig"]
             )
         )

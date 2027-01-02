@@ -7,5 +7,5 @@ NetworkConnectorType: TypeAlias = Literal["VPC_EGRESS",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NetworkConnectorType:
+def _deserialize_json(data: str) -> NetworkConnectorType:
     return cast(NetworkConnectorType, data)

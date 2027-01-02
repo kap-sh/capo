@@ -216,12 +216,12 @@ FlowValidationDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowValidationDetails:
+def _deserialize_json(data: dict) -> FlowValidationDetails:
     if data.get("cyclicConnection") is not None:
         import capo_bedrock_agent.types.cyclic_connection_flow_validation_details
 
         return {
-            "cyclicConnection": capo_bedrock_agent.types.cyclic_connection_flow_validation_details.deserialize_json(
+            "cyclicConnection": capo_bedrock_agent.types.cyclic_connection_flow_validation_details._deserialize_json(
                 data["cyclicConnection"]
             )
         }
@@ -229,7 +229,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.duplicate_connections_flow_validation_details
 
         return {
-            "duplicateConnections": capo_bedrock_agent.types.duplicate_connections_flow_validation_details.deserialize_json(
+            "duplicateConnections": capo_bedrock_agent.types.duplicate_connections_flow_validation_details._deserialize_json(
                 data["duplicateConnections"]
             )
         }
@@ -237,7 +237,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.duplicate_condition_expression_flow_validation_details
 
         return {
-            "duplicateConditionExpression": capo_bedrock_agent.types.duplicate_condition_expression_flow_validation_details.deserialize_json(
+            "duplicateConditionExpression": capo_bedrock_agent.types.duplicate_condition_expression_flow_validation_details._deserialize_json(
                 data["duplicateConditionExpression"]
             )
         }
@@ -245,7 +245,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unreachable_node_flow_validation_details
 
         return {
-            "unreachableNode": capo_bedrock_agent.types.unreachable_node_flow_validation_details.deserialize_json(
+            "unreachableNode": capo_bedrock_agent.types.unreachable_node_flow_validation_details._deserialize_json(
                 data["unreachableNode"]
             )
         }
@@ -253,7 +253,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unknown_connection_source_flow_validation_details
 
         return {
-            "unknownConnectionSource": capo_bedrock_agent.types.unknown_connection_source_flow_validation_details.deserialize_json(
+            "unknownConnectionSource": capo_bedrock_agent.types.unknown_connection_source_flow_validation_details._deserialize_json(
                 data["unknownConnectionSource"]
             )
         }
@@ -261,7 +261,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unknown_connection_source_output_flow_validation_details
 
         return {
-            "unknownConnectionSourceOutput": capo_bedrock_agent.types.unknown_connection_source_output_flow_validation_details.deserialize_json(
+            "unknownConnectionSourceOutput": capo_bedrock_agent.types.unknown_connection_source_output_flow_validation_details._deserialize_json(
                 data["unknownConnectionSourceOutput"]
             )
         }
@@ -269,7 +269,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unknown_connection_target_flow_validation_details
 
         return {
-            "unknownConnectionTarget": capo_bedrock_agent.types.unknown_connection_target_flow_validation_details.deserialize_json(
+            "unknownConnectionTarget": capo_bedrock_agent.types.unknown_connection_target_flow_validation_details._deserialize_json(
                 data["unknownConnectionTarget"]
             )
         }
@@ -277,7 +277,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unknown_connection_target_input_flow_validation_details
 
         return {
-            "unknownConnectionTargetInput": capo_bedrock_agent.types.unknown_connection_target_input_flow_validation_details.deserialize_json(
+            "unknownConnectionTargetInput": capo_bedrock_agent.types.unknown_connection_target_input_flow_validation_details._deserialize_json(
                 data["unknownConnectionTargetInput"]
             )
         }
@@ -285,7 +285,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unknown_connection_condition_flow_validation_details
 
         return {
-            "unknownConnectionCondition": capo_bedrock_agent.types.unknown_connection_condition_flow_validation_details.deserialize_json(
+            "unknownConnectionCondition": capo_bedrock_agent.types.unknown_connection_condition_flow_validation_details._deserialize_json(
                 data["unknownConnectionCondition"]
             )
         }
@@ -293,7 +293,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.malformed_condition_expression_flow_validation_details
 
         return {
-            "malformedConditionExpression": capo_bedrock_agent.types.malformed_condition_expression_flow_validation_details.deserialize_json(
+            "malformedConditionExpression": capo_bedrock_agent.types.malformed_condition_expression_flow_validation_details._deserialize_json(
                 data["malformedConditionExpression"]
             )
         }
@@ -301,7 +301,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.malformed_node_input_expression_flow_validation_details
 
         return {
-            "malformedNodeInputExpression": capo_bedrock_agent.types.malformed_node_input_expression_flow_validation_details.deserialize_json(
+            "malformedNodeInputExpression": capo_bedrock_agent.types.malformed_node_input_expression_flow_validation_details._deserialize_json(
                 data["malformedNodeInputExpression"]
             )
         }
@@ -309,7 +309,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.mismatched_node_input_type_flow_validation_details
 
         return {
-            "mismatchedNodeInputType": capo_bedrock_agent.types.mismatched_node_input_type_flow_validation_details.deserialize_json(
+            "mismatchedNodeInputType": capo_bedrock_agent.types.mismatched_node_input_type_flow_validation_details._deserialize_json(
                 data["mismatchedNodeInputType"]
             )
         }
@@ -317,7 +317,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.mismatched_node_output_type_flow_validation_details
 
         return {
-            "mismatchedNodeOutputType": capo_bedrock_agent.types.mismatched_node_output_type_flow_validation_details.deserialize_json(
+            "mismatchedNodeOutputType": capo_bedrock_agent.types.mismatched_node_output_type_flow_validation_details._deserialize_json(
                 data["mismatchedNodeOutputType"]
             )
         }
@@ -325,7 +325,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.incompatible_connection_data_type_flow_validation_details
 
         return {
-            "incompatibleConnectionDataType": capo_bedrock_agent.types.incompatible_connection_data_type_flow_validation_details.deserialize_json(
+            "incompatibleConnectionDataType": capo_bedrock_agent.types.incompatible_connection_data_type_flow_validation_details._deserialize_json(
                 data["incompatibleConnectionDataType"]
             )
         }
@@ -333,7 +333,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_connection_configuration_flow_validation_details
 
         return {
-            "missingConnectionConfiguration": capo_bedrock_agent.types.missing_connection_configuration_flow_validation_details.deserialize_json(
+            "missingConnectionConfiguration": capo_bedrock_agent.types.missing_connection_configuration_flow_validation_details._deserialize_json(
                 data["missingConnectionConfiguration"]
             )
         }
@@ -341,7 +341,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_default_condition_flow_validation_details
 
         return {
-            "missingDefaultCondition": capo_bedrock_agent.types.missing_default_condition_flow_validation_details.deserialize_json(
+            "missingDefaultCondition": capo_bedrock_agent.types.missing_default_condition_flow_validation_details._deserialize_json(
                 data["missingDefaultCondition"]
             )
         }
@@ -349,7 +349,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_ending_nodes_flow_validation_details
 
         return {
-            "missingEndingNodes": capo_bedrock_agent.types.missing_ending_nodes_flow_validation_details.deserialize_json(
+            "missingEndingNodes": capo_bedrock_agent.types.missing_ending_nodes_flow_validation_details._deserialize_json(
                 data["missingEndingNodes"]
             )
         }
@@ -357,7 +357,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_node_configuration_flow_validation_details
 
         return {
-            "missingNodeConfiguration": capo_bedrock_agent.types.missing_node_configuration_flow_validation_details.deserialize_json(
+            "missingNodeConfiguration": capo_bedrock_agent.types.missing_node_configuration_flow_validation_details._deserialize_json(
                 data["missingNodeConfiguration"]
             )
         }
@@ -365,7 +365,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_node_input_flow_validation_details
 
         return {
-            "missingNodeInput": capo_bedrock_agent.types.missing_node_input_flow_validation_details.deserialize_json(
+            "missingNodeInput": capo_bedrock_agent.types.missing_node_input_flow_validation_details._deserialize_json(
                 data["missingNodeInput"]
             )
         }
@@ -373,7 +373,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_node_output_flow_validation_details
 
         return {
-            "missingNodeOutput": capo_bedrock_agent.types.missing_node_output_flow_validation_details.deserialize_json(
+            "missingNodeOutput": capo_bedrock_agent.types.missing_node_output_flow_validation_details._deserialize_json(
                 data["missingNodeOutput"]
             )
         }
@@ -381,7 +381,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_starting_nodes_flow_validation_details
 
         return {
-            "missingStartingNodes": capo_bedrock_agent.types.missing_starting_nodes_flow_validation_details.deserialize_json(
+            "missingStartingNodes": capo_bedrock_agent.types.missing_starting_nodes_flow_validation_details._deserialize_json(
                 data["missingStartingNodes"]
             )
         }
@@ -389,7 +389,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.multiple_node_input_connections_flow_validation_details
 
         return {
-            "multipleNodeInputConnections": capo_bedrock_agent.types.multiple_node_input_connections_flow_validation_details.deserialize_json(
+            "multipleNodeInputConnections": capo_bedrock_agent.types.multiple_node_input_connections_flow_validation_details._deserialize_json(
                 data["multipleNodeInputConnections"]
             )
         }
@@ -397,7 +397,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unfulfilled_node_input_flow_validation_details
 
         return {
-            "unfulfilledNodeInput": capo_bedrock_agent.types.unfulfilled_node_input_flow_validation_details.deserialize_json(
+            "unfulfilledNodeInput": capo_bedrock_agent.types.unfulfilled_node_input_flow_validation_details._deserialize_json(
                 data["unfulfilledNodeInput"]
             )
         }
@@ -405,7 +405,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unsatisfied_connection_conditions_flow_validation_details
 
         return {
-            "unsatisfiedConnectionConditions": capo_bedrock_agent.types.unsatisfied_connection_conditions_flow_validation_details.deserialize_json(
+            "unsatisfiedConnectionConditions": capo_bedrock_agent.types.unsatisfied_connection_conditions_flow_validation_details._deserialize_json(
                 data["unsatisfiedConnectionConditions"]
             )
         }
@@ -413,7 +413,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unspecified_flow_validation_details
 
         return {
-            "unspecified": capo_bedrock_agent.types.unspecified_flow_validation_details.deserialize_json(
+            "unspecified": capo_bedrock_agent.types.unspecified_flow_validation_details._deserialize_json(
                 data["unspecified"]
             )
         }
@@ -421,7 +421,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unknown_node_input_flow_validation_details
 
         return {
-            "unknownNodeInput": capo_bedrock_agent.types.unknown_node_input_flow_validation_details.deserialize_json(
+            "unknownNodeInput": capo_bedrock_agent.types.unknown_node_input_flow_validation_details._deserialize_json(
                 data["unknownNodeInput"]
             )
         }
@@ -429,7 +429,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.unknown_node_output_flow_validation_details
 
         return {
-            "unknownNodeOutput": capo_bedrock_agent.types.unknown_node_output_flow_validation_details.deserialize_json(
+            "unknownNodeOutput": capo_bedrock_agent.types.unknown_node_output_flow_validation_details._deserialize_json(
                 data["unknownNodeOutput"]
             )
         }
@@ -437,7 +437,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_loop_input_node_flow_validation_details
 
         return {
-            "missingLoopInputNode": capo_bedrock_agent.types.missing_loop_input_node_flow_validation_details.deserialize_json(
+            "missingLoopInputNode": capo_bedrock_agent.types.missing_loop_input_node_flow_validation_details._deserialize_json(
                 data["missingLoopInputNode"]
             )
         }
@@ -445,7 +445,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.missing_loop_controller_node_flow_validation_details
 
         return {
-            "missingLoopControllerNode": capo_bedrock_agent.types.missing_loop_controller_node_flow_validation_details.deserialize_json(
+            "missingLoopControllerNode": capo_bedrock_agent.types.missing_loop_controller_node_flow_validation_details._deserialize_json(
                 data["missingLoopControllerNode"]
             )
         }
@@ -453,7 +453,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.multiple_loop_input_nodes_flow_validation_details
 
         return {
-            "multipleLoopInputNodes": capo_bedrock_agent.types.multiple_loop_input_nodes_flow_validation_details.deserialize_json(
+            "multipleLoopInputNodes": capo_bedrock_agent.types.multiple_loop_input_nodes_flow_validation_details._deserialize_json(
                 data["multipleLoopInputNodes"]
             )
         }
@@ -461,7 +461,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.multiple_loop_controller_nodes_flow_validation_details
 
         return {
-            "multipleLoopControllerNodes": capo_bedrock_agent.types.multiple_loop_controller_nodes_flow_validation_details.deserialize_json(
+            "multipleLoopControllerNodes": capo_bedrock_agent.types.multiple_loop_controller_nodes_flow_validation_details._deserialize_json(
                 data["multipleLoopControllerNodes"]
             )
         }
@@ -469,7 +469,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.loop_incompatible_node_type_flow_validation_details
 
         return {
-            "loopIncompatibleNodeType": capo_bedrock_agent.types.loop_incompatible_node_type_flow_validation_details.deserialize_json(
+            "loopIncompatibleNodeType": capo_bedrock_agent.types.loop_incompatible_node_type_flow_validation_details._deserialize_json(
                 data["loopIncompatibleNodeType"]
             )
         }
@@ -477,7 +477,7 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         import capo_bedrock_agent.types.invalid_loop_boundary_flow_validation_details
 
         return {
-            "invalidLoopBoundary": capo_bedrock_agent.types.invalid_loop_boundary_flow_validation_details.deserialize_json(
+            "invalidLoopBoundary": capo_bedrock_agent.types.invalid_loop_boundary_flow_validation_details._deserialize_json(
                 data["invalidLoopBoundary"]
             )
         }
@@ -490,13 +490,13 @@ def deserialize_json(data: dict) -> FlowValidationDetails:
         raise DeserializationError("FlowValidationDetails: no recognized variant key")
 
 
-def redact_sensitive(value: FlowValidationDetails) -> dict[str, Any]:
+def _redact_sensitive(value: FlowValidationDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "duplicateConditionExpression" in value:
         import capo_bedrock_agent.types.duplicate_condition_expression_flow_validation_details
 
         out["duplicateConditionExpression"] = (
-            capo_bedrock_agent.types.duplicate_condition_expression_flow_validation_details.redact_sensitive(
+            capo_bedrock_agent.types.duplicate_condition_expression_flow_validation_details._redact_sensitive(
                 value["duplicateConditionExpression"]
             )
         )

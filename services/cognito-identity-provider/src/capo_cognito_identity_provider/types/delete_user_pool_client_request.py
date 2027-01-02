@@ -19,14 +19,14 @@ class DeleteUserPoolClientRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteUserPoolClientRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteUserPoolClientRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["ClientId"] = value["client_id"]
     return out
 
 
-def redact_sensitive(value: DeleteUserPoolClientRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DeleteUserPoolClientRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

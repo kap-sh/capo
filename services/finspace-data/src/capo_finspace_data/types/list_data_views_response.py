@@ -17,14 +17,14 @@ class ListDataViewsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataViewsResponse:
+def _deserialize_json(data: dict) -> ListDataViewsResponse:
     out: ListDataViewsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("dataViews") is not None:
         import capo_finspace_data.types.data_view_list
 
-        out["data_views"] = capo_finspace_data.types.data_view_list.deserialize_json(
+        out["data_views"] = capo_finspace_data.types.data_view_list._deserialize_json(
             data["dataViews"]
         )
     return out

@@ -22,7 +22,7 @@ class AwsRedshiftClusterClusterNode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterClusterNode) -> dict:
+def _serialize_json(value: AwsRedshiftClusterClusterNode) -> dict:
     out: dict = {}
     if "node_role" in value:
         out["NodeRole"] = value["node_role"]
@@ -33,7 +33,7 @@ def serialize_json(value: AwsRedshiftClusterClusterNode) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterClusterNode:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterClusterNode:
     out: AwsRedshiftClusterClusterNode = {}  # type: ignore[typeddict-item]
     if data.get("NodeRole") is not None:
         out["node_role"] = data["NodeRole"]

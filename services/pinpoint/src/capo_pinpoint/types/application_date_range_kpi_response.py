@@ -28,14 +28,14 @@ class ApplicationDateRangeKpiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationDateRangeKpiResponse:
+def _deserialize_json(data: dict) -> ApplicationDateRangeKpiResponse:
     out: ApplicationDateRangeKpiResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
     if data.get("EndTime") is not None:
         import capo_pinpoint.types.__timestamp_iso8601
 
-        out["end_time"] = capo_pinpoint.types.__timestamp_iso8601.deserialize_json(
+        out["end_time"] = capo_pinpoint.types.__timestamp_iso8601._deserialize_json(
             data["EndTime"]
         )
     if data.get("KpiName") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ApplicationDateRangeKpiResponse:
     if data.get("KpiResult") is not None:
         import capo_pinpoint.types.base_kpi_result
 
-        out["kpi_result"] = capo_pinpoint.types.base_kpi_result.deserialize_json(
+        out["kpi_result"] = capo_pinpoint.types.base_kpi_result._deserialize_json(
             data["KpiResult"]
         )
     if data.get("NextToken") is not None:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ApplicationDateRangeKpiResponse:
     if data.get("StartTime") is not None:
         import capo_pinpoint.types.__timestamp_iso8601
 
-        out["start_time"] = capo_pinpoint.types.__timestamp_iso8601.deserialize_json(
+        out["start_time"] = capo_pinpoint.types.__timestamp_iso8601._deserialize_json(
             data["StartTime"]
         )
     return out

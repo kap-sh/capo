@@ -25,12 +25,12 @@ class ListInvoiceUnitsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInvoiceUnitsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListInvoiceUnitsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_invoicing.types.filters
 
-        out["Filters"] = capo_invoicing.types.filters.serialize_aws_json_1_0(
+        out["Filters"] = capo_invoicing.types.filters._serialize_aws_json_1_0(
             value["filters"]
         )
     if "next_token" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: ListInvoiceUnitsRequest) -> dict:
     if "as_of" in value:
         import capo_invoicing.types.as_of_timestamp
 
-        out["AsOf"] = capo_invoicing.types.as_of_timestamp.serialize_aws_json_1_0(
+        out["AsOf"] = capo_invoicing.types.as_of_timestamp._serialize_aws_json_1_0(
             value["as_of"]
         )
     return out

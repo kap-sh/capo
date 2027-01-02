@@ -21,7 +21,7 @@ class DescribeDBLogFilesDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBLogFilesDetails:
+def _deserialize_query(el: Element) -> DescribeDBLogFilesDetails:
     out: DescribeDBLogFilesDetails = {}  # type: ignore[typeddict-item]
     child_log_file_name = el.find("LogFileName")
     if child_log_file_name is not None:

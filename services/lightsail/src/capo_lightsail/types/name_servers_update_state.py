@@ -19,13 +19,13 @@ class NameServersUpdateState(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NameServersUpdateState:
+def _deserialize_aws_json_1_1(data: dict) -> NameServersUpdateState:
     out: NameServersUpdateState = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_lightsail.types.name_servers_update_state_code
 
         out["code"] = (
-            capo_lightsail.types.name_servers_update_state_code.deserialize_aws_json_1_1(
+            capo_lightsail.types.name_servers_update_state_code._deserialize_aws_json_1_1(
                 data["code"]
             )
         )

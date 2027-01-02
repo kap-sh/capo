@@ -9,9 +9,9 @@ OcsfIpField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OcsfIpField) -> str:
+def _serialize_json(value: OcsfIpField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OcsfIpField:
+def _deserialize_json(data: str) -> OcsfIpField:
     return cast(OcsfIpField, data)

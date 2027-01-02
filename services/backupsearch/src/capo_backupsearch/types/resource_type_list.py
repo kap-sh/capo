@@ -9,21 +9,21 @@ ResourceTypeList: TypeAlias = list["capo_backupsearch.types.resource_type.Resour
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTypeList) -> list:
+def _serialize_json(value: ResourceTypeList) -> list:
     import capo_backupsearch.types.resource_type
 
     out: list = []
     for item in value:
-        out.append(capo_backupsearch.types.resource_type.serialize_json(item))
+        out.append(capo_backupsearch.types.resource_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ResourceTypeList:
+def _deserialize_json(data: list) -> ResourceTypeList:
     import capo_backupsearch.types.resource_type
 
     out: ResourceTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backupsearch.types.resource_type.deserialize_json(item))
+        out.append(capo_backupsearch.types.resource_type._deserialize_json(item))
     return out

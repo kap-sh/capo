@@ -22,7 +22,7 @@ class DescribeWorkspaceImagePermissionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagePermissionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagePermissionsResult:
     out: DescribeWorkspaceImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagePermissionsRes
         import capo_workspaces.types.image_permissions
 
         out["image_permissions"] = (
-            capo_workspaces.types.image_permissions.deserialize_aws_json_1_1(
+            capo_workspaces.types.image_permissions._deserialize_aws_json_1_1(
                 data["ImagePermissions"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWorkspaceImagePermissionsRes
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeWorkspaceImagePermissionsResult:
+def _deserialize_cbor(data: dict) -> DescribeWorkspaceImagePermissionsResult:
     out: DescribeWorkspaceImagePermissionsResult = {}  # type: ignore[typeddict-item]
     if data.get("ImageId") is not None:
         out["image_id"] = data["ImageId"]
@@ -48,7 +48,7 @@ def deserialize_cbor(data: dict) -> DescribeWorkspaceImagePermissionsResult:
         import capo_workspaces.types.image_permissions
 
         out["image_permissions"] = (
-            capo_workspaces.types.image_permissions.deserialize_cbor(
+            capo_workspaces.types.image_permissions._deserialize_cbor(
                 data["ImagePermissions"]
             )
         )

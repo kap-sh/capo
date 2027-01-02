@@ -17,7 +17,7 @@ class InvalidHeadersForS3Origin_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> InvalidHeadersForS3Origin_:
+def _deserialize_xml(el: Element) -> InvalidHeadersForS3Origin_:
     out: InvalidHeadersForS3Origin_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class InvalidHeadersForS3Origin(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidHeadersForS3Origin":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

@@ -30,7 +30,7 @@ class AuthParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthParameter:
+def _deserialize_json(data: dict) -> AuthParameter:
     out: AuthParameter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AuthParameter:
         import capo_appflow.types.connector_supplied_value_list
 
         out["connector_supplied_values"] = (
-            capo_appflow.types.connector_supplied_value_list.deserialize_json(
+            capo_appflow.types.connector_supplied_value_list._deserialize_json(
                 data["connectorSuppliedValues"]
             )
         )

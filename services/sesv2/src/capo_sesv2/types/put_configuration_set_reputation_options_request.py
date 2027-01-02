@@ -19,7 +19,7 @@ class PutConfigurationSetReputationOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetReputationOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetReputationOptionsRequest) -> dict:
     out: dict = {}
     if "reputation_metrics_enabled" in value:
         out["ReputationMetricsEnabled"] = value["reputation_metrics_enabled"]

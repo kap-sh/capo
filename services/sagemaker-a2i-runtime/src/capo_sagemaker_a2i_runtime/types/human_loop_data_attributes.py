@@ -16,13 +16,13 @@ class HumanLoopDataAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HumanLoopDataAttributes) -> dict:
+def _serialize_json(value: HumanLoopDataAttributes) -> dict:
     out: dict = {}
     if "content_classifiers" in value:
         import capo_sagemaker_a2i_runtime.types.content_classifiers
 
         out["ContentClassifiers"] = (
-            capo_sagemaker_a2i_runtime.types.content_classifiers.serialize_json(
+            capo_sagemaker_a2i_runtime.types.content_classifiers._serialize_json(
                 value["content_classifiers"]
             )
         )

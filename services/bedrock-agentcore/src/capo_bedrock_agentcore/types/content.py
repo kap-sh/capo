@@ -19,7 +19,7 @@ Content: TypeAlias = ContentTextMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Content) -> dict:
+def _serialize_json(value: Content) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Content: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: Content) -> dict:
         raise SerializationError("Content: no variant present")
 
 
-def deserialize_json(data: dict) -> Content:
+def _deserialize_json(data: dict) -> Content:
     if data.get("text") is not None:
         return {"text": data["text"]}
     else:
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Content:
         raise DeserializationError("Content: no recognized variant key")
 
 
-def redact_sensitive(value: Content) -> dict[str, Any]:
+def _redact_sensitive(value: Content) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

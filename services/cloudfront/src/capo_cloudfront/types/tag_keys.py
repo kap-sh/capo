@@ -16,9 +16,9 @@ class TagKeys(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: TagKeys, parent: Element, tag: str) -> None:
+def _serialize_xml(value: TagKeys, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "items" in value:
         import capo_cloudfront.types.tag_key_list
 
-        capo_cloudfront.types.tag_key_list.serialize_xml(value["items"], el, "Items")
+        capo_cloudfront.types.tag_key_list._serialize_xml(value["items"], el, "Items")

@@ -33,12 +33,12 @@ class SparkGluePropertiesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SparkGluePropertiesOutput:
+def _deserialize_json(data: dict) -> SparkGluePropertiesOutput:
     out: SparkGluePropertiesOutput = {}  # type: ignore[typeddict-item]
     if data.get("additionalArgs") is not None:
         import capo_datazone.types.spark_glue_args
 
-        out["additional_args"] = capo_datazone.types.spark_glue_args.deserialize_json(
+        out["additional_args"] = capo_datazone.types.spark_glue_args._deserialize_json(
             data["additionalArgs"]
         )
     if data.get("glueConnectionName") is not None:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SparkGluePropertiesOutput:
         import capo_datazone.types.glue_connection_names
 
         out["glue_connection_names"] = (
-            capo_datazone.types.glue_connection_names.deserialize_json(
+            capo_datazone.types.glue_connection_names._deserialize_json(
                 data["glueConnectionNames"]
             )
         )

@@ -10,9 +10,9 @@ DataLocationConstraint: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLocationConstraint) -> str:
+def _serialize_json(value: DataLocationConstraint) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataLocationConstraint:
+def _deserialize_json(data: str) -> DataLocationConstraint:
     return cast(DataLocationConstraint, data)

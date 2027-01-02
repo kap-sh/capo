@@ -10,5 +10,5 @@ SseConnectPartnerLinkStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SseConnectPartnerLinkStatus:
+def _deserialize_json(data: str) -> SseConnectPartnerLinkStatus:
     return cast(SseConnectPartnerLinkStatus, data)

@@ -11,10 +11,10 @@ IcebergTableUpdateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergTableUpdateList) -> list:
+def _serialize_aws_json_1_1(value: IcebergTableUpdateList) -> list:
     import capo_glue.types.iceberg_table_update
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.iceberg_table_update.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.iceberg_table_update._serialize_aws_json_1_1(item))
     return out

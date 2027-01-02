@@ -38,27 +38,27 @@ class CreateRecommendationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRecommendationTemplateRequest) -> dict:
+def _serialize_json(value: CreateRecommendationTemplateRequest) -> dict:
     out: dict = {}
     if "recommendation_ids" in value:
         import capo_resiliencehub.types.recommendation_id_list
 
         out["recommendationIds"] = (
-            capo_resiliencehub.types.recommendation_id_list.serialize_json(
+            capo_resiliencehub.types.recommendation_id_list._serialize_json(
                 value["recommendation_ids"]
             )
         )
     if "format" in value:
         import capo_resiliencehub.types.template_format
 
-        out["format"] = capo_resiliencehub.types.template_format.serialize_json(
+        out["format"] = capo_resiliencehub.types.template_format._serialize_json(
             value["format"]
         )
     if "recommendation_types" in value:
         import capo_resiliencehub.types.render_recommendation_type_list
 
         out["recommendationTypes"] = (
-            capo_resiliencehub.types.render_recommendation_type_list.serialize_json(
+            capo_resiliencehub.types.render_recommendation_type_list._serialize_json(
                 value["recommendation_types"]
             )
         )
@@ -69,13 +69,13 @@ def serialize_json(value: CreateRecommendationTemplateRequest) -> dict:
     if "tags" in value:
         import capo_resiliencehub.types.tag_map
 
-        out["tags"] = capo_resiliencehub.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_resiliencehub.types.tag_map._serialize_json(value["tags"])
     if "bucket_name" in value:
         out["bucketName"] = value["bucket_name"]
     return out
 
 
-def redact_sensitive(value: CreateRecommendationTemplateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRecommendationTemplateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

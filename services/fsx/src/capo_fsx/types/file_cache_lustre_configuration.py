@@ -38,7 +38,7 @@ class FileCacheLustreConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileCacheLustreConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> FileCacheLustreConfiguration:
     out: FileCacheLustreConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PerUnitStorageThroughput") is not None:
         out["per_unit_storage_throughput"] = data["PerUnitStorageThroughput"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheLustreConfiguration:
         import capo_fsx.types.file_cache_lustre_deployment_type
 
         out["deployment_type"] = (
-            capo_fsx.types.file_cache_lustre_deployment_type.deserialize_aws_json_1_1(
+            capo_fsx.types.file_cache_lustre_deployment_type._deserialize_aws_json_1_1(
                 data["DeploymentType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheLustreConfiguration:
         import capo_fsx.types.file_cache_lustre_metadata_configuration
 
         out["metadata_configuration"] = (
-            capo_fsx.types.file_cache_lustre_metadata_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.file_cache_lustre_metadata_configuration._deserialize_aws_json_1_1(
                 data["MetadataConfiguration"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileCacheLustreConfiguration:
         import capo_fsx.types.lustre_log_configuration
 
         out["log_configuration"] = (
-            capo_fsx.types.lustre_log_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_log_configuration._deserialize_aws_json_1_1(
                 data["LogConfiguration"]
             )
         )

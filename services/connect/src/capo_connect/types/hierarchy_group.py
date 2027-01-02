@@ -35,7 +35,7 @@ class HierarchyGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HierarchyGroup:
+def _deserialize_json(data: dict) -> HierarchyGroup:
     out: HierarchyGroup = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -48,17 +48,17 @@ def deserialize_json(data: dict) -> HierarchyGroup:
     if data.get("HierarchyPath") is not None:
         import capo_connect.types.hierarchy_path
 
-        out["hierarchy_path"] = capo_connect.types.hierarchy_path.deserialize_json(
+        out["hierarchy_path"] = capo_connect.types.hierarchy_path._deserialize_json(
             data["HierarchyPath"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

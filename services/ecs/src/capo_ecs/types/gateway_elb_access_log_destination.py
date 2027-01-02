@@ -21,7 +21,7 @@ GatewayElbAccessLogDestination: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayElbAccessLogDestination) -> dict:
+def _serialize_aws_json_1_1(value: GatewayElbAccessLogDestination) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GatewayElbAccessLogDestination: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: GatewayElbAccessLogDestination) -> dict:
         import capo_ecs.types.gateway_elb_access_log_s3_destination
 
         return {
-            "s3": capo_ecs.types.gateway_elb_access_log_s3_destination.serialize_aws_json_1_1(
+            "s3": capo_ecs.types.gateway_elb_access_log_s3_destination._serialize_aws_json_1_1(
                 value["s3"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: GatewayElbAccessLogDestination) -> dict:
         raise SerializationError("GatewayElbAccessLogDestination: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayElbAccessLogDestination:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayElbAccessLogDestination:
     if data.get("s3") is not None:
         import capo_ecs.types.gateway_elb_access_log_s3_destination
 
         return {
-            "s3": capo_ecs.types.gateway_elb_access_log_s3_destination.deserialize_aws_json_1_1(
+            "s3": capo_ecs.types.gateway_elb_access_log_s3_destination._deserialize_aws_json_1_1(
                 data["s3"]
             )
         }

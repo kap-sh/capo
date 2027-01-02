@@ -16,13 +16,13 @@ class RegisterDBProxyTargetsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegisterDBProxyTargetsResponse:
+def _deserialize_query(el: Element) -> RegisterDBProxyTargetsResponse:
     out: RegisterDBProxyTargetsResponse = {}  # type: ignore[typeddict-item]
     child_db_proxy_targets = el.find("DBProxyTargets")
     if child_db_proxy_targets is not None:
         import capo_rds.types.target_list
 
-        out["db_proxy_targets"] = capo_rds.types.target_list.deserialize_query(
+        out["db_proxy_targets"] = capo_rds.types.target_list._deserialize_query(
             child_db_proxy_targets
         )
     return out

@@ -33,7 +33,7 @@ class UserDefinedFunctionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserDefinedFunctionInput) -> dict:
+def _serialize_aws_json_1_1(value: UserDefinedFunctionInput) -> dict:
     out: dict = {}
     if "function_name" in value:
         out["FunctionName"] = value["function_name"]
@@ -44,19 +44,19 @@ def serialize_aws_json_1_1(value: UserDefinedFunctionInput) -> dict:
     if "function_type" in value:
         import capo_glue.types.function_type
 
-        out["FunctionType"] = capo_glue.types.function_type.serialize_aws_json_1_1(
+        out["FunctionType"] = capo_glue.types.function_type._serialize_aws_json_1_1(
             value["function_type"]
         )
     if "owner_type" in value:
         import capo_glue.types.principal_type
 
-        out["OwnerType"] = capo_glue.types.principal_type.serialize_aws_json_1_1(
+        out["OwnerType"] = capo_glue.types.principal_type._serialize_aws_json_1_1(
             value["owner_type"]
         )
     if "resource_uris" in value:
         import capo_glue.types.resource_uri_list
 
-        out["ResourceUris"] = capo_glue.types.resource_uri_list.serialize_aws_json_1_1(
+        out["ResourceUris"] = capo_glue.types.resource_uri_list._serialize_aws_json_1_1(
             value["resource_uris"]
         )
     if "artifact_location" in value:
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: UserDefinedFunctionInput) -> dict:
     if "governance_mode" in value:
         import capo_glue.types.governance_mode
 
-        out["GovernanceMode"] = capo_glue.types.governance_mode.serialize_aws_json_1_1(
+        out["GovernanceMode"] = capo_glue.types.governance_mode._serialize_aws_json_1_1(
             value["governance_mode"]
         )
     return out

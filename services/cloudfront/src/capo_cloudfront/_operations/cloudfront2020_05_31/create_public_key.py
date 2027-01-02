@@ -47,15 +47,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "PublicKeyAlreadyExists":
-            raise capo_cloudfront.errors.public_key_already_exists.PublicKeyAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.public_key_already_exists.PublicKeyAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "TooManyPublicKeys":
-            raise capo_cloudfront.errors.too_many_public_keys.TooManyPublicKeys.from_xml(
+            raise capo_cloudfront.errors.too_many_public_keys.TooManyPublicKeys._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_public_key_result.CreatePublicKeyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["public_key"] = capo_cloudfront.types.public_key.deserialize_xml(
+        out["public_key"] = capo_cloudfront.types.public_key._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -84,7 +84,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_public_key_result.CreatePublicKeyResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["public_key"] = capo_cloudfront.types.public_key.deserialize_xml(
+        out["public_key"] = capo_cloudfront.types.public_key._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -138,7 +138,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.public_key_config.serialize_xml(
+    capo_cloudfront.types.public_key_config._serialize_xml(
         input_["public_key_config"], payload_root, "PublicKeyConfig"
     )
     body: bytes | None = tostring(payload_root[0])

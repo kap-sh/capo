@@ -18,14 +18,14 @@ class ManagedResourceVisibilitySettings(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ManagedResourceVisibilitySettings:
+def _deserialize_ec2_query(el: Element) -> ManagedResourceVisibilitySettings:
     out: ManagedResourceVisibilitySettings = {}  # type: ignore[typeddict-item]
     child_default_visibility = el.find("defaultVisibility")
     if child_default_visibility is not None:
         import capo_ec2.types.managed_resource_default_visibility
 
         out["default_visibility"] = (
-            capo_ec2.types.managed_resource_default_visibility.deserialize_ec2_query(
+            capo_ec2.types.managed_resource_default_visibility._deserialize_ec2_query(
                 child_default_visibility
             )
         )

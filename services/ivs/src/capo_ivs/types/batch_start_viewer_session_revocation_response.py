@@ -31,13 +31,13 @@ class BatchStartViewerSessionRevocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchStartViewerSessionRevocationResponse:
+def _deserialize_json(data: dict) -> BatchStartViewerSessionRevocationResponse:
     out: BatchStartViewerSessionRevocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_ivs.types.batch_start_viewer_session_revocation_errors
 
         out["errors"] = (
-            capo_ivs.types.batch_start_viewer_session_revocation_errors.deserialize_json(
+            capo_ivs.types.batch_start_viewer_session_revocation_errors._deserialize_json(
                 data["errors"]
             )
         )

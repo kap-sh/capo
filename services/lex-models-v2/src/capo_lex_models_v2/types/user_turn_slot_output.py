@@ -24,7 +24,7 @@ class UserTurnSlotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserTurnSlotOutput:
+def _deserialize_json(data: dict) -> UserTurnSlotOutput:
     out: UserTurnSlotOutput = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> UserTurnSlotOutput:
         import capo_lex_models_v2.types.user_turn_slot_output_list
 
         out["values"] = (
-            capo_lex_models_v2.types.user_turn_slot_output_list.deserialize_json(
+            capo_lex_models_v2.types.user_turn_slot_output_list._deserialize_json(
                 data["values"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> UserTurnSlotOutput:
         import capo_lex_models_v2.types.user_turn_slot_output_map
 
         out["sub_slots"] = (
-            capo_lex_models_v2.types.user_turn_slot_output_map.deserialize_json(
+            capo_lex_models_v2.types.user_turn_slot_output_map._deserialize_json(
                 data["subSlots"]
             )
         )

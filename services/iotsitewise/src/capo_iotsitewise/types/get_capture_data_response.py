@@ -29,18 +29,20 @@ class GetCaptureDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCaptureDataResponse:
+def _deserialize_json(data: dict) -> GetCaptureDataResponse:
     out: GetCaptureDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("data") is not None:
         import capo_iotsitewise.types.capture_blob
 
-        out["data"] = capo_iotsitewise.types.capture_blob.deserialize_json(data["data"])
+        out["data"] = capo_iotsitewise.types.capture_blob._deserialize_json(
+            data["data"]
+        )
     else:
         out["data"] = b""
     if data.get("startTime") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["start_time"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["start_time"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["startTime"]
         )
     else:
@@ -48,7 +50,7 @@ def deserialize_json(data: dict) -> GetCaptureDataResponse:
     if data.get("endTime") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
-        out["end_time"] = capo_iotsitewise.types.time_in_nanos.deserialize_json(
+        out["end_time"] = capo_iotsitewise.types.time_in_nanos._deserialize_json(
             data["endTime"]
         )
     else:
@@ -56,7 +58,7 @@ def deserialize_json(data: dict) -> GetCaptureDataResponse:
     if data.get("dataType") is not None:
         import capo_iotsitewise.types.video_data_type
 
-        out["data_type"] = capo_iotsitewise.types.video_data_type.deserialize_json(
+        out["data_type"] = capo_iotsitewise.types.video_data_type._deserialize_json(
             data["dataType"]
         )
     else:

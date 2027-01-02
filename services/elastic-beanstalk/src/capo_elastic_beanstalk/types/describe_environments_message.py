@@ -47,7 +47,7 @@ class DescribeEnvironmentsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeEnvironmentsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -58,13 +58,13 @@ def serialize_query(
     if "environment_ids" in value:
         import capo_elastic_beanstalk.types.environment_id_list
 
-        capo_elastic_beanstalk.types.environment_id_list.serialize_query(
+        capo_elastic_beanstalk.types.environment_id_list._serialize_query(
             value["environment_ids"], pairs, f"{key_prefix}EnvironmentIds"
         )
     if "environment_names" in value:
         import capo_elastic_beanstalk.types.environment_names_list
 
-        capo_elastic_beanstalk.types.environment_names_list.serialize_query(
+        capo_elastic_beanstalk.types.environment_names_list._serialize_query(
             value["environment_names"], pairs, f"{key_prefix}EnvironmentNames"
         )
     if "include_deleted" in value:
@@ -77,7 +77,7 @@ def serialize_query(
     if "included_deleted_back_to" in value:
         import capo_elastic_beanstalk.types.include_deleted_back_to
 
-        capo_elastic_beanstalk.types.include_deleted_back_to.serialize_query(
+        capo_elastic_beanstalk.types.include_deleted_back_to._serialize_query(
             value["included_deleted_back_to"],
             pairs,
             f"{key_prefix}IncludedDeletedBackTo",

@@ -19,19 +19,19 @@ class ValidationEnum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationEnum) -> dict:
+def _serialize_json(value: ValidationEnum) -> dict:
     out: dict = {}
     out["Strict"] = value.get("strict", False)
     if "values" in value:
         import capo_connect.types.validation_enum_values
 
-        out["Values"] = capo_connect.types.validation_enum_values.serialize_json(
+        out["Values"] = capo_connect.types.validation_enum_values._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ValidationEnum:
+def _deserialize_json(data: dict) -> ValidationEnum:
     out: ValidationEnum = {}  # type: ignore[typeddict-item]
     if data.get("Strict") is not None:
         out["strict"] = data["Strict"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ValidationEnum:
     if data.get("Values") is not None:
         import capo_connect.types.validation_enum_values
 
-        out["values"] = capo_connect.types.validation_enum_values.deserialize_json(
+        out["values"] = capo_connect.types.validation_enum_values._deserialize_json(
             data["Values"]
         )
     return out

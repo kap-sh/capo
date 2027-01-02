@@ -34,20 +34,20 @@ class BrokerNodeGroupInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BrokerNodeGroupInfo) -> dict:
+def _serialize_json(value: BrokerNodeGroupInfo) -> dict:
     out: dict = {}
     if "broker_az_distribution" in value:
         import capo_kafka.types.broker_az_distribution
 
         out["brokerAZDistribution"] = (
-            capo_kafka.types.broker_az_distribution.serialize_json(
+            capo_kafka.types.broker_az_distribution._serialize_json(
                 value["broker_az_distribution"]
             )
         )
     if "client_subnets" in value:
         import capo_kafka.types.__list_of__string
 
-        out["clientSubnets"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["clientSubnets"] = capo_kafka.types.__list_of__string._serialize_json(
             value["client_subnets"]
         )
     if "instance_type" in value:
@@ -55,44 +55,44 @@ def serialize_json(value: BrokerNodeGroupInfo) -> dict:
     if "security_groups" in value:
         import capo_kafka.types.__list_of__string
 
-        out["securityGroups"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["securityGroups"] = capo_kafka.types.__list_of__string._serialize_json(
             value["security_groups"]
         )
     if "storage_info" in value:
         import capo_kafka.types.storage_info
 
-        out["storageInfo"] = capo_kafka.types.storage_info.serialize_json(
+        out["storageInfo"] = capo_kafka.types.storage_info._serialize_json(
             value["storage_info"]
         )
     if "connectivity_info" in value:
         import capo_kafka.types.connectivity_info
 
-        out["connectivityInfo"] = capo_kafka.types.connectivity_info.serialize_json(
+        out["connectivityInfo"] = capo_kafka.types.connectivity_info._serialize_json(
             value["connectivity_info"]
         )
     if "zone_ids" in value:
         import capo_kafka.types.__list_of__string
 
-        out["zoneIds"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["zoneIds"] = capo_kafka.types.__list_of__string._serialize_json(
             value["zone_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BrokerNodeGroupInfo:
+def _deserialize_json(data: dict) -> BrokerNodeGroupInfo:
     out: BrokerNodeGroupInfo = {}  # type: ignore[typeddict-item]
     if data.get("brokerAZDistribution") is not None:
         import capo_kafka.types.broker_az_distribution
 
         out["broker_az_distribution"] = (
-            capo_kafka.types.broker_az_distribution.deserialize_json(
+            capo_kafka.types.broker_az_distribution._deserialize_json(
                 data["brokerAZDistribution"]
             )
         )
     if data.get("clientSubnets") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["client_subnets"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["client_subnets"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["clientSubnets"]
         )
     if data.get("instanceType") is not None:
@@ -100,25 +100,25 @@ def deserialize_json(data: dict) -> BrokerNodeGroupInfo:
     if data.get("securityGroups") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["security_groups"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["security_groups"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["securityGroups"]
         )
     if data.get("storageInfo") is not None:
         import capo_kafka.types.storage_info
 
-        out["storage_info"] = capo_kafka.types.storage_info.deserialize_json(
+        out["storage_info"] = capo_kafka.types.storage_info._deserialize_json(
             data["storageInfo"]
         )
     if data.get("connectivityInfo") is not None:
         import capo_kafka.types.connectivity_info
 
-        out["connectivity_info"] = capo_kafka.types.connectivity_info.deserialize_json(
+        out["connectivity_info"] = capo_kafka.types.connectivity_info._deserialize_json(
             data["connectivityInfo"]
         )
     if data.get("zoneIds") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["zone_ids"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["zone_ids"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["zoneIds"]
         )
     return out

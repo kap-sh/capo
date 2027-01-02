@@ -26,18 +26,18 @@ class UpdateAuditSuppressionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAuditSuppressionRequest) -> dict:
+def _serialize_json(value: UpdateAuditSuppressionRequest) -> dict:
     out: dict = {}
     out["checkName"] = value["check_name"]
     import capo_iot.types.resource_identifier
 
-    out["resourceIdentifier"] = capo_iot.types.resource_identifier.serialize_json(
+    out["resourceIdentifier"] = capo_iot.types.resource_identifier._serialize_json(
         value["resource_identifier"]
     )
     if "expiration_date" in value:
         import capo_iot.types.timestamp
 
-        out["expirationDate"] = capo_iot.types.timestamp.serialize_json(
+        out["expirationDate"] = capo_iot.types.timestamp._serialize_json(
             value["expiration_date"]
         )
     if "suppress_indefinitely" in value:

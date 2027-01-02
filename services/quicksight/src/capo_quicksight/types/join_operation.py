@@ -40,26 +40,26 @@ class JoinOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinOperation) -> dict:
+def _serialize_json(value: JoinOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     import capo_quicksight.types.transform_operation_source
 
     out["LeftOperand"] = (
-        capo_quicksight.types.transform_operation_source.serialize_json(
+        capo_quicksight.types.transform_operation_source._serialize_json(
             value["left_operand"]
         )
     )
     import capo_quicksight.types.transform_operation_source
 
     out["RightOperand"] = (
-        capo_quicksight.types.transform_operation_source.serialize_json(
+        capo_quicksight.types.transform_operation_source._serialize_json(
             value["right_operand"]
         )
     )
     import capo_quicksight.types.join_operation_type
 
-    out["Type"] = capo_quicksight.types.join_operation_type.serialize_json(
+    out["Type"] = capo_quicksight.types.join_operation_type._serialize_json(
         value["type"]
     )
     out["OnClause"] = value["on_clause"]
@@ -67,7 +67,7 @@ def serialize_json(value: JoinOperation) -> dict:
         import capo_quicksight.types.join_operand_properties
 
         out["LeftOperandProperties"] = (
-            capo_quicksight.types.join_operand_properties.serialize_json(
+            capo_quicksight.types.join_operand_properties._serialize_json(
                 value["left_operand_properties"]
             )
         )
@@ -75,14 +75,14 @@ def serialize_json(value: JoinOperation) -> dict:
         import capo_quicksight.types.join_operand_properties
 
         out["RightOperandProperties"] = (
-            capo_quicksight.types.join_operand_properties.serialize_json(
+            capo_quicksight.types.join_operand_properties._serialize_json(
                 value["right_operand_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JoinOperation:
+def _deserialize_json(data: dict) -> JoinOperation:
     out: JoinOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> JoinOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["left_operand"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["LeftOperand"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> JoinOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["right_operand"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["RightOperand"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> JoinOperation:
     if data.get("Type") is not None:
         import capo_quicksight.types.join_operation_type
 
-        out["type"] = capo_quicksight.types.join_operation_type.deserialize_json(
+        out["type"] = capo_quicksight.types.join_operation_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> JoinOperation:
         import capo_quicksight.types.join_operand_properties
 
         out["left_operand_properties"] = (
-            capo_quicksight.types.join_operand_properties.deserialize_json(
+            capo_quicksight.types.join_operand_properties._deserialize_json(
                 data["LeftOperandProperties"]
             )
         )
@@ -136,14 +136,14 @@ def deserialize_json(data: dict) -> JoinOperation:
         import capo_quicksight.types.join_operand_properties
 
         out["right_operand_properties"] = (
-            capo_quicksight.types.join_operand_properties.deserialize_json(
+            capo_quicksight.types.join_operand_properties._deserialize_json(
                 data["RightOperandProperties"]
             )
         )
     return out
 
 
-def redact_sensitive(value: JoinOperation) -> dict[str, Any]:
+def _redact_sensitive(value: JoinOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "on_clause" in value:
         out["on_clause"] = "*** Sensitive Data Redacted ***"

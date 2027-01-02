@@ -11,13 +11,13 @@ IncrementalTrainingDataChannels: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncrementalTrainingDataChannels) -> list:
+def _serialize_json(value: IncrementalTrainingDataChannels) -> list:
     import capo_cleanroomsml.types.incremental_training_data_channel
 
     out: list = []
     for item in value:
         out.append(
-            capo_cleanroomsml.types.incremental_training_data_channel.serialize_json(
+            capo_cleanroomsml.types.incremental_training_data_channel._serialize_json(
                 item
             )
         )

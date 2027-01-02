@@ -11,12 +11,12 @@ ActionInvocations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ActionInvocations:
+def _deserialize_json(data: list) -> ActionInvocations:
     import capo_appconfig.types.action_invocation
 
     out: ActionInvocations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appconfig.types.action_invocation.deserialize_json(item))
+        out.append(capo_appconfig.types.action_invocation._deserialize_json(item))
     return out

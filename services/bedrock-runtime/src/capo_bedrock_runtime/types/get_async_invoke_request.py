@@ -14,6 +14,6 @@ class GetAsyncInvokeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAsyncInvokeRequest) -> dict:
+def _serialize_json(value: GetAsyncInvokeRequest) -> dict:
     out: dict = {}
     return out

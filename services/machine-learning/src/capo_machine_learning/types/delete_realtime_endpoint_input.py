@@ -14,7 +14,7 @@ class DeleteRealtimeEndpointInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRealtimeEndpointInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRealtimeEndpointInput) -> dict:
     out: dict = {}
     out["MLModelId"] = value["ml_model_id"]
     return out

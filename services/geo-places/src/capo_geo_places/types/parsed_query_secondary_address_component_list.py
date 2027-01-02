@@ -11,7 +11,7 @@ ParsedQuerySecondaryAddressComponentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ParsedQuerySecondaryAddressComponentList:
+def _deserialize_json(data: list) -> ParsedQuerySecondaryAddressComponentList:
     import capo_geo_places.types.parsed_query_secondary_address_component
 
     out: ParsedQuerySecondaryAddressComponentList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> ParsedQuerySecondaryAddressComponentList:
         if item is None:
             continue
         out.append(
-            capo_geo_places.types.parsed_query_secondary_address_component.deserialize_json(
+            capo_geo_places.types.parsed_query_secondary_address_component._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ParsedQuerySecondaryAddressComponentList) -> list[Any]:
+def _redact_sensitive(value: ParsedQuerySecondaryAddressComponentList) -> list[Any]:
     import capo_geo_places.types.parsed_query_secondary_address_component
 
     return [
-        capo_geo_places.types.parsed_query_secondary_address_component.redact_sensitive(
+        capo_geo_places.types.parsed_query_secondary_address_component._redact_sensitive(
             item
         )
         for item in value

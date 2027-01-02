@@ -14,7 +14,7 @@ class UpdateTrustStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTrustStoreResponse:
+def _deserialize_json(data: dict) -> UpdateTrustStoreResponse:
     out: UpdateTrustStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("trustStoreArn") is not None:
         out["trust_store_arn"] = data["trustStoreArn"]

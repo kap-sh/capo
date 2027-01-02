@@ -32,14 +32,14 @@ class PredictQAResultsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictQAResultsRequest) -> dict:
+def _serialize_json(value: PredictQAResultsRequest) -> dict:
     out: dict = {}
     out["QueryText"] = value["query_text"]
     if "include_quick_sight_q_index" in value:
         import capo_quicksight.types.include_quick_sight_q_index
 
         out["IncludeQuickSightQIndex"] = (
-            capo_quicksight.types.include_quick_sight_q_index.serialize_json(
+            capo_quicksight.types.include_quick_sight_q_index._serialize_json(
                 value["include_quick_sight_q_index"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: PredictQAResultsRequest) -> dict:
         import capo_quicksight.types.include_generated_answer
 
         out["IncludeGeneratedAnswer"] = (
-            capo_quicksight.types.include_generated_answer.serialize_json(
+            capo_quicksight.types.include_generated_answer._serialize_json(
                 value["include_generated_answer"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: PredictQAResultsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PredictQAResultsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PredictQAResultsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_text" in value:
         out["query_text"] = "*** Sensitive Data Redacted ***"

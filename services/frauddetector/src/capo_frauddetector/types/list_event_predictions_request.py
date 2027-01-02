@@ -37,13 +37,13 @@ class ListEventPredictionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEventPredictionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListEventPredictionsRequest) -> dict:
     out: dict = {}
     if "event_id" in value:
         import capo_frauddetector.types.filter_condition
 
         out["eventId"] = (
-            capo_frauddetector.types.filter_condition.serialize_aws_json_1_1(
+            capo_frauddetector.types.filter_condition._serialize_aws_json_1_1(
                 value["event_id"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: ListEventPredictionsRequest) -> dict:
         import capo_frauddetector.types.filter_condition
 
         out["eventType"] = (
-            capo_frauddetector.types.filter_condition.serialize_aws_json_1_1(
+            capo_frauddetector.types.filter_condition._serialize_aws_json_1_1(
                 value["event_type"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: ListEventPredictionsRequest) -> dict:
         import capo_frauddetector.types.filter_condition
 
         out["detectorId"] = (
-            capo_frauddetector.types.filter_condition.serialize_aws_json_1_1(
+            capo_frauddetector.types.filter_condition._serialize_aws_json_1_1(
                 value["detector_id"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: ListEventPredictionsRequest) -> dict:
         import capo_frauddetector.types.filter_condition
 
         out["detectorVersionId"] = (
-            capo_frauddetector.types.filter_condition.serialize_aws_json_1_1(
+            capo_frauddetector.types.filter_condition._serialize_aws_json_1_1(
                 value["detector_version_id"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: ListEventPredictionsRequest) -> dict:
         import capo_frauddetector.types.prediction_time_range
 
         out["predictionTimeRange"] = (
-            capo_frauddetector.types.prediction_time_range.serialize_aws_json_1_1(
+            capo_frauddetector.types.prediction_time_range._serialize_aws_json_1_1(
                 value["prediction_time_range"]
             )
         )

@@ -25,7 +25,7 @@ class NatGatewayAttachment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> NatGatewayAttachment:
+def _deserialize_aws_json_1_0(data: dict) -> NatGatewayAttachment:
     out: NatGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("NatGatewayId") is not None:
         out["nat_gateway_id"] = data["NatGatewayId"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> NatGatewayAttachment:
         import capo_network_firewall.types.nat_gateway_attachment_status
 
         out["status"] = (
-            capo_network_firewall.types.nat_gateway_attachment_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.nat_gateway_attachment_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> NatGatewayAttachment:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NatGatewayAttachment:
+def _deserialize_cbor(data: dict) -> NatGatewayAttachment:
     out: NatGatewayAttachment = {}  # type: ignore[typeddict-item]
     if data.get("NatGatewayId") is not None:
         out["nat_gateway_id"] = data["NatGatewayId"]
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> NatGatewayAttachment:
         import capo_network_firewall.types.nat_gateway_attachment_status
 
         out["status"] = (
-            capo_network_firewall.types.nat_gateway_attachment_status.deserialize_cbor(
+            capo_network_firewall.types.nat_gateway_attachment_status._deserialize_cbor(
                 data["Status"]
             )
         )

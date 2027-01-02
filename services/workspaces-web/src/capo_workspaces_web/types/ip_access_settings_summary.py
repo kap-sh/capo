@@ -23,7 +23,7 @@ class IpAccessSettingsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IpAccessSettingsSummary:
+def _deserialize_json(data: dict) -> IpAccessSettingsSummary:
     out: IpAccessSettingsSummary = {}  # type: ignore[typeddict-item]
     if data.get("ipAccessSettingsArn") is not None:
         out["ip_access_settings_arn"] = data["ipAccessSettingsArn"]
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> IpAccessSettingsSummary:
     if data.get("creationDate") is not None:
         import capo_workspaces_web.types.timestamp
 
-        out["creation_date"] = capo_workspaces_web.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_workspaces_web.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     return out
 
 
-def redact_sensitive(value: IpAccessSettingsSummary) -> dict[str, Any]:
+def _redact_sensitive(value: IpAccessSettingsSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

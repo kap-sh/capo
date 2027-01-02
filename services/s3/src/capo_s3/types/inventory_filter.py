@@ -16,12 +16,12 @@ class InventoryFilter(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: InventoryFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: InventoryFilter, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Prefix").text = str(value["prefix"])
 
 
-def deserialize_xml(el: Element) -> InventoryFilter:
+def _deserialize_xml(el: Element) -> InventoryFilter:
     out: InventoryFilter = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("Prefix")
     if child_prefix is not None:

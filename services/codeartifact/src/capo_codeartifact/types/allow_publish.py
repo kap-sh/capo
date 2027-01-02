@@ -9,9 +9,9 @@ AllowPublish: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowPublish) -> str:
+def _serialize_json(value: AllowPublish) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AllowPublish:
+def _deserialize_json(data: str) -> AllowPublish:
     return cast(AllowPublish, data)

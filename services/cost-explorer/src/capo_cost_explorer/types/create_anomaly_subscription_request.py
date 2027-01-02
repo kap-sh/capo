@@ -21,12 +21,12 @@ class CreateAnomalySubscriptionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAnomalySubscriptionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAnomalySubscriptionRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.anomaly_subscription
 
     out["AnomalySubscription"] = (
-        capo_cost_explorer.types.anomaly_subscription.serialize_aws_json_1_1(
+        capo_cost_explorer.types.anomaly_subscription._serialize_aws_json_1_1(
             value["anomaly_subscription"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CreateAnomalySubscriptionRequest) -> dict:
         import capo_cost_explorer.types.resource_tag_list
 
         out["ResourceTags"] = (
-            capo_cost_explorer.types.resource_tag_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_tag_list._serialize_aws_json_1_1(
                 value["resource_tags"]
             )
         )

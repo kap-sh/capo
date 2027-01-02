@@ -14,7 +14,7 @@ class DeleteAgentSpaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAgentSpaceInput) -> dict:
+def _serialize_json(value: DeleteAgentSpaceInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     return out

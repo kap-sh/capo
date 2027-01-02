@@ -6,5 +6,5 @@ GeneratedQueryType: TypeAlias = Literal["REDSHIFT_SQL",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> GeneratedQueryType:
+def _deserialize_json(data: str) -> GeneratedQueryType:
     return cast(GeneratedQueryType, data)

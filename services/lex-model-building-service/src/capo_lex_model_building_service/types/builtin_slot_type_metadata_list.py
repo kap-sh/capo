@@ -11,7 +11,7 @@ BuiltinSlotTypeMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BuiltinSlotTypeMetadataList:
+def _deserialize_json(data: list) -> BuiltinSlotTypeMetadataList:
     import capo_lex_model_building_service.types.builtin_slot_type_metadata
 
     out: BuiltinSlotTypeMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BuiltinSlotTypeMetadataList:
         if item is None:
             continue
         out.append(
-            capo_lex_model_building_service.types.builtin_slot_type_metadata.deserialize_json(
+            capo_lex_model_building_service.types.builtin_slot_type_metadata._deserialize_json(
                 item
             )
         )

@@ -19,7 +19,7 @@ class GetLambdaFunctionRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetLambdaFunctionRecommendationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetLambdaFunctionRecommendationsResponse:
     out: GetLambdaFunctionRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetLambdaFunctionRecommendationsResp
         import capo_compute_optimizer.types.lambda_function_recommendations
 
         out["lambda_function_recommendations"] = (
-            capo_compute_optimizer.types.lambda_function_recommendations.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_recommendations._deserialize_aws_json_1_0(
                 data["lambdaFunctionRecommendations"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetLambdaFunctionRecommendationsResp
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetLambdaFunctionRecommendationsResponse:
+def _deserialize_cbor(data: dict) -> GetLambdaFunctionRecommendationsResponse:
     out: GetLambdaFunctionRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> GetLambdaFunctionRecommendationsResponse:
         import capo_compute_optimizer.types.lambda_function_recommendations
 
         out["lambda_function_recommendations"] = (
-            capo_compute_optimizer.types.lambda_function_recommendations.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_recommendations._deserialize_cbor(
                 data["lambdaFunctionRecommendations"]
             )
         )

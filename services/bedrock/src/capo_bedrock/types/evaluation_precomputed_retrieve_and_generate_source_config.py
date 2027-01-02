@@ -14,13 +14,15 @@ class EvaluationPrecomputedRetrieveAndGenerateSourceConfig(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationPrecomputedRetrieveAndGenerateSourceConfig) -> dict:
+def _serialize_json(
+    value: EvaluationPrecomputedRetrieveAndGenerateSourceConfig,
+) -> dict:
     out: dict = {}
     out["ragSourceIdentifier"] = value["rag_source_identifier"]
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> EvaluationPrecomputedRetrieveAndGenerateSourceConfig:
     out: EvaluationPrecomputedRetrieveAndGenerateSourceConfig = {}  # type: ignore[typeddict-item]

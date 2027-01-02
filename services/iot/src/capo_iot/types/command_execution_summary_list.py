@@ -11,12 +11,12 @@ CommandExecutionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CommandExecutionSummaryList:
+def _deserialize_json(data: list) -> CommandExecutionSummaryList:
     import capo_iot.types.command_execution_summary
 
     out: CommandExecutionSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.command_execution_summary.deserialize_json(item))
+        out.append(capo_iot.types.command_execution_summary._deserialize_json(item))
     return out

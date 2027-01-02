@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ResourceNotFoundException":
-            raise capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_0(
+            raise capo_codestar_connections.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_codestar_connections.errors.resource_unavailable_exception.ResourceUnavailableException.from_aws_json_1_0(
+            raise capo_codestar_connections.errors.resource_unavailable_exception.ResourceUnavailableException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codestar_connections.types.get_host_output.GetHostOutput:
     out: capo_codestar_connections.types.get_host_output.GetHostOutput = (
-        capo_codestar_connections.types.get_host_output.deserialize_aws_json_1_0(
+        capo_codestar_connections.types.get_host_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -61,7 +61,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codestar_connections.types.get_host_output.GetHostOutput:
     out: capo_codestar_connections.types.get_host_output.GetHostOutput = (
-        capo_codestar_connections.types.get_host_output.deserialize_aws_json_1_0(
+        capo_codestar_connections.types.get_host_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -115,7 +115,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeStar_connections_20191201.GetHost"
     body: bytes | None = json.dumps(
-        capo_codestar_connections.types.get_host_input.serialize_aws_json_1_0(input_),
+        capo_codestar_connections.types.get_host_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

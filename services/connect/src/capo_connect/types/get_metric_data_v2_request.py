@@ -42,43 +42,45 @@ class GetMetricDataV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMetricDataV2Request) -> dict:
+def _serialize_json(value: GetMetricDataV2Request) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "start_time" in value:
         import capo_connect.types.timestamp
 
-        out["StartTime"] = capo_connect.types.timestamp.serialize_json(
+        out["StartTime"] = capo_connect.types.timestamp._serialize_json(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_connect.types.timestamp
 
-        out["EndTime"] = capo_connect.types.timestamp.serialize_json(value["end_time"])
+        out["EndTime"] = capo_connect.types.timestamp._serialize_json(value["end_time"])
     if "snapshot_times" in value:
         import capo_connect.types.snapshot_times_list
 
-        out["SnapshotTimes"] = capo_connect.types.snapshot_times_list.serialize_json(
+        out["SnapshotTimes"] = capo_connect.types.snapshot_times_list._serialize_json(
             value["snapshot_times"]
         )
     if "interval" in value:
         import capo_connect.types.interval_details
 
-        out["Interval"] = capo_connect.types.interval_details.serialize_json(
+        out["Interval"] = capo_connect.types.interval_details._serialize_json(
             value["interval"]
         )
     import capo_connect.types.filters_v2_list
 
-    out["Filters"] = capo_connect.types.filters_v2_list.serialize_json(value["filters"])
+    out["Filters"] = capo_connect.types.filters_v2_list._serialize_json(
+        value["filters"]
+    )
     if "groupings" in value:
         import capo_connect.types.groupings_v2
 
-        out["Groupings"] = capo_connect.types.groupings_v2.serialize_json(
+        out["Groupings"] = capo_connect.types.groupings_v2._serialize_json(
             value["groupings"]
         )
     import capo_connect.types.metrics_v2
 
-    out["Metrics"] = capo_connect.types.metrics_v2.serialize_json(value["metrics"])
+    out["Metrics"] = capo_connect.types.metrics_v2._serialize_json(value["metrics"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:

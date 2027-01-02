@@ -29,7 +29,7 @@ class AlarmContributor(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AlarmContributor:
+def _deserialize_aws_json_1_0(data: dict) -> AlarmContributor:
     out: AlarmContributor = {}  # type: ignore[typeddict-item]
     if data.get("ContributorId") is not None:
         out["contributor_id"] = data["ContributorId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmContributor:
         import capo_cloudwatch.types.contributor_attributes
 
         out["contributor_attributes"] = (
-            capo_cloudwatch.types.contributor_attributes.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.contributor_attributes._deserialize_aws_json_1_0(
                 data["ContributorAttributes"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmContributor:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.timestamp._deserialize_aws_json_1_0(
                 data["StateTransitionedTimestamp"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmContributor:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AlarmContributor:
+def _deserialize_query(el: Element) -> AlarmContributor:
     out: AlarmContributor = {}  # type: ignore[typeddict-item]
     child_contributor_id = el.find("ContributorId")
     if child_contributor_id is not None:
@@ -65,7 +65,7 @@ def deserialize_query(el: Element) -> AlarmContributor:
         import capo_cloudwatch.types.contributor_attributes
 
         out["contributor_attributes"] = (
-            capo_cloudwatch.types.contributor_attributes.deserialize_query(
+            capo_cloudwatch.types.contributor_attributes._deserialize_query(
                 child_contributor_attributes
             )
         )
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> AlarmContributor:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_query(
+            capo_cloudwatch.types.timestamp._deserialize_query(
                 child_state_transitioned_timestamp
             )
         )
@@ -85,7 +85,7 @@ def deserialize_query(el: Element) -> AlarmContributor:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AlarmContributor:
+def _deserialize_cbor(data: dict) -> AlarmContributor:
     out: AlarmContributor = {}  # type: ignore[typeddict-item]
     if data.get("ContributorId") is not None:
         out["contributor_id"] = data["ContributorId"]
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> AlarmContributor:
         import capo_cloudwatch.types.contributor_attributes
 
         out["contributor_attributes"] = (
-            capo_cloudwatch.types.contributor_attributes.deserialize_cbor(
+            capo_cloudwatch.types.contributor_attributes._deserialize_cbor(
                 data["ContributorAttributes"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> AlarmContributor:
         import capo_cloudwatch.types.timestamp
 
         out["state_transitioned_timestamp"] = (
-            capo_cloudwatch.types.timestamp.deserialize_cbor(
+            capo_cloudwatch.types.timestamp._deserialize_cbor(
                 data["StateTransitionedTimestamp"]
             )
         )

@@ -11,7 +11,7 @@ InstanceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstanceSummaryList:
+def _deserialize_json(data: list) -> InstanceSummaryList:
     import capo_snow_device_management.types.instance_summary
 
     out: InstanceSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> InstanceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_snow_device_management.types.instance_summary.deserialize_json(item)
+            capo_snow_device_management.types.instance_summary._deserialize_json(item)
         )
     return out

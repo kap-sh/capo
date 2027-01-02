@@ -18,7 +18,7 @@ class AwsRdsDbInstanceVpcSecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbInstanceVpcSecurityGroup) -> dict:
+def _serialize_json(value: AwsRdsDbInstanceVpcSecurityGroup) -> dict:
     out: dict = {}
     if "vpc_security_group_id" in value:
         out["VpcSecurityGroupId"] = value["vpc_security_group_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsRdsDbInstanceVpcSecurityGroup) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbInstanceVpcSecurityGroup:
+def _deserialize_json(data: dict) -> AwsRdsDbInstanceVpcSecurityGroup:
     out: AwsRdsDbInstanceVpcSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("VpcSecurityGroupId") is not None:
         out["vpc_security_group_id"] = data["VpcSecurityGroupId"]

@@ -11,9 +11,9 @@ NtpServerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NtpServerList) -> list:
+def _serialize_json(value: NtpServerList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> NtpServerList:
+def _deserialize_json(data: list) -> NtpServerList:
     return [item for item in data if item is not None]

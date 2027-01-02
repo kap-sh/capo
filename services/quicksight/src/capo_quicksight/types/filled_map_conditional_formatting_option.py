@@ -16,25 +16,25 @@ class FilledMapConditionalFormattingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilledMapConditionalFormattingOption) -> dict:
+def _serialize_json(value: FilledMapConditionalFormattingOption) -> dict:
     out: dict = {}
     import capo_quicksight.types.filled_map_shape_conditional_formatting
 
     out["Shape"] = (
-        capo_quicksight.types.filled_map_shape_conditional_formatting.serialize_json(
+        capo_quicksight.types.filled_map_shape_conditional_formatting._serialize_json(
             value["shape"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FilledMapConditionalFormattingOption:
+def _deserialize_json(data: dict) -> FilledMapConditionalFormattingOption:
     out: FilledMapConditionalFormattingOption = {}  # type: ignore[typeddict-item]
     if data.get("Shape") is not None:
         import capo_quicksight.types.filled_map_shape_conditional_formatting
 
         out["shape"] = (
-            capo_quicksight.types.filled_map_shape_conditional_formatting.deserialize_json(
+            capo_quicksight.types.filled_map_shape_conditional_formatting._deserialize_json(
                 data["Shape"]
             )
         )
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> FilledMapConditionalFormattingOption:
     return out
 
 
-def redact_sensitive(value: FilledMapConditionalFormattingOption) -> dict[str, Any]:
+def _redact_sensitive(value: FilledMapConditionalFormattingOption) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "shape" in value:
         import capo_quicksight.types.filled_map_shape_conditional_formatting
 
         out["shape"] = (
-            capo_quicksight.types.filled_map_shape_conditional_formatting.redact_sensitive(
+            capo_quicksight.types.filled_map_shape_conditional_formatting._redact_sensitive(
                 value["shape"]
             )
         )

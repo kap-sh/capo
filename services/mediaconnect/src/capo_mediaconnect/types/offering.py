@@ -32,7 +32,7 @@ class Offering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Offering:
+def _deserialize_json(data: dict) -> Offering:
     out: Offering = {}  # type: ignore[typeddict-item]
     if data.get("currencyCode") is not None:
         out["currency_code"] = data["currencyCode"]
@@ -41,8 +41,10 @@ def deserialize_json(data: dict) -> Offering:
     if data.get("durationUnits") is not None:
         import capo_mediaconnect.types.duration_units
 
-        out["duration_units"] = capo_mediaconnect.types.duration_units.deserialize_json(
-            data["durationUnits"]
+        out["duration_units"] = (
+            capo_mediaconnect.types.duration_units._deserialize_json(
+                data["durationUnits"]
+            )
         )
     if data.get("offeringArn") is not None:
         out["offering_arn"] = data["offeringArn"]
@@ -53,14 +55,14 @@ def deserialize_json(data: dict) -> Offering:
     if data.get("priceUnits") is not None:
         import capo_mediaconnect.types.price_units
 
-        out["price_units"] = capo_mediaconnect.types.price_units.deserialize_json(
+        out["price_units"] = capo_mediaconnect.types.price_units._deserialize_json(
             data["priceUnits"]
         )
     if data.get("resourceSpecification") is not None:
         import capo_mediaconnect.types.resource_specification
 
         out["resource_specification"] = (
-            capo_mediaconnect.types.resource_specification.deserialize_json(
+            capo_mediaconnect.types.resource_specification._deserialize_json(
                 data["resourceSpecification"]
             )
         )

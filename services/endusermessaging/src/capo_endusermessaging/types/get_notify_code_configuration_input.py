@@ -14,6 +14,6 @@ class GetNotifyCodeConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNotifyCodeConfigurationInput) -> dict:
+def _serialize_json(value: GetNotifyCodeConfigurationInput) -> dict:
     out: dict = {}
     return out

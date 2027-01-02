@@ -19,14 +19,14 @@ class PutEnforcedGuardrailConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEnforcedGuardrailConfigurationRequest) -> dict:
+def _serialize_json(value: PutEnforcedGuardrailConfigurationRequest) -> dict:
     out: dict = {}
     if "config_id" in value:
         out["configId"] = value["config_id"]
     import capo_bedrock.types.account_enforced_guardrail_inference_input_configuration
 
     out["guardrailInferenceConfig"] = (
-        capo_bedrock.types.account_enforced_guardrail_inference_input_configuration.serialize_json(
+        capo_bedrock.types.account_enforced_guardrail_inference_input_configuration._serialize_json(
             value["guardrail_inference_config"]
         )
     )

@@ -39,13 +39,13 @@ class AccountJiraConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountJiraConfigurationOutput:
+def _deserialize_json(data: dict) -> AccountJiraConfigurationOutput:
     out: AccountJiraConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("IntegrationStatus") is not None:
         import capo_wellarchitected.types.integration_status
 
         out["integration_status"] = (
-            capo_wellarchitected.types.integration_status.deserialize_json(
+            capo_wellarchitected.types.integration_status._deserialize_json(
                 data["IntegrationStatus"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AccountJiraConfigurationOutput:
         import capo_wellarchitected.types.account_jira_issue_management_status
 
         out["issue_management_status"] = (
-            capo_wellarchitected.types.account_jira_issue_management_status.deserialize_json(
+            capo_wellarchitected.types.account_jira_issue_management_status._deserialize_json(
                 data["IssueManagementStatus"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> AccountJiraConfigurationOutput:
         import capo_wellarchitected.types.issue_management_type
 
         out["issue_management_type"] = (
-            capo_wellarchitected.types.issue_management_type.deserialize_json(
+            capo_wellarchitected.types.issue_management_type._deserialize_json(
                 data["IssueManagementType"]
             )
         )

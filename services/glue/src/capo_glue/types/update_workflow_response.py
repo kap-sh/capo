@@ -14,7 +14,7 @@ class UpdateWorkflowResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateWorkflowResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateWorkflowResponse:
     out: UpdateWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

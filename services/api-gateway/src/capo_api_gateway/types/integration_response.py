@@ -31,7 +31,7 @@ class IntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegrationResponse:
+def _deserialize_json(data: dict) -> IntegrationResponse:
     out: IntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> IntegrationResponse:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["response_parameters"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["responseParameters"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> IntegrationResponse:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["response_templates"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["responseTemplates"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> IntegrationResponse:
         import capo_api_gateway.types.content_handling_strategy
 
         out["content_handling"] = (
-            capo_api_gateway.types.content_handling_strategy.deserialize_json(
+            capo_api_gateway.types.content_handling_strategy._deserialize_json(
                 data["contentHandling"]
             )
         )

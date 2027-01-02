@@ -20,7 +20,7 @@ class ListFlowExecutionMessagesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFlowExecutionMessagesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFlowExecutionMessagesRequest) -> dict:
     out: dict = {}
     out["flowExecutionId"] = value["flow_execution_id"]
     if "next_token" in value:

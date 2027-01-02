@@ -9,12 +9,12 @@ FlowSummaryList: TypeAlias = list["capo_quicksight.types.flow_summary.FlowSummar
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FlowSummaryList:
+def _deserialize_json(data: list) -> FlowSummaryList:
     import capo_quicksight.types.flow_summary
 
     out: FlowSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.flow_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.flow_summary._deserialize_json(item))
     return out

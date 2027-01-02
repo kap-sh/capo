@@ -16,13 +16,13 @@ class ContactLens(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactLens:
+def _deserialize_json(data: dict) -> ContactLens:
     out: ContactLens = {}  # type: ignore[typeddict-item]
     if data.get("ConversationalAnalytics") is not None:
         import capo_connect.types.conversational_analytics
 
         out["conversational_analytics"] = (
-            capo_connect.types.conversational_analytics.deserialize_json(
+            capo_connect.types.conversational_analytics._deserialize_json(
                 data["ConversationalAnalytics"]
             )
         )

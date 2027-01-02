@@ -17,13 +17,13 @@ class ListBrowserProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBrowserProfilesResponse:
+def _deserialize_json(data: dict) -> ListBrowserProfilesResponse:
     out: ListBrowserProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("profileSummaries") is not None:
         import capo_bedrock_agentcore_control.types.browser_profile_summaries
 
         out["profile_summaries"] = (
-            capo_bedrock_agentcore_control.types.browser_profile_summaries.deserialize_json(
+            capo_bedrock_agentcore_control.types.browser_profile_summaries._deserialize_json(
                 data["profileSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListBrowserProfilesResponse:
     return out
 
 
-def redact_sensitive(value: ListBrowserProfilesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListBrowserProfilesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "profile_summaries" in value:
         import capo_bedrock_agentcore_control.types.browser_profile_summaries
 
         out["profile_summaries"] = (
-            capo_bedrock_agentcore_control.types.browser_profile_summaries.redact_sensitive(
+            capo_bedrock_agentcore_control.types.browser_profile_summaries._redact_sensitive(
                 value["profile_summaries"]
             )
         )

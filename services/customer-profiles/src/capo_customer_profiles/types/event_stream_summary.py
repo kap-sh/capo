@@ -33,7 +33,7 @@ class EventStreamSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventStreamSummary:
+def _deserialize_json(data: dict) -> EventStreamSummary:
     out: EventStreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -50,8 +50,10 @@ def deserialize_json(data: dict) -> EventStreamSummary:
     if data.get("State") is not None:
         import capo_customer_profiles.types.event_stream_state
 
-        out["state"] = capo_customer_profiles.types.event_stream_state.deserialize_json(
-            data["State"]
+        out["state"] = (
+            capo_customer_profiles.types.event_stream_state._deserialize_json(
+                data["State"]
+            )
         )
     else:
         import typing
@@ -62,21 +64,21 @@ def deserialize_json(data: dict) -> EventStreamSummary:
     if data.get("StoppedSince") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["stopped_since"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["stopped_since"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["StoppedSince"]
         )
     if data.get("DestinationSummary") is not None:
         import capo_customer_profiles.types.destination_summary
 
         out["destination_summary"] = (
-            capo_customer_profiles.types.destination_summary.deserialize_json(
+            capo_customer_profiles.types.destination_summary._deserialize_json(
                 data["DestinationSummary"]
             )
         )
     if data.get("Tags") is not None:
         import capo_customer_profiles.types.tag_map
 
-        out["tags"] = capo_customer_profiles.types.tag_map.deserialize_json(
+        out["tags"] = capo_customer_profiles.types.tag_map._deserialize_json(
             data["Tags"]
         )
     return out

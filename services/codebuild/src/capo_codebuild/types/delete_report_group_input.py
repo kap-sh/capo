@@ -17,7 +17,7 @@ class DeleteReportGroupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteReportGroupInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteReportGroupInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "delete_reports" in value:
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: DeleteReportGroupInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteReportGroupInput) -> dict:
+def _serialize_cbor(value: DeleteReportGroupInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "delete_reports" in value:

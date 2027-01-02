@@ -14,7 +14,7 @@ class AssetTypeFormOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssetTypeFormOutput:
+def _deserialize_aws_json_1_1(data: dict) -> AssetTypeFormOutput:
     out: AssetTypeFormOutput = {}  # type: ignore[typeddict-item]
     if data.get("FormTypeId") is not None:
         out["form_type_id"] = data["FormTypeId"]

@@ -19,13 +19,13 @@ class ListModelBiasJobDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListModelBiasJobDefinitionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListModelBiasJobDefinitionsResponse:
     out: ListModelBiasJobDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobDefinitionSummaries") is not None:
         import capo_sagemaker.types.monitoring_job_definition_summary_list
 
         out["job_definition_summaries"] = (
-            capo_sagemaker.types.monitoring_job_definition_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_job_definition_summary_list._deserialize_aws_json_1_1(
                 data["JobDefinitionSummaries"]
             )
         )

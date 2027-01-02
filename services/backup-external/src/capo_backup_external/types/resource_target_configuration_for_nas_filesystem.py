@@ -9,13 +9,13 @@ class ResourceTargetConfigurationForNasFilesystem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceTargetConfigurationForNasFilesystem) -> dict:
+def _serialize_json(value: ResourceTargetConfigurationForNasFilesystem) -> dict:
     out: dict = {}
     out["AllowUnencryptedDataTransfer"] = value["allow_unencrypted_data_transfer"]
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTargetConfigurationForNasFilesystem:
+def _deserialize_json(data: dict) -> ResourceTargetConfigurationForNasFilesystem:
     out: ResourceTargetConfigurationForNasFilesystem = {}  # type: ignore[typeddict-item]
     if data.get("AllowUnencryptedDataTransfer") is not None:
         out["allow_unencrypted_data_transfer"] = data["AllowUnencryptedDataTransfer"]

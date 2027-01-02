@@ -19,13 +19,13 @@ class ResponseTimeRootCause(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResponseTimeRootCause:
+def _deserialize_json(data: dict) -> ResponseTimeRootCause:
     out: ResponseTimeRootCause = {}  # type: ignore[typeddict-item]
     if data.get("Services") is not None:
         import capo_xray.types.response_time_root_cause_services
 
         out["services"] = (
-            capo_xray.types.response_time_root_cause_services.deserialize_json(
+            capo_xray.types.response_time_root_cause_services._deserialize_json(
                 data["Services"]
             )
         )

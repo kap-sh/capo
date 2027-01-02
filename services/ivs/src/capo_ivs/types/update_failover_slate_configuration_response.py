@@ -18,13 +18,13 @@ class UpdateFailoverSlateConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFailoverSlateConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateFailoverSlateConfigurationResponse:
     out: UpdateFailoverSlateConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("failoverSlateConfiguration") is not None:
         import capo_ivs.types.failover_slate_configuration
 
         out["failover_slate_configuration"] = (
-            capo_ivs.types.failover_slate_configuration.deserialize_json(
+            capo_ivs.types.failover_slate_configuration._deserialize_json(
                 data["failoverSlateConfiguration"]
             )
         )

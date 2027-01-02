@@ -33,7 +33,7 @@ class TemplateProgress(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TemplateProgress:
+def _deserialize_query(el: Element) -> TemplateProgress:
     out: TemplateProgress = {}  # type: ignore[typeddict-item]
     child_resources_succeeded = el.find("ResourcesSucceeded")
     if child_resources_succeeded is not None:

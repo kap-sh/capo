@@ -11,21 +11,21 @@ FacetAttributeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FacetAttributeList) -> list:
+def _serialize_json(value: FacetAttributeList) -> list:
     import capo_clouddirectory.types.facet_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_clouddirectory.types.facet_attribute.serialize_json(item))
+        out.append(capo_clouddirectory.types.facet_attribute._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FacetAttributeList:
+def _deserialize_json(data: list) -> FacetAttributeList:
     import capo_clouddirectory.types.facet_attribute
 
     out: FacetAttributeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_clouddirectory.types.facet_attribute.deserialize_json(item))
+        out.append(capo_clouddirectory.types.facet_attribute._deserialize_json(item))
     return out

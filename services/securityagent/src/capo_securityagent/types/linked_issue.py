@@ -26,12 +26,12 @@ class LinkedIssue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkedIssue:
+def _deserialize_json(data: dict) -> LinkedIssue:
     out: LinkedIssue = {}  # type: ignore[typeddict-item]
     if data.get("provider") is not None:
         import capo_securityagent.types.provider
 
-        out["provider"] = capo_securityagent.types.provider.deserialize_json(
+        out["provider"] = capo_securityagent.types.provider._deserialize_json(
             data["provider"]
         )
     if data.get("integrationId") is not None:

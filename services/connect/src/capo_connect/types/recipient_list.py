@@ -9,9 +9,9 @@ RecipientList: TypeAlias = list["capo_connect.types.arn.ARN"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecipientList) -> list:
+def _serialize_json(value: RecipientList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RecipientList:
+def _deserialize_json(data: list) -> RecipientList:
     return [item for item in data if item is not None]

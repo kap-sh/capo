@@ -17,12 +17,12 @@ class ListWorkspacesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkspacesResponse:
+def _deserialize_json(data: dict) -> ListWorkspacesResponse:
     out: ListWorkspacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaces") is not None:
         import capo_grafana.types.workspace_list
 
-        out["workspaces"] = capo_grafana.types.workspace_list.deserialize_json(
+        out["workspaces"] = capo_grafana.types.workspace_list._deserialize_json(
             data["workspaces"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListWorkspacesResponse:
     return out
 
 
-def redact_sensitive(value: ListWorkspacesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListWorkspacesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workspaces" in value:
         import capo_grafana.types.workspace_list
 
-        out["workspaces"] = capo_grafana.types.workspace_list.redact_sensitive(
+        out["workspaces"] = capo_grafana.types.workspace_list._redact_sensitive(
             value["workspaces"]
         )
     return out

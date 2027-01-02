@@ -22,7 +22,7 @@ class PutImageScanningConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutImageScanningConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutImageScanningConfigurationResponse:
     out: PutImageScanningConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutImageScanningConfigurationRespons
         import capo_ecr.types.image_scanning_configuration
 
         out["image_scanning_configuration"] = (
-            capo_ecr.types.image_scanning_configuration.deserialize_aws_json_1_1(
+            capo_ecr.types.image_scanning_configuration._deserialize_aws_json_1_1(
                 data["imageScanningConfiguration"]
             )
         )

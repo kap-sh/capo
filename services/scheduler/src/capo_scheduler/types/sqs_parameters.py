@@ -16,14 +16,14 @@ class SqsParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqsParameters) -> dict:
+def _serialize_json(value: SqsParameters) -> dict:
     out: dict = {}
     if "message_group_id" in value:
         out["MessageGroupId"] = value["message_group_id"]
     return out
 
 
-def deserialize_json(data: dict) -> SqsParameters:
+def _deserialize_json(data: dict) -> SqsParameters:
     out: SqsParameters = {}  # type: ignore[typeddict-item]
     if data.get("MessageGroupId") is not None:
         out["message_group_id"] = data["MessageGroupId"]

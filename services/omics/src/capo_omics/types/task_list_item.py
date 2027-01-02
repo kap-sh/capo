@@ -46,7 +46,7 @@ class TaskListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskListItem:
+def _deserialize_json(data: dict) -> TaskListItem:
     out: TaskListItem = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -65,19 +65,19 @@ def deserialize_json(data: dict) -> TaskListItem:
     if data.get("creationTime") is not None:
         import capo_omics.types.task_timestamp
 
-        out["creation_time"] = capo_omics.types.task_timestamp.deserialize_json(
+        out["creation_time"] = capo_omics.types.task_timestamp._deserialize_json(
             data["creationTime"]
         )
     if data.get("startTime") is not None:
         import capo_omics.types.task_timestamp
 
-        out["start_time"] = capo_omics.types.task_timestamp.deserialize_json(
+        out["start_time"] = capo_omics.types.task_timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("stopTime") is not None:
         import capo_omics.types.task_timestamp
 
-        out["stop_time"] = capo_omics.types.task_timestamp.deserialize_json(
+        out["stop_time"] = capo_omics.types.task_timestamp._deserialize_json(
             data["stopTime"]
         )
     if data.get("gpus") is not None:

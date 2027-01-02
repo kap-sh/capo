@@ -9,9 +9,9 @@ AssetBundleExportJobDataSetPropertyToOverride: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobDataSetPropertyToOverride) -> str:
+def _serialize_json(value: AssetBundleExportJobDataSetPropertyToOverride) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssetBundleExportJobDataSetPropertyToOverride:
+def _deserialize_json(data: str) -> AssetBundleExportJobDataSetPropertyToOverride:
     return cast(AssetBundleExportJobDataSetPropertyToOverride, data)

@@ -20,7 +20,7 @@ class UpdateRoutingProfileDefaultOutboundQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoutingProfileDefaultOutboundQueueRequest) -> dict:
+def _serialize_json(value: UpdateRoutingProfileDefaultOutboundQueueRequest) -> dict:
     out: dict = {}
     out["DefaultOutboundQueueId"] = value["default_outbound_queue_id"]
     return out

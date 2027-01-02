@@ -22,13 +22,13 @@ class BatchGetCaseRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCaseRuleResponse:
+def _deserialize_json(data: dict) -> BatchGetCaseRuleResponse:
     out: BatchGetCaseRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("caseRules") is not None:
         import capo_connectcases.types.batch_get_case_rule_list
 
         out["case_rules"] = (
-            capo_connectcases.types.batch_get_case_rule_list.deserialize_json(
+            capo_connectcases.types.batch_get_case_rule_list._deserialize_json(
                 data["caseRules"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> BatchGetCaseRuleResponse:
         import capo_connectcases.types.batch_get_case_rule_error_list
 
         out["errors"] = (
-            capo_connectcases.types.batch_get_case_rule_error_list.deserialize_json(
+            capo_connectcases.types.batch_get_case_rule_error_list._deserialize_json(
                 data["errors"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> BatchGetCaseRuleResponse:
         import capo_connectcases.types.batch_get_case_rule_unprocessed_list
 
         out["unprocessed_case_rules"] = (
-            capo_connectcases.types.batch_get_case_rule_unprocessed_list.deserialize_json(
+            capo_connectcases.types.batch_get_case_rule_unprocessed_list._deserialize_json(
                 data["unprocessedCaseRules"]
             )
         )

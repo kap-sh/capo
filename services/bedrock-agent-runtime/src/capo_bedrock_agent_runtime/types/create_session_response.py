@@ -23,7 +23,7 @@ class CreateSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSessionResponse:
+def _deserialize_json(data: dict) -> CreateSessionResponse:
     out: CreateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> CreateSessionResponse:
         import capo_bedrock_agent_runtime.types.session_status
 
         out["session_status"] = (
-            capo_bedrock_agent_runtime.types.session_status.deserialize_json(
+            capo_bedrock_agent_runtime.types.session_status._deserialize_json(
                 data["sessionStatus"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CreateSessionResponse:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )

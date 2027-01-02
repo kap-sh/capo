@@ -14,7 +14,7 @@ class GetEncryptionKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEncryptionKeyResponse:
+def _deserialize_json(data: dict) -> GetEncryptionKeyResponse:
     out: GetEncryptionKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]

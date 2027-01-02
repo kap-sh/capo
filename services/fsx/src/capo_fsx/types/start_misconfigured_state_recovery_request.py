@@ -17,7 +17,7 @@ class StartMisconfiguredStateRecoveryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMisconfiguredStateRecoveryRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartMisconfiguredStateRecoveryRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]

@@ -14,7 +14,7 @@ class AssignTapePoolOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssignTapePoolOutput:
+def _deserialize_aws_json_1_1(data: dict) -> AssignTapePoolOutput:
     out: AssignTapePoolOutput = {}  # type: ignore[typeddict-item]
     if data.get("TapeARN") is not None:
         out["tape_arn"] = data["TapeARN"]

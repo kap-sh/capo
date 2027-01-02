@@ -19,38 +19,38 @@ class VisualPalette(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualPalette) -> dict:
+def _serialize_json(value: VisualPalette) -> dict:
     out: dict = {}
     if "chart_color" in value:
         out["ChartColor"] = value["chart_color"]
     if "color_map" in value:
         import capo_quicksight.types.data_path_color_list
 
-        out["ColorMap"] = capo_quicksight.types.data_path_color_list.serialize_json(
+        out["ColorMap"] = capo_quicksight.types.data_path_color_list._serialize_json(
             value["color_map"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VisualPalette:
+def _deserialize_json(data: dict) -> VisualPalette:
     out: VisualPalette = {}  # type: ignore[typeddict-item]
     if data.get("ChartColor") is not None:
         out["chart_color"] = data["ChartColor"]
     if data.get("ColorMap") is not None:
         import capo_quicksight.types.data_path_color_list
 
-        out["color_map"] = capo_quicksight.types.data_path_color_list.deserialize_json(
+        out["color_map"] = capo_quicksight.types.data_path_color_list._deserialize_json(
             data["ColorMap"]
         )
     return out
 
 
-def redact_sensitive(value: VisualPalette) -> dict[str, Any]:
+def _redact_sensitive(value: VisualPalette) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "color_map" in value:
         import capo_quicksight.types.data_path_color_list
 
-        out["color_map"] = capo_quicksight.types.data_path_color_list.redact_sensitive(
+        out["color_map"] = capo_quicksight.types.data_path_color_list._redact_sensitive(
             value["color_map"]
         )
     return out

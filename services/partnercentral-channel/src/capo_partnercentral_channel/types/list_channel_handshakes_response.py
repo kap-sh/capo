@@ -19,13 +19,13 @@ class ListChannelHandshakesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListChannelHandshakesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListChannelHandshakesResponse:
     out: ListChannelHandshakesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_partnercentral_channel.types.channel_handshake_summaries
 
         out["items"] = (
-            capo_partnercentral_channel.types.channel_handshake_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_handshake_summaries._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

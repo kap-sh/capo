@@ -21,7 +21,7 @@ class AllianceLeadContact(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AllianceLeadContact) -> dict:
+def _serialize_aws_json_1_0(value: AllianceLeadContact) -> dict:
     out: dict = {}
     out["FirstName"] = value["first_name"]
     out["LastName"] = value["last_name"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: AllianceLeadContact) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AllianceLeadContact:
+def _deserialize_aws_json_1_0(data: dict) -> AllianceLeadContact:
     out: AllianceLeadContact = {}  # type: ignore[typeddict-item]
     if data.get("FirstName") is not None:
         out["first_name"] = data["FirstName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> AllianceLeadContact:
     return out
 
 
-def redact_sensitive(value: AllianceLeadContact) -> dict[str, Any]:
+def _redact_sensitive(value: AllianceLeadContact) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "first_name" in value:
         out["first_name"] = "*** Sensitive Data Redacted ***"

@@ -20,7 +20,7 @@ class DataCatalogConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataCatalogConfig) -> dict:
+def _serialize_aws_json_1_1(value: DataCatalogConfig) -> dict:
     out: dict = {}
     if "table_name" in value:
         out["TableName"] = value["table_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DataCatalogConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataCatalogConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DataCatalogConfig:
     out: DataCatalogConfig = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]

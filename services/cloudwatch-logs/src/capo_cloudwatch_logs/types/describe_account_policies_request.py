@@ -25,11 +25,11 @@ class DescribeAccountPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeAccountPoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeAccountPoliciesRequest) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.policy_type
 
-    out["policyType"] = capo_cloudwatch_logs.types.policy_type.serialize_aws_json_1_1(
+    out["policyType"] = capo_cloudwatch_logs.types.policy_type._serialize_aws_json_1_1(
         value["policy_type"]
     )
     if "policy_name" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: DescribeAccountPoliciesRequest) -> dict:
         import capo_cloudwatch_logs.types.account_ids
 
         out["accountIdentifiers"] = (
-            capo_cloudwatch_logs.types.account_ids.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.account_ids._serialize_aws_json_1_1(
                 value["account_identifiers"]
             )
         )

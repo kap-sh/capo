@@ -13,5 +13,5 @@ InstanceReplicationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InstanceReplicationStatus:
+def _deserialize_json(data: str) -> InstanceReplicationStatus:
     return cast(InstanceReplicationStatus, data)

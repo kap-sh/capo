@@ -26,13 +26,13 @@ class ListHealthChecksResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListHealthChecksResponse:
+def _deserialize_xml(el: Element) -> ListHealthChecksResponse:
     out: ListHealthChecksResponse = {}  # type: ignore[typeddict-item]
     child_health_checks = el.find("HealthChecks")
     if child_health_checks is not None:
         import capo_route_53.types.health_checks
 
-        out["health_checks"] = capo_route_53.types.health_checks.deserialize_xml(
+        out["health_checks"] = capo_route_53.types.health_checks._deserialize_xml(
             child_health_checks
         )
     else:

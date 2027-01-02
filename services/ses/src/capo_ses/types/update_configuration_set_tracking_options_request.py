@@ -16,7 +16,7 @@ class UpdateConfigurationSetTrackingOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateConfigurationSetTrackingOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -27,6 +27,6 @@ def serialize_query(
     )
     import capo_ses.types.tracking_options
 
-    capo_ses.types.tracking_options.serialize_query(
+    capo_ses.types.tracking_options._serialize_query(
         value["tracking_options"], pairs, f"{key_prefix}TrackingOptions"
     )

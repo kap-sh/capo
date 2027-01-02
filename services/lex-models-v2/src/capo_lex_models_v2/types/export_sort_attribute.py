@@ -6,5 +6,5 @@ ExportSortAttribute: TypeAlias = Literal["LastUpdatedDateTime",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportSortAttribute) -> str:
+def _serialize_json(value: ExportSortAttribute) -> str:
     return value

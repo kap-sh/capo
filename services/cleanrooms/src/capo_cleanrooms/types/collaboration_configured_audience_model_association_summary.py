@@ -40,7 +40,7 @@ class CollaborationConfiguredAudienceModelAssociationSummary(TypedDict, closed=T
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> CollaborationConfiguredAudienceModelAssociationSummary:
     out: CollaborationConfiguredAudienceModelAssociationSummary = {}  # type: ignore[typeddict-item]
@@ -51,7 +51,7 @@ def deserialize_json(
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:

@@ -19,12 +19,12 @@ class CreateSubscriberNotificationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSubscriberNotificationRequest) -> dict:
+def _serialize_json(value: CreateSubscriberNotificationRequest) -> dict:
     out: dict = {}
     import capo_securitylake.types.notification_configuration
 
     out["configuration"] = (
-        capo_securitylake.types.notification_configuration.serialize_json(
+        capo_securitylake.types.notification_configuration._serialize_json(
             value["configuration"]
         )
     )

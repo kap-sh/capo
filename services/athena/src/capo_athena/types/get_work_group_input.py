@@ -14,6 +14,6 @@ class GetWorkGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkGroupInput) -> dict:
+def _serialize_json(value: GetWorkGroupInput) -> dict:
     out: dict = {}
     return out

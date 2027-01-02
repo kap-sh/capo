@@ -16,7 +16,7 @@ class AdvancedDataProtectionMetrics(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: AdvancedDataProtectionMetrics, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -25,7 +25,7 @@ def serialize_xml(
     )
 
 
-def deserialize_xml(el: Element) -> AdvancedDataProtectionMetrics:
+def _deserialize_xml(el: Element) -> AdvancedDataProtectionMetrics:
     out: AdvancedDataProtectionMetrics = {}  # type: ignore[typeddict-item]
     child_is_enabled = el.find("IsEnabled")
     if child_is_enabled is not None:

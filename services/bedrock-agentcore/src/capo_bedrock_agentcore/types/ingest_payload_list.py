@@ -11,21 +11,21 @@ IngestPayloadList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestPayloadList) -> list:
+def _serialize_json(value: IngestPayloadList) -> list:
     import capo_bedrock_agentcore.types.ingest_payload_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore.types.ingest_payload_type.serialize_json(item)
+            capo_bedrock_agentcore.types.ingest_payload_type._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: IngestPayloadList) -> list[Any]:
+def _redact_sensitive(value: IngestPayloadList) -> list[Any]:
     import capo_bedrock_agentcore.types.ingest_payload_type
 
     return [
-        capo_bedrock_agentcore.types.ingest_payload_type.redact_sensitive(item)
+        capo_bedrock_agentcore.types.ingest_payload_type._redact_sensitive(item)
         for item in value
     ]

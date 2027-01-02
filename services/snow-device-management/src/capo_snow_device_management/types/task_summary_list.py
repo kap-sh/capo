@@ -11,7 +11,7 @@ TaskSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TaskSummaryList:
+def _deserialize_json(data: list) -> TaskSummaryList:
     import capo_snow_device_management.types.task_summary
 
     out: TaskSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TaskSummaryList:
         if item is None:
             continue
         out.append(
-            capo_snow_device_management.types.task_summary.deserialize_json(item)
+            capo_snow_device_management.types.task_summary._deserialize_json(item)
         )
     return out

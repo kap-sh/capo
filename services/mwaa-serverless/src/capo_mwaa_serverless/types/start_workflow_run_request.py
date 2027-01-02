@@ -25,7 +25,7 @@ class StartWorkflowRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartWorkflowRunRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartWorkflowRunRequest) -> dict:
     out: dict = {}
     out["WorkflowArn"] = value["workflow_arn"]
     if "client_token" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_0(value: StartWorkflowRunRequest) -> dict:
         import capo_mwaa_serverless.types.object_map
 
         out["OverrideParameters"] = (
-            capo_mwaa_serverless.types.object_map.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.object_map._serialize_aws_json_1_0(
                 value["override_parameters"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: StartWorkflowRunRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartWorkflowRunRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartWorkflowRunRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "override_parameters" in value:
         out["override_parameters"] = "*** Sensitive Data Redacted ***"

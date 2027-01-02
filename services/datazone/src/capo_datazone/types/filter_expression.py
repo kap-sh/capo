@@ -16,23 +16,23 @@ class FilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterExpression) -> dict:
+def _serialize_json(value: FilterExpression) -> dict:
     out: dict = {}
     import capo_datazone.types.filter_expression_type
 
-    out["type"] = capo_datazone.types.filter_expression_type.serialize_json(
+    out["type"] = capo_datazone.types.filter_expression_type._serialize_json(
         value["type"]
     )
     out["expression"] = value["expression"]
     return out
 
 
-def deserialize_json(data: dict) -> FilterExpression:
+def _deserialize_json(data: dict) -> FilterExpression:
     out: FilterExpression = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_datazone.types.filter_expression_type
 
-        out["type"] = capo_datazone.types.filter_expression_type.deserialize_json(
+        out["type"] = capo_datazone.types.filter_expression_type._deserialize_json(
             data["type"]
         )
     else:

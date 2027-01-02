@@ -40,7 +40,7 @@ VirtualNodeConnectionPool: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualNodeConnectionPool) -> dict:
+def _serialize_json(value: VirtualNodeConnectionPool) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"VirtualNodeConnectionPool: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: VirtualNodeConnectionPool) -> dict:
         import capo_app_mesh.types.virtual_node_tcp_connection_pool
 
         return {
-            "tcp": capo_app_mesh.types.virtual_node_tcp_connection_pool.serialize_json(
+            "tcp": capo_app_mesh.types.virtual_node_tcp_connection_pool._serialize_json(
                 value["tcp"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: VirtualNodeConnectionPool) -> dict:
         import capo_app_mesh.types.virtual_node_http_connection_pool
 
         return {
-            "http": capo_app_mesh.types.virtual_node_http_connection_pool.serialize_json(
+            "http": capo_app_mesh.types.virtual_node_http_connection_pool._serialize_json(
                 value["http"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: VirtualNodeConnectionPool) -> dict:
         import capo_app_mesh.types.virtual_node_http2_connection_pool
 
         return {
-            "http2": capo_app_mesh.types.virtual_node_http2_connection_pool.serialize_json(
+            "http2": capo_app_mesh.types.virtual_node_http2_connection_pool._serialize_json(
                 value["http2"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: VirtualNodeConnectionPool) -> dict:
         import capo_app_mesh.types.virtual_node_grpc_connection_pool
 
         return {
-            "grpc": capo_app_mesh.types.virtual_node_grpc_connection_pool.serialize_json(
+            "grpc": capo_app_mesh.types.virtual_node_grpc_connection_pool._serialize_json(
                 value["grpc"]
             )
         }
@@ -81,12 +81,12 @@ def serialize_json(value: VirtualNodeConnectionPool) -> dict:
         raise SerializationError("VirtualNodeConnectionPool: no variant present")
 
 
-def deserialize_json(data: dict) -> VirtualNodeConnectionPool:
+def _deserialize_json(data: dict) -> VirtualNodeConnectionPool:
     if data.get("tcp") is not None:
         import capo_app_mesh.types.virtual_node_tcp_connection_pool
 
         return {
-            "tcp": capo_app_mesh.types.virtual_node_tcp_connection_pool.deserialize_json(
+            "tcp": capo_app_mesh.types.virtual_node_tcp_connection_pool._deserialize_json(
                 data["tcp"]
             )
         }
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> VirtualNodeConnectionPool:
         import capo_app_mesh.types.virtual_node_http_connection_pool
 
         return {
-            "http": capo_app_mesh.types.virtual_node_http_connection_pool.deserialize_json(
+            "http": capo_app_mesh.types.virtual_node_http_connection_pool._deserialize_json(
                 data["http"]
             )
         }
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> VirtualNodeConnectionPool:
         import capo_app_mesh.types.virtual_node_http2_connection_pool
 
         return {
-            "http2": capo_app_mesh.types.virtual_node_http2_connection_pool.deserialize_json(
+            "http2": capo_app_mesh.types.virtual_node_http2_connection_pool._deserialize_json(
                 data["http2"]
             )
         }
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> VirtualNodeConnectionPool:
         import capo_app_mesh.types.virtual_node_grpc_connection_pool
 
         return {
-            "grpc": capo_app_mesh.types.virtual_node_grpc_connection_pool.deserialize_json(
+            "grpc": capo_app_mesh.types.virtual_node_grpc_connection_pool._deserialize_json(
                 data["grpc"]
             )
         }

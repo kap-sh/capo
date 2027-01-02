@@ -11,7 +11,7 @@ ScopeSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScopeSummaryList:
+def _deserialize_json(data: list) -> ScopeSummaryList:
     import capo_network_security_manager.types.scope_summary
 
     out: ScopeSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ScopeSummaryList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.scope_summary.deserialize_json(item)
+            capo_network_security_manager.types.scope_summary._deserialize_json(item)
         )
     return out

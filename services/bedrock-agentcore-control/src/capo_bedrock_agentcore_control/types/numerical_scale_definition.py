@@ -13,7 +13,7 @@ class NumericalScaleDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumericalScaleDefinition) -> dict:
+def _serialize_json(value: NumericalScaleDefinition) -> dict:
     out: dict = {}
     out["definition"] = value["definition"]
     out["value"] = (
@@ -29,7 +29,7 @@ def serialize_json(value: NumericalScaleDefinition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NumericalScaleDefinition:
+def _deserialize_json(data: dict) -> NumericalScaleDefinition:
     out: NumericalScaleDefinition = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         out["definition"] = data["definition"]

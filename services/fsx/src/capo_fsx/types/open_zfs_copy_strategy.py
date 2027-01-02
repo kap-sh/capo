@@ -10,9 +10,9 @@ OpenZFSCopyStrategy: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSCopyStrategy) -> str:
+def _serialize_aws_json_1_1(value: OpenZFSCopyStrategy) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OpenZFSCopyStrategy:
+def _deserialize_aws_json_1_1(data: str) -> OpenZFSCopyStrategy:
     return cast(OpenZFSCopyStrategy, data)

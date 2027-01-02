@@ -11,7 +11,7 @@ ComponentTypeSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ComponentTypeSummaries:
+def _deserialize_json(data: list) -> ComponentTypeSummaries:
     import capo_iottwinmaker.types.component_type_summary
 
     out: ComponentTypeSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ComponentTypeSummaries:
         if item is None:
             continue
         out.append(
-            capo_iottwinmaker.types.component_type_summary.deserialize_json(item)
+            capo_iottwinmaker.types.component_type_summary._deserialize_json(item)
         )
     return out

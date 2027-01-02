@@ -9,14 +9,14 @@ class SourcePriority(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourcePriority) -> dict:
+def _serialize_json(value: SourcePriority) -> dict:
     out: dict = {}
     if "primary_source" in value:
         out["primarySource"] = value["primary_source"]
     return out
 
 
-def deserialize_json(data: dict) -> SourcePriority:
+def _deserialize_json(data: dict) -> SourcePriority:
     out: SourcePriority = {}  # type: ignore[typeddict-item]
     if data.get("primarySource") is not None:
         out["primary_source"] = data["primarySource"]

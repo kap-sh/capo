@@ -22,7 +22,7 @@ class FindingDetailsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingDetailsError:
+def _deserialize_json(data: dict) -> FindingDetailsError:
     out: FindingDetailsError = {}  # type: ignore[typeddict-item]
     if data.get("findingArn") is not None:
         out["finding_arn"] = data["findingArn"]

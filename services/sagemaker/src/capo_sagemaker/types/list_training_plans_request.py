@@ -37,7 +37,7 @@ class ListTrainingPlansRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTrainingPlansRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTrainingPlansRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: ListTrainingPlansRequest) -> dict:
     if "start_time_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["StartTimeAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["StartTimeAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["start_time_after"]
         )
     if "start_time_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["StartTimeBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["StartTimeBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["start_time_before"]
         )
     if "sort_by" in value:
         import capo_sagemaker.types.training_plan_sort_by
 
         out["SortBy"] = (
-            capo_sagemaker.types.training_plan_sort_by.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: ListTrainingPlansRequest) -> dict:
         import capo_sagemaker.types.training_plan_sort_order
 
         out["SortOrder"] = (
-            capo_sagemaker.types.training_plan_sort_order.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: ListTrainingPlansRequest) -> dict:
         import capo_sagemaker.types.training_plan_filters
 
         out["Filters"] = (
-            capo_sagemaker.types.training_plan_filters.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

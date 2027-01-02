@@ -24,7 +24,7 @@ class CreateVirtualEdgeNetworkGatewayRoutesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateVirtualEdgeNetworkGatewayRoutesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -42,6 +42,6 @@ def serialize_ec2_query(
     if "routes" in value:
         import capo_ec2.types.virtual_edge_network_gateway_route_request_list
 
-        capo_ec2.types.virtual_edge_network_gateway_route_request_list.serialize_ec2_query(
+        capo_ec2.types.virtual_edge_network_gateway_route_request_list._serialize_ec2_query(
             value["routes"], pairs, f"{key_prefix}Route"
         )

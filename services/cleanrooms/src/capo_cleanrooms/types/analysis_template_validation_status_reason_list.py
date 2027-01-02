@@ -11,7 +11,7 @@ AnalysisTemplateValidationStatusReasonList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalysisTemplateValidationStatusReasonList:
+def _deserialize_json(data: list) -> AnalysisTemplateValidationStatusReasonList:
     import capo_cleanrooms.types.analysis_template_validation_status_reason
 
     out: AnalysisTemplateValidationStatusReasonList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AnalysisTemplateValidationStatusReasonList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.analysis_template_validation_status_reason.deserialize_json(
+            capo_cleanrooms.types.analysis_template_validation_status_reason._deserialize_json(
                 item
             )
         )

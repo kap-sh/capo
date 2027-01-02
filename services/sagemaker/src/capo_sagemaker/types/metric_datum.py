@@ -27,13 +27,13 @@ class MetricDatum(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricDatum:
+def _deserialize_aws_json_1_1(data: dict) -> MetricDatum:
     out: MetricDatum = {}  # type: ignore[typeddict-item]
     if data.get("MetricName") is not None:
         import capo_sagemaker.types.auto_ml_metric_enum
 
         out["metric_name"] = (
-            capo_sagemaker.types.auto_ml_metric_enum.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_metric_enum._deserialize_aws_json_1_1(
                 data["MetricName"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricDatum:
         import capo_sagemaker.types.auto_ml_metric_extended_enum
 
         out["standard_metric_name"] = (
-            capo_sagemaker.types.auto_ml_metric_extended_enum.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_metric_extended_enum._deserialize_aws_json_1_1(
                 data["StandardMetricName"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricDatum:
     if data.get("Set") is not None:
         import capo_sagemaker.types.metric_set_source
 
-        out["set"] = capo_sagemaker.types.metric_set_source.deserialize_aws_json_1_1(
+        out["set"] = capo_sagemaker.types.metric_set_source._deserialize_aws_json_1_1(
             data["Set"]
         )
     return out

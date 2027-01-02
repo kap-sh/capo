@@ -46,7 +46,7 @@ class GetPropertyValueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPropertyValueRequest) -> dict:
+def _serialize_json(value: GetPropertyValueRequest) -> dict:
     out: dict = {}
     if "component_name" in value:
         out["componentName"] = value["component_name"]
@@ -59,7 +59,7 @@ def serialize_json(value: GetPropertyValueRequest) -> dict:
     import capo_iottwinmaker.types.selected_property_list
 
     out["selectedProperties"] = (
-        capo_iottwinmaker.types.selected_property_list.serialize_json(
+        capo_iottwinmaker.types.selected_property_list._serialize_json(
             value["selected_properties"]
         )
     )
@@ -73,7 +73,7 @@ def serialize_json(value: GetPropertyValueRequest) -> dict:
         import capo_iottwinmaker.types.tabular_conditions
 
         out["tabularConditions"] = (
-            capo_iottwinmaker.types.tabular_conditions.serialize_json(
+            capo_iottwinmaker.types.tabular_conditions._serialize_json(
                 value["tabular_conditions"]
             )
         )

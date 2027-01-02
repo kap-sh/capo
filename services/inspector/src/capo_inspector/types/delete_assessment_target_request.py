@@ -14,7 +14,7 @@ class DeleteAssessmentTargetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAssessmentTargetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAssessmentTargetRequest) -> dict:
     out: dict = {}
     out["assessmentTargetArn"] = value["assessment_target_arn"]
     return out

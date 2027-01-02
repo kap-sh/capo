@@ -16,7 +16,7 @@ class RebootBrokerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RebootBrokerResponse:
+def _deserialize_json(data: dict) -> RebootBrokerResponse:
     out: RebootBrokerResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]

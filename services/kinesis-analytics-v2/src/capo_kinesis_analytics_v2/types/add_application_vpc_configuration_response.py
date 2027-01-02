@@ -31,7 +31,7 @@ class AddApplicationVpcConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddApplicationVpcConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AddApplicationVpcConfigurationResponse:
     out: AddApplicationVpcConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationARN") is not None:
         out["application_arn"] = data["ApplicationARN"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> AddApplicationVpcConfigurationRespon
         import capo_kinesis_analytics_v2.types.vpc_configuration_description
 
         out["vpc_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.vpc_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.vpc_configuration_description._deserialize_aws_json_1_1(
                 data["VpcConfigurationDescription"]
             )
         )

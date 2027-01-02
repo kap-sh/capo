@@ -39,11 +39,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidWebACLId":
-            raise capo_cloudfront.errors.invalid_web_acl_id.InvalidWebACLId.from_xml(
+            raise capo_cloudfront.errors.invalid_web_acl_id.InvalidWebACLId._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,9 @@ def handle_response(
     out: capo_cloudfront.types.list_distributions_by_web_acl_id_result.ListDistributionsByWebACLIdResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_list"] = (
-            capo_cloudfront.types.distribution_list.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.distribution_list._deserialize_xml(
+                fromstring(payload)
+            )
         )
     return out
 
@@ -69,7 +71,9 @@ async def async_handle_response(
     out: capo_cloudfront.types.list_distributions_by_web_acl_id_result.ListDistributionsByWebACLIdResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["distribution_list"] = (
-            capo_cloudfront.types.distribution_list.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.distribution_list._deserialize_xml(
+                fromstring(payload)
+            )
         )
     return out
 

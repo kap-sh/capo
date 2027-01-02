@@ -14,12 +14,12 @@ class GuardrailChecksSensitiveInformationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksSensitiveInformationConfig) -> dict:
+def _serialize_json(value: GuardrailChecksSensitiveInformationConfig) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_config_list
 
     out["entities"] = (
-        capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_config_list.serialize_json(
+        capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_config_list._serialize_json(
             value["entities"]
         )
     )

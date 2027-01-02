@@ -28,7 +28,7 @@ class PutRawEventsResultEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutRawEventsResultEntry:
+def _deserialize_cbor(data: dict) -> PutRawEventsResultEntry:
     out: PutRawEventsResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("EventId") is not None:
         out["event_id"] = data["EventId"]
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> PutRawEventsResultEntry:
     if data.get("SuccessCode") is not None:
         import capo_eventbridgev2.types.success_code
 
-        out["success_code"] = capo_eventbridgev2.types.success_code.deserialize_cbor(
+        out["success_code"] = capo_eventbridgev2.types.success_code._deserialize_cbor(
             data["SuccessCode"]
         )
     if data.get("ErrorCode") is not None:

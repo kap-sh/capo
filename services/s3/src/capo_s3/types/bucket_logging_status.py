@@ -15,11 +15,11 @@ class BucketLoggingStatus(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: BucketLoggingStatus, parent: Element, tag: str) -> None:
+def _serialize_xml(value: BucketLoggingStatus, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "logging_enabled" in value:
         import capo_s3.types.logging_enabled
 
-        capo_s3.types.logging_enabled.serialize_xml(
+        capo_s3.types.logging_enabled._serialize_xml(
             value["logging_enabled"], el, "LoggingEnabled"
         )

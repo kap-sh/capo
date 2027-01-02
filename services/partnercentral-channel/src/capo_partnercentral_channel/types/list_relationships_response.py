@@ -19,13 +19,13 @@ class ListRelationshipsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRelationshipsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRelationshipsResponse:
     out: ListRelationshipsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_partnercentral_channel.types.relationship_summaries
 
         out["items"] = (
-            capo_partnercentral_channel.types.relationship_summaries.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.relationship_summaries._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

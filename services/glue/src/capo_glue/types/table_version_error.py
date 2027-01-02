@@ -20,7 +20,7 @@ class TableVersionError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TableVersionError:
+def _deserialize_aws_json_1_1(data: dict) -> TableVersionError:
     out: TableVersionError = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableVersionError:
     if data.get("ErrorDetail") is not None:
         import capo_glue.types.error_detail
 
-        out["error_detail"] = capo_glue.types.error_detail.deserialize_aws_json_1_1(
+        out["error_detail"] = capo_glue.types.error_detail._deserialize_aws_json_1_1(
             data["ErrorDetail"]
         )
     return out

@@ -14,12 +14,12 @@ class GetSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetSettingsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetSettingsOutput:
     out: GetSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Settings") is not None:
         import capo_coda.types.settings_detail
 
-        out["settings"] = capo_coda.types.settings_detail.deserialize_aws_json_1_0(
+        out["settings"] = capo_coda.types.settings_detail._deserialize_aws_json_1_0(
             data["Settings"]
         )
     return out

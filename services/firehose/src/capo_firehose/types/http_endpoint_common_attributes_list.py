@@ -11,20 +11,20 @@ HttpEndpointCommonAttributesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpEndpointCommonAttributesList) -> list:
+def _serialize_aws_json_1_1(value: HttpEndpointCommonAttributesList) -> list:
     import capo_firehose.types.http_endpoint_common_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_firehose.types.http_endpoint_common_attribute.serialize_aws_json_1_1(
+            capo_firehose.types.http_endpoint_common_attribute._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HttpEndpointCommonAttributesList:
+def _deserialize_aws_json_1_1(data: list) -> HttpEndpointCommonAttributesList:
     import capo_firehose.types.http_endpoint_common_attribute
 
     out: HttpEndpointCommonAttributesList = []
@@ -32,17 +32,17 @@ def deserialize_aws_json_1_1(data: list) -> HttpEndpointCommonAttributesList:
         if item is None:
             continue
         out.append(
-            capo_firehose.types.http_endpoint_common_attribute.deserialize_aws_json_1_1(
+            capo_firehose.types.http_endpoint_common_attribute._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: HttpEndpointCommonAttributesList) -> list[Any]:
+def _redact_sensitive(value: HttpEndpointCommonAttributesList) -> list[Any]:
     import capo_firehose.types.http_endpoint_common_attribute
 
     return [
-        capo_firehose.types.http_endpoint_common_attribute.redact_sensitive(item)
+        capo_firehose.types.http_endpoint_common_attribute._redact_sensitive(item)
         for item in value
     ]

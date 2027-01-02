@@ -6,9 +6,9 @@ AICapacityReservationPreference: TypeAlias = Literal["capacity-reservations-only
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AICapacityReservationPreference) -> str:
+def _serialize_aws_json_1_1(value: AICapacityReservationPreference) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AICapacityReservationPreference:
+def _deserialize_aws_json_1_1(data: str) -> AICapacityReservationPreference:
     return cast(AICapacityReservationPreference, data)

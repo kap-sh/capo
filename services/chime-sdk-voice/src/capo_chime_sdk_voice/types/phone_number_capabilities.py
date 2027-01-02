@@ -36,7 +36,7 @@ class PhoneNumberCapabilities(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PhoneNumberCapabilities:
+def _deserialize_json(data: dict) -> PhoneNumberCapabilities:
     out: PhoneNumberCapabilities = {}  # type: ignore[typeddict-item]
     if data.get("InboundCall") is not None:
         out["inbound_call"] = data["InboundCall"]

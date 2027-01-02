@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceFault":
-            raise capo_oam.errors.internal_service_fault.InternalServiceFault.from_json(
+            raise capo_oam.errors.internal_service_fault.InternalServiceFault._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_oam.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_oam.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_oam.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_oam.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_oam.types.list_links_output.ListLinksOutput:
     out: capo_oam.types.list_links_output.ListLinksOutput = (
-        capo_oam.types.list_links_output.deserialize_json(
+        capo_oam.types.list_links_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_oam.types.list_links_output.ListLinksOutput:
     out: capo_oam.types.list_links_output.ListLinksOutput = (
-        capo_oam.types.list_links_output.deserialize_json(
+        capo_oam.types.list_links_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -113,7 +113,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_oam.types.list_links_input.serialize_json(input_), allow_nan=False
+        capo_oam.types.list_links_input._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

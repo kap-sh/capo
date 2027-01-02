@@ -19,7 +19,7 @@ class AlexaForBusinessMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlexaForBusinessMetadata) -> dict:
+def _serialize_json(value: AlexaForBusinessMetadata) -> dict:
     out: dict = {}
     if "is_alexa_for_business_enabled" in value:
         out["IsAlexaForBusinessEnabled"] = value["is_alexa_for_business_enabled"]
@@ -28,7 +28,7 @@ def serialize_json(value: AlexaForBusinessMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AlexaForBusinessMetadata:
+def _deserialize_json(data: dict) -> AlexaForBusinessMetadata:
     out: AlexaForBusinessMetadata = {}  # type: ignore[typeddict-item]
     if data.get("IsAlexaForBusinessEnabled") is not None:
         out["is_alexa_for_business_enabled"] = data["IsAlexaForBusinessEnabled"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> AlexaForBusinessMetadata:
     return out
 
 
-def redact_sensitive(value: AlexaForBusinessMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: AlexaForBusinessMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alexa_for_business_room_arn" in value:
         out["alexa_for_business_room_arn"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class GetGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGroupInput) -> dict:
+def _serialize_json(value: GetGroupInput) -> dict:
     out: dict = {}
     if "group_name" in value:
         out["GroupName"] = value["group_name"]

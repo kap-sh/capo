@@ -14,7 +14,7 @@ class InputPredefinedAttributeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputPredefinedAttributeConfiguration) -> dict:
+def _serialize_json(value: InputPredefinedAttributeConfiguration) -> dict:
     out: dict = {}
     out["EnableValueValidationOnAssociation"] = value.get(
         "enable_value_validation_on_association", False

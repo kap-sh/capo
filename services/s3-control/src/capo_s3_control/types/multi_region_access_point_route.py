@@ -24,7 +24,7 @@ class MultiRegionAccessPointRoute(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: MultiRegionAccessPointRoute, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -35,7 +35,7 @@ def serialize_xml(
     SubElement(el, "TrafficDialPercentage").text = str(value["traffic_dial_percentage"])
 
 
-def deserialize_xml(el: Element) -> MultiRegionAccessPointRoute:
+def _deserialize_xml(el: Element) -> MultiRegionAccessPointRoute:
     out: MultiRegionAccessPointRoute = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:

@@ -10,9 +10,9 @@ ArgoCdRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArgoCdRole) -> str:
+def _serialize_json(value: ArgoCdRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ArgoCdRole:
+def _deserialize_json(data: str) -> ArgoCdRole:
     return cast(ArgoCdRole, data)

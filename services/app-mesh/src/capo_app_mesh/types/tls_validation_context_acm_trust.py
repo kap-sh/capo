@@ -16,25 +16,25 @@ class TlsValidationContextAcmTrust(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsValidationContextAcmTrust) -> dict:
+def _serialize_json(value: TlsValidationContextAcmTrust) -> dict:
     out: dict = {}
     import capo_app_mesh.types.certificate_authority_arns
 
     out["certificateAuthorityArns"] = (
-        capo_app_mesh.types.certificate_authority_arns.serialize_json(
+        capo_app_mesh.types.certificate_authority_arns._serialize_json(
             value["certificate_authority_arns"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TlsValidationContextAcmTrust:
+def _deserialize_json(data: dict) -> TlsValidationContextAcmTrust:
     out: TlsValidationContextAcmTrust = {}  # type: ignore[typeddict-item]
     if data.get("certificateAuthorityArns") is not None:
         import capo_app_mesh.types.certificate_authority_arns
 
         out["certificate_authority_arns"] = (
-            capo_app_mesh.types.certificate_authority_arns.deserialize_json(
+            capo_app_mesh.types.certificate_authority_arns._deserialize_json(
                 data["certificateAuthorityArns"]
             )
         )

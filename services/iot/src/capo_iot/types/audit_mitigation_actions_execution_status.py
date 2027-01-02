@@ -13,9 +13,9 @@ AuditMitigationActionsExecutionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditMitigationActionsExecutionStatus) -> str:
+def _serialize_json(value: AuditMitigationActionsExecutionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AuditMitigationActionsExecutionStatus:
+def _deserialize_json(data: str) -> AuditMitigationActionsExecutionStatus:
     return cast(AuditMitigationActionsExecutionStatus, data)

@@ -9,9 +9,9 @@ GraphQLApiIntrospectionConfig: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraphQLApiIntrospectionConfig) -> str:
+def _serialize_json(value: GraphQLApiIntrospectionConfig) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GraphQLApiIntrospectionConfig:
+def _deserialize_json(data: str) -> GraphQLApiIntrospectionConfig:
     return cast(GraphQLApiIntrospectionConfig, data)

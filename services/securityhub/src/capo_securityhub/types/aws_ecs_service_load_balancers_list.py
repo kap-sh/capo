@@ -11,20 +11,20 @@ AwsEcsServiceLoadBalancersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServiceLoadBalancersList) -> list:
+def _serialize_json(value: AwsEcsServiceLoadBalancersList) -> list:
     import capo_securityhub.types.aws_ecs_service_load_balancers_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_service_load_balancers_details.serialize_json(
+            capo_securityhub.types.aws_ecs_service_load_balancers_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsServiceLoadBalancersList:
+def _deserialize_json(data: list) -> AwsEcsServiceLoadBalancersList:
     import capo_securityhub.types.aws_ecs_service_load_balancers_details
 
     out: AwsEcsServiceLoadBalancersList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEcsServiceLoadBalancersList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_service_load_balancers_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_service_load_balancers_details._deserialize_json(
                 item
             )
         )

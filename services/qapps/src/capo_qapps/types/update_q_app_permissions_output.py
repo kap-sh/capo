@@ -20,7 +20,7 @@ class UpdateQAppPermissionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateQAppPermissionsOutput:
+def _deserialize_json(data: dict) -> UpdateQAppPermissionsOutput:
     out: UpdateQAppPermissionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> UpdateQAppPermissionsOutput:
     if data.get("permissions") is not None:
         import capo_qapps.types.permissions_output_list
 
-        out["permissions"] = capo_qapps.types.permissions_output_list.deserialize_json(
+        out["permissions"] = capo_qapps.types.permissions_output_list._deserialize_json(
             data["permissions"]
         )
     return out

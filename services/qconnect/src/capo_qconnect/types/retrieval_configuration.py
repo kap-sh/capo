@@ -26,18 +26,18 @@ class RetrievalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalConfiguration) -> dict:
+def _serialize_json(value: RetrievalConfiguration) -> dict:
     out: dict = {}
     import capo_qconnect.types.knowledge_source
 
-    out["knowledgeSource"] = capo_qconnect.types.knowledge_source.serialize_json(
+    out["knowledgeSource"] = capo_qconnect.types.knowledge_source._serialize_json(
         value["knowledge_source"]
     )
     if "filter" in value:
         import capo_qconnect.types.retrieval_filter_configuration
 
         out["filter"] = (
-            capo_qconnect.types.retrieval_filter_configuration.serialize_json(
+            capo_qconnect.types.retrieval_filter_configuration._serialize_json(
                 value["filter"]
             )
         )
@@ -50,13 +50,13 @@ def serialize_json(value: RetrievalConfiguration) -> dict:
     return out
 
 
-def redact_sensitive(value: RetrievalConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RetrievalConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:
         import capo_qconnect.types.retrieval_filter_configuration
 
         out["filter"] = (
-            capo_qconnect.types.retrieval_filter_configuration.redact_sensitive(
+            capo_qconnect.types.retrieval_filter_configuration._redact_sensitive(
                 value["filter"]
             )
         )

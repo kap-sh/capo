@@ -41,14 +41,14 @@ class VpcPeeringConnection(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcPeeringConnection:
+def _deserialize_ec2_query(el: Element) -> VpcPeeringConnection:
     out: VpcPeeringConnection = {}  # type: ignore[typeddict-item]
     child_accepter_vpc_info = el.find("accepterVpcInfo")
     if child_accepter_vpc_info is not None:
         import capo_ec2.types.vpc_peering_connection_vpc_info
 
         out["accepter_vpc_info"] = (
-            capo_ec2.types.vpc_peering_connection_vpc_info.deserialize_ec2_query(
+            capo_ec2.types.vpc_peering_connection_vpc_info._deserialize_ec2_query(
                 child_accepter_vpc_info
             )
         )
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnection:
     if child_expiration_time is not None:
         import capo_ec2.types.date_time
 
-        out["expiration_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["expiration_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_expiration_time
         )
     child_requester_vpc_info = el.find("requesterVpcInfo")
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnection:
         import capo_ec2.types.vpc_peering_connection_vpc_info
 
         out["requester_vpc_info"] = (
-            capo_ec2.types.vpc_peering_connection_vpc_info.deserialize_ec2_query(
+            capo_ec2.types.vpc_peering_connection_vpc_info._deserialize_ec2_query(
                 child_requester_vpc_info
             )
         )
@@ -73,7 +73,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnection:
         import capo_ec2.types.vpc_peering_connection_state_reason
 
         out["status"] = (
-            capo_ec2.types.vpc_peering_connection_state_reason.deserialize_ec2_query(
+            capo_ec2.types.vpc_peering_connection_state_reason._deserialize_ec2_query(
                 child_status
             )
         )
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnection:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_vpc_peering_connection_id = el.find("vpcPeeringConnectionId")
     if child_vpc_peering_connection_id is not None:
         out["vpc_peering_connection_id"] = str(
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> VpcPeeringConnection:
         import capo_ec2.types.multipath_resilience_status
 
         out["multipath_resilience_status"] = (
-            capo_ec2.types.multipath_resilience_status.deserialize_ec2_query(
+            capo_ec2.types.multipath_resilience_status._deserialize_ec2_query(
                 child_multipath_resilience_status
             )
         )

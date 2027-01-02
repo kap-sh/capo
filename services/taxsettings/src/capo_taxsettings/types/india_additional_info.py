@@ -14,7 +14,7 @@ class IndiaAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IndiaAdditionalInfo:
+def _deserialize_json(data: dict) -> IndiaAdditionalInfo:
     out: IndiaAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("pan") is not None:
         out["pan"] = data["pan"]

@@ -42,7 +42,7 @@ TableReference: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableReference) -> dict:
+def _serialize_json(value: TableReference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TableReference: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: TableReference) -> dict:
         import capo_cleanrooms.types.glue_table_reference
 
         return {
-            "glue": capo_cleanrooms.types.glue_table_reference.serialize_json(
+            "glue": capo_cleanrooms.types.glue_table_reference._serialize_json(
                 value["glue"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: TableReference) -> dict:
         import capo_cleanrooms.types.snowflake_table_reference
 
         return {
-            "snowflake": capo_cleanrooms.types.snowflake_table_reference.serialize_json(
+            "snowflake": capo_cleanrooms.types.snowflake_table_reference._serialize_json(
                 value["snowflake"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: TableReference) -> dict:
         import capo_cleanrooms.types.athena_table_reference
 
         return {
-            "athena": capo_cleanrooms.types.athena_table_reference.serialize_json(
+            "athena": capo_cleanrooms.types.athena_table_reference._serialize_json(
                 value["athena"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: TableReference) -> dict:
         import capo_cleanrooms.types.databricks_table_reference
 
         return {
-            "databricks": capo_cleanrooms.types.databricks_table_reference.serialize_json(
+            "databricks": capo_cleanrooms.types.databricks_table_reference._serialize_json(
                 value["databricks"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_json(value: TableReference) -> dict:
         raise SerializationError("TableReference: no variant present")
 
 
-def deserialize_json(data: dict) -> TableReference:
+def _deserialize_json(data: dict) -> TableReference:
     if data.get("glue") is not None:
         import capo_cleanrooms.types.glue_table_reference
 
         return {
-            "glue": capo_cleanrooms.types.glue_table_reference.deserialize_json(
+            "glue": capo_cleanrooms.types.glue_table_reference._deserialize_json(
                 data["glue"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> TableReference:
         import capo_cleanrooms.types.snowflake_table_reference
 
         return {
-            "snowflake": capo_cleanrooms.types.snowflake_table_reference.deserialize_json(
+            "snowflake": capo_cleanrooms.types.snowflake_table_reference._deserialize_json(
                 data["snowflake"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> TableReference:
         import capo_cleanrooms.types.athena_table_reference
 
         return {
-            "athena": capo_cleanrooms.types.athena_table_reference.deserialize_json(
+            "athena": capo_cleanrooms.types.athena_table_reference._deserialize_json(
                 data["athena"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> TableReference:
         import capo_cleanrooms.types.databricks_table_reference
 
         return {
-            "databricks": capo_cleanrooms.types.databricks_table_reference.deserialize_json(
+            "databricks": capo_cleanrooms.types.databricks_table_reference._deserialize_json(
                 data["databricks"]
             )
         }

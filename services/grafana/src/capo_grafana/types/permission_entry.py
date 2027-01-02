@@ -19,12 +19,12 @@ class PermissionEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PermissionEntry:
+def _deserialize_json(data: dict) -> PermissionEntry:
     out: PermissionEntry = {}  # type: ignore[typeddict-item]
     if data.get("user") is not None:
         import capo_grafana.types.user
 
-        out["user"] = capo_grafana.types.user.deserialize_json(data["user"])
+        out["user"] = capo_grafana.types.user._deserialize_json(data["user"])
     else:
         raise DeserializationError("PermissionEntry.user required")
     if data.get("role") is not None:

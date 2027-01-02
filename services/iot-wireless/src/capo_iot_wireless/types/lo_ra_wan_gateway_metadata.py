@@ -19,7 +19,7 @@ class LoRaWANGatewayMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoRaWANGatewayMetadata:
+def _deserialize_json(data: dict) -> LoRaWANGatewayMetadata:
     out: LoRaWANGatewayMetadata = {}  # type: ignore[typeddict-item]
     if data.get("GatewayEui") is not None:
         out["gateway_eui"] = data["GatewayEui"]

@@ -9,9 +9,9 @@ ContactMetricName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactMetricName) -> str:
+def _serialize_json(value: ContactMetricName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContactMetricName:
+def _deserialize_json(data: str) -> ContactMetricName:
     return cast(ContactMetricName, data)

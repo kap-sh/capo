@@ -29,7 +29,7 @@ class DevicePool(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DevicePool:
+def _deserialize_aws_json_1_1(data: dict) -> DevicePool:
     out: DevicePool = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -40,13 +40,13 @@ def deserialize_aws_json_1_1(data: dict) -> DevicePool:
     if data.get("type") is not None:
         import capo_device_farm.types.device_pool_type
 
-        out["type"] = capo_device_farm.types.device_pool_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.device_pool_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("rules") is not None:
         import capo_device_farm.types.rules
 
-        out["rules"] = capo_device_farm.types.rules.deserialize_aws_json_1_1(
+        out["rules"] = capo_device_farm.types.rules._deserialize_aws_json_1_1(
             data["rules"]
         )
     if data.get("maxDevices") is not None:

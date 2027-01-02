@@ -10,5 +10,5 @@ ApplianceOperationModeForUpdate: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplianceOperationModeForUpdate) -> str:
+def _serialize_json(value: ApplianceOperationModeForUpdate) -> str:
     return value

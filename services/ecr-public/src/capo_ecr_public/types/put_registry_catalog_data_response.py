@@ -18,13 +18,13 @@ class PutRegistryCatalogDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutRegistryCatalogDataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutRegistryCatalogDataResponse:
     out: PutRegistryCatalogDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryCatalogData") is not None:
         import capo_ecr_public.types.registry_catalog_data
 
         out["registry_catalog_data"] = (
-            capo_ecr_public.types.registry_catalog_data.deserialize_aws_json_1_1(
+            capo_ecr_public.types.registry_catalog_data._deserialize_aws_json_1_1(
                 data["registryCatalogData"]
             )
         )

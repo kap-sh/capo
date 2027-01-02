@@ -60,7 +60,7 @@ class CreateBrowserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBrowserRequest) -> dict:
+def _serialize_json(value: CreateBrowserRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
     import capo_bedrock_agentcore_control.types.browser_network_configuration
 
     out["networkConfiguration"] = (
-        capo_bedrock_agentcore_control.types.browser_network_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.browser_network_configuration._serialize_json(
             value["network_configuration"]
         )
     )
@@ -78,7 +78,7 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
         import capo_bedrock_agentcore_control.types.recording_config
 
         out["recording"] = (
-            capo_bedrock_agentcore_control.types.recording_config.serialize_json(
+            capo_bedrock_agentcore_control.types.recording_config._serialize_json(
                 value["recording"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
         import capo_bedrock_agentcore_control.types.browser_signing_config_input
 
         out["browserSigning"] = (
-            capo_bedrock_agentcore_control.types.browser_signing_config_input.serialize_json(
+            capo_bedrock_agentcore_control.types.browser_signing_config_input._serialize_json(
                 value["browser_signing"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
         import capo_bedrock_agentcore_control.types.browser_enterprise_policies
 
         out["enterprisePolicies"] = (
-            capo_bedrock_agentcore_control.types.browser_enterprise_policies.serialize_json(
+            capo_bedrock_agentcore_control.types.browser_enterprise_policies._serialize_json(
                 value["enterprise_policies"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
         import capo_bedrock_agentcore_control.types.certificates
 
         out["certificates"] = (
-            capo_bedrock_agentcore_control.types.certificates.serialize_json(
+            capo_bedrock_agentcore_control.types.certificates._serialize_json(
                 value["certificates"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
         import capo_bedrock_agentcore_control.types.tools_file_system_configurations
 
         out["filesystemConfigurations"] = (
-            capo_bedrock_agentcore_control.types.tools_file_system_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.tools_file_system_configurations._serialize_json(
                 value["filesystem_configurations"]
             )
         )
@@ -119,13 +119,13 @@ def serialize_json(value: CreateBrowserRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agentcore_control.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore_control.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore_control.types.tags_map._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(value: CreateBrowserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBrowserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

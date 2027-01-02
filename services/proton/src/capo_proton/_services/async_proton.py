@@ -469,7 +469,7 @@ class AsyncProtonClient:
         )
         self.template_sync_config_resource = AsyncTemplateSyncConfigResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncProtonClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -548,12 +548,12 @@ class AsyncProtonClient:
             import capo_proton.types.cancel_component_deployment_output
 
             return (
-                capo_proton.types.cancel_component_deployment_output.redact_sensitive(
+                capo_proton.types.cancel_component_deployment_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelComponentDeployment", redact_output=_redact_output),
         )
@@ -610,13 +610,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.cancel_environment_deployment_output
 
-            return (
-                capo_proton.types.cancel_environment_deployment_output.redact_sensitive(
-                    output
-                )
+            return capo_proton.types.cancel_environment_deployment_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelEnvironmentDeployment", redact_output=_redact_output
@@ -677,11 +675,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.cancel_service_instance_deployment_output
 
-            return capo_proton.types.cancel_service_instance_deployment_output.redact_sensitive(
+            return capo_proton.types.cancel_service_instance_deployment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelServiceInstanceDeployment", redact_output=_redact_output
@@ -741,11 +739,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.cancel_service_pipeline_deployment_output
 
-            return capo_proton.types.cancel_service_pipeline_deployment_output.redact_sensitive(
+            return capo_proton.types.cancel_service_pipeline_deployment_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CancelServicePipelineDeployment", redact_output=_redact_output
@@ -804,7 +802,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositorySyncStatus")
         )
         input_: capo_proton.types.get_repository_sync_status_input.GetRepositorySyncStatusInput = {
@@ -850,7 +848,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcesSummary")
         )
         input_: capo_proton.types.get_resources_summary_input.GetResourcesSummaryInput = {}
@@ -900,7 +898,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceInstanceSyncStatus")
         )
         input_: capo_proton.types.get_service_instance_sync_status_input.GetServiceInstanceSyncStatusInput = {
@@ -957,7 +955,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplateSyncStatus")
         )
         input_: capo_proton.types.get_template_sync_status_input.GetTemplateSyncStatusInput = {
@@ -1016,7 +1014,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositorySyncDefinitions")
         )
         input_: capo_proton.types.list_repository_sync_definitions_input.ListRepositorySyncDefinitionsInput = {
@@ -1104,7 +1102,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_proton.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1203,11 +1201,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.notify_resource_deployment_status_change_input
 
-            return capo_proton.types.notify_resource_deployment_status_change_input.redact_sensitive(
+            return capo_proton.types.notify_resource_deployment_status_change_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "NotifyResourceDeploymentStatusChange", redact_input=_redact_input
@@ -1271,7 +1269,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_proton.types.tag_resource_input.TagResourceInput = {
@@ -1325,7 +1323,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_proton.types.untag_resource_input.UntagResourceInput = {
@@ -1370,7 +1368,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSettings")
         )
         input_: capo_proton.types.get_account_settings_input.GetAccountSettingsInput = {}
@@ -1430,7 +1428,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountSettings")
         )
         input_: capo_proton.types.update_account_settings_input.UpdateAccountSettingsInput = {}
@@ -1501,11 +1499,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_component_outputs_output
 
-            return capo_proton.types.list_component_outputs_output.redact_sensitive(
+            return capo_proton.types.list_component_outputs_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListComponentOutputs", redact_output=_redact_output),
         )
@@ -1590,7 +1588,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponentProvisionedResources")
         )
         input_: capo_proton.types.list_component_provisioned_resources_input.ListComponentProvisionedResourcesInput = {
@@ -1695,16 +1693,16 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_component_input
 
-            return capo_proton.types.create_component_input.redact_sensitive(input_)
+            return capo_proton.types.create_component_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_component_output.CreateComponentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_component_output
 
-            return capo_proton.types.create_component_output.redact_sensitive(output)
+            return capo_proton.types.create_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateComponent",
@@ -1781,9 +1779,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_component_output
 
-            return capo_proton.types.get_component_output.redact_sensitive(output)
+            return capo_proton.types.get_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetComponent", redact_output=_redact_output),
         )
@@ -1967,16 +1965,16 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_component_input
 
-            return capo_proton.types.update_component_input.redact_sensitive(input_)
+            return capo_proton.types.update_component_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_component_output.UpdateComponentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_component_output
 
-            return capo_proton.types.update_component_output.redact_sensitive(output)
+            return capo_proton.types.update_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateComponent",
@@ -2051,9 +2049,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_component_output
 
-            return capo_proton.types.delete_component_output.redact_sensitive(output)
+            return capo_proton.types.delete_component_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteComponent", redact_output=_redact_output),
         )
@@ -2122,9 +2120,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_components_output
 
-            return capo_proton.types.list_components_output.redact_sensitive(output)
+            return capo_proton.types.list_components_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListComponents", redact_output=_redact_output),
         )
@@ -2234,9 +2232,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_deployment_output
 
-            return capo_proton.types.get_deployment_output.redact_sensitive(output)
+            return capo_proton.types.get_deployment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDeployment", redact_output=_redact_output),
         )
@@ -2298,9 +2296,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_deployment_output
 
-            return capo_proton.types.delete_deployment_output.redact_sensitive(output)
+            return capo_proton.types.delete_deployment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDeployment", redact_output=_redact_output),
         )
@@ -2367,7 +2365,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeployments")
         )
         input_: capo_proton.types.list_deployments_input.ListDeploymentsInput = {}
@@ -2476,7 +2474,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironmentAccountConnection")
         )
         input_: capo_proton.types.create_environment_account_connection_input.CreateEnvironmentAccountConnectionInput = {
@@ -2538,7 +2536,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnvironmentAccountConnection")
         )
         input_: capo_proton.types.get_environment_account_connection_input.GetEnvironmentAccountConnectionInput = {
@@ -2595,7 +2593,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironmentAccountConnection")
         )
         input_: capo_proton.types.update_environment_account_connection_input.UpdateEnvironmentAccountConnectionInput = {
@@ -2652,7 +2650,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentAccountConnection")
         )
         input_: capo_proton.types.delete_environment_account_connection_input.DeleteEnvironmentAccountConnectionInput = {
@@ -2715,7 +2713,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentAccountConnections")
         )
         input_: capo_proton.types.list_environment_account_connections_input.ListEnvironmentAccountConnectionsInput = {
@@ -2808,7 +2806,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptEnvironmentAccountConnection")
         )
         input_: capo_proton.types.accept_environment_account_connection_input.AcceptEnvironmentAccountConnectionInput = {
@@ -2859,7 +2857,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectEnvironmentAccountConnection")
         )
         input_: capo_proton.types.reject_environment_account_connection_input.RejectEnvironmentAccountConnectionInput = {
@@ -2922,11 +2920,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_outputs_output
 
-            return capo_proton.types.list_environment_outputs_output.redact_sensitive(
+            return capo_proton.types.list_environment_outputs_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentOutputs", redact_output=_redact_output),
         )
@@ -3011,7 +3009,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentProvisionedResources")
         )
         input_: capo_proton.types.list_environment_provisioned_resources_input.ListEnvironmentProvisionedResourcesInput = {
@@ -3122,16 +3120,16 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_input
 
-            return capo_proton.types.create_environment_input.redact_sensitive(input_)
+            return capo_proton.types.create_environment_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_environment_output.CreateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_output
 
-            return capo_proton.types.create_environment_output.redact_sensitive(output)
+            return capo_proton.types.create_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironment",
@@ -3212,9 +3210,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_output
 
-            return capo_proton.types.get_environment_output.redact_sensitive(output)
+            return capo_proton.types.get_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -3355,16 +3353,16 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_input
 
-            return capo_proton.types.update_environment_input.redact_sensitive(input_)
+            return capo_proton.types.update_environment_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_environment_output.UpdateEnvironmentOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_output
 
-            return capo_proton.types.update_environment_output.redact_sensitive(output)
+            return capo_proton.types.update_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironment",
@@ -3446,9 +3444,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_environment_output
 
-            return capo_proton.types.delete_environment_output.redact_sensitive(output)
+            return capo_proton.types.delete_environment_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironment", redact_output=_redact_output),
         )
@@ -3512,9 +3510,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environments_output
 
-            return capo_proton.types.list_environments_output.redact_sensitive(output)
+            return capo_proton.types.list_environments_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironments", redact_output=_redact_output),
         )
@@ -3613,8 +3611,10 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_input
 
-            return capo_proton.types.create_environment_template_input.redact_sensitive(
-                input_
+            return (
+                capo_proton.types.create_environment_template_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -3623,12 +3623,12 @@ class AsyncProtonClient:
             import capo_proton.types.create_environment_template_output
 
             return (
-                capo_proton.types.create_environment_template_output.redact_sensitive(
+                capo_proton.types.create_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentTemplate",
@@ -3700,11 +3700,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_template_output
 
-            return capo_proton.types.get_environment_template_output.redact_sensitive(
+            return capo_proton.types.get_environment_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironmentTemplate", redact_output=_redact_output),
         )
@@ -3765,8 +3765,10 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_input
 
-            return capo_proton.types.update_environment_template_input.redact_sensitive(
-                input_
+            return (
+                capo_proton.types.update_environment_template_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -3775,12 +3777,12 @@ class AsyncProtonClient:
             import capo_proton.types.update_environment_template_output
 
             return (
-                capo_proton.types.update_environment_template_output.redact_sensitive(
+                capo_proton.types.update_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentTemplate",
@@ -3846,12 +3848,12 @@ class AsyncProtonClient:
             import capo_proton.types.delete_environment_template_output
 
             return (
-                capo_proton.types.delete_environment_template_output.redact_sensitive(
+                capo_proton.types.delete_environment_template_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteEnvironmentTemplate", redact_output=_redact_output),
         )
@@ -3910,11 +3912,13 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_templates_output
 
-            return capo_proton.types.list_environment_templates_output.redact_sensitive(
-                output
+            return (
+                capo_proton.types.list_environment_templates_output._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentTemplates", redact_output=_redact_output),
         )
@@ -4010,7 +4014,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_version_input
 
-            return capo_proton.types.create_environment_template_version_input.redact_sensitive(
+            return capo_proton.types.create_environment_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -4019,11 +4023,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_environment_template_version_output
 
-            return capo_proton.types.create_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.create_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironmentTemplateVersion",
@@ -4097,11 +4101,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_environment_template_version_output
 
-            return capo_proton.types.get_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.get_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetEnvironmentTemplateVersion", redact_output=_redact_output
@@ -4243,7 +4247,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_version_input
 
-            return capo_proton.types.update_environment_template_version_input.redact_sensitive(
+            return capo_proton.types.update_environment_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -4252,11 +4256,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_environment_template_version_output
 
-            return capo_proton.types.update_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.update_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateEnvironmentTemplateVersion",
@@ -4327,11 +4331,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_environment_template_version_output
 
-            return capo_proton.types.delete_environment_template_version_output.redact_sensitive(
+            return capo_proton.types.delete_environment_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteEnvironmentTemplateVersion", redact_output=_redact_output
@@ -4401,11 +4405,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_template_versions_output
 
-            return capo_proton.types.list_environment_template_versions_output.redact_sensitive(
+            return capo_proton.types.list_environment_template_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListEnvironmentTemplateVersions", redact_output=_redact_output
@@ -4503,7 +4507,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRepository")
         )
         input_: capo_proton.types.create_repository_input.CreateRepositoryInput = {
@@ -4561,7 +4565,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepository")
         )
         input_: capo_proton.types.get_repository_input.GetRepositoryInput = {
@@ -4615,7 +4619,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepository")
         )
         input_: capo_proton.types.delete_repository_input.DeleteRepositoryInput = {
@@ -4670,7 +4674,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositories")
         )
         input_: capo_proton.types.list_repositories_input.ListRepositoriesInput = {}
@@ -4759,13 +4763,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_instance_outputs_output
 
-            return (
-                capo_proton.types.list_service_instance_outputs_output.redact_sensitive(
-                    output
-                )
+            return capo_proton.types.list_service_instance_outputs_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListServiceInstanceOutputs", redact_output=_redact_output
@@ -4857,7 +4859,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServiceInstanceProvisionedResources"),
         )
@@ -4959,7 +4961,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_instance_input
 
-            return capo_proton.types.create_service_instance_input.redact_sensitive(
+            return capo_proton.types.create_service_instance_input._redact_sensitive(
                 input_
             )
 
@@ -4968,11 +4970,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_instance_output
 
-            return capo_proton.types.create_service_instance_output.redact_sensitive(
+            return capo_proton.types.create_service_instance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceInstance",
@@ -5045,11 +5047,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_service_instance_output
 
-            return capo_proton.types.get_service_instance_output.redact_sensitive(
+            return capo_proton.types.get_service_instance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetServiceInstance", redact_output=_redact_output),
         )
@@ -5183,7 +5185,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_instance_input
 
-            return capo_proton.types.update_service_instance_input.redact_sensitive(
+            return capo_proton.types.update_service_instance_input._redact_sensitive(
                 input_
             )
 
@@ -5192,11 +5194,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_instance_output
 
-            return capo_proton.types.update_service_instance_output.redact_sensitive(
+            return capo_proton.types.update_service_instance_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServiceInstance",
@@ -5283,11 +5285,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_instances_output
 
-            return capo_proton.types.list_service_instances_output.redact_sensitive(
+            return capo_proton.types.list_service_instances_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServiceInstances", redact_output=_redact_output),
         )
@@ -5395,13 +5397,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_pipeline_outputs_output
 
-            return (
-                capo_proton.types.list_service_pipeline_outputs_output.redact_sensitive(
-                    output
-                )
+            return capo_proton.types.list_service_pipeline_outputs_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListServicePipelineOutputs", redact_output=_redact_output
@@ -5488,7 +5488,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServicePipelineProvisionedResources"),
         )
@@ -5583,7 +5583,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_pipeline_input
 
-            return capo_proton.types.update_service_pipeline_input.redact_sensitive(
+            return capo_proton.types.update_service_pipeline_input._redact_sensitive(
                 input_
             )
 
@@ -5592,11 +5592,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_pipeline_output
 
-            return capo_proton.types.update_service_pipeline_output.redact_sensitive(
+            return capo_proton.types.update_service_pipeline_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServicePipeline",
@@ -5684,16 +5684,16 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_input
 
-            return capo_proton.types.create_service_input.redact_sensitive(input_)
+            return capo_proton.types.create_service_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.create_service_output.CreateServiceOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_output
 
-            return capo_proton.types.create_service_output.redact_sensitive(output)
+            return capo_proton.types.create_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateService",
@@ -5768,9 +5768,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_service_output
 
-            return capo_proton.types.get_service_output.redact_sensitive(output)
+            return capo_proton.types.get_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -6091,16 +6091,16 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_input
 
-            return capo_proton.types.update_service_input.redact_sensitive(input_)
+            return capo_proton.types.update_service_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_proton.types.update_service_output.UpdateServiceOutput",
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_output
 
-            return capo_proton.types.update_service_output.redact_sensitive(output)
+            return capo_proton.types.update_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateService",
@@ -6165,9 +6165,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_output
 
-            return capo_proton.types.delete_service_output.redact_sensitive(output)
+            return capo_proton.types.delete_service_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteService", redact_output=_redact_output),
         )
@@ -6226,9 +6226,9 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_services_output
 
-            return capo_proton.types.list_services_output.redact_sensitive(output)
+            return capo_proton.types.list_services_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServices", redact_output=_redact_output),
         )
@@ -6309,7 +6309,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceSyncBlockerSummary")
         )
         input_: capo_proton.types.get_service_sync_blocker_summary_input.GetServiceSyncBlockerSummaryInput = {
@@ -6364,7 +6364,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSyncBlocker")
         )
         input_: capo_proton.types.update_service_sync_blocker_input.UpdateServiceSyncBlockerInput = {
@@ -6424,7 +6424,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceSyncConfig")
         )
         input_: capo_proton.types.create_service_sync_config_input.CreateServiceSyncConfigInput = {
@@ -6478,7 +6478,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceSyncConfig")
         )
         input_: capo_proton.types.get_service_sync_config_input.GetServiceSyncConfigInput = {
@@ -6537,7 +6537,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSyncConfig")
         )
         input_: capo_proton.types.update_service_sync_config_input.UpdateServiceSyncConfigInput = {
@@ -6592,7 +6592,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceSyncConfig")
         )
         input_: capo_proton.types.delete_service_sync_config_input.DeleteServiceSyncConfigInput = {
@@ -6660,7 +6660,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_input
 
-            return capo_proton.types.create_service_template_input.redact_sensitive(
+            return capo_proton.types.create_service_template_input._redact_sensitive(
                 input_
             )
 
@@ -6669,11 +6669,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_output
 
-            return capo_proton.types.create_service_template_output.redact_sensitive(
+            return capo_proton.types.create_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceTemplate",
@@ -6743,11 +6743,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.get_service_template_output
 
-            return capo_proton.types.get_service_template_output.redact_sensitive(
+            return capo_proton.types.get_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetServiceTemplate", redact_output=_redact_output),
         )
@@ -6808,7 +6808,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_input
 
-            return capo_proton.types.update_service_template_input.redact_sensitive(
+            return capo_proton.types.update_service_template_input._redact_sensitive(
                 input_
             )
 
@@ -6817,11 +6817,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_output
 
-            return capo_proton.types.update_service_template_output.redact_sensitive(
+            return capo_proton.types.update_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServiceTemplate",
@@ -6886,11 +6886,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_template_output
 
-            return capo_proton.types.delete_service_template_output.redact_sensitive(
+            return capo_proton.types.delete_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteServiceTemplate", redact_output=_redact_output),
         )
@@ -6949,11 +6949,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_templates_output
 
-            return capo_proton.types.list_service_templates_output.redact_sensitive(
+            return capo_proton.types.list_service_templates_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServiceTemplates", redact_output=_redact_output),
         )
@@ -7055,7 +7055,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_version_input
 
-            return capo_proton.types.create_service_template_version_input.redact_sensitive(
+            return capo_proton.types.create_service_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -7064,11 +7064,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_version_output
 
-            return capo_proton.types.create_service_template_version_output.redact_sensitive(
+            return capo_proton.types.create_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceTemplateVersion",
@@ -7146,12 +7146,12 @@ class AsyncProtonClient:
             import capo_proton.types.get_service_template_version_output
 
             return (
-                capo_proton.types.get_service_template_version_output.redact_sensitive(
+                capo_proton.types.get_service_template_version_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetServiceTemplateVersion", redact_output=_redact_output),
         )
@@ -7299,7 +7299,7 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_version_input
 
-            return capo_proton.types.update_service_template_version_input.redact_sensitive(
+            return capo_proton.types.update_service_template_version_input._redact_sensitive(
                 input_
             )
 
@@ -7308,11 +7308,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_version_output
 
-            return capo_proton.types.update_service_template_version_output.redact_sensitive(
+            return capo_proton.types.update_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServiceTemplateVersion",
@@ -7389,11 +7389,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_template_version_output
 
-            return capo_proton.types.delete_service_template_version_output.redact_sensitive(
+            return capo_proton.types.delete_service_template_version_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteServiceTemplateVersion", redact_output=_redact_output
@@ -7463,11 +7463,11 @@ class AsyncProtonClient:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_template_versions_output
 
-            return capo_proton.types.list_service_template_versions_output.redact_sensitive(
+            return capo_proton.types.list_service_template_versions_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListServiceTemplateVersions", redact_output=_redact_output
@@ -7567,7 +7567,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTemplateSyncConfig")
         )
         input_: capo_proton.types.create_template_sync_config_input.CreateTemplateSyncConfigInput = {
@@ -7627,7 +7627,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTemplateSyncConfig")
         )
         input_: capo_proton.types.get_template_sync_config_input.GetTemplateSyncConfigInput = {
@@ -7689,7 +7689,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTemplateSyncConfig")
         )
         input_: capo_proton.types.update_template_sync_config_input.UpdateTemplateSyncConfigInput = {
@@ -7748,7 +7748,7 @@ class AsyncProtonClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTemplateSyncConfig")
         )
         input_: capo_proton.types.delete_template_sync_config_input.DeleteTemplateSyncConfigInput = {

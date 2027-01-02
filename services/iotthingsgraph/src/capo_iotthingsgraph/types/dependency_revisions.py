@@ -11,7 +11,7 @@ DependencyRevisions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DependencyRevisions:
+def _deserialize_aws_json_1_1(data: list) -> DependencyRevisions:
     import capo_iotthingsgraph.types.dependency_revision
 
     out: DependencyRevisions = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> DependencyRevisions:
         if item is None:
             continue
         out.append(
-            capo_iotthingsgraph.types.dependency_revision.deserialize_aws_json_1_1(item)
+            capo_iotthingsgraph.types.dependency_revision._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

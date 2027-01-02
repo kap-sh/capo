@@ -16,23 +16,25 @@ class ClientSideActionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientSideActionConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClientSideActionConfig) -> dict:
     out: dict = {}
     import capo_wafv2.types.client_side_action
 
-    out["Challenge"] = capo_wafv2.types.client_side_action.serialize_aws_json_1_1(
+    out["Challenge"] = capo_wafv2.types.client_side_action._serialize_aws_json_1_1(
         value["challenge"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClientSideActionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClientSideActionConfig:
     out: ClientSideActionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Challenge") is not None:
         import capo_wafv2.types.client_side_action
 
-        out["challenge"] = capo_wafv2.types.client_side_action.deserialize_aws_json_1_1(
-            data["Challenge"]
+        out["challenge"] = (
+            capo_wafv2.types.client_side_action._deserialize_aws_json_1_1(
+                data["Challenge"]
+            )
         )
     else:
         raise DeserializationError("ClientSideActionConfig.challenge required")

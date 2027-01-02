@@ -11,7 +11,7 @@ AccountEnrollmentStatuses: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AccountEnrollmentStatuses:
+def _deserialize_aws_json_1_0(data: list) -> AccountEnrollmentStatuses:
     import capo_compute_optimizer.types.account_enrollment_status
 
     out: AccountEnrollmentStatuses = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AccountEnrollmentStatuses:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.account_enrollment_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_enrollment_status._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AccountEnrollmentStatuses:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AccountEnrollmentStatuses:
+def _deserialize_cbor(data: list) -> AccountEnrollmentStatuses:
     import capo_compute_optimizer.types.account_enrollment_status
 
     out: AccountEnrollmentStatuses = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> AccountEnrollmentStatuses:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.account_enrollment_status.deserialize_cbor(
+            capo_compute_optimizer.types.account_enrollment_status._deserialize_cbor(
                 item
             )
         )

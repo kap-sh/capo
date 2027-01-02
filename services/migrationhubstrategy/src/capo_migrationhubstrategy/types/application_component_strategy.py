@@ -24,13 +24,13 @@ class ApplicationComponentStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationComponentStrategy:
+def _deserialize_json(data: dict) -> ApplicationComponentStrategy:
     out: ApplicationComponentStrategy = {}  # type: ignore[typeddict-item]
     if data.get("recommendation") is not None:
         import capo_migrationhubstrategy.types.recommendation_set
 
         out["recommendation"] = (
-            capo_migrationhubstrategy.types.recommendation_set.deserialize_json(
+            capo_migrationhubstrategy.types.recommendation_set._deserialize_json(
                 data["recommendation"]
             )
         )

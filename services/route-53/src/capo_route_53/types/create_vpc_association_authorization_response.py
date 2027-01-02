@@ -20,7 +20,7 @@ class CreateVPCAssociationAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateVPCAssociationAuthorizationResponse:
+def _deserialize_xml(el: Element) -> CreateVPCAssociationAuthorizationResponse:
     out: CreateVPCAssociationAuthorizationResponse = {}  # type: ignore[typeddict-item]
     child_hosted_zone_id = el.find("HostedZoneId")
     if child_hosted_zone_id is not None:
@@ -31,7 +31,7 @@ def deserialize_xml(el: Element) -> CreateVPCAssociationAuthorizationResponse:
     if child_vpc is not None:
         import capo_route_53.types.vpc
 
-        out["vpc"] = capo_route_53.types.vpc.deserialize_xml(child_vpc)
+        out["vpc"] = capo_route_53.types.vpc._deserialize_xml(child_vpc)
     else:
         raise DeserializationError(
             "CreateVPCAssociationAuthorizationResponse.vpc required"

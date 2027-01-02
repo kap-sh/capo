@@ -30,7 +30,7 @@ class GetAppRevenueSummaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppRevenueSummaryRequest) -> dict:
+def _serialize_json(value: GetAppRevenueSummaryRequest) -> dict:
     out: dict = {}
     if "period" in value:
         out["period"] = value["period"]
@@ -38,7 +38,7 @@ def serialize_json(value: GetAppRevenueSummaryRequest) -> dict:
         import capo_appmonetization.types.revenue_summary_dimension
 
         out["groupBy"] = (
-            capo_appmonetization.types.revenue_summary_dimension.serialize_json(
+            capo_appmonetization.types.revenue_summary_dimension._serialize_json(
                 value["group_by"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: GetAppRevenueSummaryRequest) -> dict:
         import capo_appmonetization.types.revenue_summary_filter_by
 
         out["filterBy"] = (
-            capo_appmonetization.types.revenue_summary_filter_by.serialize_json(
+            capo_appmonetization.types.revenue_summary_filter_by._serialize_json(
                 value["filter_by"]
             )
         )

@@ -19,13 +19,13 @@ class EbsConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EbsConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EbsConfiguration) -> dict:
     out: dict = {}
     if "ebs_block_device_configs" in value:
         import capo_emr.types.ebs_block_device_config_list
 
         out["EbsBlockDeviceConfigs"] = (
-            capo_emr.types.ebs_block_device_config_list.serialize_aws_json_1_1(
+            capo_emr.types.ebs_block_device_config_list._serialize_aws_json_1_1(
                 value["ebs_block_device_configs"]
             )
         )

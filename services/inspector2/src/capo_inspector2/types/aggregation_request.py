@@ -126,7 +126,7 @@ AggregationRequest: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationRequest) -> dict:
+def _serialize_json(value: AggregationRequest) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AggregationRequest: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -135,7 +135,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.account_aggregation
 
         return {
-            "accountAggregation": capo_inspector2.types.account_aggregation.serialize_json(
+            "accountAggregation": capo_inspector2.types.account_aggregation._serialize_json(
                 value["accountAggregation"]
             )
         }
@@ -143,7 +143,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.ami_aggregation
 
         return {
-            "amiAggregation": capo_inspector2.types.ami_aggregation.serialize_json(
+            "amiAggregation": capo_inspector2.types.ami_aggregation._serialize_json(
                 value["amiAggregation"]
             )
         }
@@ -151,7 +151,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.aws_ecr_container_aggregation
 
         return {
-            "awsEcrContainerAggregation": capo_inspector2.types.aws_ecr_container_aggregation.serialize_json(
+            "awsEcrContainerAggregation": capo_inspector2.types.aws_ecr_container_aggregation._serialize_json(
                 value["awsEcrContainerAggregation"]
             )
         }
@@ -159,7 +159,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.ec2_instance_aggregation
 
         return {
-            "ec2InstanceAggregation": capo_inspector2.types.ec2_instance_aggregation.serialize_json(
+            "ec2InstanceAggregation": capo_inspector2.types.ec2_instance_aggregation._serialize_json(
                 value["ec2InstanceAggregation"]
             )
         }
@@ -167,7 +167,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.finding_type_aggregation
 
         return {
-            "findingTypeAggregation": capo_inspector2.types.finding_type_aggregation.serialize_json(
+            "findingTypeAggregation": capo_inspector2.types.finding_type_aggregation._serialize_json(
                 value["findingTypeAggregation"]
             )
         }
@@ -175,7 +175,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.image_layer_aggregation
 
         return {
-            "imageLayerAggregation": capo_inspector2.types.image_layer_aggregation.serialize_json(
+            "imageLayerAggregation": capo_inspector2.types.image_layer_aggregation._serialize_json(
                 value["imageLayerAggregation"]
             )
         }
@@ -183,7 +183,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.package_aggregation
 
         return {
-            "packageAggregation": capo_inspector2.types.package_aggregation.serialize_json(
+            "packageAggregation": capo_inspector2.types.package_aggregation._serialize_json(
                 value["packageAggregation"]
             )
         }
@@ -191,7 +191,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.repository_aggregation
 
         return {
-            "repositoryAggregation": capo_inspector2.types.repository_aggregation.serialize_json(
+            "repositoryAggregation": capo_inspector2.types.repository_aggregation._serialize_json(
                 value["repositoryAggregation"]
             )
         }
@@ -199,7 +199,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.title_aggregation
 
         return {
-            "titleAggregation": capo_inspector2.types.title_aggregation.serialize_json(
+            "titleAggregation": capo_inspector2.types.title_aggregation._serialize_json(
                 value["titleAggregation"]
             )
         }
@@ -207,7 +207,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.lambda_layer_aggregation
 
         return {
-            "lambdaLayerAggregation": capo_inspector2.types.lambda_layer_aggregation.serialize_json(
+            "lambdaLayerAggregation": capo_inspector2.types.lambda_layer_aggregation._serialize_json(
                 value["lambdaLayerAggregation"]
             )
         }
@@ -215,7 +215,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.lambda_function_aggregation
 
         return {
-            "lambdaFunctionAggregation": capo_inspector2.types.lambda_function_aggregation.serialize_json(
+            "lambdaFunctionAggregation": capo_inspector2.types.lambda_function_aggregation._serialize_json(
                 value["lambdaFunctionAggregation"]
             )
         }
@@ -223,7 +223,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.code_repository_aggregation
 
         return {
-            "codeRepositoryAggregation": capo_inspector2.types.code_repository_aggregation.serialize_json(
+            "codeRepositoryAggregation": capo_inspector2.types.code_repository_aggregation._serialize_json(
                 value["codeRepositoryAggregation"]
             )
         }
@@ -231,7 +231,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.vm_instance_aggregation
 
         return {
-            "vmInstanceAggregation": capo_inspector2.types.vm_instance_aggregation.serialize_json(
+            "vmInstanceAggregation": capo_inspector2.types.vm_instance_aggregation._serialize_json(
                 value["vmInstanceAggregation"]
             )
         }
@@ -239,7 +239,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.container_image_aggregation
 
         return {
-            "containerImageAggregation": capo_inspector2.types.container_image_aggregation.serialize_json(
+            "containerImageAggregation": capo_inspector2.types.container_image_aggregation._serialize_json(
                 value["containerImageAggregation"]
             )
         }
@@ -247,7 +247,7 @@ def serialize_json(value: AggregationRequest) -> dict:
         import capo_inspector2.types.serverless_function_aggregation
 
         return {
-            "serverlessFunctionAggregation": capo_inspector2.types.serverless_function_aggregation.serialize_json(
+            "serverlessFunctionAggregation": capo_inspector2.types.serverless_function_aggregation._serialize_json(
                 value["serverlessFunctionAggregation"]
             )
         }

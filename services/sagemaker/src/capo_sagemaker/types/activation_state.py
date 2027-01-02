@@ -9,9 +9,9 @@ ActivationState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActivationState) -> str:
+def _serialize_aws_json_1_1(value: ActivationState) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ActivationState:
+def _deserialize_aws_json_1_1(data: str) -> ActivationState:
     return cast(ActivationState, data)

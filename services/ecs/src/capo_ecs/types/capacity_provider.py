@@ -46,7 +46,7 @@ class CapacityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
     out: CapacityProvider = {}  # type: ignore[typeddict-item]
     if data.get("capacityProviderArn") is not None:
         out["capacity_provider_arn"] = data["capacityProviderArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
         import capo_ecs.types.capacity_provider_status
 
         out["status"] = (
-            capo_ecs.types.capacity_provider_status.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
         import capo_ecs.types.auto_scaling_group_provider
 
         out["auto_scaling_group_provider"] = (
-            capo_ecs.types.auto_scaling_group_provider.deserialize_aws_json_1_1(
+            capo_ecs.types.auto_scaling_group_provider._deserialize_aws_json_1_1(
                 data["autoScalingGroupProvider"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
         import capo_ecs.types.managed_instances_provider
 
         out["managed_instances_provider"] = (
-            capo_ecs.types.managed_instances_provider.deserialize_aws_json_1_1(
+            capo_ecs.types.managed_instances_provider._deserialize_aws_json_1_1(
                 data["managedInstancesProvider"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
         import capo_ecs.types.capacity_provider_update_status
 
         out["update_status"] = (
-            capo_ecs.types.capacity_provider_update_status.deserialize_aws_json_1_1(
+            capo_ecs.types.capacity_provider_update_status._deserialize_aws_json_1_1(
                 data["updateStatus"]
             )
         )
@@ -91,11 +91,11 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityProvider:
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("type") is not None:
         import capo_ecs.types.capacity_provider_type
 
-        out["type"] = capo_ecs.types.capacity_provider_type.deserialize_aws_json_1_1(
+        out["type"] = capo_ecs.types.capacity_provider_type._deserialize_aws_json_1_1(
             data["type"]
         )
     return out

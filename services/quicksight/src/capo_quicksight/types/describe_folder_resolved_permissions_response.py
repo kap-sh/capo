@@ -32,7 +32,7 @@ class DescribeFolderResolvedPermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFolderResolvedPermissionsResponse:
+def _deserialize_json(data: dict) -> DescribeFolderResolvedPermissionsResponse:
     out: DescribeFolderResolvedPermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FolderId") is not None:
         out["folder_id"] = data["FolderId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DescribeFolderResolvedPermissionsResponse:
         import capo_quicksight.types.resource_permission_list
 
         out["permissions"] = (
-            capo_quicksight.types.resource_permission_list.deserialize_json(
+            capo_quicksight.types.resource_permission_list._deserialize_json(
                 data["Permissions"]
             )
         )

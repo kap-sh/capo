@@ -39,35 +39,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_aws_json_1_1(
+            raise capo_directory_service.errors.client_exception.ClientException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryDoesNotExistException":
-            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryUnavailableException":
-            raise capo_directory_service.errors.directory_unavailable_exception.DirectoryUnavailableException.from_aws_json_1_1(
+            raise capo_directory_service.errors.directory_unavailable_exception.DirectoryUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DisableAlreadyInProgressException":
-            raise capo_directory_service.errors.disable_already_in_progress_exception.DisableAlreadyInProgressException.from_aws_json_1_1(
+            raise capo_directory_service.errors.disable_already_in_progress_exception.DisableAlreadyInProgressException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_directory_service.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -133,7 +133,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DirectoryService_20150416.DisableCAEnrollmentPolicy"
     body: bytes | None = json.dumps(
-        capo_directory_service.types.disable_ca_enrollment_policy_request.serialize_aws_json_1_1(
+        capo_directory_service.types.disable_ca_enrollment_policy_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -11,7 +11,7 @@ ImageSetsMetadataSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ImageSetsMetadataSummaries:
+def _deserialize_json(data: list) -> ImageSetsMetadataSummaries:
     import capo_medical_imaging.types.image_sets_metadata_summary
 
     out: ImageSetsMetadataSummaries = []
@@ -19,17 +19,17 @@ def deserialize_json(data: list) -> ImageSetsMetadataSummaries:
         if item is None:
             continue
         out.append(
-            capo_medical_imaging.types.image_sets_metadata_summary.deserialize_json(
+            capo_medical_imaging.types.image_sets_metadata_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ImageSetsMetadataSummaries) -> list[Any]:
+def _redact_sensitive(value: ImageSetsMetadataSummaries) -> list[Any]:
     import capo_medical_imaging.types.image_sets_metadata_summary
 
     return [
-        capo_medical_imaging.types.image_sets_metadata_summary.redact_sensitive(item)
+        capo_medical_imaging.types.image_sets_metadata_summary._redact_sensitive(item)
         for item in value
     ]

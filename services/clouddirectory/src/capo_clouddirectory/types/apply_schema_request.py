@@ -16,7 +16,7 @@ class ApplySchemaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplySchemaRequest) -> dict:
+def _serialize_json(value: ApplySchemaRequest) -> dict:
     out: dict = {}
     out["PublishedSchemaArn"] = value["published_schema_arn"]
     return out

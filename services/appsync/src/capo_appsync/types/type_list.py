@@ -9,12 +9,12 @@ TypeList: TypeAlias = list["capo_appsync.types.type.Type"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TypeList:
+def _deserialize_json(data: list) -> TypeList:
     import capo_appsync.types.type
 
     out: TypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appsync.types.type.deserialize_json(item))
+        out.append(capo_appsync.types.type._deserialize_json(item))
     return out

@@ -32,7 +32,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidNextToken":
-            raise capo_cloudwatch.errors.invalid_next_token.InvalidNextToken.from_cbor(
+            raise capo_cloudwatch.errors.invalid_next_token.InvalidNextToken._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -42,7 +42,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.describe_alarm_history_output.DescribeAlarmHistoryOutput:
-    out: capo_cloudwatch.types.describe_alarm_history_output.DescribeAlarmHistoryOutput = capo_cloudwatch.types.describe_alarm_history_output.deserialize_cbor(
+    out: capo_cloudwatch.types.describe_alarm_history_output.DescribeAlarmHistoryOutput = capo_cloudwatch.types.describe_alarm_history_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -51,7 +51,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudwatch.types.describe_alarm_history_output.DescribeAlarmHistoryOutput:
-    out: capo_cloudwatch.types.describe_alarm_history_output.DescribeAlarmHistoryOutput = capo_cloudwatch.types.describe_alarm_history_output.deserialize_cbor(
+    out: capo_cloudwatch.types.describe_alarm_history_output.DescribeAlarmHistoryOutput = capo_cloudwatch.types.describe_alarm_history_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -106,7 +106,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_cloudwatch.types.describe_alarm_history_input.serialize_cbor(input_)
+        capo_cloudwatch.types.describe_alarm_history_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

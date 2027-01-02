@@ -24,7 +24,7 @@ class MaxRulesUpdate(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MaxRulesUpdate:
+def _deserialize_ec2_query(el: Element) -> MaxRulesUpdate:
     out: MaxRulesUpdate = {}  # type: ignore[typeddict-item]
     child_value = el.find("value")
     if child_value is not None:
@@ -34,7 +34,7 @@ def deserialize_ec2_query(el: Element) -> MaxRulesUpdate:
         import capo_ec2.types.max_rules_update_status_code
 
         out["status"] = (
-            capo_ec2.types.max_rules_update_status_code.deserialize_ec2_query(
+            capo_ec2.types.max_rules_update_status_code._deserialize_ec2_query(
                 child_status
             )
         )

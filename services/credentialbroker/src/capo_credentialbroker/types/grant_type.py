@@ -12,5 +12,5 @@ GrantType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrantType) -> str:
+def _serialize_json(value: GrantType) -> str:
     return value

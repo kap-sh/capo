@@ -16,13 +16,13 @@ class EcsServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EcsServiceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EcsServiceConfiguration:
     out: EcsServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("compute") is not None:
         import capo_cost_optimization_hub.types.compute_configuration
 
         out["compute"] = (
-            capo_cost_optimization_hub.types.compute_configuration.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.compute_configuration._deserialize_aws_json_1_0(
                 data["compute"]
             )
         )

@@ -39,7 +39,7 @@ def handle_response(
 ) -> capo_ses.types.list_verified_email_addresses_response.ListVerifiedEmailAddressesResponse:
     root = fromstring(response.read())
     result = root.find("ListVerifiedEmailAddressesResult")
-    out: capo_ses.types.list_verified_email_addresses_response.ListVerifiedEmailAddressesResponse = capo_ses.types.list_verified_email_addresses_response.deserialize_query(
+    out: capo_ses.types.list_verified_email_addresses_response.ListVerifiedEmailAddressesResponse = capo_ses.types.list_verified_email_addresses_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -50,7 +50,7 @@ async def async_handle_response(
 ) -> capo_ses.types.list_verified_email_addresses_response.ListVerifiedEmailAddressesResponse:
     root = fromstring(await response.aread())
     result = root.find("ListVerifiedEmailAddressesResult")
-    out: capo_ses.types.list_verified_email_addresses_response.ListVerifiedEmailAddressesResponse = capo_ses.types.list_verified_email_addresses_response.deserialize_query(
+    out: capo_ses.types.list_verified_email_addresses_response.ListVerifiedEmailAddressesResponse = capo_ses.types.list_verified_email_addresses_response._deserialize_query(
         result if result is not None else root
     )
     return out

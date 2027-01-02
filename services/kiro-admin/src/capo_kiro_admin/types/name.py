@@ -17,7 +17,7 @@ class Name(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Name:
+def _deserialize_aws_json_1_0(data: dict) -> Name:
     out: Name = {}  # type: ignore[typeddict-item]
     if data.get("familyName") is not None:
         out["family_name"] = data["familyName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> Name:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Name:
+def _deserialize_cbor(data: dict) -> Name:
     out: Name = {}  # type: ignore[typeddict-item]
     if data.get("familyName") is not None:
         out["family_name"] = data["familyName"]
@@ -36,7 +36,7 @@ def deserialize_cbor(data: dict) -> Name:
     return out
 
 
-def redact_sensitive(value: Name) -> dict[str, Any]:
+def _redact_sensitive(value: Name) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "family_name" in value:
         out["family_name"] = "*** Sensitive Data Redacted ***"

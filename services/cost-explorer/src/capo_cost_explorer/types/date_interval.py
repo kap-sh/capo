@@ -16,14 +16,14 @@ class DateInterval(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DateInterval) -> dict:
+def _serialize_aws_json_1_1(value: DateInterval) -> dict:
     out: dict = {}
     out["Start"] = value["start"]
     out["End"] = value["end"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DateInterval:
+def _deserialize_aws_json_1_1(data: dict) -> DateInterval:
     out: DateInterval = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         out["start"] = data["Start"]

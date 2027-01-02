@@ -13,19 +13,19 @@ ClusterSecurityGroups: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterSecurityGroups:
+def _deserialize_query(el: Element) -> ClusterSecurityGroups:
     import capo_redshift.types.cluster_security_group
 
     out: ClusterSecurityGroups = []
     for child in el.findall("ClusterSecurityGroup"):
-        out.append(capo_redshift.types.cluster_security_group.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_security_group._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ClusterSecurityGroups:
+def _deserialize_query_flat(parent: Element, tag: str) -> ClusterSecurityGroups:
     import capo_redshift.types.cluster_security_group
 
     out: ClusterSecurityGroups = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.cluster_security_group.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_security_group._deserialize_query(child))
     return out

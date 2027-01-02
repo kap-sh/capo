@@ -19,7 +19,7 @@ class TooManyDistributionsAssociatedToFieldLevelEncryptionConfig_(
 
 
 # --- restXml ser/de ---
-def deserialize_xml(
+def _deserialize_xml(
     el: Element,
 ) -> TooManyDistributionsAssociatedToFieldLevelEncryptionConfig_:
     out: TooManyDistributionsAssociatedToFieldLevelEncryptionConfig_ = {}  # type: ignore[typeddict-item]
@@ -52,7 +52,7 @@ class TooManyDistributionsAssociatedToFieldLevelEncryptionConfig(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyDistributionsAssociatedToFieldLevelEncryptionConfig":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

@@ -13,5 +13,5 @@ TimeOffStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TimeOffStatus:
+def _deserialize_json(data: str) -> TimeOffStatus:
     return cast(TimeOffStatus, data)

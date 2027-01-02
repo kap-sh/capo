@@ -22,7 +22,7 @@ class ListKeysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListKeysRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListKeysRequest) -> dict:
     out: dict = {}
     if "limit" in value:
         out["Limit"] = value["limit"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListKeysRequest) -> dict:
         import capo_kms.types.resource_owners_list
 
         out["ResourceOwners"] = (
-            capo_kms.types.resource_owners_list.serialize_aws_json_1_1(
+            capo_kms.types.resource_owners_list._serialize_aws_json_1_1(
                 value["resource_owners"]
             )
         )

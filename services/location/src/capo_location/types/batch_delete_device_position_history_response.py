@@ -14,13 +14,13 @@ class BatchDeleteDevicePositionHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchDeleteDevicePositionHistoryResponse:
+def _deserialize_json(data: dict) -> BatchDeleteDevicePositionHistoryResponse:
     out: BatchDeleteDevicePositionHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_location.types.batch_delete_device_position_history_error_list
 
         out["errors"] = (
-            capo_location.types.batch_delete_device_position_history_error_list.deserialize_json(
+            capo_location.types.batch_delete_device_position_history_error_list._deserialize_json(
                 data["Errors"]
             )
         )

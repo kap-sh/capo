@@ -17,23 +17,23 @@ class ResourceRequirement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceRequirement) -> dict:
+def _serialize_json(value: ResourceRequirement) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]
     if "type" in value:
         import capo_batch.types.resource_type
 
-        out["type"] = capo_batch.types.resource_type.serialize_json(value["type"])
+        out["type"] = capo_batch.types.resource_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> ResourceRequirement:
+def _deserialize_json(data: dict) -> ResourceRequirement:
     out: ResourceRequirement = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
     if data.get("type") is not None:
         import capo_batch.types.resource_type
 
-        out["type"] = capo_batch.types.resource_type.deserialize_json(data["type"])
+        out["type"] = capo_batch.types.resource_type._deserialize_json(data["type"])
     return out

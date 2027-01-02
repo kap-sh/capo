@@ -41,33 +41,33 @@ class RuleDeclaration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleDeclaration) -> dict:
+def _serialize_aws_json_1_1(value: RuleDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_codepipeline.types.rule_type_id
 
-    out["ruleTypeId"] = capo_codepipeline.types.rule_type_id.serialize_aws_json_1_1(
+    out["ruleTypeId"] = capo_codepipeline.types.rule_type_id._serialize_aws_json_1_1(
         value["rule_type_id"]
     )
     if "configuration" in value:
         import capo_codepipeline.types.rule_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.rule_configuration_map.serialize_aws_json_1_1(
+            capo_codepipeline.types.rule_configuration_map._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )
     if "commands" in value:
         import capo_codepipeline.types.command_list
 
-        out["commands"] = capo_codepipeline.types.command_list.serialize_aws_json_1_1(
+        out["commands"] = capo_codepipeline.types.command_list._serialize_aws_json_1_1(
             value["commands"]
         )
     if "input_artifacts" in value:
         import capo_codepipeline.types.input_artifact_list
 
         out["inputArtifacts"] = (
-            capo_codepipeline.types.input_artifact_list.serialize_aws_json_1_1(
+            capo_codepipeline.types.input_artifact_list._serialize_aws_json_1_1(
                 value["input_artifacts"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: RuleDeclaration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleDeclaration:
+def _deserialize_aws_json_1_1(data: dict) -> RuleDeclaration:
     out: RuleDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> RuleDeclaration:
         import capo_codepipeline.types.rule_type_id
 
         out["rule_type_id"] = (
-            capo_codepipeline.types.rule_type_id.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_type_id._deserialize_aws_json_1_1(
                 data["ruleTypeId"]
             )
         )
@@ -100,21 +100,23 @@ def deserialize_aws_json_1_1(data: dict) -> RuleDeclaration:
         import capo_codepipeline.types.rule_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.rule_configuration_map.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_configuration_map._deserialize_aws_json_1_1(
                 data["configuration"]
             )
         )
     if data.get("commands") is not None:
         import capo_codepipeline.types.command_list
 
-        out["commands"] = capo_codepipeline.types.command_list.deserialize_aws_json_1_1(
-            data["commands"]
+        out["commands"] = (
+            capo_codepipeline.types.command_list._deserialize_aws_json_1_1(
+                data["commands"]
+            )
         )
     if data.get("inputArtifacts") is not None:
         import capo_codepipeline.types.input_artifact_list
 
         out["input_artifacts"] = (
-            capo_codepipeline.types.input_artifact_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.input_artifact_list._deserialize_aws_json_1_1(
                 data["inputArtifacts"]
             )
         )
@@ -128,33 +130,33 @@ def deserialize_aws_json_1_1(data: dict) -> RuleDeclaration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleDeclaration) -> dict:
+def _serialize_cbor(value: RuleDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_codepipeline.types.rule_type_id
 
-    out["ruleTypeId"] = capo_codepipeline.types.rule_type_id.serialize_cbor(
+    out["ruleTypeId"] = capo_codepipeline.types.rule_type_id._serialize_cbor(
         value["rule_type_id"]
     )
     if "configuration" in value:
         import capo_codepipeline.types.rule_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.rule_configuration_map.serialize_cbor(
+            capo_codepipeline.types.rule_configuration_map._serialize_cbor(
                 value["configuration"]
             )
         )
     if "commands" in value:
         import capo_codepipeline.types.command_list
 
-        out["commands"] = capo_codepipeline.types.command_list.serialize_cbor(
+        out["commands"] = capo_codepipeline.types.command_list._serialize_cbor(
             value["commands"]
         )
     if "input_artifacts" in value:
         import capo_codepipeline.types.input_artifact_list
 
         out["inputArtifacts"] = (
-            capo_codepipeline.types.input_artifact_list.serialize_cbor(
+            capo_codepipeline.types.input_artifact_list._serialize_cbor(
                 value["input_artifacts"]
             )
         )
@@ -167,7 +169,7 @@ def serialize_cbor(value: RuleDeclaration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleDeclaration:
+def _deserialize_cbor(data: dict) -> RuleDeclaration:
     out: RuleDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -176,7 +178,7 @@ def deserialize_cbor(data: dict) -> RuleDeclaration:
     if data.get("ruleTypeId") is not None:
         import capo_codepipeline.types.rule_type_id
 
-        out["rule_type_id"] = capo_codepipeline.types.rule_type_id.deserialize_cbor(
+        out["rule_type_id"] = capo_codepipeline.types.rule_type_id._deserialize_cbor(
             data["ruleTypeId"]
         )
     else:
@@ -185,21 +187,21 @@ def deserialize_cbor(data: dict) -> RuleDeclaration:
         import capo_codepipeline.types.rule_configuration_map
 
         out["configuration"] = (
-            capo_codepipeline.types.rule_configuration_map.deserialize_cbor(
+            capo_codepipeline.types.rule_configuration_map._deserialize_cbor(
                 data["configuration"]
             )
         )
     if data.get("commands") is not None:
         import capo_codepipeline.types.command_list
 
-        out["commands"] = capo_codepipeline.types.command_list.deserialize_cbor(
+        out["commands"] = capo_codepipeline.types.command_list._deserialize_cbor(
             data["commands"]
         )
     if data.get("inputArtifacts") is not None:
         import capo_codepipeline.types.input_artifact_list
 
         out["input_artifacts"] = (
-            capo_codepipeline.types.input_artifact_list.deserialize_cbor(
+            capo_codepipeline.types.input_artifact_list._deserialize_cbor(
                 data["inputArtifacts"]
             )
         )

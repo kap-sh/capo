@@ -9,20 +9,20 @@ JobTemplates: TypeAlias = list["capo_emr_containers.types.job_template.JobTempla
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> JobTemplates:
+def _deserialize_json(data: list) -> JobTemplates:
     import capo_emr_containers.types.job_template
 
     out: JobTemplates = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr_containers.types.job_template.deserialize_json(item))
+        out.append(capo_emr_containers.types.job_template._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: JobTemplates) -> list[Any]:
+def _redact_sensitive(value: JobTemplates) -> list[Any]:
     import capo_emr_containers.types.job_template
 
     return [
-        capo_emr_containers.types.job_template.redact_sensitive(item) for item in value
+        capo_emr_containers.types.job_template._redact_sensitive(item) for item in value
     ]

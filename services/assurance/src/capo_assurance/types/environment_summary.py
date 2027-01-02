@@ -23,7 +23,7 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EnvironmentSummary:
+def _deserialize_cbor(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> EnvironmentSummary:
     if data.get("status") is not None:
         import capo_assurance.types.environment_status
 
-        out["status"] = capo_assurance.types.environment_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.environment_status._deserialize_cbor(
             data["status"]
         )
     else:

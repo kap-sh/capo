@@ -24,7 +24,7 @@ class DecimalCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DecimalCondition) -> dict:
+def _serialize_json(value: DecimalCondition) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
@@ -52,7 +52,7 @@ def serialize_json(value: DecimalCondition) -> dict:
         import capo_connect.types.decimal_comparison_type
 
         out["ComparisonType"] = (
-            capo_connect.types.decimal_comparison_type.serialize_json(
+            capo_connect.types.decimal_comparison_type._serialize_json(
                 value["comparison_type"]
             )
         )

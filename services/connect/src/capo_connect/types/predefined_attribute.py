@@ -37,21 +37,23 @@ class PredefinedAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PredefinedAttribute:
+def _deserialize_json(data: dict) -> PredefinedAttribute:
     out: PredefinedAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Values") is not None:
         import capo_connect.types.predefined_attribute_values
 
-        out["values"] = capo_connect.types.predefined_attribute_values.deserialize_json(
-            data["Values"]
+        out["values"] = (
+            capo_connect.types.predefined_attribute_values._deserialize_json(
+                data["Values"]
+            )
         )
     if data.get("Purposes") is not None:
         import capo_connect.types.predefined_attribute_purpose_name_list
 
         out["purposes"] = (
-            capo_connect.types.predefined_attribute_purpose_name_list.deserialize_json(
+            capo_connect.types.predefined_attribute_purpose_name_list._deserialize_json(
                 data["Purposes"]
             )
         )
@@ -59,14 +61,14 @@ def deserialize_json(data: dict) -> PredefinedAttribute:
         import capo_connect.types.predefined_attribute_configuration
 
         out["attribute_configuration"] = (
-            capo_connect.types.predefined_attribute_configuration.deserialize_json(
+            capo_connect.types.predefined_attribute_configuration._deserialize_json(
                 data["AttributeConfiguration"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

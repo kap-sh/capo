@@ -24,13 +24,13 @@ class LambdaFunctionMemoryProjectedMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionMemoryProjectedMetric:
+def _deserialize_aws_json_1_0(data: dict) -> LambdaFunctionMemoryProjectedMetric:
     out: LambdaFunctionMemoryProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.lambda_function_memory_metric_name
 
         out["name"] = (
-            capo_compute_optimizer.types.lambda_function_memory_metric_name.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_memory_metric_name._deserialize_aws_json_1_0(
                 data["name"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionMemoryProjectedMetric:
         import capo_compute_optimizer.types.lambda_function_memory_metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.lambda_function_memory_metric_statistic.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.lambda_function_memory_metric_statistic._deserialize_aws_json_1_0(
                 data["statistic"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_aws_json_1_0(data: dict) -> LambdaFunctionMemoryProjectedMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LambdaFunctionMemoryProjectedMetric:
+def _deserialize_cbor(data: dict) -> LambdaFunctionMemoryProjectedMetric:
     out: LambdaFunctionMemoryProjectedMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.lambda_function_memory_metric_name
 
         out["name"] = (
-            capo_compute_optimizer.types.lambda_function_memory_metric_name.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_memory_metric_name._deserialize_cbor(
                 data["name"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> LambdaFunctionMemoryProjectedMetric:
         import capo_compute_optimizer.types.lambda_function_memory_metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.lambda_function_memory_metric_statistic.deserialize_cbor(
+            capo_compute_optimizer.types.lambda_function_memory_metric_statistic._deserialize_cbor(
                 data["statistic"]
             )
         )

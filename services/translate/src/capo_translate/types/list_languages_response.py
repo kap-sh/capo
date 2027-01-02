@@ -22,19 +22,21 @@ class ListLanguagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLanguagesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLanguagesResponse:
     out: ListLanguagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Languages") is not None:
         import capo_translate.types.languages_list
 
-        out["languages"] = capo_translate.types.languages_list.deserialize_aws_json_1_1(
-            data["Languages"]
+        out["languages"] = (
+            capo_translate.types.languages_list._deserialize_aws_json_1_1(
+                data["Languages"]
+            )
         )
     if data.get("DisplayLanguageCode") is not None:
         import capo_translate.types.display_language_code
 
         out["display_language_code"] = (
-            capo_translate.types.display_language_code.deserialize_aws_json_1_1(
+            capo_translate.types.display_language_code._deserialize_aws_json_1_1(
                 data["DisplayLanguageCode"]
             )
         )
@@ -44,19 +46,19 @@ def deserialize_aws_json_1_1(data: dict) -> ListLanguagesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListLanguagesResponse:
+def _deserialize_cbor(data: dict) -> ListLanguagesResponse:
     out: ListLanguagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Languages") is not None:
         import capo_translate.types.languages_list
 
-        out["languages"] = capo_translate.types.languages_list.deserialize_cbor(
+        out["languages"] = capo_translate.types.languages_list._deserialize_cbor(
             data["Languages"]
         )
     if data.get("DisplayLanguageCode") is not None:
         import capo_translate.types.display_language_code
 
         out["display_language_code"] = (
-            capo_translate.types.display_language_code.deserialize_cbor(
+            capo_translate.types.display_language_code._deserialize_cbor(
                 data["DisplayLanguageCode"]
             )
         )

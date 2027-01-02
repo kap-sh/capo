@@ -33,7 +33,7 @@ class AddCommunicationToCaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddCommunicationToCaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddCommunicationToCaseRequest) -> dict:
     out: dict = {}
     if "case_id" in value:
         out["caseId"] = value["case_id"]
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: AddCommunicationToCaseRequest) -> dict:
         import capo_support.types.cc_email_address_list
 
         out["ccEmailAddresses"] = (
-            capo_support.types.cc_email_address_list.serialize_aws_json_1_1(
+            capo_support.types.cc_email_address_list._serialize_aws_json_1_1(
                 value["cc_email_addresses"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: AddCommunicationToCaseRequest) -> dict:
     if "upload_ids" in value:
         import capo_support.types.upload_ids
 
-        out["uploadIds"] = capo_support.types.upload_ids.serialize_aws_json_1_1(
+        out["uploadIds"] = capo_support.types.upload_ids._serialize_aws_json_1_1(
             value["upload_ids"]
         )
     if "dry_run" in value:

@@ -14,11 +14,11 @@ class AnalyticsSessionGroupBySpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsSessionGroupBySpecification) -> dict:
+def _serialize_json(value: AnalyticsSessionGroupBySpecification) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.analytics_session_field
 
-    out["name"] = capo_lex_models_v2.types.analytics_session_field.serialize_json(
+    out["name"] = capo_lex_models_v2.types.analytics_session_field._serialize_json(
         value["name"]
     )
     return out

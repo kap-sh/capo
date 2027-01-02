@@ -26,7 +26,7 @@ ChatChannel: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatChannel) -> dict:
+def _serialize_json(value: ChatChannel) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ChatChannel: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: ChatChannel) -> dict:
         import capo_ssm_incidents.types.empty_chat_channel
 
         return {
-            "empty": capo_ssm_incidents.types.empty_chat_channel.serialize_json(
+            "empty": capo_ssm_incidents.types.empty_chat_channel._serialize_json(
                 value["empty"]
             )
         }
@@ -43,7 +43,7 @@ def serialize_json(value: ChatChannel) -> dict:
         import capo_ssm_incidents.types.chatbot_sns_configuration_set
 
         return {
-            "chatbotSns": capo_ssm_incidents.types.chatbot_sns_configuration_set.serialize_json(
+            "chatbotSns": capo_ssm_incidents.types.chatbot_sns_configuration_set._serialize_json(
                 value["chatbotSns"]
             )
         }
@@ -51,12 +51,12 @@ def serialize_json(value: ChatChannel) -> dict:
         raise SerializationError("ChatChannel: no variant present")
 
 
-def deserialize_json(data: dict) -> ChatChannel:
+def _deserialize_json(data: dict) -> ChatChannel:
     if data.get("empty") is not None:
         import capo_ssm_incidents.types.empty_chat_channel
 
         return {
-            "empty": capo_ssm_incidents.types.empty_chat_channel.deserialize_json(
+            "empty": capo_ssm_incidents.types.empty_chat_channel._deserialize_json(
                 data["empty"]
             )
         }
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ChatChannel:
         import capo_ssm_incidents.types.chatbot_sns_configuration_set
 
         return {
-            "chatbotSns": capo_ssm_incidents.types.chatbot_sns_configuration_set.deserialize_json(
+            "chatbotSns": capo_ssm_incidents.types.chatbot_sns_configuration_set._deserialize_json(
                 data["chatbotSns"]
             )
         }

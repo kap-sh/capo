@@ -22,11 +22,11 @@ class UpdateMarketplaceModelEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMarketplaceModelEndpointRequest) -> dict:
+def _serialize_json(value: UpdateMarketplaceModelEndpointRequest) -> dict:
     out: dict = {}
     import capo_bedrock.types.endpoint_config
 
-    out["endpointConfig"] = capo_bedrock.types.endpoint_config.serialize_json(
+    out["endpointConfig"] = capo_bedrock.types.endpoint_config._serialize_json(
         value["endpoint_config"]
     )
     if "client_request_token" in value:

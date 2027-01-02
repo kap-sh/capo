@@ -24,12 +24,12 @@ class UpdatePublisherAssociationApprovalStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePublisherAssociationApprovalStatusRequest) -> dict:
+def _serialize_json(value: UpdatePublisherAssociationApprovalStatusRequest) -> dict:
     out: dict = {}
     import capo_agent_registry_control.types.association_approval_status
 
     out["approvalStatus"] = (
-        capo_agent_registry_control.types.association_approval_status.serialize_json(
+        capo_agent_registry_control.types.association_approval_status._serialize_json(
             value["approval_status"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: UpdatePublisherAssociationApprovalStatusRequest) -> di
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdatePublisherAssociationApprovalStatusRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

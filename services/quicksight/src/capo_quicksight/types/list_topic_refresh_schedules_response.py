@@ -28,7 +28,7 @@ class ListTopicRefreshSchedulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTopicRefreshSchedulesResponse:
+def _deserialize_json(data: dict) -> ListTopicRefreshSchedulesResponse:
     out: ListTopicRefreshSchedulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:
         out["topic_id"] = data["TopicId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ListTopicRefreshSchedulesResponse:
         import capo_quicksight.types.topic_refresh_schedule_summaries
 
         out["refresh_schedules"] = (
-            capo_quicksight.types.topic_refresh_schedule_summaries.deserialize_json(
+            capo_quicksight.types.topic_refresh_schedule_summaries._deserialize_json(
                 data["RefreshSchedules"]
             )
         )

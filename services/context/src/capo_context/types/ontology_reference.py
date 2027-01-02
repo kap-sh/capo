@@ -19,7 +19,7 @@ class OntologyReference(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OntologyReference) -> dict:
+def _serialize_cbor(value: OntologyReference) -> dict:
     out: dict = {}
     out["ontologyId"] = value["ontology_id"]
     if "ontology_version" in value:

@@ -17,9 +17,9 @@ TimecodeBurninPosition: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeBurninPosition) -> str:
+def _serialize_json(value: TimecodeBurninPosition) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimecodeBurninPosition:
+def _deserialize_json(data: str) -> TimecodeBurninPosition:
     return cast(TimecodeBurninPosition, data)

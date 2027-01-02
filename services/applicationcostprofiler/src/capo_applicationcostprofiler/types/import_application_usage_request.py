@@ -16,12 +16,12 @@ class ImportApplicationUsageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportApplicationUsageRequest) -> dict:
+def _serialize_json(value: ImportApplicationUsageRequest) -> dict:
     out: dict = {}
     import capo_applicationcostprofiler.types.source_s3_location
 
     out["sourceS3Location"] = (
-        capo_applicationcostprofiler.types.source_s3_location.serialize_json(
+        capo_applicationcostprofiler.types.source_s3_location._serialize_json(
             value["source_s3_location"]
         )
     )

@@ -21,14 +21,14 @@ class DescribePrincipalIdFormatResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribePrincipalIdFormatResult:
+def _deserialize_ec2_query(el: Element) -> DescribePrincipalIdFormatResult:
     out: DescribePrincipalIdFormatResult = {}  # type: ignore[typeddict-item]
     child_principals = el.find("principalSet")
     if child_principals is not None:
         import capo_ec2.types.principal_id_format_list
 
         out["principals"] = (
-            capo_ec2.types.principal_id_format_list.deserialize_ec2_query(
+            capo_ec2.types.principal_id_format_list._deserialize_ec2_query(
                 child_principals
             )
         )

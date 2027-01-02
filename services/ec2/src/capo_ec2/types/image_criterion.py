@@ -44,14 +44,14 @@ class ImageCriterion(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImageCriterion:
+def _deserialize_ec2_query(el: Element) -> ImageCriterion:
     out: ImageCriterion = {}  # type: ignore[typeddict-item]
     child_image_providers = el.find("imageProviderSet")
     if child_image_providers is not None:
         import capo_ec2.types.image_provider_list
 
         out["image_providers"] = (
-            capo_ec2.types.image_provider_list.deserialize_ec2_query(
+            capo_ec2.types.image_provider_list._deserialize_ec2_query(
                 child_image_providers
             )
         )
@@ -60,7 +60,7 @@ def deserialize_ec2_query(el: Element) -> ImageCriterion:
         import capo_ec2.types.marketplace_product_code_list
 
         out["marketplace_product_codes"] = (
-            capo_ec2.types.marketplace_product_code_list.deserialize_ec2_query(
+            capo_ec2.types.marketplace_product_code_list._deserialize_ec2_query(
                 child_marketplace_product_codes
             )
         )
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> ImageCriterion:
     if child_image_names is not None:
         import capo_ec2.types.image_name_list
 
-        out["image_names"] = capo_ec2.types.image_name_list.deserialize_ec2_query(
+        out["image_names"] = capo_ec2.types.image_name_list._deserialize_ec2_query(
             child_image_names
         )
     child_deprecation_time_condition = el.find("deprecationTimeCondition")
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> ImageCriterion:
         import capo_ec2.types.deprecation_time_condition
 
         out["deprecation_time_condition"] = (
-            capo_ec2.types.deprecation_time_condition.deserialize_ec2_query(
+            capo_ec2.types.deprecation_time_condition._deserialize_ec2_query(
                 child_deprecation_time_condition
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> ImageCriterion:
         import capo_ec2.types.creation_date_condition
 
         out["creation_date_condition"] = (
-            capo_ec2.types.creation_date_condition.deserialize_ec2_query(
+            capo_ec2.types.creation_date_condition._deserialize_ec2_query(
                 child_creation_date_condition
             )
         )
@@ -94,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> ImageCriterion:
         import capo_ec2.types.image_watermark_filter_response_list
 
         out["image_watermarks"] = (
-            capo_ec2.types.image_watermark_filter_response_list.deserialize_ec2_query(
+            capo_ec2.types.image_watermark_filter_response_list._deserialize_ec2_query(
                 child_image_watermarks
             )
         )
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> ImageCriterion:
         import capo_ec2.types.scan_result_condition
 
         out["scan_result_condition"] = (
-            capo_ec2.types.scan_result_condition.deserialize_ec2_query(
+            capo_ec2.types.scan_result_condition._deserialize_ec2_query(
                 child_scan_result_condition
             )
         )

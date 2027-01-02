@@ -30,13 +30,13 @@ class ZeppelinApplicationConfigurationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ZeppelinApplicationConfigurationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ZeppelinApplicationConfigurationUpdate) -> dict:
     out: dict = {}
     if "monitoring_configuration_update" in value:
         import capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_update
 
         out["MonitoringConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_update._serialize_aws_json_1_1(
                 value["monitoring_configuration_update"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: ZeppelinApplicationConfigurationUpdate) -> dic
         import capo_kinesis_analytics_v2.types.catalog_configuration_update
 
         out["CatalogConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.catalog_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.catalog_configuration_update._serialize_aws_json_1_1(
                 value["catalog_configuration_update"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ZeppelinApplicationConfigurationUpdate) -> dic
         import capo_kinesis_analytics_v2.types.deploy_as_application_configuration_update
 
         out["DeployAsApplicationConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.deploy_as_application_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.deploy_as_application_configuration_update._serialize_aws_json_1_1(
                 value["deploy_as_application_configuration_update"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: ZeppelinApplicationConfigurationUpdate) -> dic
         import capo_kinesis_analytics_v2.types.custom_artifacts_configuration_list
 
         out["CustomArtifactsConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.custom_artifacts_configuration_list.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.custom_artifacts_configuration_list._serialize_aws_json_1_1(
                 value["custom_artifacts_configuration_update"]
             )
         )

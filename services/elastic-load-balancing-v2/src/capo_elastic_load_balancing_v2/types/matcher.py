@@ -19,7 +19,7 @@ class Matcher(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Matcher, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Matcher, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "http_code" in value:
         pairs.append((f"{key_prefix}HttpCode", str(value["http_code"])))
@@ -27,7 +27,7 @@ def serialize_query(value: Matcher, pairs: list[tuple[str, str]], prefix: str) -
         pairs.append((f"{key_prefix}GrpcCode", str(value["grpc_code"])))
 
 
-def deserialize_query(el: Element) -> Matcher:
+def _deserialize_query(el: Element) -> Matcher:
     out: Matcher = {}  # type: ignore[typeddict-item]
     child_http_code = el.find("HttpCode")
     if child_http_code is not None:

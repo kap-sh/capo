@@ -14,7 +14,7 @@ class UpdatePublicDnsNamespaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdatePublicDnsNamespaceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdatePublicDnsNamespaceResponse:
     out: UpdatePublicDnsNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdatePublicDnsNamespaceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdatePublicDnsNamespaceResponse:
+def _deserialize_cbor(data: dict) -> UpdatePublicDnsNamespaceResponse:
     out: UpdatePublicDnsNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]

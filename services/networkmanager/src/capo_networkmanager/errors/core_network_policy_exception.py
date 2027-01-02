@@ -21,7 +21,7 @@ class CoreNetworkPolicyException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkPolicyException_:
+def _deserialize_json(data: dict) -> CoreNetworkPolicyException_:
     out: CoreNetworkPolicyException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> CoreNetworkPolicyException_:
         import capo_networkmanager.types.core_network_policy_error_list
 
         out["errors"] = (
-            capo_networkmanager.types.core_network_policy_error_list.deserialize_json(
+            capo_networkmanager.types.core_network_policy_error_list._deserialize_json(
                 data["Errors"]
             )
         )
@@ -61,7 +61,7 @@ class CoreNetworkPolicyException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "CoreNetworkPolicyException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

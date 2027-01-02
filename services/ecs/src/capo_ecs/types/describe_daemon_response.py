@@ -14,12 +14,12 @@ class DescribeDaemonResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDaemonResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDaemonResponse:
     out: DescribeDaemonResponse = {}  # type: ignore[typeddict-item]
     if data.get("daemon") is not None:
         import capo_ecs.types.daemon_detail
 
-        out["daemon"] = capo_ecs.types.daemon_detail.deserialize_aws_json_1_1(
+        out["daemon"] = capo_ecs.types.daemon_detail._deserialize_aws_json_1_1(
             data["daemon"]
         )
     return out

@@ -9,12 +9,12 @@ __listOfMember: TypeAlias = list["capo_macie2.types.member.Member"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMember:
+def _deserialize_json(data: list) -> __listOfMember:
     import capo_macie2.types.member
 
     out: __listOfMember = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.member.deserialize_json(item))
+        out.append(capo_macie2.types.member._deserialize_json(item))
     return out

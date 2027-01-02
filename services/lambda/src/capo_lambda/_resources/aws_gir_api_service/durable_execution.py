@@ -103,11 +103,11 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_response
 
-            return capo_lambda.types.get_durable_execution_response.redact_sensitive(
+            return capo_lambda.types.get_durable_execution_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDurableExecution", redact_output=_redact_output),
         )
@@ -174,10 +174,8 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.checkpoint_durable_execution_request
 
-            return (
-                capo_lambda.types.checkpoint_durable_execution_request.redact_sensitive(
-                    input_
-                )
+            return capo_lambda.types.checkpoint_durable_execution_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -185,11 +183,11 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.checkpoint_durable_execution_response
 
-            return capo_lambda.types.checkpoint_durable_execution_response.redact_sensitive(
+            return capo_lambda.types.checkpoint_durable_execution_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CheckpointDurableExecution",
@@ -249,7 +247,7 @@ class DurableExecution:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDurableExecution")
         )
         input_: capo_lambda.types.delete_durable_execution_request.DeleteDurableExecutionRequest = {
@@ -316,11 +314,11 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_history_response
 
-            return capo_lambda.types.get_durable_execution_history_response.redact_sensitive(
+            return capo_lambda.types.get_durable_execution_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDurableExecutionHistory", redact_output=_redact_output
@@ -393,13 +391,11 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_state_response
 
-            return (
-                capo_lambda.types.get_durable_execution_state_response.redact_sensitive(
-                    output
-                )
+            return capo_lambda.types.get_durable_execution_state_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDurableExecutionState", redact_output=_redact_output),
         )
@@ -472,11 +468,11 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.pause_durable_execution_request
 
-            return capo_lambda.types.pause_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.pause_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PauseDurableExecution", redact_input=_redact_input),
         )
@@ -546,11 +542,11 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.resume_durable_execution_request
 
-            return capo_lambda.types.resume_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.resume_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ResumeDurableExecution", redact_input=_redact_input),
         )
@@ -617,11 +613,11 @@ class DurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.stop_durable_execution_request
 
-            return capo_lambda.types.stop_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.stop_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopDurableExecution", redact_input=_redact_input),
         )
@@ -691,11 +687,11 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_response
 
-            return capo_lambda.types.get_durable_execution_response.redact_sensitive(
+            return capo_lambda.types.get_durable_execution_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDurableExecution", redact_output=_redact_output),
         )
@@ -763,10 +759,8 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.checkpoint_durable_execution_request
 
-            return (
-                capo_lambda.types.checkpoint_durable_execution_request.redact_sensitive(
-                    input_
-                )
+            return capo_lambda.types.checkpoint_durable_execution_request._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -774,11 +768,11 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.checkpoint_durable_execution_response
 
-            return capo_lambda.types.checkpoint_durable_execution_response.redact_sensitive(
+            return capo_lambda.types.checkpoint_durable_execution_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CheckpointDurableExecution",
@@ -839,7 +833,7 @@ class AsyncDurableExecution:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDurableExecution")
         )
         input_: capo_lambda.types.delete_durable_execution_request.DeleteDurableExecutionRequest = {
@@ -907,11 +901,11 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_history_response
 
-            return capo_lambda.types.get_durable_execution_history_response.redact_sensitive(
+            return capo_lambda.types.get_durable_execution_history_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetDurableExecutionHistory", redact_output=_redact_output
@@ -985,13 +979,11 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.get_durable_execution_state_response
 
-            return (
-                capo_lambda.types.get_durable_execution_state_response.redact_sensitive(
-                    output
-                )
+            return capo_lambda.types.get_durable_execution_state_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDurableExecutionState", redact_output=_redact_output),
         )
@@ -1065,11 +1057,11 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.pause_durable_execution_request
 
-            return capo_lambda.types.pause_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.pause_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PauseDurableExecution", redact_input=_redact_input),
         )
@@ -1140,11 +1132,11 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.resume_durable_execution_request
 
-            return capo_lambda.types.resume_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.resume_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ResumeDurableExecution", redact_input=_redact_input),
         )
@@ -1212,11 +1204,11 @@ class AsyncDurableExecution:
         ) -> dict[str, Any]:
             import capo_lambda.types.stop_durable_execution_request
 
-            return capo_lambda.types.stop_durable_execution_request.redact_sensitive(
+            return capo_lambda.types.stop_durable_execution_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("StopDurableExecution", redact_input=_redact_input),
         )

@@ -14,10 +14,10 @@ class CancelUpdateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelUpdateResponse:
+def _deserialize_json(data: dict) -> CancelUpdateResponse:
     out: CancelUpdateResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:
         import capo_eks.types.update
 
-        out["update"] = capo_eks.types.update.deserialize_json(data["update"])
+        out["update"] = capo_eks.types.update._deserialize_json(data["update"])
     return out

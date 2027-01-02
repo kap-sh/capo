@@ -41,13 +41,13 @@ class SopRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SopRecommendation:
+def _deserialize_json(data: dict) -> SopRecommendation:
     out: SopRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("serviceType") is not None:
         import capo_resiliencehub.types.sop_service_type
 
         out["service_type"] = (
-            capo_resiliencehub.types.sop_service_type.deserialize_json(
+            capo_resiliencehub.types.sop_service_type._deserialize_json(
                 data["serviceType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> SopRecommendation:
         import capo_resiliencehub.types.recommendation_item_list
 
         out["items"] = (
-            capo_resiliencehub.types.recommendation_item_list.deserialize_json(
+            capo_resiliencehub.types.recommendation_item_list._deserialize_json(
                 data["items"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> SopRecommendation:
         import capo_resiliencehub.types.recommendation_status
 
         out["recommendation_status"] = (
-            capo_resiliencehub.types.recommendation_status.deserialize_json(
+            capo_resiliencehub.types.recommendation_status._deserialize_json(
                 data["recommendationStatus"]
             )
         )

@@ -14,6 +14,6 @@ class DeleteMapRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMapRequest) -> dict:
+def _serialize_json(value: DeleteMapRequest) -> dict:
     out: dict = {}
     return out

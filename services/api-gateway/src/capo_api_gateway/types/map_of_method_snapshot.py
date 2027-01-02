@@ -13,12 +13,12 @@ MapOfMethodSnapshot: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MapOfMethodSnapshot:
+def _deserialize_json(data: dict) -> MapOfMethodSnapshot:
     out: MapOfMethodSnapshot = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_api_gateway.types.method_snapshot
 
-        out[key] = capo_api_gateway.types.method_snapshot.deserialize_json(value)
+        out[key] = capo_api_gateway.types.method_snapshot._deserialize_json(value)
     return out

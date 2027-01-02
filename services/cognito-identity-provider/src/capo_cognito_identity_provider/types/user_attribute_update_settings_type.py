@@ -16,26 +16,26 @@ class UserAttributeUpdateSettingsType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserAttributeUpdateSettingsType) -> dict:
+def _serialize_aws_json_1_1(value: UserAttributeUpdateSettingsType) -> dict:
     out: dict = {}
     if "attributes_require_verification_before_update" in value:
         import capo_cognito_identity_provider.types.attributes_require_verification_before_update_type
 
         out["AttributesRequireVerificationBeforeUpdate"] = (
-            capo_cognito_identity_provider.types.attributes_require_verification_before_update_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attributes_require_verification_before_update_type._serialize_aws_json_1_1(
                 value["attributes_require_verification_before_update"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserAttributeUpdateSettingsType:
+def _deserialize_aws_json_1_1(data: dict) -> UserAttributeUpdateSettingsType:
     out: UserAttributeUpdateSettingsType = {}  # type: ignore[typeddict-item]
     if data.get("AttributesRequireVerificationBeforeUpdate") is not None:
         import capo_cognito_identity_provider.types.attributes_require_verification_before_update_type
 
         out["attributes_require_verification_before_update"] = (
-            capo_cognito_identity_provider.types.attributes_require_verification_before_update_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attributes_require_verification_before_update_type._deserialize_aws_json_1_1(
                 data["AttributesRequireVerificationBeforeUpdate"]
             )
         )

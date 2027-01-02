@@ -11,7 +11,7 @@ ExperimentRunSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ExperimentRunSummaryList:
+def _deserialize_cbor(data: list) -> ExperimentRunSummaryList:
     import capo_cloudwatchomni.types.experiment_run_summary
 
     out: ExperimentRunSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_cbor(data: list) -> ExperimentRunSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.experiment_run_summary.deserialize_cbor(item)
+            capo_cloudwatchomni.types.experiment_run_summary._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: ExperimentRunSummaryList) -> list[Any]:
+def _redact_sensitive(value: ExperimentRunSummaryList) -> list[Any]:
     import capo_cloudwatchomni.types.experiment_run_summary
 
     return [
-        capo_cloudwatchomni.types.experiment_run_summary.redact_sensitive(item)
+        capo_cloudwatchomni.types.experiment_run_summary._redact_sensitive(item)
         for item in value
     ]

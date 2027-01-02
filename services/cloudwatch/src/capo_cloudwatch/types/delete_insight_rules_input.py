@@ -14,13 +14,13 @@ class DeleteInsightRulesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteInsightRulesInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteInsightRulesInput) -> dict:
     out: dict = {}
     if "rule_names" in value:
         import capo_cloudwatch.types.insight_rule_names
 
         out["RuleNames"] = (
-            capo_cloudwatch.types.insight_rule_names.serialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rule_names._serialize_aws_json_1_0(
                 value["rule_names"]
             )
         )
@@ -28,25 +28,25 @@ def serialize_aws_json_1_0(value: DeleteInsightRulesInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteInsightRulesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "rule_names" in value:
         import capo_cloudwatch.types.insight_rule_names
 
-        capo_cloudwatch.types.insight_rule_names.serialize_query(
+        capo_cloudwatch.types.insight_rule_names._serialize_query(
             value["rule_names"], pairs, f"{key_prefix}RuleNames"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteInsightRulesInput) -> dict:
+def _serialize_cbor(value: DeleteInsightRulesInput) -> dict:
     out: dict = {}
     if "rule_names" in value:
         import capo_cloudwatch.types.insight_rule_names
 
-        out["RuleNames"] = capo_cloudwatch.types.insight_rule_names.serialize_cbor(
+        out["RuleNames"] = capo_cloudwatch.types.insight_rule_names._serialize_cbor(
             value["rule_names"]
         )
     return out

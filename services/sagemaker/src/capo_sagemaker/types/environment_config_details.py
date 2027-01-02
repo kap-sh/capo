@@ -19,13 +19,13 @@ class EnvironmentConfigDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EnvironmentConfigDetails:
+def _deserialize_aws_json_1_1(data: dict) -> EnvironmentConfigDetails:
     out: EnvironmentConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("FSxLustreConfig") is not None:
         import capo_sagemaker.types.f_sx_lustre_config
 
         out["f_sx_lustre_config"] = (
-            capo_sagemaker.types.f_sx_lustre_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.f_sx_lustre_config._deserialize_aws_json_1_1(
                 data["FSxLustreConfig"]
             )
         )

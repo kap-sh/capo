@@ -30,7 +30,7 @@ class CreateManagedApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateManagedApiResponse:
+def _deserialize_json(data: dict) -> CreateManagedApiResponse:
     out: CreateManagedApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("managedApiId") is not None:
         out["managed_api_id"] = data["managedApiId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CreateManagedApiResponse:
     if data.get("apiSignature") is not None:
         import capo_apiportal.types.api_signature
 
-        out["api_signature"] = capo_apiportal.types.api_signature.deserialize_json(
+        out["api_signature"] = capo_apiportal.types.api_signature._deserialize_json(
             data["apiSignature"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> CreateManagedApiResponse:
     if data.get("createdAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["created_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CreateManagedApiResponse:
     if data.get("updatedAt") is not None:
         import capo_apiportal.types._prelude.timestamp
 
-        out["updated_at"] = capo_apiportal.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_apiportal.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -71,5 +71,5 @@ def deserialize_json(data: dict) -> CreateManagedApiResponse:
     if data.get("tags") is not None:
         import capo_apiportal.types.tags
 
-        out["tags"] = capo_apiportal.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apiportal.types.tags._deserialize_json(data["tags"])
     return out

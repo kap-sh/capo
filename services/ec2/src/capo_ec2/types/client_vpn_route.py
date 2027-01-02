@@ -34,7 +34,7 @@ class ClientVpnRoute(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientVpnRoute:
+def _deserialize_ec2_query(el: Element) -> ClientVpnRoute:
     out: ClientVpnRoute = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")
     if child_client_vpn_endpoint_id is not None:
@@ -55,7 +55,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnRoute:
     if child_status is not None:
         import capo_ec2.types.client_vpn_route_status
 
-        out["status"] = capo_ec2.types.client_vpn_route_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.client_vpn_route_status._deserialize_ec2_query(
             child_status
         )
     child_description = el.find("description")

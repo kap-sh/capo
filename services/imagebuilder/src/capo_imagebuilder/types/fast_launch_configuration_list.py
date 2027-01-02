@@ -11,18 +11,18 @@ FastLaunchConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FastLaunchConfigurationList) -> list:
+def _serialize_json(value: FastLaunchConfigurationList) -> list:
     import capo_imagebuilder.types.fast_launch_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_imagebuilder.types.fast_launch_configuration.serialize_json(item)
+            capo_imagebuilder.types.fast_launch_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> FastLaunchConfigurationList:
+def _deserialize_json(data: list) -> FastLaunchConfigurationList:
     import capo_imagebuilder.types.fast_launch_configuration
 
     out: FastLaunchConfigurationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> FastLaunchConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.fast_launch_configuration.deserialize_json(item)
+            capo_imagebuilder.types.fast_launch_configuration._deserialize_json(item)
         )
     return out

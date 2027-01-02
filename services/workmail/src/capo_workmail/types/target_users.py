@@ -9,9 +9,9 @@ TargetUsers: TypeAlias = list["capo_workmail.types.entity_identifier.EntityIdent
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetUsers) -> list:
+def _serialize_aws_json_1_1(value: TargetUsers) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> TargetUsers:
+def _deserialize_aws_json_1_1(data: list) -> TargetUsers:
     return [item for item in data if item is not None]

@@ -22,7 +22,7 @@ class ResetSecurityGroupAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ResetSecurityGroupAttributeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_ec2_query(
     if "attribute" in value:
         import capo_ec2.types.security_group_attribute_name
 
-        capo_ec2.types.security_group_attribute_name.serialize_ec2_query(
+        capo_ec2.types.security_group_attribute_name._serialize_ec2_query(
             value["attribute"], pairs, f"{key_prefix}Attribute"
         )
     if "dry_run" in value:

@@ -23,7 +23,7 @@ class OpenXJsonSerDe(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenXJsonSerDe) -> dict:
+def _serialize_aws_json_1_1(value: OpenXJsonSerDe) -> dict:
     out: dict = {}
     if "convert_dots_in_json_keys_to_underscores" in value:
         out["ConvertDotsInJsonKeysToUnderscores"] = value[
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: OpenXJsonSerDe) -> dict:
         import capo_firehose.types.column_to_json_key_mappings
 
         out["ColumnToJsonKeyMappings"] = (
-            capo_firehose.types.column_to_json_key_mappings.serialize_aws_json_1_1(
+            capo_firehose.types.column_to_json_key_mappings._serialize_aws_json_1_1(
                 value["column_to_json_key_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OpenXJsonSerDe:
+def _deserialize_aws_json_1_1(data: dict) -> OpenXJsonSerDe:
     out: OpenXJsonSerDe = {}  # type: ignore[typeddict-item]
     if data.get("ConvertDotsInJsonKeysToUnderscores") is not None:
         out["convert_dots_in_json_keys_to_underscores"] = data[
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenXJsonSerDe:
         import capo_firehose.types.column_to_json_key_mappings
 
         out["column_to_json_key_mappings"] = (
-            capo_firehose.types.column_to_json_key_mappings.deserialize_aws_json_1_1(
+            capo_firehose.types.column_to_json_key_mappings._deserialize_aws_json_1_1(
                 data["ColumnToJsonKeyMappings"]
             )
         )

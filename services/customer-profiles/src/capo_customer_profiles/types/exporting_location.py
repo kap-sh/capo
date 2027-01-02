@@ -16,13 +16,13 @@ class ExportingLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportingLocation:
+def _deserialize_json(data: dict) -> ExportingLocation:
     out: ExportingLocation = {}  # type: ignore[typeddict-item]
     if data.get("S3Exporting") is not None:
         import capo_customer_profiles.types.s3_exporting_location
 
         out["s3_exporting"] = (
-            capo_customer_profiles.types.s3_exporting_location.deserialize_json(
+            capo_customer_profiles.types.s3_exporting_location._deserialize_json(
                 data["S3Exporting"]
             )
         )

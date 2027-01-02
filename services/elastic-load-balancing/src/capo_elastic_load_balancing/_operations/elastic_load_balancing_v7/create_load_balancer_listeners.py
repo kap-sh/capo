@@ -42,23 +42,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "CertificateNotFound":
-            raise capo_elastic_load_balancing.errors.certificate_not_found_exception.CertificateNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.certificate_not_found_exception.CertificateNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "DuplicateListener":
-            raise capo_elastic_load_balancing.errors.duplicate_listener_exception.DuplicateListenerException.from_query(
+            raise capo_elastic_load_balancing.errors.duplicate_listener_exception.DuplicateListenerException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedProtocol":
-            raise capo_elastic_load_balancing.errors.unsupported_protocol_exception.UnsupportedProtocolException.from_query(
+            raise capo_elastic_load_balancing.errors.unsupported_protocol_exception.UnsupportedProtocolException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -129,7 +129,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateLoadBalancerListeners"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.create_load_balancer_listener_input.serialize_query(
+    capo_elastic_load_balancing.types.create_load_balancer_listener_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

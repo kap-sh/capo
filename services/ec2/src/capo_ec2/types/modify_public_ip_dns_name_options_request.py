@@ -22,7 +22,7 @@ class ModifyPublicIpDnsNameOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyPublicIpDnsNameOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -35,7 +35,7 @@ def serialize_ec2_query(
     if "hostname_type" in value:
         import capo_ec2.types.public_ip_dns_option
 
-        capo_ec2.types.public_ip_dns_option.serialize_ec2_query(
+        capo_ec2.types.public_ip_dns_option._serialize_ec2_query(
             value["hostname_type"], pairs, f"{key_prefix}HostnameType"
         )
     if "dry_run" in value:

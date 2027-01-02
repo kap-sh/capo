@@ -17,12 +17,12 @@ class ListAssetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssetsResponse:
+def _deserialize_json(data: dict) -> ListAssetsResponse:
     out: ListAssetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_devops_agent.types.asset_list
 
-        out["items"] = capo_devops_agent.types.asset_list.deserialize_json(
+        out["items"] = capo_devops_agent.types.asset_list._deserialize_json(
             data["items"]
         )
     else:

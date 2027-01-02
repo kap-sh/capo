@@ -32,7 +32,7 @@ class GetParametersByPathRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetParametersByPathRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetParametersByPathRequest) -> dict:
     out: dict = {}
     out["Path"] = value["path"]
     if "recursive" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: GetParametersByPathRequest) -> dict:
         import capo_ssm.types.parameter_string_filter_list
 
         out["ParameterFilters"] = (
-            capo_ssm.types.parameter_string_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.parameter_string_filter_list._serialize_aws_json_1_1(
                 value["parameter_filters"]
             )
         )

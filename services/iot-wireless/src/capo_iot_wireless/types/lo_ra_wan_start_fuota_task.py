@@ -13,12 +13,12 @@ class LoRaWANStartFuotaTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANStartFuotaTask) -> dict:
+def _serialize_json(value: LoRaWANStartFuotaTask) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_iot_wireless.types.start_time
 
-        out["StartTime"] = capo_iot_wireless.types.start_time.serialize_json(
+        out["StartTime"] = capo_iot_wireless.types.start_time._serialize_json(
             value["start_time"]
         )
     return out

@@ -24,13 +24,13 @@ class BackupDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BackupDescription:
+def _deserialize_aws_json_1_0(data: dict) -> BackupDescription:
     out: BackupDescription = {}  # type: ignore[typeddict-item]
     if data.get("BackupDetails") is not None:
         import capo_dynamodb.types.backup_details
 
         out["backup_details"] = (
-            capo_dynamodb.types.backup_details.deserialize_aws_json_1_0(
+            capo_dynamodb.types.backup_details._deserialize_aws_json_1_0(
                 data["BackupDetails"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> BackupDescription:
         import capo_dynamodb.types.source_table_details
 
         out["source_table_details"] = (
-            capo_dynamodb.types.source_table_details.deserialize_aws_json_1_0(
+            capo_dynamodb.types.source_table_details._deserialize_aws_json_1_0(
                 data["SourceTableDetails"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> BackupDescription:
         import capo_dynamodb.types.source_table_feature_details
 
         out["source_table_feature_details"] = (
-            capo_dynamodb.types.source_table_feature_details.deserialize_aws_json_1_0(
+            capo_dynamodb.types.source_table_feature_details._deserialize_aws_json_1_0(
                 data["SourceTableFeatureDetails"]
             )
         )

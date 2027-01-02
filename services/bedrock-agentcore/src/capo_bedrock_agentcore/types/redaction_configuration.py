@@ -21,13 +21,13 @@ class RedactionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactionConfiguration) -> dict:
+def _serialize_json(value: RedactionConfiguration) -> dict:
     out: dict = {}
     if "identifiers" in value:
         import capo_bedrock_agentcore.types.redaction_identifier_list
 
         out["identifiers"] = (
-            capo_bedrock_agentcore.types.redaction_identifier_list.serialize_json(
+            capo_bedrock_agentcore.types.redaction_identifier_list._serialize_json(
                 value["identifiers"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: RedactionConfiguration) -> dict:
         import capo_bedrock_agentcore.types.custom_data_identifier_list
 
         out["customDataIdentifiers"] = (
-            capo_bedrock_agentcore.types.custom_data_identifier_list.serialize_json(
+            capo_bedrock_agentcore.types.custom_data_identifier_list._serialize_json(
                 value["custom_data_identifiers"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RedactionConfiguration:
+def _deserialize_json(data: dict) -> RedactionConfiguration:
     out: RedactionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("identifiers") is not None:
         import capo_bedrock_agentcore.types.redaction_identifier_list
 
         out["identifiers"] = (
-            capo_bedrock_agentcore.types.redaction_identifier_list.deserialize_json(
+            capo_bedrock_agentcore.types.redaction_identifier_list._deserialize_json(
                 data["identifiers"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RedactionConfiguration:
         import capo_bedrock_agentcore.types.custom_data_identifier_list
 
         out["custom_data_identifiers"] = (
-            capo_bedrock_agentcore.types.custom_data_identifier_list.deserialize_json(
+            capo_bedrock_agentcore.types.custom_data_identifier_list._deserialize_json(
                 data["customDataIdentifiers"]
             )
         )

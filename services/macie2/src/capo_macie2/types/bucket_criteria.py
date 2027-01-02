@@ -13,13 +13,13 @@ BucketCriteria: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: BucketCriteria) -> dict:
+def _serialize_json(input_to_serialize: BucketCriteria) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_macie2.types.bucket_criteria_additional_properties
 
         out[key] = (
-            capo_macie2.types.bucket_criteria_additional_properties.serialize_json(
+            capo_macie2.types.bucket_criteria_additional_properties._serialize_json(
                 value
             )
         )

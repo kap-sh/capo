@@ -25,7 +25,7 @@ class TapeRecoveryPointInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TapeRecoveryPointInfo:
+def _deserialize_aws_json_1_1(data: dict) -> TapeRecoveryPointInfo:
     out: TapeRecoveryPointInfo = {}  # type: ignore[typeddict-item]
     if data.get("TapeARN") is not None:
         out["tape_arn"] = data["TapeARN"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> TapeRecoveryPointInfo:
         import capo_storage_gateway.types.time
 
         out["tape_recovery_point_time"] = (
-            capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.time._deserialize_aws_json_1_1(
                 data["TapeRecoveryPointTime"]
             )
         )

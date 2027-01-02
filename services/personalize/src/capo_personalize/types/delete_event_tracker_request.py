@@ -14,7 +14,7 @@ class DeleteEventTrackerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEventTrackerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEventTrackerRequest) -> dict:
     out: dict = {}
     out["eventTrackerArn"] = value["event_tracker_arn"]
     return out

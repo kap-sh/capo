@@ -69,7 +69,7 @@ class ContactSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactSearchSummary:
+def _deserialize_json(data: dict) -> ContactSearchSummary:
     out: ContactSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -83,19 +83,19 @@ def deserialize_json(data: dict) -> ContactSearchSummary:
         import capo_connect.types.contact_initiation_method
 
         out["initiation_method"] = (
-            capo_connect.types.contact_initiation_method.deserialize_json(
+            capo_connect.types.contact_initiation_method._deserialize_json(
                 data["InitiationMethod"]
             )
         )
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     if data.get("QueueInfo") is not None:
         import capo_connect.types.contact_search_summary_queue_info
 
         out["queue_info"] = (
-            capo_connect.types.contact_search_summary_queue_info.deserialize_json(
+            capo_connect.types.contact_search_summary_queue_info._deserialize_json(
                 data["QueueInfo"]
             )
         )
@@ -103,33 +103,33 @@ def deserialize_json(data: dict) -> ContactSearchSummary:
         import capo_connect.types.contact_search_summary_agent_info
 
         out["agent_info"] = (
-            capo_connect.types.contact_search_summary_agent_info.deserialize_json(
+            capo_connect.types.contact_search_summary_agent_info._deserialize_json(
                 data["AgentInfo"]
             )
         )
     if data.get("InitiationTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["initiation_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["initiation_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["InitiationTimestamp"]
         )
     if data.get("DisconnectTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["disconnect_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["disconnect_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["DisconnectTimestamp"]
         )
     if data.get("ScheduledTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["scheduled_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["scheduled_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["ScheduledTimestamp"]
         )
     if data.get("SegmentAttributes") is not None:
         import capo_connect.types.contact_search_summary_segment_attributes
 
         out["segment_attributes"] = (
-            capo_connect.types.contact_search_summary_segment_attributes.deserialize_json(
+            capo_connect.types.contact_search_summary_segment_attributes._deserialize_json(
                 data["SegmentAttributes"]
             )
         )
@@ -138,18 +138,18 @@ def deserialize_json(data: dict) -> ContactSearchSummary:
     if data.get("RoutingCriteria") is not None:
         import capo_connect.types.routing_criteria
 
-        out["routing_criteria"] = capo_connect.types.routing_criteria.deserialize_json(
+        out["routing_criteria"] = capo_connect.types.routing_criteria._deserialize_json(
             data["RoutingCriteria"]
         )
     if data.get("Tags") is not None:
         import capo_connect.types.contact_tag_map
 
-        out["tags"] = capo_connect.types.contact_tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.contact_tag_map._deserialize_json(data["Tags"])
     if data.get("GlobalResiliencyMetadata") is not None:
         import capo_connect.types.global_resiliency_metadata
 
         out["global_resiliency_metadata"] = (
-            capo_connect.types.global_resiliency_metadata.deserialize_json(
+            capo_connect.types.global_resiliency_metadata._deserialize_json(
                 data["GlobalResiliencyMetadata"]
             )
         )
@@ -157,14 +157,14 @@ def deserialize_json(data: dict) -> ContactSearchSummary:
         import capo_connect.types.contact_search_summary_ai_agent_info_list
 
         out["ai_agent_info"] = (
-            capo_connect.types.contact_search_summary_ai_agent_info_list.deserialize_json(
+            capo_connect.types.contact_search_summary_ai_agent_info_list._deserialize_json(
                 data["AiAgentInfo"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ContactSearchSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ContactSearchSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "segment_attributes" in value:
         out["segment_attributes"] = "*** Sensitive Data Redacted ***"

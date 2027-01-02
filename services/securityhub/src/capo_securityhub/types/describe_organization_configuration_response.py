@@ -25,7 +25,7 @@ class DescribeOrganizationConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
     out: DescribeOrganizationConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("AutoEnable") is not None:
         out["auto_enable"] = data["AutoEnable"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
         import capo_securityhub.types.auto_enable_standards
 
         out["auto_enable_standards"] = (
-            capo_securityhub.types.auto_enable_standards.deserialize_json(
+            capo_securityhub.types.auto_enable_standards._deserialize_json(
                 data["AutoEnableStandards"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DescribeOrganizationConfigurationResponse:
         import capo_securityhub.types.organization_configuration
 
         out["organization_configuration"] = (
-            capo_securityhub.types.organization_configuration.deserialize_json(
+            capo_securityhub.types.organization_configuration._deserialize_json(
                 data["OrganizationConfiguration"]
             )
         )

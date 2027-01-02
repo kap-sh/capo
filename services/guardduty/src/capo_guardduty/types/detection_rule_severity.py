@@ -11,5 +11,5 @@ DetectionRuleSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DetectionRuleSeverity:
+def _deserialize_json(data: str) -> DetectionRuleSeverity:
     return cast(DetectionRuleSeverity, data)

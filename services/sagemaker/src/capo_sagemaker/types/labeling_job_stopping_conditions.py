@@ -21,7 +21,7 @@ class LabelingJobStoppingConditions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobStoppingConditions) -> dict:
+def _serialize_aws_json_1_1(value: LabelingJobStoppingConditions) -> dict:
     out: dict = {}
     if "max_human_labeled_object_count" in value:
         out["MaxHumanLabeledObjectCount"] = value["max_human_labeled_object_count"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: LabelingJobStoppingConditions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobStoppingConditions:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobStoppingConditions:
     out: LabelingJobStoppingConditions = {}  # type: ignore[typeddict-item]
     if data.get("MaxHumanLabeledObjectCount") is not None:
         out["max_human_labeled_object_count"] = data["MaxHumanLabeledObjectCount"]

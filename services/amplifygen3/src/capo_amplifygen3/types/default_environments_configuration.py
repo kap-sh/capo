@@ -11,13 +11,13 @@ DefaultEnvironmentsConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultEnvironmentsConfiguration) -> list:
+def _serialize_json(value: DefaultEnvironmentsConfiguration) -> list:
     import capo_amplifygen3.types.default_environment_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_amplifygen3.types.default_environment_configuration.serialize_json(
+            capo_amplifygen3.types.default_environment_configuration._serialize_json(
                 item
             )
         )

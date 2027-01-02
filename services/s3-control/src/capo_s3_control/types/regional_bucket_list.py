@@ -13,19 +13,19 @@ RegionalBucketList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RegionalBucketList:
+def _deserialize_xml(el: Element) -> RegionalBucketList:
     import capo_s3_control.types.regional_bucket
 
     out: RegionalBucketList = []
     for child in el.findall("RegionalBucket"):
-        out.append(capo_s3_control.types.regional_bucket.deserialize_xml(child))
+        out.append(capo_s3_control.types.regional_bucket._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> RegionalBucketList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> RegionalBucketList:
     import capo_s3_control.types.regional_bucket
 
     out: RegionalBucketList = []
     for child in parent.findall(tag):
-        out.append(capo_s3_control.types.regional_bucket.deserialize_xml(child))
+        out.append(capo_s3_control.types.regional_bucket._deserialize_xml(child))
     return out

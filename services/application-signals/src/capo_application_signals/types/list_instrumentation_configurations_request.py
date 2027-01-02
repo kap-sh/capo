@@ -29,14 +29,14 @@ class ListInstrumentationConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInstrumentationConfigurationsRequest) -> dict:
+def _serialize_json(value: ListInstrumentationConfigurationsRequest) -> dict:
     out: dict = {}
     out["Service"] = value["service"]
     out["Environment"] = value["environment"]
     import capo_application_signals.types.instrumentation_type
 
     out["InstrumentationType"] = (
-        capo_application_signals.types.instrumentation_type.serialize_json(
+        capo_application_signals.types.instrumentation_type._serialize_json(
             value["instrumentation_type"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_json(value: ListInstrumentationConfigurationsRequest) -> dict:
         import capo_application_signals.types._prelude.timestamp
 
         out["SyncedAt"] = (
-            capo_application_signals.types._prelude.timestamp.serialize_json(
+            capo_application_signals.types._prelude.timestamp._serialize_json(
                 value["synced_at"]
             )
         )

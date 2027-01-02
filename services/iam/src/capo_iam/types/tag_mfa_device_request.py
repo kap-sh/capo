@@ -17,13 +17,13 @@ class TagMFADeviceRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TagMFADeviceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}SerialNumber", str(value["serial_number"])))
     import capo_iam.types.tag_list_type
 
-    capo_iam.types.tag_list_type.serialize_query(
+    capo_iam.types.tag_list_type._serialize_query(
         value["tags"], pairs, f"{key_prefix}Tags"
     )

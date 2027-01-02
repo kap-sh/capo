@@ -16,7 +16,7 @@ class AcceleratorCountRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceleratorCountRange) -> dict:
+def _serialize_json(value: AcceleratorCountRange) -> dict:
     out: dict = {}
     out["min"] = value["min"]
     if "max" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: AcceleratorCountRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AcceleratorCountRange:
+def _deserialize_json(data: dict) -> AcceleratorCountRange:
     out: AcceleratorCountRange = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = data["min"]

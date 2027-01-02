@@ -11,13 +11,13 @@ MatterCapabilityReportAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterCapabilityReportAttributes) -> list:
+def _serialize_json(value: MatterCapabilityReportAttributes) -> list:
     import capo_iot_managed_integrations.types.matter_capability_report_attribute
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.matter_capability_report_attribute.serialize_json(
+            capo_iot_managed_integrations.types.matter_capability_report_attribute._serialize_json(
                 item
             )
         )

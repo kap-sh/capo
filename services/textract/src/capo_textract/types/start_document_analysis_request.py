@@ -41,18 +41,18 @@ class StartDocumentAnalysisRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDocumentAnalysisRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartDocumentAnalysisRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document_location
 
     out["DocumentLocation"] = (
-        capo_textract.types.document_location.serialize_aws_json_1_1(
+        capo_textract.types.document_location._serialize_aws_json_1_1(
             value["document_location"]
         )
     )
     import capo_textract.types.feature_types
 
-    out["FeatureTypes"] = capo_textract.types.feature_types.serialize_aws_json_1_1(
+    out["FeatureTypes"] = capo_textract.types.feature_types._serialize_aws_json_1_1(
         value["feature_types"]
     )
     if "client_request_token" in value:
@@ -63,14 +63,14 @@ def serialize_aws_json_1_1(value: StartDocumentAnalysisRequest) -> dict:
         import capo_textract.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_textract.types.notification_channel.serialize_aws_json_1_1(
+            capo_textract.types.notification_channel._serialize_aws_json_1_1(
                 value["notification_channel"]
             )
         )
     if "output_config" in value:
         import capo_textract.types.output_config
 
-        out["OutputConfig"] = capo_textract.types.output_config.serialize_aws_json_1_1(
+        out["OutputConfig"] = capo_textract.types.output_config._serialize_aws_json_1_1(
             value["output_config"]
         )
     if "kms_key_id" in value:
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: StartDocumentAnalysisRequest) -> dict:
         import capo_textract.types.queries_config
 
         out["QueriesConfig"] = (
-            capo_textract.types.queries_config.serialize_aws_json_1_1(
+            capo_textract.types.queries_config._serialize_aws_json_1_1(
                 value["queries_config"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: StartDocumentAnalysisRequest) -> dict:
         import capo_textract.types.adapters_config
 
         out["AdaptersConfig"] = (
-            capo_textract.types.adapters_config.serialize_aws_json_1_1(
+            capo_textract.types.adapters_config._serialize_aws_json_1_1(
                 value["adapters_config"]
             )
         )
@@ -95,16 +95,16 @@ def serialize_aws_json_1_1(value: StartDocumentAnalysisRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartDocumentAnalysisRequest) -> dict:
+def _serialize_cbor(value: StartDocumentAnalysisRequest) -> dict:
     out: dict = {}
     import capo_textract.types.document_location
 
-    out["DocumentLocation"] = capo_textract.types.document_location.serialize_cbor(
+    out["DocumentLocation"] = capo_textract.types.document_location._serialize_cbor(
         value["document_location"]
     )
     import capo_textract.types.feature_types
 
-    out["FeatureTypes"] = capo_textract.types.feature_types.serialize_cbor(
+    out["FeatureTypes"] = capo_textract.types.feature_types._serialize_cbor(
         value["feature_types"]
     )
     if "client_request_token" in value:
@@ -115,14 +115,14 @@ def serialize_cbor(value: StartDocumentAnalysisRequest) -> dict:
         import capo_textract.types.notification_channel
 
         out["NotificationChannel"] = (
-            capo_textract.types.notification_channel.serialize_cbor(
+            capo_textract.types.notification_channel._serialize_cbor(
                 value["notification_channel"]
             )
         )
     if "output_config" in value:
         import capo_textract.types.output_config
 
-        out["OutputConfig"] = capo_textract.types.output_config.serialize_cbor(
+        out["OutputConfig"] = capo_textract.types.output_config._serialize_cbor(
             value["output_config"]
         )
     if "kms_key_id" in value:
@@ -130,13 +130,13 @@ def serialize_cbor(value: StartDocumentAnalysisRequest) -> dict:
     if "queries_config" in value:
         import capo_textract.types.queries_config
 
-        out["QueriesConfig"] = capo_textract.types.queries_config.serialize_cbor(
+        out["QueriesConfig"] = capo_textract.types.queries_config._serialize_cbor(
             value["queries_config"]
         )
     if "adapters_config" in value:
         import capo_textract.types.adapters_config
 
-        out["AdaptersConfig"] = capo_textract.types.adapters_config.serialize_cbor(
+        out["AdaptersConfig"] = capo_textract.types.adapters_config._serialize_cbor(
             value["adapters_config"]
         )
     return out

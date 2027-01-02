@@ -86,7 +86,7 @@ class UpdateBotLocaleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
+def _deserialize_json(data: dict) -> UpdateBotLocaleResponse:
     out: UpdateBotLocaleResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.voice_settings
 
         out["voice_settings"] = (
-            capo_lex_models_v2.types.voice_settings.deserialize_json(
+            capo_lex_models_v2.types.voice_settings._deserialize_json(
                 data["voiceSettings"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.unified_speech_settings
 
         out["unified_speech_settings"] = (
-            capo_lex_models_v2.types.unified_speech_settings.deserialize_json(
+            capo_lex_models_v2.types.unified_speech_settings._deserialize_json(
                 data["unifiedSpeechSettings"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.audio_filler_settings
 
         out["audio_filler_settings"] = (
-            capo_lex_models_v2.types.audio_filler_settings.deserialize_json(
+            capo_lex_models_v2.types.audio_filler_settings._deserialize_json(
                 data["audioFillerSettings"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.speech_recognition_settings
 
         out["speech_recognition_settings"] = (
-            capo_lex_models_v2.types.speech_recognition_settings.deserialize_json(
+            capo_lex_models_v2.types.speech_recognition_settings._deserialize_json(
                 data["speechRecognitionSettings"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.bot_locale_status
 
         out["bot_locale_status"] = (
-            capo_lex_models_v2.types.bot_locale_status.deserialize_json(
+            capo_lex_models_v2.types.bot_locale_status._deserialize_json(
                 data["botLocaleStatus"]
             )
         )
@@ -146,21 +146,23 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_lex_models_v2.types.failure_reasons.deserialize_json(
+            capo_lex_models_v2.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )
@@ -168,7 +170,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.recommended_actions
 
         out["recommended_actions"] = (
-            capo_lex_models_v2.types.recommended_actions.deserialize_json(
+            capo_lex_models_v2.types.recommended_actions._deserialize_json(
                 data["recommendedActions"]
             )
         )
@@ -176,7 +178,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.generative_ai_settings
 
         out["generative_ai_settings"] = (
-            capo_lex_models_v2.types.generative_ai_settings.deserialize_json(
+            capo_lex_models_v2.types.generative_ai_settings._deserialize_json(
                 data["generativeAISettings"]
             )
         )
@@ -184,7 +186,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.speech_detection_sensitivity
 
         out["speech_detection_sensitivity"] = (
-            capo_lex_models_v2.types.speech_detection_sensitivity.deserialize_json(
+            capo_lex_models_v2.types.speech_detection_sensitivity._deserialize_json(
                 data["speechDetectionSensitivity"]
             )
         )
@@ -192,7 +194,7 @@ def deserialize_json(data: dict) -> UpdateBotLocaleResponse:
         import capo_lex_models_v2.types.speaker_diarization_settings
 
         out["speaker_diarization_settings"] = (
-            capo_lex_models_v2.types.speaker_diarization_settings.deserialize_json(
+            capo_lex_models_v2.types.speaker_diarization_settings._deserialize_json(
                 data["speakerDiarizationSettings"]
             )
         )

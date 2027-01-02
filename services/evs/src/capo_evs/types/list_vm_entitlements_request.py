@@ -26,7 +26,7 @@ class ListVmEntitlementsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVmEntitlementsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListVmEntitlementsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: ListVmEntitlementsRequest) -> dict:
     out["connectorId"] = value["connector_id"]
     import capo_evs.types.entitlement_type
 
-    out["entitlementType"] = capo_evs.types.entitlement_type.serialize_aws_json_1_0(
+    out["entitlementType"] = capo_evs.types.entitlement_type._serialize_aws_json_1_0(
         value["entitlement_type"]
     )
     return out

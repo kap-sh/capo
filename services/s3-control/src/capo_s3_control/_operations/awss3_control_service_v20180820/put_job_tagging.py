@@ -43,19 +43,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InternalServiceException":
-            raise capo_s3_control.errors.internal_service_exception.InternalServiceException.from_xml(
+            raise capo_s3_control.errors.internal_service_exception.InternalServiceException._from_xml(
                 error_el, message, response=response
             )
         case "NotFoundException":
-            raise capo_s3_control.errors.not_found_exception.NotFoundException.from_xml(
+            raise capo_s3_control.errors.not_found_exception.NotFoundException._from_xml(
                 error_el, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException.from_xml(
+            raise capo_s3_control.errors.too_many_requests_exception.TooManyRequestsException._from_xml(
                 error_el, message, response=response
             )
         case "TooManyTagsException":
-            raise capo_s3_control.errors.too_many_tags_exception.TooManyTagsException.from_xml(
+            raise capo_s3_control.errors.too_many_tags_exception.TooManyTagsException._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -134,7 +134,7 @@ def build_request(
 
     root = Element("PutJobTaggingRequest")
     if "tags" in input_:
-        capo_s3_control.types.s3_tag_set.serialize_xml(input_["tags"], root, "Tags")
+        capo_s3_control.types.s3_tag_set._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

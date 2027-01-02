@@ -14,7 +14,7 @@ class WaitOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaitOptions) -> dict:
+def _serialize_json(value: WaitOptions) -> dict:
     out: dict = {}
     if "wait_seconds" in value:
         out["WaitSeconds"] = value["wait_seconds"]

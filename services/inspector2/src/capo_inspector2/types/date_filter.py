@@ -16,30 +16,32 @@ class DateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateFilter) -> dict:
+def _serialize_json(value: DateFilter) -> dict:
     out: dict = {}
     if "start_inclusive" in value:
         import capo_inspector2.types._prelude.timestamp
 
-        out["startInclusive"] = capo_inspector2.types._prelude.timestamp.serialize_json(
-            value["start_inclusive"]
+        out["startInclusive"] = (
+            capo_inspector2.types._prelude.timestamp._serialize_json(
+                value["start_inclusive"]
+            )
         )
     if "end_inclusive" in value:
         import capo_inspector2.types._prelude.timestamp
 
-        out["endInclusive"] = capo_inspector2.types._prelude.timestamp.serialize_json(
+        out["endInclusive"] = capo_inspector2.types._prelude.timestamp._serialize_json(
             value["end_inclusive"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateFilter:
+def _deserialize_json(data: dict) -> DateFilter:
     out: DateFilter = {}  # type: ignore[typeddict-item]
     if data.get("startInclusive") is not None:
         import capo_inspector2.types._prelude.timestamp
 
         out["start_inclusive"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
+            capo_inspector2.types._prelude.timestamp._deserialize_json(
                 data["startInclusive"]
             )
         )
@@ -47,7 +49,7 @@ def deserialize_json(data: dict) -> DateFilter:
         import capo_inspector2.types._prelude.timestamp
 
         out["end_inclusive"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
+            capo_inspector2.types._prelude.timestamp._deserialize_json(
                 data["endInclusive"]
             )
         )

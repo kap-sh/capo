@@ -14,13 +14,13 @@ class AddressField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddressField) -> dict:
+def _serialize_aws_json_1_1(value: AddressField) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AddressField:
+def _deserialize_aws_json_1_1(data: dict) -> AddressField:
     out: AddressField = {}  # type: ignore[typeddict-item]
     if data.get("Identifier") is not None:
         out["identifier"] = data["Identifier"]

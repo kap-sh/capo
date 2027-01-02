@@ -11,7 +11,7 @@ EffectivePolicyValidationErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EffectivePolicyValidationErrors:
+def _deserialize_aws_json_1_1(data: list) -> EffectivePolicyValidationErrors:
     import capo_organizations.types.effective_policy_validation_error
 
     out: EffectivePolicyValidationErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EffectivePolicyValidationErrors:
         if item is None:
             continue
         out.append(
-            capo_organizations.types.effective_policy_validation_error.deserialize_aws_json_1_1(
+            capo_organizations.types.effective_policy_validation_error._deserialize_aws_json_1_1(
                 item
             )
         )

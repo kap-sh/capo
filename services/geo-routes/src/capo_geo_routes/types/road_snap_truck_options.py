@@ -36,14 +36,14 @@ class RoadSnapTruckOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoadSnapTruckOptions) -> dict:
+def _serialize_json(value: RoadSnapTruckOptions) -> dict:
     out: dict = {}
     out["GrossWeight"] = value.get("gross_weight", 0)
     if "hazardous_cargos" in value:
         import capo_geo_routes.types.road_snap_hazardous_cargo_type_list
 
         out["HazardousCargos"] = (
-            capo_geo_routes.types.road_snap_hazardous_cargo_type_list.serialize_json(
+            capo_geo_routes.types.road_snap_hazardous_cargo_type_list._serialize_json(
                 value["hazardous_cargos"]
             )
         )
@@ -52,8 +52,10 @@ def serialize_json(value: RoadSnapTruckOptions) -> dict:
     if "trailer" in value:
         import capo_geo_routes.types.road_snap_trailer_options
 
-        out["Trailer"] = capo_geo_routes.types.road_snap_trailer_options.serialize_json(
-            value["trailer"]
+        out["Trailer"] = (
+            capo_geo_routes.types.road_snap_trailer_options._serialize_json(
+                value["trailer"]
+            )
         )
     if "tunnel_restriction_code" in value:
         out["TunnelRestrictionCode"] = value["tunnel_restriction_code"]
@@ -61,7 +63,7 @@ def serialize_json(value: RoadSnapTruckOptions) -> dict:
     return out
 
 
-def redact_sensitive(value: RoadSnapTruckOptions) -> dict[str, Any]:
+def _redact_sensitive(value: RoadSnapTruckOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "gross_weight" in value:
         out["gross_weight"] = "*** Sensitive Data Redacted ***"
@@ -69,7 +71,7 @@ def redact_sensitive(value: RoadSnapTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.road_snap_hazardous_cargo_type_list
 
         out["hazardous_cargos"] = (
-            capo_geo_routes.types.road_snap_hazardous_cargo_type_list.redact_sensitive(
+            capo_geo_routes.types.road_snap_hazardous_cargo_type_list._redact_sensitive(
                 value["hazardous_cargos"]
             )
         )
@@ -81,7 +83,7 @@ def redact_sensitive(value: RoadSnapTruckOptions) -> dict[str, Any]:
         import capo_geo_routes.types.road_snap_trailer_options
 
         out["trailer"] = (
-            capo_geo_routes.types.road_snap_trailer_options.redact_sensitive(
+            capo_geo_routes.types.road_snap_trailer_options._redact_sensitive(
                 value["trailer"]
             )
         )

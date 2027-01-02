@@ -19,13 +19,13 @@ class KafkaClusterEncryptionInTransit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KafkaClusterEncryptionInTransit) -> dict:
+def _serialize_json(value: KafkaClusterEncryptionInTransit) -> dict:
     out: dict = {}
     if "encryption_type" in value:
         import capo_kafka.types.kafka_cluster_encryption_in_transit_type
 
         out["encryptionType"] = (
-            capo_kafka.types.kafka_cluster_encryption_in_transit_type.serialize_json(
+            capo_kafka.types.kafka_cluster_encryption_in_transit_type._serialize_json(
                 value["encryption_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: KafkaClusterEncryptionInTransit) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KafkaClusterEncryptionInTransit:
+def _deserialize_json(data: dict) -> KafkaClusterEncryptionInTransit:
     out: KafkaClusterEncryptionInTransit = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:
         import capo_kafka.types.kafka_cluster_encryption_in_transit_type
 
         out["encryption_type"] = (
-            capo_kafka.types.kafka_cluster_encryption_in_transit_type.deserialize_json(
+            capo_kafka.types.kafka_cluster_encryption_in_transit_type._deserialize_json(
                 data["encryptionType"]
             )
         )

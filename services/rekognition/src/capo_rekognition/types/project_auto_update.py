@@ -9,9 +9,9 @@ ProjectAutoUpdate: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProjectAutoUpdate) -> str:
+def _serialize_aws_json_1_1(value: ProjectAutoUpdate) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ProjectAutoUpdate:
+def _deserialize_aws_json_1_1(data: str) -> ProjectAutoUpdate:
     return cast(ProjectAutoUpdate, data)

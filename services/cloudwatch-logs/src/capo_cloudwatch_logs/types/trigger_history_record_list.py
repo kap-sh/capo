@@ -11,7 +11,7 @@ TriggerHistoryRecordList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TriggerHistoryRecordList:
+def _deserialize_aws_json_1_1(data: list) -> TriggerHistoryRecordList:
     import capo_cloudwatch_logs.types.trigger_history_record
 
     out: TriggerHistoryRecordList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TriggerHistoryRecordList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.trigger_history_record.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.trigger_history_record._deserialize_aws_json_1_1(
                 item
             )
         )

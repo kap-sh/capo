@@ -48,51 +48,51 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BlueGreenDeploymentAlreadyExistsFault":
-            raise capo_rds.errors.blue_green_deployment_already_exists_fault.BlueGreenDeploymentAlreadyExistsFault.from_query(
+            raise capo_rds.errors.blue_green_deployment_already_exists_fault.BlueGreenDeploymentAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterParameterGroupNotFound":
-            raise capo_rds.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_parameter_group_not_found_fault.DBClusterParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterQuotaExceededFault":
-            raise capo_rds.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_cluster_quota_exceeded_fault.DBClusterQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupNotFound":
-            raise capo_rds.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_parameter_group_not_found_fault.DBParameterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InstanceQuotaExceeded":
-            raise capo_rds.errors.instance_quota_exceeded_fault.InstanceQuotaExceededFault.from_query(
+            raise capo_rds.errors.instance_quota_exceeded_fault.InstanceQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_rds.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBInstanceState":
-            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault.from_query(
+            raise capo_rds.errors.invalid_db_instance_state_fault.InvalidDBInstanceStateFault._from_query(
                 error_el, message, response=response
             )
         case "SourceClusterNotSupportedFault":
-            raise capo_rds.errors.source_cluster_not_supported_fault.SourceClusterNotSupportedFault.from_query(
+            raise capo_rds.errors.source_cluster_not_supported_fault.SourceClusterNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case "SourceDatabaseNotSupportedFault":
-            raise capo_rds.errors.source_database_not_supported_fault.SourceDatabaseNotSupportedFault.from_query(
+            raise capo_rds.errors.source_database_not_supported_fault.SourceDatabaseNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case "StorageQuotaExceeded":
-            raise capo_rds.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault.from_query(
+            raise capo_rds.errors.storage_quota_exceeded_fault.StorageQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -104,7 +104,7 @@ def handle_response(
 ) -> capo_rds.types.create_blue_green_deployment_response.CreateBlueGreenDeploymentResponse:
     root = fromstring(response.read())
     result = root.find("CreateBlueGreenDeploymentResult")
-    out: capo_rds.types.create_blue_green_deployment_response.CreateBlueGreenDeploymentResponse = capo_rds.types.create_blue_green_deployment_response.deserialize_query(
+    out: capo_rds.types.create_blue_green_deployment_response.CreateBlueGreenDeploymentResponse = capo_rds.types.create_blue_green_deployment_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ async def async_handle_response(
 ) -> capo_rds.types.create_blue_green_deployment_response.CreateBlueGreenDeploymentResponse:
     root = fromstring(await response.aread())
     result = root.find("CreateBlueGreenDeploymentResult")
-    out: capo_rds.types.create_blue_green_deployment_response.CreateBlueGreenDeploymentResponse = capo_rds.types.create_blue_green_deployment_response.deserialize_query(
+    out: capo_rds.types.create_blue_green_deployment_response.CreateBlueGreenDeploymentResponse = capo_rds.types.create_blue_green_deployment_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -167,7 +167,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateBlueGreenDeployment"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_blue_green_deployment_request.serialize_query(
+    capo_rds.types.create_blue_green_deployment_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -11,12 +11,12 @@ ParticipatingServers: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ParticipatingServers:
+def _deserialize_json(data: list) -> ParticipatingServers:
     import capo_mgn.types.participating_server
 
     out: ParticipatingServers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.participating_server.deserialize_json(item))
+        out.append(capo_mgn.types.participating_server._deserialize_json(item))
     return out

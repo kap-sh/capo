@@ -25,12 +25,12 @@ AssistantAssociationOutputData: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssistantAssociationOutputData:
+def _deserialize_json(data: dict) -> AssistantAssociationOutputData:
     if data.get("knowledgeBaseAssociation") is not None:
         import capo_wisdom.types.knowledge_base_association_data
 
         return {
-            "knowledgeBaseAssociation": capo_wisdom.types.knowledge_base_association_data.deserialize_json(
+            "knowledgeBaseAssociation": capo_wisdom.types.knowledge_base_association_data._deserialize_json(
                 data["knowledgeBaseAssociation"]
             )
         }

@@ -59,7 +59,7 @@ class ThreatModelJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThreatModelJob:
+def _deserialize_json(data: dict) -> ThreatModelJob:
     out: ThreatModelJob = {}  # type: ignore[typeddict-item]
     if data.get("threatModelJobId") is not None:
         out["threat_model_job_id"] = data["threatModelJobId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ThreatModelJob:
     if data.get("status") is not None:
         import capo_securityagent.types.job_status
 
-        out["status"] = capo_securityagent.types.job_status.deserialize_json(
+        out["status"] = capo_securityagent.types.job_status._deserialize_json(
             data["status"]
         )
     if data.get("createdAt") is not None:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> ThreatModelJob:
         import capo_securityagent.types.source_code_repository_list
 
         out["source_code"] = (
-            capo_securityagent.types.source_code_repository_list.deserialize_json(
+            capo_securityagent.types.source_code_repository_list._deserialize_json(
                 data["sourceCode"]
             )
         )
@@ -111,27 +111,27 @@ def deserialize_json(data: dict) -> ThreatModelJob:
         import capo_securityagent.types.integrated_repository_list
 
         out["integrated_repositories"] = (
-            capo_securityagent.types.integrated_repository_list.deserialize_json(
+            capo_securityagent.types.integrated_repository_list._deserialize_json(
                 data["integratedRepositories"]
             )
         )
     if data.get("documents") is not None:
         import capo_securityagent.types.document_list
 
-        out["documents"] = capo_securityagent.types.document_list.deserialize_json(
+        out["documents"] = capo_securityagent.types.document_list._deserialize_json(
             data["documents"]
         )
     if data.get("scopeDocs") is not None:
         import capo_securityagent.types.document_list
 
-        out["scope_docs"] = capo_securityagent.types.document_list.deserialize_json(
+        out["scope_docs"] = capo_securityagent.types.document_list._deserialize_json(
             data["scopeDocs"]
         )
     if data.get("errorInformation") is not None:
         import capo_securityagent.types.error_information
 
         out["error_information"] = (
-            capo_securityagent.types.error_information.deserialize_json(
+            capo_securityagent.types.error_information._deserialize_json(
                 data["errorInformation"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> ThreatModelJob:
         import capo_securityagent.types.report_destination
 
         out["report_destination"] = (
-            capo_securityagent.types.report_destination.deserialize_json(
+            capo_securityagent.types.report_destination._deserialize_json(
                 data["reportDestination"]
             )
         )

@@ -9,18 +9,18 @@ Resources: TypeAlias = list["capo_guardduty.types.resource_v2.ResourceV2"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Resources:
+def _deserialize_json(data: list) -> Resources:
     import capo_guardduty.types.resource_v2
 
     out: Resources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.resource_v2.deserialize_json(item))
+        out.append(capo_guardduty.types.resource_v2._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Resources) -> list[Any]:
+def _redact_sensitive(value: Resources) -> list[Any]:
     import capo_guardduty.types.resource_v2
 
-    return [capo_guardduty.types.resource_v2.redact_sensitive(item) for item in value]
+    return [capo_guardduty.types.resource_v2._redact_sensitive(item) for item in value]

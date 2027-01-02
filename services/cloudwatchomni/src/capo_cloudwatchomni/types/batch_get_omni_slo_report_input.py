@@ -22,19 +22,19 @@ class BatchGetOmniSloReportInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetOmniSloReportInput) -> dict:
+def _serialize_cbor(value: BatchGetOmniSloReportInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     import capo_cloudwatchomni.types.slo_report_id_list
 
-    out["sloIds"] = capo_cloudwatchomni.types.slo_report_id_list.serialize_cbor(
+    out["sloIds"] = capo_cloudwatchomni.types.slo_report_id_list._serialize_cbor(
         value["slo_ids"]
     )
     if "burn_rate" in value:
         import capo_cloudwatchomni.types.slo_report_burn_rate_input
 
         out["burnRate"] = (
-            capo_cloudwatchomni.types.slo_report_burn_rate_input.serialize_cbor(
+            capo_cloudwatchomni.types.slo_report_burn_rate_input._serialize_cbor(
                 value["burn_rate"]
             )
         )

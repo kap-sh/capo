@@ -22,7 +22,7 @@ class EfsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EfsConfiguration) -> dict:
+def _serialize_json(value: EfsConfiguration) -> dict:
     out: dict = {}
     out["accessPointArn"] = value["access_point_arn"]
     out["mountPath"] = value["mount_path"]
@@ -30,7 +30,7 @@ def serialize_json(value: EfsConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EfsConfiguration:
+def _deserialize_json(data: dict) -> EfsConfiguration:
     out: EfsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accessPointArn") is not None:
         out["access_point_arn"] = data["accessPointArn"]

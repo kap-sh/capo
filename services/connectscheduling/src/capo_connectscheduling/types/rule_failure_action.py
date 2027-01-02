@@ -10,5 +10,5 @@ RuleFailureAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleFailureAction) -> str:
+def _serialize_json(value: RuleFailureAction) -> str:
     return value

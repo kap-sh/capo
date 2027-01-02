@@ -30,24 +30,26 @@ ListNotebookExecutionsInput = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListNotebookExecutionsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListNotebookExecutionsInput) -> dict:
     out: dict = {}
     if "editor_id" in value:
         out["EditorId"] = value["editor_id"]
     if "status" in value:
         import capo_emr.types.notebook_execution_status
 
-        out["Status"] = capo_emr.types.notebook_execution_status.serialize_aws_json_1_1(
-            value["status"]
+        out["Status"] = (
+            capo_emr.types.notebook_execution_status._serialize_aws_json_1_1(
+                value["status"]
+            )
         )
     if "from" in value:
         import capo_emr.types.date
 
-        out["From"] = capo_emr.types.date.serialize_aws_json_1_1(value["from"])
+        out["From"] = capo_emr.types.date._serialize_aws_json_1_1(value["from"])
     if "to" in value:
         import capo_emr.types.date
 
-        out["To"] = capo_emr.types.date.serialize_aws_json_1_1(value["to"])
+        out["To"] = capo_emr.types.date._serialize_aws_json_1_1(value["to"])
     if "marker" in value:
         out["Marker"] = value["marker"]
     if "execution_engine_id" in value:

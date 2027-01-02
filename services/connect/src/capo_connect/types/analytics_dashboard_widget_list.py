@@ -11,21 +11,23 @@ AnalyticsDashboardWidgetList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDashboardWidgetList) -> list:
+def _serialize_json(value: AnalyticsDashboardWidgetList) -> list:
     import capo_connect.types.analytics_dashboard_widget
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.analytics_dashboard_widget.serialize_json(item))
+        out.append(capo_connect.types.analytics_dashboard_widget._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AnalyticsDashboardWidgetList:
+def _deserialize_json(data: list) -> AnalyticsDashboardWidgetList:
     import capo_connect.types.analytics_dashboard_widget
 
     out: AnalyticsDashboardWidgetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.analytics_dashboard_widget.deserialize_json(item))
+        out.append(
+            capo_connect.types.analytics_dashboard_widget._deserialize_json(item)
+        )
     return out

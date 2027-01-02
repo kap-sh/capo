@@ -19,7 +19,7 @@ GraderConfig: TypeAlias = GraderConfigLambdaGraderMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GraderConfig) -> dict:
+def _serialize_json(value: GraderConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GraderConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: GraderConfig) -> dict:
         import capo_bedrock.types.lambda_grader_config
 
         return {
-            "lambdaGrader": capo_bedrock.types.lambda_grader_config.serialize_json(
+            "lambdaGrader": capo_bedrock.types.lambda_grader_config._serialize_json(
                 value["lambdaGrader"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: GraderConfig) -> dict:
         raise SerializationError("GraderConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> GraderConfig:
+def _deserialize_json(data: dict) -> GraderConfig:
     if data.get("lambdaGrader") is not None:
         import capo_bedrock.types.lambda_grader_config
 
         return {
-            "lambdaGrader": capo_bedrock.types.lambda_grader_config.deserialize_json(
+            "lambdaGrader": capo_bedrock.types.lambda_grader_config._deserialize_json(
                 data["lambdaGrader"]
             )
         }

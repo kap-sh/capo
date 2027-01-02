@@ -14,5 +14,5 @@ DetectorModelVersionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DetectorModelVersionStatus:
+def _deserialize_json(data: str) -> DetectorModelVersionStatus:
     return cast(DetectorModelVersionStatus, data)

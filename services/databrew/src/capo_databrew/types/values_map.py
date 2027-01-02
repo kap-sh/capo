@@ -13,14 +13,14 @@ ValuesMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ValuesMap) -> dict:
+def _serialize_json(input_to_serialize: ValuesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ValuesMap:
+def _deserialize_json(data: dict) -> ValuesMap:
     out: ValuesMap = {}
     for key, value in data.items():
         if value is None:

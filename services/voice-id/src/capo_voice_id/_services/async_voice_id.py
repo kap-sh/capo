@@ -207,7 +207,7 @@ class AsyncVoiceIDClient:
         # resources
         self.domain_resource = AsyncDomainResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncVoiceIDClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -290,11 +290,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.associate_fraudster_request
 
-            return capo_voice_id.types.associate_fraudster_request.redact_sensitive(
+            return capo_voice_id.types.associate_fraudster_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateFraudster", redact_input=_redact_input),
         )
@@ -364,18 +364,20 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_watchlist_request
 
-            return capo_voice_id.types.create_watchlist_request.redact_sensitive(input_)
+            return capo_voice_id.types.create_watchlist_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_voice_id.types.create_watchlist_response.CreateWatchlistResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_watchlist_response
 
-            return capo_voice_id.types.create_watchlist_response.redact_sensitive(
+            return capo_voice_id.types.create_watchlist_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWatchlist",
@@ -442,9 +444,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.delete_fraudster_request
 
-            return capo_voice_id.types.delete_fraudster_request.redact_sensitive(input_)
+            return capo_voice_id.types.delete_fraudster_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteFraudster", redact_input=_redact_input),
         )
@@ -502,9 +506,9 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.delete_speaker_request
 
-            return capo_voice_id.types.delete_speaker_request.redact_sensitive(input_)
+            return capo_voice_id.types.delete_speaker_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteSpeaker", redact_input=_redact_input),
         )
@@ -557,7 +561,7 @@ class AsyncVoiceIDClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWatchlist")
         )
         input_: capo_voice_id.types.delete_watchlist_request.DeleteWatchlistRequest = {
@@ -615,11 +619,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_fraudster_request
 
-            return capo_voice_id.types.describe_fraudster_request.redact_sensitive(
+            return capo_voice_id.types.describe_fraudster_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeFraudster", redact_input=_redact_input),
         )
@@ -678,11 +682,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_fraudster_registration_job_response
 
-            return capo_voice_id.types.describe_fraudster_registration_job_response.redact_sensitive(
+            return capo_voice_id.types.describe_fraudster_registration_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeFraudsterRegistrationJob", redact_output=_redact_output
@@ -743,18 +747,20 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_speaker_request
 
-            return capo_voice_id.types.describe_speaker_request.redact_sensitive(input_)
+            return capo_voice_id.types.describe_speaker_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_voice_id.types.describe_speaker_response.DescribeSpeakerResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_speaker_response
 
-            return capo_voice_id.types.describe_speaker_response.redact_sensitive(
+            return capo_voice_id.types.describe_speaker_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeSpeaker",
@@ -817,11 +823,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_speaker_enrollment_job_response
 
-            return capo_voice_id.types.describe_speaker_enrollment_job_response.redact_sensitive(
+            return capo_voice_id.types.describe_speaker_enrollment_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeSpeakerEnrollmentJob", redact_output=_redact_output
@@ -882,11 +888,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_watchlist_response
 
-            return capo_voice_id.types.describe_watchlist_response.redact_sensitive(
+            return capo_voice_id.types.describe_watchlist_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeWatchlist", redact_output=_redact_output),
         )
@@ -948,11 +954,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.disassociate_fraudster_request
 
-            return capo_voice_id.types.disassociate_fraudster_request.redact_sensitive(
+            return capo_voice_id.types.disassociate_fraudster_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateFraudster", redact_input=_redact_input),
         )
@@ -1013,11 +1019,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.evaluate_session_response
 
-            return capo_voice_id.types.evaluate_session_response.redact_sensitive(
+            return capo_voice_id.types.evaluate_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EvaluateSession", redact_output=_redact_output),
         )
@@ -1084,11 +1090,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_fraudster_registration_jobs_response
 
-            return capo_voice_id.types.list_fraudster_registration_jobs_response.redact_sensitive(
+            return capo_voice_id.types.list_fraudster_registration_jobs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListFraudsterRegistrationJobs", redact_output=_redact_output
@@ -1185,7 +1191,7 @@ class AsyncVoiceIDClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFraudsters")
         )
         input_: capo_voice_id.types.list_fraudsters_request.ListFraudstersRequest = {
@@ -1284,11 +1290,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_speaker_enrollment_jobs_response
 
-            return capo_voice_id.types.list_speaker_enrollment_jobs_response.redact_sensitive(
+            return capo_voice_id.types.list_speaker_enrollment_jobs_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSpeakerEnrollmentJobs", redact_output=_redact_output),
         )
@@ -1386,9 +1392,9 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_speakers_response
 
-            return capo_voice_id.types.list_speakers_response.redact_sensitive(output)
+            return capo_voice_id.types.list_speakers_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSpeakers", redact_output=_redact_output),
         )
@@ -1474,11 +1480,13 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_tags_for_resource_response
 
-            return capo_voice_id.types.list_tags_for_resource_response.redact_sensitive(
-                output
+            return (
+                capo_voice_id.types.list_tags_for_resource_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -1540,9 +1548,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_watchlists_response
 
-            return capo_voice_id.types.list_watchlists_response.redact_sensitive(output)
+            return capo_voice_id.types.list_watchlists_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListWatchlists", redact_output=_redact_output),
         )
@@ -1632,16 +1642,18 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.opt_out_speaker_request
 
-            return capo_voice_id.types.opt_out_speaker_request.redact_sensitive(input_)
+            return capo_voice_id.types.opt_out_speaker_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_voice_id.types.opt_out_speaker_response.OptOutSpeakerResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.opt_out_speaker_response
 
-            return capo_voice_id.types.opt_out_speaker_response.redact_sensitive(output)
+            return capo_voice_id.types.opt_out_speaker_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "OptOutSpeaker",
@@ -1720,7 +1732,7 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.start_fraudster_registration_job_request
 
-            return capo_voice_id.types.start_fraudster_registration_job_request.redact_sensitive(
+            return capo_voice_id.types.start_fraudster_registration_job_request._redact_sensitive(
                 input_
             )
 
@@ -1729,11 +1741,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.start_fraudster_registration_job_response
 
-            return capo_voice_id.types.start_fraudster_registration_job_response.redact_sensitive(
+            return capo_voice_id.types.start_fraudster_registration_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartFraudsterRegistrationJob",
@@ -1821,7 +1833,7 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.start_speaker_enrollment_job_request
 
-            return capo_voice_id.types.start_speaker_enrollment_job_request.redact_sensitive(
+            return capo_voice_id.types.start_speaker_enrollment_job_request._redact_sensitive(
                 input_
             )
 
@@ -1830,11 +1842,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.start_speaker_enrollment_job_response
 
-            return capo_voice_id.types.start_speaker_enrollment_job_response.redact_sensitive(
+            return capo_voice_id.types.start_speaker_enrollment_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartSpeakerEnrollmentJob",
@@ -1907,9 +1919,9 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.tag_resource_request
 
-            return capo_voice_id.types.tag_resource_request.redact_sensitive(input_)
+            return capo_voice_id.types.tag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -1969,9 +1981,9 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.untag_resource_request
 
-            return capo_voice_id.types.untag_resource_request.redact_sensitive(input_)
+            return capo_voice_id.types.untag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -2037,18 +2049,20 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_watchlist_request
 
-            return capo_voice_id.types.update_watchlist_request.redact_sensitive(input_)
+            return capo_voice_id.types.update_watchlist_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_voice_id.types.update_watchlist_response.UpdateWatchlistResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_watchlist_response
 
-            return capo_voice_id.types.update_watchlist_response.redact_sensitive(
+            return capo_voice_id.types.update_watchlist_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateWatchlist",
@@ -2125,16 +2139,16 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_domain_request
 
-            return capo_voice_id.types.create_domain_request.redact_sensitive(input_)
+            return capo_voice_id.types.create_domain_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_voice_id.types.create_domain_response.CreateDomainResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.create_domain_response
 
-            return capo_voice_id.types.create_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.create_domain_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDomain", redact_input=_redact_input, redact_output=_redact_output
@@ -2200,9 +2214,11 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.describe_domain_response
 
-            return capo_voice_id.types.describe_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.describe_domain_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDomain", redact_output=_redact_output),
         )
@@ -2265,16 +2281,16 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_domain_request
 
-            return capo_voice_id.types.update_domain_request.redact_sensitive(input_)
+            return capo_voice_id.types.update_domain_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_voice_id.types.update_domain_response.UpdateDomainResponse",
         ) -> dict[str, Any]:
             import capo_voice_id.types.update_domain_response
 
-            return capo_voice_id.types.update_domain_response.redact_sensitive(output)
+            return capo_voice_id.types.update_domain_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDomain", redact_input=_redact_input, redact_output=_redact_output
@@ -2330,7 +2346,7 @@ class AsyncVoiceIDClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_voice_id.types.delete_domain_request.DeleteDomainRequest = {
@@ -2388,9 +2404,9 @@ class AsyncVoiceIDClient:
         ) -> dict[str, Any]:
             import capo_voice_id.types.list_domains_response
 
-            return capo_voice_id.types.list_domains_response.redact_sensitive(output)
+            return capo_voice_id.types.list_domains_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDomains", redact_output=_redact_output),
         )

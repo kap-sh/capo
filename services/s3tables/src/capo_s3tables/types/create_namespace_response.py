@@ -17,7 +17,7 @@ class CreateNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateNamespaceResponse:
+def _deserialize_json(data: dict) -> CreateNamespaceResponse:
     out: CreateNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("tableBucketARN") is not None:
         out["table_bucket_arn"] = data["tableBucketARN"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> CreateNamespaceResponse:
     if data.get("namespace") is not None:
         import capo_s3tables.types.namespace_list
 
-        out["namespace"] = capo_s3tables.types.namespace_list.deserialize_json(
+        out["namespace"] = capo_s3tables.types.namespace_list._deserialize_json(
             data["namespace"]
         )
     else:

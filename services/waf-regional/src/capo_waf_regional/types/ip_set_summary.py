@@ -17,7 +17,7 @@ class IPSetSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IPSetSummary:
+def _deserialize_aws_json_1_1(data: dict) -> IPSetSummary:
     out: IPSetSummary = {}  # type: ignore[typeddict-item]
     if data.get("IPSetId") is not None:
         out["ip_set_id"] = data["IPSetId"]

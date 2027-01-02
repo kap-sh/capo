@@ -34,36 +34,36 @@ class CreateConfiguredTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConfiguredTableInput) -> dict:
+def _serialize_json(value: CreateConfiguredTableInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_cleanrooms.types.table_reference
 
-    out["tableReference"] = capo_cleanrooms.types.table_reference.serialize_json(
+    out["tableReference"] = capo_cleanrooms.types.table_reference._serialize_json(
         value["table_reference"]
     )
     import capo_cleanrooms.types.allowed_column_list
 
-    out["allowedColumns"] = capo_cleanrooms.types.allowed_column_list.serialize_json(
+    out["allowedColumns"] = capo_cleanrooms.types.allowed_column_list._serialize_json(
         value["allowed_columns"]
     )
     import capo_cleanrooms.types.analysis_method
 
-    out["analysisMethod"] = capo_cleanrooms.types.analysis_method.serialize_json(
+    out["analysisMethod"] = capo_cleanrooms.types.analysis_method._serialize_json(
         value["analysis_method"]
     )
     if "selected_analysis_methods" in value:
         import capo_cleanrooms.types.selected_analysis_methods
 
         out["selectedAnalysisMethods"] = (
-            capo_cleanrooms.types.selected_analysis_methods.serialize_json(
+            capo_cleanrooms.types.selected_analysis_methods._serialize_json(
                 value["selected_analysis_methods"]
             )
         )
     if "tags" in value:
         import capo_cleanrooms.types.tag_map
 
-        out["tags"] = capo_cleanrooms.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_cleanrooms.types.tag_map._serialize_json(value["tags"])
     return out

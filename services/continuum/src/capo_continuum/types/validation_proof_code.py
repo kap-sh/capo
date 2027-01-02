@@ -26,13 +26,13 @@ class ValidationProofCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationProofCode:
+def _deserialize_json(data: dict) -> ValidationProofCode:
     out: ValidationProofCode = {}  # type: ignore[typeddict-item]
     if data.get("proofCode") is not None:
         import capo_continuum.types.validation_proof_materials
 
         out["proof_code"] = (
-            capo_continuum.types.validation_proof_materials.deserialize_json(
+            capo_continuum.types.validation_proof_materials._deserialize_json(
                 data["proofCode"]
             )
         )

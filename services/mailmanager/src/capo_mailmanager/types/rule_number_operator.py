@@ -13,18 +13,18 @@ RuleNumberOperator: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleNumberOperator) -> str:
+def _serialize_aws_json_1_0(value: RuleNumberOperator) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> RuleNumberOperator:
+def _deserialize_aws_json_1_0(data: str) -> RuleNumberOperator:
     return cast(RuleNumberOperator, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleNumberOperator) -> str:
+def _serialize_cbor(value: RuleNumberOperator) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RuleNumberOperator:
+def _deserialize_cbor(data: str) -> RuleNumberOperator:
     return cast(RuleNumberOperator, data)

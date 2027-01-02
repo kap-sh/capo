@@ -29,7 +29,7 @@ class PolicyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyConfiguration) -> dict:
+def _serialize_json(value: PolicyConfiguration) -> dict:
     out: dict = {}
     out["remediationEnabled"] = value.get("remediation_enabled", False)
     out["resourcesCleanUp"] = value.get("resources_clean_up", False)
@@ -37,7 +37,7 @@ def serialize_json(value: PolicyConfiguration) -> dict:
         import capo_network_security_manager.types.waf_config
 
         out["wafConfig"] = (
-            capo_network_security_manager.types.waf_config.serialize_json(
+            capo_network_security_manager.types.waf_config._serialize_json(
                 value["waf_config"]
             )
         )
@@ -45,14 +45,14 @@ def serialize_json(value: PolicyConfiguration) -> dict:
         import capo_network_security_manager.types.igw_firewall_config
 
         out["igwFirewallConfig"] = (
-            capo_network_security_manager.types.igw_firewall_config.serialize_json(
+            capo_network_security_manager.types.igw_firewall_config._serialize_json(
                 value["igw_firewall_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PolicyConfiguration:
+def _deserialize_json(data: dict) -> PolicyConfiguration:
     out: PolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("remediationEnabled") is not None:
         out["remediation_enabled"] = data["remediationEnabled"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> PolicyConfiguration:
         import capo_network_security_manager.types.waf_config
 
         out["waf_config"] = (
-            capo_network_security_manager.types.waf_config.deserialize_json(
+            capo_network_security_manager.types.waf_config._deserialize_json(
                 data["wafConfig"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> PolicyConfiguration:
         import capo_network_security_manager.types.igw_firewall_config
 
         out["igw_firewall_config"] = (
-            capo_network_security_manager.types.igw_firewall_config.deserialize_json(
+            capo_network_security_manager.types.igw_firewall_config._deserialize_json(
                 data["igwFirewallConfig"]
             )
         )

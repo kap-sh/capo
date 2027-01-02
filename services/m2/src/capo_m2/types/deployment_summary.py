@@ -29,7 +29,7 @@ class DeploymentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentSummary:
+def _deserialize_json(data: dict) -> DeploymentSummary:
     out: DeploymentSummary = {}  # type: ignore[typeddict-item]
     if data.get("deploymentId") is not None:
         out["deployment_id"] = data["deploymentId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> DeploymentSummary:
     if data.get("creationTime") is not None:
         import capo_m2.types.timestamp
 
-        out["creation_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_m2.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:

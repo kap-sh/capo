@@ -26,7 +26,7 @@ ComputeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeConfiguration) -> dict:
+def _serialize_json(value: ComputeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ComputeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: ComputeConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.ec2_configuration
 
         return {
-            "ec2Configuration": capo_bedrock_agentcore_control.types.ec2_configuration.serialize_json(
+            "ec2Configuration": capo_bedrock_agentcore_control.types.ec2_configuration._serialize_json(
                 value["ec2Configuration"]
             )
         }
@@ -43,12 +43,12 @@ def serialize_json(value: ComputeConfiguration) -> dict:
         raise SerializationError("ComputeConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ComputeConfiguration:
+def _deserialize_json(data: dict) -> ComputeConfiguration:
     if data.get("ec2Configuration") is not None:
         import capo_bedrock_agentcore_control.types.ec2_configuration
 
         return {
-            "ec2Configuration": capo_bedrock_agentcore_control.types.ec2_configuration.deserialize_json(
+            "ec2Configuration": capo_bedrock_agentcore_control.types.ec2_configuration._deserialize_json(
                 data["ec2Configuration"]
             )
         }

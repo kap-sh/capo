@@ -34,18 +34,18 @@ class PatchRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PatchRule) -> dict:
+def _serialize_aws_json_1_1(value: PatchRule) -> dict:
     out: dict = {}
     import capo_ssm.types.patch_filter_group
 
-    out["PatchFilterGroup"] = capo_ssm.types.patch_filter_group.serialize_aws_json_1_1(
+    out["PatchFilterGroup"] = capo_ssm.types.patch_filter_group._serialize_aws_json_1_1(
         value["patch_filter_group"]
     )
     if "compliance_level" in value:
         import capo_ssm.types.patch_compliance_level
 
         out["ComplianceLevel"] = (
-            capo_ssm.types.patch_compliance_level.serialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_level._serialize_aws_json_1_1(
                 value["compliance_level"]
             )
         )
@@ -58,13 +58,13 @@ def serialize_aws_json_1_1(value: PatchRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PatchRule:
+def _deserialize_aws_json_1_1(data: dict) -> PatchRule:
     out: PatchRule = {}  # type: ignore[typeddict-item]
     if data.get("PatchFilterGroup") is not None:
         import capo_ssm.types.patch_filter_group
 
         out["patch_filter_group"] = (
-            capo_ssm.types.patch_filter_group.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_filter_group._deserialize_aws_json_1_1(
                 data["PatchFilterGroup"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> PatchRule:
         import capo_ssm.types.patch_compliance_level
 
         out["compliance_level"] = (
-            capo_ssm.types.patch_compliance_level.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_level._deserialize_aws_json_1_1(
                 data["ComplianceLevel"]
             )
         )

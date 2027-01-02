@@ -11,21 +11,21 @@ ResiliencyPolicies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResiliencyPolicies:
+def _deserialize_json(data: list) -> ResiliencyPolicies:
     import capo_resiliencehub.types.resiliency_policy
 
     out: ResiliencyPolicies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehub.types.resiliency_policy.deserialize_json(item))
+        out.append(capo_resiliencehub.types.resiliency_policy._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ResiliencyPolicies) -> list[Any]:
+def _redact_sensitive(value: ResiliencyPolicies) -> list[Any]:
     import capo_resiliencehub.types.resiliency_policy
 
     return [
-        capo_resiliencehub.types.resiliency_policy.redact_sensitive(item)
+        capo_resiliencehub.types.resiliency_policy._redact_sensitive(item)
         for item in value
     ]

@@ -11,5 +11,5 @@ DataAutomationProjectStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DataAutomationProjectStatus:
+def _deserialize_json(data: str) -> DataAutomationProjectStatus:
     return cast(DataAutomationProjectStatus, data)

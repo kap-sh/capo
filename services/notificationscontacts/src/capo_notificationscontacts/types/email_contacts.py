@@ -11,7 +11,7 @@ EmailContacts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EmailContacts:
+def _deserialize_json(data: list) -> EmailContacts:
     import capo_notificationscontacts.types.email_contact
 
     out: EmailContacts = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> EmailContacts:
         if item is None:
             continue
         out.append(
-            capo_notificationscontacts.types.email_contact.deserialize_json(item)
+            capo_notificationscontacts.types.email_contact._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: EmailContacts) -> list[Any]:
+def _redact_sensitive(value: EmailContacts) -> list[Any]:
     import capo_notificationscontacts.types.email_contact
 
     return [
-        capo_notificationscontacts.types.email_contact.redact_sensitive(item)
+        capo_notificationscontacts.types.email_contact._redact_sensitive(item)
         for item in value
     ]

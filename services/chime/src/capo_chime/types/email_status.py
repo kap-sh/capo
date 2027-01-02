@@ -10,5 +10,5 @@ EmailStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EmailStatus:
+def _deserialize_json(data: str) -> EmailStatus:
     return cast(EmailStatus, data)

@@ -54,7 +54,7 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Endpoint:
+def _deserialize_aws_json_1_1(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointName") is not None:
         out["endpoint_name"] = data["EndpointName"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_sagemaker.types.production_variant_summary_list
 
         out["production_variants"] = (
-            capo_sagemaker.types.production_variant_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_summary_list._deserialize_aws_json_1_1(
                 data["ProductionVariants"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_sagemaker.types.data_capture_config_summary
 
         out["data_capture_config"] = (
-            capo_sagemaker.types.data_capture_config_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.data_capture_config_summary._deserialize_aws_json_1_1(
                 data["DataCaptureConfig"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_sagemaker.types.endpoint_status
 
         out["endpoint_status"] = (
-            capo_sagemaker.types.endpoint_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_status._deserialize_aws_json_1_1(
                 data["EndpointStatus"]
             )
         )
@@ -91,14 +91,14 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -106,21 +106,21 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_sagemaker.types.monitoring_schedule_list
 
         out["monitoring_schedules"] = (
-            capo_sagemaker.types.monitoring_schedule_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_schedule_list._deserialize_aws_json_1_1(
                 data["MonitoringSchedules"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("ShadowProductionVariants") is not None:
         import capo_sagemaker.types.production_variant_summary_list
 
         out["shadow_production_variants"] = (
-            capo_sagemaker.types.production_variant_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_summary_list._deserialize_aws_json_1_1(
                 data["ShadowProductionVariants"]
             )
         )

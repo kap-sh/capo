@@ -13,20 +13,20 @@ CapacityManagerDataExportResponseSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityManagerDataExportResponseSet:
+def _deserialize_ec2_query(el: Element) -> CapacityManagerDataExportResponseSet:
     import capo_ec2.types.capacity_manager_data_export_response
 
     out: CapacityManagerDataExportResponseSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.capacity_manager_data_export_response.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_data_export_response._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> CapacityManagerDataExportResponseSet:
     import capo_ec2.types.capacity_manager_data_export_response
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: CapacityManagerDataExportResponseSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.capacity_manager_data_export_response.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_data_export_response._deserialize_ec2_query(
                 child
             )
         )

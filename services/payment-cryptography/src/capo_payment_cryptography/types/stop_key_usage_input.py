@@ -16,7 +16,7 @@ class StopKeyUsageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopKeyUsageInput) -> dict:
+def _serialize_aws_json_1_0(value: StopKeyUsageInput) -> dict:
     out: dict = {}
     out["KeyIdentifier"] = value["key_identifier"]
     return out

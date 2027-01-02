@@ -17,7 +17,7 @@ class ListCampaignsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCampaignsResponse:
+def _deserialize_json(data: dict) -> ListCampaignsResponse:
     out: ListCampaignsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListCampaignsResponse:
         import capo_connectcampaignsv2.types.campaign_summary_list
 
         out["campaign_summary_list"] = (
-            capo_connectcampaignsv2.types.campaign_summary_list.deserialize_json(
+            capo_connectcampaignsv2.types.campaign_summary_list._deserialize_json(
                 data["campaignSummaryList"]
             )
         )

@@ -11,16 +11,18 @@ VoiceConnectorItemList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceConnectorItemList) -> list:
+def _serialize_json(value: VoiceConnectorItemList) -> list:
     import capo_chime_sdk_voice.types.voice_connector_item
 
     out: list = []
     for item in value:
-        out.append(capo_chime_sdk_voice.types.voice_connector_item.serialize_json(item))
+        out.append(
+            capo_chime_sdk_voice.types.voice_connector_item._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> VoiceConnectorItemList:
+def _deserialize_json(data: list) -> VoiceConnectorItemList:
     import capo_chime_sdk_voice.types.voice_connector_item
 
     out: VoiceConnectorItemList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> VoiceConnectorItemList:
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_voice.types.voice_connector_item.deserialize_json(item)
+            capo_chime_sdk_voice.types.voice_connector_item._deserialize_json(item)
         )
     return out

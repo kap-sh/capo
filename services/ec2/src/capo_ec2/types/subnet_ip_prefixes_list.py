@@ -13,19 +13,19 @@ SubnetIpPrefixesList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SubnetIpPrefixesList:
+def _deserialize_ec2_query(el: Element) -> SubnetIpPrefixesList:
     import capo_ec2.types.subnet_ip_prefixes
 
     out: SubnetIpPrefixesList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.subnet_ip_prefixes.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.subnet_ip_prefixes._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SubnetIpPrefixesList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SubnetIpPrefixesList:
     import capo_ec2.types.subnet_ip_prefixes
 
     out: SubnetIpPrefixesList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.subnet_ip_prefixes.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.subnet_ip_prefixes._deserialize_ec2_query(child))
     return out

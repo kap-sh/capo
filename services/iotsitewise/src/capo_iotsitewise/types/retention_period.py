@@ -17,7 +17,7 @@ class RetentionPeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetentionPeriod) -> dict:
+def _serialize_json(value: RetentionPeriod) -> dict:
     out: dict = {}
     if "number_of_days" in value:
         out["numberOfDays"] = value["number_of_days"]
@@ -26,7 +26,7 @@ def serialize_json(value: RetentionPeriod) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RetentionPeriod:
+def _deserialize_json(data: dict) -> RetentionPeriod:
     out: RetentionPeriod = {}  # type: ignore[typeddict-item]
     if data.get("numberOfDays") is not None:
         out["number_of_days"] = data["numberOfDays"]

@@ -21,14 +21,14 @@ class DescribeLocalGatewayRouteTablesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeLocalGatewayRouteTablesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeLocalGatewayRouteTablesResult:
     out: DescribeLocalGatewayRouteTablesResult = {}  # type: ignore[typeddict-item]
     child_local_gateway_route_tables = el.find("localGatewayRouteTableSet")
     if child_local_gateway_route_tables is not None:
         import capo_ec2.types.local_gateway_route_table_set
 
         out["local_gateway_route_tables"] = (
-            capo_ec2.types.local_gateway_route_table_set.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_route_table_set._deserialize_ec2_query(
                 child_local_gateway_route_tables
             )
         )

@@ -16,12 +16,12 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_ssm_incidents.types.condition
 
-    out["condition"] = capo_ssm_incidents.types.condition.serialize_json(
+    out["condition"] = capo_ssm_incidents.types.condition._serialize_json(
         value["condition"]
     )
     return out

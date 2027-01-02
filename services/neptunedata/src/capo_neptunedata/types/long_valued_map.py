@@ -6,7 +6,7 @@ LongValuedMap: TypeAlias = dict["str", "int"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LongValuedMap:
+def _deserialize_json(data: dict) -> LongValuedMap:
     out: LongValuedMap = {}
     for key, value in data.items():
         if value is None:

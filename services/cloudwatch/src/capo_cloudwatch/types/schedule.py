@@ -22,7 +22,7 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Schedule) -> dict:
+def _serialize_aws_json_1_0(value: Schedule) -> dict:
     out: dict = {}
     if "expression" in value:
         out["Expression"] = value["expression"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: Schedule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Schedule:
+def _deserialize_aws_json_1_0(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]
@@ -45,7 +45,9 @@ def deserialize_aws_json_1_0(data: dict) -> Schedule:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Schedule, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(
+    value: Schedule, pairs: list[tuple[str, str]], prefix: str
+) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "expression" in value:
         pairs.append((f"{key_prefix}Expression", str(value["expression"])))
@@ -55,7 +57,7 @@ def serialize_query(value: Schedule, pairs: list[tuple[str, str]], prefix: str) 
         pairs.append((f"{key_prefix}Timezone", str(value["timezone"])))
 
 
-def deserialize_query(el: Element) -> Schedule:
+def _deserialize_query(el: Element) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     child_expression = el.find("Expression")
     if child_expression is not None:
@@ -70,7 +72,7 @@ def deserialize_query(el: Element) -> Schedule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Schedule) -> dict:
+def _serialize_cbor(value: Schedule) -> dict:
     out: dict = {}
     if "expression" in value:
         out["Expression"] = value["expression"]
@@ -81,7 +83,7 @@ def serialize_cbor(value: Schedule) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Schedule:
+def _deserialize_cbor(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("Expression") is not None:
         out["expression"] = data["Expression"]

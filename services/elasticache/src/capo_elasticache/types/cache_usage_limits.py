@@ -18,31 +18,31 @@ class CacheUsageLimits(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CacheUsageLimits, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "data_storage" in value:
         import capo_elasticache.types.data_storage
 
-        capo_elasticache.types.data_storage.serialize_query(
+        capo_elasticache.types.data_storage._serialize_query(
             value["data_storage"], pairs, f"{key_prefix}DataStorage"
         )
     if "ecpu_per_second" in value:
         import capo_elasticache.types.ecpu_per_second
 
-        capo_elasticache.types.ecpu_per_second.serialize_query(
+        capo_elasticache.types.ecpu_per_second._serialize_query(
             value["ecpu_per_second"], pairs, f"{key_prefix}ECPUPerSecond"
         )
 
 
-def deserialize_query(el: Element) -> CacheUsageLimits:
+def _deserialize_query(el: Element) -> CacheUsageLimits:
     out: CacheUsageLimits = {}  # type: ignore[typeddict-item]
     child_data_storage = el.find("DataStorage")
     if child_data_storage is not None:
         import capo_elasticache.types.data_storage
 
-        out["data_storage"] = capo_elasticache.types.data_storage.deserialize_query(
+        out["data_storage"] = capo_elasticache.types.data_storage._deserialize_query(
             child_data_storage
         )
     child_ecpu_per_second = el.find("ECPUPerSecond")
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> CacheUsageLimits:
         import capo_elasticache.types.ecpu_per_second
 
         out["ecpu_per_second"] = (
-            capo_elasticache.types.ecpu_per_second.deserialize_query(
+            capo_elasticache.types.ecpu_per_second._deserialize_query(
                 child_ecpu_per_second
             )
         )

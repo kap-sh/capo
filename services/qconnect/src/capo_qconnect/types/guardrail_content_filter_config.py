@@ -23,7 +23,7 @@ class GuardrailContentFilterConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentFilterConfig) -> dict:
+def _serialize_json(value: GuardrailContentFilterConfig) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["inputStrength"] = value["input_strength"]
@@ -31,7 +31,7 @@ def serialize_json(value: GuardrailContentFilterConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailContentFilterConfig:
+def _deserialize_json(data: dict) -> GuardrailContentFilterConfig:
     out: GuardrailContentFilterConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilterConfig:
     return out
 
 
-def redact_sensitive(value: GuardrailContentFilterConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailContentFilterConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "type" in value:
         out["type"] = "*** Sensitive Data Redacted ***"

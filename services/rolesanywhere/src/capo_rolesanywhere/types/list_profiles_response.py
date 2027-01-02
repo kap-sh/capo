@@ -16,14 +16,14 @@ class ListProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProfilesResponse:
+def _deserialize_json(data: dict) -> ListProfilesResponse:
     out: ListProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("profiles") is not None:
         import capo_rolesanywhere.types.profile_details
 
-        out["profiles"] = capo_rolesanywhere.types.profile_details.deserialize_json(
+        out["profiles"] = capo_rolesanywhere.types.profile_details._deserialize_json(
             data["profiles"]
         )
     return out

@@ -30,7 +30,7 @@ class VirtualMFADevice(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VirtualMFADevice:
+def _deserialize_query(el: Element) -> VirtualMFADevice:
     out: VirtualMFADevice = {}  # type: ignore[typeddict-item]
     child_serial_number = el.find("SerialNumber")
     if child_serial_number is not None:
@@ -41,37 +41,37 @@ def deserialize_query(el: Element) -> VirtualMFADevice:
     if child_base32_string_seed is not None:
         import capo_iam.types.bootstrap_datum
 
-        out["base32_string_seed"] = capo_iam.types.bootstrap_datum.deserialize_query(
+        out["base32_string_seed"] = capo_iam.types.bootstrap_datum._deserialize_query(
             child_base32_string_seed
         )
     child_qr_code_png = el.find("QRCodePNG")
     if child_qr_code_png is not None:
         import capo_iam.types.bootstrap_datum
 
-        out["qr_code_png"] = capo_iam.types.bootstrap_datum.deserialize_query(
+        out["qr_code_png"] = capo_iam.types.bootstrap_datum._deserialize_query(
             child_qr_code_png
         )
     child_user = el.find("User")
     if child_user is not None:
         import capo_iam.types.user
 
-        out["user"] = capo_iam.types.user.deserialize_query(child_user)
+        out["user"] = capo_iam.types.user._deserialize_query(child_user)
     child_enable_date = el.find("EnableDate")
     if child_enable_date is not None:
         import capo_iam.types.date_type
 
-        out["enable_date"] = capo_iam.types.date_type.deserialize_query(
+        out["enable_date"] = capo_iam.types.date_type._deserialize_query(
             child_enable_date
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     return out
 
 
-def redact_sensitive(value: VirtualMFADevice) -> dict[str, Any]:
+def _redact_sensitive(value: VirtualMFADevice) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "base32_string_seed" in value:
         out["base32_string_seed"] = "*** Sensitive Data Redacted ***"

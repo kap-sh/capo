@@ -9,7 +9,7 @@ UserAuthConfigList: TypeAlias = list["capo_rds.types.user_auth_config.UserAuthCo
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UserAuthConfigList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.user_auth_config
@@ -18,12 +18,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.user_auth_config.serialize_query(
+        capo_rds.types.user_auth_config._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: UserAuthConfigList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.user_auth_config
@@ -32,4 +32,4 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.user_auth_config.serialize_query(item, pairs, f"{prefix}.{n}")
+        capo_rds.types.user_auth_config._serialize_query(item, pairs, f"{prefix}.{n}")

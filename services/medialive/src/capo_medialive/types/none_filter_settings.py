@@ -8,11 +8,11 @@ class NoneFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoneFilterSettings) -> dict:
+def _serialize_json(value: NoneFilterSettings) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> NoneFilterSettings:
+def _deserialize_json(data: dict) -> NoneFilterSettings:
     out: NoneFilterSettings = {}  # type: ignore[typeddict-item]
     return out

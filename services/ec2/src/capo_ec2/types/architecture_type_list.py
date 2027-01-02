@@ -13,19 +13,19 @@ ArchitectureTypeList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ArchitectureTypeList:
+def _deserialize_ec2_query(el: Element) -> ArchitectureTypeList:
     import capo_ec2.types.architecture_type
 
     out: ArchitectureTypeList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.architecture_type.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.architecture_type._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ArchitectureTypeList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> ArchitectureTypeList:
     import capo_ec2.types.architecture_type
 
     out: ArchitectureTypeList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.architecture_type.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.architecture_type._deserialize_ec2_query(child))
     return out

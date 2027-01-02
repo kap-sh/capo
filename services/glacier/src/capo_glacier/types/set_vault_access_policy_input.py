@@ -19,12 +19,12 @@ class SetVaultAccessPolicyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SetVaultAccessPolicyInput) -> dict:
+def _serialize_json(value: SetVaultAccessPolicyInput) -> dict:
     out: dict = {}
     if "policy" in value:
         import capo_glacier.types.vault_access_policy
 
-        out["policy"] = capo_glacier.types.vault_access_policy.serialize_json(
+        out["policy"] = capo_glacier.types.vault_access_policy._serialize_json(
             value["policy"]
         )
     return out

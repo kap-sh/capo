@@ -19,12 +19,12 @@ class UseCaseStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UseCaseStatus:
+def _deserialize_json(data: dict) -> UseCaseStatus:
     out: UseCaseStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.domain_use_case
 
-        out["options"] = capo_opensearch.types.domain_use_case.deserialize_json(
+        out["options"] = capo_opensearch.types.domain_use_case._deserialize_json(
             data["Options"]
         )
     else:
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> UseCaseStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

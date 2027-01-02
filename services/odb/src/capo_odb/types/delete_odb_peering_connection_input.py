@@ -14,7 +14,7 @@ class DeleteOdbPeeringConnectionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteOdbPeeringConnectionInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteOdbPeeringConnectionInput) -> dict:
     out: dict = {}
     out["odbPeeringConnectionId"] = value["odb_peering_connection_id"]
     return out

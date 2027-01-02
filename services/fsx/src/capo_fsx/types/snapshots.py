@@ -9,18 +9,18 @@ Snapshots: TypeAlias = list["capo_fsx.types.snapshot.Snapshot"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Snapshots:
+def _deserialize_aws_json_1_1(data: list) -> Snapshots:
     import capo_fsx.types.snapshot
 
     out: Snapshots = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fsx.types.snapshot.deserialize_aws_json_1_1(item))
+        out.append(capo_fsx.types.snapshot._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: Snapshots) -> list[Any]:
+def _redact_sensitive(value: Snapshots) -> list[Any]:
     import capo_fsx.types.snapshot
 
-    return [capo_fsx.types.snapshot.redact_sensitive(item) for item in value]
+    return [capo_fsx.types.snapshot._redact_sensitive(item) for item in value]

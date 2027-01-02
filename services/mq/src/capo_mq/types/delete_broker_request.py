@@ -14,6 +14,6 @@ class DeleteBrokerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBrokerRequest) -> dict:
+def _serialize_json(value: DeleteBrokerRequest) -> dict:
     out: dict = {}
     return out

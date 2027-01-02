@@ -9,18 +9,20 @@ BudgetSummaries: TypeAlias = list["capo_deadline.types.budget_summary.BudgetSumm
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BudgetSummaries:
+def _deserialize_json(data: list) -> BudgetSummaries:
     import capo_deadline.types.budget_summary
 
     out: BudgetSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.budget_summary.deserialize_json(item))
+        out.append(capo_deadline.types.budget_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: BudgetSummaries) -> list[Any]:
+def _redact_sensitive(value: BudgetSummaries) -> list[Any]:
     import capo_deadline.types.budget_summary
 
-    return [capo_deadline.types.budget_summary.redact_sensitive(item) for item in value]
+    return [
+        capo_deadline.types.budget_summary._redact_sensitive(item) for item in value
+    ]

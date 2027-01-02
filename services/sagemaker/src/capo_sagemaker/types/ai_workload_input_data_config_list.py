@@ -11,20 +11,20 @@ AIWorkloadInputDataConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIWorkloadInputDataConfigList) -> list:
+def _serialize_aws_json_1_1(value: AIWorkloadInputDataConfigList) -> list:
     import capo_sagemaker.types.ai_workload_input_data_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.ai_workload_input_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_input_data_config._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AIWorkloadInputDataConfigList:
+def _deserialize_aws_json_1_1(data: list) -> AIWorkloadInputDataConfigList:
     import capo_sagemaker.types.ai_workload_input_data_config
 
     out: AIWorkloadInputDataConfigList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AIWorkloadInputDataConfigList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_workload_input_data_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_workload_input_data_config._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -40,7 +40,7 @@ class SoftwareResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SoftwareResourceResult:
+def _deserialize_json(data: dict) -> SoftwareResourceResult:
     out: SoftwareResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]

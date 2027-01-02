@@ -14,6 +14,6 @@ class GetEventStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEventStreamRequest) -> dict:
+def _serialize_json(value: GetEventStreamRequest) -> dict:
     out: dict = {}
     return out

@@ -16,7 +16,7 @@ class UserPreferenceOverrideConsolidationConfigurationInput(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: UserPreferenceOverrideConsolidationConfigurationInput,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_json(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UserPreferenceOverrideConsolidationConfigurationInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

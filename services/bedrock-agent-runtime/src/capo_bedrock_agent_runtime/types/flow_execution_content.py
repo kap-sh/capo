@@ -18,7 +18,7 @@ FlowExecutionContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowExecutionContent:
+def _deserialize_json(data: dict) -> FlowExecutionContent:
     if data.get("document") is not None:
         return {"document": data["document"]}
     else:

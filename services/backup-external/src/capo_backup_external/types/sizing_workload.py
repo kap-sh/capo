@@ -24,7 +24,7 @@ class SizingWorkload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SizingWorkload) -> dict:
+def _serialize_json(value: SizingWorkload) -> dict:
     out: dict = {}
     out["InitialSizeTiB"] = (
         "NaN"
@@ -60,7 +60,7 @@ def serialize_json(value: SizingWorkload) -> dict:
     import capo_backup_external.types.sizing_backup_configuration
 
     out["BackupConfiguration"] = (
-        capo_backup_external.types.sizing_backup_configuration.serialize_json(
+        capo_backup_external.types.sizing_backup_configuration._serialize_json(
             value["backup_configuration"]
         )
     )

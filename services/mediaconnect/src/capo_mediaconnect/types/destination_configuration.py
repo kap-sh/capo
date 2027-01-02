@@ -20,7 +20,7 @@ class DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DestinationConfiguration:
+def _deserialize_json(data: dict) -> DestinationConfiguration:
     out: DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationIp") is not None:
         out["destination_ip"] = data["destinationIp"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
     if data.get("interface") is not None:
         import capo_mediaconnect.types.interface
 
-        out["interface"] = capo_mediaconnect.types.interface.deserialize_json(
+        out["interface"] = capo_mediaconnect.types.interface._deserialize_json(
             data["interface"]
         )
     if data.get("outboundIp") is not None:

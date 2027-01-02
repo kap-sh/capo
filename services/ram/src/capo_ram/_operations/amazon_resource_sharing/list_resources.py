@@ -40,31 +40,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_ram.errors.invalid_next_token_exception.InvalidNextTokenException.from_json(
+            raise capo_ram.errors.invalid_next_token_exception.InvalidNextTokenException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ram.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_ram.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "InvalidResourceTypeException":
-            raise capo_ram.errors.invalid_resource_type_exception.InvalidResourceTypeException.from_json(
+            raise capo_ram.errors.invalid_resource_type_exception.InvalidResourceTypeException._from_json(
                 data, message, response=response
             )
         case "MalformedArnException":
-            raise capo_ram.errors.malformed_arn_exception.MalformedArnException.from_json(
+            raise capo_ram.errors.malformed_arn_exception.MalformedArnException._from_json(
                 data, message, response=response
             )
         case "ServerInternalException":
-            raise capo_ram.errors.server_internal_exception.ServerInternalException.from_json(
+            raise capo_ram.errors.server_internal_exception.ServerInternalException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_ram.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "UnknownResourceException":
-            raise capo_ram.errors.unknown_resource_exception.UnknownResourceException.from_json(
+            raise capo_ram.errors.unknown_resource_exception.UnknownResourceException._from_json(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.list_resources_response.ListResourcesResponse:
     out: capo_ram.types.list_resources_response.ListResourcesResponse = (
-        capo_ram.types.list_resources_response.deserialize_json(
+        capo_ram.types.list_resources_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -86,7 +86,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ram.types.list_resources_response.ListResourcesResponse:
     out: capo_ram.types.list_resources_response.ListResourcesResponse = (
-        capo_ram.types.list_resources_response.deserialize_json(
+        capo_ram.types.list_resources_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -137,7 +137,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_ram.types.list_resources_request.serialize_json(input_), allow_nan=False
+        capo_ram.types.list_resources_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

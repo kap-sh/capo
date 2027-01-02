@@ -21,7 +21,7 @@ class PaletteHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaletteHeader) -> dict:
+def _serialize_json(value: PaletteHeader) -> dict:
     out: dict = {}
     if "background" in value:
         out["Background"] = value["background"]
@@ -33,7 +33,7 @@ def serialize_json(value: PaletteHeader) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PaletteHeader:
+def _deserialize_json(data: dict) -> PaletteHeader:
     out: PaletteHeader = {}  # type: ignore[typeddict-item]
     if data.get("Background") is not None:
         out["background"] = data["Background"]

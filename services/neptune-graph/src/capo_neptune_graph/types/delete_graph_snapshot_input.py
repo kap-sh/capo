@@ -16,6 +16,6 @@ class DeleteGraphSnapshotInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteGraphSnapshotInput) -> dict:
+def _serialize_json(value: DeleteGraphSnapshotInput) -> dict:
     out: dict = {}
     return out

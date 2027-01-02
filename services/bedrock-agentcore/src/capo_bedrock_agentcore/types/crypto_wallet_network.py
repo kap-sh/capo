@@ -10,9 +10,9 @@ CryptoWalletNetwork: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CryptoWalletNetwork) -> str:
+def _serialize_json(value: CryptoWalletNetwork) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CryptoWalletNetwork:
+def _deserialize_json(data: str) -> CryptoWalletNetwork:
     return cast(CryptoWalletNetwork, data)

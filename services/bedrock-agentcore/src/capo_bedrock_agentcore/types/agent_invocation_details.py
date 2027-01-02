@@ -21,12 +21,12 @@ AgentInvocationDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentInvocationDetails:
+def _deserialize_json(data: dict) -> AgentInvocationDetails:
     if data.get("agentCoreRuntime") is not None:
         import capo_bedrock_agentcore.types.agent_core_runtime_invocation_details
 
         return {
-            "agentCoreRuntime": capo_bedrock_agentcore.types.agent_core_runtime_invocation_details.deserialize_json(
+            "agentCoreRuntime": capo_bedrock_agentcore.types.agent_core_runtime_invocation_details._deserialize_json(
                 data["agentCoreRuntime"]
             )
         }

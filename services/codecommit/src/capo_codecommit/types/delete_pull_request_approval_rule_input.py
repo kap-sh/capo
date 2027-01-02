@@ -17,7 +17,7 @@ class DeletePullRequestApprovalRuleInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeletePullRequestApprovalRuleInput) -> dict:
+def _serialize_aws_json_1_1(value: DeletePullRequestApprovalRuleInput) -> dict:
     out: dict = {}
     out["pullRequestId"] = value["pull_request_id"]
     out["approvalRuleName"] = value["approval_rule_name"]

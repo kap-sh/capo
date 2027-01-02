@@ -17,13 +17,13 @@ class RotateIdentityProviderSecretRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RotateIdentityProviderSecretRequest) -> dict:
+def _serialize_json(value: RotateIdentityProviderSecretRequest) -> dict:
     out: dict = {}
     out["ClientSecret"] = value["client_secret"]
     return out
 
 
-def redact_sensitive(value: RotateIdentityProviderSecretRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RotateIdentityProviderSecretRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

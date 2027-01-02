@@ -30,7 +30,7 @@ class DescribeAssetPropertyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssetPropertyResponse:
+def _deserialize_json(data: dict) -> DescribeAssetPropertyResponse:
     out: DescribeAssetPropertyResponse = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> DescribeAssetPropertyResponse:
     if data.get("assetProperty") is not None:
         import capo_iotsitewise.types.property
 
-        out["asset_property"] = capo_iotsitewise.types.property.deserialize_json(
+        out["asset_property"] = capo_iotsitewise.types.property._deserialize_json(
             data["assetProperty"]
         )
     if data.get("compositeModel") is not None:
         import capo_iotsitewise.types.composite_model_property
 
         out["composite_model"] = (
-            capo_iotsitewise.types.composite_model_property.deserialize_json(
+            capo_iotsitewise.types.composite_model_property._deserialize_json(
                 data["compositeModel"]
             )
         )

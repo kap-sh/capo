@@ -78,7 +78,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_nova_act.types.create_session_request.CreateSessionRequest = {
@@ -140,7 +140,7 @@ class SessionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_nova_act.types.list_sessions_request.ListSessionsRequest = {
@@ -208,7 +208,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSession")
         )
         input_: capo_nova_act.types.create_session_request.CreateSessionRequest = {
@@ -271,7 +271,7 @@ class AsyncSessionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_nova_act.types.list_sessions_request.ListSessionsRequest = {

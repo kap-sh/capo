@@ -11,7 +11,7 @@ TypedLinkSpecifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TypedLinkSpecifierList:
+def _deserialize_json(data: list) -> TypedLinkSpecifierList:
     import capo_clouddirectory.types.typed_link_specifier
 
     out: TypedLinkSpecifierList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TypedLinkSpecifierList:
         if item is None:
             continue
         out.append(
-            capo_clouddirectory.types.typed_link_specifier.deserialize_json(item)
+            capo_clouddirectory.types.typed_link_specifier._deserialize_json(item)
         )
     return out

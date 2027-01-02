@@ -44,7 +44,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "NoSuchResource":
-            raise capo_cloudfront.errors.no_such_resource.NoSuchResource.from_xml(
+            raise capo_cloudfront.errors.no_such_resource.NoSuchResource._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     out: capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["key_group_config"] = (
-            capo_cloudfront.types.key_group_config.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.key_group_config._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]
@@ -72,7 +72,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_key_group_config_result.GetKeyGroupConfigResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["key_group_config"] = (
-            capo_cloudfront.types.key_group_config.deserialize_xml(fromstring(payload))
+            capo_cloudfront.types.key_group_config._deserialize_xml(fromstring(payload))
         )
     if "ETag" in response.headers:
         out["e_tag"] = response.headers["ETag"]

@@ -17,14 +17,14 @@ class Analysis(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Analysis) -> dict:
+def _serialize_aws_json_1_0(value: Analysis) -> dict:
     out: dict = {}
     out["Analyzer"] = value["analyzer"]
     out["ResultField"] = value["result_field"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Analysis:
+def _deserialize_aws_json_1_0(data: dict) -> Analysis:
     out: Analysis = {}  # type: ignore[typeddict-item]
     if data.get("Analyzer") is not None:
         out["analyzer"] = data["Analyzer"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_0(data: dict) -> Analysis:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Analysis) -> dict:
+def _serialize_cbor(value: Analysis) -> dict:
     out: dict = {}
     out["Analyzer"] = value["analyzer"]
     out["ResultField"] = value["result_field"]
     return out
 
 
-def deserialize_cbor(data: dict) -> Analysis:
+def _deserialize_cbor(data: dict) -> Analysis:
     out: Analysis = {}  # type: ignore[typeddict-item]
     if data.get("Analyzer") is not None:
         out["analyzer"] = data["Analyzer"]

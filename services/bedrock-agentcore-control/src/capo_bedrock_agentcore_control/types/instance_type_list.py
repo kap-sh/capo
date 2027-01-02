@@ -11,9 +11,9 @@ InstanceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceTypeList) -> list:
+def _serialize_json(value: InstanceTypeList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> InstanceTypeList:
+def _deserialize_json(data: list) -> InstanceTypeList:
     return [item for item in data if item is not None]

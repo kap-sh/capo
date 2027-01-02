@@ -42,7 +42,7 @@ class AudienceExportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudienceExportJobSummary:
+def _deserialize_json(data: dict) -> AudienceExportJobSummary:
     out: AudienceExportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AudienceExportJobSummary:
     if data.get("audienceSize") is not None:
         import capo_cleanroomsml.types.audience_size
 
-        out["audience_size"] = capo_cleanroomsml.types.audience_size.deserialize_json(
+        out["audience_size"] = capo_cleanroomsml.types.audience_size._deserialize_json(
             data["audienceSize"]
         )
     else:
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AudienceExportJobSummary:
         import capo_cleanroomsml.types.audience_export_job_status
 
         out["status"] = (
-            capo_cleanroomsml.types.audience_export_job_status.deserialize_json(
+            capo_cleanroomsml.types.audience_export_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -104,8 +104,10 @@ def deserialize_json(data: dict) -> AudienceExportJobSummary:
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("outputLocation") is not None:
         out["output_location"] = data["outputLocation"]

@@ -13,7 +13,7 @@ AutomatedReasoningPolicyRuleReportMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReportMap:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReportMap:
     out: AutomatedReasoningPolicyRuleReportMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,18 +21,18 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyRuleReportMap:
         import capo_bedrock.types.automated_reasoning_policy_rule_report
 
         out[key] = (
-            capo_bedrock.types.automated_reasoning_policy_rule_report.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_rule_report._deserialize_json(
                 value
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyRuleReportMap) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyRuleReportMap) -> dict[str, Any]:
     import capo_bedrock.types.automated_reasoning_policy_rule_report
 
     return {
-        key: capo_bedrock.types.automated_reasoning_policy_rule_report.redact_sensitive(
+        key: capo_bedrock.types.automated_reasoning_policy_rule_report._redact_sensitive(
             item
         )
         for key, item in value.items()

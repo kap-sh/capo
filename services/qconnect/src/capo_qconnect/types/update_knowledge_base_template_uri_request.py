@@ -17,7 +17,7 @@ class UpdateKnowledgeBaseTemplateUriRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateKnowledgeBaseTemplateUriRequest) -> dict:
+def _serialize_json(value: UpdateKnowledgeBaseTemplateUriRequest) -> dict:
     out: dict = {}
     out["templateUri"] = value["template_uri"]
     return out

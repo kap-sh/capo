@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_website_output.GetBucketWebsiteOutput:
     out: capo_s3.types.get_bucket_website_output.GetBucketWebsiteOutput = (
-        capo_s3.types.get_bucket_website_output.deserialize_xml(
+        capo_s3.types.get_bucket_website_output._deserialize_xml(
             fromstring(response.read())
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3.types.get_bucket_website_output.GetBucketWebsiteOutput:
     out: capo_s3.types.get_bucket_website_output.GetBucketWebsiteOutput = (
-        capo_s3.types.get_bucket_website_output.deserialize_xml(
+        capo_s3.types.get_bucket_website_output._deserialize_xml(
             fromstring(await response.aread())
         )
     )

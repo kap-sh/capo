@@ -59,7 +59,7 @@ class CreateSequenceStoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateSequenceStoreResponse:
+def _deserialize_json(data: dict) -> CreateSequenceStoreResponse:
     out: CreateSequenceStoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> CreateSequenceStoreResponse:
     if data.get("sseConfig") is not None:
         import capo_omics.types.sse_config
 
-        out["sse_config"] = capo_omics.types.sse_config.deserialize_json(
+        out["sse_config"] = capo_omics.types.sse_config._deserialize_json(
             data["sseConfig"]
         )
     if data.get("creationTime") is not None:
@@ -103,14 +103,14 @@ def deserialize_json(data: dict) -> CreateSequenceStoreResponse:
         import capo_omics.types.propagated_set_level_tags
 
         out["propagated_set_level_tags"] = (
-            capo_omics.types.propagated_set_level_tags.deserialize_json(
+            capo_omics.types.propagated_set_level_tags._deserialize_json(
                 data["propagatedSetLevelTags"]
             )
         )
     if data.get("s3Access") is not None:
         import capo_omics.types.sequence_store_s3_access
 
-        out["s3_access"] = capo_omics.types.sequence_store_s3_access.deserialize_json(
+        out["s3_access"] = capo_omics.types.sequence_store_s3_access._deserialize_json(
             data["s3Access"]
         )
     return out

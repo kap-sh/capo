@@ -17,13 +17,13 @@ class CreatePublicVirtualInterfaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePublicVirtualInterfaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreatePublicVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     import capo_direct_connect.types.new_public_virtual_interface
 
     out["newPublicVirtualInterface"] = (
-        capo_direct_connect.types.new_public_virtual_interface.serialize_aws_json_1_1(
+        capo_direct_connect.types.new_public_virtual_interface._serialize_aws_json_1_1(
             value["new_public_virtual_interface"]
         )
     )
@@ -31,13 +31,13 @@ def serialize_aws_json_1_1(value: CreatePublicVirtualInterfaceRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePublicVirtualInterfaceRequest) -> dict:
+def _serialize_cbor(value: CreatePublicVirtualInterfaceRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     import capo_direct_connect.types.new_public_virtual_interface
 
     out["newPublicVirtualInterface"] = (
-        capo_direct_connect.types.new_public_virtual_interface.serialize_cbor(
+        capo_direct_connect.types.new_public_virtual_interface._serialize_cbor(
             value["new_public_virtual_interface"]
         )
     )

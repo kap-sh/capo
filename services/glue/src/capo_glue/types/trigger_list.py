@@ -9,12 +9,12 @@ TriggerList: TypeAlias = list["capo_glue.types.trigger.Trigger"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TriggerList:
+def _deserialize_aws_json_1_1(data: list) -> TriggerList:
     import capo_glue.types.trigger
 
     out: TriggerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.trigger.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.trigger._deserialize_aws_json_1_1(item))
     return out

@@ -143,7 +143,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_dsql.types.create_cluster_input.CreateClusterInput = {}
@@ -224,7 +224,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCluster")
         )
         input_: capo_dsql.types.get_cluster_input.GetClusterInput = {
@@ -307,7 +307,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_dsql.types.update_cluster_input.UpdateClusterInput = {
@@ -379,7 +379,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_dsql.types.delete_cluster_input.DeleteClusterInput = {
@@ -442,7 +442,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_dsql.types.list_clusters_input.ListClustersInput = {}
@@ -500,7 +500,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteClusterPolicy")
         )
         input_: capo_dsql.types.delete_cluster_policy_input.DeleteClusterPolicyInput = {
@@ -554,7 +554,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetClusterPolicy")
         )
         input_: capo_dsql.types.get_cluster_policy_input.GetClusterPolicyInput = {
@@ -608,7 +608,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVpcEndpointServiceName")
         )
         input_: capo_dsql.types.get_vpc_endpoint_service_name_input.GetVpcEndpointServiceNameInput = {
@@ -668,7 +668,7 @@ class Cluster:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutClusterPolicy")
         )
         input_: capo_dsql.types.put_cluster_policy_input.PutClusterPolicyInput = {
@@ -780,7 +780,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_dsql.types.create_cluster_input.CreateClusterInput = {}
@@ -866,7 +866,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCluster")
         )
         input_: capo_dsql.types.get_cluster_input.GetClusterInput = {
@@ -950,7 +950,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_dsql.types.update_cluster_input.UpdateClusterInput = {
@@ -1023,7 +1023,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_dsql.types.delete_cluster_input.DeleteClusterInput = {
@@ -1087,7 +1087,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_dsql.types.list_clusters_input.ListClustersInput = {}
@@ -1146,7 +1146,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteClusterPolicy")
         )
         input_: capo_dsql.types.delete_cluster_policy_input.DeleteClusterPolicyInput = {
@@ -1201,7 +1201,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetClusterPolicy")
         )
         input_: capo_dsql.types.get_cluster_policy_input.GetClusterPolicyInput = {
@@ -1256,7 +1256,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVpcEndpointServiceName")
         )
         input_: capo_dsql.types.get_vpc_endpoint_service_name_input.GetVpcEndpointServiceNameInput = {
@@ -1317,7 +1317,7 @@ class AsyncCluster:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutClusterPolicy")
         )
         input_: capo_dsql.types.put_cluster_policy_input.PutClusterPolicyInput = {

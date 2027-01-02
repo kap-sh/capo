@@ -22,12 +22,12 @@ class SubmitMultiRegionAccessPointRoutesRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: SubmitMultiRegionAccessPointRoutesRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.route_list
 
-    capo_s3_control.types.route_list.serialize_xml(
+    capo_s3_control.types.route_list._serialize_xml(
         value["route_updates"], el, "RouteUpdates"
     )

@@ -33,7 +33,7 @@ class GetWorkflowDefinitionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkflowDefinitionResponse:
+def _deserialize_json(data: dict) -> GetWorkflowDefinitionResponse:
     out: GetWorkflowDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> GetWorkflowDefinitionResponse:
     if data.get("createdAt") is not None:
         import capo_nova_act.types.date_timestamp
 
-        out["created_at"] = capo_nova_act.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_nova_act.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -59,15 +59,17 @@ def deserialize_json(data: dict) -> GetWorkflowDefinitionResponse:
         import capo_nova_act.types.workflow_export_config
 
         out["export_config"] = (
-            capo_nova_act.types.workflow_export_config.deserialize_json(
+            capo_nova_act.types.workflow_export_config._deserialize_json(
                 data["exportConfig"]
             )
         )
     if data.get("status") is not None:
         import capo_nova_act.types.workflow_definition_status
 
-        out["status"] = capo_nova_act.types.workflow_definition_status.deserialize_json(
-            data["status"]
+        out["status"] = (
+            capo_nova_act.types.workflow_definition_status._deserialize_json(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -79,7 +81,7 @@ def deserialize_json(data: dict) -> GetWorkflowDefinitionResponse:
     return out
 
 
-def redact_sensitive(value: GetWorkflowDefinitionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetWorkflowDefinitionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

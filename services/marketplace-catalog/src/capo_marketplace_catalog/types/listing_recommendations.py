@@ -38,12 +38,12 @@ ListingRecommendations: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingRecommendations:
+def _deserialize_json(data: dict) -> ListingRecommendations:
     if data.get("ProductContentRecommendations") is not None:
         import capo_marketplace_catalog.types.product_content_recommendations
 
         return {
-            "ProductContentRecommendations": capo_marketplace_catalog.types.product_content_recommendations.deserialize_json(
+            "ProductContentRecommendations": capo_marketplace_catalog.types.product_content_recommendations._deserialize_json(
                 data["ProductContentRecommendations"]
             )
         }
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> ListingRecommendations:
         import capo_marketplace_catalog.types.solution_content_recommendations
 
         return {
-            "SolutionContentRecommendations": capo_marketplace_catalog.types.solution_content_recommendations.deserialize_json(
+            "SolutionContentRecommendations": capo_marketplace_catalog.types.solution_content_recommendations._deserialize_json(
                 data["SolutionContentRecommendations"]
             )
         }
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ListingRecommendations:
         import capo_marketplace_catalog.types.feature_recommendations
 
         return {
-            "FeatureRecommendations": capo_marketplace_catalog.types.feature_recommendations.deserialize_json(
+            "FeatureRecommendations": capo_marketplace_catalog.types.feature_recommendations._deserialize_json(
                 data["FeatureRecommendations"]
             )
         }

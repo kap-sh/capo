@@ -14,6 +14,6 @@ class DeleteReplicationSetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteReplicationSetInput) -> dict:
+def _serialize_json(value: DeleteReplicationSetInput) -> dict:
     out: dict = {}
     return out

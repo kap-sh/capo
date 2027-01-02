@@ -29,7 +29,7 @@ class Entity(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Entity:
+def _deserialize_aws_json_1_1(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("EntityName") is not None:
         out["entity_name"] = data["EntityName"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> Entity:
         import capo_glue.types.custom_properties
 
         out["custom_properties"] = (
-            capo_glue.types.custom_properties.deserialize_aws_json_1_1(
+            capo_glue.types.custom_properties._deserialize_aws_json_1_1(
                 data["CustomProperties"]
             )
         )

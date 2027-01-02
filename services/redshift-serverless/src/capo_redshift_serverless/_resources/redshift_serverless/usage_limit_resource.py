@@ -88,7 +88,7 @@ class UsageLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateUsageLimit")
         )
         input_: capo_redshift_serverless.types.create_usage_limit_request.CreateUsageLimitRequest = {
@@ -142,7 +142,7 @@ class UsageLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUsageLimit")
         )
         input_: capo_redshift_serverless.types.delete_usage_limit_request.DeleteUsageLimitRequest = {
@@ -192,7 +192,7 @@ class UsageLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetUsageLimit")
         )
         input_: capo_redshift_serverless.types.get_usage_limit_request.GetUsageLimitRequest = {
@@ -251,7 +251,7 @@ class UsageLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListUsageLimits")
         )
         input_: capo_redshift_serverless.types.list_usage_limits_request.ListUsageLimitsRequest = {}
@@ -311,7 +311,7 @@ class UsageLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateUsageLimit")
         )
         input_: capo_redshift_serverless.types.update_usage_limit_request.UpdateUsageLimitRequest = {
@@ -382,7 +382,7 @@ class AsyncUsageLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateUsageLimit")
         )
         input_: capo_redshift_serverless.types.create_usage_limit_request.CreateUsageLimitRequest = {
@@ -437,7 +437,7 @@ class AsyncUsageLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteUsageLimit")
         )
         input_: capo_redshift_serverless.types.delete_usage_limit_request.DeleteUsageLimitRequest = {
@@ -488,7 +488,7 @@ class AsyncUsageLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetUsageLimit")
         )
         input_: capo_redshift_serverless.types.get_usage_limit_request.GetUsageLimitRequest = {
@@ -548,7 +548,7 @@ class AsyncUsageLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListUsageLimits")
         )
         input_: capo_redshift_serverless.types.list_usage_limits_request.ListUsageLimitsRequest = {}
@@ -609,7 +609,7 @@ class AsyncUsageLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateUsageLimit")
         )
         input_: capo_redshift_serverless.types.update_usage_limit_request.UpdateUsageLimitRequest = {

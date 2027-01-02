@@ -17,19 +17,19 @@ class BatchGetSandboxesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetSandboxesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetSandboxesOutput:
     out: BatchGetSandboxesOutput = {}  # type: ignore[typeddict-item]
     if data.get("sandboxes") is not None:
         import capo_codebuild.types.sandboxes
 
-        out["sandboxes"] = capo_codebuild.types.sandboxes.deserialize_aws_json_1_1(
+        out["sandboxes"] = capo_codebuild.types.sandboxes._deserialize_aws_json_1_1(
             data["sandboxes"]
         )
     if data.get("sandboxesNotFound") is not None:
         import capo_codebuild.types.sandbox_ids
 
         out["sandboxes_not_found"] = (
-            capo_codebuild.types.sandbox_ids.deserialize_aws_json_1_1(
+            capo_codebuild.types.sandbox_ids._deserialize_aws_json_1_1(
                 data["sandboxesNotFound"]
             )
         )
@@ -37,18 +37,18 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetSandboxesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetSandboxesOutput:
+def _deserialize_cbor(data: dict) -> BatchGetSandboxesOutput:
     out: BatchGetSandboxesOutput = {}  # type: ignore[typeddict-item]
     if data.get("sandboxes") is not None:
         import capo_codebuild.types.sandboxes
 
-        out["sandboxes"] = capo_codebuild.types.sandboxes.deserialize_cbor(
+        out["sandboxes"] = capo_codebuild.types.sandboxes._deserialize_cbor(
             data["sandboxes"]
         )
     if data.get("sandboxesNotFound") is not None:
         import capo_codebuild.types.sandbox_ids
 
-        out["sandboxes_not_found"] = capo_codebuild.types.sandbox_ids.deserialize_cbor(
+        out["sandboxes_not_found"] = capo_codebuild.types.sandbox_ids._deserialize_cbor(
             data["sandboxesNotFound"]
         )
     return out

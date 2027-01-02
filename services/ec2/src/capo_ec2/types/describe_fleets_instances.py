@@ -30,14 +30,14 @@ class DescribeFleetsInstances(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeFleetsInstances:
+def _deserialize_ec2_query(el: Element) -> DescribeFleetsInstances:
     out: DescribeFleetsInstances = {}  # type: ignore[typeddict-item]
     child_launch_template_and_overrides = el.find("launchTemplateAndOverrides")
     if child_launch_template_and_overrides is not None:
         import capo_ec2.types.launch_template_and_overrides_response
 
         out["launch_template_and_overrides"] = (
-            capo_ec2.types.launch_template_and_overrides_response.deserialize_ec2_query(
+            capo_ec2.types.launch_template_and_overrides_response._deserialize_ec2_query(
                 child_launch_template_and_overrides
             )
         )
@@ -45,28 +45,28 @@ def deserialize_ec2_query(el: Element) -> DescribeFleetsInstances:
     if child_lifecycle is not None:
         import capo_ec2.types.instance_lifecycle
 
-        out["lifecycle"] = capo_ec2.types.instance_lifecycle.deserialize_ec2_query(
+        out["lifecycle"] = capo_ec2.types.instance_lifecycle._deserialize_ec2_query(
             child_lifecycle
         )
     child_instance_ids = el.find("instanceIds")
     if child_instance_ids is not None:
         import capo_ec2.types.instance_ids_set
 
-        out["instance_ids"] = capo_ec2.types.instance_ids_set.deserialize_ec2_query(
+        out["instance_ids"] = capo_ec2.types.instance_ids_set._deserialize_ec2_query(
             child_instance_ids
         )
     child_instance_type = el.find("instanceType")
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_platform = el.find("platform")
     if child_platform is not None:
         import capo_ec2.types.platform_values
 
-        out["platform"] = capo_ec2.types.platform_values.deserialize_ec2_query(
+        out["platform"] = capo_ec2.types.platform_values._deserialize_ec2_query(
             child_platform
         )
     return out

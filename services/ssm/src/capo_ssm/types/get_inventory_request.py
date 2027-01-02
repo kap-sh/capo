@@ -30,19 +30,19 @@ class GetInventoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInventoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetInventoryRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_ssm.types.inventory_filter_list
 
-        out["Filters"] = capo_ssm.types.inventory_filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_ssm.types.inventory_filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "aggregators" in value:
         import capo_ssm.types.inventory_aggregator_list
 
         out["Aggregators"] = (
-            capo_ssm.types.inventory_aggregator_list.serialize_aws_json_1_1(
+            capo_ssm.types.inventory_aggregator_list._serialize_aws_json_1_1(
                 value["aggregators"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: GetInventoryRequest) -> dict:
         import capo_ssm.types.result_attribute_list
 
         out["ResultAttributes"] = (
-            capo_ssm.types.result_attribute_list.serialize_aws_json_1_1(
+            capo_ssm.types.result_attribute_list._serialize_aws_json_1_1(
                 value["result_attributes"]
             )
         )

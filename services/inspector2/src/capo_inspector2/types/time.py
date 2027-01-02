@@ -17,14 +17,14 @@ class Time(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Time) -> dict:
+def _serialize_json(value: Time) -> dict:
     out: dict = {}
     out["timeOfDay"] = value["time_of_day"]
     out["timezone"] = value["timezone"]
     return out
 
 
-def deserialize_json(data: dict) -> Time:
+def _deserialize_json(data: dict) -> Time:
     out: Time = {}  # type: ignore[typeddict-item]
     if data.get("timeOfDay") is not None:
         out["time_of_day"] = data["timeOfDay"]

@@ -17,7 +17,7 @@ AutoEnable = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoEnable) -> dict:
+def _serialize_json(value: AutoEnable) -> dict:
     out: dict = {}
     out["ec2"] = value["ec2"]
     out["ecr"] = value["ecr"]
@@ -32,7 +32,7 @@ def serialize_json(value: AutoEnable) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoEnable:
+def _deserialize_json(data: dict) -> AutoEnable:
     out: AutoEnable = {}  # type: ignore[typeddict-item]
     if data.get("ec2") is not None:
         out["ec2"] = data["ec2"]

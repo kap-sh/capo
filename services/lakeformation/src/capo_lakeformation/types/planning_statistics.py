@@ -28,7 +28,7 @@ class PlanningStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PlanningStatistics:
+def _deserialize_json(data: dict) -> PlanningStatistics:
     out: PlanningStatistics = {}  # type: ignore[typeddict-item]
     if data.get("EstimatedDataToScanBytes") is not None:
         out["estimated_data_to_scan_bytes"] = data["EstimatedDataToScanBytes"]

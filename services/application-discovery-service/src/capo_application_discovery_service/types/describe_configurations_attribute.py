@@ -12,7 +12,7 @@ DescribeConfigurationsAttribute: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationsAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConfigurationsAttribute:
     out: DescribeConfigurationsAttribute = {}
     for key, value in data.items():
         if value is None:

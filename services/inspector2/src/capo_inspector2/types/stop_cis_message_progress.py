@@ -28,7 +28,7 @@ class StopCisMessageProgress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopCisMessageProgress) -> dict:
+def _serialize_json(value: StopCisMessageProgress) -> dict:
     out: dict = {}
     out["totalChecks"] = value.get("total_checks", 0)
     out["successfulChecks"] = value.get("successful_checks", 0)

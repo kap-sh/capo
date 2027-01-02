@@ -13,19 +13,19 @@ TrustStoreList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> TrustStoreList:
+def _deserialize_xml(el: Element) -> TrustStoreList:
     import capo_cloudfront.types.trust_store_summary
 
     out: TrustStoreList = []
     for child in el.findall("TrustStoreSummary"):
-        out.append(capo_cloudfront.types.trust_store_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.trust_store_summary._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> TrustStoreList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> TrustStoreList:
     import capo_cloudfront.types.trust_store_summary
 
     out: TrustStoreList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.trust_store_summary.deserialize_xml(child))
+        out.append(capo_cloudfront.types.trust_store_summary._deserialize_xml(child))
     return out

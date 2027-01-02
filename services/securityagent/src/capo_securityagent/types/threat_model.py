@@ -44,7 +44,7 @@ class ThreatModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThreatModel:
+def _deserialize_json(data: dict) -> ThreatModel:
     out: ThreatModel = {}  # type: ignore[typeddict-item]
     if data.get("threatModelId") is not None:
         out["threat_model_id"] = data["threatModelId"]
@@ -63,13 +63,15 @@ def deserialize_json(data: dict) -> ThreatModel:
     if data.get("assets") is not None:
         import capo_securityagent.types.assets
 
-        out["assets"] = capo_securityagent.types.assets.deserialize_json(data["assets"])
+        out["assets"] = capo_securityagent.types.assets._deserialize_json(
+            data["assets"]
+        )
     else:
         raise DeserializationError("ThreatModel.assets required")
     if data.get("scopeDocs") is not None:
         import capo_securityagent.types.document_list
 
-        out["scope_docs"] = capo_securityagent.types.document_list.deserialize_json(
+        out["scope_docs"] = capo_securityagent.types.document_list._deserialize_json(
             data["scopeDocs"]
         )
     if data.get("serviceRole") is not None:
@@ -77,14 +79,14 @@ def deserialize_json(data: dict) -> ThreatModel:
     if data.get("logConfig") is not None:
         import capo_securityagent.types.cloud_watch_log
 
-        out["log_config"] = capo_securityagent.types.cloud_watch_log.deserialize_json(
+        out["log_config"] = capo_securityagent.types.cloud_watch_log._deserialize_json(
             data["logConfig"]
         )
     if data.get("reportDestination") is not None:
         import capo_securityagent.types.report_destination
 
         out["report_destination"] = (
-            capo_securityagent.types.report_destination.deserialize_json(
+            capo_securityagent.types.report_destination._deserialize_json(
                 data["reportDestination"]
             )
         )
@@ -103,12 +105,12 @@ def deserialize_json(data: dict) -> ThreatModel:
     return out
 
 
-def redact_sensitive(value: ThreatModel) -> dict[str, Any]:
+def _redact_sensitive(value: ThreatModel) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assets" in value:
         import capo_securityagent.types.assets
 
-        out["assets"] = capo_securityagent.types.assets.redact_sensitive(
+        out["assets"] = capo_securityagent.types.assets._redact_sensitive(
             value["assets"]
         )
     return out

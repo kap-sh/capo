@@ -11,12 +11,12 @@ CapacityProvidersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CapacityProvidersList:
+def _deserialize_json(data: list) -> CapacityProvidersList:
     import capo_lambda.types.capacity_provider
 
     out: CapacityProvidersList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.capacity_provider.deserialize_json(item))
+        out.append(capo_lambda.types.capacity_provider._deserialize_json(item))
     return out

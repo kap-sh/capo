@@ -20,6 +20,6 @@ class DescribeTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeTagsRequest) -> dict:
+def _serialize_json(value: DescribeTagsRequest) -> dict:
     out: dict = {}
     return out

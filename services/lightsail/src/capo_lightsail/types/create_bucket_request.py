@@ -23,14 +23,14 @@ class CreateBucketRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBucketRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBucketRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     out["bundleId"] = value["bundle_id"]
     if "tags" in value:
         import capo_lightsail.types.tag_list
 
-        out["tags"] = capo_lightsail.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_lightsail.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "enable_object_versioning" in value:

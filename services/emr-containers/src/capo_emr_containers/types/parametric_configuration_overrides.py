@@ -21,13 +21,13 @@ class ParametricConfigurationOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParametricConfigurationOverrides) -> dict:
+def _serialize_json(value: ParametricConfigurationOverrides) -> dict:
     out: dict = {}
     if "application_configuration" in value:
         import capo_emr_containers.types.configuration_list
 
         out["applicationConfiguration"] = (
-            capo_emr_containers.types.configuration_list.serialize_json(
+            capo_emr_containers.types.configuration_list._serialize_json(
                 value["application_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ParametricConfigurationOverrides) -> dict:
         import capo_emr_containers.types.parametric_monitoring_configuration
 
         out["monitoringConfiguration"] = (
-            capo_emr_containers.types.parametric_monitoring_configuration.serialize_json(
+            capo_emr_containers.types.parametric_monitoring_configuration._serialize_json(
                 value["monitoring_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParametricConfigurationOverrides:
+def _deserialize_json(data: dict) -> ParametricConfigurationOverrides:
     out: ParametricConfigurationOverrides = {}  # type: ignore[typeddict-item]
     if data.get("applicationConfiguration") is not None:
         import capo_emr_containers.types.configuration_list
 
         out["application_configuration"] = (
-            capo_emr_containers.types.configuration_list.deserialize_json(
+            capo_emr_containers.types.configuration_list._deserialize_json(
                 data["applicationConfiguration"]
             )
         )
@@ -56,20 +56,20 @@ def deserialize_json(data: dict) -> ParametricConfigurationOverrides:
         import capo_emr_containers.types.parametric_monitoring_configuration
 
         out["monitoring_configuration"] = (
-            capo_emr_containers.types.parametric_monitoring_configuration.deserialize_json(
+            capo_emr_containers.types.parametric_monitoring_configuration._deserialize_json(
                 data["monitoringConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ParametricConfigurationOverrides) -> dict[str, Any]:
+def _redact_sensitive(value: ParametricConfigurationOverrides) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "application_configuration" in value:
         import capo_emr_containers.types.configuration_list
 
         out["application_configuration"] = (
-            capo_emr_containers.types.configuration_list.redact_sensitive(
+            capo_emr_containers.types.configuration_list._redact_sensitive(
                 value["application_configuration"]
             )
         )

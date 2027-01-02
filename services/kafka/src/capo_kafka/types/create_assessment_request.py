@@ -25,24 +25,24 @@ class CreateAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssessmentRequest) -> dict:
+def _serialize_json(value: CreateAssessmentRequest) -> dict:
     out: dict = {}
     if "assessment_parameters" in value:
         import capo_kafka.types.assessment_parameters
 
         out["assessmentParameters"] = (
-            capo_kafka.types.assessment_parameters.serialize_json(
+            capo_kafka.types.assessment_parameters._serialize_json(
                 value["assessment_parameters"]
             )
         )
     if "assessment_type" in value:
         import capo_kafka.types.assessment_type
 
-        out["assessmentType"] = capo_kafka.types.assessment_type.serialize_json(
+        out["assessmentType"] = capo_kafka.types.assessment_type._serialize_json(
             value["assessment_type"]
         )
     if "tags" in value:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._serialize_json(value["tags"])
     return out

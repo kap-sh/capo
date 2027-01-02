@@ -9,9 +9,9 @@ ConfigurationLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationLevel) -> str:
+def _serialize_json(value: ConfigurationLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfigurationLevel:
+def _deserialize_json(data: str) -> ConfigurationLevel:
     return cast(ConfigurationLevel, data)

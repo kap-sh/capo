@@ -24,14 +24,14 @@ class DescribeVolumeAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVolumeAttributeResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVolumeAttributeResult:
     out: DescribeVolumeAttributeResult = {}  # type: ignore[typeddict-item]
     child_auto_enable_io = el.find("autoEnableIO")
     if child_auto_enable_io is not None:
         import capo_ec2.types.attribute_boolean_value
 
         out["auto_enable_io"] = (
-            capo_ec2.types.attribute_boolean_value.deserialize_ec2_query(
+            capo_ec2.types.attribute_boolean_value._deserialize_ec2_query(
                 child_auto_enable_io
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVolumeAttributeResult:
     if child_product_codes is not None:
         import capo_ec2.types.product_code_list
 
-        out["product_codes"] = capo_ec2.types.product_code_list.deserialize_ec2_query(
+        out["product_codes"] = capo_ec2.types.product_code_list._deserialize_ec2_query(
             child_product_codes
         )
     child_volume_id = el.find("volumeId")

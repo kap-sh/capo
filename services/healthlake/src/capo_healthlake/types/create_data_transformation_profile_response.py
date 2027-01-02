@@ -29,7 +29,7 @@ class CreateDataTransformationProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateDataTransformationProfileResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateDataTransformationProfileResponse:
     out: CreateDataTransformationProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProfileId") is not None:
         out["profile_id"] = data["ProfileId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateDataTransformationProfileRespo
         import capo_healthlake.types.source_format
 
         out["source_format"] = (
-            capo_healthlake.types.source_format.deserialize_aws_json_1_0(
+            capo_healthlake.types.source_format._deserialize_aws_json_1_0(
                 data["SourceFormat"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateDataTransformationProfileRespo
         import capo_healthlake.types.target_format
 
         out["target_format"] = (
-            capo_healthlake.types.target_format.deserialize_aws_json_1_0(
+            capo_healthlake.types.target_format._deserialize_aws_json_1_0(
                 data["TargetFormat"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateDataTransformationProfileRespo
         import capo_healthlake.types.date_time
 
         out["last_updated_at"] = (
-            capo_healthlake.types.date_time.deserialize_aws_json_1_0(
+            capo_healthlake.types.date_time._deserialize_aws_json_1_0(
                 data["LastUpdatedAt"]
             )
         )

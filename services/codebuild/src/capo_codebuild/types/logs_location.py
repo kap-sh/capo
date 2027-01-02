@@ -32,7 +32,7 @@ class LogsLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogsLocation:
+def _deserialize_aws_json_1_1(data: dict) -> LogsLocation:
     out: LogsLocation = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:
         out["group_name"] = data["groupName"]
@@ -50,21 +50,21 @@ def deserialize_aws_json_1_1(data: dict) -> LogsLocation:
         import capo_codebuild.types.cloud_watch_logs_config
 
         out["cloud_watch_logs"] = (
-            capo_codebuild.types.cloud_watch_logs_config.deserialize_aws_json_1_1(
+            capo_codebuild.types.cloud_watch_logs_config._deserialize_aws_json_1_1(
                 data["cloudWatchLogs"]
             )
         )
     if data.get("s3Logs") is not None:
         import capo_codebuild.types.s3_logs_config
 
-        out["s3_logs"] = capo_codebuild.types.s3_logs_config.deserialize_aws_json_1_1(
+        out["s3_logs"] = capo_codebuild.types.s3_logs_config._deserialize_aws_json_1_1(
             data["s3Logs"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LogsLocation:
+def _deserialize_cbor(data: dict) -> LogsLocation:
     out: LogsLocation = {}  # type: ignore[typeddict-item]
     if data.get("groupName") is not None:
         out["group_name"] = data["groupName"]
@@ -82,14 +82,14 @@ def deserialize_cbor(data: dict) -> LogsLocation:
         import capo_codebuild.types.cloud_watch_logs_config
 
         out["cloud_watch_logs"] = (
-            capo_codebuild.types.cloud_watch_logs_config.deserialize_cbor(
+            capo_codebuild.types.cloud_watch_logs_config._deserialize_cbor(
                 data["cloudWatchLogs"]
             )
         )
     if data.get("s3Logs") is not None:
         import capo_codebuild.types.s3_logs_config
 
-        out["s3_logs"] = capo_codebuild.types.s3_logs_config.deserialize_cbor(
+        out["s3_logs"] = capo_codebuild.types.s3_logs_config._deserialize_cbor(
             data["s3Logs"]
         )
     return out

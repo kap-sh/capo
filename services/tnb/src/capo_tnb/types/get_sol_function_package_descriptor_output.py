@@ -18,10 +18,10 @@ class GetSolFunctionPackageDescriptorOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSolFunctionPackageDescriptorOutput:
+def _deserialize_json(data: dict) -> GetSolFunctionPackageDescriptorOutput:
     out: GetSolFunctionPackageDescriptorOutput = {}  # type: ignore[typeddict-item]
     if data.get("vnfd") is not None:
         import capo_tnb.types._prelude.blob
 
-        out["vnfd"] = capo_tnb.types._prelude.blob.deserialize_json(data["vnfd"])
+        out["vnfd"] = capo_tnb.types._prelude.blob._deserialize_json(data["vnfd"])
     return out

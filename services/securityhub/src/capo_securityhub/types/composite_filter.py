@@ -49,13 +49,13 @@ class CompositeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompositeFilter) -> dict:
+def _serialize_json(value: CompositeFilter) -> dict:
     out: dict = {}
     if "string_filters" in value:
         import capo_securityhub.types.ocsf_string_filter_list
 
         out["StringFilters"] = (
-            capo_securityhub.types.ocsf_string_filter_list.serialize_json(
+            capo_securityhub.types.ocsf_string_filter_list._serialize_json(
                 value["string_filters"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: CompositeFilter) -> dict:
         import capo_securityhub.types.ocsf_date_filter_list
 
         out["DateFilters"] = (
-            capo_securityhub.types.ocsf_date_filter_list.serialize_json(
+            capo_securityhub.types.ocsf_date_filter_list._serialize_json(
                 value["date_filters"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CompositeFilter) -> dict:
         import capo_securityhub.types.ocsf_boolean_filter_list
 
         out["BooleanFilters"] = (
-            capo_securityhub.types.ocsf_boolean_filter_list.serialize_json(
+            capo_securityhub.types.ocsf_boolean_filter_list._serialize_json(
                 value["boolean_filters"]
             )
         )
@@ -79,46 +79,46 @@ def serialize_json(value: CompositeFilter) -> dict:
         import capo_securityhub.types.ocsf_number_filter_list
 
         out["NumberFilters"] = (
-            capo_securityhub.types.ocsf_number_filter_list.serialize_json(
+            capo_securityhub.types.ocsf_number_filter_list._serialize_json(
                 value["number_filters"]
             )
         )
     if "map_filters" in value:
         import capo_securityhub.types.ocsf_map_filter_list
 
-        out["MapFilters"] = capo_securityhub.types.ocsf_map_filter_list.serialize_json(
+        out["MapFilters"] = capo_securityhub.types.ocsf_map_filter_list._serialize_json(
             value["map_filters"]
         )
     if "ip_filters" in value:
         import capo_securityhub.types.ocsf_ip_filter_list
 
-        out["IpFilters"] = capo_securityhub.types.ocsf_ip_filter_list.serialize_json(
+        out["IpFilters"] = capo_securityhub.types.ocsf_ip_filter_list._serialize_json(
             value["ip_filters"]
         )
     if "nested_composite_filters" in value:
         import capo_securityhub.types.composite_filter_list
 
         out["NestedCompositeFilters"] = (
-            capo_securityhub.types.composite_filter_list.serialize_json(
+            capo_securityhub.types.composite_filter_list._serialize_json(
                 value["nested_composite_filters"]
             )
         )
     if "operator" in value:
         import capo_securityhub.types.allowed_operators
 
-        out["Operator"] = capo_securityhub.types.allowed_operators.serialize_json(
+        out["Operator"] = capo_securityhub.types.allowed_operators._serialize_json(
             value["operator"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CompositeFilter:
+def _deserialize_json(data: dict) -> CompositeFilter:
     out: CompositeFilter = {}  # type: ignore[typeddict-item]
     if data.get("StringFilters") is not None:
         import capo_securityhub.types.ocsf_string_filter_list
 
         out["string_filters"] = (
-            capo_securityhub.types.ocsf_string_filter_list.deserialize_json(
+            capo_securityhub.types.ocsf_string_filter_list._deserialize_json(
                 data["StringFilters"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> CompositeFilter:
         import capo_securityhub.types.ocsf_date_filter_list
 
         out["date_filters"] = (
-            capo_securityhub.types.ocsf_date_filter_list.deserialize_json(
+            capo_securityhub.types.ocsf_date_filter_list._deserialize_json(
                 data["DateFilters"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> CompositeFilter:
         import capo_securityhub.types.ocsf_boolean_filter_list
 
         out["boolean_filters"] = (
-            capo_securityhub.types.ocsf_boolean_filter_list.deserialize_json(
+            capo_securityhub.types.ocsf_boolean_filter_list._deserialize_json(
                 data["BooleanFilters"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> CompositeFilter:
         import capo_securityhub.types.ocsf_number_filter_list
 
         out["number_filters"] = (
-            capo_securityhub.types.ocsf_number_filter_list.deserialize_json(
+            capo_securityhub.types.ocsf_number_filter_list._deserialize_json(
                 data["NumberFilters"]
             )
         )
@@ -150,28 +150,30 @@ def deserialize_json(data: dict) -> CompositeFilter:
         import capo_securityhub.types.ocsf_map_filter_list
 
         out["map_filters"] = (
-            capo_securityhub.types.ocsf_map_filter_list.deserialize_json(
+            capo_securityhub.types.ocsf_map_filter_list._deserialize_json(
                 data["MapFilters"]
             )
         )
     if data.get("IpFilters") is not None:
         import capo_securityhub.types.ocsf_ip_filter_list
 
-        out["ip_filters"] = capo_securityhub.types.ocsf_ip_filter_list.deserialize_json(
-            data["IpFilters"]
+        out["ip_filters"] = (
+            capo_securityhub.types.ocsf_ip_filter_list._deserialize_json(
+                data["IpFilters"]
+            )
         )
     if data.get("NestedCompositeFilters") is not None:
         import capo_securityhub.types.composite_filter_list
 
         out["nested_composite_filters"] = (
-            capo_securityhub.types.composite_filter_list.deserialize_json(
+            capo_securityhub.types.composite_filter_list._deserialize_json(
                 data["NestedCompositeFilters"]
             )
         )
     if data.get("Operator") is not None:
         import capo_securityhub.types.allowed_operators
 
-        out["operator"] = capo_securityhub.types.allowed_operators.deserialize_json(
+        out["operator"] = capo_securityhub.types.allowed_operators._deserialize_json(
             data["Operator"]
         )
     return out

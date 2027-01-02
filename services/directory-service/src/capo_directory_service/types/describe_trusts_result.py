@@ -17,12 +17,12 @@ class DescribeTrustsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTrustsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTrustsResult:
     out: DescribeTrustsResult = {}  # type: ignore[typeddict-item]
     if data.get("Trusts") is not None:
         import capo_directory_service.types.trusts
 
-        out["trusts"] = capo_directory_service.types.trusts.deserialize_aws_json_1_1(
+        out["trusts"] = capo_directory_service.types.trusts._deserialize_aws_json_1_1(
             data["Trusts"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeTrustsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTrustsResult:
+def _deserialize_cbor(data: dict) -> DescribeTrustsResult:
     out: DescribeTrustsResult = {}  # type: ignore[typeddict-item]
     if data.get("Trusts") is not None:
         import capo_directory_service.types.trusts
 
-        out["trusts"] = capo_directory_service.types.trusts.deserialize_cbor(
+        out["trusts"] = capo_directory_service.types.trusts._deserialize_cbor(
             data["Trusts"]
         )
     if data.get("NextToken") is not None:

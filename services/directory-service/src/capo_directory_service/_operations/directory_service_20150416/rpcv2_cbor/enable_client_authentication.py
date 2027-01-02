@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_directory_service.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_cbor(
+            raise capo_directory_service.errors.client_exception.ClientException._from_cbor(
                 data, message, response=response
             )
         case "DirectoryDoesNotExistException":
-            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException.from_cbor(
+            raise capo_directory_service.errors.directory_does_not_exist_exception.DirectoryDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "InvalidClientAuthStatusException":
-            raise capo_directory_service.errors.invalid_client_auth_status_exception.InvalidClientAuthStatusException.from_cbor(
+            raise capo_directory_service.errors.invalid_client_auth_status_exception.InvalidClientAuthStatusException._from_cbor(
                 data, message, response=response
             )
         case "NoAvailableCertificateException":
-            raise capo_directory_service.errors.no_available_certificate_exception.NoAvailableCertificateException.from_cbor(
+            raise capo_directory_service.errors.no_available_certificate_exception.NoAvailableCertificateException._from_cbor(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_cbor(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_cbor(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException.from_cbor(
+            raise capo_directory_service.errors.unsupported_operation_exception.UnsupportedOperationException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -131,7 +131,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_directory_service.types.enable_client_authentication_request.serialize_cbor(
+        capo_directory_service.types.enable_client_authentication_request._serialize_cbor(
             input_
         )
     )

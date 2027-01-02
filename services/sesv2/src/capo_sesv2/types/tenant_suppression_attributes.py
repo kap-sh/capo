@@ -21,13 +21,13 @@ class TenantSuppressionAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TenantSuppressionAttributes) -> dict:
+def _serialize_json(value: TenantSuppressionAttributes) -> dict:
     out: dict = {}
     if "suppressed_reasons" in value:
         import capo_sesv2.types.suppression_list_reasons
 
         out["SuppressedReasons"] = (
-            capo_sesv2.types.suppression_list_reasons.serialize_json(
+            capo_sesv2.types.suppression_list_reasons._serialize_json(
                 value["suppressed_reasons"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TenantSuppressionAttributes) -> dict:
         import capo_sesv2.types.suppression_list_scope
 
         out["SuppressionScope"] = (
-            capo_sesv2.types.suppression_list_scope.serialize_json(
+            capo_sesv2.types.suppression_list_scope._serialize_json(
                 value["suppression_scope"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TenantSuppressionAttributes:
+def _deserialize_json(data: dict) -> TenantSuppressionAttributes:
     out: TenantSuppressionAttributes = {}  # type: ignore[typeddict-item]
     if data.get("SuppressedReasons") is not None:
         import capo_sesv2.types.suppression_list_reasons
 
         out["suppressed_reasons"] = (
-            capo_sesv2.types.suppression_list_reasons.deserialize_json(
+            capo_sesv2.types.suppression_list_reasons._deserialize_json(
                 data["SuppressedReasons"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TenantSuppressionAttributes:
         import capo_sesv2.types.suppression_list_scope
 
         out["suppression_scope"] = (
-            capo_sesv2.types.suppression_list_scope.deserialize_json(
+            capo_sesv2.types.suppression_list_scope._deserialize_json(
                 data["SuppressionScope"]
             )
         )

@@ -6,5 +6,5 @@ RetrievedByteContent: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: RetrievedByteContent) -> RetrievedByteContent:
+def _deserialize_cbor(data: RetrievedByteContent) -> RetrievedByteContent:
     return data

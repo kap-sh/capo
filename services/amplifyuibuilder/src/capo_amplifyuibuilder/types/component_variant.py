@@ -21,13 +21,13 @@ class ComponentVariant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentVariant) -> dict:
+def _serialize_json(value: ComponentVariant) -> dict:
     out: dict = {}
     if "variant_values" in value:
         import capo_amplifyuibuilder.types.component_variant_values
 
         out["variantValues"] = (
-            capo_amplifyuibuilder.types.component_variant_values.serialize_json(
+            capo_amplifyuibuilder.types.component_variant_values._serialize_json(
                 value["variant_values"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ComponentVariant) -> dict:
         import capo_amplifyuibuilder.types.component_overrides
 
         out["overrides"] = (
-            capo_amplifyuibuilder.types.component_overrides.serialize_json(
+            capo_amplifyuibuilder.types.component_overrides._serialize_json(
                 value["overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentVariant:
+def _deserialize_json(data: dict) -> ComponentVariant:
     out: ComponentVariant = {}  # type: ignore[typeddict-item]
     if data.get("variantValues") is not None:
         import capo_amplifyuibuilder.types.component_variant_values
 
         out["variant_values"] = (
-            capo_amplifyuibuilder.types.component_variant_values.deserialize_json(
+            capo_amplifyuibuilder.types.component_variant_values._deserialize_json(
                 data["variantValues"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ComponentVariant:
         import capo_amplifyuibuilder.types.component_overrides
 
         out["overrides"] = (
-            capo_amplifyuibuilder.types.component_overrides.deserialize_json(
+            capo_amplifyuibuilder.types.component_overrides._deserialize_json(
                 data["overrides"]
             )
         )

@@ -32,7 +32,7 @@ class EvaluationFormMultiSelectQuestionOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormMultiSelectQuestionOption) -> dict:
+def _serialize_json(value: EvaluationFormMultiSelectQuestionOption) -> dict:
     out: dict = {}
     out["RefId"] = value["ref_id"]
     out["Text"] = value["text"]
@@ -42,7 +42,7 @@ def serialize_json(value: EvaluationFormMultiSelectQuestionOption) -> dict:
         import capo_connect.types.automatic_fail_configuration
 
         out["AutomaticFailConfiguration"] = (
-            capo_connect.types.automatic_fail_configuration.serialize_json(
+            capo_connect.types.automatic_fail_configuration._serialize_json(
                 value["automatic_fail_configuration"]
             )
         )
@@ -50,14 +50,14 @@ def serialize_json(value: EvaluationFormMultiSelectQuestionOption) -> dict:
         import capo_connect.types.question_option_points_configuration
 
         out["PointsConfiguration"] = (
-            capo_connect.types.question_option_points_configuration.serialize_json(
+            capo_connect.types.question_option_points_configuration._serialize_json(
                 value["points_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormMultiSelectQuestionOption:
+def _deserialize_json(data: dict) -> EvaluationFormMultiSelectQuestionOption:
     out: EvaluationFormMultiSelectQuestionOption = {}  # type: ignore[typeddict-item]
     if data.get("RefId") is not None:
         out["ref_id"] = data["RefId"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> EvaluationFormMultiSelectQuestionOption:
         import capo_connect.types.automatic_fail_configuration
 
         out["automatic_fail_configuration"] = (
-            capo_connect.types.automatic_fail_configuration.deserialize_json(
+            capo_connect.types.automatic_fail_configuration._deserialize_json(
                 data["AutomaticFailConfiguration"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> EvaluationFormMultiSelectQuestionOption:
         import capo_connect.types.question_option_points_configuration
 
         out["points_configuration"] = (
-            capo_connect.types.question_option_points_configuration.deserialize_json(
+            capo_connect.types.question_option_points_configuration._deserialize_json(
                 data["PointsConfiguration"]
             )
         )

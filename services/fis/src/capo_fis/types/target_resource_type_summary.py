@@ -21,7 +21,7 @@ class TargetResourceTypeSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetResourceTypeSummary:
+def _deserialize_json(data: dict) -> TargetResourceTypeSummary:
     out: TargetResourceTypeSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]

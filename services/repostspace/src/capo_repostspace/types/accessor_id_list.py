@@ -9,9 +9,9 @@ AccessorIdList: TypeAlias = list["capo_repostspace.types.accessor_id.AccessorId"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccessorIdList) -> list:
+def _serialize_json(value: AccessorIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AccessorIdList:
+def _deserialize_json(data: list) -> AccessorIdList:
     return [item for item in data if item is not None]

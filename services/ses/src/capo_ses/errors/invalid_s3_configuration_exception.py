@@ -20,7 +20,7 @@ class InvalidS3ConfigurationException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InvalidS3ConfigurationException_:
+def _deserialize_query(el: Element) -> InvalidS3ConfigurationException_:
     out: InvalidS3ConfigurationException_ = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:
@@ -54,7 +54,7 @@ class InvalidS3ConfigurationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidS3ConfigurationException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

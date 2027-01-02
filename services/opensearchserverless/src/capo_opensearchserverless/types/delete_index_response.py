@@ -8,6 +8,6 @@ class DeleteIndexResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteIndexResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteIndexResponse:
     out: DeleteIndexResponse = {}  # type: ignore[typeddict-item]
     return out

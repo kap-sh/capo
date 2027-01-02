@@ -28,7 +28,7 @@ class CreateNetworkingFlexCostAllocationPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> CreateNetworkingFlexCostAllocationPolicyResult:
     out: CreateNetworkingFlexCostAllocationPolicyResult = {}  # type: ignore[typeddict-item]
@@ -42,14 +42,14 @@ def deserialize_ec2_query(
     if child_created_at is not None:
         import capo_ec2.types.date_time
 
-        out["created_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["created_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_created_at
         )
     child_expected_effective_at = el.find("expectedEffectiveAt")
     if child_expected_effective_at is not None:
         import capo_ec2.types.date_time
 
-        out["expected_effective_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["expected_effective_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_expected_effective_at
         )
     return out

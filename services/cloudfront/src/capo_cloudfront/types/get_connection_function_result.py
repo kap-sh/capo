@@ -23,21 +23,21 @@ class GetConnectionFunctionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetConnectionFunctionResult:
+def _deserialize_xml(el: Element) -> GetConnectionFunctionResult:
     out: GetConnectionFunctionResult = {}  # type: ignore[typeddict-item]
     child_connection_function_code = el.find("ConnectionFunctionCode")
     if child_connection_function_code is not None:
         import capo_cloudfront.types.function_blob
 
         out["connection_function_code"] = (
-            capo_cloudfront.types.function_blob.deserialize_xml(
+            capo_cloudfront.types.function_blob._deserialize_xml(
                 child_connection_function_code
             )
         )
     return out
 
 
-def redact_sensitive(value: GetConnectionFunctionResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetConnectionFunctionResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_function_code" in value:
         out["connection_function_code"] = "*** Sensitive Data Redacted ***"

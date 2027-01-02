@@ -37,7 +37,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "MarketplaceCommerceAnalyticsException":
-            raise capo_marketplace_commerce_analytics.errors.marketplace_commerce_analytics_exception.MarketplaceCommerceAnalyticsException.from_aws_json_1_1(
+            raise capo_marketplace_commerce_analytics.errors.marketplace_commerce_analytics_exception.MarketplaceCommerceAnalyticsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -47,7 +47,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_commerce_analytics.types.start_support_data_export_result.StartSupportDataExportResult:
-    out: capo_marketplace_commerce_analytics.types.start_support_data_export_result.StartSupportDataExportResult = capo_marketplace_commerce_analytics.types.start_support_data_export_result.deserialize_aws_json_1_1(
+    out: capo_marketplace_commerce_analytics.types.start_support_data_export_result.StartSupportDataExportResult = capo_marketplace_commerce_analytics.types.start_support_data_export_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -56,7 +56,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_marketplace_commerce_analytics.types.start_support_data_export_result.StartSupportDataExportResult:
-    out: capo_marketplace_commerce_analytics.types.start_support_data_export_result.StartSupportDataExportResult = capo_marketplace_commerce_analytics.types.start_support_data_export_result.deserialize_aws_json_1_1(
+    out: capo_marketplace_commerce_analytics.types.start_support_data_export_result.StartSupportDataExportResult = capo_marketplace_commerce_analytics.types.start_support_data_export_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -109,7 +109,7 @@ def build_request(
         "MarketplaceCommerceAnalytics20150701.StartSupportDataExport"
     )
     body: bytes | None = json.dumps(
-        capo_marketplace_commerce_analytics.types.start_support_data_export_request.serialize_aws_json_1_1(
+        capo_marketplace_commerce_analytics.types.start_support_data_export_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

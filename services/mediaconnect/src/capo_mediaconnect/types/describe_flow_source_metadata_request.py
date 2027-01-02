@@ -14,6 +14,6 @@ class DescribeFlowSourceMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFlowSourceMetadataRequest) -> dict:
+def _serialize_json(value: DescribeFlowSourceMetadataRequest) -> dict:
     out: dict = {}
     return out

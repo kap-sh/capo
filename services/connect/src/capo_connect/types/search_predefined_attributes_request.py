@@ -25,7 +25,7 @@ class SearchPredefinedAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchPredefinedAttributesRequest) -> dict:
+def _serialize_json(value: SearchPredefinedAttributesRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "next_token" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: SearchPredefinedAttributesRequest) -> dict:
         import capo_connect.types.predefined_attribute_search_criteria
 
         out["SearchCriteria"] = (
-            capo_connect.types.predefined_attribute_search_criteria.serialize_json(
+            capo_connect.types.predefined_attribute_search_criteria._serialize_json(
                 value["search_criteria"]
             )
         )

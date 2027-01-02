@@ -27,13 +27,13 @@ class IntentClosingSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentClosingSetting) -> dict:
+def _serialize_json(value: IntentClosingSetting) -> dict:
     out: dict = {}
     if "closing_response" in value:
         import capo_lex_models_v2.types.response_specification
 
         out["closingResponse"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["closing_response"]
             )
         )
@@ -42,27 +42,27 @@ def serialize_json(value: IntentClosingSetting) -> dict:
     if "next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["nextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["nextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["next_step"]
         )
     if "conditional" in value:
         import capo_lex_models_v2.types.conditional_specification
 
         out["conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.serialize_json(
+            capo_lex_models_v2.types.conditional_specification._serialize_json(
                 value["conditional"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IntentClosingSetting:
+def _deserialize_json(data: dict) -> IntentClosingSetting:
     out: IntentClosingSetting = {}  # type: ignore[typeddict-item]
     if data.get("closingResponse") is not None:
         import capo_lex_models_v2.types.response_specification
 
         out["closing_response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["closingResponse"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_json(data: dict) -> IntentClosingSetting:
     if data.get("nextStep") is not None:
         import capo_lex_models_v2.types.dialog_state
 
-        out["next_step"] = capo_lex_models_v2.types.dialog_state.deserialize_json(
+        out["next_step"] = capo_lex_models_v2.types.dialog_state._deserialize_json(
             data["nextStep"]
         )
     if data.get("conditional") is not None:
         import capo_lex_models_v2.types.conditional_specification
 
         out["conditional"] = (
-            capo_lex_models_v2.types.conditional_specification.deserialize_json(
+            capo_lex_models_v2.types.conditional_specification._deserialize_json(
                 data["conditional"]
             )
         )

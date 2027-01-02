@@ -31,13 +31,13 @@ class GetApplicationComponentDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationComponentDetailsResponse:
+def _deserialize_json(data: dict) -> GetApplicationComponentDetailsResponse:
     out: GetApplicationComponentDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationComponentDetail") is not None:
         import capo_migrationhubstrategy.types.application_component_detail
 
         out["application_component_detail"] = (
-            capo_migrationhubstrategy.types.application_component_detail.deserialize_json(
+            capo_migrationhubstrategy.types.application_component_detail._deserialize_json(
                 data["applicationComponentDetail"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetApplicationComponentDetailsResponse:
         import capo_migrationhubstrategy.types.associated_applications
 
         out["associated_applications"] = (
-            capo_migrationhubstrategy.types.associated_applications.deserialize_json(
+            capo_migrationhubstrategy.types.associated_applications._deserialize_json(
                 data["associatedApplications"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> GetApplicationComponentDetailsResponse:
         import capo_migrationhubstrategy.types.associated_server_i_ds
 
         out["associated_server_ids"] = (
-            capo_migrationhubstrategy.types.associated_server_i_ds.deserialize_json(
+            capo_migrationhubstrategy.types.associated_server_i_ds._deserialize_json(
                 data["associatedServerIds"]
             )
         )

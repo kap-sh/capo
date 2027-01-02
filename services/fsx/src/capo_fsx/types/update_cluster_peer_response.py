@@ -14,12 +14,12 @@ class UpdateClusterPeerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateClusterPeerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateClusterPeerResponse:
     out: UpdateClusterPeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterPeer") is not None:
         import capo_fsx.types.cluster_peer
 
-        out["cluster_peer"] = capo_fsx.types.cluster_peer.deserialize_aws_json_1_1(
+        out["cluster_peer"] = capo_fsx.types.cluster_peer._deserialize_aws_json_1_1(
             data["ClusterPeer"]
         )
     return out

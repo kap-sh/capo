@@ -10,5 +10,5 @@ ScheduledAutoTuneActionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ScheduledAutoTuneActionType:
+def _deserialize_json(data: str) -> ScheduledAutoTuneActionType:
     return cast(ScheduledAutoTuneActionType, data)

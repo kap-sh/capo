@@ -19,13 +19,13 @@ class BasePathMappings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BasePathMappings:
+def _deserialize_json(data: dict) -> BasePathMappings:
     out: BasePathMappings = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_base_path_mapping
 
         out["items"] = (
-            capo_api_gateway.types.list_of_base_path_mapping.deserialize_json(
+            capo_api_gateway.types.list_of_base_path_mapping._deserialize_json(
                 data["item"]
             )
         )

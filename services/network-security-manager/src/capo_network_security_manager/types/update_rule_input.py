@@ -40,13 +40,13 @@ class UpdateRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRuleInput) -> dict:
+def _serialize_json(value: UpdateRuleInput) -> dict:
     out: dict = {}
     out["updateToken"] = value["update_token"]
     if "rule_type" in value:
         import capo_network_security_manager.types.rule_type
 
-        out["ruleType"] = capo_network_security_manager.types.rule_type.serialize_json(
+        out["ruleType"] = capo_network_security_manager.types.rule_type._serialize_json(
             value["rule_type"]
         )
     if "rule_description" in value:

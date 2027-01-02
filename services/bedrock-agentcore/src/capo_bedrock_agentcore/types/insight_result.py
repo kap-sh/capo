@@ -36,12 +36,12 @@ class InsightResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightResult:
+def _deserialize_json(data: dict) -> InsightResult:
     out: InsightResult = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore.types.insight_type
 
-        out["type"] = capo_bedrock_agentcore.types.insight_type.deserialize_json(
+        out["type"] = capo_bedrock_agentcore.types.insight_type._deserialize_json(
             data["type"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> InsightResult:
         import capo_bedrock_agentcore.types.insight_sample_session_list
 
         out["sample_sessions"] = (
-            capo_bedrock_agentcore.types.insight_sample_session_list.deserialize_json(
+            capo_bedrock_agentcore.types.insight_sample_session_list._deserialize_json(
                 data["sampleSessions"]
             )
         )
@@ -82,14 +82,14 @@ def deserialize_json(data: dict) -> InsightResult:
         import capo_bedrock_agentcore.types.insight_root_cause_list
 
         out["root_causes"] = (
-            capo_bedrock_agentcore.types.insight_root_cause_list.deserialize_json(
+            capo_bedrock_agentcore.types.insight_root_cause_list._deserialize_json(
                 data["rootCauses"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InsightResult) -> dict[str, Any]:
+def _redact_sensitive(value: InsightResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -99,7 +99,7 @@ def redact_sensitive(value: InsightResult) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.insight_sample_session_list
 
         out["sample_sessions"] = (
-            capo_bedrock_agentcore.types.insight_sample_session_list.redact_sensitive(
+            capo_bedrock_agentcore.types.insight_sample_session_list._redact_sensitive(
                 value["sample_sessions"]
             )
         )
@@ -107,7 +107,7 @@ def redact_sensitive(value: InsightResult) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.insight_root_cause_list
 
         out["root_causes"] = (
-            capo_bedrock_agentcore.types.insight_root_cause_list.redact_sensitive(
+            capo_bedrock_agentcore.types.insight_root_cause_list._redact_sensitive(
                 value["root_causes"]
             )
         )

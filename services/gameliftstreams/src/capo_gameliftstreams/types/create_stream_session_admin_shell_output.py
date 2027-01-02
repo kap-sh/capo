@@ -20,7 +20,7 @@ class CreateStreamSessionAdminShellOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateStreamSessionAdminShellOutput:
+def _deserialize_json(data: dict) -> CreateStreamSessionAdminShellOutput:
     out: CreateStreamSessionAdminShellOutput = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> CreateStreamSessionAdminShellOutput:
     return out
 
 
-def redact_sensitive(value: CreateStreamSessionAdminShellOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateStreamSessionAdminShellOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token_value" in value:
         out["token_value"] = "*** Sensitive Data Redacted ***"

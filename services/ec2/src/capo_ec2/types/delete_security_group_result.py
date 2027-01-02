@@ -21,7 +21,7 @@ DeleteSecurityGroupResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteSecurityGroupResult:
+def _deserialize_ec2_query(el: Element) -> DeleteSecurityGroupResult:
     out: DeleteSecurityGroupResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:

@@ -19,7 +19,7 @@ class GetCandidateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCandidateRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCandidateRequest) -> dict:
     out: dict = {}
     if "leaderboard_arn" in value:
         out["LeaderboardArn"] = value["leaderboard_arn"]

@@ -16,24 +16,26 @@ class ContactHandling(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactHandling) -> dict:
+def _serialize_json(value: ContactHandling) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_appintegrations.types.contact_handling_scope
 
-        out["Scope"] = capo_appintegrations.types.contact_handling_scope.serialize_json(
-            value["scope"]
+        out["Scope"] = (
+            capo_appintegrations.types.contact_handling_scope._serialize_json(
+                value["scope"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContactHandling:
+def _deserialize_json(data: dict) -> ContactHandling:
     out: ContactHandling = {}  # type: ignore[typeddict-item]
     if data.get("Scope") is not None:
         import capo_appintegrations.types.contact_handling_scope
 
         out["scope"] = (
-            capo_appintegrations.types.contact_handling_scope.deserialize_json(
+            capo_appintegrations.types.contact_handling_scope._deserialize_json(
                 data["Scope"]
             )
         )

@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyAddRuleAnnotation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedReasoningPolicyAddRuleAnnotation) -> dict:
+def _serialize_json(value: AutomatedReasoningPolicyAddRuleAnnotation) -> dict:
     out: dict = {}
     out["expression"] = value["expression"]
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyAddRuleAnnotation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyAddRuleAnnotation:
     out: AutomatedReasoningPolicyAddRuleAnnotation = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAddRuleAnnotation:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyAddRuleAnnotation,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

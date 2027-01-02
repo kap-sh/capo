@@ -16,6 +16,6 @@ class AssociateBrowserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateBrowserSettingsRequest) -> dict:
+def _serialize_json(value: AssociateBrowserSettingsRequest) -> dict:
     out: dict = {}
     return out

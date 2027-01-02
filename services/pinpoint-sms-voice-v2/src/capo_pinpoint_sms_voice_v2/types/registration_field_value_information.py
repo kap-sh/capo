@@ -31,7 +31,7 @@ class RegistrationFieldValueInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldValueInformation:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationFieldValueInformation:
     out: RegistrationFieldValueInformation = {}  # type: ignore[typeddict-item]
     if data.get("FieldPath") is not None:
         out["field_path"] = data["FieldPath"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationFieldValueInformation:
         import capo_pinpoint_sms_voice_v2.types.select_choice_list
 
         out["select_choices"] = (
-            capo_pinpoint_sms_voice_v2.types.select_choice_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.select_choice_list._deserialize_aws_json_1_0(
                 data["SelectChoices"]
             )
         )

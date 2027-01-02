@@ -11,7 +11,7 @@ GroupingStatusesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GroupingStatusesList:
+def _deserialize_json(data: list) -> GroupingStatusesList:
     import capo_resource_groups.types.grouping_statuses_item
 
     out: GroupingStatusesList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> GroupingStatusesList:
         if item is None:
             continue
         out.append(
-            capo_resource_groups.types.grouping_statuses_item.deserialize_json(item)
+            capo_resource_groups.types.grouping_statuses_item._deserialize_json(item)
         )
     return out

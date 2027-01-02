@@ -26,7 +26,7 @@ class PutMpaConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMpaConfigurationRequest) -> dict:
+def _serialize_json(value: PutMpaConfigurationRequest) -> dict:
     out: dict = {}
     out["MpaApprovalTeamArn"] = value["mpa_approval_team_arn"]
     out["ProtectedActionsVersion"] = value["protected_actions_version"]
@@ -37,7 +37,7 @@ def serialize_json(value: PutMpaConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: PutMpaConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutMpaConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "requester_comment" in value:
         out["requester_comment"] = "*** Sensitive Data Redacted ***"

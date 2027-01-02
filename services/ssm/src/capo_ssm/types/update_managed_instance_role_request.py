@@ -17,7 +17,7 @@ class UpdateManagedInstanceRoleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateManagedInstanceRoleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateManagedInstanceRoleRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["IamRole"] = value["iam_role"]

@@ -41,7 +41,7 @@ class ApplicationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationSummary:
+def _deserialize_json(data: dict) -> ApplicationSummary:
     out: ApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ApplicationSummary:
         import capo_serverlessapplicationrepository.types.__list_of__string
 
         out["labels"] = (
-            capo_serverlessapplicationrepository.types.__list_of__string.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of__string._deserialize_json(
                 data["labels"]
             )
         )

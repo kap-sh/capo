@@ -14,9 +14,9 @@ TaskStatusType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskStatusType) -> str:
+def _serialize_aws_json_1_1(value: TaskStatusType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TaskStatusType:
+def _deserialize_aws_json_1_1(data: str) -> TaskStatusType:
     return cast(TaskStatusType, data)

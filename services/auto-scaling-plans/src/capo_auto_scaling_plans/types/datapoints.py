@@ -9,7 +9,7 @@ Datapoints: TypeAlias = list["capo_auto_scaling_plans.types.datapoint.Datapoint"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Datapoints:
+def _deserialize_aws_json_1_1(data: list) -> Datapoints:
     import capo_auto_scaling_plans.types.datapoint
 
     out: Datapoints = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Datapoints:
         if item is None:
             continue
         out.append(
-            capo_auto_scaling_plans.types.datapoint.deserialize_aws_json_1_1(item)
+            capo_auto_scaling_plans.types.datapoint._deserialize_aws_json_1_1(item)
         )
     return out

@@ -16,7 +16,7 @@ class IpGeoLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IpGeoLocation:
+def _deserialize_json(data: dict) -> IpGeoLocation:
     out: IpGeoLocation = {}  # type: ignore[typeddict-item]
     if data.get("lat") is not None:
         out["lat"] = float(data["lat"])

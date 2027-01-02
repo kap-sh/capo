@@ -11,5 +11,5 @@ ConnectionType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ConnectionType:
+def _deserialize_cbor(data: str) -> ConnectionType:
     return cast(ConnectionType, data)

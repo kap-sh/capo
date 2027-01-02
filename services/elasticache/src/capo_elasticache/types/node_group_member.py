@@ -27,7 +27,7 @@ class NodeGroupMember(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeGroupMember:
+def _deserialize_query(el: Element) -> NodeGroupMember:
     out: NodeGroupMember = {}  # type: ignore[typeddict-item]
     child_cache_cluster_id = el.find("CacheClusterId")
     if child_cache_cluster_id is not None:
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> NodeGroupMember:
     if child_read_endpoint is not None:
         import capo_elasticache.types.endpoint
 
-        out["read_endpoint"] = capo_elasticache.types.endpoint.deserialize_query(
+        out["read_endpoint"] = capo_elasticache.types.endpoint._deserialize_query(
             child_read_endpoint
         )
     child_preferred_availability_zone = el.find("PreferredAvailabilityZone")

@@ -69,7 +69,7 @@ class CreateDeploymentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "deployment_group_name" in value:
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.revision_location
 
         out["revision"] = (
-            capo_codedeploy.types.revision_location.serialize_aws_json_1_1(
+            capo_codedeploy.types.revision_location._serialize_aws_json_1_1(
                 value["revision"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.target_instances
 
         out["targetInstances"] = (
-            capo_codedeploy.types.target_instances.serialize_aws_json_1_1(
+            capo_codedeploy.types.target_instances._serialize_aws_json_1_1(
                 value["target_instances"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.auto_rollback_configuration
 
         out["autoRollbackConfiguration"] = (
-            capo_codedeploy.types.auto_rollback_configuration.serialize_aws_json_1_1(
+            capo_codedeploy.types.auto_rollback_configuration._serialize_aws_json_1_1(
                 value["auto_rollback_configuration"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.file_exists_behavior
 
         out["fileExistsBehavior"] = (
-            capo_codedeploy.types.file_exists_behavior.serialize_aws_json_1_1(
+            capo_codedeploy.types.file_exists_behavior._serialize_aws_json_1_1(
                 value["file_exists_behavior"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.deployment_mode
 
         out["deploymentMode"] = (
-            capo_codedeploy.types.deployment_mode.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_mode._serialize_aws_json_1_1(
                 value["deployment_mode"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.alarm_configuration
 
         out["overrideAlarmConfiguration"] = (
-            capo_codedeploy.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_codedeploy.types.alarm_configuration._serialize_aws_json_1_1(
                 value["override_alarm_configuration"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.ec2_deployment_options
 
         out["ec2DeploymentOptions"] = (
-            capo_codedeploy.types.ec2_deployment_options.serialize_aws_json_1_1(
+            capo_codedeploy.types.ec2_deployment_options._serialize_aws_json_1_1(
                 value["ec2_deployment_options"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.deployment_priority
 
         out["priority"] = (
-            capo_codedeploy.types.deployment_priority.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_priority._serialize_aws_json_1_1(
                 value["priority"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDeploymentInput) -> dict:
+def _serialize_cbor(value: CreateDeploymentInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     if "deployment_group_name" in value:
@@ -158,7 +158,7 @@ def serialize_cbor(value: CreateDeploymentInput) -> dict:
     if "revision" in value:
         import capo_codedeploy.types.revision_location
 
-        out["revision"] = capo_codedeploy.types.revision_location.serialize_cbor(
+        out["revision"] = capo_codedeploy.types.revision_location._serialize_cbor(
             value["revision"]
         )
     if "deployment_config_name" in value:
@@ -170,14 +170,14 @@ def serialize_cbor(value: CreateDeploymentInput) -> dict:
     if "target_instances" in value:
         import capo_codedeploy.types.target_instances
 
-        out["targetInstances"] = capo_codedeploy.types.target_instances.serialize_cbor(
+        out["targetInstances"] = capo_codedeploy.types.target_instances._serialize_cbor(
             value["target_instances"]
         )
     if "auto_rollback_configuration" in value:
         import capo_codedeploy.types.auto_rollback_configuration
 
         out["autoRollbackConfiguration"] = (
-            capo_codedeploy.types.auto_rollback_configuration.serialize_cbor(
+            capo_codedeploy.types.auto_rollback_configuration._serialize_cbor(
                 value["auto_rollback_configuration"]
             )
         )
@@ -187,21 +187,21 @@ def serialize_cbor(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.file_exists_behavior
 
         out["fileExistsBehavior"] = (
-            capo_codedeploy.types.file_exists_behavior.serialize_cbor(
+            capo_codedeploy.types.file_exists_behavior._serialize_cbor(
                 value["file_exists_behavior"]
             )
         )
     if "deployment_mode" in value:
         import capo_codedeploy.types.deployment_mode
 
-        out["deploymentMode"] = capo_codedeploy.types.deployment_mode.serialize_cbor(
+        out["deploymentMode"] = capo_codedeploy.types.deployment_mode._serialize_cbor(
             value["deployment_mode"]
         )
     if "override_alarm_configuration" in value:
         import capo_codedeploy.types.alarm_configuration
 
         out["overrideAlarmConfiguration"] = (
-            capo_codedeploy.types.alarm_configuration.serialize_cbor(
+            capo_codedeploy.types.alarm_configuration._serialize_cbor(
                 value["override_alarm_configuration"]
             )
         )
@@ -209,14 +209,14 @@ def serialize_cbor(value: CreateDeploymentInput) -> dict:
         import capo_codedeploy.types.ec2_deployment_options
 
         out["ec2DeploymentOptions"] = (
-            capo_codedeploy.types.ec2_deployment_options.serialize_cbor(
+            capo_codedeploy.types.ec2_deployment_options._serialize_cbor(
                 value["ec2_deployment_options"]
             )
         )
     if "priority" in value:
         import capo_codedeploy.types.deployment_priority
 
-        out["priority"] = capo_codedeploy.types.deployment_priority.serialize_cbor(
+        out["priority"] = capo_codedeploy.types.deployment_priority._serialize_cbor(
             value["priority"]
         )
     return out

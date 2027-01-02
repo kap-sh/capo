@@ -47,7 +47,7 @@ class GetRuntimeAliasResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRuntimeAliasResponse:
+def _deserialize_json(data: dict) -> GetRuntimeAliasResponse:
     out: GetRuntimeAliasResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GetRuntimeAliasResponse:
     if data.get("State") is not None:
         import capo_lambda_core.types.runtime_alias_state
 
-        out["state"] = capo_lambda_core.types.runtime_alias_state.deserialize_json(
+        out["state"] = capo_lambda_core.types.runtime_alias_state._deserialize_json(
             data["State"]
         )
     else:
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> GetRuntimeAliasResponse:
     if data.get("Compatibility") is not None:
         import capo_lambda_core.types.compatibility
 
-        out["compatibility"] = capo_lambda_core.types.compatibility.deserialize_json(
+        out["compatibility"] = capo_lambda_core.types.compatibility._deserialize_json(
             data["Compatibility"]
         )
     if data.get("ReleaseLifecycle") is not None:
         import capo_lambda_core.types.runtime_release_lifecycle
 
         out["release_lifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.deserialize_json(
+            capo_lambda_core.types.runtime_release_lifecycle._deserialize_json(
                 data["ReleaseLifecycle"]
             )
         )

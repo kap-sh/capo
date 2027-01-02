@@ -22,13 +22,13 @@ class QuarantineRegisteredWorkloadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuarantineRegisteredWorkloadRequest) -> dict:
+def _serialize_json(value: QuarantineRegisteredWorkloadRequest) -> dict:
     out: dict = {}
     out["reason"] = value["reason"]
     return out
 
 
-def redact_sensitive(value: QuarantineRegisteredWorkloadRequest) -> dict[str, Any]:
+def _redact_sensitive(value: QuarantineRegisteredWorkloadRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "reason" in value:
         out["reason"] = "*** Sensitive Data Redacted ***"

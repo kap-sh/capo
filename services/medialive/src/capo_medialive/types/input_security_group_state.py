@@ -12,5 +12,5 @@ InputSecurityGroupState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InputSecurityGroupState:
+def _deserialize_json(data: str) -> InputSecurityGroupState:
     return cast(InputSecurityGroupState, data)

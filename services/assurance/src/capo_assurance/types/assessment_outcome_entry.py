@@ -16,7 +16,7 @@ class AssessmentOutcomeEntry(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssessmentOutcomeEntry:
+def _deserialize_cbor(data: dict) -> AssessmentOutcomeEntry:
     out: AssessmentOutcomeEntry = {}  # type: ignore[typeddict-item]
     if data.get("controlId") is not None:
         out["control_id"] = data["controlId"]

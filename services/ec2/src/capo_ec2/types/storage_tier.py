@@ -11,9 +11,9 @@ StorageTier: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> StorageTier:
+def _from_ec2_query_text(text: str) -> StorageTier:
     return cast(StorageTier, text)
 
 
-def deserialize_ec2_query(el: Element) -> StorageTier:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> StorageTier:
+    return _from_ec2_query_text(el.text or "")

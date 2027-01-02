@@ -34,7 +34,7 @@ DirectQueryDataSourceType: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DirectQueryDataSourceType) -> dict:
+def _serialize_json(value: DirectQueryDataSourceType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DirectQueryDataSourceType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: DirectQueryDataSourceType) -> dict:
         import capo_opensearch.types.cloud_watch_direct_query_data_source
 
         return {
-            "CloudWatchLog": capo_opensearch.types.cloud_watch_direct_query_data_source.serialize_json(
+            "CloudWatchLog": capo_opensearch.types.cloud_watch_direct_query_data_source._serialize_json(
                 value["CloudWatchLog"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: DirectQueryDataSourceType) -> dict:
         import capo_opensearch.types.security_lake_direct_query_data_source
 
         return {
-            "SecurityLake": capo_opensearch.types.security_lake_direct_query_data_source.serialize_json(
+            "SecurityLake": capo_opensearch.types.security_lake_direct_query_data_source._serialize_json(
                 value["SecurityLake"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: DirectQueryDataSourceType) -> dict:
         import capo_opensearch.types.prometheus_direct_query_data_source
 
         return {
-            "Prometheus": capo_opensearch.types.prometheus_direct_query_data_source.serialize_json(
+            "Prometheus": capo_opensearch.types.prometheus_direct_query_data_source._serialize_json(
                 value["Prometheus"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: DirectQueryDataSourceType) -> dict:
         raise SerializationError("DirectQueryDataSourceType: no variant present")
 
 
-def deserialize_json(data: dict) -> DirectQueryDataSourceType:
+def _deserialize_json(data: dict) -> DirectQueryDataSourceType:
     if data.get("CloudWatchLog") is not None:
         import capo_opensearch.types.cloud_watch_direct_query_data_source
 
         return {
-            "CloudWatchLog": capo_opensearch.types.cloud_watch_direct_query_data_source.deserialize_json(
+            "CloudWatchLog": capo_opensearch.types.cloud_watch_direct_query_data_source._deserialize_json(
                 data["CloudWatchLog"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DirectQueryDataSourceType:
         import capo_opensearch.types.security_lake_direct_query_data_source
 
         return {
-            "SecurityLake": capo_opensearch.types.security_lake_direct_query_data_source.deserialize_json(
+            "SecurityLake": capo_opensearch.types.security_lake_direct_query_data_source._deserialize_json(
                 data["SecurityLake"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> DirectQueryDataSourceType:
         import capo_opensearch.types.prometheus_direct_query_data_source
 
         return {
-            "Prometheus": capo_opensearch.types.prometheus_direct_query_data_source.deserialize_json(
+            "Prometheus": capo_opensearch.types.prometheus_direct_query_data_source._deserialize_json(
                 data["Prometheus"]
             )
         }

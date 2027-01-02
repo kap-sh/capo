@@ -16,19 +16,19 @@ AcceleratorName: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: AcceleratorName) -> str:
+def _to_query_text(value: AcceleratorName) -> str:
     return value
 
 
-def from_query_text(text: str) -> AcceleratorName:
+def _from_query_text(text: str) -> AcceleratorName:
     return cast(AcceleratorName, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: AcceleratorName, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> AcceleratorName:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> AcceleratorName:
+    return _from_query_text(el.text or "")

@@ -14,13 +14,13 @@ class FlowConditionalConnectionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowConditionalConnectionConfiguration) -> dict:
+def _serialize_json(value: FlowConditionalConnectionConfiguration) -> dict:
     out: dict = {}
     out["condition"] = value["condition"]
     return out
 
 
-def deserialize_json(data: dict) -> FlowConditionalConnectionConfiguration:
+def _deserialize_json(data: dict) -> FlowConditionalConnectionConfiguration:
     out: FlowConditionalConnectionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("condition") is not None:
         out["condition"] = data["condition"]

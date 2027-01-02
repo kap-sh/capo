@@ -21,7 +21,7 @@ class MetricsEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetricsEndpoint) -> dict:
+def _serialize_aws_json_1_1(value: MetricsEndpoint) -> dict:
     out: dict = {}
     if "metrics_endpoint_path" in value:
         out["MetricsEndpointPath"] = value["metrics_endpoint_path"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: MetricsEndpoint) -> dict:
         import capo_sagemaker.types.metric_publish_frequency_in_seconds
 
         out["MetricPublishFrequencyInSeconds"] = (
-            capo_sagemaker.types.metric_publish_frequency_in_seconds.serialize_aws_json_1_1(
+            capo_sagemaker.types.metric_publish_frequency_in_seconds._serialize_aws_json_1_1(
                 value["metric_publish_frequency_in_seconds"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MetricsEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> MetricsEndpoint:
     out: MetricsEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("MetricsEndpointPath") is not None:
         out["metrics_endpoint_path"] = data["MetricsEndpointPath"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricsEndpoint:
         import capo_sagemaker.types.metric_publish_frequency_in_seconds
 
         out["metric_publish_frequency_in_seconds"] = (
-            capo_sagemaker.types.metric_publish_frequency_in_seconds.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metric_publish_frequency_in_seconds._deserialize_aws_json_1_1(
                 data["MetricPublishFrequencyInSeconds"]
             )
         )

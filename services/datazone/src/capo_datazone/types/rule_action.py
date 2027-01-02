@@ -9,9 +9,9 @@ RuleAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleAction) -> str:
+def _serialize_json(value: RuleAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RuleAction:
+def _deserialize_json(data: str) -> RuleAction:
     return cast(RuleAction, data)

@@ -24,13 +24,13 @@ class AgenticRetrieveResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveResultItem:
+def _deserialize_json(data: dict) -> AgenticRetrieveResultItem:
     out: AgenticRetrieveResultItem = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_bedrock_agent_runtime.types.retrieval_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.retrieval_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_content._deserialize_json(
                 data["content"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveResultItem:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_metadata
 
         out["metadata"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_metadata.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_metadata._deserialize_json(
                 data["metadata"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveResultItem:
         import capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever
 
         out["source_retriever"] = (
-            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_source_retriever._deserialize_json(
                 data["sourceRetriever"]
             )
         )

@@ -41,7 +41,7 @@ class GetAutomationRuleV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAutomationRuleV2Response:
+def _deserialize_json(data: dict) -> GetAutomationRuleV2Response:
     out: GetAutomationRuleV2Response = {}  # type: ignore[typeddict-item]
     if data.get("RuleArn") is not None:
         out["rule_arn"] = data["RuleArn"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> GetAutomationRuleV2Response:
     if data.get("RuleStatus") is not None:
         import capo_securityhub.types.rule_status_v2
 
-        out["rule_status"] = capo_securityhub.types.rule_status_v2.deserialize_json(
+        out["rule_status"] = capo_securityhub.types.rule_status_v2._deserialize_json(
             data["RuleStatus"]
         )
     if data.get("Description") is not None:
@@ -62,27 +62,27 @@ def deserialize_json(data: dict) -> GetAutomationRuleV2Response:
     if data.get("Criteria") is not None:
         import capo_securityhub.types.criteria
 
-        out["criteria"] = capo_securityhub.types.criteria.deserialize_json(
+        out["criteria"] = capo_securityhub.types.criteria._deserialize_json(
             data["Criteria"]
         )
     if data.get("Actions") is not None:
         import capo_securityhub.types.automation_rules_action_list_v2
 
         out["actions"] = (
-            capo_securityhub.types.automation_rules_action_list_v2.deserialize_json(
+            capo_securityhub.types.automation_rules_action_list_v2._deserialize_json(
                 data["Actions"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["created_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["created_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

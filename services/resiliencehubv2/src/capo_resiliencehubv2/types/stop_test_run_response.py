@@ -17,7 +17,7 @@ class StopTestRunResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopTestRunResponse:
+def _deserialize_json(data: dict) -> StopTestRunResponse:
     out: StopTestRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("testRunId") is not None:
         out["test_run_id"] = data["testRunId"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> StopTestRunResponse:
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.test_run_status
 
-        out["status"] = capo_resiliencehubv2.types.test_run_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.test_run_status._deserialize_json(
             data["status"]
         )
     else:

@@ -21,7 +21,7 @@ RdsDbSnapshotAttributeValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsDbSnapshotAttributeValue) -> dict:
+def _serialize_json(value: RdsDbSnapshotAttributeValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RdsDbSnapshotAttributeValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: RdsDbSnapshotAttributeValue) -> dict:
         import capo_accessanalyzer.types.rds_db_snapshot_account_ids_list
 
         return {
-            "accountIds": capo_accessanalyzer.types.rds_db_snapshot_account_ids_list.serialize_json(
+            "accountIds": capo_accessanalyzer.types.rds_db_snapshot_account_ids_list._serialize_json(
                 value["accountIds"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: RdsDbSnapshotAttributeValue) -> dict:
         raise SerializationError("RdsDbSnapshotAttributeValue: no variant present")
 
 
-def deserialize_json(data: dict) -> RdsDbSnapshotAttributeValue:
+def _deserialize_json(data: dict) -> RdsDbSnapshotAttributeValue:
     if data.get("accountIds") is not None:
         import capo_accessanalyzer.types.rds_db_snapshot_account_ids_list
 
         return {
-            "accountIds": capo_accessanalyzer.types.rds_db_snapshot_account_ids_list.deserialize_json(
+            "accountIds": capo_accessanalyzer.types.rds_db_snapshot_account_ids_list._deserialize_json(
                 data["accountIds"]
             )
         }

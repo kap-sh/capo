@@ -19,19 +19,19 @@ class StepDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StepDetail:
+def _deserialize_aws_json_1_1(data: dict) -> StepDetail:
     out: StepDetail = {}  # type: ignore[typeddict-item]
     if data.get("StepConfig") is not None:
         import capo_emr.types.step_config
 
-        out["step_config"] = capo_emr.types.step_config.deserialize_aws_json_1_1(
+        out["step_config"] = capo_emr.types.step_config._deserialize_aws_json_1_1(
             data["StepConfig"]
         )
     if data.get("ExecutionStatusDetail") is not None:
         import capo_emr.types.step_execution_status_detail
 
         out["execution_status_detail"] = (
-            capo_emr.types.step_execution_status_detail.deserialize_aws_json_1_1(
+            capo_emr.types.step_execution_status_detail._deserialize_aws_json_1_1(
                 data["ExecutionStatusDetail"]
             )
         )

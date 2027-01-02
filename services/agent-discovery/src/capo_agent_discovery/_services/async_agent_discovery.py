@@ -123,7 +123,7 @@ class AsyncAgentDiscoveryClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncAgentDiscoveryClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -211,7 +211,7 @@ class AsyncAgentDiscoveryClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchPublicRecords")
         )
         input_: capo_agent_discovery.types.search_public_records_request.SearchPublicRecordsRequest = {}

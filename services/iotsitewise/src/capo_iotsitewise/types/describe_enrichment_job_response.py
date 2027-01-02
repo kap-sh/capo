@@ -40,7 +40,7 @@ class DescribeEnrichmentJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
+def _deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
     out: DescribeEnrichmentJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
     if data.get("status") is not None:
         import capo_iotsitewise.types.enrichment_job_status
 
-        out["status"] = capo_iotsitewise.types.enrichment_job_status.deserialize_json(
+        out["status"] = capo_iotsitewise.types.enrichment_job_status._deserialize_json(
             data["status"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
     if data.get("jobType") is not None:
         import capo_iotsitewise.types.job_type
 
-        out["job_type"] = capo_iotsitewise.types.job_type.deserialize_json(
+        out["job_type"] = capo_iotsitewise.types.job_type._deserialize_json(
             data["jobType"]
         )
     else:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
         import capo_iotsitewise.types.enrichment_job_configuration
 
         out["job_configuration"] = (
-            capo_iotsitewise.types.enrichment_job_configuration.deserialize_json(
+            capo_iotsitewise.types.enrichment_job_configuration._deserialize_json(
                 data["jobConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
     if data.get("createdAt") is not None:
         import capo_iotsitewise.types._prelude.timestamp
 
-        out["created_at"] = capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_iotsitewise.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
     if data.get("updatedAt") is not None:
         import capo_iotsitewise.types._prelude.timestamp
 
-        out["updated_at"] = capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_iotsitewise.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("completedAt") is not None:
         import capo_iotsitewise.types._prelude.timestamp
 
         out["completed_at"] = (
-            capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+            capo_iotsitewise.types._prelude.timestamp._deserialize_json(
                 data["completedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> DescribeEnrichmentJobResponse:
         import capo_iotsitewise.types._prelude.timestamp
 
         out["cancelled_at"] = (
-            capo_iotsitewise.types._prelude.timestamp.deserialize_json(
+            capo_iotsitewise.types._prelude.timestamp._deserialize_json(
                 data["cancelledAt"]
             )
         )

@@ -25,66 +25,66 @@ class GeofenceGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeofenceGeometry) -> dict:
+def _serialize_json(value: GeofenceGeometry) -> dict:
     out: dict = {}
     if "polygon" in value:
         import capo_location.types.linear_rings
 
-        out["Polygon"] = capo_location.types.linear_rings.serialize_json(
+        out["Polygon"] = capo_location.types.linear_rings._serialize_json(
             value["polygon"]
         )
     if "circle" in value:
         import capo_location.types.circle
 
-        out["Circle"] = capo_location.types.circle.serialize_json(value["circle"])
+        out["Circle"] = capo_location.types.circle._serialize_json(value["circle"])
     if "geobuf" in value:
         import capo_location.types.base64_encoded_geobuf
 
-        out["Geobuf"] = capo_location.types.base64_encoded_geobuf.serialize_json(
+        out["Geobuf"] = capo_location.types.base64_encoded_geobuf._serialize_json(
             value["geobuf"]
         )
     if "multi_polygon" in value:
         import capo_location.types.multi_linear_rings
 
-        out["MultiPolygon"] = capo_location.types.multi_linear_rings.serialize_json(
+        out["MultiPolygon"] = capo_location.types.multi_linear_rings._serialize_json(
             value["multi_polygon"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeofenceGeometry:
+def _deserialize_json(data: dict) -> GeofenceGeometry:
     out: GeofenceGeometry = {}  # type: ignore[typeddict-item]
     if data.get("Polygon") is not None:
         import capo_location.types.linear_rings
 
-        out["polygon"] = capo_location.types.linear_rings.deserialize_json(
+        out["polygon"] = capo_location.types.linear_rings._deserialize_json(
             data["Polygon"]
         )
     if data.get("Circle") is not None:
         import capo_location.types.circle
 
-        out["circle"] = capo_location.types.circle.deserialize_json(data["Circle"])
+        out["circle"] = capo_location.types.circle._deserialize_json(data["Circle"])
     if data.get("Geobuf") is not None:
         import capo_location.types.base64_encoded_geobuf
 
-        out["geobuf"] = capo_location.types.base64_encoded_geobuf.deserialize_json(
+        out["geobuf"] = capo_location.types.base64_encoded_geobuf._deserialize_json(
             data["Geobuf"]
         )
     if data.get("MultiPolygon") is not None:
         import capo_location.types.multi_linear_rings
 
-        out["multi_polygon"] = capo_location.types.multi_linear_rings.deserialize_json(
+        out["multi_polygon"] = capo_location.types.multi_linear_rings._deserialize_json(
             data["MultiPolygon"]
         )
     return out
 
 
-def redact_sensitive(value: GeofenceGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: GeofenceGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "polygon" in value:
         import capo_location.types.linear_rings
 
-        out["polygon"] = capo_location.types.linear_rings.redact_sensitive(
+        out["polygon"] = capo_location.types.linear_rings._redact_sensitive(
             value["polygon"]
         )
     if "circle" in value:
@@ -94,7 +94,7 @@ def redact_sensitive(value: GeofenceGeometry) -> dict[str, Any]:
     if "multi_polygon" in value:
         import capo_location.types.multi_linear_rings
 
-        out["multi_polygon"] = capo_location.types.multi_linear_rings.redact_sensitive(
+        out["multi_polygon"] = capo_location.types.multi_linear_rings._redact_sensitive(
             value["multi_polygon"]
         )
     return out

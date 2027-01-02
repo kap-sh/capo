@@ -9,9 +9,9 @@ DataSetArnsList: TypeAlias = list["capo_quicksight.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetArnsList) -> list:
+def _serialize_json(value: DataSetArnsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DataSetArnsList:
+def _deserialize_json(data: list) -> DataSetArnsList:
     return [item for item in data if item is not None]

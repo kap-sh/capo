@@ -14,13 +14,13 @@ class DataLakeDatasetPrimaryKeyField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakeDatasetPrimaryKeyField) -> dict:
+def _serialize_json(value: DataLakeDatasetPrimaryKeyField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> DataLakeDatasetPrimaryKeyField:
+def _deserialize_json(data: dict) -> DataLakeDatasetPrimaryKeyField:
     out: DataLakeDatasetPrimaryKeyField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

@@ -32,7 +32,7 @@ class UpdateDetectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDetectorRequest) -> dict:
+def _serialize_json(value: UpdateDetectorRequest) -> dict:
     out: dict = {}
     if "enable" in value:
         out["enable"] = value["enable"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateDetectorRequest) -> dict:
         import capo_guardduty.types.finding_publishing_frequency
 
         out["findingPublishingFrequency"] = (
-            capo_guardduty.types.finding_publishing_frequency.serialize_json(
+            capo_guardduty.types.finding_publishing_frequency._serialize_json(
                 value["finding_publishing_frequency"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateDetectorRequest) -> dict:
         import capo_guardduty.types.data_source_configurations
 
         out["dataSources"] = (
-            capo_guardduty.types.data_source_configurations.serialize_json(
+            capo_guardduty.types.data_source_configurations._serialize_json(
                 value["data_sources"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: UpdateDetectorRequest) -> dict:
         import capo_guardduty.types.detector_feature_configurations
 
         out["features"] = (
-            capo_guardduty.types.detector_feature_configurations.serialize_json(
+            capo_guardduty.types.detector_feature_configurations._serialize_json(
                 value["features"]
             )
         )

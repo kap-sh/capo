@@ -12,9 +12,9 @@ AnalyticsWidgetUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsWidgetUnit) -> str:
+def _serialize_json(value: AnalyticsWidgetUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsWidgetUnit:
+def _deserialize_json(data: str) -> AnalyticsWidgetUnit:
     return cast(AnalyticsWidgetUnit, data)

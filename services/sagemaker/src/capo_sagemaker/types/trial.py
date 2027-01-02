@@ -50,7 +50,7 @@ class Trial(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Trial:
+def _deserialize_aws_json_1_1(data: dict) -> Trial:
     out: Trial = {}  # type: ignore[typeddict-item]
     if data.get("TrialName") is not None:
         out["trial_name"] = data["TrialName"]
@@ -63,26 +63,26 @@ def deserialize_aws_json_1_1(data: dict) -> Trial:
     if data.get("Source") is not None:
         import capo_sagemaker.types.trial_source
 
-        out["source"] = capo_sagemaker.types.trial_source.deserialize_aws_json_1_1(
+        out["source"] = capo_sagemaker.types.trial_source._deserialize_aws_json_1_1(
             data["Source"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> Trial:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
@@ -98,21 +98,21 @@ def deserialize_aws_json_1_1(data: dict) -> Trial:
         import capo_sagemaker.types.metadata_properties
 
         out["metadata_properties"] = (
-            capo_sagemaker.types.metadata_properties.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metadata_properties._deserialize_aws_json_1_1(
                 data["MetadataProperties"]
             )
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("TrialComponentSummaries") is not None:
         import capo_sagemaker.types.trial_component_simple_summaries
 
         out["trial_component_summaries"] = (
-            capo_sagemaker.types.trial_component_simple_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.trial_component_simple_summaries._deserialize_aws_json_1_1(
                 data["TrialComponentSummaries"]
             )
         )

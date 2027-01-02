@@ -16,7 +16,7 @@ class MultiplexProgramPipelineDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MultiplexProgramPipelineDetail:
+def _deserialize_json(data: dict) -> MultiplexProgramPipelineDetail:
     out: MultiplexProgramPipelineDetail = {}  # type: ignore[typeddict-item]
     if data.get("activeChannelPipeline") is not None:
         out["active_channel_pipeline"] = data["activeChannelPipeline"]

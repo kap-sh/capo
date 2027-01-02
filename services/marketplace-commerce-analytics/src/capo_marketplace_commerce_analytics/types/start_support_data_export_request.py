@@ -36,19 +36,19 @@ class StartSupportDataExportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartSupportDataExportRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartSupportDataExportRequest) -> dict:
     out: dict = {}
     import capo_marketplace_commerce_analytics.types.support_data_set_type
 
     out["dataSetType"] = (
-        capo_marketplace_commerce_analytics.types.support_data_set_type.serialize_aws_json_1_1(
+        capo_marketplace_commerce_analytics.types.support_data_set_type._serialize_aws_json_1_1(
             value["data_set_type"]
         )
     )
     import capo_marketplace_commerce_analytics.types.from_date
 
     out["fromDate"] = (
-        capo_marketplace_commerce_analytics.types.from_date.serialize_aws_json_1_1(
+        capo_marketplace_commerce_analytics.types.from_date._serialize_aws_json_1_1(
             value["from_date"]
         )
     )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: StartSupportDataExportRequest) -> dict:
         import capo_marketplace_commerce_analytics.types.customer_defined_values
 
         out["customerDefinedValues"] = (
-            capo_marketplace_commerce_analytics.types.customer_defined_values.serialize_aws_json_1_1(
+            capo_marketplace_commerce_analytics.types.customer_defined_values._serialize_aws_json_1_1(
                 value["customer_defined_values"]
             )
         )

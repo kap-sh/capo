@@ -36,7 +36,7 @@ class IngressPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IngressPoint:
+def _deserialize_aws_json_1_0(data: dict) -> IngressPoint:
     out: IngressPoint = {}  # type: ignore[typeddict-item]
     if data.get("IngressPointName") is not None:
         out["ingress_point_name"] = data["IngressPointName"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressPoint:
         import capo_mailmanager.types.ingress_point_status
 
         out["status"] = (
-            capo_mailmanager.types.ingress_point_status.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressPoint:
         import capo_mailmanager.types.ingress_point_type
 
         out["type"] = (
-            capo_mailmanager.types.ingress_point_type.deserialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngressPoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IngressPoint:
+def _deserialize_cbor(data: dict) -> IngressPoint:
     out: IngressPoint = {}  # type: ignore[typeddict-item]
     if data.get("IngressPointName") is not None:
         out["ingress_point_name"] = data["IngressPointName"]
@@ -97,7 +97,7 @@ def deserialize_cbor(data: dict) -> IngressPoint:
     if data.get("Status") is not None:
         import capo_mailmanager.types.ingress_point_status
 
-        out["status"] = capo_mailmanager.types.ingress_point_status.deserialize_cbor(
+        out["status"] = capo_mailmanager.types.ingress_point_status._deserialize_cbor(
             data["Status"]
         )
     else:
@@ -109,7 +109,7 @@ def deserialize_cbor(data: dict) -> IngressPoint:
     if data.get("Type") is not None:
         import capo_mailmanager.types.ingress_point_type
 
-        out["type"] = capo_mailmanager.types.ingress_point_type.deserialize_cbor(
+        out["type"] = capo_mailmanager.types.ingress_point_type._deserialize_cbor(
             data["Type"]
         )
     else:

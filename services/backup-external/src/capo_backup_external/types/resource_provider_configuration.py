@@ -58,7 +58,7 @@ ResourceProviderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceProviderConfiguration) -> dict:
+def _serialize_json(value: ResourceProviderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceProviderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -67,7 +67,7 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         import capo_backup_external.types.resource_provider_configuration_for_mssql_server
 
         return {
-            "MssqlServer": capo_backup_external.types.resource_provider_configuration_for_mssql_server.serialize_json(
+            "MssqlServer": capo_backup_external.types.resource_provider_configuration_for_mssql_server._serialize_json(
                 value["MssqlServer"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         import capo_backup_external.types.resource_provider_configuration_for_nas_share
 
         return {
-            "NasShare": capo_backup_external.types.resource_provider_configuration_for_nas_share.serialize_json(
+            "NasShare": capo_backup_external.types.resource_provider_configuration_for_nas_share._serialize_json(
                 value["NasShare"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         import capo_backup_external.types.resource_provider_configuration_for_oracledb_server
 
         return {
-            "OracledbServer": capo_backup_external.types.resource_provider_configuration_for_oracledb_server.serialize_json(
+            "OracledbServer": capo_backup_external.types.resource_provider_configuration_for_oracledb_server._serialize_json(
                 value["OracledbServer"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         import capo_backup_external.types.resource_provider_configuration_for_oracledb_cluster
 
         return {
-            "OracledbCluster": capo_backup_external.types.resource_provider_configuration_for_oracledb_cluster.serialize_json(
+            "OracledbCluster": capo_backup_external.types.resource_provider_configuration_for_oracledb_cluster._serialize_json(
                 value["OracledbCluster"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         import capo_backup_external.types.resource_provider_configuration_for_server_host
 
         return {
-            "ServerHost": capo_backup_external.types.resource_provider_configuration_for_server_host.serialize_json(
+            "ServerHost": capo_backup_external.types.resource_provider_configuration_for_server_host._serialize_json(
                 value["ServerHost"]
             )
         }
@@ -107,7 +107,7 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         import capo_backup_external.types.resource_provider_configuration_for_vmware_esxi
 
         return {
-            "VmwareEsxi": capo_backup_external.types.resource_provider_configuration_for_vmware_esxi.serialize_json(
+            "VmwareEsxi": capo_backup_external.types.resource_provider_configuration_for_vmware_esxi._serialize_json(
                 value["VmwareEsxi"]
             )
         }
@@ -115,7 +115,7 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         import capo_backup_external.types.resource_provider_configuration_for_vmware_vcenter
 
         return {
-            "VmwareVcenter": capo_backup_external.types.resource_provider_configuration_for_vmware_vcenter.serialize_json(
+            "VmwareVcenter": capo_backup_external.types.resource_provider_configuration_for_vmware_vcenter._serialize_json(
                 value["VmwareVcenter"]
             )
         }
@@ -123,12 +123,12 @@ def serialize_json(value: ResourceProviderConfiguration) -> dict:
         raise SerializationError("ResourceProviderConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceProviderConfiguration:
+def _deserialize_json(data: dict) -> ResourceProviderConfiguration:
     if data.get("MssqlServer") is not None:
         import capo_backup_external.types.resource_provider_configuration_for_mssql_server
 
         return {
-            "MssqlServer": capo_backup_external.types.resource_provider_configuration_for_mssql_server.deserialize_json(
+            "MssqlServer": capo_backup_external.types.resource_provider_configuration_for_mssql_server._deserialize_json(
                 data["MssqlServer"]
             )
         }
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> ResourceProviderConfiguration:
         import capo_backup_external.types.resource_provider_configuration_for_nas_share
 
         return {
-            "NasShare": capo_backup_external.types.resource_provider_configuration_for_nas_share.deserialize_json(
+            "NasShare": capo_backup_external.types.resource_provider_configuration_for_nas_share._deserialize_json(
                 data["NasShare"]
             )
         }
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> ResourceProviderConfiguration:
         import capo_backup_external.types.resource_provider_configuration_for_oracledb_server
 
         return {
-            "OracledbServer": capo_backup_external.types.resource_provider_configuration_for_oracledb_server.deserialize_json(
+            "OracledbServer": capo_backup_external.types.resource_provider_configuration_for_oracledb_server._deserialize_json(
                 data["OracledbServer"]
             )
         }
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> ResourceProviderConfiguration:
         import capo_backup_external.types.resource_provider_configuration_for_oracledb_cluster
 
         return {
-            "OracledbCluster": capo_backup_external.types.resource_provider_configuration_for_oracledb_cluster.deserialize_json(
+            "OracledbCluster": capo_backup_external.types.resource_provider_configuration_for_oracledb_cluster._deserialize_json(
                 data["OracledbCluster"]
             )
         }
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> ResourceProviderConfiguration:
         import capo_backup_external.types.resource_provider_configuration_for_server_host
 
         return {
-            "ServerHost": capo_backup_external.types.resource_provider_configuration_for_server_host.deserialize_json(
+            "ServerHost": capo_backup_external.types.resource_provider_configuration_for_server_host._deserialize_json(
                 data["ServerHost"]
             )
         }
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> ResourceProviderConfiguration:
         import capo_backup_external.types.resource_provider_configuration_for_vmware_esxi
 
         return {
-            "VmwareEsxi": capo_backup_external.types.resource_provider_configuration_for_vmware_esxi.deserialize_json(
+            "VmwareEsxi": capo_backup_external.types.resource_provider_configuration_for_vmware_esxi._deserialize_json(
                 data["VmwareEsxi"]
             )
         }
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> ResourceProviderConfiguration:
         import capo_backup_external.types.resource_provider_configuration_for_vmware_vcenter
 
         return {
-            "VmwareVcenter": capo_backup_external.types.resource_provider_configuration_for_vmware_vcenter.deserialize_json(
+            "VmwareVcenter": capo_backup_external.types.resource_provider_configuration_for_vmware_vcenter._deserialize_json(
                 data["VmwareVcenter"]
             )
         }

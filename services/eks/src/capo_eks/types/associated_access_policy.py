@@ -22,26 +22,26 @@ class AssociatedAccessPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatedAccessPolicy:
+def _deserialize_json(data: dict) -> AssociatedAccessPolicy:
     out: AssociatedAccessPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyArn") is not None:
         out["policy_arn"] = data["policyArn"]
     if data.get("accessScope") is not None:
         import capo_eks.types.access_scope
 
-        out["access_scope"] = capo_eks.types.access_scope.deserialize_json(
+        out["access_scope"] = capo_eks.types.access_scope._deserialize_json(
             data["accessScope"]
         )
     if data.get("associatedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["associated_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["associated_at"] = capo_eks.types.timestamp._deserialize_json(
             data["associatedAt"]
         )
     if data.get("modifiedAt") is not None:
         import capo_eks.types.timestamp
 
-        out["modified_at"] = capo_eks.types.timestamp.deserialize_json(
+        out["modified_at"] = capo_eks.types.timestamp._deserialize_json(
             data["modifiedAt"]
         )
     return out

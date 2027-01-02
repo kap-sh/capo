@@ -37,7 +37,7 @@ class SyntheticCustomerScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyntheticCustomerScenario) -> dict:
+def _serialize_json(value: SyntheticCustomerScenario) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -51,7 +51,7 @@ def serialize_json(value: SyntheticCustomerScenario) -> dict:
         import capo_connect.types.scenario_stop_conditions
 
         out["StopConditions"] = (
-            capo_connect.types.scenario_stop_conditions.serialize_json(
+            capo_connect.types.scenario_stop_conditions._serialize_json(
                 value["stop_conditions"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_json(value: SyntheticCustomerScenario) -> dict:
         import capo_connect.types.scenario_known_inputs_list
 
         out["KnownInputs"] = (
-            capo_connect.types.scenario_known_inputs_list.serialize_json(
+            capo_connect.types.scenario_known_inputs_list._serialize_json(
                 value["known_inputs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SyntheticCustomerScenario:
+def _deserialize_json(data: dict) -> SyntheticCustomerScenario:
     out: SyntheticCustomerScenario = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> SyntheticCustomerScenario:
         import capo_connect.types.scenario_stop_conditions
 
         out["stop_conditions"] = (
-            capo_connect.types.scenario_stop_conditions.deserialize_json(
+            capo_connect.types.scenario_stop_conditions._deserialize_json(
                 data["StopConditions"]
             )
         )
@@ -88,20 +88,20 @@ def deserialize_json(data: dict) -> SyntheticCustomerScenario:
         import capo_connect.types.scenario_known_inputs_list
 
         out["known_inputs"] = (
-            capo_connect.types.scenario_known_inputs_list.deserialize_json(
+            capo_connect.types.scenario_known_inputs_list._deserialize_json(
                 data["KnownInputs"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SyntheticCustomerScenario) -> dict[str, Any]:
+def _redact_sensitive(value: SyntheticCustomerScenario) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "known_inputs" in value:
         import capo_connect.types.scenario_known_inputs_list
 
         out["known_inputs"] = (
-            capo_connect.types.scenario_known_inputs_list.redact_sensitive(
+            capo_connect.types.scenario_known_inputs_list._redact_sensitive(
                 value["known_inputs"]
             )
         )

@@ -17,14 +17,14 @@ class UpdateReplicationInfoResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateReplicationInfoResponse:
+def _deserialize_json(data: dict) -> UpdateReplicationInfoResponse:
     out: UpdateReplicationInfoResponse = {}  # type: ignore[typeddict-item]
     if data.get("replicatorArn") is not None:
         out["replicator_arn"] = data["replicatorArn"]
     if data.get("replicatorState") is not None:
         import capo_kafka.types.replicator_state
 
-        out["replicator_state"] = capo_kafka.types.replicator_state.deserialize_json(
+        out["replicator_state"] = capo_kafka.types.replicator_state._deserialize_json(
             data["replicatorState"]
         )
     return out

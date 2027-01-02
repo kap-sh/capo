@@ -39,7 +39,7 @@ class ApiGatewayApiAsset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApiGatewayApiAsset:
+def _deserialize_json(data: dict) -> ApiGatewayApiAsset:
     out: ApiGatewayApiAsset = {}  # type: ignore[typeddict-item]
     if data.get("ApiDescription") is not None:
         out["api_description"] = data["ApiDescription"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ApiGatewayApiAsset:
         import capo_dataexchange.types.timestamp
 
         out["api_specification_download_url_expires_at"] = (
-            capo_dataexchange.types.timestamp.deserialize_json(
+            capo_dataexchange.types.timestamp._deserialize_json(
                 data["ApiSpecificationDownloadUrlExpiresAt"]
             )
         )

@@ -9,18 +9,18 @@ ApplicationsList: TypeAlias = list["capo_mgn.types.application.Application"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationsList:
+def _deserialize_json(data: list) -> ApplicationsList:
     import capo_mgn.types.application
 
     out: ApplicationsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mgn.types.application.deserialize_json(item))
+        out.append(capo_mgn.types.application._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ApplicationsList) -> list[Any]:
+def _redact_sensitive(value: ApplicationsList) -> list[Any]:
     import capo_mgn.types.application
 
-    return [capo_mgn.types.application.redact_sensitive(item) for item in value]
+    return [capo_mgn.types.application._redact_sensitive(item) for item in value]

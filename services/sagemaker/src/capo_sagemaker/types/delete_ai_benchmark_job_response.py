@@ -16,7 +16,7 @@ class DeleteAIBenchmarkJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteAIBenchmarkJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteAIBenchmarkJobResponse:
     out: DeleteAIBenchmarkJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIBenchmarkJobArn") is not None:
         out["ai_benchmark_job_arn"] = data["AIBenchmarkJobArn"]

@@ -46,7 +46,7 @@ class CreateLocationFsxWindowsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationFsxWindowsRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLocationFsxWindowsRequest) -> dict:
     out: dict = {}
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
@@ -54,14 +54,14 @@ def serialize_aws_json_1_1(value: CreateLocationFsxWindowsRequest) -> dict:
     import capo_datasync.types.ec2_security_group_arn_list
 
     out["SecurityGroupArns"] = (
-        capo_datasync.types.ec2_security_group_arn_list.serialize_aws_json_1_1(
+        capo_datasync.types.ec2_security_group_arn_list._serialize_aws_json_1_1(
             value["security_group_arns"]
         )
     )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     out["User"] = value["user"]
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateLocationFsxWindowsRequest) -> dict:
         import capo_datasync.types.cmk_secret_config
 
         out["CmkSecretConfig"] = (
-            capo_datasync.types.cmk_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._serialize_aws_json_1_1(
                 value["cmk_secret_config"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: CreateLocationFsxWindowsRequest) -> dict:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._serialize_aws_json_1_1(
                 value["custom_secret_config"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: CreateLocationFsxWindowsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationFsxWindowsRequest) -> dict:
+def _serialize_cbor(value: CreateLocationFsxWindowsRequest) -> dict:
     out: dict = {}
     if "subdirectory" in value:
         out["Subdirectory"] = value["subdirectory"]
@@ -97,14 +97,14 @@ def serialize_cbor(value: CreateLocationFsxWindowsRequest) -> dict:
     import capo_datasync.types.ec2_security_group_arn_list
 
     out["SecurityGroupArns"] = (
-        capo_datasync.types.ec2_security_group_arn_list.serialize_cbor(
+        capo_datasync.types.ec2_security_group_arn_list._serialize_cbor(
             value["security_group_arns"]
         )
     )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     out["User"] = value["user"]
     if "domain" in value:
         out["Domain"] = value["domain"]
@@ -113,21 +113,21 @@ def serialize_cbor(value: CreateLocationFsxWindowsRequest) -> dict:
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
-        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config.serialize_cbor(
+        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config._serialize_cbor(
             value["cmk_secret_config"]
         )
     if "custom_secret_config" in value:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_cbor(
+            capo_datasync.types.custom_secret_config._serialize_cbor(
                 value["custom_secret_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateLocationFsxWindowsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLocationFsxWindowsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

@@ -10,5 +10,5 @@ LandingZoneStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LandingZoneStatus:
+def _deserialize_json(data: str) -> LandingZoneStatus:
     return cast(LandingZoneStatus, data)

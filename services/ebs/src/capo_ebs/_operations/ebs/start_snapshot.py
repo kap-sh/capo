@@ -40,35 +40,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_ebs.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_ebs.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "ConcurrentLimitExceededException":
-            raise capo_ebs.errors.concurrent_limit_exceeded_exception.ConcurrentLimitExceededException.from_json(
+            raise capo_ebs.errors.concurrent_limit_exceeded_exception.ConcurrentLimitExceededException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_ebs.errors.conflict_exception.ConflictException.from_json(
+            raise capo_ebs.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_ebs.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_ebs.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "RequestThrottledException":
-            raise capo_ebs.errors.request_throttled_exception.RequestThrottledException.from_json(
+            raise capo_ebs.errors.request_throttled_exception.RequestThrottledException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_ebs.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_ebs.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_ebs.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_ebs.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ebs.errors.validation_exception.ValidationException.from_json(
+            raise capo_ebs.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ebs.types.start_snapshot_response.StartSnapshotResponse:
     out: capo_ebs.types.start_snapshot_response.StartSnapshotResponse = (
-        capo_ebs.types.start_snapshot_response.deserialize_json(
+        capo_ebs.types.start_snapshot_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -90,7 +90,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ebs.types.start_snapshot_response.StartSnapshotResponse:
     out: capo_ebs.types.start_snapshot_response.StartSnapshotResponse = (
-        capo_ebs.types.start_snapshot_response.deserialize_json(
+        capo_ebs.types.start_snapshot_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -141,7 +141,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_ebs.types.start_snapshot_request.serialize_json(input_), allow_nan=False
+        capo_ebs.types.start_snapshot_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

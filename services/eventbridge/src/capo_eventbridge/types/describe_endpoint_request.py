@@ -17,7 +17,7 @@ class DescribeEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEndpointRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "home_region" in value:

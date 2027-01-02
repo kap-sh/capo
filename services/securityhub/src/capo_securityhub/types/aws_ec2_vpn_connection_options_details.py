@@ -19,7 +19,7 @@ class AwsEc2VpnConnectionOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpnConnectionOptionsDetails) -> dict:
+def _serialize_json(value: AwsEc2VpnConnectionOptionsDetails) -> dict:
     out: dict = {}
     if "static_routes_only" in value:
         out["StaticRoutesOnly"] = value["static_routes_only"]
@@ -27,14 +27,14 @@ def serialize_json(value: AwsEc2VpnConnectionOptionsDetails) -> dict:
         import capo_securityhub.types.aws_ec2_vpn_connection_options_tunnel_options_list
 
         out["TunnelOptions"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_options_tunnel_options_list.serialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_options_tunnel_options_list._serialize_json(
                 value["tunnel_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsDetails:
     out: AwsEc2VpnConnectionOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("StaticRoutesOnly") is not None:
         out["static_routes_only"] = data["StaticRoutesOnly"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AwsEc2VpnConnectionOptionsDetails:
         import capo_securityhub.types.aws_ec2_vpn_connection_options_tunnel_options_list
 
         out["tunnel_options"] = (
-            capo_securityhub.types.aws_ec2_vpn_connection_options_tunnel_options_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_vpn_connection_options_tunnel_options_list._deserialize_json(
                 data["TunnelOptions"]
             )
         )

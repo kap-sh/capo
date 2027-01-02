@@ -21,13 +21,13 @@ class ConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectorConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConnectorConfiguration) -> dict:
     out: dict = {}
     if "azure" in value:
         import capo_config_service.types.azure_connector_configuration
 
         out["azure"] = (
-            capo_config_service.types.azure_connector_configuration.serialize_aws_json_1_1(
+            capo_config_service.types.azure_connector_configuration._serialize_aws_json_1_1(
                 value["azure"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: ConnectorConfiguration) -> dict:
         import capo_config_service.types.gcp_connector_configuration
 
         out["gcp"] = (
-            capo_config_service.types.gcp_connector_configuration.serialize_aws_json_1_1(
+            capo_config_service.types.gcp_connector_configuration._serialize_aws_json_1_1(
                 value["gcp"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectorConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectorConfiguration:
     out: ConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("azure") is not None:
         import capo_config_service.types.azure_connector_configuration
 
         out["azure"] = (
-            capo_config_service.types.azure_connector_configuration.deserialize_aws_json_1_1(
+            capo_config_service.types.azure_connector_configuration._deserialize_aws_json_1_1(
                 data["azure"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectorConfiguration:
         import capo_config_service.types.gcp_connector_configuration
 
         out["gcp"] = (
-            capo_config_service.types.gcp_connector_configuration.deserialize_aws_json_1_1(
+            capo_config_service.types.gcp_connector_configuration._deserialize_aws_json_1_1(
                 data["gcp"]
             )
         )

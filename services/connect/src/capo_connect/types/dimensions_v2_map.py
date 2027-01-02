@@ -13,7 +13,7 @@ DimensionsV2Map: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DimensionsV2Map:
+def _deserialize_json(data: dict) -> DimensionsV2Map:
     out: DimensionsV2Map = {}
     for key, value in data.items():
         if value is None:

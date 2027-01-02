@@ -19,7 +19,7 @@ class ListSpacesInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSpacesInput) -> dict:
+def _serialize_cbor(value: ListSpacesInput) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["domainId"] = value["domain_id"]

@@ -16,13 +16,13 @@ class GetDomainNameResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDomainNameResponse:
+def _deserialize_json(data: dict) -> GetDomainNameResponse:
     out: GetDomainNameResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainNameConfig") is not None:
         import capo_appsync.types.domain_name_config
 
         out["domain_name_config"] = (
-            capo_appsync.types.domain_name_config.deserialize_json(
+            capo_appsync.types.domain_name_config._deserialize_json(
                 data["domainNameConfig"]
             )
         )

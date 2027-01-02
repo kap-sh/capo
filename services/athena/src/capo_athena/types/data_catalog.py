@@ -32,7 +32,7 @@ class DataCatalog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataCatalog:
+def _deserialize_json(data: dict) -> DataCatalog:
     out: DataCatalog = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,9 @@ def deserialize_json(data: dict) -> DataCatalog:
     if data.get("Type") is not None:
         import capo_athena.types.data_catalog_type
 
-        out["type"] = capo_athena.types.data_catalog_type.deserialize_json(data["Type"])
+        out["type"] = capo_athena.types.data_catalog_type._deserialize_json(
+            data["Type"]
+        )
     else:
         import typing
 
@@ -53,19 +55,19 @@ def deserialize_json(data: dict) -> DataCatalog:
     if data.get("Parameters") is not None:
         import capo_athena.types.parameters_map
 
-        out["parameters"] = capo_athena.types.parameters_map.deserialize_json(
+        out["parameters"] = capo_athena.types.parameters_map._deserialize_json(
             data["Parameters"]
         )
     if data.get("Status") is not None:
         import capo_athena.types.data_catalog_status
 
-        out["status"] = capo_athena.types.data_catalog_status.deserialize_json(
+        out["status"] = capo_athena.types.data_catalog_status._deserialize_json(
             data["Status"]
         )
     if data.get("ConnectionType") is not None:
         import capo_athena.types.connection_type
 
-        out["connection_type"] = capo_athena.types.connection_type.deserialize_json(
+        out["connection_type"] = capo_athena.types.connection_type._deserialize_json(
             data["ConnectionType"]
         )
     if data.get("Error") is not None:

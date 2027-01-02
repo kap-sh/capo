@@ -27,7 +27,7 @@ class ListCapabilitiesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListCapabilitiesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListCapabilitiesInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: ListCapabilitiesInput) -> dict:
         out["NextToken"] = value["next_token"]
     import capo_coda.types.owner_type
 
-    out["OwnerType"] = capo_coda.types.owner_type.serialize_aws_json_1_0(
+    out["OwnerType"] = capo_coda.types.owner_type._serialize_aws_json_1_0(
         value["owner_type"]
     )
     if "name" in value:
         import capo_coda.types.string_filter_list
 
-        out["Name"] = capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+        out["Name"] = capo_coda.types.string_filter_list._serialize_aws_json_1_0(
             value["name"]
         )
     if "type" in value:
         import capo_coda.types.capability_type_filter_list
 
         out["Type"] = (
-            capo_coda.types.capability_type_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.capability_type_filter_list._serialize_aws_json_1_0(
                 value["type"]
             )
         )

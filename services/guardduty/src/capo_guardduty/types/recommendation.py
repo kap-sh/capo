@@ -27,7 +27,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Recommendation:
+def _deserialize_json(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]
@@ -36,19 +36,21 @@ def deserialize_json(data: dict) -> Recommendation:
     if data.get("category") is not None:
         import capo_guardduty.types.recommendation_category
 
-        out["category"] = capo_guardduty.types.recommendation_category.deserialize_json(
-            data["category"]
+        out["category"] = (
+            capo_guardduty.types.recommendation_category._deserialize_json(
+                data["category"]
+            )
         )
     if data.get("priority") is not None:
         import capo_guardduty.types.action_priority
 
-        out["priority"] = capo_guardduty.types.action_priority.deserialize_json(
+        out["priority"] = capo_guardduty.types.action_priority._deserialize_json(
             data["priority"]
         )
     if data.get("cliCommands") is not None:
         import capo_guardduty.types.cli_commands
 
-        out["cli_commands"] = capo_guardduty.types.cli_commands.deserialize_json(
+        out["cli_commands"] = capo_guardduty.types.cli_commands._deserialize_json(
             data["cliCommands"]
         )
     return out

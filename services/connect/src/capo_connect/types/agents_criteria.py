@@ -14,23 +14,23 @@ class AgentsCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentsCriteria) -> dict:
+def _serialize_json(value: AgentsCriteria) -> dict:
     out: dict = {}
     if "agent_ids" in value:
         import capo_connect.types.agent_ids
 
-        out["AgentIds"] = capo_connect.types.agent_ids.serialize_json(
+        out["AgentIds"] = capo_connect.types.agent_ids._serialize_json(
             value["agent_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AgentsCriteria:
+def _deserialize_json(data: dict) -> AgentsCriteria:
     out: AgentsCriteria = {}  # type: ignore[typeddict-item]
     if data.get("AgentIds") is not None:
         import capo_connect.types.agent_ids
 
-        out["agent_ids"] = capo_connect.types.agent_ids.deserialize_json(
+        out["agent_ids"] = capo_connect.types.agent_ids._deserialize_json(
             data["AgentIds"]
         )
     return out

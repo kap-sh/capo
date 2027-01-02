@@ -14,7 +14,7 @@ class DeleteEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteEnvironmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteEnvironmentRequest) -> dict:
     out: dict = {}
     out["environmentId"] = value["environment_id"]
     return out

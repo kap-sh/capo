@@ -9,5 +9,5 @@ FeedReferences: TypeAlias = list["capo_elementalinference.types.feed_id.FeedId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FeedReferences:
+def _deserialize_json(data: list) -> FeedReferences:
     return [item for item in data if item is not None]

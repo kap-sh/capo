@@ -14,12 +14,12 @@ class PutGroupingConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutGroupingConfigurationInput) -> dict:
+def _serialize_json(value: PutGroupingConfigurationInput) -> dict:
     out: dict = {}
     import capo_application_signals.types.grouping_attribute_definitions
 
     out["GroupingAttributeDefinitions"] = (
-        capo_application_signals.types.grouping_attribute_definitions.serialize_json(
+        capo_application_signals.types.grouping_attribute_definitions._serialize_json(
             value["grouping_attribute_definitions"]
         )
     )

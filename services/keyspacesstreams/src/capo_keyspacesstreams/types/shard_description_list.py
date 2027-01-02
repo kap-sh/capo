@@ -9,12 +9,12 @@ ShardDescriptionList: TypeAlias = list["capo_keyspacesstreams.types.shard.Shard"
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ShardDescriptionList:
+def _deserialize_aws_json_1_0(data: list) -> ShardDescriptionList:
     import capo_keyspacesstreams.types.shard
 
     out: ShardDescriptionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_keyspacesstreams.types.shard.deserialize_aws_json_1_0(item))
+        out.append(capo_keyspacesstreams.types.shard._deserialize_aws_json_1_0(item))
     return out

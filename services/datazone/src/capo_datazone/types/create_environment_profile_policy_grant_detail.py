@@ -14,14 +14,14 @@ class CreateEnvironmentProfilePolicyGrantDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentProfilePolicyGrantDetail) -> dict:
+def _serialize_json(value: CreateEnvironmentProfilePolicyGrantDetail) -> dict:
     out: dict = {}
     if "domain_unit_id" in value:
         out["domainUnitId"] = value["domain_unit_id"]
     return out
 
 
-def deserialize_json(data: dict) -> CreateEnvironmentProfilePolicyGrantDetail:
+def _deserialize_json(data: dict) -> CreateEnvironmentProfilePolicyGrantDetail:
     out: CreateEnvironmentProfilePolicyGrantDetail = {}  # type: ignore[typeddict-item]
     if data.get("domainUnitId") is not None:
         out["domain_unit_id"] = data["domainUnitId"]

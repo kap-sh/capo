@@ -16,7 +16,7 @@ ContentBlock: TypeAlias = ContentBlockTextMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentBlock) -> dict:
+def _serialize_json(value: ContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"

@@ -31,12 +31,12 @@ class InputDecryptionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDecryptionSettings) -> dict:
+def _serialize_json(value: InputDecryptionSettings) -> dict:
     out: dict = {}
     if "decryption_mode" in value:
         import capo_mediaconvert.types.decryption_mode
 
-        out["decryptionMode"] = capo_mediaconvert.types.decryption_mode.serialize_json(
+        out["decryptionMode"] = capo_mediaconvert.types.decryption_mode._serialize_json(
             value["decryption_mode"]
         )
     if "encrypted_decryption_key" in value:
@@ -48,13 +48,13 @@ def serialize_json(value: InputDecryptionSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InputDecryptionSettings:
+def _deserialize_json(data: dict) -> InputDecryptionSettings:
     out: InputDecryptionSettings = {}  # type: ignore[typeddict-item]
     if data.get("decryptionMode") is not None:
         import capo_mediaconvert.types.decryption_mode
 
         out["decryption_mode"] = (
-            capo_mediaconvert.types.decryption_mode.deserialize_json(
+            capo_mediaconvert.types.decryption_mode._deserialize_json(
                 data["decryptionMode"]
             )
         )

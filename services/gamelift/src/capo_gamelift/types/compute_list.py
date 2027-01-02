@@ -9,30 +9,30 @@ ComputeList: TypeAlias = list["capo_gamelift.types.compute.Compute"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ComputeList:
+def _deserialize_aws_json_1_1(data: list) -> ComputeList:
     import capo_gamelift.types.compute
 
     out: ComputeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.compute.deserialize_aws_json_1_1(item))
+        out.append(capo_gamelift.types.compute._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ComputeList:
+def _deserialize_cbor(data: list) -> ComputeList:
     import capo_gamelift.types.compute
 
     out: ComputeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.compute.deserialize_cbor(item))
+        out.append(capo_gamelift.types.compute._deserialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: ComputeList) -> list[Any]:
+def _redact_sensitive(value: ComputeList) -> list[Any]:
     import capo_gamelift.types.compute
 
-    return [capo_gamelift.types.compute.redact_sensitive(item) for item in value]
+    return [capo_gamelift.types.compute._redact_sensitive(item) for item in value]

@@ -18,7 +18,7 @@ class PalettePrimary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PalettePrimary) -> dict:
+def _serialize_json(value: PalettePrimary) -> dict:
     out: dict = {}
     if "default" in value:
         out["Default"] = value["default"]
@@ -29,7 +29,7 @@ def serialize_json(value: PalettePrimary) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PalettePrimary:
+def _deserialize_json(data: dict) -> PalettePrimary:
     out: PalettePrimary = {}  # type: ignore[typeddict-item]
     if data.get("Default") is not None:
         out["default"] = data["Default"]

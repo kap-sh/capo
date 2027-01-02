@@ -11,10 +11,10 @@ HostInfoForCreateList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HostInfoForCreateList) -> list:
+def _serialize_aws_json_1_0(value: HostInfoForCreateList) -> list:
     import capo_evs.types.host_info_for_create
 
     out: list = []
     for item in value:
-        out.append(capo_evs.types.host_info_for_create.serialize_aws_json_1_0(item))
+        out.append(capo_evs.types.host_info_for_create._serialize_aws_json_1_0(item))
     return out

@@ -26,7 +26,7 @@ class CreateRegistryRecordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateRegistryRecordResponse:
+def _deserialize_json(data: dict) -> CreateRegistryRecordResponse:
     out: CreateRegistryRecordResponse = {}  # type: ignore[typeddict-item]
     if data.get("recordArn") is not None:
         out["record_arn"] = data["recordArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> CreateRegistryRecordResponse:
         import capo_agent_registry_control.types.registry_record_status
 
         out["status"] = (
-            capo_agent_registry_control.types.registry_record_status.deserialize_json(
+            capo_agent_registry_control.types.registry_record_status._deserialize_json(
                 data["status"]
             )
         )
@@ -51,20 +51,20 @@ def deserialize_json(data: dict) -> CreateRegistryRecordResponse:
         import capo_agent_registry_control.types.authorization_data
 
         out["authorization_data"] = (
-            capo_agent_registry_control.types.authorization_data.deserialize_json(
+            capo_agent_registry_control.types.authorization_data._deserialize_json(
                 data["authorizationData"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateRegistryRecordResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateRegistryRecordResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_data" in value:
         import capo_agent_registry_control.types.authorization_data
 
         out["authorization_data"] = (
-            capo_agent_registry_control.types.authorization_data.redact_sensitive(
+            capo_agent_registry_control.types.authorization_data._redact_sensitive(
                 value["authorization_data"]
             )
         )

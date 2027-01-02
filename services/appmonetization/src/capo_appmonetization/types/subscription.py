@@ -28,7 +28,7 @@ class Subscription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Subscription:
+def _deserialize_json(data: dict) -> Subscription:
     out: Subscription = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> Subscription:
     if data.get("effectiveAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["effective_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["effective_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["effectiveAt"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> Subscription:
         import capo_appmonetization.types.timestamp
 
         out["billing_anchor_date"] = (
-            capo_appmonetization.types.timestamp.deserialize_json(
+            capo_appmonetization.types.timestamp._deserialize_json(
                 data["billingAnchorDate"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> Subscription:
         import capo_appmonetization.types.billing_cycle
 
         out["billing_cycle"] = (
-            capo_appmonetization.types.billing_cycle.deserialize_json(
+            capo_appmonetization.types.billing_cycle._deserialize_json(
                 data["billingCycle"]
             )
         )

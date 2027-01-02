@@ -19,13 +19,13 @@ class ListRecommendedActionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRecommendedActionsResponse:
     out: ListRecommendedActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActions") is not None:
         import capo_bcm_recommended_actions.types.recommended_actions
 
         out["recommended_actions"] = (
-            capo_bcm_recommended_actions.types.recommended_actions.deserialize_aws_json_1_0(
+            capo_bcm_recommended_actions.types.recommended_actions._deserialize_aws_json_1_0(
                 data["recommendedActions"]
             )
         )

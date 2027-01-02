@@ -11,7 +11,7 @@ TapeRecoveryPointInfos: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TapeRecoveryPointInfos:
+def _deserialize_aws_json_1_1(data: list) -> TapeRecoveryPointInfos:
     import capo_storage_gateway.types.tape_recovery_point_info
 
     out: TapeRecoveryPointInfos = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TapeRecoveryPointInfos:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.tape_recovery_point_info.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.tape_recovery_point_info._deserialize_aws_json_1_1(
                 item
             )
         )

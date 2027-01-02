@@ -42,7 +42,7 @@ class TypeConfigurationDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TypeConfigurationDetails:
+def _deserialize_query(el: Element) -> TypeConfigurationDetails:
     out: TypeConfigurationDetails = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> TypeConfigurationDetails:
     if child_last_updated is not None:
         import capo_cloudformation.types.timestamp
 
-        out["last_updated"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["last_updated"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_last_updated
         )
     child_type_arn = el.find("TypeArn")

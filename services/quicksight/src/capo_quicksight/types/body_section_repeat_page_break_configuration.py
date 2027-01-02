@@ -15,23 +15,23 @@ class BodySectionRepeatPageBreakConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BodySectionRepeatPageBreakConfiguration) -> dict:
+def _serialize_json(value: BodySectionRepeatPageBreakConfiguration) -> dict:
     out: dict = {}
     if "after" in value:
         import capo_quicksight.types.section_after_page_break
 
-        out["After"] = capo_quicksight.types.section_after_page_break.serialize_json(
+        out["After"] = capo_quicksight.types.section_after_page_break._serialize_json(
             value["after"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BodySectionRepeatPageBreakConfiguration:
+def _deserialize_json(data: dict) -> BodySectionRepeatPageBreakConfiguration:
     out: BodySectionRepeatPageBreakConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("After") is not None:
         import capo_quicksight.types.section_after_page_break
 
-        out["after"] = capo_quicksight.types.section_after_page_break.deserialize_json(
+        out["after"] = capo_quicksight.types.section_after_page_break._deserialize_json(
             data["After"]
         )
     return out

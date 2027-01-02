@@ -19,7 +19,7 @@ class ListTablesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTablesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListTablesInput) -> dict:
     out: dict = {}
     if "exclusive_start_table_name" in value:
         out["ExclusiveStartTableName"] = value["exclusive_start_table_name"]

@@ -9,9 +9,9 @@ VisualCustomActionTrigger: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualCustomActionTrigger) -> str:
+def _serialize_json(value: VisualCustomActionTrigger) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VisualCustomActionTrigger:
+def _deserialize_json(data: str) -> VisualCustomActionTrigger:
     return cast(VisualCustomActionTrigger, data)

@@ -17,14 +17,14 @@ class SortCriterion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortCriterion) -> dict:
+def _serialize_json(value: SortCriterion) -> dict:
     out: dict = {}
     if "field" in value:
         out["Field"] = value["field"]
     if "sort_order" in value:
         import capo_securityhub.types.sort_order
 
-        out["SortOrder"] = capo_securityhub.types.sort_order.serialize_json(
+        out["SortOrder"] = capo_securityhub.types.sort_order._serialize_json(
             value["sort_order"]
         )
     return out

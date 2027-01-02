@@ -23,13 +23,13 @@ class ListMembersOfAddressListRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListMembersOfAddressListRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListMembersOfAddressListRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     if "filter" in value:
         import capo_mailmanager.types.address_filter
 
-        out["Filter"] = capo_mailmanager.types.address_filter.serialize_aws_json_1_0(
+        out["Filter"] = capo_mailmanager.types.address_filter._serialize_aws_json_1_0(
             value["filter"]
         )
     if "next_token" in value:
@@ -40,13 +40,13 @@ def serialize_aws_json_1_0(value: ListMembersOfAddressListRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListMembersOfAddressListRequest) -> dict:
+def _serialize_cbor(value: ListMembersOfAddressListRequest) -> dict:
     out: dict = {}
     out["AddressListId"] = value["address_list_id"]
     if "filter" in value:
         import capo_mailmanager.types.address_filter
 
-        out["Filter"] = capo_mailmanager.types.address_filter.serialize_cbor(
+        out["Filter"] = capo_mailmanager.types.address_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:
@@ -56,12 +56,12 @@ def serialize_cbor(value: ListMembersOfAddressListRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ListMembersOfAddressListRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListMembersOfAddressListRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filter" in value:
         import capo_mailmanager.types.address_filter
 
-        out["filter"] = capo_mailmanager.types.address_filter.redact_sensitive(
+        out["filter"] = capo_mailmanager.types.address_filter._redact_sensitive(
             value["filter"]
         )
     return out

@@ -105,9 +105,9 @@ class Collector:
         ) -> dict[str, Any]:
             import capo_continuum.types.create_collector_input
 
-            return capo_continuum.types.create_collector_input.redact_sensitive(input_)
+            return capo_continuum.types.create_collector_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCollector", redact_input=_redact_input),
         )
@@ -164,7 +164,7 @@ class Collector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollector")
         )
         input_: capo_continuum.types.get_collector_input.GetCollectorInput = {
@@ -225,9 +225,9 @@ class Collector:
         ) -> dict[str, Any]:
             import capo_continuum.types.update_collector_input
 
-            return capo_continuum.types.update_collector_input.redact_sensitive(input_)
+            return capo_continuum.types.update_collector_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCollector", redact_input=_redact_input),
         )
@@ -280,7 +280,7 @@ class Collector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCollector")
         )
         input_: capo_continuum.types.delete_collector_input.DeleteCollectorInput = {
@@ -322,7 +322,7 @@ class Collector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollectors")
         )
         input_: capo_continuum.types.list_collectors_input.ListCollectorsInput = {}
@@ -374,7 +374,7 @@ class Collector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollectorDataAccessAuthorization")
         )
         input_: capo_continuum.types.get_collector_data_access_authorization_input.GetCollectorDataAccessAuthorizationInput = {
@@ -430,7 +430,7 @@ class Collector:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssociatedEnvironments")
         )
         input_: capo_continuum.types.list_associated_environments_input.ListAssociatedEnvironmentsInput = {
@@ -505,9 +505,9 @@ class AsyncCollector:
         ) -> dict[str, Any]:
             import capo_continuum.types.create_collector_input
 
-            return capo_continuum.types.create_collector_input.redact_sensitive(input_)
+            return capo_continuum.types.create_collector_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCollector", redact_input=_redact_input),
         )
@@ -565,7 +565,7 @@ class AsyncCollector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollector")
         )
         input_: capo_continuum.types.get_collector_input.GetCollectorInput = {
@@ -627,9 +627,9 @@ class AsyncCollector:
         ) -> dict[str, Any]:
             import capo_continuum.types.update_collector_input
 
-            return capo_continuum.types.update_collector_input.redact_sensitive(input_)
+            return capo_continuum.types.update_collector_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCollector", redact_input=_redact_input),
         )
@@ -683,7 +683,7 @@ class AsyncCollector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCollector")
         )
         input_: capo_continuum.types.delete_collector_input.DeleteCollectorInput = {
@@ -726,7 +726,7 @@ class AsyncCollector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollectors")
         )
         input_: capo_continuum.types.list_collectors_input.ListCollectorsInput = {}
@@ -779,7 +779,7 @@ class AsyncCollector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollectorDataAccessAuthorization")
         )
         input_: capo_continuum.types.get_collector_data_access_authorization_input.GetCollectorDataAccessAuthorizationInput = {
@@ -836,7 +836,7 @@ class AsyncCollector:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAssociatedEnvironments")
         )
         input_: capo_continuum.types.list_associated_environments_input.ListAssociatedEnvironmentsInput = {

@@ -11,7 +11,7 @@ TopicsDetectionJobPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TopicsDetectionJobPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> TopicsDetectionJobPropertiesList:
     import capo_comprehend.types.topics_detection_job_properties
 
     out: TopicsDetectionJobPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TopicsDetectionJobPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.topics_detection_job_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.topics_detection_job_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> TopicsDetectionJobPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TopicsDetectionJobPropertiesList:
+def _deserialize_cbor(data: list) -> TopicsDetectionJobPropertiesList:
     import capo_comprehend.types.topics_detection_job_properties
 
     out: TopicsDetectionJobPropertiesList = []
@@ -35,6 +35,8 @@ def deserialize_cbor(data: list) -> TopicsDetectionJobPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.topics_detection_job_properties.deserialize_cbor(item)
+            capo_comprehend.types.topics_detection_job_properties._deserialize_cbor(
+                item
+            )
         )
     return out

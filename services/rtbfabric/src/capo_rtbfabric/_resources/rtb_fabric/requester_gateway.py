@@ -94,7 +94,7 @@ class RequesterGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRequesterGateway")
         )
         input_: capo_rtbfabric.types.create_requester_gateway_request.CreateRequesterGatewayRequest = {
@@ -158,7 +158,7 @@ class RequesterGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRequesterGateway")
         )
         input_: capo_rtbfabric.types.get_requester_gateway_request.GetRequesterGatewayRequest = {
@@ -214,7 +214,7 @@ class RequesterGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRequesterGateway")
         )
         input_: capo_rtbfabric.types.delete_requester_gateway_request.DeleteRequesterGatewayRequest = {
@@ -274,7 +274,7 @@ class RequesterGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRequesterGateway")
         )
         input_: capo_rtbfabric.types.update_requester_gateway_request.UpdateRequesterGatewayRequest = {
@@ -351,7 +351,7 @@ class AsyncRequesterGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRequesterGateway")
         )
         input_: capo_rtbfabric.types.create_requester_gateway_request.CreateRequesterGatewayRequest = {
@@ -416,7 +416,7 @@ class AsyncRequesterGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRequesterGateway")
         )
         input_: capo_rtbfabric.types.get_requester_gateway_request.GetRequesterGatewayRequest = {
@@ -473,7 +473,7 @@ class AsyncRequesterGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRequesterGateway")
         )
         input_: capo_rtbfabric.types.delete_requester_gateway_request.DeleteRequesterGatewayRequest = {
@@ -534,7 +534,7 @@ class AsyncRequesterGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRequesterGateway")
         )
         input_: capo_rtbfabric.types.update_requester_gateway_request.UpdateRequesterGatewayRequest = {

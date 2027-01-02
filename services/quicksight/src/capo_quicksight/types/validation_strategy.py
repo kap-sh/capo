@@ -14,11 +14,11 @@ class ValidationStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidationStrategy) -> dict:
+def _serialize_json(value: ValidationStrategy) -> dict:
     out: dict = {}
     import capo_quicksight.types.validation_strategy_mode
 
-    out["Mode"] = capo_quicksight.types.validation_strategy_mode.serialize_json(
+    out["Mode"] = capo_quicksight.types.validation_strategy_mode._serialize_json(
         value["mode"]
     )
     return out

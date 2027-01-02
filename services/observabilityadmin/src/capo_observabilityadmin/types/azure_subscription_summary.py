@@ -25,7 +25,7 @@ class AzureSubscriptionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AzureSubscriptionSummary:
+def _deserialize_json(data: dict) -> AzureSubscriptionSummary:
     out: AzureSubscriptionSummary = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionId") is not None:
         out["subscription_id"] = data["SubscriptionId"]

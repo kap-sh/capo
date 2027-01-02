@@ -16,12 +16,12 @@ class RestoreClusterFromSnapshotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RestoreClusterFromSnapshotOutput:
+def _deserialize_json(data: dict) -> RestoreClusterFromSnapshotOutput:
     out: RestoreClusterFromSnapshotOutput = {}  # type: ignore[typeddict-item]
     if data.get("cluster") is not None:
         import capo_docdb_elastic.types.cluster
 
-        out["cluster"] = capo_docdb_elastic.types.cluster.deserialize_json(
+        out["cluster"] = capo_docdb_elastic.types.cluster._deserialize_json(
             data["cluster"]
         )
     else:

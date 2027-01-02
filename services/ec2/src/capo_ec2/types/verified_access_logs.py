@@ -34,14 +34,14 @@ class VerifiedAccessLogs(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessLogs:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessLogs:
     out: VerifiedAccessLogs = {}  # type: ignore[typeddict-item]
     child_s3 = el.find("s3")
     if child_s3 is not None:
         import capo_ec2.types.verified_access_log_s3_destination
 
         out["s3"] = (
-            capo_ec2.types.verified_access_log_s3_destination.deserialize_ec2_query(
+            capo_ec2.types.verified_access_log_s3_destination._deserialize_ec2_query(
                 child_s3
             )
         )
@@ -50,7 +50,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessLogs:
         import capo_ec2.types.verified_access_log_cloud_watch_logs_destination
 
         out["cloud_watch_logs"] = (
-            capo_ec2.types.verified_access_log_cloud_watch_logs_destination.deserialize_ec2_query(
+            capo_ec2.types.verified_access_log_cloud_watch_logs_destination._deserialize_ec2_query(
                 child_cloud_watch_logs
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessLogs:
         import capo_ec2.types.verified_access_log_kinesis_data_firehose_destination
 
         out["kinesis_data_firehose"] = (
-            capo_ec2.types.verified_access_log_kinesis_data_firehose_destination.deserialize_ec2_query(
+            capo_ec2.types.verified_access_log_kinesis_data_firehose_destination._deserialize_ec2_query(
                 child_kinesis_data_firehose
             )
         )

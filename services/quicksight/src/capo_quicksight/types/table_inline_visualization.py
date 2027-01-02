@@ -19,46 +19,46 @@ class TableInlineVisualization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableInlineVisualization) -> dict:
+def _serialize_json(value: TableInlineVisualization) -> dict:
     out: dict = {}
     if "data_bars" in value:
         import capo_quicksight.types.data_bars_options
 
-        out["DataBars"] = capo_quicksight.types.data_bars_options.serialize_json(
+        out["DataBars"] = capo_quicksight.types.data_bars_options._serialize_json(
             value["data_bars"]
         )
     if "sparklines" in value:
         import capo_quicksight.types.sparklines_options
 
-        out["Sparklines"] = capo_quicksight.types.sparklines_options.serialize_json(
+        out["Sparklines"] = capo_quicksight.types.sparklines_options._serialize_json(
             value["sparklines"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableInlineVisualization:
+def _deserialize_json(data: dict) -> TableInlineVisualization:
     out: TableInlineVisualization = {}  # type: ignore[typeddict-item]
     if data.get("DataBars") is not None:
         import capo_quicksight.types.data_bars_options
 
-        out["data_bars"] = capo_quicksight.types.data_bars_options.deserialize_json(
+        out["data_bars"] = capo_quicksight.types.data_bars_options._deserialize_json(
             data["DataBars"]
         )
     if data.get("Sparklines") is not None:
         import capo_quicksight.types.sparklines_options
 
-        out["sparklines"] = capo_quicksight.types.sparklines_options.deserialize_json(
+        out["sparklines"] = capo_quicksight.types.sparklines_options._deserialize_json(
             data["Sparklines"]
         )
     return out
 
 
-def redact_sensitive(value: TableInlineVisualization) -> dict[str, Any]:
+def _redact_sensitive(value: TableInlineVisualization) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sparklines" in value:
         import capo_quicksight.types.sparklines_options
 
-        out["sparklines"] = capo_quicksight.types.sparklines_options.redact_sensitive(
+        out["sparklines"] = capo_quicksight.types.sparklines_options._redact_sensitive(
             value["sparklines"]
         )
     return out

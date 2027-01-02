@@ -11,18 +11,18 @@ FeaturizationPipeline: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FeaturizationPipeline) -> list:
+def _serialize_aws_json_1_1(value: FeaturizationPipeline) -> list:
     import capo_forecast.types.featurization_method
 
     out: list = []
     for item in value:
         out.append(
-            capo_forecast.types.featurization_method.serialize_aws_json_1_1(item)
+            capo_forecast.types.featurization_method._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> FeaturizationPipeline:
+def _deserialize_aws_json_1_1(data: list) -> FeaturizationPipeline:
     import capo_forecast.types.featurization_method
 
     out: FeaturizationPipeline = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> FeaturizationPipeline:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.featurization_method.deserialize_aws_json_1_1(item)
+            capo_forecast.types.featurization_method._deserialize_aws_json_1_1(item)
         )
     return out

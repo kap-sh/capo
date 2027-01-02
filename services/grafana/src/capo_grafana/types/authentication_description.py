@@ -22,37 +22,39 @@ class AuthenticationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthenticationDescription:
+def _deserialize_json(data: dict) -> AuthenticationDescription:
     out: AuthenticationDescription = {}  # type: ignore[typeddict-item]
     if data.get("providers") is not None:
         import capo_grafana.types.authentication_providers
 
-        out["providers"] = capo_grafana.types.authentication_providers.deserialize_json(
-            data["providers"]
+        out["providers"] = (
+            capo_grafana.types.authentication_providers._deserialize_json(
+                data["providers"]
+            )
         )
     else:
         out["providers"] = []
     if data.get("saml") is not None:
         import capo_grafana.types.saml_authentication
 
-        out["saml"] = capo_grafana.types.saml_authentication.deserialize_json(
+        out["saml"] = capo_grafana.types.saml_authentication._deserialize_json(
             data["saml"]
         )
     if data.get("awsSso") is not None:
         import capo_grafana.types.aws_sso_authentication
 
-        out["aws_sso"] = capo_grafana.types.aws_sso_authentication.deserialize_json(
+        out["aws_sso"] = capo_grafana.types.aws_sso_authentication._deserialize_json(
             data["awsSso"]
         )
     return out
 
 
-def redact_sensitive(value: AuthenticationDescription) -> dict[str, Any]:
+def _redact_sensitive(value: AuthenticationDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "saml" in value:
         import capo_grafana.types.saml_authentication
 
-        out["saml"] = capo_grafana.types.saml_authentication.redact_sensitive(
+        out["saml"] = capo_grafana.types.saml_authentication._redact_sensitive(
             value["saml"]
         )
     return out

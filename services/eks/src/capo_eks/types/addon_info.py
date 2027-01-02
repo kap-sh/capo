@@ -32,7 +32,7 @@ class AddonInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddonInfo:
+def _deserialize_json(data: dict) -> AddonInfo:
     out: AddonInfo = {}  # type: ignore[typeddict-item]
     if data.get("addonName") is not None:
         out["addon_name"] = data["addonName"]
@@ -41,8 +41,10 @@ def deserialize_json(data: dict) -> AddonInfo:
     if data.get("addonVersions") is not None:
         import capo_eks.types.addon_version_info_list
 
-        out["addon_versions"] = capo_eks.types.addon_version_info_list.deserialize_json(
-            data["addonVersions"]
+        out["addon_versions"] = (
+            capo_eks.types.addon_version_info_list._deserialize_json(
+                data["addonVersions"]
+            )
         )
     if data.get("publisher") is not None:
         out["publisher"] = data["publisher"]
@@ -52,7 +54,7 @@ def deserialize_json(data: dict) -> AddonInfo:
         import capo_eks.types.marketplace_information
 
         out["marketplace_information"] = (
-            capo_eks.types.marketplace_information.deserialize_json(
+            capo_eks.types.marketplace_information._deserialize_json(
                 data["marketplaceInformation"]
             )
         )

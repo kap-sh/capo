@@ -11,7 +11,7 @@ class TargetDomainHttpVerification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetDomainHttpVerification:
+def _deserialize_json(data: dict) -> TargetDomainHttpVerification:
     out: TargetDomainHttpVerification = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:
         out["token"] = data["token"]

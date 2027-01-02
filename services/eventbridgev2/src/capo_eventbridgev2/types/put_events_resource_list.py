@@ -11,5 +11,5 @@ PutEventsResourceList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutEventsResourceList) -> list:
+def _serialize_cbor(value: PutEventsResourceList) -> list:
     return list(value)

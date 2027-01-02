@@ -27,17 +27,19 @@ class DefaultEnvironmentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultEnvironmentConfiguration) -> dict:
+def _serialize_json(value: DefaultEnvironmentConfiguration) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.app_environment_type
 
-    out["EnvironmentType"] = capo_amplifygen3.types.app_environment_type.serialize_json(
-        value["environment_type"]
+    out["EnvironmentType"] = (
+        capo_amplifygen3.types.app_environment_type._serialize_json(
+            value["environment_type"]
+        )
     )
     import capo_amplifygen3.types.environment_permissions_config_request
 
     out["EnvironmentPermissionsConfig"] = (
-        capo_amplifygen3.types.environment_permissions_config_request.serialize_json(
+        capo_amplifygen3.types.environment_permissions_config_request._serialize_json(
             value["environment_permissions_config"]
         )
     )
@@ -45,7 +47,7 @@ def serialize_json(value: DefaultEnvironmentConfiguration) -> dict:
         import capo_amplifygen3.types.environment_network_config_request
 
         out["EnvironmentNetworkConfig"] = (
-            capo_amplifygen3.types.environment_network_config_request.serialize_json(
+            capo_amplifygen3.types.environment_network_config_request._serialize_json(
                 value["environment_network_config"]
             )
         )
@@ -53,7 +55,7 @@ def serialize_json(value: DefaultEnvironmentConfiguration) -> dict:
         import capo_amplifygen3.types.environment_backend_config_request
 
         out["Backend"] = (
-            capo_amplifygen3.types.environment_backend_config_request.serialize_json(
+            capo_amplifygen3.types.environment_backend_config_request._serialize_json(
                 value["backend"]
             )
         )

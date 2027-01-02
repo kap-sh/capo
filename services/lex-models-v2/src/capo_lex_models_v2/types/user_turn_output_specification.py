@@ -26,13 +26,13 @@ class UserTurnOutputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserTurnOutputSpecification:
+def _deserialize_json(data: dict) -> UserTurnOutputSpecification:
     out: UserTurnOutputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("intent") is not None:
         import capo_lex_models_v2.types.user_turn_intent_output
 
         out["intent"] = (
-            capo_lex_models_v2.types.user_turn_intent_output.deserialize_json(
+            capo_lex_models_v2.types.user_turn_intent_output._deserialize_json(
                 data["intent"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> UserTurnOutputSpecification:
         import capo_lex_models_v2.types.active_context_list
 
         out["active_contexts"] = (
-            capo_lex_models_v2.types.active_context_list.deserialize_json(
+            capo_lex_models_v2.types.active_context_list._deserialize_json(
                 data["activeContexts"]
             )
         )

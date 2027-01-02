@@ -145,7 +145,7 @@ StartConversationResponseEventStream: TypeAlias = AnyIterator[
 ]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _StartConversationResponseEventStream:
     headers = message.headers
@@ -156,7 +156,7 @@ def deserialize_event_json(
             case "AccessDeniedException":
                 import capo_lex_runtime_v2.errors.access_denied_exception
 
-                data = capo_lex_runtime_v2.errors.access_denied_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.access_denied_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.access_denied_exception.AccessDeniedException(
@@ -165,7 +165,7 @@ def deserialize_event_json(
             case "ResourceNotFoundException":
                 import capo_lex_runtime_v2.errors.resource_not_found_exception
 
-                data = capo_lex_runtime_v2.errors.resource_not_found_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.resource_not_found_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.resource_not_found_exception.ResourceNotFoundException(
@@ -174,7 +174,7 @@ def deserialize_event_json(
             case "ValidationException":
                 import capo_lex_runtime_v2.errors.validation_exception
 
-                data = capo_lex_runtime_v2.errors.validation_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.validation_exception.ValidationException(
@@ -183,7 +183,7 @@ def deserialize_event_json(
             case "ThrottlingException":
                 import capo_lex_runtime_v2.errors.throttling_exception
 
-                data = capo_lex_runtime_v2.errors.throttling_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.throttling_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.throttling_exception.ThrottlingException(
@@ -192,7 +192,7 @@ def deserialize_event_json(
             case "InternalServerException":
                 import capo_lex_runtime_v2.errors.internal_server_exception
 
-                data = capo_lex_runtime_v2.errors.internal_server_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.internal_server_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.internal_server_exception.InternalServerException(
@@ -201,7 +201,7 @@ def deserialize_event_json(
             case "ConflictException":
                 import capo_lex_runtime_v2.errors.conflict_exception
 
-                data = capo_lex_runtime_v2.errors.conflict_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.conflict_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.conflict_exception.ConflictException(
@@ -210,7 +210,7 @@ def deserialize_event_json(
             case "DependencyFailedException":
                 import capo_lex_runtime_v2.errors.dependency_failed_exception
 
-                data = capo_lex_runtime_v2.errors.dependency_failed_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.dependency_failed_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.dependency_failed_exception.DependencyFailedException(
@@ -219,7 +219,7 @@ def deserialize_event_json(
             case "BadGatewayException":
                 import capo_lex_runtime_v2.errors.bad_gateway_exception
 
-                data = capo_lex_runtime_v2.errors.bad_gateway_exception.deserialize_event_json(
+                data = capo_lex_runtime_v2.errors.bad_gateway_exception._deserialize_event_json(
                     message
                 )
                 raise capo_lex_runtime_v2.errors.bad_gateway_exception.BadGatewayException(
@@ -242,7 +242,7 @@ def deserialize_event_json(
             import capo_lex_runtime_v2.types.playback_interruption_event
 
             return {
-                "PlaybackInterruptionEvent": capo_lex_runtime_v2.types.playback_interruption_event.deserialize_event_json(
+                "PlaybackInterruptionEvent": capo_lex_runtime_v2.types.playback_interruption_event._deserialize_event_json(
                     message
                 )
             }
@@ -250,7 +250,7 @@ def deserialize_event_json(
             import capo_lex_runtime_v2.types.transcript_event
 
             return {
-                "TranscriptEvent": capo_lex_runtime_v2.types.transcript_event.deserialize_event_json(
+                "TranscriptEvent": capo_lex_runtime_v2.types.transcript_event._deserialize_event_json(
                     message
                 )
             }
@@ -258,7 +258,7 @@ def deserialize_event_json(
             import capo_lex_runtime_v2.types.intent_result_event
 
             return {
-                "IntentResultEvent": capo_lex_runtime_v2.types.intent_result_event.deserialize_event_json(
+                "IntentResultEvent": capo_lex_runtime_v2.types.intent_result_event._deserialize_event_json(
                     message
                 )
             }
@@ -266,7 +266,7 @@ def deserialize_event_json(
             import capo_lex_runtime_v2.types.text_response_event
 
             return {
-                "TextResponseEvent": capo_lex_runtime_v2.types.text_response_event.deserialize_event_json(
+                "TextResponseEvent": capo_lex_runtime_v2.types.text_response_event._deserialize_event_json(
                     message
                 )
             }
@@ -274,7 +274,7 @@ def deserialize_event_json(
             import capo_lex_runtime_v2.types.audio_response_event
 
             return {
-                "AudioResponseEvent": capo_lex_runtime_v2.types.audio_response_event.deserialize_event_json(
+                "AudioResponseEvent": capo_lex_runtime_v2.types.audio_response_event._deserialize_event_json(
                     message
                 )
             }
@@ -282,7 +282,7 @@ def deserialize_event_json(
             import capo_lex_runtime_v2.types.heartbeat_event
 
             return {
-                "HeartbeatEvent": capo_lex_runtime_v2.types.heartbeat_event.deserialize_event_json(
+                "HeartbeatEvent": capo_lex_runtime_v2.types.heartbeat_event._deserialize_event_json(
                     message
                 )
             }

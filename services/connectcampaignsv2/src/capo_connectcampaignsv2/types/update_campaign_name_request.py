@@ -15,7 +15,7 @@ class UpdateCampaignNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignNameRequest) -> dict:
+def _serialize_json(value: UpdateCampaignNameRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     return out

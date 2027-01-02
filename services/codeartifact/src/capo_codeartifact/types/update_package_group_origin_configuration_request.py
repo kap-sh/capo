@@ -34,13 +34,13 @@ class UpdatePackageGroupOriginConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageGroupOriginConfigurationRequest) -> dict:
+def _serialize_json(value: UpdatePackageGroupOriginConfigurationRequest) -> dict:
     out: dict = {}
     if "restrictions" in value:
         import capo_codeartifact.types.origin_restrictions
 
         out["restrictions"] = (
-            capo_codeartifact.types.origin_restrictions.serialize_json(
+            capo_codeartifact.types.origin_restrictions._serialize_json(
                 value["restrictions"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdatePackageGroupOriginConfigurationRequest) -> dict:
         import capo_codeartifact.types.package_group_allowed_repository_list
 
         out["addAllowedRepositories"] = (
-            capo_codeartifact.types.package_group_allowed_repository_list.serialize_json(
+            capo_codeartifact.types.package_group_allowed_repository_list._serialize_json(
                 value["add_allowed_repositories"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: UpdatePackageGroupOriginConfigurationRequest) -> dict:
         import capo_codeartifact.types.package_group_allowed_repository_list
 
         out["removeAllowedRepositories"] = (
-            capo_codeartifact.types.package_group_allowed_repository_list.serialize_json(
+            capo_codeartifact.types.package_group_allowed_repository_list._serialize_json(
                 value["remove_allowed_repositories"]
             )
         )

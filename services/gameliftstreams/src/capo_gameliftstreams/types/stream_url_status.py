@@ -11,9 +11,9 @@ StreamUrlStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamUrlStatus) -> str:
+def _serialize_json(value: StreamUrlStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StreamUrlStatus:
+def _deserialize_json(data: str) -> StreamUrlStatus:
     return cast(StreamUrlStatus, data)

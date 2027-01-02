@@ -9,10 +9,10 @@ Messages: TypeAlias = list["capo_iot_events_data.types.message.Message"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Messages) -> list:
+def _serialize_json(value: Messages) -> list:
     import capo_iot_events_data.types.message
 
     out: list = []
     for item in value:
-        out.append(capo_iot_events_data.types.message.serialize_json(item))
+        out.append(capo_iot_events_data.types.message._serialize_json(item))
     return out

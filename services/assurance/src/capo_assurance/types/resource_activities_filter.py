@@ -17,16 +17,16 @@ class ResourceActivitiesFilter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceActivitiesFilter) -> dict:
+def _serialize_cbor(value: ResourceActivitiesFilter) -> dict:
     out: dict = {}
     import capo_assurance.types.resource_activities_filter_name
 
-    out["name"] = capo_assurance.types.resource_activities_filter_name.serialize_cbor(
+    out["name"] = capo_assurance.types.resource_activities_filter_name._serialize_cbor(
         value["name"]
     )
     import capo_assurance.types.agent_session_id_value_list
 
-    out["values"] = capo_assurance.types.agent_session_id_value_list.serialize_cbor(
+    out["values"] = capo_assurance.types.agent_session_id_value_list._serialize_cbor(
         value["values"]
     )
     return out

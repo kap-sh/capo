@@ -14,12 +14,12 @@ class BedrockFoundationModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockFoundationModelConfiguration) -> dict:
+def _serialize_json(value: BedrockFoundationModelConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.bedrock_foundation_model_model_configuration
 
     out["modelConfiguration"] = (
-        capo_bedrock_agent_runtime.types.bedrock_foundation_model_model_configuration.serialize_json(
+        capo_bedrock_agent_runtime.types.bedrock_foundation_model_model_configuration._serialize_json(
             value["model_configuration"]
         )
     )

@@ -18,7 +18,7 @@ class ErrorDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ErrorDetails:
+def _deserialize_query(el: Element) -> ErrorDetails:
     out: ErrorDetails = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:

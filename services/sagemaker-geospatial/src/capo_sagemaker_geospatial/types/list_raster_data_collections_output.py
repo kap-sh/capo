@@ -19,13 +19,13 @@ class ListRasterDataCollectionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRasterDataCollectionsOutput:
+def _deserialize_json(data: dict) -> ListRasterDataCollectionsOutput:
     out: ListRasterDataCollectionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("RasterDataCollectionSummaries") is not None:
         import capo_sagemaker_geospatial.types.data_collections_list
 
         out["raster_data_collection_summaries"] = (
-            capo_sagemaker_geospatial.types.data_collections_list.deserialize_json(
+            capo_sagemaker_geospatial.types.data_collections_list._deserialize_json(
                 data["RasterDataCollectionSummaries"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ListRasterDataCollectionsOutput:
     return out
 
 
-def redact_sensitive(value: ListRasterDataCollectionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListRasterDataCollectionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

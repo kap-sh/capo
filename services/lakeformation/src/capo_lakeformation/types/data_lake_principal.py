@@ -16,14 +16,14 @@ class DataLakePrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLakePrincipal) -> dict:
+def _serialize_json(value: DataLakePrincipal) -> dict:
     out: dict = {}
     if "data_lake_principal_identifier" in value:
         out["DataLakePrincipalIdentifier"] = value["data_lake_principal_identifier"]
     return out
 
 
-def deserialize_json(data: dict) -> DataLakePrincipal:
+def _deserialize_json(data: dict) -> DataLakePrincipal:
     out: DataLakePrincipal = {}  # type: ignore[typeddict-item]
     if data.get("DataLakePrincipalIdentifier") is not None:
         out["data_lake_principal_identifier"] = data["DataLakePrincipalIdentifier"]

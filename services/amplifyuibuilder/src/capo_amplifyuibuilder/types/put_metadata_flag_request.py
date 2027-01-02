@@ -20,11 +20,11 @@ class PutMetadataFlagRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutMetadataFlagRequest) -> dict:
+def _serialize_json(value: PutMetadataFlagRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.put_metadata_flag_body
 
-    out["body"] = capo_amplifyuibuilder.types.put_metadata_flag_body.serialize_json(
+    out["body"] = capo_amplifyuibuilder.types.put_metadata_flag_body._serialize_json(
         value["body"]
     )
     return out

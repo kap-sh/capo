@@ -13,23 +13,23 @@ ResponseParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResponseParameters) -> dict:
+def _serialize_json(input_to_serialize: ResponseParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_apigatewayv2.types.integration_parameters
 
-        out[key] = capo_apigatewayv2.types.integration_parameters.serialize_json(value)
+        out[key] = capo_apigatewayv2.types.integration_parameters._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> ResponseParameters:
+def _deserialize_json(data: dict) -> ResponseParameters:
     out: ResponseParameters = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_apigatewayv2.types.integration_parameters
 
-        out[key] = capo_apigatewayv2.types.integration_parameters.deserialize_json(
+        out[key] = capo_apigatewayv2.types.integration_parameters._deserialize_json(
             value
         )
     return out

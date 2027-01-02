@@ -11,13 +11,13 @@ CompleteReadSetUploadPartList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompleteReadSetUploadPartList) -> list:
+def _serialize_json(value: CompleteReadSetUploadPartList) -> list:
     import capo_omics.types.complete_read_set_upload_part_list_item
 
     out: list = []
     for item in value:
         out.append(
-            capo_omics.types.complete_read_set_upload_part_list_item.serialize_json(
+            capo_omics.types.complete_read_set_upload_part_list_item._serialize_json(
                 item
             )
         )

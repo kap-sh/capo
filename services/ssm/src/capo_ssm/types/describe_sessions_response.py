@@ -17,12 +17,12 @@ class DescribeSessionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSessionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSessionsResponse:
     out: DescribeSessionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Sessions") is not None:
         import capo_ssm.types.session_list
 
-        out["sessions"] = capo_ssm.types.session_list.deserialize_aws_json_1_1(
+        out["sessions"] = capo_ssm.types.session_list._deserialize_aws_json_1_1(
             data["Sessions"]
         )
     if data.get("NextToken") is not None:

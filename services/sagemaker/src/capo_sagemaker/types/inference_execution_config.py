@@ -16,26 +16,26 @@ class InferenceExecutionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceExecutionConfig) -> dict:
+def _serialize_aws_json_1_1(value: InferenceExecutionConfig) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_sagemaker.types.inference_execution_mode
 
         out["Mode"] = (
-            capo_sagemaker.types.inference_execution_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_execution_mode._serialize_aws_json_1_1(
                 value["mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceExecutionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceExecutionConfig:
     out: InferenceExecutionConfig = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_sagemaker.types.inference_execution_mode
 
         out["mode"] = (
-            capo_sagemaker.types.inference_execution_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_execution_mode._deserialize_aws_json_1_1(
                 data["Mode"]
             )
         )

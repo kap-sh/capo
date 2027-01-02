@@ -33,13 +33,13 @@ class Account(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Account) -> dict:
+def _serialize_aws_json_1_0(value: Account) -> dict:
     out: dict = {}
     if "industry" in value:
         import capo_partnercentral_selling.types.industry
 
         out["Industry"] = (
-            capo_partnercentral_selling.types.industry.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.industry._serialize_aws_json_1_0(
                 value["industry"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: Account) -> dict:
         import capo_partnercentral_selling.types.address
 
         out["Address"] = (
-            capo_partnercentral_selling.types.address.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.address._serialize_aws_json_1_0(
                 value["address"]
             )
         )
@@ -63,13 +63,13 @@ def serialize_aws_json_1_0(value: Account) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Account:
+def _deserialize_aws_json_1_0(data: dict) -> Account:
     out: Account = {}  # type: ignore[typeddict-item]
     if data.get("Industry") is not None:
         import capo_partnercentral_selling.types.industry
 
         out["industry"] = (
-            capo_partnercentral_selling.types.industry.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.industry._deserialize_aws_json_1_0(
                 data["Industry"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> Account:
         import capo_partnercentral_selling.types.address
 
         out["address"] = (
-            capo_partnercentral_selling.types.address.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.address._deserialize_aws_json_1_0(
                 data["Address"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> Account:
     return out
 
 
-def redact_sensitive(value: Account) -> dict[str, Any]:
+def _redact_sensitive(value: Account) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "company_name" in value:
         out["company_name"] = "*** Sensitive Data Redacted ***"
@@ -107,7 +107,7 @@ def redact_sensitive(value: Account) -> dict[str, Any]:
     if "address" in value:
         import capo_partnercentral_selling.types.address
 
-        out["address"] = capo_partnercentral_selling.types.address.redact_sensitive(
+        out["address"] = capo_partnercentral_selling.types.address._redact_sensitive(
             value["address"]
         )
     if "duns" in value:

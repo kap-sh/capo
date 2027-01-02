@@ -45,7 +45,7 @@ class AssessmentReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentReport:
+def _deserialize_json(data: dict) -> AssessmentReport:
     out: AssessmentReport = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -65,20 +65,20 @@ def deserialize_json(data: dict) -> AssessmentReport:
         import capo_auditmanager.types.assessment_report_status
 
         out["status"] = (
-            capo_auditmanager.types.assessment_report_status.deserialize_json(
+            capo_auditmanager.types.assessment_report_status._deserialize_json(
                 data["status"]
             )
         )
     if data.get("creationTime") is not None:
         import capo_auditmanager.types.timestamp
 
-        out["creation_time"] = capo_auditmanager.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_auditmanager.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     return out
 
 
-def redact_sensitive(value: AssessmentReport) -> dict[str, Any]:
+def _redact_sensitive(value: AssessmentReport) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

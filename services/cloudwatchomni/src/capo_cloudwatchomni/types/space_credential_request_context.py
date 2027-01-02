@@ -20,7 +20,7 @@ class SpaceCredentialRequestContext(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SpaceCredentialRequestContext) -> dict:
+def _serialize_cbor(value: SpaceCredentialRequestContext) -> dict:
     out: dict = {}
     if "space_id" in value:
         out["spaceId"] = value["space_id"]

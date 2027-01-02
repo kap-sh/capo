@@ -23,11 +23,11 @@ class CopyJobTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyJobTemplateRequest) -> dict:
+def _serialize_json(value: CopyJobTemplateRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.s3_location
 
-    out["targetS3Location"] = capo_deadline.types.s3_location.serialize_json(
+    out["targetS3Location"] = capo_deadline.types.s3_location._serialize_json(
         value["target_s3_location"]
     )
     return out

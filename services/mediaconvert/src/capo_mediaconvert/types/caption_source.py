@@ -10,9 +10,9 @@ CaptionSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptionSource) -> str:
+def _serialize_json(value: CaptionSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CaptionSource:
+def _deserialize_json(data: str) -> CaptionSource:
     return cast(CaptionSource, data)

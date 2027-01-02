@@ -11,20 +11,20 @@ ForecastedEventsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ForecastedEventsList:
+def _deserialize_json(data: list) -> ForecastedEventsList:
     import capo_location.types.forecasted_event
 
     out: ForecastedEventsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_location.types.forecasted_event.deserialize_json(item))
+        out.append(capo_location.types.forecasted_event._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ForecastedEventsList) -> list[Any]:
+def _redact_sensitive(value: ForecastedEventsList) -> list[Any]:
     import capo_location.types.forecasted_event
 
     return [
-        capo_location.types.forecasted_event.redact_sensitive(item) for item in value
+        capo_location.types.forecasted_event._redact_sensitive(item) for item in value
     ]

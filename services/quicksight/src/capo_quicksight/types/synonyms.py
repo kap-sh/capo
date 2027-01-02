@@ -9,13 +9,13 @@ Synonyms: TypeAlias = list["capo_quicksight.types.synonym_string.SynonymString"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Synonyms) -> list:
+def _serialize_json(value: Synonyms) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> Synonyms:
+def _deserialize_json(data: list) -> Synonyms:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: Synonyms) -> list[Any]:
+def _redact_sensitive(value: Synonyms) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

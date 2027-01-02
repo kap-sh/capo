@@ -20,7 +20,7 @@ class SidewalkAccountInfoWithFingerprint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SidewalkAccountInfoWithFingerprint:
+def _deserialize_json(data: dict) -> SidewalkAccountInfoWithFingerprint:
     out: SidewalkAccountInfoWithFingerprint = {}  # type: ignore[typeddict-item]
     if data.get("AmazonId") is not None:
         out["amazon_id"] = data["AmazonId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SidewalkAccountInfoWithFingerprint:
     return out
 
 
-def redact_sensitive(value: SidewalkAccountInfoWithFingerprint) -> dict[str, Any]:
+def _redact_sensitive(value: SidewalkAccountInfoWithFingerprint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fingerprint" in value:
         out["fingerprint"] = "*** Sensitive Data Redacted ***"

@@ -10,9 +10,9 @@ ContentResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentResolution) -> str:
+def _serialize_json(value: ContentResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContentResolution:
+def _deserialize_json(data: str) -> ContentResolution:
     return cast(ContentResolution, data)

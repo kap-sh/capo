@@ -14,7 +14,7 @@ class HorizontalPodAutoscalerControllerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HorizontalPodAutoscalerControllerConfigRequest) -> dict:
+def _serialize_json(value: HorizontalPodAutoscalerControllerConfigRequest) -> dict:
     out: dict = {}
     if "horizontal_pod_autoscaler_sync_period" in value:
         out["horizontalPodAutoscalerSyncPeriod"] = value[

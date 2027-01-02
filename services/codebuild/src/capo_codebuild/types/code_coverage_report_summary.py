@@ -29,7 +29,7 @@ class CodeCoverageReportSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CodeCoverageReportSummary:
+def _deserialize_aws_json_1_1(data: dict) -> CodeCoverageReportSummary:
     out: CodeCoverageReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("lineCoveragePercentage") is not None:
         out["line_coverage_percentage"] = float(data["lineCoveragePercentage"])
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeCoverageReportSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CodeCoverageReportSummary:
+def _deserialize_cbor(data: dict) -> CodeCoverageReportSummary:
     out: CodeCoverageReportSummary = {}  # type: ignore[typeddict-item]
     if data.get("lineCoveragePercentage") is not None:
         out["line_coverage_percentage"] = float(data["lineCoveragePercentage"])

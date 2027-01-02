@@ -20,7 +20,7 @@ class StagingSourceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StagingSourceServer:
+def _deserialize_json(data: dict) -> StagingSourceServer:
     out: StagingSourceServer = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:
         out["hostname"] = data["hostname"]
@@ -29,11 +29,11 @@ def deserialize_json(data: dict) -> StagingSourceServer:
     if data.get("tags") is not None:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_drs.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: StagingSourceServer) -> dict[str, Any]:
+def _redact_sensitive(value: StagingSourceServer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

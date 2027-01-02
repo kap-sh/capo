@@ -9,13 +9,13 @@ class ModelInferencePaymentConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModelInferencePaymentConfig) -> dict:
+def _serialize_json(value: ModelInferencePaymentConfig) -> dict:
     out: dict = {}
     out["isResponsible"] = value["is_responsible"]
     return out
 
 
-def deserialize_json(data: dict) -> ModelInferencePaymentConfig:
+def _deserialize_json(data: dict) -> ModelInferencePaymentConfig:
     out: ModelInferencePaymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("isResponsible") is not None:
         out["is_responsible"] = data["isResponsible"]

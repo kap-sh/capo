@@ -19,12 +19,12 @@ class WorkforceSignInConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkforceSignInConfig) -> dict:
+def _serialize_cbor(value: WorkforceSignInConfig) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_context.types.workforce_sign_in_status
 
-        out["status"] = capo_context.types.workforce_sign_in_status.serialize_cbor(
+        out["status"] = capo_context.types.workforce_sign_in_status._serialize_cbor(
             value["status"]
         )
     if "sign_in_url" in value:
@@ -32,12 +32,12 @@ def serialize_cbor(value: WorkforceSignInConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> WorkforceSignInConfig:
+def _deserialize_cbor(data: dict) -> WorkforceSignInConfig:
     out: WorkforceSignInConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_context.types.workforce_sign_in_status
 
-        out["status"] = capo_context.types.workforce_sign_in_status.deserialize_cbor(
+        out["status"] = capo_context.types.workforce_sign_in_status._deserialize_cbor(
             data["status"]
         )
     if data.get("signInUrl") is not None:

@@ -80,12 +80,12 @@ class ApiKey:
             import capo_grafana.types.create_workspace_api_key_response
 
             return (
-                capo_grafana.types.create_workspace_api_key_response.redact_sensitive(
+                capo_grafana.types.create_workspace_api_key_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWorkspaceApiKey", redact_output=_redact_output),
         )
@@ -141,7 +141,7 @@ class ApiKey:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceApiKey")
         )
         input_: capo_grafana.types.delete_workspace_api_key_request.DeleteWorkspaceApiKeyRequest = {
@@ -211,12 +211,12 @@ class AsyncApiKey:
             import capo_grafana.types.create_workspace_api_key_response
 
             return (
-                capo_grafana.types.create_workspace_api_key_response.redact_sensitive(
+                capo_grafana.types.create_workspace_api_key_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWorkspaceApiKey", redact_output=_redact_output),
         )
@@ -273,7 +273,7 @@ class AsyncApiKey:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkspaceApiKey")
         )
         input_: capo_grafana.types.delete_workspace_api_key_request.DeleteWorkspaceApiKeyRequest = {

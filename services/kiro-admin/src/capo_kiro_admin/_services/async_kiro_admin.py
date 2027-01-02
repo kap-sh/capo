@@ -208,7 +208,7 @@ class AsyncKiroAdminClient:
         self.profile_operations = AsyncProfileOperations(self)
         self.user_operations = AsyncUserOperations(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncKiroAdminClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -313,7 +313,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssignment")
         )
         input_: capo_kiro_admin.types.create_assignment_request.CreateAssignmentRequest = {}
@@ -404,7 +404,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssignment")
         )
         input_: capo_kiro_admin.types.delete_assignment_request.DeleteAssignmentRequest = {}
@@ -486,7 +486,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssignments")
         )
         input_: capo_kiro_admin.types.list_assignments_request.ListAssignmentsRequest = {
@@ -591,7 +591,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAssignment")
         )
         input_: capo_kiro_admin.types.update_assignment_request.UpdateAssignmentRequest = {
@@ -670,7 +670,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCreditPurchases")
         )
         input_: capo_kiro_admin.types.list_credit_purchases_request.ListCreditPurchasesRequest = {}
@@ -784,7 +784,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsageLimits")
         )
         input_: capo_kiro_admin.types.list_usage_limits_request.ListUsageLimitsRequest = {}
@@ -904,7 +904,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetUsageLimit")
         )
         input_: capo_kiro_admin.types.set_usage_limit_request.SetUsageLimitRequest = {
@@ -981,7 +981,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDescribeGroups")
         )
         input_: capo_kiro_admin.types.batch_describe_groups_request.BatchDescribeGroupsRequest = {
@@ -1056,7 +1056,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_kiro_admin.types.list_groups_request.ListGroupsRequest = {
@@ -1147,7 +1147,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPaymentModelEligibility")
         )
         input_: capo_kiro_admin.types.get_payment_model_eligibility_request.GetPaymentModelEligibilityRequest = {}
@@ -1235,9 +1235,11 @@ class AsyncKiroAdminClient:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.create_profile_request
 
-            return capo_kiro_admin.types.create_profile_request.redact_sensitive(input_)
+            return capo_kiro_admin.types.create_profile_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateProfile", redact_input=_redact_input),
         )
@@ -1318,7 +1320,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_kiro_admin.types.delete_profile_request.DeleteProfileRequest = {
@@ -1394,9 +1396,11 @@ class AsyncKiroAdminClient:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.list_profiles_response
 
-            return capo_kiro_admin.types.list_profiles_response.redact_sensitive(output)
+            return capo_kiro_admin.types.list_profiles_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListProfiles", redact_output=_redact_output),
         )
@@ -1593,7 +1597,7 @@ class AsyncKiroAdminClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_kiro_admin.types.update_profile_request.UpdateProfileRequest = {
@@ -1678,11 +1682,13 @@ class AsyncKiroAdminClient:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.batch_describe_users_response
 
-            return capo_kiro_admin.types.batch_describe_users_response.redact_sensitive(
-                output
+            return (
+                capo_kiro_admin.types.batch_describe_users_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDescribeUsers", redact_output=_redact_output),
         )
@@ -1763,9 +1769,9 @@ class AsyncKiroAdminClient:
         ) -> dict[str, Any]:
             import capo_kiro_admin.types.list_users_response
 
-            return capo_kiro_admin.types.list_users_response.redact_sensitive(output)
+            return capo_kiro_admin.types.list_users_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListUsers", redact_output=_redact_output),
         )

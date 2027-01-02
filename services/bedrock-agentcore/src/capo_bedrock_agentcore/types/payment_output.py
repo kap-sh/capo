@@ -34,12 +34,12 @@ PaymentOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentOutput:
+def _deserialize_json(data: dict) -> PaymentOutput:
     if data.get("cryptoX402") is not None:
         import capo_bedrock_agentcore.types.crypto_x402_payment_output
 
         return {
-            "cryptoX402": capo_bedrock_agentcore.types.crypto_x402_payment_output.deserialize_json(
+            "cryptoX402": capo_bedrock_agentcore.types.crypto_x402_payment_output._deserialize_json(
                 data["cryptoX402"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> PaymentOutput:
         import capo_bedrock_agentcore.types.mpp_payment_output
 
         return {
-            "mpp": capo_bedrock_agentcore.types.mpp_payment_output.deserialize_json(
+            "mpp": capo_bedrock_agentcore.types.mpp_payment_output._deserialize_json(
                 data["mpp"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> PaymentOutput:
         import capo_bedrock_agentcore.types.aws_billing_x402_payment_output
 
         return {
-            "awsBillingX402": capo_bedrock_agentcore.types.aws_billing_x402_payment_output.deserialize_json(
+            "awsBillingX402": capo_bedrock_agentcore.types.aws_billing_x402_payment_output._deserialize_json(
                 data["awsBillingX402"]
             )
         }
@@ -68,27 +68,27 @@ def deserialize_json(data: dict) -> PaymentOutput:
         raise DeserializationError("PaymentOutput: no recognized variant key")
 
 
-def redact_sensitive(value: PaymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: PaymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cryptoX402" in value:
         import capo_bedrock_agentcore.types.crypto_x402_payment_output
 
         out["cryptoX402"] = (
-            capo_bedrock_agentcore.types.crypto_x402_payment_output.redact_sensitive(
+            capo_bedrock_agentcore.types.crypto_x402_payment_output._redact_sensitive(
                 value["cryptoX402"]
             )
         )
     if "mpp" in value:
         import capo_bedrock_agentcore.types.mpp_payment_output
 
-        out["mpp"] = capo_bedrock_agentcore.types.mpp_payment_output.redact_sensitive(
+        out["mpp"] = capo_bedrock_agentcore.types.mpp_payment_output._redact_sensitive(
             value["mpp"]
         )
     if "awsBillingX402" in value:
         import capo_bedrock_agentcore.types.aws_billing_x402_payment_output
 
         out["awsBillingX402"] = (
-            capo_bedrock_agentcore.types.aws_billing_x402_payment_output.redact_sensitive(
+            capo_bedrock_agentcore.types.aws_billing_x402_payment_output._redact_sensitive(
                 value["awsBillingX402"]
             )
         )

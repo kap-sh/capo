@@ -18,7 +18,7 @@ class ServerlessV2ScalingConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServerlessV2ScalingConfigurationInfo:
+def _deserialize_query(el: Element) -> ServerlessV2ScalingConfigurationInfo:
     out: ServerlessV2ScalingConfigurationInfo = {}  # type: ignore[typeddict-item]
     child_min_capacity = el.find("MinCapacity")
     if child_min_capacity is not None:

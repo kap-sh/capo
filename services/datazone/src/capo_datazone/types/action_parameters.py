@@ -21,7 +21,7 @@ ActionParameters: TypeAlias = ActionParametersAwsConsoleLinkMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionParameters) -> dict:
+def _serialize_json(value: ActionParameters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ActionParameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ActionParameters) -> dict:
         import capo_datazone.types.aws_console_link_parameters
 
         return {
-            "awsConsoleLink": capo_datazone.types.aws_console_link_parameters.serialize_json(
+            "awsConsoleLink": capo_datazone.types.aws_console_link_parameters._serialize_json(
                 value["awsConsoleLink"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: ActionParameters) -> dict:
         raise SerializationError("ActionParameters: no variant present")
 
 
-def deserialize_json(data: dict) -> ActionParameters:
+def _deserialize_json(data: dict) -> ActionParameters:
     if data.get("awsConsoleLink") is not None:
         import capo_datazone.types.aws_console_link_parameters
 
         return {
-            "awsConsoleLink": capo_datazone.types.aws_console_link_parameters.deserialize_json(
+            "awsConsoleLink": capo_datazone.types.aws_console_link_parameters._deserialize_json(
                 data["awsConsoleLink"]
             )
         }

@@ -125,7 +125,7 @@ class Policy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePolicy")
         )
         input_: capo_network_security_manager.types.create_policy_input.CreatePolicyInput = {
@@ -196,7 +196,7 @@ class Policy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_network_security_manager.types.get_policy_input.GetPolicyInput = {
@@ -277,7 +277,7 @@ class Policy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePolicy")
         )
         input_: capo_network_security_manager.types.update_policy_input.UpdatePolicyInput = {
@@ -345,7 +345,7 @@ class Policy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_network_security_manager.types.delete_policy_input.DeletePolicyInput = {
@@ -409,7 +409,7 @@ class Policy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_network_security_manager.types.list_policies_input.ListPoliciesInput = {}
@@ -477,7 +477,7 @@ class Policy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePolicySnapshot")
         )
         input_: capo_network_security_manager.types.create_policy_snapshot_input.CreatePolicySnapshotInput = {
@@ -545,7 +545,7 @@ class Policy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPolicySnapshots")
         )
         input_: capo_network_security_manager.types.list_policy_snapshots_input.ListPolicySnapshotsInput = {
@@ -637,7 +637,7 @@ class AsyncPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePolicy")
         )
         input_: capo_network_security_manager.types.create_policy_input.CreatePolicyInput = {
@@ -709,7 +709,7 @@ class AsyncPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_network_security_manager.types.get_policy_input.GetPolicyInput = {
@@ -791,7 +791,7 @@ class AsyncPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePolicy")
         )
         input_: capo_network_security_manager.types.update_policy_input.UpdatePolicyInput = {
@@ -860,7 +860,7 @@ class AsyncPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_network_security_manager.types.delete_policy_input.DeletePolicyInput = {
@@ -925,7 +925,7 @@ class AsyncPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_network_security_manager.types.list_policies_input.ListPoliciesInput = {}
@@ -994,7 +994,7 @@ class AsyncPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePolicySnapshot")
         )
         input_: capo_network_security_manager.types.create_policy_snapshot_input.CreatePolicySnapshotInput = {
@@ -1063,7 +1063,7 @@ class AsyncPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPolicySnapshots")
         )
         input_: capo_network_security_manager.types.list_policy_snapshots_input.ListPolicySnapshotsInput = {

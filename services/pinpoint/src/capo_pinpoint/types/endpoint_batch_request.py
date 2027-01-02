@@ -16,12 +16,12 @@ class EndpointBatchRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointBatchRequest) -> dict:
+def _serialize_json(value: EndpointBatchRequest) -> dict:
     out: dict = {}
     if "item" in value:
         import capo_pinpoint.types.list_of_endpoint_batch_item
 
-        out["Item"] = capo_pinpoint.types.list_of_endpoint_batch_item.serialize_json(
+        out["Item"] = capo_pinpoint.types.list_of_endpoint_batch_item._serialize_json(
             value["item"]
         )
     return out

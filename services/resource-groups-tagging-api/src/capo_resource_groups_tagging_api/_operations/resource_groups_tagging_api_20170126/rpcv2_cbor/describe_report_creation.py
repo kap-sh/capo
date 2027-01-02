@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConstraintViolationException":
-            raise capo_resource_groups_tagging_api.errors.constraint_violation_exception.ConstraintViolationException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.constraint_violation_exception.ConstraintViolationException._from_cbor(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_resource_groups_tagging_api.errors.internal_service_exception.InternalServiceException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.internal_service_exception.InternalServiceException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_resource_groups_tagging_api.errors.invalid_parameter_exception.InvalidParameterException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.invalid_parameter_exception.InvalidParameterException._from_cbor(
                 data, message, response=response
             )
         case "ThrottledException":
-            raise capo_resource_groups_tagging_api.errors.throttled_exception.ThrottledException.from_cbor(
+            raise capo_resource_groups_tagging_api.errors.throttled_exception.ThrottledException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -55,7 +55,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups_tagging_api.types.describe_report_creation_output.DescribeReportCreationOutput:
-    out: capo_resource_groups_tagging_api.types.describe_report_creation_output.DescribeReportCreationOutput = capo_resource_groups_tagging_api.types.describe_report_creation_output.deserialize_cbor(
+    out: capo_resource_groups_tagging_api.types.describe_report_creation_output.DescribeReportCreationOutput = capo_resource_groups_tagging_api.types.describe_report_creation_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -64,7 +64,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resource_groups_tagging_api.types.describe_report_creation_output.DescribeReportCreationOutput:
-    out: capo_resource_groups_tagging_api.types.describe_report_creation_output.DescribeReportCreationOutput = capo_resource_groups_tagging_api.types.describe_report_creation_output.deserialize_cbor(
+    out: capo_resource_groups_tagging_api.types.describe_report_creation_output.DescribeReportCreationOutput = capo_resource_groups_tagging_api.types.describe_report_creation_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_resource_groups_tagging_api.types.describe_report_creation_input.serialize_cbor(
+        capo_resource_groups_tagging_api.types.describe_report_creation_input._serialize_cbor(
             input_
         )
     )

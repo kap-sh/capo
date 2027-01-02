@@ -17,30 +17,32 @@ class VpcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfiguration) -> dict:
+def _serialize_json(value: VpcConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.subnet_id_list
 
-    out["subnets"] = capo_bedrock_agentcore_control.types.subnet_id_list.serialize_json(
-        value["subnets"]
+    out["subnets"] = (
+        capo_bedrock_agentcore_control.types.subnet_id_list._serialize_json(
+            value["subnets"]
+        )
     )
     import capo_bedrock_agentcore_control.types.security_group_id_list
 
     out["securityGroups"] = (
-        capo_bedrock_agentcore_control.types.security_group_id_list.serialize_json(
+        capo_bedrock_agentcore_control.types.security_group_id_list._serialize_json(
             value["security_groups"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VpcConfiguration:
+def _deserialize_json(data: dict) -> VpcConfiguration:
     out: VpcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("subnets") is not None:
         import capo_bedrock_agentcore_control.types.subnet_id_list
 
         out["subnets"] = (
-            capo_bedrock_agentcore_control.types.subnet_id_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.subnet_id_list._deserialize_json(
                 data["subnets"]
             )
         )
@@ -50,7 +52,7 @@ def deserialize_json(data: dict) -> VpcConfiguration:
         import capo_bedrock_agentcore_control.types.security_group_id_list
 
         out["security_groups"] = (
-            capo_bedrock_agentcore_control.types.security_group_id_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.security_group_id_list._deserialize_json(
                 data["securityGroups"]
             )
         )

@@ -16,12 +16,12 @@ class KeyValueStoreAssociation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: KeyValueStoreAssociation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: KeyValueStoreAssociation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "KeyValueStoreARN").text = str(value["key_value_store_arn"])
 
 
-def deserialize_xml(el: Element) -> KeyValueStoreAssociation:
+def _deserialize_xml(el: Element) -> KeyValueStoreAssociation:
     out: KeyValueStoreAssociation = {}  # type: ignore[typeddict-item]
     child_key_value_store_arn = el.find("KeyValueStoreARN")
     if child_key_value_store_arn is not None:

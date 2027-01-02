@@ -24,12 +24,12 @@ class MessageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageOutput:
+def _deserialize_json(data: dict) -> MessageOutput:
     out: MessageOutput = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         import capo_qconnect.types.message_data
 
-        out["value"] = capo_qconnect.types.message_data.deserialize_json(data["value"])
+        out["value"] = capo_qconnect.types.message_data._deserialize_json(data["value"])
     else:
         out["value"] = {"$unknown": {"name": ""}}
     if data.get("messageId") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> MessageOutput:
     if data.get("timestamp") is not None:
         import capo_qconnect.types._prelude.timestamp
 
-        out["timestamp"] = capo_qconnect.types._prelude.timestamp.deserialize_json(
+        out["timestamp"] = capo_qconnect.types._prelude.timestamp._deserialize_json(
             data["timestamp"]
         )
     else:
@@ -53,10 +53,12 @@ def deserialize_json(data: dict) -> MessageOutput:
     return out
 
 
-def redact_sensitive(value: MessageOutput) -> dict[str, Any]:
+def _redact_sensitive(value: MessageOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_qconnect.types.message_data
 
-        out["value"] = capo_qconnect.types.message_data.redact_sensitive(value["value"])
+        out["value"] = capo_qconnect.types.message_data._redact_sensitive(
+            value["value"]
+        )
     return out

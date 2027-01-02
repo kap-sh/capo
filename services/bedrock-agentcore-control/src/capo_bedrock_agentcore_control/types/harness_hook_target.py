@@ -41,7 +41,7 @@ HarnessHookTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessHookTarget) -> dict:
+def _serialize_json(value: HarnessHookTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"HarnessHookTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -50,7 +50,7 @@ def serialize_json(value: HarnessHookTarget) -> dict:
         import capo_bedrock_agentcore_control.types.harness_hook_lambda_target
 
         return {
-            "lambda": capo_bedrock_agentcore_control.types.harness_hook_lambda_target.serialize_json(
+            "lambda": capo_bedrock_agentcore_control.types.harness_hook_lambda_target._serialize_json(
                 value["lambda"]
             )
         }
@@ -58,7 +58,7 @@ def serialize_json(value: HarnessHookTarget) -> dict:
         import capo_bedrock_agentcore_control.types.harness_hook_sns_target
 
         return {
-            "sns": capo_bedrock_agentcore_control.types.harness_hook_sns_target.serialize_json(
+            "sns": capo_bedrock_agentcore_control.types.harness_hook_sns_target._serialize_json(
                 value["sns"]
             )
         }
@@ -66,7 +66,7 @@ def serialize_json(value: HarnessHookTarget) -> dict:
         import capo_bedrock_agentcore_control.types.harness_hook_event_bridge_target
 
         return {
-            "eventBridge": capo_bedrock_agentcore_control.types.harness_hook_event_bridge_target.serialize_json(
+            "eventBridge": capo_bedrock_agentcore_control.types.harness_hook_event_bridge_target._serialize_json(
                 value["eventBridge"]
             )
         }
@@ -74,12 +74,12 @@ def serialize_json(value: HarnessHookTarget) -> dict:
         raise SerializationError("HarnessHookTarget: no variant present")
 
 
-def deserialize_json(data: dict) -> HarnessHookTarget:
+def _deserialize_json(data: dict) -> HarnessHookTarget:
     if data.get("lambda") is not None:
         import capo_bedrock_agentcore_control.types.harness_hook_lambda_target
 
         return {
-            "lambda": capo_bedrock_agentcore_control.types.harness_hook_lambda_target.deserialize_json(
+            "lambda": capo_bedrock_agentcore_control.types.harness_hook_lambda_target._deserialize_json(
                 data["lambda"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> HarnessHookTarget:
         import capo_bedrock_agentcore_control.types.harness_hook_sns_target
 
         return {
-            "sns": capo_bedrock_agentcore_control.types.harness_hook_sns_target.deserialize_json(
+            "sns": capo_bedrock_agentcore_control.types.harness_hook_sns_target._deserialize_json(
                 data["sns"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> HarnessHookTarget:
         import capo_bedrock_agentcore_control.types.harness_hook_event_bridge_target
 
         return {
-            "eventBridge": capo_bedrock_agentcore_control.types.harness_hook_event_bridge_target.deserialize_json(
+            "eventBridge": capo_bedrock_agentcore_control.types.harness_hook_event_bridge_target._deserialize_json(
                 data["eventBridge"]
             )
         }

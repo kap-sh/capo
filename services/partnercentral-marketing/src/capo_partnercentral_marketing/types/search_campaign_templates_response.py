@@ -19,7 +19,7 @@ class SearchCampaignTemplatesResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchCampaignTemplatesResponse:
+def _deserialize_cbor(data: dict) -> SearchCampaignTemplatesResponse:
     out: SearchCampaignTemplatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TotalResults") is not None:
         out["total_results"] = data["TotalResults"]
@@ -29,7 +29,7 @@ def deserialize_cbor(data: dict) -> SearchCampaignTemplatesResponse:
         import capo_partnercentral_marketing.types.campaign_template_summary_list
 
         out["campaign_templates"] = (
-            capo_partnercentral_marketing.types.campaign_template_summary_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_template_summary_list._deserialize_cbor(
                 data["CampaignTemplates"]
             )
         )

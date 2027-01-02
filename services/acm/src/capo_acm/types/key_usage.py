@@ -14,12 +14,12 @@ class KeyUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> KeyUsage:
+def _deserialize_aws_json_1_1(data: dict) -> KeyUsage:
     out: KeyUsage = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_acm.types.key_usage_name
 
-        out["name"] = capo_acm.types.key_usage_name.deserialize_aws_json_1_1(
+        out["name"] = capo_acm.types.key_usage_name._deserialize_aws_json_1_1(
             data["Name"]
         )
     return out

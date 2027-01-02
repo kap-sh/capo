@@ -20,7 +20,7 @@ class CreateProfileShareInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProfileShareInput) -> dict:
+def _serialize_json(value: CreateProfileShareInput) -> dict:
     out: dict = {}
     if "shared_with" in value:
         out["SharedWith"] = value["shared_with"]

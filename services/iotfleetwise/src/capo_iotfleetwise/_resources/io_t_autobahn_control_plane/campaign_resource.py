@@ -150,11 +150,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.create_campaign_request
 
-            return capo_iotfleetwise.types.create_campaign_request.redact_sensitive(
+            return capo_iotfleetwise.types.create_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -242,11 +242,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.get_campaign_response
 
-            return capo_iotfleetwise.types.get_campaign_response.redact_sensitive(
+            return capo_iotfleetwise.types.get_campaign_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCampaign", redact_output=_redact_output),
         )
@@ -310,11 +310,11 @@ class CampaignResource:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.update_campaign_request
 
-            return capo_iotfleetwise.types.update_campaign_request.redact_sensitive(
+            return capo_iotfleetwise.types.update_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaign", redact_input=_redact_input),
         )
@@ -369,7 +369,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_iotfleetwise.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -425,7 +425,7 @@ class CampaignResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_iotfleetwise.types.list_campaigns_request.ListCampaignsRequest = {}
@@ -543,11 +543,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.create_campaign_request
 
-            return capo_iotfleetwise.types.create_campaign_request.redact_sensitive(
+            return capo_iotfleetwise.types.create_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateCampaign", redact_input=_redact_input),
         )
@@ -636,11 +636,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.get_campaign_response
 
-            return capo_iotfleetwise.types.get_campaign_response.redact_sensitive(
+            return capo_iotfleetwise.types.get_campaign_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCampaign", redact_output=_redact_output),
         )
@@ -705,11 +705,11 @@ class AsyncCampaignResource:
         ) -> dict[str, Any]:
             import capo_iotfleetwise.types.update_campaign_request
 
-            return capo_iotfleetwise.types.update_campaign_request.redact_sensitive(
+            return capo_iotfleetwise.types.update_campaign_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateCampaign", redact_input=_redact_input),
         )
@@ -765,7 +765,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCampaign")
         )
         input_: capo_iotfleetwise.types.delete_campaign_request.DeleteCampaignRequest = {
@@ -822,7 +822,7 @@ class AsyncCampaignResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCampaigns")
         )
         input_: capo_iotfleetwise.types.list_campaigns_request.ListCampaignsRequest = {}

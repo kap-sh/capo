@@ -9,9 +9,9 @@ PathFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PathFormat) -> str:
+def _serialize_json(value: PathFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PathFormat:
+def _deserialize_json(data: str) -> PathFormat:
     return cast(PathFormat, data)

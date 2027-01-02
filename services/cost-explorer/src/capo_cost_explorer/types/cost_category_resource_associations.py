@@ -11,7 +11,7 @@ CostCategoryResourceAssociations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CostCategoryResourceAssociations:
+def _deserialize_aws_json_1_1(data: list) -> CostCategoryResourceAssociations:
     import capo_cost_explorer.types.cost_category_resource_association
 
     out: CostCategoryResourceAssociations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CostCategoryResourceAssociations:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.cost_category_resource_association.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_resource_association._deserialize_aws_json_1_1(
                 item
             )
         )

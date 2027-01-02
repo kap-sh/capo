@@ -17,14 +17,14 @@ class GuardrailPiiEntityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailPiiEntityConfig) -> dict:
+def _serialize_json(value: GuardrailPiiEntityConfig) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["action"] = value["action"]
     return out
 
 
-def deserialize_json(data: dict) -> GuardrailPiiEntityConfig:
+def _deserialize_json(data: dict) -> GuardrailPiiEntityConfig:
     out: GuardrailPiiEntityConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GuardrailPiiEntityConfig:
     return out
 
 
-def redact_sensitive(value: GuardrailPiiEntityConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailPiiEntityConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "type" in value:
         out["type"] = "*** Sensitive Data Redacted ***"

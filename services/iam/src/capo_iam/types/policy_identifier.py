@@ -38,7 +38,7 @@ PolicyIdentifier: TypeAlias = (
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PolicyIdentifier, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -48,7 +48,7 @@ def serialize_query(
     elif "PolicyType" in value:
         import capo_iam.types.policy_identifier_policy_type
 
-        capo_iam.types.policy_identifier_policy_type.serialize_query(
+        capo_iam.types.policy_identifier_policy_type._serialize_query(
             value["PolicyType"], pairs, f"{prefix}.PolicyType"
         )
     elif "PolicyArn" in value:
@@ -56,7 +56,7 @@ def serialize_query(
     elif "InlinePolicyIdentifier" in value:
         import capo_iam.types.inline_policy_identifier_type
 
-        capo_iam.types.inline_policy_identifier_type.serialize_query(
+        capo_iam.types.inline_policy_identifier_type._serialize_query(
             value["InlinePolicyIdentifier"], pairs, f"{prefix}.InlinePolicyIdentifier"
         )
     else:

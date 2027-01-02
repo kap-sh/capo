@@ -16,14 +16,14 @@ class GetChallengePasswordResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChallengePasswordResponse:
+def _deserialize_json(data: dict) -> GetChallengePasswordResponse:
     out: GetChallengePasswordResponse = {}  # type: ignore[typeddict-item]
     if data.get("Password") is not None:
         out["password"] = data["Password"]
     return out
 
 
-def redact_sensitive(value: GetChallengePasswordResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetChallengePasswordResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

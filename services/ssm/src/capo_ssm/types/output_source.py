@@ -19,7 +19,7 @@ class OutputSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OutputSource:
+def _deserialize_aws_json_1_1(data: dict) -> OutputSource:
     out: OutputSource = {}  # type: ignore[typeddict-item]
     if data.get("OutputSourceId") is not None:
         out["output_source_id"] = data["OutputSourceId"]

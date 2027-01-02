@@ -49,67 +49,67 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ACLNotFoundFault":
-            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClusterNotFoundFault":
-            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClusterQuotaForCustomerExceededFault":
-            raise capo_memorydb.errors.cluster_quota_for_customer_exceeded_fault.ClusterQuotaForCustomerExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.cluster_quota_for_customer_exceeded_fault.ClusterQuotaForCustomerExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidACLStateFault":
-            raise capo_memorydb.errors.invalid_acl_state_fault.InvalidACLStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_acl_state_fault.InvalidACLStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidClusterStateFault":
-            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidKMSKeyFault":
-            raise capo_memorydb.errors.invalid_kms_key_fault.InvalidKMSKeyFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_kms_key_fault.InvalidKMSKeyFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNodeStateFault":
-            raise capo_memorydb.errors.invalid_node_state_fault.InvalidNodeStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_node_state_fault.InvalidNodeStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidVPCNetworkStateFault":
-            raise capo_memorydb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.invalid_vpc_network_state_fault.InvalidVPCNetworkStateFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NodeQuotaForClusterExceededFault":
-            raise capo_memorydb.errors.node_quota_for_cluster_exceeded_fault.NodeQuotaForClusterExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.node_quota_for_cluster_exceeded_fault.NodeQuotaForClusterExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NodeQuotaForCustomerExceededFault":
-            raise capo_memorydb.errors.node_quota_for_customer_exceeded_fault.NodeQuotaForCustomerExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.node_quota_for_customer_exceeded_fault.NodeQuotaForCustomerExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoOperationFault":
-            raise capo_memorydb.errors.no_operation_fault.NoOperationFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.no_operation_fault.NoOperationFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ShardsPerClusterQuotaExceededFault":
-            raise capo_memorydb.errors.shards_per_cluster_quota_exceeded_fault.ShardsPerClusterQuotaExceededFault.from_aws_json_1_1(
+            raise capo_memorydb.errors.shards_per_cluster_quota_exceeded_fault.ShardsPerClusterQuotaExceededFault._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -120,7 +120,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.update_cluster_response.UpdateClusterResponse:
     out: capo_memorydb.types.update_cluster_response.UpdateClusterResponse = (
-        capo_memorydb.types.update_cluster_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.update_cluster_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -131,7 +131,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.update_cluster_response.UpdateClusterResponse:
     out: capo_memorydb.types.update_cluster_response.UpdateClusterResponse = (
-        capo_memorydb.types.update_cluster_response.deserialize_aws_json_1_1(
+        capo_memorydb.types.update_cluster_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -183,7 +183,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonMemoryDB.UpdateCluster"
     body: bytes | None = json.dumps(
-        capo_memorydb.types.update_cluster_request.serialize_aws_json_1_1(input_),
+        capo_memorydb.types.update_cluster_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

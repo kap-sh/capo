@@ -11,22 +11,22 @@ ClientDeviceTypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClientDeviceTypeList) -> list:
+def _serialize_aws_json_1_1(value: ClientDeviceTypeList) -> list:
     import capo_workspaces.types.client_device_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.client_device_type.serialize_aws_json_1_1(item)
+            capo_workspaces.types.client_device_type._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ClientDeviceTypeList) -> list:
+def _serialize_cbor(value: ClientDeviceTypeList) -> list:
     import capo_workspaces.types.client_device_type
 
     out: list = []
     for item in value:
-        out.append(capo_workspaces.types.client_device_type.serialize_cbor(item))
+        out.append(capo_workspaces.types.client_device_type._serialize_cbor(item))
     return out

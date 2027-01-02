@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_cloudcontrol.errors.concurrent_modification_exception.ConcurrentModificationException.from_aws_json_1_0(
+            raise capo_cloudcontrol.errors.concurrent_modification_exception.ConcurrentModificationException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "RequestTokenNotFoundException":
-            raise capo_cloudcontrol.errors.request_token_not_found_exception.RequestTokenNotFoundException.from_aws_json_1_0(
+            raise capo_cloudcontrol.errors.request_token_not_found_exception.RequestTokenNotFoundException._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudcontrol.types.cancel_resource_request_output.CancelResourceRequestOutput:
-    out: capo_cloudcontrol.types.cancel_resource_request_output.CancelResourceRequestOutput = capo_cloudcontrol.types.cancel_resource_request_output.deserialize_aws_json_1_0(
+    out: capo_cloudcontrol.types.cancel_resource_request_output.CancelResourceRequestOutput = capo_cloudcontrol.types.cancel_resource_request_output._deserialize_aws_json_1_0(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -54,7 +54,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudcontrol.types.cancel_resource_request_output.CancelResourceRequestOutput:
-    out: capo_cloudcontrol.types.cancel_resource_request_output.CancelResourceRequestOutput = capo_cloudcontrol.types.cancel_resource_request_output.deserialize_aws_json_1_0(
+    out: capo_cloudcontrol.types.cancel_resource_request_output.CancelResourceRequestOutput = capo_cloudcontrol.types.cancel_resource_request_output._deserialize_aws_json_1_0(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -105,7 +105,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudApiService.CancelResourceRequest"
     body: bytes | None = json.dumps(
-        capo_cloudcontrol.types.cancel_resource_request_input.serialize_aws_json_1_0(
+        capo_cloudcontrol.types.cancel_resource_request_input._serialize_aws_json_1_0(
             input_
         ),
         allow_nan=False,

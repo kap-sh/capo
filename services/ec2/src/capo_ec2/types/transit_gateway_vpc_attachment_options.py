@@ -29,13 +29,13 @@ class TransitGatewayVpcAttachmentOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayVpcAttachmentOptions:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayVpcAttachmentOptions:
     out: TransitGatewayVpcAttachmentOptions = {}  # type: ignore[typeddict-item]
     child_dns_support = el.find("dnsSupport")
     if child_dns_support is not None:
         import capo_ec2.types.dns_support_value
 
-        out["dns_support"] = capo_ec2.types.dns_support_value.deserialize_ec2_query(
+        out["dns_support"] = capo_ec2.types.dns_support_value._deserialize_ec2_query(
             child_dns_support
         )
     child_security_group_referencing_support = el.find(
@@ -45,7 +45,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayVpcAttachmentOptions:
         import capo_ec2.types.security_group_referencing_support_value
 
         out["security_group_referencing_support"] = (
-            capo_ec2.types.security_group_referencing_support_value.deserialize_ec2_query(
+            capo_ec2.types.security_group_referencing_support_value._deserialize_ec2_query(
                 child_security_group_referencing_support
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayVpcAttachmentOptions:
     if child_ipv6_support is not None:
         import capo_ec2.types.ipv6_support_value
 
-        out["ipv6_support"] = capo_ec2.types.ipv6_support_value.deserialize_ec2_query(
+        out["ipv6_support"] = capo_ec2.types.ipv6_support_value._deserialize_ec2_query(
             child_ipv6_support
         )
     child_appliance_mode_support = el.find("applianceModeSupport")
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayVpcAttachmentOptions:
         import capo_ec2.types.appliance_mode_support_value
 
         out["appliance_mode_support"] = (
-            capo_ec2.types.appliance_mode_support_value.deserialize_ec2_query(
+            capo_ec2.types.appliance_mode_support_value._deserialize_ec2_query(
                 child_appliance_mode_support
             )
         )

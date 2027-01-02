@@ -14,7 +14,7 @@ class UpdateRecommenderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRecommenderResponse:
+def _deserialize_json(data: dict) -> UpdateRecommenderResponse:
     out: UpdateRecommenderResponse = {}  # type: ignore[typeddict-item]
     if data.get("RecommenderName") is not None:
         out["recommender_name"] = data["RecommenderName"]

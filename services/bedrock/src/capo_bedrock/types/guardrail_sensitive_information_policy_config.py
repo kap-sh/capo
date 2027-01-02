@@ -21,13 +21,13 @@ class GuardrailSensitiveInformationPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailSensitiveInformationPolicyConfig) -> dict:
+def _serialize_json(value: GuardrailSensitiveInformationPolicyConfig) -> dict:
     out: dict = {}
     if "pii_entities_config" in value:
         import capo_bedrock.types.guardrail_pii_entities_config
 
         out["piiEntitiesConfig"] = (
-            capo_bedrock.types.guardrail_pii_entities_config.serialize_json(
+            capo_bedrock.types.guardrail_pii_entities_config._serialize_json(
                 value["pii_entities_config"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: GuardrailSensitiveInformationPolicyConfig) -> dict:
         import capo_bedrock.types.guardrail_regexes_config
 
         out["regexesConfig"] = (
-            capo_bedrock.types.guardrail_regexes_config.serialize_json(
+            capo_bedrock.types.guardrail_regexes_config._serialize_json(
                 value["regexes_config"]
             )
         )

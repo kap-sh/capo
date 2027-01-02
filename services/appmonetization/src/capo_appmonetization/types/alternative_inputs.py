@@ -26,40 +26,40 @@ class AlternativeInputs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternativeInputs) -> dict:
+def _serialize_json(value: AlternativeInputs) -> dict:
     out: dict = {}
     if "comparables_opt_in" in value:
         import capo_appmonetization.types.comparables_opt_in
 
         out["comparablesOptIn"] = (
-            capo_appmonetization.types.comparables_opt_in.serialize_json(
+            capo_appmonetization.types.comparables_opt_in._serialize_json(
                 value["comparables_opt_in"]
             )
         )
     if "comparables" in value:
         import capo_appmonetization.types.comparable_list
 
-        out["comparables"] = capo_appmonetization.types.comparable_list.serialize_json(
+        out["comparables"] = capo_appmonetization.types.comparable_list._serialize_json(
             value["comparables"]
         )
     if "outside_options" in value:
         import capo_appmonetization.types.outside_option_list
 
         out["outsideOptions"] = (
-            capo_appmonetization.types.outside_option_list.serialize_json(
+            capo_appmonetization.types.outside_option_list._serialize_json(
                 value["outside_options"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AlternativeInputs) -> dict[str, Any]:
+def _redact_sensitive(value: AlternativeInputs) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comparables" in value:
         import capo_appmonetization.types.comparable_list
 
         out["comparables"] = (
-            capo_appmonetization.types.comparable_list.redact_sensitive(
+            capo_appmonetization.types.comparable_list._redact_sensitive(
                 value["comparables"]
             )
         )
@@ -67,7 +67,7 @@ def redact_sensitive(value: AlternativeInputs) -> dict[str, Any]:
         import capo_appmonetization.types.outside_option_list
 
         out["outside_options"] = (
-            capo_appmonetization.types.outside_option_list.redact_sensitive(
+            capo_appmonetization.types.outside_option_list._redact_sensitive(
                 value["outside_options"]
             )
         )

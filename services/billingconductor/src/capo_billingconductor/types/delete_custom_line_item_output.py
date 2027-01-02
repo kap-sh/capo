@@ -16,7 +16,7 @@ class DeleteCustomLineItemOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCustomLineItemOutput:
+def _deserialize_json(data: dict) -> DeleteCustomLineItemOutput:
     out: DeleteCustomLineItemOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

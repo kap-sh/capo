@@ -35,26 +35,26 @@ class CreateProtectionGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProtectionGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProtectionGroupRequest) -> dict:
     out: dict = {}
     out["ProtectionGroupId"] = value["protection_group_id"]
     import capo_shield.types.protection_group_aggregation
 
     out["Aggregation"] = (
-        capo_shield.types.protection_group_aggregation.serialize_aws_json_1_1(
+        capo_shield.types.protection_group_aggregation._serialize_aws_json_1_1(
             value["aggregation"]
         )
     )
     import capo_shield.types.protection_group_pattern
 
-    out["Pattern"] = capo_shield.types.protection_group_pattern.serialize_aws_json_1_1(
+    out["Pattern"] = capo_shield.types.protection_group_pattern._serialize_aws_json_1_1(
         value["pattern"]
     )
     if "resource_type" in value:
         import capo_shield.types.protected_resource_type
 
         out["ResourceType"] = (
-            capo_shield.types.protected_resource_type.serialize_aws_json_1_1(
+            capo_shield.types.protected_resource_type._serialize_aws_json_1_1(
                 value["resource_type"]
             )
         )
@@ -62,45 +62,45 @@ def serialize_aws_json_1_1(value: CreateProtectionGroupRequest) -> dict:
         import capo_shield.types.protection_group_members
 
         out["Members"] = (
-            capo_shield.types.protection_group_members.serialize_aws_json_1_1(
+            capo_shield.types.protection_group_members._serialize_aws_json_1_1(
                 value["members"]
             )
         )
     if "tags" in value:
         import capo_shield.types.tag_list
 
-        out["Tags"] = capo_shield.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_shield.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateProtectionGroupRequest) -> dict:
+def _serialize_cbor(value: CreateProtectionGroupRequest) -> dict:
     out: dict = {}
     out["ProtectionGroupId"] = value["protection_group_id"]
     import capo_shield.types.protection_group_aggregation
 
-    out["Aggregation"] = capo_shield.types.protection_group_aggregation.serialize_cbor(
+    out["Aggregation"] = capo_shield.types.protection_group_aggregation._serialize_cbor(
         value["aggregation"]
     )
     import capo_shield.types.protection_group_pattern
 
-    out["Pattern"] = capo_shield.types.protection_group_pattern.serialize_cbor(
+    out["Pattern"] = capo_shield.types.protection_group_pattern._serialize_cbor(
         value["pattern"]
     )
     if "resource_type" in value:
         import capo_shield.types.protected_resource_type
 
-        out["ResourceType"] = capo_shield.types.protected_resource_type.serialize_cbor(
+        out["ResourceType"] = capo_shield.types.protected_resource_type._serialize_cbor(
             value["resource_type"]
         )
     if "members" in value:
         import capo_shield.types.protection_group_members
 
-        out["Members"] = capo_shield.types.protection_group_members.serialize_cbor(
+        out["Members"] = capo_shield.types.protection_group_members._serialize_cbor(
             value["members"]
         )
     if "tags" in value:
         import capo_shield.types.tag_list
 
-        out["Tags"] = capo_shield.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_shield.types.tag_list._serialize_cbor(value["tags"])
     return out

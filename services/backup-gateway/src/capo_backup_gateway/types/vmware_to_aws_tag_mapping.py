@@ -23,7 +23,7 @@ class VmwareToAwsTagMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VmwareToAwsTagMapping) -> dict:
+def _serialize_aws_json_1_0(value: VmwareToAwsTagMapping) -> dict:
     out: dict = {}
     out["VmwareCategory"] = value["vmware_category"]
     out["VmwareTagName"] = value["vmware_tag_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: VmwareToAwsTagMapping) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> VmwareToAwsTagMapping:
+def _deserialize_aws_json_1_0(data: dict) -> VmwareToAwsTagMapping:
     out: VmwareToAwsTagMapping = {}  # type: ignore[typeddict-item]
     if data.get("VmwareCategory") is not None:
         out["vmware_category"] = data["VmwareCategory"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> VmwareToAwsTagMapping:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VmwareToAwsTagMapping) -> dict:
+def _serialize_cbor(value: VmwareToAwsTagMapping) -> dict:
     out: dict = {}
     out["VmwareCategory"] = value["vmware_category"]
     out["VmwareTagName"] = value["vmware_tag_name"]
@@ -63,7 +63,7 @@ def serialize_cbor(value: VmwareToAwsTagMapping) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> VmwareToAwsTagMapping:
+def _deserialize_cbor(data: dict) -> VmwareToAwsTagMapping:
     out: VmwareToAwsTagMapping = {}  # type: ignore[typeddict-item]
     if data.get("VmwareCategory") is not None:
         out["vmware_category"] = data["VmwareCategory"]

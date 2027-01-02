@@ -11,7 +11,7 @@ class RangeConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RangeConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> RangeConstraint:
     out: RangeConstraint = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = float(data["min"])

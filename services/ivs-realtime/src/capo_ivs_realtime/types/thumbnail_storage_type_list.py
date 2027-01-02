@@ -11,16 +11,16 @@ ThumbnailStorageTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThumbnailStorageTypeList) -> list:
+def _serialize_json(value: ThumbnailStorageTypeList) -> list:
     import capo_ivs_realtime.types.thumbnail_storage_type
 
     out: list = []
     for item in value:
-        out.append(capo_ivs_realtime.types.thumbnail_storage_type.serialize_json(item))
+        out.append(capo_ivs_realtime.types.thumbnail_storage_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ThumbnailStorageTypeList:
+def _deserialize_json(data: list) -> ThumbnailStorageTypeList:
     import capo_ivs_realtime.types.thumbnail_storage_type
 
     out: ThumbnailStorageTypeList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> ThumbnailStorageTypeList:
         if item is None:
             continue
         out.append(
-            capo_ivs_realtime.types.thumbnail_storage_type.deserialize_json(item)
+            capo_ivs_realtime.types.thumbnail_storage_type._deserialize_json(item)
         )
     return out

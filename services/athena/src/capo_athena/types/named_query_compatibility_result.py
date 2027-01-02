@@ -30,7 +30,7 @@ class NamedQueryCompatibilityResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NamedQueryCompatibilityResult:
+def _deserialize_json(data: dict) -> NamedQueryCompatibilityResult:
     out: NamedQueryCompatibilityResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -39,14 +39,16 @@ def deserialize_json(data: dict) -> NamedQueryCompatibilityResult:
     if data.get("Status") is not None:
         import capo_athena.types.compatibility_status
 
-        out["status"] = capo_athena.types.compatibility_status.deserialize_json(
+        out["status"] = capo_athena.types.compatibility_status._deserialize_json(
             data["Status"]
         )
     if data.get("Confidence") is not None:
         import capo_athena.types.compatibility_confidence
 
-        out["confidence"] = capo_athena.types.compatibility_confidence.deserialize_json(
-            data["Confidence"]
+        out["confidence"] = (
+            capo_athena.types.compatibility_confidence._deserialize_json(
+                data["Confidence"]
+            )
         )
     if data.get("ResultSummary") is not None:
         out["result_summary"] = data["ResultSummary"]

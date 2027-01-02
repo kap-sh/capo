@@ -54,7 +54,7 @@ class QuipConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
     out: dict = {}
     out["Domain"] = value["domain"]
     out["SecretArn"] = value["secret_arn"]
@@ -64,14 +64,14 @@ def serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
     if "folder_ids" in value:
         import capo_kendra.types.folder_id_list
 
-        out["FolderIds"] = capo_kendra.types.folder_id_list.serialize_aws_json_1_1(
+        out["FolderIds"] = capo_kendra.types.folder_id_list._serialize_aws_json_1_1(
             value["folder_ids"]
         )
     if "thread_field_mappings" in value:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["ThreadFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["thread_field_mappings"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["MessageFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["message_field_mappings"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["AttachmentFieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["attachment_field_mappings"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -111,14 +111,14 @@ def serialize_aws_json_1_1(value: QuipConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
     out: QuipConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]
@@ -143,14 +143,14 @@ def deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
     if data.get("FolderIds") is not None:
         import capo_kendra.types.folder_id_list
 
-        out["folder_ids"] = capo_kendra.types.folder_id_list.deserialize_aws_json_1_1(
+        out["folder_ids"] = capo_kendra.types.folder_id_list._deserialize_aws_json_1_1(
             data["FolderIds"]
         )
     if data.get("ThreadFieldMappings") is not None:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["thread_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["ThreadFieldMappings"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["message_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["MessageFieldMappings"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["attachment_field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["AttachmentFieldMappings"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_aws_json_1_1(data: dict) -> QuipConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )

@@ -35,27 +35,27 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DuplicateUserNameFault":
-            raise capo_memorydb.errors.duplicate_user_name_fault.DuplicateUserNameFault.from_cbor(
+            raise capo_memorydb.errors.duplicate_user_name_fault.DuplicateUserNameFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterCombinationException":
-            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_memorydb.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "TagQuotaPerResourceExceeded":
-            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded.from_cbor(
+            raise capo_memorydb.errors.tag_quota_per_resource_exceeded.TagQuotaPerResourceExceeded._from_cbor(
                 data, message, response=response
             )
         case "UserAlreadyExistsFault":
-            raise capo_memorydb.errors.user_already_exists_fault.UserAlreadyExistsFault.from_cbor(
+            raise capo_memorydb.errors.user_already_exists_fault.UserAlreadyExistsFault._from_cbor(
                 data, message, response=response
             )
         case "UserQuotaExceededFault":
-            raise capo_memorydb.errors.user_quota_exceeded_fault.UserQuotaExceededFault.from_cbor(
+            raise capo_memorydb.errors.user_quota_exceeded_fault.UserQuotaExceededFault._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -66,7 +66,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_user_response.CreateUserResponse:
     out: capo_memorydb.types.create_user_response.CreateUserResponse = (
-        capo_memorydb.types.create_user_response.deserialize_cbor(
+        capo_memorydb.types.create_user_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -77,7 +77,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.create_user_response.CreateUserResponse:
     out: capo_memorydb.types.create_user_response.CreateUserResponse = (
-        capo_memorydb.types.create_user_response.deserialize_cbor(
+        capo_memorydb.types.create_user_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -130,7 +130,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.create_user_request.serialize_cbor(input_)
+        capo_memorydb.types.create_user_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

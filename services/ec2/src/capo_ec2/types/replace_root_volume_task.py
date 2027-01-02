@@ -42,7 +42,7 @@ class ReplaceRootVolumeTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReplaceRootVolumeTask:
+def _deserialize_ec2_query(el: Element) -> ReplaceRootVolumeTask:
     out: ReplaceRootVolumeTask = {}  # type: ignore[typeddict-item]
     child_replace_root_volume_task_id = el.find("replaceRootVolumeTaskId")
     if child_replace_root_volume_task_id is not None:
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> ReplaceRootVolumeTask:
         import capo_ec2.types.replace_root_volume_task_state
 
         out["task_state"] = (
-            capo_ec2.types.replace_root_volume_task_state.deserialize_ec2_query(
+            capo_ec2.types.replace_root_volume_task_state._deserialize_ec2_query(
                 child_task_state
             )
         )
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> ReplaceRootVolumeTask:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_image_id = el.find("imageId")
     if child_image_id is not None:
         out["image_id"] = str(child_image_id.text or "")

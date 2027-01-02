@@ -33,7 +33,7 @@ class CreateScheduledActionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateScheduledActionMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -44,7 +44,7 @@ def serialize_query(
     if "target_action" in value:
         import capo_redshift.types.scheduled_action_type
 
-        capo_redshift.types.scheduled_action_type.serialize_query(
+        capo_redshift.types.scheduled_action_type._serialize_query(
             value["target_action"], pairs, f"{key_prefix}TargetAction"
         )
     if "schedule" in value:
@@ -61,13 +61,13 @@ def serialize_query(
     if "start_time" in value:
         import capo_redshift.types.t_stamp
 
-        capo_redshift.types.t_stamp.serialize_query(
+        capo_redshift.types.t_stamp._serialize_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_redshift.types.t_stamp
 
-        capo_redshift.types.t_stamp.serialize_query(
+        capo_redshift.types.t_stamp._serialize_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "enable" in value:

@@ -20,9 +20,9 @@ class BatchGetAttachedFileMetadataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAttachedFileMetadataRequest) -> dict:
+def _serialize_json(value: BatchGetAttachedFileMetadataRequest) -> dict:
     out: dict = {}
     import capo_connect.types.file_id_list
 
-    out["FileIds"] = capo_connect.types.file_id_list.serialize_json(value["file_ids"])
+    out["FileIds"] = capo_connect.types.file_id_list._serialize_json(value["file_ids"])
     return out

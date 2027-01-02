@@ -34,7 +34,7 @@ class UpdateVpcEndpointDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateVpcEndpointDetail:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateVpcEndpointDetail:
     out: UpdateVpcEndpointDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateVpcEndpointDetail:
         import capo_opensearchserverless.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_opensearchserverless.types.subnet_ids.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.subnet_ids._deserialize_aws_json_1_0(
                 data["subnetIds"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateVpcEndpointDetail:
         import capo_opensearchserverless.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_opensearchserverless.types.security_group_ids.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.security_group_ids._deserialize_aws_json_1_0(
                 data["securityGroupIds"]
             )
         )

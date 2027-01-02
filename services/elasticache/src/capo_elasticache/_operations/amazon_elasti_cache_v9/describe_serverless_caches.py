@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidParameterCombination":
-            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_combination_exception.InvalidParameterCombinationException._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case "ServerlessCacheNotFoundFault":
-            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault.from_query(
+            raise capo_elasticache.errors.serverless_cache_not_found_fault.ServerlessCacheNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_elasticache.types.describe_serverless_caches_response.DescribeServerlessCachesResponse:
     root = fromstring(response.read())
     result = root.find("DescribeServerlessCachesResult")
-    out: capo_elasticache.types.describe_serverless_caches_response.DescribeServerlessCachesResponse = capo_elasticache.types.describe_serverless_caches_response.deserialize_query(
+    out: capo_elasticache.types.describe_serverless_caches_response.DescribeServerlessCachesResponse = capo_elasticache.types.describe_serverless_caches_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.describe_serverless_caches_response.DescribeServerlessCachesResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeServerlessCachesResult")
-    out: capo_elasticache.types.describe_serverless_caches_response.DescribeServerlessCachesResponse = capo_elasticache.types.describe_serverless_caches_response.deserialize_query(
+    out: capo_elasticache.types.describe_serverless_caches_response.DescribeServerlessCachesResponse = capo_elasticache.types.describe_serverless_caches_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeServerlessCaches"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.describe_serverless_caches_request.serialize_query(
+    capo_elasticache.types.describe_serverless_caches_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

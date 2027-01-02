@@ -14,42 +14,42 @@ class ComputeType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeType) -> dict:
+def _serialize_aws_json_1_1(value: ComputeType) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_workspaces.types.compute
 
-        out["Name"] = capo_workspaces.types.compute.serialize_aws_json_1_1(
+        out["Name"] = capo_workspaces.types.compute._serialize_aws_json_1_1(
             value["name"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComputeType:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeType:
     out: ComputeType = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_workspaces.types.compute
 
-        out["name"] = capo_workspaces.types.compute.deserialize_aws_json_1_1(
+        out["name"] = capo_workspaces.types.compute._deserialize_aws_json_1_1(
             data["Name"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ComputeType) -> dict:
+def _serialize_cbor(value: ComputeType) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_workspaces.types.compute
 
-        out["Name"] = capo_workspaces.types.compute.serialize_cbor(value["name"])
+        out["Name"] = capo_workspaces.types.compute._serialize_cbor(value["name"])
     return out
 
 
-def deserialize_cbor(data: dict) -> ComputeType:
+def _deserialize_cbor(data: dict) -> ComputeType:
     out: ComputeType = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_workspaces.types.compute
 
-        out["name"] = capo_workspaces.types.compute.deserialize_cbor(data["Name"])
+        out["name"] = capo_workspaces.types.compute._deserialize_cbor(data["Name"])
     return out

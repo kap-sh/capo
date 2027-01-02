@@ -29,13 +29,13 @@ class ReferenceLineDataConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceLineDataConfiguration) -> dict:
+def _serialize_json(value: ReferenceLineDataConfiguration) -> dict:
     out: dict = {}
     if "static_configuration" in value:
         import capo_quicksight.types.reference_line_static_data_configuration
 
         out["StaticConfiguration"] = (
-            capo_quicksight.types.reference_line_static_data_configuration.serialize_json(
+            capo_quicksight.types.reference_line_static_data_configuration._serialize_json(
                 value["static_configuration"]
             )
         )
@@ -43,34 +43,34 @@ def serialize_json(value: ReferenceLineDataConfiguration) -> dict:
         import capo_quicksight.types.reference_line_dynamic_data_configuration
 
         out["DynamicConfiguration"] = (
-            capo_quicksight.types.reference_line_dynamic_data_configuration.serialize_json(
+            capo_quicksight.types.reference_line_dynamic_data_configuration._serialize_json(
                 value["dynamic_configuration"]
             )
         )
     if "axis_binding" in value:
         import capo_quicksight.types.axis_binding
 
-        out["AxisBinding"] = capo_quicksight.types.axis_binding.serialize_json(
+        out["AxisBinding"] = capo_quicksight.types.axis_binding._serialize_json(
             value["axis_binding"]
         )
     if "series_type" in value:
         import capo_quicksight.types.reference_line_series_type
 
         out["SeriesType"] = (
-            capo_quicksight.types.reference_line_series_type.serialize_json(
+            capo_quicksight.types.reference_line_series_type._serialize_json(
                 value["series_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReferenceLineDataConfiguration:
+def _deserialize_json(data: dict) -> ReferenceLineDataConfiguration:
     out: ReferenceLineDataConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StaticConfiguration") is not None:
         import capo_quicksight.types.reference_line_static_data_configuration
 
         out["static_configuration"] = (
-            capo_quicksight.types.reference_line_static_data_configuration.deserialize_json(
+            capo_quicksight.types.reference_line_static_data_configuration._deserialize_json(
                 data["StaticConfiguration"]
             )
         )
@@ -78,34 +78,34 @@ def deserialize_json(data: dict) -> ReferenceLineDataConfiguration:
         import capo_quicksight.types.reference_line_dynamic_data_configuration
 
         out["dynamic_configuration"] = (
-            capo_quicksight.types.reference_line_dynamic_data_configuration.deserialize_json(
+            capo_quicksight.types.reference_line_dynamic_data_configuration._deserialize_json(
                 data["DynamicConfiguration"]
             )
         )
     if data.get("AxisBinding") is not None:
         import capo_quicksight.types.axis_binding
 
-        out["axis_binding"] = capo_quicksight.types.axis_binding.deserialize_json(
+        out["axis_binding"] = capo_quicksight.types.axis_binding._deserialize_json(
             data["AxisBinding"]
         )
     if data.get("SeriesType") is not None:
         import capo_quicksight.types.reference_line_series_type
 
         out["series_type"] = (
-            capo_quicksight.types.reference_line_series_type.deserialize_json(
+            capo_quicksight.types.reference_line_series_type._deserialize_json(
                 data["SeriesType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ReferenceLineDataConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ReferenceLineDataConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "static_configuration" in value:
         import capo_quicksight.types.reference_line_static_data_configuration
 
         out["static_configuration"] = (
-            capo_quicksight.types.reference_line_static_data_configuration.redact_sensitive(
+            capo_quicksight.types.reference_line_static_data_configuration._redact_sensitive(
                 value["static_configuration"]
             )
         )

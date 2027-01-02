@@ -9,10 +9,10 @@ ApprovalStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApprovalStatus) -> str:
+def _serialize_aws_json_1_1(value: ApprovalStatus) -> str:
     return value
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ApprovalStatus) -> str:
+def _serialize_cbor(value: ApprovalStatus) -> str:
     return value

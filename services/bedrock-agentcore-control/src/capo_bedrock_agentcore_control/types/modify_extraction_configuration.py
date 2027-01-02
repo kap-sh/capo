@@ -26,7 +26,7 @@ ModifyExtractionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ModifyExtractionConfiguration) -> dict:
+def _serialize_json(value: ModifyExtractionConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ModifyExtractionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: ModifyExtractionConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.custom_extraction_configuration_input
 
         return {
-            "customExtractionConfiguration": capo_bedrock_agentcore_control.types.custom_extraction_configuration_input.serialize_json(
+            "customExtractionConfiguration": capo_bedrock_agentcore_control.types.custom_extraction_configuration_input._serialize_json(
                 value["customExtractionConfiguration"]
             )
         }
@@ -43,13 +43,13 @@ def serialize_json(value: ModifyExtractionConfiguration) -> dict:
         raise SerializationError("ModifyExtractionConfiguration: no variant present")
 
 
-def redact_sensitive(value: ModifyExtractionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyExtractionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customExtractionConfiguration" in value:
         import capo_bedrock_agentcore_control.types.custom_extraction_configuration_input
 
         out["customExtractionConfiguration"] = (
-            capo_bedrock_agentcore_control.types.custom_extraction_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.custom_extraction_configuration_input._redact_sensitive(
                 value["customExtractionConfiguration"]
             )
         )

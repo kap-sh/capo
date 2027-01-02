@@ -16,14 +16,14 @@ class UpdateFlowMediaStreamResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateFlowMediaStreamResponse:
+def _deserialize_json(data: dict) -> UpdateFlowMediaStreamResponse:
     out: UpdateFlowMediaStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowArn") is not None:
         out["flow_arn"] = data["flowArn"]
     if data.get("mediaStream") is not None:
         import capo_mediaconnect.types.media_stream
 
-        out["media_stream"] = capo_mediaconnect.types.media_stream.deserialize_json(
+        out["media_stream"] = capo_mediaconnect.types.media_stream._deserialize_json(
             data["mediaStream"]
         )
     return out

@@ -9,9 +9,9 @@ OverwriteOption: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OverwriteOption) -> str:
+def _serialize_aws_json_1_1(value: OverwriteOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OverwriteOption:
+def _deserialize_aws_json_1_1(data: str) -> OverwriteOption:
     return cast(OverwriteOption, data)

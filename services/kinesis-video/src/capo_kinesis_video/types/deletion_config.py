@@ -26,7 +26,7 @@ class DeletionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletionConfig) -> dict:
+def _serialize_json(value: DeletionConfig) -> dict:
     out: dict = {}
     if "edge_retention_in_hours" in value:
         out["EdgeRetentionInHours"] = value["edge_retention_in_hours"]
@@ -34,7 +34,7 @@ def serialize_json(value: DeletionConfig) -> dict:
         import capo_kinesis_video.types.local_size_config
 
         out["LocalSizeConfig"] = (
-            capo_kinesis_video.types.local_size_config.serialize_json(
+            capo_kinesis_video.types.local_size_config._serialize_json(
                 value["local_size_config"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: DeletionConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DeletionConfig:
+def _deserialize_json(data: dict) -> DeletionConfig:
     out: DeletionConfig = {}  # type: ignore[typeddict-item]
     if data.get("EdgeRetentionInHours") is not None:
         out["edge_retention_in_hours"] = data["EdgeRetentionInHours"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DeletionConfig:
         import capo_kinesis_video.types.local_size_config
 
         out["local_size_config"] = (
-            capo_kinesis_video.types.local_size_config.deserialize_json(
+            capo_kinesis_video.types.local_size_config._deserialize_json(
                 data["LocalSizeConfig"]
             )
         )

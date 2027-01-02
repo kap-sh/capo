@@ -33,7 +33,7 @@ class UpdateReviewTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReviewTemplateInput) -> dict:
+def _serialize_json(value: UpdateReviewTemplateInput) -> dict:
     out: dict = {}
     if "template_name" in value:
         out["TemplateName"] = value["template_name"]
@@ -45,7 +45,7 @@ def serialize_json(value: UpdateReviewTemplateInput) -> dict:
         import capo_wellarchitected.types.review_template_lens_aliases
 
         out["LensesToAssociate"] = (
-            capo_wellarchitected.types.review_template_lens_aliases.serialize_json(
+            capo_wellarchitected.types.review_template_lens_aliases._serialize_json(
                 value["lenses_to_associate"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: UpdateReviewTemplateInput) -> dict:
         import capo_wellarchitected.types.review_template_lens_aliases
 
         out["LensesToDisassociate"] = (
-            capo_wellarchitected.types.review_template_lens_aliases.serialize_json(
+            capo_wellarchitected.types.review_template_lens_aliases._serialize_json(
                 value["lenses_to_disassociate"]
             )
         )

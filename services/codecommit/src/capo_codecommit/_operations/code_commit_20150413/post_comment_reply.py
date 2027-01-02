@@ -37,35 +37,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientRequestTokenRequiredException":
-            raise capo_codecommit.errors.client_request_token_required_exception.ClientRequestTokenRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.client_request_token_required_exception.ClientRequestTokenRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentContentRequiredException":
-            raise capo_codecommit.errors.comment_content_required_exception.CommentContentRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_content_required_exception.CommentContentRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentContentSizeLimitExceededException":
-            raise capo_codecommit.errors.comment_content_size_limit_exceeded_exception.CommentContentSizeLimitExceededException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_content_size_limit_exceeded_exception.CommentContentSizeLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentDoesNotExistException":
-            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_does_not_exist_exception.CommentDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CommentIdRequiredException":
-            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException.from_aws_json_1_1(
+            raise capo_codecommit.errors.comment_id_required_exception.CommentIdRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "IdempotencyParameterMismatchException":
-            raise capo_codecommit.errors.idempotency_parameter_mismatch_exception.IdempotencyParameterMismatchException.from_aws_json_1_1(
+            raise capo_codecommit.errors.idempotency_parameter_mismatch_exception.IdempotencyParameterMismatchException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidClientRequestTokenException":
-            raise capo_codecommit.errors.invalid_client_request_token_exception.InvalidClientRequestTokenException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_client_request_token_exception.InvalidClientRequestTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidCommentIdException":
-            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException.from_aws_json_1_1(
+            raise capo_codecommit.errors.invalid_comment_id_exception.InvalidCommentIdException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -76,7 +76,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.post_comment_reply_output.PostCommentReplyOutput:
     out: capo_codecommit.types.post_comment_reply_output.PostCommentReplyOutput = (
-        capo_codecommit.types.post_comment_reply_output.deserialize_aws_json_1_1(
+        capo_codecommit.types.post_comment_reply_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -87,7 +87,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codecommit.types.post_comment_reply_output.PostCommentReplyOutput:
     out: capo_codecommit.types.post_comment_reply_output.PostCommentReplyOutput = (
-        capo_codecommit.types.post_comment_reply_output.deserialize_aws_json_1_1(
+        capo_codecommit.types.post_comment_reply_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -139,7 +139,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeCommit_20150413.PostCommentReply"
     body: bytes | None = json.dumps(
-        capo_codecommit.types.post_comment_reply_input.serialize_aws_json_1_1(input_),
+        capo_codecommit.types.post_comment_reply_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

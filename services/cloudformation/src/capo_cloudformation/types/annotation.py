@@ -41,7 +41,7 @@ class Annotation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Annotation:
+def _deserialize_query(el: Element) -> Annotation:
     out: Annotation = {}  # type: ignore[typeddict-item]
     child_annotation_name = el.find("AnnotationName")
     if child_annotation_name is not None:
@@ -50,7 +50,7 @@ def deserialize_query(el: Element) -> Annotation:
     if child_status is not None:
         import capo_cloudformation.types.annotation_status
 
-        out["status"] = capo_cloudformation.types.annotation_status.deserialize_query(
+        out["status"] = capo_cloudformation.types.annotation_status._deserialize_query(
             child_status
         )
     child_status_message = el.find("StatusMessage")
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> Annotation:
         import capo_cloudformation.types.annotation_severity_level
 
         out["severity_level"] = (
-            capo_cloudformation.types.annotation_severity_level.deserialize_query(
+            capo_cloudformation.types.annotation_severity_level._deserialize_query(
                 child_severity_level
             )
         )

@@ -17,12 +17,12 @@ class UpdateDatasetEntriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDatasetEntriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDatasetEntriesRequest) -> dict:
     out: dict = {}
     out["DatasetArn"] = value["dataset_arn"]
     import capo_rekognition.types.dataset_changes
 
-    out["Changes"] = capo_rekognition.types.dataset_changes.serialize_aws_json_1_1(
+    out["Changes"] = capo_rekognition.types.dataset_changes._serialize_aws_json_1_1(
         value["changes"]
     )
     return out

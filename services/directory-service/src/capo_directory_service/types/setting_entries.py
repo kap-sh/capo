@@ -11,7 +11,7 @@ SettingEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SettingEntries:
+def _deserialize_aws_json_1_1(data: list) -> SettingEntries:
     import capo_directory_service.types.setting_entry
 
     out: SettingEntries = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> SettingEntries:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.setting_entry.deserialize_aws_json_1_1(item)
+            capo_directory_service.types.setting_entry._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SettingEntries:
+def _deserialize_cbor(data: list) -> SettingEntries:
     import capo_directory_service.types.setting_entry
 
     out: SettingEntries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_directory_service.types.setting_entry.deserialize_cbor(item))
+        out.append(capo_directory_service.types.setting_entry._deserialize_cbor(item))
     return out

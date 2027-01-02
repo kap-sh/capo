@@ -16,7 +16,7 @@ class ClipRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClipRange) -> dict:
+def _serialize_json(value: ClipRange) -> dict:
     out: dict = {}
     out["EndOffsetMillis"] = value.get("end_offset_millis", 0)
     if "start_offset_millis" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: ClipRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ClipRange:
+def _deserialize_json(data: dict) -> ClipRange:
     out: ClipRange = {}  # type: ignore[typeddict-item]
     if data.get("EndOffsetMillis") is not None:
         out["end_offset_millis"] = data["EndOffsetMillis"]

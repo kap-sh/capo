@@ -11,7 +11,7 @@ IntentTypeGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IntentTypeGroupList:
+def _deserialize_json(data: list) -> IntentTypeGroupList:
     import capo_customer_profiles.types.intent_type_group
 
     out: IntentTypeGroupList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> IntentTypeGroupList:
         if item is None:
             continue
         out.append(
-            capo_customer_profiles.types.intent_type_group.deserialize_json(item)
+            capo_customer_profiles.types.intent_type_group._deserialize_json(item)
         )
     return out

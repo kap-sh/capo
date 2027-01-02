@@ -11,12 +11,12 @@ WorkspaceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkspaceSummaryList:
+def _deserialize_json(data: list) -> WorkspaceSummaryList:
     import capo_connect.types.workspace_summary
 
     out: WorkspaceSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.workspace_summary.deserialize_json(item))
+        out.append(capo_connect.types.workspace_summary._deserialize_json(item))
     return out

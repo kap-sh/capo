@@ -17,13 +17,13 @@ class ListAddressListImportJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAddressListImportJobsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAddressListImportJobsResponse:
     out: ListAddressListImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobs") is not None:
         import capo_mailmanager.types.import_jobs
 
         out["import_jobs"] = (
-            capo_mailmanager.types.import_jobs.deserialize_aws_json_1_0(
+            capo_mailmanager.types.import_jobs._deserialize_aws_json_1_0(
                 data["ImportJobs"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> ListAddressListImportJobsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAddressListImportJobsResponse:
+def _deserialize_cbor(data: dict) -> ListAddressListImportJobsResponse:
     out: ListAddressListImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImportJobs") is not None:
         import capo_mailmanager.types.import_jobs
 
-        out["import_jobs"] = capo_mailmanager.types.import_jobs.deserialize_cbor(
+        out["import_jobs"] = capo_mailmanager.types.import_jobs._deserialize_cbor(
             data["ImportJobs"]
         )
     else:
@@ -50,12 +50,12 @@ def deserialize_cbor(data: dict) -> ListAddressListImportJobsResponse:
     return out
 
 
-def redact_sensitive(value: ListAddressListImportJobsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAddressListImportJobsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_jobs" in value:
         import capo_mailmanager.types.import_jobs
 
-        out["import_jobs"] = capo_mailmanager.types.import_jobs.redact_sensitive(
+        out["import_jobs"] = capo_mailmanager.types.import_jobs._redact_sensitive(
             value["import_jobs"]
         )
     return out

@@ -11,7 +11,7 @@ CoreNetworkNetworkFunctionGroupList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CoreNetworkNetworkFunctionGroupList:
+def _deserialize_json(data: list) -> CoreNetworkNetworkFunctionGroupList:
     import capo_networkmanager.types.core_network_network_function_group
 
     out: CoreNetworkNetworkFunctionGroupList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CoreNetworkNetworkFunctionGroupList:
         if item is None:
             continue
         out.append(
-            capo_networkmanager.types.core_network_network_function_group.deserialize_json(
+            capo_networkmanager.types.core_network_network_function_group._deserialize_json(
                 item
             )
         )

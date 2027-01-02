@@ -28,7 +28,7 @@ class AssociateAwsTrainingCertificationEmailDomainRequest(TypedDict, closed=True
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: AssociateAwsTrainingCertificationEmailDomainRequest,
 ) -> dict:
     out: dict = {}
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AssociateAwsTrainingCertificationEmailDomainRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -11,7 +11,7 @@ ArtifactRevisionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ArtifactRevisionList:
+def _deserialize_aws_json_1_1(data: list) -> ArtifactRevisionList:
     import capo_codepipeline.types.artifact_revision
 
     out: ArtifactRevisionList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ArtifactRevisionList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.artifact_revision.deserialize_aws_json_1_1(item)
+            capo_codepipeline.types.artifact_revision._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ArtifactRevisionList:
+def _deserialize_cbor(data: list) -> ArtifactRevisionList:
     import capo_codepipeline.types.artifact_revision
 
     out: ArtifactRevisionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codepipeline.types.artifact_revision.deserialize_cbor(item))
+        out.append(capo_codepipeline.types.artifact_revision._deserialize_cbor(item))
     return out

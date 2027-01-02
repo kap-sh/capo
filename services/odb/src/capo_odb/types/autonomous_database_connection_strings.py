@@ -29,13 +29,13 @@ class AutonomousDatabaseConnectionStrings(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseConnectionStrings:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseConnectionStrings:
     out: AutonomousDatabaseConnectionStrings = {}  # type: ignore[typeddict-item]
     if data.get("allConnectionStrings") is not None:
         import capo_odb.types.database_connection_string_map
 
         out["all_connection_strings"] = (
-            capo_odb.types.database_connection_string_map.deserialize_aws_json_1_0(
+            capo_odb.types.database_connection_string_map._deserialize_aws_json_1_0(
                 data["allConnectionStrings"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseConnectionStrings:
         import capo_odb.types.database_connection_string_profile_list
 
         out["profiles"] = (
-            capo_odb.types.database_connection_string_profile_list.deserialize_aws_json_1_0(
+            capo_odb.types.database_connection_string_profile_list._deserialize_aws_json_1_0(
                 data["profiles"]
             )
         )

@@ -172,7 +172,7 @@ class InfluxDBv3EnterpriseParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
+def _serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
     out: dict = {}
     if "query_file_limit" in value:
         out["queryFileLimit"] = value["query_file_limit"]
@@ -184,7 +184,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.log_formats
 
         out["logFormat"] = (
-            capo_timestream_influxdb.types.log_formats.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_formats._serialize_aws_json_1_0(
                 value["log_format"]
             )
         )
@@ -194,7 +194,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.data_fusion_runtime_type
 
         out["dataFusionRuntimeType"] = (
-            capo_timestream_influxdb.types.data_fusion_runtime_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.data_fusion_runtime_type._serialize_aws_json_1_0(
                 value["data_fusion_runtime_type"]
             )
         )
@@ -222,7 +222,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["dataFusionRuntimeThreadKeepAlive"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["data_fusion_runtime_thread_keep_alive"]
             )
         )
@@ -244,7 +244,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["forceSnapshotMemThreshold"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._serialize_aws_json_1_0(
                 value["force_snapshot_mem_threshold"]
             )
         )
@@ -258,7 +258,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["preemptiveCacheAge"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["preemptive_cache_age"]
             )
         )
@@ -277,7 +277,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["parquetMemCachePruneInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["parquet_mem_cache_prune_interval"]
             )
         )
@@ -287,7 +287,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["parquetMemCacheQueryPathDuration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["parquet_mem_cache_query_path_duration"]
             )
         )
@@ -295,7 +295,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["lastCacheEvictionInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["last_cache_eviction_interval"]
             )
         )
@@ -303,7 +303,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["distinctCacheEvictionInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["distinct_cache_eviction_interval"]
             )
         )
@@ -311,7 +311,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["gen1Duration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["gen1_duration"]
             )
         )
@@ -319,7 +319,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["execMemPoolBytes"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._serialize_aws_json_1_0(
                 value["exec_mem_pool_bytes"]
             )
         )
@@ -327,7 +327,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["parquetMemCacheSize"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._serialize_aws_json_1_0(
                 value["parquet_mem_cache_size"]
             )
         )
@@ -345,7 +345,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["gen1LookbackDuration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["gen1_lookback_duration"]
             )
         )
@@ -353,7 +353,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["retentionCheckInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["retention_check_interval"]
             )
         )
@@ -361,7 +361,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["deleteGracePeriod"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["delete_grace_period"]
             )
         )
@@ -369,7 +369,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["hardDeleteDefaultDuration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["hard_delete_default_duration"]
             )
         )
@@ -388,7 +388,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["compactionGen2Duration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["compaction_gen2_duration"]
             )
         )
@@ -398,7 +398,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["compactionCleanupWait"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["compaction_cleanup_wait"]
             )
         )
@@ -406,7 +406,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["compactionCheckInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["compaction_check_interval"]
             )
         )
@@ -422,7 +422,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["replicationInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["replication_interval"]
             )
         )
@@ -430,7 +430,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["catalogSyncInterval"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["catalog_sync_interval"]
             )
         )
@@ -442,7 +442,7 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["snapshotSize"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._serialize_aws_json_1_0(
                 value["snapshot_size"]
             )
         )
@@ -450,14 +450,14 @@ def serialize_aws_json_1_0(value: InfluxDBv3EnterpriseParameters) -> dict:
         import capo_timestream_influxdb.types.duration
 
         out["snapshotDuration"] = (
-            capo_timestream_influxdb.types.duration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._serialize_aws_json_1_0(
                 value["snapshot_duration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
+def _deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
     out: InfluxDBv3EnterpriseParameters = {}  # type: ignore[typeddict-item]
     if data.get("queryFileLimit") is not None:
         out["query_file_limit"] = data["queryFileLimit"]
@@ -469,7 +469,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.log_formats
 
         out["log_format"] = (
-            capo_timestream_influxdb.types.log_formats.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_formats._deserialize_aws_json_1_0(
                 data["logFormat"]
             )
         )
@@ -479,7 +479,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.data_fusion_runtime_type
 
         out["data_fusion_runtime_type"] = (
-            capo_timestream_influxdb.types.data_fusion_runtime_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.data_fusion_runtime_type._deserialize_aws_json_1_0(
                 data["dataFusionRuntimeType"]
             )
         )
@@ -507,7 +507,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["data_fusion_runtime_thread_keep_alive"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["dataFusionRuntimeThreadKeepAlive"]
             )
         )
@@ -529,7 +529,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["force_snapshot_mem_threshold"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._deserialize_aws_json_1_0(
                 data["forceSnapshotMemThreshold"]
             )
         )
@@ -543,7 +543,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["preemptive_cache_age"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["preemptiveCacheAge"]
             )
         )
@@ -555,7 +555,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["parquet_mem_cache_prune_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["parquetMemCachePruneInterval"]
             )
         )
@@ -565,7 +565,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["parquet_mem_cache_query_path_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["parquetMemCacheQueryPathDuration"]
             )
         )
@@ -573,7 +573,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["last_cache_eviction_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["lastCacheEvictionInterval"]
             )
         )
@@ -581,7 +581,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["distinct_cache_eviction_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["distinctCacheEvictionInterval"]
             )
         )
@@ -589,7 +589,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["gen1_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["gen1Duration"]
             )
         )
@@ -597,7 +597,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["exec_mem_pool_bytes"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._deserialize_aws_json_1_0(
                 data["execMemPoolBytes"]
             )
         )
@@ -605,7 +605,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["parquet_mem_cache_size"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._deserialize_aws_json_1_0(
                 data["parquetMemCacheSize"]
             )
         )
@@ -623,7 +623,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["gen1_lookback_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["gen1LookbackDuration"]
             )
         )
@@ -631,7 +631,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["retention_check_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["retentionCheckInterval"]
             )
         )
@@ -639,7 +639,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["delete_grace_period"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["deleteGracePeriod"]
             )
         )
@@ -647,7 +647,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["hard_delete_default_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["hardDeleteDefaultDuration"]
             )
         )
@@ -675,7 +675,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["compaction_gen2_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["compactionGen2Duration"]
             )
         )
@@ -685,7 +685,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["compaction_cleanup_wait"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["compactionCleanupWait"]
             )
         )
@@ -693,7 +693,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["compaction_check_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["compactionCheckInterval"]
             )
         )
@@ -709,7 +709,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["replication_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["replicationInterval"]
             )
         )
@@ -717,7 +717,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["catalog_sync_interval"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["catalogSyncInterval"]
             )
         )
@@ -729,7 +729,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.percent_or_absolute_long
 
         out["snapshot_size"] = (
-            capo_timestream_influxdb.types.percent_or_absolute_long.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.percent_or_absolute_long._deserialize_aws_json_1_0(
                 data["snapshotSize"]
             )
         )
@@ -737,7 +737,7 @@ def deserialize_aws_json_1_0(data: dict) -> InfluxDBv3EnterpriseParameters:
         import capo_timestream_influxdb.types.duration
 
         out["snapshot_duration"] = (
-            capo_timestream_influxdb.types.duration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.duration._deserialize_aws_json_1_0(
                 data["snapshotDuration"]
             )
         )

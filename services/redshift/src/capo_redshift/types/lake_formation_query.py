@@ -18,26 +18,26 @@ class LakeFormationQuery(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LakeFormationQuery, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "authorization" in value:
         import capo_redshift.types.service_authorization
 
-        capo_redshift.types.service_authorization.serialize_query(
+        capo_redshift.types.service_authorization._serialize_query(
             value["authorization"], pairs, f"{key_prefix}Authorization"
         )
 
 
-def deserialize_query(el: Element) -> LakeFormationQuery:
+def _deserialize_query(el: Element) -> LakeFormationQuery:
     out: LakeFormationQuery = {}  # type: ignore[typeddict-item]
     child_authorization = el.find("Authorization")
     if child_authorization is not None:
         import capo_redshift.types.service_authorization
 
         out["authorization"] = (
-            capo_redshift.types.service_authorization.deserialize_query(
+            capo_redshift.types.service_authorization._deserialize_query(
                 child_authorization
             )
         )

@@ -37,7 +37,7 @@ class CreateProjectInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
     out: dict = {}
     if "project_name" in value:
         out["ProjectName"] = value["project_name"]
@@ -47,21 +47,21 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
         import capo_sagemaker.types.service_catalog_provisioning_details
 
         out["ServiceCatalogProvisioningDetails"] = (
-            capo_sagemaker.types.service_catalog_provisioning_details.serialize_aws_json_1_1(
+            capo_sagemaker.types.service_catalog_provisioning_details._serialize_aws_json_1_1(
                 value["service_catalog_provisioning_details"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "template_providers" in value:
         import capo_sagemaker.types.create_template_provider_list
 
         out["TemplateProviders"] = (
-            capo_sagemaker.types.create_template_provider_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.create_template_provider_list._serialize_aws_json_1_1(
                 value["template_providers"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: CreateProjectInput) -> dict:
         import capo_sagemaker.types.project_config
 
         out["ProjectConfig"] = (
-            capo_sagemaker.types.project_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.project_config._serialize_aws_json_1_1(
                 value["project_config"]
             )
         )

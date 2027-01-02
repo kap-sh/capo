@@ -14,13 +14,13 @@ class CloudWatchLogsDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchLogsDestinationConfiguration) -> dict:
+def _serialize_json(value: CloudWatchLogsDestinationConfiguration) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchLogsDestinationConfiguration:
+def _deserialize_json(data: dict) -> CloudWatchLogsDestinationConfiguration:
     out: CloudWatchLogsDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]

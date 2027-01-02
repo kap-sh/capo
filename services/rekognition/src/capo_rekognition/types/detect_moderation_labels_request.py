@@ -27,11 +27,11 @@ class DetectModerationLabelsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectModerationLabelsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectModerationLabelsRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.image
 
-    out["Image"] = capo_rekognition.types.image.serialize_aws_json_1_1(value["image"])
+    out["Image"] = capo_rekognition.types.image._serialize_aws_json_1_1(value["image"])
     if "min_confidence" in value:
         out["MinConfidence"] = (
             "NaN"
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DetectModerationLabelsRequest) -> dict:
         import capo_rekognition.types.human_loop_config
 
         out["HumanLoopConfig"] = (
-            capo_rekognition.types.human_loop_config.serialize_aws_json_1_1(
+            capo_rekognition.types.human_loop_config._serialize_aws_json_1_1(
                 value["human_loop_config"]
             )
         )

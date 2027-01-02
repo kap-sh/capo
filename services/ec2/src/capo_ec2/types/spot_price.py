@@ -31,7 +31,7 @@ class SpotPrice(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotPrice:
+def _deserialize_ec2_query(el: Element) -> SpotPrice:
     out: SpotPrice = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -43,7 +43,7 @@ def deserialize_ec2_query(el: Element) -> SpotPrice:
     if child_instance_type is not None:
         import capo_ec2.types.instance_type
 
-        out["instance_type"] = capo_ec2.types.instance_type.deserialize_ec2_query(
+        out["instance_type"] = capo_ec2.types.instance_type._deserialize_ec2_query(
             child_instance_type
         )
     child_product_description = el.find("productDescription")
@@ -51,7 +51,7 @@ def deserialize_ec2_query(el: Element) -> SpotPrice:
         import capo_ec2.types.ri_product_description
 
         out["product_description"] = (
-            capo_ec2.types.ri_product_description.deserialize_ec2_query(
+            capo_ec2.types.ri_product_description._deserialize_ec2_query(
                 child_product_description
             )
         )
@@ -62,7 +62,7 @@ def deserialize_ec2_query(el: Element) -> SpotPrice:
     if child_timestamp is not None:
         import capo_ec2.types.date_time
 
-        out["timestamp"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["timestamp"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_timestamp
         )
     return out

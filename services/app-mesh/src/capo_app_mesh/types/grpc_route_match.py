@@ -25,7 +25,7 @@ class GrpcRouteMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcRouteMatch) -> dict:
+def _serialize_json(value: GrpcRouteMatch) -> dict:
     out: dict = {}
     if "service_name" in value:
         out["serviceName"] = value["service_name"]
@@ -34,7 +34,7 @@ def serialize_json(value: GrpcRouteMatch) -> dict:
     if "metadata" in value:
         import capo_app_mesh.types.grpc_route_metadata_list
 
-        out["metadata"] = capo_app_mesh.types.grpc_route_metadata_list.serialize_json(
+        out["metadata"] = capo_app_mesh.types.grpc_route_metadata_list._serialize_json(
             value["metadata"]
         )
     if "port" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: GrpcRouteMatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GrpcRouteMatch:
+def _deserialize_json(data: dict) -> GrpcRouteMatch:
     out: GrpcRouteMatch = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]
@@ -51,8 +51,10 @@ def deserialize_json(data: dict) -> GrpcRouteMatch:
     if data.get("metadata") is not None:
         import capo_app_mesh.types.grpc_route_metadata_list
 
-        out["metadata"] = capo_app_mesh.types.grpc_route_metadata_list.deserialize_json(
-            data["metadata"]
+        out["metadata"] = (
+            capo_app_mesh.types.grpc_route_metadata_list._deserialize_json(
+                data["metadata"]
+            )
         )
     if data.get("port") is not None:
         out["port"] = data["port"]

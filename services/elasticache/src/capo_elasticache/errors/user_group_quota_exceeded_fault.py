@@ -17,7 +17,7 @@ class UserGroupQuotaExceededFault_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UserGroupQuotaExceededFault_:
+def _deserialize_query(el: Element) -> UserGroupQuotaExceededFault_:
     out: UserGroupQuotaExceededFault_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("message")
     if child_message is not None:
@@ -48,7 +48,7 @@ class UserGroupQuotaExceededFault(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "UserGroupQuotaExceededFault":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

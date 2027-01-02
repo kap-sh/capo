@@ -22,7 +22,7 @@ class ListProfilePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProfilePermissionsResponse:
+def _deserialize_json(data: dict) -> ListProfilePermissionsResponse:
     out: ListProfilePermissionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ListProfilePermissionsResponse:
     if data.get("permissions") is not None:
         import capo_signer.types.permissions
 
-        out["permissions"] = capo_signer.types.permissions.deserialize_json(
+        out["permissions"] = capo_signer.types.permissions._deserialize_json(
             data["permissions"]
         )
     if data.get("nextToken") is not None:

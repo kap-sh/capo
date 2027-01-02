@@ -22,12 +22,12 @@ class Aggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Aggregation) -> dict:
+def _serialize_json(value: Aggregation) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_prep_aggregation_function
 
     out["AggregationFunction"] = (
-        capo_quicksight.types.data_prep_aggregation_function.serialize_json(
+        capo_quicksight.types.data_prep_aggregation_function._serialize_json(
             value["aggregation_function"]
         )
     )
@@ -36,13 +36,13 @@ def serialize_json(value: Aggregation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Aggregation:
+def _deserialize_json(data: dict) -> Aggregation:
     out: Aggregation = {}  # type: ignore[typeddict-item]
     if data.get("AggregationFunction") is not None:
         import capo_quicksight.types.data_prep_aggregation_function
 
         out["aggregation_function"] = (
-            capo_quicksight.types.data_prep_aggregation_function.deserialize_json(
+            capo_quicksight.types.data_prep_aggregation_function._deserialize_json(
                 data["AggregationFunction"]
             )
         )

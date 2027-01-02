@@ -22,13 +22,13 @@ class AutomatedReasoningPolicyBuildStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStep:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStep:
     out: AutomatedReasoningPolicyBuildStep = {}  # type: ignore[typeddict-item]
     if data.get("context") is not None:
         import capo_bedrock.types.automated_reasoning_policy_build_step_context
 
         out["context"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_step_context.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_step_context._deserialize_json(
                 data["context"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStep:
         import capo_bedrock.types.automated_reasoning_policy_definition_element
 
         out["prior_element"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_element.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_element._deserialize_json(
                 data["priorElement"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStep:
         import capo_bedrock.types.automated_reasoning_policy_build_step_message_list
 
         out["messages"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_step_message_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_step_message_list._deserialize_json(
                 data["messages"]
             )
         )
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildStep:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyBuildStep) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyBuildStep) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "context" in value:
         import capo_bedrock.types.automated_reasoning_policy_build_step_context
 
         out["context"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_step_context.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_step_context._redact_sensitive(
                 value["context"]
             )
         )
@@ -69,7 +69,7 @@ def redact_sensitive(value: AutomatedReasoningPolicyBuildStep) -> dict[str, Any]
         import capo_bedrock.types.automated_reasoning_policy_definition_element
 
         out["prior_element"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_element.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_element._redact_sensitive(
                 value["prior_element"]
             )
         )

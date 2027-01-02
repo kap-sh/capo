@@ -14,6 +14,6 @@ class RejectInputDeviceTransferRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectInputDeviceTransferRequest) -> dict:
+def _serialize_json(value: RejectInputDeviceTransferRequest) -> dict:
     out: dict = {}
     return out

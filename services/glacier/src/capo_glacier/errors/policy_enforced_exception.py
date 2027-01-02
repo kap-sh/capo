@@ -21,7 +21,7 @@ class PolicyEnforcedException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyEnforcedException_:
+def _deserialize_json(data: dict) -> PolicyEnforcedException_:
     out: PolicyEnforcedException_ = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -55,7 +55,7 @@ class PolicyEnforcedException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "PolicyEnforcedException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

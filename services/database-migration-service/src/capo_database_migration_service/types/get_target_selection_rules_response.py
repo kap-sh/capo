@@ -16,7 +16,7 @@ class GetTargetSelectionRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetTargetSelectionRulesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetTargetSelectionRulesResponse:
     out: GetTargetSelectionRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("TargetSelectionRules") is not None:
         out["target_selection_rules"] = data["TargetSelectionRules"]

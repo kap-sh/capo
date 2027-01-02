@@ -7,5 +7,5 @@ ServiceEventStatus: TypeAlias = Literal["ACCEPTED",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServiceEventStatus:
+def _deserialize_json(data: str) -> ServiceEventStatus:
     return cast(ServiceEventStatus, data)

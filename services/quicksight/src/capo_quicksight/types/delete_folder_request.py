@@ -17,6 +17,6 @@ class DeleteFolderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFolderRequest) -> dict:
+def _serialize_json(value: DeleteFolderRequest) -> dict:
     out: dict = {}
     return out

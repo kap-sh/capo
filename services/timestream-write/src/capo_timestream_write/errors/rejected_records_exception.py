@@ -21,7 +21,7 @@ class RejectedRecordsException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RejectedRecordsException_:
+def _deserialize_aws_json_1_0(data: dict) -> RejectedRecordsException_:
     out: RejectedRecordsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> RejectedRecordsException_:
         import capo_timestream_write.types.rejected_records
 
         out["rejected_records"] = (
-            capo_timestream_write.types.rejected_records.deserialize_aws_json_1_0(
+            capo_timestream_write.types.rejected_records._deserialize_aws_json_1_0(
                 data["RejectedRecords"]
             )
         )
@@ -59,7 +59,7 @@ class RejectedRecordsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "RejectedRecordsException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

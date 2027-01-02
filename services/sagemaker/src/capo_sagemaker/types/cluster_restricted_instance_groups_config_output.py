@@ -16,13 +16,15 @@ class ClusterRestrictedInstanceGroupsConfigOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterRestrictedInstanceGroupsConfigOutput:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ClusterRestrictedInstanceGroupsConfigOutput:
     out: ClusterRestrictedInstanceGroupsConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("SharedEnvironmentConfig") is not None:
         import capo_sagemaker.types.cluster_shared_environment_config_details
 
         out["shared_environment_config"] = (
-            capo_sagemaker.types.cluster_shared_environment_config_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_shared_environment_config_details._deserialize_aws_json_1_1(
                 data["SharedEnvironmentConfig"]
             )
         )

@@ -9,9 +9,9 @@ PerformanceCategoryName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PerformanceCategoryName) -> str:
+def _serialize_json(value: PerformanceCategoryName) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PerformanceCategoryName:
+def _deserialize_json(data: str) -> PerformanceCategoryName:
     return cast(PerformanceCategoryName, data)

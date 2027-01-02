@@ -19,7 +19,7 @@ class RuleMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleMetadata) -> dict:
+def _serialize_aws_json_1_0(value: RuleMetadata) -> dict:
     out: dict = {}
     if "rule_enabled" in value:
         out["RuleEnabled"] = value["rule_enabled"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: RuleMetadata) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> RuleMetadata:
     out: RuleMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RuleEnabled") is not None:
         out["rule_enabled"] = data["RuleEnabled"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleMetadata) -> dict:
+def _serialize_cbor(value: RuleMetadata) -> dict:
     out: dict = {}
     if "rule_enabled" in value:
         out["RuleEnabled"] = value["rule_enabled"]
@@ -47,7 +47,7 @@ def serialize_cbor(value: RuleMetadata) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleMetadata:
+def _deserialize_cbor(data: dict) -> RuleMetadata:
     out: RuleMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RuleEnabled") is not None:
         out["rule_enabled"] = data["RuleEnabled"]

@@ -11,7 +11,7 @@ BatchPutMetricsErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchPutMetricsErrorList:
+def _deserialize_json(data: list) -> BatchPutMetricsErrorList:
     import capo_sagemaker_metrics.types.batch_put_metrics_error
 
     out: BatchPutMetricsErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchPutMetricsErrorList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_metrics.types.batch_put_metrics_error.deserialize_json(item)
+            capo_sagemaker_metrics.types.batch_put_metrics_error._deserialize_json(item)
         )
     return out

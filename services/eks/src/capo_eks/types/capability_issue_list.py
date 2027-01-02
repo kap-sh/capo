@@ -9,12 +9,12 @@ CapabilityIssueList: TypeAlias = list["capo_eks.types.capability_issue.Capabilit
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CapabilityIssueList:
+def _deserialize_json(data: list) -> CapabilityIssueList:
     import capo_eks.types.capability_issue
 
     out: CapabilityIssueList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.capability_issue.deserialize_json(item))
+        out.append(capo_eks.types.capability_issue._deserialize_json(item))
     return out

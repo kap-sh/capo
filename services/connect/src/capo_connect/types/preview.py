@@ -21,30 +21,30 @@ class Preview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Preview) -> dict:
+def _serialize_json(value: Preview) -> dict:
     out: dict = {}
     import capo_connect.types.post_accept_timeout_config
 
     out["PostAcceptTimeoutConfig"] = (
-        capo_connect.types.post_accept_timeout_config.serialize_json(
+        capo_connect.types.post_accept_timeout_config._serialize_json(
             value["post_accept_timeout_config"]
         )
     )
     import capo_connect.types.allowed_user_actions
 
-    out["AllowedUserActions"] = capo_connect.types.allowed_user_actions.serialize_json(
+    out["AllowedUserActions"] = capo_connect.types.allowed_user_actions._serialize_json(
         value["allowed_user_actions"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Preview:
+def _deserialize_json(data: dict) -> Preview:
     out: Preview = {}  # type: ignore[typeddict-item]
     if data.get("PostAcceptTimeoutConfig") is not None:
         import capo_connect.types.post_accept_timeout_config
 
         out["post_accept_timeout_config"] = (
-            capo_connect.types.post_accept_timeout_config.deserialize_json(
+            capo_connect.types.post_accept_timeout_config._deserialize_json(
                 data["PostAcceptTimeoutConfig"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> Preview:
         import capo_connect.types.allowed_user_actions
 
         out["allowed_user_actions"] = (
-            capo_connect.types.allowed_user_actions.deserialize_json(
+            capo_connect.types.allowed_user_actions._deserialize_json(
                 data["AllowedUserActions"]
             )
         )

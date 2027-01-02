@@ -19,13 +19,13 @@ class ListOmniDashboardsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListOmniDashboardsOutput:
+def _deserialize_cbor(data: dict) -> ListOmniDashboardsOutput:
     out: ListOmniDashboardsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cloudwatchomni.types.omni_dashboard_summary_list
 
         out["items"] = (
-            capo_cloudwatchomni.types.omni_dashboard_summary_list.deserialize_cbor(
+            capo_cloudwatchomni.types.omni_dashboard_summary_list._deserialize_cbor(
                 data["items"]
             )
         )

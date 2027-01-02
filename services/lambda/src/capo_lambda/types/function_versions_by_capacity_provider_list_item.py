@@ -17,7 +17,7 @@ class FunctionVersionsByCapacityProviderListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionVersionsByCapacityProviderListItem:
+def _deserialize_json(data: dict) -> FunctionVersionsByCapacityProviderListItem:
     out: FunctionVersionsByCapacityProviderListItem = {}  # type: ignore[typeddict-item]
     if data.get("FunctionArn") is not None:
         out["function_arn"] = data["FunctionArn"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> FunctionVersionsByCapacityProviderListItem:
     if data.get("State") is not None:
         import capo_lambda.types.state
 
-        out["state"] = capo_lambda.types.state.deserialize_json(data["State"])
+        out["state"] = capo_lambda.types.state._deserialize_json(data["State"])
     else:
         import typing
 

@@ -11,7 +11,7 @@ SalesforceDataTransferApiList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SalesforceDataTransferApiList:
+def _deserialize_json(data: list) -> SalesforceDataTransferApiList:
     import capo_appflow.types.salesforce_data_transfer_api
 
     out: SalesforceDataTransferApiList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SalesforceDataTransferApiList:
         if item is None:
             continue
         out.append(
-            capo_appflow.types.salesforce_data_transfer_api.deserialize_json(item)
+            capo_appflow.types.salesforce_data_transfer_api._deserialize_json(item)
         )
     return out

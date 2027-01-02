@@ -19,32 +19,32 @@ class ConcatenationSink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConcatenationSink) -> dict:
+def _serialize_json(value: ConcatenationSink) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.concatenation_sink_type
 
     out["Type"] = (
-        capo_chime_sdk_media_pipelines.types.concatenation_sink_type.serialize_json(
+        capo_chime_sdk_media_pipelines.types.concatenation_sink_type._serialize_json(
             value["type"]
         )
     )
     import capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration
 
     out["S3BucketSinkConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration._serialize_json(
             value["s3_bucket_sink_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ConcatenationSink:
+def _deserialize_json(data: dict) -> ConcatenationSink:
     out: ConcatenationSink = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_chime_sdk_media_pipelines.types.concatenation_sink_type
 
         out["type"] = (
-            capo_chime_sdk_media_pipelines.types.concatenation_sink_type.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.concatenation_sink_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ConcatenationSink:
         import capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration
 
         out["s3_bucket_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration._deserialize_json(
                 data["S3BucketSinkConfiguration"]
             )
         )
@@ -70,13 +70,13 @@ def deserialize_json(data: dict) -> ConcatenationSink:
     return out
 
 
-def redact_sensitive(value: ConcatenationSink) -> dict[str, Any]:
+def _redact_sensitive(value: ConcatenationSink) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3_bucket_sink_configuration" in value:
         import capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration
 
         out["s3_bucket_sink_configuration"] = (
-            capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration.redact_sensitive(
+            capo_chime_sdk_media_pipelines.types.s3_bucket_sink_configuration._redact_sensitive(
                 value["s3_bucket_sink_configuration"]
             )
         )

@@ -14,46 +14,46 @@ class SmbMountOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SmbMountOptions) -> dict:
+def _serialize_aws_json_1_1(value: SmbMountOptions) -> dict:
     out: dict = {}
     if "version" in value:
         import capo_datasync.types.smb_version
 
-        out["Version"] = capo_datasync.types.smb_version.serialize_aws_json_1_1(
+        out["Version"] = capo_datasync.types.smb_version._serialize_aws_json_1_1(
             value["version"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SmbMountOptions:
+def _deserialize_aws_json_1_1(data: dict) -> SmbMountOptions:
     out: SmbMountOptions = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         import capo_datasync.types.smb_version
 
-        out["version"] = capo_datasync.types.smb_version.deserialize_aws_json_1_1(
+        out["version"] = capo_datasync.types.smb_version._deserialize_aws_json_1_1(
             data["Version"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SmbMountOptions) -> dict:
+def _serialize_cbor(value: SmbMountOptions) -> dict:
     out: dict = {}
     if "version" in value:
         import capo_datasync.types.smb_version
 
-        out["Version"] = capo_datasync.types.smb_version.serialize_cbor(
+        out["Version"] = capo_datasync.types.smb_version._serialize_cbor(
             value["version"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SmbMountOptions:
+def _deserialize_cbor(data: dict) -> SmbMountOptions:
     out: SmbMountOptions = {}  # type: ignore[typeddict-item]
     if data.get("Version") is not None:
         import capo_datasync.types.smb_version
 
-        out["version"] = capo_datasync.types.smb_version.deserialize_cbor(
+        out["version"] = capo_datasync.types.smb_version._deserialize_cbor(
             data["Version"]
         )
     return out

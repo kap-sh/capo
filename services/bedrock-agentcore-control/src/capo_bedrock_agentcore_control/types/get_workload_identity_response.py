@@ -28,7 +28,7 @@ class GetWorkloadIdentityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkloadIdentityResponse:
+def _deserialize_json(data: dict) -> GetWorkloadIdentityResponse:
     out: GetWorkloadIdentityResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetWorkloadIdentityResponse:
         import capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type
 
         out["allowed_resource_oauth2_return_urls"] = (
-            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type._deserialize_json(
                 data["allowedResourceOauth2ReturnUrls"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetWorkloadIdentityResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetWorkloadIdentityResponse:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedTime"]
             )
         )

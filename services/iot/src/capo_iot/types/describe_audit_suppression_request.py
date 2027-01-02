@@ -15,12 +15,12 @@ class DescribeAuditSuppressionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAuditSuppressionRequest) -> dict:
+def _serialize_json(value: DescribeAuditSuppressionRequest) -> dict:
     out: dict = {}
     out["checkName"] = value["check_name"]
     import capo_iot.types.resource_identifier
 
-    out["resourceIdentifier"] = capo_iot.types.resource_identifier.serialize_json(
+    out["resourceIdentifier"] = capo_iot.types.resource_identifier._serialize_json(
         value["resource_identifier"]
     )
     return out

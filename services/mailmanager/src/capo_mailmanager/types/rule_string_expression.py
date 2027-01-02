@@ -20,37 +20,37 @@ class RuleStringExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleStringExpression) -> dict:
+def _serialize_aws_json_1_0(value: RuleStringExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.rule_string_to_evaluate
 
     out["Evaluate"] = (
-        capo_mailmanager.types.rule_string_to_evaluate.serialize_aws_json_1_0(
+        capo_mailmanager.types.rule_string_to_evaluate._serialize_aws_json_1_0(
             value["evaluate"]
         )
     )
     import capo_mailmanager.types.rule_string_operator
 
     out["Operator"] = (
-        capo_mailmanager.types.rule_string_operator.serialize_aws_json_1_0(
+        capo_mailmanager.types.rule_string_operator._serialize_aws_json_1_0(
             value["operator"]
         )
     )
     import capo_mailmanager.types.rule_string_list
 
-    out["Values"] = capo_mailmanager.types.rule_string_list.serialize_aws_json_1_0(
+    out["Values"] = capo_mailmanager.types.rule_string_list._serialize_aws_json_1_0(
         value["values"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleStringExpression:
+def _deserialize_aws_json_1_0(data: dict) -> RuleStringExpression:
     out: RuleStringExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.rule_string_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.rule_string_to_evaluate.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_string_to_evaluate._deserialize_aws_json_1_0(
                 data["Evaluate"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleStringExpression:
         import capo_mailmanager.types.rule_string_operator
 
         out["operator"] = (
-            capo_mailmanager.types.rule_string_operator.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_string_operator._deserialize_aws_json_1_0(
                 data["Operator"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleStringExpression:
         import capo_mailmanager.types.rule_string_list
 
         out["values"] = (
-            capo_mailmanager.types.rule_string_list.deserialize_aws_json_1_0(
+            capo_mailmanager.types.rule_string_list._deserialize_aws_json_1_0(
                 data["Values"]
             )
         )
@@ -84,33 +84,33 @@ def deserialize_aws_json_1_0(data: dict) -> RuleStringExpression:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleStringExpression) -> dict:
+def _serialize_cbor(value: RuleStringExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.rule_string_to_evaluate
 
-    out["Evaluate"] = capo_mailmanager.types.rule_string_to_evaluate.serialize_cbor(
+    out["Evaluate"] = capo_mailmanager.types.rule_string_to_evaluate._serialize_cbor(
         value["evaluate"]
     )
     import capo_mailmanager.types.rule_string_operator
 
-    out["Operator"] = capo_mailmanager.types.rule_string_operator.serialize_cbor(
+    out["Operator"] = capo_mailmanager.types.rule_string_operator._serialize_cbor(
         value["operator"]
     )
     import capo_mailmanager.types.rule_string_list
 
-    out["Values"] = capo_mailmanager.types.rule_string_list.serialize_cbor(
+    out["Values"] = capo_mailmanager.types.rule_string_list._serialize_cbor(
         value["values"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> RuleStringExpression:
+def _deserialize_cbor(data: dict) -> RuleStringExpression:
     out: RuleStringExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.rule_string_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.rule_string_to_evaluate.deserialize_cbor(
+            capo_mailmanager.types.rule_string_to_evaluate._deserialize_cbor(
                 data["Evaluate"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> RuleStringExpression:
     if data.get("Operator") is not None:
         import capo_mailmanager.types.rule_string_operator
 
-        out["operator"] = capo_mailmanager.types.rule_string_operator.deserialize_cbor(
+        out["operator"] = capo_mailmanager.types.rule_string_operator._deserialize_cbor(
             data["Operator"]
         )
     else:
@@ -131,7 +131,7 @@ def deserialize_cbor(data: dict) -> RuleStringExpression:
     if data.get("Values") is not None:
         import capo_mailmanager.types.rule_string_list
 
-        out["values"] = capo_mailmanager.types.rule_string_list.deserialize_cbor(
+        out["values"] = capo_mailmanager.types.rule_string_list._deserialize_cbor(
             data["Values"]
         )
     else:
@@ -139,12 +139,12 @@ def deserialize_cbor(data: dict) -> RuleStringExpression:
     return out
 
 
-def redact_sensitive(value: RuleStringExpression) -> dict[str, Any]:
+def _redact_sensitive(value: RuleStringExpression) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_mailmanager.types.rule_string_list
 
-        out["values"] = capo_mailmanager.types.rule_string_list.redact_sensitive(
+        out["values"] = capo_mailmanager.types.rule_string_list._redact_sensitive(
             value["values"]
         )
     return out

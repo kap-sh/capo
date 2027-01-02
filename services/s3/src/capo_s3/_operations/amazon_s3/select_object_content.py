@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_s3.types.select_object_content_output.SelectObjectContentOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_s3.types.select_object_content_event_stream.deserialize_event_xml,
+        capo_s3.types.select_object_content_event_stream._deserialize_event_xml,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -75,7 +75,7 @@ async def async_handle_response(
 ) -> capo_s3.types.select_object_content_output.SelectObjectContentOutput:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_s3.types.select_object_content_event_stream.deserialize_event_xml,
+        capo_s3.types.select_object_content_event_stream._deserialize_event_xml,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -176,23 +176,23 @@ def build_request(
     if "expression" in input_:
         SubElement(root, "Expression").text = input_["expression"]
     if "expression_type" in input_:
-        capo_s3.types.expression_type.serialize_xml(
+        capo_s3.types.expression_type._serialize_xml(
             input_["expression_type"], root, "ExpressionType"
         )
     if "request_progress" in input_:
-        capo_s3.types.request_progress.serialize_xml(
+        capo_s3.types.request_progress._serialize_xml(
             input_["request_progress"], root, "RequestProgress"
         )
     if "input_serialization" in input_:
-        capo_s3.types.input_serialization.serialize_xml(
+        capo_s3.types.input_serialization._serialize_xml(
             input_["input_serialization"], root, "InputSerialization"
         )
     if "output_serialization" in input_:
-        capo_s3.types.output_serialization.serialize_xml(
+        capo_s3.types.output_serialization._serialize_xml(
             input_["output_serialization"], root, "OutputSerialization"
         )
     if "scan_range" in input_:
-        capo_s3.types.scan_range.serialize_xml(input_["scan_range"], root, "ScanRange")
+        capo_s3.types.scan_range._serialize_xml(input_["scan_range"], root, "ScanRange")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

@@ -10,9 +10,9 @@ FulfillmentType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FulfillmentType) -> str:
+def _serialize_aws_json_1_0(value: FulfillmentType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> FulfillmentType:
+def _deserialize_aws_json_1_0(data: str) -> FulfillmentType:
     return cast(FulfillmentType, data)

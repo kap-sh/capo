@@ -50,13 +50,13 @@ class UpdateJobTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateJobTemplateRequest) -> dict:
+def _serialize_json(value: UpdateJobTemplateRequest) -> dict:
     out: dict = {}
     if "acceleration_settings" in value:
         import capo_mediaconvert.types.acceleration_settings
 
         out["accelerationSettings"] = (
-            capo_mediaconvert.types.acceleration_settings.serialize_json(
+            capo_mediaconvert.types.acceleration_settings._serialize_json(
                 value["acceleration_settings"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: UpdateJobTemplateRequest) -> dict:
         import capo_mediaconvert.types.elemental_inference_settings
 
         out["elementalInferenceSettings"] = (
-            capo_mediaconvert.types.elemental_inference_settings.serialize_json(
+            capo_mediaconvert.types.elemental_inference_settings._serialize_json(
                 value["elemental_inference_settings"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: UpdateJobTemplateRequest) -> dict:
         import capo_mediaconvert.types.__list_of_hop_destination
 
         out["hopDestinations"] = (
-            capo_mediaconvert.types.__list_of_hop_destination.serialize_json(
+            capo_mediaconvert.types.__list_of_hop_destination._serialize_json(
                 value["hop_destinations"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_json(value: UpdateJobTemplateRequest) -> dict:
     if "settings" in value:
         import capo_mediaconvert.types.job_template_settings
 
-        out["settings"] = capo_mediaconvert.types.job_template_settings.serialize_json(
+        out["settings"] = capo_mediaconvert.types.job_template_settings._serialize_json(
             value["settings"]
         )
     if "status_update_interval" in value:
         import capo_mediaconvert.types.status_update_interval
 
         out["statusUpdateInterval"] = (
-            capo_mediaconvert.types.status_update_interval.serialize_json(
+            capo_mediaconvert.types.status_update_interval._serialize_json(
                 value["status_update_interval"]
             )
         )

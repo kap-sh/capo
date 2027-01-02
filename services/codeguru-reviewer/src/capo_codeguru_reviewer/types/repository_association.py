@@ -59,7 +59,7 @@ class RepositoryAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RepositoryAssociation:
+def _deserialize_json(data: dict) -> RepositoryAssociation:
     out: RepositoryAssociation = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> RepositoryAssociation:
         import capo_codeguru_reviewer.types.provider_type
 
         out["provider_type"] = (
-            capo_codeguru_reviewer.types.provider_type.deserialize_json(
+            capo_codeguru_reviewer.types.provider_type._deserialize_json(
                 data["ProviderType"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> RepositoryAssociation:
         import capo_codeguru_reviewer.types.repository_association_state
 
         out["state"] = (
-            capo_codeguru_reviewer.types.repository_association_state.deserialize_json(
+            capo_codeguru_reviewer.types.repository_association_state._deserialize_json(
                 data["State"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> RepositoryAssociation:
         import capo_codeguru_reviewer.types.time_stamp
 
         out["last_updated_time_stamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.deserialize_json(
+            capo_codeguru_reviewer.types.time_stamp._deserialize_json(
                 data["LastUpdatedTimeStamp"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> RepositoryAssociation:
         import capo_codeguru_reviewer.types.time_stamp
 
         out["created_time_stamp"] = (
-            capo_codeguru_reviewer.types.time_stamp.deserialize_json(
+            capo_codeguru_reviewer.types.time_stamp._deserialize_json(
                 data["CreatedTimeStamp"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> RepositoryAssociation:
         import capo_codeguru_reviewer.types.kms_key_details
 
         out["kms_key_details"] = (
-            capo_codeguru_reviewer.types.kms_key_details.deserialize_json(
+            capo_codeguru_reviewer.types.kms_key_details._deserialize_json(
                 data["KMSKeyDetails"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> RepositoryAssociation:
         import capo_codeguru_reviewer.types.s3_repository_details
 
         out["s3_repository_details"] = (
-            capo_codeguru_reviewer.types.s3_repository_details.deserialize_json(
+            capo_codeguru_reviewer.types.s3_repository_details._deserialize_json(
                 data["S3RepositoryDetails"]
             )
         )

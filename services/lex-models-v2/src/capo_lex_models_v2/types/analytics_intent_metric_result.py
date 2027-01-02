@@ -26,13 +26,13 @@ class AnalyticsIntentMetricResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsIntentMetricResult:
+def _deserialize_json(data: dict) -> AnalyticsIntentMetricResult:
     out: AnalyticsIntentMetricResult = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_lex_models_v2.types.analytics_intent_metric_name
 
         out["name"] = (
-            capo_lex_models_v2.types.analytics_intent_metric_name.deserialize_json(
+            capo_lex_models_v2.types.analytics_intent_metric_name._deserialize_json(
                 data["name"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> AnalyticsIntentMetricResult:
         import capo_lex_models_v2.types.analytics_metric_statistic
 
         out["statistic"] = (
-            capo_lex_models_v2.types.analytics_metric_statistic.deserialize_json(
+            capo_lex_models_v2.types.analytics_metric_statistic._deserialize_json(
                 data["statistic"]
             )
         )

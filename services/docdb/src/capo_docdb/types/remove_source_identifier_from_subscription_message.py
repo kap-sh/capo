@@ -16,7 +16,7 @@ class RemoveSourceIdentifierFromSubscriptionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RemoveSourceIdentifierFromSubscriptionMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

@@ -21,13 +21,13 @@ class InputIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputIdentifier) -> dict:
+def _serialize_json(value: InputIdentifier) -> dict:
     out: dict = {}
     if "iot_events_input_identifier" in value:
         import capo_iot_events.types.iot_events_input_identifier
 
         out["iotEventsInputIdentifier"] = (
-            capo_iot_events.types.iot_events_input_identifier.serialize_json(
+            capo_iot_events.types.iot_events_input_identifier._serialize_json(
                 value["iot_events_input_identifier"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: InputIdentifier) -> dict:
         import capo_iot_events.types.iot_site_wise_input_identifier
 
         out["iotSiteWiseInputIdentifier"] = (
-            capo_iot_events.types.iot_site_wise_input_identifier.serialize_json(
+            capo_iot_events.types.iot_site_wise_input_identifier._serialize_json(
                 value["iot_site_wise_input_identifier"]
             )
         )

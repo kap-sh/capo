@@ -46,7 +46,7 @@ class TestRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunSummary:
+def _deserialize_json(data: dict) -> TestRunSummary:
     out: TestRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("testRunId") is not None:
         out["test_run_id"] = data["testRunId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TestRunSummary:
     if data.get("status") is not None:
         import capo_resiliencehubv2.types.test_run_status
 
-        out["status"] = capo_resiliencehubv2.types.test_run_status.deserialize_json(
+        out["status"] = capo_resiliencehubv2.types.test_run_status._deserialize_json(
             data["status"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> TestRunSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TestRunSummary:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["ended_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["endedAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> TestRunSummary:
         import capo_resiliencehubv2.types.test_run_reason_code
 
         out["reason_code"] = (
-            capo_resiliencehubv2.types.test_run_reason_code.deserialize_json(
+            capo_resiliencehubv2.types.test_run_reason_code._deserialize_json(
                 data["reasonCode"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> TestRunSummary:
         import capo_resiliencehubv2.types.account_targeting
 
         out["account_targeting"] = (
-            capo_resiliencehubv2.types.account_targeting.deserialize_json(
+            capo_resiliencehubv2.types.account_targeting._deserialize_json(
                 data["accountTargeting"]
             )
         )

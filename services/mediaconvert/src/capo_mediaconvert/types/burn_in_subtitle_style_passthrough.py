@@ -10,9 +10,9 @@ BurnInSubtitleStylePassthrough: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnInSubtitleStylePassthrough) -> str:
+def _serialize_json(value: BurnInSubtitleStylePassthrough) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BurnInSubtitleStylePassthrough:
+def _deserialize_json(data: str) -> BurnInSubtitleStylePassthrough:
     return cast(BurnInSubtitleStylePassthrough, data)

@@ -16,7 +16,7 @@ class DeleteAssertionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAssertionRequest) -> dict:
+def _serialize_json(value: DeleteAssertionRequest) -> dict:
     out: dict = {}
     out["serviceArn"] = value["service_arn"]
     out["assertionId"] = value["assertion_id"]

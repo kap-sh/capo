@@ -16,22 +16,22 @@ class ImageSetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageSetConfiguration) -> dict:
+def _serialize_json(value: ImageSetConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.image_configuration
 
-    out["Original"] = capo_quicksight.types.image_configuration.serialize_json(
+    out["Original"] = capo_quicksight.types.image_configuration._serialize_json(
         value["original"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ImageSetConfiguration:
+def _deserialize_json(data: dict) -> ImageSetConfiguration:
     out: ImageSetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Original") is not None:
         import capo_quicksight.types.image_configuration
 
-        out["original"] = capo_quicksight.types.image_configuration.deserialize_json(
+        out["original"] = capo_quicksight.types.image_configuration._deserialize_json(
             data["Original"]
         )
     else:

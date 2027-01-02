@@ -24,7 +24,7 @@ class UpdateTriggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTriggerRequest) -> dict:
+def _serialize_json(value: UpdateTriggerRequest) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]

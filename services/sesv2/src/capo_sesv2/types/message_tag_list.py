@@ -9,21 +9,21 @@ MessageTagList: TypeAlias = list["capo_sesv2.types.message_tag.MessageTag"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTagList) -> list:
+def _serialize_json(value: MessageTagList) -> list:
     import capo_sesv2.types.message_tag
 
     out: list = []
     for item in value:
-        out.append(capo_sesv2.types.message_tag.serialize_json(item))
+        out.append(capo_sesv2.types.message_tag._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MessageTagList:
+def _deserialize_json(data: list) -> MessageTagList:
     import capo_sesv2.types.message_tag
 
     out: MessageTagList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.message_tag.deserialize_json(item))
+        out.append(capo_sesv2.types.message_tag._deserialize_json(item))
     return out

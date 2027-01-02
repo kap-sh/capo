@@ -36,7 +36,7 @@ class GetMaintenanceWindowExecutionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowExecutionResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowExecutionResult:
     out: GetMaintenanceWindowExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowExecutionId") is not None:
         out["window_execution_id"] = data["WindowExecutionId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowExecutionResult:
         import capo_ssm.types.maintenance_window_execution_task_id_list
 
         out["task_ids"] = (
-            capo_ssm.types.maintenance_window_execution_task_id_list.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_execution_task_id_list._deserialize_aws_json_1_1(
                 data["TaskIds"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowExecutionResult:
         import capo_ssm.types.maintenance_window_execution_status
 
         out["status"] = (
-            capo_ssm.types.maintenance_window_execution_status.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -61,13 +61,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowExecutionResult:
     if data.get("StartTime") is not None:
         import capo_ssm.types.date_time
 
-        out["start_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_ssm.types.date_time
 
-        out["end_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["end_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     return out

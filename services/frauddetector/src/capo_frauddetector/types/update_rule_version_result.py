@@ -14,12 +14,12 @@ class UpdateRuleVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateRuleVersionResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateRuleVersionResult:
     out: UpdateRuleVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("rule") is not None:
         import capo_frauddetector.types.rule
 
-        out["rule"] = capo_frauddetector.types.rule.deserialize_aws_json_1_1(
+        out["rule"] = capo_frauddetector.types.rule._deserialize_aws_json_1_1(
             data["rule"]
         )
     return out

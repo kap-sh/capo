@@ -9,9 +9,9 @@ PropertyNames: TypeAlias = list["capo_iottwinmaker.types.name.Name"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyNames) -> list:
+def _serialize_json(value: PropertyNames) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PropertyNames:
+def _deserialize_json(data: list) -> PropertyNames:
     return [item for item in data if item is not None]

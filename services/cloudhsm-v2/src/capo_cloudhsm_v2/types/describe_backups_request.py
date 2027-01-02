@@ -25,7 +25,7 @@ class DescribeBackupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBackupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBackupsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: DescribeBackupsRequest) -> dict:
     if "filters" in value:
         import capo_cloudhsm_v2.types.filters
 
-        out["Filters"] = capo_cloudhsm_v2.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_cloudhsm_v2.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "shared" in value:
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DescribeBackupsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeBackupsRequest) -> dict:
+def _serialize_cbor(value: DescribeBackupsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -54,7 +54,9 @@ def serialize_cbor(value: DescribeBackupsRequest) -> dict:
     if "filters" in value:
         import capo_cloudhsm_v2.types.filters
 
-        out["Filters"] = capo_cloudhsm_v2.types.filters.serialize_cbor(value["filters"])
+        out["Filters"] = capo_cloudhsm_v2.types.filters._serialize_cbor(
+            value["filters"]
+        )
     if "shared" in value:
         out["Shared"] = value["shared"]
     if "sort_ascending" in value:

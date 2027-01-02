@@ -16,25 +16,25 @@ class PrivacyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivacyConfiguration) -> dict:
+def _serialize_json(value: PrivacyConfiguration) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.privacy_configuration_policies
 
     out["policies"] = (
-        capo_cleanroomsml.types.privacy_configuration_policies.serialize_json(
+        capo_cleanroomsml.types.privacy_configuration_policies._serialize_json(
             value["policies"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PrivacyConfiguration:
+def _deserialize_json(data: dict) -> PrivacyConfiguration:
     out: PrivacyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("policies") is not None:
         import capo_cleanroomsml.types.privacy_configuration_policies
 
         out["policies"] = (
-            capo_cleanroomsml.types.privacy_configuration_policies.deserialize_json(
+            capo_cleanroomsml.types.privacy_configuration_policies._deserialize_json(
                 data["policies"]
             )
         )

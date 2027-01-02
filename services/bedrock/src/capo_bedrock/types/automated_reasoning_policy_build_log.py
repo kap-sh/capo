@@ -14,13 +14,13 @@ class AutomatedReasoningPolicyBuildLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLog:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLog:
     out: AutomatedReasoningPolicyBuildLog = {}  # type: ignore[typeddict-item]
     if data.get("entries") is not None:
         import capo_bedrock.types.automated_reasoning_policy_build_log_entry_list
 
         out["entries"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_log_entry_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_log_entry_list._deserialize_json(
                 data["entries"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildLog:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyBuildLog) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyBuildLog) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entries" in value:
         import capo_bedrock.types.automated_reasoning_policy_build_log_entry_list
 
         out["entries"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_log_entry_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_log_entry_list._redact_sensitive(
                 value["entries"]
             )
         )

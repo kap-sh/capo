@@ -31,11 +31,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalException":
-            raise capo_datasync.errors.internal_exception.InternalException.from_cbor(
+            raise capo_datasync.errors.internal_exception.InternalException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_datasync.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_datasync.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.describe_location_fsx_open_zfs_response.DescribeLocationFsxOpenZfsResponse:
-    out: capo_datasync.types.describe_location_fsx_open_zfs_response.DescribeLocationFsxOpenZfsResponse = capo_datasync.types.describe_location_fsx_open_zfs_response.deserialize_cbor(
+    out: capo_datasync.types.describe_location_fsx_open_zfs_response.DescribeLocationFsxOpenZfsResponse = capo_datasync.types.describe_location_fsx_open_zfs_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -54,7 +54,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.describe_location_fsx_open_zfs_response.DescribeLocationFsxOpenZfsResponse:
-    out: capo_datasync.types.describe_location_fsx_open_zfs_response.DescribeLocationFsxOpenZfsResponse = capo_datasync.types.describe_location_fsx_open_zfs_response.deserialize_cbor(
+    out: capo_datasync.types.describe_location_fsx_open_zfs_response.DescribeLocationFsxOpenZfsResponse = capo_datasync.types.describe_location_fsx_open_zfs_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -109,7 +109,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_datasync.types.describe_location_fsx_open_zfs_request.serialize_cbor(
+        capo_datasync.types.describe_location_fsx_open_zfs_request._serialize_cbor(
             input_
         )
     )

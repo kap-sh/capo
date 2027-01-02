@@ -54,7 +54,7 @@ class VideoProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VideoProperties:
+def _deserialize_json(data: dict) -> VideoProperties:
     out: VideoProperties = {}  # type: ignore[typeddict-item]
     if data.get("bitDepth") is not None:
         out["bit_depth"] = data["bitDepth"]
@@ -63,14 +63,16 @@ def deserialize_json(data: dict) -> VideoProperties:
     if data.get("codecMetadata") is not None:
         import capo_mediaconvert.types.codec_metadata
 
-        out["codec_metadata"] = capo_mediaconvert.types.codec_metadata.deserialize_json(
-            data["codecMetadata"]
+        out["codec_metadata"] = (
+            capo_mediaconvert.types.codec_metadata._deserialize_json(
+                data["codecMetadata"]
+            )
         )
     if data.get("colorPrimaries") is not None:
         import capo_mediaconvert.types.color_primaries
 
         out["color_primaries"] = (
-            capo_mediaconvert.types.color_primaries.deserialize_json(
+            capo_mediaconvert.types.color_primaries._deserialize_json(
                 data["colorPrimaries"]
             )
         )
@@ -78,20 +80,20 @@ def deserialize_json(data: dict) -> VideoProperties:
         import capo_mediaconvert.types.aspect_ratio
 
         out["display_aspect_ratio"] = (
-            capo_mediaconvert.types.aspect_ratio.deserialize_json(
+            capo_mediaconvert.types.aspect_ratio._deserialize_json(
                 data["displayAspectRatio"]
             )
         )
     if data.get("frameRate") is not None:
         import capo_mediaconvert.types.frame_rate
 
-        out["frame_rate"] = capo_mediaconvert.types.frame_rate.deserialize_json(
+        out["frame_rate"] = capo_mediaconvert.types.frame_rate._deserialize_json(
             data["frameRate"]
         )
     if data.get("hdrMetadata") is not None:
         import capo_mediaconvert.types.hdr_metadata
 
-        out["hdr_metadata"] = capo_mediaconvert.types.hdr_metadata.deserialize_json(
+        out["hdr_metadata"] = capo_mediaconvert.types.hdr_metadata._deserialize_json(
             data["hdrMetadata"]
         )
     if data.get("height") is not None:
@@ -100,7 +102,7 @@ def deserialize_json(data: dict) -> VideoProperties:
         import capo_mediaconvert.types.matrix_coefficients
 
         out["matrix_coefficients"] = (
-            capo_mediaconvert.types.matrix_coefficients.deserialize_json(
+            capo_mediaconvert.types.matrix_coefficients._deserialize_json(
                 data["matrixCoefficients"]
             )
         )
@@ -110,7 +112,7 @@ def deserialize_json(data: dict) -> VideoProperties:
         import capo_mediaconvert.types.aspect_ratio
 
         out["sample_aspect_ratio"] = (
-            capo_mediaconvert.types.aspect_ratio.deserialize_json(
+            capo_mediaconvert.types.aspect_ratio._deserialize_json(
                 data["sampleAspectRatio"]
             )
         )
@@ -118,7 +120,7 @@ def deserialize_json(data: dict) -> VideoProperties:
         import capo_mediaconvert.types.transfer_characteristics
 
         out["transfer_characteristics"] = (
-            capo_mediaconvert.types.transfer_characteristics.deserialize_json(
+            capo_mediaconvert.types.transfer_characteristics._deserialize_json(
                 data["transferCharacteristics"]
             )
         )

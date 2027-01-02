@@ -13,7 +13,7 @@ FeatureScoreMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FeatureScoreMap) -> dict:
+def _serialize_json(input_to_serialize: FeatureScoreMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = (

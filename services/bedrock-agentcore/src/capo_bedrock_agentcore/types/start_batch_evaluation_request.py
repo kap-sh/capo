@@ -55,25 +55,25 @@ class StartBatchEvaluationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBatchEvaluationRequest) -> dict:
+def _serialize_json(value: StartBatchEvaluationRequest) -> dict:
     out: dict = {}
     out["batchEvaluationName"] = value["batch_evaluation_name"]
     if "evaluators" in value:
         import capo_bedrock_agentcore.types.evaluator_list
 
-        out["evaluators"] = capo_bedrock_agentcore.types.evaluator_list.serialize_json(
+        out["evaluators"] = capo_bedrock_agentcore.types.evaluator_list._serialize_json(
             value["evaluators"]
         )
     if "insights" in value:
         import capo_bedrock_agentcore.types.insight_list
 
-        out["insights"] = capo_bedrock_agentcore.types.insight_list.serialize_json(
+        out["insights"] = capo_bedrock_agentcore.types.insight_list._serialize_json(
             value["insights"]
         )
     import capo_bedrock_agentcore.types.data_source_config
 
     out["dataSourceConfig"] = (
-        capo_bedrock_agentcore.types.data_source_config.serialize_json(
+        capo_bedrock_agentcore.types.data_source_config._serialize_json(
             value["data_source_config"]
         )
     )
@@ -83,14 +83,14 @@ def serialize_json(value: StartBatchEvaluationRequest) -> dict:
         import capo_bedrock_agentcore.types.evaluation_metadata
 
         out["evaluationMetadata"] = (
-            capo_bedrock_agentcore.types.evaluation_metadata.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_metadata._serialize_json(
                 value["evaluation_metadata"]
             )
         )
     if "tags" in value:
         import capo_bedrock_agentcore.types.tags_map
 
-        out["tags"] = capo_bedrock_agentcore.types.tags_map.serialize_json(
+        out["tags"] = capo_bedrock_agentcore.types.tags_map._serialize_json(
             value["tags"]
         )
     if "kms_key_arn" in value:
@@ -100,14 +100,16 @@ def serialize_json(value: StartBatchEvaluationRequest) -> dict:
     if "output_config" in value:
         import capo_bedrock_agentcore.types.output_config
 
-        out["outputConfig"] = capo_bedrock_agentcore.types.output_config.serialize_json(
-            value["output_config"]
+        out["outputConfig"] = (
+            capo_bedrock_agentcore.types.output_config._serialize_json(
+                value["output_config"]
+            )
         )
     if "dataset_execution_config" in value:
         import capo_bedrock_agentcore.types.dataset_execution_config
 
         out["datasetExecutionConfig"] = (
-            capo_bedrock_agentcore.types.dataset_execution_config.serialize_json(
+            capo_bedrock_agentcore.types.dataset_execution_config._serialize_json(
                 value["dataset_execution_config"]
             )
         )

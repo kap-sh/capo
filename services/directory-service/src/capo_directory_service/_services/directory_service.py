@@ -382,7 +382,7 @@ class DirectoryServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DirectoryServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -472,11 +472,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.accept_shared_directory_result
 
-            return capo_directory_service.types.accept_shared_directory_result.redact_sensitive(
+            return capo_directory_service.types.accept_shared_directory_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptSharedDirectory", redact_output=_redact_output),
         )
@@ -551,7 +551,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddIpRoutes")
         )
         input_: capo_directory_service.types.add_ip_routes_request.AddIpRoutesRequest = {
@@ -624,7 +624,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddRegion")
         )
         input_: capo_directory_service.types.add_region_request.AddRegionRequest = {
@@ -694,7 +694,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTagsToResource")
         )
         input_: capo_directory_service.types.add_tags_to_resource_request.AddTagsToResourceRequest = {
@@ -761,7 +761,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSchemaExtension")
         )
         input_: capo_directory_service.types.cancel_schema_extension_request.CancelSchemaExtensionRequest = {
@@ -852,13 +852,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.connect_directory_request
 
-            return (
-                capo_directory_service.types.connect_directory_request.redact_sensitive(
-                    input_
-                )
+            return capo_directory_service.types.connect_directory_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ConnectDirectory", redact_input=_redact_input),
         )
@@ -938,7 +936,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAlias")
         )
         input_: capo_directory_service.types.create_alias_request.CreateAliasRequest = {
@@ -1026,12 +1024,12 @@ class DirectoryServiceClient:
             import capo_directory_service.types.create_computer_request
 
             return (
-                capo_directory_service.types.create_computer_request.redact_sensitive(
+                capo_directory_service.types.create_computer_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateComputer", redact_input=_redact_input),
         )
@@ -1118,7 +1116,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConditionalForwarder")
         )
         input_: capo_directory_service.types.create_conditional_forwarder_request.CreateConditionalForwarderRequest = {
@@ -1216,12 +1214,12 @@ class DirectoryServiceClient:
             import capo_directory_service.types.create_directory_request
 
             return (
-                capo_directory_service.types.create_directory_request.redact_sensitive(
+                capo_directory_service.types.create_directory_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDirectory", redact_input=_redact_input),
         )
@@ -1300,7 +1298,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHybridAD")
         )
         input_: capo_directory_service.types.create_hybrid_ad_request.CreateHybridADRequest = {
@@ -1366,7 +1364,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLogSubscription")
         )
         input_: capo_directory_service.types.create_log_subscription_request.CreateLogSubscriptionRequest = {
@@ -1460,11 +1458,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.create_microsoft_ad_request
 
-            return capo_directory_service.types.create_microsoft_ad_request.redact_sensitive(
+            return capo_directory_service.types.create_microsoft_ad_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMicrosoftAD", redact_input=_redact_input),
         )
@@ -1547,7 +1545,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_directory_service.types.create_snapshot_request.CreateSnapshotRequest = {
@@ -1643,11 +1641,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.create_trust_request
 
-            return capo_directory_service.types.create_trust_request.redact_sensitive(
+            return capo_directory_service.types.create_trust_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTrust", redact_input=_redact_input),
         )
@@ -1721,7 +1719,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteADAssessment")
         )
         input_: capo_directory_service.types.delete_ad_assessment_request.DeleteADAssessmentRequest = {
@@ -1790,7 +1788,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConditionalForwarder")
         )
         input_: capo_directory_service.types.delete_conditional_forwarder_request.DeleteConditionalForwarderRequest = {
@@ -1855,7 +1853,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDirectory")
         )
         input_: capo_directory_service.types.delete_directory_request.DeleteDirectoryRequest = {
@@ -1914,7 +1912,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLogSubscription")
         )
         input_: capo_directory_service.types.delete_log_subscription_request.DeleteLogSubscriptionRequest = {
@@ -1979,7 +1977,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_directory_service.types.delete_snapshot_request.DeleteSnapshotRequest = {
@@ -2049,7 +2047,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrust")
         )
         input_: capo_directory_service.types.delete_trust_request.DeleteTrustRequest = {
@@ -2118,7 +2116,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterCertificate")
         )
         input_: capo_directory_service.types.deregister_certificate_request.DeregisterCertificateRequest = {
@@ -2186,7 +2184,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterEventTopic")
         )
         input_: capo_directory_service.types.deregister_event_topic_request.DeregisterEventTopicRequest = {
@@ -2247,7 +2245,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeADAssessment")
         )
         input_: capo_directory_service.types.describe_ad_assessment_request.DescribeADAssessmentRequest = {
@@ -2306,7 +2304,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCAEnrollmentPolicy")
         )
         input_: capo_directory_service.types.describe_ca_enrollment_policy_request.DescribeCAEnrollmentPolicyRequest = {
@@ -2369,7 +2367,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCertificate")
         )
         input_: capo_directory_service.types.describe_certificate_request.DescribeCertificateRequest = {
@@ -2441,7 +2439,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientAuthenticationSettings")
         )
         input_: capo_directory_service.types.describe_client_authentication_settings_request.DescribeClientAuthenticationSettingsRequest = {
@@ -2548,7 +2546,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConditionalForwarders")
         )
         input_: capo_directory_service.types.describe_conditional_forwarders_request.DescribeConditionalForwardersRequest = {
@@ -2629,11 +2627,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.describe_directories_result
 
-            return capo_directory_service.types.describe_directories_result.redact_sensitive(
+            return capo_directory_service.types.describe_directories_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeDirectories", redact_output=_redact_output),
         )
@@ -2726,7 +2724,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDirectoryDataAccess")
         )
         input_: capo_directory_service.types.describe_directory_data_access_request.DescribeDirectoryDataAccessRequest = {
@@ -2797,7 +2795,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomainControllers")
         )
         input_: capo_directory_service.types.describe_domain_controllers_request.DescribeDomainControllersRequest = {
@@ -2902,7 +2900,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEventTopics")
         )
         input_: capo_directory_service.types.describe_event_topics_request.DescribeEventTopicsRequest = {}
@@ -2973,7 +2971,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHybridADUpdate")
         )
         input_: capo_directory_service.types.describe_hybrid_ad_update_request.DescribeHybridADUpdateRequest = {
@@ -3117,7 +3115,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLDAPSSettings")
         )
         input_: capo_directory_service.types.describe_ldaps_settings_request.DescribeLDAPSSettingsRequest = {
@@ -3221,7 +3219,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegions")
         )
         input_: capo_directory_service.types.describe_regions_request.DescribeRegionsRequest = {
@@ -3322,7 +3320,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSettings")
         )
         input_: capo_directory_service.types.describe_settings_request.DescribeSettingsRequest = {
@@ -3402,11 +3400,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.describe_shared_directories_result
 
-            return capo_directory_service.types.describe_shared_directories_result.redact_sensitive(
+            return capo_directory_service.types.describe_shared_directories_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeSharedDirectories", redact_output=_redact_output),
         )
@@ -3523,7 +3521,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshots")
         )
         input_: capo_directory_service.types.describe_snapshots_request.DescribeSnapshotsRequest = {}
@@ -3638,7 +3636,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrusts")
         )
         input_: capo_directory_service.types.describe_trusts_request.DescribeTrustsRequest = {}
@@ -3745,7 +3743,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeUpdateDirectory")
         )
         input_: capo_directory_service.types.describe_update_directory_request.DescribeUpdateDirectoryRequest = {
@@ -3843,7 +3841,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableCAEnrollmentPolicy")
         )
         input_: capo_directory_service.types.disable_ca_enrollment_policy_request.DisableCAEnrollmentPolicyRequest = {
@@ -3906,7 +3904,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableClientAuthentication")
         )
         input_: capo_directory_service.types.disable_client_authentication_request.DisableClientAuthenticationRequest = {
@@ -3969,7 +3967,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableDirectoryDataAccess")
         )
         input_: capo_directory_service.types.disable_directory_data_access_request.DisableDirectoryDataAccessRequest = {
@@ -4033,7 +4031,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableLDAPS")
         )
         input_: capo_directory_service.types.disable_ldaps_request.DisableLDAPSRequest = {
@@ -4098,7 +4096,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableRadius")
         )
         input_: capo_directory_service.types.disable_radius_request.DisableRadiusRequest = {
@@ -4175,11 +4173,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.disable_sso_request
 
-            return capo_directory_service.types.disable_sso_request.redact_sensitive(
+            return capo_directory_service.types.disable_sso_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableSso", redact_input=_redact_input)
         )
         input_: capo_directory_service.types.disable_sso_request.DisableSsoRequest = {
@@ -4249,7 +4247,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableCAEnrollmentPolicy")
         )
         input_: capo_directory_service.types.enable_ca_enrollment_policy_request.EnableCAEnrollmentPolicyRequest = {
@@ -4314,7 +4312,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableClientAuthentication")
         )
         input_: capo_directory_service.types.enable_client_authentication_request.EnableClientAuthenticationRequest = {
@@ -4377,7 +4375,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableDirectoryDataAccess")
         )
         input_: capo_directory_service.types.enable_directory_data_access_request.EnableDirectoryDataAccessRequest = {
@@ -4442,7 +4440,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableLDAPS")
         )
         input_: capo_directory_service.types.enable_ldaps_request.EnableLDAPSRequest = {
@@ -4516,11 +4514,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.enable_radius_request
 
-            return capo_directory_service.types.enable_radius_request.redact_sensitive(
+            return capo_directory_service.types.enable_radius_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableRadius", redact_input=_redact_input),
         )
@@ -4599,11 +4597,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.enable_sso_request
 
-            return capo_directory_service.types.enable_sso_request.redact_sensitive(
+            return capo_directory_service.types.enable_sso_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSso", redact_input=_redact_input)
         )
         input_: capo_directory_service.types.enable_sso_request.EnableSsoRequest = {
@@ -4665,7 +4663,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDirectoryLimits")
         )
         input_: capo_directory_service.types.get_directory_limits_request.GetDirectoryLimitsRequest = {}
@@ -4727,7 +4725,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSnapshotLimits")
         )
         input_: capo_directory_service.types.get_snapshot_limits_request.GetSnapshotLimitsRequest = {
@@ -4797,7 +4795,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListADAssessments")
         )
         input_: capo_directory_service.types.list_ad_assessments_request.ListADAssessmentsRequest = {}
@@ -4898,7 +4896,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCertificates")
         )
         input_: capo_directory_service.types.list_certificates_request.ListCertificatesRequest = {
@@ -5000,7 +4998,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIpRoutes")
         )
         input_: capo_directory_service.types.list_ip_routes_request.ListIpRoutesRequest = {
@@ -5097,7 +5095,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLogSubscriptions")
         )
         input_: capo_directory_service.types.list_log_subscriptions_request.ListLogSubscriptionsRequest = {}
@@ -5200,7 +5198,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemaExtensions")
         )
         input_: capo_directory_service.types.list_schema_extensions_request.ListSchemaExtensionsRequest = {
@@ -5302,7 +5300,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_directory_service.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5406,7 +5404,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterCertificate")
         )
         input_: capo_directory_service.types.register_certificate_request.RegisterCertificateRequest = {
@@ -5478,7 +5476,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterEventTopic")
         )
         input_: capo_directory_service.types.register_event_topic_request.RegisterEventTopicRequest = {
@@ -5539,7 +5537,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectSharedDirectory")
         )
         input_: capo_directory_service.types.reject_shared_directory_request.RejectSharedDirectoryRequest = {
@@ -5611,7 +5609,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveIpRoutes")
         )
         input_: capo_directory_service.types.remove_ip_routes_request.RemoveIpRoutesRequest = {
@@ -5676,7 +5674,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveRegion")
         )
         input_: capo_directory_service.types.remove_region_request.RemoveRegionRequest = {
@@ -5743,7 +5741,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTagsFromResource")
         )
         input_: capo_directory_service.types.remove_tags_from_resource_request.RemoveTagsFromResourceRequest = {
@@ -5815,11 +5813,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.reset_user_password_request
 
-            return capo_directory_service.types.reset_user_password_request.redact_sensitive(
+            return capo_directory_service.types.reset_user_password_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResetUserPassword", redact_input=_redact_input),
         )
@@ -5887,7 +5885,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreFromSnapshot")
         )
         input_: capo_directory_service.types.restore_from_snapshot_request.RestoreFromSnapshotRequest = {
@@ -5964,12 +5962,12 @@ class DirectoryServiceClient:
             import capo_directory_service.types.share_directory_request
 
             return (
-                capo_directory_service.types.share_directory_request.redact_sensitive(
+                capo_directory_service.types.share_directory_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ShareDirectory", redact_input=_redact_input),
         )
@@ -6041,7 +6039,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartADAssessment")
         )
         input_: capo_directory_service.types.start_ad_assessment_request.StartADAssessmentRequest = {}
@@ -6116,7 +6114,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSchemaExtension")
         )
         input_: capo_directory_service.types.start_schema_extension_request.StartSchemaExtensionRequest = {
@@ -6181,7 +6179,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnshareDirectory")
         )
         input_: capo_directory_service.types.unshare_directory_request.UnshareDirectoryRequest = {
@@ -6259,7 +6257,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConditionalForwarder")
         )
         input_: capo_directory_service.types.update_conditional_forwarder_request.UpdateConditionalForwarderRequest = {
@@ -6346,7 +6344,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDirectorySetup")
         )
         input_: capo_directory_service.types.update_directory_setup_request.UpdateDirectorySetupRequest = {
@@ -6424,7 +6422,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHybridAD")
         )
         input_: capo_directory_service.types.update_hybrid_ad_request.UpdateHybridADRequest = {
@@ -6494,7 +6492,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNumberOfDomainControllers")
         )
         input_: capo_directory_service.types.update_number_of_domain_controllers_request.UpdateNumberOfDomainControllersRequest = {
@@ -6567,11 +6565,11 @@ class DirectoryServiceClient:
         ) -> dict[str, Any]:
             import capo_directory_service.types.update_radius_request
 
-            return capo_directory_service.types.update_radius_request.redact_sensitive(
+            return capo_directory_service.types.update_radius_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRadius", redact_input=_redact_input),
         )
@@ -6638,7 +6636,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSettings")
         )
         input_: capo_directory_service.types.update_settings_request.UpdateSettingsRequest = {
@@ -6702,7 +6700,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTrust")
         )
         input_: capo_directory_service.types.update_trust_request.UpdateTrustRequest = {
@@ -6770,7 +6768,7 @@ class DirectoryServiceClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyTrust")
         )
         input_: capo_directory_service.types.verify_trust_request.VerifyTrustRequest = {

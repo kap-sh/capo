@@ -47,7 +47,7 @@ class BillScenarioSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BillScenarioSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BillScenarioSummary:
     out: BillScenarioSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioSummary:
         import capo_bcm_pricing_calculator.types.bill_interval
 
         out["bill_interval"] = (
-            capo_bcm_pricing_calculator.types.bill_interval.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_interval._deserialize_aws_json_1_0(
                 data["billInterval"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioSummary:
         import capo_bcm_pricing_calculator.types.bill_scenario_status
 
         out["status"] = (
-            capo_bcm_pricing_calculator.types.bill_scenario_status.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_scenario_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioSummary:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioSummary:
         import capo_bcm_pricing_calculator.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_bcm_pricing_calculator.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["expiresAt"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> BillScenarioSummary:
         import capo_bcm_pricing_calculator.types.group_sharing_preference_enum
 
         out["group_sharing_preference"] = (
-            capo_bcm_pricing_calculator.types.group_sharing_preference_enum.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.group_sharing_preference_enum._deserialize_aws_json_1_0(
                 data["groupSharingPreference"]
             )
         )

@@ -14,13 +14,13 @@ class TerraformSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerraformSource) -> dict:
+def _serialize_json(value: TerraformSource) -> dict:
     out: dict = {}
     out["s3StateFileUrl"] = value["s3_state_file_url"]
     return out
 
 
-def deserialize_json(data: dict) -> TerraformSource:
+def _deserialize_json(data: dict) -> TerraformSource:
     out: TerraformSource = {}  # type: ignore[typeddict-item]
     if data.get("s3StateFileUrl") is not None:
         out["s3_state_file_url"] = data["s3StateFileUrl"]

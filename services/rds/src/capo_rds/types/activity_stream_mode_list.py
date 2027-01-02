@@ -11,14 +11,14 @@ ActivityStreamModeList: TypeAlias = list["capo_rds.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ActivityStreamModeList:
+def _deserialize_query(el: Element) -> ActivityStreamModeList:
     out: ActivityStreamModeList = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ActivityStreamModeList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ActivityStreamModeList:
     out: ActivityStreamModeList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

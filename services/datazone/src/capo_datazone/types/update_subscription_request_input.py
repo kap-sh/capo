@@ -20,13 +20,13 @@ class UpdateSubscriptionRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSubscriptionRequestInput) -> dict:
+def _serialize_json(value: UpdateSubscriptionRequestInput) -> dict:
     out: dict = {}
     out["requestReason"] = value["request_reason"]
     return out
 
 
-def redact_sensitive(value: UpdateSubscriptionRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSubscriptionRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_reason" in value:
         out["request_reason"] = "*** Sensitive Data Redacted ***"

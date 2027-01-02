@@ -32,7 +32,7 @@ class RevenueBreakdown(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RevenueBreakdown:
+def _deserialize_aws_json_1_1(data: dict) -> RevenueBreakdown:
     out: RevenueBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("TotalAmount") is not None:
         out["total_amount"] = data["TotalAmount"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> RevenueBreakdown:
     if data.get("Currency") is not None:
         import capo_wafv2.types.currency
 
-        out["currency"] = capo_wafv2.types.currency.deserialize_aws_json_1_1(
+        out["currency"] = capo_wafv2.types.currency._deserialize_aws_json_1_1(
             data["Currency"]
         )
     if data.get("TotalSettled") is not None:

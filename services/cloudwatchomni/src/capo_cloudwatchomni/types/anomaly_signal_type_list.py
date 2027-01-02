@@ -11,10 +11,10 @@ AnomalySignalTypeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnomalySignalTypeList) -> list:
+def _serialize_cbor(value: AnomalySignalTypeList) -> list:
     import capo_cloudwatchomni.types.anomaly_signal_type
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.anomaly_signal_type.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.anomaly_signal_type._serialize_cbor(item))
     return out

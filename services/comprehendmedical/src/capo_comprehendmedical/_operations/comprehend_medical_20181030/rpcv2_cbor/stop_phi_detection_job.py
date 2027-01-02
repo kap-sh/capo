@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerException":
-            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_comprehendmedical.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_comprehendmedical.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_comprehendmedical.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_comprehendmedical.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.stop_phi_detection_job_response.StopPHIDetectionJobResponse:
-    out: capo_comprehendmedical.types.stop_phi_detection_job_response.StopPHIDetectionJobResponse = capo_comprehendmedical.types.stop_phi_detection_job_response.deserialize_cbor(
+    out: capo_comprehendmedical.types.stop_phi_detection_job_response.StopPHIDetectionJobResponse = capo_comprehendmedical.types.stop_phi_detection_job_response._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_comprehendmedical.types.stop_phi_detection_job_response.StopPHIDetectionJobResponse:
-    out: capo_comprehendmedical.types.stop_phi_detection_job_response.StopPHIDetectionJobResponse = capo_comprehendmedical.types.stop_phi_detection_job_response.deserialize_cbor(
+    out: capo_comprehendmedical.types.stop_phi_detection_job_response.StopPHIDetectionJobResponse = capo_comprehendmedical.types.stop_phi_detection_job_response._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_comprehendmedical.types.stop_phi_detection_job_request.serialize_cbor(
+        capo_comprehendmedical.types.stop_phi_detection_job_request._serialize_cbor(
             input_
         )
     )

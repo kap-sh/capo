@@ -26,12 +26,12 @@ class PermissionCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionCondition) -> dict:
+def _serialize_json(value: PermissionCondition) -> dict:
     out: dict = {}
     import capo_qbusiness.types.permission_condition_operator
 
     out["conditionOperator"] = (
-        capo_qbusiness.types.permission_condition_operator.serialize_json(
+        capo_qbusiness.types.permission_condition_operator._serialize_json(
             value["condition_operator"]
         )
     )
@@ -39,7 +39,7 @@ def serialize_json(value: PermissionCondition) -> dict:
     import capo_qbusiness.types.permission_condition_values
 
     out["conditionValues"] = (
-        capo_qbusiness.types.permission_condition_values.serialize_json(
+        capo_qbusiness.types.permission_condition_values._serialize_json(
             value["condition_values"]
         )
     )

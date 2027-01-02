@@ -10,9 +10,9 @@ WebhookHmacEncoding: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookHmacEncoding) -> str:
+def _serialize_cbor(value: WebhookHmacEncoding) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> WebhookHmacEncoding:
+def _deserialize_cbor(data: str) -> WebhookHmacEncoding:
     return cast(WebhookHmacEncoding, data)

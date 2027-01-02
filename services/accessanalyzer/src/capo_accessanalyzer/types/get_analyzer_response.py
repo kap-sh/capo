@@ -16,12 +16,12 @@ class GetAnalyzerResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAnalyzerResponse:
+def _deserialize_json(data: dict) -> GetAnalyzerResponse:
     out: GetAnalyzerResponse = {}  # type: ignore[typeddict-item]
     if data.get("analyzer") is not None:
         import capo_accessanalyzer.types.analyzer_summary
 
-        out["analyzer"] = capo_accessanalyzer.types.analyzer_summary.deserialize_json(
+        out["analyzer"] = capo_accessanalyzer.types.analyzer_summary._deserialize_json(
             data["analyzer"]
         )
     else:

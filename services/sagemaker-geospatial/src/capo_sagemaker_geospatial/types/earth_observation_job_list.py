@@ -11,7 +11,7 @@ EarthObservationJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EarthObservationJobList:
+def _deserialize_json(data: list) -> EarthObservationJobList:
     import capo_sagemaker_geospatial.types.list_earth_observation_job_output_config
 
     out: EarthObservationJobList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EarthObservationJobList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_geospatial.types.list_earth_observation_job_output_config.deserialize_json(
+            capo_sagemaker_geospatial.types.list_earth_observation_job_output_config._deserialize_json(
                 item
             )
         )

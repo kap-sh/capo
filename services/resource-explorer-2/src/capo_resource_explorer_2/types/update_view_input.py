@@ -21,27 +21,27 @@ class UpdateViewInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateViewInput) -> dict:
+def _serialize_json(value: UpdateViewInput) -> dict:
     out: dict = {}
     out["ViewArn"] = value["view_arn"]
     if "included_properties" in value:
         import capo_resource_explorer_2.types.included_property_list
 
         out["IncludedProperties"] = (
-            capo_resource_explorer_2.types.included_property_list.serialize_json(
+            capo_resource_explorer_2.types.included_property_list._serialize_json(
                 value["included_properties"]
             )
         )
     if "filters" in value:
         import capo_resource_explorer_2.types.search_filter
 
-        out["Filters"] = capo_resource_explorer_2.types.search_filter.serialize_json(
+        out["Filters"] = capo_resource_explorer_2.types.search_filter._serialize_json(
             value["filters"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateViewInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateViewInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         out["filters"] = "*** Sensitive Data Redacted ***"

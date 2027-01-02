@@ -11,12 +11,12 @@ AccessPointDescriptions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessPointDescriptions:
+def _deserialize_json(data: list) -> AccessPointDescriptions:
     import capo_efs.types.access_point_description
 
     out: AccessPointDescriptions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_efs.types.access_point_description.deserialize_json(item))
+        out.append(capo_efs.types.access_point_description._deserialize_json(item))
     return out

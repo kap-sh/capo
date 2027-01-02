@@ -11,21 +11,21 @@ AssignedSessionActions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssignedSessionActions:
+def _deserialize_json(data: list) -> AssignedSessionActions:
     import capo_deadline.types.assigned_session_action
 
     out: AssignedSessionActions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.assigned_session_action.deserialize_json(item))
+        out.append(capo_deadline.types.assigned_session_action._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AssignedSessionActions) -> list[Any]:
+def _redact_sensitive(value: AssignedSessionActions) -> list[Any]:
     import capo_deadline.types.assigned_session_action
 
     return [
-        capo_deadline.types.assigned_session_action.redact_sensitive(item)
+        capo_deadline.types.assigned_session_action._redact_sensitive(item)
         for item in value
     ]

@@ -16,7 +16,7 @@ class RetryPipelineExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetryPipelineExecutionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RetryPipelineExecutionResponse:
     out: RetryPipelineExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineExecutionArn") is not None:
         out["pipeline_execution_arn"] = data["PipelineExecutionArn"]

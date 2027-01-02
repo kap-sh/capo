@@ -11,13 +11,13 @@ CreateFirewallRuleEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFirewallRuleEntries) -> list:
+def _serialize_aws_json_1_1(value: CreateFirewallRuleEntries) -> list:
     import capo_route53resolver.types.create_firewall_rule_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_route53resolver.types.create_firewall_rule_entry.serialize_aws_json_1_1(
+            capo_route53resolver.types.create_firewall_rule_entry._serialize_aws_json_1_1(
                 item
             )
         )

@@ -11,12 +11,12 @@ __listOfHlsManifest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfHlsManifest:
+def _deserialize_json(data: list) -> __listOfHlsManifest:
     import capo_mediapackage.types.hls_manifest
 
     out: __listOfHlsManifest = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediapackage.types.hls_manifest.deserialize_json(item))
+        out.append(capo_mediapackage.types.hls_manifest._deserialize_json(item))
     return out

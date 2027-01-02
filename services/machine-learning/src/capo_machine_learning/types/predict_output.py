@@ -13,13 +13,13 @@ class PredictOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PredictOutput:
+def _deserialize_aws_json_1_1(data: dict) -> PredictOutput:
     out: PredictOutput = {}  # type: ignore[typeddict-item]
     if data.get("Prediction") is not None:
         import capo_machine_learning.types.prediction
 
         out["prediction"] = (
-            capo_machine_learning.types.prediction.deserialize_aws_json_1_1(
+            capo_machine_learning.types.prediction._deserialize_aws_json_1_1(
                 data["Prediction"]
             )
         )

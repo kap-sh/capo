@@ -18,7 +18,7 @@ class ResourcePolicy(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourcePolicy:
+def _deserialize_query(el: Element) -> ResourcePolicy:
     out: ResourcePolicy = {}  # type: ignore[typeddict-item]
     child_resource_arn = el.find("ResourceArn")
     if child_resource_arn is not None:

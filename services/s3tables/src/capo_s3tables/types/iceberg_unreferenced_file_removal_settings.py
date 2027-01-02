@@ -20,7 +20,7 @@ class IcebergUnreferencedFileRemovalSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcebergUnreferencedFileRemovalSettings) -> dict:
+def _serialize_json(value: IcebergUnreferencedFileRemovalSettings) -> dict:
     out: dict = {}
     if "unreferenced_days" in value:
         out["unreferencedDays"] = value["unreferenced_days"]
@@ -29,7 +29,7 @@ def serialize_json(value: IcebergUnreferencedFileRemovalSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IcebergUnreferencedFileRemovalSettings:
+def _deserialize_json(data: dict) -> IcebergUnreferencedFileRemovalSettings:
     out: IcebergUnreferencedFileRemovalSettings = {}  # type: ignore[typeddict-item]
     if data.get("unreferencedDays") is not None:
         out["unreferenced_days"] = data["unreferencedDays"]

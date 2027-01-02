@@ -17,29 +17,29 @@ class RegisterTaskDefinitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisterTaskDefinitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RegisterTaskDefinitionResponse:
     out: RegisterTaskDefinitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskDefinition") is not None:
         import capo_ecs.types.task_definition
 
         out["task_definition"] = (
-            capo_ecs.types.task_definition.deserialize_aws_json_1_1(
+            capo_ecs.types.task_definition._deserialize_aws_json_1_1(
                 data["taskDefinition"]
             )
         )
     if data.get("tags") is not None:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecs.types.tags._deserialize_aws_json_1_1(data["tags"])
     return out
 
 
-def redact_sensitive(value: RegisterTaskDefinitionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RegisterTaskDefinitionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task_definition" in value:
         import capo_ecs.types.task_definition
 
-        out["task_definition"] = capo_ecs.types.task_definition.redact_sensitive(
+        out["task_definition"] = capo_ecs.types.task_definition._redact_sensitive(
             value["task_definition"]
         )
     return out

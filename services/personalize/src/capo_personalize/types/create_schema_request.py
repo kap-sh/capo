@@ -20,14 +20,14 @@ class CreateSchemaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSchemaRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSchemaRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["schema"] = value["schema"]
     if "domain" in value:
         import capo_personalize.types.domain
 
-        out["domain"] = capo_personalize.types.domain.serialize_aws_json_1_1(
+        out["domain"] = capo_personalize.types.domain._serialize_aws_json_1_1(
             value["domain"]
         )
     return out

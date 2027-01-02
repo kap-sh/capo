@@ -30,14 +30,14 @@ class UpdateChannelPlacementGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateChannelPlacementGroupResponse:
+def _deserialize_json(data: dict) -> UpdateChannelPlacementGroupResponse:
     out: UpdateChannelPlacementGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("channels") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["channels"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["channels"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["channels"]
         )
     if data.get("clusterId") is not None:
@@ -49,14 +49,14 @@ def deserialize_json(data: dict) -> UpdateChannelPlacementGroupResponse:
     if data.get("nodes") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["nodes"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["nodes"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["nodes"]
         )
     if data.get("state") is not None:
         import capo_medialive.types.channel_placement_group_state
 
         out["state"] = (
-            capo_medialive.types.channel_placement_group_state.deserialize_json(
+            capo_medialive.types.channel_placement_group_state._deserialize_json(
                 data["state"]
             )
         )

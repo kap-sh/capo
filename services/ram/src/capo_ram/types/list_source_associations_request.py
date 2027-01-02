@@ -31,13 +31,13 @@ class ListSourceAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSourceAssociationsRequest) -> dict:
+def _serialize_json(value: ListSourceAssociationsRequest) -> dict:
     out: dict = {}
     if "resource_share_arns" in value:
         import capo_ram.types.resource_share_arn_list
 
         out["resourceShareArns"] = (
-            capo_ram.types.resource_share_arn_list.serialize_json(
+            capo_ram.types.resource_share_arn_list._serialize_json(
                 value["resource_share_arns"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: ListSourceAssociationsRequest) -> dict:
         import capo_ram.types.resource_share_association_status
 
         out["associationStatus"] = (
-            capo_ram.types.resource_share_association_status.serialize_json(
+            capo_ram.types.resource_share_association_status._serialize_json(
                 value["association_status"]
             )
         )

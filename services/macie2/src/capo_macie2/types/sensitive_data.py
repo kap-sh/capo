@@ -11,12 +11,12 @@ SensitiveData: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SensitiveData:
+def _deserialize_json(data: list) -> SensitiveData:
     import capo_macie2.types.sensitive_data_item
 
     out: SensitiveData = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.sensitive_data_item.deserialize_json(item))
+        out.append(capo_macie2.types.sensitive_data_item._deserialize_json(item))
     return out

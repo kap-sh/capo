@@ -16,13 +16,13 @@ class CreateRouteServerResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateRouteServerResult:
+def _deserialize_ec2_query(el: Element) -> CreateRouteServerResult:
     out: CreateRouteServerResult = {}  # type: ignore[typeddict-item]
     child_route_server = el.find("routeServer")
     if child_route_server is not None:
         import capo_ec2.types.route_server
 
-        out["route_server"] = capo_ec2.types.route_server.deserialize_ec2_query(
+        out["route_server"] = capo_ec2.types.route_server._deserialize_ec2_query(
             child_route_server
         )
     return out

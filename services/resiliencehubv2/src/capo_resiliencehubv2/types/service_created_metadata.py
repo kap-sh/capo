@@ -8,6 +8,6 @@ class ServiceCreatedMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceCreatedMetadata:
+def _deserialize_json(data: dict) -> ServiceCreatedMetadata:
     out: ServiceCreatedMetadata = {}  # type: ignore[typeddict-item]
     return out

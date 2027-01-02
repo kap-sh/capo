@@ -20,7 +20,7 @@ class VideoOverlayInputClipping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoOverlayInputClipping) -> dict:
+def _serialize_json(value: VideoOverlayInputClipping) -> dict:
     out: dict = {}
     if "end_timecode" in value:
         out["endTimecode"] = value["end_timecode"]
@@ -29,7 +29,7 @@ def serialize_json(value: VideoOverlayInputClipping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoOverlayInputClipping:
+def _deserialize_json(data: dict) -> VideoOverlayInputClipping:
     out: VideoOverlayInputClipping = {}  # type: ignore[typeddict-item]
     if data.get("endTimecode") is not None:
         out["end_timecode"] = data["endTimecode"]

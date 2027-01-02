@@ -9,5 +9,5 @@ GeocodeIntendedUse: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodeIntendedUse) -> str:
+def _serialize_json(value: GeocodeIntendedUse) -> str:
     return value

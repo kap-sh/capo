@@ -8,6 +8,6 @@ class CreateBatchPredictionJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateBatchPredictionJobResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateBatchPredictionJobResult:
     out: CreateBatchPredictionJobResult = {}  # type: ignore[typeddict-item]
     return out

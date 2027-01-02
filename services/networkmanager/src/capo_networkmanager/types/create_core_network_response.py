@@ -14,12 +14,12 @@ class CreateCoreNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCoreNetworkResponse:
+def _deserialize_json(data: dict) -> CreateCoreNetworkResponse:
     out: CreateCoreNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetwork") is not None:
         import capo_networkmanager.types.core_network
 
-        out["core_network"] = capo_networkmanager.types.core_network.deserialize_json(
+        out["core_network"] = capo_networkmanager.types.core_network._deserialize_json(
             data["CoreNetwork"]
         )
     return out

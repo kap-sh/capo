@@ -19,19 +19,19 @@ class FragmentSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FragmentSelector) -> dict:
+def _serialize_json(value: FragmentSelector) -> dict:
     out: dict = {}
     import capo_kinesis_video_archived_media.types.fragment_selector_type
 
     out["FragmentSelectorType"] = (
-        capo_kinesis_video_archived_media.types.fragment_selector_type.serialize_json(
+        capo_kinesis_video_archived_media.types.fragment_selector_type._serialize_json(
             value["fragment_selector_type"]
         )
     )
     import capo_kinesis_video_archived_media.types.timestamp_range
 
     out["TimestampRange"] = (
-        capo_kinesis_video_archived_media.types.timestamp_range.serialize_json(
+        capo_kinesis_video_archived_media.types.timestamp_range._serialize_json(
             value["timestamp_range"]
         )
     )

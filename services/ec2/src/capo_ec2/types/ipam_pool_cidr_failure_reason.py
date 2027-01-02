@@ -21,13 +21,13 @@ class IpamPoolCidrFailureReason(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPoolCidrFailureReason:
+def _deserialize_ec2_query(el: Element) -> IpamPoolCidrFailureReason:
     out: IpamPoolCidrFailureReason = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:
         import capo_ec2.types.ipam_pool_cidr_failure_code
 
-        out["code"] = capo_ec2.types.ipam_pool_cidr_failure_code.deserialize_ec2_query(
+        out["code"] = capo_ec2.types.ipam_pool_cidr_failure_code._deserialize_ec2_query(
             child_code
         )
     child_message = el.find("message")

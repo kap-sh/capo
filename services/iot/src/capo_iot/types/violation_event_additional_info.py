@@ -14,12 +14,12 @@ class ViolationEventAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ViolationEventAdditionalInfo:
+def _deserialize_json(data: dict) -> ViolationEventAdditionalInfo:
     out: ViolationEventAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("confidenceLevel") is not None:
         import capo_iot.types.confidence_level
 
-        out["confidence_level"] = capo_iot.types.confidence_level.deserialize_json(
+        out["confidence_level"] = capo_iot.types.confidence_level._deserialize_json(
             data["confidenceLevel"]
         )
     return out

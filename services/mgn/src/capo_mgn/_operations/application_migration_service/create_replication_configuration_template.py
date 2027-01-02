@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_mgn.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_mgn.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "UninitializedAccountException":
-            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException.from_json(
+            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mgn.errors.validation_exception.ValidationException.from_json(
+            raise capo_mgn.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.replication_configuration_template.ReplicationConfigurationTemplate:
-    out: capo_mgn.types.replication_configuration_template.ReplicationConfigurationTemplate = capo_mgn.types.replication_configuration_template.deserialize_json(
+    out: capo_mgn.types.replication_configuration_template.ReplicationConfigurationTemplate = capo_mgn.types.replication_configuration_template._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.replication_configuration_template.ReplicationConfigurationTemplate:
-    out: capo_mgn.types.replication_configuration_template.ReplicationConfigurationTemplate = capo_mgn.types.replication_configuration_template.deserialize_json(
+    out: capo_mgn.types.replication_configuration_template.ReplicationConfigurationTemplate = capo_mgn.types.replication_configuration_template._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -111,7 +111,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mgn.types.create_replication_configuration_template_request.serialize_json(
+        capo_mgn.types.create_replication_configuration_template_request._serialize_json(
             input_
         ),
         allow_nan=False,

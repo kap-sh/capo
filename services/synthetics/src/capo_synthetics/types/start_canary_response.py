@@ -8,6 +8,6 @@ class StartCanaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartCanaryResponse:
+def _deserialize_json(data: dict) -> StartCanaryResponse:
     out: StartCanaryResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -17,13 +17,13 @@ class CustomerProfilesIntegrationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomerProfilesIntegrationConfig) -> dict:
+def _serialize_json(value: CustomerProfilesIntegrationConfig) -> dict:
     out: dict = {}
     out["domainArn"] = value["domain_arn"]
     import capo_connectcampaignsv2.types.object_type_names_map
 
     out["objectTypeNames"] = (
-        capo_connectcampaignsv2.types.object_type_names_map.serialize_json(
+        capo_connectcampaignsv2.types.object_type_names_map._serialize_json(
             value["object_type_names"]
         )
     )

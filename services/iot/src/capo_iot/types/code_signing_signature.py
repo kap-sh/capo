@@ -14,23 +14,23 @@ class CodeSigningSignature(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeSigningSignature) -> dict:
+def _serialize_json(value: CodeSigningSignature) -> dict:
     out: dict = {}
     if "inline_document" in value:
         import capo_iot.types.signature
 
-        out["inlineDocument"] = capo_iot.types.signature.serialize_json(
+        out["inlineDocument"] = capo_iot.types.signature._serialize_json(
             value["inline_document"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CodeSigningSignature:
+def _deserialize_json(data: dict) -> CodeSigningSignature:
     out: CodeSigningSignature = {}  # type: ignore[typeddict-item]
     if data.get("inlineDocument") is not None:
         import capo_iot.types.signature
 
-        out["inline_document"] = capo_iot.types.signature.deserialize_json(
+        out["inline_document"] = capo_iot.types.signature._deserialize_json(
             data["inlineDocument"]
         )
     return out

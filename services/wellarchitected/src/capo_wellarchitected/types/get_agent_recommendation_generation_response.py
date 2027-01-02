@@ -62,7 +62,7 @@ class GetAgentRecommendationGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentRecommendationGenerationResponse:
+def _deserialize_json(data: dict) -> GetAgentRecommendationGenerationResponse:
     out: GetAgentRecommendationGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationGenerationResponse:
     if data.get("status") is not None:
         import capo_wellarchitected.types.generation_status
 
-        out["status"] = capo_wellarchitected.types.generation_status.deserialize_json(
+        out["status"] = capo_wellarchitected.types.generation_status._deserialize_json(
             data["status"]
         )
     else:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationGenerationResponse:
         import capo_wellarchitected.types.generation_type
 
         out["generation_type"] = (
-            capo_wellarchitected.types.generation_type.deserialize_json(
+            capo_wellarchitected.types.generation_type._deserialize_json(
                 data["generationType"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationGenerationResponse:
         import capo_wellarchitected.types.generation_recommendation_types
 
         out["generation_recommendation_types"] = (
-            capo_wellarchitected.types.generation_recommendation_types.deserialize_json(
+            capo_wellarchitected.types.generation_recommendation_types._deserialize_json(
                 data["generationRecommendationTypes"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> GetAgentRecommendationGenerationResponse:
         import capo_wellarchitected.types.error_details
 
         out["error_details"] = (
-            capo_wellarchitected.types.error_details.deserialize_json(
+            capo_wellarchitected.types.error_details._deserialize_json(
                 data["errorDetails"]
             )
         )
@@ -155,17 +155,19 @@ def deserialize_json(data: dict) -> GetAgentRecommendationGenerationResponse:
     if data.get("scope") is not None:
         import capo_wellarchitected.types.scope
 
-        out["scope"] = capo_wellarchitected.types.scope.deserialize_json(data["scope"])
+        out["scope"] = capo_wellarchitected.types.scope._deserialize_json(data["scope"])
     if data.get("progress") is not None:
         import capo_wellarchitected.types.progress
 
-        out["progress"] = capo_wellarchitected.types.progress.deserialize_json(
+        out["progress"] = capo_wellarchitected.types.progress._deserialize_json(
             data["progress"]
         )
     return out
 
 
-def redact_sensitive(value: GetAgentRecommendationGenerationResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: GetAgentRecommendationGenerationResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "additional_context" in value:
         out["additional_context"] = "*** Sensitive Data Redacted ***"

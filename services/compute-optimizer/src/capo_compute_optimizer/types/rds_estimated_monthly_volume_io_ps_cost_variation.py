@@ -11,10 +11,10 @@ RDSEstimatedMonthlyVolumeIOPsCostVariation: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> RDSEstimatedMonthlyVolumeIOPsCostVariation:
+def _deserialize_aws_json_1_0(data: str) -> RDSEstimatedMonthlyVolumeIOPsCostVariation:
     return cast(RDSEstimatedMonthlyVolumeIOPsCostVariation, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> RDSEstimatedMonthlyVolumeIOPsCostVariation:
+def _deserialize_cbor(data: str) -> RDSEstimatedMonthlyVolumeIOPsCostVariation:
     return cast(RDSEstimatedMonthlyVolumeIOPsCostVariation, data)

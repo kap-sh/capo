@@ -27,13 +27,13 @@ class UpdateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppRequest) -> dict:
+def _serialize_json(value: UpdateAppRequest) -> dict:
     out: dict = {}
     if "source_config" in value:
         import capo_amplifygen3.types.app_update_source_config_request
 
         out["SourceConfig"] = (
-            capo_amplifygen3.types.app_update_source_config_request.serialize_json(
+            capo_amplifygen3.types.app_update_source_config_request._serialize_json(
                 value["source_config"]
             )
         )
@@ -41,14 +41,14 @@ def serialize_json(value: UpdateAppRequest) -> dict:
         import capo_amplifygen3.types.app_update_web_config_request
 
         out["Web"] = (
-            capo_amplifygen3.types.app_update_web_config_request.serialize_json(
+            capo_amplifygen3.types.app_update_web_config_request._serialize_json(
                 value["web"]
             )
         )
     if "backend" in value:
         import capo_amplifygen3.types.app_backend_request
 
-        out["Backend"] = capo_amplifygen3.types.app_backend_request.serialize_json(
+        out["Backend"] = capo_amplifygen3.types.app_backend_request._serialize_json(
             value["backend"]
         )
     return out

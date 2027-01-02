@@ -16,7 +16,7 @@ class UpdateClusterConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateClusterConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateClusterConfigurationResponse:
     out: UpdateClusterConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]

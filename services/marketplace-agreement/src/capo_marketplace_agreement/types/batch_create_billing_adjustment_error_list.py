@@ -11,7 +11,7 @@ BatchCreateBillingAdjustmentErrorList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BatchCreateBillingAdjustmentErrorList:
+def _deserialize_aws_json_1_0(data: list) -> BatchCreateBillingAdjustmentErrorList:
     import capo_marketplace_agreement.types.batch_create_billing_adjustment_error
 
     out: BatchCreateBillingAdjustmentErrorList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchCreateBillingAdjustmentErrorLis
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.batch_create_billing_adjustment_error.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.batch_create_billing_adjustment_error._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchCreateBillingAdjustmentErrorLis
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BatchCreateBillingAdjustmentErrorList:
+def _deserialize_cbor(data: list) -> BatchCreateBillingAdjustmentErrorList:
     import capo_marketplace_agreement.types.batch_create_billing_adjustment_error
 
     out: BatchCreateBillingAdjustmentErrorList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> BatchCreateBillingAdjustmentErrorList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.batch_create_billing_adjustment_error.deserialize_cbor(
+            capo_marketplace_agreement.types.batch_create_billing_adjustment_error._deserialize_cbor(
                 item
             )
         )

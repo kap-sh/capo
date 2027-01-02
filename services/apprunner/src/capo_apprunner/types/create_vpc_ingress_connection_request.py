@@ -27,21 +27,21 @@ class CreateVpcIngressConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVpcIngressConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateVpcIngressConnectionRequest) -> dict:
     out: dict = {}
     out["ServiceArn"] = value["service_arn"]
     out["VpcIngressConnectionName"] = value["vpc_ingress_connection_name"]
     import capo_apprunner.types.ingress_vpc_configuration
 
     out["IngressVpcConfiguration"] = (
-        capo_apprunner.types.ingress_vpc_configuration.serialize_aws_json_1_0(
+        capo_apprunner.types.ingress_vpc_configuration._serialize_aws_json_1_0(
             value["ingress_vpc_configuration"]
         )
     )
     if "tags" in value:
         import capo_apprunner.types.tag_list
 
-        out["Tags"] = capo_apprunner.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_apprunner.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

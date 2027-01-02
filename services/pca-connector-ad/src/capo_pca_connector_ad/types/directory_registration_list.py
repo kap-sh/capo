@@ -11,7 +11,7 @@ DirectoryRegistrationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DirectoryRegistrationList:
+def _deserialize_json(data: list) -> DirectoryRegistrationList:
     import capo_pca_connector_ad.types.directory_registration_summary
 
     out: DirectoryRegistrationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DirectoryRegistrationList:
         if item is None:
             continue
         out.append(
-            capo_pca_connector_ad.types.directory_registration_summary.deserialize_json(
+            capo_pca_connector_ad.types.directory_registration_summary._deserialize_json(
                 item
             )
         )

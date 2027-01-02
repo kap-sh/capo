@@ -52,7 +52,7 @@ class GetRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendationResponse:
+def _deserialize_json(data: dict) -> GetRecommendationResponse:
     out: GetRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -71,8 +71,10 @@ def deserialize_json(data: dict) -> GetRecommendationResponse:
     if data.get("type") is not None:
         import capo_bedrock_agentcore.types.recommendation_type
 
-        out["type"] = capo_bedrock_agentcore.types.recommendation_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_bedrock_agentcore.types.recommendation_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -84,7 +86,7 @@ def deserialize_json(data: dict) -> GetRecommendationResponse:
         import capo_bedrock_agentcore.types.recommendation_config
 
         out["recommendation_config"] = (
-            capo_bedrock_agentcore.types.recommendation_config.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_config._deserialize_json(
                 data["recommendationConfig"]
             )
         )
@@ -94,7 +96,7 @@ def deserialize_json(data: dict) -> GetRecommendationResponse:
         import capo_bedrock_agentcore.types.recommendation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.recommendation_status.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -129,7 +131,7 @@ def deserialize_json(data: dict) -> GetRecommendationResponse:
         import capo_bedrock_agentcore.types.recommendation_result
 
         out["recommendation_result"] = (
-            capo_bedrock_agentcore.types.recommendation_result.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_result._deserialize_json(
                 data["recommendationResult"]
             )
         )
@@ -138,13 +140,13 @@ def deserialize_json(data: dict) -> GetRecommendationResponse:
     return out
 
 
-def redact_sensitive(value: GetRecommendationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRecommendationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendation_config" in value:
         import capo_bedrock_agentcore.types.recommendation_config
 
         out["recommendation_config"] = (
-            capo_bedrock_agentcore.types.recommendation_config.redact_sensitive(
+            capo_bedrock_agentcore.types.recommendation_config._redact_sensitive(
                 value["recommendation_config"]
             )
         )
@@ -152,7 +154,7 @@ def redact_sensitive(value: GetRecommendationResponse) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.recommendation_result
 
         out["recommendation_result"] = (
-            capo_bedrock_agentcore.types.recommendation_result.redact_sensitive(
+            capo_bedrock_agentcore.types.recommendation_result._redact_sensitive(
                 value["recommendation_result"]
             )
         )

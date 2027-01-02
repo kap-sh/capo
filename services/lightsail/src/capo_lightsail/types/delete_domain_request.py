@@ -14,7 +14,7 @@ class DeleteDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDomainRequest) -> dict:
     out: dict = {}
     out["domainName"] = value["domain_name"]
     return out

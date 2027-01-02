@@ -18,7 +18,7 @@ class BatchGetIncidentFindingsError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetIncidentFindingsError:
+def _deserialize_json(data: dict) -> BatchGetIncidentFindingsError:
     out: BatchGetIncidentFindingsError = {}  # type: ignore[typeddict-item]
     if data.get("findingId") is not None:
         out["finding_id"] = data["findingId"]

@@ -11,7 +11,7 @@ SavingsPlanOfferingRatePropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SavingsPlanOfferingRatePropertyList:
+def _deserialize_json(data: list) -> SavingsPlanOfferingRatePropertyList:
     import capo_savingsplans.types.savings_plan_offering_rate_property
 
     out: SavingsPlanOfferingRatePropertyList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SavingsPlanOfferingRatePropertyList:
         if item is None:
             continue
         out.append(
-            capo_savingsplans.types.savings_plan_offering_rate_property.deserialize_json(
+            capo_savingsplans.types.savings_plan_offering_rate_property._deserialize_json(
                 item
             )
         )

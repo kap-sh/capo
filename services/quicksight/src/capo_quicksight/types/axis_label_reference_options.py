@@ -19,18 +19,18 @@ class AxisLabelReferenceOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AxisLabelReferenceOptions) -> dict:
+def _serialize_json(value: AxisLabelReferenceOptions) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AxisLabelReferenceOptions:
+def _deserialize_json(data: dict) -> AxisLabelReferenceOptions:
     out: AxisLabelReferenceOptions = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> AxisLabelReferenceOptions:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:

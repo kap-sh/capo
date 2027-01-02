@@ -19,7 +19,7 @@ class GetAwsOpportunitySummaryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAwsOpportunitySummaryRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetAwsOpportunitySummaryRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["RelatedOpportunityIdentifier"] = value["related_opportunity_identifier"]

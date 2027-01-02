@@ -9,5 +9,5 @@ MessageRole: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MessageRole) -> str:
+def _serialize_cbor(value: MessageRole) -> str:
     return value

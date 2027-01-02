@@ -57,35 +57,35 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "EntityLimitExceeded":
-            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded.from_xml(
+            raise capo_cloudfront.errors.entity_limit_exceeded.EntityLimitExceeded._from_xml(
                 error_el, message, response=response
             )
         case "EntityNotFound":
-            raise capo_cloudfront.errors.entity_not_found.EntityNotFound.from_xml(
+            raise capo_cloudfront.errors.entity_not_found.EntityNotFound._from_xml(
                 error_el, message, response=response
             )
         case "IllegalUpdate":
-            raise capo_cloudfront.errors.illegal_update.IllegalUpdate.from_xml(
+            raise capo_cloudfront.errors.illegal_update.IllegalUpdate._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "InvalidAssociation":
-            raise capo_cloudfront.errors.invalid_association.InvalidAssociation.from_xml(
+            raise capo_cloudfront.errors.invalid_association.InvalidAssociation._from_xml(
                 error_el, message, response=response
             )
         case "InvalidIfMatchVersion":
-            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion.from_xml(
+            raise capo_cloudfront.errors.invalid_if_match_version.InvalidIfMatchVersion._from_xml(
                 error_el, message, response=response
             )
         case "PreconditionFailed":
-            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed.from_xml(
+            raise capo_cloudfront.errors.precondition_failed.PreconditionFailed._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def handle_response(
 ) -> (
     capo_cloudfront.types.update_domain_association_result.UpdateDomainAssociationResult
 ):
-    out: capo_cloudfront.types.update_domain_association_result.UpdateDomainAssociationResult = capo_cloudfront.types.update_domain_association_result.deserialize_xml(
+    out: capo_cloudfront.types.update_domain_association_result.UpdateDomainAssociationResult = capo_cloudfront.types.update_domain_association_result._deserialize_xml(
         fromstring(response.read())
     )
     if "ETag" in response.headers:
@@ -110,7 +110,7 @@ async def async_handle_response(
 ) -> (
     capo_cloudfront.types.update_domain_association_result.UpdateDomainAssociationResult
 ):
-    out: capo_cloudfront.types.update_domain_association_result.UpdateDomainAssociationResult = capo_cloudfront.types.update_domain_association_result.deserialize_xml(
+    out: capo_cloudfront.types.update_domain_association_result.UpdateDomainAssociationResult = capo_cloudfront.types.update_domain_association_result._deserialize_xml(
         fromstring(await response.aread())
     )
     if "ETag" in response.headers:
@@ -169,7 +169,7 @@ def build_request(
     if "domain" in input_:
         SubElement(root, "Domain").text = input_["domain"]
     if "target_resource" in input_:
-        capo_cloudfront.types.distribution_resource_id.serialize_xml(
+        capo_cloudfront.types.distribution_resource_id._serialize_xml(
             input_["target_resource"], root, "TargetResource"
         )
     body: bytes | None = tostring(root)

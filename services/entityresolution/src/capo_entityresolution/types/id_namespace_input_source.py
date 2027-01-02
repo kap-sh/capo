@@ -17,7 +17,7 @@ class IdNamespaceInputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceInputSource) -> dict:
+def _serialize_json(value: IdNamespaceInputSource) -> dict:
     out: dict = {}
     out["inputSourceARN"] = value["input_source_arn"]
     if "schema_name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: IdNamespaceInputSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdNamespaceInputSource:
+def _deserialize_json(data: dict) -> IdNamespaceInputSource:
     out: IdNamespaceInputSource = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceARN") is not None:
         out["input_source_arn"] = data["inputSourceARN"]

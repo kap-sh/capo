@@ -22,7 +22,7 @@ class PutSchemaOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutSchemaOutput:
+def _deserialize_aws_json_1_0(data: dict) -> PutSchemaOutput:
     out: PutSchemaOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:
         out["policy_store_id"] = data["policyStoreId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutSchemaOutput:
         import capo_verifiedpermissions.types.namespace_list
 
         out["namespaces"] = (
-            capo_verifiedpermissions.types.namespace_list.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.namespace_list._deserialize_aws_json_1_0(
                 data["namespaces"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutSchemaOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdDate"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutSchemaOutput:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["last_updated_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["lastUpdatedDate"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_aws_json_1_0(data: dict) -> PutSchemaOutput:
     return out
 
 
-def redact_sensitive(value: PutSchemaOutput) -> dict[str, Any]:
+def _redact_sensitive(value: PutSchemaOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "namespaces" in value:
         import capo_verifiedpermissions.types.namespace_list
 
         out["namespaces"] = (
-            capo_verifiedpermissions.types.namespace_list.redact_sensitive(
+            capo_verifiedpermissions.types.namespace_list._redact_sensitive(
                 value["namespaces"]
             )
         )

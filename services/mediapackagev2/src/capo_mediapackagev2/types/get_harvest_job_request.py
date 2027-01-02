@@ -20,6 +20,6 @@ class GetHarvestJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetHarvestJobRequest) -> dict:
+def _serialize_json(value: GetHarvestJobRequest) -> dict:
     out: dict = {}
     return out

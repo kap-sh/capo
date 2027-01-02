@@ -24,12 +24,12 @@ class VoteSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoteSummary:
+def _deserialize_json(data: dict) -> VoteSummary:
     out: VoteSummary = {}  # type: ignore[typeddict-item]
     if data.get("Vote") is not None:
         import capo_managedblockchain.types.vote_value
 
-        out["vote"] = capo_managedblockchain.types.vote_value.deserialize_json(
+        out["vote"] = capo_managedblockchain.types.vote_value._deserialize_json(
             data["Vote"]
         )
     if data.get("MemberName") is not None:

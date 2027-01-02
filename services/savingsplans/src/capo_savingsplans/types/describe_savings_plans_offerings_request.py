@@ -66,19 +66,19 @@ class DescribeSavingsPlansOfferingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
+def _serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
     out: dict = {}
     if "offering_ids" in value:
         import capo_savingsplans.types.uui_ds
 
-        out["offeringIds"] = capo_savingsplans.types.uui_ds.serialize_json(
+        out["offeringIds"] = capo_savingsplans.types.uui_ds._serialize_json(
             value["offering_ids"]
         )
     if "payment_options" in value:
         import capo_savingsplans.types.savings_plan_payment_option_list
 
         out["paymentOptions"] = (
-            capo_savingsplans.types.savings_plan_payment_option_list.serialize_json(
+            capo_savingsplans.types.savings_plan_payment_option_list._serialize_json(
                 value["payment_options"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
         import capo_savingsplans.types.savings_plan_product_type
 
         out["productType"] = (
-            capo_savingsplans.types.savings_plan_product_type.serialize_json(
+            capo_savingsplans.types.savings_plan_product_type._serialize_json(
                 value["product_type"]
             )
         )
@@ -94,27 +94,27 @@ def serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
         import capo_savingsplans.types.savings_plan_type_list
 
         out["planTypes"] = (
-            capo_savingsplans.types.savings_plan_type_list.serialize_json(
+            capo_savingsplans.types.savings_plan_type_list._serialize_json(
                 value["plan_types"]
             )
         )
     if "durations" in value:
         import capo_savingsplans.types.durations_list
 
-        out["durations"] = capo_savingsplans.types.durations_list.serialize_json(
+        out["durations"] = capo_savingsplans.types.durations_list._serialize_json(
             value["durations"]
         )
     if "currencies" in value:
         import capo_savingsplans.types.currency_list
 
-        out["currencies"] = capo_savingsplans.types.currency_list.serialize_json(
+        out["currencies"] = capo_savingsplans.types.currency_list._serialize_json(
             value["currencies"]
         )
     if "descriptions" in value:
         import capo_savingsplans.types.savings_plan_descriptions_list
 
         out["descriptions"] = (
-            capo_savingsplans.types.savings_plan_descriptions_list.serialize_json(
+            capo_savingsplans.types.savings_plan_descriptions_list._serialize_json(
                 value["descriptions"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
         import capo_savingsplans.types.savings_plan_service_code_list
 
         out["serviceCodes"] = (
-            capo_savingsplans.types.savings_plan_service_code_list.serialize_json(
+            capo_savingsplans.types.savings_plan_service_code_list._serialize_json(
                 value["service_codes"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
         import capo_savingsplans.types.savings_plan_usage_type_list
 
         out["usageTypes"] = (
-            capo_savingsplans.types.savings_plan_usage_type_list.serialize_json(
+            capo_savingsplans.types.savings_plan_usage_type_list._serialize_json(
                 value["usage_types"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
         import capo_savingsplans.types.savings_plan_operation_list
 
         out["operations"] = (
-            capo_savingsplans.types.savings_plan_operation_list.serialize_json(
+            capo_savingsplans.types.savings_plan_operation_list._serialize_json(
                 value["operations"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_json(value: DescribeSavingsPlansOfferingsRequest) -> dict:
         import capo_savingsplans.types.savings_plan_offering_filters_list
 
         out["filters"] = (
-            capo_savingsplans.types.savings_plan_offering_filters_list.serialize_json(
+            capo_savingsplans.types.savings_plan_offering_filters_list._serialize_json(
                 value["filters"]
             )
         )

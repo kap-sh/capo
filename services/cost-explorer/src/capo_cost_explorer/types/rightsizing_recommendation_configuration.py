@@ -19,12 +19,12 @@ class RightsizingRecommendationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RightsizingRecommendationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RightsizingRecommendationConfiguration) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.recommendation_target
 
     out["RecommendationTarget"] = (
-        capo_cost_explorer.types.recommendation_target.serialize_aws_json_1_1(
+        capo_cost_explorer.types.recommendation_target._serialize_aws_json_1_1(
             value["recommendation_target"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_aws_json_1_1(value: RightsizingRecommendationConfiguration) -> dic
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RightsizingRecommendationConfiguration:
     out: RightsizingRecommendationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationTarget") is not None:
         import capo_cost_explorer.types.recommendation_target
 
         out["recommendation_target"] = (
-            capo_cost_explorer.types.recommendation_target.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.recommendation_target._deserialize_aws_json_1_1(
                 data["RecommendationTarget"]
             )
         )

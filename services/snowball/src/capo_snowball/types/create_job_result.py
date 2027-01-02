@@ -14,7 +14,7 @@ class CreateJobResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateJobResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateJobResult:
     out: CreateJobResult = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateJobResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateJobResult:
+def _deserialize_cbor(data: dict) -> CreateJobResult:
     out: CreateJobResult = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]

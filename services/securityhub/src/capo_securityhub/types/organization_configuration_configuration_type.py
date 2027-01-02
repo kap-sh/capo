@@ -9,9 +9,9 @@ OrganizationConfigurationConfigurationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationConfigurationConfigurationType) -> str:
+def _serialize_json(value: OrganizationConfigurationConfigurationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OrganizationConfigurationConfigurationType:
+def _deserialize_json(data: str) -> OrganizationConfigurationConfigurationType:
     return cast(OrganizationConfigurationConfigurationType, data)

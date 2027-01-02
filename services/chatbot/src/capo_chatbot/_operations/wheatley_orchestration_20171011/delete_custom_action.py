@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceError":
-            raise capo_chatbot.errors.internal_service_error.InternalServiceError.from_json(
+            raise capo_chatbot.errors.internal_service_error.InternalServiceError._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_chatbot.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_chatbot.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_chatbot.errors.unauthorized_exception.UnauthorizedException.from_json(
+            raise capo_chatbot.errors.unauthorized_exception.UnauthorizedException._from_json(
                 data, message, response=response
             )
         case _:
@@ -109,7 +109,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_chatbot.types.delete_custom_action_request.serialize_json(input_),
+        capo_chatbot.types.delete_custom_action_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

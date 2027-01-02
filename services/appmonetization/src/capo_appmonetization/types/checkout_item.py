@@ -16,7 +16,7 @@ class CheckoutItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckoutItem) -> dict:
+def _serialize_json(value: CheckoutItem) -> dict:
     out: dict = {}
     out["oneTimePriceId"] = value["one_time_price_id"]
     out["quantity"] = value.get("quantity", 1)

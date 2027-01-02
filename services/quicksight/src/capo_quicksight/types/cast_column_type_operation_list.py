@@ -11,18 +11,18 @@ CastColumnTypeOperationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CastColumnTypeOperationList) -> list:
+def _serialize_json(value: CastColumnTypeOperationList) -> list:
     import capo_quicksight.types.cast_column_type_operation
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.cast_column_type_operation.serialize_json(item)
+            capo_quicksight.types.cast_column_type_operation._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CastColumnTypeOperationList:
+def _deserialize_json(data: list) -> CastColumnTypeOperationList:
     import capo_quicksight.types.cast_column_type_operation
 
     out: CastColumnTypeOperationList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> CastColumnTypeOperationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.cast_column_type_operation.deserialize_json(item)
+            capo_quicksight.types.cast_column_type_operation._deserialize_json(item)
         )
     return out

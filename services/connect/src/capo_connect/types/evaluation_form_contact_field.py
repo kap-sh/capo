@@ -28,9 +28,9 @@ EvaluationFormContactField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormContactField) -> str:
+def _serialize_json(value: EvaluationFormContactField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormContactField:
+def _deserialize_json(data: str) -> EvaluationFormContactField:
     return cast(EvaluationFormContactField, data)

@@ -14,14 +14,14 @@ class JoinKeyProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinKeyProperties) -> dict:
+def _serialize_json(value: JoinKeyProperties) -> dict:
     out: dict = {}
     if "unique_key" in value:
         out["UniqueKey"] = value["unique_key"]
     return out
 
 
-def deserialize_json(data: dict) -> JoinKeyProperties:
+def _deserialize_json(data: dict) -> JoinKeyProperties:
     out: JoinKeyProperties = {}  # type: ignore[typeddict-item]
     if data.get("UniqueKey") is not None:
         out["unique_key"] = data["UniqueKey"]

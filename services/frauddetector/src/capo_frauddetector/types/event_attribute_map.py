@@ -13,7 +13,7 @@ EventAttributeMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EventAttributeMap:
+def _deserialize_aws_json_1_1(data: dict) -> EventAttributeMap:
     out: EventAttributeMap = {}
     for key, value in data.items():
         if value is None:
@@ -22,5 +22,5 @@ def deserialize_aws_json_1_1(data: dict) -> EventAttributeMap:
     return out
 
 
-def redact_sensitive(value: EventAttributeMap) -> dict[str, Any]:
+def _redact_sensitive(value: EventAttributeMap) -> dict[str, Any]:
     return dict.fromkeys(value, "*** Sensitive Data Redacted ***")

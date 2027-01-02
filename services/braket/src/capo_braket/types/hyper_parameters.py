@@ -9,14 +9,14 @@ HyperParameters: TypeAlias = dict["capo_braket.types.string256.String256", "str"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: HyperParameters) -> dict:
+def _serialize_json(input_to_serialize: HyperParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> HyperParameters:
+def _deserialize_json(data: dict) -> HyperParameters:
     out: HyperParameters = {}
     for key, value in data.items():
         if value is None:

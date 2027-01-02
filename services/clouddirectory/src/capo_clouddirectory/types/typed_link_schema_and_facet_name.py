@@ -17,14 +17,14 @@ class TypedLinkSchemaAndFacetName(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TypedLinkSchemaAndFacetName) -> dict:
+def _serialize_json(value: TypedLinkSchemaAndFacetName) -> dict:
     out: dict = {}
     out["SchemaArn"] = value["schema_arn"]
     out["TypedLinkName"] = value["typed_link_name"]
     return out
 
 
-def deserialize_json(data: dict) -> TypedLinkSchemaAndFacetName:
+def _deserialize_json(data: dict) -> TypedLinkSchemaAndFacetName:
     out: TypedLinkSchemaAndFacetName = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]

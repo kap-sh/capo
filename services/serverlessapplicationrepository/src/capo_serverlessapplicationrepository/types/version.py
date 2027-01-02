@@ -51,7 +51,7 @@ class Version(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Version:
+def _deserialize_json(data: dict) -> Version:
     out: Version = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Version:
         import capo_serverlessapplicationrepository.types.__list_of_parameter_definition
 
         out["parameter_definitions"] = (
-            capo_serverlessapplicationrepository.types.__list_of_parameter_definition.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of_parameter_definition._deserialize_json(
                 data["parameterDefinitions"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Version:
         import capo_serverlessapplicationrepository.types.__list_of_capability
 
         out["required_capabilities"] = (
-            capo_serverlessapplicationrepository.types.__list_of_capability.deserialize_json(
+            capo_serverlessapplicationrepository.types.__list_of_capability._deserialize_json(
                 data["requiredCapabilities"]
             )
         )

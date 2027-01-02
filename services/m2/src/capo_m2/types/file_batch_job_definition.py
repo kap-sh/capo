@@ -11,7 +11,7 @@ class FileBatchJobDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FileBatchJobDefinition:
+def _deserialize_json(data: dict) -> FileBatchJobDefinition:
     out: FileBatchJobDefinition = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:
         out["file_name"] = data["fileName"]

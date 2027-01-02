@@ -14,6 +14,6 @@ class DeleteProvisioningProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProvisioningProfileRequest) -> dict:
+def _serialize_json(value: DeleteProvisioningProfileRequest) -> dict:
     out: dict = {}
     return out

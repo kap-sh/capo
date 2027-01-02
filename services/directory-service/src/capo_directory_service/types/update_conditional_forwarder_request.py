@@ -27,7 +27,7 @@ class UpdateConditionalForwarderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConditionalForwarderRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConditionalForwarderRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["RemoteDomainName"] = value["remote_domain_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateConditionalForwarderRequest) -> dict:
         import capo_directory_service.types.dns_ip_addrs
 
         out["DnsIpAddrs"] = (
-            capo_directory_service.types.dns_ip_addrs.serialize_aws_json_1_1(
+            capo_directory_service.types.dns_ip_addrs._serialize_aws_json_1_1(
                 value["dns_ip_addrs"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateConditionalForwarderRequest) -> dict:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["DnsIpv6Addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_aws_json_1_1(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_aws_json_1_1(
                 value["dns_ipv6_addrs"]
             )
         )
@@ -51,21 +51,21 @@ def serialize_aws_json_1_1(value: UpdateConditionalForwarderRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateConditionalForwarderRequest) -> dict:
+def _serialize_cbor(value: UpdateConditionalForwarderRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["RemoteDomainName"] = value["remote_domain_name"]
     if "dns_ip_addrs" in value:
         import capo_directory_service.types.dns_ip_addrs
 
-        out["DnsIpAddrs"] = capo_directory_service.types.dns_ip_addrs.serialize_cbor(
+        out["DnsIpAddrs"] = capo_directory_service.types.dns_ip_addrs._serialize_cbor(
             value["dns_ip_addrs"]
         )
     if "dns_ipv6_addrs" in value:
         import capo_directory_service.types.dns_ipv6_addrs
 
         out["DnsIpv6Addrs"] = (
-            capo_directory_service.types.dns_ipv6_addrs.serialize_cbor(
+            capo_directory_service.types.dns_ipv6_addrs._serialize_cbor(
                 value["dns_ipv6_addrs"]
             )
         )

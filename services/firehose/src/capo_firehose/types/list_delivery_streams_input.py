@@ -26,7 +26,7 @@ class ListDeliveryStreamsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDeliveryStreamsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListDeliveryStreamsInput) -> dict:
     out: dict = {}
     if "limit" in value:
         out["Limit"] = value["limit"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListDeliveryStreamsInput) -> dict:
         import capo_firehose.types.delivery_stream_type
 
         out["DeliveryStreamType"] = (
-            capo_firehose.types.delivery_stream_type.serialize_aws_json_1_1(
+            capo_firehose.types.delivery_stream_type._serialize_aws_json_1_1(
                 value["delivery_stream_type"]
             )
         )

@@ -8,12 +8,12 @@ class UpdatePlanExecutionStepResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdatePlanExecutionStepResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdatePlanExecutionStepResponse:
     out: UpdatePlanExecutionStepResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdatePlanExecutionStepResponse:
+def _deserialize_cbor(data: dict) -> UpdatePlanExecutionStepResponse:
     out: UpdatePlanExecutionStepResponse = {}  # type: ignore[typeddict-item]
     return out

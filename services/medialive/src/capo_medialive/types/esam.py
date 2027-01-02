@@ -31,7 +31,7 @@ class Esam(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Esam) -> dict:
+def _serialize_json(value: Esam) -> dict:
     out: dict = {}
     if "acquisition_point_id" in value:
         out["acquisitionPointId"] = value["acquisition_point_id"]
@@ -48,7 +48,7 @@ def serialize_json(value: Esam) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Esam:
+def _deserialize_json(data: dict) -> Esam:
     out: Esam = {}  # type: ignore[typeddict-item]
     if data.get("acquisitionPointId") is not None:
         out["acquisition_point_id"] = data["acquisitionPointId"]

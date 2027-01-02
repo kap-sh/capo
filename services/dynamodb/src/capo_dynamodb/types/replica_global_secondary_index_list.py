@@ -11,13 +11,13 @@ ReplicaGlobalSecondaryIndexList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndexList) -> list:
+def _serialize_aws_json_1_0(value: ReplicaGlobalSecondaryIndexList) -> list:
     import capo_dynamodb.types.replica_global_secondary_index
 
     out: list = []
     for item in value:
         out.append(
-            capo_dynamodb.types.replica_global_secondary_index.serialize_aws_json_1_0(
+            capo_dynamodb.types.replica_global_secondary_index._serialize_aws_json_1_0(
                 item
             )
         )

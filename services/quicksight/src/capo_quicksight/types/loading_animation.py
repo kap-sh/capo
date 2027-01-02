@@ -14,23 +14,23 @@ class LoadingAnimation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoadingAnimation) -> dict:
+def _serialize_json(value: LoadingAnimation) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> LoadingAnimation:
+def _deserialize_json(data: dict) -> LoadingAnimation:
     out: LoadingAnimation = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     return out

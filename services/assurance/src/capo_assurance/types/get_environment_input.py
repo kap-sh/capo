@@ -14,11 +14,11 @@ class GetEnvironmentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEnvironmentInput) -> dict:
+def _serialize_cbor(value: GetEnvironmentInput) -> dict:
     out: dict = {}
     import capo_assurance.types.environment_lookup
 
-    out["lookup"] = capo_assurance.types.environment_lookup.serialize_cbor(
+    out["lookup"] = capo_assurance.types.environment_lookup._serialize_cbor(
         value["lookup"]
     )
     return out

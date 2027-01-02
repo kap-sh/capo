@@ -20,13 +20,13 @@ class GetDevicePoolCompatibilityResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDevicePoolCompatibilityResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDevicePoolCompatibilityResult:
     out: GetDevicePoolCompatibilityResult = {}  # type: ignore[typeddict-item]
     if data.get("compatibleDevices") is not None:
         import capo_device_farm.types.device_pool_compatibility_results
 
         out["compatible_devices"] = (
-            capo_device_farm.types.device_pool_compatibility_results.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_pool_compatibility_results._deserialize_aws_json_1_1(
                 data["compatibleDevices"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDevicePoolCompatibilityResult:
         import capo_device_farm.types.device_pool_compatibility_results
 
         out["incompatible_devices"] = (
-            capo_device_farm.types.device_pool_compatibility_results.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_pool_compatibility_results._deserialize_aws_json_1_1(
                 data["incompatibleDevices"]
             )
         )

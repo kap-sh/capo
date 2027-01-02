@@ -119,14 +119,14 @@ class RestoreDBClusterFromS3Message(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RestoreDBClusterFromS3Message, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "availability_zones" in value:
         import capo_rds.types.availability_zones
 
-        capo_rds.types.availability_zones.serialize_query(
+        capo_rds.types.availability_zones._serialize_query(
             value["availability_zones"], pairs, f"{key_prefix}AvailabilityZones"
         )
     if "backup_retention_period" in value:
@@ -156,7 +156,7 @@ def serialize_query(
     if "vpc_security_group_ids" in value:
         import capo_rds.types.vpc_security_group_id_list
 
-        capo_rds.types.vpc_security_group_id_list.serialize_query(
+        capo_rds.types.vpc_security_group_id_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "db_subnet_group_name" in value:
@@ -194,7 +194,7 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "storage_encrypted" in value:
@@ -232,7 +232,7 @@ def serialize_query(
     if "enable_cloudwatch_logs_exports" in value:
         import capo_rds.types.log_type_list
 
-        capo_rds.types.log_type_list.serialize_query(
+        capo_rds.types.log_type_list._serialize_query(
             value["enable_cloudwatch_logs_exports"],
             pairs,
             f"{key_prefix}EnableCloudwatchLogsExports",
@@ -264,7 +264,7 @@ def serialize_query(
     if "serverless_v2_scaling_configuration" in value:
         import capo_rds.types.serverless_v2_scaling_configuration
 
-        capo_rds.types.serverless_v2_scaling_configuration.serialize_query(
+        capo_rds.types.serverless_v2_scaling_configuration._serialize_query(
             value["serverless_v2_scaling_configuration"],
             pairs,
             f"{key_prefix}ServerlessV2ScalingConfiguration",
@@ -293,18 +293,18 @@ def serialize_query(
     if "tag_specifications" in value:
         import capo_rds.types.tag_specification_list
 
-        capo_rds.types.tag_specification_list.serialize_query(
+        capo_rds.types.tag_specification_list._serialize_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "associated_roles" in value:
         import capo_rds.types.db_cluster_associated_roles
 
-        capo_rds.types.db_cluster_associated_roles.serialize_query(
+        capo_rds.types.db_cluster_associated_roles._serialize_query(
             value["associated_roles"], pairs, f"{key_prefix}AssociatedRoles"
         )
 
 
-def redact_sensitive(value: RestoreDBClusterFromS3Message) -> dict[str, Any]:
+def _redact_sensitive(value: RestoreDBClusterFromS3Message) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_user_password" in value:
         out["master_user_password"] = "*** Sensitive Data Redacted ***"

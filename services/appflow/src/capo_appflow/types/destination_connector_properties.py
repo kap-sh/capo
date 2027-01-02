@@ -76,27 +76,27 @@ class DestinationConnectorProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConnectorProperties) -> dict:
+def _serialize_json(value: DestinationConnectorProperties) -> dict:
     out: dict = {}
     if "redshift" in value:
         import capo_appflow.types.redshift_destination_properties
 
         out["Redshift"] = (
-            capo_appflow.types.redshift_destination_properties.serialize_json(
+            capo_appflow.types.redshift_destination_properties._serialize_json(
                 value["redshift"]
             )
         )
     if "s3" in value:
         import capo_appflow.types.s3_destination_properties
 
-        out["S3"] = capo_appflow.types.s3_destination_properties.serialize_json(
+        out["S3"] = capo_appflow.types.s3_destination_properties._serialize_json(
             value["s3"]
         )
     if "salesforce" in value:
         import capo_appflow.types.salesforce_destination_properties
 
         out["Salesforce"] = (
-            capo_appflow.types.salesforce_destination_properties.serialize_json(
+            capo_appflow.types.salesforce_destination_properties._serialize_json(
                 value["salesforce"]
             )
         )
@@ -104,7 +104,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.snowflake_destination_properties
 
         out["Snowflake"] = (
-            capo_appflow.types.snowflake_destination_properties.serialize_json(
+            capo_appflow.types.snowflake_destination_properties._serialize_json(
                 value["snowflake"]
             )
         )
@@ -112,7 +112,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.event_bridge_destination_properties
 
         out["EventBridge"] = (
-            capo_appflow.types.event_bridge_destination_properties.serialize_json(
+            capo_appflow.types.event_bridge_destination_properties._serialize_json(
                 value["event_bridge"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.lookout_metrics_destination_properties
 
         out["LookoutMetrics"] = (
-            capo_appflow.types.lookout_metrics_destination_properties.serialize_json(
+            capo_appflow.types.lookout_metrics_destination_properties._serialize_json(
                 value["lookout_metrics"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.upsolver_destination_properties
 
         out["Upsolver"] = (
-            capo_appflow.types.upsolver_destination_properties.serialize_json(
+            capo_appflow.types.upsolver_destination_properties._serialize_json(
                 value["upsolver"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.honeycode_destination_properties
 
         out["Honeycode"] = (
-            capo_appflow.types.honeycode_destination_properties.serialize_json(
+            capo_appflow.types.honeycode_destination_properties._serialize_json(
                 value["honeycode"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.customer_profiles_destination_properties
 
         out["CustomerProfiles"] = (
-            capo_appflow.types.customer_profiles_destination_properties.serialize_json(
+            capo_appflow.types.customer_profiles_destination_properties._serialize_json(
                 value["customer_profiles"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.zendesk_destination_properties
 
         out["Zendesk"] = (
-            capo_appflow.types.zendesk_destination_properties.serialize_json(
+            capo_appflow.types.zendesk_destination_properties._serialize_json(
                 value["zendesk"]
             )
         )
@@ -160,7 +160,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.marketo_destination_properties
 
         out["Marketo"] = (
-            capo_appflow.types.marketo_destination_properties.serialize_json(
+            capo_appflow.types.marketo_destination_properties._serialize_json(
                 value["marketo"]
             )
         )
@@ -168,7 +168,7 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.custom_connector_destination_properties
 
         out["CustomConnector"] = (
-            capo_appflow.types.custom_connector_destination_properties.serialize_json(
+            capo_appflow.types.custom_connector_destination_properties._serialize_json(
                 value["custom_connector"]
             )
         )
@@ -176,34 +176,34 @@ def serialize_json(value: DestinationConnectorProperties) -> dict:
         import capo_appflow.types.sapo_data_destination_properties
 
         out["SAPOData"] = (
-            capo_appflow.types.sapo_data_destination_properties.serialize_json(
+            capo_appflow.types.sapo_data_destination_properties._serialize_json(
                 value["sapo_data"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationConnectorProperties:
+def _deserialize_json(data: dict) -> DestinationConnectorProperties:
     out: DestinationConnectorProperties = {}  # type: ignore[typeddict-item]
     if data.get("Redshift") is not None:
         import capo_appflow.types.redshift_destination_properties
 
         out["redshift"] = (
-            capo_appflow.types.redshift_destination_properties.deserialize_json(
+            capo_appflow.types.redshift_destination_properties._deserialize_json(
                 data["Redshift"]
             )
         )
     if data.get("S3") is not None:
         import capo_appflow.types.s3_destination_properties
 
-        out["s3"] = capo_appflow.types.s3_destination_properties.deserialize_json(
+        out["s3"] = capo_appflow.types.s3_destination_properties._deserialize_json(
             data["S3"]
         )
     if data.get("Salesforce") is not None:
         import capo_appflow.types.salesforce_destination_properties
 
         out["salesforce"] = (
-            capo_appflow.types.salesforce_destination_properties.deserialize_json(
+            capo_appflow.types.salesforce_destination_properties._deserialize_json(
                 data["Salesforce"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.snowflake_destination_properties
 
         out["snowflake"] = (
-            capo_appflow.types.snowflake_destination_properties.deserialize_json(
+            capo_appflow.types.snowflake_destination_properties._deserialize_json(
                 data["Snowflake"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.event_bridge_destination_properties
 
         out["event_bridge"] = (
-            capo_appflow.types.event_bridge_destination_properties.deserialize_json(
+            capo_appflow.types.event_bridge_destination_properties._deserialize_json(
                 data["EventBridge"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.lookout_metrics_destination_properties
 
         out["lookout_metrics"] = (
-            capo_appflow.types.lookout_metrics_destination_properties.deserialize_json(
+            capo_appflow.types.lookout_metrics_destination_properties._deserialize_json(
                 data["LookoutMetrics"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.upsolver_destination_properties
 
         out["upsolver"] = (
-            capo_appflow.types.upsolver_destination_properties.deserialize_json(
+            capo_appflow.types.upsolver_destination_properties._deserialize_json(
                 data["Upsolver"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.honeycode_destination_properties
 
         out["honeycode"] = (
-            capo_appflow.types.honeycode_destination_properties.deserialize_json(
+            capo_appflow.types.honeycode_destination_properties._deserialize_json(
                 data["Honeycode"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.customer_profiles_destination_properties
 
         out["customer_profiles"] = (
-            capo_appflow.types.customer_profiles_destination_properties.deserialize_json(
+            capo_appflow.types.customer_profiles_destination_properties._deserialize_json(
                 data["CustomerProfiles"]
             )
         )
@@ -259,7 +259,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.zendesk_destination_properties
 
         out["zendesk"] = (
-            capo_appflow.types.zendesk_destination_properties.deserialize_json(
+            capo_appflow.types.zendesk_destination_properties._deserialize_json(
                 data["Zendesk"]
             )
         )
@@ -267,7 +267,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.marketo_destination_properties
 
         out["marketo"] = (
-            capo_appflow.types.marketo_destination_properties.deserialize_json(
+            capo_appflow.types.marketo_destination_properties._deserialize_json(
                 data["Marketo"]
             )
         )
@@ -275,7 +275,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.custom_connector_destination_properties
 
         out["custom_connector"] = (
-            capo_appflow.types.custom_connector_destination_properties.deserialize_json(
+            capo_appflow.types.custom_connector_destination_properties._deserialize_json(
                 data["CustomConnector"]
             )
         )
@@ -283,7 +283,7 @@ def deserialize_json(data: dict) -> DestinationConnectorProperties:
         import capo_appflow.types.sapo_data_destination_properties
 
         out["sapo_data"] = (
-            capo_appflow.types.sapo_data_destination_properties.deserialize_json(
+            capo_appflow.types.sapo_data_destination_properties._deserialize_json(
                 data["SAPOData"]
             )
         )

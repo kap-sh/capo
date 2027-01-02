@@ -16,7 +16,7 @@ class StartCacheReportOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartCacheReportOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StartCacheReportOutput:
     out: StartCacheReportOutput = {}  # type: ignore[typeddict-item]
     if data.get("CacheReportARN") is not None:
         out["cache_report_arn"] = data["CacheReportARN"]

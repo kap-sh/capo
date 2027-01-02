@@ -11,12 +11,12 @@ OutboundConnections: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OutboundConnections:
+def _deserialize_json(data: list) -> OutboundConnections:
     import capo_opensearch.types.outbound_connection
 
     out: OutboundConnections = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.outbound_connection.deserialize_json(item))
+        out.append(capo_opensearch.types.outbound_connection._deserialize_json(item))
     return out

@@ -18,13 +18,13 @@ class ListInputSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListInputSourcesResponse:
+def _deserialize_json(data: dict) -> ListInputSourcesResponse:
     out: ListInputSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputSourceSummaries") is not None:
         import capo_resiliencehubv2.types.input_source_summary_list
 
         out["input_source_summaries"] = (
-            capo_resiliencehubv2.types.input_source_summary_list.deserialize_json(
+            capo_resiliencehubv2.types.input_source_summary_list._deserialize_json(
                 data["inputSourceSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_json(data: dict) -> ListInputSourcesResponse:
     return out
 
 
-def redact_sensitive(value: ListInputSourcesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListInputSourcesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_source_summaries" in value:
         import capo_resiliencehubv2.types.input_source_summary_list
 
         out["input_source_summaries"] = (
-            capo_resiliencehubv2.types.input_source_summary_list.redact_sensitive(
+            capo_resiliencehubv2.types.input_source_summary_list._redact_sensitive(
                 value["input_source_summaries"]
             )
         )

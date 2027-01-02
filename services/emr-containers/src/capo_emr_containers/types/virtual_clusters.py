@@ -11,12 +11,12 @@ VirtualClusters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VirtualClusters:
+def _deserialize_json(data: list) -> VirtualClusters:
     import capo_emr_containers.types.virtual_cluster
 
     out: VirtualClusters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_emr_containers.types.virtual_cluster.deserialize_json(item))
+        out.append(capo_emr_containers.types.virtual_cluster._deserialize_json(item))
     return out

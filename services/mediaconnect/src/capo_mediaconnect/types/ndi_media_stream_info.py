@@ -34,7 +34,7 @@ class NdiMediaStreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NdiMediaStreamInfo:
+def _deserialize_json(data: dict) -> NdiMediaStreamInfo:
     out: NdiMediaStreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("streamType") is not None:
         out["stream_type"] = data["streamType"]
@@ -45,20 +45,20 @@ def deserialize_json(data: dict) -> NdiMediaStreamInfo:
     if data.get("scanMode") is not None:
         import capo_mediaconnect.types.scan_mode
 
-        out["scan_mode"] = capo_mediaconnect.types.scan_mode.deserialize_json(
+        out["scan_mode"] = capo_mediaconnect.types.scan_mode._deserialize_json(
             data["scanMode"]
         )
     if data.get("color") is not None:
         import capo_mediaconnect.types.color_information
 
-        out["color"] = capo_mediaconnect.types.color_information.deserialize_json(
+        out["color"] = capo_mediaconnect.types.color_information._deserialize_json(
             data["color"]
         )
     if data.get("frameResolution") is not None:
         import capo_mediaconnect.types.frame_resolution
 
         out["frame_resolution"] = (
-            capo_mediaconnect.types.frame_resolution.deserialize_json(
+            capo_mediaconnect.types.frame_resolution._deserialize_json(
                 data["frameResolution"]
             )
         )

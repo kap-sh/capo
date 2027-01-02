@@ -17,7 +17,7 @@ class UpdateBrandAssignmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandAssignmentRequest) -> dict:
+def _serialize_json(value: UpdateBrandAssignmentRequest) -> dict:
     out: dict = {}
     out["BrandArn"] = value["brand_arn"]
     return out

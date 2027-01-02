@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidPolicy":
-            raise capo_ses.errors.invalid_policy_exception.InvalidPolicyException.from_query(
+            raise capo_ses.errors.invalid_policy_exception.InvalidPolicyException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "PutIdentityPolicy"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.put_identity_policy_request.serialize_query(input_, pairs, "")
+    capo_ses.types.put_identity_policy_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -19,38 +19,38 @@ class HeaderMatchPattern(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HeaderMatchPattern) -> dict:
+def _serialize_aws_json_1_1(value: HeaderMatchPattern) -> dict:
     out: dict = {}
     if "all" in value:
         import capo_wafv2.types.all
 
-        out["All"] = capo_wafv2.types.all.serialize_aws_json_1_1(value["all"])
+        out["All"] = capo_wafv2.types.all._serialize_aws_json_1_1(value["all"])
     if "included_headers" in value:
         import capo_wafv2.types.header_names
 
-        out["IncludedHeaders"] = capo_wafv2.types.header_names.serialize_aws_json_1_1(
+        out["IncludedHeaders"] = capo_wafv2.types.header_names._serialize_aws_json_1_1(
             value["included_headers"]
         )
     if "excluded_headers" in value:
         import capo_wafv2.types.header_names
 
-        out["ExcludedHeaders"] = capo_wafv2.types.header_names.serialize_aws_json_1_1(
+        out["ExcludedHeaders"] = capo_wafv2.types.header_names._serialize_aws_json_1_1(
             value["excluded_headers"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HeaderMatchPattern:
+def _deserialize_aws_json_1_1(data: dict) -> HeaderMatchPattern:
     out: HeaderMatchPattern = {}  # type: ignore[typeddict-item]
     if data.get("All") is not None:
         import capo_wafv2.types.all
 
-        out["all"] = capo_wafv2.types.all.deserialize_aws_json_1_1(data["All"])
+        out["all"] = capo_wafv2.types.all._deserialize_aws_json_1_1(data["All"])
     if data.get("IncludedHeaders") is not None:
         import capo_wafv2.types.header_names
 
         out["included_headers"] = (
-            capo_wafv2.types.header_names.deserialize_aws_json_1_1(
+            capo_wafv2.types.header_names._deserialize_aws_json_1_1(
                 data["IncludedHeaders"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> HeaderMatchPattern:
         import capo_wafv2.types.header_names
 
         out["excluded_headers"] = (
-            capo_wafv2.types.header_names.deserialize_aws_json_1_1(
+            capo_wafv2.types.header_names._deserialize_aws_json_1_1(
                 data["ExcludedHeaders"]
             )
         )

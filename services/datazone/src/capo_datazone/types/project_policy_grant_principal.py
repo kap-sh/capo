@@ -27,11 +27,11 @@ class ProjectPolicyGrantPrincipal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectPolicyGrantPrincipal) -> dict:
+def _serialize_json(value: ProjectPolicyGrantPrincipal) -> dict:
     out: dict = {}
     import capo_datazone.types.project_designation
 
-    out["projectDesignation"] = capo_datazone.types.project_designation.serialize_json(
+    out["projectDesignation"] = capo_datazone.types.project_designation._serialize_json(
         value["project_designation"]
     )
     if "user_created_designation_id" in value:
@@ -42,20 +42,20 @@ def serialize_json(value: ProjectPolicyGrantPrincipal) -> dict:
         import capo_datazone.types.project_grant_filter
 
         out["projectGrantFilter"] = (
-            capo_datazone.types.project_grant_filter.serialize_json(
+            capo_datazone.types.project_grant_filter._serialize_json(
                 value["project_grant_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProjectPolicyGrantPrincipal:
+def _deserialize_json(data: dict) -> ProjectPolicyGrantPrincipal:
     out: ProjectPolicyGrantPrincipal = {}  # type: ignore[typeddict-item]
     if data.get("projectDesignation") is not None:
         import capo_datazone.types.project_designation
 
         out["project_designation"] = (
-            capo_datazone.types.project_designation.deserialize_json(
+            capo_datazone.types.project_designation._deserialize_json(
                 data["projectDesignation"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> ProjectPolicyGrantPrincipal:
         import capo_datazone.types.project_grant_filter
 
         out["project_grant_filter"] = (
-            capo_datazone.types.project_grant_filter.deserialize_json(
+            capo_datazone.types.project_grant_filter._deserialize_json(
                 data["projectGrantFilter"]
             )
         )

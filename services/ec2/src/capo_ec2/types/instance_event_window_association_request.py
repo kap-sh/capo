@@ -22,7 +22,7 @@ class InstanceEventWindowAssociationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: InstanceEventWindowAssociationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -31,18 +31,18 @@ def serialize_ec2_query(
     if "instance_ids" in value:
         import capo_ec2.types.instance_id_list
 
-        capo_ec2.types.instance_id_list.serialize_ec2_query(
+        capo_ec2.types.instance_id_list._serialize_ec2_query(
             value["instance_ids"], pairs, f"{key_prefix}InstanceId"
         )
     if "instance_tags" in value:
         import capo_ec2.types.tag_list
 
-        capo_ec2.types.tag_list.serialize_ec2_query(
+        capo_ec2.types.tag_list._serialize_ec2_query(
             value["instance_tags"], pairs, f"{key_prefix}InstanceTag"
         )
     if "dedicated_host_ids" in value:
         import capo_ec2.types.dedicated_host_id_list
 
-        capo_ec2.types.dedicated_host_id_list.serialize_ec2_query(
+        capo_ec2.types.dedicated_host_id_list._serialize_ec2_query(
             value["dedicated_host_ids"], pairs, f"{key_prefix}DedicatedHostId"
         )

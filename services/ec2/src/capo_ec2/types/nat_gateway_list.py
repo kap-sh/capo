@@ -11,19 +11,19 @@ NatGatewayList: TypeAlias = list["capo_ec2.types.nat_gateway.NatGateway"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NatGatewayList:
+def _deserialize_ec2_query(el: Element) -> NatGatewayList:
     import capo_ec2.types.nat_gateway
 
     out: NatGatewayList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.nat_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.nat_gateway._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> NatGatewayList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> NatGatewayList:
     import capo_ec2.types.nat_gateway
 
     out: NatGatewayList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.nat_gateway.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.nat_gateway._deserialize_ec2_query(child))
     return out

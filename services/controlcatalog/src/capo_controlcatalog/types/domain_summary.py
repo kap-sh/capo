@@ -24,7 +24,7 @@ class DomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainSummary:
+def _deserialize_json(data: dict) -> DomainSummary:
     out: DomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DomainSummary:
         import capo_controlcatalog.types._prelude.timestamp
 
         out["create_time"] = (
-            capo_controlcatalog.types._prelude.timestamp.deserialize_json(
+            capo_controlcatalog.types._prelude.timestamp._deserialize_json(
                 data["CreateTime"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DomainSummary:
         import capo_controlcatalog.types._prelude.timestamp
 
         out["last_update_time"] = (
-            capo_controlcatalog.types._prelude.timestamp.deserialize_json(
+            capo_controlcatalog.types._prelude.timestamp._deserialize_json(
                 data["LastUpdateTime"]
             )
         )

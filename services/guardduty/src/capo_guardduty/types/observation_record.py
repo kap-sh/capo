@@ -81,33 +81,33 @@ class ObservationRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ObservationRecord:
+def _deserialize_json(data: dict) -> ObservationRecord:
     out: ObservationRecord = {}  # type: ignore[typeddict-item]
     if data.get("observationType") is not None:
         import capo_guardduty.types.observation_type
 
         out["observation_type"] = (
-            capo_guardduty.types.observation_type.deserialize_json(
+            capo_guardduty.types.observation_type._deserialize_json(
                 data["observationType"]
             )
         )
     if data.get("findingDetail") is not None:
         import capo_guardduty.types.finding_detail
 
-        out["finding_detail"] = capo_guardduty.types.finding_detail.deserialize_json(
+        out["finding_detail"] = capo_guardduty.types.finding_detail._deserialize_json(
             data["findingDetail"]
         )
     if data.get("resource") is not None:
         import capo_guardduty.types.investigation_resource
 
-        out["resource"] = capo_guardduty.types.investigation_resource.deserialize_json(
+        out["resource"] = capo_guardduty.types.investigation_resource._deserialize_json(
             data["resource"]
         )
     if data.get("networkActivity") is not None:
         import capo_guardduty.types.network_activity
 
         out["network_activity"] = (
-            capo_guardduty.types.network_activity.deserialize_json(
+            capo_guardduty.types.network_activity._deserialize_json(
                 data["networkActivity"]
             )
         )
@@ -115,21 +115,21 @@ def deserialize_json(data: dict) -> ObservationRecord:
         import capo_guardduty.types.rds_login_activity
 
         out["rds_login_activity"] = (
-            capo_guardduty.types.rds_login_activity.deserialize_json(
+            capo_guardduty.types.rds_login_activity._deserialize_json(
                 data["rdsLoginActivity"]
             )
         )
     if data.get("s3Activity") is not None:
         import capo_guardduty.types.s3_activity
 
-        out["s3_activity"] = capo_guardduty.types.s3_activity.deserialize_json(
+        out["s3_activity"] = capo_guardduty.types.s3_activity._deserialize_json(
             data["s3Activity"]
         )
     if data.get("kubernetesActivity") is not None:
         import capo_guardduty.types.kubernetes_activity
 
         out["kubernetes_activity"] = (
-            capo_guardduty.types.kubernetes_activity.deserialize_json(
+            capo_guardduty.types.kubernetes_activity._deserialize_json(
                 data["kubernetesActivity"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> ObservationRecord:
         import capo_guardduty.types.investigation_malware_scan
 
         out["malware_scan"] = (
-            capo_guardduty.types.investigation_malware_scan.deserialize_json(
+            capo_guardduty.types.investigation_malware_scan._deserialize_json(
                 data["malwareScan"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> ObservationRecord:
         import capo_guardduty.types.related_findings
 
         out["related_findings"] = (
-            capo_guardduty.types.related_findings.deserialize_json(
+            capo_guardduty.types.related_findings._deserialize_json(
                 data["relatedFindings"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> ObservationRecord:
         import capo_guardduty.types.detection_coverage
 
         out["detection_coverage"] = (
-            capo_guardduty.types.detection_coverage.deserialize_json(
+            capo_guardduty.types.detection_coverage._deserialize_json(
                 data["detectionCoverage"]
             )
         )
@@ -161,33 +161,33 @@ def deserialize_json(data: dict) -> ObservationRecord:
         import capo_guardduty.types.account_overview
 
         out["account_overview"] = (
-            capo_guardduty.types.account_overview.deserialize_json(
+            capo_guardduty.types.account_overview._deserialize_json(
                 data["accountOverview"]
             )
         )
     if data.get("recommendations") is not None:
         import capo_guardduty.types.recommendations
 
-        out["recommendations"] = capo_guardduty.types.recommendations.deserialize_json(
+        out["recommendations"] = capo_guardduty.types.recommendations._deserialize_json(
             data["recommendations"]
         )
     if data.get("runtimeSignals") is not None:
         import capo_guardduty.types.runtime_signals
 
-        out["runtime_signals"] = capo_guardduty.types.runtime_signals.deserialize_json(
+        out["runtime_signals"] = capo_guardduty.types.runtime_signals._deserialize_json(
             data["runtimeSignals"]
         )
     if data.get("distribution") is not None:
         import capo_guardduty.types.distribution
 
-        out["distribution"] = capo_guardduty.types.distribution.deserialize_json(
+        out["distribution"] = capo_guardduty.types.distribution._deserialize_json(
             data["distribution"]
         )
     if data.get("representativeResources") is not None:
         import capo_guardduty.types.representative_findings
 
         out["representative_resources"] = (
-            capo_guardduty.types.representative_findings.deserialize_json(
+            capo_guardduty.types.representative_findings._deserialize_json(
                 data["representativeResources"]
             )
         )
@@ -195,26 +195,26 @@ def deserialize_json(data: dict) -> ObservationRecord:
         import capo_guardduty.types.investigation_indicators
 
         out["indicators"] = (
-            capo_guardduty.types.investigation_indicators.deserialize_json(
+            capo_guardduty.types.investigation_indicators._deserialize_json(
                 data["indicators"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ObservationRecord) -> dict[str, Any]:
+def _redact_sensitive(value: ObservationRecord) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource" in value:
         import capo_guardduty.types.investigation_resource
 
-        out["resource"] = capo_guardduty.types.investigation_resource.redact_sensitive(
+        out["resource"] = capo_guardduty.types.investigation_resource._redact_sensitive(
             value["resource"]
         )
     if "indicators" in value:
         import capo_guardduty.types.investigation_indicators
 
         out["indicators"] = (
-            capo_guardduty.types.investigation_indicators.redact_sensitive(
+            capo_guardduty.types.investigation_indicators._redact_sensitive(
                 value["indicators"]
             )
         )

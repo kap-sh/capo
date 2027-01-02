@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_workspaces.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_workspaces.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_workspaces.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_workspaces.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_workspaces.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult:
     out: capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult = (
-        capo_workspaces.types.get_agentic_context_result.deserialize_aws_json_1_1(
+        capo_workspaces.types.get_agentic_context_result._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult:
     out: capo_workspaces.types.get_agentic_context_result.GetAgenticContextResult = (
-        capo_workspaces.types.get_agentic_context_result.deserialize_aws_json_1_1(
+        capo_workspaces.types.get_agentic_context_result._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "WorkspacesService.GetAgenticContext"
     body: bytes | None = json.dumps(
-        capo_workspaces.types.get_agentic_context_request.serialize_aws_json_1_1(
+        capo_workspaces.types.get_agentic_context_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

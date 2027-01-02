@@ -19,7 +19,7 @@ class GetTestExecutionArtifactsUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTestExecutionArtifactsUrlResponse:
+def _deserialize_json(data: dict) -> GetTestExecutionArtifactsUrlResponse:
     out: GetTestExecutionArtifactsUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("testExecutionId") is not None:
         out["test_execution_id"] = data["testExecutionId"]

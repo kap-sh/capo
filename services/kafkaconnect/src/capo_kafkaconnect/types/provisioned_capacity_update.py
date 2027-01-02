@@ -17,7 +17,7 @@ class ProvisionedCapacityUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedCapacityUpdate) -> dict:
+def _serialize_json(value: ProvisionedCapacityUpdate) -> dict:
     out: dict = {}
     out["mcuCount"] = value.get("mcu_count", 0)
     out["workerCount"] = value.get("worker_count", 0)

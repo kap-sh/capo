@@ -11,7 +11,7 @@ LogGroupImpacts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LogGroupImpacts:
+def _deserialize_aws_json_1_1(data: list) -> LogGroupImpacts:
     import capo_cloudwatch_logs.types.log_group_impact
 
     out: LogGroupImpacts = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> LogGroupImpacts:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.log_group_impact.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.log_group_impact._deserialize_aws_json_1_1(item)
         )
     return out

@@ -25,20 +25,20 @@ class DescribeMacHostsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeMacHostsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "host_ids" in value:
         import capo_ec2.types.request_host_id_list
 
-        capo_ec2.types.request_host_id_list.serialize_ec2_query(
+        capo_ec2.types.request_host_id_list._serialize_ec2_query(
             value["host_ids"], pairs, f"{key_prefix}HostId"
         )
     if "max_results" in value:

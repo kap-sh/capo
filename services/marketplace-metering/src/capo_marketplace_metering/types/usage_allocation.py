@@ -22,7 +22,7 @@ class UsageAllocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageAllocation) -> dict:
+def _serialize_aws_json_1_1(value: UsageAllocation) -> dict:
     out: dict = {}
     out["AllocatedUsageQuantity"] = value.get("allocated_usage_quantity", 0)
     if "allocated_usage_quantity_as_decimal" in value:
@@ -32,13 +32,13 @@ def serialize_aws_json_1_1(value: UsageAllocation) -> dict:
     if "tags" in value:
         import capo_marketplace_metering.types.tag_list
 
-        out["Tags"] = capo_marketplace_metering.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_marketplace_metering.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UsageAllocation:
+def _deserialize_aws_json_1_1(data: dict) -> UsageAllocation:
     out: UsageAllocation = {}  # type: ignore[typeddict-item]
     if data.get("AllocatedUsageQuantity") is not None:
         out["allocated_usage_quantity"] = data["AllocatedUsageQuantity"]
@@ -51,7 +51,9 @@ def deserialize_aws_json_1_1(data: dict) -> UsageAllocation:
     if data.get("Tags") is not None:
         import capo_marketplace_metering.types.tag_list
 
-        out["tags"] = capo_marketplace_metering.types.tag_list.deserialize_aws_json_1_1(
-            data["Tags"]
+        out["tags"] = (
+            capo_marketplace_metering.types.tag_list._deserialize_aws_json_1_1(
+                data["Tags"]
+            )
         )
     return out

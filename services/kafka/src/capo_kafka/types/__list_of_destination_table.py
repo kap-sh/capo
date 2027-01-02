@@ -11,21 +11,21 @@ __listOfDestinationTable: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfDestinationTable) -> list:
+def _serialize_json(value: __listOfDestinationTable) -> list:
     import capo_kafka.types.destination_table
 
     out: list = []
     for item in value:
-        out.append(capo_kafka.types.destination_table.serialize_json(item))
+        out.append(capo_kafka.types.destination_table._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfDestinationTable:
+def _deserialize_json(data: list) -> __listOfDestinationTable:
     import capo_kafka.types.destination_table
 
     out: __listOfDestinationTable = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.destination_table.deserialize_json(item))
+        out.append(capo_kafka.types.destination_table._deserialize_json(item))
     return out

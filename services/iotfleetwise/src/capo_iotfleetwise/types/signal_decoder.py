@@ -36,32 +36,32 @@ class SignalDecoder(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SignalDecoder) -> dict:
+def _serialize_aws_json_1_0(value: SignalDecoder) -> dict:
     out: dict = {}
     out["fullyQualifiedName"] = value["fully_qualified_name"]
     import capo_iotfleetwise.types.signal_decoder_type
 
-    out["type"] = capo_iotfleetwise.types.signal_decoder_type.serialize_aws_json_1_0(
+    out["type"] = capo_iotfleetwise.types.signal_decoder_type._serialize_aws_json_1_0(
         value["type"]
     )
     out["interfaceId"] = value["interface_id"]
     if "can_signal" in value:
         import capo_iotfleetwise.types.can_signal
 
-        out["canSignal"] = capo_iotfleetwise.types.can_signal.serialize_aws_json_1_0(
+        out["canSignal"] = capo_iotfleetwise.types.can_signal._serialize_aws_json_1_0(
             value["can_signal"]
         )
     if "obd_signal" in value:
         import capo_iotfleetwise.types.obd_signal
 
-        out["obdSignal"] = capo_iotfleetwise.types.obd_signal.serialize_aws_json_1_0(
+        out["obdSignal"] = capo_iotfleetwise.types.obd_signal._serialize_aws_json_1_0(
             value["obd_signal"]
         )
     if "message_signal" in value:
         import capo_iotfleetwise.types.message_signal
 
         out["messageSignal"] = (
-            capo_iotfleetwise.types.message_signal.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.message_signal._serialize_aws_json_1_0(
                 value["message_signal"]
             )
         )
@@ -69,14 +69,14 @@ def serialize_aws_json_1_0(value: SignalDecoder) -> dict:
         import capo_iotfleetwise.types.custom_decoding_signal
 
         out["customDecodingSignal"] = (
-            capo_iotfleetwise.types.custom_decoding_signal.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.custom_decoding_signal._serialize_aws_json_1_0(
                 value["custom_decoding_signal"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SignalDecoder:
+def _deserialize_aws_json_1_0(data: dict) -> SignalDecoder:
     out: SignalDecoder = {}  # type: ignore[typeddict-item]
     if data.get("fullyQualifiedName") is not None:
         out["fully_qualified_name"] = data["fullyQualifiedName"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> SignalDecoder:
         import capo_iotfleetwise.types.signal_decoder_type
 
         out["type"] = (
-            capo_iotfleetwise.types.signal_decoder_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_decoder_type._deserialize_aws_json_1_0(
                 data["type"]
             )
         )
@@ -103,20 +103,24 @@ def deserialize_aws_json_1_0(data: dict) -> SignalDecoder:
     if data.get("canSignal") is not None:
         import capo_iotfleetwise.types.can_signal
 
-        out["can_signal"] = capo_iotfleetwise.types.can_signal.deserialize_aws_json_1_0(
-            data["canSignal"]
+        out["can_signal"] = (
+            capo_iotfleetwise.types.can_signal._deserialize_aws_json_1_0(
+                data["canSignal"]
+            )
         )
     if data.get("obdSignal") is not None:
         import capo_iotfleetwise.types.obd_signal
 
-        out["obd_signal"] = capo_iotfleetwise.types.obd_signal.deserialize_aws_json_1_0(
-            data["obdSignal"]
+        out["obd_signal"] = (
+            capo_iotfleetwise.types.obd_signal._deserialize_aws_json_1_0(
+                data["obdSignal"]
+            )
         )
     if data.get("messageSignal") is not None:
         import capo_iotfleetwise.types.message_signal
 
         out["message_signal"] = (
-            capo_iotfleetwise.types.message_signal.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.message_signal._deserialize_aws_json_1_0(
                 data["messageSignal"]
             )
         )
@@ -124,7 +128,7 @@ def deserialize_aws_json_1_0(data: dict) -> SignalDecoder:
         import capo_iotfleetwise.types.custom_decoding_signal
 
         out["custom_decoding_signal"] = (
-            capo_iotfleetwise.types.custom_decoding_signal.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.custom_decoding_signal._deserialize_aws_json_1_0(
                 data["customDecodingSignal"]
             )
         )

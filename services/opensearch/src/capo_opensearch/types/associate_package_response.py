@@ -16,13 +16,13 @@ class AssociatePackageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociatePackageResponse:
+def _deserialize_json(data: dict) -> AssociatePackageResponse:
     out: AssociatePackageResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainPackageDetails") is not None:
         import capo_opensearch.types.domain_package_details
 
         out["domain_package_details"] = (
-            capo_opensearch.types.domain_package_details.deserialize_json(
+            capo_opensearch.types.domain_package_details._deserialize_json(
                 data["DomainPackageDetails"]
             )
         )

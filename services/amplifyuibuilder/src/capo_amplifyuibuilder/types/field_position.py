@@ -32,7 +32,7 @@ FieldPosition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldPosition) -> dict:
+def _serialize_json(value: FieldPosition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FieldPosition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: FieldPosition) -> dict:
         import capo_amplifyuibuilder.types.fixed_position
 
         return {
-            "fixed": capo_amplifyuibuilder.types.fixed_position.serialize_json(
+            "fixed": capo_amplifyuibuilder.types.fixed_position._serialize_json(
                 value["fixed"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: FieldPosition) -> dict:
         raise SerializationError("FieldPosition: no variant present")
 
 
-def deserialize_json(data: dict) -> FieldPosition:
+def _deserialize_json(data: dict) -> FieldPosition:
     if data.get("fixed") is not None:
         import capo_amplifyuibuilder.types.fixed_position
 
         return {
-            "fixed": capo_amplifyuibuilder.types.fixed_position.deserialize_json(
+            "fixed": capo_amplifyuibuilder.types.fixed_position._deserialize_json(
                 data["fixed"]
             )
         }

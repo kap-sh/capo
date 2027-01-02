@@ -97,7 +97,7 @@ class Replication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Replication:
+def _deserialize_aws_json_1_1(data: dict) -> Replication:
     out: Replication = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationConfigIdentifier") is not None:
         out["replication_config_identifier"] = data["ReplicationConfigIdentifier"]
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.migration_type_value
 
         out["replication_type"] = (
-            capo_database_migration_service.types.migration_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._deserialize_aws_json_1_1(
                 data["ReplicationType"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.provision_data
 
         out["provision_data"] = (
-            capo_database_migration_service.types.provision_data.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.provision_data._deserialize_aws_json_1_1(
                 data["ProvisionData"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.premigration_assessment_status_list
 
         out["premigration_assessment_statuses"] = (
-            capo_database_migration_service.types.premigration_assessment_status_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.premigration_assessment_status_list._deserialize_aws_json_1_1(
                 data["PremigrationAssessmentStatuses"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.string_list
 
         out["failure_messages"] = (
-            capo_database_migration_service.types.string_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.string_list._deserialize_aws_json_1_1(
                 data["FailureMessages"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.replication_stats
 
         out["replication_stats"] = (
-            capo_database_migration_service.types.replication_stats.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_stats._deserialize_aws_json_1_1(
                 data["ReplicationStats"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.t_stamp
 
         out["cdc_start_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["CdcStartTime"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_create_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationCreateTime"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_update_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationUpdateTime"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_last_stop_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationLastStopTime"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_aws_json_1_1(data: dict) -> Replication:
         import capo_database_migration_service.types.t_stamp
 
         out["replication_deprovision_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["ReplicationDeprovisionTime"]
             )
         )

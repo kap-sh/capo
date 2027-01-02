@@ -11,7 +11,7 @@ CrossAccountReplicaListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CrossAccountReplicaListType:
+def _deserialize_aws_json_1_1(data: list) -> CrossAccountReplicaListType:
     import capo_secrets_manager.types.cross_account_replica_entry
 
     out: CrossAccountReplicaListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CrossAccountReplicaListType:
         if item is None:
             continue
         out.append(
-            capo_secrets_manager.types.cross_account_replica_entry.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.cross_account_replica_entry._deserialize_aws_json_1_1(
                 item
             )
         )

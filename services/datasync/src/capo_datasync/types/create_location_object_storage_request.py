@@ -68,7 +68,7 @@ class CreateLocationObjectStorageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLocationObjectStorageRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLocationObjectStorageRequest) -> dict:
     out: dict = {}
     out["ServerHostname"] = value["server_hostname"]
     if "server_port" in value:
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: CreateLocationObjectStorageRequest) -> dict:
         import capo_datasync.types.object_storage_server_protocol
 
         out["ServerProtocol"] = (
-            capo_datasync.types.object_storage_server_protocol.serialize_aws_json_1_1(
+            capo_datasync.types.object_storage_server_protocol._serialize_aws_json_1_1(
                 value["server_protocol"]
             )
         )
@@ -92,27 +92,27 @@ def serialize_aws_json_1_1(value: CreateLocationObjectStorageRequest) -> dict:
         import capo_datasync.types.object_storage_federated_identity_config
 
         out["FederatedIdentity"] = (
-            capo_datasync.types.object_storage_federated_identity_config.serialize_aws_json_1_1(
+            capo_datasync.types.object_storage_federated_identity_config._serialize_aws_json_1_1(
                 value["federated_identity"]
             )
         )
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_aws_json_1_1(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_aws_json_1_1(
             value["agent_arns"]
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "server_certificate" in value:
         import capo_datasync.types.object_storage_certificate
 
         out["ServerCertificate"] = (
-            capo_datasync.types.object_storage_certificate.serialize_aws_json_1_1(
+            capo_datasync.types.object_storage_certificate._serialize_aws_json_1_1(
                 value["server_certificate"]
             )
         )
@@ -120,7 +120,7 @@ def serialize_aws_json_1_1(value: CreateLocationObjectStorageRequest) -> dict:
         import capo_datasync.types.cmk_secret_config
 
         out["CmkSecretConfig"] = (
-            capo_datasync.types.cmk_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.cmk_secret_config._serialize_aws_json_1_1(
                 value["cmk_secret_config"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_aws_json_1_1(value: CreateLocationObjectStorageRequest) -> dict:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_aws_json_1_1(
+            capo_datasync.types.custom_secret_config._serialize_aws_json_1_1(
                 value["custom_secret_config"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_aws_json_1_1(value: CreateLocationObjectStorageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLocationObjectStorageRequest) -> dict:
+def _serialize_cbor(value: CreateLocationObjectStorageRequest) -> dict:
     out: dict = {}
     out["ServerHostname"] = value["server_hostname"]
     if "server_port" in value:
@@ -145,7 +145,7 @@ def serialize_cbor(value: CreateLocationObjectStorageRequest) -> dict:
         import capo_datasync.types.object_storage_server_protocol
 
         out["ServerProtocol"] = (
-            capo_datasync.types.object_storage_server_protocol.serialize_cbor(
+            capo_datasync.types.object_storage_server_protocol._serialize_cbor(
                 value["server_protocol"]
             )
         )
@@ -160,46 +160,46 @@ def serialize_cbor(value: CreateLocationObjectStorageRequest) -> dict:
         import capo_datasync.types.object_storage_federated_identity_config
 
         out["FederatedIdentity"] = (
-            capo_datasync.types.object_storage_federated_identity_config.serialize_cbor(
+            capo_datasync.types.object_storage_federated_identity_config._serialize_cbor(
                 value["federated_identity"]
             )
         )
     if "agent_arns" in value:
         import capo_datasync.types.agent_arn_list
 
-        out["AgentArns"] = capo_datasync.types.agent_arn_list.serialize_cbor(
+        out["AgentArns"] = capo_datasync.types.agent_arn_list._serialize_cbor(
             value["agent_arns"]
         )
     if "tags" in value:
         import capo_datasync.types.input_tag_list
 
-        out["Tags"] = capo_datasync.types.input_tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_datasync.types.input_tag_list._serialize_cbor(value["tags"])
     if "server_certificate" in value:
         import capo_datasync.types.object_storage_certificate
 
         out["ServerCertificate"] = (
-            capo_datasync.types.object_storage_certificate.serialize_cbor(
+            capo_datasync.types.object_storage_certificate._serialize_cbor(
                 value["server_certificate"]
             )
         )
     if "cmk_secret_config" in value:
         import capo_datasync.types.cmk_secret_config
 
-        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config.serialize_cbor(
+        out["CmkSecretConfig"] = capo_datasync.types.cmk_secret_config._serialize_cbor(
             value["cmk_secret_config"]
         )
     if "custom_secret_config" in value:
         import capo_datasync.types.custom_secret_config
 
         out["CustomSecretConfig"] = (
-            capo_datasync.types.custom_secret_config.serialize_cbor(
+            capo_datasync.types.custom_secret_config._serialize_cbor(
                 value["custom_secret_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateLocationObjectStorageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLocationObjectStorageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_key" in value:
         out["secret_key"] = "*** Sensitive Data Redacted ***"

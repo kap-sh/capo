@@ -9,13 +9,13 @@ class TextAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextAttributes) -> dict:
+def _serialize_json(value: TextAttributes) -> dict:
     out: dict = {}
     out["isMultiline"] = value["is_multiline"]
     return out
 
 
-def deserialize_json(data: dict) -> TextAttributes:
+def _deserialize_json(data: dict) -> TextAttributes:
     out: TextAttributes = {}  # type: ignore[typeddict-item]
     if data.get("isMultiline") is not None:
         out["is_multiline"] = data["isMultiline"]

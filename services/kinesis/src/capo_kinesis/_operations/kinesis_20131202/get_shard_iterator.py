@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_kinesis.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_kinesis.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DryRunOperationException":
-            raise capo_kinesis.errors.dry_run_operation_exception.DryRunOperationException.from_aws_json_1_1(
+            raise capo_kinesis.errors.dry_run_operation_exception.DryRunOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_kinesis.errors.internal_failure_exception.InternalFailureException.from_aws_json_1_1(
+            raise capo_kinesis.errors.internal_failure_exception.InternalFailureException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_kinesis.errors.invalid_argument_exception.InvalidArgumentException.from_aws_json_1_1(
+            raise capo_kinesis.errors.invalid_argument_exception.InvalidArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ProvisionedThroughputExceededException":
-            raise capo_kinesis.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException.from_aws_json_1_1(
+            raise capo_kinesis.errors.provisioned_throughput_exceeded_exception.ProvisionedThroughputExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_kinesis.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_kinesis.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kinesis.types.get_shard_iterator_output.GetShardIteratorOutput:
     out: capo_kinesis.types.get_shard_iterator_output.GetShardIteratorOutput = (
-        capo_kinesis.types.get_shard_iterator_output.deserialize_aws_json_1_1(
+        capo_kinesis.types.get_shard_iterator_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kinesis.types.get_shard_iterator_output.GetShardIteratorOutput:
     out: capo_kinesis.types.get_shard_iterator_output.GetShardIteratorOutput = (
-        capo_kinesis.types.get_shard_iterator_output.deserialize_aws_json_1_1(
+        capo_kinesis.types.get_shard_iterator_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -140,7 +140,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Kinesis_20131202.GetShardIterator"
     body: bytes | None = json.dumps(
-        capo_kinesis.types.get_shard_iterator_input.serialize_aws_json_1_1(input_),
+        capo_kinesis.types.get_shard_iterator_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

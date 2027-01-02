@@ -16,13 +16,13 @@ class ConfigurationOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationOverrides) -> dict:
+def _serialize_json(value: ConfigurationOverrides) -> dict:
     out: dict = {}
     if "tracking" in value:
         import capo_sesv2.types.tracking_configuration_overrides
 
         out["Tracking"] = (
-            capo_sesv2.types.tracking_configuration_overrides.serialize_json(
+            capo_sesv2.types.tracking_configuration_overrides._serialize_json(
                 value["tracking"]
             )
         )

@@ -22,7 +22,7 @@ class AwsServiceEventsSourceConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AwsServiceEventsSourceConfiguration) -> dict:
+def _serialize_cbor(value: AwsServiceEventsSourceConfiguration) -> dict:
     out: dict = {}
     out["AwsService"] = value["aws_service"]
     if "pattern" in value:
@@ -31,14 +31,14 @@ def serialize_cbor(value: AwsServiceEventsSourceConfiguration) -> dict:
         import capo_eventbridgev2.types.on_failure_configuration
 
         out["OnFailureConfiguration"] = (
-            capo_eventbridgev2.types.on_failure_configuration.serialize_cbor(
+            capo_eventbridgev2.types.on_failure_configuration._serialize_cbor(
                 value["on_failure_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AwsServiceEventsSourceConfiguration:
+def _deserialize_cbor(data: dict) -> AwsServiceEventsSourceConfiguration:
     out: AwsServiceEventsSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AwsService") is not None:
         out["aws_service"] = data["AwsService"]
@@ -50,14 +50,14 @@ def deserialize_cbor(data: dict) -> AwsServiceEventsSourceConfiguration:
         import capo_eventbridgev2.types.on_failure_configuration
 
         out["on_failure_configuration"] = (
-            capo_eventbridgev2.types.on_failure_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.on_failure_configuration._deserialize_cbor(
                 data["OnFailureConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsServiceEventsSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: AwsServiceEventsSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pattern" in value:
         out["pattern"] = "*** Sensitive Data Redacted ***"

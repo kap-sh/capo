@@ -11,12 +11,12 @@ HierarchyMappings: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HierarchyMappings:
+def _deserialize_json(data: list) -> HierarchyMappings:
     import capo_iotsitewise.types.hierarchy_mapping
 
     out: HierarchyMappings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.hierarchy_mapping.deserialize_json(item))
+        out.append(capo_iotsitewise.types.hierarchy_mapping._deserialize_json(item))
     return out

@@ -32,15 +32,15 @@ class CreateHostedConfigurationVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateHostedConfigurationVersionRequest) -> dict:
+def _serialize_json(value: CreateHostedConfigurationVersionRequest) -> dict:
     out: dict = {}
     import capo_appconfig.types.blob
 
-    out["Content"] = capo_appconfig.types.blob.serialize_json(value["content"])
+    out["Content"] = capo_appconfig.types.blob._serialize_json(value["content"])
     return out
 
 
-def redact_sensitive(value: CreateHostedConfigurationVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateHostedConfigurationVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

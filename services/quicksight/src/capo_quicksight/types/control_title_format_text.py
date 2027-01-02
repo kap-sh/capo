@@ -21,7 +21,7 @@ class ControlTitleFormatText(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlTitleFormatText) -> dict:
+def _serialize_json(value: ControlTitleFormatText) -> dict:
     out: dict = {}
     if "plain_text" in value:
         out["PlainText"] = value["plain_text"]
@@ -30,7 +30,7 @@ def serialize_json(value: ControlTitleFormatText) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ControlTitleFormatText:
+def _deserialize_json(data: dict) -> ControlTitleFormatText:
     out: ControlTitleFormatText = {}  # type: ignore[typeddict-item]
     if data.get("PlainText") is not None:
         out["plain_text"] = data["PlainText"]

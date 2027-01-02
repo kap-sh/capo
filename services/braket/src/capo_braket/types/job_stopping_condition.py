@@ -9,14 +9,14 @@ class JobStoppingCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobStoppingCondition) -> dict:
+def _serialize_json(value: JobStoppingCondition) -> dict:
     out: dict = {}
     if "max_runtime_in_seconds" in value:
         out["maxRuntimeInSeconds"] = value["max_runtime_in_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> JobStoppingCondition:
+def _deserialize_json(data: dict) -> JobStoppingCondition:
     out: JobStoppingCondition = {}  # type: ignore[typeddict-item]
     if data.get("maxRuntimeInSeconds") is not None:
         out["max_runtime_in_seconds"] = data["maxRuntimeInSeconds"]

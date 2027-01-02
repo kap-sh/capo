@@ -23,14 +23,14 @@ class CreateCustomDetectionRuleAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomDetectionRuleAssociationRequest) -> dict:
+def _serialize_json(value: CreateCustomDetectionRuleAssociationRequest) -> dict:
     out: dict = {}
     if "rule_id" in value:
         out["ruleId"] = value["rule_id"]
     if "mode" in value:
         import capo_guardduty.types.association_mode
 
-        out["mode"] = capo_guardduty.types.association_mode.serialize_json(
+        out["mode"] = capo_guardduty.types.association_mode._serialize_json(
             value["mode"]
         )
     if "client_token" in value:
@@ -38,5 +38,5 @@ def serialize_json(value: CreateCustomDetectionRuleAssociationRequest) -> dict:
     if "tags" in value:
         import capo_guardduty.types.tag_map
 
-        out["tags"] = capo_guardduty.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_guardduty.types.tag_map._serialize_json(value["tags"])
     return out

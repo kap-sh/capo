@@ -41,14 +41,14 @@ class StartNotebookImportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartNotebookImportOutput:
+def _deserialize_json(data: dict) -> StartNotebookImportOutput:
     out: StartNotebookImportOutput = {}  # type: ignore[typeddict-item]
     if data.get("notebookId") is not None:
         out["notebook_id"] = data["notebookId"]
     if data.get("status") is not None:
         import capo_datazone.types.notebook_status
 
-        out["status"] = capo_datazone.types.notebook_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_status._deserialize_json(
             data["status"]
         )
     if data.get("domainId") is not None:
@@ -62,17 +62,17 @@ def deserialize_json(data: dict) -> StartNotebookImportOutput:
     if data.get("type") is not None:
         import capo_datazone.types.notebook_type
 
-        out["type"] = capo_datazone.types.notebook_type.deserialize_json(data["type"])
+        out["type"] = capo_datazone.types.notebook_type._deserialize_json(data["type"])
     if data.get("sourceLocation") is not None:
         import capo_datazone.types.source_location
 
-        out["source_location"] = capo_datazone.types.source_location.deserialize_json(
+        out["source_location"] = capo_datazone.types.source_location._deserialize_json(
             data["sourceLocation"]
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> StartNotebookImportOutput:
     return out
 
 
-def redact_sensitive(value: StartNotebookImportOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartNotebookImportOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -89,7 +89,7 @@ def redact_sensitive(value: StartNotebookImportOutput) -> dict[str, Any]:
     if "source_location" in value:
         import capo_datazone.types.source_location
 
-        out["source_location"] = capo_datazone.types.source_location.redact_sensitive(
+        out["source_location"] = capo_datazone.types.source_location._redact_sensitive(
             value["source_location"]
         )
     return out

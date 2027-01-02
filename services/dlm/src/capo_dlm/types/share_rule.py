@@ -24,13 +24,15 @@ class ShareRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareRule) -> dict:
+def _serialize_json(value: ShareRule) -> dict:
     out: dict = {}
     if "target_accounts" in value:
         import capo_dlm.types.share_target_account_list
 
-        out["TargetAccounts"] = capo_dlm.types.share_target_account_list.serialize_json(
-            value["target_accounts"]
+        out["TargetAccounts"] = (
+            capo_dlm.types.share_target_account_list._serialize_json(
+                value["target_accounts"]
+            )
         )
     if "unshare_interval" in value:
         out["UnshareInterval"] = value["unshare_interval"]
@@ -38,20 +40,20 @@ def serialize_json(value: ShareRule) -> dict:
         import capo_dlm.types.retention_interval_unit_values
 
         out["UnshareIntervalUnit"] = (
-            capo_dlm.types.retention_interval_unit_values.serialize_json(
+            capo_dlm.types.retention_interval_unit_values._serialize_json(
                 value["unshare_interval_unit"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ShareRule:
+def _deserialize_json(data: dict) -> ShareRule:
     out: ShareRule = {}  # type: ignore[typeddict-item]
     if data.get("TargetAccounts") is not None:
         import capo_dlm.types.share_target_account_list
 
         out["target_accounts"] = (
-            capo_dlm.types.share_target_account_list.deserialize_json(
+            capo_dlm.types.share_target_account_list._deserialize_json(
                 data["TargetAccounts"]
             )
         )
@@ -61,7 +63,7 @@ def deserialize_json(data: dict) -> ShareRule:
         import capo_dlm.types.retention_interval_unit_values
 
         out["unshare_interval_unit"] = (
-            capo_dlm.types.retention_interval_unit_values.deserialize_json(
+            capo_dlm.types.retention_interval_unit_values._deserialize_json(
                 data["UnshareIntervalUnit"]
             )
         )

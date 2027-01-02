@@ -19,14 +19,14 @@ class UpdateAppVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppVersionRequest) -> dict:
+def _serialize_json(value: UpdateAppVersionRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "additional_info" in value:
         import capo_resiliencehub.types.additional_info_map
 
         out["additionalInfo"] = (
-            capo_resiliencehub.types.additional_info_map.serialize_json(
+            capo_resiliencehub.types.additional_info_map._serialize_json(
                 value["additional_info"]
             )
         )

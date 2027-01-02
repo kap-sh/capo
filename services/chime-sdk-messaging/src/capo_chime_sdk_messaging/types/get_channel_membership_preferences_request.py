@@ -18,6 +18,6 @@ class GetChannelMembershipPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetChannelMembershipPreferencesRequest) -> dict:
+def _serialize_json(value: GetChannelMembershipPreferencesRequest) -> dict:
     out: dict = {}
     return out

@@ -18,12 +18,12 @@ class LinkConfigParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkConfigParameters:
+def _deserialize_json(data: dict) -> LinkConfigParameters:
     out: LinkConfigParameters = {}  # type: ignore[typeddict-item]
     if data.get("logSettings") is not None:
         import capo_rtbfabric.types.link_log_settings
 
-        out["log_settings"] = capo_rtbfabric.types.link_log_settings.deserialize_json(
+        out["log_settings"] = capo_rtbfabric.types.link_log_settings._deserialize_json(
             data["logSettings"]
         )
     if data.get("timeoutInMillis") is not None:

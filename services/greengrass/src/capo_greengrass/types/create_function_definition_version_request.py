@@ -24,20 +24,20 @@ class CreateFunctionDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFunctionDefinitionVersionRequest) -> dict:
+def _serialize_json(value: CreateFunctionDefinitionVersionRequest) -> dict:
     out: dict = {}
     if "default_config" in value:
         import capo_greengrass.types.function_default_config
 
         out["DefaultConfig"] = (
-            capo_greengrass.types.function_default_config.serialize_json(
+            capo_greengrass.types.function_default_config._serialize_json(
                 value["default_config"]
             )
         )
     if "functions" in value:
         import capo_greengrass.types.__list_of_function
 
-        out["Functions"] = capo_greengrass.types.__list_of_function.serialize_json(
+        out["Functions"] = capo_greengrass.types.__list_of_function._serialize_json(
             value["functions"]
         )
     return out

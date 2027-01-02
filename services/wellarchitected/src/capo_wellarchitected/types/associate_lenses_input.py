@@ -15,12 +15,12 @@ class AssociateLensesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateLensesInput) -> dict:
+def _serialize_json(value: AssociateLensesInput) -> dict:
     out: dict = {}
     if "lens_aliases" in value:
         import capo_wellarchitected.types.lens_aliases
 
-        out["LensAliases"] = capo_wellarchitected.types.lens_aliases.serialize_json(
+        out["LensAliases"] = capo_wellarchitected.types.lens_aliases._serialize_json(
             value["lens_aliases"]
         )
     return out

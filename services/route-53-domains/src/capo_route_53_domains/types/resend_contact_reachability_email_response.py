@@ -20,7 +20,7 @@ class ResendContactReachabilityEmailResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResendContactReachabilityEmailResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ResendContactReachabilityEmailResponse:
     out: ResendContactReachabilityEmailResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResendContactReachabilityEmailRespon
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResendContactReachabilityEmailResponse:
+def _deserialize_cbor(data: dict) -> ResendContactReachabilityEmailResponse:
     out: ResendContactReachabilityEmailResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ResendContactReachabilityEmailResponse:
     return out
 
 
-def redact_sensitive(value: ResendContactReachabilityEmailResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ResendContactReachabilityEmailResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

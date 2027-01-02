@@ -19,7 +19,7 @@ QueryCondition: TypeAlias = QueryConditionSingleMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryCondition) -> dict:
+def _serialize_json(value: QueryCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"QueryCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: QueryCondition) -> dict:
         import capo_qconnect.types.query_condition_item
 
         return {
-            "single": capo_qconnect.types.query_condition_item.serialize_json(
+            "single": capo_qconnect.types.query_condition_item._serialize_json(
                 value["single"]
             )
         }

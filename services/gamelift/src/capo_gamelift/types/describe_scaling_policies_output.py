@@ -21,13 +21,13 @@ class DescribeScalingPoliciesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeScalingPoliciesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeScalingPoliciesOutput:
     out: DescribeScalingPoliciesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPolicies") is not None:
         import capo_gamelift.types.scaling_policy_list
 
         out["scaling_policies"] = (
-            capo_gamelift.types.scaling_policy_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.scaling_policy_list._deserialize_aws_json_1_1(
                 data["ScalingPolicies"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeScalingPoliciesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeScalingPoliciesOutput:
+def _deserialize_cbor(data: dict) -> DescribeScalingPoliciesOutput:
     out: DescribeScalingPoliciesOutput = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPolicies") is not None:
         import capo_gamelift.types.scaling_policy_list
 
         out["scaling_policies"] = (
-            capo_gamelift.types.scaling_policy_list.deserialize_cbor(
+            capo_gamelift.types.scaling_policy_list._deserialize_cbor(
                 data["ScalingPolicies"]
             )
         )

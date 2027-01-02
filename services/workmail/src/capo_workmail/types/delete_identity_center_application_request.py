@@ -14,7 +14,7 @@ class DeleteIdentityCenterApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteIdentityCenterApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteIdentityCenterApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     return out

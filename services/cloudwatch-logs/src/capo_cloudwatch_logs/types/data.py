@@ -7,5 +7,5 @@ Data: TypeAlias = bytes
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> Data:
+def _deserialize_aws_json_1_1(data: str) -> Data:
     return base64.b64decode(data)

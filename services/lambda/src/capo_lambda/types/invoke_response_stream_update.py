@@ -16,12 +16,12 @@ class InvokeResponseStreamUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeResponseStreamUpdate:
+def _deserialize_json(data: dict) -> InvokeResponseStreamUpdate:
     out: InvokeResponseStreamUpdate = {}  # type: ignore[typeddict-item]
     return out
 
 
-def deserialize_event_json(message: Message) -> InvokeResponseStreamUpdate:
+def _deserialize_event_json(message: Message) -> InvokeResponseStreamUpdate:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: InvokeResponseStreamUpdate = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_event_json(message: Message) -> InvokeResponseStreamUpdate:
     return out
 
 
-def redact_sensitive(value: InvokeResponseStreamUpdate) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeResponseStreamUpdate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

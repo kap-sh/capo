@@ -20,7 +20,7 @@ class GetIdInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetIdInput) -> dict:
+def _serialize_aws_json_1_1(value: GetIdInput) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -28,18 +28,18 @@ def serialize_aws_json_1_1(value: GetIdInput) -> dict:
     if "logins" in value:
         import capo_cognito_identity.types.logins_map
 
-        out["Logins"] = capo_cognito_identity.types.logins_map.serialize_aws_json_1_1(
+        out["Logins"] = capo_cognito_identity.types.logins_map._serialize_aws_json_1_1(
             value["logins"]
         )
     return out
 
 
-def redact_sensitive(value: GetIdInput) -> dict[str, Any]:
+def _redact_sensitive(value: GetIdInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "logins" in value:
         import capo_cognito_identity.types.logins_map
 
-        out["logins"] = capo_cognito_identity.types.logins_map.redact_sensitive(
+        out["logins"] = capo_cognito_identity.types.logins_map._redact_sensitive(
             value["logins"]
         )
     return out

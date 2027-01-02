@@ -29,83 +29,83 @@ class RuleAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleAction) -> dict:
+def _serialize_aws_json_1_1(value: RuleAction) -> dict:
     out: dict = {}
     if "block" in value:
         import capo_wafv2.types.block_action
 
-        out["Block"] = capo_wafv2.types.block_action.serialize_aws_json_1_1(
+        out["Block"] = capo_wafv2.types.block_action._serialize_aws_json_1_1(
             value["block"]
         )
     if "allow" in value:
         import capo_wafv2.types.allow_action
 
-        out["Allow"] = capo_wafv2.types.allow_action.serialize_aws_json_1_1(
+        out["Allow"] = capo_wafv2.types.allow_action._serialize_aws_json_1_1(
             value["allow"]
         )
     if "count" in value:
         import capo_wafv2.types.count_action
 
-        out["Count"] = capo_wafv2.types.count_action.serialize_aws_json_1_1(
+        out["Count"] = capo_wafv2.types.count_action._serialize_aws_json_1_1(
             value["count"]
         )
     if "captcha" in value:
         import capo_wafv2.types.captcha_action
 
-        out["Captcha"] = capo_wafv2.types.captcha_action.serialize_aws_json_1_1(
+        out["Captcha"] = capo_wafv2.types.captcha_action._serialize_aws_json_1_1(
             value["captcha"]
         )
     if "challenge" in value:
         import capo_wafv2.types.challenge_action
 
-        out["Challenge"] = capo_wafv2.types.challenge_action.serialize_aws_json_1_1(
+        out["Challenge"] = capo_wafv2.types.challenge_action._serialize_aws_json_1_1(
             value["challenge"]
         )
     if "monetize" in value:
         import capo_wafv2.types.monetize_action
 
-        out["Monetize"] = capo_wafv2.types.monetize_action.serialize_aws_json_1_1(
+        out["Monetize"] = capo_wafv2.types.monetize_action._serialize_aws_json_1_1(
             value["monetize"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RuleAction:
+def _deserialize_aws_json_1_1(data: dict) -> RuleAction:
     out: RuleAction = {}  # type: ignore[typeddict-item]
     if data.get("Block") is not None:
         import capo_wafv2.types.block_action
 
-        out["block"] = capo_wafv2.types.block_action.deserialize_aws_json_1_1(
+        out["block"] = capo_wafv2.types.block_action._deserialize_aws_json_1_1(
             data["Block"]
         )
     if data.get("Allow") is not None:
         import capo_wafv2.types.allow_action
 
-        out["allow"] = capo_wafv2.types.allow_action.deserialize_aws_json_1_1(
+        out["allow"] = capo_wafv2.types.allow_action._deserialize_aws_json_1_1(
             data["Allow"]
         )
     if data.get("Count") is not None:
         import capo_wafv2.types.count_action
 
-        out["count"] = capo_wafv2.types.count_action.deserialize_aws_json_1_1(
+        out["count"] = capo_wafv2.types.count_action._deserialize_aws_json_1_1(
             data["Count"]
         )
     if data.get("Captcha") is not None:
         import capo_wafv2.types.captcha_action
 
-        out["captcha"] = capo_wafv2.types.captcha_action.deserialize_aws_json_1_1(
+        out["captcha"] = capo_wafv2.types.captcha_action._deserialize_aws_json_1_1(
             data["Captcha"]
         )
     if data.get("Challenge") is not None:
         import capo_wafv2.types.challenge_action
 
-        out["challenge"] = capo_wafv2.types.challenge_action.deserialize_aws_json_1_1(
+        out["challenge"] = capo_wafv2.types.challenge_action._deserialize_aws_json_1_1(
             data["Challenge"]
         )
     if data.get("Monetize") is not None:
         import capo_wafv2.types.monetize_action
 
-        out["monetize"] = capo_wafv2.types.monetize_action.deserialize_aws_json_1_1(
+        out["monetize"] = capo_wafv2.types.monetize_action._deserialize_aws_json_1_1(
             data["Monetize"]
         )
     return out

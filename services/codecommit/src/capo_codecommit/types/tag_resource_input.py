@@ -17,10 +17,10 @@ class TagResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagResourceInput) -> dict:
+def _serialize_aws_json_1_1(value: TagResourceInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_codecommit.types.tags_map
 
-    out["tags"] = capo_codecommit.types.tags_map.serialize_aws_json_1_1(value["tags"])
+    out["tags"] = capo_codecommit.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

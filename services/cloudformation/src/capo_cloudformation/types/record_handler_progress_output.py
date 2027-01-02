@@ -10,6 +10,6 @@ class RecordHandlerProgressOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecordHandlerProgressOutput:
+def _deserialize_query(el: Element) -> RecordHandlerProgressOutput:
     out: RecordHandlerProgressOutput = {}  # type: ignore[typeddict-item]
     return out

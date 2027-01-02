@@ -9,9 +9,9 @@ OfferTargetAgreementIntentString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferTargetAgreementIntentString) -> str:
+def _serialize_json(value: OfferTargetAgreementIntentString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OfferTargetAgreementIntentString:
+def _deserialize_json(data: str) -> OfferTargetAgreementIntentString:
     return cast(OfferTargetAgreementIntentString, data)

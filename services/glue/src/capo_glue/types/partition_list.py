@@ -9,12 +9,12 @@ PartitionList: TypeAlias = list["capo_glue.types.partition.Partition"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PartitionList:
+def _deserialize_aws_json_1_1(data: list) -> PartitionList:
     import capo_glue.types.partition
 
     out: PartitionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.partition.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.partition._deserialize_aws_json_1_1(item))
     return out

@@ -11,12 +11,12 @@ DiscoveredResourceList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DiscoveredResourceList:
+def _deserialize_cbor(data: list) -> DiscoveredResourceList:
     import capo_assurance.types.discovered_resource
 
     out: DiscoveredResourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.discovered_resource.deserialize_cbor(item))
+        out.append(capo_assurance.types.discovered_resource._deserialize_cbor(item))
     return out

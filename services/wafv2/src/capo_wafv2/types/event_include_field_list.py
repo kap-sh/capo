@@ -11,10 +11,10 @@ EventIncludeFieldList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventIncludeFieldList) -> list:
+def _serialize_aws_json_1_1(value: EventIncludeFieldList) -> list:
     import capo_wafv2.types.event_include_field
 
     out: list = []
     for item in value:
-        out.append(capo_wafv2.types.event_include_field.serialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.event_include_field._serialize_aws_json_1_1(item))
     return out

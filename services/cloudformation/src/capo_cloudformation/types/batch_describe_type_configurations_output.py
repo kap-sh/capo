@@ -28,14 +28,14 @@ class BatchDescribeTypeConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsOutput:
+def _deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsOutput:
     out: BatchDescribeTypeConfigurationsOutput = {}  # type: ignore[typeddict-item]
     child_errors = el.find("Errors")
     if child_errors is not None:
         import capo_cloudformation.types.batch_describe_type_configurations_errors
 
         out["errors"] = (
-            capo_cloudformation.types.batch_describe_type_configurations_errors.deserialize_query(
+            capo_cloudformation.types.batch_describe_type_configurations_errors._deserialize_query(
                 child_errors
             )
         )
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsOutput:
         import capo_cloudformation.types.unprocessed_type_configurations
 
         out["unprocessed_type_configurations"] = (
-            capo_cloudformation.types.unprocessed_type_configurations.deserialize_query(
+            capo_cloudformation.types.unprocessed_type_configurations._deserialize_query(
                 child_unprocessed_type_configurations
             )
         )
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> BatchDescribeTypeConfigurationsOutput:
         import capo_cloudformation.types.type_configuration_details_list
 
         out["type_configurations"] = (
-            capo_cloudformation.types.type_configuration_details_list.deserialize_query(
+            capo_cloudformation.types.type_configuration_details_list._deserialize_query(
                 child_type_configurations
             )
         )

@@ -25,12 +25,12 @@ class ExecutionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionResult:
+def _deserialize_json(data: dict) -> ExecutionResult:
     out: ExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("errorInfo") is not None:
         import capo_appflow.types.error_info
 
-        out["error_info"] = capo_appflow.types.error_info.deserialize_json(
+        out["error_info"] = capo_appflow.types.error_info._deserialize_json(
             data["errorInfo"]
         )
     if data.get("bytesProcessed") is not None:

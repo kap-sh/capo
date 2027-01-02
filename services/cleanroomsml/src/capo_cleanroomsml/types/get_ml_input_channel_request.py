@@ -19,6 +19,6 @@ class GetMLInputChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMLInputChannelRequest) -> dict:
+def _serialize_json(value: GetMLInputChannelRequest) -> dict:
     out: dict = {}
     return out

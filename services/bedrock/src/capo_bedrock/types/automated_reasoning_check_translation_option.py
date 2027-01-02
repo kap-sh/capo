@@ -16,26 +16,28 @@ class AutomatedReasoningCheckTranslationOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckTranslationOption:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckTranslationOption:
     out: AutomatedReasoningCheckTranslationOption = {}  # type: ignore[typeddict-item]
     if data.get("translations") is not None:
         import capo_bedrock.types.automated_reasoning_check_translation_list
 
         out["translations"] = (
-            capo_bedrock.types.automated_reasoning_check_translation_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_check_translation_list._deserialize_json(
                 data["translations"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningCheckTranslationOption) -> dict[str, Any]:
+def _redact_sensitive(
+    value: AutomatedReasoningCheckTranslationOption,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "translations" in value:
         import capo_bedrock.types.automated_reasoning_check_translation_list
 
         out["translations"] = (
-            capo_bedrock.types.automated_reasoning_check_translation_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_check_translation_list._redact_sensitive(
                 value["translations"]
             )
         )

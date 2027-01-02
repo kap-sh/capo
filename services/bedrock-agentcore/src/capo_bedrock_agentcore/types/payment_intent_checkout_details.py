@@ -40,20 +40,20 @@ class PaymentIntentCheckoutDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PaymentIntentCheckoutDetails) -> dict:
+def _serialize_json(value: PaymentIntentCheckoutDetails) -> dict:
     out: dict = {}
     if "line_items" in value:
         import capo_bedrock_agentcore.types.payment_line_items
 
         out["lineItems"] = (
-            capo_bedrock_agentcore.types.payment_line_items.serialize_json(
+            capo_bedrock_agentcore.types.payment_line_items._serialize_json(
                 value["line_items"]
             )
         )
     import capo_bedrock_agentcore.types.payment_intent_amount
 
     out["totalAmount"] = (
-        capo_bedrock_agentcore.types.payment_intent_amount.serialize_json(
+        capo_bedrock_agentcore.types.payment_intent_amount._serialize_json(
             value["total_amount"]
         )
     )
@@ -61,14 +61,14 @@ def serialize_json(value: PaymentIntentCheckoutDetails) -> dict:
         import capo_bedrock_agentcore.types.payment_intent_amount_breakdown
 
         out["amountBreakdown"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount_breakdown.serialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount_breakdown._serialize_json(
                 value["amount_breakdown"]
             )
         )
     if "amount_mode" in value:
         import capo_bedrock_agentcore.types.amount_mode
 
-        out["amountMode"] = capo_bedrock_agentcore.types.amount_mode.serialize_json(
+        out["amountMode"] = capo_bedrock_agentcore.types.amount_mode._serialize_json(
             value["amount_mode"]
         )
     if "return_url" in value:
@@ -77,19 +77,19 @@ def serialize_json(value: PaymentIntentCheckoutDetails) -> dict:
         out["referenceId"] = value["reference_id"]
     import capo_bedrock_agentcore.types.merchant
 
-    out["merchant"] = capo_bedrock_agentcore.types.merchant.serialize_json(
+    out["merchant"] = capo_bedrock_agentcore.types.merchant._serialize_json(
         value["merchant"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PaymentIntentCheckoutDetails:
+def _deserialize_json(data: dict) -> PaymentIntentCheckoutDetails:
     out: PaymentIntentCheckoutDetails = {}  # type: ignore[typeddict-item]
     if data.get("lineItems") is not None:
         import capo_bedrock_agentcore.types.payment_line_items
 
         out["line_items"] = (
-            capo_bedrock_agentcore.types.payment_line_items.deserialize_json(
+            capo_bedrock_agentcore.types.payment_line_items._deserialize_json(
                 data["lineItems"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> PaymentIntentCheckoutDetails:
         import capo_bedrock_agentcore.types.payment_intent_amount
 
         out["total_amount"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount._deserialize_json(
                 data["totalAmount"]
             )
         )
@@ -107,14 +107,14 @@ def deserialize_json(data: dict) -> PaymentIntentCheckoutDetails:
         import capo_bedrock_agentcore.types.payment_intent_amount_breakdown
 
         out["amount_breakdown"] = (
-            capo_bedrock_agentcore.types.payment_intent_amount_breakdown.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent_amount_breakdown._deserialize_json(
                 data["amountBreakdown"]
             )
         )
     if data.get("amountMode") is not None:
         import capo_bedrock_agentcore.types.amount_mode
 
-        out["amount_mode"] = capo_bedrock_agentcore.types.amount_mode.deserialize_json(
+        out["amount_mode"] = capo_bedrock_agentcore.types.amount_mode._deserialize_json(
             data["amountMode"]
         )
     if data.get("returnUrl") is not None:
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> PaymentIntentCheckoutDetails:
     if data.get("merchant") is not None:
         import capo_bedrock_agentcore.types.merchant
 
-        out["merchant"] = capo_bedrock_agentcore.types.merchant.deserialize_json(
+        out["merchant"] = capo_bedrock_agentcore.types.merchant._deserialize_json(
             data["merchant"]
         )
     else:

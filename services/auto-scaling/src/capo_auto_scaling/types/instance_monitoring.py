@@ -16,7 +16,7 @@ class InstanceMonitoring(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: InstanceMonitoring, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_query(
         pairs.append((f"{key_prefix}Enabled", "true" if value["enabled"] else "false"))
 
 
-def deserialize_query(el: Element) -> InstanceMonitoring:
+def _deserialize_query(el: Element) -> InstanceMonitoring:
     out: InstanceMonitoring = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:

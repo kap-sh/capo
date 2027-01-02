@@ -16,7 +16,7 @@ class InstanceMetadataServiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceMetadataServiceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: InstanceMetadataServiceConfiguration) -> dict:
     out: dict = {}
     if "minimum_instance_metadata_service_version" in value:
         out["MinimumInstanceMetadataServiceVersion"] = value[
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: InstanceMetadataServiceConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InstanceMetadataServiceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> InstanceMetadataServiceConfiguration:
     out: InstanceMetadataServiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MinimumInstanceMetadataServiceVersion") is not None:
         out["minimum_instance_metadata_service_version"] = data[

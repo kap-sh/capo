@@ -9,5 +9,5 @@ SchemaList: TypeAlias = list["capo_database_migration_service.types.string.Strin
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SchemaList:
+def _deserialize_aws_json_1_1(data: list) -> SchemaList:
     return [item for item in data if item is not None]

@@ -39,7 +39,7 @@ class TopicReplication(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicReplication) -> dict:
+def _serialize_json(value: TopicReplication) -> dict:
     out: dict = {}
     if "copy_access_control_lists_for_topics" in value:
         out["copyAccessControlListsForTopics"] = value[
@@ -53,7 +53,7 @@ def serialize_json(value: TopicReplication) -> dict:
         import capo_kafka.types.replication_starting_position
 
         out["startingPosition"] = (
-            capo_kafka.types.replication_starting_position.serialize_json(
+            capo_kafka.types.replication_starting_position._serialize_json(
                 value["starting_position"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: TopicReplication) -> dict:
         import capo_kafka.types.replication_topic_name_configuration
 
         out["topicNameConfiguration"] = (
-            capo_kafka.types.replication_topic_name_configuration.serialize_json(
+            capo_kafka.types.replication_topic_name_configuration._serialize_json(
                 value["topic_name_configuration"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: TopicReplication) -> dict:
         import capo_kafka.types.__list_of__string_max249
 
         out["topicsToExclude"] = (
-            capo_kafka.types.__list_of__string_max249.serialize_json(
+            capo_kafka.types.__list_of__string_max249._serialize_json(
                 value["topics_to_exclude"]
             )
         )
@@ -77,14 +77,14 @@ def serialize_json(value: TopicReplication) -> dict:
         import capo_kafka.types.__list_of__string_max249
 
         out["topicsToReplicate"] = (
-            capo_kafka.types.__list_of__string_max249.serialize_json(
+            capo_kafka.types.__list_of__string_max249._serialize_json(
                 value["topics_to_replicate"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TopicReplication:
+def _deserialize_json(data: dict) -> TopicReplication:
     out: TopicReplication = {}  # type: ignore[typeddict-item]
     if data.get("copyAccessControlListsForTopics") is not None:
         out["copy_access_control_lists_for_topics"] = data[
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> TopicReplication:
         import capo_kafka.types.replication_starting_position
 
         out["starting_position"] = (
-            capo_kafka.types.replication_starting_position.deserialize_json(
+            capo_kafka.types.replication_starting_position._deserialize_json(
                 data["startingPosition"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> TopicReplication:
         import capo_kafka.types.replication_topic_name_configuration
 
         out["topic_name_configuration"] = (
-            capo_kafka.types.replication_topic_name_configuration.deserialize_json(
+            capo_kafka.types.replication_topic_name_configuration._deserialize_json(
                 data["topicNameConfiguration"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> TopicReplication:
         import capo_kafka.types.__list_of__string_max249
 
         out["topics_to_exclude"] = (
-            capo_kafka.types.__list_of__string_max249.deserialize_json(
+            capo_kafka.types.__list_of__string_max249._deserialize_json(
                 data["topicsToExclude"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> TopicReplication:
         import capo_kafka.types.__list_of__string_max249
 
         out["topics_to_replicate"] = (
-            capo_kafka.types.__list_of__string_max249.deserialize_json(
+            capo_kafka.types.__list_of__string_max249._deserialize_json(
                 data["topicsToReplicate"]
             )
         )

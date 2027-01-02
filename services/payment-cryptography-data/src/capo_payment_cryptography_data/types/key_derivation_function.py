@@ -9,5 +9,5 @@ KeyDerivationFunction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyDerivationFunction) -> str:
+def _serialize_json(value: KeyDerivationFunction) -> str:
     return value

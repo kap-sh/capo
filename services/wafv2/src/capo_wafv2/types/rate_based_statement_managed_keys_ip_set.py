@@ -19,20 +19,20 @@ class RateBasedStatementManagedKeysIPSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RateBasedStatementManagedKeysIPSet:
+def _deserialize_aws_json_1_1(data: dict) -> RateBasedStatementManagedKeysIPSet:
     out: RateBasedStatementManagedKeysIPSet = {}  # type: ignore[typeddict-item]
     if data.get("IPAddressVersion") is not None:
         import capo_wafv2.types.ip_address_version
 
         out["ip_address_version"] = (
-            capo_wafv2.types.ip_address_version.deserialize_aws_json_1_1(
+            capo_wafv2.types.ip_address_version._deserialize_aws_json_1_1(
                 data["IPAddressVersion"]
             )
         )
     if data.get("Addresses") is not None:
         import capo_wafv2.types.ip_addresses
 
-        out["addresses"] = capo_wafv2.types.ip_addresses.deserialize_aws_json_1_1(
+        out["addresses"] = capo_wafv2.types.ip_addresses._deserialize_aws_json_1_1(
             data["Addresses"]
         )
     return out

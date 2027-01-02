@@ -10,9 +10,9 @@ FilterMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterMode) -> str:
+def _serialize_aws_json_1_1(value: FilterMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> FilterMode:
+def _deserialize_aws_json_1_1(data: str) -> FilterMode:
     return cast(FilterMode, data)

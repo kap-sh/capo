@@ -31,6 +31,6 @@ class ListManagedEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedEndpointsRequest) -> dict:
+def _serialize_json(value: ListManagedEndpointsRequest) -> dict:
     out: dict = {}
     return out

@@ -9,7 +9,7 @@ class DeleteProjectOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeleteProjectOutput:
+def _deserialize_cbor(data: dict) -> DeleteProjectOutput:
     out: DeleteProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

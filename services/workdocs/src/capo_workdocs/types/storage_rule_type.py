@@ -19,27 +19,27 @@ class StorageRuleType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageRuleType) -> dict:
+def _serialize_json(value: StorageRuleType) -> dict:
     out: dict = {}
     if "storage_allocated_in_bytes" in value:
         out["StorageAllocatedInBytes"] = value["storage_allocated_in_bytes"]
     if "storage_type" in value:
         import capo_workdocs.types.storage_type
 
-        out["StorageType"] = capo_workdocs.types.storage_type.serialize_json(
+        out["StorageType"] = capo_workdocs.types.storage_type._serialize_json(
             value["storage_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StorageRuleType:
+def _deserialize_json(data: dict) -> StorageRuleType:
     out: StorageRuleType = {}  # type: ignore[typeddict-item]
     if data.get("StorageAllocatedInBytes") is not None:
         out["storage_allocated_in_bytes"] = data["StorageAllocatedInBytes"]
     if data.get("StorageType") is not None:
         import capo_workdocs.types.storage_type
 
-        out["storage_type"] = capo_workdocs.types.storage_type.deserialize_json(
+        out["storage_type"] = capo_workdocs.types.storage_type._deserialize_json(
             data["StorageType"]
         )
     return out

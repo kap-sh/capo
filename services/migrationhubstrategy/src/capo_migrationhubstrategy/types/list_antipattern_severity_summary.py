@@ -11,7 +11,7 @@ ListAntipatternSeveritySummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListAntipatternSeveritySummary:
+def _deserialize_json(data: list) -> ListAntipatternSeveritySummary:
     import capo_migrationhubstrategy.types.antipattern_severity_summary
 
     out: ListAntipatternSeveritySummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListAntipatternSeveritySummary:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.antipattern_severity_summary.deserialize_json(
+            capo_migrationhubstrategy.types.antipattern_severity_summary._deserialize_json(
                 item
             )
         )

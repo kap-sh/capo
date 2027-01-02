@@ -16,23 +16,23 @@ class Layout(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Layout) -> dict:
+def _serialize_json(value: Layout) -> dict:
     out: dict = {}
     import capo_quicksight.types.layout_configuration
 
-    out["Configuration"] = capo_quicksight.types.layout_configuration.serialize_json(
+    out["Configuration"] = capo_quicksight.types.layout_configuration._serialize_json(
         value["configuration"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Layout:
+def _deserialize_json(data: dict) -> Layout:
     out: Layout = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_quicksight.types.layout_configuration
 
         out["configuration"] = (
-            capo_quicksight.types.layout_configuration.deserialize_json(
+            capo_quicksight.types.layout_configuration._deserialize_json(
                 data["Configuration"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_json(data: dict) -> Layout:
     return out
 
 
-def redact_sensitive(value: Layout) -> dict[str, Any]:
+def _redact_sensitive(value: Layout) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_quicksight.types.layout_configuration
 
         out["configuration"] = (
-            capo_quicksight.types.layout_configuration.redact_sensitive(
+            capo_quicksight.types.layout_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

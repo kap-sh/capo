@@ -20,6 +20,6 @@ class RestoreObjectOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RestoreObjectOutput:
+def _deserialize_xml(el: Element) -> RestoreObjectOutput:
     out: RestoreObjectOutput = {}  # type: ignore[typeddict-item]
     return out

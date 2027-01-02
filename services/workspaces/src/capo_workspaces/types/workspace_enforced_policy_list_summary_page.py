@@ -11,7 +11,7 @@ WorkspaceEnforcedPolicyListSummaryPage: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyListSummaryPage:
+def _deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyListSummaryPage:
     import capo_workspaces.types.workspace_enforced_policy_list_summary
 
     out: WorkspaceEnforcedPolicyListSummaryPage = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyListSummaryPa
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_enforced_policy_list_summary.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_enforced_policy_list_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyListSummaryPa
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyListSummaryPage:
+def _deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyListSummaryPage:
     import capo_workspaces.types.workspace_enforced_policy_list_summary
 
     out: WorkspaceEnforcedPolicyListSummaryPage = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyListSummaryPage:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_enforced_policy_list_summary.deserialize_cbor(
+            capo_workspaces.types.workspace_enforced_policy_list_summary._deserialize_cbor(
                 item
             )
         )

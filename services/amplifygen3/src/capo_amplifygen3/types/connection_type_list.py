@@ -11,12 +11,12 @@ ConnectionTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectionTypeList:
+def _deserialize_json(data: list) -> ConnectionTypeList:
     import capo_amplifygen3.types.connection_type
 
     out: ConnectionTypeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.connection_type.deserialize_json(item))
+        out.append(capo_amplifygen3.types.connection_type._deserialize_json(item))
     return out

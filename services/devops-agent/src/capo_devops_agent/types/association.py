@@ -42,7 +42,7 @@ class Association(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Association:
+def _deserialize_json(data: dict) -> Association:
     out: Association = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceId") is not None:
         out["agent_space_id"] = data["agentSpaceId"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> Association:
     if data.get("status") is not None:
         import capo_devops_agent.types.validation_status
 
-        out["status"] = capo_devops_agent.types.validation_status.deserialize_json(
+        out["status"] = capo_devops_agent.types.validation_status._deserialize_json(
             data["status"]
         )
     if data.get("associationId") is not None:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> Association:
         import capo_devops_agent.types.service_configuration
 
         out["configuration"] = (
-            capo_devops_agent.types.service_configuration.deserialize_json(
+            capo_devops_agent.types.service_configuration._deserialize_json(
                 data["configuration"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> Association:
         import capo_devops_agent.types.association_capabilities
 
         out["capabilities"] = (
-            capo_devops_agent.types.association_capabilities.deserialize_json(
+            capo_devops_agent.types.association_capabilities._deserialize_json(
                 data["capabilities"]
             )
         )
@@ -104,20 +104,20 @@ def deserialize_json(data: dict) -> Association:
         import capo_devops_agent.types.notification_policy
 
         out["notification_policy"] = (
-            capo_devops_agent.types.notification_policy.deserialize_json(
+            capo_devops_agent.types.notification_policy._deserialize_json(
                 data["notificationPolicy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Association) -> dict[str, Any]:
+def _redact_sensitive(value: Association) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_devops_agent.types.service_configuration
 
         out["configuration"] = (
-            capo_devops_agent.types.service_configuration.redact_sensitive(
+            capo_devops_agent.types.service_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

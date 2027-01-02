@@ -11,7 +11,7 @@ EdgeModelSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EdgeModelSummaries:
+def _deserialize_aws_json_1_1(data: list) -> EdgeModelSummaries:
     import capo_sagemaker.types.edge_model_summary
 
     out: EdgeModelSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EdgeModelSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.edge_model_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.edge_model_summary._deserialize_aws_json_1_1(item)
         )
     return out

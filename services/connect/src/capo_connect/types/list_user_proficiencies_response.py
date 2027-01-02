@@ -25,7 +25,7 @@ class ListUserProficienciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListUserProficienciesResponse:
+def _deserialize_json(data: dict) -> ListUserProficienciesResponse:
     out: ListUserProficienciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> ListUserProficienciesResponse:
         import capo_connect.types.user_proficiency_list
 
         out["user_proficiency_list"] = (
-            capo_connect.types.user_proficiency_list.deserialize_json(
+            capo_connect.types.user_proficiency_list._deserialize_json(
                 data["UserProficiencyList"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

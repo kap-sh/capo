@@ -17,7 +17,7 @@ class ShortFormatText(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShortFormatText) -> dict:
+def _serialize_json(value: ShortFormatText) -> dict:
     out: dict = {}
     if "plain_text" in value:
         out["PlainText"] = value["plain_text"]
@@ -26,7 +26,7 @@ def serialize_json(value: ShortFormatText) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ShortFormatText:
+def _deserialize_json(data: dict) -> ShortFormatText:
     out: ShortFormatText = {}  # type: ignore[typeddict-item]
     if data.get("PlainText") is not None:
         out["plain_text"] = data["PlainText"]

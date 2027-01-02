@@ -14,7 +14,7 @@ class CreateLocationEfsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLocationEfsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLocationEfsResponse:
     out: CreateLocationEfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateLocationEfsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateLocationEfsResponse:
+def _deserialize_cbor(data: dict) -> CreateLocationEfsResponse:
     out: CreateLocationEfsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocationArn") is not None:
         out["location_arn"] = data["LocationArn"]

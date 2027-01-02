@@ -25,7 +25,7 @@ ActorInfo: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActorInfo:
+def _deserialize_json(data: dict) -> ActorInfo:
     if data.get("ConnectUserArn") is not None:
         return {"ConnectUserArn": data["ConnectUserArn"]}
     elif data.get("AWSIdentityArn") is not None:

@@ -29,7 +29,7 @@ class OpportunitySearchAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAccount:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAccount:
     out: OpportunitySearchAccount = {}  # type: ignore[typeddict-item]
     if data.get("CompanyName") is not None:
         out["company_name"] = data["CompanyName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAccount:
         import capo_partnercentral_selling.types.industry
 
         out["industry"] = (
-            capo_partnercentral_selling.types.industry.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.industry._deserialize_aws_json_1_0(
                 data["Industry"]
             )
         )
@@ -47,14 +47,14 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchAccount:
         import capo_partnercentral_selling.types.opportunity_search_address
 
         out["address"] = (
-            capo_partnercentral_selling.types.opportunity_search_address.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_address._deserialize_aws_json_1_0(
                 data["Address"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchAccount) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySearchAccount) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "company_name" in value:
         out["company_name"] = "*** Sensitive Data Redacted ***"
@@ -64,7 +64,7 @@ def redact_sensitive(value: OpportunitySearchAccount) -> dict[str, Any]:
         import capo_partnercentral_selling.types.opportunity_search_address
 
         out["address"] = (
-            capo_partnercentral_selling.types.opportunity_search_address.redact_sensitive(
+            capo_partnercentral_selling.types.opportunity_search_address._redact_sensitive(
                 value["address"]
             )
         )

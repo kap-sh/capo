@@ -10,9 +10,9 @@ NasProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NasProtocol) -> str:
+def _serialize_json(value: NasProtocol) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NasProtocol:
+def _deserialize_json(data: str) -> NasProtocol:
     return cast(NasProtocol, data)

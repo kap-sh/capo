@@ -51,7 +51,7 @@ class PutSubscriptionFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutSubscriptionFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutSubscriptionFilterRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     out["filterName"] = value["filter_name"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: PutSubscriptionFilterRequest) -> dict:
         import capo_cloudwatch_logs.types.distribution
 
         out["distribution"] = (
-            capo_cloudwatch_logs.types.distribution.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.distribution._serialize_aws_json_1_1(
                 value["distribution"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: PutSubscriptionFilterRequest) -> dict:
         import capo_cloudwatch_logs.types.emit_system_fields
 
         out["emitSystemFields"] = (
-            capo_cloudwatch_logs.types.emit_system_fields.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.emit_system_fields._serialize_aws_json_1_1(
                 value["emit_system_fields"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: PutSubscriptionFilterRequest) -> dict:
         import capo_cloudwatch_logs.types.otlp_destination_configuration
 
         out["otlpDestination"] = (
-            capo_cloudwatch_logs.types.otlp_destination_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.otlp_destination_configuration._serialize_aws_json_1_1(
                 value["otlp_destination"]
             )
         )

@@ -11,7 +11,7 @@ BatchPutMessageErrorEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchPutMessageErrorEntries:
+def _deserialize_json(data: list) -> BatchPutMessageErrorEntries:
     import capo_iot_events_data.types.batch_put_message_error_entry
 
     out: BatchPutMessageErrorEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchPutMessageErrorEntries:
         if item is None:
             continue
         out.append(
-            capo_iot_events_data.types.batch_put_message_error_entry.deserialize_json(
+            capo_iot_events_data.types.batch_put_message_error_entry._deserialize_json(
                 item
             )
         )

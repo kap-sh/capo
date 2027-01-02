@@ -17,32 +17,32 @@ class PolicyQualifierInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyQualifierInfo) -> dict:
+def _serialize_aws_json_1_1(value: PolicyQualifierInfo) -> dict:
     out: dict = {}
     import capo_acm_pca.types.policy_qualifier_id
 
     out["PolicyQualifierId"] = (
-        capo_acm_pca.types.policy_qualifier_id.serialize_aws_json_1_1(
+        capo_acm_pca.types.policy_qualifier_id._serialize_aws_json_1_1(
             value["policy_qualifier_id"]
         )
     )
     import capo_acm_pca.types.qualifier
 
-    out["Qualifier"] = capo_acm_pca.types.qualifier.serialize_aws_json_1_1(
+    out["Qualifier"] = capo_acm_pca.types.qualifier._serialize_aws_json_1_1(
         value["qualifier"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyQualifierInfo) -> dict:
+def _serialize_cbor(value: PolicyQualifierInfo) -> dict:
     out: dict = {}
     import capo_acm_pca.types.policy_qualifier_id
 
-    out["PolicyQualifierId"] = capo_acm_pca.types.policy_qualifier_id.serialize_cbor(
+    out["PolicyQualifierId"] = capo_acm_pca.types.policy_qualifier_id._serialize_cbor(
         value["policy_qualifier_id"]
     )
     import capo_acm_pca.types.qualifier
 
-    out["Qualifier"] = capo_acm_pca.types.qualifier.serialize_cbor(value["qualifier"])
+    out["Qualifier"] = capo_acm_pca.types.qualifier._serialize_cbor(value["qualifier"])
     return out

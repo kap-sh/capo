@@ -11,6 +11,6 @@ class GetMLEndpointInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMLEndpointInput) -> dict:
+def _serialize_json(value: GetMLEndpointInput) -> dict:
     out: dict = {}
     return out

@@ -94,7 +94,7 @@ class CreateTargetGroupInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateTargetGroupInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -103,7 +103,7 @@ def serialize_query(
     if "protocol" in value:
         import capo_elastic_load_balancing_v2.types.protocol_enum
 
-        capo_elastic_load_balancing_v2.types.protocol_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.protocol_enum._serialize_query(
             value["protocol"], pairs, f"{key_prefix}Protocol"
         )
     if "protocol_version" in value:
@@ -115,7 +115,7 @@ def serialize_query(
     if "health_check_protocol" in value:
         import capo_elastic_load_balancing_v2.types.protocol_enum
 
-        capo_elastic_load_balancing_v2.types.protocol_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.protocol_enum._serialize_query(
             value["health_check_protocol"], pairs, f"{key_prefix}HealthCheckProtocol"
         )
     if "health_check_port" in value:
@@ -160,25 +160,25 @@ def serialize_query(
     if "matcher" in value:
         import capo_elastic_load_balancing_v2.types.matcher
 
-        capo_elastic_load_balancing_v2.types.matcher.serialize_query(
+        capo_elastic_load_balancing_v2.types.matcher._serialize_query(
             value["matcher"], pairs, f"{key_prefix}Matcher"
         )
     if "target_type" in value:
         import capo_elastic_load_balancing_v2.types.target_type_enum
 
-        capo_elastic_load_balancing_v2.types.target_type_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.target_type_enum._serialize_query(
             value["target_type"], pairs, f"{key_prefix}TargetType"
         )
     if "tags" in value:
         import capo_elastic_load_balancing_v2.types.tag_list
 
-        capo_elastic_load_balancing_v2.types.tag_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "ip_address_type" in value:
         import capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum
 
-        capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.target_group_ip_address_type_enum._serialize_query(
             value["ip_address_type"], pairs, f"{key_prefix}IpAddressType"
         )
     if "target_control_port" in value:

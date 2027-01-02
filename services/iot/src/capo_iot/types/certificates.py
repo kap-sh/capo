@@ -9,12 +9,12 @@ Certificates: TypeAlias = list["capo_iot.types.certificate.Certificate"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Certificates:
+def _deserialize_json(data: list) -> Certificates:
     import capo_iot.types.certificate
 
     out: Certificates = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.certificate.deserialize_json(item))
+        out.append(capo_iot.types.certificate._deserialize_json(item))
     return out

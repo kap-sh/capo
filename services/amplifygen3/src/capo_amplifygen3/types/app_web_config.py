@@ -16,12 +16,12 @@ class AppWebConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppWebConfig:
+def _deserialize_json(data: dict) -> AppWebConfig:
     out: AppWebConfig = {}  # type: ignore[typeddict-item]
     if data.get("BuildConfig") is not None:
         import capo_amplifygen3.types.app_build_config
 
-        out["build_config"] = capo_amplifygen3.types.app_build_config.deserialize_json(
+        out["build_config"] = capo_amplifygen3.types.app_build_config._deserialize_json(
             data["BuildConfig"]
         )
     else:

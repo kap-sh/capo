@@ -16,5 +16,5 @@ class GetDNSSECRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GetDNSSECRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GetDNSSECRequest, parent: Element, tag: str) -> None:
     SubElement(parent, tag)

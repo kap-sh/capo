@@ -19,13 +19,13 @@ class StartApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     import capo_kinesis_analytics.types.input_configurations
 
     out["InputConfigurations"] = (
-        capo_kinesis_analytics.types.input_configurations.serialize_aws_json_1_1(
+        capo_kinesis_analytics.types.input_configurations._serialize_aws_json_1_1(
             value["input_configurations"]
         )
     )

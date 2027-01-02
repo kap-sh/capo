@@ -21,14 +21,14 @@ class ListIndexesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIndexesInput) -> dict:
+def _serialize_json(value: ListIndexesInput) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
     if "regions" in value:
         import capo_resource_explorer_2.types.region_list
 
-        out["Regions"] = capo_resource_explorer_2.types.region_list.serialize_json(
+        out["Regions"] = capo_resource_explorer_2.types.region_list._serialize_json(
             value["regions"]
         )
     if "max_results" in value:

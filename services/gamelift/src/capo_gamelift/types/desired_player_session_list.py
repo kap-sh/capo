@@ -11,31 +11,31 @@ DesiredPlayerSessionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DesiredPlayerSessionList) -> list:
+def _serialize_aws_json_1_1(value: DesiredPlayerSessionList) -> list:
     import capo_gamelift.types.desired_player_session
 
     out: list = []
     for item in value:
         out.append(
-            capo_gamelift.types.desired_player_session.serialize_aws_json_1_1(item)
+            capo_gamelift.types.desired_player_session._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DesiredPlayerSessionList) -> list:
+def _serialize_cbor(value: DesiredPlayerSessionList) -> list:
     import capo_gamelift.types.desired_player_session
 
     out: list = []
     for item in value:
-        out.append(capo_gamelift.types.desired_player_session.serialize_cbor(item))
+        out.append(capo_gamelift.types.desired_player_session._serialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: DesiredPlayerSessionList) -> list[Any]:
+def _redact_sensitive(value: DesiredPlayerSessionList) -> list[Any]:
     import capo_gamelift.types.desired_player_session
 
     return [
-        capo_gamelift.types.desired_player_session.redact_sensitive(item)
+        capo_gamelift.types.desired_player_session._redact_sensitive(item)
         for item in value
     ]

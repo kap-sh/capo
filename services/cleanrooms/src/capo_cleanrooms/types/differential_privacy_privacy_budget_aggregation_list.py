@@ -11,7 +11,7 @@ DifferentialPrivacyPrivacyBudgetAggregationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DifferentialPrivacyPrivacyBudgetAggregationList:
+def _deserialize_json(data: list) -> DifferentialPrivacyPrivacyBudgetAggregationList:
     import capo_cleanrooms.types.differential_privacy_privacy_budget_aggregation
 
     out: DifferentialPrivacyPrivacyBudgetAggregationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DifferentialPrivacyPrivacyBudgetAggregationL
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.differential_privacy_privacy_budget_aggregation.deserialize_json(
+            capo_cleanrooms.types.differential_privacy_privacy_budget_aggregation._deserialize_json(
                 item
             )
         )

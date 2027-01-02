@@ -14,7 +14,7 @@ class CreatePermissionSetOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreatePermissionSetOutput:
+def _deserialize_cbor(data: dict) -> CreatePermissionSetOutput:
     out: CreatePermissionSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("permissionSetId") is not None:
         out["permission_set_id"] = data["permissionSetId"]

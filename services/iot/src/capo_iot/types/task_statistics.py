@@ -42,7 +42,7 @@ class TaskStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskStatistics:
+def _deserialize_json(data: dict) -> TaskStatistics:
     out: TaskStatistics = {}  # type: ignore[typeddict-item]
     if data.get("totalChecks") is not None:
         out["total_checks"] = data["totalChecks"]

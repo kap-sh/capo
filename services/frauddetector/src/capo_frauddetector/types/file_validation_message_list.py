@@ -11,7 +11,7 @@ fileValidationMessageList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> fileValidationMessageList:
+def _deserialize_aws_json_1_1(data: list) -> fileValidationMessageList:
     import capo_frauddetector.types.file_validation_message
 
     out: fileValidationMessageList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> fileValidationMessageList:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.file_validation_message.deserialize_aws_json_1_1(
+            capo_frauddetector.types.file_validation_message._deserialize_aws_json_1_1(
                 item
             )
         )

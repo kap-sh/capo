@@ -27,36 +27,36 @@ class UpdateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSummary:
     out: UpdateSummary = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_acm.types.update_status
 
-        out["status"] = capo_acm.types.update_status.deserialize_aws_json_1_1(
+        out["status"] = capo_acm.types.update_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_acm.types.update_type
 
-        out["type"] = capo_acm.types.update_type.deserialize_aws_json_1_1(data["Type"])
+        out["type"] = capo_acm.types.update_type._deserialize_aws_json_1_1(data["Type"])
     if data.get("DomainValidationMethodUpdateSummary") is not None:
         import capo_acm.types.domain_validation_method_update_summary
 
         out["domain_validation_method_update_summary"] = (
-            capo_acm.types.domain_validation_method_update_summary.deserialize_aws_json_1_1(
+            capo_acm.types.domain_validation_method_update_summary._deserialize_aws_json_1_1(
                 data["DomainValidationMethodUpdateSummary"]
             )
         )
     if data.get("RequestedAt") is not None:
         import capo_acm.types.t_stamp
 
-        out["requested_at"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["requested_at"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["RequestedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_acm.types.t_stamp
 
-        out["updated_at"] = capo_acm.types.t_stamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types.t_stamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

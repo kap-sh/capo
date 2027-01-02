@@ -18,13 +18,13 @@ class ELBLoadBalancerLoggingParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ELBLoadBalancerLoggingParameters) -> dict:
+def _serialize_json(value: ELBLoadBalancerLoggingParameters) -> dict:
     out: dict = {}
     if "output_format" in value:
         import capo_observabilityadmin.types.output_format
 
         out["OutputFormat"] = (
-            capo_observabilityadmin.types.output_format.serialize_json(
+            capo_observabilityadmin.types.output_format._serialize_json(
                 value["output_format"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_json(value: ELBLoadBalancerLoggingParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ELBLoadBalancerLoggingParameters:
+def _deserialize_json(data: dict) -> ELBLoadBalancerLoggingParameters:
     out: ELBLoadBalancerLoggingParameters = {}  # type: ignore[typeddict-item]
     if data.get("OutputFormat") is not None:
         import capo_observabilityadmin.types.output_format
 
         out["output_format"] = (
-            capo_observabilityadmin.types.output_format.deserialize_json(
+            capo_observabilityadmin.types.output_format._deserialize_json(
                 data["OutputFormat"]
             )
         )

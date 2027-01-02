@@ -9,10 +9,10 @@ ReplicaUpdateList: TypeAlias = list["capo_dynamodb.types.replica_update.ReplicaU
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplicaUpdateList) -> list:
+def _serialize_aws_json_1_0(value: ReplicaUpdateList) -> list:
     import capo_dynamodb.types.replica_update
 
     out: list = []
     for item in value:
-        out.append(capo_dynamodb.types.replica_update.serialize_aws_json_1_0(item))
+        out.append(capo_dynamodb.types.replica_update._serialize_aws_json_1_0(item))
     return out

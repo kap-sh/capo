@@ -23,7 +23,7 @@ class UpdateEventDestinationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateEventDestinationResult:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateEventDestinationResult:
     out: UpdateEventDestinationResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSetArn") is not None:
         out["configuration_set_arn"] = data["ConfigurationSetArn"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateEventDestinationResult:
         import capo_pinpoint_sms_voice_v2.types.event_destination
 
         out["event_destination"] = (
-            capo_pinpoint_sms_voice_v2.types.event_destination.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.event_destination._deserialize_aws_json_1_0(
                 data["EventDestination"]
             )
         )

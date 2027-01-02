@@ -34,23 +34,23 @@ class CreateContactFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContactFlowRequest) -> dict:
+def _serialize_json(value: CreateContactFlowRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_connect.types.contact_flow_type
 
-    out["Type"] = capo_connect.types.contact_flow_type.serialize_json(value["type"])
+    out["Type"] = capo_connect.types.contact_flow_type._serialize_json(value["type"])
     if "description" in value:
         out["Description"] = value["description"]
     out["Content"] = value["content"]
     if "status" in value:
         import capo_connect.types.contact_flow_status
 
-        out["Status"] = capo_connect.types.contact_flow_status.serialize_json(
+        out["Status"] = capo_connect.types.contact_flow_status._serialize_json(
             value["status"]
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

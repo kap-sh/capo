@@ -11,18 +11,18 @@ RunCommandTargets: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RunCommandTargets) -> list:
+def _serialize_aws_json_1_1(value: RunCommandTargets) -> list:
     import capo_eventbridge.types.run_command_target
 
     out: list = []
     for item in value:
         out.append(
-            capo_eventbridge.types.run_command_target.serialize_aws_json_1_1(item)
+            capo_eventbridge.types.run_command_target._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RunCommandTargets:
+def _deserialize_aws_json_1_1(data: list) -> RunCommandTargets:
     import capo_eventbridge.types.run_command_target
 
     out: RunCommandTargets = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> RunCommandTargets:
         if item is None:
             continue
         out.append(
-            capo_eventbridge.types.run_command_target.deserialize_aws_json_1_1(item)
+            capo_eventbridge.types.run_command_target._deserialize_aws_json_1_1(item)
         )
     return out

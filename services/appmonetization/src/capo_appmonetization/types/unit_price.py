@@ -18,7 +18,7 @@ class UnitPrice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnitPrice:
+def _deserialize_json(data: dict) -> UnitPrice:
     out: UnitPrice = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> UnitPrice:
     if data.get("price") is not None:
         import capo_appmonetization.types.price
 
-        out["price"] = capo_appmonetization.types.price.deserialize_json(data["price"])
+        out["price"] = capo_appmonetization.types.price._deserialize_json(data["price"])
     else:
         raise DeserializationError("UnitPrice.price required")
     return out

@@ -14,23 +14,25 @@ class PartitionSpec(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionSpec) -> dict:
+def _serialize_aws_json_1_1(value: PartitionSpec) -> dict:
     out: dict = {}
     if "identity" in value:
         import capo_firehose.types.partition_fields
 
-        out["Identity"] = capo_firehose.types.partition_fields.serialize_aws_json_1_1(
+        out["Identity"] = capo_firehose.types.partition_fields._serialize_aws_json_1_1(
             value["identity"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PartitionSpec:
+def _deserialize_aws_json_1_1(data: dict) -> PartitionSpec:
     out: PartitionSpec = {}  # type: ignore[typeddict-item]
     if data.get("Identity") is not None:
         import capo_firehose.types.partition_fields
 
-        out["identity"] = capo_firehose.types.partition_fields.deserialize_aws_json_1_1(
-            data["Identity"]
+        out["identity"] = (
+            capo_firehose.types.partition_fields._deserialize_aws_json_1_1(
+                data["Identity"]
+            )
         )
     return out

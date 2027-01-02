@@ -68,7 +68,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Service:
+def _deserialize_aws_json_1_0(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:
         out["service_name"] = data["ServiceName"]
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
     if data.get("CreatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["created_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
     if data.get("UpdatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["updated_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:
@@ -107,13 +107,13 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
     if data.get("DeletedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["deleted_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["deleted_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["DeletedAt"]
         )
     if data.get("Status") is not None:
         import capo_apprunner.types.service_status
 
-        out["status"] = capo_apprunner.types.service_status.deserialize_aws_json_1_0(
+        out["status"] = capo_apprunner.types.service_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     else:
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_apprunner.types.source_configuration
 
         out["source_configuration"] = (
-            capo_apprunner.types.source_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.source_configuration._deserialize_aws_json_1_0(
                 data["SourceConfiguration"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_apprunner.types.instance_configuration
 
         out["instance_configuration"] = (
-            capo_apprunner.types.instance_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.instance_configuration._deserialize_aws_json_1_0(
                 data["InstanceConfiguration"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_apprunner.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_apprunner.types.encryption_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.encryption_configuration._deserialize_aws_json_1_0(
                 data["EncryptionConfiguration"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_apprunner.types.health_check_configuration
 
         out["health_check_configuration"] = (
-            capo_apprunner.types.health_check_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.health_check_configuration._deserialize_aws_json_1_0(
                 data["HealthCheckConfiguration"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_apprunner.types.auto_scaling_configuration_summary
 
         out["auto_scaling_configuration_summary"] = (
-            capo_apprunner.types.auto_scaling_configuration_summary.deserialize_aws_json_1_0(
+            capo_apprunner.types.auto_scaling_configuration_summary._deserialize_aws_json_1_0(
                 data["AutoScalingConfigurationSummary"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_apprunner.types.network_configuration
 
         out["network_configuration"] = (
-            capo_apprunner.types.network_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.network_configuration._deserialize_aws_json_1_0(
                 data["NetworkConfiguration"]
             )
         )
@@ -184,20 +184,20 @@ def deserialize_aws_json_1_0(data: dict) -> Service:
         import capo_apprunner.types.service_observability_configuration
 
         out["observability_configuration"] = (
-            capo_apprunner.types.service_observability_configuration.deserialize_aws_json_1_0(
+            capo_apprunner.types.service_observability_configuration._deserialize_aws_json_1_0(
                 data["ObservabilityConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Service) -> dict[str, Any]:
+def _redact_sensitive(value: Service) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source_configuration" in value:
         import capo_apprunner.types.source_configuration
 
         out["source_configuration"] = (
-            capo_apprunner.types.source_configuration.redact_sensitive(
+            capo_apprunner.types.source_configuration._redact_sensitive(
                 value["source_configuration"]
             )
         )

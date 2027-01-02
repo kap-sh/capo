@@ -42,25 +42,25 @@ class CreateTriggerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTriggerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTriggerRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "workflow_name" in value:
         out["WorkflowName"] = value["workflow_name"]
     import capo_glue.types.trigger_type
 
-    out["Type"] = capo_glue.types.trigger_type.serialize_aws_json_1_1(value["type"])
+    out["Type"] = capo_glue.types.trigger_type._serialize_aws_json_1_1(value["type"])
     if "schedule" in value:
         out["Schedule"] = value["schedule"]
     if "predicate" in value:
         import capo_glue.types.predicate
 
-        out["Predicate"] = capo_glue.types.predicate.serialize_aws_json_1_1(
+        out["Predicate"] = capo_glue.types.predicate._serialize_aws_json_1_1(
             value["predicate"]
         )
     import capo_glue.types.action_list
 
-    out["Actions"] = capo_glue.types.action_list.serialize_aws_json_1_1(
+    out["Actions"] = capo_glue.types.action_list._serialize_aws_json_1_1(
         value["actions"]
     )
     if "description" in value:
@@ -70,12 +70,12 @@ def serialize_aws_json_1_1(value: CreateTriggerRequest) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "event_batching_condition" in value:
         import capo_glue.types.event_batching_condition
 
         out["EventBatchingCondition"] = (
-            capo_glue.types.event_batching_condition.serialize_aws_json_1_1(
+            capo_glue.types.event_batching_condition._serialize_aws_json_1_1(
                 value["event_batching_condition"]
             )
         )

@@ -11,13 +11,13 @@ BlockDeviceMappings: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BlockDeviceMappings) -> list:
+def _serialize_aws_json_1_0(value: BlockDeviceMappings) -> list:
     import capo_workspaces_instances.types.block_device_mapping_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.block_device_mapping_request.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.block_device_mapping_request._serialize_aws_json_1_0(
                 item
             )
         )
@@ -25,24 +25,24 @@ def serialize_aws_json_1_0(value: BlockDeviceMappings) -> list:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BlockDeviceMappings) -> list:
+def _serialize_cbor(value: BlockDeviceMappings) -> list:
     import capo_workspaces_instances.types.block_device_mapping_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_instances.types.block_device_mapping_request.serialize_cbor(
+            capo_workspaces_instances.types.block_device_mapping_request._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BlockDeviceMappings) -> list[Any]:
+def _redact_sensitive(value: BlockDeviceMappings) -> list[Any]:
     import capo_workspaces_instances.types.block_device_mapping_request
 
     return [
-        capo_workspaces_instances.types.block_device_mapping_request.redact_sensitive(
+        capo_workspaces_instances.types.block_device_mapping_request._redact_sensitive(
             item
         )
         for item in value

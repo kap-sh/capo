@@ -17,36 +17,38 @@ class Geometry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Geometry:
+def _deserialize_aws_json_1_1(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_comprehend.types.bounding_box
 
         out["bounding_box"] = (
-            capo_comprehend.types.bounding_box.deserialize_aws_json_1_1(
+            capo_comprehend.types.bounding_box._deserialize_aws_json_1_1(
                 data["BoundingBox"]
             )
         )
     if data.get("Polygon") is not None:
         import capo_comprehend.types.polygon
 
-        out["polygon"] = capo_comprehend.types.polygon.deserialize_aws_json_1_1(
+        out["polygon"] = capo_comprehend.types.polygon._deserialize_aws_json_1_1(
             data["Polygon"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Geometry:
+def _deserialize_cbor(data: dict) -> Geometry:
     out: Geometry = {}  # type: ignore[typeddict-item]
     if data.get("BoundingBox") is not None:
         import capo_comprehend.types.bounding_box
 
-        out["bounding_box"] = capo_comprehend.types.bounding_box.deserialize_cbor(
+        out["bounding_box"] = capo_comprehend.types.bounding_box._deserialize_cbor(
             data["BoundingBox"]
         )
     if data.get("Polygon") is not None:
         import capo_comprehend.types.polygon
 
-        out["polygon"] = capo_comprehend.types.polygon.deserialize_cbor(data["Polygon"])
+        out["polygon"] = capo_comprehend.types.polygon._deserialize_cbor(
+            data["Polygon"]
+        )
     return out

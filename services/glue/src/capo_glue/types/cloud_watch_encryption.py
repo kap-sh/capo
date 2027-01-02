@@ -19,13 +19,13 @@ class CloudWatchEncryption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchEncryption) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchEncryption) -> dict:
     out: dict = {}
     if "cloud_watch_encryption_mode" in value:
         import capo_glue.types.cloud_watch_encryption_mode
 
         out["CloudWatchEncryptionMode"] = (
-            capo_glue.types.cloud_watch_encryption_mode.serialize_aws_json_1_1(
+            capo_glue.types.cloud_watch_encryption_mode._serialize_aws_json_1_1(
                 value["cloud_watch_encryption_mode"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: CloudWatchEncryption) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CloudWatchEncryption:
+def _deserialize_aws_json_1_1(data: dict) -> CloudWatchEncryption:
     out: CloudWatchEncryption = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchEncryptionMode") is not None:
         import capo_glue.types.cloud_watch_encryption_mode
 
         out["cloud_watch_encryption_mode"] = (
-            capo_glue.types.cloud_watch_encryption_mode.deserialize_aws_json_1_1(
+            capo_glue.types.cloud_watch_encryption_mode._deserialize_aws_json_1_1(
                 data["CloudWatchEncryptionMode"]
             )
         )

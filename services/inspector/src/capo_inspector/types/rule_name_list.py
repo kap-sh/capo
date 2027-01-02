@@ -9,5 +9,5 @@ RuleNameList: TypeAlias = list["capo_inspector.types.rule_name.RuleName"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RuleNameList) -> list:
+def _serialize_aws_json_1_1(value: RuleNameList) -> list:
     return list(value)

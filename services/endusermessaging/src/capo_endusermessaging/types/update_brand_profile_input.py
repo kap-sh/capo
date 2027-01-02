@@ -23,7 +23,7 @@ class UpdateBrandProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandProfileInput) -> dict:
+def _serialize_json(value: UpdateBrandProfileInput) -> dict:
     out: dict = {}
     if "brand_profile_name" in value:
         out["brandProfileName"] = value["brand_profile_name"]

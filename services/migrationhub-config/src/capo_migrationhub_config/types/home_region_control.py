@@ -25,7 +25,7 @@ class HomeRegionControl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HomeRegionControl:
+def _deserialize_aws_json_1_1(data: dict) -> HomeRegionControl:
     out: HomeRegionControl = {}  # type: ignore[typeddict-item]
     if data.get("ControlId") is not None:
         out["control_id"] = data["ControlId"]
@@ -34,14 +34,14 @@ def deserialize_aws_json_1_1(data: dict) -> HomeRegionControl:
     if data.get("Target") is not None:
         import capo_migrationhub_config.types.target
 
-        out["target"] = capo_migrationhub_config.types.target.deserialize_aws_json_1_1(
+        out["target"] = capo_migrationhub_config.types.target._deserialize_aws_json_1_1(
             data["Target"]
         )
     if data.get("RequestedTime") is not None:
         import capo_migrationhub_config.types.requested_time
 
         out["requested_time"] = (
-            capo_migrationhub_config.types.requested_time.deserialize_aws_json_1_1(
+            capo_migrationhub_config.types.requested_time._deserialize_aws_json_1_1(
                 data["RequestedTime"]
             )
         )

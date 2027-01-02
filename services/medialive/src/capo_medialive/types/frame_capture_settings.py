@@ -26,7 +26,7 @@ class FrameCaptureSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameCaptureSettings) -> dict:
+def _serialize_json(value: FrameCaptureSettings) -> dict:
     out: dict = {}
     if "capture_interval" in value:
         out["captureInterval"] = value["capture_interval"]
@@ -34,7 +34,7 @@ def serialize_json(value: FrameCaptureSettings) -> dict:
         import capo_medialive.types.frame_capture_interval_unit
 
         out["captureIntervalUnits"] = (
-            capo_medialive.types.frame_capture_interval_unit.serialize_json(
+            capo_medialive.types.frame_capture_interval_unit._serialize_json(
                 value["capture_interval_units"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: FrameCaptureSettings) -> dict:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecodeBurninSettings"] = (
-            capo_medialive.types.timecode_burnin_settings.serialize_json(
+            capo_medialive.types.timecode_burnin_settings._serialize_json(
                 value["timecode_burnin_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FrameCaptureSettings:
+def _deserialize_json(data: dict) -> FrameCaptureSettings:
     out: FrameCaptureSettings = {}  # type: ignore[typeddict-item]
     if data.get("captureInterval") is not None:
         out["capture_interval"] = data["captureInterval"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> FrameCaptureSettings:
         import capo_medialive.types.frame_capture_interval_unit
 
         out["capture_interval_units"] = (
-            capo_medialive.types.frame_capture_interval_unit.deserialize_json(
+            capo_medialive.types.frame_capture_interval_unit._deserialize_json(
                 data["captureIntervalUnits"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> FrameCaptureSettings:
         import capo_medialive.types.timecode_burnin_settings
 
         out["timecode_burnin_settings"] = (
-            capo_medialive.types.timecode_burnin_settings.deserialize_json(
+            capo_medialive.types.timecode_burnin_settings._deserialize_json(
                 data["timecodeBurninSettings"]
             )
         )

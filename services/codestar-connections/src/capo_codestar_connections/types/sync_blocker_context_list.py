@@ -11,7 +11,7 @@ SyncBlockerContextList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SyncBlockerContextList:
+def _deserialize_aws_json_1_0(data: list) -> SyncBlockerContextList:
     import capo_codestar_connections.types.sync_blocker_context
 
     out: SyncBlockerContextList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SyncBlockerContextList:
         if item is None:
             continue
         out.append(
-            capo_codestar_connections.types.sync_blocker_context.deserialize_aws_json_1_0(
+            capo_codestar_connections.types.sync_blocker_context._deserialize_aws_json_1_0(
                 item
             )
         )

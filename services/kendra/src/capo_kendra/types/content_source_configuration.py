@@ -22,40 +22,40 @@ class ContentSourceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContentSourceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ContentSourceConfiguration) -> dict:
     out: dict = {}
     if "data_source_ids" in value:
         import capo_kendra.types.data_source_id_list
 
         out["DataSourceIds"] = (
-            capo_kendra.types.data_source_id_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_id_list._serialize_aws_json_1_1(
                 value["data_source_ids"]
             )
         )
     if "faq_ids" in value:
         import capo_kendra.types.faq_ids_list
 
-        out["FaqIds"] = capo_kendra.types.faq_ids_list.serialize_aws_json_1_1(
+        out["FaqIds"] = capo_kendra.types.faq_ids_list._serialize_aws_json_1_1(
             value["faq_ids"]
         )
     out["DirectPutContent"] = value.get("direct_put_content", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContentSourceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ContentSourceConfiguration:
     out: ContentSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceIds") is not None:
         import capo_kendra.types.data_source_id_list
 
         out["data_source_ids"] = (
-            capo_kendra.types.data_source_id_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_id_list._deserialize_aws_json_1_1(
                 data["DataSourceIds"]
             )
         )
     if data.get("FaqIds") is not None:
         import capo_kendra.types.faq_ids_list
 
-        out["faq_ids"] = capo_kendra.types.faq_ids_list.deserialize_aws_json_1_1(
+        out["faq_ids"] = capo_kendra.types.faq_ids_list._deserialize_aws_json_1_1(
             data["FaqIds"]
         )
     if data.get("DirectPutContent") is not None:

@@ -17,12 +17,12 @@ class ListReplaysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListReplaysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListReplaysResponse:
     out: ListReplaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("Replays") is not None:
         import capo_eventbridge.types.replay_list
 
-        out["replays"] = capo_eventbridge.types.replay_list.deserialize_aws_json_1_1(
+        out["replays"] = capo_eventbridge.types.replay_list._deserialize_aws_json_1_1(
             data["Replays"]
         )
     if data.get("NextToken") is not None:

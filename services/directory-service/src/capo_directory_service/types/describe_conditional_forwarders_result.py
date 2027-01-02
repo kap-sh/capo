@@ -16,13 +16,13 @@ class DescribeConditionalForwardersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeConditionalForwardersResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeConditionalForwardersResult:
     out: DescribeConditionalForwardersResult = {}  # type: ignore[typeddict-item]
     if data.get("ConditionalForwarders") is not None:
         import capo_directory_service.types.conditional_forwarders
 
         out["conditional_forwarders"] = (
-            capo_directory_service.types.conditional_forwarders.deserialize_aws_json_1_1(
+            capo_directory_service.types.conditional_forwarders._deserialize_aws_json_1_1(
                 data["ConditionalForwarders"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeConditionalForwardersResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeConditionalForwardersResult:
+def _deserialize_cbor(data: dict) -> DescribeConditionalForwardersResult:
     out: DescribeConditionalForwardersResult = {}  # type: ignore[typeddict-item]
     if data.get("ConditionalForwarders") is not None:
         import capo_directory_service.types.conditional_forwarders
 
         out["conditional_forwarders"] = (
-            capo_directory_service.types.conditional_forwarders.deserialize_cbor(
+            capo_directory_service.types.conditional_forwarders._deserialize_cbor(
                 data["ConditionalForwarders"]
             )
         )

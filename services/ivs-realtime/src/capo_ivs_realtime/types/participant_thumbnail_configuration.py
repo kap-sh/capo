@@ -26,7 +26,7 @@ class ParticipantThumbnailConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantThumbnailConfiguration) -> dict:
+def _serialize_json(value: ParticipantThumbnailConfiguration) -> dict:
     out: dict = {}
     if "target_interval_seconds" in value:
         out["targetIntervalSeconds"] = value["target_interval_seconds"]
@@ -34,7 +34,7 @@ def serialize_json(value: ParticipantThumbnailConfiguration) -> dict:
         import capo_ivs_realtime.types.thumbnail_storage_type_list
 
         out["storage"] = (
-            capo_ivs_realtime.types.thumbnail_storage_type_list.serialize_json(
+            capo_ivs_realtime.types.thumbnail_storage_type_list._serialize_json(
                 value["storage"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: ParticipantThumbnailConfiguration) -> dict:
         import capo_ivs_realtime.types.thumbnail_recording_mode
 
         out["recordingMode"] = (
-            capo_ivs_realtime.types.thumbnail_recording_mode.serialize_json(
+            capo_ivs_realtime.types.thumbnail_recording_mode._serialize_json(
                 value["recording_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParticipantThumbnailConfiguration:
+def _deserialize_json(data: dict) -> ParticipantThumbnailConfiguration:
     out: ParticipantThumbnailConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetIntervalSeconds") is not None:
         out["target_interval_seconds"] = data["targetIntervalSeconds"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ParticipantThumbnailConfiguration:
         import capo_ivs_realtime.types.thumbnail_storage_type_list
 
         out["storage"] = (
-            capo_ivs_realtime.types.thumbnail_storage_type_list.deserialize_json(
+            capo_ivs_realtime.types.thumbnail_storage_type_list._deserialize_json(
                 data["storage"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> ParticipantThumbnailConfiguration:
         import capo_ivs_realtime.types.thumbnail_recording_mode
 
         out["recording_mode"] = (
-            capo_ivs_realtime.types.thumbnail_recording_mode.deserialize_json(
+            capo_ivs_realtime.types.thumbnail_recording_mode._deserialize_json(
                 data["recordingMode"]
             )
         )

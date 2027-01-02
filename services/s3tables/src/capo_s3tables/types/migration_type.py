@@ -9,5 +9,5 @@ MigrationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MigrationType:
+def _deserialize_json(data: str) -> MigrationType:
     return cast(MigrationType, data)

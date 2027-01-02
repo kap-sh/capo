@@ -20,13 +20,13 @@ class GenerateDataKeyWithoutPlaintextResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyWithoutPlaintextResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyWithoutPlaintextResponse:
     out: GenerateDataKeyWithoutPlaintextResponse = {}  # type: ignore[typeddict-item]
     if data.get("CiphertextBlob") is not None:
         import capo_kms.types.ciphertext_type
 
         out["ciphertext_blob"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["CiphertextBlob"]
             )
         )

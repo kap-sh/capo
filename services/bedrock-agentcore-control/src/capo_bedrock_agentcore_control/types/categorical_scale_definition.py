@@ -11,14 +11,14 @@ class CategoricalScaleDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CategoricalScaleDefinition) -> dict:
+def _serialize_json(value: CategoricalScaleDefinition) -> dict:
     out: dict = {}
     out["definition"] = value["definition"]
     out["label"] = value["label"]
     return out
 
 
-def deserialize_json(data: dict) -> CategoricalScaleDefinition:
+def _deserialize_json(data: dict) -> CategoricalScaleDefinition:
     out: CategoricalScaleDefinition = {}  # type: ignore[typeddict-item]
     if data.get("definition") is not None:
         out["definition"] = data["definition"]

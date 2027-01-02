@@ -11,16 +11,16 @@ PromptMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptMetadataList) -> list:
+def _serialize_json(value: PromptMetadataList) -> list:
     import capo_bedrock_agent.types.prompt_metadata_entry
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.prompt_metadata_entry.serialize_json(item))
+        out.append(capo_bedrock_agent.types.prompt_metadata_entry._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PromptMetadataList:
+def _deserialize_json(data: list) -> PromptMetadataList:
     import capo_bedrock_agent.types.prompt_metadata_entry
 
     out: PromptMetadataList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> PromptMetadataList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.prompt_metadata_entry.deserialize_json(item)
+            capo_bedrock_agent.types.prompt_metadata_entry._deserialize_json(item)
         )
     return out

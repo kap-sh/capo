@@ -19,7 +19,7 @@ class PlacementType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PlacementType) -> dict:
+def _serialize_aws_json_1_1(value: PlacementType) -> dict:
     out: dict = {}
     if "availability_zone" in value:
         out["AvailabilityZone"] = value["availability_zone"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: PlacementType) -> dict:
         import capo_emr.types.xml_string_max_len256_list
 
         out["AvailabilityZones"] = (
-            capo_emr.types.xml_string_max_len256_list.serialize_aws_json_1_1(
+            capo_emr.types.xml_string_max_len256_list._serialize_aws_json_1_1(
                 value["availability_zones"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PlacementType:
+def _deserialize_aws_json_1_1(data: dict) -> PlacementType:
     out: PlacementType = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:
         out["availability_zone"] = data["AvailabilityZone"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlacementType:
         import capo_emr.types.xml_string_max_len256_list
 
         out["availability_zones"] = (
-            capo_emr.types.xml_string_max_len256_list.deserialize_aws_json_1_1(
+            capo_emr.types.xml_string_max_len256_list._deserialize_aws_json_1_1(
                 data["AvailabilityZones"]
             )
         )

@@ -17,6 +17,6 @@ class GetManagedNotificationEventRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetManagedNotificationEventRequest) -> dict:
+def _serialize_json(value: GetManagedNotificationEventRequest) -> dict:
     out: dict = {}
     return out

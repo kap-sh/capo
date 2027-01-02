@@ -10,5 +10,5 @@ InsightFieldType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> InsightFieldType:
+def _deserialize_json(data: str) -> InsightFieldType:
     return cast(InsightFieldType, data)

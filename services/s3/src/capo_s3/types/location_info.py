@@ -19,11 +19,11 @@ class LocationInfo(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LocationInfo, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LocationInfo, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "type" in value:
         import capo_s3.types.location_type
 
-        capo_s3.types.location_type.serialize_xml(value["type"], el, "Type")
+        capo_s3.types.location_type._serialize_xml(value["type"], el, "Type")
     if "name" in value:
         SubElement(el, "Name").text = str(value["name"])

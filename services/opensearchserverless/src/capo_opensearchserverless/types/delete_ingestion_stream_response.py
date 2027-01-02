@@ -31,7 +31,7 @@ class DeleteIngestionStreamResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteIngestionStreamResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteIngestionStreamResponse:
     out: DeleteIngestionStreamResponse = {}  # type: ignore[typeddict-item]
     if data.get("ingestionStreamId") is not None:
         out["ingestion_stream_id"] = data["ingestionStreamId"]

@@ -16,13 +16,13 @@ class AcceptAgreementApprovalInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AcceptAgreementApprovalInput) -> dict:
+def _serialize_aws_json_1_0(value: AcceptAgreementApprovalInput) -> dict:
     out: dict = {}
     if "buyer_agreement_approval_approver_input" in value:
         import capo_marketplace_agreement.types.buyer_agreement_approval_approver_input
 
         out["buyerAgreementApprovalApproverInput"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input._serialize_aws_json_1_0(
                 value["buyer_agreement_approval_approver_input"]
             )
         )
@@ -30,26 +30,26 @@ def serialize_aws_json_1_0(value: AcceptAgreementApprovalInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptAgreementApprovalInput) -> dict:
+def _serialize_cbor(value: AcceptAgreementApprovalInput) -> dict:
     out: dict = {}
     if "buyer_agreement_approval_approver_input" in value:
         import capo_marketplace_agreement.types.buyer_agreement_approval_approver_input
 
         out["buyerAgreementApprovalApproverInput"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input.serialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input._serialize_cbor(
                 value["buyer_agreement_approval_approver_input"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AcceptAgreementApprovalInput) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptAgreementApprovalInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "buyer_agreement_approval_approver_input" in value:
         import capo_marketplace_agreement.types.buyer_agreement_approval_approver_input
 
         out["buyer_agreement_approval_approver_input"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input.redact_sensitive(
+            capo_marketplace_agreement.types.buyer_agreement_approval_approver_input._redact_sensitive(
                 value["buyer_agreement_approval_approver_input"]
             )
         )

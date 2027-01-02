@@ -25,13 +25,13 @@ class CreateSystemTableConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSystemTableConfigurationInput) -> dict:
+def _serialize_json(value: CreateSystemTableConfigurationInput) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     import capo_athena.types.system_table_name
 
-    out["TableName"] = capo_athena.types.system_table_name.serialize_json(
+    out["TableName"] = capo_athena.types.system_table_name._serialize_json(
         value["table_name"]
     )
     if "kms_key_arn" in value:
@@ -39,5 +39,5 @@ def serialize_json(value: CreateSystemTableConfigurationInput) -> dict:
     if "tags" in value:
         import capo_athena.types.tag_list
 
-        out["Tags"] = capo_athena.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_athena.types.tag_list._serialize_json(value["tags"])
     return out

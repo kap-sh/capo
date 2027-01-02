@@ -11,7 +11,7 @@ UseCaseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UseCaseList:
+def _deserialize_json(data: list) -> UseCaseList:
     import capo_marketplace_catalog.types.listing_use_case
 
     out: UseCaseList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> UseCaseList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.listing_use_case.deserialize_json(item)
+            capo_marketplace_catalog.types.listing_use_case._deserialize_json(item)
         )
     return out

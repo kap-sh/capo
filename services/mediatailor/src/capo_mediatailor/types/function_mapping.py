@@ -13,21 +13,21 @@ FunctionMapping: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FunctionMapping) -> dict:
+def _serialize_json(input_to_serialize: FunctionMapping) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_mediatailor.types.event_name
 
-        out[capo_mediatailor.types.event_name.serialize_json(key)] = value
+        out[capo_mediatailor.types.event_name._serialize_json(key)] = value
     return out
 
 
-def deserialize_json(data: dict) -> FunctionMapping:
+def _deserialize_json(data: dict) -> FunctionMapping:
     out: FunctionMapping = {}
     for key, value in data.items():
         import capo_mediatailor.types.event_name
 
         if value is None:
             continue
-        out[capo_mediatailor.types.event_name.deserialize_json(key)] = value
+        out[capo_mediatailor.types.event_name._deserialize_json(key)] = value
     return out

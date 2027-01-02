@@ -64,7 +64,7 @@ class DeleteReservationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteReservationResponse:
+def _deserialize_json(data: dict) -> DeleteReservationResponse:
     out: DeleteReservationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> DeleteReservationResponse:
         import capo_medialive.types.offering_duration_units
 
         out["duration_units"] = (
-            capo_medialive.types.offering_duration_units.deserialize_json(
+            capo_medialive.types.offering_duration_units._deserialize_json(
                 data["durationUnits"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> DeleteReservationResponse:
     if data.get("offeringType") is not None:
         import capo_medialive.types.offering_type
 
-        out["offering_type"] = capo_medialive.types.offering_type.deserialize_json(
+        out["offering_type"] = capo_medialive.types.offering_type._deserialize_json(
             data["offeringType"]
         )
     if data.get("region") is not None:
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> DeleteReservationResponse:
         import capo_medialive.types.renewal_settings
 
         out["renewal_settings"] = (
-            capo_medialive.types.renewal_settings.deserialize_json(
+            capo_medialive.types.renewal_settings._deserialize_json(
                 data["renewalSettings"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> DeleteReservationResponse:
         import capo_medialive.types.reservation_resource_specification
 
         out["resource_specification"] = (
-            capo_medialive.types.reservation_resource_specification.deserialize_json(
+            capo_medialive.types.reservation_resource_specification._deserialize_json(
                 data["resourceSpecification"]
             )
         )
@@ -123,13 +123,13 @@ def deserialize_json(data: dict) -> DeleteReservationResponse:
     if data.get("state") is not None:
         import capo_medialive.types.reservation_state
 
-        out["state"] = capo_medialive.types.reservation_state.deserialize_json(
+        out["state"] = capo_medialive.types.reservation_state._deserialize_json(
             data["state"]
         )
     if data.get("tags") is not None:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tags._deserialize_json(data["tags"])
     if data.get("usagePrice") is not None:
         out["usage_price"] = float(data["usagePrice"])
     return out

@@ -18,7 +18,7 @@ class ValidationExceptionField(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ValidationExceptionField:
+def _deserialize_cbor(data: dict) -> ValidationExceptionField:
     out: ValidationExceptionField = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -32,7 +32,7 @@ def deserialize_cbor(data: dict) -> ValidationExceptionField:
         import capo_partnercentral_revenue_measurement.types.field_validation_code
 
         out["code"] = (
-            capo_partnercentral_revenue_measurement.types.field_validation_code.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.field_validation_code._deserialize_cbor(
                 data["Code"]
             )
         )

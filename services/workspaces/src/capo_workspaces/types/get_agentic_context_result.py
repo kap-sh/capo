@@ -16,13 +16,13 @@ class GetAgenticContextResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAgenticContextResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetAgenticContextResult:
     out: GetAgenticContextResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContext") is not None:
         import capo_workspaces.types.agentic_context
 
         out["agentic_context"] = (
-            capo_workspaces.types.agentic_context.deserialize_aws_json_1_1(
+            capo_workspaces.types.agentic_context._deserialize_aws_json_1_1(
                 data["AgenticContext"]
             )
         )
@@ -32,25 +32,29 @@ def deserialize_aws_json_1_1(data: dict) -> GetAgenticContextResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAgenticContextResult:
+def _deserialize_cbor(data: dict) -> GetAgenticContextResult:
     out: GetAgenticContextResult = {}  # type: ignore[typeddict-item]
     if data.get("AgenticContext") is not None:
         import capo_workspaces.types.agentic_context
 
-        out["agentic_context"] = capo_workspaces.types.agentic_context.deserialize_cbor(
-            data["AgenticContext"]
+        out["agentic_context"] = (
+            capo_workspaces.types.agentic_context._deserialize_cbor(
+                data["AgenticContext"]
+            )
         )
     else:
         raise DeserializationError("GetAgenticContextResult.agentic_context required")
     return out
 
 
-def redact_sensitive(value: GetAgenticContextResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgenticContextResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agentic_context" in value:
         import capo_workspaces.types.agentic_context
 
-        out["agentic_context"] = capo_workspaces.types.agentic_context.redact_sensitive(
-            value["agentic_context"]
+        out["agentic_context"] = (
+            capo_workspaces.types.agentic_context._redact_sensitive(
+                value["agentic_context"]
+            )
         )
     return out

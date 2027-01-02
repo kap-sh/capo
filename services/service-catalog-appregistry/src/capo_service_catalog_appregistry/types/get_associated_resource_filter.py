@@ -11,13 +11,13 @@ GetAssociatedResourceFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAssociatedResourceFilter) -> list:
+def _serialize_json(value: GetAssociatedResourceFilter) -> list:
     import capo_service_catalog_appregistry.types.resource_item_status
 
     out: list = []
     for item in value:
         out.append(
-            capo_service_catalog_appregistry.types.resource_item_status.serialize_json(
+            capo_service_catalog_appregistry.types.resource_item_status._serialize_json(
                 item
             )
         )

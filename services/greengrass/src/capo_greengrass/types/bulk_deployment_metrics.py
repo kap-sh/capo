@@ -18,7 +18,7 @@ class BulkDeploymentMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BulkDeploymentMetrics:
+def _deserialize_json(data: dict) -> BulkDeploymentMetrics:
     out: BulkDeploymentMetrics = {}  # type: ignore[typeddict-item]
     if data.get("InvalidInputRecords") is not None:
         out["invalid_input_records"] = data["InvalidInputRecords"]

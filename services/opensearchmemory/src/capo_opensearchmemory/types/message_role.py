@@ -11,9 +11,9 @@ MessageRole: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MessageRole) -> str:
+def _serialize_aws_json_1_0(value: MessageRole) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> MessageRole:
+def _deserialize_aws_json_1_0(data: str) -> MessageRole:
     return cast(MessageRole, data)

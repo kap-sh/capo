@@ -23,13 +23,13 @@ class SpaceResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpaceResourceSummary:
+def _deserialize_json(data: dict) -> SpaceResourceSummary:
     out: SpaceResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_quicksight.types.space_quick_sight_resource_type
 
         out["resource_type"] = (
-            capo_quicksight.types.space_quick_sight_resource_type.deserialize_json(
+            capo_quicksight.types.space_quick_sight_resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> SpaceResourceSummary:
         import capo_quicksight.types.space_quick_sight_resource_details
 
         out["resource_details"] = (
-            capo_quicksight.types.space_quick_sight_resource_details.deserialize_json(
+            capo_quicksight.types.space_quick_sight_resource_details._deserialize_json(
                 data["ResourceDetails"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SpaceResourceSummary:
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

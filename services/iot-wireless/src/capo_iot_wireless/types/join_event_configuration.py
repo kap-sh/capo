@@ -21,13 +21,13 @@ class JoinEventConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinEventConfiguration) -> dict:
+def _serialize_json(value: JoinEventConfiguration) -> dict:
     out: dict = {}
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_join_event_notification_configurations
 
         out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_join_event_notification_configurations.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_join_event_notification_configurations._serialize_json(
                 value["lo_ra_wan"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: JoinEventConfiguration) -> dict:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["WirelessDeviceIdEventTopic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.serialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._serialize_json(
                 value["wireless_device_id_event_topic"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JoinEventConfiguration:
+def _deserialize_json(data: dict) -> JoinEventConfiguration:
     out: JoinEventConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LoRaWAN") is not None:
         import capo_iot_wireless.types.lo_ra_wan_join_event_notification_configurations
 
         out["lo_ra_wan"] = (
-            capo_iot_wireless.types.lo_ra_wan_join_event_notification_configurations.deserialize_json(
+            capo_iot_wireless.types.lo_ra_wan_join_event_notification_configurations._deserialize_json(
                 data["LoRaWAN"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> JoinEventConfiguration:
         import capo_iot_wireless.types.event_notification_topic_status
 
         out["wireless_device_id_event_topic"] = (
-            capo_iot_wireless.types.event_notification_topic_status.deserialize_json(
+            capo_iot_wireless.types.event_notification_topic_status._deserialize_json(
                 data["WirelessDeviceIdEventTopic"]
             )
         )

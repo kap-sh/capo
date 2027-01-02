@@ -58,7 +58,7 @@ class Job(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Job:
+def _deserialize_aws_json_1_1(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -67,20 +67,20 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
     if data.get("type") is not None:
         import capo_device_farm.types.test_type
 
-        out["type"] = capo_device_farm.types.test_type.deserialize_aws_json_1_1(
+        out["type"] = capo_device_farm.types.test_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("created") is not None:
         import capo_device_farm.types.date_time
 
-        out["created"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("status") is not None:
         import capo_device_farm.types.execution_status
 
         out["status"] = (
-            capo_device_farm.types.execution_status.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -88,26 +88,26 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_device_farm.types.execution_result
 
         out["result"] = (
-            capo_device_farm.types.execution_result.deserialize_aws_json_1_1(
+            capo_device_farm.types.execution_result._deserialize_aws_json_1_1(
                 data["result"]
             )
         )
     if data.get("started") is not None:
         import capo_device_farm.types.date_time
 
-        out["started"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["started"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["started"]
         )
     if data.get("stopped") is not None:
         import capo_device_farm.types.date_time
 
-        out["stopped"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["stopped"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["stopped"]
         )
     if data.get("counters") is not None:
         import capo_device_farm.types.counters
 
-        out["counters"] = capo_device_farm.types.counters.deserialize_aws_json_1_1(
+        out["counters"] = capo_device_farm.types.counters._deserialize_aws_json_1_1(
             data["counters"]
         )
     if data.get("message") is not None:
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
     if data.get("device") is not None:
         import capo_device_farm.types.device
 
-        out["device"] = capo_device_farm.types.device.deserialize_aws_json_1_1(
+        out["device"] = capo_device_farm.types.device._deserialize_aws_json_1_1(
             data["device"]
         )
     if data.get("instanceArn") is not None:
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_device_farm.types.device_minutes
 
         out["device_minutes"] = (
-            capo_device_farm.types.device_minutes.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_minutes._deserialize_aws_json_1_1(
                 data["deviceMinutes"]
             )
         )
@@ -135,18 +135,18 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
     if data.get("insights") is not None:
         import capo_device_farm.types.job_insights
 
-        out["insights"] = capo_device_farm.types.job_insights.deserialize_aws_json_1_1(
+        out["insights"] = capo_device_farm.types.job_insights._deserialize_aws_json_1_1(
             data["insights"]
         )
     return out
 
 
-def redact_sensitive(value: Job) -> dict[str, Any]:
+def _redact_sensitive(value: Job) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "insights" in value:
         import capo_device_farm.types.job_insights
 
-        out["insights"] = capo_device_farm.types.job_insights.redact_sensitive(
+        out["insights"] = capo_device_farm.types.job_insights._redact_sensitive(
             value["insights"]
         )
     return out

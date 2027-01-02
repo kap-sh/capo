@@ -16,7 +16,7 @@ class CreateAddonSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAddonSubscriptionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAddonSubscriptionResponse:
     out: CreateAddonSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonSubscriptionId") is not None:
         out["addon_subscription_id"] = data["AddonSubscriptionId"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAddonSubscriptionResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAddonSubscriptionResponse:
+def _deserialize_cbor(data: dict) -> CreateAddonSubscriptionResponse:
     out: CreateAddonSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("AddonSubscriptionId") is not None:
         out["addon_subscription_id"] = data["AddonSubscriptionId"]

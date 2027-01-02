@@ -11,7 +11,7 @@ AccessSources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessSources:
+def _deserialize_json(data: list) -> AccessSources:
     import capo_route53globalresolver.types.access_sources_item
 
     out: AccessSources = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AccessSources:
         if item is None:
             continue
         out.append(
-            capo_route53globalresolver.types.access_sources_item.deserialize_json(item)
+            capo_route53globalresolver.types.access_sources_item._deserialize_json(item)
         )
     return out

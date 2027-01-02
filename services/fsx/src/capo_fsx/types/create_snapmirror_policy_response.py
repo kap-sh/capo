@@ -14,13 +14,13 @@ class CreateSnapmirrorPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSnapmirrorPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSnapmirrorPolicyResponse:
     out: CreateSnapmirrorPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapmirrorPolicy") is not None:
         import capo_fsx.types.snapmirror_policy
 
         out["snapmirror_policy"] = (
-            capo_fsx.types.snapmirror_policy.deserialize_aws_json_1_1(
+            capo_fsx.types.snapmirror_policy._deserialize_aws_json_1_1(
                 data["SnapmirrorPolicy"]
             )
         )

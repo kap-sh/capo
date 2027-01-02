@@ -9,12 +9,12 @@ ChannelRoleList: TypeAlias = list["capo_repostspace.types.channel_role.ChannelRo
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChannelRoleList:
+def _deserialize_json(data: list) -> ChannelRoleList:
     import capo_repostspace.types.channel_role
 
     out: ChannelRoleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_repostspace.types.channel_role.deserialize_json(item))
+        out.append(capo_repostspace.types.channel_role._deserialize_json(item))
     return out

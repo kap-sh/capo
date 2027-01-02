@@ -9,20 +9,20 @@ ThemeAttributes: TypeAlias = list["capo_appstream.types.theme_attribute.ThemeAtt
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ThemeAttributes) -> list:
+def _serialize_aws_json_1_1(value: ThemeAttributes) -> list:
     import capo_appstream.types.theme_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_appstream.types.theme_attribute.serialize_aws_json_1_1(item))
+        out.append(capo_appstream.types.theme_attribute._serialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ThemeAttributes) -> list:
+def _serialize_cbor(value: ThemeAttributes) -> list:
     import capo_appstream.types.theme_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_appstream.types.theme_attribute.serialize_cbor(item))
+        out.append(capo_appstream.types.theme_attribute._serialize_cbor(item))
     return out

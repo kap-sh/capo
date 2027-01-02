@@ -45,7 +45,7 @@ class UpdateEnvironmentInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEnvironmentInput) -> dict:
+def _serialize_cbor(value: UpdateEnvironmentInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     if "description" in value:
@@ -54,7 +54,7 @@ def serialize_cbor(value: UpdateEnvironmentInput) -> dict:
         import capo_assurance.types.identity_store_update
 
         out["identityStore"] = (
-            capo_assurance.types.identity_store_update.serialize_cbor(
+            capo_assurance.types.identity_store_update._serialize_cbor(
                 value["identity_store"]
             )
         )
@@ -65,20 +65,22 @@ def serialize_cbor(value: UpdateEnvironmentInput) -> dict:
     if "regions" in value:
         import capo_assurance.types.region_list
 
-        out["regions"] = capo_assurance.types.region_list.serialize_cbor(
+        out["regions"] = capo_assurance.types.region_list._serialize_cbor(
             value["regions"]
         )
     if "environment_scope" in value:
         import capo_assurance.types.environment_scope
 
-        out["environmentScope"] = capo_assurance.types.environment_scope.serialize_cbor(
-            value["environment_scope"]
+        out["environmentScope"] = (
+            capo_assurance.types.environment_scope._serialize_cbor(
+                value["environment_scope"]
+            )
         )
     if "organizational_unit_ids" in value:
         import capo_assurance.types.organizational_unit_ids_update
 
         out["organizationalUnitIds"] = (
-            capo_assurance.types.organizational_unit_ids_update.serialize_cbor(
+            capo_assurance.types.organizational_unit_ids_update._serialize_cbor(
                 value["organizational_unit_ids"]
             )
         )

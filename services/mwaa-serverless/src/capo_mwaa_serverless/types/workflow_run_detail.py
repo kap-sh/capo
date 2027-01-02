@@ -53,7 +53,7 @@ class WorkflowRunDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
     out: WorkflowRunDetail = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -64,14 +64,14 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
     if data.get("RunType") is not None:
         import capo_mwaa_serverless.types.run_type
 
-        out["run_type"] = capo_mwaa_serverless.types.run_type.deserialize_aws_json_1_0(
+        out["run_type"] = capo_mwaa_serverless.types.run_type._deserialize_aws_json_1_0(
             data["RunType"]
         )
     if data.get("StartedOn") is not None:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["started_on"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["StartedOn"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["created_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["completed_on"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["CompletedOn"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["modified_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["ModifiedAt"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
         import capo_mwaa_serverless.types.task_instance_ids
 
         out["task_instances"] = (
-            capo_mwaa_serverless.types.task_instance_ids.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.task_instance_ids._deserialize_aws_json_1_0(
                 data["TaskInstances"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowRunDetail:
         import capo_mwaa_serverless.types.workflow_run_status
 
         out["run_state"] = (
-            capo_mwaa_serverless.types.workflow_run_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_run_status._deserialize_aws_json_1_0(
                 data["RunState"]
             )
         )

@@ -16,69 +16,69 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Rule) -> dict:
+def _serialize_aws_json_1_0(value: Rule) -> dict:
     out: dict = {}
     if "schedule" in value:
         import capo_cloudwatch.types.schedule
 
-        out["Schedule"] = capo_cloudwatch.types.schedule.serialize_aws_json_1_0(
+        out["Schedule"] = capo_cloudwatch.types.schedule._serialize_aws_json_1_0(
             value["schedule"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Rule:
+def _deserialize_aws_json_1_0(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Schedule") is not None:
         import capo_cloudwatch.types.schedule
 
-        out["schedule"] = capo_cloudwatch.types.schedule.deserialize_aws_json_1_0(
+        out["schedule"] = capo_cloudwatch.types.schedule._deserialize_aws_json_1_0(
             data["Schedule"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Rule, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Rule, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "schedule" in value:
         import capo_cloudwatch.types.schedule
 
-        capo_cloudwatch.types.schedule.serialize_query(
+        capo_cloudwatch.types.schedule._serialize_query(
             value["schedule"], pairs, f"{key_prefix}Schedule"
         )
 
 
-def deserialize_query(el: Element) -> Rule:
+def _deserialize_query(el: Element) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     child_schedule = el.find("Schedule")
     if child_schedule is not None:
         import capo_cloudwatch.types.schedule
 
-        out["schedule"] = capo_cloudwatch.types.schedule.deserialize_query(
+        out["schedule"] = capo_cloudwatch.types.schedule._deserialize_query(
             child_schedule
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Rule) -> dict:
+def _serialize_cbor(value: Rule) -> dict:
     out: dict = {}
     if "schedule" in value:
         import capo_cloudwatch.types.schedule
 
-        out["Schedule"] = capo_cloudwatch.types.schedule.serialize_cbor(
+        out["Schedule"] = capo_cloudwatch.types.schedule._serialize_cbor(
             value["schedule"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Rule:
+def _deserialize_cbor(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("Schedule") is not None:
         import capo_cloudwatch.types.schedule
 
-        out["schedule"] = capo_cloudwatch.types.schedule.deserialize_cbor(
+        out["schedule"] = capo_cloudwatch.types.schedule._deserialize_cbor(
             data["Schedule"]
         )
     return out

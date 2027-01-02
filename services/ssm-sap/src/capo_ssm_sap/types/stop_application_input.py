@@ -21,14 +21,14 @@ class StopApplicationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopApplicationInput) -> dict:
+def _serialize_json(value: StopApplicationInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     if "stop_connected_entity" in value:
         import capo_ssm_sap.types.connected_entity_type
 
         out["StopConnectedEntity"] = (
-            capo_ssm_sap.types.connected_entity_type.serialize_json(
+            capo_ssm_sap.types.connected_entity_type._serialize_json(
                 value["stop_connected_entity"]
             )
         )

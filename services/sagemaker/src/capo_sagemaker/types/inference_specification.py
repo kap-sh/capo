@@ -36,13 +36,13 @@ class InferenceSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceSpecification) -> dict:
+def _serialize_aws_json_1_1(value: InferenceSpecification) -> dict:
     out: dict = {}
     if "containers" in value:
         import capo_sagemaker.types.model_package_container_definition_list
 
         out["Containers"] = (
-            capo_sagemaker.types.model_package_container_definition_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_container_definition_list._serialize_aws_json_1_1(
                 value["containers"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: InferenceSpecification) -> dict:
         import capo_sagemaker.types.transform_instance_types
 
         out["SupportedTransformInstanceTypes"] = (
-            capo_sagemaker.types.transform_instance_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.transform_instance_types._serialize_aws_json_1_1(
                 value["supported_transform_instance_types"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: InferenceSpecification) -> dict:
         import capo_sagemaker.types.realtime_inference_instance_types
 
         out["SupportedRealtimeInferenceInstanceTypes"] = (
-            capo_sagemaker.types.realtime_inference_instance_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.realtime_inference_instance_types._serialize_aws_json_1_1(
                 value["supported_realtime_inference_instance_types"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: InferenceSpecification) -> dict:
         import capo_sagemaker.types.content_types
 
         out["SupportedContentTypes"] = (
-            capo_sagemaker.types.content_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.content_types._serialize_aws_json_1_1(
                 value["supported_content_types"]
             )
         )
@@ -74,20 +74,20 @@ def serialize_aws_json_1_1(value: InferenceSpecification) -> dict:
         import capo_sagemaker.types.response_mime_types
 
         out["SupportedResponseMIMETypes"] = (
-            capo_sagemaker.types.response_mime_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.response_mime_types._serialize_aws_json_1_1(
                 value["supported_response_mime_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceSpecification:
     out: InferenceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("Containers") is not None:
         import capo_sagemaker.types.model_package_container_definition_list
 
         out["containers"] = (
-            capo_sagemaker.types.model_package_container_definition_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_container_definition_list._deserialize_aws_json_1_1(
                 data["Containers"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceSpecification:
         import capo_sagemaker.types.transform_instance_types
 
         out["supported_transform_instance_types"] = (
-            capo_sagemaker.types.transform_instance_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.transform_instance_types._deserialize_aws_json_1_1(
                 data["SupportedTransformInstanceTypes"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceSpecification:
         import capo_sagemaker.types.realtime_inference_instance_types
 
         out["supported_realtime_inference_instance_types"] = (
-            capo_sagemaker.types.realtime_inference_instance_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.realtime_inference_instance_types._deserialize_aws_json_1_1(
                 data["SupportedRealtimeInferenceInstanceTypes"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceSpecification:
         import capo_sagemaker.types.content_types
 
         out["supported_content_types"] = (
-            capo_sagemaker.types.content_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.content_types._deserialize_aws_json_1_1(
                 data["SupportedContentTypes"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceSpecification:
         import capo_sagemaker.types.response_mime_types
 
         out["supported_response_mime_types"] = (
-            capo_sagemaker.types.response_mime_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.response_mime_types._deserialize_aws_json_1_1(
                 data["SupportedResponseMIMETypes"]
             )
         )

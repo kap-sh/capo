@@ -15,7 +15,7 @@ EvalDecisionDetailsType: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EvalDecisionDetailsType:
+def _deserialize_query(el: Element) -> EvalDecisionDetailsType:
     out: EvalDecisionDetailsType = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -25,14 +25,14 @@ def deserialize_query(el: Element) -> EvalDecisionDetailsType:
         key = str(key_element.text or "")
         import capo_iam.types.policy_evaluation_decision_type
 
-        value = capo_iam.types.policy_evaluation_decision_type.deserialize_query(
+        value = capo_iam.types.policy_evaluation_decision_type._deserialize_query(
             value_element
         )
         out[key] = value
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EvalDecisionDetailsType:
+def _deserialize_query_flat(parent: Element, tag: str) -> EvalDecisionDetailsType:
     out: EvalDecisionDetailsType = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -42,7 +42,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> EvalDecisionDetailsType
         key = str(key_element.text or "")
         import capo_iam.types.policy_evaluation_decision_type
 
-        value = capo_iam.types.policy_evaluation_decision_type.deserialize_query(
+        value = capo_iam.types.policy_evaluation_decision_type._deserialize_query(
             value_element
         )
         out[key] = value

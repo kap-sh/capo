@@ -10,9 +10,9 @@ ApiSelectionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiSelectionMode) -> str:
+def _serialize_json(value: ApiSelectionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApiSelectionMode:
+def _deserialize_json(data: str) -> ApiSelectionMode:
     return cast(ApiSelectionMode, data)

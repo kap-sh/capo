@@ -11,7 +11,7 @@ BatchGetDocumentStatusResponseErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchGetDocumentStatusResponseErrors:
+def _deserialize_aws_json_1_1(data: list) -> BatchGetDocumentStatusResponseErrors:
     import capo_kendra.types.batch_get_document_status_response_error
 
     out: BatchGetDocumentStatusResponseErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchGetDocumentStatusResponseErrors
         if item is None:
             continue
         out.append(
-            capo_kendra.types.batch_get_document_status_response_error.deserialize_aws_json_1_1(
+            capo_kendra.types.batch_get_document_status_response_error._deserialize_aws_json_1_1(
                 item
             )
         )

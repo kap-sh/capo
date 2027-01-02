@@ -17,18 +17,18 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     out: dict = {}
     if "string_condition" in value:
         import capo_connect.types.string_condition
 
-        out["StringCondition"] = capo_connect.types.string_condition.serialize_json(
+        out["StringCondition"] = capo_connect.types.string_condition._serialize_json(
             value["string_condition"]
         )
     if "number_condition" in value:
         import capo_connect.types.number_condition
 
-        out["NumberCondition"] = capo_connect.types.number_condition.serialize_json(
+        out["NumberCondition"] = capo_connect.types.number_condition._serialize_json(
             value["number_condition"]
         )
     return out

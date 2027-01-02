@@ -17,7 +17,7 @@ class MessageHeader(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageHeader) -> dict:
+def _serialize_json(value: MessageHeader) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Value"] = value["value"]

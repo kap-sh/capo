@@ -23,7 +23,7 @@ class GlobalSecondaryIndexWarmThroughputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> GlobalSecondaryIndexWarmThroughputDescription:
     out: GlobalSecondaryIndexWarmThroughputDescription = {}  # type: ignore[typeddict-item]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(
     if data.get("Status") is not None:
         import capo_dynamodb.types.index_status
 
-        out["status"] = capo_dynamodb.types.index_status.deserialize_aws_json_1_0(
+        out["status"] = capo_dynamodb.types.index_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     return out

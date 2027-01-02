@@ -43,7 +43,7 @@ class CreateExperimentDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExperimentDefinitionRequest) -> dict:
+def _serialize_json(value: CreateExperimentDefinitionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["ConfigurationProfileIdentifier"] = value["configuration_profile_identifier"]
@@ -51,12 +51,12 @@ def serialize_json(value: CreateExperimentDefinitionRequest) -> dict:
     out["FlagKey"] = value["flag_key"]
     import capo_appconfig.types.treatment_input_list
 
-    out["Treatments"] = capo_appconfig.types.treatment_input_list.serialize_json(
+    out["Treatments"] = capo_appconfig.types.treatment_input_list._serialize_json(
         value["treatments"]
     )
     import capo_appconfig.types.treatment_input
 
-    out["Control"] = capo_appconfig.types.treatment_input.serialize_json(
+    out["Control"] = capo_appconfig.types.treatment_input._serialize_json(
         value["control"]
     )
     out["AudienceRule"] = value["audience_rule"]
@@ -69,5 +69,5 @@ def serialize_json(value: CreateExperimentDefinitionRequest) -> dict:
     if "tags" in value:
         import capo_appconfig.types.tag_map
 
-        out["Tags"] = capo_appconfig.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_appconfig.types.tag_map._serialize_json(value["tags"])
     return out

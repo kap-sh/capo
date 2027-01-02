@@ -24,18 +24,18 @@ class ParsingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParsingConfiguration) -> dict:
+def _serialize_json(value: ParsingConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.parsing_strategy
 
-    out["parsingStrategy"] = capo_bedrock_agent.types.parsing_strategy.serialize_json(
+    out["parsingStrategy"] = capo_bedrock_agent.types.parsing_strategy._serialize_json(
         value["parsing_strategy"]
     )
     if "bedrock_foundation_model_configuration" in value:
         import capo_bedrock_agent.types.bedrock_foundation_model_configuration
 
         out["bedrockFoundationModelConfiguration"] = (
-            capo_bedrock_agent.types.bedrock_foundation_model_configuration.serialize_json(
+            capo_bedrock_agent.types.bedrock_foundation_model_configuration._serialize_json(
                 value["bedrock_foundation_model_configuration"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_json(value: ParsingConfiguration) -> dict:
         import capo_bedrock_agent.types.bedrock_data_automation_configuration
 
         out["bedrockDataAutomationConfiguration"] = (
-            capo_bedrock_agent.types.bedrock_data_automation_configuration.serialize_json(
+            capo_bedrock_agent.types.bedrock_data_automation_configuration._serialize_json(
                 value["bedrock_data_automation_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParsingConfiguration:
+def _deserialize_json(data: dict) -> ParsingConfiguration:
     out: ParsingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("parsingStrategy") is not None:
         import capo_bedrock_agent.types.parsing_strategy
 
         out["parsing_strategy"] = (
-            capo_bedrock_agent.types.parsing_strategy.deserialize_json(
+            capo_bedrock_agent.types.parsing_strategy._deserialize_json(
                 data["parsingStrategy"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ParsingConfiguration:
         import capo_bedrock_agent.types.bedrock_foundation_model_configuration
 
         out["bedrock_foundation_model_configuration"] = (
-            capo_bedrock_agent.types.bedrock_foundation_model_configuration.deserialize_json(
+            capo_bedrock_agent.types.bedrock_foundation_model_configuration._deserialize_json(
                 data["bedrockFoundationModelConfiguration"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ParsingConfiguration:
         import capo_bedrock_agent.types.bedrock_data_automation_configuration
 
         out["bedrock_data_automation_configuration"] = (
-            capo_bedrock_agent.types.bedrock_data_automation_configuration.deserialize_json(
+            capo_bedrock_agent.types.bedrock_data_automation_configuration._deserialize_json(
                 data["bedrockDataAutomationConfiguration"]
             )
         )

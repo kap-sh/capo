@@ -41,7 +41,7 @@ class GetCloudConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCloudConnectorResponse:
+def _deserialize_json(data: dict) -> GetCloudConnectorResponse:
     out: GetCloudConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetCloudConnectorResponse:
         import capo_iot_managed_integrations.types.endpoint_config
 
         out["endpoint_config"] = (
-            capo_iot_managed_integrations.types.endpoint_config.deserialize_json(
+            capo_iot_managed_integrations.types.endpoint_config._deserialize_json(
                 data["EndpointConfig"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetCloudConnectorResponse:
         import capo_iot_managed_integrations.types.endpoint_type
 
         out["endpoint_type"] = (
-            capo_iot_managed_integrations.types.endpoint_type.deserialize_json(
+            capo_iot_managed_integrations.types.endpoint_type._deserialize_json(
                 data["EndpointType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> GetCloudConnectorResponse:
         import capo_iot_managed_integrations.types.cloud_connector_type
 
         out["type"] = (
-            capo_iot_managed_integrations.types.cloud_connector_type.deserialize_json(
+            capo_iot_managed_integrations.types.cloud_connector_type._deserialize_json(
                 data["Type"]
             )
         )

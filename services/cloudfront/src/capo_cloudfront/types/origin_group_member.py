@@ -16,12 +16,12 @@ class OriginGroupMember(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginGroupMember, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OriginGroupMember, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "OriginId").text = str(value["origin_id"])
 
 
-def deserialize_xml(el: Element) -> OriginGroupMember:
+def _deserialize_xml(el: Element) -> OriginGroupMember:
     out: OriginGroupMember = {}  # type: ignore[typeddict-item]
     child_origin_id = el.find("OriginId")
     if child_origin_id is not None:

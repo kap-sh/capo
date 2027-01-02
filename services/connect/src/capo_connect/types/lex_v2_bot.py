@@ -14,14 +14,14 @@ class LexV2Bot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LexV2Bot) -> dict:
+def _serialize_json(value: LexV2Bot) -> dict:
     out: dict = {}
     if "alias_arn" in value:
         out["AliasArn"] = value["alias_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> LexV2Bot:
+def _deserialize_json(data: dict) -> LexV2Bot:
     out: LexV2Bot = {}  # type: ignore[typeddict-item]
     if data.get("AliasArn") is not None:
         out["alias_arn"] = data["AliasArn"]

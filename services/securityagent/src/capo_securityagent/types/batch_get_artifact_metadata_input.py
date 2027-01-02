@@ -17,12 +17,12 @@ class BatchGetArtifactMetadataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetArtifactMetadataInput) -> dict:
+def _serialize_json(value: BatchGetArtifactMetadataInput) -> dict:
     out: dict = {}
     out["agentSpaceId"] = value["agent_space_id"]
     import capo_securityagent.types.artifact_ids
 
-    out["artifactIds"] = capo_securityagent.types.artifact_ids.serialize_json(
+    out["artifactIds"] = capo_securityagent.types.artifact_ids._serialize_json(
         value["artifact_ids"]
     )
     return out

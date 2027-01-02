@@ -487,7 +487,7 @@ class AsyncBedrockAgentCoreClient:
         self.process_payment_resource = AsyncProcessPaymentResource(self)
         self.registry_record_resource = AsyncRegistryRecordResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncBedrockAgentCoreClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -571,11 +571,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.complete_resource_token_auth_request
 
-            return capo_bedrock_agentcore.types.complete_resource_token_auth_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.complete_resource_token_auth_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CompleteResourceTokenAuth", redact_input=_redact_input),
         )
@@ -637,7 +637,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_resource_api_key_request
 
-            return capo_bedrock_agentcore.types.get_resource_api_key_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_resource_api_key_request._redact_sensitive(
                 input_
             )
 
@@ -646,11 +646,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_resource_api_key_response
 
-            return capo_bedrock_agentcore.types.get_resource_api_key_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_resource_api_key_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetResourceApiKey",
@@ -742,7 +742,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_resource_oauth2_token_request
 
-            return capo_bedrock_agentcore.types.get_resource_oauth2_token_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_resource_oauth2_token_request._redact_sensitive(
                 input_
             )
 
@@ -751,11 +751,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_resource_oauth2_token_response
 
-            return capo_bedrock_agentcore.types.get_resource_oauth2_token_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_resource_oauth2_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetResourceOauth2Token",
@@ -837,7 +837,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_resource_payment_token_request
 
-            return capo_bedrock_agentcore.types.get_resource_payment_token_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_resource_payment_token_request._redact_sensitive(
                 input_
             )
 
@@ -846,11 +846,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_resource_payment_token_response
 
-            return capo_bedrock_agentcore.types.get_resource_payment_token_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_resource_payment_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetResourcePaymentToken",
@@ -913,11 +913,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_workload_access_token_response
 
-            return capo_bedrock_agentcore.types.get_workload_access_token_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_workload_access_token_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWorkloadAccessToken", redact_output=_redact_output),
         )
@@ -976,7 +976,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_workload_access_token_for_jwt_request
 
-            return capo_bedrock_agentcore.types.get_workload_access_token_for_jwt_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_workload_access_token_for_jwt_request._redact_sensitive(
                 input_
             )
 
@@ -985,11 +985,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_workload_access_token_for_jwt_response
 
-            return capo_bedrock_agentcore.types.get_workload_access_token_for_jwt_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_workload_access_token_for_jwt_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetWorkloadAccessTokenForJWT",
@@ -1053,11 +1053,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_workload_access_token_for_user_id_response
 
-            return capo_bedrock_agentcore.types.get_workload_access_token_for_user_id_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_workload_access_token_for_user_id_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetWorkloadAccessTokenForUserId", redact_output=_redact_output
@@ -1134,7 +1134,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.invoke_code_interpreter_request
 
-            return capo_bedrock_agentcore.types.invoke_code_interpreter_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.invoke_code_interpreter_request._redact_sensitive(
                 input_
             )
 
@@ -1143,11 +1143,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.invoke_code_interpreter_response
 
-            return capo_bedrock_agentcore.types.invoke_code_interpreter_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.invoke_code_interpreter_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeCodeInterpreter",
@@ -1268,8 +1268,10 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.invoke_harness_request
 
-            return capo_bedrock_agentcore.types.invoke_harness_request.redact_sensitive(
-                input_
+            return (
+                capo_bedrock_agentcore.types.invoke_harness_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -1278,12 +1280,12 @@ class AsyncBedrockAgentCoreClient:
             import capo_bedrock_agentcore.types.invoke_harness_response
 
             return (
-                capo_bedrock_agentcore.types.invoke_harness_response.redact_sensitive(
+                capo_bedrock_agentcore.types.invoke_harness_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeHarness",
@@ -1390,7 +1392,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InvokeWebSearch")
         )
         input_: capo_bedrock_agentcore.types.invoke_web_search_input.InvokeWebSearchInput = {
@@ -1456,7 +1458,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAgentCard")
         )
         input_: capo_bedrock_agentcore.types.get_agent_card_request.GetAgentCardRequest = {
@@ -1564,7 +1566,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.invoke_agent_runtime_request
 
-            return capo_bedrock_agentcore.types.invoke_agent_runtime_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.invoke_agent_runtime_request._redact_sensitive(
                 input_
             )
 
@@ -1573,11 +1575,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.invoke_agent_runtime_response
 
-            return capo_bedrock_agentcore.types.invoke_agent_runtime_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.invoke_agent_runtime_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeAgentRuntime",
@@ -1698,11 +1700,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.invoke_agent_runtime_command_response
 
-            return capo_bedrock_agentcore.types.invoke_agent_runtime_command_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.invoke_agent_runtime_command_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("InvokeAgentRuntimeCommand", redact_output=_redact_output),
         )
@@ -1788,7 +1790,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopRuntimeSession")
         )
         input_: capo_bedrock_agentcore.types.stop_runtime_session_request.StopRuntimeSessionRequest = {
@@ -1857,7 +1859,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SaveBrowserSessionProfile")
         )
         input_: capo_bedrock_agentcore.types.save_browser_session_profile_request.SaveBrowserSessionProfileRequest = {
@@ -1918,7 +1920,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBrowserSession")
         )
         input_: capo_bedrock_agentcore.types.get_browser_session_request.GetBrowserSessionRequest = {
@@ -1974,7 +1976,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InvokeBrowser")
         )
         input_: capo_bedrock_agentcore.types.invoke_browser_request.InvokeBrowserRequest = {
@@ -2038,7 +2040,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBrowserSessions")
         )
         input_: capo_bedrock_agentcore.types.list_browser_sessions_request.ListBrowserSessionsRequest = {
@@ -2136,7 +2138,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBrowserSession")
         )
         input_: capo_bedrock_agentcore.types.start_browser_session_request.StartBrowserSessionRequest = {
@@ -2223,7 +2225,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBrowserSession")
         )
         input_: capo_bedrock_agentcore.types.stop_browser_session_request.StopBrowserSessionRequest = {
@@ -2291,7 +2293,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrowserStream")
         )
         input_: capo_bedrock_agentcore.types.update_browser_stream_request.UpdateBrowserStreamRequest = {
@@ -2348,7 +2350,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapacityProviderSession")
         )
         input_: capo_bedrock_agentcore.types.delete_capacity_provider_session_request.DeleteCapacityProviderSessionRequest = {
@@ -2401,7 +2403,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeInterpreterSession")
         )
         input_: capo_bedrock_agentcore.types.get_code_interpreter_session_request.GetCodeInterpreterSessionRequest = {
@@ -2464,7 +2466,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCodeInterpreterSessions")
         )
         input_: capo_bedrock_agentcore.types.list_code_interpreter_sessions_request.ListCodeInterpreterSessionsRequest = {
@@ -2544,7 +2546,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCodeInterpreterSession")
         )
         input_: capo_bedrock_agentcore.types.start_code_interpreter_session_request.StartCodeInterpreterSessionRequest = {
@@ -2621,7 +2623,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopCodeInterpreterSession")
         )
         input_: capo_bedrock_agentcore.types.stop_code_interpreter_session_request.StopCodeInterpreterSessionRequest = {
@@ -2705,7 +2707,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateABTest")
         )
         input_: capo_bedrock_agentcore.types.create_ab_test_request.CreateABTestRequest = {
@@ -2772,7 +2774,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteABTest")
         )
         input_: capo_bedrock_agentcore.types.delete_ab_test_request.DeleteABTestRequest = {
@@ -2824,7 +2826,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.delete_batch_evaluation_request.DeleteBatchEvaluationRequest = {
@@ -2878,7 +2880,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.delete_dataset_generation_request.DeleteDatasetGenerationRequest = {
@@ -2930,7 +2932,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecommendation")
         )
         input_: capo_bedrock_agentcore.types.delete_recommendation_request.DeleteRecommendationRequest = {
@@ -2999,7 +3001,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.evaluate_request
 
-            return capo_bedrock_agentcore.types.evaluate_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.evaluate_request._redact_sensitive(
                 input_
             )
 
@@ -3008,11 +3010,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.evaluate_response
 
-            return capo_bedrock_agentcore.types.evaluate_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.evaluate_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Evaluate", redact_input=_redact_input, redact_output=_redact_output
@@ -3071,7 +3073,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetABTest")
         )
         input_: capo_bedrock_agentcore.types.get_ab_test_request.GetABTestRequest = {
@@ -3128,11 +3130,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_agent_insight_response
 
-            return capo_bedrock_agentcore.types.get_agent_insight_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_agent_insight_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAgentInsight", redact_output=_redact_output),
         )
@@ -3190,11 +3192,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_batch_evaluation_response
 
-            return capo_bedrock_agentcore.types.get_batch_evaluation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_batch_evaluation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBatchEvaluation", redact_output=_redact_output),
         )
@@ -3248,7 +3250,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.get_dataset_generation_request.GetDatasetGenerationRequest = {
@@ -3304,11 +3306,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_recommendation_response
 
-            return capo_bedrock_agentcore.types.get_recommendation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRecommendation", redact_output=_redact_output),
         )
@@ -3361,7 +3363,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListABTests")
         )
         input_: capo_bedrock_agentcore.types.list_ab_tests_request.ListABTestsRequest = {}
@@ -3455,11 +3457,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.list_agent_insights_response
 
-            return capo_bedrock_agentcore.types.list_agent_insights_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.list_agent_insights_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAgentInsights", redact_output=_redact_output),
         )
@@ -3556,7 +3558,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBatchEvaluations")
         )
         input_: capo_bedrock_agentcore.types.list_batch_evaluations_request.ListBatchEvaluationsRequest = {}
@@ -3635,7 +3637,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetGenerations")
         )
         input_: capo_bedrock_agentcore.types.list_dataset_generations_request.ListDatasetGenerationsRequest = {
@@ -3720,7 +3722,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecommendations")
         )
         input_: capo_bedrock_agentcore.types.list_recommendations_request.ListRecommendationsRequest = {}
@@ -3839,7 +3841,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.start_batch_evaluation_request.StartBatchEvaluationRequest = {
@@ -3928,7 +3930,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDatasetGeneration")
         )
         input_: capo_bedrock_agentcore.types.start_dataset_generation_request.StartDatasetGenerationRequest = {
@@ -4011,7 +4013,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.start_recommendation_request
 
-            return capo_bedrock_agentcore.types.start_recommendation_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.start_recommendation_request._redact_sensitive(
                 input_
             )
 
@@ -4020,11 +4022,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.start_recommendation_response
 
-            return capo_bedrock_agentcore.types.start_recommendation_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.start_recommendation_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartRecommendation",
@@ -4092,7 +4094,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopBatchEvaluation")
         )
         input_: capo_bedrock_agentcore.types.stop_batch_evaluation_request.StopBatchEvaluationRequest = {
@@ -4173,7 +4175,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateABTest")
         )
         input_: capo_bedrock_agentcore.types.update_ab_test_request.UpdateABTestRequest = {
@@ -4245,7 +4247,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAgentInsight")
         )
         input_: capo_bedrock_agentcore.types.update_agent_insight_request.UpdateAgentInsightRequest = {
@@ -4311,11 +4313,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.batch_create_memory_records_input
 
-            return capo_bedrock_agentcore.types.batch_create_memory_records_input.redact_sensitive(
+            return capo_bedrock_agentcore.types.batch_create_memory_records_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchCreateMemoryRecords", redact_input=_redact_input),
         )
@@ -4375,7 +4377,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteMemoryRecords")
         )
         input_: capo_bedrock_agentcore.types.batch_delete_memory_records_input.BatchDeleteMemoryRecordsInput = {
@@ -4438,11 +4440,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.batch_update_memory_records_input
 
-            return capo_bedrock_agentcore.types.batch_update_memory_records_input.redact_sensitive(
+            return capo_bedrock_agentcore.types.batch_update_memory_records_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchUpdateMemoryRecords", redact_input=_redact_input),
         )
@@ -4530,7 +4532,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_event_input
 
-            return capo_bedrock_agentcore.types.create_event_input.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_event_input._redact_sensitive(
                 input_
             )
 
@@ -4539,11 +4541,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_event_output
 
-            return capo_bedrock_agentcore.types.create_event_output.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_event_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEvent", redact_input=_redact_input, redact_output=_redact_output
@@ -4620,7 +4622,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEvent")
         )
         input_: capo_bedrock_agentcore.types.delete_event_input.DeleteEventInput = {
@@ -4679,7 +4681,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMemoryRecord")
         )
         input_: capo_bedrock_agentcore.types.delete_memory_record_input.DeleteMemoryRecordInput = {
@@ -4745,11 +4747,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_event_output
 
-            return capo_bedrock_agentcore.types.get_event_output.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_event_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvent", redact_output=_redact_output)
         )
         input_: capo_bedrock_agentcore.types.get_event_input.GetEventInput = {
@@ -4814,12 +4816,12 @@ class AsyncBedrockAgentCoreClient:
             import capo_bedrock_agentcore.types.get_memory_record_output
 
             return (
-                capo_bedrock_agentcore.types.get_memory_record_output.redact_sensitive(
+                capo_bedrock_agentcore.types.get_memory_record_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMemoryRecord", redact_output=_redact_output),
         )
@@ -4899,11 +4901,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.ingest_data_input
 
-            return capo_bedrock_agentcore.types.ingest_data_input.redact_sensitive(
+            return capo_bedrock_agentcore.types.ingest_data_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IngestData", redact_input=_redact_input)
         )
         input_: capo_bedrock_agentcore.types.ingest_data_input.IngestDataInput = {
@@ -4975,7 +4977,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActors")
         )
         input_: capo_bedrock_agentcore.types.list_actors_input.ListActorsInput = {
@@ -5082,11 +5084,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.list_events_output
 
-            return capo_bedrock_agentcore.types.list_events_output.redact_sensitive(
+            return capo_bedrock_agentcore.types.list_events_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEvents", redact_output=_redact_output),
         )
@@ -5196,7 +5198,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMemoryExtractionJobs")
         )
         input_: capo_bedrock_agentcore.types.list_memory_extraction_jobs_input.ListMemoryExtractionJobsInput = {
@@ -5311,11 +5313,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.list_memory_records_output
 
-            return capo_bedrock_agentcore.types.list_memory_records_output.redact_sensitive(
+            return capo_bedrock_agentcore.types.list_memory_records_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListMemoryRecords", redact_output=_redact_output),
         )
@@ -5436,7 +5438,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_bedrock_agentcore.types.list_sessions_input.ListSessionsInput = {
@@ -5550,7 +5552,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.retrieve_memory_records_input
 
-            return capo_bedrock_agentcore.types.retrieve_memory_records_input.redact_sensitive(
+            return capo_bedrock_agentcore.types.retrieve_memory_records_input._redact_sensitive(
                 input_
             )
 
@@ -5559,11 +5561,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.retrieve_memory_records_output
 
-            return capo_bedrock_agentcore.types.retrieve_memory_records_output.redact_sensitive(
+            return capo_bedrock_agentcore.types.retrieve_memory_records_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RetrieveMemoryRecords",
@@ -5668,7 +5670,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMemoryExtractionJob")
         )
         input_: capo_bedrock_agentcore.types.start_memory_extraction_job_input.StartMemoryExtractionJobInput = {
@@ -5746,7 +5748,7 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_payment_instrument_request
 
-            return capo_bedrock_agentcore.types.create_payment_instrument_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_payment_instrument_request._redact_sensitive(
                 input_
             )
 
@@ -5755,11 +5757,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_payment_instrument_response
 
-            return capo_bedrock_agentcore.types.create_payment_instrument_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_payment_instrument_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreatePaymentInstrument",
@@ -5841,11 +5843,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.get_payment_instrument_response
 
-            return capo_bedrock_agentcore.types.get_payment_instrument_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.get_payment_instrument_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPaymentInstrument", redact_output=_redact_output),
         )
@@ -5909,7 +5911,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePaymentInstrument")
         )
         input_: capo_bedrock_agentcore.types.delete_payment_instrument_request.DeletePaymentInstrumentRequest = {
@@ -5978,7 +5980,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPaymentInstruments")
         )
         input_: capo_bedrock_agentcore.types.list_payment_instruments_request.ListPaymentInstrumentsRequest = {
@@ -6088,7 +6090,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPaymentInstrumentBalance")
         )
         input_: capo_bedrock_agentcore.types.get_payment_instrument_balance_request.GetPaymentInstrumentBalanceRequest = {
@@ -6164,7 +6166,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.create_payment_intent_request.CreatePaymentIntentRequest = {
@@ -6232,7 +6234,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.get_payment_intent_request.GetPaymentIntentRequest = {
@@ -6309,11 +6311,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.authorize_payment_intent_request
 
-            return capo_bedrock_agentcore.types.authorize_payment_intent_request.redact_sensitive(
+            return capo_bedrock_agentcore.types.authorize_payment_intent_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AuthorizePaymentIntent", redact_input=_redact_input),
         )
@@ -6387,7 +6389,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelPaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.cancel_payment_intent_request.CancelPaymentIntentRequest = {
@@ -6462,7 +6464,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CapturePaymentIntent")
         )
         input_: capo_bedrock_agentcore.types.capture_payment_intent_request.CapturePaymentIntentRequest = {
@@ -6542,11 +6544,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.create_buyer_approval_url_response
 
-            return capo_bedrock_agentcore.types.create_buyer_approval_url_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.create_buyer_approval_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateBuyerApprovalUrl", redact_output=_redact_output),
         )
@@ -6624,11 +6626,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.initiate_payment_intent_response
 
-            return capo_bedrock_agentcore.types.initiate_payment_intent_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.initiate_payment_intent_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("InitiatePaymentIntent", redact_output=_redact_output),
         )
@@ -6705,7 +6707,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePaymentSession")
         )
         input_: capo_bedrock_agentcore.types.create_payment_session_request.CreatePaymentSessionRequest = {
@@ -6773,7 +6775,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPaymentSession")
         )
         input_: capo_bedrock_agentcore.types.get_payment_session_request.GetPaymentSessionRequest = {
@@ -6832,7 +6834,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePaymentSession")
         )
         input_: capo_bedrock_agentcore.types.delete_payment_session_request.DeletePaymentSessionRequest = {
@@ -6896,7 +6898,7 @@ class AsyncBedrockAgentCoreClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPaymentSessions")
         )
         input_: capo_bedrock_agentcore.types.list_payment_sessions_request.ListPaymentSessionsRequest = {
@@ -7013,7 +7015,7 @@ class AsyncBedrockAgentCoreClient:
             import capo_bedrock_agentcore.types.process_payment_request
 
             return (
-                capo_bedrock_agentcore.types.process_payment_request.redact_sensitive(
+                capo_bedrock_agentcore.types.process_payment_request._redact_sensitive(
                     input_
                 )
             )
@@ -7024,12 +7026,12 @@ class AsyncBedrockAgentCoreClient:
             import capo_bedrock_agentcore.types.process_payment_response
 
             return (
-                capo_bedrock_agentcore.types.process_payment_response.redact_sensitive(
+                capo_bedrock_agentcore.types.process_payment_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ProcessPayment",
@@ -7109,11 +7111,11 @@ class AsyncBedrockAgentCoreClient:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore.types.search_registry_records_response
 
-            return capo_bedrock_agentcore.types.search_registry_records_response.redact_sensitive(
+            return capo_bedrock_agentcore.types.search_registry_records_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SearchRegistryRecords", redact_output=_redact_output),
         )

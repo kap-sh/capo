@@ -44,7 +44,7 @@ AssetPropertyVariant: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetPropertyVariant) -> dict:
+def _serialize_json(value: AssetPropertyVariant) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AssetPropertyVariant: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -61,7 +61,7 @@ def serialize_json(value: AssetPropertyVariant) -> dict:
         raise SerializationError("AssetPropertyVariant: no variant present")
 
 
-def deserialize_json(data: dict) -> AssetPropertyVariant:
+def _deserialize_json(data: dict) -> AssetPropertyVariant:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("integerValue") is not None:

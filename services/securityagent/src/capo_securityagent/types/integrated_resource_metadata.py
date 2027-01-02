@@ -56,12 +56,12 @@ IntegratedResourceMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntegratedResourceMetadata:
+def _deserialize_json(data: dict) -> IntegratedResourceMetadata:
     if data.get("githubRepository") is not None:
         import capo_securityagent.types.git_hub_repository_metadata
 
         return {
-            "githubRepository": capo_securityagent.types.git_hub_repository_metadata.deserialize_json(
+            "githubRepository": capo_securityagent.types.git_hub_repository_metadata._deserialize_json(
                 data["githubRepository"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> IntegratedResourceMetadata:
         import capo_securityagent.types.git_lab_repository_metadata
 
         return {
-            "gitlabRepository": capo_securityagent.types.git_lab_repository_metadata.deserialize_json(
+            "gitlabRepository": capo_securityagent.types.git_lab_repository_metadata._deserialize_json(
                 data["gitlabRepository"]
             )
         }
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> IntegratedResourceMetadata:
         import capo_securityagent.types.bitbucket_repository_metadata
 
         return {
-            "bitbucketRepository": capo_securityagent.types.bitbucket_repository_metadata.deserialize_json(
+            "bitbucketRepository": capo_securityagent.types.bitbucket_repository_metadata._deserialize_json(
                 data["bitbucketRepository"]
             )
         }
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> IntegratedResourceMetadata:
         import capo_securityagent.types.confluence_document_metadata
 
         return {
-            "confluenceDocument": capo_securityagent.types.confluence_document_metadata.deserialize_json(
+            "confluenceDocument": capo_securityagent.types.confluence_document_metadata._deserialize_json(
                 data["confluenceDocument"]
             )
         }
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> IntegratedResourceMetadata:
         import capo_securityagent.types.azure_dev_ops_repository_metadata
 
         return {
-            "azureDevOpsRepository": capo_securityagent.types.azure_dev_ops_repository_metadata.deserialize_json(
+            "azureDevOpsRepository": capo_securityagent.types.azure_dev_ops_repository_metadata._deserialize_json(
                 data["azureDevOpsRepository"]
             )
         }
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> IntegratedResourceMetadata:
         import capo_securityagent.types.jira_project_metadata
 
         return {
-            "jiraProject": capo_securityagent.types.jira_project_metadata.deserialize_json(
+            "jiraProject": capo_securityagent.types.jira_project_metadata._deserialize_json(
                 data["jiraProject"]
             )
         }

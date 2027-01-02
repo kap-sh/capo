@@ -11,7 +11,7 @@ EntitledRepositoryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EntitledRepositoryList:
+def _deserialize_aws_json_1_1(data: list) -> EntitledRepositoryList:
     import capo_ecr_public.types.entitled_repository
 
     out: EntitledRepositoryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EntitledRepositoryList:
         if item is None:
             continue
         out.append(
-            capo_ecr_public.types.entitled_repository.deserialize_aws_json_1_1(item)
+            capo_ecr_public.types.entitled_repository._deserialize_aws_json_1_1(item)
         )
     return out

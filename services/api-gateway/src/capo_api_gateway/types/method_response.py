@@ -24,7 +24,7 @@ class MethodResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MethodResponse:
+def _deserialize_json(data: dict) -> MethodResponse:
     out: MethodResponse = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         out["status_code"] = data["statusCode"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> MethodResponse:
         import capo_api_gateway.types.map_of_string_to_boolean
 
         out["response_parameters"] = (
-            capo_api_gateway.types.map_of_string_to_boolean.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_boolean._deserialize_json(
                 data["responseParameters"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MethodResponse:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["response_models"] = (
-            capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+            capo_api_gateway.types.map_of_string_to_string._deserialize_json(
                 data["responseModels"]
             )
         )

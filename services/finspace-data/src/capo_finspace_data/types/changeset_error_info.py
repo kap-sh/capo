@@ -17,7 +17,7 @@ class ChangesetErrorInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangesetErrorInfo:
+def _deserialize_json(data: dict) -> ChangesetErrorInfo:
     out: ChangesetErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("errorMessage") is not None:
         out["error_message"] = data["errorMessage"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ChangesetErrorInfo:
         import capo_finspace_data.types.error_category
 
         out["error_category"] = (
-            capo_finspace_data.types.error_category.deserialize_json(
+            capo_finspace_data.types.error_category._deserialize_json(
                 data["errorCategory"]
             )
         )

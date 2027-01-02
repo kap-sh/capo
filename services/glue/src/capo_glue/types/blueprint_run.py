@@ -43,7 +43,7 @@ class BlueprintRun(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BlueprintRun:
+def _deserialize_aws_json_1_1(data: dict) -> BlueprintRun:
     out: BlueprintRun = {}  # type: ignore[typeddict-item]
     if data.get("BlueprintName") is not None:
         out["blueprint_name"] = data["BlueprintName"]
@@ -54,19 +54,19 @@ def deserialize_aws_json_1_1(data: dict) -> BlueprintRun:
     if data.get("State") is not None:
         import capo_glue.types.blueprint_run_state
 
-        out["state"] = capo_glue.types.blueprint_run_state.deserialize_aws_json_1_1(
+        out["state"] = capo_glue.types.blueprint_run_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StartedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["started_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["started_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["StartedOn"]
         )
     if data.get("CompletedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["completed_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["completed_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CompletedOn"]
         )
     if data.get("ErrorMessage") is not None:

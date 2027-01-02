@@ -11,7 +11,7 @@ class TraceAttributeValue(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TraceAttributeValue:
+def _deserialize_cbor(data: dict) -> TraceAttributeValue:
     out: TraceAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

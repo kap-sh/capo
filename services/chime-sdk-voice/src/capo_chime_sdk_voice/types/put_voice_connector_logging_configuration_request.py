@@ -19,12 +19,12 @@ class PutVoiceConnectorLoggingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVoiceConnectorLoggingConfigurationRequest) -> dict:
+def _serialize_json(value: PutVoiceConnectorLoggingConfigurationRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.logging_configuration
 
     out["LoggingConfiguration"] = (
-        capo_chime_sdk_voice.types.logging_configuration.serialize_json(
+        capo_chime_sdk_voice.types.logging_configuration._serialize_json(
             value["logging_configuration"]
         )
     )

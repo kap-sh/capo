@@ -28,7 +28,7 @@ class CheckoutDropOff(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckoutDropOff) -> dict:
+def _serialize_json(value: CheckoutDropOff) -> dict:
     out: dict = {}
     if "free_plan" in value:
         out["freePlan"] = (

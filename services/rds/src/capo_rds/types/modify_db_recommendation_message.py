@@ -23,7 +23,7 @@ class ModifyDBRecommendationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyDBRecommendationMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -36,7 +36,7 @@ def serialize_query(
     if "recommended_action_updates" in value:
         import capo_rds.types.recommended_action_update_list
 
-        capo_rds.types.recommended_action_update_list.serialize_query(
+        capo_rds.types.recommended_action_update_list._serialize_query(
             value["recommended_action_updates"],
             pairs,
             f"{key_prefix}RecommendedActionUpdates",

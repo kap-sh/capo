@@ -14,7 +14,7 @@ class DeleteStateMachineVersionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteStateMachineVersionInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteStateMachineVersionInput) -> dict:
     out: dict = {}
     out["stateMachineVersionArn"] = value["state_machine_version_arn"]
     return out

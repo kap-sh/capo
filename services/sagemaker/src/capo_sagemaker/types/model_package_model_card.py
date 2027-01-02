@@ -21,7 +21,7 @@ class ModelPackageModelCard(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelPackageModelCard) -> dict:
+def _serialize_aws_json_1_1(value: ModelPackageModelCard) -> dict:
     out: dict = {}
     if "model_card_content" in value:
         out["ModelCardContent"] = value["model_card_content"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ModelPackageModelCard) -> dict:
         import capo_sagemaker.types.model_card_status
 
         out["ModelCardStatus"] = (
-            capo_sagemaker.types.model_card_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_status._serialize_aws_json_1_1(
                 value["model_card_status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageModelCard:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageModelCard:
     out: ModelPackageModelCard = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardContent") is not None:
         out["model_card_content"] = data["ModelCardContent"]
@@ -44,14 +44,14 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageModelCard:
         import capo_sagemaker.types.model_card_status
 
         out["model_card_status"] = (
-            capo_sagemaker.types.model_card_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_status._deserialize_aws_json_1_1(
                 data["ModelCardStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ModelPackageModelCard) -> dict[str, Any]:
+def _redact_sensitive(value: ModelPackageModelCard) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model_card_content" in value:
         out["model_card_content"] = "*** Sensitive Data Redacted ***"

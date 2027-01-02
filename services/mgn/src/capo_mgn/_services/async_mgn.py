@@ -530,7 +530,7 @@ class AsyncmgnClient:
         self.vcenter_client_resource = AsyncVcenterClientResource(self)
         self.wave_resource = AsyncWaveResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncmgnClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -593,7 +593,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitializeService")
         )
         input_: capo_mgn.types.initialize_service_request.InitializeServiceRequest = {}
@@ -648,7 +648,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportFileEnrichments")
         )
         input_: capo_mgn.types.list_import_file_enrichments_request.ListImportFileEnrichmentsRequest = {}
@@ -727,7 +727,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListManagedAccounts")
         )
         input_: capo_mgn.types.list_managed_accounts_request.ListManagedAccountsRequest = {}
@@ -806,11 +806,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_tags_for_resource_response
 
-            return capo_mgn.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_mgn.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -876,7 +876,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartImportFileEnrichment")
         )
         input_: capo_mgn.types.start_import_file_enrichment_request.StartImportFileEnrichmentRequest = {
@@ -937,9 +937,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.tag_resource_request
 
-            return capo_mgn.types.tag_resource_request.redact_sensitive(input_)
+            return capo_mgn.types.tag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -996,9 +996,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.untag_resource_request
 
-            return capo_mgn.types.untag_resource_request.redact_sensitive(input_)
+            return capo_mgn.types.untag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -1059,16 +1059,16 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_application_request
 
-            return capo_mgn.types.create_application_request.redact_sensitive(input_)
+            return capo_mgn.types.create_application_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.application.Application",
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateApplication",
@@ -1129,7 +1129,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_mgn.types.delete_application_request.DeleteApplicationRequest = {
@@ -1190,9 +1190,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_applications_response
 
-            return capo_mgn.types.list_applications_response.redact_sensitive(output)
+            return capo_mgn.types.list_applications_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListApplications", redact_output=_redact_output),
         )
@@ -1281,9 +1281,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ArchiveApplication", redact_output=_redact_output),
         )
@@ -1339,7 +1339,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSourceServers")
         )
         input_: capo_mgn.types.associate_source_servers_request.AssociateSourceServersRequest = {
@@ -1394,7 +1394,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSourceServers")
         )
         input_: capo_mgn.types.disassociate_source_servers_request.DisassociateSourceServersRequest = {
@@ -1450,9 +1450,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UnarchiveApplication", redact_output=_redact_output),
         )
@@ -1514,9 +1514,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.application
 
-            return capo_mgn.types.application.redact_sensitive(output)
+            return capo_mgn.types.application._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateApplication", redact_output=_redact_output),
         )
@@ -1581,16 +1581,16 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_connector_request
 
-            return capo_mgn.types.create_connector_request.redact_sensitive(input_)
+            return capo_mgn.types.create_connector_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.connector.Connector",
         ) -> dict[str, Any]:
             import capo_mgn.types.connector
 
-            return capo_mgn.types.connector.redact_sensitive(output)
+            return capo_mgn.types.connector._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateConnector",
@@ -1657,9 +1657,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.connector
 
-            return capo_mgn.types.connector.redact_sensitive(output)
+            return capo_mgn.types.connector._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateConnector", redact_output=_redact_output),
         )
@@ -1710,7 +1710,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnector")
         )
         input_: capo_mgn.types.delete_connector_request.DeleteConnectorRequest = {
@@ -1768,9 +1768,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_connectors_response
 
-            return capo_mgn.types.list_connectors_response.redact_sensitive(output)
+            return capo_mgn.types.list_connectors_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListConnectors", redact_output=_redact_output),
         )
@@ -1860,16 +1860,16 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_export_request
 
-            return capo_mgn.types.start_export_request.redact_sensitive(input_)
+            return capo_mgn.types.start_export_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_export_response.StartExportResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_export_response
 
-            return capo_mgn.types.start_export_response.redact_sensitive(output)
+            return capo_mgn.types.start_export_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartExport", redact_input=_redact_input, redact_output=_redact_output
@@ -1933,9 +1933,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_exports_response
 
-            return capo_mgn.types.list_exports_response.redact_sensitive(output)
+            return capo_mgn.types.list_exports_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListExports", redact_output=_redact_output),
         )
@@ -2017,7 +2017,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExportErrors")
         )
         input_: capo_mgn.types.list_export_errors_request.ListExportErrorsRequest = {
@@ -2106,16 +2106,16 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_import_request
 
-            return capo_mgn.types.start_import_request.redact_sensitive(input_)
+            return capo_mgn.types.start_import_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_import_response.StartImportResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_import_response
 
-            return capo_mgn.types.start_import_response.redact_sensitive(output)
+            return capo_mgn.types.start_import_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartImport", redact_input=_redact_input, redact_output=_redact_output
@@ -2181,9 +2181,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_imports_response
 
-            return capo_mgn.types.list_imports_response.redact_sensitive(output)
+            return capo_mgn.types.list_imports_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListImports", redact_output=_redact_output),
         )
@@ -2265,7 +2265,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImportErrors")
         )
         input_: capo_mgn.types.list_import_errors_request.ListImportErrorsRequest = {
@@ -2343,7 +2343,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJob")
         )
         input_: capo_mgn.types.delete_job_request.DeleteJobRequest = {"job_id": job_id}
@@ -2403,9 +2403,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_jobs_response
 
-            return capo_mgn.types.describe_jobs_response.redact_sensitive(output)
+            return capo_mgn.types.describe_jobs_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeJobs", redact_output=_redact_output),
         )
@@ -2493,7 +2493,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobLogItems")
         )
         input_: capo_mgn.types.describe_job_log_items_request.DescribeJobLogItemsRequest = {
@@ -2623,7 +2623,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_launch_configuration_template_request
 
-            return capo_mgn.types.create_launch_configuration_template_request.redact_sensitive(
+            return capo_mgn.types.create_launch_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -2632,9 +2632,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.launch_configuration_template
 
-            return capo_mgn.types.launch_configuration_template.redact_sensitive(output)
+            return capo_mgn.types.launch_configuration_template._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateLaunchConfigurationTemplate",
@@ -2770,9 +2772,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.launch_configuration_template
 
-            return capo_mgn.types.launch_configuration_template.redact_sensitive(output)
+            return capo_mgn.types.launch_configuration_template._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateLaunchConfigurationTemplate", redact_output=_redact_output
@@ -2857,7 +2861,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLaunchConfigurationTemplate")
         )
         input_: capo_mgn.types.delete_launch_configuration_template_request.DeleteLaunchConfigurationTemplateRequest = {
@@ -2916,11 +2920,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_launch_configuration_templates_response
 
-            return capo_mgn.types.describe_launch_configuration_templates_response.redact_sensitive(
+            return capo_mgn.types.describe_launch_configuration_templates_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeLaunchConfigurationTemplates", redact_output=_redact_output
@@ -3010,7 +3014,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTemplateActions")
         )
         input_: capo_mgn.types.list_template_actions_request.ListTemplateActionsRequest = {
@@ -3133,7 +3137,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutTemplateAction")
         )
         input_: capo_mgn.types.put_template_action_request.PutTemplateActionRequest = {
@@ -3205,7 +3209,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTemplateAction")
         )
         input_: capo_mgn.types.remove_template_action_request.RemoveTemplateActionRequest = {
@@ -3299,7 +3303,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_network_migration_definition_request
 
-            return capo_mgn.types.create_network_migration_definition_request.redact_sensitive(
+            return capo_mgn.types.create_network_migration_definition_request._redact_sensitive(
                 input_
             )
 
@@ -3308,9 +3312,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNetworkMigrationDefinition",
@@ -3432,7 +3436,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_network_migration_definition_request
 
-            return capo_mgn.types.update_network_migration_definition_request.redact_sensitive(
+            return capo_mgn.types.update_network_migration_definition_request._redact_sensitive(
                 input_
             )
 
@@ -3441,9 +3445,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNetworkMigrationDefinition",
@@ -3521,7 +3525,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkMigrationDefinition")
         )
         input_: capo_mgn.types.delete_network_migration_definition_request.DeleteNetworkMigrationDefinitionRequest = {
@@ -3583,11 +3587,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_definitions_response
 
-            return capo_mgn.types.list_network_migration_definitions_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationDefinitions", redact_output=_redact_output
@@ -3677,9 +3681,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_definition
 
-            return capo_mgn.types.network_migration_definition.redact_sensitive(output)
+            return capo_mgn.types.network_migration_definition._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNetworkMigrationDefinition", redact_output=_redact_output
@@ -3741,7 +3745,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNetworkMigrationMapperSegmentConstruct"),
         )
@@ -3809,7 +3813,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationAnalyses")
         )
         input_: capo_mgn.types.list_network_migration_analyses_request.ListNetworkMigrationAnalysesRequest = {
@@ -3910,7 +3914,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationAnalysisResults")
         )
         input_: capo_mgn.types.list_network_migration_analysis_results_request.ListNetworkMigrationAnalysisResultsRequest = {
@@ -4011,7 +4015,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationCodeGenerations")
         )
         input_: capo_mgn.types.list_network_migration_code_generations_request.ListNetworkMigrationCodeGenerationsRequest = {
@@ -4112,7 +4116,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListNetworkMigrationCodeGenerationSegments"),
         )
@@ -4210,7 +4214,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationDeployedStacks")
         )
         input_: capo_mgn.types.list_network_migration_deployed_stacks_request.ListNetworkMigrationDeployedStacksRequest = {
@@ -4305,7 +4309,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationDeployments")
         )
         input_: capo_mgn.types.list_network_migration_deployments_request.ListNetworkMigrationDeploymentsRequest = {
@@ -4407,11 +4411,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_executions_response
 
-            return capo_mgn.types.list_network_migration_executions_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_executions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationExecutions", redact_output=_redact_output
@@ -4522,7 +4526,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationInsights")
         )
         input_: capo_mgn.types.list_network_migration_insights_request.ListNetworkMigrationInsightsRequest = {
@@ -4649,7 +4653,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListNetworkMigrationMapperSegmentConstructs"),
         )
@@ -4767,11 +4771,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_network_migration_mapper_segments_response
 
-            return capo_mgn.types.list_network_migration_mapper_segments_response.redact_sensitive(
+            return capo_mgn.types.list_network_migration_mapper_segments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNetworkMigrationMapperSegments", redact_output=_redact_output
@@ -4875,7 +4879,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationMappings")
         )
         input_: capo_mgn.types.list_network_migration_mappings_request.ListNetworkMigrationMappingsRequest = {
@@ -4976,7 +4980,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkMigrationMappingUpdates")
         )
         input_: capo_mgn.types.list_network_migration_mapping_updates_request.ListNetworkMigrationMappingUpdatesRequest = {
@@ -5071,7 +5075,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationAnalysis")
         )
         input_: capo_mgn.types.start_network_migration_analysis_request.StartNetworkMigrationAnalysisRequest = {
@@ -5134,7 +5138,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationCodeGeneration")
         )
         input_: capo_mgn.types.start_network_migration_code_generation_request.StartNetworkMigrationCodeGenerationRequest = {
@@ -5197,7 +5201,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationDeployment")
         )
         input_: capo_mgn.types.start_network_migration_deployment_request.StartNetworkMigrationDeploymentRequest = {
@@ -5260,7 +5264,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNetworkMigrationMapping")
         )
         input_: capo_mgn.types.start_network_migration_mapping_request.StartNetworkMigrationMappingRequest = {
@@ -5334,11 +5338,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_network_migration_mapping_update_request
 
-            return capo_mgn.types.start_network_migration_mapping_update_request.redact_sensitive(
+            return capo_mgn.types.start_network_migration_mapping_update_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartNetworkMigrationMappingUpdate", redact_input=_redact_input
@@ -5412,7 +5416,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_network_migration_mapper_segment_request
 
-            return capo_mgn.types.update_network_migration_mapper_segment_request.redact_sensitive(
+            return capo_mgn.types.update_network_migration_mapper_segment_request._redact_sensitive(
                 input_
             )
 
@@ -5421,11 +5425,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.network_migration_mapper_segment
 
-            return capo_mgn.types.network_migration_mapper_segment.redact_sensitive(
+            return capo_mgn.types.network_migration_mapper_segment._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNetworkMigrationMapperSegment",
@@ -5502,7 +5506,7 @@ class AsyncmgnClient:
             import capo_mgn.types.start_remote_source_action_job_request
 
             return (
-                capo_mgn.types.start_remote_source_action_job_request.redact_sensitive(
+                capo_mgn.types.start_remote_source_action_job_request._redact_sensitive(
                     input_
                 )
             )
@@ -5512,13 +5516,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_remote_source_action_job_response
 
-            return (
-                capo_mgn.types.start_remote_source_action_job_response.redact_sensitive(
-                    output
-                )
+            return capo_mgn.types.start_remote_source_action_job_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartRemoteSourceActionJob",
@@ -5592,13 +5594,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_remote_source_action_jobs_response
 
-            return (
-                capo_mgn.types.list_remote_source_action_jobs_response.redact_sensitive(
-                    output
-                )
+            return capo_mgn.types.list_remote_source_action_jobs_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListRemoteSourceActionJobs", redact_output=_redact_output
@@ -5693,7 +5693,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRemoteSourceActionInvocations")
         )
         input_: capo_mgn.types.list_remote_source_action_invocations_request.ListRemoteSourceActionInvocationsRequest = {
@@ -5803,7 +5803,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_remote_source_action_request
 
-            return capo_mgn.types.create_remote_source_action_request.redact_sensitive(
+            return capo_mgn.types.create_remote_source_action_request._redact_sensitive(
                 input_
             )
 
@@ -5812,11 +5812,13 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_remote_source_action_response
 
-            return capo_mgn.types.create_remote_source_action_response.redact_sensitive(
-                output
+            return (
+                capo_mgn.types.create_remote_source_action_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRemoteSourceAction",
@@ -5908,11 +5910,13 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_remote_source_action_response
 
-            return capo_mgn.types.update_remote_source_action_response.redact_sensitive(
-                output
+            return (
+                capo_mgn.types.update_remote_source_action_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRemoteSourceAction", redact_output=_redact_output),
         )
@@ -5976,7 +5980,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRemoteSourceAction")
         )
         input_: capo_mgn.types.delete_remote_source_action_request.DeleteRemoteSourceActionRequest = {
@@ -6038,11 +6042,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_remote_source_actions_response
 
-            return capo_mgn.types.list_remote_source_actions_response.redact_sensitive(
+            return capo_mgn.types.list_remote_source_actions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRemoteSourceActions", redact_output=_redact_output),
         )
@@ -6170,7 +6174,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_replication_configuration_template_request
 
-            return capo_mgn.types.create_replication_configuration_template_request.redact_sensitive(
+            return capo_mgn.types.create_replication_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -6179,11 +6183,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration_template
 
-            return capo_mgn.types.replication_configuration_template.redact_sensitive(
+            return capo_mgn.types.replication_configuration_template._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateReplicationConfigurationTemplate",
@@ -6320,7 +6324,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_replication_configuration_template_request
 
-            return capo_mgn.types.update_replication_configuration_template_request.redact_sensitive(
+            return capo_mgn.types.update_replication_configuration_template_request._redact_sensitive(
                 input_
             )
 
@@ -6329,11 +6333,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration_template
 
-            return capo_mgn.types.replication_configuration_template.redact_sensitive(
+            return capo_mgn.types.replication_configuration_template._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateReplicationConfigurationTemplate",
@@ -6430,7 +6434,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicationConfigurationTemplate")
         )
         input_: capo_mgn.types.delete_replication_configuration_template_request.DeleteReplicationConfigurationTemplateRequest = {
@@ -6489,11 +6493,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_replication_configuration_templates_response
 
-            return capo_mgn.types.describe_replication_configuration_templates_response.redact_sensitive(
+            return capo_mgn.types.describe_replication_configuration_templates_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeReplicationConfigurationTemplates",
@@ -6598,9 +6602,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSourceServer", redact_output=_redact_output),
         )
@@ -6661,7 +6665,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSourceServer")
         )
         input_: capo_mgn.types.delete_source_server_request.DeleteSourceServerRequest = {
@@ -6725,11 +6729,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_source_servers_response
 
-            return capo_mgn.types.describe_source_servers_response.redact_sensitive(
+            return capo_mgn.types.describe_source_servers_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeSourceServers", redact_output=_redact_output),
         )
@@ -6820,9 +6824,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ChangeServerLifeCycleState", redact_output=_redact_output
@@ -6881,9 +6885,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisconnectFromService", redact_output=_redact_output),
         )
@@ -6940,9 +6944,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("FinalizeCutover", redact_output=_redact_output),
         )
@@ -6994,7 +6998,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLaunchConfiguration")
         )
         input_: capo_mgn.types.get_launch_configuration_request.GetLaunchConfigurationRequest = {
@@ -7046,7 +7050,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLaunchConfigurationDefaults")
         )
         input_: capo_mgn.types.get_launch_configuration_defaults_request.GetLaunchConfigurationDefaultsRequest = {
@@ -7102,9 +7106,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration
 
-            return capo_mgn.types.replication_configuration.redact_sensitive(output)
+            return capo_mgn.types.replication_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetReplicationConfiguration", redact_output=_redact_output
@@ -7163,7 +7167,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRemoteSourceActionInvocationResults"),
         )
@@ -7253,7 +7257,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSourceServerActions")
         )
         input_: capo_mgn.types.list_source_server_actions_request.ListSourceServerActionsRequest = {
@@ -7344,9 +7348,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("MarkAsArchived", redact_output=_redact_output),
         )
@@ -7404,9 +7408,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PauseReplication", redact_output=_redact_output),
         )
@@ -7494,7 +7498,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSourceServerAction")
         )
         input_: capo_mgn.types.put_source_server_action_request.PutSourceServerActionRequest = {
@@ -7568,7 +7572,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveSourceServerAction")
         )
         input_: capo_mgn.types.remove_source_server_action_request.RemoveSourceServerActionRequest = {
@@ -7626,9 +7630,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResumeReplication", redact_output=_redact_output),
         )
@@ -7684,9 +7688,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RetryDataReplication", redact_output=_redact_output),
         )
@@ -7744,9 +7748,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartReplication", redact_output=_redact_output),
         )
@@ -7804,9 +7808,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopReplication", redact_output=_redact_output),
         )
@@ -7887,7 +7891,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLaunchConfiguration")
         )
         input_: capo_mgn.types.update_launch_configuration_request.UpdateLaunchConfigurationRequest = {
@@ -7975,7 +7979,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLaunchConfigurationDefaults")
         )
         input_: capo_mgn.types.update_launch_configuration_defaults_request.UpdateLaunchConfigurationDefaultsRequest = {
@@ -8098,7 +8102,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.update_replication_configuration_request
 
-            return capo_mgn.types.update_replication_configuration_request.redact_sensitive(
+            return capo_mgn.types.update_replication_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -8107,9 +8111,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.replication_configuration
 
-            return capo_mgn.types.replication_configuration.redact_sensitive(output)
+            return capo_mgn.types.replication_configuration._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateReplicationConfiguration",
@@ -8218,9 +8222,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.source_server
 
-            return capo_mgn.types.source_server.redact_sensitive(output)
+            return capo_mgn.types.source_server._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSourceServerReplicationType", redact_output=_redact_output
@@ -8283,16 +8287,16 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_cutover_request
 
-            return capo_mgn.types.start_cutover_request.redact_sensitive(input_)
+            return capo_mgn.types.start_cutover_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_cutover_response.StartCutoverResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_cutover_response
 
-            return capo_mgn.types.start_cutover_response.redact_sensitive(output)
+            return capo_mgn.types.start_cutover_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartCutover", redact_input=_redact_input, redact_output=_redact_output
@@ -8356,16 +8360,16 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.start_test_request
 
-            return capo_mgn.types.start_test_request.redact_sensitive(input_)
+            return capo_mgn.types.start_test_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_mgn.types.start_test_response.StartTestResponse",
         ) -> dict[str, Any]:
             import capo_mgn.types.start_test_response
 
-            return capo_mgn.types.start_test_response.redact_sensitive(output)
+            return capo_mgn.types.start_test_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartTest", redact_input=_redact_input, redact_output=_redact_output
@@ -8429,7 +8433,7 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.terminate_target_instances_request
 
-            return capo_mgn.types.terminate_target_instances_request.redact_sensitive(
+            return capo_mgn.types.terminate_target_instances_request._redact_sensitive(
                 input_
             )
 
@@ -8438,11 +8442,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.terminate_target_instances_response
 
-            return capo_mgn.types.terminate_target_instances_response.redact_sensitive(
+            return capo_mgn.types.terminate_target_instances_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TerminateTargetInstances",
@@ -8497,7 +8501,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVcenterClient")
         )
         input_: capo_mgn.types.delete_vcenter_client_request.DeleteVcenterClientRequest = {
@@ -8552,11 +8556,11 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.describe_vcenter_clients_response
 
-            return capo_mgn.types.describe_vcenter_clients_response.redact_sensitive(
+            return capo_mgn.types.describe_vcenter_clients_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVcenterClients", redact_output=_redact_output),
         )
@@ -8638,14 +8642,14 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.create_wave_request
 
-            return capo_mgn.types.create_wave_request.redact_sensitive(input_)
+            return capo_mgn.types.create_wave_request._redact_sensitive(input_)
 
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateWave", redact_input=_redact_input, redact_output=_redact_output
@@ -8702,7 +8706,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWave")
         )
         input_: capo_mgn.types.delete_wave_request.DeleteWaveRequest = {
@@ -8763,9 +8767,9 @@ class AsyncmgnClient:
         ) -> dict[str, Any]:
             import capo_mgn.types.list_waves_response
 
-            return capo_mgn.types.list_waves_response.redact_sensitive(output)
+            return capo_mgn.types.list_waves_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListWaves", redact_output=_redact_output),
         )
@@ -8852,9 +8856,9 @@ class AsyncmgnClient:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ArchiveWave", redact_output=_redact_output),
         )
@@ -8910,7 +8914,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateApplications")
         )
         input_: capo_mgn.types.associate_applications_request.AssociateApplicationsRequest = {
@@ -8965,7 +8969,7 @@ class AsyncmgnClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateApplications")
         )
         input_: capo_mgn.types.disassociate_applications_request.DisassociateApplicationsRequest = {
@@ -9019,9 +9023,9 @@ class AsyncmgnClient:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UnarchiveWave", redact_output=_redact_output),
         )
@@ -9079,9 +9083,9 @@ class AsyncmgnClient:
         def _redact_output(output: "capo_mgn.types.wave.Wave") -> dict[str, Any]:
             import capo_mgn.types.wave
 
-            return capo_mgn.types.wave.redact_sensitive(output)
+            return capo_mgn.types.wave._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateWave", redact_output=_redact_output),
         )

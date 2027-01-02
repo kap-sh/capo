@@ -25,6 +25,6 @@ class ListWorkloadSharesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkloadSharesInput) -> dict:
+def _serialize_json(value: ListWorkloadSharesInput) -> dict:
     out: dict = {}
     return out

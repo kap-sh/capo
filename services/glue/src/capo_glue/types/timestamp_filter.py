@@ -16,18 +16,18 @@ class TimestampFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimestampFilter) -> dict:
+def _serialize_aws_json_1_1(value: TimestampFilter) -> dict:
     out: dict = {}
     if "recorded_before" in value:
         import capo_glue.types.timestamp
 
-        out["RecordedBefore"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["RecordedBefore"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["recorded_before"]
         )
     if "recorded_after" in value:
         import capo_glue.types.timestamp
 
-        out["RecordedAfter"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["RecordedAfter"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["recorded_after"]
         )
     return out

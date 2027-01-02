@@ -19,13 +19,13 @@ class ListPolicyGenerationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPolicyGenerationsResponse:
+def _deserialize_json(data: dict) -> ListPolicyGenerationsResponse:
     out: ListPolicyGenerationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyGenerations") is not None:
         import capo_bedrock_agentcore_control.types.policy_generations
 
         out["policy_generations"] = (
-            capo_bedrock_agentcore_control.types.policy_generations.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_generations._deserialize_json(
                 data["policyGenerations"]
             )
         )

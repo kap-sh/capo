@@ -11,12 +11,12 @@ __listOfScheduleAdBreak: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfScheduleAdBreak:
+def _deserialize_json(data: list) -> __listOfScheduleAdBreak:
     import capo_mediatailor.types.schedule_ad_break
 
     out: __listOfScheduleAdBreak = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.schedule_ad_break.deserialize_json(item))
+        out.append(capo_mediatailor.types.schedule_ad_break._deserialize_json(item))
     return out

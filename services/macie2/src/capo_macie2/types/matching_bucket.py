@@ -64,7 +64,7 @@ class MatchingBucket(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchingBucket:
+def _deserialize_json(data: dict) -> MatchingBucket:
     out: MatchingBucket = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> MatchingBucket:
         import capo_macie2.types.automated_discovery_monitoring_status
 
         out["automated_discovery_monitoring_status"] = (
-            capo_macie2.types.automated_discovery_monitoring_status.deserialize_json(
+            capo_macie2.types.automated_discovery_monitoring_status._deserialize_json(
                 data["automatedDiscoveryMonitoringStatus"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> MatchingBucket:
         import capo_macie2.types.bucket_metadata_error_code
 
         out["error_code"] = (
-            capo_macie2.types.bucket_metadata_error_code.deserialize_json(
+            capo_macie2.types.bucket_metadata_error_code._deserialize_json(
                 data["errorCode"]
             )
         )
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> MatchingBucket:
     if data.get("jobDetails") is not None:
         import capo_macie2.types.job_details
 
-        out["job_details"] = capo_macie2.types.job_details.deserialize_json(
+        out["job_details"] = capo_macie2.types.job_details._deserialize_json(
             data["jobDetails"]
         )
     if data.get("lastAutomatedDiscoveryTime") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
         out["last_automated_discovery_time"] = (
-            capo_macie2.types.__timestamp_iso8601.deserialize_json(
+            capo_macie2.types.__timestamp_iso8601._deserialize_json(
                 data["lastAutomatedDiscoveryTime"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> MatchingBucket:
         import capo_macie2.types.object_count_by_encryption_type
 
         out["object_count_by_encryption_type"] = (
-            capo_macie2.types.object_count_by_encryption_type.deserialize_json(
+            capo_macie2.types.object_count_by_encryption_type._deserialize_json(
                 data["objectCountByEncryptionType"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> MatchingBucket:
         import capo_macie2.types.object_level_statistics
 
         out["unclassifiable_object_count"] = (
-            capo_macie2.types.object_level_statistics.deserialize_json(
+            capo_macie2.types.object_level_statistics._deserialize_json(
                 data["unclassifiableObjectCount"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> MatchingBucket:
         import capo_macie2.types.object_level_statistics
 
         out["unclassifiable_object_size_in_bytes"] = (
-            capo_macie2.types.object_level_statistics.deserialize_json(
+            capo_macie2.types.object_level_statistics._deserialize_json(
                 data["unclassifiableObjectSizeInBytes"]
             )
         )

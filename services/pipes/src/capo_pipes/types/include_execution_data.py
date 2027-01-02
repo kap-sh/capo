@@ -11,9 +11,9 @@ IncludeExecutionData: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IncludeExecutionData) -> list:
+def _serialize_json(value: IncludeExecutionData) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IncludeExecutionData:
+def _deserialize_json(data: list) -> IncludeExecutionData:
     return [item for item in data if item is not None]

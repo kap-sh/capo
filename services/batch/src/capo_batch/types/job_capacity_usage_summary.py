@@ -17,7 +17,7 @@ class JobCapacityUsageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobCapacityUsageSummary:
+def _deserialize_json(data: dict) -> JobCapacityUsageSummary:
     out: JobCapacityUsageSummary = {}  # type: ignore[typeddict-item]
     if data.get("capacityUnit") is not None:
         out["capacity_unit"] = data["capacityUnit"]

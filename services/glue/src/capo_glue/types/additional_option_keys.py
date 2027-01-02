@@ -10,9 +10,9 @@ AdditionalOptionKeys: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalOptionKeys) -> str:
+def _serialize_aws_json_1_1(value: AdditionalOptionKeys) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AdditionalOptionKeys:
+def _deserialize_aws_json_1_1(data: str) -> AdditionalOptionKeys:
     return cast(AdditionalOptionKeys, data)

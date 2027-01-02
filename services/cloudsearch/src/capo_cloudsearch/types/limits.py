@@ -21,7 +21,7 @@ class Limits(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Limits:
+def _deserialize_query(el: Element) -> Limits:
     out: Limits = {}  # type: ignore[typeddict-item]
     child_maximum_replication_count = el.find("MaximumReplicationCount")
     if child_maximum_replication_count is not None:

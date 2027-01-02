@@ -49,19 +49,21 @@ class ListServiceLevelObjectivesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceLevelObjectivesInput) -> dict:
+def _serialize_json(value: ListServiceLevelObjectivesInput) -> dict:
     out: dict = {}
     if "key_attributes" in value:
         import capo_application_signals.types.attributes
 
-        out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
-            value["key_attributes"]
+        out["KeyAttributes"] = (
+            capo_application_signals.types.attributes._serialize_json(
+                value["key_attributes"]
+            )
         )
     if "dependency_config" in value:
         import capo_application_signals.types.dependency_config
 
         out["DependencyConfig"] = (
-            capo_application_signals.types.dependency_config.serialize_json(
+            capo_application_signals.types.dependency_config._serialize_json(
                 value["dependency_config"]
             )
         )
@@ -69,7 +71,7 @@ def serialize_json(value: ListServiceLevelObjectivesInput) -> dict:
         import capo_application_signals.types.metric_source_types
 
         out["MetricSourceTypes"] = (
-            capo_application_signals.types.metric_source_types.serialize_json(
+            capo_application_signals.types.metric_source_types._serialize_json(
                 value["metric_source_types"]
             )
         )
@@ -77,7 +79,7 @@ def serialize_json(value: ListServiceLevelObjectivesInput) -> dict:
         import capo_application_signals.types.metric_source
 
         out["MetricSource"] = (
-            capo_application_signals.types.metric_source.serialize_json(
+            capo_application_signals.types.metric_source._serialize_json(
                 value["metric_source"]
             )
         )

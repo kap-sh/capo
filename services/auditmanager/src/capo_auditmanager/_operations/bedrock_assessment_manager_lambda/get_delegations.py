@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_auditmanager.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_auditmanager.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_auditmanager.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_auditmanager.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_auditmanager.errors.validation_exception.ValidationException.from_json(
+            raise capo_auditmanager.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_auditmanager.types.get_delegations_response.GetDelegationsResponse:
     out: capo_auditmanager.types.get_delegations_response.GetDelegationsResponse = (
-        capo_auditmanager.types.get_delegations_response.deserialize_json(
+        capo_auditmanager.types.get_delegations_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_auditmanager.types.get_delegations_response.GetDelegationsResponse:
     out: capo_auditmanager.types.get_delegations_response.GetDelegationsResponse = (
-        capo_auditmanager.types.get_delegations_response.deserialize_json(
+        capo_auditmanager.types.get_delegations_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

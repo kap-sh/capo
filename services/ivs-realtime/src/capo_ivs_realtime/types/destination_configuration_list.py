@@ -11,12 +11,12 @@ DestinationConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfigurationList) -> list:
+def _serialize_json(value: DestinationConfigurationList) -> list:
     import capo_ivs_realtime.types.destination_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_ivs_realtime.types.destination_configuration.serialize_json(item)
+            capo_ivs_realtime.types.destination_configuration._serialize_json(item)
         )
     return out

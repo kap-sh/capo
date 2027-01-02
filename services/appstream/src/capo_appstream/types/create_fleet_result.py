@@ -14,22 +14,22 @@ class CreateFleetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateFleetResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateFleetResult:
     out: CreateFleetResult = {}  # type: ignore[typeddict-item]
     if data.get("Fleet") is not None:
         import capo_appstream.types.fleet
 
-        out["fleet"] = capo_appstream.types.fleet.deserialize_aws_json_1_1(
+        out["fleet"] = capo_appstream.types.fleet._deserialize_aws_json_1_1(
             data["Fleet"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateFleetResult:
+def _deserialize_cbor(data: dict) -> CreateFleetResult:
     out: CreateFleetResult = {}  # type: ignore[typeddict-item]
     if data.get("Fleet") is not None:
         import capo_appstream.types.fleet
 
-        out["fleet"] = capo_appstream.types.fleet.deserialize_cbor(data["Fleet"])
+        out["fleet"] = capo_appstream.types.fleet._deserialize_cbor(data["Fleet"])
     return out

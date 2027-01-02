@@ -23,7 +23,7 @@ class AgentCollaboratorInvocationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentCollaboratorInvocationInput:
+def _deserialize_json(data: dict) -> AgentCollaboratorInvocationInput:
     out: AgentCollaboratorInvocationInput = {}  # type: ignore[typeddict-item]
     if data.get("agentCollaboratorName") is not None:
         out["agent_collaborator_name"] = data["agentCollaboratorName"]
@@ -33,20 +33,20 @@ def deserialize_json(data: dict) -> AgentCollaboratorInvocationInput:
         import capo_bedrock_agent_runtime.types.agent_collaborator_input_payload
 
         out["input"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_input_payload.deserialize_json(
+            capo_bedrock_agent_runtime.types.agent_collaborator_input_payload._deserialize_json(
                 data["input"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AgentCollaboratorInvocationInput) -> dict[str, Any]:
+def _redact_sensitive(value: AgentCollaboratorInvocationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         import capo_bedrock_agent_runtime.types.agent_collaborator_input_payload
 
         out["input"] = (
-            capo_bedrock_agent_runtime.types.agent_collaborator_input_payload.redact_sensitive(
+            capo_bedrock_agent_runtime.types.agent_collaborator_input_payload._redact_sensitive(
                 value["input"]
             )
         )

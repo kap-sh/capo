@@ -9,12 +9,12 @@ AssetRevisions: TypeAlias = list["capo_datazone.types.asset_revision.AssetRevisi
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssetRevisions:
+def _deserialize_json(data: list) -> AssetRevisions:
     import capo_datazone.types.asset_revision
 
     out: AssetRevisions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.asset_revision.deserialize_json(item))
+        out.append(capo_datazone.types.asset_revision._deserialize_json(item))
     return out

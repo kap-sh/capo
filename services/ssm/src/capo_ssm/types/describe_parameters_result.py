@@ -19,13 +19,13 @@ class DescribeParametersResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeParametersResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeParametersResult:
     out: DescribeParametersResult = {}  # type: ignore[typeddict-item]
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameter_metadata_list
 
         out["parameters"] = (
-            capo_ssm.types.parameter_metadata_list.deserialize_aws_json_1_1(
+            capo_ssm.types.parameter_metadata_list._deserialize_aws_json_1_1(
                 data["Parameters"]
             )
         )

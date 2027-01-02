@@ -11,7 +11,7 @@ DiscountRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DiscountRuleList:
+def _deserialize_json(data: list) -> DiscountRuleList:
     import capo_marketplace_discovery.types.discount_rule
 
     out: DiscountRuleList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DiscountRuleList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.discount_rule.deserialize_json(item)
+            capo_marketplace_discovery.types.discount_rule._deserialize_json(item)
         )
     return out

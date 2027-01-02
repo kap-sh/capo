@@ -9,9 +9,9 @@ ReplicationEndpointTypeValue: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationEndpointTypeValue) -> str:
+def _serialize_aws_json_1_1(value: ReplicationEndpointTypeValue) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ReplicationEndpointTypeValue:
+def _deserialize_aws_json_1_1(data: str) -> ReplicationEndpointTypeValue:
     return cast(ReplicationEndpointTypeValue, data)

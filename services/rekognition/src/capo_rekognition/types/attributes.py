@@ -9,10 +9,10 @@ Attributes: TypeAlias = list["capo_rekognition.types.attribute.Attribute"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Attributes) -> list:
+def _serialize_aws_json_1_1(value: Attributes) -> list:
     import capo_rekognition.types.attribute
 
     out: list = []
     for item in value:
-        out.append(capo_rekognition.types.attribute.serialize_aws_json_1_1(item))
+        out.append(capo_rekognition.types.attribute._serialize_aws_json_1_1(item))
     return out

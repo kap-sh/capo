@@ -13,10 +13,10 @@ ContactAttributesSchema: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ContactAttributesSchema) -> dict:
+def _serialize_json(input_to_serialize: ContactAttributesSchema) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sesv2.types.contact_attribute_type
 
-        out[key] = capo_sesv2.types.contact_attribute_type.serialize_json(value)
+        out[key] = capo_sesv2.types.contact_attribute_type._serialize_json(value)
     return out

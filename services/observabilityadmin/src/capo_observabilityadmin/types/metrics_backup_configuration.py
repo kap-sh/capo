@@ -14,13 +14,13 @@ class MetricsBackupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricsBackupConfiguration) -> dict:
+def _serialize_json(value: MetricsBackupConfiguration) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     return out
 
 
-def deserialize_json(data: dict) -> MetricsBackupConfiguration:
+def _deserialize_json(data: dict) -> MetricsBackupConfiguration:
     out: MetricsBackupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]

@@ -19,13 +19,13 @@ class ListOutgoingCertificatesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOutgoingCertificatesResponse:
+def _deserialize_json(data: dict) -> ListOutgoingCertificatesResponse:
     out: ListOutgoingCertificatesResponse = {}  # type: ignore[typeddict-item]
     if data.get("outgoingCertificates") is not None:
         import capo_iot.types.outgoing_certificates
 
         out["outgoing_certificates"] = (
-            capo_iot.types.outgoing_certificates.deserialize_json(
+            capo_iot.types.outgoing_certificates._deserialize_json(
                 data["outgoingCertificates"]
             )
         )

@@ -30,7 +30,7 @@ class HarnessAgentCoreRuntimeEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HarnessAgentCoreRuntimeEnvironment:
+def _deserialize_json(data: dict) -> HarnessAgentCoreRuntimeEnvironment:
     out: HarnessAgentCoreRuntimeEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("agentRuntimeArn") is not None:
         out["agent_runtime_arn"] = data["agentRuntimeArn"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> HarnessAgentCoreRuntimeEnvironment:
         import capo_bedrock_agentcore_control.types.lifecycle_configuration
 
         out["lifecycle_configuration"] = (
-            capo_bedrock_agentcore_control.types.lifecycle_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.lifecycle_configuration._deserialize_json(
                 data["lifecycleConfiguration"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> HarnessAgentCoreRuntimeEnvironment:
         import capo_bedrock_agentcore_control.types.network_configuration
 
         out["network_configuration"] = (
-            capo_bedrock_agentcore_control.types.network_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> HarnessAgentCoreRuntimeEnvironment:
         import capo_bedrock_agentcore_control.types.filesystem_configurations
 
         out["filesystem_configurations"] = (
-            capo_bedrock_agentcore_control.types.filesystem_configurations.deserialize_json(
+            capo_bedrock_agentcore_control.types.filesystem_configurations._deserialize_json(
                 data["filesystemConfigurations"]
             )
         )

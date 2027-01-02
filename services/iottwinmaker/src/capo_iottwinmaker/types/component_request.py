@@ -29,7 +29,7 @@ class ComponentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentRequest) -> dict:
+def _serialize_json(value: ComponentRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -38,14 +38,14 @@ def serialize_json(value: ComponentRequest) -> dict:
     if "properties" in value:
         import capo_iottwinmaker.types.property_requests
 
-        out["properties"] = capo_iottwinmaker.types.property_requests.serialize_json(
+        out["properties"] = capo_iottwinmaker.types.property_requests._serialize_json(
             value["properties"]
         )
     if "property_groups" in value:
         import capo_iottwinmaker.types.component_property_group_requests
 
         out["propertyGroups"] = (
-            capo_iottwinmaker.types.component_property_group_requests.serialize_json(
+            capo_iottwinmaker.types.component_property_group_requests._serialize_json(
                 value["property_groups"]
             )
         )

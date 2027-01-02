@@ -20,12 +20,12 @@ class ResourceUri(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceUri) -> dict:
+def _serialize_aws_json_1_1(value: ResourceUri) -> dict:
     out: dict = {}
     if "resource_type" in value:
         import capo_glue.types.resource_type
 
-        out["ResourceType"] = capo_glue.types.resource_type.serialize_aws_json_1_1(
+        out["ResourceType"] = capo_glue.types.resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     if "uri" in value:
@@ -33,18 +33,18 @@ def serialize_aws_json_1_1(value: ResourceUri) -> dict:
     if "last_modified" in value:
         import capo_glue.types.timestamp
 
-        out["LastModified"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["LastModified"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["last_modified"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceUri:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceUri:
     out: ResourceUri = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         import capo_glue.types.resource_type
 
-        out["resource_type"] = capo_glue.types.resource_type.deserialize_aws_json_1_1(
+        out["resource_type"] = capo_glue.types.resource_type._deserialize_aws_json_1_1(
             data["ResourceType"]
         )
     if data.get("Uri") is not None:
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceUri:
     if data.get("LastModified") is not None:
         import capo_glue.types.timestamp
 
-        out["last_modified"] = capo_glue.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified"] = capo_glue.types.timestamp._deserialize_aws_json_1_1(
             data["LastModified"]
         )
     return out

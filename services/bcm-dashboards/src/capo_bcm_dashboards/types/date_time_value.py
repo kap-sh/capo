@@ -17,24 +17,26 @@ class DateTimeValue(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DateTimeValue) -> dict:
+def _serialize_aws_json_1_0(value: DateTimeValue) -> dict:
     out: dict = {}
     import capo_bcm_dashboards.types.date_time_type
 
-    out["type"] = capo_bcm_dashboards.types.date_time_type.serialize_aws_json_1_0(
+    out["type"] = capo_bcm_dashboards.types.date_time_type._serialize_aws_json_1_0(
         value["type"]
     )
     out["value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> DateTimeValue:
+def _deserialize_aws_json_1_0(data: dict) -> DateTimeValue:
     out: DateTimeValue = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bcm_dashboards.types.date_time_type
 
-        out["type"] = capo_bcm_dashboards.types.date_time_type.deserialize_aws_json_1_0(
-            data["type"]
+        out["type"] = (
+            capo_bcm_dashboards.types.date_time_type._deserialize_aws_json_1_0(
+                data["type"]
+            )
         )
     else:
         import typing

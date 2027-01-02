@@ -16,12 +16,12 @@ class DescribeDataTableResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDataTableResponse:
+def _deserialize_json(data: dict) -> DescribeDataTableResponse:
     out: DescribeDataTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataTable") is not None:
         import capo_connect.types.data_table
 
-        out["data_table"] = capo_connect.types.data_table.deserialize_json(
+        out["data_table"] = capo_connect.types.data_table._deserialize_json(
             data["DataTable"]
         )
     else:

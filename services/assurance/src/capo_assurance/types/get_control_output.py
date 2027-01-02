@@ -16,12 +16,12 @@ class GetControlOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetControlOutput:
+def _deserialize_cbor(data: dict) -> GetControlOutput:
     out: GetControlOutput = {}  # type: ignore[typeddict-item]
     if data.get("control") is not None:
         import capo_assurance.types.control
 
-        out["control"] = capo_assurance.types.control.deserialize_cbor(data["control"])
+        out["control"] = capo_assurance.types.control._deserialize_cbor(data["control"])
     else:
         raise DeserializationError("GetControlOutput.control required")
     return out

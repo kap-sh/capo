@@ -22,7 +22,7 @@ class TotalAggregationComputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TotalAggregationComputation) -> dict:
+def _serialize_json(value: TotalAggregationComputation) -> dict:
     out: dict = {}
     out["ComputationId"] = value["computation_id"]
     if "name" in value:
@@ -30,13 +30,13 @@ def serialize_json(value: TotalAggregationComputation) -> dict:
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["Value"] = capo_quicksight.types.measure_field.serialize_json(
+        out["Value"] = capo_quicksight.types.measure_field._serialize_json(
             value["value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TotalAggregationComputation:
+def _deserialize_json(data: dict) -> TotalAggregationComputation:
     out: TotalAggregationComputation = {}  # type: ignore[typeddict-item]
     if data.get("ComputationId") is not None:
         out["computation_id"] = data["ComputationId"]
@@ -47,18 +47,18 @@ def deserialize_json(data: dict) -> TotalAggregationComputation:
     if data.get("Value") is not None:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.deserialize_json(
+        out["value"] = capo_quicksight.types.measure_field._deserialize_json(
             data["Value"]
         )
     return out
 
 
-def redact_sensitive(value: TotalAggregationComputation) -> dict[str, Any]:
+def _redact_sensitive(value: TotalAggregationComputation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_quicksight.types.measure_field
 
-        out["value"] = capo_quicksight.types.measure_field.redact_sensitive(
+        out["value"] = capo_quicksight.types.measure_field._redact_sensitive(
             value["value"]
         )
     return out

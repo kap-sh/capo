@@ -16,24 +16,24 @@ class S3DestinationAccessControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DestinationAccessControl) -> dict:
+def _serialize_json(value: S3DestinationAccessControl) -> dict:
     out: dict = {}
     if "canned_acl" in value:
         import capo_mediaconvert.types.s3_object_canned_acl
 
-        out["cannedAcl"] = capo_mediaconvert.types.s3_object_canned_acl.serialize_json(
+        out["cannedAcl"] = capo_mediaconvert.types.s3_object_canned_acl._serialize_json(
             value["canned_acl"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3DestinationAccessControl:
+def _deserialize_json(data: dict) -> S3DestinationAccessControl:
     out: S3DestinationAccessControl = {}  # type: ignore[typeddict-item]
     if data.get("cannedAcl") is not None:
         import capo_mediaconvert.types.s3_object_canned_acl
 
         out["canned_acl"] = (
-            capo_mediaconvert.types.s3_object_canned_acl.deserialize_json(
+            capo_mediaconvert.types.s3_object_canned_acl._deserialize_json(
                 data["cannedAcl"]
             )
         )

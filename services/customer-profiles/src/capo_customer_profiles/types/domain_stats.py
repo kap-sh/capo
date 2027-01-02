@@ -20,7 +20,7 @@ class DomainStats(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainStats:
+def _deserialize_json(data: dict) -> DomainStats:
     out: DomainStats = {}  # type: ignore[typeddict-item]
     if data.get("ProfileCount") is not None:
         out["profile_count"] = data["ProfileCount"]

@@ -19,7 +19,7 @@ class DateFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateFilter) -> dict:
+def _serialize_json(value: DateFilter) -> dict:
     out: dict = {}
     if "start" in value:
         out["Start"] = value["start"]
@@ -28,13 +28,13 @@ def serialize_json(value: DateFilter) -> dict:
     if "date_range" in value:
         import capo_securityhub.types.date_range
 
-        out["DateRange"] = capo_securityhub.types.date_range.serialize_json(
+        out["DateRange"] = capo_securityhub.types.date_range._serialize_json(
             value["date_range"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateFilter:
+def _deserialize_json(data: dict) -> DateFilter:
     out: DateFilter = {}  # type: ignore[typeddict-item]
     if data.get("Start") is not None:
         out["start"] = data["Start"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DateFilter:
     if data.get("DateRange") is not None:
         import capo_securityhub.types.date_range
 
-        out["date_range"] = capo_securityhub.types.date_range.deserialize_json(
+        out["date_range"] = capo_securityhub.types.date_range._deserialize_json(
             data["DateRange"]
         )
     return out

@@ -59,7 +59,7 @@ class RestoreTableToPointInTimeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
+def _serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
     out: dict = {}
     if "source_table_arn" in value:
         out["SourceTableArn"] = value["source_table_arn"]
@@ -71,14 +71,14 @@ def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
     if "restore_date_time" in value:
         import capo_dynamodb.types.date
 
-        out["RestoreDateTime"] = capo_dynamodb.types.date.serialize_aws_json_1_0(
+        out["RestoreDateTime"] = capo_dynamodb.types.date._serialize_aws_json_1_0(
             value["restore_date_time"]
         )
     if "billing_mode_override" in value:
         import capo_dynamodb.types.billing_mode
 
         out["BillingModeOverride"] = (
-            capo_dynamodb.types.billing_mode.serialize_aws_json_1_0(
+            capo_dynamodb.types.billing_mode._serialize_aws_json_1_0(
                 value["billing_mode_override"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.global_secondary_index_list
 
         out["GlobalSecondaryIndexOverride"] = (
-            capo_dynamodb.types.global_secondary_index_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_list._serialize_aws_json_1_0(
                 value["global_secondary_index_override"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.local_secondary_index_list
 
         out["LocalSecondaryIndexOverride"] = (
-            capo_dynamodb.types.local_secondary_index_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.local_secondary_index_list._serialize_aws_json_1_0(
                 value["local_secondary_index_override"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.provisioned_throughput
 
         out["ProvisionedThroughputOverride"] = (
-            capo_dynamodb.types.provisioned_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.provisioned_throughput._serialize_aws_json_1_0(
                 value["provisioned_throughput_override"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.on_demand_throughput
 
         out["OnDemandThroughputOverride"] = (
-            capo_dynamodb.types.on_demand_throughput.serialize_aws_json_1_0(
+            capo_dynamodb.types.on_demand_throughput._serialize_aws_json_1_0(
                 value["on_demand_throughput_override"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.sse_specification
 
         out["SSESpecificationOverride"] = (
-            capo_dynamodb.types.sse_specification.serialize_aws_json_1_0(
+            capo_dynamodb.types.sse_specification._serialize_aws_json_1_0(
                 value["sse_specification_override"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_aws_json_1_0(value: RestoreTableToPointInTimeInput) -> dict:
         import capo_dynamodb.types.vector_index_list
 
         out["VectorIndexOverride"] = (
-            capo_dynamodb.types.vector_index_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.vector_index_list._serialize_aws_json_1_0(
                 value["vector_index_override"]
             )
         )

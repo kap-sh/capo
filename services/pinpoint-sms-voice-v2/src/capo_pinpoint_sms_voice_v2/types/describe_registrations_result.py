@@ -17,13 +17,13 @@ class DescribeRegistrationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationsResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRegistrationsResult:
     out: DescribeRegistrationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Registrations") is not None:
         import capo_pinpoint_sms_voice_v2.types.registration_information_list
 
         out["registrations"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_information_list._deserialize_aws_json_1_0(
                 data["Registrations"]
             )
         )

@@ -24,7 +24,7 @@ class FormatSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FormatSettings) -> dict:
+def _serialize_json(value: FormatSettings) -> dict:
     out: dict = {}
     if "frames_per_second" in value:
         out["framesPerSecond"] = value["frames_per_second"]
@@ -35,7 +35,7 @@ def serialize_json(value: FormatSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FormatSettings:
+def _deserialize_json(data: dict) -> FormatSettings:
     out: FormatSettings = {}  # type: ignore[typeddict-item]
     if data.get("framesPerSecond") is not None:
         out["frames_per_second"] = data["framesPerSecond"]

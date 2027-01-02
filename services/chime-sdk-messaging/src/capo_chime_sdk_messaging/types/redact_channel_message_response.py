@@ -22,7 +22,7 @@ class RedactChannelMessageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RedactChannelMessageResponse:
+def _deserialize_json(data: dict) -> RedactChannelMessageResponse:
     out: RedactChannelMessageResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]

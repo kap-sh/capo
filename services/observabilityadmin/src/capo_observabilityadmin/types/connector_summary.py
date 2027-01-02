@@ -22,7 +22,7 @@ class ConnectorSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorSummary:
+def _deserialize_json(data: dict) -> ConnectorSummary:
     out: ConnectorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ConnectorSummary:
         import capo_observabilityadmin.types.connector_provider
 
         out["provider"] = (
-            capo_observabilityadmin.types.connector_provider.deserialize_json(
+            capo_observabilityadmin.types.connector_provider._deserialize_json(
                 data["Provider"]
             )
         )

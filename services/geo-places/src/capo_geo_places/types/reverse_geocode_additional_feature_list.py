@@ -11,13 +11,13 @@ ReverseGeocodeAdditionalFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReverseGeocodeAdditionalFeatureList) -> list:
+def _serialize_json(value: ReverseGeocodeAdditionalFeatureList) -> list:
     import capo_geo_places.types.reverse_geocode_additional_feature
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_places.types.reverse_geocode_additional_feature.serialize_json(
+            capo_geo_places.types.reverse_geocode_additional_feature._serialize_json(
                 item
             )
         )

@@ -16,7 +16,7 @@ class CreateAppInstanceBotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAppInstanceBotResponse:
+def _deserialize_json(data: dict) -> CreateAppInstanceBotResponse:
     out: CreateAppInstanceBotResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppInstanceBotArn") is not None:
         out["app_instance_bot_arn"] = data["AppInstanceBotArn"]

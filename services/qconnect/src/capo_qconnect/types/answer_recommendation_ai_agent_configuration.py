@@ -41,7 +41,7 @@ class AnswerRecommendationAIAgentConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnswerRecommendationAIAgentConfiguration) -> dict:
+def _serialize_json(value: AnswerRecommendationAIAgentConfiguration) -> dict:
     out: dict = {}
     if "intent_labeling_generation_ai_prompt_id" in value:
         out["intentLabelingGenerationAIPromptId"] = value[
@@ -59,7 +59,7 @@ def serialize_json(value: AnswerRecommendationAIAgentConfiguration) -> dict:
         import capo_qconnect.types.association_configuration_list
 
         out["associationConfigurations"] = (
-            capo_qconnect.types.association_configuration_list.serialize_json(
+            capo_qconnect.types.association_configuration_list._serialize_json(
                 value["association_configurations"]
             )
         )
@@ -69,14 +69,14 @@ def serialize_json(value: AnswerRecommendationAIAgentConfiguration) -> dict:
         import capo_qconnect.types.suggested_messages_list
 
         out["suggestedMessages"] = (
-            capo_qconnect.types.suggested_messages_list.serialize_json(
+            capo_qconnect.types.suggested_messages_list._serialize_json(
                 value["suggested_messages"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnswerRecommendationAIAgentConfiguration:
+def _deserialize_json(data: dict) -> AnswerRecommendationAIAgentConfiguration:
     out: AnswerRecommendationAIAgentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("intentLabelingGenerationAIPromptId") is not None:
         out["intent_labeling_generation_ai_prompt_id"] = data[
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> AnswerRecommendationAIAgentConfiguration:
         import capo_qconnect.types.association_configuration_list
 
         out["association_configurations"] = (
-            capo_qconnect.types.association_configuration_list.deserialize_json(
+            capo_qconnect.types.association_configuration_list._deserialize_json(
                 data["associationConfigurations"]
             )
         )
@@ -102,20 +102,22 @@ def deserialize_json(data: dict) -> AnswerRecommendationAIAgentConfiguration:
         import capo_qconnect.types.suggested_messages_list
 
         out["suggested_messages"] = (
-            capo_qconnect.types.suggested_messages_list.deserialize_json(
+            capo_qconnect.types.suggested_messages_list._deserialize_json(
                 data["suggestedMessages"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AnswerRecommendationAIAgentConfiguration) -> dict[str, Any]:
+def _redact_sensitive(
+    value: AnswerRecommendationAIAgentConfiguration,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "suggested_messages" in value:
         import capo_qconnect.types.suggested_messages_list
 
         out["suggested_messages"] = (
-            capo_qconnect.types.suggested_messages_list.redact_sensitive(
+            capo_qconnect.types.suggested_messages_list._redact_sensitive(
                 value["suggested_messages"]
             )
         )

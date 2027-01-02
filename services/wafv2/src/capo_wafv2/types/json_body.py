@@ -29,23 +29,23 @@ class JsonBody(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JsonBody) -> dict:
+def _serialize_aws_json_1_1(value: JsonBody) -> dict:
     out: dict = {}
     import capo_wafv2.types.json_match_pattern
 
-    out["MatchPattern"] = capo_wafv2.types.json_match_pattern.serialize_aws_json_1_1(
+    out["MatchPattern"] = capo_wafv2.types.json_match_pattern._serialize_aws_json_1_1(
         value["match_pattern"]
     )
     import capo_wafv2.types.json_match_scope
 
-    out["MatchScope"] = capo_wafv2.types.json_match_scope.serialize_aws_json_1_1(
+    out["MatchScope"] = capo_wafv2.types.json_match_scope._serialize_aws_json_1_1(
         value["match_scope"]
     )
     if "invalid_fallback_behavior" in value:
         import capo_wafv2.types.body_parsing_fallback_behavior
 
         out["InvalidFallbackBehavior"] = (
-            capo_wafv2.types.body_parsing_fallback_behavior.serialize_aws_json_1_1(
+            capo_wafv2.types.body_parsing_fallback_behavior._serialize_aws_json_1_1(
                 value["invalid_fallback_behavior"]
             )
         )
@@ -53,20 +53,20 @@ def serialize_aws_json_1_1(value: JsonBody) -> dict:
         import capo_wafv2.types.oversize_handling
 
         out["OversizeHandling"] = (
-            capo_wafv2.types.oversize_handling.serialize_aws_json_1_1(
+            capo_wafv2.types.oversize_handling._serialize_aws_json_1_1(
                 value["oversize_handling"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JsonBody:
+def _deserialize_aws_json_1_1(data: dict) -> JsonBody:
     out: JsonBody = {}  # type: ignore[typeddict-item]
     if data.get("MatchPattern") is not None:
         import capo_wafv2.types.json_match_pattern
 
         out["match_pattern"] = (
-            capo_wafv2.types.json_match_pattern.deserialize_aws_json_1_1(
+            capo_wafv2.types.json_match_pattern._deserialize_aws_json_1_1(
                 data["MatchPattern"]
             )
         )
@@ -75,8 +75,10 @@ def deserialize_aws_json_1_1(data: dict) -> JsonBody:
     if data.get("MatchScope") is not None:
         import capo_wafv2.types.json_match_scope
 
-        out["match_scope"] = capo_wafv2.types.json_match_scope.deserialize_aws_json_1_1(
-            data["MatchScope"]
+        out["match_scope"] = (
+            capo_wafv2.types.json_match_scope._deserialize_aws_json_1_1(
+                data["MatchScope"]
+            )
         )
     else:
         import typing
@@ -88,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> JsonBody:
         import capo_wafv2.types.body_parsing_fallback_behavior
 
         out["invalid_fallback_behavior"] = (
-            capo_wafv2.types.body_parsing_fallback_behavior.deserialize_aws_json_1_1(
+            capo_wafv2.types.body_parsing_fallback_behavior._deserialize_aws_json_1_1(
                 data["InvalidFallbackBehavior"]
             )
         )
@@ -96,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> JsonBody:
         import capo_wafv2.types.oversize_handling
 
         out["oversize_handling"] = (
-            capo_wafv2.types.oversize_handling.deserialize_aws_json_1_1(
+            capo_wafv2.types.oversize_handling._deserialize_aws_json_1_1(
                 data["OversizeHandling"]
             )
         )

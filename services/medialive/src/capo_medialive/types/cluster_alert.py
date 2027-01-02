@@ -34,7 +34,7 @@ class ClusterAlert(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterAlert:
+def _deserialize_json(data: dict) -> ClusterAlert:
     out: ClusterAlert = {}  # type: ignore[typeddict-item]
     if data.get("alertType") is not None:
         out["alert_type"] = data["alertType"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ClusterAlert:
         import capo_medialive.types.__timestamp_iso8601
 
         out["cleared_timestamp"] = (
-            capo_medialive.types.__timestamp_iso8601.deserialize_json(
+            capo_medialive.types.__timestamp_iso8601._deserialize_json(
                 data["clearedTimestamp"]
             )
         )
@@ -58,14 +58,14 @@ def deserialize_json(data: dict) -> ClusterAlert:
         import capo_medialive.types.__timestamp_iso8601
 
         out["set_timestamp"] = (
-            capo_medialive.types.__timestamp_iso8601.deserialize_json(
+            capo_medialive.types.__timestamp_iso8601._deserialize_json(
                 data["setTimestamp"]
             )
         )
     if data.get("state") is not None:
         import capo_medialive.types.cluster_alert_state
 
-        out["state"] = capo_medialive.types.cluster_alert_state.deserialize_json(
+        out["state"] = capo_medialive.types.cluster_alert_state._deserialize_json(
             data["state"]
         )
     return out

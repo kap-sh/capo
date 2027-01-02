@@ -17,14 +17,14 @@ class MetricDatum(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricDatum:
+def _deserialize_json(data: dict) -> MetricDatum:
     out: MetricDatum = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_iot.types.timestamp
 
-        out["timestamp"] = capo_iot.types.timestamp.deserialize_json(data["timestamp"])
+        out["timestamp"] = capo_iot.types.timestamp._deserialize_json(data["timestamp"])
     if data.get("value") is not None:
         import capo_iot.types.metric_value
 
-        out["value"] = capo_iot.types.metric_value.deserialize_json(data["value"])
+        out["value"] = capo_iot.types.metric_value._deserialize_json(data["value"])
     return out

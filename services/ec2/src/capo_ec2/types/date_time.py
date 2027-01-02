@@ -9,7 +9,7 @@ DateTime: TypeAlias = datetime.datetime
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: DateTime) -> str:
+def _to_ec2_query_text(value: DateTime) -> str:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo
@@ -18,15 +18,15 @@ def to_ec2_query_text(value: DateTime) -> str:
     return value.isoformat().replace("+00:00", "Z")
 
 
-def from_ec2_query_text(text: str) -> DateTime:
+def _from_ec2_query_text(text: str) -> DateTime:
     return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DateTime, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> DateTime:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> DateTime:
+    return _from_ec2_query_text(el.text or "")

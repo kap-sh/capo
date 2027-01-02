@@ -11,12 +11,12 @@ EnabledBaselineParameters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledBaselineParameters) -> list:
+def _serialize_json(value: EnabledBaselineParameters) -> list:
     import capo_controltower.types.enabled_baseline_parameter
 
     out: list = []
     for item in value:
         out.append(
-            capo_controltower.types.enabled_baseline_parameter.serialize_json(item)
+            capo_controltower.types.enabled_baseline_parameter._serialize_json(item)
         )
     return out

@@ -39,7 +39,7 @@ class CodeCoverage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CodeCoverage:
+def _deserialize_aws_json_1_1(data: dict) -> CodeCoverage:
     out: CodeCoverage = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -62,14 +62,14 @@ def deserialize_aws_json_1_1(data: dict) -> CodeCoverage:
     if data.get("expired") is not None:
         import capo_codebuild.types.timestamp
 
-        out["expired"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["expired"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["expired"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CodeCoverage:
+def _deserialize_cbor(data: dict) -> CodeCoverage:
     out: CodeCoverage = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> CodeCoverage:
     if data.get("expired") is not None:
         import capo_codebuild.types.timestamp
 
-        out["expired"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["expired"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["expired"]
         )
     return out

@@ -20,6 +20,6 @@ class ListCompositionRelationshipsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCompositionRelationshipsRequest) -> dict:
+def _serialize_json(value: ListCompositionRelationshipsRequest) -> dict:
     out: dict = {}
     return out

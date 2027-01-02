@@ -92,13 +92,13 @@ class ProcessingJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
+def _deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
     out: ProcessingJob = {}  # type: ignore[typeddict-item]
     if data.get("ProcessingInputs") is not None:
         import capo_sagemaker.types.processing_inputs
 
         out["processing_inputs"] = (
-            capo_sagemaker.types.processing_inputs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_inputs._deserialize_aws_json_1_1(
                 data["ProcessingInputs"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.processing_output_config
 
         out["processing_output_config"] = (
-            capo_sagemaker.types.processing_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_output_config._deserialize_aws_json_1_1(
                 data["ProcessingOutputConfig"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.processing_resources
 
         out["processing_resources"] = (
-            capo_sagemaker.types.processing_resources.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_resources._deserialize_aws_json_1_1(
                 data["ProcessingResources"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.processing_stopping_condition
 
         out["stopping_condition"] = (
-            capo_sagemaker.types.processing_stopping_condition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_stopping_condition._deserialize_aws_json_1_1(
                 data["StoppingCondition"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.app_specification
 
         out["app_specification"] = (
-            capo_sagemaker.types.app_specification.deserialize_aws_json_1_1(
+            capo_sagemaker.types.app_specification._deserialize_aws_json_1_1(
                 data["AppSpecification"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.processing_environment_map
 
         out["environment"] = (
-            capo_sagemaker.types.processing_environment_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_environment_map._deserialize_aws_json_1_1(
                 data["Environment"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.network_config
 
         out["network_config"] = (
-            capo_sagemaker.types.network_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.network_config._deserialize_aws_json_1_1(
                 data["NetworkConfig"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.experiment_config
 
         out["experiment_config"] = (
-            capo_sagemaker.types.experiment_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.experiment_config._deserialize_aws_json_1_1(
                 data["ExperimentConfig"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.processing_job_status
 
         out["processing_job_status"] = (
-            capo_sagemaker.types.processing_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.processing_job_status._deserialize_aws_json_1_1(
                 data["ProcessingJobStatus"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.timestamp
 
         out["processing_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ProcessingEndTime"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.timestamp
 
         out["processing_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ProcessingStartTime"]
             )
         )
@@ -196,14 +196,14 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("MonitoringScheduleArn") is not None:
@@ -215,7 +215,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProcessingJob:
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

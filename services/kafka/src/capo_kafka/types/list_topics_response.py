@@ -17,12 +17,12 @@ class ListTopicsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTopicsResponse:
+def _deserialize_json(data: dict) -> ListTopicsResponse:
     out: ListTopicsResponse = {}  # type: ignore[typeddict-item]
     if data.get("topics") is not None:
         import capo_kafka.types.__list_of_topic_info
 
-        out["topics"] = capo_kafka.types.__list_of_topic_info.deserialize_json(
+        out["topics"] = capo_kafka.types.__list_of_topic_info._deserialize_json(
             data["topics"]
         )
     if data.get("nextToken") is not None:

@@ -9,13 +9,13 @@ class CloudFormationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudFormationProperties) -> dict:
+def _serialize_json(value: CloudFormationProperties) -> dict:
     out: dict = {}
     out["templateUrl"] = value["template_url"]
     return out
 
 
-def deserialize_json(data: dict) -> CloudFormationProperties:
+def _deserialize_json(data: dict) -> CloudFormationProperties:
     out: CloudFormationProperties = {}  # type: ignore[typeddict-item]
     if data.get("templateUrl") is not None:
         out["template_url"] = data["templateUrl"]

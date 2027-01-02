@@ -30,16 +30,16 @@ class InvocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationResponse:
+def _deserialize_json(data: dict) -> InvocationResponse:
     out: InvocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Payload") is not None:
         import capo_lambda.types.blob
 
-        out["payload"] = capo_lambda.types.blob.deserialize_json(data["Payload"])
+        out["payload"] = capo_lambda.types.blob._deserialize_json(data["Payload"])
     return out
 
 
-def redact_sensitive(value: InvocationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

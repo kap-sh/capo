@@ -20,21 +20,21 @@ class CreateEventTrackerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateEventTrackerRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateEventTrackerRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["datasetGroupArn"] = value["dataset_group_arn"]
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateEventTrackerRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEventTrackerRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

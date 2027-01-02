@@ -14,24 +14,26 @@ class S3LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3LoggingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: S3LoggingConfiguration) -> dict:
     out: dict = {}
     if "log_type_upload_policy" in value:
         import capo_emr.types.log_type_map
 
-        out["LogTypeUploadPolicy"] = capo_emr.types.log_type_map.serialize_aws_json_1_1(
-            value["log_type_upload_policy"]
+        out["LogTypeUploadPolicy"] = (
+            capo_emr.types.log_type_map._serialize_aws_json_1_1(
+                value["log_type_upload_policy"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3LoggingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> S3LoggingConfiguration:
     out: S3LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("LogTypeUploadPolicy") is not None:
         import capo_emr.types.log_type_map
 
         out["log_type_upload_policy"] = (
-            capo_emr.types.log_type_map.deserialize_aws_json_1_1(
+            capo_emr.types.log_type_map._deserialize_aws_json_1_1(
                 data["LogTypeUploadPolicy"]
             )
         )

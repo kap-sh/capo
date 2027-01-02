@@ -21,13 +21,13 @@ class AutoTuneOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneOptionsInput) -> dict:
+def _serialize_json(value: AutoTuneOptionsInput) -> dict:
     out: dict = {}
     if "desired_state" in value:
         import capo_elasticsearch_service.types.auto_tune_desired_state
 
         out["DesiredState"] = (
-            capo_elasticsearch_service.types.auto_tune_desired_state.serialize_json(
+            capo_elasticsearch_service.types.auto_tune_desired_state._serialize_json(
                 value["desired_state"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: AutoTuneOptionsInput) -> dict:
         import capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list
 
         out["MaintenanceSchedules"] = (
-            capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list.serialize_json(
+            capo_elasticsearch_service.types.auto_tune_maintenance_schedule_list._serialize_json(
                 value["maintenance_schedules"]
             )
         )

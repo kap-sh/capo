@@ -21,13 +21,13 @@ class VerifySoftwareTokenResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VerifySoftwareTokenResponse:
+def _deserialize_aws_json_1_1(data: dict) -> VerifySoftwareTokenResponse:
     out: VerifySoftwareTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_cognito_identity_provider.types.verify_software_token_response_type
 
         out["status"] = (
-            capo_cognito_identity_provider.types.verify_software_token_response_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.verify_software_token_response_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> VerifySoftwareTokenResponse:
     return out
 
 
-def redact_sensitive(value: VerifySoftwareTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: VerifySoftwareTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session" in value:
         out["session"] = "*** Sensitive Data Redacted ***"

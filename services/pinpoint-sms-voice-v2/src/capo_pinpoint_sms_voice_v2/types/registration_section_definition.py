@@ -19,7 +19,7 @@ class RegistrationSectionDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegistrationSectionDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationSectionDefinition:
     out: RegistrationSectionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("SectionPath") is not None:
         out["section_path"] = data["SectionPath"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationSectionDefinition:
         import capo_pinpoint_sms_voice_v2.types.registration_section_display_hints
 
         out["display_hints"] = (
-            capo_pinpoint_sms_voice_v2.types.registration_section_display_hints.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_section_display_hints._deserialize_aws_json_1_0(
                 data["DisplayHints"]
             )
         )

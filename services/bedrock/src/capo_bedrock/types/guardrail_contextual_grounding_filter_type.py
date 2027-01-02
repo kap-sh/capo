@@ -9,9 +9,9 @@ GuardrailContextualGroundingFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContextualGroundingFilterType) -> str:
+def _serialize_json(value: GuardrailContextualGroundingFilterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailContextualGroundingFilterType:
+def _deserialize_json(data: str) -> GuardrailContextualGroundingFilterType:
     return cast(GuardrailContextualGroundingFilterType, data)

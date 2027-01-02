@@ -24,7 +24,7 @@ class CreateBillingPortalSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBillingPortalSessionResponse:
+def _deserialize_json(data: dict) -> CreateBillingPortalSessionResponse:
     out: CreateBillingPortalSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("billingPortalUrl") is not None:
         out["billing_portal_url"] = data["billingPortalUrl"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> CreateBillingPortalSessionResponse:
     if data.get("expiresAt") is not None:
         import capo_appmonetization.types.timestamp
 
-        out["expires_at"] = capo_appmonetization.types.timestamp.deserialize_json(
+        out["expires_at"] = capo_appmonetization.types.timestamp._deserialize_json(
             data["expiresAt"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CreateBillingPortalSessionResponse:
     return out
 
 
-def redact_sensitive(value: CreateBillingPortalSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBillingPortalSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "billing_portal_url" in value:
         out["billing_portal_url"] = "*** Sensitive Data Redacted ***"

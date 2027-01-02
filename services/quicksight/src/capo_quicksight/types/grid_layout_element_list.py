@@ -11,21 +11,21 @@ GridLayoutElementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GridLayoutElementList) -> list:
+def _serialize_json(value: GridLayoutElementList) -> list:
     import capo_quicksight.types.grid_layout_element
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.grid_layout_element.serialize_json(item))
+        out.append(capo_quicksight.types.grid_layout_element._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> GridLayoutElementList:
+def _deserialize_json(data: list) -> GridLayoutElementList:
     import capo_quicksight.types.grid_layout_element
 
     out: GridLayoutElementList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.grid_layout_element.deserialize_json(item))
+        out.append(capo_quicksight.types.grid_layout_element._deserialize_json(item))
     return out

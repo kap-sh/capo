@@ -34,9 +34,9 @@ ActionConnectorType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionConnectorType) -> str:
+def _serialize_json(value: ActionConnectorType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ActionConnectorType:
+def _deserialize_json(data: str) -> ActionConnectorType:
     return cast(ActionConnectorType, data)

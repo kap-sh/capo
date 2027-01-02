@@ -11,20 +11,20 @@ AwsS3BucketBucketLifecycleConfigurationRulesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketBucketLifecycleConfigurationRulesList) -> list:
+def _serialize_json(value: AwsS3BucketBucketLifecycleConfigurationRulesList) -> list:
     import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_details.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsS3BucketBucketLifecycleConfigurationRulesList:
+def _deserialize_json(data: list) -> AwsS3BucketBucketLifecycleConfigurationRulesList:
     import capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_details
 
     out: AwsS3BucketBucketLifecycleConfigurationRulesList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsS3BucketBucketLifecycleConfigurationRules
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_details.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_bucket_lifecycle_configuration_rules_details._deserialize_json(
                 item
             )
         )

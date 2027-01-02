@@ -82,7 +82,7 @@ class ServicePipelineResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_pipeline_input
 
-            return capo_proton.types.update_service_pipeline_input.redact_sensitive(
+            return capo_proton.types.update_service_pipeline_input._redact_sensitive(
                 input_
             )
 
@@ -91,11 +91,11 @@ class ServicePipelineResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_pipeline_output
 
-            return capo_proton.types.update_service_pipeline_output.redact_sensitive(
+            return capo_proton.types.update_service_pipeline_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServicePipeline",
@@ -179,7 +179,7 @@ class AsyncServicePipelineResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_pipeline_input
 
-            return capo_proton.types.update_service_pipeline_input.redact_sensitive(
+            return capo_proton.types.update_service_pipeline_input._redact_sensitive(
                 input_
             )
 
@@ -188,11 +188,11 @@ class AsyncServicePipelineResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_pipeline_output
 
-            return capo_proton.types.update_service_pipeline_output.redact_sensitive(
+            return capo_proton.types.update_service_pipeline_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServicePipeline",

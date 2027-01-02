@@ -19,12 +19,12 @@ class CreatePolicyInformationProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePolicyInformationProviderConfiguration) -> dict:
+def _serialize_json(value: CreatePolicyInformationProviderConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider
 
     out["credentialProvider"] = (
-        capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider.serialize_json(
+        capo_bedrock_agentcore_control.types.policy_information_provider_credential_provider._serialize_json(
             value["credential_provider"]
         )
     )

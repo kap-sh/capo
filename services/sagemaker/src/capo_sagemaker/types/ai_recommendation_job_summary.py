@@ -31,7 +31,7 @@ class AIRecommendationJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationJobSummary:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationJobSummary:
     out: AIRecommendationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("AIRecommendationJobName") is not None:
         out["ai_recommendation_job_name"] = data["AIRecommendationJobName"]
@@ -41,20 +41,20 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationJobSummary:
         import capo_sagemaker.types.ai_recommendation_job_status
 
         out["ai_recommendation_job_status"] = (
-            capo_sagemaker.types.ai_recommendation_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_job_status._deserialize_aws_json_1_1(
                 data["AIRecommendationJobStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     return out

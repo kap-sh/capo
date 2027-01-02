@@ -20,7 +20,7 @@ class ExperimentTarget(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentTarget) -> dict:
+def _serialize_cbor(value: ExperimentTarget) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -28,13 +28,13 @@ def serialize_cbor(value: ExperimentTarget) -> dict:
     out["environment"] = value["environment"]
     import capo_cloudwatchomni.types.target_definition
 
-    out["definition"] = capo_cloudwatchomni.types.target_definition.serialize_cbor(
+    out["definition"] = capo_cloudwatchomni.types.target_definition._serialize_cbor(
         value["definition"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ExperimentTarget:
+def _deserialize_cbor(data: dict) -> ExperimentTarget:
     out: ExperimentTarget = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -50,7 +50,7 @@ def deserialize_cbor(data: dict) -> ExperimentTarget:
         import capo_cloudwatchomni.types.target_definition
 
         out["definition"] = (
-            capo_cloudwatchomni.types.target_definition.deserialize_cbor(
+            capo_cloudwatchomni.types.target_definition._deserialize_cbor(
                 data["definition"]
             )
         )

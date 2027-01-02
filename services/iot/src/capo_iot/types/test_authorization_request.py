@@ -30,7 +30,7 @@ class TestAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestAuthorizationRequest) -> dict:
+def _serialize_json(value: TestAuthorizationRequest) -> dict:
     out: dict = {}
     if "principal" in value:
         out["principal"] = value["principal"]
@@ -38,17 +38,17 @@ def serialize_json(value: TestAuthorizationRequest) -> dict:
         out["cognitoIdentityPoolId"] = value["cognito_identity_pool_id"]
     import capo_iot.types.auth_infos
 
-    out["authInfos"] = capo_iot.types.auth_infos.serialize_json(value["auth_infos"])
+    out["authInfos"] = capo_iot.types.auth_infos._serialize_json(value["auth_infos"])
     if "policy_names_to_add" in value:
         import capo_iot.types.policy_names
 
-        out["policyNamesToAdd"] = capo_iot.types.policy_names.serialize_json(
+        out["policyNamesToAdd"] = capo_iot.types.policy_names._serialize_json(
             value["policy_names_to_add"]
         )
     if "policy_names_to_skip" in value:
         import capo_iot.types.policy_names
 
-        out["policyNamesToSkip"] = capo_iot.types.policy_names.serialize_json(
+        out["policyNamesToSkip"] = capo_iot.types.policy_names._serialize_json(
             value["policy_names_to_skip"]
         )
     return out

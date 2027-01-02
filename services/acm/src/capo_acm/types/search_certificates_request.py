@@ -32,13 +32,13 @@ class SearchCertificatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchCertificatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: SearchCertificatesRequest) -> dict:
     out: dict = {}
     if "filter_statement" in value:
         import capo_acm.types.certificate_filter_statement
 
         out["FilterStatement"] = (
-            capo_acm.types.certificate_filter_statement.serialize_aws_json_1_1(
+            capo_acm.types.certificate_filter_statement._serialize_aws_json_1_1(
                 value["filter_statement"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: SearchCertificatesRequest) -> dict:
         import capo_acm.types.search_certificates_sort_by
 
         out["SortBy"] = (
-            capo_acm.types.search_certificates_sort_by.serialize_aws_json_1_1(
+            capo_acm.types.search_certificates_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: SearchCertificatesRequest) -> dict:
         import capo_acm.types.search_certificates_sort_order
 
         out["SortOrder"] = (
-            capo_acm.types.search_certificates_sort_order.serialize_aws_json_1_1(
+            capo_acm.types.search_certificates_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )

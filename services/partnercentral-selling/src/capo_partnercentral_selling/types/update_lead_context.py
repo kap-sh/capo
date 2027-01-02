@@ -27,13 +27,13 @@ class UpdateLeadContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateLeadContext) -> dict:
+def _serialize_aws_json_1_0(value: UpdateLeadContext) -> dict:
     out: dict = {}
     out["QualificationStatus"] = value.get("qualification_status", "Unqualified")
     import capo_partnercentral_selling.types.lead_customer
 
     out["Customer"] = (
-        capo_partnercentral_selling.types.lead_customer.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.lead_customer._serialize_aws_json_1_0(
             value["customer"]
         )
     )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: UpdateLeadContext) -> dict:
         import capo_partnercentral_selling.types.lead_interaction
 
         out["Interaction"] = (
-            capo_partnercentral_selling.types.lead_interaction.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_interaction._serialize_aws_json_1_0(
                 value["interaction"]
             )
         )
@@ -49,20 +49,20 @@ def serialize_aws_json_1_0(value: UpdateLeadContext) -> dict:
         import capo_partnercentral_selling.types.lead_insights
 
         out["Insights"] = (
-            capo_partnercentral_selling.types.lead_insights.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_insights._serialize_aws_json_1_0(
                 value["insights"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateLeadContext) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateLeadContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.lead_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.lead_customer.redact_sensitive(
+            capo_partnercentral_selling.types.lead_customer._redact_sensitive(
                 value["customer"]
             )
         )
@@ -70,7 +70,7 @@ def redact_sensitive(value: UpdateLeadContext) -> dict[str, Any]:
         import capo_partnercentral_selling.types.lead_interaction
 
         out["interaction"] = (
-            capo_partnercentral_selling.types.lead_interaction.redact_sensitive(
+            capo_partnercentral_selling.types.lead_interaction._redact_sensitive(
                 value["interaction"]
             )
         )

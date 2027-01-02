@@ -11,23 +11,23 @@ CreateAssociationBatchRequestEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntries) -> list:
+def _serialize_aws_json_1_1(value: CreateAssociationBatchRequestEntries) -> list:
     import capo_ssm.types.create_association_batch_request_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_ssm.types.create_association_batch_request_entry.serialize_aws_json_1_1(
+            capo_ssm.types.create_association_batch_request_entry._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateAssociationBatchRequestEntries) -> list[Any]:
+def _redact_sensitive(value: CreateAssociationBatchRequestEntries) -> list[Any]:
     import capo_ssm.types.create_association_batch_request_entry
 
     return [
-        capo_ssm.types.create_association_batch_request_entry.redact_sensitive(item)
+        capo_ssm.types.create_association_batch_request_entry._redact_sensitive(item)
         for item in value
     ]

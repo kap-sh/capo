@@ -30,7 +30,7 @@ class DescribeInstancesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeInstancesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeInstancesInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DescribeInstancesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeInstancesInput) -> dict:
+def _serialize_cbor(value: DescribeInstancesInput) -> dict:
     out: dict = {}
     if "fleet_id" in value:
         out["FleetId"] = value["fleet_id"]

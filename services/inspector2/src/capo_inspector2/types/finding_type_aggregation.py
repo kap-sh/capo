@@ -27,7 +27,7 @@ class FindingTypeAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingTypeAggregation) -> dict:
+def _serialize_json(value: FindingTypeAggregation) -> dict:
     out: dict = {}
     if "finding_type" in value:
         out["findingType"] = value["finding_type"]

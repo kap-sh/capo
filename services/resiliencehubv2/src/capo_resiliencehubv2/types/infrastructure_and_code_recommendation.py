@@ -16,13 +16,13 @@ class InfrastructureAndCodeRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InfrastructureAndCodeRecommendation:
+def _deserialize_json(data: dict) -> InfrastructureAndCodeRecommendation:
     out: InfrastructureAndCodeRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("suggestedChanges") is not None:
         import capo_resiliencehubv2.types.suggested_changes_list
 
         out["suggested_changes"] = (
-            capo_resiliencehubv2.types.suggested_changes_list.deserialize_json(
+            capo_resiliencehubv2.types.suggested_changes_list._deserialize_json(
                 data["suggestedChanges"]
             )
         )

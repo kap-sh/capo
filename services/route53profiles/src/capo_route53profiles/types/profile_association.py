@@ -42,7 +42,7 @@ class ProfileAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileAssociation:
+def _deserialize_json(data: dict) -> ProfileAssociation:
     out: ProfileAssociation = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> ProfileAssociation:
     if data.get("Status") is not None:
         import capo_route53profiles.types.profile_status
 
-        out["status"] = capo_route53profiles.types.profile_status.deserialize_json(
+        out["status"] = capo_route53profiles.types.profile_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusMessage") is not None:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ProfileAssociation:
         import capo_route53profiles.types.rfc3339_timestamp
 
         out["creation_time"] = (
-            capo_route53profiles.types.rfc3339_timestamp.deserialize_json(
+            capo_route53profiles.types.rfc3339_timestamp._deserialize_json(
                 data["CreationTime"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> ProfileAssociation:
         import capo_route53profiles.types.rfc3339_timestamp
 
         out["modification_time"] = (
-            capo_route53profiles.types.rfc3339_timestamp.deserialize_json(
+            capo_route53profiles.types.rfc3339_timestamp._deserialize_json(
                 data["ModificationTime"]
             )
         )

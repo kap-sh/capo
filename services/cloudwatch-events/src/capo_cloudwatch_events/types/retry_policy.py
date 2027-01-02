@@ -21,7 +21,7 @@ class RetryPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetryPolicy) -> dict:
+def _serialize_aws_json_1_1(value: RetryPolicy) -> dict:
     out: dict = {}
     if "maximum_retry_attempts" in value:
         out["MaximumRetryAttempts"] = value["maximum_retry_attempts"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: RetryPolicy) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RetryPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> RetryPolicy:
     out: RetryPolicy = {}  # type: ignore[typeddict-item]
     if data.get("MaximumRetryAttempts") is not None:
         out["maximum_retry_attempts"] = data["MaximumRetryAttempts"]

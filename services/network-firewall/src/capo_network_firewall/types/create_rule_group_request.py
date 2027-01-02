@@ -62,14 +62,14 @@ class CreateRuleGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
     out: dict = {}
     out["RuleGroupName"] = value["rule_group_name"]
     if "rule_group" in value:
         import capo_network_firewall.types.rule_group
 
         out["RuleGroup"] = (
-            capo_network_firewall.types.rule_group.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group._serialize_aws_json_1_0(
                 value["rule_group"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
         import capo_network_firewall.types.firewall_rule_group
 
         out["FirewallRuleGroup"] = (
-            capo_network_firewall.types.firewall_rule_group.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group._serialize_aws_json_1_0(
                 value["firewall_rule_group"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
         import capo_network_firewall.types.ips_rule_group
 
         out["IpsRuleGroup"] = (
-            capo_network_firewall.types.ips_rule_group.serialize_aws_json_1_0(
+            capo_network_firewall.types.ips_rule_group._serialize_aws_json_1_0(
                 value["ips_rule_group"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
         out["Rules"] = value["rules"]
     import capo_network_firewall.types.rule_group_type
 
-    out["Type"] = capo_network_firewall.types.rule_group_type.serialize_aws_json_1_0(
+    out["Type"] = capo_network_firewall.types.rule_group_type._serialize_aws_json_1_0(
         value["type"]
     )
     if "description" in value:
@@ -102,7 +102,7 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "dry_run" in value:
@@ -111,7 +111,7 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
         import capo_network_firewall.types.source_metadata
 
         out["SourceMetadata"] = (
-            capo_network_firewall.types.source_metadata.serialize_aws_json_1_0(
+            capo_network_firewall.types.source_metadata._serialize_aws_json_1_0(
                 value["source_metadata"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
         import capo_network_firewall.types.summary_configuration
 
         out["SummaryConfiguration"] = (
-            capo_network_firewall.types.summary_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.summary_configuration._serialize_aws_json_1_0(
                 value["summary_configuration"]
             )
         )
@@ -137,34 +137,36 @@ def serialize_aws_json_1_0(value: CreateRuleGroupRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateRuleGroupRequest) -> dict:
+def _serialize_cbor(value: CreateRuleGroupRequest) -> dict:
     out: dict = {}
     out["RuleGroupName"] = value["rule_group_name"]
     if "rule_group" in value:
         import capo_network_firewall.types.rule_group
 
-        out["RuleGroup"] = capo_network_firewall.types.rule_group.serialize_cbor(
+        out["RuleGroup"] = capo_network_firewall.types.rule_group._serialize_cbor(
             value["rule_group"]
         )
     if "firewall_rule_group" in value:
         import capo_network_firewall.types.firewall_rule_group
 
         out["FirewallRuleGroup"] = (
-            capo_network_firewall.types.firewall_rule_group.serialize_cbor(
+            capo_network_firewall.types.firewall_rule_group._serialize_cbor(
                 value["firewall_rule_group"]
             )
         )
     if "ips_rule_group" in value:
         import capo_network_firewall.types.ips_rule_group
 
-        out["IpsRuleGroup"] = capo_network_firewall.types.ips_rule_group.serialize_cbor(
-            value["ips_rule_group"]
+        out["IpsRuleGroup"] = (
+            capo_network_firewall.types.ips_rule_group._serialize_cbor(
+                value["ips_rule_group"]
+            )
         )
     if "rules" in value:
         out["Rules"] = value["rules"]
     import capo_network_firewall.types.rule_group_type
 
-    out["Type"] = capo_network_firewall.types.rule_group_type.serialize_cbor(
+    out["Type"] = capo_network_firewall.types.rule_group_type._serialize_cbor(
         value["type"]
     )
     if "description" in value:
@@ -173,14 +175,16 @@ def serialize_cbor(value: CreateRuleGroupRequest) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]
     if "encryption_configuration" in value:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
+            capo_network_firewall.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
@@ -188,7 +192,7 @@ def serialize_cbor(value: CreateRuleGroupRequest) -> dict:
         import capo_network_firewall.types.source_metadata
 
         out["SourceMetadata"] = (
-            capo_network_firewall.types.source_metadata.serialize_cbor(
+            capo_network_firewall.types.source_metadata._serialize_cbor(
                 value["source_metadata"]
             )
         )
@@ -198,7 +202,7 @@ def serialize_cbor(value: CreateRuleGroupRequest) -> dict:
         import capo_network_firewall.types.summary_configuration
 
         out["SummaryConfiguration"] = (
-            capo_network_firewall.types.summary_configuration.serialize_cbor(
+            capo_network_firewall.types.summary_configuration._serialize_cbor(
                 value["summary_configuration"]
             )
         )

@@ -33,7 +33,7 @@ class DataIntegrationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataIntegrationAssociationSummary:
+def _deserialize_json(data: dict) -> DataIntegrationAssociationSummary:
     out: DataIntegrationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("DataIntegrationAssociationArn") is not None:
         out["data_integration_association_arn"] = data["DataIntegrationAssociationArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> DataIntegrationAssociationSummary:
         import capo_appintegrations.types.last_execution_status
 
         out["last_execution_status"] = (
-            capo_appintegrations.types.last_execution_status.deserialize_json(
+            capo_appintegrations.types.last_execution_status._deserialize_json(
                 data["LastExecutionStatus"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> DataIntegrationAssociationSummary:
         import capo_appintegrations.types.execution_configuration
 
         out["execution_configuration"] = (
-            capo_appintegrations.types.execution_configuration.deserialize_json(
+            capo_appintegrations.types.execution_configuration._deserialize_json(
                 data["ExecutionConfiguration"]
             )
         )

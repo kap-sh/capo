@@ -22,12 +22,12 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Endpoint:
+def _deserialize_aws_json_1_0(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_pcs.types.endpoint_type
 
-        out["type"] = capo_pcs.types.endpoint_type.deserialize_aws_json_1_0(
+        out["type"] = capo_pcs.types.endpoint_type._deserialize_aws_json_1_0(
             data["type"]
         )
     else:

@@ -22,7 +22,7 @@ class ConversationLevelSlotResolutionResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConversationLevelSlotResolutionResultItem:
+def _deserialize_json(data: dict) -> ConversationLevelSlotResolutionResultItem:
     out: ConversationLevelSlotResolutionResultItem = {}  # type: ignore[typeddict-item]
     if data.get("intentName") is not None:
         out["intent_name"] = data["intentName"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ConversationLevelSlotResolutionResultItem:
         import capo_lex_models_v2.types.test_result_match_status
 
         out["match_result"] = (
-            capo_lex_models_v2.types.test_result_match_status.deserialize_json(
+            capo_lex_models_v2.types.test_result_match_status._deserialize_json(
                 data["matchResult"]
             )
         )

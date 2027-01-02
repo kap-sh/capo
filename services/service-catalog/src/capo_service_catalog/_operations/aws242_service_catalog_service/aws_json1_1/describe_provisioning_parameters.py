@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.describe_provisioning_parameters_output.DescribeProvisioningParametersOutput:
-    out: capo_service_catalog.types.describe_provisioning_parameters_output.DescribeProvisioningParametersOutput = capo_service_catalog.types.describe_provisioning_parameters_output.deserialize_aws_json_1_1(
+    out: capo_service_catalog.types.describe_provisioning_parameters_output.DescribeProvisioningParametersOutput = capo_service_catalog.types.describe_provisioning_parameters_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -59,7 +59,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.describe_provisioning_parameters_output.DescribeProvisioningParametersOutput:
-    out: capo_service_catalog.types.describe_provisioning_parameters_output.DescribeProvisioningParametersOutput = capo_service_catalog.types.describe_provisioning_parameters_output.deserialize_aws_json_1_1(
+    out: capo_service_catalog.types.describe_provisioning_parameters_output.DescribeProvisioningParametersOutput = capo_service_catalog.types.describe_provisioning_parameters_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -112,7 +112,7 @@ def build_request(
         "AWS242ServiceCatalogService.DescribeProvisioningParameters"
     )
     body: bytes | None = json.dumps(
-        capo_service_catalog.types.describe_provisioning_parameters_input.serialize_aws_json_1_1(
+        capo_service_catalog.types.describe_provisioning_parameters_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

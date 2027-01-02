@@ -11,7 +11,7 @@ OpsItemRelatedItemSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OpsItemRelatedItemSummaries:
+def _deserialize_aws_json_1_1(data: list) -> OpsItemRelatedItemSummaries:
     import capo_ssm.types.ops_item_related_item_summary
 
     out: OpsItemRelatedItemSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> OpsItemRelatedItemSummaries:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.ops_item_related_item_summary.deserialize_aws_json_1_1(item)
+            capo_ssm.types.ops_item_related_item_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -24,7 +24,7 @@ class StripePrivyTokenResponseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StripePrivyTokenResponseOutput:
+def _deserialize_json(data: dict) -> StripePrivyTokenResponseOutput:
     out: StripePrivyTokenResponseOutput = {}  # type: ignore[typeddict-item]
     if data.get("authorizationSignature") is not None:
         out["authorization_signature"] = data["authorizationSignature"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> StripePrivyTokenResponseOutput:
     return out
 
 
-def redact_sensitive(value: StripePrivyTokenResponseOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StripePrivyTokenResponseOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorization_signature" in value:
         out["authorization_signature"] = "*** Sensitive Data Redacted ***"

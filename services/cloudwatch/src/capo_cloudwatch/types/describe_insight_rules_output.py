@@ -19,7 +19,7 @@ class DescribeInsightRulesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeInsightRulesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeInsightRulesOutput:
     out: DescribeInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInsightRulesOutput:
         import capo_cloudwatch.types.insight_rules
 
         out["insight_rules"] = (
-            capo_cloudwatch.types.insight_rules.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.insight_rules._deserialize_aws_json_1_0(
                 data["InsightRules"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeInsightRulesOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeInsightRulesOutput:
+def _deserialize_query(el: Element) -> DescribeInsightRulesOutput:
     out: DescribeInsightRulesOutput = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("NextToken")
     if child_next_token is not None:
@@ -44,21 +44,21 @@ def deserialize_query(el: Element) -> DescribeInsightRulesOutput:
     if child_insight_rules is not None:
         import capo_cloudwatch.types.insight_rules
 
-        out["insight_rules"] = capo_cloudwatch.types.insight_rules.deserialize_query(
+        out["insight_rules"] = capo_cloudwatch.types.insight_rules._deserialize_query(
             child_insight_rules
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeInsightRulesOutput:
+def _deserialize_cbor(data: dict) -> DescribeInsightRulesOutput:
     out: DescribeInsightRulesOutput = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("InsightRules") is not None:
         import capo_cloudwatch.types.insight_rules
 
-        out["insight_rules"] = capo_cloudwatch.types.insight_rules.deserialize_cbor(
+        out["insight_rules"] = capo_cloudwatch.types.insight_rules._deserialize_cbor(
             data["InsightRules"]
         )
     return out

@@ -11,12 +11,12 @@ EffectiveDeploymentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EffectiveDeploymentsList:
+def _deserialize_json(data: list) -> EffectiveDeploymentsList:
     import capo_greengrassv2.types.effective_deployment
 
     out: EffectiveDeploymentsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrassv2.types.effective_deployment.deserialize_json(item))
+        out.append(capo_greengrassv2.types.effective_deployment._deserialize_json(item))
     return out

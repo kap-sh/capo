@@ -27,20 +27,22 @@ class SearchCustomerAccountsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SearchCustomerAccountsRequest) -> dict:
+def _serialize_aws_json_1_0(value: SearchCustomerAccountsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "filter" in value:
         import capo_partnercentral_selling.types.filter
 
-        out["Filter"] = capo_partnercentral_selling.types.filter.serialize_aws_json_1_0(
-            value["filter"]
+        out["Filter"] = (
+            capo_partnercentral_selling.types.filter._serialize_aws_json_1_0(
+                value["filter"]
+            )
         )
     if "sort" in value:
         import capo_partnercentral_selling.types.customer_account_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.customer_account_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_account_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )

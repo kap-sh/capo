@@ -19,23 +19,23 @@ class FilterRule(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: FilterRule, parent: Element, tag: str) -> None:
+def _serialize_xml(value: FilterRule, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "name" in value:
         import capo_s3.types.filter_rule_name
 
-        capo_s3.types.filter_rule_name.serialize_xml(value["name"], el, "Name")
+        capo_s3.types.filter_rule_name._serialize_xml(value["name"], el, "Name")
     if "value" in value:
         SubElement(el, "Value").text = str(value["value"])
 
 
-def deserialize_xml(el: Element) -> FilterRule:
+def _deserialize_xml(el: Element) -> FilterRule:
     out: FilterRule = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
         import capo_s3.types.filter_rule_name
 
-        out["name"] = capo_s3.types.filter_rule_name.deserialize_xml(child_name)
+        out["name"] = capo_s3.types.filter_rule_name._deserialize_xml(child_name)
     child_value = el.find("Value")
     if child_value is not None:
         out["value"] = str(child_value.text or "")

@@ -22,7 +22,7 @@ class FlowTraceNodeInputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FlowTraceNodeInputSource:
+def _deserialize_json(data: dict) -> FlowTraceNodeInputSource:
     out: FlowTraceNodeInputSource = {}  # type: ignore[typeddict-item]
     if data.get("nodeName") is not None:
         out["node_name"] = data["nodeName"]

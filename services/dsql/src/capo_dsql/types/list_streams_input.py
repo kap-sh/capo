@@ -20,6 +20,6 @@ class ListStreamsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamsInput) -> dict:
+def _serialize_json(value: ListStreamsInput) -> dict:
     out: dict = {}
     return out

@@ -19,7 +19,7 @@ class DisassociateCurationPolicyRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DisassociateCurationPolicyRequest) -> dict:
+def _serialize_cbor(value: DisassociateCurationPolicyRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     out["curationPolicyId"] = value["curation_policy_id"]

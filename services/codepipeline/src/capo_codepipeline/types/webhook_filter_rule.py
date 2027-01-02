@@ -17,7 +17,7 @@ class WebhookFilterRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebhookFilterRule) -> dict:
+def _serialize_aws_json_1_1(value: WebhookFilterRule) -> dict:
     out: dict = {}
     out["jsonPath"] = value["json_path"]
     if "match_equals" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: WebhookFilterRule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WebhookFilterRule:
+def _deserialize_aws_json_1_1(data: dict) -> WebhookFilterRule:
     out: WebhookFilterRule = {}  # type: ignore[typeddict-item]
     if data.get("jsonPath") is not None:
         out["json_path"] = data["jsonPath"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebhookFilterRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookFilterRule) -> dict:
+def _serialize_cbor(value: WebhookFilterRule) -> dict:
     out: dict = {}
     out["jsonPath"] = value["json_path"]
     if "match_equals" in value:
@@ -45,7 +45,7 @@ def serialize_cbor(value: WebhookFilterRule) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> WebhookFilterRule:
+def _deserialize_cbor(data: dict) -> WebhookFilterRule:
     out: WebhookFilterRule = {}  # type: ignore[typeddict-item]
     if data.get("jsonPath") is not None:
         out["json_path"] = data["jsonPath"]

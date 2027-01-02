@@ -21,7 +21,7 @@ class CertificateSubjectType(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CertificateSubjectType) -> dict:
+def _serialize_aws_json_1_0(value: CertificateSubjectType) -> dict:
     out: dict = {}
     out["CommonName"] = value["common_name"]
     if "organization_unit" in value:

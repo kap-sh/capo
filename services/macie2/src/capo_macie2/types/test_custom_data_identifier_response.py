@@ -14,7 +14,7 @@ class TestCustomDataIdentifierResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestCustomDataIdentifierResponse:
+def _deserialize_json(data: dict) -> TestCustomDataIdentifierResponse:
     out: TestCustomDataIdentifierResponse = {}  # type: ignore[typeddict-item]
     if data.get("matchCount") is not None:
         out["match_count"] = data["matchCount"]

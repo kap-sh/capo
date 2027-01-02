@@ -20,6 +20,6 @@ class DeleteKxUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteKxUserRequest) -> dict:
+def _serialize_json(value: DeleteKxUserRequest) -> dict:
     out: dict = {}
     return out

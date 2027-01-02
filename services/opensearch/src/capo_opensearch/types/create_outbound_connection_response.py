@@ -41,13 +41,13 @@ class CreateOutboundConnectionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateOutboundConnectionResponse:
+def _deserialize_json(data: dict) -> CreateOutboundConnectionResponse:
     out: CreateOutboundConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("LocalDomainInfo") is not None:
         import capo_opensearch.types.domain_information_container
 
         out["local_domain_info"] = (
-            capo_opensearch.types.domain_information_container.deserialize_json(
+            capo_opensearch.types.domain_information_container._deserialize_json(
                 data["LocalDomainInfo"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> CreateOutboundConnectionResponse:
         import capo_opensearch.types.domain_information_container
 
         out["remote_domain_info"] = (
-            capo_opensearch.types.domain_information_container.deserialize_json(
+            capo_opensearch.types.domain_information_container._deserialize_json(
                 data["RemoteDomainInfo"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CreateOutboundConnectionResponse:
         import capo_opensearch.types.outbound_connection_status
 
         out["connection_status"] = (
-            capo_opensearch.types.outbound_connection_status.deserialize_json(
+            capo_opensearch.types.outbound_connection_status._deserialize_json(
                 data["ConnectionStatus"]
             )
         )
@@ -74,14 +74,16 @@ def deserialize_json(data: dict) -> CreateOutboundConnectionResponse:
     if data.get("ConnectionMode") is not None:
         import capo_opensearch.types.connection_mode
 
-        out["connection_mode"] = capo_opensearch.types.connection_mode.deserialize_json(
-            data["ConnectionMode"]
+        out["connection_mode"] = (
+            capo_opensearch.types.connection_mode._deserialize_json(
+                data["ConnectionMode"]
+            )
         )
     if data.get("ConnectionProperties") is not None:
         import capo_opensearch.types.connection_properties
 
         out["connection_properties"] = (
-            capo_opensearch.types.connection_properties.deserialize_json(
+            capo_opensearch.types.connection_properties._deserialize_json(
                 data["ConnectionProperties"]
             )
         )

@@ -59,7 +59,7 @@ class ListOpportunitiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.opportunity_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.opportunity_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.last_modified_date
 
         out["LastModifiedDate"] = (
-            capo_partnercentral_selling.types.last_modified_date.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.last_modified_date._serialize_aws_json_1_0(
                 value["last_modified_date"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.filter_identifier
 
         out["Identifier"] = (
-            capo_partnercentral_selling.types.filter_identifier.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_identifier._serialize_aws_json_1_0(
                 value["identifier"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.filter_life_cycle_stage
 
         out["LifeCycleStage"] = (
-            capo_partnercentral_selling.types.filter_life_cycle_stage.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_life_cycle_stage._serialize_aws_json_1_0(
                 value["life_cycle_stage"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.filter_life_cycle_review_status
 
         out["LifeCycleReviewStatus"] = (
-            capo_partnercentral_selling.types.filter_life_cycle_review_status.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.filter_life_cycle_review_status._serialize_aws_json_1_0(
                 value["life_cycle_review_status"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.string_list
 
         out["CustomerCompanyName"] = (
-            capo_partnercentral_selling.types.string_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.string_list._serialize_aws_json_1_0(
                 value["customer_company_name"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.created_date_filter
 
         out["CreatedDate"] = (
-            capo_partnercentral_selling.types.created_date_filter.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.created_date_filter._serialize_aws_json_1_0(
                 value["created_date"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_aws_json_1_0(value: ListOpportunitiesRequest) -> dict:
         import capo_partnercentral_selling.types.target_close_date_filter
 
         out["TargetCloseDate"] = (
-            capo_partnercentral_selling.types.target_close_date_filter.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.target_close_date_filter._serialize_aws_json_1_0(
                 value["target_close_date"]
             )
         )

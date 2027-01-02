@@ -22,12 +22,12 @@ class RegisterUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterUserResponse:
+def _deserialize_json(data: dict) -> RegisterUserResponse:
     out: RegisterUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("User") is not None:
         import capo_quicksight.types.user
 
-        out["user"] = capo_quicksight.types.user.deserialize_json(data["User"])
+        out["user"] = capo_quicksight.types.user._deserialize_json(data["User"])
     if data.get("UserInvitationUrl") is not None:
         out["user_invitation_url"] = data["UserInvitationUrl"]
     if data.get("RequestId") is not None:

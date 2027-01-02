@@ -8,6 +8,6 @@ class GetTaxInheritanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTaxInheritanceRequest) -> dict:
+def _serialize_json(value: GetTaxInheritanceRequest) -> dict:
     out: dict = {}
     return out

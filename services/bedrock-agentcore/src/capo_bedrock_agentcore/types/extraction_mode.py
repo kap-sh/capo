@@ -6,5 +6,5 @@ ExtractionMode: TypeAlias = Literal["SKIP",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionMode) -> str:
+def _serialize_json(value: ExtractionMode) -> str:
     return value

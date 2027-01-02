@@ -54,7 +54,7 @@ class ViewDefinitionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
+def _serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
     out: dict = {}
     if "is_protected" in value:
         out["IsProtected"] = value["is_protected"]
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
         import capo_glue.types.view_representation_input_list
 
         out["Representations"] = (
-            capo_glue.types.view_representation_input_list.serialize_aws_json_1_1(
+            capo_glue.types.view_representation_input_list._serialize_aws_json_1_1(
                 value["representations"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
         import capo_glue.types.last_refresh_type
 
         out["LastRefreshType"] = (
-            capo_glue.types.last_refresh_type.serialize_aws_json_1_1(
+            capo_glue.types.last_refresh_type._serialize_aws_json_1_1(
                 value["last_refresh_type"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
         import capo_glue.types.view_sub_objects_list
 
         out["SubObjects"] = (
-            capo_glue.types.view_sub_objects_list.serialize_aws_json_1_1(
+            capo_glue.types.view_sub_objects_list._serialize_aws_json_1_1(
                 value["sub_objects"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
         import capo_glue.types.view_sub_object_version_ids_list
 
         out["SubObjectVersionIds"] = (
-            capo_glue.types.view_sub_object_version_ids_list.serialize_aws_json_1_1(
+            capo_glue.types.view_sub_object_version_ids_list._serialize_aws_json_1_1(
                 value["sub_object_version_ids"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
         import capo_glue.types.sub_objects_statistics_list
 
         out["SubObjectsStatistics"] = (
-            capo_glue.types.sub_objects_statistics_list.serialize_aws_json_1_1(
+            capo_glue.types.sub_objects_statistics_list._serialize_aws_json_1_1(
                 value["sub_objects_statistics"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: ViewDefinitionInput) -> dict:
         import capo_glue.types.spark_pipeline_info_map
 
         out["SparkPipelineInfo"] = (
-            capo_glue.types.spark_pipeline_info_map.serialize_aws_json_1_1(
+            capo_glue.types.spark_pipeline_info_map._serialize_aws_json_1_1(
                 value["spark_pipeline_info"]
             )
         )

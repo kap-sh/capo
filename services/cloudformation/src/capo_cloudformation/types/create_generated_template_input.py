@@ -29,14 +29,14 @@ class CreateGeneratedTemplateInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateGeneratedTemplateInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "resources" in value:
         import capo_cloudformation.types.resource_definitions
 
-        capo_cloudformation.types.resource_definitions.serialize_query(
+        capo_cloudformation.types.resource_definitions._serialize_query(
             value["resources"], pairs, f"{key_prefix}Resources"
         )
     if "generated_template_name" in value:
@@ -51,6 +51,6 @@ def serialize_query(
     if "template_configuration" in value:
         import capo_cloudformation.types.template_configuration
 
-        capo_cloudformation.types.template_configuration.serialize_query(
+        capo_cloudformation.types.template_configuration._serialize_query(
             value["template_configuration"], pairs, f"{key_prefix}TemplateConfiguration"
         )

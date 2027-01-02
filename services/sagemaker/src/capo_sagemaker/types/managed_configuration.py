@@ -16,26 +16,26 @@ class ManagedConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ManagedConfiguration) -> dict:
     out: dict = {}
     if "managed_storage_type" in value:
         import capo_sagemaker.types.managed_storage_type
 
         out["ManagedStorageType"] = (
-            capo_sagemaker.types.managed_storage_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.managed_storage_type._serialize_aws_json_1_1(
                 value["managed_storage_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedConfiguration:
     out: ManagedConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManagedStorageType") is not None:
         import capo_sagemaker.types.managed_storage_type
 
         out["managed_storage_type"] = (
-            capo_sagemaker.types.managed_storage_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.managed_storage_type._deserialize_aws_json_1_1(
                 data["ManagedStorageType"]
             )
         )

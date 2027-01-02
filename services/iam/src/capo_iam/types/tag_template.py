@@ -19,7 +19,7 @@ class TagTemplate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagTemplate:
+def _deserialize_query(el: Element) -> TagTemplate:
     out: TagTemplate = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

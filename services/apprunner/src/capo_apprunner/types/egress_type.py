@@ -9,9 +9,9 @@ EgressType: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EgressType) -> str:
+def _serialize_aws_json_1_0(value: EgressType) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> EgressType:
+def _deserialize_aws_json_1_0(data: str) -> EgressType:
     return cast(EgressType, data)

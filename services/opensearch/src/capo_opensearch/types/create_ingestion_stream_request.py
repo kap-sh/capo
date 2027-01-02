@@ -35,7 +35,7 @@ class CreateIngestionStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIngestionStreamRequest) -> dict:
+def _serialize_json(value: CreateIngestionStreamRequest) -> dict:
     out: dict = {}
     out["IngestionStreamName"] = value["ingestion_stream_name"]
     out["IndexName"] = value["index_name"]
@@ -43,14 +43,14 @@ def serialize_json(value: CreateIngestionStreamRequest) -> dict:
         out["FailureIndexName"] = value["failure_index_name"]
     import capo_opensearch.types.ingestion_stream_source
 
-    out["Source"] = capo_opensearch.types.ingestion_stream_source.serialize_json(
+    out["Source"] = capo_opensearch.types.ingestion_stream_source._serialize_json(
         value["source"]
     )
     out["RoleArn"] = value["role_arn"]
     if "tag_list" in value:
         import capo_opensearch.types.tag_list
 
-        out["TagList"] = capo_opensearch.types.tag_list.serialize_json(
+        out["TagList"] = capo_opensearch.types.tag_list._serialize_json(
             value["tag_list"]
         )
     return out

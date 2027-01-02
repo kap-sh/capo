@@ -11,19 +11,19 @@ ArchitectureType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ArchitectureType) -> str:
+def _to_query_text(value: ArchitectureType) -> str:
     return value
 
 
-def from_query_text(text: str) -> ArchitectureType:
+def _from_query_text(text: str) -> ArchitectureType:
     return cast(ArchitectureType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: ArchitectureType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> ArchitectureType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ArchitectureType:
+    return _from_query_text(el.text or "")

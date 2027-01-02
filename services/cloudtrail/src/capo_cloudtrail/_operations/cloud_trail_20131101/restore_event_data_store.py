@@ -45,55 +45,55 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CloudTrailAccessNotEnabledException":
-            raise capo_cloudtrail.errors.cloud_trail_access_not_enabled_exception.CloudTrailAccessNotEnabledException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.cloud_trail_access_not_enabled_exception.CloudTrailAccessNotEnabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EventDataStoreARNInvalidException":
-            raise capo_cloudtrail.errors.event_data_store_arn_invalid_exception.EventDataStoreARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_arn_invalid_exception.EventDataStoreARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EventDataStoreMaxLimitExceededException":
-            raise capo_cloudtrail.errors.event_data_store_max_limit_exceeded_exception.EventDataStoreMaxLimitExceededException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_max_limit_exceeded_exception.EventDataStoreMaxLimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EventDataStoreNotFoundException":
-            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.event_data_store_not_found_exception.EventDataStoreNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InsufficientDependencyServiceAccessPermissionException":
-            raise capo_cloudtrail.errors.insufficient_dependency_service_access_permission_exception.InsufficientDependencyServiceAccessPermissionException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.insufficient_dependency_service_access_permission_exception.InsufficientDependencyServiceAccessPermissionException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidEventDataStoreStatusException":
-            raise capo_cloudtrail.errors.invalid_event_data_store_status_exception.InvalidEventDataStoreStatusException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_event_data_store_status_exception.InvalidEventDataStoreStatusException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoManagementAccountSLRExistsException":
-            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotOrganizationMasterAccountException":
-            raise capo_cloudtrail.errors.not_organization_master_account_exception.NotOrganizationMasterAccountException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.not_organization_master_account_exception.NotOrganizationMasterAccountException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationNotInAllFeaturesModeException":
-            raise capo_cloudtrail.errors.organization_not_in_all_features_mode_exception.OrganizationNotInAllFeaturesModeException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.organization_not_in_all_features_mode_exception.OrganizationNotInAllFeaturesModeException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationsNotInUseException":
-            raise capo_cloudtrail.errors.organizations_not_in_use_exception.OrganizationsNotInUseException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.organizations_not_in_use_exception.OrganizationsNotInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -103,7 +103,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.restore_event_data_store_response.RestoreEventDataStoreResponse:
-    out: capo_cloudtrail.types.restore_event_data_store_response.RestoreEventDataStoreResponse = capo_cloudtrail.types.restore_event_data_store_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.restore_event_data_store_response.RestoreEventDataStoreResponse = capo_cloudtrail.types.restore_event_data_store_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -112,7 +112,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.restore_event_data_store_response.RestoreEventDataStoreResponse:
-    out: capo_cloudtrail.types.restore_event_data_store_response.RestoreEventDataStoreResponse = capo_cloudtrail.types.restore_event_data_store_response.deserialize_aws_json_1_1(
+    out: capo_cloudtrail.types.restore_event_data_store_response.RestoreEventDataStoreResponse = capo_cloudtrail.types.restore_event_data_store_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -163,7 +163,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.RestoreEventDataStore"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.restore_event_data_store_request.serialize_aws_json_1_1(
+        capo_cloudtrail.types.restore_event_data_store_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

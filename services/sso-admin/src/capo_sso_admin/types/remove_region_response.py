@@ -14,12 +14,12 @@ class RemoveRegionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemoveRegionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RemoveRegionResponse:
     out: RemoveRegionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sso_admin.types.region_status
 
-        out["status"] = capo_sso_admin.types.region_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sso_admin.types.region_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

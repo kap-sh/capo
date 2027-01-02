@@ -9,9 +9,9 @@ AssetBundleExportJobFolderPropertyToOverride: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleExportJobFolderPropertyToOverride) -> str:
+def _serialize_json(value: AssetBundleExportJobFolderPropertyToOverride) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AssetBundleExportJobFolderPropertyToOverride:
+def _deserialize_json(data: str) -> AssetBundleExportJobFolderPropertyToOverride:
     return cast(AssetBundleExportJobFolderPropertyToOverride, data)

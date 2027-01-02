@@ -41,7 +41,7 @@ class GetObjectAttributesOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetObjectAttributesOutput:
+def _deserialize_xml(el: Element) -> GetObjectAttributesOutput:
     out: GetObjectAttributesOutput = {}  # type: ignore[typeddict-item]
     child_e_tag = el.find("ETag")
     if child_e_tag is not None:
@@ -50,19 +50,21 @@ def deserialize_xml(el: Element) -> GetObjectAttributesOutput:
     if child_checksum is not None:
         import capo_s3.types.checksum
 
-        out["checksum"] = capo_s3.types.checksum.deserialize_xml(child_checksum)
+        out["checksum"] = capo_s3.types.checksum._deserialize_xml(child_checksum)
     child_object_parts = el.find("ObjectParts")
     if child_object_parts is not None:
         import capo_s3.types.get_object_attributes_parts
 
-        out["object_parts"] = capo_s3.types.get_object_attributes_parts.deserialize_xml(
-            child_object_parts
+        out["object_parts"] = (
+            capo_s3.types.get_object_attributes_parts._deserialize_xml(
+                child_object_parts
+            )
         )
     child_storage_class = el.find("StorageClass")
     if child_storage_class is not None:
         import capo_s3.types.storage_class
 
-        out["storage_class"] = capo_s3.types.storage_class.deserialize_xml(
+        out["storage_class"] = capo_s3.types.storage_class._deserialize_xml(
             child_storage_class
         )
     child_object_size = el.find("ObjectSize")

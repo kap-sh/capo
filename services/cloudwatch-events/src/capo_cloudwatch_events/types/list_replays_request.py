@@ -26,15 +26,17 @@ class ListReplaysRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListReplaysRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListReplaysRequest) -> dict:
     out: dict = {}
     if "name_prefix" in value:
         out["NamePrefix"] = value["name_prefix"]
     if "state" in value:
         import capo_cloudwatch_events.types.replay_state
 
-        out["State"] = capo_cloudwatch_events.types.replay_state.serialize_aws_json_1_1(
-            value["state"]
+        out["State"] = (
+            capo_cloudwatch_events.types.replay_state._serialize_aws_json_1_1(
+                value["state"]
+            )
         )
     if "event_source_arn" in value:
         out["EventSourceArn"] = value["event_source_arn"]

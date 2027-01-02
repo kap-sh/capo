@@ -27,18 +27,20 @@ class StartAnalysisLogExportInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAnalysisLogExportInput) -> dict:
+def _serialize_json(value: StartAnalysisLogExportInput) -> dict:
     out: dict = {}
     out["analysisId"] = value["analysis_id"]
     import capo_cleanrooms.types.log_export_analysis_type
 
-    out["analysisType"] = capo_cleanrooms.types.log_export_analysis_type.serialize_json(
-        value["analysis_type"]
+    out["analysisType"] = (
+        capo_cleanrooms.types.log_export_analysis_type._serialize_json(
+            value["analysis_type"]
+        )
     )
     import capo_cleanrooms.types.analysis_log_export_result_configuration
 
     out["resultConfiguration"] = (
-        capo_cleanrooms.types.analysis_log_export_result_configuration.serialize_json(
+        capo_cleanrooms.types.analysis_log_export_result_configuration._serialize_json(
             value["result_configuration"]
         )
     )

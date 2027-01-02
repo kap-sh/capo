@@ -14,12 +14,12 @@ class TagResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagResourceResult:
+def _deserialize_json(data: dict) -> TagResourceResult:
     out: TagResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_codestar_notifications.types.tags
 
-        out["tags"] = capo_codestar_notifications.types.tags.deserialize_json(
+        out["tags"] = capo_codestar_notifications.types.tags._deserialize_json(
             data["Tags"]
         )
     return out

@@ -23,7 +23,7 @@ class EnableFastSnapshotRestoreStateErrorItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreStateErrorItem:
+def _deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreStateErrorItem:
     out: EnableFastSnapshotRestoreStateErrorItem = {}  # type: ignore[typeddict-item]
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> EnableFastSnapshotRestoreStateErrorIte
         import capo_ec2.types.enable_fast_snapshot_restore_state_error
 
         out["error"] = (
-            capo_ec2.types.enable_fast_snapshot_restore_state_error.deserialize_ec2_query(
+            capo_ec2.types.enable_fast_snapshot_restore_state_error._deserialize_ec2_query(
                 child_error
             )
         )

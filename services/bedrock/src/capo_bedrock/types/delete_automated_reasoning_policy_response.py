@@ -8,6 +8,6 @@ class DeleteAutomatedReasoningPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAutomatedReasoningPolicyResponse:
+def _deserialize_json(data: dict) -> DeleteAutomatedReasoningPolicyResponse:
     out: DeleteAutomatedReasoningPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

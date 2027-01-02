@@ -64,7 +64,7 @@ class ModifyReplicationInstanceMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyReplicationInstanceMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyReplicationInstanceMessage) -> dict:
     out: dict = {}
     out["ReplicationInstanceArn"] = value["replication_instance_arn"]
     if "allocated_storage" in value:
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: ModifyReplicationInstanceMessage) -> dict:
         import capo_database_migration_service.types.vpc_security_group_id_list
 
         out["VpcSecurityGroupIds"] = (
-            capo_database_migration_service.types.vpc_security_group_id_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.vpc_security_group_id_list._serialize_aws_json_1_1(
                 value["vpc_security_group_ids"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_aws_json_1_1(value: ModifyReplicationInstanceMessage) -> dict:
         import capo_database_migration_service.types.kerberos_authentication_settings
 
         out["KerberosAuthenticationSettings"] = (
-            capo_database_migration_service.types.kerberos_authentication_settings.serialize_aws_json_1_1(
+            capo_database_migration_service.types.kerberos_authentication_settings._serialize_aws_json_1_1(
                 value["kerberos_authentication_settings"]
             )
         )

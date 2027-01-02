@@ -17,19 +17,21 @@ class UnmappedAttribute(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UnmappedAttribute:
+def _deserialize_aws_json_1_1(data: dict) -> UnmappedAttribute:
     out: UnmappedAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_comprehendmedical.types.entity_type
 
-        out["type"] = capo_comprehendmedical.types.entity_type.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_comprehendmedical.types.entity_type._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     if data.get("Attribute") is not None:
         import capo_comprehendmedical.types.attribute
 
         out["attribute"] = (
-            capo_comprehendmedical.types.attribute.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.attribute._deserialize_aws_json_1_1(
                 data["Attribute"]
             )
         )
@@ -37,18 +39,18 @@ def deserialize_aws_json_1_1(data: dict) -> UnmappedAttribute:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UnmappedAttribute:
+def _deserialize_cbor(data: dict) -> UnmappedAttribute:
     out: UnmappedAttribute = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_comprehendmedical.types.entity_type
 
-        out["type"] = capo_comprehendmedical.types.entity_type.deserialize_cbor(
+        out["type"] = capo_comprehendmedical.types.entity_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Attribute") is not None:
         import capo_comprehendmedical.types.attribute
 
-        out["attribute"] = capo_comprehendmedical.types.attribute.deserialize_cbor(
+        out["attribute"] = capo_comprehendmedical.types.attribute._deserialize_cbor(
             data["Attribute"]
         )
     return out

@@ -17,27 +17,27 @@ class Sort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sort) -> dict:
+def _serialize_json(value: Sort) -> dict:
     out: dict = {}
     import capo_medical_imaging.types.sort_order
 
-    out["sortOrder"] = capo_medical_imaging.types.sort_order.serialize_json(
+    out["sortOrder"] = capo_medical_imaging.types.sort_order._serialize_json(
         value["sort_order"]
     )
     import capo_medical_imaging.types.sort_field
 
-    out["sortField"] = capo_medical_imaging.types.sort_field.serialize_json(
+    out["sortField"] = capo_medical_imaging.types.sort_field._serialize_json(
         value["sort_field"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> Sort:
+def _deserialize_json(data: dict) -> Sort:
     out: Sort = {}  # type: ignore[typeddict-item]
     if data.get("sortOrder") is not None:
         import capo_medical_imaging.types.sort_order
 
-        out["sort_order"] = capo_medical_imaging.types.sort_order.deserialize_json(
+        out["sort_order"] = capo_medical_imaging.types.sort_order._deserialize_json(
             data["sortOrder"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> Sort:
     if data.get("sortField") is not None:
         import capo_medical_imaging.types.sort_field
 
-        out["sort_field"] = capo_medical_imaging.types.sort_field.deserialize_json(
+        out["sort_field"] = capo_medical_imaging.types.sort_field._deserialize_json(
             data["sortField"]
         )
     else:

@@ -21,6 +21,6 @@ class ListBackupAccessPointsByRecoveryPointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackupAccessPointsByRecoveryPointRequest) -> dict:
+def _serialize_json(value: ListBackupAccessPointsByRecoveryPointRequest) -> dict:
     out: dict = {}
     return out

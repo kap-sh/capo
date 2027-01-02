@@ -31,30 +31,34 @@ class CreateScanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateScanRequest) -> dict:
+def _serialize_json(value: CreateScanRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_codeguru_security.types.resource_id
 
-    out["resourceId"] = capo_codeguru_security.types.resource_id.serialize_json(
+    out["resourceId"] = capo_codeguru_security.types.resource_id._serialize_json(
         value["resource_id"]
     )
     out["scanName"] = value["scan_name"]
     if "scan_type" in value:
         import capo_codeguru_security.types.scan_type
 
-        out["scanType"] = capo_codeguru_security.types.scan_type.serialize_json(
+        out["scanType"] = capo_codeguru_security.types.scan_type._serialize_json(
             value["scan_type"]
         )
     if "analysis_type" in value:
         import capo_codeguru_security.types.analysis_type
 
-        out["analysisType"] = capo_codeguru_security.types.analysis_type.serialize_json(
-            value["analysis_type"]
+        out["analysisType"] = (
+            capo_codeguru_security.types.analysis_type._serialize_json(
+                value["analysis_type"]
+            )
         )
     if "tags" in value:
         import capo_codeguru_security.types.tag_map
 
-        out["tags"] = capo_codeguru_security.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_codeguru_security.types.tag_map._serialize_json(
+            value["tags"]
+        )
     return out

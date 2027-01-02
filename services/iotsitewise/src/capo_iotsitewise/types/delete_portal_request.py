@@ -17,6 +17,6 @@ class DeletePortalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePortalRequest) -> dict:
+def _serialize_json(value: DeletePortalRequest) -> dict:
     out: dict = {}
     return out

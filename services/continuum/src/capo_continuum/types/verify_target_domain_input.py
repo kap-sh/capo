@@ -14,7 +14,7 @@ class VerifyTargetDomainInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyTargetDomainInput) -> dict:
+def _serialize_json(value: VerifyTargetDomainInput) -> dict:
     out: dict = {}
     out["targetDomainId"] = value["target_domain_id"]
     return out

@@ -21,7 +21,7 @@ class ConfigParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigParameter) -> dict:
+def _serialize_aws_json_1_1(value: ConfigParameter) -> dict:
     out: dict = {}
     if "parameter_key" in value:
         out["parameterKey"] = value["parameter_key"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: ConfigParameter) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfigParameter:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigParameter:
     out: ConfigParameter = {}  # type: ignore[typeddict-item]
     if data.get("parameterKey") is not None:
         out["parameter_key"] = data["parameterKey"]

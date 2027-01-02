@@ -24,13 +24,15 @@ class CreateParticipantConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateParticipantConnectionRequest) -> dict:
+def _serialize_json(value: CreateParticipantConnectionRequest) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_connectparticipant.types.connection_type_list
 
-        out["Type"] = capo_connectparticipant.types.connection_type_list.serialize_json(
-            value["type"]
+        out["Type"] = (
+            capo_connectparticipant.types.connection_type_list._serialize_json(
+                value["type"]
+            )
         )
     if "connect_participant" in value:
         out["ConnectParticipant"] = value["connect_participant"]

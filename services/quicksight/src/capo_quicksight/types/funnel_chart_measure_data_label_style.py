@@ -12,9 +12,9 @@ FunnelChartMeasureDataLabelStyle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunnelChartMeasureDataLabelStyle) -> str:
+def _serialize_json(value: FunnelChartMeasureDataLabelStyle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FunnelChartMeasureDataLabelStyle:
+def _deserialize_json(data: str) -> FunnelChartMeasureDataLabelStyle:
     return cast(FunnelChartMeasureDataLabelStyle, data)

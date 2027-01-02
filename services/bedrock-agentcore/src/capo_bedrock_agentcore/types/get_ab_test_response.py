@@ -74,7 +74,7 @@ class GetABTestResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetABTestResponse:
+def _deserialize_json(data: dict) -> GetABTestResponse:
     out: GetABTestResponse = {}  # type: ignore[typeddict-item]
     if data.get("abTestId") is not None:
         out["ab_test_id"] = data["abTestId"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
     if data.get("status") is not None:
         import capo_bedrock_agentcore.types.ab_test_status
 
-        out["status"] = capo_bedrock_agentcore.types.ab_test_status.deserialize_json(
+        out["status"] = capo_bedrock_agentcore.types.ab_test_status._deserialize_json(
             data["status"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types.ab_test_execution_status
 
         out["execution_status"] = (
-            capo_bedrock_agentcore.types.ab_test_execution_status.deserialize_json(
+            capo_bedrock_agentcore.types.ab_test_execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
     if data.get("variants") is not None:
         import capo_bedrock_agentcore.types.variant_list
 
-        out["variants"] = capo_bedrock_agentcore.types.variant_list.deserialize_json(
+        out["variants"] = capo_bedrock_agentcore.types.variant_list._deserialize_json(
             data["variants"]
         )
     else:
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types.gateway_filter
 
         out["gateway_filter"] = (
-            capo_bedrock_agentcore.types.gateway_filter.deserialize_json(
+            capo_bedrock_agentcore.types.gateway_filter._deserialize_json(
                 data["gatewayFilter"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types.ab_test_evaluation_config
 
         out["evaluation_config"] = (
-            capo_bedrock_agentcore.types.ab_test_evaluation_config.deserialize_json(
+            capo_bedrock_agentcore.types.ab_test_evaluation_config._deserialize_json(
                 data["evaluationConfig"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types.error_details_list
 
         out["error_details"] = (
-            capo_bedrock_agentcore.types.error_details_list.deserialize_json(
+            capo_bedrock_agentcore.types.error_details_list._deserialize_json(
                 data["errorDetails"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["stopped_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["stoppedAt"]
             )
         )
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["max_duration_expires_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["maxDurationExpiresAt"]
             )
         )
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> GetABTestResponse:
     if data.get("results") is not None:
         import capo_bedrock_agentcore.types.ab_test_results
 
-        out["results"] = capo_bedrock_agentcore.types.ab_test_results.deserialize_json(
+        out["results"] = capo_bedrock_agentcore.types.ab_test_results._deserialize_json(
             data["results"]
         )
     return out

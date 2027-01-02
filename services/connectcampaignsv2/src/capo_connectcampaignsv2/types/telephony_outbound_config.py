@@ -25,7 +25,7 @@ class TelephonyOutboundConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TelephonyOutboundConfig) -> dict:
+def _serialize_json(value: TelephonyOutboundConfig) -> dict:
     out: dict = {}
     out["connectContactFlowId"] = value["connect_contact_flow_id"]
     if "connect_source_phone_number" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: TelephonyOutboundConfig) -> dict:
         import capo_connectcampaignsv2.types.answer_machine_detection_config
 
         out["answerMachineDetectionConfig"] = (
-            capo_connectcampaignsv2.types.answer_machine_detection_config.serialize_json(
+            capo_connectcampaignsv2.types.answer_machine_detection_config._serialize_json(
                 value["answer_machine_detection_config"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: TelephonyOutboundConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TelephonyOutboundConfig:
+def _deserialize_json(data: dict) -> TelephonyOutboundConfig:
     out: TelephonyOutboundConfig = {}  # type: ignore[typeddict-item]
     if data.get("connectContactFlowId") is not None:
         out["connect_contact_flow_id"] = data["connectContactFlowId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TelephonyOutboundConfig:
         import capo_connectcampaignsv2.types.answer_machine_detection_config
 
         out["answer_machine_detection_config"] = (
-            capo_connectcampaignsv2.types.answer_machine_detection_config.deserialize_json(
+            capo_connectcampaignsv2.types.answer_machine_detection_config._deserialize_json(
                 data["answerMachineDetectionConfig"]
             )
         )

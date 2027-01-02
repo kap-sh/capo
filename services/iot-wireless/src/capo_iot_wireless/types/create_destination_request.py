@@ -34,12 +34,12 @@ class CreateDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDestinationRequest) -> dict:
+def _serialize_json(value: CreateDestinationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_iot_wireless.types.expression_type
 
-    out["ExpressionType"] = capo_iot_wireless.types.expression_type.serialize_json(
+    out["ExpressionType"] = capo_iot_wireless.types.expression_type._serialize_json(
         value["expression_type"]
     )
     out["Expression"] = value["expression"]
@@ -49,7 +49,7 @@ def serialize_json(value: CreateDestinationRequest) -> dict:
     if "tags" in value:
         import capo_iot_wireless.types.tag_list
 
-        out["Tags"] = capo_iot_wireless.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_iot_wireless.types.tag_list._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
     return out

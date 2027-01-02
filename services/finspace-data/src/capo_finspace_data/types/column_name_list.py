@@ -9,9 +9,9 @@ ColumnNameList: TypeAlias = list["capo_finspace_data.types.column_name.ColumnNam
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnNameList) -> list:
+def _serialize_json(value: ColumnNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ColumnNameList:
+def _deserialize_json(data: list) -> ColumnNameList:
     return [item for item in data if item is not None]

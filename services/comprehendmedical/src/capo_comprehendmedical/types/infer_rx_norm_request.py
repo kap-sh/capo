@@ -14,14 +14,14 @@ class InferRxNormRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferRxNormRequest) -> dict:
+def _serialize_aws_json_1_1(value: InferRxNormRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InferRxNormRequest) -> dict:
+def _serialize_cbor(value: InferRxNormRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     return out

@@ -16,14 +16,14 @@ class ParticipantRecordingHlsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantRecordingHlsConfiguration) -> dict:
+def _serialize_json(value: ParticipantRecordingHlsConfiguration) -> dict:
     out: dict = {}
     if "target_segment_duration_seconds" in value:
         out["targetSegmentDurationSeconds"] = value["target_segment_duration_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> ParticipantRecordingHlsConfiguration:
+def _deserialize_json(data: dict) -> ParticipantRecordingHlsConfiguration:
     out: ParticipantRecordingHlsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetSegmentDurationSeconds") is not None:
         out["target_segment_duration_seconds"] = data["targetSegmentDurationSeconds"]

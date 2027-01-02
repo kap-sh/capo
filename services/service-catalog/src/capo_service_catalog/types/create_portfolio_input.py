@@ -35,7 +35,7 @@ class CreatePortfolioInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatePortfolioInput) -> dict:
+def _serialize_aws_json_1_1(value: CreatePortfolioInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: CreatePortfolioInput) -> dict:
     if "tags" in value:
         import capo_service_catalog.types.add_tags
 
-        out["Tags"] = capo_service_catalog.types.add_tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_service_catalog.types.add_tags._serialize_aws_json_1_1(
             value["tags"]
         )
     out["IdempotencyToken"] = value["idempotency_token"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CreatePortfolioInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePortfolioInput) -> dict:
+def _serialize_cbor(value: CreatePortfolioInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -65,6 +65,6 @@ def serialize_cbor(value: CreatePortfolioInput) -> dict:
     if "tags" in value:
         import capo_service_catalog.types.add_tags
 
-        out["Tags"] = capo_service_catalog.types.add_tags.serialize_cbor(value["tags"])
+        out["Tags"] = capo_service_catalog.types.add_tags._serialize_cbor(value["tags"])
     out["IdempotencyToken"] = value["idempotency_token"]
     return out

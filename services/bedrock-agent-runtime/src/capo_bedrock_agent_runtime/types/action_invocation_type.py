@@ -10,5 +10,5 @@ ActionInvocationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ActionInvocationType:
+def _deserialize_json(data: str) -> ActionInvocationType:
     return cast(ActionInvocationType, data)

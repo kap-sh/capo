@@ -11,19 +11,19 @@ HostReservationSet: TypeAlias = list["capo_ec2.types.host_reservation.HostReserv
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> HostReservationSet:
+def _deserialize_ec2_query(el: Element) -> HostReservationSet:
     import capo_ec2.types.host_reservation
 
     out: HostReservationSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.host_reservation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.host_reservation._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> HostReservationSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> HostReservationSet:
     import capo_ec2.types.host_reservation
 
     out: HostReservationSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.host_reservation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.host_reservation._deserialize_ec2_query(child))
     return out

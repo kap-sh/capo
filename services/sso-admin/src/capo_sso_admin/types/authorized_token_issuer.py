@@ -21,7 +21,7 @@ class AuthorizedTokenIssuer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthorizedTokenIssuer) -> dict:
+def _serialize_aws_json_1_1(value: AuthorizedTokenIssuer) -> dict:
     out: dict = {}
     if "trusted_token_issuer_arn" in value:
         out["TrustedTokenIssuerArn"] = value["trusted_token_issuer_arn"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: AuthorizedTokenIssuer) -> dict:
         import capo_sso_admin.types.token_issuer_audiences
 
         out["AuthorizedAudiences"] = (
-            capo_sso_admin.types.token_issuer_audiences.serialize_aws_json_1_1(
+            capo_sso_admin.types.token_issuer_audiences._serialize_aws_json_1_1(
                 value["authorized_audiences"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AuthorizedTokenIssuer:
+def _deserialize_aws_json_1_1(data: dict) -> AuthorizedTokenIssuer:
     out: AuthorizedTokenIssuer = {}  # type: ignore[typeddict-item]
     if data.get("TrustedTokenIssuerArn") is not None:
         out["trusted_token_issuer_arn"] = data["TrustedTokenIssuerArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> AuthorizedTokenIssuer:
         import capo_sso_admin.types.token_issuer_audiences
 
         out["authorized_audiences"] = (
-            capo_sso_admin.types.token_issuer_audiences.deserialize_aws_json_1_1(
+            capo_sso_admin.types.token_issuer_audiences._deserialize_aws_json_1_1(
                 data["AuthorizedAudiences"]
             )
         )

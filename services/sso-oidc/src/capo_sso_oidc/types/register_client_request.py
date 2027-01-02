@@ -32,24 +32,24 @@ class RegisterClientRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterClientRequest) -> dict:
+def _serialize_json(value: RegisterClientRequest) -> dict:
     out: dict = {}
     out["clientName"] = value["client_name"]
     out["clientType"] = value["client_type"]
     if "scopes" in value:
         import capo_sso_oidc.types.scopes
 
-        out["scopes"] = capo_sso_oidc.types.scopes.serialize_json(value["scopes"])
+        out["scopes"] = capo_sso_oidc.types.scopes._serialize_json(value["scopes"])
     if "redirect_uris" in value:
         import capo_sso_oidc.types.redirect_uris
 
-        out["redirectUris"] = capo_sso_oidc.types.redirect_uris.serialize_json(
+        out["redirectUris"] = capo_sso_oidc.types.redirect_uris._serialize_json(
             value["redirect_uris"]
         )
     if "grant_types" in value:
         import capo_sso_oidc.types.grant_types
 
-        out["grantTypes"] = capo_sso_oidc.types.grant_types.serialize_json(
+        out["grantTypes"] = capo_sso_oidc.types.grant_types._serialize_json(
             value["grant_types"]
         )
     if "issuer_url" in value:

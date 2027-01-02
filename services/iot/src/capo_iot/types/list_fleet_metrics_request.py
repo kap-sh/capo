@@ -17,6 +17,6 @@ class ListFleetMetricsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFleetMetricsRequest) -> dict:
+def _serialize_json(value: ListFleetMetricsRequest) -> dict:
     out: dict = {}
     return out

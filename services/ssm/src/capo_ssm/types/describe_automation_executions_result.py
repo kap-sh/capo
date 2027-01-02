@@ -19,13 +19,13 @@ class DescribeAutomationExecutionsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAutomationExecutionsResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAutomationExecutionsResult:
     out: DescribeAutomationExecutionsResult = {}  # type: ignore[typeddict-item]
     if data.get("AutomationExecutionMetadataList") is not None:
         import capo_ssm.types.automation_execution_metadata_list
 
         out["automation_execution_metadata_list"] = (
-            capo_ssm.types.automation_execution_metadata_list.deserialize_aws_json_1_1(
+            capo_ssm.types.automation_execution_metadata_list._deserialize_aws_json_1_1(
                 data["AutomationExecutionMetadataList"]
             )
         )

@@ -36,7 +36,7 @@ class LimitsProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LimitsProfile:
+def _deserialize_json(data: dict) -> LimitsProfile:
     out: LimitsProfile = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> LimitsProfile:
         import capo_quicksight.types.resource_limits_map
 
         out["resource_limits"] = (
-            capo_quicksight.types.resource_limits_map.deserialize_json(
+            capo_quicksight.types.resource_limits_map._deserialize_json(
                 data["resourceLimits"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> LimitsProfile:
     if data.get("createdAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> LimitsProfile:
     if data.get("updatedAt") is not None:
         import capo_quicksight.types.timestamp
 
-        out["updated_at"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

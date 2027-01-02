@@ -17,7 +17,7 @@ class LambdaOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaOutput) -> dict:
+def _serialize_aws_json_1_1(value: LambdaOutput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     out["RoleARN"] = value["role_arn"]

@@ -23,7 +23,7 @@ class CreateProvisioningClaimResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateProvisioningClaimResponse:
+def _deserialize_json(data: dict) -> CreateProvisioningClaimResponse:
     out: CreateProvisioningClaimResponse = {}  # type: ignore[typeddict-item]
     if data.get("certificateId") is not None:
         out["certificate_id"] = data["certificateId"]
@@ -32,20 +32,20 @@ def deserialize_json(data: dict) -> CreateProvisioningClaimResponse:
     if data.get("keyPair") is not None:
         import capo_iot.types.key_pair
 
-        out["key_pair"] = capo_iot.types.key_pair.deserialize_json(data["keyPair"])
+        out["key_pair"] = capo_iot.types.key_pair._deserialize_json(data["keyPair"])
     if data.get("expiration") is not None:
         import capo_iot.types.date_type
 
-        out["expiration"] = capo_iot.types.date_type.deserialize_json(
+        out["expiration"] = capo_iot.types.date_type._deserialize_json(
             data["expiration"]
         )
     return out
 
 
-def redact_sensitive(value: CreateProvisioningClaimResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProvisioningClaimResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_pair" in value:
         import capo_iot.types.key_pair
 
-        out["key_pair"] = capo_iot.types.key_pair.redact_sensitive(value["key_pair"])
+        out["key_pair"] = capo_iot.types.key_pair._redact_sensitive(value["key_pair"])
     return out

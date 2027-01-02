@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBSecurityGroupAlreadyExists":
-            raise capo_rds.errors.db_security_group_already_exists_fault.DBSecurityGroupAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_security_group_already_exists_fault.DBSecurityGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBSecurityGroupNotSupported":
-            raise capo_rds.errors.db_security_group_not_supported_fault.DBSecurityGroupNotSupportedFault.from_query(
+            raise capo_rds.errors.db_security_group_not_supported_fault.DBSecurityGroupNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case "QuotaExceeded.DBSecurityGroup":
-            raise capo_rds.errors.db_security_group_quota_exceeded_fault.DBSecurityGroupQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_security_group_quota_exceeded_fault.DBSecurityGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateDBSecurityGroupResult")
     out: capo_rds.types.create_db_security_group_result.CreateDBSecurityGroupResult = (
-        capo_rds.types.create_db_security_group_result.deserialize_query(
+        capo_rds.types.create_db_security_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateDBSecurityGroupResult")
     out: capo_rds.types.create_db_security_group_result.CreateDBSecurityGroupResult = (
-        capo_rds.types.create_db_security_group_result.deserialize_query(
+        capo_rds.types.create_db_security_group_result._deserialize_query(
             result if result is not None else root
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDBSecurityGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_db_security_group_message.serialize_query(input_, pairs, "")
+    capo_rds.types.create_db_security_group_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

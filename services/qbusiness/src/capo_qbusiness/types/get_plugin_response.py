@@ -51,7 +51,7 @@ class GetPluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPluginResponse:
+def _deserialize_json(data: dict) -> GetPluginResponse:
     out: GetPluginResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -62,14 +62,14 @@ def deserialize_json(data: dict) -> GetPluginResponse:
     if data.get("type") is not None:
         import capo_qbusiness.types.plugin_type
 
-        out["type"] = capo_qbusiness.types.plugin_type.deserialize_json(data["type"])
+        out["type"] = capo_qbusiness.types.plugin_type._deserialize_json(data["type"])
     if data.get("serverUrl") is not None:
         out["server_url"] = data["serverUrl"]
     if data.get("authConfiguration") is not None:
         import capo_qbusiness.types.plugin_auth_configuration
 
         out["auth_configuration"] = (
-            capo_qbusiness.types.plugin_auth_configuration.deserialize_json(
+            capo_qbusiness.types.plugin_auth_configuration._deserialize_json(
                 data["authConfiguration"]
             )
         )
@@ -77,44 +77,48 @@ def deserialize_json(data: dict) -> GetPluginResponse:
         import capo_qbusiness.types.custom_plugin_configuration
 
         out["custom_plugin_configuration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.deserialize_json(
+            capo_qbusiness.types.custom_plugin_configuration._deserialize_json(
                 data["customPluginConfiguration"]
             )
         )
     if data.get("buildStatus") is not None:
         import capo_qbusiness.types.plugin_build_status
 
-        out["build_status"] = capo_qbusiness.types.plugin_build_status.deserialize_json(
-            data["buildStatus"]
+        out["build_status"] = (
+            capo_qbusiness.types.plugin_build_status._deserialize_json(
+                data["buildStatus"]
+            )
         )
     if data.get("pluginArn") is not None:
         out["plugin_arn"] = data["pluginArn"]
     if data.get("state") is not None:
         import capo_qbusiness.types.plugin_state
 
-        out["state"] = capo_qbusiness.types.plugin_state.deserialize_json(data["state"])
+        out["state"] = capo_qbusiness.types.plugin_state._deserialize_json(
+            data["state"]
+        )
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out
 
 
-def redact_sensitive(value: GetPluginResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetPluginResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_plugin_configuration" in value:
         import capo_qbusiness.types.custom_plugin_configuration
 
         out["custom_plugin_configuration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.redact_sensitive(
+            capo_qbusiness.types.custom_plugin_configuration._redact_sensitive(
                 value["custom_plugin_configuration"]
             )
         )

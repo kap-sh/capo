@@ -10,9 +10,9 @@ H265MvOverPictureBoundaries: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265MvOverPictureBoundaries) -> str:
+def _serialize_json(value: H265MvOverPictureBoundaries) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265MvOverPictureBoundaries:
+def _deserialize_json(data: str) -> H265MvOverPictureBoundaries:
     return cast(H265MvOverPictureBoundaries, data)

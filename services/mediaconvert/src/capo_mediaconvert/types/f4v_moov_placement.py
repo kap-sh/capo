@@ -10,9 +10,9 @@ F4vMoovPlacement: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: F4vMoovPlacement) -> str:
+def _serialize_json(value: F4vMoovPlacement) -> str:
     return value
 
 
-def deserialize_json(data: str) -> F4vMoovPlacement:
+def _deserialize_json(data: str) -> F4vMoovPlacement:
     return cast(F4vMoovPlacement, data)

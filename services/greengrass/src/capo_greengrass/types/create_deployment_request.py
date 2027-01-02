@@ -23,14 +23,14 @@ class CreateDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentRequest) -> dict:
+def _serialize_json(value: CreateDeploymentRequest) -> dict:
     out: dict = {}
     if "deployment_id" in value:
         out["DeploymentId"] = value["deployment_id"]
     if "deployment_type" in value:
         import capo_greengrass.types.deployment_type
 
-        out["DeploymentType"] = capo_greengrass.types.deployment_type.serialize_json(
+        out["DeploymentType"] = capo_greengrass.types.deployment_type._serialize_json(
             value["deployment_type"]
         )
     if "group_version_id" in value:

@@ -9,10 +9,10 @@ ApplicationLayerAutomaticResponseStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ApplicationLayerAutomaticResponseStatus:
+def _deserialize_aws_json_1_1(data: str) -> ApplicationLayerAutomaticResponseStatus:
     return cast(ApplicationLayerAutomaticResponseStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ApplicationLayerAutomaticResponseStatus:
+def _deserialize_cbor(data: str) -> ApplicationLayerAutomaticResponseStatus:
     return cast(ApplicationLayerAutomaticResponseStatus, data)

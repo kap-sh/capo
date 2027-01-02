@@ -38,14 +38,14 @@ class ListBenefitAllocationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBenefitAllocationsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListBenefitAllocationsInput) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "fulfillment_types" in value:
         import capo_partnercentral_benefits.types.fulfillment_types
 
         out["FulfillmentTypes"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.fulfillment_types._serialize_aws_json_1_0(
                 value["fulfillment_types"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ListBenefitAllocationsInput) -> dict:
         import capo_partnercentral_benefits.types.benefit_identifiers
 
         out["BenefitIdentifiers"] = (
-            capo_partnercentral_benefits.types.benefit_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_identifiers._serialize_aws_json_1_0(
                 value["benefit_identifiers"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListBenefitAllocationsInput) -> dict:
         import capo_partnercentral_benefits.types.benefit_application_identifier_list
 
         out["BenefitApplicationIdentifiers"] = (
-            capo_partnercentral_benefits.types.benefit_application_identifier_list.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_application_identifier_list._serialize_aws_json_1_0(
                 value["benefit_application_identifiers"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: ListBenefitAllocationsInput) -> dict:
         import capo_partnercentral_benefits.types.benefit_allocation_status_list
 
         out["Status"] = (
-            capo_partnercentral_benefits.types.benefit_allocation_status_list.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_allocation_status_list._serialize_aws_json_1_0(
                 value["status"]
             )
         )

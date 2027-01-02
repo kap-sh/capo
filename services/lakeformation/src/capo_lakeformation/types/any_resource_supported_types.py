@@ -9,9 +9,9 @@ AnyResourceSupportedTypes: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnyResourceSupportedTypes) -> str:
+def _serialize_json(value: AnyResourceSupportedTypes) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnyResourceSupportedTypes:
+def _deserialize_json(data: str) -> AnyResourceSupportedTypes:
     return cast(AnyResourceSupportedTypes, data)

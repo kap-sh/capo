@@ -21,7 +21,7 @@ MultiRegionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiRegionConfiguration) -> dict:
+def _serialize_json(value: MultiRegionConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MultiRegionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: MultiRegionConfiguration) -> dict:
         import capo_deadline.types.region_selection_configuration
 
         return {
-            "regionSelection": capo_deadline.types.region_selection_configuration.serialize_json(
+            "regionSelection": capo_deadline.types.region_selection_configuration._serialize_json(
                 value["regionSelection"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: MultiRegionConfiguration) -> dict:
         raise SerializationError("MultiRegionConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> MultiRegionConfiguration:
+def _deserialize_json(data: dict) -> MultiRegionConfiguration:
     if data.get("regionSelection") is not None:
         import capo_deadline.types.region_selection_configuration
 
         return {
-            "regionSelection": capo_deadline.types.region_selection_configuration.deserialize_json(
+            "regionSelection": capo_deadline.types.region_selection_configuration._deserialize_json(
                 data["regionSelection"]
             )
         }

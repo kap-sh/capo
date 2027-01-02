@@ -17,14 +17,14 @@ class ConnectionAliasPermission(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectionAliasPermission) -> dict:
+def _serialize_aws_json_1_1(value: ConnectionAliasPermission) -> dict:
     out: dict = {}
     out["SharedAccountId"] = value["shared_account_id"]
     out["AllowAssociation"] = value["allow_association"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectionAliasPermission:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionAliasPermission:
     out: ConnectionAliasPermission = {}  # type: ignore[typeddict-item]
     if data.get("SharedAccountId") is not None:
         out["shared_account_id"] = data["SharedAccountId"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectionAliasPermission:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionAliasPermission) -> dict:
+def _serialize_cbor(value: ConnectionAliasPermission) -> dict:
     out: dict = {}
     out["SharedAccountId"] = value["shared_account_id"]
     out["AllowAssociation"] = value["allow_association"]
     return out
 
 
-def deserialize_cbor(data: dict) -> ConnectionAliasPermission:
+def _deserialize_cbor(data: dict) -> ConnectionAliasPermission:
     out: ConnectionAliasPermission = {}  # type: ignore[typeddict-item]
     if data.get("SharedAccountId") is not None:
         out["shared_account_id"] = data["SharedAccountId"]

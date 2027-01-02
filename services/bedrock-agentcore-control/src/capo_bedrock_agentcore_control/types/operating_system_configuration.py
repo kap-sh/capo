@@ -24,7 +24,7 @@ OperatingSystemConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperatingSystemConfiguration) -> dict:
+def _serialize_json(value: OperatingSystemConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OperatingSystemConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: OperatingSystemConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.linux_operating_system_configuration
 
         return {
-            "linux": capo_bedrock_agentcore_control.types.linux_operating_system_configuration.serialize_json(
+            "linux": capo_bedrock_agentcore_control.types.linux_operating_system_configuration._serialize_json(
                 value["linux"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: OperatingSystemConfiguration) -> dict:
         raise SerializationError("OperatingSystemConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> OperatingSystemConfiguration:
+def _deserialize_json(data: dict) -> OperatingSystemConfiguration:
     if data.get("linux") is not None:
         import capo_bedrock_agentcore_control.types.linux_operating_system_configuration
 
         return {
-            "linux": capo_bedrock_agentcore_control.types.linux_operating_system_configuration.deserialize_json(
+            "linux": capo_bedrock_agentcore_control.types.linux_operating_system_configuration._deserialize_json(
                 data["linux"]
             )
         }

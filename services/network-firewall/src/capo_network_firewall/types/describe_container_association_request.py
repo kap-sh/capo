@@ -21,7 +21,7 @@ class DescribeContainerAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeContainerAssociationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeContainerAssociationRequest) -> dict:
     out: dict = {}
     if "container_association_name" in value:
         out["ContainerAssociationName"] = value["container_association_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: DescribeContainerAssociationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeContainerAssociationRequest) -> dict:
+def _serialize_cbor(value: DescribeContainerAssociationRequest) -> dict:
     out: dict = {}
     if "container_association_name" in value:
         out["ContainerAssociationName"] = value["container_association_name"]

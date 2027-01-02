@@ -35,13 +35,13 @@ class GenerateDataKeyPairResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairResponse:
     out: GenerateDataKeyPairResponse = {}  # type: ignore[typeddict-item]
     if data.get("PrivateKeyCiphertextBlob") is not None:
         import capo_kms.types.ciphertext_type
 
         out["private_key_ciphertext_blob"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["PrivateKeyCiphertextBlob"]
             )
         )
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairResponse:
         import capo_kms.types.plaintext_type
 
         out["private_key_plaintext"] = (
-            capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
+            capo_kms.types.plaintext_type._deserialize_aws_json_1_1(
                 data["PrivateKeyPlaintext"]
             )
         )
     if data.get("PublicKey") is not None:
         import capo_kms.types.public_key_type
 
-        out["public_key"] = capo_kms.types.public_key_type.deserialize_aws_json_1_1(
+        out["public_key"] = capo_kms.types.public_key_type._deserialize_aws_json_1_1(
             data["PublicKey"]
         )
     if data.get("KeyId") is not None:
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairResponse:
         import capo_kms.types.data_key_pair_spec
 
         out["key_pair_spec"] = (
-            capo_kms.types.data_key_pair_spec.deserialize_aws_json_1_1(
+            capo_kms.types.data_key_pair_spec._deserialize_aws_json_1_1(
                 data["KeyPairSpec"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairResponse:
         import capo_kms.types.ciphertext_type
 
         out["ciphertext_for_recipient"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["CiphertextForRecipient"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> GenerateDataKeyPairResponse:
     return out
 
 
-def redact_sensitive(value: GenerateDataKeyPairResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateDataKeyPairResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key_plaintext" in value:
         out["private_key_plaintext"] = "*** Sensitive Data Redacted ***"

@@ -24,18 +24,18 @@ class TaskConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskConfig) -> dict:
+def _serialize_aws_json_1_1(value: TaskConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     if "document_classification_config" in value:
         import capo_comprehend.types.document_classification_config
 
         out["DocumentClassificationConfig"] = (
-            capo_comprehend.types.document_classification_config.serialize_aws_json_1_1(
+            capo_comprehend.types.document_classification_config._serialize_aws_json_1_1(
                 value["document_classification_config"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_aws_json_1_1(value: TaskConfig) -> dict:
         import capo_comprehend.types.entity_recognition_config
 
         out["EntityRecognitionConfig"] = (
-            capo_comprehend.types.entity_recognition_config.serialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognition_config._serialize_aws_json_1_1(
                 value["entity_recognition_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TaskConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TaskConfig:
     out: TaskConfig = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_comprehend.types.language_code
 
         out["language_code"] = (
-            capo_comprehend.types.language_code.deserialize_aws_json_1_1(
+            capo_comprehend.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskConfig:
         import capo_comprehend.types.document_classification_config
 
         out["document_classification_config"] = (
-            capo_comprehend.types.document_classification_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.document_classification_config._deserialize_aws_json_1_1(
                 data["DocumentClassificationConfig"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskConfig:
         import capo_comprehend.types.entity_recognition_config
 
         out["entity_recognition_config"] = (
-            capo_comprehend.types.entity_recognition_config.deserialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognition_config._deserialize_aws_json_1_1(
                 data["EntityRecognitionConfig"]
             )
         )
@@ -86,18 +86,18 @@ def deserialize_aws_json_1_1(data: dict) -> TaskConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskConfig) -> dict:
+def _serialize_cbor(value: TaskConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_cbor(
         value["language_code"]
     )
     if "document_classification_config" in value:
         import capo_comprehend.types.document_classification_config
 
         out["DocumentClassificationConfig"] = (
-            capo_comprehend.types.document_classification_config.serialize_cbor(
+            capo_comprehend.types.document_classification_config._serialize_cbor(
                 value["document_classification_config"]
             )
         )
@@ -105,19 +105,19 @@ def serialize_cbor(value: TaskConfig) -> dict:
         import capo_comprehend.types.entity_recognition_config
 
         out["EntityRecognitionConfig"] = (
-            capo_comprehend.types.entity_recognition_config.serialize_cbor(
+            capo_comprehend.types.entity_recognition_config._serialize_cbor(
                 value["entity_recognition_config"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TaskConfig:
+def _deserialize_cbor(data: dict) -> TaskConfig:
     out: TaskConfig = {}  # type: ignore[typeddict-item]
     if data.get("LanguageCode") is not None:
         import capo_comprehend.types.language_code
 
-        out["language_code"] = capo_comprehend.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_comprehend.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     else:
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> TaskConfig:
         import capo_comprehend.types.document_classification_config
 
         out["document_classification_config"] = (
-            capo_comprehend.types.document_classification_config.deserialize_cbor(
+            capo_comprehend.types.document_classification_config._deserialize_cbor(
                 data["DocumentClassificationConfig"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_cbor(data: dict) -> TaskConfig:
         import capo_comprehend.types.entity_recognition_config
 
         out["entity_recognition_config"] = (
-            capo_comprehend.types.entity_recognition_config.deserialize_cbor(
+            capo_comprehend.types.entity_recognition_config._deserialize_cbor(
                 data["EntityRecognitionConfig"]
             )
         )

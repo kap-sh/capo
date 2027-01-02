@@ -11,20 +11,20 @@ IdMappingWorkflowRuleDefinitionTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdMappingWorkflowRuleDefinitionTypeList) -> list:
+def _serialize_json(value: IdMappingWorkflowRuleDefinitionTypeList) -> list:
     import capo_entityresolution.types.id_mapping_workflow_rule_definition_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_entityresolution.types.id_mapping_workflow_rule_definition_type.serialize_json(
+            capo_entityresolution.types.id_mapping_workflow_rule_definition_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> IdMappingWorkflowRuleDefinitionTypeList:
+def _deserialize_json(data: list) -> IdMappingWorkflowRuleDefinitionTypeList:
     import capo_entityresolution.types.id_mapping_workflow_rule_definition_type
 
     out: IdMappingWorkflowRuleDefinitionTypeList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> IdMappingWorkflowRuleDefinitionTypeList:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.id_mapping_workflow_rule_definition_type.deserialize_json(
+            capo_entityresolution.types.id_mapping_workflow_rule_definition_type._deserialize_json(
                 item
             )
         )

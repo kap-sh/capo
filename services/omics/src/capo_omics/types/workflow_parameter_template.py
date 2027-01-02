@@ -13,21 +13,21 @@ WorkflowParameterTemplate: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: WorkflowParameterTemplate) -> dict:
+def _serialize_json(input_to_serialize: WorkflowParameterTemplate) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_omics.types.workflow_parameter
 
-        out[key] = capo_omics.types.workflow_parameter.serialize_json(value)
+        out[key] = capo_omics.types.workflow_parameter._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> WorkflowParameterTemplate:
+def _deserialize_json(data: dict) -> WorkflowParameterTemplate:
     out: WorkflowParameterTemplate = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_omics.types.workflow_parameter
 
-        out[key] = capo_omics.types.workflow_parameter.deserialize_json(value)
+        out[key] = capo_omics.types.workflow_parameter._deserialize_json(value)
     return out

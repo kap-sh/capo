@@ -14,13 +14,13 @@ class ProgramManagementAccountHandshakeDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountHandshakeDetail:
+def _deserialize_aws_json_1_0(data: dict) -> ProgramManagementAccountHandshakeDetail:
     out: ProgramManagementAccountHandshakeDetail = {}  # type: ignore[typeddict-item]
     if data.get("program") is not None:
         import capo_partnercentral_channel.types.program
 
         out["program"] = (
-            capo_partnercentral_channel.types.program.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.program._deserialize_aws_json_1_0(
                 data["program"]
             )
         )

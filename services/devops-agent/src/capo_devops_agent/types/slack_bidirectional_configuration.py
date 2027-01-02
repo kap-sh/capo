@@ -16,7 +16,7 @@ class SlackBidirectionalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlackBidirectionalConfiguration) -> dict:
+def _serialize_json(value: SlackBidirectionalConfiguration) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     if "enabled" in value:
@@ -24,7 +24,7 @@ def serialize_json(value: SlackBidirectionalConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SlackBidirectionalConfiguration:
+def _deserialize_json(data: dict) -> SlackBidirectionalConfiguration:
     out: SlackBidirectionalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

@@ -19,20 +19,22 @@ class ServerSideEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerSideEncryptionConfiguration) -> dict:
+def _serialize_json(value: ServerSideEncryptionConfiguration) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
     if "replica_kms_keys" in value:
         import capo_qconnect.types.replica_kms_key_list
 
-        out["replicaKmsKeys"] = capo_qconnect.types.replica_kms_key_list.serialize_json(
-            value["replica_kms_keys"]
+        out["replicaKmsKeys"] = (
+            capo_qconnect.types.replica_kms_key_list._serialize_json(
+                value["replica_kms_keys"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServerSideEncryptionConfiguration:
+def _deserialize_json(data: dict) -> ServerSideEncryptionConfiguration:
     out: ServerSideEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> ServerSideEncryptionConfiguration:
         import capo_qconnect.types.replica_kms_key_list
 
         out["replica_kms_keys"] = (
-            capo_qconnect.types.replica_kms_key_list.deserialize_json(
+            capo_qconnect.types.replica_kms_key_list._deserialize_json(
                 data["replicaKmsKeys"]
             )
         )

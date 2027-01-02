@@ -16,13 +16,13 @@ class EcsPropertiesOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsPropertiesOverride) -> dict:
+def _serialize_json(value: EcsPropertiesOverride) -> dict:
     out: dict = {}
     if "task_properties" in value:
         import capo_batch.types.list_task_properties_override
 
         out["taskProperties"] = (
-            capo_batch.types.list_task_properties_override.serialize_json(
+            capo_batch.types.list_task_properties_override._serialize_json(
                 value["task_properties"]
             )
         )

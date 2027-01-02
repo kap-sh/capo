@@ -32,13 +32,13 @@ class UpdateAttachmentNatConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAttachmentNatConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateAttachmentNatConfigurationRequest) -> dict:
     out: dict = {}
     if "nat_gateway_support" in value:
         import capo_networkmanager.types.nat_gateway_support_value
 
         out["NatGatewaySupport"] = (
-            capo_networkmanager.types.nat_gateway_support_value.serialize_json(
+            capo_networkmanager.types.nat_gateway_support_value._serialize_json(
                 value["nat_gateway_support"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: UpdateAttachmentNatConfigurationRequest) -> dict:
         import capo_networkmanager.types.nat_rule_request_list
 
         out["NatGatewayRules"] = (
-            capo_networkmanager.types.nat_rule_request_list.serialize_json(
+            capo_networkmanager.types.nat_rule_request_list._serialize_json(
                 value["nat_gateway_rules"]
             )
         )

@@ -27,21 +27,21 @@ class OpenTunnelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenTunnelRequest) -> dict:
+def _serialize_aws_json_1_1(value: OpenTunnelRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "tags" in value:
         import capo_iotsecuretunneling.types.tag_list
 
-        out["tags"] = capo_iotsecuretunneling.types.tag_list.serialize_aws_json_1_1(
+        out["tags"] = capo_iotsecuretunneling.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "destination_config" in value:
         import capo_iotsecuretunneling.types.destination_config
 
         out["destinationConfig"] = (
-            capo_iotsecuretunneling.types.destination_config.serialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.destination_config._serialize_aws_json_1_1(
                 value["destination_config"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: OpenTunnelRequest) -> dict:
         import capo_iotsecuretunneling.types.timeout_config
 
         out["timeoutConfig"] = (
-            capo_iotsecuretunneling.types.timeout_config.serialize_aws_json_1_1(
+            capo_iotsecuretunneling.types.timeout_config._serialize_aws_json_1_1(
                 value["timeout_config"]
             )
         )

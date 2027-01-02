@@ -26,38 +26,40 @@ class GeospatialLayerDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialLayerDefinition) -> dict:
+def _serialize_json(value: GeospatialLayerDefinition) -> dict:
     out: dict = {}
     if "point_layer" in value:
         import capo_quicksight.types.geospatial_point_layer
 
-        out["PointLayer"] = capo_quicksight.types.geospatial_point_layer.serialize_json(
-            value["point_layer"]
+        out["PointLayer"] = (
+            capo_quicksight.types.geospatial_point_layer._serialize_json(
+                value["point_layer"]
+            )
         )
     if "line_layer" in value:
         import capo_quicksight.types.geospatial_line_layer
 
-        out["LineLayer"] = capo_quicksight.types.geospatial_line_layer.serialize_json(
+        out["LineLayer"] = capo_quicksight.types.geospatial_line_layer._serialize_json(
             value["line_layer"]
         )
     if "polygon_layer" in value:
         import capo_quicksight.types.geospatial_polygon_layer
 
         out["PolygonLayer"] = (
-            capo_quicksight.types.geospatial_polygon_layer.serialize_json(
+            capo_quicksight.types.geospatial_polygon_layer._serialize_json(
                 value["polygon_layer"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialLayerDefinition:
+def _deserialize_json(data: dict) -> GeospatialLayerDefinition:
     out: GeospatialLayerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("PointLayer") is not None:
         import capo_quicksight.types.geospatial_point_layer
 
         out["point_layer"] = (
-            capo_quicksight.types.geospatial_point_layer.deserialize_json(
+            capo_quicksight.types.geospatial_point_layer._deserialize_json(
                 data["PointLayer"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_json(data: dict) -> GeospatialLayerDefinition:
         import capo_quicksight.types.geospatial_line_layer
 
         out["line_layer"] = (
-            capo_quicksight.types.geospatial_line_layer.deserialize_json(
+            capo_quicksight.types.geospatial_line_layer._deserialize_json(
                 data["LineLayer"]
             )
         )
@@ -73,7 +75,7 @@ def deserialize_json(data: dict) -> GeospatialLayerDefinition:
         import capo_quicksight.types.geospatial_polygon_layer
 
         out["polygon_layer"] = (
-            capo_quicksight.types.geospatial_polygon_layer.deserialize_json(
+            capo_quicksight.types.geospatial_polygon_layer._deserialize_json(
                 data["PolygonLayer"]
             )
         )

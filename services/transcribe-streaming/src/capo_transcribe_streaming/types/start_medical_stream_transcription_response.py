@@ -62,7 +62,7 @@ class StartMedicalStreamTranscriptionResponse(TypedDict, closed=True):
     """<p>Shows whether content identification was enabled for your transcription.</p>"""
 
 
-def redact_sensitive(value: StartMedicalStreamTranscriptionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartMedicalStreamTranscriptionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transcript_result_stream" in value:
         out["transcript_result_stream"] = "*** Streaming Data Redacted ***"

@@ -86,7 +86,7 @@ class DataMigration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataMigration:
+def _deserialize_aws_json_1_1(data: dict) -> DataMigration:
     out: DataMigration = {}  # type: ignore[typeddict-item]
     if data.get("DataMigrationName") is not None:
         out["data_migration_name"] = data["DataMigrationName"]
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["data_migration_create_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["DataMigrationCreateTime"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["data_migration_start_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["DataMigrationStartTime"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["data_migration_end_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["DataMigrationEndTime"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.migration_type_value
 
         out["data_migration_type"] = (
-            capo_database_migration_service.types.migration_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._deserialize_aws_json_1_1(
                 data["DataMigrationType"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.data_migration_settings
 
         out["data_migration_settings"] = (
-            capo_database_migration_service.types.data_migration_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_migration_settings._deserialize_aws_json_1_1(
                 data["DataMigrationSettings"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.source_data_settings
 
         out["source_data_settings"] = (
-            capo_database_migration_service.types.source_data_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.source_data_settings._deserialize_aws_json_1_1(
                 data["SourceDataSettings"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.target_data_settings
 
         out["target_data_settings"] = (
-            capo_database_migration_service.types.target_data_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.target_data_settings._deserialize_aws_json_1_1(
                 data["TargetDataSettings"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.data_migration_statistics
 
         out["data_migration_statistics"] = (
-            capo_database_migration_service.types.data_migration_statistics.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_migration_statistics._deserialize_aws_json_1_1(
                 data["DataMigrationStatistics"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.public_ip_address_list
 
         out["public_ip_addresses"] = (
-            capo_database_migration_service.types.public_ip_address_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.public_ip_address_list._deserialize_aws_json_1_1(
                 data["PublicIpAddresses"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
         import capo_database_migration_service.types.data_migration_cidr_block
 
         out["data_migration_cidr_blocks"] = (
-            capo_database_migration_service.types.data_migration_cidr_block.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.data_migration_cidr_block._deserialize_aws_json_1_1(
                 data["DataMigrationCidrBlocks"]
             )
         )
@@ -185,13 +185,13 @@ def deserialize_aws_json_1_1(data: dict) -> DataMigration:
     return out
 
 
-def redact_sensitive(value: DataMigration) -> dict[str, Any]:
+def _redact_sensitive(value: DataMigration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_migration_settings" in value:
         import capo_database_migration_service.types.data_migration_settings
 
         out["data_migration_settings"] = (
-            capo_database_migration_service.types.data_migration_settings.redact_sensitive(
+            capo_database_migration_service.types.data_migration_settings._redact_sensitive(
                 value["data_migration_settings"]
             )
         )

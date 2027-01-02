@@ -38,7 +38,7 @@ class TransitGatewayClientVpnAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayClientVpnAttachment:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayClientVpnAttachment:
     out: TransitGatewayClientVpnAttachment = {}  # type: ignore[typeddict-item]
     child_transit_gateway_attachment_id = el.find("transitGatewayAttachmentId")
     if child_transit_gateway_attachment_id is not None:
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayClientVpnAttachment:
         import capo_ec2.types.transit_gateway_attachment_status_type
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_attachment_status_type.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_status_type._deserialize_ec2_query(
                 child_state
             )
         )

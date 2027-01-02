@@ -19,7 +19,7 @@ class ParseJSON(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParseJSON) -> dict:
+def _serialize_aws_json_1_1(value: ParseJSON) -> dict:
     out: dict = {}
     if "source" in value:
         out["source"] = value["source"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ParseJSON) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParseJSON:
+def _deserialize_aws_json_1_1(data: dict) -> ParseJSON:
     out: ParseJSON = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

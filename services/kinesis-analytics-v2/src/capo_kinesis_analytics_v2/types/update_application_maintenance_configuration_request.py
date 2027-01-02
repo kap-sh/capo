@@ -17,7 +17,7 @@ class UpdateApplicationMaintenanceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: UpdateApplicationMaintenanceConfigurationRequest,
 ) -> dict:
     out: dict = {}
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(
     import capo_kinesis_analytics_v2.types.application_maintenance_configuration_update
 
     out["ApplicationMaintenanceConfigurationUpdate"] = (
-        capo_kinesis_analytics_v2.types.application_maintenance_configuration_update.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.application_maintenance_configuration_update._serialize_aws_json_1_1(
             value["application_maintenance_configuration_update"]
         )
     )

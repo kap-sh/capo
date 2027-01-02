@@ -9,12 +9,12 @@ __listOfQueue: TypeAlias = list["capo_mediaconvert.types.queue.Queue"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfQueue:
+def _deserialize_json(data: list) -> __listOfQueue:
     import capo_mediaconvert.types.queue
 
     out: __listOfQueue = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.queue.deserialize_json(item))
+        out.append(capo_mediaconvert.types.queue._deserialize_json(item))
     return out

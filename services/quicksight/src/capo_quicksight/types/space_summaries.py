@@ -9,20 +9,20 @@ SpaceSummaries: TypeAlias = list["capo_quicksight.types.space_summary.SpaceSumma
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpaceSummaries:
+def _deserialize_json(data: list) -> SpaceSummaries:
     import capo_quicksight.types.space_summary
 
     out: SpaceSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.space_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.space_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: SpaceSummaries) -> list[Any]:
+def _redact_sensitive(value: SpaceSummaries) -> list[Any]:
     import capo_quicksight.types.space_summary
 
     return [
-        capo_quicksight.types.space_summary.redact_sensitive(item) for item in value
+        capo_quicksight.types.space_summary._redact_sensitive(item) for item in value
     ]

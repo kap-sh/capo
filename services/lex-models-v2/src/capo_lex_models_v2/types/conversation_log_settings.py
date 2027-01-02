@@ -21,13 +21,13 @@ class ConversationLogSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationLogSettings) -> dict:
+def _serialize_json(value: ConversationLogSettings) -> dict:
     out: dict = {}
     if "text_log_settings" in value:
         import capo_lex_models_v2.types.text_log_settings_list
 
         out["textLogSettings"] = (
-            capo_lex_models_v2.types.text_log_settings_list.serialize_json(
+            capo_lex_models_v2.types.text_log_settings_list._serialize_json(
                 value["text_log_settings"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ConversationLogSettings) -> dict:
         import capo_lex_models_v2.types.audio_log_settings_list
 
         out["audioLogSettings"] = (
-            capo_lex_models_v2.types.audio_log_settings_list.serialize_json(
+            capo_lex_models_v2.types.audio_log_settings_list._serialize_json(
                 value["audio_log_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConversationLogSettings:
+def _deserialize_json(data: dict) -> ConversationLogSettings:
     out: ConversationLogSettings = {}  # type: ignore[typeddict-item]
     if data.get("textLogSettings") is not None:
         import capo_lex_models_v2.types.text_log_settings_list
 
         out["text_log_settings"] = (
-            capo_lex_models_v2.types.text_log_settings_list.deserialize_json(
+            capo_lex_models_v2.types.text_log_settings_list._deserialize_json(
                 data["textLogSettings"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ConversationLogSettings:
         import capo_lex_models_v2.types.audio_log_settings_list
 
         out["audio_log_settings"] = (
-            capo_lex_models_v2.types.audio_log_settings_list.deserialize_json(
+            capo_lex_models_v2.types.audio_log_settings_list._deserialize_json(
                 data["audioLogSettings"]
             )
         )

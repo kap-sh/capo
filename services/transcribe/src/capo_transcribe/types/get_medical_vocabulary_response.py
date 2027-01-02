@@ -31,7 +31,7 @@ class GetMedicalVocabularyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMedicalVocabularyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetMedicalVocabularyResponse:
     out: GetMedicalVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMedicalVocabularyResponse:
         import capo_transcribe.types.language_code
 
         out["language_code"] = (
-            capo_transcribe.types.language_code.deserialize_aws_json_1_1(
+            capo_transcribe.types.language_code._deserialize_aws_json_1_1(
                 data["LanguageCode"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMedicalVocabularyResponse:
         import capo_transcribe.types.vocabulary_state
 
         out["vocabulary_state"] = (
-            capo_transcribe.types.vocabulary_state.deserialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_state._deserialize_aws_json_1_1(
                 data["VocabularyState"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetMedicalVocabularyResponse:
         import capo_transcribe.types.date_time
 
         out["last_modified_time"] = (
-            capo_transcribe.types.date_time.deserialize_aws_json_1_1(
+            capo_transcribe.types.date_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -67,28 +67,28 @@ def deserialize_aws_json_1_1(data: dict) -> GetMedicalVocabularyResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetMedicalVocabularyResponse:
+def _deserialize_cbor(data: dict) -> GetMedicalVocabularyResponse:
     out: GetMedicalVocabularyResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
     if data.get("LanguageCode") is not None:
         import capo_transcribe.types.language_code
 
-        out["language_code"] = capo_transcribe.types.language_code.deserialize_cbor(
+        out["language_code"] = capo_transcribe.types.language_code._deserialize_cbor(
             data["LanguageCode"]
         )
     if data.get("VocabularyState") is not None:
         import capo_transcribe.types.vocabulary_state
 
         out["vocabulary_state"] = (
-            capo_transcribe.types.vocabulary_state.deserialize_cbor(
+            capo_transcribe.types.vocabulary_state._deserialize_cbor(
                 data["VocabularyState"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_transcribe.types.date_time
 
-        out["last_modified_time"] = capo_transcribe.types.date_time.deserialize_cbor(
+        out["last_modified_time"] = capo_transcribe.types.date_time._deserialize_cbor(
             data["LastModifiedTime"]
         )
     if data.get("FailureReason") is not None:

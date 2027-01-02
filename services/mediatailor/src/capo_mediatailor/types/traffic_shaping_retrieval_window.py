@@ -16,7 +16,7 @@ class TrafficShapingRetrievalWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficShapingRetrievalWindow) -> dict:
+def _serialize_json(value: TrafficShapingRetrievalWindow) -> dict:
     out: dict = {}
     if "retrieval_window_duration_seconds" in value:
         out["RetrievalWindowDurationSeconds"] = value[
@@ -25,7 +25,7 @@ def serialize_json(value: TrafficShapingRetrievalWindow) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TrafficShapingRetrievalWindow:
+def _deserialize_json(data: dict) -> TrafficShapingRetrievalWindow:
     out: TrafficShapingRetrievalWindow = {}  # type: ignore[typeddict-item]
     if data.get("RetrievalWindowDurationSeconds") is not None:
         out["retrieval_window_duration_seconds"] = data[

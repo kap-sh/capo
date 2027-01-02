@@ -23,7 +23,7 @@ class ExpressGatewayScalingTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressGatewayScalingTarget) -> dict:
+def _serialize_aws_json_1_1(value: ExpressGatewayScalingTarget) -> dict:
     out: dict = {}
     if "min_task_count" in value:
         out["minTaskCount"] = value["min_task_count"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ExpressGatewayScalingTarget) -> dict:
         import capo_ecs.types.express_gateway_service_scaling_metric
 
         out["autoScalingMetric"] = (
-            capo_ecs.types.express_gateway_service_scaling_metric.serialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_scaling_metric._serialize_aws_json_1_1(
                 value["auto_scaling_metric"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ExpressGatewayScalingTarget) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayScalingTarget:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressGatewayScalingTarget:
     out: ExpressGatewayScalingTarget = {}  # type: ignore[typeddict-item]
     if data.get("minTaskCount") is not None:
         out["min_task_count"] = data["minTaskCount"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayScalingTarget:
         import capo_ecs.types.express_gateway_service_scaling_metric
 
         out["auto_scaling_metric"] = (
-            capo_ecs.types.express_gateway_service_scaling_metric.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_scaling_metric._deserialize_aws_json_1_1(
                 data["autoScalingMetric"]
             )
         )

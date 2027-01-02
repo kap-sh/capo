@@ -31,7 +31,7 @@ class PutSessionResponse(TypedDict, closed=True):
     """<p>If the requested content type was audio, the audio version of the message to convey to the user.</p>"""
 
 
-def redact_sensitive(value: PutSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PutSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "audio_stream" in value:
         out["audio_stream"] = "*** Streaming Data Redacted ***"

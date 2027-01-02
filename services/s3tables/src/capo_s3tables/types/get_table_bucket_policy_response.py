@@ -14,7 +14,7 @@ class GetTableBucketPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTableBucketPolicyResponse:
+def _deserialize_json(data: dict) -> GetTableBucketPolicyResponse:
     out: GetTableBucketPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourcePolicy") is not None:
         out["resource_policy"] = data["resourcePolicy"]

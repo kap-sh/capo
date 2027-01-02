@@ -27,7 +27,7 @@ class PutSecretValueResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutSecretValueResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutSecretValueResponse:
     out: PutSecretValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutSecretValueResponse:
         import capo_secrets_manager.types.secret_version_stages_type
 
         out["version_stages"] = (
-            capo_secrets_manager.types.secret_version_stages_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_version_stages_type._deserialize_aws_json_1_1(
                 data["VersionStages"]
             )
         )

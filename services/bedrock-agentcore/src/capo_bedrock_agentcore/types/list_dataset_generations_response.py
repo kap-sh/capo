@@ -16,13 +16,13 @@ class ListDatasetGenerationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetGenerationsResponse:
+def _deserialize_json(data: dict) -> ListDatasetGenerationsResponse:
     out: ListDatasetGenerationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetGenerations") is not None:
         import capo_bedrock_agentcore.types.dataset_generation_summary_list
 
         out["dataset_generations"] = (
-            capo_bedrock_agentcore.types.dataset_generation_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.dataset_generation_summary_list._deserialize_json(
                 data["datasetGenerations"]
             )
         )

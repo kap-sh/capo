@@ -53,12 +53,12 @@ class TimeRangeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeRangeFilter) -> dict:
+def _serialize_json(value: TimeRangeFilter) -> dict:
     out: dict = {}
     out["FilterId"] = value["filter_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "include_minimum" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: TimeRangeFilter) -> dict:
         import capo_quicksight.types.time_range_filter_value
 
         out["RangeMinimumValue"] = (
-            capo_quicksight.types.time_range_filter_value.serialize_json(
+            capo_quicksight.types.time_range_filter_value._serialize_json(
                 value["range_minimum_value"]
             )
         )
@@ -77,41 +77,41 @@ def serialize_json(value: TimeRangeFilter) -> dict:
         import capo_quicksight.types.time_range_filter_value
 
         out["RangeMaximumValue"] = (
-            capo_quicksight.types.time_range_filter_value.serialize_json(
+            capo_quicksight.types.time_range_filter_value._serialize_json(
                 value["range_maximum_value"]
             )
         )
     import capo_quicksight.types.filter_null_option
 
-    out["NullOption"] = capo_quicksight.types.filter_null_option.serialize_json(
+    out["NullOption"] = capo_quicksight.types.filter_null_option._serialize_json(
         value["null_option"]
     )
     if "exclude_period_configuration" in value:
         import capo_quicksight.types.exclude_period_configuration
 
         out["ExcludePeriodConfiguration"] = (
-            capo_quicksight.types.exclude_period_configuration.serialize_json(
+            capo_quicksight.types.exclude_period_configuration._serialize_json(
                 value["exclude_period_configuration"]
             )
         )
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     if "default_filter_control_configuration" in value:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["DefaultFilterControlConfiguration"] = (
-            capo_quicksight.types.default_filter_control_configuration.serialize_json(
+            capo_quicksight.types.default_filter_control_configuration._serialize_json(
                 value["default_filter_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TimeRangeFilter:
+def _deserialize_json(data: dict) -> TimeRangeFilter:
     out: TimeRangeFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterId") is not None:
         out["filter_id"] = data["FilterId"]
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> TimeRangeFilter:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> TimeRangeFilter:
         import capo_quicksight.types.time_range_filter_value
 
         out["range_minimum_value"] = (
-            capo_quicksight.types.time_range_filter_value.deserialize_json(
+            capo_quicksight.types.time_range_filter_value._deserialize_json(
                 data["RangeMinimumValue"]
             )
         )
@@ -141,14 +141,14 @@ def deserialize_json(data: dict) -> TimeRangeFilter:
         import capo_quicksight.types.time_range_filter_value
 
         out["range_maximum_value"] = (
-            capo_quicksight.types.time_range_filter_value.deserialize_json(
+            capo_quicksight.types.time_range_filter_value._deserialize_json(
                 data["RangeMaximumValue"]
             )
         )
     if data.get("NullOption") is not None:
         import capo_quicksight.types.filter_null_option
 
-        out["null_option"] = capo_quicksight.types.filter_null_option.deserialize_json(
+        out["null_option"] = capo_quicksight.types.filter_null_option._deserialize_json(
             data["NullOption"]
         )
     else:
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> TimeRangeFilter:
         import capo_quicksight.types.exclude_period_configuration
 
         out["exclude_period_configuration"] = (
-            capo_quicksight.types.exclude_period_configuration.deserialize_json(
+            capo_quicksight.types.exclude_period_configuration._deserialize_json(
                 data["ExcludePeriodConfiguration"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> TimeRangeFilter:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -177,20 +177,20 @@ def deserialize_json(data: dict) -> TimeRangeFilter:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["default_filter_control_configuration"] = (
-            capo_quicksight.types.default_filter_control_configuration.deserialize_json(
+            capo_quicksight.types.default_filter_control_configuration._deserialize_json(
                 data["DefaultFilterControlConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TimeRangeFilter) -> dict[str, Any]:
+def _redact_sensitive(value: TimeRangeFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "range_minimum_value" in value:
         import capo_quicksight.types.time_range_filter_value
 
         out["range_minimum_value"] = (
-            capo_quicksight.types.time_range_filter_value.redact_sensitive(
+            capo_quicksight.types.time_range_filter_value._redact_sensitive(
                 value["range_minimum_value"]
             )
         )
@@ -198,7 +198,7 @@ def redact_sensitive(value: TimeRangeFilter) -> dict[str, Any]:
         import capo_quicksight.types.time_range_filter_value
 
         out["range_maximum_value"] = (
-            capo_quicksight.types.time_range_filter_value.redact_sensitive(
+            capo_quicksight.types.time_range_filter_value._redact_sensitive(
                 value["range_maximum_value"]
             )
         )

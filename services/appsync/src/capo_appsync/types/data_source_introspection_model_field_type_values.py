@@ -11,5 +11,5 @@ DataSourceIntrospectionModelFieldTypeValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataSourceIntrospectionModelFieldTypeValues:
+def _deserialize_json(data: list) -> DataSourceIntrospectionModelFieldTypeValues:
     return [item for item in data if item is not None]

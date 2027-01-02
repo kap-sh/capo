@@ -14,7 +14,7 @@ class DeleteTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTokenRequest) -> dict:
     out: dict = {}
     out["TokenId"] = value["token_id"]
     return out

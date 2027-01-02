@@ -17,14 +17,14 @@ class HandOffTime(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HandOffTime) -> dict:
+def _serialize_aws_json_1_1(value: HandOffTime) -> dict:
     out: dict = {}
     out["HourOfDay"] = value.get("hour_of_day", 0)
     out["MinuteOfHour"] = value.get("minute_of_hour", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HandOffTime:
+def _deserialize_aws_json_1_1(data: dict) -> HandOffTime:
     out: HandOffTime = {}  # type: ignore[typeddict-item]
     if data.get("HourOfDay") is not None:
         out["hour_of_day"] = data["HourOfDay"]

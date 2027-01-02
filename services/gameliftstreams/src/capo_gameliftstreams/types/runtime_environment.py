@@ -17,24 +17,24 @@ class RuntimeEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeEnvironment) -> dict:
+def _serialize_json(value: RuntimeEnvironment) -> dict:
     out: dict = {}
     import capo_gameliftstreams.types.runtime_environment_type
 
-    out["Type"] = capo_gameliftstreams.types.runtime_environment_type.serialize_json(
+    out["Type"] = capo_gameliftstreams.types.runtime_environment_type._serialize_json(
         value["type"]
     )
     out["Version"] = value["version"]
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeEnvironment:
+def _deserialize_json(data: dict) -> RuntimeEnvironment:
     out: RuntimeEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_gameliftstreams.types.runtime_environment_type
 
         out["type"] = (
-            capo_gameliftstreams.types.runtime_environment_type.deserialize_json(
+            capo_gameliftstreams.types.runtime_environment_type._deserialize_json(
                 data["Type"]
             )
         )

@@ -32,12 +32,12 @@ VerificationResponseDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VerificationResponseDetails:
+def _deserialize_aws_json_1_0(data: dict) -> VerificationResponseDetails:
     if data.get("BusinessVerificationResponse") is not None:
         import capo_partnercentral_account.types.business_verification_response
 
         return {
-            "BusinessVerificationResponse": capo_partnercentral_account.types.business_verification_response.deserialize_aws_json_1_0(
+            "BusinessVerificationResponse": capo_partnercentral_account.types.business_verification_response._deserialize_aws_json_1_0(
                 data["BusinessVerificationResponse"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> VerificationResponseDetails:
         import capo_partnercentral_account.types.registrant_verification_response
 
         return {
-            "RegistrantVerificationResponse": capo_partnercentral_account.types.registrant_verification_response.deserialize_aws_json_1_0(
+            "RegistrantVerificationResponse": capo_partnercentral_account.types.registrant_verification_response._deserialize_aws_json_1_0(
                 data["RegistrantVerificationResponse"]
             )
         }
@@ -60,13 +60,13 @@ def deserialize_aws_json_1_0(data: dict) -> VerificationResponseDetails:
         )
 
 
-def redact_sensitive(value: VerificationResponseDetails) -> dict[str, Any]:
+def _redact_sensitive(value: VerificationResponseDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "BusinessVerificationResponse" in value:
         import capo_partnercentral_account.types.business_verification_response
 
         out["BusinessVerificationResponse"] = (
-            capo_partnercentral_account.types.business_verification_response.redact_sensitive(
+            capo_partnercentral_account.types.business_verification_response._redact_sensitive(
                 value["BusinessVerificationResponse"]
             )
         )

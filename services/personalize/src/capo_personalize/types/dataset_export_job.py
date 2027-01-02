@@ -40,7 +40,7 @@ class DatasetExportJob(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DatasetExportJob:
+def _deserialize_aws_json_1_1(data: dict) -> DatasetExportJob:
     out: DatasetExportJob = {}  # type: ignore[typeddict-item]
     if data.get("jobName") is not None:
         out["job_name"] = data["jobName"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetExportJob:
         import capo_personalize.types.ingestion_mode
 
         out["ingestion_mode"] = (
-            capo_personalize.types.ingestion_mode.deserialize_aws_json_1_1(
+            capo_personalize.types.ingestion_mode._deserialize_aws_json_1_1(
                 data["ingestionMode"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetExportJob:
         import capo_personalize.types.dataset_export_job_output
 
         out["job_output"] = (
-            capo_personalize.types.dataset_export_job_output.deserialize_aws_json_1_1(
+            capo_personalize.types.dataset_export_job_output._deserialize_aws_json_1_1(
                 data["jobOutput"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetExportJob:
         import capo_personalize.types.date
 
         out["creation_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["creationDateTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> DatasetExportJob:
         import capo_personalize.types.date
 
         out["last_updated_date_time"] = (
-            capo_personalize.types.date.deserialize_aws_json_1_1(
+            capo_personalize.types.date._deserialize_aws_json_1_1(
                 data["lastUpdatedDateTime"]
             )
         )

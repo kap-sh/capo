@@ -11,12 +11,12 @@ IssuePatchDeliverySkippedReasons: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> IssuePatchDeliverySkippedReasons:
+def _deserialize_json(data: list) -> IssuePatchDeliverySkippedReasons:
     import capo_continuum.types.delivery_reason
 
     out: IssuePatchDeliverySkippedReasons = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.delivery_reason.deserialize_json(item))
+        out.append(capo_continuum.types.delivery_reason._deserialize_json(item))
     return out

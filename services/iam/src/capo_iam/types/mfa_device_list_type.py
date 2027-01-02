@@ -11,19 +11,19 @@ mfaDeviceListType: TypeAlias = list["capo_iam.types.mfa_device.MFADevice"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> mfaDeviceListType:
+def _deserialize_query(el: Element) -> mfaDeviceListType:
     import capo_iam.types.mfa_device
 
     out: mfaDeviceListType = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.mfa_device.deserialize_query(child))
+        out.append(capo_iam.types.mfa_device._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> mfaDeviceListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> mfaDeviceListType:
     import capo_iam.types.mfa_device
 
     out: mfaDeviceListType = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.mfa_device.deserialize_query(child))
+        out.append(capo_iam.types.mfa_device._deserialize_query(child))
     return out

@@ -25,13 +25,13 @@ class ProfilingStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfilingStatus:
+def _deserialize_json(data: dict) -> ProfilingStatus:
     out: ProfilingStatus = {}  # type: ignore[typeddict-item]
     if data.get("latestAgentProfileReportedAt") is not None:
         import capo_codeguruprofiler.types.timestamp
 
         out["latest_agent_profile_reported_at"] = (
-            capo_codeguruprofiler.types.timestamp.deserialize_json(
+            capo_codeguruprofiler.types.timestamp._deserialize_json(
                 data["latestAgentProfileReportedAt"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ProfilingStatus:
         import capo_codeguruprofiler.types.aggregated_profile_time
 
         out["latest_aggregated_profile"] = (
-            capo_codeguruprofiler.types.aggregated_profile_time.deserialize_json(
+            capo_codeguruprofiler.types.aggregated_profile_time._deserialize_json(
                 data["latestAggregatedProfile"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ProfilingStatus:
         import capo_codeguruprofiler.types.timestamp
 
         out["latest_agent_orchestrated_at"] = (
-            capo_codeguruprofiler.types.timestamp.deserialize_json(
+            capo_codeguruprofiler.types.timestamp._deserialize_json(
                 data["latestAgentOrchestratedAt"]
             )
         )

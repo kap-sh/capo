@@ -22,18 +22,18 @@ class AutoTuneMaintenanceSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneMaintenanceSchedule) -> dict:
+def _serialize_json(value: AutoTuneMaintenanceSchedule) -> dict:
     out: dict = {}
     if "start_at" in value:
         import capo_elasticsearch_service.types.start_at
 
-        out["StartAt"] = capo_elasticsearch_service.types.start_at.serialize_json(
+        out["StartAt"] = capo_elasticsearch_service.types.start_at._serialize_json(
             value["start_at"]
         )
     if "duration" in value:
         import capo_elasticsearch_service.types.duration
 
-        out["Duration"] = capo_elasticsearch_service.types.duration.serialize_json(
+        out["Duration"] = capo_elasticsearch_service.types.duration._serialize_json(
             value["duration"]
         )
     if "cron_expression_for_recurrence" in value:
@@ -41,18 +41,18 @@ def serialize_json(value: AutoTuneMaintenanceSchedule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutoTuneMaintenanceSchedule:
+def _deserialize_json(data: dict) -> AutoTuneMaintenanceSchedule:
     out: AutoTuneMaintenanceSchedule = {}  # type: ignore[typeddict-item]
     if data.get("StartAt") is not None:
         import capo_elasticsearch_service.types.start_at
 
-        out["start_at"] = capo_elasticsearch_service.types.start_at.deserialize_json(
+        out["start_at"] = capo_elasticsearch_service.types.start_at._deserialize_json(
             data["StartAt"]
         )
     if data.get("Duration") is not None:
         import capo_elasticsearch_service.types.duration
 
-        out["duration"] = capo_elasticsearch_service.types.duration.deserialize_json(
+        out["duration"] = capo_elasticsearch_service.types.duration._deserialize_json(
             data["Duration"]
         )
     if data.get("CronExpressionForRecurrence") is not None:

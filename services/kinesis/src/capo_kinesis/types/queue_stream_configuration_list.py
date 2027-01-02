@@ -11,18 +11,18 @@ QueueStreamConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueStreamConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: QueueStreamConfigurationList) -> list:
     import capo_kinesis.types.queue_stream_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kinesis.types.queue_stream_configuration.serialize_aws_json_1_1(item)
+            capo_kinesis.types.queue_stream_configuration._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> QueueStreamConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> QueueStreamConfigurationList:
     import capo_kinesis.types.queue_stream_configuration
 
     out: QueueStreamConfigurationList = []
@@ -30,6 +30,8 @@ def deserialize_aws_json_1_1(data: list) -> QueueStreamConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.queue_stream_configuration.deserialize_aws_json_1_1(item)
+            capo_kinesis.types.queue_stream_configuration._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

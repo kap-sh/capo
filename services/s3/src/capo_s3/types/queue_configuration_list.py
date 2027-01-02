@@ -13,37 +13,37 @@ QueueConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: QueueConfigurationList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: QueueConfigurationList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_s3.types.queue_configuration
 
-        capo_s3.types.queue_configuration.serialize_xml(item, el, "member")
+        capo_s3.types.queue_configuration._serialize_xml(item, el, "member")
 
 
-def deserialize_xml(el: Element) -> QueueConfigurationList:
+def _deserialize_xml(el: Element) -> QueueConfigurationList:
     import capo_s3.types.queue_configuration
 
     out: QueueConfigurationList = []
     for child in el.findall("member"):
-        out.append(capo_s3.types.queue_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.queue_configuration._deserialize_xml(child))
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: QueueConfigurationList, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3.types.queue_configuration
 
-        capo_s3.types.queue_configuration.serialize_xml(item, parent, tag)
+        capo_s3.types.queue_configuration._serialize_xml(item, parent, tag)
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> QueueConfigurationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> QueueConfigurationList:
     import capo_s3.types.queue_configuration
 
     out: QueueConfigurationList = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.queue_configuration.deserialize_xml(child))
+        out.append(capo_s3.types.queue_configuration._deserialize_xml(child))
     return out

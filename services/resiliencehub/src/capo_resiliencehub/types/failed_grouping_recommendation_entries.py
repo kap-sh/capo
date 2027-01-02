@@ -11,7 +11,7 @@ FailedGroupingRecommendationEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedGroupingRecommendationEntries:
+def _deserialize_json(data: list) -> FailedGroupingRecommendationEntries:
     import capo_resiliencehub.types.failed_grouping_recommendation_entry
 
     out: FailedGroupingRecommendationEntries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> FailedGroupingRecommendationEntries:
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.failed_grouping_recommendation_entry.deserialize_json(
+            capo_resiliencehub.types.failed_grouping_recommendation_entry._deserialize_json(
                 item
             )
         )

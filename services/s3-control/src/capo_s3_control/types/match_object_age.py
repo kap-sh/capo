@@ -18,13 +18,13 @@ class MatchObjectAge(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: MatchObjectAge, parent: Element, tag: str) -> None:
+def _serialize_xml(value: MatchObjectAge, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "DaysGreaterThan").text = str(value.get("days_greater_than", 0))
     SubElement(el, "DaysLessThan").text = str(value.get("days_less_than", 0))
 
 
-def deserialize_xml(el: Element) -> MatchObjectAge:
+def _deserialize_xml(el: Element) -> MatchObjectAge:
     out: MatchObjectAge = {}  # type: ignore[typeddict-item]
     child_days_greater_than = el.find("DaysGreaterThan")
     if child_days_greater_than is not None:

@@ -31,13 +31,13 @@ class MonitoringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitoringConfiguration) -> dict:
+def _serialize_json(value: MonitoringConfiguration) -> dict:
     out: dict = {}
     if "s3_monitoring_configuration" in value:
         import capo_emr_serverless.types.s3_monitoring_configuration
 
         out["s3MonitoringConfiguration"] = (
-            capo_emr_serverless.types.s3_monitoring_configuration.serialize_json(
+            capo_emr_serverless.types.s3_monitoring_configuration._serialize_json(
                 value["s3_monitoring_configuration"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: MonitoringConfiguration) -> dict:
         import capo_emr_serverless.types.managed_persistence_monitoring_configuration
 
         out["managedPersistenceMonitoringConfiguration"] = (
-            capo_emr_serverless.types.managed_persistence_monitoring_configuration.serialize_json(
+            capo_emr_serverless.types.managed_persistence_monitoring_configuration._serialize_json(
                 value["managed_persistence_monitoring_configuration"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: MonitoringConfiguration) -> dict:
         import capo_emr_serverless.types.cloud_watch_logging_configuration
 
         out["cloudWatchLoggingConfiguration"] = (
-            capo_emr_serverless.types.cloud_watch_logging_configuration.serialize_json(
+            capo_emr_serverless.types.cloud_watch_logging_configuration._serialize_json(
                 value["cloud_watch_logging_configuration"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: MonitoringConfiguration) -> dict:
         import capo_emr_serverless.types.prometheus_monitoring_configuration
 
         out["prometheusMonitoringConfiguration"] = (
-            capo_emr_serverless.types.prometheus_monitoring_configuration.serialize_json(
+            capo_emr_serverless.types.prometheus_monitoring_configuration._serialize_json(
                 value["prometheus_monitoring_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MonitoringConfiguration:
+def _deserialize_json(data: dict) -> MonitoringConfiguration:
     out: MonitoringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3MonitoringConfiguration") is not None:
         import capo_emr_serverless.types.s3_monitoring_configuration
 
         out["s3_monitoring_configuration"] = (
-            capo_emr_serverless.types.s3_monitoring_configuration.deserialize_json(
+            capo_emr_serverless.types.s3_monitoring_configuration._deserialize_json(
                 data["s3MonitoringConfiguration"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> MonitoringConfiguration:
         import capo_emr_serverless.types.managed_persistence_monitoring_configuration
 
         out["managed_persistence_monitoring_configuration"] = (
-            capo_emr_serverless.types.managed_persistence_monitoring_configuration.deserialize_json(
+            capo_emr_serverless.types.managed_persistence_monitoring_configuration._deserialize_json(
                 data["managedPersistenceMonitoringConfiguration"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> MonitoringConfiguration:
         import capo_emr_serverless.types.cloud_watch_logging_configuration
 
         out["cloud_watch_logging_configuration"] = (
-            capo_emr_serverless.types.cloud_watch_logging_configuration.deserialize_json(
+            capo_emr_serverless.types.cloud_watch_logging_configuration._deserialize_json(
                 data["cloudWatchLoggingConfiguration"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> MonitoringConfiguration:
         import capo_emr_serverless.types.prometheus_monitoring_configuration
 
         out["prometheus_monitoring_configuration"] = (
-            capo_emr_serverless.types.prometheus_monitoring_configuration.deserialize_json(
+            capo_emr_serverless.types.prometheus_monitoring_configuration._deserialize_json(
                 data["prometheusMonitoringConfiguration"]
             )
         )

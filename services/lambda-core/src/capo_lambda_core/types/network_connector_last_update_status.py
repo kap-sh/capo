@@ -11,5 +11,5 @@ NetworkConnectorLastUpdateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NetworkConnectorLastUpdateStatus:
+def _deserialize_json(data: str) -> NetworkConnectorLastUpdateStatus:
     return cast(NetworkConnectorLastUpdateStatus, data)

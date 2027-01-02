@@ -20,32 +20,32 @@ class AwsOpenSearchServiceDomainVpcOptionsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsOpenSearchServiceDomainVpcOptionsDetails) -> dict:
+def _serialize_json(value: AwsOpenSearchServiceDomainVpcOptionsDetails) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["SecurityGroupIds"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["SubnetIds"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["SubnetIds"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["subnet_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainVpcOptionsDetails:
+def _deserialize_json(data: dict) -> AwsOpenSearchServiceDomainVpcOptionsDetails:
     out: AwsOpenSearchServiceDomainVpcOptionsDetails = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIds") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["security_group_ids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AwsOpenSearchServiceDomainVpcOptionsDetails:
         import capo_securityhub.types.non_empty_string_list
 
         out["subnet_ids"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["SubnetIds"]
             )
         )

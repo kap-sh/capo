@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BlueGreenDeploymentNotFoundFault":
-            raise capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault.from_query(
+            raise capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidBlueGreenDeploymentStateFault":
-            raise capo_rds.errors.invalid_blue_green_deployment_state_fault.InvalidBlueGreenDeploymentStateFault.from_query(
+            raise capo_rds.errors.invalid_blue_green_deployment_state_fault.InvalidBlueGreenDeploymentStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.switchover_blue_green_deployment_response.SwitchoverBlueGreenDeploymentResponse:
     root = fromstring(response.read())
     result = root.find("SwitchoverBlueGreenDeploymentResult")
-    out: capo_rds.types.switchover_blue_green_deployment_response.SwitchoverBlueGreenDeploymentResponse = capo_rds.types.switchover_blue_green_deployment_response.deserialize_query(
+    out: capo_rds.types.switchover_blue_green_deployment_response.SwitchoverBlueGreenDeploymentResponse = capo_rds.types.switchover_blue_green_deployment_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.switchover_blue_green_deployment_response.SwitchoverBlueGreenDeploymentResponse:
     root = fromstring(await response.aread())
     result = root.find("SwitchoverBlueGreenDeploymentResult")
-    out: capo_rds.types.switchover_blue_green_deployment_response.SwitchoverBlueGreenDeploymentResponse = capo_rds.types.switchover_blue_green_deployment_response.deserialize_query(
+    out: capo_rds.types.switchover_blue_green_deployment_response.SwitchoverBlueGreenDeploymentResponse = capo_rds.types.switchover_blue_green_deployment_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SwitchoverBlueGreenDeployment"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.switchover_blue_green_deployment_request.serialize_query(
+    capo_rds.types.switchover_blue_green_deployment_request._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

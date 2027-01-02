@@ -60,21 +60,21 @@ class ColorCorrector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorCorrector) -> dict:
+def _serialize_json(value: ColorCorrector) -> dict:
     out: dict = {}
     if "brightness" in value:
         out["brightness"] = value["brightness"]
     if "clip_limits" in value:
         import capo_mediaconvert.types.clip_limits
 
-        out["clipLimits"] = capo_mediaconvert.types.clip_limits.serialize_json(
+        out["clipLimits"] = capo_mediaconvert.types.clip_limits._serialize_json(
             value["clip_limits"]
         )
     if "color_space_conversion" in value:
         import capo_mediaconvert.types.color_space_conversion
 
         out["colorSpaceConversion"] = (
-            capo_mediaconvert.types.color_space_conversion.serialize_json(
+            capo_mediaconvert.types.color_space_conversion._serialize_json(
                 value["color_space_conversion"]
             )
         )
@@ -83,14 +83,14 @@ def serialize_json(value: ColorCorrector) -> dict:
     if "hdr10_metadata" in value:
         import capo_mediaconvert.types.hdr10_metadata
 
-        out["hdr10Metadata"] = capo_mediaconvert.types.hdr10_metadata.serialize_json(
+        out["hdr10Metadata"] = capo_mediaconvert.types.hdr10_metadata._serialize_json(
             value["hdr10_metadata"]
         )
     if "hdr_to_sdr_tone_mapper" in value:
         import capo_mediaconvert.types.hdr_to_sdr_tone_mapper
 
         out["hdrToSdrToneMapper"] = (
-            capo_mediaconvert.types.hdr_to_sdr_tone_mapper.serialize_json(
+            capo_mediaconvert.types.hdr_to_sdr_tone_mapper._serialize_json(
                 value["hdr_to_sdr_tone_mapper"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_json(value: ColorCorrector) -> dict:
         import capo_mediaconvert.types.sample_range_conversion
 
         out["sampleRangeConversion"] = (
-            capo_mediaconvert.types.sample_range_conversion.serialize_json(
+            capo_mediaconvert.types.sample_range_conversion._serialize_json(
                 value["sample_range_conversion"]
             )
         )
@@ -113,21 +113,21 @@ def serialize_json(value: ColorCorrector) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ColorCorrector:
+def _deserialize_json(data: dict) -> ColorCorrector:
     out: ColorCorrector = {}  # type: ignore[typeddict-item]
     if data.get("brightness") is not None:
         out["brightness"] = data["brightness"]
     if data.get("clipLimits") is not None:
         import capo_mediaconvert.types.clip_limits
 
-        out["clip_limits"] = capo_mediaconvert.types.clip_limits.deserialize_json(
+        out["clip_limits"] = capo_mediaconvert.types.clip_limits._deserialize_json(
             data["clipLimits"]
         )
     if data.get("colorSpaceConversion") is not None:
         import capo_mediaconvert.types.color_space_conversion
 
         out["color_space_conversion"] = (
-            capo_mediaconvert.types.color_space_conversion.deserialize_json(
+            capo_mediaconvert.types.color_space_conversion._deserialize_json(
                 data["colorSpaceConversion"]
             )
         )
@@ -136,14 +136,16 @@ def deserialize_json(data: dict) -> ColorCorrector:
     if data.get("hdr10Metadata") is not None:
         import capo_mediaconvert.types.hdr10_metadata
 
-        out["hdr10_metadata"] = capo_mediaconvert.types.hdr10_metadata.deserialize_json(
-            data["hdr10Metadata"]
+        out["hdr10_metadata"] = (
+            capo_mediaconvert.types.hdr10_metadata._deserialize_json(
+                data["hdr10Metadata"]
+            )
         )
     if data.get("hdrToSdrToneMapper") is not None:
         import capo_mediaconvert.types.hdr_to_sdr_tone_mapper
 
         out["hdr_to_sdr_tone_mapper"] = (
-            capo_mediaconvert.types.hdr_to_sdr_tone_mapper.deserialize_json(
+            capo_mediaconvert.types.hdr_to_sdr_tone_mapper._deserialize_json(
                 data["hdrToSdrToneMapper"]
             )
         )
@@ -155,7 +157,7 @@ def deserialize_json(data: dict) -> ColorCorrector:
         import capo_mediaconvert.types.sample_range_conversion
 
         out["sample_range_conversion"] = (
-            capo_mediaconvert.types.sample_range_conversion.deserialize_json(
+            capo_mediaconvert.types.sample_range_conversion._deserialize_json(
                 data["sampleRangeConversion"]
             )
         )

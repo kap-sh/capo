@@ -19,12 +19,12 @@ class PutTableBucketLoggingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTableBucketLoggingRequest) -> dict:
+def _serialize_json(value: PutTableBucketLoggingRequest) -> dict:
     out: dict = {}
     import capo_s3tables.types.table_bucket_logging_status
 
     out["tableBucketLoggingStatus"] = (
-        capo_s3tables.types.table_bucket_logging_status.serialize_json(
+        capo_s3tables.types.table_bucket_logging_status._serialize_json(
             value["table_bucket_logging_status"]
         )
     )

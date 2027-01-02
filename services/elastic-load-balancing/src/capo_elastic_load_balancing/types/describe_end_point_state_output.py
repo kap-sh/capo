@@ -18,14 +18,14 @@ class DescribeEndPointStateOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeEndPointStateOutput:
+def _deserialize_query(el: Element) -> DescribeEndPointStateOutput:
     out: DescribeEndPointStateOutput = {}  # type: ignore[typeddict-item]
     child_instance_states = el.find("InstanceStates")
     if child_instance_states is not None:
         import capo_elastic_load_balancing.types.instance_states
 
         out["instance_states"] = (
-            capo_elastic_load_balancing.types.instance_states.deserialize_query(
+            capo_elastic_load_balancing.types.instance_states._deserialize_query(
                 child_instance_states
             )
         )

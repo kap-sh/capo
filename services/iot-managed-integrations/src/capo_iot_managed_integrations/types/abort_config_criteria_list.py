@@ -11,20 +11,20 @@ AbortConfigCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortConfigCriteriaList) -> list:
+def _serialize_json(value: AbortConfigCriteriaList) -> list:
     import capo_iot_managed_integrations.types.abort_config_criteria
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_managed_integrations.types.abort_config_criteria.serialize_json(
+            capo_iot_managed_integrations.types.abort_config_criteria._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AbortConfigCriteriaList:
+def _deserialize_json(data: list) -> AbortConfigCriteriaList:
     import capo_iot_managed_integrations.types.abort_config_criteria
 
     out: AbortConfigCriteriaList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AbortConfigCriteriaList:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.abort_config_criteria.deserialize_json(
+            capo_iot_managed_integrations.types.abort_config_criteria._deserialize_json(
                 item
             )
         )

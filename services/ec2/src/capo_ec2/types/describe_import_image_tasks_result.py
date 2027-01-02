@@ -21,14 +21,14 @@ class DescribeImportImageTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeImportImageTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeImportImageTasksResult:
     out: DescribeImportImageTasksResult = {}  # type: ignore[typeddict-item]
     child_import_image_tasks = el.find("importImageTaskSet")
     if child_import_image_tasks is not None:
         import capo_ec2.types.import_image_task_list
 
         out["import_image_tasks"] = (
-            capo_ec2.types.import_image_task_list.deserialize_ec2_query(
+            capo_ec2.types.import_image_task_list._deserialize_ec2_query(
                 child_import_image_tasks
             )
         )
@@ -38,13 +38,13 @@ def deserialize_ec2_query(el: Element) -> DescribeImportImageTasksResult:
     return out
 
 
-def redact_sensitive(value: DescribeImportImageTasksResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeImportImageTasksResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_image_tasks" in value:
         import capo_ec2.types.import_image_task_list
 
         out["import_image_tasks"] = (
-            capo_ec2.types.import_image_task_list.redact_sensitive(
+            capo_ec2.types.import_image_task_list._redact_sensitive(
                 value["import_image_tasks"]
             )
         )

@@ -11,7 +11,7 @@ AIRecommendationPriceFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AIRecommendationPriceFilterList:
+def _deserialize_aws_json_1_1(data: list) -> AIRecommendationPriceFilterList:
     import capo_sagemaker.types.ai_recommendation_price_filter
 
     out: AIRecommendationPriceFilterList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AIRecommendationPriceFilterList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_recommendation_price_filter.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_price_filter._deserialize_aws_json_1_1(
                 item
             )
         )

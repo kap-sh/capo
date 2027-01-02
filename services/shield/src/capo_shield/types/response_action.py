@@ -17,62 +17,62 @@ class ResponseAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseAction) -> dict:
+def _serialize_aws_json_1_1(value: ResponseAction) -> dict:
     out: dict = {}
     if "block" in value:
         import capo_shield.types.block_action
 
-        out["Block"] = capo_shield.types.block_action.serialize_aws_json_1_1(
+        out["Block"] = capo_shield.types.block_action._serialize_aws_json_1_1(
             value["block"]
         )
     if "count" in value:
         import capo_shield.types.count_action
 
-        out["Count"] = capo_shield.types.count_action.serialize_aws_json_1_1(
+        out["Count"] = capo_shield.types.count_action._serialize_aws_json_1_1(
             value["count"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResponseAction:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseAction:
     out: ResponseAction = {}  # type: ignore[typeddict-item]
     if data.get("Block") is not None:
         import capo_shield.types.block_action
 
-        out["block"] = capo_shield.types.block_action.deserialize_aws_json_1_1(
+        out["block"] = capo_shield.types.block_action._deserialize_aws_json_1_1(
             data["Block"]
         )
     if data.get("Count") is not None:
         import capo_shield.types.count_action
 
-        out["count"] = capo_shield.types.count_action.deserialize_aws_json_1_1(
+        out["count"] = capo_shield.types.count_action._deserialize_aws_json_1_1(
             data["Count"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResponseAction) -> dict:
+def _serialize_cbor(value: ResponseAction) -> dict:
     out: dict = {}
     if "block" in value:
         import capo_shield.types.block_action
 
-        out["Block"] = capo_shield.types.block_action.serialize_cbor(value["block"])
+        out["Block"] = capo_shield.types.block_action._serialize_cbor(value["block"])
     if "count" in value:
         import capo_shield.types.count_action
 
-        out["Count"] = capo_shield.types.count_action.serialize_cbor(value["count"])
+        out["Count"] = capo_shield.types.count_action._serialize_cbor(value["count"])
     return out
 
 
-def deserialize_cbor(data: dict) -> ResponseAction:
+def _deserialize_cbor(data: dict) -> ResponseAction:
     out: ResponseAction = {}  # type: ignore[typeddict-item]
     if data.get("Block") is not None:
         import capo_shield.types.block_action
 
-        out["block"] = capo_shield.types.block_action.deserialize_cbor(data["Block"])
+        out["block"] = capo_shield.types.block_action._deserialize_cbor(data["Block"])
     if data.get("Count") is not None:
         import capo_shield.types.count_action
 
-        out["count"] = capo_shield.types.count_action.deserialize_cbor(data["Count"])
+        out["count"] = capo_shield.types.count_action._deserialize_cbor(data["Count"])
     return out

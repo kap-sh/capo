@@ -19,13 +19,13 @@ class ListQueueEnvironmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQueueEnvironmentsResponse:
+def _deserialize_json(data: dict) -> ListQueueEnvironmentsResponse:
     out: ListQueueEnvironmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("environments") is not None:
         import capo_deadline.types.queue_environment_summaries
 
         out["environments"] = (
-            capo_deadline.types.queue_environment_summaries.deserialize_json(
+            capo_deadline.types.queue_environment_summaries._deserialize_json(
                 data["environments"]
             )
         )

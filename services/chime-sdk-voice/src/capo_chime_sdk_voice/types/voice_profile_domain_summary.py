@@ -38,7 +38,7 @@ class VoiceProfileDomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VoiceProfileDomainSummary:
+def _deserialize_json(data: dict) -> VoiceProfileDomainSummary:
     out: VoiceProfileDomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("VoiceProfileDomainId") is not None:
         out["voice_profile_domain_id"] = data["VoiceProfileDomainId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> VoiceProfileDomainSummary:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["created_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["CreatedTimestamp"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_json(data: dict) -> VoiceProfileDomainSummary:
         import capo_chime_sdk_voice.types.iso8601_timestamp
 
         out["updated_timestamp"] = (
-            capo_chime_sdk_voice.types.iso8601_timestamp.deserialize_json(
+            capo_chime_sdk_voice.types.iso8601_timestamp._deserialize_json(
                 data["UpdatedTimestamp"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VoiceProfileDomainSummary) -> dict[str, Any]:
+def _redact_sensitive(value: VoiceProfileDomainSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "voice_profile_domain_arn" in value:
         out["voice_profile_domain_arn"] = "*** Sensitive Data Redacted ***"

@@ -42,7 +42,7 @@ def handle_response(
 ) -> capo_cloudformation.types.describe_stack_drift_detection_status_output.DescribeStackDriftDetectionStatusOutput:
     root = fromstring(response.read())
     result = root.find("DescribeStackDriftDetectionStatusResult")
-    out: capo_cloudformation.types.describe_stack_drift_detection_status_output.DescribeStackDriftDetectionStatusOutput = capo_cloudformation.types.describe_stack_drift_detection_status_output.deserialize_query(
+    out: capo_cloudformation.types.describe_stack_drift_detection_status_output.DescribeStackDriftDetectionStatusOutput = capo_cloudformation.types.describe_stack_drift_detection_status_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -53,7 +53,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.describe_stack_drift_detection_status_output.DescribeStackDriftDetectionStatusOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeStackDriftDetectionStatusResult")
-    out: capo_cloudformation.types.describe_stack_drift_detection_status_output.DescribeStackDriftDetectionStatusOutput = capo_cloudformation.types.describe_stack_drift_detection_status_output.deserialize_query(
+    out: capo_cloudformation.types.describe_stack_drift_detection_status_output.DescribeStackDriftDetectionStatusOutput = capo_cloudformation.types.describe_stack_drift_detection_status_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -105,7 +105,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeStackDriftDetectionStatus"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.describe_stack_drift_detection_status_input.serialize_query(
+    capo_cloudformation.types.describe_stack_drift_detection_status_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

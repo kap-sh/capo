@@ -24,13 +24,13 @@ class HPOConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HPOConfig) -> dict:
+def _serialize_aws_json_1_1(value: HPOConfig) -> dict:
     out: dict = {}
     if "hpo_objective" in value:
         import capo_personalize.types.hpo_objective
 
         out["hpoObjective"] = (
-            capo_personalize.types.hpo_objective.serialize_aws_json_1_1(
+            capo_personalize.types.hpo_objective._serialize_aws_json_1_1(
                 value["hpo_objective"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: HPOConfig) -> dict:
         import capo_personalize.types.hpo_resource_config
 
         out["hpoResourceConfig"] = (
-            capo_personalize.types.hpo_resource_config.serialize_aws_json_1_1(
+            capo_personalize.types.hpo_resource_config._serialize_aws_json_1_1(
                 value["hpo_resource_config"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: HPOConfig) -> dict:
         import capo_personalize.types.hyper_parameter_ranges
 
         out["algorithmHyperParameterRanges"] = (
-            capo_personalize.types.hyper_parameter_ranges.serialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameter_ranges._serialize_aws_json_1_1(
                 value["algorithm_hyper_parameter_ranges"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HPOConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HPOConfig:
     out: HPOConfig = {}  # type: ignore[typeddict-item]
     if data.get("hpoObjective") is not None:
         import capo_personalize.types.hpo_objective
 
         out["hpo_objective"] = (
-            capo_personalize.types.hpo_objective.deserialize_aws_json_1_1(
+            capo_personalize.types.hpo_objective._deserialize_aws_json_1_1(
                 data["hpoObjective"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> HPOConfig:
         import capo_personalize.types.hpo_resource_config
 
         out["hpo_resource_config"] = (
-            capo_personalize.types.hpo_resource_config.deserialize_aws_json_1_1(
+            capo_personalize.types.hpo_resource_config._deserialize_aws_json_1_1(
                 data["hpoResourceConfig"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> HPOConfig:
         import capo_personalize.types.hyper_parameter_ranges
 
         out["algorithm_hyper_parameter_ranges"] = (
-            capo_personalize.types.hyper_parameter_ranges.deserialize_aws_json_1_1(
+            capo_personalize.types.hyper_parameter_ranges._deserialize_aws_json_1_1(
                 data["algorithmHyperParameterRanges"]
             )
         )

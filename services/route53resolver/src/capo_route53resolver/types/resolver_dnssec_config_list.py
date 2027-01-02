@@ -11,7 +11,7 @@ ResolverDnssecConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResolverDnssecConfigList:
+def _deserialize_aws_json_1_1(data: list) -> ResolverDnssecConfigList:
     import capo_route53resolver.types.resolver_dnssec_config
 
     out: ResolverDnssecConfigList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ResolverDnssecConfigList:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.resolver_dnssec_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_dnssec_config._deserialize_aws_json_1_1(
                 item
             )
         )

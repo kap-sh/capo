@@ -9,9 +9,9 @@ CapacityProviderPredefinedMetricType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityProviderPredefinedMetricType) -> str:
+def _serialize_json(value: CapacityProviderPredefinedMetricType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CapacityProviderPredefinedMetricType:
+def _deserialize_json(data: str) -> CapacityProviderPredefinedMetricType:
     return cast(CapacityProviderPredefinedMetricType, data)

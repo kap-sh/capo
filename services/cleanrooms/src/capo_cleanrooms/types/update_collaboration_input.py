@@ -29,7 +29,7 @@ class UpdateCollaborationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCollaborationInput) -> dict:
+def _serialize_json(value: UpdateCollaborationInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -38,7 +38,7 @@ def serialize_json(value: UpdateCollaborationInput) -> dict:
     if "analytics_engine" in value:
         import capo_cleanrooms.types.analytics_engine
 
-        out["analyticsEngine"] = capo_cleanrooms.types.analytics_engine.serialize_json(
+        out["analyticsEngine"] = capo_cleanrooms.types.analytics_engine._serialize_json(
             value["analytics_engine"]
         )
     return out

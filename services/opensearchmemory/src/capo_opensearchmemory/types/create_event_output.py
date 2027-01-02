@@ -16,13 +16,13 @@ class CreateEventOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateEventOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateEventOutput:
     out: CreateEventOutput = {}  # type: ignore[typeddict-item]
     if data.get("event") is not None:
         import capo_opensearchmemory.types.event_detail
 
         out["event"] = (
-            capo_opensearchmemory.types.event_detail.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_detail._deserialize_aws_json_1_0(
                 data["event"]
             )
         )

@@ -16,7 +16,7 @@ class BackendAuthSocialProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BackendAuthSocialProviderConfig) -> dict:
+def _serialize_json(value: BackendAuthSocialProviderConfig) -> dict:
     out: dict = {}
     if "client_id" in value:
         out["client_id"] = value["client_id"]
@@ -25,7 +25,7 @@ def serialize_json(value: BackendAuthSocialProviderConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BackendAuthSocialProviderConfig:
+def _deserialize_json(data: dict) -> BackendAuthSocialProviderConfig:
     out: BackendAuthSocialProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("client_id") is not None:
         out["client_id"] = data["client_id"]

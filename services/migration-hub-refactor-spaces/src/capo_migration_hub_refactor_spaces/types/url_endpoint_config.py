@@ -16,7 +16,7 @@ class UrlEndpointConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UrlEndpointConfig:
+def _deserialize_json(data: dict) -> UrlEndpointConfig:
     out: UrlEndpointConfig = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]

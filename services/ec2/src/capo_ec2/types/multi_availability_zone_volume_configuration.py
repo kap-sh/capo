@@ -23,7 +23,7 @@ class MultiAvailabilityZoneVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: MultiAvailabilityZoneVolumeConfiguration,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -32,27 +32,27 @@ def serialize_ec2_query(
     if "configuration_type" in value:
         import capo_ec2.types.multi_az_configuration_type
 
-        capo_ec2.types.multi_az_configuration_type.serialize_ec2_query(
+        capo_ec2.types.multi_az_configuration_type._serialize_ec2_query(
             value["configuration_type"], pairs, f"{key_prefix}ConfigurationType"
         )
     if "standby_availability_zones" in value:
         import capo_ec2.types.standby_volume_availability_zone_list
 
-        capo_ec2.types.standby_volume_availability_zone_list.serialize_ec2_query(
+        capo_ec2.types.standby_volume_availability_zone_list._serialize_ec2_query(
             value["standby_availability_zones"],
             pairs,
             f"{key_prefix}StandbyAvailabilityZone",
         )
 
 
-def deserialize_ec2_query(el: Element) -> MultiAvailabilityZoneVolumeConfiguration:
+def _deserialize_ec2_query(el: Element) -> MultiAvailabilityZoneVolumeConfiguration:
     out: MultiAvailabilityZoneVolumeConfiguration = {}  # type: ignore[typeddict-item]
     child_configuration_type = el.find("configurationType")
     if child_configuration_type is not None:
         import capo_ec2.types.multi_az_configuration_type
 
         out["configuration_type"] = (
-            capo_ec2.types.multi_az_configuration_type.deserialize_ec2_query(
+            capo_ec2.types.multi_az_configuration_type._deserialize_ec2_query(
                 child_configuration_type
             )
         )
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> MultiAvailabilityZoneVolumeConfigurati
         import capo_ec2.types.standby_volume_availability_zone_list
 
         out["standby_availability_zones"] = (
-            capo_ec2.types.standby_volume_availability_zone_list.deserialize_ec2_query(
+            capo_ec2.types.standby_volume_availability_zone_list._deserialize_ec2_query(
                 child_standby_availability_zones
             )
         )

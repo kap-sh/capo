@@ -29,7 +29,7 @@ class SftpConnectorConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SftpConnectorConfig) -> dict:
+def _serialize_aws_json_1_1(value: SftpConnectorConfig) -> dict:
     out: dict = {}
     if "user_secret_id" in value:
         out["UserSecretId"] = value["user_secret_id"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: SftpConnectorConfig) -> dict:
         import capo_transfer.types.sftp_connector_trusted_host_key_list
 
         out["TrustedHostKeys"] = (
-            capo_transfer.types.sftp_connector_trusted_host_key_list.serialize_aws_json_1_1(
+            capo_transfer.types.sftp_connector_trusted_host_key_list._serialize_aws_json_1_1(
                 value["trusted_host_keys"]
             )
         )
@@ -46,14 +46,14 @@ def serialize_aws_json_1_1(value: SftpConnectorConfig) -> dict:
         import capo_transfer.types.secret_version_stage_list
 
         out["OrderedUserSecretVersionStages"] = (
-            capo_transfer.types.secret_version_stage_list.serialize_aws_json_1_1(
+            capo_transfer.types.secret_version_stage_list._serialize_aws_json_1_1(
                 value["ordered_user_secret_version_stages"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SftpConnectorConfig:
+def _deserialize_aws_json_1_1(data: dict) -> SftpConnectorConfig:
     out: SftpConnectorConfig = {}  # type: ignore[typeddict-item]
     if data.get("UserSecretId") is not None:
         out["user_secret_id"] = data["UserSecretId"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> SftpConnectorConfig:
         import capo_transfer.types.sftp_connector_trusted_host_key_list
 
         out["trusted_host_keys"] = (
-            capo_transfer.types.sftp_connector_trusted_host_key_list.deserialize_aws_json_1_1(
+            capo_transfer.types.sftp_connector_trusted_host_key_list._deserialize_aws_json_1_1(
                 data["TrustedHostKeys"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> SftpConnectorConfig:
         import capo_transfer.types.secret_version_stage_list
 
         out["ordered_user_secret_version_stages"] = (
-            capo_transfer.types.secret_version_stage_list.deserialize_aws_json_1_1(
+            capo_transfer.types.secret_version_stage_list._deserialize_aws_json_1_1(
                 data["OrderedUserSecretVersionStages"]
             )
         )

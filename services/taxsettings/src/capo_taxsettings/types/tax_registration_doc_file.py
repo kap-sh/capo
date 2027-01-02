@@ -17,12 +17,12 @@ class TaxRegistrationDocFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaxRegistrationDocFile) -> dict:
+def _serialize_json(value: TaxRegistrationDocFile) -> dict:
     out: dict = {}
     out["fileName"] = value["file_name"]
     import capo_taxsettings.types.file_blob
 
-    out["fileContent"] = capo_taxsettings.types.file_blob.serialize_json(
+    out["fileContent"] = capo_taxsettings.types.file_blob._serialize_json(
         value["file_content"]
     )
     return out

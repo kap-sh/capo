@@ -7,9 +7,9 @@ TagTarget: TypeAlias = Literal["S3_OBJECT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagTarget) -> str:
+def _serialize_json(value: TagTarget) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TagTarget:
+def _deserialize_json(data: str) -> TagTarget:
     return cast(TagTarget, data)

@@ -9,21 +9,21 @@ AlternateKeyList: TypeAlias = list["capo_m2.types.alternate_key.AlternateKey"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlternateKeyList) -> list:
+def _serialize_json(value: AlternateKeyList) -> list:
     import capo_m2.types.alternate_key
 
     out: list = []
     for item in value:
-        out.append(capo_m2.types.alternate_key.serialize_json(item))
+        out.append(capo_m2.types.alternate_key._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AlternateKeyList:
+def _deserialize_json(data: list) -> AlternateKeyList:
     import capo_m2.types.alternate_key
 
     out: AlternateKeyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_m2.types.alternate_key.deserialize_json(item))
+        out.append(capo_m2.types.alternate_key._deserialize_json(item))
     return out

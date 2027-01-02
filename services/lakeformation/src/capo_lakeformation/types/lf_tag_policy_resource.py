@@ -25,18 +25,18 @@ class LFTagPolicyResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LFTagPolicyResource) -> dict:
+def _serialize_json(value: LFTagPolicyResource) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.resource_type
 
-    out["ResourceType"] = capo_lakeformation.types.resource_type.serialize_json(
+    out["ResourceType"] = capo_lakeformation.types.resource_type._serialize_json(
         value["resource_type"]
     )
     import capo_lakeformation.types.expression
 
-    out["Expression"] = capo_lakeformation.types.expression.serialize_json(
+    out["Expression"] = capo_lakeformation.types.expression._serialize_json(
         value.get("expression", [])
     )
     if "expression_name" in value:
@@ -44,14 +44,14 @@ def serialize_json(value: LFTagPolicyResource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LFTagPolicyResource:
+def _deserialize_json(data: dict) -> LFTagPolicyResource:
     out: LFTagPolicyResource = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
     if data.get("ResourceType") is not None:
         import capo_lakeformation.types.resource_type
 
-        out["resource_type"] = capo_lakeformation.types.resource_type.deserialize_json(
+        out["resource_type"] = capo_lakeformation.types.resource_type._deserialize_json(
             data["ResourceType"]
         )
     else:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> LFTagPolicyResource:
     if data.get("Expression") is not None:
         import capo_lakeformation.types.expression
 
-        out["expression"] = capo_lakeformation.types.expression.deserialize_json(
+        out["expression"] = capo_lakeformation.types.expression._deserialize_json(
             data["Expression"]
         )
     else:

@@ -15,12 +15,12 @@ class GetAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAssociationOutput:
+def _deserialize_json(data: dict) -> GetAssociationOutput:
     out: GetAssociationOutput = {}  # type: ignore[typeddict-item]
     if data.get("association") is not None:
         import capo_devops_agent.types.association
 
-        out["association"] = capo_devops_agent.types.association.deserialize_json(
+        out["association"] = capo_devops_agent.types.association._deserialize_json(
             data["association"]
         )
     else:
@@ -28,12 +28,12 @@ def deserialize_json(data: dict) -> GetAssociationOutput:
     return out
 
 
-def redact_sensitive(value: GetAssociationOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAssociationOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "association" in value:
         import capo_devops_agent.types.association
 
-        out["association"] = capo_devops_agent.types.association.redact_sensitive(
+        out["association"] = capo_devops_agent.types.association._redact_sensitive(
             value["association"]
         )
     return out

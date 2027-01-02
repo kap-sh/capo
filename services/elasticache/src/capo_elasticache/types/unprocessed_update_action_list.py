@@ -13,23 +13,23 @@ UnprocessedUpdateActionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UnprocessedUpdateActionList:
+def _deserialize_query(el: Element) -> UnprocessedUpdateActionList:
     import capo_elasticache.types.unprocessed_update_action
 
     out: UnprocessedUpdateActionList = []
     for child in el.findall("UnprocessedUpdateAction"):
         out.append(
-            capo_elasticache.types.unprocessed_update_action.deserialize_query(child)
+            capo_elasticache.types.unprocessed_update_action._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> UnprocessedUpdateActionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> UnprocessedUpdateActionList:
     import capo_elasticache.types.unprocessed_update_action
 
     out: UnprocessedUpdateActionList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elasticache.types.unprocessed_update_action.deserialize_query(child)
+            capo_elasticache.types.unprocessed_update_action._deserialize_query(child)
         )
     return out

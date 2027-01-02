@@ -26,13 +26,13 @@ class PricingAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PricingAnalysis:
+def _deserialize_json(data: dict) -> PricingAnalysis:
     out: PricingAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("modelComparison") is not None:
         import capo_appmonetization.types.model_comparison_list
 
         out["model_comparison"] = (
-            capo_appmonetization.types.model_comparison_list.deserialize_json(
+            capo_appmonetization.types.model_comparison_list._deserialize_json(
                 data["modelComparison"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PricingAnalysis:
         import capo_appmonetization.types.pricing_model_caveat_list
 
         out["pricing_model_caveats"] = (
-            capo_appmonetization.types.pricing_model_caveat_list.deserialize_json(
+            capo_appmonetization.types.pricing_model_caveat_list._deserialize_json(
                 data["pricingModelCaveats"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PricingAnalysis:
         import capo_appmonetization.types.pricing_model
 
         out["friction_alternative"] = (
-            capo_appmonetization.types.pricing_model.deserialize_json(
+            capo_appmonetization.types.pricing_model._deserialize_json(
                 data["frictionAlternative"]
             )
         )

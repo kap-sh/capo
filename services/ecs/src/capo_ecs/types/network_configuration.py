@@ -16,26 +16,26 @@ class NetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: NetworkConfiguration) -> dict:
     out: dict = {}
     if "awsvpc_configuration" in value:
         import capo_ecs.types.aws_vpc_configuration
 
         out["awsvpcConfiguration"] = (
-            capo_ecs.types.aws_vpc_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.aws_vpc_configuration._serialize_aws_json_1_1(
                 value["awsvpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkConfiguration:
     out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("awsvpcConfiguration") is not None:
         import capo_ecs.types.aws_vpc_configuration
 
         out["awsvpc_configuration"] = (
-            capo_ecs.types.aws_vpc_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.aws_vpc_configuration._deserialize_aws_json_1_1(
                 data["awsvpcConfiguration"]
             )
         )

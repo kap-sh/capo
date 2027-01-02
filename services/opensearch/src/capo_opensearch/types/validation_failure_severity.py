@@ -9,5 +9,5 @@ ValidationFailureSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ValidationFailureSeverity:
+def _deserialize_json(data: str) -> ValidationFailureSeverity:
     return cast(ValidationFailureSeverity, data)

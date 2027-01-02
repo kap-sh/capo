@@ -24,13 +24,13 @@ class DescribeClusterExtensionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterExtensionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClusterExtensionResponse:
     out: DescribeClusterExtensionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExtensionDetails") is not None:
         import capo_sagemaker.types.extension_details
 
         out["extension_details"] = (
-            capo_sagemaker.types.extension_details.deserialize_aws_json_1_1(
+            capo_sagemaker.types.extension_details._deserialize_aws_json_1_1(
                 data["ExtensionDetails"]
             )
         )
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeClusterExtensionResponse:
         import capo_sagemaker.types.extension_node_summary
 
         out["node_summary"] = (
-            capo_sagemaker.types.extension_node_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.extension_node_summary._deserialize_aws_json_1_1(
                 data["NodeSummary"]
             )
         )
     if data.get("Health") is not None:
         import capo_sagemaker.types.extension_health
 
-        out["health"] = capo_sagemaker.types.extension_health.deserialize_aws_json_1_1(
+        out["health"] = capo_sagemaker.types.extension_health._deserialize_aws_json_1_1(
             data["Health"]
         )
     return out

@@ -19,12 +19,12 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagResourceRequest) -> dict:
+def _serialize_cbor(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_partnercentral_marketing.types.tag_list
 
-    out["Tags"] = capo_partnercentral_marketing.types.tag_list.serialize_cbor(
+    out["Tags"] = capo_partnercentral_marketing.types.tag_list._serialize_cbor(
         value["tags"]
     )
     return out

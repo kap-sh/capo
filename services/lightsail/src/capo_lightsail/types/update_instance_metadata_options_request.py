@@ -28,20 +28,22 @@ class UpdateInstanceMetadataOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateInstanceMetadataOptionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateInstanceMetadataOptionsRequest) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     if "http_tokens" in value:
         import capo_lightsail.types.http_tokens
 
-        out["httpTokens"] = capo_lightsail.types.http_tokens.serialize_aws_json_1_1(
+        out["httpTokens"] = capo_lightsail.types.http_tokens._serialize_aws_json_1_1(
             value["http_tokens"]
         )
     if "http_endpoint" in value:
         import capo_lightsail.types.http_endpoint
 
-        out["httpEndpoint"] = capo_lightsail.types.http_endpoint.serialize_aws_json_1_1(
-            value["http_endpoint"]
+        out["httpEndpoint"] = (
+            capo_lightsail.types.http_endpoint._serialize_aws_json_1_1(
+                value["http_endpoint"]
+            )
         )
     if "http_put_response_hop_limit" in value:
         out["httpPutResponseHopLimit"] = value["http_put_response_hop_limit"]
@@ -49,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateInstanceMetadataOptionsRequest) -> dict:
         import capo_lightsail.types.http_protocol_ipv6
 
         out["httpProtocolIpv6"] = (
-            capo_lightsail.types.http_protocol_ipv6.serialize_aws_json_1_1(
+            capo_lightsail.types.http_protocol_ipv6._serialize_aws_json_1_1(
                 value["http_protocol_ipv6"]
             )
         )

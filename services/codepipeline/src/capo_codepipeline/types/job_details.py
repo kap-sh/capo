@@ -20,14 +20,14 @@ class JobDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobDetails:
+def _deserialize_aws_json_1_1(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("data") is not None:
         import capo_codepipeline.types.job_data
 
-        out["data"] = capo_codepipeline.types.job_data.deserialize_aws_json_1_1(
+        out["data"] = capo_codepipeline.types.job_data._deserialize_aws_json_1_1(
             data["data"]
         )
     if data.get("accountId") is not None:
@@ -36,23 +36,23 @@ def deserialize_aws_json_1_1(data: dict) -> JobDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> JobDetails:
+def _deserialize_cbor(data: dict) -> JobDetails:
     out: JobDetails = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("data") is not None:
         import capo_codepipeline.types.job_data
 
-        out["data"] = capo_codepipeline.types.job_data.deserialize_cbor(data["data"])
+        out["data"] = capo_codepipeline.types.job_data._deserialize_cbor(data["data"])
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
     return out
 
 
-def redact_sensitive(value: JobDetails) -> dict[str, Any]:
+def _redact_sensitive(value: JobDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data" in value:
         import capo_codepipeline.types.job_data
 
-        out["data"] = capo_codepipeline.types.job_data.redact_sensitive(value["data"])
+        out["data"] = capo_codepipeline.types.job_data._redact_sensitive(value["data"])
     return out

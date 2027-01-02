@@ -16,6 +16,6 @@ class DescribeNodegroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeNodegroupRequest) -> dict:
+def _serialize_json(value: DescribeNodegroupRequest) -> dict:
     out: dict = {}
     return out

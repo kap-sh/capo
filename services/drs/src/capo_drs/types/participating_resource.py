@@ -19,13 +19,13 @@ class ParticipatingResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParticipatingResource:
+def _deserialize_json(data: dict) -> ParticipatingResource:
     out: ParticipatingResource = {}  # type: ignore[typeddict-item]
     if data.get("participatingResourceID") is not None:
         import capo_drs.types.participating_resource_id
 
         out["participating_resource_id"] = (
-            capo_drs.types.participating_resource_id.deserialize_json(
+            capo_drs.types.participating_resource_id._deserialize_json(
                 data["participatingResourceID"]
             )
         )

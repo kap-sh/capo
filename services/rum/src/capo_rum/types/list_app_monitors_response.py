@@ -18,7 +18,7 @@ class ListAppMonitorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppMonitorsResponse:
+def _deserialize_json(data: dict) -> ListAppMonitorsResponse:
     out: ListAppMonitorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> ListAppMonitorsResponse:
         import capo_rum.types.app_monitor_summary_list
 
         out["app_monitor_summaries"] = (
-            capo_rum.types.app_monitor_summary_list.deserialize_json(
+            capo_rum.types.app_monitor_summary_list._deserialize_json(
                 data["AppMonitorSummaries"]
             )
         )

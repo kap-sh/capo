@@ -16,26 +16,26 @@ class GatewayElbAccessLogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayElbAccessLogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: GatewayElbAccessLogConfiguration) -> dict:
     out: dict = {}
     if "destination" in value:
         import capo_ecs.types.gateway_elb_access_log_destination
 
         out["destination"] = (
-            capo_ecs.types.gateway_elb_access_log_destination.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_access_log_destination._serialize_aws_json_1_1(
                 value["destination"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayElbAccessLogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayElbAccessLogConfiguration:
     out: GatewayElbAccessLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destination") is not None:
         import capo_ecs.types.gateway_elb_access_log_destination
 
         out["destination"] = (
-            capo_ecs.types.gateway_elb_access_log_destination.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_elb_access_log_destination._deserialize_aws_json_1_1(
                 data["destination"]
             )
         )

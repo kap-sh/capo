@@ -13,7 +13,7 @@ class CustomModelTrainingParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomModelTrainingParameters) -> dict:
+def _serialize_json(value: CustomModelTrainingParameters) -> dict:
     out: dict = {}
     out["sourceS3DirectoryPath"] = value["source_s3_directory_path"]
     if "training_entry_point_script" in value:

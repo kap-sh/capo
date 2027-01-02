@@ -17,14 +17,14 @@ class ResourceLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceLocation:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceLocation:
     out: ResourceLocation = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]
     if data.get("regionName") is not None:
         import capo_lightsail.types.region_name
 
-        out["region_name"] = capo_lightsail.types.region_name.deserialize_aws_json_1_1(
+        out["region_name"] = capo_lightsail.types.region_name._deserialize_aws_json_1_1(
             data["regionName"]
         )
     return out

@@ -9,16 +9,16 @@ ResourceTagList: TypeAlias = list["capo_bcm_dashboards.types.resource_tag.Resour
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceTagList) -> list:
+def _serialize_aws_json_1_0(value: ResourceTagList) -> list:
     import capo_bcm_dashboards.types.resource_tag
 
     out: list = []
     for item in value:
-        out.append(capo_bcm_dashboards.types.resource_tag.serialize_aws_json_1_0(item))
+        out.append(capo_bcm_dashboards.types.resource_tag._serialize_aws_json_1_0(item))
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ResourceTagList:
+def _deserialize_aws_json_1_0(data: list) -> ResourceTagList:
     import capo_bcm_dashboards.types.resource_tag
 
     out: ResourceTagList = []
@@ -26,6 +26,6 @@ def deserialize_aws_json_1_0(data: list) -> ResourceTagList:
         if item is None:
             continue
         out.append(
-            capo_bcm_dashboards.types.resource_tag.deserialize_aws_json_1_0(item)
+            capo_bcm_dashboards.types.resource_tag._deserialize_aws_json_1_0(item)
         )
     return out

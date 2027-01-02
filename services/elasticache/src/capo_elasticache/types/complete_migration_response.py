@@ -22,14 +22,14 @@ class CompleteMigrationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CompleteMigrationResponse:
+def _deserialize_query(el: Element) -> CompleteMigrationResponse:
     out: CompleteMigrationResponse = {}  # type: ignore[typeddict-item]
     child_replication_group = el.find("ReplicationGroup")
     if child_replication_group is not None:
         import capo_elasticache.types.replication_group
 
         out["replication_group"] = (
-            capo_elasticache.types.replication_group.deserialize_query(
+            capo_elasticache.types.replication_group._deserialize_query(
                 child_replication_group
             )
         )
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> CompleteMigrationResponse:
         import capo_elasticache.types.serverless_cache
 
         out["serverless_cache"] = (
-            capo_elasticache.types.serverless_cache.deserialize_query(
+            capo_elasticache.types.serverless_cache._deserialize_query(
                 child_serverless_cache
             )
         )

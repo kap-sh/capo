@@ -11,5 +11,5 @@ ExampleField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExampleField) -> str:
+def _serialize_json(value: ExampleField) -> str:
     return value

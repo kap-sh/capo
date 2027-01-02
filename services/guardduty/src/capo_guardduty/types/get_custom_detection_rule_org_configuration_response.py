@@ -16,13 +16,13 @@ class GetCustomDetectionRuleOrgConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCustomDetectionRuleOrgConfigurationResponse:
+def _deserialize_json(data: dict) -> GetCustomDetectionRuleOrgConfigurationResponse:
     out: GetCustomDetectionRuleOrgConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_guardduty.types.detection_rule_org_configuration
 
         out["configuration"] = (
-            capo_guardduty.types.detection_rule_org_configuration.deserialize_json(
+            capo_guardduty.types.detection_rule_org_configuration._deserialize_json(
                 data["configuration"]
             )
         )

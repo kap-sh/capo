@@ -117,7 +117,7 @@ class CreateFleetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -134,14 +134,14 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
     if "log_paths" in value:
         import capo_gamelift.types.string_list
 
-        out["LogPaths"] = capo_gamelift.types.string_list.serialize_aws_json_1_1(
+        out["LogPaths"] = capo_gamelift.types.string_list._serialize_aws_json_1_1(
             value["log_paths"]
         )
     if "ec2_instance_type" in value:
         import capo_gamelift.types.ec2_instance_type
 
         out["EC2InstanceType"] = (
-            capo_gamelift.types.ec2_instance_type.serialize_aws_json_1_1(
+            capo_gamelift.types.ec2_instance_type._serialize_aws_json_1_1(
                 value["ec2_instance_type"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.ip_permissions_list
 
         out["EC2InboundPermissions"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_aws_json_1_1(
+            capo_gamelift.types.ip_permissions_list._serialize_aws_json_1_1(
                 value["ec2_inbound_permissions"]
             )
         )
@@ -157,7 +157,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._serialize_aws_json_1_1(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -165,7 +165,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.runtime_configuration
 
         out["RuntimeConfiguration"] = (
-            capo_gamelift.types.runtime_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.runtime_configuration._serialize_aws_json_1_1(
                 value["runtime_configuration"]
             )
         )
@@ -173,7 +173,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.resource_creation_limit_policy
 
         out["ResourceCreationLimitPolicy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.serialize_aws_json_1_1(
+            capo_gamelift.types.resource_creation_limit_policy._serialize_aws_json_1_1(
                 value["resource_creation_limit_policy"]
             )
         )
@@ -181,7 +181,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.metric_group_list
 
         out["MetricGroups"] = (
-            capo_gamelift.types.metric_group_list.serialize_aws_json_1_1(
+            capo_gamelift.types.metric_group_list._serialize_aws_json_1_1(
                 value["metric_groups"]
             )
         )
@@ -192,7 +192,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
     if "fleet_type" in value:
         import capo_gamelift.types.fleet_type
 
-        out["FleetType"] = capo_gamelift.types.fleet_type.serialize_aws_json_1_1(
+        out["FleetType"] = capo_gamelift.types.fleet_type._serialize_aws_json_1_1(
             value["fleet_type"]
         )
     if "instance_role_arn" in value:
@@ -201,7 +201,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.certificate_configuration
 
         out["CertificateConfiguration"] = (
-            capo_gamelift.types.certificate_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.certificate_configuration._serialize_aws_json_1_1(
                 value["certificate_configuration"]
             )
         )
@@ -209,25 +209,27 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.location_configuration_list
 
         out["Locations"] = (
-            capo_gamelift.types.location_configuration_list.serialize_aws_json_1_1(
+            capo_gamelift.types.location_configuration_list._serialize_aws_json_1_1(
                 value["locations"]
             )
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     if "compute_type" in value:
         import capo_gamelift.types.compute_type
 
-        out["ComputeType"] = capo_gamelift.types.compute_type.serialize_aws_json_1_1(
+        out["ComputeType"] = capo_gamelift.types.compute_type._serialize_aws_json_1_1(
             value["compute_type"]
         )
     if "anywhere_configuration" in value:
         import capo_gamelift.types.anywhere_configuration
 
         out["AnywhereConfiguration"] = (
-            capo_gamelift.types.anywhere_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.anywhere_configuration._serialize_aws_json_1_1(
                 value["anywhere_configuration"]
             )
         )
@@ -235,7 +237,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.instance_role_credentials_provider
 
         out["InstanceRoleCredentialsProvider"] = (
-            capo_gamelift.types.instance_role_credentials_provider.serialize_aws_json_1_1(
+            capo_gamelift.types.instance_role_credentials_provider._serialize_aws_json_1_1(
                 value["instance_role_credentials_provider"]
             )
         )
@@ -243,7 +245,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.player_gateway_mode
 
         out["PlayerGatewayMode"] = (
-            capo_gamelift.types.player_gateway_mode.serialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_mode._serialize_aws_json_1_1(
                 value["player_gateway_mode"]
             )
         )
@@ -251,7 +253,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.player_gateway_configuration
 
         out["PlayerGatewayConfiguration"] = (
-            capo_gamelift.types.player_gateway_configuration.serialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_configuration._serialize_aws_json_1_1(
                 value["player_gateway_configuration"]
             )
         )
@@ -259,7 +261,7 @@ def serialize_aws_json_1_1(value: CreateFleetInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateFleetInput) -> dict:
+def _serialize_cbor(value: CreateFleetInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -276,20 +278,20 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
     if "log_paths" in value:
         import capo_gamelift.types.string_list
 
-        out["LogPaths"] = capo_gamelift.types.string_list.serialize_cbor(
+        out["LogPaths"] = capo_gamelift.types.string_list._serialize_cbor(
             value["log_paths"]
         )
     if "ec2_instance_type" in value:
         import capo_gamelift.types.ec2_instance_type
 
-        out["EC2InstanceType"] = capo_gamelift.types.ec2_instance_type.serialize_cbor(
+        out["EC2InstanceType"] = capo_gamelift.types.ec2_instance_type._serialize_cbor(
             value["ec2_instance_type"]
         )
     if "ec2_inbound_permissions" in value:
         import capo_gamelift.types.ip_permissions_list
 
         out["EC2InboundPermissions"] = (
-            capo_gamelift.types.ip_permissions_list.serialize_cbor(
+            capo_gamelift.types.ip_permissions_list._serialize_cbor(
                 value["ec2_inbound_permissions"]
             )
         )
@@ -297,7 +299,7 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.protection_policy
 
         out["NewGameSessionProtectionPolicy"] = (
-            capo_gamelift.types.protection_policy.serialize_cbor(
+            capo_gamelift.types.protection_policy._serialize_cbor(
                 value["new_game_session_protection_policy"]
             )
         )
@@ -305,7 +307,7 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.runtime_configuration
 
         out["RuntimeConfiguration"] = (
-            capo_gamelift.types.runtime_configuration.serialize_cbor(
+            capo_gamelift.types.runtime_configuration._serialize_cbor(
                 value["runtime_configuration"]
             )
         )
@@ -313,14 +315,14 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.resource_creation_limit_policy
 
         out["ResourceCreationLimitPolicy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.serialize_cbor(
+            capo_gamelift.types.resource_creation_limit_policy._serialize_cbor(
                 value["resource_creation_limit_policy"]
             )
         )
     if "metric_groups" in value:
         import capo_gamelift.types.metric_group_list
 
-        out["MetricGroups"] = capo_gamelift.types.metric_group_list.serialize_cbor(
+        out["MetricGroups"] = capo_gamelift.types.metric_group_list._serialize_cbor(
             value["metric_groups"]
         )
     if "peer_vpc_aws_account_id" in value:
@@ -330,7 +332,7 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
     if "fleet_type" in value:
         import capo_gamelift.types.fleet_type
 
-        out["FleetType"] = capo_gamelift.types.fleet_type.serialize_cbor(
+        out["FleetType"] = capo_gamelift.types.fleet_type._serialize_cbor(
             value["fleet_type"]
         )
     if "instance_role_arn" in value:
@@ -339,7 +341,7 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.certificate_configuration
 
         out["CertificateConfiguration"] = (
-            capo_gamelift.types.certificate_configuration.serialize_cbor(
+            capo_gamelift.types.certificate_configuration._serialize_cbor(
                 value["certificate_configuration"]
             )
         )
@@ -347,25 +349,25 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.location_configuration_list
 
         out["Locations"] = (
-            capo_gamelift.types.location_configuration_list.serialize_cbor(
+            capo_gamelift.types.location_configuration_list._serialize_cbor(
                 value["locations"]
             )
         )
     if "tags" in value:
         import capo_gamelift.types.tag_list
 
-        out["Tags"] = capo_gamelift.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_gamelift.types.tag_list._serialize_cbor(value["tags"])
     if "compute_type" in value:
         import capo_gamelift.types.compute_type
 
-        out["ComputeType"] = capo_gamelift.types.compute_type.serialize_cbor(
+        out["ComputeType"] = capo_gamelift.types.compute_type._serialize_cbor(
             value["compute_type"]
         )
     if "anywhere_configuration" in value:
         import capo_gamelift.types.anywhere_configuration
 
         out["AnywhereConfiguration"] = (
-            capo_gamelift.types.anywhere_configuration.serialize_cbor(
+            capo_gamelift.types.anywhere_configuration._serialize_cbor(
                 value["anywhere_configuration"]
             )
         )
@@ -373,7 +375,7 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.instance_role_credentials_provider
 
         out["InstanceRoleCredentialsProvider"] = (
-            capo_gamelift.types.instance_role_credentials_provider.serialize_cbor(
+            capo_gamelift.types.instance_role_credentials_provider._serialize_cbor(
                 value["instance_role_credentials_provider"]
             )
         )
@@ -381,7 +383,7 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.player_gateway_mode
 
         out["PlayerGatewayMode"] = (
-            capo_gamelift.types.player_gateway_mode.serialize_cbor(
+            capo_gamelift.types.player_gateway_mode._serialize_cbor(
                 value["player_gateway_mode"]
             )
         )
@@ -389,20 +391,20 @@ def serialize_cbor(value: CreateFleetInput) -> dict:
         import capo_gamelift.types.player_gateway_configuration
 
         out["PlayerGatewayConfiguration"] = (
-            capo_gamelift.types.player_gateway_configuration.serialize_cbor(
+            capo_gamelift.types.player_gateway_configuration._serialize_cbor(
                 value["player_gateway_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateFleetInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFleetInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ec2_inbound_permissions" in value:
         import capo_gamelift.types.ip_permissions_list
 
         out["ec2_inbound_permissions"] = (
-            capo_gamelift.types.ip_permissions_list.redact_sensitive(
+            capo_gamelift.types.ip_permissions_list._redact_sensitive(
                 value["ec2_inbound_permissions"]
             )
         )

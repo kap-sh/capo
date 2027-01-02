@@ -21,7 +21,7 @@ StreamUpdate: TypeAlias = StreamUpdateAutomationStreamUpdateMember | UnknownUnio
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamUpdate) -> dict:
+def _serialize_json(value: StreamUpdate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StreamUpdate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: StreamUpdate) -> dict:
         import capo_bedrock_agentcore.types.automation_stream_update
 
         return {
-            "automationStreamUpdate": capo_bedrock_agentcore.types.automation_stream_update.serialize_json(
+            "automationStreamUpdate": capo_bedrock_agentcore.types.automation_stream_update._serialize_json(
                 value["automationStreamUpdate"]
             )
         }

@@ -18,7 +18,7 @@ class PrefixListEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrefixListEntry:
+def _deserialize_ec2_query(el: Element) -> PrefixListEntry:
     out: PrefixListEntry = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:

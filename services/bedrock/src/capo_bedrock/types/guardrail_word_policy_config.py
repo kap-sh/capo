@@ -21,32 +21,32 @@ class GuardrailWordPolicyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailWordPolicyConfig) -> dict:
+def _serialize_json(value: GuardrailWordPolicyConfig) -> dict:
     out: dict = {}
     if "words_config" in value:
         import capo_bedrock.types.guardrail_words_config
 
-        out["wordsConfig"] = capo_bedrock.types.guardrail_words_config.serialize_json(
+        out["wordsConfig"] = capo_bedrock.types.guardrail_words_config._serialize_json(
             value["words_config"]
         )
     if "managed_word_lists_config" in value:
         import capo_bedrock.types.guardrail_managed_word_lists_config
 
         out["managedWordListsConfig"] = (
-            capo_bedrock.types.guardrail_managed_word_lists_config.serialize_json(
+            capo_bedrock.types.guardrail_managed_word_lists_config._serialize_json(
                 value["managed_word_lists_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailWordPolicyConfig) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailWordPolicyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "words_config" in value:
         import capo_bedrock.types.guardrail_words_config
 
         out["words_config"] = (
-            capo_bedrock.types.guardrail_words_config.redact_sensitive(
+            capo_bedrock.types.guardrail_words_config._redact_sensitive(
                 value["words_config"]
             )
         )
@@ -54,7 +54,7 @@ def redact_sensitive(value: GuardrailWordPolicyConfig) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_managed_word_lists_config
 
         out["managed_word_lists_config"] = (
-            capo_bedrock.types.guardrail_managed_word_lists_config.redact_sensitive(
+            capo_bedrock.types.guardrail_managed_word_lists_config._redact_sensitive(
                 value["managed_word_lists_config"]
             )
         )

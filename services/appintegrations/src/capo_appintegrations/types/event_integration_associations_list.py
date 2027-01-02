@@ -11,7 +11,7 @@ EventIntegrationAssociationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventIntegrationAssociationsList:
+def _deserialize_json(data: list) -> EventIntegrationAssociationsList:
     import capo_appintegrations.types.event_integration_association
 
     out: EventIntegrationAssociationsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> EventIntegrationAssociationsList:
         if item is None:
             continue
         out.append(
-            capo_appintegrations.types.event_integration_association.deserialize_json(
+            capo_appintegrations.types.event_integration_association._deserialize_json(
                 item
             )
         )

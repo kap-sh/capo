@@ -21,7 +21,7 @@ class CapacityBytesRangeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityBytesRangeFilter) -> dict:
+def _serialize_json(value: CapacityBytesRangeFilter) -> dict:
     out: dict = {}
     if "min_bytes" in value:
         out["minBytes"] = value["min_bytes"]

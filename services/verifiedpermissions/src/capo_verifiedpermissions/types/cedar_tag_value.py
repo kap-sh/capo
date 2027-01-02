@@ -78,7 +78,7 @@ CedarTagValue: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CedarTagValue) -> dict:
+def _serialize_aws_json_1_0(value: CedarTagValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CedarTagValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: CedarTagValue) -> dict:
         import capo_verifiedpermissions.types.entity_identifier
 
         return {
-            "entityIdentifier": capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            "entityIdentifier": capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["entityIdentifier"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_aws_json_1_0(value: CedarTagValue) -> dict:
         import capo_verifiedpermissions.types.cedar_tag_set_attribute
 
         return {
-            "set": capo_verifiedpermissions.types.cedar_tag_set_attribute.serialize_aws_json_1_0(
+            "set": capo_verifiedpermissions.types.cedar_tag_set_attribute._serialize_aws_json_1_0(
                 value["set"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_aws_json_1_0(value: CedarTagValue) -> dict:
         import capo_verifiedpermissions.types.cedar_tag_record_attribute
 
         return {
-            "record": capo_verifiedpermissions.types.cedar_tag_record_attribute.serialize_aws_json_1_0(
+            "record": capo_verifiedpermissions.types.cedar_tag_record_attribute._serialize_aws_json_1_0(
                 value["record"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_aws_json_1_0(value: CedarTagValue) -> dict:
         raise SerializationError("CedarTagValue: no variant present")
 
 
-def redact_sensitive(value: CedarTagValue) -> dict[str, Any]:
+def _redact_sensitive(value: CedarTagValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "boolean" in value:
         out["boolean"] = "*** Sensitive Data Redacted ***"
@@ -133,7 +133,7 @@ def redact_sensitive(value: CedarTagValue) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["entityIdentifier"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["entityIdentifier"]
             )
         )
@@ -145,7 +145,7 @@ def redact_sensitive(value: CedarTagValue) -> dict[str, Any]:
         import capo_verifiedpermissions.types.cedar_tag_set_attribute
 
         out["set"] = (
-            capo_verifiedpermissions.types.cedar_tag_set_attribute.redact_sensitive(
+            capo_verifiedpermissions.types.cedar_tag_set_attribute._redact_sensitive(
                 value["set"]
             )
         )
@@ -153,7 +153,7 @@ def redact_sensitive(value: CedarTagValue) -> dict[str, Any]:
         import capo_verifiedpermissions.types.cedar_tag_record_attribute
 
         out["record"] = (
-            capo_verifiedpermissions.types.cedar_tag_record_attribute.redact_sensitive(
+            capo_verifiedpermissions.types.cedar_tag_record_attribute._redact_sensitive(
                 value["record"]
             )
         )

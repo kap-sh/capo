@@ -50,7 +50,7 @@ class PutThirdPartyCostRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutThirdPartyCostRequest) -> dict:
+def _serialize_json(value: PutThirdPartyCostRequest) -> dict:
     out: dict = {}
     if "cost_id" in value:
         out["costId"] = value["cost_id"]
@@ -60,14 +60,14 @@ def serialize_json(value: PutThirdPartyCostRequest) -> dict:
         import capo_appmonetization.types.third_party_cost_frequency
 
         out["frequency"] = (
-            capo_appmonetization.types.third_party_cost_frequency.serialize_json(
+            capo_appmonetization.types.third_party_cost_frequency._serialize_json(
                 value["frequency"]
             )
         )
     if "currency" in value:
         import capo_appmonetization.types.currency
 
-        out["currency"] = capo_appmonetization.types.currency.serialize_json(
+        out["currency"] = capo_appmonetization.types.currency._serialize_json(
             value["currency"]
         )
     if "description" in value:

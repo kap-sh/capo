@@ -30,27 +30,27 @@ class CommentMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CommentMetadata:
+def _deserialize_json(data: dict) -> CommentMetadata:
     out: CommentMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CommentId") is not None:
         out["comment_id"] = data["CommentId"]
     if data.get("Contributor") is not None:
         import capo_workdocs.types.user
 
-        out["contributor"] = capo_workdocs.types.user.deserialize_json(
+        out["contributor"] = capo_workdocs.types.user._deserialize_json(
             data["Contributor"]
         )
     if data.get("CreatedTimestamp") is not None:
         import capo_workdocs.types.timestamp_type
 
-        out["created_timestamp"] = capo_workdocs.types.timestamp_type.deserialize_json(
+        out["created_timestamp"] = capo_workdocs.types.timestamp_type._deserialize_json(
             data["CreatedTimestamp"]
         )
     if data.get("CommentStatus") is not None:
         import capo_workdocs.types.comment_status_type
 
         out["comment_status"] = (
-            capo_workdocs.types.comment_status_type.deserialize_json(
+            capo_workdocs.types.comment_status_type._deserialize_json(
                 data["CommentStatus"]
             )
         )
@@ -61,12 +61,12 @@ def deserialize_json(data: dict) -> CommentMetadata:
     return out
 
 
-def redact_sensitive(value: CommentMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: CommentMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contributor" in value:
         import capo_workdocs.types.user
 
-        out["contributor"] = capo_workdocs.types.user.redact_sensitive(
+        out["contributor"] = capo_workdocs.types.user._redact_sensitive(
             value["contributor"]
         )
     return out

@@ -17,12 +17,12 @@ class Models(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Models:
+def _deserialize_json(data: dict) -> Models:
     out: Models = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_model
 
-        out["items"] = capo_api_gateway.types.list_of_model.deserialize_json(
+        out["items"] = capo_api_gateway.types.list_of_model._deserialize_json(
             data["item"]
         )
     if data.get("position") is not None:

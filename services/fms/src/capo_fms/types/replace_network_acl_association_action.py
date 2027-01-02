@@ -21,20 +21,20 @@ class ReplaceNetworkAclAssociationAction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplaceNetworkAclAssociationAction:
+def _deserialize_aws_json_1_1(data: dict) -> ReplaceNetworkAclAssociationAction:
     out: ReplaceNetworkAclAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("AssociationId") is not None:
         import capo_fms.types.action_target
 
-        out["association_id"] = capo_fms.types.action_target.deserialize_aws_json_1_1(
+        out["association_id"] = capo_fms.types.action_target._deserialize_aws_json_1_1(
             data["AssociationId"]
         )
     if data.get("NetworkAclId") is not None:
         import capo_fms.types.action_target
 
-        out["network_acl_id"] = capo_fms.types.action_target.deserialize_aws_json_1_1(
+        out["network_acl_id"] = capo_fms.types.action_target._deserialize_aws_json_1_1(
             data["NetworkAclId"]
         )
     if data.get("FMSCanRemediate") is not None:
@@ -45,20 +45,20 @@ def deserialize_aws_json_1_1(data: dict) -> ReplaceNetworkAclAssociationAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReplaceNetworkAclAssociationAction:
+def _deserialize_cbor(data: dict) -> ReplaceNetworkAclAssociationAction:
     out: ReplaceNetworkAclAssociationAction = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
     if data.get("AssociationId") is not None:
         import capo_fms.types.action_target
 
-        out["association_id"] = capo_fms.types.action_target.deserialize_cbor(
+        out["association_id"] = capo_fms.types.action_target._deserialize_cbor(
             data["AssociationId"]
         )
     if data.get("NetworkAclId") is not None:
         import capo_fms.types.action_target
 
-        out["network_acl_id"] = capo_fms.types.action_target.deserialize_cbor(
+        out["network_acl_id"] = capo_fms.types.action_target._deserialize_cbor(
             data["NetworkAclId"]
         )
     if data.get("FMSCanRemediate") is not None:

@@ -11,7 +11,7 @@ ReplacePermissionAssociationsWorkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReplacePermissionAssociationsWorkList:
+def _deserialize_json(data: list) -> ReplacePermissionAssociationsWorkList:
     import capo_ram.types.replace_permission_associations_work
 
     out: ReplacePermissionAssociationsWorkList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ReplacePermissionAssociationsWorkList:
         if item is None:
             continue
         out.append(
-            capo_ram.types.replace_permission_associations_work.deserialize_json(item)
+            capo_ram.types.replace_permission_associations_work._deserialize_json(item)
         )
     return out

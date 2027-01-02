@@ -11,12 +11,12 @@ SetFileModeEntries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetFileModeEntries) -> list:
+def _serialize_aws_json_1_1(value: SetFileModeEntries) -> list:
     import capo_codecommit.types.set_file_mode_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_codecommit.types.set_file_mode_entry.serialize_aws_json_1_1(item)
+            capo_codecommit.types.set_file_mode_entry._serialize_aws_json_1_1(item)
         )
     return out

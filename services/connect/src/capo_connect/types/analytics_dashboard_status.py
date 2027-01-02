@@ -10,9 +10,9 @@ AnalyticsDashboardStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsDashboardStatus) -> str:
+def _serialize_json(value: AnalyticsDashboardStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsDashboardStatus:
+def _deserialize_json(data: str) -> AnalyticsDashboardStatus:
     return cast(AnalyticsDashboardStatus, data)

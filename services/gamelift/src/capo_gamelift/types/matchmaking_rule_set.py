@@ -27,7 +27,7 @@ class MatchmakingRuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MatchmakingRuleSet:
+def _deserialize_aws_json_1_1(data: dict) -> MatchmakingRuleSet:
     out: MatchmakingRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetName") is not None:
         out["rule_set_name"] = data["RuleSetName"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> MatchmakingRuleSet:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> MatchmakingRuleSet:
+def _deserialize_cbor(data: dict) -> MatchmakingRuleSet:
     out: MatchmakingRuleSet = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetName") is not None:
         out["rule_set_name"] = data["RuleSetName"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> MatchmakingRuleSet:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     return out

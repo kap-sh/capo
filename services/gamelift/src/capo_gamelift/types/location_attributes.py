@@ -24,13 +24,13 @@ class LocationAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LocationAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> LocationAttributes:
     out: LocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LocationState") is not None:
         import capo_gamelift.types.location_state
 
         out["location_state"] = (
-            capo_gamelift.types.location_state.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_state._deserialize_aws_json_1_1(
                 data["LocationState"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> LocationAttributes:
         import capo_gamelift.types.fleet_action_list
 
         out["stopped_actions"] = (
-            capo_gamelift.types.fleet_action_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.fleet_action_list._deserialize_aws_json_1_1(
                 data["StoppedActions"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> LocationAttributes:
         import capo_gamelift.types.location_update_status
 
         out["update_status"] = (
-            capo_gamelift.types.location_update_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.location_update_status._deserialize_aws_json_1_1(
                 data["UpdateStatus"]
             )
         )
@@ -54,25 +54,27 @@ def deserialize_aws_json_1_1(data: dict) -> LocationAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LocationAttributes:
+def _deserialize_cbor(data: dict) -> LocationAttributes:
     out: LocationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("LocationState") is not None:
         import capo_gamelift.types.location_state
 
-        out["location_state"] = capo_gamelift.types.location_state.deserialize_cbor(
+        out["location_state"] = capo_gamelift.types.location_state._deserialize_cbor(
             data["LocationState"]
         )
     if data.get("StoppedActions") is not None:
         import capo_gamelift.types.fleet_action_list
 
-        out["stopped_actions"] = capo_gamelift.types.fleet_action_list.deserialize_cbor(
-            data["StoppedActions"]
+        out["stopped_actions"] = (
+            capo_gamelift.types.fleet_action_list._deserialize_cbor(
+                data["StoppedActions"]
+            )
         )
     if data.get("UpdateStatus") is not None:
         import capo_gamelift.types.location_update_status
 
         out["update_status"] = (
-            capo_gamelift.types.location_update_status.deserialize_cbor(
+            capo_gamelift.types.location_update_status._deserialize_cbor(
                 data["UpdateStatus"]
             )
         )

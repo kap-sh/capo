@@ -22,7 +22,7 @@ class GetAgreementRequestApprovalPlansInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetAgreementRequestApprovalPlansInput) -> dict:
+def _serialize_aws_json_1_0(value: GetAgreementRequestApprovalPlansInput) -> dict:
     out: dict = {}
     out["agreementRequestId"] = value["agreement_request_id"]
     if "max_results" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: GetAgreementRequestApprovalPlansInput) -> dict
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAgreementRequestApprovalPlansInput) -> dict:
+def _serialize_cbor(value: GetAgreementRequestApprovalPlansInput) -> dict:
     out: dict = {}
     out["agreementRequestId"] = value["agreement_request_id"]
     if "max_results" in value:

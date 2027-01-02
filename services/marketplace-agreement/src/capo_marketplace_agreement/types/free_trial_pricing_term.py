@@ -27,7 +27,7 @@ class FreeTrialPricingTerm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FreeTrialPricingTerm:
+def _deserialize_aws_json_1_0(data: dict) -> FreeTrialPricingTerm:
     out: FreeTrialPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> FreeTrialPricingTerm:
         import capo_marketplace_agreement.types.grant_list
 
         out["grants"] = (
-            capo_marketplace_agreement.types.grant_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.grant_list._deserialize_aws_json_1_0(
                 data["grants"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> FreeTrialPricingTerm:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FreeTrialPricingTerm:
+def _deserialize_cbor(data: dict) -> FreeTrialPricingTerm:
     out: FreeTrialPricingTerm = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -58,7 +58,7 @@ def deserialize_cbor(data: dict) -> FreeTrialPricingTerm:
     if data.get("grants") is not None:
         import capo_marketplace_agreement.types.grant_list
 
-        out["grants"] = capo_marketplace_agreement.types.grant_list.deserialize_cbor(
+        out["grants"] = capo_marketplace_agreement.types.grant_list._deserialize_cbor(
             data["grants"]
         )
     return out

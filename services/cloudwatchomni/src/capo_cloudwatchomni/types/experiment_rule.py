@@ -26,11 +26,11 @@ class ExperimentRule(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentRule) -> dict:
+def _serialize_cbor(value: ExperimentRule) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.rule_source
 
-    out["source"] = capo_cloudwatchomni.types.rule_source.serialize_cbor(
+    out["source"] = capo_cloudwatchomni.types.rule_source._serialize_cbor(
         value["source"]
     )
     if "name" in value:
@@ -39,13 +39,13 @@ def serialize_cbor(value: ExperimentRule) -> dict:
         import capo_cloudwatchomni.types.case_criterion_list
 
         out["caseCriteria"] = (
-            capo_cloudwatchomni.types.case_criterion_list.serialize_cbor(
+            capo_cloudwatchomni.types.case_criterion_list._serialize_cbor(
                 value["case_criteria"]
             )
         )
     import capo_cloudwatchomni.types.run_gate_list
 
-    out["gates"] = capo_cloudwatchomni.types.run_gate_list.serialize_cbor(
+    out["gates"] = capo_cloudwatchomni.types.run_gate_list._serialize_cbor(
         value["gates"]
     )
     if "content_hash" in value:
@@ -53,12 +53,12 @@ def serialize_cbor(value: ExperimentRule) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ExperimentRule:
+def _deserialize_cbor(data: dict) -> ExperimentRule:
     out: ExperimentRule = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         import capo_cloudwatchomni.types.rule_source
 
-        out["source"] = capo_cloudwatchomni.types.rule_source.deserialize_cbor(
+        out["source"] = capo_cloudwatchomni.types.rule_source._deserialize_cbor(
             data["source"]
         )
     else:
@@ -73,14 +73,14 @@ def deserialize_cbor(data: dict) -> ExperimentRule:
         import capo_cloudwatchomni.types.case_criterion_list
 
         out["case_criteria"] = (
-            capo_cloudwatchomni.types.case_criterion_list.deserialize_cbor(
+            capo_cloudwatchomni.types.case_criterion_list._deserialize_cbor(
                 data["caseCriteria"]
             )
         )
     if data.get("gates") is not None:
         import capo_cloudwatchomni.types.run_gate_list
 
-        out["gates"] = capo_cloudwatchomni.types.run_gate_list.deserialize_cbor(
+        out["gates"] = capo_cloudwatchomni.types.run_gate_list._deserialize_cbor(
             data["gates"]
         )
     else:
@@ -90,13 +90,13 @@ def deserialize_cbor(data: dict) -> ExperimentRule:
     return out
 
 
-def redact_sensitive(value: ExperimentRule) -> dict[str, Any]:
+def _redact_sensitive(value: ExperimentRule) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "case_criteria" in value:
         import capo_cloudwatchomni.types.case_criterion_list
 
         out["case_criteria"] = (
-            capo_cloudwatchomni.types.case_criterion_list.redact_sensitive(
+            capo_cloudwatchomni.types.case_criterion_list._redact_sensitive(
                 value["case_criteria"]
             )
         )

@@ -17,7 +17,7 @@ class DeprecateWhatsAppFlowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeprecateWhatsAppFlowInput) -> dict:
+def _serialize_json(value: DeprecateWhatsAppFlowInput) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     out["flowId"] = value["flow_id"]

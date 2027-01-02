@@ -24,7 +24,7 @@ class UnassignIpv6AddressesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UnassignIpv6AddressesResult:
+def _deserialize_ec2_query(el: Element) -> UnassignIpv6AddressesResult:
     out: UnassignIpv6AddressesResult = {}  # type: ignore[typeddict-item]
     child_network_interface_id = el.find("networkInterfaceId")
     if child_network_interface_id is not None:
@@ -34,7 +34,7 @@ def deserialize_ec2_query(el: Element) -> UnassignIpv6AddressesResult:
         import capo_ec2.types.ipv6_address_list
 
         out["unassigned_ipv6_addresses"] = (
-            capo_ec2.types.ipv6_address_list.deserialize_ec2_query(
+            capo_ec2.types.ipv6_address_list._deserialize_ec2_query(
                 child_unassigned_ipv6_addresses
             )
         )
@@ -43,7 +43,7 @@ def deserialize_ec2_query(el: Element) -> UnassignIpv6AddressesResult:
         import capo_ec2.types.ip_prefix_list
 
         out["unassigned_ipv6_prefixes"] = (
-            capo_ec2.types.ip_prefix_list.deserialize_ec2_query(
+            capo_ec2.types.ip_prefix_list._deserialize_ec2_query(
                 child_unassigned_ipv6_prefixes
             )
         )

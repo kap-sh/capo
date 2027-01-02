@@ -105,14 +105,14 @@ class Job(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Job:
+def _deserialize_aws_json_1_1(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("JobMode") is not None:
         import capo_glue.types.job_mode
 
-        out["job_mode"] = capo_glue.types.job_mode.deserialize_aws_json_1_1(
+        out["job_mode"] = capo_glue.types.job_mode._deserialize_aws_json_1_1(
             data["JobMode"]
         )
     if data.get("JobRunQueuingEnabled") is not None:
@@ -126,14 +126,14 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["created_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp_value
 
         out["last_modified_on"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["LastModifiedOn"]
             )
         )
@@ -141,34 +141,36 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_glue.types.execution_property
 
         out["execution_property"] = (
-            capo_glue.types.execution_property.deserialize_aws_json_1_1(
+            capo_glue.types.execution_property._deserialize_aws_json_1_1(
                 data["ExecutionProperty"]
             )
         )
     if data.get("Command") is not None:
         import capo_glue.types.job_command
 
-        out["command"] = capo_glue.types.job_command.deserialize_aws_json_1_1(
+        out["command"] = capo_glue.types.job_command._deserialize_aws_json_1_1(
             data["Command"]
         )
     if data.get("DefaultArguments") is not None:
         import capo_glue.types.generic_map
 
-        out["default_arguments"] = capo_glue.types.generic_map.deserialize_aws_json_1_1(
-            data["DefaultArguments"]
+        out["default_arguments"] = (
+            capo_glue.types.generic_map._deserialize_aws_json_1_1(
+                data["DefaultArguments"]
+            )
         )
     if data.get("NonOverridableArguments") is not None:
         import capo_glue.types.generic_map
 
         out["non_overridable_arguments"] = (
-            capo_glue.types.generic_map.deserialize_aws_json_1_1(
+            capo_glue.types.generic_map._deserialize_aws_json_1_1(
                 data["NonOverridableArguments"]
             )
         )
     if data.get("Connections") is not None:
         import capo_glue.types.connections_list
 
-        out["connections"] = capo_glue.types.connections_list.deserialize_aws_json_1_1(
+        out["connections"] = capo_glue.types.connections_list._deserialize_aws_json_1_1(
             data["Connections"]
         )
     if data.get("MaxRetries") is not None:
@@ -186,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
     if data.get("WorkerType") is not None:
         import capo_glue.types.worker_type
 
-        out["worker_type"] = capo_glue.types.worker_type.deserialize_aws_json_1_1(
+        out["worker_type"] = capo_glue.types.worker_type._deserialize_aws_json_1_1(
             data["WorkerType"]
         )
     if data.get("NumberOfWorkers") is not None:
@@ -197,7 +199,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_glue.types.notification_property
 
         out["notification_property"] = (
-            capo_glue.types.notification_property.deserialize_aws_json_1_1(
+            capo_glue.types.notification_property._deserialize_aws_json_1_1(
                 data["NotificationProperty"]
             )
         )
@@ -207,7 +209,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_glue.types.code_gen_configuration_nodes
 
         out["code_gen_configuration_nodes"] = (
-            capo_glue.types.code_gen_configuration_nodes.deserialize_aws_json_1_1(
+            capo_glue.types.code_gen_configuration_nodes._deserialize_aws_json_1_1(
                 data["CodeGenConfigurationNodes"]
             )
         )
@@ -215,7 +217,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_glue.types.execution_class
 
         out["execution_class"] = (
-            capo_glue.types.execution_class.deserialize_aws_json_1_1(
+            capo_glue.types.execution_class._deserialize_aws_json_1_1(
                 data["ExecutionClass"]
             )
         )
@@ -223,7 +225,7 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_glue.types.source_control_details
 
         out["source_control_details"] = (
-            capo_glue.types.source_control_details.deserialize_aws_json_1_1(
+            capo_glue.types.source_control_details._deserialize_aws_json_1_1(
                 data["SourceControlDetails"]
             )
         )
@@ -235,14 +237,14 @@ def deserialize_aws_json_1_1(data: dict) -> Job:
         import capo_glue.types.auto_upgrade_metadata
 
         out["auto_upgrade_metadata"] = (
-            capo_glue.types.auto_upgrade_metadata.deserialize_aws_json_1_1(
+            capo_glue.types.auto_upgrade_metadata._deserialize_aws_json_1_1(
                 data["AutoUpgradeMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Job) -> dict[str, Any]:
+def _redact_sensitive(value: Job) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_gen_configuration_nodes" in value:
         out["code_gen_configuration_nodes"] = "*** Sensitive Data Redacted ***"

@@ -14,25 +14,25 @@ class BillingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BillingConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: BillingConfiguration) -> dict:
     out: dict = {}
     import capo_workspaces_instances.types.billing_mode
 
     out["BillingMode"] = (
-        capo_workspaces_instances.types.billing_mode.serialize_aws_json_1_0(
+        capo_workspaces_instances.types.billing_mode._serialize_aws_json_1_0(
             value["billing_mode"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BillingConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> BillingConfiguration:
     out: BillingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BillingMode") is not None:
         import capo_workspaces_instances.types.billing_mode
 
         out["billing_mode"] = (
-            capo_workspaces_instances.types.billing_mode.deserialize_aws_json_1_0(
+            capo_workspaces_instances.types.billing_mode._deserialize_aws_json_1_0(
                 data["BillingMode"]
             )
         )
@@ -46,23 +46,23 @@ def deserialize_aws_json_1_0(data: dict) -> BillingConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BillingConfiguration) -> dict:
+def _serialize_cbor(value: BillingConfiguration) -> dict:
     out: dict = {}
     import capo_workspaces_instances.types.billing_mode
 
-    out["BillingMode"] = capo_workspaces_instances.types.billing_mode.serialize_cbor(
+    out["BillingMode"] = capo_workspaces_instances.types.billing_mode._serialize_cbor(
         value["billing_mode"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> BillingConfiguration:
+def _deserialize_cbor(data: dict) -> BillingConfiguration:
     out: BillingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BillingMode") is not None:
         import capo_workspaces_instances.types.billing_mode
 
         out["billing_mode"] = (
-            capo_workspaces_instances.types.billing_mode.deserialize_cbor(
+            capo_workspaces_instances.types.billing_mode._deserialize_cbor(
                 data["BillingMode"]
             )
         )

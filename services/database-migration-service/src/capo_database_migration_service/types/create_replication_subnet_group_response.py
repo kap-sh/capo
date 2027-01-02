@@ -16,13 +16,13 @@ class CreateReplicationSubnetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateReplicationSubnetGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateReplicationSubnetGroupResponse:
     out: CreateReplicationSubnetGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationSubnetGroup") is not None:
         import capo_database_migration_service.types.replication_subnet_group
 
         out["replication_subnet_group"] = (
-            capo_database_migration_service.types.replication_subnet_group.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_subnet_group._deserialize_aws_json_1_1(
                 data["ReplicationSubnetGroup"]
             )
         )

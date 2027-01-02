@@ -24,7 +24,7 @@ class AssociationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociationConfiguration) -> dict:
+def _serialize_json(value: AssociationConfiguration) -> dict:
     out: dict = {}
     if "association_id" in value:
         out["associationId"] = value["association_id"]
@@ -34,14 +34,14 @@ def serialize_json(value: AssociationConfiguration) -> dict:
         import capo_qconnect.types.association_configuration_data
 
         out["associationConfigurationData"] = (
-            capo_qconnect.types.association_configuration_data.serialize_json(
+            capo_qconnect.types.association_configuration_data._serialize_json(
                 value["association_configuration_data"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssociationConfiguration:
+def _deserialize_json(data: dict) -> AssociationConfiguration:
     out: AssociationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("associationId") is not None:
         out["association_id"] = data["associationId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> AssociationConfiguration:
         import capo_qconnect.types.association_configuration_data
 
         out["association_configuration_data"] = (
-            capo_qconnect.types.association_configuration_data.deserialize_json(
+            capo_qconnect.types.association_configuration_data._deserialize_json(
                 data["associationConfigurationData"]
             )
         )

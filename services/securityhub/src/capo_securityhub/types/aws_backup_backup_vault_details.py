@@ -31,7 +31,7 @@ class AwsBackupBackupVaultDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupVaultDetails) -> dict:
+def _serialize_json(value: AwsBackupBackupVaultDetails) -> dict:
     out: dict = {}
     if "backup_vault_arn" in value:
         out["BackupVaultArn"] = value["backup_vault_arn"]
@@ -43,7 +43,7 @@ def serialize_json(value: AwsBackupBackupVaultDetails) -> dict:
         import capo_securityhub.types.aws_backup_backup_vault_notifications_details
 
         out["Notifications"] = (
-            capo_securityhub.types.aws_backup_backup_vault_notifications_details.serialize_json(
+            capo_securityhub.types.aws_backup_backup_vault_notifications_details._serialize_json(
                 value["notifications"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: AwsBackupBackupVaultDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupBackupVaultDetails:
+def _deserialize_json(data: dict) -> AwsBackupBackupVaultDetails:
     out: AwsBackupBackupVaultDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultArn") is not None:
         out["backup_vault_arn"] = data["BackupVaultArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> AwsBackupBackupVaultDetails:
         import capo_securityhub.types.aws_backup_backup_vault_notifications_details
 
         out["notifications"] = (
-            capo_securityhub.types.aws_backup_backup_vault_notifications_details.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_vault_notifications_details._deserialize_json(
                 data["Notifications"]
             )
         )

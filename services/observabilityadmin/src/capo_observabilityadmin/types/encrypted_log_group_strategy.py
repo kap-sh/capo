@@ -9,9 +9,9 @@ EncryptedLogGroupStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncryptedLogGroupStrategy) -> str:
+def _serialize_json(value: EncryptedLogGroupStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncryptedLogGroupStrategy:
+def _deserialize_json(data: str) -> EncryptedLogGroupStrategy:
     return cast(EncryptedLogGroupStrategy, data)

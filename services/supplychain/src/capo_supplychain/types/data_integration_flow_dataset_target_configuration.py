@@ -19,21 +19,21 @@ class DataIntegrationFlowDatasetTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationFlowDatasetTargetConfiguration) -> dict:
+def _serialize_json(value: DataIntegrationFlowDatasetTargetConfiguration) -> dict:
     out: dict = {}
     out["datasetIdentifier"] = value["dataset_identifier"]
     if "options" in value:
         import capo_supplychain.types.data_integration_flow_dataset_options
 
         out["options"] = (
-            capo_supplychain.types.data_integration_flow_dataset_options.serialize_json(
+            capo_supplychain.types.data_integration_flow_dataset_options._serialize_json(
                 value["options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataIntegrationFlowDatasetTargetConfiguration:
+def _deserialize_json(data: dict) -> DataIntegrationFlowDatasetTargetConfiguration:
     out: DataIntegrationFlowDatasetTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("datasetIdentifier") is not None:
         out["dataset_identifier"] = data["datasetIdentifier"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> DataIntegrationFlowDatasetTargetConfiguratio
         import capo_supplychain.types.data_integration_flow_dataset_options
 
         out["options"] = (
-            capo_supplychain.types.data_integration_flow_dataset_options.deserialize_json(
+            capo_supplychain.types.data_integration_flow_dataset_options._deserialize_json(
                 data["options"]
             )
         )

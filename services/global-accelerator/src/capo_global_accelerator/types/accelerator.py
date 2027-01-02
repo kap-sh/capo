@@ -50,7 +50,7 @@ class Accelerator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Accelerator:
+def _deserialize_aws_json_1_1(data: dict) -> Accelerator:
     out: Accelerator = {}  # type: ignore[typeddict-item]
     if data.get("AcceleratorArn") is not None:
         out["accelerator_arn"] = data["AcceleratorArn"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> Accelerator:
         import capo_global_accelerator.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_global_accelerator.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.ip_address_type._deserialize_aws_json_1_1(
                 data["IpAddressType"]
             )
         )
@@ -69,8 +69,10 @@ def deserialize_aws_json_1_1(data: dict) -> Accelerator:
     if data.get("IpSets") is not None:
         import capo_global_accelerator.types.ip_sets
 
-        out["ip_sets"] = capo_global_accelerator.types.ip_sets.deserialize_aws_json_1_1(
-            data["IpSets"]
+        out["ip_sets"] = (
+            capo_global_accelerator.types.ip_sets._deserialize_aws_json_1_1(
+                data["IpSets"]
+            )
         )
     if data.get("DnsName") is not None:
         out["dns_name"] = data["DnsName"]
@@ -78,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> Accelerator:
         import capo_global_accelerator.types.accelerator_status
 
         out["status"] = (
-            capo_global_accelerator.types.accelerator_status.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.accelerator_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -86,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> Accelerator:
         import capo_global_accelerator.types.timestamp
 
         out["created_time"] = (
-            capo_global_accelerator.types.timestamp.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.timestamp._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -94,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> Accelerator:
         import capo_global_accelerator.types.timestamp
 
         out["last_modified_time"] = (
-            capo_global_accelerator.types.timestamp.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -104,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> Accelerator:
         import capo_global_accelerator.types.accelerator_events
 
         out["events"] = (
-            capo_global_accelerator.types.accelerator_events.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.accelerator_events._deserialize_aws_json_1_1(
                 data["Events"]
             )
         )

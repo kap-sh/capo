@@ -15,7 +15,7 @@ class DescribeApplicationOperationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeApplicationOperationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeApplicationOperationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["OperationId"] = value["operation_id"]

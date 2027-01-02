@@ -17,7 +17,7 @@ class HistogramEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HistogramEntry:
+def _deserialize_json(data: dict) -> HistogramEntry:
     out: HistogramEntry = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = float(data["Value"])

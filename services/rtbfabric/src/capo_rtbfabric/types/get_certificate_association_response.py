@@ -29,7 +29,7 @@ class GetCertificateAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCertificateAssociationResponse:
+def _deserialize_json(data: dict) -> GetCertificateAssociationResponse:
     out: GetCertificateAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("gatewayId") is not None:
         out["gateway_id"] = data["gatewayId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetCertificateAssociationResponse:
         import capo_rtbfabric.types.certificate_association_status
 
         out["status"] = (
-            capo_rtbfabric.types.certificate_association_status.deserialize_json(
+            capo_rtbfabric.types.certificate_association_status._deserialize_json(
                 data["status"]
             )
         )
@@ -57,19 +57,21 @@ def deserialize_json(data: dict) -> GetCertificateAssociationResponse:
     if data.get("associatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["associated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
-            data["associatedAt"]
+        out["associated_at"] = (
+            capo_rtbfabric.types._prelude.timestamp._deserialize_json(
+                data["associatedAt"]
+            )
         )
     if data.get("updatedAt") is not None:
         import capo_rtbfabric.types._prelude.timestamp
 
-        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_rtbfabric.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("errorDetails") is not None:
         import capo_rtbfabric.types.error_details
 
-        out["error_details"] = capo_rtbfabric.types.error_details.deserialize_json(
+        out["error_details"] = capo_rtbfabric.types.error_details._deserialize_json(
             data["errorDetails"]
         )
     return out

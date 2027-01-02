@@ -23,7 +23,7 @@ class GrafanaServiceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrafanaServiceDetails) -> dict:
+def _serialize_json(value: GrafanaServiceDetails) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["endpoint"] = value["endpoint"]
@@ -32,14 +32,14 @@ def serialize_json(value: GrafanaServiceDetails) -> dict:
     import capo_devops_agent.types.mcp_server_authorization_config
 
     out["authorizationConfig"] = (
-        capo_devops_agent.types.mcp_server_authorization_config.serialize_json(
+        capo_devops_agent.types.mcp_server_authorization_config._serialize_json(
             value["authorization_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GrafanaServiceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: GrafanaServiceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -47,7 +47,7 @@ def redact_sensitive(value: GrafanaServiceDetails) -> dict[str, Any]:
         import capo_devops_agent.types.mcp_server_authorization_config
 
         out["authorization_config"] = (
-            capo_devops_agent.types.mcp_server_authorization_config.redact_sensitive(
+            capo_devops_agent.types.mcp_server_authorization_config._redact_sensitive(
                 value["authorization_config"]
             )
         )

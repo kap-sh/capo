@@ -19,13 +19,13 @@ class ListRepositoriesInDomainResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRepositoriesInDomainResult:
+def _deserialize_json(data: dict) -> ListRepositoriesInDomainResult:
     out: ListRepositoriesInDomainResult = {}  # type: ignore[typeddict-item]
     if data.get("repositories") is not None:
         import capo_codeartifact.types.repository_summary_list
 
         out["repositories"] = (
-            capo_codeartifact.types.repository_summary_list.deserialize_json(
+            capo_codeartifact.types.repository_summary_list._deserialize_json(
                 data["repositories"]
             )
         )

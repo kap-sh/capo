@@ -9,29 +9,29 @@ MeasureFieldList: TypeAlias = list["capo_quicksight.types.measure_field.MeasureF
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeasureFieldList) -> list:
+def _serialize_json(value: MeasureFieldList) -> list:
     import capo_quicksight.types.measure_field
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.measure_field.serialize_json(item))
+        out.append(capo_quicksight.types.measure_field._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MeasureFieldList:
+def _deserialize_json(data: list) -> MeasureFieldList:
     import capo_quicksight.types.measure_field
 
     out: MeasureFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.measure_field.deserialize_json(item))
+        out.append(capo_quicksight.types.measure_field._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: MeasureFieldList) -> list[Any]:
+def _redact_sensitive(value: MeasureFieldList) -> list[Any]:
     import capo_quicksight.types.measure_field
 
     return [
-        capo_quicksight.types.measure_field.redact_sensitive(item) for item in value
+        capo_quicksight.types.measure_field._redact_sensitive(item) for item in value
     ]

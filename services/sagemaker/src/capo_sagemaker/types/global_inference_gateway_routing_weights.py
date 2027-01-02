@@ -28,7 +28,7 @@ class GlobalInferenceGatewayRoutingWeights(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GlobalInferenceGatewayRoutingWeights) -> dict:
+def _serialize_aws_json_1_1(value: GlobalInferenceGatewayRoutingWeights) -> dict:
     out: dict = {}
     if "kv_headroom" in value:
         out["KVHeadroom"] = (
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: GlobalInferenceGatewayRoutingWeights) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewayRoutingWeights:
+def _deserialize_aws_json_1_1(data: dict) -> GlobalInferenceGatewayRoutingWeights:
     out: GlobalInferenceGatewayRoutingWeights = {}  # type: ignore[typeddict-item]
     if data.get("KVHeadroom") is not None:
         out["kv_headroom"] = float(data["KVHeadroom"])

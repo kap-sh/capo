@@ -15,12 +15,14 @@ class DeleteJourneyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteJourneyResponse:
+def _deserialize_json(data: dict) -> DeleteJourneyResponse:
     out: DeleteJourneyResponse = {}  # type: ignore[typeddict-item]
     if data.get("JourneyResponse") is not None:
         import capo_pinpoint.types.journey_response
 
-        out["journey_response"] = capo_pinpoint.types.journey_response.deserialize_json(
-            data["JourneyResponse"]
+        out["journey_response"] = (
+            capo_pinpoint.types.journey_response._deserialize_json(
+                data["JourneyResponse"]
+            )
         )
     return out

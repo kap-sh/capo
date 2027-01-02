@@ -31,13 +31,13 @@ class InclusionProtectionGroupFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InclusionProtectionGroupFilters) -> dict:
+def _serialize_aws_json_1_1(value: InclusionProtectionGroupFilters) -> dict:
     out: dict = {}
     if "protection_group_ids" in value:
         import capo_shield.types.protection_group_id_filters
 
         out["ProtectionGroupIds"] = (
-            capo_shield.types.protection_group_id_filters.serialize_aws_json_1_1(
+            capo_shield.types.protection_group_id_filters._serialize_aws_json_1_1(
                 value["protection_group_ids"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: InclusionProtectionGroupFilters) -> dict:
         import capo_shield.types.protection_group_pattern_filters
 
         out["Patterns"] = (
-            capo_shield.types.protection_group_pattern_filters.serialize_aws_json_1_1(
+            capo_shield.types.protection_group_pattern_filters._serialize_aws_json_1_1(
                 value["patterns"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: InclusionProtectionGroupFilters) -> dict:
         import capo_shield.types.protected_resource_type_filters
 
         out["ResourceTypes"] = (
-            capo_shield.types.protected_resource_type_filters.serialize_aws_json_1_1(
+            capo_shield.types.protected_resource_type_filters._serialize_aws_json_1_1(
                 value["resource_types"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: InclusionProtectionGroupFilters) -> dict:
         import capo_shield.types.protection_group_aggregation_filters
 
         out["Aggregations"] = (
-            capo_shield.types.protection_group_aggregation_filters.serialize_aws_json_1_1(
+            capo_shield.types.protection_group_aggregation_filters._serialize_aws_json_1_1(
                 value["aggregations"]
             )
         )
@@ -69,13 +69,13 @@ def serialize_aws_json_1_1(value: InclusionProtectionGroupFilters) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InclusionProtectionGroupFilters) -> dict:
+def _serialize_cbor(value: InclusionProtectionGroupFilters) -> dict:
     out: dict = {}
     if "protection_group_ids" in value:
         import capo_shield.types.protection_group_id_filters
 
         out["ProtectionGroupIds"] = (
-            capo_shield.types.protection_group_id_filters.serialize_cbor(
+            capo_shield.types.protection_group_id_filters._serialize_cbor(
                 value["protection_group_ids"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_cbor(value: InclusionProtectionGroupFilters) -> dict:
         import capo_shield.types.protection_group_pattern_filters
 
         out["Patterns"] = (
-            capo_shield.types.protection_group_pattern_filters.serialize_cbor(
+            capo_shield.types.protection_group_pattern_filters._serialize_cbor(
                 value["patterns"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_cbor(value: InclusionProtectionGroupFilters) -> dict:
         import capo_shield.types.protected_resource_type_filters
 
         out["ResourceTypes"] = (
-            capo_shield.types.protected_resource_type_filters.serialize_cbor(
+            capo_shield.types.protected_resource_type_filters._serialize_cbor(
                 value["resource_types"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_cbor(value: InclusionProtectionGroupFilters) -> dict:
         import capo_shield.types.protection_group_aggregation_filters
 
         out["Aggregations"] = (
-            capo_shield.types.protection_group_aggregation_filters.serialize_cbor(
+            capo_shield.types.protection_group_aggregation_filters._serialize_cbor(
                 value["aggregations"]
             )
         )

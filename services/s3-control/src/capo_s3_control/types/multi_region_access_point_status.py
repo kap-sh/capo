@@ -15,9 +15,9 @@ MultiRegionAccessPointStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> MultiRegionAccessPointStatus:
+def _from_xml_text(text: str) -> MultiRegionAccessPointStatus:
     return cast(MultiRegionAccessPointStatus, text)
 
 
-def deserialize_xml(el: Element) -> MultiRegionAccessPointStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> MultiRegionAccessPointStatus:
+    return _from_xml_text(el.text or "")

@@ -17,17 +17,17 @@ class PutConfigRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutConfigRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutConfigRuleRequest) -> dict:
     out: dict = {}
     import capo_config_service.types.config_rule
 
-    out["ConfigRule"] = capo_config_service.types.config_rule.serialize_aws_json_1_1(
+    out["ConfigRule"] = capo_config_service.types.config_rule._serialize_aws_json_1_1(
         value["config_rule"]
     )
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

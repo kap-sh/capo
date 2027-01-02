@@ -35,7 +35,7 @@ class ApplicationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
     out: ApplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
     if data.get("createTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["create_time"] = capo_codedeploy.types.timestamp.deserialize_aws_json_1_1(
+        out["create_time"] = capo_codedeploy.types.timestamp._deserialize_aws_json_1_1(
             data["createTime"]
         )
     if data.get("linkedToGitHub") is not None:
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
         import capo_codedeploy.types.compute_platform
 
         out["compute_platform"] = (
-            capo_codedeploy.types.compute_platform.deserialize_aws_json_1_1(
+            capo_codedeploy.types.compute_platform._deserialize_aws_json_1_1(
                 data["computePlatform"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ApplicationInfo:
+def _deserialize_cbor(data: dict) -> ApplicationInfo:
     out: ApplicationInfo = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -74,7 +74,7 @@ def deserialize_cbor(data: dict) -> ApplicationInfo:
     if data.get("createTime") is not None:
         import capo_codedeploy.types.timestamp
 
-        out["create_time"] = capo_codedeploy.types.timestamp.deserialize_cbor(
+        out["create_time"] = capo_codedeploy.types.timestamp._deserialize_cbor(
             data["createTime"]
         )
     if data.get("linkedToGitHub") is not None:
@@ -87,7 +87,7 @@ def deserialize_cbor(data: dict) -> ApplicationInfo:
         import capo_codedeploy.types.compute_platform
 
         out["compute_platform"] = (
-            capo_codedeploy.types.compute_platform.deserialize_cbor(
+            capo_codedeploy.types.compute_platform._deserialize_cbor(
                 data["computePlatform"]
             )
         )

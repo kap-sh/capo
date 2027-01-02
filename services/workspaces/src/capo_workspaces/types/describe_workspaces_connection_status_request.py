@@ -19,13 +19,13 @@ class DescribeWorkspacesConnectionStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeWorkspacesConnectionStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeWorkspacesConnectionStatusRequest) -> dict:
     out: dict = {}
     if "workspace_ids" in value:
         import capo_workspaces.types.workspace_id_list
 
         out["WorkspaceIds"] = (
-            capo_workspaces.types.workspace_id_list.serialize_aws_json_1_1(
+            capo_workspaces.types.workspace_id_list._serialize_aws_json_1_1(
                 value["workspace_ids"]
             )
         )
@@ -35,12 +35,12 @@ def serialize_aws_json_1_1(value: DescribeWorkspacesConnectionStatusRequest) -> 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeWorkspacesConnectionStatusRequest) -> dict:
+def _serialize_cbor(value: DescribeWorkspacesConnectionStatusRequest) -> dict:
     out: dict = {}
     if "workspace_ids" in value:
         import capo_workspaces.types.workspace_id_list
 
-        out["WorkspaceIds"] = capo_workspaces.types.workspace_id_list.serialize_cbor(
+        out["WorkspaceIds"] = capo_workspaces.types.workspace_id_list._serialize_cbor(
             value["workspace_ids"]
         )
     if "next_token" in value:

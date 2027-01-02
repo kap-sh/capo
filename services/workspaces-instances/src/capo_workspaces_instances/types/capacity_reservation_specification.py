@@ -21,13 +21,13 @@ class CapacityReservationSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapacityReservationSpecification) -> dict:
+def _serialize_aws_json_1_0(value: CapacityReservationSpecification) -> dict:
     out: dict = {}
     if "capacity_reservation_preference" in value:
         import capo_workspaces_instances.types.capacity_reservation_preference_enum
 
         out["CapacityReservationPreference"] = (
-            capo_workspaces_instances.types.capacity_reservation_preference_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.capacity_reservation_preference_enum._serialize_aws_json_1_0(
                 value["capacity_reservation_preference"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: CapacityReservationSpecification) -> dict:
         import capo_workspaces_instances.types.capacity_reservation_target
 
         out["CapacityReservationTarget"] = (
-            capo_workspaces_instances.types.capacity_reservation_target.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.capacity_reservation_target._serialize_aws_json_1_0(
                 value["capacity_reservation_target"]
             )
         )
@@ -43,13 +43,13 @@ def serialize_aws_json_1_0(value: CapacityReservationSpecification) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CapacityReservationSpecification) -> dict:
+def _serialize_cbor(value: CapacityReservationSpecification) -> dict:
     out: dict = {}
     if "capacity_reservation_preference" in value:
         import capo_workspaces_instances.types.capacity_reservation_preference_enum
 
         out["CapacityReservationPreference"] = (
-            capo_workspaces_instances.types.capacity_reservation_preference_enum.serialize_cbor(
+            capo_workspaces_instances.types.capacity_reservation_preference_enum._serialize_cbor(
                 value["capacity_reservation_preference"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_cbor(value: CapacityReservationSpecification) -> dict:
         import capo_workspaces_instances.types.capacity_reservation_target
 
         out["CapacityReservationTarget"] = (
-            capo_workspaces_instances.types.capacity_reservation_target.serialize_cbor(
+            capo_workspaces_instances.types.capacity_reservation_target._serialize_cbor(
                 value["capacity_reservation_target"]
             )
         )

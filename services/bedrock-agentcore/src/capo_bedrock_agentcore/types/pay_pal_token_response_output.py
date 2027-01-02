@@ -28,7 +28,7 @@ class PayPalTokenResponseOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PayPalTokenResponseOutput:
+def _deserialize_json(data: dict) -> PayPalTokenResponseOutput:
     out: PayPalTokenResponseOutput = {}  # type: ignore[typeddict-item]
     if data.get("bearerToken") is not None:
         out["bearer_token"] = data["bearerToken"]
@@ -42,14 +42,14 @@ def deserialize_json(data: dict) -> PayPalTokenResponseOutput:
         import capo_bedrock_agentcore.types.pay_pal_environment_type
 
         out["environment"] = (
-            capo_bedrock_agentcore.types.pay_pal_environment_type.deserialize_json(
+            capo_bedrock_agentcore.types.pay_pal_environment_type._deserialize_json(
                 data["environment"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PayPalTokenResponseOutput) -> dict[str, Any]:
+def _redact_sensitive(value: PayPalTokenResponseOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "bearer_token" in value:
         out["bearer_token"] = "*** Sensitive Data Redacted ***"

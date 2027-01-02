@@ -9,5 +9,5 @@ ContactLensRedactionEntitiesList: TypeAlias = list["capo_connect.types.string.St
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContactLensRedactionEntitiesList:
+def _deserialize_json(data: list) -> ContactLensRedactionEntitiesList:
     return [item for item in data if item is not None]

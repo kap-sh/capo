@@ -34,31 +34,31 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InstanceLimitExceededException":
-            raise capo_codedeploy.errors.instance_limit_exceeded_exception.InstanceLimitExceededException.from_cbor(
+            raise capo_codedeploy.errors.instance_limit_exceeded_exception.InstanceLimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "InstanceNameRequiredException":
-            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InstanceNotRegisteredException":
-            raise capo_codedeploy.errors.instance_not_registered_exception.InstanceNotRegisteredException.from_cbor(
+            raise capo_codedeploy.errors.instance_not_registered_exception.InstanceNotRegisteredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInstanceNameException":
-            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException._from_cbor(
                 data, message, response=response
             )
         case "InvalidTagException":
-            raise capo_codedeploy.errors.invalid_tag_exception.InvalidTagException.from_cbor(
+            raise capo_codedeploy.errors.invalid_tag_exception.InvalidTagException._from_cbor(
                 data, message, response=response
             )
         case "TagLimitExceededException":
-            raise capo_codedeploy.errors.tag_limit_exceeded_exception.TagLimitExceededException.from_cbor(
+            raise capo_codedeploy.errors.tag_limit_exceeded_exception.TagLimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "TagRequiredException":
-            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException.from_cbor(
+            raise capo_codedeploy.errors.tag_required_exception.TagRequiredException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -114,7 +114,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.add_tags_to_on_premises_instances_input.serialize_cbor(
+        capo_codedeploy.types.add_tags_to_on_premises_instances_input._serialize_cbor(
             input_
         )
     )

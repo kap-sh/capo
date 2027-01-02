@@ -16,26 +16,26 @@ class EdgeDeploymentConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EdgeDeploymentConfig) -> dict:
+def _serialize_aws_json_1_1(value: EdgeDeploymentConfig) -> dict:
     out: dict = {}
     if "failure_handling_policy" in value:
         import capo_sagemaker.types.failure_handling_policy
 
         out["FailureHandlingPolicy"] = (
-            capo_sagemaker.types.failure_handling_policy.serialize_aws_json_1_1(
+            capo_sagemaker.types.failure_handling_policy._serialize_aws_json_1_1(
                 value["failure_handling_policy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EdgeDeploymentConfig:
     out: EdgeDeploymentConfig = {}  # type: ignore[typeddict-item]
     if data.get("FailureHandlingPolicy") is not None:
         import capo_sagemaker.types.failure_handling_policy
 
         out["failure_handling_policy"] = (
-            capo_sagemaker.types.failure_handling_policy.deserialize_aws_json_1_1(
+            capo_sagemaker.types.failure_handling_policy._deserialize_aws_json_1_1(
                 data["FailureHandlingPolicy"]
             )
         )

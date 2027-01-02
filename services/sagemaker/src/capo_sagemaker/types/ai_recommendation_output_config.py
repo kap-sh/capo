@@ -22,7 +22,7 @@ class AIRecommendationOutputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationOutputConfig) -> dict:
+def _serialize_aws_json_1_1(value: AIRecommendationOutputConfig) -> dict:
     out: dict = {}
     if "s3_output_location" in value:
         out["S3OutputLocation"] = value["s3_output_location"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: AIRecommendationOutputConfig) -> dict:
         import capo_sagemaker.types.ai_mlflow_config
 
         out["MlflowConfig"] = (
-            capo_sagemaker.types.ai_mlflow_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_mlflow_config._serialize_aws_json_1_1(
                 value["mlflow_config"]
             )
         )

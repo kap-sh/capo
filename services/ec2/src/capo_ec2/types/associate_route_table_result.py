@@ -21,7 +21,7 @@ class AssociateRouteTableResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateRouteTableResult:
+def _deserialize_ec2_query(el: Element) -> AssociateRouteTableResult:
     out: AssociateRouteTableResult = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> AssociateRouteTableResult:
         import capo_ec2.types.route_table_association_state
 
         out["association_state"] = (
-            capo_ec2.types.route_table_association_state.deserialize_ec2_query(
+            capo_ec2.types.route_table_association_state._deserialize_ec2_query(
                 child_association_state
             )
         )

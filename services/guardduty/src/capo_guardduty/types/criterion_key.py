@@ -14,5 +14,5 @@ CriterionKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CriterionKey) -> str:
+def _serialize_json(value: CriterionKey) -> str:
     return value

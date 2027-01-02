@@ -20,7 +20,7 @@ class ListSubCheckRuleResultsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSubCheckRuleResultsInput) -> dict:
+def _serialize_json(value: ListSubCheckRuleResultsInput) -> dict:
     out: dict = {}
     out["SubCheckResultId"] = value["sub_check_result_id"]
     if "max_results" in value:

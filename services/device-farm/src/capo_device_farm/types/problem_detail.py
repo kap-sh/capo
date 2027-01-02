@@ -17,7 +17,7 @@ class ProblemDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProblemDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ProblemDetail:
     out: ProblemDetail = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

@@ -11,7 +11,7 @@ SessionSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SessionSummaries:
+def _deserialize_json(data: list) -> SessionSummaries:
     import capo_bedrock_agent_runtime.types.session_summary
 
     out: SessionSummaries = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SessionSummaries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.session_summary.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.session_summary._deserialize_json(item)
         )
     return out

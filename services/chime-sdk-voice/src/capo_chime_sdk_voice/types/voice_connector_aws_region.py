@@ -17,9 +17,9 @@ VoiceConnectorAwsRegion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceConnectorAwsRegion) -> str:
+def _serialize_json(value: VoiceConnectorAwsRegion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VoiceConnectorAwsRegion:
+def _deserialize_json(data: str) -> VoiceConnectorAwsRegion:
     return cast(VoiceConnectorAwsRegion, data)

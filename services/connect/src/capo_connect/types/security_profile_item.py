@@ -14,14 +14,14 @@ class SecurityProfileItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityProfileItem) -> dict:
+def _serialize_json(value: SecurityProfileItem) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
     return out
 
 
-def deserialize_json(data: dict) -> SecurityProfileItem:
+def _deserialize_json(data: dict) -> SecurityProfileItem:
     out: SecurityProfileItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

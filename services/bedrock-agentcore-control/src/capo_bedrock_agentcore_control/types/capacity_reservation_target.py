@@ -21,7 +21,7 @@ class CapacityReservationTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityReservationTarget) -> dict:
+def _serialize_json(value: CapacityReservationTarget) -> dict:
     out: dict = {}
     if "capacity_reservation_id" in value:
         out["capacityReservationId"] = value["capacity_reservation_id"]
@@ -32,7 +32,7 @@ def serialize_json(value: CapacityReservationTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CapacityReservationTarget:
+def _deserialize_json(data: dict) -> CapacityReservationTarget:
     out: CapacityReservationTarget = {}  # type: ignore[typeddict-item]
     if data.get("capacityReservationId") is not None:
         out["capacity_reservation_id"] = data["capacityReservationId"]

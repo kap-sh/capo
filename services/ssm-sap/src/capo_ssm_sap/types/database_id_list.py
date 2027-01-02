@@ -9,5 +9,5 @@ DatabaseIdList: TypeAlias = list["capo_ssm_sap.types.database_id.DatabaseId"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatabaseIdList:
+def _deserialize_json(data: list) -> DatabaseIdList:
     return [item for item in data if item is not None]

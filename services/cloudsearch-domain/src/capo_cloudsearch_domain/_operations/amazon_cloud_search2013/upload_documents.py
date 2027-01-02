@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DocumentServiceException":
-            raise capo_cloudsearch_domain.errors.document_service_exception.DocumentServiceException.from_json(
+            raise capo_cloudsearch_domain.errors.document_service_exception.DocumentServiceException._from_json(
                 data, message, response=response
             )
         case _:
@@ -48,7 +48,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudsearch_domain.types.upload_documents_response.UploadDocumentsResponse:
-    out: capo_cloudsearch_domain.types.upload_documents_response.UploadDocumentsResponse = capo_cloudsearch_domain.types.upload_documents_response.deserialize_json(
+    out: capo_cloudsearch_domain.types.upload_documents_response.UploadDocumentsResponse = capo_cloudsearch_domain.types.upload_documents_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -57,7 +57,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudsearch_domain.types.upload_documents_response.UploadDocumentsResponse:
-    out: capo_cloudsearch_domain.types.upload_documents_response.UploadDocumentsResponse = capo_cloudsearch_domain.types.upload_documents_response.deserialize_json(
+    out: capo_cloudsearch_domain.types.upload_documents_response.UploadDocumentsResponse = capo_cloudsearch_domain.types.upload_documents_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -110,7 +110,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "content_type" in input_:
         headers["Content-Type"] = (
-            capo_cloudsearch_domain.types.content_type.serialize_json(
+            capo_cloudsearch_domain.types.content_type._serialize_json(
                 input_["content_type"]
             )
         )
@@ -172,7 +172,7 @@ async def async_build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "content_type" in input_:
         headers["Content-Type"] = (
-            capo_cloudsearch_domain.types.content_type.serialize_json(
+            capo_cloudsearch_domain.types.content_type._serialize_json(
                 input_["content_type"]
             )
         )

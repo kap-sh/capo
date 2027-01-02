@@ -17,7 +17,7 @@ class DeleteClusterPeerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteClusterPeerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteClusterPeerResponse:
     out: DeleteClusterPeerResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterPeerId") is not None:
         out["cluster_peer_id"] = data["ClusterPeerId"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeleteClusterPeerResponse:
         import capo_fsx.types.cluster_peer_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.cluster_peer_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.cluster_peer_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )

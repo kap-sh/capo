@@ -14,13 +14,13 @@ class GetSMSAttributesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetSMSAttributesInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "attributes" in value:
         import capo_sns.types.list_string
 
-        capo_sns.types.list_string.serialize_query(
+        capo_sns.types.list_string._serialize_query(
             value["attributes"], pairs, f"{key_prefix}attributes"
         )

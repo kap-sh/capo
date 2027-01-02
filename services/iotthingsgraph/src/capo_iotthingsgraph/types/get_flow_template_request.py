@@ -17,7 +17,7 @@ class GetFlowTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFlowTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFlowTemplateRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "revision_number" in value:

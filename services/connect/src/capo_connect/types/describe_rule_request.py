@@ -17,6 +17,6 @@ class DescribeRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRuleRequest) -> dict:
+def _serialize_json(value: DescribeRuleRequest) -> dict:
     out: dict = {}
     return out

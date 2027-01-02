@@ -23,7 +23,7 @@ class VpcEndpoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> VpcEndpoint:
+def _deserialize_query(el: Element) -> VpcEndpoint:
     out: VpcEndpoint = {}  # type: ignore[typeddict-item]
     child_vpc_endpoint_id = el.find("VpcEndpointId")
     if child_vpc_endpoint_id is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> VpcEndpoint:
         import capo_redshift.types.network_interface_list
 
         out["network_interfaces"] = (
-            capo_redshift.types.network_interface_list.deserialize_query(
+            capo_redshift.types.network_interface_list._deserialize_query(
                 child_network_interfaces
             )
         )

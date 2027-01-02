@@ -24,7 +24,7 @@ APISchema: TypeAlias = APISchemaS3Member | APISchemaPayloadMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APISchema) -> dict:
+def _serialize_json(value: APISchema) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"APISchema: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: APISchema) -> dict:
         import capo_bedrock_agent.types.s3_identifier
 
         return {
-            "s3": capo_bedrock_agent.types.s3_identifier.serialize_json(value["s3"])
+            "s3": capo_bedrock_agent.types.s3_identifier._serialize_json(value["s3"])
         }
     elif "payload" in value:
         return {"payload": value["payload"]}
@@ -41,12 +41,12 @@ def serialize_json(value: APISchema) -> dict:
         raise SerializationError("APISchema: no variant present")
 
 
-def deserialize_json(data: dict) -> APISchema:
+def _deserialize_json(data: dict) -> APISchema:
     if data.get("s3") is not None:
         import capo_bedrock_agent.types.s3_identifier
 
         return {
-            "s3": capo_bedrock_agent.types.s3_identifier.deserialize_json(data["s3"])
+            "s3": capo_bedrock_agent.types.s3_identifier._deserialize_json(data["s3"])
         }
     elif data.get("payload") is not None:
         return {"payload": data["payload"]}
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> APISchema:
         raise DeserializationError("APISchema: no recognized variant key")
 
 
-def redact_sensitive(value: APISchema) -> dict[str, Any]:
+def _redact_sensitive(value: APISchema) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

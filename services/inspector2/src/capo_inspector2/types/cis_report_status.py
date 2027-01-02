@@ -10,5 +10,5 @@ CisReportStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CisReportStatus:
+def _deserialize_json(data: str) -> CisReportStatus:
     return cast(CisReportStatus, data)

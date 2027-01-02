@@ -15,5 +15,5 @@ CheckType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CheckType:
+def _deserialize_json(data: str) -> CheckType:
     return cast(CheckType, data)

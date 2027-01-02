@@ -16,13 +16,13 @@ class RenewOfferingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RenewOfferingResult:
+def _deserialize_aws_json_1_1(data: dict) -> RenewOfferingResult:
     out: RenewOfferingResult = {}  # type: ignore[typeddict-item]
     if data.get("offeringTransaction") is not None:
         import capo_device_farm.types.offering_transaction
 
         out["offering_transaction"] = (
-            capo_device_farm.types.offering_transaction.deserialize_aws_json_1_1(
+            capo_device_farm.types.offering_transaction._deserialize_aws_json_1_1(
                 data["offeringTransaction"]
             )
         )

@@ -35,14 +35,14 @@ class ConnectionFunctionTestResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConnectionFunctionTestResult:
+def _deserialize_xml(el: Element) -> ConnectionFunctionTestResult:
     out: ConnectionFunctionTestResult = {}  # type: ignore[typeddict-item]
     child_connection_function_summary = el.find("ConnectionFunctionSummary")
     if child_connection_function_summary is not None:
         import capo_cloudfront.types.connection_function_summary
 
         out["connection_function_summary"] = (
-            capo_cloudfront.types.connection_function_summary.deserialize_xml(
+            capo_cloudfront.types.connection_function_summary._deserialize_xml(
                 child_connection_function_summary
             )
         )
@@ -56,7 +56,7 @@ def deserialize_xml(el: Element) -> ConnectionFunctionTestResult:
         import capo_cloudfront.types.function_execution_log_list
 
         out["connection_function_execution_logs"] = (
-            capo_cloudfront.types.function_execution_log_list.deserialize_xml(
+            capo_cloudfront.types.function_execution_log_list._deserialize_xml(
                 child_connection_function_execution_logs
             )
         )
@@ -73,7 +73,7 @@ def deserialize_xml(el: Element) -> ConnectionFunctionTestResult:
     return out
 
 
-def redact_sensitive(value: ConnectionFunctionTestResult) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionFunctionTestResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_function_execution_logs" in value:
         out["connection_function_execution_logs"] = "*** Sensitive Data Redacted ***"

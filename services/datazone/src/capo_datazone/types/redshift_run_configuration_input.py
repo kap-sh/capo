@@ -24,14 +24,14 @@ class RedshiftRunConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftRunConfigurationInput) -> dict:
+def _serialize_json(value: RedshiftRunConfigurationInput) -> dict:
     out: dict = {}
     if "data_access_role" in value:
         out["dataAccessRole"] = value["data_access_role"]
     import capo_datazone.types.relational_filter_configurations
 
     out["relationalFilterConfigurations"] = (
-        capo_datazone.types.relational_filter_configurations.serialize_json(
+        capo_datazone.types.relational_filter_configurations._serialize_json(
             value["relational_filter_configurations"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_json(value: RedshiftRunConfigurationInput) -> dict:
         import capo_datazone.types.redshift_credential_configuration
 
         out["redshiftCredentialConfiguration"] = (
-            capo_datazone.types.redshift_credential_configuration.serialize_json(
+            capo_datazone.types.redshift_credential_configuration._serialize_json(
                 value["redshift_credential_configuration"]
             )
         )
     if "redshift_storage" in value:
         import capo_datazone.types.redshift_storage
 
-        out["redshiftStorage"] = capo_datazone.types.redshift_storage.serialize_json(
+        out["redshiftStorage"] = capo_datazone.types.redshift_storage._serialize_json(
             value["redshift_storage"]
         )
     return out

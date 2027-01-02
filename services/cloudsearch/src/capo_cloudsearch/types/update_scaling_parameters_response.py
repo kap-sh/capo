@@ -18,14 +18,14 @@ class UpdateScalingParametersResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateScalingParametersResponse:
+def _deserialize_query(el: Element) -> UpdateScalingParametersResponse:
     out: UpdateScalingParametersResponse = {}  # type: ignore[typeddict-item]
     child_scaling_parameters = el.find("ScalingParameters")
     if child_scaling_parameters is not None:
         import capo_cloudsearch.types.scaling_parameters_status
 
         out["scaling_parameters"] = (
-            capo_cloudsearch.types.scaling_parameters_status.deserialize_query(
+            capo_cloudsearch.types.scaling_parameters_status._deserialize_query(
                 child_scaling_parameters
             )
         )

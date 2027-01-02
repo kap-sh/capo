@@ -25,7 +25,7 @@ class JdbcTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JdbcTarget) -> dict:
+def _serialize_aws_json_1_1(value: JdbcTarget) -> dict:
     out: dict = {}
     if "connection_name" in value:
         out["ConnectionName"] = value["connection_name"]
@@ -34,21 +34,21 @@ def serialize_aws_json_1_1(value: JdbcTarget) -> dict:
     if "exclusions" in value:
         import capo_glue.types.path_list
 
-        out["Exclusions"] = capo_glue.types.path_list.serialize_aws_json_1_1(
+        out["Exclusions"] = capo_glue.types.path_list._serialize_aws_json_1_1(
             value["exclusions"]
         )
     if "enable_additional_metadata" in value:
         import capo_glue.types.enable_additional_metadata
 
         out["EnableAdditionalMetadata"] = (
-            capo_glue.types.enable_additional_metadata.serialize_aws_json_1_1(
+            capo_glue.types.enable_additional_metadata._serialize_aws_json_1_1(
                 value["enable_additional_metadata"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JdbcTarget:
+def _deserialize_aws_json_1_1(data: dict) -> JdbcTarget:
     out: JdbcTarget = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]
@@ -57,14 +57,14 @@ def deserialize_aws_json_1_1(data: dict) -> JdbcTarget:
     if data.get("Exclusions") is not None:
         import capo_glue.types.path_list
 
-        out["exclusions"] = capo_glue.types.path_list.deserialize_aws_json_1_1(
+        out["exclusions"] = capo_glue.types.path_list._deserialize_aws_json_1_1(
             data["Exclusions"]
         )
     if data.get("EnableAdditionalMetadata") is not None:
         import capo_glue.types.enable_additional_metadata
 
         out["enable_additional_metadata"] = (
-            capo_glue.types.enable_additional_metadata.deserialize_aws_json_1_1(
+            capo_glue.types.enable_additional_metadata._deserialize_aws_json_1_1(
                 data["EnableAdditionalMetadata"]
             )
         )

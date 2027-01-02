@@ -23,7 +23,7 @@ class RecoveryInstanceDataReplicationInfoReplicatedDisk(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInfoReplicatedDisk:
+def _deserialize_json(data: dict) -> RecoveryInstanceDataReplicationInfoReplicatedDisk:
     out: RecoveryInstanceDataReplicationInfoReplicatedDisk = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:
         out["device_name"] = data["deviceName"]

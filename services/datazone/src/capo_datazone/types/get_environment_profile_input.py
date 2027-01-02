@@ -17,6 +17,6 @@ class GetEnvironmentProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEnvironmentProfileInput) -> dict:
+def _serialize_json(value: GetEnvironmentProfileInput) -> dict:
     out: dict = {}
     return out

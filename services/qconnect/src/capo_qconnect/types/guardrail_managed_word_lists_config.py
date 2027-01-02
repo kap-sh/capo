@@ -11,18 +11,18 @@ GuardrailManagedWordListsConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailManagedWordListsConfig) -> list:
+def _serialize_json(value: GuardrailManagedWordListsConfig) -> list:
     import capo_qconnect.types.guardrail_managed_words_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_qconnect.types.guardrail_managed_words_config.serialize_json(item)
+            capo_qconnect.types.guardrail_managed_words_config._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> GuardrailManagedWordListsConfig:
+def _deserialize_json(data: list) -> GuardrailManagedWordListsConfig:
     import capo_qconnect.types.guardrail_managed_words_config
 
     out: GuardrailManagedWordListsConfig = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> GuardrailManagedWordListsConfig:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.guardrail_managed_words_config.deserialize_json(item)
+            capo_qconnect.types.guardrail_managed_words_config._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: GuardrailManagedWordListsConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailManagedWordListsConfig) -> list[Any]:
     import capo_qconnect.types.guardrail_managed_words_config
 
     return [
-        capo_qconnect.types.guardrail_managed_words_config.redact_sensitive(item)
+        capo_qconnect.types.guardrail_managed_words_config._redact_sensitive(item)
         for item in value
     ]

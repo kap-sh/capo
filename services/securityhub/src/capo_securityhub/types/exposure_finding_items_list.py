@@ -11,12 +11,12 @@ ExposureFindingItemsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExposureFindingItemsList:
+def _deserialize_json(data: list) -> ExposureFindingItemsList:
     import capo_securityhub.types.exposure_finding
 
     out: ExposureFindingItemsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.exposure_finding.deserialize_json(item))
+        out.append(capo_securityhub.types.exposure_finding._deserialize_json(item))
     return out

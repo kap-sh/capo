@@ -9,5 +9,5 @@ ArtifactTypeList: TypeAlias = list["capo_ecr.types.artifact_type.ArtifactType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ArtifactTypeList) -> list:
+def _serialize_aws_json_1_1(value: ArtifactTypeList) -> list:
     return list(value)

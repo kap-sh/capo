@@ -16,7 +16,7 @@ class AccessGrantsLocationConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: AccessGrantsLocationConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -24,7 +24,7 @@ def serialize_xml(
         SubElement(el, "S3SubPrefix").text = str(value["s3_sub_prefix"])
 
 
-def deserialize_xml(el: Element) -> AccessGrantsLocationConfiguration:
+def _deserialize_xml(el: Element) -> AccessGrantsLocationConfiguration:
     out: AccessGrantsLocationConfiguration = {}  # type: ignore[typeddict-item]
     child_s3_sub_prefix = el.find("S3SubPrefix")
     if child_s3_sub_prefix is not None:

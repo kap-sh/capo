@@ -183,7 +183,7 @@ class CognitoIdentityClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CognitoIdentityClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -285,7 +285,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIdentityPool")
         )
         input_: capo_cognito_identity.types.create_identity_pool_input.CreateIdentityPoolInput = {
@@ -347,7 +347,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentities")
         )
         input_: capo_cognito_identity.types.delete_identities_input.DeleteIdentitiesInput = {
@@ -394,7 +394,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIdentityPool")
         )
         input_: capo_cognito_identity.types.delete_identity_pool_input.DeleteIdentityPoolInput = {
@@ -443,7 +443,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentity")
         )
         input_: capo_cognito_identity.types.describe_identity_input.DescribeIdentityInput = {
@@ -492,7 +492,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityPool")
         )
         input_: capo_cognito_identity.types.describe_identity_pool_input.DescribeIdentityPoolInput = {
@@ -555,7 +555,7 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.get_credentials_for_identity_input
 
-            return capo_cognito_identity.types.get_credentials_for_identity_input.redact_sensitive(
+            return capo_cognito_identity.types.get_credentials_for_identity_input._redact_sensitive(
                 input_
             )
 
@@ -564,11 +564,11 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.get_credentials_for_identity_response
 
-            return capo_cognito_identity.types.get_credentials_for_identity_response.redact_sensitive(
+            return capo_cognito_identity.types.get_credentials_for_identity_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCredentialsForIdentity",
@@ -638,9 +638,9 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.get_id_input
 
-            return capo_cognito_identity.types.get_id_input.redact_sensitive(input_)
+            return capo_cognito_identity.types.get_id_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetId", redact_input=_redact_input)
         )
         input_: capo_cognito_identity.types.get_id_input.GetIdInput = {
@@ -694,7 +694,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityPoolRoles")
         )
         input_: capo_cognito_identity.types.get_identity_pool_roles_input.GetIdentityPoolRolesInput = {
@@ -754,8 +754,10 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.get_open_id_token_input
 
-            return capo_cognito_identity.types.get_open_id_token_input.redact_sensitive(
-                input_
+            return (
+                capo_cognito_identity.types.get_open_id_token_input._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -763,13 +765,11 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.get_open_id_token_response
 
-            return (
-                capo_cognito_identity.types.get_open_id_token_response.redact_sensitive(
-                    output
-                )
+            return capo_cognito_identity.types.get_open_id_token_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOpenIdToken",
@@ -846,7 +846,7 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.get_open_id_token_for_developer_identity_input
 
-            return capo_cognito_identity.types.get_open_id_token_for_developer_identity_input.redact_sensitive(
+            return capo_cognito_identity.types.get_open_id_token_for_developer_identity_input._redact_sensitive(
                 input_
             )
 
@@ -855,11 +855,11 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.get_open_id_token_for_developer_identity_response
 
-            return capo_cognito_identity.types.get_open_id_token_for_developer_identity_response.redact_sensitive(
+            return capo_cognito_identity.types.get_open_id_token_for_developer_identity_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetOpenIdTokenForDeveloperIdentity",
@@ -922,7 +922,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrincipalTagAttributeMap")
         )
         input_: capo_cognito_identity.types.get_principal_tag_attribute_map_input.GetPrincipalTagAttributeMapInput = {
@@ -982,7 +982,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentities")
         )
         input_: capo_cognito_identity.types.list_identities_input.ListIdentitiesInput = {
@@ -1040,7 +1040,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityPools")
         )
         input_: capo_cognito_identity.types.list_identity_pools_input.ListIdentityPoolsInput = {
@@ -1115,7 +1115,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cognito_identity.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1181,7 +1181,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LookupDeveloperIdentity")
         )
         input_: capo_cognito_identity.types.lookup_developer_identity_input.LookupDeveloperIdentityInput = {
@@ -1245,7 +1245,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MergeDeveloperIdentities")
         )
         input_: capo_cognito_identity.types.merge_developer_identities_input.MergeDeveloperIdentitiesInput = {
@@ -1303,7 +1303,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIdentityPoolRoles")
         )
         input_: capo_cognito_identity.types.set_identity_pool_roles_input.SetIdentityPoolRolesInput = {
@@ -1365,7 +1365,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetPrincipalTagAttributeMap")
         )
         input_: capo_cognito_identity.types.set_principal_tag_attribute_map_input.SetPrincipalTagAttributeMapInput = {
@@ -1421,7 +1421,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cognito_identity.types.tag_resource_input.TagResourceInput = {
@@ -1476,7 +1476,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnlinkDeveloperIdentity")
         )
         input_: capo_cognito_identity.types.unlink_developer_identity_input.UnlinkDeveloperIdentityInput = {
@@ -1537,11 +1537,11 @@ class CognitoIdentityClient:
         ) -> dict[str, Any]:
             import capo_cognito_identity.types.unlink_identity_input
 
-            return capo_cognito_identity.types.unlink_identity_input.redact_sensitive(
+            return capo_cognito_identity.types.unlink_identity_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UnlinkIdentity", redact_input=_redact_input),
         )
@@ -1595,7 +1595,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cognito_identity.types.untag_resource_input.UntagResourceInput = {
@@ -1680,7 +1680,7 @@ class CognitoIdentityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIdentityPool")
         )
         input_: capo_cognito_identity.types.identity_pool.IdentityPool = {

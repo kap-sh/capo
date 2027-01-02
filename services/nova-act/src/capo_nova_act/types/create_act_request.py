@@ -30,13 +30,13 @@ class CreateActRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateActRequest) -> dict:
+def _serialize_json(value: CreateActRequest) -> dict:
     out: dict = {}
     out["task"] = value["task"]
     if "tool_specs" in value:
         import capo_nova_act.types.tool_specs
 
-        out["toolSpecs"] = capo_nova_act.types.tool_specs.serialize_json(
+        out["toolSpecs"] = capo_nova_act.types.tool_specs._serialize_json(
             value["tool_specs"]
         )
     if "client_token" in value:
@@ -44,14 +44,14 @@ def serialize_json(value: CreateActRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateActRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateActRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task" in value:
         out["task"] = "*** Sensitive Data Redacted ***"
     if "tool_specs" in value:
         import capo_nova_act.types.tool_specs
 
-        out["tool_specs"] = capo_nova_act.types.tool_specs.redact_sensitive(
+        out["tool_specs"] = capo_nova_act.types.tool_specs._redact_sensitive(
             value["tool_specs"]
         )
     return out

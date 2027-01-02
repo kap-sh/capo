@@ -30,7 +30,7 @@ class SupportedEndpointType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SupportedEndpointType:
+def _deserialize_aws_json_1_1(data: dict) -> SupportedEndpointType:
     out: SupportedEndpointType = {}  # type: ignore[typeddict-item]
     if data.get("EngineName") is not None:
         out["engine_name"] = data["EngineName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> SupportedEndpointType:
         import capo_database_migration_service.types.replication_endpoint_type_value
 
         out["endpoint_type"] = (
-            capo_database_migration_service.types.replication_endpoint_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_endpoint_type_value._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )

@@ -14,7 +14,7 @@ class GetTrackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTrackRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTrackRequest) -> dict:
     out: dict = {}
     out["trackName"] = value["track_name"]
     return out

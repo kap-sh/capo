@@ -40,13 +40,13 @@ class ListFilteredTransactionEventsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFilteredTransactionEventsInput) -> dict:
+def _serialize_json(value: ListFilteredTransactionEventsInput) -> dict:
     out: dict = {}
     out["network"] = value["network"]
     import capo_managedblockchain_query.types.address_identifier_filter
 
     out["addressIdentifierFilter"] = (
-        capo_managedblockchain_query.types.address_identifier_filter.serialize_json(
+        capo_managedblockchain_query.types.address_identifier_filter._serialize_json(
             value["address_identifier_filter"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_json(value: ListFilteredTransactionEventsInput) -> dict:
         import capo_managedblockchain_query.types.time_filter
 
         out["timeFilter"] = (
-            capo_managedblockchain_query.types.time_filter.serialize_json(
+            capo_managedblockchain_query.types.time_filter._serialize_json(
                 value["time_filter"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: ListFilteredTransactionEventsInput) -> dict:
         import capo_managedblockchain_query.types.vout_filter
 
         out["voutFilter"] = (
-            capo_managedblockchain_query.types.vout_filter.serialize_json(
+            capo_managedblockchain_query.types.vout_filter._serialize_json(
                 value["vout_filter"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: ListFilteredTransactionEventsInput) -> dict:
         import capo_managedblockchain_query.types.confirmation_status_filter
 
         out["confirmationStatusFilter"] = (
-            capo_managedblockchain_query.types.confirmation_status_filter.serialize_json(
+            capo_managedblockchain_query.types.confirmation_status_filter._serialize_json(
                 value["confirmation_status_filter"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: ListFilteredTransactionEventsInput) -> dict:
         import capo_managedblockchain_query.types.list_filtered_transaction_events_sort
 
         out["sort"] = (
-            capo_managedblockchain_query.types.list_filtered_transaction_events_sort.serialize_json(
+            capo_managedblockchain_query.types.list_filtered_transaction_events_sort._serialize_json(
                 value["sort"]
             )
         )

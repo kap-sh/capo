@@ -20,7 +20,7 @@ class DismissUserContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DismissUserContactRequest) -> dict:
+def _serialize_json(value: DismissUserContactRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     return out

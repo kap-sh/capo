@@ -8,6 +8,6 @@ class DisassociateGovernedTermsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateGovernedTermsOutput:
+def _deserialize_json(data: dict) -> DisassociateGovernedTermsOutput:
     out: DisassociateGovernedTermsOutput = {}  # type: ignore[typeddict-item]
     return out

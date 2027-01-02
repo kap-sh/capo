@@ -17,6 +17,6 @@ class DeactivateSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeactivateSubscriptionInput) -> dict:
+def _serialize_json(value: DeactivateSubscriptionInput) -> dict:
     out: dict = {}
     return out

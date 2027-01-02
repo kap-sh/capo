@@ -17,13 +17,13 @@ class ListAIPromptVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAIPromptVersionsResponse:
+def _deserialize_json(data: dict) -> ListAIPromptVersionsResponse:
     out: ListAIPromptVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiPromptVersionSummaries") is not None:
         import capo_qconnect.types.ai_prompt_version_summaries_list
 
         out["ai_prompt_version_summaries"] = (
-            capo_qconnect.types.ai_prompt_version_summaries_list.deserialize_json(
+            capo_qconnect.types.ai_prompt_version_summaries_list._deserialize_json(
                 data["aiPromptVersionSummaries"]
             )
         )

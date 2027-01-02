@@ -54,7 +54,7 @@ SourceConfiguration: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_odb.types.database_clone_configuration
 
         return {
-            "databaseClone": capo_odb.types.database_clone_configuration.serialize_aws_json_1_0(
+            "databaseClone": capo_odb.types.database_clone_configuration._serialize_aws_json_1_0(
                 value["databaseClone"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_odb.types.restore_from_backup_configuration
 
         return {
-            "restoreFromBackup": capo_odb.types.restore_from_backup_configuration.serialize_aws_json_1_0(
+            "restoreFromBackup": capo_odb.types.restore_from_backup_configuration._serialize_aws_json_1_0(
                 value["restoreFromBackup"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_odb.types.point_in_time_restore_configuration
 
         return {
-            "pointInTimeRestore": capo_odb.types.point_in_time_restore_configuration.serialize_aws_json_1_0(
+            "pointInTimeRestore": capo_odb.types.point_in_time_restore_configuration._serialize_aws_json_1_0(
                 value["pointInTimeRestore"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_odb.types.cross_region_data_guard_configuration
 
         return {
-            "crossRegionDataGuard": capo_odb.types.cross_region_data_guard_configuration.serialize_aws_json_1_0(
+            "crossRegionDataGuard": capo_odb.types.cross_region_data_guard_configuration._serialize_aws_json_1_0(
                 value["crossRegionDataGuard"]
             )
         }
@@ -95,7 +95,7 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_odb.types.cross_region_disaster_recovery_configuration
 
         return {
-            "crossRegionDisasterRecovery": capo_odb.types.cross_region_disaster_recovery_configuration.serialize_aws_json_1_0(
+            "crossRegionDisasterRecovery": capo_odb.types.cross_region_disaster_recovery_configuration._serialize_aws_json_1_0(
                 value["crossRegionDisasterRecovery"]
             )
         }
@@ -103,7 +103,7 @@ def serialize_aws_json_1_0(value: SourceConfiguration) -> dict:
         import capo_odb.types.clone_to_refreshable_configuration
 
         return {
-            "cloneToRefreshable": capo_odb.types.clone_to_refreshable_configuration.serialize_aws_json_1_0(
+            "cloneToRefreshable": capo_odb.types.clone_to_refreshable_configuration._serialize_aws_json_1_0(
                 value["cloneToRefreshable"]
             )
         }

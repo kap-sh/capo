@@ -17,7 +17,7 @@ class DeleteRepositoryPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRepositoryPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRepositoryPolicyRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]

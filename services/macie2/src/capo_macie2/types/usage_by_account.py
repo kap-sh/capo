@@ -23,22 +23,22 @@ class UsageByAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsageByAccount:
+def _deserialize_json(data: dict) -> UsageByAccount:
     out: UsageByAccount = {}  # type: ignore[typeddict-item]
     if data.get("currency") is not None:
         import capo_macie2.types.currency
 
-        out["currency"] = capo_macie2.types.currency.deserialize_json(data["currency"])
+        out["currency"] = capo_macie2.types.currency._deserialize_json(data["currency"])
     if data.get("estimatedCost") is not None:
         out["estimated_cost"] = data["estimatedCost"]
     if data.get("serviceLimit") is not None:
         import capo_macie2.types.service_limit
 
-        out["service_limit"] = capo_macie2.types.service_limit.deserialize_json(
+        out["service_limit"] = capo_macie2.types.service_limit._deserialize_json(
             data["serviceLimit"]
         )
     if data.get("type") is not None:
         import capo_macie2.types.usage_type
 
-        out["type"] = capo_macie2.types.usage_type.deserialize_json(data["type"])
+        out["type"] = capo_macie2.types.usage_type._deserialize_json(data["type"])
     return out

@@ -24,7 +24,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Event:
+def _deserialize_query(el: Element) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     child_source_identifier = el.find("SourceIdentifier")
     if child_source_identifier is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> Event:
     if child_source_type is not None:
         import capo_elasticache.types.source_type
 
-        out["source_type"] = capo_elasticache.types.source_type.deserialize_query(
+        out["source_type"] = capo_elasticache.types.source_type._deserialize_query(
             child_source_type
         )
     child_message = el.find("Message")
@@ -43,5 +43,5 @@ def deserialize_query(el: Element) -> Event:
     if child_date is not None:
         import capo_elasticache.types.t_stamp
 
-        out["date"] = capo_elasticache.types.t_stamp.deserialize_query(child_date)
+        out["date"] = capo_elasticache.types.t_stamp._deserialize_query(child_date)
     return out

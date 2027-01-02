@@ -90,7 +90,7 @@ class AssociationVersionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
     out: AssociationVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("AssociationId") is not None:
         out["association_id"] = data["AssociationId"]
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
     if data.get("CreatedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["created_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("Name") is not None:
@@ -109,13 +109,13 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
     if data.get("Parameters") is not None:
         import capo_ssm.types.parameters
 
-        out["parameters"] = capo_ssm.types.parameters.deserialize_aws_json_1_1(
+        out["parameters"] = capo_ssm.types.parameters._deserialize_aws_json_1_1(
             data["Parameters"]
         )
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("ScheduleExpression") is not None:
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
         import capo_ssm.types.instance_association_output_location
 
         out["output_location"] = (
-            capo_ssm.types.instance_association_output_location.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_association_output_location._deserialize_aws_json_1_1(
                 data["OutputLocation"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
         import capo_ssm.types.association_compliance_severity
 
         out["compliance_severity"] = (
-            capo_ssm.types.association_compliance_severity.deserialize_aws_json_1_1(
+            capo_ssm.types.association_compliance_severity._deserialize_aws_json_1_1(
                 data["ComplianceSeverity"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
         import capo_ssm.types.association_sync_compliance
 
         out["sync_compliance"] = (
-            capo_ssm.types.association_sync_compliance.deserialize_aws_json_1_1(
+            capo_ssm.types.association_sync_compliance._deserialize_aws_json_1_1(
                 data["SyncCompliance"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
         import capo_ssm.types.calendar_name_or_arn_list
 
         out["calendar_names"] = (
-            capo_ssm.types.calendar_name_or_arn_list.deserialize_aws_json_1_1(
+            capo_ssm.types.calendar_name_or_arn_list._deserialize_aws_json_1_1(
                 data["CalendarNames"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
         import capo_ssm.types.target_locations
 
         out["target_locations"] = (
-            capo_ssm.types.target_locations.deserialize_aws_json_1_1(
+            capo_ssm.types.target_locations._deserialize_aws_json_1_1(
                 data["TargetLocations"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
     if data.get("TargetMaps") is not None:
         import capo_ssm.types.target_maps
 
-        out["target_maps"] = capo_ssm.types.target_maps.deserialize_aws_json_1_1(
+        out["target_maps"] = capo_ssm.types.target_maps._deserialize_aws_json_1_1(
             data["TargetMaps"]
         )
     if data.get("AssociationDispatchAssumeRole") is not None:
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociationVersionInfo:
     return out
 
 
-def redact_sensitive(value: AssociationVersionInfo) -> dict[str, Any]:
+def _redact_sensitive(value: AssociationVersionInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

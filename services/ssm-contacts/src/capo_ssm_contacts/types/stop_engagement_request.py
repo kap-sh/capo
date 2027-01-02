@@ -17,7 +17,7 @@ class StopEngagementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopEngagementRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopEngagementRequest) -> dict:
     out: dict = {}
     out["EngagementId"] = value["engagement_id"]
     if "reason" in value:

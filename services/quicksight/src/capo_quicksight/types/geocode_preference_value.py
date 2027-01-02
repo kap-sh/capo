@@ -28,7 +28,7 @@ GeocodePreferenceValue: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeocodePreferenceValue) -> dict:
+def _serialize_json(value: GeocodePreferenceValue) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GeocodePreferenceValue: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: GeocodePreferenceValue) -> dict:
         import capo_quicksight.types.geocoder_hierarchy
 
         return {
-            "GeocoderHierarchy": capo_quicksight.types.geocoder_hierarchy.serialize_json(
+            "GeocoderHierarchy": capo_quicksight.types.geocoder_hierarchy._serialize_json(
                 value["GeocoderHierarchy"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: GeocodePreferenceValue) -> dict:
         import capo_quicksight.types.coordinate
 
         return {
-            "Coordinate": capo_quicksight.types.coordinate.serialize_json(
+            "Coordinate": capo_quicksight.types.coordinate._serialize_json(
                 value["Coordinate"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: GeocodePreferenceValue) -> dict:
         raise SerializationError("GeocodePreferenceValue: no variant present")
 
 
-def deserialize_json(data: dict) -> GeocodePreferenceValue:
+def _deserialize_json(data: dict) -> GeocodePreferenceValue:
     if data.get("GeocoderHierarchy") is not None:
         import capo_quicksight.types.geocoder_hierarchy
 
         return {
-            "GeocoderHierarchy": capo_quicksight.types.geocoder_hierarchy.deserialize_json(
+            "GeocoderHierarchy": capo_quicksight.types.geocoder_hierarchy._deserialize_json(
                 data["GeocoderHierarchy"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GeocodePreferenceValue:
         import capo_quicksight.types.coordinate
 
         return {
-            "Coordinate": capo_quicksight.types.coordinate.deserialize_json(
+            "Coordinate": capo_quicksight.types.coordinate._deserialize_json(
                 data["Coordinate"]
             )
         }

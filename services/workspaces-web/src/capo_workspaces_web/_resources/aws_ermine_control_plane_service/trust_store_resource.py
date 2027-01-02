@@ -101,12 +101,12 @@ class TrustStoreResource:
             import capo_workspaces_web.types.create_trust_store_request
 
             return (
-                capo_workspaces_web.types.create_trust_store_request.redact_sensitive(
+                capo_workspaces_web.types.create_trust_store_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateTrustStore", redact_input=_redact_input),
         )
@@ -161,7 +161,7 @@ class TrustStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustStore")
         )
         input_: capo_workspaces_web.types.get_trust_store_request.GetTrustStoreRequest = {
@@ -225,7 +225,7 @@ class TrustStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTrustStore")
         )
         input_: capo_workspaces_web.types.update_trust_store_request.UpdateTrustStoreRequest = {
@@ -283,7 +283,7 @@ class TrustStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrustStore")
         )
         input_: capo_workspaces_web.types.delete_trust_store_request.DeleteTrustStoreRequest = {
@@ -337,7 +337,7 @@ class TrustStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustStores")
         )
         input_: capo_workspaces_web.types.list_trust_stores_request.ListTrustStoresRequest = {}
@@ -390,7 +390,7 @@ class TrustStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustStoreCertificate")
         )
         input_: capo_workspaces_web.types.get_trust_store_certificate_request.GetTrustStoreCertificateRequest = {
@@ -448,7 +448,7 @@ class TrustStoreResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustStoreCertificates")
         )
         input_: capo_workspaces_web.types.list_trust_store_certificates_request.ListTrustStoreCertificatesRequest = {
@@ -522,12 +522,12 @@ class AsyncTrustStoreResource:
             import capo_workspaces_web.types.create_trust_store_request
 
             return (
-                capo_workspaces_web.types.create_trust_store_request.redact_sensitive(
+                capo_workspaces_web.types.create_trust_store_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateTrustStore", redact_input=_redact_input),
         )
@@ -583,7 +583,7 @@ class AsyncTrustStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustStore")
         )
         input_: capo_workspaces_web.types.get_trust_store_request.GetTrustStoreRequest = {
@@ -648,7 +648,7 @@ class AsyncTrustStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTrustStore")
         )
         input_: capo_workspaces_web.types.update_trust_store_request.UpdateTrustStoreRequest = {
@@ -707,7 +707,7 @@ class AsyncTrustStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrustStore")
         )
         input_: capo_workspaces_web.types.delete_trust_store_request.DeleteTrustStoreRequest = {
@@ -762,7 +762,7 @@ class AsyncTrustStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustStores")
         )
         input_: capo_workspaces_web.types.list_trust_stores_request.ListTrustStoresRequest = {}
@@ -816,7 +816,7 @@ class AsyncTrustStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrustStoreCertificate")
         )
         input_: capo_workspaces_web.types.get_trust_store_certificate_request.GetTrustStoreCertificateRequest = {
@@ -875,7 +875,7 @@ class AsyncTrustStoreResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrustStoreCertificates")
         )
         input_: capo_workspaces_web.types.list_trust_store_certificates_request.ListTrustStoreCertificatesRequest = {

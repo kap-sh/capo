@@ -11,21 +11,21 @@ LastDeliveryEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastDeliveryEventList) -> list:
+def _serialize_json(value: LastDeliveryEventList) -> list:
     import capo_sesv2.types.delivery_event_type
 
     out: list = []
     for item in value:
-        out.append(capo_sesv2.types.delivery_event_type.serialize_json(item))
+        out.append(capo_sesv2.types.delivery_event_type._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> LastDeliveryEventList:
+def _deserialize_json(data: list) -> LastDeliveryEventList:
     import capo_sesv2.types.delivery_event_type
 
     out: LastDeliveryEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sesv2.types.delivery_event_type.deserialize_json(item))
+        out.append(capo_sesv2.types.delivery_event_type._deserialize_json(item))
     return out

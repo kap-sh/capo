@@ -11,7 +11,7 @@ VocabularyFilters: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VocabularyFilters:
+def _deserialize_aws_json_1_1(data: list) -> VocabularyFilters:
     import capo_transcribe.types.vocabulary_filter_info
 
     out: VocabularyFilters = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> VocabularyFilters:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.vocabulary_filter_info.deserialize_aws_json_1_1(item)
+            capo_transcribe.types.vocabulary_filter_info._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> VocabularyFilters:
+def _deserialize_cbor(data: list) -> VocabularyFilters:
     import capo_transcribe.types.vocabulary_filter_info
 
     out: VocabularyFilters = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_transcribe.types.vocabulary_filter_info.deserialize_cbor(item))
+        out.append(capo_transcribe.types.vocabulary_filter_info._deserialize_cbor(item))
     return out

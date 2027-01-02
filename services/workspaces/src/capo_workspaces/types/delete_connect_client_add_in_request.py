@@ -17,7 +17,7 @@ class DeleteConnectClientAddInRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteConnectClientAddInRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteConnectClientAddInRequest) -> dict:
     out: dict = {}
     out["AddInId"] = value["add_in_id"]
     out["ResourceId"] = value["resource_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: DeleteConnectClientAddInRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteConnectClientAddInRequest) -> dict:
+def _serialize_cbor(value: DeleteConnectClientAddInRequest) -> dict:
     out: dict = {}
     out["AddInId"] = value["add_in_id"]
     out["ResourceId"] = value["resource_id"]

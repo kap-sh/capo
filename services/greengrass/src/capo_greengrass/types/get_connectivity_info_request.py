@@ -14,6 +14,6 @@ class GetConnectivityInfoRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConnectivityInfoRequest) -> dict:
+def _serialize_json(value: GetConnectivityInfoRequest) -> dict:
     out: dict = {}
     return out

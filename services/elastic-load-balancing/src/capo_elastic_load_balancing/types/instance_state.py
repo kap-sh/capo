@@ -27,7 +27,7 @@ class InstanceState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceState:
+def _deserialize_query(el: Element) -> InstanceState:
     out: InstanceState = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("InstanceId")
     if child_instance_id is not None:

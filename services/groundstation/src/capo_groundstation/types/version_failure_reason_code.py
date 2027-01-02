@@ -19,5 +19,5 @@ VersionFailureReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VersionFailureReasonCode:
+def _deserialize_json(data: str) -> VersionFailureReasonCode:
     return cast(VersionFailureReasonCode, data)

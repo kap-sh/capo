@@ -9,9 +9,9 @@ HubNetworkMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HubNetworkMode) -> str:
+def _serialize_json(value: HubNetworkMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HubNetworkMode:
+def _deserialize_json(data: str) -> HubNetworkMode:
     return cast(HubNetworkMode, data)

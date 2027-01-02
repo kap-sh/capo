@@ -22,7 +22,7 @@ class LifeCycleLastLaunchInitiated(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifeCycleLastLaunchInitiated:
+def _deserialize_json(data: dict) -> LifeCycleLastLaunchInitiated:
     out: LifeCycleLastLaunchInitiated = {}  # type: ignore[typeddict-item]
     if data.get("apiCallDateTime") is not None:
         out["api_call_date_time"] = data["apiCallDateTime"]

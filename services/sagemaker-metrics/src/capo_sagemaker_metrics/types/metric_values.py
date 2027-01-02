@@ -9,5 +9,5 @@ MetricValues: TypeAlias = list["capo_sagemaker_metrics.types.double.Double"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetricValues:
+def _deserialize_json(data: list) -> MetricValues:
     return [float(item) for item in data if item is not None]

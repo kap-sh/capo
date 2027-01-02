@@ -19,19 +19,19 @@ class CreateRepositoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateRepositoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateRepositoryResponse:
     out: CreateRepositoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:
         import capo_ecr_public.types.repository
 
-        out["repository"] = capo_ecr_public.types.repository.deserialize_aws_json_1_1(
+        out["repository"] = capo_ecr_public.types.repository._deserialize_aws_json_1_1(
             data["repository"]
         )
     if data.get("catalogData") is not None:
         import capo_ecr_public.types.repository_catalog_data
 
         out["catalog_data"] = (
-            capo_ecr_public.types.repository_catalog_data.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_catalog_data._deserialize_aws_json_1_1(
                 data["catalogData"]
             )
         )

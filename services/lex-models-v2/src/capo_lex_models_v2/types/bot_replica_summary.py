@@ -27,21 +27,23 @@ class BotReplicaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BotReplicaSummary:
+def _deserialize_json(data: dict) -> BotReplicaSummary:
     out: BotReplicaSummary = {}  # type: ignore[typeddict-item]
     if data.get("replicaRegion") is not None:
         out["replica_region"] = data["replicaRegion"]
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("botReplicaStatus") is not None:
         import capo_lex_models_v2.types.bot_replica_status
 
         out["bot_replica_status"] = (
-            capo_lex_models_v2.types.bot_replica_status.deserialize_json(
+            capo_lex_models_v2.types.bot_replica_status._deserialize_json(
                 data["botReplicaStatus"]
             )
         )
@@ -49,7 +51,7 @@ def deserialize_json(data: dict) -> BotReplicaSummary:
         import capo_lex_models_v2.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_lex_models_v2.types.failure_reasons.deserialize_json(
+            capo_lex_models_v2.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )

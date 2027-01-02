@@ -26,7 +26,7 @@ class GetScheduledQueryHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetScheduledQueryHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetScheduledQueryHistoryResponse:
     out: GetScheduledQueryHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetScheduledQueryHistoryResponse:
         import capo_cloudwatch_logs.types.trigger_history_record_list
 
         out["trigger_history"] = (
-            capo_cloudwatch_logs.types.trigger_history_record_list.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.trigger_history_record_list._deserialize_aws_json_1_1(
                 data["triggerHistory"]
             )
         )

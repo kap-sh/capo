@@ -29,20 +29,20 @@ class CreateDistributionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDistributionConfigurationRequest) -> dict:
+def _serialize_json(value: CreateDistributionConfigurationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_imagebuilder.types.distribution_list
 
-    out["distributions"] = capo_imagebuilder.types.distribution_list.serialize_json(
+    out["distributions"] = capo_imagebuilder.types.distribution_list._serialize_json(
         value["distributions"]
     )
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     out["clientToken"] = value["client_token"]
     if "dry_run" in value:
         out["dryRun"] = value["dry_run"]

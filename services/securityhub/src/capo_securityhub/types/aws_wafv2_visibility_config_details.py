@@ -19,7 +19,7 @@ class AwsWafv2VisibilityConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2VisibilityConfigDetails) -> dict:
+def _serialize_json(value: AwsWafv2VisibilityConfigDetails) -> dict:
     out: dict = {}
     if "cloud_watch_metrics_enabled" in value:
         out["CloudWatchMetricsEnabled"] = value["cloud_watch_metrics_enabled"]
@@ -30,7 +30,7 @@ def serialize_json(value: AwsWafv2VisibilityConfigDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2VisibilityConfigDetails:
+def _deserialize_json(data: dict) -> AwsWafv2VisibilityConfigDetails:
     out: AwsWafv2VisibilityConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchMetricsEnabled") is not None:
         out["cloud_watch_metrics_enabled"] = data["CloudWatchMetricsEnabled"]

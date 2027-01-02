@@ -30,7 +30,7 @@ WrappedKeyMaterial: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WrappedKeyMaterial) -> dict:
+def _serialize_json(value: WrappedKeyMaterial) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WrappedKeyMaterial: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: WrappedKeyMaterial) -> dict:
         import capo_payment_cryptography_data.types.ecdh_derivation_attributes
 
         return {
-            "DiffieHellmanSymmetricKey": capo_payment_cryptography_data.types.ecdh_derivation_attributes.serialize_json(
+            "DiffieHellmanSymmetricKey": capo_payment_cryptography_data.types.ecdh_derivation_attributes._serialize_json(
                 value["DiffieHellmanSymmetricKey"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: WrappedKeyMaterial) -> dict:
         raise SerializationError("WrappedKeyMaterial: no variant present")
 
 
-def redact_sensitive(value: WrappedKeyMaterial) -> dict[str, Any]:
+def _redact_sensitive(value: WrappedKeyMaterial) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Tr31KeyBlock" in value:
         out["Tr31KeyBlock"] = "*** Sensitive Data Redacted ***"

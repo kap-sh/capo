@@ -45,7 +45,7 @@ class SyntheticCustomerPersona(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyntheticCustomerPersona) -> dict:
+def _serialize_json(value: SyntheticCustomerPersona) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -53,7 +53,7 @@ def serialize_json(value: SyntheticCustomerPersona) -> dict:
         import capo_connect.types.persona_communication_style
 
         out["CommunicationStyle"] = (
-            capo_connect.types.persona_communication_style.serialize_json(
+            capo_connect.types.persona_communication_style._serialize_json(
                 value["communication_style"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: SyntheticCustomerPersona) -> dict:
     if "voice_engine" in value:
         import capo_connect.types.persona_voice_engine
 
-        out["VoiceEngine"] = capo_connect.types.persona_voice_engine.serialize_json(
+        out["VoiceEngine"] = capo_connect.types.persona_voice_engine._serialize_json(
             value["voice_engine"]
         )
     if "domain_knowledge" in value:
@@ -73,7 +73,7 @@ def serialize_json(value: SyntheticCustomerPersona) -> dict:
         import capo_connect.types.persona_emotional_state
 
         out["EmotionalState"] = (
-            capo_connect.types.persona_emotional_state.serialize_json(
+            capo_connect.types.persona_emotional_state._serialize_json(
                 value["emotional_state"]
             )
         )
@@ -81,14 +81,14 @@ def serialize_json(value: SyntheticCustomerPersona) -> dict:
         import capo_connect.types.persona_cooperativeness
 
         out["Cooperativeness"] = (
-            capo_connect.types.persona_cooperativeness.serialize_json(
+            capo_connect.types.persona_cooperativeness._serialize_json(
                 value["cooperativeness"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SyntheticCustomerPersona:
+def _deserialize_json(data: dict) -> SyntheticCustomerPersona:
     out: SyntheticCustomerPersona = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> SyntheticCustomerPersona:
         import capo_connect.types.persona_communication_style
 
         out["communication_style"] = (
-            capo_connect.types.persona_communication_style.deserialize_json(
+            capo_connect.types.persona_communication_style._deserialize_json(
                 data["CommunicationStyle"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> SyntheticCustomerPersona:
     if data.get("VoiceEngine") is not None:
         import capo_connect.types.persona_voice_engine
 
-        out["voice_engine"] = capo_connect.types.persona_voice_engine.deserialize_json(
+        out["voice_engine"] = capo_connect.types.persona_voice_engine._deserialize_json(
             data["VoiceEngine"]
         )
     if data.get("DomainKnowledge") is not None:
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> SyntheticCustomerPersona:
         import capo_connect.types.persona_emotional_state
 
         out["emotional_state"] = (
-            capo_connect.types.persona_emotional_state.deserialize_json(
+            capo_connect.types.persona_emotional_state._deserialize_json(
                 data["EmotionalState"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> SyntheticCustomerPersona:
         import capo_connect.types.persona_cooperativeness
 
         out["cooperativeness"] = (
-            capo_connect.types.persona_cooperativeness.deserialize_json(
+            capo_connect.types.persona_cooperativeness._deserialize_json(
                 data["Cooperativeness"]
             )
         )

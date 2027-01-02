@@ -11,24 +11,24 @@ DimensionGroupDetailList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DimensionGroupDetailList:
+def _deserialize_aws_json_1_1(data: list) -> DimensionGroupDetailList:
     import capo_pi.types.dimension_group_detail
 
     out: DimensionGroupDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pi.types.dimension_group_detail.deserialize_aws_json_1_1(item))
+        out.append(capo_pi.types.dimension_group_detail._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DimensionGroupDetailList:
+def _deserialize_cbor(data: list) -> DimensionGroupDetailList:
     import capo_pi.types.dimension_group_detail
 
     out: DimensionGroupDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pi.types.dimension_group_detail.deserialize_cbor(item))
+        out.append(capo_pi.types.dimension_group_detail._deserialize_cbor(item))
     return out

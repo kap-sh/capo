@@ -32,7 +32,7 @@ class DescribeMaintenanceWindowExecutionTaskInvocationsRequest(TypedDict, closed
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: DescribeMaintenanceWindowExecutionTaskInvocationsRequest,
 ) -> dict:
     out: dict = {}
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(
         import capo_ssm.types.maintenance_window_filter_list
 
         out["Filters"] = (
-            capo_ssm.types.maintenance_window_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

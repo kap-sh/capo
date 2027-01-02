@@ -31,7 +31,7 @@ class S3ReportExportConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ReportExportConfig) -> dict:
+def _serialize_aws_json_1_1(value: S3ReportExportConfig) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: S3ReportExportConfig) -> dict:
         import capo_codebuild.types.report_packaging_type
 
         out["packaging"] = (
-            capo_codebuild.types.report_packaging_type.serialize_aws_json_1_1(
+            capo_codebuild.types.report_packaging_type._serialize_aws_json_1_1(
                 value["packaging"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: S3ReportExportConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3ReportExportConfig:
+def _deserialize_aws_json_1_1(data: dict) -> S3ReportExportConfig:
     out: S3ReportExportConfig = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3ReportExportConfig:
         import capo_codebuild.types.report_packaging_type
 
         out["packaging"] = (
-            capo_codebuild.types.report_packaging_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_packaging_type._deserialize_aws_json_1_1(
                 data["packaging"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3ReportExportConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3ReportExportConfig) -> dict:
+def _serialize_cbor(value: S3ReportExportConfig) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]
@@ -89,7 +89,7 @@ def serialize_cbor(value: S3ReportExportConfig) -> dict:
     if "packaging" in value:
         import capo_codebuild.types.report_packaging_type
 
-        out["packaging"] = capo_codebuild.types.report_packaging_type.serialize_cbor(
+        out["packaging"] = capo_codebuild.types.report_packaging_type._serialize_cbor(
             value["packaging"]
         )
     if "encryption_key" in value:
@@ -99,7 +99,7 @@ def serialize_cbor(value: S3ReportExportConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> S3ReportExportConfig:
+def _deserialize_cbor(data: dict) -> S3ReportExportConfig:
     out: S3ReportExportConfig = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -110,7 +110,7 @@ def deserialize_cbor(data: dict) -> S3ReportExportConfig:
     if data.get("packaging") is not None:
         import capo_codebuild.types.report_packaging_type
 
-        out["packaging"] = capo_codebuild.types.report_packaging_type.deserialize_cbor(
+        out["packaging"] = capo_codebuild.types.report_packaging_type._deserialize_cbor(
             data["packaging"]
         )
     if data.get("encryptionKey") is not None:

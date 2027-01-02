@@ -21,7 +21,7 @@ MobileDeviceManagement: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MobileDeviceManagement) -> dict:
+def _serialize_json(value: MobileDeviceManagement) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"MobileDeviceManagement: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: MobileDeviceManagement) -> dict:
         import capo_pca_connector_scep.types.intune_configuration
 
         return {
-            "Intune": capo_pca_connector_scep.types.intune_configuration.serialize_json(
+            "Intune": capo_pca_connector_scep.types.intune_configuration._serialize_json(
                 value["Intune"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: MobileDeviceManagement) -> dict:
         raise SerializationError("MobileDeviceManagement: no variant present")
 
 
-def deserialize_json(data: dict) -> MobileDeviceManagement:
+def _deserialize_json(data: dict) -> MobileDeviceManagement:
     if data.get("Intune") is not None:
         import capo_pca_connector_scep.types.intune_configuration
 
         return {
-            "Intune": capo_pca_connector_scep.types.intune_configuration.deserialize_json(
+            "Intune": capo_pca_connector_scep.types.intune_configuration._deserialize_json(
                 data["Intune"]
             )
         }

@@ -16,13 +16,13 @@ class GetInventoryConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetInventoryConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetInventoryConfigurationOutput:
     out: GetInventoryConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configuration") is not None:
         import capo_acm.types.inventory_configuration
 
         out["configuration"] = (
-            capo_acm.types.inventory_configuration.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )

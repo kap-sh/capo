@@ -14,14 +14,14 @@ class SharingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharingConfig) -> dict:
+def _serialize_json(value: SharingConfig) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> SharingConfig:
+def _deserialize_json(data: dict) -> SharingConfig:
     out: SharingConfig = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

@@ -37,7 +37,7 @@ class CreateSpaceInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateSpaceInput) -> dict:
+def _serialize_cbor(value: CreateSpaceInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["domainId"] = value["domain_id"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: CreateSpaceInput) -> dict:
         import capo_cloudwatchomni.types.space_identity_center_configuration
 
         out["identityCenterConfiguration"] = (
-            capo_cloudwatchomni.types.space_identity_center_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.space_identity_center_configuration._serialize_cbor(
                 value["identity_center_configuration"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_cbor(value: CreateSpaceInput) -> dict:
         import capo_cloudwatchomni.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_cloudwatchomni.types.encryption_configuration.serialize_cbor(
+            capo_cloudwatchomni.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

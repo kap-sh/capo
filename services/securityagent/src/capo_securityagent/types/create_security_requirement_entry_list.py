@@ -11,13 +11,13 @@ CreateSecurityRequirementEntryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityRequirementEntryList) -> list:
+def _serialize_json(value: CreateSecurityRequirementEntryList) -> list:
     import capo_securityagent.types.create_security_requirement_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityagent.types.create_security_requirement_entry.serialize_json(
+            capo_securityagent.types.create_security_requirement_entry._serialize_json(
                 item
             )
         )

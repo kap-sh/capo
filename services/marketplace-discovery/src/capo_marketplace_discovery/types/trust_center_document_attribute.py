@@ -28,13 +28,13 @@ class TrustCenterDocumentAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrustCenterDocumentAttribute:
+def _deserialize_json(data: dict) -> TrustCenterDocumentAttribute:
     out: TrustCenterDocumentAttribute = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:
         import capo_marketplace_discovery.types.resource_content_type
 
         out["content_type"] = (
-            capo_marketplace_discovery.types.resource_content_type.deserialize_json(
+            capo_marketplace_discovery.types.resource_content_type._deserialize_json(
                 data["contentType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> TrustCenterDocumentAttribute:
         import capo_marketplace_discovery.types.trust_center_document_access_type
 
         out["access_type"] = (
-            capo_marketplace_discovery.types.trust_center_document_access_type.deserialize_json(
+            capo_marketplace_discovery.types.trust_center_document_access_type._deserialize_json(
                 data["accessType"]
             )
         )

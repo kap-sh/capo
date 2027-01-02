@@ -17,12 +17,12 @@ class Dimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Dimension) -> dict:
+def _serialize_json(value: Dimension) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_iot_wireless.types.dimension_name
 
-        out["name"] = capo_iot_wireless.types.dimension_name.serialize_json(
+        out["name"] = capo_iot_wireless.types.dimension_name._serialize_json(
             value["name"]
         )
     if "value" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: Dimension) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Dimension:
+def _deserialize_json(data: dict) -> Dimension:
     out: Dimension = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_iot_wireless.types.dimension_name
 
-        out["name"] = capo_iot_wireless.types.dimension_name.deserialize_json(
+        out["name"] = capo_iot_wireless.types.dimension_name._deserialize_json(
             data["name"]
         )
     if data.get("value") is not None:

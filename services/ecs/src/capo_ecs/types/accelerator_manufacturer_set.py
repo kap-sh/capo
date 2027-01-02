@@ -11,16 +11,18 @@ AcceleratorManufacturerSet: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceleratorManufacturerSet) -> list:
+def _serialize_aws_json_1_1(value: AcceleratorManufacturerSet) -> list:
     import capo_ecs.types.accelerator_manufacturer
 
     out: list = []
     for item in value:
-        out.append(capo_ecs.types.accelerator_manufacturer.serialize_aws_json_1_1(item))
+        out.append(
+            capo_ecs.types.accelerator_manufacturer._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AcceleratorManufacturerSet:
+def _deserialize_aws_json_1_1(data: list) -> AcceleratorManufacturerSet:
     import capo_ecs.types.accelerator_manufacturer
 
     out: AcceleratorManufacturerSet = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> AcceleratorManufacturerSet:
         if item is None:
             continue
         out.append(
-            capo_ecs.types.accelerator_manufacturer.deserialize_aws_json_1_1(item)
+            capo_ecs.types.accelerator_manufacturer._deserialize_aws_json_1_1(item)
         )
     return out

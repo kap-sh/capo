@@ -11,7 +11,7 @@ EventCategoryGroupList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventCategoryGroupList:
+def _deserialize_aws_json_1_1(data: list) -> EventCategoryGroupList:
     import capo_database_migration_service.types.event_category_group
 
     out: EventCategoryGroupList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EventCategoryGroupList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.event_category_group.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.event_category_group._deserialize_aws_json_1_1(
                 item
             )
         )

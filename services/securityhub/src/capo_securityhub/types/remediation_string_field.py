@@ -13,5 +13,5 @@ RemediationStringField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemediationStringField) -> str:
+def _serialize_json(value: RemediationStringField) -> str:
     return value

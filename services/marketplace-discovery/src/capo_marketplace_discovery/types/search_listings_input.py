@@ -38,7 +38,7 @@ class SearchListingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchListingsInput) -> dict:
+def _serialize_json(value: SearchListingsInput) -> dict:
     out: dict = {}
     if "locale" in value:
         out["locale"] = value["locale"]
@@ -48,7 +48,7 @@ def serialize_json(value: SearchListingsInput) -> dict:
         import capo_marketplace_discovery.types.search_filter_list
 
         out["filters"] = (
-            capo_marketplace_discovery.types.search_filter_list.serialize_json(
+            capo_marketplace_discovery.types.search_filter_list._serialize_json(
                 value["filters"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: SearchListingsInput) -> dict:
         import capo_marketplace_discovery.types.search_listings_sort_by
 
         out["sortBy"] = (
-            capo_marketplace_discovery.types.search_listings_sort_by.serialize_json(
+            capo_marketplace_discovery.types.search_listings_sort_by._serialize_json(
                 value["sort_by"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: SearchListingsInput) -> dict:
         import capo_marketplace_discovery.types.search_listings_sort_order
 
         out["sortOrder"] = (
-            capo_marketplace_discovery.types.search_listings_sort_order.serialize_json(
+            capo_marketplace_discovery.types.search_listings_sort_order._serialize_json(
                 value["sort_order"]
             )
         )

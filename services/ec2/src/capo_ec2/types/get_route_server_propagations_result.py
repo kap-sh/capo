@@ -18,14 +18,14 @@ class GetRouteServerPropagationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetRouteServerPropagationsResult:
+def _deserialize_ec2_query(el: Element) -> GetRouteServerPropagationsResult:
     out: GetRouteServerPropagationsResult = {}  # type: ignore[typeddict-item]
     child_route_server_propagations = el.find("routeServerPropagationSet")
     if child_route_server_propagations is not None:
         import capo_ec2.types.route_server_propagations_list
 
         out["route_server_propagations"] = (
-            capo_ec2.types.route_server_propagations_list.deserialize_ec2_query(
+            capo_ec2.types.route_server_propagations_list._deserialize_ec2_query(
                 child_route_server_propagations
             )
         )

@@ -13,7 +13,7 @@ SupportedAvailabilityZones: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SupportedAvailabilityZones:
+def _deserialize_aws_json_1_0(data: dict) -> SupportedAvailabilityZones:
     out: SupportedAvailabilityZones = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: dict) -> SupportedAvailabilityZones:
         import capo_network_firewall.types.availability_zone_metadata
 
         out[key] = (
-            capo_network_firewall.types.availability_zone_metadata.deserialize_aws_json_1_0(
+            capo_network_firewall.types.availability_zone_metadata._deserialize_aws_json_1_0(
                 value
             )
         )
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> SupportedAvailabilityZones:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SupportedAvailabilityZones:
+def _deserialize_cbor(data: dict) -> SupportedAvailabilityZones:
     out: SupportedAvailabilityZones = {}
     for key, value in data.items():
         if value is None:
@@ -37,7 +37,7 @@ def deserialize_cbor(data: dict) -> SupportedAvailabilityZones:
         import capo_network_firewall.types.availability_zone_metadata
 
         out[key] = (
-            capo_network_firewall.types.availability_zone_metadata.deserialize_cbor(
+            capo_network_firewall.types.availability_zone_metadata._deserialize_cbor(
                 value
             )
         )

@@ -35,7 +35,7 @@ class RegisterContainerInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterContainerInstanceRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterContainerInstanceRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]
@@ -48,13 +48,13 @@ def serialize_aws_json_1_1(value: RegisterContainerInstanceRequest) -> dict:
     if "total_resources" in value:
         import capo_ecs.types.resources
 
-        out["totalResources"] = capo_ecs.types.resources.serialize_aws_json_1_1(
+        out["totalResources"] = capo_ecs.types.resources._serialize_aws_json_1_1(
             value["total_resources"]
         )
     if "version_info" in value:
         import capo_ecs.types.version_info
 
-        out["versionInfo"] = capo_ecs.types.version_info.serialize_aws_json_1_1(
+        out["versionInfo"] = capo_ecs.types.version_info._serialize_aws_json_1_1(
             value["version_info"]
         )
     if "container_instance_arn" in value:
@@ -62,17 +62,19 @@ def serialize_aws_json_1_1(value: RegisterContainerInstanceRequest) -> dict:
     if "attributes" in value:
         import capo_ecs.types.attributes
 
-        out["attributes"] = capo_ecs.types.attributes.serialize_aws_json_1_1(
+        out["attributes"] = capo_ecs.types.attributes._serialize_aws_json_1_1(
             value["attributes"]
         )
     if "platform_devices" in value:
         import capo_ecs.types.platform_devices
 
-        out["platformDevices"] = capo_ecs.types.platform_devices.serialize_aws_json_1_1(
-            value["platform_devices"]
+        out["platformDevices"] = (
+            capo_ecs.types.platform_devices._serialize_aws_json_1_1(
+                value["platform_devices"]
+            )
         )
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

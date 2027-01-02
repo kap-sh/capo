@@ -16,26 +16,26 @@ class BatchGetUserAccessTasksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetUserAccessTasksResponse:
+def _deserialize_json(data: dict) -> BatchGetUserAccessTasksResponse:
     out: BatchGetUserAccessTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("userAccessResultsList") is not None:
         import capo_appfabric.types.user_access_results_list
 
         out["user_access_results_list"] = (
-            capo_appfabric.types.user_access_results_list.deserialize_json(
+            capo_appfabric.types.user_access_results_list._deserialize_json(
                 data["userAccessResultsList"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchGetUserAccessTasksResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetUserAccessTasksResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_access_results_list" in value:
         import capo_appfabric.types.user_access_results_list
 
         out["user_access_results_list"] = (
-            capo_appfabric.types.user_access_results_list.redact_sensitive(
+            capo_appfabric.types.user_access_results_list._redact_sensitive(
                 value["user_access_results_list"]
             )
         )

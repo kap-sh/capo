@@ -17,11 +17,11 @@ class AssociationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationFilter) -> dict:
+def _serialize_aws_json_1_1(value: AssociationFilter) -> dict:
     out: dict = {}
     import capo_ssm.types.association_filter_key
 
-    out["key"] = capo_ssm.types.association_filter_key.serialize_aws_json_1_1(
+    out["key"] = capo_ssm.types.association_filter_key._serialize_aws_json_1_1(
         value["key"]
     )
     out["value"] = value["value"]

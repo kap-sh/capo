@@ -9,9 +9,9 @@ SheetControlListType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetControlListType) -> str:
+def _serialize_json(value: SheetControlListType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SheetControlListType:
+def _deserialize_json(data: str) -> SheetControlListType:
     return cast(SheetControlListType, data)

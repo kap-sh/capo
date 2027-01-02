@@ -7,9 +7,9 @@ ReputationEntityType: TypeAlias = Literal["RESOURCE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReputationEntityType) -> str:
+def _serialize_json(value: ReputationEntityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReputationEntityType:
+def _deserialize_json(data: str) -> ReputationEntityType:
     return cast(ReputationEntityType, data)

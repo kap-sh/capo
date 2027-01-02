@@ -20,7 +20,7 @@ class PriceWithCurrency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PriceWithCurrency:
+def _deserialize_aws_json_1_1(data: dict) -> PriceWithCurrency:
     out: PriceWithCurrency = {}  # type: ignore[typeddict-item]
     if data.get("Price") is not None:
         out["price"] = float(data["Price"])
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> PriceWithCurrency:
         import capo_route_53_domains.types.price_type
 
         out["price_type"] = (
-            capo_route_53_domains.types.price_type.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_type._deserialize_aws_json_1_1(
                 data["PriceType"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> PriceWithCurrency:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PriceWithCurrency:
+def _deserialize_cbor(data: dict) -> PriceWithCurrency:
     out: PriceWithCurrency = {}  # type: ignore[typeddict-item]
     if data.get("Price") is not None:
         out["price"] = float(data["Price"])
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> PriceWithCurrency:
     if data.get("PriceType") is not None:
         import capo_route_53_domains.types.price_type
 
-        out["price_type"] = capo_route_53_domains.types.price_type.deserialize_cbor(
+        out["price_type"] = capo_route_53_domains.types.price_type._deserialize_cbor(
             data["PriceType"]
         )
     return out

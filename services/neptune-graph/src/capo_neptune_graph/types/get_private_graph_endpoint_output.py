@@ -25,7 +25,7 @@ class GetPrivateGraphEndpointOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPrivateGraphEndpointOutput:
+def _deserialize_json(data: dict) -> GetPrivateGraphEndpointOutput:
     out: GetPrivateGraphEndpointOutput = {}  # type: ignore[typeddict-item]
     if data.get("vpcId") is not None:
         out["vpc_id"] = data["vpcId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> GetPrivateGraphEndpointOutput:
     if data.get("subnetIds") is not None:
         import capo_neptune_graph.types.subnet_ids
 
-        out["subnet_ids"] = capo_neptune_graph.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_neptune_graph.types.subnet_ids._deserialize_json(
             data["subnetIds"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetPrivateGraphEndpointOutput:
         import capo_neptune_graph.types.private_graph_endpoint_status
 
         out["status"] = (
-            capo_neptune_graph.types.private_graph_endpoint_status.deserialize_json(
+            capo_neptune_graph.types.private_graph_endpoint_status._deserialize_json(
                 data["status"]
             )
         )

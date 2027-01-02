@@ -17,9 +17,9 @@ TranscriptionLanguage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptionLanguage) -> str:
+def _serialize_json(value: TranscriptionLanguage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TranscriptionLanguage:
+def _deserialize_json(data: str) -> TranscriptionLanguage:
     return cast(TranscriptionLanguage, data)

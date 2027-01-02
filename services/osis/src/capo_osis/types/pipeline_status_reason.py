@@ -14,7 +14,7 @@ class PipelineStatusReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PipelineStatusReason:
+def _deserialize_json(data: dict) -> PipelineStatusReason:
     out: PipelineStatusReason = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]

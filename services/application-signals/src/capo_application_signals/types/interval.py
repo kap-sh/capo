@@ -28,7 +28,7 @@ Interval: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Interval) -> dict:
+def _serialize_json(value: Interval) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Interval: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: Interval) -> dict:
         import capo_application_signals.types.rolling_interval
 
         return {
-            "RollingInterval": capo_application_signals.types.rolling_interval.serialize_json(
+            "RollingInterval": capo_application_signals.types.rolling_interval._serialize_json(
                 value["RollingInterval"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: Interval) -> dict:
         import capo_application_signals.types.calendar_interval
 
         return {
-            "CalendarInterval": capo_application_signals.types.calendar_interval.serialize_json(
+            "CalendarInterval": capo_application_signals.types.calendar_interval._serialize_json(
                 value["CalendarInterval"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: Interval) -> dict:
         raise SerializationError("Interval: no variant present")
 
 
-def deserialize_json(data: dict) -> Interval:
+def _deserialize_json(data: dict) -> Interval:
     if data.get("RollingInterval") is not None:
         import capo_application_signals.types.rolling_interval
 
         return {
-            "RollingInterval": capo_application_signals.types.rolling_interval.deserialize_json(
+            "RollingInterval": capo_application_signals.types.rolling_interval._deserialize_json(
                 data["RollingInterval"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> Interval:
         import capo_application_signals.types.calendar_interval
 
         return {
-            "CalendarInterval": capo_application_signals.types.calendar_interval.deserialize_json(
+            "CalendarInterval": capo_application_signals.types.calendar_interval._deserialize_json(
                 data["CalendarInterval"]
             )
         }

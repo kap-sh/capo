@@ -8,6 +8,6 @@ class GetDataCatalogExportConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataCatalogExportConfigurationInput) -> dict:
+def _serialize_aws_json_1_1(value: GetDataCatalogExportConfigurationInput) -> dict:
     out: dict = {}
     return out

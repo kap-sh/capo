@@ -11,20 +11,22 @@ EnvironmentSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EnvironmentSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> EnvironmentSummaryList:
     import capo_proton.types.environment_summary
 
     out: EnvironmentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_proton.types.environment_summary.deserialize_aws_json_1_0(item))
+        out.append(
+            capo_proton.types.environment_summary._deserialize_aws_json_1_0(item)
+        )
     return out
 
 
-def redact_sensitive(value: EnvironmentSummaryList) -> list[Any]:
+def _redact_sensitive(value: EnvironmentSummaryList) -> list[Any]:
     import capo_proton.types.environment_summary
 
     return [
-        capo_proton.types.environment_summary.redact_sensitive(item) for item in value
+        capo_proton.types.environment_summary._redact_sensitive(item) for item in value
     ]

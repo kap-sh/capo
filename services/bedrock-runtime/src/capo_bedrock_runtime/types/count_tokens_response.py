@@ -9,7 +9,7 @@ class CountTokensResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CountTokensResponse:
+def _deserialize_json(data: dict) -> CountTokensResponse:
     out: CountTokensResponse = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:
         out["input_tokens"] = data["inputTokens"]

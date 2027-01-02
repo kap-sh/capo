@@ -22,7 +22,7 @@ class DBClusterParameterGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterParameterGroup:
+def _deserialize_query(el: Element) -> DBClusterParameterGroup:
     out: DBClusterParameterGroup = {}  # type: ignore[typeddict-item]
     child_db_cluster_parameter_group_name = el.find("DBClusterParameterGroupName")
     if child_db_cluster_parameter_group_name is not None:

@@ -38,7 +38,7 @@ class ListAgreementCancellationRequestsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAgreementCancellationRequestsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAgreementCancellationRequestsInput) -> dict:
     out: dict = {}
     out["partyType"] = value["party_type"]
     if "agreement_id" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: ListAgreementCancellationRequestsInput) -> dic
         import capo_marketplace_agreement.types.agreement_cancellation_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_status.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_cancellation_request_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: ListAgreementCancellationRequestsInput) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgreementCancellationRequestsInput) -> dict:
+def _serialize_cbor(value: ListAgreementCancellationRequestsInput) -> dict:
     out: dict = {}
     out["partyType"] = value["party_type"]
     if "agreement_id" in value:
@@ -72,7 +72,7 @@ def serialize_cbor(value: ListAgreementCancellationRequestsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_cancellation_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_cancellation_request_status.serialize_cbor(
+            capo_marketplace_agreement.types.agreement_cancellation_request_status._serialize_cbor(
                 value["status"]
             )
         )

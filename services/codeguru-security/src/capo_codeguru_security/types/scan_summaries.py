@@ -9,12 +9,12 @@ ScanSummaries: TypeAlias = list["capo_codeguru_security.types.scan_summary.ScanS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScanSummaries:
+def _deserialize_json(data: list) -> ScanSummaries:
     import capo_codeguru_security.types.scan_summary
 
     out: ScanSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeguru_security.types.scan_summary.deserialize_json(item))
+        out.append(capo_codeguru_security.types.scan_summary._deserialize_json(item))
     return out

@@ -48,33 +48,33 @@ class ManagedRuleGroupConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedRuleGroupConfig) -> dict:
+def _serialize_aws_json_1_1(value: ManagedRuleGroupConfig) -> dict:
     out: dict = {}
     if "login_path" in value:
         out["LoginPath"] = value["login_path"]
     if "payload_type" in value:
         import capo_wafv2.types.payload_type
 
-        out["PayloadType"] = capo_wafv2.types.payload_type.serialize_aws_json_1_1(
+        out["PayloadType"] = capo_wafv2.types.payload_type._serialize_aws_json_1_1(
             value["payload_type"]
         )
     if "username_field" in value:
         import capo_wafv2.types.username_field
 
-        out["UsernameField"] = capo_wafv2.types.username_field.serialize_aws_json_1_1(
+        out["UsernameField"] = capo_wafv2.types.username_field._serialize_aws_json_1_1(
             value["username_field"]
         )
     if "password_field" in value:
         import capo_wafv2.types.password_field
 
-        out["PasswordField"] = capo_wafv2.types.password_field.serialize_aws_json_1_1(
+        out["PasswordField"] = capo_wafv2.types.password_field._serialize_aws_json_1_1(
             value["password_field"]
         )
     if "aws_managed_rules_bot_control_rule_set" in value:
         import capo_wafv2.types.aws_managed_rules_bot_control_rule_set
 
         out["AWSManagedRulesBotControlRuleSet"] = (
-            capo_wafv2.types.aws_managed_rules_bot_control_rule_set.serialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_bot_control_rule_set._serialize_aws_json_1_1(
                 value["aws_managed_rules_bot_control_rule_set"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: ManagedRuleGroupConfig) -> dict:
         import capo_wafv2.types.aws_managed_rules_atp_rule_set
 
         out["AWSManagedRulesATPRuleSet"] = (
-            capo_wafv2.types.aws_managed_rules_atp_rule_set.serialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_atp_rule_set._serialize_aws_json_1_1(
                 value["aws_managed_rules_atp_rule_set"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: ManagedRuleGroupConfig) -> dict:
         import capo_wafv2.types.aws_managed_rules_acfp_rule_set
 
         out["AWSManagedRulesACFPRuleSet"] = (
-            capo_wafv2.types.aws_managed_rules_acfp_rule_set.serialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_acfp_rule_set._serialize_aws_json_1_1(
                 value["aws_managed_rules_acfp_rule_set"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: ManagedRuleGroupConfig) -> dict:
         import capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set
 
         out["AWSManagedRulesAntiDDoSRuleSet"] = (
-            capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set.serialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set._serialize_aws_json_1_1(
                 value["aws_managed_rules_anti_d_do_s_rule_set"]
             )
         )
@@ -106,28 +106,28 @@ def serialize_aws_json_1_1(value: ManagedRuleGroupConfig) -> dict:
         import capo_wafv2.types.aws_managed_rules_ai_security_rule_set
 
         out["AWSManagedRulesAISecurityRuleSet"] = (
-            capo_wafv2.types.aws_managed_rules_ai_security_rule_set.serialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_ai_security_rule_set._serialize_aws_json_1_1(
                 value["aws_managed_rules_ai_security_rule_set"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
     out: ManagedRuleGroupConfig = {}  # type: ignore[typeddict-item]
     if data.get("LoginPath") is not None:
         out["login_path"] = data["LoginPath"]
     if data.get("PayloadType") is not None:
         import capo_wafv2.types.payload_type
 
-        out["payload_type"] = capo_wafv2.types.payload_type.deserialize_aws_json_1_1(
+        out["payload_type"] = capo_wafv2.types.payload_type._deserialize_aws_json_1_1(
             data["PayloadType"]
         )
     if data.get("UsernameField") is not None:
         import capo_wafv2.types.username_field
 
         out["username_field"] = (
-            capo_wafv2.types.username_field.deserialize_aws_json_1_1(
+            capo_wafv2.types.username_field._deserialize_aws_json_1_1(
                 data["UsernameField"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
         import capo_wafv2.types.password_field
 
         out["password_field"] = (
-            capo_wafv2.types.password_field.deserialize_aws_json_1_1(
+            capo_wafv2.types.password_field._deserialize_aws_json_1_1(
                 data["PasswordField"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
         import capo_wafv2.types.aws_managed_rules_bot_control_rule_set
 
         out["aws_managed_rules_bot_control_rule_set"] = (
-            capo_wafv2.types.aws_managed_rules_bot_control_rule_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_bot_control_rule_set._deserialize_aws_json_1_1(
                 data["AWSManagedRulesBotControlRuleSet"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
         import capo_wafv2.types.aws_managed_rules_atp_rule_set
 
         out["aws_managed_rules_atp_rule_set"] = (
-            capo_wafv2.types.aws_managed_rules_atp_rule_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_atp_rule_set._deserialize_aws_json_1_1(
                 data["AWSManagedRulesATPRuleSet"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
         import capo_wafv2.types.aws_managed_rules_acfp_rule_set
 
         out["aws_managed_rules_acfp_rule_set"] = (
-            capo_wafv2.types.aws_managed_rules_acfp_rule_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_acfp_rule_set._deserialize_aws_json_1_1(
                 data["AWSManagedRulesACFPRuleSet"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
         import capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set
 
         out["aws_managed_rules_anti_d_do_s_rule_set"] = (
-            capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_anti_d_do_s_rule_set._deserialize_aws_json_1_1(
                 data["AWSManagedRulesAntiDDoSRuleSet"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupConfig:
         import capo_wafv2.types.aws_managed_rules_ai_security_rule_set
 
         out["aws_managed_rules_ai_security_rule_set"] = (
-            capo_wafv2.types.aws_managed_rules_ai_security_rule_set.deserialize_aws_json_1_1(
+            capo_wafv2.types.aws_managed_rules_ai_security_rule_set._deserialize_aws_json_1_1(
                 data["AWSManagedRulesAISecurityRuleSet"]
             )
         )

@@ -8,6 +8,6 @@ class DisassociateWirelessDeviceFromFuotaTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateWirelessDeviceFromFuotaTaskResponse:
+def _deserialize_json(data: dict) -> DisassociateWirelessDeviceFromFuotaTaskResponse:
     out: DisassociateWirelessDeviceFromFuotaTaskResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -24,13 +24,13 @@ class ListIAMPolicyAssignmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIAMPolicyAssignmentsResponse:
+def _deserialize_json(data: dict) -> ListIAMPolicyAssignmentsResponse:
     out: ListIAMPolicyAssignmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("IAMPolicyAssignments") is not None:
         import capo_quicksight.types.iam_policy_assignment_summary_list
 
         out["iam_policy_assignments"] = (
-            capo_quicksight.types.iam_policy_assignment_summary_list.deserialize_json(
+            capo_quicksight.types.iam_policy_assignment_summary_list._deserialize_json(
                 data["IAMPolicyAssignments"]
             )
         )

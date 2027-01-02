@@ -198,7 +198,7 @@ class MigrationHubRefactorSpacesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[MigrationHubRefactorSpacesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -294,7 +294,7 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_application_request
 
-            return capo_migration_hub_refactor_spaces.types.create_application_request.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_application_request._redact_sensitive(
                 input_
             )
 
@@ -303,11 +303,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_application_response
 
-            return capo_migration_hub_refactor_spaces.types.create_application_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateApplication",
@@ -392,7 +392,7 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_environment_request
 
-            return capo_migration_hub_refactor_spaces.types.create_environment_request.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_environment_request._redact_sensitive(
                 input_
             )
 
@@ -401,11 +401,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_environment_response
 
-            return capo_migration_hub_refactor_spaces.types.create_environment_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_environment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateEnvironment",
@@ -496,7 +496,7 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_route_request
 
-            return capo_migration_hub_refactor_spaces.types.create_route_request.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_route_request._redact_sensitive(
                 input_
             )
 
@@ -505,11 +505,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_route_response
 
-            return capo_migration_hub_refactor_spaces.types.create_route_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_route_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateRoute", redact_input=_redact_input, redact_output=_redact_output
@@ -610,7 +610,7 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_service_request
 
-            return capo_migration_hub_refactor_spaces.types.create_service_request.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_service_request._redact_sensitive(
                 input_
             )
 
@@ -619,11 +619,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.create_service_response
 
-            return capo_migration_hub_refactor_spaces.types.create_service_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.create_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateService",
@@ -696,7 +696,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplication")
         )
         input_: capo_migration_hub_refactor_spaces.types.delete_application_request.DeleteApplicationRequest = {
@@ -747,7 +747,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_migration_hub_refactor_spaces.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -796,7 +796,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_migration_hub_refactor_spaces.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -850,7 +850,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoute")
         )
         input_: capo_migration_hub_refactor_spaces.types.delete_route_request.DeleteRouteRequest = {
@@ -906,7 +906,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteService")
         )
         input_: capo_migration_hub_refactor_spaces.types.delete_service_request.DeleteServiceRequest = {
@@ -964,11 +964,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.get_application_response
 
-            return capo_migration_hub_refactor_spaces.types.get_application_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.get_application_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetApplication", redact_output=_redact_output),
         )
@@ -1024,11 +1024,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.get_environment_response
 
-            return capo_migration_hub_refactor_spaces.types.get_environment_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.get_environment_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEnvironment", redact_output=_redact_output),
         )
@@ -1078,7 +1078,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_migration_hub_refactor_spaces.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -1136,11 +1136,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.get_route_response
 
-            return capo_migration_hub_refactor_spaces.types.get_route_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.get_route_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRoute", redact_output=_redact_output)
         )
         input_: capo_migration_hub_refactor_spaces.types.get_route_request.GetRouteRequest = {
@@ -1200,11 +1200,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.get_service_response
 
-            return capo_migration_hub_refactor_spaces.types.get_service_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.get_service_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetService", redact_output=_redact_output),
         )
@@ -1271,11 +1271,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.list_applications_response
 
-            return capo_migration_hub_refactor_spaces.types.list_applications_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.list_applications_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListApplications", redact_output=_redact_output),
         )
@@ -1368,11 +1368,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.list_environments_response
 
-            return capo_migration_hub_refactor_spaces.types.list_environments_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.list_environments_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListEnvironments", redact_output=_redact_output),
         )
@@ -1458,7 +1458,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironmentVpcs")
         )
         input_: capo_migration_hub_refactor_spaces.types.list_environment_vpcs_request.ListEnvironmentVpcsRequest = {
@@ -1556,11 +1556,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.list_routes_response
 
-            return capo_migration_hub_refactor_spaces.types.list_routes_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.list_routes_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListRoutes", redact_output=_redact_output),
         )
@@ -1664,11 +1664,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.list_services_response
 
-            return capo_migration_hub_refactor_spaces.types.list_services_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.list_services_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServices", redact_output=_redact_output),
         )
@@ -1756,11 +1756,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.list_tags_for_resource_response
 
-            return capo_migration_hub_refactor_spaces.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -1813,7 +1813,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_migration_hub_refactor_spaces.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1868,11 +1868,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.tag_resource_request
 
-            return capo_migration_hub_refactor_spaces.types.tag_resource_request.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.tag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -1928,11 +1928,11 @@ class MigrationHubRefactorSpacesClient:
         ) -> dict[str, Any]:
             import capo_migration_hub_refactor_spaces.types.untag_resource_request
 
-            return capo_migration_hub_refactor_spaces.types.untag_resource_request.redact_sensitive(
+            return capo_migration_hub_refactor_spaces.types.untag_resource_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -1989,7 +1989,7 @@ class MigrationHubRefactorSpacesClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoute")
         )
         input_: capo_migration_hub_refactor_spaces.types.update_route_request.UpdateRouteRequest = {

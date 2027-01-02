@@ -23,7 +23,7 @@ class UpdateBrandPublishedVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandPublishedVersionRequest) -> dict:
+def _serialize_json(value: UpdateBrandPublishedVersionRequest) -> dict:
     out: dict = {}
     out["VersionId"] = value["version_id"]
     return out

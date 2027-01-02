@@ -25,12 +25,12 @@ class TradeOff(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TradeOff:
+def _deserialize_json(data: dict) -> TradeOff:
     out: TradeOff = {}  # type: ignore[typeddict-item]
     if data.get("pillar") is not None:
         import capo_wellarchitected.types.pillar
 
-        out["pillar"] = capo_wellarchitected.types.pillar.deserialize_json(
+        out["pillar"] = capo_wellarchitected.types.pillar._deserialize_json(
             data["pillar"]
         )
     else:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> TradeOff:
     if data.get("risk") is not None:
         import capo_wellarchitected.types.risk_rating
 
-        out["risk"] = capo_wellarchitected.types.risk_rating.deserialize_json(
+        out["risk"] = capo_wellarchitected.types.risk_rating._deserialize_json(
             data["risk"]
         )
     else:

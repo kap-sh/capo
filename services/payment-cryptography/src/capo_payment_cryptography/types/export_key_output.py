@@ -14,26 +14,26 @@ class ExportKeyOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExportKeyOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ExportKeyOutput:
     out: ExportKeyOutput = {}  # type: ignore[typeddict-item]
     if data.get("WrappedKey") is not None:
         import capo_payment_cryptography.types.wrapped_key
 
         out["wrapped_key"] = (
-            capo_payment_cryptography.types.wrapped_key.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.wrapped_key._deserialize_aws_json_1_0(
                 data["WrappedKey"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExportKeyOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ExportKeyOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key" in value:
         import capo_payment_cryptography.types.wrapped_key
 
         out["wrapped_key"] = (
-            capo_payment_cryptography.types.wrapped_key.redact_sensitive(
+            capo_payment_cryptography.types.wrapped_key._redact_sensitive(
                 value["wrapped_key"]
             )
         )

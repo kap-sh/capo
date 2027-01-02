@@ -23,7 +23,7 @@ class CheckNoPublicAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CheckNoPublicAccessResponse:
+def _deserialize_json(data: dict) -> CheckNoPublicAccessResponse:
     out: CheckNoPublicAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("result") is not None:
         out["result"] = data["result"]
@@ -32,7 +32,9 @@ def deserialize_json(data: dict) -> CheckNoPublicAccessResponse:
     if data.get("reasons") is not None:
         import capo_accessanalyzer.types.reason_summary_list
 
-        out["reasons"] = capo_accessanalyzer.types.reason_summary_list.deserialize_json(
-            data["reasons"]
+        out["reasons"] = (
+            capo_accessanalyzer.types.reason_summary_list._deserialize_json(
+                data["reasons"]
+            )
         )
     return out

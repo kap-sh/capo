@@ -74,7 +74,7 @@ class RouteViolatedConstraints(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteViolatedConstraints:
+def _deserialize_json(data: dict) -> RouteViolatedConstraints:
     out: RouteViolatedConstraints = {}  # type: ignore[typeddict-item]
     if data.get("AllHazardsRestricted") is not None:
         out["all_hazards_restricted"] = data["AllHazardsRestricted"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
         import capo_geo_routes.types.route_notice_detail_range
 
         out["axle_count"] = (
-            capo_geo_routes.types.route_notice_detail_range.deserialize_json(
+            capo_geo_routes.types.route_notice_detail_range._deserialize_json(
                 data["AxleCount"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
         import capo_geo_routes.types.route_hazardous_cargo_type_list
 
         out["hazardous_cargos"] = (
-            capo_geo_routes.types.route_hazardous_cargo_type_list.deserialize_json(
+            capo_geo_routes.types.route_hazardous_cargo_type_list._deserialize_json(
                 data["HazardousCargos"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
         import capo_geo_routes.types.route_weight_constraint
 
         out["max_weight"] = (
-            capo_geo_routes.types.route_weight_constraint.deserialize_json(
+            capo_geo_routes.types.route_weight_constraint._deserialize_json(
                 data["MaxWeight"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
         import capo_geo_routes.types.weight_per_axle_group
 
         out["max_weight_per_axle_group"] = (
-            capo_geo_routes.types.weight_per_axle_group.deserialize_json(
+            capo_geo_routes.types.weight_per_axle_group._deserialize_json(
                 data["MaxWeightPerAxleGroup"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
         import capo_geo_routes.types.route_notice_detail_range
 
         out["occupancy"] = (
-            capo_geo_routes.types.route_notice_detail_range.deserialize_json(
+            capo_geo_routes.types.route_notice_detail_range._deserialize_json(
                 data["Occupancy"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
         import capo_geo_routes.types.route_notice_detail_range
 
         out["trailer_count"] = (
-            capo_geo_routes.types.route_notice_detail_range.deserialize_json(
+            capo_geo_routes.types.route_notice_detail_range._deserialize_json(
                 data["TrailerCount"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
     if data.get("TruckType") is not None:
         import capo_geo_routes.types.route_truck_type
 
-        out["truck_type"] = capo_geo_routes.types.route_truck_type.deserialize_json(
+        out["truck_type"] = capo_geo_routes.types.route_truck_type._deserialize_json(
             data["TruckType"]
         )
     if data.get("TunnelRestrictionCode") is not None:
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> RouteViolatedConstraints:
     return out
 
 
-def redact_sensitive(value: RouteViolatedConstraints) -> dict[str, Any]:
+def _redact_sensitive(value: RouteViolatedConstraints) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "all_hazards_restricted" in value:
         out["all_hazards_restricted"] = "*** Sensitive Data Redacted ***"
@@ -179,7 +179,7 @@ def redact_sensitive(value: RouteViolatedConstraints) -> dict[str, Any]:
         import capo_geo_routes.types.route_hazardous_cargo_type_list
 
         out["hazardous_cargos"] = (
-            capo_geo_routes.types.route_hazardous_cargo_type_list.redact_sensitive(
+            capo_geo_routes.types.route_hazardous_cargo_type_list._redact_sensitive(
                 value["hazardous_cargos"]
             )
         )
@@ -195,7 +195,7 @@ def redact_sensitive(value: RouteViolatedConstraints) -> dict[str, Any]:
         import capo_geo_routes.types.route_weight_constraint
 
         out["max_weight"] = (
-            capo_geo_routes.types.route_weight_constraint.redact_sensitive(
+            capo_geo_routes.types.route_weight_constraint._redact_sensitive(
                 value["max_weight"]
             )
         )
@@ -205,7 +205,7 @@ def redact_sensitive(value: RouteViolatedConstraints) -> dict[str, Any]:
         import capo_geo_routes.types.weight_per_axle_group
 
         out["max_weight_per_axle_group"] = (
-            capo_geo_routes.types.weight_per_axle_group.redact_sensitive(
+            capo_geo_routes.types.weight_per_axle_group._redact_sensitive(
                 value["max_weight_per_axle_group"]
             )
         )

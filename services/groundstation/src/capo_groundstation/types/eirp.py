@@ -16,7 +16,7 @@ class Eirp(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Eirp) -> dict:
+def _serialize_json(value: Eirp) -> dict:
     out: dict = {}
     out["value"] = (
         "NaN"
@@ -29,11 +29,11 @@ def serialize_json(value: Eirp) -> dict:
     )
     import capo_groundstation.types.eirp_units
 
-    out["units"] = capo_groundstation.types.eirp_units.serialize_json(value["units"])
+    out["units"] = capo_groundstation.types.eirp_units._serialize_json(value["units"])
     return out
 
 
-def deserialize_json(data: dict) -> Eirp:
+def _deserialize_json(data: dict) -> Eirp:
     out: Eirp = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = float(data["value"])
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Eirp:
     if data.get("units") is not None:
         import capo_groundstation.types.eirp_units
 
-        out["units"] = capo_groundstation.types.eirp_units.deserialize_json(
+        out["units"] = capo_groundstation.types.eirp_units._deserialize_json(
             data["units"]
         )
     else:

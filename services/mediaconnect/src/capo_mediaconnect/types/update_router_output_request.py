@@ -44,7 +44,7 @@ class UpdateRouterOutputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRouterOutputRequest) -> dict:
+def _serialize_json(value: UpdateRouterOutputRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -52,7 +52,7 @@ def serialize_json(value: UpdateRouterOutputRequest) -> dict:
         import capo_mediaconnect.types.router_output_configuration
 
         out["configuration"] = (
-            capo_mediaconnect.types.router_output_configuration.serialize_json(
+            capo_mediaconnect.types.router_output_configuration._serialize_json(
                 value["configuration"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: UpdateRouterOutputRequest) -> dict:
     if "routing_scope" in value:
         import capo_mediaconnect.types.routing_scope
 
-        out["routingScope"] = capo_mediaconnect.types.routing_scope.serialize_json(
+        out["routingScope"] = capo_mediaconnect.types.routing_scope._serialize_json(
             value["routing_scope"]
         )
     if "tier" in value:
         import capo_mediaconnect.types.router_output_tier
 
-        out["tier"] = capo_mediaconnect.types.router_output_tier.serialize_json(
+        out["tier"] = capo_mediaconnect.types.router_output_tier._serialize_json(
             value["tier"]
         )
     if "maintenance_configuration" in value:
         import capo_mediaconnect.types.maintenance_configuration
 
         out["maintenanceConfiguration"] = (
-            capo_mediaconnect.types.maintenance_configuration.serialize_json(
+            capo_mediaconnect.types.maintenance_configuration._serialize_json(
                 value["maintenance_configuration"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: UpdateRouterOutputRequest) -> dict:
         import capo_mediaconnect.types.fabric_configuration
 
         out["fabricConfiguration"] = (
-            capo_mediaconnect.types.fabric_configuration.serialize_json(
+            capo_mediaconnect.types.fabric_configuration._serialize_json(
                 value["fabric_configuration"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: UpdateRouterOutputRequest) -> dict:
         import capo_mediaconnect.types.router_output_processors
 
         out["processors"] = (
-            capo_mediaconnect.types.router_output_processors.serialize_json(
+            capo_mediaconnect.types.router_output_processors._serialize_json(
                 value["processors"]
             )
         )

@@ -16,13 +16,13 @@ class GetInvocationStepResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInvocationStepResponse:
+def _deserialize_json(data: dict) -> GetInvocationStepResponse:
     out: GetInvocationStepResponse = {}  # type: ignore[typeddict-item]
     if data.get("invocationStep") is not None:
         import capo_bedrock_agent_runtime.types.invocation_step
 
         out["invocation_step"] = (
-            capo_bedrock_agent_runtime.types.invocation_step.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_step._deserialize_json(
                 data["invocationStep"]
             )
         )
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> GetInvocationStepResponse:
     return out
 
 
-def redact_sensitive(value: GetInvocationStepResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetInvocationStepResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invocation_step" in value:
         import capo_bedrock_agent_runtime.types.invocation_step
 
         out["invocation_step"] = (
-            capo_bedrock_agent_runtime.types.invocation_step.redact_sensitive(
+            capo_bedrock_agent_runtime.types.invocation_step._redact_sensitive(
                 value["invocation_step"]
             )
         )

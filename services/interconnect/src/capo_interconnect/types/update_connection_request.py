@@ -26,7 +26,7 @@ class UpdateConnectionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateConnectionRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateConnectionRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "description" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: UpdateConnectionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateConnectionRequest) -> dict:
+def _serialize_cbor(value: UpdateConnectionRequest) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     if "description" in value:

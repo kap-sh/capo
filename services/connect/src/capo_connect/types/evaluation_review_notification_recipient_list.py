@@ -11,20 +11,20 @@ EvaluationReviewNotificationRecipientList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationReviewNotificationRecipientList) -> list:
+def _serialize_json(value: EvaluationReviewNotificationRecipientList) -> list:
     import capo_connect.types.evaluation_review_notification_recipient
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.evaluation_review_notification_recipient.serialize_json(
+            capo_connect.types.evaluation_review_notification_recipient._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> EvaluationReviewNotificationRecipientList:
+def _deserialize_json(data: list) -> EvaluationReviewNotificationRecipientList:
     import capo_connect.types.evaluation_review_notification_recipient
 
     out: EvaluationReviewNotificationRecipientList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> EvaluationReviewNotificationRecipientList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_review_notification_recipient.deserialize_json(
+            capo_connect.types.evaluation_review_notification_recipient._deserialize_json(
                 item
             )
         )

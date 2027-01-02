@@ -32,15 +32,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_simpledbv2.errors.invalid_next_token_exception.InvalidNextTokenException.from_json(
+            raise capo_simpledbv2.errors.invalid_next_token_exception.InvalidNextTokenException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_simpledbv2.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_simpledbv2.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "NoSuchDomainException":
-            raise capo_simpledbv2.errors.no_such_domain_exception.NoSuchDomainException.from_json(
+            raise capo_simpledbv2.errors.no_such_domain_exception.NoSuchDomainException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_simpledbv2.types.list_exports_response.ListExportsResponse:
     out: capo_simpledbv2.types.list_exports_response.ListExportsResponse = (
-        capo_simpledbv2.types.list_exports_response.deserialize_json(
+        capo_simpledbv2.types.list_exports_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_simpledbv2.types.list_exports_response.ListExportsResponse:
     out: capo_simpledbv2.types.list_exports_response.ListExportsResponse = (
-        capo_simpledbv2.types.list_exports_response.deserialize_json(
+        capo_simpledbv2.types.list_exports_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -113,7 +113,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_simpledbv2.types.list_exports_request.serialize_json(input_),
+        capo_simpledbv2.types.list_exports_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

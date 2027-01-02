@@ -33,7 +33,7 @@ class UpdateCustomerAccountResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateCustomerAccountResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateCustomerAccountResponse:
     out: UpdateCustomerAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateCustomerAccountResponse:
         import capo_partnercentral_selling.types.enrichment_status
 
         out["status"] = (
-            capo_partnercentral_selling.types.enrichment_status.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.enrichment_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateCustomerAccountResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["created_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["CreatedDate"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateCustomerAccountResponse:
         import capo_partnercentral_selling.types.date_time
 
         out["last_modified_date"] = (
-            capo_partnercentral_selling.types.date_time.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._deserialize_aws_json_1_0(
                 data["LastModifiedDate"]
             )
         )

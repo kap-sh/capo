@@ -58,7 +58,7 @@ class FilterLogEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterLogEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: FilterLogEventsRequest) -> dict:
     out: dict = {}
     if "log_group_name" in value:
         out["logGroupName"] = value["log_group_name"]
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: FilterLogEventsRequest) -> dict:
         import capo_cloudwatch_logs.types.input_log_stream_names
 
         out["logStreamNames"] = (
-            capo_cloudwatch_logs.types.input_log_stream_names.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.input_log_stream_names._serialize_aws_json_1_1(
                 value["log_stream_names"]
             )
         )

@@ -35,7 +35,7 @@ class DataCellsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataCellsFilter) -> dict:
+def _serialize_json(value: DataCellsFilter) -> dict:
     out: dict = {}
     out["TableCatalogId"] = value["table_catalog_id"]
     out["DatabaseName"] = value["database_name"]
@@ -44,27 +44,29 @@ def serialize_json(value: DataCellsFilter) -> dict:
     if "row_filter" in value:
         import capo_lakeformation.types.row_filter
 
-        out["RowFilter"] = capo_lakeformation.types.row_filter.serialize_json(
+        out["RowFilter"] = capo_lakeformation.types.row_filter._serialize_json(
             value["row_filter"]
         )
     if "column_names" in value:
         import capo_lakeformation.types.column_names
 
-        out["ColumnNames"] = capo_lakeformation.types.column_names.serialize_json(
+        out["ColumnNames"] = capo_lakeformation.types.column_names._serialize_json(
             value["column_names"]
         )
     if "column_wildcard" in value:
         import capo_lakeformation.types.column_wildcard
 
-        out["ColumnWildcard"] = capo_lakeformation.types.column_wildcard.serialize_json(
-            value["column_wildcard"]
+        out["ColumnWildcard"] = (
+            capo_lakeformation.types.column_wildcard._serialize_json(
+                value["column_wildcard"]
+            )
         )
     if "version_id" in value:
         out["VersionId"] = value["version_id"]
     return out
 
 
-def deserialize_json(data: dict) -> DataCellsFilter:
+def _deserialize_json(data: dict) -> DataCellsFilter:
     out: DataCellsFilter = {}  # type: ignore[typeddict-item]
     if data.get("TableCatalogId") is not None:
         out["table_catalog_id"] = data["TableCatalogId"]
@@ -85,20 +87,20 @@ def deserialize_json(data: dict) -> DataCellsFilter:
     if data.get("RowFilter") is not None:
         import capo_lakeformation.types.row_filter
 
-        out["row_filter"] = capo_lakeformation.types.row_filter.deserialize_json(
+        out["row_filter"] = capo_lakeformation.types.row_filter._deserialize_json(
             data["RowFilter"]
         )
     if data.get("ColumnNames") is not None:
         import capo_lakeformation.types.column_names
 
-        out["column_names"] = capo_lakeformation.types.column_names.deserialize_json(
+        out["column_names"] = capo_lakeformation.types.column_names._deserialize_json(
             data["ColumnNames"]
         )
     if data.get("ColumnWildcard") is not None:
         import capo_lakeformation.types.column_wildcard
 
         out["column_wildcard"] = (
-            capo_lakeformation.types.column_wildcard.deserialize_json(
+            capo_lakeformation.types.column_wildcard._deserialize_json(
                 data["ColumnWildcard"]
             )
         )

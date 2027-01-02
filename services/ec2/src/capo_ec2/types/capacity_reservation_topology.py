@@ -31,7 +31,7 @@ class CapacityReservationTopology(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationTopology:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationTopology:
     out: CapacityReservationTopology = {}  # type: ignore[typeddict-item]
     child_capacity_reservation_id = el.find("capacityReservationId")
     if child_capacity_reservation_id is not None:
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationTopology:
     if child_network_nodes is not None:
         import capo_ec2.types.network_node_set
 
-        out["network_nodes"] = capo_ec2.types.network_node_set.deserialize_ec2_query(
+        out["network_nodes"] = capo_ec2.types.network_node_set._deserialize_ec2_query(
             child_network_nodes
         )
     child_availability_zone_id = el.find("availabilityZoneId")

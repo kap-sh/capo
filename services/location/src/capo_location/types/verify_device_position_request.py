@@ -20,11 +20,11 @@ class VerifyDevicePositionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyDevicePositionRequest) -> dict:
+def _serialize_json(value: VerifyDevicePositionRequest) -> dict:
     out: dict = {}
     import capo_location.types.device_state
 
-    out["DeviceState"] = capo_location.types.device_state.serialize_json(
+    out["DeviceState"] = capo_location.types.device_state._serialize_json(
         value["device_state"]
     )
     if "distance_unit" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: VerifyDevicePositionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: VerifyDevicePositionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: VerifyDevicePositionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device_state" in value:
         import capo_location.types.device_state
 
-        out["device_state"] = capo_location.types.device_state.redact_sensitive(
+        out["device_state"] = capo_location.types.device_state._redact_sensitive(
             value["device_state"]
         )
     return out

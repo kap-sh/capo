@@ -11,7 +11,7 @@ BatchUpdateWorkloadEstimateUsageErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BatchUpdateWorkloadEstimateUsageErrors:
+def _deserialize_aws_json_1_0(data: list) -> BatchUpdateWorkloadEstimateUsageErrors:
     import capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_error
 
     out: BatchUpdateWorkloadEstimateUsageErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BatchUpdateWorkloadEstimateUsageErro
         if item is None:
             continue
         out.append(
-            capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_error.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_update_workload_estimate_usage_error._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -11,7 +11,7 @@ MessageTemplateVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MessageTemplateVersionSummaryList:
+def _deserialize_json(data: list) -> MessageTemplateVersionSummaryList:
     import capo_qconnect.types.message_template_version_summary
 
     out: MessageTemplateVersionSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> MessageTemplateVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.message_template_version_summary.deserialize_json(item)
+            capo_qconnect.types.message_template_version_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: MessageTemplateVersionSummaryList) -> list[Any]:
+def _redact_sensitive(value: MessageTemplateVersionSummaryList) -> list[Any]:
     import capo_qconnect.types.message_template_version_summary
 
     return [
-        capo_qconnect.types.message_template_version_summary.redact_sensitive(item)
+        capo_qconnect.types.message_template_version_summary._redact_sensitive(item)
         for item in value
     ]

@@ -21,14 +21,14 @@ class OrderableClusterOptionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrderableClusterOptionsMessage:
+def _deserialize_query(el: Element) -> OrderableClusterOptionsMessage:
     out: OrderableClusterOptionsMessage = {}  # type: ignore[typeddict-item]
     child_orderable_cluster_options = el.find("OrderableClusterOptions")
     if child_orderable_cluster_options is not None:
         import capo_redshift.types.orderable_cluster_options_list
 
         out["orderable_cluster_options"] = (
-            capo_redshift.types.orderable_cluster_options_list.deserialize_query(
+            capo_redshift.types.orderable_cluster_options_list._deserialize_query(
                 child_orderable_cluster_options
             )
         )

@@ -19,6 +19,6 @@ class DescribeSharedResourcesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSharedResourcesRequest) -> dict:
+def _serialize_json(value: DescribeSharedResourcesRequest) -> dict:
     out: dict = {}
     return out

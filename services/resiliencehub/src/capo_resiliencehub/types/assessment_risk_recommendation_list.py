@@ -11,7 +11,7 @@ AssessmentRiskRecommendationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssessmentRiskRecommendationList:
+def _deserialize_json(data: list) -> AssessmentRiskRecommendationList:
     import capo_resiliencehub.types.assessment_risk_recommendation
 
     out: AssessmentRiskRecommendationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AssessmentRiskRecommendationList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehub.types.assessment_risk_recommendation.deserialize_json(
+            capo_resiliencehub.types.assessment_risk_recommendation._deserialize_json(
                 item
             )
         )

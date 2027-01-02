@@ -11,18 +11,19 @@ ManualEvidenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManualEvidenceList) -> list:
+def _serialize_json(value: ManualEvidenceList) -> list:
     import capo_auditmanager.types.manual_evidence
 
     out: list = []
     for item in value:
-        out.append(capo_auditmanager.types.manual_evidence.serialize_json(item))
+        out.append(capo_auditmanager.types.manual_evidence._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: ManualEvidenceList) -> list[Any]:
+def _redact_sensitive(value: ManualEvidenceList) -> list[Any]:
     import capo_auditmanager.types.manual_evidence
 
     return [
-        capo_auditmanager.types.manual_evidence.redact_sensitive(item) for item in value
+        capo_auditmanager.types.manual_evidence._redact_sensitive(item)
+        for item in value
     ]

@@ -15,13 +15,13 @@ class CreateGlobalClusterResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateGlobalClusterResult:
+def _deserialize_query(el: Element) -> CreateGlobalClusterResult:
     out: CreateGlobalClusterResult = {}  # type: ignore[typeddict-item]
     child_global_cluster = el.find("GlobalCluster")
     if child_global_cluster is not None:
         import capo_neptune.types.global_cluster
 
-        out["global_cluster"] = capo_neptune.types.global_cluster.deserialize_query(
+        out["global_cluster"] = capo_neptune.types.global_cluster._deserialize_query(
             child_global_cluster
         )
     return out

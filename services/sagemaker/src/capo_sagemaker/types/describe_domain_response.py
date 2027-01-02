@@ -102,7 +102,7 @@ class DescribeDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
     out: DescribeDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainArn") is not None:
         out["domain_arn"] = data["DomainArn"]
@@ -121,14 +121,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
     if data.get("Status") is not None:
         import capo_sagemaker.types.domain_status
 
-        out["status"] = capo_sagemaker.types.domain_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.domain_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -149,14 +149,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
     if data.get("AuthMode") is not None:
         import capo_sagemaker.types.auth_mode
 
-        out["auth_mode"] = capo_sagemaker.types.auth_mode.deserialize_aws_json_1_1(
+        out["auth_mode"] = capo_sagemaker.types.auth_mode._deserialize_aws_json_1_1(
             data["AuthMode"]
         )
     if data.get("DefaultUserSettings") is not None:
         import capo_sagemaker.types.user_settings
 
         out["default_user_settings"] = (
-            capo_sagemaker.types.user_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_settings._deserialize_aws_json_1_1(
                 data["DefaultUserSettings"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
         import capo_sagemaker.types.domain_settings
 
         out["domain_settings"] = (
-            capo_sagemaker.types.domain_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.domain_settings._deserialize_aws_json_1_1(
                 data["DomainSettings"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
         import capo_sagemaker.types.app_network_access_type
 
         out["app_network_access_type"] = (
-            capo_sagemaker.types.app_network_access_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.app_network_access_type._deserialize_aws_json_1_1(
                 data["AppNetworkAccessType"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
     if data.get("SubnetIds") is not None:
         import capo_sagemaker.types.subnets
 
-        out["subnet_ids"] = capo_sagemaker.types.subnets.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_sagemaker.types.subnets._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     if data.get("Url") is not None:
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
         import capo_sagemaker.types.app_security_group_management
 
         out["app_security_group_management"] = (
-            capo_sagemaker.types.app_security_group_management.deserialize_aws_json_1_1(
+            capo_sagemaker.types.app_security_group_management._deserialize_aws_json_1_1(
                 data["AppSecurityGroupManagement"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
         import capo_sagemaker.types.home_efs_file_system_creation
 
         out["home_efs_file_system_creation"] = (
-            capo_sagemaker.types.home_efs_file_system_creation.deserialize_aws_json_1_1(
+            capo_sagemaker.types.home_efs_file_system_creation._deserialize_aws_json_1_1(
                 data["HomeEfsFileSystemCreation"]
             )
         )
@@ -210,7 +210,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
         import capo_sagemaker.types.tag_propagation
 
         out["tag_propagation"] = (
-            capo_sagemaker.types.tag_propagation.deserialize_aws_json_1_1(
+            capo_sagemaker.types.tag_propagation._deserialize_aws_json_1_1(
                 data["TagPropagation"]
             )
         )
@@ -218,7 +218,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeDomainResponse:
         import capo_sagemaker.types.default_space_settings
 
         out["default_space_settings"] = (
-            capo_sagemaker.types.default_space_settings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.default_space_settings._deserialize_aws_json_1_1(
                 data["DefaultSpaceSettings"]
             )
         )

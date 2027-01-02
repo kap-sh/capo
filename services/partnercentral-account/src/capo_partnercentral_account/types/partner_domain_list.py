@@ -11,7 +11,7 @@ PartnerDomainList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> PartnerDomainList:
+def _deserialize_aws_json_1_0(data: list) -> PartnerDomainList:
     import capo_partnercentral_account.types.partner_domain
 
     out: PartnerDomainList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> PartnerDomainList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_account.types.partner_domain.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.partner_domain._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -8,6 +8,6 @@ class StartAutoManagementResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartAutoManagementResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartAutoManagementResponse:
     out: StartAutoManagementResponse = {}  # type: ignore[typeddict-item]
     return out

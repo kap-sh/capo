@@ -24,14 +24,14 @@ class ListQueuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQueuesResponse:
+def _deserialize_json(data: dict) -> ListQueuesResponse:
     out: ListQueuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("queues") is not None:
         import capo_mediaconvert.types.__list_of_queue
 
-        out["queues"] = capo_mediaconvert.types.__list_of_queue.deserialize_json(
+        out["queues"] = capo_mediaconvert.types.__list_of_queue._deserialize_json(
             data["queues"]
         )
     if data.get("totalConcurrentJobs") is not None:

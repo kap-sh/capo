@@ -19,13 +19,13 @@ class GetRouteResponsesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRouteResponsesResponse:
+def _deserialize_json(data: dict) -> GetRouteResponsesResponse:
     out: GetRouteResponsesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apigatewayv2.types.__list_of_route_response
 
         out["items"] = (
-            capo_apigatewayv2.types.__list_of_route_response.deserialize_json(
+            capo_apigatewayv2.types.__list_of_route_response._deserialize_json(
                 data["items"]
             )
         )

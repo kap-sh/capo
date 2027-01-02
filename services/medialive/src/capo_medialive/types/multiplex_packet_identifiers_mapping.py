@@ -13,13 +13,13 @@ MultiplexPacketIdentifiersMapping: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MultiplexPacketIdentifiersMapping) -> dict:
+def _serialize_json(input_to_serialize: MultiplexPacketIdentifiersMapping) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_medialive.types.multiplex_program_packet_identifiers_map
 
         out[key] = (
-            capo_medialive.types.multiplex_program_packet_identifiers_map.serialize_json(
+            capo_medialive.types.multiplex_program_packet_identifiers_map._serialize_json(
                 value
             )
         )

@@ -49,21 +49,21 @@ class UpdateChatControlsConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "response_scope" in value:
         import capo_qbusiness.types.response_scope
 
-        out["responseScope"] = capo_qbusiness.types.response_scope.serialize_json(
+        out["responseScope"] = capo_qbusiness.types.response_scope._serialize_json(
             value["response_scope"]
         )
     if "orchestration_configuration" in value:
         import capo_qbusiness.types.orchestration_configuration
 
         out["orchestrationConfiguration"] = (
-            capo_qbusiness.types.orchestration_configuration.serialize_json(
+            capo_qbusiness.types.orchestration_configuration._serialize_json(
                 value["orchestration_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
         import capo_qbusiness.types.blocked_phrases_configuration_update
 
         out["blockedPhrasesConfigurationUpdate"] = (
-            capo_qbusiness.types.blocked_phrases_configuration_update.serialize_json(
+            capo_qbusiness.types.blocked_phrases_configuration_update._serialize_json(
                 value["blocked_phrases_configuration_update"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
         import capo_qbusiness.types.topic_configurations
 
         out["topicConfigurationsToCreateOrUpdate"] = (
-            capo_qbusiness.types.topic_configurations.serialize_json(
+            capo_qbusiness.types.topic_configurations._serialize_json(
                 value["topic_configurations_to_create_or_update"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
         import capo_qbusiness.types.topic_configurations
 
         out["topicConfigurationsToDelete"] = (
-            capo_qbusiness.types.topic_configurations.serialize_json(
+            capo_qbusiness.types.topic_configurations._serialize_json(
                 value["topic_configurations_to_delete"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
         import capo_qbusiness.types.creator_mode_configuration
 
         out["creatorModeConfiguration"] = (
-            capo_qbusiness.types.creator_mode_configuration.serialize_json(
+            capo_qbusiness.types.creator_mode_configuration._serialize_json(
                 value["creator_mode_configuration"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_json(value: UpdateChatControlsConfigurationRequest) -> dict:
         import capo_qbusiness.types.hallucination_reduction_configuration
 
         out["hallucinationReductionConfiguration"] = (
-            capo_qbusiness.types.hallucination_reduction_configuration.serialize_json(
+            capo_qbusiness.types.hallucination_reduction_configuration._serialize_json(
                 value["hallucination_reduction_configuration"]
             )
         )

@@ -32,7 +32,7 @@ class TaskExecutionResultDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskExecutionResultDetail:
+def _deserialize_aws_json_1_1(data: dict) -> TaskExecutionResultDetail:
     out: TaskExecutionResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("PrepareDuration") is not None:
         out["prepare_duration"] = data["PrepareDuration"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionResultDetail:
         import capo_datasync.types.phase_status
 
         out["prepare_status"] = (
-            capo_datasync.types.phase_status.deserialize_aws_json_1_1(
+            capo_datasync.types.phase_status._deserialize_aws_json_1_1(
                 data["PrepareStatus"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionResultDetail:
         import capo_datasync.types.phase_status
 
         out["transfer_status"] = (
-            capo_datasync.types.phase_status.deserialize_aws_json_1_1(
+            capo_datasync.types.phase_status._deserialize_aws_json_1_1(
                 data["TransferStatus"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionResultDetail:
         import capo_datasync.types.phase_status
 
         out["verify_status"] = (
-            capo_datasync.types.phase_status.deserialize_aws_json_1_1(
+            capo_datasync.types.phase_status._deserialize_aws_json_1_1(
                 data["VerifyStatus"]
             )
         )
@@ -74,14 +74,14 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionResultDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskExecutionResultDetail:
+def _deserialize_cbor(data: dict) -> TaskExecutionResultDetail:
     out: TaskExecutionResultDetail = {}  # type: ignore[typeddict-item]
     if data.get("PrepareDuration") is not None:
         out["prepare_duration"] = data["PrepareDuration"]
     if data.get("PrepareStatus") is not None:
         import capo_datasync.types.phase_status
 
-        out["prepare_status"] = capo_datasync.types.phase_status.deserialize_cbor(
+        out["prepare_status"] = capo_datasync.types.phase_status._deserialize_cbor(
             data["PrepareStatus"]
         )
     if data.get("TotalDuration") is not None:
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> TaskExecutionResultDetail:
     if data.get("TransferStatus") is not None:
         import capo_datasync.types.phase_status
 
-        out["transfer_status"] = capo_datasync.types.phase_status.deserialize_cbor(
+        out["transfer_status"] = capo_datasync.types.phase_status._deserialize_cbor(
             data["TransferStatus"]
         )
     if data.get("VerifyDuration") is not None:
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> TaskExecutionResultDetail:
     if data.get("VerifyStatus") is not None:
         import capo_datasync.types.phase_status
 
-        out["verify_status"] = capo_datasync.types.phase_status.deserialize_cbor(
+        out["verify_status"] = capo_datasync.types.phase_status._deserialize_cbor(
             data["VerifyStatus"]
         )
     if data.get("ErrorCode") is not None:

@@ -32,7 +32,7 @@ class ListFindingAggregationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingAggregationsRequest) -> dict:
+def _serialize_json(value: ListFindingAggregationsRequest) -> dict:
     out: dict = {}
     out["aggregationType"] = value["aggregation_type"]
     if "next_token" in value:
@@ -42,14 +42,14 @@ def serialize_json(value: ListFindingAggregationsRequest) -> dict:
     if "account_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["accountIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["accountIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["account_ids"]
         )
     if "aggregation_request" in value:
         import capo_inspector2.types.aggregation_request
 
         out["aggregationRequest"] = (
-            capo_inspector2.types.aggregation_request.serialize_json(
+            capo_inspector2.types.aggregation_request._serialize_json(
                 value["aggregation_request"]
             )
         )

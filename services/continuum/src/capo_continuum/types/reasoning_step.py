@@ -24,7 +24,7 @@ class ReasoningStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReasoningStep:
+def _deserialize_json(data: dict) -> ReasoningStep:
     out: ReasoningStep = {}  # type: ignore[typeddict-item]
     if data.get("step") is not None:
         out["step"] = data["step"]

@@ -37,18 +37,18 @@ class FetchQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FetchQuery:
+def _deserialize_json(data: dict) -> FetchQuery:
     out: FetchQuery = {}  # type: ignore[typeddict-item]
     if data.get("criteria") is not None:
         import capo_guardduty.types.fetch_criteria
 
-        out["criteria"] = capo_guardduty.types.fetch_criteria.deserialize_json(
+        out["criteria"] = capo_guardduty.types.fetch_criteria._deserialize_json(
             data["criteria"]
         )
     if data.get("timeWindow") is not None:
         import capo_guardduty.types.fetch_time_window
 
-        out["time_window"] = capo_guardduty.types.fetch_time_window.deserialize_json(
+        out["time_window"] = capo_guardduty.types.fetch_time_window._deserialize_json(
             data["timeWindow"]
         )
     if data.get("rowLimit") is not None:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> FetchQuery:
         import capo_guardduty.types.investigation_indicator_type
 
         out["indicator_type"] = (
-            capo_guardduty.types.investigation_indicator_type.deserialize_json(
+            capo_guardduty.types.investigation_indicator_type._deserialize_json(
                 data["indicatorType"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> FetchQuery:
     return out
 
 
-def redact_sensitive(value: FetchQuery) -> dict[str, Any]:
+def _redact_sensitive(value: FetchQuery) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "indicator" in value:
         out["indicator"] = "*** Sensitive Data Redacted ***"

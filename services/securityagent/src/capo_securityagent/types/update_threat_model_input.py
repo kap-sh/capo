@@ -36,7 +36,7 @@ class UpdateThreatModelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThreatModelInput) -> dict:
+def _serialize_json(value: UpdateThreatModelInput) -> dict:
     out: dict = {}
     out["threatModelId"] = value["threat_model_id"]
     out["agentSpaceId"] = value["agent_space_id"]
@@ -47,11 +47,11 @@ def serialize_json(value: UpdateThreatModelInput) -> dict:
     if "assets" in value:
         import capo_securityagent.types.assets
 
-        out["assets"] = capo_securityagent.types.assets.serialize_json(value["assets"])
+        out["assets"] = capo_securityagent.types.assets._serialize_json(value["assets"])
     if "scope_docs" in value:
         import capo_securityagent.types.document_list
 
-        out["scopeDocs"] = capo_securityagent.types.document_list.serialize_json(
+        out["scopeDocs"] = capo_securityagent.types.document_list._serialize_json(
             value["scope_docs"]
         )
     if "service_role" in value:
@@ -59,26 +59,26 @@ def serialize_json(value: UpdateThreatModelInput) -> dict:
     if "log_config" in value:
         import capo_securityagent.types.cloud_watch_log
 
-        out["logConfig"] = capo_securityagent.types.cloud_watch_log.serialize_json(
+        out["logConfig"] = capo_securityagent.types.cloud_watch_log._serialize_json(
             value["log_config"]
         )
     if "report_destination" in value:
         import capo_securityagent.types.report_destination
 
         out["reportDestination"] = (
-            capo_securityagent.types.report_destination.serialize_json(
+            capo_securityagent.types.report_destination._serialize_json(
                 value["report_destination"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateThreatModelInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateThreatModelInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "assets" in value:
         import capo_securityagent.types.assets
 
-        out["assets"] = capo_securityagent.types.assets.redact_sensitive(
+        out["assets"] = capo_securityagent.types.assets._redact_sensitive(
             value["assets"]
         )
     return out

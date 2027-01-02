@@ -24,13 +24,13 @@ class GetCreditAllocationHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetCreditAllocationHistoryResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetCreditAllocationHistoryResponse:
     out: GetCreditAllocationHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("creditAllocationHistoryList") is not None:
         import capo_billing.types.credit_allocation_history_list
 
         out["credit_allocation_history_list"] = (
-            capo_billing.types.credit_allocation_history_list.deserialize_aws_json_1_0(
+            capo_billing.types.credit_allocation_history_list._deserialize_aws_json_1_0(
                 data["creditAllocationHistoryList"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetCreditAllocationHistoryResponse:
         import capo_billing.types.failed_months_list
 
         out["failed_months"] = (
-            capo_billing.types.failed_months_list.deserialize_aws_json_1_0(
+            capo_billing.types.failed_months_list._deserialize_aws_json_1_0(
                 data["failedMonths"]
             )
         )

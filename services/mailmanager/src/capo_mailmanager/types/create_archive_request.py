@@ -28,7 +28,7 @@ class CreateArchiveRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateArchiveRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateArchiveRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: CreateArchiveRequest) -> dict:
         import capo_mailmanager.types.archive_retention
 
         out["Retention"] = (
-            capo_mailmanager.types.archive_retention.serialize_aws_json_1_0(
+            capo_mailmanager.types.archive_retention._serialize_aws_json_1_0(
                 value["retention"]
             )
         )
@@ -46,14 +46,14 @@ def serialize_aws_json_1_0(value: CreateArchiveRequest) -> dict:
     if "tags" in value:
         import capo_mailmanager.types.tag_list
 
-        out["Tags"] = capo_mailmanager.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_mailmanager.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateArchiveRequest) -> dict:
+def _serialize_cbor(value: CreateArchiveRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -61,7 +61,7 @@ def serialize_cbor(value: CreateArchiveRequest) -> dict:
     if "retention" in value:
         import capo_mailmanager.types.archive_retention
 
-        out["Retention"] = capo_mailmanager.types.archive_retention.serialize_cbor(
+        out["Retention"] = capo_mailmanager.types.archive_retention._serialize_cbor(
             value["retention"]
         )
     if "kms_key_arn" in value:
@@ -69,5 +69,5 @@ def serialize_cbor(value: CreateArchiveRequest) -> dict:
     if "tags" in value:
         import capo_mailmanager.types.tag_list
 
-        out["Tags"] = capo_mailmanager.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_mailmanager.types.tag_list._serialize_cbor(value["tags"])
     return out

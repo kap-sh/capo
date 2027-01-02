@@ -27,7 +27,7 @@ class CreateBuyerApprovalUrlResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBuyerApprovalUrlResponse:
+def _deserialize_json(data: dict) -> CreateBuyerApprovalUrlResponse:
     out: CreateBuyerApprovalUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentIntentId") is not None:
         out["payment_intent_id"] = data["paymentIntentId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> CreateBuyerApprovalUrlResponse:
         import capo_bedrock_agentcore.types.date_timestamp
 
         out["expires_at"] = (
-            capo_bedrock_agentcore.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore.types.date_timestamp._deserialize_json(
                 data["expiresAt"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CreateBuyerApprovalUrlResponse:
     return out
 
 
-def redact_sensitive(value: CreateBuyerApprovalUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBuyerApprovalUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "buyer_approval_url" in value:
         out["buyer_approval_url"] = "*** Sensitive Data Redacted ***"

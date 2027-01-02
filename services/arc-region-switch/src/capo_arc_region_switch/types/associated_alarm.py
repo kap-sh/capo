@@ -23,7 +23,7 @@ class AssociatedAlarm(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AssociatedAlarm) -> dict:
+def _serialize_aws_json_1_0(value: AssociatedAlarm) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -32,13 +32,13 @@ def serialize_aws_json_1_0(value: AssociatedAlarm) -> dict:
     out["resourceIdentifier"] = value["resource_identifier"]
     import capo_arc_region_switch.types.alarm_type
 
-    out["alarmType"] = capo_arc_region_switch.types.alarm_type.serialize_aws_json_1_0(
+    out["alarmType"] = capo_arc_region_switch.types.alarm_type._serialize_aws_json_1_0(
         value["alarm_type"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AssociatedAlarm:
+def _deserialize_aws_json_1_0(data: dict) -> AssociatedAlarm:
     out: AssociatedAlarm = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssociatedAlarm:
         import capo_arc_region_switch.types.alarm_type
 
         out["alarm_type"] = (
-            capo_arc_region_switch.types.alarm_type.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.alarm_type._deserialize_aws_json_1_0(
                 data["alarmType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssociatedAlarm:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociatedAlarm) -> dict:
+def _serialize_cbor(value: AssociatedAlarm) -> dict:
     out: dict = {}
     if "cross_account_role" in value:
         out["crossAccountRole"] = value["cross_account_role"]
@@ -75,13 +75,13 @@ def serialize_cbor(value: AssociatedAlarm) -> dict:
     out["resourceIdentifier"] = value["resource_identifier"]
     import capo_arc_region_switch.types.alarm_type
 
-    out["alarmType"] = capo_arc_region_switch.types.alarm_type.serialize_cbor(
+    out["alarmType"] = capo_arc_region_switch.types.alarm_type._serialize_cbor(
         value["alarm_type"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> AssociatedAlarm:
+def _deserialize_cbor(data: dict) -> AssociatedAlarm:
     out: AssociatedAlarm = {}  # type: ignore[typeddict-item]
     if data.get("crossAccountRole") is not None:
         out["cross_account_role"] = data["crossAccountRole"]
@@ -94,7 +94,7 @@ def deserialize_cbor(data: dict) -> AssociatedAlarm:
     if data.get("alarmType") is not None:
         import capo_arc_region_switch.types.alarm_type
 
-        out["alarm_type"] = capo_arc_region_switch.types.alarm_type.deserialize_cbor(
+        out["alarm_type"] = capo_arc_region_switch.types.alarm_type._deserialize_cbor(
             data["alarmType"]
         )
     else:

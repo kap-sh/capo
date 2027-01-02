@@ -34,13 +34,13 @@ class EbsBlockDevice(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EbsBlockDevice) -> dict:
+def _serialize_aws_json_1_0(value: EbsBlockDevice) -> dict:
     out: dict = {}
     if "volume_type" in value:
         import capo_workspaces_instances.types.volume_type_enum
 
         out["VolumeType"] = (
-            capo_workspaces_instances.types.volume_type_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.volume_type_enum._serialize_aws_json_1_0(
                 value["volume_type"]
             )
         )
@@ -58,13 +58,13 @@ def serialize_aws_json_1_0(value: EbsBlockDevice) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EbsBlockDevice) -> dict:
+def _serialize_cbor(value: EbsBlockDevice) -> dict:
     out: dict = {}
     if "volume_type" in value:
         import capo_workspaces_instances.types.volume_type_enum
 
         out["VolumeType"] = (
-            capo_workspaces_instances.types.volume_type_enum.serialize_cbor(
+            capo_workspaces_instances.types.volume_type_enum._serialize_cbor(
                 value["volume_type"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_cbor(value: EbsBlockDevice) -> dict:
     return out
 
 
-def redact_sensitive(value: EbsBlockDevice) -> dict[str, Any]:
+def _redact_sensitive(value: EbsBlockDevice) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_id" in value:
         out["kms_key_id"] = "*** Sensitive Data Redacted ***"

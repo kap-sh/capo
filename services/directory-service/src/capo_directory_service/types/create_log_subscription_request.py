@@ -17,7 +17,7 @@ class CreateLogSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLogSubscriptionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLogSubscriptionRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["LogGroupName"] = value["log_group_name"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: CreateLogSubscriptionRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateLogSubscriptionRequest) -> dict:
+def _serialize_cbor(value: CreateLogSubscriptionRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["LogGroupName"] = value["log_group_name"]

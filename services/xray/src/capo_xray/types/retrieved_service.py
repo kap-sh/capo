@@ -16,14 +16,14 @@ class RetrievedService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievedService:
+def _deserialize_json(data: dict) -> RetrievedService:
     out: RetrievedService = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         import capo_xray.types.service
 
-        out["service"] = capo_xray.types.service.deserialize_json(data["Service"])
+        out["service"] = capo_xray.types.service._deserialize_json(data["Service"])
     if data.get("Links") is not None:
         import capo_xray.types.links_list
 
-        out["links"] = capo_xray.types.links_list.deserialize_json(data["Links"])
+        out["links"] = capo_xray.types.links_list._deserialize_json(data["Links"])
     return out

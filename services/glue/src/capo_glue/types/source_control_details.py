@@ -40,13 +40,13 @@ class SourceControlDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceControlDetails) -> dict:
+def _serialize_aws_json_1_1(value: SourceControlDetails) -> dict:
     out: dict = {}
     if "provider" in value:
         import capo_glue.types.source_control_provider
 
         out["Provider"] = (
-            capo_glue.types.source_control_provider.serialize_aws_json_1_1(
+            capo_glue.types.source_control_provider._serialize_aws_json_1_1(
                 value["provider"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: SourceControlDetails) -> dict:
         import capo_glue.types.source_control_auth_strategy
 
         out["AuthStrategy"] = (
-            capo_glue.types.source_control_auth_strategy.serialize_aws_json_1_1(
+            capo_glue.types.source_control_auth_strategy._serialize_aws_json_1_1(
                 value["auth_strategy"]
             )
         )
@@ -73,13 +73,13 @@ def serialize_aws_json_1_1(value: SourceControlDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceControlDetails:
+def _deserialize_aws_json_1_1(data: dict) -> SourceControlDetails:
     out: SourceControlDetails = {}  # type: ignore[typeddict-item]
     if data.get("Provider") is not None:
         import capo_glue.types.source_control_provider
 
         out["provider"] = (
-            capo_glue.types.source_control_provider.deserialize_aws_json_1_1(
+            capo_glue.types.source_control_provider._deserialize_aws_json_1_1(
                 data["Provider"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceControlDetails:
         import capo_glue.types.source_control_auth_strategy
 
         out["auth_strategy"] = (
-            capo_glue.types.source_control_auth_strategy.deserialize_aws_json_1_1(
+            capo_glue.types.source_control_auth_strategy._deserialize_aws_json_1_1(
                 data["AuthStrategy"]
             )
         )

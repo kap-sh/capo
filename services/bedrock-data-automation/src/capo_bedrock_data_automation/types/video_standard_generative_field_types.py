@@ -11,20 +11,20 @@ VideoStandardGenerativeFieldTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoStandardGenerativeFieldTypes) -> list:
+def _serialize_json(value: VideoStandardGenerativeFieldTypes) -> list:
     import capo_bedrock_data_automation.types.video_standard_generative_field_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.video_standard_generative_field_type.serialize_json(
+            capo_bedrock_data_automation.types.video_standard_generative_field_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> VideoStandardGenerativeFieldTypes:
+def _deserialize_json(data: list) -> VideoStandardGenerativeFieldTypes:
     import capo_bedrock_data_automation.types.video_standard_generative_field_type
 
     out: VideoStandardGenerativeFieldTypes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> VideoStandardGenerativeFieldTypes:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.video_standard_generative_field_type.deserialize_json(
+            capo_bedrock_data_automation.types.video_standard_generative_field_type._deserialize_json(
                 item
             )
         )

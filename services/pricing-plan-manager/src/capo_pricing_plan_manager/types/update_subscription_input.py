@@ -25,7 +25,7 @@ class UpdateSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSubscriptionInput) -> dict:
+def _serialize_json(value: UpdateSubscriptionInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     out["planTier"] = value["plan_tier"]

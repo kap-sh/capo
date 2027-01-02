@@ -22,7 +22,7 @@ class DescribeRuleGroupMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeRuleGroupMetadataRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeRuleGroupMetadataRequest) -> dict:
     out: dict = {}
     if "rule_group_name" in value:
         out["RuleGroupName"] = value["rule_group_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: DescribeRuleGroupMetadataRequest) -> dict:
         import capo_network_firewall.types.rule_group_type
 
         out["Type"] = (
-            capo_network_firewall.types.rule_group_type.serialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_type._serialize_aws_json_1_0(
                 value["type"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: DescribeRuleGroupMetadataRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeRuleGroupMetadataRequest) -> dict:
+def _serialize_cbor(value: DescribeRuleGroupMetadataRequest) -> dict:
     out: dict = {}
     if "rule_group_name" in value:
         out["RuleGroupName"] = value["rule_group_name"]
@@ -49,7 +49,7 @@ def serialize_cbor(value: DescribeRuleGroupMetadataRequest) -> dict:
     if "type" in value:
         import capo_network_firewall.types.rule_group_type
 
-        out["Type"] = capo_network_firewall.types.rule_group_type.serialize_cbor(
+        out["Type"] = capo_network_firewall.types.rule_group_type._serialize_cbor(
             value["type"]
         )
     return out

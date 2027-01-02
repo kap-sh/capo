@@ -17,7 +17,7 @@ class PutAuthPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAuthPolicyRequest) -> dict:
+def _serialize_json(value: PutAuthPolicyRequest) -> dict:
     out: dict = {}
     out["policy"] = value["policy"]
     return out

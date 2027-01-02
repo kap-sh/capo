@@ -38,7 +38,7 @@ class TransitGatewayMeteringPolicyEntry(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntry:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntry:
     out: TransitGatewayMeteringPolicyEntry = {}  # type: ignore[typeddict-item]
     child_policy_rule_number = el.find("policyRuleNumber")
     if child_policy_rule_number is not None:
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntry:
         import capo_ec2.types.transit_gateway_metering_payer_type
 
         out["metered_account"] = (
-            capo_ec2.types.transit_gateway_metering_payer_type.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_payer_type._deserialize_ec2_query(
                 child_metered_account
             )
         )
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntry:
         import capo_ec2.types.transit_gateway_metering_policy_entry_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_metering_policy_entry_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_policy_entry_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntry:
     if child_updated_at is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["updated_at"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["updated_at"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_updated_at
         )
     child_update_effective_at = el.find("updateEffectiveAt")
@@ -73,7 +73,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntry:
         import capo_ec2.types.millisecond_date_time
 
         out["update_effective_at"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_update_effective_at
             )
         )
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyEntry:
         import capo_ec2.types.transit_gateway_metering_policy_rule
 
         out["metering_policy_rule"] = (
-            capo_ec2.types.transit_gateway_metering_policy_rule.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_policy_rule._deserialize_ec2_query(
                 child_metering_policy_rule
             )
         )

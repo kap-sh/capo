@@ -16,7 +16,7 @@ class DeleteCodeSecurityIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCodeSecurityIntegrationResponse:
+def _deserialize_json(data: dict) -> DeleteCodeSecurityIntegrationResponse:
     out: DeleteCodeSecurityIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:
         out["integration_arn"] = data["integrationArn"]

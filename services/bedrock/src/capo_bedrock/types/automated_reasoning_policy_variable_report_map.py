@@ -13,7 +13,7 @@ AutomatedReasoningPolicyVariableReportMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyVariableReportMap:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyVariableReportMap:
     out: AutomatedReasoningPolicyVariableReportMap = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyVariableReportMap:
         import capo_bedrock.types.automated_reasoning_policy_variable_report
 
         out[key] = (
-            capo_bedrock.types.automated_reasoning_policy_variable_report.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_variable_report._deserialize_json(
                 value
             )
         )

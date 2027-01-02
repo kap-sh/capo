@@ -16,11 +16,11 @@ class PackageConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PackageConfig) -> dict:
+def _serialize_json(value: PackageConfig) -> dict:
     out: dict = {}
     import capo_datazone.types.package_manager
 
-    out["packageManager"] = capo_datazone.types.package_manager.serialize_json(
+    out["packageManager"] = capo_datazone.types.package_manager._serialize_json(
         value.get("package_manager", "UV")
     )
     if "package_specification" in value:
@@ -28,12 +28,12 @@ def serialize_json(value: PackageConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PackageConfig:
+def _deserialize_json(data: dict) -> PackageConfig:
     out: PackageConfig = {}  # type: ignore[typeddict-item]
     if data.get("packageManager") is not None:
         import capo_datazone.types.package_manager
 
-        out["package_manager"] = capo_datazone.types.package_manager.deserialize_json(
+        out["package_manager"] = capo_datazone.types.package_manager._deserialize_json(
             data["packageManager"]
         )
     else:

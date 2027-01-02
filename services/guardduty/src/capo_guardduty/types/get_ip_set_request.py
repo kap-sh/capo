@@ -17,6 +17,6 @@ class GetIPSetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIPSetRequest) -> dict:
+def _serialize_json(value: GetIPSetRequest) -> dict:
     out: dict = {}
     return out

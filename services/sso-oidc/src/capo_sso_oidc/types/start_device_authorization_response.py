@@ -28,7 +28,7 @@ class StartDeviceAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDeviceAuthorizationResponse:
+def _deserialize_json(data: dict) -> StartDeviceAuthorizationResponse:
     out: StartDeviceAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("deviceCode") is not None:
         out["device_code"] = data["deviceCode"]

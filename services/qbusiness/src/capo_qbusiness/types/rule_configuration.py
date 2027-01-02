@@ -30,7 +30,7 @@ RuleConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleConfiguration) -> dict:
+def _serialize_json(value: RuleConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: RuleConfiguration) -> dict:
         import capo_qbusiness.types.content_blocker_rule
 
         return {
-            "contentBlockerRule": capo_qbusiness.types.content_blocker_rule.serialize_json(
+            "contentBlockerRule": capo_qbusiness.types.content_blocker_rule._serialize_json(
                 value["contentBlockerRule"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: RuleConfiguration) -> dict:
         import capo_qbusiness.types.content_retrieval_rule
 
         return {
-            "contentRetrievalRule": capo_qbusiness.types.content_retrieval_rule.serialize_json(
+            "contentRetrievalRule": capo_qbusiness.types.content_retrieval_rule._serialize_json(
                 value["contentRetrievalRule"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: RuleConfiguration) -> dict:
         raise SerializationError("RuleConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> RuleConfiguration:
+def _deserialize_json(data: dict) -> RuleConfiguration:
     if data.get("contentBlockerRule") is not None:
         import capo_qbusiness.types.content_blocker_rule
 
         return {
-            "contentBlockerRule": capo_qbusiness.types.content_blocker_rule.deserialize_json(
+            "contentBlockerRule": capo_qbusiness.types.content_blocker_rule._deserialize_json(
                 data["contentBlockerRule"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> RuleConfiguration:
         import capo_qbusiness.types.content_retrieval_rule
 
         return {
-            "contentRetrievalRule": capo_qbusiness.types.content_retrieval_rule.deserialize_json(
+            "contentRetrievalRule": capo_qbusiness.types.content_retrieval_rule._deserialize_json(
                 data["contentRetrievalRule"]
             )
         }

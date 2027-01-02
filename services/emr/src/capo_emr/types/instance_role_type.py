@@ -10,9 +10,9 @@ InstanceRoleType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstanceRoleType) -> str:
+def _serialize_aws_json_1_1(value: InstanceRoleType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InstanceRoleType:
+def _deserialize_aws_json_1_1(data: str) -> InstanceRoleType:
     return cast(InstanceRoleType, data)

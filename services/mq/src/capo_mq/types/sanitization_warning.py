@@ -21,7 +21,7 @@ class SanitizationWarning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SanitizationWarning:
+def _deserialize_json(data: dict) -> SanitizationWarning:
     out: SanitizationWarning = {}  # type: ignore[typeddict-item]
     if data.get("attributeName") is not None:
         out["attribute_name"] = data["attributeName"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> SanitizationWarning:
     if data.get("reason") is not None:
         import capo_mq.types.sanitization_warning_reason
 
-        out["reason"] = capo_mq.types.sanitization_warning_reason.deserialize_json(
+        out["reason"] = capo_mq.types.sanitization_warning_reason._deserialize_json(
             data["reason"]
         )
     return out

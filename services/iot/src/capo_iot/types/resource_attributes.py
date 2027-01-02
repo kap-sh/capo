@@ -13,14 +13,14 @@ ResourceAttributes: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResourceAttributes) -> dict:
+def _serialize_json(input_to_serialize: ResourceAttributes) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ResourceAttributes:
+def _deserialize_json(data: dict) -> ResourceAttributes:
     out: ResourceAttributes = {}
     for key, value in data.items():
         if value is None:

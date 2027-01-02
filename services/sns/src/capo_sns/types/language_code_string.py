@@ -21,11 +21,11 @@ LanguageCodeString: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: LanguageCodeString) -> str:
+def _to_query_text(value: LanguageCodeString) -> str:
     return value
 
 
-def serialize_query(
+def _serialize_query(
     value: LanguageCodeString, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))

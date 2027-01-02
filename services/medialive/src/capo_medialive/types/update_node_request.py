@@ -26,19 +26,19 @@ class UpdateNodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNodeRequest) -> dict:
+def _serialize_json(value: UpdateNodeRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "role" in value:
         import capo_medialive.types.node_role
 
-        out["role"] = capo_medialive.types.node_role.serialize_json(value["role"])
+        out["role"] = capo_medialive.types.node_role._serialize_json(value["role"])
     if "sdi_source_mappings" in value:
         import capo_medialive.types.sdi_source_mappings_update_request
 
         out["sdiSourceMappings"] = (
-            capo_medialive.types.sdi_source_mappings_update_request.serialize_json(
+            capo_medialive.types.sdi_source_mappings_update_request._serialize_json(
                 value["sdi_source_mappings"]
             )
         )

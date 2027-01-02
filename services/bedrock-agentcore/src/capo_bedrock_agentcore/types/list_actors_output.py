@@ -19,13 +19,13 @@ class ListActorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListActorsOutput:
+def _deserialize_json(data: dict) -> ListActorsOutput:
     out: ListActorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("actorSummaries") is not None:
         import capo_bedrock_agentcore.types.actor_summary_list
 
         out["actor_summaries"] = (
-            capo_bedrock_agentcore.types.actor_summary_list.deserialize_json(
+            capo_bedrock_agentcore.types.actor_summary_list._deserialize_json(
                 data["actorSummaries"]
             )
         )

@@ -34,19 +34,19 @@ class FunctionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionConfiguration) -> dict:
+def _serialize_json(value: FunctionConfiguration) -> dict:
     out: dict = {}
     if "encoding_type" in value:
         import capo_greengrass.types.encoding_type
 
-        out["EncodingType"] = capo_greengrass.types.encoding_type.serialize_json(
+        out["EncodingType"] = capo_greengrass.types.encoding_type._serialize_json(
             value["encoding_type"]
         )
     if "environment" in value:
         import capo_greengrass.types.function_configuration_environment
 
         out["Environment"] = (
-            capo_greengrass.types.function_configuration_environment.serialize_json(
+            capo_greengrass.types.function_configuration_environment._serialize_json(
                 value["environment"]
             )
         )
@@ -65,19 +65,19 @@ def serialize_json(value: FunctionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FunctionConfiguration:
+def _deserialize_json(data: dict) -> FunctionConfiguration:
     out: FunctionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EncodingType") is not None:
         import capo_greengrass.types.encoding_type
 
-        out["encoding_type"] = capo_greengrass.types.encoding_type.deserialize_json(
+        out["encoding_type"] = capo_greengrass.types.encoding_type._deserialize_json(
             data["EncodingType"]
         )
     if data.get("Environment") is not None:
         import capo_greengrass.types.function_configuration_environment
 
         out["environment"] = (
-            capo_greengrass.types.function_configuration_environment.deserialize_json(
+            capo_greengrass.types.function_configuration_environment._deserialize_json(
                 data["Environment"]
             )
         )

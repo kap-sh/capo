@@ -14,6 +14,6 @@ class GetMigrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMigrationRequest) -> dict:
+def _serialize_json(value: GetMigrationRequest) -> dict:
     out: dict = {}
     return out

@@ -23,27 +23,27 @@ class IamActionDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IamActionDefinition) -> dict:
+def _serialize_aws_json_1_1(value: IamActionDefinition) -> dict:
     out: dict = {}
     out["PolicyArn"] = value["policy_arn"]
     if "roles" in value:
         import capo_budgets.types.roles
 
-        out["Roles"] = capo_budgets.types.roles.serialize_aws_json_1_1(value["roles"])
+        out["Roles"] = capo_budgets.types.roles._serialize_aws_json_1_1(value["roles"])
     if "groups" in value:
         import capo_budgets.types.groups
 
-        out["Groups"] = capo_budgets.types.groups.serialize_aws_json_1_1(
+        out["Groups"] = capo_budgets.types.groups._serialize_aws_json_1_1(
             value["groups"]
         )
     if "users" in value:
         import capo_budgets.types.users
 
-        out["Users"] = capo_budgets.types.users.serialize_aws_json_1_1(value["users"])
+        out["Users"] = capo_budgets.types.users._serialize_aws_json_1_1(value["users"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IamActionDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> IamActionDefinition:
     out: IamActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("PolicyArn") is not None:
         out["policy_arn"] = data["PolicyArn"]
@@ -52,15 +52,15 @@ def deserialize_aws_json_1_1(data: dict) -> IamActionDefinition:
     if data.get("Roles") is not None:
         import capo_budgets.types.roles
 
-        out["roles"] = capo_budgets.types.roles.deserialize_aws_json_1_1(data["Roles"])
+        out["roles"] = capo_budgets.types.roles._deserialize_aws_json_1_1(data["Roles"])
     if data.get("Groups") is not None:
         import capo_budgets.types.groups
 
-        out["groups"] = capo_budgets.types.groups.deserialize_aws_json_1_1(
+        out["groups"] = capo_budgets.types.groups._deserialize_aws_json_1_1(
             data["Groups"]
         )
     if data.get("Users") is not None:
         import capo_budgets.types.users
 
-        out["users"] = capo_budgets.types.users.deserialize_aws_json_1_1(data["Users"])
+        out["users"] = capo_budgets.types.users._deserialize_aws_json_1_1(data["Users"])
     return out

@@ -11,9 +11,9 @@ EksContainerLinuxCapabilityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerLinuxCapabilityList) -> list:
+def _serialize_json(value: EksContainerLinuxCapabilityList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EksContainerLinuxCapabilityList:
+def _deserialize_json(data: list) -> EksContainerLinuxCapabilityList:
     return [item for item in data if item is not None]

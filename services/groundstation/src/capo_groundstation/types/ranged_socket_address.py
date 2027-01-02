@@ -19,18 +19,18 @@ class RangedSocketAddress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RangedSocketAddress) -> dict:
+def _serialize_json(value: RangedSocketAddress) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_groundstation.types.integer_range
 
-    out["portRange"] = capo_groundstation.types.integer_range.serialize_json(
+    out["portRange"] = capo_groundstation.types.integer_range._serialize_json(
         value["port_range"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RangedSocketAddress:
+def _deserialize_json(data: dict) -> RangedSocketAddress:
     out: RangedSocketAddress = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> RangedSocketAddress:
     if data.get("portRange") is not None:
         import capo_groundstation.types.integer_range
 
-        out["port_range"] = capo_groundstation.types.integer_range.deserialize_json(
+        out["port_range"] = capo_groundstation.types.integer_range._deserialize_json(
             data["portRange"]
         )
     else:

@@ -35,7 +35,7 @@ class AutomatedAbrSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedAbrSettings) -> dict:
+def _serialize_json(value: AutomatedAbrSettings) -> dict:
     out: dict = {}
     if "max_abr_bitrate" in value:
         out["maxAbrBitrate"] = value["max_abr_bitrate"]
@@ -57,14 +57,14 @@ def serialize_json(value: AutomatedAbrSettings) -> dict:
         import capo_mediaconvert.types.__list_of_automated_abr_rule
 
         out["rules"] = (
-            capo_mediaconvert.types.__list_of_automated_abr_rule.serialize_json(
+            capo_mediaconvert.types.__list_of_automated_abr_rule._serialize_json(
                 value["rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedAbrSettings:
+def _deserialize_json(data: dict) -> AutomatedAbrSettings:
     out: AutomatedAbrSettings = {}  # type: ignore[typeddict-item]
     if data.get("maxAbrBitrate") is not None:
         out["max_abr_bitrate"] = data["maxAbrBitrate"]
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AutomatedAbrSettings:
         import capo_mediaconvert.types.__list_of_automated_abr_rule
 
         out["rules"] = (
-            capo_mediaconvert.types.__list_of_automated_abr_rule.deserialize_json(
+            capo_mediaconvert.types.__list_of_automated_abr_rule._deserialize_json(
                 data["rules"]
             )
         )

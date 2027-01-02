@@ -19,13 +19,13 @@ class ListApplicationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListApplicationsOutput:
     out: ListApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applications") is not None:
         import capo_codedeploy.types.applications_list
 
         out["applications"] = (
-            capo_codedeploy.types.applications_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.applications_list._deserialize_aws_json_1_1(
                 data["applications"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListApplicationsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListApplicationsOutput:
+def _deserialize_cbor(data: dict) -> ListApplicationsOutput:
     out: ListApplicationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("applications") is not None:
         import capo_codedeploy.types.applications_list
 
-        out["applications"] = capo_codedeploy.types.applications_list.deserialize_cbor(
+        out["applications"] = capo_codedeploy.types.applications_list._deserialize_cbor(
             data["applications"]
         )
     if data.get("nextToken") is not None:

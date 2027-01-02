@@ -46,7 +46,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.event_descriptions_message.EventDescriptionsMessage:
     root = fromstring(response.read())
     result = root.find("DescribeEventsResult")
-    out: capo_elastic_beanstalk.types.event_descriptions_message.EventDescriptionsMessage = capo_elastic_beanstalk.types.event_descriptions_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.event_descriptions_message.EventDescriptionsMessage = capo_elastic_beanstalk.types.event_descriptions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -57,7 +57,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.event_descriptions_message.EventDescriptionsMessage:
     root = fromstring(await response.aread())
     result = root.find("DescribeEventsResult")
-    out: capo_elastic_beanstalk.types.event_descriptions_message.EventDescriptionsMessage = capo_elastic_beanstalk.types.event_descriptions_message.deserialize_query(
+    out: capo_elastic_beanstalk.types.event_descriptions_message.EventDescriptionsMessage = capo_elastic_beanstalk.types.event_descriptions_message._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -109,7 +109,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeEvents"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.describe_events_message.serialize_query(
+    capo_elastic_beanstalk.types.describe_events_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

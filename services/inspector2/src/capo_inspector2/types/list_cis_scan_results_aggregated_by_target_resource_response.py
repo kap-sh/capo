@@ -19,7 +19,7 @@ class ListCisScanResultsAggregatedByTargetResourceResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> ListCisScanResultsAggregatedByTargetResourceResponse:
     out: ListCisScanResultsAggregatedByTargetResourceResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_json(
         import capo_inspector2.types.cis_target_resource_aggregation_list
 
         out["target_resource_aggregations"] = (
-            capo_inspector2.types.cis_target_resource_aggregation_list.deserialize_json(
+            capo_inspector2.types.cis_target_resource_aggregation_list._deserialize_json(
                 data["targetResourceAggregations"]
             )
         )

@@ -22,14 +22,14 @@ class BatchPutContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPutContactRequest) -> dict:
+def _serialize_json(value: BatchPutContactRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     import capo_connect.types.contact_data_request_list
 
     out["ContactDataRequestList"] = (
-        capo_connect.types.contact_data_request_list.serialize_json(
+        capo_connect.types.contact_data_request_list._serialize_json(
             value["contact_data_request_list"]
         )
     )

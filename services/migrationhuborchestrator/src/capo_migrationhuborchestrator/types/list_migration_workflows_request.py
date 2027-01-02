@@ -34,6 +34,6 @@ class ListMigrationWorkflowsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMigrationWorkflowsRequest) -> dict:
+def _serialize_json(value: ListMigrationWorkflowsRequest) -> dict:
     out: dict = {}
     return out

@@ -15,7 +15,7 @@ class ErrorInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ErrorInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ErrorInfo:
     out: ErrorInfo = {}  # type: ignore[typeddict-item]
     if data.get("ErrorString") is not None:
         out["error_string"] = data["ErrorString"]

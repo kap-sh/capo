@@ -11,7 +11,7 @@ ImportTaskList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImportTaskList:
+def _deserialize_aws_json_1_1(data: list) -> ImportTaskList:
     import capo_application_discovery_service.types.import_task
 
     out: ImportTaskList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ImportTaskList:
         if item is None:
             continue
         out.append(
-            capo_application_discovery_service.types.import_task.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.import_task._deserialize_aws_json_1_1(
                 item
             )
         )

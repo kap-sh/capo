@@ -20,7 +20,7 @@ class MavenReference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MavenReference) -> dict:
+def _serialize_aws_json_1_1(value: MavenReference) -> dict:
     out: dict = {}
     out["GroupId"] = value["group_id"]
     out["ArtifactId"] = value["artifact_id"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: MavenReference) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MavenReference:
+def _deserialize_aws_json_1_1(data: dict) -> MavenReference:
     out: MavenReference = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:
         out["group_id"] = data["GroupId"]

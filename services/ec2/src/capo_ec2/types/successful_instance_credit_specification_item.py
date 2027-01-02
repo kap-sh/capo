@@ -16,7 +16,7 @@ class SuccessfulInstanceCreditSpecificationItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SuccessfulInstanceCreditSpecificationItem:
+def _deserialize_ec2_query(el: Element) -> SuccessfulInstanceCreditSpecificationItem:
     out: SuccessfulInstanceCreditSpecificationItem = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:

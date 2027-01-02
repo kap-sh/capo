@@ -42,23 +42,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessForbidden":
-            raise capo_sagemaker_featurestore_runtime.errors.access_forbidden.AccessForbidden.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.access_forbidden.AccessForbidden._from_json(
                 data, message, response=response
             )
         case "InternalFailure":
-            raise capo_sagemaker_featurestore_runtime.errors.internal_failure.InternalFailure.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.internal_failure.InternalFailure._from_json(
                 data, message, response=response
             )
         case "ResourceNotFound":
-            raise capo_sagemaker_featurestore_runtime.errors.resource_not_found.ResourceNotFound.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.resource_not_found.ResourceNotFound._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailable":
-            raise capo_sagemaker_featurestore_runtime.errors.service_unavailable.ServiceUnavailable.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.service_unavailable.ServiceUnavailable._from_json(
                 data, message, response=response
             )
         case "ValidationError":
-            raise capo_sagemaker_featurestore_runtime.errors.validation_error.ValidationError.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.validation_error.ValidationError._from_json(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_featurestore_runtime.types.get_record_response.GetRecordResponse:
-    out: capo_sagemaker_featurestore_runtime.types.get_record_response.GetRecordResponse = capo_sagemaker_featurestore_runtime.types.get_record_response.deserialize_json(
+    out: capo_sagemaker_featurestore_runtime.types.get_record_response.GetRecordResponse = capo_sagemaker_featurestore_runtime.types.get_record_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -77,7 +77,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sagemaker_featurestore_runtime.types.get_record_response.GetRecordResponse:
-    out: capo_sagemaker_featurestore_runtime.types.get_record_response.GetRecordResponse = capo_sagemaker_featurestore_runtime.types.get_record_response.deserialize_json(
+    out: capo_sagemaker_featurestore_runtime.types.get_record_response.GetRecordResponse = capo_sagemaker_featurestore_runtime.types.get_record_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -144,7 +144,7 @@ def build_request(
         params.append(
             (
                 "ExpirationTimeResponse",
-                capo_sagemaker_featurestore_runtime.types.expiration_time_response.serialize_json(
+                capo_sagemaker_featurestore_runtime.types.expiration_time_response._serialize_json(
                     input_["expiration_time_response"]
                 ),
             )

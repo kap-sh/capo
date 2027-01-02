@@ -76,12 +76,12 @@ class ListRevenueAttributionAllocationsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
+def _serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
     out: dict = {}
     import capo_partnercentral_revenue_measurement.types.catalog_name
 
     out["Catalog"] = (
-        capo_partnercentral_revenue_measurement.types.catalog_name.serialize_cbor(
+        capo_partnercentral_revenue_measurement.types.catalog_name._serialize_cbor(
             value["catalog"]
         )
     )
@@ -90,7 +90,7 @@ def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.entity_type_filter_list
 
         out["EntityTypeFilters"] = (
-            capo_partnercentral_revenue_measurement.types.entity_type_filter_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.entity_type_filter_list._serialize_cbor(
                 value["entity_type_filters"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.entity_identifier_filter_list
 
         out["EntityIdentifierFilters"] = (
-            capo_partnercentral_revenue_measurement.types.entity_identifier_filter_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.entity_identifier_filter_list._serialize_cbor(
                 value["entity_identifier_filters"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.customer_aws_account_id_filter_list
 
         out["CustomerAwsAccountIdFilters"] = (
-            capo_partnercentral_revenue_measurement.types.customer_aws_account_id_filter_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.customer_aws_account_id_filter_list._serialize_cbor(
                 value["customer_aws_account_id_filters"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
         out["StatusFilter"] = (
-            capo_partnercentral_revenue_measurement.types.allocation_status.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.allocation_status._serialize_cbor(
                 value["status_filter"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_sort_field
 
         out["SortBy"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_sort_field.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_allocation_sort_field._serialize_cbor(
                 value["sort_by"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
         import capo_partnercentral_revenue_measurement.types.sort_order
 
         out["SortOrder"] = (
-            capo_partnercentral_revenue_measurement.types.sort_order.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.sort_order._serialize_cbor(
                 value["sort_order"]
             )
         )
@@ -151,13 +151,13 @@ def serialize_cbor(value: ListRevenueAttributionAllocationsInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ListRevenueAttributionAllocationsInput) -> dict[str, Any]:
+def _redact_sensitive(value: ListRevenueAttributionAllocationsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_aws_account_id_filters" in value:
         import capo_partnercentral_revenue_measurement.types.customer_aws_account_id_filter_list
 
         out["customer_aws_account_id_filters"] = (
-            capo_partnercentral_revenue_measurement.types.customer_aws_account_id_filter_list.redact_sensitive(
+            capo_partnercentral_revenue_measurement.types.customer_aws_account_id_filter_list._redact_sensitive(
                 value["customer_aws_account_id_filters"]
             )
         )

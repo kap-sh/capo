@@ -21,14 +21,14 @@ class SystemStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SystemStatus:
+def _deserialize_query(el: Element) -> SystemStatus:
     out: SystemStatus = {}  # type: ignore[typeddict-item]
     child_cpu_utilization = el.find("CPUUtilization")
     if child_cpu_utilization is not None:
         import capo_elastic_beanstalk.types.cpu_utilization
 
         out["cpu_utilization"] = (
-            capo_elastic_beanstalk.types.cpu_utilization.deserialize_query(
+            capo_elastic_beanstalk.types.cpu_utilization._deserialize_query(
                 child_cpu_utilization
             )
         )
@@ -37,7 +37,7 @@ def deserialize_query(el: Element) -> SystemStatus:
         import capo_elastic_beanstalk.types.load_average
 
         out["load_average"] = (
-            capo_elastic_beanstalk.types.load_average.deserialize_query(
+            capo_elastic_beanstalk.types.load_average._deserialize_query(
                 child_load_average
             )
         )

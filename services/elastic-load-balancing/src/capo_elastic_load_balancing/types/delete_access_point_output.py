@@ -10,6 +10,6 @@ class DeleteAccessPointOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteAccessPointOutput:
+def _deserialize_query(el: Element) -> DeleteAccessPointOutput:
     out: DeleteAccessPointOutput = {}  # type: ignore[typeddict-item]
     return out

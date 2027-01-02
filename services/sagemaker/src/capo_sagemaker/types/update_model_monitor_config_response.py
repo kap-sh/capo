@@ -26,7 +26,7 @@ class UpdateModelMonitorConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateModelMonitorConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateModelMonitorConfigResponse:
     out: UpdateModelMonitorConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelMonitorConfigArn") is not None:
         out["model_monitor_config_arn"] = data["ModelMonitorConfigArn"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateModelMonitorConfigResponse:
         import capo_sagemaker.types.model_monitor_config_status
 
         out["status"] = (
-            capo_sagemaker.types.model_monitor_config_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_config_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

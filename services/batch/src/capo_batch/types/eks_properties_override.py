@@ -16,13 +16,13 @@ class EksPropertiesOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksPropertiesOverride) -> dict:
+def _serialize_json(value: EksPropertiesOverride) -> dict:
     out: dict = {}
     if "pod_properties" in value:
         import capo_batch.types.eks_pod_properties_override
 
         out["podProperties"] = (
-            capo_batch.types.eks_pod_properties_override.serialize_json(
+            capo_batch.types.eks_pod_properties_override._serialize_json(
                 value["pod_properties"]
             )
         )

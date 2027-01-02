@@ -11,12 +11,12 @@ SearchAllRelatedItemsSortList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAllRelatedItemsSortList) -> list:
+def _serialize_json(value: SearchAllRelatedItemsSortList) -> list:
     import capo_connectcases.types.search_all_related_items_sort
 
     out: list = []
     for item in value:
         out.append(
-            capo_connectcases.types.search_all_related_items_sort.serialize_json(item)
+            capo_connectcases.types.search_all_related_items_sort._serialize_json(item)
         )
     return out

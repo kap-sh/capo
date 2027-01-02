@@ -7,5 +7,5 @@ EnvironmentStatus: TypeAlias = Literal["CREATED",]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> EnvironmentStatus:
+def _deserialize_cbor(data: str) -> EnvironmentStatus:
     return cast(EnvironmentStatus, data)

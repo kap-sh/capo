@@ -38,13 +38,13 @@ class GetServiceLastAccessedDetailsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsResponse:
+def _deserialize_query(el: Element) -> GetServiceLastAccessedDetailsResponse:
     out: GetServiceLastAccessedDetailsResponse = {}  # type: ignore[typeddict-item]
     child_job_status = el.find("JobStatus")
     if child_job_status is not None:
         import capo_iam.types.job_status_type
 
-        out["job_status"] = capo_iam.types.job_status_type.deserialize_query(
+        out["job_status"] = capo_iam.types.job_status_type._deserialize_query(
             child_job_status
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsResponse:
         import capo_iam.types.access_advisor_usage_granularity_type
 
         out["job_type"] = (
-            capo_iam.types.access_advisor_usage_granularity_type.deserialize_query(
+            capo_iam.types.access_advisor_usage_granularity_type._deserialize_query(
                 child_job_type
             )
         )
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsResponse:
     if child_job_creation_date is not None:
         import capo_iam.types.date_type
 
-        out["job_creation_date"] = capo_iam.types.date_type.deserialize_query(
+        out["job_creation_date"] = capo_iam.types.date_type._deserialize_query(
             child_job_creation_date
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsResponse:
         import capo_iam.types.services_last_accessed
 
         out["services_last_accessed"] = (
-            capo_iam.types.services_last_accessed.deserialize_query(
+            capo_iam.types.services_last_accessed._deserialize_query(
                 child_services_last_accessed
             )
         )
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsResponse:
     if child_job_completion_date is not None:
         import capo_iam.types.date_type
 
-        out["job_completion_date"] = capo_iam.types.date_type.deserialize_query(
+        out["job_completion_date"] = capo_iam.types.date_type._deserialize_query(
             child_job_completion_date
         )
     else:
@@ -111,5 +111,5 @@ def deserialize_query(el: Element) -> GetServiceLastAccessedDetailsResponse:
     if child_error is not None:
         import capo_iam.types.error_details
 
-        out["error"] = capo_iam.types.error_details.deserialize_query(child_error)
+        out["error"] = capo_iam.types.error_details._deserialize_query(child_error)
     return out

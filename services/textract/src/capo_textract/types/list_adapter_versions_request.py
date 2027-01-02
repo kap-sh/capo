@@ -25,21 +25,23 @@ class ListAdapterVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAdapterVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAdapterVersionsRequest) -> dict:
     out: dict = {}
     if "adapter_id" in value:
         out["AdapterId"] = value["adapter_id"]
     if "after_creation_time" in value:
         import capo_textract.types.date_time
 
-        out["AfterCreationTime"] = capo_textract.types.date_time.serialize_aws_json_1_1(
-            value["after_creation_time"]
+        out["AfterCreationTime"] = (
+            capo_textract.types.date_time._serialize_aws_json_1_1(
+                value["after_creation_time"]
+            )
         )
     if "before_creation_time" in value:
         import capo_textract.types.date_time
 
         out["BeforeCreationTime"] = (
-            capo_textract.types.date_time.serialize_aws_json_1_1(
+            capo_textract.types.date_time._serialize_aws_json_1_1(
                 value["before_creation_time"]
             )
         )
@@ -51,20 +53,20 @@ def serialize_aws_json_1_1(value: ListAdapterVersionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAdapterVersionsRequest) -> dict:
+def _serialize_cbor(value: ListAdapterVersionsRequest) -> dict:
     out: dict = {}
     if "adapter_id" in value:
         out["AdapterId"] = value["adapter_id"]
     if "after_creation_time" in value:
         import capo_textract.types.date_time
 
-        out["AfterCreationTime"] = capo_textract.types.date_time.serialize_cbor(
+        out["AfterCreationTime"] = capo_textract.types.date_time._serialize_cbor(
             value["after_creation_time"]
         )
     if "before_creation_time" in value:
         import capo_textract.types.date_time
 
-        out["BeforeCreationTime"] = capo_textract.types.date_time.serialize_cbor(
+        out["BeforeCreationTime"] = capo_textract.types.date_time._serialize_cbor(
             value["before_creation_time"]
         )
     if "max_results" in value:

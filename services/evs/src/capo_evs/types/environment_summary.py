@@ -35,7 +35,7 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -44,14 +44,14 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
     if data.get("vcfVersion") is not None:
         import capo_evs.types.vcf_version
 
-        out["vcf_version"] = capo_evs.types.vcf_version.deserialize_aws_json_1_0(
+        out["vcf_version"] = capo_evs.types.vcf_version._deserialize_aws_json_1_0(
             data["vcfVersion"]
         )
     if data.get("environmentStatus") is not None:
         import capo_evs.types.check_result
 
         out["environment_status"] = (
-            capo_evs.types.check_result.deserialize_aws_json_1_0(
+            capo_evs.types.check_result._deserialize_aws_json_1_0(
                 data["environmentStatus"]
             )
         )
@@ -59,21 +59,23 @@ def deserialize_aws_json_1_0(data: dict) -> EnvironmentSummary:
         import capo_evs.types.environment_state
 
         out["environment_state"] = (
-            capo_evs.types.environment_state.deserialize_aws_json_1_0(
+            capo_evs.types.environment_state._deserialize_aws_json_1_0(
                 data["environmentState"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["created_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     if data.get("modifiedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["modified_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
-            data["modifiedAt"]
+        out["modified_at"] = (
+            capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
+                data["modifiedAt"]
+            )
         )
     if data.get("environmentArn") is not None:
         out["environment_arn"] = data["environmentArn"]

@@ -49,7 +49,7 @@ class FieldInputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldInputConfig) -> dict:
+def _serialize_json(value: FieldInputConfig) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "required" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: FieldInputConfig) -> dict:
         import capo_amplifyuibuilder.types.value_mappings
 
         out["valueMappings"] = (
-            capo_amplifyuibuilder.types.value_mappings.serialize_json(
+            capo_amplifyuibuilder.types.value_mappings._serialize_json(
                 value["value_mappings"]
             )
         )
@@ -114,14 +114,14 @@ def serialize_json(value: FieldInputConfig) -> dict:
         import capo_amplifyuibuilder.types.file_uploader_field_config
 
         out["fileUploaderConfig"] = (
-            capo_amplifyuibuilder.types.file_uploader_field_config.serialize_json(
+            capo_amplifyuibuilder.types.file_uploader_field_config._serialize_json(
                 value["file_uploader_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FieldInputConfig:
+def _deserialize_json(data: dict) -> FieldInputConfig:
     out: FieldInputConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> FieldInputConfig:
         import capo_amplifyuibuilder.types.value_mappings
 
         out["value_mappings"] = (
-            capo_amplifyuibuilder.types.value_mappings.deserialize_json(
+            capo_amplifyuibuilder.types.value_mappings._deserialize_json(
                 data["valueMappings"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> FieldInputConfig:
         import capo_amplifyuibuilder.types.file_uploader_field_config
 
         out["file_uploader_config"] = (
-            capo_amplifyuibuilder.types.file_uploader_field_config.deserialize_json(
+            capo_amplifyuibuilder.types.file_uploader_field_config._deserialize_json(
                 data["fileUploaderConfig"]
             )
         )

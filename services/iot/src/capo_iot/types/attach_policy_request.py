@@ -17,7 +17,7 @@ class AttachPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachPolicyRequest) -> dict:
+def _serialize_json(value: AttachPolicyRequest) -> dict:
     out: dict = {}
     out["target"] = value["target"]
     return out

@@ -9,10 +9,10 @@ AuditEvents: TypeAlias = list["capo_cloudtrail_data.types.audit_event.AuditEvent
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuditEvents) -> list:
+def _serialize_json(value: AuditEvents) -> list:
     import capo_cloudtrail_data.types.audit_event
 
     out: list = []
     for item in value:
-        out.append(capo_cloudtrail_data.types.audit_event.serialize_json(item))
+        out.append(capo_cloudtrail_data.types.audit_event._serialize_json(item))
     return out

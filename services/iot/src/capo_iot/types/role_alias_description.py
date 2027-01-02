@@ -33,7 +33,7 @@ class RoleAliasDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RoleAliasDescription:
+def _deserialize_json(data: dict) -> RoleAliasDescription:
     out: RoleAliasDescription = {}  # type: ignore[typeddict-item]
     if data.get("roleAlias") is not None:
         out["role_alias"] = data["roleAlias"]
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> RoleAliasDescription:
     if data.get("creationDate") is not None:
         import capo_iot.types.date_type
 
-        out["creation_date"] = capo_iot.types.date_type.deserialize_json(
+        out["creation_date"] = capo_iot.types.date_type._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_modified_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastModifiedDate"]
         )
     return out

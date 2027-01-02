@@ -24,7 +24,7 @@ class ListCoverageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCoverageRequest) -> dict:
+def _serialize_json(value: ListCoverageRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_json(value: ListCoverageRequest) -> dict:
         import capo_inspector2.types.coverage_filter_criteria
 
         out["filterCriteria"] = (
-            capo_inspector2.types.coverage_filter_criteria.serialize_json(
+            capo_inspector2.types.coverage_filter_criteria._serialize_json(
                 value["filter_criteria"]
             )
         )

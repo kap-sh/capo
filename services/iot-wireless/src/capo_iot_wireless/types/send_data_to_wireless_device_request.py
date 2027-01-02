@@ -24,7 +24,7 @@ class SendDataToWirelessDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDataToWirelessDeviceRequest) -> dict:
+def _serialize_json(value: SendDataToWirelessDeviceRequest) -> dict:
     out: dict = {}
     out["TransmitMode"] = value["transmit_mode"]
     out["PayloadData"] = value["payload_data"]
@@ -32,7 +32,7 @@ def serialize_json(value: SendDataToWirelessDeviceRequest) -> dict:
         import capo_iot_wireless.types.wireless_metadata
 
         out["WirelessMetadata"] = (
-            capo_iot_wireless.types.wireless_metadata.serialize_json(
+            capo_iot_wireless.types.wireless_metadata._serialize_json(
                 value["wireless_metadata"]
             )
         )

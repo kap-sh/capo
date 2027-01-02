@@ -14,13 +14,13 @@ class DataPrivacyScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataPrivacyScores:
+def _deserialize_json(data: dict) -> DataPrivacyScores:
     out: DataPrivacyScores = {}  # type: ignore[typeddict-item]
     if data.get("membershipInferenceAttackScores") is not None:
         import capo_cleanroomsml.types.membership_inference_attack_score_list
 
         out["membership_inference_attack_scores"] = (
-            capo_cleanroomsml.types.membership_inference_attack_score_list.deserialize_json(
+            capo_cleanroomsml.types.membership_inference_attack_score_list._deserialize_json(
                 data["membershipInferenceAttackScores"]
             )
         )

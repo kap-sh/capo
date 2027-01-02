@@ -20,23 +20,23 @@ class InvocationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationOutput:
+def _deserialize_json(data: dict) -> InvocationOutput:
     out: InvocationOutput = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("citations") is not None:
         import capo_iotsitewise.types.citations
 
-        out["citations"] = capo_iotsitewise.types.citations.deserialize_json(
+        out["citations"] = capo_iotsitewise.types.citations._deserialize_json(
             data["citations"]
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> InvocationOutput:
+def _deserialize_event_json(message: Message) -> InvocationOutput:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: InvocationOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

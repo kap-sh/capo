@@ -16,14 +16,14 @@ class RegisterEndPointsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegisterEndPointsOutput:
+def _deserialize_query(el: Element) -> RegisterEndPointsOutput:
     out: RegisterEndPointsOutput = {}  # type: ignore[typeddict-item]
     child_instances = el.find("Instances")
     if child_instances is not None:
         import capo_elastic_load_balancing.types.instances
 
         out["instances"] = (
-            capo_elastic_load_balancing.types.instances.deserialize_query(
+            capo_elastic_load_balancing.types.instances._deserialize_query(
                 child_instances
             )
         )

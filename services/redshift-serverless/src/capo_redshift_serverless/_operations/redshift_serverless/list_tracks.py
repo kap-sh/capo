@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_redshift_serverless.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_redshift_serverless.errors.internal_server_exception.InternalServerException.from_aws_json_1_1(
+            raise capo_redshift_serverless.errors.internal_server_exception.InternalServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidPaginationException":
-            raise capo_redshift_serverless.errors.invalid_pagination_exception.InvalidPaginationException.from_aws_json_1_1(
+            raise capo_redshift_serverless.errors.invalid_pagination_exception.InvalidPaginationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_redshift_serverless.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_redshift_serverless.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_redshift_serverless.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_redshift_serverless.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -64,7 +64,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_redshift_serverless.types.list_tracks_response.ListTracksResponse:
     out: capo_redshift_serverless.types.list_tracks_response.ListTracksResponse = (
-        capo_redshift_serverless.types.list_tracks_response.deserialize_aws_json_1_1(
+        capo_redshift_serverless.types.list_tracks_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -75,7 +75,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_redshift_serverless.types.list_tracks_response.ListTracksResponse:
     out: capo_redshift_serverless.types.list_tracks_response.ListTracksResponse = (
-        capo_redshift_serverless.types.list_tracks_response.deserialize_aws_json_1_1(
+        capo_redshift_serverless.types.list_tracks_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -129,7 +129,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "RedshiftServerless.ListTracks"
     body: bytes | None = json.dumps(
-        capo_redshift_serverless.types.list_tracks_request.serialize_aws_json_1_1(
+        capo_redshift_serverless.types.list_tracks_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

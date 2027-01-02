@@ -19,7 +19,7 @@ class AssessmentReport(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssessmentReport:
+def _deserialize_aws_json_1_1(data: dict) -> AssessmentReport:
     out: AssessmentReport = {}  # type: ignore[typeddict-item]
     if data.get("DomainControllerIp") is not None:
         out["domain_controller_ip"] = data["DomainControllerIp"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentReport:
         import capo_directory_service.types.assessment_validations
 
         out["validations"] = (
-            capo_directory_service.types.assessment_validations.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_validations._deserialize_aws_json_1_1(
                 data["Validations"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssessmentReport:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssessmentReport:
+def _deserialize_cbor(data: dict) -> AssessmentReport:
     out: AssessmentReport = {}  # type: ignore[typeddict-item]
     if data.get("DomainControllerIp") is not None:
         out["domain_controller_ip"] = data["DomainControllerIp"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> AssessmentReport:
         import capo_directory_service.types.assessment_validations
 
         out["validations"] = (
-            capo_directory_service.types.assessment_validations.deserialize_cbor(
+            capo_directory_service.types.assessment_validations._deserialize_cbor(
                 data["Validations"]
             )
         )

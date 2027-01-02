@@ -26,13 +26,13 @@ class OrganizationDataSourceConfigurationsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OrganizationDataSourceConfigurationsResult:
+def _deserialize_json(data: dict) -> OrganizationDataSourceConfigurationsResult:
     out: OrganizationDataSourceConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("s3Logs") is not None:
         import capo_guardduty.types.organization_s3_logs_configuration_result
 
         out["s3_logs"] = (
-            capo_guardduty.types.organization_s3_logs_configuration_result.deserialize_json(
+            capo_guardduty.types.organization_s3_logs_configuration_result._deserialize_json(
                 data["s3Logs"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> OrganizationDataSourceConfigurationsResult:
         import capo_guardduty.types.organization_kubernetes_configuration_result
 
         out["kubernetes"] = (
-            capo_guardduty.types.organization_kubernetes_configuration_result.deserialize_json(
+            capo_guardduty.types.organization_kubernetes_configuration_result._deserialize_json(
                 data["kubernetes"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> OrganizationDataSourceConfigurationsResult:
         import capo_guardduty.types.organization_malware_protection_configuration_result
 
         out["malware_protection"] = (
-            capo_guardduty.types.organization_malware_protection_configuration_result.deserialize_json(
+            capo_guardduty.types.organization_malware_protection_configuration_result._deserialize_json(
                 data["malwareProtection"]
             )
         )

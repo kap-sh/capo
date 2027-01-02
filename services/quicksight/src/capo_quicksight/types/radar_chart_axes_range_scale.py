@@ -10,9 +10,9 @@ RadarChartAxesRangeScale: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RadarChartAxesRangeScale) -> str:
+def _serialize_json(value: RadarChartAxesRangeScale) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RadarChartAxesRangeScale:
+def _deserialize_json(data: str) -> RadarChartAxesRangeScale:
     return cast(RadarChartAxesRangeScale, data)

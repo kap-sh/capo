@@ -62,7 +62,7 @@ class GetAudienceGenerationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
+def _deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
     out: GetAudienceGenerationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
         import capo_cleanroomsml.types.audience_generation_job_status
 
         out["status"] = (
-            capo_cleanroomsml.types.audience_generation_job_status.deserialize_json(
+            capo_cleanroomsml.types.audience_generation_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -116,8 +116,10 @@ def deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
     if data.get("statusDetails") is not None:
         import capo_cleanroomsml.types.status_details
 
-        out["status_details"] = capo_cleanroomsml.types.status_details.deserialize_json(
-            data["statusDetails"]
+        out["status_details"] = (
+            capo_cleanroomsml.types.status_details._deserialize_json(
+                data["statusDetails"]
+            )
         )
     if data.get("configuredAudienceModelArn") is not None:
         out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]
@@ -127,7 +129,7 @@ def deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
         import capo_cleanroomsml.types.audience_generation_job_data_source
 
         out["seed_audience"] = (
-            capo_cleanroomsml.types.audience_generation_job_data_source.deserialize_json(
+            capo_cleanroomsml.types.audience_generation_job_data_source._deserialize_json(
                 data["seedAudience"]
             )
         )
@@ -139,7 +141,7 @@ def deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
         import capo_cleanroomsml.types.audience_quality_metrics
 
         out["metrics"] = (
-            capo_cleanroomsml.types.audience_quality_metrics.deserialize_json(
+            capo_cleanroomsml.types.audience_quality_metrics._deserialize_json(
                 data["metrics"]
             )
         )
@@ -148,19 +150,19 @@ def deserialize_json(data: dict) -> GetAudienceGenerationJobResponse:
     if data.get("tags") is not None:
         import capo_cleanroomsml.types.tag_map
 
-        out["tags"] = capo_cleanroomsml.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_cleanroomsml.types.tag_map._deserialize_json(data["tags"])
     if data.get("protectedQueryIdentifier") is not None:
         out["protected_query_identifier"] = data["protectedQueryIdentifier"]
     return out
 
 
-def redact_sensitive(value: GetAudienceGenerationJobResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAudienceGenerationJobResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "seed_audience" in value:
         import capo_cleanroomsml.types.audience_generation_job_data_source
 
         out["seed_audience"] = (
-            capo_cleanroomsml.types.audience_generation_job_data_source.redact_sensitive(
+            capo_cleanroomsml.types.audience_generation_job_data_source._redact_sensitive(
                 value["seed_audience"]
             )
         )

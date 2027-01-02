@@ -24,7 +24,7 @@ class ListQueuesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListQueuesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListQueuesInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListQueuesInput) -> dict:
         import capo_kinesis.types.queue_stream_filter_list
 
         out["StreamFilter"] = (
-            capo_kinesis.types.queue_stream_filter_list.serialize_aws_json_1_1(
+            capo_kinesis.types.queue_stream_filter_list._serialize_aws_json_1_1(
                 value["stream_filter"]
             )
         )

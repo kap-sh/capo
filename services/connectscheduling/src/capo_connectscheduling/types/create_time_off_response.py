@@ -14,7 +14,7 @@ class CreateTimeOffResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTimeOffResponse:
+def _deserialize_json(data: dict) -> CreateTimeOffResponse:
     out: CreateTimeOffResponse = {}  # type: ignore[typeddict-item]
     if data.get("TimeOffId") is not None:
         out["time_off_id"] = data["TimeOffId"]

@@ -61,7 +61,7 @@ class Transcript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Transcript:
+def _deserialize_json(data: dict) -> Transcript:
     out: Transcript = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Transcript:
         import capo_connect_contact_lens.types.sentiment_value
 
         out["sentiment"] = (
-            capo_connect_contact_lens.types.sentiment_value.deserialize_json(
+            capo_connect_contact_lens.types.sentiment_value._deserialize_json(
                 data["Sentiment"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> Transcript:
         import capo_connect_contact_lens.types.issues_detected
 
         out["issues_detected"] = (
-            capo_connect_contact_lens.types.issues_detected.deserialize_json(
+            capo_connect_contact_lens.types.issues_detected._deserialize_json(
                 data["IssuesDetected"]
             )
         )
@@ -97,14 +97,16 @@ def deserialize_json(data: dict) -> Transcript:
         import capo_connect_contact_lens.types.interaction_stage
 
         out["interaction_stage"] = (
-            capo_connect_contact_lens.types.interaction_stage.deserialize_json(
+            capo_connect_contact_lens.types.interaction_stage._deserialize_json(
                 data["InteractionStage"]
             )
         )
     if data.get("InputType") is not None:
         import capo_connect_contact_lens.types.input_type
 
-        out["input_type"] = capo_connect_contact_lens.types.input_type.deserialize_json(
-            data["InputType"]
+        out["input_type"] = (
+            capo_connect_contact_lens.types.input_type._deserialize_json(
+                data["InputType"]
+            )
         )
     return out

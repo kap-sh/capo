@@ -14,13 +14,13 @@ class InferenceConnectorSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceConnectorSource) -> dict:
+def _serialize_json(value: InferenceConnectorSource) -> dict:
     out: dict = {}
     out["connectorId"] = value["connector_id"]
     return out
 
 
-def deserialize_json(data: dict) -> InferenceConnectorSource:
+def _deserialize_json(data: dict) -> InferenceConnectorSource:
     out: InferenceConnectorSource = {}  # type: ignore[typeddict-item]
     if data.get("connectorId") is not None:
         out["connector_id"] = data["connectorId"]

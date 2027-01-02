@@ -19,6 +19,6 @@ class GetRuntimeManagementConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRuntimeManagementConfigRequest) -> dict:
+def _serialize_json(value: GetRuntimeManagementConfigRequest) -> dict:
     out: dict = {}
     return out

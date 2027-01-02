@@ -22,7 +22,7 @@ class ModelMetadataSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelMetadataSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMetadataSummary:
     out: ModelMetadataSummary = {}  # type: ignore[typeddict-item]
     if data.get("Domain") is not None:
         out["domain"] = data["Domain"]

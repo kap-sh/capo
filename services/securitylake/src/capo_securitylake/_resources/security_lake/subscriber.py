@@ -105,7 +105,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSubscriber")
         )
         input_: capo_securitylake.types.create_subscriber_request.CreateSubscriberRequest = {
@@ -163,7 +163,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSubscriber")
         )
         input_: capo_securitylake.types.get_subscriber_request.GetSubscriberRequest = {
@@ -229,7 +229,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSubscriber")
         )
         input_: capo_securitylake.types.update_subscriber_request.UpdateSubscriberRequest = {
@@ -287,7 +287,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSubscriber")
         )
         input_: capo_securitylake.types.delete_subscriber_request.DeleteSubscriberRequest = {
@@ -339,7 +339,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSubscribers")
         )
         input_: capo_securitylake.types.list_subscribers_request.ListSubscribersRequest = {}
@@ -393,7 +393,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSubscriberNotification")
         )
         input_: capo_securitylake.types.create_subscriber_notification_request.CreateSubscriberNotificationRequest = {
@@ -444,7 +444,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSubscriberNotification")
         )
         input_: capo_securitylake.types.delete_subscriber_notification_request.DeleteSubscriberNotificationRequest = {
@@ -496,7 +496,7 @@ class Subscriber:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSubscriberNotification")
         )
         input_: capo_securitylake.types.update_subscriber_notification_request.UpdateSubscriberNotificationRequest = {
@@ -567,7 +567,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSubscriber")
         )
         input_: capo_securitylake.types.create_subscriber_request.CreateSubscriberRequest = {
@@ -626,7 +626,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetSubscriber")
         )
         input_: capo_securitylake.types.get_subscriber_request.GetSubscriberRequest = {
@@ -693,7 +693,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSubscriber")
         )
         input_: capo_securitylake.types.update_subscriber_request.UpdateSubscriberRequest = {
@@ -752,7 +752,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSubscriber")
         )
         input_: capo_securitylake.types.delete_subscriber_request.DeleteSubscriberRequest = {
@@ -805,7 +805,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSubscribers")
         )
         input_: capo_securitylake.types.list_subscribers_request.ListSubscribersRequest = {}
@@ -860,7 +860,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSubscriberNotification")
         )
         input_: capo_securitylake.types.create_subscriber_notification_request.CreateSubscriberNotificationRequest = {
@@ -912,7 +912,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSubscriberNotification")
         )
         input_: capo_securitylake.types.delete_subscriber_notification_request.DeleteSubscriberNotificationRequest = {
@@ -965,7 +965,7 @@ class AsyncSubscriber:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSubscriberNotification")
         )
         input_: capo_securitylake.types.update_subscriber_notification_request.UpdateSubscriberNotificationRequest = {

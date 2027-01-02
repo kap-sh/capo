@@ -24,7 +24,7 @@ class ListAccountAssociationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountAssociationsInput) -> dict:
+def _serialize_json(value: ListAccountAssociationsInput) -> dict:
     out: dict = {}
     if "billing_period" in value:
         out["BillingPeriod"] = value["billing_period"]
@@ -32,7 +32,7 @@ def serialize_json(value: ListAccountAssociationsInput) -> dict:
         import capo_billingconductor.types.list_account_associations_filter
 
         out["Filters"] = (
-            capo_billingconductor.types.list_account_associations_filter.serialize_json(
+            capo_billingconductor.types.list_account_associations_filter._serialize_json(
                 value["filters"]
             )
         )

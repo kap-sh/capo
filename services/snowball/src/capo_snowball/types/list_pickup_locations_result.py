@@ -17,12 +17,12 @@ class ListPickupLocationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListPickupLocationsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListPickupLocationsResult:
     out: ListPickupLocationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Addresses") is not None:
         import capo_snowball.types.address_list
 
-        out["addresses"] = capo_snowball.types.address_list.deserialize_aws_json_1_1(
+        out["addresses"] = capo_snowball.types.address_list._deserialize_aws_json_1_1(
             data["Addresses"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListPickupLocationsResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListPickupLocationsResult:
+def _deserialize_cbor(data: dict) -> ListPickupLocationsResult:
     out: ListPickupLocationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Addresses") is not None:
         import capo_snowball.types.address_list
 
-        out["addresses"] = capo_snowball.types.address_list.deserialize_cbor(
+        out["addresses"] = capo_snowball.types.address_list._deserialize_cbor(
             data["Addresses"]
         )
     if data.get("NextToken") is not None:

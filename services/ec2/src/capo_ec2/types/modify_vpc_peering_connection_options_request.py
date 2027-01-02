@@ -28,7 +28,7 @@ class ModifyVpcPeeringConnectionOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpcPeeringConnectionOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -37,7 +37,7 @@ def serialize_ec2_query(
     if "accepter_peering_connection_options" in value:
         import capo_ec2.types.peering_connection_options_request
 
-        capo_ec2.types.peering_connection_options_request.serialize_ec2_query(
+        capo_ec2.types.peering_connection_options_request._serialize_ec2_query(
             value["accepter_peering_connection_options"],
             pairs,
             f"{key_prefix}AccepterPeeringConnectionOptions",
@@ -47,7 +47,7 @@ def serialize_ec2_query(
     if "requester_peering_connection_options" in value:
         import capo_ec2.types.peering_connection_options_request
 
-        capo_ec2.types.peering_connection_options_request.serialize_ec2_query(
+        capo_ec2.types.peering_connection_options_request._serialize_ec2_query(
             value["requester_peering_connection_options"],
             pairs,
             f"{key_prefix}RequesterPeeringConnectionOptions",

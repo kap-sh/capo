@@ -20,7 +20,7 @@ class AssociateLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateLinkRequest) -> dict:
+def _serialize_json(value: AssociateLinkRequest) -> dict:
     out: dict = {}
     out["DeviceId"] = value["device_id"]
     out["LinkId"] = value["link_id"]

@@ -22,7 +22,7 @@ class DeploymentCanarySettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentCanarySettings) -> dict:
+def _serialize_json(value: DeploymentCanarySettings) -> dict:
     out: dict = {}
     out["percentTraffic"] = (
         "NaN"
@@ -37,7 +37,7 @@ def serialize_json(value: DeploymentCanarySettings) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["stageVariableOverrides"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["stage_variable_overrides"]
             )
         )

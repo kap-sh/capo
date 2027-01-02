@@ -25,7 +25,7 @@ class CreatePermissionSetInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreatePermissionSetInput) -> dict:
+def _serialize_cbor(value: CreatePermissionSetInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["name"] = value["name"]
@@ -33,7 +33,7 @@ def serialize_cbor(value: CreatePermissionSetInput) -> dict:
         out["description"] = value["description"]
     import capo_assurance.types.permissions_list
 
-    out["permissions"] = capo_assurance.types.permissions_list.serialize_cbor(
+    out["permissions"] = capo_assurance.types.permissions_list._serialize_cbor(
         value["permissions"]
     )
     return out

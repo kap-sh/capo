@@ -18,7 +18,7 @@ class DistributionIdOwner(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionIdOwner:
+def _deserialize_xml(el: Element) -> DistributionIdOwner:
     out: DistributionIdOwner = {}  # type: ignore[typeddict-item]
     child_distribution_id = el.find("DistributionId")
     if child_distribution_id is not None:

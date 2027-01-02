@@ -25,7 +25,7 @@ Condition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Condition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -34,7 +34,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_supportauthz.types._prelude.timestamp
 
         return {
-            "allowAfter": capo_supportauthz.types._prelude.timestamp.serialize_json(
+            "allowAfter": capo_supportauthz.types._prelude.timestamp._serialize_json(
                 value["allowAfter"]
             )
         }
@@ -42,7 +42,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_supportauthz.types._prelude.timestamp
 
         return {
-            "allowBefore": capo_supportauthz.types._prelude.timestamp.serialize_json(
+            "allowBefore": capo_supportauthz.types._prelude.timestamp._serialize_json(
                 value["allowBefore"]
             )
         }
@@ -50,12 +50,12 @@ def serialize_json(value: Condition) -> dict:
         raise SerializationError("Condition: no variant present")
 
 
-def deserialize_json(data: dict) -> Condition:
+def _deserialize_json(data: dict) -> Condition:
     if data.get("allowAfter") is not None:
         import capo_supportauthz.types._prelude.timestamp
 
         return {
-            "allowAfter": capo_supportauthz.types._prelude.timestamp.deserialize_json(
+            "allowAfter": capo_supportauthz.types._prelude.timestamp._deserialize_json(
                 data["allowAfter"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> Condition:
         import capo_supportauthz.types._prelude.timestamp
 
         return {
-            "allowBefore": capo_supportauthz.types._prelude.timestamp.deserialize_json(
+            "allowBefore": capo_supportauthz.types._prelude.timestamp._deserialize_json(
                 data["allowBefore"]
             )
         }

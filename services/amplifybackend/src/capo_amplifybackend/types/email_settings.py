@@ -16,7 +16,7 @@ class EmailSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailSettings) -> dict:
+def _serialize_json(value: EmailSettings) -> dict:
     out: dict = {}
     if "email_message" in value:
         out["emailMessage"] = value["email_message"]
@@ -25,7 +25,7 @@ def serialize_json(value: EmailSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EmailSettings:
+def _deserialize_json(data: dict) -> EmailSettings:
     out: EmailSettings = {}  # type: ignore[typeddict-item]
     if data.get("emailMessage") is not None:
         out["email_message"] = data["emailMessage"]

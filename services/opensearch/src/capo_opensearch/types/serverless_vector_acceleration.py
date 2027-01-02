@@ -14,14 +14,14 @@ class ServerlessVectorAcceleration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerlessVectorAcceleration) -> dict:
+def _serialize_json(value: ServerlessVectorAcceleration) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> ServerlessVectorAcceleration:
+def _deserialize_json(data: dict) -> ServerlessVectorAcceleration:
     out: ServerlessVectorAcceleration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

@@ -15,13 +15,13 @@ class CampaignFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CampaignFilters) -> dict:
+def _serialize_json(value: CampaignFilters) -> dict:
     out: dict = {}
     if "instance_id_filter" in value:
         import capo_connectcampaigns.types.instance_id_filter
 
         out["instanceIdFilter"] = (
-            capo_connectcampaigns.types.instance_id_filter.serialize_json(
+            capo_connectcampaigns.types.instance_id_filter._serialize_json(
                 value["instance_id_filter"]
             )
         )

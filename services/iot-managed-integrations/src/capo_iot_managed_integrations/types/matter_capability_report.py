@@ -20,7 +20,7 @@ class MatterCapabilityReport(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterCapabilityReport) -> dict:
+def _serialize_json(value: MatterCapabilityReport) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     if "node_id" in value:
@@ -28,7 +28,7 @@ def serialize_json(value: MatterCapabilityReport) -> dict:
     import capo_iot_managed_integrations.types.matter_capability_report_endpoints
 
     out["endpoints"] = (
-        capo_iot_managed_integrations.types.matter_capability_report_endpoints.serialize_json(
+        capo_iot_managed_integrations.types.matter_capability_report_endpoints._serialize_json(
             value["endpoints"]
         )
     )

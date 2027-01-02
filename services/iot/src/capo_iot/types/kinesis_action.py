@@ -20,7 +20,7 @@ class KinesisAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisAction) -> dict:
+def _serialize_json(value: KinesisAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["streamName"] = value["stream_name"]
@@ -29,7 +29,7 @@ def serialize_json(value: KinesisAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KinesisAction:
+def _deserialize_json(data: dict) -> KinesisAction:
     out: KinesisAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

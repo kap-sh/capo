@@ -17,7 +17,7 @@ class S3Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Configuration) -> dict:
+def _serialize_aws_json_1_1(value: S3Configuration) -> dict:
     out: dict = {}
     out["BucketARN"] = value["bucket_arn"]
     out["FileKey"] = value["file_key"]

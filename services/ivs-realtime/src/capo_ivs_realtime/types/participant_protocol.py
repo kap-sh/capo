@@ -11,5 +11,5 @@ ParticipantProtocol: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ParticipantProtocol:
+def _deserialize_json(data: str) -> ParticipantProtocol:
     return cast(ParticipantProtocol, data)

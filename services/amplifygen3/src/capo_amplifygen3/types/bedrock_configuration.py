@@ -11,7 +11,7 @@ class BedrockConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockConfiguration) -> dict:
+def _serialize_json(value: BedrockConfiguration) -> dict:
     out: dict = {}
     out["RegionName"] = value["region_name"]
     if "model_id" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: BedrockConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BedrockConfiguration:
+def _deserialize_json(data: dict) -> BedrockConfiguration:
     out: BedrockConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("RegionName") is not None:
         out["region_name"] = data["RegionName"]

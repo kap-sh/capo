@@ -11,7 +11,7 @@ OmniDashboardSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> OmniDashboardSummaryList:
+def _deserialize_cbor(data: list) -> OmniDashboardSummaryList:
     import capo_cloudwatchomni.types.omni_dashboard_summary
 
     out: OmniDashboardSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> OmniDashboardSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.omni_dashboard_summary.deserialize_cbor(item)
+            capo_cloudwatchomni.types.omni_dashboard_summary._deserialize_cbor(item)
         )
     return out

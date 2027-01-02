@@ -36,7 +36,7 @@ class QueueRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QueueRecord:
+def _deserialize_aws_json_1_1(data: dict) -> QueueRecord:
     out: QueueRecord = {}  # type: ignore[typeddict-item]
     if data.get("ReceiptHandle") is not None:
         out["receipt_handle"] = data["ReceiptHandle"]
@@ -51,14 +51,14 @@ def deserialize_aws_json_1_1(data: dict) -> QueueRecord:
     if data.get("Data") is not None:
         import capo_kinesis.types.data
 
-        out["data"] = capo_kinesis.types.data.deserialize_aws_json_1_1(data["Data"])
+        out["data"] = capo_kinesis.types.data._deserialize_aws_json_1_1(data["Data"])
     else:
         out["data"] = b""
     if data.get("ApproximateArrivalTimestamp") is not None:
         import capo_kinesis.types.approximate_arrival_timestamp
 
         out["approximate_arrival_timestamp"] = (
-            capo_kinesis.types.approximate_arrival_timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.approximate_arrival_timestamp._deserialize_aws_json_1_1(
                 data["ApproximateArrivalTimestamp"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueRecord:
         import capo_kinesis.types.first_receive_timestamp
 
         out["first_receive_timestamp"] = (
-            capo_kinesis.types.first_receive_timestamp.deserialize_aws_json_1_1(
+            capo_kinesis.types.first_receive_timestamp._deserialize_aws_json_1_1(
                 data["FirstReceiveTimestamp"]
             )
         )

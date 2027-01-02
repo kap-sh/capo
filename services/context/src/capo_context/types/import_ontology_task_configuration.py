@@ -14,11 +14,11 @@ class ImportOntologyTaskConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportOntologyTaskConfiguration) -> dict:
+def _serialize_cbor(value: ImportOntologyTaskConfiguration) -> dict:
     out: dict = {}
     import capo_context.types.ontology_reference_list
 
-    out["ontologies"] = capo_context.types.ontology_reference_list.serialize_cbor(
+    out["ontologies"] = capo_context.types.ontology_reference_list._serialize_cbor(
         value["ontologies"]
     )
     return out

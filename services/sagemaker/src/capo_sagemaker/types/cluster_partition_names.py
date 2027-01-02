@@ -11,9 +11,9 @@ ClusterPartitionNames: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterPartitionNames) -> list:
+def _serialize_aws_json_1_1(value: ClusterPartitionNames) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ClusterPartitionNames:
+def _deserialize_aws_json_1_1(data: list) -> ClusterPartitionNames:
     return [item for item in data if item is not None]

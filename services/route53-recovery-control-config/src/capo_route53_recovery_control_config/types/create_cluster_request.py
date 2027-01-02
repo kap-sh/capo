@@ -30,7 +30,7 @@ class CreateClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterRequest) -> dict:
+def _serialize_json(value: CreateClusterRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -40,7 +40,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s
 
         out["Tags"] = (
-            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s.serialize_json(
+            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s._serialize_json(
                 value["tags"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: CreateClusterRequest) -> dict:
         import capo_route53_recovery_control_config.types.network_type
 
         out["NetworkType"] = (
-            capo_route53_recovery_control_config.types.network_type.serialize_json(
+            capo_route53_recovery_control_config.types.network_type._serialize_json(
                 value["network_type"]
             )
         )

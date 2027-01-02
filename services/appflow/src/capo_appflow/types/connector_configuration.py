@@ -124,7 +124,7 @@ class ConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorConfiguration:
+def _deserialize_json(data: dict) -> ConnectorConfiguration:
     out: ConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("canUseAsSource") is not None:
         out["can_use_as_source"] = data["canUseAsSource"]
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.connector_type_list
 
         out["supported_destination_connectors"] = (
-            capo_appflow.types.connector_type_list.deserialize_json(
+            capo_appflow.types.connector_type_list._deserialize_json(
                 data["supportedDestinationConnectors"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.scheduling_frequency_type_list
 
         out["supported_scheduling_frequencies"] = (
-            capo_appflow.types.scheduling_frequency_type_list.deserialize_json(
+            capo_appflow.types.scheduling_frequency_type_list._deserialize_json(
                 data["supportedSchedulingFrequencies"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.trigger_type_list
 
         out["supported_trigger_types"] = (
-            capo_appflow.types.trigger_type_list.deserialize_json(
+            capo_appflow.types.trigger_type_list._deserialize_json(
                 data["supportedTriggerTypes"]
             )
         )
@@ -172,14 +172,14 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.connector_metadata
 
         out["connector_metadata"] = (
-            capo_appflow.types.connector_metadata.deserialize_json(
+            capo_appflow.types.connector_metadata._deserialize_json(
                 data["connectorMetadata"]
             )
         )
     if data.get("connectorType") is not None:
         import capo_appflow.types.connector_type
 
-        out["connector_type"] = capo_appflow.types.connector_type.deserialize_json(
+        out["connector_type"] = capo_appflow.types.connector_type._deserialize_json(
             data["connectorType"]
         )
     if data.get("connectorLabel") is not None:
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.connector_mode_list
 
         out["connector_modes"] = (
-            capo_appflow.types.connector_mode_list.deserialize_json(
+            capo_appflow.types.connector_mode_list._deserialize_json(
                 data["connectorModes"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.authentication_config
 
         out["authentication_config"] = (
-            capo_appflow.types.authentication_config.deserialize_json(
+            capo_appflow.types.authentication_config._deserialize_json(
                 data["authenticationConfig"]
             )
         )
@@ -214,7 +214,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.connector_runtime_setting_list
 
         out["connector_runtime_settings"] = (
-            capo_appflow.types.connector_runtime_setting_list.deserialize_json(
+            capo_appflow.types.connector_runtime_setting_list._deserialize_json(
                 data["connectorRuntimeSettings"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.supported_api_version_list
 
         out["supported_api_versions"] = (
-            capo_appflow.types.supported_api_version_list.deserialize_json(
+            capo_appflow.types.supported_api_version_list._deserialize_json(
                 data["supportedApiVersions"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.supported_operator_list
 
         out["supported_operators"] = (
-            capo_appflow.types.supported_operator_list.deserialize_json(
+            capo_appflow.types.supported_operator_list._deserialize_json(
                 data["supportedOperators"]
             )
         )
@@ -238,7 +238,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.supported_write_operation_list
 
         out["supported_write_operations"] = (
-            capo_appflow.types.supported_write_operation_list.deserialize_json(
+            capo_appflow.types.supported_write_operation_list._deserialize_json(
                 data["supportedWriteOperations"]
             )
         )
@@ -246,7 +246,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.connector_provisioning_type
 
         out["connector_provisioning_type"] = (
-            capo_appflow.types.connector_provisioning_type.deserialize_json(
+            capo_appflow.types.connector_provisioning_type._deserialize_json(
                 data["connectorProvisioningType"]
             )
         )
@@ -254,7 +254,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.connector_provisioning_config
 
         out["connector_provisioning_config"] = (
-            capo_appflow.types.connector_provisioning_config.deserialize_json(
+            capo_appflow.types.connector_provisioning_config._deserialize_json(
                 data["connectorProvisioningConfig"]
             )
         )
@@ -263,7 +263,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
     if data.get("registeredAt") is not None:
         import capo_appflow.types.date
 
-        out["registered_at"] = capo_appflow.types.date.deserialize_json(
+        out["registered_at"] = capo_appflow.types.date._deserialize_json(
             data["registeredAt"]
         )
     if data.get("registeredBy") is not None:
@@ -272,7 +272,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.supported_data_transfer_type_list
 
         out["supported_data_transfer_types"] = (
-            capo_appflow.types.supported_data_transfer_type_list.deserialize_json(
+            capo_appflow.types.supported_data_transfer_type_list._deserialize_json(
                 data["supportedDataTransferTypes"]
             )
         )
@@ -280,7 +280,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_appflow.types.supported_data_transfer_apis
 
         out["supported_data_transfer_apis"] = (
-            capo_appflow.types.supported_data_transfer_apis.deserialize_json(
+            capo_appflow.types.supported_data_transfer_apis._deserialize_json(
                 data["supportedDataTransferApis"]
             )
         )

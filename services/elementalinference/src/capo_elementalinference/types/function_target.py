@@ -28,7 +28,7 @@ FunctionTarget: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionTarget) -> dict:
+def _serialize_json(value: FunctionTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FunctionTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: FunctionTarget) -> dict:
         import capo_elementalinference.types.bedrock_function_target
 
         return {
-            "bedrock": capo_elementalinference.types.bedrock_function_target.serialize_json(
+            "bedrock": capo_elementalinference.types.bedrock_function_target._serialize_json(
                 value["bedrock"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: FunctionTarget) -> dict:
         import capo_elementalinference.types.passthrough_function_target
 
         return {
-            "passthrough": capo_elementalinference.types.passthrough_function_target.serialize_json(
+            "passthrough": capo_elementalinference.types.passthrough_function_target._serialize_json(
                 value["passthrough"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: FunctionTarget) -> dict:
         raise SerializationError("FunctionTarget: no variant present")
 
 
-def deserialize_json(data: dict) -> FunctionTarget:
+def _deserialize_json(data: dict) -> FunctionTarget:
     if data.get("bedrock") is not None:
         import capo_elementalinference.types.bedrock_function_target
 
         return {
-            "bedrock": capo_elementalinference.types.bedrock_function_target.deserialize_json(
+            "bedrock": capo_elementalinference.types.bedrock_function_target._deserialize_json(
                 data["bedrock"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> FunctionTarget:
         import capo_elementalinference.types.passthrough_function_target
 
         return {
-            "passthrough": capo_elementalinference.types.passthrough_function_target.deserialize_json(
+            "passthrough": capo_elementalinference.types.passthrough_function_target._deserialize_json(
                 data["passthrough"]
             )
         }

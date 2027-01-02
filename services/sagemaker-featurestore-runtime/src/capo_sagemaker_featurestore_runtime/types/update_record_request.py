@@ -32,7 +32,7 @@ class UpdateRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecordRequest) -> dict:
+def _serialize_json(value: UpdateRecordRequest) -> dict:
     out: dict = {}
     if "record_identifier_value_as_string" in value:
         out["RecordIdentifierValueAsString"] = value[
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateRecordRequest) -> dict:
         import capo_sagemaker_featurestore_runtime.types.record
 
         out["Features"] = (
-            capo_sagemaker_featurestore_runtime.types.record.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.record._serialize_json(
                 value["features"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateRecordRequest) -> dict:
         import capo_sagemaker_featurestore_runtime.types.target_stores
 
         out["TargetStores"] = (
-            capo_sagemaker_featurestore_runtime.types.target_stores.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.target_stores._serialize_json(
                 value["target_stores"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: UpdateRecordRequest) -> dict:
         import capo_sagemaker_featurestore_runtime.types.ttl_duration
 
         out["TtlDuration"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.ttl_duration._serialize_json(
                 value["ttl_duration"]
             )
         )

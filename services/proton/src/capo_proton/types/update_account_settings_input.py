@@ -27,7 +27,7 @@ class UpdateAccountSettingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateAccountSettingsInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateAccountSettingsInput) -> dict:
     out: dict = {}
     if "pipeline_service_role_arn" in value:
         out["pipelineServiceRoleArn"] = value["pipeline_service_role_arn"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: UpdateAccountSettingsInput) -> dict:
         import capo_proton.types.repository_branch_input
 
         out["pipelineProvisioningRepository"] = (
-            capo_proton.types.repository_branch_input.serialize_aws_json_1_0(
+            capo_proton.types.repository_branch_input._serialize_aws_json_1_0(
                 value["pipeline_provisioning_repository"]
             )
         )

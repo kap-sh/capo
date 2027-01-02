@@ -20,7 +20,7 @@ class IntentDetectedDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentDetectedDataDetails:
+def _deserialize_json(data: dict) -> IntentDetectedDataDetails:
     out: IntentDetectedDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("intent") is not None:
         out["intent"] = data["intent"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> IntentDetectedDataDetails:
     return out
 
 
-def redact_sensitive(value: IntentDetectedDataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: IntentDetectedDataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "intent" in value:
         out["intent"] = "*** Sensitive Data Redacted ***"

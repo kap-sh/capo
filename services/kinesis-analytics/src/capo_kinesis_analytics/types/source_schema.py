@@ -24,12 +24,12 @@ class SourceSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceSchema) -> dict:
+def _serialize_aws_json_1_1(value: SourceSchema) -> dict:
     out: dict = {}
     import capo_kinesis_analytics.types.record_format
 
     out["RecordFormat"] = (
-        capo_kinesis_analytics.types.record_format.serialize_aws_json_1_1(
+        capo_kinesis_analytics.types.record_format._serialize_aws_json_1_1(
             value["record_format"]
         )
     )
@@ -38,20 +38,20 @@ def serialize_aws_json_1_1(value: SourceSchema) -> dict:
     import capo_kinesis_analytics.types.record_columns
 
     out["RecordColumns"] = (
-        capo_kinesis_analytics.types.record_columns.serialize_aws_json_1_1(
+        capo_kinesis_analytics.types.record_columns._serialize_aws_json_1_1(
             value["record_columns"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceSchema:
+def _deserialize_aws_json_1_1(data: dict) -> SourceSchema:
     out: SourceSchema = {}  # type: ignore[typeddict-item]
     if data.get("RecordFormat") is not None:
         import capo_kinesis_analytics.types.record_format
 
         out["record_format"] = (
-            capo_kinesis_analytics.types.record_format.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.record_format._deserialize_aws_json_1_1(
                 data["RecordFormat"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceSchema:
         import capo_kinesis_analytics.types.record_columns
 
         out["record_columns"] = (
-            capo_kinesis_analytics.types.record_columns.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.record_columns._deserialize_aws_json_1_1(
                 data["RecordColumns"]
             )
         )

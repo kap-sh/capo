@@ -21,7 +21,7 @@ class TargetDomainSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetDomainSummary:
+def _deserialize_json(data: dict) -> TargetDomainSummary:
     out: TargetDomainSummary = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainId") is not None:
         out["target_domain_id"] = data["targetDomainId"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> TargetDomainSummary:
         import capo_securityagent.types.target_domain_status
 
         out["verification_status"] = (
-            capo_securityagent.types.target_domain_status.deserialize_json(
+            capo_securityagent.types.target_domain_status._deserialize_json(
                 data["verificationStatus"]
             )
         )

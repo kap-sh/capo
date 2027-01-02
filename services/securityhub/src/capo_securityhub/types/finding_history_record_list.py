@@ -11,12 +11,14 @@ FindingHistoryRecordList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FindingHistoryRecordList:
+def _deserialize_json(data: list) -> FindingHistoryRecordList:
     import capo_securityhub.types.finding_history_record
 
     out: FindingHistoryRecordList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.finding_history_record.deserialize_json(item))
+        out.append(
+            capo_securityhub.types.finding_history_record._deserialize_json(item)
+        )
     return out

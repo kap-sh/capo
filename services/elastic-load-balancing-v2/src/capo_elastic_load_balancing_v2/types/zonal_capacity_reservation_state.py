@@ -28,14 +28,14 @@ class ZonalCapacityReservationState(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ZonalCapacityReservationState:
+def _deserialize_query(el: Element) -> ZonalCapacityReservationState:
     out: ZonalCapacityReservationState = {}  # type: ignore[typeddict-item]
     child_state = el.find("State")
     if child_state is not None:
         import capo_elastic_load_balancing_v2.types.capacity_reservation_status
 
         out["state"] = (
-            capo_elastic_load_balancing_v2.types.capacity_reservation_status.deserialize_query(
+            capo_elastic_load_balancing_v2.types.capacity_reservation_status._deserialize_query(
                 child_state
             )
         )

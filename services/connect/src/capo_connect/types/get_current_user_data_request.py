@@ -23,11 +23,11 @@ class GetCurrentUserDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCurrentUserDataRequest) -> dict:
+def _serialize_json(value: GetCurrentUserDataRequest) -> dict:
     out: dict = {}
     import capo_connect.types.user_data_filters
 
-    out["Filters"] = capo_connect.types.user_data_filters.serialize_json(
+    out["Filters"] = capo_connect.types.user_data_filters._serialize_json(
         value["filters"]
     )
     if "next_token" in value:

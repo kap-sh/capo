@@ -17,7 +17,7 @@ class GetDownloadUrlForPublisherReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDownloadUrlForPublisherReportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDownloadUrlForPublisherReportResponse:
     out: GetDownloadUrlForPublisherReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportId") is not None:
         out["report_id"] = data["reportId"]

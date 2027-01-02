@@ -21,14 +21,14 @@ class CSVMappingParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CSVMappingParameters) -> dict:
+def _serialize_aws_json_1_1(value: CSVMappingParameters) -> dict:
     out: dict = {}
     out["RecordRowDelimiter"] = value["record_row_delimiter"]
     out["RecordColumnDelimiter"] = value["record_column_delimiter"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CSVMappingParameters:
+def _deserialize_aws_json_1_1(data: dict) -> CSVMappingParameters:
     out: CSVMappingParameters = {}  # type: ignore[typeddict-item]
     if data.get("RecordRowDelimiter") is not None:
         out["record_row_delimiter"] = data["RecordRowDelimiter"]

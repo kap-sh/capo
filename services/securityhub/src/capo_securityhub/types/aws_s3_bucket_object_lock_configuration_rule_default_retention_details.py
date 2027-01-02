@@ -21,7 +21,7 @@ class AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails,
 ) -> dict:
     out: dict = {}
@@ -34,7 +34,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails:
     out: AwsS3BucketObjectLockConfigurationRuleDefaultRetentionDetails = {}  # type: ignore[typeddict-item]

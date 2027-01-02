@@ -11,12 +11,12 @@ ParticipantTimerConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantTimerConfigList) -> list:
+def _serialize_json(value: ParticipantTimerConfigList) -> list:
     import capo_connect.types.participant_timer_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.participant_timer_configuration.serialize_json(item)
+            capo_connect.types.participant_timer_configuration._serialize_json(item)
         )
     return out

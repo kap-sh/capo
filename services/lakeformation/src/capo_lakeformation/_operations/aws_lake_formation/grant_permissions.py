@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConcurrentModificationException":
-            raise capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException.from_json(
+            raise capo_lakeformation.errors.concurrent_modification_exception.ConcurrentModificationException._from_json(
                 data, message, response=response
             )
         case "EntityNotFoundException":
-            raise capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException.from_json(
+            raise capo_lakeformation.errors.entity_not_found_exception.EntityNotFoundException._from_json(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_lakeformation.errors.invalid_input_exception.InvalidInputException.from_json(
+            raise capo_lakeformation.errors.invalid_input_exception.InvalidInputException._from_json(
                 data, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_lakeformation.types.grant_permissions_request.serialize_json(input_),
+        capo_lakeformation.types.grant_permissions_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

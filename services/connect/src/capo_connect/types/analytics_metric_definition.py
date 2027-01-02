@@ -42,7 +42,7 @@ class AnalyticsMetricDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsMetricDefinition) -> dict:
+def _serialize_json(value: AnalyticsMetricDefinition) -> dict:
     out: dict = {}
     if "metric_id" in value:
         out["MetricId"] = value["metric_id"]
@@ -52,7 +52,7 @@ def serialize_json(value: AnalyticsMetricDefinition) -> dict:
         import capo_connect.types.analytics_metric_expression_components_list
 
         out["MetricExpressionComponents"] = (
-            capo_connect.types.analytics_metric_expression_components_list.serialize_json(
+            capo_connect.types.analytics_metric_expression_components_list._serialize_json(
                 value["metric_expression_components"]
             )
         )
@@ -63,19 +63,21 @@ def serialize_json(value: AnalyticsMetricDefinition) -> dict:
     if "metric_filters" in value:
         import capo_connect.types.metric_filters_v2_list
 
-        out["MetricFilters"] = capo_connect.types.metric_filters_v2_list.serialize_json(
-            value["metric_filters"]
+        out["MetricFilters"] = (
+            capo_connect.types.metric_filters_v2_list._serialize_json(
+                value["metric_filters"]
+            )
         )
     if "thresholds" in value:
         import capo_connect.types.metric_threshold_list
 
-        out["Thresholds"] = capo_connect.types.metric_threshold_list.serialize_json(
+        out["Thresholds"] = capo_connect.types.metric_threshold_list._serialize_json(
             value["thresholds"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsMetricDefinition:
+def _deserialize_json(data: dict) -> AnalyticsMetricDefinition:
     out: AnalyticsMetricDefinition = {}  # type: ignore[typeddict-item]
     if data.get("MetricId") is not None:
         out["metric_id"] = data["MetricId"]
@@ -85,7 +87,7 @@ def deserialize_json(data: dict) -> AnalyticsMetricDefinition:
         import capo_connect.types.analytics_metric_expression_components_list
 
         out["metric_expression_components"] = (
-            capo_connect.types.analytics_metric_expression_components_list.deserialize_json(
+            capo_connect.types.analytics_metric_expression_components_list._deserialize_json(
                 data["MetricExpressionComponents"]
             )
         )
@@ -97,14 +99,14 @@ def deserialize_json(data: dict) -> AnalyticsMetricDefinition:
         import capo_connect.types.metric_filters_v2_list
 
         out["metric_filters"] = (
-            capo_connect.types.metric_filters_v2_list.deserialize_json(
+            capo_connect.types.metric_filters_v2_list._deserialize_json(
                 data["MetricFilters"]
             )
         )
     if data.get("Thresholds") is not None:
         import capo_connect.types.metric_threshold_list
 
-        out["thresholds"] = capo_connect.types.metric_threshold_list.deserialize_json(
+        out["thresholds"] = capo_connect.types.metric_threshold_list._deserialize_json(
             data["Thresholds"]
         )
     return out

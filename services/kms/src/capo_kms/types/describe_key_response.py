@@ -14,12 +14,12 @@ class DescribeKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeKeyResponse:
     out: DescribeKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyMetadata") is not None:
         import capo_kms.types.key_metadata
 
-        out["key_metadata"] = capo_kms.types.key_metadata.deserialize_aws_json_1_1(
+        out["key_metadata"] = capo_kms.types.key_metadata._deserialize_aws_json_1_1(
             data["KeyMetadata"]
         )
     return out

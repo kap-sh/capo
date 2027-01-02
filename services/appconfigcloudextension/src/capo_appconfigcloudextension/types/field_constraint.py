@@ -18,7 +18,7 @@ class FieldConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FieldConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> FieldConstraint:
     out: FieldConstraint = {}  # type: ignore[typeddict-item]
     if data.get("field") is not None:
         out["field"] = data["field"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> FieldConstraint:
         import capo_appconfigcloudextension.types.constraint
 
         out["constraint"] = (
-            capo_appconfigcloudextension.types.constraint.deserialize_aws_json_1_1(
+            capo_appconfigcloudextension.types.constraint._deserialize_aws_json_1_1(
                 data["constraint"]
             )
         )

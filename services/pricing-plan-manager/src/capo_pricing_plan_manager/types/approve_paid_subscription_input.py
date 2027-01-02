@@ -21,7 +21,7 @@ class ApprovePaidSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovePaidSubscriptionInput) -> dict:
+def _serialize_json(value: ApprovePaidSubscriptionInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "client_token" in value:

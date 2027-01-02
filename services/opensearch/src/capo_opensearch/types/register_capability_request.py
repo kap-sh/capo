@@ -20,13 +20,13 @@ class RegisterCapabilityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterCapabilityRequest) -> dict:
+def _serialize_json(value: RegisterCapabilityRequest) -> dict:
     out: dict = {}
     out["capabilityName"] = value["capability_name"]
     import capo_opensearch.types.capability_base_request_config
 
     out["capabilityConfig"] = (
-        capo_opensearch.types.capability_base_request_config.serialize_json(
+        capo_opensearch.types.capability_base_request_config._serialize_json(
             value["capability_config"]
         )
     )

@@ -29,7 +29,7 @@ class FormSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FormSummary:
+def _deserialize_json(data: dict) -> FormSummary:
     out: FormSummary = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> FormSummary:
         import capo_amplifyuibuilder.types.form_data_type_config
 
         out["data_type"] = (
-            capo_amplifyuibuilder.types.form_data_type_config.deserialize_json(
+            capo_amplifyuibuilder.types.form_data_type_config._deserialize_json(
                 data["dataType"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> FormSummary:
         import capo_amplifyuibuilder.types.form_action_type
 
         out["form_action_type"] = (
-            capo_amplifyuibuilder.types.form_action_type.deserialize_json(
+            capo_amplifyuibuilder.types.form_action_type._deserialize_json(
                 data["formActionType"]
             )
         )

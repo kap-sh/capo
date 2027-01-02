@@ -30,14 +30,14 @@ class GenerateMacEmvPinChangeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateMacEmvPinChangeInput) -> dict:
+def _serialize_json(value: GenerateMacEmvPinChangeInput) -> dict:
     out: dict = {}
     out["NewPinPekIdentifier"] = value["new_pin_pek_identifier"]
     out["NewEncryptedPinBlock"] = value["new_encrypted_pin_block"]
     import capo_payment_cryptography_data.types.pin_block_format_for_emv_pin_change
 
     out["PinBlockFormat"] = (
-        capo_payment_cryptography_data.types.pin_block_format_for_emv_pin_change.serialize_json(
+        capo_payment_cryptography_data.types.pin_block_format_for_emv_pin_change._serialize_json(
             value["pin_block_format"]
         )
     )
@@ -51,14 +51,14 @@ def serialize_json(value: GenerateMacEmvPinChangeInput) -> dict:
     import capo_payment_cryptography_data.types.derivation_method_attributes
 
     out["DerivationMethodAttributes"] = (
-        capo_payment_cryptography_data.types.derivation_method_attributes.serialize_json(
+        capo_payment_cryptography_data.types.derivation_method_attributes._serialize_json(
             value["derivation_method_attributes"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GenerateMacEmvPinChangeInput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateMacEmvPinChangeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "new_encrypted_pin_block" in value:
         out["new_encrypted_pin_block"] = "*** Sensitive Data Redacted ***"
@@ -68,7 +68,7 @@ def redact_sensitive(value: GenerateMacEmvPinChangeInput) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.derivation_method_attributes
 
         out["derivation_method_attributes"] = (
-            capo_payment_cryptography_data.types.derivation_method_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.derivation_method_attributes._redact_sensitive(
                 value["derivation_method_attributes"]
             )
         )

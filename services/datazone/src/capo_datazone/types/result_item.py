@@ -19,12 +19,12 @@ ResultItem: TypeAlias = ResultItemLineageNodeMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultItem:
+def _deserialize_json(data: dict) -> ResultItem:
     if data.get("lineageNode") is not None:
         import capo_datazone.types.lineage_node_item
 
         return {
-            "lineageNode": capo_datazone.types.lineage_node_item.deserialize_json(
+            "lineageNode": capo_datazone.types.lineage_node_item._deserialize_json(
                 data["lineageNode"]
             )
         }
@@ -37,12 +37,12 @@ def deserialize_json(data: dict) -> ResultItem:
         raise DeserializationError("ResultItem: no recognized variant key")
 
 
-def redact_sensitive(value: ResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: ResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "lineageNode" in value:
         import capo_datazone.types.lineage_node_item
 
-        out["lineageNode"] = capo_datazone.types.lineage_node_item.redact_sensitive(
+        out["lineageNode"] = capo_datazone.types.lineage_node_item._redact_sensitive(
             value["lineageNode"]
         )
     return out

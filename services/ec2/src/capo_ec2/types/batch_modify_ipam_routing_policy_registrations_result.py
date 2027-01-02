@@ -18,7 +18,7 @@ class BatchModifyIpamRoutingPolicyRegistrationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> BatchModifyIpamRoutingPolicyRegistrationsResult:
     out: BatchModifyIpamRoutingPolicyRegistrationsResult = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.ipam_routing_policy_registration_delta
 
         out["ipam_routing_policy_registration_delta"] = (
-            capo_ec2.types.ipam_routing_policy_registration_delta.deserialize_ec2_query(
+            capo_ec2.types.ipam_routing_policy_registration_delta._deserialize_ec2_query(
                 child_ipam_routing_policy_registration_delta
             )
         )

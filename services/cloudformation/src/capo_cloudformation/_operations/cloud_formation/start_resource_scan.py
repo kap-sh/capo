@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceScanInProgress":
-            raise capo_cloudformation.errors.resource_scan_in_progress_exception.ResourceScanInProgressException.from_query(
+            raise capo_cloudformation.errors.resource_scan_in_progress_exception.ResourceScanInProgressException._from_query(
                 error_el, message, response=response
             )
         case "ResourceScanLimitExceeded":
-            raise capo_cloudformation.errors.resource_scan_limit_exceeded_exception.ResourceScanLimitExceededException.from_query(
+            raise capo_cloudformation.errors.resource_scan_limit_exceeded_exception.ResourceScanLimitExceededException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_cloudformation.types.start_resource_scan_output.StartResourceScanOutput:
     root = fromstring(response.read())
     result = root.find("StartResourceScanResult")
-    out: capo_cloudformation.types.start_resource_scan_output.StartResourceScanOutput = capo_cloudformation.types.start_resource_scan_output.deserialize_query(
+    out: capo_cloudformation.types.start_resource_scan_output.StartResourceScanOutput = capo_cloudformation.types.start_resource_scan_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.start_resource_scan_output.StartResourceScanOutput:
     root = fromstring(await response.aread())
     result = root.find("StartResourceScanResult")
-    out: capo_cloudformation.types.start_resource_scan_output.StartResourceScanOutput = capo_cloudformation.types.start_resource_scan_output.deserialize_query(
+    out: capo_cloudformation.types.start_resource_scan_output.StartResourceScanOutput = capo_cloudformation.types.start_resource_scan_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "StartResourceScan"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.start_resource_scan_input.serialize_query(
+    capo_cloudformation.types.start_resource_scan_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

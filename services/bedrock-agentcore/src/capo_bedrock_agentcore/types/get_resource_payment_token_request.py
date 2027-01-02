@@ -22,21 +22,21 @@ class GetResourcePaymentTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcePaymentTokenRequest) -> dict:
+def _serialize_json(value: GetResourcePaymentTokenRequest) -> dict:
     out: dict = {}
     out["workloadIdentityToken"] = value["workload_identity_token"]
     out["resourceCredentialProviderName"] = value["resource_credential_provider_name"]
     import capo_bedrock_agentcore.types.payment_token_request_input
 
     out["paymentTokenRequest"] = (
-        capo_bedrock_agentcore.types.payment_token_request_input.serialize_json(
+        capo_bedrock_agentcore.types.payment_token_request_input._serialize_json(
             value["payment_token_request"]
         )
     )
     return out
 
 
-def redact_sensitive(value: GetResourcePaymentTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourcePaymentTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workload_identity_token" in value:
         out["workload_identity_token"] = "*** Sensitive Data Redacted ***"
@@ -44,7 +44,7 @@ def redact_sensitive(value: GetResourcePaymentTokenRequest) -> dict[str, Any]:
         import capo_bedrock_agentcore.types.payment_token_request_input
 
         out["payment_token_request"] = (
-            capo_bedrock_agentcore.types.payment_token_request_input.redact_sensitive(
+            capo_bedrock_agentcore.types.payment_token_request_input._redact_sensitive(
                 value["payment_token_request"]
             )
         )

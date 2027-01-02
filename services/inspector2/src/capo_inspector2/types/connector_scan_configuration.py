@@ -16,26 +16,26 @@ class ConnectorScanConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorScanConfiguration) -> dict:
+def _serialize_json(value: ConnectorScanConfiguration) -> dict:
     out: dict = {}
     if "container_image_scanning" in value:
         import capo_inspector2.types.connector_container_image_scan_configuration
 
         out["containerImageScanning"] = (
-            capo_inspector2.types.connector_container_image_scan_configuration.serialize_json(
+            capo_inspector2.types.connector_container_image_scan_configuration._serialize_json(
                 value["container_image_scanning"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorScanConfiguration:
+def _deserialize_json(data: dict) -> ConnectorScanConfiguration:
     out: ConnectorScanConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("containerImageScanning") is not None:
         import capo_inspector2.types.connector_container_image_scan_configuration
 
         out["container_image_scanning"] = (
-            capo_inspector2.types.connector_container_image_scan_configuration.deserialize_json(
+            capo_inspector2.types.connector_container_image_scan_configuration._deserialize_json(
                 data["containerImageScanning"]
             )
         )

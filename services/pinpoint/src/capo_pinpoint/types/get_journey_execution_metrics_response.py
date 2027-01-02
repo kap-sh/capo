@@ -15,13 +15,13 @@ class GetJourneyExecutionMetricsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetJourneyExecutionMetricsResponse:
+def _deserialize_json(data: dict) -> GetJourneyExecutionMetricsResponse:
     out: GetJourneyExecutionMetricsResponse = {}  # type: ignore[typeddict-item]
     if data.get("JourneyExecutionMetricsResponse") is not None:
         import capo_pinpoint.types.journey_execution_metrics_response
 
         out["journey_execution_metrics_response"] = (
-            capo_pinpoint.types.journey_execution_metrics_response.deserialize_json(
+            capo_pinpoint.types.journey_execution_metrics_response._deserialize_json(
                 data["JourneyExecutionMetricsResponse"]
             )
         )

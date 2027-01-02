@@ -20,21 +20,21 @@ class Union(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Union) -> dict:
+def _serialize_aws_json_1_1(value: Union) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.two_inputs
 
-    out["Inputs"] = capo_glue.types.two_inputs.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.two_inputs._serialize_aws_json_1_1(value["inputs"])
     import capo_glue.types.union_type
 
-    out["UnionType"] = capo_glue.types.union_type.serialize_aws_json_1_1(
+    out["UnionType"] = capo_glue.types.union_type._serialize_aws_json_1_1(
         value["union_type"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Union:
+def _deserialize_aws_json_1_1(data: dict) -> Union:
     out: Union = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> Union:
     if data.get("Inputs") is not None:
         import capo_glue.types.two_inputs
 
-        out["inputs"] = capo_glue.types.two_inputs.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.two_inputs._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> Union:
     if data.get("UnionType") is not None:
         import capo_glue.types.union_type
 
-        out["union_type"] = capo_glue.types.union_type.deserialize_aws_json_1_1(
+        out["union_type"] = capo_glue.types.union_type._deserialize_aws_json_1_1(
             data["UnionType"]
         )
     else:

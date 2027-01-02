@@ -11,20 +11,20 @@ StateTemplateAssociations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateTemplateAssociations) -> list:
+def _serialize_aws_json_1_0(value: StateTemplateAssociations) -> list:
     import capo_iotfleetwise.types.state_template_association
 
     out: list = []
     for item in value:
         out.append(
-            capo_iotfleetwise.types.state_template_association.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_association._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> StateTemplateAssociations:
+def _deserialize_aws_json_1_0(data: list) -> StateTemplateAssociations:
     import capo_iotfleetwise.types.state_template_association
 
     out: StateTemplateAssociations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> StateTemplateAssociations:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.state_template_association.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_association._deserialize_aws_json_1_0(
                 item
             )
         )

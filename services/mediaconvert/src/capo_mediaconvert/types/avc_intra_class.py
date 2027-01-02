@@ -12,9 +12,9 @@ AvcIntraClass: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraClass) -> str:
+def _serialize_json(value: AvcIntraClass) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraClass:
+def _deserialize_json(data: str) -> AvcIntraClass:
     return cast(AvcIntraClass, data)

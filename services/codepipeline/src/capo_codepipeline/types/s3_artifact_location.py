@@ -17,7 +17,7 @@ class S3ArtifactLocation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3ArtifactLocation:
+def _deserialize_aws_json_1_1(data: dict) -> S3ArtifactLocation:
     out: S3ArtifactLocation = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3ArtifactLocation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> S3ArtifactLocation:
+def _deserialize_cbor(data: dict) -> S3ArtifactLocation:
     out: S3ArtifactLocation = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]

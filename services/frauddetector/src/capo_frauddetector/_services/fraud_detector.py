@@ -328,7 +328,7 @@ class FraudDetectorClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[FraudDetectorClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -400,7 +400,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateVariable")
         )
         input_: capo_frauddetector.types.batch_create_variable_request.BatchCreateVariableRequest = {
@@ -450,7 +450,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetVariable")
         )
         input_: capo_frauddetector.types.batch_get_variable_request.BatchGetVariableRequest = {
@@ -499,7 +499,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelBatchImportJob")
         )
         input_: capo_frauddetector.types.cancel_batch_import_job_request.CancelBatchImportJobRequest = {
@@ -548,7 +548,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelBatchPredictionJob")
         )
         input_: capo_frauddetector.types.cancel_batch_prediction_job_request.CancelBatchPredictionJobRequest = {
@@ -607,7 +607,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBatchImportJob")
         )
         input_: capo_frauddetector.types.create_batch_import_job_request.CreateBatchImportJobRequest = {
@@ -678,7 +678,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBatchPredictionJob")
         )
         input_: capo_frauddetector.types.create_batch_prediction_job_request.CreateBatchPredictionJobRequest = {
@@ -756,7 +756,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDetectorVersion")
         )
         input_: capo_frauddetector.types.create_detector_version_request.CreateDetectorVersionRequest = {
@@ -834,9 +834,11 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.create_list_request
 
-            return capo_frauddetector.types.create_list_request.redact_sensitive(input_)
+            return capo_frauddetector.types.create_list_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateList", redact_input=_redact_input)
         )
         input_: capo_frauddetector.types.create_list_request.CreateListRequest = {
@@ -902,7 +904,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModel")
         )
         input_: capo_frauddetector.types.create_model_request.CreateModelRequest = {
@@ -975,7 +977,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModelVersion")
         )
         input_: capo_frauddetector.types.create_model_version_request.CreateModelVersionRequest = {
@@ -1051,9 +1053,11 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.create_rule_request
 
-            return capo_frauddetector.types.create_rule_request.redact_sensitive(input_)
+            return capo_frauddetector.types.create_rule_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRule", redact_input=_redact_input)
         )
         input_: capo_frauddetector.types.create_rule_request.CreateRuleRequest = {
@@ -1121,7 +1125,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVariable")
         )
         input_: capo_frauddetector.types.create_variable_request.CreateVariableRequest = {
@@ -1178,7 +1182,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBatchImportJob")
         )
         input_: capo_frauddetector.types.delete_batch_import_job_request.DeleteBatchImportJobRequest = {
@@ -1226,7 +1230,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBatchPredictionJob")
         )
         input_: capo_frauddetector.types.delete_batch_prediction_job_request.DeleteBatchPredictionJobRequest = {
@@ -1275,7 +1279,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDetector")
         )
         input_: capo_frauddetector.types.delete_detector_request.DeleteDetectorRequest = {
@@ -1327,7 +1331,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDetectorVersion")
         )
         input_: capo_frauddetector.types.delete_detector_version_request.DeleteDetectorVersionRequest = {
@@ -1377,7 +1381,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEntityType")
         )
         input_: capo_frauddetector.types.delete_entity_type_request.DeleteEntityTypeRequest = {
@@ -1431,7 +1435,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEvent")
         )
         input_: capo_frauddetector.types.delete_event_request.DeleteEventRequest = {
@@ -1484,7 +1488,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventsByEventType")
         )
         input_: capo_frauddetector.types.delete_events_by_event_type_request.DeleteEventsByEventTypeRequest = {
@@ -1533,7 +1537,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEventType")
         )
         input_: capo_frauddetector.types.delete_event_type_request.DeleteEventTypeRequest = {
@@ -1582,7 +1586,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExternalModel")
         )
         input_: capo_frauddetector.types.delete_external_model_request.DeleteExternalModelRequest = {
@@ -1630,7 +1634,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLabel")
         )
         input_: capo_frauddetector.types.delete_label_request.DeleteLabelRequest = {
@@ -1679,7 +1683,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteList")
         )
         input_: capo_frauddetector.types.delete_list_request.DeleteListRequest = {
@@ -1730,7 +1734,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModel")
         )
         input_: capo_frauddetector.types.delete_model_request.DeleteModelRequest = {
@@ -1786,7 +1790,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModelVersion")
         )
         input_: capo_frauddetector.types.delete_model_version_request.DeleteModelVersionRequest = {
@@ -1837,7 +1841,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOutcome")
         )
         input_: capo_frauddetector.types.delete_outcome_request.DeleteOutcomeRequest = {
@@ -1883,7 +1887,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_frauddetector.types.delete_rule_request.DeleteRuleRequest = {
@@ -1932,7 +1936,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVariable")
         )
         input_: capo_frauddetector.types.delete_variable_request.DeleteVariableRequest = {
@@ -1987,7 +1991,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDetector")
         )
         input_: capo_frauddetector.types.describe_detector_request.DescribeDetectorRequest = {
@@ -2056,7 +2060,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeModelVersions")
         )
         input_: capo_frauddetector.types.describe_model_versions_request.DescribeModelVersionsRequest = {}
@@ -2155,7 +2159,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBatchImportJobs")
         )
         input_: capo_frauddetector.types.get_batch_import_jobs_request.GetBatchImportJobsRequest = {}
@@ -2238,7 +2242,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBatchPredictionJobs")
         )
         input_: capo_frauddetector.types.get_batch_prediction_jobs_request.GetBatchPredictionJobsRequest = {}
@@ -2315,7 +2319,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeleteEventsByEventTypeStatus")
         )
         input_: capo_frauddetector.types.get_delete_events_by_event_type_status_request.GetDeleteEventsByEventTypeStatusRequest = {
@@ -2370,7 +2374,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDetectors")
         )
         input_: capo_frauddetector.types.get_detectors_request.GetDetectorsRequest = {}
@@ -2451,7 +2455,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDetectorVersion")
         )
         input_: capo_frauddetector.types.get_detector_version_request.GetDetectorVersionRequest = {
@@ -2507,7 +2511,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEntityTypes")
         )
         input_: capo_frauddetector.types.get_entity_types_request.GetEntityTypesRequest = {}
@@ -2591,9 +2595,9 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.get_event_result
 
-            return capo_frauddetector.types.get_event_result.redact_sensitive(output)
+            return capo_frauddetector.types.get_event_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvent", redact_output=_redact_output)
         )
         input_: capo_frauddetector.types.get_event_request.GetEventRequest = {
@@ -2671,12 +2675,12 @@ class FraudDetectorClient:
             import capo_frauddetector.types.get_event_prediction_request
 
             return (
-                capo_frauddetector.types.get_event_prediction_request.redact_sensitive(
+                capo_frauddetector.types.get_event_prediction_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEventPrediction", redact_input=_redact_input),
         )
@@ -2750,11 +2754,11 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.get_event_prediction_metadata_result
 
-            return capo_frauddetector.types.get_event_prediction_metadata_result.redact_sensitive(
+            return capo_frauddetector.types.get_event_prediction_metadata_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetEventPredictionMetadata", redact_output=_redact_output
@@ -2821,11 +2825,11 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.get_event_types_result
 
-            return capo_frauddetector.types.get_event_types_result.redact_sensitive(
+            return capo_frauddetector.types.get_event_types_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEventTypes", redact_output=_redact_output),
         )
@@ -2911,7 +2915,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExternalModels")
         )
         input_: capo_frauddetector.types.get_external_models_request.GetExternalModelsRequest = {}
@@ -2981,7 +2985,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKMSEncryptionKey")
         )
 
@@ -3033,7 +3037,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLabels")
         )
         input_: capo_frauddetector.types.get_labels_request.GetLabelsRequest = {}
@@ -3121,11 +3125,11 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.get_list_elements_result
 
-            return capo_frauddetector.types.get_list_elements_result.redact_sensitive(
+            return capo_frauddetector.types.get_list_elements_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetListElements", redact_output=_redact_output),
         )
@@ -3211,7 +3215,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetListsMetadata")
         )
         input_: capo_frauddetector.types.get_lists_metadata_request.GetListsMetadataRequest = {}
@@ -3302,7 +3306,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModels")
         )
         input_: capo_frauddetector.types.get_models_request.GetModelsRequest = {}
@@ -3391,7 +3395,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelVersion")
         )
         input_: capo_frauddetector.types.get_model_version_request.GetModelVersionRequest = {
@@ -3448,7 +3452,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOutcomes")
         )
         input_: capo_frauddetector.types.get_outcomes_request.GetOutcomesRequest = {}
@@ -3542,9 +3546,9 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.get_rules_result
 
-            return capo_frauddetector.types.get_rules_result.redact_sensitive(output)
+            return capo_frauddetector.types.get_rules_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRules", redact_output=_redact_output)
         )
         input_: capo_frauddetector.types.get_rules_request.GetRulesRequest = {
@@ -3637,7 +3641,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVariables")
         )
         input_: capo_frauddetector.types.get_variables_request.GetVariablesRequest = {}
@@ -3737,7 +3741,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventPredictions")
         )
         input_: capo_frauddetector.types.list_event_predictions_request.ListEventPredictionsRequest = {}
@@ -3845,7 +3849,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_frauddetector.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3930,7 +3934,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDetector")
         )
         input_: capo_frauddetector.types.put_detector_request.PutDetectorRequest = {
@@ -3990,7 +3994,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEntityType")
         )
         input_: capo_frauddetector.types.put_entity_type_request.PutEntityTypeRequest = {
@@ -4065,7 +4069,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutEventType")
         )
         input_: capo_frauddetector.types.put_event_type_request.PutEventTypeRequest = {
@@ -4138,7 +4142,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutExternalModel")
         )
         input_: capo_frauddetector.types.put_external_model_request.PutExternalModelRequest = {
@@ -4195,7 +4199,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutKMSEncryptionKey")
         )
         input_: capo_frauddetector.types.put_kms_encryption_key_request.PutKMSEncryptionKeyRequest = {
@@ -4250,7 +4254,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLabel")
         )
         input_: capo_frauddetector.types.put_label_request.PutLabelRequest = {
@@ -4309,7 +4313,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutOutcome")
         )
         input_: capo_frauddetector.types.put_outcome_request.PutOutcomeRequest = {
@@ -4384,9 +4388,9 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.send_event_request
 
-            return capo_frauddetector.types.send_event_request.redact_sensitive(input_)
+            return capo_frauddetector.types.send_event_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendEvent", redact_input=_redact_input)
         )
         input_: capo_frauddetector.types.send_event_request.SendEventRequest = {
@@ -4444,7 +4448,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_frauddetector.types.tag_resource_request.TagResourceRequest = {
@@ -4495,7 +4499,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_frauddetector.types.untag_resource_request.UntagResourceRequest = {
@@ -4564,7 +4568,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDetectorVersion")
         )
         input_: capo_frauddetector.types.update_detector_version_request.UpdateDetectorVersionRequest = {
@@ -4626,7 +4630,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDetectorVersionMetadata")
         )
         input_: capo_frauddetector.types.update_detector_version_metadata_request.UpdateDetectorVersionMetadataRequest = {
@@ -4682,7 +4686,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDetectorVersionStatus")
         )
         input_: capo_frauddetector.types.update_detector_version_status_request.UpdateDetectorVersionStatusRequest = {
@@ -4740,7 +4744,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEventLabel")
         )
         input_: capo_frauddetector.types.update_event_label_request.UpdateEventLabelRequest = {
@@ -4814,9 +4818,11 @@ class FraudDetectorClient:
         ) -> dict[str, Any]:
             import capo_frauddetector.types.update_list_request
 
-            return capo_frauddetector.types.update_list_request.redact_sensitive(input_)
+            return capo_frauddetector.types.update_list_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateList", redact_input=_redact_input)
         )
         input_: capo_frauddetector.types.update_list_request.UpdateListRequest = {
@@ -4880,7 +4886,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModel")
         )
         input_: capo_frauddetector.types.update_model_request.UpdateModelRequest = {
@@ -4949,7 +4955,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModelVersion")
         )
         input_: capo_frauddetector.types.update_model_version_request.UpdateModelVersionRequest = {
@@ -5013,7 +5019,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModelVersionStatus")
         )
         input_: capo_frauddetector.types.update_model_version_status_request.UpdateModelVersionStatusRequest = {
@@ -5070,7 +5076,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuleMetadata")
         )
         input_: capo_frauddetector.types.update_rule_metadata_request.UpdateRuleMetadataRequest = {
@@ -5139,12 +5145,12 @@ class FraudDetectorClient:
             import capo_frauddetector.types.update_rule_version_request
 
             return (
-                capo_frauddetector.types.update_rule_version_request.redact_sensitive(
+                capo_frauddetector.types.update_rule_version_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateRuleVersion", redact_input=_redact_input),
         )
@@ -5208,7 +5214,7 @@ class FraudDetectorClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVariable")
         )
         input_: capo_frauddetector.types.update_variable_request.UpdateVariableRequest = {

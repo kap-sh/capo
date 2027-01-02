@@ -23,7 +23,7 @@ class UpdateComputeNodeGroupSlurmConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: UpdateComputeNodeGroupSlurmConfigurationRequest,
 ) -> dict:
     out: dict = {}
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(
         import capo_pcs.types.slurm_custom_settings
 
         out["slurmCustomSettings"] = (
-            capo_pcs.types.slurm_custom_settings.serialize_aws_json_1_0(
+            capo_pcs.types.slurm_custom_settings._serialize_aws_json_1_0(
                 value["slurm_custom_settings"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(
         import capo_pcs.types.gres_custom_settings
 
         out["gresCustomSettings"] = (
-            capo_pcs.types.gres_custom_settings.serialize_aws_json_1_0(
+            capo_pcs.types.gres_custom_settings._serialize_aws_json_1_0(
                 value["gres_custom_settings"]
             )
         )

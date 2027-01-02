@@ -11,7 +11,7 @@ NodeAdditionResultList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> NodeAdditionResultList:
+def _deserialize_aws_json_1_1(data: list) -> NodeAdditionResultList:
     import capo_sagemaker.types.node_addition_result
 
     out: NodeAdditionResultList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> NodeAdditionResultList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.node_addition_result.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.node_addition_result._deserialize_aws_json_1_1(item)
         )
     return out

@@ -16,21 +16,21 @@ class SystemEndpointAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemEndpointAttributes) -> dict:
+def _serialize_json(value: SystemEndpointAttributes) -> dict:
     out: dict = {}
     if "address" in value:
         out["address"] = value["address"]
     return out
 
 
-def deserialize_json(data: dict) -> SystemEndpointAttributes:
+def _deserialize_json(data: dict) -> SystemEndpointAttributes:
     out: SystemEndpointAttributes = {}  # type: ignore[typeddict-item]
     if data.get("address") is not None:
         out["address"] = data["address"]
     return out
 
 
-def redact_sensitive(value: SystemEndpointAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: SystemEndpointAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         out["address"] = "*** Sensitive Data Redacted ***"

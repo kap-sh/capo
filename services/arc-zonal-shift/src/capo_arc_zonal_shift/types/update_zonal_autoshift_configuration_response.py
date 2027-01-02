@@ -21,7 +21,7 @@ class UpdateZonalAutoshiftConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateZonalAutoshiftConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateZonalAutoshiftConfigurationResponse:
     out: UpdateZonalAutoshiftConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceIdentifier") is not None:
         out["resource_identifier"] = data["resourceIdentifier"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> UpdateZonalAutoshiftConfigurationResponse:
         import capo_arc_zonal_shift.types.zonal_autoshift_status
 
         out["zonal_autoshift_status"] = (
-            capo_arc_zonal_shift.types.zonal_autoshift_status.deserialize_json(
+            capo_arc_zonal_shift.types.zonal_autoshift_status._deserialize_json(
                 data["zonalAutoshiftStatus"]
             )
         )

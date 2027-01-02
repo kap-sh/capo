@@ -11,7 +11,7 @@ IntegrationSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IntegrationSummaries:
+def _deserialize_aws_json_1_1(data: list) -> IntegrationSummaries:
     import capo_cloudwatch_logs.types.integration_summary
 
     out: IntegrationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> IntegrationSummaries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.integration_summary.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.integration_summary._deserialize_aws_json_1_1(
                 item
             )
         )

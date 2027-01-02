@@ -25,13 +25,13 @@ class DescribeS3AccessPointAttachmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeS3AccessPointAttachmentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeS3AccessPointAttachmentsRequest) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_fsx.types.s3_access_point_attachment_names
 
         out["Names"] = (
-            capo_fsx.types.s3_access_point_attachment_names.serialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachment_names._serialize_aws_json_1_1(
                 value["names"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeS3AccessPointAttachmentsRequest) -> di
         import capo_fsx.types.s3_access_point_attachments_filters
 
         out["Filters"] = (
-            capo_fsx.types.s3_access_point_attachments_filters.serialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachments_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

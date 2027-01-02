@@ -42,51 +42,51 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_kafka.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_kafka.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ClusterConnectivityException":
-            raise capo_kafka.errors.cluster_connectivity_exception.ClusterConnectivityException.from_json(
+            raise capo_kafka.errors.cluster_connectivity_exception.ClusterConnectivityException._from_json(
                 data, message, response=response
             )
         case "ControllerMovedException":
-            raise capo_kafka.errors.controller_moved_exception.ControllerMovedException.from_json(
+            raise capo_kafka.errors.controller_moved_exception.ControllerMovedException._from_json(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_kafka.errors.forbidden_exception.ForbiddenException.from_json(
+            raise capo_kafka.errors.forbidden_exception.ForbiddenException._from_json(
                 data, message, response=response
             )
         case "GroupSubscribedToTopicException":
-            raise capo_kafka.errors.group_subscribed_to_topic_exception.GroupSubscribedToTopicException.from_json(
+            raise capo_kafka.errors.group_subscribed_to_topic_exception.GroupSubscribedToTopicException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_kafka.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_kafka.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "KafkaRequestException":
-            raise capo_kafka.errors.kafka_request_exception.KafkaRequestException.from_json(
+            raise capo_kafka.errors.kafka_request_exception.KafkaRequestException._from_json(
                 data, message, response=response
             )
         case "KafkaTimeoutException":
-            raise capo_kafka.errors.kafka_timeout_exception.KafkaTimeoutException.from_json(
+            raise capo_kafka.errors.kafka_timeout_exception.KafkaTimeoutException._from_json(
                 data, message, response=response
             )
         case "NotControllerException":
-            raise capo_kafka.errors.not_controller_exception.NotControllerException.from_json(
+            raise capo_kafka.errors.not_controller_exception.NotControllerException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_kafka.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_kafka.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ReassignmentInProgressException":
-            raise capo_kafka.errors.reassignment_in_progress_exception.ReassignmentInProgressException.from_json(
+            raise capo_kafka.errors.reassignment_in_progress_exception.ReassignmentInProgressException._from_json(
                 data, message, response=response
             )
         case "UnknownTopicOrPartitionException":
-            raise capo_kafka.errors.unknown_topic_or_partition_exception.UnknownTopicOrPartitionException.from_json(
+            raise capo_kafka.errors.unknown_topic_or_partition_exception.UnknownTopicOrPartitionException._from_json(
                 data, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.delete_topic_response.DeleteTopicResponse:
     out: capo_kafka.types.delete_topic_response.DeleteTopicResponse = (
-        capo_kafka.types.delete_topic_response.deserialize_json(
+        capo_kafka.types.delete_topic_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -108,7 +108,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_kafka.types.delete_topic_response.DeleteTopicResponse:
     out: capo_kafka.types.delete_topic_response.DeleteTopicResponse = (
-        capo_kafka.types.delete_topic_response.deserialize_json(
+        capo_kafka.types.delete_topic_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

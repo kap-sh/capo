@@ -112,7 +112,7 @@ class NotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_notify_code_configuration_input
 
-            return capo_endusermessaging.types.create_notify_code_configuration_input.redact_sensitive(
+            return capo_endusermessaging.types.create_notify_code_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -121,11 +121,11 @@ class NotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_notify_code_configuration_output
 
-            return capo_endusermessaging.types.create_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.create_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotifyCodeConfiguration",
@@ -200,11 +200,11 @@ class NotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_notify_code_configuration_output
 
-            return capo_endusermessaging.types.get_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.get_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNotifyCodeConfiguration", redact_output=_redact_output
@@ -281,7 +281,7 @@ class NotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_notify_code_configuration_input
 
-            return capo_endusermessaging.types.update_notify_code_configuration_input.redact_sensitive(
+            return capo_endusermessaging.types.update_notify_code_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -290,11 +290,11 @@ class NotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_notify_code_configuration_output
 
-            return capo_endusermessaging.types.update_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.update_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNotifyCodeConfiguration",
@@ -362,7 +362,7 @@ class NotifyCodeConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotifyCodeConfiguration")
         )
         input_: capo_endusermessaging.types.delete_notify_code_configuration_input.DeleteNotifyCodeConfigurationInput = {
@@ -424,11 +424,11 @@ class NotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_notify_code_configurations_output
 
-            return capo_endusermessaging.types.list_notify_code_configurations_output.redact_sensitive(
+            return capo_endusermessaging.types.list_notify_code_configurations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNotifyCodeConfigurations", redact_output=_redact_output
@@ -515,7 +515,7 @@ class AsyncNotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_notify_code_configuration_input
 
-            return capo_endusermessaging.types.create_notify_code_configuration_input.redact_sensitive(
+            return capo_endusermessaging.types.create_notify_code_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -524,11 +524,11 @@ class AsyncNotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.create_notify_code_configuration_output
 
-            return capo_endusermessaging.types.create_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.create_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateNotifyCodeConfiguration",
@@ -604,11 +604,11 @@ class AsyncNotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.get_notify_code_configuration_output
 
-            return capo_endusermessaging.types.get_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.get_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetNotifyCodeConfiguration", redact_output=_redact_output
@@ -686,7 +686,7 @@ class AsyncNotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_notify_code_configuration_input
 
-            return capo_endusermessaging.types.update_notify_code_configuration_input.redact_sensitive(
+            return capo_endusermessaging.types.update_notify_code_configuration_input._redact_sensitive(
                 input_
             )
 
@@ -695,11 +695,11 @@ class AsyncNotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.update_notify_code_configuration_output
 
-            return capo_endusermessaging.types.update_notify_code_configuration_output.redact_sensitive(
+            return capo_endusermessaging.types.update_notify_code_configuration_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateNotifyCodeConfiguration",
@@ -768,7 +768,7 @@ class AsyncNotifyCodeConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteNotifyCodeConfiguration")
         )
         input_: capo_endusermessaging.types.delete_notify_code_configuration_input.DeleteNotifyCodeConfigurationInput = {
@@ -831,11 +831,11 @@ class AsyncNotifyCodeConfigurationResource:
         ) -> dict[str, Any]:
             import capo_endusermessaging.types.list_notify_code_configurations_output
 
-            return capo_endusermessaging.types.list_notify_code_configurations_output.redact_sensitive(
+            return capo_endusermessaging.types.list_notify_code_configurations_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListNotifyCodeConfigurations", redact_output=_redact_output

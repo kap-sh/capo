@@ -27,7 +27,7 @@ class DescribeListenersInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeListenersInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -36,7 +36,7 @@ def serialize_query(
     if "listener_arns" in value:
         import capo_elastic_load_balancing_v2.types.listener_arns
 
-        capo_elastic_load_balancing_v2.types.listener_arns.serialize_query(
+        capo_elastic_load_balancing_v2.types.listener_arns._serialize_query(
             value["listener_arns"], pairs, f"{key_prefix}ListenerArns"
         )
     if "marker" in value:

@@ -18,21 +18,21 @@ class PermissionModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionModel) -> dict:
+def _serialize_json(value: PermissionModel) -> dict:
     out: dict = {}
     out["invokerRoleName"] = value["invoker_role_name"]
     if "cross_account_roles" in value:
         import capo_resiliencehubv2.types.cross_account_role_list
 
         out["crossAccountRoles"] = (
-            capo_resiliencehubv2.types.cross_account_role_list.serialize_json(
+            capo_resiliencehubv2.types.cross_account_role_list._serialize_json(
                 value["cross_account_roles"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PermissionModel:
+def _deserialize_json(data: dict) -> PermissionModel:
     out: PermissionModel = {}  # type: ignore[typeddict-item]
     if data.get("invokerRoleName") is not None:
         out["invoker_role_name"] = data["invokerRoleName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PermissionModel:
         import capo_resiliencehubv2.types.cross_account_role_list
 
         out["cross_account_roles"] = (
-            capo_resiliencehubv2.types.cross_account_role_list.deserialize_json(
+            capo_resiliencehubv2.types.cross_account_role_list._deserialize_json(
                 data["crossAccountRoles"]
             )
         )

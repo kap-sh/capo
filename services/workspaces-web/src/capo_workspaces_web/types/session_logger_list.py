@@ -11,7 +11,7 @@ SessionLoggerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SessionLoggerList:
+def _deserialize_json(data: list) -> SessionLoggerList:
     import capo_workspaces_web.types.session_logger_summary
 
     out: SessionLoggerList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> SessionLoggerList:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.session_logger_summary.deserialize_json(item)
+            capo_workspaces_web.types.session_logger_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SessionLoggerList) -> list[Any]:
+def _redact_sensitive(value: SessionLoggerList) -> list[Any]:
     import capo_workspaces_web.types.session_logger_summary
 
     return [
-        capo_workspaces_web.types.session_logger_summary.redact_sensitive(item)
+        capo_workspaces_web.types.session_logger_summary._redact_sensitive(item)
         for item in value
     ]

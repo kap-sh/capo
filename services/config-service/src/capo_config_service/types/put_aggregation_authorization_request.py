@@ -20,14 +20,14 @@ class PutAggregationAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutAggregationAuthorizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutAggregationAuthorizationRequest) -> dict:
     out: dict = {}
     out["AuthorizedAccountId"] = value["authorized_account_id"]
     out["AuthorizedAwsRegion"] = value["authorized_aws_region"]
     if "tags" in value:
         import capo_config_service.types.tags_list
 
-        out["Tags"] = capo_config_service.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_config_service.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

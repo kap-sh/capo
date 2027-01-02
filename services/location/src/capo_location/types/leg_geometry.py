@@ -14,23 +14,23 @@ class LegGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LegGeometry:
+def _deserialize_json(data: dict) -> LegGeometry:
     out: LegGeometry = {}  # type: ignore[typeddict-item]
     if data.get("LineString") is not None:
         import capo_location.types.line_string
 
-        out["line_string"] = capo_location.types.line_string.deserialize_json(
+        out["line_string"] = capo_location.types.line_string._deserialize_json(
             data["LineString"]
         )
     return out
 
 
-def redact_sensitive(value: LegGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: LegGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "line_string" in value:
         import capo_location.types.line_string
 
-        out["line_string"] = capo_location.types.line_string.redact_sensitive(
+        out["line_string"] = capo_location.types.line_string._redact_sensitive(
             value["line_string"]
         )
     return out

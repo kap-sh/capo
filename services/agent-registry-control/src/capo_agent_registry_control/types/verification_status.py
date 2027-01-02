@@ -13,5 +13,5 @@ VerificationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VerificationStatus:
+def _deserialize_json(data: str) -> VerificationStatus:
     return cast(VerificationStatus, data)

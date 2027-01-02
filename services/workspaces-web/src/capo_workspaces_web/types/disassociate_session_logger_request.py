@@ -14,6 +14,6 @@ class DisassociateSessionLoggerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateSessionLoggerRequest) -> dict:
+def _serialize_json(value: DisassociateSessionLoggerRequest) -> dict:
     out: dict = {}
     return out

@@ -23,31 +23,31 @@ class State(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: State) -> dict:
+def _serialize_json(value: State) -> dict:
     out: dict = {}
     out["stateName"] = value["state_name"]
     if "on_input" in value:
         import capo_iot_events.types.on_input_lifecycle
 
-        out["onInput"] = capo_iot_events.types.on_input_lifecycle.serialize_json(
+        out["onInput"] = capo_iot_events.types.on_input_lifecycle._serialize_json(
             value["on_input"]
         )
     if "on_enter" in value:
         import capo_iot_events.types.on_enter_lifecycle
 
-        out["onEnter"] = capo_iot_events.types.on_enter_lifecycle.serialize_json(
+        out["onEnter"] = capo_iot_events.types.on_enter_lifecycle._serialize_json(
             value["on_enter"]
         )
     if "on_exit" in value:
         import capo_iot_events.types.on_exit_lifecycle
 
-        out["onExit"] = capo_iot_events.types.on_exit_lifecycle.serialize_json(
+        out["onExit"] = capo_iot_events.types.on_exit_lifecycle._serialize_json(
             value["on_exit"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> State:
+def _deserialize_json(data: dict) -> State:
     out: State = {}  # type: ignore[typeddict-item]
     if data.get("stateName") is not None:
         out["state_name"] = data["stateName"]
@@ -56,19 +56,19 @@ def deserialize_json(data: dict) -> State:
     if data.get("onInput") is not None:
         import capo_iot_events.types.on_input_lifecycle
 
-        out["on_input"] = capo_iot_events.types.on_input_lifecycle.deserialize_json(
+        out["on_input"] = capo_iot_events.types.on_input_lifecycle._deserialize_json(
             data["onInput"]
         )
     if data.get("onEnter") is not None:
         import capo_iot_events.types.on_enter_lifecycle
 
-        out["on_enter"] = capo_iot_events.types.on_enter_lifecycle.deserialize_json(
+        out["on_enter"] = capo_iot_events.types.on_enter_lifecycle._deserialize_json(
             data["onEnter"]
         )
     if data.get("onExit") is not None:
         import capo_iot_events.types.on_exit_lifecycle
 
-        out["on_exit"] = capo_iot_events.types.on_exit_lifecycle.deserialize_json(
+        out["on_exit"] = capo_iot_events.types.on_exit_lifecycle._deserialize_json(
             data["onExit"]
         )
     return out

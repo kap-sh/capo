@@ -10,9 +10,9 @@ AnomalyFeedbackType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnomalyFeedbackType) -> str:
+def _serialize_aws_json_1_1(value: AnomalyFeedbackType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AnomalyFeedbackType:
+def _deserialize_aws_json_1_1(data: str) -> AnomalyFeedbackType:
     return cast(AnomalyFeedbackType, data)

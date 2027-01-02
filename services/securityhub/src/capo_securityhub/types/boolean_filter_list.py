@@ -11,21 +11,21 @@ BooleanFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BooleanFilterList) -> list:
+def _serialize_json(value: BooleanFilterList) -> list:
     import capo_securityhub.types.boolean_filter
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.boolean_filter.serialize_json(item))
+        out.append(capo_securityhub.types.boolean_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> BooleanFilterList:
+def _deserialize_json(data: list) -> BooleanFilterList:
     import capo_securityhub.types.boolean_filter
 
     out: BooleanFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.boolean_filter.deserialize_json(item))
+        out.append(capo_securityhub.types.boolean_filter._deserialize_json(item))
     return out

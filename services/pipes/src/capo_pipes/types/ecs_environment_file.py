@@ -17,14 +17,14 @@ class EcsEnvironmentFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsEnvironmentFile) -> dict:
+def _serialize_json(value: EcsEnvironmentFile) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> EcsEnvironmentFile:
+def _deserialize_json(data: dict) -> EcsEnvironmentFile:
     out: EcsEnvironmentFile = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

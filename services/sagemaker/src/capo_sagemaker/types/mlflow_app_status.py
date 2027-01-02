@@ -16,9 +16,9 @@ MlflowAppStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MlflowAppStatus) -> str:
+def _serialize_aws_json_1_1(value: MlflowAppStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> MlflowAppStatus:
+def _deserialize_aws_json_1_1(data: str) -> MlflowAppStatus:
     return cast(MlflowAppStatus, data)

@@ -24,7 +24,7 @@ class MedicalScribePeriodontalChartEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalScribePeriodontalChartEvent:
+def _deserialize_json(data: dict) -> MedicalScribePeriodontalChartEvent:
     out: MedicalScribePeriodontalChartEvent = {}  # type: ignore[typeddict-item]
     if data.get("snapshotVersion") is not None:
         out["snapshot_version"] = data["snapshotVersion"]
@@ -33,8 +33,10 @@ def deserialize_json(data: dict) -> MedicalScribePeriodontalChartEvent:
     if data.get("teeth") is not None:
         import capo_connecthealth.types.periodontal_tooth_list
 
-        out["teeth"] = capo_connecthealth.types.periodontal_tooth_list.deserialize_json(
-            data["teeth"]
+        out["teeth"] = (
+            capo_connecthealth.types.periodontal_tooth_list._deserialize_json(
+                data["teeth"]
+            )
         )
     else:
         out["teeth"] = []
@@ -42,35 +44,37 @@ def deserialize_json(data: dict) -> MedicalScribePeriodontalChartEvent:
         import capo_connecthealth.types.periodontal_review_list
 
         out["review_items"] = (
-            capo_connecthealth.types.periodontal_review_list.deserialize_json(
+            capo_connecthealth.types.periodontal_review_list._deserialize_json(
                 data["reviewItems"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> MedicalScribePeriodontalChartEvent:
+def _deserialize_event_json(message: Message) -> MedicalScribePeriodontalChartEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: MedicalScribePeriodontalChartEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: MedicalScribePeriodontalChartEvent) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalScribePeriodontalChartEvent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "teeth" in value:
         import capo_connecthealth.types.periodontal_tooth_list
 
-        out["teeth"] = capo_connecthealth.types.periodontal_tooth_list.redact_sensitive(
-            value["teeth"]
+        out["teeth"] = (
+            capo_connecthealth.types.periodontal_tooth_list._redact_sensitive(
+                value["teeth"]
+            )
         )
     if "review_items" in value:
         import capo_connecthealth.types.periodontal_review_list
 
         out["review_items"] = (
-            capo_connecthealth.types.periodontal_review_list.redact_sensitive(
+            capo_connecthealth.types.periodontal_review_list._redact_sensitive(
                 value["review_items"]
             )
         )

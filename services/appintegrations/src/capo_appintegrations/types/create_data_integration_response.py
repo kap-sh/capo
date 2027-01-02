@@ -52,7 +52,7 @@ class CreateDataIntegrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDataIntegrationResponse:
+def _deserialize_json(data: dict) -> CreateDataIntegrationResponse:
     out: CreateDataIntegrationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -70,21 +70,21 @@ def deserialize_json(data: dict) -> CreateDataIntegrationResponse:
         import capo_appintegrations.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_appintegrations.types.schedule_configuration.deserialize_json(
+            capo_appintegrations.types.schedule_configuration._deserialize_json(
                 data["ScheduleConfiguration"]
             )
         )
     if data.get("Tags") is not None:
         import capo_appintegrations.types.tag_map
 
-        out["tags"] = capo_appintegrations.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_appintegrations.types.tag_map._deserialize_json(data["Tags"])
     if data.get("ClientToken") is not None:
         out["client_token"] = data["ClientToken"]
     if data.get("FileConfiguration") is not None:
         import capo_appintegrations.types.file_configuration
 
         out["file_configuration"] = (
-            capo_appintegrations.types.file_configuration.deserialize_json(
+            capo_appintegrations.types.file_configuration._deserialize_json(
                 data["FileConfiguration"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> CreateDataIntegrationResponse:
         import capo_appintegrations.types.object_configuration
 
         out["object_configuration"] = (
-            capo_appintegrations.types.object_configuration.deserialize_json(
+            capo_appintegrations.types.object_configuration._deserialize_json(
                 data["ObjectConfiguration"]
             )
         )

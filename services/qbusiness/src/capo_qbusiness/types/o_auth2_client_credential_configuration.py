@@ -22,7 +22,7 @@ class OAuth2ClientCredentialConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2ClientCredentialConfiguration) -> dict:
+def _serialize_json(value: OAuth2ClientCredentialConfiguration) -> dict:
     out: dict = {}
     out["secretArn"] = value["secret_arn"]
     out["roleArn"] = value["role_arn"]
@@ -33,7 +33,7 @@ def serialize_json(value: OAuth2ClientCredentialConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OAuth2ClientCredentialConfiguration:
+def _deserialize_json(data: dict) -> OAuth2ClientCredentialConfiguration:
     out: OAuth2ClientCredentialConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("secretArn") is not None:
         out["secret_arn"] = data["secretArn"]

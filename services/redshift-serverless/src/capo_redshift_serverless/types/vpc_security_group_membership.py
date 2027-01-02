@@ -18,7 +18,7 @@ class VpcSecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VpcSecurityGroupMembership:
+def _deserialize_aws_json_1_1(data: dict) -> VpcSecurityGroupMembership:
     out: VpcSecurityGroupMembership = {}  # type: ignore[typeddict-item]
     if data.get("vpcSecurityGroupId") is not None:
         out["vpc_security_group_id"] = data["vpcSecurityGroupId"]

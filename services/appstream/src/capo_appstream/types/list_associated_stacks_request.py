@@ -16,7 +16,7 @@ class ListAssociatedStacksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssociatedStacksRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssociatedStacksRequest) -> dict:
     out: dict = {}
     if "fleet_name" in value:
         out["FleetName"] = value["fleet_name"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: ListAssociatedStacksRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAssociatedStacksRequest) -> dict:
+def _serialize_cbor(value: ListAssociatedStacksRequest) -> dict:
     out: dict = {}
     if "fleet_name" in value:
         out["FleetName"] = value["fleet_name"]

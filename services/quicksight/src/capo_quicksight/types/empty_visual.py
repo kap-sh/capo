@@ -29,7 +29,7 @@ class EmptyVisual(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmptyVisual) -> dict:
+def _serialize_json(value: EmptyVisual) -> dict:
     out: dict = {}
     out["VisualId"] = value["visual_id"]
     out["DataSetIdentifier"] = value.get("data_set_identifier", "")
@@ -38,13 +38,15 @@ def serialize_json(value: EmptyVisual) -> dict:
     if "actions" in value:
         import capo_quicksight.types.visual_custom_action_list
 
-        out["Actions"] = capo_quicksight.types.visual_custom_action_list.serialize_json(
-            value["actions"]
+        out["Actions"] = (
+            capo_quicksight.types.visual_custom_action_list._serialize_json(
+                value["actions"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EmptyVisual:
+def _deserialize_json(data: dict) -> EmptyVisual:
     out: EmptyVisual = {}  # type: ignore[typeddict-item]
     if data.get("VisualId") is not None:
         out["visual_id"] = data["VisualId"]
@@ -60,20 +62,20 @@ def deserialize_json(data: dict) -> EmptyVisual:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.deserialize_json(
+            capo_quicksight.types.visual_custom_action_list._deserialize_json(
                 data["Actions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EmptyVisual) -> dict[str, Any]:
+def _redact_sensitive(value: EmptyVisual) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_quicksight.types.visual_custom_action_list
 
         out["actions"] = (
-            capo_quicksight.types.visual_custom_action_list.redact_sensitive(
+            capo_quicksight.types.visual_custom_action_list._redact_sensitive(
                 value["actions"]
             )
         )

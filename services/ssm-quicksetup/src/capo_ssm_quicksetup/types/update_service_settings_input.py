@@ -16,7 +16,7 @@ class UpdateServiceSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceSettingsInput) -> dict:
+def _serialize_json(value: UpdateServiceSettingsInput) -> dict:
     out: dict = {}
     if "explorer_enabling_role_arn" in value:
         out["ExplorerEnablingRoleArn"] = value["explorer_enabling_role_arn"]

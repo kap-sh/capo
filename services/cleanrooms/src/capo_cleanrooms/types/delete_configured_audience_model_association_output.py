@@ -8,6 +8,6 @@ class DeleteConfiguredAudienceModelAssociationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteConfiguredAudienceModelAssociationOutput:
+def _deserialize_json(data: dict) -> DeleteConfiguredAudienceModelAssociationOutput:
     out: DeleteConfiguredAudienceModelAssociationOutput = {}  # type: ignore[typeddict-item]
     return out

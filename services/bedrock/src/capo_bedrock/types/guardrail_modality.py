@@ -9,9 +9,9 @@ GuardrailModality: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailModality) -> str:
+def _serialize_json(value: GuardrailModality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GuardrailModality:
+def _deserialize_json(data: str) -> GuardrailModality:
     return cast(GuardrailModality, data)

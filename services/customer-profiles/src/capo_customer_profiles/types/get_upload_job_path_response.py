@@ -20,7 +20,7 @@ class GetUploadJobPathResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUploadJobPathResponse:
+def _deserialize_json(data: dict) -> GetUploadJobPathResponse:
     out: GetUploadJobPathResponse = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetUploadJobPathResponse:
     if data.get("ValidUntil") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["valid_until"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["valid_until"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["ValidUntil"]
         )
     return out

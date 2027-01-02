@@ -23,44 +23,44 @@ class DetailedObservabilityConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetailedObservabilityConfig) -> dict:
+def _serialize_aws_json_1_1(value: DetailedObservabilityConfig) -> dict:
     out: dict = {}
     if "dcgm_metrics" in value:
         import capo_sagemaker.types.dcgm_metrics
 
-        out["DcgmMetrics"] = capo_sagemaker.types.dcgm_metrics.serialize_aws_json_1_1(
+        out["DcgmMetrics"] = capo_sagemaker.types.dcgm_metrics._serialize_aws_json_1_1(
             value["dcgm_metrics"]
         )
     if "host_metrics" in value:
         import capo_sagemaker.types.host_metrics
 
-        out["HostMetrics"] = capo_sagemaker.types.host_metrics.serialize_aws_json_1_1(
+        out["HostMetrics"] = capo_sagemaker.types.host_metrics._serialize_aws_json_1_1(
             value["host_metrics"]
         )
     if "nccl_metrics" in value:
         import capo_sagemaker.types.nccl_metrics
 
-        out["NcclMetrics"] = capo_sagemaker.types.nccl_metrics.serialize_aws_json_1_1(
+        out["NcclMetrics"] = capo_sagemaker.types.nccl_metrics._serialize_aws_json_1_1(
             value["nccl_metrics"]
         )
     if "network_metrics" in value:
         import capo_sagemaker.types.network_metrics
 
         out["NetworkMetrics"] = (
-            capo_sagemaker.types.network_metrics.serialize_aws_json_1_1(
+            capo_sagemaker.types.network_metrics._serialize_aws_json_1_1(
                 value["network_metrics"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DetailedObservabilityConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DetailedObservabilityConfig:
     out: DetailedObservabilityConfig = {}  # type: ignore[typeddict-item]
     if data.get("DcgmMetrics") is not None:
         import capo_sagemaker.types.dcgm_metrics
 
         out["dcgm_metrics"] = (
-            capo_sagemaker.types.dcgm_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.dcgm_metrics._deserialize_aws_json_1_1(
                 data["DcgmMetrics"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetailedObservabilityConfig:
         import capo_sagemaker.types.host_metrics
 
         out["host_metrics"] = (
-            capo_sagemaker.types.host_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.host_metrics._deserialize_aws_json_1_1(
                 data["HostMetrics"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetailedObservabilityConfig:
         import capo_sagemaker.types.nccl_metrics
 
         out["nccl_metrics"] = (
-            capo_sagemaker.types.nccl_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.nccl_metrics._deserialize_aws_json_1_1(
                 data["NcclMetrics"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetailedObservabilityConfig:
         import capo_sagemaker.types.network_metrics
 
         out["network_metrics"] = (
-            capo_sagemaker.types.network_metrics.deserialize_aws_json_1_1(
+            capo_sagemaker.types.network_metrics._deserialize_aws_json_1_1(
                 data["NetworkMetrics"]
             )
         )

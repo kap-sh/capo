@@ -37,13 +37,13 @@ class InstanceTypeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceTypeDetails:
+def _deserialize_json(data: dict) -> InstanceTypeDetails:
     out: InstanceTypeDetails = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         import capo_opensearch.types.open_search_partition_instance_type
 
         out["instance_type"] = (
-            capo_opensearch.types.open_search_partition_instance_type.deserialize_json(
+            capo_opensearch.types.open_search_partition_instance_type._deserialize_json(
                 data["InstanceType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> InstanceTypeDetails:
         import capo_opensearch.types.instance_role_list
 
         out["instance_role"] = (
-            capo_opensearch.types.instance_role_list.deserialize_json(
+            capo_opensearch.types.instance_role_list._deserialize_json(
                 data["InstanceRole"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> InstanceTypeDetails:
         import capo_opensearch.types.availability_zone_list
 
         out["availability_zones"] = (
-            capo_opensearch.types.availability_zone_list.deserialize_json(
+            capo_opensearch.types.availability_zone_list._deserialize_json(
                 data["AvailabilityZones"]
             )
         )

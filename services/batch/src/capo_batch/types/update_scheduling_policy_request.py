@@ -22,20 +22,20 @@ class UpdateSchedulingPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSchedulingPolicyRequest) -> dict:
+def _serialize_json(value: UpdateSchedulingPolicyRequest) -> dict:
     out: dict = {}
     if "arn" in value:
         out["arn"] = value["arn"]
     if "quota_share_policy" in value:
         import capo_batch.types.quota_share_policy
 
-        out["quotaSharePolicy"] = capo_batch.types.quota_share_policy.serialize_json(
+        out["quotaSharePolicy"] = capo_batch.types.quota_share_policy._serialize_json(
             value["quota_share_policy"]
         )
     if "fairshare_policy" in value:
         import capo_batch.types.fairshare_policy
 
-        out["fairsharePolicy"] = capo_batch.types.fairshare_policy.serialize_json(
+        out["fairsharePolicy"] = capo_batch.types.fairshare_policy._serialize_json(
             value["fairshare_policy"]
         )
     return out

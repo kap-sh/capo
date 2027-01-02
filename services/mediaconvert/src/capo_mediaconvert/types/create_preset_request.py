@@ -24,7 +24,7 @@ class CreatePresetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePresetRequest) -> dict:
+def _serialize_json(value: CreatePresetRequest) -> dict:
     out: dict = {}
     if "category" in value:
         out["category"] = value["category"]
@@ -35,13 +35,13 @@ def serialize_json(value: CreatePresetRequest) -> dict:
     if "settings" in value:
         import capo_mediaconvert.types.preset_settings
 
-        out["settings"] = capo_mediaconvert.types.preset_settings.serialize_json(
+        out["settings"] = capo_mediaconvert.types.preset_settings._serialize_json(
             value["settings"]
         )
     if "tags" in value:
         import capo_mediaconvert.types.__map_of__string
 
-        out["tags"] = capo_mediaconvert.types.__map_of__string.serialize_json(
+        out["tags"] = capo_mediaconvert.types.__map_of__string._serialize_json(
             value["tags"]
         )
     return out

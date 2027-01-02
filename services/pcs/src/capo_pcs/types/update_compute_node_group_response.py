@@ -15,13 +15,13 @@ class UpdateComputeNodeGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateComputeNodeGroupResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateComputeNodeGroupResponse:
     out: UpdateComputeNodeGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("computeNodeGroup") is not None:
         import capo_pcs.types.compute_node_group
 
         out["compute_node_group"] = (
-            capo_pcs.types.compute_node_group.deserialize_aws_json_1_0(
+            capo_pcs.types.compute_node_group._deserialize_aws_json_1_0(
                 data["computeNodeGroup"]
             )
         )

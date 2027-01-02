@@ -11,19 +11,19 @@ Collaborators: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Collaborators) -> list:
+def _serialize_json(value: Collaborators) -> list:
     import capo_bedrock_agent_runtime.types.collaborator
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent_runtime.types.collaborator.serialize_json(item))
+        out.append(capo_bedrock_agent_runtime.types.collaborator._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: Collaborators) -> list[Any]:
+def _redact_sensitive(value: Collaborators) -> list[Any]:
     import capo_bedrock_agent_runtime.types.collaborator
 
     return [
-        capo_bedrock_agent_runtime.types.collaborator.redact_sensitive(item)
+        capo_bedrock_agent_runtime.types.collaborator._redact_sensitive(item)
         for item in value
     ]

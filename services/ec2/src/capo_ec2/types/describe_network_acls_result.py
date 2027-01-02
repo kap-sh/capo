@@ -19,13 +19,13 @@ class DescribeNetworkAclsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeNetworkAclsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeNetworkAclsResult:
     out: DescribeNetworkAclsResult = {}  # type: ignore[typeddict-item]
     child_network_acls = el.find("networkAclSet")
     if child_network_acls is not None:
         import capo_ec2.types.network_acl_list
 
-        out["network_acls"] = capo_ec2.types.network_acl_list.deserialize_ec2_query(
+        out["network_acls"] = capo_ec2.types.network_acl_list._deserialize_ec2_query(
             child_network_acls
         )
     child_next_token = el.find("nextToken")

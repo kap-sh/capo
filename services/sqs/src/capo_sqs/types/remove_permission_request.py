@@ -16,7 +16,7 @@ class RemovePermissionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RemovePermissionRequest) -> dict:
+def _serialize_aws_json_1_0(value: RemovePermissionRequest) -> dict:
     out: dict = {}
     out["QueueUrl"] = value["queue_url"]
     out["Label"] = value["label"]

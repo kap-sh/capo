@@ -40,7 +40,7 @@ class RecommendationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationSummary:
+def _deserialize_json(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("FilePath") is not None:
         out["file_path"] = data["FilePath"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_codeguru_reviewer.types.recommendation_category
 
         out["recommendation_category"] = (
-            capo_codeguru_reviewer.types.recommendation_category.deserialize_json(
+            capo_codeguru_reviewer.types.recommendation_category._deserialize_json(
                 data["RecommendationCategory"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_codeguru_reviewer.types.rule_metadata
 
         out["rule_metadata"] = (
-            capo_codeguru_reviewer.types.rule_metadata.deserialize_json(
+            capo_codeguru_reviewer.types.rule_metadata._deserialize_json(
                 data["RuleMetadata"]
             )
         )
     if data.get("Severity") is not None:
         import capo_codeguru_reviewer.types.severity
 
-        out["severity"] = capo_codeguru_reviewer.types.severity.deserialize_json(
+        out["severity"] = capo_codeguru_reviewer.types.severity._deserialize_json(
             data["Severity"]
         )
     return out

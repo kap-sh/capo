@@ -26,13 +26,13 @@ class DeploymentPolicies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentPolicies) -> dict:
+def _serialize_json(value: DeploymentPolicies) -> dict:
     out: dict = {}
     if "failure_handling_policy" in value:
         import capo_greengrassv2.types.deployment_failure_handling_policy
 
         out["failureHandlingPolicy"] = (
-            capo_greengrassv2.types.deployment_failure_handling_policy.serialize_json(
+            capo_greengrassv2.types.deployment_failure_handling_policy._serialize_json(
                 value["failure_handling_policy"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: DeploymentPolicies) -> dict:
         import capo_greengrassv2.types.deployment_component_update_policy
 
         out["componentUpdatePolicy"] = (
-            capo_greengrassv2.types.deployment_component_update_policy.serialize_json(
+            capo_greengrassv2.types.deployment_component_update_policy._serialize_json(
                 value["component_update_policy"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: DeploymentPolicies) -> dict:
         import capo_greengrassv2.types.deployment_configuration_validation_policy
 
         out["configurationValidationPolicy"] = (
-            capo_greengrassv2.types.deployment_configuration_validation_policy.serialize_json(
+            capo_greengrassv2.types.deployment_configuration_validation_policy._serialize_json(
                 value["configuration_validation_policy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentPolicies:
+def _deserialize_json(data: dict) -> DeploymentPolicies:
     out: DeploymentPolicies = {}  # type: ignore[typeddict-item]
     if data.get("failureHandlingPolicy") is not None:
         import capo_greengrassv2.types.deployment_failure_handling_policy
 
         out["failure_handling_policy"] = (
-            capo_greengrassv2.types.deployment_failure_handling_policy.deserialize_json(
+            capo_greengrassv2.types.deployment_failure_handling_policy._deserialize_json(
                 data["failureHandlingPolicy"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> DeploymentPolicies:
         import capo_greengrassv2.types.deployment_component_update_policy
 
         out["component_update_policy"] = (
-            capo_greengrassv2.types.deployment_component_update_policy.deserialize_json(
+            capo_greengrassv2.types.deployment_component_update_policy._deserialize_json(
                 data["componentUpdatePolicy"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DeploymentPolicies:
         import capo_greengrassv2.types.deployment_configuration_validation_policy
 
         out["configuration_validation_policy"] = (
-            capo_greengrassv2.types.deployment_configuration_validation_policy.deserialize_json(
+            capo_greengrassv2.types.deployment_configuration_validation_policy._deserialize_json(
                 data["configurationValidationPolicy"]
             )
         )

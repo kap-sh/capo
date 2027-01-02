@@ -19,13 +19,13 @@ class ListDeployActionExecutionTargetsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDeployActionExecutionTargetsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListDeployActionExecutionTargetsOutput:
     out: ListDeployActionExecutionTargetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("targets") is not None:
         import capo_codepipeline.types.deploy_action_execution_target_list
 
         out["targets"] = (
-            capo_codepipeline.types.deploy_action_execution_target_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.deploy_action_execution_target_list._deserialize_aws_json_1_1(
                 data["targets"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListDeployActionExecutionTargetsOutp
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDeployActionExecutionTargetsOutput:
+def _deserialize_cbor(data: dict) -> ListDeployActionExecutionTargetsOutput:
     out: ListDeployActionExecutionTargetsOutput = {}  # type: ignore[typeddict-item]
     if data.get("targets") is not None:
         import capo_codepipeline.types.deploy_action_execution_target_list
 
         out["targets"] = (
-            capo_codepipeline.types.deploy_action_execution_target_list.deserialize_cbor(
+            capo_codepipeline.types.deploy_action_execution_target_list._deserialize_cbor(
                 data["targets"]
             )
         )

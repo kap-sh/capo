@@ -14,13 +14,13 @@ class AcknowledgeFlow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcknowledgeFlow) -> dict:
+def _serialize_json(value: AcknowledgeFlow) -> dict:
     out: dict = {}
     out["enabled"] = value["enabled"]
     return out
 
 
-def deserialize_json(data: dict) -> AcknowledgeFlow:
+def _deserialize_json(data: dict) -> AcknowledgeFlow:
     out: AcknowledgeFlow = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

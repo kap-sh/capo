@@ -11,7 +11,7 @@ class WorkloadEstimateUsageQuantity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageQuantity:
+def _deserialize_aws_json_1_0(data: dict) -> WorkloadEstimateUsageQuantity:
     out: WorkloadEstimateUsageQuantity = {}  # type: ignore[typeddict-item]
     if data.get("unit") is not None:
         out["unit"] = data["unit"]

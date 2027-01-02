@@ -17,12 +17,12 @@ class ListRulesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRulesResponse:
+def _deserialize_json(data: dict) -> ListRulesResponse:
     out: ListRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_vpc_lattice.types.rule_summary_list
 
-        out["items"] = capo_vpc_lattice.types.rule_summary_list.deserialize_json(
+        out["items"] = capo_vpc_lattice.types.rule_summary_list._deserialize_json(
             data["items"]
         )
     else:

@@ -60,7 +60,7 @@ RuleCondition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleCondition) -> dict:
+def _serialize_aws_json_1_0(value: RuleCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression.serialize_aws_json_1_0(
+            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression._serialize_aws_json_1_0(
                 value["BooleanExpression"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_aws_json_1_0(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.rule_string_expression.serialize_aws_json_1_0(
+            "StringExpression": capo_mailmanager.types.rule_string_expression._serialize_aws_json_1_0(
                 value["StringExpression"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_number_expression
 
         return {
-            "NumberExpression": capo_mailmanager.types.rule_number_expression.serialize_aws_json_1_0(
+            "NumberExpression": capo_mailmanager.types.rule_number_expression._serialize_aws_json_1_0(
                 value["NumberExpression"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_ip_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.rule_ip_expression.serialize_aws_json_1_0(
+            "IpExpression": capo_mailmanager.types.rule_ip_expression._serialize_aws_json_1_0(
                 value["IpExpression"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_aws_json_1_0(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_verdict_expression
 
         return {
-            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression.serialize_aws_json_1_0(
+            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression._serialize_aws_json_1_0(
                 value["VerdictExpression"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_aws_json_1_0(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_dmarc_expression
 
         return {
-            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression.serialize_aws_json_1_0(
+            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression._serialize_aws_json_1_0(
                 value["DmarcExpression"]
             )
         }
@@ -117,12 +117,12 @@ def serialize_aws_json_1_0(value: RuleCondition) -> dict:
         raise SerializationError("RuleCondition: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleCondition:
+def _deserialize_aws_json_1_0(data: dict) -> RuleCondition:
     if data.get("BooleanExpression") is not None:
         import capo_mailmanager.types.rule_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression.deserialize_aws_json_1_0(
+            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression._deserialize_aws_json_1_0(
                 data["BooleanExpression"]
             )
         }
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.rule_string_expression.deserialize_aws_json_1_0(
+            "StringExpression": capo_mailmanager.types.rule_string_expression._deserialize_aws_json_1_0(
                 data["StringExpression"]
             )
         }
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_number_expression
 
         return {
-            "NumberExpression": capo_mailmanager.types.rule_number_expression.deserialize_aws_json_1_0(
+            "NumberExpression": capo_mailmanager.types.rule_number_expression._deserialize_aws_json_1_0(
                 data["NumberExpression"]
             )
         }
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_ip_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.rule_ip_expression.deserialize_aws_json_1_0(
+            "IpExpression": capo_mailmanager.types.rule_ip_expression._deserialize_aws_json_1_0(
                 data["IpExpression"]
             )
         }
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_verdict_expression
 
         return {
-            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression.deserialize_aws_json_1_0(
+            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression._deserialize_aws_json_1_0(
                 data["VerdictExpression"]
             )
         }
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_dmarc_expression
 
         return {
-            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression.deserialize_aws_json_1_0(
+            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression._deserialize_aws_json_1_0(
                 data["DmarcExpression"]
             )
         }
@@ -176,7 +176,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleCondition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleCondition) -> dict:
+def _serialize_cbor(value: RuleCondition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleCondition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -185,7 +185,7 @@ def serialize_cbor(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression.serialize_cbor(
+            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression._serialize_cbor(
                 value["BooleanExpression"]
             )
         }
@@ -193,7 +193,7 @@ def serialize_cbor(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.rule_string_expression.serialize_cbor(
+            "StringExpression": capo_mailmanager.types.rule_string_expression._serialize_cbor(
                 value["StringExpression"]
             )
         }
@@ -201,7 +201,7 @@ def serialize_cbor(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_number_expression
 
         return {
-            "NumberExpression": capo_mailmanager.types.rule_number_expression.serialize_cbor(
+            "NumberExpression": capo_mailmanager.types.rule_number_expression._serialize_cbor(
                 value["NumberExpression"]
             )
         }
@@ -209,7 +209,7 @@ def serialize_cbor(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_ip_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.rule_ip_expression.serialize_cbor(
+            "IpExpression": capo_mailmanager.types.rule_ip_expression._serialize_cbor(
                 value["IpExpression"]
             )
         }
@@ -217,7 +217,7 @@ def serialize_cbor(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_verdict_expression
 
         return {
-            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression.serialize_cbor(
+            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression._serialize_cbor(
                 value["VerdictExpression"]
             )
         }
@@ -225,7 +225,7 @@ def serialize_cbor(value: RuleCondition) -> dict:
         import capo_mailmanager.types.rule_dmarc_expression
 
         return {
-            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression.serialize_cbor(
+            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression._serialize_cbor(
                 value["DmarcExpression"]
             )
         }
@@ -233,12 +233,12 @@ def serialize_cbor(value: RuleCondition) -> dict:
         raise SerializationError("RuleCondition: no variant present")
 
 
-def deserialize_cbor(data: dict) -> RuleCondition:
+def _deserialize_cbor(data: dict) -> RuleCondition:
     if data.get("BooleanExpression") is not None:
         import capo_mailmanager.types.rule_boolean_expression
 
         return {
-            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression.deserialize_cbor(
+            "BooleanExpression": capo_mailmanager.types.rule_boolean_expression._deserialize_cbor(
                 data["BooleanExpression"]
             )
         }
@@ -246,7 +246,7 @@ def deserialize_cbor(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_string_expression
 
         return {
-            "StringExpression": capo_mailmanager.types.rule_string_expression.deserialize_cbor(
+            "StringExpression": capo_mailmanager.types.rule_string_expression._deserialize_cbor(
                 data["StringExpression"]
             )
         }
@@ -254,7 +254,7 @@ def deserialize_cbor(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_number_expression
 
         return {
-            "NumberExpression": capo_mailmanager.types.rule_number_expression.deserialize_cbor(
+            "NumberExpression": capo_mailmanager.types.rule_number_expression._deserialize_cbor(
                 data["NumberExpression"]
             )
         }
@@ -262,7 +262,7 @@ def deserialize_cbor(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_ip_expression
 
         return {
-            "IpExpression": capo_mailmanager.types.rule_ip_expression.deserialize_cbor(
+            "IpExpression": capo_mailmanager.types.rule_ip_expression._deserialize_cbor(
                 data["IpExpression"]
             )
         }
@@ -270,7 +270,7 @@ def deserialize_cbor(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_verdict_expression
 
         return {
-            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression.deserialize_cbor(
+            "VerdictExpression": capo_mailmanager.types.rule_verdict_expression._deserialize_cbor(
                 data["VerdictExpression"]
             )
         }
@@ -278,7 +278,7 @@ def deserialize_cbor(data: dict) -> RuleCondition:
         import capo_mailmanager.types.rule_dmarc_expression
 
         return {
-            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression.deserialize_cbor(
+            "DmarcExpression": capo_mailmanager.types.rule_dmarc_expression._deserialize_cbor(
                 data["DmarcExpression"]
             )
         }
@@ -291,13 +291,13 @@ def deserialize_cbor(data: dict) -> RuleCondition:
         raise DeserializationError("RuleCondition: no recognized variant key")
 
 
-def redact_sensitive(value: RuleCondition) -> dict[str, Any]:
+def _redact_sensitive(value: RuleCondition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "StringExpression" in value:
         import capo_mailmanager.types.rule_string_expression
 
         out["StringExpression"] = (
-            capo_mailmanager.types.rule_string_expression.redact_sensitive(
+            capo_mailmanager.types.rule_string_expression._redact_sensitive(
                 value["StringExpression"]
             )
         )

@@ -30,7 +30,7 @@ class DataIngestionJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DataIngestionJobSummary:
+def _deserialize_aws_json_1_0(data: dict) -> DataIngestionJobSummary:
     out: DataIngestionJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataIngestionJobSummary:
         import capo_lookoutequipment.types.ingestion_input_configuration
 
         out["ingestion_input_configuration"] = (
-            capo_lookoutequipment.types.ingestion_input_configuration.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.ingestion_input_configuration._deserialize_aws_json_1_0(
                 data["IngestionInputConfiguration"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_0(data: dict) -> DataIngestionJobSummary:
         import capo_lookoutequipment.types.ingestion_job_status
 
         out["status"] = (
-            capo_lookoutequipment.types.ingestion_job_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.ingestion_job_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

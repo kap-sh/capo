@@ -19,7 +19,9 @@ class AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails) -> dict:
+def _serialize_json(
+    value: AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails,
+) -> dict:
     out: dict = {}
     if "market_type" in value:
         out["MarketType"] = value["market_type"]
@@ -27,14 +29,14 @@ def serialize_json(value: AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails) 
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_spot_options_details
 
         out["SpotOptions"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_spot_options_details.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_spot_options_details._serialize_json(
                 value["spot_options"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails:
     out: AwsEc2LaunchTemplateDataInstanceMarketOptionsDetails = {}  # type: ignore[typeddict-item]
@@ -44,7 +46,7 @@ def deserialize_json(
         import capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_spot_options_details
 
         out["spot_options"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_spot_options_details.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_instance_market_options_spot_options_details._deserialize_json(
                 data["SpotOptions"]
             )
         )

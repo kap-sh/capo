@@ -22,7 +22,7 @@ class AlgorithmStatusItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AlgorithmStatusItem:
+def _deserialize_aws_json_1_1(data: dict) -> AlgorithmStatusItem:
     out: AlgorithmStatusItem = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmStatusItem:
         import capo_sagemaker.types.detailed_algorithm_status
 
         out["status"] = (
-            capo_sagemaker.types.detailed_algorithm_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.detailed_algorithm_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

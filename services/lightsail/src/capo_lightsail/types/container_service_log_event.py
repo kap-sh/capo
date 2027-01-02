@@ -17,12 +17,12 @@ class ContainerServiceLogEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceLogEvent:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceLogEvent:
     out: ContainerServiceLogEvent = {}  # type: ignore[typeddict-item]
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("message") is not None:

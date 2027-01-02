@@ -11,10 +11,10 @@ ListTaskContainerOverrides: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTaskContainerOverrides) -> list:
+def _serialize_json(value: ListTaskContainerOverrides) -> list:
     import capo_batch.types.task_container_overrides
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.task_container_overrides.serialize_json(item))
+        out.append(capo_batch.types.task_container_overrides._serialize_json(item))
     return out

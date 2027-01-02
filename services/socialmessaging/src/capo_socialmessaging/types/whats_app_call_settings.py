@@ -28,14 +28,14 @@ class WhatsAppCallSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppCallSettings) -> dict:
+def _serialize_json(value: WhatsAppCallSettings) -> dict:
     out: dict = {}
     out["callEnabled"] = value["call_enabled"]
     if "call_hours" in value:
         import capo_socialmessaging.types.whats_app_call_hours
 
         out["callHours"] = (
-            capo_socialmessaging.types.whats_app_call_hours.serialize_json(
+            capo_socialmessaging.types.whats_app_call_hours._serialize_json(
                 value["call_hours"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: WhatsAppCallSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WhatsAppCallSettings:
+def _deserialize_json(data: dict) -> WhatsAppCallSettings:
     out: WhatsAppCallSettings = {}  # type: ignore[typeddict-item]
     if data.get("callEnabled") is not None:
         out["call_enabled"] = data["callEnabled"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> WhatsAppCallSettings:
         import capo_socialmessaging.types.whats_app_call_hours
 
         out["call_hours"] = (
-            capo_socialmessaging.types.whats_app_call_hours.deserialize_json(
+            capo_socialmessaging.types.whats_app_call_hours._deserialize_json(
                 data["callHours"]
             )
         )

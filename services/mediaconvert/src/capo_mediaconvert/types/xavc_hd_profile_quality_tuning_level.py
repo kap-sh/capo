@@ -11,9 +11,9 @@ XavcHdProfileQualityTuningLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcHdProfileQualityTuningLevel) -> str:
+def _serialize_json(value: XavcHdProfileQualityTuningLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcHdProfileQualityTuningLevel:
+def _deserialize_json(data: str) -> XavcHdProfileQualityTuningLevel:
     return cast(XavcHdProfileQualityTuningLevel, data)

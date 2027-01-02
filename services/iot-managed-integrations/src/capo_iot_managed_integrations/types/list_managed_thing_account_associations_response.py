@@ -18,13 +18,13 @@ class ListManagedThingAccountAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedThingAccountAssociationsResponse:
+def _deserialize_json(data: dict) -> ListManagedThingAccountAssociationsResponse:
     out: ListManagedThingAccountAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_iot_managed_integrations.types.managed_thing_association_list
 
         out["items"] = (
-            capo_iot_managed_integrations.types.managed_thing_association_list.deserialize_json(
+            capo_iot_managed_integrations.types.managed_thing_association_list._deserialize_json(
                 data["Items"]
             )
         )

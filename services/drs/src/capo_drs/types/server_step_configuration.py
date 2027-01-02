@@ -14,22 +14,22 @@ class ServerStepConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerStepConfiguration) -> dict:
+def _serialize_json(value: ServerStepConfiguration) -> dict:
     out: dict = {}
     import capo_drs.types.recovery_plan_servers
 
-    out["servers"] = capo_drs.types.recovery_plan_servers.serialize_json(
+    out["servers"] = capo_drs.types.recovery_plan_servers._serialize_json(
         value["servers"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ServerStepConfiguration:
+def _deserialize_json(data: dict) -> ServerStepConfiguration:
     out: ServerStepConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("servers") is not None:
         import capo_drs.types.recovery_plan_servers
 
-        out["servers"] = capo_drs.types.recovery_plan_servers.deserialize_json(
+        out["servers"] = capo_drs.types.recovery_plan_servers._deserialize_json(
             data["servers"]
         )
     else:

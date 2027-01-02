@@ -16,14 +16,14 @@ class HumanLoopActivationConditionsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanLoopActivationConditionsConfig) -> dict:
+def _serialize_aws_json_1_1(value: HumanLoopActivationConditionsConfig) -> dict:
     out: dict = {}
     if "human_loop_activation_conditions" in value:
         out["HumanLoopActivationConditions"] = value["human_loop_activation_conditions"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationConditionsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HumanLoopActivationConditionsConfig:
     out: HumanLoopActivationConditionsConfig = {}  # type: ignore[typeddict-item]
     if data.get("HumanLoopActivationConditions") is not None:
         out["human_loop_activation_conditions"] = data["HumanLoopActivationConditions"]

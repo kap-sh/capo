@@ -33,6 +33,6 @@ class ListHealthEventsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHealthEventsInput) -> dict:
+def _serialize_json(value: ListHealthEventsInput) -> dict:
     out: dict = {}
     return out

@@ -108,7 +108,7 @@ def build_request(
     if "expected_bucket_owner" in input_:
         headers["x-amz-expected-bucket-owner"] = input_["expected_bucket_owner"]
     payload_root = Element("_")
-    capo_s3.types.intelligent_tiering_configuration.serialize_xml(
+    capo_s3.types.intelligent_tiering_configuration._serialize_xml(
         input_["intelligent_tiering_configuration"],
         payload_root,
         "IntelligentTieringConfiguration",

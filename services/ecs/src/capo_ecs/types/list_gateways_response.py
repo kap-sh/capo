@@ -17,12 +17,12 @@ class ListGatewaysResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGatewaysResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGatewaysResponse:
     out: ListGatewaysResponse = {}  # type: ignore[typeddict-item]
     if data.get("gateways") is not None:
         import capo_ecs.types.gateway_summary_list
 
-        out["gateways"] = capo_ecs.types.gateway_summary_list.deserialize_aws_json_1_1(
+        out["gateways"] = capo_ecs.types.gateway_summary_list._deserialize_aws_json_1_1(
             data["gateways"]
         )
     if data.get("nextToken") is not None:

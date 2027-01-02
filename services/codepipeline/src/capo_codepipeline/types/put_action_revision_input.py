@@ -23,7 +23,7 @@ class PutActionRevisionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutActionRevisionInput) -> dict:
+def _serialize_aws_json_1_1(value: PutActionRevisionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: PutActionRevisionInput) -> dict:
     import capo_codepipeline.types.action_revision
 
     out["actionRevision"] = (
-        capo_codepipeline.types.action_revision.serialize_aws_json_1_1(
+        capo_codepipeline.types.action_revision._serialize_aws_json_1_1(
             value["action_revision"]
         )
     )
@@ -39,14 +39,14 @@ def serialize_aws_json_1_1(value: PutActionRevisionInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutActionRevisionInput) -> dict:
+def _serialize_cbor(value: PutActionRevisionInput) -> dict:
     out: dict = {}
     out["pipelineName"] = value["pipeline_name"]
     out["stageName"] = value["stage_name"]
     out["actionName"] = value["action_name"]
     import capo_codepipeline.types.action_revision
 
-    out["actionRevision"] = capo_codepipeline.types.action_revision.serialize_cbor(
+    out["actionRevision"] = capo_codepipeline.types.action_revision._serialize_cbor(
         value["action_revision"]
     )
     return out

@@ -41,7 +41,7 @@ class RiskConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RiskConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> RiskConfigurationType:
     out: RiskConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> RiskConfigurationType:
         import capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type
 
         out["compromised_credentials_risk_configuration"] = (
-            capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.compromised_credentials_risk_configuration_type._deserialize_aws_json_1_1(
                 data["CompromisedCredentialsRiskConfiguration"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> RiskConfigurationType:
         import capo_cognito_identity_provider.types.account_takeover_risk_configuration_type
 
         out["account_takeover_risk_configuration"] = (
-            capo_cognito_identity_provider.types.account_takeover_risk_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_takeover_risk_configuration_type._deserialize_aws_json_1_1(
                 data["AccountTakeoverRiskConfiguration"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> RiskConfigurationType:
         import capo_cognito_identity_provider.types.risk_exception_configuration_type
 
         out["risk_exception_configuration"] = (
-            capo_cognito_identity_provider.types.risk_exception_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.risk_exception_configuration_type._deserialize_aws_json_1_1(
                 data["RiskExceptionConfiguration"]
             )
         )
@@ -75,14 +75,14 @@ def deserialize_aws_json_1_1(data: dict) -> RiskConfigurationType:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RiskConfigurationType) -> dict[str, Any]:
+def _redact_sensitive(value: RiskConfigurationType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

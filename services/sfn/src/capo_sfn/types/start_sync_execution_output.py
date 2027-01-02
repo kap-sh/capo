@@ -51,7 +51,7 @@ class StartSyncExecutionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
+def _deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
     out: StartSyncExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:
         out["execution_arn"] = data["executionArn"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
     if data.get("startDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["start_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["start_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["startDate"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
     if data.get("stopDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["stop_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["stop_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["stopDate"]
         )
     else:
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
     if data.get("status") is not None:
         import capo_sfn.types.sync_execution_status
 
-        out["status"] = capo_sfn.types.sync_execution_status.deserialize_aws_json_1_0(
+        out["status"] = capo_sfn.types.sync_execution_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
         import capo_sfn.types.cloud_watch_events_execution_data_details
 
         out["input_details"] = (
-            capo_sfn.types.cloud_watch_events_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.cloud_watch_events_execution_data_details._deserialize_aws_json_1_0(
                 data["inputDetails"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
         import capo_sfn.types.cloud_watch_events_execution_data_details
 
         out["output_details"] = (
-            capo_sfn.types.cloud_watch_events_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.cloud_watch_events_execution_data_details._deserialize_aws_json_1_0(
                 data["outputDetails"]
             )
         )
@@ -123,14 +123,14 @@ def deserialize_aws_json_1_0(data: dict) -> StartSyncExecutionOutput:
         import capo_sfn.types.billing_details
 
         out["billing_details"] = (
-            capo_sfn.types.billing_details.deserialize_aws_json_1_0(
+            capo_sfn.types.billing_details._deserialize_aws_json_1_0(
                 data["billingDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartSyncExecutionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: StartSyncExecutionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         out["error"] = "*** Sensitive Data Redacted ***"

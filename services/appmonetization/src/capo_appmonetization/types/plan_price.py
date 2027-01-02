@@ -20,12 +20,12 @@ class PlanPrice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanPrice) -> dict:
+def _serialize_json(value: PlanPrice) -> dict:
     out: dict = {}
     out["planCode"] = value["plan_code"]
     if "action_name" in value:
         out["actionName"] = value["action_name"]
     import capo_appmonetization.types.price
 
-    out["price"] = capo_appmonetization.types.price.serialize_json(value["price"])
+    out["price"] = capo_appmonetization.types.price._serialize_json(value["price"])
     return out

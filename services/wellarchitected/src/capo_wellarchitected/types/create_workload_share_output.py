@@ -15,7 +15,7 @@ class CreateWorkloadShareOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkloadShareOutput:
+def _deserialize_json(data: dict) -> CreateWorkloadShareOutput:
     out: CreateWorkloadShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]

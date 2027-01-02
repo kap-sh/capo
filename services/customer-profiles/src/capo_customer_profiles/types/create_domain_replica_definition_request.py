@@ -25,7 +25,7 @@ class CreateDomainReplicaDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainReplicaDefinitionRequest) -> dict:
+def _serialize_json(value: CreateDomainReplicaDefinitionRequest) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     out["KmsKey"] = value["kms_key"]

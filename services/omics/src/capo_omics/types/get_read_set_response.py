@@ -13,7 +13,7 @@ class GetReadSetResponse(TypedDict, closed=True):
     """<p>The read set file payload.</p>"""
 
 
-def redact_sensitive(value: GetReadSetResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetReadSetResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Streaming Data Redacted ***"

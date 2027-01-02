@@ -19,13 +19,13 @@ class BatchUpdateClusterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchUpdateClusterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchUpdateClusterResponse:
     out: BatchUpdateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedClusters") is not None:
         import capo_memorydb.types.cluster_list
 
         out["processed_clusters"] = (
-            capo_memorydb.types.cluster_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.cluster_list._deserialize_aws_json_1_1(
                 data["ProcessedClusters"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchUpdateClusterResponse:
         import capo_memorydb.types.unprocessed_cluster_list
 
         out["unprocessed_clusters"] = (
-            capo_memorydb.types.unprocessed_cluster_list.deserialize_aws_json_1_1(
+            capo_memorydb.types.unprocessed_cluster_list._deserialize_aws_json_1_1(
                 data["UnprocessedClusters"]
             )
         )
@@ -41,19 +41,19 @@ def deserialize_aws_json_1_1(data: dict) -> BatchUpdateClusterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchUpdateClusterResponse:
+def _deserialize_cbor(data: dict) -> BatchUpdateClusterResponse:
     out: BatchUpdateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcessedClusters") is not None:
         import capo_memorydb.types.cluster_list
 
-        out["processed_clusters"] = capo_memorydb.types.cluster_list.deserialize_cbor(
+        out["processed_clusters"] = capo_memorydb.types.cluster_list._deserialize_cbor(
             data["ProcessedClusters"]
         )
     if data.get("UnprocessedClusters") is not None:
         import capo_memorydb.types.unprocessed_cluster_list
 
         out["unprocessed_clusters"] = (
-            capo_memorydb.types.unprocessed_cluster_list.deserialize_cbor(
+            capo_memorydb.types.unprocessed_cluster_list._deserialize_cbor(
                 data["UnprocessedClusters"]
             )
         )

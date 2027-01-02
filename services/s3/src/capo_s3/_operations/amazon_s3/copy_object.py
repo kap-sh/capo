@@ -62,7 +62,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "ObjectNotInActiveTierError":
-            raise capo_s3.errors.object_not_in_active_tier_error.ObjectNotInActiveTierError.from_xml(
+            raise capo_s3.errors.object_not_in_active_tier_error.ObjectNotInActiveTierError._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_response(
     payload = response.read()
     out: capo_s3.types.copy_object_output.CopyObjectOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["copy_object_result"] = capo_s3.types.copy_object_result.deserialize_xml(
+        out["copy_object_result"] = capo_s3.types.copy_object_result._deserialize_xml(
             fromstring(payload)
         )
     if "x-amz-expiration" in response.headers:
@@ -86,7 +86,7 @@ def handle_response(
         out["version_id"] = response.headers["x-amz-version-id"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -112,7 +112,7 @@ def handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -124,7 +124,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_s3.types.copy_object_output.CopyObjectOutput = {}  # type: ignore[typeddict-item]
     if payload:
-        out["copy_object_result"] = capo_s3.types.copy_object_result.deserialize_xml(
+        out["copy_object_result"] = capo_s3.types.copy_object_result._deserialize_xml(
             fromstring(payload)
         )
     if "x-amz-expiration" in response.headers:
@@ -135,7 +135,7 @@ async def async_handle_response(
         out["version_id"] = response.headers["x-amz-version-id"]
     if "x-amz-server-side-encryption" in response.headers:
         out["server_side_encryption"] = (
-            capo_s3.types.server_side_encryption.from_xml_text(
+            capo_s3.types.server_side_encryption._from_xml_text(
                 response.headers["x-amz-server-side-encryption"]
             )
         )
@@ -161,7 +161,7 @@ async def async_handle_response(
             == "true"
         )
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -249,14 +249,14 @@ def build_request(
         for k, v in input_["metadata"].items():
             headers["x-amz-meta-" + k] = v
     if "acl" in input_:
-        headers["x-amz-acl"] = capo_s3.types.object_canned_acl.to_xml_text(
+        headers["x-amz-acl"] = capo_s3.types.object_canned_acl._to_xml_text(
             input_["acl"]
         )
     if "cache_control" in input_:
         headers["Cache-Control"] = input_["cache_control"]
     if "checksum_algorithm" in input_:
         headers["x-amz-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     if "content_disposition" in input_:
         headers["Content-Disposition"] = input_["content_disposition"]
@@ -300,26 +300,26 @@ def build_request(
         headers["If-None-Match"] = input_["if_none_match"]
     if "metadata_directive" in input_:
         headers["x-amz-metadata-directive"] = (
-            capo_s3.types.metadata_directive.to_xml_text(input_["metadata_directive"])
+            capo_s3.types.metadata_directive._to_xml_text(input_["metadata_directive"])
         )
     if "tagging_directive" in input_:
         headers["x-amz-tagging-directive"] = (
-            capo_s3.types.tagging_directive.to_xml_text(input_["tagging_directive"])
+            capo_s3.types.tagging_directive._to_xml_text(input_["tagging_directive"])
         )
     if "annotation_directive" in input_:
         headers["x-amz-object-annotation-directive"] = (
-            capo_s3.types.annotation_directive.to_xml_text(
+            capo_s3.types.annotation_directive._to_xml_text(
                 input_["annotation_directive"]
             )
         )
     if "server_side_encryption" in input_:
         headers["x-amz-server-side-encryption"] = (
-            capo_s3.types.server_side_encryption.to_xml_text(
+            capo_s3.types.server_side_encryption._to_xml_text(
                 input_["server_side_encryption"]
             )
         )
     if "storage_class" in input_:
-        headers["x-amz-storage-class"] = capo_s3.types.storage_class.to_xml_text(
+        headers["x-amz-storage-class"] = capo_s3.types.storage_class._to_xml_text(
             input_["storage_class"]
         )
     if "website_redirect_location" in input_:
@@ -359,13 +359,13 @@ def build_request(
             "copy_source_sse_customer_key_md5"
         ]
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "tagging" in input_:
         headers["x-amz-tagging"] = input_["tagging"]
     if "object_lock_mode" in input_:
-        headers["x-amz-object-lock-mode"] = capo_s3.types.object_lock_mode.to_xml_text(
+        headers["x-amz-object-lock-mode"] = capo_s3.types.object_lock_mode._to_xml_text(
             input_["object_lock_mode"]
         )
     if "object_lock_retain_until_date" in input_:
@@ -376,13 +376,13 @@ def build_request(
         )
     if "object_lock_legal_hold_status" in input_:
         headers["x-amz-object-lock-legal-hold"] = (
-            capo_s3.types.object_lock_legal_hold_status.to_xml_text(
+            capo_s3.types.object_lock_legal_hold_status._to_xml_text(
                 input_["object_lock_legal_hold_status"]
             )
         )
     if "object_lock_event_hold" in input_:
         headers["x-amz-object-lock-event-hold"] = (
-            capo_s3.types.object_lock_event_hold.to_xml_text(
+            capo_s3.types.object_lock_event_hold._to_xml_text(
                 input_["object_lock_event_hold"]
             )
         )

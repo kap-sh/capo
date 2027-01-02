@@ -16,13 +16,13 @@ class StartSchemaMergeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartSchemaMergeResponse:
+def _deserialize_json(data: dict) -> StartSchemaMergeResponse:
     out: StartSchemaMergeResponse = {}  # type: ignore[typeddict-item]
     if data.get("sourceApiAssociationStatus") is not None:
         import capo_appsync.types.source_api_association_status
 
         out["source_api_association_status"] = (
-            capo_appsync.types.source_api_association_status.deserialize_json(
+            capo_appsync.types.source_api_association_status._deserialize_json(
                 data["sourceApiAssociationStatus"]
             )
         )

@@ -8,6 +8,6 @@ class DeletePushNotificationRegistrationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePushNotificationRegistrationResponse:
+def _deserialize_json(data: dict) -> DeletePushNotificationRegistrationResponse:
     out: DeletePushNotificationRegistrationResponse = {}  # type: ignore[typeddict-item]
     return out

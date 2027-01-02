@@ -19,7 +19,7 @@ class ListProvisionedModelThroughputsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProvisionedModelThroughputsResponse:
+def _deserialize_json(data: dict) -> ListProvisionedModelThroughputsResponse:
     out: ListProvisionedModelThroughputsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListProvisionedModelThroughputsResponse:
         import capo_bedrock.types.provisioned_model_summaries
 
         out["provisioned_model_summaries"] = (
-            capo_bedrock.types.provisioned_model_summaries.deserialize_json(
+            capo_bedrock.types.provisioned_model_summaries._deserialize_json(
                 data["provisionedModelSummaries"]
             )
         )

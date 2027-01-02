@@ -29,7 +29,7 @@ class UpdateCrossAccountAttachmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCrossAccountAttachmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCrossAccountAttachmentRequest) -> dict:
     out: dict = {}
     out["AttachmentArn"] = value["attachment_arn"]
     if "name" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateCrossAccountAttachmentRequest) -> dict:
         import capo_global_accelerator.types.principals
 
         out["AddPrincipals"] = (
-            capo_global_accelerator.types.principals.serialize_aws_json_1_1(
+            capo_global_accelerator.types.principals._serialize_aws_json_1_1(
                 value["add_principals"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: UpdateCrossAccountAttachmentRequest) -> dict:
         import capo_global_accelerator.types.principals
 
         out["RemovePrincipals"] = (
-            capo_global_accelerator.types.principals.serialize_aws_json_1_1(
+            capo_global_accelerator.types.principals._serialize_aws_json_1_1(
                 value["remove_principals"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: UpdateCrossAccountAttachmentRequest) -> dict:
         import capo_global_accelerator.types.resources
 
         out["AddResources"] = (
-            capo_global_accelerator.types.resources.serialize_aws_json_1_1(
+            capo_global_accelerator.types.resources._serialize_aws_json_1_1(
                 value["add_resources"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: UpdateCrossAccountAttachmentRequest) -> dict:
         import capo_global_accelerator.types.resources
 
         out["RemoveResources"] = (
-            capo_global_accelerator.types.resources.serialize_aws_json_1_1(
+            capo_global_accelerator.types.resources._serialize_aws_json_1_1(
                 value["remove_resources"]
             )
         )

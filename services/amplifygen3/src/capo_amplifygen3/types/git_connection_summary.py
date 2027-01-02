@@ -16,12 +16,12 @@ class GitConnectionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GitConnectionSummary:
+def _deserialize_json(data: dict) -> GitConnectionSummary:
     out: GitConnectionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Provider") is not None:
         import capo_amplifygen3.types.git_provider
 
-        out["provider"] = capo_amplifygen3.types.git_provider.deserialize_json(
+        out["provider"] = capo_amplifygen3.types.git_provider._deserialize_json(
             data["Provider"]
         )
     else:

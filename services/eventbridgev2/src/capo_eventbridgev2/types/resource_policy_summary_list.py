@@ -11,7 +11,7 @@ ResourcePolicySummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResourcePolicySummaryList:
+def _deserialize_cbor(data: list) -> ResourcePolicySummaryList:
     import capo_eventbridgev2.types.resource_policy_summary
 
     out: ResourcePolicySummaryList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> ResourcePolicySummaryList:
         if item is None:
             continue
         out.append(
-            capo_eventbridgev2.types.resource_policy_summary.deserialize_cbor(item)
+            capo_eventbridgev2.types.resource_policy_summary._deserialize_cbor(item)
         )
     return out

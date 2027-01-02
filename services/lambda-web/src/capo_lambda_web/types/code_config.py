@@ -16,20 +16,22 @@ class CodeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeConfig) -> dict:
+def _serialize_json(value: CodeConfig) -> dict:
     out: dict = {}
     import capo_lambda_web.types.s3_object
 
-    out["s3Object"] = capo_lambda_web.types.s3_object.serialize_json(value["s3_object"])
+    out["s3Object"] = capo_lambda_web.types.s3_object._serialize_json(
+        value["s3_object"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> CodeConfig:
+def _deserialize_json(data: dict) -> CodeConfig:
     out: CodeConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3Object") is not None:
         import capo_lambda_web.types.s3_object
 
-        out["s3_object"] = capo_lambda_web.types.s3_object.deserialize_json(
+        out["s3_object"] = capo_lambda_web.types.s3_object._deserialize_json(
             data["s3Object"]
         )
     else:

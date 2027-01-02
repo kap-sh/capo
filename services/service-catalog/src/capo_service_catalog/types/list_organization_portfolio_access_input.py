@@ -30,7 +30,7 @@ class ListOrganizationPortfolioAccessInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListOrganizationPortfolioAccessInput) -> dict:
+def _serialize_aws_json_1_1(value: ListOrganizationPortfolioAccessInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListOrganizationPortfolioAccessInput) -> dict:
     import capo_service_catalog.types.organization_node_type
 
     out["OrganizationNodeType"] = (
-        capo_service_catalog.types.organization_node_type.serialize_aws_json_1_1(
+        capo_service_catalog.types.organization_node_type._serialize_aws_json_1_1(
             value["organization_node_type"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: ListOrganizationPortfolioAccessInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListOrganizationPortfolioAccessInput) -> dict:
+def _serialize_cbor(value: ListOrganizationPortfolioAccessInput) -> dict:
     out: dict = {}
     if "accept_language" in value:
         out["AcceptLanguage"] = value["accept_language"]
@@ -58,7 +58,7 @@ def serialize_cbor(value: ListOrganizationPortfolioAccessInput) -> dict:
     import capo_service_catalog.types.organization_node_type
 
     out["OrganizationNodeType"] = (
-        capo_service_catalog.types.organization_node_type.serialize_cbor(
+        capo_service_catalog.types.organization_node_type._serialize_cbor(
             value["organization_node_type"]
         )
     )

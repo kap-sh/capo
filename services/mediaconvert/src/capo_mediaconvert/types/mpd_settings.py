@@ -76,13 +76,13 @@ class MpdSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdSettings) -> dict:
+def _serialize_json(value: MpdSettings) -> dict:
     out: dict = {}
     if "accessibility_caption_hints" in value:
         import capo_mediaconvert.types.mpd_accessibility_caption_hints
 
         out["accessibilityCaptionHints"] = (
-            capo_mediaconvert.types.mpd_accessibility_caption_hints.serialize_json(
+            capo_mediaconvert.types.mpd_accessibility_caption_hints._serialize_json(
                 value["accessibility_caption_hints"]
             )
         )
@@ -90,21 +90,21 @@ def serialize_json(value: MpdSettings) -> dict:
         import capo_mediaconvert.types.mpd_audio_duration
 
         out["audioDuration"] = (
-            capo_mediaconvert.types.mpd_audio_duration.serialize_json(
+            capo_mediaconvert.types.mpd_audio_duration._serialize_json(
                 value["audio_duration"]
             )
         )
     if "c2pa_manifest" in value:
         import capo_mediaconvert.types.mpd_c2pa_manifest
 
-        out["c2paManifest"] = capo_mediaconvert.types.mpd_c2pa_manifest.serialize_json(
+        out["c2paManifest"] = capo_mediaconvert.types.mpd_c2pa_manifest._serialize_json(
             value["c2pa_manifest"]
         )
     if "caption_container_type" in value:
         import capo_mediaconvert.types.mpd_caption_container_type
 
         out["captionContainerType"] = (
-            capo_mediaconvert.types.mpd_caption_container_type.serialize_json(
+            capo_mediaconvert.types.mpd_caption_container_type._serialize_json(
                 value["caption_container_type"]
             )
         )
@@ -113,27 +113,27 @@ def serialize_json(value: MpdSettings) -> dict:
     if "klv_metadata" in value:
         import capo_mediaconvert.types.mpd_klv_metadata
 
-        out["klvMetadata"] = capo_mediaconvert.types.mpd_klv_metadata.serialize_json(
+        out["klvMetadata"] = capo_mediaconvert.types.mpd_klv_metadata._serialize_json(
             value["klv_metadata"]
         )
     if "manifest_metadata_signaling" in value:
         import capo_mediaconvert.types.mpd_manifest_metadata_signaling
 
         out["manifestMetadataSignaling"] = (
-            capo_mediaconvert.types.mpd_manifest_metadata_signaling.serialize_json(
+            capo_mediaconvert.types.mpd_manifest_metadata_signaling._serialize_json(
                 value["manifest_metadata_signaling"]
             )
         )
     if "scte35_esam" in value:
         import capo_mediaconvert.types.mpd_scte35_esam
 
-        out["scte35Esam"] = capo_mediaconvert.types.mpd_scte35_esam.serialize_json(
+        out["scte35Esam"] = capo_mediaconvert.types.mpd_scte35_esam._serialize_json(
             value["scte35_esam"]
         )
     if "scte35_source" in value:
         import capo_mediaconvert.types.mpd_scte35_source
 
-        out["scte35Source"] = capo_mediaconvert.types.mpd_scte35_source.serialize_json(
+        out["scte35Source"] = capo_mediaconvert.types.mpd_scte35_source._serialize_json(
             value["scte35_source"]
         )
     if "signing_kms_key" in value:
@@ -142,7 +142,7 @@ def serialize_json(value: MpdSettings) -> dict:
         import capo_mediaconvert.types.mpd_timed_metadata
 
         out["timedMetadata"] = (
-            capo_mediaconvert.types.mpd_timed_metadata.serialize_json(
+            capo_mediaconvert.types.mpd_timed_metadata._serialize_json(
                 value["timed_metadata"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_json(value: MpdSettings) -> dict:
         import capo_mediaconvert.types.mpd_timed_metadata_box_version
 
         out["timedMetadataBoxVersion"] = (
-            capo_mediaconvert.types.mpd_timed_metadata_box_version.serialize_json(
+            capo_mediaconvert.types.mpd_timed_metadata_box_version._serialize_json(
                 value["timed_metadata_box_version"]
             )
         )
@@ -161,13 +161,13 @@ def serialize_json(value: MpdSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MpdSettings:
+def _deserialize_json(data: dict) -> MpdSettings:
     out: MpdSettings = {}  # type: ignore[typeddict-item]
     if data.get("accessibilityCaptionHints") is not None:
         import capo_mediaconvert.types.mpd_accessibility_caption_hints
 
         out["accessibility_caption_hints"] = (
-            capo_mediaconvert.types.mpd_accessibility_caption_hints.deserialize_json(
+            capo_mediaconvert.types.mpd_accessibility_caption_hints._deserialize_json(
                 data["accessibilityCaptionHints"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> MpdSettings:
         import capo_mediaconvert.types.mpd_audio_duration
 
         out["audio_duration"] = (
-            capo_mediaconvert.types.mpd_audio_duration.deserialize_json(
+            capo_mediaconvert.types.mpd_audio_duration._deserialize_json(
                 data["audioDuration"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> MpdSettings:
         import capo_mediaconvert.types.mpd_c2pa_manifest
 
         out["c2pa_manifest"] = (
-            capo_mediaconvert.types.mpd_c2pa_manifest.deserialize_json(
+            capo_mediaconvert.types.mpd_c2pa_manifest._deserialize_json(
                 data["c2paManifest"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> MpdSettings:
         import capo_mediaconvert.types.mpd_caption_container_type
 
         out["caption_container_type"] = (
-            capo_mediaconvert.types.mpd_caption_container_type.deserialize_json(
+            capo_mediaconvert.types.mpd_caption_container_type._deserialize_json(
                 data["captionContainerType"]
             )
         )
@@ -200,28 +200,30 @@ def deserialize_json(data: dict) -> MpdSettings:
     if data.get("klvMetadata") is not None:
         import capo_mediaconvert.types.mpd_klv_metadata
 
-        out["klv_metadata"] = capo_mediaconvert.types.mpd_klv_metadata.deserialize_json(
-            data["klvMetadata"]
+        out["klv_metadata"] = (
+            capo_mediaconvert.types.mpd_klv_metadata._deserialize_json(
+                data["klvMetadata"]
+            )
         )
     if data.get("manifestMetadataSignaling") is not None:
         import capo_mediaconvert.types.mpd_manifest_metadata_signaling
 
         out["manifest_metadata_signaling"] = (
-            capo_mediaconvert.types.mpd_manifest_metadata_signaling.deserialize_json(
+            capo_mediaconvert.types.mpd_manifest_metadata_signaling._deserialize_json(
                 data["manifestMetadataSignaling"]
             )
         )
     if data.get("scte35Esam") is not None:
         import capo_mediaconvert.types.mpd_scte35_esam
 
-        out["scte35_esam"] = capo_mediaconvert.types.mpd_scte35_esam.deserialize_json(
+        out["scte35_esam"] = capo_mediaconvert.types.mpd_scte35_esam._deserialize_json(
             data["scte35Esam"]
         )
     if data.get("scte35Source") is not None:
         import capo_mediaconvert.types.mpd_scte35_source
 
         out["scte35_source"] = (
-            capo_mediaconvert.types.mpd_scte35_source.deserialize_json(
+            capo_mediaconvert.types.mpd_scte35_source._deserialize_json(
                 data["scte35Source"]
             )
         )
@@ -231,7 +233,7 @@ def deserialize_json(data: dict) -> MpdSettings:
         import capo_mediaconvert.types.mpd_timed_metadata
 
         out["timed_metadata"] = (
-            capo_mediaconvert.types.mpd_timed_metadata.deserialize_json(
+            capo_mediaconvert.types.mpd_timed_metadata._deserialize_json(
                 data["timedMetadata"]
             )
         )
@@ -239,7 +241,7 @@ def deserialize_json(data: dict) -> MpdSettings:
         import capo_mediaconvert.types.mpd_timed_metadata_box_version
 
         out["timed_metadata_box_version"] = (
-            capo_mediaconvert.types.mpd_timed_metadata_box_version.deserialize_json(
+            capo_mediaconvert.types.mpd_timed_metadata_box_version._deserialize_json(
                 data["timedMetadataBoxVersion"]
             )
         )

@@ -44,7 +44,7 @@ class RealTimeContactAnalysisSegmentTranscript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentTranscript:
+def _deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentTranscript:
     out: RealTimeContactAnalysisSegmentTranscript = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentTranscript:
     if data.get("ParticipantRole") is not None:
         import capo_connect.types.participant_role
 
-        out["participant_role"] = capo_connect.types.participant_role.deserialize_json(
+        out["participant_role"] = capo_connect.types.participant_role._deserialize_json(
             data["ParticipantRole"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentTranscript:
         import capo_connect.types.real_time_contact_analysis_time_data
 
         out["time"] = (
-            capo_connect.types.real_time_contact_analysis_time_data.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_time_data._deserialize_json(
                 data["Time"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentTranscript:
         import capo_connect.types.real_time_contact_analysis_transcript_item_redaction
 
         out["redaction"] = (
-            capo_connect.types.real_time_contact_analysis_transcript_item_redaction.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_transcript_item_redaction._deserialize_json(
                 data["Redaction"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> RealTimeContactAnalysisSegmentTranscript:
         import capo_connect.types.real_time_contact_analysis_sentiment_label
 
         out["sentiment"] = (
-            capo_connect.types.real_time_contact_analysis_sentiment_label.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_sentiment_label._deserialize_json(
                 data["Sentiment"]
             )
         )

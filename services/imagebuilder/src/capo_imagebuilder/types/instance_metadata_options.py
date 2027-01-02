@@ -19,7 +19,7 @@ class InstanceMetadataOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceMetadataOptions) -> dict:
+def _serialize_json(value: InstanceMetadataOptions) -> dict:
     out: dict = {}
     if "http_tokens" in value:
         out["httpTokens"] = value["http_tokens"]
@@ -28,7 +28,7 @@ def serialize_json(value: InstanceMetadataOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> InstanceMetadataOptions:
+def _deserialize_json(data: dict) -> InstanceMetadataOptions:
     out: InstanceMetadataOptions = {}  # type: ignore[typeddict-item]
     if data.get("httpTokens") is not None:
         out["http_tokens"] = data["httpTokens"]

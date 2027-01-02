@@ -19,19 +19,19 @@ class NodeGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NodeGroup) -> dict:
+def _serialize_aws_json_1_0(value: NodeGroup) -> dict:
     out: dict = {}
     import capo_timestream_influxdb.types.instance_mode_list
 
     out["instanceModes"] = (
-        capo_timestream_influxdb.types.instance_mode_list.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.instance_mode_list._serialize_aws_json_1_0(
             value["instance_modes"]
         )
     )
     import capo_timestream_influxdb.types.db_instance_type
 
     out["instanceType"] = (
-        capo_timestream_influxdb.types.db_instance_type.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.db_instance_type._serialize_aws_json_1_0(
             value["instance_type"]
         )
     )
@@ -39,13 +39,13 @@ def serialize_aws_json_1_0(value: NodeGroup) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NodeGroup:
+def _deserialize_aws_json_1_0(data: dict) -> NodeGroup:
     out: NodeGroup = {}  # type: ignore[typeddict-item]
     if data.get("instanceModes") is not None:
         import capo_timestream_influxdb.types.instance_mode_list
 
         out["instance_modes"] = (
-            capo_timestream_influxdb.types.instance_mode_list.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.instance_mode_list._deserialize_aws_json_1_0(
                 data["instanceModes"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> NodeGroup:
         import capo_timestream_influxdb.types.db_instance_type
 
         out["instance_type"] = (
-            capo_timestream_influxdb.types.db_instance_type.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_instance_type._deserialize_aws_json_1_0(
                 data["instanceType"]
             )
         )

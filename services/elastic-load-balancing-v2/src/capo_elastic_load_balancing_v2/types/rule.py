@@ -35,7 +35,7 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Rule:
+def _deserialize_query(el: Element) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     child_rule_arn = el.find("RuleArn")
     if child_rule_arn is not None:
@@ -48,7 +48,7 @@ def deserialize_query(el: Element) -> Rule:
         import capo_elastic_load_balancing_v2.types.rule_condition_list
 
         out["conditions"] = (
-            capo_elastic_load_balancing_v2.types.rule_condition_list.deserialize_query(
+            capo_elastic_load_balancing_v2.types.rule_condition_list._deserialize_query(
                 child_conditions
             )
         )
@@ -56,8 +56,10 @@ def deserialize_query(el: Element) -> Rule:
     if child_actions is not None:
         import capo_elastic_load_balancing_v2.types.actions
 
-        out["actions"] = capo_elastic_load_balancing_v2.types.actions.deserialize_query(
-            child_actions
+        out["actions"] = (
+            capo_elastic_load_balancing_v2.types.actions._deserialize_query(
+                child_actions
+            )
         )
     child_is_default = el.find("IsDefault")
     if child_is_default is not None:
@@ -67,7 +69,7 @@ def deserialize_query(el: Element) -> Rule:
         import capo_elastic_load_balancing_v2.types.rule_transform_list
 
         out["transforms"] = (
-            capo_elastic_load_balancing_v2.types.rule_transform_list.deserialize_query(
+            capo_elastic_load_balancing_v2.types.rule_transform_list._deserialize_query(
                 child_transforms
             )
         )

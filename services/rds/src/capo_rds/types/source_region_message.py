@@ -19,7 +19,7 @@ class SourceRegionMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SourceRegionMessage:
+def _deserialize_query(el: Element) -> SourceRegionMessage:
     out: SourceRegionMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> SourceRegionMessage:
     if child_source_regions is not None:
         import capo_rds.types.source_region_list
 
-        out["source_regions"] = capo_rds.types.source_region_list.deserialize_query(
+        out["source_regions"] = capo_rds.types.source_region_list._deserialize_query(
             child_source_regions
         )
     return out

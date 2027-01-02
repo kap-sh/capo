@@ -13,19 +13,19 @@ EventCategoriesMapList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventCategoriesMapList:
+def _deserialize_query(el: Element) -> EventCategoriesMapList:
     import capo_docdb.types.event_categories_map
 
     out: EventCategoriesMapList = []
     for child in el.findall("EventCategoriesMap"):
-        out.append(capo_docdb.types.event_categories_map.deserialize_query(child))
+        out.append(capo_docdb.types.event_categories_map._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> EventCategoriesMapList:
+def _deserialize_query_flat(parent: Element, tag: str) -> EventCategoriesMapList:
     import capo_docdb.types.event_categories_map
 
     out: EventCategoriesMapList = []
     for child in parent.findall(tag):
-        out.append(capo_docdb.types.event_categories_map.deserialize_query(child))
+        out.append(capo_docdb.types.event_categories_map._deserialize_query(child))
     return out

@@ -19,7 +19,7 @@ class PolicyARNType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyARNType:
+def _deserialize_query(el: Element) -> PolicyARNType:
     out: PolicyARNType = {}  # type: ignore[typeddict-item]
     child_policy_arn = el.find("PolicyARN")
     if child_policy_arn is not None:
@@ -28,5 +28,5 @@ def deserialize_query(el: Element) -> PolicyARNType:
     if child_alarms is not None:
         import capo_auto_scaling.types.alarms
 
-        out["alarms"] = capo_auto_scaling.types.alarms.deserialize_query(child_alarms)
+        out["alarms"] = capo_auto_scaling.types.alarms._deserialize_query(child_alarms)
     return out

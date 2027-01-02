@@ -33,7 +33,7 @@ class ModelInputConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelInputConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ModelInputConfiguration) -> dict:
     out: dict = {}
     if "event_type_name" in value:
         out["eventTypeName"] = value["event_type_name"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: ModelInputConfiguration) -> dict:
         import capo_frauddetector.types.model_input_data_format
 
         out["format"] = (
-            capo_frauddetector.types.model_input_data_format.serialize_aws_json_1_1(
+            capo_frauddetector.types.model_input_data_format._serialize_aws_json_1_1(
                 value["format"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: ModelInputConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelInputConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ModelInputConfiguration:
     out: ModelInputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("eventTypeName") is not None:
         out["event_type_name"] = data["eventTypeName"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelInputConfiguration:
         import capo_frauddetector.types.model_input_data_format
 
         out["format"] = (
-            capo_frauddetector.types.model_input_data_format.deserialize_aws_json_1_1(
+            capo_frauddetector.types.model_input_data_format._deserialize_aws_json_1_1(
                 data["format"]
             )
         )

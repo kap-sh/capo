@@ -19,32 +19,32 @@ class ArchiveBooleanExpression(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ArchiveBooleanExpression) -> dict:
+def _serialize_aws_json_1_0(value: ArchiveBooleanExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.archive_boolean_to_evaluate
 
     out["Evaluate"] = (
-        capo_mailmanager.types.archive_boolean_to_evaluate.serialize_aws_json_1_0(
+        capo_mailmanager.types.archive_boolean_to_evaluate._serialize_aws_json_1_0(
             value["evaluate"]
         )
     )
     import capo_mailmanager.types.archive_boolean_operator
 
     out["Operator"] = (
-        capo_mailmanager.types.archive_boolean_operator.serialize_aws_json_1_0(
+        capo_mailmanager.types.archive_boolean_operator._serialize_aws_json_1_0(
             value["operator"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ArchiveBooleanExpression:
+def _deserialize_aws_json_1_0(data: dict) -> ArchiveBooleanExpression:
     out: ArchiveBooleanExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.archive_boolean_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.archive_boolean_to_evaluate.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_boolean_to_evaluate._deserialize_aws_json_1_0(
                 data["Evaluate"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveBooleanExpression:
         import capo_mailmanager.types.archive_boolean_operator
 
         out["operator"] = (
-            capo_mailmanager.types.archive_boolean_operator.deserialize_aws_json_1_0(
+            capo_mailmanager.types.archive_boolean_operator._deserialize_aws_json_1_0(
                 data["Operator"]
             )
         )
@@ -68,28 +68,30 @@ def deserialize_aws_json_1_0(data: dict) -> ArchiveBooleanExpression:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ArchiveBooleanExpression) -> dict:
+def _serialize_cbor(value: ArchiveBooleanExpression) -> dict:
     out: dict = {}
     import capo_mailmanager.types.archive_boolean_to_evaluate
 
-    out["Evaluate"] = capo_mailmanager.types.archive_boolean_to_evaluate.serialize_cbor(
-        value["evaluate"]
+    out["Evaluate"] = (
+        capo_mailmanager.types.archive_boolean_to_evaluate._serialize_cbor(
+            value["evaluate"]
+        )
     )
     import capo_mailmanager.types.archive_boolean_operator
 
-    out["Operator"] = capo_mailmanager.types.archive_boolean_operator.serialize_cbor(
+    out["Operator"] = capo_mailmanager.types.archive_boolean_operator._serialize_cbor(
         value["operator"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ArchiveBooleanExpression:
+def _deserialize_cbor(data: dict) -> ArchiveBooleanExpression:
     out: ArchiveBooleanExpression = {}  # type: ignore[typeddict-item]
     if data.get("Evaluate") is not None:
         import capo_mailmanager.types.archive_boolean_to_evaluate
 
         out["evaluate"] = (
-            capo_mailmanager.types.archive_boolean_to_evaluate.deserialize_cbor(
+            capo_mailmanager.types.archive_boolean_to_evaluate._deserialize_cbor(
                 data["Evaluate"]
             )
         )
@@ -99,7 +101,7 @@ def deserialize_cbor(data: dict) -> ArchiveBooleanExpression:
         import capo_mailmanager.types.archive_boolean_operator
 
         out["operator"] = (
-            capo_mailmanager.types.archive_boolean_operator.deserialize_cbor(
+            capo_mailmanager.types.archive_boolean_operator._deserialize_cbor(
                 data["Operator"]
             )
         )

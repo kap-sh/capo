@@ -9,9 +9,9 @@ ComputeLocation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputeLocation) -> str:
+def _serialize_json(value: ComputeLocation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ComputeLocation:
+def _deserialize_json(data: str) -> ComputeLocation:
     return cast(ComputeLocation, data)

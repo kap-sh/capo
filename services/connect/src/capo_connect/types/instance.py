@@ -54,7 +54,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Instance:
+def _deserialize_json(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_connect.types.directory_type
 
         out["identity_management_type"] = (
-            capo_connect.types.directory_type.deserialize_json(
+            capo_connect.types.directory_type._deserialize_json(
                 data["IdentityManagementType"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Instance:
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("ServiceRole") is not None:
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> Instance:
     if data.get("InstanceStatus") is not None:
         import capo_connect.types.instance_status
 
-        out["instance_status"] = capo_connect.types.instance_status.deserialize_json(
+        out["instance_status"] = capo_connect.types.instance_status._deserialize_json(
             data["InstanceStatus"]
         )
     if data.get("StatusReason") is not None:
         import capo_connect.types.instance_status_reason
 
         out["status_reason"] = (
-            capo_connect.types.instance_status_reason.deserialize_json(
+            capo_connect.types.instance_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
@@ -101,11 +101,11 @@ def deserialize_json(data: dict) -> Instance:
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: Instance) -> dict[str, Any]:
+def _redact_sensitive(value: Instance) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instance_alias" in value:
         out["instance_alias"] = "*** Sensitive Data Redacted ***"

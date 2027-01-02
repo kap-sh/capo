@@ -19,7 +19,7 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListTagsForResourceResponse:
         import capo_waf_regional.types.tag_info_for_resource
 
         out["tag_info_for_resource"] = (
-            capo_waf_regional.types.tag_info_for_resource.deserialize_aws_json_1_1(
+            capo_waf_regional.types.tag_info_for_resource._deserialize_aws_json_1_1(
                 data["TagInfoForResource"]
             )
         )

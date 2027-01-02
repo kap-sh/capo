@@ -19,12 +19,12 @@ class UnsubscribeFromEventRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UnsubscribeFromEventRequest) -> dict:
+def _serialize_aws_json_1_1(value: UnsubscribeFromEventRequest) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     import capo_inspector.types.inspector_event
 
-    out["event"] = capo_inspector.types.inspector_event.serialize_aws_json_1_1(
+    out["event"] = capo_inspector.types.inspector_event._serialize_aws_json_1_1(
         value["event"]
     )
     out["topicArn"] = value["topic_arn"]

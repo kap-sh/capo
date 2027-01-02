@@ -57,12 +57,12 @@ class StartEmailContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartEmailContactRequest) -> dict:
+def _serialize_json(value: StartEmailContactRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     import capo_connect.types.email_address_info
 
-    out["FromEmailAddress"] = capo_connect.types.email_address_info.serialize_json(
+    out["FromEmailAddress"] = capo_connect.types.email_address_info._serialize_json(
         value["from_email_address"]
     )
     out["DestinationEmailAddress"] = value["destination_email_address"]
@@ -71,28 +71,28 @@ def serialize_json(value: StartEmailContactRequest) -> dict:
     if "references" in value:
         import capo_connect.types.contact_references
 
-        out["References"] = capo_connect.types.contact_references.serialize_json(
+        out["References"] = capo_connect.types.contact_references._serialize_json(
             value["references"]
         )
     if "name" in value:
         out["Name"] = value["name"]
     import capo_connect.types.inbound_email_content
 
-    out["EmailMessage"] = capo_connect.types.inbound_email_content.serialize_json(
+    out["EmailMessage"] = capo_connect.types.inbound_email_content._serialize_json(
         value["email_message"]
     )
     if "additional_recipients" in value:
         import capo_connect.types.inbound_additional_recipients
 
         out["AdditionalRecipients"] = (
-            capo_connect.types.inbound_additional_recipients.serialize_json(
+            capo_connect.types.inbound_additional_recipients._serialize_json(
                 value["additional_recipients"]
             )
         )
     if "attachments" in value:
         import capo_connect.types.email_attachments
 
-        out["Attachments"] = capo_connect.types.email_attachments.serialize_json(
+        out["Attachments"] = capo_connect.types.email_attachments._serialize_json(
             value["attachments"]
         )
     if "contact_flow_id" in value:
@@ -102,27 +102,29 @@ def serialize_json(value: StartEmailContactRequest) -> dict:
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     if "segment_attributes" in value:
         import capo_connect.types.segment_attributes
 
-        out["SegmentAttributes"] = capo_connect.types.segment_attributes.serialize_json(
-            value["segment_attributes"]
+        out["SegmentAttributes"] = (
+            capo_connect.types.segment_attributes._serialize_json(
+                value["segment_attributes"]
+            )
         )
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: StartEmailContactRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartEmailContactRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_email_address" in value:
         import capo_connect.types.email_address_info
 
         out["from_email_address"] = (
-            capo_connect.types.email_address_info.redact_sensitive(
+            capo_connect.types.email_address_info._redact_sensitive(
                 value["from_email_address"]
             )
         )
@@ -136,7 +138,7 @@ def redact_sensitive(value: StartEmailContactRequest) -> dict[str, Any]:
         import capo_connect.types.inbound_email_content
 
         out["email_message"] = (
-            capo_connect.types.inbound_email_content.redact_sensitive(
+            capo_connect.types.inbound_email_content._redact_sensitive(
                 value["email_message"]
             )
         )
@@ -144,7 +146,7 @@ def redact_sensitive(value: StartEmailContactRequest) -> dict[str, Any]:
         import capo_connect.types.inbound_additional_recipients
 
         out["additional_recipients"] = (
-            capo_connect.types.inbound_additional_recipients.redact_sensitive(
+            capo_connect.types.inbound_additional_recipients._redact_sensitive(
                 value["additional_recipients"]
             )
         )

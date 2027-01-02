@@ -19,13 +19,13 @@ class GetTransitGatewayRegistrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTransitGatewayRegistrationsResponse:
+def _deserialize_json(data: dict) -> GetTransitGatewayRegistrationsResponse:
     out: GetTransitGatewayRegistrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransitGatewayRegistrations") is not None:
         import capo_networkmanager.types.transit_gateway_registration_list
 
         out["transit_gateway_registrations"] = (
-            capo_networkmanager.types.transit_gateway_registration_list.deserialize_json(
+            capo_networkmanager.types.transit_gateway_registration_list._deserialize_json(
                 data["TransitGatewayRegistrations"]
             )
         )

@@ -27,13 +27,13 @@ class ListDefaultVocabulariesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDefaultVocabulariesRequest) -> dict:
+def _serialize_json(value: ListDefaultVocabulariesRequest) -> dict:
     out: dict = {}
     if "language_code" in value:
         import capo_connect.types.vocabulary_language_code
 
         out["LanguageCode"] = (
-            capo_connect.types.vocabulary_language_code.serialize_json(
+            capo_connect.types.vocabulary_language_code._serialize_json(
                 value["language_code"]
             )
         )

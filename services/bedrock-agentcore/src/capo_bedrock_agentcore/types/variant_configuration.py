@@ -19,39 +19,39 @@ class VariantConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VariantConfiguration) -> dict:
+def _serialize_json(value: VariantConfiguration) -> dict:
     out: dict = {}
     if "configuration_bundle" in value:
         import capo_bedrock_agentcore.types.configuration_bundle_ref
 
         out["configurationBundle"] = (
-            capo_bedrock_agentcore.types.configuration_bundle_ref.serialize_json(
+            capo_bedrock_agentcore.types.configuration_bundle_ref._serialize_json(
                 value["configuration_bundle"]
             )
         )
     if "target" in value:
         import capo_bedrock_agentcore.types.target_ref
 
-        out["target"] = capo_bedrock_agentcore.types.target_ref.serialize_json(
+        out["target"] = capo_bedrock_agentcore.types.target_ref._serialize_json(
             value["target"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VariantConfiguration:
+def _deserialize_json(data: dict) -> VariantConfiguration:
     out: VariantConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("configurationBundle") is not None:
         import capo_bedrock_agentcore.types.configuration_bundle_ref
 
         out["configuration_bundle"] = (
-            capo_bedrock_agentcore.types.configuration_bundle_ref.deserialize_json(
+            capo_bedrock_agentcore.types.configuration_bundle_ref._deserialize_json(
                 data["configurationBundle"]
             )
         )
     if data.get("target") is not None:
         import capo_bedrock_agentcore.types.target_ref
 
-        out["target"] = capo_bedrock_agentcore.types.target_ref.deserialize_json(
+        out["target"] = capo_bedrock_agentcore.types.target_ref._deserialize_json(
             data["target"]
         )
     return out

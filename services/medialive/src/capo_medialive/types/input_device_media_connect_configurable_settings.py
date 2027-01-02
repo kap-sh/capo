@@ -20,7 +20,7 @@ class InputDeviceMediaConnectConfigurableSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDeviceMediaConnectConfigurableSettings) -> dict:
+def _serialize_json(value: InputDeviceMediaConnectConfigurableSettings) -> dict:
     out: dict = {}
     if "flow_arn" in value:
         out["flowArn"] = value["flow_arn"]

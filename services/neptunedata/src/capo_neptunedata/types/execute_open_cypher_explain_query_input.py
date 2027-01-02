@@ -20,14 +20,14 @@ class ExecuteOpenCypherExplainQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteOpenCypherExplainQueryInput) -> dict:
+def _serialize_json(value: ExecuteOpenCypherExplainQueryInput) -> dict:
     out: dict = {}
     out["query"] = value["open_cypher_query"]
     if "parameters" in value:
         out["parameters"] = value["parameters"]
     import capo_neptunedata.types.open_cypher_explain_mode
 
-    out["explain"] = capo_neptunedata.types.open_cypher_explain_mode.serialize_json(
+    out["explain"] = capo_neptunedata.types.open_cypher_explain_mode._serialize_json(
         value["explain_mode"]
     )
     return out

@@ -47,7 +47,7 @@ FieldFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldFilter) -> dict:
+def _serialize_json(value: FieldFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FieldFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -56,7 +56,7 @@ def serialize_json(value: FieldFilter) -> dict:
         import capo_connectcases.types.field_value
 
         return {
-            "equalTo": capo_connectcases.types.field_value.serialize_json(
+            "equalTo": capo_connectcases.types.field_value._serialize_json(
                 value["equalTo"]
             )
         }
@@ -64,7 +64,7 @@ def serialize_json(value: FieldFilter) -> dict:
         import capo_connectcases.types.field_value
 
         return {
-            "contains": capo_connectcases.types.field_value.serialize_json(
+            "contains": capo_connectcases.types.field_value._serialize_json(
                 value["contains"]
             )
         }
@@ -72,7 +72,7 @@ def serialize_json(value: FieldFilter) -> dict:
         import capo_connectcases.types.field_value
 
         return {
-            "greaterThan": capo_connectcases.types.field_value.serialize_json(
+            "greaterThan": capo_connectcases.types.field_value._serialize_json(
                 value["greaterThan"]
             )
         }
@@ -80,7 +80,7 @@ def serialize_json(value: FieldFilter) -> dict:
         import capo_connectcases.types.field_value
 
         return {
-            "greaterThanOrEqualTo": capo_connectcases.types.field_value.serialize_json(
+            "greaterThanOrEqualTo": capo_connectcases.types.field_value._serialize_json(
                 value["greaterThanOrEqualTo"]
             )
         }
@@ -88,7 +88,7 @@ def serialize_json(value: FieldFilter) -> dict:
         import capo_connectcases.types.field_value
 
         return {
-            "lessThan": capo_connectcases.types.field_value.serialize_json(
+            "lessThan": capo_connectcases.types.field_value._serialize_json(
                 value["lessThan"]
             )
         }
@@ -96,7 +96,7 @@ def serialize_json(value: FieldFilter) -> dict:
         import capo_connectcases.types.field_value
 
         return {
-            "lessThanOrEqualTo": capo_connectcases.types.field_value.serialize_json(
+            "lessThanOrEqualTo": capo_connectcases.types.field_value._serialize_json(
                 value["lessThanOrEqualTo"]
             )
         }

@@ -16,13 +16,13 @@ class OfferCreatedBySourceFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferCreatedBySourceFilter) -> dict:
+def _serialize_json(value: OfferCreatedBySourceFilter) -> dict:
     out: dict = {}
     if "value_list" in value:
         import capo_marketplace_catalog.types.offer_created_by_source_filter_value_list
 
         out["ValueList"] = (
-            capo_marketplace_catalog.types.offer_created_by_source_filter_value_list.serialize_json(
+            capo_marketplace_catalog.types.offer_created_by_source_filter_value_list._serialize_json(
                 value["value_list"]
             )
         )

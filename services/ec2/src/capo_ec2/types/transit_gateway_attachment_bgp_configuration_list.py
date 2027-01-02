@@ -13,20 +13,20 @@ TransitGatewayAttachmentBgpConfigurationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentBgpConfigurationList:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayAttachmentBgpConfigurationList:
     import capo_ec2.types.transit_gateway_attachment_bgp_configuration
 
     out: TransitGatewayAttachmentBgpConfigurationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.transit_gateway_attachment_bgp_configuration.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_bgp_configuration._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TransitGatewayAttachmentBgpConfigurationList:
     import capo_ec2.types.transit_gateway_attachment_bgp_configuration
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: TransitGatewayAttachmentBgpConfigurationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.transit_gateway_attachment_bgp_configuration.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_bgp_configuration._deserialize_ec2_query(
                 child
             )
         )

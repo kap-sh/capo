@@ -57,7 +57,7 @@ class DataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSource:
+def _deserialize_json(data: dict) -> DataSource:
     out: DataSource = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DataSource:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.data_source_status
 
-        out["status"] = capo_bedrock_agent.types.data_source_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.data_source_status._deserialize_json(
             data["status"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_bedrock_agent.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_bedrock_agent.types.data_source_configuration.deserialize_json(
+            capo_bedrock_agent.types.data_source_configuration._deserialize_json(
                 data["dataSourceConfiguration"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_bedrock_agent.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_bedrock_agent.types.server_side_encryption_configuration.deserialize_json(
+            capo_bedrock_agent.types.server_side_encryption_configuration._deserialize_json(
                 data["serverSideEncryptionConfiguration"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_bedrock_agent.types.vector_ingestion_configuration
 
         out["vector_ingestion_configuration"] = (
-            capo_bedrock_agent.types.vector_ingestion_configuration.deserialize_json(
+            capo_bedrock_agent.types.vector_ingestion_configuration._deserialize_json(
                 data["vectorIngestionConfiguration"]
             )
         )
@@ -115,14 +115,14 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_bedrock_agent.types.data_deletion_policy
 
         out["data_deletion_policy"] = (
-            capo_bedrock_agent.types.data_deletion_policy.deserialize_json(
+            capo_bedrock_agent.types.data_deletion_policy._deserialize_json(
                 data["dataDeletionPolicy"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["created_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> DataSource:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -143,20 +143,20 @@ def deserialize_json(data: dict) -> DataSource:
         import capo_bedrock_agent.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_bedrock_agent.types.failure_reasons.deserialize_json(
+            capo_bedrock_agent.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSource) -> dict[str, Any]:
+def _redact_sensitive(value: DataSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_source_configuration" in value:
         import capo_bedrock_agent.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_bedrock_agent.types.data_source_configuration.redact_sensitive(
+            capo_bedrock_agent.types.data_source_configuration._redact_sensitive(
                 value["data_source_configuration"]
             )
         )

@@ -23,7 +23,7 @@ class ListPoliciesGrantingServiceAccessEntry(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListPoliciesGrantingServiceAccessEntry:
+def _deserialize_query(el: Element) -> ListPoliciesGrantingServiceAccessEntry:
     out: ListPoliciesGrantingServiceAccessEntry = {}  # type: ignore[typeddict-item]
     child_service_namespace = el.find("ServiceNamespace")
     if child_service_namespace is not None:
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> ListPoliciesGrantingServiceAccessEntry:
         import capo_iam.types.policy_granting_service_access_list_type
 
         out["policies"] = (
-            capo_iam.types.policy_granting_service_access_list_type.deserialize_query(
+            capo_iam.types.policy_granting_service_access_list_type._deserialize_query(
                 child_policies
             )
         )

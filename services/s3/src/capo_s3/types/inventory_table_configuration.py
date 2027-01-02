@@ -23,18 +23,18 @@ class InventoryTableConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: InventoryTableConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.inventory_configuration_state
 
-    capo_s3.types.inventory_configuration_state.serialize_xml(
+    capo_s3.types.inventory_configuration_state._serialize_xml(
         value["configuration_state"], el, "ConfigurationState"
     )
     if "encryption_configuration" in value:
         import capo_s3.types.metadata_table_encryption_configuration
 
-        capo_s3.types.metadata_table_encryption_configuration.serialize_xml(
+        capo_s3.types.metadata_table_encryption_configuration._serialize_xml(
             value["encryption_configuration"], el, "EncryptionConfiguration"
         )

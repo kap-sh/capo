@@ -28,7 +28,7 @@ class UpdateAccessControlApplicationSecretResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAccessControlApplicationSecretResponse:
+def _deserialize_json(data: dict) -> UpdateAccessControlApplicationSecretResponse:
     out: UpdateAccessControlApplicationSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> UpdateAccessControlApplicationSecretResponse
     if data.get("UpdatedAt") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["updated_at"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_quicksight.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     else:
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> UpdateAccessControlApplicationSecretResponse
         import capo_quicksight.types.regional_secret_manager_arn_map
 
         out["regional_secret_manager_arns"] = (
-            capo_quicksight.types.regional_secret_manager_arn_map.deserialize_json(
+            capo_quicksight.types.regional_secret_manager_arn_map._deserialize_json(
                 data["RegionalSecretManagerArns"]
             )
         )

@@ -20,7 +20,7 @@ class ItemSizeLimitExceededException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ItemSizeLimitExceededException_:
+def _deserialize_aws_json_1_1(data: dict) -> ItemSizeLimitExceededException_:
     out: ItemSizeLimitExceededException_ = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]
@@ -52,7 +52,7 @@ class ItemSizeLimitExceededException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ItemSizeLimitExceededException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

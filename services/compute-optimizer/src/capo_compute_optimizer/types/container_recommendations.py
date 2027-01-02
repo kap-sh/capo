@@ -11,7 +11,7 @@ ContainerRecommendations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ContainerRecommendations:
+def _deserialize_aws_json_1_0(data: list) -> ContainerRecommendations:
     import capo_compute_optimizer.types.container_recommendation
 
     out: ContainerRecommendations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ContainerRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.container_recommendation.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.container_recommendation._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ContainerRecommendations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ContainerRecommendations:
+def _deserialize_cbor(data: list) -> ContainerRecommendations:
     import capo_compute_optimizer.types.container_recommendation
 
     out: ContainerRecommendations = []
@@ -35,6 +35,8 @@ def deserialize_cbor(data: list) -> ContainerRecommendations:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.container_recommendation.deserialize_cbor(item)
+            capo_compute_optimizer.types.container_recommendation._deserialize_cbor(
+                item
+            )
         )
     return out

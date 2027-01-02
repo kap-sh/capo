@@ -14,9 +14,9 @@ Ac3DynamicRangeCompressionRf: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac3DynamicRangeCompressionRf) -> str:
+def _serialize_json(value: Ac3DynamicRangeCompressionRf) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac3DynamicRangeCompressionRf:
+def _deserialize_json(data: str) -> Ac3DynamicRangeCompressionRf:
     return cast(Ac3DynamicRangeCompressionRf, data)

@@ -11,7 +11,7 @@ KeyspacesCellMap: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> KeyspacesCellMap:
+def _deserialize_aws_json_1_0(data: list) -> KeyspacesCellMap:
     import capo_keyspacesstreams.types.keyspaces_cell_map_definition
 
     out: KeyspacesCellMap = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> KeyspacesCellMap:
         if item is None:
             continue
         out.append(
-            capo_keyspacesstreams.types.keyspaces_cell_map_definition.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_cell_map_definition._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -21,7 +21,7 @@ class SparkSqlJobDriver(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SparkSqlJobDriver) -> dict:
+def _serialize_json(value: SparkSqlJobDriver) -> dict:
     out: dict = {}
     if "entry_point" in value:
         out["entryPoint"] = value["entry_point"]
@@ -30,7 +30,7 @@ def serialize_json(value: SparkSqlJobDriver) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SparkSqlJobDriver:
+def _deserialize_json(data: dict) -> SparkSqlJobDriver:
     out: SparkSqlJobDriver = {}  # type: ignore[typeddict-item]
     if data.get("entryPoint") is not None:
         out["entry_point"] = data["entryPoint"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> SparkSqlJobDriver:
     return out
 
 
-def redact_sensitive(value: SparkSqlJobDriver) -> dict[str, Any]:
+def _redact_sensitive(value: SparkSqlJobDriver) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entry_point" in value:
         out["entry_point"] = "*** Sensitive Data Redacted ***"

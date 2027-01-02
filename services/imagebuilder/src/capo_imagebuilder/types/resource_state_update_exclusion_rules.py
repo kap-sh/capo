@@ -16,13 +16,13 @@ class ResourceStateUpdateExclusionRules(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceStateUpdateExclusionRules) -> dict:
+def _serialize_json(value: ResourceStateUpdateExclusionRules) -> dict:
     out: dict = {}
     if "amis" in value:
         import capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis
 
         out["amis"] = (
-            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis.serialize_json(
+            capo_imagebuilder.types.lifecycle_policy_detail_exclusion_rules_amis._serialize_json(
                 value["amis"]
             )
         )

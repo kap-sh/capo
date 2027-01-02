@@ -45,13 +45,15 @@ class GuardrailContentFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailContentFilter:
+def _deserialize_json(data: dict) -> GuardrailContentFilter:
     out: GuardrailContentFilter = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock.types.guardrail_content_filter_type
 
-        out["type"] = capo_bedrock.types.guardrail_content_filter_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_bedrock.types.guardrail_content_filter_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -64,7 +66,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock.types.guardrail_filter_strength
 
         out["input_strength"] = (
-            capo_bedrock.types.guardrail_filter_strength.deserialize_json(
+            capo_bedrock.types.guardrail_filter_strength._deserialize_json(
                 data["inputStrength"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock.types.guardrail_filter_strength
 
         out["output_strength"] = (
-            capo_bedrock.types.guardrail_filter_strength.deserialize_json(
+            capo_bedrock.types.guardrail_filter_strength._deserialize_json(
                 data["outputStrength"]
             )
         )
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock.types.guardrail_modalities
 
         out["input_modalities"] = (
-            capo_bedrock.types.guardrail_modalities.deserialize_json(
+            capo_bedrock.types.guardrail_modalities._deserialize_json(
                 data["inputModalities"]
             )
         )
@@ -100,7 +102,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock.types.guardrail_modalities
 
         out["output_modalities"] = (
-            capo_bedrock.types.guardrail_modalities.deserialize_json(
+            capo_bedrock.types.guardrail_modalities._deserialize_json(
                 data["outputModalities"]
             )
         )
@@ -108,7 +110,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock.types.guardrail_content_filter_action
 
         out["input_action"] = (
-            capo_bedrock.types.guardrail_content_filter_action.deserialize_json(
+            capo_bedrock.types.guardrail_content_filter_action._deserialize_json(
                 data["inputAction"]
             )
         )
@@ -116,7 +118,7 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
         import capo_bedrock.types.guardrail_content_filter_action
 
         out["output_action"] = (
-            capo_bedrock.types.guardrail_content_filter_action.deserialize_json(
+            capo_bedrock.types.guardrail_content_filter_action._deserialize_json(
                 data["outputAction"]
             )
         )
@@ -127,13 +129,13 @@ def deserialize_json(data: dict) -> GuardrailContentFilter:
     return out
 
 
-def redact_sensitive(value: GuardrailContentFilter) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailContentFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_modalities" in value:
         import capo_bedrock.types.guardrail_modalities
 
         out["input_modalities"] = (
-            capo_bedrock.types.guardrail_modalities.redact_sensitive(
+            capo_bedrock.types.guardrail_modalities._redact_sensitive(
                 value["input_modalities"]
             )
         )
@@ -141,7 +143,7 @@ def redact_sensitive(value: GuardrailContentFilter) -> dict[str, Any]:
         import capo_bedrock.types.guardrail_modalities
 
         out["output_modalities"] = (
-            capo_bedrock.types.guardrail_modalities.redact_sensitive(
+            capo_bedrock.types.guardrail_modalities._redact_sensitive(
                 value["output_modalities"]
             )
         )

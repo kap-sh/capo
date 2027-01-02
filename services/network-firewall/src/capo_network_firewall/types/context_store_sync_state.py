@@ -21,13 +21,13 @@ class ContextStoreSyncState(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContextStoreSyncState:
+def _deserialize_aws_json_1_0(data: dict) -> ContextStoreSyncState:
     out: ContextStoreSyncState = {}  # type: ignore[typeddict-item]
     if data.get("SyncStatus") is not None:
         import capo_network_firewall.types.context_store_sync_status
 
         out["sync_status"] = (
-            capo_network_firewall.types.context_store_sync_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.context_store_sync_status._deserialize_aws_json_1_0(
                 data["SyncStatus"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_0(data: dict) -> ContextStoreSyncState:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContextStoreSyncState:
+def _deserialize_cbor(data: dict) -> ContextStoreSyncState:
     out: ContextStoreSyncState = {}  # type: ignore[typeddict-item]
     if data.get("SyncStatus") is not None:
         import capo_network_firewall.types.context_store_sync_status
 
         out["sync_status"] = (
-            capo_network_firewall.types.context_store_sync_status.deserialize_cbor(
+            capo_network_firewall.types.context_store_sync_status._deserialize_cbor(
                 data["SyncStatus"]
             )
         )

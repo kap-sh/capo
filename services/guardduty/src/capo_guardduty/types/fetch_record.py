@@ -20,31 +20,33 @@ class FetchRecord(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FetchRecord:
+def _deserialize_json(data: dict) -> FetchRecord:
     out: FetchRecord = {}  # type: ignore[typeddict-item]
     if data.get("fetchType") is not None:
         import capo_guardduty.types.fetch_type
 
-        out["fetch_type"] = capo_guardduty.types.fetch_type.deserialize_json(
+        out["fetch_type"] = capo_guardduty.types.fetch_type._deserialize_json(
             data["fetchType"]
         )
     if data.get("query") is not None:
         import capo_guardduty.types.fetch_query
 
-        out["query"] = capo_guardduty.types.fetch_query.deserialize_json(data["query"])
+        out["query"] = capo_guardduty.types.fetch_query._deserialize_json(data["query"])
     if data.get("result") is not None:
         import capo_guardduty.types.fetch_result
 
-        out["result"] = capo_guardduty.types.fetch_result.deserialize_json(
+        out["result"] = capo_guardduty.types.fetch_result._deserialize_json(
             data["result"]
         )
     return out
 
 
-def redact_sensitive(value: FetchRecord) -> dict[str, Any]:
+def _redact_sensitive(value: FetchRecord) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query" in value:
         import capo_guardduty.types.fetch_query
 
-        out["query"] = capo_guardduty.types.fetch_query.redact_sensitive(value["query"])
+        out["query"] = capo_guardduty.types.fetch_query._redact_sensitive(
+            value["query"]
+        )
     return out

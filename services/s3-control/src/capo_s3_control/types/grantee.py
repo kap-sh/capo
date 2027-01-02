@@ -21,25 +21,25 @@ class Grantee(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Grantee, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Grantee, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "grantee_type" in value:
         import capo_s3_control.types.grantee_type
 
-        capo_s3_control.types.grantee_type.serialize_xml(
+        capo_s3_control.types.grantee_type._serialize_xml(
             value["grantee_type"], el, "GranteeType"
         )
     if "grantee_identifier" in value:
         SubElement(el, "GranteeIdentifier").text = str(value["grantee_identifier"])
 
 
-def deserialize_xml(el: Element) -> Grantee:
+def _deserialize_xml(el: Element) -> Grantee:
     out: Grantee = {}  # type: ignore[typeddict-item]
     child_grantee_type = el.find("GranteeType")
     if child_grantee_type is not None:
         import capo_s3_control.types.grantee_type
 
-        out["grantee_type"] = capo_s3_control.types.grantee_type.deserialize_xml(
+        out["grantee_type"] = capo_s3_control.types.grantee_type._deserialize_xml(
             child_grantee_type
         )
     child_grantee_identifier = el.find("GranteeIdentifier")

@@ -11,12 +11,12 @@ BackfillErroredPartitionsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BackfillErroredPartitionsList:
+def _deserialize_aws_json_1_1(data: list) -> BackfillErroredPartitionsList:
     import capo_glue.types.partition_value_list
 
     out: BackfillErroredPartitionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.partition_value_list.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.partition_value_list._deserialize_aws_json_1_1(item))
     return out

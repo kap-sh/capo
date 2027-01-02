@@ -17,12 +17,12 @@ class ListAccountActivitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAccountActivitiesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAccountActivitiesResponse:
     out: ListAccountActivitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("activities") is not None:
         import capo_freetier.types.activities
 
-        out["activities"] = capo_freetier.types.activities.deserialize_aws_json_1_0(
+        out["activities"] = capo_freetier.types.activities._deserialize_aws_json_1_0(
             data["activities"]
         )
     else:

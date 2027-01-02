@@ -16,7 +16,7 @@ class CertificateAuthentication(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CertificateAuthentication:
+def _deserialize_ec2_query(el: Element) -> CertificateAuthentication:
     out: CertificateAuthentication = {}  # type: ignore[typeddict-item]
     child_client_root_certificate_chain = el.find("clientRootCertificateChain")
     if child_client_root_certificate_chain is not None:

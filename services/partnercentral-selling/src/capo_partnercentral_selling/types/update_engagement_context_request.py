@@ -29,7 +29,7 @@ class UpdateEngagementContextRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEngagementContextRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateEngagementContextRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["EngagementIdentifier"] = value["engagement_identifier"]
@@ -37,34 +37,34 @@ def serialize_aws_json_1_0(value: UpdateEngagementContextRequest) -> dict:
     import capo_partnercentral_selling.types.date_time
 
     out["EngagementLastModifiedAt"] = (
-        capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
             value["engagement_last_modified_at"]
         )
     )
     import capo_partnercentral_selling.types.engagement_context_type
 
     out["Type"] = (
-        capo_partnercentral_selling.types.engagement_context_type.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.engagement_context_type._serialize_aws_json_1_0(
             value["type"]
         )
     )
     import capo_partnercentral_selling.types.update_engagement_context_payload
 
     out["Payload"] = (
-        capo_partnercentral_selling.types.update_engagement_context_payload.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.update_engagement_context_payload._serialize_aws_json_1_0(
             value["payload"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateEngagementContextRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEngagementContextRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_partnercentral_selling.types.update_engagement_context_payload
 
         out["payload"] = (
-            capo_partnercentral_selling.types.update_engagement_context_payload.redact_sensitive(
+            capo_partnercentral_selling.types.update_engagement_context_payload._redact_sensitive(
                 value["payload"]
             )
         )

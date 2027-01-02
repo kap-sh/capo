@@ -20,7 +20,7 @@ class RemediationOutcome(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemediationOutcome:
+def _deserialize_json(data: dict) -> RemediationOutcome:
     out: RemediationOutcome = {}  # type: ignore[typeddict-item]
     if data.get("ResolvedFindingsCount") is not None:
         out["resolved_findings_count"] = data["ResolvedFindingsCount"]

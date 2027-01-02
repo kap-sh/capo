@@ -9,9 +9,9 @@ MultitrackPolicy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultitrackPolicy) -> str:
+def _serialize_json(value: MultitrackPolicy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MultitrackPolicy:
+def _deserialize_json(data: str) -> MultitrackPolicy:
     return cast(MultitrackPolicy, data)

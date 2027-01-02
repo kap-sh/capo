@@ -16,14 +16,14 @@ class ListOdbNetworksOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListOdbNetworksOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListOdbNetworksOutput:
     out: ListOdbNetworksOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("odbNetworks") is not None:
         import capo_odb.types.odb_network_list
 
-        out["odb_networks"] = capo_odb.types.odb_network_list.deserialize_aws_json_1_0(
+        out["odb_networks"] = capo_odb.types.odb_network_list._deserialize_aws_json_1_0(
             data["odbNetworks"]
         )
     else:

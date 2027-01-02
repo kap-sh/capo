@@ -35,7 +35,7 @@ class UpdateDomainLayoutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainLayoutRequest) -> dict:
+def _serialize_json(value: UpdateDomainLayoutRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateDomainLayoutRequest) -> dict:
     if "layout_type" in value:
         import capo_customer_profiles.types.layout_type
 
-        out["LayoutType"] = capo_customer_profiles.types.layout_type.serialize_json(
+        out["LayoutType"] = capo_customer_profiles.types.layout_type._serialize_json(
             value["layout_type"]
         )
     if "layout" in value:
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateDomainLayoutRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateDomainLayoutRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDomainLayoutRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

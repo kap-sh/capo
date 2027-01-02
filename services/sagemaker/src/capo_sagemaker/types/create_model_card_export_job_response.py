@@ -16,7 +16,7 @@ class CreateModelCardExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateModelCardExportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateModelCardExportJobResponse:
     out: CreateModelCardExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("ModelCardExportJobArn") is not None:
         out["model_card_export_job_arn"] = data["ModelCardExportJobArn"]

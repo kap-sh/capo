@@ -9,9 +9,9 @@ IdentityNameList: TypeAlias = list["capo_quicksight.types.identity_name.Identity
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityNameList) -> list:
+def _serialize_json(value: IdentityNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IdentityNameList:
+def _deserialize_json(data: list) -> IdentityNameList:
     return [item for item in data if item is not None]

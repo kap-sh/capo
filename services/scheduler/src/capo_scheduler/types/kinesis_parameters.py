@@ -14,13 +14,13 @@ class KinesisParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KinesisParameters) -> dict:
+def _serialize_json(value: KinesisParameters) -> dict:
     out: dict = {}
     out["PartitionKey"] = value["partition_key"]
     return out
 
 
-def deserialize_json(data: dict) -> KinesisParameters:
+def _deserialize_json(data: dict) -> KinesisParameters:
     out: KinesisParameters = {}  # type: ignore[typeddict-item]
     if data.get("PartitionKey") is not None:
         out["partition_key"] = data["PartitionKey"]

@@ -9,5 +9,5 @@ MessageUsefulness: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageUsefulness) -> str:
+def _serialize_json(value: MessageUsefulness) -> str:
     return value

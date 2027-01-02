@@ -9,7 +9,7 @@ class GetLandingZoneInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLandingZoneInput) -> dict:
+def _serialize_json(value: GetLandingZoneInput) -> dict:
     out: dict = {}
     out["landingZoneIdentifier"] = value["landing_zone_identifier"]
     return out

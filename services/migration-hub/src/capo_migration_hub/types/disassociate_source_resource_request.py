@@ -29,7 +29,7 @@ class DisassociateSourceResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateSourceResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateSourceResourceRequest) -> dict:
     out: dict = {}
     out["ProgressUpdateStream"] = value["progress_update_stream"]
     out["MigrationTaskName"] = value["migration_task_name"]

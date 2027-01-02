@@ -9,9 +9,9 @@ ApiKeyCredentialLocation: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApiKeyCredentialLocation) -> str:
+def _serialize_json(value: ApiKeyCredentialLocation) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ApiKeyCredentialLocation:
+def _deserialize_json(data: str) -> ApiKeyCredentialLocation:
     return cast(ApiKeyCredentialLocation, data)

@@ -17,31 +17,31 @@ class OutboundRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutboundRequest) -> dict:
+def _serialize_json(value: OutboundRequest) -> dict:
     out: dict = {}
     out["clientToken"] = value["client_token"]
     import capo_connectcampaignsv2.types.time_stamp
 
-    out["expirationTime"] = capo_connectcampaignsv2.types.time_stamp.serialize_json(
+    out["expirationTime"] = capo_connectcampaignsv2.types.time_stamp._serialize_json(
         value["expiration_time"]
     )
     import capo_connectcampaignsv2.types.channel_subtype_parameters
 
     out["channelSubtypeParameters"] = (
-        capo_connectcampaignsv2.types.channel_subtype_parameters.serialize_json(
+        capo_connectcampaignsv2.types.channel_subtype_parameters._serialize_json(
             value["channel_subtype_parameters"]
         )
     )
     return out
 
 
-def redact_sensitive(value: OutboundRequest) -> dict[str, Any]:
+def _redact_sensitive(value: OutboundRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_subtype_parameters" in value:
         import capo_connectcampaignsv2.types.channel_subtype_parameters
 
         out["channel_subtype_parameters"] = (
-            capo_connectcampaignsv2.types.channel_subtype_parameters.redact_sensitive(
+            capo_connectcampaignsv2.types.channel_subtype_parameters._redact_sensitive(
                 value["channel_subtype_parameters"]
             )
         )

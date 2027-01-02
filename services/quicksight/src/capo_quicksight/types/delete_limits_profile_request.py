@@ -17,6 +17,6 @@ class DeleteLimitsProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLimitsProfileRequest) -> dict:
+def _serialize_json(value: DeleteLimitsProfileRequest) -> dict:
     out: dict = {}
     return out

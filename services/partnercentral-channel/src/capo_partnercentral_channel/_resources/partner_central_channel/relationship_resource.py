@@ -137,7 +137,7 @@ class RelationshipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRelationship")
         )
         input_: capo_partnercentral_channel.types.create_relationship_request.CreateRelationshipRequest = {
@@ -217,7 +217,7 @@ class RelationshipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRelationship")
         )
         input_: capo_partnercentral_channel.types.get_relationship_request.GetRelationshipRequest = {
@@ -290,7 +290,7 @@ class RelationshipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRelationship")
         )
         input_: capo_partnercentral_channel.types.update_relationship_request.UpdateRelationshipRequest = {
@@ -361,7 +361,7 @@ class RelationshipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRelationship")
         )
         input_: capo_partnercentral_channel.types.delete_relationship_request.DeleteRelationshipRequest = {
@@ -446,7 +446,7 @@ class RelationshipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRelationships")
         )
         input_: capo_partnercentral_channel.types.list_relationships_request.ListRelationshipsRequest = {
@@ -561,7 +561,7 @@ class AsyncRelationshipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRelationship")
         )
         input_: capo_partnercentral_channel.types.create_relationship_request.CreateRelationshipRequest = {
@@ -642,7 +642,7 @@ class AsyncRelationshipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRelationship")
         )
         input_: capo_partnercentral_channel.types.get_relationship_request.GetRelationshipRequest = {
@@ -716,7 +716,7 @@ class AsyncRelationshipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRelationship")
         )
         input_: capo_partnercentral_channel.types.update_relationship_request.UpdateRelationshipRequest = {
@@ -788,7 +788,7 @@ class AsyncRelationshipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRelationship")
         )
         input_: capo_partnercentral_channel.types.delete_relationship_request.DeleteRelationshipRequest = {
@@ -874,7 +874,7 @@ class AsyncRelationshipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRelationships")
         )
         input_: capo_partnercentral_channel.types.list_relationships_request.ListRelationshipsRequest = {

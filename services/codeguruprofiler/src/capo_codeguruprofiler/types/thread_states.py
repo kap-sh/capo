@@ -6,9 +6,9 @@ ThreadStates: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreadStates) -> list:
+def _serialize_json(value: ThreadStates) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ThreadStates:
+def _deserialize_json(data: list) -> ThreadStates:
     return [item for item in data if item is not None]

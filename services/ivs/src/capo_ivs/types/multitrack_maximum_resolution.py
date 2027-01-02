@@ -10,9 +10,9 @@ MultitrackMaximumResolution: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultitrackMaximumResolution) -> str:
+def _serialize_json(value: MultitrackMaximumResolution) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MultitrackMaximumResolution:
+def _deserialize_json(data: str) -> MultitrackMaximumResolution:
     return cast(MultitrackMaximumResolution, data)

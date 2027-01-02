@@ -20,6 +20,6 @@ class ListThirdPartyCostsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThirdPartyCostsRequest) -> dict:
+def _serialize_json(value: ListThirdPartyCostsRequest) -> dict:
     out: dict = {}
     return out

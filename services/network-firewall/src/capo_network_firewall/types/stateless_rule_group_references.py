@@ -11,20 +11,20 @@ StatelessRuleGroupReferences: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StatelessRuleGroupReferences) -> list:
+def _serialize_aws_json_1_0(value: StatelessRuleGroupReferences) -> list:
     import capo_network_firewall.types.stateless_rule_group_reference
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.stateless_rule_group_reference.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_rule_group_reference._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> StatelessRuleGroupReferences:
+def _deserialize_aws_json_1_0(data: list) -> StatelessRuleGroupReferences:
     import capo_network_firewall.types.stateless_rule_group_reference
 
     out: StatelessRuleGroupReferences = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> StatelessRuleGroupReferences:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.stateless_rule_group_reference.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_rule_group_reference._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> StatelessRuleGroupReferences:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StatelessRuleGroupReferences) -> list:
+def _serialize_cbor(value: StatelessRuleGroupReferences) -> list:
     import capo_network_firewall.types.stateless_rule_group_reference
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.stateless_rule_group_reference.serialize_cbor(
+            capo_network_firewall.types.stateless_rule_group_reference._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> StatelessRuleGroupReferences:
+def _deserialize_cbor(data: list) -> StatelessRuleGroupReferences:
     import capo_network_firewall.types.stateless_rule_group_reference
 
     out: StatelessRuleGroupReferences = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> StatelessRuleGroupReferences:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.stateless_rule_group_reference.deserialize_cbor(
+            capo_network_firewall.types.stateless_rule_group_reference._deserialize_cbor(
                 item
             )
         )

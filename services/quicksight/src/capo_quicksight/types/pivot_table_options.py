@@ -62,33 +62,35 @@ class PivotTableOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableOptions) -> dict:
+def _serialize_json(value: PivotTableOptions) -> dict:
     out: dict = {}
     if "metric_placement" in value:
         import capo_quicksight.types.pivot_table_metric_placement
 
         out["MetricPlacement"] = (
-            capo_quicksight.types.pivot_table_metric_placement.serialize_json(
+            capo_quicksight.types.pivot_table_metric_placement._serialize_json(
                 value["metric_placement"]
             )
         )
     if "single_metric_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["SingleMetricVisibility"] = capo_quicksight.types.visibility.serialize_json(
-            value["single_metric_visibility"]
+        out["SingleMetricVisibility"] = (
+            capo_quicksight.types.visibility._serialize_json(
+                value["single_metric_visibility"]
+            )
         )
     if "column_names_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["ColumnNamesVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["ColumnNamesVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["column_names_visibility"]
         )
     if "toggle_buttons_visibility" in value:
         import capo_quicksight.types.visibility
 
         out["ToggleButtonsVisibility"] = (
-            capo_quicksight.types.visibility.serialize_json(
+            capo_quicksight.types.visibility._serialize_json(
                 value["toggle_buttons_visibility"]
             )
         )
@@ -96,27 +98,27 @@ def serialize_json(value: PivotTableOptions) -> dict:
         import capo_quicksight.types.table_cell_style
 
         out["ColumnHeaderStyle"] = (
-            capo_quicksight.types.table_cell_style.serialize_json(
+            capo_quicksight.types.table_cell_style._serialize_json(
                 value["column_header_style"]
             )
         )
     if "row_header_style" in value:
         import capo_quicksight.types.table_cell_style
 
-        out["RowHeaderStyle"] = capo_quicksight.types.table_cell_style.serialize_json(
+        out["RowHeaderStyle"] = capo_quicksight.types.table_cell_style._serialize_json(
             value["row_header_style"]
         )
     if "cell_style" in value:
         import capo_quicksight.types.table_cell_style
 
-        out["CellStyle"] = capo_quicksight.types.table_cell_style.serialize_json(
+        out["CellStyle"] = capo_quicksight.types.table_cell_style._serialize_json(
             value["cell_style"]
         )
     if "row_field_names_style" in value:
         import capo_quicksight.types.table_cell_style
 
         out["RowFieldNamesStyle"] = (
-            capo_quicksight.types.table_cell_style.serialize_json(
+            capo_quicksight.types.table_cell_style._serialize_json(
                 value["row_field_names_style"]
             )
         )
@@ -124,7 +126,7 @@ def serialize_json(value: PivotTableOptions) -> dict:
         import capo_quicksight.types.row_alternate_color_options
 
         out["RowAlternateColorOptions"] = (
-            capo_quicksight.types.row_alternate_color_options.serialize_json(
+            capo_quicksight.types.row_alternate_color_options._serialize_json(
                 value["row_alternate_color_options"]
             )
         )
@@ -132,7 +134,7 @@ def serialize_json(value: PivotTableOptions) -> dict:
         import capo_quicksight.types.visibility
 
         out["CollapsedRowDimensionsVisibility"] = (
-            capo_quicksight.types.visibility.serialize_json(
+            capo_quicksight.types.visibility._serialize_json(
                 value["collapsed_row_dimensions_visibility"]
             )
         )
@@ -140,7 +142,7 @@ def serialize_json(value: PivotTableOptions) -> dict:
         import capo_quicksight.types.pivot_table_rows_layout
 
         out["RowsLayout"] = (
-            capo_quicksight.types.pivot_table_rows_layout.serialize_json(
+            capo_quicksight.types.pivot_table_rows_layout._serialize_json(
                 value["rows_layout"]
             )
         )
@@ -148,7 +150,7 @@ def serialize_json(value: PivotTableOptions) -> dict:
         import capo_quicksight.types.pivot_table_rows_label_options
 
         out["RowsLabelOptions"] = (
-            capo_quicksight.types.pivot_table_rows_label_options.serialize_json(
+            capo_quicksight.types.pivot_table_rows_label_options._serialize_json(
                 value["rows_label_options"]
             )
         )
@@ -157,13 +159,13 @@ def serialize_json(value: PivotTableOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PivotTableOptions:
+def _deserialize_json(data: dict) -> PivotTableOptions:
     out: PivotTableOptions = {}  # type: ignore[typeddict-item]
     if data.get("MetricPlacement") is not None:
         import capo_quicksight.types.pivot_table_metric_placement
 
         out["metric_placement"] = (
-            capo_quicksight.types.pivot_table_metric_placement.deserialize_json(
+            capo_quicksight.types.pivot_table_metric_placement._deserialize_json(
                 data["MetricPlacement"]
             )
         )
@@ -171,7 +173,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.visibility
 
         out["single_metric_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["SingleMetricVisibility"]
             )
         )
@@ -179,7 +181,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.visibility
 
         out["column_names_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["ColumnNamesVisibility"]
             )
         )
@@ -187,7 +189,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.visibility
 
         out["toggle_buttons_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["ToggleButtonsVisibility"]
             )
         )
@@ -195,7 +197,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.table_cell_style
 
         out["column_header_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["ColumnHeaderStyle"]
             )
         )
@@ -203,21 +205,21 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.table_cell_style
 
         out["row_header_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["RowHeaderStyle"]
             )
         )
     if data.get("CellStyle") is not None:
         import capo_quicksight.types.table_cell_style
 
-        out["cell_style"] = capo_quicksight.types.table_cell_style.deserialize_json(
+        out["cell_style"] = capo_quicksight.types.table_cell_style._deserialize_json(
             data["CellStyle"]
         )
     if data.get("RowFieldNamesStyle") is not None:
         import capo_quicksight.types.table_cell_style
 
         out["row_field_names_style"] = (
-            capo_quicksight.types.table_cell_style.deserialize_json(
+            capo_quicksight.types.table_cell_style._deserialize_json(
                 data["RowFieldNamesStyle"]
             )
         )
@@ -225,7 +227,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.row_alternate_color_options
 
         out["row_alternate_color_options"] = (
-            capo_quicksight.types.row_alternate_color_options.deserialize_json(
+            capo_quicksight.types.row_alternate_color_options._deserialize_json(
                 data["RowAlternateColorOptions"]
             )
         )
@@ -233,7 +235,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.visibility
 
         out["collapsed_row_dimensions_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["CollapsedRowDimensionsVisibility"]
             )
         )
@@ -241,7 +243,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.pivot_table_rows_layout
 
         out["rows_layout"] = (
-            capo_quicksight.types.pivot_table_rows_layout.deserialize_json(
+            capo_quicksight.types.pivot_table_rows_layout._deserialize_json(
                 data["RowsLayout"]
             )
         )
@@ -249,7 +251,7 @@ def deserialize_json(data: dict) -> PivotTableOptions:
         import capo_quicksight.types.pivot_table_rows_label_options
 
         out["rows_label_options"] = (
-            capo_quicksight.types.pivot_table_rows_label_options.deserialize_json(
+            capo_quicksight.types.pivot_table_rows_label_options._deserialize_json(
                 data["RowsLabelOptions"]
             )
         )

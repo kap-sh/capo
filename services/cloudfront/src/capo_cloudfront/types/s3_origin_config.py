@@ -19,7 +19,7 @@ class S3OriginConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3OriginConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3OriginConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "OriginAccessIdentity").text = str(
         value.get("origin_access_identity", "")
@@ -28,7 +28,7 @@ def serialize_xml(value: S3OriginConfig, parent: Element, tag: str) -> None:
         SubElement(el, "OriginReadTimeout").text = str(value["origin_read_timeout"])
 
 
-def deserialize_xml(el: Element) -> S3OriginConfig:
+def _deserialize_xml(el: Element) -> S3OriginConfig:
     out: S3OriginConfig = {}  # type: ignore[typeddict-item]
     child_origin_access_identity = el.find("OriginAccessIdentity")
     if child_origin_access_identity is not None:

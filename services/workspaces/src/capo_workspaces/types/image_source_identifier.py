@@ -36,7 +36,7 @@ ImageSourceIdentifier: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImageSourceIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: ImageSourceIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImageSourceIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: ImageSourceIdentifier) -> dict:
         raise SerializationError("ImageSourceIdentifier: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImageSourceIdentifier:
+def _deserialize_aws_json_1_1(data: dict) -> ImageSourceIdentifier:
     if data.get("Ec2ImportTaskId") is not None:
         return {"Ec2ImportTaskId": data["Ec2ImportTaskId"]}
     elif data.get("ImageBuildVersionArn") is not None:
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageSourceIdentifier:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImageSourceIdentifier) -> dict:
+def _serialize_cbor(value: ImageSourceIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImageSourceIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -83,7 +83,7 @@ def serialize_cbor(value: ImageSourceIdentifier) -> dict:
         raise SerializationError("ImageSourceIdentifier: no variant present")
 
 
-def deserialize_cbor(data: dict) -> ImageSourceIdentifier:
+def _deserialize_cbor(data: dict) -> ImageSourceIdentifier:
     if data.get("Ec2ImportTaskId") is not None:
         return {"Ec2ImportTaskId": data["Ec2ImportTaskId"]}
     elif data.get("ImageBuildVersionArn") is not None:

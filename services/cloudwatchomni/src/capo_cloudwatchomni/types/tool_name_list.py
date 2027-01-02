@@ -9,5 +9,5 @@ ToolNameList: TypeAlias = list["capo_cloudwatchomni.types.tool_name.ToolName"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ToolNameList:
+def _deserialize_cbor(data: list) -> ToolNameList:
     return [item for item in data if item is not None]

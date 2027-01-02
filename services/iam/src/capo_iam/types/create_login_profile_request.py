@@ -25,7 +25,7 @@ class CreateLoginProfileRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateLoginProfileRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -49,7 +49,7 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: CreateLoginProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLoginProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

@@ -6,9 +6,9 @@ ResourceValueType: TypeAlias = Literal["RESOURCE_ID",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceValueType) -> str:
+def _serialize_aws_json_1_1(value: ResourceValueType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ResourceValueType:
+def _deserialize_aws_json_1_1(data: str) -> ResourceValueType:
     return cast(ResourceValueType, data)

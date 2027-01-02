@@ -21,7 +21,7 @@ ReportOutputConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportOutputConfiguration) -> dict:
+def _serialize_json(value: ReportOutputConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReportOutputConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ReportOutputConfiguration) -> dict:
         import capo_resiliencehubv2.types.s3_report_output_configuration
 
         return {
-            "s3": capo_resiliencehubv2.types.s3_report_output_configuration.serialize_json(
+            "s3": capo_resiliencehubv2.types.s3_report_output_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: ReportOutputConfiguration) -> dict:
         raise SerializationError("ReportOutputConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ReportOutputConfiguration:
+def _deserialize_json(data: dict) -> ReportOutputConfiguration:
     if data.get("s3") is not None:
         import capo_resiliencehubv2.types.s3_report_output_configuration
 
         return {
-            "s3": capo_resiliencehubv2.types.s3_report_output_configuration.deserialize_json(
+            "s3": capo_resiliencehubv2.types.s3_report_output_configuration._deserialize_json(
                 data["s3"]
             )
         }

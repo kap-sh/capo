@@ -26,13 +26,13 @@ class StartStreamEncryptionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartStreamEncryptionInput) -> dict:
+def _serialize_aws_json_1_1(value: StartStreamEncryptionInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
     import capo_kinesis.types.encryption_type
 
-    out["EncryptionType"] = capo_kinesis.types.encryption_type.serialize_aws_json_1_1(
+    out["EncryptionType"] = capo_kinesis.types.encryption_type._serialize_aws_json_1_1(
         value["encryption_type"]
     )
     out["KeyId"] = value["key_id"]

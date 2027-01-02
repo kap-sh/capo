@@ -34,7 +34,7 @@ class IndexedRecoveryPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IndexedRecoveryPoint:
+def _deserialize_json(data: dict) -> IndexedRecoveryPoint:
     out: IndexedRecoveryPoint = {}  # type: ignore[typeddict-item]
     if data.get("RecoveryPointArn") is not None:
         out["recovery_point_arn"] = data["RecoveryPointArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> IndexedRecoveryPoint:
     if data.get("BackupCreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["backup_creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["backup_creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["BackupCreationDate"]
         )
     if data.get("ResourceType") is not None:
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> IndexedRecoveryPoint:
     if data.get("IndexCreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["index_creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["index_creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["IndexCreationDate"]
         )
     if data.get("IndexStatus") is not None:
         import capo_backup.types.index_status
 
-        out["index_status"] = capo_backup.types.index_status.deserialize_json(
+        out["index_status"] = capo_backup.types.index_status._deserialize_json(
             data["IndexStatus"]
         )
     if data.get("IndexStatusMessage") is not None:

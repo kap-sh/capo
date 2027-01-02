@@ -18,7 +18,7 @@ class MatchedStatement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MatchedStatement:
+def _deserialize_json(data: dict) -> MatchedStatement:
     out: MatchedStatement = {}  # type: ignore[typeddict-item]
     if data.get("sid") is not None:
         out["sid"] = data["sid"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> MatchedStatement:
         import capo_iam_toolbox.types.statement_effect
 
         out["evaluated_effect"] = (
-            capo_iam_toolbox.types.statement_effect.deserialize_json(
+            capo_iam_toolbox.types.statement_effect._deserialize_json(
                 data["evaluatedEffect"]
             )
         )

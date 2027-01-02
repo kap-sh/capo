@@ -16,21 +16,21 @@ class RedshiftQueryEngineAwsDataCatalogStorageConfiguration(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: RedshiftQueryEngineAwsDataCatalogStorageConfiguration,
 ) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.aws_data_catalog_table_names
 
     out["tableNames"] = (
-        capo_bedrock_agent.types.aws_data_catalog_table_names.serialize_json(
+        capo_bedrock_agent.types.aws_data_catalog_table_names._serialize_json(
             value["table_names"]
         )
     )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> RedshiftQueryEngineAwsDataCatalogStorageConfiguration:
     out: RedshiftQueryEngineAwsDataCatalogStorageConfiguration = {}  # type: ignore[typeddict-item]
@@ -38,7 +38,7 @@ def deserialize_json(
         import capo_bedrock_agent.types.aws_data_catalog_table_names
 
         out["table_names"] = (
-            capo_bedrock_agent.types.aws_data_catalog_table_names.deserialize_json(
+            capo_bedrock_agent.types.aws_data_catalog_table_names._deserialize_json(
                 data["tableNames"]
             )
         )

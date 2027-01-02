@@ -19,7 +19,7 @@ class TrainingDataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainingDataConfig) -> dict:
+def _serialize_json(value: TrainingDataConfig) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["s3Uri"] = value["s3_uri"]
@@ -27,14 +27,14 @@ def serialize_json(value: TrainingDataConfig) -> dict:
         import capo_bedrock.types.invocation_logs_config
 
         out["invocationLogsConfig"] = (
-            capo_bedrock.types.invocation_logs_config.serialize_json(
+            capo_bedrock.types.invocation_logs_config._serialize_json(
                 value["invocation_logs_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TrainingDataConfig:
+def _deserialize_json(data: dict) -> TrainingDataConfig:
     out: TrainingDataConfig = {}  # type: ignore[typeddict-item]
     if data.get("s3Uri") is not None:
         out["s3_uri"] = data["s3Uri"]
@@ -42,20 +42,20 @@ def deserialize_json(data: dict) -> TrainingDataConfig:
         import capo_bedrock.types.invocation_logs_config
 
         out["invocation_logs_config"] = (
-            capo_bedrock.types.invocation_logs_config.deserialize_json(
+            capo_bedrock.types.invocation_logs_config._deserialize_json(
                 data["invocationLogsConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TrainingDataConfig) -> dict[str, Any]:
+def _redact_sensitive(value: TrainingDataConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "invocation_logs_config" in value:
         import capo_bedrock.types.invocation_logs_config
 
         out["invocation_logs_config"] = (
-            capo_bedrock.types.invocation_logs_config.redact_sensitive(
+            capo_bedrock.types.invocation_logs_config._redact_sensitive(
                 value["invocation_logs_config"]
             )
         )

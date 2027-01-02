@@ -22,7 +22,7 @@ class GetUserDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUserDetailsResponse:
+def _deserialize_json(data: dict) -> GetUserDetailsResponse:
     out: GetUserDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("userId") is not None:
         out["user_id"] = data["userId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GetUserDetailsResponse:
     if data.get("primaryEmail") is not None:
         import capo_codecatalyst.types.email_address
 
-        out["primary_email"] = capo_codecatalyst.types.email_address.deserialize_json(
+        out["primary_email"] = capo_codecatalyst.types.email_address._deserialize_json(
             data["primaryEmail"]
         )
     if data.get("version") is not None:

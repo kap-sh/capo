@@ -14,14 +14,14 @@ class IAMConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IAMConfiguration) -> dict:
+def _serialize_json(value: IAMConfiguration) -> dict:
     out: dict = {}
     if "system_role" in value:
         out["systemRole"] = value["system_role"]
     return out
 
 
-def deserialize_json(data: dict) -> IAMConfiguration:
+def _deserialize_json(data: dict) -> IAMConfiguration:
     out: IAMConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("systemRole") is not None:
         out["system_role"] = data["systemRole"]

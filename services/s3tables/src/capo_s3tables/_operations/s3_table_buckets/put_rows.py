@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_s3tables.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_s3tables.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_s3tables.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_s3tables.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalServerErrorException":
-            raise capo_s3tables.errors.internal_server_error_exception.InternalServerErrorException.from_json(
+            raise capo_s3tables.errors.internal_server_error_exception.InternalServerErrorException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_s3tables.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_s3tables.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_s3tables.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_s3tables.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_s3tables.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_s3tables.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -68,7 +68,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_s3tables.types.put_rows_response.PutRowsResponse:
     out: capo_s3tables.types.put_rows_response.PutRowsResponse = (
-        capo_s3tables.types.put_rows_response.deserialize_json(
+        capo_s3tables.types.put_rows_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -79,7 +79,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3tables.types.put_rows_response.PutRowsResponse:
     out: capo_s3tables.types.put_rows_response.PutRowsResponse = (
-        capo_s3tables.types.put_rows_response.deserialize_json(
+        capo_s3tables.types.put_rows_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -142,11 +142,11 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "payload_format" in input_:
         headers["x-amz-payload-format"] = (
-            capo_s3tables.types.payload_format.serialize_json(input_["payload_format"])
+            capo_s3tables.types.payload_format._serialize_json(input_["payload_format"])
         )
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3tables.types.checksum_algorithm.serialize_json(
+            capo_s3tables.types.checksum_algorithm._serialize_json(
                 input_["checksum_algorithm"]
             )
         )

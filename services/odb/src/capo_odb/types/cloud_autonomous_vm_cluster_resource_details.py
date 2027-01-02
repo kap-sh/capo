@@ -16,7 +16,7 @@ class CloudAutonomousVmClusterResourceDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmClusterResourceDetails:
+def _deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmClusterResourceDetails:
     out: CloudAutonomousVmClusterResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("cloudAutonomousVmClusterId") is not None:
         out["cloud_autonomous_vm_cluster_id"] = data["cloudAutonomousVmClusterId"]

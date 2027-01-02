@@ -36,7 +36,7 @@ class ManagedRuleGroupStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedRuleGroupStatement) -> dict:
+def _serialize_aws_json_1_1(value: ManagedRuleGroupStatement) -> dict:
     out: dict = {}
     out["VendorName"] = value["vendor_name"]
     out["Name"] = value["name"]
@@ -45,20 +45,20 @@ def serialize_aws_json_1_1(value: ManagedRuleGroupStatement) -> dict:
     if "excluded_rules" in value:
         import capo_wafv2.types.excluded_rules
 
-        out["ExcludedRules"] = capo_wafv2.types.excluded_rules.serialize_aws_json_1_1(
+        out["ExcludedRules"] = capo_wafv2.types.excluded_rules._serialize_aws_json_1_1(
             value["excluded_rules"]
         )
     if "scope_down_statement" in value:
         import capo_wafv2.types.statement
 
-        out["ScopeDownStatement"] = capo_wafv2.types.statement.serialize_aws_json_1_1(
+        out["ScopeDownStatement"] = capo_wafv2.types.statement._serialize_aws_json_1_1(
             value["scope_down_statement"]
         )
     if "managed_rule_group_configs" in value:
         import capo_wafv2.types.managed_rule_group_configs
 
         out["ManagedRuleGroupConfigs"] = (
-            capo_wafv2.types.managed_rule_group_configs.serialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_group_configs._serialize_aws_json_1_1(
                 value["managed_rule_group_configs"]
             )
         )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: ManagedRuleGroupStatement) -> dict:
         import capo_wafv2.types.rule_action_overrides
 
         out["RuleActionOverrides"] = (
-            capo_wafv2.types.rule_action_overrides.serialize_aws_json_1_1(
+            capo_wafv2.types.rule_action_overrides._serialize_aws_json_1_1(
                 value["rule_action_overrides"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupStatement:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupStatement:
     out: ManagedRuleGroupStatement = {}  # type: ignore[typeddict-item]
     if data.get("VendorName") is not None:
         out["vendor_name"] = data["VendorName"]
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupStatement:
         import capo_wafv2.types.excluded_rules
 
         out["excluded_rules"] = (
-            capo_wafv2.types.excluded_rules.deserialize_aws_json_1_1(
+            capo_wafv2.types.excluded_rules._deserialize_aws_json_1_1(
                 data["ExcludedRules"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupStatement:
         import capo_wafv2.types.statement
 
         out["scope_down_statement"] = (
-            capo_wafv2.types.statement.deserialize_aws_json_1_1(
+            capo_wafv2.types.statement._deserialize_aws_json_1_1(
                 data["ScopeDownStatement"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupStatement:
         import capo_wafv2.types.managed_rule_group_configs
 
         out["managed_rule_group_configs"] = (
-            capo_wafv2.types.managed_rule_group_configs.deserialize_aws_json_1_1(
+            capo_wafv2.types.managed_rule_group_configs._deserialize_aws_json_1_1(
                 data["ManagedRuleGroupConfigs"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedRuleGroupStatement:
         import capo_wafv2.types.rule_action_overrides
 
         out["rule_action_overrides"] = (
-            capo_wafv2.types.rule_action_overrides.deserialize_aws_json_1_1(
+            capo_wafv2.types.rule_action_overrides._deserialize_aws_json_1_1(
                 data["RuleActionOverrides"]
             )
         )

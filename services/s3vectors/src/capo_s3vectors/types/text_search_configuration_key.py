@@ -14,7 +14,7 @@ class TextSearchConfigurationKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextSearchConfigurationKey) -> dict:
+def _serialize_json(value: TextSearchConfigurationKey) -> dict:
     out: dict = {}
     out["metadataKey"] = value["metadata_key"]
     return out

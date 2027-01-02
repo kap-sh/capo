@@ -18,7 +18,7 @@ class HostedZoneFailureReasons(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HostedZoneFailureReasons:
+def _deserialize_xml(el: Element) -> HostedZoneFailureReasons:
     out: HostedZoneFailureReasons = {}  # type: ignore[typeddict-item]
     child_accelerated_recovery = el.find("AcceleratedRecovery")
     if child_accelerated_recovery is not None:

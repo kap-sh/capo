@@ -27,7 +27,7 @@ class FunctionConfigurationEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionConfigurationEnvironment) -> dict:
+def _serialize_json(value: FunctionConfigurationEnvironment) -> dict:
     out: dict = {}
     if "access_sysfs" in value:
         out["AccessSysfs"] = value["access_sysfs"]
@@ -35,7 +35,7 @@ def serialize_json(value: FunctionConfigurationEnvironment) -> dict:
         import capo_greengrass.types.function_execution_config
 
         out["Execution"] = (
-            capo_greengrass.types.function_execution_config.serialize_json(
+            capo_greengrass.types.function_execution_config._serialize_json(
                 value["execution"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_json(value: FunctionConfigurationEnvironment) -> dict:
         import capo_greengrass.types.__list_of_resource_access_policy
 
         out["ResourceAccessPolicies"] = (
-            capo_greengrass.types.__list_of_resource_access_policy.serialize_json(
+            capo_greengrass.types.__list_of_resource_access_policy._serialize_json(
                 value["resource_access_policies"]
             )
         )
     if "variables" in value:
         import capo_greengrass.types.__map_of__string
 
-        out["Variables"] = capo_greengrass.types.__map_of__string.serialize_json(
+        out["Variables"] = capo_greengrass.types.__map_of__string._serialize_json(
             value["variables"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FunctionConfigurationEnvironment:
+def _deserialize_json(data: dict) -> FunctionConfigurationEnvironment:
     out: FunctionConfigurationEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("AccessSysfs") is not None:
         out["access_sysfs"] = data["AccessSysfs"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> FunctionConfigurationEnvironment:
         import capo_greengrass.types.function_execution_config
 
         out["execution"] = (
-            capo_greengrass.types.function_execution_config.deserialize_json(
+            capo_greengrass.types.function_execution_config._deserialize_json(
                 data["Execution"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_json(data: dict) -> FunctionConfigurationEnvironment:
         import capo_greengrass.types.__list_of_resource_access_policy
 
         out["resource_access_policies"] = (
-            capo_greengrass.types.__list_of_resource_access_policy.deserialize_json(
+            capo_greengrass.types.__list_of_resource_access_policy._deserialize_json(
                 data["ResourceAccessPolicies"]
             )
         )
     if data.get("Variables") is not None:
         import capo_greengrass.types.__map_of__string
 
-        out["variables"] = capo_greengrass.types.__map_of__string.deserialize_json(
+        out["variables"] = capo_greengrass.types.__map_of__string._deserialize_json(
             data["Variables"]
         )
     return out

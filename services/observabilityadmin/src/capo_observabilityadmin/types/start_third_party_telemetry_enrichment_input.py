@@ -20,20 +20,20 @@ class StartThirdPartyTelemetryEnrichmentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartThirdPartyTelemetryEnrichmentInput) -> dict:
+def _serialize_json(value: StartThirdPartyTelemetryEnrichmentInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_observabilityadmin.types.telemetry_source_configuration_input
 
     out["TelemetrySourceConfiguration"] = (
-        capo_observabilityadmin.types.telemetry_source_configuration_input.serialize_json(
+        capo_observabilityadmin.types.telemetry_source_configuration_input._serialize_json(
             value["telemetry_source_configuration"]
         )
     )
     if "tags" in value:
         import capo_observabilityadmin.types.tag_map_input
 
-        out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+        out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
             value["tags"]
         )
     return out

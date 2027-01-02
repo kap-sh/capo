@@ -37,7 +37,7 @@ class LineageEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LineageEventSummary:
+def _deserialize_json(data: dict) -> LineageEventSummary:
     out: LineageEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -47,20 +47,20 @@ def deserialize_json(data: dict) -> LineageEventSummary:
         import capo_datazone.types.lineage_event_processing_status
 
         out["processing_status"] = (
-            capo_datazone.types.lineage_event_processing_status.deserialize_json(
+            capo_datazone.types.lineage_event_processing_status._deserialize_json(
                 data["processingStatus"]
             )
         )
     if data.get("eventTime") is not None:
         import capo_datazone.types._prelude.timestamp
 
-        out["event_time"] = capo_datazone.types._prelude.timestamp.deserialize_json(
+        out["event_time"] = capo_datazone.types._prelude.timestamp._deserialize_json(
             data["eventTime"]
         )
     if data.get("eventSummary") is not None:
         import capo_datazone.types.event_summary
 
-        out["event_summary"] = capo_datazone.types.event_summary.deserialize_json(
+        out["event_summary"] = capo_datazone.types.event_summary._deserialize_json(
             data["eventSummary"]
         )
     if data.get("createdBy") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> LineageEventSummary:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     return out

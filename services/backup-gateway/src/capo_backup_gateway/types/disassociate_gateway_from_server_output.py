@@ -14,7 +14,7 @@ class DisassociateGatewayFromServerOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DisassociateGatewayFromServerOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DisassociateGatewayFromServerOutput:
     out: DisassociateGatewayFromServerOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_0(data: dict) -> DisassociateGatewayFromServerOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DisassociateGatewayFromServerOutput:
+def _deserialize_cbor(data: dict) -> DisassociateGatewayFromServerOutput:
     out: DisassociateGatewayFromServerOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayArn") is not None:
         out["gateway_arn"] = data["GatewayArn"]

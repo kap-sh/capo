@@ -43,7 +43,7 @@ class CreateIdMappingWorkflowInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateIdMappingWorkflowInput) -> dict:
+def _serialize_json(value: CreateIdMappingWorkflowInput) -> dict:
     out: dict = {}
     out["workflowName"] = value["workflow_name"]
     if "description" in value:
@@ -51,7 +51,7 @@ def serialize_json(value: CreateIdMappingWorkflowInput) -> dict:
     import capo_entityresolution.types.id_mapping_workflow_input_source_config
 
     out["inputSourceConfig"] = (
-        capo_entityresolution.types.id_mapping_workflow_input_source_config.serialize_json(
+        capo_entityresolution.types.id_mapping_workflow_input_source_config._serialize_json(
             value["input_source_config"]
         )
     )
@@ -59,14 +59,14 @@ def serialize_json(value: CreateIdMappingWorkflowInput) -> dict:
         import capo_entityresolution.types.id_mapping_workflow_output_source_config
 
         out["outputSourceConfig"] = (
-            capo_entityresolution.types.id_mapping_workflow_output_source_config.serialize_json(
+            capo_entityresolution.types.id_mapping_workflow_output_source_config._serialize_json(
                 value["output_source_config"]
             )
         )
     import capo_entityresolution.types.id_mapping_techniques
 
     out["idMappingTechniques"] = (
-        capo_entityresolution.types.id_mapping_techniques.serialize_json(
+        capo_entityresolution.types.id_mapping_techniques._serialize_json(
             value["id_mapping_techniques"]
         )
     )
@@ -74,7 +74,7 @@ def serialize_json(value: CreateIdMappingWorkflowInput) -> dict:
         import capo_entityresolution.types.id_mapping_incremental_run_config
 
         out["incrementalRunConfig"] = (
-            capo_entityresolution.types.id_mapping_incremental_run_config.serialize_json(
+            capo_entityresolution.types.id_mapping_incremental_run_config._serialize_json(
                 value["incremental_run_config"]
             )
         )
@@ -83,5 +83,5 @@ def serialize_json(value: CreateIdMappingWorkflowInput) -> dict:
     if "tags" in value:
         import capo_entityresolution.types.tag_map
 
-        out["tags"] = capo_entityresolution.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_entityresolution.types.tag_map._serialize_json(value["tags"])
     return out

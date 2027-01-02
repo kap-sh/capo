@@ -13,20 +13,20 @@ AvailableSolutionStackDetailsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AvailableSolutionStackDetailsList:
+def _deserialize_query(el: Element) -> AvailableSolutionStackDetailsList:
     import capo_elastic_beanstalk.types.solution_stack_description
 
     out: AvailableSolutionStackDetailsList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.solution_stack_description.deserialize_query(
+            capo_elastic_beanstalk.types.solution_stack_description._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> AvailableSolutionStackDetailsList:
     import capo_elastic_beanstalk.types.solution_stack_description
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: AvailableSolutionStackDetailsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.solution_stack_description.deserialize_query(
+            capo_elastic_beanstalk.types.solution_stack_description._deserialize_query(
                 child
             )
         )

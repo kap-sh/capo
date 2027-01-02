@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_appstream.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException.from_cbor(
+            raise capo_appstream.errors.operation_not_permitted_exception.OperationNotPermittedException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_appstream.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.stop_image_builder_result.StopImageBuilderResult:
     out: capo_appstream.types.stop_image_builder_result.StopImageBuilderResult = (
-        capo_appstream.types.stop_image_builder_result.deserialize_cbor(
+        capo_appstream.types.stop_image_builder_result._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -60,7 +60,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appstream.types.stop_image_builder_result.StopImageBuilderResult:
     out: capo_appstream.types.stop_image_builder_result.StopImageBuilderResult = (
-        capo_appstream.types.stop_image_builder_result.deserialize_cbor(
+        capo_appstream.types.stop_image_builder_result._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -116,7 +116,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_appstream.types.stop_image_builder_request.serialize_cbor(input_)
+        capo_appstream.types.stop_image_builder_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

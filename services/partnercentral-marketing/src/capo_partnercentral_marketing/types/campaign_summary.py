@@ -38,7 +38,7 @@ class CampaignSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignSummary:
+def _deserialize_cbor(data: dict) -> CampaignSummary:
     out: CampaignSummary = {}  # type: ignore[typeddict-item]
     if data.get("CampaignId") is not None:
         out["campaign_id"] = data["CampaignId"]
@@ -56,7 +56,7 @@ def deserialize_cbor(data: dict) -> CampaignSummary:
         import capo_partnercentral_marketing.types.campaign_state
 
         out["state"] = (
-            capo_partnercentral_marketing.types.campaign_state.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_state._deserialize_cbor(
                 data["State"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> CampaignSummary:
         import capo_partnercentral_marketing.types.asset_language
 
         out["language"] = (
-            capo_partnercentral_marketing.types.asset_language.deserialize_cbor(
+            capo_partnercentral_marketing.types.asset_language._deserialize_cbor(
                 data["Language"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> CampaignSummary:
         import capo_partnercentral_marketing.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["CreatedAt"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_cbor(data: dict) -> CampaignSummary:
         import capo_partnercentral_marketing.types.timestamp
 
         out["updated_at"] = (
-            capo_partnercentral_marketing.types.timestamp.deserialize_cbor(
+            capo_partnercentral_marketing.types.timestamp._deserialize_cbor(
                 data["UpdatedAt"]
             )
         )

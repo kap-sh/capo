@@ -21,7 +21,7 @@ class GetFlowAssociationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFlowAssociationResponse:
+def _deserialize_json(data: dict) -> GetFlowAssociationResponse:
     out: GetFlowAssociationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceId") is not None:
         out["resource_id"] = data["ResourceId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> GetFlowAssociationResponse:
         import capo_connect.types.flow_association_resource_type
 
         out["resource_type"] = (
-            capo_connect.types.flow_association_resource_type.deserialize_json(
+            capo_connect.types.flow_association_resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )

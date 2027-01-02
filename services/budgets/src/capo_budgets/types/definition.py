@@ -31,13 +31,13 @@ class Definition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Definition) -> dict:
+def _serialize_aws_json_1_1(value: Definition) -> dict:
     out: dict = {}
     if "iam_action_definition" in value:
         import capo_budgets.types.iam_action_definition
 
         out["IamActionDefinition"] = (
-            capo_budgets.types.iam_action_definition.serialize_aws_json_1_1(
+            capo_budgets.types.iam_action_definition._serialize_aws_json_1_1(
                 value["iam_action_definition"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: Definition) -> dict:
         import capo_budgets.types.scp_action_definition
 
         out["ScpActionDefinition"] = (
-            capo_budgets.types.scp_action_definition.serialize_aws_json_1_1(
+            capo_budgets.types.scp_action_definition._serialize_aws_json_1_1(
                 value["scp_action_definition"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: Definition) -> dict:
         import capo_budgets.types.ssm_action_definition
 
         out["SsmActionDefinition"] = (
-            capo_budgets.types.ssm_action_definition.serialize_aws_json_1_1(
+            capo_budgets.types.ssm_action_definition._serialize_aws_json_1_1(
                 value["ssm_action_definition"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_aws_json_1_1(value: Definition) -> dict:
         import capo_budgets.types.block_service_action_definition
 
         out["BlockServiceActionDefinition"] = (
-            capo_budgets.types.block_service_action_definition.serialize_aws_json_1_1(
+            capo_budgets.types.block_service_action_definition._serialize_aws_json_1_1(
                 value["block_service_action_definition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Definition:
+def _deserialize_aws_json_1_1(data: dict) -> Definition:
     out: Definition = {}  # type: ignore[typeddict-item]
     if data.get("IamActionDefinition") is not None:
         import capo_budgets.types.iam_action_definition
 
         out["iam_action_definition"] = (
-            capo_budgets.types.iam_action_definition.deserialize_aws_json_1_1(
+            capo_budgets.types.iam_action_definition._deserialize_aws_json_1_1(
                 data["IamActionDefinition"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> Definition:
         import capo_budgets.types.scp_action_definition
 
         out["scp_action_definition"] = (
-            capo_budgets.types.scp_action_definition.deserialize_aws_json_1_1(
+            capo_budgets.types.scp_action_definition._deserialize_aws_json_1_1(
                 data["ScpActionDefinition"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> Definition:
         import capo_budgets.types.ssm_action_definition
 
         out["ssm_action_definition"] = (
-            capo_budgets.types.ssm_action_definition.deserialize_aws_json_1_1(
+            capo_budgets.types.ssm_action_definition._deserialize_aws_json_1_1(
                 data["SsmActionDefinition"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> Definition:
         import capo_budgets.types.block_service_action_definition
 
         out["block_service_action_definition"] = (
-            capo_budgets.types.block_service_action_definition.deserialize_aws_json_1_1(
+            capo_budgets.types.block_service_action_definition._deserialize_aws_json_1_1(
                 data["BlockServiceActionDefinition"]
             )
         )

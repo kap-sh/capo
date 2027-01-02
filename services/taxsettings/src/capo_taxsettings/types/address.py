@@ -35,7 +35,7 @@ class Address(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Address) -> dict:
+def _serialize_json(value: Address) -> dict:
     out: dict = {}
     out["addressLine1"] = value.get("address_line1", "Unknown")
     if "address_line2" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: Address) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Address:
+def _deserialize_json(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("addressLine1") is not None:
         out["address_line1"] = data["addressLine1"]

@@ -36,13 +36,13 @@ class InstanceMetadataOptionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceMetadataOptionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: InstanceMetadataOptionsRequest) -> dict:
     out: dict = {}
     if "http_endpoint" in value:
         import capo_workspaces_instances.types.http_endpoint_enum
 
         out["HttpEndpoint"] = (
-            capo_workspaces_instances.types.http_endpoint_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.http_endpoint_enum._serialize_aws_json_1_0(
                 value["http_endpoint"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: InstanceMetadataOptionsRequest) -> dict:
         import capo_workspaces_instances.types.http_protocol_ipv6_enum
 
         out["HttpProtocolIpv6"] = (
-            capo_workspaces_instances.types.http_protocol_ipv6_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.http_protocol_ipv6_enum._serialize_aws_json_1_0(
                 value["http_protocol_ipv6"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: InstanceMetadataOptionsRequest) -> dict:
         import capo_workspaces_instances.types.http_tokens_enum
 
         out["HttpTokens"] = (
-            capo_workspaces_instances.types.http_tokens_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.http_tokens_enum._serialize_aws_json_1_0(
                 value["http_tokens"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_0(value: InstanceMetadataOptionsRequest) -> dict:
         import capo_workspaces_instances.types.instance_metadata_tags_enum
 
         out["InstanceMetadataTags"] = (
-            capo_workspaces_instances.types.instance_metadata_tags_enum.serialize_aws_json_1_0(
+            capo_workspaces_instances.types.instance_metadata_tags_enum._serialize_aws_json_1_0(
                 value["instance_metadata_tags"]
             )
         )
@@ -76,13 +76,13 @@ def serialize_aws_json_1_0(value: InstanceMetadataOptionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceMetadataOptionsRequest) -> dict:
+def _serialize_cbor(value: InstanceMetadataOptionsRequest) -> dict:
     out: dict = {}
     if "http_endpoint" in value:
         import capo_workspaces_instances.types.http_endpoint_enum
 
         out["HttpEndpoint"] = (
-            capo_workspaces_instances.types.http_endpoint_enum.serialize_cbor(
+            capo_workspaces_instances.types.http_endpoint_enum._serialize_cbor(
                 value["http_endpoint"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_cbor(value: InstanceMetadataOptionsRequest) -> dict:
         import capo_workspaces_instances.types.http_protocol_ipv6_enum
 
         out["HttpProtocolIpv6"] = (
-            capo_workspaces_instances.types.http_protocol_ipv6_enum.serialize_cbor(
+            capo_workspaces_instances.types.http_protocol_ipv6_enum._serialize_cbor(
                 value["http_protocol_ipv6"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_cbor(value: InstanceMetadataOptionsRequest) -> dict:
         import capo_workspaces_instances.types.http_tokens_enum
 
         out["HttpTokens"] = (
-            capo_workspaces_instances.types.http_tokens_enum.serialize_cbor(
+            capo_workspaces_instances.types.http_tokens_enum._serialize_cbor(
                 value["http_tokens"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_cbor(value: InstanceMetadataOptionsRequest) -> dict:
         import capo_workspaces_instances.types.instance_metadata_tags_enum
 
         out["InstanceMetadataTags"] = (
-            capo_workspaces_instances.types.instance_metadata_tags_enum.serialize_cbor(
+            capo_workspaces_instances.types.instance_metadata_tags_enum._serialize_cbor(
                 value["instance_metadata_tags"]
             )
         )

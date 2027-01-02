@@ -17,19 +17,19 @@ class ReputationOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReputationOptions) -> dict:
+def _serialize_json(value: ReputationOptions) -> dict:
     out: dict = {}
     out["ReputationMetricsEnabled"] = value.get("reputation_metrics_enabled", False)
     if "last_fresh_start" in value:
         import capo_sesv2.types.last_fresh_start
 
-        out["LastFreshStart"] = capo_sesv2.types.last_fresh_start.serialize_json(
+        out["LastFreshStart"] = capo_sesv2.types.last_fresh_start._serialize_json(
             value["last_fresh_start"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ReputationOptions:
+def _deserialize_json(data: dict) -> ReputationOptions:
     out: ReputationOptions = {}  # type: ignore[typeddict-item]
     if data.get("ReputationMetricsEnabled") is not None:
         out["reputation_metrics_enabled"] = data["ReputationMetricsEnabled"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ReputationOptions:
     if data.get("LastFreshStart") is not None:
         import capo_sesv2.types.last_fresh_start
 
-        out["last_fresh_start"] = capo_sesv2.types.last_fresh_start.deserialize_json(
+        out["last_fresh_start"] = capo_sesv2.types.last_fresh_start._deserialize_json(
             data["LastFreshStart"]
         )
     return out

@@ -21,13 +21,13 @@ class RiskExceptionConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RiskExceptionConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: RiskExceptionConfigurationType) -> dict:
     out: dict = {}
     if "blocked_ip_range_list" in value:
         import capo_cognito_identity_provider.types.blocked_ip_range_list_type
 
         out["BlockedIPRangeList"] = (
-            capo_cognito_identity_provider.types.blocked_ip_range_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.blocked_ip_range_list_type._serialize_aws_json_1_1(
                 value["blocked_ip_range_list"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: RiskExceptionConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.skipped_ip_range_list_type
 
         out["SkippedIPRangeList"] = (
-            capo_cognito_identity_provider.types.skipped_ip_range_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.skipped_ip_range_list_type._serialize_aws_json_1_1(
                 value["skipped_ip_range_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RiskExceptionConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> RiskExceptionConfigurationType:
     out: RiskExceptionConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("BlockedIPRangeList") is not None:
         import capo_cognito_identity_provider.types.blocked_ip_range_list_type
 
         out["blocked_ip_range_list"] = (
-            capo_cognito_identity_provider.types.blocked_ip_range_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.blocked_ip_range_list_type._deserialize_aws_json_1_1(
                 data["BlockedIPRangeList"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> RiskExceptionConfigurationType:
         import capo_cognito_identity_provider.types.skipped_ip_range_list_type
 
         out["skipped_ip_range_list"] = (
-            capo_cognito_identity_provider.types.skipped_ip_range_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.skipped_ip_range_list_type._deserialize_aws_json_1_1(
                 data["SkippedIPRangeList"]
             )
         )

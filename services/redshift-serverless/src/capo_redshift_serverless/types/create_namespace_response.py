@@ -14,25 +14,25 @@ class CreateNamespaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateNamespaceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateNamespaceResponse:
     out: CreateNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         import capo_redshift_serverless.types.namespace
 
         out["namespace"] = (
-            capo_redshift_serverless.types.namespace.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.namespace._deserialize_aws_json_1_1(
                 data["namespace"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateNamespaceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNamespaceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "namespace" in value:
         import capo_redshift_serverless.types.namespace
 
-        out["namespace"] = capo_redshift_serverless.types.namespace.redact_sensitive(
+        out["namespace"] = capo_redshift_serverless.types.namespace._redact_sensitive(
             value["namespace"]
         )
     return out

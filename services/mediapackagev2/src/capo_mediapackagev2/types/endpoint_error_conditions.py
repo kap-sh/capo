@@ -11,18 +11,18 @@ EndpointErrorConditions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointErrorConditions) -> list:
+def _serialize_json(value: EndpointErrorConditions) -> list:
     import capo_mediapackagev2.types.endpoint_error_condition
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediapackagev2.types.endpoint_error_condition.serialize_json(item)
+            capo_mediapackagev2.types.endpoint_error_condition._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> EndpointErrorConditions:
+def _deserialize_json(data: list) -> EndpointErrorConditions:
     import capo_mediapackagev2.types.endpoint_error_condition
 
     out: EndpointErrorConditions = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> EndpointErrorConditions:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.endpoint_error_condition.deserialize_json(item)
+            capo_mediapackagev2.types.endpoint_error_condition._deserialize_json(item)
         )
     return out

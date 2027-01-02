@@ -9,21 +9,21 @@ StatusReasonsList: TypeAlias = list["capo_securityhub.types.status_reason.Status
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusReasonsList) -> list:
+def _serialize_json(value: StatusReasonsList) -> list:
     import capo_securityhub.types.status_reason
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.status_reason.serialize_json(item))
+        out.append(capo_securityhub.types.status_reason._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> StatusReasonsList:
+def _deserialize_json(data: list) -> StatusReasonsList:
     import capo_securityhub.types.status_reason
 
     out: StatusReasonsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.status_reason.deserialize_json(item))
+        out.append(capo_securityhub.types.status_reason._deserialize_json(item))
     return out

@@ -22,7 +22,7 @@ class DeleteSlackUserIdentityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSlackUserIdentityRequest) -> dict:
+def _serialize_json(value: DeleteSlackUserIdentityRequest) -> dict:
     out: dict = {}
     out["ChatConfigurationArn"] = value["chat_configuration_arn"]
     out["SlackTeamId"] = value["slack_team_id"]

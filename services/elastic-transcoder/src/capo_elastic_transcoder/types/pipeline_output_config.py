@@ -22,7 +22,7 @@ class PipelineOutputConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipelineOutputConfig) -> dict:
+def _serialize_json(value: PipelineOutputConfig) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["Bucket"] = value["bucket"]
@@ -31,13 +31,13 @@ def serialize_json(value: PipelineOutputConfig) -> dict:
     if "permissions" in value:
         import capo_elastic_transcoder.types.permissions
 
-        out["Permissions"] = capo_elastic_transcoder.types.permissions.serialize_json(
+        out["Permissions"] = capo_elastic_transcoder.types.permissions._serialize_json(
             value["permissions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipelineOutputConfig:
+def _deserialize_json(data: dict) -> PipelineOutputConfig:
     out: PipelineOutputConfig = {}  # type: ignore[typeddict-item]
     if data.get("Bucket") is not None:
         out["bucket"] = data["Bucket"]
@@ -46,7 +46,9 @@ def deserialize_json(data: dict) -> PipelineOutputConfig:
     if data.get("Permissions") is not None:
         import capo_elastic_transcoder.types.permissions
 
-        out["permissions"] = capo_elastic_transcoder.types.permissions.deserialize_json(
-            data["Permissions"]
+        out["permissions"] = (
+            capo_elastic_transcoder.types.permissions._deserialize_json(
+                data["Permissions"]
+            )
         )
     return out

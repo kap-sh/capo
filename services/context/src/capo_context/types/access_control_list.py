@@ -11,18 +11,19 @@ AccessControlList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessControlList) -> list:
+def _serialize_cbor(value: AccessControlList) -> list:
     import capo_context.types.access_control_entry
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.access_control_entry.serialize_cbor(item))
+        out.append(capo_context.types.access_control_entry._serialize_cbor(item))
     return out
 
 
-def redact_sensitive(value: AccessControlList) -> list[Any]:
+def _redact_sensitive(value: AccessControlList) -> list[Any]:
     import capo_context.types.access_control_entry
 
     return [
-        capo_context.types.access_control_entry.redact_sensitive(item) for item in value
+        capo_context.types.access_control_entry._redact_sensitive(item)
+        for item in value
     ]

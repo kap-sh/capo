@@ -11,7 +11,7 @@ ProactiveAnomalies: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProactiveAnomalies:
+def _deserialize_json(data: list) -> ProactiveAnomalies:
     import capo_devops_guru.types.proactive_anomaly_summary
 
     out: ProactiveAnomalies = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProactiveAnomalies:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.proactive_anomaly_summary.deserialize_json(item)
+            capo_devops_guru.types.proactive_anomaly_summary._deserialize_json(item)
         )
     return out

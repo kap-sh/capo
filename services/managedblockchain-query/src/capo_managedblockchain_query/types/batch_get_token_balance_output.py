@@ -17,13 +17,13 @@ class BatchGetTokenBalanceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetTokenBalanceOutput:
+def _deserialize_json(data: dict) -> BatchGetTokenBalanceOutput:
     out: BatchGetTokenBalanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("tokenBalances") is not None:
         import capo_managedblockchain_query.types.batch_get_token_balance_output_list
 
         out["token_balances"] = (
-            capo_managedblockchain_query.types.batch_get_token_balance_output_list.deserialize_json(
+            capo_managedblockchain_query.types.batch_get_token_balance_output_list._deserialize_json(
                 data["tokenBalances"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetTokenBalanceOutput:
         import capo_managedblockchain_query.types.batch_get_token_balance_errors
 
         out["errors"] = (
-            capo_managedblockchain_query.types.batch_get_token_balance_errors.deserialize_json(
+            capo_managedblockchain_query.types.batch_get_token_balance_errors._deserialize_json(
                 data["errors"]
             )
         )

@@ -29,7 +29,7 @@ class CancelCapacityReservationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CancelCapacityReservationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,7 +45,7 @@ def serialize_ec2_query(
     if "apply_cancellation_charges" in value:
         import capo_ec2.types.apply_cancellation_charges
 
-        capo_ec2.types.apply_cancellation_charges.serialize_ec2_query(
+        capo_ec2.types.apply_cancellation_charges._serialize_ec2_query(
             value["apply_cancellation_charges"],
             pairs,
             f"{key_prefix}ApplyCancellationCharges",

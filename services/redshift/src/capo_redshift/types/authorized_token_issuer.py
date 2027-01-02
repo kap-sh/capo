@@ -21,7 +21,7 @@ class AuthorizedTokenIssuer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AuthorizedTokenIssuer, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,14 +35,14 @@ def serialize_query(
     if "authorized_audiences_list" in value:
         import capo_redshift.types.authorized_audience_list
 
-        capo_redshift.types.authorized_audience_list.serialize_query(
+        capo_redshift.types.authorized_audience_list._serialize_query(
             value["authorized_audiences_list"],
             pairs,
             f"{key_prefix}AuthorizedAudiencesList",
         )
 
 
-def deserialize_query(el: Element) -> AuthorizedTokenIssuer:
+def _deserialize_query(el: Element) -> AuthorizedTokenIssuer:
     out: AuthorizedTokenIssuer = {}  # type: ignore[typeddict-item]
     child_trusted_token_issuer_arn = el.find("TrustedTokenIssuerArn")
     if child_trusted_token_issuer_arn is not None:
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> AuthorizedTokenIssuer:
         import capo_redshift.types.authorized_audience_list
 
         out["authorized_audiences_list"] = (
-            capo_redshift.types.authorized_audience_list.deserialize_query(
+            capo_redshift.types.authorized_audience_list._deserialize_query(
                 child_authorized_audiences_list
             )
         )

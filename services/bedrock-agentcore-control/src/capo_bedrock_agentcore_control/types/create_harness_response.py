@@ -16,12 +16,12 @@ class CreateHarnessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateHarnessResponse:
+def _deserialize_json(data: dict) -> CreateHarnessResponse:
     out: CreateHarnessResponse = {}  # type: ignore[typeddict-item]
     if data.get("harness") is not None:
         import capo_bedrock_agentcore_control.types.harness
 
-        out["harness"] = capo_bedrock_agentcore_control.types.harness.deserialize_json(
+        out["harness"] = capo_bedrock_agentcore_control.types.harness._deserialize_json(
             data["harness"]
         )
     else:
@@ -29,12 +29,12 @@ def deserialize_json(data: dict) -> CreateHarnessResponse:
     return out
 
 
-def redact_sensitive(value: CreateHarnessResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateHarnessResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "harness" in value:
         import capo_bedrock_agentcore_control.types.harness
 
-        out["harness"] = capo_bedrock_agentcore_control.types.harness.redact_sensitive(
+        out["harness"] = capo_bedrock_agentcore_control.types.harness._redact_sensitive(
             value["harness"]
         )
     return out

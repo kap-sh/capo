@@ -20,13 +20,13 @@ class NodeFabricLogPublishingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeFabricLogPublishingConfiguration) -> dict:
+def _serialize_json(value: NodeFabricLogPublishingConfiguration) -> dict:
     out: dict = {}
     if "chaincode_logs" in value:
         import capo_managedblockchain.types.log_configurations
 
         out["ChaincodeLogs"] = (
-            capo_managedblockchain.types.log_configurations.serialize_json(
+            capo_managedblockchain.types.log_configurations._serialize_json(
                 value["chaincode_logs"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_json(value: NodeFabricLogPublishingConfiguration) -> dict:
         import capo_managedblockchain.types.log_configurations
 
         out["PeerLogs"] = (
-            capo_managedblockchain.types.log_configurations.serialize_json(
+            capo_managedblockchain.types.log_configurations._serialize_json(
                 value["peer_logs"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NodeFabricLogPublishingConfiguration:
+def _deserialize_json(data: dict) -> NodeFabricLogPublishingConfiguration:
     out: NodeFabricLogPublishingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ChaincodeLogs") is not None:
         import capo_managedblockchain.types.log_configurations
 
         out["chaincode_logs"] = (
-            capo_managedblockchain.types.log_configurations.deserialize_json(
+            capo_managedblockchain.types.log_configurations._deserialize_json(
                 data["ChaincodeLogs"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> NodeFabricLogPublishingConfiguration:
         import capo_managedblockchain.types.log_configurations
 
         out["peer_logs"] = (
-            capo_managedblockchain.types.log_configurations.deserialize_json(
+            capo_managedblockchain.types.log_configurations._deserialize_json(
                 data["PeerLogs"]
             )
         )

@@ -11,12 +11,12 @@ __listOfInputConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfInputConfiguration:
+def _deserialize_json(data: list) -> __listOfInputConfiguration:
     import capo_mediaconnect.types.input_configuration
 
     out: __listOfInputConfiguration = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.input_configuration.deserialize_json(item))
+        out.append(capo_mediaconnect.types.input_configuration._deserialize_json(item))
     return out

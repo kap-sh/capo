@@ -17,7 +17,7 @@ class ElicitationCodeHookInvocationSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElicitationCodeHookInvocationSetting) -> dict:
+def _serialize_json(value: ElicitationCodeHookInvocationSetting) -> dict:
     out: dict = {}
     out["enableCodeHookInvocation"] = value["enable_code_hook_invocation"]
     if "invocation_label" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: ElicitationCodeHookInvocationSetting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ElicitationCodeHookInvocationSetting:
+def _deserialize_json(data: dict) -> ElicitationCodeHookInvocationSetting:
     out: ElicitationCodeHookInvocationSetting = {}  # type: ignore[typeddict-item]
     if data.get("enableCodeHookInvocation") is not None:
         out["enable_code_hook_invocation"] = data["enableCodeHookInvocation"]

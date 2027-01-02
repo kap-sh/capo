@@ -15,5 +15,5 @@ AccessControlStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AccessControlStatus:
+def _deserialize_json(data: str) -> AccessControlStatus:
     return cast(AccessControlStatus, data)

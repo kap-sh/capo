@@ -25,13 +25,13 @@ class HeatMapAggregatedFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HeatMapAggregatedFieldWells) -> dict:
+def _serialize_json(value: HeatMapAggregatedFieldWells) -> dict:
     out: dict = {}
     if "rows" in value:
         import capo_quicksight.types.heat_map_dimension_field_list
 
         out["Rows"] = (
-            capo_quicksight.types.heat_map_dimension_field_list.serialize_json(
+            capo_quicksight.types.heat_map_dimension_field_list._serialize_json(
                 value["rows"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: HeatMapAggregatedFieldWells) -> dict:
         import capo_quicksight.types.heat_map_dimension_field_list
 
         out["Columns"] = (
-            capo_quicksight.types.heat_map_dimension_field_list.serialize_json(
+            capo_quicksight.types.heat_map_dimension_field_list._serialize_json(
                 value["columns"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_json(value: HeatMapAggregatedFieldWells) -> dict:
         import capo_quicksight.types.heat_map_measure_field_list
 
         out["Values"] = (
-            capo_quicksight.types.heat_map_measure_field_list.serialize_json(
+            capo_quicksight.types.heat_map_measure_field_list._serialize_json(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HeatMapAggregatedFieldWells:
+def _deserialize_json(data: dict) -> HeatMapAggregatedFieldWells:
     out: HeatMapAggregatedFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("Rows") is not None:
         import capo_quicksight.types.heat_map_dimension_field_list
 
         out["rows"] = (
-            capo_quicksight.types.heat_map_dimension_field_list.deserialize_json(
+            capo_quicksight.types.heat_map_dimension_field_list._deserialize_json(
                 data["Rows"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> HeatMapAggregatedFieldWells:
         import capo_quicksight.types.heat_map_dimension_field_list
 
         out["columns"] = (
-            capo_quicksight.types.heat_map_dimension_field_list.deserialize_json(
+            capo_quicksight.types.heat_map_dimension_field_list._deserialize_json(
                 data["Columns"]
             )
         )
@@ -76,20 +76,20 @@ def deserialize_json(data: dict) -> HeatMapAggregatedFieldWells:
         import capo_quicksight.types.heat_map_measure_field_list
 
         out["values"] = (
-            capo_quicksight.types.heat_map_measure_field_list.deserialize_json(
+            capo_quicksight.types.heat_map_measure_field_list._deserialize_json(
                 data["Values"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HeatMapAggregatedFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: HeatMapAggregatedFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rows" in value:
         import capo_quicksight.types.heat_map_dimension_field_list
 
         out["rows"] = (
-            capo_quicksight.types.heat_map_dimension_field_list.redact_sensitive(
+            capo_quicksight.types.heat_map_dimension_field_list._redact_sensitive(
                 value["rows"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: HeatMapAggregatedFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.heat_map_dimension_field_list
 
         out["columns"] = (
-            capo_quicksight.types.heat_map_dimension_field_list.redact_sensitive(
+            capo_quicksight.types.heat_map_dimension_field_list._redact_sensitive(
                 value["columns"]
             )
         )
@@ -105,7 +105,7 @@ def redact_sensitive(value: HeatMapAggregatedFieldWells) -> dict[str, Any]:
         import capo_quicksight.types.heat_map_measure_field_list
 
         out["values"] = (
-            capo_quicksight.types.heat_map_measure_field_list.redact_sensitive(
+            capo_quicksight.types.heat_map_measure_field_list._redact_sensitive(
                 value["values"]
             )
         )

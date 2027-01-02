@@ -11,7 +11,7 @@ DatasetVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DatasetVersionSummaryList:
+def _deserialize_json(data: list) -> DatasetVersionSummaryList:
     import capo_bedrock_agentcore_control.types.dataset_version_summary
 
     out: DatasetVersionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DatasetVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.dataset_version_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.dataset_version_summary._deserialize_json(
                 item
             )
         )

@@ -14,14 +14,14 @@ class FrameCaptureOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameCaptureOutputSettings) -> dict:
+def _serialize_json(value: FrameCaptureOutputSettings) -> dict:
     out: dict = {}
     if "name_modifier" in value:
         out["nameModifier"] = value["name_modifier"]
     return out
 
 
-def deserialize_json(data: dict) -> FrameCaptureOutputSettings:
+def _deserialize_json(data: dict) -> FrameCaptureOutputSettings:
     out: FrameCaptureOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("nameModifier") is not None:
         out["name_modifier"] = data["nameModifier"]

@@ -17,13 +17,13 @@ class ListEnforcedGuardrailsConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnforcedGuardrailsConfigurationResponse:
+def _deserialize_json(data: dict) -> ListEnforcedGuardrailsConfigurationResponse:
     out: ListEnforcedGuardrailsConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("guardrailsConfig") is not None:
         import capo_bedrock.types.account_enforced_guardrails_output_configuration
 
         out["guardrails_config"] = (
-            capo_bedrock.types.account_enforced_guardrails_output_configuration.deserialize_json(
+            capo_bedrock.types.account_enforced_guardrails_output_configuration._deserialize_json(
                 data["guardrailsConfig"]
             )
         )

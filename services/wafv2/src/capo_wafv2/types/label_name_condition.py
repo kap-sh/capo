@@ -14,13 +14,13 @@ class LabelNameCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelNameCondition) -> dict:
+def _serialize_aws_json_1_1(value: LabelNameCondition) -> dict:
     out: dict = {}
     out["LabelName"] = value["label_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelNameCondition:
+def _deserialize_aws_json_1_1(data: dict) -> LabelNameCondition:
     out: LabelNameCondition = {}  # type: ignore[typeddict-item]
     if data.get("LabelName") is not None:
         out["label_name"] = data["LabelName"]

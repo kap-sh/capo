@@ -55,7 +55,7 @@ class UpdateResolverRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResolverRequest) -> dict:
+def _serialize_json(value: UpdateResolverRequest) -> dict:
     out: dict = {}
     if "data_source_name" in value:
         out["dataSourceName"] = value["data_source_name"]
@@ -66,23 +66,23 @@ def serialize_json(value: UpdateResolverRequest) -> dict:
     if "kind" in value:
         import capo_appsync.types.resolver_kind
 
-        out["kind"] = capo_appsync.types.resolver_kind.serialize_json(value["kind"])
+        out["kind"] = capo_appsync.types.resolver_kind._serialize_json(value["kind"])
     if "pipeline_config" in value:
         import capo_appsync.types.pipeline_config
 
-        out["pipelineConfig"] = capo_appsync.types.pipeline_config.serialize_json(
+        out["pipelineConfig"] = capo_appsync.types.pipeline_config._serialize_json(
             value["pipeline_config"]
         )
     if "sync_config" in value:
         import capo_appsync.types.sync_config
 
-        out["syncConfig"] = capo_appsync.types.sync_config.serialize_json(
+        out["syncConfig"] = capo_appsync.types.sync_config._serialize_json(
             value["sync_config"]
         )
     if "caching_config" in value:
         import capo_appsync.types.caching_config
 
-        out["cachingConfig"] = capo_appsync.types.caching_config.serialize_json(
+        out["cachingConfig"] = capo_appsync.types.caching_config._serialize_json(
             value["caching_config"]
         )
     if "max_batch_size" in value:
@@ -90,7 +90,7 @@ def serialize_json(value: UpdateResolverRequest) -> dict:
     if "runtime" in value:
         import capo_appsync.types.app_sync_runtime
 
-        out["runtime"] = capo_appsync.types.app_sync_runtime.serialize_json(
+        out["runtime"] = capo_appsync.types.app_sync_runtime._serialize_json(
             value["runtime"]
         )
     if "code" in value:
@@ -99,7 +99,7 @@ def serialize_json(value: UpdateResolverRequest) -> dict:
         import capo_appsync.types.resolver_level_metrics_config
 
         out["metricsConfig"] = (
-            capo_appsync.types.resolver_level_metrics_config.serialize_json(
+            capo_appsync.types.resolver_level_metrics_config._serialize_json(
                 value["metrics_config"]
             )
         )

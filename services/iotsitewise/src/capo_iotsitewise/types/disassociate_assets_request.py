@@ -21,7 +21,7 @@ class DisassociateAssetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateAssetsRequest) -> dict:
+def _serialize_json(value: DisassociateAssetsRequest) -> dict:
     out: dict = {}
     out["hierarchyId"] = value["hierarchy_id"]
     out["childAssetId"] = value["child_asset_id"]

@@ -26,7 +26,7 @@ class ThirdPartyTelemetryEnrichmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThirdPartyTelemetryEnrichmentSummary:
+def _deserialize_json(data: dict) -> ThirdPartyTelemetryEnrichmentSummary:
     out: ThirdPartyTelemetryEnrichmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ThirdPartyTelemetryEnrichmentSummary:
         import capo_observabilityadmin.types.third_party_telemetry_source
 
         out["telemetry_source"] = (
-            capo_observabilityadmin.types.third_party_telemetry_source.deserialize_json(
+            capo_observabilityadmin.types.third_party_telemetry_source._deserialize_json(
                 data["TelemetrySource"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ThirdPartyTelemetryEnrichmentSummary:
         import capo_observabilityadmin.types.third_party_telemetry_enrichment_status
 
         out["status"] = (
-            capo_observabilityadmin.types.third_party_telemetry_enrichment_status.deserialize_json(
+            capo_observabilityadmin.types.third_party_telemetry_enrichment_status._deserialize_json(
                 data["Status"]
             )
         )

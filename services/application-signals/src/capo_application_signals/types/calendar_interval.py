@@ -21,29 +21,31 @@ class CalendarInterval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CalendarInterval) -> dict:
+def _serialize_json(value: CalendarInterval) -> dict:
     out: dict = {}
     import capo_application_signals.types._prelude.timestamp
 
-    out["StartTime"] = capo_application_signals.types._prelude.timestamp.serialize_json(
-        value["start_time"]
+    out["StartTime"] = (
+        capo_application_signals.types._prelude.timestamp._serialize_json(
+            value["start_time"]
+        )
     )
     import capo_application_signals.types.duration_unit
 
-    out["DurationUnit"] = capo_application_signals.types.duration_unit.serialize_json(
+    out["DurationUnit"] = capo_application_signals.types.duration_unit._serialize_json(
         value["duration_unit"]
     )
     out["Duration"] = value["duration"]
     return out
 
 
-def deserialize_json(data: dict) -> CalendarInterval:
+def _deserialize_json(data: dict) -> CalendarInterval:
     out: CalendarInterval = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_application_signals.types._prelude.timestamp
 
         out["start_time"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["StartTime"]
             )
         )
@@ -55,7 +57,7 @@ def deserialize_json(data: dict) -> CalendarInterval:
         import capo_application_signals.types.duration_unit
 
         out["duration_unit"] = (
-            capo_application_signals.types.duration_unit.deserialize_json(
+            capo_application_signals.types.duration_unit._deserialize_json(
                 data["DurationUnit"]
             )
         )

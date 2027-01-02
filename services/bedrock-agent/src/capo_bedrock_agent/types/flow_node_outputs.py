@@ -11,21 +11,21 @@ FlowNodeOutputs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlowNodeOutputs) -> list:
+def _serialize_json(value: FlowNodeOutputs) -> list:
     import capo_bedrock_agent.types.flow_node_output
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.flow_node_output.serialize_json(item))
+        out.append(capo_bedrock_agent.types.flow_node_output._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FlowNodeOutputs:
+def _deserialize_json(data: list) -> FlowNodeOutputs:
     import capo_bedrock_agent.types.flow_node_output
 
     out: FlowNodeOutputs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock_agent.types.flow_node_output.deserialize_json(item))
+        out.append(capo_bedrock_agent.types.flow_node_output._deserialize_json(item))
     return out

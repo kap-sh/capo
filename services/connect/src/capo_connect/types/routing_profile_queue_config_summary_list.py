@@ -11,7 +11,7 @@ RoutingProfileQueueConfigSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoutingProfileQueueConfigSummaryList:
+def _deserialize_json(data: list) -> RoutingProfileQueueConfigSummaryList:
     import capo_connect.types.routing_profile_queue_config_summary
 
     out: RoutingProfileQueueConfigSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RoutingProfileQueueConfigSummaryList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.routing_profile_queue_config_summary.deserialize_json(
+            capo_connect.types.routing_profile_queue_config_summary._deserialize_json(
                 item
             )
         )

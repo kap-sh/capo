@@ -31,13 +31,13 @@ class AbortConfigCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AbortConfigCriteria) -> dict:
+def _serialize_json(value: AbortConfigCriteria) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_iot_managed_integrations.types.abort_criteria_action
 
         out["Action"] = (
-            capo_iot_managed_integrations.types.abort_criteria_action.serialize_json(
+            capo_iot_managed_integrations.types.abort_criteria_action._serialize_json(
                 value["action"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AbortConfigCriteria) -> dict:
         import capo_iot_managed_integrations.types.abort_criteria_failure_type
 
         out["FailureType"] = (
-            capo_iot_managed_integrations.types.abort_criteria_failure_type.serialize_json(
+            capo_iot_managed_integrations.types.abort_criteria_failure_type._serialize_json(
                 value["failure_type"]
             )
         )
@@ -64,13 +64,13 @@ def serialize_json(value: AbortConfigCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AbortConfigCriteria:
+def _deserialize_json(data: dict) -> AbortConfigCriteria:
     out: AbortConfigCriteria = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_iot_managed_integrations.types.abort_criteria_action
 
         out["action"] = (
-            capo_iot_managed_integrations.types.abort_criteria_action.deserialize_json(
+            capo_iot_managed_integrations.types.abort_criteria_action._deserialize_json(
                 data["Action"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> AbortConfigCriteria:
         import capo_iot_managed_integrations.types.abort_criteria_failure_type
 
         out["failure_type"] = (
-            capo_iot_managed_integrations.types.abort_criteria_failure_type.deserialize_json(
+            capo_iot_managed_integrations.types.abort_criteria_failure_type._deserialize_json(
                 data["FailureType"]
             )
         )

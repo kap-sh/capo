@@ -14,6 +14,6 @@ class DeleteTrustStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTrustStoreRequest) -> dict:
+def _serialize_json(value: DeleteTrustStoreRequest) -> dict:
     out: dict = {}
     return out

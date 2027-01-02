@@ -29,7 +29,7 @@ class UpdateTableObjectsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTableObjectsRequest) -> dict:
+def _serialize_json(value: UpdateTableObjectsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateTableObjectsRequest) -> dict:
     import capo_lakeformation.types.write_operation_list
 
     out["WriteOperations"] = (
-        capo_lakeformation.types.write_operation_list.serialize_json(
+        capo_lakeformation.types.write_operation_list._serialize_json(
             value["write_operations"]
         )
     )

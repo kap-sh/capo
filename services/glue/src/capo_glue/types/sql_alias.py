@@ -19,14 +19,14 @@ SqlAlias = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlAlias) -> dict:
+def _serialize_aws_json_1_1(value: SqlAlias) -> dict:
     out: dict = {}
     out["From"] = value["from"]
     out["Alias"] = value["alias"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SqlAlias:
+def _deserialize_aws_json_1_1(data: dict) -> SqlAlias:
     out: SqlAlias = {}  # type: ignore[typeddict-item]
     if data.get("From") is not None:
         out["from"] = data["From"]

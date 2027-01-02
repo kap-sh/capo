@@ -63,7 +63,7 @@ class NetworkCardInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkCardInfo:
+def _deserialize_ec2_query(el: Element) -> NetworkCardInfo:
     out: NetworkCardInfo = {}  # type: ignore[typeddict-item]
     child_network_card_index = el.find("networkCardIndex")
     if child_network_card_index is not None:
@@ -113,7 +113,7 @@ def deserialize_ec2_query(el: Element) -> NetworkCardInfo:
         import capo_ec2.types.network_card_interface_type_list
 
         out["interface_types"] = (
-            capo_ec2.types.network_card_interface_type_list.deserialize_ec2_query(
+            capo_ec2.types.network_card_interface_type_list._deserialize_ec2_query(
                 child_interface_types
             )
         )

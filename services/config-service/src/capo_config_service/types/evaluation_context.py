@@ -16,14 +16,14 @@ class EvaluationContext(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EvaluationContext) -> dict:
+def _serialize_aws_json_1_1(value: EvaluationContext) -> dict:
     out: dict = {}
     if "evaluation_context_identifier" in value:
         out["EvaluationContextIdentifier"] = value["evaluation_context_identifier"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EvaluationContext:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationContext:
     out: EvaluationContext = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationContextIdentifier") is not None:
         out["evaluation_context_identifier"] = data["EvaluationContextIdentifier"]

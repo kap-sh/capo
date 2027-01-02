@@ -17,7 +17,7 @@ class RejectChannelHandshakeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RejectChannelHandshakeRequest) -> dict:
+def _serialize_aws_json_1_0(value: RejectChannelHandshakeRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     out["identifier"] = value["identifier"]

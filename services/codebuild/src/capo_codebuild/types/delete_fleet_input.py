@@ -14,14 +14,14 @@ class DeleteFleetInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFleetInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFleetInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteFleetInput) -> dict:
+def _serialize_cbor(value: DeleteFleetInput) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

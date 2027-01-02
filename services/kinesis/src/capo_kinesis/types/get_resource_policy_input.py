@@ -17,7 +17,7 @@ class GetResourcePolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourcePolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: GetResourcePolicyInput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     if "stream_id" in value:

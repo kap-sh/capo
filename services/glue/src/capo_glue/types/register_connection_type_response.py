@@ -16,7 +16,7 @@ class RegisterConnectionTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RegisterConnectionTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> RegisterConnectionTypeResponse:
     out: RegisterConnectionTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionTypeArn") is not None:
         out["connection_type_arn"] = data["ConnectionTypeArn"]

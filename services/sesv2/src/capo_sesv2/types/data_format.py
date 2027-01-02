@@ -10,9 +10,9 @@ DataFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataFormat) -> str:
+def _serialize_json(value: DataFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataFormat:
+def _deserialize_json(data: str) -> DataFormat:
     return cast(DataFormat, data)

@@ -27,7 +27,7 @@ class AudioSourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioSourceDetails:
+def _deserialize_json(data: dict) -> AudioSourceDetails:
     out: AudioSourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("mediaId") is not None:
         out["media_id"] = data["mediaId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AudioSourceDetails:
         import capo_qbusiness.types.audio_extraction_type
 
         out["audio_extraction_type"] = (
-            capo_qbusiness.types.audio_extraction_type.deserialize_json(
+            capo_qbusiness.types.audio_extraction_type._deserialize_json(
                 data["audioExtractionType"]
             )
         )

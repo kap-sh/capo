@@ -17,23 +17,23 @@ class JobSample(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobSample) -> dict:
+def _serialize_json(value: JobSample) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_databrew.types.sample_mode
 
-        out["Mode"] = capo_databrew.types.sample_mode.serialize_json(value["mode"])
+        out["Mode"] = capo_databrew.types.sample_mode._serialize_json(value["mode"])
     if "size" in value:
         out["Size"] = value["size"]
     return out
 
 
-def deserialize_json(data: dict) -> JobSample:
+def _deserialize_json(data: dict) -> JobSample:
     out: JobSample = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_databrew.types.sample_mode
 
-        out["mode"] = capo_databrew.types.sample_mode.deserialize_json(data["Mode"])
+        out["mode"] = capo_databrew.types.sample_mode._deserialize_json(data["Mode"])
     if data.get("Size") is not None:
         out["size"] = data["Size"]
     return out

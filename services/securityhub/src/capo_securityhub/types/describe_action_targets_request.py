@@ -20,12 +20,12 @@ class DescribeActionTargetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeActionTargetsRequest) -> dict:
+def _serialize_json(value: DescribeActionTargetsRequest) -> dict:
     out: dict = {}
     if "action_target_arns" in value:
         import capo_securityhub.types.arn_list
 
-        out["ActionTargetArns"] = capo_securityhub.types.arn_list.serialize_json(
+        out["ActionTargetArns"] = capo_securityhub.types.arn_list._serialize_json(
             value["action_target_arns"]
         )
     if "next_token" in value:

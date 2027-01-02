@@ -57,7 +57,7 @@ class ScheduledUpdateGroupAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScheduledUpdateGroupAction:
+def _deserialize_query(el: Element) -> ScheduledUpdateGroupAction:
     out: ScheduledUpdateGroupAction = {}  # type: ignore[typeddict-item]
     child_auto_scaling_group_name = el.find("AutoScalingGroupName")
     if child_auto_scaling_group_name is not None:
@@ -72,21 +72,21 @@ def deserialize_query(el: Element) -> ScheduledUpdateGroupAction:
     if child_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_time
         )
     child_start_time = el.find("StartTime")
     if child_start_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["start_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["start_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_start_time
         )
     child_end_time = el.find("EndTime")
     if child_end_time is not None:
         import capo_auto_scaling.types.timestamp_type
 
-        out["end_time"] = capo_auto_scaling.types.timestamp_type.deserialize_query(
+        out["end_time"] = capo_auto_scaling.types.timestamp_type._deserialize_query(
             child_end_time
         )
     child_recurrence = el.find("Recurrence")

@@ -20,7 +20,7 @@ class DeleteOnlineEvaluationConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteOnlineEvaluationConfigResponse:
+def _deserialize_json(data: dict) -> DeleteOnlineEvaluationConfigResponse:
     out: DeleteOnlineEvaluationConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:
         out["online_evaluation_config_arn"] = data["onlineEvaluationConfigArn"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> DeleteOnlineEvaluationConfigResponse:
         import capo_bedrock_agentcore_control.types.online_evaluation_config_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.online_evaluation_config_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.online_evaluation_config_status._deserialize_json(
                 data["status"]
             )
         )

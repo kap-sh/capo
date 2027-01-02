@@ -18,7 +18,7 @@ class StopDbNodeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StopDbNodeOutput:
+def _deserialize_aws_json_1_0(data: dict) -> StopDbNodeOutput:
     out: StopDbNodeOutput = {}  # type: ignore[typeddict-item]
     if data.get("dbNodeId") is not None:
         out["db_node_id"] = data["dbNodeId"]
@@ -27,8 +27,10 @@ def deserialize_aws_json_1_0(data: dict) -> StopDbNodeOutput:
     if data.get("status") is not None:
         import capo_odb.types.db_node_resource_status
 
-        out["status"] = capo_odb.types.db_node_resource_status.deserialize_aws_json_1_0(
-            data["status"]
+        out["status"] = (
+            capo_odb.types.db_node_resource_status._deserialize_aws_json_1_0(
+                data["status"]
+            )
         )
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]

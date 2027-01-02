@@ -24,13 +24,13 @@ class OverallVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OverallVolume:
+def _deserialize_json(data: dict) -> OverallVolume:
     out: OverallVolume = {}  # type: ignore[typeddict-item]
     if data.get("VolumeStatistics") is not None:
         import capo_pinpoint_email.types.volume_statistics
 
         out["volume_statistics"] = (
-            capo_pinpoint_email.types.volume_statistics.deserialize_json(
+            capo_pinpoint_email.types.volume_statistics._deserialize_json(
                 data["VolumeStatistics"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> OverallVolume:
         import capo_pinpoint_email.types.domain_isp_placements
 
         out["domain_isp_placements"] = (
-            capo_pinpoint_email.types.domain_isp_placements.deserialize_json(
+            capo_pinpoint_email.types.domain_isp_placements._deserialize_json(
                 data["DomainIspPlacements"]
             )
         )

@@ -34,7 +34,7 @@ class ListDelegationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListDelegationsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListDelegationsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -43,14 +43,14 @@ def serialize_aws_json_1_0(value: ListDelegationsInput) -> dict:
     if "direction" in value:
         import capo_coda.types.delegation_direction
 
-        out["Direction"] = capo_coda.types.delegation_direction.serialize_aws_json_1_0(
+        out["Direction"] = capo_coda.types.delegation_direction._serialize_aws_json_1_0(
             value["direction"]
         )
     if "status" in value:
         import capo_coda.types.delegation_status_filter_list
 
         out["Status"] = (
-            capo_coda.types.delegation_status_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.delegation_status_filter_list._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: ListDelegationsInput) -> dict:
         import capo_coda.types.renewal_status_filter_list
 
         out["RenewalStatus"] = (
-            capo_coda.types.renewal_status_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.renewal_status_filter_list._serialize_aws_json_1_0(
                 value["renewal_status"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: ListDelegationsInput) -> dict:
         import capo_coda.types.string_filter_list
 
         out["TargetAccountId"] = (
-            capo_coda.types.string_filter_list.serialize_aws_json_1_0(
+            capo_coda.types.string_filter_list._serialize_aws_json_1_0(
                 value["target_account_id"]
             )
         )

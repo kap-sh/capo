@@ -14,23 +14,23 @@ class ConversationHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationHistory) -> dict:
+def _serialize_json(value: ConversationHistory) -> dict:
     out: dict = {}
     if "messages" in value:
         import capo_bedrock_agent_runtime.types.messages
 
-        out["messages"] = capo_bedrock_agent_runtime.types.messages.serialize_json(
+        out["messages"] = capo_bedrock_agent_runtime.types.messages._serialize_json(
             value["messages"]
         )
     return out
 
 
-def redact_sensitive(value: ConversationHistory) -> dict[str, Any]:
+def _redact_sensitive(value: ConversationHistory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_bedrock_agent_runtime.types.messages
 
-        out["messages"] = capo_bedrock_agent_runtime.types.messages.redact_sensitive(
+        out["messages"] = capo_bedrock_agent_runtime.types.messages._redact_sensitive(
             value["messages"]
         )
     return out

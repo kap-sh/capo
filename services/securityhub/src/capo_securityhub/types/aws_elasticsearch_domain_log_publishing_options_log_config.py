@@ -19,7 +19,7 @@ class AwsElasticsearchDomainLogPublishingOptionsLogConfig(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElasticsearchDomainLogPublishingOptionsLogConfig) -> dict:
+def _serialize_json(value: AwsElasticsearchDomainLogPublishingOptionsLogConfig) -> dict:
     out: dict = {}
     if "cloud_watch_logs_log_group_arn" in value:
         out["CloudWatchLogsLogGroupArn"] = value["cloud_watch_logs_log_group_arn"]
@@ -28,7 +28,9 @@ def serialize_json(value: AwsElasticsearchDomainLogPublishingOptionsLogConfig) -
     return out
 
 
-def deserialize_json(data: dict) -> AwsElasticsearchDomainLogPublishingOptionsLogConfig:
+def _deserialize_json(
+    data: dict,
+) -> AwsElasticsearchDomainLogPublishingOptionsLogConfig:
     out: AwsElasticsearchDomainLogPublishingOptionsLogConfig = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsLogGroupArn") is not None:
         out["cloud_watch_logs_log_group_arn"] = data["CloudWatchLogsLogGroupArn"]

@@ -10,9 +10,9 @@ MovPaddingControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MovPaddingControl) -> str:
+def _serialize_json(value: MovPaddingControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MovPaddingControl:
+def _deserialize_json(data: str) -> MovPaddingControl:
     return cast(MovPaddingControl, data)

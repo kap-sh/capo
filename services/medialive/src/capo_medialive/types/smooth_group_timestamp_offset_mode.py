@@ -10,9 +10,9 @@ SmoothGroupTimestampOffsetMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmoothGroupTimestampOffsetMode) -> str:
+def _serialize_json(value: SmoothGroupTimestampOffsetMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmoothGroupTimestampOffsetMode:
+def _deserialize_json(data: str) -> SmoothGroupTimestampOffsetMode:
     return cast(SmoothGroupTimestampOffsetMode, data)

@@ -19,21 +19,21 @@ class IotTwinMakerSourceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotTwinMakerSourceConfiguration) -> dict:
+def _serialize_json(value: IotTwinMakerSourceConfiguration) -> dict:
     out: dict = {}
     out["workspace"] = value["workspace"]
     if "filters" in value:
         import capo_iottwinmaker.types.iot_twin_maker_source_configuration_filters
 
         out["filters"] = (
-            capo_iottwinmaker.types.iot_twin_maker_source_configuration_filters.serialize_json(
+            capo_iottwinmaker.types.iot_twin_maker_source_configuration_filters._serialize_json(
                 value["filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> IotTwinMakerSourceConfiguration:
+def _deserialize_json(data: dict) -> IotTwinMakerSourceConfiguration:
     out: IotTwinMakerSourceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workspace") is not None:
         out["workspace"] = data["workspace"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> IotTwinMakerSourceConfiguration:
         import capo_iottwinmaker.types.iot_twin_maker_source_configuration_filters
 
         out["filters"] = (
-            capo_iottwinmaker.types.iot_twin_maker_source_configuration_filters.deserialize_json(
+            capo_iottwinmaker.types.iot_twin_maker_source_configuration_filters._deserialize_json(
                 data["filters"]
             )
         )

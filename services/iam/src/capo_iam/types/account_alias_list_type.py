@@ -13,14 +13,14 @@ accountAliasListType: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> accountAliasListType:
+def _deserialize_query(el: Element) -> accountAliasListType:
     out: accountAliasListType = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> accountAliasListType:
+def _deserialize_query_flat(parent: Element, tag: str) -> accountAliasListType:
     out: accountAliasListType = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -21,12 +21,12 @@ class ListAssignmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAssignmentsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListAssignmentsRequest) -> dict:
     out: dict = {}
     import capo_kiro_admin.types.assignment_category
 
     out["assignmentCategory"] = (
-        capo_kiro_admin.types.assignment_category.serialize_aws_json_1_0(
+        capo_kiro_admin.types.assignment_category._serialize_aws_json_1_0(
             value["assignment_category"]
         )
     )
@@ -38,12 +38,12 @@ def serialize_aws_json_1_0(value: ListAssignmentsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAssignmentsRequest) -> dict:
+def _serialize_cbor(value: ListAssignmentsRequest) -> dict:
     out: dict = {}
     import capo_kiro_admin.types.assignment_category
 
     out["assignmentCategory"] = (
-        capo_kiro_admin.types.assignment_category.serialize_cbor(
+        capo_kiro_admin.types.assignment_category._serialize_cbor(
             value["assignment_category"]
         )
     )

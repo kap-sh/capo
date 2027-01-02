@@ -22,6 +22,6 @@ class GetIntermediateTableAnalysisRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIntermediateTableAnalysisRuleInput) -> dict:
+def _serialize_json(value: GetIntermediateTableAnalysisRuleInput) -> dict:
     out: dict = {}
     return out

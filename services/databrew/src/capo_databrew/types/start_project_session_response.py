@@ -19,7 +19,7 @@ class StartProjectSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartProjectSessionResponse:
+def _deserialize_json(data: dict) -> StartProjectSessionResponse:
     out: StartProjectSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> StartProjectSessionResponse:
     return out
 
 
-def redact_sensitive(value: StartProjectSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartProjectSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_session_id" in value:
         out["client_session_id"] = "*** Sensitive Data Redacted ***"

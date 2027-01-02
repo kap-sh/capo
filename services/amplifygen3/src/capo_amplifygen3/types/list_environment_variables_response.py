@@ -17,13 +17,13 @@ class ListEnvironmentVariablesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnvironmentVariablesResponse:
+def _deserialize_json(data: dict) -> ListEnvironmentVariablesResponse:
     out: ListEnvironmentVariablesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EnvironmentVariables") is not None:
         import capo_amplifygen3.types.environment_variable_output_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.environment_variable_output_list.deserialize_json(
+            capo_amplifygen3.types.environment_variable_output_list._deserialize_json(
                 data["EnvironmentVariables"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListEnvironmentVariablesResponse:
     return out
 
 
-def redact_sensitive(value: ListEnvironmentVariablesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListEnvironmentVariablesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         import capo_amplifygen3.types.environment_variable_output_list
 
         out["environment_variables"] = (
-            capo_amplifygen3.types.environment_variable_output_list.redact_sensitive(
+            capo_amplifygen3.types.environment_variable_output_list._redact_sensitive(
                 value["environment_variables"]
             )
         )

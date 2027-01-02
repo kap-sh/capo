@@ -24,7 +24,7 @@ class IntegrationStatistics(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IntegrationStatistics:
+def _deserialize_query(el: Element) -> IntegrationStatistics:
     out: IntegrationStatistics = {}  # type: ignore[typeddict-item]
     child_replication_lag_milliseconds = el.find("ReplicationLagMilliseconds")
     if child_replication_lag_milliseconds is not None:

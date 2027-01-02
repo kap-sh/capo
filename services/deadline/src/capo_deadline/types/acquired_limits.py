@@ -9,12 +9,12 @@ AcquiredLimits: TypeAlias = list["capo_deadline.types.acquired_limit.AcquiredLim
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AcquiredLimits:
+def _deserialize_json(data: list) -> AcquiredLimits:
     import capo_deadline.types.acquired_limit
 
     out: AcquiredLimits = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.acquired_limit.deserialize_json(item))
+        out.append(capo_deadline.types.acquired_limit._deserialize_json(item))
     return out

@@ -22,7 +22,7 @@ class ContactSearchSummaryAiAgentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactSearchSummaryAiAgentInfo:
+def _deserialize_json(data: dict) -> ContactSearchSummaryAiAgentInfo:
     out: ContactSearchSummaryAiAgentInfo = {}  # type: ignore[typeddict-item]
     if data.get("AiAgentVersionId") is not None:
         out["ai_agent_version_id"] = data["AiAgentVersionId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ContactSearchSummaryAiAgentInfo:
     if data.get("AiUseCase") is not None:
         import capo_connect.types.ai_use_case
 
-        out["ai_use_case"] = capo_connect.types.ai_use_case.deserialize_json(
+        out["ai_use_case"] = capo_connect.types.ai_use_case._deserialize_json(
             data["AiUseCase"]
         )
     return out

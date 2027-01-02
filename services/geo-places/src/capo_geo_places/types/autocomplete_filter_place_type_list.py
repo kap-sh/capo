@@ -11,12 +11,12 @@ AutocompleteFilterPlaceTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutocompleteFilterPlaceTypeList) -> list:
+def _serialize_json(value: AutocompleteFilterPlaceTypeList) -> list:
     import capo_geo_places.types.autocomplete_filter_place_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_places.types.autocomplete_filter_place_type.serialize_json(item)
+            capo_geo_places.types.autocomplete_filter_place_type._serialize_json(item)
         )
     return out

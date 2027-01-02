@@ -21,13 +21,13 @@ class ImscDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImscDestinationSettings) -> dict:
+def _serialize_json(value: ImscDestinationSettings) -> dict:
     out: dict = {}
     if "accessibility" in value:
         import capo_mediaconvert.types.imsc_accessibility_subs
 
         out["accessibility"] = (
-            capo_mediaconvert.types.imsc_accessibility_subs.serialize_json(
+            capo_mediaconvert.types.imsc_accessibility_subs._serialize_json(
                 value["accessibility"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: ImscDestinationSettings) -> dict:
         import capo_mediaconvert.types.imsc_style_passthrough
 
         out["stylePassthrough"] = (
-            capo_mediaconvert.types.imsc_style_passthrough.serialize_json(
+            capo_mediaconvert.types.imsc_style_passthrough._serialize_json(
                 value["style_passthrough"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImscDestinationSettings:
+def _deserialize_json(data: dict) -> ImscDestinationSettings:
     out: ImscDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("accessibility") is not None:
         import capo_mediaconvert.types.imsc_accessibility_subs
 
         out["accessibility"] = (
-            capo_mediaconvert.types.imsc_accessibility_subs.deserialize_json(
+            capo_mediaconvert.types.imsc_accessibility_subs._deserialize_json(
                 data["accessibility"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ImscDestinationSettings:
         import capo_mediaconvert.types.imsc_style_passthrough
 
         out["style_passthrough"] = (
-            capo_mediaconvert.types.imsc_style_passthrough.deserialize_json(
+            capo_mediaconvert.types.imsc_style_passthrough._deserialize_json(
                 data["stylePassthrough"]
             )
         )

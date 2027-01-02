@@ -17,13 +17,15 @@ class ListDiscoveredResourcesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResponse:
     out: ListDiscoveredResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_fms.types.discovered_resource_list
 
-        out["items"] = capo_fms.types.discovered_resource_list.deserialize_aws_json_1_1(
-            data["Items"]
+        out["items"] = (
+            capo_fms.types.discovered_resource_list._deserialize_aws_json_1_1(
+                data["Items"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -31,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListDiscoveredResourcesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListDiscoveredResourcesResponse:
+def _deserialize_cbor(data: dict) -> ListDiscoveredResourcesResponse:
     out: ListDiscoveredResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_fms.types.discovered_resource_list
 
-        out["items"] = capo_fms.types.discovered_resource_list.deserialize_cbor(
+        out["items"] = capo_fms.types.discovered_resource_list._deserialize_cbor(
             data["Items"]
         )
     if data.get("NextToken") is not None:

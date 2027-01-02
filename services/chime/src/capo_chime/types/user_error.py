@@ -20,14 +20,14 @@ class UserError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserError:
+def _deserialize_json(data: dict) -> UserError:
     out: UserError = {}  # type: ignore[typeddict-item]
     if data.get("UserId") is not None:
         out["user_id"] = data["UserId"]
     if data.get("ErrorCode") is not None:
         import capo_chime.types.error_code
 
-        out["error_code"] = capo_chime.types.error_code.deserialize_json(
+        out["error_code"] = capo_chime.types.error_code._deserialize_json(
             data["ErrorCode"]
         )
     if data.get("ErrorMessage") is not None:

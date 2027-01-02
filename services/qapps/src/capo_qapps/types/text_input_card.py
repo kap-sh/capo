@@ -29,7 +29,7 @@ class TextInputCard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextInputCard:
+def _deserialize_json(data: dict) -> TextInputCard:
     out: TextInputCard = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> TextInputCard:
     if data.get("dependencies") is not None:
         import capo_qapps.types.dependency_list
 
-        out["dependencies"] = capo_qapps.types.dependency_list.deserialize_json(
+        out["dependencies"] = capo_qapps.types.dependency_list._deserialize_json(
             data["dependencies"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TextInputCard:
     if data.get("type") is not None:
         import capo_qapps.types.card_type
 
-        out["type"] = capo_qapps.types.card_type.deserialize_json(data["type"])
+        out["type"] = capo_qapps.types.card_type._deserialize_json(data["type"])
     else:
         import typing
 

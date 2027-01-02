@@ -22,7 +22,7 @@ class S3AccessPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3AccessPoint:
+def _deserialize_aws_json_1_1(data: dict) -> S3AccessPoint:
     out: S3AccessPoint = {}  # type: ignore[typeddict-item]
     if data.get("ResourceARN") is not None:
         out["resource_arn"] = data["ResourceARN"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3AccessPoint:
         import capo_fsx.types.s3_access_point_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_fsx.types.s3_access_point_vpc_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )

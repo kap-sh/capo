@@ -14,11 +14,11 @@ class PutAccountPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountPreferencesRequest) -> dict:
+def _serialize_json(value: PutAccountPreferencesRequest) -> dict:
     out: dict = {}
     import capo_efs.types.resource_id_type
 
-    out["ResourceIdType"] = capo_efs.types.resource_id_type.serialize_json(
+    out["ResourceIdType"] = capo_efs.types.resource_id_type._serialize_json(
         value["resource_id_type"]
     )
     return out

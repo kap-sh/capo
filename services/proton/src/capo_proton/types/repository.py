@@ -25,7 +25,7 @@ class Repository(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Repository:
+def _deserialize_aws_json_1_0(data: dict) -> Repository:
     out: Repository = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

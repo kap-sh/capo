@@ -21,13 +21,13 @@ class ServiceDeploymentCircuitBreaker(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentCircuitBreaker:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceDeploymentCircuitBreaker:
     out: ServiceDeploymentCircuitBreaker = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_ecs.types.service_deployment_rollback_monitors_status
 
         out["status"] = (
-            capo_ecs.types.service_deployment_rollback_monitors_status.deserialize_aws_json_1_1(
+            capo_ecs.types.service_deployment_rollback_monitors_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

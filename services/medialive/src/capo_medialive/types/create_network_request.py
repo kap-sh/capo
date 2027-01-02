@@ -29,13 +29,13 @@ class CreateNetworkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNetworkRequest) -> dict:
+def _serialize_json(value: CreateNetworkRequest) -> dict:
     out: dict = {}
     if "ip_pools" in value:
         import capo_medialive.types.__list_of_ip_pool_create_request
 
         out["ipPools"] = (
-            capo_medialive.types.__list_of_ip_pool_create_request.serialize_json(
+            capo_medialive.types.__list_of_ip_pool_create_request._serialize_json(
                 value["ip_pools"]
             )
         )
@@ -47,12 +47,12 @@ def serialize_json(value: CreateNetworkRequest) -> dict:
         import capo_medialive.types.__list_of_route_create_request
 
         out["routes"] = (
-            capo_medialive.types.__list_of_route_create_request.serialize_json(
+            capo_medialive.types.__list_of_route_create_request._serialize_json(
                 value["routes"]
             )
         )
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     return out

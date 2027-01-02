@@ -17,12 +17,12 @@ class ConnectionFailure(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConnectionFailure:
+def _deserialize_cbor(data: dict) -> ConnectionFailure:
     out: ConnectionFailure = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         import capo_context.types.connection_failure_code
 
-        out["code"] = capo_context.types.connection_failure_code.deserialize_cbor(
+        out["code"] = capo_context.types.connection_failure_code._deserialize_cbor(
             data["code"]
         )
     else:

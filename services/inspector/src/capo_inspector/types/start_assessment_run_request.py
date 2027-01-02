@@ -19,7 +19,7 @@ class StartAssessmentRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartAssessmentRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartAssessmentRunRequest) -> dict:
     out: dict = {}
     out["assessmentTemplateArn"] = value["assessment_template_arn"]
     if "assessment_run_name" in value:

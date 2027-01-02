@@ -19,13 +19,13 @@ class ExpressGatewayServiceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressGatewayServiceStatus:
     out: ExpressGatewayServiceStatus = {}  # type: ignore[typeddict-item]
     if data.get("statusCode") is not None:
         import capo_ecs.types.express_gateway_service_status_code
 
         out["status_code"] = (
-            capo_ecs.types.express_gateway_service_status_code.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_status_code._deserialize_aws_json_1_1(
                 data["statusCode"]
             )
         )

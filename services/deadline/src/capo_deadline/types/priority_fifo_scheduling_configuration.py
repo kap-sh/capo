@@ -8,11 +8,11 @@ class PriorityFifoSchedulingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PriorityFifoSchedulingConfiguration) -> dict:
+def _serialize_json(value: PriorityFifoSchedulingConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> PriorityFifoSchedulingConfiguration:
+def _deserialize_json(data: dict) -> PriorityFifoSchedulingConfiguration:
     out: PriorityFifoSchedulingConfiguration = {}  # type: ignore[typeddict-item]
     return out

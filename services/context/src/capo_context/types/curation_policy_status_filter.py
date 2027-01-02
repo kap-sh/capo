@@ -10,5 +10,5 @@ CurationPolicyStatusFilter: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CurationPolicyStatusFilter) -> str:
+def _serialize_cbor(value: CurationPolicyStatusFilter) -> str:
     return value

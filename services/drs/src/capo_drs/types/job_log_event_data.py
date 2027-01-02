@@ -37,7 +37,7 @@ class JobLogEventData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobLogEventData:
+def _deserialize_json(data: dict) -> JobLogEventData:
     out: JobLogEventData = {}  # type: ignore[typeddict-item]
     if data.get("sourceServerID") is not None:
         out["source_server_id"] = data["sourceServerID"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> JobLogEventData:
         import capo_drs.types.conversion_properties
 
         out["conversion_properties"] = (
-            capo_drs.types.conversion_properties.deserialize_json(
+            capo_drs.types.conversion_properties._deserialize_json(
                 data["conversionProperties"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> JobLogEventData:
         import capo_drs.types.event_resource_data
 
         out["event_resource_data"] = (
-            capo_drs.types.event_resource_data.deserialize_json(
+            capo_drs.types.event_resource_data._deserialize_json(
                 data["eventResourceData"]
             )
         )

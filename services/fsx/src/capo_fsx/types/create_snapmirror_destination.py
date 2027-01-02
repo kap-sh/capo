@@ -14,7 +14,7 @@ class CreateSnapmirrorDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSnapmirrorDestination) -> dict:
+def _serialize_aws_json_1_1(value: CreateSnapmirrorDestination) -> dict:
     out: dict = {}
     if "volume_id" in value:
         out["VolumeId"] = value["volume_id"]

@@ -38,7 +38,7 @@ class AgentRecommendationItemSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentRecommendationItemSummary:
+def _deserialize_json(data: dict) -> AgentRecommendationItemSummary:
     out: AgentRecommendationItemSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AgentRecommendationItemSummary:
         import capo_wellarchitected.types.recommendation_item_type
 
         out["type"] = (
-            capo_wellarchitected.types.recommendation_item_type.deserialize_json(
+            capo_wellarchitected.types.recommendation_item_type._deserialize_json(
                 data["type"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> AgentRecommendationItemSummary:
         import capo_wellarchitected.types.auto_remediation
 
         out["auto_remediation"] = (
-            capo_wellarchitected.types.auto_remediation.deserialize_json(
+            capo_wellarchitected.types.auto_remediation._deserialize_json(
                 data["autoRemediation"]
             )
         )

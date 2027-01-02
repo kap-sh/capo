@@ -53,7 +53,7 @@ class ComponentProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentProperty) -> dict:
+def _serialize_json(value: ComponentProperty) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]
@@ -61,7 +61,7 @@ def serialize_json(value: ComponentProperty) -> dict:
         import capo_amplifyuibuilder.types.component_property_binding_properties
 
         out["bindingProperties"] = (
-            capo_amplifyuibuilder.types.component_property_binding_properties.serialize_json(
+            capo_amplifyuibuilder.types.component_property_binding_properties._serialize_json(
                 value["binding_properties"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_json(value: ComponentProperty) -> dict:
         import capo_amplifyuibuilder.types.component_property_binding_properties
 
         out["collectionBindingProperties"] = (
-            capo_amplifyuibuilder.types.component_property_binding_properties.serialize_json(
+            capo_amplifyuibuilder.types.component_property_binding_properties._serialize_json(
                 value["collection_binding_properties"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_json(value: ComponentProperty) -> dict:
     if "bindings" in value:
         import capo_amplifyuibuilder.types.form_bindings
 
-        out["bindings"] = capo_amplifyuibuilder.types.form_bindings.serialize_json(
+        out["bindings"] = capo_amplifyuibuilder.types.form_bindings._serialize_json(
             value["bindings"]
         )
     if "event" in value:
@@ -91,7 +91,7 @@ def serialize_json(value: ComponentProperty) -> dict:
         import capo_amplifyuibuilder.types.component_property_list
 
         out["concat"] = (
-            capo_amplifyuibuilder.types.component_property_list.serialize_json(
+            capo_amplifyuibuilder.types.component_property_list._serialize_json(
                 value["concat"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: ComponentProperty) -> dict:
         import capo_amplifyuibuilder.types.component_condition_property
 
         out["condition"] = (
-            capo_amplifyuibuilder.types.component_condition_property.serialize_json(
+            capo_amplifyuibuilder.types.component_condition_property._serialize_json(
                 value["condition"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_json(value: ComponentProperty) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentProperty:
+def _deserialize_json(data: dict) -> ComponentProperty:
     out: ComponentProperty = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> ComponentProperty:
         import capo_amplifyuibuilder.types.component_property_binding_properties
 
         out["binding_properties"] = (
-            capo_amplifyuibuilder.types.component_property_binding_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_property_binding_properties._deserialize_json(
                 data["bindingProperties"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> ComponentProperty:
         import capo_amplifyuibuilder.types.component_property_binding_properties
 
         out["collection_binding_properties"] = (
-            capo_amplifyuibuilder.types.component_property_binding_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_property_binding_properties._deserialize_json(
                 data["collectionBindingProperties"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> ComponentProperty:
     if data.get("bindings") is not None:
         import capo_amplifyuibuilder.types.form_bindings
 
-        out["bindings"] = capo_amplifyuibuilder.types.form_bindings.deserialize_json(
+        out["bindings"] = capo_amplifyuibuilder.types.form_bindings._deserialize_json(
             data["bindings"]
         )
     if data.get("event") is not None:
@@ -154,7 +154,7 @@ def deserialize_json(data: dict) -> ComponentProperty:
         import capo_amplifyuibuilder.types.component_property_list
 
         out["concat"] = (
-            capo_amplifyuibuilder.types.component_property_list.deserialize_json(
+            capo_amplifyuibuilder.types.component_property_list._deserialize_json(
                 data["concat"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> ComponentProperty:
         import capo_amplifyuibuilder.types.component_condition_property
 
         out["condition"] = (
-            capo_amplifyuibuilder.types.component_condition_property.deserialize_json(
+            capo_amplifyuibuilder.types.component_condition_property._deserialize_json(
                 data["condition"]
             )
         )

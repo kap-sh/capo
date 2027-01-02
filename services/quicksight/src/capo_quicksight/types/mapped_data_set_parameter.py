@@ -17,14 +17,14 @@ class MappedDataSetParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MappedDataSetParameter) -> dict:
+def _serialize_json(value: MappedDataSetParameter) -> dict:
     out: dict = {}
     out["DataSetIdentifier"] = value["data_set_identifier"]
     out["DataSetParameterName"] = value["data_set_parameter_name"]
     return out
 
 
-def deserialize_json(data: dict) -> MappedDataSetParameter:
+def _deserialize_json(data: dict) -> MappedDataSetParameter:
     out: MappedDataSetParameter = {}  # type: ignore[typeddict-item]
     if data.get("DataSetIdentifier") is not None:
         out["data_set_identifier"] = data["DataSetIdentifier"]

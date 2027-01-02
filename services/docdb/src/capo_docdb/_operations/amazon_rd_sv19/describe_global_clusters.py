@@ -36,7 +36,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "GlobalClusterNotFoundFault":
-            raise capo_docdb.errors.global_cluster_not_found_fault.GlobalClusterNotFoundFault.from_query(
+            raise capo_docdb.errors.global_cluster_not_found_fault.GlobalClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeGlobalClustersResult")
     out: capo_docdb.types.global_clusters_message.GlobalClustersMessage = (
-        capo_docdb.types.global_clusters_message.deserialize_query(
+        capo_docdb.types.global_clusters_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -62,7 +62,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeGlobalClustersResult")
     out: capo_docdb.types.global_clusters_message.GlobalClustersMessage = (
-        capo_docdb.types.global_clusters_message.deserialize_query(
+        capo_docdb.types.global_clusters_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -115,7 +115,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeGlobalClusters"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.describe_global_clusters_message.serialize_query(input_, pairs, "")
+    capo_docdb.types.describe_global_clusters_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

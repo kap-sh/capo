@@ -16,12 +16,12 @@ class GetBacklogTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBacklogTaskResponse:
+def _deserialize_json(data: dict) -> GetBacklogTaskResponse:
     out: GetBacklogTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("task") is not None:
         import capo_devops_agent.types.task
 
-        out["task"] = capo_devops_agent.types.task.deserialize_json(data["task"])
+        out["task"] = capo_devops_agent.types.task._deserialize_json(data["task"])
     else:
         raise DeserializationError("GetBacklogTaskResponse.task required")
     return out

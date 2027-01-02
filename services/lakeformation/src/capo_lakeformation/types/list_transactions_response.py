@@ -19,13 +19,13 @@ class ListTransactionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTransactionsResponse:
+def _deserialize_json(data: dict) -> ListTransactionsResponse:
     out: ListTransactionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Transactions") is not None:
         import capo_lakeformation.types.transaction_description_list
 
         out["transactions"] = (
-            capo_lakeformation.types.transaction_description_list.deserialize_json(
+            capo_lakeformation.types.transaction_description_list._deserialize_json(
                 data["Transactions"]
             )
         )

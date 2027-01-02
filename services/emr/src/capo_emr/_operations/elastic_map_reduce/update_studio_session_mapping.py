@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_emr.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_emr.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_emr.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_emr.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -86,7 +86,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "ElasticMapReduce.UpdateStudioSessionMapping"
     body: bytes | None = json.dumps(
-        capo_emr.types.update_studio_session_mapping_input.serialize_aws_json_1_1(
+        capo_emr.types.update_studio_session_mapping_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

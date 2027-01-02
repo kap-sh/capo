@@ -11,7 +11,7 @@ RegistrationAssociationMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RegistrationAssociationMetadataList:
+def _deserialize_aws_json_1_0(data: list) -> RegistrationAssociationMetadataList:
     import capo_pinpoint_sms_voice_v2.types.registration_association_metadata
 
     out: RegistrationAssociationMetadataList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RegistrationAssociationMetadataList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.registration_association_metadata.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.registration_association_metadata._deserialize_aws_json_1_0(
                 item
             )
         )

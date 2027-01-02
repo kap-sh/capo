@@ -34,17 +34,17 @@ class CreateSupportPermitInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSupportPermitInput) -> dict:
+def _serialize_json(value: CreateSupportPermitInput) -> dict:
     out: dict = {}
     import capo_supportauthz.types.permit
 
-    out["permit"] = capo_supportauthz.types.permit.serialize_json(value["permit"])
+    out["permit"] = capo_supportauthz.types.permit._serialize_json(value["permit"])
     out["name"] = value["name"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_supportauthz.types.signing_key_info
 
-    out["signingKeyInfo"] = capo_supportauthz.types.signing_key_info.serialize_json(
+    out["signingKeyInfo"] = capo_supportauthz.types.signing_key_info._serialize_json(
         value["signing_key_info"]
     )
     if "support_case_display_id" in value:
@@ -54,5 +54,5 @@ def serialize_json(value: CreateSupportPermitInput) -> dict:
     if "tags" in value:
         import capo_supportauthz.types.tags
 
-        out["tags"] = capo_supportauthz.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_supportauthz.types.tags._serialize_json(value["tags"])
     return out

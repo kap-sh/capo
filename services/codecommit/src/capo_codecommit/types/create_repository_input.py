@@ -25,7 +25,7 @@ class CreateRepositoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateRepositoryInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateRepositoryInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "repository_description" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: CreateRepositoryInput) -> dict:
     if "tags" in value:
         import capo_codecommit.types.tags_map
 
-        out["tags"] = capo_codecommit.types.tags_map.serialize_aws_json_1_1(
+        out["tags"] = capo_codecommit.types.tags_map._serialize_aws_json_1_1(
             value["tags"]
         )
     if "kms_key_id" in value:

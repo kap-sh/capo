@@ -13,7 +13,7 @@ class GetReferenceResponse(TypedDict, closed=True):
     """<p>The reference file payload.</p>"""
 
 
-def redact_sensitive(value: GetReferenceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetReferenceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Streaming Data Redacted ***"

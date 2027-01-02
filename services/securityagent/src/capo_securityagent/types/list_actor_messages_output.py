@@ -19,12 +19,12 @@ class ListActorMessagesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListActorMessagesOutput:
+def _deserialize_json(data: dict) -> ListActorMessagesOutput:
     out: ListActorMessagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_securityagent.types.actor_message_list
 
-        out["messages"] = capo_securityagent.types.actor_message_list.deserialize_json(
+        out["messages"] = capo_securityagent.types.actor_message_list._deserialize_json(
             data["messages"]
         )
     if data.get("nextToken") is not None:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListActorMessagesOutput:
     return out
 
 
-def redact_sensitive(value: ListActorMessagesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListActorMessagesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_securityagent.types.actor_message_list
 
-        out["messages"] = capo_securityagent.types.actor_message_list.redact_sensitive(
+        out["messages"] = capo_securityagent.types.actor_message_list._redact_sensitive(
             value["messages"]
         )
     return out

@@ -16,7 +16,7 @@ class ProductCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductCode:
+def _deserialize_json(data: dict) -> ProductCode:
     out: ProductCode = {}  # type: ignore[typeddict-item]
     if data.get("productCodeId") is not None:
         out["code"] = data["productCodeId"]

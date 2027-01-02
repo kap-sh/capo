@@ -22,7 +22,7 @@ class Sheet(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Sheet:
+def _deserialize_json(data: dict) -> Sheet:
     out: Sheet = {}  # type: ignore[typeddict-item]
     if data.get("SheetId") is not None:
         out["sheet_id"] = data["SheetId"]
@@ -31,18 +31,18 @@ def deserialize_json(data: dict) -> Sheet:
     if data.get("Images") is not None:
         import capo_quicksight.types.sheet_image_list
 
-        out["images"] = capo_quicksight.types.sheet_image_list.deserialize_json(
+        out["images"] = capo_quicksight.types.sheet_image_list._deserialize_json(
             data["Images"]
         )
     return out
 
 
-def redact_sensitive(value: Sheet) -> dict[str, Any]:
+def _redact_sensitive(value: Sheet) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "images" in value:
         import capo_quicksight.types.sheet_image_list
 
-        out["images"] = capo_quicksight.types.sheet_image_list.redact_sensitive(
+        out["images"] = capo_quicksight.types.sheet_image_list._redact_sensitive(
             value["images"]
         )
     return out

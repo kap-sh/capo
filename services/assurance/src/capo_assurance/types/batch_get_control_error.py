@@ -20,12 +20,12 @@ class BatchGetControlError(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BatchGetControlError:
+def _deserialize_cbor(data: dict) -> BatchGetControlError:
     out: BatchGetControlError = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_assurance.types.control_key
 
-        out["key"] = capo_assurance.types.control_key.deserialize_cbor(data["key"])
+        out["key"] = capo_assurance.types.control_key._deserialize_cbor(data["key"])
     else:
         raise DeserializationError("BatchGetControlError.key required")
     if data.get("code") is not None:

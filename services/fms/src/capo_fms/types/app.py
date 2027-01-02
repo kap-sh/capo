@@ -20,7 +20,7 @@ class App(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: App) -> dict:
+def _serialize_aws_json_1_1(value: App) -> dict:
     out: dict = {}
     out["AppName"] = value["app_name"]
     out["Protocol"] = value["protocol"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: App) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> App:
+def _deserialize_aws_json_1_1(data: dict) -> App:
     out: App = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> App:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: App) -> dict:
+def _serialize_cbor(value: App) -> dict:
     out: dict = {}
     out["AppName"] = value["app_name"]
     out["Protocol"] = value["protocol"]
@@ -54,7 +54,7 @@ def serialize_cbor(value: App) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> App:
+def _deserialize_cbor(data: dict) -> App:
     out: App = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]

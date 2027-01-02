@@ -11,13 +11,13 @@ RecommendationResourceExclusionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationResourceExclusionList) -> list:
+def _serialize_json(value: RecommendationResourceExclusionList) -> list:
     import capo_trustedadvisor.types.recommendation_resource_exclusion
 
     out: list = []
     for item in value:
         out.append(
-            capo_trustedadvisor.types.recommendation_resource_exclusion.serialize_json(
+            capo_trustedadvisor.types.recommendation_resource_exclusion._serialize_json(
                 item
             )
         )

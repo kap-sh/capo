@@ -17,6 +17,6 @@ class DescribeBotAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBotAliasRequest) -> dict:
+def _serialize_json(value: DescribeBotAliasRequest) -> dict:
     out: dict = {}
     return out

@@ -11,7 +11,7 @@ MemoryRecordsOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MemoryRecordsOutputList:
+def _deserialize_json(data: list) -> MemoryRecordsOutputList:
     import capo_bedrock_agentcore.types.memory_record_output
 
     out: MemoryRecordsOutputList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MemoryRecordsOutputList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.memory_record_output.deserialize_json(item)
+            capo_bedrock_agentcore.types.memory_record_output._deserialize_json(item)
         )
     return out

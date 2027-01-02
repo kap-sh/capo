@@ -21,12 +21,12 @@ TelemetrySourceConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TelemetrySourceConfigurationOutput:
+def _deserialize_json(data: dict) -> TelemetrySourceConfigurationOutput:
     if data.get("Azure") is not None:
         import capo_observabilityadmin.types.azure_telemetry_source_configuration_output
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_telemetry_source_configuration_output.deserialize_json(
+            "Azure": capo_observabilityadmin.types.azure_telemetry_source_configuration_output._deserialize_json(
                 data["Azure"]
             )
         }

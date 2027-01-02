@@ -11,7 +11,7 @@ class FindingIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingIdentifier) -> dict:
+def _serialize_json(value: FindingIdentifier) -> dict:
     out: dict = {}
     out["scanName"] = value["scan_name"]
     out["findingId"] = value["finding_id"]

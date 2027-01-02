@@ -32,7 +32,7 @@ class CacheNode(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheNode:
+def _deserialize_query(el: Element) -> CacheNode:
     out: CacheNode = {}  # type: ignore[typeddict-item]
     child_cache_node_id = el.find("CacheNodeId")
     if child_cache_node_id is not None:
@@ -45,7 +45,7 @@ def deserialize_query(el: Element) -> CacheNode:
         import capo_elasticache.types.t_stamp
 
         out["cache_node_create_time"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_cache_node_create_time
             )
         )
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> CacheNode:
     if child_endpoint is not None:
         import capo_elasticache.types.endpoint
 
-        out["endpoint"] = capo_elasticache.types.endpoint.deserialize_query(
+        out["endpoint"] = capo_elasticache.types.endpoint._deserialize_query(
             child_endpoint
         )
     child_parameter_group_status = el.find("ParameterGroupStatus")

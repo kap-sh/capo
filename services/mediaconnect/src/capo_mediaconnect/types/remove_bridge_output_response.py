@@ -11,7 +11,7 @@ class RemoveBridgeOutputResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RemoveBridgeOutputResponse:
+def _deserialize_json(data: dict) -> RemoveBridgeOutputResponse:
     out: RemoveBridgeOutputResponse = {}  # type: ignore[typeddict-item]
     if data.get("bridgeArn") is not None:
         out["bridge_arn"] = data["bridgeArn"]

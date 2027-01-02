@@ -14,23 +14,23 @@ class PolygonGeometryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolygonGeometryInput) -> dict:
+def _serialize_json(value: PolygonGeometryInput) -> dict:
     out: dict = {}
     import capo_sagemaker_geospatial.types.linear_rings
 
-    out["Coordinates"] = capo_sagemaker_geospatial.types.linear_rings.serialize_json(
+    out["Coordinates"] = capo_sagemaker_geospatial.types.linear_rings._serialize_json(
         value["coordinates"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> PolygonGeometryInput:
+def _deserialize_json(data: dict) -> PolygonGeometryInput:
     out: PolygonGeometryInput = {}  # type: ignore[typeddict-item]
     if data.get("Coordinates") is not None:
         import capo_sagemaker_geospatial.types.linear_rings
 
         out["coordinates"] = (
-            capo_sagemaker_geospatial.types.linear_rings.deserialize_json(
+            capo_sagemaker_geospatial.types.linear_rings._deserialize_json(
                 data["Coordinates"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> PolygonGeometryInput:
     return out
 
 
-def redact_sensitive(value: PolygonGeometryInput) -> dict[str, Any]:
+def _redact_sensitive(value: PolygonGeometryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "coordinates" in value:
         import capo_sagemaker_geospatial.types.linear_rings
 
         out["coordinates"] = (
-            capo_sagemaker_geospatial.types.linear_rings.redact_sensitive(
+            capo_sagemaker_geospatial.types.linear_rings._redact_sensitive(
                 value["coordinates"]
             )
         )

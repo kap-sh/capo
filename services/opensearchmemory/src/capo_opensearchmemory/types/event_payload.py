@@ -38,7 +38,7 @@ EventPayload: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EventPayload) -> dict:
+def _serialize_aws_json_1_0(value: EventPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EventPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: EventPayload) -> dict:
         import capo_opensearchmemory.types.conversational_payload
 
         return {
-            "conversational": capo_opensearchmemory.types.conversational_payload.serialize_aws_json_1_0(
+            "conversational": capo_opensearchmemory.types.conversational_payload._serialize_aws_json_1_0(
                 value["conversational"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: EventPayload) -> dict:
         import capo_opensearchmemory.types.structured_data_payload
 
         return {
-            "structuredData": capo_opensearchmemory.types.structured_data_payload.serialize_aws_json_1_0(
+            "structuredData": capo_opensearchmemory.types.structured_data_payload._serialize_aws_json_1_0(
                 value["structuredData"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: EventPayload) -> dict:
         import capo_opensearchmemory.types.blob_payload
 
         return {
-            "blob": capo_opensearchmemory.types.blob_payload.serialize_aws_json_1_0(
+            "blob": capo_opensearchmemory.types.blob_payload._serialize_aws_json_1_0(
                 value["blob"]
             )
         }
@@ -71,12 +71,12 @@ def serialize_aws_json_1_0(value: EventPayload) -> dict:
         raise SerializationError("EventPayload: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> EventPayload:
+def _deserialize_aws_json_1_0(data: dict) -> EventPayload:
     if data.get("conversational") is not None:
         import capo_opensearchmemory.types.conversational_payload
 
         return {
-            "conversational": capo_opensearchmemory.types.conversational_payload.deserialize_aws_json_1_0(
+            "conversational": capo_opensearchmemory.types.conversational_payload._deserialize_aws_json_1_0(
                 data["conversational"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventPayload:
         import capo_opensearchmemory.types.structured_data_payload
 
         return {
-            "structuredData": capo_opensearchmemory.types.structured_data_payload.deserialize_aws_json_1_0(
+            "structuredData": capo_opensearchmemory.types.structured_data_payload._deserialize_aws_json_1_0(
                 data["structuredData"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventPayload:
         import capo_opensearchmemory.types.blob_payload
 
         return {
-            "blob": capo_opensearchmemory.types.blob_payload.deserialize_aws_json_1_0(
+            "blob": capo_opensearchmemory.types.blob_payload._deserialize_aws_json_1_0(
                 data["blob"]
             )
         }
@@ -105,13 +105,13 @@ def deserialize_aws_json_1_0(data: dict) -> EventPayload:
         raise DeserializationError("EventPayload: no recognized variant key")
 
 
-def redact_sensitive(value: EventPayload) -> dict[str, Any]:
+def _redact_sensitive(value: EventPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "conversational" in value:
         import capo_opensearchmemory.types.conversational_payload
 
         out["conversational"] = (
-            capo_opensearchmemory.types.conversational_payload.redact_sensitive(
+            capo_opensearchmemory.types.conversational_payload._redact_sensitive(
                 value["conversational"]
             )
         )
@@ -119,14 +119,14 @@ def redact_sensitive(value: EventPayload) -> dict[str, Any]:
         import capo_opensearchmemory.types.structured_data_payload
 
         out["structuredData"] = (
-            capo_opensearchmemory.types.structured_data_payload.redact_sensitive(
+            capo_opensearchmemory.types.structured_data_payload._redact_sensitive(
                 value["structuredData"]
             )
         )
     if "blob" in value:
         import capo_opensearchmemory.types.blob_payload
 
-        out["blob"] = capo_opensearchmemory.types.blob_payload.redact_sensitive(
+        out["blob"] = capo_opensearchmemory.types.blob_payload._redact_sensitive(
             value["blob"]
         )
     return out

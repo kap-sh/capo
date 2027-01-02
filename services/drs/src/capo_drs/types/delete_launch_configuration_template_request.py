@@ -16,7 +16,7 @@ class DeleteLaunchConfigurationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteLaunchConfigurationTemplateRequest) -> dict:
+def _serialize_json(value: DeleteLaunchConfigurationTemplateRequest) -> dict:
     out: dict = {}
     out["launchConfigurationTemplateID"] = value["launch_configuration_template_id"]
     return out

@@ -22,7 +22,7 @@ class SourceS3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceS3Location) -> dict:
+def _serialize_json(value: SourceS3Location) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     out["key"] = value["key"]
@@ -30,7 +30,7 @@ def serialize_json(value: SourceS3Location) -> dict:
         import capo_applicationcostprofiler.types.s3_bucket_region
 
         out["region"] = (
-            capo_applicationcostprofiler.types.s3_bucket_region.serialize_json(
+            capo_applicationcostprofiler.types.s3_bucket_region._serialize_json(
                 value["region"]
             )
         )

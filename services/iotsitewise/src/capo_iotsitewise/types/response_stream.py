@@ -85,7 +85,7 @@ _ResponseStream: TypeAlias = (
 ResponseStream: TypeAlias = AnyIterator[_ResponseStream]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _ResponseStream:
     headers = message.headers
@@ -96,7 +96,7 @@ def deserialize_event_json(
             case "accessDeniedException":
                 import capo_iotsitewise.errors.access_denied_exception
 
-                data = capo_iotsitewise.errors.access_denied_exception.deserialize_event_json(
+                data = capo_iotsitewise.errors.access_denied_exception._deserialize_event_json(
                     message
                 )
                 raise capo_iotsitewise.errors.access_denied_exception.AccessDeniedException(
@@ -105,7 +105,7 @@ def deserialize_event_json(
             case "conflictingOperationException":
                 import capo_iotsitewise.errors.conflicting_operation_exception
 
-                data = capo_iotsitewise.errors.conflicting_operation_exception.deserialize_event_json(
+                data = capo_iotsitewise.errors.conflicting_operation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_iotsitewise.errors.conflicting_operation_exception.ConflictingOperationException(
@@ -114,7 +114,7 @@ def deserialize_event_json(
             case "internalFailureException":
                 import capo_iotsitewise.errors.internal_failure_exception
 
-                data = capo_iotsitewise.errors.internal_failure_exception.deserialize_event_json(
+                data = capo_iotsitewise.errors.internal_failure_exception._deserialize_event_json(
                     message
                 )
                 raise capo_iotsitewise.errors.internal_failure_exception.InternalFailureException(
@@ -123,7 +123,7 @@ def deserialize_event_json(
             case "invalidRequestException":
                 import capo_iotsitewise.errors.invalid_request_exception
 
-                data = capo_iotsitewise.errors.invalid_request_exception.deserialize_event_json(
+                data = capo_iotsitewise.errors.invalid_request_exception._deserialize_event_json(
                     message
                 )
                 raise capo_iotsitewise.errors.invalid_request_exception.InvalidRequestException(
@@ -132,7 +132,7 @@ def deserialize_event_json(
             case "limitExceededException":
                 import capo_iotsitewise.errors.limit_exceeded_exception
 
-                data = capo_iotsitewise.errors.limit_exceeded_exception.deserialize_event_json(
+                data = capo_iotsitewise.errors.limit_exceeded_exception._deserialize_event_json(
                     message
                 )
                 raise capo_iotsitewise.errors.limit_exceeded_exception.LimitExceededException(
@@ -141,7 +141,7 @@ def deserialize_event_json(
             case "resourceNotFoundException":
                 import capo_iotsitewise.errors.resource_not_found_exception
 
-                data = capo_iotsitewise.errors.resource_not_found_exception.deserialize_event_json(
+                data = capo_iotsitewise.errors.resource_not_found_exception._deserialize_event_json(
                     message
                 )
                 raise capo_iotsitewise.errors.resource_not_found_exception.ResourceNotFoundException(
@@ -150,10 +150,8 @@ def deserialize_event_json(
             case "throttlingException":
                 import capo_iotsitewise.errors.throttling_exception
 
-                data = (
-                    capo_iotsitewise.errors.throttling_exception.deserialize_event_json(
-                        message
-                    )
+                data = capo_iotsitewise.errors.throttling_exception._deserialize_event_json(
+                    message
                 )
                 raise capo_iotsitewise.errors.throttling_exception.ThrottlingException(
                     data, message=data.get("message"), response=response
@@ -175,13 +173,13 @@ def deserialize_event_json(
             import capo_iotsitewise.types.trace
 
             return {
-                "trace": capo_iotsitewise.types.trace.deserialize_event_json(message)
+                "trace": capo_iotsitewise.types.trace._deserialize_event_json(message)
             }
         case "output":
             import capo_iotsitewise.types.invocation_output
 
             return {
-                "output": capo_iotsitewise.types.invocation_output.deserialize_event_json(
+                "output": capo_iotsitewise.types.invocation_output._deserialize_event_json(
                     message
                 )
             }

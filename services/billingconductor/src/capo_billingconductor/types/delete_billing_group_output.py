@@ -14,7 +14,7 @@ class DeleteBillingGroupOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBillingGroupOutput:
+def _deserialize_json(data: dict) -> DeleteBillingGroupOutput:
     out: DeleteBillingGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

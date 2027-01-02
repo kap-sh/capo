@@ -11,7 +11,7 @@ class FileReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FileReference:
+def _deserialize_json(data: dict) -> FileReference:
     out: FileReference = {}  # type: ignore[typeddict-item]
     if data.get("AbsolutePath") is not None:
         out["absolute_path"] = data["AbsolutePath"]

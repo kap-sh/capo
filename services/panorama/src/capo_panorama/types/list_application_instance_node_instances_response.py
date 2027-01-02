@@ -17,12 +17,12 @@ class ListApplicationInstanceNodeInstancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationInstanceNodeInstancesResponse:
+def _deserialize_json(data: dict) -> ListApplicationInstanceNodeInstancesResponse:
     out: ListApplicationInstanceNodeInstancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NodeInstances") is not None:
         import capo_panorama.types.node_instances
 
-        out["node_instances"] = capo_panorama.types.node_instances.deserialize_json(
+        out["node_instances"] = capo_panorama.types.node_instances._deserialize_json(
             data["NodeInstances"]
         )
     if data.get("NextToken") is not None:

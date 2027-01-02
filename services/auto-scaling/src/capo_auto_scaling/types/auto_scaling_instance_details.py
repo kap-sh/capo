@@ -66,7 +66,7 @@ class AutoScalingInstanceDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AutoScalingInstanceDetails:
+def _deserialize_query(el: Element) -> AutoScalingInstanceDetails:
     out: AutoScalingInstanceDetails = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("InstanceId")
     if child_instance_id is not None:
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> AutoScalingInstanceDetails:
         import capo_auto_scaling.types.launch_template_specification
 
         out["launch_template"] = (
-            capo_auto_scaling.types.launch_template_specification.deserialize_query(
+            capo_auto_scaling.types.launch_template_specification._deserialize_query(
                 child_launch_template
             )
         )

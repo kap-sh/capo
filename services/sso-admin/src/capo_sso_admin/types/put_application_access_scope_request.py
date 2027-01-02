@@ -20,14 +20,14 @@ class PutApplicationAccessScopeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutApplicationAccessScopeRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutApplicationAccessScopeRequest) -> dict:
     out: dict = {}
     out["Scope"] = value["scope"]
     if "authorized_targets" in value:
         import capo_sso_admin.types.scope_targets
 
         out["AuthorizedTargets"] = (
-            capo_sso_admin.types.scope_targets.serialize_aws_json_1_1(
+            capo_sso_admin.types.scope_targets._serialize_aws_json_1_1(
                 value["authorized_targets"]
             )
         )

@@ -25,6 +25,6 @@ class ListEvaluationFormAIVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEvaluationFormAIVersionsRequest) -> dict:
+def _serialize_json(value: ListEvaluationFormAIVersionsRequest) -> dict:
     out: dict = {}
     return out

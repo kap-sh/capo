@@ -11,9 +11,9 @@ LifecyclePolicyTimeUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyTimeUnit) -> str:
+def _serialize_json(value: LifecyclePolicyTimeUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LifecyclePolicyTimeUnit:
+def _deserialize_json(data: str) -> LifecyclePolicyTimeUnit:
     return cast(LifecyclePolicyTimeUnit, data)

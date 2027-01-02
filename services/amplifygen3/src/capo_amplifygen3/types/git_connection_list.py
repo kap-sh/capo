@@ -11,12 +11,14 @@ GitConnectionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GitConnectionList:
+def _deserialize_json(data: list) -> GitConnectionList:
     import capo_amplifygen3.types.git_connection_summary
 
     out: GitConnectionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.git_connection_summary.deserialize_json(item))
+        out.append(
+            capo_amplifygen3.types.git_connection_summary._deserialize_json(item)
+        )
     return out

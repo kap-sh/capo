@@ -19,12 +19,12 @@ class StartQueryPlanningRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartQueryPlanningRequest) -> dict:
+def _serialize_json(value: StartQueryPlanningRequest) -> dict:
     out: dict = {}
     import capo_lakeformation.types.query_planning_context
 
     out["QueryPlanningContext"] = (
-        capo_lakeformation.types.query_planning_context.serialize_json(
+        capo_lakeformation.types.query_planning_context._serialize_json(
             value["query_planning_context"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_json(value: StartQueryPlanningRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartQueryPlanningRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartQueryPlanningRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:
         out["query_string"] = "*** Sensitive Data Redacted ***"

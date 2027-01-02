@@ -12,7 +12,7 @@ MaxSlotMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MaxSlotMap:
+def _deserialize_aws_json_1_1(data: dict) -> MaxSlotMap:
     out: MaxSlotMap = {}
     for key, value in data.items():
         if value is None:

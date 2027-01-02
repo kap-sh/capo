@@ -24,7 +24,7 @@ class CreateWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWorkflowResponse:
+def _deserialize_json(data: dict) -> CreateWorkflowResponse:
     out: CreateWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("clientToken") is not None:
         out["client_token"] = data["clientToken"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> CreateWorkflowResponse:
         import capo_imagebuilder.types.latest_version_references
 
         out["latest_version_references"] = (
-            capo_imagebuilder.types.latest_version_references.deserialize_json(
+            capo_imagebuilder.types.latest_version_references._deserialize_json(
                 data["latestVersionReferences"]
             )
         )

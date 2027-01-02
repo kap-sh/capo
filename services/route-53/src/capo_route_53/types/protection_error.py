@@ -25,7 +25,7 @@ class ProtectionError(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ProtectionError:
+def _deserialize_xml(el: Element) -> ProtectionError:
     out: ProtectionError = {}  # type: ignore[typeddict-item]
     child_record_name = el.find("RecordName")
     if child_record_name is not None:
@@ -36,7 +36,7 @@ def deserialize_xml(el: Element) -> ProtectionError:
     if child_record_type is not None:
         import capo_route_53.types.rr_type
 
-        out["record_type"] = capo_route_53.types.rr_type.deserialize_xml(
+        out["record_type"] = capo_route_53.types.rr_type._deserialize_xml(
             child_record_type
         )
     else:

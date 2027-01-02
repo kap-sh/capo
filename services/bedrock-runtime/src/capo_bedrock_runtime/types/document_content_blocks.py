@@ -11,18 +11,18 @@ DocumentContentBlocks: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentContentBlocks) -> list:
+def _serialize_json(value: DocumentContentBlocks) -> list:
     import capo_bedrock_runtime.types.document_content_block
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_runtime.types.document_content_block.serialize_json(item)
+            capo_bedrock_runtime.types.document_content_block._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DocumentContentBlocks:
+def _deserialize_json(data: list) -> DocumentContentBlocks:
     import capo_bedrock_runtime.types.document_content_block
 
     out: DocumentContentBlocks = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> DocumentContentBlocks:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.document_content_block.deserialize_json(item)
+            capo_bedrock_runtime.types.document_content_block._deserialize_json(item)
         )
     return out

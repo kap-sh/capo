@@ -12,9 +12,9 @@ MonitorRemoteResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorRemoteResourceType) -> str:
+def _serialize_json(value: MonitorRemoteResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MonitorRemoteResourceType:
+def _deserialize_json(data: str) -> MonitorRemoteResourceType:
     return cast(MonitorRemoteResourceType, data)

@@ -19,19 +19,21 @@ class ListImageReferrersFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListImageReferrersFilter) -> dict:
+def _serialize_aws_json_1_1(value: ListImageReferrersFilter) -> dict:
     out: dict = {}
     if "artifact_types" in value:
         import capo_ecr.types.artifact_type_list
 
-        out["artifactTypes"] = capo_ecr.types.artifact_type_list.serialize_aws_json_1_1(
-            value["artifact_types"]
+        out["artifactTypes"] = (
+            capo_ecr.types.artifact_type_list._serialize_aws_json_1_1(
+                value["artifact_types"]
+            )
         )
     if "artifact_status" in value:
         import capo_ecr.types.artifact_status_filter
 
         out["artifactStatus"] = (
-            capo_ecr.types.artifact_status_filter.serialize_aws_json_1_1(
+            capo_ecr.types.artifact_status_filter._serialize_aws_json_1_1(
                 value["artifact_status"]
             )
         )

@@ -30,7 +30,7 @@ class AccessBudgetDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessBudgetDetails:
+def _deserialize_json(data: dict) -> AccessBudgetDetails:
     out: AccessBudgetDetails = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import datetime
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AccessBudgetDetails:
         import capo_cleanroomsml.types.access_budget_type
 
         out["budget_type"] = (
-            capo_cleanroomsml.types.access_budget_type.deserialize_json(
+            capo_cleanroomsml.types.access_budget_type._deserialize_json(
                 data["budgetType"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> AccessBudgetDetails:
         import capo_cleanroomsml.types.auto_refresh_mode
 
         out["auto_refresh"] = (
-            capo_cleanroomsml.types.auto_refresh_mode.deserialize_json(
+            capo_cleanroomsml.types.auto_refresh_mode._deserialize_json(
                 data["autoRefresh"]
             )
         )

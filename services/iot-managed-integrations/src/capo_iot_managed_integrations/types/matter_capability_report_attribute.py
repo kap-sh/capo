@@ -24,7 +24,7 @@ class MatterCapabilityReportAttribute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatterCapabilityReportAttribute) -> dict:
+def _serialize_json(value: MatterCapabilityReportAttribute) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]

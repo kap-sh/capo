@@ -25,13 +25,13 @@ class MessageTemplateQueryField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageTemplateQueryField) -> dict:
+def _serialize_json(value: MessageTemplateQueryField) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_qconnect.types.message_template_query_value_list
 
     out["values"] = (
-        capo_qconnect.types.message_template_query_value_list.serialize_json(
+        capo_qconnect.types.message_template_query_value_list._serialize_json(
             value["values"]
         )
     )

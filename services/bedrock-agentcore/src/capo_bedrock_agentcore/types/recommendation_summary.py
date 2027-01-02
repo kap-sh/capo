@@ -39,7 +39,7 @@ class RecommendationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationSummary:
+def _deserialize_json(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -58,8 +58,10 @@ def deserialize_json(data: dict) -> RecommendationSummary:
     if data.get("type") is not None:
         import capo_bedrock_agentcore.types.recommendation_type
 
-        out["type"] = capo_bedrock_agentcore.types.recommendation_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_bedrock_agentcore.types.recommendation_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -71,7 +73,7 @@ def deserialize_json(data: dict) -> RecommendationSummary:
         import capo_bedrock_agentcore.types.recommendation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.recommendation_status.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_status._deserialize_json(
                 data["status"]
             )
         )

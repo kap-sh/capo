@@ -39,7 +39,7 @@ class FraudDetectionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
+def _deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
     out: FraudDetectionResult = {}  # type: ignore[typeddict-item]
     if data.get("FraudDetectionResultId") is not None:
         out["fraud_detection_result_id"] = data["FraudDetectionResultId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
         import capo_voice_id.types.timestamp
 
         out["audio_aggregation_started_at"] = (
-            capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+            capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
                 data["AudioAggregationStartedAt"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
         import capo_voice_id.types.timestamp
 
         out["audio_aggregation_ended_at"] = (
-            capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+            capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
                 data["AudioAggregationEndedAt"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
         import capo_voice_id.types.fraud_detection_configuration
 
         out["configuration"] = (
-            capo_voice_id.types.fraud_detection_configuration.deserialize_aws_json_1_0(
+            capo_voice_id.types.fraud_detection_configuration._deserialize_aws_json_1_0(
                 data["Configuration"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
         import capo_voice_id.types.fraud_detection_reasons
 
         out["reasons"] = (
-            capo_voice_id.types.fraud_detection_reasons.deserialize_aws_json_1_0(
+            capo_voice_id.types.fraud_detection_reasons._deserialize_aws_json_1_0(
                 data["Reasons"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> FraudDetectionResult:
         import capo_voice_id.types.fraud_risk_details
 
         out["risk_details"] = (
-            capo_voice_id.types.fraud_risk_details.deserialize_aws_json_1_0(
+            capo_voice_id.types.fraud_risk_details._deserialize_aws_json_1_0(
                 data["RiskDetails"]
             )
         )

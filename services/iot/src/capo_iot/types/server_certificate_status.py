@@ -9,5 +9,5 @@ ServerCertificateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ServerCertificateStatus:
+def _deserialize_json(data: str) -> ServerCertificateStatus:
     return cast(ServerCertificateStatus, data)

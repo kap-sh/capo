@@ -17,12 +17,12 @@ class ListPackagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPackagesResponse:
+def _deserialize_json(data: dict) -> ListPackagesResponse:
     out: ListPackagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Packages") is not None:
         import capo_panorama.types.package_list
 
-        out["packages"] = capo_panorama.types.package_list.deserialize_json(
+        out["packages"] = capo_panorama.types.package_list._deserialize_json(
             data["Packages"]
         )
     if data.get("NextToken") is not None:

@@ -109,7 +109,7 @@ class DaemonResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDaemon")
         )
         input_: capo_ecs.types.create_daemon_request.CreateDaemonRequest = {
@@ -185,7 +185,7 @@ class DaemonResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDaemon")
         )
         input_: capo_ecs.types.delete_daemon_request.DeleteDaemonRequest = {
@@ -242,7 +242,7 @@ class DaemonResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDaemon")
         )
         input_: capo_ecs.types.describe_daemon_request.DescribeDaemonRequest = {
@@ -310,7 +310,7 @@ class DaemonResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDaemonDeployments")
         )
         input_: capo_ecs.types.list_daemon_deployments_request.ListDaemonDeploymentsRequest = {
@@ -382,7 +382,7 @@ class DaemonResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDaemons")
         )
         input_: capo_ecs.types.list_daemons_request.ListDaemonsRequest = {}
@@ -465,7 +465,7 @@ class DaemonResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDaemon")
         )
         input_: capo_ecs.types.update_daemon_request.UpdateDaemonRequest = {
@@ -564,7 +564,7 @@ class AsyncDaemonResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDaemon")
         )
         input_: capo_ecs.types.create_daemon_request.CreateDaemonRequest = {
@@ -641,7 +641,7 @@ class AsyncDaemonResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDaemon")
         )
         input_: capo_ecs.types.delete_daemon_request.DeleteDaemonRequest = {
@@ -699,7 +699,7 @@ class AsyncDaemonResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeDaemon")
         )
         input_: capo_ecs.types.describe_daemon_request.DescribeDaemonRequest = {
@@ -768,7 +768,7 @@ class AsyncDaemonResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDaemonDeployments")
         )
         input_: capo_ecs.types.list_daemon_deployments_request.ListDaemonDeploymentsRequest = {
@@ -841,7 +841,7 @@ class AsyncDaemonResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDaemons")
         )
         input_: capo_ecs.types.list_daemons_request.ListDaemonsRequest = {}
@@ -925,7 +925,7 @@ class AsyncDaemonResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDaemon")
         )
         input_: capo_ecs.types.update_daemon_request.UpdateDaemonRequest = {

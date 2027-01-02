@@ -19,19 +19,19 @@ class ForwardConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForwardConfig) -> dict:
+def _serialize_json(value: ForwardConfig) -> dict:
     out: dict = {}
     import capo_sagemakertrainingsessionruntime.types.loss_fn_name
 
     out["lossFnName"] = (
-        capo_sagemakertrainingsessionruntime.types.loss_fn_name.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.loss_fn_name._serialize_json(
             value["loss_fn_name"]
         )
     )
     import capo_sagemakertrainingsessionruntime.types.datum_list
 
     out["datumList"] = (
-        capo_sagemakertrainingsessionruntime.types.datum_list.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.datum_list._serialize_json(
             value["datum_list"]
         )
     )
@@ -40,13 +40,13 @@ def serialize_json(value: ForwardConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: ForwardConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ForwardConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "datum_list" in value:
         import capo_sagemakertrainingsessionruntime.types.datum_list
 
         out["datum_list"] = (
-            capo_sagemakertrainingsessionruntime.types.datum_list.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.datum_list._redact_sensitive(
                 value["datum_list"]
             )
         )

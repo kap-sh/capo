@@ -7,5 +7,5 @@ ScreenshotFormat: TypeAlias = Literal["PNG",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScreenshotFormat) -> str:
+def _serialize_json(value: ScreenshotFormat) -> str:
     return value

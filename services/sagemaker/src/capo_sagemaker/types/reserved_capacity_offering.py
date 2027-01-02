@@ -65,13 +65,13 @@ class ReservedCapacityOffering(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservedCapacityOffering:
+def _deserialize_aws_json_1_1(data: dict) -> ReservedCapacityOffering:
     out: ReservedCapacityOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedCapacityType") is not None:
         import capo_sagemaker.types.reserved_capacity_type
 
         out["reserved_capacity_type"] = (
-            capo_sagemaker.types.reserved_capacity_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_type._deserialize_aws_json_1_1(
                 data["ReservedCapacityType"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedCapacityOffering:
         import capo_sagemaker.types.reserved_capacity_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.reserved_capacity_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.reserved_capacity_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -100,20 +100,20 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedCapacityOffering:
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("ExtensionStartTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["extension_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ExtensionStartTime"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReservedCapacityOffering:
         import capo_sagemaker.types.timestamp
 
         out["extension_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["ExtensionEndTime"]
             )
         )

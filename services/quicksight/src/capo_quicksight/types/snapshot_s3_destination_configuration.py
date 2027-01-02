@@ -18,25 +18,25 @@ class SnapshotS3DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SnapshotS3DestinationConfiguration) -> dict:
+def _serialize_json(value: SnapshotS3DestinationConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.s3_bucket_configuration
 
     out["BucketConfiguration"] = (
-        capo_quicksight.types.s3_bucket_configuration.serialize_json(
+        capo_quicksight.types.s3_bucket_configuration._serialize_json(
             value["bucket_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SnapshotS3DestinationConfiguration:
+def _deserialize_json(data: dict) -> SnapshotS3DestinationConfiguration:
     out: SnapshotS3DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BucketConfiguration") is not None:
         import capo_quicksight.types.s3_bucket_configuration
 
         out["bucket_configuration"] = (
-            capo_quicksight.types.s3_bucket_configuration.deserialize_json(
+            capo_quicksight.types.s3_bucket_configuration._deserialize_json(
                 data["BucketConfiguration"]
             )
         )

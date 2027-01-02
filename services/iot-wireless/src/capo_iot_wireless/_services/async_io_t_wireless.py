@@ -453,7 +453,7 @@ class AsyncIoTWirelessClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncIoTWirelessClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -537,7 +537,7 @@ class AsyncIoTWirelessClient:
         ) -> dict[str, Any]:
             import capo_iot_wireless.types.associate_aws_account_with_partner_account_request
 
-            return capo_iot_wireless.types.associate_aws_account_with_partner_account_request.redact_sensitive(
+            return capo_iot_wireless.types.associate_aws_account_with_partner_account_request._redact_sensitive(
                 input_
             )
 
@@ -546,11 +546,11 @@ class AsyncIoTWirelessClient:
         ) -> dict[str, Any]:
             import capo_iot_wireless.types.associate_aws_account_with_partner_account_response
 
-            return capo_iot_wireless.types.associate_aws_account_with_partner_account_response.redact_sensitive(
+            return capo_iot_wireless.types.associate_aws_account_with_partner_account_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AssociateAwsAccountWithPartnerAccount",
@@ -609,7 +609,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateMulticastGroupWithFuotaTask")
         )
         input_: capo_iot_wireless.types.associate_multicast_group_with_fuota_task_request.AssociateMulticastGroupWithFuotaTaskRequest = {
@@ -659,7 +659,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWirelessDeviceWithFuotaTask")
         )
         input_: capo_iot_wireless.types.associate_wireless_device_with_fuota_task_request.AssociateWirelessDeviceWithFuotaTaskRequest = {
@@ -709,7 +709,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateWirelessDeviceWithMulticastGroup"),
         )
@@ -764,7 +764,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWirelessDeviceWithThing")
         )
         input_: capo_iot_wireless.types.associate_wireless_device_with_thing_request.AssociateWirelessDeviceWithThingRequest = {
@@ -818,7 +818,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateWirelessGatewayWithCertificate"),
         )
@@ -873,7 +873,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateWirelessGatewayWithThing")
         )
         input_: capo_iot_wireless.types.associate_wireless_gateway_with_thing_request.AssociateWirelessGatewayWithThingRequest = {
@@ -922,7 +922,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMulticastGroupSession")
         )
         input_: capo_iot_wireless.types.cancel_multicast_group_session_request.CancelMulticastGroupSessionRequest = {
@@ -989,7 +989,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDestination")
         )
         input_: capo_iot_wireless.types.create_destination_request.CreateDestinationRequest = {
@@ -1065,7 +1065,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeviceProfile")
         )
         input_: capo_iot_wireless.types.create_device_profile_request.CreateDeviceProfileRequest = {}
@@ -1144,7 +1144,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFuotaTask")
         )
         input_: capo_iot_wireless.types.create_fuota_task_request.CreateFuotaTaskRequest = {
@@ -1224,7 +1224,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMulticastGroup")
         )
         input_: capo_iot_wireless.types.create_multicast_group_request.CreateMulticastGroupRequest = {
@@ -1303,7 +1303,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkAnalyzerConfiguration")
         )
         input_: capo_iot_wireless.types.create_network_analyzer_configuration_request.CreateNetworkAnalyzerConfigurationRequest = {
@@ -1380,7 +1380,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceProfile")
         )
         input_: capo_iot_wireless.types.create_service_profile_request.CreateServiceProfileRequest = {}
@@ -1464,7 +1464,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWirelessDevice")
         )
         input_: capo_iot_wireless.types.create_wireless_device_request.CreateWirelessDeviceRequest = {
@@ -1542,7 +1542,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWirelessGateway")
         )
         input_: capo_iot_wireless.types.create_wireless_gateway_request.CreateWirelessGatewayRequest = {
@@ -1604,7 +1604,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWirelessGatewayTask")
         )
         input_: capo_iot_wireless.types.create_wireless_gateway_task_request.CreateWirelessGatewayTaskRequest = {
@@ -1670,7 +1670,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWirelessGatewayTaskDefinition")
         )
         input_: capo_iot_wireless.types.create_wireless_gateway_task_definition_request.CreateWirelessGatewayTaskDefinitionRequest = {
@@ -1732,7 +1732,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDestination")
         )
         input_: capo_iot_wireless.types.delete_destination_request.DeleteDestinationRequest = {
@@ -1783,7 +1783,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeviceProfile")
         )
         input_: capo_iot_wireless.types.delete_device_profile_request.DeleteDeviceProfileRequest = {
@@ -1830,7 +1830,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFuotaTask")
         )
         input_: capo_iot_wireless.types.delete_fuota_task_request.DeleteFuotaTaskRequest = {
@@ -1878,7 +1878,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMulticastGroup")
         )
         input_: capo_iot_wireless.types.delete_multicast_group_request.DeleteMulticastGroupRequest = {
@@ -1926,7 +1926,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkAnalyzerConfiguration")
         )
         input_: capo_iot_wireless.types.delete_network_analyzer_configuration_request.DeleteNetworkAnalyzerConfigurationRequest = {
@@ -1982,7 +1982,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueuedMessages")
         )
         input_: capo_iot_wireless.types.delete_queued_messages_request.DeleteQueuedMessagesRequest = {
@@ -2036,7 +2036,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceProfile")
         )
         input_: capo_iot_wireless.types.delete_service_profile_request.DeleteServiceProfileRequest = {
@@ -2086,7 +2086,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWirelessDevice")
         )
         input_: capo_iot_wireless.types.delete_wireless_device_request.DeleteWirelessDeviceRequest = {
@@ -2137,7 +2137,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWirelessDeviceImportTask")
         )
         input_: capo_iot_wireless.types.delete_wireless_device_import_task_request.DeleteWirelessDeviceImportTaskRequest = {
@@ -2187,7 +2187,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWirelessGateway")
         )
         input_: capo_iot_wireless.types.delete_wireless_gateway_request.DeleteWirelessGatewayRequest = {
@@ -2237,7 +2237,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWirelessGatewayTask")
         )
         input_: capo_iot_wireless.types.delete_wireless_gateway_task_request.DeleteWirelessGatewayTaskRequest = {
@@ -2287,7 +2287,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWirelessGatewayTaskDefinition")
         )
         input_: capo_iot_wireless.types.delete_wireless_gateway_task_definition_request.DeleteWirelessGatewayTaskDefinitionRequest = {
@@ -2340,7 +2340,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterWirelessDevice")
         )
         input_: capo_iot_wireless.types.deregister_wireless_device_request.DeregisterWirelessDeviceRequest = {
@@ -2393,7 +2393,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateAwsAccountFromPartnerAccount"),
         )
@@ -2443,7 +2443,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateMulticastGroupFromFuotaTask"),
         )
@@ -2494,7 +2494,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateWirelessDeviceFromFuotaTask"),
         )
@@ -2544,7 +2544,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateWirelessDeviceFromMulticastGroup"),
         )
@@ -2597,7 +2597,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWirelessDeviceFromThing")
         )
         input_: capo_iot_wireless.types.disassociate_wireless_device_from_thing_request.DisassociateWirelessDeviceFromThingRequest = {
@@ -2647,7 +2647,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateWirelessGatewayFromCertificate"),
         )
@@ -2699,7 +2699,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateWirelessGatewayFromThing")
         )
         input_: capo_iot_wireless.types.disassociate_wireless_gateway_from_thing_request.DisassociateWirelessGatewayFromThingRequest = {
@@ -2749,7 +2749,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDestination")
         )
         input_: capo_iot_wireless.types.get_destination_request.GetDestinationRequest = {
@@ -2804,11 +2804,13 @@ class AsyncIoTWirelessClient:
         ) -> dict[str, Any]:
             import capo_iot_wireless.types.get_device_profile_response
 
-            return capo_iot_wireless.types.get_device_profile_response.redact_sensitive(
-                output
+            return (
+                capo_iot_wireless.types.get_device_profile_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDeviceProfile", redact_output=_redact_output),
         )
@@ -2851,7 +2853,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEventConfigurationByResourceTypes")
         )
         input_: capo_iot_wireless.types.get_event_configuration_by_resource_types_request.GetEventConfigurationByResourceTypesRequest = {}
@@ -2896,7 +2898,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFuotaTask")
         )
         input_: capo_iot_wireless.types.get_fuota_task_request.GetFuotaTaskRequest = {
@@ -2940,7 +2942,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLogLevelsByResourceTypes")
         )
         input_: capo_iot_wireless.types.get_log_levels_by_resource_types_request.GetLogLevelsByResourceTypesRequest = {}
@@ -2983,7 +2985,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricConfiguration")
         )
         input_: capo_iot_wireless.types.get_metric_configuration_request.GetMetricConfigurationRequest = {}
@@ -3034,7 +3036,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetrics")
         )
         input_: capo_iot_wireless.types.get_metrics_request.GetMetricsRequest = {}
@@ -3083,7 +3085,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMulticastGroup")
         )
         input_: capo_iot_wireless.types.get_multicast_group_request.GetMulticastGroupRequest = {
@@ -3130,7 +3132,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMulticastGroupSession")
         )
         input_: capo_iot_wireless.types.get_multicast_group_session_request.GetMulticastGroupSessionRequest = {
@@ -3177,7 +3179,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkAnalyzerConfiguration")
         )
         input_: capo_iot_wireless.types.get_network_analyzer_configuration_request.GetNetworkAnalyzerConfigurationRequest = {
@@ -3236,12 +3238,12 @@ class AsyncIoTWirelessClient:
             import capo_iot_wireless.types.get_partner_account_response
 
             return (
-                capo_iot_wireless.types.get_partner_account_response.redact_sensitive(
+                capo_iot_wireless.types.get_partner_account_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPartnerAccount", redact_output=_redact_output),
         )
@@ -3295,7 +3297,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPosition")
         )
         input_: capo_iot_wireless.types.get_position_request.GetPositionRequest = {
@@ -3348,7 +3350,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPositionConfiguration")
         )
         input_: capo_iot_wireless.types.get_position_configuration_request.GetPositionConfigurationRequest = {
@@ -3419,7 +3421,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPositionEstimate")
         )
         input_: capo_iot_wireless.types.get_position_estimate_request.GetPositionEstimateRequest = {}
@@ -3487,7 +3489,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceEventConfiguration")
         )
         input_: capo_iot_wireless.types.get_resource_event_configuration_request.GetResourceEventConfigurationRequest = {
@@ -3541,7 +3543,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceLogLevel")
         )
         input_: capo_iot_wireless.types.get_resource_log_level_request.GetResourceLogLevelRequest = {
@@ -3594,7 +3596,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePosition")
         )
         input_: capo_iot_wireless.types.get_resource_position_request.GetResourcePositionRequest = {
@@ -3646,7 +3648,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceEndpoint")
         )
         input_: capo_iot_wireless.types.get_service_endpoint_request.GetServiceEndpointRequest = {}
@@ -3698,7 +3700,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceProfile")
         )
         input_: capo_iot_wireless.types.get_service_profile_request.GetServiceProfileRequest = {
@@ -3752,7 +3754,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessDevice")
         )
         input_: capo_iot_wireless.types.get_wireless_device_request.GetWirelessDeviceRequest = {
@@ -3804,7 +3806,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessDeviceImportTask")
         )
         input_: capo_iot_wireless.types.get_wireless_device_import_task_request.GetWirelessDeviceImportTaskRequest = {
@@ -3854,7 +3856,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessDeviceStatistics")
         )
         input_: capo_iot_wireless.types.get_wireless_device_statistics_request.GetWirelessDeviceStatisticsRequest = {
@@ -3906,7 +3908,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessGateway")
         )
         input_: capo_iot_wireless.types.get_wireless_gateway_request.GetWirelessGatewayRequest = {
@@ -3957,7 +3959,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessGatewayCertificate")
         )
         input_: capo_iot_wireless.types.get_wireless_gateway_certificate_request.GetWirelessGatewayCertificateRequest = {
@@ -4007,7 +4009,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessGatewayFirmwareInformation")
         )
         input_: capo_iot_wireless.types.get_wireless_gateway_firmware_information_request.GetWirelessGatewayFirmwareInformationRequest = {
@@ -4057,7 +4059,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessGatewayStatistics")
         )
         input_: capo_iot_wireless.types.get_wireless_gateway_statistics_request.GetWirelessGatewayStatisticsRequest = {
@@ -4107,7 +4109,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessGatewayTask")
         )
         input_: capo_iot_wireless.types.get_wireless_gateway_task_request.GetWirelessGatewayTaskRequest = {
@@ -4157,7 +4159,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWirelessGatewayTaskDefinition")
         )
         input_: capo_iot_wireless.types.get_wireless_gateway_task_definition_request.GetWirelessGatewayTaskDefinitionRequest = {
@@ -4208,7 +4210,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDestinations")
         )
         input_: capo_iot_wireless.types.list_destinations_request.ListDestinationsRequest = {}
@@ -4285,7 +4287,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDeviceProfiles")
         )
         input_: capo_iot_wireless.types.list_device_profiles_request.ListDeviceProfilesRequest = {}
@@ -4369,7 +4371,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevicesForWirelessDeviceImportTask")
         )
         input_: capo_iot_wireless.types.list_devices_for_wireless_device_import_task_request.ListDevicesForWirelessDeviceImportTaskRequest = {
@@ -4427,7 +4429,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEventConfigurations")
         )
         input_: capo_iot_wireless.types.list_event_configurations_request.ListEventConfigurationsRequest = {
@@ -4481,7 +4483,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFuotaTasks")
         )
         input_: capo_iot_wireless.types.list_fuota_tasks_request.ListFuotaTasksRequest = {}
@@ -4553,7 +4555,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMulticastGroups")
         )
         input_: capo_iot_wireless.types.list_multicast_groups_request.ListMulticastGroupsRequest = {}
@@ -4627,7 +4629,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMulticastGroupsByFuotaTask")
         )
         input_: capo_iot_wireless.types.list_multicast_groups_by_fuota_task_request.ListMulticastGroupsByFuotaTaskRequest = {
@@ -4703,7 +4705,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkAnalyzerConfigurations")
         )
         input_: capo_iot_wireless.types.list_network_analyzer_configurations_request.ListNetworkAnalyzerConfigurationsRequest = {}
@@ -4781,13 +4783,11 @@ class AsyncIoTWirelessClient:
         ) -> dict[str, Any]:
             import capo_iot_wireless.types.list_partner_accounts_response
 
-            return (
-                capo_iot_wireless.types.list_partner_accounts_response.redact_sensitive(
-                    output
-                )
+            return capo_iot_wireless.types.list_partner_accounts_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPartnerAccounts", redact_output=_redact_output),
         )
@@ -4844,7 +4844,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPositionConfigurations")
         )
         input_: capo_iot_wireless.types.list_position_configurations_request.ListPositionConfigurationsRequest = {}
@@ -4930,7 +4930,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQueuedMessages")
         )
         input_: capo_iot_wireless.types.list_queued_messages_request.ListQueuedMessagesRequest = {
@@ -5013,7 +5013,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceProfiles")
         )
         input_: capo_iot_wireless.types.list_service_profiles_request.ListServiceProfilesRequest = {}
@@ -5085,7 +5085,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iot_wireless.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -5137,7 +5137,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWirelessDeviceImportTasks")
         )
         input_: capo_iot_wireless.types.list_wireless_device_import_tasks_request.ListWirelessDeviceImportTasksRequest = {}
@@ -5212,7 +5212,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWirelessDevices")
         )
         input_: capo_iot_wireless.types.list_wireless_devices_request.ListWirelessDevicesRequest = {}
@@ -5321,7 +5321,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWirelessGateways")
         )
         input_: capo_iot_wireless.types.list_wireless_gateways_request.ListWirelessGatewaysRequest = {}
@@ -5398,7 +5398,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWirelessGatewayTaskDefinitions")
         )
         input_: capo_iot_wireless.types.list_wireless_gateway_task_definitions_request.ListWirelessGatewayTaskDefinitionsRequest = {}
@@ -5462,7 +5462,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPositionConfiguration")
         )
         input_: capo_iot_wireless.types.put_position_configuration_request.PutPositionConfigurationRequest = {
@@ -5519,7 +5519,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourceLogLevel")
         )
         input_: capo_iot_wireless.types.put_resource_log_level_request.PutResourceLogLevelRequest = {
@@ -5565,7 +5565,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetAllResourceLogLevels")
         )
         input_: capo_iot_wireless.types.reset_all_resource_log_levels_request.ResetAllResourceLogLevelsRequest = {}
@@ -5614,7 +5614,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetResourceLogLevel")
         )
         input_: capo_iot_wireless.types.reset_resource_log_level_request.ResetResourceLogLevelRequest = {
@@ -5665,7 +5665,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDataToMulticastGroup")
         )
         input_: capo_iot_wireless.types.send_data_to_multicast_group_request.SendDataToMulticastGroupRequest = {
@@ -5723,7 +5723,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDataToWirelessDevice")
         )
         input_: capo_iot_wireless.types.send_data_to_wireless_device_request.SendDataToWirelessDeviceRequest = {
@@ -5778,7 +5778,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartBulkAssociateWirelessDeviceWithMulticastGroup"),
         )
@@ -5834,7 +5834,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartBulkDisassociateWirelessDeviceFromMulticastGroup"),
         )
@@ -5890,7 +5890,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFuotaTask")
         )
         input_: capo_iot_wireless.types.start_fuota_task_request.StartFuotaTaskRequest = {
@@ -5941,7 +5941,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMulticastGroupSession")
         )
         input_: capo_iot_wireless.types.start_multicast_group_session_request.StartMulticastGroupSessionRequest = {
@@ -6005,7 +6005,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSingleWirelessDeviceImportTask")
         )
         input_: capo_iot_wireless.types.start_single_wireless_device_import_task_request.StartSingleWirelessDeviceImportTaskRequest = {
@@ -6076,7 +6076,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartWirelessDeviceImportTask")
         )
         input_: capo_iot_wireless.types.start_wireless_device_import_task_request.StartWirelessDeviceImportTaskRequest = {
@@ -6137,7 +6137,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iot_wireless.types.tag_resource_request.TagResourceRequest = {
@@ -6187,7 +6187,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TestWirelessDevice")
         )
         input_: capo_iot_wireless.types.test_wireless_device_request.TestWirelessDeviceRequest = {
@@ -6239,7 +6239,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iot_wireless.types.untag_resource_request.UntagResourceRequest = {
@@ -6302,7 +6302,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDestination")
         )
         input_: capo_iot_wireless.types.update_destination_request.UpdateDestinationRequest = {
@@ -6377,7 +6377,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateEventConfigurationByResourceTypes"),
         )
@@ -6457,7 +6457,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFuotaTask")
         )
         input_: capo_iot_wireless.types.update_fuota_task_request.UpdateFuotaTaskRequest = {
@@ -6534,7 +6534,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLogLevelsByResourceTypes")
         )
         input_: capo_iot_wireless.types.update_log_levels_by_resource_types_request.UpdateLogLevelsByResourceTypesRequest = {}
@@ -6593,7 +6593,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMetricConfiguration")
         )
         input_: capo_iot_wireless.types.update_metric_configuration_request.UpdateMetricConfigurationRequest = {}
@@ -6648,7 +6648,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMulticastGroup")
         )
         input_: capo_iot_wireless.types.update_multicast_group_request.UpdateMulticastGroupRequest = {
@@ -6731,7 +6731,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNetworkAnalyzerConfiguration")
         )
         input_: capo_iot_wireless.types.update_network_analyzer_configuration_request.UpdateNetworkAnalyzerConfigurationRequest = {
@@ -6805,13 +6805,11 @@ class AsyncIoTWirelessClient:
         ) -> dict[str, Any]:
             import capo_iot_wireless.types.update_partner_account_request
 
-            return (
-                capo_iot_wireless.types.update_partner_account_request.redact_sensitive(
-                    input_
-                )
+            return capo_iot_wireless.types.update_partner_account_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePartnerAccount", redact_input=_redact_input),
         )
@@ -6868,7 +6866,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePosition")
         )
         input_: capo_iot_wireless.types.update_position_request.UpdatePositionRequest = {
@@ -6947,7 +6945,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourceEventConfiguration")
         )
         input_: capo_iot_wireless.types.update_resource_event_configuration_request.UpdateResourceEventConfigurationRequest = {
@@ -7016,7 +7014,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateResourcePosition")
         )
         input_: capo_iot_wireless.types.update_resource_position_request.UpdateResourcePositionRequest = {
@@ -7091,7 +7089,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWirelessDevice")
         )
         input_: capo_iot_wireless.types.update_wireless_device_request.UpdateWirelessDeviceRequest = {
@@ -7156,7 +7154,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWirelessDeviceImportTask")
         )
         input_: capo_iot_wireless.types.update_wireless_device_import_task_request.UpdateWirelessDeviceImportTaskRequest = {
@@ -7223,7 +7221,7 @@ class AsyncIoTWirelessClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWirelessGateway")
         )
         input_: capo_iot_wireless.types.update_wireless_gateway_request.UpdateWirelessGatewayRequest = {

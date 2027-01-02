@@ -88,7 +88,7 @@ RetrievalFilter: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalFilter) -> dict:
+def _serialize_json(value: RetrievalFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RetrievalFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -97,7 +97,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "equals": capo_bedrock.types.filter_attribute.serialize_json(
+            "equals": capo_bedrock.types.filter_attribute._serialize_json(
                 value["equals"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "notEquals": capo_bedrock.types.filter_attribute.serialize_json(
+            "notEquals": capo_bedrock.types.filter_attribute._serialize_json(
                 value["notEquals"]
             )
         }
@@ -113,7 +113,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "greaterThan": capo_bedrock.types.filter_attribute.serialize_json(
+            "greaterThan": capo_bedrock.types.filter_attribute._serialize_json(
                 value["greaterThan"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "greaterThanOrEquals": capo_bedrock.types.filter_attribute.serialize_json(
+            "greaterThanOrEquals": capo_bedrock.types.filter_attribute._serialize_json(
                 value["greaterThanOrEquals"]
             )
         }
@@ -129,7 +129,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "lessThan": capo_bedrock.types.filter_attribute.serialize_json(
+            "lessThan": capo_bedrock.types.filter_attribute._serialize_json(
                 value["lessThan"]
             )
         }
@@ -137,25 +137,25 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "lessThanOrEquals": capo_bedrock.types.filter_attribute.serialize_json(
+            "lessThanOrEquals": capo_bedrock.types.filter_attribute._serialize_json(
                 value["lessThanOrEquals"]
             )
         }
     elif "in" in value:
         import capo_bedrock.types.filter_attribute
 
-        return {"in": capo_bedrock.types.filter_attribute.serialize_json(value["in"])}
+        return {"in": capo_bedrock.types.filter_attribute._serialize_json(value["in"])}
     elif "notIn" in value:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "notIn": capo_bedrock.types.filter_attribute.serialize_json(value["notIn"])
+            "notIn": capo_bedrock.types.filter_attribute._serialize_json(value["notIn"])
         }
     elif "startsWith" in value:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "startsWith": capo_bedrock.types.filter_attribute.serialize_json(
+            "startsWith": capo_bedrock.types.filter_attribute._serialize_json(
                 value["startsWith"]
             )
         }
@@ -163,7 +163,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "listContains": capo_bedrock.types.filter_attribute.serialize_json(
+            "listContains": capo_bedrock.types.filter_attribute._serialize_json(
                 value["listContains"]
             )
         }
@@ -171,7 +171,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "stringContains": capo_bedrock.types.filter_attribute.serialize_json(
+            "stringContains": capo_bedrock.types.filter_attribute._serialize_json(
                 value["stringContains"]
             )
         }
@@ -179,7 +179,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.retrieval_filter_list
 
         return {
-            "andAll": capo_bedrock.types.retrieval_filter_list.serialize_json(
+            "andAll": capo_bedrock.types.retrieval_filter_list._serialize_json(
                 value["andAll"]
             )
         }
@@ -187,7 +187,7 @@ def serialize_json(value: RetrievalFilter) -> dict:
         import capo_bedrock.types.retrieval_filter_list
 
         return {
-            "orAll": capo_bedrock.types.retrieval_filter_list.serialize_json(
+            "orAll": capo_bedrock.types.retrieval_filter_list._serialize_json(
                 value["orAll"]
             )
         }
@@ -195,12 +195,12 @@ def serialize_json(value: RetrievalFilter) -> dict:
         raise SerializationError("RetrievalFilter: no variant present")
 
 
-def deserialize_json(data: dict) -> RetrievalFilter:
+def _deserialize_json(data: dict) -> RetrievalFilter:
     if data.get("equals") is not None:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "equals": capo_bedrock.types.filter_attribute.deserialize_json(
+            "equals": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["equals"]
             )
         }
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "notEquals": capo_bedrock.types.filter_attribute.deserialize_json(
+            "notEquals": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["notEquals"]
             )
         }
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "greaterThan": capo_bedrock.types.filter_attribute.deserialize_json(
+            "greaterThan": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["greaterThan"]
             )
         }
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "greaterThanOrEquals": capo_bedrock.types.filter_attribute.deserialize_json(
+            "greaterThanOrEquals": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["greaterThanOrEquals"]
             )
         }
@@ -232,7 +232,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "lessThan": capo_bedrock.types.filter_attribute.deserialize_json(
+            "lessThan": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["lessThan"]
             )
         }
@@ -240,25 +240,27 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "lessThanOrEquals": capo_bedrock.types.filter_attribute.deserialize_json(
+            "lessThanOrEquals": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["lessThanOrEquals"]
             )
         }
     elif data.get("in") is not None:
         import capo_bedrock.types.filter_attribute
 
-        return {"in": capo_bedrock.types.filter_attribute.deserialize_json(data["in"])}
+        return {"in": capo_bedrock.types.filter_attribute._deserialize_json(data["in"])}
     elif data.get("notIn") is not None:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "notIn": capo_bedrock.types.filter_attribute.deserialize_json(data["notIn"])
+            "notIn": capo_bedrock.types.filter_attribute._deserialize_json(
+                data["notIn"]
+            )
         }
     elif data.get("startsWith") is not None:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "startsWith": capo_bedrock.types.filter_attribute.deserialize_json(
+            "startsWith": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["startsWith"]
             )
         }
@@ -266,7 +268,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "listContains": capo_bedrock.types.filter_attribute.deserialize_json(
+            "listContains": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["listContains"]
             )
         }
@@ -274,7 +276,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.filter_attribute
 
         return {
-            "stringContains": capo_bedrock.types.filter_attribute.deserialize_json(
+            "stringContains": capo_bedrock.types.filter_attribute._deserialize_json(
                 data["stringContains"]
             )
         }
@@ -282,7 +284,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.retrieval_filter_list
 
         return {
-            "andAll": capo_bedrock.types.retrieval_filter_list.deserialize_json(
+            "andAll": capo_bedrock.types.retrieval_filter_list._deserialize_json(
                 data["andAll"]
             )
         }
@@ -290,7 +292,7 @@ def deserialize_json(data: dict) -> RetrievalFilter:
         import capo_bedrock.types.retrieval_filter_list
 
         return {
-            "orAll": capo_bedrock.types.retrieval_filter_list.deserialize_json(
+            "orAll": capo_bedrock.types.retrieval_filter_list._deserialize_json(
                 data["orAll"]
             )
         }

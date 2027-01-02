@@ -32,7 +32,7 @@ class AgentTurnResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentTurnResult:
+def _deserialize_json(data: dict) -> AgentTurnResult:
     out: AgentTurnResult = {}  # type: ignore[typeddict-item]
     if data.get("expectedAgentPrompt") is not None:
         out["expected_agent_prompt"] = data["expectedAgentPrompt"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AgentTurnResult:
         import capo_lex_models_v2.types.execution_error_details
 
         out["error_details"] = (
-            capo_lex_models_v2.types.execution_error_details.deserialize_json(
+            capo_lex_models_v2.types.execution_error_details._deserialize_json(
                 data["errorDetails"]
             )
         )

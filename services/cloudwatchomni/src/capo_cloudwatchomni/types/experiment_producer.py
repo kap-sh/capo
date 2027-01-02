@@ -20,11 +20,11 @@ class ExperimentProducer(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExperimentProducer) -> dict:
+def _serialize_cbor(value: ExperimentProducer) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.producer_kind
 
-    out["kind"] = capo_cloudwatchomni.types.producer_kind.serialize_cbor(value["kind"])
+    out["kind"] = capo_cloudwatchomni.types.producer_kind._serialize_cbor(value["kind"])
     out["name"] = value["name"]
     if "version" in value:
         out["version"] = value["version"]
@@ -33,12 +33,12 @@ def serialize_cbor(value: ExperimentProducer) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ExperimentProducer:
+def _deserialize_cbor(data: dict) -> ExperimentProducer:
     out: ExperimentProducer = {}  # type: ignore[typeddict-item]
     if data.get("kind") is not None:
         import capo_cloudwatchomni.types.producer_kind
 
-        out["kind"] = capo_cloudwatchomni.types.producer_kind.deserialize_cbor(
+        out["kind"] = capo_cloudwatchomni.types.producer_kind._deserialize_cbor(
             data["kind"]
         )
     else:

@@ -51,7 +51,7 @@ class LensReview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LensReview:
+def _deserialize_json(data: dict) -> LensReview:
     out: LensReview = {}  # type: ignore[typeddict-item]
     if data.get("LensAlias") is not None:
         out["lens_alias"] = data["LensAlias"]
@@ -64,14 +64,14 @@ def deserialize_json(data: dict) -> LensReview:
     if data.get("LensStatus") is not None:
         import capo_wellarchitected.types.lens_status
 
-        out["lens_status"] = capo_wellarchitected.types.lens_status.deserialize_json(
+        out["lens_status"] = capo_wellarchitected.types.lens_status._deserialize_json(
             data["LensStatus"]
         )
     if data.get("PillarReviewSummaries") is not None:
         import capo_wellarchitected.types.pillar_review_summaries
 
         out["pillar_review_summaries"] = (
-            capo_wellarchitected.types.pillar_review_summaries.deserialize_json(
+            capo_wellarchitected.types.pillar_review_summaries._deserialize_json(
                 data["PillarReviewSummaries"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> LensReview:
         import capo_wellarchitected.types.jira_selected_question_configuration
 
         out["jira_configuration"] = (
-            capo_wellarchitected.types.jira_selected_question_configuration.deserialize_json(
+            capo_wellarchitected.types.jira_selected_question_configuration._deserialize_json(
                 data["JiraConfiguration"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> LensReview:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> LensReview:
     if data.get("RiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
-        out["risk_counts"] = capo_wellarchitected.types.risk_counts.deserialize_json(
+        out["risk_counts"] = capo_wellarchitected.types.risk_counts._deserialize_json(
             data["RiskCounts"]
         )
     if data.get("NextToken") is not None:
@@ -104,14 +104,16 @@ def deserialize_json(data: dict) -> LensReview:
     if data.get("Profiles") is not None:
         import capo_wellarchitected.types.workload_profiles
 
-        out["profiles"] = capo_wellarchitected.types.workload_profiles.deserialize_json(
-            data["Profiles"]
+        out["profiles"] = (
+            capo_wellarchitected.types.workload_profiles._deserialize_json(
+                data["Profiles"]
+            )
         )
     if data.get("PrioritizedRiskCounts") is not None:
         import capo_wellarchitected.types.risk_counts
 
         out["prioritized_risk_counts"] = (
-            capo_wellarchitected.types.risk_counts.deserialize_json(
+            capo_wellarchitected.types.risk_counts._deserialize_json(
                 data["PrioritizedRiskCounts"]
             )
         )

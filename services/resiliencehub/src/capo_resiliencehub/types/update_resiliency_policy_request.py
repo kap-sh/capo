@@ -35,7 +35,7 @@ class UpdateResiliencyPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResiliencyPolicyRequest) -> dict:
+def _serialize_json(value: UpdateResiliencyPolicyRequest) -> dict:
     out: dict = {}
     out["policyArn"] = value["policy_arn"]
     if "policy_name" in value:
@@ -46,20 +46,20 @@ def serialize_json(value: UpdateResiliencyPolicyRequest) -> dict:
         import capo_resiliencehub.types.data_location_constraint
 
         out["dataLocationConstraint"] = (
-            capo_resiliencehub.types.data_location_constraint.serialize_json(
+            capo_resiliencehub.types.data_location_constraint._serialize_json(
                 value["data_location_constraint"]
             )
         )
     if "tier" in value:
         import capo_resiliencehub.types.resiliency_policy_tier
 
-        out["tier"] = capo_resiliencehub.types.resiliency_policy_tier.serialize_json(
+        out["tier"] = capo_resiliencehub.types.resiliency_policy_tier._serialize_json(
             value["tier"]
         )
     if "policy" in value:
         import capo_resiliencehub.types.disruption_policy
 
-        out["policy"] = capo_resiliencehub.types.disruption_policy.serialize_json(
+        out["policy"] = capo_resiliencehub.types.disruption_policy._serialize_json(
             value["policy"]
         )
     return out

@@ -20,7 +20,7 @@ class StartExecutionPreviewRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartExecutionPreviewRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartExecutionPreviewRequest) -> dict:
     out: dict = {}
     out["DocumentName"] = value["document_name"]
     if "document_version" in value:
@@ -28,7 +28,9 @@ def serialize_aws_json_1_1(value: StartExecutionPreviewRequest) -> dict:
     if "execution_inputs" in value:
         import capo_ssm.types.execution_inputs
 
-        out["ExecutionInputs"] = capo_ssm.types.execution_inputs.serialize_aws_json_1_1(
-            value["execution_inputs"]
+        out["ExecutionInputs"] = (
+            capo_ssm.types.execution_inputs._serialize_aws_json_1_1(
+                value["execution_inputs"]
+            )
         )
     return out

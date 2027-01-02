@@ -18,9 +18,9 @@ NoiseReducerFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoiseReducerFilter) -> str:
+def _serialize_json(value: NoiseReducerFilter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NoiseReducerFilter:
+def _deserialize_json(data: str) -> NoiseReducerFilter:
     return cast(NoiseReducerFilter, data)

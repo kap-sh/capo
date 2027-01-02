@@ -26,7 +26,7 @@ class MappingEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MappingEntry) -> dict:
+def _serialize_aws_json_1_1(value: MappingEntry) -> dict:
     out: dict = {}
     if "source_table" in value:
         out["SourceTable"] = value["source_table"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: MappingEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MappingEntry:
+def _deserialize_aws_json_1_1(data: dict) -> MappingEntry:
     out: MappingEntry = {}  # type: ignore[typeddict-item]
     if data.get("SourceTable") is not None:
         out["source_table"] = data["SourceTable"]

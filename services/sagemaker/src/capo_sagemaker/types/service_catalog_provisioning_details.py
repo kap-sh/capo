@@ -29,7 +29,7 @@ class ServiceCatalogProvisioningDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceCatalogProvisioningDetails) -> dict:
+def _serialize_aws_json_1_1(value: ServiceCatalogProvisioningDetails) -> dict:
     out: dict = {}
     if "product_id" in value:
         out["ProductId"] = value["product_id"]
@@ -41,14 +41,14 @@ def serialize_aws_json_1_1(value: ServiceCatalogProvisioningDetails) -> dict:
         import capo_sagemaker.types.provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_sagemaker.types.provisioning_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.provisioning_parameters._serialize_aws_json_1_1(
                 value["provisioning_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceCatalogProvisioningDetails:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceCatalogProvisioningDetails:
     out: ServiceCatalogProvisioningDetails = {}  # type: ignore[typeddict-item]
     if data.get("ProductId") is not None:
         out["product_id"] = data["ProductId"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceCatalogProvisioningDetails:
         import capo_sagemaker.types.provisioning_parameters
 
         out["provisioning_parameters"] = (
-            capo_sagemaker.types.provisioning_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.provisioning_parameters._deserialize_aws_json_1_1(
                 data["ProvisioningParameters"]
             )
         )

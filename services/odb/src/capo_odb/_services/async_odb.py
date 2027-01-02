@@ -413,7 +413,7 @@ class AsyncodbClient:
         self.odb_network_resource = AsyncOdbNetworkResource(self)
         self.odb_peering_connection_resource = AsyncOdbPeeringConnectionResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncodbClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -485,7 +485,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptMarketplaceRegistration")
         )
         input_: capo_odb.types.accept_marketplace_registration_input.AcceptMarketplaceRegistrationInput = {
@@ -540,7 +540,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateIamRoleToResource")
         )
         input_: capo_odb.types.associate_iam_role_to_resource_input.AssociateIamRoleToResourceInput = {
@@ -597,7 +597,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateIamRoleFromResource")
         )
         input_: capo_odb.types.disassociate_iam_role_from_resource_input.DisassociateIamRoleFromResourceInput = {
@@ -642,7 +642,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOciOnboardingStatus")
         )
         input_: capo_odb.types.get_oci_onboarding_status_input.GetOciOnboardingStatusInput = {}
@@ -693,7 +693,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InitializeService")
         )
         input_: capo_odb.types.initialize_service_input.InitializeServiceInput = {}
@@ -752,7 +752,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutonomousDatabaseCharacterSets")
         )
         input_: capo_odb.types.list_autonomous_database_character_sets_input.ListAutonomousDatabaseCharacterSetsInput = {}
@@ -835,7 +835,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutonomousDatabaseVersions")
         )
         input_: capo_odb.types.list_autonomous_database_versions_input.ListAutonomousDatabaseVersionsInput = {}
@@ -920,7 +920,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbSystemShapes")
         )
         input_: capo_odb.types.list_db_system_shapes_input.ListDbSystemShapesInput = {}
@@ -1009,7 +1009,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFlexComponents")
         )
         input_: capo_odb.types.list_flex_components_input.ListFlexComponentsInput = {}
@@ -1096,7 +1096,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGiMinorVersions")
         )
         input_: capo_odb.types.list_gi_minor_versions_input.ListGiMinorVersionsInput = {
@@ -1189,7 +1189,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGiVersions")
         )
         input_: capo_odb.types.list_gi_versions_input.ListGiVersionsInput = {}
@@ -1273,7 +1273,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSystemVersions")
         )
         input_: capo_odb.types.list_system_versions_input.ListSystemVersionsInput = {
@@ -1350,7 +1350,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_odb.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1399,7 +1399,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_odb.types.tag_resource_request.TagResourceRequest = {
@@ -1448,7 +1448,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_odb.types.untag_resource_request.UntagResourceRequest = {
@@ -1513,7 +1513,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAutonomousDatabaseBackup")
         )
         input_: capo_odb.types.create_autonomous_database_backup_input.CreateAutonomousDatabaseBackupInput = {
@@ -1572,7 +1572,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutonomousDatabaseBackup")
         )
         input_: capo_odb.types.get_autonomous_database_backup_input.GetAutonomousDatabaseBackupInput = {
@@ -1625,7 +1625,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAutonomousDatabaseBackup")
         )
         input_: capo_odb.types.update_autonomous_database_backup_input.UpdateAutonomousDatabaseBackupInput = {
@@ -1678,7 +1678,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutonomousDatabaseBackup")
         )
         input_: capo_odb.types.delete_autonomous_database_backup_input.DeleteAutonomousDatabaseBackupInput = {
@@ -1740,7 +1740,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutonomousDatabaseBackups")
         )
         input_: capo_odb.types.list_autonomous_database_backups_input.ListAutonomousDatabaseBackupsInput = {
@@ -1955,11 +1955,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_input
 
-            return capo_odb.types.create_autonomous_database_input.redact_sensitive(
+            return capo_odb.types.create_autonomous_database_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAutonomousDatabase", redact_input=_redact_input),
         )
@@ -2104,11 +2104,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.get_autonomous_database_output
 
-            return capo_odb.types.get_autonomous_database_output.redact_sensitive(
+            return capo_odb.types.get_autonomous_database_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAutonomousDatabase", redact_output=_redact_output),
         )
@@ -2291,11 +2291,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.update_autonomous_database_input
 
-            return capo_odb.types.update_autonomous_database_input.redact_sensitive(
+            return capo_odb.types.update_autonomous_database_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateAutonomousDatabase", redact_input=_redact_input),
         )
@@ -2449,7 +2449,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAutonomousDatabase")
         )
         input_: capo_odb.types.delete_autonomous_database_input.DeleteAutonomousDatabaseInput = {
@@ -2507,11 +2507,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.list_autonomous_databases_output
 
-            return capo_odb.types.list_autonomous_databases_output.redact_sensitive(
+            return capo_odb.types.list_autonomous_databases_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAutonomousDatabases", redact_output=_redact_output),
         )
@@ -2607,10 +2607,8 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_wallet_input
 
-            return (
-                capo_odb.types.create_autonomous_database_wallet_input.redact_sensitive(
-                    input_
-                )
+            return capo_odb.types.create_autonomous_database_wallet_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -2618,11 +2616,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.create_autonomous_database_wallet_output
 
-            return capo_odb.types.create_autonomous_database_wallet_output.redact_sensitive(
+            return capo_odb.types.create_autonomous_database_wallet_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAutonomousDatabaseWallet",
@@ -2691,7 +2689,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverAutonomousDatabase")
         )
         input_: capo_odb.types.failover_autonomous_database_input.FailoverAutonomousDatabaseInput = {
@@ -2743,7 +2741,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAutonomousDatabaseWalletDetails")
         )
         input_: capo_odb.types.get_autonomous_database_wallet_details_input.GetAutonomousDatabaseWalletDetailsInput = {
@@ -2803,12 +2801,12 @@ class AsyncodbClient:
             import capo_odb.types.list_autonomous_database_clones_output
 
             return (
-                capo_odb.types.list_autonomous_database_clones_output.redact_sensitive(
+                capo_odb.types.list_autonomous_database_clones_output._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListAutonomousDatabaseClones", redact_output=_redact_output
@@ -2893,7 +2891,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutonomousDatabasePeers")
         )
         input_: capo_odb.types.list_autonomous_database_peers_input.ListAutonomousDatabasePeersInput = {
@@ -2975,7 +2973,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAutonomousDatabaseRefreshableClones"),
         )
@@ -3059,7 +3057,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootAutonomousDatabase")
         )
         input_: capo_odb.types.reboot_autonomous_database_input.RebootAutonomousDatabaseInput = {
@@ -3114,7 +3112,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreAutonomousDatabase")
         )
         input_: capo_odb.types.restore_autonomous_database_input.RestoreAutonomousDatabaseInput = {
@@ -3166,7 +3164,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ShrinkAutonomousDatabase")
         )
         input_: capo_odb.types.shrink_autonomous_database_input.ShrinkAutonomousDatabaseInput = {
@@ -3219,7 +3217,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAutonomousDatabase")
         )
         input_: capo_odb.types.start_autonomous_database_input.StartAutonomousDatabaseInput = {
@@ -3272,7 +3270,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartAutonomousDatabaseRefresh")
         )
         input_: capo_odb.types.start_autonomous_database_refresh_input.StartAutonomousDatabaseRefreshInput = {
@@ -3325,7 +3323,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopAutonomousDatabase")
         )
         input_: capo_odb.types.stop_autonomous_database_input.StopAutonomousDatabaseInput = {
@@ -3378,7 +3376,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SwitchoverAutonomousDatabase")
         )
         input_: capo_odb.types.switchover_autonomous_database_input.SwitchoverAutonomousDatabaseInput = {
@@ -3468,7 +3466,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudAutonomousVmCluster")
         )
         input_: capo_odb.types.create_cloud_autonomous_vm_cluster_input.CreateCloudAutonomousVmClusterInput = {
@@ -3545,7 +3543,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCloudAutonomousVmCluster")
         )
         input_: capo_odb.types.get_cloud_autonomous_vm_cluster_input.GetCloudAutonomousVmClusterInput = {
@@ -3614,7 +3612,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudAutonomousVmCluster")
         )
         input_: capo_odb.types.update_cloud_autonomous_vm_cluster_input.UpdateCloudAutonomousVmClusterInput = {
@@ -3680,7 +3678,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudAutonomousVmCluster")
         )
         input_: capo_odb.types.delete_cloud_autonomous_vm_cluster_input.DeleteCloudAutonomousVmClusterInput = {
@@ -3736,7 +3734,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCloudAutonomousVmClusters")
         )
         input_: capo_odb.types.list_cloud_autonomous_vm_clusters_input.ListCloudAutonomousVmClustersInput = {}
@@ -3820,7 +3818,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAutonomousVirtualMachines")
         )
         input_: capo_odb.types.list_autonomous_virtual_machines_input.ListAutonomousVirtualMachinesInput = {
@@ -3936,11 +3934,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.create_cloud_exadata_infrastructure_input
 
-            return capo_odb.types.create_cloud_exadata_infrastructure_input.redact_sensitive(
+            return capo_odb.types.create_cloud_exadata_infrastructure_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateCloudExadataInfrastructure", redact_input=_redact_input
@@ -4020,13 +4018,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.get_cloud_exadata_infrastructure_output
 
-            return (
-                capo_odb.types.get_cloud_exadata_infrastructure_output.redact_sensitive(
-                    output
-                )
+            return capo_odb.types.get_cloud_exadata_infrastructure_output._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetCloudExadataInfrastructure", redact_output=_redact_output
@@ -4092,7 +4088,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudExadataInfrastructure")
         )
         input_: capo_odb.types.update_cloud_exadata_infrastructure_input.UpdateCloudExadataInfrastructureInput = {
@@ -4151,7 +4147,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudExadataInfrastructure")
         )
         input_: capo_odb.types.delete_cloud_exadata_infrastructure_input.DeleteCloudExadataInfrastructureInput = {
@@ -4207,11 +4203,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.list_cloud_exadata_infrastructures_output
 
-            return capo_odb.types.list_cloud_exadata_infrastructures_output.redact_sensitive(
+            return capo_odb.types.list_cloud_exadata_infrastructures_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListCloudExadataInfrastructures", redact_output=_redact_output
@@ -4290,7 +4286,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCloudExadataInfrastructureUnallocatedResources"),
         )
@@ -4345,7 +4341,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDbServer")
         )
         input_: capo_odb.types.get_db_server_input.GetDbServerInput = {
@@ -4400,7 +4396,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbServers")
         )
         input_: capo_odb.types.list_db_servers_input.ListDbServersInput = {
@@ -4479,7 +4475,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCloudExadataInfrastructureStorageCapacity"),
         )
@@ -4535,7 +4531,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateExascaleCloudExadataInfrastructure"),
         )
@@ -4651,7 +4647,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCloudVmCluster")
         )
         input_: capo_odb.types.create_cloud_vm_cluster_input.CreateCloudVmClusterInput = {
@@ -4751,9 +4747,9 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.get_cloud_vm_cluster_output
 
-            return capo_odb.types.get_cloud_vm_cluster_output.redact_sensitive(output)
+            return capo_odb.types.get_cloud_vm_cluster_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCloudVmCluster", redact_output=_redact_output),
         )
@@ -4827,7 +4823,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCloudVmCluster")
         )
         input_: capo_odb.types.update_cloud_vm_cluster_input.UpdateCloudVmClusterInput = {
@@ -4895,7 +4891,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCloudVmCluster")
         )
         input_: capo_odb.types.delete_cloud_vm_cluster_input.DeleteCloudVmClusterInput = {
@@ -4956,9 +4952,11 @@ class AsyncodbClient:
         ) -> dict[str, Any]:
             import capo_odb.types.list_cloud_vm_clusters_output
 
-            return capo_odb.types.list_cloud_vm_clusters_output.redact_sensitive(output)
+            return capo_odb.types.list_cloud_vm_clusters_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListCloudVmClusters", redact_output=_redact_output),
         )
@@ -5042,7 +5040,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateVirtualMachinesToCloudVmCluster"),
         )
@@ -5097,7 +5095,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateVirtualMachinesFromCloudVmCluster"),
         )
@@ -5153,7 +5151,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDbNode")
         )
         input_: capo_odb.types.get_db_node_input.GetDbNodeInput = {
@@ -5213,7 +5211,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDbNodes")
         )
         input_: capo_odb.types.list_db_nodes_input.ListDbNodesInput = {}
@@ -5299,7 +5297,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootDbNode")
         )
         input_: capo_odb.types.reboot_db_node_input.RebootDbNodeInput = {
@@ -5357,7 +5355,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDbNode")
         )
         input_: capo_odb.types.start_db_node_input.StartDbNodeInput = {
@@ -5415,7 +5413,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDbNode")
         )
         input_: capo_odb.types.stop_db_node_input.StopDbNodeInput = {
@@ -5517,7 +5515,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExadbVmCluster")
         )
         input_: capo_odb.types.create_exadb_vm_cluster_input.CreateExadbVmClusterInput = {
@@ -5598,7 +5596,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExadbVmCluster")
         )
         input_: capo_odb.types.get_exadb_vm_cluster_input.GetExadbVmClusterInput = {
@@ -5673,7 +5671,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExadbVmCluster")
         )
         input_: capo_odb.types.update_exadb_vm_cluster_input.UpdateExadbVmClusterInput = {
@@ -5746,7 +5744,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExadbVmCluster")
         )
         input_: capo_odb.types.delete_exadb_vm_cluster_input.DeleteExadbVmClusterInput = {
@@ -5802,7 +5800,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExadbVmClusters")
         )
         input_: capo_odb.types.list_exadb_vm_clusters_input.ListExadbVmClustersInput = {}
@@ -5886,7 +5884,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateVirtualMachinesToExadbVmCluster"),
         )
@@ -5941,7 +5939,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateVirtualMachinesFromExadbVmCluster"),
         )
@@ -6021,7 +6019,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateExascaleDbStorageVault")
         )
         input_: capo_odb.types.create_exascale_db_storage_vault_input.CreateExascaleDbStorageVaultInput = {
@@ -6095,7 +6093,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetExascaleDbStorageVault")
         )
         input_: capo_odb.types.get_exascale_db_storage_vault_input.GetExascaleDbStorageVaultInput = {
@@ -6160,7 +6158,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateExascaleDbStorageVault")
         )
         input_: capo_odb.types.update_exascale_db_storage_vault_input.UpdateExascaleDbStorageVaultInput = {
@@ -6227,7 +6225,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteExascaleDbStorageVault")
         )
         input_: capo_odb.types.delete_exascale_db_storage_vault_input.DeleteExascaleDbStorageVaultInput = {
@@ -6287,7 +6285,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExascaleDbStorageVaults")
         )
         input_: capo_odb.types.list_exascale_db_storage_vaults_input.ListExascaleDbStorageVaultsInput = {}
@@ -6416,7 +6414,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOdbNetwork")
         )
         input_: capo_odb.types.create_odb_network_input.CreateOdbNetworkInput = {
@@ -6500,7 +6498,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOdbNetwork")
         )
         input_: capo_odb.types.get_odb_network_input.GetOdbNetworkInput = {
@@ -6591,7 +6589,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOdbNetwork")
         )
         input_: capo_odb.types.update_odb_network_input.UpdateOdbNetworkInput = {
@@ -6671,7 +6669,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOdbNetwork")
         )
         input_: capo_odb.types.delete_odb_network_input.DeleteOdbNetworkInput = {
@@ -6723,7 +6721,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOdbNetworks")
         )
         input_: capo_odb.types.list_odb_networks_input.ListOdbNetworksInput = {}
@@ -6818,7 +6816,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOdbPeeringConnection")
         )
         input_: capo_odb.types.create_odb_peering_connection_input.CreateOdbPeeringConnectionInput = {
@@ -6882,7 +6880,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOdbPeeringConnection")
         )
         input_: capo_odb.types.get_odb_peering_connection_input.GetOdbPeeringConnectionInput = {
@@ -6945,7 +6943,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOdbPeeringConnection")
         )
         input_: capo_odb.types.update_odb_peering_connection_input.UpdateOdbPeeringConnectionInput = {
@@ -7003,7 +7001,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOdbPeeringConnection")
         )
         input_: capo_odb.types.delete_odb_peering_connection_input.DeleteOdbPeeringConnectionInput = {
@@ -7059,7 +7057,7 @@ class AsyncodbClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOdbPeeringConnections")
         )
         input_: capo_odb.types.list_odb_peering_connections_input.ListOdbPeeringConnectionsInput = {}

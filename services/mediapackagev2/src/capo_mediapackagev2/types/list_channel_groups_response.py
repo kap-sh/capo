@@ -18,12 +18,12 @@ class ListChannelGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelGroupsResponse:
+def _deserialize_json(data: dict) -> ListChannelGroupsResponse:
     out: ListChannelGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_mediapackagev2.types.channel_groups_list
 
-        out["items"] = capo_mediapackagev2.types.channel_groups_list.deserialize_json(
+        out["items"] = capo_mediapackagev2.types.channel_groups_list._deserialize_json(
             data["Items"]
         )
     if data.get("NextToken") is not None:

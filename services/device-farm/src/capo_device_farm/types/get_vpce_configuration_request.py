@@ -14,7 +14,7 @@ class GetVPCEConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetVPCEConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetVPCEConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     return out

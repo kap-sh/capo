@@ -21,7 +21,7 @@ class GetConsoleOutputResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetConsoleOutputResult:
+def _deserialize_ec2_query(el: Element) -> GetConsoleOutputResult:
     out: GetConsoleOutputResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> GetConsoleOutputResult:
     if child_timestamp is not None:
         import capo_ec2.types.date_time
 
-        out["timestamp"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["timestamp"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_timestamp
         )
     child_output = el.find("output")

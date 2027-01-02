@@ -35,7 +35,7 @@ class TrafficDistributionGroupSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrafficDistributionGroupSummary:
+def _deserialize_json(data: dict) -> TrafficDistributionGroupSummary:
     out: TrafficDistributionGroupSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> TrafficDistributionGroupSummary:
         import capo_connect.types.traffic_distribution_group_status
 
         out["status"] = (
-            capo_connect.types.traffic_distribution_group_status.deserialize_json(
+            capo_connect.types.traffic_distribution_group_status._deserialize_json(
                 data["Status"]
             )
         )

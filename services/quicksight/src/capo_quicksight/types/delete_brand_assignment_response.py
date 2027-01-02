@@ -14,7 +14,7 @@ class DeleteBrandAssignmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBrandAssignmentResponse:
+def _deserialize_json(data: dict) -> DeleteBrandAssignmentResponse:
     out: DeleteBrandAssignmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

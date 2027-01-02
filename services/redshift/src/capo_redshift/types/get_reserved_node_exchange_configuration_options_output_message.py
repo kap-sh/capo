@@ -21,7 +21,7 @@ class GetReservedNodeExchangeConfigurationOptionsOutputMessage(TypedDict, closed
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> GetReservedNodeExchangeConfigurationOptionsOutputMessage:
     out: GetReservedNodeExchangeConfigurationOptionsOutputMessage = {}  # type: ignore[typeddict-item]
@@ -35,7 +35,7 @@ def deserialize_query(
         import capo_redshift.types.reserved_node_configuration_option_list
 
         out["reserved_node_configuration_option_list"] = (
-            capo_redshift.types.reserved_node_configuration_option_list.deserialize_query(
+            capo_redshift.types.reserved_node_configuration_option_list._deserialize_query(
                 child_reserved_node_configuration_option_list
             )
         )

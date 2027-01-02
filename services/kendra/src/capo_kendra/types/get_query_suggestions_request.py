@@ -28,7 +28,7 @@ class GetQuerySuggestionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetQuerySuggestionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetQuerySuggestionsRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["QueryText"] = value["query_text"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: GetQuerySuggestionsRequest) -> dict:
         import capo_kendra.types.suggestion_types
 
         out["SuggestionTypes"] = (
-            capo_kendra.types.suggestion_types.serialize_aws_json_1_1(
+            capo_kendra.types.suggestion_types._serialize_aws_json_1_1(
                 value["suggestion_types"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: GetQuerySuggestionsRequest) -> dict:
         import capo_kendra.types.attribute_suggestions_get_config
 
         out["AttributeSuggestionsConfig"] = (
-            capo_kendra.types.attribute_suggestions_get_config.serialize_aws_json_1_1(
+            capo_kendra.types.attribute_suggestions_get_config._serialize_aws_json_1_1(
                 value["attribute_suggestions_config"]
             )
         )

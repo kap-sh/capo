@@ -19,12 +19,12 @@ class TotalImpactFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TotalImpactFilter) -> dict:
+def _serialize_aws_json_1_1(value: TotalImpactFilter) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.numeric_operator
 
     out["NumericOperator"] = (
-        capo_cost_explorer.types.numeric_operator.serialize_aws_json_1_1(
+        capo_cost_explorer.types.numeric_operator._serialize_aws_json_1_1(
             value["numeric_operator"]
         )
     )

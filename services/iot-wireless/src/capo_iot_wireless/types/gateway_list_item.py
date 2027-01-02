@@ -17,14 +17,14 @@ class GatewayListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayListItem) -> dict:
+def _serialize_json(value: GatewayListItem) -> dict:
     out: dict = {}
     out["GatewayId"] = value["gateway_id"]
     out["DownlinkFrequency"] = value["downlink_frequency"]
     return out
 
 
-def deserialize_json(data: dict) -> GatewayListItem:
+def _deserialize_json(data: dict) -> GatewayListItem:
     out: GatewayListItem = {}  # type: ignore[typeddict-item]
     if data.get("GatewayId") is not None:
         out["gateway_id"] = data["GatewayId"]

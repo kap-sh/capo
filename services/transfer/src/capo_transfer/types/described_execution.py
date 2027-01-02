@@ -38,7 +38,7 @@ class DescribedExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedExecution:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedExecution:
     out: DescribedExecution = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionId") is not None:
         out["execution_id"] = data["ExecutionId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedExecution:
         import capo_transfer.types.file_location
 
         out["initial_file_location"] = (
-            capo_transfer.types.file_location.deserialize_aws_json_1_1(
+            capo_transfer.types.file_location._deserialize_aws_json_1_1(
                 data["InitialFileLocation"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedExecution:
         import capo_transfer.types.service_metadata
 
         out["service_metadata"] = (
-            capo_transfer.types.service_metadata.deserialize_aws_json_1_1(
+            capo_transfer.types.service_metadata._deserialize_aws_json_1_1(
                 data["ServiceMetadata"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedExecution:
         import capo_transfer.types.logging_configuration
 
         out["logging_configuration"] = (
-            capo_transfer.types.logging_configuration.deserialize_aws_json_1_1(
+            capo_transfer.types.logging_configuration._deserialize_aws_json_1_1(
                 data["LoggingConfiguration"]
             )
         )
@@ -72,20 +72,22 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedExecution:
         import capo_transfer.types.posix_profile
 
         out["posix_profile"] = (
-            capo_transfer.types.posix_profile.deserialize_aws_json_1_1(
+            capo_transfer.types.posix_profile._deserialize_aws_json_1_1(
                 data["PosixProfile"]
             )
         )
     if data.get("Status") is not None:
         import capo_transfer.types.execution_status
 
-        out["status"] = capo_transfer.types.execution_status.deserialize_aws_json_1_1(
+        out["status"] = capo_transfer.types.execution_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Results") is not None:
         import capo_transfer.types.execution_results
 
-        out["results"] = capo_transfer.types.execution_results.deserialize_aws_json_1_1(
-            data["Results"]
+        out["results"] = (
+            capo_transfer.types.execution_results._deserialize_aws_json_1_1(
+                data["Results"]
+            )
         )
     return out

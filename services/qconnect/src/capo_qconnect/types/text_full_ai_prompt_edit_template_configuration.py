@@ -14,13 +14,13 @@ class TextFullAIPromptEditTemplateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextFullAIPromptEditTemplateConfiguration) -> dict:
+def _serialize_json(value: TextFullAIPromptEditTemplateConfiguration) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out
 
 
-def deserialize_json(data: dict) -> TextFullAIPromptEditTemplateConfiguration:
+def _deserialize_json(data: dict) -> TextFullAIPromptEditTemplateConfiguration:
     out: TextFullAIPromptEditTemplateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("text") is not None:
         out["text"] = data["text"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> TextFullAIPromptEditTemplateConfiguration:
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: TextFullAIPromptEditTemplateConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

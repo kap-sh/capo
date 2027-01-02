@@ -16,21 +16,21 @@ class GetTaskOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetTaskOutput:
+def _deserialize_cbor(data: dict) -> GetTaskOutput:
     out: GetTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("task") is not None:
         import capo_assurance.types.task
 
-        out["task"] = capo_assurance.types.task.deserialize_cbor(data["task"])
+        out["task"] = capo_assurance.types.task._deserialize_cbor(data["task"])
     else:
         raise DeserializationError("GetTaskOutput.task required")
     return out
 
 
-def redact_sensitive(value: GetTaskOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetTaskOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "task" in value:
         import capo_assurance.types.task
 
-        out["task"] = capo_assurance.types.task.redact_sensitive(value["task"])
+        out["task"] = capo_assurance.types.task._redact_sensitive(value["task"])
     return out

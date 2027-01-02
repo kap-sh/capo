@@ -9,5 +9,5 @@ CategoryList: TypeAlias = list["capo_securityhub.types.non_empty_string.NonEmpty
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CategoryList:
+def _deserialize_json(data: list) -> CategoryList:
     return [item for item in data if item is not None]

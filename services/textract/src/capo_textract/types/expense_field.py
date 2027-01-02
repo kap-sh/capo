@@ -34,19 +34,19 @@ class ExpenseField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExpenseField:
+def _deserialize_aws_json_1_1(data: dict) -> ExpenseField:
     out: ExpenseField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_textract.types.expense_type
 
-        out["type"] = capo_textract.types.expense_type.deserialize_aws_json_1_1(
+        out["type"] = capo_textract.types.expense_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("LabelDetection") is not None:
         import capo_textract.types.expense_detection
 
         out["label_detection"] = (
-            capo_textract.types.expense_detection.deserialize_aws_json_1_1(
+            capo_textract.types.expense_detection._deserialize_aws_json_1_1(
                 data["LabelDetection"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseField:
         import capo_textract.types.expense_detection
 
         out["value_detection"] = (
-            capo_textract.types.expense_detection.deserialize_aws_json_1_1(
+            capo_textract.types.expense_detection._deserialize_aws_json_1_1(
                 data["ValueDetection"]
             )
         )
@@ -63,14 +63,16 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseField:
     if data.get("Currency") is not None:
         import capo_textract.types.expense_currency
 
-        out["currency"] = capo_textract.types.expense_currency.deserialize_aws_json_1_1(
-            data["Currency"]
+        out["currency"] = (
+            capo_textract.types.expense_currency._deserialize_aws_json_1_1(
+                data["Currency"]
+            )
         )
     if data.get("GroupProperties") is not None:
         import capo_textract.types.expense_group_property_list
 
         out["group_properties"] = (
-            capo_textract.types.expense_group_property_list.deserialize_aws_json_1_1(
+            capo_textract.types.expense_group_property_list._deserialize_aws_json_1_1(
                 data["GroupProperties"]
             )
         )
@@ -78,37 +80,41 @@ def deserialize_aws_json_1_1(data: dict) -> ExpenseField:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExpenseField:
+def _deserialize_cbor(data: dict) -> ExpenseField:
     out: ExpenseField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_textract.types.expense_type
 
-        out["type"] = capo_textract.types.expense_type.deserialize_cbor(data["Type"])
+        out["type"] = capo_textract.types.expense_type._deserialize_cbor(data["Type"])
     if data.get("LabelDetection") is not None:
         import capo_textract.types.expense_detection
 
-        out["label_detection"] = capo_textract.types.expense_detection.deserialize_cbor(
-            data["LabelDetection"]
+        out["label_detection"] = (
+            capo_textract.types.expense_detection._deserialize_cbor(
+                data["LabelDetection"]
+            )
         )
     if data.get("ValueDetection") is not None:
         import capo_textract.types.expense_detection
 
-        out["value_detection"] = capo_textract.types.expense_detection.deserialize_cbor(
-            data["ValueDetection"]
+        out["value_detection"] = (
+            capo_textract.types.expense_detection._deserialize_cbor(
+                data["ValueDetection"]
+            )
         )
     if data.get("PageNumber") is not None:
         out["page_number"] = data["PageNumber"]
     if data.get("Currency") is not None:
         import capo_textract.types.expense_currency
 
-        out["currency"] = capo_textract.types.expense_currency.deserialize_cbor(
+        out["currency"] = capo_textract.types.expense_currency._deserialize_cbor(
             data["Currency"]
         )
     if data.get("GroupProperties") is not None:
         import capo_textract.types.expense_group_property_list
 
         out["group_properties"] = (
-            capo_textract.types.expense_group_property_list.deserialize_cbor(
+            capo_textract.types.expense_group_property_list._deserialize_cbor(
                 data["GroupProperties"]
             )
         )

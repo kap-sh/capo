@@ -44,7 +44,7 @@ class User(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> User:
+def _deserialize_json(data: dict) -> User:
     out: User = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -55,11 +55,11 @@ def deserialize_json(data: dict) -> User:
     if data.get("Role") is not None:
         import capo_quicksight.types.user_role
 
-        out["role"] = capo_quicksight.types.user_role.deserialize_json(data["Role"])
+        out["role"] = capo_quicksight.types.user_role._deserialize_json(data["Role"])
     if data.get("IdentityType") is not None:
         import capo_quicksight.types.identity_type
 
-        out["identity_type"] = capo_quicksight.types.identity_type.deserialize_json(
+        out["identity_type"] = capo_quicksight.types.identity_type._deserialize_json(
             data["IdentityType"]
         )
     if data.get("Active") is not None:

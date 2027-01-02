@@ -9,9 +9,9 @@ XmlStringList: TypeAlias = list["capo_emr.types.xml_string.XmlString"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: XmlStringList) -> list:
+def _serialize_aws_json_1_1(value: XmlStringList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> XmlStringList:
+def _deserialize_aws_json_1_1(data: list) -> XmlStringList:
     return [item for item in data if item is not None]

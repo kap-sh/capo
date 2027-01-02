@@ -16,7 +16,7 @@ class ValidationExceptionField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationExceptionField:
+def _deserialize_json(data: dict) -> ValidationExceptionField:
     out: ValidationExceptionField = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ValidationExceptionField:
     return out
 
 
-def redact_sensitive(value: ValidationExceptionField) -> dict[str, Any]:
+def _redact_sensitive(value: ValidationExceptionField) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

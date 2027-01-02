@@ -17,12 +17,12 @@ class GetLinksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLinksResponse:
+def _deserialize_json(data: dict) -> GetLinksResponse:
     out: GetLinksResponse = {}  # type: ignore[typeddict-item]
     if data.get("Links") is not None:
         import capo_networkmanager.types.link_list
 
-        out["links"] = capo_networkmanager.types.link_list.deserialize_json(
+        out["links"] = capo_networkmanager.types.link_list._deserialize_json(
             data["Links"]
         )
     if data.get("NextToken") is not None:

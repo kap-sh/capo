@@ -34,12 +34,12 @@ class CreateEksAnywhereSubscriptionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEksAnywhereSubscriptionRequest) -> dict:
+def _serialize_json(value: CreateEksAnywhereSubscriptionRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_eks.types.eks_anywhere_subscription_term
 
-    out["term"] = capo_eks.types.eks_anywhere_subscription_term.serialize_json(
+    out["term"] = capo_eks.types.eks_anywhere_subscription_term._serialize_json(
         value["term"]
     )
     if "license_quantity" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: CreateEksAnywhereSubscriptionRequest) -> dict:
         import capo_eks.types.eks_anywhere_subscription_license_type
 
         out["licenseType"] = (
-            capo_eks.types.eks_anywhere_subscription_license_type.serialize_json(
+            capo_eks.types.eks_anywhere_subscription_license_type._serialize_json(
                 value["license_type"]
             )
         )
@@ -59,5 +59,5 @@ def serialize_json(value: CreateEksAnywhereSubscriptionRequest) -> dict:
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     return out

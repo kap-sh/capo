@@ -31,13 +31,13 @@ class OAuthCredentialProviderConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthCredentialProviderConfigurationInput) -> dict:
+def _serialize_json(value: OAuthCredentialProviderConfigurationInput) -> dict:
     out: dict = {}
     if "allowed_grant_types" in value:
         import capo_credentialbroker_control.types.allowed_grant_types
 
         out["allowedGrantTypes"] = (
-            capo_credentialbroker_control.types.allowed_grant_types.serialize_json(
+            capo_credentialbroker_control.types.allowed_grant_types._serialize_json(
                 value["allowed_grant_types"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: OAuthCredentialProviderConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.o_auth_vendor_configuration_input
 
         out["vendorConfigurationInput"] = (
-            capo_credentialbroker_control.types.o_auth_vendor_configuration_input.serialize_json(
+            capo_credentialbroker_control.types.o_auth_vendor_configuration_input._serialize_json(
                 value["vendor_configuration_input"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: OAuthCredentialProviderConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.allowed_session_binding_urls
 
         out["allowedSessionBindingUrls"] = (
-            capo_credentialbroker_control.types.allowed_session_binding_urls.serialize_json(
+            capo_credentialbroker_control.types.allowed_session_binding_urls._serialize_json(
                 value["allowed_session_binding_urls"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_json(value: OAuthCredentialProviderConfigurationInput) -> dict:
         import capo_credentialbroker_control.types.provider_encryption_configuration
 
         out["providerEncryptionConfiguration"] = (
-            capo_credentialbroker_control.types.provider_encryption_configuration.serialize_json(
+            capo_credentialbroker_control.types.provider_encryption_configuration._serialize_json(
                 value["provider_encryption_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: OAuthCredentialProviderConfigurationInput,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -76,7 +76,7 @@ def redact_sensitive(
         import capo_credentialbroker_control.types.o_auth_vendor_configuration_input
 
         out["vendor_configuration_input"] = (
-            capo_credentialbroker_control.types.o_auth_vendor_configuration_input.redact_sensitive(
+            capo_credentialbroker_control.types.o_auth_vendor_configuration_input._redact_sensitive(
                 value["vendor_configuration_input"]
             )
         )

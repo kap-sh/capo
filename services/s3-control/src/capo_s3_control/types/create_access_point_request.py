@@ -40,19 +40,19 @@ class CreateAccessPointRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateAccessPointRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateAccessPointRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Bucket").text = str(value["bucket"])
     if "vpc_configuration" in value:
         import capo_s3_control.types.vpc_configuration
 
-        capo_s3_control.types.vpc_configuration.serialize_xml(
+        capo_s3_control.types.vpc_configuration._serialize_xml(
             value["vpc_configuration"], el, "VpcConfiguration"
         )
     if "public_access_block_configuration" in value:
         import capo_s3_control.types.public_access_block_configuration
 
-        capo_s3_control.types.public_access_block_configuration.serialize_xml(
+        capo_s3_control.types.public_access_block_configuration._serialize_xml(
             value["public_access_block_configuration"],
             el,
             "PublicAccessBlockConfiguration",
@@ -62,8 +62,8 @@ def serialize_xml(value: CreateAccessPointRequest, parent: Element, tag: str) ->
     if "scope" in value:
         import capo_s3_control.types.scope
 
-        capo_s3_control.types.scope.serialize_xml(value["scope"], el, "Scope")
+        capo_s3_control.types.scope._serialize_xml(value["scope"], el, "Scope")
     if "tags" in value:
         import capo_s3_control.types.tag_list
 
-        capo_s3_control.types.tag_list.serialize_xml(value["tags"], el, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(value["tags"], el, "Tags")

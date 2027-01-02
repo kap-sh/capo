@@ -34,14 +34,14 @@ class CreateDeploymentConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDeploymentConfigInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateDeploymentConfigInput) -> dict:
     out: dict = {}
     out["deploymentConfigName"] = value["deployment_config_name"]
     if "minimum_healthy_hosts" in value:
         import capo_codedeploy.types.minimum_healthy_hosts
 
         out["minimumHealthyHosts"] = (
-            capo_codedeploy.types.minimum_healthy_hosts.serialize_aws_json_1_1(
+            capo_codedeploy.types.minimum_healthy_hosts._serialize_aws_json_1_1(
                 value["minimum_healthy_hosts"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CreateDeploymentConfigInput) -> dict:
         import capo_codedeploy.types.traffic_routing_config
 
         out["trafficRoutingConfig"] = (
-            capo_codedeploy.types.traffic_routing_config.serialize_aws_json_1_1(
+            capo_codedeploy.types.traffic_routing_config._serialize_aws_json_1_1(
                 value["traffic_routing_config"]
             )
         )
@@ -57,28 +57,28 @@ def serialize_aws_json_1_1(value: CreateDeploymentConfigInput) -> dict:
         import capo_codedeploy.types.compute_platform
 
         out["computePlatform"] = (
-            capo_codedeploy.types.compute_platform.serialize_aws_json_1_1(
+            capo_codedeploy.types.compute_platform._serialize_aws_json_1_1(
                 value["compute_platform"]
             )
         )
     if "zonal_config" in value:
         import capo_codedeploy.types.zonal_config
 
-        out["zonalConfig"] = capo_codedeploy.types.zonal_config.serialize_aws_json_1_1(
+        out["zonalConfig"] = capo_codedeploy.types.zonal_config._serialize_aws_json_1_1(
             value["zonal_config"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateDeploymentConfigInput) -> dict:
+def _serialize_cbor(value: CreateDeploymentConfigInput) -> dict:
     out: dict = {}
     out["deploymentConfigName"] = value["deployment_config_name"]
     if "minimum_healthy_hosts" in value:
         import capo_codedeploy.types.minimum_healthy_hosts
 
         out["minimumHealthyHosts"] = (
-            capo_codedeploy.types.minimum_healthy_hosts.serialize_cbor(
+            capo_codedeploy.types.minimum_healthy_hosts._serialize_cbor(
                 value["minimum_healthy_hosts"]
             )
         )
@@ -86,20 +86,20 @@ def serialize_cbor(value: CreateDeploymentConfigInput) -> dict:
         import capo_codedeploy.types.traffic_routing_config
 
         out["trafficRoutingConfig"] = (
-            capo_codedeploy.types.traffic_routing_config.serialize_cbor(
+            capo_codedeploy.types.traffic_routing_config._serialize_cbor(
                 value["traffic_routing_config"]
             )
         )
     if "compute_platform" in value:
         import capo_codedeploy.types.compute_platform
 
-        out["computePlatform"] = capo_codedeploy.types.compute_platform.serialize_cbor(
+        out["computePlatform"] = capo_codedeploy.types.compute_platform._serialize_cbor(
             value["compute_platform"]
         )
     if "zonal_config" in value:
         import capo_codedeploy.types.zonal_config
 
-        out["zonalConfig"] = capo_codedeploy.types.zonal_config.serialize_cbor(
+        out["zonalConfig"] = capo_codedeploy.types.zonal_config._serialize_cbor(
             value["zonal_config"]
         )
     return out

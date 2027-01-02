@@ -109,7 +109,7 @@ class ReplicationInstance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
     out: ReplicationInstance = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationInstanceIdentifier") is not None:
         out["replication_instance_identifier"] = data["ReplicationInstanceIdentifier"]
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.t_stamp
 
         out["instance_create_time"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["InstanceCreateTime"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.vpc_security_group_membership_list
 
         out["vpc_security_groups"] = (
-            capo_database_migration_service.types.vpc_security_group_membership_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.vpc_security_group_membership_list._deserialize_aws_json_1_1(
                 data["VpcSecurityGroups"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.replication_subnet_group
 
         out["replication_subnet_group"] = (
-            capo_database_migration_service.types.replication_subnet_group.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_subnet_group._deserialize_aws_json_1_1(
                 data["ReplicationSubnetGroup"]
             )
         )
@@ -153,7 +153,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.replication_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_database_migration_service.types.replication_pending_modified_values.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_pending_modified_values._deserialize_aws_json_1_1(
                 data["PendingModifiedValues"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.replication_instance_public_ip_address_list
 
         out["replication_instance_public_ip_addresses"] = (
-            capo_database_migration_service.types.replication_instance_public_ip_address_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_instance_public_ip_address_list._deserialize_aws_json_1_1(
                 data["ReplicationInstancePublicIpAddresses"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.replication_instance_private_ip_address_list
 
         out["replication_instance_private_ip_addresses"] = (
-            capo_database_migration_service.types.replication_instance_private_ip_address_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_instance_private_ip_address_list._deserialize_aws_json_1_1(
                 data["ReplicationInstancePrivateIpAddresses"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.replication_instance_ipv6_address_list
 
         out["replication_instance_ipv6_addresses"] = (
-            capo_database_migration_service.types.replication_instance_ipv6_address_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_instance_ipv6_address_list._deserialize_aws_json_1_1(
                 data["ReplicationInstanceIpv6Addresses"]
             )
         )
@@ -213,7 +213,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.t_stamp
 
         out["free_until"] = (
-            capo_database_migration_service.types.t_stamp.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._deserialize_aws_json_1_1(
                 data["FreeUntil"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReplicationInstance:
         import capo_database_migration_service.types.kerberos_authentication_settings
 
         out["kerberos_authentication_settings"] = (
-            capo_database_migration_service.types.kerberos_authentication_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.kerberos_authentication_settings._deserialize_aws_json_1_1(
                 data["KerberosAuthenticationSettings"]
             )
         )

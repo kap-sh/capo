@@ -11,7 +11,7 @@ ConfigurationRecorderSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConfigurationRecorderSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ConfigurationRecorderSummaries:
     import capo_config_service.types.configuration_recorder_summary
 
     out: ConfigurationRecorderSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfigurationRecorderSummaries:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.configuration_recorder_summary.deserialize_aws_json_1_1(
+            capo_config_service.types.configuration_recorder_summary._deserialize_aws_json_1_1(
                 item
             )
         )

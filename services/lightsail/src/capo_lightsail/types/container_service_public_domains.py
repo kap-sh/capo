@@ -13,20 +13,20 @@ ContainerServicePublicDomains: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ContainerServicePublicDomains) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: ContainerServicePublicDomains) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_lightsail.types.container_service_public_domains_list
 
         out[key] = (
-            capo_lightsail.types.container_service_public_domains_list.serialize_aws_json_1_1(
+            capo_lightsail.types.container_service_public_domains_list._serialize_aws_json_1_1(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerServicePublicDomains:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServicePublicDomains:
     out: ContainerServicePublicDomains = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerServicePublicDomains:
         import capo_lightsail.types.container_service_public_domains_list
 
         out[key] = (
-            capo_lightsail.types.container_service_public_domains_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_public_domains_list._deserialize_aws_json_1_1(
                 value
             )
         )

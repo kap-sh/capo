@@ -14,13 +14,13 @@ class CreatePlayerSessionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreatePlayerSessionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreatePlayerSessionOutput:
     out: CreatePlayerSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSession") is not None:
         import capo_gamelift.types.player_session
 
         out["player_session"] = (
-            capo_gamelift.types.player_session.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_session._deserialize_aws_json_1_1(
                 data["PlayerSession"]
             )
         )
@@ -28,23 +28,23 @@ def deserialize_aws_json_1_1(data: dict) -> CreatePlayerSessionOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreatePlayerSessionOutput:
+def _deserialize_cbor(data: dict) -> CreatePlayerSessionOutput:
     out: CreatePlayerSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSession") is not None:
         import capo_gamelift.types.player_session
 
-        out["player_session"] = capo_gamelift.types.player_session.deserialize_cbor(
+        out["player_session"] = capo_gamelift.types.player_session._deserialize_cbor(
             data["PlayerSession"]
         )
     return out
 
 
-def redact_sensitive(value: CreatePlayerSessionOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreatePlayerSessionOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_session" in value:
         import capo_gamelift.types.player_session
 
-        out["player_session"] = capo_gamelift.types.player_session.redact_sensitive(
+        out["player_session"] = capo_gamelift.types.player_session._redact_sensitive(
             value["player_session"]
         )
     return out

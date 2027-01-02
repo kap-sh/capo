@@ -16,6 +16,6 @@ class RemoveFlowOutputRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveFlowOutputRequest) -> dict:
+def _serialize_json(value: RemoveFlowOutputRequest) -> dict:
     out: dict = {}
     return out

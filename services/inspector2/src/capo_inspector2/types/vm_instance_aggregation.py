@@ -53,67 +53,69 @@ class VmInstanceAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VmInstanceAggregation) -> dict:
+def _serialize_json(value: VmInstanceAggregation) -> dict:
     out: dict = {}
     if "resource_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["resourceIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["resourceIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["resource_ids"]
         )
     if "operating_systems" in value:
         import capo_inspector2.types.string_filter_list
 
         out["operatingSystems"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["operating_systems"]
             )
         )
     if "instance_tags" in value:
         import capo_inspector2.types.map_filter_list
 
-        out["instanceTags"] = capo_inspector2.types.map_filter_list.serialize_json(
+        out["instanceTags"] = capo_inspector2.types.map_filter_list._serialize_json(
             value["instance_tags"]
         )
     if "vm_image_references" in value:
         import capo_inspector2.types.string_filter_list
 
         out["vmImageReferences"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["vm_image_references"]
             )
         )
     if "cloud_providers" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudProviders"] = capo_inspector2.types.string_filter_list.serialize_json(
-            value["cloud_providers"]
+        out["cloudProviders"] = (
+            capo_inspector2.types.string_filter_list._serialize_json(
+                value["cloud_providers"]
+            )
         )
     if "cloud_partitions" in value:
         import capo_inspector2.types.string_filter_list
 
         out["cloudPartitions"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_partitions"]
             )
         )
     if "cloud_regions" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudRegions"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["cloudRegions"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["cloud_regions"]
         )
     if "cloud_org_ids" in value:
         import capo_inspector2.types.string_filter_list
 
-        out["cloudOrgIds"] = capo_inspector2.types.string_filter_list.serialize_json(
+        out["cloudOrgIds"] = capo_inspector2.types.string_filter_list._serialize_json(
             value["cloud_org_ids"]
         )
     if "cloud_account_ids" in value:
         import capo_inspector2.types.string_filter_list
 
         out["cloudAccountIds"] = (
-            capo_inspector2.types.string_filter_list.serialize_json(
+            capo_inspector2.types.string_filter_list._serialize_json(
                 value["cloud_account_ids"]
             )
         )

@@ -16,14 +16,14 @@ class LicenseAssetGroupProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LicenseAssetGroupProperty) -> dict:
+def _serialize_aws_json_1_1(value: LicenseAssetGroupProperty) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     out["Value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroupProperty:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseAssetGroupProperty:
     out: LicenseAssetGroupProperty = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

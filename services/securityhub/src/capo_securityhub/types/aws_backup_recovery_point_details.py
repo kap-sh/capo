@@ -77,7 +77,7 @@ class AwsBackupRecoveryPointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupRecoveryPointDetails) -> dict:
+def _serialize_json(value: AwsBackupRecoveryPointDetails) -> dict:
     out: dict = {}
     if "backup_size_in_bytes" in value:
         out["BackupSizeInBytes"] = value["backup_size_in_bytes"]
@@ -89,7 +89,7 @@ def serialize_json(value: AwsBackupRecoveryPointDetails) -> dict:
         import capo_securityhub.types.aws_backup_recovery_point_calculated_lifecycle_details
 
         out["CalculatedLifecycle"] = (
-            capo_securityhub.types.aws_backup_recovery_point_calculated_lifecycle_details.serialize_json(
+            capo_securityhub.types.aws_backup_recovery_point_calculated_lifecycle_details._serialize_json(
                 value["calculated_lifecycle"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: AwsBackupRecoveryPointDetails) -> dict:
         import capo_securityhub.types.aws_backup_recovery_point_created_by_details
 
         out["CreatedBy"] = (
-            capo_securityhub.types.aws_backup_recovery_point_created_by_details.serialize_json(
+            capo_securityhub.types.aws_backup_recovery_point_created_by_details._serialize_json(
                 value["created_by"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: AwsBackupRecoveryPointDetails) -> dict:
         import capo_securityhub.types.aws_backup_recovery_point_lifecycle_details
 
         out["Lifecycle"] = (
-            capo_securityhub.types.aws_backup_recovery_point_lifecycle_details.serialize_json(
+            capo_securityhub.types.aws_backup_recovery_point_lifecycle_details._serialize_json(
                 value["lifecycle"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: AwsBackupRecoveryPointDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupRecoveryPointDetails:
+def _deserialize_json(data: dict) -> AwsBackupRecoveryPointDetails:
     out: AwsBackupRecoveryPointDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupSizeInBytes") is not None:
         out["backup_size_in_bytes"] = data["BackupSizeInBytes"]
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> AwsBackupRecoveryPointDetails:
         import capo_securityhub.types.aws_backup_recovery_point_calculated_lifecycle_details
 
         out["calculated_lifecycle"] = (
-            capo_securityhub.types.aws_backup_recovery_point_calculated_lifecycle_details.deserialize_json(
+            capo_securityhub.types.aws_backup_recovery_point_calculated_lifecycle_details._deserialize_json(
                 data["CalculatedLifecycle"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> AwsBackupRecoveryPointDetails:
         import capo_securityhub.types.aws_backup_recovery_point_created_by_details
 
         out["created_by"] = (
-            capo_securityhub.types.aws_backup_recovery_point_created_by_details.deserialize_json(
+            capo_securityhub.types.aws_backup_recovery_point_created_by_details._deserialize_json(
                 data["CreatedBy"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> AwsBackupRecoveryPointDetails:
         import capo_securityhub.types.aws_backup_recovery_point_lifecycle_details
 
         out["lifecycle"] = (
-            capo_securityhub.types.aws_backup_recovery_point_lifecycle_details.deserialize_json(
+            capo_securityhub.types.aws_backup_recovery_point_lifecycle_details._deserialize_json(
                 data["Lifecycle"]
             )
         )

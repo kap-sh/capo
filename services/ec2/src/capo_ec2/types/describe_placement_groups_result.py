@@ -18,14 +18,14 @@ class DescribePlacementGroupsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribePlacementGroupsResult:
+def _deserialize_ec2_query(el: Element) -> DescribePlacementGroupsResult:
     out: DescribePlacementGroupsResult = {}  # type: ignore[typeddict-item]
     child_placement_groups = el.find("placementGroupSet")
     if child_placement_groups is not None:
         import capo_ec2.types.placement_group_list
 
         out["placement_groups"] = (
-            capo_ec2.types.placement_group_list.deserialize_ec2_query(
+            capo_ec2.types.placement_group_list._deserialize_ec2_query(
                 child_placement_groups
             )
         )

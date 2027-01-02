@@ -9,21 +9,21 @@ StagesList: TypeAlias = list["capo_dlm.types.stage_values.StageValues"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StagesList) -> list:
+def _serialize_json(value: StagesList) -> list:
     import capo_dlm.types.stage_values
 
     out: list = []
     for item in value:
-        out.append(capo_dlm.types.stage_values.serialize_json(item))
+        out.append(capo_dlm.types.stage_values._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> StagesList:
+def _deserialize_json(data: list) -> StagesList:
     import capo_dlm.types.stage_values
 
     out: StagesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dlm.types.stage_values.deserialize_json(item))
+        out.append(capo_dlm.types.stage_values._deserialize_json(item))
     return out

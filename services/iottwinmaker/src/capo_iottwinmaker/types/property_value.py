@@ -22,34 +22,34 @@ class PropertyValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyValue) -> dict:
+def _serialize_json(value: PropertyValue) -> dict:
     out: dict = {}
     if "timestamp" in value:
         import capo_iottwinmaker.types.timestamp
 
-        out["timestamp"] = capo_iottwinmaker.types.timestamp.serialize_json(
+        out["timestamp"] = capo_iottwinmaker.types.timestamp._serialize_json(
             value["timestamp"]
         )
     import capo_iottwinmaker.types.data_value
 
-    out["value"] = capo_iottwinmaker.types.data_value.serialize_json(value["value"])
+    out["value"] = capo_iottwinmaker.types.data_value._serialize_json(value["value"])
     if "time" in value:
         out["time"] = value["time"]
     return out
 
 
-def deserialize_json(data: dict) -> PropertyValue:
+def _deserialize_json(data: dict) -> PropertyValue:
     out: PropertyValue = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["timestamp"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["timestamp"]
         )
     if data.get("value") is not None:
         import capo_iottwinmaker.types.data_value
 
-        out["value"] = capo_iottwinmaker.types.data_value.deserialize_json(
+        out["value"] = capo_iottwinmaker.types.data_value._deserialize_json(
             data["value"]
         )
     else:

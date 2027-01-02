@@ -28,7 +28,7 @@ class GetSourceUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSourceUploadResponse:
+def _deserialize_json(data: dict) -> GetSourceUploadResponse:
     out: GetSourceUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("SourceUploadId") is not None:
         out["source_upload_id"] = data["SourceUploadId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetSourceUploadResponse:
     if data.get("ZipUpload") is not None:
         import capo_amplifygen3.types.zip_upload
 
-        out["zip_upload"] = capo_amplifygen3.types.zip_upload.deserialize_json(
+        out["zip_upload"] = capo_amplifygen3.types.zip_upload._deserialize_json(
             data["ZipUpload"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> GetSourceUploadResponse:
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GetSourceUploadResponse:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["upload_expires_at"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["UploadExpiresAt"]
             )
         )
@@ -73,12 +73,12 @@ def deserialize_json(data: dict) -> GetSourceUploadResponse:
     return out
 
 
-def redact_sensitive(value: GetSourceUploadResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSourceUploadResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "zip_upload" in value:
         import capo_amplifygen3.types.zip_upload
 
-        out["zip_upload"] = capo_amplifygen3.types.zip_upload.redact_sensitive(
+        out["zip_upload"] = capo_amplifygen3.types.zip_upload._redact_sensitive(
             value["zip_upload"]
         )
     return out

@@ -31,15 +31,17 @@ class FindingTypeAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingTypeAggregationResponse:
+def _deserialize_json(data: dict) -> FindingTypeAggregationResponse:
     out: FindingTypeAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
     if data.get("severityCounts") is not None:
         import capo_inspector2.types.severity_counts
 
-        out["severity_counts"] = capo_inspector2.types.severity_counts.deserialize_json(
-            data["severityCounts"]
+        out["severity_counts"] = (
+            capo_inspector2.types.severity_counts._deserialize_json(
+                data["severityCounts"]
+            )
         )
     if data.get("exploitAvailableCount") is not None:
         out["exploit_available_count"] = data["exploitAvailableCount"]

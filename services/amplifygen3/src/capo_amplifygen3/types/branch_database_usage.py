@@ -22,7 +22,7 @@ class BranchDatabaseUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BranchDatabaseUsage:
+def _deserialize_json(data: dict) -> BranchDatabaseUsage:
     out: BranchDatabaseUsage = {}  # type: ignore[typeddict-item]
     if data.get("StorageBytes") is not None:
         out["storage_bytes"] = data["StorageBytes"]
@@ -32,14 +32,14 @@ def deserialize_json(data: dict) -> BranchDatabaseUsage:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["last_used_at"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["LastUsedAt"]
             )
         )
     if data.get("SampledAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["sampled_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["sampled_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["SampledAt"]
         )
     if data.get("MonthlyBackendCapacityUnitHours") is not None:

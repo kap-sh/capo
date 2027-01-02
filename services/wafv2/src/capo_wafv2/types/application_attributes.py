@@ -11,16 +11,16 @@ ApplicationAttributes: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationAttributes) -> list:
+def _serialize_aws_json_1_1(value: ApplicationAttributes) -> list:
     import capo_wafv2.types.application_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_wafv2.types.application_attribute.serialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.application_attribute._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ApplicationAttributes:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationAttributes:
     import capo_wafv2.types.application_attribute
 
     out: ApplicationAttributes = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_1(data: list) -> ApplicationAttributes:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.application_attribute.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.application_attribute._deserialize_aws_json_1_1(item)
         )
     return out

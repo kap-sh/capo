@@ -21,7 +21,7 @@ class AutoRetryConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AutoRetryConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoRetryConfig:
     out: AutoRetryConfig = {}  # type: ignore[typeddict-item]
     if data.get("autoRetryLimit") is not None:
         out["auto_retry_limit"] = data["autoRetryLimit"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoRetryConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AutoRetryConfig:
+def _deserialize_cbor(data: dict) -> AutoRetryConfig:
     out: AutoRetryConfig = {}  # type: ignore[typeddict-item]
     if data.get("autoRetryLimit") is not None:
         out["auto_retry_limit"] = data["autoRetryLimit"]

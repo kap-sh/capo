@@ -25,7 +25,7 @@ class GetBackendAuthResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackendAuthResponse:
+def _deserialize_json(data: dict) -> GetBackendAuthResponse:
     out: GetBackendAuthResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> GetBackendAuthResponse:
         import capo_amplifybackend.types.create_backend_auth_resource_config
 
         out["resource_config"] = (
-            capo_amplifybackend.types.create_backend_auth_resource_config.deserialize_json(
+            capo_amplifybackend.types.create_backend_auth_resource_config._deserialize_json(
                 data["resourceConfig"]
             )
         )
@@ -46,13 +46,13 @@ def deserialize_json(data: dict) -> GetBackendAuthResponse:
     return out
 
 
-def redact_sensitive(value: GetBackendAuthResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetBackendAuthResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_config" in value:
         import capo_amplifybackend.types.create_backend_auth_resource_config
 
         out["resource_config"] = (
-            capo_amplifybackend.types.create_backend_auth_resource_config.redact_sensitive(
+            capo_amplifybackend.types.create_backend_auth_resource_config._redact_sensitive(
                 value["resource_config"]
             )
         )

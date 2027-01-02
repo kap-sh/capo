@@ -24,24 +24,26 @@ class ControlPlaneTagFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ControlPlaneTagFilter) -> dict:
+def _serialize_json(value: ControlPlaneTagFilter) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.tag_or_condition_list
 
-        out["OrConditions"] = capo_connect.types.tag_or_condition_list.serialize_json(
+        out["OrConditions"] = capo_connect.types.tag_or_condition_list._serialize_json(
             value["or_conditions"]
         )
     if "and_conditions" in value:
         import capo_connect.types.tag_and_condition_list
 
-        out["AndConditions"] = capo_connect.types.tag_and_condition_list.serialize_json(
-            value["and_conditions"]
+        out["AndConditions"] = (
+            capo_connect.types.tag_and_condition_list._serialize_json(
+                value["and_conditions"]
+            )
         )
     if "tag_condition" in value:
         import capo_connect.types.tag_condition
 
-        out["TagCondition"] = capo_connect.types.tag_condition.serialize_json(
+        out["TagCondition"] = capo_connect.types.tag_condition._serialize_json(
             value["tag_condition"]
         )
     return out

@@ -21,13 +21,13 @@ class RecordVisibilityConfigurationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecordVisibilityConfigurationState:
+def _deserialize_json(data: dict) -> RecordVisibilityConfigurationState:
     out: RecordVisibilityConfigurationState = {}  # type: ignore[typeddict-item]
     if data.get("current") is not None:
         import capo_agent_registry_control.types.current_record_visibility_configuration
 
         out["current"] = (
-            capo_agent_registry_control.types.current_record_visibility_configuration.deserialize_json(
+            capo_agent_registry_control.types.current_record_visibility_configuration._deserialize_json(
                 data["current"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> RecordVisibilityConfigurationState:
         import capo_agent_registry_control.types.pending_record_visibility_configuration
 
         out["pending"] = (
-            capo_agent_registry_control.types.pending_record_visibility_configuration.deserialize_json(
+            capo_agent_registry_control.types.pending_record_visibility_configuration._deserialize_json(
                 data["pending"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RecordVisibilityConfigurationState) -> dict[str, Any]:
+def _redact_sensitive(value: RecordVisibilityConfigurationState) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "current" in value:
         import capo_agent_registry_control.types.current_record_visibility_configuration
 
         out["current"] = (
-            capo_agent_registry_control.types.current_record_visibility_configuration.redact_sensitive(
+            capo_agent_registry_control.types.current_record_visibility_configuration._redact_sensitive(
                 value["current"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: RecordVisibilityConfigurationState) -> dict[str, Any
         import capo_agent_registry_control.types.pending_record_visibility_configuration
 
         out["pending"] = (
-            capo_agent_registry_control.types.pending_record_visibility_configuration.redact_sensitive(
+            capo_agent_registry_control.types.pending_record_visibility_configuration._redact_sensitive(
                 value["pending"]
             )
         )

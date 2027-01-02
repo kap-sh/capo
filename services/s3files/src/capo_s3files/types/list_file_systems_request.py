@@ -18,6 +18,6 @@ class ListFileSystemsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFileSystemsRequest) -> dict:
+def _serialize_json(value: ListFileSystemsRequest) -> dict:
     out: dict = {}
     return out

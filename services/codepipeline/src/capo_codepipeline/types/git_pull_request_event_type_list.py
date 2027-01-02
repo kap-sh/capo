@@ -11,20 +11,20 @@ GitPullRequestEventTypeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitPullRequestEventTypeList) -> list:
+def _serialize_aws_json_1_1(value: GitPullRequestEventTypeList) -> list:
     import capo_codepipeline.types.git_pull_request_event_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.git_pull_request_event_type.serialize_aws_json_1_1(
+            capo_codepipeline.types.git_pull_request_event_type._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> GitPullRequestEventTypeList:
+def _deserialize_aws_json_1_1(data: list) -> GitPullRequestEventTypeList:
     import capo_codepipeline.types.git_pull_request_event_type
 
     out: GitPullRequestEventTypeList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> GitPullRequestEventTypeList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.git_pull_request_event_type.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_pull_request_event_type._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> GitPullRequestEventTypeList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitPullRequestEventTypeList) -> list:
+def _serialize_cbor(value: GitPullRequestEventTypeList) -> list:
     import capo_codepipeline.types.git_pull_request_event_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.git_pull_request_event_type.serialize_cbor(item)
+            capo_codepipeline.types.git_pull_request_event_type._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> GitPullRequestEventTypeList:
+def _deserialize_cbor(data: list) -> GitPullRequestEventTypeList:
     import capo_codepipeline.types.git_pull_request_event_type
 
     out: GitPullRequestEventTypeList = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> GitPullRequestEventTypeList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.git_pull_request_event_type.deserialize_cbor(item)
+            capo_codepipeline.types.git_pull_request_event_type._deserialize_cbor(item)
         )
     return out

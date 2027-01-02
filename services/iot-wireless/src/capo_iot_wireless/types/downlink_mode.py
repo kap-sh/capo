@@ -10,9 +10,9 @@ DownlinkMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DownlinkMode) -> str:
+def _serialize_json(value: DownlinkMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DownlinkMode:
+def _deserialize_json(data: str) -> DownlinkMode:
     return cast(DownlinkMode, data)

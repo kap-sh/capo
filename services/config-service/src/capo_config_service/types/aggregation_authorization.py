@@ -25,7 +25,7 @@ class AggregationAuthorization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AggregationAuthorization:
+def _deserialize_aws_json_1_1(data: dict) -> AggregationAuthorization:
     out: AggregationAuthorization = {}  # type: ignore[typeddict-item]
     if data.get("AggregationAuthorizationArn") is not None:
         out["aggregation_authorization_arn"] = data["AggregationAuthorizationArn"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregationAuthorization:
     if data.get("CreationTime") is not None:
         import capo_config_service.types.date
 
-        out["creation_time"] = capo_config_service.types.date.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_config_service.types.date._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     return out

@@ -32,13 +32,13 @@ class CreatePaymentSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePaymentSessionRequest) -> dict:
+def _serialize_json(value: CreatePaymentSessionRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     if "limits" in value:
         import capo_bedrock_agentcore.types.session_limits
 
-        out["limits"] = capo_bedrock_agentcore.types.session_limits.serialize_json(
+        out["limits"] = capo_bedrock_agentcore.types.session_limits._serialize_json(
             value["limits"]
         )
     out["expiryTimeInMinutes"] = value["expiry_time_in_minutes"]

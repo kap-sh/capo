@@ -11,9 +11,9 @@ ExcludedModelsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExcludedModelsList) -> list:
+def _serialize_json(value: ExcludedModelsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ExcludedModelsList:
+def _deserialize_json(data: list) -> ExcludedModelsList:
     return [item for item in data if item is not None]

@@ -14,14 +14,14 @@ class HubAccessConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HubAccessConfig) -> dict:
+def _serialize_aws_json_1_1(value: HubAccessConfig) -> dict:
     out: dict = {}
     if "hub_content_arn" in value:
         out["HubContentArn"] = value["hub_content_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HubAccessConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HubAccessConfig:
     out: HubAccessConfig = {}  # type: ignore[typeddict-item]
     if data.get("HubContentArn") is not None:
         out["hub_content_arn"] = data["HubContentArn"]

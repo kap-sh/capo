@@ -16,13 +16,13 @@ class BatchGetConfigurationPolicyAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetConfigurationPolicyAssociationsRequest) -> dict:
+def _serialize_json(value: BatchGetConfigurationPolicyAssociationsRequest) -> dict:
     out: dict = {}
     if "configuration_policy_association_identifiers" in value:
         import capo_securityhub.types.configuration_policy_associations_list
 
         out["ConfigurationPolicyAssociationIdentifiers"] = (
-            capo_securityhub.types.configuration_policy_associations_list.serialize_json(
+            capo_securityhub.types.configuration_policy_associations_list._serialize_json(
                 value["configuration_policy_association_identifiers"]
             )
         )

@@ -51,15 +51,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchRealtimeLogConfig":
-            raise capo_cloudfront.errors.no_such_realtime_log_config.NoSuchRealtimeLogConfig.from_xml(
+            raise capo_cloudfront.errors.no_such_realtime_log_config.NoSuchRealtimeLogConfig._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -69,7 +69,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_realtime_log_config_result.GetRealtimeLogConfigResult:
-    out: capo_cloudfront.types.get_realtime_log_config_result.GetRealtimeLogConfigResult = capo_cloudfront.types.get_realtime_log_config_result.deserialize_xml(
+    out: capo_cloudfront.types.get_realtime_log_config_result.GetRealtimeLogConfigResult = capo_cloudfront.types.get_realtime_log_config_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -78,7 +78,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudfront.types.get_realtime_log_config_result.GetRealtimeLogConfigResult:
-    out: capo_cloudfront.types.get_realtime_log_config_result.GetRealtimeLogConfigResult = capo_cloudfront.types.get_realtime_log_config_result.deserialize_xml(
+    out: capo_cloudfront.types.get_realtime_log_config_result.GetRealtimeLogConfigResult = capo_cloudfront.types.get_realtime_log_config_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out

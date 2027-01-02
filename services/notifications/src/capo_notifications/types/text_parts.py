@@ -13,12 +13,12 @@ TextParts: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextParts:
+def _deserialize_json(data: dict) -> TextParts:
     out: TextParts = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_notifications.types.text_part_value
 
-        out[key] = capo_notifications.types.text_part_value.deserialize_json(value)
+        out[key] = capo_notifications.types.text_part_value._deserialize_json(value)
     return out

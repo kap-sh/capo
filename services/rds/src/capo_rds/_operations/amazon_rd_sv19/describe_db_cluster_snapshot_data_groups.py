@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterSnapshotDataGroupNotFoundFault":
-            raise capo_rds.errors.db_cluster_snapshot_data_group_not_found_fault.DBClusterSnapshotDataGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_snapshot_data_group_not_found_fault.DBClusterSnapshotDataGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterSnapshotNotFoundFault":
-            raise capo_rds.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_snapshot_not_found_fault.DBClusterSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse:
     root = fromstring(response.read())
     result = root.find("DescribeDBClusterSnapshotDataGroupsResult")
-    out: capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse = capo_rds.types.describe_db_cluster_snapshot_data_groups_response.deserialize_query(
+    out: capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse = capo_rds.types.describe_db_cluster_snapshot_data_groups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse:
     root = fromstring(await response.aread())
     result = root.find("DescribeDBClusterSnapshotDataGroupsResult")
-    out: capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse = capo_rds.types.describe_db_cluster_snapshot_data_groups_response.deserialize_query(
+    out: capo_rds.types.describe_db_cluster_snapshot_data_groups_response.DescribeDBClusterSnapshotDataGroupsResponse = capo_rds.types.describe_db_cluster_snapshot_data_groups_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeDBClusterSnapshotDataGroups"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.describe_db_cluster_snapshot_data_groups_message.serialize_query(
+    capo_rds.types.describe_db_cluster_snapshot_data_groups_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

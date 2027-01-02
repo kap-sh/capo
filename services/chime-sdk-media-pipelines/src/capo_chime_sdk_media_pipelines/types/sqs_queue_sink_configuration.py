@@ -14,21 +14,21 @@ class SqsQueueSinkConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SqsQueueSinkConfiguration) -> dict:
+def _serialize_json(value: SqsQueueSinkConfiguration) -> dict:
     out: dict = {}
     if "insights_target" in value:
         out["InsightsTarget"] = value["insights_target"]
     return out
 
 
-def deserialize_json(data: dict) -> SqsQueueSinkConfiguration:
+def _deserialize_json(data: dict) -> SqsQueueSinkConfiguration:
     out: SqsQueueSinkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("InsightsTarget") is not None:
         out["insights_target"] = data["InsightsTarget"]
     return out
 
 
-def redact_sensitive(value: SqsQueueSinkConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SqsQueueSinkConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "insights_target" in value:
         out["insights_target"] = "*** Sensitive Data Redacted ***"

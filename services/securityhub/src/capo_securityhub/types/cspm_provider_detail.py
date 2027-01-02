@@ -26,17 +26,19 @@ CspmProviderDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CspmProviderDetail:
+def _deserialize_json(data: dict) -> CspmProviderDetail:
     if data.get("Azure") is not None:
         import capo_securityhub.types.azure_detail
 
         return {
-            "Azure": capo_securityhub.types.azure_detail.deserialize_json(data["Azure"])
+            "Azure": capo_securityhub.types.azure_detail._deserialize_json(
+                data["Azure"]
+            )
         }
     elif data.get("GCP") is not None:
         import capo_securityhub.types.gcp_detail
 
-        return {"GCP": capo_securityhub.types.gcp_detail.deserialize_json(data["GCP"])}
+        return {"GCP": capo_securityhub.types.gcp_detail._deserialize_json(data["GCP"])}
     else:
         name = next(
             (k for k, v in data.items() if v is not None and k != "__type"), None

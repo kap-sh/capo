@@ -8,6 +8,6 @@ class PutVerificationStateOnViolationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutVerificationStateOnViolationResponse:
+def _deserialize_json(data: dict) -> PutVerificationStateOnViolationResponse:
     out: PutVerificationStateOnViolationResponse = {}  # type: ignore[typeddict-item]
     return out

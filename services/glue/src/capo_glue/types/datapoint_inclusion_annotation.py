@@ -21,7 +21,7 @@ class DatapointInclusionAnnotation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatapointInclusionAnnotation) -> dict:
+def _serialize_aws_json_1_1(value: DatapointInclusionAnnotation) -> dict:
     out: dict = {}
     if "profile_id" in value:
         out["ProfileId"] = value["profile_id"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DatapointInclusionAnnotation) -> dict:
         import capo_glue.types.inclusion_annotation_value
 
         out["InclusionAnnotation"] = (
-            capo_glue.types.inclusion_annotation_value.serialize_aws_json_1_1(
+            capo_glue.types.inclusion_annotation_value._serialize_aws_json_1_1(
                 value["inclusion_annotation"]
             )
         )

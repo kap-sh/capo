@@ -14,7 +14,7 @@ class CloudWatchEventsExecutionDataDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CloudWatchEventsExecutionDataDetails:
+def _deserialize_aws_json_1_0(data: dict) -> CloudWatchEventsExecutionDataDetails:
     out: CloudWatchEventsExecutionDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("included") is not None:
         out["included"] = data["included"]

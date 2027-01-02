@@ -11,20 +11,20 @@ ServerCertificateConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServerCertificateConfigurations) -> list:
+def _serialize_aws_json_1_0(value: ServerCertificateConfigurations) -> list:
     import capo_network_firewall.types.server_certificate_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.server_certificate_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificate_configuration._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> ServerCertificateConfigurations:
+def _deserialize_aws_json_1_0(data: list) -> ServerCertificateConfigurations:
     import capo_network_firewall.types.server_certificate_configuration
 
     out: ServerCertificateConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> ServerCertificateConfigurations:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.server_certificate_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.server_certificate_configuration._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_0(data: list) -> ServerCertificateConfigurations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServerCertificateConfigurations) -> list:
+def _serialize_cbor(value: ServerCertificateConfigurations) -> list:
     import capo_network_firewall.types.server_certificate_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.server_certificate_configuration.serialize_cbor(
+            capo_network_firewall.types.server_certificate_configuration._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> ServerCertificateConfigurations:
+def _deserialize_cbor(data: list) -> ServerCertificateConfigurations:
     import capo_network_firewall.types.server_certificate_configuration
 
     out: ServerCertificateConfigurations = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> ServerCertificateConfigurations:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.server_certificate_configuration.deserialize_cbor(
+            capo_network_firewall.types.server_certificate_configuration._deserialize_cbor(
                 item
             )
         )

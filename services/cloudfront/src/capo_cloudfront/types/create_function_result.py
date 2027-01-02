@@ -23,14 +23,14 @@ class CreateFunctionResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateFunctionResult:
+def _deserialize_xml(el: Element) -> CreateFunctionResult:
     out: CreateFunctionResult = {}  # type: ignore[typeddict-item]
     child_function_summary = el.find("FunctionSummary")
     if child_function_summary is not None:
         import capo_cloudfront.types.function_summary
 
         out["function_summary"] = (
-            capo_cloudfront.types.function_summary.deserialize_xml(
+            capo_cloudfront.types.function_summary._deserialize_xml(
                 child_function_summary
             )
         )

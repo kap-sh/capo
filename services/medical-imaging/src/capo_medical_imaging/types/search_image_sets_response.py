@@ -20,13 +20,13 @@ class SearchImageSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchImageSetsResponse:
+def _deserialize_json(data: dict) -> SearchImageSetsResponse:
     out: SearchImageSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("imageSetsMetadataSummaries") is not None:
         import capo_medical_imaging.types.image_sets_metadata_summaries
 
         out["image_sets_metadata_summaries"] = (
-            capo_medical_imaging.types.image_sets_metadata_summaries.deserialize_json(
+            capo_medical_imaging.types.image_sets_metadata_summaries._deserialize_json(
                 data["imageSetsMetadataSummaries"]
             )
         )
@@ -35,19 +35,19 @@ def deserialize_json(data: dict) -> SearchImageSetsResponse:
     if data.get("sort") is not None:
         import capo_medical_imaging.types.sort
 
-        out["sort"] = capo_medical_imaging.types.sort.deserialize_json(data["sort"])
+        out["sort"] = capo_medical_imaging.types.sort._deserialize_json(data["sort"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out
 
 
-def redact_sensitive(value: SearchImageSetsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchImageSetsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image_sets_metadata_summaries" in value:
         import capo_medical_imaging.types.image_sets_metadata_summaries
 
         out["image_sets_metadata_summaries"] = (
-            capo_medical_imaging.types.image_sets_metadata_summaries.redact_sensitive(
+            capo_medical_imaging.types.image_sets_metadata_summaries._redact_sensitive(
                 value["image_sets_metadata_summaries"]
             )
         )

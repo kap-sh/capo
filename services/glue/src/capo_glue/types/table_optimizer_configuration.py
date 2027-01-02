@@ -37,7 +37,7 @@ class TableOptimizerConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableOptimizerConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TableOptimizerConfiguration) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: TableOptimizerConfiguration) -> dict:
         import capo_glue.types.table_optimizer_vpc_configuration
 
         out["vpcConfiguration"] = (
-            capo_glue.types.table_optimizer_vpc_configuration.serialize_aws_json_1_1(
+            capo_glue.types.table_optimizer_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: TableOptimizerConfiguration) -> dict:
         import capo_glue.types.compaction_configuration
 
         out["compactionConfiguration"] = (
-            capo_glue.types.compaction_configuration.serialize_aws_json_1_1(
+            capo_glue.types.compaction_configuration._serialize_aws_json_1_1(
                 value["compaction_configuration"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: TableOptimizerConfiguration) -> dict:
         import capo_glue.types.retention_configuration
 
         out["retentionConfiguration"] = (
-            capo_glue.types.retention_configuration.serialize_aws_json_1_1(
+            capo_glue.types.retention_configuration._serialize_aws_json_1_1(
                 value["retention_configuration"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_aws_json_1_1(value: TableOptimizerConfiguration) -> dict:
         import capo_glue.types.orphan_file_deletion_configuration
 
         out["orphanFileDeletionConfiguration"] = (
-            capo_glue.types.orphan_file_deletion_configuration.serialize_aws_json_1_1(
+            capo_glue.types.orphan_file_deletion_configuration._serialize_aws_json_1_1(
                 value["orphan_file_deletion_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TableOptimizerConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TableOptimizerConfiguration:
     out: TableOptimizerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerConfiguration:
         import capo_glue.types.table_optimizer_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_glue.types.table_optimizer_vpc_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.table_optimizer_vpc_configuration._deserialize_aws_json_1_1(
                 data["vpcConfiguration"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerConfiguration:
         import capo_glue.types.compaction_configuration
 
         out["compaction_configuration"] = (
-            capo_glue.types.compaction_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.compaction_configuration._deserialize_aws_json_1_1(
                 data["compactionConfiguration"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerConfiguration:
         import capo_glue.types.retention_configuration
 
         out["retention_configuration"] = (
-            capo_glue.types.retention_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.retention_configuration._deserialize_aws_json_1_1(
                 data["retentionConfiguration"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> TableOptimizerConfiguration:
         import capo_glue.types.orphan_file_deletion_configuration
 
         out["orphan_file_deletion_configuration"] = (
-            capo_glue.types.orphan_file_deletion_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.orphan_file_deletion_configuration._deserialize_aws_json_1_1(
                 data["orphanFileDeletionConfiguration"]
             )
         )

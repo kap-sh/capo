@@ -47,16 +47,16 @@ class Condition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     out: dict = {}
     if "eq" in value:
         import capo_guardduty.types.eq
 
-        out["eq"] = capo_guardduty.types.eq.serialize_json(value["eq"])
+        out["eq"] = capo_guardduty.types.eq._serialize_json(value["eq"])
     if "neq" in value:
         import capo_guardduty.types.neq
 
-        out["neq"] = capo_guardduty.types.neq.serialize_json(value["neq"])
+        out["neq"] = capo_guardduty.types.neq._serialize_json(value["neq"])
     if "gt" in value:
         out["gt"] = value["gt"]
     if "gte" in value:
@@ -68,11 +68,11 @@ def serialize_json(value: Condition) -> dict:
     if "equals" in value:
         import capo_guardduty.types.equals
 
-        out["equals"] = capo_guardduty.types.equals.serialize_json(value["equals"])
+        out["equals"] = capo_guardduty.types.equals._serialize_json(value["equals"])
     if "not_equals" in value:
         import capo_guardduty.types.not_equals
 
-        out["notEquals"] = capo_guardduty.types.not_equals.serialize_json(
+        out["notEquals"] = capo_guardduty.types.not_equals._serialize_json(
             value["not_equals"]
         )
     if "greater_than" in value:
@@ -86,26 +86,26 @@ def serialize_json(value: Condition) -> dict:
     if "matches" in value:
         import capo_guardduty.types.matches
 
-        out["matches"] = capo_guardduty.types.matches.serialize_json(value["matches"])
+        out["matches"] = capo_guardduty.types.matches._serialize_json(value["matches"])
     if "not_matches" in value:
         import capo_guardduty.types.not_matches
 
-        out["notMatches"] = capo_guardduty.types.not_matches.serialize_json(
+        out["notMatches"] = capo_guardduty.types.not_matches._serialize_json(
             value["not_matches"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Condition:
+def _deserialize_json(data: dict) -> Condition:
     out: Condition = {}  # type: ignore[typeddict-item]
     if data.get("eq") is not None:
         import capo_guardduty.types.eq
 
-        out["eq"] = capo_guardduty.types.eq.deserialize_json(data["eq"])
+        out["eq"] = capo_guardduty.types.eq._deserialize_json(data["eq"])
     if data.get("neq") is not None:
         import capo_guardduty.types.neq
 
-        out["neq"] = capo_guardduty.types.neq.deserialize_json(data["neq"])
+        out["neq"] = capo_guardduty.types.neq._deserialize_json(data["neq"])
     if data.get("gt") is not None:
         out["gt"] = data["gt"]
     if data.get("gte") is not None:
@@ -117,11 +117,11 @@ def deserialize_json(data: dict) -> Condition:
     if data.get("equals") is not None:
         import capo_guardduty.types.equals
 
-        out["equals"] = capo_guardduty.types.equals.deserialize_json(data["equals"])
+        out["equals"] = capo_guardduty.types.equals._deserialize_json(data["equals"])
     if data.get("notEquals") is not None:
         import capo_guardduty.types.not_equals
 
-        out["not_equals"] = capo_guardduty.types.not_equals.deserialize_json(
+        out["not_equals"] = capo_guardduty.types.not_equals._deserialize_json(
             data["notEquals"]
         )
     if data.get("greaterThan") is not None:
@@ -135,11 +135,11 @@ def deserialize_json(data: dict) -> Condition:
     if data.get("matches") is not None:
         import capo_guardduty.types.matches
 
-        out["matches"] = capo_guardduty.types.matches.deserialize_json(data["matches"])
+        out["matches"] = capo_guardduty.types.matches._deserialize_json(data["matches"])
     if data.get("notMatches") is not None:
         import capo_guardduty.types.not_matches
 
-        out["not_matches"] = capo_guardduty.types.not_matches.deserialize_json(
+        out["not_matches"] = capo_guardduty.types.not_matches._deserialize_json(
             data["notMatches"]
         )
     return out

@@ -29,7 +29,7 @@ class CreateIpamResourceDiscoveryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateIpamResourceDiscoveryRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,13 +40,13 @@ def serialize_ec2_query(
     if "operating_regions" in value:
         import capo_ec2.types.add_ipam_operating_region_set
 
-        capo_ec2.types.add_ipam_operating_region_set.serialize_ec2_query(
+        capo_ec2.types.add_ipam_operating_region_set._serialize_ec2_query(
             value["operating_regions"], pairs, f"{key_prefix}OperatingRegion"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "client_token" in value:

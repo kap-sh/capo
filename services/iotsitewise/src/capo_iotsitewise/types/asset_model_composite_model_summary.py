@@ -30,7 +30,7 @@ class AssetModelCompositeModelSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetModelCompositeModelSummary:
+def _deserialize_json(data: dict) -> AssetModelCompositeModelSummary:
     out: AssetModelCompositeModelSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AssetModelCompositeModelSummary:
         import capo_iotsitewise.types.asset_model_composite_model_path
 
         out["path"] = (
-            capo_iotsitewise.types.asset_model_composite_model_path.deserialize_json(
+            capo_iotsitewise.types.asset_model_composite_model_path._deserialize_json(
                 data["path"]
             )
         )

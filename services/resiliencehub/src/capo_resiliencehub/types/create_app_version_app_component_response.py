@@ -20,7 +20,7 @@ class CreateAppVersionAppComponentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAppVersionAppComponentResponse:
+def _deserialize_json(data: dict) -> CreateAppVersionAppComponentResponse:
     out: CreateAppVersionAppComponentResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> CreateAppVersionAppComponentResponse:
     if data.get("appComponent") is not None:
         import capo_resiliencehub.types.app_component
 
-        out["app_component"] = capo_resiliencehub.types.app_component.deserialize_json(
+        out["app_component"] = capo_resiliencehub.types.app_component._deserialize_json(
             data["appComponent"]
         )
     return out

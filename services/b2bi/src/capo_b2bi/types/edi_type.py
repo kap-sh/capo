@@ -19,7 +19,7 @@ EdiType: TypeAlias = EdiTypeX12DetailsMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EdiType) -> dict:
+def _serialize_aws_json_1_0(value: EdiType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EdiType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: EdiType) -> dict:
         import capo_b2bi.types.x12_details
 
         return {
-            "x12Details": capo_b2bi.types.x12_details.serialize_aws_json_1_0(
+            "x12Details": capo_b2bi.types.x12_details._serialize_aws_json_1_0(
                 value["x12Details"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: EdiType) -> dict:
         raise SerializationError("EdiType: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> EdiType:
+def _deserialize_aws_json_1_0(data: dict) -> EdiType:
     if data.get("x12Details") is not None:
         import capo_b2bi.types.x12_details
 
         return {
-            "x12Details": capo_b2bi.types.x12_details.deserialize_aws_json_1_0(
+            "x12Details": capo_b2bi.types.x12_details._deserialize_aws_json_1_0(
                 data["x12Details"]
             )
         }

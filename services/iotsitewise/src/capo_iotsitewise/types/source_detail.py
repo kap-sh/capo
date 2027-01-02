@@ -16,23 +16,23 @@ class SourceDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceDetail) -> dict:
+def _serialize_json(value: SourceDetail) -> dict:
     out: dict = {}
     if "kendra" in value:
         import capo_iotsitewise.types.kendra_source_detail
 
-        out["kendra"] = capo_iotsitewise.types.kendra_source_detail.serialize_json(
+        out["kendra"] = capo_iotsitewise.types.kendra_source_detail._serialize_json(
             value["kendra"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceDetail:
+def _deserialize_json(data: dict) -> SourceDetail:
     out: SourceDetail = {}  # type: ignore[typeddict-item]
     if data.get("kendra") is not None:
         import capo_iotsitewise.types.kendra_source_detail
 
-        out["kendra"] = capo_iotsitewise.types.kendra_source_detail.deserialize_json(
+        out["kendra"] = capo_iotsitewise.types.kendra_source_detail._deserialize_json(
             data["kendra"]
         )
     return out

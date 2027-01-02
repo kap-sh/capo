@@ -24,13 +24,13 @@ class ResourceEvaluationFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceEvaluationFilters) -> dict:
+def _serialize_aws_json_1_1(value: ResourceEvaluationFilters) -> dict:
     out: dict = {}
     if "evaluation_mode" in value:
         import capo_config_service.types.evaluation_mode
 
         out["EvaluationMode"] = (
-            capo_config_service.types.evaluation_mode.serialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode._serialize_aws_json_1_1(
                 value["evaluation_mode"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ResourceEvaluationFilters) -> dict:
         import capo_config_service.types.time_window
 
         out["TimeWindow"] = (
-            capo_config_service.types.time_window.serialize_aws_json_1_1(
+            capo_config_service.types.time_window._serialize_aws_json_1_1(
                 value["time_window"]
             )
         )

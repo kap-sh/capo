@@ -52,13 +52,15 @@ class VideoDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoDescription) -> dict:
+def _serialize_json(value: VideoDescription) -> dict:
     out: dict = {}
     if "codec_settings" in value:
         import capo_medialive.types.video_codec_settings
 
-        out["codecSettings"] = capo_medialive.types.video_codec_settings.serialize_json(
-            value["codec_settings"]
+        out["codecSettings"] = (
+            capo_medialive.types.video_codec_settings._serialize_json(
+                value["codec_settings"]
+            )
         )
     if "height" in value:
         out["height"] = value["height"]
@@ -68,7 +70,7 @@ def serialize_json(value: VideoDescription) -> dict:
         import capo_medialive.types.video_description_respond_to_afd
 
         out["respondToAfd"] = (
-            capo_medialive.types.video_description_respond_to_afd.serialize_json(
+            capo_medialive.types.video_description_respond_to_afd._serialize_json(
                 value["respond_to_afd"]
             )
         )
@@ -76,7 +78,7 @@ def serialize_json(value: VideoDescription) -> dict:
         import capo_medialive.types.video_description_scaling_behavior
 
         out["scalingBehavior"] = (
-            capo_medialive.types.video_description_scaling_behavior.serialize_json(
+            capo_medialive.types.video_description_scaling_behavior._serialize_json(
                 value["scaling_behavior"]
             )
         )
@@ -88,7 +90,7 @@ def serialize_json(value: VideoDescription) -> dict:
         import capo_medialive.types.video_position_rectangle
 
         out["cropRectangle"] = (
-            capo_medialive.types.video_position_rectangle.serialize_json(
+            capo_medialive.types.video_position_rectangle._serialize_json(
                 value["crop_rectangle"]
             )
         )
@@ -96,7 +98,7 @@ def serialize_json(value: VideoDescription) -> dict:
         import capo_medialive.types.video_position_rectangle
 
         out["outputPositionRectangle"] = (
-            capo_medialive.types.video_position_rectangle.serialize_json(
+            capo_medialive.types.video_position_rectangle._serialize_json(
                 value["output_position_rectangle"]
             )
         )
@@ -105,13 +107,13 @@ def serialize_json(value: VideoDescription) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VideoDescription:
+def _deserialize_json(data: dict) -> VideoDescription:
     out: VideoDescription = {}  # type: ignore[typeddict-item]
     if data.get("codecSettings") is not None:
         import capo_medialive.types.video_codec_settings
 
         out["codec_settings"] = (
-            capo_medialive.types.video_codec_settings.deserialize_json(
+            capo_medialive.types.video_codec_settings._deserialize_json(
                 data["codecSettings"]
             )
         )
@@ -123,7 +125,7 @@ def deserialize_json(data: dict) -> VideoDescription:
         import capo_medialive.types.video_description_respond_to_afd
 
         out["respond_to_afd"] = (
-            capo_medialive.types.video_description_respond_to_afd.deserialize_json(
+            capo_medialive.types.video_description_respond_to_afd._deserialize_json(
                 data["respondToAfd"]
             )
         )
@@ -131,7 +133,7 @@ def deserialize_json(data: dict) -> VideoDescription:
         import capo_medialive.types.video_description_scaling_behavior
 
         out["scaling_behavior"] = (
-            capo_medialive.types.video_description_scaling_behavior.deserialize_json(
+            capo_medialive.types.video_description_scaling_behavior._deserialize_json(
                 data["scalingBehavior"]
             )
         )
@@ -143,7 +145,7 @@ def deserialize_json(data: dict) -> VideoDescription:
         import capo_medialive.types.video_position_rectangle
 
         out["crop_rectangle"] = (
-            capo_medialive.types.video_position_rectangle.deserialize_json(
+            capo_medialive.types.video_position_rectangle._deserialize_json(
                 data["cropRectangle"]
             )
         )
@@ -151,7 +153,7 @@ def deserialize_json(data: dict) -> VideoDescription:
         import capo_medialive.types.video_position_rectangle
 
         out["output_position_rectangle"] = (
-            capo_medialive.types.video_position_rectangle.deserialize_json(
+            capo_medialive.types.video_position_rectangle._deserialize_json(
                 data["outputPositionRectangle"]
             )
         )

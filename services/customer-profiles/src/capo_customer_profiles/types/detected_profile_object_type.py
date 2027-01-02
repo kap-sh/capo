@@ -22,7 +22,7 @@ class DetectedProfileObjectType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetectedProfileObjectType:
+def _deserialize_json(data: dict) -> DetectedProfileObjectType:
     out: DetectedProfileObjectType = {}  # type: ignore[typeddict-item]
     if data.get("SourceLastUpdatedTimestampFormat") is not None:
         out["source_last_updated_timestamp_format"] = data[
@@ -31,19 +31,19 @@ def deserialize_json(data: dict) -> DetectedProfileObjectType:
     if data.get("Fields") is not None:
         import capo_customer_profiles.types.field_map
 
-        out["fields"] = capo_customer_profiles.types.field_map.deserialize_json(
+        out["fields"] = capo_customer_profiles.types.field_map._deserialize_json(
             data["Fields"]
         )
     if data.get("Keys") is not None:
         import capo_customer_profiles.types.key_map
 
-        out["keys"] = capo_customer_profiles.types.key_map.deserialize_json(
+        out["keys"] = capo_customer_profiles.types.key_map._deserialize_json(
             data["Keys"]
         )
     return out
 
 
-def redact_sensitive(value: DetectedProfileObjectType) -> dict[str, Any]:
+def _redact_sensitive(value: DetectedProfileObjectType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "fields" in value:
         out["fields"] = "*** Sensitive Data Redacted ***"

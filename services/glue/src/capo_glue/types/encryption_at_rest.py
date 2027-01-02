@@ -24,12 +24,12 @@ class EncryptionAtRest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionAtRest) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionAtRest) -> dict:
     out: dict = {}
     import capo_glue.types.catalog_encryption_mode
 
     out["CatalogEncryptionMode"] = (
-        capo_glue.types.catalog_encryption_mode.serialize_aws_json_1_1(
+        capo_glue.types.catalog_encryption_mode._serialize_aws_json_1_1(
             value["catalog_encryption_mode"]
         )
     )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: EncryptionAtRest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionAtRest:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionAtRest:
     out: EncryptionAtRest = {}  # type: ignore[typeddict-item]
     if data.get("CatalogEncryptionMode") is not None:
         import capo_glue.types.catalog_encryption_mode
 
         out["catalog_encryption_mode"] = (
-            capo_glue.types.catalog_encryption_mode.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_encryption_mode._deserialize_aws_json_1_1(
                 data["CatalogEncryptionMode"]
             )
         )

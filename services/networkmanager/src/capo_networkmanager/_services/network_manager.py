@@ -502,7 +502,7 @@ class NetworkManagerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[NetworkManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -576,7 +576,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptAttachment")
         )
         input_: capo_networkmanager.types.accept_attachment_request.AcceptAttachmentRequest = {
@@ -633,7 +633,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateConnectPeer")
         )
         input_: capo_networkmanager.types.associate_connect_peer_request.AssociateConnectPeerRequest = {
@@ -691,7 +691,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateContextStore")
         )
         input_: capo_networkmanager.types.associate_context_store_request.AssociateContextStoreRequest = {
@@ -750,7 +750,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCustomerGateway")
         )
         input_: capo_networkmanager.types.associate_customer_gateway_request.AssociateCustomerGatewayRequest = {
@@ -809,7 +809,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateLink")
         )
         input_: capo_networkmanager.types.associate_link_request.AssociateLinkRequest = {
@@ -869,7 +869,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateNetworkScopePrincipal")
         )
         input_: capo_networkmanager.types.associate_network_scope_principal_request.AssociateNetworkScopePrincipalRequest = {
@@ -927,7 +927,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTransitGatewayConnectPeer")
         )
         input_: capo_networkmanager.types.associate_transit_gateway_connect_peer_request.AssociateTransitGatewayConnectPeerRequest = {
@@ -1005,7 +1005,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnectAttachment")
         )
         input_: capo_networkmanager.types.create_connect_attachment_request.CreateConnectAttachmentRequest = {
@@ -1085,7 +1085,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnection")
         )
         input_: capo_networkmanager.types.create_connection_request.CreateConnectionRequest = {
@@ -1167,7 +1167,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnectPeer")
         )
         input_: capo_networkmanager.types.create_connect_peer_request.CreateConnectPeerRequest = {
@@ -1242,7 +1242,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateContextStore")
         )
         input_: capo_networkmanager.types.create_context_store_request.CreateContextStoreRequest = {
@@ -1314,7 +1314,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCoreNetwork")
         )
         input_: capo_networkmanager.types.create_core_network_request.CreateCoreNetworkRequest = {
@@ -1382,7 +1382,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCoreNetworkPrefixListAssociation")
         )
         input_: capo_networkmanager.types.create_core_network_prefix_list_association_request.CreateCoreNetworkPrefixListAssociationRequest = {
@@ -1473,7 +1473,7 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.create_device_request
 
-            return capo_networkmanager.types.create_device_request.redact_sensitive(
+            return capo_networkmanager.types.create_device_request._redact_sensitive(
                 input_
             )
 
@@ -1482,11 +1482,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.create_device_response
 
-            return capo_networkmanager.types.create_device_response.redact_sensitive(
+            return capo_networkmanager.types.create_device_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDevice", redact_input=_redact_input, redact_output=_redact_output
@@ -1583,7 +1583,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDirectConnectGatewayAttachment")
         )
         input_: capo_networkmanager.types.create_direct_connect_gateway_attachment_request.CreateDirectConnectGatewayAttachmentRequest = {
@@ -1652,7 +1652,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGlobalNetwork")
         )
         input_: capo_networkmanager.types.create_global_network_request.CreateGlobalNetworkRequest = {}
@@ -1723,7 +1723,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLink")
         )
         input_: capo_networkmanager.types.create_link_request.CreateLinkRequest = {
@@ -1798,7 +1798,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkScope")
         )
         input_: capo_networkmanager.types.create_network_scope_request.CreateNetworkScopeRequest = {
@@ -1869,7 +1869,7 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.create_site_request
 
-            return capo_networkmanager.types.create_site_request.redact_sensitive(
+            return capo_networkmanager.types.create_site_request._redact_sensitive(
                 input_
             )
 
@@ -1878,11 +1878,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.create_site_response
 
-            return capo_networkmanager.types.create_site_response.redact_sensitive(
+            return capo_networkmanager.types.create_site_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSite", redact_input=_redact_input, redact_output=_redact_output
@@ -1965,7 +1965,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSiteToSiteVpnAttachment")
         )
         input_: capo_networkmanager.types.create_site_to_site_vpn_attachment_request.CreateSiteToSiteVpnAttachmentRequest = {
@@ -2056,7 +2056,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSseConnect")
         )
         input_: capo_networkmanager.types.create_sse_connect_request.CreateSseConnectRequest = {
@@ -2132,7 +2132,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSseConnectAttachment")
         )
         input_: capo_networkmanager.types.create_sse_connect_attachment_request.CreateSseConnectAttachmentRequest = {
@@ -2206,7 +2206,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSseConnectTransitGatewayAttachment"),
         )
@@ -2273,7 +2273,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayPeering")
         )
         input_: capo_networkmanager.types.create_transit_gateway_peering_request.CreateTransitGatewayPeeringRequest = {
@@ -2341,7 +2341,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTransitGatewayRouteTableAttachment"),
         )
@@ -2424,7 +2424,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcAttachment")
         )
         input_: capo_networkmanager.types.create_vpc_attachment_request.CreateVpcAttachmentRequest = {
@@ -2491,7 +2491,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAttachment")
         )
         input_: capo_networkmanager.types.delete_attachment_request.DeleteAttachmentRequest = {
@@ -2545,7 +2545,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_networkmanager.types.delete_connection_request.DeleteConnectionRequest = {
@@ -2596,7 +2596,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnectPeer")
         )
         input_: capo_networkmanager.types.delete_connect_peer_request.DeleteConnectPeerRequest = {
@@ -2646,7 +2646,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteContextStore")
         )
         input_: capo_networkmanager.types.delete_context_store_request.DeleteContextStoreRequest = {
@@ -2696,7 +2696,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCoreNetwork")
         )
         input_: capo_networkmanager.types.delete_core_network_request.DeleteCoreNetworkRequest = {
@@ -2748,7 +2748,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCoreNetworkPolicyVersion")
         )
         input_: capo_networkmanager.types.delete_core_network_policy_version_request.DeleteCoreNetworkPolicyVersionRequest = {
@@ -2802,7 +2802,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCoreNetworkPrefixListAssociation")
         )
         input_: capo_networkmanager.types.delete_core_network_prefix_list_association_request.DeleteCoreNetworkPrefixListAssociationRequest = {
@@ -2860,11 +2860,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.delete_device_response
 
-            return capo_networkmanager.types.delete_device_response.redact_sensitive(
+            return capo_networkmanager.types.delete_device_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteDevice", redact_output=_redact_output),
         )
@@ -2916,7 +2916,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGlobalNetwork")
         )
         input_: capo_networkmanager.types.delete_global_network_request.DeleteGlobalNetworkRequest = {
@@ -2968,7 +2968,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLink")
         )
         input_: capo_networkmanager.types.delete_link_request.DeleteLinkRequest = {
@@ -3024,7 +3024,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkScope")
         )
         input_: capo_networkmanager.types.delete_network_scope_request.DeleteNetworkScopeRequest = {
@@ -3074,7 +3074,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePeering")
         )
         input_: capo_networkmanager.types.delete_peering_request.DeletePeeringRequest = {
@@ -3123,7 +3123,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_networkmanager.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -3180,11 +3180,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.delete_site_response
 
-            return capo_networkmanager.types.delete_site_response.redact_sensitive(
+            return capo_networkmanager.types.delete_site_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteSite", redact_output=_redact_output),
         )
@@ -3247,7 +3247,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSseConnect")
         )
         input_: capo_networkmanager.types.delete_sse_connect_request.DeleteSseConnectRequest = {
@@ -3308,7 +3308,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteSseConnectTransitGatewayAttachment"),
         )
@@ -3363,7 +3363,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterTransitGateway")
         )
         input_: capo_networkmanager.types.deregister_transit_gateway_request.DeregisterTransitGatewayRequest = {
@@ -3421,7 +3421,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGlobalNetworks")
         )
         input_: capo_networkmanager.types.describe_global_networks_request.DescribeGlobalNetworksRequest = {}
@@ -3505,7 +3505,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateConnectPeer")
         )
         input_: capo_networkmanager.types.disassociate_connect_peer_request.DisassociateConnectPeerRequest = {
@@ -3558,7 +3558,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateContextStore")
         )
         input_: capo_networkmanager.types.disassociate_context_store_request.DisassociateContextStoreRequest = {
@@ -3611,7 +3611,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCustomerGateway")
         )
         input_: capo_networkmanager.types.disassociate_customer_gateway_request.DisassociateCustomerGatewayRequest = {
@@ -3668,7 +3668,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateLink")
         )
         input_: capo_networkmanager.types.disassociate_link_request.DisassociateLinkRequest = {
@@ -3727,7 +3727,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateNetworkScopePrincipal")
         )
         input_: capo_networkmanager.types.disassociate_network_scope_principal_request.DisassociateNetworkScopePrincipalRequest = {
@@ -3780,7 +3780,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateTransitGatewayConnectPeer")
         )
         input_: capo_networkmanager.types.disassociate_transit_gateway_connect_peer_request.DisassociateTransitGatewayConnectPeerRequest = {
@@ -3833,7 +3833,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteCoreNetworkChangeSet")
         )
         input_: capo_networkmanager.types.execute_core_network_change_set_request.ExecuteCoreNetworkChangeSetRequest = {
@@ -3883,7 +3883,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectAttachment")
         )
         input_: capo_networkmanager.types.get_connect_attachment_request.GetConnectAttachmentRequest = {
@@ -3944,7 +3944,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnections")
         )
         input_: capo_networkmanager.types.get_connections_request.GetConnectionsRequest = {
@@ -4033,7 +4033,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectPeer")
         )
         input_: capo_networkmanager.types.get_connect_peer_request.GetConnectPeerRequest = {
@@ -4093,7 +4093,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnectPeerAssociations")
         )
         input_: capo_networkmanager.types.get_connect_peer_associations_request.GetConnectPeerAssociationsRequest = {
@@ -4178,7 +4178,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContextStore")
         )
         input_: capo_networkmanager.types.get_context_store_request.GetContextStoreRequest = {
@@ -4229,7 +4229,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContextStoreAssociation")
         )
         input_: capo_networkmanager.types.get_context_store_association_request.GetContextStoreAssociationRequest = {
@@ -4279,7 +4279,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContextVersion")
         )
         input_: capo_networkmanager.types.get_context_version_request.GetContextVersionRequest = {
@@ -4328,7 +4328,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCoreNetwork")
         )
         input_: capo_networkmanager.types.get_core_network_request.GetCoreNetworkRequest = {
@@ -4385,7 +4385,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCoreNetworkChangeEvents")
         )
         input_: capo_networkmanager.types.get_core_network_change_events_request.GetCoreNetworkChangeEventsRequest = {
@@ -4475,7 +4475,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCoreNetworkChangeSet")
         )
         input_: capo_networkmanager.types.get_core_network_change_set_request.GetCoreNetworkChangeSetRequest = {
@@ -4563,7 +4563,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCoreNetworkPolicy")
         )
         input_: capo_networkmanager.types.get_core_network_policy_request.GetCoreNetworkPolicyRequest = {
@@ -4627,7 +4627,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomerGatewayAssociations")
         )
         input_: capo_networkmanager.types.get_customer_gateway_associations_request.GetCustomerGatewayAssociationsRequest = {
@@ -4729,11 +4729,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.get_devices_response
 
-            return capo_networkmanager.types.get_devices_response.redact_sensitive(
+            return capo_networkmanager.types.get_devices_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDevices", redact_output=_redact_output),
         )
@@ -4823,7 +4823,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDirectConnectGatewayAttachment")
         )
         input_: capo_networkmanager.types.get_direct_connect_gateway_attachment_request.GetDirectConnectGatewayAttachmentRequest = {
@@ -4882,7 +4882,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLinkAssociations")
         )
         input_: capo_networkmanager.types.get_link_associations_request.GetLinkAssociationsRequest = {
@@ -4987,7 +4987,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLinks")
         )
         input_: capo_networkmanager.types.get_links_request.GetLinksRequest = {
@@ -5095,7 +5095,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkResourceCounts")
         )
         input_: capo_networkmanager.types.get_network_resource_counts_request.GetNetworkResourceCountsRequest = {
@@ -5210,7 +5210,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkResourceRelationships")
         )
         input_: capo_networkmanager.types.get_network_resource_relationships_request.GetNetworkResourceRelationshipsRequest = {
@@ -5355,7 +5355,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkResources")
         )
         input_: capo_networkmanager.types.get_network_resources_request.GetNetworkResourcesRequest = {
@@ -5512,7 +5512,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkRoutes")
         )
         input_: capo_networkmanager.types.get_network_routes_request.GetNetworkRoutesRequest = {
@@ -5647,7 +5647,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkScope")
         )
         input_: capo_networkmanager.types.get_network_scope_request.GetNetworkScopeRequest = {
@@ -5726,7 +5726,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkTelemetry")
         )
         input_: capo_networkmanager.types.get_network_telemetry_request.GetNetworkTelemetryRequest = {
@@ -5840,7 +5840,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_networkmanager.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -5893,7 +5893,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouteAnalysis")
         )
         input_: capo_networkmanager.types.get_route_analysis_request.GetRouteAnalysisRequest = {
@@ -5956,9 +5956,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.get_sites_response
 
-            return capo_networkmanager.types.get_sites_response.redact_sensitive(output)
+            return capo_networkmanager.types.get_sites_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSites", redact_output=_redact_output)
         )
         input_: capo_networkmanager.types.get_sites_request.GetSitesRequest = {
@@ -6041,7 +6043,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSiteToSiteVpnAttachment")
         )
         input_: capo_networkmanager.types.get_site_to_site_vpn_attachment_request.GetSiteToSiteVpnAttachmentRequest = {
@@ -6096,7 +6098,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSseConnect")
         )
         input_: capo_networkmanager.types.get_sse_connect_request.GetSseConnectRequest = {
@@ -6151,7 +6153,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSseConnectAttachment")
         )
         input_: capo_networkmanager.types.get_sse_connect_attachment_request.GetSseConnectAttachmentRequest = {
@@ -6222,7 +6224,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSseConnectRoutes")
         )
         input_: capo_networkmanager.types.get_sse_connect_routes_request.GetSseConnectRoutesRequest = {
@@ -6322,7 +6324,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSseConnectTransitGatewayAttachment")
         )
         input_: capo_networkmanager.types.get_sse_connect_transit_gateway_attachment_request.GetSseConnectTransitGatewayAttachmentRequest = {
@@ -6382,7 +6384,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTransitGatewayConnectPeerAssociations"),
         )
@@ -6472,7 +6474,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransitGatewayPeering")
         )
         input_: capo_networkmanager.types.get_transit_gateway_peering_request.GetTransitGatewayPeeringRequest = {
@@ -6531,7 +6533,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransitGatewayRegistrations")
         )
         input_: capo_networkmanager.types.get_transit_gateway_registrations_request.GetTransitGatewayRegistrationsRequest = {
@@ -6616,7 +6618,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransitGatewayRouteTableAttachment")
         )
         input_: capo_networkmanager.types.get_transit_gateway_route_table_attachment_request.GetTransitGatewayRouteTableAttachmentRequest = {
@@ -6667,7 +6669,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpcAttachment")
         )
         input_: capo_networkmanager.types.get_vpc_attachment_request.GetVpcAttachmentRequest = {
@@ -6730,7 +6732,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachmentNatConfigurations")
         )
         input_: capo_networkmanager.types.list_attachment_nat_configurations_request.ListAttachmentNatConfigurationsRequest = {}
@@ -6831,7 +6833,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListAttachmentRoutingPolicyAssociations"),
         )
@@ -6938,7 +6940,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachments")
         )
         input_: capo_networkmanager.types.list_attachments_request.ListAttachmentsRequest = {}
@@ -7050,7 +7052,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnectPeers")
         )
         input_: capo_networkmanager.types.list_connect_peers_request.ListConnectPeersRequest = {}
@@ -7145,7 +7147,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContextChanges")
         )
         input_: capo_networkmanager.types.list_context_changes_request.ListContextChangesRequest = {
@@ -7233,7 +7235,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContexts")
         )
         input_: capo_networkmanager.types.list_contexts_request.ListContextsRequest = {
@@ -7318,7 +7320,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContextStoreAssociations")
         )
         input_: capo_networkmanager.types.list_context_store_associations_request.ListContextStoreAssociationsRequest = {
@@ -7405,7 +7407,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListContextStores")
         )
         input_: capo_networkmanager.types.list_context_stores_request.ListContextStoresRequest = {}
@@ -7549,7 +7551,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoreNetworkDryRunRoutes")
         )
         input_: capo_networkmanager.types.list_core_network_dry_run_routes_request.ListCoreNetworkDryRunRoutesRequest = {
@@ -7712,7 +7714,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoreNetworkPolicyVersions")
         )
         input_: capo_networkmanager.types.list_core_network_policy_versions_request.ListCoreNetworkPolicyVersionsRequest = {
@@ -7801,7 +7803,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoreNetworkPrefixListAssociations")
         )
         input_: capo_networkmanager.types.list_core_network_prefix_list_associations_request.ListCoreNetworkPrefixListAssociationsRequest = {
@@ -7932,7 +7934,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoreNetworkRoutingInformation")
         )
         input_: capo_networkmanager.types.list_core_network_routing_information_request.ListCoreNetworkRoutingInformationRequest = {
@@ -8076,7 +8078,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCoreNetworks")
         )
         input_: capo_networkmanager.types.list_core_networks_request.ListCoreNetworksRequest = {}
@@ -8166,7 +8168,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkScopePrincipals")
         )
         input_: capo_networkmanager.types.list_network_scope_principals_request.ListNetworkScopePrincipalsRequest = {
@@ -8259,7 +8261,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNetworkScopes")
         )
         input_: capo_networkmanager.types.list_network_scopes_request.ListNetworkScopesRequest = {}
@@ -8335,7 +8337,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationServiceAccessStatus")
         )
         input_: capo_networkmanager.types.list_organization_service_access_status_request.ListOrganizationServiceAccessStatusRequest = {}
@@ -8403,7 +8405,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPeerings")
         )
         input_: capo_networkmanager.types.list_peerings_request.ListPeeringsRequest = {}
@@ -8509,7 +8511,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSseConnects")
         )
         input_: capo_networkmanager.types.list_sse_connects_request.ListSseConnectsRequest = {}
@@ -8598,7 +8600,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListSseConnectTransitGatewayAttachments"),
         )
@@ -8693,7 +8695,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSSERegions")
         )
         input_: capo_networkmanager.types.list_sse_regions_request.ListSSERegionsRequest = {
@@ -8772,7 +8774,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_networkmanager.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -8831,7 +8833,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAttachmentRoutingPolicyLabel")
         )
         input_: capo_networkmanager.types.put_attachment_routing_policy_label_request.PutAttachmentRoutingPolicyLabelRequest = {
@@ -8899,7 +8901,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCoreNetworkPolicy")
         )
         input_: capo_networkmanager.types.put_core_network_policy_request.PutCoreNetworkPolicyRequest = {
@@ -8959,7 +8961,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_networkmanager.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -9012,7 +9014,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterTransitGateway")
         )
         input_: capo_networkmanager.types.register_transit_gateway_request.RegisterTransitGatewayRequest = {
@@ -9065,7 +9067,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectAttachment")
         )
         input_: capo_networkmanager.types.reject_attachment_request.RejectAttachmentRequest = {
@@ -9118,7 +9120,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveAttachmentRoutingPolicyLabel")
         )
         input_: capo_networkmanager.types.remove_attachment_routing_policy_label_request.RemoveAttachmentRoutingPolicyLabelRequest = {
@@ -9171,7 +9173,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreCoreNetworkPolicyVersion")
         )
         input_: capo_networkmanager.types.restore_core_network_policy_version_request.RestoreCoreNetworkPolicyVersionRequest = {
@@ -9233,7 +9235,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCoreNetworkPolicyDryRun")
         )
         input_: capo_networkmanager.types.start_core_network_policy_dry_run_request.StartCoreNetworkPolicyDryRunRequest = {
@@ -9287,7 +9289,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartOrganizationServiceAccessUpdate")
         )
         input_: capo_networkmanager.types.start_organization_service_access_update_request.StartOrganizationServiceAccessUpdateRequest = {
@@ -9347,7 +9349,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartRouteAnalysis")
         )
         input_: capo_networkmanager.types.start_route_analysis_request.StartRouteAnalysisRequest = {
@@ -9406,7 +9408,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_networkmanager.types.tag_resource_request.TagResourceRequest = {
@@ -9459,7 +9461,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_networkmanager.types.untag_resource_request.UntagResourceRequest = {
@@ -9527,7 +9529,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAttachmentNatConfiguration")
         )
         input_: capo_networkmanager.types.update_attachment_nat_configuration_request.UpdateAttachmentNatConfigurationRequest = {
@@ -9598,7 +9600,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnection")
         )
         input_: capo_networkmanager.types.update_connection_request.UpdateConnectionRequest = {
@@ -9659,7 +9661,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateContextStore")
         )
         input_: capo_networkmanager.types.update_context_store_request.UpdateContextStoreRequest = {
@@ -9715,7 +9717,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCoreNetwork")
         )
         input_: capo_networkmanager.types.update_core_network_request.UpdateCoreNetworkRequest = {
@@ -9801,7 +9803,7 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.update_device_request
 
-            return capo_networkmanager.types.update_device_request.redact_sensitive(
+            return capo_networkmanager.types.update_device_request._redact_sensitive(
                 input_
             )
 
@@ -9810,11 +9812,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.update_device_response
 
-            return capo_networkmanager.types.update_device_response.redact_sensitive(
+            return capo_networkmanager.types.update_device_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDevice", redact_input=_redact_input, redact_output=_redact_output
@@ -9888,7 +9890,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDirectConnectGatewayAttachment")
         )
         input_: capo_networkmanager.types.update_direct_connect_gateway_attachment_request.UpdateDirectConnectGatewayAttachmentRequest = {
@@ -9944,7 +9946,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGlobalNetwork")
         )
         input_: capo_networkmanager.types.update_global_network_request.UpdateGlobalNetworkRequest = {
@@ -10013,7 +10015,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLink")
         )
         input_: capo_networkmanager.types.update_link_request.UpdateLinkRequest = {
@@ -10076,7 +10078,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNetworkResourceMetadata")
         )
         input_: capo_networkmanager.types.update_network_resource_metadata_request.UpdateNetworkResourceMetadataRequest = {
@@ -10139,7 +10141,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateNetworkScope")
         )
         input_: capo_networkmanager.types.update_network_scope_request.UpdateNetworkScopeRequest = {
@@ -10206,7 +10208,7 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.update_site_request
 
-            return capo_networkmanager.types.update_site_request.redact_sensitive(
+            return capo_networkmanager.types.update_site_request._redact_sensitive(
                 input_
             )
 
@@ -10215,11 +10217,11 @@ class NetworkManagerClient:
         ) -> dict[str, Any]:
             import capo_networkmanager.types.update_site_response
 
-            return capo_networkmanager.types.update_site_response.redact_sensitive(
+            return capo_networkmanager.types.update_site_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSite", redact_input=_redact_input, redact_output=_redact_output
@@ -10296,7 +10298,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSseConnect")
         )
         input_: capo_networkmanager.types.update_sse_connect_request.UpdateSseConnectRequest = {
@@ -10362,7 +10364,7 @@ class NetworkManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcAttachment")
         )
         input_: capo_networkmanager.types.update_vpc_attachment_request.UpdateVpcAttachmentRequest = {

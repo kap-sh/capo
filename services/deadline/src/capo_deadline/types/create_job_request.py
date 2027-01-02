@@ -72,27 +72,27 @@ class CreateJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobRequest) -> dict:
+def _serialize_json(value: CreateJobRequest) -> dict:
     out: dict = {}
     if "template" in value:
         out["template"] = value["template"]
     if "template_type" in value:
         import capo_deadline.types.job_template_type
 
-        out["templateType"] = capo_deadline.types.job_template_type.serialize_json(
+        out["templateType"] = capo_deadline.types.job_template_type._serialize_json(
             value["template_type"]
         )
     out["priority"] = value["priority"]
     if "parameters" in value:
         import capo_deadline.types.job_parameters
 
-        out["parameters"] = capo_deadline.types.job_parameters.serialize_json(
+        out["parameters"] = capo_deadline.types.job_parameters._serialize_json(
             value["parameters"]
         )
     if "attachments" in value:
         import capo_deadline.types.attachments
 
-        out["attachments"] = capo_deadline.types.attachments.serialize_json(
+        out["attachments"] = capo_deadline.types.attachments._serialize_json(
             value["attachments"]
         )
     if "storage_profile_id" in value:
@@ -101,7 +101,7 @@ def serialize_json(value: CreateJobRequest) -> dict:
         import capo_deadline.types.create_job_target_task_run_status
 
         out["targetTaskRunStatus"] = (
-            capo_deadline.types.create_job_target_task_run_status.serialize_json(
+            capo_deadline.types.create_job_target_task_run_status._serialize_json(
                 value["target_task_run_status"]
             )
         )
@@ -120,11 +120,11 @@ def serialize_json(value: CreateJobRequest) -> dict:
     if "tags" in value:
         import capo_deadline.types.tags
 
-        out["tags"] = capo_deadline.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_deadline.types.tags._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template" in value:
         out["template"] = "*** Sensitive Data Redacted ***"
@@ -133,7 +133,7 @@ def redact_sensitive(value: CreateJobRequest) -> dict[str, Any]:
     if "attachments" in value:
         import capo_deadline.types.attachments
 
-        out["attachments"] = capo_deadline.types.attachments.redact_sensitive(
+        out["attachments"] = capo_deadline.types.attachments._redact_sensitive(
             value["attachments"]
         )
     if "description_override" in value:

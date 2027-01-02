@@ -9,12 +9,12 @@ Rows: TypeAlias = list["capo_iotsitewise.types.row.Row"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Rows:
+def _deserialize_json(data: list) -> Rows:
     import capo_iotsitewise.types.row
 
     out: Rows = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iotsitewise.types.row.deserialize_json(item))
+        out.append(capo_iotsitewise.types.row._deserialize_json(item))
     return out

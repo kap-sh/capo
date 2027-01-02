@@ -21,7 +21,7 @@ class Session(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Session) -> dict:
+def _serialize_json(value: Session) -> dict:
     out: dict = {}
     if "duration" in value:
         out["Duration"] = value["duration"]

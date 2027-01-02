@@ -23,6 +23,6 @@ class GetMetricRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMetricRequest) -> dict:
+def _serialize_json(value: GetMetricRequest) -> dict:
     out: dict = {}
     return out

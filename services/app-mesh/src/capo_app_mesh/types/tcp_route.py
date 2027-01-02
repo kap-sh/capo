@@ -22,32 +22,34 @@ class TcpRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TcpRoute) -> dict:
+def _serialize_json(value: TcpRoute) -> dict:
     out: dict = {}
     import capo_app_mesh.types.tcp_route_action
 
-    out["action"] = capo_app_mesh.types.tcp_route_action.serialize_json(value["action"])
+    out["action"] = capo_app_mesh.types.tcp_route_action._serialize_json(
+        value["action"]
+    )
     if "timeout" in value:
         import capo_app_mesh.types.tcp_timeout
 
-        out["timeout"] = capo_app_mesh.types.tcp_timeout.serialize_json(
+        out["timeout"] = capo_app_mesh.types.tcp_timeout._serialize_json(
             value["timeout"]
         )
     if "match" in value:
         import capo_app_mesh.types.tcp_route_match
 
-        out["match"] = capo_app_mesh.types.tcp_route_match.serialize_json(
+        out["match"] = capo_app_mesh.types.tcp_route_match._serialize_json(
             value["match"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TcpRoute:
+def _deserialize_json(data: dict) -> TcpRoute:
     out: TcpRoute = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_app_mesh.types.tcp_route_action
 
-        out["action"] = capo_app_mesh.types.tcp_route_action.deserialize_json(
+        out["action"] = capo_app_mesh.types.tcp_route_action._deserialize_json(
             data["action"]
         )
     else:
@@ -55,13 +57,13 @@ def deserialize_json(data: dict) -> TcpRoute:
     if data.get("timeout") is not None:
         import capo_app_mesh.types.tcp_timeout
 
-        out["timeout"] = capo_app_mesh.types.tcp_timeout.deserialize_json(
+        out["timeout"] = capo_app_mesh.types.tcp_timeout._deserialize_json(
             data["timeout"]
         )
     if data.get("match") is not None:
         import capo_app_mesh.types.tcp_route_match
 
-        out["match"] = capo_app_mesh.types.tcp_route_match.deserialize_json(
+        out["match"] = capo_app_mesh.types.tcp_route_match._deserialize_json(
             data["match"]
         )
     return out

@@ -16,26 +16,26 @@ class VotingPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VotingPolicy) -> dict:
+def _serialize_json(value: VotingPolicy) -> dict:
     out: dict = {}
     if "approval_threshold_policy" in value:
         import capo_managedblockchain.types.approval_threshold_policy
 
         out["ApprovalThresholdPolicy"] = (
-            capo_managedblockchain.types.approval_threshold_policy.serialize_json(
+            capo_managedblockchain.types.approval_threshold_policy._serialize_json(
                 value["approval_threshold_policy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VotingPolicy:
+def _deserialize_json(data: dict) -> VotingPolicy:
     out: VotingPolicy = {}  # type: ignore[typeddict-item]
     if data.get("ApprovalThresholdPolicy") is not None:
         import capo_managedblockchain.types.approval_threshold_policy
 
         out["approval_threshold_policy"] = (
-            capo_managedblockchain.types.approval_threshold_policy.deserialize_json(
+            capo_managedblockchain.types.approval_threshold_policy._deserialize_json(
                 data["ApprovalThresholdPolicy"]
             )
         )

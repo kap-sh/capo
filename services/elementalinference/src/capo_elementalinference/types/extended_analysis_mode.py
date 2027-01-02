@@ -9,9 +9,9 @@ ExtendedAnalysisMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtendedAnalysisMode) -> str:
+def _serialize_json(value: ExtendedAnalysisMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExtendedAnalysisMode:
+def _deserialize_json(data: str) -> ExtendedAnalysisMode:
     return cast(ExtendedAnalysisMode, data)

@@ -80,7 +80,7 @@ class CreateCloudVmClusterInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
     out: dict = {}
     out["cloudExadataInfrastructureId"] = value["cloud_exadata_infrastructure_id"]
     if "exascale_db_storage_vault_id" in value:
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
         import capo_odb.types.vm_storage_type
 
         out["vmFileSystemStorageType"] = (
-            capo_odb.types.vm_storage_type.serialize_aws_json_1_0(
+            capo_odb.types.vm_storage_type._serialize_aws_json_1_0(
                 value["vm_file_system_storage_type"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
         import capo_odb.types.vm_storage_type
 
         out["vmBackupStorageType"] = (
-            capo_odb.types.vm_storage_type.serialize_aws_json_1_0(
+            capo_odb.types.vm_storage_type._serialize_aws_json_1_0(
                 value["vm_backup_storage_type"]
             )
         )
@@ -105,7 +105,7 @@ def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
         import capo_odb.types.file_system_configuration_details_list
 
         out["fileSystemConfigurationDetails"] = (
-            capo_odb.types.file_system_configuration_details_list.serialize_aws_json_1_0(
+            capo_odb.types.file_system_configuration_details_list._serialize_aws_json_1_0(
                 value["file_system_configuration_details"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
     out["hostname"] = value["hostname"]
     import capo_odb.types.string_list
 
-    out["sshPublicKeys"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+    out["sshPublicKeys"] = capo_odb.types.string_list._serialize_aws_json_1_0(
         value["ssh_public_keys"]
     )
     out["odbNetworkId"] = value["odb_network_id"]
@@ -125,7 +125,7 @@ def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
         import capo_odb.types.data_collection_options
 
         out["dataCollectionOptions"] = (
-            capo_odb.types.data_collection_options.serialize_aws_json_1_0(
+            capo_odb.types.data_collection_options._serialize_aws_json_1_0(
                 value["data_collection_options"]
             )
         )
@@ -144,13 +144,13 @@ def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
     if "db_servers" in value:
         import capo_odb.types.string_list
 
-        out["dbServers"] = capo_odb.types.string_list.serialize_aws_json_1_0(
+        out["dbServers"] = capo_odb.types.string_list._serialize_aws_json_1_0(
             value["db_servers"]
         )
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     if "is_local_backup_enabled" in value:
@@ -160,7 +160,7 @@ def serialize_aws_json_1_0(value: CreateCloudVmClusterInput) -> dict:
     if "license_model" in value:
         import capo_odb.types.license_model
 
-        out["licenseModel"] = capo_odb.types.license_model.serialize_aws_json_1_0(
+        out["licenseModel"] = capo_odb.types.license_model._serialize_aws_json_1_0(
             value["license_model"]
         )
     if "memory_size_in_g_bs" in value:

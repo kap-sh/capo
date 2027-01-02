@@ -21,13 +21,13 @@ class DeploymentStrategyOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentStrategyOptionsStatus:
+def _deserialize_json(data: dict) -> DeploymentStrategyOptionsStatus:
     out: DeploymentStrategyOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.deployment_strategy_options
 
         out["options"] = (
-            capo_opensearch.types.deployment_strategy_options.deserialize_json(
+            capo_opensearch.types.deployment_strategy_options._deserialize_json(
                 data["Options"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> DeploymentStrategyOptionsStatus:
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     else:

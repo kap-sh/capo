@@ -28,7 +28,7 @@ class UpdatePricingPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdatePricingPlanOutput:
+def _deserialize_json(data: dict) -> UpdatePricingPlanOutput:
     out: UpdatePricingPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> UpdatePricingPlanOutput:
     return out
 
 
-def redact_sensitive(value: UpdatePricingPlanOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePricingPlanOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

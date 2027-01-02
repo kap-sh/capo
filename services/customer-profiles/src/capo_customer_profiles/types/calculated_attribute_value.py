@@ -34,7 +34,7 @@ class CalculatedAttributeValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculatedAttributeValue:
+def _deserialize_json(data: dict) -> CalculatedAttributeValue:
     out: CalculatedAttributeValue = {}  # type: ignore[typeddict-item]
     if data.get("CalculatedAttributeName") is not None:
         out["calculated_attribute_name"] = data["CalculatedAttributeName"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> CalculatedAttributeValue:
         import capo_customer_profiles.types.timestamp
 
         out["last_object_timestamp"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastObjectTimestamp"]
             )
         )

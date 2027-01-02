@@ -12,7 +12,7 @@ ConnectionOptions: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ConnectionOptions) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: ConnectionOptions) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

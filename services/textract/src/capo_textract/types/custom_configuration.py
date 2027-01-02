@@ -19,31 +19,31 @@ class CustomConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CustomConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.blueprint_items
 
-    out["Blueprints"] = capo_textract.types.blueprint_items.serialize_aws_json_1_1(
+    out["Blueprints"] = capo_textract.types.blueprint_items._serialize_aws_json_1_1(
         value["blueprints"]
     )
     if "fallback_blueprints" in value:
         import capo_textract.types.fallback_blueprint_items
 
         out["FallbackBlueprints"] = (
-            capo_textract.types.fallback_blueprint_items.serialize_aws_json_1_1(
+            capo_textract.types.fallback_blueprint_items._serialize_aws_json_1_1(
                 value["fallback_blueprints"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CustomConfiguration:
     out: CustomConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:
         import capo_textract.types.blueprint_items
 
         out["blueprints"] = (
-            capo_textract.types.blueprint_items.deserialize_aws_json_1_1(
+            capo_textract.types.blueprint_items._deserialize_aws_json_1_1(
                 data["Blueprints"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomConfiguration:
         import capo_textract.types.fallback_blueprint_items
 
         out["fallback_blueprints"] = (
-            capo_textract.types.fallback_blueprint_items.deserialize_aws_json_1_1(
+            capo_textract.types.fallback_blueprint_items._deserialize_aws_json_1_1(
                 data["FallbackBlueprints"]
             )
         )
@@ -61,30 +61,30 @@ def deserialize_aws_json_1_1(data: dict) -> CustomConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomConfiguration) -> dict:
+def _serialize_cbor(value: CustomConfiguration) -> dict:
     out: dict = {}
     import capo_textract.types.blueprint_items
 
-    out["Blueprints"] = capo_textract.types.blueprint_items.serialize_cbor(
+    out["Blueprints"] = capo_textract.types.blueprint_items._serialize_cbor(
         value["blueprints"]
     )
     if "fallback_blueprints" in value:
         import capo_textract.types.fallback_blueprint_items
 
         out["FallbackBlueprints"] = (
-            capo_textract.types.fallback_blueprint_items.serialize_cbor(
+            capo_textract.types.fallback_blueprint_items._serialize_cbor(
                 value["fallback_blueprints"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> CustomConfiguration:
+def _deserialize_cbor(data: dict) -> CustomConfiguration:
     out: CustomConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Blueprints") is not None:
         import capo_textract.types.blueprint_items
 
-        out["blueprints"] = capo_textract.types.blueprint_items.deserialize_cbor(
+        out["blueprints"] = capo_textract.types.blueprint_items._deserialize_cbor(
             data["Blueprints"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> CustomConfiguration:
         import capo_textract.types.fallback_blueprint_items
 
         out["fallback_blueprints"] = (
-            capo_textract.types.fallback_blueprint_items.deserialize_cbor(
+            capo_textract.types.fallback_blueprint_items._deserialize_cbor(
                 data["FallbackBlueprints"]
             )
         )

@@ -31,19 +31,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_eventbridgev2.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_eventbridgev2.errors.internal_exception.InternalException.from_cbor(
+            raise capo_eventbridgev2.errors.internal_exception.InternalException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_eventbridgev2.errors.invalid_input_exception.InvalidInputException.from_cbor(
+            raise capo_eventbridgev2.errors.invalid_input_exception.InvalidInputException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_eventbridgev2.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_eventbridgev2.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_eventbridgev2.types.list_event_buses_response.ListEventBusesResponse:
     out: capo_eventbridgev2.types.list_event_buses_response.ListEventBusesResponse = (
-        capo_eventbridgev2.types.list_event_buses_response.deserialize_cbor(
+        capo_eventbridgev2.types.list_event_buses_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eventbridgev2.types.list_event_buses_response.ListEventBusesResponse:
     out: capo_eventbridgev2.types.list_event_buses_response.ListEventBusesResponse = (
-        capo_eventbridgev2.types.list_event_buses_response.deserialize_cbor(
+        capo_eventbridgev2.types.list_event_buses_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_eventbridgev2.types.list_event_buses_request.serialize_cbor(input_)
+        capo_eventbridgev2.types.list_event_buses_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

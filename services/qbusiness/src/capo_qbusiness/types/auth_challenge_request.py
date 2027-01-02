@@ -14,7 +14,7 @@ class AuthChallengeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthChallengeRequest:
+def _deserialize_json(data: dict) -> AuthChallengeRequest:
     out: AuthChallengeRequest = {}  # type: ignore[typeddict-item]
     if data.get("authorizationUrl") is not None:
         out["authorization_url"] = data["authorizationUrl"]

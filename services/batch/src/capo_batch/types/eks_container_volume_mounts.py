@@ -11,21 +11,21 @@ EksContainerVolumeMounts: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainerVolumeMounts) -> list:
+def _serialize_json(value: EksContainerVolumeMounts) -> list:
     import capo_batch.types.eks_container_volume_mount
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.eks_container_volume_mount.serialize_json(item))
+        out.append(capo_batch.types.eks_container_volume_mount._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EksContainerVolumeMounts:
+def _deserialize_json(data: list) -> EksContainerVolumeMounts:
     import capo_batch.types.eks_container_volume_mount
 
     out: EksContainerVolumeMounts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.eks_container_volume_mount.deserialize_json(item))
+        out.append(capo_batch.types.eks_container_volume_mount._deserialize_json(item))
     return out

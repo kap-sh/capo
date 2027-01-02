@@ -20,7 +20,7 @@ class SearchInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchInput) -> dict:
+def _serialize_json(value: SearchInput) -> dict:
     out: dict = {}
     out["QueryString"] = value["query_string"]
     if "max_results" in value:
@@ -32,7 +32,7 @@ def serialize_json(value: SearchInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchInput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:
         out["query_string"] = "*** Sensitive Data Redacted ***"

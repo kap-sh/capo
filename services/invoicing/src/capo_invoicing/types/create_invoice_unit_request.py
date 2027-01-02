@@ -38,7 +38,7 @@ class CreateInvoiceUnitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateInvoiceUnitRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateInvoiceUnitRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["InvoiceReceiver"] = value["invoice_receiver"]
@@ -48,14 +48,14 @@ def serialize_aws_json_1_0(value: CreateInvoiceUnitRequest) -> dict:
         out["TaxInheritanceDisabled"] = value["tax_inheritance_disabled"]
     import capo_invoicing.types.invoice_unit_rule
 
-    out["Rule"] = capo_invoicing.types.invoice_unit_rule.serialize_aws_json_1_0(
+    out["Rule"] = capo_invoicing.types.invoice_unit_rule._serialize_aws_json_1_0(
         value["rule"]
     )
     if "resource_tags" in value:
         import capo_invoicing.types.resource_tag_list
 
         out["ResourceTags"] = (
-            capo_invoicing.types.resource_tag_list.serialize_aws_json_1_0(
+            capo_invoicing.types.resource_tag_list._serialize_aws_json_1_0(
                 value["resource_tags"]
             )
         )

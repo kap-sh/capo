@@ -24,13 +24,13 @@ class CreateConstraintOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateConstraintOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateConstraintOutput:
     out: CreateConstraintOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetail") is not None:
         import capo_service_catalog.types.constraint_detail
 
         out["constraint_detail"] = (
-            capo_service_catalog.types.constraint_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.constraint_detail._deserialize_aws_json_1_1(
                 data["ConstraintDetail"]
             )
         )
@@ -39,20 +39,20 @@ def deserialize_aws_json_1_1(data: dict) -> CreateConstraintOutput:
     if data.get("Status") is not None:
         import capo_service_catalog.types.status
 
-        out["status"] = capo_service_catalog.types.status.deserialize_aws_json_1_1(
+        out["status"] = capo_service_catalog.types.status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateConstraintOutput:
+def _deserialize_cbor(data: dict) -> CreateConstraintOutput:
     out: CreateConstraintOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConstraintDetail") is not None:
         import capo_service_catalog.types.constraint_detail
 
         out["constraint_detail"] = (
-            capo_service_catalog.types.constraint_detail.deserialize_cbor(
+            capo_service_catalog.types.constraint_detail._deserialize_cbor(
                 data["ConstraintDetail"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_cbor(data: dict) -> CreateConstraintOutput:
     if data.get("Status") is not None:
         import capo_service_catalog.types.status
 
-        out["status"] = capo_service_catalog.types.status.deserialize_cbor(
+        out["status"] = capo_service_catalog.types.status._deserialize_cbor(
             data["Status"]
         )
     return out

@@ -11,16 +11,18 @@ ContextConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextConfigurationList) -> list:
+def _serialize_json(value: ContextConfigurationList) -> list:
     import capo_qconnect.types.context_configuration_entry
 
     out: list = []
     for item in value:
-        out.append(capo_qconnect.types.context_configuration_entry.serialize_json(item))
+        out.append(
+            capo_qconnect.types.context_configuration_entry._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> ContextConfigurationList:
+def _deserialize_json(data: list) -> ContextConfigurationList:
     import capo_qconnect.types.context_configuration_entry
 
     out: ContextConfigurationList = []
@@ -28,15 +30,15 @@ def deserialize_json(data: list) -> ContextConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_qconnect.types.context_configuration_entry.deserialize_json(item)
+            capo_qconnect.types.context_configuration_entry._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ContextConfigurationList) -> list[Any]:
+def _redact_sensitive(value: ContextConfigurationList) -> list[Any]:
     import capo_qconnect.types.context_configuration_entry
 
     return [
-        capo_qconnect.types.context_configuration_entry.redact_sensitive(item)
+        capo_qconnect.types.context_configuration_entry._redact_sensitive(item)
         for item in value
     ]

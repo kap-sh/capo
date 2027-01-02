@@ -37,12 +37,12 @@ class TableSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TableSummary:
+def _deserialize_json(data: dict) -> TableSummary:
     out: TableSummary = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         import capo_s3tables.types.namespace_list
 
-        out["namespace"] = capo_s3tables.types.namespace_list.deserialize_json(
+        out["namespace"] = capo_s3tables.types.namespace_list._deserialize_json(
             data["namespace"]
         )
     else:
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> TableSummary:
     if data.get("type") is not None:
         import capo_s3tables.types.table_type
 
-        out["type"] = capo_s3tables.types.table_type.deserialize_json(data["type"])
+        out["type"] = capo_s3tables.types.table_type._deserialize_json(data["type"])
     else:
         import typing
 

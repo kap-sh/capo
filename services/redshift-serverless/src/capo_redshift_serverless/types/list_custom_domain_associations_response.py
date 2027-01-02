@@ -21,7 +21,7 @@ class ListCustomDomainAssociationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCustomDomainAssociationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCustomDomainAssociationsResponse:
     out: ListCustomDomainAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCustomDomainAssociationsResponse
         import capo_redshift_serverless.types.association_list
 
         out["associations"] = (
-            capo_redshift_serverless.types.association_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.association_list._deserialize_aws_json_1_1(
                 data["associations"]
             )
         )

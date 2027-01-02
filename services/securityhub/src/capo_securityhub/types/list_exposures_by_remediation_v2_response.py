@@ -33,13 +33,13 @@ class ListExposuresByRemediationV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExposuresByRemediationV2Response:
+def _deserialize_json(data: dict) -> ListExposuresByRemediationV2Response:
     out: ListExposuresByRemediationV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_securityhub.types.exposure_finding_items_list
 
         out["items"] = (
-            capo_securityhub.types.exposure_finding_items_list.deserialize_json(
+            capo_securityhub.types.exposure_finding_items_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ListExposuresByRemediationV2Response:
     if data.get("Resource") is not None:
         import capo_securityhub.types.remediation_resource
 
-        out["resource"] = capo_securityhub.types.remediation_resource.deserialize_json(
+        out["resource"] = capo_securityhub.types.remediation_resource._deserialize_json(
             data["Resource"]
         )
     if data.get("TotalCount") is not None:
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> ListExposuresByRemediationV2Response:
     if data.get("Trait") is not None:
         import capo_securityhub.types.remediation_trait
 
-        out["trait"] = capo_securityhub.types.remediation_trait.deserialize_json(
+        out["trait"] = capo_securityhub.types.remediation_trait._deserialize_json(
             data["Trait"]
         )
     if data.get("NextToken") is not None:

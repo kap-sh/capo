@@ -6,9 +6,9 @@ IntegrationType: TypeAlias = Literal["OPENSEARCH",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationType) -> str:
+def _serialize_aws_json_1_1(value: IntegrationType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IntegrationType:
+def _deserialize_aws_json_1_1(data: str) -> IntegrationType:
     return cast(IntegrationType, data)

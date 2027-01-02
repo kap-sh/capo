@@ -16,13 +16,13 @@ class ContainerConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerConfiguration) -> dict:
+def _serialize_json(value: ContainerConfiguration) -> dict:
     out: dict = {}
     out["containerUri"] = value["container_uri"]
     return out
 
 
-def deserialize_json(data: dict) -> ContainerConfiguration:
+def _deserialize_json(data: dict) -> ContainerConfiguration:
     out: ContainerConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("containerUri") is not None:
         out["container_uri"] = data["containerUri"]

@@ -21,7 +21,7 @@ class ApplyPendingMaintenanceActionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplyPendingMaintenanceActionInput) -> dict:
+def _serialize_json(value: ApplyPendingMaintenanceActionInput) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["applyAction"] = value["apply_action"]

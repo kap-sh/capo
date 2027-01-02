@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ResourceScanNotFound":
-            raise capo_cloudformation.errors.resource_scan_not_found_exception.ResourceScanNotFoundException.from_query(
+            raise capo_cloudformation.errors.resource_scan_not_found_exception.ResourceScanNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -50,7 +50,7 @@ def handle_response(
 ) -> capo_cloudformation.types.describe_resource_scan_output.DescribeResourceScanOutput:
     root = fromstring(response.read())
     result = root.find("DescribeResourceScanResult")
-    out: capo_cloudformation.types.describe_resource_scan_output.DescribeResourceScanOutput = capo_cloudformation.types.describe_resource_scan_output.deserialize_query(
+    out: capo_cloudformation.types.describe_resource_scan_output.DescribeResourceScanOutput = capo_cloudformation.types.describe_resource_scan_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -61,7 +61,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.describe_resource_scan_output.DescribeResourceScanOutput:
     root = fromstring(await response.aread())
     result = root.find("DescribeResourceScanResult")
-    out: capo_cloudformation.types.describe_resource_scan_output.DescribeResourceScanOutput = capo_cloudformation.types.describe_resource_scan_output.deserialize_query(
+    out: capo_cloudformation.types.describe_resource_scan_output.DescribeResourceScanOutput = capo_cloudformation.types.describe_resource_scan_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeResourceScan"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.describe_resource_scan_input.serialize_query(
+    capo_cloudformation.types.describe_resource_scan_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

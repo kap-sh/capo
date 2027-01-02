@@ -16,25 +16,25 @@ class LogDeliveryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LogDeliveryConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: LogDeliveryConfiguration) -> dict:
     out: dict = {}
     import capo_timestream_influxdb.types.s3_configuration
 
     out["s3Configuration"] = (
-        capo_timestream_influxdb.types.s3_configuration.serialize_aws_json_1_0(
+        capo_timestream_influxdb.types.s3_configuration._serialize_aws_json_1_0(
             value["s3_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LogDeliveryConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> LogDeliveryConfiguration:
     out: LogDeliveryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3Configuration") is not None:
         import capo_timestream_influxdb.types.s3_configuration
 
         out["s3_configuration"] = (
-            capo_timestream_influxdb.types.s3_configuration.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.s3_configuration._deserialize_aws_json_1_0(
                 data["s3Configuration"]
             )
         )

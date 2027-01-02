@@ -10,5 +10,5 @@ ClinicalNoteGenerationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ClinicalNoteGenerationStatus:
+def _deserialize_json(data: str) -> ClinicalNoteGenerationStatus:
     return cast(ClinicalNoteGenerationStatus, data)

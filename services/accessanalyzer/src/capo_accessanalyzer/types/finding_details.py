@@ -60,12 +60,12 @@ FindingDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingDetails:
+def _deserialize_json(data: dict) -> FindingDetails:
     if data.get("internalAccessDetails") is not None:
         import capo_accessanalyzer.types.internal_access_details
 
         return {
-            "internalAccessDetails": capo_accessanalyzer.types.internal_access_details.deserialize_json(
+            "internalAccessDetails": capo_accessanalyzer.types.internal_access_details._deserialize_json(
                 data["internalAccessDetails"]
             )
         }
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> FindingDetails:
         import capo_accessanalyzer.types.external_access_details
 
         return {
-            "externalAccessDetails": capo_accessanalyzer.types.external_access_details.deserialize_json(
+            "externalAccessDetails": capo_accessanalyzer.types.external_access_details._deserialize_json(
                 data["externalAccessDetails"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> FindingDetails:
         import capo_accessanalyzer.types.unused_permission_details
 
         return {
-            "unusedPermissionDetails": capo_accessanalyzer.types.unused_permission_details.deserialize_json(
+            "unusedPermissionDetails": capo_accessanalyzer.types.unused_permission_details._deserialize_json(
                 data["unusedPermissionDetails"]
             )
         }
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> FindingDetails:
         import capo_accessanalyzer.types.unused_iam_user_access_key_details
 
         return {
-            "unusedIamUserAccessKeyDetails": capo_accessanalyzer.types.unused_iam_user_access_key_details.deserialize_json(
+            "unusedIamUserAccessKeyDetails": capo_accessanalyzer.types.unused_iam_user_access_key_details._deserialize_json(
                 data["unusedIamUserAccessKeyDetails"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> FindingDetails:
         import capo_accessanalyzer.types.unused_iam_role_details
 
         return {
-            "unusedIamRoleDetails": capo_accessanalyzer.types.unused_iam_role_details.deserialize_json(
+            "unusedIamRoleDetails": capo_accessanalyzer.types.unused_iam_role_details._deserialize_json(
                 data["unusedIamRoleDetails"]
             )
         }
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> FindingDetails:
         import capo_accessanalyzer.types.unused_iam_user_password_details
 
         return {
-            "unusedIamUserPasswordDetails": capo_accessanalyzer.types.unused_iam_user_password_details.deserialize_json(
+            "unusedIamUserPasswordDetails": capo_accessanalyzer.types.unused_iam_user_password_details._deserialize_json(
                 data["unusedIamUserPasswordDetails"]
             )
         }

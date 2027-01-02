@@ -46,7 +46,7 @@ class InstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InstanceDetails:
+def _deserialize_json(data: dict) -> InstanceDetails:
     out: InstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> InstanceDetails:
         import capo_guardduty.types.iam_instance_profile
 
         out["iam_instance_profile"] = (
-            capo_guardduty.types.iam_instance_profile.deserialize_json(
+            capo_guardduty.types.iam_instance_profile._deserialize_json(
                 data["iamInstanceProfile"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> InstanceDetails:
         import capo_guardduty.types.network_interfaces
 
         out["network_interfaces"] = (
-            capo_guardduty.types.network_interfaces.deserialize_json(
+            capo_guardduty.types.network_interfaces._deserialize_json(
                 data["networkInterfaces"]
             )
         )
@@ -85,23 +85,23 @@ def deserialize_json(data: dict) -> InstanceDetails:
     if data.get("productCodes") is not None:
         import capo_guardduty.types.product_codes
 
-        out["product_codes"] = capo_guardduty.types.product_codes.deserialize_json(
+        out["product_codes"] = capo_guardduty.types.product_codes._deserialize_json(
             data["productCodes"]
         )
     if data.get("tags") is not None:
         import capo_guardduty.types.tags
 
-        out["tags"] = capo_guardduty.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_guardduty.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: InstanceDetails) -> dict[str, Any]:
+def _redact_sensitive(value: InstanceDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "network_interfaces" in value:
         import capo_guardduty.types.network_interfaces
 
         out["network_interfaces"] = (
-            capo_guardduty.types.network_interfaces.redact_sensitive(
+            capo_guardduty.types.network_interfaces._redact_sensitive(
                 value["network_interfaces"]
             )
         )

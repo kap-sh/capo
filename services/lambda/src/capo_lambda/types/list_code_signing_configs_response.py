@@ -19,7 +19,7 @@ class ListCodeSigningConfigsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCodeSigningConfigsResponse:
+def _deserialize_json(data: dict) -> ListCodeSigningConfigsResponse:
     out: ListCodeSigningConfigsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListCodeSigningConfigsResponse:
         import capo_lambda.types.code_signing_config_list
 
         out["code_signing_configs"] = (
-            capo_lambda.types.code_signing_config_list.deserialize_json(
+            capo_lambda.types.code_signing_config_list._deserialize_json(
                 data["CodeSigningConfigs"]
             )
         )

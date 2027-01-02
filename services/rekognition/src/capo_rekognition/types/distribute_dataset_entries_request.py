@@ -14,12 +14,12 @@ class DistributeDatasetEntriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DistributeDatasetEntriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DistributeDatasetEntriesRequest) -> dict:
     out: dict = {}
     import capo_rekognition.types.distribute_dataset_metadata_list
 
     out["Datasets"] = (
-        capo_rekognition.types.distribute_dataset_metadata_list.serialize_aws_json_1_1(
+        capo_rekognition.types.distribute_dataset_metadata_list._serialize_aws_json_1_1(
             value["datasets"]
         )
     )

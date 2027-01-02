@@ -47,7 +47,7 @@ class StackResourceSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackResourceSummary:
+def _deserialize_query(el: Element) -> StackResourceSummary:
     out: StackResourceSummary = {}  # type: ignore[typeddict-item]
     child_logical_resource_id = el.find("LogicalResourceId")
     if child_logical_resource_id is not None:
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> StackResourceSummary:
         import capo_cloudformation.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_last_updated_timestamp
             )
         )
@@ -72,7 +72,7 @@ def deserialize_query(el: Element) -> StackResourceSummary:
         import capo_cloudformation.types.resource_status
 
         out["resource_status"] = (
-            capo_cloudformation.types.resource_status.deserialize_query(
+            capo_cloudformation.types.resource_status._deserialize_query(
                 child_resource_status
             )
         )
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> StackResourceSummary:
         import capo_cloudformation.types.stack_resource_drift_information_summary
 
         out["drift_information"] = (
-            capo_cloudformation.types.stack_resource_drift_information_summary.deserialize_query(
+            capo_cloudformation.types.stack_resource_drift_information_summary._deserialize_query(
                 child_drift_information
             )
         )
@@ -92,7 +92,7 @@ def deserialize_query(el: Element) -> StackResourceSummary:
     if child_module_info is not None:
         import capo_cloudformation.types.module_info
 
-        out["module_info"] = capo_cloudformation.types.module_info.deserialize_query(
+        out["module_info"] = capo_cloudformation.types.module_info._deserialize_query(
             child_module_info
         )
     return out

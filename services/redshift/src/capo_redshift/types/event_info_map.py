@@ -25,7 +25,7 @@ class EventInfoMap(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventInfoMap:
+def _deserialize_query(el: Element) -> EventInfoMap:
     out: EventInfoMap = {}  # type: ignore[typeddict-item]
     child_event_id = el.find("EventId")
     if child_event_id is not None:
@@ -35,7 +35,7 @@ def deserialize_query(el: Element) -> EventInfoMap:
         import capo_redshift.types.event_categories_list
 
         out["event_categories"] = (
-            capo_redshift.types.event_categories_list.deserialize_query(
+            capo_redshift.types.event_categories_list._deserialize_query(
                 child_event_categories
             )
         )

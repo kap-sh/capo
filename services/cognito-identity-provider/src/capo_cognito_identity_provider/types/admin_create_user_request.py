@@ -53,7 +53,7 @@ class AdminCreateUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
     out: dict = {}
     out["UserPoolId"] = value["user_pool_id"]
     out["Username"] = value["username"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["UserAttributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_list_type._serialize_aws_json_1_1(
                 value["user_attributes"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["ValidationData"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_list_type._serialize_aws_json_1_1(
                 value["validation_data"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
         import capo_cognito_identity_provider.types.message_action_type
 
         out["MessageAction"] = (
-            capo_cognito_identity_provider.types.message_action_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.message_action_type._serialize_aws_json_1_1(
                 value["message_action"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
         import capo_cognito_identity_provider.types.delivery_medium_list_type
 
         out["DesiredDeliveryMediums"] = (
-            capo_cognito_identity_provider.types.delivery_medium_list_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.delivery_medium_list_type._serialize_aws_json_1_1(
                 value["desired_delivery_mediums"]
             )
         )
@@ -97,14 +97,14 @@ def serialize_aws_json_1_1(value: AdminCreateUserRequest) -> dict:
         import capo_cognito_identity_provider.types.client_metadata_type
 
         out["ClientMetadata"] = (
-            capo_cognito_identity_provider.types.client_metadata_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_metadata_type._serialize_aws_json_1_1(
                 value["client_metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AdminCreateUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AdminCreateUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"
@@ -112,7 +112,7 @@ def redact_sensitive(value: AdminCreateUserRequest) -> dict[str, Any]:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["user_attributes"]
             )
         )
@@ -120,7 +120,7 @@ def redact_sensitive(value: AdminCreateUserRequest) -> dict[str, Any]:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["validation_data"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["validation_data"]
             )
         )

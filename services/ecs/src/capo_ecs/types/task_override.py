@@ -33,13 +33,13 @@ class TaskOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskOverride) -> dict:
+def _serialize_aws_json_1_1(value: TaskOverride) -> dict:
     out: dict = {}
     if "container_overrides" in value:
         import capo_ecs.types.container_overrides
 
         out["containerOverrides"] = (
-            capo_ecs.types.container_overrides.serialize_aws_json_1_1(
+            capo_ecs.types.container_overrides._serialize_aws_json_1_1(
                 value["container_overrides"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: TaskOverride) -> dict:
         import capo_ecs.types.inference_accelerator_overrides
 
         out["inferenceAcceleratorOverrides"] = (
-            capo_ecs.types.inference_accelerator_overrides.serialize_aws_json_1_1(
+            capo_ecs.types.inference_accelerator_overrides._serialize_aws_json_1_1(
                 value["inference_accelerator_overrides"]
             )
         )
@@ -63,20 +63,20 @@ def serialize_aws_json_1_1(value: TaskOverride) -> dict:
         import capo_ecs.types.ephemeral_storage
 
         out["ephemeralStorage"] = (
-            capo_ecs.types.ephemeral_storage.serialize_aws_json_1_1(
+            capo_ecs.types.ephemeral_storage._serialize_aws_json_1_1(
                 value["ephemeral_storage"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TaskOverride:
+def _deserialize_aws_json_1_1(data: dict) -> TaskOverride:
     out: TaskOverride = {}  # type: ignore[typeddict-item]
     if data.get("containerOverrides") is not None:
         import capo_ecs.types.container_overrides
 
         out["container_overrides"] = (
-            capo_ecs.types.container_overrides.deserialize_aws_json_1_1(
+            capo_ecs.types.container_overrides._deserialize_aws_json_1_1(
                 data["containerOverrides"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> TaskOverride:
         import capo_ecs.types.inference_accelerator_overrides
 
         out["inference_accelerator_overrides"] = (
-            capo_ecs.types.inference_accelerator_overrides.deserialize_aws_json_1_1(
+            capo_ecs.types.inference_accelerator_overrides._deserialize_aws_json_1_1(
                 data["inferenceAcceleratorOverrides"]
             )
         )
@@ -100,20 +100,20 @@ def deserialize_aws_json_1_1(data: dict) -> TaskOverride:
         import capo_ecs.types.ephemeral_storage
 
         out["ephemeral_storage"] = (
-            capo_ecs.types.ephemeral_storage.deserialize_aws_json_1_1(
+            capo_ecs.types.ephemeral_storage._deserialize_aws_json_1_1(
                 data["ephemeralStorage"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TaskOverride) -> dict[str, Any]:
+def _redact_sensitive(value: TaskOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_overrides" in value:
         import capo_ecs.types.container_overrides
 
         out["container_overrides"] = (
-            capo_ecs.types.container_overrides.redact_sensitive(
+            capo_ecs.types.container_overrides._redact_sensitive(
                 value["container_overrides"]
             )
         )

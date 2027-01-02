@@ -16,12 +16,12 @@ class CreateUserJourneyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateUserJourneyResponse:
+def _deserialize_json(data: dict) -> CreateUserJourneyResponse:
     out: CreateUserJourneyResponse = {}  # type: ignore[typeddict-item]
     if data.get("userJourney") is not None:
         import capo_resiliencehubv2.types.user_journey
 
-        out["user_journey"] = capo_resiliencehubv2.types.user_journey.deserialize_json(
+        out["user_journey"] = capo_resiliencehubv2.types.user_journey._deserialize_json(
             data["userJourney"]
         )
     else:

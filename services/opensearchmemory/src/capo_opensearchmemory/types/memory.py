@@ -31,7 +31,7 @@ class Memory(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Memory:
+def _deserialize_aws_json_1_0(data: dict) -> Memory:
     out: Memory = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:
         out["memory_id"] = data["memoryId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> Memory:
         import capo_opensearchmemory.types.memory_type
 
         out["memory_type"] = (
-            capo_opensearchmemory.types.memory_type.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_type._deserialize_aws_json_1_0(
                 data["memoryType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> Memory:
         import capo_opensearchmemory.types.system_metadata
 
         out["system_metadata"] = (
-            capo_opensearchmemory.types.system_metadata.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.system_metadata._deserialize_aws_json_1_0(
                 data["systemMetadata"]
             )
         )
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_0(data: dict) -> Memory:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._deserialize_aws_json_1_0(
                 data["metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Memory) -> dict[str, Any]:
+def _redact_sensitive(value: Memory) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

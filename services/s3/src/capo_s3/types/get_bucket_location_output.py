@@ -18,14 +18,14 @@ class GetBucketLocationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketLocationOutput:
+def _deserialize_xml(el: Element) -> GetBucketLocationOutput:
     out: GetBucketLocationOutput = {}  # type: ignore[typeddict-item]
     child_location_constraint = el.find("LocationConstraint")
     if child_location_constraint is not None:
         import capo_s3.types.bucket_location_constraint
 
         out["location_constraint"] = (
-            capo_s3.types.bucket_location_constraint.deserialize_xml(
+            capo_s3.types.bucket_location_constraint._deserialize_xml(
                 child_location_constraint
             )
         )

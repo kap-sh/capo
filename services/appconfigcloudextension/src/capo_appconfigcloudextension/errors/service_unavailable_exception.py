@@ -21,7 +21,7 @@ class ServiceUnavailableException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceUnavailableException_:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceUnavailableException_:
     out: ServiceUnavailableException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceUnavailableException_:
         import capo_appconfigcloudextension.types.service_unavailable_reason
 
         out["reason"] = (
-            capo_appconfigcloudextension.types.service_unavailable_reason.deserialize_aws_json_1_1(
+            capo_appconfigcloudextension.types.service_unavailable_reason._deserialize_aws_json_1_1(
                 data["reason"]
             )
         )
@@ -70,7 +70,7 @@ class ServiceUnavailableException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ServiceUnavailableException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

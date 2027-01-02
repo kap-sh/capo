@@ -11,9 +11,9 @@ DbWorkload: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DbWorkload) -> str:
+def _serialize_aws_json_1_0(value: DbWorkload) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> DbWorkload:
+def _deserialize_aws_json_1_0(data: str) -> DbWorkload:
     return cast(DbWorkload, data)

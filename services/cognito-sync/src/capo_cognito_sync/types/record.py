@@ -28,7 +28,7 @@ class Record(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Record:
+def _deserialize_json(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> Record:
     if data.get("LastModifiedDate") is not None:
         import capo_cognito_sync.types.date
 
-        out["last_modified_date"] = capo_cognito_sync.types.date.deserialize_json(
+        out["last_modified_date"] = capo_cognito_sync.types.date._deserialize_json(
             data["LastModifiedDate"]
         )
     if data.get("LastModifiedBy") is not None:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> Record:
         import capo_cognito_sync.types.date
 
         out["device_last_modified_date"] = (
-            capo_cognito_sync.types.date.deserialize_json(
+            capo_cognito_sync.types.date._deserialize_json(
                 data["DeviceLastModifiedDate"]
             )
         )

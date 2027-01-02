@@ -27,25 +27,25 @@ class LoggingEnabled(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LoggingEnabled, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LoggingEnabled, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "TargetBucket").text = str(value["target_bucket"])
     if "target_grants" in value:
         import capo_s3.types.target_grants
 
-        capo_s3.types.target_grants.serialize_xml(
+        capo_s3.types.target_grants._serialize_xml(
             value["target_grants"], el, "TargetGrants"
         )
     SubElement(el, "TargetPrefix").text = str(value["target_prefix"])
     if "target_object_key_format" in value:
         import capo_s3.types.target_object_key_format
 
-        capo_s3.types.target_object_key_format.serialize_xml(
+        capo_s3.types.target_object_key_format._serialize_xml(
             value["target_object_key_format"], el, "TargetObjectKeyFormat"
         )
 
 
-def deserialize_xml(el: Element) -> LoggingEnabled:
+def _deserialize_xml(el: Element) -> LoggingEnabled:
     out: LoggingEnabled = {}  # type: ignore[typeddict-item]
     child_target_bucket = el.find("TargetBucket")
     if child_target_bucket is not None:
@@ -56,7 +56,7 @@ def deserialize_xml(el: Element) -> LoggingEnabled:
     if child_target_grants is not None:
         import capo_s3.types.target_grants
 
-        out["target_grants"] = capo_s3.types.target_grants.deserialize_xml(
+        out["target_grants"] = capo_s3.types.target_grants._deserialize_xml(
             child_target_grants
         )
     child_target_prefix = el.find("TargetPrefix")
@@ -69,7 +69,7 @@ def deserialize_xml(el: Element) -> LoggingEnabled:
         import capo_s3.types.target_object_key_format
 
         out["target_object_key_format"] = (
-            capo_s3.types.target_object_key_format.deserialize_xml(
+            capo_s3.types.target_object_key_format._deserialize_xml(
                 child_target_object_key_format
             )
         )

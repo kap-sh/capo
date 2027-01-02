@@ -12,5 +12,5 @@ PostStreamArtifactGenerationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PostStreamArtifactGenerationStatus:
+def _deserialize_json(data: str) -> PostStreamArtifactGenerationStatus:
     return cast(PostStreamArtifactGenerationStatus, data)

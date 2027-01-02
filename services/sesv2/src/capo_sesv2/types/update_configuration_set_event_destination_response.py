@@ -8,6 +8,6 @@ class UpdateConfigurationSetEventDestinationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateConfigurationSetEventDestinationResponse:
+def _deserialize_json(data: dict) -> UpdateConfigurationSetEventDestinationResponse:
     out: UpdateConfigurationSetEventDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

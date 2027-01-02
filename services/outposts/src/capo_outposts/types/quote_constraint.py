@@ -19,13 +19,13 @@ class QuoteConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteConstraint) -> dict:
+def _serialize_json(value: QuoteConstraint) -> dict:
     out: dict = {}
     if "quote_constraint_type" in value:
         import capo_outposts.types.quote_constraint_type
 
         out["QuoteConstraintType"] = (
-            capo_outposts.types.quote_constraint_type.serialize_json(
+            capo_outposts.types.quote_constraint_type._serialize_json(
                 value["quote_constraint_type"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: QuoteConstraint) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QuoteConstraint:
+def _deserialize_json(data: dict) -> QuoteConstraint:
     out: QuoteConstraint = {}  # type: ignore[typeddict-item]
     if data.get("QuoteConstraintType") is not None:
         import capo_outposts.types.quote_constraint_type
 
         out["quote_constraint_type"] = (
-            capo_outposts.types.quote_constraint_type.deserialize_json(
+            capo_outposts.types.quote_constraint_type._deserialize_json(
                 data["QuoteConstraintType"]
             )
         )

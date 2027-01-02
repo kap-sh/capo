@@ -37,19 +37,21 @@ class UpdateDirectorySetupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDirectorySetupRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDirectorySetupRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.update_type
 
-    out["UpdateType"] = capo_directory_service.types.update_type.serialize_aws_json_1_1(
-        value["update_type"]
+    out["UpdateType"] = (
+        capo_directory_service.types.update_type._serialize_aws_json_1_1(
+            value["update_type"]
+        )
     )
     if "os_update_settings" in value:
         import capo_directory_service.types.os_update_settings
 
         out["OSUpdateSettings"] = (
-            capo_directory_service.types.os_update_settings.serialize_aws_json_1_1(
+            capo_directory_service.types.os_update_settings._serialize_aws_json_1_1(
                 value["os_update_settings"]
             )
         )
@@ -57,7 +59,7 @@ def serialize_aws_json_1_1(value: UpdateDirectorySetupRequest) -> dict:
         import capo_directory_service.types.directory_size_update_settings
 
         out["DirectorySizeUpdateSettings"] = (
-            capo_directory_service.types.directory_size_update_settings.serialize_aws_json_1_1(
+            capo_directory_service.types.directory_size_update_settings._serialize_aws_json_1_1(
                 value["directory_size_update_settings"]
             )
         )
@@ -65,7 +67,7 @@ def serialize_aws_json_1_1(value: UpdateDirectorySetupRequest) -> dict:
         import capo_directory_service.types.network_update_settings
 
         out["NetworkUpdateSettings"] = (
-            capo_directory_service.types.network_update_settings.serialize_aws_json_1_1(
+            capo_directory_service.types.network_update_settings._serialize_aws_json_1_1(
                 value["network_update_settings"]
             )
         )
@@ -75,19 +77,19 @@ def serialize_aws_json_1_1(value: UpdateDirectorySetupRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDirectorySetupRequest) -> dict:
+def _serialize_cbor(value: UpdateDirectorySetupRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.update_type
 
-    out["UpdateType"] = capo_directory_service.types.update_type.serialize_cbor(
+    out["UpdateType"] = capo_directory_service.types.update_type._serialize_cbor(
         value["update_type"]
     )
     if "os_update_settings" in value:
         import capo_directory_service.types.os_update_settings
 
         out["OSUpdateSettings"] = (
-            capo_directory_service.types.os_update_settings.serialize_cbor(
+            capo_directory_service.types.os_update_settings._serialize_cbor(
                 value["os_update_settings"]
             )
         )
@@ -95,7 +97,7 @@ def serialize_cbor(value: UpdateDirectorySetupRequest) -> dict:
         import capo_directory_service.types.directory_size_update_settings
 
         out["DirectorySizeUpdateSettings"] = (
-            capo_directory_service.types.directory_size_update_settings.serialize_cbor(
+            capo_directory_service.types.directory_size_update_settings._serialize_cbor(
                 value["directory_size_update_settings"]
             )
         )
@@ -103,7 +105,7 @@ def serialize_cbor(value: UpdateDirectorySetupRequest) -> dict:
         import capo_directory_service.types.network_update_settings
 
         out["NetworkUpdateSettings"] = (
-            capo_directory_service.types.network_update_settings.serialize_cbor(
+            capo_directory_service.types.network_update_settings._serialize_cbor(
                 value["network_update_settings"]
             )
         )

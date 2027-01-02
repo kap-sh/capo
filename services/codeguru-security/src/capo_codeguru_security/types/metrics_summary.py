@@ -35,19 +35,19 @@ class MetricsSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricsSummary:
+def _deserialize_json(data: dict) -> MetricsSummary:
     out: MetricsSummary = {}  # type: ignore[typeddict-item]
     if data.get("date") is not None:
         import capo_codeguru_security.types._prelude.timestamp
 
-        out["date"] = capo_codeguru_security.types._prelude.timestamp.deserialize_json(
+        out["date"] = capo_codeguru_security.types._prelude.timestamp._deserialize_json(
             data["date"]
         )
     if data.get("openFindings") is not None:
         import capo_codeguru_security.types.finding_metrics_value_per_severity
 
         out["open_findings"] = (
-            capo_codeguru_security.types.finding_metrics_value_per_severity.deserialize_json(
+            capo_codeguru_security.types.finding_metrics_value_per_severity._deserialize_json(
                 data["openFindings"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> MetricsSummary:
         import capo_codeguru_security.types.categories_with_most_findings
 
         out["categories_with_most_findings"] = (
-            capo_codeguru_security.types.categories_with_most_findings.deserialize_json(
+            capo_codeguru_security.types.categories_with_most_findings._deserialize_json(
                 data["categoriesWithMostFindings"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> MetricsSummary:
         import capo_codeguru_security.types.scans_with_most_open_findings
 
         out["scans_with_most_open_findings"] = (
-            capo_codeguru_security.types.scans_with_most_open_findings.deserialize_json(
+            capo_codeguru_security.types.scans_with_most_open_findings._deserialize_json(
                 data["scansWithMostOpenFindings"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> MetricsSummary:
         import capo_codeguru_security.types.scans_with_most_open_critical_findings
 
         out["scans_with_most_open_critical_findings"] = (
-            capo_codeguru_security.types.scans_with_most_open_critical_findings.deserialize_json(
+            capo_codeguru_security.types.scans_with_most_open_critical_findings._deserialize_json(
                 data["scansWithMostOpenCriticalFindings"]
             )
         )

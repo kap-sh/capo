@@ -69,7 +69,7 @@ class GetMaintenanceWindowResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowResult:
     out: GetMaintenanceWindowResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:
         out["window_id"] = data["WindowId"]
@@ -106,19 +106,19 @@ def deserialize_aws_json_1_1(data: dict) -> GetMaintenanceWindowResult:
     if data.get("CreatedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["created_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("ModifiedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["modified_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["modified_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ModifiedDate"]
         )
     return out
 
 
-def redact_sensitive(value: GetMaintenanceWindowResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetMaintenanceWindowResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

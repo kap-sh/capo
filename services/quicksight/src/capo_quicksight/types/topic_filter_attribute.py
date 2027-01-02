@@ -14,5 +14,5 @@ TopicFilterAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicFilterAttribute) -> str:
+def _serialize_json(value: TopicFilterAttribute) -> str:
     return value

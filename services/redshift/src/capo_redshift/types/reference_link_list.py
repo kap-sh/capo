@@ -11,19 +11,19 @@ ReferenceLinkList: TypeAlias = list["capo_redshift.types.reference_link.Referenc
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReferenceLinkList:
+def _deserialize_query(el: Element) -> ReferenceLinkList:
     import capo_redshift.types.reference_link
 
     out: ReferenceLinkList = []
     for child in el.findall("ReferenceLink"):
-        out.append(capo_redshift.types.reference_link.deserialize_query(child))
+        out.append(capo_redshift.types.reference_link._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ReferenceLinkList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ReferenceLinkList:
     import capo_redshift.types.reference_link
 
     out: ReferenceLinkList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.reference_link.deserialize_query(child))
+        out.append(capo_redshift.types.reference_link._deserialize_query(child))
     return out

@@ -46,7 +46,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Instance:
+def _deserialize_json(data: dict) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> Instance:
     if data.get("state") is not None:
         import capo_supplychain.types.instance_state
 
-        out["state"] = capo_supplychain.types.instance_state.deserialize_json(
+        out["state"] = capo_supplychain.types.instance_state._deserialize_json(
             data["state"]
         )
     else:
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_supplychain.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_supplychain.types._prelude.timestamp.deserialize_json(
+            capo_supplychain.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> Instance:
         import capo_supplychain.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_supplychain.types._prelude.timestamp.deserialize_json(
+            capo_supplychain.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

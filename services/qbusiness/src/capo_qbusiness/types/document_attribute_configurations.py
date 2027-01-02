@@ -11,18 +11,18 @@ DocumentAttributeConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeConfigurations) -> list:
+def _serialize_json(value: DocumentAttributeConfigurations) -> list:
     import capo_qbusiness.types.document_attribute_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_qbusiness.types.document_attribute_configuration.serialize_json(item)
+            capo_qbusiness.types.document_attribute_configuration._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> DocumentAttributeConfigurations:
+def _deserialize_json(data: list) -> DocumentAttributeConfigurations:
     import capo_qbusiness.types.document_attribute_configuration
 
     out: DocumentAttributeConfigurations = []
@@ -30,6 +30,8 @@ def deserialize_json(data: list) -> DocumentAttributeConfigurations:
         if item is None:
             continue
         out.append(
-            capo_qbusiness.types.document_attribute_configuration.deserialize_json(item)
+            capo_qbusiness.types.document_attribute_configuration._deserialize_json(
+                item
+            )
         )
     return out

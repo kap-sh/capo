@@ -32,7 +32,7 @@ class UpdateQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQueueRequest) -> dict:
+def _serialize_json(value: UpdateQueueRequest) -> dict:
     out: dict = {}
     if "concurrent_jobs" in value:
         out["concurrentJobs"] = value["concurrent_jobs"]
@@ -44,14 +44,14 @@ def serialize_json(value: UpdateQueueRequest) -> dict:
         import capo_mediaconvert.types.reservation_plan_settings
 
         out["reservationPlanSettings"] = (
-            capo_mediaconvert.types.reservation_plan_settings.serialize_json(
+            capo_mediaconvert.types.reservation_plan_settings._serialize_json(
                 value["reservation_plan_settings"]
             )
         )
     if "status" in value:
         import capo_mediaconvert.types.queue_status
 
-        out["status"] = capo_mediaconvert.types.queue_status.serialize_json(
+        out["status"] = capo_mediaconvert.types.queue_status._serialize_json(
             value["status"]
         )
     return out

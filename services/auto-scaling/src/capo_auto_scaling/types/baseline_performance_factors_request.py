@@ -18,26 +18,26 @@ class BaselinePerformanceFactorsRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: BaselinePerformanceFactorsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "cpu" in value:
         import capo_auto_scaling.types.cpu_performance_factor_request
 
-        capo_auto_scaling.types.cpu_performance_factor_request.serialize_query(
+        capo_auto_scaling.types.cpu_performance_factor_request._serialize_query(
             value["cpu"], pairs, f"{key_prefix}Cpu"
         )
 
 
-def deserialize_query(el: Element) -> BaselinePerformanceFactorsRequest:
+def _deserialize_query(el: Element) -> BaselinePerformanceFactorsRequest:
     out: BaselinePerformanceFactorsRequest = {}  # type: ignore[typeddict-item]
     child_cpu = el.find("Cpu")
     if child_cpu is not None:
         import capo_auto_scaling.types.cpu_performance_factor_request
 
         out["cpu"] = (
-            capo_auto_scaling.types.cpu_performance_factor_request.deserialize_query(
+            capo_auto_scaling.types.cpu_performance_factor_request._deserialize_query(
                 child_cpu
             )
         )

@@ -11,9 +11,9 @@ AllowedResponseHeaders: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedResponseHeaders) -> list:
+def _serialize_json(value: AllowedResponseHeaders) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AllowedResponseHeaders:
+def _deserialize_json(data: list) -> AllowedResponseHeaders:
     return [item for item in data if item is not None]

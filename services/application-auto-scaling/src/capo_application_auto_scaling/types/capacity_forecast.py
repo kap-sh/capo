@@ -17,13 +17,13 @@ class CapacityForecast(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CapacityForecast:
+def _deserialize_aws_json_1_1(data: dict) -> CapacityForecast:
     out: CapacityForecast = {}  # type: ignore[typeddict-item]
     if data.get("Timestamps") is not None:
         import capo_application_auto_scaling.types.predictive_scaling_forecast_timestamps
 
         out["timestamps"] = (
-            capo_application_auto_scaling.types.predictive_scaling_forecast_timestamps.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_forecast_timestamps._deserialize_aws_json_1_1(
                 data["Timestamps"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> CapacityForecast:
         import capo_application_auto_scaling.types.predictive_scaling_forecast_values
 
         out["values"] = (
-            capo_application_auto_scaling.types.predictive_scaling_forecast_values.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_forecast_values._deserialize_aws_json_1_1(
                 data["Values"]
             )
         )

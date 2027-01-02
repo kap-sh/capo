@@ -24,13 +24,13 @@ class ReactionForComment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReactionForComment:
+def _deserialize_aws_json_1_1(data: dict) -> ReactionForComment:
     out: ReactionForComment = {}  # type: ignore[typeddict-item]
     if data.get("reaction") is not None:
         import capo_codecommit.types.reaction_value_formats
 
         out["reaction"] = (
-            capo_codecommit.types.reaction_value_formats.deserialize_aws_json_1_1(
+            capo_codecommit.types.reaction_value_formats._deserialize_aws_json_1_1(
                 data["reaction"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReactionForComment:
         import capo_codecommit.types.reaction_users_list
 
         out["reaction_users"] = (
-            capo_codecommit.types.reaction_users_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.reaction_users_list._deserialize_aws_json_1_1(
                 data["reactionUsers"]
             )
         )

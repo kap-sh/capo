@@ -20,7 +20,7 @@ class BucketCountBySharedAccessType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BucketCountBySharedAccessType:
+def _deserialize_json(data: dict) -> BucketCountBySharedAccessType:
     out: BucketCountBySharedAccessType = {}  # type: ignore[typeddict-item]
     if data.get("external") is not None:
         out["external"] = data["external"]

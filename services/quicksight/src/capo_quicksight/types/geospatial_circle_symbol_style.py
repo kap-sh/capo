@@ -26,56 +26,58 @@ class GeospatialCircleSymbolStyle(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialCircleSymbolStyle) -> dict:
+def _serialize_json(value: GeospatialCircleSymbolStyle) -> dict:
     out: dict = {}
     if "fill_color" in value:
         import capo_quicksight.types.geospatial_color
 
-        out["FillColor"] = capo_quicksight.types.geospatial_color.serialize_json(
+        out["FillColor"] = capo_quicksight.types.geospatial_color._serialize_json(
             value["fill_color"]
         )
     if "stroke_color" in value:
         import capo_quicksight.types.geospatial_color
 
-        out["StrokeColor"] = capo_quicksight.types.geospatial_color.serialize_json(
+        out["StrokeColor"] = capo_quicksight.types.geospatial_color._serialize_json(
             value["stroke_color"]
         )
     if "stroke_width" in value:
         import capo_quicksight.types.geospatial_line_width
 
-        out["StrokeWidth"] = capo_quicksight.types.geospatial_line_width.serialize_json(
-            value["stroke_width"]
+        out["StrokeWidth"] = (
+            capo_quicksight.types.geospatial_line_width._serialize_json(
+                value["stroke_width"]
+            )
         )
     if "circle_radius" in value:
         import capo_quicksight.types.geospatial_circle_radius
 
         out["CircleRadius"] = (
-            capo_quicksight.types.geospatial_circle_radius.serialize_json(
+            capo_quicksight.types.geospatial_circle_radius._serialize_json(
                 value["circle_radius"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialCircleSymbolStyle:
+def _deserialize_json(data: dict) -> GeospatialCircleSymbolStyle:
     out: GeospatialCircleSymbolStyle = {}  # type: ignore[typeddict-item]
     if data.get("FillColor") is not None:
         import capo_quicksight.types.geospatial_color
 
-        out["fill_color"] = capo_quicksight.types.geospatial_color.deserialize_json(
+        out["fill_color"] = capo_quicksight.types.geospatial_color._deserialize_json(
             data["FillColor"]
         )
     if data.get("StrokeColor") is not None:
         import capo_quicksight.types.geospatial_color
 
-        out["stroke_color"] = capo_quicksight.types.geospatial_color.deserialize_json(
+        out["stroke_color"] = capo_quicksight.types.geospatial_color._deserialize_json(
             data["StrokeColor"]
         )
     if data.get("StrokeWidth") is not None:
         import capo_quicksight.types.geospatial_line_width
 
         out["stroke_width"] = (
-            capo_quicksight.types.geospatial_line_width.deserialize_json(
+            capo_quicksight.types.geospatial_line_width._deserialize_json(
                 data["StrokeWidth"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_json(data: dict) -> GeospatialCircleSymbolStyle:
         import capo_quicksight.types.geospatial_circle_radius
 
         out["circle_radius"] = (
-            capo_quicksight.types.geospatial_circle_radius.deserialize_json(
+            capo_quicksight.types.geospatial_circle_radius._deserialize_json(
                 data["CircleRadius"]
             )
         )

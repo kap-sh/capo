@@ -20,7 +20,7 @@ class DocumentDBEventSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentDBEventSourceConfig) -> dict:
+def _serialize_json(value: DocumentDBEventSourceConfig) -> dict:
     out: dict = {}
     if "database_name" in value:
         out["DatabaseName"] = value["database_name"]
@@ -29,13 +29,13 @@ def serialize_json(value: DocumentDBEventSourceConfig) -> dict:
     if "full_document" in value:
         import capo_lambda.types.full_document
 
-        out["FullDocument"] = capo_lambda.types.full_document.serialize_json(
+        out["FullDocument"] = capo_lambda.types.full_document._serialize_json(
             value["full_document"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentDBEventSourceConfig:
+def _deserialize_json(data: dict) -> DocumentDBEventSourceConfig:
     out: DocumentDBEventSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> DocumentDBEventSourceConfig:
     if data.get("FullDocument") is not None:
         import capo_lambda.types.full_document
 
-        out["full_document"] = capo_lambda.types.full_document.deserialize_json(
+        out["full_document"] = capo_lambda.types.full_document._deserialize_json(
             data["FullDocument"]
         )
     return out

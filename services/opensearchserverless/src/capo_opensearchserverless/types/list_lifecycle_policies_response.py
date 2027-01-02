@@ -18,13 +18,13 @@ class ListLifecyclePoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListLifecyclePoliciesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListLifecyclePoliciesResponse:
     out: ListLifecyclePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("lifecyclePolicySummaries") is not None:
         import capo_opensearchserverless.types.lifecycle_policy_summaries
 
         out["lifecycle_policy_summaries"] = (
-            capo_opensearchserverless.types.lifecycle_policy_summaries.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.lifecycle_policy_summaries._deserialize_aws_json_1_0(
                 data["lifecyclePolicySummaries"]
             )
         )

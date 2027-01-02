@@ -65,7 +65,7 @@ class AwsApiGatewayStageDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayStageDetails) -> dict:
+def _serialize_json(value: AwsApiGatewayStageDetails) -> dict:
     out: dict = {}
     if "deployment_id" in value:
         out["DeploymentId"] = value["deployment_id"]
@@ -85,14 +85,14 @@ def serialize_json(value: AwsApiGatewayStageDetails) -> dict:
         import capo_securityhub.types.aws_api_gateway_method_settings_list
 
         out["MethodSettings"] = (
-            capo_securityhub.types.aws_api_gateway_method_settings_list.serialize_json(
+            capo_securityhub.types.aws_api_gateway_method_settings_list._serialize_json(
                 value["method_settings"]
             )
         )
     if "variables" in value:
         import capo_securityhub.types.field_map
 
-        out["Variables"] = capo_securityhub.types.field_map.serialize_json(
+        out["Variables"] = capo_securityhub.types.field_map._serialize_json(
             value["variables"]
         )
     if "documentation_version" in value:
@@ -101,7 +101,7 @@ def serialize_json(value: AwsApiGatewayStageDetails) -> dict:
         import capo_securityhub.types.aws_api_gateway_access_log_settings
 
         out["AccessLogSettings"] = (
-            capo_securityhub.types.aws_api_gateway_access_log_settings.serialize_json(
+            capo_securityhub.types.aws_api_gateway_access_log_settings._serialize_json(
                 value["access_log_settings"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: AwsApiGatewayStageDetails) -> dict:
         import capo_securityhub.types.aws_api_gateway_canary_settings
 
         out["CanarySettings"] = (
-            capo_securityhub.types.aws_api_gateway_canary_settings.serialize_json(
+            capo_securityhub.types.aws_api_gateway_canary_settings._serialize_json(
                 value["canary_settings"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_json(value: AwsApiGatewayStageDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayStageDetails:
+def _deserialize_json(data: dict) -> AwsApiGatewayStageDetails:
     out: AwsApiGatewayStageDetails = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentId") is not None:
         out["deployment_id"] = data["DeploymentId"]
@@ -144,14 +144,14 @@ def deserialize_json(data: dict) -> AwsApiGatewayStageDetails:
         import capo_securityhub.types.aws_api_gateway_method_settings_list
 
         out["method_settings"] = (
-            capo_securityhub.types.aws_api_gateway_method_settings_list.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_method_settings_list._deserialize_json(
                 data["MethodSettings"]
             )
         )
     if data.get("Variables") is not None:
         import capo_securityhub.types.field_map
 
-        out["variables"] = capo_securityhub.types.field_map.deserialize_json(
+        out["variables"] = capo_securityhub.types.field_map._deserialize_json(
             data["Variables"]
         )
     if data.get("DocumentationVersion") is not None:
@@ -160,7 +160,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayStageDetails:
         import capo_securityhub.types.aws_api_gateway_access_log_settings
 
         out["access_log_settings"] = (
-            capo_securityhub.types.aws_api_gateway_access_log_settings.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_access_log_settings._deserialize_json(
                 data["AccessLogSettings"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_json(data: dict) -> AwsApiGatewayStageDetails:
         import capo_securityhub.types.aws_api_gateway_canary_settings
 
         out["canary_settings"] = (
-            capo_securityhub.types.aws_api_gateway_canary_settings.deserialize_json(
+            capo_securityhub.types.aws_api_gateway_canary_settings._deserialize_json(
                 data["CanarySettings"]
             )
         )

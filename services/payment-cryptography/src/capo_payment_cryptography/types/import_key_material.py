@@ -64,7 +64,7 @@ ImportKeyMaterial: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
+def _serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImportKeyMaterial: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -73,7 +73,7 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.root_certificate_public_key
 
         return {
-            "RootCertificatePublicKey": capo_payment_cryptography.types.root_certificate_public_key.serialize_aws_json_1_0(
+            "RootCertificatePublicKey": capo_payment_cryptography.types.root_certificate_public_key._serialize_aws_json_1_0(
                 value["RootCertificatePublicKey"]
             )
         }
@@ -81,7 +81,7 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.trusted_certificate_public_key
 
         return {
-            "TrustedCertificatePublicKey": capo_payment_cryptography.types.trusted_certificate_public_key.serialize_aws_json_1_0(
+            "TrustedCertificatePublicKey": capo_payment_cryptography.types.trusted_certificate_public_key._serialize_aws_json_1_0(
                 value["TrustedCertificatePublicKey"]
             )
         }
@@ -89,7 +89,7 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.import_tr31_key_block
 
         return {
-            "Tr31KeyBlock": capo_payment_cryptography.types.import_tr31_key_block.serialize_aws_json_1_0(
+            "Tr31KeyBlock": capo_payment_cryptography.types.import_tr31_key_block._serialize_aws_json_1_0(
                 value["Tr31KeyBlock"]
             )
         }
@@ -97,7 +97,7 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.import_tr34_key_block
 
         return {
-            "Tr34KeyBlock": capo_payment_cryptography.types.import_tr34_key_block.serialize_aws_json_1_0(
+            "Tr34KeyBlock": capo_payment_cryptography.types.import_tr34_key_block._serialize_aws_json_1_0(
                 value["Tr34KeyBlock"]
             )
         }
@@ -105,7 +105,7 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.import_key_cryptogram
 
         return {
-            "KeyCryptogram": capo_payment_cryptography.types.import_key_cryptogram.serialize_aws_json_1_0(
+            "KeyCryptogram": capo_payment_cryptography.types.import_key_cryptogram._serialize_aws_json_1_0(
                 value["KeyCryptogram"]
             )
         }
@@ -113,7 +113,7 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block
 
         return {
-            "DiffieHellmanTr31KeyBlock": capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block.serialize_aws_json_1_0(
+            "DiffieHellmanTr31KeyBlock": capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block._serialize_aws_json_1_0(
                 value["DiffieHellmanTr31KeyBlock"]
             )
         }
@@ -121,7 +121,7 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         import capo_payment_cryptography.types.import_as2805_key_cryptogram
 
         return {
-            "As2805KeyCryptogram": capo_payment_cryptography.types.import_as2805_key_cryptogram.serialize_aws_json_1_0(
+            "As2805KeyCryptogram": capo_payment_cryptography.types.import_as2805_key_cryptogram._serialize_aws_json_1_0(
                 value["As2805KeyCryptogram"]
             )
         }
@@ -129,13 +129,13 @@ def serialize_aws_json_1_0(value: ImportKeyMaterial) -> dict:
         raise SerializationError("ImportKeyMaterial: no variant present")
 
 
-def redact_sensitive(value: ImportKeyMaterial) -> dict[str, Any]:
+def _redact_sensitive(value: ImportKeyMaterial) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Tr31KeyBlock" in value:
         import capo_payment_cryptography.types.import_tr31_key_block
 
         out["Tr31KeyBlock"] = (
-            capo_payment_cryptography.types.import_tr31_key_block.redact_sensitive(
+            capo_payment_cryptography.types.import_tr31_key_block._redact_sensitive(
                 value["Tr31KeyBlock"]
             )
         )
@@ -143,7 +143,7 @@ def redact_sensitive(value: ImportKeyMaterial) -> dict[str, Any]:
         import capo_payment_cryptography.types.import_tr34_key_block
 
         out["Tr34KeyBlock"] = (
-            capo_payment_cryptography.types.import_tr34_key_block.redact_sensitive(
+            capo_payment_cryptography.types.import_tr34_key_block._redact_sensitive(
                 value["Tr34KeyBlock"]
             )
         )
@@ -151,7 +151,7 @@ def redact_sensitive(value: ImportKeyMaterial) -> dict[str, Any]:
         import capo_payment_cryptography.types.import_key_cryptogram
 
         out["KeyCryptogram"] = (
-            capo_payment_cryptography.types.import_key_cryptogram.redact_sensitive(
+            capo_payment_cryptography.types.import_key_cryptogram._redact_sensitive(
                 value["KeyCryptogram"]
             )
         )
@@ -159,7 +159,7 @@ def redact_sensitive(value: ImportKeyMaterial) -> dict[str, Any]:
         import capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block
 
         out["DiffieHellmanTr31KeyBlock"] = (
-            capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block.redact_sensitive(
+            capo_payment_cryptography.types.import_diffie_hellman_tr31_key_block._redact_sensitive(
                 value["DiffieHellmanTr31KeyBlock"]
             )
         )
@@ -167,7 +167,7 @@ def redact_sensitive(value: ImportKeyMaterial) -> dict[str, Any]:
         import capo_payment_cryptography.types.import_as2805_key_cryptogram
 
         out["As2805KeyCryptogram"] = (
-            capo_payment_cryptography.types.import_as2805_key_cryptogram.redact_sensitive(
+            capo_payment_cryptography.types.import_as2805_key_cryptogram._redact_sensitive(
                 value["As2805KeyCryptogram"]
             )
         )

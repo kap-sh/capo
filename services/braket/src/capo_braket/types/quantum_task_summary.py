@@ -35,7 +35,7 @@ class QuantumTaskSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuantumTaskSummary:
+def _deserialize_json(data: dict) -> QuantumTaskSummary:
     out: QuantumTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("quantumTaskArn") is not None:
         out["quantum_task_arn"] = data["quantumTaskArn"]
@@ -80,5 +80,5 @@ def deserialize_json(data: dict) -> QuantumTaskSummary:
     if data.get("tags") is not None:
         import capo_braket.types.tags_map
 
-        out["tags"] = capo_braket.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_braket.types.tags_map._deserialize_json(data["tags"])
     return out

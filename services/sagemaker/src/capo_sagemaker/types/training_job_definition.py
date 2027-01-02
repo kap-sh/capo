@@ -38,13 +38,13 @@ class TrainingJobDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrainingJobDefinition) -> dict:
+def _serialize_aws_json_1_1(value: TrainingJobDefinition) -> dict:
     out: dict = {}
     if "training_input_mode" in value:
         import capo_sagemaker.types.training_input_mode
 
         out["TrainingInputMode"] = (
-            capo_sagemaker.types.training_input_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._serialize_aws_json_1_1(
                 value["training_input_mode"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: TrainingJobDefinition) -> dict:
         import capo_sagemaker.types.hyper_parameters
 
         out["HyperParameters"] = (
-            capo_sagemaker.types.hyper_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameters._serialize_aws_json_1_1(
                 value["hyper_parameters"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: TrainingJobDefinition) -> dict:
         import capo_sagemaker.types.input_data_config
 
         out["InputDataConfig"] = (
-            capo_sagemaker.types.input_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.input_data_config._serialize_aws_json_1_1(
                 value["input_data_config"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: TrainingJobDefinition) -> dict:
         import capo_sagemaker.types.output_data_config
 
         out["OutputDataConfig"] = (
-            capo_sagemaker.types.output_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.output_data_config._serialize_aws_json_1_1(
                 value["output_data_config"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: TrainingJobDefinition) -> dict:
         import capo_sagemaker.types.resource_config
 
         out["ResourceConfig"] = (
-            capo_sagemaker.types.resource_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_config._serialize_aws_json_1_1(
                 value["resource_config"]
             )
         )
@@ -84,20 +84,20 @@ def serialize_aws_json_1_1(value: TrainingJobDefinition) -> dict:
         import capo_sagemaker.types.stopping_condition
 
         out["StoppingCondition"] = (
-            capo_sagemaker.types.stopping_condition.serialize_aws_json_1_1(
+            capo_sagemaker.types.stopping_condition._serialize_aws_json_1_1(
                 value["stopping_condition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrainingJobDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingJobDefinition:
     out: TrainingJobDefinition = {}  # type: ignore[typeddict-item]
     if data.get("TrainingInputMode") is not None:
         import capo_sagemaker.types.training_input_mode
 
         out["training_input_mode"] = (
-            capo_sagemaker.types.training_input_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._deserialize_aws_json_1_1(
                 data["TrainingInputMode"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingJobDefinition:
         import capo_sagemaker.types.hyper_parameters
 
         out["hyper_parameters"] = (
-            capo_sagemaker.types.hyper_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameters._deserialize_aws_json_1_1(
                 data["HyperParameters"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingJobDefinition:
         import capo_sagemaker.types.input_data_config
 
         out["input_data_config"] = (
-            capo_sagemaker.types.input_data_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.input_data_config._deserialize_aws_json_1_1(
                 data["InputDataConfig"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingJobDefinition:
         import capo_sagemaker.types.output_data_config
 
         out["output_data_config"] = (
-            capo_sagemaker.types.output_data_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.output_data_config._deserialize_aws_json_1_1(
                 data["OutputDataConfig"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingJobDefinition:
         import capo_sagemaker.types.resource_config
 
         out["resource_config"] = (
-            capo_sagemaker.types.resource_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_config._deserialize_aws_json_1_1(
                 data["ResourceConfig"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingJobDefinition:
         import capo_sagemaker.types.stopping_condition
 
         out["stopping_condition"] = (
-            capo_sagemaker.types.stopping_condition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.stopping_condition._deserialize_aws_json_1_1(
                 data["StoppingCondition"]
             )
         )

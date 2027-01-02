@@ -48,7 +48,7 @@ class ColumnStatisticsTaskSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskSettings:
     out: ColumnStatisticsTaskSettings = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseName") is not None:
         out["database_name"] = data["DatabaseName"]
@@ -57,14 +57,14 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskSettings:
     if data.get("Schedule") is not None:
         import capo_glue.types.schedule
 
-        out["schedule"] = capo_glue.types.schedule.deserialize_aws_json_1_1(
+        out["schedule"] = capo_glue.types.schedule._deserialize_aws_json_1_1(
             data["Schedule"]
         )
     if data.get("ColumnNameList") is not None:
         import capo_glue.types.column_name_list
 
         out["column_name_list"] = (
-            capo_glue.types.column_name_list.deserialize_aws_json_1_1(
+            capo_glue.types.column_name_list._deserialize_aws_json_1_1(
                 data["ColumnNameList"]
             )
         )
@@ -81,20 +81,22 @@ def deserialize_aws_json_1_1(data: dict) -> ColumnStatisticsTaskSettings:
     if data.get("ScheduleType") is not None:
         import capo_glue.types.schedule_type
 
-        out["schedule_type"] = capo_glue.types.schedule_type.deserialize_aws_json_1_1(
+        out["schedule_type"] = capo_glue.types.schedule_type._deserialize_aws_json_1_1(
             data["ScheduleType"]
         )
     if data.get("SettingSource") is not None:
         import capo_glue.types.setting_source
 
-        out["setting_source"] = capo_glue.types.setting_source.deserialize_aws_json_1_1(
-            data["SettingSource"]
+        out["setting_source"] = (
+            capo_glue.types.setting_source._deserialize_aws_json_1_1(
+                data["SettingSource"]
+            )
         )
     if data.get("LastExecutionAttempt") is not None:
         import capo_glue.types.execution_attempt
 
         out["last_execution_attempt"] = (
-            capo_glue.types.execution_attempt.deserialize_aws_json_1_1(
+            capo_glue.types.execution_attempt._deserialize_aws_json_1_1(
                 data["LastExecutionAttempt"]
             )
         )

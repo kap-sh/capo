@@ -22,7 +22,7 @@ class ModelPackageStatusItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageStatusItem:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageStatusItem:
     out: ModelPackageStatusItem = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageStatusItem:
         import capo_sagemaker.types.detailed_model_package_status
 
         out["status"] = (
-            capo_sagemaker.types.detailed_model_package_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.detailed_model_package_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

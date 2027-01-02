@@ -18,14 +18,14 @@ class ValidDBInstanceModificationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ValidDBInstanceModificationsMessage:
+def _deserialize_query(el: Element) -> ValidDBInstanceModificationsMessage:
     out: ValidDBInstanceModificationsMessage = {}  # type: ignore[typeddict-item]
     child_storage = el.find("Storage")
     if child_storage is not None:
         import capo_neptune.types.valid_storage_options_list
 
         out["storage"] = (
-            capo_neptune.types.valid_storage_options_list.deserialize_query(
+            capo_neptune.types.valid_storage_options_list._deserialize_query(
                 child_storage
             )
         )

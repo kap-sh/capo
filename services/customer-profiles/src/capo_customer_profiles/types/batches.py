@@ -9,10 +9,10 @@ Batches: TypeAlias = list["capo_customer_profiles.types.batch.Batch"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Batches) -> list:
+def _serialize_json(value: Batches) -> list:
     import capo_customer_profiles.types.batch
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.batch.serialize_json(item))
+        out.append(capo_customer_profiles.types.batch._serialize_json(item))
     return out

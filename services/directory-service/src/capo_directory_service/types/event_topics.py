@@ -9,7 +9,7 @@ EventTopics: TypeAlias = list["capo_directory_service.types.event_topic.EventTop
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventTopics:
+def _deserialize_aws_json_1_1(data: list) -> EventTopics:
     import capo_directory_service.types.event_topic
 
     out: EventTopics = []
@@ -17,18 +17,18 @@ def deserialize_aws_json_1_1(data: list) -> EventTopics:
         if item is None:
             continue
         out.append(
-            capo_directory_service.types.event_topic.deserialize_aws_json_1_1(item)
+            capo_directory_service.types.event_topic._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EventTopics:
+def _deserialize_cbor(data: list) -> EventTopics:
     import capo_directory_service.types.event_topic
 
     out: EventTopics = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_directory_service.types.event_topic.deserialize_cbor(item))
+        out.append(capo_directory_service.types.event_topic._deserialize_cbor(item))
     return out

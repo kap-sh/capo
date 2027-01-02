@@ -9,12 +9,12 @@ ModelAliases: TypeAlias = list["capo_nova_act.types.model_alias.ModelAlias"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModelAliases:
+def _deserialize_json(data: list) -> ModelAliases:
     import capo_nova_act.types.model_alias
 
     out: ModelAliases = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_nova_act.types.model_alias.deserialize_json(item))
+        out.append(capo_nova_act.types.model_alias._deserialize_json(item))
     return out

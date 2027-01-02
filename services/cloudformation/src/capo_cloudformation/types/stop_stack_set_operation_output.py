@@ -10,6 +10,6 @@ class StopStackSetOperationOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StopStackSetOperationOutput:
+def _deserialize_query(el: Element) -> StopStackSetOperationOutput:
     out: StopStackSetOperationOutput = {}  # type: ignore[typeddict-item]
     return out

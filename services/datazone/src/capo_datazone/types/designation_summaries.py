@@ -11,20 +11,21 @@ DesignationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DesignationSummaries:
+def _deserialize_json(data: list) -> DesignationSummaries:
     import capo_datazone.types.designation_summary
 
     out: DesignationSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.designation_summary.deserialize_json(item))
+        out.append(capo_datazone.types.designation_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: DesignationSummaries) -> list[Any]:
+def _redact_sensitive(value: DesignationSummaries) -> list[Any]:
     import capo_datazone.types.designation_summary
 
     return [
-        capo_datazone.types.designation_summary.redact_sensitive(item) for item in value
+        capo_datazone.types.designation_summary._redact_sensitive(item)
+        for item in value
     ]

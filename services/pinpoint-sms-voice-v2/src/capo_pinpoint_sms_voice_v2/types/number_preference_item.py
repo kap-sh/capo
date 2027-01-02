@@ -19,19 +19,19 @@ class NumberPreferenceItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NumberPreferenceItem) -> dict:
+def _serialize_aws_json_1_0(value: NumberPreferenceItem) -> dict:
     out: dict = {}
     import capo_pinpoint_sms_voice_v2.types.preference_type_list
 
     out["PreferenceType"] = (
-        capo_pinpoint_sms_voice_v2.types.preference_type_list.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.preference_type_list._serialize_aws_json_1_0(
             value["preference_type"]
         )
     )
     import capo_pinpoint_sms_voice_v2.types.number_filter_list
 
     out["Filter"] = (
-        capo_pinpoint_sms_voice_v2.types.number_filter_list.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.number_filter_list._serialize_aws_json_1_0(
             value["filter"]
         )
     )

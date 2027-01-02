@@ -14,12 +14,12 @@ class CreatorModeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatorModeConfiguration) -> dict:
+def _serialize_json(value: CreatorModeConfiguration) -> dict:
     out: dict = {}
     import capo_qbusiness.types.creator_mode_control
 
     out["creatorModeControl"] = (
-        capo_qbusiness.types.creator_mode_control.serialize_json(
+        capo_qbusiness.types.creator_mode_control._serialize_json(
             value["creator_mode_control"]
         )
     )

@@ -23,7 +23,7 @@ class RouteSpanDynamicSpeedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteSpanDynamicSpeedDetails:
+def _deserialize_json(data: dict) -> RouteSpanDynamicSpeedDetails:
     out: RouteSpanDynamicSpeedDetails = {}  # type: ignore[typeddict-item]
     if data.get("BestCaseSpeed") is not None:
         out["best_case_speed"] = float(data["BestCaseSpeed"])
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RouteSpanDynamicSpeedDetails:
     return out
 
 
-def redact_sensitive(value: RouteSpanDynamicSpeedDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RouteSpanDynamicSpeedDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "best_case_speed" in value:
         out["best_case_speed"] = "*** Sensitive Data Redacted ***"

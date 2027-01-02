@@ -11,10 +11,10 @@ ReviewPolicyLevelList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReviewPolicyLevelList) -> list:
+def _serialize_aws_json_1_1(value: ReviewPolicyLevelList) -> list:
     import capo_mturk.types.review_policy_level
 
     out: list = []
     for item in value:
-        out.append(capo_mturk.types.review_policy_level.serialize_aws_json_1_1(item))
+        out.append(capo_mturk.types.review_policy_level._serialize_aws_json_1_1(item))
     return out

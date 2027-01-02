@@ -52,71 +52,71 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "BlueGreenDeploymentNotFoundFault":
-            raise capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault.from_query(
+            raise capo_rds.errors.blue_green_deployment_not_found_fault.BlueGreenDeploymentNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "BranchNotFound":
-            raise capo_rds.errors.branch_not_found_fault.BranchNotFoundFault.from_query(
+            raise capo_rds.errors.branch_not_found_fault.BranchNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DataGroupNotFoundFault":
-            raise capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault.from_query(
+            raise capo_rds.errors.data_group_not_found_fault.DataGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBCapacityReservationNotFound":
-            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault.from_query(
+            raise capo_rds.errors.db_capacity_reservation_not_found_fault.DBCapacityReservationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterGroupAutomatedBackupNotFound":
-            raise capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_group_automated_backup_not_found_fault.DBClusterGroupAutomatedBackupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterGroupNotFound":
-            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_group_not_found_fault.DBClusterGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterGroupSnapshotNotFound":
-            raise capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_group_snapshot_not_found_fault.DBClusterGroupSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterNotFoundFault":
-            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_rds.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_rds.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyEndpointNotFoundFault":
-            raise capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyNotFoundFault":
-            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_not_found_fault.DBProxyNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyTargetGroupNotFoundFault":
-            raise capo_rds.errors.db_proxy_target_group_not_found_fault.DBProxyTargetGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_target_group_not_found_fault.DBProxyTargetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBShardGroupNotFound":
-            raise capo_rds.errors.db_shard_group_not_found_fault.DBShardGroupNotFoundFault.from_query(
+            raise capo_rds.errors.db_shard_group_not_found_fault.DBShardGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSnapshotNotFound":
-            raise capo_rds.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault.from_query(
+            raise capo_rds.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSnapshotTenantDatabaseNotFoundFault":
-            raise capo_rds.errors.db_snapshot_tenant_database_not_found_fault.DBSnapshotTenantDatabaseNotFoundFault.from_query(
+            raise capo_rds.errors.db_snapshot_tenant_database_not_found_fault.DBSnapshotTenantDatabaseNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "IntegrationNotFoundFault":
-            raise capo_rds.errors.integration_not_found_fault.IntegrationNotFoundFault.from_query(
+            raise capo_rds.errors.integration_not_found_fault.IntegrationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "TenantDatabaseNotFound":
-            raise capo_rds.errors.tenant_database_not_found_fault.TenantDatabaseNotFoundFault.from_query(
+            raise capo_rds.errors.tenant_database_not_found_fault.TenantDatabaseNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -129,7 +129,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ListTagsForResourceResult")
     out: capo_rds.types.tag_list_message.TagListMessage = (
-        capo_rds.types.tag_list_message.deserialize_query(
+        capo_rds.types.tag_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -142,7 +142,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ListTagsForResourceResult")
     out: capo_rds.types.tag_list_message.TagListMessage = (
-        capo_rds.types.tag_list_message.deserialize_query(
+        capo_rds.types.tag_list_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -195,7 +195,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListTagsForResource"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.list_tags_for_resource_message.serialize_query(input_, pairs, "")
+    capo_rds.types.list_tags_for_resource_message._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

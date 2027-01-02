@@ -51,13 +51,13 @@ class OAuthCredentialProviderConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
+def _deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
     out: OAuthCredentialProviderConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("allowedGrantTypes") is not None:
         import capo_credentialbroker_control.types.allowed_grant_types
 
         out["allowed_grant_types"] = (
-            capo_credentialbroker_control.types.allowed_grant_types.deserialize_json(
+            capo_credentialbroker_control.types.allowed_grant_types._deserialize_json(
                 data["allowedGrantTypes"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
         import capo_credentialbroker_control.types.o_auth_vendor_configuration_output
 
         out["vendor_configuration_output"] = (
-            capo_credentialbroker_control.types.o_auth_vendor_configuration_output.deserialize_json(
+            capo_credentialbroker_control.types.o_auth_vendor_configuration_output._deserialize_json(
                 data["vendorConfigurationOutput"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
         import capo_credentialbroker_control.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.deserialize_json(
+            capo_credentialbroker_control.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
         import capo_credentialbroker_control.types.encryption_source
 
         out["encryption_source"] = (
-            capo_credentialbroker_control.types.encryption_source.deserialize_json(
+            capo_credentialbroker_control.types.encryption_source._deserialize_json(
                 data["encryptionSource"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
         import capo_credentialbroker_control.types.allowed_session_binding_urls
 
         out["allowed_session_binding_urls"] = (
-            capo_credentialbroker_control.types.allowed_session_binding_urls.deserialize_json(
+            capo_credentialbroker_control.types.allowed_session_binding_urls._deserialize_json(
                 data["allowedSessionBindingUrls"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> OAuthCredentialProviderConfigurationOutput:
         import capo_credentialbroker_control.types.callback_urls
 
         out["callback_urls"] = (
-            capo_credentialbroker_control.types.callback_urls.deserialize_json(
+            capo_credentialbroker_control.types.callback_urls._deserialize_json(
                 data["callbackUrls"]
             )
         )

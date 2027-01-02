@@ -7,5 +7,5 @@ EventFilterCondition: TypeAlias = Literal["HAS_EVENTS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventFilterCondition) -> str:
+def _serialize_json(value: EventFilterCondition) -> str:
     return value

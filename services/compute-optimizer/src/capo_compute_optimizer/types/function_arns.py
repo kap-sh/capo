@@ -9,10 +9,10 @@ FunctionArns: TypeAlias = list["capo_compute_optimizer.types.function_arn.Functi
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FunctionArns) -> list:
+def _serialize_aws_json_1_0(value: FunctionArns) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FunctionArns) -> list:
+def _serialize_cbor(value: FunctionArns) -> list:
     return list(value)

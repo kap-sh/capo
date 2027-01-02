@@ -50,7 +50,7 @@ class Resource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Resource) -> dict:
+def _serialize_json(value: Resource) -> dict:
     out: dict = {}
     if "type" in value:
         out["Type"] = value["type"]
@@ -59,7 +59,7 @@ def serialize_json(value: Resource) -> dict:
     if "partition" in value:
         import capo_securityhub.types.partition
 
-        out["Partition"] = capo_securityhub.types.partition.serialize_json(
+        out["Partition"] = capo_securityhub.types.partition._serialize_json(
             value["partition"]
         )
     if "region" in value:
@@ -67,13 +67,13 @@ def serialize_json(value: Resource) -> dict:
     if "provider" in value:
         import capo_securityhub.types.cloud_provider_name
 
-        out["Provider"] = capo_securityhub.types.cloud_provider_name.serialize_json(
+        out["Provider"] = capo_securityhub.types.cloud_provider_name._serialize_json(
             value["provider"]
         )
     if "owner" in value:
         import capo_securityhub.types.resource_owner
 
-        out["Owner"] = capo_securityhub.types.resource_owner.serialize_json(
+        out["Owner"] = capo_securityhub.types.resource_owner._serialize_json(
             value["owner"]
         )
     if "resource_role" in value:
@@ -81,19 +81,19 @@ def serialize_json(value: Resource) -> dict:
     if "tags" in value:
         import capo_securityhub.types.field_map
 
-        out["Tags"] = capo_securityhub.types.field_map.serialize_json(value["tags"])
+        out["Tags"] = capo_securityhub.types.field_map._serialize_json(value["tags"])
     if "data_classification" in value:
         import capo_securityhub.types.data_classification_details
 
         out["DataClassification"] = (
-            capo_securityhub.types.data_classification_details.serialize_json(
+            capo_securityhub.types.data_classification_details._serialize_json(
                 value["data_classification"]
             )
         )
     if "details" in value:
         import capo_securityhub.types.resource_details
 
-        out["Details"] = capo_securityhub.types.resource_details.serialize_json(
+        out["Details"] = capo_securityhub.types.resource_details._serialize_json(
             value["details"]
         )
     if "application_name" in value:
@@ -103,7 +103,7 @@ def serialize_json(value: Resource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Resource:
+def _deserialize_json(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> Resource:
     if data.get("Partition") is not None:
         import capo_securityhub.types.partition
 
-        out["partition"] = capo_securityhub.types.partition.deserialize_json(
+        out["partition"] = capo_securityhub.types.partition._deserialize_json(
             data["Partition"]
         )
     if data.get("Region") is not None:
@@ -120,13 +120,13 @@ def deserialize_json(data: dict) -> Resource:
     if data.get("Provider") is not None:
         import capo_securityhub.types.cloud_provider_name
 
-        out["provider"] = capo_securityhub.types.cloud_provider_name.deserialize_json(
+        out["provider"] = capo_securityhub.types.cloud_provider_name._deserialize_json(
             data["Provider"]
         )
     if data.get("Owner") is not None:
         import capo_securityhub.types.resource_owner
 
-        out["owner"] = capo_securityhub.types.resource_owner.deserialize_json(
+        out["owner"] = capo_securityhub.types.resource_owner._deserialize_json(
             data["Owner"]
         )
     if data.get("ResourceRole") is not None:
@@ -134,19 +134,19 @@ def deserialize_json(data: dict) -> Resource:
     if data.get("Tags") is not None:
         import capo_securityhub.types.field_map
 
-        out["tags"] = capo_securityhub.types.field_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_securityhub.types.field_map._deserialize_json(data["Tags"])
     if data.get("DataClassification") is not None:
         import capo_securityhub.types.data_classification_details
 
         out["data_classification"] = (
-            capo_securityhub.types.data_classification_details.deserialize_json(
+            capo_securityhub.types.data_classification_details._deserialize_json(
                 data["DataClassification"]
             )
         )
     if data.get("Details") is not None:
         import capo_securityhub.types.resource_details
 
-        out["details"] = capo_securityhub.types.resource_details.deserialize_json(
+        out["details"] = capo_securityhub.types.resource_details._deserialize_json(
             data["Details"]
         )
     if data.get("ApplicationName") is not None:

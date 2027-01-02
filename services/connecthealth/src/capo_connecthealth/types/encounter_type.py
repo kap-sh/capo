@@ -9,9 +9,9 @@ EncounterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EncounterType) -> str:
+def _serialize_json(value: EncounterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EncounterType:
+def _deserialize_json(data: str) -> EncounterType:
     return cast(EncounterType, data)

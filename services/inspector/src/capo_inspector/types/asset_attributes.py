@@ -41,7 +41,7 @@ class AssetAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssetAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> AssetAttributes:
     out: AssetAttributes = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]
@@ -59,19 +59,19 @@ def deserialize_aws_json_1_1(data: dict) -> AssetAttributes:
         import capo_inspector.types.ipv4_address_list
 
         out["ipv4_addresses"] = (
-            capo_inspector.types.ipv4_address_list.deserialize_aws_json_1_1(
+            capo_inspector.types.ipv4_address_list._deserialize_aws_json_1_1(
                 data["ipv4Addresses"]
             )
         )
     if data.get("tags") is not None:
         import capo_inspector.types.tags
 
-        out["tags"] = capo_inspector.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_inspector.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("networkInterfaces") is not None:
         import capo_inspector.types.network_interfaces
 
         out["network_interfaces"] = (
-            capo_inspector.types.network_interfaces.deserialize_aws_json_1_1(
+            capo_inspector.types.network_interfaces._deserialize_aws_json_1_1(
                 data["networkInterfaces"]
             )
         )

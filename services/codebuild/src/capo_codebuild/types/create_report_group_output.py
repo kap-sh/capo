@@ -14,13 +14,13 @@ class CreateReportGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateReportGroupOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateReportGroupOutput:
     out: CreateReportGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("reportGroup") is not None:
         import capo_codebuild.types.report_group
 
         out["report_group"] = (
-            capo_codebuild.types.report_group.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_group._deserialize_aws_json_1_1(
                 data["reportGroup"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> CreateReportGroupOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateReportGroupOutput:
+def _deserialize_cbor(data: dict) -> CreateReportGroupOutput:
     out: CreateReportGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("reportGroup") is not None:
         import capo_codebuild.types.report_group
 
-        out["report_group"] = capo_codebuild.types.report_group.deserialize_cbor(
+        out["report_group"] = capo_codebuild.types.report_group._deserialize_cbor(
             data["reportGroup"]
         )
     return out

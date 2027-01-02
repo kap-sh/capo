@@ -50,7 +50,7 @@ CustomConsolidationConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
+def _serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomConsolidationConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -59,7 +59,7 @@ def serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input
 
         return {
-            "semanticConsolidationOverride": capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input.serialize_json(
+            "semanticConsolidationOverride": capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input._serialize_json(
                 value["semanticConsolidationOverride"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input
 
         return {
-            "summaryConsolidationOverride": capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input.serialize_json(
+            "summaryConsolidationOverride": capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input._serialize_json(
                 value["summaryConsolidationOverride"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input
 
         return {
-            "userPreferenceConsolidationOverride": capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input.serialize_json(
+            "userPreferenceConsolidationOverride": capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input._serialize_json(
                 value["userPreferenceConsolidationOverride"]
             )
         }
@@ -83,7 +83,7 @@ def serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input
 
         return {
-            "episodicConsolidationOverride": capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input.serialize_json(
+            "episodicConsolidationOverride": capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input._serialize_json(
                 value["episodicConsolidationOverride"]
             )
         }
@@ -93,13 +93,13 @@ def serialize_json(value: CustomConsolidationConfigurationInput) -> dict:
         )
 
 
-def redact_sensitive(value: CustomConsolidationConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CustomConsolidationConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "semanticConsolidationOverride" in value:
         import capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input
 
         out["semanticConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input._redact_sensitive(
                 value["semanticConsolidationOverride"]
             )
         )
@@ -107,7 +107,7 @@ def redact_sensitive(value: CustomConsolidationConfigurationInput) -> dict[str, 
         import capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input
 
         out["summaryConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.summary_override_consolidation_configuration_input._redact_sensitive(
                 value["summaryConsolidationOverride"]
             )
         )
@@ -115,7 +115,7 @@ def redact_sensitive(value: CustomConsolidationConfigurationInput) -> dict[str, 
         import capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input
 
         out["userPreferenceConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.user_preference_override_consolidation_configuration_input._redact_sensitive(
                 value["userPreferenceConsolidationOverride"]
             )
         )
@@ -123,7 +123,7 @@ def redact_sensitive(value: CustomConsolidationConfigurationInput) -> dict[str, 
         import capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input
 
         out["episodicConsolidationOverride"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_override_consolidation_configuration_input._redact_sensitive(
                 value["episodicConsolidationOverride"]
             )
         )

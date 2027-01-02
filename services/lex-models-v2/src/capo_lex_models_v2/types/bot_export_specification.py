@@ -17,14 +17,14 @@ class BotExportSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BotExportSpecification) -> dict:
+def _serialize_json(value: BotExportSpecification) -> dict:
     out: dict = {}
     out["botId"] = value["bot_id"]
     out["botVersion"] = value["bot_version"]
     return out
 
 
-def deserialize_json(data: dict) -> BotExportSpecification:
+def _deserialize_json(data: dict) -> BotExportSpecification:
     out: BotExportSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]

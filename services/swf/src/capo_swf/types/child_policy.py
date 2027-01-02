@@ -10,9 +10,9 @@ ChildPolicy: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChildPolicy) -> str:
+def _serialize_aws_json_1_0(value: ChildPolicy) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ChildPolicy:
+def _deserialize_aws_json_1_0(data: str) -> ChildPolicy:
     return cast(ChildPolicy, data)

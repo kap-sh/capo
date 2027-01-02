@@ -22,7 +22,7 @@ class ListBatchLoadTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBatchLoadTasksRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListBatchLoadTasksRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: ListBatchLoadTasksRequest) -> dict:
         import capo_timestream_write.types.batch_load_status
 
         out["TaskStatus"] = (
-            capo_timestream_write.types.batch_load_status.serialize_aws_json_1_0(
+            capo_timestream_write.types.batch_load_status._serialize_aws_json_1_0(
                 value["task_status"]
             )
         )

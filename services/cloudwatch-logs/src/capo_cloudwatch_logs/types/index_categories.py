@@ -11,12 +11,12 @@ IndexCategories: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IndexCategories) -> list:
+def _serialize_aws_json_1_1(value: IndexCategories) -> list:
     import capo_cloudwatch_logs.types.index_category
 
     out: list = []
     for item in value:
         out.append(
-            capo_cloudwatch_logs.types.index_category.serialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.index_category._serialize_aws_json_1_1(item)
         )
     return out

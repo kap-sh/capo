@@ -23,12 +23,12 @@ ContractDetails: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContractDetails:
+def _deserialize_aws_json_1_0(data: dict) -> ContractDetails:
     if data.get("privatePricingAddendum") is not None:
         import capo_billing.types.private_pricing_addendum
 
         return {
-            "privatePricingAddendum": capo_billing.types.private_pricing_addendum.deserialize_aws_json_1_0(
+            "privatePricingAddendum": capo_billing.types.private_pricing_addendum._deserialize_aws_json_1_0(
                 data["privatePricingAddendum"]
             )
         }
@@ -41,13 +41,13 @@ def deserialize_aws_json_1_0(data: dict) -> ContractDetails:
         raise DeserializationError("ContractDetails: no recognized variant key")
 
 
-def redact_sensitive(value: ContractDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ContractDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "privatePricingAddendum" in value:
         import capo_billing.types.private_pricing_addendum
 
         out["privatePricingAddendum"] = (
-            capo_billing.types.private_pricing_addendum.redact_sensitive(
+            capo_billing.types.private_pricing_addendum._redact_sensitive(
                 value["privatePricingAddendum"]
             )
         )

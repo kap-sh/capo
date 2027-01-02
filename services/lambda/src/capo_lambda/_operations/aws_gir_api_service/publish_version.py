@@ -61,35 +61,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CodeStorageExceededException":
-            raise capo_lambda.errors.code_storage_exceeded_exception.CodeStorageExceededException.from_json(
+            raise capo_lambda.errors.code_storage_exceeded_exception.CodeStorageExceededException._from_json(
                 data, message, response=response
             )
         case "FunctionVersionsPerCapacityProviderLimitExceededException":
-            raise capo_lambda.errors.function_versions_per_capacity_provider_limit_exceeded_exception.FunctionVersionsPerCapacityProviderLimitExceededException.from_json(
+            raise capo_lambda.errors.function_versions_per_capacity_provider_limit_exceeded_exception.FunctionVersionsPerCapacityProviderLimitExceededException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "PreconditionFailedException":
-            raise capo_lambda.errors.precondition_failed_exception.PreconditionFailedException.from_json(
+            raise capo_lambda.errors.precondition_failed_exception.PreconditionFailedException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_lambda.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_lambda.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_lambda.errors.service_exception.ServiceException.from_json(
+            raise capo_lambda.errors.service_exception.ServiceException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_lambda.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_lambda.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.function_configuration.FunctionConfiguration:
     out: capo_lambda.types.function_configuration.FunctionConfiguration = (
-        capo_lambda.types.function_configuration.deserialize_json(
+        capo_lambda.types.function_configuration._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -111,7 +111,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.function_configuration.FunctionConfiguration:
     out: capo_lambda.types.function_configuration.FunctionConfiguration = (
-        capo_lambda.types.function_configuration.deserialize_json(
+        capo_lambda.types.function_configuration._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -163,7 +163,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_lambda.types.publish_version_request.serialize_json(input_),
+        capo_lambda.types.publish_version_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

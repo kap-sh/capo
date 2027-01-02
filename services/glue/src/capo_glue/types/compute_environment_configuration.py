@@ -45,7 +45,7 @@ class ComputeEnvironmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
     out: ComputeEnvironmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
         import capo_glue.types.compute_environment
 
         out["compute_environment"] = (
-            capo_glue.types.compute_environment.deserialize_aws_json_1_1(
+            capo_glue.types.compute_environment._deserialize_aws_json_1_1(
                 data["ComputeEnvironment"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
         import capo_glue.types.authentication_types
 
         out["supported_authentication_types"] = (
-            capo_glue.types.authentication_types.deserialize_aws_json_1_1(
+            capo_glue.types.authentication_types._deserialize_aws_json_1_1(
                 data["SupportedAuthenticationTypes"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
         import capo_glue.types.properties_map
 
         out["connection_options"] = (
-            capo_glue.types.properties_map.deserialize_aws_json_1_1(
+            capo_glue.types.properties_map._deserialize_aws_json_1_1(
                 data["ConnectionOptions"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
         import capo_glue.types.property_name_overrides
 
         out["connection_property_name_overrides"] = (
-            capo_glue.types.property_name_overrides.deserialize_aws_json_1_1(
+            capo_glue.types.property_name_overrides._deserialize_aws_json_1_1(
                 data["ConnectionPropertyNameOverrides"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
         import capo_glue.types.property_name_overrides
 
         out["connection_option_name_overrides"] = (
-            capo_glue.types.property_name_overrides.deserialize_aws_json_1_1(
+            capo_glue.types.property_name_overrides._deserialize_aws_json_1_1(
                 data["ConnectionOptionNameOverrides"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeEnvironmentConfiguration:
         import capo_glue.types.list_of_string
 
         out["connection_properties_required_overrides"] = (
-            capo_glue.types.list_of_string.deserialize_aws_json_1_1(
+            capo_glue.types.list_of_string._deserialize_aws_json_1_1(
                 data["ConnectionPropertiesRequiredOverrides"]
             )
         )

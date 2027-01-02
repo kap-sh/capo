@@ -11,7 +11,7 @@ AssociatedTemplateAndRuleList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedTemplateAndRuleList:
+def _deserialize_json(data: list) -> AssociatedTemplateAndRuleList:
     import capo_network_security_manager.types.associated_template_or_rule
 
     out: AssociatedTemplateAndRuleList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AssociatedTemplateAndRuleList:
         if item is None:
             continue
         out.append(
-            capo_network_security_manager.types.associated_template_or_rule.deserialize_json(
+            capo_network_security_manager.types.associated_template_or_rule._deserialize_json(
                 item
             )
         )

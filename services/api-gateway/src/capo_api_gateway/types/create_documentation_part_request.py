@@ -21,12 +21,14 @@ class CreateDocumentationPartRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDocumentationPartRequest) -> dict:
+def _serialize_json(value: CreateDocumentationPartRequest) -> dict:
     out: dict = {}
     import capo_api_gateway.types.documentation_part_location
 
-    out["location"] = capo_api_gateway.types.documentation_part_location.serialize_json(
-        value["location"]
+    out["location"] = (
+        capo_api_gateway.types.documentation_part_location._serialize_json(
+            value["location"]
+        )
     )
     out["properties"] = value["properties"]
     return out

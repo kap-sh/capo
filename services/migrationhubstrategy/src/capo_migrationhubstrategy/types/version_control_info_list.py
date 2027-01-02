@@ -11,7 +11,7 @@ VersionControlInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VersionControlInfoList:
+def _deserialize_json(data: list) -> VersionControlInfoList:
     import capo_migrationhubstrategy.types.version_control_info
 
     out: VersionControlInfoList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> VersionControlInfoList:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.version_control_info.deserialize_json(item)
+            capo_migrationhubstrategy.types.version_control_info._deserialize_json(item)
         )
     return out

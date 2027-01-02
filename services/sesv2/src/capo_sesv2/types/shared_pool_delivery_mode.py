@@ -11,9 +11,9 @@ SharedPoolDeliveryMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SharedPoolDeliveryMode) -> str:
+def _serialize_json(value: SharedPoolDeliveryMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SharedPoolDeliveryMode:
+def _deserialize_json(data: str) -> SharedPoolDeliveryMode:
     return cast(SharedPoolDeliveryMode, data)

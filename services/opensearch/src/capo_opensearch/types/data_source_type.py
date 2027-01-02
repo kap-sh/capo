@@ -19,7 +19,7 @@ DataSourceType: TypeAlias = DataSourceTypeS3GlueDataCatalogMember | UnknownUnion
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceType) -> dict:
+def _serialize_json(value: DataSourceType) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataSourceType: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: DataSourceType) -> dict:
         import capo_opensearch.types.s3_glue_data_catalog
 
         return {
-            "S3GlueDataCatalog": capo_opensearch.types.s3_glue_data_catalog.serialize_json(
+            "S3GlueDataCatalog": capo_opensearch.types.s3_glue_data_catalog._serialize_json(
                 value["S3GlueDataCatalog"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: DataSourceType) -> dict:
         raise SerializationError("DataSourceType: no variant present")
 
 
-def deserialize_json(data: dict) -> DataSourceType:
+def _deserialize_json(data: dict) -> DataSourceType:
     if data.get("S3GlueDataCatalog") is not None:
         import capo_opensearch.types.s3_glue_data_catalog
 
         return {
-            "S3GlueDataCatalog": capo_opensearch.types.s3_glue_data_catalog.deserialize_json(
+            "S3GlueDataCatalog": capo_opensearch.types.s3_glue_data_catalog._deserialize_json(
                 data["S3GlueDataCatalog"]
             )
         }

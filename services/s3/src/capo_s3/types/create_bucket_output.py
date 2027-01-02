@@ -21,6 +21,6 @@ class CreateBucketOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateBucketOutput:
+def _deserialize_xml(el: Element) -> CreateBucketOutput:
     out: CreateBucketOutput = {}  # type: ignore[typeddict-item]
     return out

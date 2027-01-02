@@ -8,11 +8,11 @@ class RemoteAgentSigV4Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAgentSigV4Configuration) -> dict:
+def _serialize_json(value: RemoteAgentSigV4Configuration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> RemoteAgentSigV4Configuration:
+def _deserialize_json(data: dict) -> RemoteAgentSigV4Configuration:
     out: RemoteAgentSigV4Configuration = {}  # type: ignore[typeddict-item]
     return out

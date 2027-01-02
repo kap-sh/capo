@@ -9,5 +9,5 @@ FaceModelVersionList: TypeAlias = list["capo_rekognition.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FaceModelVersionList:
+def _deserialize_aws_json_1_1(data: list) -> FaceModelVersionList:
     return [item for item in data if item is not None]

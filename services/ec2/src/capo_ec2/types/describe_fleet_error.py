@@ -26,14 +26,14 @@ class DescribeFleetError(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeFleetError:
+def _deserialize_ec2_query(el: Element) -> DescribeFleetError:
     out: DescribeFleetError = {}  # type: ignore[typeddict-item]
     child_launch_template_and_overrides = el.find("launchTemplateAndOverrides")
     if child_launch_template_and_overrides is not None:
         import capo_ec2.types.launch_template_and_overrides_response
 
         out["launch_template_and_overrides"] = (
-            capo_ec2.types.launch_template_and_overrides_response.deserialize_ec2_query(
+            capo_ec2.types.launch_template_and_overrides_response._deserialize_ec2_query(
                 child_launch_template_and_overrides
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> DescribeFleetError:
     if child_lifecycle is not None:
         import capo_ec2.types.instance_lifecycle
 
-        out["lifecycle"] = capo_ec2.types.instance_lifecycle.deserialize_ec2_query(
+        out["lifecycle"] = capo_ec2.types.instance_lifecycle._deserialize_ec2_query(
             child_lifecycle
         )
     child_error_code = el.find("errorCode")

@@ -119,7 +119,7 @@ class Scope:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScope")
         )
         input_: capo_network_security_manager.types.create_scope_input.CreateScopeInput = {
@@ -186,7 +186,7 @@ class Scope:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScope")
         )
         input_: capo_network_security_manager.types.get_scope_input.GetScopeInput = {
@@ -259,7 +259,7 @@ class Scope:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScope")
         )
         input_: capo_network_security_manager.types.update_scope_input.UpdateScopeInput = {
@@ -321,7 +321,7 @@ class Scope:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScope")
         )
         input_: capo_network_security_manager.types.delete_scope_input.DeleteScopeInput = {
@@ -385,7 +385,7 @@ class Scope:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScopes")
         )
         input_: capo_network_security_manager.types.list_scopes_input.ListScopesInput = {}
@@ -453,7 +453,7 @@ class Scope:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScopeSnapshot")
         )
         input_: capo_network_security_manager.types.create_scope_snapshot_input.CreateScopeSnapshotInput = {
@@ -521,7 +521,7 @@ class Scope:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScopeSnapshots")
         )
         input_: capo_network_security_manager.types.list_scope_snapshots_input.ListScopeSnapshotsInput = {
@@ -609,7 +609,7 @@ class AsyncScope:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScope")
         )
         input_: capo_network_security_manager.types.create_scope_input.CreateScopeInput = {
@@ -677,7 +677,7 @@ class AsyncScope:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetScope")
         )
         input_: capo_network_security_manager.types.get_scope_input.GetScopeInput = {
@@ -751,7 +751,7 @@ class AsyncScope:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateScope")
         )
         input_: capo_network_security_manager.types.update_scope_input.UpdateScopeInput = {
@@ -814,7 +814,7 @@ class AsyncScope:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteScope")
         )
         input_: capo_network_security_manager.types.delete_scope_input.DeleteScopeInput = {
@@ -879,7 +879,7 @@ class AsyncScope:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScopes")
         )
         input_: capo_network_security_manager.types.list_scopes_input.ListScopesInput = {}
@@ -948,7 +948,7 @@ class AsyncScope:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateScopeSnapshot")
         )
         input_: capo_network_security_manager.types.create_scope_snapshot_input.CreateScopeSnapshotInput = {
@@ -1017,7 +1017,7 @@ class AsyncScope:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListScopeSnapshots")
         )
         input_: capo_network_security_manager.types.list_scope_snapshots_input.ListScopeSnapshotsInput = {

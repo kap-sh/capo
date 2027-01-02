@@ -25,7 +25,7 @@ class AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails,
 ) -> dict:
     out: dict = {}
@@ -37,14 +37,14 @@ def serialize_json(
         import capo_securityhub.types.non_empty_string_list
 
         out["Permissions"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["permissions"]
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails:
     out: AwsEcsTaskDefinitionContainerDefinitionsLinuxParametersDevicesDetails = {}  # type: ignore[typeddict-item]
@@ -56,7 +56,7 @@ def deserialize_json(
         import capo_securityhub.types.non_empty_string_list
 
         out["permissions"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["Permissions"]
             )
         )

@@ -9,9 +9,9 @@ AgentInsightStoreEnablementStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentInsightStoreEnablementStatus) -> str:
+def _serialize_json(value: AgentInsightStoreEnablementStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AgentInsightStoreEnablementStatus:
+def _deserialize_json(data: str) -> AgentInsightStoreEnablementStatus:
     return cast(AgentInsightStoreEnablementStatus, data)

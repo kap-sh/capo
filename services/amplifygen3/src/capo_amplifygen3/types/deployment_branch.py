@@ -22,7 +22,7 @@ class DeploymentBranch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentBranch:
+def _deserialize_json(data: dict) -> DeploymentBranch:
     out: DeploymentBranch = {}  # type: ignore[typeddict-item]
     if data.get("BranchName") is not None:
         out["branch_name"] = data["BranchName"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> DeploymentBranch:
         import capo_amplifygen3.types.deployment_branch_backend
 
         out["backend"] = (
-            capo_amplifygen3.types.deployment_branch_backend.deserialize_json(
+            capo_amplifygen3.types.deployment_branch_backend._deserialize_json(
                 data["Backend"]
             )
         )

@@ -14,7 +14,7 @@ class ModifyAccountResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModifyAccountResult:
+def _deserialize_aws_json_1_1(data: dict) -> ModifyAccountResult:
     out: ModifyAccountResult = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModifyAccountResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ModifyAccountResult:
+def _deserialize_cbor(data: dict) -> ModifyAccountResult:
     out: ModifyAccountResult = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]

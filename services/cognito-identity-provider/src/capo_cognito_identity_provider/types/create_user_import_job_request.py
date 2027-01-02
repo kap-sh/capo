@@ -27,7 +27,7 @@ class CreateUserImportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateUserImportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateUserImportJobRequest) -> dict:
     out: dict = {}
     out["JobName"] = value["job_name"]
     out["UserPoolId"] = value["user_pool_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: CreateUserImportJobRequest) -> dict:
         import capo_cognito_identity_provider.types.password_hashing_algorithm_type
 
         out["PasswordHashingAlgorithm"] = (
-            capo_cognito_identity_provider.types.password_hashing_algorithm_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.password_hashing_algorithm_type._serialize_aws_json_1_1(
                 value["password_hashing_algorithm"]
             )
         )

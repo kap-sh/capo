@@ -22,7 +22,7 @@ class DescribeSlackChannelConfigurationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSlackChannelConfigurationsRequest) -> dict:
+def _serialize_json(value: DescribeSlackChannelConfigurationsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

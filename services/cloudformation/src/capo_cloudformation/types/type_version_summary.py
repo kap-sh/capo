@@ -41,13 +41,13 @@ class TypeVersionSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TypeVersionSummary:
+def _deserialize_query(el: Element) -> TypeVersionSummary:
     out: TypeVersionSummary = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_cloudformation.types.registry_type
 
-        out["type"] = capo_cloudformation.types.registry_type.deserialize_query(
+        out["type"] = capo_cloudformation.types.registry_type._deserialize_query(
             child_type
         )
     child_type_name = el.find("TypeName")
@@ -68,7 +68,7 @@ def deserialize_query(el: Element) -> TypeVersionSummary:
     if child_time_created is not None:
         import capo_cloudformation.types.timestamp
 
-        out["time_created"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["time_created"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_time_created
         )
     child_description = el.find("Description")

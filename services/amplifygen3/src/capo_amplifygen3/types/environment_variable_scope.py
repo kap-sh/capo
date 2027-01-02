@@ -11,9 +11,9 @@ EnvironmentVariableScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentVariableScope) -> str:
+def _serialize_json(value: EnvironmentVariableScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EnvironmentVariableScope:
+def _deserialize_json(data: str) -> EnvironmentVariableScope:
     return cast(EnvironmentVariableScope, data)

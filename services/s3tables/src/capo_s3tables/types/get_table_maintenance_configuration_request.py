@@ -20,6 +20,6 @@ class GetTableMaintenanceConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableMaintenanceConfigurationRequest) -> dict:
+def _serialize_json(value: GetTableMaintenanceConfigurationRequest) -> dict:
     out: dict = {}
     return out

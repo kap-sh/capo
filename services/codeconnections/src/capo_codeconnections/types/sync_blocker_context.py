@@ -19,7 +19,7 @@ class SyncBlockerContext(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncBlockerContext:
+def _deserialize_aws_json_1_0(data: dict) -> SyncBlockerContext:
     out: SyncBlockerContext = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncBlockerContext:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SyncBlockerContext:
+def _deserialize_cbor(data: dict) -> SyncBlockerContext:
     out: SyncBlockerContext = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

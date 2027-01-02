@@ -19,7 +19,7 @@ class ListAssessmentControlInsightsByControlDomainResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> ListAssessmentControlInsightsByControlDomainResponse:
     out: ListAssessmentControlInsightsByControlDomainResponse = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_json(
         import capo_auditmanager.types.control_insights_metadata_by_assessment
 
         out["control_insights_by_assessment"] = (
-            capo_auditmanager.types.control_insights_metadata_by_assessment.deserialize_json(
+            capo_auditmanager.types.control_insights_metadata_by_assessment._deserialize_json(
                 data["controlInsightsByAssessment"]
             )
         )

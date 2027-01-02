@@ -31,18 +31,18 @@ class ResolutionTechniques(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolutionTechniques) -> dict:
+def _serialize_json(value: ResolutionTechniques) -> dict:
     out: dict = {}
     import capo_entityresolution.types.resolution_type
 
-    out["resolutionType"] = capo_entityresolution.types.resolution_type.serialize_json(
+    out["resolutionType"] = capo_entityresolution.types.resolution_type._serialize_json(
         value["resolution_type"]
     )
     if "rule_based_properties" in value:
         import capo_entityresolution.types.rule_based_properties
 
         out["ruleBasedProperties"] = (
-            capo_entityresolution.types.rule_based_properties.serialize_json(
+            capo_entityresolution.types.rule_based_properties._serialize_json(
                 value["rule_based_properties"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: ResolutionTechniques) -> dict:
         import capo_entityresolution.types.rule_condition_properties
 
         out["ruleConditionProperties"] = (
-            capo_entityresolution.types.rule_condition_properties.serialize_json(
+            capo_entityresolution.types.rule_condition_properties._serialize_json(
                 value["rule_condition_properties"]
             )
         )
@@ -60,20 +60,20 @@ def serialize_json(value: ResolutionTechniques) -> dict:
         import capo_entityresolution.types.provider_properties
 
         out["providerProperties"] = (
-            capo_entityresolution.types.provider_properties.serialize_json(
+            capo_entityresolution.types.provider_properties._serialize_json(
                 value["provider_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResolutionTechniques:
+def _deserialize_json(data: dict) -> ResolutionTechniques:
     out: ResolutionTechniques = {}  # type: ignore[typeddict-item]
     if data.get("resolutionType") is not None:
         import capo_entityresolution.types.resolution_type
 
         out["resolution_type"] = (
-            capo_entityresolution.types.resolution_type.deserialize_json(
+            capo_entityresolution.types.resolution_type._deserialize_json(
                 data["resolutionType"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> ResolutionTechniques:
         import capo_entityresolution.types.rule_based_properties
 
         out["rule_based_properties"] = (
-            capo_entityresolution.types.rule_based_properties.deserialize_json(
+            capo_entityresolution.types.rule_based_properties._deserialize_json(
                 data["ruleBasedProperties"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> ResolutionTechniques:
         import capo_entityresolution.types.rule_condition_properties
 
         out["rule_condition_properties"] = (
-            capo_entityresolution.types.rule_condition_properties.deserialize_json(
+            capo_entityresolution.types.rule_condition_properties._deserialize_json(
                 data["ruleConditionProperties"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> ResolutionTechniques:
         import capo_entityresolution.types.provider_properties
 
         out["provider_properties"] = (
-            capo_entityresolution.types.provider_properties.deserialize_json(
+            capo_entityresolution.types.provider_properties._deserialize_json(
                 data["providerProperties"]
             )
         )

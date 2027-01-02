@@ -14,13 +14,13 @@ class DeleteNetworkConnectorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNetworkConnectorResponse:
+def _deserialize_json(data: dict) -> DeleteNetworkConnectorResponse:
     out: DeleteNetworkConnectorResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.network_connector_status
 
         out["status"] = (
-            capo_amplifygen3.types.network_connector_status.deserialize_json(
+            capo_amplifygen3.types.network_connector_status._deserialize_json(
                 data["Status"]
             )
         )

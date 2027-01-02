@@ -10,5 +10,5 @@ ThrottlingReason: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ThrottlingReason:
+def _deserialize_aws_json_1_1(data: str) -> ThrottlingReason:
     return cast(ThrottlingReason, data)

@@ -29,13 +29,13 @@ class ParameterConstraints(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ParameterConstraints:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterConstraints:
     out: ParameterConstraints = {}  # type: ignore[typeddict-item]
     if data.get("AllowedValues") is not None:
         import capo_service_catalog.types.allowed_values
 
         out["allowed_values"] = (
-            capo_service_catalog.types.allowed_values.deserialize_aws_json_1_1(
+            capo_service_catalog.types.allowed_values._deserialize_aws_json_1_1(
                 data["AllowedValues"]
             )
         )
@@ -55,13 +55,13 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterConstraints:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ParameterConstraints:
+def _deserialize_cbor(data: dict) -> ParameterConstraints:
     out: ParameterConstraints = {}  # type: ignore[typeddict-item]
     if data.get("AllowedValues") is not None:
         import capo_service_catalog.types.allowed_values
 
         out["allowed_values"] = (
-            capo_service_catalog.types.allowed_values.deserialize_cbor(
+            capo_service_catalog.types.allowed_values._deserialize_cbor(
                 data["AllowedValues"]
             )
         )

@@ -16,15 +16,15 @@ class ContinuousScanDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContinuousScanDetails) -> dict:
+def _serialize_json(value: ContinuousScanDetails) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_guardduty.types.timestamp
 
-        out["startTime"] = capo_guardduty.types.timestamp.serialize_json(
+        out["startTime"] = capo_guardduty.types.timestamp._serialize_json(
             value["start_time"]
         )
     import capo_guardduty.types.timestamp
 
-    out["endTime"] = capo_guardduty.types.timestamp.serialize_json(value["end_time"])
+    out["endTime"] = capo_guardduty.types.timestamp._serialize_json(value["end_time"])
     return out

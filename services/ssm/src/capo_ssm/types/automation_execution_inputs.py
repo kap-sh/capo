@@ -35,13 +35,13 @@ class AutomationExecutionInputs(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomationExecutionInputs) -> dict:
+def _serialize_aws_json_1_1(value: AutomationExecutionInputs) -> dict:
     out: dict = {}
     if "parameters" in value:
         import capo_ssm.types.automation_parameter_map
 
         out["Parameters"] = (
-            capo_ssm.types.automation_parameter_map.serialize_aws_json_1_1(
+            capo_ssm.types.automation_parameter_map._serialize_aws_json_1_1(
                 value["parameters"]
             )
         )
@@ -50,20 +50,22 @@ def serialize_aws_json_1_1(value: AutomationExecutionInputs) -> dict:
     if "targets" in value:
         import capo_ssm.types.automation_targets
 
-        out["Targets"] = capo_ssm.types.automation_targets.serialize_aws_json_1_1(
+        out["Targets"] = capo_ssm.types.automation_targets._serialize_aws_json_1_1(
             value["targets"]
         )
     if "target_maps" in value:
         import capo_ssm.types.target_maps
 
-        out["TargetMaps"] = capo_ssm.types.target_maps.serialize_aws_json_1_1(
+        out["TargetMaps"] = capo_ssm.types.target_maps._serialize_aws_json_1_1(
             value["target_maps"]
         )
     if "target_locations" in value:
         import capo_ssm.types.target_locations
 
-        out["TargetLocations"] = capo_ssm.types.target_locations.serialize_aws_json_1_1(
-            value["target_locations"]
+        out["TargetLocations"] = (
+            capo_ssm.types.target_locations._serialize_aws_json_1_1(
+                value["target_locations"]
+            )
         )
     if "target_locations_url" in value:
         out["TargetLocationsURL"] = value["target_locations_url"]

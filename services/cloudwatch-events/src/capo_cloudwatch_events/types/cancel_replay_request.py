@@ -14,7 +14,7 @@ class CancelReplayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelReplayRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelReplayRequest) -> dict:
     out: dict = {}
     out["ReplayName"] = value["replay_name"]
     return out

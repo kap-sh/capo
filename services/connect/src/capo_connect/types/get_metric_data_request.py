@@ -34,26 +34,26 @@ class GetMetricDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMetricDataRequest) -> dict:
+def _serialize_json(value: GetMetricDataRequest) -> dict:
     out: dict = {}
     import capo_connect.types.timestamp
 
-    out["StartTime"] = capo_connect.types.timestamp.serialize_json(value["start_time"])
+    out["StartTime"] = capo_connect.types.timestamp._serialize_json(value["start_time"])
     import capo_connect.types.timestamp
 
-    out["EndTime"] = capo_connect.types.timestamp.serialize_json(value["end_time"])
+    out["EndTime"] = capo_connect.types.timestamp._serialize_json(value["end_time"])
     import capo_connect.types.filters
 
-    out["Filters"] = capo_connect.types.filters.serialize_json(value["filters"])
+    out["Filters"] = capo_connect.types.filters._serialize_json(value["filters"])
     if "groupings" in value:
         import capo_connect.types.groupings
 
-        out["Groupings"] = capo_connect.types.groupings.serialize_json(
+        out["Groupings"] = capo_connect.types.groupings._serialize_json(
             value["groupings"]
         )
     import capo_connect.types.historical_metrics
 
-    out["HistoricalMetrics"] = capo_connect.types.historical_metrics.serialize_json(
+    out["HistoricalMetrics"] = capo_connect.types.historical_metrics._serialize_json(
         value["historical_metrics"]
     )
     if "next_token" in value:

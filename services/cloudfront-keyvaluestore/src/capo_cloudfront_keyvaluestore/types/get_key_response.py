@@ -21,7 +21,7 @@ class GetKeyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetKeyResponse:
+def _deserialize_json(data: dict) -> GetKeyResponse:
     out: GetKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> GetKeyResponse:
     return out
 
 
-def redact_sensitive(value: GetKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

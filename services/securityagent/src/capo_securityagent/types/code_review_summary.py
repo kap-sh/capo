@@ -22,7 +22,7 @@ class CodeReviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeReviewSummary:
+def _deserialize_json(data: dict) -> CodeReviewSummary:
     out: CodeReviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("codeReviewId") is not None:
         out["code_review_id"] = data["codeReviewId"]

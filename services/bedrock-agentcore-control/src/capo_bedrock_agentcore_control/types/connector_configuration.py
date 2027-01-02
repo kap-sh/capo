@@ -22,7 +22,7 @@ class ConnectorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorConfiguration) -> dict:
+def _serialize_json(value: ConnectorConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -33,14 +33,14 @@ def serialize_json(value: ConnectorConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.connector_parameter_overrides
 
         out["parameterOverrides"] = (
-            capo_bedrock_agentcore_control.types.connector_parameter_overrides.serialize_json(
+            capo_bedrock_agentcore_control.types.connector_parameter_overrides._serialize_json(
                 value["parameter_overrides"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConnectorConfiguration:
+def _deserialize_json(data: dict) -> ConnectorConfiguration:
     out: ConnectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ConnectorConfiguration:
         import capo_bedrock_agentcore_control.types.connector_parameter_overrides
 
         out["parameter_overrides"] = (
-            capo_bedrock_agentcore_control.types.connector_parameter_overrides.deserialize_json(
+            capo_bedrock_agentcore_control.types.connector_parameter_overrides._deserialize_json(
                 data["parameterOverrides"]
             )
         )

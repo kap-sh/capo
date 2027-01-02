@@ -26,6 +26,6 @@ class StartParticipantReplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartParticipantReplicationResponse:
+def _deserialize_json(data: dict) -> StartParticipantReplicationResponse:
     out: StartParticipantReplicationResponse = {}  # type: ignore[typeddict-item]
     return out

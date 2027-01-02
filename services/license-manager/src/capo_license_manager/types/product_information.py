@@ -17,20 +17,20 @@ class ProductInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductInformation) -> dict:
+def _serialize_aws_json_1_1(value: ProductInformation) -> dict:
     out: dict = {}
     out["ResourceType"] = value["resource_type"]
     import capo_license_manager.types.product_information_filter_list
 
     out["ProductInformationFilterList"] = (
-        capo_license_manager.types.product_information_filter_list.serialize_aws_json_1_1(
+        capo_license_manager.types.product_information_filter_list._serialize_aws_json_1_1(
             value["product_information_filter_list"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductInformation:
+def _deserialize_aws_json_1_1(data: dict) -> ProductInformation:
     out: ProductInformation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceType") is not None:
         out["resource_type"] = data["ResourceType"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductInformation:
         import capo_license_manager.types.product_information_filter_list
 
         out["product_information_filter_list"] = (
-            capo_license_manager.types.product_information_filter_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.product_information_filter_list._deserialize_aws_json_1_1(
                 data["ProductInformationFilterList"]
             )
         )

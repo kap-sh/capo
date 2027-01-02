@@ -9,7 +9,7 @@ class BilledJobResourceUtilization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BilledJobResourceUtilization:
+def _deserialize_json(data: dict) -> BilledJobResourceUtilization:
     out: BilledJobResourceUtilization = {}  # type: ignore[typeddict-item]
     if data.get("units") is not None:
         out["units"] = float(data["units"])

@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "GameSessionFullException":
-            raise capo_gamelift.errors.game_session_full_exception.GameSessionFullException.from_aws_json_1_1(
+            raise capo_gamelift.errors.game_session_full_exception.GameSessionFullException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_gamelift.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_gamelift.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidGameSessionStatusException":
-            raise capo_gamelift.errors.invalid_game_session_status_exception.InvalidGameSessionStatusException.from_aws_json_1_1(
+            raise capo_gamelift.errors.invalid_game_session_status_exception.InvalidGameSessionStatusException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException.from_aws_json_1_1(
+            raise capo_gamelift.errors.invalid_request_exception.InvalidRequestException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_gamelift.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_gamelift.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "TerminalRoutingStrategyException":
-            raise capo_gamelift.errors.terminal_routing_strategy_exception.TerminalRoutingStrategyException.from_aws_json_1_1(
+            raise capo_gamelift.errors.terminal_routing_strategy_exception.TerminalRoutingStrategyException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnauthorizedException":
-            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException.from_aws_json_1_1(
+            raise capo_gamelift.errors.unauthorized_exception.UnauthorizedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.create_player_sessions_output.CreatePlayerSessionsOutput:
-    out: capo_gamelift.types.create_player_sessions_output.CreatePlayerSessionsOutput = capo_gamelift.types.create_player_sessions_output.deserialize_aws_json_1_1(
+    out: capo_gamelift.types.create_player_sessions_output.CreatePlayerSessionsOutput = capo_gamelift.types.create_player_sessions_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -81,7 +81,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_gamelift.types.create_player_sessions_output.CreatePlayerSessionsOutput:
-    out: capo_gamelift.types.create_player_sessions_output.CreatePlayerSessionsOutput = capo_gamelift.types.create_player_sessions_output.deserialize_aws_json_1_1(
+    out: capo_gamelift.types.create_player_sessions_output.CreatePlayerSessionsOutput = capo_gamelift.types.create_player_sessions_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -132,7 +132,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "GameLift.CreatePlayerSessions"
     body: bytes | None = json.dumps(
-        capo_gamelift.types.create_player_sessions_input.serialize_aws_json_1_1(input_),
+        capo_gamelift.types.create_player_sessions_input._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

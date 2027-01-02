@@ -36,7 +36,7 @@ class Organization(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Organization:
+def _deserialize_aws_json_1_1(data: dict) -> Organization:
     out: Organization = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Organization:
         import capo_organizations.types.organization_feature_set
 
         out["feature_set"] = (
-            capo_organizations.types.organization_feature_set.deserialize_aws_json_1_1(
+            capo_organizations.types.organization_feature_set._deserialize_aws_json_1_1(
                 data["FeatureSet"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_1(data: dict) -> Organization:
         import capo_organizations.types.policy_types
 
         out["available_policy_types"] = (
-            capo_organizations.types.policy_types.deserialize_aws_json_1_1(
+            capo_organizations.types.policy_types._deserialize_aws_json_1_1(
                 data["AvailablePolicyTypes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Organization) -> dict[str, Any]:
+def _redact_sensitive(value: Organization) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "master_account_email" in value:
         out["master_account_email"] = "*** Sensitive Data Redacted ***"

@@ -14,6 +14,6 @@ class GetCompatibleKafkaVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCompatibleKafkaVersionsRequest) -> dict:
+def _serialize_json(value: GetCompatibleKafkaVersionsRequest) -> dict:
     out: dict = {}
     return out

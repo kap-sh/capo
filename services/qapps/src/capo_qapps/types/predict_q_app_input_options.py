@@ -27,7 +27,7 @@ PredictQAppInputOptions: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PredictQAppInputOptions) -> dict:
+def _serialize_json(value: PredictQAppInputOptions) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PredictQAppInputOptions: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,7 +36,7 @@ def serialize_json(value: PredictQAppInputOptions) -> dict:
         import capo_qapps.types.message_list
 
         return {
-            "conversation": capo_qapps.types.message_list.serialize_json(
+            "conversation": capo_qapps.types.message_list._serialize_json(
                 value["conversation"]
             )
         }

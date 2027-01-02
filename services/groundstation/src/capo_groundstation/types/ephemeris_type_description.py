@@ -32,12 +32,12 @@ EphemerisTypeDescription: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EphemerisTypeDescription:
+def _deserialize_json(data: dict) -> EphemerisTypeDescription:
     if data.get("tle") is not None:
         import capo_groundstation.types.ephemeris_description
 
         return {
-            "tle": capo_groundstation.types.ephemeris_description.deserialize_json(
+            "tle": capo_groundstation.types.ephemeris_description._deserialize_json(
                 data["tle"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> EphemerisTypeDescription:
         import capo_groundstation.types.ephemeris_description
 
         return {
-            "oem": capo_groundstation.types.ephemeris_description.deserialize_json(
+            "oem": capo_groundstation.types.ephemeris_description._deserialize_json(
                 data["oem"]
             )
         }
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> EphemerisTypeDescription:
         import capo_groundstation.types.ephemeris_description
 
         return {
-            "azEl": capo_groundstation.types.ephemeris_description.deserialize_json(
+            "azEl": capo_groundstation.types.ephemeris_description._deserialize_json(
                 data["azEl"]
             )
         }

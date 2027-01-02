@@ -8,6 +8,6 @@ class UpdateRoutingControlStateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateRoutingControlStateResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateRoutingControlStateResponse:
     out: UpdateRoutingControlStateResponse = {}  # type: ignore[typeddict-item]
     return out

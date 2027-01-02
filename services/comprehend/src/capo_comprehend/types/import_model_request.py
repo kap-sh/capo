@@ -31,7 +31,7 @@ class ImportModelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportModelRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportModelRequest) -> dict:
     out: dict = {}
     out["SourceModelArn"] = value["source_model_arn"]
     if "model_name" in value:
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: ImportModelRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportModelRequest) -> dict:
+def _serialize_cbor(value: ImportModelRequest) -> dict:
     out: dict = {}
     out["SourceModelArn"] = value["source_model_arn"]
     if "model_name" in value:
@@ -66,5 +66,5 @@ def serialize_cbor(value: ImportModelRequest) -> dict:
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_cbor(value["tags"])
     return out

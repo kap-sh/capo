@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_quicksight.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_quicksight.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_quicksight.errors.invalid_next_token_exception.InvalidNextTokenException.from_json(
+            raise capo_quicksight.errors.invalid_next_token_exception.InvalidNextTokenException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_quicksight.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_quicksight.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "UnsupportedUserEditionException":
-            raise capo_quicksight.errors.unsupported_user_edition_exception.UnsupportedUserEditionException.from_json(
+            raise capo_quicksight.errors.unsupported_user_edition_exception.UnsupportedUserEditionException._from_json(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.list_analyses_response.ListAnalysesResponse:
     out: capo_quicksight.types.list_analyses_response.ListAnalysesResponse = (
-        capo_quicksight.types.list_analyses_response.deserialize_json(
+        capo_quicksight.types.list_analyses_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_quicksight.types.list_analyses_response.ListAnalysesResponse:
     out: capo_quicksight.types.list_analyses_response.ListAnalysesResponse = (
-        capo_quicksight.types.list_analyses_response.deserialize_json(
+        capo_quicksight.types.list_analyses_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

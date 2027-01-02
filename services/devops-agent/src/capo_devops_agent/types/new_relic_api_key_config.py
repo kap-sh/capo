@@ -34,20 +34,20 @@ class NewRelicApiKeyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewRelicApiKeyConfig) -> dict:
+def _serialize_json(value: NewRelicApiKeyConfig) -> dict:
     out: dict = {}
     out["apiKey"] = value["api_key"]
     out["accountId"] = value["account_id"]
     import capo_devops_agent.types.new_relic_region
 
-    out["region"] = capo_devops_agent.types.new_relic_region.serialize_json(
+    out["region"] = capo_devops_agent.types.new_relic_region._serialize_json(
         value["region"]
     )
     if "application_ids" in value:
         import capo_devops_agent.types.new_relic_application_ids
 
         out["applicationIds"] = (
-            capo_devops_agent.types.new_relic_application_ids.serialize_json(
+            capo_devops_agent.types.new_relic_application_ids._serialize_json(
                 value["application_ids"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: NewRelicApiKeyConfig) -> dict:
         import capo_devops_agent.types.new_relic_entity_guids
 
         out["entityGuids"] = (
-            capo_devops_agent.types.new_relic_entity_guids.serialize_json(
+            capo_devops_agent.types.new_relic_entity_guids._serialize_json(
                 value["entity_guids"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_json(value: NewRelicApiKeyConfig) -> dict:
         import capo_devops_agent.types.new_relic_alert_policy_ids
 
         out["alertPolicyIds"] = (
-            capo_devops_agent.types.new_relic_alert_policy_ids.serialize_json(
+            capo_devops_agent.types.new_relic_alert_policy_ids._serialize_json(
                 value["alert_policy_ids"]
             )
         )
     return out
 
 
-def redact_sensitive(value: NewRelicApiKeyConfig) -> dict[str, Any]:
+def _redact_sensitive(value: NewRelicApiKeyConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_key" in value:
         out["api_key"] = "*** Sensitive Data Redacted ***"

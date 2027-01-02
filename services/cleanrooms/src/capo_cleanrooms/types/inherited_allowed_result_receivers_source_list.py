@@ -11,7 +11,7 @@ InheritedAllowedResultReceiversSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InheritedAllowedResultReceiversSourceList:
+def _deserialize_json(data: list) -> InheritedAllowedResultReceiversSourceList:
     import capo_cleanrooms.types.inherited_allowed_result_receivers_source
 
     out: InheritedAllowedResultReceiversSourceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InheritedAllowedResultReceiversSourceList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.inherited_allowed_result_receivers_source.deserialize_json(
+            capo_cleanrooms.types.inherited_allowed_result_receivers_source._deserialize_json(
                 item
             )
         )

@@ -16,13 +16,15 @@ class ListFeedsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFeedsResponse:
+def _deserialize_json(data: dict) -> ListFeedsResponse:
     out: ListFeedsResponse = {}  # type: ignore[typeddict-item]
     if data.get("feeds") is not None:
         import capo_elementalinference.types.feed_summary_list
 
-        out["feeds"] = capo_elementalinference.types.feed_summary_list.deserialize_json(
-            data["feeds"]
+        out["feeds"] = (
+            capo_elementalinference.types.feed_summary_list._deserialize_json(
+                data["feeds"]
+            )
         )
     else:
         out["feeds"] = []

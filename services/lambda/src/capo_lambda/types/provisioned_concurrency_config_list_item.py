@@ -39,7 +39,7 @@ class ProvisionedConcurrencyConfigListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProvisionedConcurrencyConfigListItem:
+def _deserialize_json(data: dict) -> ProvisionedConcurrencyConfigListItem:
     out: ProvisionedConcurrencyConfigListItem = {}  # type: ignore[typeddict-item]
     if data.get("FunctionArn") is not None:
         out["function_arn"] = data["FunctionArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> ProvisionedConcurrencyConfigListItem:
         import capo_lambda.types.provisioned_concurrency_status_enum
 
         out["status"] = (
-            capo_lambda.types.provisioned_concurrency_status_enum.deserialize_json(
+            capo_lambda.types.provisioned_concurrency_status_enum._deserialize_json(
                 data["Status"]
             )
         )

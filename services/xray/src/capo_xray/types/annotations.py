@@ -13,12 +13,12 @@ Annotations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Annotations:
+def _deserialize_json(data: dict) -> Annotations:
     out: Annotations = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_xray.types.values_with_service_ids
 
-        out[key] = capo_xray.types.values_with_service_ids.deserialize_json(value)
+        out[key] = capo_xray.types.values_with_service_ids._deserialize_json(value)
     return out

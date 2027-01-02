@@ -27,7 +27,7 @@ class CreateSecurityRequirementPackInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSecurityRequirementPackInput) -> dict:
+def _serialize_json(value: CreateSecurityRequirementPackInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: CreateSecurityRequirementPackInput) -> dict:
         import capo_securityagent.types.security_requirement_pack_status
 
         out["status"] = (
-            capo_securityagent.types.security_requirement_pack_status.serialize_json(
+            capo_securityagent.types.security_requirement_pack_status._serialize_json(
                 value["status"]
             )
         )
@@ -45,5 +45,5 @@ def serialize_json(value: CreateSecurityRequirementPackInput) -> dict:
     if "tags" in value:
         import capo_securityagent.types.tag_map
 
-        out["tags"] = capo_securityagent.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_securityagent.types.tag_map._serialize_json(value["tags"])
     return out

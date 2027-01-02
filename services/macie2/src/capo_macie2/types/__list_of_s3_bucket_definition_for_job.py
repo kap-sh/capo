@@ -11,16 +11,16 @@ __listOfS3BucketDefinitionForJob: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfS3BucketDefinitionForJob) -> list:
+def _serialize_json(value: __listOfS3BucketDefinitionForJob) -> list:
     import capo_macie2.types.s3_bucket_definition_for_job
 
     out: list = []
     for item in value:
-        out.append(capo_macie2.types.s3_bucket_definition_for_job.serialize_json(item))
+        out.append(capo_macie2.types.s3_bucket_definition_for_job._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfS3BucketDefinitionForJob:
+def _deserialize_json(data: list) -> __listOfS3BucketDefinitionForJob:
     import capo_macie2.types.s3_bucket_definition_for_job
 
     out: __listOfS3BucketDefinitionForJob = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> __listOfS3BucketDefinitionForJob:
         if item is None:
             continue
         out.append(
-            capo_macie2.types.s3_bucket_definition_for_job.deserialize_json(item)
+            capo_macie2.types.s3_bucket_definition_for_job._deserialize_json(item)
         )
     return out

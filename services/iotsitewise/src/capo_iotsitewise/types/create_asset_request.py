@@ -32,7 +32,7 @@ class CreateAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAssetRequest) -> dict:
+def _serialize_json(value: CreateAssetRequest) -> dict:
     out: dict = {}
     out["assetName"] = value["asset_name"]
     out["assetModelId"] = value["asset_model_id"]
@@ -45,7 +45,7 @@ def serialize_json(value: CreateAssetRequest) -> dict:
     if "tags" in value:
         import capo_iotsitewise.types.tag_map
 
-        out["tags"] = capo_iotsitewise.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iotsitewise.types.tag_map._serialize_json(value["tags"])
     if "asset_description" in value:
         out["assetDescription"] = value["asset_description"]
     return out

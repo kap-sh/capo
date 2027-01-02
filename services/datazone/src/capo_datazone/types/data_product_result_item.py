@@ -46,7 +46,7 @@ class DataProductResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataProductResultItem:
+def _deserialize_json(data: dict) -> DataProductResultItem:
     out: DataProductResultItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -69,13 +69,13 @@ def deserialize_json(data: dict) -> DataProductResultItem:
     if data.get("glossaryTerms") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
+        out["glossary_terms"] = capo_datazone.types.glossary_terms._deserialize_json(
             data["glossaryTerms"]
         )
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> DataProductResultItem:
         import capo_datazone.types.created_at
 
         out["first_revision_created_at"] = (
-            capo_datazone.types.created_at.deserialize_json(
+            capo_datazone.types.created_at._deserialize_json(
                 data["firstRevisionCreatedAt"]
             )
         )
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> DataProductResultItem:
         import capo_datazone.types.data_product_item_additional_attributes
 
         out["additional_attributes"] = (
-            capo_datazone.types.data_product_item_additional_attributes.deserialize_json(
+            capo_datazone.types.data_product_item_additional_attributes._deserialize_json(
                 data["additionalAttributes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataProductResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: DataProductResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

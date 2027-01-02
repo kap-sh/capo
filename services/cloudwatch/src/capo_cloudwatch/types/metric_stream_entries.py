@@ -13,7 +13,7 @@ MetricStreamEntries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> MetricStreamEntries:
+def _deserialize_aws_json_1_0(data: list) -> MetricStreamEntries:
     import capo_cloudwatch.types.metric_stream_entry
 
     out: MetricStreamEntries = []
@@ -21,37 +21,37 @@ def deserialize_aws_json_1_0(data: list) -> MetricStreamEntries:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.metric_stream_entry.deserialize_aws_json_1_0(item)
+            capo_cloudwatch.types.metric_stream_entry._deserialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricStreamEntries:
+def _deserialize_query(el: Element) -> MetricStreamEntries:
     import capo_cloudwatch.types.metric_stream_entry
 
     out: MetricStreamEntries = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.metric_stream_entry.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_stream_entry._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricStreamEntries:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricStreamEntries:
     import capo_cloudwatch.types.metric_stream_entry
 
     out: MetricStreamEntries = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.metric_stream_entry.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric_stream_entry._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MetricStreamEntries:
+def _deserialize_cbor(data: list) -> MetricStreamEntries:
     import capo_cloudwatch.types.metric_stream_entry
 
     out: MetricStreamEntries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.metric_stream_entry.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.metric_stream_entry._deserialize_cbor(item))
     return out

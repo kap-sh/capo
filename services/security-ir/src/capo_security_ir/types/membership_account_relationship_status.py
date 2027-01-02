@@ -10,5 +10,5 @@ MembershipAccountRelationshipStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MembershipAccountRelationshipStatus:
+def _deserialize_json(data: str) -> MembershipAccountRelationshipStatus:
     return cast(MembershipAccountRelationshipStatus, data)

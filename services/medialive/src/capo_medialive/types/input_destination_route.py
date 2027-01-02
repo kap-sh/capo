@@ -16,7 +16,7 @@ class InputDestinationRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputDestinationRoute:
+def _deserialize_json(data: dict) -> InputDestinationRoute:
     out: InputDestinationRoute = {}  # type: ignore[typeddict-item]
     if data.get("cidr") is not None:
         out["cidr"] = data["cidr"]

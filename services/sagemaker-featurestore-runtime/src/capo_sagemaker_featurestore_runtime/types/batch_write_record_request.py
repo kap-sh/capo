@@ -21,13 +21,13 @@ class BatchWriteRecordRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchWriteRecordRequest) -> dict:
+def _serialize_json(value: BatchWriteRecordRequest) -> dict:
     out: dict = {}
     if "entries" in value:
         import capo_sagemaker_featurestore_runtime.types.batch_write_record_entries
 
         out["Entries"] = (
-            capo_sagemaker_featurestore_runtime.types.batch_write_record_entries.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.batch_write_record_entries._serialize_json(
                 value["entries"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: BatchWriteRecordRequest) -> dict:
         import capo_sagemaker_featurestore_runtime.types.ttl_duration
 
         out["TtlDuration"] = (
-            capo_sagemaker_featurestore_runtime.types.ttl_duration.serialize_json(
+            capo_sagemaker_featurestore_runtime.types.ttl_duration._serialize_json(
                 value["ttl_duration"]
             )
         )

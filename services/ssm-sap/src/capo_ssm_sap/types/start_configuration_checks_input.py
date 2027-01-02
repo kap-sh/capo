@@ -19,14 +19,14 @@ class StartConfigurationChecksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartConfigurationChecksInput) -> dict:
+def _serialize_json(value: StartConfigurationChecksInput) -> dict:
     out: dict = {}
     out["ApplicationId"] = value["application_id"]
     if "configuration_check_ids" in value:
         import capo_ssm_sap.types.configuration_check_type_list
 
         out["ConfigurationCheckIds"] = (
-            capo_ssm_sap.types.configuration_check_type_list.serialize_json(
+            capo_ssm_sap.types.configuration_check_type_list._serialize_json(
                 value["configuration_check_ids"]
             )
         )

@@ -19,21 +19,21 @@ class FlagValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FlagValue) -> dict:
+def _serialize_json(value: FlagValue) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     if "attribute_values" in value:
         import capo_appconfig.types.attribute_value_map
 
         out["AttributeValues"] = (
-            capo_appconfig.types.attribute_value_map.serialize_json(
+            capo_appconfig.types.attribute_value_map._serialize_json(
                 value["attribute_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FlagValue:
+def _deserialize_json(data: dict) -> FlagValue:
     out: FlagValue = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> FlagValue:
         import capo_appconfig.types.attribute_value_map
 
         out["attribute_values"] = (
-            capo_appconfig.types.attribute_value_map.deserialize_json(
+            capo_appconfig.types.attribute_value_map._deserialize_json(
                 data["AttributeValues"]
             )
         )

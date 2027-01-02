@@ -21,7 +21,7 @@ class CapacityReservationTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CapacityReservationTarget) -> dict:
+def _serialize_aws_json_1_0(value: CapacityReservationTarget) -> dict:
     out: dict = {}
     if "capacity_reservation_id" in value:
         out["CapacityReservationId"] = value["capacity_reservation_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: CapacityReservationTarget) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CapacityReservationTarget) -> dict:
+def _serialize_cbor(value: CapacityReservationTarget) -> dict:
     out: dict = {}
     if "capacity_reservation_id" in value:
         out["CapacityReservationId"] = value["capacity_reservation_id"]

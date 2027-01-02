@@ -88,7 +88,7 @@ class GroupMembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGroupMembership")
         )
         input_: capo_identitystore.types.create_group_membership_request.CreateGroupMembershipRequest = {
@@ -141,7 +141,7 @@ class GroupMembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGroupMembership")
         )
         input_: capo_identitystore.types.describe_group_membership_request.DescribeGroupMembershipRequest = {
@@ -194,7 +194,7 @@ class GroupMembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGroupMembership")
         )
         input_: capo_identitystore.types.delete_group_membership_request.DeleteGroupMembershipRequest = {
@@ -250,7 +250,7 @@ class GroupMembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroupMemberships")
         )
         input_: capo_identitystore.types.list_group_memberships_request.ListGroupMembershipsRequest = {
@@ -308,7 +308,7 @@ class GroupMembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGroupMembershipId")
         )
         input_: capo_identitystore.types.get_group_membership_id_request.GetGroupMembershipIdRequest = {
@@ -365,7 +365,7 @@ class GroupMembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("IsMemberInGroups")
         )
         input_: capo_identitystore.types.is_member_in_groups_request.IsMemberInGroupsRequest = {
@@ -422,7 +422,7 @@ class GroupMembershipResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroupMembershipsForMember")
         )
         input_: capo_identitystore.types.list_group_memberships_for_member_request.ListGroupMembershipsForMemberRequest = {
@@ -488,7 +488,7 @@ class AsyncGroupMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateGroupMembership")
         )
         input_: capo_identitystore.types.create_group_membership_request.CreateGroupMembershipRequest = {
@@ -542,7 +542,7 @@ class AsyncGroupMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeGroupMembership")
         )
         input_: capo_identitystore.types.describe_group_membership_request.DescribeGroupMembershipRequest = {
@@ -596,7 +596,7 @@ class AsyncGroupMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGroupMembership")
         )
         input_: capo_identitystore.types.delete_group_membership_request.DeleteGroupMembershipRequest = {
@@ -653,7 +653,7 @@ class AsyncGroupMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroupMemberships")
         )
         input_: capo_identitystore.types.list_group_memberships_request.ListGroupMembershipsRequest = {
@@ -712,7 +712,7 @@ class AsyncGroupMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetGroupMembershipId")
         )
         input_: capo_identitystore.types.get_group_membership_id_request.GetGroupMembershipIdRequest = {
@@ -770,7 +770,7 @@ class AsyncGroupMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("IsMemberInGroups")
         )
         input_: capo_identitystore.types.is_member_in_groups_request.IsMemberInGroupsRequest = {
@@ -828,7 +828,7 @@ class AsyncGroupMembershipResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListGroupMembershipsForMember")
         )
         input_: capo_identitystore.types.list_group_memberships_for_member_request.ListGroupMembershipsForMemberRequest = {

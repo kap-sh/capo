@@ -21,12 +21,12 @@ class RouteTaxiDeparture(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTaxiDeparture:
+def _deserialize_json(data: dict) -> RouteTaxiDeparture:
     out: RouteTaxiDeparture = {}  # type: ignore[typeddict-item]
     if data.get("Place") is not None:
         import capo_geo_routes.types.route_taxi_place
 
-        out["place"] = capo_geo_routes.types.route_taxi_place.deserialize_json(
+        out["place"] = capo_geo_routes.types.route_taxi_place._deserialize_json(
             data["Place"]
         )
     else:
@@ -36,12 +36,12 @@ def deserialize_json(data: dict) -> RouteTaxiDeparture:
     return out
 
 
-def redact_sensitive(value: RouteTaxiDeparture) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTaxiDeparture) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "place" in value:
         import capo_geo_routes.types.route_taxi_place
 
-        out["place"] = capo_geo_routes.types.route_taxi_place.redact_sensitive(
+        out["place"] = capo_geo_routes.types.route_taxi_place._redact_sensitive(
             value["place"]
         )
     if "time" in value:

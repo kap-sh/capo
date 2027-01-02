@@ -11,7 +11,7 @@ MediaInsightsPipelineConfigurationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MediaInsightsPipelineConfigurationSummaryList:
+def _deserialize_json(data: list) -> MediaInsightsPipelineConfigurationSummaryList:
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_summary
 
     out: MediaInsightsPipelineConfigurationSummaryList = []
@@ -19,18 +19,20 @@ def deserialize_json(data: list) -> MediaInsightsPipelineConfigurationSummaryLis
         if item is None:
             continue
         out.append(
-            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_summary.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: MediaInsightsPipelineConfigurationSummaryList) -> list[Any]:
+def _redact_sensitive(
+    value: MediaInsightsPipelineConfigurationSummaryList,
+) -> list[Any]:
     import capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_summary
 
     return [
-        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_summary.redact_sensitive(
+        capo_chime_sdk_media_pipelines.types.media_insights_pipeline_configuration_summary._redact_sensitive(
             item
         )
         for item in value

@@ -14,11 +14,11 @@ class BatchGetVariableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetVariableRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetVariableRequest) -> dict:
     out: dict = {}
     import capo_frauddetector.types.name_list
 
-    out["names"] = capo_frauddetector.types.name_list.serialize_aws_json_1_1(
+    out["names"] = capo_frauddetector.types.name_list._serialize_aws_json_1_1(
         value["names"]
     )
     return out

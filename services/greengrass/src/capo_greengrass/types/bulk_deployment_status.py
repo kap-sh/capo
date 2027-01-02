@@ -14,5 +14,5 @@ BulkDeploymentStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BulkDeploymentStatus:
+def _deserialize_json(data: str) -> BulkDeploymentStatus:
     return cast(BulkDeploymentStatus, data)

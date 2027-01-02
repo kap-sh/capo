@@ -25,7 +25,7 @@ class CreateScraperResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateScraperResponse:
+def _deserialize_json(data: dict) -> CreateScraperResponse:
     out: CreateScraperResponse = {}  # type: ignore[typeddict-item]
     if data.get("scraperId") is not None:
         out["scraper_id"] = data["scraperId"]
@@ -38,11 +38,11 @@ def deserialize_json(data: dict) -> CreateScraperResponse:
     if data.get("status") is not None:
         import capo_amp.types.scraper_status
 
-        out["status"] = capo_amp.types.scraper_status.deserialize_json(data["status"])
+        out["status"] = capo_amp.types.scraper_status._deserialize_json(data["status"])
     else:
         raise DeserializationError("CreateScraperResponse.status required")
     if data.get("tags") is not None:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_amp.types.tag_map._deserialize_json(data["tags"])
     return out

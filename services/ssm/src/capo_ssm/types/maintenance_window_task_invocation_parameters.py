@@ -31,13 +31,13 @@ MaintenanceWindowTaskInvocationParameters = TypedDict(
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MaintenanceWindowTaskInvocationParameters) -> dict:
+def _serialize_aws_json_1_1(value: MaintenanceWindowTaskInvocationParameters) -> dict:
     out: dict = {}
     if "run_command" in value:
         import capo_ssm.types.maintenance_window_run_command_parameters
 
         out["RunCommand"] = (
-            capo_ssm.types.maintenance_window_run_command_parameters.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_run_command_parameters._serialize_aws_json_1_1(
                 value["run_command"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowTaskInvocationParameters) -> 
         import capo_ssm.types.maintenance_window_automation_parameters
 
         out["Automation"] = (
-            capo_ssm.types.maintenance_window_automation_parameters.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_automation_parameters._serialize_aws_json_1_1(
                 value["automation"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: MaintenanceWindowTaskInvocationParameters) -> 
         import capo_ssm.types.maintenance_window_step_functions_parameters
 
         out["StepFunctions"] = (
-            capo_ssm.types.maintenance_window_step_functions_parameters.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_step_functions_parameters._serialize_aws_json_1_1(
                 value["step_functions"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_aws_json_1_1(value: MaintenanceWindowTaskInvocationParameters) -> 
         import capo_ssm.types.maintenance_window_lambda_parameters
 
         out["Lambda"] = (
-            capo_ssm.types.maintenance_window_lambda_parameters.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_lambda_parameters._serialize_aws_json_1_1(
                 value["lambda"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskInvocationParameters:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskInvocationParameters:
     out: MaintenanceWindowTaskInvocationParameters = {}  # type: ignore[typeddict-item]
     if data.get("RunCommand") is not None:
         import capo_ssm.types.maintenance_window_run_command_parameters
 
         out["run_command"] = (
-            capo_ssm.types.maintenance_window_run_command_parameters.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_run_command_parameters._deserialize_aws_json_1_1(
                 data["RunCommand"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskInvocationParam
         import capo_ssm.types.maintenance_window_automation_parameters
 
         out["automation"] = (
-            capo_ssm.types.maintenance_window_automation_parameters.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_automation_parameters._deserialize_aws_json_1_1(
                 data["Automation"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskInvocationParam
         import capo_ssm.types.maintenance_window_step_functions_parameters
 
         out["step_functions"] = (
-            capo_ssm.types.maintenance_window_step_functions_parameters.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_step_functions_parameters._deserialize_aws_json_1_1(
                 data["StepFunctions"]
             )
         )
@@ -98,14 +98,14 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskInvocationParam
         import capo_ssm.types.maintenance_window_lambda_parameters
 
         out["lambda"] = (
-            capo_ssm.types.maintenance_window_lambda_parameters.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_lambda_parameters._deserialize_aws_json_1_1(
                 data["Lambda"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: MaintenanceWindowTaskInvocationParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -113,7 +113,7 @@ def redact_sensitive(
         import capo_ssm.types.maintenance_window_run_command_parameters
 
         out["run_command"] = (
-            capo_ssm.types.maintenance_window_run_command_parameters.redact_sensitive(
+            capo_ssm.types.maintenance_window_run_command_parameters._redact_sensitive(
                 value["run_command"]
             )
         )
@@ -121,7 +121,7 @@ def redact_sensitive(
         import capo_ssm.types.maintenance_window_step_functions_parameters
 
         out["step_functions"] = (
-            capo_ssm.types.maintenance_window_step_functions_parameters.redact_sensitive(
+            capo_ssm.types.maintenance_window_step_functions_parameters._redact_sensitive(
                 value["step_functions"]
             )
         )
@@ -129,7 +129,7 @@ def redact_sensitive(
         import capo_ssm.types.maintenance_window_lambda_parameters
 
         out["lambda"] = (
-            capo_ssm.types.maintenance_window_lambda_parameters.redact_sensitive(
+            capo_ssm.types.maintenance_window_lambda_parameters._redact_sensitive(
                 value["lambda"]
             )
         )

@@ -33,7 +33,7 @@ class CalculateIsolinesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculateIsolinesResponse:
+def _deserialize_json(data: dict) -> CalculateIsolinesResponse:
     out: CalculateIsolinesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ArrivalTime") is not None:
         out["arrival_time"] = data["ArrivalTime"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CalculateIsolinesResponse:
         import capo_geo_routes.types.geometry_format
 
         out["isoline_geometry_format"] = (
-            capo_geo_routes.types.geometry_format.deserialize_json(
+            capo_geo_routes.types.geometry_format._deserialize_json(
                 data["IsolineGeometryFormat"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CalculateIsolinesResponse:
     if data.get("Isolines") is not None:
         import capo_geo_routes.types.isoline_list
 
-        out["isolines"] = capo_geo_routes.types.isoline_list.deserialize_json(
+        out["isolines"] = capo_geo_routes.types.isoline_list._deserialize_json(
             data["Isolines"]
         )
     else:
@@ -64,19 +64,19 @@ def deserialize_json(data: dict) -> CalculateIsolinesResponse:
     if data.get("SnappedDestination") is not None:
         import capo_geo_routes.types.position
 
-        out["snapped_destination"] = capo_geo_routes.types.position.deserialize_json(
+        out["snapped_destination"] = capo_geo_routes.types.position._deserialize_json(
             data["SnappedDestination"]
         )
     if data.get("SnappedOrigin") is not None:
         import capo_geo_routes.types.position
 
-        out["snapped_origin"] = capo_geo_routes.types.position.deserialize_json(
+        out["snapped_origin"] = capo_geo_routes.types.position._deserialize_json(
             data["SnappedOrigin"]
         )
     return out
 
 
-def redact_sensitive(value: CalculateIsolinesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateIsolinesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "arrival_time" in value:
         out["arrival_time"] = "*** Sensitive Data Redacted ***"
@@ -85,7 +85,7 @@ def redact_sensitive(value: CalculateIsolinesResponse) -> dict[str, Any]:
     if "isolines" in value:
         import capo_geo_routes.types.isoline_list
 
-        out["isolines"] = capo_geo_routes.types.isoline_list.redact_sensitive(
+        out["isolines"] = capo_geo_routes.types.isoline_list._redact_sensitive(
             value["isolines"]
         )
     if "snapped_destination" in value:

@@ -17,7 +17,7 @@ class ByoipCidrEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ByoipCidrEvent:
+def _deserialize_aws_json_1_1(data: dict) -> ByoipCidrEvent:
     out: ByoipCidrEvent = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ByoipCidrEvent:
         import capo_global_accelerator.types.timestamp
 
         out["timestamp"] = (
-            capo_global_accelerator.types.timestamp.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.timestamp._deserialize_aws_json_1_1(
                 data["Timestamp"]
             )
         )

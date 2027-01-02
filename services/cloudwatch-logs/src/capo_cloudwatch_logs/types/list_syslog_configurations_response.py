@@ -19,13 +19,13 @@ class ListSyslogConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSyslogConfigurationsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSyslogConfigurationsResponse:
     out: ListSyslogConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("syslogConfigurations") is not None:
         import capo_cloudwatch_logs.types.syslog_configurations
 
         out["syslog_configurations"] = (
-            capo_cloudwatch_logs.types.syslog_configurations.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.syslog_configurations._deserialize_aws_json_1_1(
                 data["syslogConfigurations"]
             )
         )

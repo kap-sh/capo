@@ -21,13 +21,13 @@ class PIIEntitiesConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PIIEntitiesConfiguration) -> dict:
+def _serialize_json(value: PIIEntitiesConfiguration) -> dict:
     out: dict = {}
     if "pii_entity_types" in value:
         import capo_bedrock_data_automation.types.pii_entity_types
 
         out["piiEntityTypes"] = (
-            capo_bedrock_data_automation.types.pii_entity_types.serialize_json(
+            capo_bedrock_data_automation.types.pii_entity_types._serialize_json(
                 value["pii_entity_types"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: PIIEntitiesConfiguration) -> dict:
         import capo_bedrock_data_automation.types.pii_redaction_mask_mode
 
         out["redactionMaskMode"] = (
-            capo_bedrock_data_automation.types.pii_redaction_mask_mode.serialize_json(
+            capo_bedrock_data_automation.types.pii_redaction_mask_mode._serialize_json(
                 value["redaction_mask_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PIIEntitiesConfiguration:
+def _deserialize_json(data: dict) -> PIIEntitiesConfiguration:
     out: PIIEntitiesConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("piiEntityTypes") is not None:
         import capo_bedrock_data_automation.types.pii_entity_types
 
         out["pii_entity_types"] = (
-            capo_bedrock_data_automation.types.pii_entity_types.deserialize_json(
+            capo_bedrock_data_automation.types.pii_entity_types._deserialize_json(
                 data["piiEntityTypes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> PIIEntitiesConfiguration:
         import capo_bedrock_data_automation.types.pii_redaction_mask_mode
 
         out["redaction_mask_mode"] = (
-            capo_bedrock_data_automation.types.pii_redaction_mask_mode.deserialize_json(
+            capo_bedrock_data_automation.types.pii_redaction_mask_mode._deserialize_json(
                 data["redactionMaskMode"]
             )
         )

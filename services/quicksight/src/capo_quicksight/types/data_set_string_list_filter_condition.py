@@ -19,12 +19,12 @@ class DataSetStringListFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSetStringListFilterCondition) -> dict:
+def _serialize_json(value: DataSetStringListFilterCondition) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_set_string_list_filter_operator
 
     out["Operator"] = (
-        capo_quicksight.types.data_set_string_list_filter_operator.serialize_json(
+        capo_quicksight.types.data_set_string_list_filter_operator._serialize_json(
             value["operator"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: DataSetStringListFilterCondition) -> dict:
         import capo_quicksight.types.data_set_string_list_filter_value
 
         out["Values"] = (
-            capo_quicksight.types.data_set_string_list_filter_value.serialize_json(
+            capo_quicksight.types.data_set_string_list_filter_value._serialize_json(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataSetStringListFilterCondition:
+def _deserialize_json(data: dict) -> DataSetStringListFilterCondition:
     out: DataSetStringListFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("Operator") is not None:
         import capo_quicksight.types.data_set_string_list_filter_operator
 
         out["operator"] = (
-            capo_quicksight.types.data_set_string_list_filter_operator.deserialize_json(
+            capo_quicksight.types.data_set_string_list_filter_operator._deserialize_json(
                 data["Operator"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> DataSetStringListFilterCondition:
         import capo_quicksight.types.data_set_string_list_filter_value
 
         out["values"] = (
-            capo_quicksight.types.data_set_string_list_filter_value.deserialize_json(
+            capo_quicksight.types.data_set_string_list_filter_value._deserialize_json(
                 data["Values"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataSetStringListFilterCondition) -> dict[str, Any]:
+def _redact_sensitive(value: DataSetStringListFilterCondition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_quicksight.types.data_set_string_list_filter_value
 
         out["values"] = (
-            capo_quicksight.types.data_set_string_list_filter_value.redact_sensitive(
+            capo_quicksight.types.data_set_string_list_filter_value._redact_sensitive(
                 value["values"]
             )
         )

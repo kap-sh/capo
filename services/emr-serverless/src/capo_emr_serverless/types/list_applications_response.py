@@ -17,13 +17,13 @@ class ListApplicationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListApplicationsResponse:
+def _deserialize_json(data: dict) -> ListApplicationsResponse:
     out: ListApplicationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("applications") is not None:
         import capo_emr_serverless.types.application_list
 
         out["applications"] = (
-            capo_emr_serverless.types.application_list.deserialize_json(
+            capo_emr_serverless.types.application_list._deserialize_json(
                 data["applications"]
             )
         )

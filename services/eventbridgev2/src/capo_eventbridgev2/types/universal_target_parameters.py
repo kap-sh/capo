@@ -17,7 +17,7 @@ class UniversalTargetParameters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UniversalTargetParameters) -> dict:
+def _serialize_cbor(value: UniversalTargetParameters) -> dict:
     out: dict = {}
     out["Input"] = value["input"]
     if "invocation_timeout_seconds" in value:
@@ -25,7 +25,7 @@ def serialize_cbor(value: UniversalTargetParameters) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UniversalTargetParameters:
+def _deserialize_cbor(data: dict) -> UniversalTargetParameters:
     out: UniversalTargetParameters = {}  # type: ignore[typeddict-item]
     if data.get("Input") is not None:
         out["input"] = data["Input"]

@@ -11,5 +11,5 @@ RemoteSourceActionInvocationStatusesFilter: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteSourceActionInvocationStatusesFilter) -> list:
+def _serialize_json(value: RemoteSourceActionInvocationStatusesFilter) -> list:
     return list(value)

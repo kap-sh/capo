@@ -16,13 +16,13 @@ class AmazonQInQuickSightDashboardConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmazonQInQuickSightDashboardConfigurations) -> dict:
+def _serialize_json(value: AmazonQInQuickSightDashboardConfigurations) -> dict:
     out: dict = {}
     if "executive_summary" in value:
         import capo_quicksight.types.executive_summary_configurations
 
         out["ExecutiveSummary"] = (
-            capo_quicksight.types.executive_summary_configurations.serialize_json(
+            capo_quicksight.types.executive_summary_configurations._serialize_json(
                 value["executive_summary"]
             )
         )

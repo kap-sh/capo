@@ -86,7 +86,7 @@ class AmazonRedshiftNodeData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AmazonRedshiftNodeData) -> dict:
+def _serialize_aws_json_1_1(value: AmazonRedshiftNodeData) -> dict:
     out: dict = {}
     if "access_type" in value:
         out["AccessType"] = value["access_type"]
@@ -95,27 +95,27 @@ def serialize_aws_json_1_1(value: AmazonRedshiftNodeData) -> dict:
     if "connection" in value:
         import capo_glue.types.option
 
-        out["Connection"] = capo_glue.types.option.serialize_aws_json_1_1(
+        out["Connection"] = capo_glue.types.option._serialize_aws_json_1_1(
             value["connection"]
         )
     if "schema" in value:
         import capo_glue.types.option
 
-        out["Schema"] = capo_glue.types.option.serialize_aws_json_1_1(value["schema"])
+        out["Schema"] = capo_glue.types.option._serialize_aws_json_1_1(value["schema"])
     if "table" in value:
         import capo_glue.types.option
 
-        out["Table"] = capo_glue.types.option.serialize_aws_json_1_1(value["table"])
+        out["Table"] = capo_glue.types.option._serialize_aws_json_1_1(value["table"])
     if "catalog_database" in value:
         import capo_glue.types.option
 
-        out["CatalogDatabase"] = capo_glue.types.option.serialize_aws_json_1_1(
+        out["CatalogDatabase"] = capo_glue.types.option._serialize_aws_json_1_1(
             value["catalog_database"]
         )
     if "catalog_table" in value:
         import capo_glue.types.option
 
-        out["CatalogTable"] = capo_glue.types.option.serialize_aws_json_1_1(
+        out["CatalogTable"] = capo_glue.types.option._serialize_aws_json_1_1(
             value["catalog_table"]
         )
     if "catalog_redshift_schema" in value:
@@ -127,14 +127,14 @@ def serialize_aws_json_1_1(value: AmazonRedshiftNodeData) -> dict:
     if "iam_role" in value:
         import capo_glue.types.option
 
-        out["IamRole"] = capo_glue.types.option.serialize_aws_json_1_1(
+        out["IamRole"] = capo_glue.types.option._serialize_aws_json_1_1(
             value["iam_role"]
         )
     if "advanced_options" in value:
         import capo_glue.types.amazon_redshift_advanced_options
 
         out["AdvancedOptions"] = (
-            capo_glue.types.amazon_redshift_advanced_options.serialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_advanced_options._serialize_aws_json_1_1(
                 value["advanced_options"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_aws_json_1_1(value: AmazonRedshiftNodeData) -> dict:
     if "table_schema" in value:
         import capo_glue.types.option_list
 
-        out["TableSchema"] = capo_glue.types.option_list.serialize_aws_json_1_1(
+        out["TableSchema"] = capo_glue.types.option_list._serialize_aws_json_1_1(
             value["table_schema"]
         )
     if "staging_table" in value:
@@ -170,13 +170,13 @@ def serialize_aws_json_1_1(value: AmazonRedshiftNodeData) -> dict:
     if "selected_columns" in value:
         import capo_glue.types.option_list
 
-        out["SelectedColumns"] = capo_glue.types.option_list.serialize_aws_json_1_1(
+        out["SelectedColumns"] = capo_glue.types.option_list._serialize_aws_json_1_1(
             value["selected_columns"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftNodeData:
+def _deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftNodeData:
     out: AmazonRedshiftNodeData = {}  # type: ignore[typeddict-item]
     if data.get("AccessType") is not None:
         out["access_type"] = data["AccessType"]
@@ -185,27 +185,27 @@ def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftNodeData:
     if data.get("Connection") is not None:
         import capo_glue.types.option
 
-        out["connection"] = capo_glue.types.option.deserialize_aws_json_1_1(
+        out["connection"] = capo_glue.types.option._deserialize_aws_json_1_1(
             data["Connection"]
         )
     if data.get("Schema") is not None:
         import capo_glue.types.option
 
-        out["schema"] = capo_glue.types.option.deserialize_aws_json_1_1(data["Schema"])
+        out["schema"] = capo_glue.types.option._deserialize_aws_json_1_1(data["Schema"])
     if data.get("Table") is not None:
         import capo_glue.types.option
 
-        out["table"] = capo_glue.types.option.deserialize_aws_json_1_1(data["Table"])
+        out["table"] = capo_glue.types.option._deserialize_aws_json_1_1(data["Table"])
     if data.get("CatalogDatabase") is not None:
         import capo_glue.types.option
 
-        out["catalog_database"] = capo_glue.types.option.deserialize_aws_json_1_1(
+        out["catalog_database"] = capo_glue.types.option._deserialize_aws_json_1_1(
             data["CatalogDatabase"]
         )
     if data.get("CatalogTable") is not None:
         import capo_glue.types.option
 
-        out["catalog_table"] = capo_glue.types.option.deserialize_aws_json_1_1(
+        out["catalog_table"] = capo_glue.types.option._deserialize_aws_json_1_1(
             data["CatalogTable"]
         )
     if data.get("CatalogRedshiftSchema") is not None:
@@ -217,14 +217,14 @@ def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftNodeData:
     if data.get("IamRole") is not None:
         import capo_glue.types.option
 
-        out["iam_role"] = capo_glue.types.option.deserialize_aws_json_1_1(
+        out["iam_role"] = capo_glue.types.option._deserialize_aws_json_1_1(
             data["IamRole"]
         )
     if data.get("AdvancedOptions") is not None:
         import capo_glue.types.amazon_redshift_advanced_options
 
         out["advanced_options"] = (
-            capo_glue.types.amazon_redshift_advanced_options.deserialize_aws_json_1_1(
+            capo_glue.types.amazon_redshift_advanced_options._deserialize_aws_json_1_1(
                 data["AdvancedOptions"]
             )
         )
@@ -255,7 +255,7 @@ def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftNodeData:
     if data.get("TableSchema") is not None:
         import capo_glue.types.option_list
 
-        out["table_schema"] = capo_glue.types.option_list.deserialize_aws_json_1_1(
+        out["table_schema"] = capo_glue.types.option_list._deserialize_aws_json_1_1(
             data["TableSchema"]
         )
     if data.get("StagingTable") is not None:
@@ -263,7 +263,7 @@ def deserialize_aws_json_1_1(data: dict) -> AmazonRedshiftNodeData:
     if data.get("SelectedColumns") is not None:
         import capo_glue.types.option_list
 
-        out["selected_columns"] = capo_glue.types.option_list.deserialize_aws_json_1_1(
+        out["selected_columns"] = capo_glue.types.option_list._deserialize_aws_json_1_1(
             data["SelectedColumns"]
         )
     return out

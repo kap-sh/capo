@@ -33,7 +33,7 @@ class Registry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Registry:
+def _deserialize_aws_json_1_1(data: dict) -> Registry:
     out: Registry = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> Registry:
         import capo_ecr_public.types.registry_alias_list
 
         out["aliases"] = (
-            capo_ecr_public.types.registry_alias_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.registry_alias_list._deserialize_aws_json_1_1(
                 data["aliases"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> Registry:
         import capo_ecr_public.types.registry_premium_status
 
         out["premium_status"] = (
-            capo_ecr_public.types.registry_premium_status.deserialize_aws_json_1_1(
+            capo_ecr_public.types.registry_premium_status._deserialize_aws_json_1_1(
                 data["premiumStatus"]
             )
         )

@@ -14,12 +14,12 @@ class AdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalAttributes) -> dict:
+def _serialize_json(value: AdditionalAttributes) -> dict:
     out: dict = {}
     if "form_names" in value:
         import capo_datazone.types.form_name_list
 
-        out["formNames"] = capo_datazone.types.form_name_list.serialize_json(
+        out["formNames"] = capo_datazone.types.form_name_list._serialize_json(
             value["form_names"]
         )
     return out

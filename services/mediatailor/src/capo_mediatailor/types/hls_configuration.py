@@ -18,7 +18,7 @@ class HlsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HlsConfiguration:
+def _deserialize_json(data: dict) -> HlsConfiguration:
     out: HlsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ManifestEndpointPrefix") is not None:
         out["manifest_endpoint_prefix"] = data["ManifestEndpointPrefix"]

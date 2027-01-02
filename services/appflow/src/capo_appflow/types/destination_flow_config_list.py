@@ -11,21 +11,21 @@ DestinationFlowConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationFlowConfigList) -> list:
+def _serialize_json(value: DestinationFlowConfigList) -> list:
     import capo_appflow.types.destination_flow_config
 
     out: list = []
     for item in value:
-        out.append(capo_appflow.types.destination_flow_config.serialize_json(item))
+        out.append(capo_appflow.types.destination_flow_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> DestinationFlowConfigList:
+def _deserialize_json(data: list) -> DestinationFlowConfigList:
     import capo_appflow.types.destination_flow_config
 
     out: DestinationFlowConfigList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.destination_flow_config.deserialize_json(item))
+        out.append(capo_appflow.types.destination_flow_config._deserialize_json(item))
     return out

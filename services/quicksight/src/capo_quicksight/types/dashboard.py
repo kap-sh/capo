@@ -37,7 +37,7 @@ class Dashboard(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Dashboard:
+def _deserialize_json(data: dict) -> Dashboard:
     out: Dashboard = {}  # type: ignore[typeddict-item]
     if data.get("DashboardId") is not None:
         out["dashboard_id"] = data["DashboardId"]
@@ -48,44 +48,44 @@ def deserialize_json(data: dict) -> Dashboard:
     if data.get("Version") is not None:
         import capo_quicksight.types.dashboard_version
 
-        out["version"] = capo_quicksight.types.dashboard_version.deserialize_json(
+        out["version"] = capo_quicksight.types.dashboard_version._deserialize_json(
             data["Version"]
         )
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["created_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["created_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     if data.get("LastPublishedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_published_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_published_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastPublishedTime"]
         )
     if data.get("LastUpdatedTime") is not None:
         import capo_quicksight.types.timestamp
 
-        out["last_updated_time"] = capo_quicksight.types.timestamp.deserialize_json(
+        out["last_updated_time"] = capo_quicksight.types.timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     if data.get("LinkEntities") is not None:
         import capo_quicksight.types.link_entity_arn_list
 
         out["link_entities"] = (
-            capo_quicksight.types.link_entity_arn_list.deserialize_json(
+            capo_quicksight.types.link_entity_arn_list._deserialize_json(
                 data["LinkEntities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Dashboard) -> dict[str, Any]:
+def _redact_sensitive(value: Dashboard) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "version" in value:
         import capo_quicksight.types.dashboard_version
 
-        out["version"] = capo_quicksight.types.dashboard_version.redact_sensitive(
+        out["version"] = capo_quicksight.types.dashboard_version._redact_sensitive(
             value["version"]
         )
     return out

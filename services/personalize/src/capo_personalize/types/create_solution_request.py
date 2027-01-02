@@ -46,7 +46,7 @@ class CreateSolutionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSolutionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSolutionRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "perform_hpo" in value:
@@ -66,21 +66,21 @@ def serialize_aws_json_1_1(value: CreateSolutionRequest) -> dict:
         import capo_personalize.types.solution_config
 
         out["solutionConfig"] = (
-            capo_personalize.types.solution_config.serialize_aws_json_1_1(
+            capo_personalize.types.solution_config._serialize_aws_json_1_1(
                 value["solution_config"]
             )
         )
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateSolutionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateSolutionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

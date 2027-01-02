@@ -10,9 +10,9 @@ FrameControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameControl) -> str:
+def _serialize_json(value: FrameControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FrameControl:
+def _deserialize_json(data: str) -> FrameControl:
     return cast(FrameControl, data)

@@ -67,7 +67,7 @@ class DbNodeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbNode")
         )
         input_: capo_odb.types.get_db_node_input.GetDbNodeInput = {
@@ -124,7 +124,7 @@ class DbNodeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbNodes")
         )
         input_: capo_odb.types.list_db_nodes_input.ListDbNodesInput = {}
@@ -183,7 +183,7 @@ class DbNodeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootDbNode")
         )
         input_: capo_odb.types.reboot_db_node_input.RebootDbNodeInput = {
@@ -238,7 +238,7 @@ class DbNodeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDbNode")
         )
         input_: capo_odb.types.start_db_node_input.StartDbNodeInput = {
@@ -291,7 +291,7 @@ class DbNodeResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopDbNode")
         )
         input_: capo_odb.types.stop_db_node_input.StopDbNodeInput = {
@@ -354,7 +354,7 @@ class AsyncDbNodeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDbNode")
         )
         input_: capo_odb.types.get_db_node_input.GetDbNodeInput = {
@@ -414,7 +414,7 @@ class AsyncDbNodeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDbNodes")
         )
         input_: capo_odb.types.list_db_nodes_input.ListDbNodesInput = {}
@@ -474,7 +474,7 @@ class AsyncDbNodeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RebootDbNode")
         )
         input_: capo_odb.types.reboot_db_node_input.RebootDbNodeInput = {
@@ -532,7 +532,7 @@ class AsyncDbNodeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartDbNode")
         )
         input_: capo_odb.types.start_db_node_input.StartDbNodeInput = {
@@ -590,7 +590,7 @@ class AsyncDbNodeResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopDbNode")
         )
         input_: capo_odb.types.stop_db_node_input.StopDbNodeInput = {

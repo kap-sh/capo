@@ -91,7 +91,7 @@ class Snapshot(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Snapshot:
+def _deserialize_query(el: Element) -> Snapshot:
     out: Snapshot = {}  # type: ignore[typeddict-item]
     child_snapshot_name = el.find("SnapshotName")
     if child_snapshot_name is not None:
@@ -138,7 +138,7 @@ def deserialize_query(el: Element) -> Snapshot:
         import capo_elasticache.types.t_stamp
 
         out["cache_cluster_create_time"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_cache_cluster_create_time
             )
         )
@@ -183,7 +183,7 @@ def deserialize_query(el: Element) -> Snapshot:
         import capo_elasticache.types.automatic_failover_status
 
         out["automatic_failover"] = (
-            capo_elasticache.types.automatic_failover_status.deserialize_query(
+            capo_elasticache.types.automatic_failover_status._deserialize_query(
                 child_automatic_failover
             )
         )
@@ -192,7 +192,7 @@ def deserialize_query(el: Element) -> Snapshot:
         import capo_elasticache.types.node_snapshot_list
 
         out["node_snapshots"] = (
-            capo_elasticache.types.node_snapshot_list.deserialize_query(
+            capo_elasticache.types.node_snapshot_list._deserialize_query(
                 child_node_snapshots
             )
         )
@@ -207,7 +207,7 @@ def deserialize_query(el: Element) -> Snapshot:
         import capo_elasticache.types.data_tiering_status
 
         out["data_tiering"] = (
-            capo_elasticache.types.data_tiering_status.deserialize_query(
+            capo_elasticache.types.data_tiering_status._deserialize_query(
                 child_data_tiering
             )
         )
@@ -215,7 +215,7 @@ def deserialize_query(el: Element) -> Snapshot:
     if child_durability is not None:
         import capo_elasticache.types.durability
 
-        out["durability"] = capo_elasticache.types.durability.deserialize_query(
+        out["durability"] = capo_elasticache.types.durability._deserialize_query(
             child_durability
         )
     return out

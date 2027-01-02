@@ -28,13 +28,13 @@ class UpdateTableReplicaAutoScalingInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateTableReplicaAutoScalingInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateTableReplicaAutoScalingInput) -> dict:
     out: dict = {}
     if "global_secondary_index_updates" in value:
         import capo_dynamodb.types.global_secondary_index_auto_scaling_update_list
 
         out["GlobalSecondaryIndexUpdates"] = (
-            capo_dynamodb.types.global_secondary_index_auto_scaling_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_auto_scaling_update_list._serialize_aws_json_1_0(
                 value["global_secondary_index_updates"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: UpdateTableReplicaAutoScalingInput) -> dict:
         import capo_dynamodb.types.auto_scaling_settings_update
 
         out["ProvisionedWriteCapacityAutoScalingUpdate"] = (
-            capo_dynamodb.types.auto_scaling_settings_update.serialize_aws_json_1_0(
+            capo_dynamodb.types.auto_scaling_settings_update._serialize_aws_json_1_0(
                 value["provisioned_write_capacity_auto_scaling_update"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: UpdateTableReplicaAutoScalingInput) -> dict:
         import capo_dynamodb.types.replica_auto_scaling_update_list
 
         out["ReplicaUpdates"] = (
-            capo_dynamodb.types.replica_auto_scaling_update_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.replica_auto_scaling_update_list._serialize_aws_json_1_0(
                 value["replica_updates"]
             )
         )

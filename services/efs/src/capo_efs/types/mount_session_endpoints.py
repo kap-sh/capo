@@ -11,20 +11,20 @@ MountSessionEndpoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MountSessionEndpoints:
+def _deserialize_json(data: list) -> MountSessionEndpoints:
     import capo_efs.types.mount_session_endpoint
 
     out: MountSessionEndpoints = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_efs.types.mount_session_endpoint.deserialize_json(item))
+        out.append(capo_efs.types.mount_session_endpoint._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: MountSessionEndpoints) -> list[Any]:
+def _redact_sensitive(value: MountSessionEndpoints) -> list[Any]:
     import capo_efs.types.mount_session_endpoint
 
     return [
-        capo_efs.types.mount_session_endpoint.redact_sensitive(item) for item in value
+        capo_efs.types.mount_session_endpoint._redact_sensitive(item) for item in value
     ]

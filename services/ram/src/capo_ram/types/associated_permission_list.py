@@ -11,12 +11,12 @@ AssociatedPermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedPermissionList:
+def _deserialize_json(data: list) -> AssociatedPermissionList:
     import capo_ram.types.associated_permission
 
     out: AssociatedPermissionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ram.types.associated_permission.deserialize_json(item))
+        out.append(capo_ram.types.associated_permission._deserialize_json(item))
     return out

@@ -19,14 +19,14 @@ class OneDriveClientCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OneDriveClientCredentials) -> dict:
+def _serialize_json(value: OneDriveClientCredentials) -> dict:
     out: dict = {}
     out["KmsKeyArn"] = value["kms_key_arn"]
     out["CertThumbprint"] = value["cert_thumbprint"]
     return out
 
 
-def redact_sensitive(value: OneDriveClientCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: OneDriveClientCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_key_arn" in value:
         out["kms_key_arn"] = "*** Sensitive Data Redacted ***"

@@ -9,21 +9,21 @@ PivotedLabelList: TypeAlias = list["capo_quicksight.types.pivoted_label.PivotedL
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotedLabelList) -> list:
+def _serialize_json(value: PivotedLabelList) -> list:
     import capo_quicksight.types.pivoted_label
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.pivoted_label.serialize_json(item))
+        out.append(capo_quicksight.types.pivoted_label._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> PivotedLabelList:
+def _deserialize_json(data: list) -> PivotedLabelList:
     import capo_quicksight.types.pivoted_label
 
     out: PivotedLabelList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.pivoted_label.deserialize_json(item))
+        out.append(capo_quicksight.types.pivoted_label._deserialize_json(item))
     return out

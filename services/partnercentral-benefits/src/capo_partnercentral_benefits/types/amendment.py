@@ -11,7 +11,7 @@ class Amendment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Amendment) -> dict:
+def _serialize_aws_json_1_0(value: Amendment) -> dict:
     out: dict = {}
     out["FieldPath"] = value["field_path"]
     out["NewValue"] = value["new_value"]

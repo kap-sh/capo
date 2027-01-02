@@ -51,12 +51,12 @@ class PublishRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublishRequest) -> dict:
+def _serialize_json(value: PublishRequest) -> dict:
     out: dict = {}
     if "payload" in value:
         import capo_iot_data_plane.types.payload
 
-        out["payload"] = capo_iot_data_plane.types.payload.serialize_json(
+        out["payload"] = capo_iot_data_plane.types.payload._serialize_json(
             value["payload"]
         )
     return out

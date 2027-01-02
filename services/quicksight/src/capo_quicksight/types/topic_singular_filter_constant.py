@@ -19,12 +19,12 @@ class TopicSingularFilterConstant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicSingularFilterConstant) -> dict:
+def _serialize_json(value: TopicSingularFilterConstant) -> dict:
     out: dict = {}
     if "constant_type" in value:
         import capo_quicksight.types.constant_type
 
-        out["ConstantType"] = capo_quicksight.types.constant_type.serialize_json(
+        out["ConstantType"] = capo_quicksight.types.constant_type._serialize_json(
             value["constant_type"]
         )
     if "singular_constant" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: TopicSingularFilterConstant) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TopicSingularFilterConstant:
+def _deserialize_json(data: dict) -> TopicSingularFilterConstant:
     out: TopicSingularFilterConstant = {}  # type: ignore[typeddict-item]
     if data.get("ConstantType") is not None:
         import capo_quicksight.types.constant_type
 
-        out["constant_type"] = capo_quicksight.types.constant_type.deserialize_json(
+        out["constant_type"] = capo_quicksight.types.constant_type._deserialize_json(
             data["ConstantType"]
         )
     if data.get("SingularConstant") is not None:

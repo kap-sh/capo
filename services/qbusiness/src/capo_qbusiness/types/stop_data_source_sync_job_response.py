@@ -8,6 +8,6 @@ class StopDataSourceSyncJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopDataSourceSyncJobResponse:
+def _deserialize_json(data: dict) -> StopDataSourceSyncJobResponse:
     out: StopDataSourceSyncJobResponse = {}  # type: ignore[typeddict-item]
     return out

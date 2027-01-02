@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_sesv2.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_sesv2.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_sesv2.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_sesv2.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_sesv2.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sesv2.types.get_contact_list_response.GetContactListResponse:
     out: capo_sesv2.types.get_contact_list_response.GetContactListResponse = (
-        capo_sesv2.types.get_contact_list_response.deserialize_json(
+        capo_sesv2.types.get_contact_list_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sesv2.types.get_contact_list_response.GetContactListResponse:
     out: capo_sesv2.types.get_contact_list_response.GetContactListResponse = (
-        capo_sesv2.types.get_contact_list_response.deserialize_json(
+        capo_sesv2.types.get_contact_list_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

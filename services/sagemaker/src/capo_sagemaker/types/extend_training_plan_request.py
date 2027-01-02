@@ -16,7 +16,7 @@ class ExtendTrainingPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExtendTrainingPlanRequest) -> dict:
+def _serialize_aws_json_1_1(value: ExtendTrainingPlanRequest) -> dict:
     out: dict = {}
     if "training_plan_extension_offering_id" in value:
         out["TrainingPlanExtensionOfferingId"] = value[

@@ -23,11 +23,11 @@ class UpdateRecoveryPointIndexSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRecoveryPointIndexSettingsInput) -> dict:
+def _serialize_json(value: UpdateRecoveryPointIndexSettingsInput) -> dict:
     out: dict = {}
     if "iam_role_arn" in value:
         out["IamRoleArn"] = value["iam_role_arn"]
     import capo_backup.types.index
 
-    out["Index"] = capo_backup.types.index.serialize_json(value["index"])
+    out["Index"] = capo_backup.types.index._serialize_json(value["index"])
     return out

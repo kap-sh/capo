@@ -18,14 +18,14 @@ class ExecuteCommandSessionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteCommandSessionConfiguration) -> dict:
+def _serialize_json(value: ExecuteCommandSessionConfiguration) -> dict:
     out: dict = {}
     out["command"] = value["command"]
     if "arguments" in value:
         import capo_codecatalyst.types.execute_command_session_configuration_arguments
 
         out["arguments"] = (
-            capo_codecatalyst.types.execute_command_session_configuration_arguments.serialize_json(
+            capo_codecatalyst.types.execute_command_session_configuration_arguments._serialize_json(
                 value["arguments"]
             )
         )

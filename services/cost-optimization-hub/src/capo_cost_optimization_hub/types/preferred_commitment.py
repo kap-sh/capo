@@ -19,38 +19,38 @@ class PreferredCommitment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PreferredCommitment) -> dict:
+def _serialize_aws_json_1_0(value: PreferredCommitment) -> dict:
     out: dict = {}
     if "term" in value:
         import capo_cost_optimization_hub.types.term
 
-        out["term"] = capo_cost_optimization_hub.types.term.serialize_aws_json_1_0(
+        out["term"] = capo_cost_optimization_hub.types.term._serialize_aws_json_1_0(
             value["term"]
         )
     if "payment_option" in value:
         import capo_cost_optimization_hub.types.payment_option
 
         out["paymentOption"] = (
-            capo_cost_optimization_hub.types.payment_option.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.payment_option._serialize_aws_json_1_0(
                 value["payment_option"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PreferredCommitment:
+def _deserialize_aws_json_1_0(data: dict) -> PreferredCommitment:
     out: PreferredCommitment = {}  # type: ignore[typeddict-item]
     if data.get("term") is not None:
         import capo_cost_optimization_hub.types.term
 
-        out["term"] = capo_cost_optimization_hub.types.term.deserialize_aws_json_1_0(
+        out["term"] = capo_cost_optimization_hub.types.term._deserialize_aws_json_1_0(
             data["term"]
         )
     if data.get("paymentOption") is not None:
         import capo_cost_optimization_hub.types.payment_option
 
         out["payment_option"] = (
-            capo_cost_optimization_hub.types.payment_option.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.payment_option._deserialize_aws_json_1_0(
                 data["paymentOption"]
             )
         )

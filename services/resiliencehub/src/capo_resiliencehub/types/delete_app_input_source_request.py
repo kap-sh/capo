@@ -29,7 +29,7 @@ class DeleteAppInputSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAppInputSourceRequest) -> dict:
+def _serialize_json(value: DeleteAppInputSourceRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     if "source_arn" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: DeleteAppInputSourceRequest) -> dict:
         import capo_resiliencehub.types.terraform_source
 
         out["terraformSource"] = (
-            capo_resiliencehub.types.terraform_source.serialize_json(
+            capo_resiliencehub.types.terraform_source._serialize_json(
                 value["terraform_source"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: DeleteAppInputSourceRequest) -> dict:
         import capo_resiliencehub.types.eks_source_cluster_namespace
 
         out["eksSourceClusterNamespace"] = (
-            capo_resiliencehub.types.eks_source_cluster_namespace.serialize_json(
+            capo_resiliencehub.types.eks_source_cluster_namespace._serialize_json(
                 value["eks_source_cluster_namespace"]
             )
         )

@@ -22,7 +22,7 @@ class GitLabRepositoryMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GitLabRepositoryMetadata:
+def _deserialize_json(data: dict) -> GitLabRepositoryMetadata:
     out: GitLabRepositoryMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GitLabRepositoryMetadata:
     if data.get("accessType") is not None:
         import capo_securityagent.types.access_type
 
-        out["access_type"] = capo_securityagent.types.access_type.deserialize_json(
+        out["access_type"] = capo_securityagent.types.access_type._deserialize_json(
             data["accessType"]
         )
     return out

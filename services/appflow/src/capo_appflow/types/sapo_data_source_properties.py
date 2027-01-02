@@ -24,7 +24,7 @@ class SAPODataSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SAPODataSourceProperties) -> dict:
+def _serialize_json(value: SAPODataSourceProperties) -> dict:
     out: dict = {}
     if "object_path" in value:
         out["objectPath"] = value["object_path"]
@@ -32,7 +32,7 @@ def serialize_json(value: SAPODataSourceProperties) -> dict:
         import capo_appflow.types.sapo_data_parallelism_config
 
         out["parallelismConfig"] = (
-            capo_appflow.types.sapo_data_parallelism_config.serialize_json(
+            capo_appflow.types.sapo_data_parallelism_config._serialize_json(
                 value["parallelism_config"]
             )
         )
@@ -40,14 +40,14 @@ def serialize_json(value: SAPODataSourceProperties) -> dict:
         import capo_appflow.types.sapo_data_pagination_config
 
         out["paginationConfig"] = (
-            capo_appflow.types.sapo_data_pagination_config.serialize_json(
+            capo_appflow.types.sapo_data_pagination_config._serialize_json(
                 value["pagination_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SAPODataSourceProperties:
+def _deserialize_json(data: dict) -> SAPODataSourceProperties:
     out: SAPODataSourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("objectPath") is not None:
         out["object_path"] = data["objectPath"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SAPODataSourceProperties:
         import capo_appflow.types.sapo_data_parallelism_config
 
         out["parallelism_config"] = (
-            capo_appflow.types.sapo_data_parallelism_config.deserialize_json(
+            capo_appflow.types.sapo_data_parallelism_config._deserialize_json(
                 data["parallelismConfig"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> SAPODataSourceProperties:
         import capo_appflow.types.sapo_data_pagination_config
 
         out["pagination_config"] = (
-            capo_appflow.types.sapo_data_pagination_config.deserialize_json(
+            capo_appflow.types.sapo_data_pagination_config._deserialize_json(
                 data["paginationConfig"]
             )
         )

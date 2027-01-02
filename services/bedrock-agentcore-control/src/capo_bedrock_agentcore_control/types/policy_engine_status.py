@@ -14,5 +14,5 @@ PolicyEngineStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PolicyEngineStatus:
+def _deserialize_json(data: str) -> PolicyEngineStatus:
     return cast(PolicyEngineStatus, data)

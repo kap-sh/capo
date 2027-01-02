@@ -24,7 +24,7 @@ AuthorizationCodeGrantCredentialsDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationCodeGrantCredentialsDetails) -> dict:
+def _serialize_json(value: AuthorizationCodeGrantCredentialsDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AuthorizationCodeGrantCredentialsDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: AuthorizationCodeGrantCredentialsDetails) -> dict:
         import capo_quicksight.types.authorization_code_grant_details
 
         return {
-            "AuthorizationCodeGrantDetails": capo_quicksight.types.authorization_code_grant_details.serialize_json(
+            "AuthorizationCodeGrantDetails": capo_quicksight.types.authorization_code_grant_details._serialize_json(
                 value["AuthorizationCodeGrantDetails"]
             )
         }
@@ -43,13 +43,15 @@ def serialize_json(value: AuthorizationCodeGrantCredentialsDetails) -> dict:
         )
 
 
-def redact_sensitive(value: AuthorizationCodeGrantCredentialsDetails) -> dict[str, Any]:
+def _redact_sensitive(
+    value: AuthorizationCodeGrantCredentialsDetails,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "AuthorizationCodeGrantDetails" in value:
         import capo_quicksight.types.authorization_code_grant_details
 
         out["AuthorizationCodeGrantDetails"] = (
-            capo_quicksight.types.authorization_code_grant_details.redact_sensitive(
+            capo_quicksight.types.authorization_code_grant_details._redact_sensitive(
                 value["AuthorizationCodeGrantDetails"]
             )
         )

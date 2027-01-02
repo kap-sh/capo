@@ -9,12 +9,12 @@ InventoryUsageList: TypeAlias = list["capo_acm.types.inventory_usage.InventoryUs
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InventoryUsageList:
+def _deserialize_aws_json_1_1(data: list) -> InventoryUsageList:
     import capo_acm.types.inventory_usage
 
     out: InventoryUsageList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_acm.types.inventory_usage.deserialize_aws_json_1_1(item))
+        out.append(capo_acm.types.inventory_usage._deserialize_aws_json_1_1(item))
     return out

@@ -74,7 +74,7 @@ class ControlOperationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetControlOperation")
         )
         input_: capo_controltower.types.get_control_operation_input.GetControlOperationInput = {
@@ -132,7 +132,7 @@ class ControlOperationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListControlOperations")
         )
         input_: capo_controltower.types.list_control_operations_input.ListControlOperationsInput = {}
@@ -193,7 +193,7 @@ class AsyncControlOperationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetControlOperation")
         )
         input_: capo_controltower.types.get_control_operation_input.GetControlOperationInput = {
@@ -252,7 +252,7 @@ class AsyncControlOperationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListControlOperations")
         )
         input_: capo_controltower.types.list_control_operations_input.ListControlOperationsInput = {}

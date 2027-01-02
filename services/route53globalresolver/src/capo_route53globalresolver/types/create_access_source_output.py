@@ -48,7 +48,7 @@ class CreateAccessSourceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAccessSourceOutput:
+def _deserialize_json(data: dict) -> CreateAccessSourceOutput:
     out: CreateAccessSourceOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> CreateAccessSourceOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["created_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> CreateAccessSourceOutput:
         import capo_route53globalresolver.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_route53globalresolver.types.ip_address_type.deserialize_json(
+            capo_route53globalresolver.types.ip_address_type._deserialize_json(
                 data["ipAddressType"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> CreateAccessSourceOutput:
         import capo_route53globalresolver.types.dns_protocol
 
         out["protocol"] = (
-            capo_route53globalresolver.types.dns_protocol.deserialize_json(
+            capo_route53globalresolver.types.dns_protocol._deserialize_json(
                 data["protocol"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> CreateAccessSourceOutput:
         import capo_route53globalresolver.types.cr_resource_status
 
         out["status"] = (
-            capo_route53globalresolver.types.cr_resource_status.deserialize_json(
+            capo_route53globalresolver.types.cr_resource_status._deserialize_json(
                 data["status"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> CreateAccessSourceOutput:
         import capo_route53globalresolver.types.iso8601_time_string
 
         out["updated_at"] = (
-            capo_route53globalresolver.types.iso8601_time_string.deserialize_json(
+            capo_route53globalresolver.types.iso8601_time_string._deserialize_json(
                 data["updatedAt"]
             )
         )

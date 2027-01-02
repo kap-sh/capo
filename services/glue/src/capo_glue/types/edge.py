@@ -16,7 +16,7 @@ class Edge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Edge:
+def _deserialize_aws_json_1_1(data: dict) -> Edge:
     out: Edge = {}  # type: ignore[typeddict-item]
     if data.get("SourceId") is not None:
         out["source_id"] = data["SourceId"]

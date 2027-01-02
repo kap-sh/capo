@@ -16,7 +16,7 @@ class ListChecksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChecksResponse:
+def _deserialize_json(data: dict) -> ListChecksResponse:
     out: ListChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListChecksResponse:
         import capo_trustedadvisor.types.check_summary_list
 
         out["check_summaries"] = (
-            capo_trustedadvisor.types.check_summary_list.deserialize_json(
+            capo_trustedadvisor.types.check_summary_list._deserialize_json(
                 data["checkSummaries"]
             )
         )

@@ -9,10 +9,10 @@ ReferenceTypes: TypeAlias = list["capo_connect.types.reference_type.ReferenceTyp
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReferenceTypes) -> list:
+def _serialize_json(value: ReferenceTypes) -> list:
     import capo_connect.types.reference_type
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.reference_type.serialize_json(item))
+        out.append(capo_connect.types.reference_type._serialize_json(item))
     return out

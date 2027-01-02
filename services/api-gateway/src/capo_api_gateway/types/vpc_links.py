@@ -17,12 +17,12 @@ class VpcLinks(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcLinks:
+def _deserialize_json(data: dict) -> VpcLinks:
     out: VpcLinks = {}  # type: ignore[typeddict-item]
     if data.get("item") is not None:
         import capo_api_gateway.types.list_of_vpc_link
 
-        out["items"] = capo_api_gateway.types.list_of_vpc_link.deserialize_json(
+        out["items"] = capo_api_gateway.types.list_of_vpc_link._deserialize_json(
             data["item"]
         )
     if data.get("position") is not None:

@@ -20,6 +20,6 @@ class GetQueueEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetQueueEnvironmentRequest) -> dict:
+def _serialize_json(value: GetQueueEnvironmentRequest) -> dict:
     out: dict = {}
     return out

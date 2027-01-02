@@ -6,9 +6,9 @@ AutomationRulesActionType: TypeAlias = Literal["FINDING_FIELDS_UPDATE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesActionType) -> str:
+def _serialize_json(value: AutomationRulesActionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutomationRulesActionType:
+def _deserialize_json(data: str) -> AutomationRulesActionType:
     return cast(AutomationRulesActionType, data)

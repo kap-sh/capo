@@ -30,7 +30,7 @@ class StartReplayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartReplayRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartReplayRequest) -> dict:
     out: dict = {}
     out["ReplayName"] = value["replay_name"]
     if "description" in value:
@@ -39,19 +39,21 @@ def serialize_aws_json_1_1(value: StartReplayRequest) -> dict:
     import capo_cloudwatch_events.types.timestamp
 
     out["EventStartTime"] = (
-        capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
+        capo_cloudwatch_events.types.timestamp._serialize_aws_json_1_1(
             value["event_start_time"]
         )
     )
     import capo_cloudwatch_events.types.timestamp
 
-    out["EventEndTime"] = capo_cloudwatch_events.types.timestamp.serialize_aws_json_1_1(
-        value["event_end_time"]
+    out["EventEndTime"] = (
+        capo_cloudwatch_events.types.timestamp._serialize_aws_json_1_1(
+            value["event_end_time"]
+        )
     )
     import capo_cloudwatch_events.types.replay_destination
 
     out["Destination"] = (
-        capo_cloudwatch_events.types.replay_destination.serialize_aws_json_1_1(
+        capo_cloudwatch_events.types.replay_destination._serialize_aws_json_1_1(
             value["destination"]
         )
     )

@@ -16,6 +16,6 @@ class CreateGroupCertificateAuthorityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGroupCertificateAuthorityRequest) -> dict:
+def _serialize_json(value: CreateGroupCertificateAuthorityRequest) -> dict:
     out: dict = {}
     return out

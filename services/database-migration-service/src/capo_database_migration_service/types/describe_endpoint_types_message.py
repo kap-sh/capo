@@ -22,13 +22,13 @@ class DescribeEndpointTypesMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEndpointTypesMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEndpointTypesMessage) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_database_migration_service.types.filter_list
 
         out["Filters"] = (
-            capo_database_migration_service.types.filter_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

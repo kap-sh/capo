@@ -46,7 +46,7 @@ class MetricFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricFilter:
+def _deserialize_aws_json_1_1(data: dict) -> MetricFilter:
     out: MetricFilter = {}  # type: ignore[typeddict-item]
     if data.get("filterName") is not None:
         out["filter_name"] = data["filterName"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricFilter:
         import capo_cloudwatch_logs.types.metric_transformations
 
         out["metric_transformations"] = (
-            capo_cloudwatch_logs.types.metric_transformations.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.metric_transformations._deserialize_aws_json_1_1(
                 data["metricTransformations"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricFilter:
         import capo_cloudwatch_logs.types.emit_system_fields
 
         out["emit_system_field_dimensions"] = (
-            capo_cloudwatch_logs.types.emit_system_fields.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.emit_system_fields._deserialize_aws_json_1_1(
                 data["emitSystemFieldDimensions"]
             )
         )

@@ -16,13 +16,13 @@ class GetResourcePolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetResourcePolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetResourcePolicyResponse:
     out: GetResourcePolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourcePolicy") is not None:
         import capo_redshift_serverless.types.resource_policy
 
         out["resource_policy"] = (
-            capo_redshift_serverless.types.resource_policy.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.resource_policy._deserialize_aws_json_1_1(
                 data["resourcePolicy"]
             )
         )

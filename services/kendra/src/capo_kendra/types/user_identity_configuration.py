@@ -16,14 +16,14 @@ class UserIdentityConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserIdentityConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UserIdentityConfiguration) -> dict:
     out: dict = {}
     if "identity_attribute_name" in value:
         out["IdentityAttributeName"] = value["identity_attribute_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserIdentityConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> UserIdentityConfiguration:
     out: UserIdentityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("IdentityAttributeName") is not None:
         out["identity_attribute_name"] = data["IdentityAttributeName"]

@@ -21,7 +21,7 @@ class GetCSVHeaderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCSVHeaderResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCSVHeaderResponse:
     out: GetCSVHeaderResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPoolId") is not None:
         out["user_pool_id"] = data["UserPoolId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCSVHeaderResponse:
         import capo_cognito_identity_provider.types.list_of_string_types
 
         out["csv_header"] = (
-            capo_cognito_identity_provider.types.list_of_string_types.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.list_of_string_types._deserialize_aws_json_1_1(
                 data["CSVHeader"]
             )
         )

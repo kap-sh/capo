@@ -27,66 +27,66 @@ class DescribePortfolioOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePortfolioOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePortfolioOutput:
     out: DescribePortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetail") is not None:
         import capo_service_catalog.types.portfolio_detail
 
         out["portfolio_detail"] = (
-            capo_service_catalog.types.portfolio_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.portfolio_detail._deserialize_aws_json_1_1(
                 data["PortfolioDetail"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_aws_json_1_1(
+        out["tags"] = capo_service_catalog.types.tags._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("TagOptions") is not None:
         import capo_service_catalog.types.tag_option_details
 
         out["tag_options"] = (
-            capo_service_catalog.types.tag_option_details.deserialize_aws_json_1_1(
+            capo_service_catalog.types.tag_option_details._deserialize_aws_json_1_1(
                 data["TagOptions"]
             )
         )
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_aws_json_1_1(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_aws_json_1_1(
             data["Budgets"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribePortfolioOutput:
+def _deserialize_cbor(data: dict) -> DescribePortfolioOutput:
     out: DescribePortfolioOutput = {}  # type: ignore[typeddict-item]
     if data.get("PortfolioDetail") is not None:
         import capo_service_catalog.types.portfolio_detail
 
         out["portfolio_detail"] = (
-            capo_service_catalog.types.portfolio_detail.deserialize_cbor(
+            capo_service_catalog.types.portfolio_detail._deserialize_cbor(
                 data["PortfolioDetail"]
             )
         )
     if data.get("Tags") is not None:
         import capo_service_catalog.types.tags
 
-        out["tags"] = capo_service_catalog.types.tags.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_service_catalog.types.tags._deserialize_cbor(data["Tags"])
     if data.get("TagOptions") is not None:
         import capo_service_catalog.types.tag_option_details
 
         out["tag_options"] = (
-            capo_service_catalog.types.tag_option_details.deserialize_cbor(
+            capo_service_catalog.types.tag_option_details._deserialize_cbor(
                 data["TagOptions"]
             )
         )
     if data.get("Budgets") is not None:
         import capo_service_catalog.types.budgets
 
-        out["budgets"] = capo_service_catalog.types.budgets.deserialize_cbor(
+        out["budgets"] = capo_service_catalog.types.budgets._deserialize_cbor(
             data["Budgets"]
         )
     return out

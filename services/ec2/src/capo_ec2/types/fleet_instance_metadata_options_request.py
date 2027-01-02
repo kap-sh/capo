@@ -24,7 +24,7 @@ class FleetInstanceMetadataOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetInstanceMetadataOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -33,7 +33,7 @@ def serialize_ec2_query(
     if "http_tokens" in value:
         import capo_ec2.types.fleet_http_tokens_state
 
-        capo_ec2.types.fleet_http_tokens_state.serialize_ec2_query(
+        capo_ec2.types.fleet_http_tokens_state._serialize_ec2_query(
             value["http_tokens"], pairs, f"{key_prefix}HttpTokens"
         )
     if "http_put_response_hop_limit" in value:
@@ -46,6 +46,6 @@ def serialize_ec2_query(
     if "http_endpoint" in value:
         import capo_ec2.types.fleet_instance_metadata_endpoint_state
 
-        capo_ec2.types.fleet_instance_metadata_endpoint_state.serialize_ec2_query(
+        capo_ec2.types.fleet_instance_metadata_endpoint_state._serialize_ec2_query(
             value["http_endpoint"], pairs, f"{key_prefix}HttpEndpoint"
         )

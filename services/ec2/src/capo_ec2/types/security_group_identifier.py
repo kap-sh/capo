@@ -18,7 +18,7 @@ class SecurityGroupIdentifier(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecurityGroupIdentifier:
+def _deserialize_ec2_query(el: Element) -> SecurityGroupIdentifier:
     out: SecurityGroupIdentifier = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")
     if child_group_id is not None:

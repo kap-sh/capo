@@ -53,19 +53,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "MonitoringSubscriptionAlreadyExists":
-            raise capo_cloudfront.errors.monitoring_subscription_already_exists.MonitoringSubscriptionAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.monitoring_subscription_already_exists.MonitoringSubscriptionAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchDistribution":
-            raise capo_cloudfront.errors.no_such_distribution.NoSuchDistribution.from_xml(
+            raise capo_cloudfront.errors.no_such_distribution.NoSuchDistribution._from_xml(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation.from_xml(
+            raise capo_cloudfront.errors.unsupported_operation.UnsupportedOperation._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -79,7 +79,7 @@ def handle_response(
     out: capo_cloudfront.types.create_monitoring_subscription_result.CreateMonitoringSubscriptionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["monitoring_subscription"] = (
-            capo_cloudfront.types.monitoring_subscription.deserialize_xml(
+            capo_cloudfront.types.monitoring_subscription._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -93,7 +93,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.create_monitoring_subscription_result.CreateMonitoringSubscriptionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["monitoring_subscription"] = (
-            capo_cloudfront.types.monitoring_subscription.deserialize_xml(
+            capo_cloudfront.types.monitoring_subscription._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -148,7 +148,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.monitoring_subscription.serialize_xml(
+    capo_cloudfront.types.monitoring_subscription._serialize_xml(
         input_["monitoring_subscription"], payload_root, "MonitoringSubscription"
     )
     body: bytes | None = tostring(payload_root[0])

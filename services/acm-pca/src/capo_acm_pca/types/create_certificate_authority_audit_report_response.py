@@ -17,7 +17,7 @@ class CreateCertificateAuthorityAuditReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> CreateCertificateAuthorityAuditReportResponse:
     out: CreateCertificateAuthorityAuditReportResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateCertificateAuthorityAuditReportResponse:
+def _deserialize_cbor(data: dict) -> CreateCertificateAuthorityAuditReportResponse:
     out: CreateCertificateAuthorityAuditReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuditReportId") is not None:
         out["audit_report_id"] = data["AuditReportId"]

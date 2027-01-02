@@ -30,7 +30,7 @@ ManagedEndpointConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedEndpointConfiguration) -> dict:
+def _serialize_json(value: ManagedEndpointConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ManagedEndpointConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: ManagedEndpointConfiguration) -> dict:
         import capo_rtbfabric.types.auto_scaling_groups_configuration
 
         return {
-            "autoScalingGroups": capo_rtbfabric.types.auto_scaling_groups_configuration.serialize_json(
+            "autoScalingGroups": capo_rtbfabric.types.auto_scaling_groups_configuration._serialize_json(
                 value["autoScalingGroups"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: ManagedEndpointConfiguration) -> dict:
         import capo_rtbfabric.types.eks_endpoints_configuration
 
         return {
-            "eksEndpoints": capo_rtbfabric.types.eks_endpoints_configuration.serialize_json(
+            "eksEndpoints": capo_rtbfabric.types.eks_endpoints_configuration._serialize_json(
                 value["eksEndpoints"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: ManagedEndpointConfiguration) -> dict:
         raise SerializationError("ManagedEndpointConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ManagedEndpointConfiguration:
+def _deserialize_json(data: dict) -> ManagedEndpointConfiguration:
     if data.get("autoScalingGroups") is not None:
         import capo_rtbfabric.types.auto_scaling_groups_configuration
 
         return {
-            "autoScalingGroups": capo_rtbfabric.types.auto_scaling_groups_configuration.deserialize_json(
+            "autoScalingGroups": capo_rtbfabric.types.auto_scaling_groups_configuration._deserialize_json(
                 data["autoScalingGroups"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ManagedEndpointConfiguration:
         import capo_rtbfabric.types.eks_endpoints_configuration
 
         return {
-            "eksEndpoints": capo_rtbfabric.types.eks_endpoints_configuration.deserialize_json(
+            "eksEndpoints": capo_rtbfabric.types.eks_endpoints_configuration._deserialize_json(
                 data["eksEndpoints"]
             )
         }
@@ -83,13 +83,13 @@ def deserialize_json(data: dict) -> ManagedEndpointConfiguration:
         )
 
 
-def redact_sensitive(value: ManagedEndpointConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedEndpointConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "eksEndpoints" in value:
         import capo_rtbfabric.types.eks_endpoints_configuration
 
         out["eksEndpoints"] = (
-            capo_rtbfabric.types.eks_endpoints_configuration.redact_sensitive(
+            capo_rtbfabric.types.eks_endpoints_configuration._redact_sensitive(
                 value["eksEndpoints"]
             )
         )

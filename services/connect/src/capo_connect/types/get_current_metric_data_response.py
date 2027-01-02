@@ -27,7 +27,7 @@ class GetCurrentMetricDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCurrentMetricDataResponse:
+def _deserialize_json(data: dict) -> GetCurrentMetricDataResponse:
     out: GetCurrentMetricDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -35,14 +35,14 @@ def deserialize_json(data: dict) -> GetCurrentMetricDataResponse:
         import capo_connect.types.current_metric_results
 
         out["metric_results"] = (
-            capo_connect.types.current_metric_results.deserialize_json(
+            capo_connect.types.current_metric_results._deserialize_json(
                 data["MetricResults"]
             )
         )
     if data.get("DataSnapshotTime") is not None:
         import capo_connect.types.timestamp
 
-        out["data_snapshot_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["data_snapshot_time"] = capo_connect.types.timestamp._deserialize_json(
             data["DataSnapshotTime"]
         )
     if data.get("ApproximateTotalCount") is not None:

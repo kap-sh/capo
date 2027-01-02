@@ -11,12 +11,12 @@ AccessContributionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessContributionList:
+def _deserialize_json(data: list) -> AccessContributionList:
     import capo_lakeformation.types.access_contribution
 
     out: AccessContributionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.access_contribution.deserialize_json(item))
+        out.append(capo_lakeformation.types.access_contribution._deserialize_json(item))
     return out

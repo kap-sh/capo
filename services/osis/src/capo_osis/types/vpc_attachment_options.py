@@ -17,7 +17,7 @@ class VpcAttachmentOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcAttachmentOptions) -> dict:
+def _serialize_json(value: VpcAttachmentOptions) -> dict:
     out: dict = {}
     out["AttachToVpc"] = value["attach_to_vpc"]
     if "cidr_block" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: VpcAttachmentOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VpcAttachmentOptions:
+def _deserialize_json(data: dict) -> VpcAttachmentOptions:
     out: VpcAttachmentOptions = {}  # type: ignore[typeddict-item]
     if data.get("AttachToVpc") is not None:
         out["attach_to_vpc"] = data["AttachToVpc"]

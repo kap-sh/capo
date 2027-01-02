@@ -4,5 +4,5 @@ import datetime
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: datetime.datetime) -> datetime.datetime:
+def _deserialize_cbor(data: datetime.datetime) -> datetime.datetime:
     return data

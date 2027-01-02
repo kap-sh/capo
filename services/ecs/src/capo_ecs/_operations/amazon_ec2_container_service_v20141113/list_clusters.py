@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_ecs.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_ecs.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ClientException":
-            raise capo_ecs.errors.client_exception.ClientException.from_aws_json_1_1(
+            raise capo_ecs.errors.client_exception.ClientException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_ecs.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_ecs.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_ecs.errors.server_exception.ServerException.from_aws_json_1_1(
+            raise capo_ecs.errors.server_exception.ServerException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ecs.types.list_clusters_response.ListClustersResponse:
     out: capo_ecs.types.list_clusters_response.ListClustersResponse = (
-        capo_ecs.types.list_clusters_response.deserialize_aws_json_1_1(
+        capo_ecs.types.list_clusters_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ecs.types.list_clusters_response.ListClustersResponse:
     out: capo_ecs.types.list_clusters_response.ListClustersResponse = (
-        capo_ecs.types.list_clusters_response.deserialize_aws_json_1_1(
+        capo_ecs.types.list_clusters_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonEC2ContainerServiceV20141113.ListClusters"
     body: bytes | None = json.dumps(
-        capo_ecs.types.list_clusters_request.serialize_aws_json_1_1(input_),
+        capo_ecs.types.list_clusters_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

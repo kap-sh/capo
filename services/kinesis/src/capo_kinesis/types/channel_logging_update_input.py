@@ -16,12 +16,12 @@ class ChannelLoggingUpdateInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelLoggingUpdateInput) -> dict:
+def _serialize_aws_json_1_1(value: ChannelLoggingUpdateInput) -> dict:
     out: dict = {}
     import capo_kinesis.types.cloud_watch_logs_update_input
 
     out["CloudWatchLogs"] = (
-        capo_kinesis.types.cloud_watch_logs_update_input.serialize_aws_json_1_1(
+        capo_kinesis.types.cloud_watch_logs_update_input._serialize_aws_json_1_1(
             value["cloud_watch_logs"]
         )
     )

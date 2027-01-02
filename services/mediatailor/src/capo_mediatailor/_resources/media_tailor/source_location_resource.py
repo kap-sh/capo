@@ -94,7 +94,7 @@ class SourceLocationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSourceLocation")
         )
         input_: capo_mediatailor.types.create_source_location_request.CreateSourceLocationRequest = {
@@ -149,7 +149,7 @@ class SourceLocationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeSourceLocation")
         )
         input_: capo_mediatailor.types.describe_source_location_request.DescribeSourceLocationRequest = {
@@ -207,7 +207,7 @@ class SourceLocationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSourceLocation")
         )
         input_: capo_mediatailor.types.update_source_location_request.UpdateSourceLocationRequest = {
@@ -260,7 +260,7 @@ class SourceLocationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceLocation")
         )
         input_: capo_mediatailor.types.delete_source_location_request.DeleteSourceLocationRequest = {
@@ -306,7 +306,7 @@ class SourceLocationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceLocations")
         )
         input_: capo_mediatailor.types.list_source_locations_request.ListSourceLocationsRequest = {}
@@ -376,7 +376,7 @@ class AsyncSourceLocationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSourceLocation")
         )
         input_: capo_mediatailor.types.create_source_location_request.CreateSourceLocationRequest = {
@@ -432,7 +432,7 @@ class AsyncSourceLocationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeSourceLocation")
         )
         input_: capo_mediatailor.types.describe_source_location_request.DescribeSourceLocationRequest = {
@@ -491,7 +491,7 @@ class AsyncSourceLocationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSourceLocation")
         )
         input_: capo_mediatailor.types.update_source_location_request.UpdateSourceLocationRequest = {
@@ -545,7 +545,7 @@ class AsyncSourceLocationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSourceLocation")
         )
         input_: capo_mediatailor.types.delete_source_location_request.DeleteSourceLocationRequest = {
@@ -592,7 +592,7 @@ class AsyncSourceLocationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListSourceLocations")
         )
         input_: capo_mediatailor.types.list_source_locations_request.ListSourceLocationsRequest = {}

@@ -19,7 +19,7 @@ class ListPluginsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPluginsResponse:
+def _deserialize_json(data: dict) -> ListPluginsResponse:
     out: ListPluginsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListPluginsResponse:
         import capo_migrationhuborchestrator.types.plugin_summaries
 
         out["plugins"] = (
-            capo_migrationhuborchestrator.types.plugin_summaries.deserialize_json(
+            capo_migrationhuborchestrator.types.plugin_summaries._deserialize_json(
                 data["plugins"]
             )
         )

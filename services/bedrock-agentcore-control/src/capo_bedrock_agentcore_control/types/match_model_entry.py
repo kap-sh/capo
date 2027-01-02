@@ -17,20 +17,20 @@ class MatchModelEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchModelEntry) -> dict:
+def _serialize_json(value: MatchModelEntry) -> dict:
     out: dict = {}
     out["value"] = value["value"]
     import capo_bedrock_agentcore_control.types.match_operator
 
     out["operator"] = (
-        capo_bedrock_agentcore_control.types.match_operator.serialize_json(
+        capo_bedrock_agentcore_control.types.match_operator._serialize_json(
             value.get("operator", "StringLike")
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MatchModelEntry:
+def _deserialize_json(data: dict) -> MatchModelEntry:
     out: MatchModelEntry = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MatchModelEntry:
         import capo_bedrock_agentcore_control.types.match_operator
 
         out["operator"] = (
-            capo_bedrock_agentcore_control.types.match_operator.deserialize_json(
+            capo_bedrock_agentcore_control.types.match_operator._deserialize_json(
                 data["operator"]
             )
         )

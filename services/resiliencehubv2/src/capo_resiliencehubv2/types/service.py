@@ -102,7 +102,7 @@ class Service(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Service:
+def _deserialize_json(data: dict) -> Service:
     out: Service = {}  # type: ignore[typeddict-item]
     if data.get("serviceArn") is not None:
         out["service_arn"] = data["serviceArn"]
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.associated_system_list
 
         out["associated_systems"] = (
-            capo_resiliencehubv2.types.associated_system_list.deserialize_json(
+            capo_resiliencehubv2.types.associated_system_list._deserialize_json(
                 data["associatedSystems"]
             )
         )
@@ -127,14 +127,14 @@ def deserialize_json(data: dict) -> Service:
     if data.get("regions") is not None:
         import capo_resiliencehubv2.types.region_list
 
-        out["regions"] = capo_resiliencehubv2.types.region_list.deserialize_json(
+        out["regions"] = capo_resiliencehubv2.types.region_list._deserialize_json(
             data["regions"]
         )
     if data.get("permissionModel") is not None:
         import capo_resiliencehubv2.types.permission_model
 
         out["permission_model"] = (
-            capo_resiliencehubv2.types.permission_model.deserialize_json(
+            capo_resiliencehubv2.types.permission_model._deserialize_json(
                 data["permissionModel"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.dependency_discovery_config
 
         out["dependency_discovery"] = (
-            capo_resiliencehubv2.types.dependency_discovery_config.deserialize_json(
+            capo_resiliencehubv2.types.dependency_discovery_config._deserialize_json(
                 data["dependencyDiscovery"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.effective_policy_values
 
         out["effective_policy_values"] = (
-            capo_resiliencehubv2.types.effective_policy_values.deserialize_json(
+            capo_resiliencehubv2.types.effective_policy_values._deserialize_json(
                 data["effectivePolicyValues"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.achievability
 
         out["achievability"] = (
-            capo_resiliencehubv2.types.achievability.deserialize_json(
+            capo_resiliencehubv2.types.achievability._deserialize_json(
                 data["achievability"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.service_report_configuration
 
         out["report_configuration"] = (
-            capo_resiliencehubv2.types.service_report_configuration.deserialize_json(
+            capo_resiliencehubv2.types.service_report_configuration._deserialize_json(
                 data["reportConfiguration"]
             )
         )
@@ -175,12 +175,12 @@ def deserialize_json(data: dict) -> Service:
     if data.get("tags") is not None:
         import capo_resiliencehubv2.types.tag_map
 
-        out["tags"] = capo_resiliencehubv2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_resiliencehubv2.types.tag_map._deserialize_json(data["tags"])
     if data.get("estimatedAssessmentCost") is not None:
         import capo_resiliencehubv2.types.assessment_cost
 
         out["estimated_assessment_cost"] = (
-            capo_resiliencehubv2.types.assessment_cost.deserialize_json(
+            capo_resiliencehubv2.types.assessment_cost._deserialize_json(
                 data["estimatedAssessmentCost"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.resource_discovery_status
 
         out["resource_discovery"] = (
-            capo_resiliencehubv2.types.resource_discovery_status.deserialize_json(
+            capo_resiliencehubv2.types.resource_discovery_status._deserialize_json(
                 data["resourceDiscovery"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.assessment_status
 
         out["assessment_status"] = (
-            capo_resiliencehubv2.types.assessment_status.deserialize_json(
+            capo_resiliencehubv2.types.assessment_status._deserialize_json(
                 data["assessmentStatus"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.dev_ops_agent_configuration_view
 
         out["dev_ops_agent_configuration"] = (
-            capo_resiliencehubv2.types.dev_ops_agent_configuration_view.deserialize_json(
+            capo_resiliencehubv2.types.dev_ops_agent_configuration_view._deserialize_json(
                 data["devOpsAgentConfiguration"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types.resilience_score
 
         out["resilience_score"] = (
-            capo_resiliencehubv2.types.resilience_score.deserialize_json(
+            capo_resiliencehubv2.types.resilience_score._deserialize_json(
                 data["resilienceScore"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -240,14 +240,14 @@ def deserialize_json(data: dict) -> Service:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Service) -> dict[str, Any]:
+def _redact_sensitive(value: Service) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

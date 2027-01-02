@@ -17,7 +17,7 @@ class ListContactChannelsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListContactChannelsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListContactChannelsResult:
     out: ListContactChannelsResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListContactChannelsResult:
         import capo_ssm_contacts.types.contact_channel_list
 
         out["contact_channels"] = (
-            capo_ssm_contacts.types.contact_channel_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.contact_channel_list._deserialize_aws_json_1_1(
                 data["ContactChannels"]
             )
         )

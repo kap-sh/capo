@@ -10,5 +10,5 @@ EvaluationSuggestedAnswerStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EvaluationSuggestedAnswerStatus:
+def _deserialize_json(data: str) -> EvaluationSuggestedAnswerStatus:
     return cast(EvaluationSuggestedAnswerStatus, data)

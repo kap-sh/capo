@@ -19,13 +19,13 @@ class ListLicenseManagerReportGeneratorsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLicenseManagerReportGeneratorsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLicenseManagerReportGeneratorsResponse:
     out: ListLicenseManagerReportGeneratorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReportGenerators") is not None:
         import capo_license_manager.types.report_generator_list
 
         out["report_generators"] = (
-            capo_license_manager.types.report_generator_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.report_generator_list._deserialize_aws_json_1_1(
                 data["ReportGenerators"]
             )
         )

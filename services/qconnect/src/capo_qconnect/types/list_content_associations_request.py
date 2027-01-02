@@ -22,6 +22,6 @@ class ListContentAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContentAssociationsRequest) -> dict:
+def _serialize_json(value: ListContentAssociationsRequest) -> dict:
     out: dict = {}
     return out

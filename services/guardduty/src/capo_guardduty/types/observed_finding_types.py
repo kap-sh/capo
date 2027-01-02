@@ -11,12 +11,12 @@ ObservedFindingTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ObservedFindingTypes:
+def _deserialize_json(data: list) -> ObservedFindingTypes:
     import capo_guardduty.types.observed_finding_type
 
     out: ObservedFindingTypes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.observed_finding_type.deserialize_json(item))
+        out.append(capo_guardduty.types.observed_finding_type._deserialize_json(item))
     return out

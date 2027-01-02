@@ -24,18 +24,18 @@ class RoleMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoleMapping) -> dict:
+def _serialize_aws_json_1_1(value: RoleMapping) -> dict:
     out: dict = {}
     import capo_cognito_identity.types.role_mapping_type
 
-    out["Type"] = capo_cognito_identity.types.role_mapping_type.serialize_aws_json_1_1(
+    out["Type"] = capo_cognito_identity.types.role_mapping_type._serialize_aws_json_1_1(
         value["type"]
     )
     if "ambiguous_role_resolution" in value:
         import capo_cognito_identity.types.ambiguous_role_resolution_type
 
         out["AmbiguousRoleResolution"] = (
-            capo_cognito_identity.types.ambiguous_role_resolution_type.serialize_aws_json_1_1(
+            capo_cognito_identity.types.ambiguous_role_resolution_type._serialize_aws_json_1_1(
                 value["ambiguous_role_resolution"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_aws_json_1_1(value: RoleMapping) -> dict:
         import capo_cognito_identity.types.rules_configuration_type
 
         out["RulesConfiguration"] = (
-            capo_cognito_identity.types.rules_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity.types.rules_configuration_type._serialize_aws_json_1_1(
                 value["rules_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoleMapping:
+def _deserialize_aws_json_1_1(data: dict) -> RoleMapping:
     out: RoleMapping = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_cognito_identity.types.role_mapping_type
 
         out["type"] = (
-            capo_cognito_identity.types.role_mapping_type.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.role_mapping_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoleMapping:
         import capo_cognito_identity.types.ambiguous_role_resolution_type
 
         out["ambiguous_role_resolution"] = (
-            capo_cognito_identity.types.ambiguous_role_resolution_type.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.ambiguous_role_resolution_type._deserialize_aws_json_1_1(
                 data["AmbiguousRoleResolution"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> RoleMapping:
         import capo_cognito_identity.types.rules_configuration_type
 
         out["rules_configuration"] = (
-            capo_cognito_identity.types.rules_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity.types.rules_configuration_type._deserialize_aws_json_1_1(
                 data["RulesConfiguration"]
             )
         )

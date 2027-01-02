@@ -14,9 +14,9 @@ SnapshotPolicyRetentionPeriodType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotPolicyRetentionPeriodType) -> str:
+def _serialize_aws_json_1_1(value: SnapshotPolicyRetentionPeriodType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SnapshotPolicyRetentionPeriodType:
+def _deserialize_aws_json_1_1(data: str) -> SnapshotPolicyRetentionPeriodType:
     return cast(SnapshotPolicyRetentionPeriodType, data)

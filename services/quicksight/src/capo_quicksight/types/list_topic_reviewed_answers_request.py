@@ -17,6 +17,6 @@ class ListTopicReviewedAnswersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTopicReviewedAnswersRequest) -> dict:
+def _serialize_json(value: ListTopicReviewedAnswersRequest) -> dict:
     out: dict = {}
     return out

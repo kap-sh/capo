@@ -19,7 +19,7 @@ class RetrieveResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RetrieveResult:
+def _deserialize_aws_json_1_1(data: dict) -> RetrieveResult:
     out: RetrieveResult = {}  # type: ignore[typeddict-item]
     if data.get("QueryId") is not None:
         out["query_id"] = data["QueryId"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> RetrieveResult:
         import capo_kendra.types.retrieve_result_item_list
 
         out["result_items"] = (
-            capo_kendra.types.retrieve_result_item_list.deserialize_aws_json_1_1(
+            capo_kendra.types.retrieve_result_item_list._deserialize_aws_json_1_1(
                 data["ResultItems"]
             )
         )

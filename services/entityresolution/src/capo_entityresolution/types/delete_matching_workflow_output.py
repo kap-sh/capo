@@ -9,7 +9,7 @@ class DeleteMatchingWorkflowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMatchingWorkflowOutput:
+def _deserialize_json(data: dict) -> DeleteMatchingWorkflowOutput:
     out: DeleteMatchingWorkflowOutput = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

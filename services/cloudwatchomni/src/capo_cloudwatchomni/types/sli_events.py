@@ -20,46 +20,46 @@ class SliEvents(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SliEvents) -> dict:
+def _serialize_cbor(value: SliEvents) -> dict:
     out: dict = {}
     if "bad" in value:
         import capo_cloudwatchomni.types.alert_rule_query
 
-        out["bad"] = capo_cloudwatchomni.types.alert_rule_query.serialize_cbor(
+        out["bad"] = capo_cloudwatchomni.types.alert_rule_query._serialize_cbor(
             value["bad"]
         )
     if "good" in value:
         import capo_cloudwatchomni.types.alert_rule_query
 
-        out["good"] = capo_cloudwatchomni.types.alert_rule_query.serialize_cbor(
+        out["good"] = capo_cloudwatchomni.types.alert_rule_query._serialize_cbor(
             value["good"]
         )
     import capo_cloudwatchomni.types.alert_rule_query
 
-    out["total"] = capo_cloudwatchomni.types.alert_rule_query.serialize_cbor(
+    out["total"] = capo_cloudwatchomni.types.alert_rule_query._serialize_cbor(
         value["total"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> SliEvents:
+def _deserialize_cbor(data: dict) -> SliEvents:
     out: SliEvents = {}  # type: ignore[typeddict-item]
     if data.get("bad") is not None:
         import capo_cloudwatchomni.types.alert_rule_query
 
-        out["bad"] = capo_cloudwatchomni.types.alert_rule_query.deserialize_cbor(
+        out["bad"] = capo_cloudwatchomni.types.alert_rule_query._deserialize_cbor(
             data["bad"]
         )
     if data.get("good") is not None:
         import capo_cloudwatchomni.types.alert_rule_query
 
-        out["good"] = capo_cloudwatchomni.types.alert_rule_query.deserialize_cbor(
+        out["good"] = capo_cloudwatchomni.types.alert_rule_query._deserialize_cbor(
             data["good"]
         )
     if data.get("total") is not None:
         import capo_cloudwatchomni.types.alert_rule_query
 
-        out["total"] = capo_cloudwatchomni.types.alert_rule_query.deserialize_cbor(
+        out["total"] = capo_cloudwatchomni.types.alert_rule_query._deserialize_cbor(
             data["total"]
         )
     else:

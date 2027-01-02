@@ -21,13 +21,13 @@ class RevocationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevocationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RevocationConfiguration) -> dict:
     out: dict = {}
     if "crl_configuration" in value:
         import capo_acm_pca.types.crl_configuration
 
         out["CrlConfiguration"] = (
-            capo_acm_pca.types.crl_configuration.serialize_aws_json_1_1(
+            capo_acm_pca.types.crl_configuration._serialize_aws_json_1_1(
                 value["crl_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: RevocationConfiguration) -> dict:
         import capo_acm_pca.types.ocsp_configuration
 
         out["OcspConfiguration"] = (
-            capo_acm_pca.types.ocsp_configuration.serialize_aws_json_1_1(
+            capo_acm_pca.types.ocsp_configuration._serialize_aws_json_1_1(
                 value["ocsp_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RevocationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RevocationConfiguration:
     out: RevocationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CrlConfiguration") is not None:
         import capo_acm_pca.types.crl_configuration
 
         out["crl_configuration"] = (
-            capo_acm_pca.types.crl_configuration.deserialize_aws_json_1_1(
+            capo_acm_pca.types.crl_configuration._deserialize_aws_json_1_1(
                 data["CrlConfiguration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> RevocationConfiguration:
         import capo_acm_pca.types.ocsp_configuration
 
         out["ocsp_configuration"] = (
-            capo_acm_pca.types.ocsp_configuration.deserialize_aws_json_1_1(
+            capo_acm_pca.types.ocsp_configuration._deserialize_aws_json_1_1(
                 data["OcspConfiguration"]
             )
         )
@@ -64,30 +64,32 @@ def deserialize_aws_json_1_1(data: dict) -> RevocationConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RevocationConfiguration) -> dict:
+def _serialize_cbor(value: RevocationConfiguration) -> dict:
     out: dict = {}
     if "crl_configuration" in value:
         import capo_acm_pca.types.crl_configuration
 
-        out["CrlConfiguration"] = capo_acm_pca.types.crl_configuration.serialize_cbor(
+        out["CrlConfiguration"] = capo_acm_pca.types.crl_configuration._serialize_cbor(
             value["crl_configuration"]
         )
     if "ocsp_configuration" in value:
         import capo_acm_pca.types.ocsp_configuration
 
-        out["OcspConfiguration"] = capo_acm_pca.types.ocsp_configuration.serialize_cbor(
-            value["ocsp_configuration"]
+        out["OcspConfiguration"] = (
+            capo_acm_pca.types.ocsp_configuration._serialize_cbor(
+                value["ocsp_configuration"]
+            )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RevocationConfiguration:
+def _deserialize_cbor(data: dict) -> RevocationConfiguration:
     out: RevocationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CrlConfiguration") is not None:
         import capo_acm_pca.types.crl_configuration
 
         out["crl_configuration"] = (
-            capo_acm_pca.types.crl_configuration.deserialize_cbor(
+            capo_acm_pca.types.crl_configuration._deserialize_cbor(
                 data["CrlConfiguration"]
             )
         )
@@ -95,7 +97,7 @@ def deserialize_cbor(data: dict) -> RevocationConfiguration:
         import capo_acm_pca.types.ocsp_configuration
 
         out["ocsp_configuration"] = (
-            capo_acm_pca.types.ocsp_configuration.deserialize_cbor(
+            capo_acm_pca.types.ocsp_configuration._deserialize_cbor(
                 data["OcspConfiguration"]
             )
         )

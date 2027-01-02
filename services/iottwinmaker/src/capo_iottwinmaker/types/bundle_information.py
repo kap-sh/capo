@@ -17,12 +17,12 @@ class BundleInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BundleInformation:
+def _deserialize_json(data: dict) -> BundleInformation:
     out: BundleInformation = {}  # type: ignore[typeddict-item]
     if data.get("bundleNames") is not None:
         import capo_iottwinmaker.types.pricing_bundles
 
-        out["bundle_names"] = capo_iottwinmaker.types.pricing_bundles.deserialize_json(
+        out["bundle_names"] = capo_iottwinmaker.types.pricing_bundles._deserialize_json(
             data["bundleNames"]
         )
     else:

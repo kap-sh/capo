@@ -11,12 +11,12 @@ __listOfPluginDescription: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfPluginDescription:
+def _deserialize_json(data: list) -> __listOfPluginDescription:
     import capo_kafkaconnect.types.plugin_description
 
     out: __listOfPluginDescription = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafkaconnect.types.plugin_description.deserialize_json(item))
+        out.append(capo_kafkaconnect.types.plugin_description._deserialize_json(item))
     return out

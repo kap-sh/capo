@@ -22,7 +22,7 @@ class SourceResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceResource) -> dict:
+def _serialize_aws_json_1_1(value: SourceResource) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: SourceResource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceResource:
+def _deserialize_aws_json_1_1(data: dict) -> SourceResource:
     out: SourceResource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

@@ -22,7 +22,7 @@ class ListSubChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSubChannelsResponse:
+def _deserialize_json(data: dict) -> ListSubChannelsResponse:
     out: ListSubChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ChannelArn") is not None:
         out["channel_arn"] = data["ChannelArn"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> ListSubChannelsResponse:
         import capo_chime_sdk_messaging.types.sub_channel_summary_list
 
         out["sub_channels"] = (
-            capo_chime_sdk_messaging.types.sub_channel_summary_list.deserialize_json(
+            capo_chime_sdk_messaging.types.sub_channel_summary_list._deserialize_json(
                 data["SubChannels"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ListSubChannelsResponse:
     return out
 
 
-def redact_sensitive(value: ListSubChannelsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListSubChannelsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

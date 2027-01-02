@@ -201,7 +201,7 @@ class AsyncCodeConnectionsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCodeConnectionsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -298,7 +298,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnection")
         )
         input_: capo_codeconnections.types.create_connection_input.CreateConnectionInput = {
@@ -374,7 +374,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHost")
         )
         input_: capo_codeconnections.types.create_host_input.CreateHostInput = {
@@ -455,7 +455,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRepositoryLink")
         )
         input_: capo_codeconnections.types.create_repository_link_input.CreateRepositoryLinkInput = {
@@ -548,7 +548,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSyncConfiguration")
         )
         input_: capo_codeconnections.types.create_sync_configuration_input.CreateSyncConfigurationInput = {
@@ -617,7 +617,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_codeconnections.types.delete_connection_input.DeleteConnectionInput = {
@@ -676,7 +676,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHost")
         )
         input_: capo_codeconnections.types.delete_host_input.DeleteHostInput = {
@@ -741,7 +741,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepositoryLink")
         )
         input_: capo_codeconnections.types.delete_repository_link_input.DeleteRepositoryLinkInput = {
@@ -806,7 +806,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSyncConfiguration")
         )
         input_: capo_codeconnections.types.delete_sync_configuration_input.DeleteSyncConfigurationInput = {
@@ -866,7 +866,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnection")
         )
         input_: capo_codeconnections.types.get_connection_input.GetConnectionInput = {
@@ -925,7 +925,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHost")
         )
         input_: capo_codeconnections.types.get_host_input.GetHostInput = {
@@ -990,7 +990,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositoryLink")
         )
         input_: capo_codeconnections.types.get_repository_link_input.GetRepositoryLinkInput = {
@@ -1056,7 +1056,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositorySyncStatus")
         )
         input_: capo_codeconnections.types.get_repository_sync_status_input.GetRepositorySyncStatusInput = {
@@ -1122,7 +1122,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceSyncStatus")
         )
         input_: capo_codeconnections.types.get_resource_sync_status_input.GetResourceSyncStatusInput = {
@@ -1187,7 +1187,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSyncBlockerSummary")
         )
         input_: capo_codeconnections.types.get_sync_blocker_summary_input.GetSyncBlockerSummaryInput = {
@@ -1252,7 +1252,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSyncConfiguration")
         )
         input_: capo_codeconnections.types.get_sync_configuration_input.GetSyncConfigurationInput = {
@@ -1321,7 +1321,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_codeconnections.types.list_connections_input.ListConnectionsInput = {}
@@ -1416,7 +1416,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHosts")
         )
         input_: capo_codeconnections.types.list_hosts_input.ListHostsInput = {}
@@ -1509,7 +1509,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositoryLinks")
         )
         input_: capo_codeconnections.types.list_repository_links_input.ListRepositoryLinksInput = {}
@@ -1599,7 +1599,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositorySyncDefinitions")
         )
         input_: capo_codeconnections.types.list_repository_sync_definitions_input.ListRepositorySyncDefinitionsInput = {
@@ -1672,7 +1672,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSyncConfigurations")
         )
         input_: capo_codeconnections.types.list_sync_configurations_input.ListSyncConfigurationsInput = {
@@ -1763,7 +1763,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codeconnections.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1824,7 +1824,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codeconnections.types.tag_resource_input.TagResourceInput = {
@@ -1885,7 +1885,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codeconnections.types.untag_resource_input.UntagResourceInput = {
@@ -1953,7 +1953,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHost")
         )
         input_: capo_codeconnections.types.update_host_input.UpdateHostInput = {
@@ -2029,7 +2029,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRepositoryLink")
         )
         input_: capo_codeconnections.types.update_repository_link_input.UpdateRepositoryLinkInput = {
@@ -2105,7 +2105,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSyncBlocker")
         )
         input_: capo_codeconnections.types.update_sync_blocker_input.UpdateSyncBlockerInput = {
@@ -2198,7 +2198,7 @@ class AsyncCodeConnectionsClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSyncConfiguration")
         )
         input_: capo_codeconnections.types.update_sync_configuration_input.UpdateSyncConfigurationInput = {

@@ -14,23 +14,23 @@ class CreateMeetingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMeetingResponse:
+def _deserialize_json(data: dict) -> CreateMeetingResponse:
     out: CreateMeetingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Meeting") is not None:
         import capo_chime_sdk_meetings.types.meeting
 
-        out["meeting"] = capo_chime_sdk_meetings.types.meeting.deserialize_json(
+        out["meeting"] = capo_chime_sdk_meetings.types.meeting._deserialize_json(
             data["Meeting"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMeetingResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMeetingResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "meeting" in value:
         import capo_chime_sdk_meetings.types.meeting
 
-        out["meeting"] = capo_chime_sdk_meetings.types.meeting.redact_sensitive(
+        out["meeting"] = capo_chime_sdk_meetings.types.meeting._redact_sensitive(
             value["meeting"]
         )
     return out

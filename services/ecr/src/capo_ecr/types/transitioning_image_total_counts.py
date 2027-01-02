@@ -11,7 +11,7 @@ TransitioningImageTotalCounts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TransitioningImageTotalCounts:
+def _deserialize_aws_json_1_1(data: list) -> TransitioningImageTotalCounts:
     import capo_ecr.types.transitioning_image_total_count
 
     out: TransitioningImageTotalCounts = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TransitioningImageTotalCounts:
         if item is None:
             continue
         out.append(
-            capo_ecr.types.transitioning_image_total_count.deserialize_aws_json_1_1(
+            capo_ecr.types.transitioning_image_total_count._deserialize_aws_json_1_1(
                 item
             )
         )

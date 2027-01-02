@@ -14,6 +14,6 @@ class GetLatestConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLatestConfigurationRequest) -> dict:
+def _serialize_json(value: GetLatestConfigurationRequest) -> dict:
     out: dict = {}
     return out

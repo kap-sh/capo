@@ -40,7 +40,7 @@ class AttackDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AttackDetail:
+def _deserialize_aws_json_1_1(data: dict) -> AttackDetail:
     out: AttackDetail = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:
         out["attack_id"] = data["AttackId"]
@@ -50,27 +50,29 @@ def deserialize_aws_json_1_1(data: dict) -> AttackDetail:
         import capo_shield.types.sub_resource_summary_list
 
         out["sub_resources"] = (
-            capo_shield.types.sub_resource_summary_list.deserialize_aws_json_1_1(
+            capo_shield.types.sub_resource_summary_list._deserialize_aws_json_1_1(
                 data["SubResources"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["start_time"] = capo_shield.types.attack_timestamp.deserialize_aws_json_1_1(
-            data["StartTime"]
+        out["start_time"] = (
+            capo_shield.types.attack_timestamp._deserialize_aws_json_1_1(
+                data["StartTime"]
+            )
         )
     if data.get("EndTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["end_time"] = capo_shield.types.attack_timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_shield.types.attack_timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("AttackCounters") is not None:
         import capo_shield.types.summarized_counter_list
 
         out["attack_counters"] = (
-            capo_shield.types.summarized_counter_list.deserialize_aws_json_1_1(
+            capo_shield.types.summarized_counter_list._deserialize_aws_json_1_1(
                 data["AttackCounters"]
             )
         )
@@ -78,21 +80,23 @@ def deserialize_aws_json_1_1(data: dict) -> AttackDetail:
         import capo_shield.types.attack_properties
 
         out["attack_properties"] = (
-            capo_shield.types.attack_properties.deserialize_aws_json_1_1(
+            capo_shield.types.attack_properties._deserialize_aws_json_1_1(
                 data["AttackProperties"]
             )
         )
     if data.get("Mitigations") is not None:
         import capo_shield.types.mitigation_list
 
-        out["mitigations"] = capo_shield.types.mitigation_list.deserialize_aws_json_1_1(
-            data["Mitigations"]
+        out["mitigations"] = (
+            capo_shield.types.mitigation_list._deserialize_aws_json_1_1(
+                data["Mitigations"]
+            )
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AttackDetail:
+def _deserialize_cbor(data: dict) -> AttackDetail:
     out: AttackDetail = {}  # type: ignore[typeddict-item]
     if data.get("AttackId") is not None:
         out["attack_id"] = data["AttackId"]
@@ -102,40 +106,42 @@ def deserialize_cbor(data: dict) -> AttackDetail:
         import capo_shield.types.sub_resource_summary_list
 
         out["sub_resources"] = (
-            capo_shield.types.sub_resource_summary_list.deserialize_cbor(
+            capo_shield.types.sub_resource_summary_list._deserialize_cbor(
                 data["SubResources"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["start_time"] = capo_shield.types.attack_timestamp.deserialize_cbor(
+        out["start_time"] = capo_shield.types.attack_timestamp._deserialize_cbor(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_shield.types.attack_timestamp
 
-        out["end_time"] = capo_shield.types.attack_timestamp.deserialize_cbor(
+        out["end_time"] = capo_shield.types.attack_timestamp._deserialize_cbor(
             data["EndTime"]
         )
     if data.get("AttackCounters") is not None:
         import capo_shield.types.summarized_counter_list
 
         out["attack_counters"] = (
-            capo_shield.types.summarized_counter_list.deserialize_cbor(
+            capo_shield.types.summarized_counter_list._deserialize_cbor(
                 data["AttackCounters"]
             )
         )
     if data.get("AttackProperties") is not None:
         import capo_shield.types.attack_properties
 
-        out["attack_properties"] = capo_shield.types.attack_properties.deserialize_cbor(
-            data["AttackProperties"]
+        out["attack_properties"] = (
+            capo_shield.types.attack_properties._deserialize_cbor(
+                data["AttackProperties"]
+            )
         )
     if data.get("Mitigations") is not None:
         import capo_shield.types.mitigation_list
 
-        out["mitigations"] = capo_shield.types.mitigation_list.deserialize_cbor(
+        out["mitigations"] = capo_shield.types.mitigation_list._deserialize_cbor(
             data["Mitigations"]
         )
     return out

@@ -30,15 +30,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ApplicationNameRequiredException":
-            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.application_name_required_exception.ApplicationNameRequiredException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidApplicationNameException":
-            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_application_name_exception.InvalidApplicationNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidRoleException":
-            raise capo_codedeploy.errors.invalid_role_exception.InvalidRoleException.from_aws_json_1_1(
+            raise capo_codedeploy.errors.invalid_role_exception.InvalidRoleException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodeDeploy_20141006.DeleteApplication"
     body: bytes | None = json.dumps(
-        capo_codedeploy.types.delete_application_input.serialize_aws_json_1_1(input_),
+        capo_codedeploy.types.delete_application_input._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

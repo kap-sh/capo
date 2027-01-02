@@ -19,18 +19,20 @@ class SoftwareUpdateOptionsStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SoftwareUpdateOptionsStatus:
+def _deserialize_json(data: dict) -> SoftwareUpdateOptionsStatus:
     out: SoftwareUpdateOptionsStatus = {}  # type: ignore[typeddict-item]
     if data.get("Options") is not None:
         import capo_opensearch.types.software_update_options
 
-        out["options"] = capo_opensearch.types.software_update_options.deserialize_json(
-            data["Options"]
+        out["options"] = (
+            capo_opensearch.types.software_update_options._deserialize_json(
+                data["Options"]
+            )
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.option_status
 
-        out["status"] = capo_opensearch.types.option_status.deserialize_json(
+        out["status"] = capo_opensearch.types.option_status._deserialize_json(
             data["Status"]
         )
     return out

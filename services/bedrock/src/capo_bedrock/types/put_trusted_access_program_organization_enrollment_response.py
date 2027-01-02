@@ -17,7 +17,7 @@ class PutTrustedAccessProgramOrganizationEnrollmentResponse(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> PutTrustedAccessProgramOrganizationEnrollmentResponse:
     out: PutTrustedAccessProgramOrganizationEnrollmentResponse = {}  # type: ignore[typeddict-item]
@@ -25,7 +25,7 @@ def deserialize_json(
         import capo_bedrock.types.trusted_access_program_opt_in
 
         out["opt_in"] = (
-            capo_bedrock.types.trusted_access_program_opt_in.deserialize_json(
+            capo_bedrock.types.trusted_access_program_opt_in._deserialize_json(
                 data["optIn"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

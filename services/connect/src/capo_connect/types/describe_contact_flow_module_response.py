@@ -16,13 +16,13 @@ class DescribeContactFlowModuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeContactFlowModuleResponse:
+def _deserialize_json(data: dict) -> DescribeContactFlowModuleResponse:
     out: DescribeContactFlowModuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ContactFlowModule") is not None:
         import capo_connect.types.contact_flow_module
 
         out["contact_flow_module"] = (
-            capo_connect.types.contact_flow_module.deserialize_json(
+            capo_connect.types.contact_flow_module._deserialize_json(
                 data["ContactFlowModule"]
             )
         )

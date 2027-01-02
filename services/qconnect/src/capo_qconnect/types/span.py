@@ -51,7 +51,7 @@ class Span(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Span:
+def _deserialize_json(data: dict) -> Span:
     out: Span = {}  # type: ignore[typeddict-item]
     if data.get("spanId") is not None:
         out["span_id"] = data["spanId"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> Span:
         import capo_qconnect.types._prelude.timestamp
 
         out["start_timestamp"] = (
-            capo_qconnect.types._prelude.timestamp.deserialize_json(
+            capo_qconnect.types._prelude.timestamp._deserialize_json(
                 data["startTimestamp"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> Span:
     if data.get("endTimestamp") is not None:
         import capo_qconnect.types._prelude.timestamp
 
-        out["end_timestamp"] = capo_qconnect.types._prelude.timestamp.deserialize_json(
+        out["end_timestamp"] = capo_qconnect.types._prelude.timestamp._deserialize_json(
             data["endTimestamp"]
         )
     else:
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> Span:
     if data.get("attributes") is not None:
         import capo_qconnect.types.span_attributes
 
-        out["attributes"] = capo_qconnect.types.span_attributes.deserialize_json(
+        out["attributes"] = capo_qconnect.types.span_attributes._deserialize_json(
             data["attributes"]
         )
     else:
@@ -124,12 +124,12 @@ def deserialize_json(data: dict) -> Span:
     return out
 
 
-def redact_sensitive(value: Span) -> dict[str, Any]:
+def _redact_sensitive(value: Span) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "attributes" in value:
         import capo_qconnect.types.span_attributes
 
-        out["attributes"] = capo_qconnect.types.span_attributes.redact_sensitive(
+        out["attributes"] = capo_qconnect.types.span_attributes._redact_sensitive(
             value["attributes"]
         )
     return out

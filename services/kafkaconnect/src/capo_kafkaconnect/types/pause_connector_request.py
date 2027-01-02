@@ -14,6 +14,6 @@ class PauseConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PauseConnectorRequest) -> dict:
+def _serialize_json(value: PauseConnectorRequest) -> dict:
     out: dict = {}
     return out

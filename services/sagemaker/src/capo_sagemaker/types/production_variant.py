@@ -102,7 +102,7 @@ class ProductionVariant(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
+def _serialize_aws_json_1_1(value: ProductionVariant) -> dict:
     out: dict = {}
     if "variant_name" in value:
         out["VariantName"] = value["variant_name"]
@@ -114,7 +114,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["InstanceType"] = (
-            capo_sagemaker.types.production_variant_instance_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._serialize_aws_json_1_1(
                 value["instance_type"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.instance_pool_list
 
         out["InstancePools"] = (
-            capo_sagemaker.types.instance_pool_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.instance_pool_list._serialize_aws_json_1_1(
                 value["instance_pools"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_accelerator_type
 
         out["AcceleratorType"] = (
-            capo_sagemaker.types.production_variant_accelerator_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_accelerator_type._serialize_aws_json_1_1(
                 value["accelerator_type"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_core_dump_config
 
         out["CoreDumpConfig"] = (
-            capo_sagemaker.types.production_variant_core_dump_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_core_dump_config._serialize_aws_json_1_1(
                 value["core_dump_config"]
             )
         )
@@ -160,7 +160,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_serverless_config
 
         out["ServerlessConfig"] = (
-            capo_sagemaker.types.production_variant_serverless_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_config._serialize_aws_json_1_1(
                 value["serverless_config"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_managed_instance_scaling
 
         out["ManagedInstanceScaling"] = (
-            capo_sagemaker.types.production_variant_managed_instance_scaling.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_managed_instance_scaling._serialize_aws_json_1_1(
                 value["managed_instance_scaling"]
             )
         )
@@ -188,7 +188,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_routing_config
 
         out["RoutingConfig"] = (
-            capo_sagemaker.types.production_variant_routing_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_routing_config._serialize_aws_json_1_1(
                 value["routing_config"]
             )
         )
@@ -196,7 +196,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_inference_ami_version
 
         out["InferenceAmiVersion"] = (
-            capo_sagemaker.types.production_variant_inference_ami_version.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_inference_ami_version._serialize_aws_json_1_1(
                 value["inference_ami_version"]
             )
         )
@@ -204,7 +204,7 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.production_variant_capacity_reservation_config
 
         out["CapacityReservationConfig"] = (
-            capo_sagemaker.types.production_variant_capacity_reservation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_capacity_reservation_config._serialize_aws_json_1_1(
                 value["capacity_reservation_config"]
             )
         )
@@ -212,14 +212,14 @@ def serialize_aws_json_1_1(value: ProductionVariant) -> dict:
         import capo_sagemaker.types.accelerator_partition_layouts
 
         out["AcceleratorPartitionLayouts"] = (
-            capo_sagemaker.types.accelerator_partition_layouts.serialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_layouts._serialize_aws_json_1_1(
                 value["accelerator_partition_layouts"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
     out: ProductionVariant = {}  # type: ignore[typeddict-item]
     if data.get("VariantName") is not None:
         out["variant_name"] = data["VariantName"]
@@ -231,7 +231,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.production_variant_instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -239,7 +239,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.instance_pool_list
 
         out["instance_pools"] = (
-            capo_sagemaker.types.instance_pool_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_pool_list._deserialize_aws_json_1_1(
                 data["InstancePools"]
             )
         )
@@ -253,7 +253,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_accelerator_type
 
         out["accelerator_type"] = (
-            capo_sagemaker.types.production_variant_accelerator_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_accelerator_type._deserialize_aws_json_1_1(
                 data["AcceleratorType"]
             )
         )
@@ -261,7 +261,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_core_dump_config
 
         out["core_dump_config"] = (
-            capo_sagemaker.types.production_variant_core_dump_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_core_dump_config._deserialize_aws_json_1_1(
                 data["CoreDumpConfig"]
             )
         )
@@ -269,7 +269,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_serverless_config
 
         out["serverless_config"] = (
-            capo_sagemaker.types.production_variant_serverless_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_serverless_config._deserialize_aws_json_1_1(
                 data["ServerlessConfig"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_managed_instance_scaling
 
         out["managed_instance_scaling"] = (
-            capo_sagemaker.types.production_variant_managed_instance_scaling.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_managed_instance_scaling._deserialize_aws_json_1_1(
                 data["ManagedInstanceScaling"]
             )
         )
@@ -297,7 +297,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_routing_config
 
         out["routing_config"] = (
-            capo_sagemaker.types.production_variant_routing_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_routing_config._deserialize_aws_json_1_1(
                 data["RoutingConfig"]
             )
         )
@@ -305,7 +305,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_inference_ami_version
 
         out["inference_ami_version"] = (
-            capo_sagemaker.types.production_variant_inference_ami_version.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_inference_ami_version._deserialize_aws_json_1_1(
                 data["InferenceAmiVersion"]
             )
         )
@@ -313,7 +313,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.production_variant_capacity_reservation_config
 
         out["capacity_reservation_config"] = (
-            capo_sagemaker.types.production_variant_capacity_reservation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.production_variant_capacity_reservation_config._deserialize_aws_json_1_1(
                 data["CapacityReservationConfig"]
             )
         )
@@ -321,7 +321,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductionVariant:
         import capo_sagemaker.types.accelerator_partition_layouts
 
         out["accelerator_partition_layouts"] = (
-            capo_sagemaker.types.accelerator_partition_layouts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_layouts._deserialize_aws_json_1_1(
                 data["AcceleratorPartitionLayouts"]
             )
         )

@@ -11,7 +11,7 @@ InstrumentationConfigurationsWithoutServiceEnv: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstrumentationConfigurationsWithoutServiceEnv:
+def _deserialize_json(data: list) -> InstrumentationConfigurationsWithoutServiceEnv:
     import capo_application_signals.types.instrumentation_configuration_without_service_env
 
     out: InstrumentationConfigurationsWithoutServiceEnv = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InstrumentationConfigurationsWithoutServiceE
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.instrumentation_configuration_without_service_env.deserialize_json(
+            capo_application_signals.types.instrumentation_configuration_without_service_env._deserialize_json(
                 item
             )
         )

@@ -18,7 +18,7 @@ class AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails) -> dict:
+def _serialize_json(value: AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails) -> dict:
     out: dict = {}
     if "day_of_week" in value:
         out["DayOfWeek"] = value["day_of_week"]
@@ -29,7 +29,7 @@ def serialize_json(value: AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails) ->
     return out
 
 
-def deserialize_json(data: dict) -> AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails:
+def _deserialize_json(data: dict) -> AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails:
     out: AwsAmazonMqBrokerMaintenanceWindowStartTimeDetails = {}  # type: ignore[typeddict-item]
     if data.get("DayOfWeek") is not None:
         out["day_of_week"] = data["DayOfWeek"]

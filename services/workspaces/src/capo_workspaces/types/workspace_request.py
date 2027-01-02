@@ -56,7 +56,7 @@ class WorkspaceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WorkspaceRequest) -> dict:
+def _serialize_aws_json_1_1(value: WorkspaceRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["UserName"] = value["user_name"]
@@ -71,14 +71,14 @@ def serialize_aws_json_1_1(value: WorkspaceRequest) -> dict:
         import capo_workspaces.types.workspace_properties
 
         out["WorkspaceProperties"] = (
-            capo_workspaces.types.workspace_properties.serialize_aws_json_1_1(
+            capo_workspaces.types.workspace_properties._serialize_aws_json_1_1(
                 value["workspace_properties"]
             )
         )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "workspace_name" in value:
@@ -91,14 +91,14 @@ def serialize_aws_json_1_1(value: WorkspaceRequest) -> dict:
         import capo_workspaces.types.iam_properties
 
         out["IamProperties"] = (
-            capo_workspaces.types.iam_properties.serialize_aws_json_1_1(
+            capo_workspaces.types.iam_properties._serialize_aws_json_1_1(
                 value["iam_properties"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceRequest:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceRequest:
     out: WorkspaceRequest = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -122,14 +122,14 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceRequest:
         import capo_workspaces.types.workspace_properties
 
         out["workspace_properties"] = (
-            capo_workspaces.types.workspace_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_properties._deserialize_aws_json_1_1(
                 data["WorkspaceProperties"]
             )
         )
     if data.get("Tags") is not None:
         import capo_workspaces.types.tag_list
 
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_workspaces.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     if data.get("WorkspaceName") is not None:
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceRequest:
         import capo_workspaces.types.iam_properties
 
         out["iam_properties"] = (
-            capo_workspaces.types.iam_properties.deserialize_aws_json_1_1(
+            capo_workspaces.types.iam_properties._deserialize_aws_json_1_1(
                 data["IamProperties"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceRequest:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WorkspaceRequest) -> dict:
+def _serialize_cbor(value: WorkspaceRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     out["UserName"] = value["user_name"]
@@ -165,14 +165,14 @@ def serialize_cbor(value: WorkspaceRequest) -> dict:
         import capo_workspaces.types.workspace_properties
 
         out["WorkspaceProperties"] = (
-            capo_workspaces.types.workspace_properties.serialize_cbor(
+            capo_workspaces.types.workspace_properties._serialize_cbor(
                 value["workspace_properties"]
             )
         )
     if "tags" in value:
         import capo_workspaces.types.tag_list
 
-        out["Tags"] = capo_workspaces.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_workspaces.types.tag_list._serialize_cbor(value["tags"])
     if "workspace_name" in value:
         out["WorkspaceName"] = value["workspace_name"]
     if "ipv6_address" in value:
@@ -182,13 +182,13 @@ def serialize_cbor(value: WorkspaceRequest) -> dict:
     if "iam_properties" in value:
         import capo_workspaces.types.iam_properties
 
-        out["IamProperties"] = capo_workspaces.types.iam_properties.serialize_cbor(
+        out["IamProperties"] = capo_workspaces.types.iam_properties._serialize_cbor(
             value["iam_properties"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> WorkspaceRequest:
+def _deserialize_cbor(data: dict) -> WorkspaceRequest:
     out: WorkspaceRequest = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryId") is not None:
         out["directory_id"] = data["DirectoryId"]
@@ -212,14 +212,14 @@ def deserialize_cbor(data: dict) -> WorkspaceRequest:
         import capo_workspaces.types.workspace_properties
 
         out["workspace_properties"] = (
-            capo_workspaces.types.workspace_properties.deserialize_cbor(
+            capo_workspaces.types.workspace_properties._deserialize_cbor(
                 data["WorkspaceProperties"]
             )
         )
     if data.get("Tags") is not None:
         import capo_workspaces.types.tag_list
 
-        out["tags"] = capo_workspaces.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_workspaces.types.tag_list._deserialize_cbor(data["Tags"])
     if data.get("WorkspaceName") is not None:
         out["workspace_name"] = data["WorkspaceName"]
     if data.get("Ipv6Address") is not None:
@@ -229,7 +229,7 @@ def deserialize_cbor(data: dict) -> WorkspaceRequest:
     if data.get("IamProperties") is not None:
         import capo_workspaces.types.iam_properties
 
-        out["iam_properties"] = capo_workspaces.types.iam_properties.deserialize_cbor(
+        out["iam_properties"] = capo_workspaces.types.iam_properties._deserialize_cbor(
             data["IamProperties"]
         )
     return out

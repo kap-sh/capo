@@ -17,20 +17,20 @@ class HarnessBeforeToolCallHook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessBeforeToolCallHook) -> dict:
+def _serialize_json(value: HarnessBeforeToolCallHook) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_bedrock_agentcore_control.types.harness_hook_target
 
     out["target"] = (
-        capo_bedrock_agentcore_control.types.harness_hook_target.serialize_json(
+        capo_bedrock_agentcore_control.types.harness_hook_target._serialize_json(
             value["target"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> HarnessBeforeToolCallHook:
+def _deserialize_json(data: dict) -> HarnessBeforeToolCallHook:
     out: HarnessBeforeToolCallHook = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> HarnessBeforeToolCallHook:
         import capo_bedrock_agentcore_control.types.harness_hook_target
 
         out["target"] = (
-            capo_bedrock_agentcore_control.types.harness_hook_target.deserialize_json(
+            capo_bedrock_agentcore_control.types.harness_hook_target._deserialize_json(
                 data["target"]
             )
         )

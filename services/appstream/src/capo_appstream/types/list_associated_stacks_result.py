@@ -17,12 +17,12 @@ class ListAssociatedStacksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAssociatedStacksResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListAssociatedStacksResult:
     out: ListAssociatedStacksResult = {}  # type: ignore[typeddict-item]
     if data.get("Names") is not None:
         import capo_appstream.types.string_list
 
-        out["names"] = capo_appstream.types.string_list.deserialize_aws_json_1_1(
+        out["names"] = capo_appstream.types.string_list._deserialize_aws_json_1_1(
             data["Names"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> ListAssociatedStacksResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAssociatedStacksResult:
+def _deserialize_cbor(data: dict) -> ListAssociatedStacksResult:
     out: ListAssociatedStacksResult = {}  # type: ignore[typeddict-item]
     if data.get("Names") is not None:
         import capo_appstream.types.string_list
 
-        out["names"] = capo_appstream.types.string_list.deserialize_cbor(data["Names"])
+        out["names"] = capo_appstream.types.string_list._deserialize_cbor(data["Names"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

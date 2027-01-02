@@ -18,48 +18,48 @@ class DialogState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DialogState) -> dict:
+def _serialize_json(value: DialogState) -> dict:
     out: dict = {}
     if "dialog_action" in value:
         import capo_lex_models_v2.types.dialog_action
 
-        out["dialogAction"] = capo_lex_models_v2.types.dialog_action.serialize_json(
+        out["dialogAction"] = capo_lex_models_v2.types.dialog_action._serialize_json(
             value["dialog_action"]
         )
     if "intent" in value:
         import capo_lex_models_v2.types.intent_override
 
-        out["intent"] = capo_lex_models_v2.types.intent_override.serialize_json(
+        out["intent"] = capo_lex_models_v2.types.intent_override._serialize_json(
             value["intent"]
         )
     if "session_attributes" in value:
         import capo_lex_models_v2.types.string_map
 
-        out["sessionAttributes"] = capo_lex_models_v2.types.string_map.serialize_json(
+        out["sessionAttributes"] = capo_lex_models_v2.types.string_map._serialize_json(
             value["session_attributes"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DialogState:
+def _deserialize_json(data: dict) -> DialogState:
     out: DialogState = {}  # type: ignore[typeddict-item]
     if data.get("dialogAction") is not None:
         import capo_lex_models_v2.types.dialog_action
 
-        out["dialog_action"] = capo_lex_models_v2.types.dialog_action.deserialize_json(
+        out["dialog_action"] = capo_lex_models_v2.types.dialog_action._deserialize_json(
             data["dialogAction"]
         )
     if data.get("intent") is not None:
         import capo_lex_models_v2.types.intent_override
 
-        out["intent"] = capo_lex_models_v2.types.intent_override.deserialize_json(
+        out["intent"] = capo_lex_models_v2.types.intent_override._deserialize_json(
             data["intent"]
         )
     if data.get("sessionAttributes") is not None:
         import capo_lex_models_v2.types.string_map
 
         out["session_attributes"] = (
-            capo_lex_models_v2.types.string_map.deserialize_json(
+            capo_lex_models_v2.types.string_map._deserialize_json(
                 data["sessionAttributes"]
             )
         )

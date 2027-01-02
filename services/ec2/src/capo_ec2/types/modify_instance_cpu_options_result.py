@@ -26,7 +26,7 @@ class ModifyInstanceCpuOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyInstanceCpuOptionsResult:
+def _deserialize_ec2_query(el: Element) -> ModifyInstanceCpuOptionsResult:
     out: ModifyInstanceCpuOptionsResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> ModifyInstanceCpuOptionsResult:
         import capo_ec2.types.nested_virtualization_specification
 
         out["nested_virtualization"] = (
-            capo_ec2.types.nested_virtualization_specification.deserialize_ec2_query(
+            capo_ec2.types.nested_virtualization_specification._deserialize_ec2_query(
                 child_nested_virtualization
             )
         )

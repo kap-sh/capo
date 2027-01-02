@@ -17,13 +17,13 @@ class DetectSyntaxRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectSyntaxRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectSyntaxRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     import capo_comprehend.types.syntax_language_code
 
     out["LanguageCode"] = (
-        capo_comprehend.types.syntax_language_code.serialize_aws_json_1_1(
+        capo_comprehend.types.syntax_language_code._serialize_aws_json_1_1(
             value["language_code"]
         )
     )
@@ -31,18 +31,18 @@ def serialize_aws_json_1_1(value: DetectSyntaxRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectSyntaxRequest) -> dict:
+def _serialize_cbor(value: DetectSyntaxRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     import capo_comprehend.types.syntax_language_code
 
-    out["LanguageCode"] = capo_comprehend.types.syntax_language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehend.types.syntax_language_code._serialize_cbor(
         value["language_code"]
     )
     return out
 
 
-def redact_sensitive(value: DetectSyntaxRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DetectSyntaxRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

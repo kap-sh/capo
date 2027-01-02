@@ -35,7 +35,7 @@ class AnalysisTypeReportResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
+def _deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
     out: AnalysisTypeReportResult = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
         out["protocol"] = data["Protocol"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
         import capo_network_firewall.types.first_accessed
 
         out["first_accessed"] = (
-            capo_network_firewall.types.first_accessed.deserialize_aws_json_1_0(
+            capo_network_firewall.types.first_accessed._deserialize_aws_json_1_0(
                 data["FirstAccessed"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
         import capo_network_firewall.types.last_accessed
 
         out["last_accessed"] = (
-            capo_network_firewall.types.last_accessed.deserialize_aws_json_1_0(
+            capo_network_firewall.types.last_accessed._deserialize_aws_json_1_0(
                 data["LastAccessed"]
             )
         )
@@ -60,14 +60,14 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
     if data.get("Hits") is not None:
         import capo_network_firewall.types.hits
 
-        out["hits"] = capo_network_firewall.types.hits.deserialize_aws_json_1_0(
+        out["hits"] = capo_network_firewall.types.hits._deserialize_aws_json_1_0(
             data["Hits"]
         )
     if data.get("UniqueSources") is not None:
         import capo_network_firewall.types.unique_sources
 
         out["unique_sources"] = (
-            capo_network_firewall.types.unique_sources.deserialize_aws_json_1_0(
+            capo_network_firewall.types.unique_sources._deserialize_aws_json_1_0(
                 data["UniqueSources"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnalysisTypeReportResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AnalysisTypeReportResult:
+def _deserialize_cbor(data: dict) -> AnalysisTypeReportResult:
     out: AnalysisTypeReportResult = {}  # type: ignore[typeddict-item]
     if data.get("Protocol") is not None:
         out["protocol"] = data["Protocol"]
@@ -83,7 +83,7 @@ def deserialize_cbor(data: dict) -> AnalysisTypeReportResult:
         import capo_network_firewall.types.first_accessed
 
         out["first_accessed"] = (
-            capo_network_firewall.types.first_accessed.deserialize_cbor(
+            capo_network_firewall.types.first_accessed._deserialize_cbor(
                 data["FirstAccessed"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> AnalysisTypeReportResult:
         import capo_network_firewall.types.last_accessed
 
         out["last_accessed"] = (
-            capo_network_firewall.types.last_accessed.deserialize_cbor(
+            capo_network_firewall.types.last_accessed._deserialize_cbor(
                 data["LastAccessed"]
             )
         )
@@ -100,12 +100,12 @@ def deserialize_cbor(data: dict) -> AnalysisTypeReportResult:
     if data.get("Hits") is not None:
         import capo_network_firewall.types.hits
 
-        out["hits"] = capo_network_firewall.types.hits.deserialize_cbor(data["Hits"])
+        out["hits"] = capo_network_firewall.types.hits._deserialize_cbor(data["Hits"])
     if data.get("UniqueSources") is not None:
         import capo_network_firewall.types.unique_sources
 
         out["unique_sources"] = (
-            capo_network_firewall.types.unique_sources.deserialize_cbor(
+            capo_network_firewall.types.unique_sources._deserialize_cbor(
                 data["UniqueSources"]
             )
         )

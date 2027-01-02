@@ -53,7 +53,7 @@ class DaemonTaskDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinition:
     out: DaemonTaskDefinition = {}  # type: ignore[typeddict-item]
     if data.get("daemonTaskDefinitionArn") is not None:
         out["daemon_task_definition_arn"] = data["daemonTaskDefinitionArn"]
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinition:
         import capo_ecs.types.daemon_container_definition_list
 
         out["container_definitions"] = (
-            capo_ecs.types.daemon_container_definition_list.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_container_definition_list._deserialize_aws_json_1_1(
                 data["containerDefinitions"]
             )
         )
     if data.get("volumes") is not None:
         import capo_ecs.types.daemon_volume_list
 
-        out["volumes"] = capo_ecs.types.daemon_volume_list.deserialize_aws_json_1_1(
+        out["volumes"] = capo_ecs.types.daemon_volume_list._deserialize_aws_json_1_1(
             data["volumes"]
         )
     if data.get("cpu") is not None:
@@ -89,20 +89,20 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinition:
         import capo_ecs.types.daemon_task_definition_status
 
         out["status"] = (
-            capo_ecs.types.daemon_task_definition_status.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_task_definition_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("registeredAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["registered_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["registered_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["registeredAt"]
         )
     if data.get("deleteRequestedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["delete_requested_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["delete_requested_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["deleteRequestedAt"]
         )
     if data.get("registeredBy") is not None:
@@ -110,25 +110,25 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonTaskDefinition:
     if data.get("pidMode") is not None:
         import capo_ecs.types.daemon_pid_mode
 
-        out["pid_mode"] = capo_ecs.types.daemon_pid_mode.deserialize_aws_json_1_1(
+        out["pid_mode"] = capo_ecs.types.daemon_pid_mode._deserialize_aws_json_1_1(
             data["pidMode"]
         )
     if data.get("ipcMode") is not None:
         import capo_ecs.types.daemon_ipc_mode
 
-        out["ipc_mode"] = capo_ecs.types.daemon_ipc_mode.deserialize_aws_json_1_1(
+        out["ipc_mode"] = capo_ecs.types.daemon_ipc_mode._deserialize_aws_json_1_1(
             data["ipcMode"]
         )
     return out
 
 
-def redact_sensitive(value: DaemonTaskDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: DaemonTaskDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "container_definitions" in value:
         import capo_ecs.types.daemon_container_definition_list
 
         out["container_definitions"] = (
-            capo_ecs.types.daemon_container_definition_list.redact_sensitive(
+            capo_ecs.types.daemon_container_definition_list._redact_sensitive(
                 value["container_definitions"]
             )
         )

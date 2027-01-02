@@ -14,6 +14,6 @@ class DeleteOutboundCrossClusterSearchConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteOutboundCrossClusterSearchConnectionRequest) -> dict:
+def _serialize_json(value: DeleteOutboundCrossClusterSearchConnectionRequest) -> dict:
     out: dict = {}
     return out

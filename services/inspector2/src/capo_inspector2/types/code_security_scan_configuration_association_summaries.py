@@ -11,7 +11,7 @@ CodeSecurityScanConfigurationAssociationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeSecurityScanConfigurationAssociationSummaries:
+def _deserialize_json(data: list) -> CodeSecurityScanConfigurationAssociationSummaries:
     import capo_inspector2.types.code_security_scan_configuration_association_summary
 
     out: CodeSecurityScanConfigurationAssociationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CodeSecurityScanConfigurationAssociationSumm
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.code_security_scan_configuration_association_summary.deserialize_json(
+            capo_inspector2.types.code_security_scan_configuration_association_summary._deserialize_json(
                 item
             )
         )

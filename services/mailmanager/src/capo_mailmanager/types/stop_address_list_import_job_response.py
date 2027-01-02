@@ -8,12 +8,12 @@ class StopAddressListImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StopAddressListImportJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StopAddressListImportJobResponse:
     out: StopAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StopAddressListImportJobResponse:
+def _deserialize_cbor(data: dict) -> StopAddressListImportJobResponse:
     out: StopAddressListImportJobResponse = {}  # type: ignore[typeddict-item]
     return out

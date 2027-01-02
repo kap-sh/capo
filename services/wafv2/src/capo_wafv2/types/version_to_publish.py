@@ -17,7 +17,7 @@ class VersionToPublish(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VersionToPublish) -> dict:
+def _serialize_aws_json_1_1(value: VersionToPublish) -> dict:
     out: dict = {}
     if "associated_rule_group_arn" in value:
         out["AssociatedRuleGroupArn"] = value["associated_rule_group_arn"]

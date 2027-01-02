@@ -11,7 +11,7 @@ class ContributorSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContributorSummary:
+def _deserialize_cbor(data: dict) -> ContributorSummary:
     out: ContributorSummary = {}  # type: ignore[typeddict-item]
     if data.get("warningCount") is not None:
         out["warning_count"] = data["warningCount"]

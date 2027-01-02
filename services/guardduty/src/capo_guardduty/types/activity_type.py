@@ -7,5 +7,5 @@ ActivityType: TypeAlias = Literal["API_CALL",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ActivityType:
+def _deserialize_json(data: str) -> ActivityType:
     return cast(ActivityType, data)

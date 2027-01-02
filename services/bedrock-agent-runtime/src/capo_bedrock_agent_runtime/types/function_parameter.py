@@ -13,7 +13,7 @@ class FunctionParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FunctionParameter:
+def _deserialize_json(data: dict) -> FunctionParameter:
     out: FunctionParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

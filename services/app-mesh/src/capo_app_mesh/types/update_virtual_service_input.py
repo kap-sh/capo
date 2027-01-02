@@ -25,11 +25,13 @@ class UpdateVirtualServiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateVirtualServiceInput) -> dict:
+def _serialize_json(value: UpdateVirtualServiceInput) -> dict:
     out: dict = {}
     import capo_app_mesh.types.virtual_service_spec
 
-    out["spec"] = capo_app_mesh.types.virtual_service_spec.serialize_json(value["spec"])
+    out["spec"] = capo_app_mesh.types.virtual_service_spec._serialize_json(
+        value["spec"]
+    )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

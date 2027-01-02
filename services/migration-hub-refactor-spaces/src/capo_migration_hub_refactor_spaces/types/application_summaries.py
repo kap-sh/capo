@@ -11,7 +11,7 @@ ApplicationSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationSummaries:
+def _deserialize_json(data: list) -> ApplicationSummaries:
     import capo_migration_hub_refactor_spaces.types.application_summary
 
     out: ApplicationSummaries = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> ApplicationSummaries:
         if item is None:
             continue
         out.append(
-            capo_migration_hub_refactor_spaces.types.application_summary.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.application_summary._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ApplicationSummaries) -> list[Any]:
+def _redact_sensitive(value: ApplicationSummaries) -> list[Any]:
     import capo_migration_hub_refactor_spaces.types.application_summary
 
     return [
-        capo_migration_hub_refactor_spaces.types.application_summary.redact_sensitive(
+        capo_migration_hub_refactor_spaces.types.application_summary._redact_sensitive(
             item
         )
         for item in value

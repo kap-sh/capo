@@ -9,9 +9,9 @@ ForwardingConfigState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForwardingConfigState) -> str:
+def _serialize_json(value: ForwardingConfigState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ForwardingConfigState:
+def _deserialize_json(data: str) -> ForwardingConfigState:
     return cast(ForwardingConfigState, data)

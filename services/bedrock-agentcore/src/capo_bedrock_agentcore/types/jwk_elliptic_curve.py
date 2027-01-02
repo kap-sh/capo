@@ -11,5 +11,5 @@ JwkEllipticCurve: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JwkEllipticCurve) -> str:
+def _serialize_json(value: JwkEllipticCurve) -> str:
     return value

@@ -26,13 +26,13 @@ class Change(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Change:
+def _deserialize_query(el: Element) -> Change:
     out: Change = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_cloudformation.types.change_type
 
-        out["type"] = capo_cloudformation.types.change_type.deserialize_query(
+        out["type"] = capo_cloudformation.types.change_type._deserialize_query(
             child_type
         )
     child_hook_invocation_count = el.find("HookInvocationCount")
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> Change:
         import capo_cloudformation.types.resource_change
 
         out["resource_change"] = (
-            capo_cloudformation.types.resource_change.deserialize_query(
+            capo_cloudformation.types.resource_change._deserialize_query(
                 child_resource_change
             )
         )

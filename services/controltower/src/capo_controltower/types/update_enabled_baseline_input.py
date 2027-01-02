@@ -22,14 +22,14 @@ class UpdateEnabledBaselineInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateEnabledBaselineInput) -> dict:
+def _serialize_json(value: UpdateEnabledBaselineInput) -> dict:
     out: dict = {}
     out["baselineVersion"] = value["baseline_version"]
     if "parameters" in value:
         import capo_controltower.types.enabled_baseline_parameters
 
         out["parameters"] = (
-            capo_controltower.types.enabled_baseline_parameters.serialize_json(
+            capo_controltower.types.enabled_baseline_parameters._serialize_json(
                 value["parameters"]
             )
         )

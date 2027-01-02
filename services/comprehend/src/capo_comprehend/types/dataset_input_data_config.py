@@ -31,13 +31,13 @@ class DatasetInputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetInputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: DatasetInputDataConfig) -> dict:
     out: dict = {}
     if "augmented_manifests" in value:
         import capo_comprehend.types.dataset_augmented_manifests_list
 
         out["AugmentedManifests"] = (
-            capo_comprehend.types.dataset_augmented_manifests_list.serialize_aws_json_1_1(
+            capo_comprehend.types.dataset_augmented_manifests_list._serialize_aws_json_1_1(
                 value["augmented_manifests"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DatasetInputDataConfig) -> dict:
         import capo_comprehend.types.dataset_data_format
 
         out["DataFormat"] = (
-            capo_comprehend.types.dataset_data_format.serialize_aws_json_1_1(
+            capo_comprehend.types.dataset_data_format._serialize_aws_json_1_1(
                 value["data_format"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: DatasetInputDataConfig) -> dict:
         import capo_comprehend.types.dataset_document_classifier_input_data_config
 
         out["DocumentClassifierInputDataConfig"] = (
-            capo_comprehend.types.dataset_document_classifier_input_data_config.serialize_aws_json_1_1(
+            capo_comprehend.types.dataset_document_classifier_input_data_config._serialize_aws_json_1_1(
                 value["document_classifier_input_data_config"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: DatasetInputDataConfig) -> dict:
         import capo_comprehend.types.dataset_entity_recognizer_input_data_config
 
         out["EntityRecognizerInputDataConfig"] = (
-            capo_comprehend.types.dataset_entity_recognizer_input_data_config.serialize_aws_json_1_1(
+            capo_comprehend.types.dataset_entity_recognizer_input_data_config._serialize_aws_json_1_1(
                 value["entity_recognizer_input_data_config"]
             )
         )
@@ -69,27 +69,27 @@ def serialize_aws_json_1_1(value: DatasetInputDataConfig) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetInputDataConfig) -> dict:
+def _serialize_cbor(value: DatasetInputDataConfig) -> dict:
     out: dict = {}
     if "augmented_manifests" in value:
         import capo_comprehend.types.dataset_augmented_manifests_list
 
         out["AugmentedManifests"] = (
-            capo_comprehend.types.dataset_augmented_manifests_list.serialize_cbor(
+            capo_comprehend.types.dataset_augmented_manifests_list._serialize_cbor(
                 value["augmented_manifests"]
             )
         )
     if "data_format" in value:
         import capo_comprehend.types.dataset_data_format
 
-        out["DataFormat"] = capo_comprehend.types.dataset_data_format.serialize_cbor(
+        out["DataFormat"] = capo_comprehend.types.dataset_data_format._serialize_cbor(
             value["data_format"]
         )
     if "document_classifier_input_data_config" in value:
         import capo_comprehend.types.dataset_document_classifier_input_data_config
 
         out["DocumentClassifierInputDataConfig"] = (
-            capo_comprehend.types.dataset_document_classifier_input_data_config.serialize_cbor(
+            capo_comprehend.types.dataset_document_classifier_input_data_config._serialize_cbor(
                 value["document_classifier_input_data_config"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_cbor(value: DatasetInputDataConfig) -> dict:
         import capo_comprehend.types.dataset_entity_recognizer_input_data_config
 
         out["EntityRecognizerInputDataConfig"] = (
-            capo_comprehend.types.dataset_entity_recognizer_input_data_config.serialize_cbor(
+            capo_comprehend.types.dataset_entity_recognizer_input_data_config._serialize_cbor(
                 value["entity_recognizer_input_data_config"]
             )
         )

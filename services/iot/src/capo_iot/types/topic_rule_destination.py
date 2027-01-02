@@ -45,26 +45,26 @@ class TopicRuleDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TopicRuleDestination:
+def _deserialize_json(data: dict) -> TopicRuleDestination:
     out: TopicRuleDestination = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("status") is not None:
         import capo_iot.types.topic_rule_destination_status
 
-        out["status"] = capo_iot.types.topic_rule_destination_status.deserialize_json(
+        out["status"] = capo_iot.types.topic_rule_destination_status._deserialize_json(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_iot.types.created_at_date
 
-        out["created_at"] = capo_iot.types.created_at_date.deserialize_json(
+        out["created_at"] = capo_iot.types.created_at_date._deserialize_json(
             data["createdAt"]
         )
     if data.get("lastUpdatedAt") is not None:
         import capo_iot.types.last_updated_at_date
 
-        out["last_updated_at"] = capo_iot.types.last_updated_at_date.deserialize_json(
+        out["last_updated_at"] = capo_iot.types.last_updated_at_date._deserialize_json(
             data["lastUpdatedAt"]
         )
     if data.get("statusReason") is not None:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> TopicRuleDestination:
         import capo_iot.types.http_url_destination_properties
 
         out["http_url_properties"] = (
-            capo_iot.types.http_url_destination_properties.deserialize_json(
+            capo_iot.types.http_url_destination_properties._deserialize_json(
                 data["httpUrlProperties"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> TopicRuleDestination:
         import capo_iot.types.vpc_destination_properties
 
         out["vpc_properties"] = (
-            capo_iot.types.vpc_destination_properties.deserialize_json(
+            capo_iot.types.vpc_destination_properties._deserialize_json(
                 data["vpcProperties"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> TopicRuleDestination:
         import capo_iot.types.influx_db_destination_properties
 
         out["influx_db_properties"] = (
-            capo_iot.types.influx_db_destination_properties.deserialize_json(
+            capo_iot.types.influx_db_destination_properties._deserialize_json(
                 data["influxDBProperties"]
             )
         )

@@ -17,16 +17,16 @@ class CostCategoryValues(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CostCategoryValues) -> dict:
+def _serialize_aws_json_1_0(value: CostCategoryValues) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_billing.types.values
 
-    out["values"] = capo_billing.types.values.serialize_aws_json_1_0(value["values"])
+    out["values"] = capo_billing.types.values._serialize_aws_json_1_0(value["values"])
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CostCategoryValues:
+def _deserialize_aws_json_1_0(data: dict) -> CostCategoryValues:
     out: CostCategoryValues = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> CostCategoryValues:
     if data.get("values") is not None:
         import capo_billing.types.values
 
-        out["values"] = capo_billing.types.values.deserialize_aws_json_1_0(
+        out["values"] = capo_billing.types.values._deserialize_aws_json_1_0(
             data["values"]
         )
     else:

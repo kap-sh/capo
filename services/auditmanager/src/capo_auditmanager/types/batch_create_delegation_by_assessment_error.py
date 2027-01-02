@@ -22,13 +22,13 @@ class BatchCreateDelegationByAssessmentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchCreateDelegationByAssessmentError:
+def _deserialize_json(data: dict) -> BatchCreateDelegationByAssessmentError:
     out: BatchCreateDelegationByAssessmentError = {}  # type: ignore[typeddict-item]
     if data.get("createDelegationRequest") is not None:
         import capo_auditmanager.types.create_delegation_request
 
         out["create_delegation_request"] = (
-            capo_auditmanager.types.create_delegation_request.deserialize_json(
+            capo_auditmanager.types.create_delegation_request._deserialize_json(
                 data["createDelegationRequest"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_json(data: dict) -> BatchCreateDelegationByAssessmentError:
     return out
 
 
-def redact_sensitive(value: BatchCreateDelegationByAssessmentError) -> dict[str, Any]:
+def _redact_sensitive(value: BatchCreateDelegationByAssessmentError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_delegation_request" in value:
         import capo_auditmanager.types.create_delegation_request
 
         out["create_delegation_request"] = (
-            capo_auditmanager.types.create_delegation_request.redact_sensitive(
+            capo_auditmanager.types.create_delegation_request._redact_sensitive(
                 value["create_delegation_request"]
             )
         )

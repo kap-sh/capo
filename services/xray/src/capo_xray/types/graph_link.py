@@ -19,7 +19,7 @@ class GraphLink(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GraphLink:
+def _deserialize_json(data: dict) -> GraphLink:
     out: GraphLink = {}  # type: ignore[typeddict-item]
     if data.get("ReferenceType") is not None:
         out["reference_type"] = data["ReferenceType"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> GraphLink:
     if data.get("DestinationTraceIds") is not None:
         import capo_xray.types.trace_id_list
 
-        out["destination_trace_ids"] = capo_xray.types.trace_id_list.deserialize_json(
+        out["destination_trace_ids"] = capo_xray.types.trace_id_list._deserialize_json(
             data["DestinationTraceIds"]
         )
     return out

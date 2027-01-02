@@ -14,7 +14,7 @@ class AiAgentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AiAgentInput) -> dict:
+def _serialize_json(value: AiAgentInput) -> dict:
     out: dict = {}
     out["AiAgentId"] = value["ai_agent_id"]
     return out

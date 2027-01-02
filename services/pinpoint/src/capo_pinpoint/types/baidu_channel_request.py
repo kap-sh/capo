@@ -19,7 +19,7 @@ class BaiduChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BaiduChannelRequest) -> dict:
+def _serialize_json(value: BaiduChannelRequest) -> dict:
     out: dict = {}
     if "api_key" in value:
         out["ApiKey"] = value["api_key"]

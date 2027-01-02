@@ -33,7 +33,7 @@ class WirelessGatewayStatistics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WirelessGatewayStatistics:
+def _deserialize_json(data: dict) -> WirelessGatewayStatistics:
     out: WirelessGatewayStatistics = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> WirelessGatewayStatistics:
     if data.get("LoRaWAN") is not None:
         import capo_iot_wireless.types.lo_ra_wan_gateway
 
-        out["lo_ra_wan"] = capo_iot_wireless.types.lo_ra_wan_gateway.deserialize_json(
+        out["lo_ra_wan"] = capo_iot_wireless.types.lo_ra_wan_gateway._deserialize_json(
             data["LoRaWAN"]
         )
     if data.get("LastUplinkReceivedAt") is not None:

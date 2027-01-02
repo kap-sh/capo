@@ -19,7 +19,7 @@ class S3LogDeliveryDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3LogDeliveryDescription:
+def _deserialize_json(data: dict) -> S3LogDeliveryDescription:
     out: S3LogDeliveryDescription = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]

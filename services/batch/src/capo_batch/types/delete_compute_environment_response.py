@@ -8,6 +8,6 @@ class DeleteComputeEnvironmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteComputeEnvironmentResponse:
+def _deserialize_json(data: dict) -> DeleteComputeEnvironmentResponse:
     out: DeleteComputeEnvironmentResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -10,9 +10,9 @@ MpdTimedMetadata: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdTimedMetadata) -> str:
+def _serialize_json(value: MpdTimedMetadata) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MpdTimedMetadata:
+def _deserialize_json(data: str) -> MpdTimedMetadata:
     return cast(MpdTimedMetadata, data)

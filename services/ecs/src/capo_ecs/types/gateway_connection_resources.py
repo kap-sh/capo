@@ -21,12 +21,12 @@ GatewayConnectionResources: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnectionResources:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnectionResources:
     if data.get("hostSharedAlb") is not None:
         import capo_ecs.types.gateway_connection_alb_resources_list
 
         return {
-            "hostSharedAlb": capo_ecs.types.gateway_connection_alb_resources_list.deserialize_aws_json_1_1(
+            "hostSharedAlb": capo_ecs.types.gateway_connection_alb_resources_list._deserialize_aws_json_1_1(
                 data["hostSharedAlb"]
             )
         }

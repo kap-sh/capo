@@ -73,75 +73,75 @@ class CreateNodegroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNodegroupRequest) -> dict:
+def _serialize_json(value: CreateNodegroupRequest) -> dict:
     out: dict = {}
     out["nodegroupName"] = value["nodegroup_name"]
     if "scaling_config" in value:
         import capo_eks.types.nodegroup_scaling_config
 
-        out["scalingConfig"] = capo_eks.types.nodegroup_scaling_config.serialize_json(
+        out["scalingConfig"] = capo_eks.types.nodegroup_scaling_config._serialize_json(
             value["scaling_config"]
         )
     if "disk_size" in value:
         out["diskSize"] = value["disk_size"]
     import capo_eks.types.string_list
 
-    out["subnets"] = capo_eks.types.string_list.serialize_json(value["subnets"])
+    out["subnets"] = capo_eks.types.string_list._serialize_json(value["subnets"])
     if "instance_types" in value:
         import capo_eks.types.string_list
 
-        out["instanceTypes"] = capo_eks.types.string_list.serialize_json(
+        out["instanceTypes"] = capo_eks.types.string_list._serialize_json(
             value["instance_types"]
         )
     if "ami_type" in value:
         import capo_eks.types.ami_types
 
-        out["amiType"] = capo_eks.types.ami_types.serialize_json(value["ami_type"])
+        out["amiType"] = capo_eks.types.ami_types._serialize_json(value["ami_type"])
     if "remote_access" in value:
         import capo_eks.types.remote_access_config
 
-        out["remoteAccess"] = capo_eks.types.remote_access_config.serialize_json(
+        out["remoteAccess"] = capo_eks.types.remote_access_config._serialize_json(
             value["remote_access"]
         )
     out["nodeRole"] = value["node_role"]
     if "labels" in value:
         import capo_eks.types.labels_map
 
-        out["labels"] = capo_eks.types.labels_map.serialize_json(value["labels"])
+        out["labels"] = capo_eks.types.labels_map._serialize_json(value["labels"])
     if "taints" in value:
         import capo_eks.types.taints_list
 
-        out["taints"] = capo_eks.types.taints_list.serialize_json(value["taints"])
+        out["taints"] = capo_eks.types.taints_list._serialize_json(value["taints"])
     if "tags" in value:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_eks.types.tag_map._serialize_json(value["tags"])
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]
     if "launch_template" in value:
         import capo_eks.types.launch_template_specification
 
         out["launchTemplate"] = (
-            capo_eks.types.launch_template_specification.serialize_json(
+            capo_eks.types.launch_template_specification._serialize_json(
                 value["launch_template"]
             )
         )
     if "update_config" in value:
         import capo_eks.types.nodegroup_update_config
 
-        out["updateConfig"] = capo_eks.types.nodegroup_update_config.serialize_json(
+        out["updateConfig"] = capo_eks.types.nodegroup_update_config._serialize_json(
             value["update_config"]
         )
     if "node_repair_config" in value:
         import capo_eks.types.node_repair_config
 
-        out["nodeRepairConfig"] = capo_eks.types.node_repair_config.serialize_json(
+        out["nodeRepairConfig"] = capo_eks.types.node_repair_config._serialize_json(
             value["node_repair_config"]
         )
     if "capacity_type" in value:
         import capo_eks.types.capacity_types
 
-        out["capacityType"] = capo_eks.types.capacity_types.serialize_json(
+        out["capacityType"] = capo_eks.types.capacity_types._serialize_json(
             value["capacity_type"]
         )
     if "version" in value:
@@ -151,7 +151,7 @@ def serialize_json(value: CreateNodegroupRequest) -> dict:
     if "warm_pool_config" in value:
         import capo_eks.types.warm_pool_config
 
-        out["warmPoolConfig"] = capo_eks.types.warm_pool_config.serialize_json(
+        out["warmPoolConfig"] = capo_eks.types.warm_pool_config._serialize_json(
             value["warm_pool_config"]
         )
     return out

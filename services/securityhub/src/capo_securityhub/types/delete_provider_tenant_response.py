@@ -29,7 +29,7 @@ class DeleteProviderTenantResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteProviderTenantResponse:
+def _deserialize_json(data: dict) -> DeleteProviderTenantResponse:
     out: DeleteProviderTenantResponse = {}  # type: ignore[typeddict-item]
     if data.get("TenantId") is not None:
         out["tenant_id"] = data["TenantId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> DeleteProviderTenantResponse:
     if data.get("TenantStatus") is not None:
         import capo_securityhub.types.tenant_status
 
-        out["tenant_status"] = capo_securityhub.types.tenant_status.deserialize_json(
+        out["tenant_status"] = capo_securityhub.types.tenant_status._deserialize_json(
             data["TenantStatus"]
         )
     if data.get("TenantStatusReason") is not None:

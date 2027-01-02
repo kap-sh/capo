@@ -11,7 +11,7 @@ class TimestampSegment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimestampSegment) -> dict:
+def _serialize_aws_json_1_1(value: TimestampSegment) -> dict:
     out: dict = {}
     out["startTimeMillis"] = value["start_time_millis"]
     out["endTimeMillis"] = value["end_time_millis"]

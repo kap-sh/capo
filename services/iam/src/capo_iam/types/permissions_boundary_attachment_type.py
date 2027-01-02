@@ -8,9 +8,9 @@ PermissionsBoundaryAttachmentType: TypeAlias = Literal["PermissionsBoundaryPolic
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> PermissionsBoundaryAttachmentType:
+def _from_query_text(text: str) -> PermissionsBoundaryAttachmentType:
     return cast(PermissionsBoundaryAttachmentType, text)
 
 
-def deserialize_query(el: Element) -> PermissionsBoundaryAttachmentType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> PermissionsBoundaryAttachmentType:
+    return _from_query_text(el.text or "")

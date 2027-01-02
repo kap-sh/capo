@@ -19,7 +19,7 @@ OpenHours: TypeAlias = OpenHoursDailyHoursMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenHours) -> dict:
+def _serialize_json(value: OpenHours) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OpenHours: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: OpenHours) -> dict:
         import capo_connectcampaignsv2.types.daily_hours
 
         return {
-            "dailyHours": capo_connectcampaignsv2.types.daily_hours.serialize_json(
+            "dailyHours": capo_connectcampaignsv2.types.daily_hours._serialize_json(
                 value["dailyHours"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: OpenHours) -> dict:
         raise SerializationError("OpenHours: no variant present")
 
 
-def deserialize_json(data: dict) -> OpenHours:
+def _deserialize_json(data: dict) -> OpenHours:
     if data.get("dailyHours") is not None:
         import capo_connectcampaignsv2.types.daily_hours
 
         return {
-            "dailyHours": capo_connectcampaignsv2.types.daily_hours.deserialize_json(
+            "dailyHours": capo_connectcampaignsv2.types.daily_hours._deserialize_json(
                 data["dailyHours"]
             )
         }

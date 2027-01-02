@@ -16,13 +16,13 @@ class UpdatedPolicyInformationProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedPolicyInformationProviderConfiguration) -> dict:
+def _serialize_json(value: UpdatedPolicyInformationProviderConfiguration) -> dict:
     out: dict = {}
     if "provider_configuration" in value:
         import capo_bedrock_agentcore_control.types.update_policy_information_provider_configuration
 
         out["providerConfiguration"] = (
-            capo_bedrock_agentcore_control.types.update_policy_information_provider_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.update_policy_information_provider_configuration._serialize_json(
                 value["provider_configuration"]
             )
         )

@@ -8,6 +8,6 @@ class DeleteInferenceProfileResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteInferenceProfileResponse:
+def _deserialize_json(data: dict) -> DeleteInferenceProfileResponse:
     out: DeleteInferenceProfileResponse = {}  # type: ignore[typeddict-item]
     return out

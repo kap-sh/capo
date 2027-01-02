@@ -48,7 +48,7 @@ class CollaborationIdNamespaceAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociationSummary:
+def _deserialize_json(data: dict) -> CollaborationIdNamespaceAssociationSummary:
     out: CollaborationIdNamespaceAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociationSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociationSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociationSummary:
         import capo_cleanrooms.types.id_namespace_association_input_reference_config
 
         out["input_reference_config"] = (
-            capo_cleanrooms.types.id_namespace_association_input_reference_config.deserialize_json(
+            capo_cleanrooms.types.id_namespace_association_input_reference_config._deserialize_json(
                 data["inputReferenceConfig"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> CollaborationIdNamespaceAssociationSummary:
         import capo_cleanrooms.types.id_namespace_association_input_reference_properties_summary
 
         out["input_reference_properties"] = (
-            capo_cleanrooms.types.id_namespace_association_input_reference_properties_summary.deserialize_json(
+            capo_cleanrooms.types.id_namespace_association_input_reference_properties_summary._deserialize_json(
                 data["inputReferenceProperties"]
             )
         )

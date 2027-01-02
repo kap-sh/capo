@@ -16,7 +16,7 @@ class RegisteredServiceNowDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisteredServiceNowDetails:
+def _deserialize_json(data: dict) -> RegisteredServiceNowDetails:
     out: RegisteredServiceNowDetails = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:
         out["instance_url"] = data["instanceUrl"]

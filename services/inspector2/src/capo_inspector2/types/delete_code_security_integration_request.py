@@ -16,7 +16,7 @@ class DeleteCodeSecurityIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteCodeSecurityIntegrationRequest) -> dict:
+def _serialize_json(value: DeleteCodeSecurityIntegrationRequest) -> dict:
     out: dict = {}
     out["integrationArn"] = value["integration_arn"]
     return out

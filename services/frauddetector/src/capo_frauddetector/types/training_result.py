@@ -26,13 +26,13 @@ class TrainingResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrainingResult:
+def _deserialize_aws_json_1_1(data: dict) -> TrainingResult:
     out: TrainingResult = {}  # type: ignore[typeddict-item]
     if data.get("dataValidationMetrics") is not None:
         import capo_frauddetector.types.data_validation_metrics
 
         out["data_validation_metrics"] = (
-            capo_frauddetector.types.data_validation_metrics.deserialize_aws_json_1_1(
+            capo_frauddetector.types.data_validation_metrics._deserialize_aws_json_1_1(
                 data["dataValidationMetrics"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingResult:
         import capo_frauddetector.types.training_metrics
 
         out["training_metrics"] = (
-            capo_frauddetector.types.training_metrics.deserialize_aws_json_1_1(
+            capo_frauddetector.types.training_metrics._deserialize_aws_json_1_1(
                 data["trainingMetrics"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> TrainingResult:
         import capo_frauddetector.types.variable_importance_metrics
 
         out["variable_importance_metrics"] = (
-            capo_frauddetector.types.variable_importance_metrics.deserialize_aws_json_1_1(
+            capo_frauddetector.types.variable_importance_metrics._deserialize_aws_json_1_1(
                 data["variableImportanceMetrics"]
             )
         )

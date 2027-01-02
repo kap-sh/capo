@@ -22,7 +22,7 @@ class SendMessageContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendMessageContext) -> dict:
+def _serialize_json(value: SendMessageContext) -> dict:
     out: dict = {}
     if "current_page" in value:
         out["currentPage"] = value["current_page"]
@@ -33,7 +33,7 @@ def serialize_json(value: SendMessageContext) -> dict:
     if "approval_action" in value:
         import capo_devops_agent.types.approval_action
 
-        out["approvalAction"] = capo_devops_agent.types.approval_action.serialize_json(
+        out["approvalAction"] = capo_devops_agent.types.approval_action._serialize_json(
             value["approval_action"]
         )
     return out

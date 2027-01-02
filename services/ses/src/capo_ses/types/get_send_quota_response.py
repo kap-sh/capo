@@ -22,7 +22,7 @@ class GetSendQuotaResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetSendQuotaResponse:
+def _deserialize_query(el: Element) -> GetSendQuotaResponse:
     out: GetSendQuotaResponse = {}  # type: ignore[typeddict-item]
     child_max24_hour_send = el.find("Max24HourSend")
     if child_max24_hour_send is not None:

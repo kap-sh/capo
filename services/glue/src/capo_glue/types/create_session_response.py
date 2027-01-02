@@ -14,12 +14,12 @@ class CreateSessionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateSessionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateSessionResponse:
     out: CreateSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Session") is not None:
         import capo_glue.types.session
 
-        out["session"] = capo_glue.types.session.deserialize_aws_json_1_1(
+        out["session"] = capo_glue.types.session._deserialize_aws_json_1_1(
             data["Session"]
         )
     return out

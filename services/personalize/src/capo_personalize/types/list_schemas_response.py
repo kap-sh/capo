@@ -17,12 +17,12 @@ class ListSchemasResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListSchemasResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListSchemasResponse:
     out: ListSchemasResponse = {}  # type: ignore[typeddict-item]
     if data.get("schemas") is not None:
         import capo_personalize.types.schemas
 
-        out["schemas"] = capo_personalize.types.schemas.deserialize_aws_json_1_1(
+        out["schemas"] = capo_personalize.types.schemas._deserialize_aws_json_1_1(
             data["schemas"]
         )
     if data.get("nextToken") is not None:

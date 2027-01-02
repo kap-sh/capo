@@ -10,5 +10,5 @@ AppDriftStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AppDriftStatusType:
+def _deserialize_json(data: str) -> AppDriftStatusType:
     return cast(AppDriftStatusType, data)

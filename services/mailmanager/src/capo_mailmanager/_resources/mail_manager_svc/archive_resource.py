@@ -104,7 +104,7 @@ class ArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateArchive")
         )
         input_: capo_mailmanager.types.create_archive_request.CreateArchiveRequest = {
@@ -172,7 +172,7 @@ class ArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetArchive")
         )
         input_: capo_mailmanager.types.get_archive_request.GetArchiveRequest = {
@@ -241,7 +241,7 @@ class ArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateArchive")
         )
         input_: capo_mailmanager.types.update_archive_request.UpdateArchiveRequest = {
@@ -304,7 +304,7 @@ class ArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteArchive")
         )
         input_: capo_mailmanager.types.delete_archive_request.DeleteArchiveRequest = {
@@ -366,7 +366,7 @@ class ArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListArchives")
         )
         input_: capo_mailmanager.types.list_archives_request.ListArchivesRequest = {}
@@ -447,7 +447,7 @@ class AsyncArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateArchive")
         )
         input_: capo_mailmanager.types.create_archive_request.CreateArchiveRequest = {
@@ -517,7 +517,7 @@ class AsyncArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetArchive")
         )
         input_: capo_mailmanager.types.get_archive_request.GetArchiveRequest = {
@@ -588,7 +588,7 @@ class AsyncArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateArchive")
         )
         input_: capo_mailmanager.types.update_archive_request.UpdateArchiveRequest = {
@@ -653,7 +653,7 @@ class AsyncArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteArchive")
         )
         input_: capo_mailmanager.types.delete_archive_request.DeleteArchiveRequest = {
@@ -717,7 +717,7 @@ class AsyncArchiveResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListArchives")
         )
         input_: capo_mailmanager.types.list_archives_request.ListArchivesRequest = {}

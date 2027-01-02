@@ -24,7 +24,7 @@ class NetworkFirewallAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkFirewallAssociation:
+def _deserialize_ec2_query(el: Element) -> NetworkFirewallAssociation:
     out: NetworkFirewallAssociation = {}  # type: ignore[typeddict-item]
     child_firewall_arn = el.find("firewallArn")
     if child_firewall_arn is not None:
@@ -34,7 +34,7 @@ def deserialize_ec2_query(el: Element) -> NetworkFirewallAssociation:
         import capo_ec2.types.firewall_onboarding_status
 
         out["firewall_onboarding_status"] = (
-            capo_ec2.types.firewall_onboarding_status.deserialize_ec2_query(
+            capo_ec2.types.firewall_onboarding_status._deserialize_ec2_query(
                 child_firewall_onboarding_status
             )
         )
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> NetworkFirewallAssociation:
     if child_firewall_mode is not None:
         import capo_ec2.types.firewall_mode
 
-        out["firewall_mode"] = capo_ec2.types.firewall_mode.deserialize_ec2_query(
+        out["firewall_mode"] = capo_ec2.types.firewall_mode._deserialize_ec2_query(
             child_firewall_mode
         )
     return out

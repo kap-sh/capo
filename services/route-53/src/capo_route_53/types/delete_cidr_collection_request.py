@@ -16,7 +16,7 @@ class DeleteCidrCollectionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteCidrCollectionRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

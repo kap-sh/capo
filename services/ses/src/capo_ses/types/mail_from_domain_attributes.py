@@ -15,7 +15,7 @@ MailFromDomainAttributes: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MailFromDomainAttributes:
+def _deserialize_query(el: Element) -> MailFromDomainAttributes:
     out: MailFromDomainAttributes = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -25,14 +25,14 @@ def deserialize_query(el: Element) -> MailFromDomainAttributes:
         key = str(key_element.text or "")
         import capo_ses.types.identity_mail_from_domain_attributes
 
-        value = capo_ses.types.identity_mail_from_domain_attributes.deserialize_query(
+        value = capo_ses.types.identity_mail_from_domain_attributes._deserialize_query(
             value_element
         )
         out[key] = value
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MailFromDomainAttributes:
+def _deserialize_query_flat(parent: Element, tag: str) -> MailFromDomainAttributes:
     out: MailFromDomainAttributes = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -42,7 +42,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> MailFromDomainAttribute
         key = str(key_element.text or "")
         import capo_ses.types.identity_mail_from_domain_attributes
 
-        value = capo_ses.types.identity_mail_from_domain_attributes.deserialize_query(
+        value = capo_ses.types.identity_mail_from_domain_attributes._deserialize_query(
             value_element
         )
         out[key] = value

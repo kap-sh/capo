@@ -11,12 +11,12 @@ ServiceStates: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceStates:
+def _deserialize_json(data: list) -> ServiceStates:
     import capo_application_signals.types.service_state
 
     out: ServiceStates = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_signals.types.service_state.deserialize_json(item))
+        out.append(capo_application_signals.types.service_state._deserialize_json(item))
     return out

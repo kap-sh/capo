@@ -17,7 +17,7 @@ class GetAccessProfileInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAccessProfileInput) -> dict:
+def _serialize_cbor(value: GetAccessProfileInput) -> dict:
     out: dict = {}
     out["spaceId"] = value["space_id"]
     out["profileId"] = value["profile_id"]

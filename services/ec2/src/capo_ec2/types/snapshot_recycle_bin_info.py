@@ -29,7 +29,7 @@ class SnapshotRecycleBinInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SnapshotRecycleBinInfo:
+def _deserialize_ec2_query(el: Element) -> SnapshotRecycleBinInfo:
     out: SnapshotRecycleBinInfo = {}  # type: ignore[typeddict-item]
     child_snapshot_id = el.find("snapshotId")
     if child_snapshot_id is not None:
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotRecycleBinInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["recycle_bin_enter_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_recycle_bin_enter_time
             )
         )
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> SnapshotRecycleBinInfo:
         import capo_ec2.types.millisecond_date_time
 
         out["recycle_bin_exit_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_recycle_bin_exit_time
             )
         )

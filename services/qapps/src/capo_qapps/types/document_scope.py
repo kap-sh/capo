@@ -9,5 +9,5 @@ DocumentScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentScope) -> str:
+def _serialize_json(value: DocumentScope) -> str:
     return value

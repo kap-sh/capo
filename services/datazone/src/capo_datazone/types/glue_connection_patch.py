@@ -23,7 +23,7 @@ class GlueConnectionPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueConnectionPatch) -> dict:
+def _serialize_json(value: GlueConnectionPatch) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -31,7 +31,7 @@ def serialize_json(value: GlueConnectionPatch) -> dict:
         import capo_datazone.types.connection_properties
 
         out["connectionProperties"] = (
-            capo_datazone.types.connection_properties.serialize_json(
+            capo_datazone.types.connection_properties._serialize_json(
                 value["connection_properties"]
             )
         )
@@ -39,20 +39,20 @@ def serialize_json(value: GlueConnectionPatch) -> dict:
         import capo_datazone.types.authentication_configuration_patch
 
         out["authenticationConfiguration"] = (
-            capo_datazone.types.authentication_configuration_patch.serialize_json(
+            capo_datazone.types.authentication_configuration_patch._serialize_json(
                 value["authentication_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GlueConnectionPatch) -> dict[str, Any]:
+def _redact_sensitive(value: GlueConnectionPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_configuration" in value:
         import capo_datazone.types.authentication_configuration_patch
 
         out["authentication_configuration"] = (
-            capo_datazone.types.authentication_configuration_patch.redact_sensitive(
+            capo_datazone.types.authentication_configuration_patch._redact_sensitive(
                 value["authentication_configuration"]
             )
         )

@@ -43,7 +43,7 @@ class EnvironmentVpc(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentVpc:
+def _deserialize_json(data: dict) -> EnvironmentVpc:
     out: EnvironmentVpc = {}  # type: ignore[typeddict-item]
     if data.get("EnvironmentId") is not None:
         out["environment_id"] = data["EnvironmentId"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> EnvironmentVpc:
         import capo_migration_hub_refactor_spaces.types.cidr_blocks
 
         out["cidr_blocks"] = (
-            capo_migration_hub_refactor_spaces.types.cidr_blocks.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.cidr_blocks._deserialize_json(
                 data["CidrBlocks"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> EnvironmentVpc:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["last_updated_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> EnvironmentVpc:
         import capo_migration_hub_refactor_spaces.types.timestamp
 
         out["created_time"] = (
-            capo_migration_hub_refactor_spaces.types.timestamp.deserialize_json(
+            capo_migration_hub_refactor_spaces.types.timestamp._deserialize_json(
                 data["CreatedTime"]
             )
         )

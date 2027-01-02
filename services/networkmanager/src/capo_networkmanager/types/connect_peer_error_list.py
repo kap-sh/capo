@@ -11,12 +11,12 @@ ConnectPeerErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectPeerErrorList:
+def _deserialize_json(data: list) -> ConnectPeerErrorList:
     import capo_networkmanager.types.connect_peer_error
 
     out: ConnectPeerErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.connect_peer_error.deserialize_json(item))
+        out.append(capo_networkmanager.types.connect_peer_error._deserialize_json(item))
     return out

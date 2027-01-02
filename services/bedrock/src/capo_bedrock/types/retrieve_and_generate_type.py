@@ -9,9 +9,9 @@ RetrieveAndGenerateType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveAndGenerateType) -> str:
+def _serialize_json(value: RetrieveAndGenerateType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RetrieveAndGenerateType:
+def _deserialize_json(data: str) -> RetrieveAndGenerateType:
     return cast(RetrieveAndGenerateType, data)

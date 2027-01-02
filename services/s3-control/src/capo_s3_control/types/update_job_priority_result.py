@@ -19,7 +19,7 @@ class UpdateJobPriorityResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> UpdateJobPriorityResult:
+def _deserialize_xml(el: Element) -> UpdateJobPriorityResult:
     out: UpdateJobPriorityResult = {}  # type: ignore[typeddict-item]
     child_job_id = el.find("JobId")
     if child_job_id is not None:

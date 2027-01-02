@@ -23,7 +23,7 @@ class ListSolNetworkOperationsMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSolNetworkOperationsMetadata:
+def _deserialize_json(data: dict) -> ListSolNetworkOperationsMetadata:
     out: ListSolNetworkOperationsMetadata = {}  # type: ignore[typeddict-item]
     if data.get("nsdInfoId") is not None:
         out["nsd_info_id"] = data["nsdInfoId"]

@@ -27,14 +27,16 @@ class ListTemplateActionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTemplateActionsRequest) -> dict:
+def _serialize_json(value: ListTemplateActionsRequest) -> dict:
     out: dict = {}
     out["launchConfigurationTemplateID"] = value["launch_configuration_template_id"]
     if "filters" in value:
         import capo_mgn.types.template_actions_request_filters
 
-        out["filters"] = capo_mgn.types.template_actions_request_filters.serialize_json(
-            value["filters"]
+        out["filters"] = (
+            capo_mgn.types.template_actions_request_filters._serialize_json(
+                value["filters"]
+            )
         )
     if "max_results" in value:
         out["maxResults"] = value["max_results"]

@@ -14,7 +14,7 @@ class CreateLunaClientResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLunaClientResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLunaClientResponse:
     out: CreateLunaClientResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClientArn") is not None:
         out["client_arn"] = data["ClientArn"]

@@ -7,5 +7,5 @@ TrafficStrategy: TypeAlias = Literal["ShiftReadTrafficPercent",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrafficStrategy) -> str:
+def _serialize_json(value: TrafficStrategy) -> str:
     return value

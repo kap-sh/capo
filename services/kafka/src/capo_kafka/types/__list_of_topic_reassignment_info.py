@@ -11,12 +11,12 @@ __listOfTopicReassignmentInfo: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfTopicReassignmentInfo:
+def _deserialize_json(data: list) -> __listOfTopicReassignmentInfo:
     import capo_kafka.types.topic_reassignment_info
 
     out: __listOfTopicReassignmentInfo = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_kafka.types.topic_reassignment_info.deserialize_json(item))
+        out.append(capo_kafka.types.topic_reassignment_info._deserialize_json(item))
     return out

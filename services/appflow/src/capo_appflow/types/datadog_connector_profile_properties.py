@@ -14,13 +14,13 @@ class DatadogConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatadogConnectorProfileProperties) -> dict:
+def _serialize_json(value: DatadogConnectorProfileProperties) -> dict:
     out: dict = {}
     out["instanceUrl"] = value["instance_url"]
     return out
 
 
-def deserialize_json(data: dict) -> DatadogConnectorProfileProperties:
+def _deserialize_json(data: dict) -> DatadogConnectorProfileProperties:
     out: DatadogConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     if data.get("instanceUrl") is not None:
         out["instance_url"] = data["instanceUrl"]

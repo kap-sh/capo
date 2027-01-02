@@ -18,7 +18,7 @@ class CreateChannelBanRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelBanRequest) -> dict:
+def _serialize_json(value: CreateChannelBanRequest) -> dict:
     out: dict = {}
     out["MemberArn"] = value["member_arn"]
     return out

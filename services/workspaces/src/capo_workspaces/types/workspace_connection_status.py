@@ -28,7 +28,7 @@ class WorkspaceConnectionStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
+def _deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
     out: WorkspaceConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
         out["workspace_id"] = data["WorkspaceId"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
         import capo_workspaces.types.connection_state
 
         out["connection_state"] = (
-            capo_workspaces.types.connection_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.connection_state._deserialize_aws_json_1_1(
                 data["ConnectionState"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
         import capo_workspaces.types.timestamp
 
         out["connection_state_check_timestamp"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["ConnectionStateCheckTimestamp"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
         import capo_workspaces.types.timestamp
 
         out["last_known_user_connection_timestamp"] = (
-            capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+            capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
                 data["LastKnownUserConnectionTimestamp"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkspaceConnectionStatus:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspaceConnectionStatus:
+def _deserialize_cbor(data: dict) -> WorkspaceConnectionStatus:
     out: WorkspaceConnectionStatus = {}  # type: ignore[typeddict-item]
     if data.get("WorkspaceId") is not None:
         out["workspace_id"] = data["WorkspaceId"]
@@ -68,7 +68,7 @@ def deserialize_cbor(data: dict) -> WorkspaceConnectionStatus:
         import capo_workspaces.types.connection_state
 
         out["connection_state"] = (
-            capo_workspaces.types.connection_state.deserialize_cbor(
+            capo_workspaces.types.connection_state._deserialize_cbor(
                 data["ConnectionState"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_cbor(data: dict) -> WorkspaceConnectionStatus:
         import capo_workspaces.types.timestamp
 
         out["connection_state_check_timestamp"] = (
-            capo_workspaces.types.timestamp.deserialize_cbor(
+            capo_workspaces.types.timestamp._deserialize_cbor(
                 data["ConnectionStateCheckTimestamp"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> WorkspaceConnectionStatus:
         import capo_workspaces.types.timestamp
 
         out["last_known_user_connection_timestamp"] = (
-            capo_workspaces.types.timestamp.deserialize_cbor(
+            capo_workspaces.types.timestamp._deserialize_cbor(
                 data["LastKnownUserConnectionTimestamp"]
             )
         )

@@ -26,13 +26,13 @@ class ClientAuthenticationSettingInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationSettingInfo:
+def _deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationSettingInfo:
     out: ClientAuthenticationSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_directory_service.types.client_authentication_type
 
         out["type"] = (
-            capo_directory_service.types.client_authentication_type.deserialize_aws_json_1_1(
+            capo_directory_service.types.client_authentication_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationSettingInfo:
         import capo_directory_service.types.client_authentication_status
 
         out["status"] = (
-            capo_directory_service.types.client_authentication_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.client_authentication_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationSettingInfo:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.last_updated_date_time._deserialize_aws_json_1_1(
                 data["LastUpdatedDateTime"]
             )
         )
@@ -56,13 +56,13 @@ def deserialize_aws_json_1_1(data: dict) -> ClientAuthenticationSettingInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClientAuthenticationSettingInfo:
+def _deserialize_cbor(data: dict) -> ClientAuthenticationSettingInfo:
     out: ClientAuthenticationSettingInfo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_directory_service.types.client_authentication_type
 
         out["type"] = (
-            capo_directory_service.types.client_authentication_type.deserialize_cbor(
+            capo_directory_service.types.client_authentication_type._deserialize_cbor(
                 data["Type"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> ClientAuthenticationSettingInfo:
         import capo_directory_service.types.client_authentication_status
 
         out["status"] = (
-            capo_directory_service.types.client_authentication_status.deserialize_cbor(
+            capo_directory_service.types.client_authentication_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_cbor(data: dict) -> ClientAuthenticationSettingInfo:
         import capo_directory_service.types.last_updated_date_time
 
         out["last_updated_date_time"] = (
-            capo_directory_service.types.last_updated_date_time.deserialize_cbor(
+            capo_directory_service.types.last_updated_date_time._deserialize_cbor(
                 data["LastUpdatedDateTime"]
             )
         )

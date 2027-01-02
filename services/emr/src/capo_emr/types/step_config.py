@@ -27,7 +27,7 @@ class StepConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StepConfig) -> dict:
+def _serialize_aws_json_1_1(value: StepConfig) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: StepConfig) -> dict:
         import capo_emr.types.action_on_failure
 
         out["ActionOnFailure"] = (
-            capo_emr.types.action_on_failure.serialize_aws_json_1_1(
+            capo_emr.types.action_on_failure._serialize_aws_json_1_1(
                 value["action_on_failure"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: StepConfig) -> dict:
         import capo_emr.types.hadoop_jar_step_config
 
         out["HadoopJarStep"] = (
-            capo_emr.types.hadoop_jar_step_config.serialize_aws_json_1_1(
+            capo_emr.types.hadoop_jar_step_config._serialize_aws_json_1_1(
                 value["hadoop_jar_step"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: StepConfig) -> dict:
         import capo_emr.types.step_monitoring_configuration
 
         out["StepMonitoringConfiguration"] = (
-            capo_emr.types.step_monitoring_configuration.serialize_aws_json_1_1(
+            capo_emr.types.step_monitoring_configuration._serialize_aws_json_1_1(
                 value["step_monitoring_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StepConfig:
+def _deserialize_aws_json_1_1(data: dict) -> StepConfig:
     out: StepConfig = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepConfig:
         import capo_emr.types.action_on_failure
 
         out["action_on_failure"] = (
-            capo_emr.types.action_on_failure.deserialize_aws_json_1_1(
+            capo_emr.types.action_on_failure._deserialize_aws_json_1_1(
                 data["ActionOnFailure"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepConfig:
         import capo_emr.types.hadoop_jar_step_config
 
         out["hadoop_jar_step"] = (
-            capo_emr.types.hadoop_jar_step_config.deserialize_aws_json_1_1(
+            capo_emr.types.hadoop_jar_step_config._deserialize_aws_json_1_1(
                 data["HadoopJarStep"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> StepConfig:
         import capo_emr.types.step_monitoring_configuration
 
         out["step_monitoring_configuration"] = (
-            capo_emr.types.step_monitoring_configuration.deserialize_aws_json_1_1(
+            capo_emr.types.step_monitoring_configuration._deserialize_aws_json_1_1(
                 data["StepMonitoringConfiguration"]
             )
         )

@@ -48,14 +48,14 @@ class ServiceManagedInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceManagedInput) -> dict:
+def _serialize_json(value: ServiceManagedInput) -> dict:
     out: dict = {}
     out["hostAddress"] = value["host_address"]
     out["vpcId"] = value["vpc_id"]
     import capo_securityagent.types.private_connection_subnet_ids
 
     out["subnetIds"] = (
-        capo_securityagent.types.private_connection_subnet_ids.serialize_json(
+        capo_securityagent.types.private_connection_subnet_ids._serialize_json(
             value["subnet_ids"]
         )
     )
@@ -63,14 +63,14 @@ def serialize_json(value: ServiceManagedInput) -> dict:
         import capo_securityagent.types.private_connection_security_group_ids
 
         out["securityGroupIds"] = (
-            capo_securityagent.types.private_connection_security_group_ids.serialize_json(
+            capo_securityagent.types.private_connection_security_group_ids._serialize_json(
                 value["security_group_ids"]
             )
         )
     if "ip_address_type" in value:
         import capo_securityagent.types.ip_address_type
 
-        out["ipAddressType"] = capo_securityagent.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_securityagent.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "ipv4_addresses_per_eni" in value:
@@ -78,7 +78,7 @@ def serialize_json(value: ServiceManagedInput) -> dict:
     if "port_ranges" in value:
         import capo_securityagent.types.port_ranges
 
-        out["portRanges"] = capo_securityagent.types.port_ranges.serialize_json(
+        out["portRanges"] = capo_securityagent.types.port_ranges._serialize_json(
             value["port_ranges"]
         )
     if "certificate" in value:
@@ -87,14 +87,14 @@ def serialize_json(value: ServiceManagedInput) -> dict:
         import capo_securityagent.types.resource_config_dns_resolution
 
         out["dnsResolution"] = (
-            capo_securityagent.types.resource_config_dns_resolution.serialize_json(
+            capo_securityagent.types.resource_config_dns_resolution._serialize_json(
                 value["dns_resolution"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ServiceManagedInput) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceManagedInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:
         out["certificate"] = "*** Sensitive Data Redacted ***"

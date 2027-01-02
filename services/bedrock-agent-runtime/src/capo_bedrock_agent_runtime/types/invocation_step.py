@@ -28,7 +28,7 @@ class InvocationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvocationStep:
+def _deserialize_json(data: dict) -> InvocationStep:
     out: InvocationStep = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> InvocationStep:
         import capo_bedrock_agent_runtime.types.date_timestamp
 
         out["invocation_step_time"] = (
-            capo_bedrock_agent_runtime.types.date_timestamp.deserialize_json(
+            capo_bedrock_agent_runtime.types.date_timestamp._deserialize_json(
                 data["invocationStepTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> InvocationStep:
         import capo_bedrock_agent_runtime.types.invocation_step_payload
 
         out["payload"] = (
-            capo_bedrock_agent_runtime.types.invocation_step_payload.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_step_payload._deserialize_json(
                 data["payload"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_json(data: dict) -> InvocationStep:
     return out
 
 
-def redact_sensitive(value: InvocationStep) -> dict[str, Any]:
+def _redact_sensitive(value: InvocationStep) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_bedrock_agent_runtime.types.invocation_step_payload
 
         out["payload"] = (
-            capo_bedrock_agent_runtime.types.invocation_step_payload.redact_sensitive(
+            capo_bedrock_agent_runtime.types.invocation_step_payload._redact_sensitive(
                 value["payload"]
             )
         )

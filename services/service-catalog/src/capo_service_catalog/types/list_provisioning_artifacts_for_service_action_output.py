@@ -19,7 +19,7 @@ class ListProvisioningArtifactsForServiceActionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ListProvisioningArtifactsForServiceActionOutput:
     out: ListProvisioningArtifactsForServiceActionOutput = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_service_catalog.types.provisioning_artifact_views
 
         out["provisioning_artifact_views"] = (
-            capo_service_catalog.types.provisioning_artifact_views.deserialize_aws_json_1_1(
+            capo_service_catalog.types.provisioning_artifact_views._deserialize_aws_json_1_1(
                 data["ProvisioningArtifactViews"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListProvisioningArtifactsForServiceActionOutput:
+def _deserialize_cbor(data: dict) -> ListProvisioningArtifactsForServiceActionOutput:
     out: ListProvisioningArtifactsForServiceActionOutput = {}  # type: ignore[typeddict-item]
     if data.get("ProvisioningArtifactViews") is not None:
         import capo_service_catalog.types.provisioning_artifact_views
 
         out["provisioning_artifact_views"] = (
-            capo_service_catalog.types.provisioning_artifact_views.deserialize_cbor(
+            capo_service_catalog.types.provisioning_artifact_views._deserialize_cbor(
                 data["ProvisioningArtifactViews"]
             )
         )

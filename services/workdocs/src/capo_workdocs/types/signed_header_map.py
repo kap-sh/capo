@@ -13,7 +13,7 @@ SignedHeaderMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SignedHeaderMap:
+def _deserialize_json(data: dict) -> SignedHeaderMap:
     out: SignedHeaderMap = {}
     for key, value in data.items():
         if value is None:

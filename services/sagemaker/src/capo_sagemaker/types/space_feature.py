@@ -10,9 +10,9 @@ SpaceFeature: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpaceFeature) -> str:
+def _serialize_aws_json_1_1(value: SpaceFeature) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SpaceFeature:
+def _deserialize_aws_json_1_1(data: str) -> SpaceFeature:
     return cast(SpaceFeature, data)

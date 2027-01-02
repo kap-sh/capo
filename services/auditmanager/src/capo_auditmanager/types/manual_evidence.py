@@ -24,7 +24,7 @@ class ManualEvidence(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManualEvidence) -> dict:
+def _serialize_json(value: ManualEvidence) -> dict:
     out: dict = {}
     if "s3_resource_path" in value:
         out["s3ResourcePath"] = value["s3_resource_path"]
@@ -35,7 +35,7 @@ def serialize_json(value: ManualEvidence) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ManualEvidence:
+def _deserialize_json(data: dict) -> ManualEvidence:
     out: ManualEvidence = {}  # type: ignore[typeddict-item]
     if data.get("s3ResourcePath") is not None:
         out["s3_resource_path"] = data["s3ResourcePath"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ManualEvidence:
     return out
 
 
-def redact_sensitive(value: ManualEvidence) -> dict[str, Any]:
+def _redact_sensitive(value: ManualEvidence) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_response" in value:
         out["text_response"] = "*** Sensitive Data Redacted ***"

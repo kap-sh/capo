@@ -24,7 +24,7 @@ class PutRegistryCatalogDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRegistryCatalogDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRegistryCatalogDataRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: PutRegistryCatalogDataRequest) -> dict:
         import capo_ecr_public.types.logo_image_blob
 
         out["logoImageBlob"] = (
-            capo_ecr_public.types.logo_image_blob.serialize_aws_json_1_1(
+            capo_ecr_public.types.logo_image_blob._serialize_aws_json_1_1(
                 value["logo_image_blob"]
             )
         )

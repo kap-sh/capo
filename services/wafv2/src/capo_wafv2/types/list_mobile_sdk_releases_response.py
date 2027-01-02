@@ -19,13 +19,13 @@ class ListMobileSdkReleasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMobileSdkReleasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMobileSdkReleasesResponse:
     out: ListMobileSdkReleasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReleaseSummaries") is not None:
         import capo_wafv2.types.release_summaries
 
         out["release_summaries"] = (
-            capo_wafv2.types.release_summaries.deserialize_aws_json_1_1(
+            capo_wafv2.types.release_summaries._deserialize_aws_json_1_1(
                 data["ReleaseSummaries"]
             )
         )

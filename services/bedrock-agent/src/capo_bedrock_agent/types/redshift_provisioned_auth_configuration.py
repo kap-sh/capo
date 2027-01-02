@@ -21,12 +21,12 @@ class RedshiftProvisionedAuthConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftProvisionedAuthConfiguration) -> dict:
+def _serialize_json(value: RedshiftProvisionedAuthConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.redshift_provisioned_auth_type
 
     out["type"] = (
-        capo_bedrock_agent.types.redshift_provisioned_auth_type.serialize_json(
+        capo_bedrock_agent.types.redshift_provisioned_auth_type._serialize_json(
             value["type"]
         )
     )
@@ -37,13 +37,13 @@ def serialize_json(value: RedshiftProvisionedAuthConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftProvisionedAuthConfiguration:
+def _deserialize_json(data: dict) -> RedshiftProvisionedAuthConfiguration:
     out: RedshiftProvisionedAuthConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.redshift_provisioned_auth_type
 
         out["type"] = (
-            capo_bedrock_agent.types.redshift_provisioned_auth_type.deserialize_json(
+            capo_bedrock_agent.types.redshift_provisioned_auth_type._deserialize_json(
                 data["type"]
             )
         )

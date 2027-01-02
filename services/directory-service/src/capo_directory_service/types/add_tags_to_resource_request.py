@@ -17,22 +17,22 @@ class AddTagsToResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddTagsToResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddTagsToResourceRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_directory_service.types.tags
 
-    out["Tags"] = capo_directory_service.types.tags.serialize_aws_json_1_1(
+    out["Tags"] = capo_directory_service.types.tags._serialize_aws_json_1_1(
         value["tags"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddTagsToResourceRequest) -> dict:
+def _serialize_cbor(value: AddTagsToResourceRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     import capo_directory_service.types.tags
 
-    out["Tags"] = capo_directory_service.types.tags.serialize_cbor(value["tags"])
+    out["Tags"] = capo_directory_service.types.tags._serialize_cbor(value["tags"])
     return out

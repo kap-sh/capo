@@ -11,7 +11,7 @@ SecurityRequirementPackSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecurityRequirementPackSummaryList:
+def _deserialize_json(data: list) -> SecurityRequirementPackSummaryList:
     import capo_securityagent.types.security_requirement_pack_summary
 
     out: SecurityRequirementPackSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SecurityRequirementPackSummaryList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.security_requirement_pack_summary.deserialize_json(
+            capo_securityagent.types.security_requirement_pack_summary._deserialize_json(
                 item
             )
         )

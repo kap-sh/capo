@@ -27,12 +27,12 @@ class LinuxParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinuxParameters) -> dict:
+def _serialize_json(value: LinuxParameters) -> dict:
     out: dict = {}
     if "devices" in value:
         import capo_batch.types.devices_list
 
-        out["devices"] = capo_batch.types.devices_list.serialize_json(value["devices"])
+        out["devices"] = capo_batch.types.devices_list._serialize_json(value["devices"])
     if "init_process_enabled" in value:
         out["initProcessEnabled"] = value["init_process_enabled"]
     if "shared_memory_size" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: LinuxParameters) -> dict:
     if "tmpfs" in value:
         import capo_batch.types.tmpfs_list
 
-        out["tmpfs"] = capo_batch.types.tmpfs_list.serialize_json(value["tmpfs"])
+        out["tmpfs"] = capo_batch.types.tmpfs_list._serialize_json(value["tmpfs"])
     if "max_swap" in value:
         out["maxSwap"] = value["max_swap"]
     if "swappiness" in value:
@@ -48,12 +48,14 @@ def serialize_json(value: LinuxParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LinuxParameters:
+def _deserialize_json(data: dict) -> LinuxParameters:
     out: LinuxParameters = {}  # type: ignore[typeddict-item]
     if data.get("devices") is not None:
         import capo_batch.types.devices_list
 
-        out["devices"] = capo_batch.types.devices_list.deserialize_json(data["devices"])
+        out["devices"] = capo_batch.types.devices_list._deserialize_json(
+            data["devices"]
+        )
     if data.get("initProcessEnabled") is not None:
         out["init_process_enabled"] = data["initProcessEnabled"]
     if data.get("sharedMemorySize") is not None:
@@ -61,7 +63,7 @@ def deserialize_json(data: dict) -> LinuxParameters:
     if data.get("tmpfs") is not None:
         import capo_batch.types.tmpfs_list
 
-        out["tmpfs"] = capo_batch.types.tmpfs_list.deserialize_json(data["tmpfs"])
+        out["tmpfs"] = capo_batch.types.tmpfs_list._deserialize_json(data["tmpfs"])
     if data.get("maxSwap") is not None:
         out["max_swap"] = data["maxSwap"]
     if data.get("swappiness") is not None:

@@ -23,11 +23,11 @@ class SearchTopicsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchTopicsRequest) -> dict:
+def _serialize_json(value: SearchTopicsRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.topic_search_filter_list
 
-    out["Filters"] = capo_quicksight.types.topic_search_filter_list.serialize_json(
+    out["Filters"] = capo_quicksight.types.topic_search_filter_list._serialize_json(
         value["filters"]
     )
     if "next_token" in value:
@@ -37,13 +37,13 @@ def serialize_json(value: SearchTopicsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchTopicsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchTopicsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_quicksight.types.topic_search_filter_list
 
         out["filters"] = (
-            capo_quicksight.types.topic_search_filter_list.redact_sensitive(
+            capo_quicksight.types.topic_search_filter_list._redact_sensitive(
                 value["filters"]
             )
         )

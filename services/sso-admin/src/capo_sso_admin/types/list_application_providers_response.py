@@ -19,13 +19,13 @@ class ListApplicationProvidersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListApplicationProvidersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListApplicationProvidersResponse:
     out: ListApplicationProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationProviders") is not None:
         import capo_sso_admin.types.application_provider_list
 
         out["application_providers"] = (
-            capo_sso_admin.types.application_provider_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.application_provider_list._deserialize_aws_json_1_1(
                 data["ApplicationProviders"]
             )
         )

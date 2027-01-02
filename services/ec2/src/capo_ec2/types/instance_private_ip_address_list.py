@@ -13,18 +13,18 @@ InstancePrivateIpAddressList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstancePrivateIpAddressList:
+def _deserialize_ec2_query(el: Element) -> InstancePrivateIpAddressList:
     import capo_ec2.types.instance_private_ip_address
 
     out: InstancePrivateIpAddressList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.instance_private_ip_address.deserialize_ec2_query(child)
+            capo_ec2.types.instance_private_ip_address._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> InstancePrivateIpAddressList:
     import capo_ec2.types.instance_private_ip_address
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: InstancePrivateIpAddressList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.instance_private_ip_address.deserialize_ec2_query(child)
+            capo_ec2.types.instance_private_ip_address._deserialize_ec2_query(child)
         )
     return out

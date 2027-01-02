@@ -21,13 +21,13 @@ class OtaTaskExecutionRolloutConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OtaTaskExecutionRolloutConfig) -> dict:
+def _serialize_json(value: OtaTaskExecutionRolloutConfig) -> dict:
     out: dict = {}
     if "exponential_rollout_rate" in value:
         import capo_iot_managed_integrations.types.exponential_rollout_rate
 
         out["ExponentialRolloutRate"] = (
-            capo_iot_managed_integrations.types.exponential_rollout_rate.serialize_json(
+            capo_iot_managed_integrations.types.exponential_rollout_rate._serialize_json(
                 value["exponential_rollout_rate"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: OtaTaskExecutionRolloutConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OtaTaskExecutionRolloutConfig:
+def _deserialize_json(data: dict) -> OtaTaskExecutionRolloutConfig:
     out: OtaTaskExecutionRolloutConfig = {}  # type: ignore[typeddict-item]
     if data.get("ExponentialRolloutRate") is not None:
         import capo_iot_managed_integrations.types.exponential_rollout_rate
 
         out["exponential_rollout_rate"] = (
-            capo_iot_managed_integrations.types.exponential_rollout_rate.deserialize_json(
+            capo_iot_managed_integrations.types.exponential_rollout_rate._deserialize_json(
                 data["ExponentialRolloutRate"]
             )
         )

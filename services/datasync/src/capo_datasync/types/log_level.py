@@ -10,18 +10,18 @@ LogLevel: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LogLevel) -> str:
+def _serialize_aws_json_1_1(value: LogLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> LogLevel:
+def _deserialize_aws_json_1_1(data: str) -> LogLevel:
     return cast(LogLevel, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LogLevel) -> str:
+def _serialize_cbor(value: LogLevel) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> LogLevel:
+def _deserialize_cbor(data: str) -> LogLevel:
     return cast(LogLevel, data)

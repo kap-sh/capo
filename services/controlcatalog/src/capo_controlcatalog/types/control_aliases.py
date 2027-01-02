@@ -9,5 +9,5 @@ ControlAliases: TypeAlias = list["capo_controlcatalog.types.control_alias.Contro
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlAliases:
+def _deserialize_json(data: list) -> ControlAliases:
     return [item for item in data if item is not None]

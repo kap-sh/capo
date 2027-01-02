@@ -11,7 +11,7 @@ DomainPriceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DomainPriceList:
+def _deserialize_aws_json_1_1(data: list) -> DomainPriceList:
     import capo_route_53_domains.types.domain_price
 
     out: DomainPriceList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> DomainPriceList:
         if item is None:
             continue
         out.append(
-            capo_route_53_domains.types.domain_price.deserialize_aws_json_1_1(item)
+            capo_route_53_domains.types.domain_price._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> DomainPriceList:
+def _deserialize_cbor(data: list) -> DomainPriceList:
     import capo_route_53_domains.types.domain_price
 
     out: DomainPriceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_route_53_domains.types.domain_price.deserialize_cbor(item))
+        out.append(capo_route_53_domains.types.domain_price._deserialize_cbor(item))
     return out

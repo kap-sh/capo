@@ -21,7 +21,7 @@ class WhatsAppSignupCallbackResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WhatsAppSignupCallbackResult:
+def _deserialize_json(data: dict) -> WhatsAppSignupCallbackResult:
     out: WhatsAppSignupCallbackResult = {}  # type: ignore[typeddict-item]
     if data.get("associateInProgressToken") is not None:
         out["associate_in_progress_token"] = data["associateInProgressToken"]
@@ -29,14 +29,14 @@ def deserialize_json(data: dict) -> WhatsAppSignupCallbackResult:
         import capo_socialmessaging.types.linked_account_with_incomplete_setup
 
         out["linked_accounts_with_incomplete_setup"] = (
-            capo_socialmessaging.types.linked_account_with_incomplete_setup.deserialize_json(
+            capo_socialmessaging.types.linked_account_with_incomplete_setup._deserialize_json(
                 data["linkedAccountsWithIncompleteSetup"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WhatsAppSignupCallbackResult) -> dict[str, Any]:
+def _redact_sensitive(value: WhatsAppSignupCallbackResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "associate_in_progress_token" in value:
         out["associate_in_progress_token"] = "*** Sensitive Data Redacted ***"

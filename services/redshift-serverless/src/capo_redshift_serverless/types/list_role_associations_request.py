@@ -17,7 +17,7 @@ class ListRoleAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRoleAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRoleAssociationsRequest) -> dict:
     out: dict = {}
     out["targetArn"] = value["target_arn"]
     if "role_type" in value:

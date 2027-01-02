@@ -11,7 +11,7 @@ AccessPoints: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessPoints:
+def _deserialize_json(data: list) -> AccessPoints:
     import capo_s3files.types.list_access_points_description
 
     out: AccessPoints = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> AccessPoints:
         if item is None:
             continue
         out.append(
-            capo_s3files.types.list_access_points_description.deserialize_json(item)
+            capo_s3files.types.list_access_points_description._deserialize_json(item)
         )
     return out

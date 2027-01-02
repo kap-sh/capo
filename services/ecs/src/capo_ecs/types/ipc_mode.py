@@ -10,9 +10,9 @@ IpcMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IpcMode) -> str:
+def _serialize_aws_json_1_1(value: IpcMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> IpcMode:
+def _deserialize_aws_json_1_1(data: str) -> IpcMode:
     return cast(IpcMode, data)

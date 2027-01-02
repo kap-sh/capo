@@ -24,14 +24,14 @@ class UpdatePipeSourceManagedStreamingKafkaParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipeSourceManagedStreamingKafkaParameters) -> dict:
+def _serialize_json(value: UpdatePipeSourceManagedStreamingKafkaParameters) -> dict:
     out: dict = {}
     if "batch_size" in value:
         out["BatchSize"] = value["batch_size"]
     if "credentials" in value:
         import capo_pipes.types.msk_access_credentials
 
-        out["Credentials"] = capo_pipes.types.msk_access_credentials.serialize_json(
+        out["Credentials"] = capo_pipes.types.msk_access_credentials._serialize_json(
             value["credentials"]
         )
     if "maximum_batching_window_in_seconds" in value:

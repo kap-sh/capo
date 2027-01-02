@@ -20,14 +20,14 @@ class ComputeConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ComputeConfigResponse:
+def _deserialize_json(data: dict) -> ComputeConfigResponse:
     out: ComputeConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
     if data.get("nodePools") is not None:
         import capo_eks.types.string_list
 
-        out["node_pools"] = capo_eks.types.string_list.deserialize_json(
+        out["node_pools"] = capo_eks.types.string_list._deserialize_json(
             data["nodePools"]
         )
     if data.get("nodeRoleArn") is not None:

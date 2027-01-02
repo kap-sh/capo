@@ -9,12 +9,12 @@ Outposts: TypeAlias = list["capo_s3outposts.types.outpost.Outpost"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Outposts:
+def _deserialize_json(data: list) -> Outposts:
     import capo_s3outposts.types.outpost
 
     out: Outposts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_s3outposts.types.outpost.deserialize_json(item))
+        out.append(capo_s3outposts.types.outpost._deserialize_json(item))
     return out

@@ -22,13 +22,13 @@ class SellerEngagement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SellerEngagement:
+def _deserialize_json(data: dict) -> SellerEngagement:
     out: SellerEngagement = {}  # type: ignore[typeddict-item]
     if data.get("engagementType") is not None:
         import capo_marketplace_discovery.types.seller_engagement_type
 
         out["engagement_type"] = (
-            capo_marketplace_discovery.types.seller_engagement_type.deserialize_json(
+            capo_marketplace_discovery.types.seller_engagement_type._deserialize_json(
                 data["engagementType"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> SellerEngagement:
         import capo_marketplace_discovery.types.seller_engagement_content_type
 
         out["content_type"] = (
-            capo_marketplace_discovery.types.seller_engagement_content_type.deserialize_json(
+            capo_marketplace_discovery.types.seller_engagement_content_type._deserialize_json(
                 data["contentType"]
             )
         )

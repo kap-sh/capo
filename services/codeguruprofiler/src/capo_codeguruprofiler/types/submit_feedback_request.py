@@ -26,7 +26,7 @@ class SubmitFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmitFeedbackRequest) -> dict:
+def _serialize_json(value: SubmitFeedbackRequest) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "comment" in value:

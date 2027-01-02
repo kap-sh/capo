@@ -16,25 +16,25 @@ class PublicRouterNetworkInterfaceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicRouterNetworkInterfaceConfiguration) -> dict:
+def _serialize_json(value: PublicRouterNetworkInterfaceConfiguration) -> dict:
     out: dict = {}
     import capo_mediaconnect.types.network_interface_rule_list
 
     out["allowRules"] = (
-        capo_mediaconnect.types.network_interface_rule_list.serialize_json(
+        capo_mediaconnect.types.network_interface_rule_list._serialize_json(
             value["allow_rules"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PublicRouterNetworkInterfaceConfiguration:
+def _deserialize_json(data: dict) -> PublicRouterNetworkInterfaceConfiguration:
     out: PublicRouterNetworkInterfaceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("allowRules") is not None:
         import capo_mediaconnect.types.network_interface_rule_list
 
         out["allow_rules"] = (
-            capo_mediaconnect.types.network_interface_rule_list.deserialize_json(
+            capo_mediaconnect.types.network_interface_rule_list._deserialize_json(
                 data["allowRules"]
             )
         )

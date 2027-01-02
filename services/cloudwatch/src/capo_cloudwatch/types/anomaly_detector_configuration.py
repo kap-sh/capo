@@ -33,13 +33,13 @@ class AnomalyDetectorConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AnomalyDetectorConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: AnomalyDetectorConfiguration) -> dict:
     out: dict = {}
     if "excluded_time_ranges" in value:
         import capo_cloudwatch.types.anomaly_detector_excluded_time_ranges
 
         out["ExcludedTimeRanges"] = (
-            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges.serialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges._serialize_aws_json_1_0(
                 value["excluded_time_ranges"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: AnomalyDetectorConfiguration) -> dict:
         import capo_cloudwatch.types.anomaly_detector_adaptation_speed
 
         out["AdaptationSpeed"] = (
-            capo_cloudwatch.types.anomaly_detector_adaptation_speed.serialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_adaptation_speed._serialize_aws_json_1_0(
                 value["adaptation_speed"]
             )
         )
@@ -57,20 +57,20 @@ def serialize_aws_json_1_0(value: AnomalyDetectorConfiguration) -> dict:
         import capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength
 
         out["OutlierFilteringStrength"] = (
-            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength.serialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength._serialize_aws_json_1_0(
                 value["outlier_filtering_strength"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AnomalyDetectorConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> AnomalyDetectorConfiguration:
     out: AnomalyDetectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ExcludedTimeRanges") is not None:
         import capo_cloudwatch.types.anomaly_detector_excluded_time_ranges
 
         out["excluded_time_ranges"] = (
-            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges._deserialize_aws_json_1_0(
                 data["ExcludedTimeRanges"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetectorConfiguration:
         import capo_cloudwatch.types.anomaly_detector_adaptation_speed
 
         out["adaptation_speed"] = (
-            capo_cloudwatch.types.anomaly_detector_adaptation_speed.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_adaptation_speed._deserialize_aws_json_1_0(
                 data["AdaptationSpeed"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetectorConfiguration:
         import capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength
 
         out["outlier_filtering_strength"] = (
-            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength._deserialize_aws_json_1_0(
                 data["OutlierFilteringStrength"]
             )
         )
@@ -96,14 +96,14 @@ def deserialize_aws_json_1_0(data: dict) -> AnomalyDetectorConfiguration:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AnomalyDetectorConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "excluded_time_ranges" in value:
         import capo_cloudwatch.types.anomaly_detector_excluded_time_ranges
 
-        capo_cloudwatch.types.anomaly_detector_excluded_time_ranges.serialize_query(
+        capo_cloudwatch.types.anomaly_detector_excluded_time_ranges._serialize_query(
             value["excluded_time_ranges"], pairs, f"{key_prefix}ExcludedTimeRanges"
         )
     if "metric_timezone" in value:
@@ -111,27 +111,27 @@ def serialize_query(
     if "adaptation_speed" in value:
         import capo_cloudwatch.types.anomaly_detector_adaptation_speed
 
-        capo_cloudwatch.types.anomaly_detector_adaptation_speed.serialize_query(
+        capo_cloudwatch.types.anomaly_detector_adaptation_speed._serialize_query(
             value["adaptation_speed"], pairs, f"{key_prefix}AdaptationSpeed"
         )
     if "outlier_filtering_strength" in value:
         import capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength
 
-        capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength.serialize_query(
+        capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength._serialize_query(
             value["outlier_filtering_strength"],
             pairs,
             f"{key_prefix}OutlierFilteringStrength",
         )
 
 
-def deserialize_query(el: Element) -> AnomalyDetectorConfiguration:
+def _deserialize_query(el: Element) -> AnomalyDetectorConfiguration:
     out: AnomalyDetectorConfiguration = {}  # type: ignore[typeddict-item]
     child_excluded_time_ranges = el.find("ExcludedTimeRanges")
     if child_excluded_time_ranges is not None:
         import capo_cloudwatch.types.anomaly_detector_excluded_time_ranges
 
         out["excluded_time_ranges"] = (
-            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges.deserialize_query(
+            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges._deserialize_query(
                 child_excluded_time_ranges
             )
         )
@@ -143,7 +143,7 @@ def deserialize_query(el: Element) -> AnomalyDetectorConfiguration:
         import capo_cloudwatch.types.anomaly_detector_adaptation_speed
 
         out["adaptation_speed"] = (
-            capo_cloudwatch.types.anomaly_detector_adaptation_speed.deserialize_query(
+            capo_cloudwatch.types.anomaly_detector_adaptation_speed._deserialize_query(
                 child_adaptation_speed
             )
         )
@@ -152,7 +152,7 @@ def deserialize_query(el: Element) -> AnomalyDetectorConfiguration:
         import capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength
 
         out["outlier_filtering_strength"] = (
-            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength.deserialize_query(
+            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength._deserialize_query(
                 child_outlier_filtering_strength
             )
         )
@@ -160,13 +160,13 @@ def deserialize_query(el: Element) -> AnomalyDetectorConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AnomalyDetectorConfiguration) -> dict:
+def _serialize_cbor(value: AnomalyDetectorConfiguration) -> dict:
     out: dict = {}
     if "excluded_time_ranges" in value:
         import capo_cloudwatch.types.anomaly_detector_excluded_time_ranges
 
         out["ExcludedTimeRanges"] = (
-            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges.serialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges._serialize_cbor(
                 value["excluded_time_ranges"]
             )
         )
@@ -176,7 +176,7 @@ def serialize_cbor(value: AnomalyDetectorConfiguration) -> dict:
         import capo_cloudwatch.types.anomaly_detector_adaptation_speed
 
         out["AdaptationSpeed"] = (
-            capo_cloudwatch.types.anomaly_detector_adaptation_speed.serialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_adaptation_speed._serialize_cbor(
                 value["adaptation_speed"]
             )
         )
@@ -184,20 +184,20 @@ def serialize_cbor(value: AnomalyDetectorConfiguration) -> dict:
         import capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength
 
         out["OutlierFilteringStrength"] = (
-            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength.serialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength._serialize_cbor(
                 value["outlier_filtering_strength"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AnomalyDetectorConfiguration:
+def _deserialize_cbor(data: dict) -> AnomalyDetectorConfiguration:
     out: AnomalyDetectorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ExcludedTimeRanges") is not None:
         import capo_cloudwatch.types.anomaly_detector_excluded_time_ranges
 
         out["excluded_time_ranges"] = (
-            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges.deserialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_excluded_time_ranges._deserialize_cbor(
                 data["ExcludedTimeRanges"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetectorConfiguration:
         import capo_cloudwatch.types.anomaly_detector_adaptation_speed
 
         out["adaptation_speed"] = (
-            capo_cloudwatch.types.anomaly_detector_adaptation_speed.deserialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_adaptation_speed._deserialize_cbor(
                 data["AdaptationSpeed"]
             )
         )
@@ -215,7 +215,7 @@ def deserialize_cbor(data: dict) -> AnomalyDetectorConfiguration:
         import capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength
 
         out["outlier_filtering_strength"] = (
-            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength.deserialize_cbor(
+            capo_cloudwatch.types.anomaly_detector_outlier_filtering_strength._deserialize_cbor(
                 data["OutlierFilteringStrength"]
             )
         )

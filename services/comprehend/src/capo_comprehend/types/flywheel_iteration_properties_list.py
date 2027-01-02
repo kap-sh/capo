@@ -11,7 +11,7 @@ FlywheelIterationPropertiesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FlywheelIterationPropertiesList:
+def _deserialize_aws_json_1_1(data: list) -> FlywheelIterationPropertiesList:
     import capo_comprehend.types.flywheel_iteration_properties
 
     out: FlywheelIterationPropertiesList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FlywheelIterationPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.flywheel_iteration_properties.deserialize_aws_json_1_1(
+            capo_comprehend.types.flywheel_iteration_properties._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> FlywheelIterationPropertiesList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> FlywheelIterationPropertiesList:
+def _deserialize_cbor(data: list) -> FlywheelIterationPropertiesList:
     import capo_comprehend.types.flywheel_iteration_properties
 
     out: FlywheelIterationPropertiesList = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> FlywheelIterationPropertiesList:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.flywheel_iteration_properties.deserialize_cbor(item)
+            capo_comprehend.types.flywheel_iteration_properties._deserialize_cbor(item)
         )
     return out

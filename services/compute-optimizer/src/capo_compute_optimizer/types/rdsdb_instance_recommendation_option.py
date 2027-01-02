@@ -36,7 +36,7 @@ class RDSDBInstanceRecommendationOption(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RDSDBInstanceRecommendationOption:
+def _deserialize_aws_json_1_0(data: dict) -> RDSDBInstanceRecommendationOption:
     out: RDSDBInstanceRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("dbInstanceClass") is not None:
         out["db_instance_class"] = data["dbInstanceClass"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBInstanceRecommendationOption:
         import capo_compute_optimizer.types.rdsdb_projected_utilization_metrics
 
         out["projected_utilization_metrics"] = (
-            capo_compute_optimizer.types.rdsdb_projected_utilization_metrics.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rdsdb_projected_utilization_metrics._deserialize_aws_json_1_0(
                 data["projectedUtilizationMetrics"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBInstanceRecommendationOption:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_aws_json_1_0(
                 data["savingsOpportunity"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBInstanceRecommendationOption:
         import capo_compute_optimizer.types.rds_instance_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.rds_instance_savings_opportunity_after_discounts.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.rds_instance_savings_opportunity_after_discounts._deserialize_aws_json_1_0(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> RDSDBInstanceRecommendationOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RDSDBInstanceRecommendationOption:
+def _deserialize_cbor(data: dict) -> RDSDBInstanceRecommendationOption:
     out: RDSDBInstanceRecommendationOption = {}  # type: ignore[typeddict-item]
     if data.get("dbInstanceClass") is not None:
         out["db_instance_class"] = data["dbInstanceClass"]
@@ -84,7 +84,7 @@ def deserialize_cbor(data: dict) -> RDSDBInstanceRecommendationOption:
         import capo_compute_optimizer.types.rdsdb_projected_utilization_metrics
 
         out["projected_utilization_metrics"] = (
-            capo_compute_optimizer.types.rdsdb_projected_utilization_metrics.deserialize_cbor(
+            capo_compute_optimizer.types.rdsdb_projected_utilization_metrics._deserialize_cbor(
                 data["projectedUtilizationMetrics"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> RDSDBInstanceRecommendationOption:
         import capo_compute_optimizer.types.savings_opportunity
 
         out["savings_opportunity"] = (
-            capo_compute_optimizer.types.savings_opportunity.deserialize_cbor(
+            capo_compute_optimizer.types.savings_opportunity._deserialize_cbor(
                 data["savingsOpportunity"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> RDSDBInstanceRecommendationOption:
         import capo_compute_optimizer.types.rds_instance_savings_opportunity_after_discounts
 
         out["savings_opportunity_after_discounts"] = (
-            capo_compute_optimizer.types.rds_instance_savings_opportunity_after_discounts.deserialize_cbor(
+            capo_compute_optimizer.types.rds_instance_savings_opportunity_after_discounts._deserialize_cbor(
                 data["savingsOpportunityAfterDiscounts"]
             )
         )

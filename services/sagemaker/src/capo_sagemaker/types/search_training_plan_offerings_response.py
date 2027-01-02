@@ -21,13 +21,13 @@ class SearchTrainingPlanOfferingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchTrainingPlanOfferingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchTrainingPlanOfferingsResponse:
     out: SearchTrainingPlanOfferingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanOfferings") is not None:
         import capo_sagemaker.types.training_plan_offerings
 
         out["training_plan_offerings"] = (
-            capo_sagemaker.types.training_plan_offerings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_offerings._deserialize_aws_json_1_1(
                 data["TrainingPlanOfferings"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchTrainingPlanOfferingsResponse:
         import capo_sagemaker.types.training_plan_extension_offerings
 
         out["training_plan_extension_offerings"] = (
-            capo_sagemaker.types.training_plan_extension_offerings.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_extension_offerings._deserialize_aws_json_1_1(
                 data["TrainingPlanExtensionOfferings"]
             )
         )

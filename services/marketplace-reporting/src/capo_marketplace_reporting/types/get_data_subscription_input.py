@@ -14,7 +14,7 @@ class GetDataSubscriptionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataSubscriptionInput) -> dict:
+def _serialize_json(value: GetDataSubscriptionInput) -> dict:
     out: dict = {}
     out["dataSubscriptionIdentifier"] = value["data_subscription_identifier"]
     return out

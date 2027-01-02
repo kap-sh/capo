@@ -36,7 +36,7 @@ class BackupDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BackupDetails:
+def _deserialize_aws_json_1_0(data: dict) -> BackupDetails:
     out: BackupDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupArn") is not None:
         out["backup_arn"] = data["BackupArn"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> BackupDetails:
         import capo_dynamodb.types.backup_status
 
         out["backup_status"] = (
-            capo_dynamodb.types.backup_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.backup_status._deserialize_aws_json_1_0(
                 data["BackupStatus"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> BackupDetails:
     if data.get("BackupType") is not None:
         import capo_dynamodb.types.backup_type
 
-        out["backup_type"] = capo_dynamodb.types.backup_type.deserialize_aws_json_1_0(
+        out["backup_type"] = capo_dynamodb.types.backup_type._deserialize_aws_json_1_0(
             data["BackupType"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> BackupDetails:
         import capo_dynamodb.types.backup_creation_date_time
 
         out["backup_creation_date_time"] = (
-            capo_dynamodb.types.backup_creation_date_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.backup_creation_date_time._deserialize_aws_json_1_0(
                 data["BackupCreationDateTime"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> BackupDetails:
         import capo_dynamodb.types.date
 
         out["backup_expiry_date_time"] = (
-            capo_dynamodb.types.date.deserialize_aws_json_1_0(
+            capo_dynamodb.types.date._deserialize_aws_json_1_0(
                 data["BackupExpiryDateTime"]
             )
         )

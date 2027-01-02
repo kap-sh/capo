@@ -21,7 +21,7 @@ class BatchUpdateBillScenarioUsageModificationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> BatchUpdateBillScenarioUsageModificationResponse:
     out: BatchUpdateBillScenarioUsageModificationResponse = {}  # type: ignore[typeddict-item]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.bill_scenario_usage_modification_items
 
         out["items"] = (
-            capo_bcm_pricing_calculator.types.bill_scenario_usage_modification_items.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_scenario_usage_modification_items._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.batch_update_bill_scenario_usage_modification_errors
 
         out["errors"] = (
-            capo_bcm_pricing_calculator.types.batch_update_bill_scenario_usage_modification_errors.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.batch_update_bill_scenario_usage_modification_errors._deserialize_aws_json_1_0(
                 data["errors"]
             )
         )

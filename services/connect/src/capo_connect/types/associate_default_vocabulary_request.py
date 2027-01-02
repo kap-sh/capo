@@ -20,7 +20,7 @@ class AssociateDefaultVocabularyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateDefaultVocabularyRequest) -> dict:
+def _serialize_json(value: AssociateDefaultVocabularyRequest) -> dict:
     out: dict = {}
     if "vocabulary_id" in value:
         out["VocabularyId"] = value["vocabulary_id"]

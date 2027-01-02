@@ -6,5 +6,5 @@ AWSServicePrincipal: TypeAlias = Literal["application.opensearchservice.amazonaw
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSServicePrincipal) -> str:
+def _serialize_json(value: AWSServicePrincipal) -> str:
     return value

@@ -20,7 +20,7 @@ class ListDeploymentTargetsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDeploymentTargetsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListDeploymentTargetsInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     if "next_token" in value:
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ListDeploymentTargetsInput) -> dict:
         import capo_codedeploy.types.target_filters
 
         out["targetFilters"] = (
-            capo_codedeploy.types.target_filters.serialize_aws_json_1_1(
+            capo_codedeploy.types.target_filters._serialize_aws_json_1_1(
                 value["target_filters"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ListDeploymentTargetsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDeploymentTargetsInput) -> dict:
+def _serialize_cbor(value: ListDeploymentTargetsInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     if "next_token" in value:
@@ -45,7 +45,7 @@ def serialize_cbor(value: ListDeploymentTargetsInput) -> dict:
     if "target_filters" in value:
         import capo_codedeploy.types.target_filters
 
-        out["targetFilters"] = capo_codedeploy.types.target_filters.serialize_cbor(
+        out["targetFilters"] = capo_codedeploy.types.target_filters._serialize_cbor(
             value["target_filters"]
         )
     return out

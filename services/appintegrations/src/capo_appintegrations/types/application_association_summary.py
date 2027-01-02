@@ -19,7 +19,7 @@ class ApplicationAssociationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ApplicationAssociationSummary:
+def _deserialize_json(data: dict) -> ApplicationAssociationSummary:
     out: ApplicationAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationAssociationArn") is not None:
         out["application_association_arn"] = data["ApplicationAssociationArn"]

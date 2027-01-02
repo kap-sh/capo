@@ -14,23 +14,23 @@ class GetBackupPlanFromJSONOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackupPlanFromJSONOutput:
+def _deserialize_json(data: dict) -> GetBackupPlanFromJSONOutput:
     out: GetBackupPlanFromJSONOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlan") is not None:
         import capo_backup.types.backup_plan
 
-        out["backup_plan"] = capo_backup.types.backup_plan.deserialize_json(
+        out["backup_plan"] = capo_backup.types.backup_plan._deserialize_json(
             data["BackupPlan"]
         )
     return out
 
 
-def redact_sensitive(value: GetBackupPlanFromJSONOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetBackupPlanFromJSONOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup_plan" in value:
         import capo_backup.types.backup_plan
 
-        out["backup_plan"] = capo_backup.types.backup_plan.redact_sensitive(
+        out["backup_plan"] = capo_backup.types.backup_plan._redact_sensitive(
             value["backup_plan"]
         )
     return out

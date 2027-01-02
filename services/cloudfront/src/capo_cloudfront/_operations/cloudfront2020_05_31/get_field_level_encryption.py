@@ -45,11 +45,11 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_cloudfront.errors.access_denied.AccessDenied.from_xml(
+            raise capo_cloudfront.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchFieldLevelEncryptionConfig":
-            raise capo_cloudfront.errors.no_such_field_level_encryption_config.NoSuchFieldLevelEncryptionConfig.from_xml(
+            raise capo_cloudfront.errors.no_such_field_level_encryption_config.NoSuchFieldLevelEncryptionConfig._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
     out: capo_cloudfront.types.get_field_level_encryption_result.GetFieldLevelEncryptionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["field_level_encryption"] = (
-            capo_cloudfront.types.field_level_encryption.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption._deserialize_xml(
                 fromstring(payload)
             )
         )
@@ -79,7 +79,7 @@ async def async_handle_response(
     out: capo_cloudfront.types.get_field_level_encryption_result.GetFieldLevelEncryptionResult = {}  # type: ignore[typeddict-item]
     if payload:
         out["field_level_encryption"] = (
-            capo_cloudfront.types.field_level_encryption.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption._deserialize_xml(
                 fromstring(payload)
             )
         )

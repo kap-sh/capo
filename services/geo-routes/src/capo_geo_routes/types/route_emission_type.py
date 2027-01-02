@@ -18,7 +18,7 @@ class RouteEmissionType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteEmissionType) -> dict:
+def _serialize_json(value: RouteEmissionType) -> dict:
     out: dict = {}
     if "co2_emission_class" in value:
         out["Co2EmissionClass"] = value["co2_emission_class"]
@@ -26,7 +26,7 @@ def serialize_json(value: RouteEmissionType) -> dict:
     return out
 
 
-def redact_sensitive(value: RouteEmissionType) -> dict[str, Any]:
+def _redact_sensitive(value: RouteEmissionType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "co2_emission_class" in value:
         out["co2_emission_class"] = "*** Sensitive Data Redacted ***"

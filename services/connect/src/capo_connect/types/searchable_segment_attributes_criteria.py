@@ -17,20 +17,20 @@ class SearchableSegmentAttributesCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchableSegmentAttributesCriteria) -> dict:
+def _serialize_json(value: SearchableSegmentAttributesCriteria) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_connect.types.searchable_segment_attribute_value_list
 
     out["Values"] = (
-        capo_connect.types.searchable_segment_attribute_value_list.serialize_json(
+        capo_connect.types.searchable_segment_attribute_value_list._serialize_json(
             value["values"]
         )
     )
     return out
 
 
-def redact_sensitive(value: SearchableSegmentAttributesCriteria) -> dict[str, Any]:
+def _redact_sensitive(value: SearchableSegmentAttributesCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"

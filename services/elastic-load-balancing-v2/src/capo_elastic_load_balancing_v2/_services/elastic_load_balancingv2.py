@@ -307,7 +307,7 @@ class ElasticLoadBalancingv2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ElasticLoadBalancingv2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -382,7 +382,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddListenerCertificates")
         )
         input_: capo_elastic_load_balancing_v2.types.add_listener_certificates_input.AddListenerCertificatesInput = {}
@@ -445,7 +445,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_elastic_load_balancing_v2.types.add_tags_input.AddTagsInput = {}
@@ -501,7 +501,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTrustStoreRevocations")
         )
         input_: capo_elastic_load_balancing_v2.types.add_trust_store_revocations_input.AddTrustStoreRevocationsInput = {}
@@ -607,7 +607,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateListener")
         )
         input_: capo_elastic_load_balancing_v2.types.create_listener_input.CreateListenerInput = {}
@@ -730,7 +730,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLoadBalancer")
         )
         input_: capo_elastic_load_balancing_v2.types.create_load_balancer_input.CreateLoadBalancerInput = {}
@@ -841,7 +841,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_elastic_load_balancing_v2.types.create_rule_input.CreateRuleInput = {}
@@ -973,7 +973,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTargetGroup")
         )
         input_: capo_elastic_load_balancing_v2.types.create_target_group_input.CreateTargetGroupInput = {}
@@ -1075,7 +1075,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrustStore")
         )
         input_: capo_elastic_load_balancing_v2.types.create_trust_store_input.CreateTrustStoreInput = {}
@@ -1141,7 +1141,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteListener")
         )
         input_: capo_elastic_load_balancing_v2.types.delete_listener_input.DeleteListenerInput = {}
@@ -1196,7 +1196,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoadBalancer")
         )
         input_: capo_elastic_load_balancing_v2.types.delete_load_balancer_input.DeleteLoadBalancerInput = {}
@@ -1250,7 +1250,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_elastic_load_balancing_v2.types.delete_rule_input.DeleteRuleInput = {}
@@ -1309,7 +1309,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSharedTrustStoreAssociation")
         )
         input_: capo_elastic_load_balancing_v2.types.delete_shared_trust_store_association_input.DeleteSharedTrustStoreAssociationInput = {}
@@ -1364,7 +1364,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTargetGroup")
         )
         input_: capo_elastic_load_balancing_v2.types.delete_target_group_input.DeleteTargetGroupInput = {}
@@ -1412,7 +1412,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrustStore")
         )
         input_: capo_elastic_load_balancing_v2.types.delete_trust_store_input.DeleteTrustStoreInput = {}
@@ -1470,7 +1470,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterTargets")
         )
         input_: capo_elastic_load_balancing_v2.types.deregister_targets_input.DeregisterTargetsInput = {}
@@ -1520,7 +1520,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountLimits")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_account_limits_input.DescribeAccountLimitsInput = {}
@@ -1593,7 +1593,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityReservation")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_capacity_reservation_input.DescribeCapacityReservationInput = {}
@@ -1646,7 +1646,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeListenerAttributes")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_listener_attributes_input.DescribeListenerAttributesInput = {}
@@ -1699,7 +1699,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeListenerCertificates")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_listener_certificates_input.DescribeListenerCertificatesInput = {}
@@ -1796,7 +1796,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeListeners")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_listeners_input.DescribeListenersInput = {}
@@ -1887,7 +1887,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancerAttributes")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_load_balancer_attributes_input.DescribeLoadBalancerAttributesInput = {}
@@ -1950,7 +1950,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLoadBalancers")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_load_balancers_input.DescribeLoadBalancersInput = {}
@@ -2256,7 +2256,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRules")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_rules_input.DescribeRulesInput = {}
@@ -2357,7 +2357,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSSLPolicies")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_ssl_policies_input.DescribeSSLPoliciesInput = {}
@@ -2420,7 +2420,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_tags_input.DescribeTagsInput = {}
@@ -2473,7 +2473,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTargetGroupAttributes")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_target_group_attributes_input.DescribeTargetGroupAttributesInput = {}
@@ -2541,7 +2541,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTargetGroups")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_target_groups_input.DescribeTargetGroupsInput = {}
@@ -2652,7 +2652,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTargetHealth")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_target_health_input.DescribeTargetHealthInput = {}
@@ -2837,7 +2837,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrustStoreAssociations")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_trust_store_associations_input.DescribeTrustStoreAssociationsInput = {}
@@ -2927,7 +2927,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrustStoreRevocations")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_trust_store_revocations_input.DescribeTrustStoreRevocationsInput = {}
@@ -3022,7 +3022,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrustStores")
         )
         input_: capo_elastic_load_balancing_v2.types.describe_trust_stores_input.DescribeTrustStoresInput = {}
@@ -3113,7 +3113,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_elastic_load_balancing_v2.types.get_resource_policy_input.GetResourcePolicyInput = {}
@@ -3160,7 +3160,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrustStoreCaCertificatesBundle")
         )
         input_: capo_elastic_load_balancing_v2.types.get_trust_store_ca_certificates_bundle_input.GetTrustStoreCaCertificatesBundleInput = {}
@@ -3212,7 +3212,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTrustStoreRevocationContent")
         )
         input_: capo_elastic_load_balancing_v2.types.get_trust_store_revocation_content_input.GetTrustStoreRevocationContentInput = {}
@@ -3276,7 +3276,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCapacityReservation")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_capacity_reservation_input.ModifyCapacityReservationInput = {}
@@ -3335,7 +3335,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpPools")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_ip_pools_input.ModifyIpPoolsInput = {}
@@ -3440,7 +3440,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyListener")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_listener_input.ModifyListenerInput = {}
@@ -3506,7 +3506,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyListenerAttributes")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_listener_attributes_input.ModifyListenerAttributesInput = {}
@@ -3574,7 +3574,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyLoadBalancerAttributes")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_load_balancer_attributes_input.ModifyLoadBalancerAttributesInput = {}
@@ -3659,7 +3659,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyRule")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_rule_input.ModifyRuleInput = {}
@@ -3757,7 +3757,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTargetGroup")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_target_group_input.ModifyTargetGroupInput = {}
@@ -3833,7 +3833,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTargetGroupAttributes")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_target_group_attributes_input.ModifyTargetGroupAttributesInput = {}
@@ -3896,7 +3896,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTrustStore")
         )
         input_: capo_elastic_load_balancing_v2.types.modify_trust_store_input.ModifyTrustStoreInput = {}
@@ -3970,7 +3970,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterTargets")
         )
         input_: capo_elastic_load_balancing_v2.types.register_targets_input.RegisterTargetsInput = {}
@@ -4024,7 +4024,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveListenerCertificates")
         )
         input_: capo_elastic_load_balancing_v2.types.remove_listener_certificates_input.RemoveListenerCertificatesInput = {}
@@ -4088,7 +4088,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTags")
         )
         input_: capo_elastic_load_balancing_v2.types.remove_tags_input.RemoveTagsInput = {}
@@ -4142,7 +4142,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveTrustStoreRevocations")
         )
         input_: capo_elastic_load_balancing_v2.types.remove_trust_store_revocations_input.RemoveTrustStoreRevocationsInput = {}
@@ -4197,7 +4197,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIpAddressType")
         )
         input_: capo_elastic_load_balancing_v2.types.set_ip_address_type_input.SetIpAddressTypeInput = {}
@@ -4254,7 +4254,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetRulePriorities")
         )
         input_: capo_elastic_load_balancing_v2.types.set_rule_priorities_input.SetRulePrioritiesInput = {}
@@ -4317,7 +4317,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetSecurityGroups")
         )
         input_: capo_elastic_load_balancing_v2.types.set_security_groups_input.SetSecurityGroupsInput = {}
@@ -4398,7 +4398,7 @@ class ElasticLoadBalancingv2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetSubnets")
         )
         input_: capo_elastic_load_balancing_v2.types.set_subnets_input.SetSubnetsInput = {}

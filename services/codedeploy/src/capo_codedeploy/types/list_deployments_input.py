@@ -35,7 +35,7 @@ class ListDeploymentsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDeploymentsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListDeploymentsInput) -> dict:
     out: dict = {}
     if "application_name" in value:
         out["applicationName"] = value["application_name"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ListDeploymentsInput) -> dict:
         import capo_codedeploy.types.deployment_status_list
 
         out["includeOnlyStatuses"] = (
-            capo_codedeploy.types.deployment_status_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.deployment_status_list._serialize_aws_json_1_1(
                 value["include_only_statuses"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ListDeploymentsInput) -> dict:
         import capo_codedeploy.types.time_range
 
         out["createTimeRange"] = (
-            capo_codedeploy.types.time_range.serialize_aws_json_1_1(
+            capo_codedeploy.types.time_range._serialize_aws_json_1_1(
                 value["create_time_range"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: ListDeploymentsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListDeploymentsInput) -> dict:
+def _serialize_cbor(value: ListDeploymentsInput) -> dict:
     out: dict = {}
     if "application_name" in value:
         out["applicationName"] = value["application_name"]
@@ -77,14 +77,14 @@ def serialize_cbor(value: ListDeploymentsInput) -> dict:
         import capo_codedeploy.types.deployment_status_list
 
         out["includeOnlyStatuses"] = (
-            capo_codedeploy.types.deployment_status_list.serialize_cbor(
+            capo_codedeploy.types.deployment_status_list._serialize_cbor(
                 value["include_only_statuses"]
             )
         )
     if "create_time_range" in value:
         import capo_codedeploy.types.time_range
 
-        out["createTimeRange"] = capo_codedeploy.types.time_range.serialize_cbor(
+        out["createTimeRange"] = capo_codedeploy.types.time_range._serialize_cbor(
             value["create_time_range"]
         )
     if "next_token" in value:

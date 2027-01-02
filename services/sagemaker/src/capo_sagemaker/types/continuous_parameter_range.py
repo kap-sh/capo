@@ -24,7 +24,7 @@ class ContinuousParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContinuousParameterRange) -> dict:
+def _serialize_aws_json_1_1(value: ContinuousParameterRange) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -36,14 +36,14 @@ def serialize_aws_json_1_1(value: ContinuousParameterRange) -> dict:
         import capo_sagemaker.types.hyper_parameter_scaling_type
 
         out["ScalingType"] = (
-            capo_sagemaker.types.hyper_parameter_scaling_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_scaling_type._serialize_aws_json_1_1(
                 value["scaling_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRange:
     out: ContinuousParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContinuousParameterRange:
         import capo_sagemaker.types.hyper_parameter_scaling_type
 
         out["scaling_type"] = (
-            capo_sagemaker.types.hyper_parameter_scaling_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_scaling_type._deserialize_aws_json_1_1(
                 data["ScalingType"]
             )
         )

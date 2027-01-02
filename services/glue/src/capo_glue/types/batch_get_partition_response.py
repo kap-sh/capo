@@ -19,19 +19,19 @@ class BatchGetPartitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetPartitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetPartitionResponse:
     out: BatchGetPartitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Partitions") is not None:
         import capo_glue.types.partition_list
 
-        out["partitions"] = capo_glue.types.partition_list.deserialize_aws_json_1_1(
+        out["partitions"] = capo_glue.types.partition_list._deserialize_aws_json_1_1(
             data["Partitions"]
         )
     if data.get("UnprocessedKeys") is not None:
         import capo_glue.types.batch_get_partition_value_list
 
         out["unprocessed_keys"] = (
-            capo_glue.types.batch_get_partition_value_list.deserialize_aws_json_1_1(
+            capo_glue.types.batch_get_partition_value_list._deserialize_aws_json_1_1(
                 data["UnprocessedKeys"]
             )
         )

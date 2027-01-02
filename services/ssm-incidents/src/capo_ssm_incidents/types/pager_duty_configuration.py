@@ -20,21 +20,21 @@ class PagerDutyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PagerDutyConfiguration) -> dict:
+def _serialize_json(value: PagerDutyConfiguration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["secretId"] = value["secret_id"]
     import capo_ssm_incidents.types.pager_duty_incident_configuration
 
     out["pagerDutyIncidentConfiguration"] = (
-        capo_ssm_incidents.types.pager_duty_incident_configuration.serialize_json(
+        capo_ssm_incidents.types.pager_duty_incident_configuration._serialize_json(
             value["pager_duty_incident_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PagerDutyConfiguration:
+def _deserialize_json(data: dict) -> PagerDutyConfiguration:
     out: PagerDutyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> PagerDutyConfiguration:
         import capo_ssm_incidents.types.pager_duty_incident_configuration
 
         out["pager_duty_incident_configuration"] = (
-            capo_ssm_incidents.types.pager_duty_incident_configuration.deserialize_json(
+            capo_ssm_incidents.types.pager_duty_incident_configuration._deserialize_json(
                 data["pagerDutyIncidentConfiguration"]
             )
         )

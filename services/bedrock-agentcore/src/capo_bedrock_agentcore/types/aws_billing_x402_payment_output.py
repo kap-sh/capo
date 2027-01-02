@@ -19,7 +19,7 @@ class AwsBillingX402PaymentOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsBillingX402PaymentOutput:
+def _deserialize_json(data: dict) -> AwsBillingX402PaymentOutput:
     out: AwsBillingX402PaymentOutput = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AwsBillingX402PaymentOutput:
     return out
 
 
-def redact_sensitive(value: AwsBillingX402PaymentOutput) -> dict[str, Any]:
+def _redact_sensitive(value: AwsBillingX402PaymentOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payment_token" in value:
         out["payment_token"] = "*** Sensitive Data Redacted ***"

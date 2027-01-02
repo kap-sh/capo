@@ -17,7 +17,7 @@ class SetDefaultPermissionVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SetDefaultPermissionVersionResponse:
+def _deserialize_json(data: dict) -> SetDefaultPermissionVersionResponse:
     out: SetDefaultPermissionVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("returnValue") is not None:
         out["return_value"] = data["returnValue"]

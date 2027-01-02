@@ -40,7 +40,7 @@ class MongoDbDataProviderSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MongoDbDataProviderSettings) -> dict:
+def _serialize_aws_json_1_1(value: MongoDbDataProviderSettings) -> dict:
     out: dict = {}
     if "server_name" in value:
         out["ServerName"] = value["server_name"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: MongoDbDataProviderSettings) -> dict:
         import capo_database_migration_service.types.dms_ssl_mode_value
 
         out["SslMode"] = (
-            capo_database_migration_service.types.dms_ssl_mode_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.dms_ssl_mode_value._serialize_aws_json_1_1(
                 value["ssl_mode"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_1(value: MongoDbDataProviderSettings) -> dict:
         import capo_database_migration_service.types.auth_type_value
 
         out["AuthType"] = (
-            capo_database_migration_service.types.auth_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_type_value._serialize_aws_json_1_1(
                 value["auth_type"]
             )
         )
@@ -72,14 +72,14 @@ def serialize_aws_json_1_1(value: MongoDbDataProviderSettings) -> dict:
         import capo_database_migration_service.types.auth_mechanism_value
 
         out["AuthMechanism"] = (
-            capo_database_migration_service.types.auth_mechanism_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_mechanism_value._serialize_aws_json_1_1(
                 value["auth_mechanism"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MongoDbDataProviderSettings:
+def _deserialize_aws_json_1_1(data: dict) -> MongoDbDataProviderSettings:
     out: MongoDbDataProviderSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServerName") is not None:
         out["server_name"] = data["ServerName"]
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> MongoDbDataProviderSettings:
         import capo_database_migration_service.types.dms_ssl_mode_value
 
         out["ssl_mode"] = (
-            capo_database_migration_service.types.dms_ssl_mode_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.dms_ssl_mode_value._deserialize_aws_json_1_1(
                 data["SslMode"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> MongoDbDataProviderSettings:
         import capo_database_migration_service.types.auth_type_value
 
         out["auth_type"] = (
-            capo_database_migration_service.types.auth_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_type_value._deserialize_aws_json_1_1(
                 data["AuthType"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> MongoDbDataProviderSettings:
         import capo_database_migration_service.types.auth_mechanism_value
 
         out["auth_mechanism"] = (
-            capo_database_migration_service.types.auth_mechanism_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.auth_mechanism_value._deserialize_aws_json_1_1(
                 data["AuthMechanism"]
             )
         )

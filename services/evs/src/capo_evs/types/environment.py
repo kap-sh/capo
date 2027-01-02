@@ -70,7 +70,7 @@ class Environment(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Environment:
+def _deserialize_aws_json_1_0(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
         import capo_evs.types.environment_state
 
         out["environment_state"] = (
-            capo_evs.types.environment_state.deserialize_aws_json_1_0(
+            capo_evs.types.environment_state._deserialize_aws_json_1_0(
                 data["environmentState"]
             )
         )
@@ -87,14 +87,16 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
     if data.get("createdAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["created_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     if data.get("modifiedAt") is not None:
         import capo_evs.types._prelude.timestamp
 
-        out["modified_at"] = capo_evs.types._prelude.timestamp.deserialize_aws_json_1_0(
-            data["modifiedAt"]
+        out["modified_at"] = (
+            capo_evs.types._prelude.timestamp._deserialize_aws_json_1_0(
+                data["modifiedAt"]
+            )
         )
     if data.get("environmentArn") is not None:
         out["environment_arn"] = data["environmentArn"]
@@ -107,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
     if data.get("vcfVersion") is not None:
         import capo_evs.types.vcf_version
 
-        out["vcf_version"] = capo_evs.types.vcf_version.deserialize_aws_json_1_0(
+        out["vcf_version"] = capo_evs.types.vcf_version._deserialize_aws_json_1_0(
             data["vcfVersion"]
         )
     if data.get("termsAccepted") is not None:
@@ -115,8 +117,10 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
     if data.get("licenseInfo") is not None:
         import capo_evs.types.license_info_list
 
-        out["license_info"] = capo_evs.types.license_info_list.deserialize_aws_json_1_0(
-            data["licenseInfo"]
+        out["license_info"] = (
+            capo_evs.types.license_info_list._deserialize_aws_json_1_0(
+                data["licenseInfo"]
+            )
         )
     if data.get("siteId") is not None:
         out["site_id"] = data["siteId"]
@@ -124,28 +128,28 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
         import capo_evs.types.check_result
 
         out["environment_status"] = (
-            capo_evs.types.check_result.deserialize_aws_json_1_0(
+            capo_evs.types.check_result._deserialize_aws_json_1_0(
                 data["environmentStatus"]
             )
         )
     if data.get("checks") is not None:
         import capo_evs.types.checks_list
 
-        out["checks"] = capo_evs.types.checks_list.deserialize_aws_json_1_0(
+        out["checks"] = capo_evs.types.checks_list._deserialize_aws_json_1_0(
             data["checks"]
         )
     if data.get("connectivityInfo") is not None:
         import capo_evs.types.connectivity_info
 
         out["connectivity_info"] = (
-            capo_evs.types.connectivity_info.deserialize_aws_json_1_0(
+            capo_evs.types.connectivity_info._deserialize_aws_json_1_0(
                 data["connectivityInfo"]
             )
         )
     if data.get("vcfHostnames") is not None:
         import capo_evs.types.vcf_hostnames
 
-        out["vcf_hostnames"] = capo_evs.types.vcf_hostnames.deserialize_aws_json_1_0(
+        out["vcf_hostnames"] = capo_evs.types.vcf_hostnames._deserialize_aws_json_1_0(
             data["vcfHostnames"]
         )
     if data.get("kmsKeyId") is not None:
@@ -154,25 +158,25 @@ def deserialize_aws_json_1_0(data: dict) -> Environment:
         import capo_evs.types.service_access_security_groups
 
         out["service_access_security_groups"] = (
-            capo_evs.types.service_access_security_groups.deserialize_aws_json_1_0(
+            capo_evs.types.service_access_security_groups._deserialize_aws_json_1_0(
                 data["serviceAccessSecurityGroups"]
             )
         )
     if data.get("credentials") is not None:
         import capo_evs.types.secret_list
 
-        out["credentials"] = capo_evs.types.secret_list.deserialize_aws_json_1_0(
+        out["credentials"] = capo_evs.types.secret_list._deserialize_aws_json_1_0(
             data["credentials"]
         )
     return out
 
 
-def redact_sensitive(value: Environment) -> dict[str, Any]:
+def _redact_sensitive(value: Environment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "license_info" in value:
         import capo_evs.types.license_info_list
 
-        out["license_info"] = capo_evs.types.license_info_list.redact_sensitive(
+        out["license_info"] = capo_evs.types.license_info_list._redact_sensitive(
             value["license_info"]
         )
     return out

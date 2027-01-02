@@ -21,13 +21,13 @@ class SemanticOverrideConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemanticOverrideConfigurationInput) -> dict:
+def _serialize_json(value: SemanticOverrideConfigurationInput) -> dict:
     out: dict = {}
     if "extraction" in value:
         import capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input._serialize_json(
                 value["extraction"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: SemanticOverrideConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input.serialize_json(
+            capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input._serialize_json(
                 value["consolidation"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SemanticOverrideConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: SemanticOverrideConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "extraction" in value:
         import capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input
 
         out["extraction"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_override_extraction_configuration_input._redact_sensitive(
                 value["extraction"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: SemanticOverrideConfigurationInput) -> dict[str, Any
         import capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input
 
         out["consolidation"] = (
-            capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.semantic_override_consolidation_configuration_input._redact_sensitive(
                 value["consolidation"]
             )
         )

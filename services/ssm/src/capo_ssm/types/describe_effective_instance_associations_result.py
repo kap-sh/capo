@@ -19,13 +19,15 @@ class DescribeEffectiveInstanceAssociationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEffectiveInstanceAssociationsResult:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> DescribeEffectiveInstanceAssociationsResult:
     out: DescribeEffectiveInstanceAssociationsResult = {}  # type: ignore[typeddict-item]
     if data.get("Associations") is not None:
         import capo_ssm.types.instance_association_list
 
         out["associations"] = (
-            capo_ssm.types.instance_association_list.deserialize_aws_json_1_1(
+            capo_ssm.types.instance_association_list._deserialize_aws_json_1_1(
                 data["Associations"]
             )
         )

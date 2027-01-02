@@ -28,13 +28,13 @@ class ListRecommendedActionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRecommendedActionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRecommendedActionsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_compute_optimizer_automation.types.recommended_action_filter_list
 
         out["filters"] = (
-            capo_compute_optimizer_automation.types.recommended_action_filter_list.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.recommended_action_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_aws_json_1_0(value: ListRecommendedActionsRequest) -> dict:
         import capo_compute_optimizer_automation.types.organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organizational_unit_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organizational_unit_ids._serialize_aws_json_1_0(
                 value["organizational_unit_ids"]
             )
         )
@@ -54,13 +54,13 @@ def serialize_aws_json_1_0(value: ListRecommendedActionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRecommendedActionsRequest) -> dict:
+def _serialize_cbor(value: ListRecommendedActionsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_compute_optimizer_automation.types.recommended_action_filter_list
 
         out["filters"] = (
-            capo_compute_optimizer_automation.types.recommended_action_filter_list.serialize_cbor(
+            capo_compute_optimizer_automation.types.recommended_action_filter_list._serialize_cbor(
                 value["filters"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_cbor(value: ListRecommendedActionsRequest) -> dict:
         import capo_compute_optimizer_automation.types.organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organizational_unit_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organizational_unit_ids._serialize_cbor(
                 value["organizational_unit_ids"]
             )
         )

@@ -33,18 +33,18 @@ class CreateAgentStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAgentStatusRequest) -> dict:
+def _serialize_json(value: CreateAgentStatusRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
         out["Description"] = value["description"]
     import capo_connect.types.agent_status_state
 
-    out["State"] = capo_connect.types.agent_status_state.serialize_json(value["state"])
+    out["State"] = capo_connect.types.agent_status_state._serialize_json(value["state"])
     if "display_order" in value:
         out["DisplayOrder"] = value["display_order"]
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

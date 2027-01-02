@@ -35,7 +35,7 @@ class Summary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Summary:
+def _deserialize_aws_json_1_1(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("LastUpdated") is not None:
         out["last_updated"] = data["LastUpdated"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> Summary:
         import capo_resource_groups_tagging_api.types.target_id_type
 
         out["target_id_type"] = (
-            capo_resource_groups_tagging_api.types.target_id_type.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.target_id_type._deserialize_aws_json_1_1(
                 data["TargetIdType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> Summary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Summary:
+def _deserialize_cbor(data: dict) -> Summary:
     out: Summary = {}  # type: ignore[typeddict-item]
     if data.get("LastUpdated") is not None:
         out["last_updated"] = data["LastUpdated"]
@@ -71,7 +71,7 @@ def deserialize_cbor(data: dict) -> Summary:
         import capo_resource_groups_tagging_api.types.target_id_type
 
         out["target_id_type"] = (
-            capo_resource_groups_tagging_api.types.target_id_type.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.target_id_type._deserialize_cbor(
                 data["TargetIdType"]
             )
         )

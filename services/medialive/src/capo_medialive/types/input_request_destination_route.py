@@ -16,7 +16,7 @@ class InputRequestDestinationRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputRequestDestinationRoute) -> dict:
+def _serialize_json(value: InputRequestDestinationRoute) -> dict:
     out: dict = {}
     if "cidr" in value:
         out["cidr"] = value["cidr"]

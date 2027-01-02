@@ -36,7 +36,7 @@ UpdateEngagementContextPayload: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEngagementContextPayload) -> dict:
+def _serialize_aws_json_1_0(value: UpdateEngagementContextPayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"UpdateEngagementContextPayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: UpdateEngagementContextPayload) -> dict:
         import capo_partnercentral_selling.types.update_lead_context
 
         return {
-            "Lead": capo_partnercentral_selling.types.update_lead_context.serialize_aws_json_1_0(
+            "Lead": capo_partnercentral_selling.types.update_lead_context._serialize_aws_json_1_0(
                 value["Lead"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: UpdateEngagementContextPayload) -> dict:
         import capo_partnercentral_selling.types.customer_projects_context
 
         return {
-            "CustomerProject": capo_partnercentral_selling.types.customer_projects_context.serialize_aws_json_1_0(
+            "CustomerProject": capo_partnercentral_selling.types.customer_projects_context._serialize_aws_json_1_0(
                 value["CustomerProject"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: UpdateEngagementContextPayload) -> dict:
         import capo_partnercentral_selling.types.prospecting_result
 
         return {
-            "ProspectingResult": capo_partnercentral_selling.types.prospecting_result.serialize_aws_json_1_0(
+            "ProspectingResult": capo_partnercentral_selling.types.prospecting_result._serialize_aws_json_1_0(
                 value["ProspectingResult"]
             )
         }
@@ -69,13 +69,13 @@ def serialize_aws_json_1_0(value: UpdateEngagementContextPayload) -> dict:
         raise SerializationError("UpdateEngagementContextPayload: no variant present")
 
 
-def redact_sensitive(value: UpdateEngagementContextPayload) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateEngagementContextPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Lead" in value:
         import capo_partnercentral_selling.types.update_lead_context
 
         out["Lead"] = (
-            capo_partnercentral_selling.types.update_lead_context.redact_sensitive(
+            capo_partnercentral_selling.types.update_lead_context._redact_sensitive(
                 value["Lead"]
             )
         )
@@ -83,7 +83,7 @@ def redact_sensitive(value: UpdateEngagementContextPayload) -> dict[str, Any]:
         import capo_partnercentral_selling.types.customer_projects_context
 
         out["CustomerProject"] = (
-            capo_partnercentral_selling.types.customer_projects_context.redact_sensitive(
+            capo_partnercentral_selling.types.customer_projects_context._redact_sensitive(
                 value["CustomerProject"]
             )
         )
@@ -91,7 +91,7 @@ def redact_sensitive(value: UpdateEngagementContextPayload) -> dict[str, Any]:
         import capo_partnercentral_selling.types.prospecting_result
 
         out["ProspectingResult"] = (
-            capo_partnercentral_selling.types.prospecting_result.redact_sensitive(
+            capo_partnercentral_selling.types.prospecting_result._redact_sensitive(
                 value["ProspectingResult"]
             )
         )

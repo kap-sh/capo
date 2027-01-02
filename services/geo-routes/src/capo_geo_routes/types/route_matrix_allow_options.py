@@ -16,7 +16,7 @@ class RouteMatrixAllowOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixAllowOptions) -> dict:
+def _serialize_json(value: RouteMatrixAllowOptions) -> dict:
     out: dict = {}
     if "hot" in value:
         out["Hot"] = value["hot"]

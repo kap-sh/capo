@@ -53,7 +53,7 @@ class UpdateTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTemplateRequest) -> dict:
+def _serialize_json(value: UpdateTemplateRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -63,7 +63,7 @@ def serialize_json(value: UpdateTemplateRequest) -> dict:
         import capo_connectcases.types.layout_configuration
 
         out["layoutConfiguration"] = (
-            capo_connectcases.types.layout_configuration.serialize_json(
+            capo_connectcases.types.layout_configuration._serialize_json(
                 value["layout_configuration"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: UpdateTemplateRequest) -> dict:
         import capo_connectcases.types.required_field_list
 
         out["requiredFields"] = (
-            capo_connectcases.types.required_field_list.serialize_json(
+            capo_connectcases.types.required_field_list._serialize_json(
                 value["required_fields"]
             )
         )
@@ -80,14 +80,14 @@ def serialize_json(value: UpdateTemplateRequest) -> dict:
     if "rules" in value:
         import capo_connectcases.types.template_case_rule_list
 
-        out["rules"] = capo_connectcases.types.template_case_rule_list.serialize_json(
+        out["rules"] = capo_connectcases.types.template_case_rule_list._serialize_json(
             value["rules"]
         )
     if "tag_propagation_configurations" in value:
         import capo_connectcases.types.tag_propagation_configuration_list
 
         out["tagPropagationConfigurations"] = (
-            capo_connectcases.types.tag_propagation_configuration_list.serialize_json(
+            capo_connectcases.types.tag_propagation_configuration_list._serialize_json(
                 value["tag_propagation_configurations"]
             )
         )

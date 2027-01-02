@@ -23,11 +23,11 @@ class SendInvitesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendInvitesInput) -> dict:
+def _serialize_json(value: SendInvitesInput) -> dict:
     out: dict = {}
     import capo_repostspace.types.accessor_id_list
 
-    out["accessorIds"] = capo_repostspace.types.accessor_id_list.serialize_json(
+    out["accessorIds"] = capo_repostspace.types.accessor_id_list._serialize_json(
         value["accessor_ids"]
     )
     out["title"] = value["title"]
@@ -35,7 +35,7 @@ def serialize_json(value: SendInvitesInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SendInvitesInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendInvitesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

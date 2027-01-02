@@ -46,39 +46,39 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_sagemaker_inference_router_runtime.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalDependencyException":
-            raise capo_sagemaker_inference_router_runtime.errors.internal_dependency_exception.InternalDependencyException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.internal_dependency_exception.InternalDependencyException._from_json(
                 data, message, response=response
             )
         case "InternalFailure":
-            raise capo_sagemaker_inference_router_runtime.errors.internal_failure.InternalFailure.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.internal_failure.InternalFailure._from_json(
                 data, message, response=response
             )
         case "ModelError":
-            raise capo_sagemaker_inference_router_runtime.errors.model_error.ModelError.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.model_error.ModelError._from_json(
                 data, message, response=response
             )
         case "ModelNotReadyException":
-            raise capo_sagemaker_inference_router_runtime.errors.model_not_ready_exception.ModelNotReadyException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.model_not_ready_exception.ModelNotReadyException._from_json(
                 data, message, response=response
             )
         case "RequestTimeoutException":
-            raise capo_sagemaker_inference_router_runtime.errors.request_timeout_exception.RequestTimeoutException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.request_timeout_exception.RequestTimeoutException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_sagemaker_inference_router_runtime.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_sagemaker_inference_router_runtime.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_sagemaker_inference_router_runtime.errors.validation_exception.ValidationException.from_json(
+            raise capo_sagemaker_inference_router_runtime.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:

@@ -27,13 +27,13 @@ class IdleUtilizationMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdleUtilizationMetric:
+def _deserialize_aws_json_1_0(data: dict) -> IdleUtilizationMetric:
     out: IdleUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.idle_metric_name
 
         out["name"] = (
-            capo_compute_optimizer.types.idle_metric_name.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_metric_name._deserialize_aws_json_1_0(
                 data["name"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleUtilizationMetric:
         import capo_compute_optimizer.types.metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.metric_statistic.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.metric_statistic._deserialize_aws_json_1_0(
                 data["statistic"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleUtilizationMetric:
         import capo_compute_optimizer.types.idle_dimensions
 
         out["dimensions"] = (
-            capo_compute_optimizer.types.idle_dimensions.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_dimensions._deserialize_aws_json_1_0(
                 data["dimensions"]
             )
         )
@@ -61,19 +61,19 @@ def deserialize_aws_json_1_0(data: dict) -> IdleUtilizationMetric:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdleUtilizationMetric:
+def _deserialize_cbor(data: dict) -> IdleUtilizationMetric:
     out: IdleUtilizationMetric = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.idle_metric_name
 
-        out["name"] = capo_compute_optimizer.types.idle_metric_name.deserialize_cbor(
+        out["name"] = capo_compute_optimizer.types.idle_metric_name._deserialize_cbor(
             data["name"]
         )
     if data.get("statistic") is not None:
         import capo_compute_optimizer.types.metric_statistic
 
         out["statistic"] = (
-            capo_compute_optimizer.types.metric_statistic.deserialize_cbor(
+            capo_compute_optimizer.types.metric_statistic._deserialize_cbor(
                 data["statistic"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_cbor(data: dict) -> IdleUtilizationMetric:
         import capo_compute_optimizer.types.idle_dimensions
 
         out["dimensions"] = (
-            capo_compute_optimizer.types.idle_dimensions.deserialize_cbor(
+            capo_compute_optimizer.types.idle_dimensions._deserialize_cbor(
                 data["dimensions"]
             )
         )

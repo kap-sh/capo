@@ -14,7 +14,7 @@ class EvaluationSuggestedAnswerTranscriptMillisecondOffsets(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> EvaluationSuggestedAnswerTranscriptMillisecondOffsets:
     out: EvaluationSuggestedAnswerTranscriptMillisecondOffsets = {}  # type: ignore[typeddict-item]

@@ -11,21 +11,21 @@ AutoAcceptConfigs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoAcceptConfigs) -> list:
+def _serialize_json(value: AutoAcceptConfigs) -> list:
     import capo_connect.types.auto_accept_config
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.auto_accept_config.serialize_json(item))
+        out.append(capo_connect.types.auto_accept_config._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AutoAcceptConfigs:
+def _deserialize_json(data: list) -> AutoAcceptConfigs:
     import capo_connect.types.auto_accept_config
 
     out: AutoAcceptConfigs = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.auto_accept_config.deserialize_json(item))
+        out.append(capo_connect.types.auto_accept_config._deserialize_json(item))
     return out

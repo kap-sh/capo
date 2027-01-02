@@ -54,14 +54,14 @@ class UpdateQuickResponseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuickResponseRequest) -> dict:
+def _serialize_json(value: UpdateQuickResponseRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "content" in value:
         import capo_wisdom.types.quick_response_data_provider
 
-        out["content"] = capo_wisdom.types.quick_response_data_provider.serialize_json(
+        out["content"] = capo_wisdom.types.quick_response_data_provider._serialize_json(
             value["content"]
         )
     if "content_type" in value:
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateQuickResponseRequest) -> dict:
         import capo_wisdom.types.grouping_configuration
 
         out["groupingConfiguration"] = (
-            capo_wisdom.types.grouping_configuration.serialize_json(
+            capo_wisdom.types.grouping_configuration._serialize_json(
                 value["grouping_configuration"]
             )
         )
@@ -89,19 +89,19 @@ def serialize_json(value: UpdateQuickResponseRequest) -> dict:
     if "channels" in value:
         import capo_wisdom.types.channels
 
-        out["channels"] = capo_wisdom.types.channels.serialize_json(value["channels"])
+        out["channels"] = capo_wisdom.types.channels._serialize_json(value["channels"])
     if "language" in value:
         out["language"] = value["language"]
     return out
 
 
-def redact_sensitive(value: UpdateQuickResponseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateQuickResponseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_wisdom.types.quick_response_data_provider
 
         out["content"] = (
-            capo_wisdom.types.quick_response_data_provider.redact_sensitive(
+            capo_wisdom.types.quick_response_data_provider._redact_sensitive(
                 value["content"]
             )
         )
@@ -109,12 +109,14 @@ def redact_sensitive(value: UpdateQuickResponseRequest) -> dict[str, Any]:
         import capo_wisdom.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_wisdom.types.grouping_configuration.redact_sensitive(
+            capo_wisdom.types.grouping_configuration._redact_sensitive(
                 value["grouping_configuration"]
             )
         )
     if "channels" in value:
         import capo_wisdom.types.channels
 
-        out["channels"] = capo_wisdom.types.channels.redact_sensitive(value["channels"])
+        out["channels"] = capo_wisdom.types.channels._redact_sensitive(
+            value["channels"]
+        )
     return out

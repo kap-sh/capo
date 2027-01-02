@@ -53,7 +53,7 @@ class FpgaImage(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FpgaImage:
+def _deserialize_ec2_query(el: Element) -> FpgaImage:
     out: FpgaImage = {}  # type: ignore[typeddict-item]
     child_fpga_image_id = el.find("fpgaImageId")
     if child_fpga_image_id is not None:
@@ -74,26 +74,26 @@ def deserialize_ec2_query(el: Element) -> FpgaImage:
     if child_pci_id is not None:
         import capo_ec2.types.pci_id
 
-        out["pci_id"] = capo_ec2.types.pci_id.deserialize_ec2_query(child_pci_id)
+        out["pci_id"] = capo_ec2.types.pci_id._deserialize_ec2_query(child_pci_id)
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.fpga_image_state
 
-        out["state"] = capo_ec2.types.fpga_image_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.fpga_image_state._deserialize_ec2_query(
             child_state
         )
     child_create_time = el.find("createTime")
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_update_time = el.find("updateTime")
     if child_update_time is not None:
         import capo_ec2.types.date_time
 
-        out["update_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["update_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_update_time
         )
     child_owner_id = el.find("ownerId")
@@ -106,14 +106,14 @@ def deserialize_ec2_query(el: Element) -> FpgaImage:
     if child_product_codes is not None:
         import capo_ec2.types.product_code_list
 
-        out["product_codes"] = capo_ec2.types.product_code_list.deserialize_ec2_query(
+        out["product_codes"] = capo_ec2.types.product_code_list._deserialize_ec2_query(
             child_product_codes
         )
     child_tags = el.find("tags")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_public = el.find("public")
     if child_public is not None:
         out["public"] = (child_public.text or "").lower() == "true"
@@ -127,7 +127,7 @@ def deserialize_ec2_query(el: Element) -> FpgaImage:
         import capo_ec2.types.instance_types_list
 
         out["instance_types"] = (
-            capo_ec2.types.instance_types_list.deserialize_ec2_query(
+            capo_ec2.types.instance_types_list._deserialize_ec2_query(
                 child_instance_types
             )
         )

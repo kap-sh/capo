@@ -9,21 +9,21 @@ S3Permissions: TypeAlias = list["capo_datazone.types.s3_permission.S3Permission"
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Permissions) -> list:
+def _serialize_json(value: S3Permissions) -> list:
     import capo_datazone.types.s3_permission
 
     out: list = []
     for item in value:
-        out.append(capo_datazone.types.s3_permission.serialize_json(item))
+        out.append(capo_datazone.types.s3_permission._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> S3Permissions:
+def _deserialize_json(data: list) -> S3Permissions:
     import capo_datazone.types.s3_permission
 
     out: S3Permissions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.s3_permission.deserialize_json(item))
+        out.append(capo_datazone.types.s3_permission._deserialize_json(item))
     return out

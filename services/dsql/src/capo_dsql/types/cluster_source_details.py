@@ -21,12 +21,12 @@ ClusterSourceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterSourceDetails:
+def _deserialize_json(data: dict) -> ClusterSourceDetails:
     if data.get("pointInTime") is not None:
         import capo_dsql.types.point_in_time_source_details
 
         return {
-            "pointInTime": capo_dsql.types.point_in_time_source_details.deserialize_json(
+            "pointInTime": capo_dsql.types.point_in_time_source_details._deserialize_json(
                 data["pointInTime"]
             )
         }

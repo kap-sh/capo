@@ -28,7 +28,7 @@ class StartDomainVerificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartDomainVerificationResponse:
+def _deserialize_json(data: dict) -> StartDomainVerificationResponse:
     out: StartDomainVerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> StartDomainVerificationResponse:
         import capo_vpc_lattice.types.txt_method_config
 
         out["txt_method_config"] = (
-            capo_vpc_lattice.types.txt_method_config.deserialize_json(
+            capo_vpc_lattice.types.txt_method_config._deserialize_json(
                 data["txtMethodConfig"]
             )
         )

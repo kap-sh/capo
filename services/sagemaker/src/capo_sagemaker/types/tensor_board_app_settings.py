@@ -16,26 +16,26 @@ class TensorBoardAppSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TensorBoardAppSettings) -> dict:
+def _serialize_aws_json_1_1(value: TensorBoardAppSettings) -> dict:
     out: dict = {}
     if "default_resource_spec" in value:
         import capo_sagemaker.types.resource_spec
 
         out["DefaultResourceSpec"] = (
-            capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
                 value["default_resource_spec"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TensorBoardAppSettings:
+def _deserialize_aws_json_1_1(data: dict) -> TensorBoardAppSettings:
     out: TensorBoardAppSettings = {}  # type: ignore[typeddict-item]
     if data.get("DefaultResourceSpec") is not None:
         import capo_sagemaker.types.resource_spec
 
         out["default_resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["DefaultResourceSpec"]
             )
         )

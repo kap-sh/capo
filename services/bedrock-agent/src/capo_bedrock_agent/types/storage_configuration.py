@@ -56,18 +56,18 @@ class StorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageConfiguration) -> dict:
+def _serialize_json(value: StorageConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.knowledge_base_storage_type
 
-    out["type"] = capo_bedrock_agent.types.knowledge_base_storage_type.serialize_json(
+    out["type"] = capo_bedrock_agent.types.knowledge_base_storage_type._serialize_json(
         value["type"]
     )
     if "opensearch_serverless_configuration" in value:
         import capo_bedrock_agent.types.open_search_serverless_configuration
 
         out["opensearchServerlessConfiguration"] = (
-            capo_bedrock_agent.types.open_search_serverless_configuration.serialize_json(
+            capo_bedrock_agent.types.open_search_serverless_configuration._serialize_json(
                 value["opensearch_serverless_configuration"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_bedrock_agent.types.open_search_managed_cluster_configuration
 
         out["opensearchManagedClusterConfiguration"] = (
-            capo_bedrock_agent.types.open_search_managed_cluster_configuration.serialize_json(
+            capo_bedrock_agent.types.open_search_managed_cluster_configuration._serialize_json(
                 value["opensearch_managed_cluster_configuration"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_bedrock_agent.types.pinecone_configuration
 
         out["pineconeConfiguration"] = (
-            capo_bedrock_agent.types.pinecone_configuration.serialize_json(
+            capo_bedrock_agent.types.pinecone_configuration._serialize_json(
                 value["pinecone_configuration"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_bedrock_agent.types.redis_enterprise_cloud_configuration
 
         out["redisEnterpriseCloudConfiguration"] = (
-            capo_bedrock_agent.types.redis_enterprise_cloud_configuration.serialize_json(
+            capo_bedrock_agent.types.redis_enterprise_cloud_configuration._serialize_json(
                 value["redis_enterprise_cloud_configuration"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_bedrock_agent.types.rds_configuration
 
         out["rdsConfiguration"] = (
-            capo_bedrock_agent.types.rds_configuration.serialize_json(
+            capo_bedrock_agent.types.rds_configuration._serialize_json(
                 value["rds_configuration"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_bedrock_agent.types.mongo_db_atlas_configuration
 
         out["mongoDbAtlasConfiguration"] = (
-            capo_bedrock_agent.types.mongo_db_atlas_configuration.serialize_json(
+            capo_bedrock_agent.types.mongo_db_atlas_configuration._serialize_json(
                 value["mongo_db_atlas_configuration"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_bedrock_agent.types.neptune_analytics_configuration
 
         out["neptuneAnalyticsConfiguration"] = (
-            capo_bedrock_agent.types.neptune_analytics_configuration.serialize_json(
+            capo_bedrock_agent.types.neptune_analytics_configuration._serialize_json(
                 value["neptune_analytics_configuration"]
             )
         )
@@ -123,20 +123,20 @@ def serialize_json(value: StorageConfiguration) -> dict:
         import capo_bedrock_agent.types.s3_vectors_configuration
 
         out["s3VectorsConfiguration"] = (
-            capo_bedrock_agent.types.s3_vectors_configuration.serialize_json(
+            capo_bedrock_agent.types.s3_vectors_configuration._serialize_json(
                 value["s3_vectors_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StorageConfiguration:
+def _deserialize_json(data: dict) -> StorageConfiguration:
     out: StorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.knowledge_base_storage_type
 
         out["type"] = (
-            capo_bedrock_agent.types.knowledge_base_storage_type.deserialize_json(
+            capo_bedrock_agent.types.knowledge_base_storage_type._deserialize_json(
                 data["type"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.open_search_serverless_configuration
 
         out["opensearch_serverless_configuration"] = (
-            capo_bedrock_agent.types.open_search_serverless_configuration.deserialize_json(
+            capo_bedrock_agent.types.open_search_serverless_configuration._deserialize_json(
                 data["opensearchServerlessConfiguration"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.open_search_managed_cluster_configuration
 
         out["opensearch_managed_cluster_configuration"] = (
-            capo_bedrock_agent.types.open_search_managed_cluster_configuration.deserialize_json(
+            capo_bedrock_agent.types.open_search_managed_cluster_configuration._deserialize_json(
                 data["opensearchManagedClusterConfiguration"]
             )
         )
@@ -167,7 +167,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.pinecone_configuration
 
         out["pinecone_configuration"] = (
-            capo_bedrock_agent.types.pinecone_configuration.deserialize_json(
+            capo_bedrock_agent.types.pinecone_configuration._deserialize_json(
                 data["pineconeConfiguration"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.redis_enterprise_cloud_configuration
 
         out["redis_enterprise_cloud_configuration"] = (
-            capo_bedrock_agent.types.redis_enterprise_cloud_configuration.deserialize_json(
+            capo_bedrock_agent.types.redis_enterprise_cloud_configuration._deserialize_json(
                 data["redisEnterpriseCloudConfiguration"]
             )
         )
@@ -183,7 +183,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.rds_configuration
 
         out["rds_configuration"] = (
-            capo_bedrock_agent.types.rds_configuration.deserialize_json(
+            capo_bedrock_agent.types.rds_configuration._deserialize_json(
                 data["rdsConfiguration"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.mongo_db_atlas_configuration
 
         out["mongo_db_atlas_configuration"] = (
-            capo_bedrock_agent.types.mongo_db_atlas_configuration.deserialize_json(
+            capo_bedrock_agent.types.mongo_db_atlas_configuration._deserialize_json(
                 data["mongoDbAtlasConfiguration"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.neptune_analytics_configuration
 
         out["neptune_analytics_configuration"] = (
-            capo_bedrock_agent.types.neptune_analytics_configuration.deserialize_json(
+            capo_bedrock_agent.types.neptune_analytics_configuration._deserialize_json(
                 data["neptuneAnalyticsConfiguration"]
             )
         )
@@ -207,20 +207,20 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_bedrock_agent.types.s3_vectors_configuration
 
         out["s3_vectors_configuration"] = (
-            capo_bedrock_agent.types.s3_vectors_configuration.deserialize_json(
+            capo_bedrock_agent.types.s3_vectors_configuration._deserialize_json(
                 data["s3VectorsConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StorageConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: StorageConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "opensearch_managed_cluster_configuration" in value:
         import capo_bedrock_agent.types.open_search_managed_cluster_configuration
 
         out["opensearch_managed_cluster_configuration"] = (
-            capo_bedrock_agent.types.open_search_managed_cluster_configuration.redact_sensitive(
+            capo_bedrock_agent.types.open_search_managed_cluster_configuration._redact_sensitive(
                 value["opensearch_managed_cluster_configuration"]
             )
         )
@@ -228,7 +228,7 @@ def redact_sensitive(value: StorageConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.neptune_analytics_configuration
 
         out["neptune_analytics_configuration"] = (
-            capo_bedrock_agent.types.neptune_analytics_configuration.redact_sensitive(
+            capo_bedrock_agent.types.neptune_analytics_configuration._redact_sensitive(
                 value["neptune_analytics_configuration"]
             )
         )
@@ -236,7 +236,7 @@ def redact_sensitive(value: StorageConfiguration) -> dict[str, Any]:
         import capo_bedrock_agent.types.s3_vectors_configuration
 
         out["s3_vectors_configuration"] = (
-            capo_bedrock_agent.types.s3_vectors_configuration.redact_sensitive(
+            capo_bedrock_agent.types.s3_vectors_configuration._redact_sensitive(
                 value["s3_vectors_configuration"]
             )
         )

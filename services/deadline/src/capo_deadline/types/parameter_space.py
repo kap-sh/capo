@@ -19,12 +19,12 @@ class ParameterSpace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParameterSpace:
+def _deserialize_json(data: dict) -> ParameterSpace:
     out: ParameterSpace = {}  # type: ignore[typeddict-item]
     if data.get("parameters") is not None:
         import capo_deadline.types.step_parameter_list
 
-        out["parameters"] = capo_deadline.types.step_parameter_list.deserialize_json(
+        out["parameters"] = capo_deadline.types.step_parameter_list._deserialize_json(
             data["parameters"]
         )
     else:

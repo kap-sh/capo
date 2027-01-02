@@ -17,6 +17,6 @@ class UntagResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceInput) -> dict:
+def _serialize_json(value: UntagResourceInput) -> dict:
     out: dict = {}
     return out

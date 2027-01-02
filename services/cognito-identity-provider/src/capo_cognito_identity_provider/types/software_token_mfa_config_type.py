@@ -14,13 +14,13 @@ class SoftwareTokenMfaConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SoftwareTokenMfaConfigType) -> dict:
+def _serialize_aws_json_1_1(value: SoftwareTokenMfaConfigType) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SoftwareTokenMfaConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> SoftwareTokenMfaConfigType:
     out: SoftwareTokenMfaConfigType = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

@@ -41,7 +41,7 @@ class StaticImageOutputActivateScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticImageOutputActivateScheduleActionSettings) -> dict:
+def _serialize_json(value: StaticImageOutputActivateScheduleActionSettings) -> dict:
     out: dict = {}
     if "duration" in value:
         out["duration"] = value["duration"]
@@ -54,7 +54,7 @@ def serialize_json(value: StaticImageOutputActivateScheduleActionSettings) -> di
     if "image" in value:
         import capo_medialive.types.input_location
 
-        out["image"] = capo_medialive.types.input_location.serialize_json(
+        out["image"] = capo_medialive.types.input_location._serialize_json(
             value["image"]
         )
     if "image_x" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: StaticImageOutputActivateScheduleActionSettings) -> di
     if "output_names" in value:
         import capo_medialive.types.__list_of__string
 
-        out["outputNames"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["outputNames"] = capo_medialive.types.__list_of__string._serialize_json(
             value["output_names"]
         )
     if "width" in value:
@@ -76,7 +76,7 @@ def serialize_json(value: StaticImageOutputActivateScheduleActionSettings) -> di
     return out
 
 
-def deserialize_json(data: dict) -> StaticImageOutputActivateScheduleActionSettings:
+def _deserialize_json(data: dict) -> StaticImageOutputActivateScheduleActionSettings:
     out: StaticImageOutputActivateScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("duration") is not None:
         out["duration"] = data["duration"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> StaticImageOutputActivateScheduleActionSetti
     if data.get("image") is not None:
         import capo_medialive.types.input_location
 
-        out["image"] = capo_medialive.types.input_location.deserialize_json(
+        out["image"] = capo_medialive.types.input_location._deserialize_json(
             data["image"]
         )
     if data.get("imageX") is not None:
@@ -103,7 +103,7 @@ def deserialize_json(data: dict) -> StaticImageOutputActivateScheduleActionSetti
     if data.get("outputNames") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["output_names"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["output_names"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["outputNames"]
         )
     if data.get("width") is not None:

@@ -230,7 +230,7 @@ class ApplicationSignalsClient:
         # resources
         self.service_level_objective_resource = ServiceLevelObjectiveResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ApplicationSignalsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -295,7 +295,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchDeleteInstrumentationConfigurations"),
         )
@@ -344,7 +344,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetServiceLevelObjectiveBudgetReport"),
         )
@@ -401,7 +401,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateExclusionWindows")
         )
         input_: capo_application_signals.types.batch_update_exclusion_windows_input.BatchUpdateExclusionWindowsInput = {
@@ -473,7 +473,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstrumentationConfiguration")
         )
         input_: capo_application_signals.types.create_instrumentation_configuration_request.CreateInstrumentationConfigurationRequest = {
@@ -527,7 +527,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroupingConfiguration")
         )
 
@@ -579,7 +579,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstrumentationConfiguration")
         )
         input_: capo_application_signals.types.delete_instrumentation_configuration_request.DeleteInstrumentationConfigurationRequest = {
@@ -638,7 +638,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstrumentationConfiguration")
         )
         input_: capo_application_signals.types.get_instrumentation_configuration_request.GetInstrumentationConfigurationRequest = {
@@ -711,7 +711,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstrumentationConfigurationStatus")
         )
         input_: capo_application_signals.types.get_instrumentation_configuration_status_request.GetInstrumentationConfigurationStatusRequest = {
@@ -817,7 +817,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetService")
         )
         input_: capo_application_signals.types.get_service_input.GetServiceInput = {
@@ -883,7 +883,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAuditFindings")
         )
         input_: capo_application_signals.types.list_audit_findings_input.ListAuditFindingsInput = {
@@ -951,7 +951,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntityEvents")
         )
         input_: capo_application_signals.types.list_entity_events_input.ListEntityEventsInput = {
@@ -1044,7 +1044,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupingAttributeDefinitions")
         )
         input_: capo_application_signals.types.list_grouping_attribute_definitions_input.ListGroupingAttributeDefinitionsInput = {}
@@ -1107,7 +1107,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstrumentationConfigurations")
         )
         input_: capo_application_signals.types.list_instrumentation_configurations_request.ListInstrumentationConfigurationsRequest = {
@@ -1205,7 +1205,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceDependencies")
         )
         input_: capo_application_signals.types.list_service_dependencies_input.ListServiceDependenciesInput = {
@@ -1303,7 +1303,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceDependents")
         )
         input_: capo_application_signals.types.list_service_dependents_input.ListServiceDependentsInput = {
@@ -1396,7 +1396,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListServiceLevelObjectiveExclusionWindows"),
         )
@@ -1487,7 +1487,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceOperations")
         )
         input_: capo_application_signals.types.list_service_operations_input.ListServiceOperationsInput = {
@@ -1587,7 +1587,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServices")
         )
         input_: capo_application_signals.types.list_services_input.ListServicesInput = {
@@ -1698,7 +1698,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceStates")
         )
         input_: capo_application_signals.types.list_service_states_input.ListServiceStatesInput = {
@@ -1795,7 +1795,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_application_signals.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1842,7 +1842,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutGroupingConfiguration")
         )
         input_: capo_application_signals.types.put_grouping_configuration_input.PutGroupingConfigurationInput = {
@@ -1892,7 +1892,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ReportInstrumentationConfigurationStatus"),
         )
@@ -1936,7 +1936,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDiscovery")
         )
         input_: capo_application_signals.types.start_discovery_input.StartDiscoveryInput = {}
@@ -1983,7 +1983,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_application_signals.types.tag_resource_request.TagResourceRequest = {
@@ -2032,7 +2032,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_application_signals.types.untag_resource_request.UntagResourceRequest = {
@@ -2106,7 +2106,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceLevelObjective")
         )
         input_: capo_application_signals.types.create_service_level_objective_input.CreateServiceLevelObjectiveInput = {
@@ -2169,7 +2169,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceLevelObjective")
         )
         input_: capo_application_signals.types.get_service_level_objective_input.GetServiceLevelObjectiveInput = {
@@ -2236,7 +2236,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceLevelObjective")
         )
         input_: capo_application_signals.types.update_service_level_objective_input.UpdateServiceLevelObjectiveInput = {
@@ -2295,7 +2295,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceLevelObjective")
         )
         input_: capo_application_signals.types.delete_service_level_objective_input.DeleteServiceLevelObjectiveInput = {
@@ -2373,7 +2373,7 @@ class ApplicationSignalsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceLevelObjectives")
         )
         input_: capo_application_signals.types.list_service_level_objectives_input.ListServiceLevelObjectivesInput = {}

@@ -14,11 +14,11 @@ class ProfileMappingSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProfileMappingSource) -> dict:
+def _serialize_aws_json_1_0(value: ProfileMappingSource) -> dict:
     out: dict = {}
     import capo_healthlake.types.string_map
 
-    out["ProfileMapping"] = capo_healthlake.types.string_map.serialize_aws_json_1_0(
+    out["ProfileMapping"] = capo_healthlake.types.string_map._serialize_aws_json_1_0(
         value["profile_mapping"]
     )
     return out

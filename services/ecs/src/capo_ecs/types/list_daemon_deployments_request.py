@@ -27,21 +27,21 @@ class ListDaemonDeploymentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDaemonDeploymentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListDaemonDeploymentsRequest) -> dict:
     out: dict = {}
     out["daemonArn"] = value["daemon_arn"]
     if "status" in value:
         import capo_ecs.types.daemon_deployment_status_list
 
         out["status"] = (
-            capo_ecs.types.daemon_deployment_status_list.serialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_status_list._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     if "created_at" in value:
         import capo_ecs.types.created_at
 
-        out["createdAt"] = capo_ecs.types.created_at.serialize_aws_json_1_1(
+        out["createdAt"] = capo_ecs.types.created_at._serialize_aws_json_1_1(
             value["created_at"]
         )
     if "max_results" in value:

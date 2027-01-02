@@ -11,5 +11,5 @@ IntentErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IntentErrorCode:
+def _deserialize_json(data: str) -> IntentErrorCode:
     return cast(IntentErrorCode, data)

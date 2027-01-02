@@ -19,7 +19,7 @@ class IdentityCenterConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IdentityCenterConfig) -> dict:
+def _serialize_aws_json_1_1(value: IdentityCenterConfig) -> dict:
     out: dict = {}
     if "instance_arn" in value:
         out["InstanceArn"] = value["instance_arn"]

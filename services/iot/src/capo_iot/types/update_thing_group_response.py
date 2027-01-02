@@ -14,7 +14,7 @@ class UpdateThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateThingGroupResponse:
+def _deserialize_json(data: dict) -> UpdateThingGroupResponse:
     out: UpdateThingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]

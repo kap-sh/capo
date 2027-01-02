@@ -32,12 +32,12 @@ class VerdictCheck(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VerdictCheck:
+def _deserialize_cbor(data: dict) -> VerdictCheck:
     out: VerdictCheck = {}  # type: ignore[typeddict-item]
     if data.get("metric") is not None:
         import capo_cloudwatchomni.types.run_metric
 
-        out["metric"] = capo_cloudwatchomni.types.run_metric.deserialize_cbor(
+        out["metric"] = capo_cloudwatchomni.types.run_metric._deserialize_cbor(
             data["metric"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_cbor(data: dict) -> VerdictCheck:
     if data.get("bound") is not None:
         import capo_cloudwatchomni.types.gate_bound
 
-        out["bound"] = capo_cloudwatchomni.types.gate_bound.deserialize_cbor(
+        out["bound"] = capo_cloudwatchomni.types.gate_bound._deserialize_cbor(
             data["bound"]
         )
     if data.get("observed") is not None:
@@ -66,7 +66,7 @@ def deserialize_cbor(data: dict) -> VerdictCheck:
         import capo_cloudwatchomni.types.evaluator_count_list
 
         out["observed_by_evaluator"] = (
-            capo_cloudwatchomni.types.evaluator_count_list.deserialize_cbor(
+            capo_cloudwatchomni.types.evaluator_count_list._deserialize_cbor(
                 data["observedByEvaluator"]
             )
         )

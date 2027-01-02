@@ -17,7 +17,7 @@ class GetAccountLinkRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAccountLinkRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAccountLinkRequest) -> dict:
     out: dict = {}
     if "link_id" in value:
         out["LinkId"] = value["link_id"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: GetAccountLinkRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetAccountLinkRequest) -> dict:
+def _serialize_cbor(value: GetAccountLinkRequest) -> dict:
     out: dict = {}
     if "link_id" in value:
         out["LinkId"] = value["link_id"]

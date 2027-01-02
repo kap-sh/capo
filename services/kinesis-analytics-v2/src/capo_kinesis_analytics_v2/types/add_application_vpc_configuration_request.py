@@ -29,7 +29,7 @@ class AddApplicationVpcConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddApplicationVpcConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddApplicationVpcConfigurationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     if "current_application_version_id" in value:
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AddApplicationVpcConfigurationRequest) -> dict
     import capo_kinesis_analytics_v2.types.vpc_configuration
 
     out["VpcConfiguration"] = (
-        capo_kinesis_analytics_v2.types.vpc_configuration.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.vpc_configuration._serialize_aws_json_1_1(
             value["vpc_configuration"]
         )
     )

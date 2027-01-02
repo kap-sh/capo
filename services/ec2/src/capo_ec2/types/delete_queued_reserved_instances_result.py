@@ -23,7 +23,7 @@ class DeleteQueuedReservedInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesResult:
+def _deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesResult:
     out: DeleteQueuedReservedInstancesResult = {}  # type: ignore[typeddict-item]
     child_successful_queued_purchase_deletions = el.find(
         "successfulQueuedPurchaseDeletionSet"
@@ -32,7 +32,7 @@ def deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesResult:
         import capo_ec2.types.successful_queued_purchase_deletion_set
 
         out["successful_queued_purchase_deletions"] = (
-            capo_ec2.types.successful_queued_purchase_deletion_set.deserialize_ec2_query(
+            capo_ec2.types.successful_queued_purchase_deletion_set._deserialize_ec2_query(
                 child_successful_queued_purchase_deletions
             )
         )
@@ -41,7 +41,7 @@ def deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesResult:
         import capo_ec2.types.failed_queued_purchase_deletion_set
 
         out["failed_queued_purchase_deletions"] = (
-            capo_ec2.types.failed_queued_purchase_deletion_set.deserialize_ec2_query(
+            capo_ec2.types.failed_queued_purchase_deletion_set._deserialize_ec2_query(
                 child_failed_queued_purchase_deletions
             )
         )

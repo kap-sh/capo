@@ -44,7 +44,7 @@ class UpdateLoggingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateLoggingConfigurationResponse:
+def _deserialize_json(data: dict) -> UpdateLoggingConfigurationResponse:
     out: UpdateLoggingConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -53,13 +53,13 @@ def deserialize_json(data: dict) -> UpdateLoggingConfigurationResponse:
     if data.get("createTime") is not None:
         import capo_ivschat.types.time
 
-        out["create_time"] = capo_ivschat.types.time.deserialize_json(
+        out["create_time"] = capo_ivschat.types.time._deserialize_json(
             data["createTime"]
         )
     if data.get("updateTime") is not None:
         import capo_ivschat.types.time
 
-        out["update_time"] = capo_ivschat.types.time.deserialize_json(
+        out["update_time"] = capo_ivschat.types.time._deserialize_json(
             data["updateTime"]
         )
     if data.get("name") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> UpdateLoggingConfigurationResponse:
         import capo_ivschat.types.destination_configuration
 
         out["destination_configuration"] = (
-            capo_ivschat.types.destination_configuration.deserialize_json(
+            capo_ivschat.types.destination_configuration._deserialize_json(
                 data["destinationConfiguration"]
             )
         )
@@ -77,5 +77,5 @@ def deserialize_json(data: dict) -> UpdateLoggingConfigurationResponse:
     if data.get("tags") is not None:
         import capo_ivschat.types.tags
 
-        out["tags"] = capo_ivschat.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivschat.types.tags._deserialize_json(data["tags"])
     return out

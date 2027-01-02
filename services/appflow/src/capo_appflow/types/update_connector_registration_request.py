@@ -24,7 +24,7 @@ class UpdateConnectorRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorRegistrationRequest) -> dict:
+def _serialize_json(value: UpdateConnectorRegistrationRequest) -> dict:
     out: dict = {}
     out["connectorLabel"] = value["connector_label"]
     if "description" in value:
@@ -33,7 +33,7 @@ def serialize_json(value: UpdateConnectorRegistrationRequest) -> dict:
         import capo_appflow.types.connector_provisioning_config
 
         out["connectorProvisioningConfig"] = (
-            capo_appflow.types.connector_provisioning_config.serialize_json(
+            capo_appflow.types.connector_provisioning_config._serialize_json(
                 value["connector_provisioning_config"]
             )
         )

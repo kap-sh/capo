@@ -11,7 +11,7 @@ __listOfCloudWatchAlarmTemplateSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfCloudWatchAlarmTemplateSummary:
+def _deserialize_json(data: list) -> __listOfCloudWatchAlarmTemplateSummary:
     import capo_medialive.types.cloud_watch_alarm_template_summary
 
     out: __listOfCloudWatchAlarmTemplateSummary = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfCloudWatchAlarmTemplateSummary:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.cloud_watch_alarm_template_summary.deserialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_summary._deserialize_json(
                 item
             )
         )

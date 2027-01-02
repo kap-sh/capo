@@ -19,13 +19,13 @@ class MedicalCodeGenerationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalCodeGenerationResult:
+def _deserialize_json(data: dict) -> MedicalCodeGenerationResult:
     out: MedicalCodeGenerationResult = {}  # type: ignore[typeddict-item]
     if data.get("medicalCodesResult") is not None:
         import capo_connecthealth.types.artifact_details
 
         out["medical_codes_result"] = (
-            capo_connecthealth.types.artifact_details.deserialize_json(
+            capo_connecthealth.types.artifact_details._deserialize_json(
                 data["medicalCodesResult"]
             )
         )

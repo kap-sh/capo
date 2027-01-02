@@ -17,13 +17,13 @@ class ListDataSubscriptionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSubscriptionsOutput:
+def _deserialize_json(data: dict) -> ListDataSubscriptionsOutput:
     out: ListDataSubscriptionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("dataSubscriptions") is not None:
         import capo_partnercentral_analytics.types.data_subscription_summary_list
 
         out["data_subscriptions"] = (
-            capo_partnercentral_analytics.types.data_subscription_summary_list.deserialize_json(
+            capo_partnercentral_analytics.types.data_subscription_summary_list._deserialize_json(
                 data["dataSubscriptions"]
             )
         )

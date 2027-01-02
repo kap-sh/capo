@@ -14,7 +14,7 @@ class DetachVolumeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetachVolumeOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DetachVolumeOutput:
     out: DetachVolumeOutput = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:
         out["volume_arn"] = data["VolumeARN"]

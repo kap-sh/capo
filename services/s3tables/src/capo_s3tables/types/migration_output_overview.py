@@ -23,7 +23,7 @@ class MigrationOutputOverview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MigrationOutputOverview:
+def _deserialize_json(data: dict) -> MigrationOutputOverview:
     out: MigrationOutputOverview = {}  # type: ignore[typeddict-item]
     if data.get("bucket") is not None:
         out["bucket"] = data["bucket"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> MigrationOutputOverview:
         import capo_s3tables.types.report_overview
 
         out["table_compatibility_report"] = (
-            capo_s3tables.types.report_overview.deserialize_json(
+            capo_s3tables.types.report_overview._deserialize_json(
                 data["tableCompatibilityReport"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> MigrationOutputOverview:
         import capo_s3tables.types.report_overview
 
         out["object_compatibility_report"] = (
-            capo_s3tables.types.report_overview.deserialize_json(
+            capo_s3tables.types.report_overview._deserialize_json(
                 data["objectCompatibilityReport"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> MigrationOutputOverview:
         import capo_s3tables.types.report_overview
 
         out["object_migration_report"] = (
-            capo_s3tables.types.report_overview.deserialize_json(
+            capo_s3tables.types.report_overview._deserialize_json(
                 data["objectMigrationReport"]
             )
         )

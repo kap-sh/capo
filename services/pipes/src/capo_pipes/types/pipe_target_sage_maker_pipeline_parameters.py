@@ -16,39 +16,39 @@ class PipeTargetSageMakerPipelineParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetSageMakerPipelineParameters) -> dict:
+def _serialize_json(value: PipeTargetSageMakerPipelineParameters) -> dict:
     out: dict = {}
     if "pipeline_parameter_list" in value:
         import capo_pipes.types.sage_maker_pipeline_parameter_list
 
         out["PipelineParameterList"] = (
-            capo_pipes.types.sage_maker_pipeline_parameter_list.serialize_json(
+            capo_pipes.types.sage_maker_pipeline_parameter_list._serialize_json(
                 value["pipeline_parameter_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetSageMakerPipelineParameters:
+def _deserialize_json(data: dict) -> PipeTargetSageMakerPipelineParameters:
     out: PipeTargetSageMakerPipelineParameters = {}  # type: ignore[typeddict-item]
     if data.get("PipelineParameterList") is not None:
         import capo_pipes.types.sage_maker_pipeline_parameter_list
 
         out["pipeline_parameter_list"] = (
-            capo_pipes.types.sage_maker_pipeline_parameter_list.deserialize_json(
+            capo_pipes.types.sage_maker_pipeline_parameter_list._deserialize_json(
                 data["PipelineParameterList"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PipeTargetSageMakerPipelineParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetSageMakerPipelineParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "pipeline_parameter_list" in value:
         import capo_pipes.types.sage_maker_pipeline_parameter_list
 
         out["pipeline_parameter_list"] = (
-            capo_pipes.types.sage_maker_pipeline_parameter_list.redact_sensitive(
+            capo_pipes.types.sage_maker_pipeline_parameter_list._redact_sensitive(
                 value["pipeline_parameter_list"]
             )
         )

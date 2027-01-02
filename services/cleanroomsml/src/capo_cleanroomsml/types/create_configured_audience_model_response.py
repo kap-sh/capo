@@ -14,7 +14,7 @@ class CreateConfiguredAudienceModelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateConfiguredAudienceModelResponse:
+def _deserialize_json(data: dict) -> CreateConfiguredAudienceModelResponse:
     out: CreateConfiguredAudienceModelResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuredAudienceModelArn") is not None:
         out["configured_audience_model_arn"] = data["configuredAudienceModelArn"]

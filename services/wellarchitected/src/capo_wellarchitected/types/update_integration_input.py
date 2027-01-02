@@ -22,7 +22,7 @@ class UpdateIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationInput) -> dict:
+def _serialize_json(value: UpdateIntegrationInput) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateIntegrationInput) -> dict:
         import capo_wellarchitected.types.integrating_service
 
         out["IntegratingService"] = (
-            capo_wellarchitected.types.integrating_service.serialize_json(
+            capo_wellarchitected.types.integrating_service._serialize_json(
                 value["integrating_service"]
             )
         )

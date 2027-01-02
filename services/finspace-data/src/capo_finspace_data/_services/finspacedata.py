@@ -220,7 +220,7 @@ class finspacedataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[finspacedataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -298,7 +298,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateUserToPermissionGroup")
         )
         input_: capo_finspace_data.types.associate_user_to_permission_group_request.AssociateUserToPermissionGroupRequest = {
@@ -363,7 +363,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChangeset")
         )
         input_: capo_finspace_data.types.create_changeset_request.CreateChangesetRequest = {
@@ -447,11 +447,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.create_dataset_request
 
-            return capo_finspace_data.types.create_dataset_request.redact_sensitive(
+            return capo_finspace_data.types.create_dataset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataset", redact_input=_redact_input),
         )
@@ -535,7 +535,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataView")
         )
         input_: capo_finspace_data.types.create_data_view_request.CreateDataViewRequest = {
@@ -612,11 +612,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.create_permission_group_request
 
-            return capo_finspace_data.types.create_permission_group_request.redact_sensitive(
+            return capo_finspace_data.types.create_permission_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreatePermissionGroup", redact_input=_redact_input),
         )
@@ -694,9 +694,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.create_user_request
 
-            return capo_finspace_data.types.create_user_request.redact_sensitive(input_)
+            return capo_finspace_data.types.create_user_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser", redact_input=_redact_input)
         )
         input_: capo_finspace_data.types.create_user_request.CreateUserRequest = {
@@ -763,7 +765,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_finspace_data.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -821,7 +823,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermissionGroup")
         )
         input_: capo_finspace_data.types.delete_permission_group_request.DeletePermissionGroupRequest = {
@@ -878,7 +880,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableUser")
         )
         input_: capo_finspace_data.types.disable_user_request.DisableUserRequest = {
@@ -937,7 +939,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateUserFromPermissionGroup")
         )
         input_: capo_finspace_data.types.disassociate_user_from_permission_group_request.DisassociateUserFromPermissionGroupRequest = {
@@ -996,7 +998,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableUser")
         )
         input_: capo_finspace_data.types.enable_user_request.EnableUserRequest = {
@@ -1051,7 +1053,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChangeset")
         )
         input_: capo_finspace_data.types.get_changeset_request.GetChangesetRequest = {
@@ -1102,7 +1104,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataset")
         )
         input_: capo_finspace_data.types.get_dataset_request.GetDatasetRequest = {
@@ -1153,7 +1155,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataView")
         )
         input_: capo_finspace_data.types.get_data_view_request.GetDataViewRequest = {
@@ -1210,11 +1212,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.get_external_data_view_access_details_response
 
-            return capo_finspace_data.types.get_external_data_view_access_details_response.redact_sensitive(
+            return capo_finspace_data.types.get_external_data_view_access_details_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetExternalDataViewAccessDetails", redact_output=_redact_output
@@ -1272,13 +1274,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.get_permission_group_response
 
-            return (
-                capo_finspace_data.types.get_permission_group_response.redact_sensitive(
-                    output
-                )
+            return capo_finspace_data.types.get_permission_group_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPermissionGroup", redact_output=_redact_output),
         )
@@ -1336,11 +1336,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.get_programmatic_access_credentials_response
 
-            return capo_finspace_data.types.get_programmatic_access_credentials_response.redact_sensitive(
+            return capo_finspace_data.types.get_programmatic_access_credentials_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetProgrammaticAccessCredentials", redact_output=_redact_output
@@ -1399,9 +1399,9 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.get_user_response
 
-            return capo_finspace_data.types.get_user_response.redact_sensitive(output)
+            return capo_finspace_data.types.get_user_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUser", redact_output=_redact_output)
         )
         input_: capo_finspace_data.types.get_user_request.GetUserRequest = {
@@ -1451,7 +1451,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkingLocation")
         )
         input_: capo_finspace_data.types.get_working_location_request.GetWorkingLocationRequest = {}
@@ -1509,7 +1509,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChangesets")
         )
         input_: capo_finspace_data.types.list_changesets_request.ListChangesetsRequest = {
@@ -1601,11 +1601,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.list_datasets_response
 
-            return capo_finspace_data.types.list_datasets_response.redact_sensitive(
+            return capo_finspace_data.types.list_datasets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDatasets", redact_output=_redact_output),
         )
@@ -1691,7 +1691,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDataViews")
         )
         input_: capo_finspace_data.types.list_data_views_request.ListDataViewsRequest = {
@@ -1780,11 +1780,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.list_permission_groups_response
 
-            return capo_finspace_data.types.list_permission_groups_response.redact_sensitive(
+            return capo_finspace_data.types.list_permission_groups_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListPermissionGroups", redact_output=_redact_output),
         )
@@ -1871,11 +1871,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.list_permission_groups_by_user_response
 
-            return capo_finspace_data.types.list_permission_groups_by_user_response.redact_sensitive(
+            return capo_finspace_data.types.list_permission_groups_by_user_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListPermissionGroupsByUser", redact_output=_redact_output
@@ -1938,9 +1938,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.list_users_response
 
-            return capo_finspace_data.types.list_users_response.redact_sensitive(output)
+            return capo_finspace_data.types.list_users_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListUsers", redact_output=_redact_output),
         )
@@ -2027,11 +2029,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.list_users_by_permission_group_response
 
-            return capo_finspace_data.types.list_users_by_permission_group_response.redact_sensitive(
+            return capo_finspace_data.types.list_users_by_permission_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListUsersByPermissionGroup", redact_output=_redact_output
@@ -2097,12 +2099,12 @@ class finspacedataClient:
             import capo_finspace_data.types.reset_user_password_response
 
             return (
-                capo_finspace_data.types.reset_user_password_response.redact_sensitive(
+                capo_finspace_data.types.reset_user_password_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ResetUserPassword", redact_output=_redact_output),
         )
@@ -2166,7 +2168,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChangeset")
         )
         input_: capo_finspace_data.types.update_changeset_request.UpdateChangesetRequest = {
@@ -2240,7 +2242,7 @@ class finspacedataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataset")
         )
         input_: capo_finspace_data.types.update_dataset_request.UpdateDatasetRequest = {
@@ -2322,11 +2324,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.update_permission_group_request
 
-            return capo_finspace_data.types.update_permission_group_request.redact_sensitive(
+            return capo_finspace_data.types.update_permission_group_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdatePermissionGroup", redact_input=_redact_input),
         )
@@ -2407,9 +2409,11 @@ class finspacedataClient:
         ) -> dict[str, Any]:
             import capo_finspace_data.types.update_user_request
 
-            return capo_finspace_data.types.update_user_request.redact_sensitive(input_)
+            return capo_finspace_data.types.update_user_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser", redact_input=_redact_input)
         )
         input_: capo_finspace_data.types.update_user_request.UpdateUserRequest = {

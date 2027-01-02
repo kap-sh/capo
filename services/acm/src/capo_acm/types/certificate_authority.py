@@ -23,7 +23,7 @@ CertificateAuthority: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateAuthority) -> dict:
+def _serialize_aws_json_1_1(value: CertificateAuthority) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CertificateAuthority: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: CertificateAuthority) -> dict:
         import capo_acm.types.public_certificate_authority
 
         return {
-            "PublicCertificateAuthority": capo_acm.types.public_certificate_authority.serialize_aws_json_1_1(
+            "PublicCertificateAuthority": capo_acm.types.public_certificate_authority._serialize_aws_json_1_1(
                 value["PublicCertificateAuthority"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_aws_json_1_1(value: CertificateAuthority) -> dict:
         raise SerializationError("CertificateAuthority: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
+def _deserialize_aws_json_1_1(data: dict) -> CertificateAuthority:
     if data.get("PublicCertificateAuthority") is not None:
         import capo_acm.types.public_certificate_authority
 
         return {
-            "PublicCertificateAuthority": capo_acm.types.public_certificate_authority.deserialize_aws_json_1_1(
+            "PublicCertificateAuthority": capo_acm.types.public_certificate_authority._deserialize_aws_json_1_1(
                 data["PublicCertificateAuthority"]
             )
         }

@@ -11,7 +11,7 @@ LayoutPreviewList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> LayoutPreviewList:
+def _deserialize_cbor(data: list) -> LayoutPreviewList:
     import capo_partnercentral_marketing.types.layout_preview
 
     out: LayoutPreviewList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> LayoutPreviewList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.layout_preview.deserialize_cbor(item)
+            capo_partnercentral_marketing.types.layout_preview._deserialize_cbor(item)
         )
     return out

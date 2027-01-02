@@ -24,7 +24,7 @@ class ShardDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ShardDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ShardDetail:
     out: ShardDetail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ShardDetail:
         import capo_memorydb.types.shard_configuration
 
         out["configuration"] = (
-            capo_memorydb.types.shard_configuration.deserialize_aws_json_1_1(
+            capo_memorydb.types.shard_configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ShardDetail:
         import capo_memorydb.types.t_stamp
 
         out["snapshot_creation_time"] = (
-            capo_memorydb.types.t_stamp.deserialize_aws_json_1_1(
+            capo_memorydb.types.t_stamp._deserialize_aws_json_1_1(
                 data["SnapshotCreationTime"]
             )
         )
@@ -50,22 +50,24 @@ def deserialize_aws_json_1_1(data: dict) -> ShardDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ShardDetail:
+def _deserialize_cbor(data: dict) -> ShardDetail:
     out: ShardDetail = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Configuration") is not None:
         import capo_memorydb.types.shard_configuration
 
-        out["configuration"] = capo_memorydb.types.shard_configuration.deserialize_cbor(
-            data["Configuration"]
+        out["configuration"] = (
+            capo_memorydb.types.shard_configuration._deserialize_cbor(
+                data["Configuration"]
+            )
         )
     if data.get("Size") is not None:
         out["size"] = data["Size"]
     if data.get("SnapshotCreationTime") is not None:
         import capo_memorydb.types.t_stamp
 
-        out["snapshot_creation_time"] = capo_memorydb.types.t_stamp.deserialize_cbor(
+        out["snapshot_creation_time"] = capo_memorydb.types.t_stamp._deserialize_cbor(
             data["SnapshotCreationTime"]
         )
     return out

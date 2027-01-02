@@ -16,26 +16,26 @@ class TranscriptFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscriptFilter) -> dict:
+def _serialize_json(value: TranscriptFilter) -> dict:
     out: dict = {}
     if "lex_transcript_filter" in value:
         import capo_lex_models_v2.types.lex_transcript_filter
 
         out["lexTranscriptFilter"] = (
-            capo_lex_models_v2.types.lex_transcript_filter.serialize_json(
+            capo_lex_models_v2.types.lex_transcript_filter._serialize_json(
                 value["lex_transcript_filter"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TranscriptFilter:
+def _deserialize_json(data: dict) -> TranscriptFilter:
     out: TranscriptFilter = {}  # type: ignore[typeddict-item]
     if data.get("lexTranscriptFilter") is not None:
         import capo_lex_models_v2.types.lex_transcript_filter
 
         out["lex_transcript_filter"] = (
-            capo_lex_models_v2.types.lex_transcript_filter.deserialize_json(
+            capo_lex_models_v2.types.lex_transcript_filter._deserialize_json(
                 data["lexTranscriptFilter"]
             )
         )

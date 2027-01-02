@@ -14,13 +14,13 @@ class QueryTextInputData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTextInputData) -> dict:
+def _serialize_json(value: QueryTextInputData) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     return out
 
 
-def redact_sensitive(value: QueryTextInputData) -> dict[str, Any]:
+def _redact_sensitive(value: QueryTextInputData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

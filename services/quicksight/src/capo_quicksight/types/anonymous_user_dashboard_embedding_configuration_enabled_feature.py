@@ -8,7 +8,7 @@ AnonymousUserDashboardEmbeddingConfigurationEnabledFeature: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AnonymousUserDashboardEmbeddingConfigurationEnabledFeature,
 ) -> str:
     return value

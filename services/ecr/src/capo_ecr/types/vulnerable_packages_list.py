@@ -11,12 +11,12 @@ VulnerablePackagesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VulnerablePackagesList:
+def _deserialize_aws_json_1_1(data: list) -> VulnerablePackagesList:
     import capo_ecr.types.vulnerable_package
 
     out: VulnerablePackagesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecr.types.vulnerable_package.deserialize_aws_json_1_1(item))
+        out.append(capo_ecr.types.vulnerable_package._deserialize_aws_json_1_1(item))
     return out

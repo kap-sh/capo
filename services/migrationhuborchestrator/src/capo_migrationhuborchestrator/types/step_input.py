@@ -42,7 +42,7 @@ StepInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StepInput) -> dict:
+def _serialize_json(value: StepInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StepInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: StepInput) -> dict:
         import capo_migrationhuborchestrator.types.string_list
 
         return {
-            "listOfStringsValue": capo_migrationhuborchestrator.types.string_list.serialize_json(
+            "listOfStringsValue": capo_migrationhuborchestrator.types.string_list._serialize_json(
                 value["listOfStringsValue"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: StepInput) -> dict:
         import capo_migrationhuborchestrator.types.string_map
 
         return {
-            "mapOfStringValue": capo_migrationhuborchestrator.types.string_map.serialize_json(
+            "mapOfStringValue": capo_migrationhuborchestrator.types.string_map._serialize_json(
                 value["mapOfStringValue"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: StepInput) -> dict:
         raise SerializationError("StepInput: no variant present")
 
 
-def deserialize_json(data: dict) -> StepInput:
+def _deserialize_json(data: dict) -> StepInput:
     if data.get("integerValue") is not None:
         return {"integerValue": data["integerValue"]}
     elif data.get("stringValue") is not None:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> StepInput:
         import capo_migrationhuborchestrator.types.string_list
 
         return {
-            "listOfStringsValue": capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            "listOfStringsValue": capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["listOfStringsValue"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> StepInput:
         import capo_migrationhuborchestrator.types.string_map
 
         return {
-            "mapOfStringValue": capo_migrationhuborchestrator.types.string_map.deserialize_json(
+            "mapOfStringValue": capo_migrationhuborchestrator.types.string_map._deserialize_json(
                 data["mapOfStringValue"]
             )
         }

@@ -19,13 +19,13 @@ class Customer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Customer) -> dict:
+def _serialize_aws_json_1_0(value: Customer) -> dict:
     out: dict = {}
     if "account" in value:
         import capo_partnercentral_selling.types.account
 
         out["Account"] = (
-            capo_partnercentral_selling.types.account.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.account._serialize_aws_json_1_0(
                 value["account"]
             )
         )
@@ -33,20 +33,20 @@ def serialize_aws_json_1_0(value: Customer) -> dict:
         import capo_partnercentral_selling.types.customer_contacts_list
 
         out["Contacts"] = (
-            capo_partnercentral_selling.types.customer_contacts_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_contacts_list._serialize_aws_json_1_0(
                 value["contacts"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Customer:
+def _deserialize_aws_json_1_0(data: dict) -> Customer:
     out: Customer = {}  # type: ignore[typeddict-item]
     if data.get("Account") is not None:
         import capo_partnercentral_selling.types.account
 
         out["account"] = (
-            capo_partnercentral_selling.types.account.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.account._deserialize_aws_json_1_0(
                 data["Account"]
             )
         )
@@ -54,26 +54,26 @@ def deserialize_aws_json_1_0(data: dict) -> Customer:
         import capo_partnercentral_selling.types.customer_contacts_list
 
         out["contacts"] = (
-            capo_partnercentral_selling.types.customer_contacts_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_contacts_list._deserialize_aws_json_1_0(
                 data["Contacts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Customer) -> dict[str, Any]:
+def _redact_sensitive(value: Customer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "account" in value:
         import capo_partnercentral_selling.types.account
 
-        out["account"] = capo_partnercentral_selling.types.account.redact_sensitive(
+        out["account"] = capo_partnercentral_selling.types.account._redact_sensitive(
             value["account"]
         )
     if "contacts" in value:
         import capo_partnercentral_selling.types.customer_contacts_list
 
         out["contacts"] = (
-            capo_partnercentral_selling.types.customer_contacts_list.redact_sensitive(
+            capo_partnercentral_selling.types.customer_contacts_list._redact_sensitive(
                 value["contacts"]
             )
         )

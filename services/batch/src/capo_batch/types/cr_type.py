@@ -12,9 +12,9 @@ CRType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CRType) -> str:
+def _serialize_json(value: CRType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CRType:
+def _deserialize_json(data: str) -> CRType:
     return cast(CRType, data)

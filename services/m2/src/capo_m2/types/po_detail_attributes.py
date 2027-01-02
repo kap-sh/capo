@@ -11,7 +11,7 @@ class PoDetailAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PoDetailAttributes:
+def _deserialize_json(data: dict) -> PoDetailAttributes:
     out: PoDetailAttributes = {}  # type: ignore[typeddict-item]
     if data.get("format") is not None:
         out["format"] = data["format"]

@@ -30,7 +30,7 @@ class WrappedKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WrappedKey:
+def _deserialize_aws_json_1_0(data: dict) -> WrappedKey:
     out: WrappedKey = {}  # type: ignore[typeddict-item]
     if data.get("WrappingKeyArn") is not None:
         out["wrapping_key_arn"] = data["WrappingKeyArn"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> WrappedKey:
         import capo_payment_cryptography.types.wrapped_key_material_format
 
         out["wrapped_key_material_format"] = (
-            capo_payment_cryptography.types.wrapped_key_material_format.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.wrapped_key_material_format._deserialize_aws_json_1_0(
                 data["WrappedKeyMaterialFormat"]
             )
         )
@@ -61,14 +61,14 @@ def deserialize_aws_json_1_0(data: dict) -> WrappedKey:
         import capo_payment_cryptography.types.key_check_value_algorithm
 
         out["key_check_value_algorithm"] = (
-            capo_payment_cryptography.types.key_check_value_algorithm.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.key_check_value_algorithm._deserialize_aws_json_1_0(
                 data["KeyCheckValueAlgorithm"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WrappedKey) -> dict[str, Any]:
+def _redact_sensitive(value: WrappedKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key_material" in value:
         out["key_material"] = "*** Sensitive Data Redacted ***"

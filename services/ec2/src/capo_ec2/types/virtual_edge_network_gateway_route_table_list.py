@@ -13,20 +13,20 @@ VirtualEdgeNetworkGatewayRouteTableList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTableList:
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteTableList:
     import capo_ec2.types.virtual_edge_network_gateway_route_table
 
     out: VirtualEdgeNetworkGatewayRouteTableList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.virtual_edge_network_gateway_route_table.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_table._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> VirtualEdgeNetworkGatewayRouteTableList:
     import capo_ec2.types.virtual_edge_network_gateway_route_table
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: VirtualEdgeNetworkGatewayRouteTableList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.virtual_edge_network_gateway_route_table.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_table._deserialize_ec2_query(
                 child
             )
         )

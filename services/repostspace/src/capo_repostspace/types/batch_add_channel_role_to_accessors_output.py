@@ -17,13 +17,13 @@ class BatchAddChannelRoleToAccessorsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAddChannelRoleToAccessorsOutput:
+def _deserialize_json(data: dict) -> BatchAddChannelRoleToAccessorsOutput:
     out: BatchAddChannelRoleToAccessorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("addedAccessorIds") is not None:
         import capo_repostspace.types.accessor_id_list
 
         out["added_accessor_ids"] = (
-            capo_repostspace.types.accessor_id_list.deserialize_json(
+            capo_repostspace.types.accessor_id_list._deserialize_json(
                 data["addedAccessorIds"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> BatchAddChannelRoleToAccessorsOutput:
     if data.get("errors") is not None:
         import capo_repostspace.types.batch_error_list
 
-        out["errors"] = capo_repostspace.types.batch_error_list.deserialize_json(
+        out["errors"] = capo_repostspace.types.batch_error_list._deserialize_json(
             data["errors"]
         )
     else:

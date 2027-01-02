@@ -22,13 +22,13 @@ class DescribePackagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribePackagesRequest) -> dict:
+def _serialize_json(value: DescribePackagesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_elasticsearch_service.types.describe_packages_filter_list
 
         out["Filters"] = (
-            capo_elasticsearch_service.types.describe_packages_filter_list.serialize_json(
+            capo_elasticsearch_service.types.describe_packages_filter_list._serialize_json(
                 value["filters"]
             )
         )

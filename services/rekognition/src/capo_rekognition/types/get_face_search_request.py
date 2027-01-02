@@ -23,7 +23,7 @@ class GetFaceSearchRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFaceSearchRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFaceSearchRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     if "max_results" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: GetFaceSearchRequest) -> dict:
         import capo_rekognition.types.face_search_sort_by
 
         out["SortBy"] = (
-            capo_rekognition.types.face_search_sort_by.serialize_aws_json_1_1(
+            capo_rekognition.types.face_search_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )

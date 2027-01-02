@@ -96,7 +96,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_pcs.types.create_cluster_request.CreateClusterRequest = {
@@ -166,7 +166,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_pcs.types.update_cluster_request.UpdateClusterRequest = {
@@ -225,7 +225,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_pcs.types.delete_cluster_request.DeleteClusterRequest = {
@@ -278,7 +278,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCluster")
         )
         input_: capo_pcs.types.get_cluster_request.GetClusterRequest = {
@@ -331,11 +331,11 @@ class ClusterResource:
         ) -> dict[str, Any]:
             import capo_pcs.types.register_compute_node_group_instance_response
 
-            return capo_pcs.types.register_compute_node_group_instance_response.redact_sensitive(
+            return capo_pcs.types.register_compute_node_group_instance_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterComputeNodeGroupInstance", redact_output=_redact_output
@@ -391,7 +391,7 @@ class ClusterResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_pcs.types.list_clusters_request.ListClustersRequest = {}
@@ -463,7 +463,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_pcs.types.create_cluster_request.CreateClusterRequest = {
@@ -534,7 +534,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCluster")
         )
         input_: capo_pcs.types.update_cluster_request.UpdateClusterRequest = {
@@ -594,7 +594,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_pcs.types.delete_cluster_request.DeleteClusterRequest = {
@@ -648,7 +648,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCluster")
         )
         input_: capo_pcs.types.get_cluster_request.GetClusterRequest = {
@@ -702,11 +702,11 @@ class AsyncClusterResource:
         ) -> dict[str, Any]:
             import capo_pcs.types.register_compute_node_group_instance_response
 
-            return capo_pcs.types.register_compute_node_group_instance_response.redact_sensitive(
+            return capo_pcs.types.register_compute_node_group_instance_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterComputeNodeGroupInstance", redact_output=_redact_output
@@ -763,7 +763,7 @@ class AsyncClusterResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_pcs.types.list_clusters_request.ListClustersRequest = {}

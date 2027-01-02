@@ -20,17 +20,17 @@ class LocalSecondaryIndex(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LocalSecondaryIndex) -> dict:
+def _serialize_aws_json_1_0(value: LocalSecondaryIndex) -> dict:
     out: dict = {}
     out["IndexName"] = value["index_name"]
     import capo_dynamodb.types.key_schema
 
-    out["KeySchema"] = capo_dynamodb.types.key_schema.serialize_aws_json_1_0(
+    out["KeySchema"] = capo_dynamodb.types.key_schema._serialize_aws_json_1_0(
         value["key_schema"]
     )
     import capo_dynamodb.types.projection
 
-    out["Projection"] = capo_dynamodb.types.projection.serialize_aws_json_1_0(
+    out["Projection"] = capo_dynamodb.types.projection._serialize_aws_json_1_0(
         value["projection"]
     )
     return out

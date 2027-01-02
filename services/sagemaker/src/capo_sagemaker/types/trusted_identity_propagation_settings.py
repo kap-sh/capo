@@ -14,23 +14,23 @@ class TrustedIdentityPropagationSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedIdentityPropagationSettings) -> dict:
+def _serialize_aws_json_1_1(value: TrustedIdentityPropagationSettings) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_sagemaker.types.feature_status
 
-        out["Status"] = capo_sagemaker.types.feature_status.serialize_aws_json_1_1(
+        out["Status"] = capo_sagemaker.types.feature_status._serialize_aws_json_1_1(
             value["status"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrustedIdentityPropagationSettings:
+def _deserialize_aws_json_1_1(data: dict) -> TrustedIdentityPropagationSettings:
     out: TrustedIdentityPropagationSettings = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.feature_status
 
-        out["status"] = capo_sagemaker.types.feature_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sagemaker.types.feature_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

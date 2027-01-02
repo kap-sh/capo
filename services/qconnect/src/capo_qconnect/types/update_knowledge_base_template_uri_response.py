@@ -16,26 +16,26 @@ class UpdateKnowledgeBaseTemplateUriResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateKnowledgeBaseTemplateUriResponse:
+def _deserialize_json(data: dict) -> UpdateKnowledgeBaseTemplateUriResponse:
     out: UpdateKnowledgeBaseTemplateUriResponse = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBase") is not None:
         import capo_qconnect.types.knowledge_base_data
 
         out["knowledge_base"] = (
-            capo_qconnect.types.knowledge_base_data.deserialize_json(
+            capo_qconnect.types.knowledge_base_data._deserialize_json(
                 data["knowledgeBase"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateKnowledgeBaseTemplateUriResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateKnowledgeBaseTemplateUriResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base" in value:
         import capo_qconnect.types.knowledge_base_data
 
         out["knowledge_base"] = (
-            capo_qconnect.types.knowledge_base_data.redact_sensitive(
+            capo_qconnect.types.knowledge_base_data._redact_sensitive(
                 value["knowledge_base"]
             )
         )

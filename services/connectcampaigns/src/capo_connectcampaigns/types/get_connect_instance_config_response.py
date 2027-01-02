@@ -15,13 +15,13 @@ class GetConnectInstanceConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetConnectInstanceConfigResponse:
+def _deserialize_json(data: dict) -> GetConnectInstanceConfigResponse:
     out: GetConnectInstanceConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("connectInstanceConfig") is not None:
         import capo_connectcampaigns.types.instance_config
 
         out["connect_instance_config"] = (
-            capo_connectcampaigns.types.instance_config.deserialize_json(
+            capo_connectcampaigns.types.instance_config._deserialize_json(
                 data["connectInstanceConfig"]
             )
         )

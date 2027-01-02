@@ -16,26 +16,26 @@ class DescribeAssociationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAssociationResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAssociationResult:
     out: DescribeAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("AssociationDescription") is not None:
         import capo_ssm.types.association_description
 
         out["association_description"] = (
-            capo_ssm.types.association_description.deserialize_aws_json_1_1(
+            capo_ssm.types.association_description._deserialize_aws_json_1_1(
                 data["AssociationDescription"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeAssociationResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeAssociationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "association_description" in value:
         import capo_ssm.types.association_description
 
         out["association_description"] = (
-            capo_ssm.types.association_description.redact_sensitive(
+            capo_ssm.types.association_description._redact_sensitive(
                 value["association_description"]
             )
         )

@@ -6,5 +6,5 @@ CatalogType: TypeAlias = Literal["GLUE",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> CatalogType:
+def _deserialize_json(data: str) -> CatalogType:
     return cast(CatalogType, data)

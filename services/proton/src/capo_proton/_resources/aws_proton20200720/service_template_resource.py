@@ -95,7 +95,7 @@ class ServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_input
 
-            return capo_proton.types.create_service_template_input.redact_sensitive(
+            return capo_proton.types.create_service_template_input._redact_sensitive(
                 input_
             )
 
@@ -104,11 +104,11 @@ class ServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_output
 
-            return capo_proton.types.create_service_template_output.redact_sensitive(
+            return capo_proton.types.create_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceTemplate",
@@ -177,11 +177,11 @@ class ServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_service_template_output
 
-            return capo_proton.types.get_service_template_output.redact_sensitive(
+            return capo_proton.types.get_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetServiceTemplate", redact_output=_redact_output),
         )
@@ -241,7 +241,7 @@ class ServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_input
 
-            return capo_proton.types.update_service_template_input.redact_sensitive(
+            return capo_proton.types.update_service_template_input._redact_sensitive(
                 input_
             )
 
@@ -250,11 +250,11 @@ class ServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_output
 
-            return capo_proton.types.update_service_template_output.redact_sensitive(
+            return capo_proton.types.update_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServiceTemplate",
@@ -318,11 +318,11 @@ class ServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_template_output
 
-            return capo_proton.types.delete_service_template_output.redact_sensitive(
+            return capo_proton.types.delete_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteServiceTemplate", redact_output=_redact_output),
         )
@@ -380,11 +380,11 @@ class ServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_templates_output
 
-            return capo_proton.types.list_service_templates_output.redact_sensitive(
+            return capo_proton.types.list_service_templates_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServiceTemplates", redact_output=_redact_output),
         )
@@ -460,7 +460,7 @@ class AsyncServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_input
 
-            return capo_proton.types.create_service_template_input.redact_sensitive(
+            return capo_proton.types.create_service_template_input._redact_sensitive(
                 input_
             )
 
@@ -469,11 +469,11 @@ class AsyncServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.create_service_template_output
 
-            return capo_proton.types.create_service_template_output.redact_sensitive(
+            return capo_proton.types.create_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceTemplate",
@@ -543,11 +543,11 @@ class AsyncServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.get_service_template_output
 
-            return capo_proton.types.get_service_template_output.redact_sensitive(
+            return capo_proton.types.get_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetServiceTemplate", redact_output=_redact_output),
         )
@@ -608,7 +608,7 @@ class AsyncServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_input
 
-            return capo_proton.types.update_service_template_input.redact_sensitive(
+            return capo_proton.types.update_service_template_input._redact_sensitive(
                 input_
             )
 
@@ -617,11 +617,11 @@ class AsyncServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.update_service_template_output
 
-            return capo_proton.types.update_service_template_output.redact_sensitive(
+            return capo_proton.types.update_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateServiceTemplate",
@@ -686,11 +686,11 @@ class AsyncServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.delete_service_template_output
 
-            return capo_proton.types.delete_service_template_output.redact_sensitive(
+            return capo_proton.types.delete_service_template_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteServiceTemplate", redact_output=_redact_output),
         )
@@ -749,11 +749,11 @@ class AsyncServiceTemplateResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_service_templates_output
 
-            return capo_proton.types.list_service_templates_output.redact_sensitive(
+            return capo_proton.types.list_service_templates_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListServiceTemplates", redact_output=_redact_output),
         )

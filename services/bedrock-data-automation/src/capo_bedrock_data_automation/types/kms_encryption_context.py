@@ -13,14 +13,14 @@ KmsEncryptionContext: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: KmsEncryptionContext) -> dict:
+def _serialize_json(input_to_serialize: KmsEncryptionContext) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> KmsEncryptionContext:
+def _deserialize_json(data: dict) -> KmsEncryptionContext:
     out: KmsEncryptionContext = {}
     for key, value in data.items():
         if value is None:

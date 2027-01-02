@@ -19,13 +19,13 @@ class ListInstanceProfilesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInstanceProfilesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListInstanceProfilesResult:
     out: ListInstanceProfilesResult = {}  # type: ignore[typeddict-item]
     if data.get("instanceProfiles") is not None:
         import capo_device_farm.types.instance_profiles
 
         out["instance_profiles"] = (
-            capo_device_farm.types.instance_profiles.deserialize_aws_json_1_1(
+            capo_device_farm.types.instance_profiles._deserialize_aws_json_1_1(
                 data["instanceProfiles"]
             )
         )

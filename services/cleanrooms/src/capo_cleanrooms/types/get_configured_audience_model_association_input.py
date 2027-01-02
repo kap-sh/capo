@@ -19,6 +19,6 @@ class GetConfiguredAudienceModelAssociationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfiguredAudienceModelAssociationInput) -> dict:
+def _serialize_json(value: GetConfiguredAudienceModelAssociationInput) -> dict:
     out: dict = {}
     return out

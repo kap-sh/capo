@@ -38,7 +38,7 @@ class ListAuditFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAuditFindingsRequest) -> dict:
+def _serialize_json(value: ListAuditFindingsRequest) -> dict:
     out: dict = {}
     if "task_id" in value:
         out["taskId"] = value["task_id"]
@@ -47,7 +47,7 @@ def serialize_json(value: ListAuditFindingsRequest) -> dict:
     if "resource_identifier" in value:
         import capo_iot.types.resource_identifier
 
-        out["resourceIdentifier"] = capo_iot.types.resource_identifier.serialize_json(
+        out["resourceIdentifier"] = capo_iot.types.resource_identifier._serialize_json(
             value["resource_identifier"]
         )
     if "max_results" in value:
@@ -57,11 +57,11 @@ def serialize_json(value: ListAuditFindingsRequest) -> dict:
     if "start_time" in value:
         import capo_iot.types.timestamp
 
-        out["startTime"] = capo_iot.types.timestamp.serialize_json(value["start_time"])
+        out["startTime"] = capo_iot.types.timestamp._serialize_json(value["start_time"])
     if "end_time" in value:
         import capo_iot.types.timestamp
 
-        out["endTime"] = capo_iot.types.timestamp.serialize_json(value["end_time"])
+        out["endTime"] = capo_iot.types.timestamp._serialize_json(value["end_time"])
     if "list_suppressed_findings" in value:
         out["listSuppressedFindings"] = value["list_suppressed_findings"]
     return out

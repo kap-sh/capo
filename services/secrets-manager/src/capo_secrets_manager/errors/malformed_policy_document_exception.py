@@ -16,7 +16,7 @@ class MalformedPolicyDocumentException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MalformedPolicyDocumentException_:
+def _deserialize_aws_json_1_1(data: dict) -> MalformedPolicyDocumentException_:
     out: MalformedPolicyDocumentException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -46,7 +46,7 @@ class MalformedPolicyDocumentException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "MalformedPolicyDocumentException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

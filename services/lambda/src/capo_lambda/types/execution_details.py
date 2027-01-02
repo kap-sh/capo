@@ -14,14 +14,14 @@ class ExecutionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionDetails:
+def _deserialize_json(data: dict) -> ExecutionDetails:
     out: ExecutionDetails = {}  # type: ignore[typeddict-item]
     if data.get("InputPayload") is not None:
         out["input_payload"] = data["InputPayload"]
     return out
 
 
-def redact_sensitive(value: ExecutionDetails) -> dict[str, Any]:
+def _redact_sensitive(value: ExecutionDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_payload" in value:
         out["input_payload"] = "*** Sensitive Data Redacted ***"

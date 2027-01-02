@@ -9,9 +9,9 @@ FirewallRulesFailOpenType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirewallRulesFailOpenType) -> str:
+def _serialize_json(value: FirewallRulesFailOpenType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FirewallRulesFailOpenType:
+def _deserialize_json(data: str) -> FirewallRulesFailOpenType:
     return cast(FirewallRulesFailOpenType, data)

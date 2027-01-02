@@ -44,7 +44,7 @@ class GetServiceSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetServiceSettingsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetServiceSettingsResponse:
     out: GetServiceSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("S3BucketArn") is not None:
         out["s3_bucket_arn"] = data["S3BucketArn"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetServiceSettingsResponse:
         import capo_license_manager.types.organization_configuration
 
         out["organization_configuration"] = (
-            capo_license_manager.types.organization_configuration.deserialize_aws_json_1_1(
+            capo_license_manager.types.organization_configuration._deserialize_aws_json_1_1(
                 data["OrganizationConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetServiceSettingsResponse:
         import capo_license_manager.types.string_list
 
         out["cross_region_discovery_source_regions"] = (
-            capo_license_manager.types.string_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.string_list._deserialize_aws_json_1_1(
                 data["CrossRegionDiscoverySourceRegions"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetServiceSettingsResponse:
         import capo_license_manager.types.service_status
 
         out["service_status"] = (
-            capo_license_manager.types.service_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.service_status._deserialize_aws_json_1_1(
                 data["ServiceStatus"]
             )
         )

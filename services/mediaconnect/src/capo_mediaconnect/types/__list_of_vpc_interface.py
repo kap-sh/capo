@@ -11,12 +11,12 @@ __listOfVpcInterface: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfVpcInterface:
+def _deserialize_json(data: list) -> __listOfVpcInterface:
     import capo_mediaconnect.types.vpc_interface
 
     out: __listOfVpcInterface = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconnect.types.vpc_interface.deserialize_json(item))
+        out.append(capo_mediaconnect.types.vpc_interface._deserialize_json(item))
     return out

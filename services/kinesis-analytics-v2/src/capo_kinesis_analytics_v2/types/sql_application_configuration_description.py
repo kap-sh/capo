@@ -26,13 +26,13 @@ class SqlApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SqlApplicationConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> SqlApplicationConfigurationDescription:
     out: SqlApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("InputDescriptions") is not None:
         import capo_kinesis_analytics_v2.types.input_descriptions
 
         out["input_descriptions"] = (
-            capo_kinesis_analytics_v2.types.input_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.input_descriptions._deserialize_aws_json_1_1(
                 data["InputDescriptions"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> SqlApplicationConfigurationDescripti
         import capo_kinesis_analytics_v2.types.output_descriptions
 
         out["output_descriptions"] = (
-            capo_kinesis_analytics_v2.types.output_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.output_descriptions._deserialize_aws_json_1_1(
                 data["OutputDescriptions"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> SqlApplicationConfigurationDescripti
         import capo_kinesis_analytics_v2.types.reference_data_source_descriptions
 
         out["reference_data_source_descriptions"] = (
-            capo_kinesis_analytics_v2.types.reference_data_source_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.reference_data_source_descriptions._deserialize_aws_json_1_1(
                 data["ReferenceDataSourceDescriptions"]
             )
         )

@@ -11,9 +11,9 @@ TrackingAssetArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrackingAssetArns) -> list:
+def _serialize_json(value: TrackingAssetArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TrackingAssetArns:
+def _deserialize_json(data: list) -> TrackingAssetArns:
     return [item for item in data if item is not None]

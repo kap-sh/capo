@@ -22,7 +22,7 @@ class Invitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Invitation:
+def _deserialize_json(data: dict) -> Invitation:
     out: Invitation = {}  # type: ignore[typeddict-item]
     if data.get("AccountId") is not None:
         out["account_id"] = data["AccountId"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> Invitation:
     if data.get("InvitedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["invited_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["invited_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["InvitedAt"]
         )
     if data.get("MemberStatus") is not None:

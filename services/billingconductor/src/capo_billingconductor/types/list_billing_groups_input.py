@@ -29,7 +29,7 @@ class ListBillingGroupsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBillingGroupsInput) -> dict:
+def _serialize_json(value: ListBillingGroupsInput) -> dict:
     out: dict = {}
     if "billing_period" in value:
         out["BillingPeriod"] = value["billing_period"]
@@ -41,7 +41,7 @@ def serialize_json(value: ListBillingGroupsInput) -> dict:
         import capo_billingconductor.types.list_billing_groups_filter
 
         out["Filters"] = (
-            capo_billingconductor.types.list_billing_groups_filter.serialize_json(
+            capo_billingconductor.types.list_billing_groups_filter._serialize_json(
                 value["filters"]
             )
         )

@@ -12,9 +12,9 @@ OpenZFSDeploymentType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSDeploymentType) -> str:
+def _serialize_aws_json_1_1(value: OpenZFSDeploymentType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OpenZFSDeploymentType:
+def _deserialize_aws_json_1_1(data: str) -> OpenZFSDeploymentType:
     return cast(OpenZFSDeploymentType, data)

@@ -22,19 +22,19 @@ class UserSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserSetting) -> dict:
+def _serialize_aws_json_1_1(value: UserSetting) -> dict:
     out: dict = {}
     import capo_workspaces.types.user_setting_action_enum
 
     out["Action"] = (
-        capo_workspaces.types.user_setting_action_enum.serialize_aws_json_1_1(
+        capo_workspaces.types.user_setting_action_enum._serialize_aws_json_1_1(
             value["action"]
         )
     )
     import capo_workspaces.types.user_setting_permission_enum
 
     out["Permission"] = (
-        capo_workspaces.types.user_setting_permission_enum.serialize_aws_json_1_1(
+        capo_workspaces.types.user_setting_permission_enum._serialize_aws_json_1_1(
             value["permission"]
         )
     )
@@ -43,13 +43,13 @@ def serialize_aws_json_1_1(value: UserSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserSetting:
+def _deserialize_aws_json_1_1(data: dict) -> UserSetting:
     out: UserSetting = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_workspaces.types.user_setting_action_enum
 
         out["action"] = (
-            capo_workspaces.types.user_setting_action_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.user_setting_action_enum._deserialize_aws_json_1_1(
                 data["Action"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserSetting:
         import capo_workspaces.types.user_setting_permission_enum
 
         out["permission"] = (
-            capo_workspaces.types.user_setting_permission_enum.deserialize_aws_json_1_1(
+            capo_workspaces.types.user_setting_permission_enum._deserialize_aws_json_1_1(
                 data["Permission"]
             )
         )
@@ -80,17 +80,17 @@ def deserialize_aws_json_1_1(data: dict) -> UserSetting:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UserSetting) -> dict:
+def _serialize_cbor(value: UserSetting) -> dict:
     out: dict = {}
     import capo_workspaces.types.user_setting_action_enum
 
-    out["Action"] = capo_workspaces.types.user_setting_action_enum.serialize_cbor(
+    out["Action"] = capo_workspaces.types.user_setting_action_enum._serialize_cbor(
         value["action"]
     )
     import capo_workspaces.types.user_setting_permission_enum
 
     out["Permission"] = (
-        capo_workspaces.types.user_setting_permission_enum.serialize_cbor(
+        capo_workspaces.types.user_setting_permission_enum._serialize_cbor(
             value["permission"]
         )
     )
@@ -99,13 +99,15 @@ def serialize_cbor(value: UserSetting) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UserSetting:
+def _deserialize_cbor(data: dict) -> UserSetting:
     out: UserSetting = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_workspaces.types.user_setting_action_enum
 
-        out["action"] = capo_workspaces.types.user_setting_action_enum.deserialize_cbor(
-            data["Action"]
+        out["action"] = (
+            capo_workspaces.types.user_setting_action_enum._deserialize_cbor(
+                data["Action"]
+            )
         )
     else:
         import typing
@@ -117,7 +119,7 @@ def deserialize_cbor(data: dict) -> UserSetting:
         import capo_workspaces.types.user_setting_permission_enum
 
         out["permission"] = (
-            capo_workspaces.types.user_setting_permission_enum.deserialize_cbor(
+            capo_workspaces.types.user_setting_permission_enum._deserialize_cbor(
                 data["Permission"]
             )
         )

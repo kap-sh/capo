@@ -17,7 +17,7 @@ class AssetBundleExportJobRefreshScheduleOverrideProperties(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AssetBundleExportJobRefreshScheduleOverrideProperties,
 ) -> dict:
     out: dict = {}
@@ -25,14 +25,14 @@ def serialize_json(
     import capo_quicksight.types.asset_bundle_export_job_refresh_schedule_property_to_override_list
 
     out["Properties"] = (
-        capo_quicksight.types.asset_bundle_export_job_refresh_schedule_property_to_override_list.serialize_json(
+        capo_quicksight.types.asset_bundle_export_job_refresh_schedule_property_to_override_list._serialize_json(
             value["properties"]
         )
     )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AssetBundleExportJobRefreshScheduleOverrideProperties:
     out: AssetBundleExportJobRefreshScheduleOverrideProperties = {}  # type: ignore[typeddict-item]
@@ -44,7 +44,7 @@ def deserialize_json(
         import capo_quicksight.types.asset_bundle_export_job_refresh_schedule_property_to_override_list
 
         out["properties"] = (
-            capo_quicksight.types.asset_bundle_export_job_refresh_schedule_property_to_override_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_export_job_refresh_schedule_property_to_override_list._deserialize_json(
                 data["Properties"]
             )
         )

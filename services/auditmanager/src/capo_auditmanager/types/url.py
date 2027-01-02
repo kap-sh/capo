@@ -17,7 +17,7 @@ class URL(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> URL:
+def _deserialize_json(data: dict) -> URL:
     out: URL = {}  # type: ignore[typeddict-item]
     if data.get("hyperlinkName") is not None:
         out["hyperlink_name"] = data["hyperlinkName"]

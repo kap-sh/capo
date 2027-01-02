@@ -13,19 +13,19 @@ ScheduledActionList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ScheduledActionList:
+def _deserialize_query(el: Element) -> ScheduledActionList:
     import capo_redshift.types.scheduled_action
 
     out: ScheduledActionList = []
     for child in el.findall("ScheduledAction"):
-        out.append(capo_redshift.types.scheduled_action.deserialize_query(child))
+        out.append(capo_redshift.types.scheduled_action._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ScheduledActionList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ScheduledActionList:
     import capo_redshift.types.scheduled_action
 
     out: ScheduledActionList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.scheduled_action.deserialize_query(child))
+        out.append(capo_redshift.types.scheduled_action._deserialize_query(child))
     return out

@@ -24,13 +24,13 @@ class WafCloudWatchLogsDeliveryConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WafCloudWatchLogsDeliveryConfig:
+def _deserialize_json(data: dict) -> WafCloudWatchLogsDeliveryConfig:
     out: WafCloudWatchLogsDeliveryConfig = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status
 
         out["status"] = (
-            capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status.deserialize_json(
+            capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> WafCloudWatchLogsDeliveryConfig:
     if data.get("Scope") is not None:
         import capo_amplifygen3.types.waf_log_scope
 
-        out["scope"] = capo_amplifygen3.types.waf_log_scope.deserialize_json(
+        out["scope"] = capo_amplifygen3.types.waf_log_scope._deserialize_json(
             data["Scope"]
         )
     if data.get("LogGroupArn") is not None:

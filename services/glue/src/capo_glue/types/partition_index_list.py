@@ -9,10 +9,10 @@ PartitionIndexList: TypeAlias = list["capo_glue.types.partition_index.PartitionI
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionIndexList) -> list:
+def _serialize_aws_json_1_1(value: PartitionIndexList) -> list:
     import capo_glue.types.partition_index
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.partition_index.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.partition_index._serialize_aws_json_1_1(item))
     return out

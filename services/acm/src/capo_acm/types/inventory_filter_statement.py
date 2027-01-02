@@ -39,7 +39,7 @@ InventoryFilterStatement: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryFilterStatement) -> dict:
+def _serialize_aws_json_1_1(value: InventoryFilterStatement) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InventoryFilterStatement: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: InventoryFilterStatement) -> dict:
         import capo_acm.types.inventory_filter_statement_list
 
         return {
-            "And": capo_acm.types.inventory_filter_statement_list.serialize_aws_json_1_1(
+            "And": capo_acm.types.inventory_filter_statement_list._serialize_aws_json_1_1(
                 value["And"]
             )
         }
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: InventoryFilterStatement) -> dict:
         import capo_acm.types.inventory_filter_statement_list
 
         return {
-            "Or": capo_acm.types.inventory_filter_statement_list.serialize_aws_json_1_1(
+            "Or": capo_acm.types.inventory_filter_statement_list._serialize_aws_json_1_1(
                 value["Or"]
             )
         }
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: InventoryFilterStatement) -> dict:
         import capo_acm.types.inventory_filter_statement
 
         return {
-            "Not": capo_acm.types.inventory_filter_statement.serialize_aws_json_1_1(
+            "Not": capo_acm.types.inventory_filter_statement._serialize_aws_json_1_1(
                 value["Not"]
             )
         }
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: InventoryFilterStatement) -> dict:
         import capo_acm.types.inventory_filter_predicate
 
         return {
-            "Filter": capo_acm.types.inventory_filter_predicate.serialize_aws_json_1_1(
+            "Filter": capo_acm.types.inventory_filter_predicate._serialize_aws_json_1_1(
                 value["Filter"]
             )
         }

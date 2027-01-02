@@ -118,7 +118,7 @@ class FleetAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
+def _deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
     out: FleetAttributes = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -127,14 +127,14 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
     if data.get("FleetType") is not None:
         import capo_gamelift.types.fleet_type
 
-        out["fleet_type"] = capo_gamelift.types.fleet_type.deserialize_aws_json_1_1(
+        out["fleet_type"] = capo_gamelift.types.fleet_type._deserialize_aws_json_1_1(
             data["FleetType"]
         )
     if data.get("InstanceType") is not None:
         import capo_gamelift.types.ec2_instance_type
 
         out["instance_type"] = (
-            capo_gamelift.types.ec2_instance_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.ec2_instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -145,21 +145,21 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("TerminationTime") is not None:
         import capo_gamelift.types.timestamp
 
         out["termination_time"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["TerminationTime"]
             )
         )
     if data.get("Status") is not None:
         import capo_gamelift.types.fleet_status
 
-        out["status"] = capo_gamelift.types.fleet_status.deserialize_aws_json_1_1(
+        out["status"] = capo_gamelift.types.fleet_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("BuildId") is not None:
@@ -177,14 +177,14 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
     if data.get("LogPaths") is not None:
         import capo_gamelift.types.string_list
 
-        out["log_paths"] = capo_gamelift.types.string_list.deserialize_aws_json_1_1(
+        out["log_paths"] = capo_gamelift.types.string_list._deserialize_aws_json_1_1(
             data["LogPaths"]
         )
     if data.get("NewGameSessionProtectionPolicy") is not None:
         import capo_gamelift.types.protection_policy
 
         out["new_game_session_protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_aws_json_1_1(
+            capo_gamelift.types.protection_policy._deserialize_aws_json_1_1(
                 data["NewGameSessionProtectionPolicy"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.operating_system
 
         out["operating_system"] = (
-            capo_gamelift.types.operating_system.deserialize_aws_json_1_1(
+            capo_gamelift.types.operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.resource_creation_limit_policy
 
         out["resource_creation_limit_policy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.deserialize_aws_json_1_1(
+            capo_gamelift.types.resource_creation_limit_policy._deserialize_aws_json_1_1(
                 data["ResourceCreationLimitPolicy"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.metric_group_list
 
         out["metric_groups"] = (
-            capo_gamelift.types.metric_group_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.metric_group_list._deserialize_aws_json_1_1(
                 data["MetricGroups"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.fleet_action_list
 
         out["stopped_actions"] = (
-            capo_gamelift.types.fleet_action_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.fleet_action_list._deserialize_aws_json_1_1(
                 data["StoppedActions"]
             )
         )
@@ -226,21 +226,23 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.certificate_configuration
 
         out["certificate_configuration"] = (
-            capo_gamelift.types.certificate_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.certificate_configuration._deserialize_aws_json_1_1(
                 data["CertificateConfiguration"]
             )
         )
     if data.get("ComputeType") is not None:
         import capo_gamelift.types.compute_type
 
-        out["compute_type"] = capo_gamelift.types.compute_type.deserialize_aws_json_1_1(
-            data["ComputeType"]
+        out["compute_type"] = (
+            capo_gamelift.types.compute_type._deserialize_aws_json_1_1(
+                data["ComputeType"]
+            )
         )
     if data.get("AnywhereConfiguration") is not None:
         import capo_gamelift.types.anywhere_configuration
 
         out["anywhere_configuration"] = (
-            capo_gamelift.types.anywhere_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.anywhere_configuration._deserialize_aws_json_1_1(
                 data["AnywhereConfiguration"]
             )
         )
@@ -248,7 +250,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.instance_role_credentials_provider
 
         out["instance_role_credentials_provider"] = (
-            capo_gamelift.types.instance_role_credentials_provider.deserialize_aws_json_1_1(
+            capo_gamelift.types.instance_role_credentials_provider._deserialize_aws_json_1_1(
                 data["InstanceRoleCredentialsProvider"]
             )
         )
@@ -256,7 +258,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.player_gateway_mode
 
         out["player_gateway_mode"] = (
-            capo_gamelift.types.player_gateway_mode.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_mode._deserialize_aws_json_1_1(
                 data["PlayerGatewayMode"]
             )
         )
@@ -264,7 +266,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
         import capo_gamelift.types.player_gateway_configuration
 
         out["player_gateway_configuration"] = (
-            capo_gamelift.types.player_gateway_configuration.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_configuration._deserialize_aws_json_1_1(
                 data["PlayerGatewayConfiguration"]
             )
         )
@@ -272,7 +274,7 @@ def deserialize_aws_json_1_1(data: dict) -> FleetAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FleetAttributes:
+def _deserialize_cbor(data: dict) -> FleetAttributes:
     out: FleetAttributes = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -281,13 +283,13 @@ def deserialize_cbor(data: dict) -> FleetAttributes:
     if data.get("FleetType") is not None:
         import capo_gamelift.types.fleet_type
 
-        out["fleet_type"] = capo_gamelift.types.fleet_type.deserialize_cbor(
+        out["fleet_type"] = capo_gamelift.types.fleet_type._deserialize_cbor(
             data["FleetType"]
         )
     if data.get("InstanceType") is not None:
         import capo_gamelift.types.ec2_instance_type
 
-        out["instance_type"] = capo_gamelift.types.ec2_instance_type.deserialize_cbor(
+        out["instance_type"] = capo_gamelift.types.ec2_instance_type._deserialize_cbor(
             data["InstanceType"]
         )
     if data.get("Description") is not None:
@@ -297,19 +299,19 @@ def deserialize_cbor(data: dict) -> FleetAttributes:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("TerminationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["termination_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["termination_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["TerminationTime"]
         )
     if data.get("Status") is not None:
         import capo_gamelift.types.fleet_status
 
-        out["status"] = capo_gamelift.types.fleet_status.deserialize_cbor(
+        out["status"] = capo_gamelift.types.fleet_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("BuildId") is not None:
@@ -327,42 +329,46 @@ def deserialize_cbor(data: dict) -> FleetAttributes:
     if data.get("LogPaths") is not None:
         import capo_gamelift.types.string_list
 
-        out["log_paths"] = capo_gamelift.types.string_list.deserialize_cbor(
+        out["log_paths"] = capo_gamelift.types.string_list._deserialize_cbor(
             data["LogPaths"]
         )
     if data.get("NewGameSessionProtectionPolicy") is not None:
         import capo_gamelift.types.protection_policy
 
         out["new_game_session_protection_policy"] = (
-            capo_gamelift.types.protection_policy.deserialize_cbor(
+            capo_gamelift.types.protection_policy._deserialize_cbor(
                 data["NewGameSessionProtectionPolicy"]
             )
         )
     if data.get("OperatingSystem") is not None:
         import capo_gamelift.types.operating_system
 
-        out["operating_system"] = capo_gamelift.types.operating_system.deserialize_cbor(
-            data["OperatingSystem"]
+        out["operating_system"] = (
+            capo_gamelift.types.operating_system._deserialize_cbor(
+                data["OperatingSystem"]
+            )
         )
     if data.get("ResourceCreationLimitPolicy") is not None:
         import capo_gamelift.types.resource_creation_limit_policy
 
         out["resource_creation_limit_policy"] = (
-            capo_gamelift.types.resource_creation_limit_policy.deserialize_cbor(
+            capo_gamelift.types.resource_creation_limit_policy._deserialize_cbor(
                 data["ResourceCreationLimitPolicy"]
             )
         )
     if data.get("MetricGroups") is not None:
         import capo_gamelift.types.metric_group_list
 
-        out["metric_groups"] = capo_gamelift.types.metric_group_list.deserialize_cbor(
+        out["metric_groups"] = capo_gamelift.types.metric_group_list._deserialize_cbor(
             data["MetricGroups"]
         )
     if data.get("StoppedActions") is not None:
         import capo_gamelift.types.fleet_action_list
 
-        out["stopped_actions"] = capo_gamelift.types.fleet_action_list.deserialize_cbor(
-            data["StoppedActions"]
+        out["stopped_actions"] = (
+            capo_gamelift.types.fleet_action_list._deserialize_cbor(
+                data["StoppedActions"]
+            )
         )
     if data.get("InstanceRoleArn") is not None:
         out["instance_role_arn"] = data["InstanceRoleArn"]
@@ -370,21 +376,21 @@ def deserialize_cbor(data: dict) -> FleetAttributes:
         import capo_gamelift.types.certificate_configuration
 
         out["certificate_configuration"] = (
-            capo_gamelift.types.certificate_configuration.deserialize_cbor(
+            capo_gamelift.types.certificate_configuration._deserialize_cbor(
                 data["CertificateConfiguration"]
             )
         )
     if data.get("ComputeType") is not None:
         import capo_gamelift.types.compute_type
 
-        out["compute_type"] = capo_gamelift.types.compute_type.deserialize_cbor(
+        out["compute_type"] = capo_gamelift.types.compute_type._deserialize_cbor(
             data["ComputeType"]
         )
     if data.get("AnywhereConfiguration") is not None:
         import capo_gamelift.types.anywhere_configuration
 
         out["anywhere_configuration"] = (
-            capo_gamelift.types.anywhere_configuration.deserialize_cbor(
+            capo_gamelift.types.anywhere_configuration._deserialize_cbor(
                 data["AnywhereConfiguration"]
             )
         )
@@ -392,7 +398,7 @@ def deserialize_cbor(data: dict) -> FleetAttributes:
         import capo_gamelift.types.instance_role_credentials_provider
 
         out["instance_role_credentials_provider"] = (
-            capo_gamelift.types.instance_role_credentials_provider.deserialize_cbor(
+            capo_gamelift.types.instance_role_credentials_provider._deserialize_cbor(
                 data["InstanceRoleCredentialsProvider"]
             )
         )
@@ -400,7 +406,7 @@ def deserialize_cbor(data: dict) -> FleetAttributes:
         import capo_gamelift.types.player_gateway_mode
 
         out["player_gateway_mode"] = (
-            capo_gamelift.types.player_gateway_mode.deserialize_cbor(
+            capo_gamelift.types.player_gateway_mode._deserialize_cbor(
                 data["PlayerGatewayMode"]
             )
         )
@@ -408,7 +414,7 @@ def deserialize_cbor(data: dict) -> FleetAttributes:
         import capo_gamelift.types.player_gateway_configuration
 
         out["player_gateway_configuration"] = (
-            capo_gamelift.types.player_gateway_configuration.deserialize_cbor(
+            capo_gamelift.types.player_gateway_configuration._deserialize_cbor(
                 data["PlayerGatewayConfiguration"]
             )
         )

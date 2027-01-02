@@ -256,7 +256,7 @@ class DataBrewClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[DataBrewClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -327,7 +327,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteRecipeVersion")
         )
         input_: capo_databrew.types.batch_delete_recipe_version_request.BatchDeleteRecipeVersionRequest = {
@@ -386,7 +386,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataset")
         )
         input_: capo_databrew.types.create_dataset_request.CreateDatasetRequest = {
@@ -479,7 +479,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProfileJob")
         )
         input_: capo_databrew.types.create_profile_job_request.CreateProfileJobRequest = {
@@ -559,7 +559,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProject")
         )
         input_: capo_databrew.types.create_project_request.CreateProjectRequest = {
@@ -621,7 +621,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRecipe")
         )
         input_: capo_databrew.types.create_recipe_request.CreateRecipeRequest = {
@@ -714,7 +714,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRecipeJob")
         )
         input_: capo_databrew.types.create_recipe_job_request.CreateRecipeJobRequest = {
@@ -798,7 +798,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuleset")
         )
         input_: capo_databrew.types.create_ruleset_request.CreateRulesetRequest = {
@@ -857,7 +857,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchedule")
         )
         input_: capo_databrew.types.create_schedule_request.CreateScheduleRequest = {
@@ -909,7 +909,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_databrew.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -956,7 +956,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJob")
         )
         input_: capo_databrew.types.delete_job_request.DeleteJobRequest = {"name": name}
@@ -1001,7 +1001,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_databrew.types.delete_project_request.DeleteProjectRequest = {
@@ -1052,7 +1052,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRecipeVersion")
         )
         input_: capo_databrew.types.delete_recipe_version_request.DeleteRecipeVersionRequest = {
@@ -1100,7 +1100,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuleset")
         )
         input_: capo_databrew.types.delete_ruleset_request.DeleteRulesetRequest = {
@@ -1146,7 +1146,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchedule")
         )
         input_: capo_databrew.types.delete_schedule_request.DeleteScheduleRequest = {
@@ -1192,7 +1192,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataset")
         )
         input_: capo_databrew.types.describe_dataset_request.DescribeDatasetRequest = {
@@ -1238,7 +1238,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJob")
         )
         input_: capo_databrew.types.describe_job_request.DescribeJobRequest = {
@@ -1286,7 +1286,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeJobRun")
         )
         input_: capo_databrew.types.describe_job_run_request.DescribeJobRunRequest = {
@@ -1333,7 +1333,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProject")
         )
         input_: capo_databrew.types.describe_project_request.DescribeProjectRequest = {
@@ -1383,7 +1383,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRecipe")
         )
         input_: capo_databrew.types.describe_recipe_request.DescribeRecipeRequest = {
@@ -1431,7 +1431,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRuleset")
         )
         input_: capo_databrew.types.describe_ruleset_request.DescribeRulesetRequest = {
@@ -1477,7 +1477,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSchedule")
         )
         input_: capo_databrew.types.describe_schedule_request.DescribeScheduleRequest = {
@@ -1526,7 +1526,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_databrew.types.list_datasets_request.ListDatasetsRequest = {}
@@ -1604,7 +1604,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobRuns")
         )
         input_: capo_databrew.types.list_job_runs_request.ListJobRunsRequest = {
@@ -1687,7 +1687,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_databrew.types.list_jobs_request.ListJobsRequest = {}
@@ -1770,7 +1770,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjects")
         )
         input_: capo_databrew.types.list_projects_request.ListProjectsRequest = {}
@@ -1849,7 +1849,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecipes")
         )
         input_: capo_databrew.types.list_recipes_request.ListRecipesRequest = {}
@@ -1932,7 +1932,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecipeVersions")
         )
         input_: capo_databrew.types.list_recipe_versions_request.ListRecipeVersionsRequest = {
@@ -2014,7 +2014,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRulesets")
         )
         input_: capo_databrew.types.list_rulesets_request.ListRulesetsRequest = {}
@@ -2095,7 +2095,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchedules")
         )
         input_: capo_databrew.types.list_schedules_request.ListSchedulesRequest = {}
@@ -2172,7 +2172,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_databrew.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2223,7 +2223,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishRecipe")
         )
         input_: capo_databrew.types.publish_recipe_request.PublishRecipeRequest = {
@@ -2287,11 +2287,11 @@ class DataBrewClient:
         ) -> dict[str, Any]:
             import capo_databrew.types.send_project_session_action_request
 
-            return capo_databrew.types.send_project_session_action_request.redact_sensitive(
+            return capo_databrew.types.send_project_session_action_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendProjectSessionAction", redact_input=_redact_input),
         )
@@ -2350,7 +2350,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartJobRun")
         )
         input_: capo_databrew.types.start_job_run_request.StartJobRunRequest = {
@@ -2409,11 +2409,11 @@ class DataBrewClient:
         ) -> dict[str, Any]:
             import capo_databrew.types.start_project_session_response
 
-            return capo_databrew.types.start_project_session_response.redact_sensitive(
+            return capo_databrew.types.start_project_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartProjectSession", redact_output=_redact_output),
         )
@@ -2464,7 +2464,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopJobRun")
         )
         input_: capo_databrew.types.stop_job_run_request.StopJobRunRequest = {
@@ -2514,7 +2514,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_databrew.types.tag_resource_request.TagResourceRequest = {
@@ -2564,7 +2564,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_databrew.types.untag_resource_request.UntagResourceRequest = {
@@ -2620,7 +2620,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataset")
         )
         input_: capo_databrew.types.update_dataset_request.UpdateDatasetRequest = {
@@ -2705,7 +2705,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProfileJob")
         )
         input_: capo_databrew.types.update_profile_job_request.UpdateProfileJobRequest = {
@@ -2774,7 +2774,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProject")
         )
         input_: capo_databrew.types.update_project_request.UpdateProjectRequest = {
@@ -2829,7 +2829,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecipe")
         )
         input_: capo_databrew.types.update_recipe_request.UpdateRecipeRequest = {
@@ -2910,7 +2910,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecipeJob")
         )
         input_: capo_databrew.types.update_recipe_job_request.UpdateRecipeJobRequest = {
@@ -2981,7 +2981,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuleset")
         )
         input_: capo_databrew.types.update_ruleset_request.UpdateRulesetRequest = {
@@ -3035,7 +3035,7 @@ class DataBrewClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchedule")
         )
         input_: capo_databrew.types.update_schedule_request.UpdateScheduleRequest = {

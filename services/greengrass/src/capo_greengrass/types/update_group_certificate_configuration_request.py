@@ -18,7 +18,7 @@ class UpdateGroupCertificateConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGroupCertificateConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateGroupCertificateConfigurationRequest) -> dict:
     out: dict = {}
     if "certificate_expiry_in_milliseconds" in value:
         out["CertificateExpiryInMilliseconds"] = value[

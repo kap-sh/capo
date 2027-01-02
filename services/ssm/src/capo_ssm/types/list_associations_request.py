@@ -22,13 +22,13 @@ class ListAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAssociationsRequest) -> dict:
     out: dict = {}
     if "association_filter_list" in value:
         import capo_ssm.types.association_filter_list
 
         out["AssociationFilterList"] = (
-            capo_ssm.types.association_filter_list.serialize_aws_json_1_1(
+            capo_ssm.types.association_filter_list._serialize_aws_json_1_1(
                 value["association_filter_list"]
             )
         )

@@ -40,7 +40,7 @@ class SubmitFeedbackRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubmitFeedbackRequest) -> dict:
+def _serialize_json(value: SubmitFeedbackRequest) -> dict:
     out: dict = {}
     out["artifactSourceId"] = value["artifact_source_id"]
     if "subscription_id" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: SubmitFeedbackRequest) -> dict:
     import capo_connecthealth.types.feedback_artifact_type
 
     out["artifactType"] = (
-        capo_connecthealth.types.feedback_artifact_type.serialize_json(
+        capo_connecthealth.types.feedback_artifact_type._serialize_json(
             value["artifact_type"]
         )
     )
@@ -62,7 +62,7 @@ def serialize_json(value: SubmitFeedbackRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SubmitFeedbackRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SubmitFeedbackRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comments" in value:
         out["comments"] = "*** Sensitive Data Redacted ***"

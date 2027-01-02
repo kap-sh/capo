@@ -14,13 +14,13 @@ class BatchPutAssetPropertyValueResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutAssetPropertyValueResponse:
+def _deserialize_json(data: dict) -> BatchPutAssetPropertyValueResponse:
     out: BatchPutAssetPropertyValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("errorEntries") is not None:
         import capo_iotsitewise.types.batch_put_asset_property_error_entries
 
         out["error_entries"] = (
-            capo_iotsitewise.types.batch_put_asset_property_error_entries.deserialize_json(
+            capo_iotsitewise.types.batch_put_asset_property_error_entries._deserialize_json(
                 data["errorEntries"]
             )
         )

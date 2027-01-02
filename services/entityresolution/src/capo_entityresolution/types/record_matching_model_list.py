@@ -11,18 +11,18 @@ RecordMatchingModelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordMatchingModelList) -> list:
+def _serialize_json(value: RecordMatchingModelList) -> list:
     import capo_entityresolution.types.record_matching_model
 
     out: list = []
     for item in value:
         out.append(
-            capo_entityresolution.types.record_matching_model.serialize_json(item)
+            capo_entityresolution.types.record_matching_model._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RecordMatchingModelList:
+def _deserialize_json(data: list) -> RecordMatchingModelList:
     import capo_entityresolution.types.record_matching_model
 
     out: RecordMatchingModelList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> RecordMatchingModelList:
         if item is None:
             continue
         out.append(
-            capo_entityresolution.types.record_matching_model.deserialize_json(item)
+            capo_entityresolution.types.record_matching_model._deserialize_json(item)
         )
     return out

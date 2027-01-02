@@ -8,6 +8,6 @@ class DeleteTypedLinkFacetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteTypedLinkFacetResponse:
+def _deserialize_json(data: dict) -> DeleteTypedLinkFacetResponse:
     out: DeleteTypedLinkFacetResponse = {}  # type: ignore[typeddict-item]
     return out

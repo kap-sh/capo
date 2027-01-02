@@ -23,13 +23,13 @@ class DocumentStandardOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentStandardOutputConfiguration) -> dict:
+def _serialize_json(value: DocumentStandardOutputConfiguration) -> dict:
     out: dict = {}
     if "extraction" in value:
         import capo_bedrock_data_automation.types.document_standard_extraction
 
         out["extraction"] = (
-            capo_bedrock_data_automation.types.document_standard_extraction.serialize_json(
+            capo_bedrock_data_automation.types.document_standard_extraction._serialize_json(
                 value["extraction"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: DocumentStandardOutputConfiguration) -> dict:
         import capo_bedrock_data_automation.types.document_standard_generative_field
 
         out["generativeField"] = (
-            capo_bedrock_data_automation.types.document_standard_generative_field.serialize_json(
+            capo_bedrock_data_automation.types.document_standard_generative_field._serialize_json(
                 value["generative_field"]
             )
         )
@@ -45,20 +45,20 @@ def serialize_json(value: DocumentStandardOutputConfiguration) -> dict:
         import capo_bedrock_data_automation.types.document_output_format
 
         out["outputFormat"] = (
-            capo_bedrock_data_automation.types.document_output_format.serialize_json(
+            capo_bedrock_data_automation.types.document_output_format._serialize_json(
                 value["output_format"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentStandardOutputConfiguration:
+def _deserialize_json(data: dict) -> DocumentStandardOutputConfiguration:
     out: DocumentStandardOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("extraction") is not None:
         import capo_bedrock_data_automation.types.document_standard_extraction
 
         out["extraction"] = (
-            capo_bedrock_data_automation.types.document_standard_extraction.deserialize_json(
+            capo_bedrock_data_automation.types.document_standard_extraction._deserialize_json(
                 data["extraction"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> DocumentStandardOutputConfiguration:
         import capo_bedrock_data_automation.types.document_standard_generative_field
 
         out["generative_field"] = (
-            capo_bedrock_data_automation.types.document_standard_generative_field.deserialize_json(
+            capo_bedrock_data_automation.types.document_standard_generative_field._deserialize_json(
                 data["generativeField"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DocumentStandardOutputConfiguration:
         import capo_bedrock_data_automation.types.document_output_format
 
         out["output_format"] = (
-            capo_bedrock_data_automation.types.document_output_format.deserialize_json(
+            capo_bedrock_data_automation.types.document_output_format._deserialize_json(
                 data["outputFormat"]
             )
         )

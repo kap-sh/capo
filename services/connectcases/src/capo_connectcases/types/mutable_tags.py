@@ -13,14 +13,14 @@ MutableTags: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MutableTags) -> dict:
+def _serialize_json(input_to_serialize: MutableTags) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> MutableTags:
+def _deserialize_json(data: dict) -> MutableTags:
     out: MutableTags = {}
     for key, value in data.items():
         if value is None:

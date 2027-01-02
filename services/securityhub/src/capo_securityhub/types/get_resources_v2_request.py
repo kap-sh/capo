@@ -26,24 +26,24 @@ class GetResourcesV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourcesV2Request) -> dict:
+def _serialize_json(value: GetResourcesV2Request) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_securityhub.types.resources_filters
 
-        out["Filters"] = capo_securityhub.types.resources_filters.serialize_json(
+        out["Filters"] = capo_securityhub.types.resources_filters._serialize_json(
             value["filters"]
         )
     if "scopes" in value:
         import capo_securityhub.types.resource_scopes
 
-        out["Scopes"] = capo_securityhub.types.resource_scopes.serialize_json(
+        out["Scopes"] = capo_securityhub.types.resource_scopes._serialize_json(
             value["scopes"]
         )
     if "sort_criteria" in value:
         import capo_securityhub.types.sort_criteria
 
-        out["SortCriteria"] = capo_securityhub.types.sort_criteria.serialize_json(
+        out["SortCriteria"] = capo_securityhub.types.sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     if "next_token" in value:

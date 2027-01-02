@@ -22,7 +22,7 @@ class CreateCustomDomainAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCustomDomainAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCustomDomainAssociationRequest) -> dict:
     out: dict = {}
     out["workgroupName"] = value["workgroup_name"]
     out["customDomainName"] = value["custom_domain_name"]

@@ -17,7 +17,7 @@ class DeleteWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteWebACLRequest) -> dict:
     out: dict = {}
     out["WebACLId"] = value["web_acl_id"]
     out["ChangeToken"] = value["change_token"]

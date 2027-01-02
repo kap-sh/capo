@@ -23,12 +23,12 @@ NextContactMetadata: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NextContactMetadata:
+def _deserialize_json(data: dict) -> NextContactMetadata:
     if data.get("QuickConnectContactData") is not None:
         import capo_connect.types.quick_connect_contact_data
 
         return {
-            "QuickConnectContactData": capo_connect.types.quick_connect_contact_data.deserialize_json(
+            "QuickConnectContactData": capo_connect.types.quick_connect_contact_data._deserialize_json(
                 data["QuickConnectContactData"]
             )
         }

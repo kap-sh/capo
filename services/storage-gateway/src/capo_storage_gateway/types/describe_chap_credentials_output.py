@@ -16,26 +16,26 @@ class DescribeChapCredentialsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeChapCredentialsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeChapCredentialsOutput:
     out: DescribeChapCredentialsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ChapCredentials") is not None:
         import capo_storage_gateway.types.chap_credentials
 
         out["chap_credentials"] = (
-            capo_storage_gateway.types.chap_credentials.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.chap_credentials._deserialize_aws_json_1_1(
                 data["ChapCredentials"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeChapCredentialsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeChapCredentialsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "chap_credentials" in value:
         import capo_storage_gateway.types.chap_credentials
 
         out["chap_credentials"] = (
-            capo_storage_gateway.types.chap_credentials.redact_sensitive(
+            capo_storage_gateway.types.chap_credentials._redact_sensitive(
                 value["chap_credentials"]
             )
         )

@@ -14,7 +14,7 @@ class GetMediaAnalysisJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMediaAnalysisJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetMediaAnalysisJobRequest) -> dict:
     out: dict = {}
     out["JobId"] = value["job_id"]
     return out

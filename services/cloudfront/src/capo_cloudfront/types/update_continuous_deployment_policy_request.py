@@ -21,13 +21,13 @@ class UpdateContinuousDeploymentPolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateContinuousDeploymentPolicyRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.continuous_deployment_policy_config
 
-    capo_cloudfront.types.continuous_deployment_policy_config.serialize_xml(
+    capo_cloudfront.types.continuous_deployment_policy_config._serialize_xml(
         value["continuous_deployment_policy_config"],
         el,
         "ContinuousDeploymentPolicyConfig",

@@ -26,7 +26,7 @@ class CacheEngineVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheEngineVersion:
+def _deserialize_query(el: Element) -> CacheEngineVersion:
     out: CacheEngineVersion = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:

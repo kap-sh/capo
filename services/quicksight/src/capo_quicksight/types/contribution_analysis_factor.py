@@ -14,14 +14,14 @@ class ContributionAnalysisFactor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContributionAnalysisFactor) -> dict:
+def _serialize_json(value: ContributionAnalysisFactor) -> dict:
     out: dict = {}
     if "field_name" in value:
         out["FieldName"] = value["field_name"]
     return out
 
 
-def deserialize_json(data: dict) -> ContributionAnalysisFactor:
+def _deserialize_json(data: dict) -> ContributionAnalysisFactor:
     out: ContributionAnalysisFactor = {}  # type: ignore[typeddict-item]
     if data.get("FieldName") is not None:
         out["field_name"] = data["FieldName"]

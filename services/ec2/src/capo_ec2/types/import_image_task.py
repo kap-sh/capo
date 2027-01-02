@@ -57,7 +57,7 @@ class ImportImageTask(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportImageTask:
+def _deserialize_ec2_query(el: Element) -> ImportImageTask:
     out: ImportImageTask = {}  # type: ignore[typeddict-item]
     child_architecture = el.find("architecture")
     if child_architecture is not None:
@@ -94,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> ImportImageTask:
         import capo_ec2.types.snapshot_detail_list
 
         out["snapshot_details"] = (
-            capo_ec2.types.snapshot_detail_list.deserialize_ec2_query(
+            capo_ec2.types.snapshot_detail_list._deserialize_ec2_query(
                 child_snapshot_details
             )
         )
@@ -108,13 +108,13 @@ def deserialize_ec2_query(el: Element) -> ImportImageTask:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_license_specifications = el.find("licenseSpecifications")
     if child_license_specifications is not None:
         import capo_ec2.types.import_image_license_specification_list_response
 
         out["license_specifications"] = (
-            capo_ec2.types.import_image_license_specification_list_response.deserialize_ec2_query(
+            capo_ec2.types.import_image_license_specification_list_response._deserialize_ec2_query(
                 child_license_specifications
             )
         )
@@ -125,18 +125,18 @@ def deserialize_ec2_query(el: Element) -> ImportImageTask:
     if child_boot_mode is not None:
         import capo_ec2.types.boot_mode_values
 
-        out["boot_mode"] = capo_ec2.types.boot_mode_values.deserialize_ec2_query(
+        out["boot_mode"] = capo_ec2.types.boot_mode_values._deserialize_ec2_query(
             child_boot_mode
         )
     return out
 
 
-def redact_sensitive(value: ImportImageTask) -> dict[str, Any]:
+def _redact_sensitive(value: ImportImageTask) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "snapshot_details" in value:
         import capo_ec2.types.snapshot_detail_list
 
-        out["snapshot_details"] = capo_ec2.types.snapshot_detail_list.redact_sensitive(
+        out["snapshot_details"] = capo_ec2.types.snapshot_detail_list._redact_sensitive(
             value["snapshot_details"]
         )
     return out

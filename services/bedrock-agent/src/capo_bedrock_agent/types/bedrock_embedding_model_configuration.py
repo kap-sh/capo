@@ -31,7 +31,7 @@ class BedrockEmbeddingModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockEmbeddingModelConfiguration) -> dict:
+def _serialize_json(value: BedrockEmbeddingModelConfiguration) -> dict:
     out: dict = {}
     if "dimensions" in value:
         out["dimensions"] = value["dimensions"]
@@ -39,20 +39,20 @@ def serialize_json(value: BedrockEmbeddingModelConfiguration) -> dict:
         import capo_bedrock_agent.types.embedding_data_type
 
         out["embeddingDataType"] = (
-            capo_bedrock_agent.types.embedding_data_type.serialize_json(
+            capo_bedrock_agent.types.embedding_data_type._serialize_json(
                 value["embedding_data_type"]
             )
         )
     if "audio" in value:
         import capo_bedrock_agent.types.audio_configurations
 
-        out["audio"] = capo_bedrock_agent.types.audio_configurations.serialize_json(
+        out["audio"] = capo_bedrock_agent.types.audio_configurations._serialize_json(
             value["audio"]
         )
     if "video" in value:
         import capo_bedrock_agent.types.video_configurations
 
-        out["video"] = capo_bedrock_agent.types.video_configurations.serialize_json(
+        out["video"] = capo_bedrock_agent.types.video_configurations._serialize_json(
             value["video"]
         )
     if "model_configuration" in value:
@@ -60,7 +60,7 @@ def serialize_json(value: BedrockEmbeddingModelConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BedrockEmbeddingModelConfiguration:
+def _deserialize_json(data: dict) -> BedrockEmbeddingModelConfiguration:
     out: BedrockEmbeddingModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("dimensions") is not None:
         out["dimensions"] = data["dimensions"]
@@ -68,20 +68,20 @@ def deserialize_json(data: dict) -> BedrockEmbeddingModelConfiguration:
         import capo_bedrock_agent.types.embedding_data_type
 
         out["embedding_data_type"] = (
-            capo_bedrock_agent.types.embedding_data_type.deserialize_json(
+            capo_bedrock_agent.types.embedding_data_type._deserialize_json(
                 data["embeddingDataType"]
             )
         )
     if data.get("audio") is not None:
         import capo_bedrock_agent.types.audio_configurations
 
-        out["audio"] = capo_bedrock_agent.types.audio_configurations.deserialize_json(
+        out["audio"] = capo_bedrock_agent.types.audio_configurations._deserialize_json(
             data["audio"]
         )
     if data.get("video") is not None:
         import capo_bedrock_agent.types.video_configurations
 
-        out["video"] = capo_bedrock_agent.types.video_configurations.deserialize_json(
+        out["video"] = capo_bedrock_agent.types.video_configurations._deserialize_json(
             data["video"]
         )
     if data.get("modelConfiguration") is not None:

@@ -38,7 +38,7 @@ class RedisSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedisSettings) -> dict:
+def _serialize_aws_json_1_1(value: RedisSettings) -> dict:
     out: dict = {}
     out["ServerName"] = value["server_name"]
     out["Port"] = value.get("port", 0)
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: RedisSettings) -> dict:
         import capo_database_migration_service.types.ssl_security_protocol_value
 
         out["SslSecurityProtocol"] = (
-            capo_database_migration_service.types.ssl_security_protocol_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.ssl_security_protocol_value._serialize_aws_json_1_1(
                 value["ssl_security_protocol"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: RedisSettings) -> dict:
         import capo_database_migration_service.types.redis_auth_type_value
 
         out["AuthType"] = (
-            capo_database_migration_service.types.redis_auth_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.redis_auth_type_value._serialize_aws_json_1_1(
                 value["auth_type"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: RedisSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedisSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RedisSettings:
     out: RedisSettings = {}  # type: ignore[typeddict-item]
     if data.get("ServerName") is not None:
         out["server_name"] = data["ServerName"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedisSettings:
         import capo_database_migration_service.types.ssl_security_protocol_value
 
         out["ssl_security_protocol"] = (
-            capo_database_migration_service.types.ssl_security_protocol_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.ssl_security_protocol_value._deserialize_aws_json_1_1(
                 data["SslSecurityProtocol"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedisSettings:
         import capo_database_migration_service.types.redis_auth_type_value
 
         out["auth_type"] = (
-            capo_database_migration_service.types.redis_auth_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.redis_auth_type_value._deserialize_aws_json_1_1(
                 data["AuthType"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedisSettings:
     return out
 
 
-def redact_sensitive(value: RedisSettings) -> dict[str, Any]:
+def _redact_sensitive(value: RedisSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_password" in value:
         out["auth_password"] = "*** Sensitive Data Redacted ***"

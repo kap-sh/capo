@@ -11,7 +11,7 @@ DbSystemShapeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DbSystemShapeList:
+def _deserialize_aws_json_1_0(data: list) -> DbSystemShapeList:
     import capo_odb.types.db_system_shape_summary
 
     out: DbSystemShapeList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_0(data: list) -> DbSystemShapeList:
         if item is None:
             continue
         out.append(
-            capo_odb.types.db_system_shape_summary.deserialize_aws_json_1_0(item)
+            capo_odb.types.db_system_shape_summary._deserialize_aws_json_1_0(item)
         )
     return out

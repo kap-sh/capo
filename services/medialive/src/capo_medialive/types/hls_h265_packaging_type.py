@@ -10,9 +10,9 @@ HlsH265PackagingType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsH265PackagingType) -> str:
+def _serialize_json(value: HlsH265PackagingType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsH265PackagingType:
+def _deserialize_json(data: str) -> HlsH265PackagingType:
     return cast(HlsH265PackagingType, data)

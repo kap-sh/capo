@@ -13,20 +13,20 @@ IpamPrefixListResolverVersionSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverVersionSet:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolverVersionSet:
     import capo_ec2.types.ipam_prefix_list_resolver_version
 
     out: IpamPrefixListResolverVersionSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ipam_prefix_list_resolver_version.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_version._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> IpamPrefixListResolverVersionSet:
     import capo_ec2.types.ipam_prefix_list_resolver_version
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: IpamPrefixListResolverVersionSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ipam_prefix_list_resolver_version.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_version._deserialize_ec2_query(
                 child
             )
         )

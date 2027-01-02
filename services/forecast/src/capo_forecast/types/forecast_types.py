@@ -9,9 +9,9 @@ ForecastTypes: TypeAlias = list["capo_forecast.types.forecast_type.ForecastType"
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ForecastTypes) -> list:
+def _serialize_aws_json_1_1(value: ForecastTypes) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ForecastTypes:
+def _deserialize_aws_json_1_1(data: list) -> ForecastTypes:
     return [item for item in data if item is not None]

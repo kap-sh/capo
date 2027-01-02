@@ -16,26 +16,26 @@ class HumanLoopRequestSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HumanLoopRequestSource) -> dict:
+def _serialize_aws_json_1_1(value: HumanLoopRequestSource) -> dict:
     out: dict = {}
     if "aws_managed_human_loop_request_source" in value:
         import capo_sagemaker.types.aws_managed_human_loop_request_source
 
         out["AwsManagedHumanLoopRequestSource"] = (
-            capo_sagemaker.types.aws_managed_human_loop_request_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.aws_managed_human_loop_request_source._serialize_aws_json_1_1(
                 value["aws_managed_human_loop_request_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HumanLoopRequestSource:
+def _deserialize_aws_json_1_1(data: dict) -> HumanLoopRequestSource:
     out: HumanLoopRequestSource = {}  # type: ignore[typeddict-item]
     if data.get("AwsManagedHumanLoopRequestSource") is not None:
         import capo_sagemaker.types.aws_managed_human_loop_request_source
 
         out["aws_managed_human_loop_request_source"] = (
-            capo_sagemaker.types.aws_managed_human_loop_request_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.aws_managed_human_loop_request_source._deserialize_aws_json_1_1(
                 data["AwsManagedHumanLoopRequestSource"]
             )
         )

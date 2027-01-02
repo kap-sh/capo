@@ -20,7 +20,7 @@ class DBInstanceRole(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceRole:
+def _deserialize_query(el: Element) -> DBInstanceRole:
     out: DBInstanceRole = {}  # type: ignore[typeddict-item]
     child_role_arn = el.find("RoleArn")
     if child_role_arn is not None:

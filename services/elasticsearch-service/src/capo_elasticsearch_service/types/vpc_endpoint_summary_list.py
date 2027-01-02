@@ -11,7 +11,7 @@ VpcEndpointSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VpcEndpointSummaryList:
+def _deserialize_json(data: list) -> VpcEndpointSummaryList:
     import capo_elasticsearch_service.types.vpc_endpoint_summary
 
     out: VpcEndpointSummaryList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> VpcEndpointSummaryList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.vpc_endpoint_summary.deserialize_json(item)
+            capo_elasticsearch_service.types.vpc_endpoint_summary._deserialize_json(
+                item
+            )
         )
     return out

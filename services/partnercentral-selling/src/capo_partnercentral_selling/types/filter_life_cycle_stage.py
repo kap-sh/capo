@@ -9,10 +9,12 @@ FilterLifeCycleStage: TypeAlias = list["capo_partnercentral_selling.types.stage.
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FilterLifeCycleStage) -> list:
+def _serialize_aws_json_1_0(value: FilterLifeCycleStage) -> list:
     import capo_partnercentral_selling.types.stage
 
     out: list = []
     for item in value:
-        out.append(capo_partnercentral_selling.types.stage.serialize_aws_json_1_0(item))
+        out.append(
+            capo_partnercentral_selling.types.stage._serialize_aws_json_1_0(item)
+        )
     return out

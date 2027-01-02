@@ -20,7 +20,7 @@ class DefaultCategoricalHyperParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DefaultCategoricalHyperParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> DefaultCategoricalHyperParameterRange:
     out: DefaultCategoricalHyperParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> DefaultCategoricalHyperParameterRang
         import capo_personalize.types.categorical_values
 
         out["values"] = (
-            capo_personalize.types.categorical_values.deserialize_aws_json_1_1(
+            capo_personalize.types.categorical_values._deserialize_aws_json_1_1(
                 data["values"]
             )
         )

@@ -17,14 +17,14 @@ class ModifyReplicationGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyReplicationGroupResult:
+def _deserialize_query(el: Element) -> ModifyReplicationGroupResult:
     out: ModifyReplicationGroupResult = {}  # type: ignore[typeddict-item]
     child_replication_group = el.find("ReplicationGroup")
     if child_replication_group is not None:
         import capo_elasticache.types.replication_group
 
         out["replication_group"] = (
-            capo_elasticache.types.replication_group.deserialize_query(
+            capo_elasticache.types.replication_group._deserialize_query(
                 child_replication_group
             )
         )

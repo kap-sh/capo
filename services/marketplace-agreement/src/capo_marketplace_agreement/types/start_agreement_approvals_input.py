@@ -24,13 +24,13 @@ class StartAgreementApprovalsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartAgreementApprovalsInput) -> dict:
+def _serialize_aws_json_1_0(value: StartAgreementApprovalsInput) -> dict:
     out: dict = {}
     out["agreementRequestId"] = value["agreement_request_id"]
     import capo_marketplace_agreement.types.agreement_approval_plan_inputs
 
     out["planInputs"] = (
-        capo_marketplace_agreement.types.agreement_approval_plan_inputs.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.agreement_approval_plan_inputs._serialize_aws_json_1_0(
             value["plan_inputs"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: StartAgreementApprovalsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_approval_purchase_orders
 
         out["purchaseOrders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_purchase_orders._serialize_aws_json_1_0(
                 value["purchase_orders"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_aws_json_1_0(value: StartAgreementApprovalsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartAgreementApprovalsInput) -> dict:
+def _serialize_cbor(value: StartAgreementApprovalsInput) -> dict:
     out: dict = {}
     out["agreementRequestId"] = value["agreement_request_id"]
     import capo_marketplace_agreement.types.agreement_approval_plan_inputs
 
     out["planInputs"] = (
-        capo_marketplace_agreement.types.agreement_approval_plan_inputs.serialize_cbor(
+        capo_marketplace_agreement.types.agreement_approval_plan_inputs._serialize_cbor(
             value["plan_inputs"]
         )
     )
@@ -60,20 +60,20 @@ def serialize_cbor(value: StartAgreementApprovalsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_approval_purchase_orders
 
         out["purchaseOrders"] = (
-            capo_marketplace_agreement.types.agreement_approval_purchase_orders.serialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_purchase_orders._serialize_cbor(
                 value["purchase_orders"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartAgreementApprovalsInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartAgreementApprovalsInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plan_inputs" in value:
         import capo_marketplace_agreement.types.agreement_approval_plan_inputs
 
         out["plan_inputs"] = (
-            capo_marketplace_agreement.types.agreement_approval_plan_inputs.redact_sensitive(
+            capo_marketplace_agreement.types.agreement_approval_plan_inputs._redact_sensitive(
                 value["plan_inputs"]
             )
         )

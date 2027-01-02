@@ -13,19 +13,19 @@ ClusterIamRoleList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterIamRoleList:
+def _deserialize_query(el: Element) -> ClusterIamRoleList:
     import capo_redshift.types.cluster_iam_role
 
     out: ClusterIamRoleList = []
     for child in el.findall("ClusterIamRole"):
-        out.append(capo_redshift.types.cluster_iam_role.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_iam_role._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ClusterIamRoleList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ClusterIamRoleList:
     import capo_redshift.types.cluster_iam_role
 
     out: ClusterIamRoleList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.cluster_iam_role.deserialize_query(child))
+        out.append(capo_redshift.types.cluster_iam_role._deserialize_query(child))
     return out

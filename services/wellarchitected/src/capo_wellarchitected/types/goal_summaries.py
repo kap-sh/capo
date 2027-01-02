@@ -9,20 +9,21 @@ GoalSummaries: TypeAlias = list["capo_wellarchitected.types.goal_summary.GoalSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GoalSummaries:
+def _deserialize_json(data: list) -> GoalSummaries:
     import capo_wellarchitected.types.goal_summary
 
     out: GoalSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.goal_summary.deserialize_json(item))
+        out.append(capo_wellarchitected.types.goal_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: GoalSummaries) -> list[Any]:
+def _redact_sensitive(value: GoalSummaries) -> list[Any]:
     import capo_wellarchitected.types.goal_summary
 
     return [
-        capo_wellarchitected.types.goal_summary.redact_sensitive(item) for item in value
+        capo_wellarchitected.types.goal_summary._redact_sensitive(item)
+        for item in value
     ]

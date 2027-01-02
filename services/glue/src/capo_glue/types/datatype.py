@@ -16,14 +16,14 @@ class Datatype(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Datatype) -> dict:
+def _serialize_aws_json_1_1(value: Datatype) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["Label"] = value["label"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Datatype:
+def _deserialize_aws_json_1_1(data: dict) -> Datatype:
     out: Datatype = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

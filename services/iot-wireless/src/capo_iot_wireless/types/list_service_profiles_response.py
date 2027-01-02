@@ -19,7 +19,7 @@ class ListServiceProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListServiceProfilesResponse:
+def _deserialize_json(data: dict) -> ListServiceProfilesResponse:
     out: ListServiceProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListServiceProfilesResponse:
         import capo_iot_wireless.types.service_profile_list
 
         out["service_profile_list"] = (
-            capo_iot_wireless.types.service_profile_list.deserialize_json(
+            capo_iot_wireless.types.service_profile_list._deserialize_json(
                 data["ServiceProfileList"]
             )
         )

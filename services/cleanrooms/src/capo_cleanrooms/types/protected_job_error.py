@@ -18,7 +18,7 @@ class ProtectedJobError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProtectedJobError:
+def _deserialize_json(data: dict) -> ProtectedJobError:
     out: ProtectedJobError = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -31,5 +31,5 @@ def deserialize_json(data: dict) -> ProtectedJobError:
     if data.get("retry") is not None:
         import capo_cleanrooms.types.retry_info
 
-        out["retry"] = capo_cleanrooms.types.retry_info.deserialize_json(data["retry"])
+        out["retry"] = capo_cleanrooms.types.retry_info._deserialize_json(data["retry"])
     return out

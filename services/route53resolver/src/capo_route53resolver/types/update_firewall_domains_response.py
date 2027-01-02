@@ -27,7 +27,7 @@ class UpdateFirewallDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateFirewallDomainsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateFirewallDomainsResponse:
     out: UpdateFirewallDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateFirewallDomainsResponse:
         import capo_route53resolver.types.firewall_domain_list_status
 
         out["status"] = (
-            capo_route53resolver.types.firewall_domain_list_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_domain_list_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

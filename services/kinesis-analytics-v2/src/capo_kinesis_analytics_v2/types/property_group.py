@@ -17,20 +17,20 @@ class PropertyGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PropertyGroup) -> dict:
+def _serialize_aws_json_1_1(value: PropertyGroup) -> dict:
     out: dict = {}
     out["PropertyGroupId"] = value["property_group_id"]
     import capo_kinesis_analytics_v2.types.property_map
 
     out["PropertyMap"] = (
-        capo_kinesis_analytics_v2.types.property_map.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.property_map._serialize_aws_json_1_1(
             value["property_map"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PropertyGroup:
+def _deserialize_aws_json_1_1(data: dict) -> PropertyGroup:
     out: PropertyGroup = {}  # type: ignore[typeddict-item]
     if data.get("PropertyGroupId") is not None:
         out["property_group_id"] = data["PropertyGroupId"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> PropertyGroup:
         import capo_kinesis_analytics_v2.types.property_map
 
         out["property_map"] = (
-            capo_kinesis_analytics_v2.types.property_map.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.property_map._deserialize_aws_json_1_1(
                 data["PropertyMap"]
             )
         )

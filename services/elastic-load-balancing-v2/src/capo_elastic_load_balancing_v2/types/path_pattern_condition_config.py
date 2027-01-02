@@ -22,32 +22,32 @@ class PathPatternConditionConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PathPatternConditionConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "values" in value:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
-        capo_elastic_load_balancing_v2.types.list_of_string.serialize_query(
+        capo_elastic_load_balancing_v2.types.list_of_string._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
     if "regex_values" in value:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
-        capo_elastic_load_balancing_v2.types.list_of_string.serialize_query(
+        capo_elastic_load_balancing_v2.types.list_of_string._serialize_query(
             value["regex_values"], pairs, f"{key_prefix}RegexValues"
         )
 
 
-def deserialize_query(el: Element) -> PathPatternConditionConfig:
+def _deserialize_query(el: Element) -> PathPatternConditionConfig:
     out: PathPatternConditionConfig = {}  # type: ignore[typeddict-item]
     child_values = el.find("Values")
     if child_values is not None:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
         out["values"] = (
-            capo_elastic_load_balancing_v2.types.list_of_string.deserialize_query(
+            capo_elastic_load_balancing_v2.types.list_of_string._deserialize_query(
                 child_values
             )
         )
@@ -56,7 +56,7 @@ def deserialize_query(el: Element) -> PathPatternConditionConfig:
         import capo_elastic_load_balancing_v2.types.list_of_string
 
         out["regex_values"] = (
-            capo_elastic_load_balancing_v2.types.list_of_string.deserialize_query(
+            capo_elastic_load_balancing_v2.types.list_of_string._deserialize_query(
                 child_regex_values
             )
         )

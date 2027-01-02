@@ -33,7 +33,7 @@ class UpdateMaintenanceWindowTargetResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceWindowTargetResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceWindowTargetResult:
     out: UpdateMaintenanceWindowTargetResult = {}  # type: ignore[typeddict-item]
     if data.get("WindowId") is not None:
         out["window_id"] = data["WindowId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceWindowTargetResult:
     if data.get("Targets") is not None:
         import capo_ssm.types.targets
 
-        out["targets"] = capo_ssm.types.targets.deserialize_aws_json_1_1(
+        out["targets"] = capo_ssm.types.targets._deserialize_aws_json_1_1(
             data["Targets"]
         )
     if data.get("OwnerInformation") is not None:
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateMaintenanceWindowTargetResult:
     return out
 
 
-def redact_sensitive(value: UpdateMaintenanceWindowTargetResult) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateMaintenanceWindowTargetResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner_information" in value:
         out["owner_information"] = "*** Sensitive Data Redacted ***"

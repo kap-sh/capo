@@ -16,13 +16,13 @@ class IdentityDocumentField(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IdentityDocumentField:
+def _deserialize_aws_json_1_1(data: dict) -> IdentityDocumentField:
     out: IdentityDocumentField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_textract.types.analyze_id_detections
 
         out["type"] = (
-            capo_textract.types.analyze_id_detections.deserialize_aws_json_1_1(
+            capo_textract.types.analyze_id_detections._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityDocumentField:
         import capo_textract.types.analyze_id_detections
 
         out["value_detection"] = (
-            capo_textract.types.analyze_id_detections.deserialize_aws_json_1_1(
+            capo_textract.types.analyze_id_detections._deserialize_aws_json_1_1(
                 data["ValueDetection"]
             )
         )
@@ -38,19 +38,19 @@ def deserialize_aws_json_1_1(data: dict) -> IdentityDocumentField:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdentityDocumentField:
+def _deserialize_cbor(data: dict) -> IdentityDocumentField:
     out: IdentityDocumentField = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_textract.types.analyze_id_detections
 
-        out["type"] = capo_textract.types.analyze_id_detections.deserialize_cbor(
+        out["type"] = capo_textract.types.analyze_id_detections._deserialize_cbor(
             data["Type"]
         )
     if data.get("ValueDetection") is not None:
         import capo_textract.types.analyze_id_detections
 
         out["value_detection"] = (
-            capo_textract.types.analyze_id_detections.deserialize_cbor(
+            capo_textract.types.analyze_id_detections._deserialize_cbor(
                 data["ValueDetection"]
             )
         )

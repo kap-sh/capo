@@ -18,7 +18,7 @@ class CreateMultiRegionAccessPointResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateMultiRegionAccessPointResult:
+def _deserialize_xml(el: Element) -> CreateMultiRegionAccessPointResult:
     out: CreateMultiRegionAccessPointResult = {}  # type: ignore[typeddict-item]
     child_request_token_arn = el.find("RequestTokenARN")
     if child_request_token_arn is not None:

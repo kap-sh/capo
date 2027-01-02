@@ -33,14 +33,14 @@ LifecycleRuleFilter = TypedDict(
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: LifecycleRuleFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(value: LifecycleRuleFilter, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "prefix" in value:
         SubElement(el, "Prefix").text = str(value["prefix"])
     if "tag" in value:
         import capo_s3.types.tag
 
-        capo_s3.types.tag.serialize_xml(value["tag"], el, "Tag")
+        capo_s3.types.tag._serialize_xml(value["tag"], el, "Tag")
     if "object_size_greater_than" in value:
         SubElement(el, "ObjectSizeGreaterThan").text = str(
             value["object_size_greater_than"]
@@ -50,10 +50,12 @@ def serialize_xml(value: LifecycleRuleFilter, parent: Element, tag: str) -> None
     if "and" in value:
         import capo_s3.types.lifecycle_rule_and_operator
 
-        capo_s3.types.lifecycle_rule_and_operator.serialize_xml(value["and"], el, "And")
+        capo_s3.types.lifecycle_rule_and_operator._serialize_xml(
+            value["and"], el, "And"
+        )
 
 
-def deserialize_xml(el: Element) -> LifecycleRuleFilter:
+def _deserialize_xml(el: Element) -> LifecycleRuleFilter:
     out: LifecycleRuleFilter = {}  # type: ignore[typeddict-item]
     child_prefix = el.find("Prefix")
     if child_prefix is not None:
@@ -62,7 +64,7 @@ def deserialize_xml(el: Element) -> LifecycleRuleFilter:
     if child_tag is not None:
         import capo_s3.types.tag
 
-        out["tag"] = capo_s3.types.tag.deserialize_xml(child_tag)
+        out["tag"] = capo_s3.types.tag._deserialize_xml(child_tag)
     child_object_size_greater_than = el.find("ObjectSizeGreaterThan")
     if child_object_size_greater_than is not None:
         out["object_size_greater_than"] = int(child_object_size_greater_than.text or "")
@@ -73,7 +75,7 @@ def deserialize_xml(el: Element) -> LifecycleRuleFilter:
     if child_and is not None:
         import capo_s3.types.lifecycle_rule_and_operator
 
-        out["and"] = capo_s3.types.lifecycle_rule_and_operator.deserialize_xml(
+        out["and"] = capo_s3.types.lifecycle_rule_and_operator._deserialize_xml(
             child_and
         )
     return out

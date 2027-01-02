@@ -20,19 +20,19 @@ class ApplyMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplyMapping) -> dict:
+def _serialize_aws_json_1_1(value: ApplyMapping) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     import capo_glue.types.mappings
 
-    out["Mapping"] = capo_glue.types.mappings.serialize_aws_json_1_1(value["mapping"])
+    out["Mapping"] = capo_glue.types.mappings._serialize_aws_json_1_1(value["mapping"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ApplyMapping:
+def _deserialize_aws_json_1_1(data: dict) -> ApplyMapping:
     out: ApplyMapping = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplyMapping:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplyMapping:
     if data.get("Mapping") is not None:
         import capo_glue.types.mappings
 
-        out["mapping"] = capo_glue.types.mappings.deserialize_aws_json_1_1(
+        out["mapping"] = capo_glue.types.mappings._deserialize_aws_json_1_1(
             data["Mapping"]
         )
     else:

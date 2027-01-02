@@ -14,7 +14,7 @@ class StopRecommenderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopRecommenderRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopRecommenderRequest) -> dict:
     out: dict = {}
     out["recommenderArn"] = value["recommender_arn"]
     return out

@@ -46,7 +46,7 @@ CardInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardInput) -> dict:
+def _serialize_json(value: CardInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CardInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: CardInput) -> dict:
         import capo_qapps.types.text_input_card_input
 
         return {
-            "textInput": capo_qapps.types.text_input_card_input.serialize_json(
+            "textInput": capo_qapps.types.text_input_card_input._serialize_json(
                 value["textInput"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: CardInput) -> dict:
         import capo_qapps.types.q_query_card_input
 
         return {
-            "qQuery": capo_qapps.types.q_query_card_input.serialize_json(
+            "qQuery": capo_qapps.types.q_query_card_input._serialize_json(
                 value["qQuery"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: CardInput) -> dict:
         import capo_qapps.types.q_plugin_card_input
 
         return {
-            "qPlugin": capo_qapps.types.q_plugin_card_input.serialize_json(
+            "qPlugin": capo_qapps.types.q_plugin_card_input._serialize_json(
                 value["qPlugin"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: CardInput) -> dict:
         import capo_qapps.types.file_upload_card_input
 
         return {
-            "fileUpload": capo_qapps.types.file_upload_card_input.serialize_json(
+            "fileUpload": capo_qapps.types.file_upload_card_input._serialize_json(
                 value["fileUpload"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: CardInput) -> dict:
         import capo_qapps.types.form_input_card_input
 
         return {
-            "formInput": capo_qapps.types.form_input_card_input.serialize_json(
+            "formInput": capo_qapps.types.form_input_card_input._serialize_json(
                 value["formInput"]
             )
         }
@@ -95,12 +95,12 @@ def serialize_json(value: CardInput) -> dict:
         raise SerializationError("CardInput: no variant present")
 
 
-def deserialize_json(data: dict) -> CardInput:
+def _deserialize_json(data: dict) -> CardInput:
     if data.get("textInput") is not None:
         import capo_qapps.types.text_input_card_input
 
         return {
-            "textInput": capo_qapps.types.text_input_card_input.deserialize_json(
+            "textInput": capo_qapps.types.text_input_card_input._deserialize_json(
                 data["textInput"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> CardInput:
         import capo_qapps.types.q_query_card_input
 
         return {
-            "qQuery": capo_qapps.types.q_query_card_input.deserialize_json(
+            "qQuery": capo_qapps.types.q_query_card_input._deserialize_json(
                 data["qQuery"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> CardInput:
         import capo_qapps.types.q_plugin_card_input
 
         return {
-            "qPlugin": capo_qapps.types.q_plugin_card_input.deserialize_json(
+            "qPlugin": capo_qapps.types.q_plugin_card_input._deserialize_json(
                 data["qPlugin"]
             )
         }
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> CardInput:
         import capo_qapps.types.file_upload_card_input
 
         return {
-            "fileUpload": capo_qapps.types.file_upload_card_input.deserialize_json(
+            "fileUpload": capo_qapps.types.file_upload_card_input._deserialize_json(
                 data["fileUpload"]
             )
         }
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> CardInput:
         import capo_qapps.types.form_input_card_input
 
         return {
-            "formInput": capo_qapps.types.form_input_card_input.deserialize_json(
+            "formInput": capo_qapps.types.form_input_card_input._deserialize_json(
                 data["formInput"]
             )
         }

@@ -25,6 +25,6 @@ class GetCustomerGatewayAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomerGatewayAssociationsRequest) -> dict:
+def _serialize_json(value: GetCustomerGatewayAssociationsRequest) -> dict:
     out: dict = {}
     return out

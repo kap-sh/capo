@@ -12,9 +12,9 @@ CustomizationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomizationType) -> str:
+def _serialize_json(value: CustomizationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CustomizationType:
+def _deserialize_json(data: str) -> CustomizationType:
     return cast(CustomizationType, data)

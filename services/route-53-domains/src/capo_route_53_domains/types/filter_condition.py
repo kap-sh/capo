@@ -20,44 +20,44 @@ class FilterCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilterCondition) -> dict:
+def _serialize_aws_json_1_1(value: FilterCondition) -> dict:
     out: dict = {}
     import capo_route_53_domains.types.list_domains_attribute_name
 
     out["Name"] = (
-        capo_route_53_domains.types.list_domains_attribute_name.serialize_aws_json_1_1(
+        capo_route_53_domains.types.list_domains_attribute_name._serialize_aws_json_1_1(
             value["name"]
         )
     )
     import capo_route_53_domains.types.operator
 
-    out["Operator"] = capo_route_53_domains.types.operator.serialize_aws_json_1_1(
+    out["Operator"] = capo_route_53_domains.types.operator._serialize_aws_json_1_1(
         value["operator"]
     )
     import capo_route_53_domains.types.values
 
-    out["Values"] = capo_route_53_domains.types.values.serialize_aws_json_1_1(
+    out["Values"] = capo_route_53_domains.types.values._serialize_aws_json_1_1(
         value["values"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FilterCondition) -> dict:
+def _serialize_cbor(value: FilterCondition) -> dict:
     out: dict = {}
     import capo_route_53_domains.types.list_domains_attribute_name
 
     out["Name"] = (
-        capo_route_53_domains.types.list_domains_attribute_name.serialize_cbor(
+        capo_route_53_domains.types.list_domains_attribute_name._serialize_cbor(
             value["name"]
         )
     )
     import capo_route_53_domains.types.operator
 
-    out["Operator"] = capo_route_53_domains.types.operator.serialize_cbor(
+    out["Operator"] = capo_route_53_domains.types.operator._serialize_cbor(
         value["operator"]
     )
     import capo_route_53_domains.types.values
 
-    out["Values"] = capo_route_53_domains.types.values.serialize_cbor(value["values"])
+    out["Values"] = capo_route_53_domains.types.values._serialize_cbor(value["values"])
     return out

@@ -16,11 +16,11 @@ class FrameSamplingStrategy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameSamplingStrategy) -> dict:
+def _serialize_json(value: FrameSamplingStrategy) -> dict:
     out: dict = {}
     import capo_elementalinference.types.frame_sampling_mode
 
-    out["mode"] = capo_elementalinference.types.frame_sampling_mode.serialize_json(
+    out["mode"] = capo_elementalinference.types.frame_sampling_mode._serialize_json(
         value["mode"]
     )
     if "count" in value:
@@ -28,13 +28,13 @@ def serialize_json(value: FrameSamplingStrategy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FrameSamplingStrategy:
+def _deserialize_json(data: dict) -> FrameSamplingStrategy:
     out: FrameSamplingStrategy = {}  # type: ignore[typeddict-item]
     if data.get("mode") is not None:
         import capo_elementalinference.types.frame_sampling_mode
 
         out["mode"] = (
-            capo_elementalinference.types.frame_sampling_mode.deserialize_json(
+            capo_elementalinference.types.frame_sampling_mode._deserialize_json(
                 data["mode"]
             )
         )

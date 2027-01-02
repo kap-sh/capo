@@ -14,12 +14,12 @@ class PutAccountPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PutAccountPropertiesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_iam.types.account_properties_map_type
 
-    capo_iam.types.account_properties_map_type.serialize_query(
+    capo_iam.types.account_properties_map_type._serialize_query(
         value["properties"], pairs, f"{key_prefix}Properties"
     )

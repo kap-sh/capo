@@ -13,13 +13,13 @@ RevenueSummaryFilterBy: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RevenueSummaryFilterBy) -> dict:
+def _serialize_json(input_to_serialize: RevenueSummaryFilterBy) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_appmonetization.types.filter_values
         import capo_appmonetization.types.revenue_summary_dimension
 
         out[
-            capo_appmonetization.types.revenue_summary_dimension.serialize_json(key)
-        ] = capo_appmonetization.types.filter_values.serialize_json(value)
+            capo_appmonetization.types.revenue_summary_dimension._serialize_json(key)
+        ] = capo_appmonetization.types.filter_values._serialize_json(value)
     return out

@@ -21,7 +21,7 @@ class QueryArgProfileConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: QueryArgProfileConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: QueryArgProfileConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "ForwardWhenQueryArgProfileIsUnknown").text = (
         "true" if value["forward_when_query_arg_profile_is_unknown"] else "false"
@@ -29,12 +29,12 @@ def serialize_xml(value: QueryArgProfileConfig, parent: Element, tag: str) -> No
     if "query_arg_profiles" in value:
         import capo_cloudfront.types.query_arg_profiles
 
-        capo_cloudfront.types.query_arg_profiles.serialize_xml(
+        capo_cloudfront.types.query_arg_profiles._serialize_xml(
             value["query_arg_profiles"], el, "QueryArgProfiles"
         )
 
 
-def deserialize_xml(el: Element) -> QueryArgProfileConfig:
+def _deserialize_xml(el: Element) -> QueryArgProfileConfig:
     out: QueryArgProfileConfig = {}  # type: ignore[typeddict-item]
     child_forward_when_query_arg_profile_is_unknown = el.find(
         "ForwardWhenQueryArgProfileIsUnknown"
@@ -50,7 +50,7 @@ def deserialize_xml(el: Element) -> QueryArgProfileConfig:
         import capo_cloudfront.types.query_arg_profiles
 
         out["query_arg_profiles"] = (
-            capo_cloudfront.types.query_arg_profiles.deserialize_xml(
+            capo_cloudfront.types.query_arg_profiles._deserialize_xml(
                 child_query_arg_profiles
             )
         )

@@ -21,7 +21,7 @@ class ModelMonitorSampling(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelMonitorSampling) -> dict:
+def _serialize_aws_json_1_1(value: ModelMonitorSampling) -> dict:
     out: dict = {}
     if "sampling_percentage" in value:
         out["SamplingPercentage"] = (
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ModelMonitorSampling) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelMonitorSampling:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMonitorSampling:
     out: ModelMonitorSampling = {}  # type: ignore[typeddict-item]
     if data.get("SamplingPercentage") is not None:
         out["sampling_percentage"] = float(data["SamplingPercentage"])

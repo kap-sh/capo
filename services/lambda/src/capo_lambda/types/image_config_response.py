@@ -17,29 +17,29 @@ class ImageConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageConfigResponse:
+def _deserialize_json(data: dict) -> ImageConfigResponse:
     out: ImageConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("ImageConfig") is not None:
         import capo_lambda.types.image_config
 
-        out["image_config"] = capo_lambda.types.image_config.deserialize_json(
+        out["image_config"] = capo_lambda.types.image_config._deserialize_json(
             data["ImageConfig"]
         )
     if data.get("Error") is not None:
         import capo_lambda.types.image_config_error
 
-        out["error"] = capo_lambda.types.image_config_error.deserialize_json(
+        out["error"] = capo_lambda.types.image_config_error._deserialize_json(
             data["Error"]
         )
     return out
 
 
-def redact_sensitive(value: ImageConfigResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ImageConfigResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         import capo_lambda.types.image_config_error
 
-        out["error"] = capo_lambda.types.image_config_error.redact_sensitive(
+        out["error"] = capo_lambda.types.image_config_error._redact_sensitive(
             value["error"]
         )
     return out

@@ -38,7 +38,7 @@ class EventDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EventDestination:
+def _deserialize_aws_json_1_0(data: dict) -> EventDestination:
     out: EventDestination = {}  # type: ignore[typeddict-item]
     if data.get("EventDestinationName") is not None:
         out["event_destination_name"] = data["EventDestinationName"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventDestination:
         import capo_pinpoint_sms_voice_v2.types.event_type_list
 
         out["matching_event_types"] = (
-            capo_pinpoint_sms_voice_v2.types.event_type_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.event_type_list._deserialize_aws_json_1_0(
                 data["MatchingEventTypes"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventDestination:
         import capo_pinpoint_sms_voice_v2.types.cloud_watch_logs_destination
 
         out["cloud_watch_logs_destination"] = (
-            capo_pinpoint_sms_voice_v2.types.cloud_watch_logs_destination.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.cloud_watch_logs_destination._deserialize_aws_json_1_0(
                 data["CloudWatchLogsDestination"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventDestination:
         import capo_pinpoint_sms_voice_v2.types.kinesis_firehose_destination
 
         out["kinesis_firehose_destination"] = (
-            capo_pinpoint_sms_voice_v2.types.kinesis_firehose_destination.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.kinesis_firehose_destination._deserialize_aws_json_1_0(
                 data["KinesisFirehoseDestination"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> EventDestination:
         import capo_pinpoint_sms_voice_v2.types.sns_destination
 
         out["sns_destination"] = (
-            capo_pinpoint_sms_voice_v2.types.sns_destination.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.sns_destination._deserialize_aws_json_1_0(
                 data["SnsDestination"]
             )
         )

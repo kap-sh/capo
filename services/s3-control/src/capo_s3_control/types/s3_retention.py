@@ -31,41 +31,41 @@ class S3Retention(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3Retention, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3Retention, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "retain_until_date" in value:
         import capo_s3_control.types.time_stamp
 
-        capo_s3_control.types.time_stamp.serialize_xml(
+        capo_s3_control.types.time_stamp._serialize_xml(
             value["retain_until_date"], el, "RetainUntilDate"
         )
     if "mode" in value:
         import capo_s3_control.types.s3_object_lock_retention_mode
 
-        capo_s3_control.types.s3_object_lock_retention_mode.serialize_xml(
+        capo_s3_control.types.s3_object_lock_retention_mode._serialize_xml(
             value["mode"], el, "Mode"
         )
     if "event_hold" in value:
         import capo_s3_control.types.s3_object_lock_retention_event_hold
 
-        capo_s3_control.types.s3_object_lock_retention_event_hold.serialize_xml(
+        capo_s3_control.types.s3_object_lock_retention_event_hold._serialize_xml(
             value["event_hold"], el, "EventHold"
         )
     if "event_hold_duration" in value:
         import capo_s3_control.types.s3_object_lock_retention_event_hold_duration
 
-        capo_s3_control.types.s3_object_lock_retention_event_hold_duration.serialize_xml(
+        capo_s3_control.types.s3_object_lock_retention_event_hold_duration._serialize_xml(
             value["event_hold_duration"], el, "EventHoldDuration"
         )
 
 
-def deserialize_xml(el: Element) -> S3Retention:
+def _deserialize_xml(el: Element) -> S3Retention:
     out: S3Retention = {}  # type: ignore[typeddict-item]
     child_retain_until_date = el.find("RetainUntilDate")
     if child_retain_until_date is not None:
         import capo_s3_control.types.time_stamp
 
-        out["retain_until_date"] = capo_s3_control.types.time_stamp.deserialize_xml(
+        out["retain_until_date"] = capo_s3_control.types.time_stamp._deserialize_xml(
             child_retain_until_date
         )
     child_mode = el.find("Mode")
@@ -73,7 +73,7 @@ def deserialize_xml(el: Element) -> S3Retention:
         import capo_s3_control.types.s3_object_lock_retention_mode
 
         out["mode"] = (
-            capo_s3_control.types.s3_object_lock_retention_mode.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_retention_mode._deserialize_xml(
                 child_mode
             )
         )
@@ -82,7 +82,7 @@ def deserialize_xml(el: Element) -> S3Retention:
         import capo_s3_control.types.s3_object_lock_retention_event_hold
 
         out["event_hold"] = (
-            capo_s3_control.types.s3_object_lock_retention_event_hold.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_retention_event_hold._deserialize_xml(
                 child_event_hold
             )
         )
@@ -91,7 +91,7 @@ def deserialize_xml(el: Element) -> S3Retention:
         import capo_s3_control.types.s3_object_lock_retention_event_hold_duration
 
         out["event_hold_duration"] = (
-            capo_s3_control.types.s3_object_lock_retention_event_hold_duration.deserialize_xml(
+            capo_s3_control.types.s3_object_lock_retention_event_hold_duration._deserialize_xml(
                 child_event_hold_duration
             )
         )

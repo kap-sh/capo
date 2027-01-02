@@ -32,14 +32,14 @@ class CreateSnapshotScheduleMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateSnapshotScheduleMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "schedule_definitions" in value:
         import capo_redshift.types.schedule_definition_list
 
-        capo_redshift.types.schedule_definition_list.serialize_query(
+        capo_redshift.types.schedule_definition_list._serialize_query(
             value["schedule_definitions"], pairs, f"{key_prefix}ScheduleDefinitions"
         )
     if "schedule_identifier" in value:
@@ -53,7 +53,7 @@ def serialize_query(
     if "tags" in value:
         import capo_redshift.types.tag_list
 
-        capo_redshift.types.tag_list.serialize_query(
+        capo_redshift.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "dry_run" in value:

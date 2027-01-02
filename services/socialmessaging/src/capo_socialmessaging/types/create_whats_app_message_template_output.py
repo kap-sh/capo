@@ -23,7 +23,7 @@ class CreateWhatsAppMessageTemplateOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateWhatsAppMessageTemplateOutput:
+def _deserialize_json(data: dict) -> CreateWhatsAppMessageTemplateOutput:
     out: CreateWhatsAppMessageTemplateOutput = {}  # type: ignore[typeddict-item]
     if data.get("metaTemplateId") is not None:
         out["meta_template_id"] = data["metaTemplateId"]

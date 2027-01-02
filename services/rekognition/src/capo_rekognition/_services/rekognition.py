@@ -378,7 +378,7 @@ class RekognitionClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[RekognitionClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -469,7 +469,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateFaces")
         )
         input_: capo_rekognition.types.associate_faces_request.AssociateFacesRequest = {
@@ -542,7 +542,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CompareFaces")
         )
         input_: capo_rekognition.types.compare_faces_request.CompareFacesRequest = {
@@ -618,7 +618,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyProjectVersion")
         )
         input_: capo_rekognition.types.copy_project_version_request.CopyProjectVersionRequest = {
@@ -685,7 +685,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCollection")
         )
         input_: capo_rekognition.types.create_collection_request.CreateCollectionRequest = {
@@ -754,7 +754,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataset")
         )
         input_: capo_rekognition.types.create_dataset_request.CreateDatasetRequest = {
@@ -816,7 +816,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFaceLivenessSession")
         )
         input_: capo_rekognition.types.create_face_liveness_session_request.CreateFaceLivenessSessionRequest = {}
@@ -887,7 +887,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProject")
         )
         input_: capo_rekognition.types.create_project_request.CreateProjectRequest = {
@@ -976,7 +976,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProjectVersion")
         )
         input_: capo_rekognition.types.create_project_version_request.CreateProjectVersionRequest = {
@@ -1065,7 +1065,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStreamProcessor")
         )
         input_: capo_rekognition.types.create_stream_processor_request.CreateStreamProcessorRequest = {
@@ -1144,7 +1144,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_rekognition.types.create_user_request.CreateUserRequest = {
@@ -1204,7 +1204,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCollection")
         )
         input_: capo_rekognition.types.delete_collection_request.DeleteCollectionRequest = {
@@ -1262,7 +1262,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_rekognition.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -1320,7 +1320,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFaces")
         )
         input_: capo_rekognition.types.delete_faces_request.DeleteFacesRequest = {
@@ -1378,7 +1378,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProject")
         )
         input_: capo_rekognition.types.delete_project_request.DeleteProjectRequest = {
@@ -1441,7 +1441,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProjectPolicy")
         )
         input_: capo_rekognition.types.delete_project_policy_request.DeleteProjectPolicyRequest = {
@@ -1501,7 +1501,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProjectVersion")
         )
         input_: capo_rekognition.types.delete_project_version_request.DeleteProjectVersionRequest = {
@@ -1552,7 +1552,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStreamProcessor")
         )
         input_: capo_rekognition.types.delete_stream_processor_request.DeleteStreamProcessorRequest = {
@@ -1616,7 +1616,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_rekognition.types.delete_user_request.DeleteUserRequest = {
@@ -1672,7 +1672,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCollection")
         )
         input_: capo_rekognition.types.describe_collection_request.DescribeCollectionRequest = {
@@ -1722,7 +1722,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataset")
         )
         input_: capo_rekognition.types.describe_dataset_request.DescribeDatasetRequest = {
@@ -1786,7 +1786,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProjects")
         )
         input_: capo_rekognition.types.describe_projects_request.DescribeProjectsRequest = {}
@@ -1889,7 +1889,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeProjectVersions")
         )
         input_: capo_rekognition.types.describe_project_versions_request.DescribeProjectVersionsRequest = {
@@ -2123,7 +2123,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStreamProcessor")
         )
         input_: capo_rekognition.types.describe_stream_processor_request.DescribeStreamProcessorRequest = {
@@ -2189,7 +2189,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectCustomLabels")
         )
         input_: capo_rekognition.types.detect_custom_labels_request.DetectCustomLabelsRequest = {
@@ -2254,7 +2254,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectFaces")
         )
         input_: capo_rekognition.types.detect_faces_request.DetectFacesRequest = {
@@ -2326,7 +2326,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectLabels")
         )
         input_: capo_rekognition.types.detect_labels_request.DetectLabelsRequest = {
@@ -2399,7 +2399,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectModerationLabels")
         )
         input_: capo_rekognition.types.detect_moderation_labels_request.DetectModerationLabelsRequest = {
@@ -2461,7 +2461,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectProtectiveEquipment")
         )
         input_: capo_rekognition.types.detect_protective_equipment_request.DetectProtectiveEquipmentRequest = {
@@ -2519,7 +2519,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetectText")
         )
         input_: capo_rekognition.types.detect_text_request.DetectTextRequest = {
@@ -2587,7 +2587,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFaces")
         )
         input_: capo_rekognition.types.disassociate_faces_request.DisassociateFacesRequest = {
@@ -2649,7 +2649,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DistributeDatasetEntries")
         )
         input_: capo_rekognition.types.distribute_dataset_entries_request.DistributeDatasetEntriesRequest = {
@@ -2699,7 +2699,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCelebrityInfo")
         )
         input_: capo_rekognition.types.get_celebrity_info_request.GetCelebrityInfoRequest = {
@@ -2760,7 +2760,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCelebrityRecognition")
         )
         input_: capo_rekognition.types.get_celebrity_recognition_request.GetCelebrityRecognitionRequest = {
@@ -2859,7 +2859,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContentModeration")
         )
         input_: capo_rekognition.types.get_content_moderation_request.GetContentModerationRequest = {
@@ -2956,7 +2956,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFaceDetection")
         )
         input_: capo_rekognition.types.get_face_detection_request.GetFaceDetectionRequest = {
@@ -3039,11 +3039,11 @@ class RekognitionClient:
         ) -> dict[str, Any]:
             import capo_rekognition.types.get_face_liveness_session_results_response
 
-            return capo_rekognition.types.get_face_liveness_session_results_response.redact_sensitive(
+            return capo_rekognition.types.get_face_liveness_session_results_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetFaceLivenessSessionResults", redact_output=_redact_output
@@ -3107,7 +3107,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFaceSearch")
         )
         input_: capo_rekognition.types.get_face_search_request.GetFaceSearchRequest = {
@@ -3208,7 +3208,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLabelDetection")
         )
         input_: capo_rekognition.types.get_label_detection_request.GetLabelDetectionRequest = {
@@ -3298,7 +3298,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMediaAnalysisJob")
         )
         input_: capo_rekognition.types.get_media_analysis_job_request.GetMediaAnalysisJobRequest = {
@@ -3361,7 +3361,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPersonTracking")
         )
         input_: capo_rekognition.types.get_person_tracking_request.GetPersonTrackingRequest = {
@@ -3452,7 +3452,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSegmentDetection")
         )
         input_: capo_rekognition.types.get_segment_detection_request.GetSegmentDetectionRequest = {
@@ -3537,7 +3537,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTextDetection")
         )
         input_: capo_rekognition.types.get_text_detection_request.GetTextDetectionRequest = {
@@ -3643,7 +3643,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("IndexFaces")
         )
         input_: capo_rekognition.types.index_faces_request.IndexFacesRequest = {
@@ -3713,7 +3713,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCollections")
         )
         input_: capo_rekognition.types.list_collections_request.ListCollectionsRequest = {}
@@ -3818,7 +3818,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetEntries")
         )
         input_: capo_rekognition.types.list_dataset_entries_request.ListDatasetEntriesRequest = {
@@ -3939,7 +3939,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasetLabels")
         )
         input_: capo_rekognition.types.list_dataset_labels_request.ListDatasetLabelsRequest = {
@@ -4038,7 +4038,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFaces")
         )
         input_: capo_rekognition.types.list_faces_request.ListFacesRequest = {
@@ -4132,7 +4132,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMediaAnalysisJobs")
         )
         input_: capo_rekognition.types.list_media_analysis_jobs_request.ListMediaAnalysisJobsRequest = {}
@@ -4217,7 +4217,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProjectPolicies")
         )
         input_: capo_rekognition.types.list_project_policies_request.ListProjectPoliciesRequest = {
@@ -4303,7 +4303,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStreamProcessors")
         )
         input_: capo_rekognition.types.list_stream_processors_request.ListStreamProcessorsRequest = {}
@@ -4377,7 +4377,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_rekognition.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -4442,7 +4442,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_rekognition.types.list_users_request.ListUsersRequest = {
@@ -4543,7 +4543,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutProjectPolicy")
         )
         input_: capo_rekognition.types.put_project_policy_request.PutProjectPolicyRequest = {
@@ -4599,7 +4599,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RecognizeCelebrities")
         )
         input_: capo_rekognition.types.recognize_celebrities_request.RecognizeCelebritiesRequest = {
@@ -4661,7 +4661,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFaces")
         )
         input_: capo_rekognition.types.search_faces_request.SearchFacesRequest = {
@@ -4735,7 +4735,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFacesByImage")
         )
         input_: capo_rekognition.types.search_faces_by_image_request.SearchFacesByImageRequest = {
@@ -4808,7 +4808,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchUsers")
         )
         input_: capo_rekognition.types.search_users_request.SearchUsersRequest = {
@@ -4886,7 +4886,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchUsersByImage")
         )
         input_: capo_rekognition.types.search_users_by_image_request.SearchUsersByImageRequest = {
@@ -4956,7 +4956,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartCelebrityRecognition")
         )
         input_: capo_rekognition.types.start_celebrity_recognition_request.StartCelebrityRecognitionRequest = {
@@ -5027,7 +5027,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartContentModeration")
         )
         input_: capo_rekognition.types.start_content_moderation_request.StartContentModerationRequest = {
@@ -5102,7 +5102,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFaceDetection")
         )
         input_: capo_rekognition.types.start_face_detection_request.StartFaceDetectionRequest = {
@@ -5178,7 +5178,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartFaceSearch")
         )
         input_: capo_rekognition.types.start_face_search_request.StartFaceSearchRequest = {
@@ -5260,7 +5260,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartLabelDetection")
         )
         input_: capo_rekognition.types.start_label_detection_request.StartLabelDetectionRequest = {
@@ -5347,7 +5347,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartMediaAnalysisJob")
         )
         input_: capo_rekognition.types.start_media_analysis_job_request.StartMediaAnalysisJobRequest = {
@@ -5419,7 +5419,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartPersonTracking")
         )
         input_: capo_rekognition.types.start_person_tracking_request.StartPersonTrackingRequest = {
@@ -5489,7 +5489,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartProjectVersion")
         )
         input_: capo_rekognition.types.start_project_version_request.StartProjectVersionRequest = {
@@ -5560,7 +5560,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartSegmentDetection")
         )
         input_: capo_rekognition.types.start_segment_detection_request.StartSegmentDetectionRequest = {
@@ -5628,7 +5628,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartStreamProcessor")
         )
         input_: capo_rekognition.types.start_stream_processor_request.StartStreamProcessorRequest = {
@@ -5697,7 +5697,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTextDetection")
         )
         input_: capo_rekognition.types.start_text_detection_request.StartTextDetectionRequest = {
@@ -5762,7 +5762,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopProjectVersion")
         )
         input_: capo_rekognition.types.stop_project_version_request.StopProjectVersionRequest = {
@@ -5813,7 +5813,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopStreamProcessor")
         )
         input_: capo_rekognition.types.stop_stream_processor_request.StopStreamProcessorRequest = {
@@ -5866,7 +5866,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_rekognition.types.tag_resource_request.TagResourceRequest = {
@@ -5919,7 +5919,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_rekognition.types.untag_resource_request.UntagResourceRequest = {
@@ -5980,7 +5980,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDatasetEntries")
         )
         input_: capo_rekognition.types.update_dataset_entries_request.UpdateDatasetEntriesRequest = {
@@ -6048,7 +6048,7 @@ class RekognitionClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStreamProcessor")
         )
         input_: capo_rekognition.types.update_stream_processor_request.UpdateStreamProcessorRequest = {

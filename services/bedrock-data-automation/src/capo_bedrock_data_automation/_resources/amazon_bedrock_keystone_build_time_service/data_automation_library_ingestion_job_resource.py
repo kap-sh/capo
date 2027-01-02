@@ -107,11 +107,11 @@ class DataAutomationLibraryIngestionJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.invoke_data_automation_library_ingestion_job_request
 
-            return capo_bedrock_data_automation.types.invoke_data_automation_library_ingestion_job_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.invoke_data_automation_library_ingestion_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeDataAutomationLibraryIngestionJob", redact_input=_redact_input
@@ -176,7 +176,7 @@ class DataAutomationLibraryIngestionJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataAutomationLibraryIngestionJob")
         )
         input_: capo_bedrock_data_automation.types.get_data_automation_library_ingestion_job_request.GetDataAutomationLibraryIngestionJobRequest = {
@@ -233,7 +233,7 @@ class DataAutomationLibraryIngestionJobResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataAutomationLibraryIngestionJobs")
         )
         input_: capo_bedrock_data_automation.types.list_data_automation_library_ingestion_jobs_request.ListDataAutomationLibraryIngestionJobsRequest = {
@@ -317,11 +317,11 @@ class AsyncDataAutomationLibraryIngestionJobResource:
         ) -> dict[str, Any]:
             import capo_bedrock_data_automation.types.invoke_data_automation_library_ingestion_job_request
 
-            return capo_bedrock_data_automation.types.invoke_data_automation_library_ingestion_job_request.redact_sensitive(
+            return capo_bedrock_data_automation.types.invoke_data_automation_library_ingestion_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "InvokeDataAutomationLibraryIngestionJob", redact_input=_redact_input
@@ -387,7 +387,7 @@ class AsyncDataAutomationLibraryIngestionJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetDataAutomationLibraryIngestionJob")
         )
         input_: capo_bedrock_data_automation.types.get_data_automation_library_ingestion_job_request.GetDataAutomationLibraryIngestionJobRequest = {
@@ -445,7 +445,7 @@ class AsyncDataAutomationLibraryIngestionJobResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDataAutomationLibraryIngestionJobs")
         )
         input_: capo_bedrock_data_automation.types.list_data_automation_library_ingestion_jobs_request.ListDataAutomationLibraryIngestionJobsRequest = {

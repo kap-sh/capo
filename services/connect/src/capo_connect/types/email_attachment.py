@@ -17,7 +17,7 @@ class EmailAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAttachment) -> dict:
+def _serialize_json(value: EmailAttachment) -> dict:
     out: dict = {}
     out["FileName"] = value["file_name"]
     out["S3Url"] = value["s3_url"]

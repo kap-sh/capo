@@ -22,13 +22,13 @@ class ExplicitHierarchy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExplicitHierarchy) -> dict:
+def _serialize_json(value: ExplicitHierarchy) -> dict:
     out: dict = {}
     out["HierarchyId"] = value["hierarchy_id"]
     import capo_quicksight.types.explicit_hierarchy_column_list
 
     out["Columns"] = (
-        capo_quicksight.types.explicit_hierarchy_column_list.serialize_json(
+        capo_quicksight.types.explicit_hierarchy_column_list._serialize_json(
             value["columns"]
         )
     )
@@ -36,14 +36,14 @@ def serialize_json(value: ExplicitHierarchy) -> dict:
         import capo_quicksight.types.drill_down_filter_list
 
         out["DrillDownFilters"] = (
-            capo_quicksight.types.drill_down_filter_list.serialize_json(
+            capo_quicksight.types.drill_down_filter_list._serialize_json(
                 value["drill_down_filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExplicitHierarchy:
+def _deserialize_json(data: dict) -> ExplicitHierarchy:
     out: ExplicitHierarchy = {}  # type: ignore[typeddict-item]
     if data.get("HierarchyId") is not None:
         out["hierarchy_id"] = data["HierarchyId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> ExplicitHierarchy:
         import capo_quicksight.types.explicit_hierarchy_column_list
 
         out["columns"] = (
-            capo_quicksight.types.explicit_hierarchy_column_list.deserialize_json(
+            capo_quicksight.types.explicit_hierarchy_column_list._deserialize_json(
                 data["Columns"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ExplicitHierarchy:
         import capo_quicksight.types.drill_down_filter_list
 
         out["drill_down_filters"] = (
-            capo_quicksight.types.drill_down_filter_list.deserialize_json(
+            capo_quicksight.types.drill_down_filter_list._deserialize_json(
                 data["DrillDownFilters"]
             )
         )

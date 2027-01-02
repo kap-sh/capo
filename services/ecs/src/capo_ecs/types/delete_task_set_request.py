@@ -21,7 +21,7 @@ class DeleteTaskSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTaskSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTaskSetRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     out["service"] = value["service"]

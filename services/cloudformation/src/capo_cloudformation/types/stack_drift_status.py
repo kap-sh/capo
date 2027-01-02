@@ -13,9 +13,9 @@ StackDriftStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> StackDriftStatus:
+def _from_query_text(text: str) -> StackDriftStatus:
     return cast(StackDriftStatus, text)
 
 
-def deserialize_query(el: Element) -> StackDriftStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StackDriftStatus:
+    return _from_query_text(el.text or "")

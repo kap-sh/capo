@@ -19,13 +19,13 @@ class ListSchemaVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSchemaVersionsResponse:
+def _deserialize_json(data: dict) -> ListSchemaVersionsResponse:
     out: ListSchemaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_iot_managed_integrations.types.schema_version_list
 
         out["items"] = (
-            capo_iot_managed_integrations.types.schema_version_list.deserialize_json(
+            capo_iot_managed_integrations.types.schema_version_list._deserialize_json(
                 data["Items"]
             )
         )

@@ -11,20 +11,20 @@ AwsBackupBackupPlanAdvancedBackupSettingsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupPlanAdvancedBackupSettingsList) -> list:
+def _serialize_json(value: AwsBackupBackupPlanAdvancedBackupSettingsList) -> list:
     import capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_details.serialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsBackupBackupPlanAdvancedBackupSettingsList:
+def _deserialize_json(data: list) -> AwsBackupBackupPlanAdvancedBackupSettingsList:
     import capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_details
 
     out: AwsBackupBackupPlanAdvancedBackupSettingsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsBackupBackupPlanAdvancedBackupSettingsLis
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_details.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_advanced_backup_settings_details._deserialize_json(
                 item
             )
         )

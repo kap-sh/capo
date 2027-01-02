@@ -86,13 +86,13 @@ class BatchWriteOperationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchWriteOperationResponse:
+def _deserialize_json(data: dict) -> BatchWriteOperationResponse:
     out: BatchWriteOperationResponse = {}  # type: ignore[typeddict-item]
     if data.get("CreateObject") is not None:
         import capo_clouddirectory.types.batch_create_object_response
 
         out["create_object"] = (
-            capo_clouddirectory.types.batch_create_object_response.deserialize_json(
+            capo_clouddirectory.types.batch_create_object_response._deserialize_json(
                 data["CreateObject"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_attach_object_response
 
         out["attach_object"] = (
-            capo_clouddirectory.types.batch_attach_object_response.deserialize_json(
+            capo_clouddirectory.types.batch_attach_object_response._deserialize_json(
                 data["AttachObject"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_detach_object_response
 
         out["detach_object"] = (
-            capo_clouddirectory.types.batch_detach_object_response.deserialize_json(
+            capo_clouddirectory.types.batch_detach_object_response._deserialize_json(
                 data["DetachObject"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_update_object_attributes_response
 
         out["update_object_attributes"] = (
-            capo_clouddirectory.types.batch_update_object_attributes_response.deserialize_json(
+            capo_clouddirectory.types.batch_update_object_attributes_response._deserialize_json(
                 data["UpdateObjectAttributes"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_delete_object_response
 
         out["delete_object"] = (
-            capo_clouddirectory.types.batch_delete_object_response.deserialize_json(
+            capo_clouddirectory.types.batch_delete_object_response._deserialize_json(
                 data["DeleteObject"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_add_facet_to_object_response
 
         out["add_facet_to_object"] = (
-            capo_clouddirectory.types.batch_add_facet_to_object_response.deserialize_json(
+            capo_clouddirectory.types.batch_add_facet_to_object_response._deserialize_json(
                 data["AddFacetToObject"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_remove_facet_from_object_response
 
         out["remove_facet_from_object"] = (
-            capo_clouddirectory.types.batch_remove_facet_from_object_response.deserialize_json(
+            capo_clouddirectory.types.batch_remove_facet_from_object_response._deserialize_json(
                 data["RemoveFacetFromObject"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_attach_policy_response
 
         out["attach_policy"] = (
-            capo_clouddirectory.types.batch_attach_policy_response.deserialize_json(
+            capo_clouddirectory.types.batch_attach_policy_response._deserialize_json(
                 data["AttachPolicy"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_detach_policy_response
 
         out["detach_policy"] = (
-            capo_clouddirectory.types.batch_detach_policy_response.deserialize_json(
+            capo_clouddirectory.types.batch_detach_policy_response._deserialize_json(
                 data["DetachPolicy"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_create_index_response
 
         out["create_index"] = (
-            capo_clouddirectory.types.batch_create_index_response.deserialize_json(
+            capo_clouddirectory.types.batch_create_index_response._deserialize_json(
                 data["CreateIndex"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_attach_to_index_response
 
         out["attach_to_index"] = (
-            capo_clouddirectory.types.batch_attach_to_index_response.deserialize_json(
+            capo_clouddirectory.types.batch_attach_to_index_response._deserialize_json(
                 data["AttachToIndex"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_detach_from_index_response
 
         out["detach_from_index"] = (
-            capo_clouddirectory.types.batch_detach_from_index_response.deserialize_json(
+            capo_clouddirectory.types.batch_detach_from_index_response._deserialize_json(
                 data["DetachFromIndex"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_attach_typed_link_response
 
         out["attach_typed_link"] = (
-            capo_clouddirectory.types.batch_attach_typed_link_response.deserialize_json(
+            capo_clouddirectory.types.batch_attach_typed_link_response._deserialize_json(
                 data["AttachTypedLink"]
             )
         )
@@ -196,7 +196,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_detach_typed_link_response
 
         out["detach_typed_link"] = (
-            capo_clouddirectory.types.batch_detach_typed_link_response.deserialize_json(
+            capo_clouddirectory.types.batch_detach_typed_link_response._deserialize_json(
                 data["DetachTypedLink"]
             )
         )
@@ -204,7 +204,7 @@ def deserialize_json(data: dict) -> BatchWriteOperationResponse:
         import capo_clouddirectory.types.batch_update_link_attributes_response
 
         out["update_link_attributes"] = (
-            capo_clouddirectory.types.batch_update_link_attributes_response.deserialize_json(
+            capo_clouddirectory.types.batch_update_link_attributes_response._deserialize_json(
                 data["UpdateLinkAttributes"]
             )
         )

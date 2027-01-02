@@ -39,7 +39,7 @@ class AddCandidateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddCandidateRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddCandidateRequest) -> dict:
     out: dict = {}
     if "leaderboard_arn" in value:
         out["LeaderboardArn"] = value["leaderboard_arn"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: AddCandidateRequest) -> dict:
         import capo_sagemaker.types.leaderboard_label_map
 
         out["Labels"] = (
-            capo_sagemaker.types.leaderboard_label_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_label_map._serialize_aws_json_1_1(
                 value["labels"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: AddCandidateRequest) -> dict:
         import capo_sagemaker.types.leaderboard_candidate_config
 
         out["CandidateConfig"] = (
-            capo_sagemaker.types.leaderboard_candidate_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_config._serialize_aws_json_1_1(
                 value["candidate_config"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: AddCandidateRequest) -> dict:
         import capo_sagemaker.types.leaderboard_evaluation_result_list
 
         out["EvaluationResults"] = (
-            capo_sagemaker.types.leaderboard_evaluation_result_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_evaluation_result_list._serialize_aws_json_1_1(
                 value["evaluation_results"]
             )
         )

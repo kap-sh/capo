@@ -14,7 +14,7 @@ class UpdateSnapshotScheduleOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSnapshotScheduleOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSnapshotScheduleOutput:
     out: UpdateSnapshotScheduleOutput = {}  # type: ignore[typeddict-item]
     if data.get("VolumeARN") is not None:
         out["volume_arn"] = data["VolumeARN"]

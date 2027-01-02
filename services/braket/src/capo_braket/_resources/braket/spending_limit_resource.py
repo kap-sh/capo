@@ -84,7 +84,7 @@ class SpendingLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSpendingLimit")
         )
         input_: capo_braket.types.create_spending_limit_request.CreateSpendingLimitRequest = {
@@ -147,7 +147,7 @@ class SpendingLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSpendingLimit")
         )
         input_: capo_braket.types.update_spending_limit_request.UpdateSpendingLimitRequest = {
@@ -203,7 +203,7 @@ class SpendingLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSpendingLimit")
         )
         input_: capo_braket.types.delete_spending_limit_request.DeleteSpendingLimitRequest = {
@@ -259,7 +259,7 @@ class SpendingLimitResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchSpendingLimits")
         )
         input_: capo_braket.types.search_spending_limits_request.SearchSpendingLimitsRequest = {}
@@ -326,7 +326,7 @@ class AsyncSpendingLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateSpendingLimit")
         )
         input_: capo_braket.types.create_spending_limit_request.CreateSpendingLimitRequest = {
@@ -390,7 +390,7 @@ class AsyncSpendingLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateSpendingLimit")
         )
         input_: capo_braket.types.update_spending_limit_request.UpdateSpendingLimitRequest = {
@@ -447,7 +447,7 @@ class AsyncSpendingLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteSpendingLimit")
         )
         input_: capo_braket.types.delete_spending_limit_request.DeleteSpendingLimitRequest = {
@@ -504,7 +504,7 @@ class AsyncSpendingLimitResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SearchSpendingLimits")
         )
         input_: capo_braket.types.search_spending_limits_request.SearchSpendingLimitsRequest = {}

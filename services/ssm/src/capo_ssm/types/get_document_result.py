@@ -58,14 +58,14 @@ class GetDocumentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDocumentResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDocumentResult:
     out: GetDocumentResult = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("CreatedDate") is not None:
         import capo_ssm.types.date_time
 
-        out["created_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("DisplayName") is not None:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentResult:
     if data.get("Status") is not None:
         import capo_ssm.types.document_status
 
-        out["status"] = capo_ssm.types.document_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ssm.types.document_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusInformation") is not None:
@@ -87,14 +87,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentResult:
     if data.get("DocumentType") is not None:
         import capo_ssm.types.document_type
 
-        out["document_type"] = capo_ssm.types.document_type.deserialize_aws_json_1_1(
+        out["document_type"] = capo_ssm.types.document_type._deserialize_aws_json_1_1(
             data["DocumentType"]
         )
     if data.get("DocumentFormat") is not None:
         import capo_ssm.types.document_format
 
         out["document_format"] = (
-            capo_ssm.types.document_format.deserialize_aws_json_1_1(
+            capo_ssm.types.document_format._deserialize_aws_json_1_1(
                 data["DocumentFormat"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentResult:
         import capo_ssm.types.document_requires_list
 
         out["requires"] = (
-            capo_ssm.types.document_requires_list.deserialize_aws_json_1_1(
+            capo_ssm.types.document_requires_list._deserialize_aws_json_1_1(
                 data["Requires"]
             )
         )
@@ -110,14 +110,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetDocumentResult:
         import capo_ssm.types.attachment_content_list
 
         out["attachments_content"] = (
-            capo_ssm.types.attachment_content_list.deserialize_aws_json_1_1(
+            capo_ssm.types.attachment_content_list._deserialize_aws_json_1_1(
                 data["AttachmentsContent"]
             )
         )
     if data.get("ReviewStatus") is not None:
         import capo_ssm.types.review_status
 
-        out["review_status"] = capo_ssm.types.review_status.deserialize_aws_json_1_1(
+        out["review_status"] = capo_ssm.types.review_status._deserialize_aws_json_1_1(
             data["ReviewStatus"]
         )
     return out

@@ -17,7 +17,7 @@ class EventInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventInput:
+def _deserialize_json(data: dict) -> EventInput:
     out: EventInput = {}  # type: ignore[typeddict-item]
     if data.get("Payload") is not None:
         out["payload"] = data["Payload"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> EventInput:
     return out
 
 
-def redact_sensitive(value: EventInput) -> dict[str, Any]:
+def _redact_sensitive(value: EventInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         out["payload"] = "*** Sensitive Data Redacted ***"

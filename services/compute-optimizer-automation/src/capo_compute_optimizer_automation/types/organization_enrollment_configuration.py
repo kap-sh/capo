@@ -21,7 +21,7 @@ class OrganizationEnrollmentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OrganizationEnrollmentConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> OrganizationEnrollmentConfiguration:
     out: OrganizationEnrollmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
         out["target_id"] = data["targetId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationEnrollmentConfiguration:
         import capo_compute_optimizer_automation.types.organization_target_type
 
         out["target_type"] = (
-            capo_compute_optimizer_automation.types.organization_target_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_target_type._deserialize_aws_json_1_0(
                 data["targetType"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationEnrollmentConfiguration:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_aws_json_1_0(
                 data["organizationRuleMode"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationEnrollmentConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationEnrollmentConfiguration:
+def _deserialize_cbor(data: dict) -> OrganizationEnrollmentConfiguration:
     out: OrganizationEnrollmentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("targetId") is not None:
         out["target_id"] = data["targetId"]
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> OrganizationEnrollmentConfiguration:
         import capo_compute_optimizer_automation.types.organization_target_type
 
         out["target_type"] = (
-            capo_compute_optimizer_automation.types.organization_target_type.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_target_type._deserialize_cbor(
                 data["targetType"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> OrganizationEnrollmentConfiguration:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_cbor(
                 data["organizationRuleMode"]
             )
         )

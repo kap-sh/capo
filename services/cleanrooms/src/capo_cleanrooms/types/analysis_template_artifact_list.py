@@ -11,18 +11,18 @@ AnalysisTemplateArtifactList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisTemplateArtifactList) -> list:
+def _serialize_json(value: AnalysisTemplateArtifactList) -> list:
     import capo_cleanrooms.types.analysis_template_artifact
 
     out: list = []
     for item in value:
         out.append(
-            capo_cleanrooms.types.analysis_template_artifact.serialize_json(item)
+            capo_cleanrooms.types.analysis_template_artifact._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AnalysisTemplateArtifactList:
+def _deserialize_json(data: list) -> AnalysisTemplateArtifactList:
     import capo_cleanrooms.types.analysis_template_artifact
 
     out: AnalysisTemplateArtifactList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AnalysisTemplateArtifactList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.analysis_template_artifact.deserialize_json(item)
+            capo_cleanrooms.types.analysis_template_artifact._deserialize_json(item)
         )
     return out

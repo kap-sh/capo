@@ -13,19 +13,19 @@ TableRestoreStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TableRestoreStatusList:
+def _deserialize_query(el: Element) -> TableRestoreStatusList:
     import capo_redshift.types.table_restore_status
 
     out: TableRestoreStatusList = []
     for child in el.findall("TableRestoreStatus"):
-        out.append(capo_redshift.types.table_restore_status.deserialize_query(child))
+        out.append(capo_redshift.types.table_restore_status._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TableRestoreStatusList:
+def _deserialize_query_flat(parent: Element, tag: str) -> TableRestoreStatusList:
     import capo_redshift.types.table_restore_status
 
     out: TableRestoreStatusList = []
     for child in parent.findall(tag):
-        out.append(capo_redshift.types.table_restore_status.deserialize_query(child))
+        out.append(capo_redshift.types.table_restore_status._deserialize_query(child))
     return out

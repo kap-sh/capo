@@ -33,7 +33,7 @@ class ClusterSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterSummary:
     out: ClusterSummary = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("ClusterStatus") is not None:
         import capo_sagemaker.types.cluster_status
 
         out["cluster_status"] = (
-            capo_sagemaker.types.cluster_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_status._deserialize_aws_json_1_1(
                 data["ClusterStatus"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSummary:
         import capo_sagemaker.types.training_plan_arns
 
         out["training_plan_arns"] = (
-            capo_sagemaker.types.training_plan_arns.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_arns._deserialize_aws_json_1_1(
                 data["TrainingPlanArns"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSummary:
         import capo_sagemaker.types.cluster_image_version_status
 
         out["image_version_status"] = (
-            capo_sagemaker.types.cluster_image_version_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_image_version_status._deserialize_aws_json_1_1(
                 data["ImageVersionStatus"]
             )
         )

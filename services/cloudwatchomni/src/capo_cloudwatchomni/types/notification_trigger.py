@@ -16,24 +16,24 @@ class NotificationTrigger(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NotificationTrigger) -> dict:
+def _serialize_cbor(value: NotificationTrigger) -> dict:
     out: dict = {}
     if "state_values" in value:
         import capo_cloudwatchomni.types.alert_state_list
 
-        out["stateValues"] = capo_cloudwatchomni.types.alert_state_list.serialize_cbor(
+        out["stateValues"] = capo_cloudwatchomni.types.alert_state_list._serialize_cbor(
             value["state_values"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> NotificationTrigger:
+def _deserialize_cbor(data: dict) -> NotificationTrigger:
     out: NotificationTrigger = {}  # type: ignore[typeddict-item]
     if data.get("stateValues") is not None:
         import capo_cloudwatchomni.types.alert_state_list
 
         out["state_values"] = (
-            capo_cloudwatchomni.types.alert_state_list.deserialize_cbor(
+            capo_cloudwatchomni.types.alert_state_list._deserialize_cbor(
                 data["stateValues"]
             )
         )

@@ -19,12 +19,12 @@ class RcsMessageContent(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RcsMessageContent) -> dict:
+def _serialize_aws_json_1_0(value: RcsMessageContent) -> dict:
     out: dict = {}
     import capo_pinpoint_sms_voice_v2.types.rcs_content
 
     out["Content"] = (
-        capo_pinpoint_sms_voice_v2.types.rcs_content.serialize_aws_json_1_0(
+        capo_pinpoint_sms_voice_v2.types.rcs_content._serialize_aws_json_1_0(
             value["content"]
         )
     )
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: RcsMessageContent) -> dict:
         import capo_pinpoint_sms_voice_v2.types.rcs_suggested_action_list
 
         out["Suggestions"] = (
-            capo_pinpoint_sms_voice_v2.types.rcs_suggested_action_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.rcs_suggested_action_list._serialize_aws_json_1_0(
                 value["suggestions"]
             )
         )

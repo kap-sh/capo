@@ -39,7 +39,7 @@ class Workflow(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Workflow:
+def _deserialize_aws_json_1_1(data: dict) -> Workflow:
     out: Workflow = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -49,34 +49,34 @@ def deserialize_aws_json_1_1(data: dict) -> Workflow:
         import capo_glue.types.workflow_run_properties
 
         out["default_run_properties"] = (
-            capo_glue.types.workflow_run_properties.deserialize_aws_json_1_1(
+            capo_glue.types.workflow_run_properties._deserialize_aws_json_1_1(
                 data["DefaultRunProperties"]
             )
         )
     if data.get("CreatedOn") is not None:
         import capo_glue.types.timestamp_value
 
-        out["created_on"] = capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+        out["created_on"] = capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
             data["CreatedOn"]
         )
     if data.get("LastModifiedOn") is not None:
         import capo_glue.types.timestamp_value
 
         out["last_modified_on"] = (
-            capo_glue.types.timestamp_value.deserialize_aws_json_1_1(
+            capo_glue.types.timestamp_value._deserialize_aws_json_1_1(
                 data["LastModifiedOn"]
             )
         )
     if data.get("LastRun") is not None:
         import capo_glue.types.workflow_run
 
-        out["last_run"] = capo_glue.types.workflow_run.deserialize_aws_json_1_1(
+        out["last_run"] = capo_glue.types.workflow_run._deserialize_aws_json_1_1(
             data["LastRun"]
         )
     if data.get("Graph") is not None:
         import capo_glue.types.workflow_graph
 
-        out["graph"] = capo_glue.types.workflow_graph.deserialize_aws_json_1_1(
+        out["graph"] = capo_glue.types.workflow_graph._deserialize_aws_json_1_1(
             data["Graph"]
         )
     if data.get("MaxConcurrentRuns") is not None:
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> Workflow:
         import capo_glue.types.blueprint_details
 
         out["blueprint_details"] = (
-            capo_glue.types.blueprint_details.deserialize_aws_json_1_1(
+            capo_glue.types.blueprint_details._deserialize_aws_json_1_1(
                 data["BlueprintDetails"]
             )
         )

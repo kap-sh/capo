@@ -16,27 +16,27 @@ class ContentBody(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentBody) -> dict:
+def _serialize_json(value: ContentBody) -> dict:
     out: dict = {}
     if "body" in value:
         out["body"] = value["body"]
     if "images" in value:
         import capo_bedrock_agent_runtime.types.image_inputs
 
-        out["images"] = capo_bedrock_agent_runtime.types.image_inputs.serialize_json(
+        out["images"] = capo_bedrock_agent_runtime.types.image_inputs._serialize_json(
             value["images"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContentBody:
+def _deserialize_json(data: dict) -> ContentBody:
     out: ContentBody = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:
         out["body"] = data["body"]
     if data.get("images") is not None:
         import capo_bedrock_agent_runtime.types.image_inputs
 
-        out["images"] = capo_bedrock_agent_runtime.types.image_inputs.deserialize_json(
+        out["images"] = capo_bedrock_agent_runtime.types.image_inputs._deserialize_json(
             data["images"]
         )
     return out

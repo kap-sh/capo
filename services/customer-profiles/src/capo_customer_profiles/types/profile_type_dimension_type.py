@@ -9,9 +9,9 @@ ProfileTypeDimensionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileTypeDimensionType) -> str:
+def _serialize_json(value: ProfileTypeDimensionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProfileTypeDimensionType:
+def _deserialize_json(data: str) -> ProfileTypeDimensionType:
     return cast(ProfileTypeDimensionType, data)

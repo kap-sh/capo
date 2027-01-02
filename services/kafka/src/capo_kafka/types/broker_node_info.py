@@ -32,7 +32,7 @@ class BrokerNodeInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrokerNodeInfo:
+def _deserialize_json(data: dict) -> BrokerNodeInfo:
     out: BrokerNodeInfo = {}  # type: ignore[typeddict-item]
     if data.get("attachedENIId") is not None:
         out["attached_eni_id"] = data["attachedENIId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> BrokerNodeInfo:
     if data.get("brokerNodeType") is not None:
         import capo_kafka.types.broker_node_type
 
-        out["broker_node_type"] = capo_kafka.types.broker_node_type.deserialize_json(
+        out["broker_node_type"] = capo_kafka.types.broker_node_type._deserialize_json(
             data["brokerNodeType"]
         )
     if data.get("clientSubnet") is not None:
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> BrokerNodeInfo:
         import capo_kafka.types.broker_software_info
 
         out["current_broker_software_info"] = (
-            capo_kafka.types.broker_software_info.deserialize_json(
+            capo_kafka.types.broker_software_info._deserialize_json(
                 data["currentBrokerSoftwareInfo"]
             )
         )
     if data.get("endpoints") is not None:
         import capo_kafka.types.__list_of__string
 
-        out["endpoints"] = capo_kafka.types.__list_of__string.deserialize_json(
+        out["endpoints"] = capo_kafka.types.__list_of__string._deserialize_json(
             data["endpoints"]
         )
     return out

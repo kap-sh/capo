@@ -19,13 +19,13 @@ class UpdateJobExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateJobExecutionResponse:
+def _deserialize_json(data: dict) -> UpdateJobExecutionResponse:
     out: UpdateJobExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionState") is not None:
         import capo_iot_jobs_data_plane.types.job_execution_state
 
         out["execution_state"] = (
-            capo_iot_jobs_data_plane.types.job_execution_state.deserialize_json(
+            capo_iot_jobs_data_plane.types.job_execution_state._deserialize_json(
                 data["executionState"]
             )
         )

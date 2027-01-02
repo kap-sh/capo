@@ -14,7 +14,7 @@ class CreatePerformanceAnalysisReportResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreatePerformanceAnalysisReportResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreatePerformanceAnalysisReportResponse:
     out: CreatePerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreatePerformanceAnalysisReportRespo
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreatePerformanceAnalysisReportResponse:
+def _deserialize_cbor(data: dict) -> CreatePerformanceAnalysisReportResponse:
     out: CreatePerformanceAnalysisReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("AnalysisReportId") is not None:
         out["analysis_report_id"] = data["AnalysisReportId"]

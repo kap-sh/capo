@@ -19,7 +19,7 @@ class VariableImpactExplanation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VariableImpactExplanation:
+def _deserialize_aws_json_1_1(data: dict) -> VariableImpactExplanation:
     out: VariableImpactExplanation = {}  # type: ignore[typeddict-item]
     if data.get("eventVariableName") is not None:
         out["event_variable_name"] = data["eventVariableName"]

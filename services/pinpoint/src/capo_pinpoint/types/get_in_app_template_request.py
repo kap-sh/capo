@@ -16,6 +16,6 @@ class GetInAppTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInAppTemplateRequest) -> dict:
+def _serialize_json(value: GetInAppTemplateRequest) -> dict:
     out: dict = {}
     return out

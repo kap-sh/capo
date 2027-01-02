@@ -38,7 +38,7 @@ class UpdateSequenceStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSequenceStoreRequest) -> dict:
+def _serialize_json(value: UpdateSequenceStoreRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -52,14 +52,14 @@ def serialize_json(value: UpdateSequenceStoreRequest) -> dict:
         import capo_omics.types.propagated_set_level_tags
 
         out["propagatedSetLevelTags"] = (
-            capo_omics.types.propagated_set_level_tags.serialize_json(
+            capo_omics.types.propagated_set_level_tags._serialize_json(
                 value["propagated_set_level_tags"]
             )
         )
     if "s3_access_config" in value:
         import capo_omics.types.s3_access_config
 
-        out["s3AccessConfig"] = capo_omics.types.s3_access_config.serialize_json(
+        out["s3AccessConfig"] = capo_omics.types.s3_access_config._serialize_json(
             value["s3_access_config"]
         )
     return out

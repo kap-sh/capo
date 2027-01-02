@@ -9,7 +9,7 @@ class SaveStateResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SaveStateResult:
+def _deserialize_json(data: dict) -> SaveStateResult:
     out: SaveStateResult = {}  # type: ignore[typeddict-item]
     if data.get("modelPackageArn") is not None:
         out["model_package_arn"] = data["modelPackageArn"]

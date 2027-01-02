@@ -14,7 +14,7 @@ class DescribeArtifactRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeArtifactRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeArtifactRequest) -> dict:
     out: dict = {}
     if "artifact_arn" in value:
         out["ArtifactArn"] = value["artifact_arn"]

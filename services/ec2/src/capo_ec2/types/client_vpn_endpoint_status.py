@@ -21,14 +21,14 @@ class ClientVpnEndpointStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientVpnEndpointStatus:
+def _deserialize_ec2_query(el: Element) -> ClientVpnEndpointStatus:
     out: ClientVpnEndpointStatus = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:
         import capo_ec2.types.client_vpn_endpoint_status_code
 
         out["code"] = (
-            capo_ec2.types.client_vpn_endpoint_status_code.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_endpoint_status_code._deserialize_ec2_query(
                 child_code
             )
         )

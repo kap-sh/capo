@@ -19,12 +19,12 @@ DataConnector = TypedDict(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataConnector) -> dict:
+def _serialize_json(value: DataConnector) -> dict:
     out: dict = {}
     if "lambda" in value:
         import capo_iottwinmaker.types.lambda_function
 
-        out["lambda"] = capo_iottwinmaker.types.lambda_function.serialize_json(
+        out["lambda"] = capo_iottwinmaker.types.lambda_function._serialize_json(
             value["lambda"]
         )
     if "is_native" in value:
@@ -32,12 +32,12 @@ def serialize_json(value: DataConnector) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataConnector:
+def _deserialize_json(data: dict) -> DataConnector:
     out: DataConnector = {}  # type: ignore[typeddict-item]
     if data.get("lambda") is not None:
         import capo_iottwinmaker.types.lambda_function
 
-        out["lambda"] = capo_iottwinmaker.types.lambda_function.deserialize_json(
+        out["lambda"] = capo_iottwinmaker.types.lambda_function._deserialize_json(
             data["lambda"]
         )
     if data.get("isNative") is not None:

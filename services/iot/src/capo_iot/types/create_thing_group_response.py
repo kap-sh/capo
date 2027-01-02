@@ -20,7 +20,7 @@ class CreateThingGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateThingGroupResponse:
+def _deserialize_json(data: dict) -> CreateThingGroupResponse:
     out: CreateThingGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("thingGroupName") is not None:
         out["thing_group_name"] = data["thingGroupName"]

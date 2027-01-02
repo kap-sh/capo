@@ -16,7 +16,7 @@ class DescribeProjectInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProjectInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeProjectInput) -> dict:
     out: dict = {}
     if "project_name" in value:
         out["ProjectName"] = value["project_name"]

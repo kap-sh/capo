@@ -16,13 +16,13 @@ class CreateDirectConnectGatewayAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateDirectConnectGatewayAttachmentResponse:
+def _deserialize_json(data: dict) -> CreateDirectConnectGatewayAttachmentResponse:
     out: CreateDirectConnectGatewayAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("DirectConnectGatewayAttachment") is not None:
         import capo_networkmanager.types.direct_connect_gateway_attachment
 
         out["direct_connect_gateway_attachment"] = (
-            capo_networkmanager.types.direct_connect_gateway_attachment.deserialize_json(
+            capo_networkmanager.types.direct_connect_gateway_attachment._deserialize_json(
                 data["DirectConnectGatewayAttachment"]
             )
         )

@@ -16,14 +16,14 @@ class PinpointDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PinpointDestination) -> dict:
+def _serialize_json(value: PinpointDestination) -> dict:
     out: dict = {}
     if "application_arn" in value:
         out["ApplicationArn"] = value["application_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PinpointDestination:
+def _deserialize_json(data: dict) -> PinpointDestination:
     out: PinpointDestination = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:
         out["application_arn"] = data["ApplicationArn"]

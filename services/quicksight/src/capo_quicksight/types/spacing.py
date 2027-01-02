@@ -20,7 +20,7 @@ class Spacing(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Spacing) -> dict:
+def _serialize_json(value: Spacing) -> dict:
     out: dict = {}
     if "top" in value:
         out["Top"] = value["top"]
@@ -33,7 +33,7 @@ def serialize_json(value: Spacing) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Spacing:
+def _deserialize_json(data: dict) -> Spacing:
     out: Spacing = {}  # type: ignore[typeddict-item]
     if data.get("Top") is not None:
         out["top"] = data["Top"]

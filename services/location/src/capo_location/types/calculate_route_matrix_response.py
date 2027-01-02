@@ -30,12 +30,12 @@ class CalculateRouteMatrixResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
+def _deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
     out: CalculateRouteMatrixResponse = {}  # type: ignore[typeddict-item]
     if data.get("RouteMatrix") is not None:
         import capo_location.types.route_matrix
 
-        out["route_matrix"] = capo_location.types.route_matrix.deserialize_json(
+        out["route_matrix"] = capo_location.types.route_matrix._deserialize_json(
             data["RouteMatrix"]
         )
     else:
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
         import capo_location.types.position_list
 
         out["snapped_departure_positions"] = (
-            capo_location.types.position_list.deserialize_json(
+            capo_location.types.position_list._deserialize_json(
                 data["SnappedDeparturePositions"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
         import capo_location.types.position_list
 
         out["snapped_destination_positions"] = (
-            capo_location.types.position_list.deserialize_json(
+            capo_location.types.position_list._deserialize_json(
                 data["SnappedDestinationPositions"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
         import capo_location.types.calculate_route_matrix_summary
 
         out["summary"] = (
-            capo_location.types.calculate_route_matrix_summary.deserialize_json(
+            capo_location.types.calculate_route_matrix_summary._deserialize_json(
                 data["Summary"]
             )
         )
@@ -69,19 +69,19 @@ def deserialize_json(data: dict) -> CalculateRouteMatrixResponse:
     return out
 
 
-def redact_sensitive(value: CalculateRouteMatrixResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CalculateRouteMatrixResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "route_matrix" in value:
         import capo_location.types.route_matrix
 
-        out["route_matrix"] = capo_location.types.route_matrix.redact_sensitive(
+        out["route_matrix"] = capo_location.types.route_matrix._redact_sensitive(
             value["route_matrix"]
         )
     if "snapped_departure_positions" in value:
         import capo_location.types.position_list
 
         out["snapped_departure_positions"] = (
-            capo_location.types.position_list.redact_sensitive(
+            capo_location.types.position_list._redact_sensitive(
                 value["snapped_departure_positions"]
             )
         )
@@ -89,7 +89,7 @@ def redact_sensitive(value: CalculateRouteMatrixResponse) -> dict[str, Any]:
         import capo_location.types.position_list
 
         out["snapped_destination_positions"] = (
-            capo_location.types.position_list.redact_sensitive(
+            capo_location.types.position_list._redact_sensitive(
                 value["snapped_destination_positions"]
             )
         )

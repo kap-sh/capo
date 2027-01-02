@@ -17,13 +17,13 @@ class CreateAccessKeyResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateAccessKeyResponse:
+def _deserialize_query(el: Element) -> CreateAccessKeyResponse:
     out: CreateAccessKeyResponse = {}  # type: ignore[typeddict-item]
     child_access_key = el.find("AccessKey")
     if child_access_key is not None:
         import capo_iam.types.access_key
 
-        out["access_key"] = capo_iam.types.access_key.deserialize_query(
+        out["access_key"] = capo_iam.types.access_key._deserialize_query(
             child_access_key
         )
     else:
@@ -31,12 +31,12 @@ def deserialize_query(el: Element) -> CreateAccessKeyResponse:
     return out
 
 
-def redact_sensitive(value: CreateAccessKeyResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAccessKeyResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "access_key" in value:
         import capo_iam.types.access_key
 
-        out["access_key"] = capo_iam.types.access_key.redact_sensitive(
+        out["access_key"] = capo_iam.types.access_key._redact_sensitive(
             value["access_key"]
         )
     return out

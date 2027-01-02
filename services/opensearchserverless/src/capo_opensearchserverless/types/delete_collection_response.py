@@ -16,13 +16,13 @@ class DeleteCollectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DeleteCollectionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DeleteCollectionResponse:
     out: DeleteCollectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("deleteCollectionDetail") is not None:
         import capo_opensearchserverless.types.delete_collection_detail
 
         out["delete_collection_detail"] = (
-            capo_opensearchserverless.types.delete_collection_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.delete_collection_detail._deserialize_aws_json_1_0(
                 data["deleteCollectionDetail"]
             )
         )

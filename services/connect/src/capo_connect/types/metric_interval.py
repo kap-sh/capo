@@ -19,22 +19,24 @@ class MetricInterval(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MetricInterval:
+def _deserialize_json(data: dict) -> MetricInterval:
     out: MetricInterval = {}  # type: ignore[typeddict-item]
     if data.get("Interval") is not None:
         import capo_connect.types.interval_period
 
-        out["interval"] = capo_connect.types.interval_period.deserialize_json(
+        out["interval"] = capo_connect.types.interval_period._deserialize_json(
             data["Interval"]
         )
     if data.get("StartTime") is not None:
         import capo_connect.types.timestamp
 
-        out["start_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["start_time"] = capo_connect.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_connect.types.timestamp
 
-        out["end_time"] = capo_connect.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_connect.types.timestamp._deserialize_json(
+            data["EndTime"]
+        )
     return out

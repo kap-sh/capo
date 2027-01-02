@@ -24,12 +24,12 @@ class ListInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInsightsRequest) -> dict:
+def _serialize_json(value: ListInsightsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_eks.types.insights_filter
 
-        out["filter"] = capo_eks.types.insights_filter.serialize_json(value["filter"])
+        out["filter"] = capo_eks.types.insights_filter._serialize_json(value["filter"])
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:

@@ -29,18 +29,18 @@ class LoggingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoggingConfig) -> dict:
+def _serialize_json(value: LoggingConfig) -> dict:
     out: dict = {}
     if "cloud_watch_config" in value:
         import capo_bedrock.types.cloud_watch_config
 
-        out["cloudWatchConfig"] = capo_bedrock.types.cloud_watch_config.serialize_json(
+        out["cloudWatchConfig"] = capo_bedrock.types.cloud_watch_config._serialize_json(
             value["cloud_watch_config"]
         )
     if "s3_config" in value:
         import capo_bedrock.types.s3_config
 
-        out["s3Config"] = capo_bedrock.types.s3_config.serialize_json(
+        out["s3Config"] = capo_bedrock.types.s3_config._serialize_json(
             value["s3_config"]
         )
     if "text_data_delivery_enabled" in value:
@@ -56,20 +56,20 @@ def serialize_json(value: LoggingConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoggingConfig:
+def _deserialize_json(data: dict) -> LoggingConfig:
     out: LoggingConfig = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchConfig") is not None:
         import capo_bedrock.types.cloud_watch_config
 
         out["cloud_watch_config"] = (
-            capo_bedrock.types.cloud_watch_config.deserialize_json(
+            capo_bedrock.types.cloud_watch_config._deserialize_json(
                 data["cloudWatchConfig"]
             )
         )
     if data.get("s3Config") is not None:
         import capo_bedrock.types.s3_config
 
-        out["s3_config"] = capo_bedrock.types.s3_config.deserialize_json(
+        out["s3_config"] = capo_bedrock.types.s3_config._deserialize_json(
             data["s3Config"]
         )
     if data.get("textDataDeliveryEnabled") is not None:

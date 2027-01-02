@@ -11,7 +11,7 @@ InstanceList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstanceList:
+def _deserialize_aws_json_1_1(data: list) -> InstanceList:
     import capo_sso_admin.types.instance_metadata
 
     out: InstanceList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> InstanceList:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.instance_metadata.deserialize_aws_json_1_1(item)
+            capo_sso_admin.types.instance_metadata._deserialize_aws_json_1_1(item)
         )
     return out

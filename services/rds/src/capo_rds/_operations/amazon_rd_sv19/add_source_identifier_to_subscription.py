@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "SourceNotFound":
-            raise capo_rds.errors.source_not_found_fault.SourceNotFoundFault.from_query(
+            raise capo_rds.errors.source_not_found_fault.SourceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "SubscriptionNotFound":
-            raise capo_rds.errors.subscription_not_found_fault.SubscriptionNotFoundFault.from_query(
+            raise capo_rds.errors.subscription_not_found_fault.SubscriptionNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
 ) -> capo_rds.types.add_source_identifier_to_subscription_result.AddSourceIdentifierToSubscriptionResult:
     root = fromstring(response.read())
     result = root.find("AddSourceIdentifierToSubscriptionResult")
-    out: capo_rds.types.add_source_identifier_to_subscription_result.AddSourceIdentifierToSubscriptionResult = capo_rds.types.add_source_identifier_to_subscription_result.deserialize_query(
+    out: capo_rds.types.add_source_identifier_to_subscription_result.AddSourceIdentifierToSubscriptionResult = capo_rds.types.add_source_identifier_to_subscription_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -63,7 +63,7 @@ async def async_handle_response(
 ) -> capo_rds.types.add_source_identifier_to_subscription_result.AddSourceIdentifierToSubscriptionResult:
     root = fromstring(await response.aread())
     result = root.find("AddSourceIdentifierToSubscriptionResult")
-    out: capo_rds.types.add_source_identifier_to_subscription_result.AddSourceIdentifierToSubscriptionResult = capo_rds.types.add_source_identifier_to_subscription_result.deserialize_query(
+    out: capo_rds.types.add_source_identifier_to_subscription_result.AddSourceIdentifierToSubscriptionResult = capo_rds.types.add_source_identifier_to_subscription_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -115,7 +115,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "AddSourceIdentifierToSubscription"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.add_source_identifier_to_subscription_message.serialize_query(
+    capo_rds.types.add_source_identifier_to_subscription_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

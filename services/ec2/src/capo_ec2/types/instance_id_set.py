@@ -11,14 +11,14 @@ InstanceIdSet: TypeAlias = list["capo_ec2.types.instance_id.InstanceId"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceIdSet:
+def _deserialize_ec2_query(el: Element) -> InstanceIdSet:
     out: InstanceIdSet = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceIdSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceIdSet:
     out: InstanceIdSet = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

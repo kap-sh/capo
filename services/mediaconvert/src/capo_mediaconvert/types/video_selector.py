@@ -66,25 +66,25 @@ class VideoSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoSelector) -> dict:
+def _serialize_json(value: VideoSelector) -> dict:
     out: dict = {}
     if "alpha_behavior" in value:
         import capo_mediaconvert.types.alpha_behavior
 
-        out["alphaBehavior"] = capo_mediaconvert.types.alpha_behavior.serialize_json(
+        out["alphaBehavior"] = capo_mediaconvert.types.alpha_behavior._serialize_json(
             value["alpha_behavior"]
         )
     if "color_space" in value:
         import capo_mediaconvert.types.color_space
 
-        out["colorSpace"] = capo_mediaconvert.types.color_space.serialize_json(
+        out["colorSpace"] = capo_mediaconvert.types.color_space._serialize_json(
             value["color_space"]
         )
     if "color_space_usage" in value:
         import capo_mediaconvert.types.color_space_usage
 
         out["colorSpaceUsage"] = (
-            capo_mediaconvert.types.color_space_usage.serialize_json(
+            capo_mediaconvert.types.color_space_usage._serialize_json(
                 value["color_space_usage"]
             )
         )
@@ -92,14 +92,14 @@ def serialize_json(value: VideoSelector) -> dict:
         import capo_mediaconvert.types.embedded_timecode_override
 
         out["embeddedTimecodeOverride"] = (
-            capo_mediaconvert.types.embedded_timecode_override.serialize_json(
+            capo_mediaconvert.types.embedded_timecode_override._serialize_json(
                 value["embedded_timecode_override"]
             )
         )
     if "hdr10_metadata" in value:
         import capo_mediaconvert.types.hdr10_metadata
 
-        out["hdr10Metadata"] = capo_mediaconvert.types.hdr10_metadata.serialize_json(
+        out["hdr10Metadata"] = capo_mediaconvert.types.hdr10_metadata._serialize_json(
             value["hdr10_metadata"]
         )
     if "max_luminance" in value:
@@ -107,7 +107,7 @@ def serialize_json(value: VideoSelector) -> dict:
     if "pad_video" in value:
         import capo_mediaconvert.types.pad_video
 
-        out["padVideo"] = capo_mediaconvert.types.pad_video.serialize_json(
+        out["padVideo"] = capo_mediaconvert.types.pad_video._serialize_json(
             value["pad_video"]
         )
     if "pid" in value:
@@ -117,20 +117,20 @@ def serialize_json(value: VideoSelector) -> dict:
     if "rotate" in value:
         import capo_mediaconvert.types.input_rotate
 
-        out["rotate"] = capo_mediaconvert.types.input_rotate.serialize_json(
+        out["rotate"] = capo_mediaconvert.types.input_rotate._serialize_json(
             value["rotate"]
         )
     if "sample_range" in value:
         import capo_mediaconvert.types.input_sample_range
 
-        out["sampleRange"] = capo_mediaconvert.types.input_sample_range.serialize_json(
+        out["sampleRange"] = capo_mediaconvert.types.input_sample_range._serialize_json(
             value["sample_range"]
         )
     if "selector_type" in value:
         import capo_mediaconvert.types.video_selector_type
 
         out["selectorType"] = (
-            capo_mediaconvert.types.video_selector_type.serialize_json(
+            capo_mediaconvert.types.video_selector_type._serialize_json(
                 value["selector_type"]
             )
         )
@@ -138,32 +138,34 @@ def serialize_json(value: VideoSelector) -> dict:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["streams"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.serialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._serialize_json(
                 value["streams"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoSelector:
+def _deserialize_json(data: dict) -> VideoSelector:
     out: VideoSelector = {}  # type: ignore[typeddict-item]
     if data.get("alphaBehavior") is not None:
         import capo_mediaconvert.types.alpha_behavior
 
-        out["alpha_behavior"] = capo_mediaconvert.types.alpha_behavior.deserialize_json(
-            data["alphaBehavior"]
+        out["alpha_behavior"] = (
+            capo_mediaconvert.types.alpha_behavior._deserialize_json(
+                data["alphaBehavior"]
+            )
         )
     if data.get("colorSpace") is not None:
         import capo_mediaconvert.types.color_space
 
-        out["color_space"] = capo_mediaconvert.types.color_space.deserialize_json(
+        out["color_space"] = capo_mediaconvert.types.color_space._deserialize_json(
             data["colorSpace"]
         )
     if data.get("colorSpaceUsage") is not None:
         import capo_mediaconvert.types.color_space_usage
 
         out["color_space_usage"] = (
-            capo_mediaconvert.types.color_space_usage.deserialize_json(
+            capo_mediaconvert.types.color_space_usage._deserialize_json(
                 data["colorSpaceUsage"]
             )
         )
@@ -171,22 +173,24 @@ def deserialize_json(data: dict) -> VideoSelector:
         import capo_mediaconvert.types.embedded_timecode_override
 
         out["embedded_timecode_override"] = (
-            capo_mediaconvert.types.embedded_timecode_override.deserialize_json(
+            capo_mediaconvert.types.embedded_timecode_override._deserialize_json(
                 data["embeddedTimecodeOverride"]
             )
         )
     if data.get("hdr10Metadata") is not None:
         import capo_mediaconvert.types.hdr10_metadata
 
-        out["hdr10_metadata"] = capo_mediaconvert.types.hdr10_metadata.deserialize_json(
-            data["hdr10Metadata"]
+        out["hdr10_metadata"] = (
+            capo_mediaconvert.types.hdr10_metadata._deserialize_json(
+                data["hdr10Metadata"]
+            )
         )
     if data.get("maxLuminance") is not None:
         out["max_luminance"] = data["maxLuminance"]
     if data.get("padVideo") is not None:
         import capo_mediaconvert.types.pad_video
 
-        out["pad_video"] = capo_mediaconvert.types.pad_video.deserialize_json(
+        out["pad_video"] = capo_mediaconvert.types.pad_video._deserialize_json(
             data["padVideo"]
         )
     if data.get("pid") is not None:
@@ -196,14 +200,14 @@ def deserialize_json(data: dict) -> VideoSelector:
     if data.get("rotate") is not None:
         import capo_mediaconvert.types.input_rotate
 
-        out["rotate"] = capo_mediaconvert.types.input_rotate.deserialize_json(
+        out["rotate"] = capo_mediaconvert.types.input_rotate._deserialize_json(
             data["rotate"]
         )
     if data.get("sampleRange") is not None:
         import capo_mediaconvert.types.input_sample_range
 
         out["sample_range"] = (
-            capo_mediaconvert.types.input_sample_range.deserialize_json(
+            capo_mediaconvert.types.input_sample_range._deserialize_json(
                 data["sampleRange"]
             )
         )
@@ -211,7 +215,7 @@ def deserialize_json(data: dict) -> VideoSelector:
         import capo_mediaconvert.types.video_selector_type
 
         out["selector_type"] = (
-            capo_mediaconvert.types.video_selector_type.deserialize_json(
+            capo_mediaconvert.types.video_selector_type._deserialize_json(
                 data["selectorType"]
             )
         )
@@ -219,7 +223,7 @@ def deserialize_json(data: dict) -> VideoSelector:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["streams"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._deserialize_json(
                 data["streams"]
             )
         )

@@ -17,12 +17,12 @@ class UpdateTelemetryRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTelemetryRuleInput) -> dict:
+def _serialize_json(value: UpdateTelemetryRuleInput) -> dict:
     out: dict = {}
     out["RuleIdentifier"] = value["rule_identifier"]
     import capo_observabilityadmin.types.telemetry_rule
 
-    out["Rule"] = capo_observabilityadmin.types.telemetry_rule.serialize_json(
+    out["Rule"] = capo_observabilityadmin.types.telemetry_rule._serialize_json(
         value["rule"]
     )
     return out

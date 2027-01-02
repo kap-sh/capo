@@ -9,18 +9,18 @@ UserList: TypeAlias = list["capo_finspace_data.types.user.User"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserList:
+def _deserialize_json(data: list) -> UserList:
     import capo_finspace_data.types.user
 
     out: UserList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_finspace_data.types.user.deserialize_json(item))
+        out.append(capo_finspace_data.types.user._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: UserList) -> list[Any]:
+def _redact_sensitive(value: UserList) -> list[Any]:
     import capo_finspace_data.types.user
 
-    return [capo_finspace_data.types.user.redact_sensitive(item) for item in value]
+    return [capo_finspace_data.types.user._redact_sensitive(item) for item in value]

@@ -19,26 +19,26 @@ class GenerateRandomResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GenerateRandomResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GenerateRandomResponse:
     out: GenerateRandomResponse = {}  # type: ignore[typeddict-item]
     if data.get("Plaintext") is not None:
         import capo_kms.types.plaintext_type
 
-        out["plaintext"] = capo_kms.types.plaintext_type.deserialize_aws_json_1_1(
+        out["plaintext"] = capo_kms.types.plaintext_type._deserialize_aws_json_1_1(
             data["Plaintext"]
         )
     if data.get("CiphertextForRecipient") is not None:
         import capo_kms.types.ciphertext_type
 
         out["ciphertext_for_recipient"] = (
-            capo_kms.types.ciphertext_type.deserialize_aws_json_1_1(
+            capo_kms.types.ciphertext_type._deserialize_aws_json_1_1(
                 data["CiphertextForRecipient"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GenerateRandomResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateRandomResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plaintext" in value:
         out["plaintext"] = "*** Sensitive Data Redacted ***"

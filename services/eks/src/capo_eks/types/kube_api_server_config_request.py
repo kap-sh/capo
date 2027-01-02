@@ -19,7 +19,7 @@ class KubeApiServerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubeApiServerConfigRequest) -> dict:
+def _serialize_json(value: KubeApiServerConfigRequest) -> dict:
     out: dict = {}
     if "event_ttl" in value:
         out["eventTtl"] = value["event_ttl"]
@@ -27,7 +27,7 @@ def serialize_json(value: KubeApiServerConfigRequest) -> dict:
         import capo_eks.types.service_node_port_range
 
         out["serviceNodePortRange"] = (
-            capo_eks.types.service_node_port_range.serialize_json(
+            capo_eks.types.service_node_port_range._serialize_json(
                 value["service_node_port_range"]
             )
         )

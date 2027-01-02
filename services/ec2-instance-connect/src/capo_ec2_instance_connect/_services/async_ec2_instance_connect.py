@@ -123,7 +123,7 @@ class AsyncEC2InstanceConnectClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncEC2InstanceConnectClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -208,7 +208,7 @@ class AsyncEC2InstanceConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendSerialConsoleSSHPublicKey")
         )
         input_: capo_ec2_instance_connect.types.send_serial_console_ssh_public_key_request.SendSerialConsoleSSHPublicKeyRequest = {
@@ -277,7 +277,7 @@ class AsyncEC2InstanceConnectClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendSSHPublicKey")
         )
         input_: capo_ec2_instance_connect.types.send_ssh_public_key_request.SendSSHPublicKeyRequest = {

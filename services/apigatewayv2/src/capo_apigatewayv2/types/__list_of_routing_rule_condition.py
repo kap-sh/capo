@@ -11,16 +11,16 @@ __listOfRoutingRuleCondition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfRoutingRuleCondition) -> list:
+def _serialize_json(value: __listOfRoutingRuleCondition) -> list:
     import capo_apigatewayv2.types.routing_rule_condition
 
     out: list = []
     for item in value:
-        out.append(capo_apigatewayv2.types.routing_rule_condition.serialize_json(item))
+        out.append(capo_apigatewayv2.types.routing_rule_condition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfRoutingRuleCondition:
+def _deserialize_json(data: list) -> __listOfRoutingRuleCondition:
     import capo_apigatewayv2.types.routing_rule_condition
 
     out: __listOfRoutingRuleCondition = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> __listOfRoutingRuleCondition:
         if item is None:
             continue
         out.append(
-            capo_apigatewayv2.types.routing_rule_condition.deserialize_json(item)
+            capo_apigatewayv2.types.routing_rule_condition._deserialize_json(item)
         )
     return out

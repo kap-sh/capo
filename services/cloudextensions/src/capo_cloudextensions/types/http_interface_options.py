@@ -19,13 +19,13 @@ class HttpInterfaceOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpInterfaceOptions) -> dict:
+def _serialize_json(value: HttpInterfaceOptions) -> dict:
     out: dict = {}
     if "authentication" in value:
         import capo_cloudextensions.types.authentication
 
         out["authentication"] = (
-            capo_cloudextensions.types.authentication.serialize_json(
+            capo_cloudextensions.types.authentication._serialize_json(
                 value["authentication"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: HttpInterfaceOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HttpInterfaceOptions:
+def _deserialize_json(data: dict) -> HttpInterfaceOptions:
     out: HttpInterfaceOptions = {}  # type: ignore[typeddict-item]
     if data.get("authentication") is not None:
         import capo_cloudextensions.types.authentication
 
         out["authentication"] = (
-            capo_cloudextensions.types.authentication.deserialize_json(
+            capo_cloudextensions.types.authentication._deserialize_json(
                 data["authentication"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_json(data: dict) -> HttpInterfaceOptions:
     return out
 
 
-def redact_sensitive(value: HttpInterfaceOptions) -> dict[str, Any]:
+def _redact_sensitive(value: HttpInterfaceOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication" in value:
         import capo_cloudextensions.types.authentication
 
         out["authentication"] = (
-            capo_cloudextensions.types.authentication.redact_sensitive(
+            capo_cloudextensions.types.authentication._redact_sensitive(
                 value["authentication"]
             )
         )

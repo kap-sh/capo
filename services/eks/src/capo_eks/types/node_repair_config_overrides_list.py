@@ -11,21 +11,21 @@ NodeRepairConfigOverridesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NodeRepairConfigOverridesList) -> list:
+def _serialize_json(value: NodeRepairConfigOverridesList) -> list:
     import capo_eks.types.node_repair_config_overrides
 
     out: list = []
     for item in value:
-        out.append(capo_eks.types.node_repair_config_overrides.serialize_json(item))
+        out.append(capo_eks.types.node_repair_config_overrides._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> NodeRepairConfigOverridesList:
+def _deserialize_json(data: list) -> NodeRepairConfigOverridesList:
     import capo_eks.types.node_repair_config_overrides
 
     out: NodeRepairConfigOverridesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.node_repair_config_overrides.deserialize_json(item))
+        out.append(capo_eks.types.node_repair_config_overrides._deserialize_json(item))
     return out

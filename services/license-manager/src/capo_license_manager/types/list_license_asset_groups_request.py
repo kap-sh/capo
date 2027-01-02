@@ -20,12 +20,12 @@ class ListLicenseAssetGroupsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLicenseAssetGroupsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLicenseAssetGroupsRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_license_manager.types.filters
 
-        out["Filters"] = capo_license_manager.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_license_manager.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "max_results" in value:

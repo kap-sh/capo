@@ -34,7 +34,7 @@ class OperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> OperationSummary:
     out: OperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
         import capo_route_53_domains.types.operation_status
 
         out["status"] = (
-            capo_route_53_domains.types.operation_status.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.operation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
         import capo_route_53_domains.types.operation_type
 
         out["type"] = (
-            capo_route_53_domains.types.operation_type.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.operation_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
         import capo_route_53_domains.types.timestamp
 
         out["submitted_date"] = (
-            capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.timestamp._deserialize_aws_json_1_1(
                 data["SubmittedDate"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
         import capo_route_53_domains.types.status_flag
 
         out["status_flag"] = (
-            capo_route_53_domains.types.status_flag.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.status_flag._deserialize_aws_json_1_1(
                 data["StatusFlag"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
         import capo_route_53_domains.types.timestamp
 
         out["last_updated_date"] = (
-            capo_route_53_domains.types.timestamp.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedDate"]
             )
         )
@@ -86,26 +86,26 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OperationSummary:
+def _deserialize_cbor(data: dict) -> OperationSummary:
     out: OperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OperationId") is not None:
         out["operation_id"] = data["OperationId"]
     if data.get("Status") is not None:
         import capo_route_53_domains.types.operation_status
 
-        out["status"] = capo_route_53_domains.types.operation_status.deserialize_cbor(
+        out["status"] = capo_route_53_domains.types.operation_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("Type") is not None:
         import capo_route_53_domains.types.operation_type
 
-        out["type"] = capo_route_53_domains.types.operation_type.deserialize_cbor(
+        out["type"] = capo_route_53_domains.types.operation_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("SubmittedDate") is not None:
         import capo_route_53_domains.types.timestamp
 
-        out["submitted_date"] = capo_route_53_domains.types.timestamp.deserialize_cbor(
+        out["submitted_date"] = capo_route_53_domains.types.timestamp._deserialize_cbor(
             data["SubmittedDate"]
         )
     if data.get("DomainName") is not None:
@@ -115,14 +115,14 @@ def deserialize_cbor(data: dict) -> OperationSummary:
     if data.get("StatusFlag") is not None:
         import capo_route_53_domains.types.status_flag
 
-        out["status_flag"] = capo_route_53_domains.types.status_flag.deserialize_cbor(
+        out["status_flag"] = capo_route_53_domains.types.status_flag._deserialize_cbor(
             data["StatusFlag"]
         )
     if data.get("LastUpdatedDate") is not None:
         import capo_route_53_domains.types.timestamp
 
         out["last_updated_date"] = (
-            capo_route_53_domains.types.timestamp.deserialize_cbor(
+            capo_route_53_domains.types.timestamp._deserialize_cbor(
                 data["LastUpdatedDate"]
             )
         )

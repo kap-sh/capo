@@ -19,12 +19,12 @@ class EvaluationFormItemEnablementCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemEnablementCondition) -> dict:
+def _serialize_json(value: EvaluationFormItemEnablementCondition) -> dict:
     out: dict = {}
     import capo_connect.types.evaluation_form_item_enablement_condition_operand_list
 
     out["Operands"] = (
-        capo_connect.types.evaluation_form_item_enablement_condition_operand_list.serialize_json(
+        capo_connect.types.evaluation_form_item_enablement_condition_operand_list._serialize_json(
             value["operands"]
         )
     )
@@ -32,20 +32,20 @@ def serialize_json(value: EvaluationFormItemEnablementCondition) -> dict:
         import capo_connect.types.evaluation_form_item_enablement_operator
 
         out["Operator"] = (
-            capo_connect.types.evaluation_form_item_enablement_operator.serialize_json(
+            capo_connect.types.evaluation_form_item_enablement_operator._serialize_json(
                 value["operator"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormItemEnablementCondition:
+def _deserialize_json(data: dict) -> EvaluationFormItemEnablementCondition:
     out: EvaluationFormItemEnablementCondition = {}  # type: ignore[typeddict-item]
     if data.get("Operands") is not None:
         import capo_connect.types.evaluation_form_item_enablement_condition_operand_list
 
         out["operands"] = (
-            capo_connect.types.evaluation_form_item_enablement_condition_operand_list.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_condition_operand_list._deserialize_json(
                 data["Operands"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> EvaluationFormItemEnablementCondition:
         import capo_connect.types.evaluation_form_item_enablement_operator
 
         out["operator"] = (
-            capo_connect.types.evaluation_form_item_enablement_operator.deserialize_json(
+            capo_connect.types.evaluation_form_item_enablement_operator._deserialize_json(
                 data["Operator"]
             )
         )

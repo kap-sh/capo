@@ -13,18 +13,18 @@ RevokedSecurityGroupRuleList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RevokedSecurityGroupRuleList:
+def _deserialize_ec2_query(el: Element) -> RevokedSecurityGroupRuleList:
     import capo_ec2.types.revoked_security_group_rule
 
     out: RevokedSecurityGroupRuleList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.revoked_security_group_rule.deserialize_ec2_query(child)
+            capo_ec2.types.revoked_security_group_rule._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> RevokedSecurityGroupRuleList:
     import capo_ec2.types.revoked_security_group_rule
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: RevokedSecurityGroupRuleList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.revoked_security_group_rule.deserialize_ec2_query(child)
+            capo_ec2.types.revoked_security_group_rule._deserialize_ec2_query(child)
         )
     return out

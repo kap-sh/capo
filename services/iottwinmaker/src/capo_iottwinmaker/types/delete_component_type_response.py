@@ -14,7 +14,7 @@ class DeleteComponentTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteComponentTypeResponse:
+def _deserialize_json(data: dict) -> DeleteComponentTypeResponse:
     out: DeleteComponentTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         out["state"] = data["state"]

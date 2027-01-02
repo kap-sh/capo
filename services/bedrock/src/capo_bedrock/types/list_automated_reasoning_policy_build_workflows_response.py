@@ -17,13 +17,13 @@ class ListAutomatedReasoningPolicyBuildWorkflowsResponse(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAutomatedReasoningPolicyBuildWorkflowsResponse:
+def _deserialize_json(data: dict) -> ListAutomatedReasoningPolicyBuildWorkflowsResponse:
     out: ListAutomatedReasoningPolicyBuildWorkflowsResponse = {}  # type: ignore[typeddict-item]
     if data.get("automatedReasoningPolicyBuildWorkflowSummaries") is not None:
         import capo_bedrock.types.automated_reasoning_policy_build_workflow_summaries
 
         out["automated_reasoning_policy_build_workflow_summaries"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_workflow_summaries.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_workflow_summaries._deserialize_json(
                 data["automatedReasoningPolicyBuildWorkflowSummaries"]
             )
         )

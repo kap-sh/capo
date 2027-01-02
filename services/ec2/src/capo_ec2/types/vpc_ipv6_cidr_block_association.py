@@ -35,7 +35,7 @@ class VpcIpv6CidrBlockAssociation(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcIpv6CidrBlockAssociation:
+def _deserialize_ec2_query(el: Element) -> VpcIpv6CidrBlockAssociation:
     out: VpcIpv6CidrBlockAssociation = {}  # type: ignore[typeddict-item]
     child_association_id = el.find("associationId")
     if child_association_id is not None:
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> VpcIpv6CidrBlockAssociation:
         import capo_ec2.types.vpc_cidr_block_state
 
         out["ipv6_cidr_block_state"] = (
-            capo_ec2.types.vpc_cidr_block_state.deserialize_ec2_query(
+            capo_ec2.types.vpc_cidr_block_state._deserialize_ec2_query(
                 child_ipv6_cidr_block_state
             )
         )
@@ -63,7 +63,7 @@ def deserialize_ec2_query(el: Element) -> VpcIpv6CidrBlockAssociation:
         import capo_ec2.types.ipv6_address_attribute
 
         out["ipv6_address_attribute"] = (
-            capo_ec2.types.ipv6_address_attribute.deserialize_ec2_query(
+            capo_ec2.types.ipv6_address_attribute._deserialize_ec2_query(
                 child_ipv6_address_attribute
             )
         )
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> VpcIpv6CidrBlockAssociation:
     if child_ip_source is not None:
         import capo_ec2.types.ip_source
 
-        out["ip_source"] = capo_ec2.types.ip_source.deserialize_ec2_query(
+        out["ip_source"] = capo_ec2.types.ip_source._deserialize_ec2_query(
             child_ip_source
         )
     return out

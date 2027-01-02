@@ -28,7 +28,7 @@ CustomPromptInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomPromptInput) -> dict:
+def _serialize_json(value: CustomPromptInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomPromptInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: CustomPromptInput) -> dict:
         import capo_quicksight.types.custom_prompt_profile
 
         return {
-            "ExistingPrompt": capo_quicksight.types.custom_prompt_profile.serialize_json(
+            "ExistingPrompt": capo_quicksight.types.custom_prompt_profile._serialize_json(
                 value["ExistingPrompt"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: CustomPromptInput) -> dict:
         import capo_quicksight.types.custom_prompt_input_parameters
 
         return {
-            "NewPrompt": capo_quicksight.types.custom_prompt_input_parameters.serialize_json(
+            "NewPrompt": capo_quicksight.types.custom_prompt_input_parameters._serialize_json(
                 value["NewPrompt"]
             )
         }

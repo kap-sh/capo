@@ -19,7 +19,7 @@ class ConnectAction(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ConnectAction, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -27,7 +27,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}IAMRoleARN", str(value["iam_role_arn"])))
 
 
-def deserialize_query(el: Element) -> ConnectAction:
+def _deserialize_query(el: Element) -> ConnectAction:
     out: ConnectAction = {}  # type: ignore[typeddict-item]
     child_instance_arn = el.find("InstanceARN")
     if child_instance_arn is not None:

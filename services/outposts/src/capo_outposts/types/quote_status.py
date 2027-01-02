@@ -10,5 +10,5 @@ QuoteStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> QuoteStatus:
+def _deserialize_json(data: str) -> QuoteStatus:
     return cast(QuoteStatus, data)

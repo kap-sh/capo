@@ -11,12 +11,12 @@ AnalyzersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AnalyzersList:
+def _deserialize_json(data: list) -> AnalyzersList:
     import capo_accessanalyzer.types.analyzer_summary
 
     out: AnalyzersList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_accessanalyzer.types.analyzer_summary.deserialize_json(item))
+        out.append(capo_accessanalyzer.types.analyzer_summary._deserialize_json(item))
     return out

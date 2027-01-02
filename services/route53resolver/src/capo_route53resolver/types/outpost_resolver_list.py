@@ -11,7 +11,7 @@ OutpostResolverList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OutpostResolverList:
+def _deserialize_aws_json_1_1(data: list) -> OutpostResolverList:
     import capo_route53resolver.types.outpost_resolver
 
     out: OutpostResolverList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> OutpostResolverList:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.outpost_resolver.deserialize_aws_json_1_1(item)
+            capo_route53resolver.types.outpost_resolver._deserialize_aws_json_1_1(item)
         )
     return out

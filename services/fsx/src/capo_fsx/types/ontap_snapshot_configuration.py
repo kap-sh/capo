@@ -30,7 +30,7 @@ class OntapSnapshotConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OntapSnapshotConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OntapSnapshotConfiguration:
     out: OntapSnapshotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SizeInMegabytes") is not None:
         out["size_in_megabytes"] = data["SizeInMegabytes"]
@@ -39,14 +39,14 @@ def deserialize_aws_json_1_1(data: dict) -> OntapSnapshotConfiguration:
     if data.get("ExpiryTime") is not None:
         import capo_fsx.types.expiry_time
 
-        out["expiry_time"] = capo_fsx.types.expiry_time.deserialize_aws_json_1_1(
+        out["expiry_time"] = capo_fsx.types.expiry_time._deserialize_aws_json_1_1(
             data["ExpiryTime"]
         )
     if data.get("SnaplockExpiryTime") is not None:
         import capo_fsx.types.snaplock_expiry_time
 
         out["snaplock_expiry_time"] = (
-            capo_fsx.types.snaplock_expiry_time.deserialize_aws_json_1_1(
+            capo_fsx.types.snaplock_expiry_time._deserialize_aws_json_1_1(
                 data["SnaplockExpiryTime"]
             )
         )

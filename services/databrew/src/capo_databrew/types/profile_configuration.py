@@ -31,27 +31,29 @@ class ProfileConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileConfiguration) -> dict:
+def _serialize_json(value: ProfileConfiguration) -> dict:
     out: dict = {}
     if "dataset_statistics_configuration" in value:
         import capo_databrew.types.statistics_configuration
 
         out["DatasetStatisticsConfiguration"] = (
-            capo_databrew.types.statistics_configuration.serialize_json(
+            capo_databrew.types.statistics_configuration._serialize_json(
                 value["dataset_statistics_configuration"]
             )
         )
     if "profile_columns" in value:
         import capo_databrew.types.column_selector_list
 
-        out["ProfileColumns"] = capo_databrew.types.column_selector_list.serialize_json(
-            value["profile_columns"]
+        out["ProfileColumns"] = (
+            capo_databrew.types.column_selector_list._serialize_json(
+                value["profile_columns"]
+            )
         )
     if "column_statistics_configurations" in value:
         import capo_databrew.types.column_statistics_configuration_list
 
         out["ColumnStatisticsConfigurations"] = (
-            capo_databrew.types.column_statistics_configuration_list.serialize_json(
+            capo_databrew.types.column_statistics_configuration_list._serialize_json(
                 value["column_statistics_configurations"]
             )
         )
@@ -59,20 +61,20 @@ def serialize_json(value: ProfileConfiguration) -> dict:
         import capo_databrew.types.entity_detector_configuration
 
         out["EntityDetectorConfiguration"] = (
-            capo_databrew.types.entity_detector_configuration.serialize_json(
+            capo_databrew.types.entity_detector_configuration._serialize_json(
                 value["entity_detector_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ProfileConfiguration:
+def _deserialize_json(data: dict) -> ProfileConfiguration:
     out: ProfileConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DatasetStatisticsConfiguration") is not None:
         import capo_databrew.types.statistics_configuration
 
         out["dataset_statistics_configuration"] = (
-            capo_databrew.types.statistics_configuration.deserialize_json(
+            capo_databrew.types.statistics_configuration._deserialize_json(
                 data["DatasetStatisticsConfiguration"]
             )
         )
@@ -80,7 +82,7 @@ def deserialize_json(data: dict) -> ProfileConfiguration:
         import capo_databrew.types.column_selector_list
 
         out["profile_columns"] = (
-            capo_databrew.types.column_selector_list.deserialize_json(
+            capo_databrew.types.column_selector_list._deserialize_json(
                 data["ProfileColumns"]
             )
         )
@@ -88,7 +90,7 @@ def deserialize_json(data: dict) -> ProfileConfiguration:
         import capo_databrew.types.column_statistics_configuration_list
 
         out["column_statistics_configurations"] = (
-            capo_databrew.types.column_statistics_configuration_list.deserialize_json(
+            capo_databrew.types.column_statistics_configuration_list._deserialize_json(
                 data["ColumnStatisticsConfigurations"]
             )
         )
@@ -96,7 +98,7 @@ def deserialize_json(data: dict) -> ProfileConfiguration:
         import capo_databrew.types.entity_detector_configuration
 
         out["entity_detector_configuration"] = (
-            capo_databrew.types.entity_detector_configuration.deserialize_json(
+            capo_databrew.types.entity_detector_configuration._deserialize_json(
                 data["EntityDetectorConfiguration"]
             )
         )

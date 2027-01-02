@@ -11,22 +11,22 @@ EnrollmentFilters: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EnrollmentFilters) -> list:
+def _serialize_aws_json_1_0(value: EnrollmentFilters) -> list:
     import capo_compute_optimizer.types.enrollment_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_compute_optimizer.types.enrollment_filter.serialize_aws_json_1_0(item)
+            capo_compute_optimizer.types.enrollment_filter._serialize_aws_json_1_0(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnrollmentFilters) -> list:
+def _serialize_cbor(value: EnrollmentFilters) -> list:
     import capo_compute_optimizer.types.enrollment_filter
 
     out: list = []
     for item in value:
-        out.append(capo_compute_optimizer.types.enrollment_filter.serialize_cbor(item))
+        out.append(capo_compute_optimizer.types.enrollment_filter._serialize_cbor(item))
     return out

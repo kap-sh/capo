@@ -17,7 +17,7 @@ class UpdatePublicSharingSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePublicSharingSettingsRequest) -> dict:
+def _serialize_json(value: UpdatePublicSharingSettingsRequest) -> dict:
     out: dict = {}
     if "public_sharing_enabled" in value:
         out["PublicSharingEnabled"] = value["public_sharing_enabled"]

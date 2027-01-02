@@ -16,7 +16,7 @@ class AwsRdsDbSecurityGroupIpRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbSecurityGroupIpRange) -> dict:
+def _serialize_json(value: AwsRdsDbSecurityGroupIpRange) -> dict:
     out: dict = {}
     if "cidr_ip" in value:
         out["CidrIp"] = value["cidr_ip"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsRdsDbSecurityGroupIpRange) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbSecurityGroupIpRange:
+def _deserialize_json(data: dict) -> AwsRdsDbSecurityGroupIpRange:
     out: AwsRdsDbSecurityGroupIpRange = {}  # type: ignore[typeddict-item]
     if data.get("CidrIp") is not None:
         out["cidr_ip"] = data["CidrIp"]

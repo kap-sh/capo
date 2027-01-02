@@ -49,7 +49,7 @@ class EnvironmentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentSummary:
+def _deserialize_json(data: dict) -> EnvironmentSummary:
     out: EnvironmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
     if data.get("Type") is not None:
         import capo_amplifygen3.types.environment_type
 
-        out["type"] = capo_amplifygen3.types.environment_type.deserialize_json(
+        out["type"] = capo_amplifygen3.types.environment_type._deserialize_json(
             data["Type"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_amplifygen3.types.environment_source_config
 
         out["source_config"] = (
-            capo_amplifygen3.types.environment_source_config.deserialize_json(
+            capo_amplifygen3.types.environment_source_config._deserialize_json(
                 data["SourceConfig"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_amplifygen3.types.waf_log_config_list
 
         out["waf_log_configs"] = (
-            capo_amplifygen3.types.waf_log_config_list.deserialize_json(
+            capo_amplifygen3.types.waf_log_config_list._deserialize_json(
                 data["WafLogConfigs"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_amplifygen3.types.environment_web_config_summary
 
         out["web"] = (
-            capo_amplifygen3.types.environment_web_config_summary.deserialize_json(
+            capo_amplifygen3.types.environment_web_config_summary._deserialize_json(
                 data["Web"]
             )
         )
@@ -103,14 +103,14 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
         import capo_amplifygen3.types.environment_backend_summary
 
         out["backend"] = (
-            capo_amplifygen3.types.environment_backend_summary.deserialize_json(
+            capo_amplifygen3.types.environment_backend_summary._deserialize_json(
                 data["Backend"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> EnvironmentSummary:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

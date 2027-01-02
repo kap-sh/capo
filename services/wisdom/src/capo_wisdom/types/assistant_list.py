@@ -9,12 +9,12 @@ AssistantList: TypeAlias = list["capo_wisdom.types.assistant_summary.AssistantSu
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssistantList:
+def _deserialize_json(data: list) -> AssistantList:
     import capo_wisdom.types.assistant_summary
 
     out: AssistantList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wisdom.types.assistant_summary.deserialize_json(item))
+        out.append(capo_wisdom.types.assistant_summary._deserialize_json(item))
     return out

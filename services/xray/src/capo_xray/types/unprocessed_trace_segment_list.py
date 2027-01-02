@@ -11,12 +11,12 @@ UnprocessedTraceSegmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedTraceSegmentList:
+def _deserialize_json(data: list) -> UnprocessedTraceSegmentList:
     import capo_xray.types.unprocessed_trace_segment
 
     out: UnprocessedTraceSegmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.unprocessed_trace_segment.deserialize_json(item))
+        out.append(capo_xray.types.unprocessed_trace_segment._deserialize_json(item))
     return out

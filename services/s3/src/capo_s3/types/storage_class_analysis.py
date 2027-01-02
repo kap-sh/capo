@@ -18,24 +18,24 @@ class StorageClassAnalysis(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: StorageClassAnalysis, parent: Element, tag: str) -> None:
+def _serialize_xml(value: StorageClassAnalysis, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "data_export" in value:
         import capo_s3.types.storage_class_analysis_data_export
 
-        capo_s3.types.storage_class_analysis_data_export.serialize_xml(
+        capo_s3.types.storage_class_analysis_data_export._serialize_xml(
             value["data_export"], el, "DataExport"
         )
 
 
-def deserialize_xml(el: Element) -> StorageClassAnalysis:
+def _deserialize_xml(el: Element) -> StorageClassAnalysis:
     out: StorageClassAnalysis = {}  # type: ignore[typeddict-item]
     child_data_export = el.find("DataExport")
     if child_data_export is not None:
         import capo_s3.types.storage_class_analysis_data_export
 
         out["data_export"] = (
-            capo_s3.types.storage_class_analysis_data_export.deserialize_xml(
+            capo_s3.types.storage_class_analysis_data_export._deserialize_xml(
                 child_data_export
             )
         )

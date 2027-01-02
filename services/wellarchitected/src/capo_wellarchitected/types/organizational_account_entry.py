@@ -17,16 +17,18 @@ class OrganizationalAccountEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalAccountEntry) -> dict:
+def _serialize_json(value: OrganizationalAccountEntry) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     import capo_wellarchitected.types.regions
 
-    out["regions"] = capo_wellarchitected.types.regions.serialize_json(value["regions"])
+    out["regions"] = capo_wellarchitected.types.regions._serialize_json(
+        value["regions"]
+    )
     return out
 
 
-def deserialize_json(data: dict) -> OrganizationalAccountEntry:
+def _deserialize_json(data: dict) -> OrganizationalAccountEntry:
     out: OrganizationalAccountEntry = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -35,7 +37,7 @@ def deserialize_json(data: dict) -> OrganizationalAccountEntry:
     if data.get("regions") is not None:
         import capo_wellarchitected.types.regions
 
-        out["regions"] = capo_wellarchitected.types.regions.deserialize_json(
+        out["regions"] = capo_wellarchitected.types.regions._deserialize_json(
             data["regions"]
         )
     else:

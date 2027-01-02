@@ -42,18 +42,18 @@ class HierarchyFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyFilter) -> dict:
+def _serialize_json(value: HierarchyFilter) -> dict:
     out: dict = {}
     out["FilterId"] = value["filter_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     import capo_quicksight.types.hierarchy_filter_level_list
 
     out["HierarchyLevels"] = (
-        capo_quicksight.types.hierarchy_filter_level_list.serialize_json(
+        capo_quicksight.types.hierarchy_filter_level_list._serialize_json(
             value["hierarchy_levels"]
         )
     )
@@ -61,19 +61,19 @@ def serialize_json(value: HierarchyFilter) -> dict:
         import capo_quicksight.types.hierarchy_filter_node
 
         out["HierarchyTree"] = (
-            capo_quicksight.types.hierarchy_filter_node.serialize_json(
+            capo_quicksight.types.hierarchy_filter_node._serialize_json(
                 value["hierarchy_tree"]
             )
         )
     import capo_quicksight.types.filter_null_option
 
-    out["NullOption"] = capo_quicksight.types.filter_null_option.serialize_json(
+    out["NullOption"] = capo_quicksight.types.filter_null_option._serialize_json(
         value["null_option"]
     )
     import capo_quicksight.types.hierarchy_filter_match_operator
 
     out["MatchOperator"] = (
-        capo_quicksight.types.hierarchy_filter_match_operator.serialize_json(
+        capo_quicksight.types.hierarchy_filter_match_operator._serialize_json(
             value["match_operator"]
         )
     )
@@ -81,14 +81,14 @@ def serialize_json(value: HierarchyFilter) -> dict:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["DefaultFilterControlConfiguration"] = (
-            capo_quicksight.types.default_filter_control_configuration.serialize_json(
+            capo_quicksight.types.default_filter_control_configuration._serialize_json(
                 value["default_filter_control_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HierarchyFilter:
+def _deserialize_json(data: dict) -> HierarchyFilter:
     out: HierarchyFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterId") is not None:
         out["filter_id"] = data["FilterId"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> HierarchyFilter:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> HierarchyFilter:
         import capo_quicksight.types.hierarchy_filter_level_list
 
         out["hierarchy_levels"] = (
-            capo_quicksight.types.hierarchy_filter_level_list.deserialize_json(
+            capo_quicksight.types.hierarchy_filter_level_list._deserialize_json(
                 data["HierarchyLevels"]
             )
         )
@@ -116,14 +116,14 @@ def deserialize_json(data: dict) -> HierarchyFilter:
         import capo_quicksight.types.hierarchy_filter_node
 
         out["hierarchy_tree"] = (
-            capo_quicksight.types.hierarchy_filter_node.deserialize_json(
+            capo_quicksight.types.hierarchy_filter_node._deserialize_json(
                 data["HierarchyTree"]
             )
         )
     if data.get("NullOption") is not None:
         import capo_quicksight.types.filter_null_option
 
-        out["null_option"] = capo_quicksight.types.filter_null_option.deserialize_json(
+        out["null_option"] = capo_quicksight.types.filter_null_option._deserialize_json(
             data["NullOption"]
         )
     else:
@@ -136,7 +136,7 @@ def deserialize_json(data: dict) -> HierarchyFilter:
         import capo_quicksight.types.hierarchy_filter_match_operator
 
         out["match_operator"] = (
-            capo_quicksight.types.hierarchy_filter_match_operator.deserialize_json(
+            capo_quicksight.types.hierarchy_filter_match_operator._deserialize_json(
                 data["MatchOperator"]
             )
         )
@@ -151,20 +151,20 @@ def deserialize_json(data: dict) -> HierarchyFilter:
         import capo_quicksight.types.default_filter_control_configuration
 
         out["default_filter_control_configuration"] = (
-            capo_quicksight.types.default_filter_control_configuration.deserialize_json(
+            capo_quicksight.types.default_filter_control_configuration._deserialize_json(
                 data["DefaultFilterControlConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HierarchyFilter) -> dict[str, Any]:
+def _redact_sensitive(value: HierarchyFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "hierarchy_tree" in value:
         import capo_quicksight.types.hierarchy_filter_node
 
         out["hierarchy_tree"] = (
-            capo_quicksight.types.hierarchy_filter_node.redact_sensitive(
+            capo_quicksight.types.hierarchy_filter_node._redact_sensitive(
                 value["hierarchy_tree"]
             )
         )

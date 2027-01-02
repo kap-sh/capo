@@ -56,7 +56,7 @@ class KinesisSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KinesisSettings) -> dict:
+def _serialize_aws_json_1_1(value: KinesisSettings) -> dict:
     out: dict = {}
     if "stream_arn" in value:
         out["StreamArn"] = value["stream_arn"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: KinesisSettings) -> dict:
         import capo_database_migration_service.types.message_format_value
 
         out["MessageFormat"] = (
-            capo_database_migration_service.types.message_format_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.message_format_value._serialize_aws_json_1_1(
                 value["message_format"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: KinesisSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> KinesisSettings:
+def _deserialize_aws_json_1_1(data: dict) -> KinesisSettings:
     out: KinesisSettings = {}  # type: ignore[typeddict-item]
     if data.get("StreamArn") is not None:
         out["stream_arn"] = data["StreamArn"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> KinesisSettings:
         import capo_database_migration_service.types.message_format_value
 
         out["message_format"] = (
-            capo_database_migration_service.types.message_format_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.message_format_value._deserialize_aws_json_1_1(
                 data["MessageFormat"]
             )
         )

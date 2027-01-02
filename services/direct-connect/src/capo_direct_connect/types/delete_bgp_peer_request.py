@@ -30,7 +30,7 @@ class DeleteBGPPeerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBGPPeerRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteBGPPeerRequest) -> dict:
     out: dict = {}
     if "virtual_interface_id" in value:
         out["virtualInterfaceId"] = value["virtual_interface_id"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DeleteBGPPeerRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteBGPPeerRequest) -> dict:
+def _serialize_cbor(value: DeleteBGPPeerRequest) -> dict:
     out: dict = {}
     if "virtual_interface_id" in value:
         out["virtualInterfaceId"] = value["virtual_interface_id"]

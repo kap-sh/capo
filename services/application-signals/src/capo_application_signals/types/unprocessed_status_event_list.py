@@ -11,7 +11,7 @@ UnprocessedStatusEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedStatusEventList:
+def _deserialize_json(data: list) -> UnprocessedStatusEventList:
     import capo_application_signals.types.unprocessed_status_event
 
     out: UnprocessedStatusEventList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UnprocessedStatusEventList:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.unprocessed_status_event.deserialize_json(
+            capo_application_signals.types.unprocessed_status_event._deserialize_json(
                 item
             )
         )

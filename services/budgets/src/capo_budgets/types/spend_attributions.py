@@ -11,21 +11,21 @@ SpendAttributions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpendAttributions) -> list:
+def _serialize_aws_json_1_1(value: SpendAttributions) -> list:
     import capo_budgets.types.spend_attribution
 
     out: list = []
     for item in value:
-        out.append(capo_budgets.types.spend_attribution.serialize_aws_json_1_1(item))
+        out.append(capo_budgets.types.spend_attribution._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SpendAttributions:
+def _deserialize_aws_json_1_1(data: list) -> SpendAttributions:
     import capo_budgets.types.spend_attribution
 
     out: SpendAttributions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_budgets.types.spend_attribution.deserialize_aws_json_1_1(item))
+        out.append(capo_budgets.types.spend_attribution._deserialize_aws_json_1_1(item))
     return out

@@ -16,26 +16,26 @@ class SheetControlsOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SheetControlsOption) -> dict:
+def _serialize_json(value: SheetControlsOption) -> dict:
     out: dict = {}
     if "visibility_state" in value:
         import capo_quicksight.types.dashboard_ui_state
 
         out["VisibilityState"] = (
-            capo_quicksight.types.dashboard_ui_state.serialize_json(
+            capo_quicksight.types.dashboard_ui_state._serialize_json(
                 value["visibility_state"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SheetControlsOption:
+def _deserialize_json(data: dict) -> SheetControlsOption:
     out: SheetControlsOption = {}  # type: ignore[typeddict-item]
     if data.get("VisibilityState") is not None:
         import capo_quicksight.types.dashboard_ui_state
 
         out["visibility_state"] = (
-            capo_quicksight.types.dashboard_ui_state.deserialize_json(
+            capo_quicksight.types.dashboard_ui_state._deserialize_json(
                 data["VisibilityState"]
             )
         )

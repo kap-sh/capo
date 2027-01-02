@@ -62,7 +62,7 @@ class DescribeAIBenchmarkJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAIBenchmarkJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAIBenchmarkJobResponse:
     out: DescribeAIBenchmarkJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("AIBenchmarkJobName") is not None:
         out["ai_benchmark_job_name"] = data["AIBenchmarkJobName"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIBenchmarkJobResponse:
         import capo_sagemaker.types.ai_benchmark_job_status
 
         out["ai_benchmark_job_status"] = (
-            capo_sagemaker.types.ai_benchmark_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_job_status._deserialize_aws_json_1_1(
                 data["AIBenchmarkJobStatus"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIBenchmarkJobResponse:
         import capo_sagemaker.types.ai_benchmark_target
 
         out["benchmark_target"] = (
-            capo_sagemaker.types.ai_benchmark_target.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_target._deserialize_aws_json_1_1(
                 data["BenchmarkTarget"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIBenchmarkJobResponse:
         import capo_sagemaker.types.ai_benchmark_output_result
 
         out["output_config"] = (
-            capo_sagemaker.types.ai_benchmark_output_result.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_output_result._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -102,32 +102,32 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAIBenchmarkJobResponse:
         import capo_sagemaker.types.ai_benchmark_network_config
 
         out["network_config"] = (
-            capo_sagemaker.types.ai_benchmark_network_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_benchmark_network_config._deserialize_aws_json_1_1(
                 data["NetworkConfig"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("Tags") is not None:
         import capo_sagemaker.types.tag_list
 
-        out["tags"] = capo_sagemaker.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_sagemaker.types.tag_list._deserialize_aws_json_1_1(
             data["Tags"]
         )
     return out

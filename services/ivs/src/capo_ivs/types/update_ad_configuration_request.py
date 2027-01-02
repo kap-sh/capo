@@ -27,7 +27,7 @@ class UpdateAdConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAdConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateAdConfigurationRequest) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     if "name" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: UpdateAdConfigurationRequest) -> dict:
         import capo_ivs.types.media_tailor_playback_configurations_list
 
         out["mediaTailorPlaybackConfigurations"] = (
-            capo_ivs.types.media_tailor_playback_configurations_list.serialize_json(
+            capo_ivs.types.media_tailor_playback_configurations_list._serialize_json(
                 value["media_tailor_playback_configurations"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateAdConfigurationRequest) -> dict:
         import capo_ivs.types.post_roll_configuration
 
         out["postRollConfiguration"] = (
-            capo_ivs.types.post_roll_configuration.serialize_json(
+            capo_ivs.types.post_roll_configuration._serialize_json(
                 value["post_roll_configuration"]
             )
         )

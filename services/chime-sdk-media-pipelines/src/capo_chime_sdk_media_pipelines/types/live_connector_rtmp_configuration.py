@@ -24,14 +24,14 @@ class LiveConnectorRTMPConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LiveConnectorRTMPConfiguration) -> dict:
+def _serialize_json(value: LiveConnectorRTMPConfiguration) -> dict:
     out: dict = {}
     out["Url"] = value["url"]
     if "audio_channels" in value:
         import capo_chime_sdk_media_pipelines.types.audio_channels_option
 
         out["AudioChannels"] = (
-            capo_chime_sdk_media_pipelines.types.audio_channels_option.serialize_json(
+            capo_chime_sdk_media_pipelines.types.audio_channels_option._serialize_json(
                 value["audio_channels"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: LiveConnectorRTMPConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LiveConnectorRTMPConfiguration:
+def _deserialize_json(data: dict) -> LiveConnectorRTMPConfiguration:
     out: LiveConnectorRTMPConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> LiveConnectorRTMPConfiguration:
         import capo_chime_sdk_media_pipelines.types.audio_channels_option
 
         out["audio_channels"] = (
-            capo_chime_sdk_media_pipelines.types.audio_channels_option.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.audio_channels_option._deserialize_json(
                 data["AudioChannels"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LiveConnectorRTMPConfiguration:
     return out
 
 
-def redact_sensitive(value: LiveConnectorRTMPConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: LiveConnectorRTMPConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "url" in value:
         out["url"] = "*** Sensitive Data Redacted ***"

@@ -51,7 +51,7 @@ class UserAccessResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserAccessResultItem:
+def _deserialize_json(data: dict) -> UserAccessResultItem:
     out: UserAccessResultItem = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:
         out["app"] = data["app"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> UserAccessResultItem:
     if data.get("resultStatus") is not None:
         import capo_appfabric.types.result_status
 
-        out["result_status"] = capo_appfabric.types.result_status.deserialize_json(
+        out["result_status"] = capo_appfabric.types.result_status._deserialize_json(
             data["resultStatus"]
         )
     if data.get("email") is not None:
@@ -82,13 +82,13 @@ def deserialize_json(data: dict) -> UserAccessResultItem:
     if data.get("taskError") is not None:
         import capo_appfabric.types.task_error
 
-        out["task_error"] = capo_appfabric.types.task_error.deserialize_json(
+        out["task_error"] = capo_appfabric.types.task_error._deserialize_json(
             data["taskError"]
         )
     return out
 
 
-def redact_sensitive(value: UserAccessResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: UserAccessResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email" in value:
         out["email"] = "*** Sensitive Data Redacted ***"

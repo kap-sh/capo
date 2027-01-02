@@ -33,7 +33,7 @@ class DecisionTask(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DecisionTask:
+def _deserialize_aws_json_1_0(data: dict) -> DecisionTask:
     out: DecisionTask = {}  # type: ignore[typeddict-item]
     if data.get("taskToken") is not None:
         out["task_token"] = data["taskToken"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> DecisionTask:
         import capo_swf.types.workflow_execution
 
         out["workflow_execution"] = (
-            capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution._deserialize_aws_json_1_0(
                 data["workflowExecution"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> DecisionTask:
     if data.get("workflowType") is not None:
         import capo_swf.types.workflow_type
 
-        out["workflow_type"] = capo_swf.types.workflow_type.deserialize_aws_json_1_0(
+        out["workflow_type"] = capo_swf.types.workflow_type._deserialize_aws_json_1_0(
             data["workflowType"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> DecisionTask:
     if data.get("events") is not None:
         import capo_swf.types.history_event_list
 
-        out["events"] = capo_swf.types.history_event_list.deserialize_aws_json_1_0(
+        out["events"] = capo_swf.types.history_event_list._deserialize_aws_json_1_0(
             data["events"]
         )
     else:

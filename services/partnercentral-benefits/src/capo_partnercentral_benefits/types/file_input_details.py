@@ -11,12 +11,12 @@ FileInputDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FileInputDetails) -> list:
+def _serialize_aws_json_1_0(value: FileInputDetails) -> list:
     import capo_partnercentral_benefits.types.file_input
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_benefits.types.file_input.serialize_aws_json_1_0(item)
+            capo_partnercentral_benefits.types.file_input._serialize_aws_json_1_0(item)
         )
     return out

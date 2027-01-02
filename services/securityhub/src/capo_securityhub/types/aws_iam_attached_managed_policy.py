@@ -16,7 +16,7 @@ class AwsIamAttachedManagedPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamAttachedManagedPolicy) -> dict:
+def _serialize_json(value: AwsIamAttachedManagedPolicy) -> dict:
     out: dict = {}
     if "policy_name" in value:
         out["PolicyName"] = value["policy_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsIamAttachedManagedPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamAttachedManagedPolicy:
+def _deserialize_json(data: dict) -> AwsIamAttachedManagedPolicy:
     out: AwsIamAttachedManagedPolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyName") is not None:
         out["policy_name"] = data["PolicyName"]

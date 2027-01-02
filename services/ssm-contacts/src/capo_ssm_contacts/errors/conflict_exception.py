@@ -25,7 +25,7 @@ class ConflictException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConflictException_:
+def _deserialize_aws_json_1_1(data: dict) -> ConflictException_:
     out: ConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConflictException_:
         import capo_ssm_contacts.types.dependent_entity_list
 
         out["dependent_entities"] = (
-            capo_ssm_contacts.types.dependent_entity_list.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.dependent_entity_list._deserialize_aws_json_1_1(
                 data["DependentEntities"]
             )
         )
@@ -73,7 +73,7 @@ class ConflictException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ConflictException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

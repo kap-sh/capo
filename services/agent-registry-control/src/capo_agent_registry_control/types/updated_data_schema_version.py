@@ -16,7 +16,7 @@ class UpdatedDataSchemaVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedDataSchemaVersion) -> dict:
+def _serialize_json(value: UpdatedDataSchemaVersion) -> dict:
     out: dict = {}
     if "optional_value" in value:
         out["optionalValue"] = value["optional_value"]

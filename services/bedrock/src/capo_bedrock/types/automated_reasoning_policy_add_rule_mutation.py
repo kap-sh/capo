@@ -16,13 +16,13 @@ class AutomatedReasoningPolicyAddRuleMutation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyAddRuleMutation:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyAddRuleMutation:
     out: AutomatedReasoningPolicyAddRuleMutation = {}  # type: ignore[typeddict-item]
     if data.get("rule") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition_rule
 
         out["rule"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule._deserialize_json(
                 data["rule"]
             )
         )
@@ -33,13 +33,13 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAddRuleMutation:
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAddRuleMutation) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningPolicyAddRuleMutation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rule" in value:
         import capo_bedrock.types.automated_reasoning_policy_definition_rule
 
         out["rule"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_rule.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_rule._redact_sensitive(
                 value["rule"]
             )
         )

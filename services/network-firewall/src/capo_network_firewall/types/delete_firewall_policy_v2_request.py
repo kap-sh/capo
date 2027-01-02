@@ -21,7 +21,7 @@ class DeleteFirewallPolicyV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteFirewallPolicyV2Request) -> dict:
+def _serialize_aws_json_1_0(value: DeleteFirewallPolicyV2Request) -> dict:
     out: dict = {}
     if "firewall_policy_v2_arn" in value:
         out["FirewallPolicyV2Arn"] = value["firewall_policy_v2_arn"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: DeleteFirewallPolicyV2Request) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteFirewallPolicyV2Request) -> dict:
+def _serialize_cbor(value: DeleteFirewallPolicyV2Request) -> dict:
     out: dict = {}
     if "firewall_policy_v2_arn" in value:
         out["FirewallPolicyV2Arn"] = value["firewall_policy_v2_arn"]

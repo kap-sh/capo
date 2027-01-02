@@ -11,12 +11,12 @@ ControlMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlMetadataList:
+def _deserialize_json(data: list) -> ControlMetadataList:
     import capo_auditmanager.types.control_metadata
 
     out: ControlMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_auditmanager.types.control_metadata.deserialize_json(item))
+        out.append(capo_auditmanager.types.control_metadata._deserialize_json(item))
     return out

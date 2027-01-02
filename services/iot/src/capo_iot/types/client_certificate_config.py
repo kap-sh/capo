@@ -16,14 +16,14 @@ class ClientCertificateConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientCertificateConfig) -> dict:
+def _serialize_json(value: ClientCertificateConfig) -> dict:
     out: dict = {}
     if "client_certificate_callback_arn" in value:
         out["clientCertificateCallbackArn"] = value["client_certificate_callback_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> ClientCertificateConfig:
+def _deserialize_json(data: dict) -> ClientCertificateConfig:
     out: ClientCertificateConfig = {}  # type: ignore[typeddict-item]
     if data.get("clientCertificateCallbackArn") is not None:
         out["client_certificate_callback_arn"] = data["clientCertificateCallbackArn"]

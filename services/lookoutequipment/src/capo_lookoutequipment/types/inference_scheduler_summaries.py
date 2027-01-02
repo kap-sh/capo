@@ -11,7 +11,7 @@ InferenceSchedulerSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InferenceSchedulerSummaries:
+def _deserialize_aws_json_1_0(data: list) -> InferenceSchedulerSummaries:
     import capo_lookoutequipment.types.inference_scheduler_summary
 
     out: InferenceSchedulerSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> InferenceSchedulerSummaries:
         if item is None:
             continue
         out.append(
-            capo_lookoutequipment.types.inference_scheduler_summary.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_scheduler_summary._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -22,6 +22,6 @@ class DescribeBotRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeBotRecommendationRequest) -> dict:
+def _serialize_json(value: DescribeBotRecommendationRequest) -> dict:
     out: dict = {}
     return out

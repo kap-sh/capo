@@ -18,6 +18,6 @@ class DisassociateChannelFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateChannelFlowRequest) -> dict:
+def _serialize_json(value: DisassociateChannelFlowRequest) -> dict:
     out: dict = {}
     return out

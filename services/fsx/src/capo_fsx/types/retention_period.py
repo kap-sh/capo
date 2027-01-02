@@ -17,12 +17,12 @@ class RetentionPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetentionPeriod) -> dict:
+def _serialize_aws_json_1_1(value: RetentionPeriod) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_fsx.types.retention_period_type
 
-        out["Type"] = capo_fsx.types.retention_period_type.serialize_aws_json_1_1(
+        out["Type"] = capo_fsx.types.retention_period_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "value" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: RetentionPeriod) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RetentionPeriod:
+def _deserialize_aws_json_1_1(data: dict) -> RetentionPeriod:
     out: RetentionPeriod = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_fsx.types.retention_period_type
 
-        out["type"] = capo_fsx.types.retention_period_type.deserialize_aws_json_1_1(
+        out["type"] = capo_fsx.types.retention_period_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Value") is not None:

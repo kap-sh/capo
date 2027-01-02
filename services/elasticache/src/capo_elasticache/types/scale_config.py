@@ -22,7 +22,7 @@ class ScaleConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScaleConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,7 +34,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> ScaleConfig:
+def _deserialize_query(el: Element) -> ScaleConfig:
     out: ScaleConfig = {}  # type: ignore[typeddict-item]
     child_scale_percentage = el.find("ScalePercentage")
     if child_scale_percentage is not None:

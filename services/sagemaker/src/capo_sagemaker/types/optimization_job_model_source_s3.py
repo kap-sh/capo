@@ -19,7 +19,7 @@ class OptimizationJobModelSourceS3(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationJobModelSourceS3) -> dict:
+def _serialize_aws_json_1_1(value: OptimizationJobModelSourceS3) -> dict:
     out: dict = {}
     if "s3_uri" in value:
         out["S3Uri"] = value["s3_uri"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: OptimizationJobModelSourceS3) -> dict:
         import capo_sagemaker.types.optimization_model_access_config
 
         out["ModelAccessConfig"] = (
-            capo_sagemaker.types.optimization_model_access_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_model_access_config._serialize_aws_json_1_1(
                 value["model_access_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OptimizationJobModelSourceS3:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationJobModelSourceS3:
     out: OptimizationJobModelSourceS3 = {}  # type: ignore[typeddict-item]
     if data.get("S3Uri") is not None:
         out["s3_uri"] = data["S3Uri"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> OptimizationJobModelSourceS3:
         import capo_sagemaker.types.optimization_model_access_config
 
         out["model_access_config"] = (
-            capo_sagemaker.types.optimization_model_access_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_model_access_config._deserialize_aws_json_1_1(
                 data["ModelAccessConfig"]
             )
         )

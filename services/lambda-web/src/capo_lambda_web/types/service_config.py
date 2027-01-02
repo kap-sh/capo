@@ -30,7 +30,7 @@ class ServiceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceConfig) -> dict:
+def _serialize_json(value: ServiceConfig) -> dict:
     out: dict = {}
     out["executionRoleArn"] = value["execution_role_arn"]
     out["timeoutSeconds"] = value.get("timeout_seconds", 30)
@@ -43,20 +43,20 @@ def serialize_json(value: ServiceConfig) -> dict:
         import capo_lambda_web.types.environment_variables
 
         out["environmentVariables"] = (
-            capo_lambda_web.types.environment_variables.serialize_json(
+            capo_lambda_web.types.environment_variables._serialize_json(
                 value["environment_variables"]
             )
         )
     if "telemetry_config" in value:
         import capo_lambda_web.types.telemetry_config
 
-        out["telemetryConfig"] = capo_lambda_web.types.telemetry_config.serialize_json(
+        out["telemetryConfig"] = capo_lambda_web.types.telemetry_config._serialize_json(
             value["telemetry_config"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceConfig:
+def _deserialize_json(data: dict) -> ServiceConfig:
     out: ServiceConfig = {}  # type: ignore[typeddict-item]
     if data.get("executionRoleArn") is not None:
         out["execution_role_arn"] = data["executionRoleArn"]
@@ -76,7 +76,7 @@ def deserialize_json(data: dict) -> ServiceConfig:
         import capo_lambda_web.types.environment_variables
 
         out["environment_variables"] = (
-            capo_lambda_web.types.environment_variables.deserialize_json(
+            capo_lambda_web.types.environment_variables._deserialize_json(
                 data["environmentVariables"]
             )
         )
@@ -84,14 +84,14 @@ def deserialize_json(data: dict) -> ServiceConfig:
         import capo_lambda_web.types.telemetry_config
 
         out["telemetry_config"] = (
-            capo_lambda_web.types.telemetry_config.deserialize_json(
+            capo_lambda_web.types.telemetry_config._deserialize_json(
                 data["telemetryConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ServiceConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment_variables" in value:
         out["environment_variables"] = "*** Sensitive Data Redacted ***"

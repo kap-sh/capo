@@ -14,13 +14,13 @@ class GetEventActorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetEventActorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetEventActorResponse:
     out: GetEventActorResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventActor") is not None:
         import capo_wafv2.types.event_actor_detail
 
         out["event_actor"] = (
-            capo_wafv2.types.event_actor_detail.deserialize_aws_json_1_1(
+            capo_wafv2.types.event_actor_detail._deserialize_aws_json_1_1(
                 data["EventActor"]
             )
         )

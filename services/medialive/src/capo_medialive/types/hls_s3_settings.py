@@ -14,23 +14,23 @@ class HlsS3Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsS3Settings) -> dict:
+def _serialize_json(value: HlsS3Settings) -> dict:
     out: dict = {}
     if "canned_acl" in value:
         import capo_medialive.types.s3_canned_acl
 
-        out["cannedAcl"] = capo_medialive.types.s3_canned_acl.serialize_json(
+        out["cannedAcl"] = capo_medialive.types.s3_canned_acl._serialize_json(
             value["canned_acl"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> HlsS3Settings:
+def _deserialize_json(data: dict) -> HlsS3Settings:
     out: HlsS3Settings = {}  # type: ignore[typeddict-item]
     if data.get("cannedAcl") is not None:
         import capo_medialive.types.s3_canned_acl
 
-        out["canned_acl"] = capo_medialive.types.s3_canned_acl.deserialize_json(
+        out["canned_acl"] = capo_medialive.types.s3_canned_acl._deserialize_json(
             data["cannedAcl"]
         )
     return out

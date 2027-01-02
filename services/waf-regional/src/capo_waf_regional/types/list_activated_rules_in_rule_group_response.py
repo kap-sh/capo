@@ -19,7 +19,7 @@ class ListActivatedRulesInRuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListActivatedRulesInRuleGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListActivatedRulesInRuleGroupResponse:
     out: ListActivatedRulesInRuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextMarker") is not None:
         out["next_marker"] = data["NextMarker"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListActivatedRulesInRuleGroupRespons
         import capo_waf_regional.types.activated_rules
 
         out["activated_rules"] = (
-            capo_waf_regional.types.activated_rules.deserialize_aws_json_1_1(
+            capo_waf_regional.types.activated_rules._deserialize_aws_json_1_1(
                 data["ActivatedRules"]
             )
         )

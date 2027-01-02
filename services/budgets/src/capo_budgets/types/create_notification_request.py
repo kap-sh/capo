@@ -23,29 +23,29 @@ class CreateNotificationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateNotificationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateNotificationRequest) -> dict:
     out: dict = {}
     out["AccountId"] = value["account_id"]
     out["BudgetName"] = value["budget_name"]
     import capo_budgets.types.notification
 
-    out["Notification"] = capo_budgets.types.notification.serialize_aws_json_1_1(
+    out["Notification"] = capo_budgets.types.notification._serialize_aws_json_1_1(
         value["notification"]
     )
     import capo_budgets.types.subscribers
 
-    out["Subscribers"] = capo_budgets.types.subscribers.serialize_aws_json_1_1(
+    out["Subscribers"] = capo_budgets.types.subscribers._serialize_aws_json_1_1(
         value["subscribers"]
     )
     return out
 
 
-def redact_sensitive(value: CreateNotificationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateNotificationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "subscribers" in value:
         import capo_budgets.types.subscribers
 
-        out["subscribers"] = capo_budgets.types.subscribers.redact_sensitive(
+        out["subscribers"] = capo_budgets.types.subscribers._redact_sensitive(
             value["subscribers"]
         )
     return out

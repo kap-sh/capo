@@ -11,12 +11,12 @@ ElbGatewayResourcesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ElbGatewayResourcesList:
+def _deserialize_aws_json_1_1(data: list) -> ElbGatewayResourcesList:
     import capo_ecs.types.elb_gateway_resources
 
     out: ElbGatewayResourcesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ecs.types.elb_gateway_resources.deserialize_aws_json_1_1(item))
+        out.append(capo_ecs.types.elb_gateway_resources._deserialize_aws_json_1_1(item))
     return out

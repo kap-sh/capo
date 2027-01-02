@@ -21,12 +21,12 @@ class PutDefaultEncryptionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDefaultEncryptionConfigurationRequest) -> dict:
+def _serialize_json(value: PutDefaultEncryptionConfigurationRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.encryption_type
 
     out["encryptionType"] = (
-        capo_iot_managed_integrations.types.encryption_type.serialize_json(
+        capo_iot_managed_integrations.types.encryption_type._serialize_json(
             value["encryption_type"]
         )
     )

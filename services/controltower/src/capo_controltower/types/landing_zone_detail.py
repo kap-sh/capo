@@ -37,7 +37,7 @@ class LandingZoneDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LandingZoneDetail:
+def _deserialize_json(data: dict) -> LandingZoneDetail:
     out: LandingZoneDetail = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> LandingZoneDetail:
         import capo_controltower.types.remediation_types
 
         out["remediation_types"] = (
-            capo_controltower.types.remediation_types.deserialize_json(
+            capo_controltower.types.remediation_types._deserialize_json(
                 data["remediationTypes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> LandingZoneDetail:
     if data.get("status") is not None:
         import capo_controltower.types.landing_zone_status
 
-        out["status"] = capo_controltower.types.landing_zone_status.deserialize_json(
+        out["status"] = capo_controltower.types.landing_zone_status._deserialize_json(
             data["status"]
         )
     if data.get("latestAvailableVersion") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> LandingZoneDetail:
         import capo_controltower.types.landing_zone_drift_status_summary
 
         out["drift_status"] = (
-            capo_controltower.types.landing_zone_drift_status_summary.deserialize_json(
+            capo_controltower.types.landing_zone_drift_status_summary._deserialize_json(
                 data["driftStatus"]
             )
         )

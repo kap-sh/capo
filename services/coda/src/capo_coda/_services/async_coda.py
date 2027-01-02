@@ -230,7 +230,7 @@ class AsyncCODAClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCODAClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -314,9 +314,9 @@ class AsyncCODAClient:
         ) -> dict[str, Any]:
             import capo_coda.types.accept_delegation_input
 
-            return capo_coda.types.accept_delegation_input.redact_sensitive(input_)
+            return capo_coda.types.accept_delegation_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptDelegation", redact_input=_redact_input),
         )
@@ -378,7 +378,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptDelegationRenewal")
         )
         input_: capo_coda.types.accept_delegation_renewal_input.AcceptDelegationRenewalInput = {
@@ -436,7 +436,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCapabilityGrant")
         )
         input_: capo_coda.types.associate_capability_grant_input.AssociateCapabilityGrantInput = {
@@ -498,9 +498,9 @@ class AsyncCODAClient:
         ) -> dict[str, Any]:
             import capo_coda.types.cancel_delegation_output
 
-            return capo_coda.types.cancel_delegation_output.redact_sensitive(output)
+            return capo_coda.types.cancel_delegation_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelDelegation", redact_output=_redact_output),
         )
@@ -561,7 +561,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessGroup")
         )
         input_: capo_coda.types.create_access_group_input.CreateAccessGroupInput = {
@@ -641,7 +641,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapability")
         )
         input_: capo_coda.types.create_capability_input.CreateCapabilityInput = {
@@ -734,16 +734,16 @@ class AsyncCODAClient:
         ) -> dict[str, Any]:
             import capo_coda.types.create_delegation_input
 
-            return capo_coda.types.create_delegation_input.redact_sensitive(input_)
+            return capo_coda.types.create_delegation_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_coda.types.create_delegation_output.CreateDelegationOutput",
         ) -> dict[str, Any]:
             import capo_coda.types.create_delegation_output
 
-            return capo_coda.types.create_delegation_output.redact_sensitive(output)
+            return capo_coda.types.create_delegation_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDelegation",
@@ -826,11 +826,11 @@ class AsyncCODAClient:
         ) -> dict[str, Any]:
             import capo_coda.types.create_delegation_renewal_output
 
-            return capo_coda.types.create_delegation_renewal_output.redact_sensitive(
+            return capo_coda.types.create_delegation_renewal_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDelegationRenewal", redact_output=_redact_output),
         )
@@ -895,7 +895,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackage")
         )
         input_: capo_coda.types.create_package_input.CreatePackageInput = {
@@ -956,7 +956,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessGroup")
         )
         input_: capo_coda.types.delete_access_group_input.DeleteAccessGroupInput = {
@@ -1012,7 +1012,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapability")
         )
         input_: capo_coda.types.delete_capability_input.DeleteCapabilityInput = {
@@ -1068,7 +1068,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackage")
         )
         input_: capo_coda.types.delete_package_input.DeletePackageInput = {
@@ -1126,7 +1126,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCapabilityGrant")
         )
         input_: capo_coda.types.disassociate_capability_grant_input.DisassociateCapabilityGrantInput = {
@@ -1180,7 +1180,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGroup")
         )
         input_: capo_coda.types.get_access_group_input.GetAccessGroupInput = {
@@ -1230,7 +1230,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessGroupPolicy")
         )
         input_: capo_coda.types.get_access_group_policy_input.GetAccessGroupPolicyInput = {
@@ -1280,7 +1280,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapability")
         )
         input_: capo_coda.types.get_capability_input.GetCapabilityInput = {
@@ -1335,9 +1335,9 @@ class AsyncCODAClient:
         ) -> dict[str, Any]:
             import capo_coda.types.get_capability_grant_output
 
-            return capo_coda.types.get_capability_grant_output.redact_sensitive(output)
+            return capo_coda.types.get_capability_grant_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetCapabilityGrant", redact_output=_redact_output),
         )
@@ -1393,9 +1393,9 @@ class AsyncCODAClient:
         ) -> dict[str, Any]:
             import capo_coda.types.get_delegation_output
 
-            return capo_coda.types.get_delegation_output.redact_sensitive(output)
+            return capo_coda.types.get_delegation_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDelegation", redact_output=_redact_output),
         )
@@ -1446,7 +1446,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLinkedAccount")
         )
         input_: capo_coda.types.get_linked_account_input.GetLinkedAccountInput = {
@@ -1496,7 +1496,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPackage")
         )
         input_: capo_coda.types.get_package_input.GetPackageInput = {
@@ -1539,7 +1539,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSettings")
         )
         input_: capo_coda.types.get_settings_input.GetSettingsInput = {}
@@ -1598,7 +1598,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessGroups")
         )
         input_: capo_coda.types.list_access_groups_input.ListAccessGroupsInput = {}
@@ -1697,7 +1697,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapabilities")
         )
         input_: capo_coda.types.list_capabilities_input.ListCapabilitiesInput = {
@@ -1810,7 +1810,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCapabilityGrants")
         )
         input_: capo_coda.types.list_capability_grants_input.ListCapabilityGrantsInput = {}
@@ -1944,9 +1944,9 @@ class AsyncCODAClient:
         ) -> dict[str, Any]:
             import capo_coda.types.list_delegations_output
 
-            return capo_coda.types.list_delegations_output.redact_sensitive(output)
+            return capo_coda.types.list_delegations_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListDelegations", redact_output=_redact_output),
         )
@@ -2050,7 +2050,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLinkedAccounts")
         )
         input_: capo_coda.types.list_linked_accounts_input.ListLinkedAccountsInput = {}
@@ -2133,7 +2133,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackages")
         )
         input_: capo_coda.types.list_packages_input.ListPackagesInput = {}
@@ -2211,7 +2211,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_coda.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -2266,7 +2266,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccessGroupPolicy")
         )
         input_: capo_coda.types.put_access_group_policy_input.PutAccessGroupPolicyInput = {
@@ -2323,7 +2323,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectDelegation")
         )
         input_: capo_coda.types.reject_delegation_input.RejectDelegationInput = {
@@ -2381,7 +2381,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectDelegationRenewal")
         )
         input_: capo_coda.types.reject_delegation_renewal_input.RejectDelegationRenewalInput = {
@@ -2437,7 +2437,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeDelegation")
         )
         input_: capo_coda.types.revoke_delegation_input.RevokeDelegationInput = {
@@ -2495,7 +2495,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_coda.types.tag_resource_input.TagResourceInput = {
@@ -2554,7 +2554,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_coda.types.untag_resource_input.UntagResourceInput = {
@@ -2615,7 +2615,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessGroup")
         )
         input_: capo_coda.types.update_access_group_input.UpdateAccessGroupInput = {
@@ -2677,7 +2677,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLinkedAccount")
         )
         input_: capo_coda.types.update_linked_account_input.UpdateLinkedAccountInput = {
@@ -2734,7 +2734,7 @@ class AsyncCODAClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSettings")
         )
         input_: capo_coda.types.update_settings_input.UpdateSettingsInput = {

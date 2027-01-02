@@ -17,7 +17,7 @@ class ChildCredit(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ChildCredit:
+def _deserialize_aws_json_1_0(data: dict) -> ChildCredit:
     out: ChildCredit = {}  # type: ignore[typeddict-item]
     if data.get("creditId") is not None:
         out["credit_id"] = data["creditId"]

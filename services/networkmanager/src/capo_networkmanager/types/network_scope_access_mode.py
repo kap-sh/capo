@@ -9,9 +9,9 @@ NetworkScopeAccessMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkScopeAccessMode) -> str:
+def _serialize_json(value: NetworkScopeAccessMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NetworkScopeAccessMode:
+def _deserialize_json(data: str) -> NetworkScopeAccessMode:
     return cast(NetworkScopeAccessMode, data)

@@ -19,7 +19,7 @@ class IntegrationsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> IntegrationsMessage:
+def _deserialize_query(el: Element) -> IntegrationsMessage:
     out: IntegrationsMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> IntegrationsMessage:
     if child_integrations is not None:
         import capo_redshift.types.integration_list
 
-        out["integrations"] = capo_redshift.types.integration_list.deserialize_query(
+        out["integrations"] = capo_redshift.types.integration_list._deserialize_query(
             child_integrations
         )
     return out

@@ -10,9 +10,9 @@ CmafManifestDurationFormat: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafManifestDurationFormat) -> str:
+def _serialize_json(value: CmafManifestDurationFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafManifestDurationFormat:
+def _deserialize_json(data: str) -> CmafManifestDurationFormat:
     return cast(CmafManifestDurationFormat, data)

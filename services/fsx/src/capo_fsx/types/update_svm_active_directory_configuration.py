@@ -18,13 +18,13 @@ class UpdateSvmActiveDirectoryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSvmActiveDirectoryConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSvmActiveDirectoryConfiguration) -> dict:
     out: dict = {}
     if "self_managed_active_directory_configuration" in value:
         import capo_fsx.types.self_managed_active_directory_configuration_updates
 
         out["SelfManagedActiveDirectoryConfiguration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration_updates.serialize_aws_json_1_1(
+            capo_fsx.types.self_managed_active_directory_configuration_updates._serialize_aws_json_1_1(
                 value["self_managed_active_directory_configuration"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: UpdateSvmActiveDirectoryConfiguration) -> dict
     return out
 
 
-def redact_sensitive(value: UpdateSvmActiveDirectoryConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSvmActiveDirectoryConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "self_managed_active_directory_configuration" in value:
         import capo_fsx.types.self_managed_active_directory_configuration_updates
 
         out["self_managed_active_directory_configuration"] = (
-            capo_fsx.types.self_managed_active_directory_configuration_updates.redact_sensitive(
+            capo_fsx.types.self_managed_active_directory_configuration_updates._redact_sensitive(
                 value["self_managed_active_directory_configuration"]
             )
         )

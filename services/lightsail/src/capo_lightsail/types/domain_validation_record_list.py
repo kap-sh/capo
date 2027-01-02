@@ -11,7 +11,7 @@ DomainValidationRecordList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DomainValidationRecordList:
+def _deserialize_aws_json_1_1(data: list) -> DomainValidationRecordList:
     import capo_lightsail.types.domain_validation_record
 
     out: DomainValidationRecordList = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> DomainValidationRecordList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.domain_validation_record.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.domain_validation_record._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

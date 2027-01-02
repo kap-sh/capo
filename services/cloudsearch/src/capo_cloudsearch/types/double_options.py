@@ -28,7 +28,7 @@ class DoubleOptions(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DoubleOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -73,7 +73,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> DoubleOptions:
+def _deserialize_query(el: Element) -> DoubleOptions:
     out: DoubleOptions = {}  # type: ignore[typeddict-item]
     child_default_value = el.find("DefaultValue")
     if child_default_value is not None:

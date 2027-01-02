@@ -17,12 +17,12 @@ class DataPoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DataPoint:
+def _deserialize_aws_json_1_1(data: dict) -> DataPoint:
     out: DataPoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["timestamp"] = capo_pi.types.iso_timestamp.deserialize_aws_json_1_1(
+        out["timestamp"] = capo_pi.types.iso_timestamp._deserialize_aws_json_1_1(
             data["Timestamp"]
         )
     else:
@@ -37,12 +37,12 @@ def deserialize_aws_json_1_1(data: dict) -> DataPoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DataPoint:
+def _deserialize_cbor(data: dict) -> DataPoint:
     out: DataPoint = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         import capo_pi.types.iso_timestamp
 
-        out["timestamp"] = capo_pi.types.iso_timestamp.deserialize_cbor(
+        out["timestamp"] = capo_pi.types.iso_timestamp._deserialize_cbor(
             data["Timestamp"]
         )
     else:

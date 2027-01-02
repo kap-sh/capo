@@ -20,7 +20,7 @@ class SharePointConnectionDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SharePointConnectionDetails:
+def _deserialize_cbor(data: dict) -> SharePointConnectionDetails:
     out: SharePointConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("tenantId") is not None:
         out["tenant_id"] = data["tenantId"]
@@ -31,7 +31,7 @@ def deserialize_cbor(data: dict) -> SharePointConnectionDetails:
     if data.get("sites") is not None:
         import capo_assurance.types.site_url_list
 
-        out["sites"] = capo_assurance.types.site_url_list.deserialize_cbor(
+        out["sites"] = capo_assurance.types.site_url_list._deserialize_cbor(
             data["sites"]
         )
     return out

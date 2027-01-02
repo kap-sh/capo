@@ -19,13 +19,15 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainsResponse:
+def _deserialize_json(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Domains") is not None:
         import capo_controlcatalog.types.domain_summary_list
 
-        out["domains"] = capo_controlcatalog.types.domain_summary_list.deserialize_json(
-            data["Domains"]
+        out["domains"] = (
+            capo_controlcatalog.types.domain_summary_list._deserialize_json(
+                data["Domains"]
+            )
         )
     else:
         out["domains"] = []

@@ -31,13 +31,13 @@ class ListCustomLineItemsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCustomLineItemsFilter) -> dict:
+def _serialize_json(value: ListCustomLineItemsFilter) -> dict:
     out: dict = {}
     if "names" in value:
         import capo_billingconductor.types.custom_line_item_name_list
 
         out["Names"] = (
-            capo_billingconductor.types.custom_line_item_name_list.serialize_json(
+            capo_billingconductor.types.custom_line_item_name_list._serialize_json(
                 value["names"]
             )
         )
@@ -45,32 +45,32 @@ def serialize_json(value: ListCustomLineItemsFilter) -> dict:
         import capo_billingconductor.types.billing_group_arn_list
 
         out["BillingGroups"] = (
-            capo_billingconductor.types.billing_group_arn_list.serialize_json(
+            capo_billingconductor.types.billing_group_arn_list._serialize_json(
                 value["billing_groups"]
             )
         )
     if "arns" in value:
         import capo_billingconductor.types.custom_line_item_arns
 
-        out["Arns"] = capo_billingconductor.types.custom_line_item_arns.serialize_json(
+        out["Arns"] = capo_billingconductor.types.custom_line_item_arns._serialize_json(
             value["arns"]
         )
     if "account_ids" in value:
         import capo_billingconductor.types.account_id_list
 
-        out["AccountIds"] = capo_billingconductor.types.account_id_list.serialize_json(
+        out["AccountIds"] = capo_billingconductor.types.account_id_list._serialize_json(
             value["account_ids"]
         )
     return out
 
 
-def redact_sensitive(value: ListCustomLineItemsFilter) -> dict[str, Any]:
+def _redact_sensitive(value: ListCustomLineItemsFilter) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "names" in value:
         import capo_billingconductor.types.custom_line_item_name_list
 
         out["names"] = (
-            capo_billingconductor.types.custom_line_item_name_list.redact_sensitive(
+            capo_billingconductor.types.custom_line_item_name_list._redact_sensitive(
                 value["names"]
             )
         )

@@ -32,12 +32,12 @@ class RegisterConnectionTypeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterConnectionTypeRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterConnectionTypeRequest) -> dict:
     out: dict = {}
     out["ConnectionType"] = value["connection_type"]
     import capo_glue.types.integration_type
 
-    out["IntegrationType"] = capo_glue.types.integration_type.serialize_aws_json_1_1(
+    out["IntegrationType"] = capo_glue.types.integration_type._serialize_aws_json_1_1(
         value["integration_type"]
     )
     if "description" in value:
@@ -45,26 +45,26 @@ def serialize_aws_json_1_1(value: RegisterConnectionTypeRequest) -> dict:
     import capo_glue.types.connection_properties_configuration
 
     out["ConnectionProperties"] = (
-        capo_glue.types.connection_properties_configuration.serialize_aws_json_1_1(
+        capo_glue.types.connection_properties_configuration._serialize_aws_json_1_1(
             value["connection_properties"]
         )
     )
     import capo_glue.types.connector_authentication_configuration
 
     out["ConnectorAuthenticationConfiguration"] = (
-        capo_glue.types.connector_authentication_configuration.serialize_aws_json_1_1(
+        capo_glue.types.connector_authentication_configuration._serialize_aws_json_1_1(
             value["connector_authentication_configuration"]
         )
     )
     import capo_glue.types.rest_configuration
 
     out["RestConfiguration"] = (
-        capo_glue.types.rest_configuration.serialize_aws_json_1_1(
+        capo_glue.types.rest_configuration._serialize_aws_json_1_1(
             value["rest_configuration"]
         )
     )
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     return out

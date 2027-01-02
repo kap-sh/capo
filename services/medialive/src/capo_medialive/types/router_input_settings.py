@@ -23,13 +23,13 @@ class RouterInputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouterInputSettings:
+def _deserialize_json(data: dict) -> RouterInputSettings:
     out: RouterInputSettings = {}  # type: ignore[typeddict-item]
     if data.get("destinations") is not None:
         import capo_medialive.types.__list_of_router_destination
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_router_destination.deserialize_json(
+            capo_medialive.types.__list_of_router_destination._deserialize_json(
                 data["destinations"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> RouterInputSettings:
         import capo_medialive.types.router_encryption_type
 
         out["encryption_type"] = (
-            capo_medialive.types.router_encryption_type.deserialize_json(
+            capo_medialive.types.router_encryption_type._deserialize_json(
                 data["encryptionType"]
             )
         )

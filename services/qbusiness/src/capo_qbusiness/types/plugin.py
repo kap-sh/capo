@@ -36,7 +36,7 @@ class Plugin(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Plugin:
+def _deserialize_json(data: dict) -> Plugin:
     out: Plugin = {}  # type: ignore[typeddict-item]
     if data.get("pluginId") is not None:
         out["plugin_id"] = data["pluginId"]
@@ -45,29 +45,33 @@ def deserialize_json(data: dict) -> Plugin:
     if data.get("type") is not None:
         import capo_qbusiness.types.plugin_type
 
-        out["type"] = capo_qbusiness.types.plugin_type.deserialize_json(data["type"])
+        out["type"] = capo_qbusiness.types.plugin_type._deserialize_json(data["type"])
     if data.get("serverUrl") is not None:
         out["server_url"] = data["serverUrl"]
     if data.get("state") is not None:
         import capo_qbusiness.types.plugin_state
 
-        out["state"] = capo_qbusiness.types.plugin_state.deserialize_json(data["state"])
+        out["state"] = capo_qbusiness.types.plugin_state._deserialize_json(
+            data["state"]
+        )
     if data.get("buildStatus") is not None:
         import capo_qbusiness.types.plugin_build_status
 
-        out["build_status"] = capo_qbusiness.types.plugin_build_status.deserialize_json(
-            data["buildStatus"]
+        out["build_status"] = (
+            capo_qbusiness.types.plugin_build_status._deserialize_json(
+                data["buildStatus"]
+            )
         )
     if data.get("createdAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["created_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["created_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["updated_at"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

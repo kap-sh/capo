@@ -9,5 +9,5 @@ Result: TypeAlias = list["capo_iotsitewise.types.column_value.ColumnValue | None
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Result:
+def _deserialize_json(data: list) -> Result:
     return list(data)

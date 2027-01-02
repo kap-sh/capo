@@ -11,5 +11,5 @@ DeviceUpdateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeviceUpdateStatus:
+def _deserialize_json(data: str) -> DeviceUpdateStatus:
     return cast(DeviceUpdateStatus, data)

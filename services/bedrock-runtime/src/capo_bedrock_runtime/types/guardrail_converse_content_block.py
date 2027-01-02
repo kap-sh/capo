@@ -28,7 +28,7 @@ GuardrailConverseContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailConverseContentBlock) -> dict:
+def _serialize_json(value: GuardrailConverseContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GuardrailConverseContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: GuardrailConverseContentBlock) -> dict:
         import capo_bedrock_runtime.types.guardrail_converse_text_block
 
         return {
-            "text": capo_bedrock_runtime.types.guardrail_converse_text_block.serialize_json(
+            "text": capo_bedrock_runtime.types.guardrail_converse_text_block._serialize_json(
                 value["text"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: GuardrailConverseContentBlock) -> dict:
         import capo_bedrock_runtime.types.guardrail_converse_image_block
 
         return {
-            "image": capo_bedrock_runtime.types.guardrail_converse_image_block.serialize_json(
+            "image": capo_bedrock_runtime.types.guardrail_converse_image_block._serialize_json(
                 value["image"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: GuardrailConverseContentBlock) -> dict:
         raise SerializationError("GuardrailConverseContentBlock: no variant present")
 
 
-def deserialize_json(data: dict) -> GuardrailConverseContentBlock:
+def _deserialize_json(data: dict) -> GuardrailConverseContentBlock:
     if data.get("text") is not None:
         import capo_bedrock_runtime.types.guardrail_converse_text_block
 
         return {
-            "text": capo_bedrock_runtime.types.guardrail_converse_text_block.deserialize_json(
+            "text": capo_bedrock_runtime.types.guardrail_converse_text_block._deserialize_json(
                 data["text"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GuardrailConverseContentBlock:
         import capo_bedrock_runtime.types.guardrail_converse_image_block
 
         return {
-            "image": capo_bedrock_runtime.types.guardrail_converse_image_block.deserialize_json(
+            "image": capo_bedrock_runtime.types.guardrail_converse_image_block._deserialize_json(
                 data["image"]
             )
         }
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> GuardrailConverseContentBlock:
         )
 
 
-def redact_sensitive(value: GuardrailConverseContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: GuardrailConverseContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image" in value:
         out["image"] = "*** Sensitive Data Redacted ***"

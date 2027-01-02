@@ -137,7 +137,7 @@ class CloudAutonomousVmCluster(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmCluster:
+def _deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmCluster:
     out: CloudAutonomousVmCluster = {}  # type: ignore[typeddict-item]
     if data.get("cloudAutonomousVmClusterId") is not None:
         out["cloud_autonomous_vm_cluster_id"] = data["cloudAutonomousVmClusterId"]
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmCluster:
     if data.get("status") is not None:
         import capo_odb.types.resource_status
 
-        out["status"] = capo_odb.types.resource_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.resource_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmCluster:
     if data.get("computeModel") is not None:
         import capo_odb.types.compute_model
 
-        out["compute_model"] = capo_odb.types.compute_model.deserialize_aws_json_1_0(
+        out["compute_model"] = capo_odb.types.compute_model._deserialize_aws_json_1_0(
             data["computeModel"]
         )
     if data.get("cpuCoreCount") is not None:
@@ -204,7 +204,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmCluster:
     if data.get("dbServers") is not None:
         import capo_odb.types.string_list
 
-        out["db_servers"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["db_servers"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["dbServers"]
         )
     if data.get("description") is not None:
@@ -226,14 +226,14 @@ def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmCluster:
     if data.get("licenseModel") is not None:
         import capo_odb.types.license_model
 
-        out["license_model"] = capo_odb.types.license_model.deserialize_aws_json_1_0(
+        out["license_model"] = capo_odb.types.license_model._deserialize_aws_json_1_0(
             data["licenseModel"]
         )
     if data.get("maintenanceWindow") is not None:
         import capo_odb.types.maintenance_window
 
         out["maintenance_window"] = (
-            capo_odb.types.maintenance_window.deserialize_aws_json_1_0(
+            capo_odb.types.maintenance_window._deserialize_aws_json_1_0(
                 data["maintenanceWindow"]
             )
         )
@@ -298,7 +298,7 @@ def deserialize_aws_json_1_0(data: dict) -> CloudAutonomousVmCluster:
     if data.get("iamRoles") is not None:
         import capo_odb.types.iam_role_list
 
-        out["iam_roles"] = capo_odb.types.iam_role_list.deserialize_aws_json_1_0(
+        out["iam_roles"] = capo_odb.types.iam_role_list._deserialize_aws_json_1_0(
             data["iamRoles"]
         )
     return out

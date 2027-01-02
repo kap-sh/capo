@@ -11,20 +11,20 @@ LifecyclePolicyResourceSelectionRecipes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyResourceSelectionRecipes) -> list:
+def _serialize_json(value: LifecyclePolicyResourceSelectionRecipes) -> list:
     import capo_imagebuilder.types.lifecycle_policy_resource_selection_recipe
 
     out: list = []
     for item in value:
         out.append(
-            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipe.serialize_json(
+            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipe._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> LifecyclePolicyResourceSelectionRecipes:
+def _deserialize_json(data: list) -> LifecyclePolicyResourceSelectionRecipes:
     import capo_imagebuilder.types.lifecycle_policy_resource_selection_recipe
 
     out: LifecyclePolicyResourceSelectionRecipes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> LifecyclePolicyResourceSelectionRecipes:
         if item is None:
             continue
         out.append(
-            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipe.deserialize_json(
+            capo_imagebuilder.types.lifecycle_policy_resource_selection_recipe._deserialize_json(
                 item
             )
         )

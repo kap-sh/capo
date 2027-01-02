@@ -22,12 +22,12 @@ class BatchGetAssetPropertyValueHistoryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetAssetPropertyValueHistoryRequest) -> dict:
+def _serialize_json(value: BatchGetAssetPropertyValueHistoryRequest) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.batch_get_asset_property_value_history_entries
 
     out["entries"] = (
-        capo_iotsitewise.types.batch_get_asset_property_value_history_entries.serialize_json(
+        capo_iotsitewise.types.batch_get_asset_property_value_history_entries._serialize_json(
             value["entries"]
         )
     )

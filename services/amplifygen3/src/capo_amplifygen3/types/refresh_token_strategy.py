@@ -9,9 +9,9 @@ RefreshTokenStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshTokenStrategy) -> str:
+def _serialize_json(value: RefreshTokenStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RefreshTokenStrategy:
+def _deserialize_json(data: str) -> RefreshTokenStrategy:
     return cast(RefreshTokenStrategy, data)

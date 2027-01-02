@@ -9,7 +9,7 @@ class ConsumedUsages(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsumedUsages:
+def _deserialize_json(data: dict) -> ConsumedUsages:
     out: ConsumedUsages = {}  # type: ignore[typeddict-item]
     if data.get("approximateDollarUsage") is not None:
         out["approximate_dollar_usage"] = float(data["approximateDollarUsage"])

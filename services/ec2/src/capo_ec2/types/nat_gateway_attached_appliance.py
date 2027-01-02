@@ -37,13 +37,13 @@ class NatGatewayAttachedAppliance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NatGatewayAttachedAppliance:
+def _deserialize_ec2_query(el: Element) -> NatGatewayAttachedAppliance:
     out: NatGatewayAttachedAppliance = {}  # type: ignore[typeddict-item]
     child_type = el.find("type")
     if child_type is not None:
         import capo_ec2.types.nat_gateway_appliance_type
 
-        out["type"] = capo_ec2.types.nat_gateway_appliance_type.deserialize_ec2_query(
+        out["type"] = capo_ec2.types.nat_gateway_appliance_type._deserialize_ec2_query(
             child_type
         )
     child_appliance_arn = el.find("applianceArn")
@@ -57,7 +57,7 @@ def deserialize_ec2_query(el: Element) -> NatGatewayAttachedAppliance:
         import capo_ec2.types.nat_gateway_appliance_state
 
         out["attachment_state"] = (
-            capo_ec2.types.nat_gateway_appliance_state.deserialize_ec2_query(
+            capo_ec2.types.nat_gateway_appliance_state._deserialize_ec2_query(
                 child_attachment_state
             )
         )
@@ -66,7 +66,7 @@ def deserialize_ec2_query(el: Element) -> NatGatewayAttachedAppliance:
         import capo_ec2.types.nat_gateway_appliance_modify_state
 
         out["modification_state"] = (
-            capo_ec2.types.nat_gateway_appliance_modify_state.deserialize_ec2_query(
+            capo_ec2.types.nat_gateway_appliance_modify_state._deserialize_ec2_query(
                 child_modification_state
             )
         )

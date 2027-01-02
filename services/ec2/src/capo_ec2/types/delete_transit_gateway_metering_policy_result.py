@@ -18,14 +18,14 @@ class DeleteTransitGatewayMeteringPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteTransitGatewayMeteringPolicyResult:
+def _deserialize_ec2_query(el: Element) -> DeleteTransitGatewayMeteringPolicyResult:
     out: DeleteTransitGatewayMeteringPolicyResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_metering_policy = el.find("transitGatewayMeteringPolicy")
     if child_transit_gateway_metering_policy is not None:
         import capo_ec2.types.transit_gateway_metering_policy
 
         out["transit_gateway_metering_policy"] = (
-            capo_ec2.types.transit_gateway_metering_policy.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_metering_policy._deserialize_ec2_query(
                 child_transit_gateway_metering_policy
             )
         )

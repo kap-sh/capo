@@ -22,7 +22,7 @@ class GetBackupVaultAccessPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackupVaultAccessPolicyOutput:
+def _deserialize_json(data: dict) -> GetBackupVaultAccessPolicyOutput:
     out: GetBackupVaultAccessPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultName") is not None:
         out["backup_vault_name"] = data["BackupVaultName"]

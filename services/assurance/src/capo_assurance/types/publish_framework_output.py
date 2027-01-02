@@ -16,12 +16,12 @@ class PublishFrameworkOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PublishFrameworkOutput:
+def _deserialize_cbor(data: dict) -> PublishFrameworkOutput:
     out: PublishFrameworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("framework") is not None:
         import capo_assurance.types.framework
 
-        out["framework"] = capo_assurance.types.framework.deserialize_cbor(
+        out["framework"] = capo_assurance.types.framework._deserialize_cbor(
             data["framework"]
         )
     else:

@@ -13,19 +13,19 @@ AssociationCapabilities: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: AssociationCapabilities) -> dict:
+def _serialize_json(input_to_serialize: AssociationCapabilities) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_devops_agent.types.capability_configuration
         import capo_devops_agent.types.capability_type
 
-        out[capo_devops_agent.types.capability_type.serialize_json(key)] = (
-            capo_devops_agent.types.capability_configuration.serialize_json(value)
+        out[capo_devops_agent.types.capability_type._serialize_json(key)] = (
+            capo_devops_agent.types.capability_configuration._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssociationCapabilities:
+def _deserialize_json(data: dict) -> AssociationCapabilities:
     out: AssociationCapabilities = {}
     for key, value in data.items():
         import capo_devops_agent.types.capability_type
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AssociationCapabilities:
             continue
         import capo_devops_agent.types.capability_configuration
 
-        out[capo_devops_agent.types.capability_type.deserialize_json(key)] = (
-            capo_devops_agent.types.capability_configuration.deserialize_json(value)
+        out[capo_devops_agent.types.capability_type._deserialize_json(key)] = (
+            capo_devops_agent.types.capability_configuration._deserialize_json(value)
         )
     return out

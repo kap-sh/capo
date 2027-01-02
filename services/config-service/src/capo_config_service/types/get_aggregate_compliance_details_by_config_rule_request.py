@@ -34,7 +34,7 @@ class GetAggregateComplianceDetailsByConfigRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: GetAggregateComplianceDetailsByConfigRuleRequest,
 ) -> dict:
     out: dict = {}
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(
         import capo_config_service.types.compliance_type
 
         out["ComplianceType"] = (
-            capo_config_service.types.compliance_type.serialize_aws_json_1_1(
+            capo_config_service.types.compliance_type._serialize_aws_json_1_1(
                 value["compliance_type"]
             )
         )

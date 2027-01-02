@@ -19,7 +19,7 @@ ProviderConfig: TypeAlias = ProviderConfigMicrosoftPurviewMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderConfig) -> dict:
+def _serialize_json(value: ProviderConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ProviderConfig) -> dict:
         import capo_quicksight.types.microsoft_purview_provider_config
 
         return {
-            "MicrosoftPurview": capo_quicksight.types.microsoft_purview_provider_config.serialize_json(
+            "MicrosoftPurview": capo_quicksight.types.microsoft_purview_provider_config._serialize_json(
                 value["MicrosoftPurview"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: ProviderConfig) -> dict:
         raise SerializationError("ProviderConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> ProviderConfig:
+def _deserialize_json(data: dict) -> ProviderConfig:
     if data.get("MicrosoftPurview") is not None:
         import capo_quicksight.types.microsoft_purview_provider_config
 
         return {
-            "MicrosoftPurview": capo_quicksight.types.microsoft_purview_provider_config.deserialize_json(
+            "MicrosoftPurview": capo_quicksight.types.microsoft_purview_provider_config._deserialize_json(
                 data["MicrosoftPurview"]
             )
         }

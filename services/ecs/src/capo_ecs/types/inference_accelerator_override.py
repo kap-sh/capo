@@ -16,7 +16,7 @@ class InferenceAcceleratorOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceAcceleratorOverride) -> dict:
+def _serialize_aws_json_1_1(value: InferenceAcceleratorOverride) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["deviceName"] = value["device_name"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: InferenceAcceleratorOverride) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceAcceleratorOverride:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceAcceleratorOverride:
     out: InferenceAcceleratorOverride = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:
         out["device_name"] = data["deviceName"]

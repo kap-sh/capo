@@ -38,7 +38,7 @@ class IngestionDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionDestination:
+def _deserialize_json(data: dict) -> IngestionDestination:
     out: IngestionDestination = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> IngestionDestination:
         import capo_appfabric.types.processing_configuration
 
         out["processing_configuration"] = (
-            capo_appfabric.types.processing_configuration.deserialize_json(
+            capo_appfabric.types.processing_configuration._deserialize_json(
                 data["processingConfiguration"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> IngestionDestination:
         import capo_appfabric.types.destination_configuration
 
         out["destination_configuration"] = (
-            capo_appfabric.types.destination_configuration.deserialize_json(
+            capo_appfabric.types.destination_configuration._deserialize_json(
                 data["destinationConfiguration"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> IngestionDestination:
         import capo_appfabric.types.ingestion_destination_status
 
         out["status"] = (
-            capo_appfabric.types.ingestion_destination_status.deserialize_json(
+            capo_appfabric.types.ingestion_destination_status._deserialize_json(
                 data["status"]
             )
         )
@@ -81,13 +81,13 @@ def deserialize_json(data: dict) -> IngestionDestination:
     if data.get("createdAt") is not None:
         import capo_appfabric.types.date_time
 
-        out["created_at"] = capo_appfabric.types.date_time.deserialize_json(
+        out["created_at"] = capo_appfabric.types.date_time._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_appfabric.types.date_time
 
-        out["updated_at"] = capo_appfabric.types.date_time.deserialize_json(
+        out["updated_at"] = capo_appfabric.types.date_time._deserialize_json(
             data["updatedAt"]
         )
     return out

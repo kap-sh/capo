@@ -38,7 +38,7 @@ class HarnessOpenAiModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessOpenAiModelConfig) -> dict:
+def _serialize_json(value: HarnessOpenAiModelConfig) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     out["apiKeyArn"] = value["api_key_arn"]
@@ -70,7 +70,7 @@ def serialize_json(value: HarnessOpenAiModelConfig) -> dict:
         import capo_bedrock_agentcore.types.harness_open_ai_api_format
 
         out["apiFormat"] = (
-            capo_bedrock_agentcore.types.harness_open_ai_api_format.serialize_json(
+            capo_bedrock_agentcore.types.harness_open_ai_api_format._serialize_json(
                 value["api_format"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: HarnessOpenAiModelConfig) -> dict:
     return out
 
 
-def redact_sensitive(value: HarnessOpenAiModelConfig) -> dict[str, Any]:
+def _redact_sensitive(value: HarnessOpenAiModelConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "api_base" in value:
         out["api_base"] = "*** Sensitive Data Redacted ***"

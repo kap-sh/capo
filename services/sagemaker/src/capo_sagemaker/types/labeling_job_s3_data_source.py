@@ -14,14 +14,14 @@ class LabelingJobS3DataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LabelingJobS3DataSource) -> dict:
+def _serialize_aws_json_1_1(value: LabelingJobS3DataSource) -> dict:
     out: dict = {}
     if "manifest_s3_uri" in value:
         out["ManifestS3Uri"] = value["manifest_s3_uri"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LabelingJobS3DataSource:
+def _deserialize_aws_json_1_1(data: dict) -> LabelingJobS3DataSource:
     out: LabelingJobS3DataSource = {}  # type: ignore[typeddict-item]
     if data.get("ManifestS3Uri") is not None:
         out["manifest_s3_uri"] = data["ManifestS3Uri"]

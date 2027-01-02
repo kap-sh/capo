@@ -9,24 +9,24 @@ Warnings: TypeAlias = list["capo_textract.types.warning.Warning"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Warnings:
+def _deserialize_aws_json_1_1(data: list) -> Warnings:
     import capo_textract.types.warning
 
     out: Warnings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.warning.deserialize_aws_json_1_1(item))
+        out.append(capo_textract.types.warning._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Warnings:
+def _deserialize_cbor(data: list) -> Warnings:
     import capo_textract.types.warning
 
     out: Warnings = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_textract.types.warning.deserialize_cbor(item))
+        out.append(capo_textract.types.warning._deserialize_cbor(item))
     return out

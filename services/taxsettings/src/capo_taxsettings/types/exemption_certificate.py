@@ -19,12 +19,12 @@ class ExemptionCertificate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExemptionCertificate) -> dict:
+def _serialize_json(value: ExemptionCertificate) -> dict:
     out: dict = {}
     out["documentName"] = value["document_name"]
     import capo_taxsettings.types.exemption_file_blob
 
-    out["documentFile"] = capo_taxsettings.types.exemption_file_blob.serialize_json(
+    out["documentFile"] = capo_taxsettings.types.exemption_file_blob._serialize_json(
         value["document_file"]
     )
     return out

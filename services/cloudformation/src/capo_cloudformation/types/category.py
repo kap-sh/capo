@@ -12,9 +12,11 @@ Category: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: Category) -> str:
+def _to_query_text(value: Category) -> str:
     return value
 
 
-def serialize_query(value: Category, pairs: list[tuple[str, str]], prefix: str) -> None:
-    pairs.append((prefix, to_query_text(value)))
+def _serialize_query(
+    value: Category, pairs: list[tuple[str, str]], prefix: str
+) -> None:
+    pairs.append((prefix, _to_query_text(value)))

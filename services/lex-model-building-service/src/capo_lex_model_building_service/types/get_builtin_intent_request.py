@@ -14,6 +14,6 @@ class GetBuiltinIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBuiltinIntentRequest) -> dict:
+def _serialize_json(value: GetBuiltinIntentRequest) -> dict:
     out: dict = {}
     return out

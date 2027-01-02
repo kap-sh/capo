@@ -30,27 +30,29 @@ class CreateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorRequest) -> dict:
+def _serialize_json(value: CreateConnectorRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["name"] = value["name"]
     import capo_inspector2.types.connector_cloud_provider
 
-    out["provider"] = capo_inspector2.types.connector_cloud_provider.serialize_json(
+    out["provider"] = capo_inspector2.types.connector_cloud_provider._serialize_json(
         value["provider"]
     )
     if "description" in value:
         out["description"] = value["description"]
     import capo_inspector2.types.provider_detail_create
 
-    out["providerDetail"] = capo_inspector2.types.provider_detail_create.serialize_json(
-        value["provider_detail"]
+    out["providerDetail"] = (
+        capo_inspector2.types.provider_detail_create._serialize_json(
+            value["provider_detail"]
+        )
     )
     if "tags" in value:
         import capo_inspector2.types.connector_tag_map
 
-        out["tags"] = capo_inspector2.types.connector_tag_map.serialize_json(
+        out["tags"] = capo_inspector2.types.connector_tag_map._serialize_json(
             value["tags"]
         )
     return out

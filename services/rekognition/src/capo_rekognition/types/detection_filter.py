@@ -24,7 +24,7 @@ class DetectionFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectionFilter) -> dict:
+def _serialize_aws_json_1_1(value: DetectionFilter) -> dict:
     out: dict = {}
     if "min_confidence" in value:
         out["MinConfidence"] = (

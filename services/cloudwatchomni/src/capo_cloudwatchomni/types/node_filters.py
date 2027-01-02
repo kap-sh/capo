@@ -44,14 +44,14 @@ class NodeFilters(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NodeFilters) -> dict:
+def _serialize_cbor(value: NodeFilters) -> dict:
     out: dict = {}
     if "node_id" in value:
         out["nodeId"] = value["node_id"]
     if "node_type" in value:
         import capo_cloudwatchomni.types.node_type
 
-        out["nodeType"] = capo_cloudwatchomni.types.node_type.serialize_cbor(
+        out["nodeType"] = capo_cloudwatchomni.types.node_type._serialize_cbor(
             value["node_type"]
         )
     if "name" in value:
@@ -59,57 +59,57 @@ def serialize_cbor(value: NodeFilters) -> dict:
     if "tags" in value:
         import capo_cloudwatchomni.types.key_filter_list
 
-        out["tags"] = capo_cloudwatchomni.types.key_filter_list.serialize_cbor(
+        out["tags"] = capo_cloudwatchomni.types.key_filter_list._serialize_cbor(
             value["tags"]
         )
     if "telemetry_attributes" in value:
         import capo_cloudwatchomni.types.key_filter_list
 
         out["telemetryAttributes"] = (
-            capo_cloudwatchomni.types.key_filter_list.serialize_cbor(
+            capo_cloudwatchomni.types.key_filter_list._serialize_cbor(
                 value["telemetry_attributes"]
             )
         )
     if "region" in value:
         import capo_cloudwatchomni.types.string_set
 
-        out["region"] = capo_cloudwatchomni.types.string_set.serialize_cbor(
+        out["region"] = capo_cloudwatchomni.types.string_set._serialize_cbor(
             value["region"]
         )
     if "cloud_provider" in value:
         import capo_cloudwatchomni.types.string_set
 
-        out["cloudProvider"] = capo_cloudwatchomni.types.string_set.serialize_cbor(
+        out["cloudProvider"] = capo_cloudwatchomni.types.string_set._serialize_cbor(
             value["cloud_provider"]
         )
     if "source_account_id" in value:
         import capo_cloudwatchomni.types.string_set
 
-        out["sourceAccountId"] = capo_cloudwatchomni.types.string_set.serialize_cbor(
+        out["sourceAccountId"] = capo_cloudwatchomni.types.string_set._serialize_cbor(
             value["source_account_id"]
         )
     if "namespace" in value:
         import capo_cloudwatchomni.types.string_set
 
-        out["namespace"] = capo_cloudwatchomni.types.string_set.serialize_cbor(
+        out["namespace"] = capo_cloudwatchomni.types.string_set._serialize_cbor(
             value["namespace"]
         )
     if "category" in value:
         import capo_cloudwatchomni.types.node_category_set
 
-        out["category"] = capo_cloudwatchomni.types.node_category_set.serialize_cbor(
+        out["category"] = capo_cloudwatchomni.types.node_category_set._serialize_cbor(
             value["category"]
         )
     if "stage" in value:
         import capo_cloudwatchomni.types.string_set
 
-        out["stage"] = capo_cloudwatchomni.types.string_set.serialize_cbor(
+        out["stage"] = capo_cloudwatchomni.types.string_set._serialize_cbor(
             value["stage"]
         )
     if "sources" in value:
         import capo_cloudwatchomni.types.source_set
 
-        out["sources"] = capo_cloudwatchomni.types.source_set.serialize_cbor(
+        out["sources"] = capo_cloudwatchomni.types.source_set._serialize_cbor(
             value["sources"]
         )
     return out

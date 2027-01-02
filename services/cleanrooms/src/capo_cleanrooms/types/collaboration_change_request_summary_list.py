@@ -11,7 +11,7 @@ CollaborationChangeRequestSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CollaborationChangeRequestSummaryList:
+def _deserialize_json(data: list) -> CollaborationChangeRequestSummaryList:
     import capo_cleanrooms.types.collaboration_change_request_summary
 
     out: CollaborationChangeRequestSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CollaborationChangeRequestSummaryList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.collaboration_change_request_summary.deserialize_json(
+            capo_cleanrooms.types.collaboration_change_request_summary._deserialize_json(
                 item
             )
         )

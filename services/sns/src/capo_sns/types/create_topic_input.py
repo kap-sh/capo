@@ -23,7 +23,7 @@ class CreateTopicInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateTopicInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,13 +31,13 @@ def serialize_query(
     if "attributes" in value:
         import capo_sns.types.topic_attributes_map
 
-        capo_sns.types.topic_attributes_map.serialize_query(
+        capo_sns.types.topic_attributes_map._serialize_query(
             value["attributes"], pairs, f"{key_prefix}Attributes"
         )
     if "tags" in value:
         import capo_sns.types.tag_list
 
-        capo_sns.types.tag_list.serialize_query(
+        capo_sns.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "data_protection_policy" in value:

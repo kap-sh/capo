@@ -14,13 +14,13 @@ class RecommendationEvaluatorReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationEvaluatorReference) -> dict:
+def _serialize_json(value: RecommendationEvaluatorReference) -> dict:
     out: dict = {}
     out["evaluatorArn"] = value["evaluator_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> RecommendationEvaluatorReference:
+def _deserialize_json(data: dict) -> RecommendationEvaluatorReference:
     out: RecommendationEvaluatorReference = {}  # type: ignore[typeddict-item]
     if data.get("evaluatorArn") is not None:
         out["evaluator_arn"] = data["evaluatorArn"]

@@ -9,9 +9,9 @@ AnalyticsSessionField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsSessionField) -> str:
+def _serialize_json(value: AnalyticsSessionField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AnalyticsSessionField:
+def _deserialize_json(data: str) -> AnalyticsSessionField:
     return cast(AnalyticsSessionField, data)

@@ -31,7 +31,7 @@ class MessageComponents(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageComponents:
+def _deserialize_json(data: dict) -> MessageComponents:
     out: MessageComponents = {}  # type: ignore[typeddict-item]
     if data.get("headline") is not None:
         out["headline"] = data["headline"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> MessageComponents:
     if data.get("dimensions") is not None:
         import capo_notifications.types.dimensions
 
-        out["dimensions"] = capo_notifications.types.dimensions.deserialize_json(
+        out["dimensions"] = capo_notifications.types.dimensions._deserialize_json(
             data["dimensions"]
         )
     return out

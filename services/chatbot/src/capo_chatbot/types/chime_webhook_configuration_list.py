@@ -11,7 +11,7 @@ ChimeWebhookConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChimeWebhookConfigurationList:
+def _deserialize_json(data: list) -> ChimeWebhookConfigurationList:
     import capo_chatbot.types.chime_webhook_configuration
 
     out: ChimeWebhookConfigurationList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> ChimeWebhookConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_chatbot.types.chime_webhook_configuration.deserialize_json(item)
+            capo_chatbot.types.chime_webhook_configuration._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ChimeWebhookConfigurationList) -> list[Any]:
+def _redact_sensitive(value: ChimeWebhookConfigurationList) -> list[Any]:
     import capo_chatbot.types.chime_webhook_configuration
 
     return [
-        capo_chatbot.types.chime_webhook_configuration.redact_sensitive(item)
+        capo_chatbot.types.chime_webhook_configuration._redact_sensitive(item)
         for item in value
     ]

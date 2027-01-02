@@ -16,23 +16,25 @@ class ChannelsConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelsConfig) -> dict:
+def _serialize_json(value: ChannelsConfig) -> dict:
     out: dict = {}
     import capo_connect.types.channels_distribution_list
 
-    out["Distributions"] = capo_connect.types.channels_distribution_list.serialize_json(
-        value["distributions"]
+    out["Distributions"] = (
+        capo_connect.types.channels_distribution_list._serialize_json(
+            value["distributions"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ChannelsConfig:
+def _deserialize_json(data: dict) -> ChannelsConfig:
     out: ChannelsConfig = {}  # type: ignore[typeddict-item]
     if data.get("Distributions") is not None:
         import capo_connect.types.channels_distribution_list
 
         out["distributions"] = (
-            capo_connect.types.channels_distribution_list.deserialize_json(
+            capo_connect.types.channels_distribution_list._deserialize_json(
                 data["Distributions"]
             )
         )

@@ -140,12 +140,12 @@ class ResponderGateway:
             import capo_rtbfabric.types.create_responder_gateway_request
 
             return (
-                capo_rtbfabric.types.create_responder_gateway_request.redact_sensitive(
+                capo_rtbfabric.types.create_responder_gateway_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateResponderGateway", redact_input=_redact_input),
         )
@@ -229,11 +229,13 @@ class ResponderGateway:
         ) -> dict[str, Any]:
             import capo_rtbfabric.types.get_responder_gateway_response
 
-            return capo_rtbfabric.types.get_responder_gateway_response.redact_sensitive(
-                output
+            return (
+                capo_rtbfabric.types.get_responder_gateway_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetResponderGateway", redact_output=_redact_output),
         )
@@ -290,7 +292,7 @@ class ResponderGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResponderGateway")
         )
         input_: capo_rtbfabric.types.delete_responder_gateway_request.DeleteResponderGatewayRequest = {
@@ -351,7 +353,7 @@ class ResponderGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateCertificate")
         )
         input_: capo_rtbfabric.types.associate_certificate_request.AssociateCertificateRequest = {
@@ -414,7 +416,7 @@ class ResponderGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateCertificate")
         )
         input_: capo_rtbfabric.types.disassociate_certificate_request.DisassociateCertificateRequest = {
@@ -472,7 +474,7 @@ class ResponderGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCertificateAssociation")
         )
         input_: capo_rtbfabric.types.get_certificate_association_request.GetCertificateAssociationRequest = {
@@ -532,7 +534,7 @@ class ResponderGateway:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCertificateAssociations")
         )
         input_: capo_rtbfabric.types.list_certificate_associations_request.ListCertificateAssociationsRequest = {
@@ -624,12 +626,12 @@ class ResponderGateway:
             import capo_rtbfabric.types.update_responder_gateway_request
 
             return (
-                capo_rtbfabric.types.update_responder_gateway_request.redact_sensitive(
+                capo_rtbfabric.types.update_responder_gateway_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateResponderGateway", redact_input=_redact_input),
         )
@@ -748,12 +750,12 @@ class AsyncResponderGateway:
             import capo_rtbfabric.types.create_responder_gateway_request
 
             return (
-                capo_rtbfabric.types.create_responder_gateway_request.redact_sensitive(
+                capo_rtbfabric.types.create_responder_gateway_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateResponderGateway", redact_input=_redact_input),
         )
@@ -838,11 +840,13 @@ class AsyncResponderGateway:
         ) -> dict[str, Any]:
             import capo_rtbfabric.types.get_responder_gateway_response
 
-            return capo_rtbfabric.types.get_responder_gateway_response.redact_sensitive(
-                output
+            return (
+                capo_rtbfabric.types.get_responder_gateway_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetResponderGateway", redact_output=_redact_output),
         )
@@ -900,7 +904,7 @@ class AsyncResponderGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteResponderGateway")
         )
         input_: capo_rtbfabric.types.delete_responder_gateway_request.DeleteResponderGatewayRequest = {
@@ -962,7 +966,7 @@ class AsyncResponderGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AssociateCertificate")
         )
         input_: capo_rtbfabric.types.associate_certificate_request.AssociateCertificateRequest = {
@@ -1026,7 +1030,7 @@ class AsyncResponderGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DisassociateCertificate")
         )
         input_: capo_rtbfabric.types.disassociate_certificate_request.DisassociateCertificateRequest = {
@@ -1085,7 +1089,7 @@ class AsyncResponderGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCertificateAssociation")
         )
         input_: capo_rtbfabric.types.get_certificate_association_request.GetCertificateAssociationRequest = {
@@ -1146,7 +1150,7 @@ class AsyncResponderGateway:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCertificateAssociations")
         )
         input_: capo_rtbfabric.types.list_certificate_associations_request.ListCertificateAssociationsRequest = {
@@ -1239,12 +1243,12 @@ class AsyncResponderGateway:
             import capo_rtbfabric.types.update_responder_gateway_request
 
             return (
-                capo_rtbfabric.types.update_responder_gateway_request.redact_sensitive(
+                capo_rtbfabric.types.update_responder_gateway_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateResponderGateway", redact_input=_redact_input),
         )

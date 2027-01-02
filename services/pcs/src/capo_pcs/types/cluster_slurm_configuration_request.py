@@ -39,7 +39,7 @@ class ClusterSlurmConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ClusterSlurmConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: ClusterSlurmConfigurationRequest) -> dict:
     out: dict = {}
     if "scale_down_idle_time_in_seconds" in value:
         out["scaleDownIdleTimeInSeconds"] = value["scale_down_idle_time_in_seconds"]
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: ClusterSlurmConfigurationRequest) -> dict:
         import capo_pcs.types.slurm_custom_settings
 
         out["slurmCustomSettings"] = (
-            capo_pcs.types.slurm_custom_settings.serialize_aws_json_1_0(
+            capo_pcs.types.slurm_custom_settings._serialize_aws_json_1_0(
                 value["slurm_custom_settings"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: ClusterSlurmConfigurationRequest) -> dict:
         import capo_pcs.types.slurmdbd_custom_settings
 
         out["slurmdbdCustomSettings"] = (
-            capo_pcs.types.slurmdbd_custom_settings.serialize_aws_json_1_0(
+            capo_pcs.types.slurmdbd_custom_settings._serialize_aws_json_1_0(
                 value["slurmdbd_custom_settings"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: ClusterSlurmConfigurationRequest) -> dict:
         import capo_pcs.types.cgroup_custom_settings
 
         out["cgroupCustomSettings"] = (
-            capo_pcs.types.cgroup_custom_settings.serialize_aws_json_1_0(
+            capo_pcs.types.cgroup_custom_settings._serialize_aws_json_1_0(
                 value["cgroup_custom_settings"]
             )
         )
@@ -71,20 +71,20 @@ def serialize_aws_json_1_0(value: ClusterSlurmConfigurationRequest) -> dict:
         import capo_pcs.types.job_submit_plugin_list
 
         out["jobSubmitPlugins"] = (
-            capo_pcs.types.job_submit_plugin_list.serialize_aws_json_1_0(
+            capo_pcs.types.job_submit_plugin_list._serialize_aws_json_1_0(
                 value["job_submit_plugins"]
             )
         )
     if "accounting" in value:
         import capo_pcs.types.accounting_request
 
-        out["accounting"] = capo_pcs.types.accounting_request.serialize_aws_json_1_0(
+        out["accounting"] = capo_pcs.types.accounting_request._serialize_aws_json_1_0(
             value["accounting"]
         )
     if "slurm_rest" in value:
         import capo_pcs.types.slurm_rest_request
 
-        out["slurmRest"] = capo_pcs.types.slurm_rest_request.serialize_aws_json_1_0(
+        out["slurmRest"] = capo_pcs.types.slurm_rest_request._serialize_aws_json_1_0(
             value["slurm_rest"]
         )
     return out

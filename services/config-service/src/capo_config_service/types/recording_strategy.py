@@ -16,26 +16,26 @@ class RecordingStrategy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordingStrategy) -> dict:
+def _serialize_aws_json_1_1(value: RecordingStrategy) -> dict:
     out: dict = {}
     if "use_only" in value:
         import capo_config_service.types.recording_strategy_type
 
         out["useOnly"] = (
-            capo_config_service.types.recording_strategy_type.serialize_aws_json_1_1(
+            capo_config_service.types.recording_strategy_type._serialize_aws_json_1_1(
                 value["use_only"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecordingStrategy:
+def _deserialize_aws_json_1_1(data: dict) -> RecordingStrategy:
     out: RecordingStrategy = {}  # type: ignore[typeddict-item]
     if data.get("useOnly") is not None:
         import capo_config_service.types.recording_strategy_type
 
         out["use_only"] = (
-            capo_config_service.types.recording_strategy_type.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_strategy_type._deserialize_aws_json_1_1(
                 data["useOnly"]
             )
         )

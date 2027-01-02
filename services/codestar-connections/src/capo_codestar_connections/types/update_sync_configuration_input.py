@@ -45,7 +45,7 @@ class UpdateSyncConfigurationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
     out: dict = {}
     if "branch" in value:
         out["Branch"] = value["branch"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
     import capo_codestar_connections.types.sync_configuration_type
 
     out["SyncType"] = (
-        capo_codestar_connections.types.sync_configuration_type.serialize_aws_json_1_0(
+        capo_codestar_connections.types.sync_configuration_type._serialize_aws_json_1_0(
             value["sync_type"]
         )
     )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
         import capo_codestar_connections.types.publish_deployment_status
 
         out["PublishDeploymentStatus"] = (
-            capo_codestar_connections.types.publish_deployment_status.serialize_aws_json_1_0(
+            capo_codestar_connections.types.publish_deployment_status._serialize_aws_json_1_0(
                 value["publish_deployment_status"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: UpdateSyncConfigurationInput) -> dict:
         import capo_codestar_connections.types.trigger_resource_update_on
 
         out["TriggerResourceUpdateOn"] = (
-            capo_codestar_connections.types.trigger_resource_update_on.serialize_aws_json_1_0(
+            capo_codestar_connections.types.trigger_resource_update_on._serialize_aws_json_1_0(
                 value["trigger_resource_update_on"]
             )
         )

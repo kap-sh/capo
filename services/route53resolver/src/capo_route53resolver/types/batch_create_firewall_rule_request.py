@@ -14,12 +14,12 @@ class BatchCreateFirewallRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchCreateFirewallRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchCreateFirewallRuleRequest) -> dict:
     out: dict = {}
     import capo_route53resolver.types.create_firewall_rule_entries
 
     out["CreateFirewallRuleEntries"] = (
-        capo_route53resolver.types.create_firewall_rule_entries.serialize_aws_json_1_1(
+        capo_route53resolver.types.create_firewall_rule_entries._serialize_aws_json_1_1(
             value["create_firewall_rule_entries"]
         )
     )

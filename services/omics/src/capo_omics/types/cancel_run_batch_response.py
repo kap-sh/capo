@@ -8,6 +8,6 @@ class CancelRunBatchResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelRunBatchResponse:
+def _deserialize_json(data: dict) -> CancelRunBatchResponse:
     out: CancelRunBatchResponse = {}  # type: ignore[typeddict-item]
     return out

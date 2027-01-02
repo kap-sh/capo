@@ -19,38 +19,38 @@ class AwsLambdaFunctionEnvironment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsLambdaFunctionEnvironment) -> dict:
+def _serialize_json(value: AwsLambdaFunctionEnvironment) -> dict:
     out: dict = {}
     if "variables" in value:
         import capo_securityhub.types.field_map
 
-        out["Variables"] = capo_securityhub.types.field_map.serialize_json(
+        out["Variables"] = capo_securityhub.types.field_map._serialize_json(
             value["variables"]
         )
     if "error" in value:
         import capo_securityhub.types.aws_lambda_function_environment_error
 
         out["Error"] = (
-            capo_securityhub.types.aws_lambda_function_environment_error.serialize_json(
+            capo_securityhub.types.aws_lambda_function_environment_error._serialize_json(
                 value["error"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsLambdaFunctionEnvironment:
+def _deserialize_json(data: dict) -> AwsLambdaFunctionEnvironment:
     out: AwsLambdaFunctionEnvironment = {}  # type: ignore[typeddict-item]
     if data.get("Variables") is not None:
         import capo_securityhub.types.field_map
 
-        out["variables"] = capo_securityhub.types.field_map.deserialize_json(
+        out["variables"] = capo_securityhub.types.field_map._deserialize_json(
             data["Variables"]
         )
     if data.get("Error") is not None:
         import capo_securityhub.types.aws_lambda_function_environment_error
 
         out["error"] = (
-            capo_securityhub.types.aws_lambda_function_environment_error.deserialize_json(
+            capo_securityhub.types.aws_lambda_function_environment_error._deserialize_json(
                 data["Error"]
             )
         )

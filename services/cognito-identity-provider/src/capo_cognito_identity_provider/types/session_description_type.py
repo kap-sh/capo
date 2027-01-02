@@ -57,7 +57,7 @@ class SessionDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
+def _deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
     out: SessionDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("SessionId") is not None:
         out["session_id"] = data["SessionId"]
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
         import capo_cognito_identity_provider.types.session_type_type
 
         out["session_type"] = (
-            capo_cognito_identity_provider.types.session_type_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.session_type_type._deserialize_aws_json_1_1(
                 data["SessionType"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
         import capo_cognito_identity_provider.types.date_type
 
         out["create_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreateDate"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_active_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastActiveDate"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
         import capo_cognito_identity_provider.types.session_location_type
 
         out["last_location"] = (
-            capo_cognito_identity_provider.types.session_location_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.session_location_type._deserialize_aws_json_1_1(
                 data["LastLocation"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> SessionDescriptionType:
     return out
 
 
-def redact_sensitive(value: SessionDescriptionType) -> dict[str, Any]:
+def _redact_sensitive(value: SessionDescriptionType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_id" in value:
         out["client_id"] = "*** Sensitive Data Redacted ***"

@@ -17,7 +17,7 @@ class CreateCliTokenResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCliTokenResponse:
+def _deserialize_json(data: dict) -> CreateCliTokenResponse:
     out: CreateCliTokenResponse = {}  # type: ignore[typeddict-item]
     if data.get("CliToken") is not None:
         out["cli_token"] = data["CliToken"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> CreateCliTokenResponse:
     return out
 
 
-def redact_sensitive(value: CreateCliTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCliTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "cli_token" in value:
         out["cli_token"] = "*** Sensitive Data Redacted ***"

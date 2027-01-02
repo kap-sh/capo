@@ -8,11 +8,11 @@ class ShotTrigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShotTrigger) -> dict:
+def _serialize_json(value: ShotTrigger) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> ShotTrigger:
+def _deserialize_json(data: dict) -> ShotTrigger:
     out: ShotTrigger = {}  # type: ignore[typeddict-item]
     return out

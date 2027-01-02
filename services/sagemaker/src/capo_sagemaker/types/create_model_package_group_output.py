@@ -16,7 +16,7 @@ class CreateModelPackageGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateModelPackageGroupOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateModelPackageGroupOutput:
     out: CreateModelPackageGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageGroupArn") is not None:
         out["model_package_group_arn"] = data["ModelPackageGroupArn"]

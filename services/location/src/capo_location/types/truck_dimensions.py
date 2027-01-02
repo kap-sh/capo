@@ -21,7 +21,7 @@ class TruckDimensions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TruckDimensions) -> dict:
+def _serialize_json(value: TruckDimensions) -> dict:
     out: dict = {}
     if "length" in value:
         out["Length"] = (
@@ -58,7 +58,7 @@ def serialize_json(value: TruckDimensions) -> dict:
     return out
 
 
-def redact_sensitive(value: TruckDimensions) -> dict[str, Any]:
+def _redact_sensitive(value: TruckDimensions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "length" in value:
         out["length"] = "*** Sensitive Data Redacted ***"

@@ -17,14 +17,14 @@ class InsertAdBreakResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsertAdBreakResponse:
+def _deserialize_json(data: dict) -> InsertAdBreakResponse:
     out: InsertAdBreakResponse = {}  # type: ignore[typeddict-item]
     if data.get("adBreakId") is not None:
         out["ad_break_id"] = data["adBreakId"]
     if data.get("targetStartAt") is not None:
         import capo_ivs.types.time
 
-        out["target_start_at"] = capo_ivs.types.time.deserialize_json(
+        out["target_start_at"] = capo_ivs.types.time._deserialize_json(
             data["targetStartAt"]
         )
     return out

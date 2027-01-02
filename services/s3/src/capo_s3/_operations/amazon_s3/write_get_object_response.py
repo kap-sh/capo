@@ -201,11 +201,11 @@ def build_request(
         headers["x-amz-fwd-header-x-amz-missing-meta"] = str(input_["missing_meta"])
     if "object_lock_mode" in input_:
         headers["x-amz-fwd-header-x-amz-object-lock-mode"] = (
-            capo_s3.types.object_lock_mode.to_xml_text(input_["object_lock_mode"])
+            capo_s3.types.object_lock_mode._to_xml_text(input_["object_lock_mode"])
         )
     if "object_lock_legal_hold_status" in input_:
         headers["x-amz-fwd-header-x-amz-object-lock-legal-hold"] = (
-            capo_s3.types.object_lock_legal_hold_status.to_xml_text(
+            capo_s3.types.object_lock_legal_hold_status._to_xml_text(
                 input_["object_lock_legal_hold_status"]
             )
         )
@@ -219,17 +219,17 @@ def build_request(
         headers["x-amz-fwd-header-x-amz-mp-parts-count"] = str(input_["parts_count"])
     if "replication_status" in input_:
         headers["x-amz-fwd-header-x-amz-replication-status"] = (
-            capo_s3.types.replication_status.to_xml_text(input_["replication_status"])
+            capo_s3.types.replication_status._to_xml_text(input_["replication_status"])
         )
     if "request_charged" in input_:
         headers["x-amz-fwd-header-x-amz-request-charged"] = (
-            capo_s3.types.request_charged.to_xml_text(input_["request_charged"])
+            capo_s3.types.request_charged._to_xml_text(input_["request_charged"])
         )
     if "restore" in input_:
         headers["x-amz-fwd-header-x-amz-restore"] = input_["restore"]
     if "server_side_encryption" in input_:
         headers["x-amz-fwd-header-x-amz-server-side-encryption"] = (
-            capo_s3.types.server_side_encryption.to_xml_text(
+            capo_s3.types.server_side_encryption._to_xml_text(
                 input_["server_side_encryption"]
             )
         )
@@ -247,7 +247,7 @@ def build_request(
         )
     if "storage_class" in input_:
         headers["x-amz-fwd-header-x-amz-storage-class"] = (
-            capo_s3.types.storage_class.to_xml_text(input_["storage_class"])
+            capo_s3.types.storage_class._to_xml_text(input_["storage_class"])
         )
     if "tag_count" in input_:
         headers["x-amz-fwd-header-x-amz-tagging-count"] = str(input_["tag_count"])
@@ -402,11 +402,11 @@ async def async_build_request(
         headers["x-amz-fwd-header-x-amz-missing-meta"] = str(input_["missing_meta"])
     if "object_lock_mode" in input_:
         headers["x-amz-fwd-header-x-amz-object-lock-mode"] = (
-            capo_s3.types.object_lock_mode.to_xml_text(input_["object_lock_mode"])
+            capo_s3.types.object_lock_mode._to_xml_text(input_["object_lock_mode"])
         )
     if "object_lock_legal_hold_status" in input_:
         headers["x-amz-fwd-header-x-amz-object-lock-legal-hold"] = (
-            capo_s3.types.object_lock_legal_hold_status.to_xml_text(
+            capo_s3.types.object_lock_legal_hold_status._to_xml_text(
                 input_["object_lock_legal_hold_status"]
             )
         )
@@ -420,17 +420,17 @@ async def async_build_request(
         headers["x-amz-fwd-header-x-amz-mp-parts-count"] = str(input_["parts_count"])
     if "replication_status" in input_:
         headers["x-amz-fwd-header-x-amz-replication-status"] = (
-            capo_s3.types.replication_status.to_xml_text(input_["replication_status"])
+            capo_s3.types.replication_status._to_xml_text(input_["replication_status"])
         )
     if "request_charged" in input_:
         headers["x-amz-fwd-header-x-amz-request-charged"] = (
-            capo_s3.types.request_charged.to_xml_text(input_["request_charged"])
+            capo_s3.types.request_charged._to_xml_text(input_["request_charged"])
         )
     if "restore" in input_:
         headers["x-amz-fwd-header-x-amz-restore"] = input_["restore"]
     if "server_side_encryption" in input_:
         headers["x-amz-fwd-header-x-amz-server-side-encryption"] = (
-            capo_s3.types.server_side_encryption.to_xml_text(
+            capo_s3.types.server_side_encryption._to_xml_text(
                 input_["server_side_encryption"]
             )
         )
@@ -448,7 +448,7 @@ async def async_build_request(
         )
     if "storage_class" in input_:
         headers["x-amz-fwd-header-x-amz-storage-class"] = (
-            capo_s3.types.storage_class.to_xml_text(input_["storage_class"])
+            capo_s3.types.storage_class._to_xml_text(input_["storage_class"])
         )
     if "tag_count" in input_:
         headers["x-amz-fwd-header-x-amz-tagging-count"] = str(input_["tag_count"])

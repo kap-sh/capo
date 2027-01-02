@@ -76,7 +76,7 @@ class UpdateReplicationConfigurationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateReplicationConfigurationTemplateRequest) -> dict:
+def _serialize_json(value: UpdateReplicationConfigurationTemplateRequest) -> dict:
     out: dict = {}
     out["replicationConfigurationTemplateID"] = value[
         "replication_configuration_template_id"
@@ -91,7 +91,7 @@ def serialize_json(value: UpdateReplicationConfigurationTemplateRequest) -> dict
         import capo_mgn.types.replication_servers_security_groups_i_ds
 
         out["replicationServersSecurityGroupsIDs"] = (
-            capo_mgn.types.replication_servers_security_groups_i_ds.serialize_json(
+            capo_mgn.types.replication_servers_security_groups_i_ds._serialize_json(
                 value["replication_servers_security_groups_i_ds"]
             )
         )
@@ -113,7 +113,7 @@ def serialize_json(value: UpdateReplicationConfigurationTemplateRequest) -> dict
     if "staging_area_tags" in value:
         import capo_mgn.types.tags_map
 
-        out["stagingAreaTags"] = capo_mgn.types.tags_map.serialize_json(
+        out["stagingAreaTags"] = capo_mgn.types.tags_map._serialize_json(
             value["staging_area_tags"]
         )
     if "use_fips_endpoint" in value:
@@ -128,14 +128,14 @@ def serialize_json(value: UpdateReplicationConfigurationTemplateRequest) -> dict
         import capo_mgn.types.storage_configuration
 
         out["storageConfiguration"] = (
-            capo_mgn.types.storage_configuration.serialize_json(
+            capo_mgn.types.storage_configuration._serialize_json(
                 value["storage_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateReplicationConfigurationTemplateRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

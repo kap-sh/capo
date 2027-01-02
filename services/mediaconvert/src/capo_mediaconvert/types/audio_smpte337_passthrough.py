@@ -10,9 +10,9 @@ AudioSmpte337Passthrough: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSmpte337Passthrough) -> str:
+def _serialize_json(value: AudioSmpte337Passthrough) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioSmpte337Passthrough:
+def _deserialize_json(data: str) -> AudioSmpte337Passthrough:
     return cast(AudioSmpte337Passthrough, data)

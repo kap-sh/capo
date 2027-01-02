@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "UninitializedAccountException":
-            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException.from_json(
+            raise capo_mgn.errors.uninitialized_account_exception.UninitializedAccountException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_mgn.errors.validation_exception.ValidationException.from_json(
+            raise capo_mgn.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -44,8 +44,8 @@ def handle_error(response: zapros.Response) -> Never:
 
 
 def handle_response(response: zapros.Response) -> capo_mgn.types.connector.Connector:
-    out: capo_mgn.types.connector.Connector = capo_mgn.types.connector.deserialize_json(
-        json.loads(response.read() or b"{}")
+    out: capo_mgn.types.connector.Connector = (
+        capo_mgn.types.connector._deserialize_json(json.loads(response.read() or b"{}"))
     )
     return out
 
@@ -53,8 +53,10 @@ def handle_response(response: zapros.Response) -> capo_mgn.types.connector.Conne
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mgn.types.connector.Connector:
-    out: capo_mgn.types.connector.Connector = capo_mgn.types.connector.deserialize_json(
-        json.loads(await response.aread() or b"{}")
+    out: capo_mgn.types.connector.Connector = (
+        capo_mgn.types.connector._deserialize_json(
+            json.loads(await response.aread() or b"{}")
+        )
     )
     return out
 
@@ -103,7 +105,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_mgn.types.create_connector_request.serialize_json(input_), allow_nan=False
+        capo_mgn.types.create_connector_request._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

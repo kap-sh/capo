@@ -18,31 +18,31 @@ class CookieSynchronizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CookieSynchronizationConfiguration) -> dict:
+def _serialize_json(value: CookieSynchronizationConfiguration) -> dict:
     out: dict = {}
     import capo_workspaces_web.types.cookie_specifications
 
-    out["allowlist"] = capo_workspaces_web.types.cookie_specifications.serialize_json(
+    out["allowlist"] = capo_workspaces_web.types.cookie_specifications._serialize_json(
         value["allowlist"]
     )
     if "blocklist" in value:
         import capo_workspaces_web.types.cookie_specifications
 
         out["blocklist"] = (
-            capo_workspaces_web.types.cookie_specifications.serialize_json(
+            capo_workspaces_web.types.cookie_specifications._serialize_json(
                 value["blocklist"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CookieSynchronizationConfiguration:
+def _deserialize_json(data: dict) -> CookieSynchronizationConfiguration:
     out: CookieSynchronizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("allowlist") is not None:
         import capo_workspaces_web.types.cookie_specifications
 
         out["allowlist"] = (
-            capo_workspaces_web.types.cookie_specifications.deserialize_json(
+            capo_workspaces_web.types.cookie_specifications._deserialize_json(
                 data["allowlist"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> CookieSynchronizationConfiguration:
         import capo_workspaces_web.types.cookie_specifications
 
         out["blocklist"] = (
-            capo_workspaces_web.types.cookie_specifications.deserialize_json(
+            capo_workspaces_web.types.cookie_specifications._deserialize_json(
                 data["blocklist"]
             )
         )

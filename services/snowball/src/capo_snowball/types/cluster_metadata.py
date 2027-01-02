@@ -56,7 +56,7 @@ class ClusterMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
     out: ClusterMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]
@@ -70,34 +70,34 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
         import capo_snowball.types.cluster_state
 
         out["cluster_state"] = (
-            capo_snowball.types.cluster_state.deserialize_aws_json_1_1(
+            capo_snowball.types.cluster_state._deserialize_aws_json_1_1(
                 data["ClusterState"]
             )
         )
     if data.get("JobType") is not None:
         import capo_snowball.types.job_type
 
-        out["job_type"] = capo_snowball.types.job_type.deserialize_aws_json_1_1(
+        out["job_type"] = capo_snowball.types.job_type._deserialize_aws_json_1_1(
             data["JobType"]
         )
     if data.get("SnowballType") is not None:
         import capo_snowball.types.snowball_type
 
         out["snowball_type"] = (
-            capo_snowball.types.snowball_type.deserialize_aws_json_1_1(
+            capo_snowball.types.snowball_type._deserialize_aws_json_1_1(
                 data["SnowballType"]
             )
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("Resources") is not None:
         import capo_snowball.types.job_resource
 
-        out["resources"] = capo_snowball.types.job_resource.deserialize_aws_json_1_1(
+        out["resources"] = capo_snowball.types.job_resource._deserialize_aws_json_1_1(
             data["Resources"]
         )
     if data.get("AddressId") is not None:
@@ -106,15 +106,17 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
         import capo_snowball.types.shipping_option
 
         out["shipping_option"] = (
-            capo_snowball.types.shipping_option.deserialize_aws_json_1_1(
+            capo_snowball.types.shipping_option._deserialize_aws_json_1_1(
                 data["ShippingOption"]
             )
         )
     if data.get("Notification") is not None:
         import capo_snowball.types.notification
 
-        out["notification"] = capo_snowball.types.notification.deserialize_aws_json_1_1(
-            data["Notification"]
+        out["notification"] = (
+            capo_snowball.types.notification._deserialize_aws_json_1_1(
+                data["Notification"]
+            )
         )
     if data.get("ForwardingAddressId") is not None:
         out["forwarding_address_id"] = data["ForwardingAddressId"]
@@ -122,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
         import capo_snowball.types.tax_documents
 
         out["tax_documents"] = (
-            capo_snowball.types.tax_documents.deserialize_aws_json_1_1(
+            capo_snowball.types.tax_documents._deserialize_aws_json_1_1(
                 data["TaxDocuments"]
             )
         )
@@ -130,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
         import capo_snowball.types.on_device_service_configuration
 
         out["on_device_service_configuration"] = (
-            capo_snowball.types.on_device_service_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.on_device_service_configuration._deserialize_aws_json_1_1(
                 data["OnDeviceServiceConfiguration"]
             )
         )
@@ -138,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterMetadata:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ClusterMetadata:
+def _deserialize_cbor(data: dict) -> ClusterMetadata:
     out: ClusterMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]
@@ -151,29 +153,31 @@ def deserialize_cbor(data: dict) -> ClusterMetadata:
     if data.get("ClusterState") is not None:
         import capo_snowball.types.cluster_state
 
-        out["cluster_state"] = capo_snowball.types.cluster_state.deserialize_cbor(
+        out["cluster_state"] = capo_snowball.types.cluster_state._deserialize_cbor(
             data["ClusterState"]
         )
     if data.get("JobType") is not None:
         import capo_snowball.types.job_type
 
-        out["job_type"] = capo_snowball.types.job_type.deserialize_cbor(data["JobType"])
+        out["job_type"] = capo_snowball.types.job_type._deserialize_cbor(
+            data["JobType"]
+        )
     if data.get("SnowballType") is not None:
         import capo_snowball.types.snowball_type
 
-        out["snowball_type"] = capo_snowball.types.snowball_type.deserialize_cbor(
+        out["snowball_type"] = capo_snowball.types.snowball_type._deserialize_cbor(
             data["SnowballType"]
         )
     if data.get("CreationDate") is not None:
         import capo_snowball.types.timestamp
 
-        out["creation_date"] = capo_snowball.types.timestamp.deserialize_cbor(
+        out["creation_date"] = capo_snowball.types.timestamp._deserialize_cbor(
             data["CreationDate"]
         )
     if data.get("Resources") is not None:
         import capo_snowball.types.job_resource
 
-        out["resources"] = capo_snowball.types.job_resource.deserialize_cbor(
+        out["resources"] = capo_snowball.types.job_resource._deserialize_cbor(
             data["Resources"]
         )
     if data.get("AddressId") is not None:
@@ -181,13 +185,13 @@ def deserialize_cbor(data: dict) -> ClusterMetadata:
     if data.get("ShippingOption") is not None:
         import capo_snowball.types.shipping_option
 
-        out["shipping_option"] = capo_snowball.types.shipping_option.deserialize_cbor(
+        out["shipping_option"] = capo_snowball.types.shipping_option._deserialize_cbor(
             data["ShippingOption"]
         )
     if data.get("Notification") is not None:
         import capo_snowball.types.notification
 
-        out["notification"] = capo_snowball.types.notification.deserialize_cbor(
+        out["notification"] = capo_snowball.types.notification._deserialize_cbor(
             data["Notification"]
         )
     if data.get("ForwardingAddressId") is not None:
@@ -195,14 +199,14 @@ def deserialize_cbor(data: dict) -> ClusterMetadata:
     if data.get("TaxDocuments") is not None:
         import capo_snowball.types.tax_documents
 
-        out["tax_documents"] = capo_snowball.types.tax_documents.deserialize_cbor(
+        out["tax_documents"] = capo_snowball.types.tax_documents._deserialize_cbor(
             data["TaxDocuments"]
         )
     if data.get("OnDeviceServiceConfiguration") is not None:
         import capo_snowball.types.on_device_service_configuration
 
         out["on_device_service_configuration"] = (
-            capo_snowball.types.on_device_service_configuration.deserialize_cbor(
+            capo_snowball.types.on_device_service_configuration._deserialize_cbor(
                 data["OnDeviceServiceConfiguration"]
             )
         )

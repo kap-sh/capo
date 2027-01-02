@@ -14,7 +14,7 @@ class GetDataQualityRulesetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDataQualityRulesetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDataQualityRulesetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

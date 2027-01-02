@@ -24,32 +24,32 @@ class BatchDeleteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteRequest) -> dict:
+def _serialize_json(value: BatchDeleteRequest) -> dict:
     out: dict = {}
     if "channel_ids" in value:
         import capo_medialive.types.__list_of__string
 
-        out["channelIds"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["channelIds"] = capo_medialive.types.__list_of__string._serialize_json(
             value["channel_ids"]
         )
     if "input_ids" in value:
         import capo_medialive.types.__list_of__string
 
-        out["inputIds"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["inputIds"] = capo_medialive.types.__list_of__string._serialize_json(
             value["input_ids"]
         )
     if "input_security_group_ids" in value:
         import capo_medialive.types.__list_of__string
 
         out["inputSecurityGroupIds"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["input_security_group_ids"]
             )
         )
     if "multiplex_ids" in value:
         import capo_medialive.types.__list_of__string
 
-        out["multiplexIds"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["multiplexIds"] = capo_medialive.types.__list_of__string._serialize_json(
             value["multiplex_ids"]
         )
     return out

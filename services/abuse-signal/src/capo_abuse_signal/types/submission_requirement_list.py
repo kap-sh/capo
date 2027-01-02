@@ -11,7 +11,7 @@ SubmissionRequirementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SubmissionRequirementList:
+def _deserialize_json(data: list) -> SubmissionRequirementList:
     import capo_abuse_signal.types.submission_requirement
 
     out: SubmissionRequirementList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SubmissionRequirementList:
         if item is None:
             continue
         out.append(
-            capo_abuse_signal.types.submission_requirement.deserialize_json(item)
+            capo_abuse_signal.types.submission_requirement._deserialize_json(item)
         )
     return out

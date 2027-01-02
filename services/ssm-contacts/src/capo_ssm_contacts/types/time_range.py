@@ -16,18 +16,18 @@ class TimeRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimeRange) -> dict:
+def _serialize_aws_json_1_1(value: TimeRange) -> dict:
     out: dict = {}
     if "start_time" in value:
         import capo_ssm_contacts.types.date_time
 
-        out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+        out["StartTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_ssm_contacts.types.date_time
 
-        out["EndTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+        out["EndTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
             value["end_time"]
         )
     return out

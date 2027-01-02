@@ -88,14 +88,14 @@ class FleetData(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> FleetData:
+def _deserialize_ec2_query(el: Element) -> FleetData:
     out: FleetData = {}  # type: ignore[typeddict-item]
     child_activity_status = el.find("activityStatus")
     if child_activity_status is not None:
         import capo_ec2.types.fleet_activity_status
 
         out["activity_status"] = (
-            capo_ec2.types.fleet_activity_status.deserialize_ec2_query(
+            capo_ec2.types.fleet_activity_status._deserialize_ec2_query(
                 child_activity_status
             )
         )
@@ -103,7 +103,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
     if child_create_time is not None:
         import capo_ec2.types.date_time
 
-        out["create_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_time
         )
     child_fleet_id = el.find("fleetId")
@@ -113,7 +113,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
     if child_fleet_state is not None:
         import capo_ec2.types.fleet_state_code
 
-        out["fleet_state"] = capo_ec2.types.fleet_state_code.deserialize_ec2_query(
+        out["fleet_state"] = capo_ec2.types.fleet_state_code._deserialize_ec2_query(
             child_fleet_state
         )
     child_client_token = el.find("clientToken")
@@ -126,7 +126,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
         import capo_ec2.types.fleet_excess_capacity_termination_policy
 
         out["excess_capacity_termination_policy"] = (
-            capo_ec2.types.fleet_excess_capacity_termination_policy.deserialize_ec2_query(
+            capo_ec2.types.fleet_excess_capacity_termination_policy._deserialize_ec2_query(
                 child_excess_capacity_termination_policy
             )
         )
@@ -143,7 +143,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
         import capo_ec2.types.fleet_launch_template_config_list
 
         out["launch_template_configs"] = (
-            capo_ec2.types.fleet_launch_template_config_list.deserialize_ec2_query(
+            capo_ec2.types.fleet_launch_template_config_list._deserialize_ec2_query(
                 child_launch_template_configs
             )
         )
@@ -152,7 +152,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
         import capo_ec2.types.target_capacity_specification
 
         out["target_capacity_specification"] = (
-            capo_ec2.types.target_capacity_specification.deserialize_ec2_query(
+            capo_ec2.types.target_capacity_specification._deserialize_ec2_query(
                 child_target_capacity_specification
             )
         )
@@ -167,19 +167,19 @@ def deserialize_ec2_query(el: Element) -> FleetData:
     if child_type is not None:
         import capo_ec2.types.fleet_type
 
-        out["type"] = capo_ec2.types.fleet_type.deserialize_ec2_query(child_type)
+        out["type"] = capo_ec2.types.fleet_type._deserialize_ec2_query(child_type)
     child_valid_from = el.find("validFrom")
     if child_valid_from is not None:
         import capo_ec2.types.date_time
 
-        out["valid_from"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["valid_from"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_valid_from
         )
     child_valid_until = el.find("validUntil")
     if child_valid_until is not None:
         import capo_ec2.types.date_time
 
-        out["valid_until"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["valid_until"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_valid_until
         )
     child_replace_unhealthy_instances = el.find("replaceUnhealthyInstances")
@@ -191,7 +191,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
     if child_spot_options is not None:
         import capo_ec2.types.spot_options
 
-        out["spot_options"] = capo_ec2.types.spot_options.deserialize_ec2_query(
+        out["spot_options"] = capo_ec2.types.spot_options._deserialize_ec2_query(
             child_spot_options
         )
     child_on_demand_options = el.find("onDemandOptions")
@@ -199,7 +199,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
         import capo_ec2.types.on_demand_options
 
         out["on_demand_options"] = (
-            capo_ec2.types.on_demand_options.deserialize_ec2_query(
+            capo_ec2.types.on_demand_options._deserialize_ec2_query(
                 child_on_demand_options
             )
         )
@@ -208,7 +208,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
         import capo_ec2.types.reserved_capacity_options
 
         out["reserved_capacity_options"] = (
-            capo_ec2.types.reserved_capacity_options.deserialize_ec2_query(
+            capo_ec2.types.reserved_capacity_options._deserialize_ec2_query(
                 child_reserved_capacity_options
             )
         )
@@ -216,12 +216,12 @@ def deserialize_ec2_query(el: Element) -> FleetData:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_errors = el.find("errorSet")
     if child_errors is not None:
         import capo_ec2.types.describe_fleets_error_set
 
-        out["errors"] = capo_ec2.types.describe_fleets_error_set.deserialize_ec2_query(
+        out["errors"] = capo_ec2.types.describe_fleets_error_set._deserialize_ec2_query(
             child_errors
         )
     child_instances = el.find("fleetInstanceSet")
@@ -229,7 +229,7 @@ def deserialize_ec2_query(el: Element) -> FleetData:
         import capo_ec2.types.describe_fleets_instances_set
 
         out["instances"] = (
-            capo_ec2.types.describe_fleets_instances_set.deserialize_ec2_query(
+            capo_ec2.types.describe_fleets_instances_set._deserialize_ec2_query(
                 child_instances
             )
         )

@@ -17,7 +17,7 @@ class DeleteBranchInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteBranchInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteBranchInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["branchName"] = value["branch_name"]

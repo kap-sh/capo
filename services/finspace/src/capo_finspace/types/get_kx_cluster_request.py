@@ -17,6 +17,6 @@ class GetKxClusterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKxClusterRequest) -> dict:
+def _serialize_json(value: GetKxClusterRequest) -> dict:
     out: dict = {}
     return out

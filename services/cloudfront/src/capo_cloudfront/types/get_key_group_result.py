@@ -19,13 +19,13 @@ class GetKeyGroupResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetKeyGroupResult:
+def _deserialize_xml(el: Element) -> GetKeyGroupResult:
     out: GetKeyGroupResult = {}  # type: ignore[typeddict-item]
     child_key_group = el.find("KeyGroup")
     if child_key_group is not None:
         import capo_cloudfront.types.key_group
 
-        out["key_group"] = capo_cloudfront.types.key_group.deserialize_xml(
+        out["key_group"] = capo_cloudfront.types.key_group._deserialize_xml(
             child_key_group
         )
     return out

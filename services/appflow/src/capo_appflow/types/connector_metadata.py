@@ -86,136 +86,142 @@ class ConnectorMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorMetadata:
+def _deserialize_json(data: dict) -> ConnectorMetadata:
     out: ConnectorMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Amplitude") is not None:
         import capo_appflow.types.amplitude_metadata
 
-        out["amplitude"] = capo_appflow.types.amplitude_metadata.deserialize_json(
+        out["amplitude"] = capo_appflow.types.amplitude_metadata._deserialize_json(
             data["Amplitude"]
         )
     if data.get("Datadog") is not None:
         import capo_appflow.types.datadog_metadata
 
-        out["datadog"] = capo_appflow.types.datadog_metadata.deserialize_json(
+        out["datadog"] = capo_appflow.types.datadog_metadata._deserialize_json(
             data["Datadog"]
         )
     if data.get("Dynatrace") is not None:
         import capo_appflow.types.dynatrace_metadata
 
-        out["dynatrace"] = capo_appflow.types.dynatrace_metadata.deserialize_json(
+        out["dynatrace"] = capo_appflow.types.dynatrace_metadata._deserialize_json(
             data["Dynatrace"]
         )
     if data.get("GoogleAnalytics") is not None:
         import capo_appflow.types.google_analytics_metadata
 
         out["google_analytics"] = (
-            capo_appflow.types.google_analytics_metadata.deserialize_json(
+            capo_appflow.types.google_analytics_metadata._deserialize_json(
                 data["GoogleAnalytics"]
             )
         )
     if data.get("InforNexus") is not None:
         import capo_appflow.types.infor_nexus_metadata
 
-        out["infor_nexus"] = capo_appflow.types.infor_nexus_metadata.deserialize_json(
+        out["infor_nexus"] = capo_appflow.types.infor_nexus_metadata._deserialize_json(
             data["InforNexus"]
         )
     if data.get("Marketo") is not None:
         import capo_appflow.types.marketo_metadata
 
-        out["marketo"] = capo_appflow.types.marketo_metadata.deserialize_json(
+        out["marketo"] = capo_appflow.types.marketo_metadata._deserialize_json(
             data["Marketo"]
         )
     if data.get("Redshift") is not None:
         import capo_appflow.types.redshift_metadata
 
-        out["redshift"] = capo_appflow.types.redshift_metadata.deserialize_json(
+        out["redshift"] = capo_appflow.types.redshift_metadata._deserialize_json(
             data["Redshift"]
         )
     if data.get("S3") is not None:
         import capo_appflow.types.s3_metadata
 
-        out["s3"] = capo_appflow.types.s3_metadata.deserialize_json(data["S3"])
+        out["s3"] = capo_appflow.types.s3_metadata._deserialize_json(data["S3"])
     if data.get("Salesforce") is not None:
         import capo_appflow.types.salesforce_metadata
 
-        out["salesforce"] = capo_appflow.types.salesforce_metadata.deserialize_json(
+        out["salesforce"] = capo_appflow.types.salesforce_metadata._deserialize_json(
             data["Salesforce"]
         )
     if data.get("ServiceNow") is not None:
         import capo_appflow.types.service_now_metadata
 
-        out["service_now"] = capo_appflow.types.service_now_metadata.deserialize_json(
+        out["service_now"] = capo_appflow.types.service_now_metadata._deserialize_json(
             data["ServiceNow"]
         )
     if data.get("Singular") is not None:
         import capo_appflow.types.singular_metadata
 
-        out["singular"] = capo_appflow.types.singular_metadata.deserialize_json(
+        out["singular"] = capo_appflow.types.singular_metadata._deserialize_json(
             data["Singular"]
         )
     if data.get("Slack") is not None:
         import capo_appflow.types.slack_metadata
 
-        out["slack"] = capo_appflow.types.slack_metadata.deserialize_json(data["Slack"])
+        out["slack"] = capo_appflow.types.slack_metadata._deserialize_json(
+            data["Slack"]
+        )
     if data.get("Snowflake") is not None:
         import capo_appflow.types.snowflake_metadata
 
-        out["snowflake"] = capo_appflow.types.snowflake_metadata.deserialize_json(
+        out["snowflake"] = capo_appflow.types.snowflake_metadata._deserialize_json(
             data["Snowflake"]
         )
     if data.get("Trendmicro") is not None:
         import capo_appflow.types.trendmicro_metadata
 
-        out["trendmicro"] = capo_appflow.types.trendmicro_metadata.deserialize_json(
+        out["trendmicro"] = capo_appflow.types.trendmicro_metadata._deserialize_json(
             data["Trendmicro"]
         )
     if data.get("Veeva") is not None:
         import capo_appflow.types.veeva_metadata
 
-        out["veeva"] = capo_appflow.types.veeva_metadata.deserialize_json(data["Veeva"])
+        out["veeva"] = capo_appflow.types.veeva_metadata._deserialize_json(
+            data["Veeva"]
+        )
     if data.get("Zendesk") is not None:
         import capo_appflow.types.zendesk_metadata
 
-        out["zendesk"] = capo_appflow.types.zendesk_metadata.deserialize_json(
+        out["zendesk"] = capo_appflow.types.zendesk_metadata._deserialize_json(
             data["Zendesk"]
         )
     if data.get("EventBridge") is not None:
         import capo_appflow.types.event_bridge_metadata
 
-        out["event_bridge"] = capo_appflow.types.event_bridge_metadata.deserialize_json(
-            data["EventBridge"]
+        out["event_bridge"] = (
+            capo_appflow.types.event_bridge_metadata._deserialize_json(
+                data["EventBridge"]
+            )
         )
     if data.get("Upsolver") is not None:
         import capo_appflow.types.upsolver_metadata
 
-        out["upsolver"] = capo_appflow.types.upsolver_metadata.deserialize_json(
+        out["upsolver"] = capo_appflow.types.upsolver_metadata._deserialize_json(
             data["Upsolver"]
         )
     if data.get("CustomerProfiles") is not None:
         import capo_appflow.types.customer_profiles_metadata
 
         out["customer_profiles"] = (
-            capo_appflow.types.customer_profiles_metadata.deserialize_json(
+            capo_appflow.types.customer_profiles_metadata._deserialize_json(
                 data["CustomerProfiles"]
             )
         )
     if data.get("Honeycode") is not None:
         import capo_appflow.types.honeycode_metadata
 
-        out["honeycode"] = capo_appflow.types.honeycode_metadata.deserialize_json(
+        out["honeycode"] = capo_appflow.types.honeycode_metadata._deserialize_json(
             data["Honeycode"]
         )
     if data.get("SAPOData") is not None:
         import capo_appflow.types.sapo_data_metadata
 
-        out["sapo_data"] = capo_appflow.types.sapo_data_metadata.deserialize_json(
+        out["sapo_data"] = capo_appflow.types.sapo_data_metadata._deserialize_json(
             data["SAPOData"]
         )
     if data.get("Pardot") is not None:
         import capo_appflow.types.pardot_metadata
 
-        out["pardot"] = capo_appflow.types.pardot_metadata.deserialize_json(
+        out["pardot"] = capo_appflow.types.pardot_metadata._deserialize_json(
             data["Pardot"]
         )
     return out

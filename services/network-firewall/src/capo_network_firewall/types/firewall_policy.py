@@ -65,27 +65,27 @@ class FirewallPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
+def _serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
     out: dict = {}
     if "stateless_rule_group_references" in value:
         import capo_network_firewall.types.stateless_rule_group_references
 
         out["StatelessRuleGroupReferences"] = (
-            capo_network_firewall.types.stateless_rule_group_references.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_rule_group_references._serialize_aws_json_1_0(
                 value["stateless_rule_group_references"]
             )
         )
     import capo_network_firewall.types.stateless_actions
 
     out["StatelessDefaultActions"] = (
-        capo_network_firewall.types.stateless_actions.serialize_aws_json_1_0(
+        capo_network_firewall.types.stateless_actions._serialize_aws_json_1_0(
             value["stateless_default_actions"]
         )
     )
     import capo_network_firewall.types.stateless_actions
 
     out["StatelessFragmentDefaultActions"] = (
-        capo_network_firewall.types.stateless_actions.serialize_aws_json_1_0(
+        capo_network_firewall.types.stateless_actions._serialize_aws_json_1_0(
             value["stateless_fragment_default_actions"]
         )
     )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.custom_actions
 
         out["StatelessCustomActions"] = (
-            capo_network_firewall.types.custom_actions.serialize_aws_json_1_0(
+            capo_network_firewall.types.custom_actions._serialize_aws_json_1_0(
                 value["stateless_custom_actions"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.stateful_rule_group_references
 
         out["StatefulRuleGroupReferences"] = (
-            capo_network_firewall.types.stateful_rule_group_references.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_group_references._serialize_aws_json_1_0(
                 value["stateful_rule_group_references"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.stateful_actions
 
         out["StatefulDefaultActions"] = (
-            capo_network_firewall.types.stateful_actions.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_actions._serialize_aws_json_1_0(
                 value["stateful_default_actions"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.stateful_engine_options
 
         out["StatefulEngineOptions"] = (
-            capo_network_firewall.types.stateful_engine_options.serialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_engine_options._serialize_aws_json_1_0(
                 value["stateful_engine_options"]
             )
         )
@@ -127,7 +127,7 @@ def serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.policy_variables
 
         out["PolicyVariables"] = (
-            capo_network_firewall.types.policy_variables.serialize_aws_json_1_0(
+            capo_network_firewall.types.policy_variables._serialize_aws_json_1_0(
                 value["policy_variables"]
             )
         )
@@ -137,20 +137,20 @@ def serialize_aws_json_1_0(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["Route53ResolvedIPValidation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.serialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation._serialize_aws_json_1_0(
                 value["route53_resolved_ip_validation"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
+def _deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
     out: FirewallPolicy = {}  # type: ignore[typeddict-item]
     if data.get("StatelessRuleGroupReferences") is not None:
         import capo_network_firewall.types.stateless_rule_group_references
 
         out["stateless_rule_group_references"] = (
-            capo_network_firewall.types.stateless_rule_group_references.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_rule_group_references._deserialize_aws_json_1_0(
                 data["StatelessRuleGroupReferences"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateless_actions
 
         out["stateless_default_actions"] = (
-            capo_network_firewall.types.stateless_actions.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_actions._deserialize_aws_json_1_0(
                 data["StatelessDefaultActions"]
             )
         )
@@ -168,7 +168,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateless_actions
 
         out["stateless_fragment_default_actions"] = (
-            capo_network_firewall.types.stateless_actions.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateless_actions._deserialize_aws_json_1_0(
                 data["StatelessFragmentDefaultActions"]
             )
         )
@@ -178,7 +178,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.custom_actions
 
         out["stateless_custom_actions"] = (
-            capo_network_firewall.types.custom_actions.deserialize_aws_json_1_0(
+            capo_network_firewall.types.custom_actions._deserialize_aws_json_1_0(
                 data["StatelessCustomActions"]
             )
         )
@@ -186,7 +186,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateful_rule_group_references
 
         out["stateful_rule_group_references"] = (
-            capo_network_firewall.types.stateful_rule_group_references.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_rule_group_references._deserialize_aws_json_1_0(
                 data["StatefulRuleGroupReferences"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateful_actions
 
         out["stateful_default_actions"] = (
-            capo_network_firewall.types.stateful_actions.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_actions._deserialize_aws_json_1_0(
                 data["StatefulDefaultActions"]
             )
         )
@@ -202,7 +202,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateful_engine_options
 
         out["stateful_engine_options"] = (
-            capo_network_firewall.types.stateful_engine_options.deserialize_aws_json_1_0(
+            capo_network_firewall.types.stateful_engine_options._deserialize_aws_json_1_0(
                 data["StatefulEngineOptions"]
             )
         )
@@ -212,7 +212,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.policy_variables
 
         out["policy_variables"] = (
-            capo_network_firewall.types.policy_variables.deserialize_aws_json_1_0(
+            capo_network_firewall.types.policy_variables._deserialize_aws_json_1_0(
                 data["PolicyVariables"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["route53_resolved_ip_validation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.deserialize_aws_json_1_0(
+            capo_network_firewall.types.route53_resolved_ip_validation._deserialize_aws_json_1_0(
                 data["Route53ResolvedIPValidation"]
             )
         )
@@ -230,27 +230,27 @@ def deserialize_aws_json_1_0(data: dict) -> FirewallPolicy:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallPolicy) -> dict:
+def _serialize_cbor(value: FirewallPolicy) -> dict:
     out: dict = {}
     if "stateless_rule_group_references" in value:
         import capo_network_firewall.types.stateless_rule_group_references
 
         out["StatelessRuleGroupReferences"] = (
-            capo_network_firewall.types.stateless_rule_group_references.serialize_cbor(
+            capo_network_firewall.types.stateless_rule_group_references._serialize_cbor(
                 value["stateless_rule_group_references"]
             )
         )
     import capo_network_firewall.types.stateless_actions
 
     out["StatelessDefaultActions"] = (
-        capo_network_firewall.types.stateless_actions.serialize_cbor(
+        capo_network_firewall.types.stateless_actions._serialize_cbor(
             value["stateless_default_actions"]
         )
     )
     import capo_network_firewall.types.stateless_actions
 
     out["StatelessFragmentDefaultActions"] = (
-        capo_network_firewall.types.stateless_actions.serialize_cbor(
+        capo_network_firewall.types.stateless_actions._serialize_cbor(
             value["stateless_fragment_default_actions"]
         )
     )
@@ -258,7 +258,7 @@ def serialize_cbor(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.custom_actions
 
         out["StatelessCustomActions"] = (
-            capo_network_firewall.types.custom_actions.serialize_cbor(
+            capo_network_firewall.types.custom_actions._serialize_cbor(
                 value["stateless_custom_actions"]
             )
         )
@@ -266,7 +266,7 @@ def serialize_cbor(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.stateful_rule_group_references
 
         out["StatefulRuleGroupReferences"] = (
-            capo_network_firewall.types.stateful_rule_group_references.serialize_cbor(
+            capo_network_firewall.types.stateful_rule_group_references._serialize_cbor(
                 value["stateful_rule_group_references"]
             )
         )
@@ -274,7 +274,7 @@ def serialize_cbor(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.stateful_actions
 
         out["StatefulDefaultActions"] = (
-            capo_network_firewall.types.stateful_actions.serialize_cbor(
+            capo_network_firewall.types.stateful_actions._serialize_cbor(
                 value["stateful_default_actions"]
             )
         )
@@ -282,7 +282,7 @@ def serialize_cbor(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.stateful_engine_options
 
         out["StatefulEngineOptions"] = (
-            capo_network_firewall.types.stateful_engine_options.serialize_cbor(
+            capo_network_firewall.types.stateful_engine_options._serialize_cbor(
                 value["stateful_engine_options"]
             )
         )
@@ -292,7 +292,7 @@ def serialize_cbor(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.policy_variables
 
         out["PolicyVariables"] = (
-            capo_network_firewall.types.policy_variables.serialize_cbor(
+            capo_network_firewall.types.policy_variables._serialize_cbor(
                 value["policy_variables"]
             )
         )
@@ -302,20 +302,20 @@ def serialize_cbor(value: FirewallPolicy) -> dict:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["Route53ResolvedIPValidation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.serialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation._serialize_cbor(
                 value["route53_resolved_ip_validation"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> FirewallPolicy:
+def _deserialize_cbor(data: dict) -> FirewallPolicy:
     out: FirewallPolicy = {}  # type: ignore[typeddict-item]
     if data.get("StatelessRuleGroupReferences") is not None:
         import capo_network_firewall.types.stateless_rule_group_references
 
         out["stateless_rule_group_references"] = (
-            capo_network_firewall.types.stateless_rule_group_references.deserialize_cbor(
+            capo_network_firewall.types.stateless_rule_group_references._deserialize_cbor(
                 data["StatelessRuleGroupReferences"]
             )
         )
@@ -323,7 +323,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateless_actions
 
         out["stateless_default_actions"] = (
-            capo_network_firewall.types.stateless_actions.deserialize_cbor(
+            capo_network_firewall.types.stateless_actions._deserialize_cbor(
                 data["StatelessDefaultActions"]
             )
         )
@@ -333,7 +333,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateless_actions
 
         out["stateless_fragment_default_actions"] = (
-            capo_network_firewall.types.stateless_actions.deserialize_cbor(
+            capo_network_firewall.types.stateless_actions._deserialize_cbor(
                 data["StatelessFragmentDefaultActions"]
             )
         )
@@ -343,7 +343,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.custom_actions
 
         out["stateless_custom_actions"] = (
-            capo_network_firewall.types.custom_actions.deserialize_cbor(
+            capo_network_firewall.types.custom_actions._deserialize_cbor(
                 data["StatelessCustomActions"]
             )
         )
@@ -351,7 +351,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateful_rule_group_references
 
         out["stateful_rule_group_references"] = (
-            capo_network_firewall.types.stateful_rule_group_references.deserialize_cbor(
+            capo_network_firewall.types.stateful_rule_group_references._deserialize_cbor(
                 data["StatefulRuleGroupReferences"]
             )
         )
@@ -359,7 +359,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateful_actions
 
         out["stateful_default_actions"] = (
-            capo_network_firewall.types.stateful_actions.deserialize_cbor(
+            capo_network_firewall.types.stateful_actions._deserialize_cbor(
                 data["StatefulDefaultActions"]
             )
         )
@@ -367,7 +367,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.stateful_engine_options
 
         out["stateful_engine_options"] = (
-            capo_network_firewall.types.stateful_engine_options.deserialize_cbor(
+            capo_network_firewall.types.stateful_engine_options._deserialize_cbor(
                 data["StatefulEngineOptions"]
             )
         )
@@ -377,7 +377,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.policy_variables
 
         out["policy_variables"] = (
-            capo_network_firewall.types.policy_variables.deserialize_cbor(
+            capo_network_firewall.types.policy_variables._deserialize_cbor(
                 data["PolicyVariables"]
             )
         )
@@ -387,7 +387,7 @@ def deserialize_cbor(data: dict) -> FirewallPolicy:
         import capo_network_firewall.types.route53_resolved_ip_validation
 
         out["route53_resolved_ip_validation"] = (
-            capo_network_firewall.types.route53_resolved_ip_validation.deserialize_cbor(
+            capo_network_firewall.types.route53_resolved_ip_validation._deserialize_cbor(
                 data["Route53ResolvedIPValidation"]
             )
         )

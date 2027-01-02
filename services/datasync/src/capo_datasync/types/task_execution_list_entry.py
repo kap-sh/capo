@@ -22,7 +22,7 @@ class TaskExecutionListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TaskExecutionListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> TaskExecutionListEntry:
     out: TaskExecutionListEntry = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:
         out["task_execution_arn"] = data["TaskExecutionArn"]
@@ -30,34 +30,34 @@ def deserialize_aws_json_1_1(data: dict) -> TaskExecutionListEntry:
         import capo_datasync.types.task_execution_status
 
         out["status"] = (
-            capo_datasync.types.task_execution_status.deserialize_aws_json_1_1(
+            capo_datasync.types.task_execution_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("TaskMode") is not None:
         import capo_datasync.types.task_mode
 
-        out["task_mode"] = capo_datasync.types.task_mode.deserialize_aws_json_1_1(
+        out["task_mode"] = capo_datasync.types.task_mode._deserialize_aws_json_1_1(
             data["TaskMode"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskExecutionListEntry:
+def _deserialize_cbor(data: dict) -> TaskExecutionListEntry:
     out: TaskExecutionListEntry = {}  # type: ignore[typeddict-item]
     if data.get("TaskExecutionArn") is not None:
         out["task_execution_arn"] = data["TaskExecutionArn"]
     if data.get("Status") is not None:
         import capo_datasync.types.task_execution_status
 
-        out["status"] = capo_datasync.types.task_execution_status.deserialize_cbor(
+        out["status"] = capo_datasync.types.task_execution_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("TaskMode") is not None:
         import capo_datasync.types.task_mode
 
-        out["task_mode"] = capo_datasync.types.task_mode.deserialize_cbor(
+        out["task_mode"] = capo_datasync.types.task_mode._deserialize_cbor(
             data["TaskMode"]
         )
     return out

@@ -21,7 +21,7 @@ class RouteVehicleOverviewSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteVehicleOverviewSummary:
+def _deserialize_json(data: dict) -> RouteVehicleOverviewSummary:
     out: RouteVehicleOverviewSummary = {}  # type: ignore[typeddict-item]
     if data.get("BestCaseDuration") is not None:
         out["best_case_duration"] = data["BestCaseDuration"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RouteVehicleOverviewSummary:
     return out
 
 
-def redact_sensitive(value: RouteVehicleOverviewSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RouteVehicleOverviewSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "best_case_duration" in value:
         out["best_case_duration"] = "*** Sensitive Data Redacted ***"

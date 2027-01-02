@@ -20,7 +20,7 @@ class ReservationValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservationValue:
+def _deserialize_ec2_query(el: Element) -> ReservationValue:
     out: ReservationValue = {}  # type: ignore[typeddict-item]
     child_hourly_price = el.find("hourlyPrice")
     if child_hourly_price is not None:

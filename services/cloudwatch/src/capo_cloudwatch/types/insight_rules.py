@@ -11,43 +11,43 @@ InsightRules: TypeAlias = list["capo_cloudwatch.types.insight_rule.InsightRule"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> InsightRules:
+def _deserialize_aws_json_1_0(data: list) -> InsightRules:
     import capo_cloudwatch.types.insight_rule
 
     out: InsightRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.insight_rule.deserialize_aws_json_1_0(item))
+        out.append(capo_cloudwatch.types.insight_rule._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InsightRules:
+def _deserialize_query(el: Element) -> InsightRules:
     import capo_cloudwatch.types.insight_rule
 
     out: InsightRules = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.insight_rule.deserialize_query(child))
+        out.append(capo_cloudwatch.types.insight_rule._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> InsightRules:
+def _deserialize_query_flat(parent: Element, tag: str) -> InsightRules:
     import capo_cloudwatch.types.insight_rule
 
     out: InsightRules = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.insight_rule.deserialize_query(child))
+        out.append(capo_cloudwatch.types.insight_rule._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InsightRules:
+def _deserialize_cbor(data: list) -> InsightRules:
     import capo_cloudwatch.types.insight_rule
 
     out: InsightRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.insight_rule.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.insight_rule._deserialize_cbor(item))
     return out

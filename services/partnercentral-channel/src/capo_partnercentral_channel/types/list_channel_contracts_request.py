@@ -39,13 +39,13 @@ class ListChannelContractsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListChannelContractsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListChannelContractsRequest) -> dict:
     out: dict = {}
     out["catalog"] = value["catalog"]
     import capo_partnercentral_channel.types.channel_contract_type
 
     out["contractType"] = (
-        capo_partnercentral_channel.types.channel_contract_type.serialize_aws_json_1_0(
+        capo_partnercentral_channel.types.channel_contract_type._serialize_aws_json_1_0(
             value["contract_type"]
         )
     )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: ListChannelContractsRequest) -> dict:
         import capo_partnercentral_channel.types.channel_contract_status_filter_list
 
         out["statuses"] = (
-            capo_partnercentral_channel.types.channel_contract_status_filter_list.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_status_filter_list._serialize_aws_json_1_0(
                 value["statuses"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListChannelContractsRequest) -> dict:
         import capo_partnercentral_channel.types.list_channel_contracts_type_filters
 
         out["contractTypeFilters"] = (
-            capo_partnercentral_channel.types.list_channel_contracts_type_filters.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.list_channel_contracts_type_filters._serialize_aws_json_1_0(
                 value["contract_type_filters"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_0(value: ListChannelContractsRequest) -> dict:
         import capo_partnercentral_channel.types.list_channel_contracts_type_sort
 
         out["contractTypeSort"] = (
-            capo_partnercentral_channel.types.list_channel_contracts_type_sort.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.list_channel_contracts_type_sort._serialize_aws_json_1_0(
                 value["contract_type_sort"]
             )
         )
@@ -80,13 +80,13 @@ def serialize_aws_json_1_0(value: ListChannelContractsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: ListChannelContractsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListChannelContractsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contract_type_filters" in value:
         import capo_partnercentral_channel.types.list_channel_contracts_type_filters
 
         out["contract_type_filters"] = (
-            capo_partnercentral_channel.types.list_channel_contracts_type_filters.redact_sensitive(
+            capo_partnercentral_channel.types.list_channel_contracts_type_filters._redact_sensitive(
                 value["contract_type_filters"]
             )
         )

@@ -13,20 +13,20 @@ RegionalScalingResource: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(input_to_serialize: RegionalScalingResource) -> dict:
+def _serialize_aws_json_1_0(input_to_serialize: RegionalScalingResource) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.kubernetes_scaling_resource
 
         out[key] = (
-            capo_arc_region_switch.types.kubernetes_scaling_resource.serialize_aws_json_1_0(
+            capo_arc_region_switch.types.kubernetes_scaling_resource._serialize_aws_json_1_0(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RegionalScalingResource:
+def _deserialize_aws_json_1_0(data: dict) -> RegionalScalingResource:
     out: RegionalScalingResource = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegionalScalingResource:
         import capo_arc_region_switch.types.kubernetes_scaling_resource
 
         out[key] = (
-            capo_arc_region_switch.types.kubernetes_scaling_resource.deserialize_aws_json_1_0(
+            capo_arc_region_switch.types.kubernetes_scaling_resource._deserialize_aws_json_1_0(
                 value
             )
         )
@@ -42,20 +42,20 @@ def deserialize_aws_json_1_0(data: dict) -> RegionalScalingResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: RegionalScalingResource) -> dict:
+def _serialize_cbor(input_to_serialize: RegionalScalingResource) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_arc_region_switch.types.kubernetes_scaling_resource
 
         out[key] = (
-            capo_arc_region_switch.types.kubernetes_scaling_resource.serialize_cbor(
+            capo_arc_region_switch.types.kubernetes_scaling_resource._serialize_cbor(
                 value
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RegionalScalingResource:
+def _deserialize_cbor(data: dict) -> RegionalScalingResource:
     out: RegionalScalingResource = {}
     for key, value in data.items():
         if value is None:
@@ -63,7 +63,7 @@ def deserialize_cbor(data: dict) -> RegionalScalingResource:
         import capo_arc_region_switch.types.kubernetes_scaling_resource
 
         out[key] = (
-            capo_arc_region_switch.types.kubernetes_scaling_resource.deserialize_cbor(
+            capo_arc_region_switch.types.kubernetes_scaling_resource._deserialize_cbor(
                 value
             )
         )

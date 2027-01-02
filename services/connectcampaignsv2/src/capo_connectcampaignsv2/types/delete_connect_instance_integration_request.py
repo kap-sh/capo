@@ -17,12 +17,12 @@ class DeleteConnectInstanceIntegrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteConnectInstanceIntegrationRequest) -> dict:
+def _serialize_json(value: DeleteConnectInstanceIntegrationRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.integration_identifier
 
     out["integrationIdentifier"] = (
-        capo_connectcampaignsv2.types.integration_identifier.serialize_json(
+        capo_connectcampaignsv2.types.integration_identifier._serialize_json(
             value["integration_identifier"]
         )
     )

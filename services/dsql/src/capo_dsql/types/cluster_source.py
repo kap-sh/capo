@@ -19,7 +19,7 @@ ClusterSource: TypeAlias = ClusterSourcePointInTimeMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClusterSource) -> dict:
+def _serialize_json(value: ClusterSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ClusterSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: ClusterSource) -> dict:
         import capo_dsql.types.point_in_time_source
 
         return {
-            "pointInTime": capo_dsql.types.point_in_time_source.serialize_json(
+            "pointInTime": capo_dsql.types.point_in_time_source._serialize_json(
                 value["pointInTime"]
             )
         }

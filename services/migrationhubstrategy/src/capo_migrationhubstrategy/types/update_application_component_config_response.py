@@ -8,6 +8,6 @@ class UpdateApplicationComponentConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateApplicationComponentConfigResponse:
+def _deserialize_json(data: dict) -> UpdateApplicationComponentConfigResponse:
     out: UpdateApplicationComponentConfigResponse = {}  # type: ignore[typeddict-item]
     return out

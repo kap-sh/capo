@@ -16,12 +16,12 @@ class UpdateAccessConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccessConfigRequest) -> dict:
+def _serialize_json(value: UpdateAccessConfigRequest) -> dict:
     out: dict = {}
     if "authentication_mode" in value:
         import capo_eks.types.authentication_mode
 
-        out["authenticationMode"] = capo_eks.types.authentication_mode.serialize_json(
+        out["authenticationMode"] = capo_eks.types.authentication_mode._serialize_json(
             value["authentication_mode"]
         )
     return out

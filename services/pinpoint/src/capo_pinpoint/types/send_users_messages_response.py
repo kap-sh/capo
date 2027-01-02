@@ -15,13 +15,13 @@ class SendUsersMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendUsersMessagesResponse:
+def _deserialize_json(data: dict) -> SendUsersMessagesResponse:
     out: SendUsersMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SendUsersMessageResponse") is not None:
         import capo_pinpoint.types.send_users_message_response
 
         out["send_users_message_response"] = (
-            capo_pinpoint.types.send_users_message_response.deserialize_json(
+            capo_pinpoint.types.send_users_message_response._deserialize_json(
                 data["SendUsersMessageResponse"]
             )
         )

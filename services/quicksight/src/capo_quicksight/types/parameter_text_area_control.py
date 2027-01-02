@@ -37,7 +37,7 @@ class ParameterTextAreaControl(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterTextAreaControl) -> dict:
+def _serialize_json(value: ParameterTextAreaControl) -> dict:
     out: dict = {}
     out["ParameterControlId"] = value["parameter_control_id"]
     out["Title"] = value.get("title", "")
@@ -48,7 +48,7 @@ def serialize_json(value: ParameterTextAreaControl) -> dict:
         import capo_quicksight.types.text_area_control_display_options
 
         out["DisplayOptions"] = (
-            capo_quicksight.types.text_area_control_display_options.serialize_json(
+            capo_quicksight.types.text_area_control_display_options._serialize_json(
                 value["display_options"]
             )
         )
@@ -56,14 +56,14 @@ def serialize_json(value: ParameterTextAreaControl) -> dict:
         import capo_quicksight.types.control_title_format_text
 
         out["ControlTitleFormatText"] = (
-            capo_quicksight.types.control_title_format_text.serialize_json(
+            capo_quicksight.types.control_title_format_text._serialize_json(
                 value["control_title_format_text"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ParameterTextAreaControl:
+def _deserialize_json(data: dict) -> ParameterTextAreaControl:
     out: ParameterTextAreaControl = {}  # type: ignore[typeddict-item]
     if data.get("ParameterControlId") is not None:
         out["parameter_control_id"] = data["ParameterControlId"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> ParameterTextAreaControl:
         import capo_quicksight.types.text_area_control_display_options
 
         out["display_options"] = (
-            capo_quicksight.types.text_area_control_display_options.deserialize_json(
+            capo_quicksight.types.text_area_control_display_options._deserialize_json(
                 data["DisplayOptions"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> ParameterTextAreaControl:
         import capo_quicksight.types.control_title_format_text
 
         out["control_title_format_text"] = (
-            capo_quicksight.types.control_title_format_text.deserialize_json(
+            capo_quicksight.types.control_title_format_text._deserialize_json(
                 data["ControlTitleFormatText"]
             )
         )

@@ -25,18 +25,18 @@ class ListServiceVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListServiceVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListServiceVersionsRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.service_name
 
-    out["ServiceName"] = capo_snowball.types.service_name.serialize_aws_json_1_1(
+    out["ServiceName"] = capo_snowball.types.service_name._serialize_aws_json_1_1(
         value["service_name"]
     )
     if "dependent_services" in value:
         import capo_snowball.types.dependent_service_list
 
         out["DependentServices"] = (
-            capo_snowball.types.dependent_service_list.serialize_aws_json_1_1(
+            capo_snowball.types.dependent_service_list._serialize_aws_json_1_1(
                 value["dependent_services"]
             )
         )
@@ -48,18 +48,18 @@ def serialize_aws_json_1_1(value: ListServiceVersionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListServiceVersionsRequest) -> dict:
+def _serialize_cbor(value: ListServiceVersionsRequest) -> dict:
     out: dict = {}
     import capo_snowball.types.service_name
 
-    out["ServiceName"] = capo_snowball.types.service_name.serialize_cbor(
+    out["ServiceName"] = capo_snowball.types.service_name._serialize_cbor(
         value["service_name"]
     )
     if "dependent_services" in value:
         import capo_snowball.types.dependent_service_list
 
         out["DependentServices"] = (
-            capo_snowball.types.dependent_service_list.serialize_cbor(
+            capo_snowball.types.dependent_service_list._serialize_cbor(
                 value["dependent_services"]
             )
         )

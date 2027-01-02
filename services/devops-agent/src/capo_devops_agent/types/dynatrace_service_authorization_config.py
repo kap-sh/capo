@@ -23,7 +23,7 @@ DynatraceServiceAuthorizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynatraceServiceAuthorizationConfig) -> dict:
+def _serialize_json(value: DynatraceServiceAuthorizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DynatraceServiceAuthorizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: DynatraceServiceAuthorizationConfig) -> dict:
         import capo_devops_agent.types.dynatrace_o_auth_client_credentials_config
 
         return {
-            "oAuthClientCredentials": capo_devops_agent.types.dynatrace_o_auth_client_credentials_config.serialize_json(
+            "oAuthClientCredentials": capo_devops_agent.types.dynatrace_o_auth_client_credentials_config._serialize_json(
                 value["oAuthClientCredentials"]
             )
         }

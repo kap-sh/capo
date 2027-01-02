@@ -9,9 +9,9 @@ CertificateAuthorityArns: TypeAlias = list["capo_app_mesh.types.arn.Arn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateAuthorityArns) -> list:
+def _serialize_json(value: CertificateAuthorityArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CertificateAuthorityArns:
+def _deserialize_json(data: list) -> CertificateAuthorityArns:
     return [item for item in data if item is not None]

@@ -15,5 +15,5 @@ AutocompleteFilterPlaceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutocompleteFilterPlaceType) -> str:
+def _serialize_json(value: AutocompleteFilterPlaceType) -> str:
     return value

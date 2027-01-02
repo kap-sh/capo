@@ -28,29 +28,29 @@ class OriginRequestPolicyConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginRequestPolicyConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OriginRequestPolicyConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "comment" in value:
         SubElement(el, "Comment").text = str(value["comment"])
     SubElement(el, "Name").text = str(value["name"])
     import capo_cloudfront.types.origin_request_policy_headers_config
 
-    capo_cloudfront.types.origin_request_policy_headers_config.serialize_xml(
+    capo_cloudfront.types.origin_request_policy_headers_config._serialize_xml(
         value["headers_config"], el, "HeadersConfig"
     )
     import capo_cloudfront.types.origin_request_policy_cookies_config
 
-    capo_cloudfront.types.origin_request_policy_cookies_config.serialize_xml(
+    capo_cloudfront.types.origin_request_policy_cookies_config._serialize_xml(
         value["cookies_config"], el, "CookiesConfig"
     )
     import capo_cloudfront.types.origin_request_policy_query_strings_config
 
-    capo_cloudfront.types.origin_request_policy_query_strings_config.serialize_xml(
+    capo_cloudfront.types.origin_request_policy_query_strings_config._serialize_xml(
         value["query_strings_config"], el, "QueryStringsConfig"
     )
 
 
-def deserialize_xml(el: Element) -> OriginRequestPolicyConfig:
+def _deserialize_xml(el: Element) -> OriginRequestPolicyConfig:
     out: OriginRequestPolicyConfig = {}  # type: ignore[typeddict-item]
     child_comment = el.find("Comment")
     if child_comment is not None:
@@ -65,7 +65,7 @@ def deserialize_xml(el: Element) -> OriginRequestPolicyConfig:
         import capo_cloudfront.types.origin_request_policy_headers_config
 
         out["headers_config"] = (
-            capo_cloudfront.types.origin_request_policy_headers_config.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy_headers_config._deserialize_xml(
                 child_headers_config
             )
         )
@@ -76,7 +76,7 @@ def deserialize_xml(el: Element) -> OriginRequestPolicyConfig:
         import capo_cloudfront.types.origin_request_policy_cookies_config
 
         out["cookies_config"] = (
-            capo_cloudfront.types.origin_request_policy_cookies_config.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy_cookies_config._deserialize_xml(
                 child_cookies_config
             )
         )
@@ -87,7 +87,7 @@ def deserialize_xml(el: Element) -> OriginRequestPolicyConfig:
         import capo_cloudfront.types.origin_request_policy_query_strings_config
 
         out["query_strings_config"] = (
-            capo_cloudfront.types.origin_request_policy_query_strings_config.deserialize_xml(
+            capo_cloudfront.types.origin_request_policy_query_strings_config._deserialize_xml(
                 child_query_strings_config
             )
         )

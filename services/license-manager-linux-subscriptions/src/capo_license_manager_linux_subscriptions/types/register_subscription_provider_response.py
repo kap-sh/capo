@@ -23,7 +23,7 @@ class RegisterSubscriptionProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterSubscriptionProviderResponse:
+def _deserialize_json(data: dict) -> RegisterSubscriptionProviderResponse:
     out: RegisterSubscriptionProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("SubscriptionProviderSource") is not None:
         out["subscription_provider_source"] = data["SubscriptionProviderSource"]

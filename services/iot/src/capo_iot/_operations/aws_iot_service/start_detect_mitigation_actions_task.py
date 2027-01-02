@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalFailureException":
-            raise capo_iot.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_iot.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_iot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_iot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_iot.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_iot.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "TaskAlreadyExistsException":
-            raise capo_iot.errors.task_already_exists_exception.TaskAlreadyExistsException.from_json(
+            raise capo_iot.errors.task_already_exists_exception.TaskAlreadyExistsException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.start_detect_mitigation_actions_task_response.StartDetectMitigationActionsTaskResponse:
-    out: capo_iot.types.start_detect_mitigation_actions_task_response.StartDetectMitigationActionsTaskResponse = capo_iot.types.start_detect_mitigation_actions_task_response.deserialize_json(
+    out: capo_iot.types.start_detect_mitigation_actions_task_response.StartDetectMitigationActionsTaskResponse = capo_iot.types.start_detect_mitigation_actions_task_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.start_detect_mitigation_actions_task_response.StartDetectMitigationActionsTaskResponse:
-    out: capo_iot.types.start_detect_mitigation_actions_task_response.StartDetectMitigationActionsTaskResponse = capo_iot.types.start_detect_mitigation_actions_task_response.deserialize_json(
+    out: capo_iot.types.start_detect_mitigation_actions_task_response.StartDetectMitigationActionsTaskResponse = capo_iot.types.start_detect_mitigation_actions_task_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iot.types.start_detect_mitigation_actions_task_request.serialize_json(
+        capo_iot.types.start_detect_mitigation_actions_task_request._serialize_json(
             input_
         ),
         allow_nan=False,

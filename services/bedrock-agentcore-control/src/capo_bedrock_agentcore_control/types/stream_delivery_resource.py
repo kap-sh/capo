@@ -24,7 +24,7 @@ StreamDeliveryResource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamDeliveryResource) -> dict:
+def _serialize_json(value: StreamDeliveryResource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"StreamDeliveryResource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: StreamDeliveryResource) -> dict:
         import capo_bedrock_agentcore_control.types.kinesis_resource
 
         return {
-            "kinesis": capo_bedrock_agentcore_control.types.kinesis_resource.serialize_json(
+            "kinesis": capo_bedrock_agentcore_control.types.kinesis_resource._serialize_json(
                 value["kinesis"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: StreamDeliveryResource) -> dict:
         raise SerializationError("StreamDeliveryResource: no variant present")
 
 
-def deserialize_json(data: dict) -> StreamDeliveryResource:
+def _deserialize_json(data: dict) -> StreamDeliveryResource:
     if data.get("kinesis") is not None:
         import capo_bedrock_agentcore_control.types.kinesis_resource
 
         return {
-            "kinesis": capo_bedrock_agentcore_control.types.kinesis_resource.deserialize_json(
+            "kinesis": capo_bedrock_agentcore_control.types.kinesis_resource._deserialize_json(
                 data["kinesis"]
             )
         }

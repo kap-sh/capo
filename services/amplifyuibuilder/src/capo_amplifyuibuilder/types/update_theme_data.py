@@ -24,7 +24,7 @@ class UpdateThemeData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThemeData) -> dict:
+def _serialize_json(value: UpdateThemeData) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -32,13 +32,15 @@ def serialize_json(value: UpdateThemeData) -> dict:
         out["name"] = value["name"]
     import capo_amplifyuibuilder.types.theme_values_list
 
-    out["values"] = capo_amplifyuibuilder.types.theme_values_list.serialize_json(
+    out["values"] = capo_amplifyuibuilder.types.theme_values_list._serialize_json(
         value["values"]
     )
     if "overrides" in value:
         import capo_amplifyuibuilder.types.theme_values_list
 
-        out["overrides"] = capo_amplifyuibuilder.types.theme_values_list.serialize_json(
-            value["overrides"]
+        out["overrides"] = (
+            capo_amplifyuibuilder.types.theme_values_list._serialize_json(
+                value["overrides"]
+            )
         )
     return out

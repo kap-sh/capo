@@ -30,12 +30,12 @@ class FieldDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FieldDefinition) -> dict:
+def _serialize_aws_json_1_1(value: FieldDefinition) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.field_data_type
 
-    out["FieldDataType"] = capo_glue.types.field_data_type.serialize_aws_json_1_1(
+    out["FieldDataType"] = capo_glue.types.field_data_type._serialize_aws_json_1_1(
         value["field_data_type"]
     )
     if "response_date_format" in value:
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: FieldDefinition) -> dict:
         import capo_glue.types.filter_overrides
 
         out["FilterOverrides"] = (
-            capo_glue.types.filter_overrides.serialize_aws_json_1_1(
+            capo_glue.types.filter_overrides._serialize_aws_json_1_1(
                 value["filter_overrides"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FieldDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> FieldDefinition:
     out: FieldDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> FieldDefinition:
         import capo_glue.types.field_data_type
 
         out["field_data_type"] = (
-            capo_glue.types.field_data_type.deserialize_aws_json_1_1(
+            capo_glue.types.field_data_type._deserialize_aws_json_1_1(
                 data["FieldDataType"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> FieldDefinition:
         import capo_glue.types.filter_overrides
 
         out["filter_overrides"] = (
-            capo_glue.types.filter_overrides.deserialize_aws_json_1_1(
+            capo_glue.types.filter_overrides._deserialize_aws_json_1_1(
                 data["FilterOverrides"]
             )
         )

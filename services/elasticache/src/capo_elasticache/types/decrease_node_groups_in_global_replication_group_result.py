@@ -17,14 +17,14 @@ class DecreaseNodeGroupsInGlobalReplicationGroupResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DecreaseNodeGroupsInGlobalReplicationGroupResult:
+def _deserialize_query(el: Element) -> DecreaseNodeGroupsInGlobalReplicationGroupResult:
     out: DecreaseNodeGroupsInGlobalReplicationGroupResult = {}  # type: ignore[typeddict-item]
     child_global_replication_group = el.find("GlobalReplicationGroup")
     if child_global_replication_group is not None:
         import capo_elasticache.types.global_replication_group
 
         out["global_replication_group"] = (
-            capo_elasticache.types.global_replication_group.deserialize_query(
+            capo_elasticache.types.global_replication_group._deserialize_query(
                 child_global_replication_group
             )
         )

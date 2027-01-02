@@ -13,19 +13,19 @@ InstanceStatusEventList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceStatusEventList:
+def _deserialize_ec2_query(el: Element) -> InstanceStatusEventList:
     import capo_ec2.types.instance_status_event
 
     out: InstanceStatusEventList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.instance_status_event.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_status_event._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceStatusEventList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> InstanceStatusEventList:
     import capo_ec2.types.instance_status_event
 
     out: InstanceStatusEventList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.instance_status_event.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.instance_status_event._deserialize_ec2_query(child))
     return out

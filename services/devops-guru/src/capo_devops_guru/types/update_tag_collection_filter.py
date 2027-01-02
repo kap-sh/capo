@@ -17,12 +17,12 @@ class UpdateTagCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTagCollectionFilter) -> dict:
+def _serialize_json(value: UpdateTagCollectionFilter) -> dict:
     out: dict = {}
     out["AppBoundaryKey"] = value["app_boundary_key"]
     import capo_devops_guru.types.update_tag_values
 
-    out["TagValues"] = capo_devops_guru.types.update_tag_values.serialize_json(
+    out["TagValues"] = capo_devops_guru.types.update_tag_values._serialize_json(
         value["tag_values"]
     )
     return out

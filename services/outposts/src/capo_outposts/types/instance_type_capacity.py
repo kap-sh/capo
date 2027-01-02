@@ -17,14 +17,14 @@ class InstanceTypeCapacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InstanceTypeCapacity) -> dict:
+def _serialize_json(value: InstanceTypeCapacity) -> dict:
     out: dict = {}
     out["InstanceType"] = value["instance_type"]
     out["Count"] = value.get("count", 0)
     return out
 
 
-def deserialize_json(data: dict) -> InstanceTypeCapacity:
+def _deserialize_json(data: dict) -> InstanceTypeCapacity:
     out: InstanceTypeCapacity = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         out["instance_type"] = data["InstanceType"]

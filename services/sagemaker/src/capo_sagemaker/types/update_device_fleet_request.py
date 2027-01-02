@@ -32,7 +32,7 @@ class UpdateDeviceFleetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDeviceFleetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDeviceFleetRequest) -> dict:
     out: dict = {}
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UpdateDeviceFleetRequest) -> dict:
         import capo_sagemaker.types.edge_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.edge_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.edge_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )

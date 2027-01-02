@@ -11,7 +11,7 @@ TransformationJobSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> TransformationJobSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> TransformationJobSummaryList:
     import capo_healthlake.types.transformation_job_summary
 
     out: TransformationJobSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> TransformationJobSummaryList:
         if item is None:
             continue
         out.append(
-            capo_healthlake.types.transformation_job_summary.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_job_summary._deserialize_aws_json_1_0(
                 item
             )
         )

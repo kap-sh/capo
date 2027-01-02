@@ -31,7 +31,7 @@ RerankingMetadataSelectiveModeConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RerankingMetadataSelectiveModeConfiguration) -> dict:
+def _serialize_json(value: RerankingMetadataSelectiveModeConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RerankingMetadataSelectiveModeConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: RerankingMetadataSelectiveModeConfiguration) -> dict:
         import capo_bedrock.types.fields_for_reranking
 
         return {
-            "fieldsToInclude": capo_bedrock.types.fields_for_reranking.serialize_json(
+            "fieldsToInclude": capo_bedrock.types.fields_for_reranking._serialize_json(
                 value["fieldsToInclude"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: RerankingMetadataSelectiveModeConfiguration) -> dict:
         import capo_bedrock.types.fields_for_reranking
 
         return {
-            "fieldsToExclude": capo_bedrock.types.fields_for_reranking.serialize_json(
+            "fieldsToExclude": capo_bedrock.types.fields_for_reranking._serialize_json(
                 value["fieldsToExclude"]
             )
         }
@@ -58,12 +58,12 @@ def serialize_json(value: RerankingMetadataSelectiveModeConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RerankingMetadataSelectiveModeConfiguration:
+def _deserialize_json(data: dict) -> RerankingMetadataSelectiveModeConfiguration:
     if data.get("fieldsToInclude") is not None:
         import capo_bedrock.types.fields_for_reranking
 
         return {
-            "fieldsToInclude": capo_bedrock.types.fields_for_reranking.deserialize_json(
+            "fieldsToInclude": capo_bedrock.types.fields_for_reranking._deserialize_json(
                 data["fieldsToInclude"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> RerankingMetadataSelectiveModeConfiguration:
         import capo_bedrock.types.fields_for_reranking
 
         return {
-            "fieldsToExclude": capo_bedrock.types.fields_for_reranking.deserialize_json(
+            "fieldsToExclude": capo_bedrock.types.fields_for_reranking._deserialize_json(
                 data["fieldsToExclude"]
             )
         }
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> RerankingMetadataSelectiveModeConfiguration:
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: RerankingMetadataSelectiveModeConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

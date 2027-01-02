@@ -36,7 +36,7 @@ class GetWorkspaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWorkspaceResponse:
+def _deserialize_json(data: dict) -> GetWorkspaceResponse:
     out: GetWorkspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("workspaceId") is not None:
         out["workspace_id"] = data["workspaceId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetWorkspaceResponse:
         import capo_iottwinmaker.types.linked_services
 
         out["linked_services"] = (
-            capo_iottwinmaker.types.linked_services.deserialize_json(
+            capo_iottwinmaker.types.linked_services._deserialize_json(
                 data["linkedServices"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetWorkspaceResponse:
     if data.get("creationDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["creation_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["creation_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["creationDateTime"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> GetWorkspaceResponse:
     if data.get("updateDateTime") is not None:
         import capo_iottwinmaker.types.timestamp
 
-        out["update_date_time"] = capo_iottwinmaker.types.timestamp.deserialize_json(
+        out["update_date_time"] = capo_iottwinmaker.types.timestamp._deserialize_json(
             data["updateDateTime"]
         )
     else:

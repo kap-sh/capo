@@ -29,7 +29,7 @@ class DescribeProjectsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeProjectsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeProjectsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeProjectsRequest) -> dict:
         import capo_rekognition.types.project_names
 
         out["ProjectNames"] = (
-            capo_rekognition.types.project_names.serialize_aws_json_1_1(
+            capo_rekognition.types.project_names._serialize_aws_json_1_1(
                 value["project_names"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: DescribeProjectsRequest) -> dict:
         import capo_rekognition.types.customization_features
 
         out["Features"] = (
-            capo_rekognition.types.customization_features.serialize_aws_json_1_1(
+            capo_rekognition.types.customization_features._serialize_aws_json_1_1(
                 value["features"]
             )
         )

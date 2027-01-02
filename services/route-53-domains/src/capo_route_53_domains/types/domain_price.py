@@ -35,7 +35,7 @@ class DomainPrice(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
+def _deserialize_aws_json_1_1(data: dict) -> DomainPrice:
     out: DomainPrice = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["registration_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["RegistrationPrice"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["transfer_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["TransferPrice"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["renewal_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["RenewalPrice"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["change_ownership_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["ChangeOwnershipPrice"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["restoration_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.price_with_currency._deserialize_aws_json_1_1(
                 data["RestorationPrice"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainPrice:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DomainPrice:
+def _deserialize_cbor(data: dict) -> DomainPrice:
     out: DomainPrice = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["registration_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_cbor(
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
                 data["RegistrationPrice"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_cbor(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["transfer_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_cbor(
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
                 data["TransferPrice"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["renewal_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_cbor(
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
                 data["RenewalPrice"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_cbor(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["change_ownership_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_cbor(
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
                 data["ChangeOwnershipPrice"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_cbor(data: dict) -> DomainPrice:
         import capo_route_53_domains.types.price_with_currency
 
         out["restoration_price"] = (
-            capo_route_53_domains.types.price_with_currency.deserialize_cbor(
+            capo_route_53_domains.types.price_with_currency._deserialize_cbor(
                 data["RestorationPrice"]
             )
         )

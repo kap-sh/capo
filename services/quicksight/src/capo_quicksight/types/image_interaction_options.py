@@ -16,24 +16,26 @@ class ImageInteractionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageInteractionOptions) -> dict:
+def _serialize_json(value: ImageInteractionOptions) -> dict:
     out: dict = {}
     if "image_menu_option" in value:
         import capo_quicksight.types.image_menu_option
 
-        out["ImageMenuOption"] = capo_quicksight.types.image_menu_option.serialize_json(
-            value["image_menu_option"]
+        out["ImageMenuOption"] = (
+            capo_quicksight.types.image_menu_option._serialize_json(
+                value["image_menu_option"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImageInteractionOptions:
+def _deserialize_json(data: dict) -> ImageInteractionOptions:
     out: ImageInteractionOptions = {}  # type: ignore[typeddict-item]
     if data.get("ImageMenuOption") is not None:
         import capo_quicksight.types.image_menu_option
 
         out["image_menu_option"] = (
-            capo_quicksight.types.image_menu_option.deserialize_json(
+            capo_quicksight.types.image_menu_option._deserialize_json(
                 data["ImageMenuOption"]
             )
         )

@@ -9,9 +9,9 @@ ExecutionRoleArns: TypeAlias = list["capo_sagemaker.types.role_arn.RoleArn"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionRoleArns) -> list:
+def _serialize_aws_json_1_1(value: ExecutionRoleArns) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ExecutionRoleArns:
+def _deserialize_aws_json_1_1(data: list) -> ExecutionRoleArns:
     return [item for item in data if item is not None]

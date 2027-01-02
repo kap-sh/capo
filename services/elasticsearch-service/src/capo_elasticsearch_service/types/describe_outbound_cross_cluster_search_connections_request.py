@@ -20,12 +20,14 @@ class DescribeOutboundCrossClusterSearchConnectionsRequest(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeOutboundCrossClusterSearchConnectionsRequest) -> dict:
+def _serialize_json(
+    value: DescribeOutboundCrossClusterSearchConnectionsRequest,
+) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_elasticsearch_service.types.filter_list
 
-        out["Filters"] = capo_elasticsearch_service.types.filter_list.serialize_json(
+        out["Filters"] = capo_elasticsearch_service.types.filter_list._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

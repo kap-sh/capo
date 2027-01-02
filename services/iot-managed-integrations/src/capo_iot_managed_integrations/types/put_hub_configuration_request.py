@@ -14,7 +14,7 @@ class PutHubConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutHubConfigurationRequest) -> dict:
+def _serialize_json(value: PutHubConfigurationRequest) -> dict:
     out: dict = {}
     out["HubTokenTimerExpirySettingInSeconds"] = value[
         "hub_token_timer_expiry_setting_in_seconds"

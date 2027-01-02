@@ -31,26 +31,26 @@ class InvokeBlueprintOptimizationAsyncRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeBlueprintOptimizationAsyncRequest) -> dict:
+def _serialize_json(value: InvokeBlueprintOptimizationAsyncRequest) -> dict:
     out: dict = {}
     import capo_bedrock_data_automation.types.blueprint_optimization_object
 
     out["blueprint"] = (
-        capo_bedrock_data_automation.types.blueprint_optimization_object.serialize_json(
+        capo_bedrock_data_automation.types.blueprint_optimization_object._serialize_json(
             value["blueprint"]
         )
     )
     import capo_bedrock_data_automation.types.blueprint_optimization_samples
 
     out["samples"] = (
-        capo_bedrock_data_automation.types.blueprint_optimization_samples.serialize_json(
+        capo_bedrock_data_automation.types.blueprint_optimization_samples._serialize_json(
             value["samples"]
         )
     )
     import capo_bedrock_data_automation.types.blueprint_optimization_output_configuration
 
     out["outputConfiguration"] = (
-        capo_bedrock_data_automation.types.blueprint_optimization_output_configuration.serialize_json(
+        capo_bedrock_data_automation.types.blueprint_optimization_output_configuration._serialize_json(
             value["output_configuration"]
         )
     )
@@ -59,14 +59,14 @@ def serialize_json(value: InvokeBlueprintOptimizationAsyncRequest) -> dict:
         import capo_bedrock_data_automation.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_bedrock_data_automation.types.encryption_configuration.serialize_json(
+            capo_bedrock_data_automation.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
     if "tags" in value:
         import capo_bedrock_data_automation.types.tag_list
 
-        out["tags"] = capo_bedrock_data_automation.types.tag_list.serialize_json(
+        out["tags"] = capo_bedrock_data_automation.types.tag_list._serialize_json(
             value["tags"]
         )
     return out

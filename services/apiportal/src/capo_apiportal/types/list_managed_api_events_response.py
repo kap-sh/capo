@@ -18,13 +18,13 @@ class ListManagedApiEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListManagedApiEventsResponse:
+def _deserialize_json(data: dict) -> ListManagedApiEventsResponse:
     out: ListManagedApiEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_apiportal.types.managed_api_event_summary_list
 
         out["items"] = (
-            capo_apiportal.types.managed_api_event_summary_list.deserialize_json(
+            capo_apiportal.types.managed_api_event_summary_list._deserialize_json(
                 data["items"]
             )
         )

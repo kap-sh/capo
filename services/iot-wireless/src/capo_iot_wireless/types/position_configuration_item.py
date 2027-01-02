@@ -29,7 +29,7 @@ class PositionConfigurationItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PositionConfigurationItem:
+def _deserialize_json(data: dict) -> PositionConfigurationItem:
     out: PositionConfigurationItem = {}  # type: ignore[typeddict-item]
     if data.get("ResourceIdentifier") is not None:
         out["resource_identifier"] = data["ResourceIdentifier"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> PositionConfigurationItem:
         import capo_iot_wireless.types.position_resource_type
 
         out["resource_type"] = (
-            capo_iot_wireless.types.position_resource_type.deserialize_json(
+            capo_iot_wireless.types.position_resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> PositionConfigurationItem:
         import capo_iot_wireless.types.position_solver_details
 
         out["solvers"] = (
-            capo_iot_wireless.types.position_solver_details.deserialize_json(
+            capo_iot_wireless.types.position_solver_details._deserialize_json(
                 data["Solvers"]
             )
         )

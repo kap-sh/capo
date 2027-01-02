@@ -23,12 +23,12 @@ class Resource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Resource:
+def _deserialize_aws_json_1_1(data: dict) -> Resource:
     out: Resource = {}  # type: ignore[typeddict-item]
     if data.get("details") is not None:
         import capo_ecr.types.resource_details
 
-        out["details"] = capo_ecr.types.resource_details.deserialize_aws_json_1_1(
+        out["details"] = capo_ecr.types.resource_details._deserialize_aws_json_1_1(
             data["details"]
         )
     if data.get("id") is not None:
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> Resource:
     if data.get("tags") is not None:
         import capo_ecr.types.tags
 
-        out["tags"] = capo_ecr.types.tags.deserialize_aws_json_1_1(data["tags"])
+        out["tags"] = capo_ecr.types.tags._deserialize_aws_json_1_1(data["tags"])
     if data.get("type") is not None:
         out["type"] = data["type"]
     return out

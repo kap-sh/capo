@@ -13,7 +13,7 @@ class HarnessAgentCoreMemoryRetrievalConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessAgentCoreMemoryRetrievalConfig) -> dict:
+def _serialize_json(value: HarnessAgentCoreMemoryRetrievalConfig) -> dict:
     out: dict = {}
     if "top_k" in value:
         out["topK"] = value["top_k"]
@@ -32,7 +32,7 @@ def serialize_json(value: HarnessAgentCoreMemoryRetrievalConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HarnessAgentCoreMemoryRetrievalConfig:
+def _deserialize_json(data: dict) -> HarnessAgentCoreMemoryRetrievalConfig:
     out: HarnessAgentCoreMemoryRetrievalConfig = {}  # type: ignore[typeddict-item]
     if data.get("topK") is not None:
         out["top_k"] = data["topK"]

@@ -16,26 +16,26 @@ class AgentContactHandlingConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentContactHandlingConfig) -> dict:
+def _serialize_json(value: AgentContactHandlingConfig) -> dict:
     out: dict = {}
     if "after_contact_work_handling" in value:
         import capo_connect.types.after_contact_work_handling
 
         out["AfterContactWorkHandling"] = (
-            capo_connect.types.after_contact_work_handling.serialize_json(
+            capo_connect.types.after_contact_work_handling._serialize_json(
                 value["after_contact_work_handling"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AgentContactHandlingConfig:
+def _deserialize_json(data: dict) -> AgentContactHandlingConfig:
     out: AgentContactHandlingConfig = {}  # type: ignore[typeddict-item]
     if data.get("AfterContactWorkHandling") is not None:
         import capo_connect.types.after_contact_work_handling
 
         out["after_contact_work_handling"] = (
-            capo_connect.types.after_contact_work_handling.deserialize_json(
+            capo_connect.types.after_contact_work_handling._deserialize_json(
                 data["AfterContactWorkHandling"]
             )
         )

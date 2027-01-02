@@ -12,7 +12,7 @@ PropertyNameOverrides: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PropertyNameOverrides:
+def _deserialize_aws_json_1_1(data: dict) -> PropertyNameOverrides:
     out: PropertyNameOverrides = {}
     for key, value in data.items():
         if value is None:

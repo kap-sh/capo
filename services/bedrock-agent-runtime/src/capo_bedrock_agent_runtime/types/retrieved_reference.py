@@ -26,13 +26,13 @@ class RetrievedReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievedReference:
+def _deserialize_json(data: dict) -> RetrievedReference:
     out: RetrievedReference = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_bedrock_agent_runtime.types.retrieval_result_content
 
         out["content"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_content.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_content._deserialize_json(
                 data["content"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RetrievedReference:
         import capo_bedrock_agent_runtime.types.retrieval_result_location
 
         out["location"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_location.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_location._deserialize_json(
                 data["location"]
             )
         )
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> RetrievedReference:
         import capo_bedrock_agent_runtime.types.retrieval_result_metadata
 
         out["metadata"] = (
-            capo_bedrock_agent_runtime.types.retrieval_result_metadata.deserialize_json(
+            capo_bedrock_agent_runtime.types.retrieval_result_metadata._deserialize_json(
                 data["metadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RetrievedReference) -> dict[str, Any]:
+def _redact_sensitive(value: RetrievedReference) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

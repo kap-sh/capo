@@ -21,13 +21,13 @@ class GeocodeParsedQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeocodeParsedQuery:
+def _deserialize_json(data: dict) -> GeocodeParsedQuery:
     out: GeocodeParsedQuery = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         import capo_geo_places.types.parsed_query_component_list
 
         out["title"] = (
-            capo_geo_places.types.parsed_query_component_list.deserialize_json(
+            capo_geo_places.types.parsed_query_component_list._deserialize_json(
                 data["Title"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> GeocodeParsedQuery:
         import capo_geo_places.types.geocode_parsed_query_address_components
 
         out["address"] = (
-            capo_geo_places.types.geocode_parsed_query_address_components.deserialize_json(
+            capo_geo_places.types.geocode_parsed_query_address_components._deserialize_json(
                 data["Address"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GeocodeParsedQuery) -> dict[str, Any]:
+def _redact_sensitive(value: GeocodeParsedQuery) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         import capo_geo_places.types.parsed_query_component_list
 
         out["title"] = (
-            capo_geo_places.types.parsed_query_component_list.redact_sensitive(
+            capo_geo_places.types.parsed_query_component_list._redact_sensitive(
                 value["title"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: GeocodeParsedQuery) -> dict[str, Any]:
         import capo_geo_places.types.geocode_parsed_query_address_components
 
         out["address"] = (
-            capo_geo_places.types.geocode_parsed_query_address_components.redact_sensitive(
+            capo_geo_places.types.geocode_parsed_query_address_components._redact_sensitive(
                 value["address"]
             )
         )

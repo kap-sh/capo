@@ -14,23 +14,23 @@ class JobConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobConfiguration) -> dict:
+def _serialize_json(value: JobConfiguration) -> dict:
     out: dict = {}
     if "file_format" in value:
         import capo_iotsitewise.types.file_format
 
-        out["fileFormat"] = capo_iotsitewise.types.file_format.serialize_json(
+        out["fileFormat"] = capo_iotsitewise.types.file_format._serialize_json(
             value["file_format"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobConfiguration:
+def _deserialize_json(data: dict) -> JobConfiguration:
     out: JobConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("fileFormat") is not None:
         import capo_iotsitewise.types.file_format
 
-        out["file_format"] = capo_iotsitewise.types.file_format.deserialize_json(
+        out["file_format"] = capo_iotsitewise.types.file_format._deserialize_json(
             data["fileFormat"]
         )
     return out

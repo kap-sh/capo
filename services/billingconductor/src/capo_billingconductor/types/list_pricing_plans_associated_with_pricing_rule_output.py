@@ -29,7 +29,7 @@ class ListPricingPlansAssociatedWithPricingRuleOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPricingPlansAssociatedWithPricingRuleOutput:
+def _deserialize_json(data: dict) -> ListPricingPlansAssociatedWithPricingRuleOutput:
     out: ListPricingPlansAssociatedWithPricingRuleOutput = {}  # type: ignore[typeddict-item]
     if data.get("BillingPeriod") is not None:
         out["billing_period"] = data["BillingPeriod"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ListPricingPlansAssociatedWithPricingRuleOut
         import capo_billingconductor.types.pricing_plan_arns
 
         out["pricing_plan_arns"] = (
-            capo_billingconductor.types.pricing_plan_arns.deserialize_json(
+            capo_billingconductor.types.pricing_plan_arns._deserialize_json(
                 data["PricingPlanArns"]
             )
         )

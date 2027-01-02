@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "IntegrationNotFoundFault":
-            raise capo_redshift.errors.integration_not_found_fault.IntegrationNotFoundFault.from_query(
+            raise capo_redshift.errors.integration_not_found_fault.IntegrationNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidNamespaceFault":
-            raise capo_redshift.errors.invalid_namespace_fault.InvalidNamespaceFault.from_query(
+            raise capo_redshift.errors.invalid_namespace_fault.InvalidNamespaceFault._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeInboundIntegrationsResult")
     out: capo_redshift.types.inbound_integrations_message.InboundIntegrationsMessage = (
-        capo_redshift.types.inbound_integrations_message.deserialize_query(
+        capo_redshift.types.inbound_integrations_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -71,7 +71,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeInboundIntegrationsResult")
     out: capo_redshift.types.inbound_integrations_message.InboundIntegrationsMessage = (
-        capo_redshift.types.inbound_integrations_message.deserialize_query(
+        capo_redshift.types.inbound_integrations_message._deserialize_query(
             result if result is not None else root
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeInboundIntegrations"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.describe_inbound_integrations_message.serialize_query(
+    capo_redshift.types.describe_inbound_integrations_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

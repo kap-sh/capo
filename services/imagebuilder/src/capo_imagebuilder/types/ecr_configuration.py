@@ -19,27 +19,27 @@ class EcrConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcrConfiguration) -> dict:
+def _serialize_json(value: EcrConfiguration) -> dict:
     out: dict = {}
     if "repository_name" in value:
         out["repositoryName"] = value["repository_name"]
     if "container_tags" in value:
         import capo_imagebuilder.types.string_list
 
-        out["containerTags"] = capo_imagebuilder.types.string_list.serialize_json(
+        out["containerTags"] = capo_imagebuilder.types.string_list._serialize_json(
             value["container_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EcrConfiguration:
+def _deserialize_json(data: dict) -> EcrConfiguration:
     out: EcrConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
     if data.get("containerTags") is not None:
         import capo_imagebuilder.types.string_list
 
-        out["container_tags"] = capo_imagebuilder.types.string_list.deserialize_json(
+        out["container_tags"] = capo_imagebuilder.types.string_list._deserialize_json(
             data["containerTags"]
         )
     return out

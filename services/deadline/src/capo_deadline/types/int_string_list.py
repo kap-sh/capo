@@ -9,9 +9,9 @@ IntStringList: TypeAlias = list["capo_deadline.types.int_string.IntString"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntStringList) -> list:
+def _serialize_json(value: IntStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IntStringList:
+def _deserialize_json(data: list) -> IntStringList:
     return [item for item in data if item is not None]

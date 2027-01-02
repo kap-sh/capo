@@ -41,43 +41,43 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_compute_optimizer_automation.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "ForbiddenException":
-            raise capo_compute_optimizer_automation.errors.forbidden_exception.ForbiddenException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.forbidden_exception.ForbiddenException._from_cbor(
                 data, message, response=response
             )
         case "IdempotencyTokenInUseException":
-            raise capo_compute_optimizer_automation.errors.idempotency_token_in_use_exception.IdempotencyTokenInUseException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.idempotency_token_in_use_exception.IdempotencyTokenInUseException._from_cbor(
                 data, message, response=response
             )
         case "IdempotentParameterMismatchException":
-            raise capo_compute_optimizer_automation.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.idempotent_parameter_mismatch_exception.IdempotentParameterMismatchException._from_cbor(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "InvalidParameterValueException":
-            raise capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_cbor(
                 data, message, response=response
             )
         case "OptInRequiredException":
-            raise capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.opt_in_required_exception.OptInRequiredException._from_cbor(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.service_unavailable_exception.ServiceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_compute_optimizer_automation.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -149,7 +149,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_request.serialize_cbor(
+        capo_compute_optimizer_automation.types.delete_organization_enrollment_configuration_request._serialize_cbor(
             input_
         )
     )

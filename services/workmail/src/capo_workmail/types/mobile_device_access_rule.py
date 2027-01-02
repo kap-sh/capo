@@ -66,7 +66,7 @@ class MobileDeviceAccessRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
+def _deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
     out: MobileDeviceAccessRule = {}  # type: ignore[typeddict-item]
     if data.get("MobileDeviceAccessRuleId") is not None:
         out["mobile_device_access_rule_id"] = data["MobileDeviceAccessRuleId"]
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.mobile_device_access_rule_effect
 
         out["effect"] = (
-            capo_workmail.types.mobile_device_access_rule_effect.deserialize_aws_json_1_1(
+            capo_workmail.types.mobile_device_access_rule_effect._deserialize_aws_json_1_1(
                 data["Effect"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_type_list
 
         out["device_types"] = (
-            capo_workmail.types.device_type_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_type_list._deserialize_aws_json_1_1(
                 data["DeviceTypes"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_type_list
 
         out["not_device_types"] = (
-            capo_workmail.types.device_type_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_type_list._deserialize_aws_json_1_1(
                 data["NotDeviceTypes"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_model_list
 
         out["device_models"] = (
-            capo_workmail.types.device_model_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_model_list._deserialize_aws_json_1_1(
                 data["DeviceModels"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_model_list
 
         out["not_device_models"] = (
-            capo_workmail.types.device_model_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_model_list._deserialize_aws_json_1_1(
                 data["NotDeviceModels"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_operating_system_list
 
         out["device_operating_systems"] = (
-            capo_workmail.types.device_operating_system_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_operating_system_list._deserialize_aws_json_1_1(
                 data["DeviceOperatingSystems"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_operating_system_list
 
         out["not_device_operating_systems"] = (
-            capo_workmail.types.device_operating_system_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_operating_system_list._deserialize_aws_json_1_1(
                 data["NotDeviceOperatingSystems"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_user_agent_list
 
         out["device_user_agents"] = (
-            capo_workmail.types.device_user_agent_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_user_agent_list._deserialize_aws_json_1_1(
                 data["DeviceUserAgents"]
             )
         )
@@ -142,20 +142,20 @@ def deserialize_aws_json_1_1(data: dict) -> MobileDeviceAccessRule:
         import capo_workmail.types.device_user_agent_list
 
         out["not_device_user_agents"] = (
-            capo_workmail.types.device_user_agent_list.deserialize_aws_json_1_1(
+            capo_workmail.types.device_user_agent_list._deserialize_aws_json_1_1(
                 data["NotDeviceUserAgents"]
             )
         )
     if data.get("DateCreated") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_created"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_created"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateCreated"]
         )
     if data.get("DateModified") is not None:
         import capo_workmail.types.timestamp
 
-        out["date_modified"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["date_modified"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DateModified"]
         )
     return out

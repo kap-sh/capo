@@ -48,41 +48,41 @@ class GetPublicKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetPublicKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetPublicKeyResponse:
     out: GetPublicKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
     if data.get("PublicKey") is not None:
         import capo_kms.types.public_key_type
 
-        out["public_key"] = capo_kms.types.public_key_type.deserialize_aws_json_1_1(
+        out["public_key"] = capo_kms.types.public_key_type._deserialize_aws_json_1_1(
             data["PublicKey"]
         )
     if data.get("CustomerMasterKeySpec") is not None:
         import capo_kms.types.customer_master_key_spec
 
         out["customer_master_key_spec"] = (
-            capo_kms.types.customer_master_key_spec.deserialize_aws_json_1_1(
+            capo_kms.types.customer_master_key_spec._deserialize_aws_json_1_1(
                 data["CustomerMasterKeySpec"]
             )
         )
     if data.get("KeySpec") is not None:
         import capo_kms.types.key_spec
 
-        out["key_spec"] = capo_kms.types.key_spec.deserialize_aws_json_1_1(
+        out["key_spec"] = capo_kms.types.key_spec._deserialize_aws_json_1_1(
             data["KeySpec"]
         )
     if data.get("KeyUsage") is not None:
         import capo_kms.types.key_usage_type
 
-        out["key_usage"] = capo_kms.types.key_usage_type.deserialize_aws_json_1_1(
+        out["key_usage"] = capo_kms.types.key_usage_type._deserialize_aws_json_1_1(
             data["KeyUsage"]
         )
     if data.get("EncryptionAlgorithms") is not None:
         import capo_kms.types.encryption_algorithm_spec_list
 
         out["encryption_algorithms"] = (
-            capo_kms.types.encryption_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.encryption_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["EncryptionAlgorithms"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPublicKeyResponse:
         import capo_kms.types.signing_algorithm_spec_list
 
         out["signing_algorithms"] = (
-            capo_kms.types.signing_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.signing_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["SigningAlgorithms"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPublicKeyResponse:
         import capo_kms.types.key_agreement_algorithm_spec_list
 
         out["key_agreement_algorithms"] = (
-            capo_kms.types.key_agreement_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.key_agreement_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["KeyAgreementAlgorithms"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetPublicKeyResponse:
         import capo_kms.types.encapsulation_algorithm_spec_list
 
         out["encapsulation_algorithms"] = (
-            capo_kms.types.encapsulation_algorithm_spec_list.deserialize_aws_json_1_1(
+            capo_kms.types.encapsulation_algorithm_spec_list._deserialize_aws_json_1_1(
                 data["EncapsulationAlgorithms"]
             )
         )

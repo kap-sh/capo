@@ -127,7 +127,7 @@ class GatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_target_request
 
-            return capo_bedrock_agentcore_control.types.create_gateway_target_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_target_request._redact_sensitive(
                 input_
             )
 
@@ -136,11 +136,11 @@ class GatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.create_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGatewayTarget",
@@ -215,7 +215,7 @@ class GatewayTargetResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGatewayTarget")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_target_request.DeleteGatewayTargetRequest = {
@@ -272,11 +272,11 @@ class GatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.get_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGatewayTarget", redact_output=_redact_output),
         )
@@ -340,11 +340,11 @@ class GatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_gateway_targets_response
 
-            return capo_bedrock_agentcore_control.types.list_gateway_targets_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_gateway_targets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGatewayTargets", redact_output=_redact_output),
         )
@@ -407,11 +407,11 @@ class GatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response
 
-            return capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("SynchronizeGatewayTargets", redact_output=_redact_output),
         )
@@ -496,7 +496,7 @@ class GatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_target_request
 
-            return capo_bedrock_agentcore_control.types.update_gateway_target_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_target_request._redact_sensitive(
                 input_
             )
 
@@ -505,11 +505,11 @@ class GatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.update_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGatewayTarget",
@@ -622,7 +622,7 @@ class AsyncGatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_target_request
 
-            return capo_bedrock_agentcore_control.types.create_gateway_target_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_target_request._redact_sensitive(
                 input_
             )
 
@@ -631,11 +631,11 @@ class AsyncGatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.create_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateGatewayTarget",
@@ -711,7 +711,7 @@ class AsyncGatewayTargetResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteGatewayTarget")
         )
         input_: capo_bedrock_agentcore_control.types.delete_gateway_target_request.DeleteGatewayTargetRequest = {
@@ -769,11 +769,11 @@ class AsyncGatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.get_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetGatewayTarget", redact_output=_redact_output),
         )
@@ -838,11 +838,11 @@ class AsyncGatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_gateway_targets_response
 
-            return capo_bedrock_agentcore_control.types.list_gateway_targets_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_gateway_targets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListGatewayTargets", redact_output=_redact_output),
         )
@@ -906,11 +906,11 @@ class AsyncGatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response
 
-            return capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.synchronize_gateway_targets_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("SynchronizeGatewayTargets", redact_output=_redact_output),
         )
@@ -996,7 +996,7 @@ class AsyncGatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_target_request
 
-            return capo_bedrock_agentcore_control.types.update_gateway_target_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_target_request._redact_sensitive(
                 input_
             )
 
@@ -1005,11 +1005,11 @@ class AsyncGatewayTargetResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_gateway_target_response
 
-            return capo_bedrock_agentcore_control.types.update_gateway_target_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_gateway_target_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateGatewayTarget",

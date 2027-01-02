@@ -27,12 +27,12 @@ class S3Grantee(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: S3Grantee, parent: Element, tag: str) -> None:
+def _serialize_xml(value: S3Grantee, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "type_identifier" in value:
         import capo_s3_control.types.s3_grantee_type_identifier
 
-        capo_s3_control.types.s3_grantee_type_identifier.serialize_xml(
+        capo_s3_control.types.s3_grantee_type_identifier._serialize_xml(
             value["type_identifier"], el, "TypeIdentifier"
         )
     if "identifier" in value:
@@ -41,14 +41,14 @@ def serialize_xml(value: S3Grantee, parent: Element, tag: str) -> None:
         SubElement(el, "DisplayName").text = str(value["display_name"])
 
 
-def deserialize_xml(el: Element) -> S3Grantee:
+def _deserialize_xml(el: Element) -> S3Grantee:
     out: S3Grantee = {}  # type: ignore[typeddict-item]
     child_type_identifier = el.find("TypeIdentifier")
     if child_type_identifier is not None:
         import capo_s3_control.types.s3_grantee_type_identifier
 
         out["type_identifier"] = (
-            capo_s3_control.types.s3_grantee_type_identifier.deserialize_xml(
+            capo_s3_control.types.s3_grantee_type_identifier._deserialize_xml(
                 child_type_identifier
             )
         )

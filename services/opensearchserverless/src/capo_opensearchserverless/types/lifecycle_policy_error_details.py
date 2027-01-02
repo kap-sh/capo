@@ -11,7 +11,7 @@ LifecyclePolicyErrorDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> LifecyclePolicyErrorDetails:
+def _deserialize_aws_json_1_0(data: list) -> LifecyclePolicyErrorDetails:
     import capo_opensearchserverless.types.lifecycle_policy_error_detail
 
     out: LifecyclePolicyErrorDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> LifecyclePolicyErrorDetails:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.lifecycle_policy_error_detail.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.lifecycle_policy_error_detail._deserialize_aws_json_1_0(
                 item
             )
         )

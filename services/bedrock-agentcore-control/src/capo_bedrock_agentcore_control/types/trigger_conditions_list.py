@@ -11,7 +11,7 @@ TriggerConditionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TriggerConditionsList:
+def _deserialize_json(data: list) -> TriggerConditionsList:
     import capo_bedrock_agentcore_control.types.trigger_condition
 
     out: TriggerConditionsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> TriggerConditionsList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.trigger_condition.deserialize_json(
+            capo_bedrock_agentcore_control.types.trigger_condition._deserialize_json(
                 item
             )
         )

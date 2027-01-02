@@ -21,13 +21,13 @@ class InvokeGuardrailChecksResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeGuardrailChecksResponse:
+def _deserialize_json(data: dict) -> InvokeGuardrailChecksResponse:
     out: InvokeGuardrailChecksResponse = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_bedrock_runtime.types.guardrail_checks_results
 
         out["results"] = (
-            capo_bedrock_runtime.types.guardrail_checks_results.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_results._deserialize_json(
                 data["results"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> InvokeGuardrailChecksResponse:
         import capo_bedrock_runtime.types.guardrail_checks_usage_results
 
         out["usage"] = (
-            capo_bedrock_runtime.types.guardrail_checks_usage_results.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_usage_results._deserialize_json(
                 data["usage"]
             )
         )

@@ -26,7 +26,7 @@ class TargetResourceType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetResourceType:
+def _deserialize_json(data: dict) -> TargetResourceType:
     out: TargetResourceType = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> TargetResourceType:
         import capo_fis.types.target_resource_type_parameter_map
 
         out["parameters"] = (
-            capo_fis.types.target_resource_type_parameter_map.deserialize_json(
+            capo_fis.types.target_resource_type_parameter_map._deserialize_json(
                 data["parameters"]
             )
         )

@@ -19,12 +19,12 @@ class StartRecoveryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartRecoveryRequest) -> dict:
+def _serialize_json(value: StartRecoveryRequest) -> dict:
     out: dict = {}
     import capo_drs.types.start_recovery_request_source_servers
 
     out["sourceServers"] = (
-        capo_drs.types.start_recovery_request_source_servers.serialize_json(
+        capo_drs.types.start_recovery_request_source_servers._serialize_json(
             value["source_servers"]
         )
     )
@@ -33,11 +33,11 @@ def serialize_json(value: StartRecoveryRequest) -> dict:
     if "tags" in value:
         import capo_drs.types.tags_map
 
-        out["tags"] = capo_drs.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_drs.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: StartRecoveryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartRecoveryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

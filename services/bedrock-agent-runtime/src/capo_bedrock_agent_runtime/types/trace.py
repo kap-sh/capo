@@ -64,12 +64,12 @@ Trace: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Trace:
+def _deserialize_json(data: dict) -> Trace:
     if data.get("guardrailTrace") is not None:
         import capo_bedrock_agent_runtime.types.guardrail_trace
 
         return {
-            "guardrailTrace": capo_bedrock_agent_runtime.types.guardrail_trace.deserialize_json(
+            "guardrailTrace": capo_bedrock_agent_runtime.types.guardrail_trace._deserialize_json(
                 data["guardrailTrace"]
             )
         }
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> Trace:
         import capo_bedrock_agent_runtime.types.pre_processing_trace
 
         return {
-            "preProcessingTrace": capo_bedrock_agent_runtime.types.pre_processing_trace.deserialize_json(
+            "preProcessingTrace": capo_bedrock_agent_runtime.types.pre_processing_trace._deserialize_json(
                 data["preProcessingTrace"]
             )
         }
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Trace:
         import capo_bedrock_agent_runtime.types.orchestration_trace
 
         return {
-            "orchestrationTrace": capo_bedrock_agent_runtime.types.orchestration_trace.deserialize_json(
+            "orchestrationTrace": capo_bedrock_agent_runtime.types.orchestration_trace._deserialize_json(
                 data["orchestrationTrace"]
             )
         }
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> Trace:
         import capo_bedrock_agent_runtime.types.post_processing_trace
 
         return {
-            "postProcessingTrace": capo_bedrock_agent_runtime.types.post_processing_trace.deserialize_json(
+            "postProcessingTrace": capo_bedrock_agent_runtime.types.post_processing_trace._deserialize_json(
                 data["postProcessingTrace"]
             )
         }
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> Trace:
         import capo_bedrock_agent_runtime.types.routing_classifier_trace
 
         return {
-            "routingClassifierTrace": capo_bedrock_agent_runtime.types.routing_classifier_trace.deserialize_json(
+            "routingClassifierTrace": capo_bedrock_agent_runtime.types.routing_classifier_trace._deserialize_json(
                 data["routingClassifierTrace"]
             )
         }
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> Trace:
         import capo_bedrock_agent_runtime.types.failure_trace
 
         return {
-            "failureTrace": capo_bedrock_agent_runtime.types.failure_trace.deserialize_json(
+            "failureTrace": capo_bedrock_agent_runtime.types.failure_trace._deserialize_json(
                 data["failureTrace"]
             )
         }
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> Trace:
         import capo_bedrock_agent_runtime.types.custom_orchestration_trace
 
         return {
-            "customOrchestrationTrace": capo_bedrock_agent_runtime.types.custom_orchestration_trace.deserialize_json(
+            "customOrchestrationTrace": capo_bedrock_agent_runtime.types.custom_orchestration_trace._deserialize_json(
                 data["customOrchestrationTrace"]
             )
         }

@@ -16,26 +16,26 @@ class WafConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafConfiguration) -> dict:
+def _serialize_json(value: WafConfiguration) -> dict:
     out: dict = {}
     if "failure_mode" in value:
         import capo_bedrock_agentcore_control.types.waf_failure_mode
 
         out["failureMode"] = (
-            capo_bedrock_agentcore_control.types.waf_failure_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.waf_failure_mode._serialize_json(
                 value["failure_mode"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WafConfiguration:
+def _deserialize_json(data: dict) -> WafConfiguration:
     out: WafConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("failureMode") is not None:
         import capo_bedrock_agentcore_control.types.waf_failure_mode
 
         out["failure_mode"] = (
-            capo_bedrock_agentcore_control.types.waf_failure_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.waf_failure_mode._deserialize_json(
                 data["failureMode"]
             )
         )

@@ -18,7 +18,7 @@ class CustomModelUnits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CustomModelUnits:
+def _deserialize_json(data: dict) -> CustomModelUnits:
     out: CustomModelUnits = {}  # type: ignore[typeddict-item]
     if data.get("customModelUnitsPerModelCopy") is not None:
         out["custom_model_units_per_model_copy"] = data["customModelUnitsPerModelCopy"]

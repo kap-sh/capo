@@ -9,5 +9,5 @@ ResourceSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceSourceType:
+def _deserialize_json(data: str) -> ResourceSourceType:
     return cast(ResourceSourceType, data)

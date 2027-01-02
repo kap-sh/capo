@@ -21,7 +21,7 @@ class SelfManagedInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SelfManagedInput) -> dict:
+def _serialize_json(value: SelfManagedInput) -> dict:
     out: dict = {}
     out["resourceConfigurationId"] = value["resource_configuration_id"]
     if "certificate" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: SelfManagedInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SelfManagedInput) -> dict[str, Any]:
+def _redact_sensitive(value: SelfManagedInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "certificate" in value:
         out["certificate"] = "*** Sensitive Data Redacted ***"

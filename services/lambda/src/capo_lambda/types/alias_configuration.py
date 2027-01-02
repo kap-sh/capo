@@ -31,7 +31,7 @@ class AliasConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AliasConfiguration:
+def _deserialize_json(data: dict) -> AliasConfiguration:
     out: AliasConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AliasArn") is not None:
         out["alias_arn"] = data["AliasArn"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AliasConfiguration:
         import capo_lambda.types.alias_routing_configuration
 
         out["routing_config"] = (
-            capo_lambda.types.alias_routing_configuration.deserialize_json(
+            capo_lambda.types.alias_routing_configuration._deserialize_json(
                 data["RoutingConfig"]
             )
         )

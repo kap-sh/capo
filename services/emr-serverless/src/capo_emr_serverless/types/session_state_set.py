@@ -11,5 +11,5 @@ SessionStateSet: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionStateSet) -> list:
+def _serialize_json(value: SessionStateSet) -> list:
     return list(value)

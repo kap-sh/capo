@@ -16,13 +16,13 @@ class DetectDominantLanguageResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectDominantLanguageResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectDominantLanguageResponse:
     out: DetectDominantLanguageResponse = {}  # type: ignore[typeddict-item]
     if data.get("Languages") is not None:
         import capo_comprehend.types.list_of_dominant_languages
 
         out["languages"] = (
-            capo_comprehend.types.list_of_dominant_languages.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_dominant_languages._deserialize_aws_json_1_1(
                 data["Languages"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> DetectDominantLanguageResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DetectDominantLanguageResponse:
+def _deserialize_cbor(data: dict) -> DetectDominantLanguageResponse:
     out: DetectDominantLanguageResponse = {}  # type: ignore[typeddict-item]
     if data.get("Languages") is not None:
         import capo_comprehend.types.list_of_dominant_languages
 
         out["languages"] = (
-            capo_comprehend.types.list_of_dominant_languages.deserialize_cbor(
+            capo_comprehend.types.list_of_dominant_languages._deserialize_cbor(
                 data["Languages"]
             )
         )

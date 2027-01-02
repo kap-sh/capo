@@ -12,9 +12,9 @@ XavcFramerateConversionAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: XavcFramerateConversionAlgorithm) -> str:
+def _serialize_json(value: XavcFramerateConversionAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> XavcFramerateConversionAlgorithm:
+def _deserialize_json(data: str) -> XavcFramerateConversionAlgorithm:
     return cast(XavcFramerateConversionAlgorithm, data)

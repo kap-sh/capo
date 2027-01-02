@@ -11,12 +11,14 @@ ConfigurationPolicyAssociationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationPolicyAssociationsList) -> list:
+def _serialize_json(value: ConfigurationPolicyAssociationsList) -> list:
     import capo_securityhub.types.configuration_policy_association
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.configuration_policy_association.serialize_json(item)
+            capo_securityhub.types.configuration_policy_association._serialize_json(
+                item
+            )
         )
     return out

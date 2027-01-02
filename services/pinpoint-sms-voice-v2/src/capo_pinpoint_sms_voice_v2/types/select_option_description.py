@@ -13,7 +13,7 @@ class SelectOptionDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SelectOptionDescription:
+def _deserialize_aws_json_1_0(data: dict) -> SelectOptionDescription:
     out: SelectOptionDescription = {}  # type: ignore[typeddict-item]
     if data.get("Option") is not None:
         out["option"] = data["Option"]

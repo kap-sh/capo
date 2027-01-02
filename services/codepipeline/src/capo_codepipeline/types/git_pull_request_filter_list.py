@@ -11,18 +11,20 @@ GitPullRequestFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitPullRequestFilterList) -> list:
+def _serialize_aws_json_1_1(value: GitPullRequestFilterList) -> list:
     import capo_codepipeline.types.git_pull_request_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_codepipeline.types.git_pull_request_filter.serialize_aws_json_1_1(item)
+            capo_codepipeline.types.git_pull_request_filter._serialize_aws_json_1_1(
+                item
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> GitPullRequestFilterList:
+def _deserialize_aws_json_1_1(data: list) -> GitPullRequestFilterList:
     import capo_codepipeline.types.git_pull_request_filter
 
     out: GitPullRequestFilterList = []
@@ -30,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> GitPullRequestFilterList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.git_pull_request_filter.deserialize_aws_json_1_1(
+            capo_codepipeline.types.git_pull_request_filter._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -38,16 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> GitPullRequestFilterList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitPullRequestFilterList) -> list:
+def _serialize_cbor(value: GitPullRequestFilterList) -> list:
     import capo_codepipeline.types.git_pull_request_filter
 
     out: list = []
     for item in value:
-        out.append(capo_codepipeline.types.git_pull_request_filter.serialize_cbor(item))
+        out.append(
+            capo_codepipeline.types.git_pull_request_filter._serialize_cbor(item)
+        )
     return out
 
 
-def deserialize_cbor(data: list) -> GitPullRequestFilterList:
+def _deserialize_cbor(data: list) -> GitPullRequestFilterList:
     import capo_codepipeline.types.git_pull_request_filter
 
     out: GitPullRequestFilterList = []
@@ -55,6 +59,6 @@ def deserialize_cbor(data: list) -> GitPullRequestFilterList:
         if item is None:
             continue
         out.append(
-            capo_codepipeline.types.git_pull_request_filter.deserialize_cbor(item)
+            capo_codepipeline.types.git_pull_request_filter._deserialize_cbor(item)
         )
     return out

@@ -24,13 +24,13 @@ class ListFoldersForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFoldersForResourceResponse:
+def _deserialize_json(data: dict) -> ListFoldersForResourceResponse:
     out: ListFoldersForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Folders") is not None:
         import capo_quicksight.types.folders_for_resource_arn_list
 
         out["folders"] = (
-            capo_quicksight.types.folders_for_resource_arn_list.deserialize_json(
+            capo_quicksight.types.folders_for_resource_arn_list._deserialize_json(
                 data["Folders"]
             )
         )

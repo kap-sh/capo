@@ -18,7 +18,7 @@ class DeleteVirtualEdgeNetworkGatewayRoutesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteVirtualEdgeNetworkGatewayRoutesResult:
+def _deserialize_ec2_query(el: Element) -> DeleteVirtualEdgeNetworkGatewayRoutesResult:
     out: DeleteVirtualEdgeNetworkGatewayRoutesResult = {}  # type: ignore[typeddict-item]
     child_virtual_edge_network_gateway_routes = el.find(
         "virtualEdgeNetworkGatewayRouteSet"
@@ -27,7 +27,7 @@ def deserialize_ec2_query(el: Element) -> DeleteVirtualEdgeNetworkGatewayRoutesR
         import capo_ec2.types.virtual_edge_network_gateway_route_list
 
         out["virtual_edge_network_gateway_routes"] = (
-            capo_ec2.types.virtual_edge_network_gateway_route_list.deserialize_ec2_query(
+            capo_ec2.types.virtual_edge_network_gateway_route_list._deserialize_ec2_query(
                 child_virtual_edge_network_gateway_routes
             )
         )

@@ -16,7 +16,7 @@ class IKEVersionsListValue(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IKEVersionsListValue:
+def _deserialize_ec2_query(el: Element) -> IKEVersionsListValue:
     out: IKEVersionsListValue = {}  # type: ignore[typeddict-item]
     child_value = el.find("value")
     if child_value is not None:

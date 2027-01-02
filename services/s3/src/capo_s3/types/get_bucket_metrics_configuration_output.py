@@ -18,14 +18,14 @@ class GetBucketMetricsConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketMetricsConfigurationOutput:
+def _deserialize_xml(el: Element) -> GetBucketMetricsConfigurationOutput:
     out: GetBucketMetricsConfigurationOutput = {}  # type: ignore[typeddict-item]
     child_metrics_configuration = el.find("MetricsConfiguration")
     if child_metrics_configuration is not None:
         import capo_s3.types.metrics_configuration
 
         out["metrics_configuration"] = (
-            capo_s3.types.metrics_configuration.deserialize_xml(
+            capo_s3.types.metrics_configuration._deserialize_xml(
                 child_metrics_configuration
             )
         )

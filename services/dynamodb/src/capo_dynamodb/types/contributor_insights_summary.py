@@ -27,7 +27,7 @@ class ContributorInsightsSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContributorInsightsSummary:
+def _deserialize_aws_json_1_0(data: dict) -> ContributorInsightsSummary:
     out: ContributorInsightsSummary = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContributorInsightsSummary:
         import capo_dynamodb.types.contributor_insights_status
 
         out["contributor_insights_status"] = (
-            capo_dynamodb.types.contributor_insights_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_status._deserialize_aws_json_1_0(
                 data["ContributorInsightsStatus"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContributorInsightsSummary:
         import capo_dynamodb.types.contributor_insights_mode
 
         out["contributor_insights_mode"] = (
-            capo_dynamodb.types.contributor_insights_mode.deserialize_aws_json_1_0(
+            capo_dynamodb.types.contributor_insights_mode._deserialize_aws_json_1_0(
                 data["ContributorInsightsMode"]
             )
         )

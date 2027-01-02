@@ -10,9 +10,9 @@ AvcIntraUhdQualityTuningLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AvcIntraUhdQualityTuningLevel) -> str:
+def _serialize_json(value: AvcIntraUhdQualityTuningLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AvcIntraUhdQualityTuningLevel:
+def _deserialize_json(data: str) -> AvcIntraUhdQualityTuningLevel:
     return cast(AvcIntraUhdQualityTuningLevel, data)

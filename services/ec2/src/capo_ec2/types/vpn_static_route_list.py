@@ -11,19 +11,19 @@ VpnStaticRouteList: TypeAlias = list["capo_ec2.types.vpn_static_route.VpnStaticR
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnStaticRouteList:
+def _deserialize_ec2_query(el: Element) -> VpnStaticRouteList:
     import capo_ec2.types.vpn_static_route
 
     out: VpnStaticRouteList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.vpn_static_route.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpn_static_route._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> VpnStaticRouteList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> VpnStaticRouteList:
     import capo_ec2.types.vpn_static_route
 
     out: VpnStaticRouteList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.vpn_static_route.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.vpn_static_route._deserialize_ec2_query(child))
     return out

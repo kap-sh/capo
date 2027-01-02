@@ -11,9 +11,9 @@ TimecodeConfigSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimecodeConfigSource) -> str:
+def _serialize_json(value: TimecodeConfigSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimecodeConfigSource:
+def _deserialize_json(data: str) -> TimecodeConfigSource:
     return cast(TimecodeConfigSource, data)

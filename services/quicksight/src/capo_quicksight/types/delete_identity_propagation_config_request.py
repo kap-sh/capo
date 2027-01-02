@@ -17,6 +17,6 @@ class DeleteIdentityPropagationConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIdentityPropagationConfigRequest) -> dict:
+def _serialize_json(value: DeleteIdentityPropagationConfigRequest) -> dict:
     out: dict = {}
     return out

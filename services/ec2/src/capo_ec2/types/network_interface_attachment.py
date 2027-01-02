@@ -41,13 +41,13 @@ class NetworkInterfaceAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInterfaceAttachment:
+def _deserialize_ec2_query(el: Element) -> NetworkInterfaceAttachment:
     out: NetworkInterfaceAttachment = {}  # type: ignore[typeddict-item]
     child_attach_time = el.find("attachTime")
     if child_attach_time is not None:
         import capo_ec2.types.date_time
 
-        out["attach_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["attach_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_attach_time
         )
     child_attachment_id = el.find("attachmentId")
@@ -74,7 +74,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterfaceAttachment:
     if child_status is not None:
         import capo_ec2.types.attachment_status
 
-        out["status"] = capo_ec2.types.attachment_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.attachment_status._deserialize_ec2_query(
             child_status
         )
     child_ena_srd_specification = el.find("enaSrdSpecification")
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInterfaceAttachment:
         import capo_ec2.types.attachment_ena_srd_specification
 
         out["ena_srd_specification"] = (
-            capo_ec2.types.attachment_ena_srd_specification.deserialize_ec2_query(
+            capo_ec2.types.attachment_ena_srd_specification._deserialize_ec2_query(
                 child_ena_srd_specification
             )
         )

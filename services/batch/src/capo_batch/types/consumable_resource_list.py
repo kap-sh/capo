@@ -11,18 +11,18 @@ ConsumableResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumableResourceList) -> list:
+def _serialize_json(value: ConsumableResourceList) -> list:
     import capo_batch.types.consumable_resource_requirement
 
     out: list = []
     for item in value:
         out.append(
-            capo_batch.types.consumable_resource_requirement.serialize_json(item)
+            capo_batch.types.consumable_resource_requirement._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ConsumableResourceList:
+def _deserialize_json(data: list) -> ConsumableResourceList:
     import capo_batch.types.consumable_resource_requirement
 
     out: ConsumableResourceList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ConsumableResourceList:
         if item is None:
             continue
         out.append(
-            capo_batch.types.consumable_resource_requirement.deserialize_json(item)
+            capo_batch.types.consumable_resource_requirement._deserialize_json(item)
         )
     return out

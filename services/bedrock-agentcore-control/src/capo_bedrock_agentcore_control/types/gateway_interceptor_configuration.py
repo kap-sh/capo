@@ -32,19 +32,19 @@ class GatewayInterceptorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayInterceptorConfiguration) -> dict:
+def _serialize_json(value: GatewayInterceptorConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.interceptor_configuration
 
     out["interceptor"] = (
-        capo_bedrock_agentcore_control.types.interceptor_configuration.serialize_json(
+        capo_bedrock_agentcore_control.types.interceptor_configuration._serialize_json(
             value["interceptor"]
         )
     )
     import capo_bedrock_agentcore_control.types.gateway_interception_points
 
     out["interceptionPoints"] = (
-        capo_bedrock_agentcore_control.types.gateway_interception_points.serialize_json(
+        capo_bedrock_agentcore_control.types.gateway_interception_points._serialize_json(
             value["interception_points"]
         )
     )
@@ -52,7 +52,7 @@ def serialize_json(value: GatewayInterceptorConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.interceptor_input_configuration
 
         out["inputConfiguration"] = (
-            capo_bedrock_agentcore_control.types.interceptor_input_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.interceptor_input_configuration._serialize_json(
                 value["input_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: GatewayInterceptorConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.response_interception_mode
 
         out["responseInterceptionMode"] = (
-            capo_bedrock_agentcore_control.types.response_interception_mode.serialize_json(
+            capo_bedrock_agentcore_control.types.response_interception_mode._serialize_json(
                 value["response_interception_mode"]
             )
         )
@@ -68,20 +68,20 @@ def serialize_json(value: GatewayInterceptorConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.response_streaming_configuration
 
         out["responseStreamingConfiguration"] = (
-            capo_bedrock_agentcore_control.types.response_streaming_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.response_streaming_configuration._serialize_json(
                 value["response_streaming_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GatewayInterceptorConfiguration:
+def _deserialize_json(data: dict) -> GatewayInterceptorConfiguration:
     out: GatewayInterceptorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("interceptor") is not None:
         import capo_bedrock_agentcore_control.types.interceptor_configuration
 
         out["interceptor"] = (
-            capo_bedrock_agentcore_control.types.interceptor_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.interceptor_configuration._deserialize_json(
                 data["interceptor"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> GatewayInterceptorConfiguration:
         import capo_bedrock_agentcore_control.types.gateway_interception_points
 
         out["interception_points"] = (
-            capo_bedrock_agentcore_control.types.gateway_interception_points.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_interception_points._deserialize_json(
                 data["interceptionPoints"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> GatewayInterceptorConfiguration:
         import capo_bedrock_agentcore_control.types.interceptor_input_configuration
 
         out["input_configuration"] = (
-            capo_bedrock_agentcore_control.types.interceptor_input_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.interceptor_input_configuration._deserialize_json(
                 data["inputConfiguration"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> GatewayInterceptorConfiguration:
         import capo_bedrock_agentcore_control.types.response_interception_mode
 
         out["response_interception_mode"] = (
-            capo_bedrock_agentcore_control.types.response_interception_mode.deserialize_json(
+            capo_bedrock_agentcore_control.types.response_interception_mode._deserialize_json(
                 data["responseInterceptionMode"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> GatewayInterceptorConfiguration:
         import capo_bedrock_agentcore_control.types.response_streaming_configuration
 
         out["response_streaming_configuration"] = (
-            capo_bedrock_agentcore_control.types.response_streaming_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.response_streaming_configuration._deserialize_json(
                 data["responseStreamingConfiguration"]
             )
         )

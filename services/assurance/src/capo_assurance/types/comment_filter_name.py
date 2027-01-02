@@ -7,5 +7,5 @@ CommentFilterName: TypeAlias = Literal["task-id",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CommentFilterName) -> str:
+def _serialize_cbor(value: CommentFilterName) -> str:
     return value

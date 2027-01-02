@@ -11,12 +11,12 @@ CommandInvocationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CommandInvocationList:
+def _deserialize_aws_json_1_1(data: list) -> CommandInvocationList:
     import capo_ssm.types.command_invocation
 
     out: CommandInvocationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.command_invocation.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.command_invocation._deserialize_aws_json_1_1(item))
     return out

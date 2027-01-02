@@ -14,7 +14,7 @@ class DisassociateMemberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateMemberRequest) -> dict:
+def _serialize_json(value: DisassociateMemberRequest) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     return out

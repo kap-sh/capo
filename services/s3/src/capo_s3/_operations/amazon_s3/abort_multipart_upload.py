@@ -47,7 +47,7 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "NoSuchUpload":
-            raise capo_s3.errors.no_such_upload.NoSuchUpload.from_xml(
+            raise capo_s3.errors.no_such_upload.NoSuchUpload._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
 ) -> capo_s3.types.abort_multipart_upload_output.AbortMultipartUploadOutput:
     out: capo_s3.types.abort_multipart_upload_output.AbortMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_s3.types.abort_multipart_upload_output.AbortMultipartUploadOutput:
     out: capo_s3.types.abort_multipart_upload_output.AbortMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     if "x-amz-version-id" in response.headers:
@@ -151,7 +151,7 @@ def build_request(
         params.append(("uploadId", input_["upload_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:

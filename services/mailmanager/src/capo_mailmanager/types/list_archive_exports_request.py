@@ -20,7 +20,7 @@ class ListArchiveExportsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListArchiveExportsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListArchiveExportsRequest) -> dict:
     out: dict = {}
     out["ArchiveId"] = value["archive_id"]
     if "next_token" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: ListArchiveExportsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListArchiveExportsRequest) -> dict:
+def _serialize_cbor(value: ListArchiveExportsRequest) -> dict:
     out: dict = {}
     out["ArchiveId"] = value["archive_id"]
     if "next_token" in value:

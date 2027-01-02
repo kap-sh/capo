@@ -39,7 +39,7 @@ class CreateAndAttachS3AccessPointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointRequest) -> dict:
         import capo_fsx.types.s3_access_point_attachment_type
 
         out["Type"] = (
-            capo_fsx.types.s3_access_point_attachment_type.serialize_aws_json_1_1(
+            capo_fsx.types.s3_access_point_attachment_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointRequest) -> dict:
         import capo_fsx.types.create_and_attach_s3_access_point_open_zfs_configuration
 
         out["OpenZFSConfiguration"] = (
-            capo_fsx.types.create_and_attach_s3_access_point_open_zfs_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_and_attach_s3_access_point_open_zfs_configuration._serialize_aws_json_1_1(
                 value["open_zfs_configuration"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointRequest) -> dict:
         import capo_fsx.types.create_and_attach_s3_access_point_ontap_configuration
 
         out["OntapConfiguration"] = (
-            capo_fsx.types.create_and_attach_s3_access_point_ontap_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_and_attach_s3_access_point_ontap_configuration._serialize_aws_json_1_1(
                 value["ontap_configuration"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: CreateAndAttachS3AccessPointRequest) -> dict:
         import capo_fsx.types.create_and_attach_s3_access_point_s3_configuration
 
         out["S3AccessPoint"] = (
-            capo_fsx.types.create_and_attach_s3_access_point_s3_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.create_and_attach_s3_access_point_s3_configuration._serialize_aws_json_1_1(
                 value["s3_access_point"]
             )
         )

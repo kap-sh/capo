@@ -29,12 +29,12 @@ class BatchDescribeMergeConflictsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDescribeMergeConflictsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDescribeMergeConflictsOutput:
     out: BatchDescribeMergeConflictsOutput = {}  # type: ignore[typeddict-item]
     if data.get("conflicts") is not None:
         import capo_codecommit.types.conflicts
 
-        out["conflicts"] = capo_codecommit.types.conflicts.deserialize_aws_json_1_1(
+        out["conflicts"] = capo_codecommit.types.conflicts._deserialize_aws_json_1_1(
             data["conflicts"]
         )
     else:
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDescribeMergeConflictsOutput:
         import capo_codecommit.types.batch_describe_merge_conflicts_errors
 
         out["errors"] = (
-            capo_codecommit.types.batch_describe_merge_conflicts_errors.deserialize_aws_json_1_1(
+            capo_codecommit.types.batch_describe_merge_conflicts_errors._deserialize_aws_json_1_1(
                 data["errors"]
             )
         )

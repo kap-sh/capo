@@ -14,20 +14,22 @@ class DescribeBuildOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBuildOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBuildOutput:
     out: DescribeBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("Build") is not None:
         import capo_gamelift.types.build
 
-        out["build"] = capo_gamelift.types.build.deserialize_aws_json_1_1(data["Build"])
+        out["build"] = capo_gamelift.types.build._deserialize_aws_json_1_1(
+            data["Build"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeBuildOutput:
+def _deserialize_cbor(data: dict) -> DescribeBuildOutput:
     out: DescribeBuildOutput = {}  # type: ignore[typeddict-item]
     if data.get("Build") is not None:
         import capo_gamelift.types.build
 
-        out["build"] = capo_gamelift.types.build.deserialize_cbor(data["Build"])
+        out["build"] = capo_gamelift.types.build._deserialize_cbor(data["Build"])
     return out

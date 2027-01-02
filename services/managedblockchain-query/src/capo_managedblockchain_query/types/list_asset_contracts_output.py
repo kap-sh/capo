@@ -19,13 +19,13 @@ class ListAssetContractsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAssetContractsOutput:
+def _deserialize_json(data: dict) -> ListAssetContractsOutput:
     out: ListAssetContractsOutput = {}  # type: ignore[typeddict-item]
     if data.get("contracts") is not None:
         import capo_managedblockchain_query.types.asset_contract_list
 
         out["contracts"] = (
-            capo_managedblockchain_query.types.asset_contract_list.deserialize_json(
+            capo_managedblockchain_query.types.asset_contract_list._deserialize_json(
                 data["contracts"]
             )
         )

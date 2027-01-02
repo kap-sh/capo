@@ -24,22 +24,24 @@ class CreateThemeData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateThemeData) -> dict:
+def _serialize_json(value: CreateThemeData) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_amplifyuibuilder.types.theme_values_list
 
-    out["values"] = capo_amplifyuibuilder.types.theme_values_list.serialize_json(
+    out["values"] = capo_amplifyuibuilder.types.theme_values_list._serialize_json(
         value["values"]
     )
     if "overrides" in value:
         import capo_amplifyuibuilder.types.theme_values_list
 
-        out["overrides"] = capo_amplifyuibuilder.types.theme_values_list.serialize_json(
-            value["overrides"]
+        out["overrides"] = (
+            capo_amplifyuibuilder.types.theme_values_list._serialize_json(
+                value["overrides"]
+            )
         )
     if "tags" in value:
         import capo_amplifyuibuilder.types.tags
 
-        out["tags"] = capo_amplifyuibuilder.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_amplifyuibuilder.types.tags._serialize_json(value["tags"])
     return out

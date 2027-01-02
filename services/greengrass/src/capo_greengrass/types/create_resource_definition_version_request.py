@@ -19,12 +19,12 @@ class CreateResourceDefinitionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateResourceDefinitionVersionRequest) -> dict:
+def _serialize_json(value: CreateResourceDefinitionVersionRequest) -> dict:
     out: dict = {}
     if "resources" in value:
         import capo_greengrass.types.__list_of_resource
 
-        out["Resources"] = capo_greengrass.types.__list_of_resource.serialize_json(
+        out["Resources"] = capo_greengrass.types.__list_of_resource._serialize_json(
             value["resources"]
         )
     return out

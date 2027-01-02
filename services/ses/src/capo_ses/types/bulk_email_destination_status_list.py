@@ -13,23 +13,25 @@ BulkEmailDestinationStatusList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BulkEmailDestinationStatusList:
+def _deserialize_query(el: Element) -> BulkEmailDestinationStatusList:
     import capo_ses.types.bulk_email_destination_status
 
     out: BulkEmailDestinationStatusList = []
     for child in el.findall("member"):
         out.append(
-            capo_ses.types.bulk_email_destination_status.deserialize_query(child)
+            capo_ses.types.bulk_email_destination_status._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> BulkEmailDestinationStatusList:
+def _deserialize_query_flat(
+    parent: Element, tag: str
+) -> BulkEmailDestinationStatusList:
     import capo_ses.types.bulk_email_destination_status
 
     out: BulkEmailDestinationStatusList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ses.types.bulk_email_destination_status.deserialize_query(child)
+            capo_ses.types.bulk_email_destination_status._deserialize_query(child)
         )
     return out

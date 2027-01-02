@@ -9,5 +9,5 @@ Sender: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Sender) -> str:
+def _serialize_json(value: Sender) -> str:
     return value

@@ -9,10 +9,10 @@ ExecutionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> ExecutionType:
+def _deserialize_aws_json_1_1(data: str) -> ExecutionType:
     return cast(ExecutionType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ExecutionType:
+def _deserialize_cbor(data: str) -> ExecutionType:
     return cast(ExecutionType, data)

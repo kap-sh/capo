@@ -75,7 +75,7 @@ class UserSearchSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserSearchSummary:
+def _deserialize_json(data: dict) -> UserSearchSummary:
     out: UserSearchSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -89,14 +89,14 @@ def deserialize_json(data: dict) -> UserSearchSummary:
         import capo_connect.types.user_identity_info_lite
 
         out["identity_info"] = (
-            capo_connect.types.user_identity_info_lite.deserialize_json(
+            capo_connect.types.user_identity_info_lite._deserialize_json(
                 data["IdentityInfo"]
             )
         )
     if data.get("PhoneConfig") is not None:
         import capo_connect.types.user_phone_config
 
-        out["phone_config"] = capo_connect.types.user_phone_config.deserialize_json(
+        out["phone_config"] = capo_connect.types.user_phone_config._deserialize_json(
             data["PhoneConfig"]
         )
     if data.get("RoutingProfileId") is not None:
@@ -105,21 +105,21 @@ def deserialize_json(data: dict) -> UserSearchSummary:
         import capo_connect.types.security_profile_ids
 
         out["security_profile_ids"] = (
-            capo_connect.types.security_profile_ids.deserialize_json(
+            capo_connect.types.security_profile_ids._deserialize_json(
                 data["SecurityProfileIds"]
             )
         )
     if data.get("Tags") is not None:
         import capo_connect.types.tag_map
 
-        out["tags"] = capo_connect.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_connect.types.tag_map._deserialize_json(data["Tags"])
     if data.get("Username") is not None:
         out["username"] = data["Username"]
     if data.get("AutoAcceptConfigs") is not None:
         import capo_connect.types.auto_accept_configs
 
         out["auto_accept_configs"] = (
-            capo_connect.types.auto_accept_configs.deserialize_json(
+            capo_connect.types.auto_accept_configs._deserialize_json(
                 data["AutoAcceptConfigs"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> UserSearchSummary:
         import capo_connect.types.after_contact_work_configs
 
         out["after_contact_work_configs"] = (
-            capo_connect.types.after_contact_work_configs.deserialize_json(
+            capo_connect.types.after_contact_work_configs._deserialize_json(
                 data["AfterContactWorkConfigs"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> UserSearchSummary:
         import capo_connect.types.phone_number_configs
 
         out["phone_number_configs"] = (
-            capo_connect.types.phone_number_configs.deserialize_json(
+            capo_connect.types.phone_number_configs._deserialize_json(
                 data["PhoneNumberConfigs"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> UserSearchSummary:
         import capo_connect.types.persistent_connection_configs
 
         out["persistent_connection_configs"] = (
-            capo_connect.types.persistent_connection_configs.deserialize_json(
+            capo_connect.types.persistent_connection_configs._deserialize_json(
                 data["PersistentConnectionConfigs"]
             )
         )
@@ -151,34 +151,34 @@ def deserialize_json(data: dict) -> UserSearchSummary:
         import capo_connect.types.voice_enhancement_configs
 
         out["voice_enhancement_configs"] = (
-            capo_connect.types.voice_enhancement_configs.deserialize_json(
+            capo_connect.types.voice_enhancement_configs._deserialize_json(
                 data["VoiceEnhancementConfigs"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UserSearchSummary) -> dict[str, Any]:
+def _redact_sensitive(value: UserSearchSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "identity_info" in value:
         import capo_connect.types.user_identity_info_lite
 
         out["identity_info"] = (
-            capo_connect.types.user_identity_info_lite.redact_sensitive(
+            capo_connect.types.user_identity_info_lite._redact_sensitive(
                 value["identity_info"]
             )
         )
     if "phone_config" in value:
         import capo_connect.types.user_phone_config
 
-        out["phone_config"] = capo_connect.types.user_phone_config.redact_sensitive(
+        out["phone_config"] = capo_connect.types.user_phone_config._redact_sensitive(
             value["phone_config"]
         )
     if "phone_number_configs" in value:
         import capo_connect.types.phone_number_configs
 
         out["phone_number_configs"] = (
-            capo_connect.types.phone_number_configs.redact_sensitive(
+            capo_connect.types.phone_number_configs._redact_sensitive(
                 value["phone_number_configs"]
             )
         )

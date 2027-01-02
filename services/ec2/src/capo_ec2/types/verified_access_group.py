@@ -38,7 +38,7 @@ class VerifiedAccessGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessGroup:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessGroup:
     out: VerifiedAccessGroup = {}  # type: ignore[typeddict-item]
     child_verified_access_group_id = el.find("verifiedAccessGroupId")
     if child_verified_access_group_id is not None:
@@ -72,13 +72,13 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessGroup:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_sse_specification = el.find("sseSpecification")
     if child_sse_specification is not None:
         import capo_ec2.types.verified_access_sse_specification_response
 
         out["sse_specification"] = (
-            capo_ec2.types.verified_access_sse_specification_response.deserialize_ec2_query(
+            capo_ec2.types.verified_access_sse_specification_response._deserialize_ec2_query(
                 child_sse_specification
             )
         )

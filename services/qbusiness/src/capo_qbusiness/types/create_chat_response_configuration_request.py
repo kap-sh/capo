@@ -28,7 +28,7 @@ class CreateChatResponseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChatResponseConfigurationRequest) -> dict:
+def _serialize_json(value: CreateChatResponseConfigurationRequest) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     if "client_token" in value:
@@ -36,12 +36,12 @@ def serialize_json(value: CreateChatResponseConfigurationRequest) -> dict:
     import capo_qbusiness.types.response_configurations
 
     out["responseConfigurations"] = (
-        capo_qbusiness.types.response_configurations.serialize_json(
+        capo_qbusiness.types.response_configurations._serialize_json(
             value["response_configurations"]
         )
     )
     if "tags" in value:
         import capo_qbusiness.types.tags
 
-        out["tags"] = capo_qbusiness.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_qbusiness.types.tags._serialize_json(value["tags"])
     return out

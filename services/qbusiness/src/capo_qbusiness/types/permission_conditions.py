@@ -11,10 +11,10 @@ PermissionConditions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermissionConditions) -> list:
+def _serialize_json(value: PermissionConditions) -> list:
     import capo_qbusiness.types.permission_condition
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.permission_condition.serialize_json(item))
+        out.append(capo_qbusiness.types.permission_condition._serialize_json(item))
     return out

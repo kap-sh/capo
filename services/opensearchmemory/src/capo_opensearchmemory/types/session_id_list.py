@@ -9,5 +9,5 @@ SessionIdList: TypeAlias = list["capo_opensearchmemory.types.session_id.SessionI
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SessionIdList) -> list:
+def _serialize_aws_json_1_0(value: SessionIdList) -> list:
     return list(value)

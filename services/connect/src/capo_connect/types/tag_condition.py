@@ -16,7 +16,7 @@ class TagCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCondition) -> dict:
+def _serialize_json(value: TagCondition) -> dict:
     out: dict = {}
     if "tag_key" in value:
         out["TagKey"] = value["tag_key"]

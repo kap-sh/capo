@@ -10,5 +10,5 @@ RouteSpanScooterAccessAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteSpanScooterAccessAttribute:
+def _deserialize_json(data: str) -> RouteSpanScooterAccessAttribute:
     return cast(RouteSpanScooterAccessAttribute, data)

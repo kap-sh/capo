@@ -10,9 +10,9 @@ AcceleratorType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceleratorType) -> str:
+def _serialize_aws_json_1_1(value: AcceleratorType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AcceleratorType:
+def _deserialize_aws_json_1_1(data: str) -> AcceleratorType:
     return cast(AcceleratorType, data)

@@ -16,13 +16,13 @@ class RejectDelegationRenewalOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RejectDelegationRenewalOutput:
+def _deserialize_aws_json_1_0(data: dict) -> RejectDelegationRenewalOutput:
     out: RejectDelegationRenewalOutput = {}  # type: ignore[typeddict-item]
     if data.get("Delegation") is not None:
         import capo_coda.types.delegation_transition
 
         out["delegation"] = (
-            capo_coda.types.delegation_transition.deserialize_aws_json_1_0(
+            capo_coda.types.delegation_transition._deserialize_aws_json_1_0(
                 data["Delegation"]
             )
         )

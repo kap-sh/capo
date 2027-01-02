@@ -16,20 +16,20 @@ class StateTemplateAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StateTemplateAssociation) -> dict:
+def _serialize_aws_json_1_0(value: StateTemplateAssociation) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     import capo_iotfleetwise.types.state_template_update_strategy
 
     out["stateTemplateUpdateStrategy"] = (
-        capo_iotfleetwise.types.state_template_update_strategy.serialize_aws_json_1_0(
+        capo_iotfleetwise.types.state_template_update_strategy._serialize_aws_json_1_0(
             value["state_template_update_strategy"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> StateTemplateAssociation:
+def _deserialize_aws_json_1_0(data: dict) -> StateTemplateAssociation:
     out: StateTemplateAssociation = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> StateTemplateAssociation:
         import capo_iotfleetwise.types.state_template_update_strategy
 
         out["state_template_update_strategy"] = (
-            capo_iotfleetwise.types.state_template_update_strategy.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_update_strategy._deserialize_aws_json_1_0(
                 data["stateTemplateUpdateStrategy"]
             )
         )

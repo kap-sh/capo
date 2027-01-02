@@ -14,6 +14,6 @@ class GetTableReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTableReplicationRequest) -> dict:
+def _serialize_json(value: GetTableReplicationRequest) -> dict:
     out: dict = {}
     return out

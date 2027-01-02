@@ -17,6 +17,6 @@ class GetCertificateAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCertificateAssociationRequest) -> dict:
+def _serialize_json(value: GetCertificateAssociationRequest) -> dict:
     out: dict = {}
     return out

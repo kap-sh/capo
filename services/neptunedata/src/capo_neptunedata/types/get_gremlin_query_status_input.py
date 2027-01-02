@@ -9,6 +9,6 @@ class GetGremlinQueryStatusInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGremlinQueryStatusInput) -> dict:
+def _serialize_json(value: GetGremlinQueryStatusInput) -> dict:
     out: dict = {}
     return out

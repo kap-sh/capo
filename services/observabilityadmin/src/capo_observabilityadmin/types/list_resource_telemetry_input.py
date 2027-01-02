@@ -39,7 +39,7 @@ class ListResourceTelemetryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceTelemetryInput) -> dict:
+def _serialize_json(value: ListResourceTelemetryInput) -> dict:
     out: dict = {}
     if "resource_identifier_prefix" in value:
         out["ResourceIdentifierPrefix"] = value["resource_identifier_prefix"]
@@ -47,7 +47,7 @@ def serialize_json(value: ListResourceTelemetryInput) -> dict:
         import capo_observabilityadmin.types.resource_types
 
         out["ResourceTypes"] = (
-            capo_observabilityadmin.types.resource_types.serialize_json(
+            capo_observabilityadmin.types.resource_types._serialize_json(
                 value["resource_types"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: ListResourceTelemetryInput) -> dict:
         import capo_observabilityadmin.types.telemetry_configuration_state
 
         out["TelemetryConfigurationState"] = (
-            capo_observabilityadmin.types.telemetry_configuration_state.serialize_json(
+            capo_observabilityadmin.types.telemetry_configuration_state._serialize_json(
                 value["telemetry_configuration_state"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: ListResourceTelemetryInput) -> dict:
         import capo_observabilityadmin.types.tag_map_input
 
         out["ResourceTags"] = (
-            capo_observabilityadmin.types.tag_map_input.serialize_json(
+            capo_observabilityadmin.types.tag_map_input._serialize_json(
                 value["resource_tags"]
             )
         )

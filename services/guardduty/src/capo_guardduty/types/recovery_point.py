@@ -19,7 +19,7 @@ class RecoveryPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecoveryPoint) -> dict:
+def _serialize_json(value: RecoveryPoint) -> dict:
     out: dict = {}
     if "backup_vault_name" in value:
         out["backupVaultName"] = value["backup_vault_name"]
@@ -27,7 +27,7 @@ def serialize_json(value: RecoveryPoint) -> dict:
         import capo_guardduty.types.continuous_scan_details
 
         out["continuousScanDetails"] = (
-            capo_guardduty.types.continuous_scan_details.serialize_json(
+            capo_guardduty.types.continuous_scan_details._serialize_json(
                 value["continuous_scan_details"]
             )
         )

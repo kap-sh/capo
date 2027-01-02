@@ -21,7 +21,7 @@ class QuantumTaskQueueInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuantumTaskQueueInfo:
+def _deserialize_json(data: dict) -> QuantumTaskQueueInfo:
     out: QuantumTaskQueueInfo = {}  # type: ignore[typeddict-item]
     if data.get("queue") is not None:
         out["queue"] = data["queue"]

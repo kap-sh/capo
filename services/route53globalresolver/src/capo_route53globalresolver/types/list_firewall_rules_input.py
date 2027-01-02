@@ -21,6 +21,6 @@ class ListFirewallRulesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFirewallRulesInput) -> dict:
+def _serialize_json(value: ListFirewallRulesInput) -> dict:
     out: dict = {}
     return out

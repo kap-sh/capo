@@ -14,7 +14,7 @@ class CancelDataRepositoryTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelDataRepositoryTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelDataRepositoryTaskRequest) -> dict:
     out: dict = {}
     if "task_id" in value:
         out["TaskId"] = value["task_id"]

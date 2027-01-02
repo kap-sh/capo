@@ -36,13 +36,13 @@ class ApplicationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApplicationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: ApplicationUpdate) -> dict:
     out: dict = {}
     if "input_updates" in value:
         import capo_kinesis_analytics.types.input_updates
 
         out["InputUpdates"] = (
-            capo_kinesis_analytics.types.input_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.input_updates._serialize_aws_json_1_1(
                 value["input_updates"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ApplicationUpdate) -> dict:
         import capo_kinesis_analytics.types.output_updates
 
         out["OutputUpdates"] = (
-            capo_kinesis_analytics.types.output_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.output_updates._serialize_aws_json_1_1(
                 value["output_updates"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: ApplicationUpdate) -> dict:
         import capo_kinesis_analytics.types.reference_data_source_updates
 
         out["ReferenceDataSourceUpdates"] = (
-            capo_kinesis_analytics.types.reference_data_source_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.reference_data_source_updates._serialize_aws_json_1_1(
                 value["reference_data_source_updates"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: ApplicationUpdate) -> dict:
         import capo_kinesis_analytics.types.cloud_watch_logging_option_updates
 
         out["CloudWatchLoggingOptionUpdates"] = (
-            capo_kinesis_analytics.types.cloud_watch_logging_option_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics.types.cloud_watch_logging_option_updates._serialize_aws_json_1_1(
                 value["cloud_watch_logging_option_updates"]
             )
         )

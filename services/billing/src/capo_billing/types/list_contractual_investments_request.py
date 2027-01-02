@@ -22,7 +22,7 @@ class ListContractualInvestmentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListContractualInvestmentsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListContractualInvestmentsRequest) -> dict:
     out: dict = {}
     out["contractArn"] = value["contract_arn"]
     out["investmentSummaryId"] = value["investment_summary_id"]

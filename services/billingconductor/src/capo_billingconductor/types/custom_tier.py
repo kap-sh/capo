@@ -22,7 +22,7 @@ class CustomTier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomTier) -> dict:
+def _serialize_json(value: CustomTier) -> dict:
     out: dict = {}
     out["BeginRangeInclusive"] = (
         "NaN"
@@ -55,7 +55,7 @@ def serialize_json(value: CustomTier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomTier:
+def _deserialize_json(data: dict) -> CustomTier:
     out: CustomTier = {}  # type: ignore[typeddict-item]
     if data.get("BeginRangeInclusive") is not None:
         out["begin_range_inclusive"] = float(data["BeginRangeInclusive"])

@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_resource_explorer_2.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_resource_explorer_2.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_resource_explorer_2.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_resource_explorer_2.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_resource_explorer_2.errors.validation_exception.ValidationException.from_json(
+            raise capo_resource_explorer_2.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_resource_explorer_2.types.list_streaming_access_for_services_output.ListStreamingAccessForServicesOutput:
-    out: capo_resource_explorer_2.types.list_streaming_access_for_services_output.ListStreamingAccessForServicesOutput = capo_resource_explorer_2.types.list_streaming_access_for_services_output.deserialize_json(
+    out: capo_resource_explorer_2.types.list_streaming_access_for_services_output.ListStreamingAccessForServicesOutput = capo_resource_explorer_2.types.list_streaming_access_for_services_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -62,7 +62,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_resource_explorer_2.types.list_streaming_access_for_services_output.ListStreamingAccessForServicesOutput:
-    out: capo_resource_explorer_2.types.list_streaming_access_for_services_output.ListStreamingAccessForServicesOutput = capo_resource_explorer_2.types.list_streaming_access_for_services_output.deserialize_json(
+    out: capo_resource_explorer_2.types.list_streaming_access_for_services_output.ListStreamingAccessForServicesOutput = capo_resource_explorer_2.types.list_streaming_access_for_services_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_resource_explorer_2.types.list_streaming_access_for_services_input.serialize_json(
+        capo_resource_explorer_2.types.list_streaming_access_for_services_input._serialize_json(
             input_
         ),
         allow_nan=False,

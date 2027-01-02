@@ -17,30 +17,30 @@ class BlobPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BlobPayload) -> dict:
+def _serialize_aws_json_1_0(value: BlobPayload) -> dict:
     out: dict = {}
     import capo_opensearchmemory.types.blob_content_type
 
     out["contentType"] = (
-        capo_opensearchmemory.types.blob_content_type.serialize_aws_json_1_0(
+        capo_opensearchmemory.types.blob_content_type._serialize_aws_json_1_0(
             value["content_type"]
         )
     )
     import capo_opensearchmemory.types.blob_source
 
-    out["source"] = capo_opensearchmemory.types.blob_source.serialize_aws_json_1_0(
+    out["source"] = capo_opensearchmemory.types.blob_source._serialize_aws_json_1_0(
         value["source"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> BlobPayload:
+def _deserialize_aws_json_1_0(data: dict) -> BlobPayload:
     out: BlobPayload = {}  # type: ignore[typeddict-item]
     if data.get("contentType") is not None:
         import capo_opensearchmemory.types.blob_content_type
 
         out["content_type"] = (
-            capo_opensearchmemory.types.blob_content_type.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.blob_content_type._deserialize_aws_json_1_0(
                 data["contentType"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> BlobPayload:
         import capo_opensearchmemory.types.blob_source
 
         out["source"] = (
-            capo_opensearchmemory.types.blob_source.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.blob_source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> BlobPayload:
     return out
 
 
-def redact_sensitive(value: BlobPayload) -> dict[str, Any]:
+def _redact_sensitive(value: BlobPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         out["source"] = "*** Sensitive Data Redacted ***"

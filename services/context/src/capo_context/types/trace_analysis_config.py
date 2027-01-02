@@ -22,12 +22,12 @@ class TraceAnalysisConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TraceAnalysisConfig) -> dict:
+def _serialize_cbor(value: TraceAnalysisConfig) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_context.types.trace_analysis_status
 
-        out["status"] = capo_context.types.trace_analysis_status.serialize_cbor(
+        out["status"] = capo_context.types.trace_analysis_status._serialize_cbor(
             value["status"]
         )
     if "trace_analysis_role" in value:
@@ -36,19 +36,19 @@ def serialize_cbor(value: TraceAnalysisConfig) -> dict:
         import capo_context.types.context_agent_traces_status
 
         out["includeContextAgentTraces"] = (
-            capo_context.types.context_agent_traces_status.serialize_cbor(
+            capo_context.types.context_agent_traces_status._serialize_cbor(
                 value["include_context_agent_traces"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> TraceAnalysisConfig:
+def _deserialize_cbor(data: dict) -> TraceAnalysisConfig:
     out: TraceAnalysisConfig = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_context.types.trace_analysis_status
 
-        out["status"] = capo_context.types.trace_analysis_status.deserialize_cbor(
+        out["status"] = capo_context.types.trace_analysis_status._deserialize_cbor(
             data["status"]
         )
     if data.get("traceAnalysisRole") is not None:
@@ -57,7 +57,7 @@ def deserialize_cbor(data: dict) -> TraceAnalysisConfig:
         import capo_context.types.context_agent_traces_status
 
         out["include_context_agent_traces"] = (
-            capo_context.types.context_agent_traces_status.deserialize_cbor(
+            capo_context.types.context_agent_traces_status._deserialize_cbor(
                 data["includeContextAgentTraces"]
             )
         )

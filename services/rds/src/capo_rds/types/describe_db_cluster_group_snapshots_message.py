@@ -35,7 +35,7 @@ class DescribeDBClusterGroupSnapshotsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeDBClusterGroupSnapshotsMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -58,7 +58,7 @@ def serialize_query(
     if "snapshot_type" in value:
         import capo_rds.types.db_cluster_group_snapshot_type
 
-        capo_rds.types.db_cluster_group_snapshot_type.serialize_query(
+        capo_rds.types.db_cluster_group_snapshot_type._serialize_query(
             value["snapshot_type"], pairs, f"{key_prefix}SnapshotType"
         )
     if "max_records" in value:
@@ -68,6 +68,6 @@ def serialize_query(
     if "filters" in value:
         import capo_rds.types.filter_list
 
-        capo_rds.types.filter_list.serialize_query(
+        capo_rds.types.filter_list._serialize_query(
             value["filters"], pairs, f"{key_prefix}Filters"
         )

@@ -20,7 +20,7 @@ class PropertyValidationExceptionProperty(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyValidationExceptionProperty:
+def _deserialize_json(data: dict) -> PropertyValidationExceptionProperty:
     out: PropertyValidationExceptionProperty = {}  # type: ignore[typeddict-item]
     if data.get("PropertyPath") is not None:
         out["property_path"] = data["PropertyPath"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> PropertyValidationExceptionProperty:
         import capo_connect.types.property_validation_exception_reason
 
         out["reason"] = (
-            capo_connect.types.property_validation_exception_reason.deserialize_json(
+            capo_connect.types.property_validation_exception_reason._deserialize_json(
                 data["Reason"]
             )
         )

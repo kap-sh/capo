@@ -13,18 +13,18 @@ IpamPrefixListResolverRuleSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRuleSet:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRuleSet:
     import capo_ec2.types.ipam_prefix_list_resolver_rule
 
     out: IpamPrefixListResolverRuleSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.ipam_prefix_list_resolver_rule.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_prefix_list_resolver_rule._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> IpamPrefixListResolverRuleSet:
     import capo_ec2.types.ipam_prefix_list_resolver_rule
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: IpamPrefixListResolverRuleSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.ipam_prefix_list_resolver_rule.deserialize_ec2_query(child)
+            capo_ec2.types.ipam_prefix_list_resolver_rule._deserialize_ec2_query(child)
         )
     return out

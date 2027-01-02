@@ -17,6 +17,6 @@ class DeleteWorkGroupInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkGroupInput) -> dict:
+def _serialize_json(value: DeleteWorkGroupInput) -> dict:
     out: dict = {}
     return out

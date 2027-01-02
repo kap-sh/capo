@@ -42,7 +42,7 @@ ProviderConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProviderConfiguration) -> dict:
+def _serialize_json(value: ProviderConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProviderConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         import capo_securityhub.types.jira_cloud_provider_configuration
 
         return {
-            "JiraCloud": capo_securityhub.types.jira_cloud_provider_configuration.serialize_json(
+            "JiraCloud": capo_securityhub.types.jira_cloud_provider_configuration._serialize_json(
                 value["JiraCloud"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         import capo_securityhub.types.service_now_provider_configuration
 
         return {
-            "ServiceNow": capo_securityhub.types.service_now_provider_configuration.serialize_json(
+            "ServiceNow": capo_securityhub.types.service_now_provider_configuration._serialize_json(
                 value["ServiceNow"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         import capo_securityhub.types.azure_provider_configuration
 
         return {
-            "Azure": capo_securityhub.types.azure_provider_configuration.serialize_json(
+            "Azure": capo_securityhub.types.azure_provider_configuration._serialize_json(
                 value["Azure"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: ProviderConfiguration) -> dict:
         import capo_securityhub.types.gcp_provider_configuration
 
         return {
-            "GCP": capo_securityhub.types.gcp_provider_configuration.serialize_json(
+            "GCP": capo_securityhub.types.gcp_provider_configuration._serialize_json(
                 value["GCP"]
             )
         }

@@ -17,13 +17,13 @@ class ListRegistryRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRegistryRecordsResponse:
+def _deserialize_json(data: dict) -> ListRegistryRecordsResponse:
     out: ListRegistryRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryRecords") is not None:
         import capo_bedrock_agentcore_control.types.registry_record_summary_list
 
         out["registry_records"] = (
-            capo_bedrock_agentcore_control.types.registry_record_summary_list.deserialize_json(
+            capo_bedrock_agentcore_control.types.registry_record_summary_list._deserialize_json(
                 data["registryRecords"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListRegistryRecordsResponse:
     return out
 
 
-def redact_sensitive(value: ListRegistryRecordsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListRegistryRecordsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "registry_records" in value:
         import capo_bedrock_agentcore_control.types.registry_record_summary_list
 
         out["registry_records"] = (
-            capo_bedrock_agentcore_control.types.registry_record_summary_list.redact_sensitive(
+            capo_bedrock_agentcore_control.types.registry_record_summary_list._redact_sensitive(
                 value["registry_records"]
             )
         )

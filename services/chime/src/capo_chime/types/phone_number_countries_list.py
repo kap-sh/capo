@@ -11,12 +11,12 @@ PhoneNumberCountriesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PhoneNumberCountriesList:
+def _deserialize_json(data: list) -> PhoneNumberCountriesList:
     import capo_chime.types.phone_number_country
 
     out: PhoneNumberCountriesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_chime.types.phone_number_country.deserialize_json(item))
+        out.append(capo_chime.types.phone_number_country._deserialize_json(item))
     return out

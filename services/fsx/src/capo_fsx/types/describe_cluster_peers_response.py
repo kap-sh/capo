@@ -16,12 +16,12 @@ class DescribeClusterPeersResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeClusterPeersResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeClusterPeersResponse:
     out: DescribeClusterPeersResponse = {}  # type: ignore[typeddict-item]
     if data.get("ClusterPeers") is not None:
         import capo_fsx.types.cluster_peers
 
-        out["cluster_peers"] = capo_fsx.types.cluster_peers.deserialize_aws_json_1_1(
+        out["cluster_peers"] = capo_fsx.types.cluster_peers._deserialize_aws_json_1_1(
             data["ClusterPeers"]
         )
     if data.get("NextToken") is not None:

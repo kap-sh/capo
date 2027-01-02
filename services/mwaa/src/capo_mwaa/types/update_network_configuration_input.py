@@ -14,11 +14,11 @@ class UpdateNetworkConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkConfigurationInput) -> dict:
+def _serialize_json(value: UpdateNetworkConfigurationInput) -> dict:
     out: dict = {}
     import capo_mwaa.types.security_group_list
 
-    out["SecurityGroupIds"] = capo_mwaa.types.security_group_list.serialize_json(
+    out["SecurityGroupIds"] = capo_mwaa.types.security_group_list._serialize_json(
         value["security_group_ids"]
     )
     return out

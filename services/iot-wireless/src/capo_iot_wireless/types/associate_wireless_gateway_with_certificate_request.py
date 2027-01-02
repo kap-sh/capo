@@ -17,7 +17,7 @@ class AssociateWirelessGatewayWithCertificateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWirelessGatewayWithCertificateRequest) -> dict:
+def _serialize_json(value: AssociateWirelessGatewayWithCertificateRequest) -> dict:
     out: dict = {}
     out["IotCertificateId"] = value["iot_certificate_id"]
     return out

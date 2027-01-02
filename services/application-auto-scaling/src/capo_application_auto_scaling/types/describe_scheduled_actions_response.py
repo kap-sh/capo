@@ -19,13 +19,13 @@ class DescribeScheduledActionsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeScheduledActionsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeScheduledActionsResponse:
     out: DescribeScheduledActionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ScheduledActions") is not None:
         import capo_application_auto_scaling.types.scheduled_actions
 
         out["scheduled_actions"] = (
-            capo_application_auto_scaling.types.scheduled_actions.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.scheduled_actions._deserialize_aws_json_1_1(
                 data["ScheduledActions"]
             )
         )

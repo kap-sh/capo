@@ -13,7 +13,7 @@ class GetCampaignStateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCampaignStateResponse:
+def _deserialize_json(data: dict) -> GetCampaignStateResponse:
     out: GetCampaignStateResponse = {}  # type: ignore[typeddict-item]
     if data.get("state") is not None:
         out["state"] = data["state"]

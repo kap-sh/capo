@@ -10,5 +10,5 @@ RouteAnalysisStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteAnalysisStatus:
+def _deserialize_json(data: str) -> RouteAnalysisStatus:
     return cast(RouteAnalysisStatus, data)

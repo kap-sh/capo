@@ -22,11 +22,11 @@ class UpdateBrowserStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrowserStreamRequest) -> dict:
+def _serialize_json(value: UpdateBrowserStreamRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.stream_update
 
-    out["streamUpdate"] = capo_bedrock_agentcore.types.stream_update.serialize_json(
+    out["streamUpdate"] = capo_bedrock_agentcore.types.stream_update._serialize_json(
         value["stream_update"]
     )
     if "client_token" in value:

@@ -16,7 +16,7 @@ class SecurityGroupMembership(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SecurityGroupMembership:
+def _deserialize_aws_json_1_1(data: dict) -> SecurityGroupMembership:
     out: SecurityGroupMembership = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIdentifier") is not None:
         out["security_group_identifier"] = data["SecurityGroupIdentifier"]

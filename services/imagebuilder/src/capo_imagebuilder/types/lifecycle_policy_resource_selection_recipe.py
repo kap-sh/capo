@@ -19,14 +19,14 @@ class LifecyclePolicyResourceSelectionRecipe(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyResourceSelectionRecipe) -> dict:
+def _serialize_json(value: LifecyclePolicyResourceSelectionRecipe) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["semanticVersion"] = value["semantic_version"]
     return out
 
 
-def deserialize_json(data: dict) -> LifecyclePolicyResourceSelectionRecipe:
+def _deserialize_json(data: dict) -> LifecyclePolicyResourceSelectionRecipe:
     out: LifecyclePolicyResourceSelectionRecipe = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

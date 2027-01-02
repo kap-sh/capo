@@ -38,7 +38,7 @@ class CreateFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFlowRequest) -> dict:
+def _serialize_json(value: CreateFlowRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -49,7 +49,7 @@ def serialize_json(value: CreateFlowRequest) -> dict:
     if "definition" in value:
         import capo_bedrock_agent.types.flow_definition
 
-        out["definition"] = capo_bedrock_agent.types.flow_definition.serialize_json(
+        out["definition"] = capo_bedrock_agent.types.flow_definition._serialize_json(
             value["definition"]
         )
     if "client_token" in value:
@@ -57,11 +57,11 @@ def serialize_json(value: CreateFlowRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agent.types.tags_map
 
-        out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock_agent.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         out["definition"] = "*** Sensitive Data Redacted ***"

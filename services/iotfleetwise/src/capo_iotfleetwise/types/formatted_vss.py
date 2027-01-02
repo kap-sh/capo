@@ -16,7 +16,7 @@ FormattedVss: TypeAlias = FormattedVssVssJsonMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FormattedVss) -> dict:
+def _serialize_aws_json_1_0(value: FormattedVss) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FormattedVss: cannot serialize unknown variant {value['$unknown']['name']!r}"

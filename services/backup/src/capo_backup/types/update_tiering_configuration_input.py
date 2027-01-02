@@ -19,12 +19,12 @@ class UpdateTieringConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTieringConfigurationInput) -> dict:
+def _serialize_json(value: UpdateTieringConfigurationInput) -> dict:
     out: dict = {}
     import capo_backup.types.tiering_configuration_input_for_update
 
     out["TieringConfiguration"] = (
-        capo_backup.types.tiering_configuration_input_for_update.serialize_json(
+        capo_backup.types.tiering_configuration_input_for_update._serialize_json(
             value["tiering_configuration"]
         )
     )

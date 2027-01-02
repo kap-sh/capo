@@ -11,21 +11,23 @@ NamedEntityDefinitions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedEntityDefinitions) -> list:
+def _serialize_json(value: NamedEntityDefinitions) -> list:
     import capo_quicksight.types.named_entity_definition
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.named_entity_definition.serialize_json(item))
+        out.append(capo_quicksight.types.named_entity_definition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> NamedEntityDefinitions:
+def _deserialize_json(data: list) -> NamedEntityDefinitions:
     import capo_quicksight.types.named_entity_definition
 
     out: NamedEntityDefinitions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.named_entity_definition.deserialize_json(item))
+        out.append(
+            capo_quicksight.types.named_entity_definition._deserialize_json(item)
+        )
     return out

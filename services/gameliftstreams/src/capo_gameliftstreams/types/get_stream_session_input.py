@@ -16,6 +16,6 @@ class GetStreamSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetStreamSessionInput) -> dict:
+def _serialize_json(value: GetStreamSessionInput) -> dict:
     out: dict = {}
     return out

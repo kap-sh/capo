@@ -26,13 +26,13 @@ class ResourceTagsCriteriaCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ResourceTagsCriteriaCondition) -> dict:
+def _serialize_aws_json_1_0(value: ResourceTagsCriteriaCondition) -> dict:
     out: dict = {}
     if "comparison" in value:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.comparison_operator._serialize_aws_json_1_0(
                 value["comparison"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_aws_json_1_0(value: ResourceTagsCriteriaCondition) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_values
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.string_criteria_values.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_values._serialize_aws_json_1_0(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ResourceTagsCriteriaCondition:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceTagsCriteriaCondition:
     out: ResourceTagsCriteriaCondition = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.comparison_operator._deserialize_aws_json_1_0(
                 data["comparison"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceTagsCriteriaCondition:
         import capo_compute_optimizer_automation.types.string_criteria_values
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.string_criteria_values.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.string_criteria_values._deserialize_aws_json_1_0(
                 data["values"]
             )
         )
@@ -73,13 +73,13 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceTagsCriteriaCondition:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceTagsCriteriaCondition) -> dict:
+def _serialize_cbor(value: ResourceTagsCriteriaCondition) -> dict:
     out: dict = {}
     if "comparison" in value:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.serialize_cbor(
+            capo_compute_optimizer_automation.types.comparison_operator._serialize_cbor(
                 value["comparison"]
             )
         )
@@ -89,20 +89,20 @@ def serialize_cbor(value: ResourceTagsCriteriaCondition) -> dict:
         import capo_compute_optimizer_automation.types.string_criteria_values
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.string_criteria_values.serialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_values._serialize_cbor(
                 value["values"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ResourceTagsCriteriaCondition:
+def _deserialize_cbor(data: dict) -> ResourceTagsCriteriaCondition:
     out: ResourceTagsCriteriaCondition = {}  # type: ignore[typeddict-item]
     if data.get("comparison") is not None:
         import capo_compute_optimizer_automation.types.comparison_operator
 
         out["comparison"] = (
-            capo_compute_optimizer_automation.types.comparison_operator.deserialize_cbor(
+            capo_compute_optimizer_automation.types.comparison_operator._deserialize_cbor(
                 data["comparison"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_cbor(data: dict) -> ResourceTagsCriteriaCondition:
         import capo_compute_optimizer_automation.types.string_criteria_values
 
         out["values"] = (
-            capo_compute_optimizer_automation.types.string_criteria_values.deserialize_cbor(
+            capo_compute_optimizer_automation.types.string_criteria_values._deserialize_cbor(
                 data["values"]
             )
         )

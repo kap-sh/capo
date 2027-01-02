@@ -16,7 +16,7 @@ class CryptogramVerificationArpcMethod1(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CryptogramVerificationArpcMethod1) -> dict:
+def _serialize_json(value: CryptogramVerificationArpcMethod1) -> dict:
     out: dict = {}
     out["AuthResponseCode"] = value["auth_response_code"]
     return out

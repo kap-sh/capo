@@ -60,7 +60,7 @@ class CreateAutoMLJobV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
+def _serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
     out: dict = {}
     if "auto_ml_job_name" in value:
         out["AutoMLJobName"] = value["auto_ml_job_name"]
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
         import capo_sagemaker.types.auto_ml_job_input_data_config
 
         out["AutoMLJobInputDataConfig"] = (
-            capo_sagemaker.types.auto_ml_job_input_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_input_data_config._serialize_aws_json_1_1(
                 value["auto_ml_job_input_data_config"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
         import capo_sagemaker.types.auto_ml_output_data_config
 
         out["OutputDataConfig"] = (
-            capo_sagemaker.types.auto_ml_output_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_output_data_config._serialize_aws_json_1_1(
                 value["output_data_config"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
         import capo_sagemaker.types.auto_ml_problem_type_config
 
         out["AutoMLProblemTypeConfig"] = (
-            capo_sagemaker.types.auto_ml_problem_type_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_problem_type_config._serialize_aws_json_1_1(
                 value["auto_ml_problem_type_config"]
             )
         )
@@ -93,14 +93,14 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "security_config" in value:
         import capo_sagemaker.types.auto_ml_security_config
 
         out["SecurityConfig"] = (
-            capo_sagemaker.types.auto_ml_security_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_security_config._serialize_aws_json_1_1(
                 value["security_config"]
             )
         )
@@ -108,7 +108,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
         import capo_sagemaker.types.auto_ml_job_objective
 
         out["AutoMLJobObjective"] = (
-            capo_sagemaker.types.auto_ml_job_objective.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_objective._serialize_aws_json_1_1(
                 value["auto_ml_job_objective"]
             )
         )
@@ -116,7 +116,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
         import capo_sagemaker.types.model_deploy_config
 
         out["ModelDeployConfig"] = (
-            capo_sagemaker.types.model_deploy_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_deploy_config._serialize_aws_json_1_1(
                 value["model_deploy_config"]
             )
         )
@@ -124,7 +124,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
         import capo_sagemaker.types.auto_ml_data_split_config
 
         out["DataSplitConfig"] = (
-            capo_sagemaker.types.auto_ml_data_split_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_data_split_config._serialize_aws_json_1_1(
                 value["data_split_config"]
             )
         )
@@ -132,7 +132,7 @@ def serialize_aws_json_1_1(value: CreateAutoMLJobV2Request) -> dict:
         import capo_sagemaker.types.auto_ml_compute_config
 
         out["AutoMLComputeConfig"] = (
-            capo_sagemaker.types.auto_ml_compute_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_compute_config._serialize_aws_json_1_1(
                 value["auto_ml_compute_config"]
             )
         )

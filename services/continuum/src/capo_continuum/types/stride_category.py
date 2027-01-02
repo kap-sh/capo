@@ -14,5 +14,5 @@ StrideCategory: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StrideCategory:
+def _deserialize_json(data: str) -> StrideCategory:
     return cast(StrideCategory, data)

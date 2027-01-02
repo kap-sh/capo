@@ -38,7 +38,7 @@ class ActionReviewEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionReviewEvent:
+def _deserialize_json(data: dict) -> ActionReviewEvent:
     out: ActionReviewEvent = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
         out["conversation_id"] = data["conversationId"]
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> ActionReviewEvent:
     if data.get("pluginType") is not None:
         import capo_qbusiness.types.plugin_type
 
-        out["plugin_type"] = capo_qbusiness.types.plugin_type.deserialize_json(
+        out["plugin_type"] = capo_qbusiness.types.plugin_type._deserialize_json(
             data["pluginType"]
         )
     if data.get("payload") is not None:
         import capo_qbusiness.types.action_review_payload
 
-        out["payload"] = capo_qbusiness.types.action_review_payload.deserialize_json(
+        out["payload"] = capo_qbusiness.types.action_review_payload._deserialize_json(
             data["payload"]
         )
     if data.get("payloadFieldNameSeparator") is not None:
@@ -65,10 +65,10 @@ def deserialize_json(data: dict) -> ActionReviewEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> ActionReviewEvent:
+def _deserialize_event_json(message: Message) -> ActionReviewEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: ActionReviewEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

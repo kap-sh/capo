@@ -11,7 +11,7 @@ modelManifestSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> modelManifestSummaries:
+def _deserialize_aws_json_1_0(data: list) -> modelManifestSummaries:
     import capo_iotfleetwise.types.model_manifest_summary
 
     out: modelManifestSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> modelManifestSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.model_manifest_summary.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.model_manifest_summary._deserialize_aws_json_1_0(
                 item
             )
         )

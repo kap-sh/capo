@@ -27,20 +27,20 @@ class ListIntegrationsInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListIntegrationsInput) -> dict:
+def _serialize_cbor(value: ListIntegrationsInput) -> dict:
     out: dict = {}
     if "integration_type" in value:
         import capo_cloudwatchomni.types.integration_type
 
         out["integrationType"] = (
-            capo_cloudwatchomni.types.integration_type.serialize_cbor(
+            capo_cloudwatchomni.types.integration_type._serialize_cbor(
                 value["integration_type"]
             )
         )
     if "status" in value:
         import capo_cloudwatchomni.types.integration_status
 
-        out["status"] = capo_cloudwatchomni.types.integration_status.serialize_cbor(
+        out["status"] = capo_cloudwatchomni.types.integration_status._serialize_cbor(
             value["status"]
         )
     if "name" in value:

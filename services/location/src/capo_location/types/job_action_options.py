@@ -16,26 +16,26 @@ class JobActionOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobActionOptions) -> dict:
+def _serialize_json(value: JobActionOptions) -> dict:
     out: dict = {}
     if "validate_address" in value:
         import capo_location.types.validate_address_action_options
 
         out["ValidateAddress"] = (
-            capo_location.types.validate_address_action_options.serialize_json(
+            capo_location.types.validate_address_action_options._serialize_json(
                 value["validate_address"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobActionOptions:
+def _deserialize_json(data: dict) -> JobActionOptions:
     out: JobActionOptions = {}  # type: ignore[typeddict-item]
     if data.get("ValidateAddress") is not None:
         import capo_location.types.validate_address_action_options
 
         out["validate_address"] = (
-            capo_location.types.validate_address_action_options.deserialize_json(
+            capo_location.types.validate_address_action_options._deserialize_json(
                 data["ValidateAddress"]
             )
         )

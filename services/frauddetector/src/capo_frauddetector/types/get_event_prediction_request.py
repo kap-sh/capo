@@ -39,7 +39,7 @@ class GetEventPredictionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEventPredictionRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEventPredictionRequest) -> dict:
     out: dict = {}
     out["detectorId"] = value["detector_id"]
     if "detector_version_id" in value:
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: GetEventPredictionRequest) -> dict:
     out["eventTypeName"] = value["event_type_name"]
     import capo_frauddetector.types.list_of_entities
 
-    out["entities"] = capo_frauddetector.types.list_of_entities.serialize_aws_json_1_1(
+    out["entities"] = capo_frauddetector.types.list_of_entities._serialize_aws_json_1_1(
         value["entities"]
     )
     out["eventTimestamp"] = value["event_timestamp"]
     import capo_frauddetector.types.event_variable_map
 
     out["eventVariables"] = (
-        capo_frauddetector.types.event_variable_map.serialize_aws_json_1_1(
+        capo_frauddetector.types.event_variable_map._serialize_aws_json_1_1(
             value["event_variables"]
         )
     )
@@ -63,26 +63,26 @@ def serialize_aws_json_1_1(value: GetEventPredictionRequest) -> dict:
         import capo_frauddetector.types.external_model_endpoint_data_blob_map
 
         out["externalModelEndpointDataBlobs"] = (
-            capo_frauddetector.types.external_model_endpoint_data_blob_map.serialize_aws_json_1_1(
+            capo_frauddetector.types.external_model_endpoint_data_blob_map._serialize_aws_json_1_1(
                 value["external_model_endpoint_data_blobs"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetEventPredictionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetEventPredictionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entities" in value:
         import capo_frauddetector.types.list_of_entities
 
-        out["entities"] = capo_frauddetector.types.list_of_entities.redact_sensitive(
+        out["entities"] = capo_frauddetector.types.list_of_entities._redact_sensitive(
             value["entities"]
         )
     if "event_variables" in value:
         import capo_frauddetector.types.event_variable_map
 
         out["event_variables"] = (
-            capo_frauddetector.types.event_variable_map.redact_sensitive(
+            capo_frauddetector.types.event_variable_map._redact_sensitive(
                 value["event_variables"]
             )
         )

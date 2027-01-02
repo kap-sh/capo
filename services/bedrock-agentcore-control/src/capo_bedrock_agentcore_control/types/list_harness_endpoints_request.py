@@ -22,6 +22,6 @@ class ListHarnessEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListHarnessEndpointsRequest) -> dict:
+def _serialize_json(value: ListHarnessEndpointsRequest) -> dict:
     out: dict = {}
     return out

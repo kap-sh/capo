@@ -29,15 +29,17 @@ class ManagedLoadBalancer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ManagedLoadBalancer:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedLoadBalancer:
     out: ManagedLoadBalancer = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("status") is not None:
         import capo_ecs.types.managed_resource_status
 
-        out["status"] = capo_ecs.types.managed_resource_status.deserialize_aws_json_1_1(
-            data["status"]
+        out["status"] = (
+            capo_ecs.types.managed_resource_status._deserialize_aws_json_1_1(
+                data["status"]
+            )
         )
     else:
         import typing
@@ -50,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoadBalancer:
     if data.get("updatedAt") is not None:
         import capo_ecs.types.timestamp
 
-        out["updated_at"] = capo_ecs.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ecs.types.timestamp._deserialize_aws_json_1_1(
             data["updatedAt"]
         )
     else:
@@ -64,13 +66,15 @@ def deserialize_aws_json_1_1(data: dict) -> ManagedLoadBalancer:
     if data.get("subnetIds") is not None:
         import capo_ecs.types.string_list
 
-        out["subnet_ids"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_ecs.types.string_list
 
-        out["security_group_ids"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["securityGroupIds"]
+        out["security_group_ids"] = (
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
+                data["securityGroupIds"]
+            )
         )
     return out

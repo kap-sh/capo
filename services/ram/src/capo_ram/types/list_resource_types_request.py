@@ -22,7 +22,7 @@ class ListResourceTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceTypesRequest) -> dict:
+def _serialize_json(value: ListResourceTypesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -32,7 +32,7 @@ def serialize_json(value: ListResourceTypesRequest) -> dict:
         import capo_ram.types.resource_region_scope_filter
 
         out["resourceRegionScope"] = (
-            capo_ram.types.resource_region_scope_filter.serialize_json(
+            capo_ram.types.resource_region_scope_filter._serialize_json(
                 value["resource_region_scope"]
             )
         )

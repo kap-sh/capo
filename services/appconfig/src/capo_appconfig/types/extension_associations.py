@@ -19,13 +19,13 @@ class ExtensionAssociations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExtensionAssociations:
+def _deserialize_json(data: dict) -> ExtensionAssociations:
     out: ExtensionAssociations = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_appconfig.types.extension_association_summaries
 
         out["items"] = (
-            capo_appconfig.types.extension_association_summaries.deserialize_json(
+            capo_appconfig.types.extension_association_summaries._deserialize_json(
                 data["Items"]
             )
         )

@@ -12,9 +12,9 @@ RequiresRecreation: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> RequiresRecreation:
+def _from_query_text(text: str) -> RequiresRecreation:
     return cast(RequiresRecreation, text)
 
 
-def deserialize_query(el: Element) -> RequiresRecreation:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> RequiresRecreation:
+    return _from_query_text(el.text or "")

@@ -12,9 +12,9 @@ JobQueueType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobQueueType) -> str:
+def _serialize_json(value: JobQueueType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JobQueueType:
+def _deserialize_json(data: str) -> JobQueueType:
     return cast(JobQueueType, data)

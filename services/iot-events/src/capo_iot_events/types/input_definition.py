@@ -14,22 +14,22 @@ class InputDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputDefinition) -> dict:
+def _serialize_json(value: InputDefinition) -> dict:
     out: dict = {}
     import capo_iot_events.types.attributes
 
-    out["attributes"] = capo_iot_events.types.attributes.serialize_json(
+    out["attributes"] = capo_iot_events.types.attributes._serialize_json(
         value["attributes"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> InputDefinition:
+def _deserialize_json(data: dict) -> InputDefinition:
     out: InputDefinition = {}  # type: ignore[typeddict-item]
     if data.get("attributes") is not None:
         import capo_iot_events.types.attributes
 
-        out["attributes"] = capo_iot_events.types.attributes.deserialize_json(
+        out["attributes"] = capo_iot_events.types.attributes._deserialize_json(
             data["attributes"]
         )
     else:

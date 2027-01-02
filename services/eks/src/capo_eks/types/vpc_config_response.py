@@ -33,18 +33,18 @@ class VpcConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcConfigResponse:
+def _deserialize_json(data: dict) -> VpcConfigResponse:
     out: VpcConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("subnetIds") is not None:
         import capo_eks.types.string_list
 
-        out["subnet_ids"] = capo_eks.types.string_list.deserialize_json(
+        out["subnet_ids"] = capo_eks.types.string_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_eks.types.string_list
 
-        out["security_group_ids"] = capo_eks.types.string_list.deserialize_json(
+        out["security_group_ids"] = capo_eks.types.string_list._deserialize_json(
             data["securityGroupIds"]
         )
     if data.get("clusterSecurityGroupId") is not None:
@@ -62,14 +62,14 @@ def deserialize_json(data: dict) -> VpcConfigResponse:
     if data.get("publicAccessCidrs") is not None:
         import capo_eks.types.string_list
 
-        out["public_access_cidrs"] = capo_eks.types.string_list.deserialize_json(
+        out["public_access_cidrs"] = capo_eks.types.string_list._deserialize_json(
             data["publicAccessCidrs"]
         )
     if data.get("controlPlaneEgressMode") is not None:
         import capo_eks.types.control_plane_egress_mode_type
 
         out["control_plane_egress_mode"] = (
-            capo_eks.types.control_plane_egress_mode_type.deserialize_json(
+            capo_eks.types.control_plane_egress_mode_type._deserialize_json(
                 data["controlPlaneEgressMode"]
             )
         )

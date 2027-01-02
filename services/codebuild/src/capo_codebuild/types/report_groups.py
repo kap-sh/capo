@@ -9,24 +9,24 @@ ReportGroups: TypeAlias = list["capo_codebuild.types.report_group.ReportGroup"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReportGroups:
+def _deserialize_aws_json_1_1(data: list) -> ReportGroups:
     import capo_codebuild.types.report_group
 
     out: ReportGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.report_group.deserialize_aws_json_1_1(item))
+        out.append(capo_codebuild.types.report_group._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ReportGroups:
+def _deserialize_cbor(data: list) -> ReportGroups:
     import capo_codebuild.types.report_group
 
     out: ReportGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.report_group.deserialize_cbor(item))
+        out.append(capo_codebuild.types.report_group._deserialize_cbor(item))
     return out

@@ -14,6 +14,6 @@ class GetEmailIdentityPoliciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEmailIdentityPoliciesRequest) -> dict:
+def _serialize_json(value: GetEmailIdentityPoliciesRequest) -> dict:
     out: dict = {}
     return out

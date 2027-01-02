@@ -39,11 +39,11 @@ class CentralizationRuleSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CentralizationRuleSource) -> dict:
+def _serialize_json(value: CentralizationRuleSource) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.regions
 
-    out["Regions"] = capo_observabilityadmin.types.regions.serialize_json(
+    out["Regions"] = capo_observabilityadmin.types.regions._serialize_json(
         value["regions"]
     )
     if "scope" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: CentralizationRuleSource) -> dict:
         import capo_observabilityadmin.types.source_logs_configuration
 
         out["SourceLogsConfiguration"] = (
-            capo_observabilityadmin.types.source_logs_configuration.serialize_json(
+            capo_observabilityadmin.types.source_logs_configuration._serialize_json(
                 value["source_logs_configuration"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: CentralizationRuleSource) -> dict:
         import capo_observabilityadmin.types.source_metrics_configuration
 
         out["SourceMetricsConfiguration"] = (
-            capo_observabilityadmin.types.source_metrics_configuration.serialize_json(
+            capo_observabilityadmin.types.source_metrics_configuration._serialize_json(
                 value["source_metrics_configuration"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: CentralizationRuleSource) -> dict:
         import capo_observabilityadmin.types.source_profiles_configuration
 
         out["SourceProfilesConfiguration"] = (
-            capo_observabilityadmin.types.source_profiles_configuration.serialize_json(
+            capo_observabilityadmin.types.source_profiles_configuration._serialize_json(
                 value["source_profiles_configuration"]
             )
         )
@@ -76,19 +76,19 @@ def serialize_json(value: CentralizationRuleSource) -> dict:
         import capo_observabilityadmin.types.source_context_graph_configuration
 
         out["SourceContextGraphConfiguration"] = (
-            capo_observabilityadmin.types.source_context_graph_configuration.serialize_json(
+            capo_observabilityadmin.types.source_context_graph_configuration._serialize_json(
                 value["source_context_graph_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CentralizationRuleSource:
+def _deserialize_json(data: dict) -> CentralizationRuleSource:
     out: CentralizationRuleSource = {}  # type: ignore[typeddict-item]
     if data.get("Regions") is not None:
         import capo_observabilityadmin.types.regions
 
-        out["regions"] = capo_observabilityadmin.types.regions.deserialize_json(
+        out["regions"] = capo_observabilityadmin.types.regions._deserialize_json(
             data["Regions"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> CentralizationRuleSource:
         import capo_observabilityadmin.types.source_logs_configuration
 
         out["source_logs_configuration"] = (
-            capo_observabilityadmin.types.source_logs_configuration.deserialize_json(
+            capo_observabilityadmin.types.source_logs_configuration._deserialize_json(
                 data["SourceLogsConfiguration"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> CentralizationRuleSource:
         import capo_observabilityadmin.types.source_metrics_configuration
 
         out["source_metrics_configuration"] = (
-            capo_observabilityadmin.types.source_metrics_configuration.deserialize_json(
+            capo_observabilityadmin.types.source_metrics_configuration._deserialize_json(
                 data["SourceMetricsConfiguration"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> CentralizationRuleSource:
         import capo_observabilityadmin.types.source_profiles_configuration
 
         out["source_profiles_configuration"] = (
-            capo_observabilityadmin.types.source_profiles_configuration.deserialize_json(
+            capo_observabilityadmin.types.source_profiles_configuration._deserialize_json(
                 data["SourceProfilesConfiguration"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> CentralizationRuleSource:
         import capo_observabilityadmin.types.source_context_graph_configuration
 
         out["source_context_graph_configuration"] = (
-            capo_observabilityadmin.types.source_context_graph_configuration.deserialize_json(
+            capo_observabilityadmin.types.source_context_graph_configuration._deserialize_json(
                 data["SourceContextGraphConfiguration"]
             )
         )

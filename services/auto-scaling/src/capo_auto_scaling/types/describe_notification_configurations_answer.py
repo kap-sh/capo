@@ -21,14 +21,14 @@ class DescribeNotificationConfigurationsAnswer(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeNotificationConfigurationsAnswer:
+def _deserialize_query(el: Element) -> DescribeNotificationConfigurationsAnswer:
     out: DescribeNotificationConfigurationsAnswer = {}  # type: ignore[typeddict-item]
     child_notification_configurations = el.find("NotificationConfigurations")
     if child_notification_configurations is not None:
         import capo_auto_scaling.types.notification_configurations
 
         out["notification_configurations"] = (
-            capo_auto_scaling.types.notification_configurations.deserialize_query(
+            capo_auto_scaling.types.notification_configurations._deserialize_query(
                 child_notification_configurations
             )
         )

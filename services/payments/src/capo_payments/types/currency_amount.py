@@ -17,7 +17,7 @@ class CurrencyAmount(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CurrencyAmount:
+def _deserialize_aws_json_1_0(data: dict) -> CurrencyAmount:
     out: CurrencyAmount = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

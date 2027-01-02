@@ -69,7 +69,7 @@ class UpdateModelPackageInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
     out: dict = {}
     if "model_package_arn" in value:
         out["ModelPackageArn"] = value["model_package_arn"]
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_approval_status
 
         out["ModelApprovalStatus"] = (
-            capo_sagemaker.types.model_approval_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_approval_status._serialize_aws_json_1_1(
                 value["model_approval_status"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_package_registration_type
 
         out["ModelPackageRegistrationType"] = (
-            capo_sagemaker.types.model_package_registration_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_registration_type._serialize_aws_json_1_1(
                 value["model_package_registration_type"]
             )
         )
@@ -95,7 +95,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.customer_metadata_map
 
         out["CustomerMetadataProperties"] = (
-            capo_sagemaker.types.customer_metadata_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.customer_metadata_map._serialize_aws_json_1_1(
                 value["customer_metadata_properties"]
             )
         )
@@ -103,7 +103,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.customer_metadata_key_list
 
         out["CustomerMetadataPropertiesToRemove"] = (
-            capo_sagemaker.types.customer_metadata_key_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.customer_metadata_key_list._serialize_aws_json_1_1(
                 value["customer_metadata_properties_to_remove"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.additional_inference_specifications
 
         out["AdditionalInferenceSpecificationsToAdd"] = (
-            capo_sagemaker.types.additional_inference_specifications.serialize_aws_json_1_1(
+            capo_sagemaker.types.additional_inference_specifications._serialize_aws_json_1_1(
                 value["additional_inference_specifications_to_add"]
             )
         )
@@ -119,7 +119,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.inference_specification
 
         out["InferenceSpecification"] = (
-            capo_sagemaker.types.inference_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.inference_specification._serialize_aws_json_1_1(
                 value["inference_specification"]
             )
         )
@@ -129,7 +129,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_package_model_card
 
         out["ModelCard"] = (
-            capo_sagemaker.types.model_package_model_card.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_model_card._serialize_aws_json_1_1(
                 value["model_card"]
             )
         )
@@ -137,7 +137,7 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
         import capo_sagemaker.types.model_life_cycle
 
         out["ModelLifeCycle"] = (
-            capo_sagemaker.types.model_life_cycle.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_life_cycle._serialize_aws_json_1_1(
                 value["model_life_cycle"]
             )
         )
@@ -146,13 +146,13 @@ def serialize_aws_json_1_1(value: UpdateModelPackageInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateModelPackageInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateModelPackageInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "model_card" in value:
         import capo_sagemaker.types.model_package_model_card
 
         out["model_card"] = (
-            capo_sagemaker.types.model_package_model_card.redact_sensitive(
+            capo_sagemaker.types.model_package_model_card._redact_sensitive(
                 value["model_card"]
             )
         )

@@ -11,20 +11,20 @@ ConfluenceSpaceFieldMappingsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluenceSpaceFieldMappingsList) -> list:
+def _serialize_aws_json_1_1(value: ConfluenceSpaceFieldMappingsList) -> list:
     import capo_kendra.types.confluence_space_to_index_field_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.confluence_space_to_index_field_mapping.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_to_index_field_mapping._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ConfluenceSpaceFieldMappingsList:
+def _deserialize_aws_json_1_1(data: list) -> ConfluenceSpaceFieldMappingsList:
     import capo_kendra.types.confluence_space_to_index_field_mapping
 
     out: ConfluenceSpaceFieldMappingsList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfluenceSpaceFieldMappingsList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.confluence_space_to_index_field_mapping.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_space_to_index_field_mapping._deserialize_aws_json_1_1(
                 item
             )
         )

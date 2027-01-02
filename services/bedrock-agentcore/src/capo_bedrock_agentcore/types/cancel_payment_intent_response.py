@@ -16,13 +16,13 @@ class CancelPaymentIntentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelPaymentIntentResponse:
+def _deserialize_json(data: dict) -> CancelPaymentIntentResponse:
     out: CancelPaymentIntentResponse = {}  # type: ignore[typeddict-item]
     if data.get("paymentIntent") is not None:
         import capo_bedrock_agentcore.types.payment_intent
 
         out["payment_intent"] = (
-            capo_bedrock_agentcore.types.payment_intent.deserialize_json(
+            capo_bedrock_agentcore.types.payment_intent._deserialize_json(
                 data["paymentIntent"]
             )
         )

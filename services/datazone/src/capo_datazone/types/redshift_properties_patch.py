@@ -32,13 +32,15 @@ class RedshiftPropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftPropertiesPatch) -> dict:
+def _serialize_json(value: RedshiftPropertiesPatch) -> dict:
     out: dict = {}
     if "storage" in value:
         import capo_datazone.types.redshift_storage_properties
 
-        out["storage"] = capo_datazone.types.redshift_storage_properties.serialize_json(
-            value["storage"]
+        out["storage"] = (
+            capo_datazone.types.redshift_storage_properties._serialize_json(
+                value["storage"]
+            )
         )
     if "database_name" in value:
         out["databaseName"] = value["database_name"]
@@ -49,21 +51,21 @@ def serialize_json(value: RedshiftPropertiesPatch) -> dict:
     if "credentials" in value:
         import capo_datazone.types.redshift_credentials
 
-        out["credentials"] = capo_datazone.types.redshift_credentials.serialize_json(
+        out["credentials"] = capo_datazone.types.redshift_credentials._serialize_json(
             value["credentials"]
         )
     if "lineage_sync" in value:
         import capo_datazone.types.redshift_lineage_sync_configuration_input
 
         out["lineageSync"] = (
-            capo_datazone.types.redshift_lineage_sync_configuration_input.serialize_json(
+            capo_datazone.types.redshift_lineage_sync_configuration_input._serialize_json(
                 value["lineage_sync"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RedshiftPropertiesPatch) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftPropertiesPatch) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         out["credentials"] = "*** Sensitive Data Redacted ***"

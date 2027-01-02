@@ -47,7 +47,7 @@ class CreateDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDeploymentRequest) -> dict:
+def _serialize_json(value: CreateDeploymentRequest) -> dict:
     out: dict = {}
     out["targetArn"] = value["target_arn"]
     if "deployment_name" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
         import capo_greengrassv2.types.component_deployment_specifications
 
         out["components"] = (
-            capo_greengrassv2.types.component_deployment_specifications.serialize_json(
+            capo_greengrassv2.types.component_deployment_specifications._serialize_json(
                 value["components"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
         import capo_greengrassv2.types.deployment_io_t_job_configuration
 
         out["iotJobConfiguration"] = (
-            capo_greengrassv2.types.deployment_io_t_job_configuration.serialize_json(
+            capo_greengrassv2.types.deployment_io_t_job_configuration._serialize_json(
                 value["iot_job_configuration"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
         import capo_greengrassv2.types.deployment_policies
 
         out["deploymentPolicies"] = (
-            capo_greengrassv2.types.deployment_policies.serialize_json(
+            capo_greengrassv2.types.deployment_policies._serialize_json(
                 value["deployment_policies"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_json(value: CreateDeploymentRequest) -> dict:
     if "tags" in value:
         import capo_greengrassv2.types.tag_map
 
-        out["tags"] = capo_greengrassv2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_greengrassv2.types.tag_map._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

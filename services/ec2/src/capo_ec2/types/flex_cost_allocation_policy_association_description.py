@@ -41,7 +41,7 @@ class FlexCostAllocationPolicyAssociationDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> FlexCostAllocationPolicyAssociationDescription:
     out: FlexCostAllocationPolicyAssociationDescription = {}  # type: ignore[typeddict-item]
@@ -63,14 +63,14 @@ def deserialize_ec2_query(
     if child_associated_at is not None:
         import capo_ec2.types.date_time
 
-        out["associated_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["associated_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_associated_at
         )
     child_expected_effective_at = el.find("expectedEffectiveAt")
     if child_expected_effective_at is not None:
         import capo_ec2.types.date_time
 
-        out["expected_effective_at"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["expected_effective_at"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_expected_effective_at
         )
     child_association_mode = el.find("associationMode")
@@ -78,7 +78,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.flex_cost_allocation_association_mode
 
         out["association_mode"] = (
-            capo_ec2.types.flex_cost_allocation_association_mode.deserialize_ec2_query(
+            capo_ec2.types.flex_cost_allocation_association_mode._deserialize_ec2_query(
                 child_association_mode
             )
         )
@@ -86,7 +86,7 @@ def deserialize_ec2_query(
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     return out

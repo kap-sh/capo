@@ -44,7 +44,7 @@ class GetCandidateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCandidateResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetCandidateResponse:
     out: GetCandidateResponse = {}  # type: ignore[typeddict-item]
     if data.get("CandidateId") is not None:
         out["candidate_id"] = data["CandidateId"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCandidateResponse:
         import capo_sagemaker.types.leaderboard_label_map
 
         out["labels"] = (
-            capo_sagemaker.types.leaderboard_label_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_label_map._deserialize_aws_json_1_1(
                 data["Labels"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCandidateResponse:
         import capo_sagemaker.types.leaderboard_candidate_config
 
         out["candidate_config"] = (
-            capo_sagemaker.types.leaderboard_candidate_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_config._deserialize_aws_json_1_1(
                 data["CandidateConfig"]
             )
         )
@@ -72,21 +72,21 @@ def deserialize_aws_json_1_1(data: dict) -> GetCandidateResponse:
         import capo_sagemaker.types.leaderboard_evaluation_result_list
 
         out["evaluation_results"] = (
-            capo_sagemaker.types.leaderboard_evaluation_result_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_evaluation_result_list._deserialize_aws_json_1_1(
                 data["EvaluationResults"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

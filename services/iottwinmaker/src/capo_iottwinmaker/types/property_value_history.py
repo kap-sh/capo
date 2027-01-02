@@ -21,13 +21,13 @@ class PropertyValueHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertyValueHistory:
+def _deserialize_json(data: dict) -> PropertyValueHistory:
     out: PropertyValueHistory = {}  # type: ignore[typeddict-item]
     if data.get("entityPropertyReference") is not None:
         import capo_iottwinmaker.types.entity_property_reference
 
         out["entity_property_reference"] = (
-            capo_iottwinmaker.types.entity_property_reference.deserialize_json(
+            capo_iottwinmaker.types.entity_property_reference._deserialize_json(
                 data["entityPropertyReference"]
             )
         )
@@ -38,5 +38,5 @@ def deserialize_json(data: dict) -> PropertyValueHistory:
     if data.get("values") is not None:
         import capo_iottwinmaker.types.values
 
-        out["values"] = capo_iottwinmaker.types.values.deserialize_json(data["values"])
+        out["values"] = capo_iottwinmaker.types.values._deserialize_json(data["values"])
     return out

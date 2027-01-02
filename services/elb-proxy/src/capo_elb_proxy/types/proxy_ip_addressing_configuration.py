@@ -21,32 +21,32 @@ class ProxyIpAddressingConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ProxyIpAddressingConfiguration) -> dict:
+def _serialize_cbor(value: ProxyIpAddressingConfiguration) -> dict:
     out: dict = {}
     import capo_elb_proxy.types.proxy_ipv4_addressability
 
     out["ipv4Addressability"] = (
-        capo_elb_proxy.types.proxy_ipv4_addressability.serialize_cbor(
+        capo_elb_proxy.types.proxy_ipv4_addressability._serialize_cbor(
             value["ipv4_addressability"]
         )
     )
     import capo_elb_proxy.types.proxy_ipv6_addressability
 
     out["ipv6Addressability"] = (
-        capo_elb_proxy.types.proxy_ipv6_addressability.serialize_cbor(
+        capo_elb_proxy.types.proxy_ipv6_addressability._serialize_cbor(
             value["ipv6_addressability"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ProxyIpAddressingConfiguration:
+def _deserialize_cbor(data: dict) -> ProxyIpAddressingConfiguration:
     out: ProxyIpAddressingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ipv4Addressability") is not None:
         import capo_elb_proxy.types.proxy_ipv4_addressability
 
         out["ipv4_addressability"] = (
-            capo_elb_proxy.types.proxy_ipv4_addressability.deserialize_cbor(
+            capo_elb_proxy.types.proxy_ipv4_addressability._deserialize_cbor(
                 data["ipv4Addressability"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> ProxyIpAddressingConfiguration:
         import capo_elb_proxy.types.proxy_ipv6_addressability
 
         out["ipv6_addressability"] = (
-            capo_elb_proxy.types.proxy_ipv6_addressability.deserialize_cbor(
+            capo_elb_proxy.types.proxy_ipv6_addressability._deserialize_cbor(
                 data["ipv6Addressability"]
             )
         )

@@ -10,9 +10,9 @@ EmbeddedConvert608To708: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddedConvert608To708) -> str:
+def _serialize_json(value: EmbeddedConvert608To708) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmbeddedConvert608To708:
+def _deserialize_json(data: str) -> EmbeddedConvert608To708:
     return cast(EmbeddedConvert608To708, data)

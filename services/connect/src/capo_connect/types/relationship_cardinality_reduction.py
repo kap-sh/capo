@@ -32,7 +32,7 @@ RelationshipCardinalityReduction: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelationshipCardinalityReduction) -> dict:
+def _serialize_json(value: RelationshipCardinalityReduction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelationshipCardinalityReduction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: RelationshipCardinalityReduction) -> dict:
         import capo_connect.types.single_event_selection
 
         return {
-            "SingleEventSelection": capo_connect.types.single_event_selection.serialize_json(
+            "SingleEventSelection": capo_connect.types.single_event_selection._serialize_json(
                 value["SingleEventSelection"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: RelationshipCardinalityReduction) -> dict:
         import capo_connect.types.aggregate_reduction
 
         return {
-            "AggregateReduction": capo_connect.types.aggregate_reduction.serialize_json(
+            "AggregateReduction": capo_connect.types.aggregate_reduction._serialize_json(
                 value["AggregateReduction"]
             )
         }
@@ -57,12 +57,12 @@ def serialize_json(value: RelationshipCardinalityReduction) -> dict:
         raise SerializationError("RelationshipCardinalityReduction: no variant present")
 
 
-def deserialize_json(data: dict) -> RelationshipCardinalityReduction:
+def _deserialize_json(data: dict) -> RelationshipCardinalityReduction:
     if data.get("SingleEventSelection") is not None:
         import capo_connect.types.single_event_selection
 
         return {
-            "SingleEventSelection": capo_connect.types.single_event_selection.deserialize_json(
+            "SingleEventSelection": capo_connect.types.single_event_selection._deserialize_json(
                 data["SingleEventSelection"]
             )
         }
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> RelationshipCardinalityReduction:
         import capo_connect.types.aggregate_reduction
 
         return {
-            "AggregateReduction": capo_connect.types.aggregate_reduction.deserialize_json(
+            "AggregateReduction": capo_connect.types.aggregate_reduction._deserialize_json(
                 data["AggregateReduction"]
             )
         }

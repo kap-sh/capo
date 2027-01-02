@@ -18,7 +18,7 @@ class BatchJobDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchJobDependency) -> dict:
+def _serialize_json(value: BatchJobDependency) -> dict:
     out: dict = {}
     if "job_id" in value:
         out["JobId"] = value["job_id"]
@@ -27,7 +27,7 @@ def serialize_json(value: BatchJobDependency) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> BatchJobDependency:
+def _deserialize_json(data: dict) -> BatchJobDependency:
     out: BatchJobDependency = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]

@@ -21,7 +21,7 @@ class ListConnectionFunctionsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListConnectionFunctionsResult:
+def _deserialize_xml(el: Element) -> ListConnectionFunctionsResult:
     out: ListConnectionFunctionsResult = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")
     if child_next_marker is not None:
@@ -31,7 +31,7 @@ def deserialize_xml(el: Element) -> ListConnectionFunctionsResult:
         import capo_cloudfront.types.connection_function_summary_list
 
         out["connection_functions"] = (
-            capo_cloudfront.types.connection_function_summary_list.deserialize_xml(
+            capo_cloudfront.types.connection_function_summary_list._deserialize_xml(
                 child_connection_functions
             )
         )

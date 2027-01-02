@@ -11,12 +11,12 @@ PolicySummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicySummaryList:
+def _deserialize_json(data: list) -> PolicySummaryList:
     import capo_resiliencehubv2.types.policy_summary
 
     out: PolicySummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.policy_summary.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.policy_summary._deserialize_json(item))
     return out

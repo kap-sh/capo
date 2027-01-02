@@ -26,7 +26,7 @@ class DescribePendingMaintenanceActionsMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePendingMaintenanceActionsMessage) -> dict:
+def _serialize_aws_json_1_1(value: DescribePendingMaintenanceActionsMessage) -> dict:
     out: dict = {}
     if "replication_instance_arn" in value:
         out["ReplicationInstanceArn"] = value["replication_instance_arn"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: DescribePendingMaintenanceActionsMessage) -> d
         import capo_database_migration_service.types.filter_list
 
         out["Filters"] = (
-            capo_database_migration_service.types.filter_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )

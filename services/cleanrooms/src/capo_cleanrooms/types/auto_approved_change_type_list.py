@@ -11,16 +11,18 @@ AutoApprovedChangeTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoApprovedChangeTypeList) -> list:
+def _serialize_json(value: AutoApprovedChangeTypeList) -> list:
     import capo_cleanrooms.types.auto_approved_change_type
 
     out: list = []
     for item in value:
-        out.append(capo_cleanrooms.types.auto_approved_change_type.serialize_json(item))
+        out.append(
+            capo_cleanrooms.types.auto_approved_change_type._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> AutoApprovedChangeTypeList:
+def _deserialize_json(data: list) -> AutoApprovedChangeTypeList:
     import capo_cleanrooms.types.auto_approved_change_type
 
     out: AutoApprovedChangeTypeList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> AutoApprovedChangeTypeList:
         if item is None:
             continue
         out.append(
-            capo_cleanrooms.types.auto_approved_change_type.deserialize_json(item)
+            capo_cleanrooms.types.auto_approved_change_type._deserialize_json(item)
         )
     return out

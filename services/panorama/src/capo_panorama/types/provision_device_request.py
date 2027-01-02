@@ -25,7 +25,7 @@ class ProvisionDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionDeviceRequest) -> dict:
+def _serialize_json(value: ProvisionDeviceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -33,12 +33,12 @@ def serialize_json(value: ProvisionDeviceRequest) -> dict:
     if "tags" in value:
         import capo_panorama.types.tag_map
 
-        out["Tags"] = capo_panorama.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_panorama.types.tag_map._serialize_json(value["tags"])
     if "networking_configuration" in value:
         import capo_panorama.types.network_payload
 
         out["NetworkingConfiguration"] = (
-            capo_panorama.types.network_payload.serialize_json(
+            capo_panorama.types.network_payload._serialize_json(
                 value["networking_configuration"]
             )
         )

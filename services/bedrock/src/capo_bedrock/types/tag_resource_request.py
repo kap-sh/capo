@@ -17,10 +17,10 @@ class TagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagResourceRequest) -> dict:
+def _serialize_json(value: TagResourceRequest) -> dict:
     out: dict = {}
     out["resourceARN"] = value["resource_arn"]
     import capo_bedrock.types.tag_list
 
-    out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+    out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     return out

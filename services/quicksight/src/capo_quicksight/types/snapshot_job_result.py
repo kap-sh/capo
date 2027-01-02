@@ -21,13 +21,13 @@ class SnapshotJobResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnapshotJobResult:
+def _deserialize_json(data: dict) -> SnapshotJobResult:
     out: SnapshotJobResult = {}  # type: ignore[typeddict-item]
     if data.get("AnonymousUsers") is not None:
         import capo_quicksight.types.anonymous_user_snapshot_job_result_list
 
         out["anonymous_users"] = (
-            capo_quicksight.types.anonymous_user_snapshot_job_result_list.deserialize_json(
+            capo_quicksight.types.anonymous_user_snapshot_job_result_list._deserialize_json(
                 data["AnonymousUsers"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> SnapshotJobResult:
         import capo_quicksight.types.registered_user_snapshot_job_result_list
 
         out["registered_users"] = (
-            capo_quicksight.types.registered_user_snapshot_job_result_list.deserialize_json(
+            capo_quicksight.types.registered_user_snapshot_job_result_list._deserialize_json(
                 data["RegisteredUsers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnapshotJobResult) -> dict[str, Any]:
+def _redact_sensitive(value: SnapshotJobResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "anonymous_users" in value:
         import capo_quicksight.types.anonymous_user_snapshot_job_result_list
 
         out["anonymous_users"] = (
-            capo_quicksight.types.anonymous_user_snapshot_job_result_list.redact_sensitive(
+            capo_quicksight.types.anonymous_user_snapshot_job_result_list._redact_sensitive(
                 value["anonymous_users"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: SnapshotJobResult) -> dict[str, Any]:
         import capo_quicksight.types.registered_user_snapshot_job_result_list
 
         out["registered_users"] = (
-            capo_quicksight.types.registered_user_snapshot_job_result_list.redact_sensitive(
+            capo_quicksight.types.registered_user_snapshot_job_result_list._redact_sensitive(
                 value["registered_users"]
             )
         )

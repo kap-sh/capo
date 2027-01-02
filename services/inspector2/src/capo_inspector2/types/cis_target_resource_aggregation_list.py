@@ -11,7 +11,7 @@ CisTargetResourceAggregationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CisTargetResourceAggregationList:
+def _deserialize_json(data: list) -> CisTargetResourceAggregationList:
     import capo_inspector2.types.cis_target_resource_aggregation
 
     out: CisTargetResourceAggregationList = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> CisTargetResourceAggregationList:
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.cis_target_resource_aggregation.deserialize_json(item)
+            capo_inspector2.types.cis_target_resource_aggregation._deserialize_json(
+                item
+            )
         )
     return out

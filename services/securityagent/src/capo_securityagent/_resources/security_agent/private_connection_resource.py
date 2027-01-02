@@ -80,7 +80,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribePrivateConnection")
         )
         input_: capo_securityagent.types.describe_private_connection_input.DescribePrivateConnectionInput = {
@@ -130,7 +130,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrivateConnection")
         )
         input_: capo_securityagent.types.delete_private_connection_input.DeletePrivateConnectionInput = {
@@ -180,7 +180,7 @@ class PrivateConnectionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrivateConnections")
         )
         input_: capo_securityagent.types.list_private_connections_input.ListPrivateConnectionsInput = {}
@@ -241,11 +241,11 @@ class PrivateConnectionResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_private_connection_input
 
-            return capo_securityagent.types.create_private_connection_input.redact_sensitive(
+            return capo_securityagent.types.create_private_connection_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePrivateConnection", redact_input=_redact_input),
         )
@@ -306,11 +306,11 @@ class PrivateConnectionResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_private_connection_certificate_input
 
-            return capo_securityagent.types.update_private_connection_certificate_input.redact_sensitive(
+            return capo_securityagent.types.update_private_connection_certificate_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePrivateConnectionCertificate", redact_input=_redact_input
@@ -369,7 +369,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribePrivateConnection")
         )
         input_: capo_securityagent.types.describe_private_connection_input.DescribePrivateConnectionInput = {
@@ -420,7 +420,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePrivateConnection")
         )
         input_: capo_securityagent.types.delete_private_connection_input.DeletePrivateConnectionInput = {
@@ -471,7 +471,7 @@ class AsyncPrivateConnectionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPrivateConnections")
         )
         input_: capo_securityagent.types.list_private_connections_input.ListPrivateConnectionsInput = {}
@@ -533,11 +533,11 @@ class AsyncPrivateConnectionResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.create_private_connection_input
 
-            return capo_securityagent.types.create_private_connection_input.redact_sensitive(
+            return capo_securityagent.types.create_private_connection_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreatePrivateConnection", redact_input=_redact_input),
         )
@@ -599,11 +599,11 @@ class AsyncPrivateConnectionResource:
         ) -> dict[str, Any]:
             import capo_securityagent.types.update_private_connection_certificate_input
 
-            return capo_securityagent.types.update_private_connection_certificate_input.redact_sensitive(
+            return capo_securityagent.types.update_private_connection_certificate_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdatePrivateConnectionCertificate", redact_input=_redact_input

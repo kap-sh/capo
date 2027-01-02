@@ -32,7 +32,7 @@ class InventoryUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryUsage:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryUsage:
     out: InventoryUsage = {}  # type: ignore[typeddict-item]
     if data.get("CertificateIdentifier") is not None:
         out["certificate_identifier"] = data["CertificateIdentifier"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryUsage:
     if data.get("Target") is not None:
         import capo_acm.types.usage_target
 
-        out["target"] = capo_acm.types.usage_target.deserialize_aws_json_1_1(
+        out["target"] = capo_acm.types.usage_target._deserialize_aws_json_1_1(
             data["Target"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryUsage:
         import capo_acm.types._prelude.timestamp
 
         out["last_observed_at"] = (
-            capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+            capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
                 data["LastObservedAt"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryUsage:
         import capo_acm.types.agent_usage_detail
 
         out["agent_reported"] = (
-            capo_acm.types.agent_usage_detail.deserialize_aws_json_1_1(
+            capo_acm.types.agent_usage_detail._deserialize_aws_json_1_1(
                 data["AgentReported"]
             )
         )

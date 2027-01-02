@@ -21,7 +21,7 @@ class Device(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Device) -> dict:
+def _serialize_json(value: Device) -> dict:
     out: dict = {}
     if "host_path" in value:
         out["hostPath"] = value["host_path"]
@@ -30,13 +30,13 @@ def serialize_json(value: Device) -> dict:
     if "permissions" in value:
         import capo_batch.types.device_cgroup_permissions
 
-        out["permissions"] = capo_batch.types.device_cgroup_permissions.serialize_json(
+        out["permissions"] = capo_batch.types.device_cgroup_permissions._serialize_json(
             value["permissions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Device:
+def _deserialize_json(data: dict) -> Device:
     out: Device = {}  # type: ignore[typeddict-item]
     if data.get("hostPath") is not None:
         out["host_path"] = data["hostPath"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> Device:
         import capo_batch.types.device_cgroup_permissions
 
         out["permissions"] = (
-            capo_batch.types.device_cgroup_permissions.deserialize_json(
+            capo_batch.types.device_cgroup_permissions._deserialize_json(
                 data["permissions"]
             )
         )

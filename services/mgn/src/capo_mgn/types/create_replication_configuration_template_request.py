@@ -63,14 +63,14 @@ class CreateReplicationConfigurationTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict:
+def _serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict:
     out: dict = {}
     out["stagingAreaSubnetId"] = value["staging_area_subnet_id"]
     out["associateDefaultSecurityGroup"] = value["associate_default_security_group"]
     import capo_mgn.types.replication_servers_security_groups_i_ds
 
     out["replicationServersSecurityGroupsIDs"] = (
-        capo_mgn.types.replication_servers_security_groups_i_ds.serialize_json(
+        capo_mgn.types.replication_servers_security_groups_i_ds._serialize_json(
             value["replication_servers_security_groups_i_ds"]
         )
     )
@@ -85,7 +85,7 @@ def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict
     out["createPublicIP"] = value["create_public_ip"]
     import capo_mgn.types.tags_map
 
-    out["stagingAreaTags"] = capo_mgn.types.tags_map.serialize_json(
+    out["stagingAreaTags"] = capo_mgn.types.tags_map._serialize_json(
         value["staging_area_tags"]
     )
     if "use_fips_endpoint" in value:
@@ -93,7 +93,7 @@ def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict
     if "tags" in value:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_mgn.types.tags_map._serialize_json(value["tags"])
     if "internet_protocol" in value:
         out["internetProtocol"] = value["internet_protocol"]
     if "store_snapshot_on_local_zone" in value:
@@ -104,14 +104,14 @@ def serialize_json(value: CreateReplicationConfigurationTemplateRequest) -> dict
         import capo_mgn.types.storage_configuration
 
         out["storageConfiguration"] = (
-            capo_mgn.types.storage_configuration.serialize_json(
+            capo_mgn.types.storage_configuration._serialize_json(
                 value["storage_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateReplicationConfigurationTemplateRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

@@ -26,27 +26,29 @@ class LifeCycleLastTest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifeCycleLastTest:
+def _deserialize_json(data: dict) -> LifeCycleLastTest:
     out: LifeCycleLastTest = {}  # type: ignore[typeddict-item]
     if data.get("initiated") is not None:
         import capo_mgn.types.life_cycle_last_test_initiated
 
         out["initiated"] = (
-            capo_mgn.types.life_cycle_last_test_initiated.deserialize_json(
+            capo_mgn.types.life_cycle_last_test_initiated._deserialize_json(
                 data["initiated"]
             )
         )
     if data.get("reverted") is not None:
         import capo_mgn.types.life_cycle_last_test_reverted
 
-        out["reverted"] = capo_mgn.types.life_cycle_last_test_reverted.deserialize_json(
-            data["reverted"]
+        out["reverted"] = (
+            capo_mgn.types.life_cycle_last_test_reverted._deserialize_json(
+                data["reverted"]
+            )
         )
     if data.get("finalized") is not None:
         import capo_mgn.types.life_cycle_last_test_finalized
 
         out["finalized"] = (
-            capo_mgn.types.life_cycle_last_test_finalized.deserialize_json(
+            capo_mgn.types.life_cycle_last_test_finalized._deserialize_json(
                 data["finalized"]
             )
         )

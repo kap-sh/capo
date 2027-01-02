@@ -16,23 +16,25 @@ class OutputConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputConfigInput) -> dict:
+def _serialize_json(value: OutputConfigInput) -> dict:
     out: dict = {}
     import capo_sagemaker_geospatial.types.export_s3_data_input
 
-    out["S3Data"] = capo_sagemaker_geospatial.types.export_s3_data_input.serialize_json(
-        value["s3_data"]
+    out["S3Data"] = (
+        capo_sagemaker_geospatial.types.export_s3_data_input._serialize_json(
+            value["s3_data"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> OutputConfigInput:
+def _deserialize_json(data: dict) -> OutputConfigInput:
     out: OutputConfigInput = {}  # type: ignore[typeddict-item]
     if data.get("S3Data") is not None:
         import capo_sagemaker_geospatial.types.export_s3_data_input
 
         out["s3_data"] = (
-            capo_sagemaker_geospatial.types.export_s3_data_input.deserialize_json(
+            capo_sagemaker_geospatial.types.export_s3_data_input._deserialize_json(
                 data["S3Data"]
             )
         )

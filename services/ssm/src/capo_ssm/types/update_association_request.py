@@ -96,13 +96,13 @@ class UpdateAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
     out: dict = {}
     out["AssociationId"] = value["association_id"]
     if "parameters" in value:
         import capo_ssm.types.parameters
 
-        out["Parameters"] = capo_ssm.types.parameters.serialize_aws_json_1_1(
+        out["Parameters"] = capo_ssm.types.parameters._serialize_aws_json_1_1(
             value["parameters"]
         )
     if "document_version" in value:
@@ -113,7 +113,7 @@ def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
         import capo_ssm.types.instance_association_output_location
 
         out["OutputLocation"] = (
-            capo_ssm.types.instance_association_output_location.serialize_aws_json_1_1(
+            capo_ssm.types.instance_association_output_location._serialize_aws_json_1_1(
                 value["output_location"]
             )
         )
@@ -122,7 +122,9 @@ def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
     if "targets" in value:
         import capo_ssm.types.targets
 
-        out["Targets"] = capo_ssm.types.targets.serialize_aws_json_1_1(value["targets"])
+        out["Targets"] = capo_ssm.types.targets._serialize_aws_json_1_1(
+            value["targets"]
+        )
     if "association_name" in value:
         out["AssociationName"] = value["association_name"]
     if "association_version" in value:
@@ -137,7 +139,7 @@ def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
         import capo_ssm.types.association_compliance_severity
 
         out["ComplianceSeverity"] = (
-            capo_ssm.types.association_compliance_severity.serialize_aws_json_1_1(
+            capo_ssm.types.association_compliance_severity._serialize_aws_json_1_1(
                 value["compliance_severity"]
             )
         )
@@ -145,7 +147,7 @@ def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
         import capo_ssm.types.association_sync_compliance
 
         out["SyncCompliance"] = (
-            capo_ssm.types.association_sync_compliance.serialize_aws_json_1_1(
+            capo_ssm.types.association_sync_compliance._serialize_aws_json_1_1(
                 value["sync_compliance"]
             )
         )
@@ -155,15 +157,17 @@ def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
         import capo_ssm.types.calendar_name_or_arn_list
 
         out["CalendarNames"] = (
-            capo_ssm.types.calendar_name_or_arn_list.serialize_aws_json_1_1(
+            capo_ssm.types.calendar_name_or_arn_list._serialize_aws_json_1_1(
                 value["calendar_names"]
             )
         )
     if "target_locations" in value:
         import capo_ssm.types.target_locations
 
-        out["TargetLocations"] = capo_ssm.types.target_locations.serialize_aws_json_1_1(
-            value["target_locations"]
+        out["TargetLocations"] = (
+            capo_ssm.types.target_locations._serialize_aws_json_1_1(
+                value["target_locations"]
+            )
         )
     if "schedule_offset" in value:
         out["ScheduleOffset"] = value["schedule_offset"]
@@ -172,14 +176,14 @@ def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
     if "target_maps" in value:
         import capo_ssm.types.target_maps
 
-        out["TargetMaps"] = capo_ssm.types.target_maps.serialize_aws_json_1_1(
+        out["TargetMaps"] = capo_ssm.types.target_maps._serialize_aws_json_1_1(
             value["target_maps"]
         )
     if "alarm_configuration" in value:
         import capo_ssm.types.alarm_configuration
 
         out["AlarmConfiguration"] = (
-            capo_ssm.types.alarm_configuration.serialize_aws_json_1_1(
+            capo_ssm.types.alarm_configuration._serialize_aws_json_1_1(
                 value["alarm_configuration"]
             )
         )
@@ -188,7 +192,7 @@ def serialize_aws_json_1_1(value: UpdateAssociationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateAssociationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAssociationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"

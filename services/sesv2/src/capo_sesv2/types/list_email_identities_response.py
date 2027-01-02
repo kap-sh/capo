@@ -19,12 +19,12 @@ class ListEmailIdentitiesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEmailIdentitiesResponse:
+def _deserialize_json(data: dict) -> ListEmailIdentitiesResponse:
     out: ListEmailIdentitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("EmailIdentities") is not None:
         import capo_sesv2.types.identity_info_list
 
-        out["email_identities"] = capo_sesv2.types.identity_info_list.deserialize_json(
+        out["email_identities"] = capo_sesv2.types.identity_info_list._deserialize_json(
             data["EmailIdentities"]
         )
     if data.get("NextToken") is not None:

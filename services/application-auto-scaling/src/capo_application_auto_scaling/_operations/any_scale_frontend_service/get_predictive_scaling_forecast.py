@@ -38,11 +38,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServiceException":
-            raise capo_application_auto_scaling.errors.internal_service_exception.InternalServiceException.from_aws_json_1_1(
+            raise capo_application_auto_scaling.errors.internal_service_exception.InternalServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_application_auto_scaling.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_application_auto_scaling.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.GetPredictiveScalingForecastResponse:
-    out: capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.GetPredictiveScalingForecastResponse = capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.deserialize_aws_json_1_1(
+    out: capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.GetPredictiveScalingForecastResponse = capo_application_auto_scaling.types.get_predictive_scaling_forecast_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -61,7 +61,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.GetPredictiveScalingForecastResponse:
-    out: capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.GetPredictiveScalingForecastResponse = capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.deserialize_aws_json_1_1(
+    out: capo_application_auto_scaling.types.get_predictive_scaling_forecast_response.GetPredictiveScalingForecastResponse = capo_application_auto_scaling.types.get_predictive_scaling_forecast_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AnyScaleFrontendService.GetPredictiveScalingForecast"
     body: bytes | None = json.dumps(
-        capo_application_auto_scaling.types.get_predictive_scaling_forecast_request.serialize_aws_json_1_1(
+        capo_application_auto_scaling.types.get_predictive_scaling_forecast_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

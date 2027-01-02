@@ -37,20 +37,20 @@ class ReplyAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReplyAction) -> dict:
+def _serialize_aws_json_1_0(value: ReplyAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._serialize_aws_json_1_0(
                 value["action_failure_policy"]
             )
         )
     out["RoleArn"] = value["role_arn"]
     import capo_mailmanager.types.reply_engine
 
-    out["Engine"] = capo_mailmanager.types.reply_engine.serialize_aws_json_1_0(
+    out["Engine"] = capo_mailmanager.types.reply_engine._serialize_aws_json_1_0(
         value["engine"]
     )
     out["FromEmailAddress"] = value["from_email_address"]
@@ -61,13 +61,13 @@ def serialize_aws_json_1_0(value: ReplyAction) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ReplyAction:
+def _deserialize_aws_json_1_0(data: dict) -> ReplyAction:
     out: ReplyAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_aws_json_1_0(
+            capo_mailmanager.types.action_failure_policy._deserialize_aws_json_1_0(
                 data["ActionFailurePolicy"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplyAction:
     if data.get("Engine") is not None:
         import capo_mailmanager.types.reply_engine
 
-        out["engine"] = capo_mailmanager.types.reply_engine.deserialize_aws_json_1_0(
+        out["engine"] = capo_mailmanager.types.reply_engine._deserialize_aws_json_1_0(
             data["Engine"]
         )
     else:
@@ -95,20 +95,20 @@ def deserialize_aws_json_1_0(data: dict) -> ReplyAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReplyAction) -> dict:
+def _serialize_cbor(value: ReplyAction) -> dict:
     out: dict = {}
     if "action_failure_policy" in value:
         import capo_mailmanager.types.action_failure_policy
 
         out["ActionFailurePolicy"] = (
-            capo_mailmanager.types.action_failure_policy.serialize_cbor(
+            capo_mailmanager.types.action_failure_policy._serialize_cbor(
                 value["action_failure_policy"]
             )
         )
     out["RoleArn"] = value["role_arn"]
     import capo_mailmanager.types.reply_engine
 
-    out["Engine"] = capo_mailmanager.types.reply_engine.serialize_cbor(value["engine"])
+    out["Engine"] = capo_mailmanager.types.reply_engine._serialize_cbor(value["engine"])
     out["FromEmailAddress"] = value["from_email_address"]
     if "retry_time_minutes" in value:
         out["RetryTimeMinutes"] = value["retry_time_minutes"]
@@ -117,13 +117,13 @@ def serialize_cbor(value: ReplyAction) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ReplyAction:
+def _deserialize_cbor(data: dict) -> ReplyAction:
     out: ReplyAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionFailurePolicy") is not None:
         import capo_mailmanager.types.action_failure_policy
 
         out["action_failure_policy"] = (
-            capo_mailmanager.types.action_failure_policy.deserialize_cbor(
+            capo_mailmanager.types.action_failure_policy._deserialize_cbor(
                 data["ActionFailurePolicy"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_cbor(data: dict) -> ReplyAction:
     if data.get("Engine") is not None:
         import capo_mailmanager.types.reply_engine
 
-        out["engine"] = capo_mailmanager.types.reply_engine.deserialize_cbor(
+        out["engine"] = capo_mailmanager.types.reply_engine._deserialize_cbor(
             data["Engine"]
         )
     else:
@@ -150,7 +150,7 @@ def deserialize_cbor(data: dict) -> ReplyAction:
     return out
 
 
-def redact_sensitive(value: ReplyAction) -> dict[str, Any]:
+def _redact_sensitive(value: ReplyAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_email_address" in value:
         out["from_email_address"] = "*** Sensitive Data Redacted ***"

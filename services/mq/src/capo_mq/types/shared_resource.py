@@ -28,18 +28,18 @@ class SharedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SharedResource:
+def _deserialize_json(data: dict) -> SharedResource:
     out: SharedResource = {}  # type: ignore[typeddict-item]
     if data.get("dnsNames") is not None:
         import capo_mq.types.__list_of__string
 
-        out["dns_names"] = capo_mq.types.__list_of__string.deserialize_json(
+        out["dns_names"] = capo_mq.types.__list_of__string._deserialize_json(
             data["dnsNames"]
         )
     if data.get("error") is not None:
         import capo_mq.types.shared_resource_error
 
-        out["error"] = capo_mq.types.shared_resource_error.deserialize_json(
+        out["error"] = capo_mq.types.shared_resource_error._deserialize_json(
             data["error"]
         )
     if data.get("resourceArn") is not None:
@@ -47,17 +47,17 @@ def deserialize_json(data: dict) -> SharedResource:
     if data.get("resourceShareArns") is not None:
         import capo_mq.types.__list_of__string
 
-        out["resource_share_arns"] = capo_mq.types.__list_of__string.deserialize_json(
+        out["resource_share_arns"] = capo_mq.types.__list_of__string._deserialize_json(
             data["resourceShareArns"]
         )
     if data.get("status") is not None:
         import capo_mq.types.shared_resource_status
 
-        out["status"] = capo_mq.types.shared_resource_status.deserialize_json(
+        out["status"] = capo_mq.types.shared_resource_status._deserialize_json(
             data["status"]
         )
     if data.get("type") is not None:
         import capo_mq.types.shared_resource_type
 
-        out["type"] = capo_mq.types.shared_resource_type.deserialize_json(data["type"])
+        out["type"] = capo_mq.types.shared_resource_type._deserialize_json(data["type"])
     return out

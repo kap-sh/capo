@@ -9,9 +9,9 @@ ThingGroupIndexingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThingGroupIndexingMode) -> str:
+def _serialize_json(value: ThingGroupIndexingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ThingGroupIndexingMode:
+def _deserialize_json(data: str) -> ThingGroupIndexingMode:
     return cast(ThingGroupIndexingMode, data)

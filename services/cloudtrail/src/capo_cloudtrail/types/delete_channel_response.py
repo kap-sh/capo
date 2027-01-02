@@ -8,6 +8,6 @@ class DeleteChannelResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteChannelResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteChannelResponse:
     out: DeleteChannelResponse = {}  # type: ignore[typeddict-item]
     return out

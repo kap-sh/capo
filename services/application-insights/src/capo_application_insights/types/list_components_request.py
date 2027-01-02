@@ -27,7 +27,7 @@ class ListComponentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListComponentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListComponentsRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     if "max_results" in value:
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ListComponentsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListComponentsRequest) -> dict:
+def _serialize_cbor(value: ListComponentsRequest) -> dict:
     out: dict = {}
     out["ResourceGroupName"] = value["resource_group_name"]
     if "max_results" in value:

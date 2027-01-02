@@ -19,25 +19,25 @@ class AttributeKeyAndValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeKeyAndValue) -> dict:
+def _serialize_json(value: AttributeKeyAndValue) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.attribute_key
 
-    out["Key"] = capo_clouddirectory.types.attribute_key.serialize_json(value["key"])
+    out["Key"] = capo_clouddirectory.types.attribute_key._serialize_json(value["key"])
     import capo_clouddirectory.types.typed_attribute_value
 
-    out["Value"] = capo_clouddirectory.types.typed_attribute_value.serialize_json(
+    out["Value"] = capo_clouddirectory.types.typed_attribute_value._serialize_json(
         value["value"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AttributeKeyAndValue:
+def _deserialize_json(data: dict) -> AttributeKeyAndValue:
     out: AttributeKeyAndValue = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         import capo_clouddirectory.types.attribute_key
 
-        out["key"] = capo_clouddirectory.types.attribute_key.deserialize_json(
+        out["key"] = capo_clouddirectory.types.attribute_key._deserialize_json(
             data["Key"]
         )
     else:
@@ -45,8 +45,10 @@ def deserialize_json(data: dict) -> AttributeKeyAndValue:
     if data.get("Value") is not None:
         import capo_clouddirectory.types.typed_attribute_value
 
-        out["value"] = capo_clouddirectory.types.typed_attribute_value.deserialize_json(
-            data["Value"]
+        out["value"] = (
+            capo_clouddirectory.types.typed_attribute_value._deserialize_json(
+                data["Value"]
+            )
         )
     else:
         out["value"] = {"$unknown": {"name": ""}}

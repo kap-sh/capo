@@ -11,9 +11,9 @@ TargetDatabaseEngines: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetDatabaseEngines) -> list:
+def _serialize_json(value: TargetDatabaseEngines) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TargetDatabaseEngines:
+def _deserialize_json(data: list) -> TargetDatabaseEngines:
     return [item for item in data if item is not None]

@@ -28,19 +28,19 @@ class CaseSlaConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaseSlaConfiguration) -> dict:
+def _serialize_json(value: CaseSlaConfiguration) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_connect.types.sla_type
 
-    out["Type"] = capo_connect.types.sla_type.serialize_json(value["type"])
+    out["Type"] = capo_connect.types.sla_type._serialize_json(value["type"])
     if "field_id" in value:
         out["FieldId"] = value["field_id"]
     if "target_field_values" in value:
         import capo_connect.types.sla_field_value_union_list
 
         out["TargetFieldValues"] = (
-            capo_connect.types.sla_field_value_union_list.serialize_json(
+            capo_connect.types.sla_field_value_union_list._serialize_json(
                 value["target_field_values"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: CaseSlaConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CaseSlaConfiguration:
+def _deserialize_json(data: dict) -> CaseSlaConfiguration:
     out: CaseSlaConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> CaseSlaConfiguration:
     if data.get("Type") is not None:
         import capo_connect.types.sla_type
 
-        out["type"] = capo_connect.types.sla_type.deserialize_json(data["Type"])
+        out["type"] = capo_connect.types.sla_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> CaseSlaConfiguration:
         import capo_connect.types.sla_field_value_union_list
 
         out["target_field_values"] = (
-            capo_connect.types.sla_field_value_union_list.deserialize_json(
+            capo_connect.types.sla_field_value_union_list._deserialize_json(
                 data["TargetFieldValues"]
             )
         )

@@ -162,7 +162,7 @@ class CognitoSyncClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CognitoSyncClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -234,7 +234,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BulkPublish")
         )
         input_: capo_cognito_sync.types.bulk_publish_request.BulkPublishRequest = {
@@ -288,7 +288,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_cognito_sync.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -343,7 +343,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataset")
         )
         input_: capo_cognito_sync.types.describe_dataset_request.DescribeDatasetRequest = {
@@ -394,7 +394,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityPoolUsage")
         )
         input_: capo_cognito_sync.types.describe_identity_pool_usage_request.DescribeIdentityPoolUsageRequest = {
@@ -445,7 +445,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityUsage")
         )
         input_: capo_cognito_sync.types.describe_identity_usage_request.DescribeIdentityUsageRequest = {
@@ -494,7 +494,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBulkPublishDetails")
         )
         input_: capo_cognito_sync.types.get_bulk_publish_details_request.GetBulkPublishDetailsRequest = {
@@ -543,7 +543,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCognitoEvents")
         )
         input_: capo_cognito_sync.types.get_cognito_events_request.GetCognitoEventsRequest = {
@@ -592,7 +592,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIdentityPoolConfiguration")
         )
         input_: capo_cognito_sync.types.get_identity_pool_configuration_request.GetIdentityPoolConfigurationRequest = {
@@ -648,7 +648,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_cognito_sync.types.list_datasets_request.ListDatasetsRequest = {
@@ -705,7 +705,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIdentityPoolUsage")
         )
         input_: capo_cognito_sync.types.list_identity_pool_usage_request.ListIdentityPoolUsageRequest = {}
@@ -771,7 +771,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRecords")
         )
         input_: capo_cognito_sync.types.list_records_request.ListRecordsRequest = {
@@ -837,7 +837,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterDevice")
         )
         input_: capo_cognito_sync.types.register_device_request.RegisterDeviceRequest = {
@@ -889,7 +889,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetCognitoEvents")
         )
         input_: capo_cognito_sync.types.set_cognito_events_request.SetCognitoEventsRequest = {
@@ -946,7 +946,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetIdentityPoolConfiguration")
         )
         input_: capo_cognito_sync.types.set_identity_pool_configuration_request.SetIdentityPoolConfigurationRequest = {
@@ -1006,7 +1006,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SubscribeToDataset")
         )
         input_: capo_cognito_sync.types.subscribe_to_dataset_request.SubscribeToDatasetRequest = {
@@ -1065,7 +1065,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnsubscribeFromDataset")
         )
         input_: capo_cognito_sync.types.unsubscribe_from_dataset_request.UnsubscribeFromDatasetRequest = {
@@ -1137,7 +1137,7 @@ class CognitoSyncClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRecords")
         )
         input_: capo_cognito_sync.types.update_records_request.UpdateRecordsRequest = {

@@ -23,7 +23,7 @@ class UpdateDomainContactPrivacyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDomainContactPrivacyRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDomainContactPrivacyRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "admin_privacy" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: UpdateDomainContactPrivacyRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDomainContactPrivacyRequest) -> dict:
+def _serialize_cbor(value: UpdateDomainContactPrivacyRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     if "admin_privacy" in value:

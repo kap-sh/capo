@@ -19,14 +19,14 @@ class CheckNoPublicAccessRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CheckNoPublicAccessRequest) -> dict:
+def _serialize_json(value: CheckNoPublicAccessRequest) -> dict:
     out: dict = {}
     out["policyDocument"] = value["policy_document"]
     out["resourceType"] = value["resource_type"]
     return out
 
 
-def redact_sensitive(value: CheckNoPublicAccessRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CheckNoPublicAccessRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy_document" in value:
         out["policy_document"] = "*** Sensitive Data Redacted ***"

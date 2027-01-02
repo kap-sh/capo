@@ -11,7 +11,7 @@ DomainValidationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DomainValidationSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> DomainValidationSummaryList:
     import capo_acm.types.domain_validation_summary
 
     out: DomainValidationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DomainValidationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_acm.types.domain_validation_summary.deserialize_aws_json_1_1(item)
+            capo_acm.types.domain_validation_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -24,7 +24,7 @@ class UpdateSecurityGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityGroupRequest) -> dict:
+def _serialize_json(value: UpdateSecurityGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateSecurityGroupRequest) -> dict:
         import capo_wickr.types.security_group_settings
 
         out["securityGroupSettings"] = (
-            capo_wickr.types.security_group_settings.serialize_json(
+            capo_wickr.types.security_group_settings._serialize_json(
                 value["security_group_settings"]
             )
         )

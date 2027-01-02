@@ -19,18 +19,18 @@ class ResultFrame(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResultFrame:
+def _deserialize_json(data: dict) -> ResultFrame:
     out: ResultFrame = {}  # type: ignore[typeddict-item]
     if data.get("resultSetMetadata") is not None:
         import capo_rds_data.types.result_set_metadata
 
         out["result_set_metadata"] = (
-            capo_rds_data.types.result_set_metadata.deserialize_json(
+            capo_rds_data.types.result_set_metadata._deserialize_json(
                 data["resultSetMetadata"]
             )
         )
     if data.get("records") is not None:
         import capo_rds_data.types.records
 
-        out["records"] = capo_rds_data.types.records.deserialize_json(data["records"])
+        out["records"] = capo_rds_data.types.records._deserialize_json(data["records"])
     return out

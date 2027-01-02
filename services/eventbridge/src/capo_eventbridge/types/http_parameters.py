@@ -26,13 +26,13 @@ class HttpParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HttpParameters) -> dict:
+def _serialize_aws_json_1_1(value: HttpParameters) -> dict:
     out: dict = {}
     if "path_parameter_values" in value:
         import capo_eventbridge.types.path_parameter_list
 
         out["PathParameterValues"] = (
-            capo_eventbridge.types.path_parameter_list.serialize_aws_json_1_1(
+            capo_eventbridge.types.path_parameter_list._serialize_aws_json_1_1(
                 value["path_parameter_values"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: HttpParameters) -> dict:
         import capo_eventbridge.types.header_parameters_map
 
         out["HeaderParameters"] = (
-            capo_eventbridge.types.header_parameters_map.serialize_aws_json_1_1(
+            capo_eventbridge.types.header_parameters_map._serialize_aws_json_1_1(
                 value["header_parameters"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: HttpParameters) -> dict:
         import capo_eventbridge.types.query_string_parameters_map
 
         out["QueryStringParameters"] = (
-            capo_eventbridge.types.query_string_parameters_map.serialize_aws_json_1_1(
+            capo_eventbridge.types.query_string_parameters_map._serialize_aws_json_1_1(
                 value["query_string_parameters"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HttpParameters:
+def _deserialize_aws_json_1_1(data: dict) -> HttpParameters:
     out: HttpParameters = {}  # type: ignore[typeddict-item]
     if data.get("PathParameterValues") is not None:
         import capo_eventbridge.types.path_parameter_list
 
         out["path_parameter_values"] = (
-            capo_eventbridge.types.path_parameter_list.deserialize_aws_json_1_1(
+            capo_eventbridge.types.path_parameter_list._deserialize_aws_json_1_1(
                 data["PathParameterValues"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpParameters:
         import capo_eventbridge.types.header_parameters_map
 
         out["header_parameters"] = (
-            capo_eventbridge.types.header_parameters_map.deserialize_aws_json_1_1(
+            capo_eventbridge.types.header_parameters_map._deserialize_aws_json_1_1(
                 data["HeaderParameters"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> HttpParameters:
         import capo_eventbridge.types.query_string_parameters_map
 
         out["query_string_parameters"] = (
-            capo_eventbridge.types.query_string_parameters_map.deserialize_aws_json_1_1(
+            capo_eventbridge.types.query_string_parameters_map._deserialize_aws_json_1_1(
                 data["QueryStringParameters"]
             )
         )

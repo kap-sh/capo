@@ -25,13 +25,13 @@ class ListComponentTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListComponentTypesRequest) -> dict:
+def _serialize_json(value: ListComponentTypesRequest) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_iottwinmaker.types.list_component_types_filters
 
         out["filters"] = (
-            capo_iottwinmaker.types.list_component_types_filters.serialize_json(
+            capo_iottwinmaker.types.list_component_types_filters._serialize_json(
                 value["filters"]
             )
         )

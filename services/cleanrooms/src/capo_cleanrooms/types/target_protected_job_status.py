@@ -6,5 +6,5 @@ TargetProtectedJobStatus: TypeAlias = Literal["CANCELLED",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetProtectedJobStatus) -> str:
+def _serialize_json(value: TargetProtectedJobStatus) -> str:
     return value

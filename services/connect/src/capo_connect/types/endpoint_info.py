@@ -22,12 +22,12 @@ class EndpointInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EndpointInfo:
+def _deserialize_json(data: dict) -> EndpointInfo:
     out: EndpointInfo = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_connect.types.endpoint_type
 
-        out["type"] = capo_connect.types.endpoint_type.deserialize_json(data["Type"])
+        out["type"] = capo_connect.types.endpoint_type._deserialize_json(data["Type"])
     if data.get("Address") is not None:
         out["address"] = data["Address"]
     if data.get("DisplayName") is not None:

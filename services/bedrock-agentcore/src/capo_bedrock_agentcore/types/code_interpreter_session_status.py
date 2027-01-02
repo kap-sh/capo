@@ -9,9 +9,9 @@ CodeInterpreterSessionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeInterpreterSessionStatus) -> str:
+def _serialize_json(value: CodeInterpreterSessionStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CodeInterpreterSessionStatus:
+def _deserialize_json(data: str) -> CodeInterpreterSessionStatus:
     return cast(CodeInterpreterSessionStatus, data)

@@ -30,7 +30,7 @@ class ArtifactSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ArtifactSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ArtifactSummary:
     out: ArtifactSummary = {}  # type: ignore[typeddict-item]
     if data.get("ArtifactArn") is not None:
         out["artifact_arn"] = data["ArtifactArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactSummary:
     if data.get("Source") is not None:
         import capo_sagemaker.types.artifact_source
 
-        out["source"] = capo_sagemaker.types.artifact_source.deserialize_aws_json_1_1(
+        out["source"] = capo_sagemaker.types.artifact_source._deserialize_aws_json_1_1(
             data["Source"]
         )
     if data.get("ArtifactType") is not None:
@@ -47,14 +47,14 @@ def deserialize_aws_json_1_1(data: dict) -> ArtifactSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

@@ -16,13 +16,13 @@ class AdvertiseByoipCidrResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AdvertiseByoipCidrResult:
+def _deserialize_ec2_query(el: Element) -> AdvertiseByoipCidrResult:
     out: AdvertiseByoipCidrResult = {}  # type: ignore[typeddict-item]
     child_byoip_cidr = el.find("byoipCidr")
     if child_byoip_cidr is not None:
         import capo_ec2.types.byoip_cidr
 
-        out["byoip_cidr"] = capo_ec2.types.byoip_cidr.deserialize_ec2_query(
+        out["byoip_cidr"] = capo_ec2.types.byoip_cidr._deserialize_ec2_query(
             child_byoip_cidr
         )
     return out

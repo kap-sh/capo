@@ -9,12 +9,12 @@ BlueprintList: TypeAlias = list["capo_lightsail.types.blueprint.Blueprint"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BlueprintList:
+def _deserialize_aws_json_1_1(data: list) -> BlueprintList:
     import capo_lightsail.types.blueprint
 
     out: BlueprintList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.blueprint.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.blueprint._deserialize_aws_json_1_1(item))
     return out

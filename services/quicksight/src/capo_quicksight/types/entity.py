@@ -14,7 +14,7 @@ class Entity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Entity:
+def _deserialize_json(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:
         out["path"] = data["Path"]

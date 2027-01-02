@@ -11,7 +11,7 @@ SoftwareResourceResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SoftwareResourceResultList:
+def _deserialize_json(data: list) -> SoftwareResourceResultList:
     import capo_securityhub.types.software_resource_result
 
     out: SoftwareResourceResultList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SoftwareResourceResultList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.software_resource_result.deserialize_json(item)
+            capo_securityhub.types.software_resource_result._deserialize_json(item)
         )
     return out

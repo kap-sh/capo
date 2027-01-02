@@ -20,7 +20,7 @@ class Recommendation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Recommendation:
+def _deserialize_aws_json_1_0(data: dict) -> Recommendation:
     out: Recommendation = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> Recommendation:
         import capo_partnercentral_selling.types.recommendation_attribute_map
 
         out["attributes"] = (
-            capo_partnercentral_selling.types.recommendation_attribute_map.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.recommendation_attribute_map._deserialize_aws_json_1_0(
                 data["Attributes"]
             )
         )

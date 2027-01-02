@@ -11,19 +11,19 @@ AnnotationList: TypeAlias = list["capo_s3.types.annotation_entry.AnnotationEntry
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AnnotationList:
+def _deserialize_xml(el: Element) -> AnnotationList:
     import capo_s3.types.annotation_entry
 
     out: AnnotationList = []
     for child in el.findall("AnnotationEntry"):
-        out.append(capo_s3.types.annotation_entry.deserialize_xml(child))
+        out.append(capo_s3.types.annotation_entry._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> AnnotationList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> AnnotationList:
     import capo_s3.types.annotation_entry
 
     out: AnnotationList = []
     for child in parent.findall(tag):
-        out.append(capo_s3.types.annotation_entry.deserialize_xml(child))
+        out.append(capo_s3.types.annotation_entry._deserialize_xml(child))
     return out

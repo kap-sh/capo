@@ -16,13 +16,13 @@ class ListTagsForResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsForResourceResponse:
+def _deserialize_json(data: dict) -> ListTagsForResourceResponse:
     out: ListTagsForResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s
 
         out["tags"] = (
-            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s.deserialize_json(
+            capo_route53_recovery_control_config.types.__map_of__string_min0_max256_pattern_s._deserialize_json(
                 data["Tags"]
             )
         )

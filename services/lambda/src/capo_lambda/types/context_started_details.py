@@ -8,6 +8,6 @@ class ContextStartedDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContextStartedDetails:
+def _deserialize_json(data: dict) -> ContextStartedDetails:
     out: ContextStartedDetails = {}  # type: ignore[typeddict-item]
     return out

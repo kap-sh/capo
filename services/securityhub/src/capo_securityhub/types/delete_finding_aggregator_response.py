@@ -8,6 +8,6 @@ class DeleteFindingAggregatorResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteFindingAggregatorResponse:
+def _deserialize_json(data: dict) -> DeleteFindingAggregatorResponse:
     out: DeleteFindingAggregatorResponse = {}  # type: ignore[typeddict-item]
     return out

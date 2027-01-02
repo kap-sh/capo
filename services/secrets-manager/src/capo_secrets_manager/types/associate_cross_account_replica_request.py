@@ -29,7 +29,7 @@ class AssociateCrossAccountReplicaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateCrossAccountReplicaRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateCrossAccountReplicaRequest) -> dict:
     out: dict = {}
     out["SecretId"] = value["secret_id"]
     out["CrossAccountReplicaARN"] = value["cross_account_replica_arn"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: AssociateCrossAccountReplicaRequest) -> dict:
         import capo_secrets_manager.types.replica_restriction_type
 
         out["ReplicaRestriction"] = (
-            capo_secrets_manager.types.replica_restriction_type.serialize_aws_json_1_1(
+            capo_secrets_manager.types.replica_restriction_type._serialize_aws_json_1_1(
                 value["replica_restriction"]
             )
         )

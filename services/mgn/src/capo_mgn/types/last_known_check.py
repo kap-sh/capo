@@ -26,7 +26,7 @@ class LastKnownCheck(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LastKnownCheck:
+def _deserialize_json(data: dict) -> LastKnownCheck:
     out: LastKnownCheck = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> LastKnownCheck:
     if data.get("checkedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["checked_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["checked_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["checkedAt"]
         )
     return out

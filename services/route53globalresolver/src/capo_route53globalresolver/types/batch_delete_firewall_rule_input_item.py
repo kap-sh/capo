@@ -14,7 +14,7 @@ class BatchDeleteFirewallRuleInputItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteFirewallRuleInputItem) -> dict:
+def _serialize_json(value: BatchDeleteFirewallRuleInputItem) -> dict:
     out: dict = {}
     out["firewallRuleId"] = value["firewall_rule_id"]
     return out

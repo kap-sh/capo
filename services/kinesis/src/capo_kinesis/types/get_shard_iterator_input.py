@@ -37,7 +37,7 @@ class GetShardIteratorInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetShardIteratorInput) -> dict:
+def _serialize_aws_json_1_1(value: GetShardIteratorInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: GetShardIteratorInput) -> dict:
     import capo_kinesis.types.shard_iterator_type
 
     out["ShardIteratorType"] = (
-        capo_kinesis.types.shard_iterator_type.serialize_aws_json_1_1(
+        capo_kinesis.types.shard_iterator_type._serialize_aws_json_1_1(
             value["shard_iterator_type"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: GetShardIteratorInput) -> dict:
     if "timestamp" in value:
         import capo_kinesis.types.timestamp
 
-        out["Timestamp"] = capo_kinesis.types.timestamp.serialize_aws_json_1_1(
+        out["Timestamp"] = capo_kinesis.types.timestamp._serialize_aws_json_1_1(
             value["timestamp"]
         )
     if "stream_arn" in value:

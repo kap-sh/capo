@@ -23,20 +23,22 @@ class DescribeDataRepositoryAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDataRepositoryAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDataRepositoryAssociationsRequest) -> dict:
     out: dict = {}
     if "association_ids" in value:
         import capo_fsx.types.data_repository_association_ids
 
         out["AssociationIds"] = (
-            capo_fsx.types.data_repository_association_ids.serialize_aws_json_1_1(
+            capo_fsx.types.data_repository_association_ids._serialize_aws_json_1_1(
                 value["association_ids"]
             )
         )
     if "filters" in value:
         import capo_fsx.types.filters
 
-        out["Filters"] = capo_fsx.types.filters.serialize_aws_json_1_1(value["filters"])
+        out["Filters"] = capo_fsx.types.filters._serialize_aws_json_1_1(
+            value["filters"]
+        )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
     if "next_token" in value:

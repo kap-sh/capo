@@ -10,9 +10,9 @@ MpdManifestMetadataSignaling: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MpdManifestMetadataSignaling) -> str:
+def _serialize_json(value: MpdManifestMetadataSignaling) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MpdManifestMetadataSignaling:
+def _deserialize_json(data: str) -> MpdManifestMetadataSignaling:
     return cast(MpdManifestMetadataSignaling, data)

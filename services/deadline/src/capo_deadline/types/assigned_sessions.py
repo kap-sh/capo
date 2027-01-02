@@ -13,21 +13,21 @@ AssignedSessions: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssignedSessions:
+def _deserialize_json(data: dict) -> AssignedSessions:
     out: AssignedSessions = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_deadline.types.assigned_session
 
-        out[key] = capo_deadline.types.assigned_session.deserialize_json(value)
+        out[key] = capo_deadline.types.assigned_session._deserialize_json(value)
     return out
 
 
-def redact_sensitive(value: AssignedSessions) -> dict[str, Any]:
+def _redact_sensitive(value: AssignedSessions) -> dict[str, Any]:
     import capo_deadline.types.assigned_session
 
     return {
-        key: capo_deadline.types.assigned_session.redact_sensitive(item)
+        key: capo_deadline.types.assigned_session._redact_sensitive(item)
         for key, item in value.items()
     }

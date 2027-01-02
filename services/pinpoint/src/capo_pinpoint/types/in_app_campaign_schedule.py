@@ -22,7 +22,7 @@ class InAppCampaignSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InAppCampaignSchedule:
+def _deserialize_json(data: dict) -> InAppCampaignSchedule:
     out: InAppCampaignSchedule = {}  # type: ignore[typeddict-item]
     if data.get("EndDate") is not None:
         out["end_date"] = data["EndDate"]
@@ -30,14 +30,14 @@ def deserialize_json(data: dict) -> InAppCampaignSchedule:
         import capo_pinpoint.types.campaign_event_filter
 
         out["event_filter"] = (
-            capo_pinpoint.types.campaign_event_filter.deserialize_json(
+            capo_pinpoint.types.campaign_event_filter._deserialize_json(
                 data["EventFilter"]
             )
         )
     if data.get("QuietTime") is not None:
         import capo_pinpoint.types.quiet_time
 
-        out["quiet_time"] = capo_pinpoint.types.quiet_time.deserialize_json(
+        out["quiet_time"] = capo_pinpoint.types.quiet_time._deserialize_json(
             data["QuietTime"]
         )
     return out

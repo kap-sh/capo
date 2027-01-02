@@ -16,7 +16,7 @@ class GetDocumentContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDocumentContentResponse:
+def _deserialize_json(data: dict) -> GetDocumentContentResponse:
     out: GetDocumentContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("presignedUrl") is not None:
         out["presigned_url"] = data["presignedUrl"]

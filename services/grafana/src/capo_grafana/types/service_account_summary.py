@@ -20,7 +20,7 @@ class ServiceAccountSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceAccountSummary:
+def _deserialize_json(data: dict) -> ServiceAccountSummary:
     out: ServiceAccountSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

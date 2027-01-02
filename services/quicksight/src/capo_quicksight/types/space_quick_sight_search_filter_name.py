@@ -15,5 +15,5 @@ SpaceQuickSightSearchFilterName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceQuickSightSearchFilterName) -> str:
+def _serialize_json(value: SpaceQuickSightSearchFilterName) -> str:
     return value

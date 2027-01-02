@@ -11,9 +11,9 @@ AnalysisRuleColumnNameList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisRuleColumnNameList) -> list:
+def _serialize_json(value: AnalysisRuleColumnNameList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AnalysisRuleColumnNameList:
+def _deserialize_json(data: list) -> AnalysisRuleColumnNameList:
     return [item for item in data if item is not None]

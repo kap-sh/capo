@@ -22,7 +22,9 @@ class DeregisterTargetFromMaintenanceWindowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeregisterTargetFromMaintenanceWindowRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: DeregisterTargetFromMaintenanceWindowRequest,
+) -> dict:
     out: dict = {}
     out["WindowId"] = value["window_id"]
     out["WindowTargetId"] = value["window_target_id"]

@@ -6,9 +6,9 @@ MediaPipelineSinkType: TypeAlias = Literal["S3Bucket",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPipelineSinkType) -> str:
+def _serialize_json(value: MediaPipelineSinkType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MediaPipelineSinkType:
+def _deserialize_json(data: str) -> MediaPipelineSinkType:
     return cast(MediaPipelineSinkType, data)

@@ -27,14 +27,14 @@ class OutputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputSource) -> dict:
+def _serialize_json(value: OutputSource) -> dict:
     out: dict = {}
     if "kms_arn" in value:
         out["KMSArn"] = value["kms_arn"]
     out["outputS3Path"] = value.get("output_s3_path", "")
     import capo_entityresolution.types.output_attributes
 
-    out["output"] = capo_entityresolution.types.output_attributes.serialize_json(
+    out["output"] = capo_entityresolution.types.output_attributes._serialize_json(
         value["output"]
     )
     if "apply_normalization" in value:
@@ -43,14 +43,14 @@ def serialize_json(value: OutputSource) -> dict:
         import capo_entityresolution.types.customer_profiles_integration_config
 
         out["customerProfilesIntegrationConfig"] = (
-            capo_entityresolution.types.customer_profiles_integration_config.serialize_json(
+            capo_entityresolution.types.customer_profiles_integration_config._serialize_json(
                 value["customer_profiles_integration_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputSource:
+def _deserialize_json(data: dict) -> OutputSource:
     out: OutputSource = {}  # type: ignore[typeddict-item]
     if data.get("KMSArn") is not None:
         out["kms_arn"] = data["KMSArn"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> OutputSource:
     if data.get("output") is not None:
         import capo_entityresolution.types.output_attributes
 
-        out["output"] = capo_entityresolution.types.output_attributes.deserialize_json(
+        out["output"] = capo_entityresolution.types.output_attributes._deserialize_json(
             data["output"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> OutputSource:
         import capo_entityresolution.types.customer_profiles_integration_config
 
         out["customer_profiles_integration_config"] = (
-            capo_entityresolution.types.customer_profiles_integration_config.deserialize_json(
+            capo_entityresolution.types.customer_profiles_integration_config._deserialize_json(
                 data["customerProfilesIntegrationConfig"]
             )
         )

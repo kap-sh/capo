@@ -39,13 +39,13 @@ class EvaluationSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationSearchCriteria) -> dict:
+def _serialize_json(value: EvaluationSearchCriteria) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.evaluation_search_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.evaluation_search_condition_list.serialize_json(
+            capo_connect.types.evaluation_search_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -53,40 +53,40 @@ def serialize_json(value: EvaluationSearchCriteria) -> dict:
         import capo_connect.types.evaluation_search_condition_list
 
         out["AndConditions"] = (
-            capo_connect.types.evaluation_search_condition_list.serialize_json(
+            capo_connect.types.evaluation_search_condition_list._serialize_json(
                 value["and_conditions"]
             )
         )
     if "string_condition" in value:
         import capo_connect.types.string_condition
 
-        out["StringCondition"] = capo_connect.types.string_condition.serialize_json(
+        out["StringCondition"] = capo_connect.types.string_condition._serialize_json(
             value["string_condition"]
         )
     if "number_condition" in value:
         import capo_connect.types.number_condition
 
-        out["NumberCondition"] = capo_connect.types.number_condition.serialize_json(
+        out["NumberCondition"] = capo_connect.types.number_condition._serialize_json(
             value["number_condition"]
         )
     if "boolean_condition" in value:
         import capo_connect.types.boolean_condition
 
-        out["BooleanCondition"] = capo_connect.types.boolean_condition.serialize_json(
+        out["BooleanCondition"] = capo_connect.types.boolean_condition._serialize_json(
             value["boolean_condition"]
         )
     if "date_time_condition" in value:
         import capo_connect.types.date_time_condition
 
         out["DateTimeCondition"] = (
-            capo_connect.types.date_time_condition.serialize_json(
+            capo_connect.types.date_time_condition._serialize_json(
                 value["date_time_condition"]
             )
         )
     if "decimal_condition" in value:
         import capo_connect.types.decimal_condition
 
-        out["DecimalCondition"] = capo_connect.types.decimal_condition.serialize_json(
+        out["DecimalCondition"] = capo_connect.types.decimal_condition._serialize_json(
             value["decimal_condition"]
         )
     return out

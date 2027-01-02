@@ -9,9 +9,9 @@ ModelRegistrationMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelRegistrationMode) -> str:
+def _serialize_aws_json_1_1(value: ModelRegistrationMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ModelRegistrationMode:
+def _deserialize_aws_json_1_1(data: str) -> ModelRegistrationMode:
     return cast(ModelRegistrationMode, data)

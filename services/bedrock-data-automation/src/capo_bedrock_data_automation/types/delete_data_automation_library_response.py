@@ -19,7 +19,7 @@ class DeleteDataAutomationLibraryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDataAutomationLibraryResponse:
+def _deserialize_json(data: dict) -> DeleteDataAutomationLibraryResponse:
     out: DeleteDataAutomationLibraryResponse = {}  # type: ignore[typeddict-item]
     if data.get("libraryArn") is not None:
         out["library_arn"] = data["libraryArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DeleteDataAutomationLibraryResponse:
         import capo_bedrock_data_automation.types.data_automation_library_status
 
         out["status"] = (
-            capo_bedrock_data_automation.types.data_automation_library_status.deserialize_json(
+            capo_bedrock_data_automation.types.data_automation_library_status._deserialize_json(
                 data["status"]
             )
         )

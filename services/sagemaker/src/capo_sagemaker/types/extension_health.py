@@ -16,13 +16,13 @@ class ExtensionHealth(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExtensionHealth:
+def _deserialize_aws_json_1_1(data: dict) -> ExtensionHealth:
     out: ExtensionHealth = {}  # type: ignore[typeddict-item]
     if data.get("Issues") is not None:
         import capo_sagemaker.types.extension_health_issues
 
         out["issues"] = (
-            capo_sagemaker.types.extension_health_issues.deserialize_aws_json_1_1(
+            capo_sagemaker.types.extension_health_issues._deserialize_aws_json_1_1(
                 data["Issues"]
             )
         )

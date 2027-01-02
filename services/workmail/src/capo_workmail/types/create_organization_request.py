@@ -31,7 +31,7 @@ class CreateOrganizationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOrganizationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateOrganizationRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: CreateOrganizationRequest) -> dict:
     if "domains" in value:
         import capo_workmail.types.domains
 
-        out["Domains"] = capo_workmail.types.domains.serialize_aws_json_1_1(
+        out["Domains"] = capo_workmail.types.domains._serialize_aws_json_1_1(
             value["domains"]
         )
     if "kms_key_arn" in value:

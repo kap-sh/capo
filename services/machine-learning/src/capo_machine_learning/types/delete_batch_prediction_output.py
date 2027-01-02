@@ -14,7 +14,7 @@ class DeleteBatchPredictionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteBatchPredictionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteBatchPredictionOutput:
     out: DeleteBatchPredictionOutput = {}  # type: ignore[typeddict-item]
     if data.get("BatchPredictionId") is not None:
         out["batch_prediction_id"] = data["BatchPredictionId"]

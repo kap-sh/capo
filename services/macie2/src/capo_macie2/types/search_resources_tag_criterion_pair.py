@@ -16,7 +16,7 @@ class SearchResourcesTagCriterionPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesTagCriterionPair) -> dict:
+def _serialize_json(value: SearchResourcesTagCriterionPair) -> dict:
     out: dict = {}
     if "key" in value:
         out["key"] = value["key"]

@@ -8,6 +8,6 @@ class DeleteIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIdentityProviderResponse:
+def _deserialize_json(data: dict) -> DeleteIdentityProviderResponse:
     out: DeleteIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     return out

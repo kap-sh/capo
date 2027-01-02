@@ -11,5 +11,5 @@ OpsItemFilterOperator: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpsItemFilterOperator) -> str:
+def _serialize_aws_json_1_1(value: OpsItemFilterOperator) -> str:
     return value

@@ -14,7 +14,7 @@ class DeleteContainerPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteContainerPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteContainerPolicyInput) -> dict:
     out: dict = {}
     out["ContainerName"] = value["container_name"]
     return out

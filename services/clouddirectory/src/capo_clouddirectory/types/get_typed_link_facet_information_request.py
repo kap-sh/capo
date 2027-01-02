@@ -17,7 +17,7 @@ class GetTypedLinkFacetInformationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetTypedLinkFacetInformationRequest) -> dict:
+def _serialize_json(value: GetTypedLinkFacetInformationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     return out

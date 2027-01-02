@@ -24,7 +24,7 @@ class VmwareTag(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> VmwareTag:
+def _deserialize_aws_json_1_0(data: dict) -> VmwareTag:
     out: VmwareTag = {}  # type: ignore[typeddict-item]
     if data.get("VmwareCategory") is not None:
         out["vmware_category"] = data["VmwareCategory"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> VmwareTag:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VmwareTag:
+def _deserialize_cbor(data: dict) -> VmwareTag:
     out: VmwareTag = {}  # type: ignore[typeddict-item]
     if data.get("VmwareCategory") is not None:
         out["vmware_category"] = data["VmwareCategory"]

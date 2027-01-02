@@ -17,14 +17,14 @@ class DescribeDefaultClusterParametersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDefaultClusterParametersResult:
+def _deserialize_query(el: Element) -> DescribeDefaultClusterParametersResult:
     out: DescribeDefaultClusterParametersResult = {}  # type: ignore[typeddict-item]
     child_default_cluster_parameters = el.find("DefaultClusterParameters")
     if child_default_cluster_parameters is not None:
         import capo_redshift.types.default_cluster_parameters
 
         out["default_cluster_parameters"] = (
-            capo_redshift.types.default_cluster_parameters.deserialize_query(
+            capo_redshift.types.default_cluster_parameters._deserialize_query(
                 child_default_cluster_parameters
             )
         )

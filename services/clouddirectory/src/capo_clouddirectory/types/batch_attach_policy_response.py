@@ -8,6 +8,6 @@ class BatchAttachPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAttachPolicyResponse:
+def _deserialize_json(data: dict) -> BatchAttachPolicyResponse:
     out: BatchAttachPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

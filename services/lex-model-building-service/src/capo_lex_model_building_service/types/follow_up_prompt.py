@@ -19,29 +19,29 @@ class FollowUpPrompt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FollowUpPrompt) -> dict:
+def _serialize_json(value: FollowUpPrompt) -> dict:
     out: dict = {}
     import capo_lex_model_building_service.types.prompt
 
-    out["prompt"] = capo_lex_model_building_service.types.prompt.serialize_json(
+    out["prompt"] = capo_lex_model_building_service.types.prompt._serialize_json(
         value["prompt"]
     )
     import capo_lex_model_building_service.types.statement
 
     out["rejectionStatement"] = (
-        capo_lex_model_building_service.types.statement.serialize_json(
+        capo_lex_model_building_service.types.statement._serialize_json(
             value["rejection_statement"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FollowUpPrompt:
+def _deserialize_json(data: dict) -> FollowUpPrompt:
     out: FollowUpPrompt = {}  # type: ignore[typeddict-item]
     if data.get("prompt") is not None:
         import capo_lex_model_building_service.types.prompt
 
-        out["prompt"] = capo_lex_model_building_service.types.prompt.deserialize_json(
+        out["prompt"] = capo_lex_model_building_service.types.prompt._deserialize_json(
             data["prompt"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> FollowUpPrompt:
         import capo_lex_model_building_service.types.statement
 
         out["rejection_statement"] = (
-            capo_lex_model_building_service.types.statement.deserialize_json(
+            capo_lex_model_building_service.types.statement._deserialize_json(
                 data["rejectionStatement"]
             )
         )

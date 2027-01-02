@@ -14,23 +14,23 @@ class ContactAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAnalysis) -> dict:
+def _serialize_json(value: ContactAnalysis) -> dict:
     out: dict = {}
     if "transcript" in value:
         import capo_connect.types.transcript
 
-        out["Transcript"] = capo_connect.types.transcript.serialize_json(
+        out["Transcript"] = capo_connect.types.transcript._serialize_json(
             value["transcript"]
         )
     return out
 
 
-def redact_sensitive(value: ContactAnalysis) -> dict[str, Any]:
+def _redact_sensitive(value: ContactAnalysis) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "transcript" in value:
         import capo_connect.types.transcript
 
-        out["transcript"] = capo_connect.types.transcript.redact_sensitive(
+        out["transcript"] = capo_connect.types.transcript._redact_sensitive(
             value["transcript"]
         )
     return out

@@ -20,14 +20,14 @@ class CreateMultiRegionEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMultiRegionEndpointRequest) -> dict:
+def _serialize_json(value: CreateMultiRegionEndpointRequest) -> dict:
     out: dict = {}
     out["EndpointName"] = value["endpoint_name"]
     import capo_sesv2.types.details
 
-    out["Details"] = capo_sesv2.types.details.serialize_json(value["details"])
+    out["Details"] = capo_sesv2.types.details._serialize_json(value["details"])
     if "tags" in value:
         import capo_sesv2.types.tag_list
 
-        out["Tags"] = capo_sesv2.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_sesv2.types.tag_list._serialize_json(value["tags"])
     return out

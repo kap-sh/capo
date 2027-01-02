@@ -8,6 +8,6 @@ class StopAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopAssessmentResponse:
+def _deserialize_json(data: dict) -> StopAssessmentResponse:
     out: StopAssessmentResponse = {}  # type: ignore[typeddict-item]
     return out

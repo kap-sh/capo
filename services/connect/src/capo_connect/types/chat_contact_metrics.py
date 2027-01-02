@@ -37,7 +37,7 @@ class ChatContactMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChatContactMetrics:
+def _deserialize_json(data: dict) -> ChatContactMetrics:
     out: ChatContactMetrics = {}  # type: ignore[typeddict-item]
     if data.get("MultiParty") is not None:
         out["multi_party"] = data["MultiParty"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ChatContactMetrics:
         import capo_connect.types.timestamp
 
         out["agent_first_response_timestamp"] = (
-            capo_connect.types.timestamp.deserialize_json(
+            capo_connect.types.timestamp._deserialize_json(
                 data["AgentFirstResponseTimestamp"]
             )
         )

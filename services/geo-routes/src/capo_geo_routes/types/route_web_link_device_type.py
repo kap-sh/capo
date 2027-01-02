@@ -10,5 +10,5 @@ RouteWebLinkDeviceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteWebLinkDeviceType:
+def _deserialize_json(data: str) -> RouteWebLinkDeviceType:
     return cast(RouteWebLinkDeviceType, data)

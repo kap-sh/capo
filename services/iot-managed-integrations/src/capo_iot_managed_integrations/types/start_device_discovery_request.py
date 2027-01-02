@@ -66,12 +66,12 @@ class StartDeviceDiscoveryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeviceDiscoveryRequest) -> dict:
+def _serialize_json(value: StartDeviceDiscoveryRequest) -> dict:
     out: dict = {}
     import capo_iot_managed_integrations.types.discovery_type
 
     out["DiscoveryType"] = (
-        capo_iot_managed_integrations.types.discovery_type.serialize_json(
+        capo_iot_managed_integrations.types.discovery_type._serialize_json(
             value["discovery_type"]
         )
     )
@@ -79,7 +79,7 @@ def serialize_json(value: StartDeviceDiscoveryRequest) -> dict:
         import capo_iot_managed_integrations.types.custom_protocol_detail
 
         out["CustomProtocolDetail"] = (
-            capo_iot_managed_integrations.types.custom_protocol_detail.serialize_json(
+            capo_iot_managed_integrations.types.custom_protocol_detail._serialize_json(
                 value["custom_protocol_detail"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_json(value: StartDeviceDiscoveryRequest) -> dict:
         import capo_iot_managed_integrations.types.discovery_auth_material_type
 
         out["AuthenticationMaterialType"] = (
-            capo_iot_managed_integrations.types.discovery_auth_material_type.serialize_json(
+            capo_iot_managed_integrations.types.discovery_auth_material_type._serialize_json(
                 value["authentication_material_type"]
             )
         )
@@ -106,14 +106,14 @@ def serialize_json(value: StartDeviceDiscoveryRequest) -> dict:
     if "tags" in value:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["Tags"] = capo_iot_managed_integrations.types.tags_map.serialize_json(
+        out["Tags"] = capo_iot_managed_integrations.types.tags_map._serialize_json(
             value["tags"]
         )
     if "connector_device_id_list" in value:
         import capo_iot_managed_integrations.types.connector_device_id_list
 
         out["ConnectorDeviceIdList"] = (
-            capo_iot_managed_integrations.types.connector_device_id_list.serialize_json(
+            capo_iot_managed_integrations.types.connector_device_id_list._serialize_json(
                 value["connector_device_id_list"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_json(value: StartDeviceDiscoveryRequest) -> dict:
         import capo_iot_managed_integrations.types.protocol_type
 
         out["Protocol"] = (
-            capo_iot_managed_integrations.types.protocol_type.serialize_json(
+            capo_iot_managed_integrations.types.protocol_type._serialize_json(
                 value["protocol"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: StartDeviceDiscoveryRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartDeviceDiscoveryRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartDeviceDiscoveryRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_material" in value:
         out["authentication_material"] = "*** Sensitive Data Redacted ***"
@@ -140,7 +140,7 @@ def redact_sensitive(value: StartDeviceDiscoveryRequest) -> dict[str, Any]:
         import capo_iot_managed_integrations.types.connector_device_id_list
 
         out["connector_device_id_list"] = (
-            capo_iot_managed_integrations.types.connector_device_id_list.redact_sensitive(
+            capo_iot_managed_integrations.types.connector_device_id_list._redact_sensitive(
                 value["connector_device_id_list"]
             )
         )

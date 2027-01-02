@@ -9,9 +9,9 @@ AllowedAggregateExpressionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AllowedAggregateExpressionType) -> str:
+def _serialize_json(value: AllowedAggregateExpressionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AllowedAggregateExpressionType:
+def _deserialize_json(data: str) -> AllowedAggregateExpressionType:
     return cast(AllowedAggregateExpressionType, data)

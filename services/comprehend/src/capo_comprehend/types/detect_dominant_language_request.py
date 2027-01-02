@@ -14,20 +14,20 @@ class DetectDominantLanguageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DetectDominantLanguageRequest) -> dict:
+def _serialize_aws_json_1_1(value: DetectDominantLanguageRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DetectDominantLanguageRequest) -> dict:
+def _serialize_cbor(value: DetectDominantLanguageRequest) -> dict:
     out: dict = {}
     out["Text"] = value["text"]
     return out
 
 
-def redact_sensitive(value: DetectDominantLanguageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: DetectDominantLanguageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"

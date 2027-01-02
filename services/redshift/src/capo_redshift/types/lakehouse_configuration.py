@@ -22,7 +22,7 @@ class LakehouseConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LakehouseConfiguration:
+def _deserialize_query(el: Element) -> LakehouseConfiguration:
     out: LakehouseConfiguration = {}  # type: ignore[typeddict-item]
     child_cluster_identifier = el.find("ClusterIdentifier")
     if child_cluster_identifier is not None:

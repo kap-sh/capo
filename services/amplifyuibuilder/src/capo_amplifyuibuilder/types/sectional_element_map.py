@@ -11,21 +11,23 @@ SectionalElementMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: SectionalElementMap) -> dict:
+def _serialize_json(input_to_serialize: SectionalElementMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_amplifyuibuilder.types.sectional_element
 
-        out[key] = capo_amplifyuibuilder.types.sectional_element.serialize_json(value)
+        out[key] = capo_amplifyuibuilder.types.sectional_element._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> SectionalElementMap:
+def _deserialize_json(data: dict) -> SectionalElementMap:
     out: SectionalElementMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_amplifyuibuilder.types.sectional_element
 
-        out[key] = capo_amplifyuibuilder.types.sectional_element.deserialize_json(value)
+        out[key] = capo_amplifyuibuilder.types.sectional_element._deserialize_json(
+            value
+        )
     return out

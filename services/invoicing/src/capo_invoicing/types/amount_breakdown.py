@@ -25,7 +25,7 @@ class AmountBreakdown(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AmountBreakdown:
+def _deserialize_aws_json_1_0(data: dict) -> AmountBreakdown:
     out: AmountBreakdown = {}  # type: ignore[typeddict-item]
     if data.get("SubTotalAmount") is not None:
         out["sub_total_amount"] = data["SubTotalAmount"]
@@ -33,20 +33,20 @@ def deserialize_aws_json_1_0(data: dict) -> AmountBreakdown:
         import capo_invoicing.types.discounts_breakdown
 
         out["discounts"] = (
-            capo_invoicing.types.discounts_breakdown.deserialize_aws_json_1_0(
+            capo_invoicing.types.discounts_breakdown._deserialize_aws_json_1_0(
                 data["Discounts"]
             )
         )
     if data.get("Taxes") is not None:
         import capo_invoicing.types.taxes_breakdown
 
-        out["taxes"] = capo_invoicing.types.taxes_breakdown.deserialize_aws_json_1_0(
+        out["taxes"] = capo_invoicing.types.taxes_breakdown._deserialize_aws_json_1_0(
             data["Taxes"]
         )
     if data.get("Fees") is not None:
         import capo_invoicing.types.fees_breakdown
 
-        out["fees"] = capo_invoicing.types.fees_breakdown.deserialize_aws_json_1_0(
+        out["fees"] = capo_invoicing.types.fees_breakdown._deserialize_aws_json_1_0(
             data["Fees"]
         )
     return out

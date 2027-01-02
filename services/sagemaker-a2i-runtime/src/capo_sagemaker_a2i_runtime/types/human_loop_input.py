@@ -16,7 +16,7 @@ class HumanLoopInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HumanLoopInput) -> dict:
+def _serialize_json(value: HumanLoopInput) -> dict:
     out: dict = {}
     if "input_content" in value:
         out["InputContent"] = value["input_content"]

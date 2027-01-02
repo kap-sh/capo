@@ -14,26 +14,26 @@ class ExecutionControls(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionControls) -> dict:
+def _serialize_aws_json_1_1(value: ExecutionControls) -> dict:
     out: dict = {}
     if "ssm_controls" in value:
         import capo_config_service.types.ssm_controls
 
         out["SsmControls"] = (
-            capo_config_service.types.ssm_controls.serialize_aws_json_1_1(
+            capo_config_service.types.ssm_controls._serialize_aws_json_1_1(
                 value["ssm_controls"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExecutionControls:
+def _deserialize_aws_json_1_1(data: dict) -> ExecutionControls:
     out: ExecutionControls = {}  # type: ignore[typeddict-item]
     if data.get("SsmControls") is not None:
         import capo_config_service.types.ssm_controls
 
         out["ssm_controls"] = (
-            capo_config_service.types.ssm_controls.deserialize_aws_json_1_1(
+            capo_config_service.types.ssm_controls._deserialize_aws_json_1_1(
                 data["SsmControls"]
             )
         )

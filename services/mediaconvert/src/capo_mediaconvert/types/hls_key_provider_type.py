@@ -10,9 +10,9 @@ HlsKeyProviderType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsKeyProviderType) -> str:
+def _serialize_json(value: HlsKeyProviderType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> HlsKeyProviderType:
+def _deserialize_json(data: str) -> HlsKeyProviderType:
     return cast(HlsKeyProviderType, data)

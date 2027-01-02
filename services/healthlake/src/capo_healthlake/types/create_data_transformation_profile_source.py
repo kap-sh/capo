@@ -42,7 +42,7 @@ CreateDataTransformationProfileSource: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict:
+def _serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CreateDataTransformationProfileSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict
         import capo_healthlake.types.starter_profile_source
 
         return {
-            "StarterProfile": capo_healthlake.types.starter_profile_source.serialize_aws_json_1_0(
+            "StarterProfile": capo_healthlake.types.starter_profile_source._serialize_aws_json_1_0(
                 value["StarterProfile"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict
         import capo_healthlake.types.existing_versioned_profile_source
 
         return {
-            "ExistingVersionedProfileId": capo_healthlake.types.existing_versioned_profile_source.serialize_aws_json_1_0(
+            "ExistingVersionedProfileId": capo_healthlake.types.existing_versioned_profile_source._serialize_aws_json_1_0(
                 value["ExistingVersionedProfileId"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict
         import capo_healthlake.types.profile_mapping_source
 
         return {
-            "ProfileMapping": capo_healthlake.types.profile_mapping_source.serialize_aws_json_1_0(
+            "ProfileMapping": capo_healthlake.types.profile_mapping_source._serialize_aws_json_1_0(
                 value["ProfileMapping"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict
         import capo_healthlake.types.sample_data_source
 
         return {
-            "SampleData": capo_healthlake.types.sample_data_source.serialize_aws_json_1_0(
+            "SampleData": capo_healthlake.types.sample_data_source._serialize_aws_json_1_0(
                 value["SampleData"]
             )
         }
@@ -85,7 +85,7 @@ def serialize_aws_json_1_0(value: CreateDataTransformationProfileSource) -> dict
         )
 
 
-def redact_sensitive(value: CreateDataTransformationProfileSource) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDataTransformationProfileSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ProfileMapping" in value:
         out["ProfileMapping"] = "*** Sensitive Data Redacted ***"

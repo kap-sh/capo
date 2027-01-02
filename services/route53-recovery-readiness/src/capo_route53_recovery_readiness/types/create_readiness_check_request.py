@@ -22,7 +22,7 @@ class CreateReadinessCheckRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateReadinessCheckRequest) -> dict:
+def _serialize_json(value: CreateReadinessCheckRequest) -> dict:
     out: dict = {}
     if "readiness_check_name" in value:
         out["readinessCheckName"] = value["readiness_check_name"]
@@ -31,7 +31,7 @@ def serialize_json(value: CreateReadinessCheckRequest) -> dict:
     if "tags" in value:
         import capo_route53_recovery_readiness.types.tags
 
-        out["tags"] = capo_route53_recovery_readiness.types.tags.serialize_json(
+        out["tags"] = capo_route53_recovery_readiness.types.tags._serialize_json(
             value["tags"]
         )
     return out

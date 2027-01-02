@@ -19,39 +19,39 @@ class ResourceCollection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceCollection) -> dict:
+def _serialize_json(value: ResourceCollection) -> dict:
     out: dict = {}
     if "cloud_formation" in value:
         import capo_devops_guru.types.cloud_formation_collection
 
         out["CloudFormation"] = (
-            capo_devops_guru.types.cloud_formation_collection.serialize_json(
+            capo_devops_guru.types.cloud_formation_collection._serialize_json(
                 value["cloud_formation"]
             )
         )
     if "tags" in value:
         import capo_devops_guru.types.tag_collections
 
-        out["Tags"] = capo_devops_guru.types.tag_collections.serialize_json(
+        out["Tags"] = capo_devops_guru.types.tag_collections._serialize_json(
             value["tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResourceCollection:
+def _deserialize_json(data: dict) -> ResourceCollection:
     out: ResourceCollection = {}  # type: ignore[typeddict-item]
     if data.get("CloudFormation") is not None:
         import capo_devops_guru.types.cloud_formation_collection
 
         out["cloud_formation"] = (
-            capo_devops_guru.types.cloud_formation_collection.deserialize_json(
+            capo_devops_guru.types.cloud_formation_collection._deserialize_json(
                 data["CloudFormation"]
             )
         )
     if data.get("Tags") is not None:
         import capo_devops_guru.types.tag_collections
 
-        out["tags"] = capo_devops_guru.types.tag_collections.deserialize_json(
+        out["tags"] = capo_devops_guru.types.tag_collections._deserialize_json(
             data["Tags"]
         )
     return out

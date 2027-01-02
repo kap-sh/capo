@@ -25,7 +25,7 @@ class ConfluenceIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfluenceIntegrationInput) -> dict:
+def _serialize_json(value: ConfluenceIntegrationInput) -> dict:
     out: dict = {}
     out["installationId"] = value["installation_id"]
     out["code"] = value["code"]

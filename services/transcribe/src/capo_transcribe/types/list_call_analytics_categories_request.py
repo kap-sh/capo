@@ -17,7 +17,7 @@ class ListCallAnalyticsCategoriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCallAnalyticsCategoriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCallAnalyticsCategoriesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: ListCallAnalyticsCategoriesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListCallAnalyticsCategoriesRequest) -> dict:
+def _serialize_cbor(value: ListCallAnalyticsCategoriesRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]

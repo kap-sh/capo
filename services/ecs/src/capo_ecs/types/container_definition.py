@@ -133,7 +133,7 @@ class ContainerDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
+def _serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -143,7 +143,7 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_ecs.types.repository_credentials
 
         out["repositoryCredentials"] = (
-            capo_ecs.types.repository_credentials.serialize_aws_json_1_1(
+            capo_ecs.types.repository_credentials._serialize_aws_json_1_1(
                 value["repository_credentials"]
             )
         )
@@ -155,11 +155,13 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
     if "links" in value:
         import capo_ecs.types.string_list
 
-        out["links"] = capo_ecs.types.string_list.serialize_aws_json_1_1(value["links"])
+        out["links"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
+            value["links"]
+        )
     if "port_mappings" in value:
         import capo_ecs.types.port_mapping_list
 
-        out["portMappings"] = capo_ecs.types.port_mapping_list.serialize_aws_json_1_1(
+        out["portMappings"] = capo_ecs.types.port_mapping_list._serialize_aws_json_1_1(
             value["port_mappings"]
         )
     if "essential" in value:
@@ -168,27 +170,27 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_ecs.types.container_restart_policy
 
         out["restartPolicy"] = (
-            capo_ecs.types.container_restart_policy.serialize_aws_json_1_1(
+            capo_ecs.types.container_restart_policy._serialize_aws_json_1_1(
                 value["restart_policy"]
             )
         )
     if "entry_point" in value:
         import capo_ecs.types.string_list
 
-        out["entryPoint"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["entryPoint"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["entry_point"]
         )
     if "command" in value:
         import capo_ecs.types.string_list
 
-        out["command"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["command"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["command"]
         )
     if "environment" in value:
         import capo_ecs.types.environment_variables
 
         out["environment"] = (
-            capo_ecs.types.environment_variables.serialize_aws_json_1_1(
+            capo_ecs.types.environment_variables._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -196,39 +198,43 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_ecs.types.environment_files
 
         out["environmentFiles"] = (
-            capo_ecs.types.environment_files.serialize_aws_json_1_1(
+            capo_ecs.types.environment_files._serialize_aws_json_1_1(
                 value["environment_files"]
             )
         )
     if "mount_points" in value:
         import capo_ecs.types.mount_point_list
 
-        out["mountPoints"] = capo_ecs.types.mount_point_list.serialize_aws_json_1_1(
+        out["mountPoints"] = capo_ecs.types.mount_point_list._serialize_aws_json_1_1(
             value["mount_points"]
         )
     if "volumes_from" in value:
         import capo_ecs.types.volume_from_list
 
-        out["volumesFrom"] = capo_ecs.types.volume_from_list.serialize_aws_json_1_1(
+        out["volumesFrom"] = capo_ecs.types.volume_from_list._serialize_aws_json_1_1(
             value["volumes_from"]
         )
     if "linux_parameters" in value:
         import capo_ecs.types.linux_parameters
 
-        out["linuxParameters"] = capo_ecs.types.linux_parameters.serialize_aws_json_1_1(
-            value["linux_parameters"]
+        out["linuxParameters"] = (
+            capo_ecs.types.linux_parameters._serialize_aws_json_1_1(
+                value["linux_parameters"]
+            )
         )
     if "secrets" in value:
         import capo_ecs.types.secret_list
 
-        out["secrets"] = capo_ecs.types.secret_list.serialize_aws_json_1_1(
+        out["secrets"] = capo_ecs.types.secret_list._serialize_aws_json_1_1(
             value["secrets"]
         )
     if "depends_on" in value:
         import capo_ecs.types.container_dependencies
 
-        out["dependsOn"] = capo_ecs.types.container_dependencies.serialize_aws_json_1_1(
-            value["depends_on"]
+        out["dependsOn"] = (
+            capo_ecs.types.container_dependencies._serialize_aws_json_1_1(
+                value["depends_on"]
+            )
         )
     if "start_timeout" in value:
         out["startTimeout"] = value["start_timeout"]
@@ -238,7 +244,7 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_ecs.types.version_consistency
 
         out["versionConsistency"] = (
-            capo_ecs.types.version_consistency.serialize_aws_json_1_1(
+            capo_ecs.types.version_consistency._serialize_aws_json_1_1(
                 value["version_consistency"]
             )
         )
@@ -257,26 +263,26 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
     if "dns_servers" in value:
         import capo_ecs.types.string_list
 
-        out["dnsServers"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["dnsServers"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["dns_servers"]
         )
     if "dns_search_domains" in value:
         import capo_ecs.types.string_list
 
-        out["dnsSearchDomains"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["dnsSearchDomains"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["dns_search_domains"]
         )
     if "extra_hosts" in value:
         import capo_ecs.types.host_entry_list
 
-        out["extraHosts"] = capo_ecs.types.host_entry_list.serialize_aws_json_1_1(
+        out["extraHosts"] = capo_ecs.types.host_entry_list._serialize_aws_json_1_1(
             value["extra_hosts"]
         )
     if "docker_security_options" in value:
         import capo_ecs.types.string_list
 
         out["dockerSecurityOptions"] = (
-            capo_ecs.types.string_list.serialize_aws_json_1_1(
+            capo_ecs.types.string_list._serialize_aws_json_1_1(
                 value["docker_security_options"]
             )
         )
@@ -287,40 +293,40 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
     if "docker_labels" in value:
         import capo_ecs.types.docker_labels_map
 
-        out["dockerLabels"] = capo_ecs.types.docker_labels_map.serialize_aws_json_1_1(
+        out["dockerLabels"] = capo_ecs.types.docker_labels_map._serialize_aws_json_1_1(
             value["docker_labels"]
         )
     if "ulimits" in value:
         import capo_ecs.types.ulimit_list
 
-        out["ulimits"] = capo_ecs.types.ulimit_list.serialize_aws_json_1_1(
+        out["ulimits"] = capo_ecs.types.ulimit_list._serialize_aws_json_1_1(
             value["ulimits"]
         )
     if "log_configuration" in value:
         import capo_ecs.types.log_configuration
 
         out["logConfiguration"] = (
-            capo_ecs.types.log_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.log_configuration._serialize_aws_json_1_1(
                 value["log_configuration"]
             )
         )
     if "health_check" in value:
         import capo_ecs.types.health_check
 
-        out["healthCheck"] = capo_ecs.types.health_check.serialize_aws_json_1_1(
+        out["healthCheck"] = capo_ecs.types.health_check._serialize_aws_json_1_1(
             value["health_check"]
         )
     if "system_controls" in value:
         import capo_ecs.types.system_controls
 
-        out["systemControls"] = capo_ecs.types.system_controls.serialize_aws_json_1_1(
+        out["systemControls"] = capo_ecs.types.system_controls._serialize_aws_json_1_1(
             value["system_controls"]
         )
     if "resource_requirements" in value:
         import capo_ecs.types.resource_requirements
 
         out["resourceRequirements"] = (
-            capo_ecs.types.resource_requirements.serialize_aws_json_1_1(
+            capo_ecs.types.resource_requirements._serialize_aws_json_1_1(
                 value["resource_requirements"]
             )
         )
@@ -328,20 +334,20 @@ def serialize_aws_json_1_1(value: ContainerDefinition) -> dict:
         import capo_ecs.types.firelens_configuration
 
         out["firelensConfiguration"] = (
-            capo_ecs.types.firelens_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.firelens_configuration._serialize_aws_json_1_1(
                 value["firelens_configuration"]
             )
         )
     if "credential_specs" in value:
         import capo_ecs.types.string_list
 
-        out["credentialSpecs"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["credentialSpecs"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["credential_specs"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
     out: ContainerDefinition = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -351,7 +357,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_ecs.types.repository_credentials
 
         out["repository_credentials"] = (
-            capo_ecs.types.repository_credentials.deserialize_aws_json_1_1(
+            capo_ecs.types.repository_credentials._deserialize_aws_json_1_1(
                 data["repositoryCredentials"]
             )
         )
@@ -366,14 +372,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
     if data.get("links") is not None:
         import capo_ecs.types.string_list
 
-        out["links"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["links"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["links"]
         )
     if data.get("portMappings") is not None:
         import capo_ecs.types.port_mapping_list
 
         out["port_mappings"] = (
-            capo_ecs.types.port_mapping_list.deserialize_aws_json_1_1(
+            capo_ecs.types.port_mapping_list._deserialize_aws_json_1_1(
                 data["portMappings"]
             )
         )
@@ -383,27 +389,27 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_ecs.types.container_restart_policy
 
         out["restart_policy"] = (
-            capo_ecs.types.container_restart_policy.deserialize_aws_json_1_1(
+            capo_ecs.types.container_restart_policy._deserialize_aws_json_1_1(
                 data["restartPolicy"]
             )
         )
     if data.get("entryPoint") is not None:
         import capo_ecs.types.string_list
 
-        out["entry_point"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["entry_point"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["entryPoint"]
         )
     if data.get("command") is not None:
         import capo_ecs.types.string_list
 
-        out["command"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["command"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["command"]
         )
     if data.get("environment") is not None:
         import capo_ecs.types.environment_variables
 
         out["environment"] = (
-            capo_ecs.types.environment_variables.deserialize_aws_json_1_1(
+            capo_ecs.types.environment_variables._deserialize_aws_json_1_1(
                 data["environment"]
             )
         )
@@ -411,41 +417,41 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_ecs.types.environment_files
 
         out["environment_files"] = (
-            capo_ecs.types.environment_files.deserialize_aws_json_1_1(
+            capo_ecs.types.environment_files._deserialize_aws_json_1_1(
                 data["environmentFiles"]
             )
         )
     if data.get("mountPoints") is not None:
         import capo_ecs.types.mount_point_list
 
-        out["mount_points"] = capo_ecs.types.mount_point_list.deserialize_aws_json_1_1(
+        out["mount_points"] = capo_ecs.types.mount_point_list._deserialize_aws_json_1_1(
             data["mountPoints"]
         )
     if data.get("volumesFrom") is not None:
         import capo_ecs.types.volume_from_list
 
-        out["volumes_from"] = capo_ecs.types.volume_from_list.deserialize_aws_json_1_1(
+        out["volumes_from"] = capo_ecs.types.volume_from_list._deserialize_aws_json_1_1(
             data["volumesFrom"]
         )
     if data.get("linuxParameters") is not None:
         import capo_ecs.types.linux_parameters
 
         out["linux_parameters"] = (
-            capo_ecs.types.linux_parameters.deserialize_aws_json_1_1(
+            capo_ecs.types.linux_parameters._deserialize_aws_json_1_1(
                 data["linuxParameters"]
             )
         )
     if data.get("secrets") is not None:
         import capo_ecs.types.secret_list
 
-        out["secrets"] = capo_ecs.types.secret_list.deserialize_aws_json_1_1(
+        out["secrets"] = capo_ecs.types.secret_list._deserialize_aws_json_1_1(
             data["secrets"]
         )
     if data.get("dependsOn") is not None:
         import capo_ecs.types.container_dependencies
 
         out["depends_on"] = (
-            capo_ecs.types.container_dependencies.deserialize_aws_json_1_1(
+            capo_ecs.types.container_dependencies._deserialize_aws_json_1_1(
                 data["dependsOn"]
             )
         )
@@ -457,7 +463,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_ecs.types.version_consistency
 
         out["version_consistency"] = (
-            capo_ecs.types.version_consistency.deserialize_aws_json_1_1(
+            capo_ecs.types.version_consistency._deserialize_aws_json_1_1(
                 data["versionConsistency"]
             )
         )
@@ -476,26 +482,28 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
     if data.get("dnsServers") is not None:
         import capo_ecs.types.string_list
 
-        out["dns_servers"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["dns_servers"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["dnsServers"]
         )
     if data.get("dnsSearchDomains") is not None:
         import capo_ecs.types.string_list
 
-        out["dns_search_domains"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
-            data["dnsSearchDomains"]
+        out["dns_search_domains"] = (
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
+                data["dnsSearchDomains"]
+            )
         )
     if data.get("extraHosts") is not None:
         import capo_ecs.types.host_entry_list
 
-        out["extra_hosts"] = capo_ecs.types.host_entry_list.deserialize_aws_json_1_1(
+        out["extra_hosts"] = capo_ecs.types.host_entry_list._deserialize_aws_json_1_1(
             data["extraHosts"]
         )
     if data.get("dockerSecurityOptions") is not None:
         import capo_ecs.types.string_list
 
         out["docker_security_options"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
                 data["dockerSecurityOptions"]
             )
         )
@@ -507,35 +515,35 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_ecs.types.docker_labels_map
 
         out["docker_labels"] = (
-            capo_ecs.types.docker_labels_map.deserialize_aws_json_1_1(
+            capo_ecs.types.docker_labels_map._deserialize_aws_json_1_1(
                 data["dockerLabels"]
             )
         )
     if data.get("ulimits") is not None:
         import capo_ecs.types.ulimit_list
 
-        out["ulimits"] = capo_ecs.types.ulimit_list.deserialize_aws_json_1_1(
+        out["ulimits"] = capo_ecs.types.ulimit_list._deserialize_aws_json_1_1(
             data["ulimits"]
         )
     if data.get("logConfiguration") is not None:
         import capo_ecs.types.log_configuration
 
         out["log_configuration"] = (
-            capo_ecs.types.log_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.log_configuration._deserialize_aws_json_1_1(
                 data["logConfiguration"]
             )
         )
     if data.get("healthCheck") is not None:
         import capo_ecs.types.health_check
 
-        out["health_check"] = capo_ecs.types.health_check.deserialize_aws_json_1_1(
+        out["health_check"] = capo_ecs.types.health_check._deserialize_aws_json_1_1(
             data["healthCheck"]
         )
     if data.get("systemControls") is not None:
         import capo_ecs.types.system_controls
 
         out["system_controls"] = (
-            capo_ecs.types.system_controls.deserialize_aws_json_1_1(
+            capo_ecs.types.system_controls._deserialize_aws_json_1_1(
                 data["systemControls"]
             )
         )
@@ -543,7 +551,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_ecs.types.resource_requirements
 
         out["resource_requirements"] = (
-            capo_ecs.types.resource_requirements.deserialize_aws_json_1_1(
+            capo_ecs.types.resource_requirements._deserialize_aws_json_1_1(
                 data["resourceRequirements"]
             )
         )
@@ -551,20 +559,20 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerDefinition:
         import capo_ecs.types.firelens_configuration
 
         out["firelens_configuration"] = (
-            capo_ecs.types.firelens_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.firelens_configuration._deserialize_aws_json_1_1(
                 data["firelensConfiguration"]
             )
         )
     if data.get("credentialSpecs") is not None:
         import capo_ecs.types.string_list
 
-        out["credential_specs"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["credential_specs"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["credentialSpecs"]
         )
     return out
 
 
-def redact_sensitive(value: ContainerDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "repository_credentials" in value:
         out["repository_credentials"] = "*** Sensitive Data Redacted ***"

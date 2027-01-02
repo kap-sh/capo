@@ -31,7 +31,7 @@ McpToolSchemaConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: McpToolSchemaConfiguration) -> dict:
+def _serialize_json(value: McpToolSchemaConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"McpToolSchemaConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: McpToolSchemaConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.s3_configuration
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_configuration.serialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -50,12 +50,12 @@ def serialize_json(value: McpToolSchemaConfiguration) -> dict:
         raise SerializationError("McpToolSchemaConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> McpToolSchemaConfiguration:
+def _deserialize_json(data: dict) -> McpToolSchemaConfiguration:
     if data.get("s3") is not None:
         import capo_bedrock_agentcore_control.types.s3_configuration
 
         return {
-            "s3": capo_bedrock_agentcore_control.types.s3_configuration.deserialize_json(
+            "s3": capo_bedrock_agentcore_control.types.s3_configuration._deserialize_json(
                 data["s3"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> McpToolSchemaConfiguration:
         )
 
 
-def redact_sensitive(value: McpToolSchemaConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: McpToolSchemaConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inlinePayload" in value:
         out["inlinePayload"] = "*** Sensitive Data Redacted ***"

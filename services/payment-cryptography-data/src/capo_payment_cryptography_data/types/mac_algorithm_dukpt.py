@@ -24,13 +24,13 @@ class MacAlgorithmDukpt(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MacAlgorithmDukpt) -> dict:
+def _serialize_json(value: MacAlgorithmDukpt) -> dict:
     out: dict = {}
     out["KeySerialNumber"] = value["key_serial_number"]
     import capo_payment_cryptography_data.types.dukpt_key_variant
 
     out["DukptKeyVariant"] = (
-        capo_payment_cryptography_data.types.dukpt_key_variant.serialize_json(
+        capo_payment_cryptography_data.types.dukpt_key_variant._serialize_json(
             value["dukpt_key_variant"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_json(value: MacAlgorithmDukpt) -> dict:
         import capo_payment_cryptography_data.types.dukpt_derivation_type
 
         out["DukptDerivationType"] = (
-            capo_payment_cryptography_data.types.dukpt_derivation_type.serialize_json(
+            capo_payment_cryptography_data.types.dukpt_derivation_type._serialize_json(
                 value["dukpt_derivation_type"]
             )
         )

@@ -24,12 +24,12 @@ class BatchGetFlowAssociationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetFlowAssociationRequest) -> dict:
+def _serialize_json(value: BatchGetFlowAssociationRequest) -> dict:
     out: dict = {}
     import capo_connect.types.resource_arn_list_max_limit100
 
     out["ResourceIds"] = (
-        capo_connect.types.resource_arn_list_max_limit100.serialize_json(
+        capo_connect.types.resource_arn_list_max_limit100._serialize_json(
             value["resource_ids"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: BatchGetFlowAssociationRequest) -> dict:
         import capo_connect.types.list_flow_association_resource_type
 
         out["ResourceType"] = (
-            capo_connect.types.list_flow_association_resource_type.serialize_json(
+            capo_connect.types.list_flow_association_resource_type._serialize_json(
                 value["resource_type"]
             )
         )

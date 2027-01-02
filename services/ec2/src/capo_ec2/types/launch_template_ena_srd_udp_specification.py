@@ -16,7 +16,7 @@ class LaunchTemplateEnaSrdUdpSpecification(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateEnaSrdUdpSpecification:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateEnaSrdUdpSpecification:
     out: LaunchTemplateEnaSrdUdpSpecification = {}  # type: ignore[typeddict-item]
     child_ena_srd_udp_enabled = el.find("enaSrdUdpEnabled")
     if child_ena_srd_udp_enabled is not None:

@@ -30,7 +30,7 @@ ABTestEvaluationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ABTestEvaluationConfig) -> dict:
+def _serialize_json(value: ABTestEvaluationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ABTestEvaluationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: ABTestEvaluationConfig) -> dict:
         import capo_bedrock_agentcore.types.per_variant_online_evaluation_config_list
 
         return {
-            "perVariantOnlineEvaluationConfig": capo_bedrock_agentcore.types.per_variant_online_evaluation_config_list.serialize_json(
+            "perVariantOnlineEvaluationConfig": capo_bedrock_agentcore.types.per_variant_online_evaluation_config_list._serialize_json(
                 value["perVariantOnlineEvaluationConfig"]
             )
         }
@@ -49,14 +49,14 @@ def serialize_json(value: ABTestEvaluationConfig) -> dict:
         raise SerializationError("ABTestEvaluationConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> ABTestEvaluationConfig:
+def _deserialize_json(data: dict) -> ABTestEvaluationConfig:
     if data.get("onlineEvaluationConfigArn") is not None:
         return {"onlineEvaluationConfigArn": data["onlineEvaluationConfigArn"]}
     elif data.get("perVariantOnlineEvaluationConfig") is not None:
         import capo_bedrock_agentcore.types.per_variant_online_evaluation_config_list
 
         return {
-            "perVariantOnlineEvaluationConfig": capo_bedrock_agentcore.types.per_variant_online_evaluation_config_list.deserialize_json(
+            "perVariantOnlineEvaluationConfig": capo_bedrock_agentcore.types.per_variant_online_evaluation_config_list._deserialize_json(
                 data["perVariantOnlineEvaluationConfig"]
             )
         }

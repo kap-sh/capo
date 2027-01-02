@@ -37,35 +37,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_connect.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_connect.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServiceException":
-            raise capo_connect.errors.internal_service_exception.InternalServiceException.from_json(
+            raise capo_connect.errors.internal_service_exception.InternalServiceException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_connect.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_connect.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_connect.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_connect.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_connect.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ResourceNotReadyException":
-            raise capo_connect.errors.resource_not_ready_exception.ResourceNotReadyException.from_json(
+            raise capo_connect.errors.resource_not_ready_exception.ResourceNotReadyException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_connect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_connect.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_connect.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_connect.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -75,7 +75,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.create_traffic_distribution_group_response.CreateTrafficDistributionGroupResponse:
-    out: capo_connect.types.create_traffic_distribution_group_response.CreateTrafficDistributionGroupResponse = capo_connect.types.create_traffic_distribution_group_response.deserialize_json(
+    out: capo_connect.types.create_traffic_distribution_group_response.CreateTrafficDistributionGroupResponse = capo_connect.types.create_traffic_distribution_group_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -84,7 +84,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_connect.types.create_traffic_distribution_group_response.CreateTrafficDistributionGroupResponse:
-    out: capo_connect.types.create_traffic_distribution_group_response.CreateTrafficDistributionGroupResponse = capo_connect.types.create_traffic_distribution_group_response.deserialize_json(
+    out: capo_connect.types.create_traffic_distribution_group_response.CreateTrafficDistributionGroupResponse = capo_connect.types.create_traffic_distribution_group_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -134,7 +134,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_connect.types.create_traffic_distribution_group_request.serialize_json(
+        capo_connect.types.create_traffic_distribution_group_request._serialize_json(
             input_
         ),
         allow_nan=False,

@@ -11,20 +11,20 @@ TargetTrackingScalingConfigurations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetTrackingScalingConfigurations) -> list:
+def _serialize_aws_json_1_1(value: TargetTrackingScalingConfigurations) -> list:
     import capo_codebuild.types.target_tracking_scaling_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_codebuild.types.target_tracking_scaling_configuration.serialize_aws_json_1_1(
+            capo_codebuild.types.target_tracking_scaling_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> TargetTrackingScalingConfigurations:
+def _deserialize_aws_json_1_1(data: list) -> TargetTrackingScalingConfigurations:
     import capo_codebuild.types.target_tracking_scaling_configuration
 
     out: TargetTrackingScalingConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> TargetTrackingScalingConfigurations:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.target_tracking_scaling_configuration.deserialize_aws_json_1_1(
+            capo_codebuild.types.target_tracking_scaling_configuration._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_1(data: list) -> TargetTrackingScalingConfigurations:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TargetTrackingScalingConfigurations) -> list:
+def _serialize_cbor(value: TargetTrackingScalingConfigurations) -> list:
     import capo_codebuild.types.target_tracking_scaling_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_codebuild.types.target_tracking_scaling_configuration.serialize_cbor(
+            capo_codebuild.types.target_tracking_scaling_configuration._serialize_cbor(
                 item
             )
         )
     return out
 
 
-def deserialize_cbor(data: list) -> TargetTrackingScalingConfigurations:
+def _deserialize_cbor(data: list) -> TargetTrackingScalingConfigurations:
     import capo_codebuild.types.target_tracking_scaling_configuration
 
     out: TargetTrackingScalingConfigurations = []
@@ -61,7 +61,7 @@ def deserialize_cbor(data: list) -> TargetTrackingScalingConfigurations:
         if item is None:
             continue
         out.append(
-            capo_codebuild.types.target_tracking_scaling_configuration.deserialize_cbor(
+            capo_codebuild.types.target_tracking_scaling_configuration._deserialize_cbor(
                 item
             )
         )

@@ -14,13 +14,13 @@ class JiraParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JiraParameters) -> dict:
+def _serialize_json(value: JiraParameters) -> dict:
     out: dict = {}
     out["SiteBaseUrl"] = value["site_base_url"]
     return out
 
 
-def deserialize_json(data: dict) -> JiraParameters:
+def _deserialize_json(data: dict) -> JiraParameters:
     out: JiraParameters = {}  # type: ignore[typeddict-item]
     if data.get("SiteBaseUrl") is not None:
         out["site_base_url"] = data["SiteBaseUrl"]

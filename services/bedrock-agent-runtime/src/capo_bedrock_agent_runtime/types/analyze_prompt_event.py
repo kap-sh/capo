@@ -13,17 +13,17 @@ class AnalyzePromptEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyzePromptEvent:
+def _deserialize_json(data: dict) -> AnalyzePromptEvent:
     out: AnalyzePromptEvent = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
     return out
 
 
-def deserialize_event_json(message: Message) -> AnalyzePromptEvent:
+def _deserialize_event_json(message: Message) -> AnalyzePromptEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: AnalyzePromptEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

@@ -11,12 +11,12 @@ AggregationKeys: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AggregationKeys:
+def _deserialize_json(data: list) -> AggregationKeys:
     import capo_notifications.types.aggregation_key
 
     out: AggregationKeys = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_notifications.types.aggregation_key.deserialize_json(item))
+        out.append(capo_notifications.types.aggregation_key._deserialize_json(item))
     return out

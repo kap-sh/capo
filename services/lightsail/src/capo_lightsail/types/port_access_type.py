@@ -9,5 +9,5 @@ PortAccessType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> PortAccessType:
+def _deserialize_aws_json_1_1(data: str) -> PortAccessType:
     return cast(PortAccessType, data)

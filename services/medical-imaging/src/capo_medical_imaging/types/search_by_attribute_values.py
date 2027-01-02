@@ -11,21 +11,21 @@ SearchByAttributeValues: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchByAttributeValues) -> list:
+def _serialize_json(value: SearchByAttributeValues) -> list:
     import capo_medical_imaging.types.search_by_attribute_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_medical_imaging.types.search_by_attribute_value.serialize_json(item)
+            capo_medical_imaging.types.search_by_attribute_value._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: SearchByAttributeValues) -> list[Any]:
+def _redact_sensitive(value: SearchByAttributeValues) -> list[Any]:
     import capo_medical_imaging.types.search_by_attribute_value
 
     return [
-        capo_medical_imaging.types.search_by_attribute_value.redact_sensitive(item)
+        capo_medical_imaging.types.search_by_attribute_value._redact_sensitive(item)
         for item in value
     ]

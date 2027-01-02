@@ -14,7 +14,7 @@ class GetWebACLRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetWebACLRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetWebACLRequest) -> dict:
     out: dict = {}
     out["WebACLId"] = value["web_acl_id"]
     return out

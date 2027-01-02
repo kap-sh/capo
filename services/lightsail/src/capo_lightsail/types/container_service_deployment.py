@@ -30,7 +30,7 @@ class ContainerServiceDeployment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServiceDeployment:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServiceDeployment:
     out: ContainerServiceDeployment = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -38,28 +38,30 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerServiceDeployment:
         import capo_lightsail.types.container_service_deployment_state
 
         out["state"] = (
-            capo_lightsail.types.container_service_deployment_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_deployment_state._deserialize_aws_json_1_1(
                 data["state"]
             )
         )
     if data.get("containers") is not None:
         import capo_lightsail.types.container_map
 
-        out["containers"] = capo_lightsail.types.container_map.deserialize_aws_json_1_1(
-            data["containers"]
+        out["containers"] = (
+            capo_lightsail.types.container_map._deserialize_aws_json_1_1(
+                data["containers"]
+            )
         )
     if data.get("publicEndpoint") is not None:
         import capo_lightsail.types.container_service_endpoint
 
         out["public_endpoint"] = (
-            capo_lightsail.types.container_service_endpoint.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service_endpoint._deserialize_aws_json_1_1(
                 data["publicEndpoint"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     return out

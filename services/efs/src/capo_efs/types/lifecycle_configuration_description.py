@@ -16,12 +16,12 @@ class LifecycleConfigurationDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LifecycleConfigurationDescription:
+def _deserialize_json(data: dict) -> LifecycleConfigurationDescription:
     out: LifecycleConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("LifecyclePolicies") is not None:
         import capo_efs.types.lifecycle_policies
 
-        out["lifecycle_policies"] = capo_efs.types.lifecycle_policies.deserialize_json(
+        out["lifecycle_policies"] = capo_efs.types.lifecycle_policies._deserialize_json(
             data["LifecyclePolicies"]
         )
     return out

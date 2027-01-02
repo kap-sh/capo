@@ -11,7 +11,7 @@ ServiceTemplateVersionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ServiceTemplateVersionSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ServiceTemplateVersionSummaryList:
     import capo_proton.types.service_template_version_summary
 
     out: ServiceTemplateVersionSummaryList = []
@@ -19,17 +19,17 @@ def deserialize_aws_json_1_0(data: list) -> ServiceTemplateVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_proton.types.service_template_version_summary.deserialize_aws_json_1_0(
+            capo_proton.types.service_template_version_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ServiceTemplateVersionSummaryList) -> list[Any]:
+def _redact_sensitive(value: ServiceTemplateVersionSummaryList) -> list[Any]:
     import capo_proton.types.service_template_version_summary
 
     return [
-        capo_proton.types.service_template_version_summary.redact_sensitive(item)
+        capo_proton.types.service_template_version_summary._redact_sensitive(item)
         for item in value
     ]

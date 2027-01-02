@@ -12,5 +12,5 @@ ExportStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ExportStatus:
+def _deserialize_cbor(data: str) -> ExportStatus:
     return cast(ExportStatus, data)

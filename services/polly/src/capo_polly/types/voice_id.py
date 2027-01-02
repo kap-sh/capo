@@ -131,9 +131,9 @@ VoiceId: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceId) -> str:
+def _serialize_json(value: VoiceId) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VoiceId:
+def _deserialize_json(data: str) -> VoiceId:
     return cast(VoiceId, data)

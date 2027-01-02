@@ -9,9 +9,9 @@ LifecyclePolicyDetailFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LifecyclePolicyDetailFilterType) -> str:
+def _serialize_json(value: LifecyclePolicyDetailFilterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> LifecyclePolicyDetailFilterType:
+def _deserialize_json(data: str) -> LifecyclePolicyDetailFilterType:
     return cast(LifecyclePolicyDetailFilterType, data)

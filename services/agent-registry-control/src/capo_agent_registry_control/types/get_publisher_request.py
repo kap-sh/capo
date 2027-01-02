@@ -14,6 +14,6 @@ class GetPublisherRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPublisherRequest) -> dict:
+def _serialize_json(value: GetPublisherRequest) -> dict:
     out: dict = {}
     return out

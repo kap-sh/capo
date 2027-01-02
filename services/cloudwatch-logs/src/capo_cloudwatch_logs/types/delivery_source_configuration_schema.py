@@ -33,7 +33,7 @@ class DeliverySourceConfigurationSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeliverySourceConfigurationSchema:
+def _deserialize_aws_json_1_1(data: dict) -> DeliverySourceConfigurationSchema:
     out: DeliverySourceConfigurationSchema = {}  # type: ignore[typeddict-item]
     if data.get("keyName") is not None:
         out["key_name"] = data["keyName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliverySourceConfigurationSchema:
         import capo_cloudwatch_logs.types.delivery_source_configuration_schema_value_type
 
         out["value_type"] = (
-            capo_cloudwatch_logs.types.delivery_source_configuration_schema_value_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_configuration_schema_value_type._deserialize_aws_json_1_1(
                 data["valueType"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeliverySourceConfigurationSchema:
         import capo_cloudwatch_logs.types.delivery_source_configuration_supported_values
 
         out["supported_values"] = (
-            capo_cloudwatch_logs.types.delivery_source_configuration_supported_values.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_configuration_supported_values._deserialize_aws_json_1_1(
                 data["supportedValues"]
             )
         )

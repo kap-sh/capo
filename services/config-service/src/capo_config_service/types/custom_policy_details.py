@@ -20,7 +20,7 @@ class CustomPolicyDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomPolicyDetails) -> dict:
+def _serialize_aws_json_1_1(value: CustomPolicyDetails) -> dict:
     out: dict = {}
     out["PolicyRuntime"] = value["policy_runtime"]
     out["PolicyText"] = value["policy_text"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: CustomPolicyDetails) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomPolicyDetails:
+def _deserialize_aws_json_1_1(data: dict) -> CustomPolicyDetails:
     out: CustomPolicyDetails = {}  # type: ignore[typeddict-item]
     if data.get("PolicyRuntime") is not None:
         out["policy_runtime"] = data["PolicyRuntime"]

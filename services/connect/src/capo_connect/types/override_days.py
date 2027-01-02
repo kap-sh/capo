@@ -14,9 +14,9 @@ OverrideDays: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverrideDays) -> str:
+def _serialize_json(value: OverrideDays) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OverrideDays:
+def _deserialize_json(data: str) -> OverrideDays:
     return cast(OverrideDays, data)

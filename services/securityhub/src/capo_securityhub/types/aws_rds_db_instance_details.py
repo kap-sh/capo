@@ -210,13 +210,13 @@ class AwsRdsDbInstanceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
+def _serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
     out: dict = {}
     if "associated_roles" in value:
         import capo_securityhub.types.aws_rds_db_instance_associated_roles
 
         out["AssociatedRoles"] = (
-            capo_securityhub.types.aws_rds_db_instance_associated_roles.serialize_json(
+            capo_securityhub.types.aws_rds_db_instance_associated_roles._serialize_json(
                 value["associated_roles"]
             )
         )
@@ -240,7 +240,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_instance_endpoint
 
         out["Endpoint"] = (
-            capo_securityhub.types.aws_rds_db_instance_endpoint.serialize_json(
+            capo_securityhub.types.aws_rds_db_instance_endpoint._serialize_json(
                 value["endpoint"]
             )
         )
@@ -266,7 +266,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_instance_vpc_security_groups
 
         out["VpcSecurityGroups"] = (
-            capo_securityhub.types.aws_rds_db_instance_vpc_security_groups.serialize_json(
+            capo_securityhub.types.aws_rds_db_instance_vpc_security_groups._serialize_json(
                 value["vpc_security_groups"]
             )
         )
@@ -287,14 +287,14 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
     if "db_security_groups" in value:
         import capo_securityhub.types.string_list
 
-        out["DbSecurityGroups"] = capo_securityhub.types.string_list.serialize_json(
+        out["DbSecurityGroups"] = capo_securityhub.types.string_list._serialize_json(
             value["db_security_groups"]
         )
     if "db_parameter_groups" in value:
         import capo_securityhub.types.aws_rds_db_parameter_groups
 
         out["DbParameterGroups"] = (
-            capo_securityhub.types.aws_rds_db_parameter_groups.serialize_json(
+            capo_securityhub.types.aws_rds_db_parameter_groups._serialize_json(
                 value["db_parameter_groups"]
             )
         )
@@ -304,7 +304,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_subnet_group
 
         out["DbSubnetGroup"] = (
-            capo_securityhub.types.aws_rds_db_subnet_group.serialize_json(
+            capo_securityhub.types.aws_rds_db_subnet_group._serialize_json(
                 value["db_subnet_group"]
             )
         )
@@ -314,7 +314,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_pending_modified_values
 
         out["PendingModifiedValues"] = (
-            capo_securityhub.types.aws_rds_db_pending_modified_values.serialize_json(
+            capo_securityhub.types.aws_rds_db_pending_modified_values._serialize_json(
                 value["pending_modified_values"]
             )
         )
@@ -330,7 +330,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.string_list
 
         out["ReadReplicaDBInstanceIdentifiers"] = (
-            capo_securityhub.types.string_list.serialize_json(
+            capo_securityhub.types.string_list._serialize_json(
                 value["read_replica_db_instance_identifiers"]
             )
         )
@@ -338,7 +338,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.string_list
 
         out["ReadReplicaDBClusterIdentifiers"] = (
-            capo_securityhub.types.string_list.serialize_json(
+            capo_securityhub.types.string_list._serialize_json(
                 value["read_replica_db_cluster_identifiers"]
             )
         )
@@ -350,7 +350,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_option_group_memberships
 
         out["OptionGroupMemberships"] = (
-            capo_securityhub.types.aws_rds_db_option_group_memberships.serialize_json(
+            capo_securityhub.types.aws_rds_db_option_group_memberships._serialize_json(
                 value["option_group_memberships"]
             )
         )
@@ -362,7 +362,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_status_infos
 
         out["StatusInfos"] = (
-            capo_securityhub.types.aws_rds_db_status_infos.serialize_json(
+            capo_securityhub.types.aws_rds_db_status_infos._serialize_json(
                 value["status_infos"]
             )
         )
@@ -372,7 +372,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_domain_memberships
 
         out["DomainMemberships"] = (
-            capo_securityhub.types.aws_rds_db_domain_memberships.serialize_json(
+            capo_securityhub.types.aws_rds_db_domain_memberships._serialize_json(
                 value["domain_memberships"]
             )
         )
@@ -398,7 +398,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.string_list
 
         out["EnabledCloudWatchLogsExports"] = (
-            capo_securityhub.types.string_list.serialize_json(
+            capo_securityhub.types.string_list._serialize_json(
                 value["enabled_cloud_watch_logs_exports"]
             )
         )
@@ -406,7 +406,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_processor_features
 
         out["ProcessorFeatures"] = (
-            capo_securityhub.types.aws_rds_db_processor_features.serialize_json(
+            capo_securityhub.types.aws_rds_db_processor_features._serialize_json(
                 value["processor_features"]
             )
         )
@@ -414,7 +414,7 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
         import capo_securityhub.types.aws_rds_db_instance_endpoint
 
         out["ListenerEndpoint"] = (
-            capo_securityhub.types.aws_rds_db_instance_endpoint.serialize_json(
+            capo_securityhub.types.aws_rds_db_instance_endpoint._serialize_json(
                 value["listener_endpoint"]
             )
         )
@@ -423,13 +423,13 @@ def serialize_json(value: AwsRdsDbInstanceDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
+def _deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
     out: AwsRdsDbInstanceDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssociatedRoles") is not None:
         import capo_securityhub.types.aws_rds_db_instance_associated_roles
 
         out["associated_roles"] = (
-            capo_securityhub.types.aws_rds_db_instance_associated_roles.deserialize_json(
+            capo_securityhub.types.aws_rds_db_instance_associated_roles._deserialize_json(
                 data["AssociatedRoles"]
             )
         )
@@ -453,7 +453,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_instance_endpoint
 
         out["endpoint"] = (
-            capo_securityhub.types.aws_rds_db_instance_endpoint.deserialize_json(
+            capo_securityhub.types.aws_rds_db_instance_endpoint._deserialize_json(
                 data["Endpoint"]
             )
         )
@@ -479,7 +479,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_instance_vpc_security_groups
 
         out["vpc_security_groups"] = (
-            capo_securityhub.types.aws_rds_db_instance_vpc_security_groups.deserialize_json(
+            capo_securityhub.types.aws_rds_db_instance_vpc_security_groups._deserialize_json(
                 data["VpcSecurityGroups"]
             )
         )
@@ -500,14 +500,16 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
     if data.get("DbSecurityGroups") is not None:
         import capo_securityhub.types.string_list
 
-        out["db_security_groups"] = capo_securityhub.types.string_list.deserialize_json(
-            data["DbSecurityGroups"]
+        out["db_security_groups"] = (
+            capo_securityhub.types.string_list._deserialize_json(
+                data["DbSecurityGroups"]
+            )
         )
     if data.get("DbParameterGroups") is not None:
         import capo_securityhub.types.aws_rds_db_parameter_groups
 
         out["db_parameter_groups"] = (
-            capo_securityhub.types.aws_rds_db_parameter_groups.deserialize_json(
+            capo_securityhub.types.aws_rds_db_parameter_groups._deserialize_json(
                 data["DbParameterGroups"]
             )
         )
@@ -517,7 +519,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_subnet_group
 
         out["db_subnet_group"] = (
-            capo_securityhub.types.aws_rds_db_subnet_group.deserialize_json(
+            capo_securityhub.types.aws_rds_db_subnet_group._deserialize_json(
                 data["DbSubnetGroup"]
             )
         )
@@ -527,7 +529,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_pending_modified_values
 
         out["pending_modified_values"] = (
-            capo_securityhub.types.aws_rds_db_pending_modified_values.deserialize_json(
+            capo_securityhub.types.aws_rds_db_pending_modified_values._deserialize_json(
                 data["PendingModifiedValues"]
             )
         )
@@ -543,7 +545,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.string_list
 
         out["read_replica_db_instance_identifiers"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["ReadReplicaDBInstanceIdentifiers"]
             )
         )
@@ -551,7 +553,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.string_list
 
         out["read_replica_db_cluster_identifiers"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["ReadReplicaDBClusterIdentifiers"]
             )
         )
@@ -563,7 +565,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_option_group_memberships
 
         out["option_group_memberships"] = (
-            capo_securityhub.types.aws_rds_db_option_group_memberships.deserialize_json(
+            capo_securityhub.types.aws_rds_db_option_group_memberships._deserialize_json(
                 data["OptionGroupMemberships"]
             )
         )
@@ -575,7 +577,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_status_infos
 
         out["status_infos"] = (
-            capo_securityhub.types.aws_rds_db_status_infos.deserialize_json(
+            capo_securityhub.types.aws_rds_db_status_infos._deserialize_json(
                 data["StatusInfos"]
             )
         )
@@ -585,7 +587,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_domain_memberships
 
         out["domain_memberships"] = (
-            capo_securityhub.types.aws_rds_db_domain_memberships.deserialize_json(
+            capo_securityhub.types.aws_rds_db_domain_memberships._deserialize_json(
                 data["DomainMemberships"]
             )
         )
@@ -611,7 +613,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.string_list
 
         out["enabled_cloud_watch_logs_exports"] = (
-            capo_securityhub.types.string_list.deserialize_json(
+            capo_securityhub.types.string_list._deserialize_json(
                 data["EnabledCloudWatchLogsExports"]
             )
         )
@@ -619,7 +621,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_processor_features
 
         out["processor_features"] = (
-            capo_securityhub.types.aws_rds_db_processor_features.deserialize_json(
+            capo_securityhub.types.aws_rds_db_processor_features._deserialize_json(
                 data["ProcessorFeatures"]
             )
         )
@@ -627,7 +629,7 @@ def deserialize_json(data: dict) -> AwsRdsDbInstanceDetails:
         import capo_securityhub.types.aws_rds_db_instance_endpoint
 
         out["listener_endpoint"] = (
-            capo_securityhub.types.aws_rds_db_instance_endpoint.deserialize_json(
+            capo_securityhub.types.aws_rds_db_instance_endpoint._deserialize_json(
                 data["ListenerEndpoint"]
             )
         )

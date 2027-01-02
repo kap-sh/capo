@@ -11,9 +11,9 @@ CmfcScte35Source: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmfcScte35Source) -> str:
+def _serialize_json(value: CmfcScte35Source) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmfcScte35Source:
+def _deserialize_json(data: str) -> CmfcScte35Source:
     return cast(CmfcScte35Source, data)

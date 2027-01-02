@@ -362,7 +362,7 @@ class AsyncApiGatewayV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncApiGatewayV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -481,7 +481,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApi")
         )
         input_: capo_apigatewayv2.types.create_api_request.CreateApiRequest = {}
@@ -566,7 +566,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApiMapping")
         )
         input_: capo_apigatewayv2.types.create_api_mapping_request.CreateApiMappingRequest = {
@@ -659,7 +659,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAuthorizer")
         )
         input_: capo_apigatewayv2.types.create_authorizer_request.CreateAuthorizerRequest = {
@@ -740,7 +740,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_apigatewayv2.types.create_deployment_request.CreateDeploymentRequest = {
@@ -810,7 +810,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainName")
         )
         input_: capo_apigatewayv2.types.create_domain_name_request.CreateDomainNameRequest = {}
@@ -933,7 +933,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegration")
         )
         input_: capo_apigatewayv2.types.create_integration_request.CreateIntegrationRequest = {
@@ -1038,7 +1038,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIntegrationResponse")
         )
         input_: capo_apigatewayv2.types.create_integration_response_request.CreateIntegrationResponseRequest = {
@@ -1114,7 +1114,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateModel")
         )
         input_: capo_apigatewayv2.types.create_model_request.CreateModelRequest = {
@@ -1194,7 +1194,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePortal")
         )
         input_: capo_apigatewayv2.types.create_portal_request.CreatePortalRequest = {}
@@ -1262,7 +1262,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePortalProduct")
         )
         input_: capo_apigatewayv2.types.create_portal_product_request.CreatePortalProductRequest = {}
@@ -1321,7 +1321,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProductPage")
         )
         input_: capo_apigatewayv2.types.create_product_page_request.CreateProductPageRequest = {
@@ -1384,7 +1384,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateProductRestEndpointPage")
         )
         input_: capo_apigatewayv2.types.create_product_rest_endpoint_page_request.CreateProductRestEndpointPageRequest = {
@@ -1481,7 +1481,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoute")
         )
         input_: capo_apigatewayv2.types.create_route_request.CreateRouteRequest = {
@@ -1572,7 +1572,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouteResponse")
         )
         input_: capo_apigatewayv2.types.create_route_response_request.CreateRouteResponseRequest = {
@@ -1646,7 +1646,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoutingRule")
         )
         input_: capo_apigatewayv2.types.create_routing_rule_request.CreateRoutingRuleRequest = {
@@ -1735,7 +1735,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStage")
         )
         input_: capo_apigatewayv2.types.create_stage_request.CreateStageRequest = {
@@ -1814,7 +1814,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcLink")
         )
         input_: capo_apigatewayv2.types.create_vpc_link_request.CreateVpcLinkRequest = {}
@@ -1867,7 +1867,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessLogSettings")
         )
         input_: capo_apigatewayv2.types.delete_access_log_settings_request.DeleteAccessLogSettingsRequest = {
@@ -1913,7 +1913,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApi")
         )
         input_: capo_apigatewayv2.types.delete_api_request.DeleteApiRequest = {
@@ -1961,7 +1961,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApiMapping")
         )
         input_: capo_apigatewayv2.types.delete_api_mapping_request.DeleteApiMappingRequest = {
@@ -2009,7 +2009,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAuthorizer")
         )
         input_: capo_apigatewayv2.types.delete_authorizer_request.DeleteAuthorizerRequest = {
@@ -2055,7 +2055,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCorsConfiguration")
         )
         input_: capo_apigatewayv2.types.delete_cors_configuration_request.DeleteCorsConfigurationRequest = {
@@ -2102,7 +2102,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDeployment")
         )
         input_: capo_apigatewayv2.types.delete_deployment_request.DeleteDeploymentRequest = {
@@ -2148,7 +2148,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainName")
         )
         input_: capo_apigatewayv2.types.delete_domain_name_request.DeleteDomainNameRequest = {
@@ -2195,7 +2195,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegration")
         )
         input_: capo_apigatewayv2.types.delete_integration_request.DeleteIntegrationRequest = {
@@ -2245,7 +2245,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIntegrationResponse")
         )
         input_: capo_apigatewayv2.types.delete_integration_response_request.DeleteIntegrationResponseRequest = {
@@ -2294,7 +2294,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteModel")
         )
         input_: capo_apigatewayv2.types.delete_model_request.DeleteModelRequest = {
@@ -2341,7 +2341,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePortal")
         )
         input_: capo_apigatewayv2.types.delete_portal_request.DeletePortalRequest = {
@@ -2388,7 +2388,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePortalProduct")
         )
         input_: capo_apigatewayv2.types.delete_portal_product_request.DeletePortalProductRequest = {
@@ -2435,7 +2435,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePortalProductSharingPolicy")
         )
         input_: capo_apigatewayv2.types.delete_portal_product_sharing_policy_request.DeletePortalProductSharingPolicyRequest = {
@@ -2484,7 +2484,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProductPage")
         )
         input_: capo_apigatewayv2.types.delete_product_page_request.DeleteProductPageRequest = {
@@ -2534,7 +2534,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProductRestEndpointPage")
         )
         input_: capo_apigatewayv2.types.delete_product_rest_endpoint_page_request.DeleteProductRestEndpointPageRequest = {
@@ -2582,7 +2582,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoute")
         )
         input_: capo_apigatewayv2.types.delete_route_request.DeleteRouteRequest = {
@@ -2632,7 +2632,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteRequestParameter")
         )
         input_: capo_apigatewayv2.types.delete_route_request_parameter_request.DeleteRouteRequestParameterRequest = {
@@ -2683,7 +2683,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteResponse")
         )
         input_: capo_apigatewayv2.types.delete_route_response_request.DeleteRouteResponseRequest = {
@@ -2734,7 +2734,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteSettings")
         )
         input_: capo_apigatewayv2.types.delete_route_settings_request.DeleteRouteSettingsRequest = {
@@ -2786,7 +2786,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoutingRule")
         )
         input_: capo_apigatewayv2.types.delete_routing_rule_request.DeleteRoutingRuleRequest = {
@@ -2836,7 +2836,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStage")
         )
         input_: capo_apigatewayv2.types.delete_stage_request.DeleteStageRequest = {
@@ -2884,7 +2884,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcLink")
         )
         input_: capo_apigatewayv2.types.delete_vpc_link_request.DeleteVpcLinkRequest = {
@@ -2932,7 +2932,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisablePortal")
         )
         input_: capo_apigatewayv2.types.disable_portal_request.DisablePortalRequest = {
@@ -2992,7 +2992,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportApi")
         )
         input_: capo_apigatewayv2.types.export_api_request.ExportApiRequest = {
@@ -3048,7 +3048,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApi")
         )
         input_: capo_apigatewayv2.types.get_api_request.GetApiRequest = {
@@ -3098,7 +3098,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiMapping")
         )
         input_: capo_apigatewayv2.types.get_api_mapping_request.GetApiMappingRequest = {
@@ -3151,7 +3151,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApiMappings")
         )
         input_: capo_apigatewayv2.types.get_api_mappings_request.GetApiMappingsRequest = {
@@ -3205,7 +3205,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApis")
         )
         input_: capo_apigatewayv2.types.get_apis_request.GetApisRequest = {}
@@ -3256,7 +3256,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthorizer")
         )
         input_: capo_apigatewayv2.types.get_authorizer_request.GetAuthorizerRequest = {
@@ -3309,7 +3309,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthorizers")
         )
         input_: capo_apigatewayv2.types.get_authorizers_request.GetAuthorizersRequest = {
@@ -3362,7 +3362,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployment")
         )
         input_: capo_apigatewayv2.types.get_deployment_request.GetDeploymentRequest = {
@@ -3415,7 +3415,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeployments")
         )
         input_: capo_apigatewayv2.types.get_deployments_request.GetDeploymentsRequest = {
@@ -3466,7 +3466,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainName")
         )
         input_: capo_apigatewayv2.types.get_domain_name_request.GetDomainNameRequest = {
@@ -3516,7 +3516,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainNames")
         )
         input_: capo_apigatewayv2.types.get_domain_names_request.GetDomainNamesRequest = {}
@@ -3567,7 +3567,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegration")
         )
         input_: capo_apigatewayv2.types.get_integration_request.GetIntegrationRequest = {
@@ -3619,7 +3619,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegrationResponse")
         )
         input_: capo_apigatewayv2.types.get_integration_response_request.GetIntegrationResponseRequest = {
@@ -3675,7 +3675,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegrationResponses")
         )
         input_: capo_apigatewayv2.types.get_integration_responses_request.GetIntegrationResponsesRequest = {
@@ -3732,7 +3732,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIntegrations")
         )
         input_: capo_apigatewayv2.types.get_integrations_request.GetIntegrationsRequest = {
@@ -3785,7 +3785,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModel")
         )
         input_: capo_apigatewayv2.types.get_model_request.GetModelRequest = {
@@ -3838,7 +3838,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModels")
         )
         input_: capo_apigatewayv2.types.get_models_request.GetModelsRequest = {
@@ -3891,7 +3891,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetModelTemplate")
         )
         input_: capo_apigatewayv2.types.get_model_template_request.GetModelTemplateRequest = {
@@ -3941,7 +3941,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPortal")
         )
         input_: capo_apigatewayv2.types.get_portal_request.GetPortalRequest = {
@@ -3994,7 +3994,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPortalProduct")
         )
         input_: capo_apigatewayv2.types.get_portal_product_request.GetPortalProductRequest = {
@@ -4045,7 +4045,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPortalProductSharingPolicy")
         )
         input_: capo_apigatewayv2.types.get_portal_product_sharing_policy_request.GetPortalProductSharingPolicyRequest = {
@@ -4100,7 +4100,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProductPage")
         )
         input_: capo_apigatewayv2.types.get_product_page_request.GetProductPageRequest = {
@@ -4162,7 +4162,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProductRestEndpointPage")
         )
         input_: capo_apigatewayv2.types.get_product_rest_endpoint_page_request.GetProductRestEndpointPageRequest = {
@@ -4216,7 +4216,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRoute")
         )
         input_: capo_apigatewayv2.types.get_route_request.GetRouteRequest = {
@@ -4268,7 +4268,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouteResponse")
         )
         input_: capo_apigatewayv2.types.get_route_response_request.GetRouteResponseRequest = {
@@ -4326,7 +4326,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouteResponses")
         )
         input_: capo_apigatewayv2.types.get_route_responses_request.GetRouteResponsesRequest = {
@@ -4383,7 +4383,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRoutes")
         )
         input_: capo_apigatewayv2.types.get_routes_request.GetRoutesRequest = {
@@ -4439,7 +4439,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRoutingRule")
         )
         input_: capo_apigatewayv2.types.get_routing_rule_request.GetRoutingRuleRequest = {
@@ -4491,7 +4491,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStage")
         )
         input_: capo_apigatewayv2.types.get_stage_request.GetStageRequest = {
@@ -4544,7 +4544,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStages")
         )
         input_: capo_apigatewayv2.types.get_stages_request.GetStagesRequest = {
@@ -4597,7 +4597,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTags")
         )
         input_: capo_apigatewayv2.types.get_tags_request.GetTagsRequest = {
@@ -4644,7 +4644,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpcLink")
         )
         input_: capo_apigatewayv2.types.get_vpc_link_request.GetVpcLinkRequest = {
@@ -4693,7 +4693,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpcLinks")
         )
         input_: capo_apigatewayv2.types.get_vpc_links_request.GetVpcLinksRequest = {}
@@ -4750,7 +4750,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportApi")
         )
         input_: capo_apigatewayv2.types.import_api_request.ImportApiRequest = {}
@@ -4806,7 +4806,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPortalProducts")
         )
         input_: capo_apigatewayv2.types.list_portal_products_request.ListPortalProductsRequest = {}
@@ -4860,7 +4860,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPortals")
         )
         input_: capo_apigatewayv2.types.list_portals_request.ListPortalsRequest = {}
@@ -4919,7 +4919,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProductPages")
         )
         input_: capo_apigatewayv2.types.list_product_pages_request.ListProductPagesRequest = {
@@ -4982,7 +4982,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProductRestEndpointPages")
         )
         input_: capo_apigatewayv2.types.list_product_rest_endpoint_pages_request.ListProductRestEndpointPagesRequest = {
@@ -5042,7 +5042,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoutingRules")
         )
         input_: capo_apigatewayv2.types.list_routing_rules_request.ListRoutingRulesRequest = {
@@ -5124,7 +5124,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PreviewPortal")
         )
         input_: capo_apigatewayv2.types.preview_portal_request.PreviewPortalRequest = {
@@ -5178,7 +5178,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PublishPortal")
         )
         input_: capo_apigatewayv2.types.publish_portal_request.PublishPortalRequest = {
@@ -5233,7 +5233,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPortalProductSharingPolicy")
         )
         input_: capo_apigatewayv2.types.put_portal_product_sharing_policy_request.PutPortalProductSharingPolicyRequest = {
@@ -5300,7 +5300,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRoutingRule")
         )
         input_: capo_apigatewayv2.types.put_routing_rule_request.PutRoutingRuleRequest = {
@@ -5366,7 +5366,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReimportApi")
         )
         input_: capo_apigatewayv2.types.reimport_api_request.ReimportApiRequest = {
@@ -5419,7 +5419,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetAuthorizersCache")
         )
         input_: capo_apigatewayv2.types.reset_authorizers_cache_request.ResetAuthorizersCacheRequest = {
@@ -5471,7 +5471,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_apigatewayv2.types.tag_resource_request.TagResourceRequest = {
@@ -5524,7 +5524,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_apigatewayv2.types.untag_resource_request.UntagResourceRequest = {
@@ -5619,7 +5619,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApi")
         )
         input_: capo_apigatewayv2.types.update_api_request.UpdateApiRequest = {
@@ -5704,7 +5704,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateApiMapping")
         )
         input_: capo_apigatewayv2.types.update_api_mapping_request.UpdateApiMappingRequest = {
@@ -5800,7 +5800,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAuthorizer")
         )
         input_: capo_apigatewayv2.types.update_authorizer_request.UpdateAuthorizerRequest = {
@@ -5880,7 +5880,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeployment")
         )
         input_: capo_apigatewayv2.types.update_deployment_request.UpdateDeploymentRequest = {
@@ -5944,7 +5944,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainName")
         )
         input_: capo_apigatewayv2.types.update_domain_name_request.UpdateDomainNameRequest = {
@@ -6067,7 +6067,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegration")
         )
         input_: capo_apigatewayv2.types.update_integration_request.UpdateIntegrationRequest = {
@@ -6175,7 +6175,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIntegrationResponse")
         )
         input_: capo_apigatewayv2.types.update_integration_response_request.UpdateIntegrationResponseRequest = {
@@ -6254,7 +6254,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateModel")
         )
         input_: capo_apigatewayv2.types.update_model_request.UpdateModelRequest = {
@@ -6337,7 +6337,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePortal")
         )
         input_: capo_apigatewayv2.types.update_portal_request.UpdatePortalRequest = {
@@ -6410,7 +6410,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePortalProduct")
         )
         input_: capo_apigatewayv2.types.update_portal_product_request.UpdatePortalProductRequest = {
@@ -6473,7 +6473,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProductPage")
         )
         input_: capo_apigatewayv2.types.update_product_page_request.UpdateProductPageRequest = {
@@ -6535,7 +6535,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateProductRestEndpointPage")
         )
         input_: capo_apigatewayv2.types.update_product_rest_endpoint_page_request.UpdateProductRestEndpointPageRequest = {
@@ -6633,7 +6633,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoute")
         )
         input_: capo_apigatewayv2.types.update_route_request.UpdateRouteRequest = {
@@ -6727,7 +6727,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRouteResponse")
         )
         input_: capo_apigatewayv2.types.update_route_response_request.UpdateRouteResponseRequest = {
@@ -6814,7 +6814,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStage")
         )
         input_: capo_apigatewayv2.types.update_stage_request.UpdateStageRequest = {
@@ -6883,7 +6883,7 @@ class AsyncApiGatewayV2Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVpcLink")
         )
         input_: capo_apigatewayv2.types.update_vpc_link_request.UpdateVpcLinkRequest = {

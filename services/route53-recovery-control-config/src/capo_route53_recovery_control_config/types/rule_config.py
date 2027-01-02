@@ -24,7 +24,7 @@ class RuleConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleConfig) -> dict:
+def _serialize_json(value: RuleConfig) -> dict:
     out: dict = {}
     if "inverted" in value:
         out["Inverted"] = value["inverted"]
@@ -34,14 +34,14 @@ def serialize_json(value: RuleConfig) -> dict:
         import capo_route53_recovery_control_config.types.rule_type
 
         out["Type"] = (
-            capo_route53_recovery_control_config.types.rule_type.serialize_json(
+            capo_route53_recovery_control_config.types.rule_type._serialize_json(
                 value["type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RuleConfig:
+def _deserialize_json(data: dict) -> RuleConfig:
     out: RuleConfig = {}  # type: ignore[typeddict-item]
     if data.get("Inverted") is not None:
         out["inverted"] = data["Inverted"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> RuleConfig:
         import capo_route53_recovery_control_config.types.rule_type
 
         out["type"] = (
-            capo_route53_recovery_control_config.types.rule_type.deserialize_json(
+            capo_route53_recovery_control_config.types.rule_type._deserialize_json(
                 data["Type"]
             )
         )

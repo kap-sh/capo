@@ -32,7 +32,7 @@ class PutThirdPartyJobSuccessResultInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutThirdPartyJobSuccessResultInput) -> dict:
+def _serialize_aws_json_1_1(value: PutThirdPartyJobSuccessResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     out["clientToken"] = value["client_token"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: PutThirdPartyJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.current_revision
 
         out["currentRevision"] = (
-            capo_codepipeline.types.current_revision.serialize_aws_json_1_1(
+            capo_codepipeline.types.current_revision._serialize_aws_json_1_1(
                 value["current_revision"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_aws_json_1_1(value: PutThirdPartyJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.execution_details
 
         out["executionDetails"] = (
-            capo_codepipeline.types.execution_details.serialize_aws_json_1_1(
+            capo_codepipeline.types.execution_details._serialize_aws_json_1_1(
                 value["execution_details"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: PutThirdPartyJobSuccessResultInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutThirdPartyJobSuccessResultInput) -> dict:
+def _serialize_cbor(value: PutThirdPartyJobSuccessResultInput) -> dict:
     out: dict = {}
     out["jobId"] = value["job_id"]
     out["clientToken"] = value["client_token"]
@@ -66,7 +66,7 @@ def serialize_cbor(value: PutThirdPartyJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.current_revision
 
         out["currentRevision"] = (
-            capo_codepipeline.types.current_revision.serialize_cbor(
+            capo_codepipeline.types.current_revision._serialize_cbor(
                 value["current_revision"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_cbor(value: PutThirdPartyJobSuccessResultInput) -> dict:
         import capo_codepipeline.types.execution_details
 
         out["executionDetails"] = (
-            capo_codepipeline.types.execution_details.serialize_cbor(
+            capo_codepipeline.types.execution_details._serialize_cbor(
                 value["execution_details"]
             )
         )

@@ -11,16 +11,16 @@ RouteLegAdditionalFeatureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteLegAdditionalFeatureList) -> list:
+def _serialize_json(value: RouteLegAdditionalFeatureList) -> list:
     import capo_geo_routes.types.route_leg_additional_feature
 
     out: list = []
     for item in value:
         out.append(
-            capo_geo_routes.types.route_leg_additional_feature.serialize_json(item)
+            capo_geo_routes.types.route_leg_additional_feature._serialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: RouteLegAdditionalFeatureList) -> list[Any]:
+def _redact_sensitive(value: RouteLegAdditionalFeatureList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

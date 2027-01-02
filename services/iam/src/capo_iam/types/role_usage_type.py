@@ -19,7 +19,7 @@ class RoleUsageType(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RoleUsageType:
+def _deserialize_query(el: Element) -> RoleUsageType:
     out: RoleUsageType = {}  # type: ignore[typeddict-item]
     child_region = el.find("Region")
     if child_region is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> RoleUsageType:
     if child_resources is not None:
         import capo_iam.types.arn_list_type
 
-        out["resources"] = capo_iam.types.arn_list_type.deserialize_query(
+        out["resources"] = capo_iam.types.arn_list_type._deserialize_query(
             child_resources
         )
     return out

@@ -14,22 +14,22 @@ class BlockServiceActionDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BlockServiceActionDefinition) -> dict:
+def _serialize_aws_json_1_1(value: BlockServiceActionDefinition) -> dict:
     out: dict = {}
     import capo_budgets.types.blocked_service
 
-    out["Service"] = capo_budgets.types.blocked_service.serialize_aws_json_1_1(
+    out["Service"] = capo_budgets.types.blocked_service._serialize_aws_json_1_1(
         value["service"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BlockServiceActionDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> BlockServiceActionDefinition:
     out: BlockServiceActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Service") is not None:
         import capo_budgets.types.blocked_service
 
-        out["service"] = capo_budgets.types.blocked_service.deserialize_aws_json_1_1(
+        out["service"] = capo_budgets.types.blocked_service._deserialize_aws_json_1_1(
             data["Service"]
         )
     else:

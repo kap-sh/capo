@@ -24,18 +24,18 @@ class RetrieveAndGenerateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveAndGenerateConfiguration) -> dict:
+def _serialize_json(value: RetrieveAndGenerateConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock.types.retrieve_and_generate_type
 
-    out["type"] = capo_bedrock.types.retrieve_and_generate_type.serialize_json(
+    out["type"] = capo_bedrock.types.retrieve_and_generate_type._serialize_json(
         value["type"]
     )
     if "knowledge_base_configuration" in value:
         import capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration
 
         out["knowledgeBaseConfiguration"] = (
-            capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration.serialize_json(
+            capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration._serialize_json(
                 value["knowledge_base_configuration"]
             )
         )
@@ -43,19 +43,19 @@ def serialize_json(value: RetrieveAndGenerateConfiguration) -> dict:
         import capo_bedrock.types.external_sources_retrieve_and_generate_configuration
 
         out["externalSourcesConfiguration"] = (
-            capo_bedrock.types.external_sources_retrieve_and_generate_configuration.serialize_json(
+            capo_bedrock.types.external_sources_retrieve_and_generate_configuration._serialize_json(
                 value["external_sources_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> RetrieveAndGenerateConfiguration:
+def _deserialize_json(data: dict) -> RetrieveAndGenerateConfiguration:
     out: RetrieveAndGenerateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock.types.retrieve_and_generate_type
 
-        out["type"] = capo_bedrock.types.retrieve_and_generate_type.deserialize_json(
+        out["type"] = capo_bedrock.types.retrieve_and_generate_type._deserialize_json(
             data["type"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> RetrieveAndGenerateConfiguration:
         import capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration
 
         out["knowledge_base_configuration"] = (
-            capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration.deserialize_json(
+            capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration._deserialize_json(
                 data["knowledgeBaseConfiguration"]
             )
         )
@@ -76,20 +76,20 @@ def deserialize_json(data: dict) -> RetrieveAndGenerateConfiguration:
         import capo_bedrock.types.external_sources_retrieve_and_generate_configuration
 
         out["external_sources_configuration"] = (
-            capo_bedrock.types.external_sources_retrieve_and_generate_configuration.deserialize_json(
+            capo_bedrock.types.external_sources_retrieve_and_generate_configuration._deserialize_json(
                 data["externalSourcesConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RetrieveAndGenerateConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveAndGenerateConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "knowledge_base_configuration" in value:
         import capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration
 
         out["knowledge_base_configuration"] = (
-            capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration.redact_sensitive(
+            capo_bedrock.types.knowledge_base_retrieve_and_generate_configuration._redact_sensitive(
                 value["knowledge_base_configuration"]
             )
         )
@@ -97,7 +97,7 @@ def redact_sensitive(value: RetrieveAndGenerateConfiguration) -> dict[str, Any]:
         import capo_bedrock.types.external_sources_retrieve_and_generate_configuration
 
         out["external_sources_configuration"] = (
-            capo_bedrock.types.external_sources_retrieve_and_generate_configuration.redact_sensitive(
+            capo_bedrock.types.external_sources_retrieve_and_generate_configuration._redact_sensitive(
                 value["external_sources_configuration"]
             )
         )

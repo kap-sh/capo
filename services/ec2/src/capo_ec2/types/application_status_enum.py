@@ -15,9 +15,9 @@ ApplicationStatusEnum: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> ApplicationStatusEnum:
+def _from_ec2_query_text(text: str) -> ApplicationStatusEnum:
     return cast(ApplicationStatusEnum, text)
 
 
-def deserialize_ec2_query(el: Element) -> ApplicationStatusEnum:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> ApplicationStatusEnum:
+    return _from_ec2_query_text(el.text or "")

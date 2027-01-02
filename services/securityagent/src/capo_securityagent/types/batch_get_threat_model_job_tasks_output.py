@@ -19,20 +19,20 @@ class BatchGetThreatModelJobTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetThreatModelJobTasksOutput:
+def _deserialize_json(data: dict) -> BatchGetThreatModelJobTasksOutput:
     out: BatchGetThreatModelJobTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("threatModelJobTasks") is not None:
         import capo_securityagent.types.threat_model_job_task_list
 
         out["threat_model_job_tasks"] = (
-            capo_securityagent.types.threat_model_job_task_list.deserialize_json(
+            capo_securityagent.types.threat_model_job_task_list._deserialize_json(
                 data["threatModelJobTasks"]
             )
         )
     if data.get("notFound") is not None:
         import capo_securityagent.types.task_id_list
 
-        out["not_found"] = capo_securityagent.types.task_id_list.deserialize_json(
+        out["not_found"] = capo_securityagent.types.task_id_list._deserialize_json(
             data["notFound"]
         )
     return out

@@ -24,13 +24,13 @@ class LoggingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     import capo_waf_regional.types.log_destination_configs
 
     out["LogDestinationConfigs"] = (
-        capo_waf_regional.types.log_destination_configs.serialize_aws_json_1_1(
+        capo_waf_regional.types.log_destination_configs._serialize_aws_json_1_1(
             value["log_destination_configs"]
         )
     )
@@ -38,14 +38,14 @@ def serialize_aws_json_1_1(value: LoggingConfiguration) -> dict:
         import capo_waf_regional.types.redacted_fields
 
         out["RedactedFields"] = (
-            capo_waf_regional.types.redacted_fields.serialize_aws_json_1_1(
+            capo_waf_regional.types.redacted_fields._serialize_aws_json_1_1(
                 value["redacted_fields"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
     out: LoggingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
         import capo_waf_regional.types.log_destination_configs
 
         out["log_destination_configs"] = (
-            capo_waf_regional.types.log_destination_configs.deserialize_aws_json_1_1(
+            capo_waf_regional.types.log_destination_configs._deserialize_aws_json_1_1(
                 data["LogDestinationConfigs"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoggingConfiguration:
         import capo_waf_regional.types.redacted_fields
 
         out["redacted_fields"] = (
-            capo_waf_regional.types.redacted_fields.deserialize_aws_json_1_1(
+            capo_waf_regional.types.redacted_fields._deserialize_aws_json_1_1(
                 data["RedactedFields"]
             )
         )

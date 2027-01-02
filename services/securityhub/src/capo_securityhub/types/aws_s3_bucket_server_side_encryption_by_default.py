@@ -18,7 +18,7 @@ class AwsS3BucketServerSideEncryptionByDefault(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketServerSideEncryptionByDefault) -> dict:
+def _serialize_json(value: AwsS3BucketServerSideEncryptionByDefault) -> dict:
     out: dict = {}
     if "sse_algorithm" in value:
         out["SSEAlgorithm"] = value["sse_algorithm"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsS3BucketServerSideEncryptionByDefault) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketServerSideEncryptionByDefault:
+def _deserialize_json(data: dict) -> AwsS3BucketServerSideEncryptionByDefault:
     out: AwsS3BucketServerSideEncryptionByDefault = {}  # type: ignore[typeddict-item]
     if data.get("SSEAlgorithm") is not None:
         out["sse_algorithm"] = data["SSEAlgorithm"]

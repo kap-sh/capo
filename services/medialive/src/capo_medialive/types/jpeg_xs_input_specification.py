@@ -24,17 +24,17 @@ class JpegXsInputSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JpegXsInputSpecification) -> dict:
+def _serialize_json(value: JpegXsInputSpecification) -> dict:
     out: dict = {}
     if "codec" in value:
         import capo_medialive.types.input_codec
 
-        out["codec"] = capo_medialive.types.input_codec.serialize_json(value["codec"])
+        out["codec"] = capo_medialive.types.input_codec._serialize_json(value["codec"])
     if "maximum_bitrate" in value:
         import capo_medialive.types.jpeg_xs_input_maximum_bitrate
 
         out["maximumBitrate"] = (
-            capo_medialive.types.jpeg_xs_input_maximum_bitrate.serialize_json(
+            capo_medialive.types.jpeg_xs_input_maximum_bitrate._serialize_json(
                 value["maximum_bitrate"]
             )
         )
@@ -42,24 +42,24 @@ def serialize_json(value: JpegXsInputSpecification) -> dict:
         import capo_medialive.types.jpeg_xs_input_resolution
 
         out["resolution"] = (
-            capo_medialive.types.jpeg_xs_input_resolution.serialize_json(
+            capo_medialive.types.jpeg_xs_input_resolution._serialize_json(
                 value["resolution"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> JpegXsInputSpecification:
+def _deserialize_json(data: dict) -> JpegXsInputSpecification:
     out: JpegXsInputSpecification = {}  # type: ignore[typeddict-item]
     if data.get("codec") is not None:
         import capo_medialive.types.input_codec
 
-        out["codec"] = capo_medialive.types.input_codec.deserialize_json(data["codec"])
+        out["codec"] = capo_medialive.types.input_codec._deserialize_json(data["codec"])
     if data.get("maximumBitrate") is not None:
         import capo_medialive.types.jpeg_xs_input_maximum_bitrate
 
         out["maximum_bitrate"] = (
-            capo_medialive.types.jpeg_xs_input_maximum_bitrate.deserialize_json(
+            capo_medialive.types.jpeg_xs_input_maximum_bitrate._deserialize_json(
                 data["maximumBitrate"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> JpegXsInputSpecification:
         import capo_medialive.types.jpeg_xs_input_resolution
 
         out["resolution"] = (
-            capo_medialive.types.jpeg_xs_input_resolution.deserialize_json(
+            capo_medialive.types.jpeg_xs_input_resolution._deserialize_json(
                 data["resolution"]
             )
         )

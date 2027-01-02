@@ -11,13 +11,13 @@ AcknowledgeAlarmActionRequests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcknowledgeAlarmActionRequests) -> list:
+def _serialize_json(value: AcknowledgeAlarmActionRequests) -> list:
     import capo_iot_events_data.types.acknowledge_alarm_action_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_events_data.types.acknowledge_alarm_action_request.serialize_json(
+            capo_iot_events_data.types.acknowledge_alarm_action_request._serialize_json(
                 item
             )
         )

@@ -27,19 +27,19 @@ class DetectLabelsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetectLabelsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DetectLabelsResponse:
     out: DetectLabelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
         import capo_rekognition.types.labels
 
-        out["labels"] = capo_rekognition.types.labels.deserialize_aws_json_1_1(
+        out["labels"] = capo_rekognition.types.labels._deserialize_aws_json_1_1(
             data["Labels"]
         )
     if data.get("OrientationCorrection") is not None:
         import capo_rekognition.types.orientation_correction
 
         out["orientation_correction"] = (
-            capo_rekognition.types.orientation_correction.deserialize_aws_json_1_1(
+            capo_rekognition.types.orientation_correction._deserialize_aws_json_1_1(
                 data["OrientationCorrection"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> DetectLabelsResponse:
         import capo_rekognition.types.detect_labels_image_properties
 
         out["image_properties"] = (
-            capo_rekognition.types.detect_labels_image_properties.deserialize_aws_json_1_1(
+            capo_rekognition.types.detect_labels_image_properties._deserialize_aws_json_1_1(
                 data["ImageProperties"]
             )
         )

@@ -20,12 +20,12 @@ class ValidationError_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ValidationError_:
+def _deserialize_json(data: dict) -> ValidationError_:
     out: ValidationError_ = {}  # type: ignore[typeddict-item]
     if data.get("reasons") is not None:
         import capo_wickr.types.error_detail_list
 
-        out["reasons"] = capo_wickr.types.error_detail_list.deserialize_json(
+        out["reasons"] = capo_wickr.types.error_detail_list._deserialize_json(
             data["reasons"]
         )
     if data.get("message") is not None:
@@ -56,7 +56,7 @@ class ValidationError(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ValidationError":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

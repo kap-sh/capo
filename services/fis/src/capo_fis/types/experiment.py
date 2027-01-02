@@ -74,7 +74,7 @@ class Experiment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Experiment:
+def _deserialize_json(data: dict) -> Experiment:
     out: Experiment = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -87,61 +87,61 @@ def deserialize_json(data: dict) -> Experiment:
     if data.get("state") is not None:
         import capo_fis.types.experiment_state
 
-        out["state"] = capo_fis.types.experiment_state.deserialize_json(data["state"])
+        out["state"] = capo_fis.types.experiment_state._deserialize_json(data["state"])
     if data.get("targets") is not None:
         import capo_fis.types.experiment_target_map
 
-        out["targets"] = capo_fis.types.experiment_target_map.deserialize_json(
+        out["targets"] = capo_fis.types.experiment_target_map._deserialize_json(
             data["targets"]
         )
     if data.get("actions") is not None:
         import capo_fis.types.experiment_action_map
 
-        out["actions"] = capo_fis.types.experiment_action_map.deserialize_json(
+        out["actions"] = capo_fis.types.experiment_action_map._deserialize_json(
             data["actions"]
         )
     if data.get("stopConditions") is not None:
         import capo_fis.types.experiment_stop_condition_list
 
         out["stop_conditions"] = (
-            capo_fis.types.experiment_stop_condition_list.deserialize_json(
+            capo_fis.types.experiment_stop_condition_list._deserialize_json(
                 data["stopConditions"]
             )
         )
     if data.get("creationTime") is not None:
         import capo_fis.types.creation_time
 
-        out["creation_time"] = capo_fis.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_fis.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("startTime") is not None:
         import capo_fis.types.experiment_start_time
 
-        out["start_time"] = capo_fis.types.experiment_start_time.deserialize_json(
+        out["start_time"] = capo_fis.types.experiment_start_time._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_fis.types.experiment_end_time
 
-        out["end_time"] = capo_fis.types.experiment_end_time.deserialize_json(
+        out["end_time"] = capo_fis.types.experiment_end_time._deserialize_json(
             data["endTime"]
         )
     if data.get("tags") is not None:
         import capo_fis.types.tag_map
 
-        out["tags"] = capo_fis.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_fis.types.tag_map._deserialize_json(data["tags"])
     if data.get("logConfiguration") is not None:
         import capo_fis.types.experiment_log_configuration
 
         out["log_configuration"] = (
-            capo_fis.types.experiment_log_configuration.deserialize_json(
+            capo_fis.types.experiment_log_configuration._deserialize_json(
                 data["logConfiguration"]
             )
         )
     if data.get("experimentOptions") is not None:
         import capo_fis.types.experiment_options
 
-        out["experiment_options"] = capo_fis.types.experiment_options.deserialize_json(
+        out["experiment_options"] = capo_fis.types.experiment_options._deserialize_json(
             data["experimentOptions"]
         )
     if data.get("targetAccountConfigurationsCount") is not None:
@@ -152,14 +152,14 @@ def deserialize_json(data: dict) -> Experiment:
         import capo_fis.types.experiment_report_configuration
 
         out["experiment_report_configuration"] = (
-            capo_fis.types.experiment_report_configuration.deserialize_json(
+            capo_fis.types.experiment_report_configuration._deserialize_json(
                 data["experimentReportConfiguration"]
             )
         )
     if data.get("experimentReport") is not None:
         import capo_fis.types.experiment_report
 
-        out["experiment_report"] = capo_fis.types.experiment_report.deserialize_json(
+        out["experiment_report"] = capo_fis.types.experiment_report._deserialize_json(
             data["experimentReport"]
         )
     return out

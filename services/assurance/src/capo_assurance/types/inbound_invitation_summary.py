@@ -21,7 +21,7 @@ class InboundInvitationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> InboundInvitationSummary:
+def _deserialize_cbor(data: dict) -> InboundInvitationSummary:
     out: InboundInvitationSummary = {}  # type: ignore[typeddict-item]
     if data.get("environmentArn") is not None:
         out["environment_arn"] = data["environmentArn"]
@@ -30,7 +30,7 @@ def deserialize_cbor(data: dict) -> InboundInvitationSummary:
     if data.get("status") is not None:
         import capo_assurance.types.invitation_status
 
-        out["status"] = capo_assurance.types.invitation_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.invitation_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -42,7 +42,7 @@ def deserialize_cbor(data: dict) -> InboundInvitationSummary:
     if data.get("expiresAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["expires_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["expires_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["expiresAt"]
         )
     return out

@@ -11,7 +11,7 @@ BatchDeleteDelegationByAssessmentErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteDelegationByAssessmentErrors:
+def _deserialize_json(data: list) -> BatchDeleteDelegationByAssessmentErrors:
     import capo_auditmanager.types.batch_delete_delegation_by_assessment_error
 
     out: BatchDeleteDelegationByAssessmentErrors = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeleteDelegationByAssessmentErrors:
         if item is None:
             continue
         out.append(
-            capo_auditmanager.types.batch_delete_delegation_by_assessment_error.deserialize_json(
+            capo_auditmanager.types.batch_delete_delegation_by_assessment_error._deserialize_json(
                 item
             )
         )

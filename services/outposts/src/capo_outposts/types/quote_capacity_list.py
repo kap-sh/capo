@@ -9,21 +9,21 @@ QuoteCapacityList: TypeAlias = list["capo_outposts.types.quote_capacity.QuoteCap
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteCapacityList) -> list:
+def _serialize_json(value: QuoteCapacityList) -> list:
     import capo_outposts.types.quote_capacity
 
     out: list = []
     for item in value:
-        out.append(capo_outposts.types.quote_capacity.serialize_json(item))
+        out.append(capo_outposts.types.quote_capacity._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> QuoteCapacityList:
+def _deserialize_json(data: list) -> QuoteCapacityList:
     import capo_outposts.types.quote_capacity
 
     out: QuoteCapacityList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.quote_capacity.deserialize_json(item))
+        out.append(capo_outposts.types.quote_capacity._deserialize_json(item))
     return out

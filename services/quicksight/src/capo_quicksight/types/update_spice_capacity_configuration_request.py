@@ -17,11 +17,11 @@ class UpdateSPICECapacityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSPICECapacityConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateSPICECapacityConfigurationRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.purchase_mode
 
-    out["PurchaseMode"] = capo_quicksight.types.purchase_mode.serialize_json(
+    out["PurchaseMode"] = capo_quicksight.types.purchase_mode._serialize_json(
         value["purchase_mode"]
     )
     return out

@@ -27,7 +27,7 @@ class StandardsControlAssociationUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StandardsControlAssociationUpdate) -> dict:
+def _serialize_json(value: StandardsControlAssociationUpdate) -> dict:
     out: dict = {}
     if "standards_arn" in value:
         out["StandardsArn"] = value["standards_arn"]
@@ -37,7 +37,7 @@ def serialize_json(value: StandardsControlAssociationUpdate) -> dict:
         import capo_securityhub.types.association_status
 
         out["AssociationStatus"] = (
-            capo_securityhub.types.association_status.serialize_json(
+            capo_securityhub.types.association_status._serialize_json(
                 value["association_status"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_json(value: StandardsControlAssociationUpdate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StandardsControlAssociationUpdate:
+def _deserialize_json(data: dict) -> StandardsControlAssociationUpdate:
     out: StandardsControlAssociationUpdate = {}  # type: ignore[typeddict-item]
     if data.get("StandardsArn") is not None:
         out["standards_arn"] = data["StandardsArn"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StandardsControlAssociationUpdate:
         import capo_securityhub.types.association_status
 
         out["association_status"] = (
-            capo_securityhub.types.association_status.deserialize_json(
+            capo_securityhub.types.association_status._deserialize_json(
                 data["AssociationStatus"]
             )
         )

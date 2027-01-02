@@ -79,7 +79,7 @@ class ClusterInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ClusterInfo:
+def _deserialize_json(data: dict) -> ClusterInfo:
     out: ClusterInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeOperationArn") is not None:
         out["active_operation_arn"] = data["activeOperationArn"]
@@ -87,21 +87,21 @@ def deserialize_json(data: dict) -> ClusterInfo:
         import capo_kafka.types.broker_node_group_info
 
         out["broker_node_group_info"] = (
-            capo_kafka.types.broker_node_group_info.deserialize_json(
+            capo_kafka.types.broker_node_group_info._deserialize_json(
                 data["brokerNodeGroupInfo"]
             )
         )
     if data.get("rebalancing") is not None:
         import capo_kafka.types.rebalancing
 
-        out["rebalancing"] = capo_kafka.types.rebalancing.deserialize_json(
+        out["rebalancing"] = capo_kafka.types.rebalancing._deserialize_json(
             data["rebalancing"]
         )
     if data.get("clientAuthentication") is not None:
         import capo_kafka.types.client_authentication
 
         out["client_authentication"] = (
-            capo_kafka.types.client_authentication.deserialize_json(
+            capo_kafka.types.client_authentication._deserialize_json(
                 data["clientAuthentication"]
             )
         )
@@ -112,14 +112,14 @@ def deserialize_json(data: dict) -> ClusterInfo:
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("currentBrokerSoftwareInfo") is not None:
         import capo_kafka.types.broker_software_info
 
         out["current_broker_software_info"] = (
-            capo_kafka.types.broker_software_info.deserialize_json(
+            capo_kafka.types.broker_software_info._deserialize_json(
                 data["currentBrokerSoftwareInfo"]
             )
         )
@@ -128,27 +128,27 @@ def deserialize_json(data: dict) -> ClusterInfo:
     if data.get("encryptionInfo") is not None:
         import capo_kafka.types.encryption_info
 
-        out["encryption_info"] = capo_kafka.types.encryption_info.deserialize_json(
+        out["encryption_info"] = capo_kafka.types.encryption_info._deserialize_json(
             data["encryptionInfo"]
         )
     if data.get("enhancedMonitoring") is not None:
         import capo_kafka.types.enhanced_monitoring
 
         out["enhanced_monitoring"] = (
-            capo_kafka.types.enhanced_monitoring.deserialize_json(
+            capo_kafka.types.enhanced_monitoring._deserialize_json(
                 data["enhancedMonitoring"]
             )
         )
     if data.get("openMonitoring") is not None:
         import capo_kafka.types.open_monitoring
 
-        out["open_monitoring"] = capo_kafka.types.open_monitoring.deserialize_json(
+        out["open_monitoring"] = capo_kafka.types.open_monitoring._deserialize_json(
             data["openMonitoring"]
         )
     if data.get("loggingInfo") is not None:
         import capo_kafka.types.logging_info
 
-        out["logging_info"] = capo_kafka.types.logging_info.deserialize_json(
+        out["logging_info"] = capo_kafka.types.logging_info._deserialize_json(
             data["loggingInfo"]
         )
     if data.get("numberOfBrokerNodes") is not None:
@@ -156,17 +156,17 @@ def deserialize_json(data: dict) -> ClusterInfo:
     if data.get("state") is not None:
         import capo_kafka.types.cluster_state
 
-        out["state"] = capo_kafka.types.cluster_state.deserialize_json(data["state"])
+        out["state"] = capo_kafka.types.cluster_state._deserialize_json(data["state"])
     if data.get("stateInfo") is not None:
         import capo_kafka.types.state_info
 
-        out["state_info"] = capo_kafka.types.state_info.deserialize_json(
+        out["state_info"] = capo_kafka.types.state_info._deserialize_json(
             data["stateInfo"]
         )
     if data.get("tags") is not None:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._deserialize_json(data["tags"])
     if data.get("zookeeperConnectString") is not None:
         out["zookeeper_connect_string"] = data["zookeeperConnectString"]
     if data.get("zookeeperConnectStringTls") is not None:
@@ -174,14 +174,14 @@ def deserialize_json(data: dict) -> ClusterInfo:
     if data.get("storageMode") is not None:
         import capo_kafka.types.storage_mode
 
-        out["storage_mode"] = capo_kafka.types.storage_mode.deserialize_json(
+        out["storage_mode"] = capo_kafka.types.storage_mode._deserialize_json(
             data["storageMode"]
         )
     if data.get("customerActionStatus") is not None:
         import capo_kafka.types.customer_action_status
 
         out["customer_action_status"] = (
-            capo_kafka.types.customer_action_status.deserialize_json(
+            capo_kafka.types.customer_action_status._deserialize_json(
                 data["customerActionStatus"]
             )
         )

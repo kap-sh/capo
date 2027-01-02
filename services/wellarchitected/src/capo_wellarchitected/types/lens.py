@@ -34,7 +34,7 @@ class Lens(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Lens:
+def _deserialize_json(data: dict) -> Lens:
     out: Lens = {}  # type: ignore[typeddict-item]
     if data.get("LensArn") is not None:
         out["lens_arn"] = data["LensArn"]
@@ -51,5 +51,5 @@ def deserialize_json(data: dict) -> Lens:
     if data.get("Tags") is not None:
         import capo_wellarchitected.types.tag_map
 
-        out["tags"] = capo_wellarchitected.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_wellarchitected.types.tag_map._deserialize_json(data["Tags"])
     return out

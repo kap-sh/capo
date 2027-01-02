@@ -43,7 +43,7 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Job:
+def _deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("jobID") is not None:
         out["job_id"] = data["jobID"]
@@ -65,18 +65,18 @@ def deserialize_json(data: dict) -> Job:
         import capo_mgn.types.participating_servers
 
         out["participating_servers"] = (
-            capo_mgn.types.participating_servers.deserialize_json(
+            capo_mgn.types.participating_servers._deserialize_json(
                 data["participatingServers"]
             )
         )
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: Job) -> dict[str, Any]:
+def _redact_sensitive(value: Job) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

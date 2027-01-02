@@ -21,13 +21,13 @@ class ListGroupingAttributeDefinitionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListGroupingAttributeDefinitionsOutput:
+def _deserialize_json(data: dict) -> ListGroupingAttributeDefinitionsOutput:
     out: ListGroupingAttributeDefinitionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GroupingAttributeDefinitions") is not None:
         import capo_application_signals.types.grouping_attribute_definitions
 
         out["grouping_attribute_definitions"] = (
-            capo_application_signals.types.grouping_attribute_definitions.deserialize_json(
+            capo_application_signals.types.grouping_attribute_definitions._deserialize_json(
                 data["GroupingAttributeDefinitions"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> ListGroupingAttributeDefinitionsOutput:
         import capo_application_signals.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_application_signals.types._prelude.timestamp.deserialize_json(
+            capo_application_signals.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )

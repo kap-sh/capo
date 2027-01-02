@@ -9,5 +9,5 @@ Groups: TypeAlias = list["capo_kendra.types.principal_name.PrincipalName"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Groups) -> list:
+def _serialize_aws_json_1_1(value: Groups) -> list:
     return list(value)

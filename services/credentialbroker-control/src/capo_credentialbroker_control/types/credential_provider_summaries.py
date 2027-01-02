@@ -11,7 +11,7 @@ CredentialProviderSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CredentialProviderSummaries:
+def _deserialize_json(data: list) -> CredentialProviderSummaries:
     import capo_credentialbroker_control.types.credential_provider_summary
 
     out: CredentialProviderSummaries = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> CredentialProviderSummaries:
         if item is None:
             continue
         out.append(
-            capo_credentialbroker_control.types.credential_provider_summary.deserialize_json(
+            capo_credentialbroker_control.types.credential_provider_summary._deserialize_json(
                 item
             )
         )

@@ -14,7 +14,7 @@ class RegisterOrganizationDelegatedAdminRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterOrganizationDelegatedAdminRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterOrganizationDelegatedAdminRequest) -> dict:
     out: dict = {}
     out["MemberAccountId"] = value["member_account_id"]
     return out

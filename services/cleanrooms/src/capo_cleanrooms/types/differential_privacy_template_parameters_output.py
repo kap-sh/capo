@@ -19,7 +19,7 @@ class DifferentialPrivacyTemplateParametersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DifferentialPrivacyTemplateParametersOutput:
+def _deserialize_json(data: dict) -> DifferentialPrivacyTemplateParametersOutput:
     out: DifferentialPrivacyTemplateParametersOutput = {}  # type: ignore[typeddict-item]
     if data.get("epsilon") is not None:
         out["epsilon"] = data["epsilon"]

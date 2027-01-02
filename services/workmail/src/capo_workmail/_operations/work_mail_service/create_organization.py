@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DirectoryInUseException":
-            raise capo_workmail.errors.directory_in_use_exception.DirectoryInUseException.from_aws_json_1_1(
+            raise capo_workmail.errors.directory_in_use_exception.DirectoryInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryUnavailableException":
-            raise capo_workmail.errors.directory_unavailable_exception.DirectoryUnavailableException.from_aws_json_1_1(
+            raise capo_workmail.errors.directory_unavailable_exception.DirectoryUnavailableException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_workmail.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_workmail.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_workmail.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NameAvailabilityException":
-            raise capo_workmail.errors.name_availability_exception.NameAvailabilityException.from_aws_json_1_1(
+            raise capo_workmail.errors.name_availability_exception.NameAvailabilityException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workmail.types.create_organization_response.CreateOrganizationResponse:
     out: capo_workmail.types.create_organization_response.CreateOrganizationResponse = (
-        capo_workmail.types.create_organization_response.deserialize_aws_json_1_1(
+        capo_workmail.types.create_organization_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workmail.types.create_organization_response.CreateOrganizationResponse:
     out: capo_workmail.types.create_organization_response.CreateOrganizationResponse = (
-        capo_workmail.types.create_organization_response.deserialize_aws_json_1_1(
+        capo_workmail.types.create_organization_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "WorkMailService.CreateOrganization"
     body: bytes | None = json.dumps(
-        capo_workmail.types.create_organization_request.serialize_aws_json_1_1(input_),
+        capo_workmail.types.create_organization_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

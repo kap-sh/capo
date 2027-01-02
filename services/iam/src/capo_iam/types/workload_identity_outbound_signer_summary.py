@@ -38,14 +38,14 @@ class WorkloadIdentityOutboundSignerSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerSummary:
+def _deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerSummary:
     out: WorkloadIdentityOutboundSignerSummary = {}  # type: ignore[typeddict-item]
     child_signer_type = el.find("SignerType")
     if child_signer_type is not None:
         import capo_iam.types.workload_identity_outbound_signer_type_type
 
         out["signer_type"] = (
-            capo_iam.types.workload_identity_outbound_signer_type_type.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signer_type_type._deserialize_query(
                 child_signer_type
             )
         )
@@ -61,7 +61,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerSummary:
         import capo_iam.types.workload_identity_outbound_signer_detail_configuration
 
         out["configuration"] = (
-            capo_iam.types.workload_identity_outbound_signer_detail_configuration.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signer_detail_configuration._deserialize_query(
                 child_configuration
             )
         )
@@ -70,7 +70,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerSummary:
         import capo_iam.types.workload_identity_outbound_signer_status_type
 
         out["status"] = (
-            capo_iam.types.workload_identity_outbound_signer_status_type.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signer_status_type._deserialize_query(
                 child_status
             )
         )
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerSummary:
     if child_start_signing_time is not None:
         import capo_iam.types.date_type
 
-        out["start_signing_time"] = capo_iam.types.date_type.deserialize_query(
+        out["start_signing_time"] = capo_iam.types.date_type._deserialize_query(
             child_start_signing_time
         )
     else:
@@ -94,14 +94,14 @@ def deserialize_query(el: Element) -> WorkloadIdentityOutboundSignerSummary:
     if child_end_signing_time is not None:
         import capo_iam.types.date_type
 
-        out["end_signing_time"] = capo_iam.types.date_type.deserialize_query(
+        out["end_signing_time"] = capo_iam.types.date_type._deserialize_query(
             child_end_signing_time
         )
     child_discovery_expiration_time = el.find("DiscoveryExpirationTime")
     if child_discovery_expiration_time is not None:
         import capo_iam.types.date_type
 
-        out["discovery_expiration_time"] = capo_iam.types.date_type.deserialize_query(
+        out["discovery_expiration_time"] = capo_iam.types.date_type._deserialize_query(
             child_discovery_expiration_time
         )
     return out

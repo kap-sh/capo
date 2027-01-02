@@ -18,14 +18,14 @@ class DescribeAnalysisSchemesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAnalysisSchemesResponse:
+def _deserialize_query(el: Element) -> DescribeAnalysisSchemesResponse:
     out: DescribeAnalysisSchemesResponse = {}  # type: ignore[typeddict-item]
     child_analysis_schemes = el.find("AnalysisSchemes")
     if child_analysis_schemes is not None:
         import capo_cloudsearch.types.analysis_scheme_status_list
 
         out["analysis_schemes"] = (
-            capo_cloudsearch.types.analysis_scheme_status_list.deserialize_query(
+            capo_cloudsearch.types.analysis_scheme_status_list._deserialize_query(
                 child_analysis_schemes
             )
         )

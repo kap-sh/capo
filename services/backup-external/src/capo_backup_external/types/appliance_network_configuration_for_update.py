@@ -20,26 +20,26 @@ class ApplianceNetworkConfigurationForUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplianceNetworkConfigurationForUpdate) -> dict:
+def _serialize_json(value: ApplianceNetworkConfigurationForUpdate) -> dict:
     out: dict = {}
     if "domain_name" in value:
         out["DomainName"] = value["domain_name"]
     if "search_domains" in value:
         import capo_backup_external.types.string_list
 
-        out["SearchDomains"] = capo_backup_external.types.string_list.serialize_json(
+        out["SearchDomains"] = capo_backup_external.types.string_list._serialize_json(
             value["search_domains"]
         )
     if "dns_servers" in value:
         import capo_backup_external.types.string_list
 
-        out["DnsServers"] = capo_backup_external.types.string_list.serialize_json(
+        out["DnsServers"] = capo_backup_external.types.string_list._serialize_json(
             value["dns_servers"]
         )
     if "ntp_servers" in value:
         import capo_backup_external.types.string_list
 
-        out["NtpServers"] = capo_backup_external.types.string_list.serialize_json(
+        out["NtpServers"] = capo_backup_external.types.string_list._serialize_json(
             value["ntp_servers"]
         )
     return out

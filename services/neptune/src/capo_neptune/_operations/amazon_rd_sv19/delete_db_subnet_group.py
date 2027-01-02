@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBSubnetGroupNotFoundFault":
-            raise capo_neptune.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault.from_query(
+            raise capo_neptune.errors.db_subnet_group_not_found_fault.DBSubnetGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSubnetGroupStateFault":
-            raise capo_neptune.errors.invalid_db_subnet_group_state_fault.InvalidDBSubnetGroupStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_subnet_group_state_fault.InvalidDBSubnetGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSubnetStateFault":
-            raise capo_neptune.errors.invalid_db_subnet_state_fault.InvalidDBSubnetStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_subnet_state_fault.InvalidDBSubnetStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -96,7 +96,9 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteDBSubnetGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.delete_db_subnet_group_message.serialize_query(input_, pairs, "")
+    capo_neptune.types.delete_db_subnet_group_message._serialize_query(
+        input_, pairs, ""
+    )
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

@@ -40,7 +40,7 @@ class CorrelatedFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CorrelatedFinding:
+def _deserialize_json(data: dict) -> CorrelatedFinding:
     out: CorrelatedFinding = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]
@@ -52,21 +52,21 @@ def deserialize_json(data: dict) -> CorrelatedFinding:
         import capo_guardduty.types.correlation_reasons
 
         out["correlation_reasons"] = (
-            capo_guardduty.types.correlation_reasons.deserialize_json(
+            capo_guardduty.types.correlation_reasons._deserialize_json(
                 data["correlationReasons"]
             )
         )
     if data.get("findingIds") is not None:
         import capo_guardduty.types.related_finding_ids
 
-        out["finding_ids"] = capo_guardduty.types.related_finding_ids.deserialize_json(
+        out["finding_ids"] = capo_guardduty.types.related_finding_ids._deserialize_json(
             data["findingIds"]
         )
     if data.get("sharedResources") is not None:
         import capo_guardduty.types.shared_resources
 
         out["shared_resources"] = (
-            capo_guardduty.types.shared_resources.deserialize_json(
+            capo_guardduty.types.shared_resources._deserialize_json(
                 data["sharedResources"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CorrelatedFinding:
         import capo_guardduty.types.shared_behaviors
 
         out["shared_behaviors"] = (
-            capo_guardduty.types.shared_behaviors.deserialize_json(
+            capo_guardduty.types.shared_behaviors._deserialize_json(
                 data["sharedBehaviors"]
             )
         )

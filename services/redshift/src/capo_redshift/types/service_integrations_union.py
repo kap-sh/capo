@@ -37,7 +37,7 @@ ServiceIntegrationsUnion: TypeAlias = (
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ServiceIntegrationsUnion, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if "$unknown" in value:
@@ -47,32 +47,32 @@ def serialize_query(
     elif "LakeFormation" in value:
         import capo_redshift.types.lake_formation_service_integrations
 
-        capo_redshift.types.lake_formation_service_integrations.serialize_query(
+        capo_redshift.types.lake_formation_service_integrations._serialize_query(
             value["LakeFormation"], pairs, f"{prefix}.LakeFormation"
         )
     elif "S3AccessGrants" in value:
         import capo_redshift.types.s3_access_grants_service_integrations
 
-        capo_redshift.types.s3_access_grants_service_integrations.serialize_query(
+        capo_redshift.types.s3_access_grants_service_integrations._serialize_query(
             value["S3AccessGrants"], pairs, f"{prefix}.S3AccessGrants"
         )
     elif "Redshift" in value:
         import capo_redshift.types.redshift_service_integrations
 
-        capo_redshift.types.redshift_service_integrations.serialize_query(
+        capo_redshift.types.redshift_service_integrations._serialize_query(
             value["Redshift"], pairs, f"{prefix}.Redshift"
         )
     else:
         raise SerializationError("ServiceIntegrationsUnion: no variant present")
 
 
-def deserialize_query(el: Element) -> ServiceIntegrationsUnion:
+def _deserialize_query(el: Element) -> ServiceIntegrationsUnion:
     for child in el:
         if child.tag == "LakeFormation":
             import capo_redshift.types.lake_formation_service_integrations
 
             return {
-                "LakeFormation": capo_redshift.types.lake_formation_service_integrations.deserialize_query(
+                "LakeFormation": capo_redshift.types.lake_formation_service_integrations._deserialize_query(
                     child
                 )
             }
@@ -80,7 +80,7 @@ def deserialize_query(el: Element) -> ServiceIntegrationsUnion:
             import capo_redshift.types.s3_access_grants_service_integrations
 
             return {
-                "S3AccessGrants": capo_redshift.types.s3_access_grants_service_integrations.deserialize_query(
+                "S3AccessGrants": capo_redshift.types.s3_access_grants_service_integrations._deserialize_query(
                     child
                 )
             }
@@ -88,7 +88,7 @@ def deserialize_query(el: Element) -> ServiceIntegrationsUnion:
             import capo_redshift.types.redshift_service_integrations
 
             return {
-                "Redshift": capo_redshift.types.redshift_service_integrations.deserialize_query(
+                "Redshift": capo_redshift.types.redshift_service_integrations._deserialize_query(
                     child
                 )
             }

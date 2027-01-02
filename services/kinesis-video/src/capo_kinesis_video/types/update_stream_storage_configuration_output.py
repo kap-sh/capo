@@ -8,6 +8,6 @@ class UpdateStreamStorageConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateStreamStorageConfigurationOutput:
+def _deserialize_json(data: dict) -> UpdateStreamStorageConfigurationOutput:
     out: UpdateStreamStorageConfigurationOutput = {}  # type: ignore[typeddict-item]
     return out

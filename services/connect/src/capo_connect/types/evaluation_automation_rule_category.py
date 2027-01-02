@@ -22,7 +22,7 @@ class EvaluationAutomationRuleCategory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationAutomationRuleCategory:
+def _deserialize_json(data: dict) -> EvaluationAutomationRuleCategory:
     out: EvaluationAutomationRuleCategory = {}  # type: ignore[typeddict-item]
     if data.get("Category") is not None:
         out["category"] = data["Category"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> EvaluationAutomationRuleCategory:
         import capo_connect.types.question_rule_category_automation_condition
 
         out["condition"] = (
-            capo_connect.types.question_rule_category_automation_condition.deserialize_json(
+            capo_connect.types.question_rule_category_automation_condition._deserialize_json(
                 data["Condition"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> EvaluationAutomationRuleCategory:
         import capo_connect.types.evaluation_transcript_points_of_interest
 
         out["points_of_interest"] = (
-            capo_connect.types.evaluation_transcript_points_of_interest.deserialize_json(
+            capo_connect.types.evaluation_transcript_points_of_interest._deserialize_json(
                 data["PointsOfInterest"]
             )
         )

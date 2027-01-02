@@ -19,7 +19,7 @@ class OrganizationFeatureStatisticsAdditionalConfiguration(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> OrganizationFeatureStatisticsAdditionalConfiguration:
     out: OrganizationFeatureStatisticsAdditionalConfiguration = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_json(
         import capo_guardduty.types.org_feature_additional_configuration
 
         out["name"] = (
-            capo_guardduty.types.org_feature_additional_configuration.deserialize_json(
+            capo_guardduty.types.org_feature_additional_configuration._deserialize_json(
                 data["name"]
             )
         )

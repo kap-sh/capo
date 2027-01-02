@@ -14,7 +14,7 @@ class UpdateKeyspaceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateKeyspaceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateKeyspaceResponse:
     out: UpdateKeyspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateKeyspaceResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateKeyspaceResponse:
+def _deserialize_cbor(data: dict) -> UpdateKeyspaceResponse:
     out: UpdateKeyspaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]

@@ -11,7 +11,7 @@ ProvidersListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ProvidersListType:
+def _deserialize_aws_json_1_1(data: list) -> ProvidersListType:
     import capo_cognito_identity_provider.types.provider_description
 
     out: ProvidersListType = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ProvidersListType:
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.provider_description.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.provider_description._deserialize_aws_json_1_1(
                 item
             )
         )

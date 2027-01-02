@@ -29,13 +29,13 @@ class CoverageResourceDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoverageResourceDetails:
+def _deserialize_json(data: dict) -> CoverageResourceDetails:
     out: CoverageResourceDetails = {}  # type: ignore[typeddict-item]
     if data.get("eksClusterDetails") is not None:
         import capo_guardduty.types.coverage_eks_cluster_details
 
         out["eks_cluster_details"] = (
-            capo_guardduty.types.coverage_eks_cluster_details.deserialize_json(
+            capo_guardduty.types.coverage_eks_cluster_details._deserialize_json(
                 data["eksClusterDetails"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CoverageResourceDetails:
         import capo_guardduty.types.coverage_ecs_cluster_details
 
         out["ecs_cluster_details"] = (
-            capo_guardduty.types.coverage_ecs_cluster_details.deserialize_json(
+            capo_guardduty.types.coverage_ecs_cluster_details._deserialize_json(
                 data["ecsClusterDetails"]
             )
         )
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> CoverageResourceDetails:
         import capo_guardduty.types.coverage_ec2_instance_details
 
         out["ec2_instance_details"] = (
-            capo_guardduty.types.coverage_ec2_instance_details.deserialize_json(
+            capo_guardduty.types.coverage_ec2_instance_details._deserialize_json(
                 data["ec2InstanceDetails"]
             )
         )
     if data.get("resourceType") is not None:
         import capo_guardduty.types.resource_type
 
-        out["resource_type"] = capo_guardduty.types.resource_type.deserialize_json(
+        out["resource_type"] = capo_guardduty.types.resource_type._deserialize_json(
             data["resourceType"]
         )
     return out

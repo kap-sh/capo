@@ -17,7 +17,7 @@ class GetUsersCountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUsersCountResponse:
+def _deserialize_json(data: dict) -> GetUsersCountResponse:
     out: GetUsersCountResponse = {}  # type: ignore[typeddict-item]
     if data.get("pending") is not None:
         out["pending"] = data["pending"]

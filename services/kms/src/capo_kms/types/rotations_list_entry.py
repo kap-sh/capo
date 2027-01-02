@@ -43,7 +43,7 @@ class RotationsListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RotationsListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> RotationsListEntry:
     out: RotationsListEntry = {}  # type: ignore[typeddict-item]
     if data.get("KeyId") is not None:
         out["key_id"] = data["KeyId"]
@@ -54,14 +54,14 @@ def deserialize_aws_json_1_1(data: dict) -> RotationsListEntry:
     if data.get("ImportState") is not None:
         import capo_kms.types.import_state
 
-        out["import_state"] = capo_kms.types.import_state.deserialize_aws_json_1_1(
+        out["import_state"] = capo_kms.types.import_state._deserialize_aws_json_1_1(
             data["ImportState"]
         )
     if data.get("KeyMaterialState") is not None:
         import capo_kms.types.key_material_state
 
         out["key_material_state"] = (
-            capo_kms.types.key_material_state.deserialize_aws_json_1_1(
+            capo_kms.types.key_material_state._deserialize_aws_json_1_1(
                 data["KeyMaterialState"]
             )
         )
@@ -69,26 +69,26 @@ def deserialize_aws_json_1_1(data: dict) -> RotationsListEntry:
         import capo_kms.types.expiration_model_type
 
         out["expiration_model"] = (
-            capo_kms.types.expiration_model_type.deserialize_aws_json_1_1(
+            capo_kms.types.expiration_model_type._deserialize_aws_json_1_1(
                 data["ExpirationModel"]
             )
         )
     if data.get("ValidTo") is not None:
         import capo_kms.types.date_type
 
-        out["valid_to"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["valid_to"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["ValidTo"]
         )
     if data.get("RotationDate") is not None:
         import capo_kms.types.date_type
 
-        out["rotation_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["rotation_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["RotationDate"]
         )
     if data.get("RotationType") is not None:
         import capo_kms.types.rotation_type
 
-        out["rotation_type"] = capo_kms.types.rotation_type.deserialize_aws_json_1_1(
+        out["rotation_type"] = capo_kms.types.rotation_type._deserialize_aws_json_1_1(
             data["RotationType"]
         )
     return out

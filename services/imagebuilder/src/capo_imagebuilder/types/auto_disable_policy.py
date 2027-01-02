@@ -16,13 +16,13 @@ class AutoDisablePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoDisablePolicy) -> dict:
+def _serialize_json(value: AutoDisablePolicy) -> dict:
     out: dict = {}
     out["failureCount"] = value["failure_count"]
     return out
 
 
-def deserialize_json(data: dict) -> AutoDisablePolicy:
+def _deserialize_json(data: dict) -> AutoDisablePolicy:
     out: AutoDisablePolicy = {}  # type: ignore[typeddict-item]
     if data.get("failureCount") is not None:
         out["failure_count"] = data["failureCount"]

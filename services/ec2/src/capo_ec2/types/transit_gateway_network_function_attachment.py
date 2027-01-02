@@ -47,7 +47,7 @@ class TransitGatewayNetworkFunctionAttachment(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayNetworkFunctionAttachment:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayNetworkFunctionAttachment:
     out: TransitGatewayNetworkFunctionAttachment = {}  # type: ignore[typeddict-item]
     child_transit_gateway_attachment_id = el.find("transitGatewayAttachmentId")
     if child_transit_gateway_attachment_id is not None:
@@ -71,7 +71,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayNetworkFunctionAttachmen
         import capo_ec2.types.value_string_list
 
         out["availability_zones"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_availability_zones
             )
         )
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayNetworkFunctionAttachmen
         import capo_ec2.types.value_string_list
 
         out["availability_zone_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_availability_zone_ids
             )
         )
@@ -89,7 +89,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayNetworkFunctionAttachmen
         import capo_ec2.types.transit_gateway_attachment_state
 
         out["state"] = (
-            capo_ec2.types.transit_gateway_attachment_state.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -98,7 +98,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayNetworkFunctionAttachmen
         import capo_ec2.types.millisecond_date_time
 
         out["creation_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_creation_time
             )
         )
@@ -106,5 +106,5 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayNetworkFunctionAttachmen
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

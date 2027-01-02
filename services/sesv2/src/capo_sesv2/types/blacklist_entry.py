@@ -22,14 +22,14 @@ class BlacklistEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BlacklistEntry:
+def _deserialize_json(data: dict) -> BlacklistEntry:
     out: BlacklistEntry = {}  # type: ignore[typeddict-item]
     if data.get("RblName") is not None:
         out["rbl_name"] = data["RblName"]
     if data.get("ListingTime") is not None:
         import capo_sesv2.types.timestamp
 
-        out["listing_time"] = capo_sesv2.types.timestamp.deserialize_json(
+        out["listing_time"] = capo_sesv2.types.timestamp._deserialize_json(
             data["ListingTime"]
         )
     if data.get("Description") is not None:

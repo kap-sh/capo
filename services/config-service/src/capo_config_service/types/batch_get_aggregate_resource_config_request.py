@@ -19,13 +19,13 @@ class BatchGetAggregateResourceConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetAggregateResourceConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetAggregateResourceConfigRequest) -> dict:
     out: dict = {}
     out["ConfigurationAggregatorName"] = value["configuration_aggregator_name"]
     import capo_config_service.types.resource_identifiers_list
 
     out["ResourceIdentifiers"] = (
-        capo_config_service.types.resource_identifiers_list.serialize_aws_json_1_1(
+        capo_config_service.types.resource_identifiers_list._serialize_aws_json_1_1(
             value["resource_identifiers"]
         )
     )

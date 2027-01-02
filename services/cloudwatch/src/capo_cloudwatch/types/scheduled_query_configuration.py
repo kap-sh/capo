@@ -43,7 +43,7 @@ class ScheduledQueryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScheduledQueryConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ScheduledQueryConfiguration) -> dict:
     out: dict = {}
     if "query_string" in value:
         out["QueryString"] = value["query_string"]
@@ -51,7 +51,7 @@ def serialize_aws_json_1_0(value: ScheduledQueryConfiguration) -> dict:
         import capo_cloudwatch.types.log_group_identifiers
 
         out["LogGroupIdentifiers"] = (
-            capo_cloudwatch.types.log_group_identifiers.serialize_aws_json_1_0(
+            capo_cloudwatch.types.log_group_identifiers._serialize_aws_json_1_0(
                 value["log_group_identifiers"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: ScheduledQueryConfiguration) -> dict:
         import capo_cloudwatch.types.schedule_configuration
 
         out["ScheduleConfiguration"] = (
-            capo_cloudwatch.types.schedule_configuration.serialize_aws_json_1_0(
+            capo_cloudwatch.types.schedule_configuration._serialize_aws_json_1_0(
                 value["schedule_configuration"]
             )
         )
@@ -72,13 +72,13 @@ def serialize_aws_json_1_0(value: ScheduledQueryConfiguration) -> dict:
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduledQueryConfiguration:
     out: ScheduledQueryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("QueryString") is not None:
         out["query_string"] = data["QueryString"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryConfiguration:
         import capo_cloudwatch.types.log_group_identifiers
 
         out["log_group_identifiers"] = (
-            capo_cloudwatch.types.log_group_identifiers.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.log_group_identifiers._deserialize_aws_json_1_0(
                 data["LogGroupIdentifiers"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryConfiguration:
         import capo_cloudwatch.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_cloudwatch.types.schedule_configuration.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.schedule_configuration._deserialize_aws_json_1_0(
                 data["ScheduleConfiguration"]
             )
         )
@@ -107,14 +107,14 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryConfiguration:
     if data.get("Tags") is not None:
         import capo_cloudwatch.types.tag_list
 
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_cloudwatch.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ScheduledQueryConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -123,7 +123,7 @@ def serialize_query(
     if "log_group_identifiers" in value:
         import capo_cloudwatch.types.log_group_identifiers
 
-        capo_cloudwatch.types.log_group_identifiers.serialize_query(
+        capo_cloudwatch.types.log_group_identifiers._serialize_query(
             value["log_group_identifiers"], pairs, f"{key_prefix}LogGroupIdentifiers"
         )
     if "query_arn" in value:
@@ -138,7 +138,7 @@ def serialize_query(
     if "schedule_configuration" in value:
         import capo_cloudwatch.types.schedule_configuration
 
-        capo_cloudwatch.types.schedule_configuration.serialize_query(
+        capo_cloudwatch.types.schedule_configuration._serialize_query(
             value["schedule_configuration"], pairs, f"{key_prefix}ScheduleConfiguration"
         )
     if "aggregation_expression" in value:
@@ -148,12 +148,12 @@ def serialize_query(
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        capo_cloudwatch.types.tag_list.serialize_query(
+        capo_cloudwatch.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
 
 
-def deserialize_query(el: Element) -> ScheduledQueryConfiguration:
+def _deserialize_query(el: Element) -> ScheduledQueryConfiguration:
     out: ScheduledQueryConfiguration = {}  # type: ignore[typeddict-item]
     child_query_string = el.find("QueryString")
     if child_query_string is not None:
@@ -163,7 +163,7 @@ def deserialize_query(el: Element) -> ScheduledQueryConfiguration:
         import capo_cloudwatch.types.log_group_identifiers
 
         out["log_group_identifiers"] = (
-            capo_cloudwatch.types.log_group_identifiers.deserialize_query(
+            capo_cloudwatch.types.log_group_identifiers._deserialize_query(
                 child_log_group_identifiers
             )
         )
@@ -178,7 +178,7 @@ def deserialize_query(el: Element) -> ScheduledQueryConfiguration:
         import capo_cloudwatch.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_cloudwatch.types.schedule_configuration.deserialize_query(
+            capo_cloudwatch.types.schedule_configuration._deserialize_query(
                 child_schedule_configuration
             )
         )
@@ -189,12 +189,12 @@ def deserialize_query(el: Element) -> ScheduledQueryConfiguration:
     if child_tags is not None:
         import capo_cloudwatch.types.tag_list
 
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_cloudwatch.types.tag_list._deserialize_query(child_tags)
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ScheduledQueryConfiguration) -> dict:
+def _serialize_cbor(value: ScheduledQueryConfiguration) -> dict:
     out: dict = {}
     if "query_string" in value:
         out["QueryString"] = value["query_string"]
@@ -202,7 +202,7 @@ def serialize_cbor(value: ScheduledQueryConfiguration) -> dict:
         import capo_cloudwatch.types.log_group_identifiers
 
         out["LogGroupIdentifiers"] = (
-            capo_cloudwatch.types.log_group_identifiers.serialize_cbor(
+            capo_cloudwatch.types.log_group_identifiers._serialize_cbor(
                 value["log_group_identifiers"]
             )
         )
@@ -214,7 +214,7 @@ def serialize_cbor(value: ScheduledQueryConfiguration) -> dict:
         import capo_cloudwatch.types.schedule_configuration
 
         out["ScheduleConfiguration"] = (
-            capo_cloudwatch.types.schedule_configuration.serialize_cbor(
+            capo_cloudwatch.types.schedule_configuration._serialize_cbor(
                 value["schedule_configuration"]
             )
         )
@@ -223,11 +223,11 @@ def serialize_cbor(value: ScheduledQueryConfiguration) -> dict:
     if "tags" in value:
         import capo_cloudwatch.types.tag_list
 
-        out["Tags"] = capo_cloudwatch.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_cloudwatch.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def deserialize_cbor(data: dict) -> ScheduledQueryConfiguration:
+def _deserialize_cbor(data: dict) -> ScheduledQueryConfiguration:
     out: ScheduledQueryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("QueryString") is not None:
         out["query_string"] = data["QueryString"]
@@ -235,7 +235,7 @@ def deserialize_cbor(data: dict) -> ScheduledQueryConfiguration:
         import capo_cloudwatch.types.log_group_identifiers
 
         out["log_group_identifiers"] = (
-            capo_cloudwatch.types.log_group_identifiers.deserialize_cbor(
+            capo_cloudwatch.types.log_group_identifiers._deserialize_cbor(
                 data["LogGroupIdentifiers"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_cbor(data: dict) -> ScheduledQueryConfiguration:
         import capo_cloudwatch.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_cloudwatch.types.schedule_configuration.deserialize_cbor(
+            capo_cloudwatch.types.schedule_configuration._deserialize_cbor(
                 data["ScheduleConfiguration"]
             )
         )
@@ -256,5 +256,5 @@ def deserialize_cbor(data: dict) -> ScheduledQueryConfiguration:
     if data.get("Tags") is not None:
         import capo_cloudwatch.types.tag_list
 
-        out["tags"] = capo_cloudwatch.types.tag_list.deserialize_cbor(data["Tags"])
+        out["tags"] = capo_cloudwatch.types.tag_list._deserialize_cbor(data["Tags"])
     return out

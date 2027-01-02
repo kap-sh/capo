@@ -11,7 +11,7 @@ AuthenticationMethods: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AuthenticationMethods:
+def _deserialize_aws_json_1_1(data: list) -> AuthenticationMethods:
     import capo_sso_admin.types.authentication_method_item
 
     out: AuthenticationMethods = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AuthenticationMethods:
         if item is None:
             continue
         out.append(
-            capo_sso_admin.types.authentication_method_item.deserialize_aws_json_1_1(
+            capo_sso_admin.types.authentication_method_item._deserialize_aws_json_1_1(
                 item
             )
         )

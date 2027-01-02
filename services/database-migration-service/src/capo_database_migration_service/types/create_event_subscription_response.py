@@ -16,13 +16,13 @@ class CreateEventSubscriptionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateEventSubscriptionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateEventSubscriptionResponse:
     out: CreateEventSubscriptionResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventSubscription") is not None:
         import capo_database_migration_service.types.event_subscription
 
         out["event_subscription"] = (
-            capo_database_migration_service.types.event_subscription.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.event_subscription._deserialize_aws_json_1_1(
                 data["EventSubscription"]
             )
         )

@@ -10,9 +10,9 @@ ReplacePermissionAssociationsWorkStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplacePermissionAssociationsWorkStatus) -> str:
+def _serialize_json(value: ReplacePermissionAssociationsWorkStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReplacePermissionAssociationsWorkStatus:
+def _deserialize_json(data: str) -> ReplacePermissionAssociationsWorkStatus:
     return cast(ReplacePermissionAssociationsWorkStatus, data)

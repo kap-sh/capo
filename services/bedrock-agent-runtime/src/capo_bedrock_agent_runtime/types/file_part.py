@@ -17,32 +17,32 @@ class FilePart(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FilePart:
+def _deserialize_json(data: dict) -> FilePart:
     out: FilePart = {}  # type: ignore[typeddict-item]
     if data.get("files") is not None:
         import capo_bedrock_agent_runtime.types.output_files
 
-        out["files"] = capo_bedrock_agent_runtime.types.output_files.deserialize_json(
+        out["files"] = capo_bedrock_agent_runtime.types.output_files._deserialize_json(
             data["files"]
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> FilePart:
+def _deserialize_event_json(message: Message) -> FilePart:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: FilePart = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out
 
 
-def redact_sensitive(value: FilePart) -> dict[str, Any]:
+def _redact_sensitive(value: FilePart) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "files" in value:
         import capo_bedrock_agent_runtime.types.output_files
 
-        out["files"] = capo_bedrock_agent_runtime.types.output_files.redact_sensitive(
+        out["files"] = capo_bedrock_agent_runtime.types.output_files._redact_sensitive(
             value["files"]
         )
     return out

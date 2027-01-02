@@ -21,7 +21,7 @@ class DeleteRelationalDatabaseRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRelationalDatabaseRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRelationalDatabaseRequest) -> dict:
     out: dict = {}
     out["relationalDatabaseName"] = value["relational_database_name"]
     if "skip_final_snapshot" in value:

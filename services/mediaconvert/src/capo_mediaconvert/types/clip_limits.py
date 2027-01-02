@@ -31,7 +31,7 @@ class ClipLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClipLimits) -> dict:
+def _serialize_json(value: ClipLimits) -> dict:
     out: dict = {}
     if "maximum_rgb_tolerance" in value:
         out["maximumRGBTolerance"] = value["maximum_rgb_tolerance"]
@@ -44,7 +44,7 @@ def serialize_json(value: ClipLimits) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ClipLimits:
+def _deserialize_json(data: dict) -> ClipLimits:
     out: ClipLimits = {}  # type: ignore[typeddict-item]
     if data.get("maximumRGBTolerance") is not None:
         out["maximum_rgb_tolerance"] = data["maximumRGBTolerance"]

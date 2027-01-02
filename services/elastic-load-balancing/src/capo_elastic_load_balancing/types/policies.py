@@ -28,14 +28,14 @@ class Policies(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Policies:
+def _deserialize_query(el: Element) -> Policies:
     out: Policies = {}  # type: ignore[typeddict-item]
     child_app_cookie_stickiness_policies = el.find("AppCookieStickinessPolicies")
     if child_app_cookie_stickiness_policies is not None:
         import capo_elastic_load_balancing.types.app_cookie_stickiness_policies
 
         out["app_cookie_stickiness_policies"] = (
-            capo_elastic_load_balancing.types.app_cookie_stickiness_policies.deserialize_query(
+            capo_elastic_load_balancing.types.app_cookie_stickiness_policies._deserialize_query(
                 child_app_cookie_stickiness_policies
             )
         )
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> Policies:
         import capo_elastic_load_balancing.types.lb_cookie_stickiness_policies
 
         out["lb_cookie_stickiness_policies"] = (
-            capo_elastic_load_balancing.types.lb_cookie_stickiness_policies.deserialize_query(
+            capo_elastic_load_balancing.types.lb_cookie_stickiness_policies._deserialize_query(
                 child_lb_cookie_stickiness_policies
             )
         )
@@ -53,7 +53,7 @@ def deserialize_query(el: Element) -> Policies:
         import capo_elastic_load_balancing.types.policy_names
 
         out["other_policies"] = (
-            capo_elastic_load_balancing.types.policy_names.deserialize_query(
+            capo_elastic_load_balancing.types.policy_names._deserialize_query(
                 child_other_policies
             )
         )

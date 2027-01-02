@@ -20,12 +20,12 @@ class AgentStatusReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentStatusReference:
+def _deserialize_json(data: dict) -> AgentStatusReference:
     out: AgentStatusReference = {}  # type: ignore[typeddict-item]
     if data.get("StatusStartTimestamp") is not None:
         import capo_connect.types.timestamp
 
-        out["status_start_timestamp"] = capo_connect.types.timestamp.deserialize_json(
+        out["status_start_timestamp"] = capo_connect.types.timestamp._deserialize_json(
             data["StatusStartTimestamp"]
         )
     if data.get("StatusArn") is not None:

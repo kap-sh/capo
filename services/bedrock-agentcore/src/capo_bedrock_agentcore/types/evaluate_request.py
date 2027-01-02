@@ -27,12 +27,12 @@ class EvaluateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateRequest) -> dict:
+def _serialize_json(value: EvaluateRequest) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.evaluation_input
 
     out["evaluationInput"] = (
-        capo_bedrock_agentcore.types.evaluation_input.serialize_json(
+        capo_bedrock_agentcore.types.evaluation_input._serialize_json(
             value["evaluation_input"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_json(value: EvaluateRequest) -> dict:
         import capo_bedrock_agentcore.types.evaluation_target
 
         out["evaluationTarget"] = (
-            capo_bedrock_agentcore.types.evaluation_target.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_target._serialize_json(
                 value["evaluation_target"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_json(value: EvaluateRequest) -> dict:
         import capo_bedrock_agentcore.types.evaluation_reference_inputs
 
         out["evaluationReferenceInputs"] = (
-            capo_bedrock_agentcore.types.evaluation_reference_inputs.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_reference_inputs._serialize_json(
                 value["evaluation_reference_inputs"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EvaluateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: EvaluateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "evaluation_input" in value:
         import capo_bedrock_agentcore.types.evaluation_input
 
         out["evaluation_input"] = (
-            capo_bedrock_agentcore.types.evaluation_input.redact_sensitive(
+            capo_bedrock_agentcore.types.evaluation_input._redact_sensitive(
                 value["evaluation_input"]
             )
         )

@@ -16,7 +16,7 @@ class ExportSourceNetworkCfnTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportSourceNetworkCfnTemplateResponse:
+def _deserialize_json(data: dict) -> ExportSourceNetworkCfnTemplateResponse:
     out: ExportSourceNetworkCfnTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("s3DestinationUrl") is not None:
         out["s3_destination_url"] = data["s3DestinationUrl"]

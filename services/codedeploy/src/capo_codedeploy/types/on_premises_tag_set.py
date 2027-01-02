@@ -16,26 +16,26 @@ class OnPremisesTagSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OnPremisesTagSet) -> dict:
+def _serialize_aws_json_1_1(value: OnPremisesTagSet) -> dict:
     out: dict = {}
     if "on_premises_tag_set_list" in value:
         import capo_codedeploy.types.on_premises_tag_set_list
 
         out["onPremisesTagSetList"] = (
-            capo_codedeploy.types.on_premises_tag_set_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.on_premises_tag_set_list._serialize_aws_json_1_1(
                 value["on_premises_tag_set_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OnPremisesTagSet:
+def _deserialize_aws_json_1_1(data: dict) -> OnPremisesTagSet:
     out: OnPremisesTagSet = {}  # type: ignore[typeddict-item]
     if data.get("onPremisesTagSetList") is not None:
         import capo_codedeploy.types.on_premises_tag_set_list
 
         out["on_premises_tag_set_list"] = (
-            capo_codedeploy.types.on_premises_tag_set_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.on_premises_tag_set_list._deserialize_aws_json_1_1(
                 data["onPremisesTagSetList"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> OnPremisesTagSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OnPremisesTagSet) -> dict:
+def _serialize_cbor(value: OnPremisesTagSet) -> dict:
     out: dict = {}
     if "on_premises_tag_set_list" in value:
         import capo_codedeploy.types.on_premises_tag_set_list
 
         out["onPremisesTagSetList"] = (
-            capo_codedeploy.types.on_premises_tag_set_list.serialize_cbor(
+            capo_codedeploy.types.on_premises_tag_set_list._serialize_cbor(
                 value["on_premises_tag_set_list"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OnPremisesTagSet:
+def _deserialize_cbor(data: dict) -> OnPremisesTagSet:
     out: OnPremisesTagSet = {}  # type: ignore[typeddict-item]
     if data.get("onPremisesTagSetList") is not None:
         import capo_codedeploy.types.on_premises_tag_set_list
 
         out["on_premises_tag_set_list"] = (
-            capo_codedeploy.types.on_premises_tag_set_list.deserialize_cbor(
+            capo_codedeploy.types.on_premises_tag_set_list._deserialize_cbor(
                 data["onPremisesTagSetList"]
             )
         )

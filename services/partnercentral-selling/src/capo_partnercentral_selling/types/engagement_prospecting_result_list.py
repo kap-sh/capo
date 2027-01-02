@@ -11,7 +11,7 @@ EngagementProspectingResultList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EngagementProspectingResultList:
+def _deserialize_aws_json_1_0(data: list) -> EngagementProspectingResultList:
     import capo_partnercentral_selling.types.engagement_prospecting_result
 
     out: EngagementProspectingResultList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> EngagementProspectingResultList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.engagement_prospecting_result.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_prospecting_result._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -17,13 +17,13 @@ class ListLensesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLensesOutput:
+def _deserialize_json(data: dict) -> ListLensesOutput:
     out: ListLensesOutput = {}  # type: ignore[typeddict-item]
     if data.get("LensSummaries") is not None:
         import capo_wellarchitected.types.lens_summaries
 
         out["lens_summaries"] = (
-            capo_wellarchitected.types.lens_summaries.deserialize_json(
+            capo_wellarchitected.types.lens_summaries._deserialize_json(
                 data["LensSummaries"]
             )
         )

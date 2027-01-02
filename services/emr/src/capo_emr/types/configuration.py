@@ -20,7 +20,7 @@ class Configuration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Configuration) -> dict:
+def _serialize_aws_json_1_1(value: Configuration) -> dict:
     out: dict = {}
     if "classification" in value:
         out["Classification"] = value["classification"]
@@ -28,20 +28,20 @@ def serialize_aws_json_1_1(value: Configuration) -> dict:
         import capo_emr.types.configuration_list
 
         out["Configurations"] = (
-            capo_emr.types.configuration_list.serialize_aws_json_1_1(
+            capo_emr.types.configuration_list._serialize_aws_json_1_1(
                 value["configurations"]
             )
         )
     if "properties" in value:
         import capo_emr.types.string_map
 
-        out["Properties"] = capo_emr.types.string_map.serialize_aws_json_1_1(
+        out["Properties"] = capo_emr.types.string_map._serialize_aws_json_1_1(
             value["properties"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Configuration:
+def _deserialize_aws_json_1_1(data: dict) -> Configuration:
     out: Configuration = {}  # type: ignore[typeddict-item]
     if data.get("Classification") is not None:
         out["classification"] = data["Classification"]
@@ -49,14 +49,14 @@ def deserialize_aws_json_1_1(data: dict) -> Configuration:
         import capo_emr.types.configuration_list
 
         out["configurations"] = (
-            capo_emr.types.configuration_list.deserialize_aws_json_1_1(
+            capo_emr.types.configuration_list._deserialize_aws_json_1_1(
                 data["Configurations"]
             )
         )
     if data.get("Properties") is not None:
         import capo_emr.types.string_map
 
-        out["properties"] = capo_emr.types.string_map.deserialize_aws_json_1_1(
+        out["properties"] = capo_emr.types.string_map._deserialize_aws_json_1_1(
             data["Properties"]
         )
     return out

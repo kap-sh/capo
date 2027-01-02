@@ -16,6 +16,6 @@ class GetEntitlementRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEntitlementRequest) -> dict:
+def _serialize_json(value: GetEntitlementRequest) -> dict:
     out: dict = {}
     return out

@@ -25,7 +25,7 @@ class DynamicScalingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DynamicScalingConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DynamicScalingConfiguration:
     out: DynamicScalingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MinCapacity") is not None:
         out["min_capacity"] = data["MinCapacity"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> DynamicScalingConfiguration:
         import capo_sagemaker.types.scaling_policies
 
         out["scaling_policies"] = (
-            capo_sagemaker.types.scaling_policies.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scaling_policies._deserialize_aws_json_1_1(
                 data["ScalingPolicies"]
             )
         )

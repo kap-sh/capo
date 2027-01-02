@@ -8,6 +8,6 @@ class StopContactRecordingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopContactRecordingResponse:
+def _deserialize_json(data: dict) -> StopContactRecordingResponse:
     out: StopContactRecordingResponse = {}  # type: ignore[typeddict-item]
     return out

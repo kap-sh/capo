@@ -19,7 +19,7 @@ class S3LogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3LogDelivery) -> dict:
+def _serialize_json(value: S3LogDelivery) -> dict:
     out: dict = {}
     if "bucket" in value:
         out["bucket"] = value["bucket"]

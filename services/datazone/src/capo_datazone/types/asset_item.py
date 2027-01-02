@@ -60,7 +60,7 @@ class AssetItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssetItem:
+def _deserialize_json(data: dict) -> AssetItem:
     out: AssetItem = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> AssetItem:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AssetItem:
         import capo_datazone.types.created_at
 
         out["first_revision_created_at"] = (
-            capo_datazone.types.created_at.deserialize_json(
+            capo_datazone.types.created_at._deserialize_json(
                 data["firstRevisionCreatedAt"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> AssetItem:
     if data.get("glossaryTerms") is not None:
         import capo_datazone.types.glossary_terms
 
-        out["glossary_terms"] = capo_datazone.types.glossary_terms.deserialize_json(
+        out["glossary_terms"] = capo_datazone.types.glossary_terms._deserialize_json(
             data["glossaryTerms"]
         )
     if data.get("owningProjectId") is not None:
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> AssetItem:
         import capo_datazone.types.asset_item_additional_attributes
 
         out["additional_attributes"] = (
-            capo_datazone.types.asset_item_additional_attributes.deserialize_json(
+            capo_datazone.types.asset_item_additional_attributes._deserialize_json(
                 data["additionalAttributes"]
             )
         )
@@ -126,14 +126,14 @@ def deserialize_json(data: dict) -> AssetItem:
         import capo_datazone.types.governed_glossary_terms
 
         out["governed_glossary_terms"] = (
-            capo_datazone.types.governed_glossary_terms.deserialize_json(
+            capo_datazone.types.governed_glossary_terms._deserialize_json(
                 data["governedGlossaryTerms"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AssetItem) -> dict[str, Any]:
+def _redact_sensitive(value: AssetItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -143,7 +143,7 @@ def redact_sensitive(value: AssetItem) -> dict[str, Any]:
         import capo_datazone.types.asset_item_additional_attributes
 
         out["additional_attributes"] = (
-            capo_datazone.types.asset_item_additional_attributes.redact_sensitive(
+            capo_datazone.types.asset_item_additional_attributes._redact_sensitive(
                 value["additional_attributes"]
             )
         )

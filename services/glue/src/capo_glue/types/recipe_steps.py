@@ -9,21 +9,21 @@ RecipeSteps: TypeAlias = list["capo_glue.types.recipe_step.RecipeStep"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecipeSteps) -> list:
+def _serialize_aws_json_1_1(value: RecipeSteps) -> list:
     import capo_glue.types.recipe_step
 
     out: list = []
     for item in value:
-        out.append(capo_glue.types.recipe_step.serialize_aws_json_1_1(item))
+        out.append(capo_glue.types.recipe_step._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RecipeSteps:
+def _deserialize_aws_json_1_1(data: list) -> RecipeSteps:
     import capo_glue.types.recipe_step
 
     out: RecipeSteps = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.recipe_step.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.recipe_step._deserialize_aws_json_1_1(item))
     return out

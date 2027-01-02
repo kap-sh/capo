@@ -14,7 +14,7 @@ class DeleteWorkflowRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteWorkflowRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteWorkflowRequest) -> dict:
     out: dict = {}
     out["WorkflowId"] = value["workflow_id"]
     return out

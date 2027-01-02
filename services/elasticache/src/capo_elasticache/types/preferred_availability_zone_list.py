@@ -9,7 +9,7 @@ PreferredAvailabilityZoneList: TypeAlias = list["capo_elasticache.types.string.S
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PreferredAvailabilityZoneList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,7 +19,7 @@ def serialize_query(
         pairs.append((f"{prefix}.PreferredAvailabilityZone.{n}", str(item)))
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: PreferredAvailabilityZoneList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:

@@ -24,7 +24,7 @@ class GetAllowedImagesSettingsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetAllowedImagesSettingsResult:
+def _deserialize_ec2_query(el: Element) -> GetAllowedImagesSettingsResult:
     out: GetAllowedImagesSettingsResult = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
@@ -34,7 +34,7 @@ def deserialize_ec2_query(el: Element) -> GetAllowedImagesSettingsResult:
         import capo_ec2.types.image_criterion_list
 
         out["image_criteria"] = (
-            capo_ec2.types.image_criterion_list.deserialize_ec2_query(
+            capo_ec2.types.image_criterion_list._deserialize_ec2_query(
                 child_image_criteria
             )
         )
@@ -42,7 +42,7 @@ def deserialize_ec2_query(el: Element) -> GetAllowedImagesSettingsResult:
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     return out

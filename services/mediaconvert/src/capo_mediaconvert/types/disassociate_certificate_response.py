@@ -8,6 +8,6 @@ class DisassociateCertificateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateCertificateResponse:
+def _deserialize_json(data: dict) -> DisassociateCertificateResponse:
     out: DisassociateCertificateResponse = {}  # type: ignore[typeddict-item]
     return out

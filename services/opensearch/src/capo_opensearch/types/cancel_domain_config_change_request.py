@@ -16,7 +16,7 @@ class CancelDomainConfigChangeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelDomainConfigChangeRequest) -> dict:
+def _serialize_json(value: CancelDomainConfigChangeRequest) -> dict:
     out: dict = {}
     if "dry_run" in value:
         out["DryRun"] = value["dry_run"]

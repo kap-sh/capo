@@ -4,7 +4,7 @@ import datetime
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: datetime.datetime) -> float:
+def _serialize_json(value: datetime.datetime) -> float:
     value = (
         value.astimezone(datetime.timezone.utc)
         if value.tzinfo

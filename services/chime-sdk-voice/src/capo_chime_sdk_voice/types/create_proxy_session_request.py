@@ -45,12 +45,12 @@ class CreateProxySessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateProxySessionRequest) -> dict:
+def _serialize_json(value: CreateProxySessionRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.participant_phone_number_list
 
     out["ParticipantPhoneNumbers"] = (
-        capo_chime_sdk_voice.types.participant_phone_number_list.serialize_json(
+        capo_chime_sdk_voice.types.participant_phone_number_list._serialize_json(
             value["participant_phone_numbers"]
         )
     )
@@ -60,14 +60,14 @@ def serialize_json(value: CreateProxySessionRequest) -> dict:
         out["ExpiryMinutes"] = value["expiry_minutes"]
     import capo_chime_sdk_voice.types.capability_list
 
-    out["Capabilities"] = capo_chime_sdk_voice.types.capability_list.serialize_json(
+    out["Capabilities"] = capo_chime_sdk_voice.types.capability_list._serialize_json(
         value["capabilities"]
     )
     if "number_selection_behavior" in value:
         import capo_chime_sdk_voice.types.number_selection_behavior
 
         out["NumberSelectionBehavior"] = (
-            capo_chime_sdk_voice.types.number_selection_behavior.serialize_json(
+            capo_chime_sdk_voice.types.number_selection_behavior._serialize_json(
                 value["number_selection_behavior"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreateProxySessionRequest) -> dict:
         import capo_chime_sdk_voice.types.geo_match_level
 
         out["GeoMatchLevel"] = (
-            capo_chime_sdk_voice.types.geo_match_level.serialize_json(
+            capo_chime_sdk_voice.types.geo_match_level._serialize_json(
                 value["geo_match_level"]
             )
         )
@@ -83,20 +83,20 @@ def serialize_json(value: CreateProxySessionRequest) -> dict:
         import capo_chime_sdk_voice.types.geo_match_params
 
         out["GeoMatchParams"] = (
-            capo_chime_sdk_voice.types.geo_match_params.serialize_json(
+            capo_chime_sdk_voice.types.geo_match_params._serialize_json(
                 value["geo_match_params"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateProxySessionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateProxySessionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "participant_phone_numbers" in value:
         import capo_chime_sdk_voice.types.participant_phone_number_list
 
         out["participant_phone_numbers"] = (
-            capo_chime_sdk_voice.types.participant_phone_number_list.redact_sensitive(
+            capo_chime_sdk_voice.types.participant_phone_number_list._redact_sensitive(
                 value["participant_phone_numbers"]
             )
         )

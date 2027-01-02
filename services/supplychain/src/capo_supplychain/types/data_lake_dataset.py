@@ -43,7 +43,7 @@ class DataLakeDataset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataLakeDataset:
+def _deserialize_json(data: dict) -> DataLakeDataset:
     out: DataLakeDataset = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> DataLakeDataset:
         import capo_supplychain.types.data_lake_dataset_schema
 
         out["schema"] = (
-            capo_supplychain.types.data_lake_dataset_schema.deserialize_json(
+            capo_supplychain.types.data_lake_dataset_schema._deserialize_json(
                 data["schema"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DataLakeDataset:
         import capo_supplychain.types.data_lake_dataset_partition_spec
 
         out["partition_spec"] = (
-            capo_supplychain.types.data_lake_dataset_partition_spec.deserialize_json(
+            capo_supplychain.types.data_lake_dataset_partition_spec._deserialize_json(
                 data["partitionSpec"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> DataLakeDataset:
         import capo_supplychain.types._prelude.timestamp
 
         out["created_time"] = (
-            capo_supplychain.types._prelude.timestamp.deserialize_json(
+            capo_supplychain.types._prelude.timestamp._deserialize_json(
                 data["createdTime"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> DataLakeDataset:
         import capo_supplychain.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_supplychain.types._prelude.timestamp.deserialize_json(
+            capo_supplychain.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

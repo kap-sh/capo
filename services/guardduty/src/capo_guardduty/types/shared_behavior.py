@@ -16,7 +16,7 @@ class SharedBehavior(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SharedBehavior:
+def _deserialize_json(data: dict) -> SharedBehavior:
     out: SharedBehavior = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

@@ -16,7 +16,7 @@ class GetLicenseConversionTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLicenseConversionTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLicenseConversionTaskRequest) -> dict:
     out: dict = {}
     out["LicenseConversionTaskId"] = value["license_conversion_task_id"]
     return out

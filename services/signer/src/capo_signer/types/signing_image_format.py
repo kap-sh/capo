@@ -17,12 +17,12 @@ class SigningImageFormat(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SigningImageFormat:
+def _deserialize_json(data: dict) -> SigningImageFormat:
     out: SigningImageFormat = {}  # type: ignore[typeddict-item]
     if data.get("supportedFormats") is not None:
         import capo_signer.types.image_formats
 
-        out["supported_formats"] = capo_signer.types.image_formats.deserialize_json(
+        out["supported_formats"] = capo_signer.types.image_formats._deserialize_json(
             data["supportedFormats"]
         )
     else:
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> SigningImageFormat:
     if data.get("defaultFormat") is not None:
         import capo_signer.types.image_format
 
-        out["default_format"] = capo_signer.types.image_format.deserialize_json(
+        out["default_format"] = capo_signer.types.image_format._deserialize_json(
             data["defaultFormat"]
         )
     else:

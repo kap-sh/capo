@@ -11,21 +11,23 @@ EventParametersList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventParametersList) -> list:
+def _serialize_json(value: EventParametersList) -> list:
     import capo_customer_profiles.types.event_parameters
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.event_parameters.serialize_json(item))
+        out.append(capo_customer_profiles.types.event_parameters._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EventParametersList:
+def _deserialize_json(data: list) -> EventParametersList:
     import capo_customer_profiles.types.event_parameters
 
     out: EventParametersList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.event_parameters.deserialize_json(item))
+        out.append(
+            capo_customer_profiles.types.event_parameters._deserialize_json(item)
+        )
     return out

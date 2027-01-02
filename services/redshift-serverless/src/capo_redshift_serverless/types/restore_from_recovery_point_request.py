@@ -21,7 +21,7 @@ class RestoreFromRecoveryPointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RestoreFromRecoveryPointRequest) -> dict:
+def _serialize_aws_json_1_1(value: RestoreFromRecoveryPointRequest) -> dict:
     out: dict = {}
     out["recoveryPointId"] = value["recovery_point_id"]
     out["namespaceName"] = value["namespace_name"]

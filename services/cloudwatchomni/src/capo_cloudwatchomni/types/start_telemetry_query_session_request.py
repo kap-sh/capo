@@ -9,7 +9,7 @@ class StartTelemetryQuerySessionRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTelemetryQuerySessionRequest) -> dict:
+def _serialize_cbor(value: StartTelemetryQuerySessionRequest) -> dict:
     out: dict = {}
     if "session_name" in value:
         out["sessionName"] = value["session_name"]

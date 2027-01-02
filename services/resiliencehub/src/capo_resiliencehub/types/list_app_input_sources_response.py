@@ -19,13 +19,13 @@ class ListAppInputSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppInputSourcesResponse:
+def _deserialize_json(data: dict) -> ListAppInputSourcesResponse:
     out: ListAppInputSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("appInputSources") is not None:
         import capo_resiliencehub.types.app_input_source_list
 
         out["app_input_sources"] = (
-            capo_resiliencehub.types.app_input_source_list.deserialize_json(
+            capo_resiliencehub.types.app_input_source_list._deserialize_json(
                 data["appInputSources"]
             )
         )

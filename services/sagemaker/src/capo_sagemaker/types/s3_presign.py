@@ -16,26 +16,26 @@ class S3Presign(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Presign) -> dict:
+def _serialize_aws_json_1_1(value: S3Presign) -> dict:
     out: dict = {}
     if "iam_policy_constraints" in value:
         import capo_sagemaker.types.iam_policy_constraints
 
         out["IamPolicyConstraints"] = (
-            capo_sagemaker.types.iam_policy_constraints.serialize_aws_json_1_1(
+            capo_sagemaker.types.iam_policy_constraints._serialize_aws_json_1_1(
                 value["iam_policy_constraints"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Presign:
+def _deserialize_aws_json_1_1(data: dict) -> S3Presign:
     out: S3Presign = {}  # type: ignore[typeddict-item]
     if data.get("IamPolicyConstraints") is not None:
         import capo_sagemaker.types.iam_policy_constraints
 
         out["iam_policy_constraints"] = (
-            capo_sagemaker.types.iam_policy_constraints.deserialize_aws_json_1_1(
+            capo_sagemaker.types.iam_policy_constraints._deserialize_aws_json_1_1(
                 data["IamPolicyConstraints"]
             )
         )

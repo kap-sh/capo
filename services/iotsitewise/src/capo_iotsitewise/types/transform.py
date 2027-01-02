@@ -22,26 +22,26 @@ class Transform(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Transform) -> dict:
+def _serialize_json(value: Transform) -> dict:
     out: dict = {}
     out["expression"] = value["expression"]
     import capo_iotsitewise.types.expression_variables
 
-    out["variables"] = capo_iotsitewise.types.expression_variables.serialize_json(
+    out["variables"] = capo_iotsitewise.types.expression_variables._serialize_json(
         value["variables"]
     )
     if "processing_config" in value:
         import capo_iotsitewise.types.transform_processing_config
 
         out["processingConfig"] = (
-            capo_iotsitewise.types.transform_processing_config.serialize_json(
+            capo_iotsitewise.types.transform_processing_config._serialize_json(
                 value["processing_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Transform:
+def _deserialize_json(data: dict) -> Transform:
     out: Transform = {}  # type: ignore[typeddict-item]
     if data.get("expression") is not None:
         out["expression"] = data["expression"]
@@ -50,8 +50,10 @@ def deserialize_json(data: dict) -> Transform:
     if data.get("variables") is not None:
         import capo_iotsitewise.types.expression_variables
 
-        out["variables"] = capo_iotsitewise.types.expression_variables.deserialize_json(
-            data["variables"]
+        out["variables"] = (
+            capo_iotsitewise.types.expression_variables._deserialize_json(
+                data["variables"]
+            )
         )
     else:
         out["variables"] = []
@@ -59,7 +61,7 @@ def deserialize_json(data: dict) -> Transform:
         import capo_iotsitewise.types.transform_processing_config
 
         out["processing_config"] = (
-            capo_iotsitewise.types.transform_processing_config.deserialize_json(
+            capo_iotsitewise.types.transform_processing_config._deserialize_json(
                 data["processingConfig"]
             )
         )

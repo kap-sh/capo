@@ -17,7 +17,7 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3Location) -> dict:
+def _serialize_aws_json_1_1(value: S3Location) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: S3Location) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> S3Location:
+def _deserialize_aws_json_1_1(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> S3Location:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: S3Location) -> dict:
+def _serialize_cbor(value: S3Location) -> dict:
     out: dict = {}
     if "s3_bucket" in value:
         out["S3Bucket"] = value["s3_bucket"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: S3Location) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> S3Location:
+def _deserialize_cbor(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("S3Bucket") is not None:
         out["s3_bucket"] = data["S3Bucket"]

@@ -38,7 +38,7 @@ IntegrationCredential: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntegrationCredential) -> dict:
+def _serialize_cbor(value: IntegrationCredential) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntegrationCredential: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_cbor(value: IntegrationCredential) -> dict:
         import capo_cloudwatchomni.types.o_auth_code_credential
 
         return {
-            "oauthCodeCredential": capo_cloudwatchomni.types.o_auth_code_credential.serialize_cbor(
+            "oauthCodeCredential": capo_cloudwatchomni.types.o_auth_code_credential._serialize_cbor(
                 value["oauthCodeCredential"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_cbor(value: IntegrationCredential) -> dict:
         import capo_cloudwatchomni.types.o_auth_client_credential
 
         return {
-            "oauthClientCredential": capo_cloudwatchomni.types.o_auth_client_credential.serialize_cbor(
+            "oauthClientCredential": capo_cloudwatchomni.types.o_auth_client_credential._serialize_cbor(
                 value["oauthClientCredential"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_cbor(value: IntegrationCredential) -> dict:
         import capo_cloudwatchomni.types.api_key_credential
 
         return {
-            "apiKeyCredential": capo_cloudwatchomni.types.api_key_credential.serialize_cbor(
+            "apiKeyCredential": capo_cloudwatchomni.types.api_key_credential._serialize_cbor(
                 value["apiKeyCredential"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_cbor(value: IntegrationCredential) -> dict:
         raise SerializationError("IntegrationCredential: no variant present")
 
 
-def redact_sensitive(value: IntegrationCredential) -> dict[str, Any]:
+def _redact_sensitive(value: IntegrationCredential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauthCodeCredential" in value:
         out["oauthCodeCredential"] = "*** Sensitive Data Redacted ***"

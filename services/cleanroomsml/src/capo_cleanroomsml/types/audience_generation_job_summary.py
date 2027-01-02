@@ -42,7 +42,7 @@ class AudienceGenerationJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudienceGenerationJobSummary:
+def _deserialize_json(data: dict) -> AudienceGenerationJobSummary:
     out: AudienceGenerationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("createTime") is not None:
         import datetime
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AudienceGenerationJobSummary:
         import capo_cleanroomsml.types.audience_generation_job_status
 
         out["status"] = (
-            capo_cleanroomsml.types.audience_generation_job_status.deserialize_json(
+            capo_cleanroomsml.types.audience_generation_job_status._deserialize_json(
                 data["status"]
             )
         )

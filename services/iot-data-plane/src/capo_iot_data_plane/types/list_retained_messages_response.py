@@ -19,13 +19,13 @@ class ListRetainedMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRetainedMessagesResponse:
+def _deserialize_json(data: dict) -> ListRetainedMessagesResponse:
     out: ListRetainedMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("retainedTopics") is not None:
         import capo_iot_data_plane.types.retained_message_list
 
         out["retained_topics"] = (
-            capo_iot_data_plane.types.retained_message_list.deserialize_json(
+            capo_iot_data_plane.types.retained_message_list._deserialize_json(
                 data["retainedTopics"]
             )
         )

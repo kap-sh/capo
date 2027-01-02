@@ -49,7 +49,7 @@ class UpdateAppBlockBuilderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAppBlockBuilderRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAppBlockBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: UpdateAppBlockBuilderRequest) -> dict:
     if "platform" in value:
         import capo_appstream.types.platform_type
 
-        out["Platform"] = capo_appstream.types.platform_type.serialize_aws_json_1_1(
+        out["Platform"] = capo_appstream.types.platform_type._serialize_aws_json_1_1(
             value["platform"]
         )
     if "instance_type" in value:
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: UpdateAppBlockBuilderRequest) -> dict:
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "enable_default_internet_access" in value:
@@ -79,7 +79,7 @@ def serialize_aws_json_1_1(value: UpdateAppBlockBuilderRequest) -> dict:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_list._serialize_aws_json_1_1(
                 value["access_endpoints"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: UpdateAppBlockBuilderRequest) -> dict:
         import capo_appstream.types.app_block_builder_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.app_block_builder_attributes.serialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder_attributes._serialize_aws_json_1_1(
                 value["attributes_to_delete"]
             )
         )
@@ -97,7 +97,7 @@ def serialize_aws_json_1_1(value: UpdateAppBlockBuilderRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateAppBlockBuilderRequest) -> dict:
+def _serialize_cbor(value: UpdateAppBlockBuilderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -108,7 +108,7 @@ def serialize_cbor(value: UpdateAppBlockBuilderRequest) -> dict:
     if "platform" in value:
         import capo_appstream.types.platform_type
 
-        out["Platform"] = capo_appstream.types.platform_type.serialize_cbor(
+        out["Platform"] = capo_appstream.types.platform_type._serialize_cbor(
             value["platform"]
         )
     if "instance_type" in value:
@@ -116,7 +116,7 @@ def serialize_cbor(value: UpdateAppBlockBuilderRequest) -> dict:
     if "vpc_config" in value:
         import capo_appstream.types.vpc_config
 
-        out["VpcConfig"] = capo_appstream.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_appstream.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "enable_default_internet_access" in value:
@@ -127,7 +127,7 @@ def serialize_cbor(value: UpdateAppBlockBuilderRequest) -> dict:
         import capo_appstream.types.access_endpoint_list
 
         out["AccessEndpoints"] = (
-            capo_appstream.types.access_endpoint_list.serialize_cbor(
+            capo_appstream.types.access_endpoint_list._serialize_cbor(
                 value["access_endpoints"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_cbor(value: UpdateAppBlockBuilderRequest) -> dict:
         import capo_appstream.types.app_block_builder_attributes
 
         out["AttributesToDelete"] = (
-            capo_appstream.types.app_block_builder_attributes.serialize_cbor(
+            capo_appstream.types.app_block_builder_attributes._serialize_cbor(
                 value["attributes_to_delete"]
             )
         )

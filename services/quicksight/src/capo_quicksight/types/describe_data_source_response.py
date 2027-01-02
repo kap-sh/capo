@@ -20,12 +20,12 @@ class DescribeDataSourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDataSourceResponse:
+def _deserialize_json(data: dict) -> DescribeDataSourceResponse:
     out: DescribeDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSource") is not None:
         import capo_quicksight.types.data_source
 
-        out["data_source"] = capo_quicksight.types.data_source.deserialize_json(
+        out["data_source"] = capo_quicksight.types.data_source._deserialize_json(
             data["DataSource"]
         )
     if data.get("RequestId") is not None:

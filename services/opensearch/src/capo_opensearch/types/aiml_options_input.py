@@ -26,27 +26,29 @@ class AIMLOptionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AIMLOptionsInput) -> dict:
+def _serialize_json(value: AIMLOptionsInput) -> dict:
     out: dict = {}
     if "natural_language_query_generation_options" in value:
         import capo_opensearch.types.natural_language_query_generation_options_input
 
         out["NaturalLanguageQueryGenerationOptions"] = (
-            capo_opensearch.types.natural_language_query_generation_options_input.serialize_json(
+            capo_opensearch.types.natural_language_query_generation_options_input._serialize_json(
                 value["natural_language_query_generation_options"]
             )
         )
     if "s3_vectors_engine" in value:
         import capo_opensearch.types.s3_vectors_engine
 
-        out["S3VectorsEngine"] = capo_opensearch.types.s3_vectors_engine.serialize_json(
-            value["s3_vectors_engine"]
+        out["S3VectorsEngine"] = (
+            capo_opensearch.types.s3_vectors_engine._serialize_json(
+                value["s3_vectors_engine"]
+            )
         )
     if "serverless_vector_acceleration" in value:
         import capo_opensearch.types.serverless_vector_acceleration
 
         out["ServerlessVectorAcceleration"] = (
-            capo_opensearch.types.serverless_vector_acceleration.serialize_json(
+            capo_opensearch.types.serverless_vector_acceleration._serialize_json(
                 value["serverless_vector_acceleration"]
             )
         )

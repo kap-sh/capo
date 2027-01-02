@@ -16,7 +16,7 @@ class ConfirmCustomerAgreementRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfirmCustomerAgreementRequest) -> dict:
+def _serialize_aws_json_1_1(value: ConfirmCustomerAgreementRequest) -> dict:
     out: dict = {}
     if "agreement_name" in value:
         out["agreementName"] = value["agreement_name"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_1(value: ConfirmCustomerAgreementRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfirmCustomerAgreementRequest) -> dict:
+def _serialize_cbor(value: ConfirmCustomerAgreementRequest) -> dict:
     out: dict = {}
     if "agreement_name" in value:
         out["agreementName"] = value["agreement_name"]

@@ -230,7 +230,7 @@ class chatbotClient:
         # resources
         self.custom_action_resource = CustomActionResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[chatbotClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -307,7 +307,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateToConfiguration")
         )
         input_: capo_chatbot.types.associate_to_configuration_request.AssociateToConfigurationRequest = {
@@ -376,7 +376,7 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.create_chime_webhook_configuration_request
 
-            return capo_chatbot.types.create_chime_webhook_configuration_request.redact_sensitive(
+            return capo_chatbot.types.create_chime_webhook_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -385,11 +385,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.create_chime_webhook_configuration_result
 
-            return capo_chatbot.types.create_chime_webhook_configuration_result.redact_sensitive(
+            return capo_chatbot.types.create_chime_webhook_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateChimeWebhookConfiguration",
@@ -488,7 +488,7 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.create_teams_channel_configuration_request
 
-            return capo_chatbot.types.create_teams_channel_configuration_request.redact_sensitive(
+            return capo_chatbot.types.create_teams_channel_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -497,11 +497,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.create_teams_channel_configuration_result
 
-            return capo_chatbot.types.create_teams_channel_configuration_result.redact_sensitive(
+            return capo_chatbot.types.create_teams_channel_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMicrosoftTeamsChannelConfiguration",
@@ -606,7 +606,7 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.create_slack_channel_configuration_request
 
-            return capo_chatbot.types.create_slack_channel_configuration_request.redact_sensitive(
+            return capo_chatbot.types.create_slack_channel_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -615,11 +615,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.create_slack_channel_configuration_result
 
-            return capo_chatbot.types.create_slack_channel_configuration_result.redact_sensitive(
+            return capo_chatbot.types.create_slack_channel_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateSlackChannelConfiguration",
@@ -687,7 +687,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChimeWebhookConfiguration")
         )
         input_: capo_chatbot.types.delete_chime_webhook_configuration_request.DeleteChimeWebhookConfigurationRequest = {
@@ -735,7 +735,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteMicrosoftTeamsChannelConfiguration"),
         )
@@ -782,7 +782,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMicrosoftTeamsConfiguredTeam")
         )
         input_: capo_chatbot.types.delete_teams_configured_team_request.DeleteTeamsConfiguredTeamRequest = {
@@ -831,7 +831,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMicrosoftTeamsUserIdentity")
         )
         input_: capo_chatbot.types.delete_microsoft_teams_user_identity_request.DeleteMicrosoftTeamsUserIdentityRequest = {
@@ -880,7 +880,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlackChannelConfiguration")
         )
         input_: capo_chatbot.types.delete_slack_channel_configuration_request.DeleteSlackChannelConfigurationRequest = {
@@ -931,7 +931,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlackUserIdentity")
         )
         input_: capo_chatbot.types.delete_slack_user_identity_request.DeleteSlackUserIdentityRequest = {
@@ -979,7 +979,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSlackWorkspaceAuthorization")
         )
         input_: capo_chatbot.types.delete_slack_workspace_authorization_request.DeleteSlackWorkspaceAuthorizationRequest = {
@@ -1039,11 +1039,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.describe_chime_webhook_configurations_result
 
-            return capo_chatbot.types.describe_chime_webhook_configurations_result.redact_sensitive(
+            return capo_chatbot.types.describe_chime_webhook_configurations_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeChimeWebhookConfigurations", redact_output=_redact_output
@@ -1138,11 +1138,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.describe_slack_channel_configurations_result
 
-            return capo_chatbot.types.describe_slack_channel_configurations_result.redact_sensitive(
+            return capo_chatbot.types.describe_slack_channel_configurations_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeSlackChannelConfigurations", redact_output=_redact_output
@@ -1232,7 +1232,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSlackUserIdentities")
         )
         input_: capo_chatbot.types.describe_slack_user_identities_request.DescribeSlackUserIdentitiesRequest = {}
@@ -1315,7 +1315,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSlackWorkspaces")
         )
         input_: capo_chatbot.types.describe_slack_workspaces_request.DescribeSlackWorkspacesRequest = {}
@@ -1395,7 +1395,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFromConfiguration")
         )
         input_: capo_chatbot.types.disassociate_from_configuration_request.DisassociateFromConfigurationRequest = {
@@ -1438,7 +1438,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountPreferences")
         )
         input_: capo_chatbot.types.get_account_preferences_request.GetAccountPreferencesRequest = {}
@@ -1488,11 +1488,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.get_teams_channel_configuration_result
 
-            return capo_chatbot.types.get_teams_channel_configuration_result.redact_sensitive(
+            return capo_chatbot.types.get_teams_channel_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetMicrosoftTeamsChannelConfiguration", redact_output=_redact_output
@@ -1548,7 +1548,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociations")
         )
         input_: capo_chatbot.types.list_associations_request.ListAssociationsRequest = {
@@ -1634,11 +1634,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.list_teams_channel_configurations_result
 
-            return capo_chatbot.types.list_teams_channel_configurations_result.redact_sensitive(
+            return capo_chatbot.types.list_teams_channel_configurations_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ListMicrosoftTeamsChannelConfigurations", redact_output=_redact_output
@@ -1722,7 +1722,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMicrosoftTeamsConfiguredTeams")
         )
         input_: capo_chatbot.types.list_microsoft_teams_configured_teams_request.ListMicrosoftTeamsConfiguredTeamsRequest = {}
@@ -1803,7 +1803,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMicrosoftTeamsUserIdentities")
         )
         input_: capo_chatbot.types.list_microsoft_teams_user_identities_request.ListMicrosoftTeamsUserIdentitiesRequest = {}
@@ -1884,7 +1884,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_chatbot.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1934,7 +1934,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_chatbot.types.tag_resource_request.TagResourceRequest = {
@@ -1984,7 +1984,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_chatbot.types.untag_resource_request.UntagResourceRequest = {
@@ -2038,7 +2038,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountPreferences")
         )
         input_: capo_chatbot.types.update_account_preferences_request.UpdateAccountPreferencesRequest = {}
@@ -2113,7 +2113,7 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.update_chime_webhook_configuration_request
 
-            return capo_chatbot.types.update_chime_webhook_configuration_request.redact_sensitive(
+            return capo_chatbot.types.update_chime_webhook_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -2122,11 +2122,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.update_chime_webhook_configuration_result
 
-            return capo_chatbot.types.update_chime_webhook_configuration_result.redact_sensitive(
+            return capo_chatbot.types.update_chime_webhook_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateChimeWebhookConfiguration",
@@ -2218,7 +2218,7 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.update_teams_channel_configuration_request
 
-            return capo_chatbot.types.update_teams_channel_configuration_request.redact_sensitive(
+            return capo_chatbot.types.update_teams_channel_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -2227,11 +2227,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.update_teams_channel_configuration_result
 
-            return capo_chatbot.types.update_teams_channel_configuration_result.redact_sensitive(
+            return capo_chatbot.types.update_teams_channel_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateMicrosoftTeamsChannelConfiguration",
@@ -2326,7 +2326,7 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.update_slack_channel_configuration_request
 
-            return capo_chatbot.types.update_slack_channel_configuration_request.redact_sensitive(
+            return capo_chatbot.types.update_slack_channel_configuration_request._redact_sensitive(
                 input_
             )
 
@@ -2335,11 +2335,11 @@ class chatbotClient:
         ) -> dict[str, Any]:
             import capo_chatbot.types.update_slack_channel_configuration_result
 
-            return capo_chatbot.types.update_slack_channel_configuration_result.redact_sensitive(
+            return capo_chatbot.types.update_slack_channel_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateSlackChannelConfiguration",
@@ -2430,7 +2430,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomAction")
         )
         input_: capo_chatbot.types.create_custom_action_request.CreateCustomActionRequest = {
@@ -2493,7 +2493,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCustomAction")
         )
         input_: capo_chatbot.types.get_custom_action_request.GetCustomActionRequest = {
@@ -2557,7 +2557,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCustomAction")
         )
         input_: capo_chatbot.types.update_custom_action_request.UpdateCustomActionRequest = {
@@ -2615,7 +2615,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomAction")
         )
         input_: capo_chatbot.types.delete_custom_action_request.DeleteCustomActionRequest = {
@@ -2669,7 +2669,7 @@ class chatbotClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCustomActions")
         )
         input_: capo_chatbot.types.list_custom_actions_request.ListCustomActionsRequest = {}

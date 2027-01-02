@@ -24,13 +24,13 @@ class JobResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JobResource) -> dict:
+def _serialize_aws_json_1_1(value: JobResource) -> dict:
     out: dict = {}
     if "s3_resources" in value:
         import capo_snowball.types.s3_resource_list
 
         out["S3Resources"] = (
-            capo_snowball.types.s3_resource_list.serialize_aws_json_1_1(
+            capo_snowball.types.s3_resource_list._serialize_aws_json_1_1(
                 value["s3_resources"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: JobResource) -> dict:
         import capo_snowball.types.lambda_resource_list
 
         out["LambdaResources"] = (
-            capo_snowball.types.lambda_resource_list.serialize_aws_json_1_1(
+            capo_snowball.types.lambda_resource_list._serialize_aws_json_1_1(
                 value["lambda_resources"]
             )
         )
@@ -46,20 +46,20 @@ def serialize_aws_json_1_1(value: JobResource) -> dict:
         import capo_snowball.types.ec2_ami_resource_list
 
         out["Ec2AmiResources"] = (
-            capo_snowball.types.ec2_ami_resource_list.serialize_aws_json_1_1(
+            capo_snowball.types.ec2_ami_resource_list._serialize_aws_json_1_1(
                 value["ec2_ami_resources"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JobResource:
+def _deserialize_aws_json_1_1(data: dict) -> JobResource:
     out: JobResource = {}  # type: ignore[typeddict-item]
     if data.get("S3Resources") is not None:
         import capo_snowball.types.s3_resource_list
 
         out["s3_resources"] = (
-            capo_snowball.types.s3_resource_list.deserialize_aws_json_1_1(
+            capo_snowball.types.s3_resource_list._deserialize_aws_json_1_1(
                 data["S3Resources"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobResource:
         import capo_snowball.types.lambda_resource_list
 
         out["lambda_resources"] = (
-            capo_snowball.types.lambda_resource_list.deserialize_aws_json_1_1(
+            capo_snowball.types.lambda_resource_list._deserialize_aws_json_1_1(
                 data["LambdaResources"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> JobResource:
         import capo_snowball.types.ec2_ami_resource_list
 
         out["ec2_ami_resources"] = (
-            capo_snowball.types.ec2_ami_resource_list.deserialize_aws_json_1_1(
+            capo_snowball.types.ec2_ami_resource_list._deserialize_aws_json_1_1(
                 data["Ec2AmiResources"]
             )
         )
@@ -83,19 +83,19 @@ def deserialize_aws_json_1_1(data: dict) -> JobResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: JobResource) -> dict:
+def _serialize_cbor(value: JobResource) -> dict:
     out: dict = {}
     if "s3_resources" in value:
         import capo_snowball.types.s3_resource_list
 
-        out["S3Resources"] = capo_snowball.types.s3_resource_list.serialize_cbor(
+        out["S3Resources"] = capo_snowball.types.s3_resource_list._serialize_cbor(
             value["s3_resources"]
         )
     if "lambda_resources" in value:
         import capo_snowball.types.lambda_resource_list
 
         out["LambdaResources"] = (
-            capo_snowball.types.lambda_resource_list.serialize_cbor(
+            capo_snowball.types.lambda_resource_list._serialize_cbor(
                 value["lambda_resources"]
             )
         )
@@ -103,26 +103,26 @@ def serialize_cbor(value: JobResource) -> dict:
         import capo_snowball.types.ec2_ami_resource_list
 
         out["Ec2AmiResources"] = (
-            capo_snowball.types.ec2_ami_resource_list.serialize_cbor(
+            capo_snowball.types.ec2_ami_resource_list._serialize_cbor(
                 value["ec2_ami_resources"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> JobResource:
+def _deserialize_cbor(data: dict) -> JobResource:
     out: JobResource = {}  # type: ignore[typeddict-item]
     if data.get("S3Resources") is not None:
         import capo_snowball.types.s3_resource_list
 
-        out["s3_resources"] = capo_snowball.types.s3_resource_list.deserialize_cbor(
+        out["s3_resources"] = capo_snowball.types.s3_resource_list._deserialize_cbor(
             data["S3Resources"]
         )
     if data.get("LambdaResources") is not None:
         import capo_snowball.types.lambda_resource_list
 
         out["lambda_resources"] = (
-            capo_snowball.types.lambda_resource_list.deserialize_cbor(
+            capo_snowball.types.lambda_resource_list._deserialize_cbor(
                 data["LambdaResources"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> JobResource:
         import capo_snowball.types.ec2_ami_resource_list
 
         out["ec2_ami_resources"] = (
-            capo_snowball.types.ec2_ami_resource_list.deserialize_cbor(
+            capo_snowball.types.ec2_ami_resource_list._deserialize_cbor(
                 data["Ec2AmiResources"]
             )
         )

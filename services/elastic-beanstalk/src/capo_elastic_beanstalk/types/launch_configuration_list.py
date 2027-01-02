@@ -13,23 +13,23 @@ LaunchConfigurationList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> LaunchConfigurationList:
+def _deserialize_query(el: Element) -> LaunchConfigurationList:
     import capo_elastic_beanstalk.types.launch_configuration
 
     out: LaunchConfigurationList = []
     for child in el.findall("member"):
         out.append(
-            capo_elastic_beanstalk.types.launch_configuration.deserialize_query(child)
+            capo_elastic_beanstalk.types.launch_configuration._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> LaunchConfigurationList:
+def _deserialize_query_flat(parent: Element, tag: str) -> LaunchConfigurationList:
     import capo_elastic_beanstalk.types.launch_configuration
 
     out: LaunchConfigurationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_elastic_beanstalk.types.launch_configuration.deserialize_query(child)
+            capo_elastic_beanstalk.types.launch_configuration._deserialize_query(child)
         )
     return out

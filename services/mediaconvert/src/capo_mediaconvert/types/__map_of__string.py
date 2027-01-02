@@ -12,14 +12,14 @@ __mapOf__string: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: __mapOf__string) -> dict:
+def _serialize_json(input_to_serialize: __mapOf__string) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> __mapOf__string:
+def _deserialize_json(data: dict) -> __mapOf__string:
     out: __mapOf__string = {}
     for key, value in data.items():
         if value is None:

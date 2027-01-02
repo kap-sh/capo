@@ -37,33 +37,33 @@ class EnabledControlFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnabledControlFilter) -> dict:
+def _serialize_json(value: EnabledControlFilter) -> dict:
     out: dict = {}
     if "control_identifiers" in value:
         import capo_controltower.types.control_identifiers
 
         out["controlIdentifiers"] = (
-            capo_controltower.types.control_identifiers.serialize_json(
+            capo_controltower.types.control_identifiers._serialize_json(
                 value["control_identifiers"]
             )
         )
     if "statuses" in value:
         import capo_controltower.types.enablement_statuses
 
-        out["statuses"] = capo_controltower.types.enablement_statuses.serialize_json(
+        out["statuses"] = capo_controltower.types.enablement_statuses._serialize_json(
             value["statuses"]
         )
     if "drift_statuses" in value:
         import capo_controltower.types.drift_statuses
 
-        out["driftStatuses"] = capo_controltower.types.drift_statuses.serialize_json(
+        out["driftStatuses"] = capo_controltower.types.drift_statuses._serialize_json(
             value["drift_statuses"]
         )
     if "parent_identifiers" in value:
         import capo_controltower.types.parent_identifiers
 
         out["parentIdentifiers"] = (
-            capo_controltower.types.parent_identifiers.serialize_json(
+            capo_controltower.types.parent_identifiers._serialize_json(
                 value["parent_identifiers"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: EnabledControlFilter) -> dict:
         import capo_controltower.types.drift_statuses
 
         out["inheritanceDriftStatuses"] = (
-            capo_controltower.types.drift_statuses.serialize_json(
+            capo_controltower.types.drift_statuses._serialize_json(
                 value["inheritance_drift_statuses"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: EnabledControlFilter) -> dict:
         import capo_controltower.types.drift_statuses
 
         out["resourceDriftStatuses"] = (
-            capo_controltower.types.drift_statuses.serialize_json(
+            capo_controltower.types.drift_statuses._serialize_json(
                 value["resource_drift_statuses"]
             )
         )

@@ -17,11 +17,11 @@ class UpdateSolFunctionPackageInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolFunctionPackageInput) -> dict:
+def _serialize_json(value: UpdateSolFunctionPackageInput) -> dict:
     out: dict = {}
     import capo_tnb.types.operational_state
 
-    out["operationalState"] = capo_tnb.types.operational_state.serialize_json(
+    out["operationalState"] = capo_tnb.types.operational_state._serialize_json(
         value["operational_state"]
     )
     return out

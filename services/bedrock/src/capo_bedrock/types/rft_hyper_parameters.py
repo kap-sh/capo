@@ -41,7 +41,7 @@ class RFTHyperParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RFTHyperParameters) -> dict:
+def _serialize_json(value: RFTHyperParameters) -> dict:
     out: dict = {}
     if "epoch_count" in value:
         out["epochCount"] = value["epoch_count"]
@@ -66,7 +66,7 @@ def serialize_json(value: RFTHyperParameters) -> dict:
     if "reasoning_effort" in value:
         import capo_bedrock.types.reasoning_effort
 
-        out["reasoningEffort"] = capo_bedrock.types.reasoning_effort.serialize_json(
+        out["reasoningEffort"] = capo_bedrock.types.reasoning_effort._serialize_json(
             value["reasoning_effort"]
         )
     if "eval_interval" in value:
@@ -74,7 +74,7 @@ def serialize_json(value: RFTHyperParameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RFTHyperParameters:
+def _deserialize_json(data: dict) -> RFTHyperParameters:
     out: RFTHyperParameters = {}  # type: ignore[typeddict-item]
     if data.get("epochCount") is not None:
         out["epoch_count"] = data["epochCount"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> RFTHyperParameters:
     if data.get("reasoningEffort") is not None:
         import capo_bedrock.types.reasoning_effort
 
-        out["reasoning_effort"] = capo_bedrock.types.reasoning_effort.deserialize_json(
+        out["reasoning_effort"] = capo_bedrock.types.reasoning_effort._deserialize_json(
             data["reasoningEffort"]
         )
     if data.get("evalInterval") is not None:

@@ -22,7 +22,7 @@ class NewGeolocationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NewGeolocationDetail:
+def _deserialize_json(data: dict) -> NewGeolocationDetail:
     out: NewGeolocationDetail = {}  # type: ignore[typeddict-item]
     if data.get("Location") is not None:
         out["location"] = data["Location"]

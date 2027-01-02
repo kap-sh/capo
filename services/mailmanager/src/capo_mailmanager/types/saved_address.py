@@ -18,7 +18,7 @@ class SavedAddress(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SavedAddress:
+def _deserialize_aws_json_1_0(data: dict) -> SavedAddress:
     out: SavedAddress = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_0(data: dict) -> SavedAddress:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> SavedAddress:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SavedAddress:
+def _deserialize_cbor(data: dict) -> SavedAddress:
     out: SavedAddress = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         out["address"] = data["Address"]
@@ -52,7 +52,7 @@ def deserialize_cbor(data: dict) -> SavedAddress:
         import capo_mailmanager.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedTimestamp"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_cbor(data: dict) -> SavedAddress:
     return out
 
 
-def redact_sensitive(value: SavedAddress) -> dict[str, Any]:
+def _redact_sensitive(value: SavedAddress) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "address" in value:
         out["address"] = "*** Sensitive Data Redacted ***"

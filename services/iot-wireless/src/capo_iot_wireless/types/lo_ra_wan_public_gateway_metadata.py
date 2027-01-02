@@ -29,7 +29,7 @@ class LoRaWANPublicGatewayMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoRaWANPublicGatewayMetadata:
+def _deserialize_json(data: dict) -> LoRaWANPublicGatewayMetadata:
     out: LoRaWANPublicGatewayMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ProviderNetId") is not None:
         out["provider_net_id"] = data["ProviderNetId"]

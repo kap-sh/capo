@@ -30,7 +30,7 @@ class DomainNameAccessAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainNameAccessAssociation:
+def _deserialize_json(data: dict) -> DomainNameAccessAssociation:
     out: DomainNameAccessAssociation = {}  # type: ignore[typeddict-item]
     if data.get("domainNameAccessAssociationArn") is not None:
         out["domain_name_access_association_arn"] = data[
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DomainNameAccessAssociation:
         import capo_api_gateway.types.access_association_source_type
 
         out["access_association_source_type"] = (
-            capo_api_gateway.types.access_association_source_type.deserialize_json(
+            capo_api_gateway.types.access_association_source_type._deserialize_json(
                 data["accessAssociationSourceType"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DomainNameAccessAssociation:
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     return out

@@ -14,13 +14,13 @@ class VirtualNodeTcpConnectionPool(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualNodeTcpConnectionPool) -> dict:
+def _serialize_json(value: VirtualNodeTcpConnectionPool) -> dict:
     out: dict = {}
     out["maxConnections"] = value["max_connections"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualNodeTcpConnectionPool:
+def _deserialize_json(data: dict) -> VirtualNodeTcpConnectionPool:
     out: VirtualNodeTcpConnectionPool = {}  # type: ignore[typeddict-item]
     if data.get("maxConnections") is not None:
         out["max_connections"] = data["maxConnections"]

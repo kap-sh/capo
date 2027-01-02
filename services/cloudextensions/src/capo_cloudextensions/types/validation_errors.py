@@ -11,12 +11,12 @@ ValidationErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ValidationErrors:
+def _deserialize_json(data: list) -> ValidationErrors:
     import capo_cloudextensions.types.validation_error
 
     out: ValidationErrors = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudextensions.types.validation_error.deserialize_json(item))
+        out.append(capo_cloudextensions.types.validation_error._deserialize_json(item))
     return out

@@ -13,7 +13,7 @@ class TokenUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TokenUsage:
+def _deserialize_json(data: dict) -> TokenUsage:
     out: TokenUsage = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:
         out["input_tokens"] = data["inputTokens"]

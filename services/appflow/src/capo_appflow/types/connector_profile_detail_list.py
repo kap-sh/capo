@@ -11,12 +11,12 @@ ConnectorProfileDetailList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorProfileDetailList:
+def _deserialize_json(data: list) -> ConnectorProfileDetailList:
     import capo_appflow.types.connector_profile
 
     out: ConnectorProfileDetailList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.connector_profile.deserialize_json(item))
+        out.append(capo_appflow.types.connector_profile._deserialize_json(item))
     return out

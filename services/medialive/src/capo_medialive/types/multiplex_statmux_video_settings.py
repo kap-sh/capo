@@ -25,7 +25,7 @@ class MultiplexStatmuxVideoSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexStatmuxVideoSettings) -> dict:
+def _serialize_json(value: MultiplexStatmuxVideoSettings) -> dict:
     out: dict = {}
     if "maximum_bitrate" in value:
         out["maximumBitrate"] = value["maximum_bitrate"]
@@ -36,7 +36,7 @@ def serialize_json(value: MultiplexStatmuxVideoSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexStatmuxVideoSettings:
+def _deserialize_json(data: dict) -> MultiplexStatmuxVideoSettings:
     out: MultiplexStatmuxVideoSettings = {}  # type: ignore[typeddict-item]
     if data.get("maximumBitrate") is not None:
         out["maximum_bitrate"] = data["maximumBitrate"]

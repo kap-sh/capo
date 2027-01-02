@@ -21,26 +21,26 @@ class DocumentAttributeCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeCondition) -> dict:
+def _serialize_json(value: DocumentAttributeCondition) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     import capo_qbusiness.types.document_enrichment_condition_operator
 
     out["operator"] = (
-        capo_qbusiness.types.document_enrichment_condition_operator.serialize_json(
+        capo_qbusiness.types.document_enrichment_condition_operator._serialize_json(
             value["operator"]
         )
     )
     if "value" in value:
         import capo_qbusiness.types.document_attribute_value
 
-        out["value"] = capo_qbusiness.types.document_attribute_value.serialize_json(
+        out["value"] = capo_qbusiness.types.document_attribute_value._serialize_json(
             value["value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DocumentAttributeCondition:
+def _deserialize_json(data: dict) -> DocumentAttributeCondition:
     out: DocumentAttributeCondition = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> DocumentAttributeCondition:
         import capo_qbusiness.types.document_enrichment_condition_operator
 
         out["operator"] = (
-            capo_qbusiness.types.document_enrichment_condition_operator.deserialize_json(
+            capo_qbusiness.types.document_enrichment_condition_operator._deserialize_json(
                 data["operator"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> DocumentAttributeCondition:
     if data.get("value") is not None:
         import capo_qbusiness.types.document_attribute_value
 
-        out["value"] = capo_qbusiness.types.document_attribute_value.deserialize_json(
+        out["value"] = capo_qbusiness.types.document_attribute_value._deserialize_json(
             data["value"]
         )
     return out

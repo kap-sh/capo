@@ -11,7 +11,7 @@ DataSourceIntrospectionModelFields: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataSourceIntrospectionModelFields:
+def _deserialize_json(data: list) -> DataSourceIntrospectionModelFields:
     import capo_appsync.types.data_source_introspection_model_field
 
     out: DataSourceIntrospectionModelFields = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> DataSourceIntrospectionModelFields:
         if item is None:
             continue
         out.append(
-            capo_appsync.types.data_source_introspection_model_field.deserialize_json(
+            capo_appsync.types.data_source_introspection_model_field._deserialize_json(
                 item
             )
         )

@@ -11,12 +11,12 @@ AssociatedSourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedSourceList:
+def _deserialize_json(data: list) -> AssociatedSourceList:
     import capo_ram.types.associated_source
 
     out: AssociatedSourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ram.types.associated_source.deserialize_json(item))
+        out.append(capo_ram.types.associated_source._deserialize_json(item))
     return out

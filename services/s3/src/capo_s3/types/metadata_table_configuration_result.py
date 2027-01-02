@@ -19,14 +19,14 @@ class MetadataTableConfigurationResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> MetadataTableConfigurationResult:
+def _deserialize_xml(el: Element) -> MetadataTableConfigurationResult:
     out: MetadataTableConfigurationResult = {}  # type: ignore[typeddict-item]
     child_s3_tables_destination_result = el.find("S3TablesDestinationResult")
     if child_s3_tables_destination_result is not None:
         import capo_s3.types.s3_tables_destination_result
 
         out["s3_tables_destination_result"] = (
-            capo_s3.types.s3_tables_destination_result.deserialize_xml(
+            capo_s3.types.s3_tables_destination_result._deserialize_xml(
                 child_s3_tables_destination_result
             )
         )

@@ -61,7 +61,7 @@ class UpdateBotLocaleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBotLocaleRequest) -> dict:
+def _serialize_json(value: UpdateBotLocaleRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -78,14 +78,14 @@ def serialize_json(value: UpdateBotLocaleRequest) -> dict:
     if "voice_settings" in value:
         import capo_lex_models_v2.types.voice_settings
 
-        out["voiceSettings"] = capo_lex_models_v2.types.voice_settings.serialize_json(
+        out["voiceSettings"] = capo_lex_models_v2.types.voice_settings._serialize_json(
             value["voice_settings"]
         )
     if "unified_speech_settings" in value:
         import capo_lex_models_v2.types.unified_speech_settings
 
         out["unifiedSpeechSettings"] = (
-            capo_lex_models_v2.types.unified_speech_settings.serialize_json(
+            capo_lex_models_v2.types.unified_speech_settings._serialize_json(
                 value["unified_speech_settings"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: UpdateBotLocaleRequest) -> dict:
         import capo_lex_models_v2.types.audio_filler_settings
 
         out["audioFillerSettings"] = (
-            capo_lex_models_v2.types.audio_filler_settings.serialize_json(
+            capo_lex_models_v2.types.audio_filler_settings._serialize_json(
                 value["audio_filler_settings"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_json(value: UpdateBotLocaleRequest) -> dict:
         import capo_lex_models_v2.types.speech_recognition_settings
 
         out["speechRecognitionSettings"] = (
-            capo_lex_models_v2.types.speech_recognition_settings.serialize_json(
+            capo_lex_models_v2.types.speech_recognition_settings._serialize_json(
                 value["speech_recognition_settings"]
             )
         )
@@ -109,7 +109,7 @@ def serialize_json(value: UpdateBotLocaleRequest) -> dict:
         import capo_lex_models_v2.types.generative_ai_settings
 
         out["generativeAISettings"] = (
-            capo_lex_models_v2.types.generative_ai_settings.serialize_json(
+            capo_lex_models_v2.types.generative_ai_settings._serialize_json(
                 value["generative_ai_settings"]
             )
         )
@@ -117,7 +117,7 @@ def serialize_json(value: UpdateBotLocaleRequest) -> dict:
         import capo_lex_models_v2.types.speech_detection_sensitivity
 
         out["speechDetectionSensitivity"] = (
-            capo_lex_models_v2.types.speech_detection_sensitivity.serialize_json(
+            capo_lex_models_v2.types.speech_detection_sensitivity._serialize_json(
                 value["speech_detection_sensitivity"]
             )
         )
@@ -125,7 +125,7 @@ def serialize_json(value: UpdateBotLocaleRequest) -> dict:
         import capo_lex_models_v2.types.speaker_diarization_settings
 
         out["speakerDiarizationSettings"] = (
-            capo_lex_models_v2.types.speaker_diarization_settings.serialize_json(
+            capo_lex_models_v2.types.speaker_diarization_settings._serialize_json(
                 value["speaker_diarization_settings"]
             )
         )

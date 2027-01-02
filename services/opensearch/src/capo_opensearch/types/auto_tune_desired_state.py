@@ -10,9 +10,9 @@ AutoTuneDesiredState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoTuneDesiredState) -> str:
+def _serialize_json(value: AutoTuneDesiredState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoTuneDesiredState:
+def _deserialize_json(data: str) -> AutoTuneDesiredState:
     return cast(AutoTuneDesiredState, data)

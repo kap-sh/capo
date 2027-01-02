@@ -39,14 +39,14 @@ class UpdateFunctionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFunctionRequest) -> dict:
+def _serialize_json(value: UpdateFunctionRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "target" in value:
         import capo_elementalinference.types.function_target
 
-        out["target"] = capo_elementalinference.types.function_target.serialize_json(
+        out["target"] = capo_elementalinference.types.function_target._serialize_json(
             value["target"]
         )
     if "request_expression" in value:
@@ -59,14 +59,14 @@ def serialize_json(value: UpdateFunctionRequest) -> dict:
         import capo_elementalinference.types.event_bridge_delivery_mode
 
         out["eventBridgeDelivery"] = (
-            capo_elementalinference.types.event_bridge_delivery_mode.serialize_json(
+            capo_elementalinference.types.event_bridge_delivery_mode._serialize_json(
                 value["event_bridge_delivery"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateFunctionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateFunctionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "request_expression" in value:
         out["request_expression"] = "*** Sensitive Data Redacted ***"

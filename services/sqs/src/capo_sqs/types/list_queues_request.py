@@ -20,7 +20,7 @@ class ListQueuesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListQueuesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListQueuesRequest) -> dict:
     out: dict = {}
     if "queue_name_prefix" in value:
         out["QueueNamePrefix"] = value["queue_name_prefix"]

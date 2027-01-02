@@ -17,6 +17,6 @@ class GetNotebookInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNotebookInput) -> dict:
+def _serialize_json(value: GetNotebookInput) -> dict:
     out: dict = {}
     return out

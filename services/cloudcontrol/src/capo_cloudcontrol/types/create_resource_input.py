@@ -28,7 +28,7 @@ class CreateResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateResourceInput) -> dict:
     out: dict = {}
     out["TypeName"] = value["type_name"]
     if "type_version_id" in value:
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: CreateResourceInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateResourceInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateResourceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "desired_state" in value:
         out["desired_state"] = "*** Sensitive Data Redacted ***"

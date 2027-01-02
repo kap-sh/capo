@@ -22,7 +22,7 @@ class UpdateRoleAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoleAliasRequest) -> dict:
+def _serialize_json(value: UpdateRoleAliasRequest) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["roleArn"] = value["role_arn"]

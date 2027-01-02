@@ -17,13 +17,13 @@ class ListAccessPreviewsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccessPreviewsResponse:
+def _deserialize_json(data: dict) -> ListAccessPreviewsResponse:
     out: ListAccessPreviewsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accessPreviews") is not None:
         import capo_accessanalyzer.types.access_previews_list
 
         out["access_previews"] = (
-            capo_accessanalyzer.types.access_previews_list.deserialize_json(
+            capo_accessanalyzer.types.access_previews_list._deserialize_json(
                 data["accessPreviews"]
             )
         )

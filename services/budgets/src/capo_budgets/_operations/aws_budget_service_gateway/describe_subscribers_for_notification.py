@@ -37,31 +37,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_budgets.errors.access_denied_exception.AccessDeniedException.from_aws_json_1_1(
+            raise capo_budgets.errors.access_denied_exception.AccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ExpiredNextTokenException":
-            raise capo_budgets.errors.expired_next_token_exception.ExpiredNextTokenException.from_aws_json_1_1(
+            raise capo_budgets.errors.expired_next_token_exception.ExpiredNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalErrorException":
-            raise capo_budgets.errors.internal_error_exception.InternalErrorException.from_aws_json_1_1(
+            raise capo_budgets.errors.internal_error_exception.InternalErrorException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidNextTokenException":
-            raise capo_budgets.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_budgets.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_budgets.errors.invalid_parameter_exception.InvalidParameterException.from_aws_json_1_1(
+            raise capo_budgets.errors.invalid_parameter_exception.InvalidParameterException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_budgets.errors.not_found_exception.NotFoundException.from_aws_json_1_1(
+            raise capo_budgets.errors.not_found_exception.NotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_budgets.errors.throttling_exception.ThrottlingException.from_aws_json_1_1(
+            raise capo_budgets.errors.throttling_exception.ThrottlingException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_budgets.types.describe_subscribers_for_notification_response.DescribeSubscribersForNotificationResponse:
-    out: capo_budgets.types.describe_subscribers_for_notification_response.DescribeSubscribersForNotificationResponse = capo_budgets.types.describe_subscribers_for_notification_response.deserialize_aws_json_1_1(
+    out: capo_budgets.types.describe_subscribers_for_notification_response.DescribeSubscribersForNotificationResponse = capo_budgets.types.describe_subscribers_for_notification_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_budgets.types.describe_subscribers_for_notification_response.DescribeSubscribersForNotificationResponse:
-    out: capo_budgets.types.describe_subscribers_for_notification_response.DescribeSubscribersForNotificationResponse = capo_budgets.types.describe_subscribers_for_notification_response.deserialize_aws_json_1_1(
+    out: capo_budgets.types.describe_subscribers_for_notification_response.DescribeSubscribersForNotificationResponse = capo_budgets.types.describe_subscribers_for_notification_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -133,7 +133,7 @@ def build_request(
         "AWSBudgetServiceGateway.DescribeSubscribersForNotification"
     )
     body: bytes | None = json.dumps(
-        capo_budgets.types.describe_subscribers_for_notification_request.serialize_aws_json_1_1(
+        capo_budgets.types.describe_subscribers_for_notification_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

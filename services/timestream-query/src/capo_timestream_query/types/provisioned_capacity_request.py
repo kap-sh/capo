@@ -19,14 +19,14 @@ class ProvisionedCapacityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ProvisionedCapacityRequest) -> dict:
+def _serialize_aws_json_1_0(value: ProvisionedCapacityRequest) -> dict:
     out: dict = {}
     out["TargetQueryTCU"] = value["target_query_tcu"]
     if "notification_configuration" in value:
         import capo_timestream_query.types.account_settings_notification_configuration
 
         out["NotificationConfiguration"] = (
-            capo_timestream_query.types.account_settings_notification_configuration.serialize_aws_json_1_0(
+            capo_timestream_query.types.account_settings_notification_configuration._serialize_aws_json_1_0(
                 value["notification_configuration"]
             )
         )

@@ -36,7 +36,7 @@ class TimeSeriesSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TimeSeriesSummary:
+def _deserialize_json(data: dict) -> TimeSeriesSummary:
     out: TimeSeriesSummary = {}  # type: ignore[typeddict-item]
     if data.get("assetId") is not None:
         out["asset_id"] = data["assetId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> TimeSeriesSummary:
     if data.get("dataType") is not None:
         import capo_iotsitewise.types.property_data_type
 
-        out["data_type"] = capo_iotsitewise.types.property_data_type.deserialize_json(
+        out["data_type"] = capo_iotsitewise.types.property_data_type._deserialize_json(
             data["dataType"]
         )
     else:
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> TimeSeriesSummary:
         import capo_iotsitewise.types.timestamp
 
         out["time_series_creation_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["timeSeriesCreationDate"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> TimeSeriesSummary:
         import capo_iotsitewise.types.timestamp
 
         out["time_series_last_update_date"] = (
-            capo_iotsitewise.types.timestamp.deserialize_json(
+            capo_iotsitewise.types.timestamp._deserialize_json(
                 data["timeSeriesLastUpdateDate"]
             )
         )

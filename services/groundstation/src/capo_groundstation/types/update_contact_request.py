@@ -24,7 +24,7 @@ class UpdateContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateContactRequest) -> dict:
+def _serialize_json(value: UpdateContactRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -32,7 +32,7 @@ def serialize_json(value: UpdateContactRequest) -> dict:
         import capo_groundstation.types.tracking_overrides
 
         out["trackingOverrides"] = (
-            capo_groundstation.types.tracking_overrides.serialize_json(
+            capo_groundstation.types.tracking_overrides._serialize_json(
                 value["tracking_overrides"]
             )
         )

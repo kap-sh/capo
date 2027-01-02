@@ -36,7 +36,7 @@ class NetworkConnectionAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnectionAction) -> dict:
+def _serialize_json(value: NetworkConnectionAction) -> dict:
     out: dict = {}
     if "connection_direction" in value:
         out["ConnectionDirection"] = value["connection_direction"]
@@ -44,7 +44,7 @@ def serialize_json(value: NetworkConnectionAction) -> dict:
         import capo_securityhub.types.action_remote_ip_details
 
         out["RemoteIpDetails"] = (
-            capo_securityhub.types.action_remote_ip_details.serialize_json(
+            capo_securityhub.types.action_remote_ip_details._serialize_json(
                 value["remote_ip_details"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: NetworkConnectionAction) -> dict:
         import capo_securityhub.types.action_remote_port_details
 
         out["RemotePortDetails"] = (
-            capo_securityhub.types.action_remote_port_details.serialize_json(
+            capo_securityhub.types.action_remote_port_details._serialize_json(
                 value["remote_port_details"]
             )
         )
@@ -60,7 +60,7 @@ def serialize_json(value: NetworkConnectionAction) -> dict:
         import capo_securityhub.types.action_local_port_details
 
         out["LocalPortDetails"] = (
-            capo_securityhub.types.action_local_port_details.serialize_json(
+            capo_securityhub.types.action_local_port_details._serialize_json(
                 value["local_port_details"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: NetworkConnectionAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConnectionAction:
+def _deserialize_json(data: dict) -> NetworkConnectionAction:
     out: NetworkConnectionAction = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionDirection") is not None:
         out["connection_direction"] = data["ConnectionDirection"]
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> NetworkConnectionAction:
         import capo_securityhub.types.action_remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_securityhub.types.action_remote_ip_details.deserialize_json(
+            capo_securityhub.types.action_remote_ip_details._deserialize_json(
                 data["RemoteIpDetails"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> NetworkConnectionAction:
         import capo_securityhub.types.action_remote_port_details
 
         out["remote_port_details"] = (
-            capo_securityhub.types.action_remote_port_details.deserialize_json(
+            capo_securityhub.types.action_remote_port_details._deserialize_json(
                 data["RemotePortDetails"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> NetworkConnectionAction:
         import capo_securityhub.types.action_local_port_details
 
         out["local_port_details"] = (
-            capo_securityhub.types.action_local_port_details.deserialize_json(
+            capo_securityhub.types.action_local_port_details._deserialize_json(
                 data["LocalPortDetails"]
             )
         )

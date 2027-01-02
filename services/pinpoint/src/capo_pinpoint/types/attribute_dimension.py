@@ -17,35 +17,35 @@ class AttributeDimension(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeDimension) -> dict:
+def _serialize_json(value: AttributeDimension) -> dict:
     out: dict = {}
     if "attribute_type" in value:
         import capo_pinpoint.types.attribute_type
 
-        out["AttributeType"] = capo_pinpoint.types.attribute_type.serialize_json(
+        out["AttributeType"] = capo_pinpoint.types.attribute_type._serialize_json(
             value["attribute_type"]
         )
     if "values" in value:
         import capo_pinpoint.types.list_of__string
 
-        out["Values"] = capo_pinpoint.types.list_of__string.serialize_json(
+        out["Values"] = capo_pinpoint.types.list_of__string._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AttributeDimension:
+def _deserialize_json(data: dict) -> AttributeDimension:
     out: AttributeDimension = {}  # type: ignore[typeddict-item]
     if data.get("AttributeType") is not None:
         import capo_pinpoint.types.attribute_type
 
-        out["attribute_type"] = capo_pinpoint.types.attribute_type.deserialize_json(
+        out["attribute_type"] = capo_pinpoint.types.attribute_type._deserialize_json(
             data["AttributeType"]
         )
     if data.get("Values") is not None:
         import capo_pinpoint.types.list_of__string
 
-        out["values"] = capo_pinpoint.types.list_of__string.deserialize_json(
+        out["values"] = capo_pinpoint.types.list_of__string._deserialize_json(
             data["Values"]
         )
     return out

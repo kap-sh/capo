@@ -10,5 +10,5 @@ DataProductStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DataProductStatus:
+def _deserialize_json(data: str) -> DataProductStatus:
     return cast(DataProductStatus, data)

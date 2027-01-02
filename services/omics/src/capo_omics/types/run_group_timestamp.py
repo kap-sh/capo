@@ -7,5 +7,5 @@ RunGroupTimestamp: TypeAlias = datetime.datetime
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RunGroupTimestamp:
+def _deserialize_json(data: str) -> RunGroupTimestamp:
     return datetime.datetime.fromisoformat(data.replace("Z", "+00:00"))

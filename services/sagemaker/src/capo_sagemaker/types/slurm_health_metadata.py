@@ -22,13 +22,13 @@ class SlurmHealthMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SlurmHealthMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> SlurmHealthMetadata:
     out: SlurmHealthMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Component") is not None:
         import capo_sagemaker.types.slurm_health_component
 
         out["component"] = (
-            capo_sagemaker.types.slurm_health_component.deserialize_aws_json_1_1(
+            capo_sagemaker.types.slurm_health_component._deserialize_aws_json_1_1(
                 data["Component"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlurmHealthMetadata:
         import capo_sagemaker.types.slurm_health_status
 
         out["status"] = (
-            capo_sagemaker.types.slurm_health_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.slurm_health_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlurmHealthMetadata:
         import capo_sagemaker.types.slurm_health_reason
 
         out["reason"] = (
-            capo_sagemaker.types.slurm_health_reason.deserialize_aws_json_1_1(
+            capo_sagemaker.types.slurm_health_reason._deserialize_aws_json_1_1(
                 data["Reason"]
             )
         )

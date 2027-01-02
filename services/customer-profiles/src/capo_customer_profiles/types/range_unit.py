@@ -6,9 +6,9 @@ RangeUnit: TypeAlias = Literal["DAYS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RangeUnit) -> str:
+def _serialize_json(value: RangeUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RangeUnit:
+def _deserialize_json(data: str) -> RangeUnit:
     return cast(RangeUnit, data)

@@ -11,18 +11,18 @@ __listOfDashAdditionalManifest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfDashAdditionalManifest) -> list:
+def _serialize_json(value: __listOfDashAdditionalManifest) -> list:
     import capo_mediaconvert.types.dash_additional_manifest
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconvert.types.dash_additional_manifest.serialize_json(item)
+            capo_mediaconvert.types.dash_additional_manifest._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> __listOfDashAdditionalManifest:
+def _deserialize_json(data: list) -> __listOfDashAdditionalManifest:
     import capo_mediaconvert.types.dash_additional_manifest
 
     out: __listOfDashAdditionalManifest = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> __listOfDashAdditionalManifest:
         if item is None:
             continue
         out.append(
-            capo_mediaconvert.types.dash_additional_manifest.deserialize_json(item)
+            capo_mediaconvert.types.dash_additional_manifest._deserialize_json(item)
         )
     return out

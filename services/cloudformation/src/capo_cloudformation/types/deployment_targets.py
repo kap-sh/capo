@@ -29,14 +29,14 @@ class DeploymentTargets(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeploymentTargets, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "accounts" in value:
         import capo_cloudformation.types.account_list
 
-        capo_cloudformation.types.account_list.serialize_query(
+        capo_cloudformation.types.account_list._serialize_query(
             value["accounts"], pairs, f"{key_prefix}Accounts"
         )
     if "accounts_url" in value:
@@ -44,7 +44,7 @@ def serialize_query(
     if "organizational_unit_ids" in value:
         import capo_cloudformation.types.organizational_unit_id_list
 
-        capo_cloudformation.types.organizational_unit_id_list.serialize_query(
+        capo_cloudformation.types.organizational_unit_id_list._serialize_query(
             value["organizational_unit_ids"],
             pairs,
             f"{key_prefix}OrganizationalUnitIds",
@@ -52,18 +52,18 @@ def serialize_query(
     if "account_filter_type" in value:
         import capo_cloudformation.types.account_filter_type
 
-        capo_cloudformation.types.account_filter_type.serialize_query(
+        capo_cloudformation.types.account_filter_type._serialize_query(
             value["account_filter_type"], pairs, f"{key_prefix}AccountFilterType"
         )
 
 
-def deserialize_query(el: Element) -> DeploymentTargets:
+def _deserialize_query(el: Element) -> DeploymentTargets:
     out: DeploymentTargets = {}  # type: ignore[typeddict-item]
     child_accounts = el.find("Accounts")
     if child_accounts is not None:
         import capo_cloudformation.types.account_list
 
-        out["accounts"] = capo_cloudformation.types.account_list.deserialize_query(
+        out["accounts"] = capo_cloudformation.types.account_list._deserialize_query(
             child_accounts
         )
     child_accounts_url = el.find("AccountsUrl")
@@ -74,7 +74,7 @@ def deserialize_query(el: Element) -> DeploymentTargets:
         import capo_cloudformation.types.organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_cloudformation.types.organizational_unit_id_list.deserialize_query(
+            capo_cloudformation.types.organizational_unit_id_list._deserialize_query(
                 child_organizational_unit_ids
             )
         )
@@ -83,7 +83,7 @@ def deserialize_query(el: Element) -> DeploymentTargets:
         import capo_cloudformation.types.account_filter_type
 
         out["account_filter_type"] = (
-            capo_cloudformation.types.account_filter_type.deserialize_query(
+            capo_cloudformation.types.account_filter_type._deserialize_query(
                 child_account_filter_type
             )
         )

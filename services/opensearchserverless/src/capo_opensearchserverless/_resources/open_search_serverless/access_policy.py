@@ -90,7 +90,7 @@ class AccessPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.create_access_policy_request.CreateAccessPolicyRequest = {
@@ -146,7 +146,7 @@ class AccessPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccessPolicy")
         )
         input_: capo_opensearchserverless.types.get_access_policy_request.GetAccessPolicyRequest = {
@@ -211,7 +211,7 @@ class AccessPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.update_access_policy_request.UpdateAccessPolicyRequest = {
@@ -274,7 +274,7 @@ class AccessPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessPolicy")
         )
         input_: capo_opensearchserverless.types.delete_access_policy_request.DeleteAccessPolicyRequest = {
@@ -332,7 +332,7 @@ class AccessPolicy:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessPolicies")
         )
         input_: capo_opensearchserverless.types.list_access_policies_request.ListAccessPoliciesRequest = {
@@ -404,7 +404,7 @@ class AsyncAccessPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.create_access_policy_request.CreateAccessPolicyRequest = {
@@ -461,7 +461,7 @@ class AsyncAccessPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetAccessPolicy")
         )
         input_: capo_opensearchserverless.types.get_access_policy_request.GetAccessPolicyRequest = {
@@ -527,7 +527,7 @@ class AsyncAccessPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAccessPolicy")
         )
         input_: capo_opensearchserverless.types.update_access_policy_request.UpdateAccessPolicyRequest = {
@@ -591,7 +591,7 @@ class AsyncAccessPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAccessPolicy")
         )
         input_: capo_opensearchserverless.types.delete_access_policy_request.DeleteAccessPolicyRequest = {
@@ -650,7 +650,7 @@ class AsyncAccessPolicy:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAccessPolicies")
         )
         input_: capo_opensearchserverless.types.list_access_policies_request.ListAccessPoliciesRequest = {

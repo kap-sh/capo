@@ -34,7 +34,7 @@ class ChangeBatchSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ChangeBatchSummary:
+def _deserialize_xml(el: Element) -> ChangeBatchSummary:
     out: ChangeBatchSummary = {}  # type: ignore[typeddict-item]
     child_change_id = el.find("ChangeId")
     if child_change_id is not None:
@@ -45,8 +45,10 @@ def deserialize_xml(el: Element) -> ChangeBatchSummary:
     if child_operation is not None:
         import capo_route_53.types.change_history_operation
 
-        out["operation"] = capo_route_53.types.change_history_operation.deserialize_xml(
-            child_operation
+        out["operation"] = (
+            capo_route_53.types.change_history_operation._deserialize_xml(
+                child_operation
+            )
         )
     else:
         import typing
@@ -58,7 +60,7 @@ def deserialize_xml(el: Element) -> ChangeBatchSummary:
     if child_submitted_at is not None:
         import capo_route_53.types.time_stamp
 
-        out["submitted_at"] = capo_route_53.types.time_stamp.deserialize_xml(
+        out["submitted_at"] = capo_route_53.types.time_stamp._deserialize_xml(
             child_submitted_at
         )
     else:

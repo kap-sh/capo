@@ -24,13 +24,13 @@ class ListAliasesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAliasesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListAliasesInput) -> dict:
     out: dict = {}
     if "routing_strategy_type" in value:
         import capo_gamelift.types.routing_strategy_type
 
         out["RoutingStrategyType"] = (
-            capo_gamelift.types.routing_strategy_type.serialize_aws_json_1_1(
+            capo_gamelift.types.routing_strategy_type._serialize_aws_json_1_1(
                 value["routing_strategy_type"]
             )
         )
@@ -44,13 +44,13 @@ def serialize_aws_json_1_1(value: ListAliasesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAliasesInput) -> dict:
+def _serialize_cbor(value: ListAliasesInput) -> dict:
     out: dict = {}
     if "routing_strategy_type" in value:
         import capo_gamelift.types.routing_strategy_type
 
         out["RoutingStrategyType"] = (
-            capo_gamelift.types.routing_strategy_type.serialize_cbor(
+            capo_gamelift.types.routing_strategy_type._serialize_cbor(
                 value["routing_strategy_type"]
             )
         )

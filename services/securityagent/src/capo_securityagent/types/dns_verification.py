@@ -20,7 +20,7 @@ class DnsVerification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DnsVerification:
+def _deserialize_json(data: dict) -> DnsVerification:
     out: DnsVerification = {}  # type: ignore[typeddict-item]
     if data.get("token") is not None:
         out["token"] = data["token"]
@@ -30,7 +30,7 @@ def deserialize_json(data: dict) -> DnsVerification:
         import capo_securityagent.types.dns_record_type
 
         out["dns_record_type"] = (
-            capo_securityagent.types.dns_record_type.deserialize_json(
+            capo_securityagent.types.dns_record_type._deserialize_json(
                 data["dnsRecordType"]
             )
         )

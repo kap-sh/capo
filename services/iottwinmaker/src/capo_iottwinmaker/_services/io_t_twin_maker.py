@@ -248,7 +248,7 @@ class IoTTwinMakerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IoTTwinMakerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -320,7 +320,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchPutPropertyValues")
         )
         input_: capo_iottwinmaker.types.batch_put_property_values_request.BatchPutPropertyValuesRequest = {
@@ -371,7 +371,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelMetadataTransferJob")
         )
         input_: capo_iottwinmaker.types.cancel_metadata_transfer_job_request.CancelMetadataTransferJobRequest = {
@@ -453,7 +453,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateComponentType")
         )
         input_: capo_iottwinmaker.types.create_component_type_request.CreateComponentTypeRequest = {
@@ -542,7 +542,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEntity")
         )
         input_: capo_iottwinmaker.types.create_entity_request.CreateEntityRequest = {
@@ -612,7 +612,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMetadataTransferJob")
         )
         input_: capo_iottwinmaker.types.create_metadata_transfer_job_request.CreateMetadataTransferJobRequest = {
@@ -683,7 +683,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScene")
         )
         input_: capo_iottwinmaker.types.create_scene_request.CreateSceneRequest = {
@@ -749,7 +749,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSyncJob")
         )
         input_: capo_iottwinmaker.types.create_sync_job_request.CreateSyncJobRequest = {
@@ -811,7 +811,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkspace")
         )
         input_: capo_iottwinmaker.types.create_workspace_request.CreateWorkspaceRequest = {
@@ -870,7 +870,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteComponentType")
         )
         input_: capo_iottwinmaker.types.delete_component_type_request.DeleteComponentTypeRequest = {
@@ -924,7 +924,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEntity")
         )
         input_: capo_iottwinmaker.types.delete_entity_request.DeleteEntityRequest = {
@@ -978,7 +978,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScene")
         )
         input_: capo_iottwinmaker.types.delete_scene_request.DeleteSceneRequest = {
@@ -1031,7 +1031,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSyncJob")
         )
         input_: capo_iottwinmaker.types.delete_sync_job_request.DeleteSyncJobRequest = {
@@ -1081,7 +1081,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkspace")
         )
         input_: capo_iottwinmaker.types.delete_workspace_request.DeleteWorkspaceRequest = {
@@ -1139,7 +1139,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteQuery")
         )
         input_: capo_iottwinmaker.types.execute_query_request.ExecuteQueryRequest = {
@@ -1223,7 +1223,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponentType")
         )
         input_: capo_iottwinmaker.types.get_component_type_request.GetComponentTypeRequest = {
@@ -1275,7 +1275,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEntity")
         )
         input_: capo_iottwinmaker.types.get_entity_request.GetEntityRequest = {
@@ -1325,7 +1325,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetadataTransferJob")
         )
         input_: capo_iottwinmaker.types.get_metadata_transfer_job_request.GetMetadataTransferJobRequest = {
@@ -1367,7 +1367,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPricingPlan")
         )
         input_: capo_iottwinmaker.types.get_pricing_plan_request.GetPricingPlanRequest = {}
@@ -1440,7 +1440,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPropertyValue")
         )
         input_: capo_iottwinmaker.types.get_property_value_request.GetPropertyValueRequest = {
@@ -1588,7 +1588,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPropertyValueHistory")
         )
         input_: capo_iottwinmaker.types.get_property_value_history_request.GetPropertyValueHistoryRequest = {
@@ -1722,7 +1722,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScene")
         )
         input_: capo_iottwinmaker.types.get_scene_request.GetSceneRequest = {
@@ -1775,7 +1775,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSyncJob")
         )
         input_: capo_iottwinmaker.types.get_sync_job_request.GetSyncJobRequest = {
@@ -1826,7 +1826,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkspace")
         )
         input_: capo_iottwinmaker.types.get_workspace_request.GetWorkspaceRequest = {
@@ -1885,7 +1885,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_iottwinmaker.types.list_components_request.ListComponentsRequest = {
@@ -1976,7 +1976,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponentTypes")
         )
         input_: capo_iottwinmaker.types.list_component_types_request.ListComponentTypesRequest = {
@@ -2064,7 +2064,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntities")
         )
         input_: capo_iottwinmaker.types.list_entities_request.ListEntitiesRequest = {
@@ -2156,7 +2156,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMetadataTransferJobs")
         )
         input_: capo_iottwinmaker.types.list_metadata_transfer_jobs_request.ListMetadataTransferJobsRequest = {
@@ -2252,7 +2252,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProperties")
         )
         input_: capo_iottwinmaker.types.list_properties_request.ListPropertiesRequest = {
@@ -2343,7 +2343,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScenes")
         )
         input_: capo_iottwinmaker.types.list_scenes_request.ListScenesRequest = {
@@ -2422,7 +2422,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSyncJobs")
         )
         input_: capo_iottwinmaker.types.list_sync_jobs_request.ListSyncJobsRequest = {
@@ -2511,7 +2511,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSyncResources")
         )
         input_: capo_iottwinmaker.types.list_sync_resources_request.ListSyncResourcesRequest = {
@@ -2596,7 +2596,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_iottwinmaker.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2650,7 +2650,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkspaces")
         )
         input_: capo_iottwinmaker.types.list_workspaces_request.ListWorkspacesRequest = {}
@@ -2721,7 +2721,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_iottwinmaker.types.tag_resource_request.TagResourceRequest = {
@@ -2770,7 +2770,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_iottwinmaker.types.untag_resource_request.UntagResourceRequest = {
@@ -2851,7 +2851,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateComponentType")
         )
         input_: capo_iottwinmaker.types.update_component_type_request.UpdateComponentTypeRequest = {
@@ -2937,7 +2937,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEntity")
         )
         input_: capo_iottwinmaker.types.update_entity_request.UpdateEntityRequest = {
@@ -3002,7 +3002,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePricingPlan")
         )
         input_: capo_iottwinmaker.types.update_pricing_plan_request.UpdatePricingPlanRequest = {
@@ -3067,7 +3067,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateScene")
         )
         input_: capo_iottwinmaker.types.update_scene_request.UpdateSceneRequest = {
@@ -3132,7 +3132,7 @@ class IoTTwinMakerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWorkspace")
         )
         input_: capo_iottwinmaker.types.update_workspace_request.UpdateWorkspaceRequest = {

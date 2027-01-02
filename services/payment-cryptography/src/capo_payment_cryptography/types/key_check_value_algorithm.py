@@ -11,9 +11,9 @@ KeyCheckValueAlgorithm: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeyCheckValueAlgorithm) -> str:
+def _serialize_aws_json_1_0(value: KeyCheckValueAlgorithm) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> KeyCheckValueAlgorithm:
+def _deserialize_aws_json_1_0(data: str) -> KeyCheckValueAlgorithm:
     return cast(KeyCheckValueAlgorithm, data)

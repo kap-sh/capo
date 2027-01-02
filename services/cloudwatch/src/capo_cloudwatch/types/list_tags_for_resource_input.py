@@ -16,7 +16,7 @@ class ListTagsForResourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListTagsForResourceInput) -> dict:
+def _serialize_aws_json_1_0(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceARN"] = value["resource_arn"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_0(value: ListTagsForResourceInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ListTagsForResourceInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,7 +33,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListTagsForResourceInput) -> dict:
+def _serialize_cbor(value: ListTagsForResourceInput) -> dict:
     out: dict = {}
     if "resource_arn" in value:
         out["ResourceARN"] = value["resource_arn"]

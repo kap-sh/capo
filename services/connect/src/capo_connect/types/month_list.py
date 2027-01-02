@@ -9,9 +9,9 @@ MonthList: TypeAlias = list["capo_connect.types.month.Month"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonthList) -> list:
+def _serialize_json(value: MonthList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> MonthList:
+def _deserialize_json(data: list) -> MonthList:
     return [item for item in data if item is not None]

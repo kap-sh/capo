@@ -10,9 +10,9 @@ H265AlternativeTransferFunction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265AlternativeTransferFunction) -> str:
+def _serialize_json(value: H265AlternativeTransferFunction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265AlternativeTransferFunction:
+def _deserialize_json(data: str) -> H265AlternativeTransferFunction:
     return cast(H265AlternativeTransferFunction, data)

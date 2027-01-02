@@ -7,5 +7,5 @@ AudioChunk: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AudioChunk:
+def _deserialize_json(data: str) -> AudioChunk:
     return base64.b64decode(data)

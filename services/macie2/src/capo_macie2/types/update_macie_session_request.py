@@ -19,18 +19,18 @@ class UpdateMacieSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMacieSessionRequest) -> dict:
+def _serialize_json(value: UpdateMacieSessionRequest) -> dict:
     out: dict = {}
     if "finding_publishing_frequency" in value:
         import capo_macie2.types.finding_publishing_frequency
 
         out["findingPublishingFrequency"] = (
-            capo_macie2.types.finding_publishing_frequency.serialize_json(
+            capo_macie2.types.finding_publishing_frequency._serialize_json(
                 value["finding_publishing_frequency"]
             )
         )
     if "status" in value:
         import capo_macie2.types.macie_status
 
-        out["status"] = capo_macie2.types.macie_status.serialize_json(value["status"])
+        out["status"] = capo_macie2.types.macie_status._serialize_json(value["status"])
     return out

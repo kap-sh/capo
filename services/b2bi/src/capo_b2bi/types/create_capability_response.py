@@ -34,7 +34,7 @@ class CreateCapabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateCapabilityResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateCapabilityResponse:
     out: CreateCapabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("capabilityId") is not None:
         out["capability_id"] = data["capabilityId"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateCapabilityResponse:
     if data.get("type") is not None:
         import capo_b2bi.types.capability_type
 
-        out["type"] = capo_b2bi.types.capability_type.deserialize_aws_json_1_0(
+        out["type"] = capo_b2bi.types.capability_type._deserialize_aws_json_1_0(
             data["type"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateCapabilityResponse:
         import capo_b2bi.types.capability_configuration
 
         out["configuration"] = (
-            capo_b2bi.types.capability_configuration.deserialize_aws_json_1_0(
+            capo_b2bi.types.capability_configuration._deserialize_aws_json_1_0(
                 data["configuration"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_0(data: dict) -> CreateCapabilityResponse:
         import capo_b2bi.types.instructions_documents
 
         out["instructions_documents"] = (
-            capo_b2bi.types.instructions_documents.deserialize_aws_json_1_0(
+            capo_b2bi.types.instructions_documents._deserialize_aws_json_1_0(
                 data["instructionsDocuments"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_b2bi.types.created_date
 
-        out["created_at"] = capo_b2bi.types.created_date.deserialize_aws_json_1_0(
+        out["created_at"] = capo_b2bi.types.created_date._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     else:

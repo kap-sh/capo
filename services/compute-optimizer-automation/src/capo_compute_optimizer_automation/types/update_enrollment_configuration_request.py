@@ -19,12 +19,12 @@ class UpdateEnrollmentConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateEnrollmentConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateEnrollmentConfigurationRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.enrollment_status
 
     out["status"] = (
-        capo_compute_optimizer_automation.types.enrollment_status.serialize_aws_json_1_0(
+        capo_compute_optimizer_automation.types.enrollment_status._serialize_aws_json_1_0(
             value["status"]
         )
     )
@@ -34,12 +34,12 @@ def serialize_aws_json_1_0(value: UpdateEnrollmentConfigurationRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateEnrollmentConfigurationRequest) -> dict:
+def _serialize_cbor(value: UpdateEnrollmentConfigurationRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer_automation.types.enrollment_status
 
     out["status"] = (
-        capo_compute_optimizer_automation.types.enrollment_status.serialize_cbor(
+        capo_compute_optimizer_automation.types.enrollment_status._serialize_cbor(
             value["status"]
         )
     )

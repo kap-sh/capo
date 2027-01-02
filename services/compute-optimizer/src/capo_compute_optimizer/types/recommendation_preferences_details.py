@@ -11,7 +11,7 @@ RecommendationPreferencesDetails: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RecommendationPreferencesDetails:
+def _deserialize_aws_json_1_0(data: list) -> RecommendationPreferencesDetails:
     import capo_compute_optimizer.types.recommendation_preferences_detail
 
     out: RecommendationPreferencesDetails = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendationPreferencesDetails:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.recommendation_preferences_detail.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_preferences_detail._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendationPreferencesDetails:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RecommendationPreferencesDetails:
+def _deserialize_cbor(data: list) -> RecommendationPreferencesDetails:
     import capo_compute_optimizer.types.recommendation_preferences_detail
 
     out: RecommendationPreferencesDetails = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> RecommendationPreferencesDetails:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.recommendation_preferences_detail.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_preferences_detail._deserialize_cbor(
                 item
             )
         )

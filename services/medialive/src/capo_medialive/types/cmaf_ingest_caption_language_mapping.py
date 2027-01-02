@@ -21,7 +21,7 @@ class CmafIngestCaptionLanguageMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafIngestCaptionLanguageMapping) -> dict:
+def _serialize_json(value: CmafIngestCaptionLanguageMapping) -> dict:
     out: dict = {}
     if "caption_channel" in value:
         out["captionChannel"] = value["caption_channel"]
@@ -30,7 +30,7 @@ def serialize_json(value: CmafIngestCaptionLanguageMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CmafIngestCaptionLanguageMapping:
+def _deserialize_json(data: dict) -> CmafIngestCaptionLanguageMapping:
     out: CmafIngestCaptionLanguageMapping = {}  # type: ignore[typeddict-item]
     if data.get("captionChannel") is not None:
         out["caption_channel"] = data["captionChannel"]

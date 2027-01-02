@@ -24,7 +24,7 @@ class UpdateLocationNfsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateLocationNfsRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateLocationNfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -34,14 +34,16 @@ def serialize_aws_json_1_1(value: UpdateLocationNfsRequest) -> dict:
     if "on_prem_config" in value:
         import capo_datasync.types.on_prem_config
 
-        out["OnPremConfig"] = capo_datasync.types.on_prem_config.serialize_aws_json_1_1(
-            value["on_prem_config"]
+        out["OnPremConfig"] = (
+            capo_datasync.types.on_prem_config._serialize_aws_json_1_1(
+                value["on_prem_config"]
+            )
         )
     if "mount_options" in value:
         import capo_datasync.types.nfs_mount_options
 
         out["MountOptions"] = (
-            capo_datasync.types.nfs_mount_options.serialize_aws_json_1_1(
+            capo_datasync.types.nfs_mount_options._serialize_aws_json_1_1(
                 value["mount_options"]
             )
         )
@@ -49,7 +51,7 @@ def serialize_aws_json_1_1(value: UpdateLocationNfsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateLocationNfsRequest) -> dict:
+def _serialize_cbor(value: UpdateLocationNfsRequest) -> dict:
     out: dict = {}
     out["LocationArn"] = value["location_arn"]
     if "subdirectory" in value:
@@ -59,13 +61,13 @@ def serialize_cbor(value: UpdateLocationNfsRequest) -> dict:
     if "on_prem_config" in value:
         import capo_datasync.types.on_prem_config
 
-        out["OnPremConfig"] = capo_datasync.types.on_prem_config.serialize_cbor(
+        out["OnPremConfig"] = capo_datasync.types.on_prem_config._serialize_cbor(
             value["on_prem_config"]
         )
     if "mount_options" in value:
         import capo_datasync.types.nfs_mount_options
 
-        out["MountOptions"] = capo_datasync.types.nfs_mount_options.serialize_cbor(
+        out["MountOptions"] = capo_datasync.types.nfs_mount_options._serialize_cbor(
             value["mount_options"]
         )
     return out

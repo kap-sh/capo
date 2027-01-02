@@ -14,7 +14,7 @@ class DeleteTaxRegistrationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTaxRegistrationRequest) -> dict:
+def _serialize_json(value: DeleteTaxRegistrationRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["accountId"] = value["account_id"]

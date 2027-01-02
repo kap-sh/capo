@@ -28,7 +28,7 @@ class AttributeSummary(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AttributeSummary:
+def _deserialize_ec2_query(el: Element) -> AttributeSummary:
     out: AttributeSummary = {}  # type: ignore[typeddict-item]
     child_attribute_name = el.find("attributeName")
     if child_attribute_name is not None:
@@ -51,7 +51,7 @@ def deserialize_ec2_query(el: Element) -> AttributeSummary:
         import capo_ec2.types.regional_summary_list
 
         out["regional_summaries"] = (
-            capo_ec2.types.regional_summary_list.deserialize_ec2_query(
+            capo_ec2.types.regional_summary_list._deserialize_ec2_query(
                 child_regional_summaries
             )
         )

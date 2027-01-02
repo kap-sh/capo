@@ -16,7 +16,7 @@ class ExportClientVpnClientConfigurationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ExportClientVpnClientConfigurationResult:
+def _deserialize_ec2_query(el: Element) -> ExportClientVpnClientConfigurationResult:
     out: ExportClientVpnClientConfigurationResult = {}  # type: ignore[typeddict-item]
     child_client_configuration = el.find("clientConfiguration")
     if child_client_configuration is not None:

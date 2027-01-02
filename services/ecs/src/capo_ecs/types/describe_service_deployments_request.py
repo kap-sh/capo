@@ -14,11 +14,11 @@ class DescribeServiceDeploymentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeServiceDeploymentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeServiceDeploymentsRequest) -> dict:
     out: dict = {}
     import capo_ecs.types.string_list
 
-    out["serviceDeploymentArns"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["serviceDeploymentArns"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["service_deployment_arns"]
     )
     return out

@@ -13,14 +13,14 @@ PredictiveScalingForecastValues: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PredictiveScalingForecastValues:
+def _deserialize_query(el: Element) -> PredictiveScalingForecastValues:
     out: PredictiveScalingForecastValues = []
     for child in el.findall("member"):
         out.append(float(child.text or ""))
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> PredictiveScalingForecastValues:
     out: PredictiveScalingForecastValues = []

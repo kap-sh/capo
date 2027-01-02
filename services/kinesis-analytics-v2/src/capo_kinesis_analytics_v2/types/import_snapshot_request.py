@@ -35,13 +35,13 @@ class ImportSnapshotRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportSnapshotRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportSnapshotRequest) -> dict:
     out: dict = {}
     out["SnapshotName"] = value["snapshot_name"]
     import capo_kinesis_analytics_v2.types.import_source_configuration
 
     out["ImportSourceConfiguration"] = (
-        capo_kinesis_analytics_v2.types.import_source_configuration.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.import_source_configuration._serialize_aws_json_1_1(
             value["import_source_configuration"]
         )
     )
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: ImportSnapshotRequest) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_encryption_configuration
 
         out["DestinationEncryptionConfiguration"] = (
-            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_encryption_configuration._serialize_aws_json_1_1(
                 value["destination_encryption_configuration"]
             )
         )
@@ -59,14 +59,14 @@ def serialize_aws_json_1_1(value: ImportSnapshotRequest) -> dict:
         import capo_kinesis_analytics_v2.types.snapshot_format
 
         out["SnapshotFormat"] = (
-            capo_kinesis_analytics_v2.types.snapshot_format.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.snapshot_format._serialize_aws_json_1_1(
                 value["snapshot_format"]
             )
         )
     if "tags" in value:
         import capo_kinesis_analytics_v2.types.tags
 
-        out["Tags"] = capo_kinesis_analytics_v2.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_kinesis_analytics_v2.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

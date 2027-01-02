@@ -22,12 +22,12 @@ class PrincipalRoleEntitlementDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrincipalRoleEntitlementDetails:
+def _deserialize_json(data: dict) -> PrincipalRoleEntitlementDetails:
     out: PrincipalRoleEntitlementDetails = {}  # type: ignore[typeddict-item]
     if data.get("principal") is not None:
         import capo_account_access.types.principal
 
-        out["principal"] = capo_account_access.types.principal.deserialize_json(
+        out["principal"] = capo_account_access.types.principal._deserialize_json(
             data["principal"]
         )
     else:

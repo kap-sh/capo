@@ -26,13 +26,13 @@ class GetEventPredictionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetEventPredictionResult:
     out: GetEventPredictionResult = {}  # type: ignore[typeddict-item]
     if data.get("modelScores") is not None:
         import capo_frauddetector.types.list_of_model_scores
 
         out["model_scores"] = (
-            capo_frauddetector.types.list_of_model_scores.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_model_scores._deserialize_aws_json_1_1(
                 data["modelScores"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionResult:
         import capo_frauddetector.types.list_of_rule_results
 
         out["rule_results"] = (
-            capo_frauddetector.types.list_of_rule_results.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_rule_results._deserialize_aws_json_1_1(
                 data["ruleResults"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetEventPredictionResult:
         import capo_frauddetector.types.list_of_external_model_outputs
 
         out["external_model_outputs"] = (
-            capo_frauddetector.types.list_of_external_model_outputs.deserialize_aws_json_1_1(
+            capo_frauddetector.types.list_of_external_model_outputs._deserialize_aws_json_1_1(
                 data["externalModelOutputs"]
             )
         )

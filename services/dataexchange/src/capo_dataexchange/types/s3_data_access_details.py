@@ -16,18 +16,18 @@ class S3DataAccessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DataAccessDetails) -> dict:
+def _serialize_json(value: S3DataAccessDetails) -> dict:
     out: dict = {}
     if "key_prefixes" in value:
         import capo_dataexchange.types.list_of__string
 
-        out["KeyPrefixes"] = capo_dataexchange.types.list_of__string.serialize_json(
+        out["KeyPrefixes"] = capo_dataexchange.types.list_of__string._serialize_json(
             value["key_prefixes"]
         )
     if "keys" in value:
         import capo_dataexchange.types.list_of__string
 
-        out["Keys"] = capo_dataexchange.types.list_of__string.serialize_json(
+        out["Keys"] = capo_dataexchange.types.list_of__string._serialize_json(
             value["keys"]
         )
     return out

@@ -9,21 +9,21 @@ JobDependencyList: TypeAlias = list["capo_batch.types.job_dependency.JobDependen
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobDependencyList) -> list:
+def _serialize_json(value: JobDependencyList) -> list:
     import capo_batch.types.job_dependency
 
     out: list = []
     for item in value:
-        out.append(capo_batch.types.job_dependency.serialize_json(item))
+        out.append(capo_batch.types.job_dependency._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> JobDependencyList:
+def _deserialize_json(data: list) -> JobDependencyList:
     import capo_batch.types.job_dependency
 
     out: JobDependencyList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_batch.types.job_dependency.deserialize_json(item))
+        out.append(capo_batch.types.job_dependency._deserialize_json(item))
     return out

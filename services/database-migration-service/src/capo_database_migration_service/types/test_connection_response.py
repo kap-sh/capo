@@ -16,13 +16,13 @@ class TestConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestConnectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> TestConnectionResponse:
     out: TestConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_database_migration_service.types.connection
 
         out["connection"] = (
-            capo_database_migration_service.types.connection.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.connection._deserialize_aws_json_1_1(
                 data["Connection"]
             )
         )

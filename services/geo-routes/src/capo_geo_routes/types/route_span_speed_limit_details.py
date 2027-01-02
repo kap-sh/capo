@@ -17,7 +17,7 @@ class RouteSpanSpeedLimitDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteSpanSpeedLimitDetails:
+def _deserialize_json(data: dict) -> RouteSpanSpeedLimitDetails:
     out: RouteSpanSpeedLimitDetails = {}  # type: ignore[typeddict-item]
     if data.get("MaxSpeed") is not None:
         out["max_speed"] = float(data["MaxSpeed"])
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> RouteSpanSpeedLimitDetails:
     return out
 
 
-def redact_sensitive(value: RouteSpanSpeedLimitDetails) -> dict[str, Any]:
+def _redact_sensitive(value: RouteSpanSpeedLimitDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "max_speed" in value:
         out["max_speed"] = "*** Sensitive Data Redacted ***"

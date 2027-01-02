@@ -45,7 +45,7 @@ class AwsDmsEndpointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDmsEndpointDetails) -> dict:
+def _serialize_json(value: AwsDmsEndpointDetails) -> dict:
     out: dict = {}
     if "certificate_arn" in value:
         out["CertificateArn"] = value["certificate_arn"]
@@ -76,7 +76,7 @@ def serialize_json(value: AwsDmsEndpointDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsDmsEndpointDetails:
+def _deserialize_json(data: dict) -> AwsDmsEndpointDetails:
     out: AwsDmsEndpointDetails = {}  # type: ignore[typeddict-item]
     if data.get("CertificateArn") is not None:
         out["certificate_arn"] = data["CertificateArn"]

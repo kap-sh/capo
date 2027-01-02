@@ -18,13 +18,13 @@ class CreateJourneyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJourneyRequest) -> dict:
+def _serialize_json(value: CreateJourneyRequest) -> dict:
     out: dict = {}
     if "write_journey_request" in value:
         import capo_pinpoint.types.write_journey_request
 
         out["WriteJourneyRequest"] = (
-            capo_pinpoint.types.write_journey_request.serialize_json(
+            capo_pinpoint.types.write_journey_request._serialize_json(
                 value["write_journey_request"]
             )
         )

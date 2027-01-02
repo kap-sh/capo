@@ -14,23 +14,23 @@ class ServiceOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceOptions) -> dict:
+def _serialize_json(value: ServiceOptions) -> dict:
     out: dict = {}
     if "supported_regions" in value:
         import capo_opensearch.types.regions_list
 
-        out["SupportedRegions"] = capo_opensearch.types.regions_list.serialize_json(
+        out["SupportedRegions"] = capo_opensearch.types.regions_list._serialize_json(
             value["supported_regions"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceOptions:
+def _deserialize_json(data: dict) -> ServiceOptions:
     out: ServiceOptions = {}  # type: ignore[typeddict-item]
     if data.get("SupportedRegions") is not None:
         import capo_opensearch.types.regions_list
 
-        out["supported_regions"] = capo_opensearch.types.regions_list.deserialize_json(
+        out["supported_regions"] = capo_opensearch.types.regions_list._deserialize_json(
             data["SupportedRegions"]
         )
     return out

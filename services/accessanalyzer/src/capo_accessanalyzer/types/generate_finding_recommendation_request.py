@@ -16,6 +16,6 @@ class GenerateFindingRecommendationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerateFindingRecommendationRequest) -> dict:
+def _serialize_json(value: GenerateFindingRecommendationRequest) -> dict:
     out: dict = {}
     return out

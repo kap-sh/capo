@@ -19,7 +19,7 @@ Envelope = TypedDict(
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Envelope:
+def _deserialize_aws_json_1_0(data: dict) -> Envelope:
     out: Envelope = {}  # type: ignore[typeddict-item]
     if data.get("Helo") is not None:
         out["helo"] = data["Helo"]
@@ -28,14 +28,14 @@ def deserialize_aws_json_1_0(data: dict) -> Envelope:
     if data.get("To") is not None:
         import capo_mailmanager.types.string_list
 
-        out["to"] = capo_mailmanager.types.string_list.deserialize_aws_json_1_0(
+        out["to"] = capo_mailmanager.types.string_list._deserialize_aws_json_1_0(
             data["To"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Envelope:
+def _deserialize_cbor(data: dict) -> Envelope:
     out: Envelope = {}  # type: ignore[typeddict-item]
     if data.get("Helo") is not None:
         out["helo"] = data["Helo"]
@@ -44,5 +44,5 @@ def deserialize_cbor(data: dict) -> Envelope:
     if data.get("To") is not None:
         import capo_mailmanager.types.string_list
 
-        out["to"] = capo_mailmanager.types.string_list.deserialize_cbor(data["To"])
+        out["to"] = capo_mailmanager.types.string_list._deserialize_cbor(data["To"])
     return out

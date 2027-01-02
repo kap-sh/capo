@@ -22,7 +22,7 @@ class UpdateCampaignAssetResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateCampaignAssetResponse:
+def _deserialize_cbor(data: dict) -> UpdateCampaignAssetResponse:
     out: UpdateCampaignAssetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -32,7 +32,7 @@ def deserialize_cbor(data: dict) -> UpdateCampaignAssetResponse:
         import capo_partnercentral_marketing.types.campaign_asset_state
 
         out["state"] = (
-            capo_partnercentral_marketing.types.campaign_asset_state.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_state._deserialize_cbor(
                 data["State"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> UpdateCampaignAssetResponse:
         import capo_partnercentral_marketing.types.activation_issue_list
 
         out["activation_issues"] = (
-            capo_partnercentral_marketing.types.activation_issue_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.activation_issue_list._deserialize_cbor(
                 data["ActivationIssues"]
             )
         )

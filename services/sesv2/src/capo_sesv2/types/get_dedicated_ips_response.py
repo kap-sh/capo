@@ -17,12 +17,12 @@ class GetDedicatedIpsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDedicatedIpsResponse:
+def _deserialize_json(data: dict) -> GetDedicatedIpsResponse:
     out: GetDedicatedIpsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DedicatedIps") is not None:
         import capo_sesv2.types.dedicated_ip_list
 
-        out["dedicated_ips"] = capo_sesv2.types.dedicated_ip_list.deserialize_json(
+        out["dedicated_ips"] = capo_sesv2.types.dedicated_ip_list._deserialize_json(
             data["DedicatedIps"]
         )
     if data.get("NextToken") is not None:

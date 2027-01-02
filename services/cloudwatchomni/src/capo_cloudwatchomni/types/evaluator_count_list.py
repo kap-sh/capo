@@ -11,12 +11,12 @@ EvaluatorCountList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EvaluatorCountList:
+def _deserialize_cbor(data: list) -> EvaluatorCountList:
     import capo_cloudwatchomni.types.evaluator_count
 
     out: EvaluatorCountList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.evaluator_count.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.evaluator_count._deserialize_cbor(item))
     return out

@@ -9,5 +9,5 @@ RegistryFilterName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryFilterName) -> str:
+def _serialize_json(value: RegistryFilterName) -> str:
     return value

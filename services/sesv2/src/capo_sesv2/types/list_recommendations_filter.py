@@ -13,12 +13,12 @@ ListRecommendationsFilter: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ListRecommendationsFilter) -> dict:
+def _serialize_json(input_to_serialize: ListRecommendationsFilter) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sesv2.types.list_recommendations_filter_key
 
-        out[capo_sesv2.types.list_recommendations_filter_key.serialize_json(key)] = (
+        out[capo_sesv2.types.list_recommendations_filter_key._serialize_json(key)] = (
             value
         )
     return out

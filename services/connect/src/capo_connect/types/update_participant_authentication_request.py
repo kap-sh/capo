@@ -28,7 +28,7 @@ class UpdateParticipantAuthenticationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateParticipantAuthenticationRequest) -> dict:
+def _serialize_json(value: UpdateParticipantAuthenticationRequest) -> dict:
     out: dict = {}
     out["State"] = value["state"]
     out["InstanceId"] = value["instance_id"]
@@ -41,7 +41,7 @@ def serialize_json(value: UpdateParticipantAuthenticationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateParticipantAuthenticationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateParticipantAuthenticationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code" in value:
         out["code"] = "*** Sensitive Data Redacted ***"

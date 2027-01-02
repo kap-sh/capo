@@ -10,9 +10,9 @@ VoiceEnhancementMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VoiceEnhancementMode) -> str:
+def _serialize_json(value: VoiceEnhancementMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VoiceEnhancementMode:
+def _deserialize_json(data: str) -> VoiceEnhancementMode:
     return cast(VoiceEnhancementMode, data)

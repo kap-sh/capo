@@ -11,7 +11,7 @@ PendingMaintenanceActionDetailsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PendingMaintenanceActionDetailsList:
+def _deserialize_json(data: list) -> PendingMaintenanceActionDetailsList:
     import capo_docdb_elastic.types.pending_maintenance_action_details
 
     out: PendingMaintenanceActionDetailsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PendingMaintenanceActionDetailsList:
         if item is None:
             continue
         out.append(
-            capo_docdb_elastic.types.pending_maintenance_action_details.deserialize_json(
+            capo_docdb_elastic.types.pending_maintenance_action_details._deserialize_json(
                 item
             )
         )

@@ -17,12 +17,12 @@ class ListPlansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPlansResponse:
+def _deserialize_json(data: dict) -> ListPlansResponse:
     out: ListPlansResponse = {}  # type: ignore[typeddict-item]
     if data.get("plans") is not None:
         import capo_appmonetization.types.plan_list
 
-        out["plans"] = capo_appmonetization.types.plan_list.deserialize_json(
+        out["plans"] = capo_appmonetization.types.plan_list._deserialize_json(
             data["plans"]
         )
     else:

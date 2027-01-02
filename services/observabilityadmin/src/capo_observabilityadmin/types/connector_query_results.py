@@ -19,12 +19,12 @@ ConnectorQueryResults: TypeAlias = ConnectorQueryResultsAzureMember | UnknownUni
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorQueryResults:
+def _deserialize_json(data: dict) -> ConnectorQueryResults:
     if data.get("Azure") is not None:
         import capo_observabilityadmin.types.azure_connector_query_results
 
         return {
-            "Azure": capo_observabilityadmin.types.azure_connector_query_results.deserialize_json(
+            "Azure": capo_observabilityadmin.types.azure_connector_query_results._deserialize_json(
                 data["Azure"]
             )
         }

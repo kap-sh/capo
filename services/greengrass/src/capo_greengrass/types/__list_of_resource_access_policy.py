@@ -11,21 +11,21 @@ __listOfResourceAccessPolicy: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfResourceAccessPolicy) -> list:
+def _serialize_json(value: __listOfResourceAccessPolicy) -> list:
     import capo_greengrass.types.resource_access_policy
 
     out: list = []
     for item in value:
-        out.append(capo_greengrass.types.resource_access_policy.serialize_json(item))
+        out.append(capo_greengrass.types.resource_access_policy._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfResourceAccessPolicy:
+def _deserialize_json(data: list) -> __listOfResourceAccessPolicy:
     import capo_greengrass.types.resource_access_policy
 
     out: __listOfResourceAccessPolicy = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrass.types.resource_access_policy.deserialize_json(item))
+        out.append(capo_greengrass.types.resource_access_policy._deserialize_json(item))
     return out

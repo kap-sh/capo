@@ -15,13 +15,13 @@ class MulticastSettingsCreateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MulticastSettingsCreateRequest) -> dict:
+def _serialize_json(value: MulticastSettingsCreateRequest) -> dict:
     out: dict = {}
     if "sources" in value:
         import capo_medialive.types.__list_of_multicast_source_create_request
 
         out["sources"] = (
-            capo_medialive.types.__list_of_multicast_source_create_request.serialize_json(
+            capo_medialive.types.__list_of_multicast_source_create_request._serialize_json(
                 value["sources"]
             )
         )

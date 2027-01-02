@@ -40,7 +40,7 @@ class SuiteDefinitionInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuiteDefinitionInformation:
+def _deserialize_json(data: dict) -> SuiteDefinitionInformation:
     out: SuiteDefinitionInformation = {}  # type: ignore[typeddict-item]
     if data.get("suiteDefinitionId") is not None:
         out["suite_definition_id"] = data["suiteDefinitionId"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> SuiteDefinitionInformation:
         import capo_iotdeviceadvisor.types.device_under_test_list
 
         out["default_devices"] = (
-            capo_iotdeviceadvisor.types.device_under_test_list.deserialize_json(
+            capo_iotdeviceadvisor.types.device_under_test_list._deserialize_json(
                 data["defaultDevices"]
             )
         )
@@ -61,13 +61,13 @@ def deserialize_json(data: dict) -> SuiteDefinitionInformation:
     if data.get("protocol") is not None:
         import capo_iotdeviceadvisor.types.protocol
 
-        out["protocol"] = capo_iotdeviceadvisor.types.protocol.deserialize_json(
+        out["protocol"] = capo_iotdeviceadvisor.types.protocol._deserialize_json(
             data["protocol"]
         )
     if data.get("createdAt") is not None:
         import capo_iotdeviceadvisor.types.timestamp
 
-        out["created_at"] = capo_iotdeviceadvisor.types.timestamp.deserialize_json(
+        out["created_at"] = capo_iotdeviceadvisor.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     return out

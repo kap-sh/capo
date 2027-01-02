@@ -24,18 +24,18 @@ class GetEc2DeepInspectionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEc2DeepInspectionConfigurationResponse:
+def _deserialize_json(data: dict) -> GetEc2DeepInspectionConfigurationResponse:
     out: GetEc2DeepInspectionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("packagePaths") is not None:
         import capo_inspector2.types.path_list
 
-        out["package_paths"] = capo_inspector2.types.path_list.deserialize_json(
+        out["package_paths"] = capo_inspector2.types.path_list._deserialize_json(
             data["packagePaths"]
         )
     if data.get("orgPackagePaths") is not None:
         import capo_inspector2.types.path_list
 
-        out["org_package_paths"] = capo_inspector2.types.path_list.deserialize_json(
+        out["org_package_paths"] = capo_inspector2.types.path_list._deserialize_json(
             data["orgPackagePaths"]
         )
     if data.get("status") is not None:

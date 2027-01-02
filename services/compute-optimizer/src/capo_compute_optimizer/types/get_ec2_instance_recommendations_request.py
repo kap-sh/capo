@@ -33,13 +33,13 @@ class GetEC2InstanceRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetEC2InstanceRecommendationsRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetEC2InstanceRecommendationsRequest) -> dict:
     out: dict = {}
     if "instance_arns" in value:
         import capo_compute_optimizer.types.instance_arns
 
         out["instanceArns"] = (
-            capo_compute_optimizer.types.instance_arns.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.instance_arns._serialize_aws_json_1_0(
                 value["instance_arns"]
             )
         )
@@ -50,14 +50,14 @@ def serialize_aws_json_1_0(value: GetEC2InstanceRecommendationsRequest) -> dict:
     if "filters" in value:
         import capo_compute_optimizer.types.filters
 
-        out["filters"] = capo_compute_optimizer.types.filters.serialize_aws_json_1_0(
+        out["filters"] = capo_compute_optimizer.types.filters._serialize_aws_json_1_0(
             value["filters"]
         )
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer.types.account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_0(value: GetEC2InstanceRecommendationsRequest) -> dict:
         import capo_compute_optimizer.types.recommendation_preferences
 
         out["recommendationPreferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_preferences._serialize_aws_json_1_0(
                 value["recommendation_preferences"]
             )
         )
@@ -73,13 +73,15 @@ def serialize_aws_json_1_0(value: GetEC2InstanceRecommendationsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEC2InstanceRecommendationsRequest) -> dict:
+def _serialize_cbor(value: GetEC2InstanceRecommendationsRequest) -> dict:
     out: dict = {}
     if "instance_arns" in value:
         import capo_compute_optimizer.types.instance_arns
 
-        out["instanceArns"] = capo_compute_optimizer.types.instance_arns.serialize_cbor(
-            value["instance_arns"]
+        out["instanceArns"] = (
+            capo_compute_optimizer.types.instance_arns._serialize_cbor(
+                value["instance_arns"]
+            )
         )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
@@ -88,20 +90,20 @@ def serialize_cbor(value: GetEC2InstanceRecommendationsRequest) -> dict:
     if "filters" in value:
         import capo_compute_optimizer.types.filters
 
-        out["filters"] = capo_compute_optimizer.types.filters.serialize_cbor(
+        out["filters"] = capo_compute_optimizer.types.filters._serialize_cbor(
             value["filters"]
         )
     if "account_ids" in value:
         import capo_compute_optimizer.types.account_ids
 
-        out["accountIds"] = capo_compute_optimizer.types.account_ids.serialize_cbor(
+        out["accountIds"] = capo_compute_optimizer.types.account_ids._serialize_cbor(
             value["account_ids"]
         )
     if "recommendation_preferences" in value:
         import capo_compute_optimizer.types.recommendation_preferences
 
         out["recommendationPreferences"] = (
-            capo_compute_optimizer.types.recommendation_preferences.serialize_cbor(
+            capo_compute_optimizer.types.recommendation_preferences._serialize_cbor(
                 value["recommendation_preferences"]
             )
         )

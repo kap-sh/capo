@@ -32,7 +32,7 @@ class OmniDashboardSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OmniDashboardSummary:
+def _deserialize_cbor(data: dict) -> OmniDashboardSummary:
     out: OmniDashboardSummary = {}  # type: ignore[typeddict-item]
     if data.get("dashboardId") is not None:
         out["dashboard_id"] = data["dashboardId"]
@@ -55,12 +55,12 @@ def deserialize_cbor(data: dict) -> OmniDashboardSummary:
     if data.get("tags") is not None:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.deserialize_cbor(data["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._deserialize_cbor(data["tags"])
     if data.get("createdAt") is not None:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> OmniDashboardSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["updatedAt"]
             )
         )

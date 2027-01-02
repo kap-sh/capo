@@ -25,14 +25,14 @@ class TemplateLinkedPolicyDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TemplateLinkedPolicyDefinition) -> dict:
+def _serialize_aws_json_1_0(value: TemplateLinkedPolicyDefinition) -> dict:
     out: dict = {}
     out["policyTemplateId"] = value["policy_template_id"]
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["principal"]
             )
         )
@@ -40,20 +40,20 @@ def serialize_aws_json_1_0(value: TemplateLinkedPolicyDefinition) -> dict:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.serialize_aws_json_1_0(
+            capo_verifiedpermissions.types.entity_identifier._serialize_aws_json_1_0(
                 value["resource"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TemplateLinkedPolicyDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: TemplateLinkedPolicyDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "principal" in value:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["principal"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["principal"]
             )
         )
@@ -61,7 +61,7 @@ def redact_sensitive(value: TemplateLinkedPolicyDefinition) -> dict[str, Any]:
         import capo_verifiedpermissions.types.entity_identifier
 
         out["resource"] = (
-            capo_verifiedpermissions.types.entity_identifier.redact_sensitive(
+            capo_verifiedpermissions.types.entity_identifier._redact_sensitive(
                 value["resource"]
             )
         )

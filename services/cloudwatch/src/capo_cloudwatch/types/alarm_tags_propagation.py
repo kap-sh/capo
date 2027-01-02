@@ -27,7 +27,7 @@ class AlarmTagsPropagation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AlarmTagsPropagation) -> dict:
+def _serialize_aws_json_1_0(value: AlarmTagsPropagation) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_0(value: AlarmTagsPropagation) -> dict:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["IncludedTagKeys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.serialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._serialize_aws_json_1_0(
                 value["included_tag_keys"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_0(value: AlarmTagsPropagation) -> dict:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["ExcludedTagKeys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.serialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._serialize_aws_json_1_0(
                 value["excluded_tag_keys"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AlarmTagsPropagation:
+def _deserialize_aws_json_1_0(data: dict) -> AlarmTagsPropagation:
     out: AlarmTagsPropagation = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmTagsPropagation:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["included_tag_keys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._deserialize_aws_json_1_0(
                 data["IncludedTagKeys"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmTagsPropagation:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["excluded_tag_keys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._deserialize_aws_json_1_0(
                 data["ExcludedTagKeys"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_0(data: dict) -> AlarmTagsPropagation:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AlarmTagsPropagation, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -83,18 +83,18 @@ def serialize_query(
     if "included_tag_keys" in value:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
-        capo_cloudwatch.types.alarm_tags_propagation_tag_keys.serialize_query(
+        capo_cloudwatch.types.alarm_tags_propagation_tag_keys._serialize_query(
             value["included_tag_keys"], pairs, f"{key_prefix}IncludedTagKeys"
         )
     if "excluded_tag_keys" in value:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
-        capo_cloudwatch.types.alarm_tags_propagation_tag_keys.serialize_query(
+        capo_cloudwatch.types.alarm_tags_propagation_tag_keys._serialize_query(
             value["excluded_tag_keys"], pairs, f"{key_prefix}ExcludedTagKeys"
         )
 
 
-def deserialize_query(el: Element) -> AlarmTagsPropagation:
+def _deserialize_query(el: Element) -> AlarmTagsPropagation:
     out: AlarmTagsPropagation = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> AlarmTagsPropagation:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["included_tag_keys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.deserialize_query(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._deserialize_query(
                 child_included_tag_keys
             )
         )
@@ -113,7 +113,7 @@ def deserialize_query(el: Element) -> AlarmTagsPropagation:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["excluded_tag_keys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.deserialize_query(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._deserialize_query(
                 child_excluded_tag_keys
             )
         )
@@ -121,7 +121,7 @@ def deserialize_query(el: Element) -> AlarmTagsPropagation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AlarmTagsPropagation) -> dict:
+def _serialize_cbor(value: AlarmTagsPropagation) -> dict:
     out: dict = {}
     if "enabled" in value:
         out["Enabled"] = value["enabled"]
@@ -129,7 +129,7 @@ def serialize_cbor(value: AlarmTagsPropagation) -> dict:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["IncludedTagKeys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.serialize_cbor(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._serialize_cbor(
                 value["included_tag_keys"]
             )
         )
@@ -137,14 +137,14 @@ def serialize_cbor(value: AlarmTagsPropagation) -> dict:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["ExcludedTagKeys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.serialize_cbor(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._serialize_cbor(
                 value["excluded_tag_keys"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AlarmTagsPropagation:
+def _deserialize_cbor(data: dict) -> AlarmTagsPropagation:
     out: AlarmTagsPropagation = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -152,7 +152,7 @@ def deserialize_cbor(data: dict) -> AlarmTagsPropagation:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["included_tag_keys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.deserialize_cbor(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._deserialize_cbor(
                 data["IncludedTagKeys"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_cbor(data: dict) -> AlarmTagsPropagation:
         import capo_cloudwatch.types.alarm_tags_propagation_tag_keys
 
         out["excluded_tag_keys"] = (
-            capo_cloudwatch.types.alarm_tags_propagation_tag_keys.deserialize_cbor(
+            capo_cloudwatch.types.alarm_tags_propagation_tag_keys._deserialize_cbor(
                 data["ExcludedTagKeys"]
             )
         )

@@ -21,7 +21,7 @@ class S3TablesIntegration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> S3TablesIntegration:
+def _deserialize_aws_json_1_1(data: dict) -> S3TablesIntegration:
     out: S3TablesIntegration = {}  # type: ignore[typeddict-item]
     if data.get("datasourceName") is not None:
         out["datasource_name"] = data["datasourceName"]

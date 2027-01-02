@@ -118,7 +118,7 @@ class Template:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_network_security_manager.types.create_template_input.CreateTemplateInput = {
@@ -184,7 +184,7 @@ class Template:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_network_security_manager.types.get_template_input.GetTemplateInput = {
@@ -257,7 +257,7 @@ class Template:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_network_security_manager.types.update_template_input.UpdateTemplateInput = {
@@ -319,7 +319,7 @@ class Template:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_network_security_manager.types.delete_template_input.DeleteTemplateInput = {
@@ -389,7 +389,7 @@ class Template:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_network_security_manager.types.list_templates_input.ListTemplatesInput = {}
@@ -459,7 +459,7 @@ class Template:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplateSnapshot")
         )
         input_: capo_network_security_manager.types.create_template_snapshot_input.CreateTemplateSnapshotInput = {
@@ -527,7 +527,7 @@ class Template:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplateSnapshots")
         )
         input_: capo_network_security_manager.types.list_template_snapshots_input.ListTemplateSnapshotsInput = {
@@ -613,7 +613,7 @@ class AsyncTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplate")
         )
         input_: capo_network_security_manager.types.create_template_input.CreateTemplateInput = {
@@ -680,7 +680,7 @@ class AsyncTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTemplate")
         )
         input_: capo_network_security_manager.types.get_template_input.GetTemplateInput = {
@@ -754,7 +754,7 @@ class AsyncTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTemplate")
         )
         input_: capo_network_security_manager.types.update_template_input.UpdateTemplateInput = {
@@ -817,7 +817,7 @@ class AsyncTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTemplate")
         )
         input_: capo_network_security_manager.types.delete_template_input.DeleteTemplateInput = {
@@ -888,7 +888,7 @@ class AsyncTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplates")
         )
         input_: capo_network_security_manager.types.list_templates_input.ListTemplatesInput = {}
@@ -959,7 +959,7 @@ class AsyncTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTemplateSnapshot")
         )
         input_: capo_network_security_manager.types.create_template_snapshot_input.CreateTemplateSnapshotInput = {
@@ -1028,7 +1028,7 @@ class AsyncTemplate:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTemplateSnapshots")
         )
         input_: capo_network_security_manager.types.list_template_snapshots_input.ListTemplateSnapshotsInput = {

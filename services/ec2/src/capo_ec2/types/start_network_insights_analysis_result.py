@@ -18,14 +18,14 @@ class StartNetworkInsightsAnalysisResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> StartNetworkInsightsAnalysisResult:
+def _deserialize_ec2_query(el: Element) -> StartNetworkInsightsAnalysisResult:
     out: StartNetworkInsightsAnalysisResult = {}  # type: ignore[typeddict-item]
     child_network_insights_analysis = el.find("networkInsightsAnalysis")
     if child_network_insights_analysis is not None:
         import capo_ec2.types.network_insights_analysis
 
         out["network_insights_analysis"] = (
-            capo_ec2.types.network_insights_analysis.deserialize_ec2_query(
+            capo_ec2.types.network_insights_analysis._deserialize_ec2_query(
                 child_network_insights_analysis
             )
         )

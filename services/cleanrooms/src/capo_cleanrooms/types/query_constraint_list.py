@@ -11,12 +11,12 @@ QueryConstraintList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryConstraintList:
+def _deserialize_json(data: list) -> QueryConstraintList:
     import capo_cleanrooms.types.query_constraint
 
     out: QueryConstraintList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanrooms.types.query_constraint.deserialize_json(item))
+        out.append(capo_cleanrooms.types.query_constraint._deserialize_json(item))
     return out

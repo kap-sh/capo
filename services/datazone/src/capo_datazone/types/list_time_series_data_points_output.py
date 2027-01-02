@@ -19,13 +19,13 @@ class ListTimeSeriesDataPointsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTimeSeriesDataPointsOutput:
+def _deserialize_json(data: dict) -> ListTimeSeriesDataPointsOutput:
     out: ListTimeSeriesDataPointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.time_series_data_point_summary_form_output_list
 
         out["items"] = (
-            capo_datazone.types.time_series_data_point_summary_form_output_list.deserialize_json(
+            capo_datazone.types.time_series_data_point_summary_form_output_list._deserialize_json(
                 data["items"]
             )
         )

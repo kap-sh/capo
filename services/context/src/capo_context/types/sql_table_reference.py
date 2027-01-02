@@ -19,7 +19,7 @@ SqlTableReference: TypeAlias = SqlTableReferenceGlueTableArnMember | UnknownUnio
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SqlTableReference) -> dict:
+def _serialize_cbor(value: SqlTableReference) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SqlTableReference: cannot serialize unknown variant {value['$unknown']['name']!r}"

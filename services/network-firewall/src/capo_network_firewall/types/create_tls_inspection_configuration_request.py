@@ -29,13 +29,13 @@ class CreateTLSInspectionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateTLSInspectionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
     out["TLSInspectionConfigurationName"] = value["tls_inspection_configuration_name"]
     import capo_network_firewall.types.tls_inspection_configuration
 
     out["TLSInspectionConfiguration"] = (
-        capo_network_firewall.types.tls_inspection_configuration.serialize_aws_json_1_0(
+        capo_network_firewall.types.tls_inspection_configuration._serialize_aws_json_1_0(
             value["tls_inspection_configuration"]
         )
     )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_0(value: CreateTLSInspectionConfigurationRequest) -> di
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "encryption_configuration" in value:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._serialize_aws_json_1_0(
                 value["encryption_configuration"]
             )
         )
@@ -59,13 +59,13 @@ def serialize_aws_json_1_0(value: CreateTLSInspectionConfigurationRequest) -> di
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateTLSInspectionConfigurationRequest) -> dict:
+def _serialize_cbor(value: CreateTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
     out["TLSInspectionConfigurationName"] = value["tls_inspection_configuration_name"]
     import capo_network_firewall.types.tls_inspection_configuration
 
     out["TLSInspectionConfiguration"] = (
-        capo_network_firewall.types.tls_inspection_configuration.serialize_cbor(
+        capo_network_firewall.types.tls_inspection_configuration._serialize_cbor(
             value["tls_inspection_configuration"]
         )
     )
@@ -74,12 +74,14 @@ def serialize_cbor(value: CreateTLSInspectionConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_network_firewall.types.tag_list
 
-        out["Tags"] = capo_network_firewall.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_network_firewall.types.tag_list._serialize_cbor(
+            value["tags"]
+        )
     if "encryption_configuration" in value:
         import capo_network_firewall.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_network_firewall.types.encryption_configuration.serialize_cbor(
+            capo_network_firewall.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

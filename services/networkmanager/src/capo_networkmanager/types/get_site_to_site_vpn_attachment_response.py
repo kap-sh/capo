@@ -16,13 +16,13 @@ class GetSiteToSiteVpnAttachmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSiteToSiteVpnAttachmentResponse:
+def _deserialize_json(data: dict) -> GetSiteToSiteVpnAttachmentResponse:
     out: GetSiteToSiteVpnAttachmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("SiteToSiteVpnAttachment") is not None:
         import capo_networkmanager.types.site_to_site_vpn_attachment
 
         out["site_to_site_vpn_attachment"] = (
-            capo_networkmanager.types.site_to_site_vpn_attachment.deserialize_json(
+            capo_networkmanager.types.site_to_site_vpn_attachment._deserialize_json(
                 data["SiteToSiteVpnAttachment"]
             )
         )

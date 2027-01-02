@@ -17,16 +17,16 @@ class CreateMemberRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMemberRequest) -> dict:
+def _serialize_json(value: CreateMemberRequest) -> dict:
     out: dict = {}
     if "account" in value:
         import capo_macie2.types.account_detail
 
-        out["account"] = capo_macie2.types.account_detail.serialize_json(
+        out["account"] = capo_macie2.types.account_detail._serialize_json(
             value["account"]
         )
     if "tags" in value:
         import capo_macie2.types.tag_map
 
-        out["tags"] = capo_macie2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_macie2.types.tag_map._serialize_json(value["tags"])
     return out

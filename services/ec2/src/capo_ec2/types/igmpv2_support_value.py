@@ -11,19 +11,19 @@ Igmpv2SupportValue: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def to_ec2_query_text(value: Igmpv2SupportValue) -> str:
+def _to_ec2_query_text(value: Igmpv2SupportValue) -> str:
     return value
 
 
-def from_ec2_query_text(text: str) -> Igmpv2SupportValue:
+def _from_ec2_query_text(text: str) -> Igmpv2SupportValue:
     return cast(Igmpv2SupportValue, text)
 
 
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: Igmpv2SupportValue, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_ec2_query_text(value)))
+    pairs.append((prefix, _to_ec2_query_text(value)))
 
 
-def deserialize_ec2_query(el: Element) -> Igmpv2SupportValue:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> Igmpv2SupportValue:
+    return _from_ec2_query_text(el.text or "")

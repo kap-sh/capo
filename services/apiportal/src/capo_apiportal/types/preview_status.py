@@ -10,5 +10,5 @@ PreviewStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PreviewStatus:
+def _deserialize_json(data: str) -> PreviewStatus:
     return cast(PreviewStatus, data)

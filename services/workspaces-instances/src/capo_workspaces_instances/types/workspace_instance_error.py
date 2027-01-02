@@ -11,7 +11,7 @@ class WorkspaceInstanceError(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkspaceInstanceError:
+def _deserialize_aws_json_1_0(data: dict) -> WorkspaceInstanceError:
     out: WorkspaceInstanceError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkspaceInstanceError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkspaceInstanceError:
+def _deserialize_cbor(data: dict) -> WorkspaceInstanceError:
     out: WorkspaceInstanceError = {}  # type: ignore[typeddict-item]
     if data.get("ErrorCode") is not None:
         out["error_code"] = data["ErrorCode"]

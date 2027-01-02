@@ -19,7 +19,7 @@ class Ulimit(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ulimit) -> dict:
+def _serialize_json(value: Ulimit) -> dict:
     out: dict = {}
     if "hard_limit" in value:
         out["hardLimit"] = value["hard_limit"]
@@ -30,7 +30,7 @@ def serialize_json(value: Ulimit) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Ulimit:
+def _deserialize_json(data: dict) -> Ulimit:
     out: Ulimit = {}  # type: ignore[typeddict-item]
     if data.get("hardLimit") is not None:
         out["hard_limit"] = data["hardLimit"]

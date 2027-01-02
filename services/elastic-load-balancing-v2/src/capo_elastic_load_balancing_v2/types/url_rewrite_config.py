@@ -18,26 +18,26 @@ class UrlRewriteConfig(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UrlRewriteConfig, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "rewrites" in value:
         import capo_elastic_load_balancing_v2.types.rewrite_config_list
 
-        capo_elastic_load_balancing_v2.types.rewrite_config_list.serialize_query(
+        capo_elastic_load_balancing_v2.types.rewrite_config_list._serialize_query(
             value["rewrites"], pairs, f"{key_prefix}Rewrites"
         )
 
 
-def deserialize_query(el: Element) -> UrlRewriteConfig:
+def _deserialize_query(el: Element) -> UrlRewriteConfig:
     out: UrlRewriteConfig = {}  # type: ignore[typeddict-item]
     child_rewrites = el.find("Rewrites")
     if child_rewrites is not None:
         import capo_elastic_load_balancing_v2.types.rewrite_config_list
 
         out["rewrites"] = (
-            capo_elastic_load_balancing_v2.types.rewrite_config_list.deserialize_query(
+            capo_elastic_load_balancing_v2.types.rewrite_config_list._deserialize_query(
                 child_rewrites
             )
         )

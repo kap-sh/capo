@@ -11,7 +11,7 @@ PullThroughCacheRuleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PullThroughCacheRuleList:
+def _deserialize_aws_json_1_1(data: list) -> PullThroughCacheRuleList:
     import capo_ecr.types.pull_through_cache_rule
 
     out: PullThroughCacheRuleList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PullThroughCacheRuleList:
         if item is None:
             continue
         out.append(
-            capo_ecr.types.pull_through_cache_rule.deserialize_aws_json_1_1(item)
+            capo_ecr.types.pull_through_cache_rule._deserialize_aws_json_1_1(item)
         )
     return out

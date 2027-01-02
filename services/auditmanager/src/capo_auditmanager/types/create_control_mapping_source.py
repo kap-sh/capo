@@ -39,7 +39,7 @@ class CreateControlMappingSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateControlMappingSource) -> dict:
+def _serialize_json(value: CreateControlMappingSource) -> dict:
     out: dict = {}
     if "source_name" in value:
         out["sourceName"] = value["source_name"]
@@ -49,27 +49,27 @@ def serialize_json(value: CreateControlMappingSource) -> dict:
         import capo_auditmanager.types.source_set_up_option
 
         out["sourceSetUpOption"] = (
-            capo_auditmanager.types.source_set_up_option.serialize_json(
+            capo_auditmanager.types.source_set_up_option._serialize_json(
                 value["source_set_up_option"]
             )
         )
     if "source_type" in value:
         import capo_auditmanager.types.source_type
 
-        out["sourceType"] = capo_auditmanager.types.source_type.serialize_json(
+        out["sourceType"] = capo_auditmanager.types.source_type._serialize_json(
             value["source_type"]
         )
     if "source_keyword" in value:
         import capo_auditmanager.types.source_keyword
 
-        out["sourceKeyword"] = capo_auditmanager.types.source_keyword.serialize_json(
+        out["sourceKeyword"] = capo_auditmanager.types.source_keyword._serialize_json(
             value["source_keyword"]
         )
     if "source_frequency" in value:
         import capo_auditmanager.types.source_frequency
 
         out["sourceFrequency"] = (
-            capo_auditmanager.types.source_frequency.serialize_json(
+            capo_auditmanager.types.source_frequency._serialize_json(
                 value["source_frequency"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: CreateControlMappingSource) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateControlMappingSource) -> dict[str, Any]:
+def _redact_sensitive(value: CreateControlMappingSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "troubleshooting_text" in value:
         out["troubleshooting_text"] = "*** Sensitive Data Redacted ***"

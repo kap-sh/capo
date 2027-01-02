@@ -16,7 +16,7 @@ class ArgoCdAwsIdcConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArgoCdAwsIdcConfigRequest) -> dict:
+def _serialize_json(value: ArgoCdAwsIdcConfigRequest) -> dict:
     out: dict = {}
     out["idcInstanceArn"] = value["idc_instance_arn"]
     if "idc_region" in value:

@@ -17,7 +17,7 @@ class EphemerisResponseData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EphemerisResponseData:
+def _deserialize_json(data: dict) -> EphemerisResponseData:
     out: EphemerisResponseData = {}  # type: ignore[typeddict-item]
     if data.get("ephemerisId") is not None:
         out["ephemeris_id"] = data["ephemerisId"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> EphemerisResponseData:
         import capo_groundstation.types.ephemeris_type
 
         out["ephemeris_type"] = (
-            capo_groundstation.types.ephemeris_type.deserialize_json(
+            capo_groundstation.types.ephemeris_type._deserialize_json(
                 data["ephemerisType"]
             )
         )

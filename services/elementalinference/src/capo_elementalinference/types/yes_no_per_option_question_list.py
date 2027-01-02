@@ -11,20 +11,20 @@ YesNoPerOptionQuestionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: YesNoPerOptionQuestionList) -> list:
+def _serialize_json(value: YesNoPerOptionQuestionList) -> list:
     import capo_elementalinference.types.yes_no_per_option_question
 
     out: list = []
     for item in value:
         out.append(
-            capo_elementalinference.types.yes_no_per_option_question.serialize_json(
+            capo_elementalinference.types.yes_no_per_option_question._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> YesNoPerOptionQuestionList:
+def _deserialize_json(data: list) -> YesNoPerOptionQuestionList:
     import capo_elementalinference.types.yes_no_per_option_question
 
     out: YesNoPerOptionQuestionList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> YesNoPerOptionQuestionList:
         if item is None:
             continue
         out.append(
-            capo_elementalinference.types.yes_no_per_option_question.deserialize_json(
+            capo_elementalinference.types.yes_no_per_option_question._deserialize_json(
                 item
             )
         )

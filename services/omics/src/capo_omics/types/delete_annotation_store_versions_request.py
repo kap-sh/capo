@@ -18,9 +18,9 @@ class DeleteAnnotationStoreVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteAnnotationStoreVersionsRequest) -> dict:
+def _serialize_json(value: DeleteAnnotationStoreVersionsRequest) -> dict:
     out: dict = {}
     import capo_omics.types.version_list
 
-    out["versions"] = capo_omics.types.version_list.serialize_json(value["versions"])
+    out["versions"] = capo_omics.types.version_list._serialize_json(value["versions"])
     return out

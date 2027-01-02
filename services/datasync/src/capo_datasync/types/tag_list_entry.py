@@ -17,7 +17,7 @@ class TagListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagListEntry) -> dict:
+def _serialize_aws_json_1_1(value: TagListEntry) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "value" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: TagListEntry) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TagListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> TagListEntry:
     out: TagListEntry = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> TagListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TagListEntry) -> dict:
+def _serialize_cbor(value: TagListEntry) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "value" in value:
@@ -45,7 +45,7 @@ def serialize_cbor(value: TagListEntry) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> TagListEntry:
+def _deserialize_cbor(data: dict) -> TagListEntry:
     out: TagListEntry = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

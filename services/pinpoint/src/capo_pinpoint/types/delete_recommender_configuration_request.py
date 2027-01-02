@@ -14,6 +14,6 @@ class DeleteRecommenderConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRecommenderConfigurationRequest) -> dict:
+def _serialize_json(value: DeleteRecommenderConfigurationRequest) -> dict:
     out: dict = {}
     return out

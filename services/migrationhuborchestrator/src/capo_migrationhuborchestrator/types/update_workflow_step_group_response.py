@@ -31,7 +31,7 @@ class UpdateWorkflowStepGroupResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateWorkflowStepGroupResponse:
+def _deserialize_json(data: dict) -> UpdateWorkflowStepGroupResponse:
     out: UpdateWorkflowStepGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("workflowId") is not None:
         out["workflow_id"] = data["workflowId"]
@@ -44,20 +44,20 @@ def deserialize_json(data: dict) -> UpdateWorkflowStepGroupResponse:
     if data.get("tools") is not None:
         import capo_migrationhuborchestrator.types.tools_list
 
-        out["tools"] = capo_migrationhuborchestrator.types.tools_list.deserialize_json(
+        out["tools"] = capo_migrationhuborchestrator.types.tools_list._deserialize_json(
             data["tools"]
         )
     if data.get("next") is not None:
         import capo_migrationhuborchestrator.types.string_list
 
-        out["next"] = capo_migrationhuborchestrator.types.string_list.deserialize_json(
+        out["next"] = capo_migrationhuborchestrator.types.string_list._deserialize_json(
             data["next"]
         )
     if data.get("previous") is not None:
         import capo_migrationhuborchestrator.types.string_list
 
         out["previous"] = (
-            capo_migrationhuborchestrator.types.string_list.deserialize_json(
+            capo_migrationhuborchestrator.types.string_list._deserialize_json(
                 data["previous"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> UpdateWorkflowStepGroupResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )

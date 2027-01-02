@@ -20,7 +20,7 @@ class ListBatchSegmentJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBatchSegmentJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListBatchSegmentJobsRequest) -> dict:
     out: dict = {}
     if "solution_version_arn" in value:
         out["solutionVersionArn"] = value["solution_version_arn"]

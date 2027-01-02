@@ -19,13 +19,13 @@ class ListDomainsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDomainsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListDomainsResponse:
     out: ListDomainsResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainSummaries") is not None:
         import capo_voice_id.types.domain_summaries
 
         out["domain_summaries"] = (
-            capo_voice_id.types.domain_summaries.deserialize_aws_json_1_0(
+            capo_voice_id.types.domain_summaries._deserialize_aws_json_1_0(
                 data["DomainSummaries"]
             )
         )
@@ -34,12 +34,14 @@ def deserialize_aws_json_1_0(data: dict) -> ListDomainsResponse:
     return out
 
 
-def redact_sensitive(value: ListDomainsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDomainsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "domain_summaries" in value:
         import capo_voice_id.types.domain_summaries
 
-        out["domain_summaries"] = capo_voice_id.types.domain_summaries.redact_sensitive(
-            value["domain_summaries"]
+        out["domain_summaries"] = (
+            capo_voice_id.types.domain_summaries._redact_sensitive(
+                value["domain_summaries"]
+            )
         )
     return out

@@ -20,7 +20,7 @@ class StopExecutionInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopExecutionInput) -> dict:
+def _serialize_aws_json_1_0(value: StopExecutionInput) -> dict:
     out: dict = {}
     out["executionArn"] = value["execution_arn"]
     if "error" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: StopExecutionInput) -> dict:
     return out
 
 
-def redact_sensitive(value: StopExecutionInput) -> dict[str, Any]:
+def _redact_sensitive(value: StopExecutionInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "error" in value:
         out["error"] = "*** Sensitive Data Redacted ***"

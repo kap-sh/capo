@@ -9,10 +9,10 @@ SnapshotFilters: TypeAlias = list["capo_fsx.types.snapshot_filter.SnapshotFilter
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SnapshotFilters) -> list:
+def _serialize_aws_json_1_1(value: SnapshotFilters) -> list:
     import capo_fsx.types.snapshot_filter
 
     out: list = []
     for item in value:
-        out.append(capo_fsx.types.snapshot_filter.serialize_aws_json_1_1(item))
+        out.append(capo_fsx.types.snapshot_filter._serialize_aws_json_1_1(item))
     return out

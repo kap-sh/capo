@@ -19,38 +19,38 @@ class CrossRegionCopyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossRegionCopyConfiguration) -> dict:
+def _serialize_json(value: CrossRegionCopyConfiguration) -> dict:
     out: dict = {}
     if "copy_interval" in value:
         import capo_dlm.types.copy_interval
 
-        out["CopyInterval"] = capo_dlm.types.copy_interval.serialize_json(
+        out["CopyInterval"] = capo_dlm.types.copy_interval._serialize_json(
             value["copy_interval"]
         )
     if "destinations" in value:
         import capo_dlm.types.cross_region_copy_destination_list
 
         out["Destinations"] = (
-            capo_dlm.types.cross_region_copy_destination_list.serialize_json(
+            capo_dlm.types.cross_region_copy_destination_list._serialize_json(
                 value["destinations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CrossRegionCopyConfiguration:
+def _deserialize_json(data: dict) -> CrossRegionCopyConfiguration:
     out: CrossRegionCopyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CopyInterval") is not None:
         import capo_dlm.types.copy_interval
 
-        out["copy_interval"] = capo_dlm.types.copy_interval.deserialize_json(
+        out["copy_interval"] = capo_dlm.types.copy_interval._deserialize_json(
             data["CopyInterval"]
         )
     if data.get("Destinations") is not None:
         import capo_dlm.types.cross_region_copy_destination_list
 
         out["destinations"] = (
-            capo_dlm.types.cross_region_copy_destination_list.deserialize_json(
+            capo_dlm.types.cross_region_copy_destination_list._deserialize_json(
                 data["Destinations"]
             )
         )

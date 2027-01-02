@@ -29,7 +29,7 @@ class InventoryItemSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryItemSchema:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryItemSchema:
     out: InventoryItemSchema = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryItemSchema:
         import capo_ssm.types.inventory_item_attribute_list
 
         out["attributes"] = (
-            capo_ssm.types.inventory_item_attribute_list.deserialize_aws_json_1_1(
+            capo_ssm.types.inventory_item_attribute_list._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )

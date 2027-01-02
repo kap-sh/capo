@@ -21,14 +21,14 @@ class DisableCapacityManagerResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DisableCapacityManagerResult:
+def _deserialize_ec2_query(el: Element) -> DisableCapacityManagerResult:
     out: DisableCapacityManagerResult = {}  # type: ignore[typeddict-item]
     child_capacity_manager_status = el.find("capacityManagerStatus")
     if child_capacity_manager_status is not None:
         import capo_ec2.types.capacity_manager_status
 
         out["capacity_manager_status"] = (
-            capo_ec2.types.capacity_manager_status.deserialize_ec2_query(
+            capo_ec2.types.capacity_manager_status._deserialize_ec2_query(
                 child_capacity_manager_status
             )
         )

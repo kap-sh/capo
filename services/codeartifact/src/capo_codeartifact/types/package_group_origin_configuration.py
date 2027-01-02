@@ -16,13 +16,13 @@ class PackageGroupOriginConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageGroupOriginConfiguration:
+def _deserialize_json(data: dict) -> PackageGroupOriginConfiguration:
     out: PackageGroupOriginConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("restrictions") is not None:
         import capo_codeartifact.types.package_group_origin_restrictions
 
         out["restrictions"] = (
-            capo_codeartifact.types.package_group_origin_restrictions.deserialize_json(
+            capo_codeartifact.types.package_group_origin_restrictions._deserialize_json(
                 data["restrictions"]
             )
         )

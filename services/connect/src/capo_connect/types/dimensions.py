@@ -39,23 +39,23 @@ class Dimensions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Dimensions:
+def _deserialize_json(data: dict) -> Dimensions:
     out: Dimensions = {}  # type: ignore[typeddict-item]
     if data.get("Queue") is not None:
         import capo_connect.types.queue_reference
 
-        out["queue"] = capo_connect.types.queue_reference.deserialize_json(
+        out["queue"] = capo_connect.types.queue_reference._deserialize_json(
             data["Queue"]
         )
     if data.get("Channel") is not None:
         import capo_connect.types.channel
 
-        out["channel"] = capo_connect.types.channel.deserialize_json(data["Channel"])
+        out["channel"] = capo_connect.types.channel._deserialize_json(data["Channel"])
     if data.get("RoutingProfile") is not None:
         import capo_connect.types.routing_profile_reference
 
         out["routing_profile"] = (
-            capo_connect.types.routing_profile_reference.deserialize_json(
+            capo_connect.types.routing_profile_reference._deserialize_json(
                 data["RoutingProfile"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Dimensions:
         import capo_connect.types.agent_status_identifier
 
         out["agent_status"] = (
-            capo_connect.types.agent_status_identifier.deserialize_json(
+            capo_connect.types.agent_status_identifier._deserialize_json(
                 data["AgentStatus"]
             )
         )

@@ -39,7 +39,7 @@ class EbsOptimizedInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> EbsOptimizedInfo:
+def _deserialize_ec2_query(el: Element) -> EbsOptimizedInfo:
     out: EbsOptimizedInfo = {}  # type: ignore[typeddict-item]
     child_baseline_bandwidth_in_mbps = el.find("baselineBandwidthInMbps")
     if child_baseline_bandwidth_in_mbps is not None:

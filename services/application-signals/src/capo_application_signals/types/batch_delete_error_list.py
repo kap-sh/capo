@@ -11,7 +11,7 @@ BatchDeleteErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteErrorList:
+def _deserialize_json(data: list) -> BatchDeleteErrorList:
     import capo_application_signals.types.batch_delete_error
 
     out: BatchDeleteErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchDeleteErrorList:
         if item is None:
             continue
         out.append(
-            capo_application_signals.types.batch_delete_error.deserialize_json(item)
+            capo_application_signals.types.batch_delete_error._deserialize_json(item)
         )
     return out

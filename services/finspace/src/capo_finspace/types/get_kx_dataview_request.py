@@ -20,6 +20,6 @@ class GetKxDataviewRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetKxDataviewRequest) -> dict:
+def _serialize_json(value: GetKxDataviewRequest) -> dict:
     out: dict = {}
     return out

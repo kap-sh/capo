@@ -32,14 +32,14 @@ class AcceptPageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceptPageRequest) -> dict:
+def _serialize_aws_json_1_1(value: AcceptPageRequest) -> dict:
     out: dict = {}
     out["PageId"] = value["page_id"]
     if "contact_channel_id" in value:
         out["ContactChannelId"] = value["contact_channel_id"]
     import capo_ssm_contacts.types.accept_type
 
-    out["AcceptType"] = capo_ssm_contacts.types.accept_type.serialize_aws_json_1_1(
+    out["AcceptType"] = capo_ssm_contacts.types.accept_type._serialize_aws_json_1_1(
         value["accept_type"]
     )
     if "note" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: AcceptPageRequest) -> dict:
         import capo_ssm_contacts.types.accept_code_validation
 
         out["AcceptCodeValidation"] = (
-            capo_ssm_contacts.types.accept_code_validation.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.accept_code_validation._serialize_aws_json_1_1(
                 value["accept_code_validation"]
             )
         )

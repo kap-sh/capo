@@ -41,7 +41,7 @@ class NetworkProfile(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkProfile:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkProfile:
     out: NetworkProfile = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkProfile:
         import capo_device_farm.types.network_profile_type
 
         out["type"] = (
-            capo_device_farm.types.network_profile_type.deserialize_aws_json_1_1(
+            capo_device_farm.types.network_profile_type._deserialize_aws_json_1_1(
                 data["type"]
             )
         )

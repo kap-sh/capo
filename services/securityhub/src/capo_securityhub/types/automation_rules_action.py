@@ -21,13 +21,13 @@ class AutomationRulesAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomationRulesAction) -> dict:
+def _serialize_json(value: AutomationRulesAction) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_securityhub.types.automation_rules_action_type
 
         out["Type"] = (
-            capo_securityhub.types.automation_rules_action_type.serialize_json(
+            capo_securityhub.types.automation_rules_action_type._serialize_json(
                 value["type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: AutomationRulesAction) -> dict:
         import capo_securityhub.types.automation_rules_finding_fields_update
 
         out["FindingFieldsUpdate"] = (
-            capo_securityhub.types.automation_rules_finding_fields_update.serialize_json(
+            capo_securityhub.types.automation_rules_finding_fields_update._serialize_json(
                 value["finding_fields_update"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomationRulesAction:
+def _deserialize_json(data: dict) -> AutomationRulesAction:
     out: AutomationRulesAction = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_securityhub.types.automation_rules_action_type
 
         out["type"] = (
-            capo_securityhub.types.automation_rules_action_type.deserialize_json(
+            capo_securityhub.types.automation_rules_action_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> AutomationRulesAction:
         import capo_securityhub.types.automation_rules_finding_fields_update
 
         out["finding_fields_update"] = (
-            capo_securityhub.types.automation_rules_finding_fields_update.deserialize_json(
+            capo_securityhub.types.automation_rules_finding_fields_update._deserialize_json(
                 data["FindingFieldsUpdate"]
             )
         )

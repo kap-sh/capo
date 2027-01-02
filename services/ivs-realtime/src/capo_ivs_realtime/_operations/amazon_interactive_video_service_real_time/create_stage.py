@@ -37,19 +37,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_ivs_realtime.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "PendingVerification":
-            raise capo_ivs_realtime.errors.pending_verification.PendingVerification.from_json(
+            raise capo_ivs_realtime.errors.pending_verification.PendingVerification._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_ivs_realtime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_ivs_realtime.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_ivs_realtime.errors.validation_exception.ValidationException.from_json(
+            raise capo_ivs_realtime.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -60,7 +60,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_ivs_realtime.types.create_stage_response.CreateStageResponse:
     out: capo_ivs_realtime.types.create_stage_response.CreateStageResponse = (
-        capo_ivs_realtime.types.create_stage_response.deserialize_json(
+        capo_ivs_realtime.types.create_stage_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -71,7 +71,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_ivs_realtime.types.create_stage_response.CreateStageResponse:
     out: capo_ivs_realtime.types.create_stage_response.CreateStageResponse = (
-        capo_ivs_realtime.types.create_stage_response.deserialize_json(
+        capo_ivs_realtime.types.create_stage_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -122,7 +122,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_ivs_realtime.types.create_stage_request.serialize_json(input_),
+        capo_ivs_realtime.types.create_stage_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

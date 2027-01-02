@@ -22,18 +22,18 @@ class EbsSnapshotConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsSnapshotConfiguration) -> dict:
+def _serialize_json(value: EbsSnapshotConfiguration) -> dict:
     out: dict = {}
     if "user_ids" in value:
         import capo_accessanalyzer.types.ebs_user_id_list
 
-        out["userIds"] = capo_accessanalyzer.types.ebs_user_id_list.serialize_json(
+        out["userIds"] = capo_accessanalyzer.types.ebs_user_id_list._serialize_json(
             value["user_ids"]
         )
     if "groups" in value:
         import capo_accessanalyzer.types.ebs_group_list
 
-        out["groups"] = capo_accessanalyzer.types.ebs_group_list.serialize_json(
+        out["groups"] = capo_accessanalyzer.types.ebs_group_list._serialize_json(
             value["groups"]
         )
     if "kms_key_id" in value:
@@ -41,18 +41,18 @@ def serialize_json(value: EbsSnapshotConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EbsSnapshotConfiguration:
+def _deserialize_json(data: dict) -> EbsSnapshotConfiguration:
     out: EbsSnapshotConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("userIds") is not None:
         import capo_accessanalyzer.types.ebs_user_id_list
 
-        out["user_ids"] = capo_accessanalyzer.types.ebs_user_id_list.deserialize_json(
+        out["user_ids"] = capo_accessanalyzer.types.ebs_user_id_list._deserialize_json(
             data["userIds"]
         )
     if data.get("groups") is not None:
         import capo_accessanalyzer.types.ebs_group_list
 
-        out["groups"] = capo_accessanalyzer.types.ebs_group_list.deserialize_json(
+        out["groups"] = capo_accessanalyzer.types.ebs_group_list._deserialize_json(
             data["groups"]
         )
     if data.get("kmsKeyId") is not None:

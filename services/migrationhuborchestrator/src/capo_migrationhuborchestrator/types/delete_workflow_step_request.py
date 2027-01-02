@@ -22,6 +22,6 @@ class DeleteWorkflowStepRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteWorkflowStepRequest) -> dict:
+def _serialize_json(value: DeleteWorkflowStepRequest) -> dict:
     out: dict = {}
     return out

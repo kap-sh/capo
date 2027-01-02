@@ -48,14 +48,14 @@ VpcEncryptionControlExclusions = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
+def _deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
     out: VpcEncryptionControlExclusions = {}  # type: ignore[typeddict-item]
     child_internet_gateway = el.find("internetGateway")
     if child_internet_gateway is not None:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["internet_gateway"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_internet_gateway
             )
         )
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["egress_only_internet_gateway"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_egress_only_internet_gateway
             )
         )
@@ -73,7 +73,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["nat_gateway"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_nat_gateway
             )
         )
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["virtual_private_gateway"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_virtual_private_gateway
             )
         )
@@ -91,7 +91,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["vpc_peering"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_vpc_peering
             )
         )
@@ -100,7 +100,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["lambda"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_lambda
             )
         )
@@ -109,7 +109,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["vpc_lattice"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_vpc_lattice
             )
         )
@@ -118,7 +118,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["elastic_file_system"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_elastic_file_system
             )
         )
@@ -127,7 +127,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["global_accelerator"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_global_accelerator
             )
         )
@@ -136,7 +136,7 @@ def deserialize_ec2_query(el: Element) -> VpcEncryptionControlExclusions:
         import capo_ec2.types.vpc_encryption_control_exclusion
 
         out["api_gateway_v2"] = (
-            capo_ec2.types.vpc_encryption_control_exclusion.deserialize_ec2_query(
+            capo_ec2.types.vpc_encryption_control_exclusion._deserialize_ec2_query(
                 child_api_gateway_v2
             )
         )

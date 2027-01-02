@@ -17,13 +17,13 @@ class RxNormTrait(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RxNormTrait:
+def _deserialize_aws_json_1_1(data: dict) -> RxNormTrait:
     out: RxNormTrait = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehendmedical.types.rx_norm_trait_name
 
         out["name"] = (
-            capo_comprehendmedical.types.rx_norm_trait_name.deserialize_aws_json_1_1(
+            capo_comprehendmedical.types.rx_norm_trait_name._deserialize_aws_json_1_1(
                 data["Name"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> RxNormTrait:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RxNormTrait:
+def _deserialize_cbor(data: dict) -> RxNormTrait:
     out: RxNormTrait = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehendmedical.types.rx_norm_trait_name
 
-        out["name"] = capo_comprehendmedical.types.rx_norm_trait_name.deserialize_cbor(
+        out["name"] = capo_comprehendmedical.types.rx_norm_trait_name._deserialize_cbor(
             data["Name"]
         )
     if data.get("Score") is not None:

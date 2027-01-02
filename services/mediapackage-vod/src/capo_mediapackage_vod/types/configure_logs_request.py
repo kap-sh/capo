@@ -18,13 +18,13 @@ class ConfigureLogsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigureLogsRequest) -> dict:
+def _serialize_json(value: ConfigureLogsRequest) -> dict:
     out: dict = {}
     if "egress_access_logs" in value:
         import capo_mediapackage_vod.types.egress_access_logs
 
         out["egressAccessLogs"] = (
-            capo_mediapackage_vod.types.egress_access_logs.serialize_json(
+            capo_mediapackage_vod.types.egress_access_logs._serialize_json(
                 value["egress_access_logs"]
             )
         )

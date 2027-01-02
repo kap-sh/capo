@@ -14,7 +14,7 @@ class CreateDatasetExportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDatasetExportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDatasetExportJobResponse:
     out: CreateDatasetExportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetExportJobArn") is not None:
         out["dataset_export_job_arn"] = data["datasetExportJobArn"]

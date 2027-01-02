@@ -11,7 +11,7 @@ AcknowledgeQueueRecordsResultEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AcknowledgeQueueRecordsResultEntryList:
+def _deserialize_aws_json_1_1(data: list) -> AcknowledgeQueueRecordsResultEntryList:
     import capo_kinesis.types.acknowledge_queue_records_result_entry
 
     out: AcknowledgeQueueRecordsResultEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AcknowledgeQueueRecordsResultEntryLi
         if item is None:
             continue
         out.append(
-            capo_kinesis.types.acknowledge_queue_records_result_entry.deserialize_aws_json_1_1(
+            capo_kinesis.types.acknowledge_queue_records_result_entry._deserialize_aws_json_1_1(
                 item
             )
         )

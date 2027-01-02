@@ -27,7 +27,7 @@ class LFTagExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LFTagExpression:
+def _deserialize_json(data: dict) -> LFTagExpression:
     out: LFTagExpression = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> LFTagExpression:
     if data.get("Expression") is not None:
         import capo_lakeformation.types.expression
 
-        out["expression"] = capo_lakeformation.types.expression.deserialize_json(
+        out["expression"] = capo_lakeformation.types.expression._deserialize_json(
             data["Expression"]
         )
     return out

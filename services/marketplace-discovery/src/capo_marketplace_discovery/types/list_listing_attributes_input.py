@@ -26,7 +26,7 @@ class ListListingAttributesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListListingAttributesInput) -> dict:
+def _serialize_json(value: ListListingAttributesInput) -> dict:
     out: dict = {}
     if "locale" in value:
         out["locale"] = value["locale"]
@@ -34,7 +34,7 @@ def serialize_json(value: ListListingAttributesInput) -> dict:
     import capo_marketplace_discovery.types.listing_attribute_type_list
 
     out["attributeTypes"] = (
-        capo_marketplace_discovery.types.listing_attribute_type_list.serialize_json(
+        capo_marketplace_discovery.types.listing_attribute_type_list._serialize_json(
             value["attribute_types"]
         )
     )

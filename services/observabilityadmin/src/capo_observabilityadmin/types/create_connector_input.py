@@ -28,12 +28,12 @@ class CreateConnectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorInput) -> dict:
+def _serialize_json(value: CreateConnectorInput) -> dict:
     out: dict = {}
     import capo_observabilityadmin.types.connector_configuration
 
     out["ConnectorConfiguration"] = (
-        capo_observabilityadmin.types.connector_configuration.serialize_json(
+        capo_observabilityadmin.types.connector_configuration._serialize_json(
             value["connector_configuration"]
         )
     )
@@ -42,7 +42,7 @@ def serialize_json(value: CreateConnectorInput) -> dict:
     if "tags" in value:
         import capo_observabilityadmin.types.tag_map_input
 
-        out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+        out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
             value["tags"]
         )
     if "client_token" in value:
@@ -50,7 +50,7 @@ def serialize_json(value: CreateConnectorInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateConnectorInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateConnectorInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

@@ -29,11 +29,11 @@ class UpdateDynamicThingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDynamicThingGroupRequest) -> dict:
+def _serialize_json(value: UpdateDynamicThingGroupRequest) -> dict:
     out: dict = {}
     import capo_iot.types.thing_group_properties
 
-    out["thingGroupProperties"] = capo_iot.types.thing_group_properties.serialize_json(
+    out["thingGroupProperties"] = capo_iot.types.thing_group_properties._serialize_json(
         value["thing_group_properties"]
     )
     if "expected_version" in value:

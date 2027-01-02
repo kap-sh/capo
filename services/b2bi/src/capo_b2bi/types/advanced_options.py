@@ -14,23 +14,23 @@ class AdvancedOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AdvancedOptions) -> dict:
+def _serialize_aws_json_1_0(value: AdvancedOptions) -> dict:
     out: dict = {}
     if "x12" in value:
         import capo_b2bi.types.x12_advanced_options
 
-        out["x12"] = capo_b2bi.types.x12_advanced_options.serialize_aws_json_1_0(
+        out["x12"] = capo_b2bi.types.x12_advanced_options._serialize_aws_json_1_0(
             value["x12"]
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AdvancedOptions:
+def _deserialize_aws_json_1_0(data: dict) -> AdvancedOptions:
     out: AdvancedOptions = {}  # type: ignore[typeddict-item]
     if data.get("x12") is not None:
         import capo_b2bi.types.x12_advanced_options
 
-        out["x12"] = capo_b2bi.types.x12_advanced_options.deserialize_aws_json_1_0(
+        out["x12"] = capo_b2bi.types.x12_advanced_options._deserialize_aws_json_1_0(
             data["x12"]
         )
     return out

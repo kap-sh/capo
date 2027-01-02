@@ -41,20 +41,20 @@ class KxVolume(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KxVolume:
+def _deserialize_json(data: dict) -> KxVolume:
     out: KxVolume = {}  # type: ignore[typeddict-item]
     if data.get("volumeName") is not None:
         out["volume_name"] = data["volumeName"]
     if data.get("volumeType") is not None:
         import capo_finspace.types.kx_volume_type
 
-        out["volume_type"] = capo_finspace.types.kx_volume_type.deserialize_json(
+        out["volume_type"] = capo_finspace.types.kx_volume_type._deserialize_json(
             data["volumeType"]
         )
     if data.get("status") is not None:
         import capo_finspace.types.kx_volume_status
 
-        out["status"] = capo_finspace.types.kx_volume_status.deserialize_json(
+        out["status"] = capo_finspace.types.kx_volume_status._deserialize_json(
             data["status"]
         )
     if data.get("description") is not None:
@@ -64,25 +64,29 @@ def deserialize_json(data: dict) -> KxVolume:
     if data.get("azMode") is not None:
         import capo_finspace.types.kx_az_mode
 
-        out["az_mode"] = capo_finspace.types.kx_az_mode.deserialize_json(data["azMode"])
+        out["az_mode"] = capo_finspace.types.kx_az_mode._deserialize_json(
+            data["azMode"]
+        )
     if data.get("availabilityZoneIds") is not None:
         import capo_finspace.types.availability_zone_ids
 
         out["availability_zone_ids"] = (
-            capo_finspace.types.availability_zone_ids.deserialize_json(
+            capo_finspace.types.availability_zone_ids._deserialize_json(
                 data["availabilityZoneIds"]
             )
         )
     if data.get("createdTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["created_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
+        out["created_timestamp"] = capo_finspace.types.timestamp._deserialize_json(
             data["createdTimestamp"]
         )
     if data.get("lastModifiedTimestamp") is not None:
         import capo_finspace.types.timestamp
 
-        out["last_modified_timestamp"] = capo_finspace.types.timestamp.deserialize_json(
-            data["lastModifiedTimestamp"]
+        out["last_modified_timestamp"] = (
+            capo_finspace.types.timestamp._deserialize_json(
+                data["lastModifiedTimestamp"]
+            )
         )
     return out

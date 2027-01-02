@@ -14,13 +14,13 @@ class QBusinessParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QBusinessParameters) -> dict:
+def _serialize_json(value: QBusinessParameters) -> dict:
     out: dict = {}
     out["ApplicationArn"] = value["application_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> QBusinessParameters:
+def _deserialize_json(data: dict) -> QBusinessParameters:
     out: QBusinessParameters = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationArn") is not None:
         out["application_arn"] = data["ApplicationArn"]

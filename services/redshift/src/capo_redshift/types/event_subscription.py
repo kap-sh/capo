@@ -43,7 +43,7 @@ class EventSubscription(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EventSubscription:
+def _deserialize_query(el: Element) -> EventSubscription:
     out: EventSubscription = {}  # type: ignore[typeddict-item]
     child_customer_aws_id = el.find("CustomerAwsId")
     if child_customer_aws_id is not None:
@@ -62,7 +62,7 @@ def deserialize_query(el: Element) -> EventSubscription:
         import capo_redshift.types.t_stamp
 
         out["subscription_creation_time"] = (
-            capo_redshift.types.t_stamp.deserialize_query(
+            capo_redshift.types.t_stamp._deserialize_query(
                 child_subscription_creation_time
             )
         )
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> EventSubscription:
     if child_source_ids_list is not None:
         import capo_redshift.types.source_ids_list
 
-        out["source_ids_list"] = capo_redshift.types.source_ids_list.deserialize_query(
+        out["source_ids_list"] = capo_redshift.types.source_ids_list._deserialize_query(
             child_source_ids_list
         )
     child_event_categories_list = el.find("EventCategoriesList")
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> EventSubscription:
         import capo_redshift.types.event_categories_list
 
         out["event_categories_list"] = (
-            capo_redshift.types.event_categories_list.deserialize_query(
+            capo_redshift.types.event_categories_list._deserialize_query(
                 child_event_categories_list
             )
         )
@@ -95,5 +95,5 @@ def deserialize_query(el: Element) -> EventSubscription:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

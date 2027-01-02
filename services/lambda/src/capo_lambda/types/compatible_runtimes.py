@@ -9,21 +9,21 @@ CompatibleRuntimes: TypeAlias = list["capo_lambda.types.runtime.Runtime"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompatibleRuntimes) -> list:
+def _serialize_json(value: CompatibleRuntimes) -> list:
     import capo_lambda.types.runtime
 
     out: list = []
     for item in value:
-        out.append(capo_lambda.types.runtime.serialize_json(item))
+        out.append(capo_lambda.types.runtime._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> CompatibleRuntimes:
+def _deserialize_json(data: list) -> CompatibleRuntimes:
     import capo_lambda.types.runtime
 
     out: CompatibleRuntimes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.runtime.deserialize_json(item))
+        out.append(capo_lambda.types.runtime._deserialize_json(item))
     return out

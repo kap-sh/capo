@@ -19,13 +19,13 @@ class MigrationOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MigrationOutputConfiguration) -> dict:
+def _serialize_json(value: MigrationOutputConfiguration) -> dict:
     out: dict = {}
     out["bucket"] = value["bucket"]
     if "prefixes" in value:
         import capo_s3tables.types.migration_report_prefixes
 
-        out["prefixes"] = capo_s3tables.types.migration_report_prefixes.serialize_json(
+        out["prefixes"] = capo_s3tables.types.migration_report_prefixes._serialize_json(
             value["prefixes"]
         )
     return out

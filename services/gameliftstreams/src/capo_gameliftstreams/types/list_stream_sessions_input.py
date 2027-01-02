@@ -30,6 +30,6 @@ class ListStreamSessionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStreamSessionsInput) -> dict:
+def _serialize_json(value: ListStreamSessionsInput) -> dict:
     out: dict = {}
     return out

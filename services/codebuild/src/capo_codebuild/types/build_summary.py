@@ -30,27 +30,29 @@ class BuildSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BuildSummary:
+def _deserialize_aws_json_1_1(data: dict) -> BuildSummary:
     out: BuildSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("requestedOn") is not None:
         import capo_codebuild.types.timestamp
 
-        out["requested_on"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["requested_on"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["requestedOn"]
         )
     if data.get("buildStatus") is not None:
         import capo_codebuild.types.status_type
 
-        out["build_status"] = capo_codebuild.types.status_type.deserialize_aws_json_1_1(
-            data["buildStatus"]
+        out["build_status"] = (
+            capo_codebuild.types.status_type._deserialize_aws_json_1_1(
+                data["buildStatus"]
+            )
         )
     if data.get("primaryArtifact") is not None:
         import capo_codebuild.types.resolved_artifact
 
         out["primary_artifact"] = (
-            capo_codebuild.types.resolved_artifact.deserialize_aws_json_1_1(
+            capo_codebuild.types.resolved_artifact._deserialize_aws_json_1_1(
                 data["primaryArtifact"]
             )
         )
@@ -58,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> BuildSummary:
         import capo_codebuild.types.resolved_secondary_artifacts
 
         out["secondary_artifacts"] = (
-            capo_codebuild.types.resolved_secondary_artifacts.deserialize_aws_json_1_1(
+            capo_codebuild.types.resolved_secondary_artifacts._deserialize_aws_json_1_1(
                 data["secondaryArtifacts"]
             )
         )
@@ -66,27 +68,27 @@ def deserialize_aws_json_1_1(data: dict) -> BuildSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BuildSummary:
+def _deserialize_cbor(data: dict) -> BuildSummary:
     out: BuildSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("requestedOn") is not None:
         import capo_codebuild.types.timestamp
 
-        out["requested_on"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["requested_on"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["requestedOn"]
         )
     if data.get("buildStatus") is not None:
         import capo_codebuild.types.status_type
 
-        out["build_status"] = capo_codebuild.types.status_type.deserialize_cbor(
+        out["build_status"] = capo_codebuild.types.status_type._deserialize_cbor(
             data["buildStatus"]
         )
     if data.get("primaryArtifact") is not None:
         import capo_codebuild.types.resolved_artifact
 
         out["primary_artifact"] = (
-            capo_codebuild.types.resolved_artifact.deserialize_cbor(
+            capo_codebuild.types.resolved_artifact._deserialize_cbor(
                 data["primaryArtifact"]
             )
         )
@@ -94,7 +96,7 @@ def deserialize_cbor(data: dict) -> BuildSummary:
         import capo_codebuild.types.resolved_secondary_artifacts
 
         out["secondary_artifacts"] = (
-            capo_codebuild.types.resolved_secondary_artifacts.deserialize_cbor(
+            capo_codebuild.types.resolved_secondary_artifacts._deserialize_cbor(
                 data["secondaryArtifacts"]
             )
         )

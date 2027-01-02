@@ -20,13 +20,13 @@ class ResourcePolicyInvalidParameterException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourcePolicyInvalidParameterException_:
+def _deserialize_aws_json_1_1(data: dict) -> ResourcePolicyInvalidParameterException_:
     out: ResourcePolicyInvalidParameterException_ = {}  # type: ignore[typeddict-item]
     if data.get("ParameterNames") is not None:
         import capo_ssm.types.resource_policy_parameter_names_list
 
         out["parameter_names"] = (
-            capo_ssm.types.resource_policy_parameter_names_list.deserialize_aws_json_1_1(
+            capo_ssm.types.resource_policy_parameter_names_list._deserialize_aws_json_1_1(
                 data["ParameterNames"]
             )
         )
@@ -58,7 +58,7 @@ class ResourcePolicyInvalidParameterException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourcePolicyInvalidParameterException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

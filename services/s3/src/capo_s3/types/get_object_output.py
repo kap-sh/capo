@@ -173,7 +173,7 @@ class GetObjectOutput(TypedDict, closed=True):
     """<p>The event hold duration in years for this object. Only returned when the event hold is enabled.</p> <note> <p>This functionality is not supported for directory buckets.</p> </note>"""
 
 
-def redact_sensitive(value: GetObjectOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetObjectOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

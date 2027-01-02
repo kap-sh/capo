@@ -9,5 +9,5 @@ SearchListingsSortOrder: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchListingsSortOrder) -> str:
+def _serialize_json(value: SearchListingsSortOrder) -> str:
     return value

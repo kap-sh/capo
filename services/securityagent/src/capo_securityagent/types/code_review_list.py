@@ -9,20 +9,20 @@ CodeReviewList: TypeAlias = list["capo_securityagent.types.code_review.CodeRevie
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeReviewList:
+def _deserialize_json(data: list) -> CodeReviewList:
     import capo_securityagent.types.code_review
 
     out: CodeReviewList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityagent.types.code_review.deserialize_json(item))
+        out.append(capo_securityagent.types.code_review._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: CodeReviewList) -> list[Any]:
+def _redact_sensitive(value: CodeReviewList) -> list[Any]:
     import capo_securityagent.types.code_review
 
     return [
-        capo_securityagent.types.code_review.redact_sensitive(item) for item in value
+        capo_securityagent.types.code_review._redact_sensitive(item) for item in value
     ]

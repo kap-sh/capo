@@ -11,16 +11,18 @@ IoTJobAbortCriteriaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IoTJobAbortCriteriaList) -> list:
+def _serialize_json(value: IoTJobAbortCriteriaList) -> list:
     import capo_greengrassv2.types.io_t_job_abort_criteria
 
     out: list = []
     for item in value:
-        out.append(capo_greengrassv2.types.io_t_job_abort_criteria.serialize_json(item))
+        out.append(
+            capo_greengrassv2.types.io_t_job_abort_criteria._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> IoTJobAbortCriteriaList:
+def _deserialize_json(data: list) -> IoTJobAbortCriteriaList:
     import capo_greengrassv2.types.io_t_job_abort_criteria
 
     out: IoTJobAbortCriteriaList = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> IoTJobAbortCriteriaList:
         if item is None:
             continue
         out.append(
-            capo_greengrassv2.types.io_t_job_abort_criteria.deserialize_json(item)
+            capo_greengrassv2.types.io_t_job_abort_criteria._deserialize_json(item)
         )
     return out

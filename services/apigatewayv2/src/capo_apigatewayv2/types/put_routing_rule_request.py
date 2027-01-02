@@ -33,13 +33,13 @@ class PutRoutingRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutRoutingRuleRequest) -> dict:
+def _serialize_json(value: PutRoutingRuleRequest) -> dict:
     out: dict = {}
     if "actions" in value:
         import capo_apigatewayv2.types.__list_of_routing_rule_action
 
         out["actions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_action.serialize_json(
+            capo_apigatewayv2.types.__list_of_routing_rule_action._serialize_json(
                 value["actions"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: PutRoutingRuleRequest) -> dict:
         import capo_apigatewayv2.types.__list_of_routing_rule_condition
 
         out["conditions"] = (
-            capo_apigatewayv2.types.__list_of_routing_rule_condition.serialize_json(
+            capo_apigatewayv2.types.__list_of_routing_rule_condition._serialize_json(
                 value["conditions"]
             )
         )

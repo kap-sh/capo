@@ -21,14 +21,14 @@ class DescribeRouteServerEndpointsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeRouteServerEndpointsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeRouteServerEndpointsResult:
     out: DescribeRouteServerEndpointsResult = {}  # type: ignore[typeddict-item]
     child_route_server_endpoints = el.find("routeServerEndpointSet")
     if child_route_server_endpoints is not None:
         import capo_ec2.types.route_server_endpoints_list
 
         out["route_server_endpoints"] = (
-            capo_ec2.types.route_server_endpoints_list.deserialize_ec2_query(
+            capo_ec2.types.route_server_endpoints_list._deserialize_ec2_query(
                 child_route_server_endpoints
             )
         )

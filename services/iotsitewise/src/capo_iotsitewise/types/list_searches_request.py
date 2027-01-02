@@ -27,7 +27,7 @@ class ListSearchesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSearchesRequest) -> dict:
+def _serialize_json(value: ListSearchesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -37,7 +37,7 @@ def serialize_json(value: ListSearchesRequest) -> dict:
         import capo_iotsitewise.types.list_searches_filters
 
         out["listSearchesFilters"] = (
-            capo_iotsitewise.types.list_searches_filters.serialize_json(
+            capo_iotsitewise.types.list_searches_filters._serialize_json(
                 value["list_searches_filters"]
             )
         )

@@ -24,9 +24,9 @@ CodegenGenericDataFieldDataType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodegenGenericDataFieldDataType) -> str:
+def _serialize_json(value: CodegenGenericDataFieldDataType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CodegenGenericDataFieldDataType:
+def _deserialize_json(data: str) -> CodegenGenericDataFieldDataType:
     return cast(CodegenGenericDataFieldDataType, data)

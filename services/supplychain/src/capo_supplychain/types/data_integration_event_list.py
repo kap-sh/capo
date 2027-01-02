@@ -11,12 +11,14 @@ DataIntegrationEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataIntegrationEventList:
+def _deserialize_json(data: list) -> DataIntegrationEventList:
     import capo_supplychain.types.data_integration_event
 
     out: DataIntegrationEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_supplychain.types.data_integration_event.deserialize_json(item))
+        out.append(
+            capo_supplychain.types.data_integration_event._deserialize_json(item)
+        )
     return out

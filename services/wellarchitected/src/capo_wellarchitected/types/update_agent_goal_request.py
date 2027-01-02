@@ -29,14 +29,14 @@ class UpdateAgentGoalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAgentGoalRequest) -> dict:
+def _serialize_json(value: UpdateAgentGoalRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     if "pillars" in value:
         import capo_wellarchitected.types.pillars
 
-        out["pillars"] = capo_wellarchitected.types.pillars.serialize_json(
+        out["pillars"] = capo_wellarchitected.types.pillars._serialize_json(
             value["pillars"]
         )
     if "title" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateAgentGoalRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateAgentGoalRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateAgentGoalRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

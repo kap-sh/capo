@@ -45,13 +45,13 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("bucketCriteria") is not None:
         import capo_macie2.types.s3_bucket_criteria_for_job
 
         out["bucket_criteria"] = (
-            capo_macie2.types.s3_bucket_criteria_for_job.deserialize_json(
+            capo_macie2.types.s3_bucket_criteria_for_job._deserialize_json(
                 data["bucketCriteria"]
             )
         )
@@ -59,14 +59,14 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_macie2.types.__list_of_s3_bucket_definition_for_job
 
         out["bucket_definitions"] = (
-            capo_macie2.types.__list_of_s3_bucket_definition_for_job.deserialize_json(
+            capo_macie2.types.__list_of_s3_bucket_definition_for_job._deserialize_json(
                 data["bucketDefinitions"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["created_at"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("jobId") is not None:
@@ -74,18 +74,18 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("jobStatus") is not None:
         import capo_macie2.types.job_status
 
-        out["job_status"] = capo_macie2.types.job_status.deserialize_json(
+        out["job_status"] = capo_macie2.types.job_status._deserialize_json(
             data["jobStatus"]
         )
     if data.get("jobType") is not None:
         import capo_macie2.types.job_type
 
-        out["job_type"] = capo_macie2.types.job_type.deserialize_json(data["jobType"])
+        out["job_type"] = capo_macie2.types.job_type._deserialize_json(data["jobType"])
     if data.get("lastRunErrorStatus") is not None:
         import capo_macie2.types.last_run_error_status
 
         out["last_run_error_status"] = (
-            capo_macie2.types.last_run_error_status.deserialize_json(
+            capo_macie2.types.last_run_error_status._deserialize_json(
                 data["lastRunErrorStatus"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_macie2.types.user_paused_details
 
         out["user_paused_details"] = (
-            capo_macie2.types.user_paused_details.deserialize_json(
+            capo_macie2.types.user_paused_details._deserialize_json(
                 data["userPausedDetails"]
             )
         )

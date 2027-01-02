@@ -16,13 +16,13 @@ class DescribeDataTransformationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeDataTransformationJobResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeDataTransformationJobResponse:
     out: DescribeDataTransformationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransformationJobProperties") is not None:
         import capo_healthlake.types.transformation_job_properties
 
         out["transformation_job_properties"] = (
-            capo_healthlake.types.transformation_job_properties.deserialize_aws_json_1_0(
+            capo_healthlake.types.transformation_job_properties._deserialize_aws_json_1_0(
                 data["TransformationJobProperties"]
             )
         )

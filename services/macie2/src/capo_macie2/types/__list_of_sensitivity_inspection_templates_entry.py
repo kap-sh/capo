@@ -11,7 +11,7 @@ __listOfSensitivityInspectionTemplatesEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfSensitivityInspectionTemplatesEntry:
+def _deserialize_json(data: list) -> __listOfSensitivityInspectionTemplatesEntry:
     import capo_macie2.types.sensitivity_inspection_templates_entry
 
     out: __listOfSensitivityInspectionTemplatesEntry = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> __listOfSensitivityInspectionTemplatesEntry:
         if item is None:
             continue
         out.append(
-            capo_macie2.types.sensitivity_inspection_templates_entry.deserialize_json(
+            capo_macie2.types.sensitivity_inspection_templates_entry._deserialize_json(
                 item
             )
         )

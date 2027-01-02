@@ -17,11 +17,11 @@ class BatchDeleteDelegationByAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDeleteDelegationByAssessmentRequest) -> dict:
+def _serialize_json(value: BatchDeleteDelegationByAssessmentRequest) -> dict:
     out: dict = {}
     import capo_auditmanager.types.delegation_ids
 
-    out["delegationIds"] = capo_auditmanager.types.delegation_ids.serialize_json(
+    out["delegationIds"] = capo_auditmanager.types.delegation_ids._serialize_json(
         value["delegation_ids"]
     )
     return out

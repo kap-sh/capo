@@ -13,5 +13,5 @@ KxScalingGroupStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> KxScalingGroupStatus:
+def _deserialize_json(data: str) -> KxScalingGroupStatus:
     return cast(KxScalingGroupStatus, data)

@@ -26,13 +26,13 @@ class PolicyOption(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PolicyOption) -> dict:
+def _serialize_aws_json_1_1(value: PolicyOption) -> dict:
     out: dict = {}
     if "network_firewall_policy" in value:
         import capo_fms.types.network_firewall_policy
 
         out["NetworkFirewallPolicy"] = (
-            capo_fms.types.network_firewall_policy.serialize_aws_json_1_1(
+            capo_fms.types.network_firewall_policy._serialize_aws_json_1_1(
                 value["network_firewall_policy"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: PolicyOption) -> dict:
         import capo_fms.types.third_party_firewall_policy
 
         out["ThirdPartyFirewallPolicy"] = (
-            capo_fms.types.third_party_firewall_policy.serialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_policy._serialize_aws_json_1_1(
                 value["third_party_firewall_policy"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: PolicyOption) -> dict:
         import capo_fms.types.network_acl_common_policy
 
         out["NetworkAclCommonPolicy"] = (
-            capo_fms.types.network_acl_common_policy.serialize_aws_json_1_1(
+            capo_fms.types.network_acl_common_policy._serialize_aws_json_1_1(
                 value["network_acl_common_policy"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PolicyOption:
+def _deserialize_aws_json_1_1(data: dict) -> PolicyOption:
     out: PolicyOption = {}  # type: ignore[typeddict-item]
     if data.get("NetworkFirewallPolicy") is not None:
         import capo_fms.types.network_firewall_policy
 
         out["network_firewall_policy"] = (
-            capo_fms.types.network_firewall_policy.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_policy._deserialize_aws_json_1_1(
                 data["NetworkFirewallPolicy"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> PolicyOption:
         import capo_fms.types.third_party_firewall_policy
 
         out["third_party_firewall_policy"] = (
-            capo_fms.types.third_party_firewall_policy.deserialize_aws_json_1_1(
+            capo_fms.types.third_party_firewall_policy._deserialize_aws_json_1_1(
                 data["ThirdPartyFirewallPolicy"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> PolicyOption:
         import capo_fms.types.network_acl_common_policy
 
         out["network_acl_common_policy"] = (
-            capo_fms.types.network_acl_common_policy.deserialize_aws_json_1_1(
+            capo_fms.types.network_acl_common_policy._deserialize_aws_json_1_1(
                 data["NetworkAclCommonPolicy"]
             )
         )
@@ -85,13 +85,13 @@ def deserialize_aws_json_1_1(data: dict) -> PolicyOption:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PolicyOption) -> dict:
+def _serialize_cbor(value: PolicyOption) -> dict:
     out: dict = {}
     if "network_firewall_policy" in value:
         import capo_fms.types.network_firewall_policy
 
         out["NetworkFirewallPolicy"] = (
-            capo_fms.types.network_firewall_policy.serialize_cbor(
+            capo_fms.types.network_firewall_policy._serialize_cbor(
                 value["network_firewall_policy"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_cbor(value: PolicyOption) -> dict:
         import capo_fms.types.third_party_firewall_policy
 
         out["ThirdPartyFirewallPolicy"] = (
-            capo_fms.types.third_party_firewall_policy.serialize_cbor(
+            capo_fms.types.third_party_firewall_policy._serialize_cbor(
                 value["third_party_firewall_policy"]
             )
         )
@@ -107,20 +107,20 @@ def serialize_cbor(value: PolicyOption) -> dict:
         import capo_fms.types.network_acl_common_policy
 
         out["NetworkAclCommonPolicy"] = (
-            capo_fms.types.network_acl_common_policy.serialize_cbor(
+            capo_fms.types.network_acl_common_policy._serialize_cbor(
                 value["network_acl_common_policy"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PolicyOption:
+def _deserialize_cbor(data: dict) -> PolicyOption:
     out: PolicyOption = {}  # type: ignore[typeddict-item]
     if data.get("NetworkFirewallPolicy") is not None:
         import capo_fms.types.network_firewall_policy
 
         out["network_firewall_policy"] = (
-            capo_fms.types.network_firewall_policy.deserialize_cbor(
+            capo_fms.types.network_firewall_policy._deserialize_cbor(
                 data["NetworkFirewallPolicy"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_cbor(data: dict) -> PolicyOption:
         import capo_fms.types.third_party_firewall_policy
 
         out["third_party_firewall_policy"] = (
-            capo_fms.types.third_party_firewall_policy.deserialize_cbor(
+            capo_fms.types.third_party_firewall_policy._deserialize_cbor(
                 data["ThirdPartyFirewallPolicy"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_cbor(data: dict) -> PolicyOption:
         import capo_fms.types.network_acl_common_policy
 
         out["network_acl_common_policy"] = (
-            capo_fms.types.network_acl_common_policy.deserialize_cbor(
+            capo_fms.types.network_acl_common_policy._deserialize_cbor(
                 data["NetworkAclCommonPolicy"]
             )
         )

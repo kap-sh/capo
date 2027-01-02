@@ -29,18 +29,18 @@ class RejectPredictionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectPredictionsInput) -> dict:
+def _serialize_json(value: RejectPredictionsInput) -> dict:
     out: dict = {}
     if "reject_rule" in value:
         import capo_datazone.types.reject_rule
 
-        out["rejectRule"] = capo_datazone.types.reject_rule.serialize_json(
+        out["rejectRule"] = capo_datazone.types.reject_rule._serialize_json(
             value["reject_rule"]
         )
     if "reject_choices" in value:
         import capo_datazone.types.reject_choices
 
-        out["rejectChoices"] = capo_datazone.types.reject_choices.serialize_json(
+        out["rejectChoices"] = capo_datazone.types.reject_choices._serialize_json(
             value["reject_choices"]
         )
     if "client_token" in value:

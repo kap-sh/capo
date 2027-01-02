@@ -19,7 +19,7 @@ RuleMatch: TypeAlias = RuleMatchHttpMatchMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleMatch) -> dict:
+def _serialize_json(value: RuleMatch) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleMatch: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: RuleMatch) -> dict:
         import capo_vpc_lattice.types.http_match
 
         return {
-            "httpMatch": capo_vpc_lattice.types.http_match.serialize_json(
+            "httpMatch": capo_vpc_lattice.types.http_match._serialize_json(
                 value["httpMatch"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: RuleMatch) -> dict:
         raise SerializationError("RuleMatch: no variant present")
 
 
-def deserialize_json(data: dict) -> RuleMatch:
+def _deserialize_json(data: dict) -> RuleMatch:
     if data.get("httpMatch") is not None:
         import capo_vpc_lattice.types.http_match
 
         return {
-            "httpMatch": capo_vpc_lattice.types.http_match.deserialize_json(
+            "httpMatch": capo_vpc_lattice.types.http_match._deserialize_json(
                 data["httpMatch"]
             )
         }

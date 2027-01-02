@@ -32,7 +32,7 @@ class StartTaskRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTaskRequest) -> dict:
+def _serialize_cbor(value: StartTaskRequest) -> dict:
     out: dict = {}
     out["agentContextId"] = value["agent_context_id"]
     if "client_token" in value:
@@ -42,7 +42,7 @@ def serialize_cbor(value: StartTaskRequest) -> dict:
     import capo_context.types.task_input_configuration
 
     out["inputConfiguration"] = (
-        capo_context.types.task_input_configuration.serialize_cbor(
+        capo_context.types.task_input_configuration._serialize_cbor(
             value["input_configuration"]
         )
     )
@@ -50,14 +50,14 @@ def serialize_cbor(value: StartTaskRequest) -> dict:
         import capo_context.types.access_control_config
 
         out["accessControlConfig"] = (
-            capo_context.types.access_control_config.serialize_cbor(
+            capo_context.types.access_control_config._serialize_cbor(
                 value["access_control_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"
@@ -65,7 +65,7 @@ def redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
         import capo_context.types.task_input_configuration
 
         out["input_configuration"] = (
-            capo_context.types.task_input_configuration.redact_sensitive(
+            capo_context.types.task_input_configuration._redact_sensitive(
                 value["input_configuration"]
             )
         )
@@ -73,7 +73,7 @@ def redact_sensitive(value: StartTaskRequest) -> dict[str, Any]:
         import capo_context.types.access_control_config
 
         out["access_control_config"] = (
-            capo_context.types.access_control_config.redact_sensitive(
+            capo_context.types.access_control_config._redact_sensitive(
                 value["access_control_config"]
             )
         )

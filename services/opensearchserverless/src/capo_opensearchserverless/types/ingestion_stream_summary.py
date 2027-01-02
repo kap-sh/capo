@@ -42,7 +42,7 @@ class IngestionStreamSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IngestionStreamSummary:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionStreamSummary:
     out: IngestionStreamSummary = {}  # type: ignore[typeddict-item]
     if data.get("ingestionStreamId") is not None:
         out["ingestion_stream_id"] = data["ingestionStreamId"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamSummary:
         import capo_opensearchserverless.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_opensearchserverless.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamSummary:
         import capo_opensearchserverless.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_opensearchserverless.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )

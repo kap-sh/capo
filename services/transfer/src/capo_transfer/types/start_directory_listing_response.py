@@ -17,7 +17,7 @@ class StartDirectoryListingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartDirectoryListingResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartDirectoryListingResponse:
     out: StartDirectoryListingResponse = {}  # type: ignore[typeddict-item]
     if data.get("ListingId") is not None:
         out["listing_id"] = data["ListingId"]

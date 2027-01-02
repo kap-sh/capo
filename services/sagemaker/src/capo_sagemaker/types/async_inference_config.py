@@ -21,13 +21,13 @@ class AsyncInferenceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AsyncInferenceConfig) -> dict:
+def _serialize_aws_json_1_1(value: AsyncInferenceConfig) -> dict:
     out: dict = {}
     if "client_config" in value:
         import capo_sagemaker.types.async_inference_client_config
 
         out["ClientConfig"] = (
-            capo_sagemaker.types.async_inference_client_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.async_inference_client_config._serialize_aws_json_1_1(
                 value["client_config"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: AsyncInferenceConfig) -> dict:
         import capo_sagemaker.types.async_inference_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.async_inference_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.async_inference_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AsyncInferenceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AsyncInferenceConfig:
     out: AsyncInferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("ClientConfig") is not None:
         import capo_sagemaker.types.async_inference_client_config
 
         out["client_config"] = (
-            capo_sagemaker.types.async_inference_client_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.async_inference_client_config._deserialize_aws_json_1_1(
                 data["ClientConfig"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> AsyncInferenceConfig:
         import capo_sagemaker.types.async_inference_output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.async_inference_output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.async_inference_output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )

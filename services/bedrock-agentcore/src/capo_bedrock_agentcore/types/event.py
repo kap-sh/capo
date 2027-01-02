@@ -36,7 +36,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Event:
+def _deserialize_json(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("memoryId") is not None:
         out["memory_id"] = data["memoryId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_bedrock_agentcore.types._prelude.timestamp
 
         out["event_timestamp"] = (
-            capo_bedrock_agentcore.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore.types._prelude.timestamp._deserialize_json(
                 data["eventTimestamp"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> Event:
         import capo_bedrock_agentcore.types.payload_type_list
 
         out["payload"] = (
-            capo_bedrock_agentcore.types.payload_type_list.deserialize_json(
+            capo_bedrock_agentcore.types.payload_type_list._deserialize_json(
                 data["payload"]
             )
         )
@@ -81,25 +81,25 @@ def deserialize_json(data: dict) -> Event:
     if data.get("branch") is not None:
         import capo_bedrock_agentcore.types.branch
 
-        out["branch"] = capo_bedrock_agentcore.types.branch.deserialize_json(
+        out["branch"] = capo_bedrock_agentcore.types.branch._deserialize_json(
             data["branch"]
         )
     if data.get("metadata") is not None:
         import capo_bedrock_agentcore.types.metadata_map
 
-        out["metadata"] = capo_bedrock_agentcore.types.metadata_map.deserialize_json(
+        out["metadata"] = capo_bedrock_agentcore.types.metadata_map._deserialize_json(
             data["metadata"]
         )
     return out
 
 
-def redact_sensitive(value: Event) -> dict[str, Any]:
+def _redact_sensitive(value: Event) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_bedrock_agentcore.types.payload_type_list
 
         out["payload"] = (
-            capo_bedrock_agentcore.types.payload_type_list.redact_sensitive(
+            capo_bedrock_agentcore.types.payload_type_list._redact_sensitive(
                 value["payload"]
             )
         )

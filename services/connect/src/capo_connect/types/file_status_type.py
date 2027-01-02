@@ -12,5 +12,5 @@ FileStatusType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FileStatusType:
+def _deserialize_json(data: str) -> FileStatusType:
     return cast(FileStatusType, data)

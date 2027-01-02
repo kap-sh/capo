@@ -17,7 +17,7 @@ class SetPlatformApplicationAttributesInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SetPlatformApplicationAttributesInput,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -28,6 +28,6 @@ def serialize_query(
     )
     import capo_sns.types.map_string_to_string
 
-    capo_sns.types.map_string_to_string.serialize_query(
+    capo_sns.types.map_string_to_string._serialize_query(
         value["attributes"], pairs, f"{key_prefix}Attributes"
     )

@@ -19,13 +19,13 @@ class DescribeSavingsPlansResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeSavingsPlansResponse:
+def _deserialize_json(data: dict) -> DescribeSavingsPlansResponse:
     out: DescribeSavingsPlansResponse = {}  # type: ignore[typeddict-item]
     if data.get("savingsPlans") is not None:
         import capo_savingsplans.types.savings_plan_list
 
         out["savings_plans"] = (
-            capo_savingsplans.types.savings_plan_list.deserialize_json(
+            capo_savingsplans.types.savings_plan_list._deserialize_json(
                 data["savingsPlans"]
             )
         )

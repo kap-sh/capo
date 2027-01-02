@@ -27,7 +27,7 @@ class LinkAssociation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LinkAssociation:
+def _deserialize_json(data: dict) -> LinkAssociation:
     out: LinkAssociation = {}  # type: ignore[typeddict-item]
     if data.get("GlobalNetworkId") is not None:
         out["global_network_id"] = data["GlobalNetworkId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> LinkAssociation:
         import capo_networkmanager.types.link_association_state
 
         out["link_association_state"] = (
-            capo_networkmanager.types.link_association_state.deserialize_json(
+            capo_networkmanager.types.link_association_state._deserialize_json(
                 data["LinkAssociationState"]
             )
         )

@@ -24,14 +24,16 @@ class SamplingStatisticSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SamplingStatisticSummary:
+def _deserialize_json(data: dict) -> SamplingStatisticSummary:
     out: SamplingStatisticSummary = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
     if data.get("Timestamp") is not None:
         import capo_xray.types.timestamp
 
-        out["timestamp"] = capo_xray.types.timestamp.deserialize_json(data["Timestamp"])
+        out["timestamp"] = capo_xray.types.timestamp._deserialize_json(
+            data["Timestamp"]
+        )
     if data.get("RequestCount") is not None:
         out["request_count"] = data["RequestCount"]
     else:

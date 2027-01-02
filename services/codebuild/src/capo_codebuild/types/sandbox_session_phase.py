@@ -28,26 +28,28 @@ class SandboxSessionPhase(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SandboxSessionPhase:
+def _deserialize_aws_json_1_1(data: dict) -> SandboxSessionPhase:
     out: SandboxSessionPhase = {}  # type: ignore[typeddict-item]
     if data.get("phaseType") is not None:
         out["phase_type"] = data["phaseType"]
     if data.get("phaseStatus") is not None:
         import capo_codebuild.types.status_type
 
-        out["phase_status"] = capo_codebuild.types.status_type.deserialize_aws_json_1_1(
-            data["phaseStatus"]
+        out["phase_status"] = (
+            capo_codebuild.types.status_type._deserialize_aws_json_1_1(
+                data["phaseStatus"]
+            )
         )
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("durationInSeconds") is not None:
@@ -55,33 +57,33 @@ def deserialize_aws_json_1_1(data: dict) -> SandboxSessionPhase:
     if data.get("contexts") is not None:
         import capo_codebuild.types.phase_contexts
 
-        out["contexts"] = capo_codebuild.types.phase_contexts.deserialize_aws_json_1_1(
+        out["contexts"] = capo_codebuild.types.phase_contexts._deserialize_aws_json_1_1(
             data["contexts"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SandboxSessionPhase:
+def _deserialize_cbor(data: dict) -> SandboxSessionPhase:
     out: SandboxSessionPhase = {}  # type: ignore[typeddict-item]
     if data.get("phaseType") is not None:
         out["phase_type"] = data["phaseType"]
     if data.get("phaseStatus") is not None:
         import capo_codebuild.types.status_type
 
-        out["phase_status"] = capo_codebuild.types.status_type.deserialize_cbor(
+        out["phase_status"] = capo_codebuild.types.status_type._deserialize_cbor(
             data["phaseStatus"]
         )
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("durationInSeconds") is not None:
@@ -89,7 +91,7 @@ def deserialize_cbor(data: dict) -> SandboxSessionPhase:
     if data.get("contexts") is not None:
         import capo_codebuild.types.phase_contexts
 
-        out["contexts"] = capo_codebuild.types.phase_contexts.deserialize_cbor(
+        out["contexts"] = capo_codebuild.types.phase_contexts._deserialize_cbor(
             data["contexts"]
         )
     return out

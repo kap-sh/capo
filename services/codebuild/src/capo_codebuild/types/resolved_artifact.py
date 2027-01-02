@@ -19,12 +19,12 @@ class ResolvedArtifact(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolvedArtifact:
+def _deserialize_aws_json_1_1(data: dict) -> ResolvedArtifact:
     out: ResolvedArtifact = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.artifacts_type
 
-        out["type"] = capo_codebuild.types.artifacts_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.artifacts_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("location") is not None:
@@ -35,12 +35,14 @@ def deserialize_aws_json_1_1(data: dict) -> ResolvedArtifact:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResolvedArtifact:
+def _deserialize_cbor(data: dict) -> ResolvedArtifact:
     out: ResolvedArtifact = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_codebuild.types.artifacts_type
 
-        out["type"] = capo_codebuild.types.artifacts_type.deserialize_cbor(data["type"])
+        out["type"] = capo_codebuild.types.artifacts_type._deserialize_cbor(
+            data["type"]
+        )
     if data.get("location") is not None:
         out["location"] = data["location"]
     if data.get("identifier") is not None:

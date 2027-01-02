@@ -24,11 +24,11 @@ class NetworkConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConfig) -> dict:
+def _serialize_json(value: NetworkConfig) -> dict:
     out: dict = {}
     import capo_datazone.types.network_access_type
 
-    out["networkAccessType"] = capo_datazone.types.network_access_type.serialize_json(
+    out["networkAccessType"] = capo_datazone.types.network_access_type._serialize_json(
         value["network_access_type"]
     )
     if "vpc_id" in value:
@@ -36,25 +36,27 @@ def serialize_json(value: NetworkConfig) -> dict:
     if "subnet_ids" in value:
         import capo_datazone.types.subnet_ids
 
-        out["subnetIds"] = capo_datazone.types.subnet_ids.serialize_json(
+        out["subnetIds"] = capo_datazone.types.subnet_ids._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_datazone.types.security_group_ids
 
-        out["securityGroupIds"] = capo_datazone.types.security_group_ids.serialize_json(
-            value["security_group_ids"]
+        out["securityGroupIds"] = (
+            capo_datazone.types.security_group_ids._serialize_json(
+                value["security_group_ids"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConfig:
+def _deserialize_json(data: dict) -> NetworkConfig:
     out: NetworkConfig = {}  # type: ignore[typeddict-item]
     if data.get("networkAccessType") is not None:
         import capo_datazone.types.network_access_type
 
         out["network_access_type"] = (
-            capo_datazone.types.network_access_type.deserialize_json(
+            capo_datazone.types.network_access_type._deserialize_json(
                 data["networkAccessType"]
             )
         )
@@ -69,14 +71,14 @@ def deserialize_json(data: dict) -> NetworkConfig:
     if data.get("subnetIds") is not None:
         import capo_datazone.types.subnet_ids
 
-        out["subnet_ids"] = capo_datazone.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_datazone.types.subnet_ids._deserialize_json(
             data["subnetIds"]
         )
     if data.get("securityGroupIds") is not None:
         import capo_datazone.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_datazone.types.security_group_ids.deserialize_json(
+            capo_datazone.types.security_group_ids._deserialize_json(
                 data["securityGroupIds"]
             )
         )

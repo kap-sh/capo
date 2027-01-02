@@ -39,7 +39,7 @@ class ReservedInstancesListing(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstancesListing:
+def _deserialize_ec2_query(el: Element) -> ReservedInstancesListing:
     out: ReservedInstancesListing = {}  # type: ignore[typeddict-item]
     child_client_token = el.find("clientToken")
     if child_client_token is not None:
@@ -48,7 +48,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesListing:
     if child_create_date is not None:
         import capo_ec2.types.date_time
 
-        out["create_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["create_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_create_date
         )
     child_instance_counts = el.find("instanceCounts")
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesListing:
         import capo_ec2.types.instance_count_list
 
         out["instance_counts"] = (
-            capo_ec2.types.instance_count_list.deserialize_ec2_query(
+            capo_ec2.types.instance_count_list._deserialize_ec2_query(
                 child_instance_counts
             )
         )
@@ -65,7 +65,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesListing:
         import capo_ec2.types.price_schedule_list
 
         out["price_schedules"] = (
-            capo_ec2.types.price_schedule_list.deserialize_ec2_query(
+            capo_ec2.types.price_schedule_list._deserialize_ec2_query(
                 child_price_schedules
             )
         )
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesListing:
     if child_status is not None:
         import capo_ec2.types.listing_status
 
-        out["status"] = capo_ec2.types.listing_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.listing_status._deserialize_ec2_query(
             child_status
         )
     child_status_message = el.find("statusMessage")
@@ -91,12 +91,12 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesListing:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_update_date = el.find("updateDate")
     if child_update_date is not None:
         import capo_ec2.types.date_time
 
-        out["update_date"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["update_date"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_update_date
         )
     return out

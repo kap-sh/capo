@@ -81,19 +81,19 @@ class BurnInDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BurnInDestinationSettings) -> dict:
+def _serialize_json(value: BurnInDestinationSettings) -> dict:
     out: dict = {}
     if "alignment" in value:
         import capo_medialive.types.burn_in_alignment
 
-        out["alignment"] = capo_medialive.types.burn_in_alignment.serialize_json(
+        out["alignment"] = capo_medialive.types.burn_in_alignment._serialize_json(
             value["alignment"]
         )
     if "background_color" in value:
         import capo_medialive.types.burn_in_background_color
 
         out["backgroundColor"] = (
-            capo_medialive.types.burn_in_background_color.serialize_json(
+            capo_medialive.types.burn_in_background_color._serialize_json(
                 value["background_color"]
             )
         )
@@ -102,11 +102,11 @@ def serialize_json(value: BurnInDestinationSettings) -> dict:
     if "font" in value:
         import capo_medialive.types.input_location
 
-        out["font"] = capo_medialive.types.input_location.serialize_json(value["font"])
+        out["font"] = capo_medialive.types.input_location._serialize_json(value["font"])
     if "font_color" in value:
         import capo_medialive.types.burn_in_font_color
 
-        out["fontColor"] = capo_medialive.types.burn_in_font_color.serialize_json(
+        out["fontColor"] = capo_medialive.types.burn_in_font_color._serialize_json(
             value["font_color"]
         )
     if "font_opacity" in value:
@@ -118,15 +118,17 @@ def serialize_json(value: BurnInDestinationSettings) -> dict:
     if "outline_color" in value:
         import capo_medialive.types.burn_in_outline_color
 
-        out["outlineColor"] = capo_medialive.types.burn_in_outline_color.serialize_json(
-            value["outline_color"]
+        out["outlineColor"] = (
+            capo_medialive.types.burn_in_outline_color._serialize_json(
+                value["outline_color"]
+            )
         )
     if "outline_size" in value:
         out["outlineSize"] = value["outline_size"]
     if "shadow_color" in value:
         import capo_medialive.types.burn_in_shadow_color
 
-        out["shadowColor"] = capo_medialive.types.burn_in_shadow_color.serialize_json(
+        out["shadowColor"] = capo_medialive.types.burn_in_shadow_color._serialize_json(
             value["shadow_color"]
         )
     if "shadow_opacity" in value:
@@ -139,7 +141,7 @@ def serialize_json(value: BurnInDestinationSettings) -> dict:
         import capo_medialive.types.burn_in_teletext_grid_control
 
         out["teletextGridControl"] = (
-            capo_medialive.types.burn_in_teletext_grid_control.serialize_json(
+            capo_medialive.types.burn_in_teletext_grid_control._serialize_json(
                 value["teletext_grid_control"]
             )
         )
@@ -151,26 +153,26 @@ def serialize_json(value: BurnInDestinationSettings) -> dict:
         import capo_medialive.types.burn_in_destination_subtitle_rows
 
         out["subtitleRows"] = (
-            capo_medialive.types.burn_in_destination_subtitle_rows.serialize_json(
+            capo_medialive.types.burn_in_destination_subtitle_rows._serialize_json(
                 value["subtitle_rows"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BurnInDestinationSettings:
+def _deserialize_json(data: dict) -> BurnInDestinationSettings:
     out: BurnInDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("alignment") is not None:
         import capo_medialive.types.burn_in_alignment
 
-        out["alignment"] = capo_medialive.types.burn_in_alignment.deserialize_json(
+        out["alignment"] = capo_medialive.types.burn_in_alignment._deserialize_json(
             data["alignment"]
         )
     if data.get("backgroundColor") is not None:
         import capo_medialive.types.burn_in_background_color
 
         out["background_color"] = (
-            capo_medialive.types.burn_in_background_color.deserialize_json(
+            capo_medialive.types.burn_in_background_color._deserialize_json(
                 data["backgroundColor"]
             )
         )
@@ -179,11 +181,13 @@ def deserialize_json(data: dict) -> BurnInDestinationSettings:
     if data.get("font") is not None:
         import capo_medialive.types.input_location
 
-        out["font"] = capo_medialive.types.input_location.deserialize_json(data["font"])
+        out["font"] = capo_medialive.types.input_location._deserialize_json(
+            data["font"]
+        )
     if data.get("fontColor") is not None:
         import capo_medialive.types.burn_in_font_color
 
-        out["font_color"] = capo_medialive.types.burn_in_font_color.deserialize_json(
+        out["font_color"] = capo_medialive.types.burn_in_font_color._deserialize_json(
             data["fontColor"]
         )
     if data.get("fontOpacity") is not None:
@@ -196,7 +200,7 @@ def deserialize_json(data: dict) -> BurnInDestinationSettings:
         import capo_medialive.types.burn_in_outline_color
 
         out["outline_color"] = (
-            capo_medialive.types.burn_in_outline_color.deserialize_json(
+            capo_medialive.types.burn_in_outline_color._deserialize_json(
                 data["outlineColor"]
             )
         )
@@ -206,7 +210,7 @@ def deserialize_json(data: dict) -> BurnInDestinationSettings:
         import capo_medialive.types.burn_in_shadow_color
 
         out["shadow_color"] = (
-            capo_medialive.types.burn_in_shadow_color.deserialize_json(
+            capo_medialive.types.burn_in_shadow_color._deserialize_json(
                 data["shadowColor"]
             )
         )
@@ -220,7 +224,7 @@ def deserialize_json(data: dict) -> BurnInDestinationSettings:
         import capo_medialive.types.burn_in_teletext_grid_control
 
         out["teletext_grid_control"] = (
-            capo_medialive.types.burn_in_teletext_grid_control.deserialize_json(
+            capo_medialive.types.burn_in_teletext_grid_control._deserialize_json(
                 data["teletextGridControl"]
             )
         )
@@ -232,7 +236,7 @@ def deserialize_json(data: dict) -> BurnInDestinationSettings:
         import capo_medialive.types.burn_in_destination_subtitle_rows
 
         out["subtitle_rows"] = (
-            capo_medialive.types.burn_in_destination_subtitle_rows.deserialize_json(
+            capo_medialive.types.burn_in_destination_subtitle_rows._deserialize_json(
                 data["subtitleRows"]
             )
         )

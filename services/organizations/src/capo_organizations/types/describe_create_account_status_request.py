@@ -16,7 +16,7 @@ class DescribeCreateAccountStatusRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCreateAccountStatusRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCreateAccountStatusRequest) -> dict:
     out: dict = {}
     out["CreateAccountRequestId"] = value["create_account_request_id"]
     return out

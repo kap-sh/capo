@@ -31,7 +31,7 @@ class UpdateBrandProfileFromRegistrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBrandProfileFromRegistrationInput) -> dict:
+def _serialize_json(value: UpdateBrandProfileFromRegistrationInput) -> dict:
     out: dict = {}
     out["registrationId"] = value["registration_id"]
     if "smart_match" in value:
@@ -40,7 +40,7 @@ def serialize_json(value: UpdateBrandProfileFromRegistrationInput) -> dict:
         import capo_endusermessaging.types.on_attribute_conflict
 
         out["onAttributeConflict"] = (
-            capo_endusermessaging.types.on_attribute_conflict.serialize_json(
+            capo_endusermessaging.types.on_attribute_conflict._serialize_json(
                 value["on_attribute_conflict"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: UpdateBrandProfileFromRegistrationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateBrandProfileFromRegistrationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateBrandProfileFromRegistrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

@@ -16,13 +16,13 @@ class KubernetesConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KubernetesConfigurationResult:
+def _deserialize_json(data: dict) -> KubernetesConfigurationResult:
     out: KubernetesConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("auditLogs") is not None:
         import capo_guardduty.types.kubernetes_audit_logs_configuration_result
 
         out["audit_logs"] = (
-            capo_guardduty.types.kubernetes_audit_logs_configuration_result.deserialize_json(
+            capo_guardduty.types.kubernetes_audit_logs_configuration_result._deserialize_json(
                 data["auditLogs"]
             )
         )

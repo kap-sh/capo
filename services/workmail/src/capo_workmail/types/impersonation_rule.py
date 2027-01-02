@@ -34,7 +34,7 @@ class ImpersonationRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImpersonationRule) -> dict:
+def _serialize_aws_json_1_1(value: ImpersonationRule) -> dict:
     out: dict = {}
     out["ImpersonationRuleId"] = value["impersonation_rule_id"]
     if "name" in value:
@@ -43,25 +43,27 @@ def serialize_aws_json_1_1(value: ImpersonationRule) -> dict:
         out["Description"] = value["description"]
     import capo_workmail.types.access_effect
 
-    out["Effect"] = capo_workmail.types.access_effect.serialize_aws_json_1_1(
+    out["Effect"] = capo_workmail.types.access_effect._serialize_aws_json_1_1(
         value["effect"]
     )
     if "target_users" in value:
         import capo_workmail.types.target_users
 
-        out["TargetUsers"] = capo_workmail.types.target_users.serialize_aws_json_1_1(
+        out["TargetUsers"] = capo_workmail.types.target_users._serialize_aws_json_1_1(
             value["target_users"]
         )
     if "not_target_users" in value:
         import capo_workmail.types.target_users
 
-        out["NotTargetUsers"] = capo_workmail.types.target_users.serialize_aws_json_1_1(
-            value["not_target_users"]
+        out["NotTargetUsers"] = (
+            capo_workmail.types.target_users._serialize_aws_json_1_1(
+                value["not_target_users"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImpersonationRule:
+def _deserialize_aws_json_1_1(data: dict) -> ImpersonationRule:
     out: ImpersonationRule = {}  # type: ignore[typeddict-item]
     if data.get("ImpersonationRuleId") is not None:
         out["impersonation_rule_id"] = data["ImpersonationRuleId"]
@@ -74,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImpersonationRule:
     if data.get("Effect") is not None:
         import capo_workmail.types.access_effect
 
-        out["effect"] = capo_workmail.types.access_effect.deserialize_aws_json_1_1(
+        out["effect"] = capo_workmail.types.access_effect._deserialize_aws_json_1_1(
             data["Effect"]
         )
     else:
@@ -86,14 +88,16 @@ def deserialize_aws_json_1_1(data: dict) -> ImpersonationRule:
     if data.get("TargetUsers") is not None:
         import capo_workmail.types.target_users
 
-        out["target_users"] = capo_workmail.types.target_users.deserialize_aws_json_1_1(
-            data["TargetUsers"]
+        out["target_users"] = (
+            capo_workmail.types.target_users._deserialize_aws_json_1_1(
+                data["TargetUsers"]
+            )
         )
     if data.get("NotTargetUsers") is not None:
         import capo_workmail.types.target_users
 
         out["not_target_users"] = (
-            capo_workmail.types.target_users.deserialize_aws_json_1_1(
+            capo_workmail.types.target_users._deserialize_aws_json_1_1(
                 data["NotTargetUsers"]
             )
         )

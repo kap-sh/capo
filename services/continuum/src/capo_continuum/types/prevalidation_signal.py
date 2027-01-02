@@ -60,20 +60,20 @@ class PrevalidationSignal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrevalidationSignal:
+def _deserialize_json(data: dict) -> PrevalidationSignal:
     out: PrevalidationSignal = {}  # type: ignore[typeddict-item]
     if data.get("subjectRef") is not None:
         out["subject_ref"] = data["subjectRef"]
     if data.get("dimension") is not None:
         import capo_continuum.types.signal_dimension
 
-        out["dimension"] = capo_continuum.types.signal_dimension.deserialize_json(
+        out["dimension"] = capo_continuum.types.signal_dimension._deserialize_json(
             data["dimension"]
         )
     if data.get("signalStrength") is not None:
         import capo_continuum.types.signal_strength
 
-        out["signal_strength"] = capo_continuum.types.signal_strength.deserialize_json(
+        out["signal_strength"] = capo_continuum.types.signal_strength._deserialize_json(
             data["signalStrength"]
         )
     if data.get("conclusion") is not None:
@@ -88,21 +88,21 @@ def deserialize_json(data: dict) -> PrevalidationSignal:
         import capo_continuum.types.signal_confidence_reasoning
 
         out["confidence_reasoning"] = (
-            capo_continuum.types.signal_confidence_reasoning.deserialize_json(
+            capo_continuum.types.signal_confidence_reasoning._deserialize_json(
                 data["confidenceReasoning"]
             )
         )
     if data.get("computed") is not None:
         import capo_continuum.types.signal_computation
 
-        out["computed"] = capo_continuum.types.signal_computation.deserialize_json(
+        out["computed"] = capo_continuum.types.signal_computation._deserialize_json(
             data["computed"]
         )
     if data.get("preconditions") is not None:
         import capo_continuum.types.signal_preconditions
 
         out["preconditions"] = (
-            capo_continuum.types.signal_preconditions.deserialize_json(
+            capo_continuum.types.signal_preconditions._deserialize_json(
                 data["preconditions"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_json(data: dict) -> PrevalidationSignal:
         import capo_continuum.types.signal_impact_dimensions
 
         out["impact_dimensions"] = (
-            capo_continuum.types.signal_impact_dimensions.deserialize_json(
+            capo_continuum.types.signal_impact_dimensions._deserialize_json(
                 data["impactDimensions"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_json(data: dict) -> PrevalidationSignal:
         import capo_continuum.types.signal_exploitability
 
         out["exploitability"] = (
-            capo_continuum.types.signal_exploitability.deserialize_json(
+            capo_continuum.types.signal_exploitability._deserialize_json(
                 data["exploitability"]
             )
         )

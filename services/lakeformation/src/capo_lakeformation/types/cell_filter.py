@@ -19,7 +19,7 @@ class CellFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CellFilter:
+def _deserialize_json(data: dict) -> CellFilter:
     out: CellFilter = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]

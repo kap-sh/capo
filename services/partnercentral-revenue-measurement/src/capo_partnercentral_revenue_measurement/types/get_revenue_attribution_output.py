@@ -71,7 +71,7 @@ class GetRevenueAttributionOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
+def _deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
     out: GetRevenueAttributionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -85,7 +85,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types.catalog_name
 
         out["catalog"] = (
-            capo_partnercentral_revenue_measurement.types.catalog_name.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.catalog_name._deserialize_cbor(
                 data["Catalog"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types.tenancy_model
 
         out["tenancy_model"] = (
-            capo_partnercentral_revenue_measurement.types.tenancy_model.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.tenancy_model._deserialize_cbor(
                 data["TenancyModel"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types.marketplace_product_summary
 
         out["marketplace_product"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_product_summary.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_product_summary._deserialize_cbor(
                 data["MarketplaceProduct"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["created_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["CreatedDate"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types._prelude.timestamp
 
         out["last_modified_date"] = (
-            capo_partnercentral_revenue_measurement.types._prelude.timestamp.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types._prelude.timestamp._deserialize_cbor(
                 data["LastModifiedDate"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> GetRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
 
         out["context"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context._deserialize_cbor(
                 data["Context"]
             )
         )

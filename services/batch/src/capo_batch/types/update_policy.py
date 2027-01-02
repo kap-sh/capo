@@ -19,7 +19,7 @@ class UpdatePolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePolicy) -> dict:
+def _serialize_json(value: UpdatePolicy) -> dict:
     out: dict = {}
     if "terminate_jobs_on_update" in value:
         out["terminateJobsOnUpdate"] = value["terminate_jobs_on_update"]
@@ -28,7 +28,7 @@ def serialize_json(value: UpdatePolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdatePolicy:
+def _deserialize_json(data: dict) -> UpdatePolicy:
     out: UpdatePolicy = {}  # type: ignore[typeddict-item]
     if data.get("terminateJobsOnUpdate") is not None:
         out["terminate_jobs_on_update"] = data["terminateJobsOnUpdate"]

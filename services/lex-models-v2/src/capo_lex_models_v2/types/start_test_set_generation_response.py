@@ -44,21 +44,23 @@ class StartTestSetGenerationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartTestSetGenerationResponse:
+def _deserialize_json(data: dict) -> StartTestSetGenerationResponse:
     out: StartTestSetGenerationResponse = {}  # type: ignore[typeddict-item]
     if data.get("testSetGenerationId") is not None:
         out["test_set_generation_id"] = data["testSetGenerationId"]
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("testSetGenerationStatus") is not None:
         import capo_lex_models_v2.types.test_set_generation_status
 
         out["test_set_generation_status"] = (
-            capo_lex_models_v2.types.test_set_generation_status.deserialize_json(
+            capo_lex_models_v2.types.test_set_generation_status._deserialize_json(
                 data["testSetGenerationStatus"]
             )
         )
@@ -70,7 +72,7 @@ def deserialize_json(data: dict) -> StartTestSetGenerationResponse:
         import capo_lex_models_v2.types.test_set_storage_location
 
         out["storage_location"] = (
-            capo_lex_models_v2.types.test_set_storage_location.deserialize_json(
+            capo_lex_models_v2.types.test_set_storage_location._deserialize_json(
                 data["storageLocation"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_json(data: dict) -> StartTestSetGenerationResponse:
         import capo_lex_models_v2.types.test_set_generation_data_source
 
         out["generation_data_source"] = (
-            capo_lex_models_v2.types.test_set_generation_data_source.deserialize_json(
+            capo_lex_models_v2.types.test_set_generation_data_source._deserialize_json(
                 data["generationDataSource"]
             )
         )
@@ -87,7 +89,7 @@ def deserialize_json(data: dict) -> StartTestSetGenerationResponse:
     if data.get("testSetTags") is not None:
         import capo_lex_models_v2.types.tag_map
 
-        out["test_set_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
+        out["test_set_tags"] = capo_lex_models_v2.types.tag_map._deserialize_json(
             data["testSetTags"]
         )
     return out

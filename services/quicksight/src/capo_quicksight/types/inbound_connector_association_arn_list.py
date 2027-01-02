@@ -9,5 +9,5 @@ InboundConnectorAssociationArnList: TypeAlias = list["capo_quicksight.types.arn.
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InboundConnectorAssociationArnList) -> list:
+def _serialize_json(value: InboundConnectorAssociationArnList) -> list:
     return list(value)

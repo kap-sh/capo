@@ -169,7 +169,7 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Endpoint:
+def _deserialize_aws_json_1_1(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointIdentifier") is not None:
         out["endpoint_identifier"] = data["EndpointIdentifier"]
@@ -177,7 +177,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.replication_endpoint_type_value
 
         out["endpoint_type"] = (
-            capo_database_migration_service.types.replication_endpoint_type_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_endpoint_type_value._deserialize_aws_json_1_1(
                 data["EndpointType"]
             )
         )
@@ -207,7 +207,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.dms_ssl_mode_value
 
         out["ssl_mode"] = (
-            capo_database_migration_service.types.dms_ssl_mode_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.dms_ssl_mode_value._deserialize_aws_json_1_1(
                 data["SslMode"]
             )
         )
@@ -223,7 +223,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.dynamo_db_settings
 
         out["dynamo_db_settings"] = (
-            capo_database_migration_service.types.dynamo_db_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.dynamo_db_settings._deserialize_aws_json_1_1(
                 data["DynamoDbSettings"]
             )
         )
@@ -231,7 +231,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.s3_settings
 
         out["s3_settings"] = (
-            capo_database_migration_service.types.s3_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.s3_settings._deserialize_aws_json_1_1(
                 data["S3Settings"]
             )
         )
@@ -239,7 +239,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.dms_transfer_settings
 
         out["dms_transfer_settings"] = (
-            capo_database_migration_service.types.dms_transfer_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.dms_transfer_settings._deserialize_aws_json_1_1(
                 data["DmsTransferSettings"]
             )
         )
@@ -247,7 +247,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.mongo_db_settings
 
         out["mongo_db_settings"] = (
-            capo_database_migration_service.types.mongo_db_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.mongo_db_settings._deserialize_aws_json_1_1(
                 data["MongoDbSettings"]
             )
         )
@@ -255,7 +255,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.kinesis_settings
 
         out["kinesis_settings"] = (
-            capo_database_migration_service.types.kinesis_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.kinesis_settings._deserialize_aws_json_1_1(
                 data["KinesisSettings"]
             )
         )
@@ -263,7 +263,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.kafka_settings
 
         out["kafka_settings"] = (
-            capo_database_migration_service.types.kafka_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.kafka_settings._deserialize_aws_json_1_1(
                 data["KafkaSettings"]
             )
         )
@@ -271,7 +271,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.elasticsearch_settings
 
         out["elasticsearch_settings"] = (
-            capo_database_migration_service.types.elasticsearch_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.elasticsearch_settings._deserialize_aws_json_1_1(
                 data["ElasticsearchSettings"]
             )
         )
@@ -279,7 +279,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.neptune_settings
 
         out["neptune_settings"] = (
-            capo_database_migration_service.types.neptune_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.neptune_settings._deserialize_aws_json_1_1(
                 data["NeptuneSettings"]
             )
         )
@@ -287,7 +287,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.redshift_settings
 
         out["redshift_settings"] = (
-            capo_database_migration_service.types.redshift_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.redshift_settings._deserialize_aws_json_1_1(
                 data["RedshiftSettings"]
             )
         )
@@ -295,7 +295,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.postgre_sql_settings
 
         out["postgre_sql_settings"] = (
-            capo_database_migration_service.types.postgre_sql_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.postgre_sql_settings._deserialize_aws_json_1_1(
                 data["PostgreSQLSettings"]
             )
         )
@@ -303,7 +303,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.my_sql_settings
 
         out["my_sql_settings"] = (
-            capo_database_migration_service.types.my_sql_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.my_sql_settings._deserialize_aws_json_1_1(
                 data["MySQLSettings"]
             )
         )
@@ -311,7 +311,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.oracle_settings
 
         out["oracle_settings"] = (
-            capo_database_migration_service.types.oracle_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.oracle_settings._deserialize_aws_json_1_1(
                 data["OracleSettings"]
             )
         )
@@ -319,7 +319,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.sybase_settings
 
         out["sybase_settings"] = (
-            capo_database_migration_service.types.sybase_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.sybase_settings._deserialize_aws_json_1_1(
                 data["SybaseSettings"]
             )
         )
@@ -327,7 +327,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.microsoft_sql_server_settings
 
         out["microsoft_sql_server_settings"] = (
-            capo_database_migration_service.types.microsoft_sql_server_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.microsoft_sql_server_settings._deserialize_aws_json_1_1(
                 data["MicrosoftSQLServerSettings"]
             )
         )
@@ -335,7 +335,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.ibm_db2_settings
 
         out["ibm_db2_settings"] = (
-            capo_database_migration_service.types.ibm_db2_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.ibm_db2_settings._deserialize_aws_json_1_1(
                 data["IBMDb2Settings"]
             )
         )
@@ -343,7 +343,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.doc_db_settings
 
         out["doc_db_settings"] = (
-            capo_database_migration_service.types.doc_db_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.doc_db_settings._deserialize_aws_json_1_1(
                 data["DocDbSettings"]
             )
         )
@@ -351,7 +351,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.redis_settings
 
         out["redis_settings"] = (
-            capo_database_migration_service.types.redis_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.redis_settings._deserialize_aws_json_1_1(
                 data["RedisSettings"]
             )
         )
@@ -359,7 +359,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.gcp_my_sql_settings
 
         out["gcp_my_sql_settings"] = (
-            capo_database_migration_service.types.gcp_my_sql_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.gcp_my_sql_settings._deserialize_aws_json_1_1(
                 data["GcpMySQLSettings"]
             )
         )
@@ -367,7 +367,7 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.timestream_settings
 
         out["timestream_settings"] = (
-            capo_database_migration_service.types.timestream_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.timestream_settings._deserialize_aws_json_1_1(
                 data["TimestreamSettings"]
             )
         )
@@ -375,20 +375,20 @@ def deserialize_aws_json_1_1(data: dict) -> Endpoint:
         import capo_database_migration_service.types.lakehouse_settings
 
         out["lakehouse_settings"] = (
-            capo_database_migration_service.types.lakehouse_settings.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.lakehouse_settings._deserialize_aws_json_1_1(
                 data["LakehouseSettings"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Endpoint) -> dict[str, Any]:
+def _redact_sensitive(value: Endpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mongo_db_settings" in value:
         import capo_database_migration_service.types.mongo_db_settings
 
         out["mongo_db_settings"] = (
-            capo_database_migration_service.types.mongo_db_settings.redact_sensitive(
+            capo_database_migration_service.types.mongo_db_settings._redact_sensitive(
                 value["mongo_db_settings"]
             )
         )
@@ -396,7 +396,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.kafka_settings
 
         out["kafka_settings"] = (
-            capo_database_migration_service.types.kafka_settings.redact_sensitive(
+            capo_database_migration_service.types.kafka_settings._redact_sensitive(
                 value["kafka_settings"]
             )
         )
@@ -404,7 +404,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.redshift_settings
 
         out["redshift_settings"] = (
-            capo_database_migration_service.types.redshift_settings.redact_sensitive(
+            capo_database_migration_service.types.redshift_settings._redact_sensitive(
                 value["redshift_settings"]
             )
         )
@@ -412,7 +412,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.postgre_sql_settings
 
         out["postgre_sql_settings"] = (
-            capo_database_migration_service.types.postgre_sql_settings.redact_sensitive(
+            capo_database_migration_service.types.postgre_sql_settings._redact_sensitive(
                 value["postgre_sql_settings"]
             )
         )
@@ -420,7 +420,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.my_sql_settings
 
         out["my_sql_settings"] = (
-            capo_database_migration_service.types.my_sql_settings.redact_sensitive(
+            capo_database_migration_service.types.my_sql_settings._redact_sensitive(
                 value["my_sql_settings"]
             )
         )
@@ -428,7 +428,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.oracle_settings
 
         out["oracle_settings"] = (
-            capo_database_migration_service.types.oracle_settings.redact_sensitive(
+            capo_database_migration_service.types.oracle_settings._redact_sensitive(
                 value["oracle_settings"]
             )
         )
@@ -436,7 +436,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.sybase_settings
 
         out["sybase_settings"] = (
-            capo_database_migration_service.types.sybase_settings.redact_sensitive(
+            capo_database_migration_service.types.sybase_settings._redact_sensitive(
                 value["sybase_settings"]
             )
         )
@@ -444,7 +444,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.microsoft_sql_server_settings
 
         out["microsoft_sql_server_settings"] = (
-            capo_database_migration_service.types.microsoft_sql_server_settings.redact_sensitive(
+            capo_database_migration_service.types.microsoft_sql_server_settings._redact_sensitive(
                 value["microsoft_sql_server_settings"]
             )
         )
@@ -452,7 +452,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.ibm_db2_settings
 
         out["ibm_db2_settings"] = (
-            capo_database_migration_service.types.ibm_db2_settings.redact_sensitive(
+            capo_database_migration_service.types.ibm_db2_settings._redact_sensitive(
                 value["ibm_db2_settings"]
             )
         )
@@ -460,7 +460,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.doc_db_settings
 
         out["doc_db_settings"] = (
-            capo_database_migration_service.types.doc_db_settings.redact_sensitive(
+            capo_database_migration_service.types.doc_db_settings._redact_sensitive(
                 value["doc_db_settings"]
             )
         )
@@ -468,7 +468,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.redis_settings
 
         out["redis_settings"] = (
-            capo_database_migration_service.types.redis_settings.redact_sensitive(
+            capo_database_migration_service.types.redis_settings._redact_sensitive(
                 value["redis_settings"]
             )
         )
@@ -476,7 +476,7 @@ def redact_sensitive(value: Endpoint) -> dict[str, Any]:
         import capo_database_migration_service.types.gcp_my_sql_settings
 
         out["gcp_my_sql_settings"] = (
-            capo_database_migration_service.types.gcp_my_sql_settings.redact_sensitive(
+            capo_database_migration_service.types.gcp_my_sql_settings._redact_sensitive(
                 value["gcp_my_sql_settings"]
             )
         )

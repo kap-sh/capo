@@ -9,7 +9,7 @@ Datasets: TypeAlias = list["capo_personalize.types.dataset_summary.DatasetSummar
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Datasets:
+def _deserialize_aws_json_1_1(data: list) -> Datasets:
     import capo_personalize.types.dataset_summary
 
     out: Datasets = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Datasets:
         if item is None:
             continue
         out.append(
-            capo_personalize.types.dataset_summary.deserialize_aws_json_1_1(item)
+            capo_personalize.types.dataset_summary._deserialize_aws_json_1_1(item)
         )
     return out

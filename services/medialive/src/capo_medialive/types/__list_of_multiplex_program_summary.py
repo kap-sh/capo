@@ -11,7 +11,7 @@ __listOfMultiplexProgramSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfMultiplexProgramSummary:
+def _deserialize_json(data: list) -> __listOfMultiplexProgramSummary:
     import capo_medialive.types.multiplex_program_summary
 
     out: __listOfMultiplexProgramSummary = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> __listOfMultiplexProgramSummary:
         if item is None:
             continue
         out.append(
-            capo_medialive.types.multiplex_program_summary.deserialize_json(item)
+            capo_medialive.types.multiplex_program_summary._deserialize_json(item)
         )
     return out

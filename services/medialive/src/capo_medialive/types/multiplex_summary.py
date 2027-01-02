@@ -39,7 +39,7 @@ class MultiplexSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MultiplexSummary:
+def _deserialize_json(data: dict) -> MultiplexSummary:
     out: MultiplexSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> MultiplexSummary:
         import capo_medialive.types.__list_of__string
 
         out["availability_zones"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["availabilityZones"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> MultiplexSummary:
         import capo_medialive.types.multiplex_settings_summary
 
         out["multiplex_settings"] = (
-            capo_medialive.types.multiplex_settings_summary.deserialize_json(
+            capo_medialive.types.multiplex_settings_summary._deserialize_json(
                 data["multiplexSettings"]
             )
         )
@@ -70,11 +70,11 @@ def deserialize_json(data: dict) -> MultiplexSummary:
     if data.get("state") is not None:
         import capo_medialive.types.multiplex_state
 
-        out["state"] = capo_medialive.types.multiplex_state.deserialize_json(
+        out["state"] = capo_medialive.types.multiplex_state._deserialize_json(
             data["state"]
         )
     if data.get("tags") is not None:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tags._deserialize_json(data["tags"])
     return out

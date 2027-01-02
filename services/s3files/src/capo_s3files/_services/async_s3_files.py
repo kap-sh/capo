@@ -177,7 +177,7 @@ class AsyncS3FilesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncS3FilesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -257,7 +257,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccessPoint")
         )
         input_: capo_s3files.types.create_access_point_request.CreateAccessPointRequest = {
@@ -331,7 +331,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFileSystem")
         )
         input_: capo_s3files.types.create_file_system_request.CreateFileSystemRequest = {
@@ -406,11 +406,11 @@ class AsyncS3FilesClient:
         ) -> dict[str, Any]:
             import capo_s3files.types.create_mount_session_response
 
-            return capo_s3files.types.create_mount_session_response.redact_sensitive(
+            return capo_s3files.types.create_mount_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateMountSession", redact_output=_redact_output),
         )
@@ -480,7 +480,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMountTarget")
         )
         input_: capo_s3files.types.create_mount_target_request.CreateMountTargetRequest = {
@@ -537,7 +537,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessPoint")
         )
         input_: capo_s3files.types.delete_access_point_request.DeleteAccessPointRequest = {
@@ -587,7 +587,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFileSystem")
         )
         input_: capo_s3files.types.delete_file_system_request.DeleteFileSystemRequest = {
@@ -636,7 +636,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFileSystemPolicy")
         )
         input_: capo_s3files.types.delete_file_system_policy_request.DeleteFileSystemPolicyRequest = {
@@ -684,7 +684,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMountTarget")
         )
         input_: capo_s3files.types.delete_mount_target_request.DeleteMountTargetRequest = {
@@ -733,7 +733,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessPoint")
         )
         input_: capo_s3files.types.get_access_point_request.GetAccessPointRequest = {
@@ -782,7 +782,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFileSystem")
         )
         input_: capo_s3files.types.get_file_system_request.GetFileSystemRequest = {
@@ -833,7 +833,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFileSystemPolicy")
         )
         input_: capo_s3files.types.get_file_system_policy_request.GetFileSystemPolicyRequest = {
@@ -882,7 +882,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMountTarget")
         )
         input_: capo_s3files.types.get_mount_target_request.GetMountTargetRequest = {
@@ -931,7 +931,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSynchronizationConfiguration")
         )
         input_: capo_s3files.types.get_synchronization_configuration_request.GetSynchronizationConfigurationRequest = {
@@ -984,7 +984,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessPoints")
         )
         input_: capo_s3files.types.list_access_points_request.ListAccessPointsRequest = {
@@ -1064,7 +1064,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFileSystems")
         )
         input_: capo_s3files.types.list_file_systems_request.ListFileSystemsRequest = {}
@@ -1151,7 +1151,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMountTargets")
         )
         input_: capo_s3files.types.list_mount_targets_request.ListMountTargetsRequest = {}
@@ -1242,7 +1242,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_s3files.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1323,7 +1323,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFileSystemPolicy")
         )
         input_: capo_s3files.types.put_file_system_policy_request.PutFileSystemPolicyRequest = {
@@ -1380,7 +1380,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutSynchronizationConfiguration")
         )
         input_: capo_s3files.types.put_synchronization_configuration_request.PutSynchronizationConfigurationRequest = {
@@ -1433,7 +1433,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_s3files.types.tag_resource_request.TagResourceRequest = {
@@ -1483,7 +1483,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_s3files.types.untag_resource_request.UntagResourceRequest = {
@@ -1535,7 +1535,7 @@ class AsyncS3FilesClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMountTarget")
         )
         input_: capo_s3files.types.update_mount_target_request.UpdateMountTargetRequest = {

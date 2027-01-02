@@ -29,7 +29,7 @@ class AutomaticInputFailoverSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomaticInputFailoverSettings) -> dict:
+def _serialize_json(value: AutomaticInputFailoverSettings) -> dict:
     out: dict = {}
     if "error_clear_time_msec" in value:
         out["errorClearTimeMsec"] = value["error_clear_time_msec"]
@@ -37,14 +37,14 @@ def serialize_json(value: AutomaticInputFailoverSettings) -> dict:
         import capo_medialive.types.__list_of_failover_condition
 
         out["failoverConditions"] = (
-            capo_medialive.types.__list_of_failover_condition.serialize_json(
+            capo_medialive.types.__list_of_failover_condition._serialize_json(
                 value["failover_conditions"]
             )
         )
     if "input_preference" in value:
         import capo_medialive.types.input_preference
 
-        out["inputPreference"] = capo_medialive.types.input_preference.serialize_json(
+        out["inputPreference"] = capo_medialive.types.input_preference._serialize_json(
             value["input_preference"]
         )
     if "secondary_input_id" in value:
@@ -52,7 +52,7 @@ def serialize_json(value: AutomaticInputFailoverSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AutomaticInputFailoverSettings:
+def _deserialize_json(data: dict) -> AutomaticInputFailoverSettings:
     out: AutomaticInputFailoverSettings = {}  # type: ignore[typeddict-item]
     if data.get("errorClearTimeMsec") is not None:
         out["error_clear_time_msec"] = data["errorClearTimeMsec"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AutomaticInputFailoverSettings:
         import capo_medialive.types.__list_of_failover_condition
 
         out["failover_conditions"] = (
-            capo_medialive.types.__list_of_failover_condition.deserialize_json(
+            capo_medialive.types.__list_of_failover_condition._deserialize_json(
                 data["failoverConditions"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> AutomaticInputFailoverSettings:
         import capo_medialive.types.input_preference
 
         out["input_preference"] = (
-            capo_medialive.types.input_preference.deserialize_json(
+            capo_medialive.types.input_preference._deserialize_json(
                 data["inputPreference"]
             )
         )

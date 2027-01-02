@@ -16,13 +16,13 @@ class GetAccountConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountConfigurationResponse:
+def _deserialize_json(data: dict) -> GetAccountConfigurationResponse:
     out: GetAccountConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("encryptionConfig") is not None:
         import capo_codeguru_security.types.encryption_config
 
         out["encryption_config"] = (
-            capo_codeguru_security.types.encryption_config.deserialize_json(
+            capo_codeguru_security.types.encryption_config._deserialize_json(
                 data["encryptionConfig"]
             )
         )

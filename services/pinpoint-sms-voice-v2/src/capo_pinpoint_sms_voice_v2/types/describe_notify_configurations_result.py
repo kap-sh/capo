@@ -19,13 +19,13 @@ class DescribeNotifyConfigurationsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeNotifyConfigurationsResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeNotifyConfigurationsResult:
     out: DescribeNotifyConfigurationsResult = {}  # type: ignore[typeddict-item]
     if data.get("NotifyConfigurations") is not None:
         import capo_pinpoint_sms_voice_v2.types.notify_configuration_information_list
 
         out["notify_configurations"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_configuration_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_configuration_information_list._deserialize_aws_json_1_0(
                 data["NotifyConfigurations"]
             )
         )

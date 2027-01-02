@@ -20,7 +20,7 @@ class AccessTokenSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccessTokenSummary:
+def _deserialize_json(data: dict) -> AccessTokenSummary:
     out: AccessTokenSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

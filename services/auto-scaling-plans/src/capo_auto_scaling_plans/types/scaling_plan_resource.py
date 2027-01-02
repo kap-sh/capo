@@ -49,7 +49,7 @@ class ScalingPlanResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingPlanResource:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingPlanResource:
     out: ScalingPlanResource = {}  # type: ignore[typeddict-item]
     if data.get("ScalingPlanName") is not None:
         out["scaling_plan_name"] = data["ScalingPlanName"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlanResource:
         import capo_auto_scaling_plans.types.service_namespace
 
         out["service_namespace"] = (
-            capo_auto_scaling_plans.types.service_namespace.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.service_namespace._deserialize_aws_json_1_1(
                 data["ServiceNamespace"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlanResource:
         import capo_auto_scaling_plans.types.scalable_dimension
 
         out["scalable_dimension"] = (
-            capo_auto_scaling_plans.types.scalable_dimension.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scalable_dimension._deserialize_aws_json_1_1(
                 data["ScalableDimension"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlanResource:
         import capo_auto_scaling_plans.types.scaling_policies
 
         out["scaling_policies"] = (
-            capo_auto_scaling_plans.types.scaling_policies.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_policies._deserialize_aws_json_1_1(
                 data["ScalingPolicies"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingPlanResource:
         import capo_auto_scaling_plans.types.scaling_status_code
 
         out["scaling_status_code"] = (
-            capo_auto_scaling_plans.types.scaling_status_code.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.scaling_status_code._deserialize_aws_json_1_1(
                 data["ScalingStatusCode"]
             )
         )

@@ -27,13 +27,13 @@ class ListWorkflowsItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListWorkflowsItem:
+def _deserialize_json(data: dict) -> ListWorkflowsItem:
     out: ListWorkflowsItem = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowType") is not None:
         import capo_customer_profiles.types.workflow_type
 
         out["workflow_type"] = (
-            capo_customer_profiles.types.workflow_type.deserialize_json(
+            capo_customer_profiles.types.workflow_type._deserialize_json(
                 data["WorkflowType"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ListWorkflowsItem:
     if data.get("Status") is not None:
         import capo_customer_profiles.types.status
 
-        out["status"] = capo_customer_profiles.types.status.deserialize_json(
+        out["status"] = capo_customer_profiles.types.status._deserialize_json(
             data["Status"]
         )
     else:
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> ListWorkflowsItem:
     if data.get("CreatedAt") is not None:
         import capo_customer_profiles.types.timestamp
 
-        out["created_at"] = capo_customer_profiles.types.timestamp.deserialize_json(
+        out["created_at"] = capo_customer_profiles.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> ListWorkflowsItem:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )

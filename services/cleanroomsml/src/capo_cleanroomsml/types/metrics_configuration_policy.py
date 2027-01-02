@@ -14,22 +14,22 @@ class MetricsConfigurationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricsConfigurationPolicy) -> dict:
+def _serialize_json(value: MetricsConfigurationPolicy) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.noise_level_type
 
-    out["noiseLevel"] = capo_cleanroomsml.types.noise_level_type.serialize_json(
+    out["noiseLevel"] = capo_cleanroomsml.types.noise_level_type._serialize_json(
         value["noise_level"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> MetricsConfigurationPolicy:
+def _deserialize_json(data: dict) -> MetricsConfigurationPolicy:
     out: MetricsConfigurationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("noiseLevel") is not None:
         import capo_cleanroomsml.types.noise_level_type
 
-        out["noise_level"] = capo_cleanroomsml.types.noise_level_type.deserialize_json(
+        out["noise_level"] = capo_cleanroomsml.types.noise_level_type._deserialize_json(
             data["noiseLevel"]
         )
     else:

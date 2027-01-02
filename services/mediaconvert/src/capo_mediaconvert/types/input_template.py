@@ -117,13 +117,13 @@ class InputTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputTemplate) -> dict:
+def _serialize_json(value: InputTemplate) -> dict:
     out: dict = {}
     if "advanced_input_filter" in value:
         import capo_mediaconvert.types.advanced_input_filter
 
         out["advancedInputFilter"] = (
-            capo_mediaconvert.types.advanced_input_filter.serialize_json(
+            capo_mediaconvert.types.advanced_input_filter._serialize_json(
                 value["advanced_input_filter"]
             )
         )
@@ -131,7 +131,7 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.advanced_input_filter_settings
 
         out["advancedInputFilterSettings"] = (
-            capo_mediaconvert.types.advanced_input_filter_settings.serialize_json(
+            capo_mediaconvert.types.advanced_input_filter_settings._serialize_json(
                 value["advanced_input_filter_settings"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.__map_of_audio_selector_group
 
         out["audioSelectorGroups"] = (
-            capo_mediaconvert.types.__map_of_audio_selector_group.serialize_json(
+            capo_mediaconvert.types.__map_of_audio_selector_group._serialize_json(
                 value["audio_selector_groups"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.__map_of_audio_selector
 
         out["audioSelectors"] = (
-            capo_mediaconvert.types.__map_of_audio_selector.serialize_json(
+            capo_mediaconvert.types.__map_of_audio_selector._serialize_json(
                 value["audio_selectors"]
             )
         )
@@ -155,19 +155,19 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.__map_of_caption_selector
 
         out["captionSelectors"] = (
-            capo_mediaconvert.types.__map_of_caption_selector.serialize_json(
+            capo_mediaconvert.types.__map_of_caption_selector._serialize_json(
                 value["caption_selectors"]
             )
         )
     if "crop" in value:
         import capo_mediaconvert.types.rectangle
 
-        out["crop"] = capo_mediaconvert.types.rectangle.serialize_json(value["crop"])
+        out["crop"] = capo_mediaconvert.types.rectangle._serialize_json(value["crop"])
     if "deblock_filter" in value:
         import capo_mediaconvert.types.input_deblock_filter
 
         out["deblockFilter"] = (
-            capo_mediaconvert.types.input_deblock_filter.serialize_json(
+            capo_mediaconvert.types.input_deblock_filter._serialize_json(
                 value["deblock_filter"]
             )
         )
@@ -175,7 +175,7 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.input_denoise_filter
 
         out["denoiseFilter"] = (
-            capo_mediaconvert.types.input_denoise_filter.serialize_json(
+            capo_mediaconvert.types.input_denoise_filter._serialize_json(
                 value["denoise_filter"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.__map_of_dynamic_audio_selector
 
         out["dynamicAudioSelectors"] = (
-            capo_mediaconvert.types.__map_of_dynamic_audio_selector.serialize_json(
+            capo_mediaconvert.types.__map_of_dynamic_audio_selector._serialize_json(
                 value["dynamic_audio_selectors"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.input_filter_enable
 
         out["filterEnable"] = (
-            capo_mediaconvert.types.input_filter_enable.serialize_json(
+            capo_mediaconvert.types.input_filter_enable._serialize_json(
                 value["filter_enable"]
             )
         )
@@ -202,35 +202,35 @@ def serialize_json(value: InputTemplate) -> dict:
     if "image_inserter" in value:
         import capo_mediaconvert.types.image_inserter
 
-        out["imageInserter"] = capo_mediaconvert.types.image_inserter.serialize_json(
+        out["imageInserter"] = capo_mediaconvert.types.image_inserter._serialize_json(
             value["image_inserter"]
         )
     if "input_clippings" in value:
         import capo_mediaconvert.types.__list_of_input_clipping
 
         out["inputClippings"] = (
-            capo_mediaconvert.types.__list_of_input_clipping.serialize_json(
+            capo_mediaconvert.types.__list_of_input_clipping._serialize_json(
                 value["input_clippings"]
             )
         )
     if "input_scan_type" in value:
         import capo_mediaconvert.types.input_scan_type
 
-        out["inputScanType"] = capo_mediaconvert.types.input_scan_type.serialize_json(
+        out["inputScanType"] = capo_mediaconvert.types.input_scan_type._serialize_json(
             value["input_scan_type"]
         )
     if "multi_view_settings" in value:
         import capo_mediaconvert.types.__list_of_multi_view_settings
 
         out["multiViewSettings"] = (
-            capo_mediaconvert.types.__list_of_multi_view_settings.serialize_json(
+            capo_mediaconvert.types.__list_of_multi_view_settings._serialize_json(
                 value["multi_view_settings"]
             )
         )
     if "position" in value:
         import capo_mediaconvert.types.rectangle
 
-        out["position"] = capo_mediaconvert.types.rectangle.serialize_json(
+        out["position"] = capo_mediaconvert.types.rectangle._serialize_json(
             value["position"]
         )
     if "program_number" in value:
@@ -238,14 +238,14 @@ def serialize_json(value: InputTemplate) -> dict:
     if "psi_control" in value:
         import capo_mediaconvert.types.input_psi_control
 
-        out["psiControl"] = capo_mediaconvert.types.input_psi_control.serialize_json(
+        out["psiControl"] = capo_mediaconvert.types.input_psi_control._serialize_json(
             value["psi_control"]
         )
     if "timecode_source" in value:
         import capo_mediaconvert.types.input_timecode_source
 
         out["timecodeSource"] = (
-            capo_mediaconvert.types.input_timecode_source.serialize_json(
+            capo_mediaconvert.types.input_timecode_source._serialize_json(
                 value["timecode_source"]
             )
         )
@@ -255,26 +255,26 @@ def serialize_json(value: InputTemplate) -> dict:
         import capo_mediaconvert.types.__list_of_video_overlay
 
         out["videoOverlays"] = (
-            capo_mediaconvert.types.__list_of_video_overlay.serialize_json(
+            capo_mediaconvert.types.__list_of_video_overlay._serialize_json(
                 value["video_overlays"]
             )
         )
     if "video_selector" in value:
         import capo_mediaconvert.types.video_selector
 
-        out["videoSelector"] = capo_mediaconvert.types.video_selector.serialize_json(
+        out["videoSelector"] = capo_mediaconvert.types.video_selector._serialize_json(
             value["video_selector"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InputTemplate:
+def _deserialize_json(data: dict) -> InputTemplate:
     out: InputTemplate = {}  # type: ignore[typeddict-item]
     if data.get("advancedInputFilter") is not None:
         import capo_mediaconvert.types.advanced_input_filter
 
         out["advanced_input_filter"] = (
-            capo_mediaconvert.types.advanced_input_filter.deserialize_json(
+            capo_mediaconvert.types.advanced_input_filter._deserialize_json(
                 data["advancedInputFilter"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.advanced_input_filter_settings
 
         out["advanced_input_filter_settings"] = (
-            capo_mediaconvert.types.advanced_input_filter_settings.deserialize_json(
+            capo_mediaconvert.types.advanced_input_filter_settings._deserialize_json(
                 data["advancedInputFilterSettings"]
             )
         )
@@ -290,7 +290,7 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.__map_of_audio_selector_group
 
         out["audio_selector_groups"] = (
-            capo_mediaconvert.types.__map_of_audio_selector_group.deserialize_json(
+            capo_mediaconvert.types.__map_of_audio_selector_group._deserialize_json(
                 data["audioSelectorGroups"]
             )
         )
@@ -298,7 +298,7 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.__map_of_audio_selector
 
         out["audio_selectors"] = (
-            capo_mediaconvert.types.__map_of_audio_selector.deserialize_json(
+            capo_mediaconvert.types.__map_of_audio_selector._deserialize_json(
                 data["audioSelectors"]
             )
         )
@@ -306,19 +306,19 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.__map_of_caption_selector
 
         out["caption_selectors"] = (
-            capo_mediaconvert.types.__map_of_caption_selector.deserialize_json(
+            capo_mediaconvert.types.__map_of_caption_selector._deserialize_json(
                 data["captionSelectors"]
             )
         )
     if data.get("crop") is not None:
         import capo_mediaconvert.types.rectangle
 
-        out["crop"] = capo_mediaconvert.types.rectangle.deserialize_json(data["crop"])
+        out["crop"] = capo_mediaconvert.types.rectangle._deserialize_json(data["crop"])
     if data.get("deblockFilter") is not None:
         import capo_mediaconvert.types.input_deblock_filter
 
         out["deblock_filter"] = (
-            capo_mediaconvert.types.input_deblock_filter.deserialize_json(
+            capo_mediaconvert.types.input_deblock_filter._deserialize_json(
                 data["deblockFilter"]
             )
         )
@@ -326,7 +326,7 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.input_denoise_filter
 
         out["denoise_filter"] = (
-            capo_mediaconvert.types.input_denoise_filter.deserialize_json(
+            capo_mediaconvert.types.input_denoise_filter._deserialize_json(
                 data["denoiseFilter"]
             )
         )
@@ -336,7 +336,7 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.__map_of_dynamic_audio_selector
 
         out["dynamic_audio_selectors"] = (
-            capo_mediaconvert.types.__map_of_dynamic_audio_selector.deserialize_json(
+            capo_mediaconvert.types.__map_of_dynamic_audio_selector._deserialize_json(
                 data["dynamicAudioSelectors"]
             )
         )
@@ -344,7 +344,7 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.input_filter_enable
 
         out["filter_enable"] = (
-            capo_mediaconvert.types.input_filter_enable.deserialize_json(
+            capo_mediaconvert.types.input_filter_enable._deserialize_json(
                 data["filterEnable"]
             )
         )
@@ -353,14 +353,16 @@ def deserialize_json(data: dict) -> InputTemplate:
     if data.get("imageInserter") is not None:
         import capo_mediaconvert.types.image_inserter
 
-        out["image_inserter"] = capo_mediaconvert.types.image_inserter.deserialize_json(
-            data["imageInserter"]
+        out["image_inserter"] = (
+            capo_mediaconvert.types.image_inserter._deserialize_json(
+                data["imageInserter"]
+            )
         )
     if data.get("inputClippings") is not None:
         import capo_mediaconvert.types.__list_of_input_clipping
 
         out["input_clippings"] = (
-            capo_mediaconvert.types.__list_of_input_clipping.deserialize_json(
+            capo_mediaconvert.types.__list_of_input_clipping._deserialize_json(
                 data["inputClippings"]
             )
         )
@@ -368,7 +370,7 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.input_scan_type
 
         out["input_scan_type"] = (
-            capo_mediaconvert.types.input_scan_type.deserialize_json(
+            capo_mediaconvert.types.input_scan_type._deserialize_json(
                 data["inputScanType"]
             )
         )
@@ -376,14 +378,14 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.__list_of_multi_view_settings
 
         out["multi_view_settings"] = (
-            capo_mediaconvert.types.__list_of_multi_view_settings.deserialize_json(
+            capo_mediaconvert.types.__list_of_multi_view_settings._deserialize_json(
                 data["multiViewSettings"]
             )
         )
     if data.get("position") is not None:
         import capo_mediaconvert.types.rectangle
 
-        out["position"] = capo_mediaconvert.types.rectangle.deserialize_json(
+        out["position"] = capo_mediaconvert.types.rectangle._deserialize_json(
             data["position"]
         )
     if data.get("programNumber") is not None:
@@ -391,14 +393,16 @@ def deserialize_json(data: dict) -> InputTemplate:
     if data.get("psiControl") is not None:
         import capo_mediaconvert.types.input_psi_control
 
-        out["psi_control"] = capo_mediaconvert.types.input_psi_control.deserialize_json(
-            data["psiControl"]
+        out["psi_control"] = (
+            capo_mediaconvert.types.input_psi_control._deserialize_json(
+                data["psiControl"]
+            )
         )
     if data.get("timecodeSource") is not None:
         import capo_mediaconvert.types.input_timecode_source
 
         out["timecode_source"] = (
-            capo_mediaconvert.types.input_timecode_source.deserialize_json(
+            capo_mediaconvert.types.input_timecode_source._deserialize_json(
                 data["timecodeSource"]
             )
         )
@@ -408,14 +412,16 @@ def deserialize_json(data: dict) -> InputTemplate:
         import capo_mediaconvert.types.__list_of_video_overlay
 
         out["video_overlays"] = (
-            capo_mediaconvert.types.__list_of_video_overlay.deserialize_json(
+            capo_mediaconvert.types.__list_of_video_overlay._deserialize_json(
                 data["videoOverlays"]
             )
         )
     if data.get("videoSelector") is not None:
         import capo_mediaconvert.types.video_selector
 
-        out["video_selector"] = capo_mediaconvert.types.video_selector.deserialize_json(
-            data["videoSelector"]
+        out["video_selector"] = (
+            capo_mediaconvert.types.video_selector._deserialize_json(
+                data["videoSelector"]
+            )
         )
     return out

@@ -16,6 +16,6 @@ class DeleteNodegroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteNodegroupRequest) -> dict:
+def _serialize_json(value: DeleteNodegroupRequest) -> dict:
     out: dict = {}
     return out

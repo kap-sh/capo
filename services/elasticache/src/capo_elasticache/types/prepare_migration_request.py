@@ -29,7 +29,7 @@ class PrepareMigrationRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: PrepareMigrationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -40,7 +40,7 @@ def serialize_query(
     if "customer_node_endpoint_list" in value:
         import capo_elasticache.types.customer_node_endpoint_list
 
-        capo_elasticache.types.customer_node_endpoint_list.serialize_query(
+        capo_elasticache.types.customer_node_endpoint_list._serialize_query(
             value["customer_node_endpoint_list"],
             pairs,
             f"{key_prefix}CustomerNodeEndpointList",
@@ -48,7 +48,7 @@ def serialize_query(
     if "source_authentication_configuration" in value:
         import capo_elasticache.types.source_authentication_configuration
 
-        capo_elasticache.types.source_authentication_configuration.serialize_query(
+        capo_elasticache.types.source_authentication_configuration._serialize_query(
             value["source_authentication_configuration"],
             pairs,
             f"{key_prefix}SourceAuthenticationConfiguration",
@@ -56,7 +56,7 @@ def serialize_query(
     if "source_tls_configuration" in value:
         import capo_elasticache.types.source_tls_configuration
 
-        capo_elasticache.types.source_tls_configuration.serialize_query(
+        capo_elasticache.types.source_tls_configuration._serialize_query(
             value["source_tls_configuration"],
             pairs,
             f"{key_prefix}SourceTlsConfiguration",

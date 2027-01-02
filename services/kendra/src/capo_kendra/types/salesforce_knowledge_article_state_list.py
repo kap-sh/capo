@@ -11,20 +11,20 @@ SalesforceKnowledgeArticleStateList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SalesforceKnowledgeArticleStateList) -> list:
+def _serialize_aws_json_1_1(value: SalesforceKnowledgeArticleStateList) -> list:
     import capo_kendra.types.salesforce_knowledge_article_state
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.salesforce_knowledge_article_state.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_knowledge_article_state._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SalesforceKnowledgeArticleStateList:
+def _deserialize_aws_json_1_1(data: list) -> SalesforceKnowledgeArticleStateList:
     import capo_kendra.types.salesforce_knowledge_article_state
 
     out: SalesforceKnowledgeArticleStateList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> SalesforceKnowledgeArticleStateList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.salesforce_knowledge_article_state.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_knowledge_article_state._deserialize_aws_json_1_1(
                 item
             )
         )

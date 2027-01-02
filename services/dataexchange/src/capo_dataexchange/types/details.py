@@ -21,13 +21,13 @@ class Details(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Details:
+def _deserialize_json(data: dict) -> Details:
     out: Details = {}  # type: ignore[typeddict-item]
     if data.get("ImportAssetFromSignedUrlJobErrorDetails") is not None:
         import capo_dataexchange.types.import_asset_from_signed_url_job_error_details
 
         out["import_asset_from_signed_url_job_error_details"] = (
-            capo_dataexchange.types.import_asset_from_signed_url_job_error_details.deserialize_json(
+            capo_dataexchange.types.import_asset_from_signed_url_job_error_details._deserialize_json(
                 data["ImportAssetFromSignedUrlJobErrorDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> Details:
         import capo_dataexchange.types.list_of_asset_source_entry
 
         out["import_assets_from_s3_job_error_details"] = (
-            capo_dataexchange.types.list_of_asset_source_entry.deserialize_json(
+            capo_dataexchange.types.list_of_asset_source_entry._deserialize_json(
                 data["ImportAssetsFromS3JobErrorDetails"]
             )
         )

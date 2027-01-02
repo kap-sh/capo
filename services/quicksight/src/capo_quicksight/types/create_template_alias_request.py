@@ -25,7 +25,7 @@ class CreateTemplateAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTemplateAliasRequest) -> dict:
+def _serialize_json(value: CreateTemplateAliasRequest) -> dict:
     out: dict = {}
     out["TemplateVersionNumber"] = value["template_version_number"]
     return out

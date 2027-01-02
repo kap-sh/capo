@@ -54,7 +54,7 @@ class CreateDBProxyRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDBProxyRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -63,19 +63,19 @@ def serialize_query(
     if "engine_family" in value:
         import capo_rds.types.engine_family
 
-        capo_rds.types.engine_family.serialize_query(
+        capo_rds.types.engine_family._serialize_query(
             value["engine_family"], pairs, f"{key_prefix}EngineFamily"
         )
     if "default_auth_scheme" in value:
         import capo_rds.types.default_auth_scheme
 
-        capo_rds.types.default_auth_scheme.serialize_query(
+        capo_rds.types.default_auth_scheme._serialize_query(
             value["default_auth_scheme"], pairs, f"{key_prefix}DefaultAuthScheme"
         )
     if "auth" in value:
         import capo_rds.types.user_auth_config_list
 
-        capo_rds.types.user_auth_config_list.serialize_query(
+        capo_rds.types.user_auth_config_list._serialize_query(
             value["auth"], pairs, f"{key_prefix}Auth"
         )
     if "role_arn" in value:
@@ -83,13 +83,13 @@ def serialize_query(
     if "vpc_subnet_ids" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["vpc_subnet_ids"], pairs, f"{key_prefix}VpcSubnetIds"
         )
     if "vpc_security_group_ids" in value:
         import capo_rds.types.string_list
 
-        capo_rds.types.string_list.serialize_query(
+        capo_rds.types.string_list._serialize_query(
             value["vpc_security_group_ids"], pairs, f"{key_prefix}VpcSecurityGroupIds"
         )
     if "require_tls" in value:
@@ -107,19 +107,19 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "endpoint_network_type" in value:
         import capo_rds.types.endpoint_network_type
 
-        capo_rds.types.endpoint_network_type.serialize_query(
+        capo_rds.types.endpoint_network_type._serialize_query(
             value["endpoint_network_type"], pairs, f"{key_prefix}EndpointNetworkType"
         )
     if "target_connection_network_type" in value:
         import capo_rds.types.target_connection_network_type
 
-        capo_rds.types.target_connection_network_type.serialize_query(
+        capo_rds.types.target_connection_network_type._serialize_query(
             value["target_connection_network_type"],
             pairs,
             f"{key_prefix}TargetConnectionNetworkType",

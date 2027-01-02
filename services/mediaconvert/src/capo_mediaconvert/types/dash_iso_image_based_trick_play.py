@@ -13,9 +13,9 @@ DashIsoImageBasedTrickPlay: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashIsoImageBasedTrickPlay) -> str:
+def _serialize_json(value: DashIsoImageBasedTrickPlay) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DashIsoImageBasedTrickPlay:
+def _deserialize_json(data: str) -> DashIsoImageBasedTrickPlay:
     return cast(DashIsoImageBasedTrickPlay, data)

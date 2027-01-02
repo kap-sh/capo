@@ -19,16 +19,16 @@ class Aliases(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: Aliases, parent: Element, tag: str) -> None:
+def _serialize_xml(value: Aliases, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Quantity").text = str(value["quantity"])
     if "items" in value:
         import capo_cloudfront.types.alias_list
 
-        capo_cloudfront.types.alias_list.serialize_xml(value["items"], el, "Items")
+        capo_cloudfront.types.alias_list._serialize_xml(value["items"], el, "Items")
 
 
-def deserialize_xml(el: Element) -> Aliases:
+def _deserialize_xml(el: Element) -> Aliases:
     out: Aliases = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -39,5 +39,5 @@ def deserialize_xml(el: Element) -> Aliases:
     if child_items is not None:
         import capo_cloudfront.types.alias_list
 
-        out["items"] = capo_cloudfront.types.alias_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.alias_list._deserialize_xml(child_items)
     return out

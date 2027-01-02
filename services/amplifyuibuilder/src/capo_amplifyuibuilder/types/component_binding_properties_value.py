@@ -20,7 +20,7 @@ class ComponentBindingPropertiesValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentBindingPropertiesValue) -> dict:
+def _serialize_json(value: ComponentBindingPropertiesValue) -> dict:
     out: dict = {}
     if "type" in value:
         out["type"] = value["type"]
@@ -28,7 +28,7 @@ def serialize_json(value: ComponentBindingPropertiesValue) -> dict:
         import capo_amplifyuibuilder.types.component_binding_properties_value_properties
 
         out["bindingProperties"] = (
-            capo_amplifyuibuilder.types.component_binding_properties_value_properties.serialize_json(
+            capo_amplifyuibuilder.types.component_binding_properties_value_properties._serialize_json(
                 value["binding_properties"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_json(value: ComponentBindingPropertiesValue) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentBindingPropertiesValue:
+def _deserialize_json(data: dict) -> ComponentBindingPropertiesValue:
     out: ComponentBindingPropertiesValue = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ComponentBindingPropertiesValue:
         import capo_amplifyuibuilder.types.component_binding_properties_value_properties
 
         out["binding_properties"] = (
-            capo_amplifyuibuilder.types.component_binding_properties_value_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_binding_properties_value_properties._deserialize_json(
                 data["bindingProperties"]
             )
         )

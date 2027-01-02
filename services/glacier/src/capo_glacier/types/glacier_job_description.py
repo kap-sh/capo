@@ -65,7 +65,7 @@ class GlacierJobDescription(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GlacierJobDescription:
+def _deserialize_json(data: dict) -> GlacierJobDescription:
     out: GlacierJobDescription = {}  # type: ignore[typeddict-item]
     if data.get("JobId") is not None:
         out["job_id"] = data["JobId"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GlacierJobDescription:
     if data.get("Action") is not None:
         import capo_glacier.types.action_code
 
-        out["action"] = capo_glacier.types.action_code.deserialize_json(data["Action"])
+        out["action"] = capo_glacier.types.action_code._deserialize_json(data["Action"])
     if data.get("ArchiveId") is not None:
         out["archive_id"] = data["ArchiveId"]
     if data.get("VaultARN") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GlacierJobDescription:
     if data.get("StatusCode") is not None:
         import capo_glacier.types.status_code
 
-        out["status_code"] = capo_glacier.types.status_code.deserialize_json(
+        out["status_code"] = capo_glacier.types.status_code._deserialize_json(
             data["StatusCode"]
         )
     if data.get("StatusMessage") is not None:
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> GlacierJobDescription:
         import capo_glacier.types.inventory_retrieval_job_description
 
         out["inventory_retrieval_parameters"] = (
-            capo_glacier.types.inventory_retrieval_job_description.deserialize_json(
+            capo_glacier.types.inventory_retrieval_job_description._deserialize_json(
                 data["InventoryRetrievalParameters"]
             )
         )
@@ -123,14 +123,14 @@ def deserialize_json(data: dict) -> GlacierJobDescription:
         import capo_glacier.types.select_parameters
 
         out["select_parameters"] = (
-            capo_glacier.types.select_parameters.deserialize_json(
+            capo_glacier.types.select_parameters._deserialize_json(
                 data["SelectParameters"]
             )
         )
     if data.get("OutputLocation") is not None:
         import capo_glacier.types.output_location
 
-        out["output_location"] = capo_glacier.types.output_location.deserialize_json(
+        out["output_location"] = capo_glacier.types.output_location._deserialize_json(
             data["OutputLocation"]
         )
     return out

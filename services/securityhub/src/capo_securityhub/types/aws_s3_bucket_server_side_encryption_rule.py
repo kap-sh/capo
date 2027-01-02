@@ -16,26 +16,26 @@ class AwsS3BucketServerSideEncryptionRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketServerSideEncryptionRule) -> dict:
+def _serialize_json(value: AwsS3BucketServerSideEncryptionRule) -> dict:
     out: dict = {}
     if "apply_server_side_encryption_by_default" in value:
         import capo_securityhub.types.aws_s3_bucket_server_side_encryption_by_default
 
         out["ApplyServerSideEncryptionByDefault"] = (
-            capo_securityhub.types.aws_s3_bucket_server_side_encryption_by_default.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_server_side_encryption_by_default._serialize_json(
                 value["apply_server_side_encryption_by_default"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketServerSideEncryptionRule:
+def _deserialize_json(data: dict) -> AwsS3BucketServerSideEncryptionRule:
     out: AwsS3BucketServerSideEncryptionRule = {}  # type: ignore[typeddict-item]
     if data.get("ApplyServerSideEncryptionByDefault") is not None:
         import capo_securityhub.types.aws_s3_bucket_server_side_encryption_by_default
 
         out["apply_server_side_encryption_by_default"] = (
-            capo_securityhub.types.aws_s3_bucket_server_side_encryption_by_default.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_server_side_encryption_by_default._deserialize_json(
                 data["ApplyServerSideEncryptionByDefault"]
             )
         )

@@ -14,12 +14,12 @@ class DeleteProjectResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteProjectResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteProjectResponse:
     out: DeleteProjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_rekognition.types.project_status
 
-        out["status"] = capo_rekognition.types.project_status.deserialize_aws_json_1_1(
+        out["status"] = capo_rekognition.types.project_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     return out

@@ -60,7 +60,7 @@ class DescribeInstanceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
     out: DescribeInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceArn") is not None:
         out["instance_arn"] = data["InstanceArn"]
@@ -75,13 +75,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
     if data.get("CreatedDate") is not None:
         import capo_sso_admin.types.date
 
-        out["created_date"] = capo_sso_admin.types.date.deserialize_aws_json_1_1(
+        out["created_date"] = capo_sso_admin.types.date._deserialize_aws_json_1_1(
             data["CreatedDate"]
         )
     if data.get("Status") is not None:
         import capo_sso_admin.types.instance_status
 
-        out["status"] = capo_sso_admin.types.instance_status.deserialize_aws_json_1_1(
+        out["status"] = capo_sso_admin.types.instance_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
         import capo_sso_admin.types.region_metadata_list
 
         out["regions"] = (
-            capo_sso_admin.types.region_metadata_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.region_metadata_list._deserialize_aws_json_1_1(
                 data["Regions"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
         import capo_sso_admin.types.encryption_configuration_details
 
         out["encryption_configuration_details"] = (
-            capo_sso_admin.types.encryption_configuration_details.deserialize_aws_json_1_1(
+            capo_sso_admin.types.encryption_configuration_details._deserialize_aws_json_1_1(
                 data["EncryptionConfigurationDetails"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
         import capo_sso_admin.types.network_configuration_info
 
         out["network_configuration_details"] = (
-            capo_sso_admin.types.network_configuration_info.deserialize_aws_json_1_1(
+            capo_sso_admin.types.network_configuration_info._deserialize_aws_json_1_1(
                 data["NetworkConfigurationDetails"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstanceResponse:
         import capo_sso_admin.types.delegated_administrator_list
 
         out["delegated_administrators"] = (
-            capo_sso_admin.types.delegated_administrator_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.delegated_administrator_list._deserialize_aws_json_1_1(
                 data["DelegatedAdministrators"]
             )
         )

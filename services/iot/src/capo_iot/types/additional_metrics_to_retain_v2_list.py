@@ -11,21 +11,21 @@ AdditionalMetricsToRetainV2List: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalMetricsToRetainV2List) -> list:
+def _serialize_json(value: AdditionalMetricsToRetainV2List) -> list:
     import capo_iot.types.metric_to_retain
 
     out: list = []
     for item in value:
-        out.append(capo_iot.types.metric_to_retain.serialize_json(item))
+        out.append(capo_iot.types.metric_to_retain._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AdditionalMetricsToRetainV2List:
+def _deserialize_json(data: list) -> AdditionalMetricsToRetainV2List:
     import capo_iot.types.metric_to_retain
 
     out: AdditionalMetricsToRetainV2List = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.metric_to_retain.deserialize_json(item))
+        out.append(capo_iot.types.metric_to_retain._deserialize_json(item))
     return out

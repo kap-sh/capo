@@ -17,7 +17,7 @@ class PlayerConnectionEndpoint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionEndpoint:
+def _deserialize_aws_json_1_1(data: dict) -> PlayerConnectionEndpoint:
     out: PlayerConnectionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:
         out["ip_address"] = data["IpAddress"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerConnectionEndpoint:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PlayerConnectionEndpoint:
+def _deserialize_cbor(data: dict) -> PlayerConnectionEndpoint:
     out: PlayerConnectionEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("IpAddress") is not None:
         out["ip_address"] = data["IpAddress"]
@@ -36,7 +36,7 @@ def deserialize_cbor(data: dict) -> PlayerConnectionEndpoint:
     return out
 
 
-def redact_sensitive(value: PlayerConnectionEndpoint) -> dict[str, Any]:
+def _redact_sensitive(value: PlayerConnectionEndpoint) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address" in value:
         out["ip_address"] = "*** Sensitive Data Redacted ***"

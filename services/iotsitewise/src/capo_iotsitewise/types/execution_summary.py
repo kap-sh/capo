@@ -37,7 +37,7 @@ class ExecutionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecutionSummary:
+def _deserialize_json(data: dict) -> ExecutionSummary:
     out: ExecutionSummary = {}  # type: ignore[typeddict-item]
     if data.get("executionId") is not None:
         out["execution_id"] = data["executionId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> ExecutionSummary:
         import capo_iotsitewise.types.target_resource
 
         out["target_resource"] = (
-            capo_iotsitewise.types.target_resource.deserialize_json(
+            capo_iotsitewise.types.target_resource._deserialize_json(
                 data["targetResource"]
             )
         )
@@ -62,14 +62,16 @@ def deserialize_json(data: dict) -> ExecutionSummary:
     if data.get("resolveTo") is not None:
         import capo_iotsitewise.types.resolve_to
 
-        out["resolve_to"] = capo_iotsitewise.types.resolve_to.deserialize_json(
+        out["resolve_to"] = capo_iotsitewise.types.resolve_to._deserialize_json(
             data["resolveTo"]
         )
     if data.get("executionStartTime") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["execution_start_time"] = capo_iotsitewise.types.timestamp.deserialize_json(
-            data["executionStartTime"]
+        out["execution_start_time"] = (
+            capo_iotsitewise.types.timestamp._deserialize_json(
+                data["executionStartTime"]
+            )
         )
     else:
         import datetime
@@ -80,14 +82,14 @@ def deserialize_json(data: dict) -> ExecutionSummary:
     if data.get("executionEndTime") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["execution_end_time"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["execution_end_time"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["executionEndTime"]
         )
     if data.get("executionStatus") is not None:
         import capo_iotsitewise.types.execution_status
 
         out["execution_status"] = (
-            capo_iotsitewise.types.execution_status.deserialize_json(
+            capo_iotsitewise.types.execution_status._deserialize_json(
                 data["executionStatus"]
             )
         )

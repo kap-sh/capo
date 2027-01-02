@@ -11,16 +11,16 @@ ColumnSemanticPropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnSemanticPropertyList) -> list:
+def _serialize_json(value: ColumnSemanticPropertyList) -> list:
     import capo_quicksight.types.column_semantic_property
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.column_semantic_property.serialize_json(item))
+        out.append(capo_quicksight.types.column_semantic_property._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ColumnSemanticPropertyList:
+def _deserialize_json(data: list) -> ColumnSemanticPropertyList:
     import capo_quicksight.types.column_semantic_property
 
     out: ColumnSemanticPropertyList = []
@@ -28,15 +28,15 @@ def deserialize_json(data: list) -> ColumnSemanticPropertyList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.column_semantic_property.deserialize_json(item)
+            capo_quicksight.types.column_semantic_property._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: ColumnSemanticPropertyList) -> list[Any]:
+def _redact_sensitive(value: ColumnSemanticPropertyList) -> list[Any]:
     import capo_quicksight.types.column_semantic_property
 
     return [
-        capo_quicksight.types.column_semantic_property.redact_sensitive(item)
+        capo_quicksight.types.column_semantic_property._redact_sensitive(item)
         for item in value
     ]

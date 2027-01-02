@@ -24,7 +24,7 @@ class BaseModel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BaseModel) -> dict:
+def _serialize_aws_json_1_1(value: BaseModel) -> dict:
     out: dict = {}
     if "hub_content_name" in value:
         out["HubContentName"] = value["hub_content_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: BaseModel) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BaseModel:
+def _deserialize_aws_json_1_1(data: dict) -> BaseModel:
     out: BaseModel = {}  # type: ignore[typeddict-item]
     if data.get("HubContentName") is not None:
         out["hub_content_name"] = data["HubContentName"]

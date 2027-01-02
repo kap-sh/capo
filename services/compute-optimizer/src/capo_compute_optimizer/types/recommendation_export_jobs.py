@@ -11,7 +11,7 @@ RecommendationExportJobs: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> RecommendationExportJobs:
+def _deserialize_aws_json_1_0(data: list) -> RecommendationExportJobs:
     import capo_compute_optimizer.types.recommendation_export_job
 
     out: RecommendationExportJobs = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendationExportJobs:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.recommendation_export_job.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.recommendation_export_job._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> RecommendationExportJobs:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RecommendationExportJobs:
+def _deserialize_cbor(data: list) -> RecommendationExportJobs:
     import capo_compute_optimizer.types.recommendation_export_job
 
     out: RecommendationExportJobs = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> RecommendationExportJobs:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer.types.recommendation_export_job.deserialize_cbor(
+            capo_compute_optimizer.types.recommendation_export_job._deserialize_cbor(
                 item
             )
         )

@@ -14,7 +14,7 @@ class GetAssignmentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAssignmentRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAssignmentRequest) -> dict:
     out: dict = {}
     out["AssignmentId"] = value["assignment_id"]
     return out

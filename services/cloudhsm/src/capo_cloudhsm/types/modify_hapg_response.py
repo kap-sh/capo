@@ -14,7 +14,7 @@ class ModifyHapgResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModifyHapgResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ModifyHapgResponse:
     out: ModifyHapgResponse = {}  # type: ignore[typeddict-item]
     if data.get("HapgArn") is not None:
         out["hapg_arn"] = data["HapgArn"]

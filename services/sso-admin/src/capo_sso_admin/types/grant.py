@@ -42,7 +42,7 @@ Grant: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Grant) -> dict:
+def _serialize_aws_json_1_1(value: Grant) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Grant: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_aws_json_1_1(value: Grant) -> dict:
         import capo_sso_admin.types.authorization_code_grant
 
         return {
-            "AuthorizationCode": capo_sso_admin.types.authorization_code_grant.serialize_aws_json_1_1(
+            "AuthorizationCode": capo_sso_admin.types.authorization_code_grant._serialize_aws_json_1_1(
                 value["AuthorizationCode"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: Grant) -> dict:
         import capo_sso_admin.types.jwt_bearer_grant
 
         return {
-            "JwtBearer": capo_sso_admin.types.jwt_bearer_grant.serialize_aws_json_1_1(
+            "JwtBearer": capo_sso_admin.types.jwt_bearer_grant._serialize_aws_json_1_1(
                 value["JwtBearer"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: Grant) -> dict:
         import capo_sso_admin.types.refresh_token_grant
 
         return {
-            "RefreshToken": capo_sso_admin.types.refresh_token_grant.serialize_aws_json_1_1(
+            "RefreshToken": capo_sso_admin.types.refresh_token_grant._serialize_aws_json_1_1(
                 value["RefreshToken"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: Grant) -> dict:
         import capo_sso_admin.types.token_exchange_grant
 
         return {
-            "TokenExchange": capo_sso_admin.types.token_exchange_grant.serialize_aws_json_1_1(
+            "TokenExchange": capo_sso_admin.types.token_exchange_grant._serialize_aws_json_1_1(
                 value["TokenExchange"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_aws_json_1_1(value: Grant) -> dict:
         raise SerializationError("Grant: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> Grant:
+def _deserialize_aws_json_1_1(data: dict) -> Grant:
     if data.get("AuthorizationCode") is not None:
         import capo_sso_admin.types.authorization_code_grant
 
         return {
-            "AuthorizationCode": capo_sso_admin.types.authorization_code_grant.deserialize_aws_json_1_1(
+            "AuthorizationCode": capo_sso_admin.types.authorization_code_grant._deserialize_aws_json_1_1(
                 data["AuthorizationCode"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> Grant:
         import capo_sso_admin.types.jwt_bearer_grant
 
         return {
-            "JwtBearer": capo_sso_admin.types.jwt_bearer_grant.deserialize_aws_json_1_1(
+            "JwtBearer": capo_sso_admin.types.jwt_bearer_grant._deserialize_aws_json_1_1(
                 data["JwtBearer"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_aws_json_1_1(data: dict) -> Grant:
         import capo_sso_admin.types.refresh_token_grant
 
         return {
-            "RefreshToken": capo_sso_admin.types.refresh_token_grant.deserialize_aws_json_1_1(
+            "RefreshToken": capo_sso_admin.types.refresh_token_grant._deserialize_aws_json_1_1(
                 data["RefreshToken"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_aws_json_1_1(data: dict) -> Grant:
         import capo_sso_admin.types.token_exchange_grant
 
         return {
-            "TokenExchange": capo_sso_admin.types.token_exchange_grant.deserialize_aws_json_1_1(
+            "TokenExchange": capo_sso_admin.types.token_exchange_grant._deserialize_aws_json_1_1(
                 data["TokenExchange"]
             )
         }

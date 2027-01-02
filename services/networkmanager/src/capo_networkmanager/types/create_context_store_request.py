@@ -25,14 +25,14 @@ class CreateContextStoreRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateContextStoreRequest) -> dict:
+def _serialize_json(value: CreateContextStoreRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

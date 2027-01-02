@@ -70,7 +70,7 @@ class DescribeIndexResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
     out: DescribeIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
     if data.get("Edition") is not None:
         import capo_kendra.types.index_edition
 
-        out["edition"] = capo_kendra.types.index_edition.deserialize_aws_json_1_1(
+        out["edition"] = capo_kendra.types.index_edition._deserialize_aws_json_1_1(
             data["Edition"]
         )
     if data.get("RoleArn") is not None:
@@ -88,14 +88,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
         import capo_kendra.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_kendra.types.server_side_encryption_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.server_side_encryption_configuration._deserialize_aws_json_1_1(
                 data["ServerSideEncryptionConfiguration"]
             )
         )
     if data.get("Status") is not None:
         import capo_kendra.types.index_status
 
-        out["status"] = capo_kendra.types.index_status.deserialize_aws_json_1_1(
+        out["status"] = capo_kendra.types.index_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("Description") is not None:
@@ -103,20 +103,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
     if data.get("CreatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["created_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["created_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra.types.timestamp
 
-        out["updated_at"] = capo_kendra.types.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_kendra.types.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("DocumentMetadataConfigurations") is not None:
         import capo_kendra.types.document_metadata_configuration_list
 
         out["document_metadata_configurations"] = (
-            capo_kendra.types.document_metadata_configuration_list.deserialize_aws_json_1_1(
+            capo_kendra.types.document_metadata_configuration_list._deserialize_aws_json_1_1(
                 data["DocumentMetadataConfigurations"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
         import capo_kendra.types.index_statistics
 
         out["index_statistics"] = (
-            capo_kendra.types.index_statistics.deserialize_aws_json_1_1(
+            capo_kendra.types.index_statistics._deserialize_aws_json_1_1(
                 data["IndexStatistics"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
         import capo_kendra.types.capacity_units_configuration
 
         out["capacity_units"] = (
-            capo_kendra.types.capacity_units_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.capacity_units_configuration._deserialize_aws_json_1_1(
                 data["CapacityUnits"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
         import capo_kendra.types.user_token_configuration_list
 
         out["user_token_configurations"] = (
-            capo_kendra.types.user_token_configuration_list.deserialize_aws_json_1_1(
+            capo_kendra.types.user_token_configuration_list._deserialize_aws_json_1_1(
                 data["UserTokenConfigurations"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
         import capo_kendra.types.user_context_policy
 
         out["user_context_policy"] = (
-            capo_kendra.types.user_context_policy.deserialize_aws_json_1_1(
+            capo_kendra.types.user_context_policy._deserialize_aws_json_1_1(
                 data["UserContextPolicy"]
             )
         )
@@ -158,20 +158,20 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeIndexResponse:
         import capo_kendra.types.user_group_resolution_configuration
 
         out["user_group_resolution_configuration"] = (
-            capo_kendra.types.user_group_resolution_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.user_group_resolution_configuration._deserialize_aws_json_1_1(
                 data["UserGroupResolutionConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeIndexResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeIndexResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "server_side_encryption_configuration" in value:
         import capo_kendra.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_kendra.types.server_side_encryption_configuration.redact_sensitive(
+            capo_kendra.types.server_side_encryption_configuration._redact_sensitive(
                 value["server_side_encryption_configuration"]
             )
         )

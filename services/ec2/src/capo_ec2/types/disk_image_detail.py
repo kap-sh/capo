@@ -22,14 +22,14 @@ class DiskImageDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DiskImageDetail, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "format" in value:
         import capo_ec2.types.disk_image_format
 
-        capo_ec2.types.disk_image_format.serialize_ec2_query(
+        capo_ec2.types.disk_image_format._serialize_ec2_query(
             value["format"], pairs, f"{key_prefix}Format"
         )
     if "bytes" in value:
@@ -40,7 +40,7 @@ def serialize_ec2_query(
         )
 
 
-def redact_sensitive(value: DiskImageDetail) -> dict[str, Any]:
+def _redact_sensitive(value: DiskImageDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "import_manifest_url" in value:
         out["import_manifest_url"] = "*** Sensitive Data Redacted ***"

@@ -16,16 +16,16 @@ class FilterCriterion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterCriterion) -> dict:
+def _serialize_json(value: FilterCriterion) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     import capo_rtbfabric.types.value_list
 
-    out["values"] = capo_rtbfabric.types.value_list.serialize_json(value["values"])
+    out["values"] = capo_rtbfabric.types.value_list._serialize_json(value["values"])
     return out
 
 
-def deserialize_json(data: dict) -> FilterCriterion:
+def _deserialize_json(data: dict) -> FilterCriterion:
     out: FilterCriterion = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]
@@ -34,7 +34,9 @@ def deserialize_json(data: dict) -> FilterCriterion:
     if data.get("values") is not None:
         import capo_rtbfabric.types.value_list
 
-        out["values"] = capo_rtbfabric.types.value_list.deserialize_json(data["values"])
+        out["values"] = capo_rtbfabric.types.value_list._deserialize_json(
+            data["values"]
+        )
     else:
         out["values"] = []
     return out

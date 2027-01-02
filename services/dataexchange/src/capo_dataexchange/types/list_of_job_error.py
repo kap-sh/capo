@@ -9,12 +9,12 @@ ListOfJobError: TypeAlias = list["capo_dataexchange.types.job_error.JobError"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListOfJobError:
+def _deserialize_json(data: list) -> ListOfJobError:
     import capo_dataexchange.types.job_error
 
     out: ListOfJobError = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dataexchange.types.job_error.deserialize_json(item))
+        out.append(capo_dataexchange.types.job_error._deserialize_json(item))
     return out

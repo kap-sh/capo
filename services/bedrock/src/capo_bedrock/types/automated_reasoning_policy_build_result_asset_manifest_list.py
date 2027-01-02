@@ -11,7 +11,7 @@ AutomatedReasoningPolicyBuildResultAssetManifestList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AutomatedReasoningPolicyBuildResultAssetManifestList:
     import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_entry
@@ -21,20 +21,20 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_entry.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_entry._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyBuildResultAssetManifestList,
 ) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_entry
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_entry.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest_entry._redact_sensitive(
             item
         )
         for item in value

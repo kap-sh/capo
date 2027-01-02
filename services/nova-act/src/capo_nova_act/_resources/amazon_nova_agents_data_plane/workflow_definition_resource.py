@@ -93,13 +93,11 @@ class WorkflowDefinitionResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.create_workflow_definition_request
 
-            return (
-                capo_nova_act.types.create_workflow_definition_request.redact_sensitive(
-                    input_
-                )
+            return capo_nova_act.types.create_workflow_definition_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWorkflowDefinition", redact_input=_redact_input),
         )
@@ -162,12 +160,12 @@ class WorkflowDefinitionResource:
             import capo_nova_act.types.get_workflow_definition_response
 
             return (
-                capo_nova_act.types.get_workflow_definition_response.redact_sensitive(
+                capo_nova_act.types.get_workflow_definition_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflowDefinition", redact_output=_redact_output),
         )
@@ -218,7 +216,7 @@ class WorkflowDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowDefinition")
         )
         input_: capo_nova_act.types.delete_workflow_definition_request.DeleteWorkflowDefinitionRequest = {
@@ -270,7 +268,7 @@ class WorkflowDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflowDefinitions")
         )
         input_: capo_nova_act.types.list_workflow_definitions_request.ListWorkflowDefinitionsRequest = {}
@@ -345,13 +343,11 @@ class AsyncWorkflowDefinitionResource:
         ) -> dict[str, Any]:
             import capo_nova_act.types.create_workflow_definition_request
 
-            return (
-                capo_nova_act.types.create_workflow_definition_request.redact_sensitive(
-                    input_
-                )
+            return capo_nova_act.types.create_workflow_definition_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWorkflowDefinition", redact_input=_redact_input),
         )
@@ -415,12 +411,12 @@ class AsyncWorkflowDefinitionResource:
             import capo_nova_act.types.get_workflow_definition_response
 
             return (
-                capo_nova_act.types.get_workflow_definition_response.redact_sensitive(
+                capo_nova_act.types.get_workflow_definition_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflowDefinition", redact_output=_redact_output),
         )
@@ -472,7 +468,7 @@ class AsyncWorkflowDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflowDefinition")
         )
         input_: capo_nova_act.types.delete_workflow_definition_request.DeleteWorkflowDefinitionRequest = {
@@ -525,7 +521,7 @@ class AsyncWorkflowDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflowDefinitions")
         )
         input_: capo_nova_act.types.list_workflow_definitions_request.ListWorkflowDefinitionsRequest = {}

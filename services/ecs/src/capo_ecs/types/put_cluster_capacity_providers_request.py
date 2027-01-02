@@ -22,18 +22,18 @@ class PutClusterCapacityProvidersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutClusterCapacityProvidersRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutClusterCapacityProvidersRequest) -> dict:
     out: dict = {}
     out["cluster"] = value["cluster"]
     import capo_ecs.types.string_list
 
-    out["capacityProviders"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["capacityProviders"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["capacity_providers"]
     )
     import capo_ecs.types.capacity_provider_strategy
 
     out["defaultCapacityProviderStrategy"] = (
-        capo_ecs.types.capacity_provider_strategy.serialize_aws_json_1_1(
+        capo_ecs.types.capacity_provider_strategy._serialize_aws_json_1_1(
             value["default_capacity_provider_strategy"]
         )
     )

@@ -14,7 +14,7 @@ class HarnessSkillS3Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessSkillS3Source) -> dict:
+def _serialize_json(value: HarnessSkillS3Source) -> dict:
     out: dict = {}
     out["uri"] = value["uri"]
     return out

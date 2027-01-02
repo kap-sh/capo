@@ -22,13 +22,13 @@ class GetResourceActivitiesQueryResultsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetResourceActivitiesQueryResultsOutput:
+def _deserialize_cbor(data: dict) -> GetResourceActivitiesQueryResultsOutput:
     out: GetResourceActivitiesQueryResultsOutput = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_assurance.types.resource_activities_query_status
 
         out["status"] = (
-            capo_assurance.types.resource_activities_query_status.deserialize_cbor(
+            capo_assurance.types.resource_activities_query_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> GetResourceActivitiesQueryResultsOutput:
         import capo_assurance.types.resource_activities_entry_list
 
         out["entries"] = (
-            capo_assurance.types.resource_activities_entry_list.deserialize_cbor(
+            capo_assurance.types.resource_activities_entry_list._deserialize_cbor(
                 data["entries"]
             )
         )

@@ -58,7 +58,7 @@ class CreateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateEnvironmentRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["instanceType"] = value["instance_type"]
@@ -70,20 +70,20 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
     if "subnet_ids" in value:
         import capo_m2.types.string50_list
 
-        out["subnetIds"] = capo_m2.types.string50_list.serialize_json(
+        out["subnetIds"] = capo_m2.types.string50_list._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_m2.types.string50_list
 
-        out["securityGroupIds"] = capo_m2.types.string50_list.serialize_json(
+        out["securityGroupIds"] = capo_m2.types.string50_list._serialize_json(
             value["security_group_ids"]
         )
     if "storage_configurations" in value:
         import capo_m2.types.storage_configuration_list
 
         out["storageConfigurations"] = (
-            capo_m2.types.storage_configuration_list.serialize_json(
+            capo_m2.types.storage_configuration_list._serialize_json(
                 value["storage_configurations"]
             )
         )
@@ -92,14 +92,14 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
         import capo_m2.types.high_availability_config
 
         out["highAvailabilityConfig"] = (
-            capo_m2.types.high_availability_config.serialize_json(
+            capo_m2.types.high_availability_config._serialize_json(
                 value["high_availability_config"]
             )
         )
     if "tags" in value:
         import capo_m2.types.tag_map
 
-        out["tags"] = capo_m2.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_m2.types.tag_map._serialize_json(value["tags"])
     if "preferred_maintenance_window" in value:
         out["preferredMaintenanceWindow"] = value["preferred_maintenance_window"]
     if "network_type" in value:

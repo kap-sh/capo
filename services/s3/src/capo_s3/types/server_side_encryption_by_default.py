@@ -19,26 +19,26 @@ class ServerSideEncryptionByDefault(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ServerSideEncryptionByDefault, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.server_side_encryption
 
-    capo_s3.types.server_side_encryption.serialize_xml(
+    capo_s3.types.server_side_encryption._serialize_xml(
         value["sse_algorithm"], el, "SSEAlgorithm"
     )
     if "kms_master_key_id" in value:
         SubElement(el, "KMSMasterKeyID").text = str(value["kms_master_key_id"])
 
 
-def deserialize_xml(el: Element) -> ServerSideEncryptionByDefault:
+def _deserialize_xml(el: Element) -> ServerSideEncryptionByDefault:
     out: ServerSideEncryptionByDefault = {}  # type: ignore[typeddict-item]
     child_sse_algorithm = el.find("SSEAlgorithm")
     if child_sse_algorithm is not None:
         import capo_s3.types.server_side_encryption
 
-        out["sse_algorithm"] = capo_s3.types.server_side_encryption.deserialize_xml(
+        out["sse_algorithm"] = capo_s3.types.server_side_encryption._deserialize_xml(
             child_sse_algorithm
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_xml(el: Element) -> ServerSideEncryptionByDefault:
     return out
 
 
-def redact_sensitive(value: ServerSideEncryptionByDefault) -> dict[str, Any]:
+def _redact_sensitive(value: ServerSideEncryptionByDefault) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "kms_master_key_id" in value:
         out["kms_master_key_id"] = "*** Sensitive Data Redacted ***"

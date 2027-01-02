@@ -14,7 +14,7 @@ class AuthenticationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AuthenticationConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> AuthenticationConfiguration:
     out: AuthenticationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AcceptanceThreshold") is not None:
         out["acceptance_threshold"] = data["AcceptanceThreshold"]

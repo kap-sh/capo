@@ -17,14 +17,14 @@ class TextWithHighlights(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TextWithHighlights:
+def _deserialize_aws_json_1_1(data: dict) -> TextWithHighlights:
     out: TextWithHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]
     if data.get("Highlights") is not None:
         import capo_kendra.types.highlight_list
 
-        out["highlights"] = capo_kendra.types.highlight_list.deserialize_aws_json_1_1(
+        out["highlights"] = capo_kendra.types.highlight_list._deserialize_aws_json_1_1(
             data["Highlights"]
         )
     return out

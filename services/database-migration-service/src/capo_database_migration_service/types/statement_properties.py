@@ -14,7 +14,7 @@ class StatementProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StatementProperties) -> dict:
+def _serialize_aws_json_1_1(value: StatementProperties) -> dict:
     out: dict = {}
     out["Definition"] = value["definition"]
     return out

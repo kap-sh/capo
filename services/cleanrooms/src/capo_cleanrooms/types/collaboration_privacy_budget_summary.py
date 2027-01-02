@@ -42,7 +42,7 @@ class CollaborationPrivacyBudgetSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationPrivacyBudgetSummary:
+def _deserialize_json(data: dict) -> CollaborationPrivacyBudgetSummary:
     out: CollaborationPrivacyBudgetSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetSummary:
     if data.get("type") is not None:
         import capo_cleanrooms.types.privacy_budget_type
 
-        out["type"] = capo_cleanrooms.types.privacy_budget_type.deserialize_json(
+        out["type"] = capo_cleanrooms.types.privacy_budget_type._deserialize_json(
             data["type"]
         )
     else:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetSummary:
     if data.get("budget") is not None:
         import capo_cleanrooms.types.privacy_budget
 
-        out["budget"] = capo_cleanrooms.types.privacy_budget.deserialize_json(
+        out["budget"] = capo_cleanrooms.types.privacy_budget._deserialize_json(
             data["budget"]
         )
     else:

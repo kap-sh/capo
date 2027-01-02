@@ -21,12 +21,12 @@ class VideoExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoExtractionConfiguration) -> dict:
+def _serialize_json(value: VideoExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.video_extraction_status
 
     out["videoExtractionStatus"] = (
-        capo_quicksight.types.video_extraction_status.serialize_json(
+        capo_quicksight.types.video_extraction_status._serialize_json(
             value["video_extraction_status"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: VideoExtractionConfiguration) -> dict:
         import capo_quicksight.types.video_extraction_type
 
         out["videoExtractionType"] = (
-            capo_quicksight.types.video_extraction_type.serialize_json(
+            capo_quicksight.types.video_extraction_type._serialize_json(
                 value["video_extraction_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> VideoExtractionConfiguration:
+def _deserialize_json(data: dict) -> VideoExtractionConfiguration:
     out: VideoExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("videoExtractionStatus") is not None:
         import capo_quicksight.types.video_extraction_status
 
         out["video_extraction_status"] = (
-            capo_quicksight.types.video_extraction_status.deserialize_json(
+            capo_quicksight.types.video_extraction_status._deserialize_json(
                 data["videoExtractionStatus"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> VideoExtractionConfiguration:
         import capo_quicksight.types.video_extraction_type
 
         out["video_extraction_type"] = (
-            capo_quicksight.types.video_extraction_type.deserialize_json(
+            capo_quicksight.types.video_extraction_type._deserialize_json(
                 data["videoExtractionType"]
             )
         )

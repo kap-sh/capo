@@ -6,9 +6,9 @@ ProjectSelectionScope: TypeAlias = Literal["ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProjectSelectionScope) -> str:
+def _serialize_json(value: ProjectSelectionScope) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProjectSelectionScope:
+def _deserialize_json(data: str) -> ProjectSelectionScope:
     return cast(ProjectSelectionScope, data)

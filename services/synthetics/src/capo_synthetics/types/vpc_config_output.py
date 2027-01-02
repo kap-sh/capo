@@ -27,21 +27,21 @@ class VpcConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VpcConfigOutput:
+def _deserialize_json(data: dict) -> VpcConfigOutput:
     out: VpcConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
     if data.get("SubnetIds") is not None:
         import capo_synthetics.types.subnet_ids
 
-        out["subnet_ids"] = capo_synthetics.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_synthetics.types.subnet_ids._deserialize_json(
             data["SubnetIds"]
         )
     if data.get("SecurityGroupIds") is not None:
         import capo_synthetics.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_synthetics.types.security_group_ids.deserialize_json(
+            capo_synthetics.types.security_group_ids._deserialize_json(
                 data["SecurityGroupIds"]
             )
         )

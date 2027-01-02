@@ -74,7 +74,7 @@ class GetProductResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetProductResult:
+def _deserialize_json(data: dict) -> GetProductResult:
     out: GetProductResult = {}  # type: ignore[typeddict-item]
     if data.get("locale") is not None:
         out["locale"] = data["locale"]
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.seller_information
 
         out["manufacturer"] = (
-            capo_marketplace_discovery.types.seller_information.deserialize_json(
+            capo_marketplace_discovery.types.seller_information._deserialize_json(
                 data["manufacturer"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.deployed_on_aws_status
 
         out["deployed_on_aws"] = (
-            capo_marketplace_discovery.types.deployed_on_aws_status.deserialize_json(
+            capo_marketplace_discovery.types.deployed_on_aws_status._deserialize_json(
                 data["deployedOnAws"]
             )
         )
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.fulfillment_option_summary_list
 
         out["fulfillment_option_summaries"] = (
-            capo_marketplace_discovery.types.fulfillment_option_summary_list.deserialize_json(
+            capo_marketplace_discovery.types.fulfillment_option_summary_list._deserialize_json(
                 data["fulfillmentOptionSummaries"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.category_list
 
         out["categories"] = (
-            capo_marketplace_discovery.types.category_list.deserialize_json(
+            capo_marketplace_discovery.types.category_list._deserialize_json(
                 data["categories"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.highlight_list
 
         out["highlights"] = (
-            capo_marketplace_discovery.types.highlight_list.deserialize_json(
+            capo_marketplace_discovery.types.highlight_list._deserialize_json(
                 data["highlights"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.promotional_media_list
 
         out["promotional_media"] = (
-            capo_marketplace_discovery.types.promotional_media_list.deserialize_json(
+            capo_marketplace_discovery.types.promotional_media_list._deserialize_json(
                 data["promotionalMedia"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.resource_list
 
         out["resources"] = (
-            capo_marketplace_discovery.types.resource_list.deserialize_json(
+            capo_marketplace_discovery.types.resource_list._deserialize_json(
                 data["resources"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.seller_engagement_list
 
         out["seller_engagements"] = (
-            capo_marketplace_discovery.types.seller_engagement_list.deserialize_json(
+            capo_marketplace_discovery.types.seller_engagement_list._deserialize_json(
                 data["sellerEngagements"]
             )
         )
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> GetProductResult:
         import capo_marketplace_discovery.types.purchase_indicator_list
 
         out["purchase_indicators"] = (
-            capo_marketplace_discovery.types.purchase_indicator_list.deserialize_json(
+            capo_marketplace_discovery.types.purchase_indicator_list._deserialize_json(
                 data["purchaseIndicators"]
             )
         )

@@ -33,7 +33,7 @@ class CommentsForPullRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CommentsForPullRequest:
+def _deserialize_aws_json_1_1(data: dict) -> CommentsForPullRequest:
     out: CommentsForPullRequest = {}  # type: ignore[typeddict-item]
     if data.get("pullRequestId") is not None:
         out["pull_request_id"] = data["pullRequestId"]
@@ -50,13 +50,13 @@ def deserialize_aws_json_1_1(data: dict) -> CommentsForPullRequest:
     if data.get("location") is not None:
         import capo_codecommit.types.location
 
-        out["location"] = capo_codecommit.types.location.deserialize_aws_json_1_1(
+        out["location"] = capo_codecommit.types.location._deserialize_aws_json_1_1(
             data["location"]
         )
     if data.get("comments") is not None:
         import capo_codecommit.types.comments
 
-        out["comments"] = capo_codecommit.types.comments.deserialize_aws_json_1_1(
+        out["comments"] = capo_codecommit.types.comments._deserialize_aws_json_1_1(
             data["comments"]
         )
     return out

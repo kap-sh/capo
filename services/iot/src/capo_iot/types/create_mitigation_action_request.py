@@ -23,16 +23,16 @@ class CreateMitigationActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMitigationActionRequest) -> dict:
+def _serialize_json(value: CreateMitigationActionRequest) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     import capo_iot.types.mitigation_action_params
 
-    out["actionParams"] = capo_iot.types.mitigation_action_params.serialize_json(
+    out["actionParams"] = capo_iot.types.mitigation_action_params._serialize_json(
         value["action_params"]
     )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     return out

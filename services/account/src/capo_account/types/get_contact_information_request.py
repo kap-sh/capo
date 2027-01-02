@@ -14,7 +14,7 @@ class GetContactInformationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetContactInformationRequest) -> dict:
+def _serialize_json(value: GetContactInformationRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]

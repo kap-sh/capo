@@ -36,11 +36,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "RuleDoesNotExist":
-            raise capo_ses.errors.rule_does_not_exist_exception.RuleDoesNotExistException.from_query(
+            raise capo_ses.errors.rule_does_not_exist_exception.RuleDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case "RuleSetDoesNotExist":
-            raise capo_ses.errors.rule_set_does_not_exist_exception.RuleSetDoesNotExistException.from_query(
+            raise capo_ses.errors.rule_set_does_not_exist_exception.RuleSetDoesNotExistException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("DescribeReceiptRuleResult")
     out: capo_ses.types.describe_receipt_rule_response.DescribeReceiptRuleResponse = (
-        capo_ses.types.describe_receipt_rule_response.deserialize_query(
+        capo_ses.types.describe_receipt_rule_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -66,7 +66,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("DescribeReceiptRuleResult")
     out: capo_ses.types.describe_receipt_rule_response.DescribeReceiptRuleResponse = (
-        capo_ses.types.describe_receipt_rule_response.deserialize_query(
+        capo_ses.types.describe_receipt_rule_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -119,7 +119,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeReceiptRule"))
     pairs.append(("Version", "2010-12-01"))
-    capo_ses.types.describe_receipt_rule_request.serialize_query(input_, pairs, "")
+    capo_ses.types.describe_receipt_rule_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

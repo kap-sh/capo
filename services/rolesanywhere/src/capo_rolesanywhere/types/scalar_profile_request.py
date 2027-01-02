@@ -14,6 +14,6 @@ class ScalarProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScalarProfileRequest) -> dict:
+def _serialize_json(value: ScalarProfileRequest) -> dict:
     out: dict = {}
     return out

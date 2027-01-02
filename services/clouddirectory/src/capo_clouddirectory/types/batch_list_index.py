@@ -25,19 +25,19 @@ class BatchListIndex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchListIndex) -> dict:
+def _serialize_json(value: BatchListIndex) -> dict:
     out: dict = {}
     if "ranges_on_indexed_values" in value:
         import capo_clouddirectory.types.object_attribute_range_list
 
         out["RangesOnIndexedValues"] = (
-            capo_clouddirectory.types.object_attribute_range_list.serialize_json(
+            capo_clouddirectory.types.object_attribute_range_list._serialize_json(
                 value["ranges_on_indexed_values"]
             )
         )
     import capo_clouddirectory.types.object_reference
 
-    out["IndexReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["IndexReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["index_reference"]
     )
     if "max_results" in value:

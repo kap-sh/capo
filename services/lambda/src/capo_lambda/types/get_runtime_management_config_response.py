@@ -26,13 +26,15 @@ class GetRuntimeManagementConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRuntimeManagementConfigResponse:
+def _deserialize_json(data: dict) -> GetRuntimeManagementConfigResponse:
     out: GetRuntimeManagementConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("UpdateRuntimeOn") is not None:
         import capo_lambda.types.update_runtime_on
 
-        out["update_runtime_on"] = capo_lambda.types.update_runtime_on.deserialize_json(
-            data["UpdateRuntimeOn"]
+        out["update_runtime_on"] = (
+            capo_lambda.types.update_runtime_on._deserialize_json(
+                data["UpdateRuntimeOn"]
+            )
         )
     if data.get("FunctionArn") is not None:
         out["function_arn"] = data["FunctionArn"]

@@ -65,7 +65,7 @@ class IngestionJobDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestionJobDetail:
+def _deserialize_json(data: dict) -> IngestionJobDetail:
     out: IngestionJobDetail = {}  # type: ignore[typeddict-item]
     if data.get("IngestionJobId") is not None:
         out["ingestion_job_id"] = data["IngestionJobId"]
@@ -84,51 +84,53 @@ def deserialize_json(data: dict) -> IngestionJobDetail:
     if data.get("Source") is not None:
         import capo_opensearch.types.ingestion_job_source
 
-        out["source"] = capo_opensearch.types.ingestion_job_source.deserialize_json(
+        out["source"] = capo_opensearch.types.ingestion_job_source._deserialize_json(
             data["Source"]
         )
     if data.get("Status") is not None:
         import capo_opensearch.types.ingestion_job_status
 
-        out["status"] = capo_opensearch.types.ingestion_job_status.deserialize_json(
+        out["status"] = capo_opensearch.types.ingestion_job_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreatedAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["created_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["created_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_opensearch.types.timestamp
 
-        out["updated_at"] = capo_opensearch.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_opensearch.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("State") is not None:
         import capo_opensearch.types.ingestion_state
 
-        out["state"] = capo_opensearch.types.ingestion_state.deserialize_json(
+        out["state"] = capo_opensearch.types.ingestion_state._deserialize_json(
             data["State"]
         )
     if data.get("Statistics") is not None:
         import capo_opensearch.types.ingestion_statistics
 
-        out["statistics"] = capo_opensearch.types.ingestion_statistics.deserialize_json(
-            data["Statistics"]
+        out["statistics"] = (
+            capo_opensearch.types.ingestion_statistics._deserialize_json(
+                data["Statistics"]
+            )
         )
     if data.get("FailureReasons") is not None:
         import capo_opensearch.types.ingestion_issues
 
         out["failure_reasons"] = (
-            capo_opensearch.types.ingestion_issues.deserialize_json(
+            capo_opensearch.types.ingestion_issues._deserialize_json(
                 data["FailureReasons"]
             )
         )
     if data.get("ActiveAlerts") is not None:
         import capo_opensearch.types.ingestion_issues
 
-        out["active_alerts"] = capo_opensearch.types.ingestion_issues.deserialize_json(
+        out["active_alerts"] = capo_opensearch.types.ingestion_issues._deserialize_json(
             data["ActiveAlerts"]
         )
     return out

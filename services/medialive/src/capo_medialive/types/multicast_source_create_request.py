@@ -20,7 +20,7 @@ class MulticastSourceCreateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MulticastSourceCreateRequest) -> dict:
+def _serialize_json(value: MulticastSourceCreateRequest) -> dict:
     out: dict = {}
     if "source_ip" in value:
         out["sourceIp"] = value["source_ip"]

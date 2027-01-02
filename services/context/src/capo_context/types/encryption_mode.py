@@ -10,5 +10,5 @@ EncryptionMode: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> EncryptionMode:
+def _deserialize_cbor(data: str) -> EncryptionMode:
     return cast(EncryptionMode, data)

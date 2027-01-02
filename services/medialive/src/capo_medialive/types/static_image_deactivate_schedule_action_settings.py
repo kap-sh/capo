@@ -17,7 +17,7 @@ class StaticImageDeactivateScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticImageDeactivateScheduleActionSettings) -> dict:
+def _serialize_json(value: StaticImageDeactivateScheduleActionSettings) -> dict:
     out: dict = {}
     if "fade_out" in value:
         out["fadeOut"] = value["fade_out"]
@@ -26,7 +26,7 @@ def serialize_json(value: StaticImageDeactivateScheduleActionSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StaticImageDeactivateScheduleActionSettings:
+def _deserialize_json(data: dict) -> StaticImageDeactivateScheduleActionSettings:
     out: StaticImageDeactivateScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("fadeOut") is not None:
         out["fade_out"] = data["fadeOut"]

@@ -11,9 +11,9 @@ InfraCostSummaryDimension: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfraCostSummaryDimension) -> str:
+def _serialize_json(value: InfraCostSummaryDimension) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InfraCostSummaryDimension:
+def _deserialize_json(data: str) -> InfraCostSummaryDimension:
     return cast(InfraCostSummaryDimension, data)

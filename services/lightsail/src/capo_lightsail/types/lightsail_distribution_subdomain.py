@@ -21,7 +21,7 @@ class LightsailDistributionSubdomain(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LightsailDistributionSubdomain:
+def _deserialize_aws_json_1_1(data: dict) -> LightsailDistributionSubdomain:
     out: LightsailDistributionSubdomain = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> LightsailDistributionSubdomain:
         import capo_lightsail.types.lightsail_distribution_subdomain_state_enum
 
         out["state"] = (
-            capo_lightsail.types.lightsail_distribution_subdomain_state_enum.deserialize_aws_json_1_1(
+            capo_lightsail.types.lightsail_distribution_subdomain_state_enum._deserialize_aws_json_1_1(
                 data["state"]
             )
         )

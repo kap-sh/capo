@@ -11,19 +11,19 @@ NodeSnapshotList: TypeAlias = list["capo_elasticache.types.node_snapshot.NodeSna
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> NodeSnapshotList:
+def _deserialize_query(el: Element) -> NodeSnapshotList:
     import capo_elasticache.types.node_snapshot
 
     out: NodeSnapshotList = []
     for child in el.findall("NodeSnapshot"):
-        out.append(capo_elasticache.types.node_snapshot.deserialize_query(child))
+        out.append(capo_elasticache.types.node_snapshot._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> NodeSnapshotList:
+def _deserialize_query_flat(parent: Element, tag: str) -> NodeSnapshotList:
     import capo_elasticache.types.node_snapshot
 
     out: NodeSnapshotList = []
     for child in parent.findall(tag):
-        out.append(capo_elasticache.types.node_snapshot.deserialize_query(child))
+        out.append(capo_elasticache.types.node_snapshot._deserialize_query(child))
     return out

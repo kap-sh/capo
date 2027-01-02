@@ -16,7 +16,7 @@ class BatchUpdateObjectAttributesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateObjectAttributesResponse:
+def _deserialize_json(data: dict) -> BatchUpdateObjectAttributesResponse:
     out: BatchUpdateObjectAttributesResponse = {}  # type: ignore[typeddict-item]
     if data.get("ObjectIdentifier") is not None:
         out["object_identifier"] = data["ObjectIdentifier"]

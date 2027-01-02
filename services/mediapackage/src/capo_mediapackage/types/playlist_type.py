@@ -10,9 +10,9 @@ PlaylistType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlaylistType) -> str:
+def _serialize_json(value: PlaylistType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PlaylistType:
+def _deserialize_json(data: str) -> PlaylistType:
     return cast(PlaylistType, data)

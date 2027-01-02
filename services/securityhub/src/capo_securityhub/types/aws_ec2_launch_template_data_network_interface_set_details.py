@@ -75,7 +75,7 @@ class AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails(TypedDict, closed=True)
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) -> dict:
+def _serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) -> dict:
     out: dict = {}
     if "associate_carrier_ip_address" in value:
         out["AssociateCarrierIpAddress"] = value["associate_carrier_ip_address"]
@@ -90,7 +90,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) ->
     if "groups" in value:
         import capo_securityhub.types.non_empty_string_list
 
-        out["Groups"] = capo_securityhub.types.non_empty_string_list.serialize_json(
+        out["Groups"] = capo_securityhub.types.non_empty_string_list._serialize_json(
             value["groups"]
         )
     if "interface_type" in value:
@@ -101,7 +101,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) ->
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_list
 
         out["Ipv4Prefixes"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_list._serialize_json(
                 value["ipv4_prefixes"]
             )
         )
@@ -111,7 +111,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) ->
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_addresses_list
 
         out["Ipv6Addresses"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_addresses_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_addresses_list._serialize_json(
                 value["ipv6_addresses"]
             )
         )
@@ -121,7 +121,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) ->
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_prefixes_list
 
         out["Ipv6Prefixes"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_prefixes_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_prefixes_list._serialize_json(
                 value["ipv6_prefixes"]
             )
         )
@@ -135,7 +135,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) ->
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_private_ip_addresses_list
 
         out["PrivateIpAddresses"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_private_ip_addresses_list.serialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_private_ip_addresses_list._serialize_json(
                 value["private_ip_addresses"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_json(value: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails) ->
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails:
+def _deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails:
     out: AwsEc2LaunchTemplateDataNetworkInterfaceSetDetails = {}  # type: ignore[typeddict-item]
     if data.get("AssociateCarrierIpAddress") is not None:
         out["associate_carrier_ip_address"] = data["AssociateCarrierIpAddress"]
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetD
     if data.get("Groups") is not None:
         import capo_securityhub.types.non_empty_string_list
 
-        out["groups"] = capo_securityhub.types.non_empty_string_list.deserialize_json(
+        out["groups"] = capo_securityhub.types.non_empty_string_list._deserialize_json(
             data["Groups"]
         )
     if data.get("InterfaceType") is not None:
@@ -174,7 +174,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetD
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_list
 
         out["ipv4_prefixes"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv4_prefixes_list._deserialize_json(
                 data["Ipv4Prefixes"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetD
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_addresses_list
 
         out["ipv6_addresses"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_addresses_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_addresses_list._deserialize_json(
                 data["Ipv6Addresses"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetD
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_prefixes_list
 
         out["ipv6_prefixes"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_prefixes_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_ipv6_prefixes_list._deserialize_json(
                 data["Ipv6Prefixes"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_json(data: dict) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetD
         import capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_private_ip_addresses_list
 
         out["private_ip_addresses"] = (
-            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_private_ip_addresses_list.deserialize_json(
+            capo_securityhub.types.aws_ec2_launch_template_data_network_interface_set_private_ip_addresses_list._deserialize_json(
                 data["PrivateIpAddresses"]
             )
         )

@@ -14,12 +14,12 @@ class GetConnectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetConnectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetConnectionResponse:
     out: GetConnectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connection") is not None:
         import capo_glue.types.connection
 
-        out["connection"] = capo_glue.types.connection.deserialize_aws_json_1_1(
+        out["connection"] = capo_glue.types.connection._deserialize_aws_json_1_1(
             data["Connection"]
         )
     return out

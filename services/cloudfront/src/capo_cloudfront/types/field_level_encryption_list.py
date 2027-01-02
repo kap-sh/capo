@@ -26,7 +26,7 @@ class FieldLevelEncryptionList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> FieldLevelEncryptionList:
+def _deserialize_xml(el: Element) -> FieldLevelEncryptionList:
     out: FieldLevelEncryptionList = {}  # type: ignore[typeddict-item]
     child_next_marker = el.find("NextMarker")
     if child_next_marker is not None:
@@ -46,7 +46,7 @@ def deserialize_xml(el: Element) -> FieldLevelEncryptionList:
         import capo_cloudfront.types.field_level_encryption_summary_list
 
         out["items"] = (
-            capo_cloudfront.types.field_level_encryption_summary_list.deserialize_xml(
+            capo_cloudfront.types.field_level_encryption_summary_list._deserialize_xml(
                 child_items
             )
         )

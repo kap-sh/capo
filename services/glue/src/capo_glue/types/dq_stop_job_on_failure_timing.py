@@ -9,9 +9,9 @@ DQStopJobOnFailureTiming: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DQStopJobOnFailureTiming) -> str:
+def _serialize_aws_json_1_1(value: DQStopJobOnFailureTiming) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DQStopJobOnFailureTiming:
+def _deserialize_aws_json_1_1(data: str) -> DQStopJobOnFailureTiming:
     return cast(DQStopJobOnFailureTiming, data)

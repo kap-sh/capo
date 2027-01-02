@@ -14,23 +14,23 @@ class OutputFormatConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OutputFormatConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OutputFormatConfiguration) -> dict:
     out: dict = {}
     if "serializer" in value:
         import capo_firehose.types.serializer
 
-        out["Serializer"] = capo_firehose.types.serializer.serialize_aws_json_1_1(
+        out["Serializer"] = capo_firehose.types.serializer._serialize_aws_json_1_1(
             value["serializer"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OutputFormatConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OutputFormatConfiguration:
     out: OutputFormatConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Serializer") is not None:
         import capo_firehose.types.serializer
 
-        out["serializer"] = capo_firehose.types.serializer.deserialize_aws_json_1_1(
+        out["serializer"] = capo_firehose.types.serializer._deserialize_aws_json_1_1(
             data["Serializer"]
         )
     return out

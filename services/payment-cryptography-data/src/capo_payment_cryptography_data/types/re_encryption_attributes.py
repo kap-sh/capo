@@ -36,7 +36,7 @@ ReEncryptionAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReEncryptionAttributes) -> dict:
+def _serialize_json(value: ReEncryptionAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ReEncryptionAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: ReEncryptionAttributes) -> dict:
         import capo_payment_cryptography_data.types.symmetric_encryption_attributes
 
         return {
-            "Symmetric": capo_payment_cryptography_data.types.symmetric_encryption_attributes.serialize_json(
+            "Symmetric": capo_payment_cryptography_data.types.symmetric_encryption_attributes._serialize_json(
                 value["Symmetric"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: ReEncryptionAttributes) -> dict:
         import capo_payment_cryptography_data.types.asymmetric_encryption_attributes
 
         return {
-            "Asymmetric": capo_payment_cryptography_data.types.asymmetric_encryption_attributes.serialize_json(
+            "Asymmetric": capo_payment_cryptography_data.types.asymmetric_encryption_attributes._serialize_json(
                 value["Asymmetric"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: ReEncryptionAttributes) -> dict:
         import capo_payment_cryptography_data.types.dukpt_encryption_attributes
 
         return {
-            "Dukpt": capo_payment_cryptography_data.types.dukpt_encryption_attributes.serialize_json(
+            "Dukpt": capo_payment_cryptography_data.types.dukpt_encryption_attributes._serialize_json(
                 value["Dukpt"]
             )
         }
@@ -69,13 +69,13 @@ def serialize_json(value: ReEncryptionAttributes) -> dict:
         raise SerializationError("ReEncryptionAttributes: no variant present")
 
 
-def redact_sensitive(value: ReEncryptionAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: ReEncryptionAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "Symmetric" in value:
         import capo_payment_cryptography_data.types.symmetric_encryption_attributes
 
         out["Symmetric"] = (
-            capo_payment_cryptography_data.types.symmetric_encryption_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.symmetric_encryption_attributes._redact_sensitive(
                 value["Symmetric"]
             )
         )
@@ -83,7 +83,7 @@ def redact_sensitive(value: ReEncryptionAttributes) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.dukpt_encryption_attributes
 
         out["Dukpt"] = (
-            capo_payment_cryptography_data.types.dukpt_encryption_attributes.redact_sensitive(
+            capo_payment_cryptography_data.types.dukpt_encryption_attributes._redact_sensitive(
                 value["Dukpt"]
             )
         )

@@ -31,13 +31,13 @@ class ListFirewallRuleDomainsQueryOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFirewallRuleDomainsQueryOptions) -> dict:
+def _serialize_aws_json_1_1(value: ListFirewallRuleDomainsQueryOptions) -> dict:
     out: dict = {}
     if "domain_status" in value:
         import capo_route53resolver.types.firewall_domain_status_filter
 
         out["DomainStatus"] = (
-            capo_route53resolver.types.firewall_domain_status_filter.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_domain_status_filter._serialize_aws_json_1_1(
                 value["domain_status"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: ListFirewallRuleDomainsQueryOptions) -> dict:
         import capo_route53resolver.types.firewall_rule_domain_sort_by
 
         out["SortBy"] = (
-            capo_route53resolver.types.firewall_rule_domain_sort_by.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_domain_sort_by._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: ListFirewallRuleDomainsQueryOptions) -> dict:
         import capo_route53resolver.types.firewall_rule_domain_sort_order
 
         out["SortOrder"] = (
-            capo_route53resolver.types.firewall_rule_domain_sort_order.serialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rule_domain_sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )

@@ -46,7 +46,7 @@ TranslationIsoFormats: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslationIsoFormats) -> dict:
+def _serialize_json(value: TranslationIsoFormats) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TranslationIsoFormats: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: TranslationIsoFormats) -> dict:
         import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
 
         return {
-            "IsoFormat0": capo_payment_cryptography_data.types.translation_pin_data_iso_format034.serialize_json(
+            "IsoFormat0": capo_payment_cryptography_data.types.translation_pin_data_iso_format034._serialize_json(
                 value["IsoFormat0"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: TranslationIsoFormats) -> dict:
         import capo_payment_cryptography_data.types.translation_pin_data_iso_format1
 
         return {
-            "IsoFormat1": capo_payment_cryptography_data.types.translation_pin_data_iso_format1.serialize_json(
+            "IsoFormat1": capo_payment_cryptography_data.types.translation_pin_data_iso_format1._serialize_json(
                 value["IsoFormat1"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: TranslationIsoFormats) -> dict:
         import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
 
         return {
-            "IsoFormat3": capo_payment_cryptography_data.types.translation_pin_data_iso_format034.serialize_json(
+            "IsoFormat3": capo_payment_cryptography_data.types.translation_pin_data_iso_format034._serialize_json(
                 value["IsoFormat3"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: TranslationIsoFormats) -> dict:
         import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
 
         return {
-            "IsoFormat4": capo_payment_cryptography_data.types.translation_pin_data_iso_format034.serialize_json(
+            "IsoFormat4": capo_payment_cryptography_data.types.translation_pin_data_iso_format034._serialize_json(
                 value["IsoFormat4"]
             )
         }
@@ -87,7 +87,7 @@ def serialize_json(value: TranslationIsoFormats) -> dict:
         import capo_payment_cryptography_data.types.translation_pin_data_as2805_format0
 
         return {
-            "As2805Format0": capo_payment_cryptography_data.types.translation_pin_data_as2805_format0.serialize_json(
+            "As2805Format0": capo_payment_cryptography_data.types.translation_pin_data_as2805_format0._serialize_json(
                 value["As2805Format0"]
             )
         }
@@ -95,13 +95,13 @@ def serialize_json(value: TranslationIsoFormats) -> dict:
         raise SerializationError("TranslationIsoFormats: no variant present")
 
 
-def redact_sensitive(value: TranslationIsoFormats) -> dict[str, Any]:
+def _redact_sensitive(value: TranslationIsoFormats) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "IsoFormat0" in value:
         import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
 
         out["IsoFormat0"] = (
-            capo_payment_cryptography_data.types.translation_pin_data_iso_format034.redact_sensitive(
+            capo_payment_cryptography_data.types.translation_pin_data_iso_format034._redact_sensitive(
                 value["IsoFormat0"]
             )
         )
@@ -109,7 +109,7 @@ def redact_sensitive(value: TranslationIsoFormats) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
 
         out["IsoFormat3"] = (
-            capo_payment_cryptography_data.types.translation_pin_data_iso_format034.redact_sensitive(
+            capo_payment_cryptography_data.types.translation_pin_data_iso_format034._redact_sensitive(
                 value["IsoFormat3"]
             )
         )
@@ -117,7 +117,7 @@ def redact_sensitive(value: TranslationIsoFormats) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.translation_pin_data_iso_format034
 
         out["IsoFormat4"] = (
-            capo_payment_cryptography_data.types.translation_pin_data_iso_format034.redact_sensitive(
+            capo_payment_cryptography_data.types.translation_pin_data_iso_format034._redact_sensitive(
                 value["IsoFormat4"]
             )
         )
@@ -125,7 +125,7 @@ def redact_sensitive(value: TranslationIsoFormats) -> dict[str, Any]:
         import capo_payment_cryptography_data.types.translation_pin_data_as2805_format0
 
         out["As2805Format0"] = (
-            capo_payment_cryptography_data.types.translation_pin_data_as2805_format0.redact_sensitive(
+            capo_payment_cryptography_data.types.translation_pin_data_as2805_format0._redact_sensitive(
                 value["As2805Format0"]
             )
         )

@@ -19,7 +19,7 @@ class ListDataIngestionJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListDataIngestionJobsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListDataIngestionJobsResponse:
     out: ListDataIngestionJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListDataIngestionJobsResponse:
         import capo_lookoutequipment.types.data_ingestion_job_summaries
 
         out["data_ingestion_job_summaries"] = (
-            capo_lookoutequipment.types.data_ingestion_job_summaries.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_ingestion_job_summaries._deserialize_aws_json_1_0(
                 data["DataIngestionJobSummaries"]
             )
         )

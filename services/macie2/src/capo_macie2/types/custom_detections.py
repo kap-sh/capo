@@ -9,12 +9,12 @@ CustomDetections: TypeAlias = list["capo_macie2.types.custom_detection.CustomDet
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CustomDetections:
+def _deserialize_json(data: list) -> CustomDetections:
     import capo_macie2.types.custom_detection
 
     out: CustomDetections = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.custom_detection.deserialize_json(item))
+        out.append(capo_macie2.types.custom_detection._deserialize_json(item))
     return out

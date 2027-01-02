@@ -19,7 +19,7 @@ InputDataConfig: TypeAlias = InputDataConfigS3UriMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InputDataConfig) -> dict:
+def _serialize_aws_json_1_0(value: InputDataConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InputDataConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: InputDataConfig) -> dict:
         raise SerializationError("InputDataConfig: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> InputDataConfig:
+def _deserialize_aws_json_1_0(data: dict) -> InputDataConfig:
     if data.get("S3Uri") is not None:
         return {"S3Uri": data["S3Uri"]}
     else:

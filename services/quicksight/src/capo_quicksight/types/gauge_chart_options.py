@@ -34,13 +34,13 @@ class GaugeChartOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GaugeChartOptions) -> dict:
+def _serialize_json(value: GaugeChartOptions) -> dict:
     out: dict = {}
     if "primary_value_display_type" in value:
         import capo_quicksight.types.primary_value_display_type
 
         out["PrimaryValueDisplayType"] = (
-            capo_quicksight.types.primary_value_display_type.serialize_json(
+            capo_quicksight.types.primary_value_display_type._serialize_json(
                 value["primary_value_display_type"]
             )
         )
@@ -48,40 +48,40 @@ def serialize_json(value: GaugeChartOptions) -> dict:
         import capo_quicksight.types.comparison_configuration
 
         out["Comparison"] = (
-            capo_quicksight.types.comparison_configuration.serialize_json(
+            capo_quicksight.types.comparison_configuration._serialize_json(
                 value["comparison"]
             )
         )
     if "arc_axis" in value:
         import capo_quicksight.types.arc_axis_configuration
 
-        out["ArcAxis"] = capo_quicksight.types.arc_axis_configuration.serialize_json(
+        out["ArcAxis"] = capo_quicksight.types.arc_axis_configuration._serialize_json(
             value["arc_axis"]
         )
     if "arc" in value:
         import capo_quicksight.types.arc_configuration
 
-        out["Arc"] = capo_quicksight.types.arc_configuration.serialize_json(
+        out["Arc"] = capo_quicksight.types.arc_configuration._serialize_json(
             value["arc"]
         )
     if "primary_value_font_configuration" in value:
         import capo_quicksight.types.font_configuration
 
         out["PrimaryValueFontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["primary_value_font_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GaugeChartOptions:
+def _deserialize_json(data: dict) -> GaugeChartOptions:
     out: GaugeChartOptions = {}  # type: ignore[typeddict-item]
     if data.get("PrimaryValueDisplayType") is not None:
         import capo_quicksight.types.primary_value_display_type
 
         out["primary_value_display_type"] = (
-            capo_quicksight.types.primary_value_display_type.deserialize_json(
+            capo_quicksight.types.primary_value_display_type._deserialize_json(
                 data["PrimaryValueDisplayType"]
             )
         )
@@ -89,40 +89,42 @@ def deserialize_json(data: dict) -> GaugeChartOptions:
         import capo_quicksight.types.comparison_configuration
 
         out["comparison"] = (
-            capo_quicksight.types.comparison_configuration.deserialize_json(
+            capo_quicksight.types.comparison_configuration._deserialize_json(
                 data["Comparison"]
             )
         )
     if data.get("ArcAxis") is not None:
         import capo_quicksight.types.arc_axis_configuration
 
-        out["arc_axis"] = capo_quicksight.types.arc_axis_configuration.deserialize_json(
-            data["ArcAxis"]
+        out["arc_axis"] = (
+            capo_quicksight.types.arc_axis_configuration._deserialize_json(
+                data["ArcAxis"]
+            )
         )
     if data.get("Arc") is not None:
         import capo_quicksight.types.arc_configuration
 
-        out["arc"] = capo_quicksight.types.arc_configuration.deserialize_json(
+        out["arc"] = capo_quicksight.types.arc_configuration._deserialize_json(
             data["Arc"]
         )
     if data.get("PrimaryValueFontConfiguration") is not None:
         import capo_quicksight.types.font_configuration
 
         out["primary_value_font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["PrimaryValueFontConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GaugeChartOptions) -> dict[str, Any]:
+def _redact_sensitive(value: GaugeChartOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comparison" in value:
         import capo_quicksight.types.comparison_configuration
 
         out["comparison"] = (
-            capo_quicksight.types.comparison_configuration.redact_sensitive(
+            capo_quicksight.types.comparison_configuration._redact_sensitive(
                 value["comparison"]
             )
         )

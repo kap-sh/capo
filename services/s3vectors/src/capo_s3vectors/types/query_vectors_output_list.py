@@ -11,12 +11,12 @@ QueryVectorsOutputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryVectorsOutputList:
+def _deserialize_json(data: list) -> QueryVectorsOutputList:
     import capo_s3vectors.types.query_output_vector
 
     out: QueryVectorsOutputList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_s3vectors.types.query_output_vector.deserialize_json(item))
+        out.append(capo_s3vectors.types.query_output_vector._deserialize_json(item))
     return out

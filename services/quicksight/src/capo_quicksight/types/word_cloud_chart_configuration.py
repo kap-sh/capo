@@ -36,19 +36,21 @@ class WordCloudChartConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WordCloudChartConfiguration) -> dict:
+def _serialize_json(value: WordCloudChartConfiguration) -> dict:
     out: dict = {}
     if "field_wells" in value:
         import capo_quicksight.types.word_cloud_field_wells
 
-        out["FieldWells"] = capo_quicksight.types.word_cloud_field_wells.serialize_json(
-            value["field_wells"]
+        out["FieldWells"] = (
+            capo_quicksight.types.word_cloud_field_wells._serialize_json(
+                value["field_wells"]
+            )
         )
     if "sort_configuration" in value:
         import capo_quicksight.types.word_cloud_sort_configuration
 
         out["SortConfiguration"] = (
-            capo_quicksight.types.word_cloud_sort_configuration.serialize_json(
+            capo_quicksight.types.word_cloud_sort_configuration._serialize_json(
                 value["sort_configuration"]
             )
         )
@@ -56,7 +58,7 @@ def serialize_json(value: WordCloudChartConfiguration) -> dict:
         import capo_quicksight.types.chart_axis_label_options
 
         out["CategoryLabelOptions"] = (
-            capo_quicksight.types.chart_axis_label_options.serialize_json(
+            capo_quicksight.types.chart_axis_label_options._serialize_json(
                 value["category_label_options"]
             )
         )
@@ -64,7 +66,7 @@ def serialize_json(value: WordCloudChartConfiguration) -> dict:
         import capo_quicksight.types.word_cloud_options
 
         out["WordCloudOptions"] = (
-            capo_quicksight.types.word_cloud_options.serialize_json(
+            capo_quicksight.types.word_cloud_options._serialize_json(
                 value["word_cloud_options"]
             )
         )
@@ -72,20 +74,20 @@ def serialize_json(value: WordCloudChartConfiguration) -> dict:
         import capo_quicksight.types.visual_interaction_options
 
         out["Interactions"] = (
-            capo_quicksight.types.visual_interaction_options.serialize_json(
+            capo_quicksight.types.visual_interaction_options._serialize_json(
                 value["interactions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> WordCloudChartConfiguration:
+def _deserialize_json(data: dict) -> WordCloudChartConfiguration:
     out: WordCloudChartConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("FieldWells") is not None:
         import capo_quicksight.types.word_cloud_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.word_cloud_field_wells.deserialize_json(
+            capo_quicksight.types.word_cloud_field_wells._deserialize_json(
                 data["FieldWells"]
             )
         )
@@ -93,7 +95,7 @@ def deserialize_json(data: dict) -> WordCloudChartConfiguration:
         import capo_quicksight.types.word_cloud_sort_configuration
 
         out["sort_configuration"] = (
-            capo_quicksight.types.word_cloud_sort_configuration.deserialize_json(
+            capo_quicksight.types.word_cloud_sort_configuration._deserialize_json(
                 data["SortConfiguration"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> WordCloudChartConfiguration:
         import capo_quicksight.types.chart_axis_label_options
 
         out["category_label_options"] = (
-            capo_quicksight.types.chart_axis_label_options.deserialize_json(
+            capo_quicksight.types.chart_axis_label_options._deserialize_json(
                 data["CategoryLabelOptions"]
             )
         )
@@ -109,7 +111,7 @@ def deserialize_json(data: dict) -> WordCloudChartConfiguration:
         import capo_quicksight.types.word_cloud_options
 
         out["word_cloud_options"] = (
-            capo_quicksight.types.word_cloud_options.deserialize_json(
+            capo_quicksight.types.word_cloud_options._deserialize_json(
                 data["WordCloudOptions"]
             )
         )
@@ -117,20 +119,20 @@ def deserialize_json(data: dict) -> WordCloudChartConfiguration:
         import capo_quicksight.types.visual_interaction_options
 
         out["interactions"] = (
-            capo_quicksight.types.visual_interaction_options.deserialize_json(
+            capo_quicksight.types.visual_interaction_options._deserialize_json(
                 data["Interactions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WordCloudChartConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: WordCloudChartConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_wells" in value:
         import capo_quicksight.types.word_cloud_field_wells
 
         out["field_wells"] = (
-            capo_quicksight.types.word_cloud_field_wells.redact_sensitive(
+            capo_quicksight.types.word_cloud_field_wells._redact_sensitive(
                 value["field_wells"]
             )
         )

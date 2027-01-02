@@ -10,6 +10,6 @@ class TagResourceResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TagResourceResponse:
+def _deserialize_query(el: Element) -> TagResourceResponse:
     out: TagResourceResponse = {}  # type: ignore[typeddict-item]
     return out

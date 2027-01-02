@@ -26,7 +26,7 @@ class FunctionSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> FunctionSummary:
+def _deserialize_xml(el: Element) -> FunctionSummary:
     out: FunctionSummary = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -40,7 +40,7 @@ def deserialize_xml(el: Element) -> FunctionSummary:
     if child_function_config is not None:
         import capo_cloudfront.types.function_config
 
-        out["function_config"] = capo_cloudfront.types.function_config.deserialize_xml(
+        out["function_config"] = capo_cloudfront.types.function_config._deserialize_xml(
             child_function_config
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_xml(el: Element) -> FunctionSummary:
         import capo_cloudfront.types.function_metadata
 
         out["function_metadata"] = (
-            capo_cloudfront.types.function_metadata.deserialize_xml(
+            capo_cloudfront.types.function_metadata._deserialize_xml(
                 child_function_metadata
             )
         )

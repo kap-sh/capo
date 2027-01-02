@@ -46,7 +46,7 @@ class GenerateMacEmvPinChangeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenerateMacEmvPinChangeOutput:
+def _deserialize_json(data: dict) -> GenerateMacEmvPinChangeOutput:
     out: GenerateMacEmvPinChangeOutput = {}  # type: ignore[typeddict-item]
     if data.get("NewPinPekArn") is not None:
         out["new_pin_pek_arn"] = data["NewPinPekArn"]
@@ -92,14 +92,14 @@ def deserialize_json(data: dict) -> GenerateMacEmvPinChangeOutput:
         import capo_payment_cryptography_data.types.visa_amex_derivation_outputs
 
         out["visa_amex_derivation_outputs"] = (
-            capo_payment_cryptography_data.types.visa_amex_derivation_outputs.deserialize_json(
+            capo_payment_cryptography_data.types.visa_amex_derivation_outputs._deserialize_json(
                 data["VisaAmexDerivationOutputs"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GenerateMacEmvPinChangeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GenerateMacEmvPinChangeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mac" in value:
         out["mac"] = "*** Sensitive Data Redacted ***"

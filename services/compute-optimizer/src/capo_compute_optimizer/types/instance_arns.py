@@ -9,10 +9,10 @@ InstanceArns: TypeAlias = list["capo_compute_optimizer.types.instance_arn.Instan
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceArns) -> list:
+def _serialize_aws_json_1_0(value: InstanceArns) -> list:
     return list(value)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InstanceArns) -> list:
+def _serialize_cbor(value: InstanceArns) -> list:
     return list(value)

@@ -16,23 +16,23 @@ class DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfiguration) -> dict:
+def _serialize_json(value: DestinationConfiguration) -> dict:
     out: dict = {}
     if "s3" in value:
         import capo_ivs.types.s3_destination_configuration
 
-        out["s3"] = capo_ivs.types.s3_destination_configuration.serialize_json(
+        out["s3"] = capo_ivs.types.s3_destination_configuration._serialize_json(
             value["s3"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationConfiguration:
+def _deserialize_json(data: dict) -> DestinationConfiguration:
     out: DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3") is not None:
         import capo_ivs.types.s3_destination_configuration
 
-        out["s3"] = capo_ivs.types.s3_destination_configuration.deserialize_json(
+        out["s3"] = capo_ivs.types.s3_destination_configuration._deserialize_json(
             data["s3"]
         )
     return out

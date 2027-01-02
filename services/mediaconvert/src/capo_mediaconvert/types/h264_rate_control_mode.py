@@ -11,9 +11,9 @@ H264RateControlMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264RateControlMode) -> str:
+def _serialize_json(value: H264RateControlMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264RateControlMode:
+def _deserialize_json(data: str) -> H264RateControlMode:
     return cast(H264RateControlMode, data)

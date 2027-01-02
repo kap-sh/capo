@@ -52,7 +52,7 @@ class StandardsControlAssociationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StandardsControlAssociationDetail:
+def _deserialize_json(data: dict) -> StandardsControlAssociationDetail:
     out: StandardsControlAssociationDetail = {}  # type: ignore[typeddict-item]
     if data.get("StandardsArn") is not None:
         out["standards_arn"] = data["StandardsArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> StandardsControlAssociationDetail:
         import capo_securityhub.types.association_status
 
         out["association_status"] = (
-            capo_securityhub.types.association_status.deserialize_json(
+            capo_securityhub.types.association_status._deserialize_json(
                 data["AssociationStatus"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_json(data: dict) -> StandardsControlAssociationDetail:
         import capo_securityhub.types.related_requirements_list
 
         out["related_requirements"] = (
-            capo_securityhub.types.related_requirements_list.deserialize_json(
+            capo_securityhub.types.related_requirements_list._deserialize_json(
                 data["RelatedRequirements"]
             )
         )
     if data.get("UpdatedAt") is not None:
         import capo_securityhub.types.timestamp
 
-        out["updated_at"] = capo_securityhub.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_securityhub.types.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     if data.get("UpdatedReason") is not None:
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> StandardsControlAssociationDetail:
         import capo_securityhub.types.standards_control_arn_list
 
         out["standards_control_arns"] = (
-            capo_securityhub.types.standards_control_arn_list.deserialize_json(
+            capo_securityhub.types.standards_control_arn_list._deserialize_json(
                 data["StandardsControlArns"]
             )
         )

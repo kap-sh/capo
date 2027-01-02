@@ -18,7 +18,7 @@ class IdentityCenterConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityCenterConfigurationInput) -> dict:
+def _serialize_json(value: IdentityCenterConfigurationInput) -> dict:
     out: dict = {}
     if "identity_center_instance_arn" in value:
         out["identityCenterInstanceArn"] = value["identity_center_instance_arn"]

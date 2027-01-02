@@ -19,7 +19,7 @@ class DescribeAggregateIdFormatResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeAggregateIdFormatResult:
+def _deserialize_ec2_query(el: Element) -> DescribeAggregateIdFormatResult:
     out: DescribeAggregateIdFormatResult = {}  # type: ignore[typeddict-item]
     child_use_long_ids_aggregated = el.find("useLongIdsAggregated")
     if child_use_long_ids_aggregated is not None:
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> DescribeAggregateIdFormatResult:
     if child_statuses is not None:
         import capo_ec2.types.id_format_list
 
-        out["statuses"] = capo_ec2.types.id_format_list.deserialize_ec2_query(
+        out["statuses"] = capo_ec2.types.id_format_list._deserialize_ec2_query(
             child_statuses
         )
     return out

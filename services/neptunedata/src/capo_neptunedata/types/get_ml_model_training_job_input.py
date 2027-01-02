@@ -11,6 +11,6 @@ class GetMLModelTrainingJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMLModelTrainingJobInput) -> dict:
+def _serialize_json(value: GetMLModelTrainingJobInput) -> dict:
     out: dict = {}
     return out

@@ -33,19 +33,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_signin.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_signin.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_signin.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_signin.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsError":
-            raise capo_signin.errors.too_many_requests_error.TooManyRequestsError.from_json(
+            raise capo_signin.errors.too_many_requests_error.TooManyRequestsError._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_signin.errors.validation_exception.ValidationException.from_json(
+            raise capo_signin.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.create_o_auth2_token_response.CreateOAuth2TokenResponse:
     out: capo_signin.types.create_o_auth2_token_response.CreateOAuth2TokenResponse = {
-        "token_output": capo_signin.types.create_o_auth2_token_response_body.deserialize_json(
+        "token_output": capo_signin.types.create_o_auth2_token_response_body._deserialize_json(
             json.loads(response.read())
         )
     }  # type: ignore[typeddict-item]
@@ -67,7 +67,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_signin.types.create_o_auth2_token_response.CreateOAuth2TokenResponse:
     out: capo_signin.types.create_o_auth2_token_response.CreateOAuth2TokenResponse = {
-        "token_output": capo_signin.types.create_o_auth2_token_response_body.deserialize_json(
+        "token_output": capo_signin.types.create_o_auth2_token_response_body._deserialize_json(
             json.loads(await response.aread())
         )
     }  # type: ignore[typeddict-item]
@@ -92,7 +92,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_signin.types.create_o_auth2_token_request_body.serialize_json(
+        capo_signin.types.create_o_auth2_token_request_body._serialize_json(
             input_["token_input"]
         ),
         allow_nan=False,

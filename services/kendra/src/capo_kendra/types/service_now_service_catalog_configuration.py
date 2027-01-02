@@ -37,14 +37,14 @@ class ServiceNowServiceCatalogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceNowServiceCatalogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ServiceNowServiceCatalogConfiguration) -> dict:
     out: dict = {}
     out["CrawlAttachments"] = value.get("crawl_attachments", False)
     if "include_attachment_file_patterns" in value:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["IncludeAttachmentFilePatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["include_attachment_file_patterns"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ServiceNowServiceCatalogConfiguration) -> dict
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExcludeAttachmentFilePatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclude_attachment_file_patterns"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_aws_json_1_1(value: ServiceNowServiceCatalogConfiguration) -> dict
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceNowServiceCatalogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceNowServiceCatalogConfiguration:
     out: ServiceNowServiceCatalogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("CrawlAttachments") is not None:
         out["crawl_attachments"] = data["CrawlAttachments"]
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceNowServiceCatalogConfiguratio
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["include_attachment_file_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["IncludeAttachmentFilePatterns"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceNowServiceCatalogConfiguratio
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclude_attachment_file_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExcludeAttachmentFilePatterns"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceNowServiceCatalogConfiguratio
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )

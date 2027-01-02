@@ -22,7 +22,7 @@ class UpdateNetworkScopeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkScopeRequest) -> dict:
+def _serialize_json(value: UpdateNetworkScopeRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -30,7 +30,7 @@ def serialize_json(value: UpdateNetworkScopeRequest) -> dict:
         import capo_networkmanager.types.network_scope_region_list
 
         out["NetworkScopeRegions"] = (
-            capo_networkmanager.types.network_scope_region_list.serialize_json(
+            capo_networkmanager.types.network_scope_region_list._serialize_json(
                 value["network_scope_regions"]
             )
         )

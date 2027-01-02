@@ -14,7 +14,7 @@ class BgpOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BgpOptions) -> dict:
+def _serialize_json(value: BgpOptions) -> dict:
     out: dict = {}
     if "peer_asn" in value:
         out["PeerAsn"] = value["peer_asn"]

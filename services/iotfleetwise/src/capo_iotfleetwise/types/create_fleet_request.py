@@ -23,7 +23,7 @@ class CreateFleetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateFleetRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateFleetRequest) -> dict:
     out: dict = {}
     out["fleetId"] = value["fleet_id"]
     if "description" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_0(value: CreateFleetRequest) -> dict:
     if "tags" in value:
         import capo_iotfleetwise.types.tag_list
 
-        out["tags"] = capo_iotfleetwise.types.tag_list.serialize_aws_json_1_0(
+        out["tags"] = capo_iotfleetwise.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

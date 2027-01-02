@@ -32,13 +32,13 @@ class HierarchyPathReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HierarchyPathReference:
+def _deserialize_json(data: dict) -> HierarchyPathReference:
     out: HierarchyPathReference = {}  # type: ignore[typeddict-item]
     if data.get("LevelOne") is not None:
         import capo_connect.types.hierarchy_group_summary_reference
 
         out["level_one"] = (
-            capo_connect.types.hierarchy_group_summary_reference.deserialize_json(
+            capo_connect.types.hierarchy_group_summary_reference._deserialize_json(
                 data["LevelOne"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> HierarchyPathReference:
         import capo_connect.types.hierarchy_group_summary_reference
 
         out["level_two"] = (
-            capo_connect.types.hierarchy_group_summary_reference.deserialize_json(
+            capo_connect.types.hierarchy_group_summary_reference._deserialize_json(
                 data["LevelTwo"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> HierarchyPathReference:
         import capo_connect.types.hierarchy_group_summary_reference
 
         out["level_three"] = (
-            capo_connect.types.hierarchy_group_summary_reference.deserialize_json(
+            capo_connect.types.hierarchy_group_summary_reference._deserialize_json(
                 data["LevelThree"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> HierarchyPathReference:
         import capo_connect.types.hierarchy_group_summary_reference
 
         out["level_four"] = (
-            capo_connect.types.hierarchy_group_summary_reference.deserialize_json(
+            capo_connect.types.hierarchy_group_summary_reference._deserialize_json(
                 data["LevelFour"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> HierarchyPathReference:
         import capo_connect.types.hierarchy_group_summary_reference
 
         out["level_five"] = (
-            capo_connect.types.hierarchy_group_summary_reference.deserialize_json(
+            capo_connect.types.hierarchy_group_summary_reference._deserialize_json(
                 data["LevelFive"]
             )
         )

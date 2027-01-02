@@ -17,13 +17,13 @@ class ListDatasetIntegrationsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetIntegrationsOutput:
+def _deserialize_json(data: dict) -> ListDatasetIntegrationsOutput:
     out: ListDatasetIntegrationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("DatasetIntegrationSummaries") is not None:
         import capo_observabilityadmin.types.dataset_integration_summaries
 
         out["dataset_integration_summaries"] = (
-            capo_observabilityadmin.types.dataset_integration_summaries.deserialize_json(
+            capo_observabilityadmin.types.dataset_integration_summaries._deserialize_json(
                 data["DatasetIntegrationSummaries"]
             )
         )

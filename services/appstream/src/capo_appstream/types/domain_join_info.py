@@ -19,7 +19,7 @@ class DomainJoinInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainJoinInfo) -> dict:
+def _serialize_aws_json_1_1(value: DomainJoinInfo) -> dict:
     out: dict = {}
     if "directory_name" in value:
         out["DirectoryName"] = value["directory_name"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DomainJoinInfo) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DomainJoinInfo:
+def _deserialize_aws_json_1_1(data: dict) -> DomainJoinInfo:
     out: DomainJoinInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryName") is not None:
         out["directory_name"] = data["DirectoryName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainJoinInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DomainJoinInfo) -> dict:
+def _serialize_cbor(value: DomainJoinInfo) -> dict:
     out: dict = {}
     if "directory_name" in value:
         out["DirectoryName"] = value["directory_name"]
@@ -53,7 +53,7 @@ def serialize_cbor(value: DomainJoinInfo) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> DomainJoinInfo:
+def _deserialize_cbor(data: dict) -> DomainJoinInfo:
     out: DomainJoinInfo = {}  # type: ignore[typeddict-item]
     if data.get("DirectoryName") is not None:
         out["directory_name"] = data["DirectoryName"]

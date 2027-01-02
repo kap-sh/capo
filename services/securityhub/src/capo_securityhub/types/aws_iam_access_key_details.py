@@ -40,15 +40,17 @@ class AwsIamAccessKeyDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamAccessKeyDetails) -> dict:
+def _serialize_json(value: AwsIamAccessKeyDetails) -> dict:
     out: dict = {}
     if "user_name" in value:
         out["UserName"] = value["user_name"]
     if "status" in value:
         import capo_securityhub.types.aws_iam_access_key_status
 
-        out["Status"] = capo_securityhub.types.aws_iam_access_key_status.serialize_json(
-            value["status"]
+        out["Status"] = (
+            capo_securityhub.types.aws_iam_access_key_status._serialize_json(
+                value["status"]
+            )
         )
     if "created_at" in value:
         out["CreatedAt"] = value["created_at"]
@@ -66,14 +68,14 @@ def serialize_json(value: AwsIamAccessKeyDetails) -> dict:
         import capo_securityhub.types.aws_iam_access_key_session_context
 
         out["SessionContext"] = (
-            capo_securityhub.types.aws_iam_access_key_session_context.serialize_json(
+            capo_securityhub.types.aws_iam_access_key_session_context._serialize_json(
                 value["session_context"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsIamAccessKeyDetails:
+def _deserialize_json(data: dict) -> AwsIamAccessKeyDetails:
     out: AwsIamAccessKeyDetails = {}  # type: ignore[typeddict-item]
     if data.get("UserName") is not None:
         out["user_name"] = data["UserName"]
@@ -81,7 +83,7 @@ def deserialize_json(data: dict) -> AwsIamAccessKeyDetails:
         import capo_securityhub.types.aws_iam_access_key_status
 
         out["status"] = (
-            capo_securityhub.types.aws_iam_access_key_status.deserialize_json(
+            capo_securityhub.types.aws_iam_access_key_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -101,7 +103,7 @@ def deserialize_json(data: dict) -> AwsIamAccessKeyDetails:
         import capo_securityhub.types.aws_iam_access_key_session_context
 
         out["session_context"] = (
-            capo_securityhub.types.aws_iam_access_key_session_context.deserialize_json(
+            capo_securityhub.types.aws_iam_access_key_session_context._deserialize_json(
                 data["SessionContext"]
             )
         )

@@ -32,7 +32,7 @@ class UpdateRegistryRecordStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateRegistryRecordStatusResponse:
+def _deserialize_json(data: dict) -> UpdateRegistryRecordStatusResponse:
     out: UpdateRegistryRecordStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UpdateRegistryRecordStatusResponse:
         import capo_agent_registry_control.types.registry_record_status
 
         out["status"] = (
-            capo_agent_registry_control.types.registry_record_status.deserialize_json(
+            capo_agent_registry_control.types.registry_record_status._deserialize_json(
                 data["status"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> UpdateRegistryRecordStatusResponse:
         import capo_agent_registry_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_agent_registry_control.types.date_timestamp.deserialize_json(
+            capo_agent_registry_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

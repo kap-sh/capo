@@ -21,13 +21,13 @@ class BandwidthReductionFilterSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BandwidthReductionFilterSettings) -> dict:
+def _serialize_json(value: BandwidthReductionFilterSettings) -> dict:
     out: dict = {}
     if "post_filter_sharpening" in value:
         import capo_medialive.types.bandwidth_reduction_post_filter_sharpening
 
         out["postFilterSharpening"] = (
-            capo_medialive.types.bandwidth_reduction_post_filter_sharpening.serialize_json(
+            capo_medialive.types.bandwidth_reduction_post_filter_sharpening._serialize_json(
                 value["post_filter_sharpening"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: BandwidthReductionFilterSettings) -> dict:
         import capo_medialive.types.bandwidth_reduction_filter_strength
 
         out["strength"] = (
-            capo_medialive.types.bandwidth_reduction_filter_strength.serialize_json(
+            capo_medialive.types.bandwidth_reduction_filter_strength._serialize_json(
                 value["strength"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BandwidthReductionFilterSettings:
+def _deserialize_json(data: dict) -> BandwidthReductionFilterSettings:
     out: BandwidthReductionFilterSettings = {}  # type: ignore[typeddict-item]
     if data.get("postFilterSharpening") is not None:
         import capo_medialive.types.bandwidth_reduction_post_filter_sharpening
 
         out["post_filter_sharpening"] = (
-            capo_medialive.types.bandwidth_reduction_post_filter_sharpening.deserialize_json(
+            capo_medialive.types.bandwidth_reduction_post_filter_sharpening._deserialize_json(
                 data["postFilterSharpening"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> BandwidthReductionFilterSettings:
         import capo_medialive.types.bandwidth_reduction_filter_strength
 
         out["strength"] = (
-            capo_medialive.types.bandwidth_reduction_filter_strength.deserialize_json(
+            capo_medialive.types.bandwidth_reduction_filter_strength._deserialize_json(
                 data["strength"]
             )
         )

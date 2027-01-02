@@ -29,14 +29,14 @@ class GetEntitlementsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetEntitlementsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetEntitlementsRequest) -> dict:
     out: dict = {}
     out["ProductCode"] = value["product_code"]
     if "filter" in value:
         import capo_marketplace_entitlement_service.types.get_entitlement_filters
 
         out["Filter"] = (
-            capo_marketplace_entitlement_service.types.get_entitlement_filters.serialize_aws_json_1_1(
+            capo_marketplace_entitlement_service.types.get_entitlement_filters._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -48,14 +48,14 @@ def serialize_aws_json_1_1(value: GetEntitlementsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetEntitlementsRequest) -> dict:
+def _serialize_cbor(value: GetEntitlementsRequest) -> dict:
     out: dict = {}
     out["ProductCode"] = value["product_code"]
     if "filter" in value:
         import capo_marketplace_entitlement_service.types.get_entitlement_filters
 
         out["Filter"] = (
-            capo_marketplace_entitlement_service.types.get_entitlement_filters.serialize_cbor(
+            capo_marketplace_entitlement_service.types.get_entitlement_filters._serialize_cbor(
                 value["filter"]
             )
         )

@@ -21,7 +21,7 @@ class DeleteLaunchTemplateVersionsResponseSuccessItem(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DeleteLaunchTemplateVersionsResponseSuccessItem:
     out: DeleteLaunchTemplateVersionsResponseSuccessItem = {}  # type: ignore[typeddict-item]

@@ -36,7 +36,7 @@ class GetCapacityManagerMetricDimensionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetCapacityManagerMetricDimensionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -45,31 +45,31 @@ def serialize_ec2_query(
     if "group_by" in value:
         import capo_ec2.types.group_by_set
 
-        capo_ec2.types.group_by_set.serialize_ec2_query(
+        capo_ec2.types.group_by_set._serialize_ec2_query(
             value["group_by"], pairs, f"{key_prefix}GroupBy"
         )
     if "filter_by" in value:
         import capo_ec2.types.capacity_manager_condition_set
 
-        capo_ec2.types.capacity_manager_condition_set.serialize_ec2_query(
+        capo_ec2.types.capacity_manager_condition_set._serialize_ec2_query(
             value["filter_by"], pairs, f"{key_prefix}FilterBy"
         )
     if "start_time" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )
     if "end_time" in value:
         import capo_ec2.types.millisecond_date_time
 
-        capo_ec2.types.millisecond_date_time.serialize_ec2_query(
+        capo_ec2.types.millisecond_date_time._serialize_ec2_query(
             value["end_time"], pairs, f"{key_prefix}EndTime"
         )
     if "metric_names" in value:
         import capo_ec2.types.metric_set
 
-        capo_ec2.types.metric_set.serialize_ec2_query(
+        capo_ec2.types.metric_set._serialize_ec2_query(
             value["metric_names"], pairs, f"{key_prefix}MetricName"
         )
     if "max_results" in value:

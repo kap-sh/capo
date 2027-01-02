@@ -21,7 +21,7 @@ class RecommendationRelatedEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationRelatedEvent:
+def _deserialize_json(data: dict) -> RecommendationRelatedEvent:
     out: RecommendationRelatedEvent = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> RecommendationRelatedEvent:
         import capo_devops_guru.types.recommendation_related_event_resources
 
         out["resources"] = (
-            capo_devops_guru.types.recommendation_related_event_resources.deserialize_json(
+            capo_devops_guru.types.recommendation_related_event_resources._deserialize_json(
                 data["Resources"]
             )
         )

@@ -11,7 +11,7 @@ class TagEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TagEntry:
+def _deserialize_json(data: dict) -> TagEntry:
     out: TagEntry = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]

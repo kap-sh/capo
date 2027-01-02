@@ -571,7 +571,7 @@ class IAMClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[IAMClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -638,7 +638,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptDelegationRequest")
         )
         input_: capo_iam.types.accept_delegation_request_request.AcceptDelegationRequestRequest = {
@@ -700,7 +700,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcquireRole")
         )
         input_: capo_iam.types.acquire_role_request.AcquireRoleRequest = {
@@ -759,7 +759,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddClientIDToOpenIDConnectProvider")
         )
         input_: capo_iam.types.add_client_id_to_open_id_connect_provider_request.AddClientIDToOpenIDConnectProviderRequest = {
@@ -815,7 +815,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddRoleToInstanceProfile")
         )
         input_: capo_iam.types.add_role_to_instance_profile_request.AddRoleToInstanceProfileRequest = {
@@ -869,7 +869,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddUserToGroup")
         )
         input_: capo_iam.types.add_user_to_group_request.AddUserToGroupRequest = {
@@ -916,7 +916,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDelegationRequest")
         )
         input_: capo_iam.types.associate_delegation_request_request.AssociateDelegationRequestRequest = {
@@ -971,7 +971,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachGroupPolicy")
         )
         input_: capo_iam.types.attach_group_policy_request.AttachGroupPolicyRequest = {
@@ -1028,7 +1028,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachRolePolicy")
         )
         input_: capo_iam.types.attach_role_policy_request.AttachRolePolicyRequest = {
@@ -1084,7 +1084,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachUserPolicy")
         )
         input_: capo_iam.types.attach_user_policy_request.AttachUserPolicyRequest = {
@@ -1146,9 +1146,9 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.change_password_request
 
-            return capo_iam.types.change_password_request.redact_sensitive(input_)
+            return capo_iam.types.change_password_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ChangePassword", redact_input=_redact_input),
         )
@@ -1210,9 +1210,9 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.create_access_key_response
 
-            return capo_iam.types.create_access_key_response.redact_sensitive(output)
+            return capo_iam.types.create_access_key_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateAccessKey", redact_output=_redact_output),
         )
@@ -1265,7 +1265,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAccountAlias")
         )
         input_: capo_iam.types.create_account_alias_request.CreateAccountAliasRequest = {
@@ -1336,7 +1336,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDelegationRequest")
         )
         input_: capo_iam.types.create_delegation_request_request.CreateDelegationRequestRequest = {
@@ -1404,7 +1404,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGroup")
         )
         input_: capo_iam.types.create_group_request.CreateGroupRequest = {
@@ -1467,7 +1467,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstanceProfile")
         )
         input_: capo_iam.types.create_instance_profile_request.CreateInstanceProfileRequest = {
@@ -1541,9 +1541,9 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.create_login_profile_request
 
-            return capo_iam.types.create_login_profile_request.redact_sensitive(input_)
+            return capo_iam.types.create_login_profile_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLoginProfile", redact_input=_redact_input),
         )
@@ -1628,7 +1628,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateOpenIDConnectProvider")
         )
         input_: capo_iam.types.create_open_id_connect_provider_request.CreateOpenIDConnectProviderRequest = {
@@ -1698,7 +1698,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePolicy")
         )
         input_: capo_iam.types.create_policy_request.CreatePolicyRequest = {
@@ -1758,7 +1758,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePolicyVersion")
         )
         input_: capo_iam.types.create_policy_version_request.CreatePolicyVersionRequest = {
@@ -1837,7 +1837,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRole")
         )
         input_: capo_iam.types.create_role_request.CreateRoleRequest = {
@@ -1934,9 +1934,9 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.create_saml_provider_request
 
-            return capo_iam.types.create_saml_provider_request.redact_sensitive(input_)
+            return capo_iam.types.create_saml_provider_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSAMLProvider", redact_input=_redact_input),
         )
@@ -2004,7 +2004,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateServiceLinkedRole")
         )
         input_: capo_iam.types.create_service_linked_role_request.CreateServiceLinkedRoleRequest = {
@@ -2066,11 +2066,11 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.create_service_specific_credential_response
 
-            return capo_iam.types.create_service_specific_credential_response.redact_sensitive(
+            return capo_iam.types.create_service_specific_credential_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateServiceSpecificCredential", redact_output=_redact_output
@@ -2138,7 +2138,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateUser")
         )
         input_: capo_iam.types.create_user_request.CreateUserRequest = {
@@ -2202,11 +2202,11 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.create_virtual_mfa_device_response
 
-            return capo_iam.types.create_virtual_mfa_device_response.redact_sensitive(
+            return capo_iam.types.create_virtual_mfa_device_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVirtualMFADevice", redact_output=_redact_output),
         )
@@ -2276,7 +2276,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkloadIdentityProvider")
         )
         input_: capo_iam.types.create_workload_identity_provider_request.CreateWorkloadIdentityProviderRequest = {
@@ -2340,7 +2340,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateWorkloadIdentityProviderOutboundSigner"),
         )
@@ -2427,7 +2427,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWorkloadIdentityTemplate")
         )
         input_: capo_iam.types.create_workload_identity_template_request.CreateWorkloadIdentityTemplateRequest = {}
@@ -2494,7 +2494,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeactivateMFADevice")
         )
         input_: capo_iam.types.deactivate_mfa_device_request.DeactivateMFADeviceRequest = {
@@ -2551,7 +2551,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccessKey")
         )
         input_: capo_iam.types.delete_access_key_request.DeleteAccessKeyRequest = {
@@ -2605,7 +2605,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountAlias")
         )
         input_: capo_iam.types.delete_account_alias_request.DeleteAccountAliasRequest = {
@@ -2648,7 +2648,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAccountPasswordPolicy")
         )
 
@@ -2691,7 +2691,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroup")
         )
         input_: capo_iam.types.delete_group_request.DeleteGroupRequest = {
@@ -2744,7 +2744,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGroupPolicy")
         )
         input_: capo_iam.types.delete_group_policy_request.DeleteGroupPolicyRequest = {
@@ -2797,7 +2797,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstanceProfile")
         )
         input_: capo_iam.types.delete_instance_profile_request.DeleteInstanceProfileRequest = {
@@ -2849,7 +2849,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoginProfile")
         )
         input_: capo_iam.types.delete_login_profile_request.DeleteLoginProfileRequest = {}
@@ -2895,7 +2895,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteOpenIDConnectProvider")
         )
         input_: capo_iam.types.delete_open_id_connect_provider_request.DeleteOpenIDConnectProviderRequest = {
@@ -2942,7 +2942,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_iam.types.delete_policy_request.DeletePolicyRequest = {
@@ -2991,7 +2991,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicyVersion")
         )
         input_: capo_iam.types.delete_policy_version_request.DeletePolicyVersionRequest = {
@@ -3046,7 +3046,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRole")
         )
         input_: capo_iam.types.delete_role_request.DeleteRoleRequest = {
@@ -3091,7 +3091,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRolePermissionsBoundary")
         )
         input_: capo_iam.types.delete_role_permissions_boundary_request.DeleteRolePermissionsBoundaryRequest = {
@@ -3145,7 +3145,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRolePolicy")
         )
         input_: capo_iam.types.delete_role_policy_request.DeleteRolePolicyRequest = {
@@ -3193,7 +3193,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSAMLProvider")
         )
         input_: capo_iam.types.delete_saml_provider_request.DeleteSAMLProviderRequest = {
@@ -3239,7 +3239,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServerCertificate")
         )
         input_: capo_iam.types.delete_server_certificate_request.DeleteServerCertificateRequest = {
@@ -3286,7 +3286,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceLinkedRole")
         )
         input_: capo_iam.types.delete_service_linked_role_request.DeleteServiceLinkedRoleRequest = {
@@ -3331,7 +3331,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteServiceSpecificCredential")
         )
         input_: capo_iam.types.delete_service_specific_credential_request.DeleteServiceSpecificCredentialRequest = {
@@ -3389,7 +3389,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSigningCertificate")
         )
         input_: capo_iam.types.delete_signing_certificate_request.DeleteSigningCertificateRequest = {
@@ -3436,7 +3436,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSSHPublicKey")
         )
         input_: capo_iam.types.delete_ssh_public_key_request.DeleteSSHPublicKeyRequest = {
@@ -3490,7 +3490,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUser")
         )
         input_: capo_iam.types.delete_user_request.DeleteUserRequest = {
@@ -3534,7 +3534,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserPermissionsBoundary")
         )
         input_: capo_iam.types.delete_user_permissions_boundary_request.DeleteUserPermissionsBoundaryRequest = {
@@ -3587,7 +3587,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteUserPolicy")
         )
         input_: capo_iam.types.delete_user_policy_request.DeleteUserPolicyRequest = {
@@ -3641,7 +3641,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualMFADevice")
         )
         input_: capo_iam.types.delete_virtual_mfa_device_request.DeleteVirtualMFADeviceRequest = {
@@ -3690,7 +3690,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkloadIdentityProvider")
         )
         input_: capo_iam.types.delete_workload_identity_provider_request.DeleteWorkloadIdentityProviderRequest = {
@@ -3740,7 +3740,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteWorkloadIdentityProviderOutboundSigner"),
         )
@@ -3790,7 +3790,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteWorkloadIdentityProviderResourcePolicy"),
         )
@@ -3839,7 +3839,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWorkloadIdentityTemplate")
         )
         input_: capo_iam.types.delete_workload_identity_template_request.DeleteWorkloadIdentityTemplateRequest = {
@@ -3887,7 +3887,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteWorkloadIdentityTemplateAttestationPolicy"),
         )
@@ -3936,7 +3936,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachGroupPolicy")
         )
         input_: capo_iam.types.detach_group_policy_request.DetachGroupPolicyRequest = {
@@ -3986,7 +3986,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachRolePolicy")
         )
         input_: capo_iam.types.detach_role_policy_request.DetachRolePolicyRequest = {
@@ -4035,7 +4035,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachUserPolicy")
         )
         input_: capo_iam.types.detach_user_policy_request.DetachUserPolicyRequest = {
@@ -4080,7 +4080,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOrganizationLevelResources")
         )
         input_: capo_iam.types.disable_organization_level_resources_request.DisableOrganizationLevelResourcesRequest = {}
@@ -4126,7 +4126,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableOrganizationsRootCredentialsManagement"),
         )
@@ -4173,7 +4173,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOrganizationsRootSessions")
         )
         input_: capo_iam.types.disable_organizations_root_sessions_request.DisableOrganizationsRootSessionsRequest = {}
@@ -4206,7 +4206,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableOutboundWebIdentityFederation")
         )
 
@@ -4253,7 +4253,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableWorkloadIdentityProviderOutboundSigner"),
         )
@@ -4310,7 +4310,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableMFADevice")
         )
         input_: capo_iam.types.enable_mfa_device_request.EnableMFADeviceRequest = {
@@ -4356,7 +4356,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableOrganizationLevelResources")
         )
         input_: capo_iam.types.enable_organization_level_resources_request.EnableOrganizationLevelResourcesRequest = {}
@@ -4403,7 +4403,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableOrganizationsRootCredentialsManagement"),
         )
@@ -4451,7 +4451,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableOrganizationsRootSessions")
         )
         input_: capo_iam.types.enable_organizations_root_sessions_request.EnableOrganizationsRootSessionsRequest = {}
@@ -4488,7 +4488,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableOutboundWebIdentityFederation")
         )
 
@@ -4539,7 +4539,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableWorkloadIdentityProviderOutboundSigner"),
         )
@@ -4583,7 +4583,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateCredentialReport")
         )
 
@@ -4635,7 +4635,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateOrganizationsAccessReport")
         )
         input_: capo_iam.types.generate_organizations_access_report_request.GenerateOrganizationsAccessReportRequest = {
@@ -4693,7 +4693,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateServiceLastAccessedDetails")
         )
         input_: capo_iam.types.generate_service_last_accessed_details_request.GenerateServiceLastAccessedDetailsRequest = {
@@ -4741,7 +4741,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccessKeyLastUsed")
         )
         input_: capo_iam.types.get_access_key_last_used_request.GetAccessKeyLastUsedRequest = {
@@ -4790,7 +4790,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountAuthorizationDetails")
         )
         input_: capo_iam.types.get_account_authorization_details_request.GetAccountAuthorizationDetailsRequest = {}
@@ -4866,7 +4866,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountPasswordPolicy")
         )
 
@@ -4903,7 +4903,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountProperties")
         )
         input_: capo_iam.types.get_account_properties_request.GetAccountPropertiesRequest = {}
@@ -4946,7 +4946,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountSummary")
         )
 
@@ -4988,7 +4988,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContextKeysForCustomPolicy")
         )
         input_: capo_iam.types.get_context_keys_for_custom_policy_request.GetContextKeysForCustomPolicyRequest = {
@@ -5038,7 +5038,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetContextKeysForPrincipalPolicy")
         )
         input_: capo_iam.types.get_context_keys_for_principal_policy_request.GetContextKeysForPrincipalPolicyRequest = {
@@ -5082,7 +5082,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCredentialReport")
         )
 
@@ -5129,7 +5129,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDelegationRequest")
         )
         input_: capo_iam.types.get_delegation_request_request.GetDelegationRequestRequest = {
@@ -5179,7 +5179,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroup")
         )
         input_: capo_iam.types.get_group_request.GetGroupRequest = {
@@ -5259,7 +5259,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroupPolicy")
         )
         input_: capo_iam.types.get_group_policy_request.GetGroupPolicyRequest = {
@@ -5309,7 +5309,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHumanReadableSummary")
         )
         input_: capo_iam.types.get_human_readable_summary_request.GetHumanReadableSummaryRequest = {
@@ -5363,7 +5363,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceProfile")
         )
         input_: capo_iam.types.get_instance_profile_request.GetInstanceProfileRequest = {
@@ -5461,7 +5461,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoginProfile")
         )
         input_: capo_iam.types.get_login_profile_request.GetLoginProfileRequest = {}
@@ -5509,7 +5509,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMFADevice")
         )
         input_: capo_iam.types.get_mfa_device_request.GetMFADeviceRequest = {
@@ -5564,7 +5564,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOpenIDConnectProvider")
         )
         input_: capo_iam.types.get_open_id_connect_provider_request.GetOpenIDConnectProviderRequest = {
@@ -5621,7 +5621,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOrganizationsAccessReport")
         )
         input_: capo_iam.types.get_organizations_access_report_request.GetOrganizationsAccessReportRequest = {
@@ -5666,7 +5666,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOutboundWebIdentityFederationInfo")
         )
 
@@ -5708,7 +5708,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_iam.types.get_policy_request.GetPolicyRequest = {
@@ -5804,7 +5804,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicyVersion")
         )
         input_: capo_iam.types.get_policy_version_request.GetPolicyVersionRequest = {
@@ -5855,7 +5855,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRole")
         )
         input_: capo_iam.types.get_role_request.GetRoleRequest = {
@@ -5948,7 +5948,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRolePolicy")
         )
         input_: capo_iam.types.get_role_policy_request.GetRolePolicyRequest = {
@@ -6000,7 +6000,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRoleTemplateVersion")
         )
         input_: capo_iam.types.get_role_template_version_request.GetRoleTemplateVersionRequest = {
@@ -6055,7 +6055,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSAMLProvider")
         )
         input_: capo_iam.types.get_saml_provider_request.GetSAMLProviderRequest = {
@@ -6101,7 +6101,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServerCertificate")
         )
         input_: capo_iam.types.get_server_certificate_request.GetServerCertificateRequest = {
@@ -6157,7 +6157,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceLastAccessedDetails")
         )
         input_: capo_iam.types.get_service_last_accessed_details_request.GetServiceLastAccessedDetailsRequest = {
@@ -6219,7 +6219,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetServiceLastAccessedDetailsWithEntities"),
         )
@@ -6272,7 +6272,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetServiceLinkedRoleDeletionStatus")
         )
         input_: capo_iam.types.get_service_linked_role_deletion_status_request.GetServiceLinkedRoleDeletionStatusRequest = {
@@ -6322,7 +6322,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSSHPublicKey")
         )
         input_: capo_iam.types.get_ssh_public_key_request.GetSSHPublicKeyRequest = {
@@ -6376,7 +6376,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUser")
         )
         input_: capo_iam.types.get_user_request.GetUserRequest = {}
@@ -6471,7 +6471,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetUserPolicy")
         )
         input_: capo_iam.types.get_user_policy_request.GetUserPolicyRequest = {
@@ -6519,7 +6519,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkloadIdentityProvider")
         )
         input_: capo_iam.types.get_workload_identity_provider_request.GetWorkloadIdentityProviderRequest = {
@@ -6566,7 +6566,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWorkloadIdentityProviderDeletionStatus"),
         )
@@ -6614,7 +6614,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWorkloadIdentityProviderResourcePolicy"),
         )
@@ -6662,7 +6662,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWorkloadIdentityTemplate")
         )
         input_: capo_iam.types.get_workload_identity_template_request.GetWorkloadIdentityTemplateRequest = {
@@ -6709,7 +6709,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetWorkloadIdentityTemplateAttestationPolicy"),
         )
@@ -6768,7 +6768,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccessKeys")
         )
         input_: capo_iam.types.list_access_keys_request.ListAccessKeysRequest = {}
@@ -6855,7 +6855,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAccountAliases")
         )
         input_: capo_iam.types.list_account_aliases_request.ListAccountAliasesRequest = {}
@@ -6936,7 +6936,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachedGroupPolicies")
         )
         input_: capo_iam.types.list_attached_group_policies_request.ListAttachedGroupPoliciesRequest = {
@@ -7025,7 +7025,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachedRolePolicies")
         )
         input_: capo_iam.types.list_attached_role_policies_request.ListAttachedRolePoliciesRequest = {
@@ -7114,7 +7114,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAttachedUserPolicies")
         )
         input_: capo_iam.types.list_attached_user_policies_request.ListAttachedUserPoliciesRequest = {
@@ -7201,7 +7201,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDelegationRequests")
         )
         input_: capo_iam.types.list_delegation_requests_request.ListDelegationRequestsRequest = {}
@@ -7266,7 +7266,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEntitiesForPolicy")
         )
         input_: capo_iam.types.list_entities_for_policy_request.ListEntitiesForPolicyRequest = {
@@ -7366,7 +7366,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupPolicies")
         )
         input_: capo_iam.types.list_group_policies_request.ListGroupPoliciesRequest = {
@@ -7453,7 +7453,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroups")
         )
         input_: capo_iam.types.list_groups_request.ListGroupsRequest = {}
@@ -7541,7 +7541,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGroupsForUser")
         )
         input_: capo_iam.types.list_groups_for_user_request.ListGroupsForUserRequest = {
@@ -7622,7 +7622,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceProfiles")
         )
         input_: capo_iam.types.list_instance_profiles_request.ListInstanceProfilesRequest = {}
@@ -7704,7 +7704,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceProfilesForRole")
         )
         input_: capo_iam.types.list_instance_profiles_for_role_request.ListInstanceProfilesForRoleRequest = {
@@ -7786,7 +7786,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInstanceProfileTags")
         )
         input_: capo_iam.types.list_instance_profile_tags_request.ListInstanceProfileTagsRequest = {
@@ -7870,7 +7870,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMFADevices")
         )
         input_: capo_iam.types.list_mfa_devices_request.ListMFADevicesRequest = {}
@@ -7955,7 +7955,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMFADeviceTags")
         )
         input_: capo_iam.types.list_mfa_device_tags_request.ListMFADeviceTagsRequest = {
@@ -8032,7 +8032,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOpenIDConnectProviders")
         )
         input_: capo_iam.types.list_open_id_connect_providers_request.ListOpenIDConnectProvidersRequest = {}
@@ -8081,7 +8081,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOpenIDConnectProviderTags")
         )
         input_: capo_iam.types.list_open_id_connect_provider_tags_request.ListOpenIDConnectProviderTagsRequest = {
@@ -8161,7 +8161,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOrganizationsFeatures")
         )
         input_: capo_iam.types.list_organizations_features_request.ListOrganizationsFeaturesRequest = {}
@@ -8216,7 +8216,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_iam.types.list_policies_request.ListPoliciesRequest = {}
@@ -8318,7 +8318,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPoliciesGrantingServiceAccess")
         )
         input_: capo_iam.types.list_policies_granting_service_access_request.ListPoliciesGrantingServiceAccessRequest = {
@@ -8372,7 +8372,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyTags")
         )
         input_: capo_iam.types.list_policy_tags_request.ListPolicyTagsRequest = {
@@ -8455,7 +8455,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicyVersions")
         )
         input_: capo_iam.types.list_policy_versions_request.ListPolicyVersionsRequest = {
@@ -8537,7 +8537,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRolePolicies")
         )
         input_: capo_iam.types.list_role_policies_request.ListRolePoliciesRequest = {
@@ -8616,7 +8616,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoles")
         )
         input_: capo_iam.types.list_roles_request.ListRolesRequest = {}
@@ -8704,7 +8704,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoleTags")
         )
         input_: capo_iam.types.list_role_tags_request.ListRoleTagsRequest = {
@@ -8781,7 +8781,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSAMLProviders")
         )
         input_: capo_iam.types.list_saml_providers_request.ListSAMLProvidersRequest = {}
@@ -8830,7 +8830,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSAMLProviderTags")
         )
         input_: capo_iam.types.list_saml_provider_tags_request.ListSAMLProviderTagsRequest = {
@@ -8911,7 +8911,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServerCertificates")
         )
         input_: capo_iam.types.list_server_certificates_request.ListServerCertificatesRequest = {}
@@ -8995,7 +8995,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServerCertificateTags")
         )
         input_: capo_iam.types.list_server_certificate_tags_request.ListServerCertificateTagsRequest = {
@@ -9081,7 +9081,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListServiceSpecificCredentials")
         )
         input_: capo_iam.types.list_service_specific_credentials_request.ListServiceSpecificCredentialsRequest = {}
@@ -9147,7 +9147,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSigningCertificates")
         )
         input_: capo_iam.types.list_signing_certificates_request.ListSigningCertificatesRequest = {}
@@ -9230,7 +9230,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSSHPublicKeys")
         )
         input_: capo_iam.types.list_ssh_public_keys_request.ListSSHPublicKeysRequest = {}
@@ -9312,7 +9312,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserPolicies")
         )
         input_: capo_iam.types.list_user_policies_request.ListUserPoliciesRequest = {
@@ -9397,7 +9397,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUsers")
         )
         input_: capo_iam.types.list_users_request.ListUsersRequest = {}
@@ -9485,7 +9485,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListUserTags")
         )
         input_: capo_iam.types.list_user_tags_request.ListUserTagsRequest = {
@@ -9580,11 +9580,11 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.list_virtual_mfa_devices_response
 
-            return capo_iam.types.list_virtual_mfa_devices_response.redact_sensitive(
+            return capo_iam.types.list_virtual_mfa_devices_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListVirtualMFADevices", redact_output=_redact_output),
         )
@@ -9670,7 +9670,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListWorkloadIdentityProviderOutboundSigners"),
         )
@@ -9755,7 +9755,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadIdentityProviders")
         )
         input_: capo_iam.types.list_workload_identity_providers_request.ListWorkloadIdentityProvidersRequest = {}
@@ -9840,7 +9840,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadIdentityProviderTags")
         )
         input_: capo_iam.types.list_workload_identity_provider_tags_request.ListWorkloadIdentityProviderTagsRequest = {
@@ -9931,7 +9931,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadIdentityTemplates")
         )
         input_: capo_iam.types.list_workload_identity_templates_request.ListWorkloadIdentityTemplatesRequest = {
@@ -10026,7 +10026,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWorkloadIdentityTemplateTags")
         )
         input_: capo_iam.types.list_workload_identity_template_tags_request.ListWorkloadIdentityTemplateTagsRequest = {
@@ -10105,7 +10105,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAccountProperties")
         )
         input_: capo_iam.types.put_account_properties_request.PutAccountPropertiesRequest = {
@@ -10161,7 +10161,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutGroupPolicy")
         )
         input_: capo_iam.types.put_group_policy_request.PutGroupPolicyRequest = {
@@ -10212,7 +10212,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRolePermissionsBoundary")
         )
         input_: capo_iam.types.put_role_permissions_boundary_request.PutRolePermissionsBoundaryRequest = {
@@ -10270,7 +10270,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRolePolicy")
         )
         input_: capo_iam.types.put_role_policy_request.PutRolePolicyRequest = {
@@ -10320,7 +10320,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutUserPermissionsBoundary")
         )
         input_: capo_iam.types.put_user_permissions_boundary_request.PutUserPermissionsBoundaryRequest = {
@@ -10377,7 +10377,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutUserPolicy")
         )
         input_: capo_iam.types.put_user_policy_request.PutUserPolicyRequest = {
@@ -10431,7 +10431,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutWorkloadIdentityProviderResourcePolicy"),
         )
@@ -10485,7 +10485,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutWorkloadIdentityTemplateAttestationPolicy"),
         )
@@ -10535,7 +10535,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectDelegationRequest")
         )
         input_: capo_iam.types.reject_delegation_request_request.RejectDelegationRequestRequest = {
@@ -10585,7 +10585,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RemoveClientIDFromOpenIDConnectProvider"),
         )
@@ -10641,7 +10641,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveRoleFromInstanceProfile")
         )
         input_: capo_iam.types.remove_role_from_instance_profile_request.RemoveRoleFromInstanceProfileRequest = {
@@ -10695,7 +10695,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveUserFromGroup")
         )
         input_: capo_iam.types.remove_user_from_group_request.RemoveUserFromGroupRequest = {
@@ -10748,11 +10748,11 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.reset_service_specific_credential_response
 
-            return capo_iam.types.reset_service_specific_credential_response.redact_sensitive(
+            return capo_iam.types.reset_service_specific_credential_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ResetServiceSpecificCredential", redact_output=_redact_output
@@ -10810,7 +10810,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResyncMFADevice")
         )
         input_: capo_iam.types.resync_mfa_device_request.ResyncMFADeviceRequest = {
@@ -10859,7 +10859,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDelegationToken")
         )
         input_: capo_iam.types.send_delegation_token_request.SendDelegationTokenRequest = {
@@ -10907,7 +10907,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetDefaultPolicyVersion")
         )
         input_: capo_iam.types.set_default_policy_version_request.SetDefaultPolicyVersionRequest = {
@@ -10957,7 +10957,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SetSecurityTokenServicePreferences")
         )
         input_: capo_iam.types.set_security_token_service_preferences_request.SetSecurityTokenServicePreferencesRequest = {
@@ -11041,7 +11041,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SimulateCustomPolicy")
         )
         input_: capo_iam.types.simulate_custom_policy_request.SimulateCustomPolicyRequest = {
@@ -11217,7 +11217,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SimulatePrincipalPolicy")
         )
         input_: capo_iam.types.simulate_principal_policy_request.SimulatePrincipalPolicyRequest = {
@@ -11357,7 +11357,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagInstanceProfile")
         )
         input_: capo_iam.types.tag_instance_profile_request.TagInstanceProfileRequest = {
@@ -11407,7 +11407,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagMFADevice")
         )
         input_: capo_iam.types.tag_mfa_device_request.TagMFADeviceRequest = {
@@ -11457,7 +11457,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagOpenIDConnectProvider")
         )
         input_: capo_iam.types.tag_open_id_connect_provider_request.TagOpenIDConnectProviderRequest = {
@@ -11507,7 +11507,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagPolicy")
         )
         input_: capo_iam.types.tag_policy_request.TagPolicyRequest = {
@@ -11563,7 +11563,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagRole")
         )
         input_: capo_iam.types.tag_role_request.TagRoleRequest = {
@@ -11613,7 +11613,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagSAMLProvider")
         )
         input_: capo_iam.types.tag_saml_provider_request.TagSAMLProviderRequest = {
@@ -11663,7 +11663,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagServerCertificate")
         )
         input_: capo_iam.types.tag_server_certificate_request.TagServerCertificateRequest = {
@@ -11719,7 +11719,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagUser")
         )
         input_: capo_iam.types.tag_user_request.TagUserRequest = {
@@ -11769,7 +11769,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagWorkloadIdentityProvider")
         )
         input_: capo_iam.types.tag_workload_identity_provider_request.TagWorkloadIdentityProviderRequest = {
@@ -11819,7 +11819,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagWorkloadIdentityTemplate")
         )
         input_: capo_iam.types.tag_workload_identity_template_request.TagWorkloadIdentityTemplateRequest = {
@@ -11868,7 +11868,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagInstanceProfile")
         )
         input_: capo_iam.types.untag_instance_profile_request.UntagInstanceProfileRequest = {
@@ -11917,7 +11917,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagMFADevice")
         )
         input_: capo_iam.types.untag_mfa_device_request.UntagMFADeviceRequest = {
@@ -11966,7 +11966,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagOpenIDConnectProvider")
         )
         input_: capo_iam.types.untag_open_id_connect_provider_request.UntagOpenIDConnectProviderRequest = {
@@ -12015,7 +12015,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagPolicy")
         )
         input_: capo_iam.types.untag_policy_request.UntagPolicyRequest = {
@@ -12069,7 +12069,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagRole")
         )
         input_: capo_iam.types.untag_role_request.UntagRoleRequest = {
@@ -12118,7 +12118,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagSAMLProvider")
         )
         input_: capo_iam.types.untag_saml_provider_request.UntagSAMLProviderRequest = {
@@ -12167,7 +12167,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagServerCertificate")
         )
         input_: capo_iam.types.untag_server_certificate_request.UntagServerCertificateRequest = {
@@ -12221,7 +12221,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagUser")
         )
         input_: capo_iam.types.untag_user_request.UntagUserRequest = {
@@ -12270,7 +12270,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagWorkloadIdentityProvider")
         )
         input_: capo_iam.types.untag_workload_identity_provider_request.UntagWorkloadIdentityProviderRequest = {
@@ -12319,7 +12319,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagWorkloadIdentityTemplate")
         )
         input_: capo_iam.types.untag_workload_identity_template_request.UntagWorkloadIdentityTemplateRequest = {
@@ -12378,7 +12378,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccessKey")
         )
         input_: capo_iam.types.update_access_key_request.UpdateAccessKeyRequest = {
@@ -12463,7 +12463,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountPasswordPolicy")
         )
         input_: capo_iam.types.update_account_password_policy_request.UpdateAccountPasswordPolicyRequest = {}
@@ -12534,7 +12534,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAssumeRolePolicy")
         )
         input_: capo_iam.types.update_assume_role_policy_request.UpdateAssumeRolePolicyRequest = {
@@ -12583,7 +12583,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDelegationRequest")
         )
         input_: capo_iam.types.update_delegation_request_request.UpdateDelegationRequestRequest = {
@@ -12641,7 +12641,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGroup")
         )
         input_: capo_iam.types.update_group_request.UpdateGroupRequest = {
@@ -12718,9 +12718,9 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.update_login_profile_request
 
-            return capo_iam.types.update_login_profile_request.redact_sensitive(input_)
+            return capo_iam.types.update_login_profile_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateLoginProfile", redact_input=_redact_input),
         )
@@ -12803,7 +12803,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOpenIDConnectProvider")
         )
         input_: capo_iam.types.update_open_id_connect_provider_request.UpdateOpenIDConnectProviderRequest = {
@@ -12859,7 +12859,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateOpenIDConnectProviderThumbprint")
         )
         input_: capo_iam.types.update_open_id_connect_provider_thumbprint_request.UpdateOpenIDConnectProviderThumbprintRequest = {
@@ -12924,7 +12924,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRole")
         )
         input_: capo_iam.types.update_role_request.UpdateRoleRequest = {
@@ -12985,7 +12985,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoleDescription")
         )
         input_: capo_iam.types.update_role_description_request.UpdateRoleDescriptionRequest = {
@@ -13082,9 +13082,9 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.update_saml_provider_request
 
-            return capo_iam.types.update_saml_provider_request.redact_sensitive(input_)
+            return capo_iam.types.update_saml_provider_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSAMLProvider", redact_input=_redact_input),
         )
@@ -13153,7 +13153,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServerCertificate")
         )
         input_: capo_iam.types.update_server_certificate_request.UpdateServerCertificateRequest = {
@@ -13204,7 +13204,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateServiceSpecificCredential")
         )
         input_: capo_iam.types.update_service_specific_credential_request.UpdateServiceSpecificCredentialRequest = {
@@ -13265,7 +13265,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSigningCertificate")
         )
         input_: capo_iam.types.update_signing_certificate_request.UpdateSigningCertificateRequest = {
@@ -13316,7 +13316,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSSHPublicKey")
         )
         input_: capo_iam.types.update_ssh_public_key_request.UpdateSSHPublicKeyRequest = {
@@ -13376,7 +13376,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateUser")
         )
         input_: capo_iam.types.update_user_request.UpdateUserRequest = {
@@ -13435,7 +13435,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateWorkloadIdentityProviderOutboundSigner"),
         )
@@ -13513,11 +13513,11 @@ class IAMClient:
         ) -> dict[str, Any]:
             import capo_iam.types.upload_server_certificate_request
 
-            return capo_iam.types.upload_server_certificate_request.redact_sensitive(
+            return capo_iam.types.upload_server_certificate_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UploadServerCertificate", redact_input=_redact_input),
         )
@@ -13588,7 +13588,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UploadSigningCertificate")
         )
         input_: capo_iam.types.upload_signing_certificate_request.UploadSigningCertificateRequest = {
@@ -13641,7 +13641,7 @@ class IAMClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UploadSSHPublicKey")
         )
         input_: capo_iam.types.upload_ssh_public_key_request.UploadSSHPublicKeyRequest = {

@@ -24,7 +24,7 @@ class LabelDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LabelDetection:
+def _deserialize_aws_json_1_1(data: dict) -> LabelDetection:
     out: LabelDetection = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         out["timestamp"] = data["Timestamp"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> LabelDetection:
     if data.get("Label") is not None:
         import capo_rekognition.types.label
 
-        out["label"] = capo_rekognition.types.label.deserialize_aws_json_1_1(
+        out["label"] = capo_rekognition.types.label._deserialize_aws_json_1_1(
             data["Label"]
         )
     if data.get("StartTimestampMillis") is not None:

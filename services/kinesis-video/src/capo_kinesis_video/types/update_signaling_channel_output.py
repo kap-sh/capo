@@ -8,6 +8,6 @@ class UpdateSignalingChannelOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateSignalingChannelOutput:
+def _deserialize_json(data: dict) -> UpdateSignalingChannelOutput:
     out: UpdateSignalingChannelOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -32,7 +32,7 @@ class VirtualGatewayHealthCheckPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayHealthCheckPolicy) -> dict:
+def _serialize_json(value: VirtualGatewayHealthCheckPolicy) -> dict:
     out: dict = {}
     out["timeoutMillis"] = value["timeout_millis"]
     out["intervalMillis"] = value["interval_millis"]
@@ -46,7 +46,7 @@ def serialize_json(value: VirtualGatewayHealthCheckPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VirtualGatewayHealthCheckPolicy:
+def _deserialize_json(data: dict) -> VirtualGatewayHealthCheckPolicy:
     out: VirtualGatewayHealthCheckPolicy = {}  # type: ignore[typeddict-item]
     if data.get("timeoutMillis") is not None:
         out["timeout_millis"] = data["timeoutMillis"]

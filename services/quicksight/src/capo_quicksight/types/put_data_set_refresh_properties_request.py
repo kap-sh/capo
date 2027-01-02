@@ -22,12 +22,12 @@ class PutDataSetRefreshPropertiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutDataSetRefreshPropertiesRequest) -> dict:
+def _serialize_json(value: PutDataSetRefreshPropertiesRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.data_set_refresh_properties
 
     out["DataSetRefreshProperties"] = (
-        capo_quicksight.types.data_set_refresh_properties.serialize_json(
+        capo_quicksight.types.data_set_refresh_properties._serialize_json(
             value["data_set_refresh_properties"]
         )
     )

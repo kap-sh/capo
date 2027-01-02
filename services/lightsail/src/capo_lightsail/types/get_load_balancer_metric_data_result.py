@@ -21,13 +21,13 @@ class GetLoadBalancerMetricDataResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerMetricDataResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerMetricDataResult:
     out: GetLoadBalancerMetricDataResult = {}  # type: ignore[typeddict-item]
     if data.get("metricName") is not None:
         import capo_lightsail.types.load_balancer_metric_name
 
         out["metric_name"] = (
-            capo_lightsail.types.load_balancer_metric_name.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_metric_name._deserialize_aws_json_1_1(
                 data["metricName"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetLoadBalancerMetricDataResult:
         import capo_lightsail.types.metric_datapoint_list
 
         out["metric_data"] = (
-            capo_lightsail.types.metric_datapoint_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.metric_datapoint_list._deserialize_aws_json_1_1(
                 data["metricData"]
             )
         )

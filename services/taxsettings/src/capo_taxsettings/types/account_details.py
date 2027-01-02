@@ -29,7 +29,7 @@ class AccountDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountDetails:
+def _deserialize_json(data: dict) -> AccountDetails:
     out: AccountDetails = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> AccountDetails:
         import capo_taxsettings.types.tax_registration_with_jurisdiction
 
         out["tax_registration"] = (
-            capo_taxsettings.types.tax_registration_with_jurisdiction.deserialize_json(
+            capo_taxsettings.types.tax_registration_with_jurisdiction._deserialize_json(
                 data["taxRegistration"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AccountDetails:
         import capo_taxsettings.types.tax_inheritance_details
 
         out["tax_inheritance_details"] = (
-            capo_taxsettings.types.tax_inheritance_details.deserialize_json(
+            capo_taxsettings.types.tax_inheritance_details._deserialize_json(
                 data["taxInheritanceDetails"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> AccountDetails:
         import capo_taxsettings.types.account_meta_data
 
         out["account_meta_data"] = (
-            capo_taxsettings.types.account_meta_data.deserialize_json(
+            capo_taxsettings.types.account_meta_data._deserialize_json(
                 data["accountMetaData"]
             )
         )

@@ -16,26 +16,26 @@ class DiversityConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiversityConfig) -> dict:
+def _serialize_json(value: DiversityConfig) -> dict:
     out: dict = {}
     if "diversity_columns" in value:
         import capo_customer_profiles.types.diversity_columns_list
 
         out["DiversityColumns"] = (
-            capo_customer_profiles.types.diversity_columns_list.serialize_json(
+            capo_customer_profiles.types.diversity_columns_list._serialize_json(
                 value["diversity_columns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DiversityConfig:
+def _deserialize_json(data: dict) -> DiversityConfig:
     out: DiversityConfig = {}  # type: ignore[typeddict-item]
     if data.get("DiversityColumns") is not None:
         import capo_customer_profiles.types.diversity_columns_list
 
         out["diversity_columns"] = (
-            capo_customer_profiles.types.diversity_columns_list.deserialize_json(
+            capo_customer_profiles.types.diversity_columns_list._deserialize_json(
                 data["DiversityColumns"]
             )
         )

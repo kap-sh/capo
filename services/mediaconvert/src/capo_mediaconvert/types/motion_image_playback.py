@@ -10,9 +10,9 @@ MotionImagePlayback: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MotionImagePlayback) -> str:
+def _serialize_json(value: MotionImagePlayback) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MotionImagePlayback:
+def _deserialize_json(data: str) -> MotionImagePlayback:
     return cast(MotionImagePlayback, data)

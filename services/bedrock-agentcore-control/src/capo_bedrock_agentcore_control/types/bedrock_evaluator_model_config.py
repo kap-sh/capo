@@ -29,14 +29,14 @@ class BedrockEvaluatorModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockEvaluatorModelConfig) -> dict:
+def _serialize_json(value: BedrockEvaluatorModelConfig) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     if "inference_config" in value:
         import capo_bedrock_agentcore_control.types.inference_configuration
 
         out["inferenceConfig"] = (
-            capo_bedrock_agentcore_control.types.inference_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.inference_configuration._serialize_json(
                 value["inference_config"]
             )
         )
@@ -46,14 +46,14 @@ def serialize_json(value: BedrockEvaluatorModelConfig) -> dict:
         import capo_bedrock_agentcore_control.types.prompt_caching_configuration
 
         out["promptCachingConfig"] = (
-            capo_bedrock_agentcore_control.types.prompt_caching_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.prompt_caching_configuration._serialize_json(
                 value["prompt_caching_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BedrockEvaluatorModelConfig:
+def _deserialize_json(data: dict) -> BedrockEvaluatorModelConfig:
     out: BedrockEvaluatorModelConfig = {}  # type: ignore[typeddict-item]
     if data.get("modelId") is not None:
         out["model_id"] = data["modelId"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> BedrockEvaluatorModelConfig:
         import capo_bedrock_agentcore_control.types.inference_configuration
 
         out["inference_config"] = (
-            capo_bedrock_agentcore_control.types.inference_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.inference_configuration._deserialize_json(
                 data["inferenceConfig"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> BedrockEvaluatorModelConfig:
         import capo_bedrock_agentcore_control.types.prompt_caching_configuration
 
         out["prompt_caching_config"] = (
-            capo_bedrock_agentcore_control.types.prompt_caching_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.prompt_caching_configuration._deserialize_json(
                 data["promptCachingConfig"]
             )
         )

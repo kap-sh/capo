@@ -7,5 +7,5 @@ InsightFeedbackEntityType: TypeAlias = Literal["DomainName",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightFeedbackEntityType) -> str:
+def _serialize_json(value: InsightFeedbackEntityType) -> str:
     return value

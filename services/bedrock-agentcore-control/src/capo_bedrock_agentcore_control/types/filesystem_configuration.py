@@ -49,7 +49,7 @@ FilesystemConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilesystemConfiguration) -> dict:
+def _serialize_json(value: FilesystemConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"FilesystemConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -58,7 +58,7 @@ def serialize_json(value: FilesystemConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.session_storage_configuration
 
         return {
-            "sessionStorage": capo_bedrock_agentcore_control.types.session_storage_configuration.serialize_json(
+            "sessionStorage": capo_bedrock_agentcore_control.types.session_storage_configuration._serialize_json(
                 value["sessionStorage"]
             )
         }
@@ -66,7 +66,7 @@ def serialize_json(value: FilesystemConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.s3_files_access_point_configuration
 
         return {
-            "s3FilesAccessPoint": capo_bedrock_agentcore_control.types.s3_files_access_point_configuration.serialize_json(
+            "s3FilesAccessPoint": capo_bedrock_agentcore_control.types.s3_files_access_point_configuration._serialize_json(
                 value["s3FilesAccessPoint"]
             )
         }
@@ -74,7 +74,7 @@ def serialize_json(value: FilesystemConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.efs_access_point_configuration
 
         return {
-            "efsAccessPoint": capo_bedrock_agentcore_control.types.efs_access_point_configuration.serialize_json(
+            "efsAccessPoint": capo_bedrock_agentcore_control.types.efs_access_point_configuration._serialize_json(
                 value["efsAccessPoint"]
             )
         }
@@ -82,7 +82,7 @@ def serialize_json(value: FilesystemConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.capacity_provider_volume_configuration
 
         return {
-            "capacityProviderVolume": capo_bedrock_agentcore_control.types.capacity_provider_volume_configuration.serialize_json(
+            "capacityProviderVolume": capo_bedrock_agentcore_control.types.capacity_provider_volume_configuration._serialize_json(
                 value["capacityProviderVolume"]
             )
         }
@@ -90,7 +90,7 @@ def serialize_json(value: FilesystemConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.s3_bucket_mount_configuration
 
         return {
-            "s3BucketMount": capo_bedrock_agentcore_control.types.s3_bucket_mount_configuration.serialize_json(
+            "s3BucketMount": capo_bedrock_agentcore_control.types.s3_bucket_mount_configuration._serialize_json(
                 value["s3BucketMount"]
             )
         }
@@ -98,12 +98,12 @@ def serialize_json(value: FilesystemConfiguration) -> dict:
         raise SerializationError("FilesystemConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> FilesystemConfiguration:
+def _deserialize_json(data: dict) -> FilesystemConfiguration:
     if data.get("sessionStorage") is not None:
         import capo_bedrock_agentcore_control.types.session_storage_configuration
 
         return {
-            "sessionStorage": capo_bedrock_agentcore_control.types.session_storage_configuration.deserialize_json(
+            "sessionStorage": capo_bedrock_agentcore_control.types.session_storage_configuration._deserialize_json(
                 data["sessionStorage"]
             )
         }
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> FilesystemConfiguration:
         import capo_bedrock_agentcore_control.types.s3_files_access_point_configuration
 
         return {
-            "s3FilesAccessPoint": capo_bedrock_agentcore_control.types.s3_files_access_point_configuration.deserialize_json(
+            "s3FilesAccessPoint": capo_bedrock_agentcore_control.types.s3_files_access_point_configuration._deserialize_json(
                 data["s3FilesAccessPoint"]
             )
         }
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> FilesystemConfiguration:
         import capo_bedrock_agentcore_control.types.efs_access_point_configuration
 
         return {
-            "efsAccessPoint": capo_bedrock_agentcore_control.types.efs_access_point_configuration.deserialize_json(
+            "efsAccessPoint": capo_bedrock_agentcore_control.types.efs_access_point_configuration._deserialize_json(
                 data["efsAccessPoint"]
             )
         }
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> FilesystemConfiguration:
         import capo_bedrock_agentcore_control.types.capacity_provider_volume_configuration
 
         return {
-            "capacityProviderVolume": capo_bedrock_agentcore_control.types.capacity_provider_volume_configuration.deserialize_json(
+            "capacityProviderVolume": capo_bedrock_agentcore_control.types.capacity_provider_volume_configuration._deserialize_json(
                 data["capacityProviderVolume"]
             )
         }
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> FilesystemConfiguration:
         import capo_bedrock_agentcore_control.types.s3_bucket_mount_configuration
 
         return {
-            "s3BucketMount": capo_bedrock_agentcore_control.types.s3_bucket_mount_configuration.deserialize_json(
+            "s3BucketMount": capo_bedrock_agentcore_control.types.s3_bucket_mount_configuration._deserialize_json(
                 data["s3BucketMount"]
             )
         }

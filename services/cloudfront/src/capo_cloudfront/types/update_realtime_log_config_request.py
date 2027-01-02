@@ -27,20 +27,20 @@ class UpdateRealtimeLogConfigRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: UpdateRealtimeLogConfigRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     if "end_points" in value:
         import capo_cloudfront.types.end_point_list
 
-        capo_cloudfront.types.end_point_list.serialize_xml(
+        capo_cloudfront.types.end_point_list._serialize_xml(
             value["end_points"], el, "EndPoints"
         )
     if "fields" in value:
         import capo_cloudfront.types.field_list
 
-        capo_cloudfront.types.field_list.serialize_xml(value["fields"], el, "Fields")
+        capo_cloudfront.types.field_list._serialize_xml(value["fields"], el, "Fields")
     if "name" in value:
         SubElement(el, "Name").text = str(value["name"])
     if "arn" in value:

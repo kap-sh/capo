@@ -17,7 +17,7 @@ class ParentBotNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParentBotNetwork:
+def _deserialize_json(data: dict) -> ParentBotNetwork:
     out: ParentBotNetwork = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]

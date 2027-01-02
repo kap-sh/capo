@@ -27,7 +27,7 @@ class RegistrationAssociationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RegistrationAssociationMetadata:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationAssociationMetadata:
     out: RegistrationAssociationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]

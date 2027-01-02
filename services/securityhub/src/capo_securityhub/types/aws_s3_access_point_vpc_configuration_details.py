@@ -14,14 +14,14 @@ class AwsS3AccessPointVpcConfigurationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3AccessPointVpcConfigurationDetails) -> dict:
+def _serialize_json(value: AwsS3AccessPointVpcConfigurationDetails) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["VpcId"] = value["vpc_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3AccessPointVpcConfigurationDetails:
+def _deserialize_json(data: dict) -> AwsS3AccessPointVpcConfigurationDetails:
     out: AwsS3AccessPointVpcConfigurationDetails = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]

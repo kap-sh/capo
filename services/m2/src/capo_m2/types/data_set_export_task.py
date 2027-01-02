@@ -24,7 +24,7 @@ class DataSetExportTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSetExportTask:
+def _deserialize_json(data: dict) -> DataSetExportTask:
     out: DataSetExportTask = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DataSetExportTask:
     if data.get("summary") is not None:
         import capo_m2.types.data_set_export_summary
 
-        out["summary"] = capo_m2.types.data_set_export_summary.deserialize_json(
+        out["summary"] = capo_m2.types.data_set_export_summary._deserialize_json(
             data["summary"]
         )
     else:

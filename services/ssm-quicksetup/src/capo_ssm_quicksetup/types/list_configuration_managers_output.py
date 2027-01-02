@@ -18,13 +18,13 @@ class ListConfigurationManagersOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListConfigurationManagersOutput:
+def _deserialize_json(data: dict) -> ListConfigurationManagersOutput:
     out: ListConfigurationManagersOutput = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationManagersList") is not None:
         import capo_ssm_quicksetup.types.configuration_manager_list
 
         out["configuration_managers_list"] = (
-            capo_ssm_quicksetup.types.configuration_manager_list.deserialize_json(
+            capo_ssm_quicksetup.types.configuration_manager_list._deserialize_json(
                 data["ConfigurationManagersList"]
             )
         )

@@ -18,7 +18,7 @@ class DeleteMetricCategoryResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteMetricCategoryResult:
+def _deserialize_ec2_query(el: Element) -> DeleteMetricCategoryResult:
     out: DeleteMetricCategoryResult = {}  # type: ignore[typeddict-item]
     child_metric_category_id = el.find("metricCategoryId")
     if child_metric_category_id is not None:

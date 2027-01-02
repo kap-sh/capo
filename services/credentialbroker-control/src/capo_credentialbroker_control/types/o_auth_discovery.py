@@ -31,7 +31,7 @@ OAuthDiscovery: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuthDiscovery) -> dict:
+def _serialize_json(value: OAuthDiscovery) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OAuthDiscovery: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -42,7 +42,7 @@ def serialize_json(value: OAuthDiscovery) -> dict:
         import capo_credentialbroker_control.types.authorization_server_metadata
 
         return {
-            "authorizationServerMetadata": capo_credentialbroker_control.types.authorization_server_metadata.serialize_json(
+            "authorizationServerMetadata": capo_credentialbroker_control.types.authorization_server_metadata._serialize_json(
                 value["authorizationServerMetadata"]
             )
         }
@@ -50,14 +50,14 @@ def serialize_json(value: OAuthDiscovery) -> dict:
         raise SerializationError("OAuthDiscovery: no variant present")
 
 
-def deserialize_json(data: dict) -> OAuthDiscovery:
+def _deserialize_json(data: dict) -> OAuthDiscovery:
     if data.get("discoveryUrl") is not None:
         return {"discoveryUrl": data["discoveryUrl"]}
     elif data.get("authorizationServerMetadata") is not None:
         import capo_credentialbroker_control.types.authorization_server_metadata
 
         return {
-            "authorizationServerMetadata": capo_credentialbroker_control.types.authorization_server_metadata.deserialize_json(
+            "authorizationServerMetadata": capo_credentialbroker_control.types.authorization_server_metadata._deserialize_json(
                 data["authorizationServerMetadata"]
             )
         }

@@ -10,9 +10,9 @@ AdjustmentType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdjustmentType) -> str:
+def _serialize_aws_json_1_1(value: AdjustmentType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AdjustmentType:
+def _deserialize_aws_json_1_1(data: str) -> AdjustmentType:
     return cast(AdjustmentType, data)

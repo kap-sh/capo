@@ -20,7 +20,7 @@ class SentimentScore(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SentimentScore:
+def _deserialize_json(data: dict) -> SentimentScore:
     out: SentimentScore = {}  # type: ignore[typeddict-item]
     if data.get("positive") is not None:
         out["positive"] = float(data["positive"])

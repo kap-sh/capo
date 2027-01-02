@@ -11,14 +11,14 @@ class RistRouterOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RistRouterOutputConfiguration) -> dict:
+def _serialize_json(value: RistRouterOutputConfiguration) -> dict:
     out: dict = {}
     out["destinationAddress"] = value["destination_address"]
     out["destinationPort"] = value["destination_port"]
     return out
 
 
-def deserialize_json(data: dict) -> RistRouterOutputConfiguration:
+def _deserialize_json(data: dict) -> RistRouterOutputConfiguration:
     out: RistRouterOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("destinationAddress") is not None:
         out["destination_address"] = data["destinationAddress"]

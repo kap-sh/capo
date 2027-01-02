@@ -24,7 +24,7 @@ class UpdateModelCardRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateModelCardRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateModelCardRequest) -> dict:
     out: dict = {}
     if "model_card_name" in value:
         out["ModelCardName"] = value["model_card_name"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_1(value: UpdateModelCardRequest) -> dict:
         import capo_sagemaker.types.model_card_status
 
         out["ModelCardStatus"] = (
-            capo_sagemaker.types.model_card_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_card_status._serialize_aws_json_1_1(
                 value["model_card_status"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateModelCardRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateModelCardRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         out["content"] = "*** Sensitive Data Redacted ***"

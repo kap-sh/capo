@@ -19,13 +19,13 @@ class DescribeConfigurationSetsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeConfigurationSetsResult:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeConfigurationSetsResult:
     out: DescribeConfigurationSetsResult = {}  # type: ignore[typeddict-item]
     if data.get("ConfigurationSets") is not None:
         import capo_pinpoint_sms_voice_v2.types.configuration_set_information_list
 
         out["configuration_sets"] = (
-            capo_pinpoint_sms_voice_v2.types.configuration_set_information_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.configuration_set_information_list._deserialize_aws_json_1_0(
                 data["ConfigurationSets"]
             )
         )

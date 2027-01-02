@@ -30,7 +30,7 @@ class PackageVersionHistory(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PackageVersionHistory:
+def _deserialize_json(data: dict) -> PackageVersionHistory:
     out: PackageVersionHistory = {}  # type: ignore[typeddict-item]
     if data.get("PackageVersion") is not None:
         out["package_version"] = data["PackageVersion"]
@@ -39,14 +39,14 @@ def deserialize_json(data: dict) -> PackageVersionHistory:
     if data.get("CreatedAt") is not None:
         import capo_opensearch.types.created_at
 
-        out["created_at"] = capo_opensearch.types.created_at.deserialize_json(
+        out["created_at"] = capo_opensearch.types.created_at._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("PluginProperties") is not None:
         import capo_opensearch.types.plugin_properties
 
         out["plugin_properties"] = (
-            capo_opensearch.types.plugin_properties.deserialize_json(
+            capo_opensearch.types.plugin_properties._deserialize_json(
                 data["PluginProperties"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> PackageVersionHistory:
         import capo_opensearch.types.package_configuration
 
         out["package_configuration"] = (
-            capo_opensearch.types.package_configuration.deserialize_json(
+            capo_opensearch.types.package_configuration._deserialize_json(
                 data["PackageConfiguration"]
             )
         )

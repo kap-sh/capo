@@ -49,7 +49,7 @@ class GetCredentialProviderPoolResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCredentialProviderPoolResponse:
+def _deserialize_json(data: dict) -> GetCredentialProviderPoolResponse:
     out: GetCredentialProviderPoolResponse = {}  # type: ignore[typeddict-item]
     if data.get("credentialProviderPoolArn") is not None:
         out["credential_provider_pool_arn"] = data["credentialProviderPoolArn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GetCredentialProviderPoolResponse:
     if data.get("status") is not None:
         import capo_credentialbroker_control.types.status
 
-        out["status"] = capo_credentialbroker_control.types.status.deserialize_json(
+        out["status"] = capo_credentialbroker_control.types.status._deserialize_json(
             data["status"]
         )
     else:
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetCredentialProviderPoolResponse:
         import capo_credentialbroker_control.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.deserialize_json(
+            capo_credentialbroker_control.types.encryption_configuration._deserialize_json(
                 data["encryptionConfiguration"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> GetCredentialProviderPoolResponse:
         import capo_credentialbroker_control.types.identity_center_configuration
 
         out["identity_center_configuration"] = (
-            capo_credentialbroker_control.types.identity_center_configuration.deserialize_json(
+            capo_credentialbroker_control.types.identity_center_configuration._deserialize_json(
                 data["identityCenterConfiguration"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_json(data: dict) -> GetCredentialProviderPoolResponse:
         import capo_credentialbroker_control.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.deserialize_json(
+            capo_credentialbroker_control.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> GetCredentialProviderPoolResponse:
         import capo_credentialbroker_control.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_credentialbroker_control.types._prelude.timestamp.deserialize_json(
+            capo_credentialbroker_control.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )

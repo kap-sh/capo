@@ -13,7 +13,7 @@ ProfileMetadataAttributeMap: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProfileMetadataAttributeMap:
+def _deserialize_cbor(data: dict) -> ProfileMetadataAttributeMap:
     out: ProfileMetadataAttributeMap = {}
     for key, value in data.items():
         if value is None:

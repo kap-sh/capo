@@ -21,13 +21,13 @@ class BucketPermissionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BucketPermissionConfiguration:
+def _deserialize_json(data: dict) -> BucketPermissionConfiguration:
     out: BucketPermissionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountLevelPermissions") is not None:
         import capo_macie2.types.account_level_permissions
 
         out["account_level_permissions"] = (
-            capo_macie2.types.account_level_permissions.deserialize_json(
+            capo_macie2.types.account_level_permissions._deserialize_json(
                 data["accountLevelPermissions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BucketPermissionConfiguration:
         import capo_macie2.types.bucket_level_permissions
 
         out["bucket_level_permissions"] = (
-            capo_macie2.types.bucket_level_permissions.deserialize_json(
+            capo_macie2.types.bucket_level_permissions._deserialize_json(
                 data["bucketLevelPermissions"]
             )
         )

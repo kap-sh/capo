@@ -21,7 +21,7 @@ class CryptogramVerificationArpcMethod2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CryptogramVerificationArpcMethod2) -> dict:
+def _serialize_json(value: CryptogramVerificationArpcMethod2) -> dict:
     out: dict = {}
     out["CardStatusUpdate"] = value["card_status_update"]
     if "proprietary_authentication_data" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: CryptogramVerificationArpcMethod2) -> dict:
     return out
 
 
-def redact_sensitive(value: CryptogramVerificationArpcMethod2) -> dict[str, Any]:
+def _redact_sensitive(value: CryptogramVerificationArpcMethod2) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "proprietary_authentication_data" in value:
         out["proprietary_authentication_data"] = "*** Sensitive Data Redacted ***"

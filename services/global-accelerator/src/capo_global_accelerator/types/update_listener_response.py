@@ -14,13 +14,13 @@ class UpdateListenerResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateListenerResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateListenerResponse:
     out: UpdateListenerResponse = {}  # type: ignore[typeddict-item]
     if data.get("Listener") is not None:
         import capo_global_accelerator.types.listener
 
         out["listener"] = (
-            capo_global_accelerator.types.listener.deserialize_aws_json_1_1(
+            capo_global_accelerator.types.listener._deserialize_aws_json_1_1(
                 data["Listener"]
             )
         )

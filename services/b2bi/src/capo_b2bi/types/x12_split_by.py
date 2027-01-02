@@ -9,9 +9,9 @@ X12SplitBy: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: X12SplitBy) -> str:
+def _serialize_aws_json_1_0(value: X12SplitBy) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> X12SplitBy:
+def _deserialize_aws_json_1_0(data: str) -> X12SplitBy:
     return cast(X12SplitBy, data)

@@ -26,7 +26,7 @@ class RuleCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleCondition) -> dict:
+def _serialize_json(value: RuleCondition) -> dict:
     out: dict = {}
     if "host_header" in value:
         out["hostHeader"] = value["host_header"]
@@ -40,7 +40,7 @@ def serialize_json(value: RuleCondition) -> dict:
         import capo_rtbfabric.types.query_string_key_value_pair
 
         out["queryStringEquals"] = (
-            capo_rtbfabric.types.query_string_key_value_pair.serialize_json(
+            capo_rtbfabric.types.query_string_key_value_pair._serialize_json(
                 value["query_string_equals"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: RuleCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RuleCondition:
+def _deserialize_json(data: dict) -> RuleCondition:
     out: RuleCondition = {}  # type: ignore[typeddict-item]
     if data.get("hostHeader") is not None:
         out["host_header"] = data["hostHeader"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> RuleCondition:
         import capo_rtbfabric.types.query_string_key_value_pair
 
         out["query_string_equals"] = (
-            capo_rtbfabric.types.query_string_key_value_pair.deserialize_json(
+            capo_rtbfabric.types.query_string_key_value_pair._deserialize_json(
                 data["queryStringEquals"]
             )
         )

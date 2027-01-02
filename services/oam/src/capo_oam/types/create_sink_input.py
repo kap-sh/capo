@@ -17,11 +17,11 @@ class CreateSinkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSinkInput) -> dict:
+def _serialize_json(value: CreateSinkInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_oam.types.tag_map_input
 
-        out["Tags"] = capo_oam.types.tag_map_input.serialize_json(value["tags"])
+        out["Tags"] = capo_oam.types.tag_map_input._serialize_json(value["tags"])
     return out

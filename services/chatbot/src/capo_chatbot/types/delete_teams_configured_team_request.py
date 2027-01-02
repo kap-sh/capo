@@ -14,7 +14,7 @@ class DeleteTeamsConfiguredTeamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteTeamsConfiguredTeamRequest) -> dict:
+def _serialize_json(value: DeleteTeamsConfiguredTeamRequest) -> dict:
     out: dict = {}
     out["TeamId"] = value["team_id"]
     return out

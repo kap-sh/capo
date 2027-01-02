@@ -24,7 +24,7 @@ class PutLifecycleEventHookExecutionStatusInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutLifecycleEventHookExecutionStatusInput) -> dict:
+def _serialize_aws_json_1_1(value: PutLifecycleEventHookExecutionStatusInput) -> dict:
     out: dict = {}
     if "deployment_id" in value:
         out["deploymentId"] = value["deployment_id"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: PutLifecycleEventHookExecutionStatusInput) -> 
         import capo_codedeploy.types.lifecycle_event_status
 
         out["status"] = (
-            capo_codedeploy.types.lifecycle_event_status.serialize_aws_json_1_1(
+            capo_codedeploy.types.lifecycle_event_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: PutLifecycleEventHookExecutionStatusInput) -> 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutLifecycleEventHookExecutionStatusInput) -> dict:
+def _serialize_cbor(value: PutLifecycleEventHookExecutionStatusInput) -> dict:
     out: dict = {}
     if "deployment_id" in value:
         out["deploymentId"] = value["deployment_id"]
@@ -55,7 +55,7 @@ def serialize_cbor(value: PutLifecycleEventHookExecutionStatusInput) -> dict:
     if "status" in value:
         import capo_codedeploy.types.lifecycle_event_status
 
-        out["status"] = capo_codedeploy.types.lifecycle_event_status.serialize_cbor(
+        out["status"] = capo_codedeploy.types.lifecycle_event_status._serialize_cbor(
             value["status"]
         )
     return out

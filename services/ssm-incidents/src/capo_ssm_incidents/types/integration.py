@@ -21,7 +21,7 @@ Integration: TypeAlias = IntegrationPagerDutyConfigurationMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Integration) -> dict:
+def _serialize_json(value: Integration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Integration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: Integration) -> dict:
         import capo_ssm_incidents.types.pager_duty_configuration
 
         return {
-            "pagerDutyConfiguration": capo_ssm_incidents.types.pager_duty_configuration.serialize_json(
+            "pagerDutyConfiguration": capo_ssm_incidents.types.pager_duty_configuration._serialize_json(
                 value["pagerDutyConfiguration"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: Integration) -> dict:
         raise SerializationError("Integration: no variant present")
 
 
-def deserialize_json(data: dict) -> Integration:
+def _deserialize_json(data: dict) -> Integration:
     if data.get("pagerDutyConfiguration") is not None:
         import capo_ssm_incidents.types.pager_duty_configuration
 
         return {
-            "pagerDutyConfiguration": capo_ssm_incidents.types.pager_duty_configuration.deserialize_json(
+            "pagerDutyConfiguration": capo_ssm_incidents.types.pager_duty_configuration._deserialize_json(
                 data["pagerDutyConfiguration"]
             )
         }

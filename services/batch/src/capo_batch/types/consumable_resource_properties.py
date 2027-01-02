@@ -16,26 +16,26 @@ class ConsumableResourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConsumableResourceProperties) -> dict:
+def _serialize_json(value: ConsumableResourceProperties) -> dict:
     out: dict = {}
     if "consumable_resource_list" in value:
         import capo_batch.types.consumable_resource_list
 
         out["consumableResourceList"] = (
-            capo_batch.types.consumable_resource_list.serialize_json(
+            capo_batch.types.consumable_resource_list._serialize_json(
                 value["consumable_resource_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConsumableResourceProperties:
+def _deserialize_json(data: dict) -> ConsumableResourceProperties:
     out: ConsumableResourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceList") is not None:
         import capo_batch.types.consumable_resource_list
 
         out["consumable_resource_list"] = (
-            capo_batch.types.consumable_resource_list.deserialize_json(
+            capo_batch.types.consumable_resource_list._deserialize_json(
                 data["consumableResourceList"]
             )
         )

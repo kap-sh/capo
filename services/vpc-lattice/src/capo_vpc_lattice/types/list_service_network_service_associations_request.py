@@ -27,6 +27,6 @@ class ListServiceNetworkServiceAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceNetworkServiceAssociationsRequest) -> dict:
+def _serialize_json(value: ListServiceNetworkServiceAssociationsRequest) -> dict:
     out: dict = {}
     return out

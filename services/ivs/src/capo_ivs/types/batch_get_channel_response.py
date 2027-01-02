@@ -32,23 +32,23 @@ class BatchGetChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetChannelResponse:
+def _deserialize_json(data: dict) -> BatchGetChannelResponse:
     out: BatchGetChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         import capo_ivs.types.channels
 
-        out["channels"] = capo_ivs.types.channels.deserialize_json(data["channels"])
+        out["channels"] = capo_ivs.types.channels._deserialize_json(data["channels"])
     if data.get("errors") is not None:
         import capo_ivs.types.batch_errors
 
-        out["errors"] = capo_ivs.types.batch_errors.deserialize_json(data["errors"])
+        out["errors"] = capo_ivs.types.batch_errors._deserialize_json(data["errors"])
     return out
 
 
-def redact_sensitive(value: BatchGetChannelResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetChannelResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channels" in value:
         import capo_ivs.types.channels
 
-        out["channels"] = capo_ivs.types.channels.redact_sensitive(value["channels"])
+        out["channels"] = capo_ivs.types.channels._redact_sensitive(value["channels"])
     return out

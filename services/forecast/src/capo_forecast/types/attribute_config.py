@@ -17,18 +17,20 @@ class AttributeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AttributeConfig) -> dict:
+def _serialize_aws_json_1_1(value: AttributeConfig) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_forecast.types.transformations
 
-    out["Transformations"] = capo_forecast.types.transformations.serialize_aws_json_1_1(
-        value["transformations"]
+    out["Transformations"] = (
+        capo_forecast.types.transformations._serialize_aws_json_1_1(
+            value["transformations"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AttributeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AttributeConfig:
     out: AttributeConfig = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -38,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> AttributeConfig:
         import capo_forecast.types.transformations
 
         out["transformations"] = (
-            capo_forecast.types.transformations.deserialize_aws_json_1_1(
+            capo_forecast.types.transformations._deserialize_aws_json_1_1(
                 data["Transformations"]
             )
         )

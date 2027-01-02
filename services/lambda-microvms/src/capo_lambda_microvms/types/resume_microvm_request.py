@@ -16,6 +16,6 @@ class ResumeMicrovmRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResumeMicrovmRequest) -> dict:
+def _serialize_json(value: ResumeMicrovmRequest) -> dict:
     out: dict = {}
     return out

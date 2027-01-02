@@ -61,7 +61,7 @@ class CreateDomainNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDomainNameRequest) -> dict:
+def _serialize_json(value: CreateDomainNameRequest) -> dict:
     out: dict = {}
     out["domainName"] = value["domain_name"]
     if "certificate_name" in value:
@@ -82,27 +82,27 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
         import capo_api_gateway.types.endpoint_configuration
 
         out["endpointConfiguration"] = (
-            capo_api_gateway.types.endpoint_configuration.serialize_json(
+            capo_api_gateway.types.endpoint_configuration._serialize_json(
                 value["endpoint_configuration"]
             )
         )
     if "tags" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["tags"]
         )
     if "security_policy" in value:
         import capo_api_gateway.types.security_policy
 
-        out["securityPolicy"] = capo_api_gateway.types.security_policy.serialize_json(
+        out["securityPolicy"] = capo_api_gateway.types.security_policy._serialize_json(
             value["security_policy"]
         )
     if "endpoint_access_mode" in value:
         import capo_api_gateway.types.endpoint_access_mode
 
         out["endpointAccessMode"] = (
-            capo_api_gateway.types.endpoint_access_mode.serialize_json(
+            capo_api_gateway.types.endpoint_access_mode._serialize_json(
                 value["endpoint_access_mode"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
         import capo_api_gateway.types.mutual_tls_authentication_input
 
         out["mutualTlsAuthentication"] = (
-            capo_api_gateway.types.mutual_tls_authentication_input.serialize_json(
+            capo_api_gateway.types.mutual_tls_authentication_input._serialize_json(
                 value["mutual_tls_authentication"]
             )
         )
@@ -123,7 +123,7 @@ def serialize_json(value: CreateDomainNameRequest) -> dict:
     if "routing_mode" in value:
         import capo_api_gateway.types.routing_mode
 
-        out["routingMode"] = capo_api_gateway.types.routing_mode.serialize_json(
+        out["routingMode"] = capo_api_gateway.types.routing_mode._serialize_json(
             value["routing_mode"]
         )
     return out

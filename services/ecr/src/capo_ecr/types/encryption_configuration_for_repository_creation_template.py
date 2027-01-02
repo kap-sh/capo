@@ -19,13 +19,13 @@ class EncryptionConfigurationForRepositoryCreationTemplate(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: EncryptionConfigurationForRepositoryCreationTemplate,
 ) -> dict:
     out: dict = {}
     import capo_ecr.types.encryption_type
 
-    out["encryptionType"] = capo_ecr.types.encryption_type.serialize_aws_json_1_1(
+    out["encryptionType"] = capo_ecr.types.encryption_type._serialize_aws_json_1_1(
         value["encryption_type"]
     )
     if "kms_key" in value:
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> EncryptionConfigurationForRepositoryCreationTemplate:
     out: EncryptionConfigurationForRepositoryCreationTemplate = {}  # type: ignore[typeddict-item]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(
         import capo_ecr.types.encryption_type
 
         out["encryption_type"] = (
-            capo_ecr.types.encryption_type.deserialize_aws_json_1_1(
+            capo_ecr.types.encryption_type._deserialize_aws_json_1_1(
                 data["encryptionType"]
             )
         )

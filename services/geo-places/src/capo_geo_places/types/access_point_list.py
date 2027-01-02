@@ -9,18 +9,20 @@ AccessPointList: TypeAlias = list["capo_geo_places.types.access_point.AccessPoin
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AccessPointList:
+def _deserialize_json(data: list) -> AccessPointList:
     import capo_geo_places.types.access_point
 
     out: AccessPointList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.access_point.deserialize_json(item))
+        out.append(capo_geo_places.types.access_point._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: AccessPointList) -> list[Any]:
+def _redact_sensitive(value: AccessPointList) -> list[Any]:
     import capo_geo_places.types.access_point
 
-    return [capo_geo_places.types.access_point.redact_sensitive(item) for item in value]
+    return [
+        capo_geo_places.types.access_point._redact_sensitive(item) for item in value
+    ]

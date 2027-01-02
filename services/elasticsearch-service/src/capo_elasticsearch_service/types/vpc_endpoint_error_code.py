@@ -10,5 +10,5 @@ VpcEndpointErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VpcEndpointErrorCode:
+def _deserialize_json(data: str) -> VpcEndpointErrorCode:
     return cast(VpcEndpointErrorCode, data)

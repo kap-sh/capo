@@ -16,7 +16,7 @@ class AwsCertificateManagerCertificateOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCertificateManagerCertificateOptions) -> dict:
+def _serialize_json(value: AwsCertificateManagerCertificateOptions) -> dict:
     out: dict = {}
     if "certificate_transparency_logging_preference" in value:
         out["CertificateTransparencyLoggingPreference"] = value[
@@ -25,7 +25,7 @@ def serialize_json(value: AwsCertificateManagerCertificateOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsCertificateManagerCertificateOptions:
+def _deserialize_json(data: dict) -> AwsCertificateManagerCertificateOptions:
     out: AwsCertificateManagerCertificateOptions = {}  # type: ignore[typeddict-item]
     if data.get("CertificateTransparencyLoggingPreference") is not None:
         out["certificate_transparency_logging_preference"] = data[

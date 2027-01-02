@@ -23,13 +23,13 @@ class UpdateOTelEnrichmentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateOTelEnrichmentInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateOTelEnrichmentInput) -> dict:
     out: dict = {}
     if "include_filters" in value:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["IncludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._serialize_aws_json_1_0(
                 value["include_filters"]
             )
         )
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: UpdateOTelEnrichmentInput) -> dict:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["ExcludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._serialize_aws_json_1_0(
                 value["exclude_filters"]
             )
         )
@@ -47,20 +47,20 @@ def serialize_aws_json_1_0(value: UpdateOTelEnrichmentInput) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateOTelEnrichmentInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "include_filters" in value:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
-        capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_query(
+        capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._serialize_query(
             value["include_filters"], pairs, f"{key_prefix}IncludeFilters"
         )
     if "exclude_filters" in value:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
-        capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_query(
+        capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._serialize_query(
             value["exclude_filters"], pairs, f"{key_prefix}ExcludeFilters"
         )
     if "enable_tag_enrichment" in value:
@@ -73,13 +73,13 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateOTelEnrichmentInput) -> dict:
+def _serialize_cbor(value: UpdateOTelEnrichmentInput) -> dict:
     out: dict = {}
     if "include_filters" in value:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["IncludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_cbor(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._serialize_cbor(
                 value["include_filters"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_cbor(value: UpdateOTelEnrichmentInput) -> dict:
         import capo_cloudwatch.types.o_tel_enrichment_metric_selector_list
 
         out["ExcludeFilters"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list.serialize_cbor(
+            capo_cloudwatch.types.o_tel_enrichment_metric_selector_list._serialize_cbor(
                 value["exclude_filters"]
             )
         )

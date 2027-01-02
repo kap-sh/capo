@@ -9,12 +9,12 @@ AdministratorList: TypeAlias = list["capo_detective.types.administrator.Administ
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AdministratorList:
+def _deserialize_json(data: list) -> AdministratorList:
     import capo_detective.types.administrator
 
     out: AdministratorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_detective.types.administrator.deserialize_json(item))
+        out.append(capo_detective.types.administrator._deserialize_json(item))
     return out

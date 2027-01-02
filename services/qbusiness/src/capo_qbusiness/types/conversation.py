@@ -20,7 +20,7 @@ class Conversation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Conversation:
+def _deserialize_json(data: dict) -> Conversation:
     out: Conversation = {}  # type: ignore[typeddict-item]
     if data.get("conversationId") is not None:
         out["conversation_id"] = data["conversationId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> Conversation:
     if data.get("startTime") is not None:
         import capo_qbusiness.types.timestamp
 
-        out["start_time"] = capo_qbusiness.types.timestamp.deserialize_json(
+        out["start_time"] = capo_qbusiness.types.timestamp._deserialize_json(
             data["startTime"]
         )
     return out

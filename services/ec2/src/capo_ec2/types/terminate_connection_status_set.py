@@ -13,18 +13,18 @@ TerminateConnectionStatusSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TerminateConnectionStatusSet:
+def _deserialize_ec2_query(el: Element) -> TerminateConnectionStatusSet:
     import capo_ec2.types.terminate_connection_status
 
     out: TerminateConnectionStatusSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.terminate_connection_status.deserialize_ec2_query(child)
+            capo_ec2.types.terminate_connection_status._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TerminateConnectionStatusSet:
     import capo_ec2.types.terminate_connection_status
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: TerminateConnectionStatusSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.terminate_connection_status.deserialize_ec2_query(child)
+            capo_ec2.types.terminate_connection_status._deserialize_ec2_query(child)
         )
     return out

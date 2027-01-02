@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBClusterRoleNotFound":
-            raise capo_neptune.errors.db_cluster_role_not_found_fault.DBClusterRoleNotFoundFault.from_query(
+            raise capo_neptune.errors.db_cluster_role_not_found_fault.DBClusterRoleNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBClusterStateFault":
-            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault.from_query(
+            raise capo_neptune.errors.invalid_db_cluster_state_fault.InvalidDBClusterStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RemoveRoleFromDBCluster"))
     pairs.append(("Version", "2014-10-31"))
-    capo_neptune.types.remove_role_from_db_cluster_message.serialize_query(
+    capo_neptune.types.remove_role_from_db_cluster_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

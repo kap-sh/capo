@@ -14,7 +14,7 @@ class AdvertiseByoipCidrRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdvertiseByoipCidrRequest) -> dict:
+def _serialize_aws_json_1_1(value: AdvertiseByoipCidrRequest) -> dict:
     out: dict = {}
     out["Cidr"] = value["cidr"]
     return out

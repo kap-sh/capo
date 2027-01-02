@@ -16,14 +16,14 @@ class ChannelRetentionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelRetentionSettings) -> dict:
+def _serialize_json(value: ChannelRetentionSettings) -> dict:
     out: dict = {}
     if "retention_days" in value:
         out["RetentionDays"] = value["retention_days"]
     return out
 
 
-def deserialize_json(data: dict) -> ChannelRetentionSettings:
+def _deserialize_json(data: dict) -> ChannelRetentionSettings:
     out: ChannelRetentionSettings = {}  # type: ignore[typeddict-item]
     if data.get("RetentionDays") is not None:
         out["retention_days"] = data["RetentionDays"]

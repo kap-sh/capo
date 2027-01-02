@@ -13,7 +13,7 @@ WorkflowMetadata: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowMetadata:
+def _deserialize_json(data: dict) -> WorkflowMetadata:
     out: WorkflowMetadata = {}
     for key, value in data.items():
         if value is None:

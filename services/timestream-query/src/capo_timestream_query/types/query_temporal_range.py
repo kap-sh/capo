@@ -16,13 +16,13 @@ class QueryTemporalRange(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> QueryTemporalRange:
+def _deserialize_aws_json_1_0(data: dict) -> QueryTemporalRange:
     out: QueryTemporalRange = {}  # type: ignore[typeddict-item]
     if data.get("Max") is not None:
         import capo_timestream_query.types.query_temporal_range_max
 
         out["max"] = (
-            capo_timestream_query.types.query_temporal_range_max.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_temporal_range_max._deserialize_aws_json_1_0(
                 data["Max"]
             )
         )

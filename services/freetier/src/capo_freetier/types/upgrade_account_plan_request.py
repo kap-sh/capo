@@ -14,12 +14,12 @@ class UpgradeAccountPlanRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpgradeAccountPlanRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpgradeAccountPlanRequest) -> dict:
     out: dict = {}
     import capo_freetier.types.account_plan_type
 
     out["accountPlanType"] = (
-        capo_freetier.types.account_plan_type.serialize_aws_json_1_0(
+        capo_freetier.types.account_plan_type._serialize_aws_json_1_0(
             value["account_plan_type"]
         )
     )

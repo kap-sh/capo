@@ -65,7 +65,7 @@ class ConfigurationTemplate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
     out: ConfigurationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("service") is not None:
         out["service"] = data["service"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.delivery_destination_type
 
         out["delivery_destination_type"] = (
-            capo_cloudwatch_logs.types.delivery_destination_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_type._deserialize_aws_json_1_1(
                 data["deliveryDestinationType"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.configuration_template_delivery_config_values
 
         out["default_delivery_config_values"] = (
-            capo_cloudwatch_logs.types.configuration_template_delivery_config_values.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.configuration_template_delivery_config_values._deserialize_aws_json_1_1(
                 data["defaultDeliveryConfigValues"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.allowed_fields
 
         out["allowed_fields"] = (
-            capo_cloudwatch_logs.types.allowed_fields.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.allowed_fields._deserialize_aws_json_1_1(
                 data["allowedFields"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.output_formats
 
         out["allowed_output_formats"] = (
-            capo_cloudwatch_logs.types.output_formats.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.output_formats._deserialize_aws_json_1_1(
                 data["allowedOutputFormats"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.allowed_field_delimiters
 
         out["allowed_field_delimiters"] = (
-            capo_cloudwatch_logs.types.allowed_field_delimiters.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.allowed_field_delimiters._deserialize_aws_json_1_1(
                 data["allowedFieldDelimiters"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.record_fields
 
         out["allowed_suffix_path_fields"] = (
-            capo_cloudwatch_logs.types.record_fields.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.record_fields._deserialize_aws_json_1_1(
                 data["allowedSuffixPathFields"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.delivery_source_configuration_schemas
 
         out["delivery_source_configuration"] = (
-            capo_cloudwatch_logs.types.delivery_source_configuration_schemas.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_source_configuration_schemas._deserialize_aws_json_1_1(
                 data["deliverySourceConfiguration"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationTemplate:
         import capo_cloudwatch_logs.types.s3_tables_integration
 
         out["s3_tables_integration"] = (
-            capo_cloudwatch_logs.types.s3_tables_integration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_tables_integration._deserialize_aws_json_1_1(
                 data["s3TablesIntegration"]
             )
         )

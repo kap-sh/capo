@@ -18,14 +18,14 @@ class GetMultiRegionAccessPointPolicyResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetMultiRegionAccessPointPolicyResult:
+def _deserialize_xml(el: Element) -> GetMultiRegionAccessPointPolicyResult:
     out: GetMultiRegionAccessPointPolicyResult = {}  # type: ignore[typeddict-item]
     child_policy = el.find("Policy")
     if child_policy is not None:
         import capo_s3_control.types.multi_region_access_point_policy_document
 
         out["policy"] = (
-            capo_s3_control.types.multi_region_access_point_policy_document.deserialize_xml(
+            capo_s3_control.types.multi_region_access_point_policy_document._deserialize_xml(
                 child_policy
             )
         )

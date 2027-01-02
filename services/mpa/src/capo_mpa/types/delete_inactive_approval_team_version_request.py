@@ -17,6 +17,6 @@ class DeleteInactiveApprovalTeamVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteInactiveApprovalTeamVersionRequest) -> dict:
+def _serialize_json(value: DeleteInactiveApprovalTeamVersionRequest) -> dict:
     out: dict = {}
     return out

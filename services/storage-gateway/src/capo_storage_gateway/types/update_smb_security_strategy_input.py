@@ -18,13 +18,13 @@ class UpdateSMBSecurityStrategyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSMBSecurityStrategyInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSMBSecurityStrategyInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     import capo_storage_gateway.types.smb_security_strategy
 
     out["SMBSecurityStrategy"] = (
-        capo_storage_gateway.types.smb_security_strategy.serialize_aws_json_1_1(
+        capo_storage_gateway.types.smb_security_strategy._serialize_aws_json_1_1(
             value["smb_security_strategy"]
         )
     )

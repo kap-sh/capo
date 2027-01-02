@@ -27,7 +27,7 @@ class ContactFlowModuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactFlowModuleSummary:
+def _deserialize_json(data: dict) -> ContactFlowModuleSummary:
     out: ContactFlowModuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ContactFlowModuleSummary:
     if data.get("State") is not None:
         import capo_connect.types.contact_flow_module_state
 
-        out["state"] = capo_connect.types.contact_flow_module_state.deserialize_json(
+        out["state"] = capo_connect.types.contact_flow_module_state._deserialize_json(
             data["State"]
         )
     return out

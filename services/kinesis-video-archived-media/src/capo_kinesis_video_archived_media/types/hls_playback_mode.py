@@ -10,5 +10,5 @@ HLSPlaybackMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HLSPlaybackMode) -> str:
+def _serialize_json(value: HLSPlaybackMode) -> str:
     return value

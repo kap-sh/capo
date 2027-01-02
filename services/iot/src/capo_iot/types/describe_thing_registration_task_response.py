@@ -50,20 +50,20 @@ class DescribeThingRegistrationTaskResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeThingRegistrationTaskResponse:
+def _deserialize_json(data: dict) -> DescribeThingRegistrationTaskResponse:
     out: DescribeThingRegistrationTaskResponse = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.last_modified_date
 
-        out["last_modified_date"] = capo_iot.types.last_modified_date.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.last_modified_date._deserialize_json(
             data["lastModifiedDate"]
         )
     if data.get("templateBody") is not None:
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DescribeThingRegistrationTaskResponse:
     if data.get("status") is not None:
         import capo_iot.types.status
 
-        out["status"] = capo_iot.types.status.deserialize_json(data["status"])
+        out["status"] = capo_iot.types.status._deserialize_json(data["status"])
     if data.get("message") is not None:
         out["message"] = data["message"]
     if data.get("successCount") is not None:

@@ -19,7 +19,7 @@ class GetWhatsAppFlowPreviewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetWhatsAppFlowPreviewOutput:
+def _deserialize_json(data: dict) -> GetWhatsAppFlowPreviewOutput:
     out: GetWhatsAppFlowPreviewOutput = {}  # type: ignore[typeddict-item]
     if data.get("flowId") is not None:
         out["flow_id"] = data["flowId"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> GetWhatsAppFlowPreviewOutput:
         import capo_socialmessaging.types.meta_flow_preview_info
 
         out["preview"] = (
-            capo_socialmessaging.types.meta_flow_preview_info.deserialize_json(
+            capo_socialmessaging.types.meta_flow_preview_info._deserialize_json(
                 data["preview"]
             )
         )

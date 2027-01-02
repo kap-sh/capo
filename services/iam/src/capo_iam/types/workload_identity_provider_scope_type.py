@@ -12,19 +12,19 @@ workloadIdentityProviderScopeType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: workloadIdentityProviderScopeType) -> str:
+def _to_query_text(value: workloadIdentityProviderScopeType) -> str:
     return value
 
 
-def from_query_text(text: str) -> workloadIdentityProviderScopeType:
+def _from_query_text(text: str) -> workloadIdentityProviderScopeType:
     return cast(workloadIdentityProviderScopeType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: workloadIdentityProviderScopeType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> workloadIdentityProviderScopeType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> workloadIdentityProviderScopeType:
+    return _from_query_text(el.text or "")

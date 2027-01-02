@@ -22,7 +22,7 @@ class DescribeAppVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAppVersionResponse:
+def _deserialize_json(data: dict) -> DescribeAppVersionResponse:
     out: DescribeAppVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("appArn") is not None:
         out["app_arn"] = data["appArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> DescribeAppVersionResponse:
         import capo_resiliencehub.types.additional_info_map
 
         out["additional_info"] = (
-            capo_resiliencehub.types.additional_info_map.deserialize_json(
+            capo_resiliencehub.types.additional_info_map._deserialize_json(
                 data["additionalInfo"]
             )
         )

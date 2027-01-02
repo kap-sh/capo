@@ -19,16 +19,16 @@ class DetachFromIndexRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetachFromIndexRequest) -> dict:
+def _serialize_json(value: DetachFromIndexRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
-    out["IndexReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["IndexReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["index_reference"]
     )
     import capo_clouddirectory.types.object_reference
 
-    out["TargetReference"] = capo_clouddirectory.types.object_reference.serialize_json(
+    out["TargetReference"] = capo_clouddirectory.types.object_reference._serialize_json(
         value["target_reference"]
     )
     return out

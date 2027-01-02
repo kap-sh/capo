@@ -23,6 +23,6 @@ class GetSparqlStreamInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSparqlStreamInput) -> dict:
+def _serialize_json(value: GetSparqlStreamInput) -> dict:
     out: dict = {}
     return out

@@ -11,7 +11,7 @@ AgentRuntimeVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgentRuntimeVersionSummaryList:
+def _deserialize_json(data: list) -> AgentRuntimeVersionSummaryList:
     import capo_bedrock_agentcore_control.types.agent_runtime_version_summary
 
     out: AgentRuntimeVersionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AgentRuntimeVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.agent_runtime_version_summary.deserialize_json(
+            capo_bedrock_agentcore_control.types.agent_runtime_version_summary._deserialize_json(
                 item
             )
         )

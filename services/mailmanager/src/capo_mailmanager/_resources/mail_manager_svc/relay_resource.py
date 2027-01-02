@@ -102,7 +102,7 @@ class RelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRelay")
         )
         input_: capo_mailmanager.types.create_relay_request.CreateRelayRequest = {
@@ -167,7 +167,7 @@ class RelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRelay")
         )
         input_: capo_mailmanager.types.get_relay_request.GetRelayRequest = {
@@ -239,7 +239,7 @@ class RelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRelay")
         )
         input_: capo_mailmanager.types.update_relay_request.UpdateRelayRequest = {
@@ -305,7 +305,7 @@ class RelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRelay")
         )
         input_: capo_mailmanager.types.delete_relay_request.DeleteRelayRequest = {
@@ -365,7 +365,7 @@ class RelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRelays")
         )
         input_: capo_mailmanager.types.list_relays_request.ListRelaysRequest = {}
@@ -444,7 +444,7 @@ class AsyncRelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateRelay")
         )
         input_: capo_mailmanager.types.create_relay_request.CreateRelayRequest = {
@@ -511,7 +511,7 @@ class AsyncRelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetRelay")
         )
         input_: capo_mailmanager.types.get_relay_request.GetRelayRequest = {
@@ -585,7 +585,7 @@ class AsyncRelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateRelay")
         )
         input_: capo_mailmanager.types.update_relay_request.UpdateRelayRequest = {
@@ -653,7 +653,7 @@ class AsyncRelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRelay")
         )
         input_: capo_mailmanager.types.delete_relay_request.DeleteRelayRequest = {
@@ -715,7 +715,7 @@ class AsyncRelayResource:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListRelays")
         )
         input_: capo_mailmanager.types.list_relays_request.ListRelaysRequest = {}

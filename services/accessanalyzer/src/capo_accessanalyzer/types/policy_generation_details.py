@@ -14,7 +14,7 @@ class PolicyGenerationDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PolicyGenerationDetails) -> dict:
+def _serialize_json(value: PolicyGenerationDetails) -> dict:
     out: dict = {}
     out["principalArn"] = value["principal_arn"]
     return out

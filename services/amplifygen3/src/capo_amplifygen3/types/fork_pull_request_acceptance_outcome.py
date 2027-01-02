@@ -9,5 +9,5 @@ ForkPullRequestAcceptanceOutcome: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ForkPullRequestAcceptanceOutcome:
+def _deserialize_json(data: str) -> ForkPullRequestAcceptanceOutcome:
     return cast(ForkPullRequestAcceptanceOutcome, data)

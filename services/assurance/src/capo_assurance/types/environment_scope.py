@@ -10,9 +10,9 @@ EnvironmentScope: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnvironmentScope) -> str:
+def _serialize_cbor(value: EnvironmentScope) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EnvironmentScope:
+def _deserialize_cbor(data: str) -> EnvironmentScope:
     return cast(EnvironmentScope, data)

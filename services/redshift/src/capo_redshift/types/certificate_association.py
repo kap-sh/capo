@@ -18,7 +18,7 @@ class CertificateAssociation(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CertificateAssociation:
+def _deserialize_query(el: Element) -> CertificateAssociation:
     out: CertificateAssociation = {}  # type: ignore[typeddict-item]
     child_custom_domain_name = el.find("CustomDomainName")
     if child_custom_domain_name is not None:

@@ -19,7 +19,7 @@ class AssociateCurationPolicyResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateCurationPolicyResponse:
+def _deserialize_cbor(data: dict) -> AssociateCurationPolicyResponse:
     out: AssociateCurationPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("agentContextId") is not None:
         out["agent_context_id"] = data["agentContextId"]

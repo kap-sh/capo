@@ -22,20 +22,20 @@ class UpdateImageStorageClassRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateImageStorageClassRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateImageStorageClassRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
     out["repositoryName"] = value["repository_name"]
     import capo_ecr.types.image_identifier
 
-    out["imageId"] = capo_ecr.types.image_identifier.serialize_aws_json_1_1(
+    out["imageId"] = capo_ecr.types.image_identifier._serialize_aws_json_1_1(
         value["image_id"]
     )
     import capo_ecr.types.target_storage_class
 
     out["targetStorageClass"] = (
-        capo_ecr.types.target_storage_class.serialize_aws_json_1_1(
+        capo_ecr.types.target_storage_class._serialize_aws_json_1_1(
             value["target_storage_class"]
         )
     )

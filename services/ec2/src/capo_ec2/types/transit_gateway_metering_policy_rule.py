@@ -42,7 +42,7 @@ class TransitGatewayMeteringPolicyRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyRule:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyRule:
     out: TransitGatewayMeteringPolicyRule = {}  # type: ignore[typeddict-item]
     child_source_transit_gateway_attachment_id = el.find(
         "sourceTransitGatewayAttachmentId"
@@ -58,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyRule:
         import capo_ec2.types.transit_gateway_attachment_resource_type
 
         out["source_transit_gateway_attachment_type"] = (
-            capo_ec2.types.transit_gateway_attachment_resource_type.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_resource_type._deserialize_ec2_query(
                 child_source_transit_gateway_attachment_type
             )
         )
@@ -82,7 +82,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMeteringPolicyRule:
         import capo_ec2.types.transit_gateway_attachment_resource_type
 
         out["destination_transit_gateway_attachment_type"] = (
-            capo_ec2.types.transit_gateway_attachment_resource_type.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_attachment_resource_type._deserialize_ec2_query(
                 child_destination_transit_gateway_attachment_type
             )
         )

@@ -26,7 +26,7 @@ class MailFromAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MailFromAttributes:
+def _deserialize_json(data: dict) -> MailFromAttributes:
     out: MailFromAttributes = {}  # type: ignore[typeddict-item]
     if data.get("MailFromDomain") is not None:
         out["mail_from_domain"] = data["MailFromDomain"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> MailFromAttributes:
         import capo_pinpoint_email.types.mail_from_domain_status
 
         out["mail_from_domain_status"] = (
-            capo_pinpoint_email.types.mail_from_domain_status.deserialize_json(
+            capo_pinpoint_email.types.mail_from_domain_status._deserialize_json(
                 data["MailFromDomainStatus"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> MailFromAttributes:
         import capo_pinpoint_email.types.behavior_on_mx_failure
 
         out["behavior_on_mx_failure"] = (
-            capo_pinpoint_email.types.behavior_on_mx_failure.deserialize_json(
+            capo_pinpoint_email.types.behavior_on_mx_failure._deserialize_json(
                 data["BehaviorOnMxFailure"]
             )
         )

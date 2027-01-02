@@ -62,7 +62,7 @@ class UpdateRouteRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRouteRequest) -> dict:
+def _serialize_json(value: UpdateRouteRequest) -> dict:
     out: dict = {}
     if "api_key_required" in value:
         out["apiKeyRequired"] = value["api_key_required"]
@@ -70,7 +70,7 @@ def serialize_json(value: UpdateRouteRequest) -> dict:
         import capo_apigatewayv2.types.authorization_scopes
 
         out["authorizationScopes"] = (
-            capo_apigatewayv2.types.authorization_scopes.serialize_json(
+            capo_apigatewayv2.types.authorization_scopes._serialize_json(
                 value["authorization_scopes"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_json(value: UpdateRouteRequest) -> dict:
         import capo_apigatewayv2.types.authorization_type
 
         out["authorizationType"] = (
-            capo_apigatewayv2.types.authorization_type.serialize_json(
+            capo_apigatewayv2.types.authorization_type._serialize_json(
                 value["authorization_type"]
             )
         )
@@ -91,14 +91,14 @@ def serialize_json(value: UpdateRouteRequest) -> dict:
     if "request_models" in value:
         import capo_apigatewayv2.types.route_models
 
-        out["requestModels"] = capo_apigatewayv2.types.route_models.serialize_json(
+        out["requestModels"] = capo_apigatewayv2.types.route_models._serialize_json(
             value["request_models"]
         )
     if "request_parameters" in value:
         import capo_apigatewayv2.types.route_parameters
 
         out["requestParameters"] = (
-            capo_apigatewayv2.types.route_parameters.serialize_json(
+            capo_apigatewayv2.types.route_parameters._serialize_json(
                 value["request_parameters"]
             )
         )

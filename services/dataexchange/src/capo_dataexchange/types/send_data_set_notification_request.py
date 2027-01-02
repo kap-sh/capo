@@ -33,12 +33,12 @@ class SendDataSetNotificationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SendDataSetNotificationRequest) -> dict:
+def _serialize_json(value: SendDataSetNotificationRequest) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_dataexchange.types.scope_details
 
-        out["Scope"] = capo_dataexchange.types.scope_details.serialize_json(
+        out["Scope"] = capo_dataexchange.types.scope_details._serialize_json(
             value["scope"]
         )
     if "client_token" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: SendDataSetNotificationRequest) -> dict:
     if "details" in value:
         import capo_dataexchange.types.notification_details
 
-        out["Details"] = capo_dataexchange.types.notification_details.serialize_json(
+        out["Details"] = capo_dataexchange.types.notification_details._serialize_json(
             value["details"]
         )
     out["Type"] = value["type"]

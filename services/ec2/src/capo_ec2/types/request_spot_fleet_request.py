@@ -19,7 +19,7 @@ class RequestSpotFleetRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: RequestSpotFleetRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -28,20 +28,20 @@ def serialize_ec2_query(
     if "spot_fleet_request_config" in value:
         import capo_ec2.types.spot_fleet_request_config_data
 
-        capo_ec2.types.spot_fleet_request_config_data.serialize_ec2_query(
+        capo_ec2.types.spot_fleet_request_config_data._serialize_ec2_query(
             value["spot_fleet_request_config"],
             pairs,
             f"{key_prefix}SpotFleetRequestConfig",
         )
 
 
-def redact_sensitive(value: RequestSpotFleetRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RequestSpotFleetRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spot_fleet_request_config" in value:
         import capo_ec2.types.spot_fleet_request_config_data
 
         out["spot_fleet_request_config"] = (
-            capo_ec2.types.spot_fleet_request_config_data.redact_sensitive(
+            capo_ec2.types.spot_fleet_request_config_data._redact_sensitive(
                 value["spot_fleet_request_config"]
             )
         )

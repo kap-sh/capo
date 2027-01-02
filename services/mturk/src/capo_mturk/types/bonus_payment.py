@@ -25,7 +25,7 @@ class BonusPayment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BonusPayment:
+def _deserialize_aws_json_1_1(data: dict) -> BonusPayment:
     out: BonusPayment = {}  # type: ignore[typeddict-item]
     if data.get("WorkerId") is not None:
         out["worker_id"] = data["WorkerId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> BonusPayment:
     if data.get("GrantTime") is not None:
         import capo_mturk.types.timestamp
 
-        out["grant_time"] = capo_mturk.types.timestamp.deserialize_aws_json_1_1(
+        out["grant_time"] = capo_mturk.types.timestamp._deserialize_aws_json_1_1(
             data["GrantTime"]
         )
     return out

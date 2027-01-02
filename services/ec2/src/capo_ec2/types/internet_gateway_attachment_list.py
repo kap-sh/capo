@@ -13,18 +13,18 @@ InternetGatewayAttachmentList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InternetGatewayAttachmentList:
+def _deserialize_ec2_query(el: Element) -> InternetGatewayAttachmentList:
     import capo_ec2.types.internet_gateway_attachment
 
     out: InternetGatewayAttachmentList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.internet_gateway_attachment.deserialize_ec2_query(child)
+            capo_ec2.types.internet_gateway_attachment._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> InternetGatewayAttachmentList:
     import capo_ec2.types.internet_gateway_attachment
@@ -32,6 +32,6 @@ def deserialize_ec2_query_flat(
     out: InternetGatewayAttachmentList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.internet_gateway_attachment.deserialize_ec2_query(child)
+            capo_ec2.types.internet_gateway_attachment._deserialize_ec2_query(child)
         )
     return out

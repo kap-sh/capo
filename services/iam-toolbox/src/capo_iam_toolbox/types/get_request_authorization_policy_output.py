@@ -9,7 +9,7 @@ class GetRequestAuthorizationPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRequestAuthorizationPolicyOutput:
+def _deserialize_json(data: dict) -> GetRequestAuthorizationPolicyOutput:
     out: GetRequestAuthorizationPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyDocument") is not None:
         out["policy_document"] = data["policyDocument"]

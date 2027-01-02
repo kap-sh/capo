@@ -8,6 +8,6 @@ class DisassociateUserAccessLoggingSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateUserAccessLoggingSettingsResponse:
+def _deserialize_json(data: dict) -> DisassociateUserAccessLoggingSettingsResponse:
     out: DisassociateUserAccessLoggingSettingsResponse = {}  # type: ignore[typeddict-item]
     return out

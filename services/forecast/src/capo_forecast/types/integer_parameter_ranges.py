@@ -11,18 +11,18 @@ IntegerParameterRanges: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegerParameterRanges) -> list:
+def _serialize_aws_json_1_1(value: IntegerParameterRanges) -> list:
     import capo_forecast.types.integer_parameter_range
 
     out: list = []
     for item in value:
         out.append(
-            capo_forecast.types.integer_parameter_range.serialize_aws_json_1_1(item)
+            capo_forecast.types.integer_parameter_range._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> IntegerParameterRanges:
+def _deserialize_aws_json_1_1(data: list) -> IntegerParameterRanges:
     import capo_forecast.types.integer_parameter_range
 
     out: IntegerParameterRanges = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> IntegerParameterRanges:
         if item is None:
             continue
         out.append(
-            capo_forecast.types.integer_parameter_range.deserialize_aws_json_1_1(item)
+            capo_forecast.types.integer_parameter_range._deserialize_aws_json_1_1(item)
         )
     return out

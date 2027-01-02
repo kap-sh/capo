@@ -10,9 +10,9 @@ OpenZFSReadCacheSizingMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenZFSReadCacheSizingMode) -> str:
+def _serialize_aws_json_1_1(value: OpenZFSReadCacheSizingMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OpenZFSReadCacheSizingMode:
+def _deserialize_aws_json_1_1(data: str) -> OpenZFSReadCacheSizingMode:
     return cast(OpenZFSReadCacheSizingMode, data)

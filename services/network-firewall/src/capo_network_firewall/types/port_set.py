@@ -16,26 +16,26 @@ class PortSet(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PortSet) -> dict:
+def _serialize_aws_json_1_0(value: PortSet) -> dict:
     out: dict = {}
     if "definition" in value:
         import capo_network_firewall.types.variable_definition_list
 
         out["Definition"] = (
-            capo_network_firewall.types.variable_definition_list.serialize_aws_json_1_0(
+            capo_network_firewall.types.variable_definition_list._serialize_aws_json_1_0(
                 value["definition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PortSet:
+def _deserialize_aws_json_1_0(data: dict) -> PortSet:
     out: PortSet = {}  # type: ignore[typeddict-item]
     if data.get("Definition") is not None:
         import capo_network_firewall.types.variable_definition_list
 
         out["definition"] = (
-            capo_network_firewall.types.variable_definition_list.deserialize_aws_json_1_0(
+            capo_network_firewall.types.variable_definition_list._deserialize_aws_json_1_0(
                 data["Definition"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_0(data: dict) -> PortSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PortSet) -> dict:
+def _serialize_cbor(value: PortSet) -> dict:
     out: dict = {}
     if "definition" in value:
         import capo_network_firewall.types.variable_definition_list
 
         out["Definition"] = (
-            capo_network_firewall.types.variable_definition_list.serialize_cbor(
+            capo_network_firewall.types.variable_definition_list._serialize_cbor(
                 value["definition"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> PortSet:
+def _deserialize_cbor(data: dict) -> PortSet:
     out: PortSet = {}  # type: ignore[typeddict-item]
     if data.get("Definition") is not None:
         import capo_network_firewall.types.variable_definition_list
 
         out["definition"] = (
-            capo_network_firewall.types.variable_definition_list.deserialize_cbor(
+            capo_network_firewall.types.variable_definition_list._deserialize_cbor(
                 data["Definition"]
             )
         )

@@ -23,7 +23,7 @@ ImportConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportConfiguration) -> dict:
+def _serialize_json(value: ImportConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ImportConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ImportConfiguration) -> dict:
         import capo_medical_imaging.types.dicom_json_metadata_import_configuration
 
         return {
-            "dicomJsonMetadataImportConfiguration": capo_medical_imaging.types.dicom_json_metadata_import_configuration.serialize_json(
+            "dicomJsonMetadataImportConfiguration": capo_medical_imaging.types.dicom_json_metadata_import_configuration._serialize_json(
                 value["dicomJsonMetadataImportConfiguration"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ImportConfiguration) -> dict:
         raise SerializationError("ImportConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ImportConfiguration:
+def _deserialize_json(data: dict) -> ImportConfiguration:
     if data.get("dicomJsonMetadataImportConfiguration") is not None:
         import capo_medical_imaging.types.dicom_json_metadata_import_configuration
 
         return {
-            "dicomJsonMetadataImportConfiguration": capo_medical_imaging.types.dicom_json_metadata_import_configuration.deserialize_json(
+            "dicomJsonMetadataImportConfiguration": capo_medical_imaging.types.dicom_json_metadata_import_configuration._deserialize_json(
                 data["dicomJsonMetadataImportConfiguration"]
             )
         }
@@ -58,13 +58,13 @@ def deserialize_json(data: dict) -> ImportConfiguration:
         raise DeserializationError("ImportConfiguration: no recognized variant key")
 
 
-def redact_sensitive(value: ImportConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ImportConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "dicomJsonMetadataImportConfiguration" in value:
         import capo_medical_imaging.types.dicom_json_metadata_import_configuration
 
         out["dicomJsonMetadataImportConfiguration"] = (
-            capo_medical_imaging.types.dicom_json_metadata_import_configuration.redact_sensitive(
+            capo_medical_imaging.types.dicom_json_metadata_import_configuration._redact_sensitive(
                 value["dicomJsonMetadataImportConfiguration"]
             )
         )

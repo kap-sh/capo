@@ -19,33 +19,33 @@ class MediaLiveTransitEncryption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaLiveTransitEncryption) -> dict:
+def _serialize_json(value: MediaLiveTransitEncryption) -> dict:
     out: dict = {}
     if "encryption_key_type" in value:
         import capo_mediaconnect.types.media_live_transit_encryption_key_type
 
         out["encryptionKeyType"] = (
-            capo_mediaconnect.types.media_live_transit_encryption_key_type.serialize_json(
+            capo_mediaconnect.types.media_live_transit_encryption_key_type._serialize_json(
                 value["encryption_key_type"]
             )
         )
     import capo_mediaconnect.types.media_live_transit_encryption_key_configuration
 
     out["encryptionKeyConfiguration"] = (
-        capo_mediaconnect.types.media_live_transit_encryption_key_configuration.serialize_json(
+        capo_mediaconnect.types.media_live_transit_encryption_key_configuration._serialize_json(
             value["encryption_key_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MediaLiveTransitEncryption:
+def _deserialize_json(data: dict) -> MediaLiveTransitEncryption:
     out: MediaLiveTransitEncryption = {}  # type: ignore[typeddict-item]
     if data.get("encryptionKeyType") is not None:
         import capo_mediaconnect.types.media_live_transit_encryption_key_type
 
         out["encryption_key_type"] = (
-            capo_mediaconnect.types.media_live_transit_encryption_key_type.deserialize_json(
+            capo_mediaconnect.types.media_live_transit_encryption_key_type._deserialize_json(
                 data["encryptionKeyType"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> MediaLiveTransitEncryption:
         import capo_mediaconnect.types.media_live_transit_encryption_key_configuration
 
         out["encryption_key_configuration"] = (
-            capo_mediaconnect.types.media_live_transit_encryption_key_configuration.deserialize_json(
+            capo_mediaconnect.types.media_live_transit_encryption_key_configuration._deserialize_json(
                 data["encryptionKeyConfiguration"]
             )
         )

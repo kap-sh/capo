@@ -20,7 +20,7 @@ class StreamKeySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StreamKeySummary:
+def _deserialize_json(data: dict) -> StreamKeySummary:
     out: StreamKeySummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -29,5 +29,5 @@ def deserialize_json(data: dict) -> StreamKeySummary:
     if data.get("tags") is not None:
         import capo_ivs.types.tags
 
-        out["tags"] = capo_ivs.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_ivs.types.tags._deserialize_json(data["tags"])
     return out

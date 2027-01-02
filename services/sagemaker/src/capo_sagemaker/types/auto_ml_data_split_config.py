@@ -16,7 +16,7 @@ class AutoMLDataSplitConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoMLDataSplitConfig) -> dict:
+def _serialize_aws_json_1_1(value: AutoMLDataSplitConfig) -> dict:
     out: dict = {}
     if "validation_fraction" in value:
         out["ValidationFraction"] = (
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: AutoMLDataSplitConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoMLDataSplitConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AutoMLDataSplitConfig:
     out: AutoMLDataSplitConfig = {}  # type: ignore[typeddict-item]
     if data.get("ValidationFraction") is not None:
         out["validation_fraction"] = float(data["ValidationFraction"])

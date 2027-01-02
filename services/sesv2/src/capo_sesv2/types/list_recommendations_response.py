@@ -19,13 +19,15 @@ class ListRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListRecommendationsResponse:
+def _deserialize_json(data: dict) -> ListRecommendationsResponse:
     out: ListRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Recommendations") is not None:
         import capo_sesv2.types.recommendations_list
 
-        out["recommendations"] = capo_sesv2.types.recommendations_list.deserialize_json(
-            data["Recommendations"]
+        out["recommendations"] = (
+            capo_sesv2.types.recommendations_list._deserialize_json(
+                data["Recommendations"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

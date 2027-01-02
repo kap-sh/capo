@@ -40,7 +40,7 @@ class CreateRevenueAttributionOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateRevenueAttributionOutput:
+def _deserialize_cbor(data: dict) -> CreateRevenueAttributionOutput:
     out: CreateRevenueAttributionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -58,7 +58,7 @@ def deserialize_cbor(data: dict) -> CreateRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types.tenancy_model
 
         out["tenancy_model"] = (
-            capo_partnercentral_revenue_measurement.types.tenancy_model.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.tenancy_model._deserialize_cbor(
                 data["TenancyModel"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> CreateRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types.marketplace_product_summary
 
         out["marketplace_product"] = (
-            capo_partnercentral_revenue_measurement.types.marketplace_product_summary.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_product_summary._deserialize_cbor(
                 data["MarketplaceProduct"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_cbor(data: dict) -> CreateRevenueAttributionOutput:
         import capo_partnercentral_revenue_measurement.types.revenue_attribution_context
 
         out["context"] = (
-            capo_partnercentral_revenue_measurement.types.revenue_attribution_context.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.revenue_attribution_context._deserialize_cbor(
                 data["Context"]
             )
         )

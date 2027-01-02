@@ -11,20 +11,20 @@ DistributionCustomErrorResponseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DistributionCustomErrorResponseList) -> list:
+def _serialize_aws_json_1_1(value: DistributionCustomErrorResponseList) -> list:
     import capo_lightsail.types.distribution_custom_error_response
 
     out: list = []
     for item in value:
         out.append(
-            capo_lightsail.types.distribution_custom_error_response.serialize_aws_json_1_1(
+            capo_lightsail.types.distribution_custom_error_response._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> DistributionCustomErrorResponseList:
+def _deserialize_aws_json_1_1(data: list) -> DistributionCustomErrorResponseList:
     import capo_lightsail.types.distribution_custom_error_response
 
     out: DistributionCustomErrorResponseList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> DistributionCustomErrorResponseList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.distribution_custom_error_response.deserialize_aws_json_1_1(
+            capo_lightsail.types.distribution_custom_error_response._deserialize_aws_json_1_1(
                 item
             )
         )

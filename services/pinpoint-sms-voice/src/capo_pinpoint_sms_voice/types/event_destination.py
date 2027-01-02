@@ -33,13 +33,13 @@ class EventDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EventDestination:
+def _deserialize_json(data: dict) -> EventDestination:
     out: EventDestination = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsDestination") is not None:
         import capo_pinpoint_sms_voice.types.cloud_watch_logs_destination
 
         out["cloud_watch_logs_destination"] = (
-            capo_pinpoint_sms_voice.types.cloud_watch_logs_destination.deserialize_json(
+            capo_pinpoint_sms_voice.types.cloud_watch_logs_destination._deserialize_json(
                 data["CloudWatchLogsDestination"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_sms_voice.types.kinesis_firehose_destination
 
         out["kinesis_firehose_destination"] = (
-            capo_pinpoint_sms_voice.types.kinesis_firehose_destination.deserialize_json(
+            capo_pinpoint_sms_voice.types.kinesis_firehose_destination._deserialize_json(
                 data["KinesisFirehoseDestination"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_sms_voice.types.event_types
 
         out["matching_event_types"] = (
-            capo_pinpoint_sms_voice.types.event_types.deserialize_json(
+            capo_pinpoint_sms_voice.types.event_types._deserialize_json(
                 data["MatchingEventTypes"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> EventDestination:
         import capo_pinpoint_sms_voice.types.sns_destination
 
         out["sns_destination"] = (
-            capo_pinpoint_sms_voice.types.sns_destination.deserialize_json(
+            capo_pinpoint_sms_voice.types.sns_destination._deserialize_json(
                 data["SnsDestination"]
             )
         )

@@ -30,7 +30,7 @@ class DescribeStateMachineAliasOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineAliasOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineAliasOutput:
     out: DescribeStateMachineAliasOutput = {}  # type: ignore[typeddict-item]
     if data.get("stateMachineAliasArn") is not None:
         out["state_machine_alias_arn"] = data["stateMachineAliasArn"]
@@ -42,26 +42,26 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeStateMachineAliasOutput:
         import capo_sfn.types.routing_configuration_list
 
         out["routing_configuration"] = (
-            capo_sfn.types.routing_configuration_list.deserialize_aws_json_1_0(
+            capo_sfn.types.routing_configuration_list._deserialize_aws_json_1_0(
                 data["routingConfiguration"]
             )
         )
     if data.get("creationDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["creation_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["creation_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["creationDate"]
         )
     if data.get("updateDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["update_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["update_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["updateDate"]
         )
     return out
 
 
-def redact_sensitive(value: DescribeStateMachineAliasOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeStateMachineAliasOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

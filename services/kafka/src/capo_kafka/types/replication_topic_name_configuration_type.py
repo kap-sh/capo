@@ -10,9 +10,9 @@ ReplicationTopicNameConfigurationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationTopicNameConfigurationType) -> str:
+def _serialize_json(value: ReplicationTopicNameConfigurationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReplicationTopicNameConfigurationType:
+def _deserialize_json(data: str) -> ReplicationTopicNameConfigurationType:
     return cast(ReplicationTopicNameConfigurationType, data)

@@ -9,9 +9,9 @@ AssemblyType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssemblyType) -> str:
+def _serialize_aws_json_1_1(value: AssemblyType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AssemblyType:
+def _deserialize_aws_json_1_1(data: str) -> AssemblyType:
     return cast(AssemblyType, data)

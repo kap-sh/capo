@@ -17,16 +17,16 @@ class LogTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogTargetConfiguration:
+def _deserialize_json(data: dict) -> LogTargetConfiguration:
     out: LogTargetConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("logTarget") is not None:
         import capo_iot.types.log_target
 
-        out["log_target"] = capo_iot.types.log_target.deserialize_json(
+        out["log_target"] = capo_iot.types.log_target._deserialize_json(
             data["logTarget"]
         )
     if data.get("logLevel") is not None:
         import capo_iot.types.log_level
 
-        out["log_level"] = capo_iot.types.log_level.deserialize_json(data["logLevel"])
+        out["log_level"] = capo_iot.types.log_level._deserialize_json(data["logLevel"])
     return out

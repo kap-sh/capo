@@ -26,7 +26,7 @@ class StartSessionOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartSessionOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StartSessionOutput:
     out: StartSessionOutput = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> StartSessionOutput:
     if data.get("State") is not None:
         import capo_emr.types.session_state
 
-        out["state"] = capo_emr.types.session_state.deserialize_aws_json_1_1(
+        out["state"] = capo_emr.types.session_state._deserialize_aws_json_1_1(
             data["State"]
         )
     return out

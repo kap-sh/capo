@@ -23,7 +23,7 @@ class ConnectorConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorConfigResponse:
+def _deserialize_json(data: dict) -> ConnectorConfigResponse:
     out: ConnectorConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("activationId") is not None:
         out["activation_id"] = data["activationId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ConnectorConfigResponse:
     if data.get("activationExpiry") is not None:
         import capo_eks.types.timestamp
 
-        out["activation_expiry"] = capo_eks.types.timestamp.deserialize_json(
+        out["activation_expiry"] = capo_eks.types.timestamp._deserialize_json(
             data["activationExpiry"]
         )
     if data.get("provider") is not None:

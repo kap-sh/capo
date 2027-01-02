@@ -11,18 +11,18 @@ RuleAddressListArnList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleAddressListArnList) -> list:
+def _serialize_aws_json_1_0(value: RuleAddressListArnList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> RuleAddressListArnList:
+def _deserialize_aws_json_1_0(data: list) -> RuleAddressListArnList:
     return [item for item in data if item is not None]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleAddressListArnList) -> list:
+def _serialize_cbor(value: RuleAddressListArnList) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> RuleAddressListArnList:
+def _deserialize_cbor(data: list) -> RuleAddressListArnList:
     return [item for item in data if item is not None]

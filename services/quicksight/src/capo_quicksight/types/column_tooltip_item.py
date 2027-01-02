@@ -30,11 +30,11 @@ class ColumnTooltipItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnTooltipItem) -> dict:
+def _serialize_json(value: ColumnTooltipItem) -> dict:
     out: dict = {}
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "label" in value:
@@ -42,30 +42,30 @@ def serialize_json(value: ColumnTooltipItem) -> dict:
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "aggregation" in value:
         import capo_quicksight.types.aggregation_function
 
-        out["Aggregation"] = capo_quicksight.types.aggregation_function.serialize_json(
+        out["Aggregation"] = capo_quicksight.types.aggregation_function._serialize_json(
             value["aggregation"]
         )
     if "tooltip_target" in value:
         import capo_quicksight.types.tooltip_target
 
-        out["TooltipTarget"] = capo_quicksight.types.tooltip_target.serialize_json(
+        out["TooltipTarget"] = capo_quicksight.types.tooltip_target._serialize_json(
             value["tooltip_target"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnTooltipItem:
+def _deserialize_json(data: dict) -> ColumnTooltipItem:
     out: ColumnTooltipItem = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -75,21 +75,21 @@ def deserialize_json(data: dict) -> ColumnTooltipItem:
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("Aggregation") is not None:
         import capo_quicksight.types.aggregation_function
 
         out["aggregation"] = (
-            capo_quicksight.types.aggregation_function.deserialize_json(
+            capo_quicksight.types.aggregation_function._deserialize_json(
                 data["Aggregation"]
             )
         )
     if data.get("TooltipTarget") is not None:
         import capo_quicksight.types.tooltip_target
 
-        out["tooltip_target"] = capo_quicksight.types.tooltip_target.deserialize_json(
+        out["tooltip_target"] = capo_quicksight.types.tooltip_target._deserialize_json(
             data["TooltipTarget"]
         )
     return out

@@ -29,7 +29,7 @@ class CancelChannelContractDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CancelChannelContractDetail:
+def _deserialize_aws_json_1_0(data: dict) -> CancelChannelContractDetail:
     out: CancelChannelContractDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> CancelChannelContractDetail:
         import capo_partnercentral_channel.types.channel_contract_status
 
         out["status"] = (
-            capo_partnercentral_channel.types.channel_contract_status.deserialize_aws_json_1_0(
+            capo_partnercentral_channel.types.channel_contract_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )

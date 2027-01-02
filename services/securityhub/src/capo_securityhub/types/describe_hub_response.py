@@ -24,7 +24,7 @@ class DescribeHubResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeHubResponse:
+def _deserialize_json(data: dict) -> DescribeHubResponse:
     out: DescribeHubResponse = {}  # type: ignore[typeddict-item]
     if data.get("HubArn") is not None:
         out["hub_arn"] = data["HubArn"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> DescribeHubResponse:
         import capo_securityhub.types.control_finding_generator
 
         out["control_finding_generator"] = (
-            capo_securityhub.types.control_finding_generator.deserialize_json(
+            capo_securityhub.types.control_finding_generator._deserialize_json(
                 data["ControlFindingGenerator"]
             )
         )

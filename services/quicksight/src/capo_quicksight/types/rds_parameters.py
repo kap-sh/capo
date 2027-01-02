@@ -17,14 +17,14 @@ class RdsParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsParameters) -> dict:
+def _serialize_json(value: RdsParameters) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     out["Database"] = value["database"]
     return out
 
 
-def deserialize_json(data: dict) -> RdsParameters:
+def _deserialize_json(data: dict) -> RdsParameters:
     out: RdsParameters = {}  # type: ignore[typeddict-item]
     if data.get("InstanceId") is not None:
         out["instance_id"] = data["InstanceId"]

@@ -33,13 +33,13 @@ class OptimizeWaypointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OptimizeWaypointsResponse:
+def _deserialize_json(data: dict) -> OptimizeWaypointsResponse:
     out: OptimizeWaypointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Connections") is not None:
         import capo_geo_routes.types.waypoint_optimization_connection_list
 
         out["connections"] = (
-            capo_geo_routes.types.waypoint_optimization_connection_list.deserialize_json(
+            capo_geo_routes.types.waypoint_optimization_connection_list._deserialize_json(
                 data["Connections"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> OptimizeWaypointsResponse:
         import capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list
 
         out["impeding_waypoints"] = (
-            capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list.deserialize_json(
+            capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list._deserialize_json(
                 data["ImpedingWaypoints"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> OptimizeWaypointsResponse:
         import capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list
 
         out["optimized_waypoints"] = (
-            capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list.deserialize_json(
+            capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list._deserialize_json(
                 data["OptimizedWaypoints"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> OptimizeWaypointsResponse:
         import capo_geo_routes.types.waypoint_optimization_time_breakdown
 
         out["time_breakdown"] = (
-            capo_geo_routes.types.waypoint_optimization_time_breakdown.deserialize_json(
+            capo_geo_routes.types.waypoint_optimization_time_breakdown._deserialize_json(
                 data["TimeBreakdown"]
             )
         )
@@ -86,13 +86,13 @@ def deserialize_json(data: dict) -> OptimizeWaypointsResponse:
     return out
 
 
-def redact_sensitive(value: OptimizeWaypointsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: OptimizeWaypointsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connections" in value:
         import capo_geo_routes.types.waypoint_optimization_connection_list
 
         out["connections"] = (
-            capo_geo_routes.types.waypoint_optimization_connection_list.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_connection_list._redact_sensitive(
                 value["connections"]
             )
         )
@@ -104,7 +104,7 @@ def redact_sensitive(value: OptimizeWaypointsResponse) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list
 
         out["impeding_waypoints"] = (
-            capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_impeding_waypoint_list._redact_sensitive(
                 value["impeding_waypoints"]
             )
         )
@@ -112,7 +112,7 @@ def redact_sensitive(value: OptimizeWaypointsResponse) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list
 
         out["optimized_waypoints"] = (
-            capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_optimized_waypoint_list._redact_sensitive(
                 value["optimized_waypoints"]
             )
         )
@@ -120,7 +120,7 @@ def redact_sensitive(value: OptimizeWaypointsResponse) -> dict[str, Any]:
         import capo_geo_routes.types.waypoint_optimization_time_breakdown
 
         out["time_breakdown"] = (
-            capo_geo_routes.types.waypoint_optimization_time_breakdown.redact_sensitive(
+            capo_geo_routes.types.waypoint_optimization_time_breakdown._redact_sensitive(
                 value["time_breakdown"]
             )
         )

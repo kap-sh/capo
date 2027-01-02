@@ -11,5 +11,5 @@ __listOf__stringPatternS: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOf__stringPatternS) -> list:
+def _serialize_json(value: __listOf__stringPatternS) -> list:
     return list(value)

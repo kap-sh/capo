@@ -9,12 +9,12 @@ Ingestions: TypeAlias = list["capo_quicksight.types.ingestion.Ingestion"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Ingestions:
+def _deserialize_json(data: list) -> Ingestions:
     import capo_quicksight.types.ingestion
 
     out: Ingestions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.ingestion.deserialize_json(item))
+        out.append(capo_quicksight.types.ingestion._deserialize_json(item))
     return out

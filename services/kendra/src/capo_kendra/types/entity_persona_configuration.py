@@ -17,10 +17,10 @@ class EntityPersonaConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityPersonaConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EntityPersonaConfiguration) -> dict:
     out: dict = {}
     out["EntityId"] = value["entity_id"]
     import capo_kendra.types.persona
 
-    out["Persona"] = capo_kendra.types.persona.serialize_aws_json_1_1(value["persona"])
+    out["Persona"] = capo_kendra.types.persona._serialize_aws_json_1_1(value["persona"])
     return out

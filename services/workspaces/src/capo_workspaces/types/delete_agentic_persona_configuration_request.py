@@ -14,14 +14,14 @@ class DeleteAgenticPersonaConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAgenticPersonaConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
     out["AgenticPersonaConfigurationId"] = value["agentic_persona_configuration_id"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAgenticPersonaConfigurationRequest) -> dict:
+def _serialize_cbor(value: DeleteAgenticPersonaConfigurationRequest) -> dict:
     out: dict = {}
     out["AgenticPersonaConfigurationId"] = value["agentic_persona_configuration_id"]
     return out

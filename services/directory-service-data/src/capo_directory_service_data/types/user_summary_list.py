@@ -11,7 +11,7 @@ UserSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserSummaryList:
+def _deserialize_json(data: list) -> UserSummaryList:
     import capo_directory_service_data.types.user_summary
 
     out: UserSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> UserSummaryList:
         if item is None:
             continue
         out.append(
-            capo_directory_service_data.types.user_summary.deserialize_json(item)
+            capo_directory_service_data.types.user_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: UserSummaryList) -> list[Any]:
+def _redact_sensitive(value: UserSummaryList) -> list[Any]:
     import capo_directory_service_data.types.user_summary
 
     return [
-        capo_directory_service_data.types.user_summary.redact_sensitive(item)
+        capo_directory_service_data.types.user_summary._redact_sensitive(item)
         for item in value
     ]

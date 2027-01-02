@@ -13,12 +13,12 @@ ContactEvaluations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactEvaluations:
+def _deserialize_json(data: dict) -> ContactEvaluations:
     out: ContactEvaluations = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_connect.types.contact_evaluation
 
-        out[key] = capo_connect.types.contact_evaluation.deserialize_json(value)
+        out[key] = capo_connect.types.contact_evaluation._deserialize_json(value)
     return out

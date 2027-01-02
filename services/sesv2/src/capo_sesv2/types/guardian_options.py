@@ -16,24 +16,26 @@ class GuardianOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardianOptions) -> dict:
+def _serialize_json(value: GuardianOptions) -> dict:
     out: dict = {}
     if "optimized_shared_delivery" in value:
         import capo_sesv2.types.feature_status
 
-        out["OptimizedSharedDelivery"] = capo_sesv2.types.feature_status.serialize_json(
-            value["optimized_shared_delivery"]
+        out["OptimizedSharedDelivery"] = (
+            capo_sesv2.types.feature_status._serialize_json(
+                value["optimized_shared_delivery"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GuardianOptions:
+def _deserialize_json(data: dict) -> GuardianOptions:
     out: GuardianOptions = {}  # type: ignore[typeddict-item]
     if data.get("OptimizedSharedDelivery") is not None:
         import capo_sesv2.types.feature_status
 
         out["optimized_shared_delivery"] = (
-            capo_sesv2.types.feature_status.deserialize_json(
+            capo_sesv2.types.feature_status._deserialize_json(
                 data["OptimizedSharedDelivery"]
             )
         )

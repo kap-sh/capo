@@ -35,7 +35,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.list_connector_definitions_response.ListConnectorDefinitionsResponse:
-    out: capo_greengrass.types.list_connector_definitions_response.ListConnectorDefinitionsResponse = capo_greengrass.types.list_connector_definitions_response.deserialize_json(
+    out: capo_greengrass.types.list_connector_definitions_response.ListConnectorDefinitionsResponse = capo_greengrass.types.list_connector_definitions_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -44,7 +44,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_greengrass.types.list_connector_definitions_response.ListConnectorDefinitionsResponse:
-    out: capo_greengrass.types.list_connector_definitions_response.ListConnectorDefinitionsResponse = capo_greengrass.types.list_connector_definitions_response.deserialize_json(
+    out: capo_greengrass.types.list_connector_definitions_response.ListConnectorDefinitionsResponse = capo_greengrass.types.list_connector_definitions_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

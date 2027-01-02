@@ -13,13 +13,13 @@ class WaitStepConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaitStepConfiguration) -> dict:
+def _serialize_json(value: WaitStepConfiguration) -> dict:
     out: dict = {}
     out["waitDurationMinutes"] = value["wait_duration_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> WaitStepConfiguration:
+def _deserialize_json(data: dict) -> WaitStepConfiguration:
     out: WaitStepConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("waitDurationMinutes") is not None:
         out["wait_duration_minutes"] = data["waitDurationMinutes"]

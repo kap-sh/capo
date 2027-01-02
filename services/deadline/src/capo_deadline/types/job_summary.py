@@ -77,7 +77,7 @@ class JobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobSummary:
+def _deserialize_json(data: dict) -> JobSummary:
     out: JobSummary = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_deadline.types.job_lifecycle_status
 
         out["lifecycle_status"] = (
-            capo_deadline.types.job_lifecycle_status.deserialize_json(
+            capo_deadline.types.job_lifecycle_status._deserialize_json(
                 data["lifecycleStatus"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("createdAt") is not None:
         import capo_deadline.types.created_at
 
-        out["created_at"] = capo_deadline.types.created_at.deserialize_json(
+        out["created_at"] = capo_deadline.types.created_at._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -126,7 +126,7 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("updatedAt") is not None:
         import capo_deadline.types.updated_at
 
-        out["updated_at"] = capo_deadline.types.updated_at.deserialize_json(
+        out["updated_at"] = capo_deadline.types.updated_at._deserialize_json(
             data["updatedAt"]
         )
     if data.get("updatedBy") is not None:
@@ -134,24 +134,26 @@ def deserialize_json(data: dict) -> JobSummary:
     if data.get("startedAt") is not None:
         import capo_deadline.types.started_at
 
-        out["started_at"] = capo_deadline.types.started_at.deserialize_json(
+        out["started_at"] = capo_deadline.types.started_at._deserialize_json(
             data["startedAt"]
         )
     if data.get("endedAt") is not None:
         import capo_deadline.types.ended_at
 
-        out["ended_at"] = capo_deadline.types.ended_at.deserialize_json(data["endedAt"])
+        out["ended_at"] = capo_deadline.types.ended_at._deserialize_json(
+            data["endedAt"]
+        )
     if data.get("taskRunStatus") is not None:
         import capo_deadline.types.task_run_status
 
-        out["task_run_status"] = capo_deadline.types.task_run_status.deserialize_json(
+        out["task_run_status"] = capo_deadline.types.task_run_status._deserialize_json(
             data["taskRunStatus"]
         )
     if data.get("targetTaskRunStatus") is not None:
         import capo_deadline.types.job_target_task_run_status
 
         out["target_task_run_status"] = (
-            capo_deadline.types.job_target_task_run_status.deserialize_json(
+            capo_deadline.types.job_target_task_run_status._deserialize_json(
                 data["targetTaskRunStatus"]
             )
         )
@@ -159,7 +161,7 @@ def deserialize_json(data: dict) -> JobSummary:
         import capo_deadline.types.task_run_status_counts
 
         out["task_run_status_counts"] = (
-            capo_deadline.types.task_run_status_counts.deserialize_json(
+            capo_deadline.types.task_run_status_counts._deserialize_json(
                 data["taskRunStatusCounts"]
             )
         )

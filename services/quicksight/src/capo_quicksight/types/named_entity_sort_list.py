@@ -11,21 +11,21 @@ NamedEntitySortList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedEntitySortList) -> list:
+def _serialize_json(value: NamedEntitySortList) -> list:
     import capo_quicksight.types.named_entity_sort
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.named_entity_sort.serialize_json(item))
+        out.append(capo_quicksight.types.named_entity_sort._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> NamedEntitySortList:
+def _deserialize_json(data: list) -> NamedEntitySortList:
     import capo_quicksight.types.named_entity_sort
 
     out: NamedEntitySortList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.named_entity_sort.deserialize_json(item))
+        out.append(capo_quicksight.types.named_entity_sort._deserialize_json(item))
     return out

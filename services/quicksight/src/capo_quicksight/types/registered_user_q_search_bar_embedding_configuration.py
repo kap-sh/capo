@@ -16,7 +16,7 @@ class RegisteredUserQSearchBarEmbeddingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredUserQSearchBarEmbeddingConfiguration) -> dict:
+def _serialize_json(value: RegisteredUserQSearchBarEmbeddingConfiguration) -> dict:
     out: dict = {}
     if "initial_topic_id" in value:
         out["InitialTopicId"] = value["initial_topic_id"]

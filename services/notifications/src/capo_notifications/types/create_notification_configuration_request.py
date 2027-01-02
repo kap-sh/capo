@@ -25,7 +25,7 @@ class CreateNotificationConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNotificationConfigurationRequest) -> dict:
+def _serialize_json(value: CreateNotificationConfigurationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["description"] = value["description"]
@@ -34,5 +34,5 @@ def serialize_json(value: CreateNotificationConfigurationRequest) -> dict:
     if "tags" in value:
         import capo_notifications.types.tag_map
 
-        out["tags"] = capo_notifications.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_notifications.types.tag_map._serialize_json(value["tags"])
     return out

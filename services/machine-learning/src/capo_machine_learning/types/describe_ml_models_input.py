@@ -40,13 +40,13 @@ class DescribeMLModelsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeMLModelsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeMLModelsInput) -> dict:
     out: dict = {}
     if "filter_variable" in value:
         import capo_machine_learning.types.ml_model_filter_variable
 
         out["FilterVariable"] = (
-            capo_machine_learning.types.ml_model_filter_variable.serialize_aws_json_1_1(
+            capo_machine_learning.types.ml_model_filter_variable._serialize_aws_json_1_1(
                 value["filter_variable"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: DescribeMLModelsInput) -> dict:
         import capo_machine_learning.types.sort_order
 
         out["SortOrder"] = (
-            capo_machine_learning.types.sort_order.serialize_aws_json_1_1(
+            capo_machine_learning.types.sort_order._serialize_aws_json_1_1(
                 value["sort_order"]
             )
         )

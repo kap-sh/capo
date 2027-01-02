@@ -19,13 +19,13 @@ class ListRotationOverridesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRotationOverridesResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListRotationOverridesResult:
     out: ListRotationOverridesResult = {}  # type: ignore[typeddict-item]
     if data.get("RotationOverrides") is not None:
         import capo_ssm_contacts.types.rotation_overrides
 
         out["rotation_overrides"] = (
-            capo_ssm_contacts.types.rotation_overrides.deserialize_aws_json_1_1(
+            capo_ssm_contacts.types.rotation_overrides._deserialize_aws_json_1_1(
                 data["RotationOverrides"]
             )
         )

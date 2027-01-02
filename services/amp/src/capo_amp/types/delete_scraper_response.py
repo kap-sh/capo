@@ -19,7 +19,7 @@ class DeleteScraperResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteScraperResponse:
+def _deserialize_json(data: dict) -> DeleteScraperResponse:
     out: DeleteScraperResponse = {}  # type: ignore[typeddict-item]
     if data.get("scraperId") is not None:
         out["scraper_id"] = data["scraperId"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> DeleteScraperResponse:
     if data.get("status") is not None:
         import capo_amp.types.scraper_status
 
-        out["status"] = capo_amp.types.scraper_status.deserialize_json(data["status"])
+        out["status"] = capo_amp.types.scraper_status._deserialize_json(data["status"])
     else:
         raise DeserializationError("DeleteScraperResponse.status required")
     return out

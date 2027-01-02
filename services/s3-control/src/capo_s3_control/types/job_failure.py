@@ -21,7 +21,7 @@ class JobFailure(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> JobFailure:
+def _deserialize_xml(el: Element) -> JobFailure:
     out: JobFailure = {}  # type: ignore[typeddict-item]
     child_failure_code = el.find("FailureCode")
     if child_failure_code is not None:

@@ -17,7 +17,7 @@ class RegisterComputeNodeGroupInstanceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegisterComputeNodeGroupInstanceRequest) -> dict:
+def _serialize_aws_json_1_0(value: RegisterComputeNodeGroupInstanceRequest) -> dict:
     out: dict = {}
     out["clusterIdentifier"] = value["cluster_identifier"]
     out["bootstrapId"] = value["bootstrap_id"]

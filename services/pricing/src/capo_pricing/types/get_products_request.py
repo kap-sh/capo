@@ -27,13 +27,13 @@ class GetProductsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProductsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetProductsRequest) -> dict:
     out: dict = {}
     out["ServiceCode"] = value["service_code"]
     if "filters" in value:
         import capo_pricing.types.filters
 
-        out["Filters"] = capo_pricing.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_pricing.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     if "format_version" in value:

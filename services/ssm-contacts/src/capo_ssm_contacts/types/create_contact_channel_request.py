@@ -35,19 +35,19 @@ class CreateContactChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateContactChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateContactChannelRequest) -> dict:
     out: dict = {}
     out["ContactId"] = value["contact_id"]
     out["Name"] = value["name"]
     import capo_ssm_contacts.types.channel_type
 
-    out["Type"] = capo_ssm_contacts.types.channel_type.serialize_aws_json_1_1(
+    out["Type"] = capo_ssm_contacts.types.channel_type._serialize_aws_json_1_1(
         value["type"]
     )
     import capo_ssm_contacts.types.contact_channel_address
 
     out["DeliveryAddress"] = (
-        capo_ssm_contacts.types.contact_channel_address.serialize_aws_json_1_1(
+        capo_ssm_contacts.types.contact_channel_address._serialize_aws_json_1_1(
             value["delivery_address"]
         )
     )

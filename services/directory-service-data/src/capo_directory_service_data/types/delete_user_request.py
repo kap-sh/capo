@@ -22,7 +22,7 @@ class DeleteUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteUserRequest) -> dict:
+def _serialize_json(value: DeleteUserRequest) -> dict:
     out: dict = {}
     out["SAMAccountName"] = value["sam_account_name"]
     if "client_token" in value:

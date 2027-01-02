@@ -19,7 +19,7 @@ class Properties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Properties:
+def _deserialize_json(data: dict) -> Properties:
     out: Properties = {}  # type: ignore[typeddict-item]
     if data.get("EoCloudCover") is not None:
         out["eo_cloud_cover"] = float(data["EoCloudCover"])

@@ -12,9 +12,9 @@ IpSource: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> IpSource:
+def _from_ec2_query_text(text: str) -> IpSource:
     return cast(IpSource, text)
 
 
-def deserialize_ec2_query(el: Element) -> IpSource:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> IpSource:
+    return _from_ec2_query_text(el.text or "")

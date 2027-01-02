@@ -32,7 +32,7 @@ class AssociatePublisherRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePublisherRequest) -> dict:
+def _serialize_json(value: AssociatePublisherRequest) -> dict:
     out: dict = {}
     out["recordArn"] = value["record_arn"]
     out["publisherArn"] = value["publisher_arn"]
@@ -42,7 +42,7 @@ def serialize_json(value: AssociatePublisherRequest) -> dict:
         import capo_agent_registry_control.types.category_list
 
         out["categories"] = (
-            capo_agent_registry_control.types.category_list.serialize_json(
+            capo_agent_registry_control.types.category_list._serialize_json(
                 value["categories"]
             )
         )

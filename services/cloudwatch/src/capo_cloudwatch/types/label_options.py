@@ -16,7 +16,7 @@ class LabelOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LabelOptions) -> dict:
+def _serialize_aws_json_1_0(value: LabelOptions) -> dict:
     out: dict = {}
     if "timezone" in value:
         out["Timezone"] = value["timezone"]
@@ -24,7 +24,7 @@ def serialize_aws_json_1_0(value: LabelOptions) -> dict:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: LabelOptions, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,7 +33,7 @@ def serialize_query(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LabelOptions) -> dict:
+def _serialize_cbor(value: LabelOptions) -> dict:
     out: dict = {}
     if "timezone" in value:
         out["Timezone"] = value["timezone"]

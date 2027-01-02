@@ -24,7 +24,7 @@ class DeleteColumnStatisticsForPartitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteColumnStatisticsForPartitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteColumnStatisticsForPartitionRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DeleteColumnStatisticsForPartitionRequest) -> 
     out["TableName"] = value["table_name"]
     import capo_glue.types.value_string_list
 
-    out["PartitionValues"] = capo_glue.types.value_string_list.serialize_aws_json_1_1(
+    out["PartitionValues"] = capo_glue.types.value_string_list._serialize_aws_json_1_1(
         value["partition_values"]
     )
     out["ColumnName"] = value["column_name"]

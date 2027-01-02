@@ -22,13 +22,15 @@ class BulkEmailDestinationStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BulkEmailDestinationStatus:
+def _deserialize_query(el: Element) -> BulkEmailDestinationStatus:
     out: BulkEmailDestinationStatus = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_ses.types.bulk_email_status
 
-        out["status"] = capo_ses.types.bulk_email_status.deserialize_query(child_status)
+        out["status"] = capo_ses.types.bulk_email_status._deserialize_query(
+            child_status
+        )
     child_error = el.find("Error")
     if child_error is not None:
         out["error"] = str(child_error.text or "")

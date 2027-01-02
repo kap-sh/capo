@@ -17,35 +17,35 @@ class NotificationRecipientType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NotificationRecipientType) -> dict:
+def _serialize_json(value: NotificationRecipientType) -> dict:
     out: dict = {}
     if "user_tags" in value:
         import capo_connect.types.user_tag_map
 
-        out["UserTags"] = capo_connect.types.user_tag_map.serialize_json(
+        out["UserTags"] = capo_connect.types.user_tag_map._serialize_json(
             value["user_tags"]
         )
     if "user_ids" in value:
         import capo_connect.types.user_id_list
 
-        out["UserIds"] = capo_connect.types.user_id_list.serialize_json(
+        out["UserIds"] = capo_connect.types.user_id_list._serialize_json(
             value["user_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NotificationRecipientType:
+def _deserialize_json(data: dict) -> NotificationRecipientType:
     out: NotificationRecipientType = {}  # type: ignore[typeddict-item]
     if data.get("UserTags") is not None:
         import capo_connect.types.user_tag_map
 
-        out["user_tags"] = capo_connect.types.user_tag_map.deserialize_json(
+        out["user_tags"] = capo_connect.types.user_tag_map._deserialize_json(
             data["UserTags"]
         )
     if data.get("UserIds") is not None:
         import capo_connect.types.user_id_list
 
-        out["user_ids"] = capo_connect.types.user_id_list.deserialize_json(
+        out["user_ids"] = capo_connect.types.user_id_list._deserialize_json(
             data["UserIds"]
         )
     return out

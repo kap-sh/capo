@@ -29,12 +29,12 @@ class ImportTerminologyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImportTerminologyRequest) -> dict:
+def _serialize_aws_json_1_1(value: ImportTerminologyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_translate.types.merge_strategy
 
-    out["MergeStrategy"] = capo_translate.types.merge_strategy.serialize_aws_json_1_1(
+    out["MergeStrategy"] = capo_translate.types.merge_strategy._serialize_aws_json_1_1(
         value["merge_strategy"]
     )
     if "description" in value:
@@ -42,7 +42,7 @@ def serialize_aws_json_1_1(value: ImportTerminologyRequest) -> dict:
     import capo_translate.types.terminology_data
 
     out["TerminologyData"] = (
-        capo_translate.types.terminology_data.serialize_aws_json_1_1(
+        capo_translate.types.terminology_data._serialize_aws_json_1_1(
             value["terminology_data"]
         )
     )
@@ -50,55 +50,55 @@ def serialize_aws_json_1_1(value: ImportTerminologyRequest) -> dict:
         import capo_translate.types.encryption_key
 
         out["EncryptionKey"] = (
-            capo_translate.types.encryption_key.serialize_aws_json_1_1(
+            capo_translate.types.encryption_key._serialize_aws_json_1_1(
                 value["encryption_key"]
             )
         )
     if "tags" in value:
         import capo_translate.types.tag_list
 
-        out["Tags"] = capo_translate.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_translate.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ImportTerminologyRequest) -> dict:
+def _serialize_cbor(value: ImportTerminologyRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_translate.types.merge_strategy
 
-    out["MergeStrategy"] = capo_translate.types.merge_strategy.serialize_cbor(
+    out["MergeStrategy"] = capo_translate.types.merge_strategy._serialize_cbor(
         value["merge_strategy"]
     )
     if "description" in value:
         out["Description"] = value["description"]
     import capo_translate.types.terminology_data
 
-    out["TerminologyData"] = capo_translate.types.terminology_data.serialize_cbor(
+    out["TerminologyData"] = capo_translate.types.terminology_data._serialize_cbor(
         value["terminology_data"]
     )
     if "encryption_key" in value:
         import capo_translate.types.encryption_key
 
-        out["EncryptionKey"] = capo_translate.types.encryption_key.serialize_cbor(
+        out["EncryptionKey"] = capo_translate.types.encryption_key._serialize_cbor(
             value["encryption_key"]
         )
     if "tags" in value:
         import capo_translate.types.tag_list
 
-        out["Tags"] = capo_translate.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_translate.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: ImportTerminologyRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ImportTerminologyRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "terminology_data" in value:
         import capo_translate.types.terminology_data
 
         out["terminology_data"] = (
-            capo_translate.types.terminology_data.redact_sensitive(
+            capo_translate.types.terminology_data._redact_sensitive(
                 value["terminology_data"]
             )
         )

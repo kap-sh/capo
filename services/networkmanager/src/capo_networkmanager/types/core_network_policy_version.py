@@ -37,7 +37,7 @@ class CoreNetworkPolicyVersion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkPolicyVersion:
+def _deserialize_json(data: dict) -> CoreNetworkPolicyVersion:
     out: CoreNetworkPolicyVersion = {}  # type: ignore[typeddict-item]
     if data.get("CoreNetworkId") is not None:
         out["core_network_id"] = data["CoreNetworkId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> CoreNetworkPolicyVersion:
         import capo_networkmanager.types.core_network_policy_alias
 
         out["alias"] = (
-            capo_networkmanager.types.core_network_policy_alias.deserialize_json(
+            capo_networkmanager.types.core_network_policy_alias._deserialize_json(
                 data["Alias"]
             )
         )
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> CoreNetworkPolicyVersion:
     if data.get("CreatedAt") is not None:
         import capo_networkmanager.types.date_time
 
-        out["created_at"] = capo_networkmanager.types.date_time.deserialize_json(
+        out["created_at"] = capo_networkmanager.types.date_time._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("ChangeSetState") is not None:
         import capo_networkmanager.types.change_set_state
 
         out["change_set_state"] = (
-            capo_networkmanager.types.change_set_state.deserialize_json(
+            capo_networkmanager.types.change_set_state._deserialize_json(
                 data["ChangeSetState"]
             )
         )

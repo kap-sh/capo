@@ -17,7 +17,7 @@ class OperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> OperationSummary:
     out: OperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
         import capo_servicediscovery.types.operation_status
 
         out["status"] = (
-            capo_servicediscovery.types.operation_status.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.operation_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -33,14 +33,14 @@ def deserialize_aws_json_1_1(data: dict) -> OperationSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OperationSummary:
+def _deserialize_cbor(data: dict) -> OperationSummary:
     out: OperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
     if data.get("Status") is not None:
         import capo_servicediscovery.types.operation_status
 
-        out["status"] = capo_servicediscovery.types.operation_status.deserialize_cbor(
+        out["status"] = capo_servicediscovery.types.operation_status._deserialize_cbor(
             data["Status"]
         )
     return out

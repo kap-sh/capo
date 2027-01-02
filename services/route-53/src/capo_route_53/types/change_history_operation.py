@@ -12,9 +12,9 @@ ChangeHistoryOperation: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> ChangeHistoryOperation:
+def _from_xml_text(text: str) -> ChangeHistoryOperation:
     return cast(ChangeHistoryOperation, text)
 
 
-def deserialize_xml(el: Element) -> ChangeHistoryOperation:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> ChangeHistoryOperation:
+    return _from_xml_text(el.text or "")

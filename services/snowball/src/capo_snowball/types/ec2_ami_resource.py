@@ -17,7 +17,7 @@ class Ec2AmiResource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Ec2AmiResource) -> dict:
+def _serialize_aws_json_1_1(value: Ec2AmiResource) -> dict:
     out: dict = {}
     out["AmiId"] = value["ami_id"]
     if "snowball_ami_id" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: Ec2AmiResource) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Ec2AmiResource:
+def _deserialize_aws_json_1_1(data: dict) -> Ec2AmiResource:
     out: Ec2AmiResource = {}  # type: ignore[typeddict-item]
     if data.get("AmiId") is not None:
         out["ami_id"] = data["AmiId"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> Ec2AmiResource:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Ec2AmiResource) -> dict:
+def _serialize_cbor(value: Ec2AmiResource) -> dict:
     out: dict = {}
     out["AmiId"] = value["ami_id"]
     if "snowball_ami_id" in value:
@@ -45,7 +45,7 @@ def serialize_cbor(value: Ec2AmiResource) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> Ec2AmiResource:
+def _deserialize_cbor(data: dict) -> Ec2AmiResource:
     out: Ec2AmiResource = {}  # type: ignore[typeddict-item]
     if data.get("AmiId") is not None:
         out["ami_id"] = data["AmiId"]

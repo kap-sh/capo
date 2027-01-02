@@ -19,7 +19,7 @@ class GcpProject(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GcpProject) -> dict:
+def _serialize_aws_json_1_1(value: GcpProject) -> dict:
     out: dict = {}
     out["ProjectId"] = value["project_id"]
     if "project_display_name" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: GcpProject) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GcpProject:
+def _deserialize_aws_json_1_1(data: dict) -> GcpProject:
     out: GcpProject = {}  # type: ignore[typeddict-item]
     if data.get("ProjectId") is not None:
         out["project_id"] = data["ProjectId"]

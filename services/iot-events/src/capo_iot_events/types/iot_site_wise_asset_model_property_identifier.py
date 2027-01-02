@@ -17,7 +17,7 @@ class IotSiteWiseAssetModelPropertyIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IotSiteWiseAssetModelPropertyIdentifier) -> dict:
+def _serialize_json(value: IotSiteWiseAssetModelPropertyIdentifier) -> dict:
     out: dict = {}
     out["assetModelId"] = value["asset_model_id"]
     out["propertyId"] = value["property_id"]

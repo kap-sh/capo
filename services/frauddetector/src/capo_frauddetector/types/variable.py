@@ -34,21 +34,21 @@ class Variable(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Variable:
+def _deserialize_aws_json_1_1(data: dict) -> Variable:
     out: Variable = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("dataType") is not None:
         import capo_frauddetector.types.data_type
 
-        out["data_type"] = capo_frauddetector.types.data_type.deserialize_aws_json_1_1(
+        out["data_type"] = capo_frauddetector.types.data_type._deserialize_aws_json_1_1(
             data["dataType"]
         )
     if data.get("dataSource") is not None:
         import capo_frauddetector.types.data_source
 
         out["data_source"] = (
-            capo_frauddetector.types.data_source.deserialize_aws_json_1_1(
+            capo_frauddetector.types.data_source._deserialize_aws_json_1_1(
                 data["dataSource"]
             )
         )

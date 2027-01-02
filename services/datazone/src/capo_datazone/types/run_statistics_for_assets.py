@@ -17,7 +17,7 @@ class RunStatisticsForAssets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunStatisticsForAssets:
+def _deserialize_json(data: dict) -> RunStatisticsForAssets:
     out: RunStatisticsForAssets = {}  # type: ignore[typeddict-item]
     if data.get("added") is not None:
         out["added"] = data["added"]

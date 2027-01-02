@@ -74,7 +74,7 @@ class Plugin:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPlugins")
         )
         input_: capo_migrationhuborchestrator.types.list_plugins_request.ListPluginsRequest = {}
@@ -137,7 +137,7 @@ class AsyncPlugin:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPlugins")
         )
         input_: capo_migrationhuborchestrator.types.list_plugins_request.ListPluginsRequest = {}

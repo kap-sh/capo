@@ -33,25 +33,27 @@ class RecognizeTextResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecognizeTextResponse:
+def _deserialize_json(data: dict) -> RecognizeTextResponse:
     out: RecognizeTextResponse = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_lex_runtime_v2.types.messages
 
-        out["messages"] = capo_lex_runtime_v2.types.messages.deserialize_json(
+        out["messages"] = capo_lex_runtime_v2.types.messages._deserialize_json(
             data["messages"]
         )
     if data.get("sessionState") is not None:
         import capo_lex_runtime_v2.types.session_state
 
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.deserialize_json(
-            data["sessionState"]
+        out["session_state"] = (
+            capo_lex_runtime_v2.types.session_state._deserialize_json(
+                data["sessionState"]
+            )
         )
     if data.get("interpretations") is not None:
         import capo_lex_runtime_v2.types.interpretations
 
         out["interpretations"] = (
-            capo_lex_runtime_v2.types.interpretations.deserialize_json(
+            capo_lex_runtime_v2.types.interpretations._deserialize_json(
                 data["interpretations"]
             )
         )
@@ -59,7 +61,7 @@ def deserialize_json(data: dict) -> RecognizeTextResponse:
         import capo_lex_runtime_v2.types.string_map
 
         out["request_attributes"] = (
-            capo_lex_runtime_v2.types.string_map.deserialize_json(
+            capo_lex_runtime_v2.types.string_map._deserialize_json(
                 data["requestAttributes"]
             )
         )
@@ -69,25 +71,27 @@ def deserialize_json(data: dict) -> RecognizeTextResponse:
         import capo_lex_runtime_v2.types.recognized_bot_member
 
         out["recognized_bot_member"] = (
-            capo_lex_runtime_v2.types.recognized_bot_member.deserialize_json(
+            capo_lex_runtime_v2.types.recognized_bot_member._deserialize_json(
                 data["recognizedBotMember"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RecognizeTextResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RecognizeTextResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_lex_runtime_v2.types.messages
 
-        out["messages"] = capo_lex_runtime_v2.types.messages.redact_sensitive(
+        out["messages"] = capo_lex_runtime_v2.types.messages._redact_sensitive(
             value["messages"]
         )
     if "session_state" in value:
         import capo_lex_runtime_v2.types.session_state
 
-        out["session_state"] = capo_lex_runtime_v2.types.session_state.redact_sensitive(
-            value["session_state"]
+        out["session_state"] = (
+            capo_lex_runtime_v2.types.session_state._redact_sensitive(
+                value["session_state"]
+            )
         )
     return out

@@ -16,14 +16,14 @@ class CreateListenerOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateListenerOutput:
+def _deserialize_query(el: Element) -> CreateListenerOutput:
     out: CreateListenerOutput = {}  # type: ignore[typeddict-item]
     child_listeners = el.find("Listeners")
     if child_listeners is not None:
         import capo_elastic_load_balancing_v2.types.listeners
 
         out["listeners"] = (
-            capo_elastic_load_balancing_v2.types.listeners.deserialize_query(
+            capo_elastic_load_balancing_v2.types.listeners._deserialize_query(
                 child_listeners
             )
         )

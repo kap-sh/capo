@@ -42,23 +42,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "DuplicatePolicyName":
-            raise capo_elastic_load_balancing.errors.duplicate_policy_name_exception.DuplicatePolicyNameException.from_query(
+            raise capo_elastic_load_balancing.errors.duplicate_policy_name_exception.DuplicatePolicyNameException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "PolicyTypeNotFound":
-            raise capo_elastic_load_balancing.errors.policy_type_not_found_exception.PolicyTypeNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.policy_type_not_found_exception.PolicyTypeNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "TooManyPolicies":
-            raise capo_elastic_load_balancing.errors.too_many_policies_exception.TooManyPoliciesException.from_query(
+            raise capo_elastic_load_balancing.errors.too_many_policies_exception.TooManyPoliciesException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -129,7 +129,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateLoadBalancerPolicy"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.create_load_balancer_policy_input.serialize_query(
+    capo_elastic_load_balancing.types.create_load_balancer_policy_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

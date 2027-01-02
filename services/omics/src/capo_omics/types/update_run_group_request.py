@@ -25,7 +25,7 @@ class UpdateRunGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRunGroupRequest) -> dict:
+def _serialize_json(value: UpdateRunGroupRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]

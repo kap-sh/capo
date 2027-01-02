@@ -9,18 +9,18 @@ OrganizationUserList: TypeAlias = list["capo_workdocs.types.user.User"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OrganizationUserList:
+def _deserialize_json(data: list) -> OrganizationUserList:
     import capo_workdocs.types.user
 
     out: OrganizationUserList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_workdocs.types.user.deserialize_json(item))
+        out.append(capo_workdocs.types.user._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: OrganizationUserList) -> list[Any]:
+def _redact_sensitive(value: OrganizationUserList) -> list[Any]:
     import capo_workdocs.types.user
 
-    return [capo_workdocs.types.user.redact_sensitive(item) for item in value]
+    return [capo_workdocs.types.user._redact_sensitive(item) for item in value]

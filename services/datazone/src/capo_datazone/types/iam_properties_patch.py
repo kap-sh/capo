@@ -9,7 +9,7 @@ class IamPropertiesPatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamPropertiesPatch) -> dict:
+def _serialize_json(value: IamPropertiesPatch) -> dict:
     out: dict = {}
     if "glue_lineage_sync_enabled" in value:
         out["glueLineageSyncEnabled"] = value["glue_lineage_sync_enabled"]

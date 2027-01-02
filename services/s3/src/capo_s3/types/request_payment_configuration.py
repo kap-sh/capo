@@ -16,10 +16,10 @@ class RequestPaymentConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: RequestPaymentConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.payer
 
-    capo_s3.types.payer.serialize_xml(value["payer"], el, "Payer")
+    capo_s3.types.payer._serialize_xml(value["payer"], el, "Payer")

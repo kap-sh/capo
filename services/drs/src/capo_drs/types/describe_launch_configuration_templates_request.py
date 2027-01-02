@@ -22,13 +22,13 @@ class DescribeLaunchConfigurationTemplatesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeLaunchConfigurationTemplatesRequest) -> dict:
+def _serialize_json(value: DescribeLaunchConfigurationTemplatesRequest) -> dict:
     out: dict = {}
     if "launch_configuration_template_i_ds" in value:
         import capo_drs.types.launch_configuration_template_i_ds
 
         out["launchConfigurationTemplateIDs"] = (
-            capo_drs.types.launch_configuration_template_i_ds.serialize_json(
+            capo_drs.types.launch_configuration_template_i_ds._serialize_json(
                 value["launch_configuration_template_i_ds"]
             )
         )

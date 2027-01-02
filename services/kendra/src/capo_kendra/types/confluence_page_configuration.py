@@ -16,26 +16,26 @@ class ConfluencePageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfluencePageConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ConfluencePageConfiguration) -> dict:
     out: dict = {}
     if "page_field_mappings" in value:
         import capo_kendra.types.confluence_page_field_mappings_list
 
         out["PageFieldMappings"] = (
-            capo_kendra.types.confluence_page_field_mappings_list.serialize_aws_json_1_1(
+            capo_kendra.types.confluence_page_field_mappings_list._serialize_aws_json_1_1(
                 value["page_field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConfluencePageConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ConfluencePageConfiguration:
     out: ConfluencePageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PageFieldMappings") is not None:
         import capo_kendra.types.confluence_page_field_mappings_list
 
         out["page_field_mappings"] = (
-            capo_kendra.types.confluence_page_field_mappings_list.deserialize_aws_json_1_1(
+            capo_kendra.types.confluence_page_field_mappings_list._deserialize_aws_json_1_1(
                 data["PageFieldMappings"]
             )
         )

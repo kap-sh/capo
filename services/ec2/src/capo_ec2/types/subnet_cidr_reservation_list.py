@@ -13,19 +13,19 @@ SubnetCidrReservationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SubnetCidrReservationList:
+def _deserialize_ec2_query(el: Element) -> SubnetCidrReservationList:
     import capo_ec2.types.subnet_cidr_reservation
 
     out: SubnetCidrReservationList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.subnet_cidr_reservation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.subnet_cidr_reservation._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SubnetCidrReservationList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SubnetCidrReservationList:
     import capo_ec2.types.subnet_cidr_reservation
 
     out: SubnetCidrReservationList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.subnet_cidr_reservation.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.subnet_cidr_reservation._deserialize_ec2_query(child))
     return out

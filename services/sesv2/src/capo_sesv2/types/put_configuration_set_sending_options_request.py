@@ -19,7 +19,7 @@ class PutConfigurationSetSendingOptionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutConfigurationSetSendingOptionsRequest) -> dict:
+def _serialize_json(value: PutConfigurationSetSendingOptionsRequest) -> dict:
     out: dict = {}
     if "sending_enabled" in value:
         out["SendingEnabled"] = value["sending_enabled"]

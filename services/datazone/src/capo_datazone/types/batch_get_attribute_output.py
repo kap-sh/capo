@@ -17,7 +17,7 @@ class BatchGetAttributeOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetAttributeOutput:
+def _deserialize_json(data: dict) -> BatchGetAttributeOutput:
     out: BatchGetAttributeOutput = {}  # type: ignore[typeddict-item]
     if data.get("attributeIdentifier") is not None:
         out["attribute_identifier"] = data["attributeIdentifier"]
@@ -26,18 +26,18 @@ def deserialize_json(data: dict) -> BatchGetAttributeOutput:
     if data.get("forms") is not None:
         import capo_datazone.types.form_output_list
 
-        out["forms"] = capo_datazone.types.form_output_list.deserialize_json(
+        out["forms"] = capo_datazone.types.form_output_list._deserialize_json(
             data["forms"]
         )
     return out
 
 
-def redact_sensitive(value: BatchGetAttributeOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetAttributeOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "forms" in value:
         import capo_datazone.types.form_output_list
 
-        out["forms"] = capo_datazone.types.form_output_list.redact_sensitive(
+        out["forms"] = capo_datazone.types.form_output_list._redact_sensitive(
             value["forms"]
         )
     return out

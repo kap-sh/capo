@@ -39,7 +39,7 @@ class QuotaShareDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuotaShareDetail:
+def _deserialize_json(data: dict) -> QuotaShareDetail:
     out: QuotaShareDetail = {}  # type: ignore[typeddict-item]
     if data.get("quotaShareName") is not None:
         out["quota_share_name"] = data["quotaShareName"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> QuotaShareDetail:
         import capo_batch.types.quota_share_capacity_limits
 
         out["capacity_limits"] = (
-            capo_batch.types.quota_share_capacity_limits.deserialize_json(
+            capo_batch.types.quota_share_capacity_limits._deserialize_json(
                 data["capacityLimits"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> QuotaShareDetail:
         import capo_batch.types.quota_share_resource_sharing_configuration
 
         out["resource_sharing_configuration"] = (
-            capo_batch.types.quota_share_resource_sharing_configuration.deserialize_json(
+            capo_batch.types.quota_share_resource_sharing_configuration._deserialize_json(
                 data["resourceSharingConfiguration"]
             )
         )
@@ -67,20 +67,20 @@ def deserialize_json(data: dict) -> QuotaShareDetail:
         import capo_batch.types.quota_share_preemption_configuration
 
         out["preemption_configuration"] = (
-            capo_batch.types.quota_share_preemption_configuration.deserialize_json(
+            capo_batch.types.quota_share_preemption_configuration._deserialize_json(
                 data["preemptionConfiguration"]
             )
         )
     if data.get("state") is not None:
         import capo_batch.types.quota_share_state
 
-        out["state"] = capo_batch.types.quota_share_state.deserialize_json(
+        out["state"] = capo_batch.types.quota_share_state._deserialize_json(
             data["state"]
         )
     if data.get("status") is not None:
         import capo_batch.types.quota_share_status
 
-        out["status"] = capo_batch.types.quota_share_status.deserialize_json(
+        out["status"] = capo_batch.types.quota_share_status._deserialize_json(
             data["status"]
         )
     return out

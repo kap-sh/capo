@@ -27,7 +27,7 @@ ResourceSet: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceSet) -> dict:
+def _serialize_json(value: ResourceSet) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ResourceSet: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -38,7 +38,7 @@ def serialize_json(value: ResourceSet) -> dict:
         import capo_supportauthz.types.resources
 
         return {
-            "resources": capo_supportauthz.types.resources.serialize_json(
+            "resources": capo_supportauthz.types.resources._serialize_json(
                 value["resources"]
             )
         }
@@ -46,14 +46,14 @@ def serialize_json(value: ResourceSet) -> dict:
         raise SerializationError("ResourceSet: no variant present")
 
 
-def deserialize_json(data: dict) -> ResourceSet:
+def _deserialize_json(data: dict) -> ResourceSet:
     if data.get("allResourcesInRegion") is not None:
         return {"allResourcesInRegion": None}
     elif data.get("resources") is not None:
         import capo_supportauthz.types.resources
 
         return {
-            "resources": capo_supportauthz.types.resources.deserialize_json(
+            "resources": capo_supportauthz.types.resources._deserialize_json(
                 data["resources"]
             )
         }

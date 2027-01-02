@@ -22,7 +22,7 @@ class GetDatasetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDatasetOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("DatasetId") is not None:
         out["dataset_id"] = data["DatasetId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDatasetOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetDatasetOutput:
+def _deserialize_query(el: Element) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     child_dataset_id = el.find("DatasetId")
     if child_dataset_id is not None:
@@ -49,7 +49,7 @@ def deserialize_query(el: Element) -> GetDatasetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetDatasetOutput:
+def _deserialize_cbor(data: dict) -> GetDatasetOutput:
     out: GetDatasetOutput = {}  # type: ignore[typeddict-item]
     if data.get("DatasetId") is not None:
         out["dataset_id"] = data["DatasetId"]

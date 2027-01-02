@@ -11,12 +11,12 @@ FailureReasons: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailureReasons:
+def _deserialize_json(data: list) -> FailureReasons:
     import capo_datazone.types.project_deletion_error
 
     out: FailureReasons = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.project_deletion_error.deserialize_json(item))
+        out.append(capo_datazone.types.project_deletion_error._deserialize_json(item))
     return out

@@ -30,7 +30,7 @@ class HarnessBedrockModelConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HarnessBedrockModelConfig) -> dict:
+def _serialize_json(value: HarnessBedrockModelConfig) -> dict:
     out: dict = {}
     out["modelId"] = value["model_id"]
     if "max_tokens" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: HarnessBedrockModelConfig) -> dict:
         import capo_bedrock_agentcore.types.harness_bedrock_api_format
 
         out["apiFormat"] = (
-            capo_bedrock_agentcore.types.harness_bedrock_api_format.serialize_json(
+            capo_bedrock_agentcore.types.harness_bedrock_api_format._serialize_json(
                 value["api_format"]
             )
         )

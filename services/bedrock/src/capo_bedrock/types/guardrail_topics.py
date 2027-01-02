@@ -9,18 +9,20 @@ GuardrailTopics: TypeAlias = list["capo_bedrock.types.guardrail_topic.GuardrailT
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailTopics:
+def _deserialize_json(data: list) -> GuardrailTopics:
     import capo_bedrock.types.guardrail_topic
 
     out: GuardrailTopics = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_bedrock.types.guardrail_topic.deserialize_json(item))
+        out.append(capo_bedrock.types.guardrail_topic._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: GuardrailTopics) -> list[Any]:
+def _redact_sensitive(value: GuardrailTopics) -> list[Any]:
     import capo_bedrock.types.guardrail_topic
 
-    return [capo_bedrock.types.guardrail_topic.redact_sensitive(item) for item in value]
+    return [
+        capo_bedrock.types.guardrail_topic._redact_sensitive(item) for item in value
+    ]

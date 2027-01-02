@@ -50,7 +50,7 @@ class UpdateGatewayRuleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
+def _deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
     out: UpdateGatewayRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("ruleId") is not None:
         out["rule_id"] = data["ruleId"]
@@ -68,14 +68,14 @@ def deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
         import capo_bedrock_agentcore_control.types.conditions
 
         out["conditions"] = (
-            capo_bedrock_agentcore_control.types.conditions.deserialize_json(
+            capo_bedrock_agentcore_control.types.conditions._deserialize_json(
                 data["conditions"]
             )
         )
     if data.get("actions") is not None:
         import capo_bedrock_agentcore_control.types.actions
 
-        out["actions"] = capo_bedrock_agentcore_control.types.actions.deserialize_json(
+        out["actions"] = capo_bedrock_agentcore_control.types.actions._deserialize_json(
             data["actions"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
         import capo_bedrock_agentcore_control.types.gateway_rule_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.gateway_rule_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.gateway_rule_status._deserialize_json(
                 data["status"]
             )
         )
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
         import capo_bedrock_agentcore_control.types.system_managed_block
 
         out["system"] = (
-            capo_bedrock_agentcore_control.types.system_managed_block.deserialize_json(
+            capo_bedrock_agentcore_control.types.system_managed_block._deserialize_json(
                 data["system"]
             )
         )
@@ -121,19 +121,19 @@ def deserialize_json(data: dict) -> UpdateGatewayRuleResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateGatewayRuleResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateGatewayRuleResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_bedrock_agentcore_control.types.actions
 
-        out["actions"] = capo_bedrock_agentcore_control.types.actions.redact_sensitive(
+        out["actions"] = capo_bedrock_agentcore_control.types.actions._redact_sensitive(
             value["actions"]
         )
     return out

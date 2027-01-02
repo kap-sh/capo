@@ -29,7 +29,7 @@ class LogPattern(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogPattern:
+def _deserialize_aws_json_1_1(data: dict) -> LogPattern:
     out: LogPattern = {}  # type: ignore[typeddict-item]
     if data.get("PatternSetName") is not None:
         out["pattern_set_name"] = data["PatternSetName"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogPattern:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LogPattern:
+def _deserialize_cbor(data: dict) -> LogPattern:
     out: LogPattern = {}  # type: ignore[typeddict-item]
     if data.get("PatternSetName") is not None:
         out["pattern_set_name"] = data["PatternSetName"]

@@ -31,7 +31,7 @@ class ConfiguredTableAnalysisRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfiguredTableAnalysisRule:
+def _deserialize_json(data: dict) -> ConfiguredTableAnalysisRule:
     out: ConfiguredTableAnalysisRule = {}  # type: ignore[typeddict-item]
     if data.get("configuredTableId") is not None:
         out["configured_table_id"] = data["configuredTableId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAnalysisRule:
         import capo_cleanrooms.types.configured_table_analysis_rule_policy
 
         out["policy"] = (
-            capo_cleanrooms.types.configured_table_analysis_rule_policy.deserialize_json(
+            capo_cleanrooms.types.configured_table_analysis_rule_policy._deserialize_json(
                 data["policy"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAnalysisRule:
         import capo_cleanrooms.types.configured_table_analysis_rule_type
 
         out["type"] = (
-            capo_cleanrooms.types.configured_table_analysis_rule_type.deserialize_json(
+            capo_cleanrooms.types.configured_table_analysis_rule_type._deserialize_json(
                 data["type"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAnalysisRule:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ConfiguredTableAnalysisRule:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:

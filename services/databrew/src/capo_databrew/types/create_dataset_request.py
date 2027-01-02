@@ -27,30 +27,32 @@ class CreateDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDatasetRequest) -> dict:
+def _serialize_json(value: CreateDatasetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "format" in value:
         import capo_databrew.types.input_format
 
-        out["Format"] = capo_databrew.types.input_format.serialize_json(value["format"])
+        out["Format"] = capo_databrew.types.input_format._serialize_json(
+            value["format"]
+        )
     if "format_options" in value:
         import capo_databrew.types.format_options
 
-        out["FormatOptions"] = capo_databrew.types.format_options.serialize_json(
+        out["FormatOptions"] = capo_databrew.types.format_options._serialize_json(
             value["format_options"]
         )
     import capo_databrew.types.input
 
-    out["Input"] = capo_databrew.types.input.serialize_json(value["input"])
+    out["Input"] = capo_databrew.types.input._serialize_json(value["input"])
     if "path_options" in value:
         import capo_databrew.types.path_options
 
-        out["PathOptions"] = capo_databrew.types.path_options.serialize_json(
+        out["PathOptions"] = capo_databrew.types.path_options._serialize_json(
             value["path_options"]
         )
     if "tags" in value:
         import capo_databrew.types.tag_map
 
-        out["Tags"] = capo_databrew.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_databrew.types.tag_map._serialize_json(value["tags"])
     return out

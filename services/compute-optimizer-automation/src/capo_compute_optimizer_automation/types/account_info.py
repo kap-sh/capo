@@ -31,7 +31,7 @@ class AccountInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AccountInfo:
+def _deserialize_aws_json_1_0(data: dict) -> AccountInfo:
     out: AccountInfo = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types.enrollment_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.enrollment_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.enrollment_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_aws_json_1_0(
                 data["organizationRuleMode"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode_source
 
         out["organization_rule_mode_source"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode_source.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode_source._deserialize_aws_json_1_0(
                 data["organizationRuleModeSource"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastUpdatedTimestamp"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> AccountInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AccountInfo:
+def _deserialize_cbor(data: dict) -> AccountInfo:
     out: AccountInfo = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types.enrollment_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.enrollment_status.deserialize_cbor(
+            capo_compute_optimizer_automation.types.enrollment_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -120,7 +120,7 @@ def deserialize_cbor(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_cbor(
                 data["organizationRuleMode"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types.organization_rule_mode_source
 
         out["organization_rule_mode_source"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode_source.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode_source._deserialize_cbor(
                 data["organizationRuleModeSource"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_cbor(data: dict) -> AccountInfo:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_cbor(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_cbor(
                 data["lastUpdatedTimestamp"]
             )
         )

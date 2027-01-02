@@ -13,7 +13,7 @@ class RecommendationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> RecommendationSummary:
     out: RecommendationSummary = {}  # type: ignore[typeddict-item]
     if data.get("group") is not None:
         out["group"] = data["group"]

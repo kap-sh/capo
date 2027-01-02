@@ -19,13 +19,13 @@ class GetRulesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRulesResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetRulesResult:
     out: GetRulesResult = {}  # type: ignore[typeddict-item]
     if data.get("ruleDetails") is not None:
         import capo_frauddetector.types.rule_detail_list
 
         out["rule_details"] = (
-            capo_frauddetector.types.rule_detail_list.deserialize_aws_json_1_1(
+            capo_frauddetector.types.rule_detail_list._deserialize_aws_json_1_1(
                 data["ruleDetails"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetRulesResult:
     return out
 
 
-def redact_sensitive(value: GetRulesResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetRulesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rule_details" in value:
         import capo_frauddetector.types.rule_detail_list
 
         out["rule_details"] = (
-            capo_frauddetector.types.rule_detail_list.redact_sensitive(
+            capo_frauddetector.types.rule_detail_list._redact_sensitive(
                 value["rule_details"]
             )
         )

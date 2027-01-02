@@ -11,9 +11,9 @@ GroupingRecommendationRejectionReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupingRecommendationRejectionReason) -> str:
+def _serialize_json(value: GroupingRecommendationRejectionReason) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GroupingRecommendationRejectionReason:
+def _deserialize_json(data: str) -> GroupingRecommendationRejectionReason:
     return cast(GroupingRecommendationRejectionReason, data)

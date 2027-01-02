@@ -17,14 +17,14 @@ class ContractIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContractIdentifier) -> dict:
+def _serialize_json(value: ContractIdentifier) -> dict:
     out: dict = {}
     out["network"] = value["network"]
     out["contractAddress"] = value["contract_address"]
     return out
 
 
-def deserialize_json(data: dict) -> ContractIdentifier:
+def _deserialize_json(data: dict) -> ContractIdentifier:
     out: ContractIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("network") is not None:
         out["network"] = data["network"]

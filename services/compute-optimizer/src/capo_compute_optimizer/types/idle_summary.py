@@ -17,13 +17,13 @@ class IdleSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdleSummary:
+def _deserialize_aws_json_1_0(data: dict) -> IdleSummary:
     out: IdleSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.idle_finding
 
         out["name"] = (
-            capo_compute_optimizer.types.idle_finding.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_finding._deserialize_aws_json_1_0(
                 data["name"]
             )
         )
@@ -35,12 +35,12 @@ def deserialize_aws_json_1_0(data: dict) -> IdleSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdleSummary:
+def _deserialize_cbor(data: dict) -> IdleSummary:
     out: IdleSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         import capo_compute_optimizer.types.idle_finding
 
-        out["name"] = capo_compute_optimizer.types.idle_finding.deserialize_cbor(
+        out["name"] = capo_compute_optimizer.types.idle_finding._deserialize_cbor(
             data["name"]
         )
     if data.get("value") is not None:

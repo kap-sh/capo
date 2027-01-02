@@ -13,5 +13,5 @@ PoiDensity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PoiDensity) -> str:
+def _serialize_json(value: PoiDensity) -> str:
     return value

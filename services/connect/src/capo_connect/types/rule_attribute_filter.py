@@ -23,13 +23,13 @@ class RuleAttributeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleAttributeFilter) -> dict:
+def _serialize_json(value: RuleAttributeFilter) -> dict:
     out: dict = {}
     if "or_conditions" in value:
         import capo_connect.types.rule_attribute_or_condition_list
 
         out["OrConditions"] = (
-            capo_connect.types.rule_attribute_or_condition_list.serialize_json(
+            capo_connect.types.rule_attribute_or_condition_list._serialize_json(
                 value["or_conditions"]
             )
         )
@@ -37,14 +37,14 @@ def serialize_json(value: RuleAttributeFilter) -> dict:
         import capo_connect.types.rule_attribute_and_condition
 
         out["AndCondition"] = (
-            capo_connect.types.rule_attribute_and_condition.serialize_json(
+            capo_connect.types.rule_attribute_and_condition._serialize_json(
                 value["and_condition"]
             )
         )
     if "tag_condition" in value:
         import capo_connect.types.tag_condition
 
-        out["TagCondition"] = capo_connect.types.tag_condition.serialize_json(
+        out["TagCondition"] = capo_connect.types.tag_condition._serialize_json(
             value["tag_condition"]
         )
     return out

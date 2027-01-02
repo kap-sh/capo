@@ -9,24 +9,24 @@ Relays: TypeAlias = list["capo_mailmanager.types.relay.Relay"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> Relays:
+def _deserialize_aws_json_1_0(data: list) -> Relays:
     import capo_mailmanager.types.relay
 
     out: Relays = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.relay.deserialize_aws_json_1_0(item))
+        out.append(capo_mailmanager.types.relay._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Relays:
+def _deserialize_cbor(data: list) -> Relays:
     import capo_mailmanager.types.relay
 
     out: Relays = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.relay.deserialize_cbor(item))
+        out.append(capo_mailmanager.types.relay._deserialize_cbor(item))
     return out

@@ -26,12 +26,12 @@ class PutLinkFlowsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutLinkFlowsRequest) -> dict:
+def _serialize_json(value: PutLinkFlowsRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["lockToken"] = value["lock_token"]
     import capo_rtbfabric.types.flow_list
 
-    out["flows"] = capo_rtbfabric.types.flow_list.serialize_json(value["flows"])
+    out["flows"] = capo_rtbfabric.types.flow_list._serialize_json(value["flows"])
     return out

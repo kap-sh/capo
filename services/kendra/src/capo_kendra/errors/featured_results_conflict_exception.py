@@ -22,7 +22,7 @@ class FeaturedResultsConflictException_(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsConflictException_:
+def _deserialize_aws_json_1_1(data: dict) -> FeaturedResultsConflictException_:
     out: FeaturedResultsConflictException_ = {}  # type: ignore[typeddict-item]
     if data.get("Message") is not None:
         out["message"] = data["Message"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> FeaturedResultsConflictException_:
         import capo_kendra.types.conflicting_items
 
         out["conflicting_items"] = (
-            capo_kendra.types.conflicting_items.deserialize_aws_json_1_1(
+            capo_kendra.types.conflicting_items._deserialize_aws_json_1_1(
                 data["ConflictingItems"]
             )
         )
@@ -60,7 +60,7 @@ class FeaturedResultsConflictException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_1(
+    def _from_aws_json_1_1(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "FeaturedResultsConflictException":
-        return cls(deserialize_aws_json_1_1(data), message, response=response)
+        return cls(_deserialize_aws_json_1_1(data), message, response=response)

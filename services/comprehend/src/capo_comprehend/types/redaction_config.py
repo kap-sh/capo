@@ -24,13 +24,13 @@ class RedactionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedactionConfig) -> dict:
+def _serialize_aws_json_1_1(value: RedactionConfig) -> dict:
     out: dict = {}
     if "pii_entity_types" in value:
         import capo_comprehend.types.list_of_pii_entity_types
 
         out["PiiEntityTypes"] = (
-            capo_comprehend.types.list_of_pii_entity_types.serialize_aws_json_1_1(
+            capo_comprehend.types.list_of_pii_entity_types._serialize_aws_json_1_1(
                 value["pii_entity_types"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: RedactionConfig) -> dict:
         import capo_comprehend.types.pii_entities_detection_mask_mode
 
         out["MaskMode"] = (
-            capo_comprehend.types.pii_entities_detection_mask_mode.serialize_aws_json_1_1(
+            capo_comprehend.types.pii_entities_detection_mask_mode._serialize_aws_json_1_1(
                 value["mask_mode"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_aws_json_1_1(value: RedactionConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedactionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RedactionConfig:
     out: RedactionConfig = {}  # type: ignore[typeddict-item]
     if data.get("PiiEntityTypes") is not None:
         import capo_comprehend.types.list_of_pii_entity_types
 
         out["pii_entity_types"] = (
-            capo_comprehend.types.list_of_pii_entity_types.deserialize_aws_json_1_1(
+            capo_comprehend.types.list_of_pii_entity_types._deserialize_aws_json_1_1(
                 data["PiiEntityTypes"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedactionConfig:
         import capo_comprehend.types.pii_entities_detection_mask_mode
 
         out["mask_mode"] = (
-            capo_comprehend.types.pii_entities_detection_mask_mode.deserialize_aws_json_1_1(
+            capo_comprehend.types.pii_entities_detection_mask_mode._deserialize_aws_json_1_1(
                 data["MaskMode"]
             )
         )
@@ -71,13 +71,13 @@ def deserialize_aws_json_1_1(data: dict) -> RedactionConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RedactionConfig) -> dict:
+def _serialize_cbor(value: RedactionConfig) -> dict:
     out: dict = {}
     if "pii_entity_types" in value:
         import capo_comprehend.types.list_of_pii_entity_types
 
         out["PiiEntityTypes"] = (
-            capo_comprehend.types.list_of_pii_entity_types.serialize_cbor(
+            capo_comprehend.types.list_of_pii_entity_types._serialize_cbor(
                 value["pii_entity_types"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_cbor(value: RedactionConfig) -> dict:
         import capo_comprehend.types.pii_entities_detection_mask_mode
 
         out["MaskMode"] = (
-            capo_comprehend.types.pii_entities_detection_mask_mode.serialize_cbor(
+            capo_comprehend.types.pii_entities_detection_mask_mode._serialize_cbor(
                 value["mask_mode"]
             )
         )
@@ -94,13 +94,13 @@ def serialize_cbor(value: RedactionConfig) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> RedactionConfig:
+def _deserialize_cbor(data: dict) -> RedactionConfig:
     out: RedactionConfig = {}  # type: ignore[typeddict-item]
     if data.get("PiiEntityTypes") is not None:
         import capo_comprehend.types.list_of_pii_entity_types
 
         out["pii_entity_types"] = (
-            capo_comprehend.types.list_of_pii_entity_types.deserialize_cbor(
+            capo_comprehend.types.list_of_pii_entity_types._deserialize_cbor(
                 data["PiiEntityTypes"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> RedactionConfig:
         import capo_comprehend.types.pii_entities_detection_mask_mode
 
         out["mask_mode"] = (
-            capo_comprehend.types.pii_entities_detection_mask_mode.deserialize_cbor(
+            capo_comprehend.types.pii_entities_detection_mask_mode._deserialize_cbor(
                 data["MaskMode"]
             )
         )

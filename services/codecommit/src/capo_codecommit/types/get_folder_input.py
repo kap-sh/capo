@@ -20,7 +20,7 @@ class GetFolderInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFolderInput) -> dict:
+def _serialize_aws_json_1_1(value: GetFolderInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     if "commit_specifier" in value:

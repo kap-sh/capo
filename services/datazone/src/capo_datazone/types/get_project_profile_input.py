@@ -17,6 +17,6 @@ class GetProjectProfileInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetProjectProfileInput) -> dict:
+def _serialize_json(value: GetProjectProfileInput) -> dict:
     out: dict = {}
     return out

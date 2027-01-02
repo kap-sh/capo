@@ -53,7 +53,7 @@ class UpdateDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
         import capo_sagemaker.types.user_settings
 
         out["DefaultUserSettings"] = (
-            capo_sagemaker.types.user_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.user_settings._serialize_aws_json_1_1(
                 value["default_user_settings"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
         import capo_sagemaker.types.domain_settings_for_update
 
         out["DomainSettingsForUpdate"] = (
-            capo_sagemaker.types.domain_settings_for_update.serialize_aws_json_1_1(
+            capo_sagemaker.types.domain_settings_for_update._serialize_aws_json_1_1(
                 value["domain_settings_for_update"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
         import capo_sagemaker.types.app_security_group_management
 
         out["AppSecurityGroupManagement"] = (
-            capo_sagemaker.types.app_security_group_management.serialize_aws_json_1_1(
+            capo_sagemaker.types.app_security_group_management._serialize_aws_json_1_1(
                 value["app_security_group_management"]
             )
         )
@@ -85,21 +85,21 @@ def serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
         import capo_sagemaker.types.default_space_settings
 
         out["DefaultSpaceSettings"] = (
-            capo_sagemaker.types.default_space_settings.serialize_aws_json_1_1(
+            capo_sagemaker.types.default_space_settings._serialize_aws_json_1_1(
                 value["default_space_settings"]
             )
         )
     if "subnet_ids" in value:
         import capo_sagemaker.types.subnets
 
-        out["SubnetIds"] = capo_sagemaker.types.subnets.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_sagemaker.types.subnets._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "app_network_access_type" in value:
         import capo_sagemaker.types.app_network_access_type
 
         out["AppNetworkAccessType"] = (
-            capo_sagemaker.types.app_network_access_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.app_network_access_type._serialize_aws_json_1_1(
                 value["app_network_access_type"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
         import capo_sagemaker.types.tag_propagation
 
         out["TagPropagation"] = (
-            capo_sagemaker.types.tag_propagation.serialize_aws_json_1_1(
+            capo_sagemaker.types.tag_propagation._serialize_aws_json_1_1(
                 value["tag_propagation"]
             )
         )
@@ -115,7 +115,7 @@ def serialize_aws_json_1_1(value: UpdateDomainRequest) -> dict:
         import capo_sagemaker.types.home_efs_file_system_creation
 
         out["HomeEfsFileSystemCreation"] = (
-            capo_sagemaker.types.home_efs_file_system_creation.serialize_aws_json_1_1(
+            capo_sagemaker.types.home_efs_file_system_creation._serialize_aws_json_1_1(
                 value["home_efs_file_system_creation"]
             )
         )

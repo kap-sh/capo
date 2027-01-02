@@ -9,9 +9,9 @@ DeploymentTarget: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentTarget) -> str:
+def _serialize_aws_json_1_1(value: DeploymentTarget) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> DeploymentTarget:
+def _deserialize_aws_json_1_1(data: str) -> DeploymentTarget:
     return cast(DeploymentTarget, data)

@@ -14,7 +14,7 @@ class GetCustomActionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomActionRequest) -> dict:
+def _serialize_json(value: GetCustomActionRequest) -> dict:
     out: dict = {}
     out["CustomActionArn"] = value["custom_action_arn"]
     return out

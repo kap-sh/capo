@@ -16,13 +16,13 @@ class ListReportsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListReportsResponse:
+def _deserialize_json(data: dict) -> ListReportsResponse:
     out: ListReportsResponse = {}  # type: ignore[typeddict-item]
     if data.get("reportGenerationResults") is not None:
         import capo_resiliencehubv2.types.report_generation_result_list
 
         out["report_generation_results"] = (
-            capo_resiliencehubv2.types.report_generation_result_list.deserialize_json(
+            capo_resiliencehubv2.types.report_generation_result_list._deserialize_json(
                 data["reportGenerationResults"]
             )
         )

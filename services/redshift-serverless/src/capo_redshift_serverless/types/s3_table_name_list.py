@@ -11,9 +11,9 @@ S3TableNameList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3TableNameList) -> list:
+def _serialize_aws_json_1_1(value: S3TableNameList) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> S3TableNameList:
+def _deserialize_aws_json_1_1(data: list) -> S3TableNameList:
     return [item for item in data if item is not None]

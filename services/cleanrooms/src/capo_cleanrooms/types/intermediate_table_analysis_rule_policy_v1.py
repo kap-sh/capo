@@ -21,7 +21,7 @@ IntermediateTableAnalysisRulePolicyV1: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntermediateTableAnalysisRulePolicyV1) -> dict:
+def _serialize_json(value: IntermediateTableAnalysisRulePolicyV1) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntermediateTableAnalysisRulePolicyV1: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: IntermediateTableAnalysisRulePolicyV1) -> dict:
         import capo_cleanrooms.types.intermediate_table_analysis_rule_custom
 
         return {
-            "custom": capo_cleanrooms.types.intermediate_table_analysis_rule_custom.serialize_json(
+            "custom": capo_cleanrooms.types.intermediate_table_analysis_rule_custom._serialize_json(
                 value["custom"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: IntermediateTableAnalysisRulePolicyV1) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> IntermediateTableAnalysisRulePolicyV1:
+def _deserialize_json(data: dict) -> IntermediateTableAnalysisRulePolicyV1:
     if data.get("custom") is not None:
         import capo_cleanrooms.types.intermediate_table_analysis_rule_custom
 
         return {
-            "custom": capo_cleanrooms.types.intermediate_table_analysis_rule_custom.deserialize_json(
+            "custom": capo_cleanrooms.types.intermediate_table_analysis_rule_custom._deserialize_json(
                 data["custom"]
             )
         }

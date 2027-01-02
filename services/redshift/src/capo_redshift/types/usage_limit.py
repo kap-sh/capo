@@ -42,7 +42,7 @@ class UsageLimit(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UsageLimit:
+def _deserialize_query(el: Element) -> UsageLimit:
     out: UsageLimit = {}  # type: ignore[typeddict-item]
     child_usage_limit_id = el.find("UsageLimitId")
     if child_usage_limit_id is not None:
@@ -55,7 +55,7 @@ def deserialize_query(el: Element) -> UsageLimit:
         import capo_redshift.types.usage_limit_feature_type
 
         out["feature_type"] = (
-            capo_redshift.types.usage_limit_feature_type.deserialize_query(
+            capo_redshift.types.usage_limit_feature_type._deserialize_query(
                 child_feature_type
             )
         )
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> UsageLimit:
         import capo_redshift.types.usage_limit_limit_type
 
         out["limit_type"] = (
-            capo_redshift.types.usage_limit_limit_type.deserialize_query(
+            capo_redshift.types.usage_limit_limit_type._deserialize_query(
                 child_limit_type
             )
         )
@@ -75,7 +75,7 @@ def deserialize_query(el: Element) -> UsageLimit:
     if child_period is not None:
         import capo_redshift.types.usage_limit_period
 
-        out["period"] = capo_redshift.types.usage_limit_period.deserialize_query(
+        out["period"] = capo_redshift.types.usage_limit_period._deserialize_query(
             child_period
         )
     child_breach_action = el.find("BreachAction")
@@ -83,7 +83,7 @@ def deserialize_query(el: Element) -> UsageLimit:
         import capo_redshift.types.usage_limit_breach_action
 
         out["breach_action"] = (
-            capo_redshift.types.usage_limit_breach_action.deserialize_query(
+            capo_redshift.types.usage_limit_breach_action._deserialize_query(
                 child_breach_action
             )
         )
@@ -91,5 +91,5 @@ def deserialize_query(el: Element) -> UsageLimit:
     if child_tags is not None:
         import capo_redshift.types.tag_list
 
-        out["tags"] = capo_redshift.types.tag_list.deserialize_query(child_tags)
+        out["tags"] = capo_redshift.types.tag_list._deserialize_query(child_tags)
     return out

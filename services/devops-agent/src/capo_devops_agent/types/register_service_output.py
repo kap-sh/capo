@@ -25,7 +25,7 @@ class RegisterServiceOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterServiceOutput:
+def _deserialize_json(data: dict) -> RegisterServiceOutput:
     out: RegisterServiceOutput = {}  # type: ignore[typeddict-item]
     if data.get("serviceId") is not None:
         out["service_id"] = data["serviceId"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> RegisterServiceOutput:
         import capo_devops_agent.types.additional_service_registration_step
 
         out["additional_step"] = (
-            capo_devops_agent.types.additional_service_registration_step.deserialize_json(
+            capo_devops_agent.types.additional_service_registration_step._deserialize_json(
                 data["additionalStep"]
             )
         )
@@ -42,5 +42,5 @@ def deserialize_json(data: dict) -> RegisterServiceOutput:
     if data.get("tags") is not None:
         import capo_devops_agent.types.tags
 
-        out["tags"] = capo_devops_agent.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_devops_agent.types.tags._deserialize_json(data["tags"])
     return out

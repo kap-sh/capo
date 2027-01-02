@@ -19,12 +19,12 @@ class DependencyConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DependencyConfig) -> dict:
+def _serialize_json(value: DependencyConfig) -> dict:
     out: dict = {}
     import capo_application_signals.types.attributes
 
     out["DependencyKeyAttributes"] = (
-        capo_application_signals.types.attributes.serialize_json(
+        capo_application_signals.types.attributes._serialize_json(
             value["dependency_key_attributes"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_json(value: DependencyConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DependencyConfig:
+def _deserialize_json(data: dict) -> DependencyConfig:
     out: DependencyConfig = {}  # type: ignore[typeddict-item]
     if data.get("DependencyKeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
         out["dependency_key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["DependencyKeyAttributes"]
             )
         )

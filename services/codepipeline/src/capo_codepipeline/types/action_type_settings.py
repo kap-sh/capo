@@ -25,7 +25,7 @@ class ActionTypeSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypeSettings) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypeSettings) -> dict:
     out: dict = {}
     if "third_party_configuration_url" in value:
         out["thirdPartyConfigurationUrl"] = value["third_party_configuration_url"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ActionTypeSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypeSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypeSettings:
     out: ActionTypeSettings = {}  # type: ignore[typeddict-item]
     if data.get("thirdPartyConfigurationUrl") is not None:
         out["third_party_configuration_url"] = data["thirdPartyConfigurationUrl"]
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypeSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypeSettings) -> dict:
+def _serialize_cbor(value: ActionTypeSettings) -> dict:
     out: dict = {}
     if "third_party_configuration_url" in value:
         out["thirdPartyConfigurationUrl"] = value["third_party_configuration_url"]
@@ -65,7 +65,7 @@ def serialize_cbor(value: ActionTypeSettings) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypeSettings:
+def _deserialize_cbor(data: dict) -> ActionTypeSettings:
     out: ActionTypeSettings = {}  # type: ignore[typeddict-item]
     if data.get("thirdPartyConfigurationUrl") is not None:
         out["third_party_configuration_url"] = data["thirdPartyConfigurationUrl"]

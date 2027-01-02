@@ -19,14 +19,14 @@ class UpdateSettingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSettingsInput) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSettingsInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     import capo_coda.types.session_context_mapping
 
     out["SessionContextMapping"] = (
-        capo_coda.types.session_context_mapping.serialize_aws_json_1_0(
+        capo_coda.types.session_context_mapping._serialize_aws_json_1_0(
             value["session_context_mapping"]
         )
     )

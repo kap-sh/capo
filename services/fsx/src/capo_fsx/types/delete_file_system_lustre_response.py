@@ -17,14 +17,14 @@ class DeleteFileSystemLustreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemLustreResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteFileSystemLustreResponse:
     out: DeleteFileSystemLustreResponse = {}  # type: ignore[typeddict-item]
     if data.get("FinalBackupId") is not None:
         out["final_backup_id"] = data["FinalBackupId"]
     if data.get("FinalBackupTags") is not None:
         import capo_fsx.types.tags
 
-        out["final_backup_tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(
+        out["final_backup_tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(
             data["FinalBackupTags"]
         )
     return out

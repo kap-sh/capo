@@ -16,13 +16,13 @@ class GetAppAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppAuthorizationResponse:
+def _deserialize_json(data: dict) -> GetAppAuthorizationResponse:
     out: GetAppAuthorizationResponse = {}  # type: ignore[typeddict-item]
     if data.get("appAuthorization") is not None:
         import capo_appfabric.types.app_authorization
 
         out["app_authorization"] = (
-            capo_appfabric.types.app_authorization.deserialize_json(
+            capo_appfabric.types.app_authorization._deserialize_json(
                 data["appAuthorization"]
             )
         )

@@ -11,12 +11,12 @@ PermissionSetSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PermissionSetSummaryList:
+def _deserialize_cbor(data: list) -> PermissionSetSummaryList:
     import capo_assurance.types.permission_set_summary
 
     out: PermissionSetSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_assurance.types.permission_set_summary.deserialize_cbor(item))
+        out.append(capo_assurance.types.permission_set_summary._deserialize_cbor(item))
     return out

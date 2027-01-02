@@ -19,13 +19,13 @@ class ListProviderServicesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProviderServicesOutput:
+def _deserialize_json(data: dict) -> ListProviderServicesOutput:
     out: ListProviderServicesOutput = {}  # type: ignore[typeddict-item]
     if data.get("providerServiceSummaries") is not None:
         import capo_entityresolution.types.provider_service_list
 
         out["provider_service_summaries"] = (
-            capo_entityresolution.types.provider_service_list.deserialize_json(
+            capo_entityresolution.types.provider_service_list._deserialize_json(
                 data["providerServiceSummaries"]
             )
         )

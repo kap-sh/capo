@@ -22,7 +22,7 @@ class GetDiscoveredResourceCountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDiscoveredResourceCountsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDiscoveredResourceCountsResponse:
     out: GetDiscoveredResourceCountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("totalDiscoveredResources") is not None:
         out["total_discovered_resources"] = data["totalDiscoveredResources"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetDiscoveredResourceCountsResponse:
         import capo_config_service.types.resource_counts
 
         out["resource_counts"] = (
-            capo_config_service.types.resource_counts.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_counts._deserialize_aws_json_1_1(
                 data["resourceCounts"]
             )
         )

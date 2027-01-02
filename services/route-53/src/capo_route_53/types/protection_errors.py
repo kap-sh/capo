@@ -13,19 +13,19 @@ ProtectionErrors: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ProtectionErrors:
+def _deserialize_xml(el: Element) -> ProtectionErrors:
     import capo_route_53.types.protection_error
 
     out: ProtectionErrors = []
     for child in el.findall("ProtectionError"):
-        out.append(capo_route_53.types.protection_error.deserialize_xml(child))
+        out.append(capo_route_53.types.protection_error._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ProtectionErrors:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ProtectionErrors:
     import capo_route_53.types.protection_error
 
     out: ProtectionErrors = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.protection_error.deserialize_xml(child))
+        out.append(capo_route_53.types.protection_error._deserialize_xml(child))
     return out

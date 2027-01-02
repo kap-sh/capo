@@ -13,21 +13,21 @@ CostFilters: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: CostFilters) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: CostFilters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_budgets.types.dimension_values
 
-        out[key] = capo_budgets.types.dimension_values.serialize_aws_json_1_1(value)
+        out[key] = capo_budgets.types.dimension_values._serialize_aws_json_1_1(value)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CostFilters:
+def _deserialize_aws_json_1_1(data: dict) -> CostFilters:
     out: CostFilters = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_budgets.types.dimension_values
 
-        out[key] = capo_budgets.types.dimension_values.deserialize_aws_json_1_1(value)
+        out[key] = capo_budgets.types.dimension_values._deserialize_aws_json_1_1(value)
     return out

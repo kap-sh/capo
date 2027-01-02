@@ -11,7 +11,7 @@ class StartTag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartTag) -> dict:
+def _serialize_json(value: StartTag) -> dict:
     out: dict = {}
     out["TimeOffset"] = (
         "NaN"
@@ -27,7 +27,7 @@ def serialize_json(value: StartTag) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StartTag:
+def _deserialize_json(data: dict) -> StartTag:
     out: StartTag = {}  # type: ignore[typeddict-item]
     if data.get("TimeOffset") is not None:
         out["time_offset"] = float(data["TimeOffset"])

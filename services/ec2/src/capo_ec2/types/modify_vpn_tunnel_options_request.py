@@ -29,7 +29,7 @@ class ModifyVpnTunnelOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVpnTunnelOptionsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -45,7 +45,7 @@ def serialize_ec2_query(
     if "tunnel_options" in value:
         import capo_ec2.types.modify_vpn_tunnel_options_specification
 
-        capo_ec2.types.modify_vpn_tunnel_options_specification.serialize_ec2_query(
+        capo_ec2.types.modify_vpn_tunnel_options_specification._serialize_ec2_query(
             value["tunnel_options"], pairs, f"{key_prefix}TunnelOptions"
         )
     if "dry_run" in value:
@@ -63,7 +63,7 @@ def serialize_ec2_query(
         )
 
 
-def redact_sensitive(value: ModifyVpnTunnelOptionsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyVpnTunnelOptionsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tunnel_options" in value:
         out["tunnel_options"] = "*** Sensitive Data Redacted ***"

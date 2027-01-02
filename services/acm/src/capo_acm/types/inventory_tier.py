@@ -10,9 +10,9 @@ InventoryTier: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryTier) -> str:
+def _serialize_aws_json_1_1(value: InventoryTier) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InventoryTier:
+def _deserialize_aws_json_1_1(data: str) -> InventoryTier:
     return cast(InventoryTier, data)

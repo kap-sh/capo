@@ -32,7 +32,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidPaginationToken":
-            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken.from_aws_json_1_1(
+            raise capo_health.errors.invalid_pagination_token.InvalidPaginationToken._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -44,7 +44,7 @@ def handle_response(
 ) -> (
     capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse
 ):
-    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -55,7 +55,7 @@ async def async_handle_response(
 ) -> (
     capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse
 ):
-    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_event_aggregates_response.DescribeEventAggregatesResponse = capo_health.types.describe_event_aggregates_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -106,7 +106,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSHealth_20160804.DescribeEventAggregates"
     body: bytes | None = json.dumps(
-        capo_health.types.describe_event_aggregates_request.serialize_aws_json_1_1(
+        capo_health.types.describe_event_aggregates_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

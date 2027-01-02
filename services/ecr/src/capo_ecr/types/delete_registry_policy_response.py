@@ -17,7 +17,7 @@ class DeleteRegistryPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteRegistryPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteRegistryPolicyResponse:
     out: DeleteRegistryPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]

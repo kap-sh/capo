@@ -35,20 +35,20 @@ class BrokerInstanceOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BrokerInstanceOption:
+def _deserialize_json(data: dict) -> BrokerInstanceOption:
     out: BrokerInstanceOption = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZones") is not None:
         import capo_mq.types.__list_of_availability_zone
 
         out["availability_zones"] = (
-            capo_mq.types.__list_of_availability_zone.deserialize_json(
+            capo_mq.types.__list_of_availability_zone._deserialize_json(
                 data["availabilityZones"]
             )
         )
     if data.get("engineType") is not None:
         import capo_mq.types.engine_type
 
-        out["engine_type"] = capo_mq.types.engine_type.deserialize_json(
+        out["engine_type"] = capo_mq.types.engine_type._deserialize_json(
             data["engineType"]
         )
     if data.get("hostInstanceType") is not None:
@@ -56,14 +56,14 @@ def deserialize_json(data: dict) -> BrokerInstanceOption:
     if data.get("storageType") is not None:
         import capo_mq.types.broker_storage_type
 
-        out["storage_type"] = capo_mq.types.broker_storage_type.deserialize_json(
+        out["storage_type"] = capo_mq.types.broker_storage_type._deserialize_json(
             data["storageType"]
         )
     if data.get("supportedDeploymentModes") is not None:
         import capo_mq.types.__list_of_deployment_mode
 
         out["supported_deployment_modes"] = (
-            capo_mq.types.__list_of_deployment_mode.deserialize_json(
+            capo_mq.types.__list_of_deployment_mode._deserialize_json(
                 data["supportedDeploymentModes"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> BrokerInstanceOption:
         import capo_mq.types.__list_of__string
 
         out["supported_engine_versions"] = (
-            capo_mq.types.__list_of__string.deserialize_json(
+            capo_mq.types.__list_of__string._deserialize_json(
                 data["supportedEngineVersions"]
             )
         )

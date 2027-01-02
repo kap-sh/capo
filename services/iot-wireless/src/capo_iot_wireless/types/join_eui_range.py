@@ -9,9 +9,9 @@ JoinEuiRange: TypeAlias = list["capo_iot_wireless.types.join_eui.JoinEui"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinEuiRange) -> list:
+def _serialize_json(value: JoinEuiRange) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> JoinEuiRange:
+def _deserialize_json(data: list) -> JoinEuiRange:
     return [item for item in data if item is not None]

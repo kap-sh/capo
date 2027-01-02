@@ -30,7 +30,7 @@ class UpdateDimensionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDimensionResponse:
+def _deserialize_json(data: dict) -> UpdateDimensionResponse:
     out: UpdateDimensionResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -39,23 +39,23 @@ def deserialize_json(data: dict) -> UpdateDimensionResponse:
     if data.get("type") is not None:
         import capo_iot.types.dimension_type
 
-        out["type"] = capo_iot.types.dimension_type.deserialize_json(data["type"])
+        out["type"] = capo_iot.types.dimension_type._deserialize_json(data["type"])
     if data.get("stringValues") is not None:
         import capo_iot.types.dimension_string_values
 
-        out["string_values"] = capo_iot.types.dimension_string_values.deserialize_json(
+        out["string_values"] = capo_iot.types.dimension_string_values._deserialize_json(
             data["stringValues"]
         )
     if data.get("creationDate") is not None:
         import capo_iot.types.timestamp
 
-        out["creation_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_iot.types.timestamp._deserialize_json(
             data["creationDate"]
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.timestamp
 
-        out["last_modified_date"] = capo_iot.types.timestamp.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.timestamp._deserialize_json(
             data["lastModifiedDate"]
         )
     return out

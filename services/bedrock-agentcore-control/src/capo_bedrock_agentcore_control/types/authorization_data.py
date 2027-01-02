@@ -21,12 +21,12 @@ AuthorizationData: TypeAlias = AuthorizationDataOauth2Member | UnknownUnionMembe
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuthorizationData:
+def _deserialize_json(data: dict) -> AuthorizationData:
     if data.get("oauth2") is not None:
         import capo_bedrock_agentcore_control.types.o_auth2_authorization_data
 
         return {
-            "oauth2": capo_bedrock_agentcore_control.types.o_auth2_authorization_data.deserialize_json(
+            "oauth2": capo_bedrock_agentcore_control.types.o_auth2_authorization_data._deserialize_json(
                 data["oauth2"]
             )
         }

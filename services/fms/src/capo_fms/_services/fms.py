@@ -223,7 +223,7 @@ class FMSClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[FMSClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -306,7 +306,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAdminAccount")
         )
         input_: capo_fms.types.associate_admin_account_request.AssociateAdminAccountRequest = {
@@ -365,7 +365,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateThirdPartyFirewall")
         )
         input_: capo_fms.types.associate_third_party_firewall_request.AssociateThirdPartyFirewallRequest = {
@@ -427,7 +427,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAssociateResource")
         )
         input_: capo_fms.types.batch_associate_resource_request.BatchAssociateResourceRequest = {
@@ -489,7 +489,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDisassociateResource")
         )
         input_: capo_fms.types.batch_disassociate_resource_request.BatchDisassociateResourceRequest = {
@@ -546,7 +546,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAppsList")
         )
         input_: capo_fms.types.delete_apps_list_request.DeleteAppsListRequest = {
@@ -596,7 +596,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNotificationChannel")
         )
         input_: capo_fms.types.delete_notification_channel_request.DeleteNotificationChannelRequest = {}
@@ -654,7 +654,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePolicy")
         )
         input_: capo_fms.types.delete_policy_request.DeletePolicyRequest = {
@@ -712,7 +712,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProtocolsList")
         )
         input_: capo_fms.types.delete_protocols_list_request.DeleteProtocolsListRequest = {
@@ -769,7 +769,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourceSet")
         )
         input_: capo_fms.types.delete_resource_set_request.DeleteResourceSetRequest = {
@@ -819,7 +819,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAdminAccount")
         )
         input_: capo_fms.types.disassociate_admin_account_request.DisassociateAdminAccountRequest = {}
@@ -876,7 +876,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateThirdPartyFirewall")
         )
         input_: capo_fms.types.disassociate_third_party_firewall_request.DisassociateThirdPartyFirewallRequest = {
@@ -928,7 +928,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdminAccount")
         )
         input_: capo_fms.types.get_admin_account_request.GetAdminAccountRequest = {}
@@ -986,7 +986,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAdminScope")
         )
         input_: capo_fms.types.get_admin_scope_request.GetAdminScopeRequest = {
@@ -1046,7 +1046,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAppsList")
         )
         input_: capo_fms.types.get_apps_list_request.GetAppsListRequest = {
@@ -1109,7 +1109,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComplianceDetail")
         )
         input_: capo_fms.types.get_compliance_detail_request.GetComplianceDetailRequest = {
@@ -1162,7 +1162,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNotificationChannel")
         )
         input_: capo_fms.types.get_notification_channel_request.GetNotificationChannelRequest = {}
@@ -1217,7 +1217,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPolicy")
         )
         input_: capo_fms.types.get_policy_request.GetPolicyRequest = {
@@ -1289,7 +1289,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProtectionStatus")
         )
         input_: capo_fms.types.get_protection_status_request.GetProtectionStatusRequest = {
@@ -1359,7 +1359,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetProtocolsList")
         )
         input_: capo_fms.types.get_protocols_list_request.GetProtocolsListRequest = {
@@ -1420,7 +1420,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceSet")
         )
         input_: capo_fms.types.get_resource_set_request.GetResourceSetRequest = {
@@ -1479,7 +1479,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetThirdPartyFirewallAssociationStatus")
         )
         input_: capo_fms.types.get_third_party_firewall_association_status_request.GetThirdPartyFirewallAssociationStatusRequest = {
@@ -1543,7 +1543,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetViolationDetails")
         )
         input_: capo_fms.types.get_violation_details_request.GetViolationDetailsRequest = {
@@ -1609,7 +1609,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAdminAccountsForOrganization")
         )
         input_: capo_fms.types.list_admin_accounts_for_organization_request.ListAdminAccountsForOrganizationRequest = {}
@@ -1697,7 +1697,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAdminsManagingAccount")
         )
         input_: capo_fms.types.list_admins_managing_account_request.ListAdminsManagingAccountRequest = {}
@@ -1786,7 +1786,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAppsLists")
         )
         input_: capo_fms.types.list_apps_lists_request.ListAppsListsRequest = {
@@ -1877,7 +1877,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComplianceStatus")
         )
         input_: capo_fms.types.list_compliance_status_request.ListComplianceStatusRequest = {
@@ -1973,7 +1973,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDiscoveredResources")
         )
         input_: capo_fms.types.list_discovered_resources_request.ListDiscoveredResourcesRequest = {
@@ -2039,7 +2039,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMemberAccounts")
         )
         input_: capo_fms.types.list_member_accounts_request.ListMemberAccountsRequest = {}
@@ -2128,7 +2128,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPolicies")
         )
         input_: capo_fms.types.list_policies_request.ListPoliciesRequest = {}
@@ -2216,7 +2216,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProtocolsLists")
         )
         input_: capo_fms.types.list_protocols_lists_request.ListProtocolsListsRequest = {
@@ -2311,7 +2311,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceSetResources")
         )
         input_: capo_fms.types.list_resource_set_resources_request.ListResourceSetResourcesRequest = {
@@ -2377,7 +2377,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourceSets")
         )
         input_: capo_fms.types.list_resource_sets_request.ListResourceSetsRequest = {}
@@ -2438,7 +2438,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_fms.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2501,7 +2501,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListThirdPartyFirewallFirewallPolicies")
         )
         input_: capo_fms.types.list_third_party_firewall_firewall_policies_request.ListThirdPartyFirewallFirewallPoliciesRequest = {
@@ -2589,7 +2589,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAdminAccount")
         )
         input_: capo_fms.types.put_admin_account_request.PutAdminAccountRequest = {
@@ -2653,7 +2653,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutAppsList")
         )
         input_: capo_fms.types.put_apps_list_request.PutAppsListRequest = {
@@ -2713,7 +2713,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutNotificationChannel")
         )
         input_: capo_fms.types.put_notification_channel_request.PutNotificationChannelRequest = {
@@ -2775,7 +2775,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPolicy")
         )
         input_: capo_fms.types.put_policy_request.PutPolicyRequest = {"policy": policy}
@@ -2837,7 +2837,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutProtocolsList")
         )
         input_: capo_fms.types.put_protocols_list_request.PutProtocolsListRequest = {
@@ -2900,7 +2900,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourceSet")
         )
         input_: capo_fms.types.put_resource_set_request.PutResourceSetRequest = {
@@ -2964,7 +2964,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_fms.types.tag_resource_request.TagResourceRequest = {
@@ -3026,7 +3026,7 @@ class FMSClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_fms.types.untag_resource_request.UntagResourceRequest = {

@@ -24,7 +24,7 @@ class RedactChannelMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactChannelMessageRequest) -> dict:
+def _serialize_json(value: RedactChannelMessageRequest) -> dict:
     out: dict = {}
     if "sub_channel_id" in value:
         out["SubChannelId"] = value["sub_channel_id"]

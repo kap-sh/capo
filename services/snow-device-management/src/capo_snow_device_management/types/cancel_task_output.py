@@ -9,7 +9,7 @@ class CancelTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelTaskOutput:
+def _deserialize_json(data: dict) -> CancelTaskOutput:
     out: CancelTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]

@@ -39,7 +39,7 @@ class CreateTrailRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrailRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTrailRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["S3BucketName"] = value["s3_bucket_name"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateTrailRequest) -> dict:
     if "tags_list" in value:
         import capo_cloudtrail.types.tags_list
 
-        out["TagsList"] = capo_cloudtrail.types.tags_list.serialize_aws_json_1_1(
+        out["TagsList"] = capo_cloudtrail.types.tags_list._serialize_aws_json_1_1(
             value["tags_list"]
         )
     if "recursive_logging" in value:

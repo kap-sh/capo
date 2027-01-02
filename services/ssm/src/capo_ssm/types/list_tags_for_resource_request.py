@@ -17,12 +17,12 @@ class ListTagsForResourceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTagsForResourceRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTagsForResourceRequest) -> dict:
     out: dict = {}
     import capo_ssm.types.resource_type_for_tagging
 
     out["ResourceType"] = (
-        capo_ssm.types.resource_type_for_tagging.serialize_aws_json_1_1(
+        capo_ssm.types.resource_type_for_tagging._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )

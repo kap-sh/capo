@@ -17,11 +17,11 @@ class BatchUpdateTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchUpdateTaskRequest) -> dict:
+def _serialize_json(value: BatchUpdateTaskRequest) -> dict:
     out: dict = {}
     import capo_deadline.types.batch_update_task_items
 
-    out["tasks"] = capo_deadline.types.batch_update_task_items.serialize_json(
+    out["tasks"] = capo_deadline.types.batch_update_task_items._serialize_json(
         value["tasks"]
     )
     return out

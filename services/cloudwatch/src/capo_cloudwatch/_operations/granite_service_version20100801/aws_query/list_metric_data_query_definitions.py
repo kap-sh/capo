@@ -40,7 +40,7 @@ def handle_response(
 ) -> capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput:
     root = fromstring(response.read())
     result = root.find("ListMetricDataQueryDefinitionsResult")
-    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output.deserialize_query(
+    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -51,7 +51,7 @@ async def async_handle_response(
 ) -> capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput:
     root = fromstring(await response.aread())
     result = root.find("ListMetricDataQueryDefinitionsResult")
-    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output.deserialize_query(
+    out: capo_cloudwatch.types.list_metric_data_query_definitions_output.ListMetricDataQueryDefinitionsOutput = capo_cloudwatch.types.list_metric_data_query_definitions_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -103,7 +103,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ListMetricDataQueryDefinitions"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.list_metric_data_query_definitions_input.serialize_query(
+    capo_cloudwatch.types.list_metric_data_query_definitions_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -17,7 +17,7 @@ class GetSystemTemplateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetSystemTemplateRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetSystemTemplateRequest) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     if "revision_number" in value:

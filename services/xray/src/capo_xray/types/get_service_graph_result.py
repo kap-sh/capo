@@ -25,22 +25,22 @@ class GetServiceGraphResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetServiceGraphResult:
+def _deserialize_json(data: dict) -> GetServiceGraphResult:
     out: GetServiceGraphResult = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_xray.types.timestamp
 
-        out["start_time"] = capo_xray.types.timestamp.deserialize_json(
+        out["start_time"] = capo_xray.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_xray.types.timestamp
 
-        out["end_time"] = capo_xray.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_xray.types.timestamp._deserialize_json(data["EndTime"])
     if data.get("Services") is not None:
         import capo_xray.types.service_list
 
-        out["services"] = capo_xray.types.service_list.deserialize_json(
+        out["services"] = capo_xray.types.service_list._deserialize_json(
             data["Services"]
         )
     if data.get("ContainsOldGroupVersions") is not None:

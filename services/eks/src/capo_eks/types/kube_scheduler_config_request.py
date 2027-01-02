@@ -16,13 +16,13 @@ class KubeSchedulerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubeSchedulerConfigRequest) -> dict:
+def _serialize_json(value: KubeSchedulerConfigRequest) -> dict:
     out: dict = {}
     if "node_resources_fit" in value:
         import capo_eks.types.node_resources_fit_config
 
         out["nodeResourcesFit"] = (
-            capo_eks.types.node_resources_fit_config.serialize_json(
+            capo_eks.types.node_resources_fit_config._serialize_json(
                 value["node_resources_fit"]
             )
         )

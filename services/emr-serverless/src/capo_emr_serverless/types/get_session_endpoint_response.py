@@ -26,7 +26,7 @@ class GetSessionEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSessionEndpointResponse:
+def _deserialize_json(data: dict) -> GetSessionEndpointResponse:
     out: GetSessionEndpointResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationId") is not None:
         out["application_id"] = data["applicationId"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GetSessionEndpointResponse:
     if data.get("authTokenExpiresAt") is not None:
         import capo_emr_serverless.types.date
 
-        out["auth_token_expires_at"] = capo_emr_serverless.types.date.deserialize_json(
+        out["auth_token_expires_at"] = capo_emr_serverless.types.date._deserialize_json(
             data["authTokenExpiresAt"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> GetSessionEndpointResponse:
     return out
 
 
-def redact_sensitive(value: GetSessionEndpointResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSessionEndpointResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auth_token" in value:
         out["auth_token"] = "*** Sensitive Data Redacted ***"

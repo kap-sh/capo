@@ -21,7 +21,7 @@ class EksInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksInfo) -> dict:
+def _serialize_json(value: EksInfo) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["namespace"] = value["namespace"]
@@ -30,7 +30,7 @@ def serialize_json(value: EksInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksInfo:
+def _deserialize_json(data: dict) -> EksInfo:
     out: EksInfo = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         out["namespace"] = data["namespace"]

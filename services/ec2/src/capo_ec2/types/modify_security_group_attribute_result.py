@@ -19,7 +19,7 @@ class ModifySecurityGroupAttributeResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifySecurityGroupAttributeResult:
+def _deserialize_ec2_query(el: Element) -> ModifySecurityGroupAttributeResult:
     out: ModifySecurityGroupAttributeResult = {}  # type: ignore[typeddict-item]
     child_group_id = el.find("groupId")
     if child_group_id is not None:
@@ -28,7 +28,9 @@ def deserialize_ec2_query(el: Element) -> ModifySecurityGroupAttributeResult:
     if child_max_rules_update is not None:
         import capo_ec2.types.max_rules_update
 
-        out["max_rules_update"] = capo_ec2.types.max_rules_update.deserialize_ec2_query(
-            child_max_rules_update
+        out["max_rules_update"] = (
+            capo_ec2.types.max_rules_update._deserialize_ec2_query(
+                child_max_rules_update
+            )
         )
     return out

@@ -11,19 +11,19 @@ ReplicaMode: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ReplicaMode) -> str:
+def _to_query_text(value: ReplicaMode) -> str:
     return value
 
 
-def from_query_text(text: str) -> ReplicaMode:
+def _from_query_text(text: str) -> ReplicaMode:
     return cast(ReplicaMode, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: ReplicaMode, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> ReplicaMode:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ReplicaMode:
+    return _from_query_text(el.text or "")

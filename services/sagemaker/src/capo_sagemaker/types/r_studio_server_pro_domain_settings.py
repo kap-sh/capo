@@ -23,7 +23,7 @@ class RStudioServerProDomainSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RStudioServerProDomainSettings) -> dict:
+def _serialize_aws_json_1_1(value: RStudioServerProDomainSettings) -> dict:
     out: dict = {}
     if "domain_execution_role_arn" in value:
         out["DomainExecutionRoleArn"] = value["domain_execution_role_arn"]
@@ -35,14 +35,14 @@ def serialize_aws_json_1_1(value: RStudioServerProDomainSettings) -> dict:
         import capo_sagemaker.types.resource_spec
 
         out["DefaultResourceSpec"] = (
-            capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
                 value["default_resource_spec"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RStudioServerProDomainSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RStudioServerProDomainSettings:
     out: RStudioServerProDomainSettings = {}  # type: ignore[typeddict-item]
     if data.get("DomainExecutionRoleArn") is not None:
         out["domain_execution_role_arn"] = data["DomainExecutionRoleArn"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> RStudioServerProDomainSettings:
         import capo_sagemaker.types.resource_spec
 
         out["default_resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["DefaultResourceSpec"]
             )
         )

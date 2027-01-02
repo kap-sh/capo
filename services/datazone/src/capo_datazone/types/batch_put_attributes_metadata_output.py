@@ -19,19 +19,19 @@ class BatchPutAttributesMetadataOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutAttributesMetadataOutput:
+def _deserialize_json(data: dict) -> BatchPutAttributesMetadataOutput:
     out: BatchPutAttributesMetadataOutput = {}  # type: ignore[typeddict-item]
     if data.get("errors") is not None:
         import capo_datazone.types.attributes_errors
 
-        out["errors"] = capo_datazone.types.attributes_errors.deserialize_json(
+        out["errors"] = capo_datazone.types.attributes_errors._deserialize_json(
             data["errors"]
         )
     if data.get("attributes") is not None:
         import capo_datazone.types.batch_put_attribute_items
 
         out["attributes"] = (
-            capo_datazone.types.batch_put_attribute_items.deserialize_json(
+            capo_datazone.types.batch_put_attribute_items._deserialize_json(
                 data["attributes"]
             )
         )

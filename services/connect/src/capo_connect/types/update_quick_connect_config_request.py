@@ -20,11 +20,11 @@ class UpdateQuickConnectConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateQuickConnectConfigRequest) -> dict:
+def _serialize_json(value: UpdateQuickConnectConfigRequest) -> dict:
     out: dict = {}
     import capo_connect.types.quick_connect_config
 
-    out["QuickConnectConfig"] = capo_connect.types.quick_connect_config.serialize_json(
+    out["QuickConnectConfig"] = capo_connect.types.quick_connect_config._serialize_json(
         value["quick_connect_config"]
     )
     return out

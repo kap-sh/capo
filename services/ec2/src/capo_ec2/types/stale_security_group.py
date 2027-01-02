@@ -31,7 +31,7 @@ class StaleSecurityGroup(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> StaleSecurityGroup:
+def _deserialize_ec2_query(el: Element) -> StaleSecurityGroup:
     out: StaleSecurityGroup = {}  # type: ignore[typeddict-item]
     child_description = el.find("description")
     if child_description is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> StaleSecurityGroup:
         import capo_ec2.types.stale_ip_permission_set
 
         out["stale_ip_permissions"] = (
-            capo_ec2.types.stale_ip_permission_set.deserialize_ec2_query(
+            capo_ec2.types.stale_ip_permission_set._deserialize_ec2_query(
                 child_stale_ip_permissions
             )
         )
@@ -56,7 +56,7 @@ def deserialize_ec2_query(el: Element) -> StaleSecurityGroup:
         import capo_ec2.types.stale_ip_permission_set
 
         out["stale_ip_permissions_egress"] = (
-            capo_ec2.types.stale_ip_permission_set.deserialize_ec2_query(
+            capo_ec2.types.stale_ip_permission_set._deserialize_ec2_query(
                 child_stale_ip_permissions_egress
             )
         )

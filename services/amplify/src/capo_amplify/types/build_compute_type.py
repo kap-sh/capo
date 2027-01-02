@@ -10,9 +10,9 @@ BuildComputeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BuildComputeType) -> str:
+def _serialize_json(value: BuildComputeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BuildComputeType:
+def _deserialize_json(data: str) -> BuildComputeType:
     return cast(BuildComputeType, data)

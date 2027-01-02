@@ -19,13 +19,13 @@ class ModifyEndpointEncryptionModeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyEndpointEncryptionModeRequest) -> dict:
+def _serialize_aws_json_1_1(value: ModifyEndpointEncryptionModeRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_workspaces.types.endpoint_encryption_mode
 
     out["EndpointEncryptionMode"] = (
-        capo_workspaces.types.endpoint_encryption_mode.serialize_aws_json_1_1(
+        capo_workspaces.types.endpoint_encryption_mode._serialize_aws_json_1_1(
             value["endpoint_encryption_mode"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: ModifyEndpointEncryptionModeRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ModifyEndpointEncryptionModeRequest) -> dict:
+def _serialize_cbor(value: ModifyEndpointEncryptionModeRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_workspaces.types.endpoint_encryption_mode
 
     out["EndpointEncryptionMode"] = (
-        capo_workspaces.types.endpoint_encryption_mode.serialize_cbor(
+        capo_workspaces.types.endpoint_encryption_mode._serialize_cbor(
             value["endpoint_encryption_mode"]
         )
     )

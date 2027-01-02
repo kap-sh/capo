@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -104,7 +104,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53AutoNaming_v20170314.DeleteServiceAttributes"
     body: bytes | None = json.dumps(
-        capo_servicediscovery.types.delete_service_attributes_request.serialize_aws_json_1_1(
+        capo_servicediscovery.types.delete_service_attributes_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -38,12 +38,12 @@ class WorkflowExecutionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionInfo:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionInfo:
     out: WorkflowExecutionInfo = {}  # type: ignore[typeddict-item]
     if data.get("execution") is not None:
         import capo_swf.types.workflow_execution
 
-        out["execution"] = capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
+        out["execution"] = capo_swf.types.workflow_execution._deserialize_aws_json_1_0(
             data["execution"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionInfo:
     if data.get("workflowType") is not None:
         import capo_swf.types.workflow_type
 
-        out["workflow_type"] = capo_swf.types.workflow_type.deserialize_aws_json_1_0(
+        out["workflow_type"] = capo_swf.types.workflow_type._deserialize_aws_json_1_0(
             data["workflowType"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionInfo:
     if data.get("startTimestamp") is not None:
         import capo_swf.types.timestamp
 
-        out["start_timestamp"] = capo_swf.types.timestamp.deserialize_aws_json_1_0(
+        out["start_timestamp"] = capo_swf.types.timestamp._deserialize_aws_json_1_0(
             data["startTimestamp"]
         )
     else:
@@ -71,14 +71,14 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionInfo:
     if data.get("closeTimestamp") is not None:
         import capo_swf.types.timestamp
 
-        out["close_timestamp"] = capo_swf.types.timestamp.deserialize_aws_json_1_0(
+        out["close_timestamp"] = capo_swf.types.timestamp._deserialize_aws_json_1_0(
             data["closeTimestamp"]
         )
     if data.get("executionStatus") is not None:
         import capo_swf.types.execution_status
 
         out["execution_status"] = (
-            capo_swf.types.execution_status.deserialize_aws_json_1_0(
+            capo_swf.types.execution_status._deserialize_aws_json_1_0(
                 data["executionStatus"]
             )
         )
@@ -91,19 +91,19 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionInfo:
     if data.get("closeStatus") is not None:
         import capo_swf.types.close_status
 
-        out["close_status"] = capo_swf.types.close_status.deserialize_aws_json_1_0(
+        out["close_status"] = capo_swf.types.close_status._deserialize_aws_json_1_0(
             data["closeStatus"]
         )
     if data.get("parent") is not None:
         import capo_swf.types.workflow_execution
 
-        out["parent"] = capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
+        out["parent"] = capo_swf.types.workflow_execution._deserialize_aws_json_1_0(
             data["parent"]
         )
     if data.get("tagList") is not None:
         import capo_swf.types.tag_list
 
-        out["tag_list"] = capo_swf.types.tag_list.deserialize_aws_json_1_0(
+        out["tag_list"] = capo_swf.types.tag_list._deserialize_aws_json_1_0(
             data["tagList"]
         )
     if data.get("cancelRequested") is not None:

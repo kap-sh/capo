@@ -24,12 +24,12 @@ class FoundationModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FoundationModelConfiguration) -> dict:
+def _serialize_json(value: FoundationModelConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent_runtime.types.foundation_model_configuration_type
 
     out["type"] = (
-        capo_bedrock_agent_runtime.types.foundation_model_configuration_type.serialize_json(
+        capo_bedrock_agent_runtime.types.foundation_model_configuration_type._serialize_json(
             value["type"]
         )
     )
@@ -37,7 +37,7 @@ def serialize_json(value: FoundationModelConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.bedrock_foundation_model_configuration
 
         out["bedrockFoundationModelConfiguration"] = (
-            capo_bedrock_agent_runtime.types.bedrock_foundation_model_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.bedrock_foundation_model_configuration._serialize_json(
                 value["bedrock_foundation_model_configuration"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: FoundationModelConfiguration) -> dict:
         import capo_bedrock_agent_runtime.types.mantle_foundation_model_configuration
 
         out["mantleFoundationModelConfiguration"] = (
-            capo_bedrock_agent_runtime.types.mantle_foundation_model_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.mantle_foundation_model_configuration._serialize_json(
                 value["mantle_foundation_model_configuration"]
             )
         )

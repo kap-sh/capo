@@ -20,13 +20,15 @@ class EntryDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EntryDescription:
+def _deserialize_aws_json_1_1(data: dict) -> EntryDescription:
     out: EntryDescription = {}  # type: ignore[typeddict-item]
     if data.get("EntryDetail") is not None:
         import capo_fms.types.network_acl_entry
 
-        out["entry_detail"] = capo_fms.types.network_acl_entry.deserialize_aws_json_1_1(
-            data["EntryDetail"]
+        out["entry_detail"] = (
+            capo_fms.types.network_acl_entry._deserialize_aws_json_1_1(
+                data["EntryDetail"]
+            )
         )
     if data.get("EntryRuleNumber") is not None:
         out["entry_rule_number"] = data["EntryRuleNumber"]
@@ -35,19 +37,19 @@ def deserialize_aws_json_1_1(data: dict) -> EntryDescription:
     if data.get("EntryType") is not None:
         import capo_fms.types.entry_type
 
-        out["entry_type"] = capo_fms.types.entry_type.deserialize_aws_json_1_1(
+        out["entry_type"] = capo_fms.types.entry_type._deserialize_aws_json_1_1(
             data["EntryType"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EntryDescription:
+def _deserialize_cbor(data: dict) -> EntryDescription:
     out: EntryDescription = {}  # type: ignore[typeddict-item]
     if data.get("EntryDetail") is not None:
         import capo_fms.types.network_acl_entry
 
-        out["entry_detail"] = capo_fms.types.network_acl_entry.deserialize_cbor(
+        out["entry_detail"] = capo_fms.types.network_acl_entry._deserialize_cbor(
             data["EntryDetail"]
         )
     if data.get("EntryRuleNumber") is not None:
@@ -57,7 +59,7 @@ def deserialize_cbor(data: dict) -> EntryDescription:
     if data.get("EntryType") is not None:
         import capo_fms.types.entry_type
 
-        out["entry_type"] = capo_fms.types.entry_type.deserialize_cbor(
+        out["entry_type"] = capo_fms.types.entry_type._deserialize_cbor(
             data["EntryType"]
         )
     return out

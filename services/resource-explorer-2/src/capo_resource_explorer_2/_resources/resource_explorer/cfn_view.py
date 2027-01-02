@@ -99,7 +99,7 @@ class CfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.create_view_input
 
-            return capo_resource_explorer_2.types.create_view_input.redact_sensitive(
+            return capo_resource_explorer_2.types.create_view_input._redact_sensitive(
                 input_
             )
 
@@ -108,11 +108,11 @@ class CfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.create_view_output
 
-            return capo_resource_explorer_2.types.create_view_output.redact_sensitive(
+            return capo_resource_explorer_2.types.create_view_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateView", redact_input=_redact_input, redact_output=_redact_output
@@ -181,11 +181,11 @@ class CfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.get_view_output
 
-            return capo_resource_explorer_2.types.get_view_output.redact_sensitive(
+            return capo_resource_explorer_2.types.get_view_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetView", redact_output=_redact_output)
         )
         input_: capo_resource_explorer_2.types.get_view_input.GetViewInput = {
@@ -248,7 +248,7 @@ class CfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.update_view_input
 
-            return capo_resource_explorer_2.types.update_view_input.redact_sensitive(
+            return capo_resource_explorer_2.types.update_view_input._redact_sensitive(
                 input_
             )
 
@@ -257,11 +257,11 @@ class CfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.update_view_output
 
-            return capo_resource_explorer_2.types.update_view_output.redact_sensitive(
+            return capo_resource_explorer_2.types.update_view_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateView", redact_input=_redact_input, redact_output=_redact_output
@@ -318,7 +318,7 @@ class CfnView:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteView")
         )
         input_: capo_resource_explorer_2.types.delete_view_input.DeleteViewInput = {
@@ -368,7 +368,7 @@ class CfnView:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListViews")
         )
         input_: capo_resource_explorer_2.types.list_views_input.ListViewsInput = {}
@@ -446,7 +446,7 @@ class AsyncCfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.create_view_input
 
-            return capo_resource_explorer_2.types.create_view_input.redact_sensitive(
+            return capo_resource_explorer_2.types.create_view_input._redact_sensitive(
                 input_
             )
 
@@ -455,11 +455,11 @@ class AsyncCfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.create_view_output
 
-            return capo_resource_explorer_2.types.create_view_output.redact_sensitive(
+            return capo_resource_explorer_2.types.create_view_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateView", redact_input=_redact_input, redact_output=_redact_output
@@ -529,11 +529,11 @@ class AsyncCfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.get_view_output
 
-            return capo_resource_explorer_2.types.get_view_output.redact_sensitive(
+            return capo_resource_explorer_2.types.get_view_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetView", redact_output=_redact_output)
         )
         input_: capo_resource_explorer_2.types.get_view_input.GetViewInput = {
@@ -597,7 +597,7 @@ class AsyncCfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.update_view_input
 
-            return capo_resource_explorer_2.types.update_view_input.redact_sensitive(
+            return capo_resource_explorer_2.types.update_view_input._redact_sensitive(
                 input_
             )
 
@@ -606,11 +606,11 @@ class AsyncCfnView:
         ) -> dict[str, Any]:
             import capo_resource_explorer_2.types.update_view_output
 
-            return capo_resource_explorer_2.types.update_view_output.redact_sensitive(
+            return capo_resource_explorer_2.types.update_view_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateView", redact_input=_redact_input, redact_output=_redact_output
@@ -668,7 +668,7 @@ class AsyncCfnView:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteView")
         )
         input_: capo_resource_explorer_2.types.delete_view_input.DeleteViewInput = {
@@ -719,7 +719,7 @@ class AsyncCfnView:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListViews")
         )
         input_: capo_resource_explorer_2.types.list_views_input.ListViewsInput = {}

@@ -19,13 +19,13 @@ class AuthenticationMode(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AuthenticationMode) -> dict:
+def _serialize_aws_json_1_1(value: AuthenticationMode) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_memorydb.types.input_authentication_type
 
         out["Type"] = (
-            capo_memorydb.types.input_authentication_type.serialize_aws_json_1_1(
+            capo_memorydb.types.input_authentication_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: AuthenticationMode) -> dict:
         import capo_memorydb.types.password_list_input
 
         out["Passwords"] = (
-            capo_memorydb.types.password_list_input.serialize_aws_json_1_1(
+            capo_memorydb.types.password_list_input._serialize_aws_json_1_1(
                 value["passwords"]
             )
         )
@@ -41,18 +41,18 @@ def serialize_aws_json_1_1(value: AuthenticationMode) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AuthenticationMode) -> dict:
+def _serialize_cbor(value: AuthenticationMode) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_memorydb.types.input_authentication_type
 
-        out["Type"] = capo_memorydb.types.input_authentication_type.serialize_cbor(
+        out["Type"] = capo_memorydb.types.input_authentication_type._serialize_cbor(
             value["type"]
         )
     if "passwords" in value:
         import capo_memorydb.types.password_list_input
 
-        out["Passwords"] = capo_memorydb.types.password_list_input.serialize_cbor(
+        out["Passwords"] = capo_memorydb.types.password_list_input._serialize_cbor(
             value["passwords"]
         )
     return out

@@ -24,7 +24,7 @@ PrivateKeySource: TypeAlias = PrivateKeySourceKmsKeySourceMember | UnknownUnionM
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrivateKeySource) -> dict:
+def _serialize_json(value: PrivateKeySource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PrivateKeySource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -33,7 +33,7 @@ def serialize_json(value: PrivateKeySource) -> dict:
         import capo_bedrock_agentcore_control.types.kms_key_source_type
 
         return {
-            "kmsKeySource": capo_bedrock_agentcore_control.types.kms_key_source_type.serialize_json(
+            "kmsKeySource": capo_bedrock_agentcore_control.types.kms_key_source_type._serialize_json(
                 value["kmsKeySource"]
             )
         }
@@ -41,12 +41,12 @@ def serialize_json(value: PrivateKeySource) -> dict:
         raise SerializationError("PrivateKeySource: no variant present")
 
 
-def deserialize_json(data: dict) -> PrivateKeySource:
+def _deserialize_json(data: dict) -> PrivateKeySource:
     if data.get("kmsKeySource") is not None:
         import capo_bedrock_agentcore_control.types.kms_key_source_type
 
         return {
-            "kmsKeySource": capo_bedrock_agentcore_control.types.kms_key_source_type.deserialize_json(
+            "kmsKeySource": capo_bedrock_agentcore_control.types.kms_key_source_type._deserialize_json(
                 data["kmsKeySource"]
             )
         }

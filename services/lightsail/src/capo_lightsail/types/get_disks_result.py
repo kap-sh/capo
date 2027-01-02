@@ -17,12 +17,12 @@ class GetDisksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDisksResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDisksResult:
     out: GetDisksResult = {}  # type: ignore[typeddict-item]
     if data.get("disks") is not None:
         import capo_lightsail.types.disk_list
 
-        out["disks"] = capo_lightsail.types.disk_list.deserialize_aws_json_1_1(
+        out["disks"] = capo_lightsail.types.disk_list._deserialize_aws_json_1_1(
             data["disks"]
         )
     if data.get("nextPageToken") is not None:

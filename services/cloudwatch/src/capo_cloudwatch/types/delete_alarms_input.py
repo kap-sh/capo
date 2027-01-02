@@ -14,37 +14,37 @@ class DeleteAlarmsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteAlarmsInput) -> dict:
+def _serialize_aws_json_1_0(value: DeleteAlarmsInput) -> dict:
     out: dict = {}
     if "alarm_names" in value:
         import capo_cloudwatch.types.alarm_names
 
-        out["AlarmNames"] = capo_cloudwatch.types.alarm_names.serialize_aws_json_1_0(
+        out["AlarmNames"] = capo_cloudwatch.types.alarm_names._serialize_aws_json_1_0(
             value["alarm_names"]
         )
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DeleteAlarmsInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "alarm_names" in value:
         import capo_cloudwatch.types.alarm_names
 
-        capo_cloudwatch.types.alarm_names.serialize_query(
+        capo_cloudwatch.types.alarm_names._serialize_query(
             value["alarm_names"], pairs, f"{key_prefix}AlarmNames"
         )
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteAlarmsInput) -> dict:
+def _serialize_cbor(value: DeleteAlarmsInput) -> dict:
     out: dict = {}
     if "alarm_names" in value:
         import capo_cloudwatch.types.alarm_names
 
-        out["AlarmNames"] = capo_cloudwatch.types.alarm_names.serialize_cbor(
+        out["AlarmNames"] = capo_cloudwatch.types.alarm_names._serialize_cbor(
             value["alarm_names"]
         )
     return out

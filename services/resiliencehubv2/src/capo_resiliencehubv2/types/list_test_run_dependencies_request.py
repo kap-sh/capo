@@ -21,6 +21,6 @@ class ListTestRunDependenciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTestRunDependenciesRequest) -> dict:
+def _serialize_json(value: ListTestRunDependenciesRequest) -> dict:
     out: dict = {}
     return out

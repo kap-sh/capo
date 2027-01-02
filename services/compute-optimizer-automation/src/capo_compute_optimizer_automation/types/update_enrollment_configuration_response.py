@@ -20,13 +20,13 @@ class UpdateEnrollmentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentConfigurationResponse:
     out: UpdateEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_compute_optimizer_automation.types.enrollment_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.enrollment_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.enrollment_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentConfigurationRespons
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastUpdatedTimestamp"]
             )
         )
@@ -57,13 +57,13 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateEnrollmentConfigurationRespons
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateEnrollmentConfigurationResponse:
+def _deserialize_cbor(data: dict) -> UpdateEnrollmentConfigurationResponse:
     out: UpdateEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_compute_optimizer_automation.types.enrollment_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.enrollment_status.deserialize_cbor(
+            capo_compute_optimizer_automation.types.enrollment_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> UpdateEnrollmentConfigurationResponse:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_cbor(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_cbor(
                 data["lastUpdatedTimestamp"]
             )
         )

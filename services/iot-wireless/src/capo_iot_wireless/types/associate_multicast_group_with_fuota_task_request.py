@@ -15,7 +15,7 @@ class AssociateMulticastGroupWithFuotaTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateMulticastGroupWithFuotaTaskRequest) -> dict:
+def _serialize_json(value: AssociateMulticastGroupWithFuotaTaskRequest) -> dict:
     out: dict = {}
     out["MulticastGroupId"] = value["multicast_group_id"]
     return out

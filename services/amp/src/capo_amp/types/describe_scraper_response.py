@@ -16,12 +16,12 @@ class DescribeScraperResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeScraperResponse:
+def _deserialize_json(data: dict) -> DescribeScraperResponse:
     out: DescribeScraperResponse = {}  # type: ignore[typeddict-item]
     if data.get("scraper") is not None:
         import capo_amp.types.scraper_description
 
-        out["scraper"] = capo_amp.types.scraper_description.deserialize_json(
+        out["scraper"] = capo_amp.types.scraper_description._deserialize_json(
             data["scraper"]
         )
     else:

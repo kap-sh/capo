@@ -19,7 +19,7 @@ class ImageUsageResourceTypeOptionRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ImageUsageResourceTypeOptionRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -30,6 +30,6 @@ def serialize_ec2_query(
     if "option_values" in value:
         import capo_ec2.types.image_usage_resource_type_option_values_list
 
-        capo_ec2.types.image_usage_resource_type_option_values_list.serialize_ec2_query(
+        capo_ec2.types.image_usage_resource_type_option_values_list._serialize_ec2_query(
             value["option_values"], pairs, f"{key_prefix}OptionValue"
         )

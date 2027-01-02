@@ -14,23 +14,23 @@ class FindingCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FindingCriteria) -> dict:
+def _serialize_json(value: FindingCriteria) -> dict:
     out: dict = {}
     if "criterion" in value:
         import capo_guardduty.types.criterion
 
-        out["criterion"] = capo_guardduty.types.criterion.serialize_json(
+        out["criterion"] = capo_guardduty.types.criterion._serialize_json(
             value["criterion"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FindingCriteria:
+def _deserialize_json(data: dict) -> FindingCriteria:
     out: FindingCriteria = {}  # type: ignore[typeddict-item]
     if data.get("criterion") is not None:
         import capo_guardduty.types.criterion
 
-        out["criterion"] = capo_guardduty.types.criterion.deserialize_json(
+        out["criterion"] = capo_guardduty.types.criterion._deserialize_json(
             data["criterion"]
         )
     return out

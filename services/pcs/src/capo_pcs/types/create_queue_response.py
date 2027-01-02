@@ -13,10 +13,10 @@ class CreateQueueResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateQueueResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateQueueResponse:
     out: CreateQueueResponse = {}  # type: ignore[typeddict-item]
     if data.get("queue") is not None:
         import capo_pcs.types.queue
 
-        out["queue"] = capo_pcs.types.queue.deserialize_aws_json_1_0(data["queue"])
+        out["queue"] = capo_pcs.types.queue._deserialize_aws_json_1_0(data["queue"])
     return out

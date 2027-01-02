@@ -19,7 +19,7 @@ class ResponseExtractionMapping(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResponseExtractionMapping) -> dict:
+def _serialize_aws_json_1_1(value: ResponseExtractionMapping) -> dict:
     out: dict = {}
     if "content_path" in value:
         out["ContentPath"] = value["content_path"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: ResponseExtractionMapping) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResponseExtractionMapping:
+def _deserialize_aws_json_1_1(data: dict) -> ResponseExtractionMapping:
     out: ResponseExtractionMapping = {}  # type: ignore[typeddict-item]
     if data.get("ContentPath") is not None:
         out["content_path"] = data["ContentPath"]

@@ -19,7 +19,7 @@ RuleIpToEvaluate: TypeAlias = RuleIpToEvaluateAttributeMember | UnknownUnionMemb
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleIpToEvaluate) -> dict:
+def _serialize_aws_json_1_0(value: RuleIpToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleIpToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: RuleIpToEvaluate) -> dict:
         import capo_mailmanager.types.rule_ip_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_ip_email_attribute.serialize_aws_json_1_0(
+            "Attribute": capo_mailmanager.types.rule_ip_email_attribute._serialize_aws_json_1_0(
                 value["Attribute"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: RuleIpToEvaluate) -> dict:
         raise SerializationError("RuleIpToEvaluate: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleIpToEvaluate:
+def _deserialize_aws_json_1_0(data: dict) -> RuleIpToEvaluate:
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.rule_ip_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_ip_email_attribute.deserialize_aws_json_1_0(
+            "Attribute": capo_mailmanager.types.rule_ip_email_attribute._deserialize_aws_json_1_0(
                 data["Attribute"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleIpToEvaluate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleIpToEvaluate) -> dict:
+def _serialize_cbor(value: RuleIpToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleIpToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -64,7 +64,7 @@ def serialize_cbor(value: RuleIpToEvaluate) -> dict:
         import capo_mailmanager.types.rule_ip_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_ip_email_attribute.serialize_cbor(
+            "Attribute": capo_mailmanager.types.rule_ip_email_attribute._serialize_cbor(
                 value["Attribute"]
             )
         }
@@ -72,12 +72,12 @@ def serialize_cbor(value: RuleIpToEvaluate) -> dict:
         raise SerializationError("RuleIpToEvaluate: no variant present")
 
 
-def deserialize_cbor(data: dict) -> RuleIpToEvaluate:
+def _deserialize_cbor(data: dict) -> RuleIpToEvaluate:
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.rule_ip_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_ip_email_attribute.deserialize_cbor(
+            "Attribute": capo_mailmanager.types.rule_ip_email_attribute._deserialize_cbor(
                 data["Attribute"]
             )
         }

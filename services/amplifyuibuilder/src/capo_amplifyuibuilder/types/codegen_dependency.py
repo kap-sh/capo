@@ -15,7 +15,7 @@ class CodegenDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodegenDependency:
+def _deserialize_json(data: dict) -> CodegenDependency:
     out: CodegenDependency = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

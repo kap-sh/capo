@@ -15,13 +15,13 @@ class GetVoiceTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVoiceTemplateResponse:
+def _deserialize_json(data: dict) -> GetVoiceTemplateResponse:
     out: GetVoiceTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("VoiceTemplateResponse") is not None:
         import capo_pinpoint.types.voice_template_response
 
         out["voice_template_response"] = (
-            capo_pinpoint.types.voice_template_response.deserialize_json(
+            capo_pinpoint.types.voice_template_response._deserialize_json(
                 data["VoiceTemplateResponse"]
             )
         )

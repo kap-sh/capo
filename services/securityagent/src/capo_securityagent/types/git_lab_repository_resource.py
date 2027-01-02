@@ -16,7 +16,7 @@ class GitLabRepositoryResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabRepositoryResource) -> dict:
+def _serialize_json(value: GitLabRepositoryResource) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["namespace"] = value["namespace"]

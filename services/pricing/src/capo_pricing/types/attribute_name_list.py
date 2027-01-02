@@ -9,5 +9,5 @@ AttributeNameList: TypeAlias = list["capo_pricing.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AttributeNameList:
+def _deserialize_aws_json_1_1(data: list) -> AttributeNameList:
     return [item for item in data if item is not None]

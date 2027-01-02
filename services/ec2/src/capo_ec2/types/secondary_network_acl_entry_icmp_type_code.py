@@ -18,7 +18,7 @@ class SecondaryNetworkAclEntryIcmpTypeCode(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntryIcmpTypeCode:
+def _deserialize_ec2_query(el: Element) -> SecondaryNetworkAclEntryIcmpTypeCode:
     out: SecondaryNetworkAclEntryIcmpTypeCode = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:

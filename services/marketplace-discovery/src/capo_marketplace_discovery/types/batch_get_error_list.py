@@ -11,7 +11,7 @@ BatchGetErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetErrorList:
+def _deserialize_json(data: list) -> BatchGetErrorList:
     import capo_marketplace_discovery.types.batch_get_error
 
     out: BatchGetErrorList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchGetErrorList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.batch_get_error.deserialize_json(item)
+            capo_marketplace_discovery.types.batch_get_error._deserialize_json(item)
         )
     return out

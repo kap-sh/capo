@@ -11,12 +11,12 @@ EdgeDeployments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EdgeDeployments:
+def _deserialize_json(data: list) -> EdgeDeployments:
     import capo_sagemaker_edge.types.edge_deployment
 
     out: EdgeDeployments = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker_edge.types.edge_deployment.deserialize_json(item))
+        out.append(capo_sagemaker_edge.types.edge_deployment._deserialize_json(item))
     return out

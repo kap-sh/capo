@@ -16,7 +16,7 @@ class UpdateSolNetworkModify(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSolNetworkModify) -> dict:
+def _serialize_json(value: UpdateSolNetworkModify) -> dict:
     out: dict = {}
     out["vnfInstanceId"] = value["vnf_instance_id"]
     out["vnfConfigurableProperties"] = value["vnf_configurable_properties"]

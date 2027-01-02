@@ -16,25 +16,25 @@ class FreeFormSectionLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeFormSectionLayoutConfiguration) -> dict:
+def _serialize_json(value: FreeFormSectionLayoutConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.free_from_layout_element_list
 
     out["Elements"] = (
-        capo_quicksight.types.free_from_layout_element_list.serialize_json(
+        capo_quicksight.types.free_from_layout_element_list._serialize_json(
             value["elements"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> FreeFormSectionLayoutConfiguration:
+def _deserialize_json(data: dict) -> FreeFormSectionLayoutConfiguration:
     out: FreeFormSectionLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Elements") is not None:
         import capo_quicksight.types.free_from_layout_element_list
 
         out["elements"] = (
-            capo_quicksight.types.free_from_layout_element_list.deserialize_json(
+            capo_quicksight.types.free_from_layout_element_list._deserialize_json(
                 data["Elements"]
             )
         )
@@ -43,13 +43,13 @@ def deserialize_json(data: dict) -> FreeFormSectionLayoutConfiguration:
     return out
 
 
-def redact_sensitive(value: FreeFormSectionLayoutConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: FreeFormSectionLayoutConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "elements" in value:
         import capo_quicksight.types.free_from_layout_element_list
 
         out["elements"] = (
-            capo_quicksight.types.free_from_layout_element_list.redact_sensitive(
+            capo_quicksight.types.free_from_layout_element_list._redact_sensitive(
                 value["elements"]
             )
         )

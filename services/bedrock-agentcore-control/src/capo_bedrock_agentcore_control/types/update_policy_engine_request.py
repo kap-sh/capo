@@ -24,13 +24,13 @@ class UpdatePolicyEngineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePolicyEngineRequest) -> dict:
+def _serialize_json(value: UpdatePolicyEngineRequest) -> dict:
     out: dict = {}
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_description._serialize_json(
                 value["description"]
             )
         )
@@ -38,20 +38,20 @@ def serialize_json(value: UpdatePolicyEngineRequest) -> dict:
         import capo_bedrock_agentcore_control.types.update_policy_information_provider_configurations
 
         out["policyInformationProviderConfiguration"] = (
-            capo_bedrock_agentcore_control.types.update_policy_information_provider_configurations.serialize_json(
+            capo_bedrock_agentcore_control.types.update_policy_information_provider_configurations._serialize_json(
                 value["policy_information_provider_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePolicyEngineRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePolicyEngineRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         import capo_bedrock_agentcore_control.types.updated_description
 
         out["description"] = (
-            capo_bedrock_agentcore_control.types.updated_description.redact_sensitive(
+            capo_bedrock_agentcore_control.types.updated_description._redact_sensitive(
                 value["description"]
             )
         )

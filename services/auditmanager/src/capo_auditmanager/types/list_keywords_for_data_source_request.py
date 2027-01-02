@@ -20,6 +20,6 @@ class ListKeywordsForDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKeywordsForDataSourceRequest) -> dict:
+def _serialize_json(value: ListKeywordsForDataSourceRequest) -> dict:
     out: dict = {}
     return out

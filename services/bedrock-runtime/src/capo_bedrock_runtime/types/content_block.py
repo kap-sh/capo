@@ -103,7 +103,7 @@ ContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContentBlock) -> dict:
+def _serialize_json(value: ContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -114,7 +114,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.image_block
 
         return {
-            "image": capo_bedrock_runtime.types.image_block.serialize_json(
+            "image": capo_bedrock_runtime.types.image_block._serialize_json(
                 value["image"]
             )
         }
@@ -122,7 +122,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.document_block
 
         return {
-            "document": capo_bedrock_runtime.types.document_block.serialize_json(
+            "document": capo_bedrock_runtime.types.document_block._serialize_json(
                 value["document"]
             )
         }
@@ -130,7 +130,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.video_block
 
         return {
-            "video": capo_bedrock_runtime.types.video_block.serialize_json(
+            "video": capo_bedrock_runtime.types.video_block._serialize_json(
                 value["video"]
             )
         }
@@ -138,7 +138,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.audio_block
 
         return {
-            "audio": capo_bedrock_runtime.types.audio_block.serialize_json(
+            "audio": capo_bedrock_runtime.types.audio_block._serialize_json(
                 value["audio"]
             )
         }
@@ -146,7 +146,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.tool_use_block
 
         return {
-            "toolUse": capo_bedrock_runtime.types.tool_use_block.serialize_json(
+            "toolUse": capo_bedrock_runtime.types.tool_use_block._serialize_json(
                 value["toolUse"]
             )
         }
@@ -154,7 +154,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.tool_result_block
 
         return {
-            "toolResult": capo_bedrock_runtime.types.tool_result_block.serialize_json(
+            "toolResult": capo_bedrock_runtime.types.tool_result_block._serialize_json(
                 value["toolResult"]
             )
         }
@@ -162,7 +162,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.guardrail_converse_content_block
 
         return {
-            "guardContent": capo_bedrock_runtime.types.guardrail_converse_content_block.serialize_json(
+            "guardContent": capo_bedrock_runtime.types.guardrail_converse_content_block._serialize_json(
                 value["guardContent"]
             )
         }
@@ -170,7 +170,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_runtime.types.cache_point_block.serialize_json(
+            "cachePoint": capo_bedrock_runtime.types.cache_point_block._serialize_json(
                 value["cachePoint"]
             )
         }
@@ -178,7 +178,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.reasoning_content_block
 
         return {
-            "reasoningContent": capo_bedrock_runtime.types.reasoning_content_block.serialize_json(
+            "reasoningContent": capo_bedrock_runtime.types.reasoning_content_block._serialize_json(
                 value["reasoningContent"]
             )
         }
@@ -186,7 +186,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.citations_content_block
 
         return {
-            "citationsContent": capo_bedrock_runtime.types.citations_content_block.serialize_json(
+            "citationsContent": capo_bedrock_runtime.types.citations_content_block._serialize_json(
                 value["citationsContent"]
             )
         }
@@ -194,7 +194,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.search_result_block
 
         return {
-            "searchResult": capo_bedrock_runtime.types.search_result_block.serialize_json(
+            "searchResult": capo_bedrock_runtime.types.search_result_block._serialize_json(
                 value["searchResult"]
             )
         }
@@ -202,7 +202,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.tool_addition_block
 
         return {
-            "toolAddition": capo_bedrock_runtime.types.tool_addition_block.serialize_json(
+            "toolAddition": capo_bedrock_runtime.types.tool_addition_block._serialize_json(
                 value["toolAddition"]
             )
         }
@@ -210,7 +210,7 @@ def serialize_json(value: ContentBlock) -> dict:
         import capo_bedrock_runtime.types.tool_removal_block
 
         return {
-            "toolRemoval": capo_bedrock_runtime.types.tool_removal_block.serialize_json(
+            "toolRemoval": capo_bedrock_runtime.types.tool_removal_block._serialize_json(
                 value["toolRemoval"]
             )
         }
@@ -218,14 +218,14 @@ def serialize_json(value: ContentBlock) -> dict:
         raise SerializationError("ContentBlock: no variant present")
 
 
-def deserialize_json(data: dict) -> ContentBlock:
+def _deserialize_json(data: dict) -> ContentBlock:
     if data.get("text") is not None:
         return {"text": data["text"]}
     elif data.get("image") is not None:
         import capo_bedrock_runtime.types.image_block
 
         return {
-            "image": capo_bedrock_runtime.types.image_block.deserialize_json(
+            "image": capo_bedrock_runtime.types.image_block._deserialize_json(
                 data["image"]
             )
         }
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.document_block
 
         return {
-            "document": capo_bedrock_runtime.types.document_block.deserialize_json(
+            "document": capo_bedrock_runtime.types.document_block._deserialize_json(
                 data["document"]
             )
         }
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.video_block
 
         return {
-            "video": capo_bedrock_runtime.types.video_block.deserialize_json(
+            "video": capo_bedrock_runtime.types.video_block._deserialize_json(
                 data["video"]
             )
         }
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.audio_block
 
         return {
-            "audio": capo_bedrock_runtime.types.audio_block.deserialize_json(
+            "audio": capo_bedrock_runtime.types.audio_block._deserialize_json(
                 data["audio"]
             )
         }
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.tool_use_block
 
         return {
-            "toolUse": capo_bedrock_runtime.types.tool_use_block.deserialize_json(
+            "toolUse": capo_bedrock_runtime.types.tool_use_block._deserialize_json(
                 data["toolUse"]
             )
         }
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.tool_result_block
 
         return {
-            "toolResult": capo_bedrock_runtime.types.tool_result_block.deserialize_json(
+            "toolResult": capo_bedrock_runtime.types.tool_result_block._deserialize_json(
                 data["toolResult"]
             )
         }
@@ -273,7 +273,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.guardrail_converse_content_block
 
         return {
-            "guardContent": capo_bedrock_runtime.types.guardrail_converse_content_block.deserialize_json(
+            "guardContent": capo_bedrock_runtime.types.guardrail_converse_content_block._deserialize_json(
                 data["guardContent"]
             )
         }
@@ -281,7 +281,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_runtime.types.cache_point_block.deserialize_json(
+            "cachePoint": capo_bedrock_runtime.types.cache_point_block._deserialize_json(
                 data["cachePoint"]
             )
         }
@@ -289,7 +289,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.reasoning_content_block
 
         return {
-            "reasoningContent": capo_bedrock_runtime.types.reasoning_content_block.deserialize_json(
+            "reasoningContent": capo_bedrock_runtime.types.reasoning_content_block._deserialize_json(
                 data["reasoningContent"]
             )
         }
@@ -297,7 +297,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.citations_content_block
 
         return {
-            "citationsContent": capo_bedrock_runtime.types.citations_content_block.deserialize_json(
+            "citationsContent": capo_bedrock_runtime.types.citations_content_block._deserialize_json(
                 data["citationsContent"]
             )
         }
@@ -305,7 +305,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.search_result_block
 
         return {
-            "searchResult": capo_bedrock_runtime.types.search_result_block.deserialize_json(
+            "searchResult": capo_bedrock_runtime.types.search_result_block._deserialize_json(
                 data["searchResult"]
             )
         }
@@ -313,7 +313,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.tool_addition_block
 
         return {
-            "toolAddition": capo_bedrock_runtime.types.tool_addition_block.deserialize_json(
+            "toolAddition": capo_bedrock_runtime.types.tool_addition_block._deserialize_json(
                 data["toolAddition"]
             )
         }
@@ -321,7 +321,7 @@ def deserialize_json(data: dict) -> ContentBlock:
         import capo_bedrock_runtime.types.tool_removal_block
 
         return {
-            "toolRemoval": capo_bedrock_runtime.types.tool_removal_block.deserialize_json(
+            "toolRemoval": capo_bedrock_runtime.types.tool_removal_block._deserialize_json(
                 data["toolRemoval"]
             )
         }
@@ -334,25 +334,25 @@ def deserialize_json(data: dict) -> ContentBlock:
         raise DeserializationError("ContentBlock: no recognized variant key")
 
 
-def redact_sensitive(value: ContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "image" in value:
         import capo_bedrock_runtime.types.image_block
 
-        out["image"] = capo_bedrock_runtime.types.image_block.redact_sensitive(
+        out["image"] = capo_bedrock_runtime.types.image_block._redact_sensitive(
             value["image"]
         )
     if "audio" in value:
         import capo_bedrock_runtime.types.audio_block
 
-        out["audio"] = capo_bedrock_runtime.types.audio_block.redact_sensitive(
+        out["audio"] = capo_bedrock_runtime.types.audio_block._redact_sensitive(
             value["audio"]
         )
     if "toolResult" in value:
         import capo_bedrock_runtime.types.tool_result_block
 
         out["toolResult"] = (
-            capo_bedrock_runtime.types.tool_result_block.redact_sensitive(
+            capo_bedrock_runtime.types.tool_result_block._redact_sensitive(
                 value["toolResult"]
             )
         )
@@ -360,7 +360,7 @@ def redact_sensitive(value: ContentBlock) -> dict[str, Any]:
         import capo_bedrock_runtime.types.guardrail_converse_content_block
 
         out["guardContent"] = (
-            capo_bedrock_runtime.types.guardrail_converse_content_block.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_converse_content_block._redact_sensitive(
                 value["guardContent"]
             )
         )

@@ -24,13 +24,13 @@ class PlaybackInterruptionEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PlaybackInterruptionEvent:
+def _deserialize_json(data: dict) -> PlaybackInterruptionEvent:
     out: PlaybackInterruptionEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventReason") is not None:
         import capo_lex_runtime_v2.types.playback_interruption_reason
 
         out["event_reason"] = (
-            capo_lex_runtime_v2.types.playback_interruption_reason.deserialize_json(
+            capo_lex_runtime_v2.types.playback_interruption_reason._deserialize_json(
                 data["eventReason"]
             )
         )
@@ -41,10 +41,10 @@ def deserialize_json(data: dict) -> PlaybackInterruptionEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> PlaybackInterruptionEvent:
+def _deserialize_event_json(message: Message) -> PlaybackInterruptionEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: PlaybackInterruptionEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

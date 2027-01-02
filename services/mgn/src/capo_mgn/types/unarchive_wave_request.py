@@ -17,7 +17,7 @@ class UnarchiveWaveRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UnarchiveWaveRequest) -> dict:
+def _serialize_json(value: UnarchiveWaveRequest) -> dict:
     out: dict = {}
     out["waveID"] = value["wave_id"]
     if "account_id" in value:

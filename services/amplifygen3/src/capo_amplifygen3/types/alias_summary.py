@@ -32,7 +32,7 @@ class AliasSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AliasSummary:
+def _deserialize_json(data: dict) -> AliasSummary:
     out: AliasSummary = {}  # type: ignore[typeddict-item]
     if data.get("AliasName") is not None:
         out["alias_name"] = data["AliasName"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> AliasSummary:
     if data.get("Type") is not None:
         import capo_amplifygen3.types.alias_type
 
-        out["type"] = capo_amplifygen3.types.alias_type.deserialize_json(data["Type"])
+        out["type"] = capo_amplifygen3.types.alias_type._deserialize_json(data["Type"])
     else:
         import typing
 
@@ -55,13 +55,13 @@ def deserialize_json(data: dict) -> AliasSummary:
     if data.get("RoutingConfig") is not None:
         import capo_amplifygen3.types.routing_config
 
-        out["routing_config"] = capo_amplifygen3.types.routing_config.deserialize_json(
+        out["routing_config"] = capo_amplifygen3.types.routing_config._deserialize_json(
             data["RoutingConfig"]
         )
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AliasSummary:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

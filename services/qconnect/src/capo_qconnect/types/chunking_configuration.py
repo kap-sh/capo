@@ -29,14 +29,14 @@ class ChunkingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChunkingConfiguration) -> dict:
+def _serialize_json(value: ChunkingConfiguration) -> dict:
     out: dict = {}
     out["chunkingStrategy"] = value["chunking_strategy"]
     if "fixed_size_chunking_configuration" in value:
         import capo_qconnect.types.fixed_size_chunking_configuration
 
         out["fixedSizeChunkingConfiguration"] = (
-            capo_qconnect.types.fixed_size_chunking_configuration.serialize_json(
+            capo_qconnect.types.fixed_size_chunking_configuration._serialize_json(
                 value["fixed_size_chunking_configuration"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: ChunkingConfiguration) -> dict:
         import capo_qconnect.types.hierarchical_chunking_configuration
 
         out["hierarchicalChunkingConfiguration"] = (
-            capo_qconnect.types.hierarchical_chunking_configuration.serialize_json(
+            capo_qconnect.types.hierarchical_chunking_configuration._serialize_json(
                 value["hierarchical_chunking_configuration"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_json(value: ChunkingConfiguration) -> dict:
         import capo_qconnect.types.semantic_chunking_configuration
 
         out["semanticChunkingConfiguration"] = (
-            capo_qconnect.types.semantic_chunking_configuration.serialize_json(
+            capo_qconnect.types.semantic_chunking_configuration._serialize_json(
                 value["semantic_chunking_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ChunkingConfiguration:
+def _deserialize_json(data: dict) -> ChunkingConfiguration:
     out: ChunkingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("chunkingStrategy") is not None:
         out["chunking_strategy"] = data["chunkingStrategy"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> ChunkingConfiguration:
         import capo_qconnect.types.fixed_size_chunking_configuration
 
         out["fixed_size_chunking_configuration"] = (
-            capo_qconnect.types.fixed_size_chunking_configuration.deserialize_json(
+            capo_qconnect.types.fixed_size_chunking_configuration._deserialize_json(
                 data["fixedSizeChunkingConfiguration"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> ChunkingConfiguration:
         import capo_qconnect.types.hierarchical_chunking_configuration
 
         out["hierarchical_chunking_configuration"] = (
-            capo_qconnect.types.hierarchical_chunking_configuration.deserialize_json(
+            capo_qconnect.types.hierarchical_chunking_configuration._deserialize_json(
                 data["hierarchicalChunkingConfiguration"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> ChunkingConfiguration:
         import capo_qconnect.types.semantic_chunking_configuration
 
         out["semantic_chunking_configuration"] = (
-            capo_qconnect.types.semantic_chunking_configuration.deserialize_json(
+            capo_qconnect.types.semantic_chunking_configuration._deserialize_json(
                 data["semanticChunkingConfiguration"]
             )
         )

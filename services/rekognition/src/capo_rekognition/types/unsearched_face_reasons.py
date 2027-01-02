@@ -11,7 +11,7 @@ UnsearchedFaceReasons: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UnsearchedFaceReasons:
+def _deserialize_aws_json_1_1(data: list) -> UnsearchedFaceReasons:
     import capo_rekognition.types.unsearched_face_reason
 
     out: UnsearchedFaceReasons = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> UnsearchedFaceReasons:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.unsearched_face_reason.deserialize_aws_json_1_1(item)
+            capo_rekognition.types.unsearched_face_reason._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

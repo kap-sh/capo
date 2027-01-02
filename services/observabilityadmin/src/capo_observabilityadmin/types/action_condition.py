@@ -14,23 +14,23 @@ class ActionCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionCondition) -> dict:
+def _serialize_json(value: ActionCondition) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_observabilityadmin.types.action
 
-        out["Action"] = capo_observabilityadmin.types.action.serialize_json(
+        out["Action"] = capo_observabilityadmin.types.action._serialize_json(
             value["action"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ActionCondition:
+def _deserialize_json(data: dict) -> ActionCondition:
     out: ActionCondition = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_observabilityadmin.types.action
 
-        out["action"] = capo_observabilityadmin.types.action.deserialize_json(
+        out["action"] = capo_observabilityadmin.types.action._deserialize_json(
             data["Action"]
         )
     return out

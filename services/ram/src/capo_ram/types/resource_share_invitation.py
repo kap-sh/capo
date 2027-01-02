@@ -37,7 +37,7 @@ class ResourceShareInvitation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceShareInvitation:
+def _deserialize_json(data: dict) -> ResourceShareInvitation:
     out: ResourceShareInvitation = {}  # type: ignore[typeddict-item]
     if data.get("resourceShareInvitationArn") is not None:
         out["resource_share_invitation_arn"] = data["resourceShareInvitationArn"]
@@ -52,14 +52,14 @@ def deserialize_json(data: dict) -> ResourceShareInvitation:
     if data.get("invitationTimestamp") is not None:
         import capo_ram.types.date_time
 
-        out["invitation_timestamp"] = capo_ram.types.date_time.deserialize_json(
+        out["invitation_timestamp"] = capo_ram.types.date_time._deserialize_json(
             data["invitationTimestamp"]
         )
     if data.get("status") is not None:
         import capo_ram.types.resource_share_invitation_status
 
         out["status"] = (
-            capo_ram.types.resource_share_invitation_status.deserialize_json(
+            capo_ram.types.resource_share_invitation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> ResourceShareInvitation:
         import capo_ram.types.resource_share_association_list
 
         out["resource_share_associations"] = (
-            capo_ram.types.resource_share_association_list.deserialize_json(
+            capo_ram.types.resource_share_association_list._deserialize_json(
                 data["resourceShareAssociations"]
             )
         )

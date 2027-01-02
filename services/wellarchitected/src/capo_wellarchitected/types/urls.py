@@ -9,12 +9,12 @@ Urls: TypeAlias = list["capo_wellarchitected.types.choice_content.ChoiceContent"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Urls:
+def _deserialize_json(data: list) -> Urls:
     import capo_wellarchitected.types.choice_content
 
     out: Urls = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.choice_content.deserialize_json(item))
+        out.append(capo_wellarchitected.types.choice_content._deserialize_json(item))
     return out

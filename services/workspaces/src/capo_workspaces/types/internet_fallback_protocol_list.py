@@ -11,20 +11,20 @@ InternetFallbackProtocolList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InternetFallbackProtocolList) -> list:
+def _serialize_aws_json_1_1(value: InternetFallbackProtocolList) -> list:
     import capo_workspaces.types.internet_fallback_protocol
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.internet_fallback_protocol.serialize_aws_json_1_1(
+            capo_workspaces.types.internet_fallback_protocol._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> InternetFallbackProtocolList:
+def _deserialize_aws_json_1_1(data: list) -> InternetFallbackProtocolList:
     import capo_workspaces.types.internet_fallback_protocol
 
     out: InternetFallbackProtocolList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> InternetFallbackProtocolList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.internet_fallback_protocol.deserialize_aws_json_1_1(
+            capo_workspaces.types.internet_fallback_protocol._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_1(data: list) -> InternetFallbackProtocolList:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: InternetFallbackProtocolList) -> list:
+def _serialize_cbor(value: InternetFallbackProtocolList) -> list:
     import capo_workspaces.types.internet_fallback_protocol
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces.types.internet_fallback_protocol.serialize_cbor(item)
+            capo_workspaces.types.internet_fallback_protocol._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> InternetFallbackProtocolList:
+def _deserialize_cbor(data: list) -> InternetFallbackProtocolList:
     import capo_workspaces.types.internet_fallback_protocol
 
     out: InternetFallbackProtocolList = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> InternetFallbackProtocolList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.internet_fallback_protocol.deserialize_cbor(item)
+            capo_workspaces.types.internet_fallback_protocol._deserialize_cbor(item)
         )
     return out

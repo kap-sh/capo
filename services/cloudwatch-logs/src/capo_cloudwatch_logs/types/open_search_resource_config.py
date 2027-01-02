@@ -26,7 +26,7 @@ class OpenSearchResourceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OpenSearchResourceConfig) -> dict:
+def _serialize_aws_json_1_1(value: OpenSearchResourceConfig) -> dict:
     out: dict = {}
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: OpenSearchResourceConfig) -> dict:
     import capo_cloudwatch_logs.types.dashboard_viewer_principals
 
     out["dashboardViewerPrincipals"] = (
-        capo_cloudwatch_logs.types.dashboard_viewer_principals.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.dashboard_viewer_principals._serialize_aws_json_1_1(
             value["dashboard_viewer_principals"]
         )
     )

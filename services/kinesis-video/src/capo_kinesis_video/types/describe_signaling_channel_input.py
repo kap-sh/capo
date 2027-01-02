@@ -17,7 +17,7 @@ class DescribeSignalingChannelInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeSignalingChannelInput) -> dict:
+def _serialize_json(value: DescribeSignalingChannelInput) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["ChannelName"] = value["channel_name"]

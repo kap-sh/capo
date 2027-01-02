@@ -27,24 +27,24 @@ class NestedFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NestedFilter) -> dict:
+def _serialize_json(value: NestedFilter) -> dict:
     out: dict = {}
     out["FilterId"] = value["filter_id"]
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     out["IncludeInnerSet"] = value.get("include_inner_set", False)
     import capo_quicksight.types.inner_filter
 
-    out["InnerFilter"] = capo_quicksight.types.inner_filter.serialize_json(
+    out["InnerFilter"] = capo_quicksight.types.inner_filter._serialize_json(
         value["inner_filter"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> NestedFilter:
+def _deserialize_json(data: dict) -> NestedFilter:
     out: NestedFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilterId") is not None:
         out["filter_id"] = data["FilterId"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> NestedFilter:
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> NestedFilter:
     if data.get("InnerFilter") is not None:
         import capo_quicksight.types.inner_filter
 
-        out["inner_filter"] = capo_quicksight.types.inner_filter.deserialize_json(
+        out["inner_filter"] = capo_quicksight.types.inner_filter._deserialize_json(
             data["InnerFilter"]
         )
     else:

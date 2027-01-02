@@ -11,7 +11,7 @@ PartnerAppSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PartnerAppSummaries:
+def _deserialize_aws_json_1_1(data: list) -> PartnerAppSummaries:
     import capo_sagemaker.types.partner_app_summary
 
     out: PartnerAppSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> PartnerAppSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.partner_app_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.partner_app_summary._deserialize_aws_json_1_1(item)
         )
     return out

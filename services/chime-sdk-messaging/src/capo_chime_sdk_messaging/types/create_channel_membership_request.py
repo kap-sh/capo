@@ -26,13 +26,15 @@ class CreateChannelMembershipRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateChannelMembershipRequest) -> dict:
+def _serialize_json(value: CreateChannelMembershipRequest) -> dict:
     out: dict = {}
     out["MemberArn"] = value["member_arn"]
     import capo_chime_sdk_messaging.types.channel_membership_type
 
-    out["Type"] = capo_chime_sdk_messaging.types.channel_membership_type.serialize_json(
-        value["type"]
+    out["Type"] = (
+        capo_chime_sdk_messaging.types.channel_membership_type._serialize_json(
+            value["type"]
+        )
     )
     if "sub_channel_id" in value:
         out["SubChannelId"] = value["sub_channel_id"]

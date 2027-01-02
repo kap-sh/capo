@@ -33,7 +33,7 @@ class HistoricalUsageEntity(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: HistoricalUsageEntity) -> dict:
+def _serialize_aws_json_1_0(value: HistoricalUsageEntity) -> dict:
     out: dict = {}
     out["serviceCode"] = value["service_code"]
     out["usageType"] = value["usage_type"]
@@ -44,21 +44,21 @@ def serialize_aws_json_1_0(value: HistoricalUsageEntity) -> dict:
     import capo_bcm_pricing_calculator.types.bill_interval
 
     out["billInterval"] = (
-        capo_bcm_pricing_calculator.types.bill_interval.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.bill_interval._serialize_aws_json_1_0(
             value["bill_interval"]
         )
     )
     import capo_bcm_pricing_calculator.types.expression
 
     out["filterExpression"] = (
-        capo_bcm_pricing_calculator.types.expression.serialize_aws_json_1_0(
+        capo_bcm_pricing_calculator.types.expression._serialize_aws_json_1_0(
             value["filter_expression"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> HistoricalUsageEntity:
+def _deserialize_aws_json_1_0(data: dict) -> HistoricalUsageEntity:
     out: HistoricalUsageEntity = {}  # type: ignore[typeddict-item]
     if data.get("serviceCode") is not None:
         out["service_code"] = data["serviceCode"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoricalUsageEntity:
         import capo_bcm_pricing_calculator.types.bill_interval
 
         out["bill_interval"] = (
-            capo_bcm_pricing_calculator.types.bill_interval.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.bill_interval._deserialize_aws_json_1_0(
                 data["billInterval"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> HistoricalUsageEntity:
         import capo_bcm_pricing_calculator.types.expression
 
         out["filter_expression"] = (
-            capo_bcm_pricing_calculator.types.expression.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression._deserialize_aws_json_1_0(
                 data["filterExpression"]
             )
         )

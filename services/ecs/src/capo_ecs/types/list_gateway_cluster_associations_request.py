@@ -26,7 +26,7 @@ class ListGatewayClusterAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGatewayClusterAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListGatewayClusterAssociationsRequest) -> dict:
     out: dict = {}
     if "gateway" in value:
         out["gateway"] = value["gateway"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: ListGatewayClusterAssociationsRequest) -> dict
         import capo_ecs.types.gateway_cluster_association_status_list
 
         out["status"] = (
-            capo_ecs.types.gateway_cluster_association_status_list.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_cluster_association_status_list._serialize_aws_json_1_1(
                 value["status"]
             )
         )

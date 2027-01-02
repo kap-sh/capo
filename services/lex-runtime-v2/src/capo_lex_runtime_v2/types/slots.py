@@ -13,21 +13,21 @@ Slots: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: Slots) -> dict:
+def _serialize_json(input_to_serialize: Slots) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_lex_runtime_v2.types.slot
 
-        out[key] = capo_lex_runtime_v2.types.slot.serialize_json(value)
+        out[key] = capo_lex_runtime_v2.types.slot._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> Slots:
+def _deserialize_json(data: dict) -> Slots:
     out: Slots = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_lex_runtime_v2.types.slot
 
-        out[key] = capo_lex_runtime_v2.types.slot.deserialize_json(value)
+        out[key] = capo_lex_runtime_v2.types.slot._deserialize_json(value)
     return out

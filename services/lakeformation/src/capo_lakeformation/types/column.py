@@ -17,7 +17,7 @@ class Column(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Column) -> dict:
+def _serialize_json(value: Column) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "type" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: Column) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Column:
+def _deserialize_json(data: dict) -> Column:
     out: Column = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

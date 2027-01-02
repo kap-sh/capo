@@ -19,14 +19,14 @@ class UpdateWorkloadIdentityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkloadIdentityRequest) -> dict:
+def _serialize_json(value: UpdateWorkloadIdentityRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "allowed_resource_oauth2_return_urls" in value:
         import capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type
 
         out["allowedResourceOauth2ReturnUrls"] = (
-            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type.serialize_json(
+            capo_bedrock_agentcore_control.types.resource_oauth2_return_url_list_type._serialize_json(
                 value["allowed_resource_oauth2_return_urls"]
             )
         )

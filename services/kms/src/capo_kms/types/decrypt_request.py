@@ -41,26 +41,26 @@ class DecryptRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DecryptRequest) -> dict:
+def _serialize_aws_json_1_1(value: DecryptRequest) -> dict:
     out: dict = {}
     if "ciphertext_blob" in value:
         import capo_kms.types.ciphertext_type
 
-        out["CiphertextBlob"] = capo_kms.types.ciphertext_type.serialize_aws_json_1_1(
+        out["CiphertextBlob"] = capo_kms.types.ciphertext_type._serialize_aws_json_1_1(
             value["ciphertext_blob"]
         )
     if "encryption_context" in value:
         import capo_kms.types.encryption_context_type
 
         out["EncryptionContext"] = (
-            capo_kms.types.encryption_context_type.serialize_aws_json_1_1(
+            capo_kms.types.encryption_context_type._serialize_aws_json_1_1(
                 value["encryption_context"]
             )
         )
     if "grant_tokens" in value:
         import capo_kms.types.grant_token_list
 
-        out["GrantTokens"] = capo_kms.types.grant_token_list.serialize_aws_json_1_1(
+        out["GrantTokens"] = capo_kms.types.grant_token_list._serialize_aws_json_1_1(
             value["grant_tokens"]
         )
     if "key_id" in value:
@@ -69,14 +69,14 @@ def serialize_aws_json_1_1(value: DecryptRequest) -> dict:
         import capo_kms.types.encryption_algorithm_spec
 
         out["EncryptionAlgorithm"] = (
-            capo_kms.types.encryption_algorithm_spec.serialize_aws_json_1_1(
+            capo_kms.types.encryption_algorithm_spec._serialize_aws_json_1_1(
                 value["encryption_algorithm"]
             )
         )
     if "recipient" in value:
         import capo_kms.types.recipient_info
 
-        out["Recipient"] = capo_kms.types.recipient_info.serialize_aws_json_1_1(
+        out["Recipient"] = capo_kms.types.recipient_info._serialize_aws_json_1_1(
             value["recipient"]
         )
     if "dry_run" in value:
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: DecryptRequest) -> dict:
         import capo_kms.types.dry_run_modifier_list
 
         out["DryRunModifiers"] = (
-            capo_kms.types.dry_run_modifier_list.serialize_aws_json_1_1(
+            capo_kms.types.dry_run_modifier_list._serialize_aws_json_1_1(
                 value["dry_run_modifiers"]
             )
         )

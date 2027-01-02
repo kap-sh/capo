@@ -42,7 +42,7 @@ class DatasetMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetMetadata) -> dict:
+def _serialize_json(value: DatasetMetadata) -> dict:
     out: dict = {}
     out["DatasetArn"] = value["dataset_arn"]
     if "dataset_name" in value:
@@ -52,26 +52,26 @@ def serialize_json(value: DatasetMetadata) -> dict:
     if "data_aggregation" in value:
         import capo_quicksight.types.data_aggregation
 
-        out["DataAggregation"] = capo_quicksight.types.data_aggregation.serialize_json(
+        out["DataAggregation"] = capo_quicksight.types.data_aggregation._serialize_json(
             value["data_aggregation"]
         )
     if "filters" in value:
         import capo_quicksight.types.topic_filters
 
-        out["Filters"] = capo_quicksight.types.topic_filters.serialize_json(
+        out["Filters"] = capo_quicksight.types.topic_filters._serialize_json(
             value["filters"]
         )
     if "columns" in value:
         import capo_quicksight.types.topic_columns
 
-        out["Columns"] = capo_quicksight.types.topic_columns.serialize_json(
+        out["Columns"] = capo_quicksight.types.topic_columns._serialize_json(
             value["columns"]
         )
     if "calculated_fields" in value:
         import capo_quicksight.types.topic_calculated_fields
 
         out["CalculatedFields"] = (
-            capo_quicksight.types.topic_calculated_fields.serialize_json(
+            capo_quicksight.types.topic_calculated_fields._serialize_json(
                 value["calculated_fields"]
             )
         )
@@ -79,14 +79,14 @@ def serialize_json(value: DatasetMetadata) -> dict:
         import capo_quicksight.types.topic_named_entities
 
         out["NamedEntities"] = (
-            capo_quicksight.types.topic_named_entities.serialize_json(
+            capo_quicksight.types.topic_named_entities._serialize_json(
                 value["named_entities"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DatasetMetadata:
+def _deserialize_json(data: dict) -> DatasetMetadata:
     out: DatasetMetadata = {}  # type: ignore[typeddict-item]
     if data.get("DatasetArn") is not None:
         out["dataset_arn"] = data["DatasetArn"]
@@ -100,27 +100,27 @@ def deserialize_json(data: dict) -> DatasetMetadata:
         import capo_quicksight.types.data_aggregation
 
         out["data_aggregation"] = (
-            capo_quicksight.types.data_aggregation.deserialize_json(
+            capo_quicksight.types.data_aggregation._deserialize_json(
                 data["DataAggregation"]
             )
         )
     if data.get("Filters") is not None:
         import capo_quicksight.types.topic_filters
 
-        out["filters"] = capo_quicksight.types.topic_filters.deserialize_json(
+        out["filters"] = capo_quicksight.types.topic_filters._deserialize_json(
             data["Filters"]
         )
     if data.get("Columns") is not None:
         import capo_quicksight.types.topic_columns
 
-        out["columns"] = capo_quicksight.types.topic_columns.deserialize_json(
+        out["columns"] = capo_quicksight.types.topic_columns._deserialize_json(
             data["Columns"]
         )
     if data.get("CalculatedFields") is not None:
         import capo_quicksight.types.topic_calculated_fields
 
         out["calculated_fields"] = (
-            capo_quicksight.types.topic_calculated_fields.deserialize_json(
+            capo_quicksight.types.topic_calculated_fields._deserialize_json(
                 data["CalculatedFields"]
             )
         )
@@ -128,32 +128,32 @@ def deserialize_json(data: dict) -> DatasetMetadata:
         import capo_quicksight.types.topic_named_entities
 
         out["named_entities"] = (
-            capo_quicksight.types.topic_named_entities.deserialize_json(
+            capo_quicksight.types.topic_named_entities._deserialize_json(
                 data["NamedEntities"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DatasetMetadata) -> dict[str, Any]:
+def _redact_sensitive(value: DatasetMetadata) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "filters" in value:
         import capo_quicksight.types.topic_filters
 
-        out["filters"] = capo_quicksight.types.topic_filters.redact_sensitive(
+        out["filters"] = capo_quicksight.types.topic_filters._redact_sensitive(
             value["filters"]
         )
     if "columns" in value:
         import capo_quicksight.types.topic_columns
 
-        out["columns"] = capo_quicksight.types.topic_columns.redact_sensitive(
+        out["columns"] = capo_quicksight.types.topic_columns._redact_sensitive(
             value["columns"]
         )
     if "calculated_fields" in value:
         import capo_quicksight.types.topic_calculated_fields
 
         out["calculated_fields"] = (
-            capo_quicksight.types.topic_calculated_fields.redact_sensitive(
+            capo_quicksight.types.topic_calculated_fields._redact_sensitive(
                 value["calculated_fields"]
             )
         )
@@ -161,7 +161,7 @@ def redact_sensitive(value: DatasetMetadata) -> dict[str, Any]:
         import capo_quicksight.types.topic_named_entities
 
         out["named_entities"] = (
-            capo_quicksight.types.topic_named_entities.redact_sensitive(
+            capo_quicksight.types.topic_named_entities._redact_sensitive(
                 value["named_entities"]
             )
         )

@@ -20,7 +20,7 @@ class AnalyzableServerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyzableServerSummary:
+def _deserialize_json(data: dict) -> AnalyzableServerSummary:
     out: AnalyzableServerSummary = {}  # type: ignore[typeddict-item]
     if data.get("hostname") is not None:
         out["hostname"] = data["hostname"]

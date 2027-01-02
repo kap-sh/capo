@@ -8,19 +8,19 @@ class StopOTelEnrichmentInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StopOTelEnrichmentInput) -> dict:
+def _serialize_aws_json_1_0(value: StopOTelEnrichmentInput) -> dict:
     out: dict = {}
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: StopOTelEnrichmentInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pass
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StopOTelEnrichmentInput) -> dict:
+def _serialize_cbor(value: StopOTelEnrichmentInput) -> dict:
     out: dict = {}
     return out

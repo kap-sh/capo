@@ -17,16 +17,16 @@ class FargateDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FargateDetails:
+def _deserialize_json(data: dict) -> FargateDetails:
     out: FargateDetails = {}  # type: ignore[typeddict-item]
     if data.get("issues") is not None:
         import capo_guardduty.types.issues
 
-        out["issues"] = capo_guardduty.types.issues.deserialize_json(data["issues"])
+        out["issues"] = capo_guardduty.types.issues._deserialize_json(data["issues"])
     if data.get("managementType") is not None:
         import capo_guardduty.types.management_type
 
-        out["management_type"] = capo_guardduty.types.management_type.deserialize_json(
+        out["management_type"] = capo_guardduty.types.management_type._deserialize_json(
             data["managementType"]
         )
     return out

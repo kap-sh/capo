@@ -136,7 +136,7 @@ class CostandUsageReportServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CostandUsageReportServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -210,7 +210,7 @@ class CostandUsageReportServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReportDefinition")
         )
         input_: capo_cost_and_usage_report_service.types.delete_report_definition_request.DeleteReportDefinitionRequest = {
@@ -263,7 +263,7 @@ class CostandUsageReportServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReportDefinitions")
         )
         input_: capo_cost_and_usage_report_service.types.describe_report_definitions_request.DescribeReportDefinitionsRequest = {}
@@ -336,7 +336,7 @@ class CostandUsageReportServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_cost_and_usage_report_service.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -380,7 +380,7 @@ class CostandUsageReportServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyReportDefinition")
         )
         input_: capo_cost_and_usage_report_service.types.modify_report_definition_request.ModifyReportDefinitionRequest = {
@@ -440,7 +440,7 @@ class CostandUsageReportServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutReportDefinition")
         )
         input_: capo_cost_and_usage_report_service.types.put_report_definition_request.PutReportDefinitionRequest = {
@@ -491,7 +491,7 @@ class CostandUsageReportServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_cost_and_usage_report_service.types.tag_resource_request.TagResourceRequest = {
@@ -541,7 +541,7 @@ class CostandUsageReportServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_cost_and_usage_report_service.types.untag_resource_request.UntagResourceRequest = {

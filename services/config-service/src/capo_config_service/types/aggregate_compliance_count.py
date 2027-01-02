@@ -21,7 +21,7 @@ class AggregateComplianceCount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AggregateComplianceCount:
+def _deserialize_aws_json_1_1(data: dict) -> AggregateComplianceCount:
     out: AggregateComplianceCount = {}  # type: ignore[typeddict-item]
     if data.get("GroupName") is not None:
         out["group_name"] = data["GroupName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregateComplianceCount:
         import capo_config_service.types.compliance_summary
 
         out["compliance_summary"] = (
-            capo_config_service.types.compliance_summary.deserialize_aws_json_1_1(
+            capo_config_service.types.compliance_summary._deserialize_aws_json_1_1(
                 data["ComplianceSummary"]
             )
         )

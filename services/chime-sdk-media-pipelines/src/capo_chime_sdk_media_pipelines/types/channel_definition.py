@@ -19,21 +19,21 @@ class ChannelDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChannelDefinition) -> dict:
+def _serialize_json(value: ChannelDefinition) -> dict:
     out: dict = {}
     out["ChannelId"] = value.get("channel_id", 0)
     if "participant_role" in value:
         import capo_chime_sdk_media_pipelines.types.participant_role
 
         out["ParticipantRole"] = (
-            capo_chime_sdk_media_pipelines.types.participant_role.serialize_json(
+            capo_chime_sdk_media_pipelines.types.participant_role._serialize_json(
                 value["participant_role"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ChannelDefinition:
+def _deserialize_json(data: dict) -> ChannelDefinition:
     out: ChannelDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ChannelId") is not None:
         out["channel_id"] = data["ChannelId"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> ChannelDefinition:
         import capo_chime_sdk_media_pipelines.types.participant_role
 
         out["participant_role"] = (
-            capo_chime_sdk_media_pipelines.types.participant_role.deserialize_json(
+            capo_chime_sdk_media_pipelines.types.participant_role._deserialize_json(
                 data["ParticipantRole"]
             )
         )

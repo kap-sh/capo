@@ -36,7 +36,7 @@ class ExperimentSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentSummary:
+def _deserialize_json(data: dict) -> ExperimentSummary:
     out: ExperimentSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -47,21 +47,21 @@ def deserialize_json(data: dict) -> ExperimentSummary:
     if data.get("state") is not None:
         import capo_fis.types.experiment_state
 
-        out["state"] = capo_fis.types.experiment_state.deserialize_json(data["state"])
+        out["state"] = capo_fis.types.experiment_state._deserialize_json(data["state"])
     if data.get("creationTime") is not None:
         import capo_fis.types.creation_time
 
-        out["creation_time"] = capo_fis.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_fis.types.creation_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("tags") is not None:
         import capo_fis.types.tag_map
 
-        out["tags"] = capo_fis.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_fis.types.tag_map._deserialize_json(data["tags"])
     if data.get("experimentOptions") is not None:
         import capo_fis.types.experiment_options
 
-        out["experiment_options"] = capo_fis.types.experiment_options.deserialize_json(
+        out["experiment_options"] = capo_fis.types.experiment_options._deserialize_json(
             data["experimentOptions"]
         )
     return out

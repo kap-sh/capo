@@ -9,24 +9,24 @@ PhaseContexts: TypeAlias = list["capo_codebuild.types.phase_context.PhaseContext
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PhaseContexts:
+def _deserialize_aws_json_1_1(data: list) -> PhaseContexts:
     import capo_codebuild.types.phase_context
 
     out: PhaseContexts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.phase_context.deserialize_aws_json_1_1(item))
+        out.append(capo_codebuild.types.phase_context._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PhaseContexts:
+def _deserialize_cbor(data: list) -> PhaseContexts:
     import capo_codebuild.types.phase_context
 
     out: PhaseContexts = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codebuild.types.phase_context.deserialize_cbor(item))
+        out.append(capo_codebuild.types.phase_context._deserialize_cbor(item))
     return out

@@ -21,7 +21,7 @@ class DescribeCapacityReservationDateChangeQuotesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeCapacityReservationDateChangeQuotesResult:
     out: DescribeCapacityReservationDateChangeQuotesResult = {}  # type: ignore[typeddict-item]
@@ -32,7 +32,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.capacity_reservation_modification_quote_response_set
 
         out["capacity_reservation_modification_quotes"] = (
-            capo_ec2.types.capacity_reservation_modification_quote_response_set.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_modification_quote_response_set._deserialize_ec2_query(
                 child_capacity_reservation_modification_quotes
             )
         )

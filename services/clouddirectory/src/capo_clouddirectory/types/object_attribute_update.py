@@ -21,13 +21,13 @@ class ObjectAttributeUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectAttributeUpdate) -> dict:
+def _serialize_json(value: ObjectAttributeUpdate) -> dict:
     out: dict = {}
     if "object_attribute_key" in value:
         import capo_clouddirectory.types.attribute_key
 
         out["ObjectAttributeKey"] = (
-            capo_clouddirectory.types.attribute_key.serialize_json(
+            capo_clouddirectory.types.attribute_key._serialize_json(
                 value["object_attribute_key"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: ObjectAttributeUpdate) -> dict:
         import capo_clouddirectory.types.object_attribute_action
 
         out["ObjectAttributeAction"] = (
-            capo_clouddirectory.types.object_attribute_action.serialize_json(
+            capo_clouddirectory.types.object_attribute_action._serialize_json(
                 value["object_attribute_action"]
             )
         )

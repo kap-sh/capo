@@ -23,7 +23,7 @@ TrustedTokenIssuerConfiguration: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TrustedTokenIssuerConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: TrustedTokenIssuerConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TrustedTokenIssuerConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: TrustedTokenIssuerConfiguration) -> dict:
         import capo_sso_admin.types.oidc_jwt_configuration
 
         return {
-            "OidcJwtConfiguration": capo_sso_admin.types.oidc_jwt_configuration.serialize_aws_json_1_1(
+            "OidcJwtConfiguration": capo_sso_admin.types.oidc_jwt_configuration._serialize_aws_json_1_1(
                 value["OidcJwtConfiguration"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_aws_json_1_1(value: TrustedTokenIssuerConfiguration) -> dict:
         raise SerializationError("TrustedTokenIssuerConfiguration: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> TrustedTokenIssuerConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> TrustedTokenIssuerConfiguration:
     if data.get("OidcJwtConfiguration") is not None:
         import capo_sso_admin.types.oidc_jwt_configuration
 
         return {
-            "OidcJwtConfiguration": capo_sso_admin.types.oidc_jwt_configuration.deserialize_aws_json_1_1(
+            "OidcJwtConfiguration": capo_sso_admin.types.oidc_jwt_configuration._deserialize_aws_json_1_1(
                 data["OidcJwtConfiguration"]
             )
         }

@@ -78,12 +78,12 @@ class ResourceRecordSet(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ResourceRecordSet, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ResourceRecordSet, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Name").text = str(value["name"])
     import capo_route_53.types.rr_type
 
-    capo_route_53.types.rr_type.serialize_xml(value["type"], el, "Type")
+    capo_route_53.types.rr_type._serialize_xml(value["type"], el, "Type")
     if "set_identifier" in value:
         SubElement(el, "SetIdentifier").text = str(value["set_identifier"])
     if "weight" in value:
@@ -91,19 +91,19 @@ def serialize_xml(value: ResourceRecordSet, parent: Element, tag: str) -> None:
     if "region" in value:
         import capo_route_53.types.resource_record_set_region
 
-        capo_route_53.types.resource_record_set_region.serialize_xml(
+        capo_route_53.types.resource_record_set_region._serialize_xml(
             value["region"], el, "Region"
         )
     if "geo_location" in value:
         import capo_route_53.types.geo_location
 
-        capo_route_53.types.geo_location.serialize_xml(
+        capo_route_53.types.geo_location._serialize_xml(
             value["geo_location"], el, "GeoLocation"
         )
     if "failover" in value:
         import capo_route_53.types.resource_record_set_failover
 
-        capo_route_53.types.resource_record_set_failover.serialize_xml(
+        capo_route_53.types.resource_record_set_failover._serialize_xml(
             value["failover"], el, "Failover"
         )
     if "multi_value_answer" in value:
@@ -115,13 +115,13 @@ def serialize_xml(value: ResourceRecordSet, parent: Element, tag: str) -> None:
     if "resource_records" in value:
         import capo_route_53.types.resource_records
 
-        capo_route_53.types.resource_records.serialize_xml(
+        capo_route_53.types.resource_records._serialize_xml(
             value["resource_records"], el, "ResourceRecords"
         )
     if "alias_target" in value:
         import capo_route_53.types.alias_target
 
-        capo_route_53.types.alias_target.serialize_xml(
+        capo_route_53.types.alias_target._serialize_xml(
             value["alias_target"], el, "AliasTarget"
         )
     if "health_check_id" in value:
@@ -133,24 +133,24 @@ def serialize_xml(value: ResourceRecordSet, parent: Element, tag: str) -> None:
     if "cidr_routing_config" in value:
         import capo_route_53.types.cidr_routing_config
 
-        capo_route_53.types.cidr_routing_config.serialize_xml(
+        capo_route_53.types.cidr_routing_config._serialize_xml(
             value["cidr_routing_config"], el, "CidrRoutingConfig"
         )
     if "geo_proximity_location" in value:
         import capo_route_53.types.geo_proximity_location
 
-        capo_route_53.types.geo_proximity_location.serialize_xml(
+        capo_route_53.types.geo_proximity_location._serialize_xml(
             value["geo_proximity_location"], el, "GeoProximityLocation"
         )
     if "az_affinity" in value:
         import capo_route_53.types.az_affinity
 
-        capo_route_53.types.az_affinity.serialize_xml(
+        capo_route_53.types.az_affinity._serialize_xml(
             value["az_affinity"], el, "AZAffinity"
         )
 
 
-def deserialize_xml(el: Element) -> ResourceRecordSet:
+def _deserialize_xml(el: Element) -> ResourceRecordSet:
     out: ResourceRecordSet = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -161,7 +161,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
     if child_type is not None:
         import capo_route_53.types.rr_type
 
-        out["type"] = capo_route_53.types.rr_type.deserialize_xml(child_type)
+        out["type"] = capo_route_53.types.rr_type._deserialize_xml(child_type)
     else:
         import typing
 
@@ -176,14 +176,14 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
     if child_region is not None:
         import capo_route_53.types.resource_record_set_region
 
-        out["region"] = capo_route_53.types.resource_record_set_region.deserialize_xml(
+        out["region"] = capo_route_53.types.resource_record_set_region._deserialize_xml(
             child_region
         )
     child_geo_location = el.find("GeoLocation")
     if child_geo_location is not None:
         import capo_route_53.types.geo_location
 
-        out["geo_location"] = capo_route_53.types.geo_location.deserialize_xml(
+        out["geo_location"] = capo_route_53.types.geo_location._deserialize_xml(
             child_geo_location
         )
     child_failover = el.find("Failover")
@@ -191,7 +191,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
         import capo_route_53.types.resource_record_set_failover
 
         out["failover"] = (
-            capo_route_53.types.resource_record_set_failover.deserialize_xml(
+            capo_route_53.types.resource_record_set_failover._deserialize_xml(
                 child_failover
             )
         )
@@ -207,14 +207,14 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
     if child_resource_records is not None:
         import capo_route_53.types.resource_records
 
-        out["resource_records"] = capo_route_53.types.resource_records.deserialize_xml(
+        out["resource_records"] = capo_route_53.types.resource_records._deserialize_xml(
             child_resource_records
         )
     child_alias_target = el.find("AliasTarget")
     if child_alias_target is not None:
         import capo_route_53.types.alias_target
 
-        out["alias_target"] = capo_route_53.types.alias_target.deserialize_xml(
+        out["alias_target"] = capo_route_53.types.alias_target._deserialize_xml(
             child_alias_target
         )
     child_health_check_id = el.find("HealthCheckId")
@@ -230,7 +230,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
         import capo_route_53.types.cidr_routing_config
 
         out["cidr_routing_config"] = (
-            capo_route_53.types.cidr_routing_config.deserialize_xml(
+            capo_route_53.types.cidr_routing_config._deserialize_xml(
                 child_cidr_routing_config
             )
         )
@@ -239,7 +239,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
         import capo_route_53.types.geo_proximity_location
 
         out["geo_proximity_location"] = (
-            capo_route_53.types.geo_proximity_location.deserialize_xml(
+            capo_route_53.types.geo_proximity_location._deserialize_xml(
                 child_geo_proximity_location
             )
         )
@@ -247,7 +247,7 @@ def deserialize_xml(el: Element) -> ResourceRecordSet:
     if child_az_affinity is not None:
         import capo_route_53.types.az_affinity
 
-        out["az_affinity"] = capo_route_53.types.az_affinity.deserialize_xml(
+        out["az_affinity"] = capo_route_53.types.az_affinity._deserialize_xml(
             child_az_affinity
         )
     return out

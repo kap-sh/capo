@@ -32,7 +32,7 @@ RegistryRecordCredentialProviderUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
+def _serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RegistryRecordCredentialProviderUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
         import capo_agent_registry_control.types.registry_record_o_auth_credential_provider
 
         return {
-            "oauthCredentialProvider": capo_agent_registry_control.types.registry_record_o_auth_credential_provider.serialize_json(
+            "oauthCredentialProvider": capo_agent_registry_control.types.registry_record_o_auth_credential_provider._serialize_json(
                 value["oauthCredentialProvider"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
         import capo_agent_registry_control.types.registry_record_iam_credential_provider
 
         return {
-            "iamCredentialProvider": capo_agent_registry_control.types.registry_record_iam_credential_provider.serialize_json(
+            "iamCredentialProvider": capo_agent_registry_control.types.registry_record_iam_credential_provider._serialize_json(
                 value["iamCredentialProvider"]
             )
         }
@@ -59,12 +59,12 @@ def serialize_json(value: RegistryRecordCredentialProviderUnion) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
+def _deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
     if data.get("oauthCredentialProvider") is not None:
         import capo_agent_registry_control.types.registry_record_o_auth_credential_provider
 
         return {
-            "oauthCredentialProvider": capo_agent_registry_control.types.registry_record_o_auth_credential_provider.deserialize_json(
+            "oauthCredentialProvider": capo_agent_registry_control.types.registry_record_o_auth_credential_provider._deserialize_json(
                 data["oauthCredentialProvider"]
             )
         }
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
         import capo_agent_registry_control.types.registry_record_iam_credential_provider
 
         return {
-            "iamCredentialProvider": capo_agent_registry_control.types.registry_record_iam_credential_provider.deserialize_json(
+            "iamCredentialProvider": capo_agent_registry_control.types.registry_record_iam_credential_provider._deserialize_json(
                 data["iamCredentialProvider"]
             )
         }
@@ -87,13 +87,13 @@ def deserialize_json(data: dict) -> RegistryRecordCredentialProviderUnion:
         )
 
 
-def redact_sensitive(value: RegistryRecordCredentialProviderUnion) -> dict[str, Any]:
+def _redact_sensitive(value: RegistryRecordCredentialProviderUnion) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauthCredentialProvider" in value:
         import capo_agent_registry_control.types.registry_record_o_auth_credential_provider
 
         out["oauthCredentialProvider"] = (
-            capo_agent_registry_control.types.registry_record_o_auth_credential_provider.redact_sensitive(
+            capo_agent_registry_control.types.registry_record_o_auth_credential_provider._redact_sensitive(
                 value["oauthCredentialProvider"]
             )
         )

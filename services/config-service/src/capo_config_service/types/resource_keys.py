@@ -9,16 +9,16 @@ ResourceKeys: TypeAlias = list["capo_config_service.types.resource_key.ResourceK
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceKeys) -> list:
+def _serialize_aws_json_1_1(value: ResourceKeys) -> list:
     import capo_config_service.types.resource_key
 
     out: list = []
     for item in value:
-        out.append(capo_config_service.types.resource_key.serialize_aws_json_1_1(item))
+        out.append(capo_config_service.types.resource_key._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> ResourceKeys:
+def _deserialize_aws_json_1_1(data: list) -> ResourceKeys:
     import capo_config_service.types.resource_key
 
     out: ResourceKeys = []
@@ -26,6 +26,6 @@ def deserialize_aws_json_1_1(data: list) -> ResourceKeys:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.resource_key.deserialize_aws_json_1_1(item)
+            capo_config_service.types.resource_key._deserialize_aws_json_1_1(item)
         )
     return out

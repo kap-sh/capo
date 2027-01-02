@@ -20,31 +20,31 @@ class ResourceMapping(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ResourceMapping, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "source" in value:
         import capo_cloudformation.types.resource_location
 
-        capo_cloudformation.types.resource_location.serialize_query(
+        capo_cloudformation.types.resource_location._serialize_query(
             value["source"], pairs, f"{key_prefix}Source"
         )
     if "destination" in value:
         import capo_cloudformation.types.resource_location
 
-        capo_cloudformation.types.resource_location.serialize_query(
+        capo_cloudformation.types.resource_location._serialize_query(
             value["destination"], pairs, f"{key_prefix}Destination"
         )
 
 
-def deserialize_query(el: Element) -> ResourceMapping:
+def _deserialize_query(el: Element) -> ResourceMapping:
     out: ResourceMapping = {}  # type: ignore[typeddict-item]
     child_source = el.find("Source")
     if child_source is not None:
         import capo_cloudformation.types.resource_location
 
-        out["source"] = capo_cloudformation.types.resource_location.deserialize_query(
+        out["source"] = capo_cloudformation.types.resource_location._deserialize_query(
             child_source
         )
     child_destination = el.find("Destination")
@@ -52,7 +52,7 @@ def deserialize_query(el: Element) -> ResourceMapping:
         import capo_cloudformation.types.resource_location
 
         out["destination"] = (
-            capo_cloudformation.types.resource_location.deserialize_query(
+            capo_cloudformation.types.resource_location._deserialize_query(
                 child_destination
             )
         )

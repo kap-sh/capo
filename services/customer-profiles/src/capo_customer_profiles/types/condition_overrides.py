@@ -14,23 +14,23 @@ class ConditionOverrides(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConditionOverrides) -> dict:
+def _serialize_json(value: ConditionOverrides) -> dict:
     out: dict = {}
     if "range" in value:
         import capo_customer_profiles.types.range_override
 
-        out["Range"] = capo_customer_profiles.types.range_override.serialize_json(
+        out["Range"] = capo_customer_profiles.types.range_override._serialize_json(
             value["range"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ConditionOverrides:
+def _deserialize_json(data: dict) -> ConditionOverrides:
     out: ConditionOverrides = {}  # type: ignore[typeddict-item]
     if data.get("Range") is not None:
         import capo_customer_profiles.types.range_override
 
-        out["range"] = capo_customer_profiles.types.range_override.deserialize_json(
+        out["range"] = capo_customer_profiles.types.range_override._deserialize_json(
             data["Range"]
         )
     return out

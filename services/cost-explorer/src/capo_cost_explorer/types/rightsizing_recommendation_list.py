@@ -11,7 +11,7 @@ RightsizingRecommendationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RightsizingRecommendationList:
+def _deserialize_aws_json_1_1(data: list) -> RightsizingRecommendationList:
     import capo_cost_explorer.types.rightsizing_recommendation
 
     out: RightsizingRecommendationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> RightsizingRecommendationList:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.rightsizing_recommendation.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.rightsizing_recommendation._deserialize_aws_json_1_1(
                 item
             )
         )

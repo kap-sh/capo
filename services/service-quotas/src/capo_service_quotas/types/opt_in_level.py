@@ -6,9 +6,9 @@ OptInLevel: TypeAlias = Literal["ACCOUNT",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptInLevel) -> str:
+def _serialize_aws_json_1_1(value: OptInLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> OptInLevel:
+def _deserialize_aws_json_1_1(data: str) -> OptInLevel:
     return cast(OptInLevel, data)

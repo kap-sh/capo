@@ -14,23 +14,25 @@ class JA3Fingerprint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JA3Fingerprint) -> dict:
+def _serialize_aws_json_1_1(value: JA3Fingerprint) -> dict:
     out: dict = {}
     import capo_wafv2.types.fallback_behavior
 
-    out["FallbackBehavior"] = capo_wafv2.types.fallback_behavior.serialize_aws_json_1_1(
-        value["fallback_behavior"]
+    out["FallbackBehavior"] = (
+        capo_wafv2.types.fallback_behavior._serialize_aws_json_1_1(
+            value["fallback_behavior"]
+        )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JA3Fingerprint:
+def _deserialize_aws_json_1_1(data: dict) -> JA3Fingerprint:
     out: JA3Fingerprint = {}  # type: ignore[typeddict-item]
     if data.get("FallbackBehavior") is not None:
         import capo_wafv2.types.fallback_behavior
 
         out["fallback_behavior"] = (
-            capo_wafv2.types.fallback_behavior.deserialize_aws_json_1_1(
+            capo_wafv2.types.fallback_behavior._deserialize_aws_json_1_1(
                 data["FallbackBehavior"]
             )
         )

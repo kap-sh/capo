@@ -22,13 +22,13 @@ class QuoteCapacity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuoteCapacity) -> dict:
+def _serialize_json(value: QuoteCapacity) -> dict:
     out: dict = {}
     if "quote_capacity_type" in value:
         import capo_outposts.types.quote_capacity_type
 
         out["QuoteCapacityType"] = (
-            capo_outposts.types.quote_capacity_type.serialize_json(
+            capo_outposts.types.quote_capacity_type._serialize_json(
                 value["quote_capacity_type"]
             )
         )
@@ -47,13 +47,13 @@ def serialize_json(value: QuoteCapacity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> QuoteCapacity:
+def _deserialize_json(data: dict) -> QuoteCapacity:
     out: QuoteCapacity = {}  # type: ignore[typeddict-item]
     if data.get("QuoteCapacityType") is not None:
         import capo_outposts.types.quote_capacity_type
 
         out["quote_capacity_type"] = (
-            capo_outposts.types.quote_capacity_type.deserialize_json(
+            capo_outposts.types.quote_capacity_type._deserialize_json(
                 data["QuoteCapacityType"]
             )
         )

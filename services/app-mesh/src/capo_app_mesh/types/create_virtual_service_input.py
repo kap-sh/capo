@@ -28,16 +28,18 @@ class CreateVirtualServiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVirtualServiceInput) -> dict:
+def _serialize_json(value: CreateVirtualServiceInput) -> dict:
     out: dict = {}
     out["virtualServiceName"] = value["virtual_service_name"]
     import capo_app_mesh.types.virtual_service_spec
 
-    out["spec"] = capo_app_mesh.types.virtual_service_spec.serialize_json(value["spec"])
+    out["spec"] = capo_app_mesh.types.virtual_service_spec._serialize_json(
+        value["spec"]
+    )
     if "tags" in value:
         import capo_app_mesh.types.tag_list
 
-        out["tags"] = capo_app_mesh.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_app_mesh.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out

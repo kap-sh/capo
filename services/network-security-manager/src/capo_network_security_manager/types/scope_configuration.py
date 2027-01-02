@@ -21,33 +21,33 @@ class ScopeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeConfiguration) -> dict:
+def _serialize_json(value: ScopeConfiguration) -> dict:
     out: dict = {}
     if "account_filter" in value:
         import capo_network_security_manager.types.account_filter
 
         out["accountFilter"] = (
-            capo_network_security_manager.types.account_filter.serialize_json(
+            capo_network_security_manager.types.account_filter._serialize_json(
                 value["account_filter"]
             )
         )
     import capo_network_security_manager.types.resource_scope_map
 
     out["resourceScopes"] = (
-        capo_network_security_manager.types.resource_scope_map.serialize_json(
+        capo_network_security_manager.types.resource_scope_map._serialize_json(
             value["resource_scopes"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ScopeConfiguration:
+def _deserialize_json(data: dict) -> ScopeConfiguration:
     out: ScopeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountFilter") is not None:
         import capo_network_security_manager.types.account_filter
 
         out["account_filter"] = (
-            capo_network_security_manager.types.account_filter.deserialize_json(
+            capo_network_security_manager.types.account_filter._deserialize_json(
                 data["accountFilter"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ScopeConfiguration:
         import capo_network_security_manager.types.resource_scope_map
 
         out["resource_scopes"] = (
-            capo_network_security_manager.types.resource_scope_map.deserialize_json(
+            capo_network_security_manager.types.resource_scope_map._deserialize_json(
                 data["resourceScopes"]
             )
         )

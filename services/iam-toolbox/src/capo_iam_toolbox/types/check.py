@@ -29,12 +29,12 @@ class Check(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Check:
+def _deserialize_json(data: dict) -> Check:
     out: Check = {}  # type: ignore[typeddict-item]
     if data.get("checkType") is not None:
         import capo_iam_toolbox.types.check_type
 
-        out["check_type"] = capo_iam_toolbox.types.check_type.deserialize_json(
+        out["check_type"] = capo_iam_toolbox.types.check_type._deserialize_json(
             data["checkType"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> Check:
     if data.get("evaluatedEffect") is not None:
         import capo_iam_toolbox.types.check_effect
 
-        out["evaluated_effect"] = capo_iam_toolbox.types.check_effect.deserialize_json(
+        out["evaluated_effect"] = capo_iam_toolbox.types.check_effect._deserialize_json(
             data["evaluatedEffect"]
         )
     else:
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> Check:
         import capo_iam_toolbox.types.policy_type_list
 
         out["relevant_policy_types"] = (
-            capo_iam_toolbox.types.policy_type_list.deserialize_json(
+            capo_iam_toolbox.types.policy_type_list._deserialize_json(
                 data["relevantPolicyTypes"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> Check:
         import capo_iam_toolbox.types.matched_policy_list
 
         out["matched_policies"] = (
-            capo_iam_toolbox.types.matched_policy_list.deserialize_json(
+            capo_iam_toolbox.types.matched_policy_list._deserialize_json(
                 data["matchedPolicies"]
             )
         )

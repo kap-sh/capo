@@ -19,7 +19,7 @@ class MessageAttributeValue(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MessageAttributeValue, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,6 +29,6 @@ def serialize_query(
     if "binary_value" in value:
         import capo_sns.types.binary
 
-        capo_sns.types.binary.serialize_query(
+        capo_sns.types.binary._serialize_query(
             value["binary_value"], pairs, f"{key_prefix}BinaryValue"
         )

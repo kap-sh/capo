@@ -23,11 +23,11 @@ class PutTelemetryRecordsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutTelemetryRecordsRequest) -> dict:
+def _serialize_json(value: PutTelemetryRecordsRequest) -> dict:
     out: dict = {}
     import capo_xray.types.telemetry_record_list
 
-    out["TelemetryRecords"] = capo_xray.types.telemetry_record_list.serialize_json(
+    out["TelemetryRecords"] = capo_xray.types.telemetry_record_list._serialize_json(
         value["telemetry_records"]
     )
     if "ec2_instance_id" in value:

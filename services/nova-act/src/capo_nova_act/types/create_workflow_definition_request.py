@@ -27,7 +27,7 @@ class CreateWorkflowDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkflowDefinitionRequest) -> dict:
+def _serialize_json(value: CreateWorkflowDefinitionRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -35,15 +35,17 @@ def serialize_json(value: CreateWorkflowDefinitionRequest) -> dict:
     if "export_config" in value:
         import capo_nova_act.types.workflow_export_config
 
-        out["exportConfig"] = capo_nova_act.types.workflow_export_config.serialize_json(
-            value["export_config"]
+        out["exportConfig"] = (
+            capo_nova_act.types.workflow_export_config._serialize_json(
+                value["export_config"]
+            )
         )
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateWorkflowDefinitionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateWorkflowDefinitionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

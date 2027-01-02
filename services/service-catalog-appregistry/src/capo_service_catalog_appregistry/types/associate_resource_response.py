@@ -22,7 +22,7 @@ class AssociateResourceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateResourceResponse:
+def _deserialize_json(data: dict) -> AssociateResourceResponse:
     out: AssociateResourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("applicationArn") is not None:
         out["application_arn"] = data["applicationArn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> AssociateResourceResponse:
         import capo_service_catalog_appregistry.types.options
 
         out["options"] = (
-            capo_service_catalog_appregistry.types.options.deserialize_json(
+            capo_service_catalog_appregistry.types.options._deserialize_json(
                 data["options"]
             )
         )

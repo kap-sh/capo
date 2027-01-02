@@ -17,16 +17,16 @@ class GuardrailImageBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailImageBlock) -> dict:
+def _serialize_json(value: GuardrailImageBlock) -> dict:
     out: dict = {}
     import capo_bedrock_runtime.types.guardrail_image_format
 
-    out["format"] = capo_bedrock_runtime.types.guardrail_image_format.serialize_json(
+    out["format"] = capo_bedrock_runtime.types.guardrail_image_format._serialize_json(
         value["format"]
     )
     import capo_bedrock_runtime.types.guardrail_image_source
 
-    out["source"] = capo_bedrock_runtime.types.guardrail_image_source.serialize_json(
+    out["source"] = capo_bedrock_runtime.types.guardrail_image_source._serialize_json(
         value["source"]
     )
     return out

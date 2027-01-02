@@ -16,7 +16,7 @@ class ReplicationStateInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplicationStateInfo:
+def _deserialize_json(data: dict) -> ReplicationStateInfo:
     out: ReplicationStateInfo = {}  # type: ignore[typeddict-item]
     if data.get("code") is not None:
         out["code"] = data["code"]

@@ -11,14 +11,14 @@ RecordData: TypeAlias = list["capo_route_53.types.record_data_entry.RecordDataEn
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RecordData:
+def _deserialize_xml(el: Element) -> RecordData:
     out: RecordData = []
     for child in el.findall("RecordDataEntry"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> RecordData:
+def _deserialize_xml_flat(parent: Element, tag: str) -> RecordData:
     out: RecordData = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

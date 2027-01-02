@@ -11,6 +11,6 @@ class DeleteRestoreTestingSelectionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRestoreTestingSelectionInput) -> dict:
+def _serialize_json(value: DeleteRestoreTestingSelectionInput) -> dict:
     out: dict = {}
     return out

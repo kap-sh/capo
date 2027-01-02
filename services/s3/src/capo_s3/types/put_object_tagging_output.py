@@ -16,6 +16,6 @@ class PutObjectTaggingOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutObjectTaggingOutput:
+def _deserialize_xml(el: Element) -> PutObjectTaggingOutput:
     out: PutObjectTaggingOutput = {}  # type: ignore[typeddict-item]
     return out

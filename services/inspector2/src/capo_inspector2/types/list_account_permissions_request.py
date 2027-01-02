@@ -22,7 +22,7 @@ class ListAccountPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAccountPermissionsRequest) -> dict:
+def _serialize_json(value: ListAccountPermissionsRequest) -> dict:
     out: dict = {}
     if "service" in value:
         out["service"] = value["service"]

@@ -11,7 +11,7 @@ DBClusterAssociatedRoles: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DBClusterAssociatedRoles, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.db_cluster_associated_role
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.db_cluster_associated_role.serialize_query(
+        capo_rds.types.db_cluster_associated_role._serialize_query(
             item, pairs, f"{prefix}.DBClusterAssociatedRole.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: DBClusterAssociatedRoles, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_rds.types.db_cluster_associated_role
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_rds.types.db_cluster_associated_role.serialize_query(
+        capo_rds.types.db_cluster_associated_role._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

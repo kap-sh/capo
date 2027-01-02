@@ -20,13 +20,13 @@ class UnlabelParameterVersionResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UnlabelParameterVersionResult:
+def _deserialize_aws_json_1_1(data: dict) -> UnlabelParameterVersionResult:
     out: UnlabelParameterVersionResult = {}  # type: ignore[typeddict-item]
     if data.get("RemovedLabels") is not None:
         import capo_ssm.types.parameter_label_list
 
         out["removed_labels"] = (
-            capo_ssm.types.parameter_label_list.deserialize_aws_json_1_1(
+            capo_ssm.types.parameter_label_list._deserialize_aws_json_1_1(
                 data["RemovedLabels"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> UnlabelParameterVersionResult:
         import capo_ssm.types.parameter_label_list
 
         out["invalid_labels"] = (
-            capo_ssm.types.parameter_label_list.deserialize_aws_json_1_1(
+            capo_ssm.types.parameter_label_list._deserialize_aws_json_1_1(
                 data["InvalidLabels"]
             )
         )

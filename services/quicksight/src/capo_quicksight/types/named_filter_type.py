@@ -13,9 +13,9 @@ NamedFilterType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NamedFilterType) -> str:
+def _serialize_json(value: NamedFilterType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NamedFilterType:
+def _deserialize_json(data: str) -> NamedFilterType:
     return cast(NamedFilterType, data)

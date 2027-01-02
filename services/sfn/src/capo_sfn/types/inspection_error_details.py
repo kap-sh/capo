@@ -25,7 +25,7 @@ class InspectionErrorDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InspectionErrorDetails:
+def _deserialize_aws_json_1_0(data: dict) -> InspectionErrorDetails:
     out: InspectionErrorDetails = {}  # type: ignore[typeddict-item]
     if data.get("catchIndex") is not None:
         out["catch_index"] = data["catchIndex"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> InspectionErrorDetails:
     return out
 
 
-def redact_sensitive(value: InspectionErrorDetails) -> dict[str, Any]:
+def _redact_sensitive(value: InspectionErrorDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "catch_index" in value:
         out["catch_index"] = "*** Sensitive Data Redacted ***"

@@ -108,7 +108,7 @@ class Channel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Channel:
+def _deserialize_json(data: dict) -> Channel:
     out: Channel = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -116,21 +116,21 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.cdi_input_specification
 
         out["cdi_input_specification"] = (
-            capo_medialive.types.cdi_input_specification.deserialize_json(
+            capo_medialive.types.cdi_input_specification._deserialize_json(
                 data["cdiInputSpecification"]
             )
         )
     if data.get("channelClass") is not None:
         import capo_medialive.types.channel_class
 
-        out["channel_class"] = capo_medialive.types.channel_class.deserialize_json(
+        out["channel_class"] = capo_medialive.types.channel_class._deserialize_json(
             data["channelClass"]
         )
     if data.get("destinations") is not None:
         import capo_medialive.types.__list_of_output_destination
 
         out["destinations"] = (
-            capo_medialive.types.__list_of_output_destination.deserialize_json(
+            capo_medialive.types.__list_of_output_destination._deserialize_json(
                 data["destinations"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.__list_of_channel_egress_endpoint
 
         out["egress_endpoints"] = (
-            capo_medialive.types.__list_of_channel_egress_endpoint.deserialize_json(
+            capo_medialive.types.__list_of_channel_egress_endpoint._deserialize_json(
                 data["egressEndpoints"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.encoder_settings
 
         out["encoder_settings"] = (
-            capo_medialive.types.encoder_settings.deserialize_json(
+            capo_medialive.types.encoder_settings._deserialize_json(
                 data["encoderSettings"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.__list_of_input_attachment
 
         out["input_attachments"] = (
-            capo_medialive.types.__list_of_input_attachment.deserialize_json(
+            capo_medialive.types.__list_of_input_attachment._deserialize_json(
                 data["inputAttachments"]
             )
         )
@@ -164,20 +164,20 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.input_specification
 
         out["input_specification"] = (
-            capo_medialive.types.input_specification.deserialize_json(
+            capo_medialive.types.input_specification._deserialize_json(
                 data["inputSpecification"]
             )
         )
     if data.get("logLevel") is not None:
         import capo_medialive.types.log_level
 
-        out["log_level"] = capo_medialive.types.log_level.deserialize_json(
+        out["log_level"] = capo_medialive.types.log_level._deserialize_json(
             data["logLevel"]
         )
     if data.get("maintenance") is not None:
         import capo_medialive.types.maintenance_status
 
-        out["maintenance"] = capo_medialive.types.maintenance_status.deserialize_json(
+        out["maintenance"] = capo_medialive.types.maintenance_status._deserialize_json(
             data["maintenance"]
         )
     if data.get("name") is not None:
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.__list_of_pipeline_detail
 
         out["pipeline_details"] = (
-            capo_medialive.types.__list_of_pipeline_detail.deserialize_json(
+            capo_medialive.types.__list_of_pipeline_detail._deserialize_json(
                 data["pipelineDetails"]
             )
         )
@@ -197,18 +197,18 @@ def deserialize_json(data: dict) -> Channel:
     if data.get("state") is not None:
         import capo_medialive.types.channel_state
 
-        out["state"] = capo_medialive.types.channel_state.deserialize_json(
+        out["state"] = capo_medialive.types.channel_state._deserialize_json(
             data["state"]
         )
     if data.get("tags") is not None:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tags._deserialize_json(data["tags"])
     if data.get("vpc") is not None:
         import capo_medialive.types.vpc_output_settings_description
 
         out["vpc"] = (
-            capo_medialive.types.vpc_output_settings_description.deserialize_json(
+            capo_medialive.types.vpc_output_settings_description._deserialize_json(
                 data["vpc"]
             )
         )
@@ -216,7 +216,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.describe_anywhere_settings
 
         out["anywhere_settings"] = (
-            capo_medialive.types.describe_anywhere_settings.deserialize_json(
+            capo_medialive.types.describe_anywhere_settings._deserialize_json(
                 data["anywhereSettings"]
             )
         )
@@ -224,7 +224,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.channel_engine_version_response
 
         out["channel_engine_version"] = (
-            capo_medialive.types.channel_engine_version_response.deserialize_json(
+            capo_medialive.types.channel_engine_version_response._deserialize_json(
                 data["channelEngineVersion"]
             )
         )
@@ -232,7 +232,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.describe_linked_channel_settings
 
         out["linked_channel_settings"] = (
-            capo_medialive.types.describe_linked_channel_settings.deserialize_json(
+            capo_medialive.types.describe_linked_channel_settings._deserialize_json(
                 data["linkedChannelSettings"]
             )
         )
@@ -240,7 +240,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.__list_of__string
 
         out["channel_security_groups"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["channelSecurityGroups"]
             )
         )
@@ -248,7 +248,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.describe_inference_settings
 
         out["inference_settings"] = (
-            capo_medialive.types.describe_inference_settings.deserialize_json(
+            capo_medialive.types.describe_inference_settings._deserialize_json(
                 data["inferenceSettings"]
             )
         )
@@ -256,7 +256,7 @@ def deserialize_json(data: dict) -> Channel:
         import capo_medialive.types.jpeg_xs_input_specification
 
         out["jpeg_xs_input_specification"] = (
-            capo_medialive.types.jpeg_xs_input_specification.deserialize_json(
+            capo_medialive.types.jpeg_xs_input_specification._deserialize_json(
                 data["jpegXsInputSpecification"]
             )
         )

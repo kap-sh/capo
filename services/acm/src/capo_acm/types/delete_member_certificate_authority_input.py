@@ -18,7 +18,7 @@ class DeleteMemberCertificateAuthorityInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteMemberCertificateAuthorityInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteMemberCertificateAuthorityInput) -> dict:
     out: dict = {}
     out["CertificateAuthorityArn"] = value["certificate_authority_arn"]
     if "permanent_deletion_time_in_days" in value:

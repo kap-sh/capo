@@ -43,14 +43,14 @@ class AsyncOperation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AsyncOperation:
+def _deserialize_xml(el: Element) -> AsyncOperation:
     out: AsyncOperation = {}  # type: ignore[typeddict-item]
     child_creation_time = el.find("CreationTime")
     if child_creation_time is not None:
         import capo_s3_control.types.async_creation_timestamp
 
         out["creation_time"] = (
-            capo_s3_control.types.async_creation_timestamp.deserialize_xml(
+            capo_s3_control.types.async_creation_timestamp._deserialize_xml(
                 child_creation_time
             )
         )
@@ -58,7 +58,7 @@ def deserialize_xml(el: Element) -> AsyncOperation:
     if child_operation is not None:
         import capo_s3_control.types.async_operation_name
 
-        out["operation"] = capo_s3_control.types.async_operation_name.deserialize_xml(
+        out["operation"] = capo_s3_control.types.async_operation_name._deserialize_xml(
             child_operation
         )
     child_request_token_arn = el.find("RequestTokenARN")
@@ -69,7 +69,7 @@ def deserialize_xml(el: Element) -> AsyncOperation:
         import capo_s3_control.types.async_request_parameters
 
         out["request_parameters"] = (
-            capo_s3_control.types.async_request_parameters.deserialize_xml(
+            capo_s3_control.types.async_request_parameters._deserialize_xml(
                 child_request_parameters
             )
         )
@@ -81,7 +81,7 @@ def deserialize_xml(el: Element) -> AsyncOperation:
         import capo_s3_control.types.async_response_details
 
         out["response_details"] = (
-            capo_s3_control.types.async_response_details.deserialize_xml(
+            capo_s3_control.types.async_response_details._deserialize_xml(
                 child_response_details
             )
         )

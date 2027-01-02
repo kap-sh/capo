@@ -9,12 +9,12 @@ Tags: TypeAlias = list["capo_guardduty.types.tag.Tag"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Tags:
+def _deserialize_json(data: list) -> Tags:
     import capo_guardduty.types.tag
 
     out: Tags = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.tag.deserialize_json(item))
+        out.append(capo_guardduty.types.tag._deserialize_json(item))
     return out

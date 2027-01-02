@@ -13,20 +13,22 @@ MaintenanceWindowTaskParameters: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: MaintenanceWindowTaskParameters) -> dict:
+def _serialize_aws_json_1_1(
+    input_to_serialize: MaintenanceWindowTaskParameters,
+) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_ssm.types.maintenance_window_task_parameter_value_expression
 
         out[key] = (
-            capo_ssm.types.maintenance_window_task_parameter_value_expression.serialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_parameter_value_expression._serialize_aws_json_1_1(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskParameters:
+def _deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskParameters:
     out: MaintenanceWindowTaskParameters = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> MaintenanceWindowTaskParameters:
         import capo_ssm.types.maintenance_window_task_parameter_value_expression
 
         out[key] = (
-            capo_ssm.types.maintenance_window_task_parameter_value_expression.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_parameter_value_expression._deserialize_aws_json_1_1(
                 value
             )
         )

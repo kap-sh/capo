@@ -17,35 +17,35 @@ class NetworkPathComponentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkPathComponentDetails) -> dict:
+def _serialize_json(value: NetworkPathComponentDetails) -> dict:
     out: dict = {}
     if "address" in value:
         import capo_securityhub.types.string_list
 
-        out["Address"] = capo_securityhub.types.string_list.serialize_json(
+        out["Address"] = capo_securityhub.types.string_list._serialize_json(
             value["address"]
         )
     if "port_ranges" in value:
         import capo_securityhub.types.port_range_list
 
-        out["PortRanges"] = capo_securityhub.types.port_range_list.serialize_json(
+        out["PortRanges"] = capo_securityhub.types.port_range_list._serialize_json(
             value["port_ranges"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkPathComponentDetails:
+def _deserialize_json(data: dict) -> NetworkPathComponentDetails:
     out: NetworkPathComponentDetails = {}  # type: ignore[typeddict-item]
     if data.get("Address") is not None:
         import capo_securityhub.types.string_list
 
-        out["address"] = capo_securityhub.types.string_list.deserialize_json(
+        out["address"] = capo_securityhub.types.string_list._deserialize_json(
             data["Address"]
         )
     if data.get("PortRanges") is not None:
         import capo_securityhub.types.port_range_list
 
-        out["port_ranges"] = capo_securityhub.types.port_range_list.deserialize_json(
+        out["port_ranges"] = capo_securityhub.types.port_range_list._deserialize_json(
             data["PortRanges"]
         )
     return out

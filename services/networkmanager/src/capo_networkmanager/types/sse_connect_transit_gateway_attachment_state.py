@@ -15,5 +15,5 @@ SseConnectTransitGatewayAttachmentState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SseConnectTransitGatewayAttachmentState:
+def _deserialize_json(data: str) -> SseConnectTransitGatewayAttachmentState:
     return cast(SseConnectTransitGatewayAttachmentState, data)

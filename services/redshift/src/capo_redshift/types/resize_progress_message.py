@@ -72,7 +72,7 @@ class ResizeProgressMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResizeProgressMessage:
+def _deserialize_query(el: Element) -> ResizeProgressMessage:
     out: ResizeProgressMessage = {}  # type: ignore[typeddict-item]
     child_target_node_type = el.find("TargetNodeType")
     if child_target_node_type is not None:
@@ -91,7 +91,7 @@ def deserialize_query(el: Element) -> ResizeProgressMessage:
         import capo_redshift.types.import_tables_completed
 
         out["import_tables_completed"] = (
-            capo_redshift.types.import_tables_completed.deserialize_query(
+            capo_redshift.types.import_tables_completed._deserialize_query(
                 child_import_tables_completed
             )
         )
@@ -100,7 +100,7 @@ def deserialize_query(el: Element) -> ResizeProgressMessage:
         import capo_redshift.types.import_tables_in_progress
 
         out["import_tables_in_progress"] = (
-            capo_redshift.types.import_tables_in_progress.deserialize_query(
+            capo_redshift.types.import_tables_in_progress._deserialize_query(
                 child_import_tables_in_progress
             )
         )
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> ResizeProgressMessage:
         import capo_redshift.types.import_tables_not_started
 
         out["import_tables_not_started"] = (
-            capo_redshift.types.import_tables_not_started.deserialize_query(
+            capo_redshift.types.import_tables_not_started._deserialize_query(
                 child_import_tables_not_started
             )
         )

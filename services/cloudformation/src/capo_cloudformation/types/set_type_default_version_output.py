@@ -10,6 +10,6 @@ class SetTypeDefaultVersionOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SetTypeDefaultVersionOutput:
+def _deserialize_query(el: Element) -> SetTypeDefaultVersionOutput:
     out: SetTypeDefaultVersionOutput = {}  # type: ignore[typeddict-item]
     return out

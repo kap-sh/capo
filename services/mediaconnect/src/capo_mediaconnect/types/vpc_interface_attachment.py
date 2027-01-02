@@ -9,14 +9,14 @@ class VpcInterfaceAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInterfaceAttachment) -> dict:
+def _serialize_json(value: VpcInterfaceAttachment) -> dict:
     out: dict = {}
     if "vpc_interface_name" in value:
         out["vpcInterfaceName"] = value["vpc_interface_name"]
     return out
 
 
-def deserialize_json(data: dict) -> VpcInterfaceAttachment:
+def _deserialize_json(data: dict) -> VpcInterfaceAttachment:
     out: VpcInterfaceAttachment = {}  # type: ignore[typeddict-item]
     if data.get("vpcInterfaceName") is not None:
         out["vpc_interface_name"] = data["vpcInterfaceName"]

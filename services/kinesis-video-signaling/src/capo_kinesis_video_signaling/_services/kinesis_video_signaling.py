@@ -123,7 +123,7 @@ class KinesisVideoSignalingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KinesisVideoSignalingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -207,7 +207,7 @@ class KinesisVideoSignalingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIceServerConfig")
         )
         input_: capo_kinesis_video_signaling.types.get_ice_server_config_request.GetIceServerConfigRequest = {}
@@ -271,7 +271,7 @@ class KinesisVideoSignalingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendAlexaOfferToMaster")
         )
         input_: capo_kinesis_video_signaling.types.send_alexa_offer_to_master_request.SendAlexaOfferToMasterRequest = {}

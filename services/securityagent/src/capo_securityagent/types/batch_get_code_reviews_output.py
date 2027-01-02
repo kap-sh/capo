@@ -21,13 +21,13 @@ class BatchGetCodeReviewsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCodeReviewsOutput:
+def _deserialize_json(data: dict) -> BatchGetCodeReviewsOutput:
     out: BatchGetCodeReviewsOutput = {}  # type: ignore[typeddict-item]
     if data.get("codeReviews") is not None:
         import capo_securityagent.types.code_review_list
 
         out["code_reviews"] = (
-            capo_securityagent.types.code_review_list.deserialize_json(
+            capo_securityagent.types.code_review_list._deserialize_json(
                 data["codeReviews"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> BatchGetCodeReviewsOutput:
         import capo_securityagent.types.code_review_id_list
 
         out["not_found"] = (
-            capo_securityagent.types.code_review_id_list.deserialize_json(
+            capo_securityagent.types.code_review_id_list._deserialize_json(
                 data["notFound"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchGetCodeReviewsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetCodeReviewsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "code_reviews" in value:
         import capo_securityagent.types.code_review_list
 
         out["code_reviews"] = (
-            capo_securityagent.types.code_review_list.redact_sensitive(
+            capo_securityagent.types.code_review_list._redact_sensitive(
                 value["code_reviews"]
             )
         )

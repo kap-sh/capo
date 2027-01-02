@@ -36,7 +36,7 @@ CertificateFilter: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateFilter) -> dict:
+def _serialize_aws_json_1_1(value: CertificateFilter) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CertificateFilter: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: CertificateFilter) -> dict:
         import capo_acm.types.x509_attribute_filter
 
         return {
-            "X509AttributeFilter": capo_acm.types.x509_attribute_filter.serialize_aws_json_1_1(
+            "X509AttributeFilter": capo_acm.types.x509_attribute_filter._serialize_aws_json_1_1(
                 value["X509AttributeFilter"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CertificateFilter) -> dict:
         import capo_acm.types.acm_certificate_metadata_filter
 
         return {
-            "AcmCertificateMetadataFilter": capo_acm.types.acm_certificate_metadata_filter.serialize_aws_json_1_1(
+            "AcmCertificateMetadataFilter": capo_acm.types.acm_certificate_metadata_filter._serialize_aws_json_1_1(
                 value["AcmCertificateMetadataFilter"]
             )
         }

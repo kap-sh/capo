@@ -47,7 +47,7 @@ class JDBCConnectorOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JDBCConnectorOptions) -> dict:
+def _serialize_aws_json_1_1(value: JDBCConnectorOptions) -> dict:
     out: dict = {}
     if "filter_predicate" in value:
         out["FilterPredicate"] = value["filter_predicate"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: JDBCConnectorOptions) -> dict:
         import capo_glue.types.enclosed_in_string_properties
 
         out["JobBookmarkKeys"] = (
-            capo_glue.types.enclosed_in_string_properties.serialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._serialize_aws_json_1_1(
                 value["job_bookmark_keys"]
             )
         )
@@ -73,14 +73,14 @@ def serialize_aws_json_1_1(value: JDBCConnectorOptions) -> dict:
         import capo_glue.types.jdbc_data_type_mapping
 
         out["DataTypeMapping"] = (
-            capo_glue.types.jdbc_data_type_mapping.serialize_aws_json_1_1(
+            capo_glue.types.jdbc_data_type_mapping._serialize_aws_json_1_1(
                 value["data_type_mapping"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JDBCConnectorOptions:
+def _deserialize_aws_json_1_1(data: dict) -> JDBCConnectorOptions:
     out: JDBCConnectorOptions = {}  # type: ignore[typeddict-item]
     if data.get("FilterPredicate") is not None:
         out["filter_predicate"] = data["FilterPredicate"]
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> JDBCConnectorOptions:
         import capo_glue.types.enclosed_in_string_properties
 
         out["job_bookmark_keys"] = (
-            capo_glue.types.enclosed_in_string_properties.deserialize_aws_json_1_1(
+            capo_glue.types.enclosed_in_string_properties._deserialize_aws_json_1_1(
                 data["JobBookmarkKeys"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_1(data: dict) -> JDBCConnectorOptions:
         import capo_glue.types.jdbc_data_type_mapping
 
         out["data_type_mapping"] = (
-            capo_glue.types.jdbc_data_type_mapping.deserialize_aws_json_1_1(
+            capo_glue.types.jdbc_data_type_mapping._deserialize_aws_json_1_1(
                 data["DataTypeMapping"]
             )
         )

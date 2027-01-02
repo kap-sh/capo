@@ -28,7 +28,7 @@ class ListMembershipItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMembershipItem:
+def _deserialize_json(data: dict) -> ListMembershipItem:
     out: ListMembershipItem = {}  # type: ignore[typeddict-item]
     if data.get("membershipId") is not None:
         out["membership_id"] = data["membershipId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ListMembershipItem:
     if data.get("region") is not None:
         import capo_security_ir.types.aws_region
 
-        out["region"] = capo_security_ir.types.aws_region.deserialize_json(
+        out["region"] = capo_security_ir.types.aws_region._deserialize_json(
             data["region"]
         )
     if data.get("membershipArn") is not None:
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ListMembershipItem:
         import capo_security_ir.types.membership_status
 
         out["membership_status"] = (
-            capo_security_ir.types.membership_status.deserialize_json(
+            capo_security_ir.types.membership_status._deserialize_json(
                 data["membershipStatus"]
             )
         )

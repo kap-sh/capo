@@ -17,31 +17,31 @@ class SupplementalDataStorageLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SupplementalDataStorageLocation) -> dict:
+def _serialize_json(value: SupplementalDataStorageLocation) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.supplemental_data_storage_location_type
 
     out["type"] = (
-        capo_bedrock_agent.types.supplemental_data_storage_location_type.serialize_json(
+        capo_bedrock_agent.types.supplemental_data_storage_location_type._serialize_json(
             value["type"]
         )
     )
     if "s3_location" in value:
         import capo_bedrock_agent.types.s3_location
 
-        out["s3Location"] = capo_bedrock_agent.types.s3_location.serialize_json(
+        out["s3Location"] = capo_bedrock_agent.types.s3_location._serialize_json(
             value["s3_location"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SupplementalDataStorageLocation:
+def _deserialize_json(data: dict) -> SupplementalDataStorageLocation:
     out: SupplementalDataStorageLocation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agent.types.supplemental_data_storage_location_type
 
         out["type"] = (
-            capo_bedrock_agent.types.supplemental_data_storage_location_type.deserialize_json(
+            capo_bedrock_agent.types.supplemental_data_storage_location_type._deserialize_json(
                 data["type"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SupplementalDataStorageLocation:
     if data.get("s3Location") is not None:
         import capo_bedrock_agent.types.s3_location
 
-        out["s3_location"] = capo_bedrock_agent.types.s3_location.deserialize_json(
+        out["s3_location"] = capo_bedrock_agent.types.s3_location._deserialize_json(
             data["s3Location"]
         )
     return out

@@ -39,7 +39,7 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "TooManyBucketsException":
-            raise capo_elastic_beanstalk.errors.too_many_buckets_exception.TooManyBucketsException.from_query(
+            raise capo_elastic_beanstalk.errors.too_many_buckets_exception.TooManyBucketsException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_response(
 ) -> capo_elastic_beanstalk.types.configuration_options_description.ConfigurationOptionsDescription:
     root = fromstring(response.read())
     result = root.find("DescribeConfigurationOptionsResult")
-    out: capo_elastic_beanstalk.types.configuration_options_description.ConfigurationOptionsDescription = capo_elastic_beanstalk.types.configuration_options_description.deserialize_query(
+    out: capo_elastic_beanstalk.types.configuration_options_description.ConfigurationOptionsDescription = capo_elastic_beanstalk.types.configuration_options_description._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -62,7 +62,7 @@ async def async_handle_response(
 ) -> capo_elastic_beanstalk.types.configuration_options_description.ConfigurationOptionsDescription:
     root = fromstring(await response.aread())
     result = root.find("DescribeConfigurationOptionsResult")
-    out: capo_elastic_beanstalk.types.configuration_options_description.ConfigurationOptionsDescription = capo_elastic_beanstalk.types.configuration_options_description.deserialize_query(
+    out: capo_elastic_beanstalk.types.configuration_options_description.ConfigurationOptionsDescription = capo_elastic_beanstalk.types.configuration_options_description._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -114,7 +114,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DescribeConfigurationOptions"))
     pairs.append(("Version", "2010-12-01"))
-    capo_elastic_beanstalk.types.describe_configuration_options_message.serialize_query(
+    capo_elastic_beanstalk.types.describe_configuration_options_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

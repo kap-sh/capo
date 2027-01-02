@@ -23,7 +23,7 @@ AuthorizeSecurityGroupEgressResult = TypedDict(
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AuthorizeSecurityGroupEgressResult:
+def _deserialize_ec2_query(el: Element) -> AuthorizeSecurityGroupEgressResult:
     out: AuthorizeSecurityGroupEgressResult = {}  # type: ignore[typeddict-item]
     child_return = el.find("return")
     if child_return is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> AuthorizeSecurityGroupEgressResult:
         import capo_ec2.types.security_group_rule_list
 
         out["security_group_rules"] = (
-            capo_ec2.types.security_group_rule_list.deserialize_ec2_query(
+            capo_ec2.types.security_group_rule_list._deserialize_ec2_query(
                 child_security_group_rules
             )
         )

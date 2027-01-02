@@ -11,5 +11,5 @@ AuthType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AuthType:
+def _deserialize_cbor(data: str) -> AuthType:
     return cast(AuthType, data)

@@ -10,9 +10,9 @@ CmafInitializationVectorInManifest: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CmafInitializationVectorInManifest) -> str:
+def _serialize_json(value: CmafInitializationVectorInManifest) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CmafInitializationVectorInManifest:
+def _deserialize_json(data: str) -> CmafInitializationVectorInManifest:
     return cast(CmafInitializationVectorInManifest, data)

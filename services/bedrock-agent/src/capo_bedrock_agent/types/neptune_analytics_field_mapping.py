@@ -16,14 +16,14 @@ class NeptuneAnalyticsFieldMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NeptuneAnalyticsFieldMapping) -> dict:
+def _serialize_json(value: NeptuneAnalyticsFieldMapping) -> dict:
     out: dict = {}
     out["textField"] = value["text_field"]
     out["metadataField"] = value["metadata_field"]
     return out
 
 
-def deserialize_json(data: dict) -> NeptuneAnalyticsFieldMapping:
+def _deserialize_json(data: dict) -> NeptuneAnalyticsFieldMapping:
     out: NeptuneAnalyticsFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("textField") is not None:
         out["text_field"] = data["textField"]

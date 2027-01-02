@@ -19,13 +19,13 @@ class RenewalSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RenewalSettings) -> dict:
+def _serialize_json(value: RenewalSettings) -> dict:
     out: dict = {}
     if "automatic_renewal" in value:
         import capo_medialive.types.reservation_automatic_renewal
 
         out["automaticRenewal"] = (
-            capo_medialive.types.reservation_automatic_renewal.serialize_json(
+            capo_medialive.types.reservation_automatic_renewal._serialize_json(
                 value["automatic_renewal"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: RenewalSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RenewalSettings:
+def _deserialize_json(data: dict) -> RenewalSettings:
     out: RenewalSettings = {}  # type: ignore[typeddict-item]
     if data.get("automaticRenewal") is not None:
         import capo_medialive.types.reservation_automatic_renewal
 
         out["automatic_renewal"] = (
-            capo_medialive.types.reservation_automatic_renewal.deserialize_json(
+            capo_medialive.types.reservation_automatic_renewal._deserialize_json(
                 data["automaticRenewal"]
             )
         )

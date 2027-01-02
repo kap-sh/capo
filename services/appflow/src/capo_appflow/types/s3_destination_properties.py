@@ -21,7 +21,7 @@ class S3DestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3DestinationProperties) -> dict:
+def _serialize_json(value: S3DestinationProperties) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     if "bucket_prefix" in value:
@@ -30,14 +30,14 @@ def serialize_json(value: S3DestinationProperties) -> dict:
         import capo_appflow.types.s3_output_format_config
 
         out["s3OutputFormatConfig"] = (
-            capo_appflow.types.s3_output_format_config.serialize_json(
+            capo_appflow.types.s3_output_format_config._serialize_json(
                 value["s3_output_format_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3DestinationProperties:
+def _deserialize_json(data: dict) -> S3DestinationProperties:
     out: S3DestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("bucketName") is not None:
         out["bucket_name"] = data["bucketName"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> S3DestinationProperties:
         import capo_appflow.types.s3_output_format_config
 
         out["s3_output_format_config"] = (
-            capo_appflow.types.s3_output_format_config.deserialize_json(
+            capo_appflow.types.s3_output_format_config._deserialize_json(
                 data["s3OutputFormatConfig"]
             )
         )

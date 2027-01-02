@@ -14,14 +14,14 @@ class InferenceHubAccessConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceHubAccessConfig) -> dict:
+def _serialize_aws_json_1_1(value: InferenceHubAccessConfig) -> dict:
     out: dict = {}
     if "hub_content_arn" in value:
         out["HubContentArn"] = value["hub_content_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InferenceHubAccessConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceHubAccessConfig:
     out: InferenceHubAccessConfig = {}  # type: ignore[typeddict-item]
     if data.get("HubContentArn") is not None:
         out["hub_content_arn"] = data["HubContentArn"]

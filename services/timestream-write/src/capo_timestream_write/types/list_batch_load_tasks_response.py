@@ -19,7 +19,7 @@ class ListBatchLoadTasksResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListBatchLoadTasksResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListBatchLoadTasksResponse:
     out: ListBatchLoadTasksResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListBatchLoadTasksResponse:
         import capo_timestream_write.types.batch_load_task_list
 
         out["batch_load_tasks"] = (
-            capo_timestream_write.types.batch_load_task_list.deserialize_aws_json_1_0(
+            capo_timestream_write.types.batch_load_task_list._deserialize_aws_json_1_0(
                 data["BatchLoadTasks"]
             )
         )

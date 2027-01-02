@@ -20,7 +20,7 @@ class ListAlarmRecommendationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAlarmRecommendationsRequest) -> dict:
+def _serialize_json(value: ListAlarmRecommendationsRequest) -> dict:
     out: dict = {}
     out["assessmentArn"] = value["assessment_arn"]
     if "next_token" in value:

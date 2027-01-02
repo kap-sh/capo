@@ -25,13 +25,15 @@ class SrtCallerSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SrtCallerSource:
+def _deserialize_json(data: dict) -> SrtCallerSource:
     out: SrtCallerSource = {}  # type: ignore[typeddict-item]
     if data.get("decryption") is not None:
         import capo_medialive.types.srt_caller_decryption
 
-        out["decryption"] = capo_medialive.types.srt_caller_decryption.deserialize_json(
-            data["decryption"]
+        out["decryption"] = (
+            capo_medialive.types.srt_caller_decryption._deserialize_json(
+                data["decryption"]
+            )
         )
     if data.get("minimumLatency") is not None:
         out["minimum_latency"] = data["minimumLatency"]

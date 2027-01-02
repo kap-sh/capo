@@ -10,5 +10,5 @@ GitLabTokenType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GitLabTokenType) -> str:
+def _serialize_json(value: GitLabTokenType) -> str:
     return value

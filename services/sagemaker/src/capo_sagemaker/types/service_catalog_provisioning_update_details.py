@@ -21,7 +21,7 @@ class ServiceCatalogProvisioningUpdateDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceCatalogProvisioningUpdateDetails) -> dict:
+def _serialize_aws_json_1_1(value: ServiceCatalogProvisioningUpdateDetails) -> dict:
     out: dict = {}
     if "provisioning_artifact_id" in value:
         out["ProvisioningArtifactId"] = value["provisioning_artifact_id"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: ServiceCatalogProvisioningUpdateDetails) -> di
         import capo_sagemaker.types.provisioning_parameters
 
         out["ProvisioningParameters"] = (
-            capo_sagemaker.types.provisioning_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.provisioning_parameters._serialize_aws_json_1_1(
                 value["provisioning_parameters"]
             )
         )

@@ -17,9 +17,9 @@ invalidAttestationDocumentReason: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> invalidAttestationDocumentReason:
+def _from_query_text(text: str) -> invalidAttestationDocumentReason:
     return cast(invalidAttestationDocumentReason, text)
 
 
-def deserialize_query(el: Element) -> invalidAttestationDocumentReason:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> invalidAttestationDocumentReason:
+    return _from_query_text(el.text or "")

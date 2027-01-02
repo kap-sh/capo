@@ -23,7 +23,7 @@ CredentialRotationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialRotationConfig) -> dict:
+def _serialize_json(value: CredentialRotationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CredentialRotationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: CredentialRotationConfig) -> dict:
         import capo_bedrock_agentcore_control.types.coinbase_cdp_rotation_targets
 
         return {
-            "coinbaseCDP": capo_bedrock_agentcore_control.types.coinbase_cdp_rotation_targets.serialize_json(
+            "coinbaseCDP": capo_bedrock_agentcore_control.types.coinbase_cdp_rotation_targets._serialize_json(
                 value["coinbaseCDP"]
             )
         }

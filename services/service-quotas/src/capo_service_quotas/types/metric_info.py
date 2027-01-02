@@ -31,7 +31,7 @@ class MetricInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MetricInfo:
+def _deserialize_aws_json_1_1(data: dict) -> MetricInfo:
     out: MetricInfo = {}  # type: ignore[typeddict-item]
     if data.get("MetricNamespace") is not None:
         out["metric_namespace"] = data["MetricNamespace"]
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> MetricInfo:
         import capo_service_quotas.types.metric_dimensions_map_definition
 
         out["metric_dimensions"] = (
-            capo_service_quotas.types.metric_dimensions_map_definition.deserialize_aws_json_1_1(
+            capo_service_quotas.types.metric_dimensions_map_definition._deserialize_aws_json_1_1(
                 data["MetricDimensions"]
             )
         )

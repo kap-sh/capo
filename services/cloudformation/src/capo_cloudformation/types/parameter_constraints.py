@@ -18,14 +18,14 @@ class ParameterConstraints(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ParameterConstraints:
+def _deserialize_query(el: Element) -> ParameterConstraints:
     out: ParameterConstraints = {}  # type: ignore[typeddict-item]
     child_allowed_values = el.find("AllowedValues")
     if child_allowed_values is not None:
         import capo_cloudformation.types.allowed_values
 
         out["allowed_values"] = (
-            capo_cloudformation.types.allowed_values.deserialize_query(
+            capo_cloudformation.types.allowed_values._deserialize_query(
                 child_allowed_values
             )
         )

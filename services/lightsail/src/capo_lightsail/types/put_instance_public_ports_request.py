@@ -17,11 +17,11 @@ class PutInstancePublicPortsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutInstancePublicPortsRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutInstancePublicPortsRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.port_info_list
 
-    out["portInfos"] = capo_lightsail.types.port_info_list.serialize_aws_json_1_1(
+    out["portInfos"] = capo_lightsail.types.port_info_list._serialize_aws_json_1_1(
         value["port_infos"]
     )
     out["instanceName"] = value["instance_name"]

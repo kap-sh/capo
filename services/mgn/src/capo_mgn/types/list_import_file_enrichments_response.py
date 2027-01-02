@@ -19,12 +19,12 @@ class ListImportFileEnrichmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListImportFileEnrichmentsResponse:
+def _deserialize_json(data: dict) -> ListImportFileEnrichmentsResponse:
     out: ListImportFileEnrichmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.import_file_enrichments_list
 
-        out["items"] = capo_mgn.types.import_file_enrichments_list.deserialize_json(
+        out["items"] = capo_mgn.types.import_file_enrichments_list._deserialize_json(
             data["items"]
         )
     if data.get("nextToken") is not None:

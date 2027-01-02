@@ -14,6 +14,6 @@ class GetCollectorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCollectorInput) -> dict:
+def _serialize_json(value: GetCollectorInput) -> dict:
     out: dict = {}
     return out

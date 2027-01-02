@@ -21,17 +21,17 @@ class HealthCheckSourceConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: HealthCheckSourceConfig, parent: Element, tag: str) -> None:
+def _serialize_xml(value: HealthCheckSourceConfig, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "VpcId").text = str(value["vpc_id"])
     import capo_route_53.types.subnet_configuration_list
 
-    capo_route_53.types.subnet_configuration_list.serialize_xml(
+    capo_route_53.types.subnet_configuration_list._serialize_xml(
         value["subnet_configuration_list"], el, "SubnetConfigurationList"
     )
 
 
-def deserialize_xml(el: Element) -> HealthCheckSourceConfig:
+def _deserialize_xml(el: Element) -> HealthCheckSourceConfig:
     out: HealthCheckSourceConfig = {}  # type: ignore[typeddict-item]
     child_vpc_id = el.find("VpcId")
     if child_vpc_id is not None:
@@ -43,7 +43,7 @@ def deserialize_xml(el: Element) -> HealthCheckSourceConfig:
         import capo_route_53.types.subnet_configuration_list
 
         out["subnet_configuration_list"] = (
-            capo_route_53.types.subnet_configuration_list.deserialize_xml(
+            capo_route_53.types.subnet_configuration_list._deserialize_xml(
                 child_subnet_configuration_list
             )
         )

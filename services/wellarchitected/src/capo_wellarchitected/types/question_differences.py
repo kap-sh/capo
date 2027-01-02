@@ -11,7 +11,7 @@ QuestionDifferences: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QuestionDifferences:
+def _deserialize_json(data: list) -> QuestionDifferences:
     import capo_wellarchitected.types.question_difference
 
     out: QuestionDifferences = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> QuestionDifferences:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.question_difference.deserialize_json(item)
+            capo_wellarchitected.types.question_difference._deserialize_json(item)
         )
     return out

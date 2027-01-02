@@ -21,7 +21,7 @@ class MetricStreamFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MetricStreamFilter) -> dict:
+def _serialize_aws_json_1_0(value: MetricStreamFilter) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_0(value: MetricStreamFilter) -> dict:
         import capo_cloudwatch.types.metric_stream_filter_metric_names
 
         out["MetricNames"] = (
-            capo_cloudwatch.types.metric_stream_filter_metric_names.serialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_filter_metric_names._serialize_aws_json_1_0(
                 value["metric_names"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> MetricStreamFilter:
+def _deserialize_aws_json_1_0(data: dict) -> MetricStreamFilter:
     out: MetricStreamFilter = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamFilter:
         import capo_cloudwatch.types.metric_stream_filter_metric_names
 
         out["metric_names"] = (
-            capo_cloudwatch.types.metric_stream_filter_metric_names.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.metric_stream_filter_metric_names._deserialize_aws_json_1_0(
                 data["MetricNames"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> MetricStreamFilter:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MetricStreamFilter, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -61,12 +61,12 @@ def serialize_query(
     if "metric_names" in value:
         import capo_cloudwatch.types.metric_stream_filter_metric_names
 
-        capo_cloudwatch.types.metric_stream_filter_metric_names.serialize_query(
+        capo_cloudwatch.types.metric_stream_filter_metric_names._serialize_query(
             value["metric_names"], pairs, f"{key_prefix}MetricNames"
         )
 
 
-def deserialize_query(el: Element) -> MetricStreamFilter:
+def _deserialize_query(el: Element) -> MetricStreamFilter:
     out: MetricStreamFilter = {}  # type: ignore[typeddict-item]
     child_namespace = el.find("Namespace")
     if child_namespace is not None:
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> MetricStreamFilter:
         import capo_cloudwatch.types.metric_stream_filter_metric_names
 
         out["metric_names"] = (
-            capo_cloudwatch.types.metric_stream_filter_metric_names.deserialize_query(
+            capo_cloudwatch.types.metric_stream_filter_metric_names._deserialize_query(
                 child_metric_names
             )
         )
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> MetricStreamFilter:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: MetricStreamFilter) -> dict:
+def _serialize_cbor(value: MetricStreamFilter) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -92,14 +92,14 @@ def serialize_cbor(value: MetricStreamFilter) -> dict:
         import capo_cloudwatch.types.metric_stream_filter_metric_names
 
         out["MetricNames"] = (
-            capo_cloudwatch.types.metric_stream_filter_metric_names.serialize_cbor(
+            capo_cloudwatch.types.metric_stream_filter_metric_names._serialize_cbor(
                 value["metric_names"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> MetricStreamFilter:
+def _deserialize_cbor(data: dict) -> MetricStreamFilter:
     out: MetricStreamFilter = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> MetricStreamFilter:
         import capo_cloudwatch.types.metric_stream_filter_metric_names
 
         out["metric_names"] = (
-            capo_cloudwatch.types.metric_stream_filter_metric_names.deserialize_cbor(
+            capo_cloudwatch.types.metric_stream_filter_metric_names._deserialize_cbor(
                 data["MetricNames"]
             )
         )

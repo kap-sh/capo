@@ -16,12 +16,12 @@ class RegisteredUserDashboardVisualEmbeddingConfiguration(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredUserDashboardVisualEmbeddingConfiguration) -> dict:
+def _serialize_json(value: RegisteredUserDashboardVisualEmbeddingConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.dashboard_visual_id
 
     out["InitialDashboardVisualId"] = (
-        capo_quicksight.types.dashboard_visual_id.serialize_json(
+        capo_quicksight.types.dashboard_visual_id._serialize_json(
             value["initial_dashboard_visual_id"]
         )
     )

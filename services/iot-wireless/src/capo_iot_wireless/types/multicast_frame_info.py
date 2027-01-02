@@ -10,9 +10,9 @@ MulticastFrameInfo: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MulticastFrameInfo) -> str:
+def _serialize_json(value: MulticastFrameInfo) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MulticastFrameInfo:
+def _deserialize_json(data: str) -> MulticastFrameInfo:
     return cast(MulticastFrameInfo, data)

@@ -19,7 +19,7 @@ class AwsDynamoDbTableReplicaGlobalSecondaryIndex(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsDynamoDbTableReplicaGlobalSecondaryIndex) -> dict:
+def _serialize_json(value: AwsDynamoDbTableReplicaGlobalSecondaryIndex) -> dict:
     out: dict = {}
     if "index_name" in value:
         out["IndexName"] = value["index_name"]
@@ -27,14 +27,14 @@ def serialize_json(value: AwsDynamoDbTableReplicaGlobalSecondaryIndex) -> dict:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override
 
         out["ProvisionedThroughputOverride"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override.serialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override._serialize_json(
                 value["provisioned_throughput_override"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsDynamoDbTableReplicaGlobalSecondaryIndex:
+def _deserialize_json(data: dict) -> AwsDynamoDbTableReplicaGlobalSecondaryIndex:
     out: AwsDynamoDbTableReplicaGlobalSecondaryIndex = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AwsDynamoDbTableReplicaGlobalSecondaryIndex:
         import capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override
 
         out["provisioned_throughput_override"] = (
-            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override.deserialize_json(
+            capo_securityhub.types.aws_dynamo_db_table_provisioned_throughput_override._deserialize_json(
                 data["ProvisionedThroughputOverride"]
             )
         )

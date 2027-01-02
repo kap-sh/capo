@@ -9,9 +9,9 @@ SecurityGroupIds: TypeAlias = list["capo_amp.types.security_group_id.SecurityGro
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecurityGroupIds) -> list:
+def _serialize_json(value: SecurityGroupIds) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> SecurityGroupIds:
+def _deserialize_json(data: list) -> SecurityGroupIds:
     return [item for item in data if item is not None]

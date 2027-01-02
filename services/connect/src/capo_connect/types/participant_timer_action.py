@@ -6,5 +6,5 @@ ParticipantTimerAction: TypeAlias = Literal["Unset",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantTimerAction) -> str:
+def _serialize_json(value: ParticipantTimerAction) -> str:
     return value

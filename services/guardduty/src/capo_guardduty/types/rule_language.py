@@ -6,5 +6,5 @@ RuleLanguage: TypeAlias = Literal["SQL",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RuleLanguage:
+def _deserialize_json(data: str) -> RuleLanguage:
     return cast(RuleLanguage, data)

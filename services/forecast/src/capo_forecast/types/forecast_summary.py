@@ -36,7 +36,7 @@ class ForecastSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ForecastSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ForecastSummary:
     out: ForecastSummary = {}  # type: ignore[typeddict-item]
     if data.get("ForecastArn") is not None:
         out["forecast_arn"] = data["ForecastArn"]
@@ -55,14 +55,14 @@ def deserialize_aws_json_1_1(data: dict) -> ForecastSummary:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )

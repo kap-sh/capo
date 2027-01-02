@@ -27,14 +27,14 @@ class UpdateTrustAnchorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTrustAnchorRequest) -> dict:
+def _serialize_json(value: UpdateTrustAnchorRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
     if "source" in value:
         import capo_rolesanywhere.types.source
 
-        out["source"] = capo_rolesanywhere.types.source.serialize_json(value["source"])
+        out["source"] = capo_rolesanywhere.types.source._serialize_json(value["source"])
     if "crl_dp_revocation_enabled" in value:
         out["crlDpRevocationEnabled"] = value["crl_dp_revocation_enabled"]
     if "alias_name" in value:

@@ -8,7 +8,7 @@ class DeleteApplicationReferenceDataSourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DeleteApplicationReferenceDataSourceResponse:
     out: DeleteApplicationReferenceDataSourceResponse = {}  # type: ignore[typeddict-item]

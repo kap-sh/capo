@@ -10,5 +10,5 @@ SortOrder: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortOrder) -> str:
+def _serialize_aws_json_1_1(value: SortOrder) -> str:
     return value

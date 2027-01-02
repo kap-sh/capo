@@ -19,32 +19,32 @@ class SnapshotJobResultFileGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SnapshotJobResultFileGroup:
+def _deserialize_json(data: dict) -> SnapshotJobResultFileGroup:
     out: SnapshotJobResultFileGroup = {}  # type: ignore[typeddict-item]
     if data.get("Files") is not None:
         import capo_quicksight.types.snapshot_file_list
 
-        out["files"] = capo_quicksight.types.snapshot_file_list.deserialize_json(
+        out["files"] = capo_quicksight.types.snapshot_file_list._deserialize_json(
             data["Files"]
         )
     if data.get("S3Results") is not None:
         import capo_quicksight.types.snapshot_job_s3_result_list
 
         out["s3_results"] = (
-            capo_quicksight.types.snapshot_job_s3_result_list.deserialize_json(
+            capo_quicksight.types.snapshot_job_s3_result_list._deserialize_json(
                 data["S3Results"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SnapshotJobResultFileGroup) -> dict[str, Any]:
+def _redact_sensitive(value: SnapshotJobResultFileGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "s3_results" in value:
         import capo_quicksight.types.snapshot_job_s3_result_list
 
         out["s3_results"] = (
-            capo_quicksight.types.snapshot_job_s3_result_list.redact_sensitive(
+            capo_quicksight.types.snapshot_job_s3_result_list._redact_sensitive(
                 value["s3_results"]
             )
         )

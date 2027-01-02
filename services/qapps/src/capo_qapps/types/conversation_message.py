@@ -16,10 +16,10 @@ class ConversationMessage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConversationMessage) -> dict:
+def _serialize_json(value: ConversationMessage) -> dict:
     out: dict = {}
     out["body"] = value["body"]
     import capo_qapps.types.sender
 
-    out["type"] = capo_qapps.types.sender.serialize_json(value["type"])
+    out["type"] = capo_qapps.types.sender._serialize_json(value["type"])
     return out

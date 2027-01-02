@@ -22,13 +22,13 @@ class ListDataQualityResultsV2Request(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListDataQualityResultsV2Request) -> dict:
+def _serialize_aws_json_1_1(value: ListDataQualityResultsV2Request) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_glue.types.data_quality_results_v2_filter_criteria
 
         out["Filter"] = (
-            capo_glue.types.data_quality_results_v2_filter_criteria.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_results_v2_filter_criteria._serialize_aws_json_1_1(
                 value["filter"]
             )
         )

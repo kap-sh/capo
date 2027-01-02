@@ -19,23 +19,23 @@ class OptimizedPromptEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OptimizedPromptEvent:
+def _deserialize_json(data: dict) -> OptimizedPromptEvent:
     out: OptimizedPromptEvent = {}  # type: ignore[typeddict-item]
     if data.get("optimizedPrompt") is not None:
         import capo_bedrock_agent_runtime.types.optimized_prompt
 
         out["optimized_prompt"] = (
-            capo_bedrock_agent_runtime.types.optimized_prompt.deserialize_json(
+            capo_bedrock_agent_runtime.types.optimized_prompt._deserialize_json(
                 data["optimizedPrompt"]
             )
         )
     return out
 
 
-def deserialize_event_json(message: Message) -> OptimizedPromptEvent:
+def _deserialize_event_json(message: Message) -> OptimizedPromptEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: OptimizedPromptEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

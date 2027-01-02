@@ -46,21 +46,23 @@ class RoutingEndpointConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RoutingEndpointConfigurationInfo:
+def _deserialize_query(el: Element) -> RoutingEndpointConfigurationInfo:
     out: RoutingEndpointConfigurationInfo = {}  # type: ignore[typeddict-item]
     child_vpc_subnet_ids = el.find("VpcSubnetIds")
     if child_vpc_subnet_ids is not None:
         import capo_rds.types.subnet_identifier_list
 
-        out["vpc_subnet_ids"] = capo_rds.types.subnet_identifier_list.deserialize_query(
-            child_vpc_subnet_ids
+        out["vpc_subnet_ids"] = (
+            capo_rds.types.subnet_identifier_list._deserialize_query(
+                child_vpc_subnet_ids
+            )
         )
     child_vpc_security_group_ids = el.find("VpcSecurityGroupIds")
     if child_vpc_security_group_ids is not None:
         import capo_rds.types.vpc_security_group_id_list
 
         out["vpc_security_group_ids"] = (
-            capo_rds.types.vpc_security_group_id_list.deserialize_query(
+            capo_rds.types.vpc_security_group_id_list._deserialize_query(
                 child_vpc_security_group_ids
             )
         )
@@ -68,14 +70,14 @@ def deserialize_query(el: Element) -> RoutingEndpointConfigurationInfo:
     if child_network_type is not None:
         import capo_rds.types.endpoint_network_type
 
-        out["network_type"] = capo_rds.types.endpoint_network_type.deserialize_query(
+        out["network_type"] = capo_rds.types.endpoint_network_type._deserialize_query(
             child_network_type
         )
     child_status = el.find("Status")
     if child_status is not None:
         import capo_rds.types.routing_endpoint_status
 
-        out["status"] = capo_rds.types.routing_endpoint_status.deserialize_query(
+        out["status"] = capo_rds.types.routing_endpoint_status._deserialize_query(
             child_status
         )
     child_endpoint = el.find("Endpoint")
@@ -95,7 +97,7 @@ def deserialize_query(el: Element) -> RoutingEndpointConfigurationInfo:
         import capo_rds.types.routing_endpoint_configuration_parameter_map
 
         out["parameters"] = (
-            capo_rds.types.routing_endpoint_configuration_parameter_map.deserialize_query(
+            capo_rds.types.routing_endpoint_configuration_parameter_map._deserialize_query(
                 child_parameters
             )
         )

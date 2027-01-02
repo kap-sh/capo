@@ -20,7 +20,7 @@ class ListCertificateDomainValidationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCertificateDomainValidationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCertificateDomainValidationsRequest) -> dict:
     out: dict = {}
     out["CertificateArn"] = value["certificate_arn"]
     if "next_token" in value:

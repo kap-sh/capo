@@ -18,13 +18,13 @@ class GetCaseEventConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCaseEventConfigurationResponse:
+def _deserialize_json(data: dict) -> GetCaseEventConfigurationResponse:
     out: GetCaseEventConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("eventBridge") is not None:
         import capo_connectcases.types.event_bridge_configuration
 
         out["event_bridge"] = (
-            capo_connectcases.types.event_bridge_configuration.deserialize_json(
+            capo_connectcases.types.event_bridge_configuration._deserialize_json(
                 data["eventBridge"]
             )
         )

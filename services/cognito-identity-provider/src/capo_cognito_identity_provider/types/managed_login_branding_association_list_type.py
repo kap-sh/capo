@@ -11,7 +11,7 @@ ManagedLoginBrandingAssociationListType: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ManagedLoginBrandingAssociationListType:
+def _deserialize_aws_json_1_1(data: list) -> ManagedLoginBrandingAssociationListType:
     import capo_cognito_identity_provider.types.managed_login_branding_association_type
 
     out: ManagedLoginBrandingAssociationListType = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ManagedLoginBrandingAssociationListT
         if item is None:
             continue
         out.append(
-            capo_cognito_identity_provider.types.managed_login_branding_association_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.managed_login_branding_association_type._deserialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ManagedLoginBrandingAssociationListType) -> list[Any]:
+def _redact_sensitive(value: ManagedLoginBrandingAssociationListType) -> list[Any]:
     import capo_cognito_identity_provider.types.managed_login_branding_association_type
 
     return [
-        capo_cognito_identity_provider.types.managed_login_branding_association_type.redact_sensitive(
+        capo_cognito_identity_provider.types.managed_login_branding_association_type._redact_sensitive(
             item
         )
         for item in value

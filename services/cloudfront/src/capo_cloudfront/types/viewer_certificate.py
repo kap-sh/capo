@@ -43,7 +43,7 @@ class ViewerCertificate(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ViewerCertificate, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ViewerCertificate, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "cloud_front_default_certificate" in value:
         SubElement(el, "CloudFrontDefaultCertificate").text = (
@@ -56,13 +56,13 @@ def serialize_xml(value: ViewerCertificate, parent: Element, tag: str) -> None:
     if "ssl_support_method" in value:
         import capo_cloudfront.types.ssl_support_method
 
-        capo_cloudfront.types.ssl_support_method.serialize_xml(
+        capo_cloudfront.types.ssl_support_method._serialize_xml(
             value["ssl_support_method"], el, "SSLSupportMethod"
         )
     if "minimum_protocol_version" in value:
         import capo_cloudfront.types.minimum_protocol_version
 
-        capo_cloudfront.types.minimum_protocol_version.serialize_xml(
+        capo_cloudfront.types.minimum_protocol_version._serialize_xml(
             value["minimum_protocol_version"], el, "MinimumProtocolVersion"
         )
     if "certificate" in value:
@@ -70,12 +70,12 @@ def serialize_xml(value: ViewerCertificate, parent: Element, tag: str) -> None:
     if "certificate_source" in value:
         import capo_cloudfront.types.certificate_source
 
-        capo_cloudfront.types.certificate_source.serialize_xml(
+        capo_cloudfront.types.certificate_source._serialize_xml(
             value["certificate_source"], el, "CertificateSource"
         )
 
 
-def deserialize_xml(el: Element) -> ViewerCertificate:
+def _deserialize_xml(el: Element) -> ViewerCertificate:
     out: ViewerCertificate = {}  # type: ignore[typeddict-item]
     child_cloud_front_default_certificate = el.find("CloudFrontDefaultCertificate")
     if child_cloud_front_default_certificate is not None:
@@ -93,7 +93,7 @@ def deserialize_xml(el: Element) -> ViewerCertificate:
         import capo_cloudfront.types.ssl_support_method
 
         out["ssl_support_method"] = (
-            capo_cloudfront.types.ssl_support_method.deserialize_xml(
+            capo_cloudfront.types.ssl_support_method._deserialize_xml(
                 child_ssl_support_method
             )
         )
@@ -102,7 +102,7 @@ def deserialize_xml(el: Element) -> ViewerCertificate:
         import capo_cloudfront.types.minimum_protocol_version
 
         out["minimum_protocol_version"] = (
-            capo_cloudfront.types.minimum_protocol_version.deserialize_xml(
+            capo_cloudfront.types.minimum_protocol_version._deserialize_xml(
                 child_minimum_protocol_version
             )
         )
@@ -114,7 +114,7 @@ def deserialize_xml(el: Element) -> ViewerCertificate:
         import capo_cloudfront.types.certificate_source
 
         out["certificate_source"] = (
-            capo_cloudfront.types.certificate_source.deserialize_xml(
+            capo_cloudfront.types.certificate_source._deserialize_xml(
                 child_certificate_source
             )
         )

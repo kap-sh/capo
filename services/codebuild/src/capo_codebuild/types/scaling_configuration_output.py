@@ -26,13 +26,13 @@ class ScalingConfigurationOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ScalingConfigurationOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ScalingConfigurationOutput:
     out: ScalingConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("scalingType") is not None:
         import capo_codebuild.types.fleet_scaling_type
 
         out["scaling_type"] = (
-            capo_codebuild.types.fleet_scaling_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.fleet_scaling_type._deserialize_aws_json_1_1(
                 data["scalingType"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingConfigurationOutput:
         import capo_codebuild.types.target_tracking_scaling_configurations
 
         out["target_tracking_scaling_configs"] = (
-            capo_codebuild.types.target_tracking_scaling_configurations.deserialize_aws_json_1_1(
+            capo_codebuild.types.target_tracking_scaling_configurations._deserialize_aws_json_1_1(
                 data["targetTrackingScalingConfigs"]
             )
         )
@@ -52,19 +52,19 @@ def deserialize_aws_json_1_1(data: dict) -> ScalingConfigurationOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ScalingConfigurationOutput:
+def _deserialize_cbor(data: dict) -> ScalingConfigurationOutput:
     out: ScalingConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("scalingType") is not None:
         import capo_codebuild.types.fleet_scaling_type
 
-        out["scaling_type"] = capo_codebuild.types.fleet_scaling_type.deserialize_cbor(
+        out["scaling_type"] = capo_codebuild.types.fleet_scaling_type._deserialize_cbor(
             data["scalingType"]
         )
     if data.get("targetTrackingScalingConfigs") is not None:
         import capo_codebuild.types.target_tracking_scaling_configurations
 
         out["target_tracking_scaling_configs"] = (
-            capo_codebuild.types.target_tracking_scaling_configurations.deserialize_cbor(
+            capo_codebuild.types.target_tracking_scaling_configurations._deserialize_cbor(
                 data["targetTrackingScalingConfigs"]
             )
         )

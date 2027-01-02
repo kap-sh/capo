@@ -50,7 +50,7 @@ class NetworkInsightsAccessScopeAnalysis(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeAnalysis:
+def _deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeAnalysis:
     out: NetworkInsightsAccessScopeAnalysis = {}  # type: ignore[typeddict-item]
     child_network_insights_access_scope_analysis_id = el.find(
         "networkInsightsAccessScopeAnalysisId"
@@ -75,7 +75,7 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeAnalysis:
     if child_status is not None:
         import capo_ec2.types.analysis_status
 
-        out["status"] = capo_ec2.types.analysis_status.deserialize_ec2_query(
+        out["status"] = capo_ec2.types.analysis_status._deserialize_ec2_query(
             child_status
         )
     child_status_message = el.find("statusMessage")
@@ -88,21 +88,21 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeAnalysis:
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_end_date = el.find("endDate")
     if child_end_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["end_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["end_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_end_date
         )
     child_findings_found = el.find("findingsFound")
     if child_findings_found is not None:
         import capo_ec2.types.findings_found
 
-        out["findings_found"] = capo_ec2.types.findings_found.deserialize_ec2_query(
+        out["findings_found"] = capo_ec2.types.findings_found._deserialize_ec2_query(
             child_findings_found
         )
     child_analyzed_eni_count = el.find("analyzedEniCount")
@@ -112,5 +112,5 @@ def deserialize_ec2_query(el: Element) -> NetworkInsightsAccessScopeAnalysis:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

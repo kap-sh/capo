@@ -16,7 +16,7 @@ class InputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputSource:
+def _deserialize_json(data: dict) -> InputSource:
     out: InputSource = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> InputSource:
     if data.get("type") is not None:
         import capo_resiliencehubv2.types.input_source_type
 
-        out["type"] = capo_resiliencehubv2.types.input_source_type.deserialize_json(
+        out["type"] = capo_resiliencehubv2.types.input_source_type._deserialize_json(
             data["type"]
         )
     else:

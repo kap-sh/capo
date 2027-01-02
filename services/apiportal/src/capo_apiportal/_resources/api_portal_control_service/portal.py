@@ -99,7 +99,7 @@ class Portal:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePortal")
         )
         input_: capo_apiportal.types.create_portal_request.CreatePortalRequest = {
@@ -157,7 +157,7 @@ class Portal:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPortal")
         )
         input_: capo_apiportal.types.get_portal_request.GetPortalRequest = {
@@ -227,7 +227,7 @@ class Portal:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePortal")
         )
         input_: capo_apiportal.types.update_portal_request.UpdatePortalRequest = {
@@ -286,7 +286,7 @@ class Portal:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePortal")
         )
         input_: capo_apiportal.types.delete_portal_request.DeletePortalRequest = {
@@ -335,7 +335,7 @@ class Portal:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPortals")
         )
         input_: capo_apiportal.types.list_portals_request.ListPortalsRequest = {}
@@ -384,7 +384,7 @@ class Portal:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePortalPreview")
         )
         input_: capo_apiportal.types.create_portal_preview_request.CreatePortalPreviewRequest = {
@@ -436,7 +436,7 @@ class Portal:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePortalPublishStatus")
         )
         input_: capo_apiportal.types.update_portal_publish_status_request.UpdatePortalPublishStatusRequest = {
@@ -506,7 +506,7 @@ class AsyncPortal:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePortal")
         )
         input_: capo_apiportal.types.create_portal_request.CreatePortalRequest = {
@@ -565,7 +565,7 @@ class AsyncPortal:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetPortal")
         )
         input_: capo_apiportal.types.get_portal_request.GetPortalRequest = {
@@ -636,7 +636,7 @@ class AsyncPortal:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePortal")
         )
         input_: capo_apiportal.types.update_portal_request.UpdatePortalRequest = {
@@ -696,7 +696,7 @@ class AsyncPortal:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeletePortal")
         )
         input_: capo_apiportal.types.delete_portal_request.DeletePortalRequest = {
@@ -746,7 +746,7 @@ class AsyncPortal:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListPortals")
         )
         input_: capo_apiportal.types.list_portals_request.ListPortalsRequest = {}
@@ -796,7 +796,7 @@ class AsyncPortal:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreatePortalPreview")
         )
         input_: capo_apiportal.types.create_portal_preview_request.CreatePortalPreviewRequest = {
@@ -849,7 +849,7 @@ class AsyncPortal:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdatePortalPublishStatus")
         )
         input_: capo_apiportal.types.update_portal_publish_status_request.UpdatePortalPublishStatusRequest = {

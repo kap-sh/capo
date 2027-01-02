@@ -11,20 +11,20 @@ RouteTollRateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteTollRateList:
+def _deserialize_json(data: list) -> RouteTollRateList:
     import capo_geo_routes.types.route_toll_rate
 
     out: RouteTollRateList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_routes.types.route_toll_rate.deserialize_json(item))
+        out.append(capo_geo_routes.types.route_toll_rate._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteTollRateList) -> list[Any]:
+def _redact_sensitive(value: RouteTollRateList) -> list[Any]:
     import capo_geo_routes.types.route_toll_rate
 
     return [
-        capo_geo_routes.types.route_toll_rate.redact_sensitive(item) for item in value
+        capo_geo_routes.types.route_toll_rate._redact_sensitive(item) for item in value
     ]

@@ -16,7 +16,7 @@ class DeleteGlobalInferenceGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGlobalInferenceGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteGlobalInferenceGatewayRequest) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]

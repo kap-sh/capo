@@ -22,26 +22,26 @@ class JobSecondaryStatusTransition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> JobSecondaryStatusTransition:
+def _deserialize_aws_json_1_1(data: dict) -> JobSecondaryStatusTransition:
     out: JobSecondaryStatusTransition = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_sagemaker.types.job_secondary_status
 
         out["status"] = (
-            capo_sagemaker.types.job_secondary_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.job_secondary_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["start_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("StatusMessage") is not None:

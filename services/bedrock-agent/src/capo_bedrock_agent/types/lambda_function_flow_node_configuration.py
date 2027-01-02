@@ -14,13 +14,13 @@ class LambdaFunctionFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaFunctionFlowNodeConfiguration) -> dict:
+def _serialize_json(value: LambdaFunctionFlowNodeConfiguration) -> dict:
     out: dict = {}
     out["lambdaArn"] = value.get("lambda_arn", "")
     return out
 
 
-def deserialize_json(data: dict) -> LambdaFunctionFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> LambdaFunctionFlowNodeConfiguration:
     out: LambdaFunctionFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("lambdaArn") is not None:
         out["lambda_arn"] = data["lambdaArn"]

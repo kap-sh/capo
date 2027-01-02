@@ -39,7 +39,7 @@ class UpdateCollectionGroupDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateCollectionGroupDetail:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateCollectionGroupDetail:
     out: UpdateCollectionGroupDetail = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> UpdateCollectionGroupDetail:
         import capo_opensearchserverless.types.collection_group_capacity_limits
 
         out["capacity_limits"] = (
-            capo_opensearchserverless.types.collection_group_capacity_limits.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.collection_group_capacity_limits._deserialize_aws_json_1_0(
                 data["capacityLimits"]
             )
         )

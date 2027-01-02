@@ -30,7 +30,7 @@ class GatewayRouteAlbResources(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GatewayRouteAlbResources:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayRouteAlbResources:
     out: GatewayRouteAlbResources = {}  # type: ignore[typeddict-item]
     if data.get("acmCertificateArn") is not None:
         out["acm_certificate_arn"] = data["acmCertificateArn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayRouteAlbResources:
         import capo_ecs.types.string_list
 
         out["test_listener_rule_arns"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
                 data["testListenerRuleArns"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayRouteAlbResources:
         import capo_ecs.types.gateway_route_load_balancer_security_group_list
 
         out["load_balancer_security_groups"] = (
-            capo_ecs.types.gateway_route_load_balancer_security_group_list.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_route_load_balancer_security_group_list._deserialize_aws_json_1_1(
                 data["loadBalancerSecurityGroups"]
             )
         )

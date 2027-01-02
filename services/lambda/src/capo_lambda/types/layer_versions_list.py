@@ -11,12 +11,12 @@ LayerVersionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LayerVersionsList:
+def _deserialize_json(data: list) -> LayerVersionsList:
     import capo_lambda.types.layer_versions_list_item
 
     out: LayerVersionsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lambda.types.layer_versions_list_item.deserialize_json(item))
+        out.append(capo_lambda.types.layer_versions_list_item._deserialize_json(item))
     return out

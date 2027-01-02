@@ -23,7 +23,7 @@ class SearchSchemaSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchSchemaSummary:
+def _deserialize_json(data: dict) -> SearchSchemaSummary:
     out: SearchSchemaSummary = {}  # type: ignore[typeddict-item]
     if data.get("RegistryName") is not None:
         out["registry_name"] = data["RegistryName"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> SearchSchemaSummary:
         import capo_schemas.types.__list_of_search_schema_version_summary
 
         out["schema_versions"] = (
-            capo_schemas.types.__list_of_search_schema_version_summary.deserialize_json(
+            capo_schemas.types.__list_of_search_schema_version_summary._deserialize_json(
                 data["SchemaVersions"]
             )
         )

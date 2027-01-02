@@ -21,32 +21,34 @@ class ObjectTypeKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectTypeKey) -> dict:
+def _serialize_json(value: ObjectTypeKey) -> dict:
     out: dict = {}
     if "standard_identifiers" in value:
         import capo_customer_profiles.types.standard_identifier_list
 
         out["StandardIdentifiers"] = (
-            capo_customer_profiles.types.standard_identifier_list.serialize_json(
+            capo_customer_profiles.types.standard_identifier_list._serialize_json(
                 value["standard_identifiers"]
             )
         )
     if "field_names" in value:
         import capo_customer_profiles.types.field_name_list
 
-        out["FieldNames"] = capo_customer_profiles.types.field_name_list.serialize_json(
-            value["field_names"]
+        out["FieldNames"] = (
+            capo_customer_profiles.types.field_name_list._serialize_json(
+                value["field_names"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ObjectTypeKey:
+def _deserialize_json(data: dict) -> ObjectTypeKey:
     out: ObjectTypeKey = {}  # type: ignore[typeddict-item]
     if data.get("StandardIdentifiers") is not None:
         import capo_customer_profiles.types.standard_identifier_list
 
         out["standard_identifiers"] = (
-            capo_customer_profiles.types.standard_identifier_list.deserialize_json(
+            capo_customer_profiles.types.standard_identifier_list._deserialize_json(
                 data["StandardIdentifiers"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_json(data: dict) -> ObjectTypeKey:
         import capo_customer_profiles.types.field_name_list
 
         out["field_names"] = (
-            capo_customer_profiles.types.field_name_list.deserialize_json(
+            capo_customer_profiles.types.field_name_list._deserialize_json(
                 data["FieldNames"]
             )
         )

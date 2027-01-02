@@ -14,7 +14,7 @@ class SharePointConnectionKey(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SharePointConnectionKey) -> dict:
+def _serialize_cbor(value: SharePointConnectionKey) -> dict:
     out: dict = {}
     out["tenantId"] = value["tenant_id"]
     return out

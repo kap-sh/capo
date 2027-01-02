@@ -16,12 +16,12 @@ class GetProvisionedLimitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetProvisionedLimitRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetProvisionedLimitRequest) -> dict:
     out: dict = {}
     import capo_cognito_identity_provider.types.limit_definition_type
 
     out["LimitDefinition"] = (
-        capo_cognito_identity_provider.types.limit_definition_type.serialize_aws_json_1_1(
+        capo_cognito_identity_provider.types.limit_definition_type._serialize_aws_json_1_1(
             value["limit_definition"]
         )
     )

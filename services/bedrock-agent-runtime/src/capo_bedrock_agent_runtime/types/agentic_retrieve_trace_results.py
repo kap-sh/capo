@@ -11,7 +11,7 @@ AgenticRetrieveTraceResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AgenticRetrieveTraceResults:
+def _deserialize_json(data: list) -> AgenticRetrieveTraceResults:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_trace_result_item
 
     out: AgenticRetrieveTraceResults = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AgenticRetrieveTraceResults:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_result_item.deserialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_trace_result_item._deserialize_json(
                 item
             )
         )

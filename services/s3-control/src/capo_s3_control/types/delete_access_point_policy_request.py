@@ -19,7 +19,7 @@ class DeleteAccessPointPolicyRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: DeleteAccessPointPolicyRequest, parent: Element, tag: str
 ) -> None:
     SubElement(parent, tag)

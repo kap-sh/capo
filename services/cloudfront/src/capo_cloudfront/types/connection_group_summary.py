@@ -41,7 +41,7 @@ class ConnectionGroupSummary(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ConnectionGroupSummary:
+def _deserialize_xml(el: Element) -> ConnectionGroupSummary:
     out: ConnectionGroupSummary = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -67,7 +67,7 @@ def deserialize_xml(el: Element) -> ConnectionGroupSummary:
     if child_created_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["created_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["created_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_created_time
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_xml(el: Element) -> ConnectionGroupSummary:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     else:
@@ -110,7 +110,7 @@ def deserialize_xml(el: Element) -> ConnectionGroupSummary:
     if child_viewer_fallback is not None:
         import capo_cloudfront.types.viewer_fallback
 
-        out["viewer_fallback"] = capo_cloudfront.types.viewer_fallback.deserialize_xml(
+        out["viewer_fallback"] = capo_cloudfront.types.viewer_fallback._deserialize_xml(
             child_viewer_fallback
         )
     return out

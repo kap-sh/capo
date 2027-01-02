@@ -22,7 +22,7 @@ class UpdateGitHubEnterpriseServerAppInstallationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGitHubEnterpriseServerAppInstallationDetail) -> dict:
+def _serialize_json(value: UpdateGitHubEnterpriseServerAppInstallationDetail) -> dict:
     out: dict = {}
     out["code"] = value["code"]
     out["installationId"] = value["installation_id"]
@@ -31,7 +31,7 @@ def serialize_json(value: UpdateGitHubEnterpriseServerAppInstallationDetail) -> 
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateGitHubEnterpriseServerAppInstallationDetail,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

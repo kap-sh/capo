@@ -17,11 +17,11 @@ class SharePointConnectionConfig(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SharePointConnectionConfig) -> dict:
+def _serialize_cbor(value: SharePointConnectionConfig) -> dict:
     out: dict = {}
     if "tenant_id" in value:
         out["tenantId"] = value["tenant_id"]
     import capo_assurance.types.site_url_list
 
-    out["sites"] = capo_assurance.types.site_url_list.serialize_cbor(value["sites"])
+    out["sites"] = capo_assurance.types.site_url_list._serialize_cbor(value["sites"])
     return out

@@ -25,7 +25,7 @@ class UpdatePullThroughCacheRuleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePullThroughCacheRuleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePullThroughCacheRuleRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]

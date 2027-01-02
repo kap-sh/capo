@@ -22,7 +22,7 @@ class FindingCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FindingCounts:
+def _deserialize_aws_json_1_1(data: dict) -> FindingCounts:
     out: FindingCounts = {}  # type: ignore[typeddict-item]
     if data.get("Critical") is not None:
         out["critical"] = data["Critical"]

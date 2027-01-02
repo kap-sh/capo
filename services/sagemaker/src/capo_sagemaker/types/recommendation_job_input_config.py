@@ -53,7 +53,7 @@ class RecommendationJobInputConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecommendationJobInputConfig) -> dict:
+def _serialize_aws_json_1_1(value: RecommendationJobInputConfig) -> dict:
     out: dict = {}
     if "model_package_version_arn" in value:
         out["ModelPackageVersionArn"] = value["model_package_version_arn"]
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: RecommendationJobInputConfig) -> dict:
         import capo_sagemaker.types.traffic_pattern
 
         out["TrafficPattern"] = (
-            capo_sagemaker.types.traffic_pattern.serialize_aws_json_1_1(
+            capo_sagemaker.types.traffic_pattern._serialize_aws_json_1_1(
                 value["traffic_pattern"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: RecommendationJobInputConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_resource_limit
 
         out["ResourceLimit"] = (
-            capo_sagemaker.types.recommendation_job_resource_limit.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_resource_limit._serialize_aws_json_1_1(
                 value["resource_limit"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: RecommendationJobInputConfig) -> dict:
         import capo_sagemaker.types.endpoint_input_configurations
 
         out["EndpointConfigurations"] = (
-            capo_sagemaker.types.endpoint_input_configurations.serialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_input_configurations._serialize_aws_json_1_1(
                 value["endpoint_configurations"]
             )
         )
@@ -91,28 +91,28 @@ def serialize_aws_json_1_1(value: RecommendationJobInputConfig) -> dict:
         import capo_sagemaker.types.recommendation_job_container_config
 
         out["ContainerConfig"] = (
-            capo_sagemaker.types.recommendation_job_container_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_container_config._serialize_aws_json_1_1(
                 value["container_config"]
             )
         )
     if "endpoints" in value:
         import capo_sagemaker.types.endpoints
 
-        out["Endpoints"] = capo_sagemaker.types.endpoints.serialize_aws_json_1_1(
+        out["Endpoints"] = capo_sagemaker.types.endpoints._serialize_aws_json_1_1(
             value["endpoints"]
         )
     if "vpc_config" in value:
         import capo_sagemaker.types.recommendation_job_vpc_config
 
         out["VpcConfig"] = (
-            capo_sagemaker.types.recommendation_job_vpc_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_vpc_config._serialize_aws_json_1_1(
                 value["vpc_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInputConfig:
+def _deserialize_aws_json_1_1(data: dict) -> RecommendationJobInputConfig:
     out: RecommendationJobInputConfig = {}  # type: ignore[typeddict-item]
     if data.get("ModelPackageVersionArn") is not None:
         out["model_package_version_arn"] = data["ModelPackageVersionArn"]
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInputConfig:
         import capo_sagemaker.types.traffic_pattern
 
         out["traffic_pattern"] = (
-            capo_sagemaker.types.traffic_pattern.deserialize_aws_json_1_1(
+            capo_sagemaker.types.traffic_pattern._deserialize_aws_json_1_1(
                 data["TrafficPattern"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInputConfig:
         import capo_sagemaker.types.recommendation_job_resource_limit
 
         out["resource_limit"] = (
-            capo_sagemaker.types.recommendation_job_resource_limit.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_resource_limit._deserialize_aws_json_1_1(
                 data["ResourceLimit"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInputConfig:
         import capo_sagemaker.types.endpoint_input_configurations
 
         out["endpoint_configurations"] = (
-            capo_sagemaker.types.endpoint_input_configurations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.endpoint_input_configurations._deserialize_aws_json_1_1(
                 data["EndpointConfigurations"]
             )
         )
@@ -150,21 +150,21 @@ def deserialize_aws_json_1_1(data: dict) -> RecommendationJobInputConfig:
         import capo_sagemaker.types.recommendation_job_container_config
 
         out["container_config"] = (
-            capo_sagemaker.types.recommendation_job_container_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_container_config._deserialize_aws_json_1_1(
                 data["ContainerConfig"]
             )
         )
     if data.get("Endpoints") is not None:
         import capo_sagemaker.types.endpoints
 
-        out["endpoints"] = capo_sagemaker.types.endpoints.deserialize_aws_json_1_1(
+        out["endpoints"] = capo_sagemaker.types.endpoints._deserialize_aws_json_1_1(
             data["Endpoints"]
         )
     if data.get("VpcConfig") is not None:
         import capo_sagemaker.types.recommendation_job_vpc_config
 
         out["vpc_config"] = (
-            capo_sagemaker.types.recommendation_job_vpc_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_vpc_config._deserialize_aws_json_1_1(
                 data["VpcConfig"]
             )
         )

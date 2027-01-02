@@ -37,7 +37,7 @@ class UpdateInferenceSchedulerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateInferenceSchedulerRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateInferenceSchedulerRequest) -> dict:
     out: dict = {}
     out["InferenceSchedulerName"] = value["inference_scheduler_name"]
     if "data_delay_offset_in_minutes" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_0(value: UpdateInferenceSchedulerRequest) -> dict:
         import capo_lookoutequipment.types.data_upload_frequency
 
         out["DataUploadFrequency"] = (
-            capo_lookoutequipment.types.data_upload_frequency.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.data_upload_frequency._serialize_aws_json_1_0(
                 value["data_upload_frequency"]
             )
         )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: UpdateInferenceSchedulerRequest) -> dict:
         import capo_lookoutequipment.types.inference_input_configuration
 
         out["DataInputConfiguration"] = (
-            capo_lookoutequipment.types.inference_input_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_input_configuration._serialize_aws_json_1_0(
                 value["data_input_configuration"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: UpdateInferenceSchedulerRequest) -> dict:
         import capo_lookoutequipment.types.inference_output_configuration
 
         out["DataOutputConfiguration"] = (
-            capo_lookoutequipment.types.inference_output_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_output_configuration._serialize_aws_json_1_0(
                 value["data_output_configuration"]
             )
         )

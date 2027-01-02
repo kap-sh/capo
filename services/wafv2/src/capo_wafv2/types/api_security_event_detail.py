@@ -33,7 +33,7 @@ class ApiSecurityEventDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApiSecurityEventDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ApiSecurityEventDetail:
     out: ApiSecurityEventDetail = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
@@ -42,14 +42,14 @@ def deserialize_aws_json_1_1(data: dict) -> ApiSecurityEventDetail:
     if data.get("Confidence") is not None:
         import capo_wafv2.types.confidence
 
-        out["confidence"] = capo_wafv2.types.confidence.deserialize_aws_json_1_1(
+        out["confidence"] = capo_wafv2.types.confidence._deserialize_aws_json_1_1(
             data["Confidence"]
         )
     if data.get("ApiPatterns") is not None:
         import capo_wafv2.types.api_pattern_list
 
         out["api_patterns"] = (
-            capo_wafv2.types.api_pattern_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.api_pattern_list._deserialize_aws_json_1_1(
                 data["ApiPatterns"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApiSecurityEventDetail:
         import capo_wafv2.types.event_actor_reference_list
 
         out["event_actors"] = (
-            capo_wafv2.types.event_actor_reference_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.event_actor_reference_list._deserialize_aws_json_1_1(
                 data["EventActors"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApiSecurityEventDetail:
         import capo_wafv2.types.event_timeline_entry_list
 
         out["timeline"] = (
-            capo_wafv2.types.event_timeline_entry_list.deserialize_aws_json_1_1(
+            capo_wafv2.types.event_timeline_entry_list._deserialize_aws_json_1_1(
                 data["Timeline"]
             )
         )

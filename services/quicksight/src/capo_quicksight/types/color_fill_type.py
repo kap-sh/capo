@@ -9,9 +9,9 @@ ColorFillType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColorFillType) -> str:
+def _serialize_json(value: ColorFillType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ColorFillType:
+def _deserialize_json(data: str) -> ColorFillType:
     return cast(ColorFillType, data)

@@ -11,7 +11,7 @@ SupportedGatewayCapacities: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SupportedGatewayCapacities:
+def _deserialize_aws_json_1_1(data: list) -> SupportedGatewayCapacities:
     import capo_storage_gateway.types.gateway_capacity
 
     out: SupportedGatewayCapacities = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> SupportedGatewayCapacities:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.gateway_capacity.deserialize_aws_json_1_1(item)
+            capo_storage_gateway.types.gateway_capacity._deserialize_aws_json_1_1(item)
         )
     return out

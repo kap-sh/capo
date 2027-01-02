@@ -27,7 +27,7 @@ class UpdateStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateStorageRequest) -> dict:
+def _serialize_json(value: UpdateStorageRequest) -> dict:
     out: dict = {}
     if "current_version" in value:
         out["currentVersion"] = value["current_version"]
@@ -35,14 +35,14 @@ def serialize_json(value: UpdateStorageRequest) -> dict:
         import capo_kafka.types.provisioned_throughput
 
         out["provisionedThroughput"] = (
-            capo_kafka.types.provisioned_throughput.serialize_json(
+            capo_kafka.types.provisioned_throughput._serialize_json(
                 value["provisioned_throughput"]
             )
         )
     if "storage_mode" in value:
         import capo_kafka.types.storage_mode
 
-        out["storageMode"] = capo_kafka.types.storage_mode.serialize_json(
+        out["storageMode"] = capo_kafka.types.storage_mode._serialize_json(
             value["storage_mode"]
         )
     if "volume_size_gb" in value:

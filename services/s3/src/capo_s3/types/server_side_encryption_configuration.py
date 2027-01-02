@@ -16,23 +16,23 @@ class ServerSideEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ServerSideEncryptionConfiguration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.server_side_encryption_rules
 
-    capo_s3.types.server_side_encryption_rules.serialize_xml_flat(
+    capo_s3.types.server_side_encryption_rules._serialize_xml_flat(
         value["rules"], el, "Rule"
     )
 
 
-def deserialize_xml(el: Element) -> ServerSideEncryptionConfiguration:
+def _deserialize_xml(el: Element) -> ServerSideEncryptionConfiguration:
     out: ServerSideEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if el.find("Rule") is not None:
         import capo_s3.types.server_side_encryption_rules
 
-        out["rules"] = capo_s3.types.server_side_encryption_rules.deserialize_xml_flat(
+        out["rules"] = capo_s3.types.server_side_encryption_rules._deserialize_xml_flat(
             el, "Rule"
         )
     else:
@@ -40,12 +40,12 @@ def deserialize_xml(el: Element) -> ServerSideEncryptionConfiguration:
     return out
 
 
-def redact_sensitive(value: ServerSideEncryptionConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ServerSideEncryptionConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "rules" in value:
         import capo_s3.types.server_side_encryption_rules
 
-        out["rules"] = capo_s3.types.server_side_encryption_rules.redact_sensitive(
+        out["rules"] = capo_s3.types.server_side_encryption_rules._redact_sensitive(
             value["rules"]
         )
     return out

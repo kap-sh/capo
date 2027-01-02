@@ -10,5 +10,5 @@ MessageProcessingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MessageProcessingStatus:
+def _deserialize_json(data: str) -> MessageProcessingStatus:
     return cast(MessageProcessingStatus, data)

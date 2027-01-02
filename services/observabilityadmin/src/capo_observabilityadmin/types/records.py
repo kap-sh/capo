@@ -9,10 +9,10 @@ Records: TypeAlias = list["capo_observabilityadmin.types.record.Record"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Records) -> list:
+def _serialize_json(value: Records) -> list:
     import capo_observabilityadmin.types.record
 
     out: list = []
     for item in value:
-        out.append(capo_observabilityadmin.types.record.serialize_json(item))
+        out.append(capo_observabilityadmin.types.record._serialize_json(item))
     return out

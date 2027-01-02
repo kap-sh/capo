@@ -7,9 +7,9 @@ AcknowledgementFormDataBody: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcknowledgementFormDataBody) -> str:
+def _serialize_json(value: AcknowledgementFormDataBody) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> AcknowledgementFormDataBody:
+def _deserialize_json(data: str) -> AcknowledgementFormDataBody:
     return base64.b64decode(data)

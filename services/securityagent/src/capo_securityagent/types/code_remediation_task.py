@@ -21,13 +21,13 @@ class CodeRemediationTask(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeRemediationTask:
+def _deserialize_json(data: dict) -> CodeRemediationTask:
     out: CodeRemediationTask = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_securityagent.types.code_remediation_task_status
 
         out["status"] = (
-            capo_securityagent.types.code_remediation_task_status.deserialize_json(
+            capo_securityagent.types.code_remediation_task_status._deserialize_json(
                 data["status"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> CodeRemediationTask:
         import capo_securityagent.types.code_remediation_task_details_list
 
         out["task_details"] = (
-            capo_securityagent.types.code_remediation_task_details_list.deserialize_json(
+            capo_securityagent.types.code_remediation_task_details_list._deserialize_json(
                 data["taskDetails"]
             )
         )

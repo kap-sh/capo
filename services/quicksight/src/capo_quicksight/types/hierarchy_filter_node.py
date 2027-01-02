@@ -31,11 +31,11 @@ class HierarchyFilterNode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyFilterNode) -> dict:
+def _serialize_json(value: HierarchyFilterNode) -> dict:
     out: dict = {}
     import capo_quicksight.types.column_identifier
 
-    out["Column"] = capo_quicksight.types.column_identifier.serialize_json(
+    out["Column"] = capo_quicksight.types.column_identifier._serialize_json(
         value["column"]
     )
     if "parent_value" in value:
@@ -44,7 +44,7 @@ def serialize_json(value: HierarchyFilterNode) -> dict:
         import capo_quicksight.types.hierarchy_values_list
 
         out["HierarchyValues"] = (
-            capo_quicksight.types.hierarchy_values_list.serialize_json(
+            capo_quicksight.types.hierarchy_values_list._serialize_json(
                 value["hierarchy_values"]
             )
         )
@@ -52,19 +52,19 @@ def serialize_json(value: HierarchyFilterNode) -> dict:
         import capo_quicksight.types.hierarchy_filter_node_list
 
         out["Children"] = (
-            capo_quicksight.types.hierarchy_filter_node_list.serialize_json(
+            capo_quicksight.types.hierarchy_filter_node_list._serialize_json(
                 value["children"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> HierarchyFilterNode:
+def _deserialize_json(data: dict) -> HierarchyFilterNode:
     out: HierarchyFilterNode = {}  # type: ignore[typeddict-item]
     if data.get("Column") is not None:
         import capo_quicksight.types.column_identifier
 
-        out["column"] = capo_quicksight.types.column_identifier.deserialize_json(
+        out["column"] = capo_quicksight.types.column_identifier._deserialize_json(
             data["Column"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> HierarchyFilterNode:
         import capo_quicksight.types.hierarchy_values_list
 
         out["hierarchy_values"] = (
-            capo_quicksight.types.hierarchy_values_list.deserialize_json(
+            capo_quicksight.types.hierarchy_values_list._deserialize_json(
                 data["HierarchyValues"]
             )
         )
@@ -83,14 +83,14 @@ def deserialize_json(data: dict) -> HierarchyFilterNode:
         import capo_quicksight.types.hierarchy_filter_node_list
 
         out["children"] = (
-            capo_quicksight.types.hierarchy_filter_node_list.deserialize_json(
+            capo_quicksight.types.hierarchy_filter_node_list._deserialize_json(
                 data["Children"]
             )
         )
     return out
 
 
-def redact_sensitive(value: HierarchyFilterNode) -> dict[str, Any]:
+def _redact_sensitive(value: HierarchyFilterNode) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parent_value" in value:
         out["parent_value"] = "*** Sensitive Data Redacted ***"
@@ -98,7 +98,7 @@ def redact_sensitive(value: HierarchyFilterNode) -> dict[str, Any]:
         import capo_quicksight.types.hierarchy_values_list
 
         out["hierarchy_values"] = (
-            capo_quicksight.types.hierarchy_values_list.redact_sensitive(
+            capo_quicksight.types.hierarchy_values_list._redact_sensitive(
                 value["hierarchy_values"]
             )
         )
@@ -106,7 +106,7 @@ def redact_sensitive(value: HierarchyFilterNode) -> dict[str, Any]:
         import capo_quicksight.types.hierarchy_filter_node_list
 
         out["children"] = (
-            capo_quicksight.types.hierarchy_filter_node_list.redact_sensitive(
+            capo_quicksight.types.hierarchy_filter_node_list._redact_sensitive(
                 value["children"]
             )
         )

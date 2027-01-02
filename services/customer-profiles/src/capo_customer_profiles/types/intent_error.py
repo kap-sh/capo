@@ -22,12 +22,12 @@ class IntentError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IntentError:
+def _deserialize_json(data: dict) -> IntentError:
     out: IntentError = {}  # type: ignore[typeddict-item]
     if data.get("IntentType") is not None:
         import capo_customer_profiles.types.intent_type
 
-        out["intent_type"] = capo_customer_profiles.types.intent_type.deserialize_json(
+        out["intent_type"] = capo_customer_profiles.types.intent_type._deserialize_json(
             data["IntentType"]
         )
     else:
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> IntentError:
     if data.get("Code") is not None:
         import capo_customer_profiles.types.intent_error_code
 
-        out["code"] = capo_customer_profiles.types.intent_error_code.deserialize_json(
+        out["code"] = capo_customer_profiles.types.intent_error_code._deserialize_json(
             data["Code"]
         )
     else:

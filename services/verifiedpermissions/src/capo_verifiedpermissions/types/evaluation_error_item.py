@@ -9,7 +9,7 @@ class EvaluationErrorItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EvaluationErrorItem:
+def _deserialize_aws_json_1_0(data: dict) -> EvaluationErrorItem:
     out: EvaluationErrorItem = {}  # type: ignore[typeddict-item]
     if data.get("errorDescription") is not None:
         out["error_description"] = data["errorDescription"]

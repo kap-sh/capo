@@ -63,7 +63,7 @@ class Instance(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Instance:
+def _deserialize_query(el: Element) -> Instance:
     out: Instance = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("InstanceId")
     if child_instance_id is not None:
@@ -82,7 +82,7 @@ def deserialize_query(el: Element) -> Instance:
         import capo_auto_scaling.types.lifecycle_state
 
         out["lifecycle_state"] = (
-            capo_auto_scaling.types.lifecycle_state.deserialize_query(
+            capo_auto_scaling.types.lifecycle_state._deserialize_query(
                 child_lifecycle_state
             )
         )
@@ -99,7 +99,7 @@ def deserialize_query(el: Element) -> Instance:
         import capo_auto_scaling.types.launch_template_specification
 
         out["launch_template"] = (
-            capo_auto_scaling.types.launch_template_specification.deserialize_query(
+            capo_auto_scaling.types.launch_template_specification._deserialize_query(
                 child_launch_template
             )
         )

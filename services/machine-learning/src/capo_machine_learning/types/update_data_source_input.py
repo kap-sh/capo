@@ -17,7 +17,7 @@ class UpdateDataSourceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDataSourceInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDataSourceInput) -> dict:
     out: dict = {}
     out["DataSourceId"] = value["data_source_id"]
     out["DataSourceName"] = value["data_source_name"]

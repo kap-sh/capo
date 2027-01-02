@@ -19,13 +19,15 @@ class ListNetworkMigrationMapperSegmentConstructsResponse(TypedDict, closed=True
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworkMigrationMapperSegmentConstructsResponse:
+def _deserialize_json(
+    data: dict,
+) -> ListNetworkMigrationMapperSegmentConstructsResponse:
     out: ListNetworkMigrationMapperSegmentConstructsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.network_migration_mapper_segment_constructs
 
         out["items"] = (
-            capo_mgn.types.network_migration_mapper_segment_constructs.deserialize_json(
+            capo_mgn.types.network_migration_mapper_segment_constructs._deserialize_json(
                 data["items"]
             )
         )

@@ -55,7 +55,7 @@ class Endpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Endpoint:
+def _deserialize_json(data: dict) -> Endpoint:
     out: Endpoint = {}  # type: ignore[typeddict-item]
     if data.get("EndpointArn") is not None:
         out["endpoint_arn"] = data["EndpointArn"]
@@ -66,20 +66,20 @@ def deserialize_json(data: dict) -> Endpoint:
     if data.get("Status") is not None:
         import capo_s3outposts.types.endpoint_status
 
-        out["status"] = capo_s3outposts.types.endpoint_status.deserialize_json(
+        out["status"] = capo_s3outposts.types.endpoint_status._deserialize_json(
             data["Status"]
         )
     if data.get("CreationTime") is not None:
         import capo_s3outposts.types.creation_time
 
-        out["creation_time"] = capo_s3outposts.types.creation_time.deserialize_json(
+        out["creation_time"] = capo_s3outposts.types.creation_time._deserialize_json(
             data["CreationTime"]
         )
     if data.get("NetworkInterfaces") is not None:
         import capo_s3outposts.types.network_interfaces
 
         out["network_interfaces"] = (
-            capo_s3outposts.types.network_interfaces.deserialize_json(
+            capo_s3outposts.types.network_interfaces._deserialize_json(
                 data["NetworkInterfaces"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> Endpoint:
         import capo_s3outposts.types.endpoint_access_type
 
         out["access_type"] = (
-            capo_s3outposts.types.endpoint_access_type.deserialize_json(
+            capo_s3outposts.types.endpoint_access_type._deserialize_json(
                 data["AccessType"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> Endpoint:
     if data.get("FailedReason") is not None:
         import capo_s3outposts.types.failed_reason
 
-        out["failed_reason"] = capo_s3outposts.types.failed_reason.deserialize_json(
+        out["failed_reason"] = capo_s3outposts.types.failed_reason._deserialize_json(
             data["FailedReason"]
         )
     return out

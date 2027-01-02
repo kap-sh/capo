@@ -11,7 +11,7 @@ ReplicationConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ReplicationConfigList:
+def _deserialize_aws_json_1_1(data: list) -> ReplicationConfigList:
     import capo_database_migration_service.types.replication_config
 
     out: ReplicationConfigList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ReplicationConfigList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.replication_config.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_config._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -16,12 +16,12 @@ class AssociateProactiveEngagementDetailsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateProactiveEngagementDetailsRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateProactiveEngagementDetailsRequest) -> dict:
     out: dict = {}
     import capo_shield.types.emergency_contact_list
 
     out["EmergencyContactList"] = (
-        capo_shield.types.emergency_contact_list.serialize_aws_json_1_1(
+        capo_shield.types.emergency_contact_list._serialize_aws_json_1_1(
             value["emergency_contact_list"]
         )
     )
@@ -29,12 +29,12 @@ def serialize_aws_json_1_1(value: AssociateProactiveEngagementDetailsRequest) ->
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateProactiveEngagementDetailsRequest) -> dict:
+def _serialize_cbor(value: AssociateProactiveEngagementDetailsRequest) -> dict:
     out: dict = {}
     import capo_shield.types.emergency_contact_list
 
     out["EmergencyContactList"] = (
-        capo_shield.types.emergency_contact_list.serialize_cbor(
+        capo_shield.types.emergency_contact_list._serialize_cbor(
             value["emergency_contact_list"]
         )
     )

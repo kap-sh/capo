@@ -9,9 +9,9 @@ EFSTransitEncryption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EFSTransitEncryption) -> str:
+def _serialize_json(value: EFSTransitEncryption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EFSTransitEncryption:
+def _deserialize_json(data: str) -> EFSTransitEncryption:
     return cast(EFSTransitEncryption, data)

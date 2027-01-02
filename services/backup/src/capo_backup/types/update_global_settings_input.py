@@ -14,12 +14,12 @@ class UpdateGlobalSettingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateGlobalSettingsInput) -> dict:
+def _serialize_json(value: UpdateGlobalSettingsInput) -> dict:
     out: dict = {}
     if "global_settings" in value:
         import capo_backup.types.global_settings
 
-        out["GlobalSettings"] = capo_backup.types.global_settings.serialize_json(
+        out["GlobalSettings"] = capo_backup.types.global_settings._serialize_json(
             value["global_settings"]
         )
     return out

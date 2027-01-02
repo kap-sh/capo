@@ -19,12 +19,12 @@ class PermissionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PermissionOutput:
+def _deserialize_json(data: dict) -> PermissionOutput:
     out: PermissionOutput = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_qapps.types.action
 
-        out["action"] = capo_qapps.types.action.deserialize_json(data["action"])
+        out["action"] = capo_qapps.types.action._deserialize_json(data["action"])
     else:
         import typing
 
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> PermissionOutput:
     if data.get("principal") is not None:
         import capo_qapps.types.principal_output
 
-        out["principal"] = capo_qapps.types.principal_output.deserialize_json(
+        out["principal"] = capo_qapps.types.principal_output._deserialize_json(
             data["principal"]
         )
     else:

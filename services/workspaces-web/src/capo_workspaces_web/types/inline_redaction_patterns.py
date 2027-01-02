@@ -11,18 +11,18 @@ InlineRedactionPatterns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineRedactionPatterns) -> list:
+def _serialize_json(value: InlineRedactionPatterns) -> list:
     import capo_workspaces_web.types.inline_redaction_pattern
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_web.types.inline_redaction_pattern.serialize_json(item)
+            capo_workspaces_web.types.inline_redaction_pattern._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> InlineRedactionPatterns:
+def _deserialize_json(data: list) -> InlineRedactionPatterns:
     import capo_workspaces_web.types.inline_redaction_pattern
 
     out: InlineRedactionPatterns = []
@@ -30,15 +30,15 @@ def deserialize_json(data: list) -> InlineRedactionPatterns:
         if item is None:
             continue
         out.append(
-            capo_workspaces_web.types.inline_redaction_pattern.deserialize_json(item)
+            capo_workspaces_web.types.inline_redaction_pattern._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: InlineRedactionPatterns) -> list[Any]:
+def _redact_sensitive(value: InlineRedactionPatterns) -> list[Any]:
     import capo_workspaces_web.types.inline_redaction_pattern
 
     return [
-        capo_workspaces_web.types.inline_redaction_pattern.redact_sensitive(item)
+        capo_workspaces_web.types.inline_redaction_pattern._redact_sensitive(item)
         for item in value
     ]

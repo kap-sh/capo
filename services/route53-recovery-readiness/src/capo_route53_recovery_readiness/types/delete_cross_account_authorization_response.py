@@ -8,6 +8,6 @@ class DeleteCrossAccountAuthorizationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteCrossAccountAuthorizationResponse:
+def _deserialize_json(data: dict) -> DeleteCrossAccountAuthorizationResponse:
     out: DeleteCrossAccountAuthorizationResponse = {}  # type: ignore[typeddict-item]
     return out

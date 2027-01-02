@@ -31,18 +31,18 @@ class Change(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Change) -> dict:
+def _serialize_json(value: Change) -> dict:
     out: dict = {}
     out["ChangeType"] = value["change_type"]
     import capo_marketplace_catalog.types.entity
 
-    out["Entity"] = capo_marketplace_catalog.types.entity.serialize_json(
+    out["Entity"] = capo_marketplace_catalog.types.entity._serialize_json(
         value["entity"]
     )
     if "entity_tags" in value:
         import capo_marketplace_catalog.types.tag_list
 
-        out["EntityTags"] = capo_marketplace_catalog.types.tag_list.serialize_json(
+        out["EntityTags"] = capo_marketplace_catalog.types.tag_list._serialize_json(
             value["entity_tags"]
         )
     if "details" in value:

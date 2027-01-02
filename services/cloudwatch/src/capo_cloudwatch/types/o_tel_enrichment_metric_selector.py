@@ -21,7 +21,7 @@ class OTelEnrichmentMetricSelector(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OTelEnrichmentMetricSelector) -> dict:
+def _serialize_aws_json_1_0(value: OTelEnrichmentMetricSelector) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_0(value: OTelEnrichmentMetricSelector) -> dict:
         import capo_cloudwatch.types.o_tel_enrichment_metric_name_list
 
         out["MetricNames"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_name_list.serialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_name_list._serialize_aws_json_1_0(
                 value["metric_names"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OTelEnrichmentMetricSelector:
+def _deserialize_aws_json_1_0(data: dict) -> OTelEnrichmentMetricSelector:
     out: OTelEnrichmentMetricSelector = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> OTelEnrichmentMetricSelector:
         import capo_cloudwatch.types.o_tel_enrichment_metric_name_list
 
         out["metric_names"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_name_list.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.o_tel_enrichment_metric_name_list._deserialize_aws_json_1_0(
                 data["MetricNames"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> OTelEnrichmentMetricSelector:
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: OTelEnrichmentMetricSelector, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -61,12 +61,12 @@ def serialize_query(
     if "metric_names" in value:
         import capo_cloudwatch.types.o_tel_enrichment_metric_name_list
 
-        capo_cloudwatch.types.o_tel_enrichment_metric_name_list.serialize_query(
+        capo_cloudwatch.types.o_tel_enrichment_metric_name_list._serialize_query(
             value["metric_names"], pairs, f"{key_prefix}MetricNames"
         )
 
 
-def deserialize_query(el: Element) -> OTelEnrichmentMetricSelector:
+def _deserialize_query(el: Element) -> OTelEnrichmentMetricSelector:
     out: OTelEnrichmentMetricSelector = {}  # type: ignore[typeddict-item]
     child_namespace = el.find("Namespace")
     if child_namespace is not None:
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> OTelEnrichmentMetricSelector:
         import capo_cloudwatch.types.o_tel_enrichment_metric_name_list
 
         out["metric_names"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_name_list.deserialize_query(
+            capo_cloudwatch.types.o_tel_enrichment_metric_name_list._deserialize_query(
                 child_metric_names
             )
         )
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> OTelEnrichmentMetricSelector:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OTelEnrichmentMetricSelector) -> dict:
+def _serialize_cbor(value: OTelEnrichmentMetricSelector) -> dict:
     out: dict = {}
     if "namespace" in value:
         out["Namespace"] = value["namespace"]
@@ -92,14 +92,14 @@ def serialize_cbor(value: OTelEnrichmentMetricSelector) -> dict:
         import capo_cloudwatch.types.o_tel_enrichment_metric_name_list
 
         out["MetricNames"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_name_list.serialize_cbor(
+            capo_cloudwatch.types.o_tel_enrichment_metric_name_list._serialize_cbor(
                 value["metric_names"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OTelEnrichmentMetricSelector:
+def _deserialize_cbor(data: dict) -> OTelEnrichmentMetricSelector:
     out: OTelEnrichmentMetricSelector = {}  # type: ignore[typeddict-item]
     if data.get("Namespace") is not None:
         out["namespace"] = data["Namespace"]
@@ -107,7 +107,7 @@ def deserialize_cbor(data: dict) -> OTelEnrichmentMetricSelector:
         import capo_cloudwatch.types.o_tel_enrichment_metric_name_list
 
         out["metric_names"] = (
-            capo_cloudwatch.types.o_tel_enrichment_metric_name_list.deserialize_cbor(
+            capo_cloudwatch.types.o_tel_enrichment_metric_name_list._deserialize_cbor(
                 data["MetricNames"]
             )
         )

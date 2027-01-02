@@ -17,14 +17,14 @@ class PermittedWickrEnterpriseNetwork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PermittedWickrEnterpriseNetwork) -> dict:
+def _serialize_json(value: PermittedWickrEnterpriseNetwork) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     out["networkId"] = value["network_id"]
     return out
 
 
-def deserialize_json(data: dict) -> PermittedWickrEnterpriseNetwork:
+def _deserialize_json(data: dict) -> PermittedWickrEnterpriseNetwork:
     out: PermittedWickrEnterpriseNetwork = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:
         out["domain"] = data["domain"]

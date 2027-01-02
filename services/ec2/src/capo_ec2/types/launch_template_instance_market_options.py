@@ -21,13 +21,13 @@ class LaunchTemplateInstanceMarketOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMarketOptions:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMarketOptions:
     out: LaunchTemplateInstanceMarketOptions = {}  # type: ignore[typeddict-item]
     child_market_type = el.find("marketType")
     if child_market_type is not None:
         import capo_ec2.types.market_type
 
-        out["market_type"] = capo_ec2.types.market_type.deserialize_ec2_query(
+        out["market_type"] = capo_ec2.types.market_type._deserialize_ec2_query(
             child_market_type
         )
     child_spot_options = el.find("spotOptions")
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateInstanceMarketOptions:
         import capo_ec2.types.launch_template_spot_market_options
 
         out["spot_options"] = (
-            capo_ec2.types.launch_template_spot_market_options.deserialize_ec2_query(
+            capo_ec2.types.launch_template_spot_market_options._deserialize_ec2_query(
                 child_spot_options
             )
         )

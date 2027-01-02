@@ -19,7 +19,7 @@ class EmailResponseChunkDataDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EmailResponseChunkDataDetails:
+def _deserialize_json(data: dict) -> EmailResponseChunkDataDetails:
     out: EmailResponseChunkDataDetails = {}  # type: ignore[typeddict-item]
     if data.get("completion") is not None:
         out["completion"] = data["completion"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> EmailResponseChunkDataDetails:
     return out
 
 
-def redact_sensitive(value: EmailResponseChunkDataDetails) -> dict[str, Any]:
+def _redact_sensitive(value: EmailResponseChunkDataDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "completion" in value:
         out["completion"] = "*** Sensitive Data Redacted ***"

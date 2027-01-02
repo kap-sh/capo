@@ -21,13 +21,13 @@ class SearchOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchOutput:
+def _deserialize_json(data: dict) -> SearchOutput:
     out: SearchOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_datazone.types.search_inventory_result_items
 
         out["items"] = (
-            capo_datazone.types.search_inventory_result_items.deserialize_json(
+            capo_datazone.types.search_inventory_result_items._deserialize_json(
                 data["items"]
             )
         )
@@ -38,13 +38,13 @@ def deserialize_json(data: dict) -> SearchOutput:
     return out
 
 
-def redact_sensitive(value: SearchOutput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_datazone.types.search_inventory_result_items
 
         out["items"] = (
-            capo_datazone.types.search_inventory_result_items.redact_sensitive(
+            capo_datazone.types.search_inventory_result_items._redact_sensitive(
                 value["items"]
             )
         )

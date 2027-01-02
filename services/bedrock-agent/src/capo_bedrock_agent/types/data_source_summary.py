@@ -28,7 +28,7 @@ class DataSourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataSourceSummary:
+def _deserialize_json(data: dict) -> DataSourceSummary:
     out: DataSourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> DataSourceSummary:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.data_source_status
 
-        out["status"] = capo_bedrock_agent.types.data_source_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.data_source_status._deserialize_json(
             data["status"]
         )
     else:
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DataSourceSummary:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:

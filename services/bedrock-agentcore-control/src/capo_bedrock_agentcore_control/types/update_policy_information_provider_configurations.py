@@ -13,7 +13,7 @@ UpdatePolicyInformationProviderConfigurations: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     input_to_serialize: UpdatePolicyInformationProviderConfigurations,
 ) -> dict:
     out: dict = {}
@@ -21,7 +21,7 @@ def serialize_json(
         import capo_bedrock_agentcore_control.types.updated_policy_information_provider_configuration
 
         out[key] = (
-            capo_bedrock_agentcore_control.types.updated_policy_information_provider_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_policy_information_provider_configuration._serialize_json(
                 value
             )
         )

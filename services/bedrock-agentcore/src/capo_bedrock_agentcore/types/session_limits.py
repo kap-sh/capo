@@ -16,22 +16,22 @@ class SessionLimits(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionLimits) -> dict:
+def _serialize_json(value: SessionLimits) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.amount
 
-    out["maxSpendAmount"] = capo_bedrock_agentcore.types.amount.serialize_json(
+    out["maxSpendAmount"] = capo_bedrock_agentcore.types.amount._serialize_json(
         value["max_spend_amount"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SessionLimits:
+def _deserialize_json(data: dict) -> SessionLimits:
     out: SessionLimits = {}  # type: ignore[typeddict-item]
     if data.get("maxSpendAmount") is not None:
         import capo_bedrock_agentcore.types.amount
 
-        out["max_spend_amount"] = capo_bedrock_agentcore.types.amount.deserialize_json(
+        out["max_spend_amount"] = capo_bedrock_agentcore.types.amount._deserialize_json(
             data["maxSpendAmount"]
         )
     else:

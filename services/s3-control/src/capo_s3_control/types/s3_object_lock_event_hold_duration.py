@@ -23,7 +23,7 @@ class S3ObjectLockEventHoldDuration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: S3ObjectLockEventHoldDuration, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -33,7 +33,7 @@ def serialize_xml(
         SubElement(el, "Years").text = str(value["years"])
 
 
-def deserialize_xml(el: Element) -> S3ObjectLockEventHoldDuration:
+def _deserialize_xml(el: Element) -> S3ObjectLockEventHoldDuration:
     out: S3ObjectLockEventHoldDuration = {}  # type: ignore[typeddict-item]
     child_days = el.find("Days")
     if child_days is not None:

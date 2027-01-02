@@ -16,14 +16,14 @@ class InfraCheckConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InfraCheckConfig) -> dict:
+def _serialize_aws_json_1_1(value: InfraCheckConfig) -> dict:
     out: dict = {}
     if "enable_infra_check" in value:
         out["EnableInfraCheck"] = value["enable_infra_check"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> InfraCheckConfig:
+def _deserialize_aws_json_1_1(data: dict) -> InfraCheckConfig:
     out: InfraCheckConfig = {}  # type: ignore[typeddict-item]
     if data.get("EnableInfraCheck") is not None:
         out["enable_infra_check"] = data["EnableInfraCheck"]

@@ -28,7 +28,7 @@ class RdsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RdsConfiguration) -> dict:
+def _serialize_json(value: RdsConfiguration) -> dict:
     out: dict = {}
     out["resourceArn"] = value["resource_arn"]
     out["credentialsSecretArn"] = value["credentials_secret_arn"]
@@ -36,13 +36,13 @@ def serialize_json(value: RdsConfiguration) -> dict:
     out["tableName"] = value["table_name"]
     import capo_bedrock_agent.types.rds_field_mapping
 
-    out["fieldMapping"] = capo_bedrock_agent.types.rds_field_mapping.serialize_json(
+    out["fieldMapping"] = capo_bedrock_agent.types.rds_field_mapping._serialize_json(
         value["field_mapping"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RdsConfiguration:
+def _deserialize_json(data: dict) -> RdsConfiguration:
     out: RdsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> RdsConfiguration:
         import capo_bedrock_agent.types.rds_field_mapping
 
         out["field_mapping"] = (
-            capo_bedrock_agent.types.rds_field_mapping.deserialize_json(
+            capo_bedrock_agent.types.rds_field_mapping._deserialize_json(
                 data["fieldMapping"]
             )
         )

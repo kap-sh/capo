@@ -14,10 +14,10 @@ class DescribeBridgeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeBridgeResponse:
+def _deserialize_json(data: dict) -> DescribeBridgeResponse:
     out: DescribeBridgeResponse = {}  # type: ignore[typeddict-item]
     if data.get("bridge") is not None:
         import capo_mediaconnect.types.bridge
 
-        out["bridge"] = capo_mediaconnect.types.bridge.deserialize_json(data["bridge"])
+        out["bridge"] = capo_mediaconnect.types.bridge._deserialize_json(data["bridge"])
     return out

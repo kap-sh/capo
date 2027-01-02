@@ -16,7 +16,7 @@ class CancelJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelJobRequest) -> dict:
+def _serialize_json(value: CancelJobRequest) -> dict:
     out: dict = {}
     if "job_id" in value:
         out["jobId"] = value["job_id"]

@@ -34,7 +34,7 @@ class AgreementRequestSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AgreementRequestSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementRequestSummary:
     out: AgreementRequestSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementRequestId") is not None:
         out["agreement_request_id"] = data["agreementRequestId"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementRequestSummary:
         import capo_marketplace_agreement.types.agreement_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_request_status.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_request_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementRequestSummary:
         import capo_marketplace_agreement.types.proposal_summary
 
         out["proposal_summary"] = (
-            capo_marketplace_agreement.types.proposal_summary.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.proposal_summary._deserialize_aws_json_1_0(
                 data["proposalSummary"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementRequestSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AgreementRequestSummary:
+def _deserialize_cbor(data: dict) -> AgreementRequestSummary:
     out: AgreementRequestSummary = {}  # type: ignore[typeddict-item]
     if data.get("agreementRequestId") is not None:
         out["agreement_request_id"] = data["agreementRequestId"]
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> AgreementRequestSummary:
         import capo_marketplace_agreement.types.agreement_request_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_request_status.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_request_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> AgreementRequestSummary:
         import capo_marketplace_agreement.types.proposal_summary
 
         out["proposal_summary"] = (
-            capo_marketplace_agreement.types.proposal_summary.deserialize_cbor(
+            capo_marketplace_agreement.types.proposal_summary._deserialize_cbor(
                 data["proposalSummary"]
             )
         )

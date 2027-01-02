@@ -21,7 +21,7 @@ class DisallowIntermediateTableInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisallowIntermediateTableInput) -> dict:
+def _serialize_json(value: DisallowIntermediateTableInput) -> dict:
     out: dict = {}
     out["intermediateTableName"] = value["intermediate_table_name"]
     if "include_descendants" in value:

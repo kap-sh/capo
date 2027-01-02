@@ -15,13 +15,13 @@ class UpdateAdmChannelResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateAdmChannelResponse:
+def _deserialize_json(data: dict) -> UpdateAdmChannelResponse:
     out: UpdateAdmChannelResponse = {}  # type: ignore[typeddict-item]
     if data.get("ADMChannelResponse") is not None:
         import capo_pinpoint.types.adm_channel_response
 
         out["adm_channel_response"] = (
-            capo_pinpoint.types.adm_channel_response.deserialize_json(
+            capo_pinpoint.types.adm_channel_response._deserialize_json(
                 data["ADMChannelResponse"]
             )
         )

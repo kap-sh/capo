@@ -10,5 +10,5 @@ ThumbnailType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ThumbnailType:
+def _deserialize_json(data: str) -> ThumbnailType:
     return cast(ThumbnailType, data)

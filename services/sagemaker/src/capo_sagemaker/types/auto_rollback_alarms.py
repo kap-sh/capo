@@ -9,21 +9,21 @@ AutoRollbackAlarms: TypeAlias = list["capo_sagemaker.types.alarm_details.AlarmDe
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoRollbackAlarms) -> list:
+def _serialize_aws_json_1_1(value: AutoRollbackAlarms) -> list:
     import capo_sagemaker.types.alarm_details
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker.types.alarm_details.serialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.alarm_details._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AutoRollbackAlarms:
+def _deserialize_aws_json_1_1(data: list) -> AutoRollbackAlarms:
     import capo_sagemaker.types.alarm_details
 
     out: AutoRollbackAlarms = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.alarm_details.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.alarm_details._deserialize_aws_json_1_1(item))
     return out

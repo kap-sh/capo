@@ -33,7 +33,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_health_service_status_for_organization_response.DescribeHealthServiceStatusForOrganizationResponse:
-    out: capo_health.types.describe_health_service_status_for_organization_response.DescribeHealthServiceStatusForOrganizationResponse = capo_health.types.describe_health_service_status_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_health_service_status_for_organization_response.DescribeHealthServiceStatusForOrganizationResponse = capo_health.types.describe_health_service_status_for_organization_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -42,7 +42,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_health_service_status_for_organization_response.DescribeHealthServiceStatusForOrganizationResponse:
-    out: capo_health.types.describe_health_service_status_for_organization_response.DescribeHealthServiceStatusForOrganizationResponse = capo_health.types.describe_health_service_status_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_health_service_status_for_organization_response.DescribeHealthServiceStatusForOrganizationResponse = capo_health.types.describe_health_service_status_for_organization_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out

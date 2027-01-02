@@ -19,21 +19,21 @@ class OnlineEvaluationConfigSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnlineEvaluationConfigSource) -> dict:
+def _serialize_json(value: OnlineEvaluationConfigSource) -> dict:
     out: dict = {}
     out["onlineEvaluationConfigArn"] = value["online_evaluation_config_arn"]
     if "time_range" in value:
         import capo_bedrock_agentcore.types.session_filter_config
 
         out["timeRange"] = (
-            capo_bedrock_agentcore.types.session_filter_config.serialize_json(
+            capo_bedrock_agentcore.types.session_filter_config._serialize_json(
                 value["time_range"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OnlineEvaluationConfigSource:
+def _deserialize_json(data: dict) -> OnlineEvaluationConfigSource:
     out: OnlineEvaluationConfigSource = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:
         out["online_evaluation_config_arn"] = data["onlineEvaluationConfigArn"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> OnlineEvaluationConfigSource:
         import capo_bedrock_agentcore.types.session_filter_config
 
         out["time_range"] = (
-            capo_bedrock_agentcore.types.session_filter_config.deserialize_json(
+            capo_bedrock_agentcore.types.session_filter_config._deserialize_json(
                 data["timeRange"]
             )
         )

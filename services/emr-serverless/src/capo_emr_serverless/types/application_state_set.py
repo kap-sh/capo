@@ -11,5 +11,5 @@ ApplicationStateSet: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApplicationStateSet) -> list:
+def _serialize_json(value: ApplicationStateSet) -> list:
     return list(value)

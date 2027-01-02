@@ -56,7 +56,7 @@ class WorkflowExecutionStartedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttributes:
     out: WorkflowExecutionStartedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         out["input"] = data["input"]
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttribu
     if data.get("childPolicy") is not None:
         import capo_swf.types.child_policy
 
-        out["child_policy"] = capo_swf.types.child_policy.deserialize_aws_json_1_0(
+        out["child_policy"] = capo_swf.types.child_policy._deserialize_aws_json_1_0(
             data["childPolicy"]
         )
     else:
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttribu
     if data.get("taskList") is not None:
         import capo_swf.types.task_list
 
-        out["task_list"] = capo_swf.types.task_list.deserialize_aws_json_1_0(
+        out["task_list"] = capo_swf.types.task_list._deserialize_aws_json_1_0(
             data["taskList"]
         )
     else:
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttribu
     if data.get("workflowType") is not None:
         import capo_swf.types.workflow_type
 
-        out["workflow_type"] = capo_swf.types.workflow_type.deserialize_aws_json_1_0(
+        out["workflow_type"] = capo_swf.types.workflow_type._deserialize_aws_json_1_0(
             data["workflowType"]
         )
     else:
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttribu
     if data.get("tagList") is not None:
         import capo_swf.types.tag_list
 
-        out["tag_list"] = capo_swf.types.tag_list.deserialize_aws_json_1_0(
+        out["tag_list"] = capo_swf.types.tag_list._deserialize_aws_json_1_0(
             data["tagList"]
         )
     if data.get("continuedExecutionRunId") is not None:
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> WorkflowExecutionStartedEventAttribu
         import capo_swf.types.workflow_execution
 
         out["parent_workflow_execution"] = (
-            capo_swf.types.workflow_execution.deserialize_aws_json_1_0(
+            capo_swf.types.workflow_execution._deserialize_aws_json_1_0(
                 data["parentWorkflowExecution"]
             )
         )

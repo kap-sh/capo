@@ -31,7 +31,7 @@ class SearchUsersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchUsersRequest) -> dict:
+def _serialize_json(value: SearchUsersRequest) -> dict:
     out: dict = {}
     if "realm" in value:
         out["Realm"] = value["realm"]
@@ -39,7 +39,7 @@ def serialize_json(value: SearchUsersRequest) -> dict:
     import capo_directory_service_data.types.ldap_display_name_list
 
     out["SearchAttributes"] = (
-        capo_directory_service_data.types.ldap_display_name_list.serialize_json(
+        capo_directory_service_data.types.ldap_display_name_list._serialize_json(
             value["search_attributes"]
         )
     )
@@ -50,7 +50,7 @@ def serialize_json(value: SearchUsersRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchUsersRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchUsersRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_string" in value:
         out["search_string"] = "*** Sensitive Data Redacted ***"

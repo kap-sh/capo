@@ -60,7 +60,7 @@ class EvaluationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationSummary:
+def _deserialize_json(data: dict) -> EvaluationSummary:
     out: EvaluationSummary = {}  # type: ignore[typeddict-item]
     if data.get("EvaluationId") is not None:
         out["evaluation_id"] = data["EvaluationId"]
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
     if data.get("Status") is not None:
         import capo_connect.types.evaluation_status
 
-        out["status"] = capo_connect.types.evaluation_status.deserialize_json(
+        out["status"] = capo_connect.types.evaluation_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_connect.types.auto_evaluation_status
 
         out["auto_evaluation_status"] = (
-            capo_connect.types.auto_evaluation_status.deserialize_json(
+            capo_connect.types.auto_evaluation_status._deserialize_json(
                 data["AutoEvaluationStatus"]
             )
         )
@@ -111,27 +111,27 @@ def deserialize_json(data: dict) -> EvaluationSummary:
     if data.get("Score") is not None:
         import capo_connect.types.evaluation_score
 
-        out["score"] = capo_connect.types.evaluation_score.deserialize_json(
+        out["score"] = capo_connect.types.evaluation_score._deserialize_json(
             data["Score"]
         )
     if data.get("Acknowledgement") is not None:
         import capo_connect.types.evaluation_acknowledgement_summary
 
         out["acknowledgement"] = (
-            capo_connect.types.evaluation_acknowledgement_summary.deserialize_json(
+            capo_connect.types.evaluation_acknowledgement_summary._deserialize_json(
                 data["Acknowledgement"]
             )
         )
     if data.get("EvaluationType") is not None:
         import capo_connect.types.evaluation_type
 
-        out["evaluation_type"] = capo_connect.types.evaluation_type.deserialize_json(
+        out["evaluation_type"] = capo_connect.types.evaluation_type._deserialize_json(
             data["EvaluationType"]
         )
     if data.get("CreatedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["created_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["created_time"] = capo_connect.types.timestamp._deserialize_json(
             data["CreatedTime"]
         )
     else:
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     else:
@@ -156,7 +156,7 @@ def deserialize_json(data: dict) -> EvaluationSummary:
         import capo_connect.types.evaluation_contact_participant
 
         out["contact_participant"] = (
-            capo_connect.types.evaluation_contact_participant.deserialize_json(
+            capo_connect.types.evaluation_contact_participant._deserialize_json(
                 data["ContactParticipant"]
             )
         )

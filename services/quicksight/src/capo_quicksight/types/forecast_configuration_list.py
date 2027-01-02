@@ -11,21 +11,21 @@ ForecastConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ForecastConfigurationList) -> list:
+def _serialize_json(value: ForecastConfigurationList) -> list:
     import capo_quicksight.types.forecast_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.forecast_configuration.serialize_json(item))
+        out.append(capo_quicksight.types.forecast_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ForecastConfigurationList:
+def _deserialize_json(data: list) -> ForecastConfigurationList:
     import capo_quicksight.types.forecast_configuration
 
     out: ForecastConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.forecast_configuration.deserialize_json(item))
+        out.append(capo_quicksight.types.forecast_configuration._deserialize_json(item))
     return out

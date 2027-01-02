@@ -8,6 +8,6 @@ class DeprecateThingTypeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeprecateThingTypeResponse:
+def _deserialize_json(data: dict) -> DeprecateThingTypeResponse:
     out: DeprecateThingTypeResponse = {}  # type: ignore[typeddict-item]
     return out

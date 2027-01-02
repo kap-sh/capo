@@ -21,31 +21,33 @@ class AssetTypesForRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetTypesForRule) -> dict:
+def _serialize_json(value: AssetTypesForRule) -> dict:
     out: dict = {}
     import capo_datazone.types.rule_scope_selection_mode
 
-    out["selectionMode"] = capo_datazone.types.rule_scope_selection_mode.serialize_json(
-        value["selection_mode"]
+    out["selectionMode"] = (
+        capo_datazone.types.rule_scope_selection_mode._serialize_json(
+            value["selection_mode"]
+        )
     )
     if "specific_asset_types" in value:
         import capo_datazone.types.rule_asset_type_list
 
         out["specificAssetTypes"] = (
-            capo_datazone.types.rule_asset_type_list.serialize_json(
+            capo_datazone.types.rule_asset_type_list._serialize_json(
                 value["specific_asset_types"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetTypesForRule:
+def _deserialize_json(data: dict) -> AssetTypesForRule:
     out: AssetTypesForRule = {}  # type: ignore[typeddict-item]
     if data.get("selectionMode") is not None:
         import capo_datazone.types.rule_scope_selection_mode
 
         out["selection_mode"] = (
-            capo_datazone.types.rule_scope_selection_mode.deserialize_json(
+            capo_datazone.types.rule_scope_selection_mode._deserialize_json(
                 data["selectionMode"]
             )
         )
@@ -59,7 +61,7 @@ def deserialize_json(data: dict) -> AssetTypesForRule:
         import capo_datazone.types.rule_asset_type_list
 
         out["specific_asset_types"] = (
-            capo_datazone.types.rule_asset_type_list.deserialize_json(
+            capo_datazone.types.rule_asset_type_list._deserialize_json(
                 data["specificAssetTypes"]
             )
         )

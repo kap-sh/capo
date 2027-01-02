@@ -21,14 +21,14 @@ class ImportBackendStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportBackendStorageRequest) -> dict:
+def _serialize_json(value: ImportBackendStorageRequest) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["bucketName"] = value["bucket_name"]
     if "service_name" in value:
         import capo_amplifybackend.types.service_name
 
-        out["serviceName"] = capo_amplifybackend.types.service_name.serialize_json(
+        out["serviceName"] = capo_amplifybackend.types.service_name._serialize_json(
             value["service_name"]
         )
     return out

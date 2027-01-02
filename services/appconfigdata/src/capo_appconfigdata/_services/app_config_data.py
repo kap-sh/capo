@@ -127,7 +127,7 @@ class AppConfigDataClient:
         # resources
         self.configuration_session = ConfigurationSession(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AppConfigDataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -202,11 +202,11 @@ class AppConfigDataClient:
         ) -> dict[str, Any]:
             import capo_appconfigdata.types.get_latest_configuration_response
 
-            return capo_appconfigdata.types.get_latest_configuration_response.redact_sensitive(
+            return capo_appconfigdata.types.get_latest_configuration_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLatestConfiguration", redact_output=_redact_output),
         )
@@ -263,7 +263,7 @@ class AppConfigDataClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartConfigurationSession")
         )
         input_: capo_appconfigdata.types.start_configuration_session_request.StartConfigurationSessionRequest = {

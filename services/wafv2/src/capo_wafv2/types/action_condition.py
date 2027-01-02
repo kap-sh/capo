@@ -14,22 +14,22 @@ class ActionCondition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionCondition) -> dict:
+def _serialize_aws_json_1_1(value: ActionCondition) -> dict:
     out: dict = {}
     import capo_wafv2.types.action_value
 
-    out["Action"] = capo_wafv2.types.action_value.serialize_aws_json_1_1(
+    out["Action"] = capo_wafv2.types.action_value._serialize_aws_json_1_1(
         value["action"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionCondition:
+def _deserialize_aws_json_1_1(data: dict) -> ActionCondition:
     out: ActionCondition = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_wafv2.types.action_value
 
-        out["action"] = capo_wafv2.types.action_value.deserialize_aws_json_1_1(
+        out["action"] = capo_wafv2.types.action_value._deserialize_aws_json_1_1(
             data["Action"]
         )
     else:

@@ -30,7 +30,7 @@ class AwsCloudFrontDistributionOriginCustomOriginConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsCloudFrontDistributionOriginCustomOriginConfig) -> dict:
+def _serialize_json(value: AwsCloudFrontDistributionOriginCustomOriginConfig) -> dict:
     out: dict = {}
     if "http_port" in value:
         out["HttpPort"] = value["http_port"]
@@ -46,14 +46,14 @@ def serialize_json(value: AwsCloudFrontDistributionOriginCustomOriginConfig) -> 
         import capo_securityhub.types.aws_cloud_front_distribution_origin_ssl_protocols
 
         out["OriginSslProtocols"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_ssl_protocols.serialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_ssl_protocols._serialize_json(
                 value["origin_ssl_protocols"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginCustomOriginConfig:
+def _deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginCustomOriginConfig:
     out: AwsCloudFrontDistributionOriginCustomOriginConfig = {}  # type: ignore[typeddict-item]
     if data.get("HttpPort") is not None:
         out["http_port"] = data["HttpPort"]
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AwsCloudFrontDistributionOriginCustomOriginC
         import capo_securityhub.types.aws_cloud_front_distribution_origin_ssl_protocols
 
         out["origin_ssl_protocols"] = (
-            capo_securityhub.types.aws_cloud_front_distribution_origin_ssl_protocols.deserialize_json(
+            capo_securityhub.types.aws_cloud_front_distribution_origin_ssl_protocols._deserialize_json(
                 data["OriginSslProtocols"]
             )
         )

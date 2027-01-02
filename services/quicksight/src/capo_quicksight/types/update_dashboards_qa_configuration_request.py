@@ -19,12 +19,12 @@ class UpdateDashboardsQAConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDashboardsQAConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateDashboardsQAConfigurationRequest) -> dict:
     out: dict = {}
     import capo_quicksight.types.dashboards_qa_status
 
     out["DashboardsQAStatus"] = (
-        capo_quicksight.types.dashboards_qa_status.serialize_json(
+        capo_quicksight.types.dashboards_qa_status._serialize_json(
             value["dashboards_qa_status"]
         )
     )

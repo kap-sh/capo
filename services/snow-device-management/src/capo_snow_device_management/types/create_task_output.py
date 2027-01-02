@@ -11,7 +11,7 @@ class CreateTaskOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTaskOutput:
+def _deserialize_json(data: dict) -> CreateTaskOutput:
     out: CreateTaskOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]

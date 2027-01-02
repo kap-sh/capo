@@ -29,13 +29,13 @@ class ListThirdPartyTelemetryEnrichmentsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThirdPartyTelemetryEnrichmentsInput) -> dict:
+def _serialize_json(value: ListThirdPartyTelemetryEnrichmentsInput) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_observabilityadmin.types.third_party_telemetry_enrichment_status
 
         out["Status"] = (
-            capo_observabilityadmin.types.third_party_telemetry_enrichment_status.serialize_json(
+            capo_observabilityadmin.types.third_party_telemetry_enrichment_status._serialize_json(
                 value["status"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: ListThirdPartyTelemetryEnrichmentsInput) -> dict:
         import capo_observabilityadmin.types.third_party_telemetry_source
 
         out["TelemetrySource"] = (
-            capo_observabilityadmin.types.third_party_telemetry_source.serialize_json(
+            capo_observabilityadmin.types.third_party_telemetry_source._serialize_json(
                 value["telemetry_source"]
             )
         )

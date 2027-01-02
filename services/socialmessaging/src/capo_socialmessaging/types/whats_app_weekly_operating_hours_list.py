@@ -11,20 +11,20 @@ WhatsAppWeeklyOperatingHoursList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WhatsAppWeeklyOperatingHoursList) -> list:
+def _serialize_json(value: WhatsAppWeeklyOperatingHoursList) -> list:
     import capo_socialmessaging.types.whats_app_weekly_operating_hours_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_socialmessaging.types.whats_app_weekly_operating_hours_entry.serialize_json(
+            capo_socialmessaging.types.whats_app_weekly_operating_hours_entry._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> WhatsAppWeeklyOperatingHoursList:
+def _deserialize_json(data: list) -> WhatsAppWeeklyOperatingHoursList:
     import capo_socialmessaging.types.whats_app_weekly_operating_hours_entry
 
     out: WhatsAppWeeklyOperatingHoursList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> WhatsAppWeeklyOperatingHoursList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.whats_app_weekly_operating_hours_entry.deserialize_json(
+            capo_socialmessaging.types.whats_app_weekly_operating_hours_entry._deserialize_json(
                 item
             )
         )

@@ -31,7 +31,7 @@ class RepositorySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RepositorySummary:
+def _deserialize_json(data: dict) -> RepositorySummary:
     out: RepositorySummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> RepositorySummary:
     if data.get("createdTime") is not None:
         import capo_codeartifact.types.timestamp
 
-        out["created_time"] = capo_codeartifact.types.timestamp.deserialize_json(
+        out["created_time"] = capo_codeartifact.types.timestamp._deserialize_json(
             data["createdTime"]
         )
     return out

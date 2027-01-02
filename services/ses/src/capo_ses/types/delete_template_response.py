@@ -10,6 +10,6 @@ class DeleteTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteTemplateResponse:
+def _deserialize_query(el: Element) -> DeleteTemplateResponse:
     out: DeleteTemplateResponse = {}  # type: ignore[typeddict-item]
     return out

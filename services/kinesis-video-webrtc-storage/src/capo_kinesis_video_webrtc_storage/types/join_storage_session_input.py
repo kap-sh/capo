@@ -14,7 +14,7 @@ class JoinStorageSessionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinStorageSessionInput) -> dict:
+def _serialize_json(value: JoinStorageSessionInput) -> dict:
     out: dict = {}
     out["channelArn"] = value["channel_arn"]
     return out

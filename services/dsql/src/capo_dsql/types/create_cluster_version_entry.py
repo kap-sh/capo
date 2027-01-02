@@ -14,7 +14,7 @@ class CreateClusterVersionEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterVersionEntry) -> dict:
+def _serialize_json(value: CreateClusterVersionEntry) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     return out

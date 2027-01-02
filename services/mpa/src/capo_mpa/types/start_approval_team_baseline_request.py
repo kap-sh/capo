@@ -19,13 +19,13 @@ class StartApprovalTeamBaselineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartApprovalTeamBaselineRequest) -> dict:
+def _serialize_json(value: StartApprovalTeamBaselineRequest) -> dict:
     out: dict = {}
     if "approver_ids" in value:
         import capo_mpa.types.start_approval_team_baseline_approver_ids
 
         out["ApproverIds"] = (
-            capo_mpa.types.start_approval_team_baseline_approver_ids.serialize_json(
+            capo_mpa.types.start_approval_team_baseline_approver_ids._serialize_json(
                 value["approver_ids"]
             )
         )

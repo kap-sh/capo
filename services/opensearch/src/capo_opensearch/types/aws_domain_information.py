@@ -20,7 +20,7 @@ class AWSDomainInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AWSDomainInformation) -> dict:
+def _serialize_json(value: AWSDomainInformation) -> dict:
     out: dict = {}
     if "owner_id" in value:
         out["OwnerId"] = value["owner_id"]
@@ -30,7 +30,7 @@ def serialize_json(value: AWSDomainInformation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AWSDomainInformation:
+def _deserialize_json(data: dict) -> AWSDomainInformation:
     out: AWSDomainInformation = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:
         out["owner_id"] = data["OwnerId"]

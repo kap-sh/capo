@@ -11,12 +11,12 @@ CertificateList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateList) -> list:
+def _serialize_json(value: CertificateList) -> list:
     import capo_workspaces_web.types.certificate_authority_body
 
     out: list = []
     for item in value:
         out.append(
-            capo_workspaces_web.types.certificate_authority_body.serialize_json(item)
+            capo_workspaces_web.types.certificate_authority_body._serialize_json(item)
         )
     return out

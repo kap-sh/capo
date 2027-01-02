@@ -16,14 +16,14 @@ class CidrMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CidrMapping) -> dict:
+def _serialize_json(value: CidrMapping) -> dict:
     out: dict = {}
     out["originalCidr"] = value["original_cidr"]
     out["updatedCidr"] = value["updated_cidr"]
     return out
 
 
-def deserialize_json(data: dict) -> CidrMapping:
+def _deserialize_json(data: dict) -> CidrMapping:
     out: CidrMapping = {}  # type: ignore[typeddict-item]
     if data.get("originalCidr") is not None:
         out["original_cidr"] = data["originalCidr"]

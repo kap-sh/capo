@@ -14,7 +14,7 @@ class DescribeCodeRepositoryInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeCodeRepositoryInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeCodeRepositoryInput) -> dict:
     out: dict = {}
     if "code_repository_name" in value:
         out["CodeRepositoryName"] = value["code_repository_name"]

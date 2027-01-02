@@ -9,10 +9,10 @@ MergeConstructs: TypeAlias = list["capo_mgn.types.merge_construct.MergeConstruct
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MergeConstructs) -> list:
+def _serialize_json(value: MergeConstructs) -> list:
     import capo_mgn.types.merge_construct
 
     out: list = []
     for item in value:
-        out.append(capo_mgn.types.merge_construct.serialize_json(item))
+        out.append(capo_mgn.types.merge_construct._serialize_json(item))
     return out

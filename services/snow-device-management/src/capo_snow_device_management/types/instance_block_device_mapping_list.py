@@ -11,7 +11,7 @@ InstanceBlockDeviceMappingList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InstanceBlockDeviceMappingList:
+def _deserialize_json(data: list) -> InstanceBlockDeviceMappingList:
     import capo_snow_device_management.types.instance_block_device_mapping
 
     out: InstanceBlockDeviceMappingList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> InstanceBlockDeviceMappingList:
         if item is None:
             continue
         out.append(
-            capo_snow_device_management.types.instance_block_device_mapping.deserialize_json(
+            capo_snow_device_management.types.instance_block_device_mapping._deserialize_json(
                 item
             )
         )

@@ -44,14 +44,14 @@ class CreateIngressPointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateIngressPointRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateIngressPointRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["IngressPointName"] = value["ingress_point_name"]
     import capo_mailmanager.types.ingress_point_type
 
-    out["Type"] = capo_mailmanager.types.ingress_point_type.serialize_aws_json_1_0(
+    out["Type"] = capo_mailmanager.types.ingress_point_type._serialize_aws_json_1_0(
         value["type"]
     )
     out["RuleSetId"] = value["rule_set_id"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_0(value: CreateIngressPointRequest) -> dict:
         import capo_mailmanager.types.ingress_point_configuration
 
         out["IngressPointConfiguration"] = (
-            capo_mailmanager.types.ingress_point_configuration.serialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_configuration._serialize_aws_json_1_0(
                 value["ingress_point_configuration"]
             )
         )
@@ -68,34 +68,34 @@ def serialize_aws_json_1_0(value: CreateIngressPointRequest) -> dict:
         import capo_mailmanager.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_mailmanager.types.network_configuration.serialize_aws_json_1_0(
+            capo_mailmanager.types.network_configuration._serialize_aws_json_1_0(
                 value["network_configuration"]
             )
         )
     if "tls_policy" in value:
         import capo_mailmanager.types.tls_policy
 
-        out["TlsPolicy"] = capo_mailmanager.types.tls_policy.serialize_aws_json_1_0(
+        out["TlsPolicy"] = capo_mailmanager.types.tls_policy._serialize_aws_json_1_0(
             value["tls_policy"]
         )
     if "tags" in value:
         import capo_mailmanager.types.tag_list
 
-        out["Tags"] = capo_mailmanager.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_mailmanager.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateIngressPointRequest) -> dict:
+def _serialize_cbor(value: CreateIngressPointRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     out["IngressPointName"] = value["ingress_point_name"]
     import capo_mailmanager.types.ingress_point_type
 
-    out["Type"] = capo_mailmanager.types.ingress_point_type.serialize_cbor(
+    out["Type"] = capo_mailmanager.types.ingress_point_type._serialize_cbor(
         value["type"]
     )
     out["RuleSetId"] = value["rule_set_id"]
@@ -104,7 +104,7 @@ def serialize_cbor(value: CreateIngressPointRequest) -> dict:
         import capo_mailmanager.types.ingress_point_configuration
 
         out["IngressPointConfiguration"] = (
-            capo_mailmanager.types.ingress_point_configuration.serialize_cbor(
+            capo_mailmanager.types.ingress_point_configuration._serialize_cbor(
                 value["ingress_point_configuration"]
             )
         )
@@ -112,30 +112,30 @@ def serialize_cbor(value: CreateIngressPointRequest) -> dict:
         import capo_mailmanager.types.network_configuration
 
         out["NetworkConfiguration"] = (
-            capo_mailmanager.types.network_configuration.serialize_cbor(
+            capo_mailmanager.types.network_configuration._serialize_cbor(
                 value["network_configuration"]
             )
         )
     if "tls_policy" in value:
         import capo_mailmanager.types.tls_policy
 
-        out["TlsPolicy"] = capo_mailmanager.types.tls_policy.serialize_cbor(
+        out["TlsPolicy"] = capo_mailmanager.types.tls_policy._serialize_cbor(
             value["tls_policy"]
         )
     if "tags" in value:
         import capo_mailmanager.types.tag_list
 
-        out["Tags"] = capo_mailmanager.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_mailmanager.types.tag_list._serialize_cbor(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateIngressPointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIngressPointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ingress_point_configuration" in value:
         import capo_mailmanager.types.ingress_point_configuration
 
         out["ingress_point_configuration"] = (
-            capo_mailmanager.types.ingress_point_configuration.redact_sensitive(
+            capo_mailmanager.types.ingress_point_configuration._redact_sensitive(
                 value["ingress_point_configuration"]
             )
         )

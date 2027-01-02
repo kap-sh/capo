@@ -17,9 +17,9 @@ ArtifactType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArtifactType) -> str:
+def _serialize_json(value: ArtifactType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ArtifactType:
+def _deserialize_json(data: str) -> ArtifactType:
     return cast(ArtifactType, data)

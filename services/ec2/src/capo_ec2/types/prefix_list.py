@@ -21,13 +21,13 @@ class PrefixList(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrefixList:
+def _deserialize_ec2_query(el: Element) -> PrefixList:
     out: PrefixList = {}  # type: ignore[typeddict-item]
     child_cidrs = el.find("cidrSet")
     if child_cidrs is not None:
         import capo_ec2.types.value_string_list
 
-        out["cidrs"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["cidrs"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_cidrs
         )
     child_prefix_list_id = el.find("prefixListId")

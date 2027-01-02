@@ -13,14 +13,14 @@ QueryStringParametersMap: TypeAlias = dict[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: QueryStringParametersMap) -> dict:
+def _serialize_cbor(input_to_serialize: QueryStringParametersMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_cbor(data: dict) -> QueryStringParametersMap:
+def _deserialize_cbor(data: dict) -> QueryStringParametersMap:
     out: QueryStringParametersMap = {}
     for key, value in data.items():
         if value is None:

@@ -17,7 +17,7 @@ class EksPersistentVolumeClaim(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksPersistentVolumeClaim) -> dict:
+def _serialize_json(value: EksPersistentVolumeClaim) -> dict:
     out: dict = {}
     if "claim_name" in value:
         out["claimName"] = value["claim_name"]
@@ -26,7 +26,7 @@ def serialize_json(value: EksPersistentVolumeClaim) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EksPersistentVolumeClaim:
+def _deserialize_json(data: dict) -> EksPersistentVolumeClaim:
     out: EksPersistentVolumeClaim = {}  # type: ignore[typeddict-item]
     if data.get("claimName") is not None:
         out["claim_name"] = data["claimName"]

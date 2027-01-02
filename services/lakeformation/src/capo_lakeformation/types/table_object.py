@@ -20,7 +20,7 @@ class TableObject(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TableObject:
+def _deserialize_json(data: dict) -> TableObject:
     out: TableObject = {}  # type: ignore[typeddict-item]
     if data.get("Uri") is not None:
         out["uri"] = data["Uri"]

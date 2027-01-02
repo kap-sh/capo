@@ -11,19 +11,19 @@ CapacityBlockSet: TypeAlias = list["capo_ec2.types.capacity_block.CapacityBlock"
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityBlockSet:
+def _deserialize_ec2_query(el: Element) -> CapacityBlockSet:
     import capo_ec2.types.capacity_block
 
     out: CapacityBlockSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.capacity_block.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.capacity_block._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CapacityBlockSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CapacityBlockSet:
     import capo_ec2.types.capacity_block
 
     out: CapacityBlockSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.capacity_block.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.capacity_block._deserialize_ec2_query(child))
     return out

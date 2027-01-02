@@ -23,14 +23,14 @@ class ChangeSetHookTargetDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ChangeSetHookTargetDetails:
+def _deserialize_query(el: Element) -> ChangeSetHookTargetDetails:
     out: ChangeSetHookTargetDetails = {}  # type: ignore[typeddict-item]
     child_target_type = el.find("TargetType")
     if child_target_type is not None:
         import capo_cloudformation.types.hook_target_type
 
         out["target_type"] = (
-            capo_cloudformation.types.hook_target_type.deserialize_query(
+            capo_cloudformation.types.hook_target_type._deserialize_query(
                 child_target_type
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> ChangeSetHookTargetDetails:
         import capo_cloudformation.types.change_set_hook_resource_target_details
 
         out["resource_target_details"] = (
-            capo_cloudformation.types.change_set_hook_resource_target_details.deserialize_query(
+            capo_cloudformation.types.change_set_hook_resource_target_details._deserialize_query(
                 child_resource_target_details
             )
         )

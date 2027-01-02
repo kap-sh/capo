@@ -15,7 +15,7 @@ class GlueOAuth2Credentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlueOAuth2Credentials) -> dict:
+def _serialize_json(value: GlueOAuth2Credentials) -> dict:
     out: dict = {}
     if "user_managed_client_application_client_secret" in value:
         out["userManagedClientApplicationClientSecret"] = value[
@@ -30,7 +30,7 @@ def serialize_json(value: GlueOAuth2Credentials) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GlueOAuth2Credentials:
+def _deserialize_json(data: dict) -> GlueOAuth2Credentials:
     out: GlueOAuth2Credentials = {}  # type: ignore[typeddict-item]
     if data.get("userManagedClientApplicationClientSecret") is not None:
         out["user_managed_client_application_client_secret"] = data[

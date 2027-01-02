@@ -9,9 +9,9 @@ TrustedAdvisorIntegrationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrustedAdvisorIntegrationStatus) -> str:
+def _serialize_json(value: TrustedAdvisorIntegrationStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TrustedAdvisorIntegrationStatus:
+def _deserialize_json(data: str) -> TrustedAdvisorIntegrationStatus:
     return cast(TrustedAdvisorIntegrationStatus, data)

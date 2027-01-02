@@ -12,9 +12,9 @@ AssociationEdgeType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationEdgeType) -> str:
+def _serialize_aws_json_1_1(value: AssociationEdgeType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AssociationEdgeType:
+def _deserialize_aws_json_1_1(data: str) -> AssociationEdgeType:
     return cast(AssociationEdgeType, data)

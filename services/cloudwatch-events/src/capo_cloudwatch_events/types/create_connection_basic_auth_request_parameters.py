@@ -17,14 +17,14 @@ class CreateConnectionBasicAuthRequestParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateConnectionBasicAuthRequestParameters) -> dict:
+def _serialize_aws_json_1_1(value: CreateConnectionBasicAuthRequestParameters) -> dict:
     out: dict = {}
     out["Username"] = value["username"]
     out["Password"] = value["password"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateConnectionBasicAuthRequestParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

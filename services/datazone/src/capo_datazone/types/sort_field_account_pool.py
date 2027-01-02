@@ -6,5 +6,5 @@ SortFieldAccountPool: TypeAlias = Literal["NAME",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SortFieldAccountPool) -> str:
+def _serialize_json(value: SortFieldAccountPool) -> str:
     return value

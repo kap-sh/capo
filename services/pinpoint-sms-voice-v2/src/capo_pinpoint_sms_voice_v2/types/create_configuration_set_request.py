@@ -24,13 +24,13 @@ class CreateConfigurationSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateConfigurationSetRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateConfigurationSetRequest) -> dict:
     out: dict = {}
     out["ConfigurationSetName"] = value["configuration_set_name"]
     if "tags" in value:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
-        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_pinpoint_sms_voice_v2.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "client_token" in value:

@@ -16,7 +16,7 @@ class StageKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StageKey) -> dict:
+def _serialize_json(value: StageKey) -> dict:
     out: dict = {}
     if "rest_api_id" in value:
         out["restApiId"] = value["rest_api_id"]

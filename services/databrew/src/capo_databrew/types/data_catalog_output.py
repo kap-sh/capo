@@ -33,7 +33,7 @@ class DataCatalogOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataCatalogOutput) -> dict:
+def _serialize_json(value: DataCatalogOutput) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -42,14 +42,14 @@ def serialize_json(value: DataCatalogOutput) -> dict:
     if "s3_options" in value:
         import capo_databrew.types.s3_table_output_options
 
-        out["S3Options"] = capo_databrew.types.s3_table_output_options.serialize_json(
+        out["S3Options"] = capo_databrew.types.s3_table_output_options._serialize_json(
             value["s3_options"]
         )
     if "database_options" in value:
         import capo_databrew.types.database_table_output_options
 
         out["DatabaseOptions"] = (
-            capo_databrew.types.database_table_output_options.serialize_json(
+            capo_databrew.types.database_table_output_options._serialize_json(
                 value["database_options"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: DataCatalogOutput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataCatalogOutput:
+def _deserialize_json(data: dict) -> DataCatalogOutput:
     out: DataCatalogOutput = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> DataCatalogOutput:
         import capo_databrew.types.s3_table_output_options
 
         out["s3_options"] = (
-            capo_databrew.types.s3_table_output_options.deserialize_json(
+            capo_databrew.types.s3_table_output_options._deserialize_json(
                 data["S3Options"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> DataCatalogOutput:
         import capo_databrew.types.database_table_output_options
 
         out["database_options"] = (
-            capo_databrew.types.database_table_output_options.deserialize_json(
+            capo_databrew.types.database_table_output_options._deserialize_json(
                 data["DatabaseOptions"]
             )
         )

@@ -14,6 +14,6 @@ class DeletePlaybackConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePlaybackConfigurationRequest) -> dict:
+def _serialize_json(value: DeletePlaybackConfigurationRequest) -> dict:
     out: dict = {}
     return out

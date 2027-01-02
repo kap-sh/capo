@@ -19,13 +19,13 @@ class AwsBackupBackupVaultNotificationsDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupVaultNotificationsDetails) -> dict:
+def _serialize_json(value: AwsBackupBackupVaultNotificationsDetails) -> dict:
     out: dict = {}
     if "backup_vault_events" in value:
         import capo_securityhub.types.non_empty_string_list
 
         out["BackupVaultEvents"] = (
-            capo_securityhub.types.non_empty_string_list.serialize_json(
+            capo_securityhub.types.non_empty_string_list._serialize_json(
                 value["backup_vault_events"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: AwsBackupBackupVaultNotificationsDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupBackupVaultNotificationsDetails:
+def _deserialize_json(data: dict) -> AwsBackupBackupVaultNotificationsDetails:
     out: AwsBackupBackupVaultNotificationsDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupVaultEvents") is not None:
         import capo_securityhub.types.non_empty_string_list
 
         out["backup_vault_events"] = (
-            capo_securityhub.types.non_empty_string_list.deserialize_json(
+            capo_securityhub.types.non_empty_string_list._deserialize_json(
                 data["BackupVaultEvents"]
             )
         )

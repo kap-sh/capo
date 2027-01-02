@@ -16,26 +16,26 @@ class StreamingExperienceSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamingExperienceSettings) -> dict:
+def _serialize_aws_json_1_1(value: StreamingExperienceSettings) -> dict:
     out: dict = {}
     if "preferred_protocol" in value:
         import capo_appstream.types.preferred_protocol
 
         out["PreferredProtocol"] = (
-            capo_appstream.types.preferred_protocol.serialize_aws_json_1_1(
+            capo_appstream.types.preferred_protocol._serialize_aws_json_1_1(
                 value["preferred_protocol"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamingExperienceSettings:
+def _deserialize_aws_json_1_1(data: dict) -> StreamingExperienceSettings:
     out: StreamingExperienceSettings = {}  # type: ignore[typeddict-item]
     if data.get("PreferredProtocol") is not None:
         import capo_appstream.types.preferred_protocol
 
         out["preferred_protocol"] = (
-            capo_appstream.types.preferred_protocol.deserialize_aws_json_1_1(
+            capo_appstream.types.preferred_protocol._deserialize_aws_json_1_1(
                 data["PreferredProtocol"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> StreamingExperienceSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StreamingExperienceSettings) -> dict:
+def _serialize_cbor(value: StreamingExperienceSettings) -> dict:
     out: dict = {}
     if "preferred_protocol" in value:
         import capo_appstream.types.preferred_protocol
 
         out["PreferredProtocol"] = (
-            capo_appstream.types.preferred_protocol.serialize_cbor(
+            capo_appstream.types.preferred_protocol._serialize_cbor(
                 value["preferred_protocol"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> StreamingExperienceSettings:
+def _deserialize_cbor(data: dict) -> StreamingExperienceSettings:
     out: StreamingExperienceSettings = {}  # type: ignore[typeddict-item]
     if data.get("PreferredProtocol") is not None:
         import capo_appstream.types.preferred_protocol
 
         out["preferred_protocol"] = (
-            capo_appstream.types.preferred_protocol.deserialize_cbor(
+            capo_appstream.types.preferred_protocol._deserialize_cbor(
                 data["PreferredProtocol"]
             )
         )

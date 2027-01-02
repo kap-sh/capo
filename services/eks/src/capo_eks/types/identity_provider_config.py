@@ -16,14 +16,14 @@ class IdentityProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentityProviderConfig) -> dict:
+def _serialize_json(value: IdentityProviderConfig) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["name"] = value["name"]
     return out
 
 
-def deserialize_json(data: dict) -> IdentityProviderConfig:
+def _deserialize_json(data: dict) -> IdentityProviderConfig:
     out: IdentityProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

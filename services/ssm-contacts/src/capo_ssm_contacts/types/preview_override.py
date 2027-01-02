@@ -21,26 +21,26 @@ class PreviewOverride(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PreviewOverride) -> dict:
+def _serialize_aws_json_1_1(value: PreviewOverride) -> dict:
     out: dict = {}
     if "new_members" in value:
         import capo_ssm_contacts.types.rotation_override_preview_member_list
 
         out["NewMembers"] = (
-            capo_ssm_contacts.types.rotation_override_preview_member_list.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.rotation_override_preview_member_list._serialize_aws_json_1_1(
                 value["new_members"]
             )
         )
     if "start_time" in value:
         import capo_ssm_contacts.types.date_time
 
-        out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+        out["StartTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_ssm_contacts.types.date_time
 
-        out["EndTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+        out["EndTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
             value["end_time"]
         )
     return out

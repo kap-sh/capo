@@ -27,7 +27,7 @@ class ListOpportunityBulkJobResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListOpportunityBulkJobResultsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListOpportunityBulkJobResultsRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: ListOpportunityBulkJobResultsRequest) -> dict:
         import capo_partnercentral_selling.types.bulk_record_status
 
         out["Status"] = (
-            capo_partnercentral_selling.types.bulk_record_status.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.bulk_record_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )

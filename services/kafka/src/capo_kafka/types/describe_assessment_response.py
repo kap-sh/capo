@@ -45,7 +45,7 @@ class DescribeAssessmentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeAssessmentResponse:
+def _deserialize_json(data: dict) -> DescribeAssessmentResponse:
     out: DescribeAssessmentResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentArn") is not None:
         out["assessment_arn"] = data["assessmentArn"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> DescribeAssessmentResponse:
         import capo_kafka.types.assessment_parameters
 
         out["assessment_parameters"] = (
-            capo_kafka.types.assessment_parameters.deserialize_json(
+            capo_kafka.types.assessment_parameters._deserialize_json(
                 data["assessmentParameters"]
             )
         )
     if data.get("assessmentType") is not None:
         import capo_kafka.types.assessment_type
 
-        out["assessment_type"] = capo_kafka.types.assessment_type.deserialize_json(
+        out["assessment_type"] = capo_kafka.types.assessment_type._deserialize_json(
             data["assessmentType"]
         )
     if data.get("clusterArn") is not None:
@@ -68,19 +68,19 @@ def deserialize_json(data: dict) -> DescribeAssessmentResponse:
     if data.get("completionTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["completion_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["completion_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["completionTime"]
         )
     if data.get("creationTime") is not None:
         import capo_kafka.types.__timestamp_iso8601
 
-        out["creation_time"] = capo_kafka.types.__timestamp_iso8601.deserialize_json(
+        out["creation_time"] = capo_kafka.types.__timestamp_iso8601._deserialize_json(
             data["creationTime"]
         )
     if data.get("status") is not None:
         import capo_kafka.types.assessment_status
 
-        out["status"] = capo_kafka.types.assessment_status.deserialize_json(
+        out["status"] = capo_kafka.types.assessment_status._deserialize_json(
             data["status"]
         )
     if data.get("statusMessage") is not None:
@@ -88,11 +88,11 @@ def deserialize_json(data: dict) -> DescribeAssessmentResponse:
     if data.get("summary") is not None:
         import capo_kafka.types.assessment_summary
 
-        out["summary"] = capo_kafka.types.assessment_summary.deserialize_json(
+        out["summary"] = capo_kafka.types.assessment_summary._deserialize_json(
             data["summary"]
         )
     if data.get("tags") is not None:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.deserialize_json(data["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._deserialize_json(data["tags"])
     return out

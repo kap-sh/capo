@@ -31,7 +31,7 @@ class UpdateWorkspacePageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkspacePageRequest) -> dict:
+def _serialize_json(value: UpdateWorkspacePageRequest) -> dict:
     out: dict = {}
     if "new_page" in value:
         out["NewPage"] = value["new_page"]

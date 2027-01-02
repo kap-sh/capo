@@ -11,7 +11,7 @@ MedicalTranscriptionJobSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> MedicalTranscriptionJobSummaries:
+def _deserialize_aws_json_1_1(data: list) -> MedicalTranscriptionJobSummaries:
     import capo_transcribe.types.medical_transcription_job_summary
 
     out: MedicalTranscriptionJobSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> MedicalTranscriptionJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.medical_transcription_job_summary.deserialize_aws_json_1_1(
+            capo_transcribe.types.medical_transcription_job_summary._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> MedicalTranscriptionJobSummaries:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MedicalTranscriptionJobSummaries:
+def _deserialize_cbor(data: list) -> MedicalTranscriptionJobSummaries:
     import capo_transcribe.types.medical_transcription_job_summary
 
     out: MedicalTranscriptionJobSummaries = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> MedicalTranscriptionJobSummaries:
         if item is None:
             continue
         out.append(
-            capo_transcribe.types.medical_transcription_job_summary.deserialize_cbor(
+            capo_transcribe.types.medical_transcription_job_summary._deserialize_cbor(
                 item
             )
         )

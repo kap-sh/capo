@@ -18,38 +18,38 @@ class MeshSpec(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MeshSpec) -> dict:
+def _serialize_json(value: MeshSpec) -> dict:
     out: dict = {}
     if "egress_filter" in value:
         import capo_app_mesh.types.egress_filter
 
-        out["egressFilter"] = capo_app_mesh.types.egress_filter.serialize_json(
+        out["egressFilter"] = capo_app_mesh.types.egress_filter._serialize_json(
             value["egress_filter"]
         )
     if "service_discovery" in value:
         import capo_app_mesh.types.mesh_service_discovery
 
         out["serviceDiscovery"] = (
-            capo_app_mesh.types.mesh_service_discovery.serialize_json(
+            capo_app_mesh.types.mesh_service_discovery._serialize_json(
                 value["service_discovery"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MeshSpec:
+def _deserialize_json(data: dict) -> MeshSpec:
     out: MeshSpec = {}  # type: ignore[typeddict-item]
     if data.get("egressFilter") is not None:
         import capo_app_mesh.types.egress_filter
 
-        out["egress_filter"] = capo_app_mesh.types.egress_filter.deserialize_json(
+        out["egress_filter"] = capo_app_mesh.types.egress_filter._deserialize_json(
             data["egressFilter"]
         )
     if data.get("serviceDiscovery") is not None:
         import capo_app_mesh.types.mesh_service_discovery
 
         out["service_discovery"] = (
-            capo_app_mesh.types.mesh_service_discovery.deserialize_json(
+            capo_app_mesh.types.mesh_service_discovery._deserialize_json(
                 data["serviceDiscovery"]
             )
         )

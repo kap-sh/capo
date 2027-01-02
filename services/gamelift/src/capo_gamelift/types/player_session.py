@@ -50,7 +50,7 @@ class PlayerSession(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PlayerSession:
+def _deserialize_aws_json_1_1(data: dict) -> PlayerSession:
     out: PlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSessionId") is not None:
         out["player_session_id"] = data["PlayerSessionId"]
@@ -65,14 +65,14 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerSession:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("TerminationTime") is not None:
         import capo_gamelift.types.timestamp
 
         out["termination_time"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["TerminationTime"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerSession:
         import capo_gamelift.types.player_session_status
 
         out["status"] = (
-            capo_gamelift.types.player_session_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_session_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> PlayerSession:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PlayerSession:
+def _deserialize_cbor(data: dict) -> PlayerSession:
     out: PlayerSession = {}  # type: ignore[typeddict-item]
     if data.get("PlayerSessionId") is not None:
         out["player_session_id"] = data["PlayerSessionId"]
@@ -111,19 +111,19 @@ def deserialize_cbor(data: dict) -> PlayerSession:
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("TerminationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["termination_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["termination_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["TerminationTime"]
         )
     if data.get("Status") is not None:
         import capo_gamelift.types.player_session_status
 
-        out["status"] = capo_gamelift.types.player_session_status.deserialize_cbor(
+        out["status"] = capo_gamelift.types.player_session_status._deserialize_cbor(
             data["Status"]
         )
     if data.get("IpAddress") is not None:
@@ -137,7 +137,7 @@ def deserialize_cbor(data: dict) -> PlayerSession:
     return out
 
 
-def redact_sensitive(value: PlayerSession) -> dict[str, Any]:
+def _redact_sensitive(value: PlayerSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "player_id" in value:
         out["player_id"] = "*** Sensitive Data Redacted ***"

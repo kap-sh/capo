@@ -9,9 +9,9 @@ EmailSendingAccountType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmailSendingAccountType) -> str:
+def _serialize_aws_json_1_1(value: EmailSendingAccountType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> EmailSendingAccountType:
+def _deserialize_aws_json_1_1(data: str) -> EmailSendingAccountType:
     return cast(EmailSendingAccountType, data)

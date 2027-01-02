@@ -17,23 +17,23 @@ class Attachment(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Attachment) -> dict:
+def _serialize_aws_json_1_1(value: Attachment) -> dict:
     out: dict = {}
     if "file_name" in value:
         out["fileName"] = value["file_name"]
     if "data" in value:
         import capo_support.types.data
 
-        out["data"] = capo_support.types.data.serialize_aws_json_1_1(value["data"])
+        out["data"] = capo_support.types.data._serialize_aws_json_1_1(value["data"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Attachment:
+def _deserialize_aws_json_1_1(data: dict) -> Attachment:
     out: Attachment = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:
         out["file_name"] = data["fileName"]
     if data.get("data") is not None:
         import capo_support.types.data
 
-        out["data"] = capo_support.types.data.deserialize_aws_json_1_1(data["data"])
+        out["data"] = capo_support.types.data._deserialize_aws_json_1_1(data["data"])
     return out

@@ -170,7 +170,7 @@ class AsyncGeoPlacesClient:
         # resources
         self.provider_resource = AsyncProviderResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncGeoPlacesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -274,16 +274,16 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.autocomplete_request
 
-            return capo_geo_places.types.autocomplete_request.redact_sensitive(input_)
+            return capo_geo_places.types.autocomplete_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_geo_places.types.autocomplete_response.AutocompleteResponse",
         ) -> dict[str, Any]:
             import capo_geo_places.types.autocomplete_response
 
-            return capo_geo_places.types.autocomplete_response.redact_sensitive(output)
+            return capo_geo_places.types.autocomplete_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Autocomplete", redact_input=_redact_input, redact_output=_redact_output
@@ -397,16 +397,16 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.geocode_request
 
-            return capo_geo_places.types.geocode_request.redact_sensitive(input_)
+            return capo_geo_places.types.geocode_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_geo_places.types.geocode_response.GeocodeResponse",
         ) -> dict[str, Any]:
             import capo_geo_places.types.geocode_response
 
-            return capo_geo_places.types.geocode_response.redact_sensitive(output)
+            return capo_geo_places.types.geocode_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Geocode", redact_input=_redact_input, redact_output=_redact_output
@@ -507,16 +507,16 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.get_place_request
 
-            return capo_geo_places.types.get_place_request.redact_sensitive(input_)
+            return capo_geo_places.types.get_place_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_geo_places.types.get_place_response.GetPlaceResponse",
         ) -> dict[str, Any]:
             import capo_geo_places.types.get_place_response
 
-            return capo_geo_places.types.get_place_response.redact_sensitive(output)
+            return capo_geo_places.types.get_place_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetPlace", redact_input=_redact_input, redact_output=_redact_output
@@ -617,7 +617,7 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.reverse_geocode_request
 
-            return capo_geo_places.types.reverse_geocode_request.redact_sensitive(
+            return capo_geo_places.types.reverse_geocode_request._redact_sensitive(
                 input_
             )
 
@@ -626,11 +626,11 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.reverse_geocode_response
 
-            return capo_geo_places.types.reverse_geocode_response.redact_sensitive(
+            return capo_geo_places.types.reverse_geocode_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ReverseGeocode",
@@ -737,16 +737,18 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.search_nearby_request
 
-            return capo_geo_places.types.search_nearby_request.redact_sensitive(input_)
+            return capo_geo_places.types.search_nearby_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_geo_places.types.search_nearby_response.SearchNearbyResponse",
         ) -> dict[str, Any]:
             import capo_geo_places.types.search_nearby_response
 
-            return capo_geo_places.types.search_nearby_response.redact_sensitive(output)
+            return capo_geo_places.types.search_nearby_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchNearby", redact_input=_redact_input, redact_output=_redact_output
@@ -857,16 +859,16 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.search_text_request
 
-            return capo_geo_places.types.search_text_request.redact_sensitive(input_)
+            return capo_geo_places.types.search_text_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_geo_places.types.search_text_response.SearchTextResponse",
         ) -> dict[str, Any]:
             import capo_geo_places.types.search_text_response
 
-            return capo_geo_places.types.search_text_response.redact_sensitive(output)
+            return capo_geo_places.types.search_text_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "SearchText", redact_input=_redact_input, redact_output=_redact_output
@@ -973,16 +975,16 @@ class AsyncGeoPlacesClient:
         ) -> dict[str, Any]:
             import capo_geo_places.types.suggest_request
 
-            return capo_geo_places.types.suggest_request.redact_sensitive(input_)
+            return capo_geo_places.types.suggest_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_geo_places.types.suggest_response.SuggestResponse",
         ) -> dict[str, Any]:
             import capo_geo_places.types.suggest_response
 
-            return capo_geo_places.types.suggest_response.redact_sensitive(output)
+            return capo_geo_places.types.suggest_response._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "Suggest", redact_input=_redact_input, redact_output=_redact_output

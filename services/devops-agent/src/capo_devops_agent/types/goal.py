@@ -48,7 +48,7 @@ class Goal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Goal:
+def _deserialize_json(data: dict) -> Goal:
     out: Goal = {}  # type: ignore[typeddict-item]
     if data.get("agentSpaceArn") is not None:
         out["agent_space_arn"] = data["agentSpaceArn"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> Goal:
     if data.get("content") is not None:
         import capo_devops_agent.types.goal_content
 
-        out["content"] = capo_devops_agent.types.goal_content.deserialize_json(
+        out["content"] = capo_devops_agent.types.goal_content._deserialize_json(
             data["content"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> Goal:
     if data.get("status") is not None:
         import capo_devops_agent.types.goal_status
 
-        out["status"] = capo_devops_agent.types.goal_status.deserialize_json(
+        out["status"] = capo_devops_agent.types.goal_status._deserialize_json(
             data["status"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Goal:
     if data.get("goalType") is not None:
         import capo_devops_agent.types.goal_type
 
-        out["goal_type"] = capo_devops_agent.types.goal_type.deserialize_json(
+        out["goal_type"] = capo_devops_agent.types.goal_type._deserialize_json(
             data["goalType"]
         )
     else:
@@ -93,8 +93,10 @@ def deserialize_json(data: dict) -> Goal:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types.back_log_timestamp
 
-        out["created_at"] = capo_devops_agent.types.back_log_timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_devops_agent.types.back_log_timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -103,8 +105,10 @@ def deserialize_json(data: dict) -> Goal:
     if data.get("updatedAt") is not None:
         import capo_devops_agent.types.back_log_timestamp
 
-        out["updated_at"] = capo_devops_agent.types.back_log_timestamp.deserialize_json(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_devops_agent.types.back_log_timestamp._deserialize_json(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime
@@ -114,7 +118,7 @@ def deserialize_json(data: dict) -> Goal:
         import capo_devops_agent.types.back_log_timestamp
 
         out["last_evaluated_at"] = (
-            capo_devops_agent.types.back_log_timestamp.deserialize_json(
+            capo_devops_agent.types.back_log_timestamp._deserialize_json(
                 data["lastEvaluatedAt"]
             )
         )
@@ -130,7 +134,7 @@ def deserialize_json(data: dict) -> Goal:
         import capo_devops_agent.types.goal_schedule
 
         out["evaluation_schedule"] = (
-            capo_devops_agent.types.goal_schedule.deserialize_json(
+            capo_devops_agent.types.goal_schedule._deserialize_json(
                 data["evaluationSchedule"]
             )
         )

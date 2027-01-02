@@ -111,7 +111,7 @@ class Project(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Project:
+def _deserialize_aws_json_1_1(data: dict) -> Project:
     out: Project = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -122,14 +122,14 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
     if data.get("source") is not None:
         import capo_codebuild.types.project_source
 
-        out["source"] = capo_codebuild.types.project_source.deserialize_aws_json_1_1(
+        out["source"] = capo_codebuild.types.project_source._deserialize_aws_json_1_1(
             data["source"]
         )
     if data.get("secondarySources") is not None:
         import capo_codebuild.types.project_sources
 
         out["secondary_sources"] = (
-            capo_codebuild.types.project_sources.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_sources._deserialize_aws_json_1_1(
                 data["secondarySources"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondary_source_versions"] = (
-            capo_codebuild.types.project_secondary_source_versions.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_secondary_source_versions._deserialize_aws_json_1_1(
                 data["secondarySourceVersions"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
         import capo_codebuild.types.project_artifacts
 
         out["artifacts"] = (
-            capo_codebuild.types.project_artifacts.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_artifacts._deserialize_aws_json_1_1(
                 data["artifacts"]
             )
         )
@@ -155,21 +155,21 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
         import capo_codebuild.types.project_artifacts_list
 
         out["secondary_artifacts"] = (
-            capo_codebuild.types.project_artifacts_list.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_artifacts_list._deserialize_aws_json_1_1(
                 data["secondaryArtifacts"]
             )
         )
     if data.get("cache") is not None:
         import capo_codebuild.types.project_cache
 
-        out["cache"] = capo_codebuild.types.project_cache.deserialize_aws_json_1_1(
+        out["cache"] = capo_codebuild.types.project_cache._deserialize_aws_json_1_1(
             data["cache"]
         )
     if data.get("environment") is not None:
         import capo_codebuild.types.project_environment
 
         out["environment"] = (
-            capo_codebuild.types.project_environment.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_environment._deserialize_aws_json_1_1(
                 data["environment"]
             )
         )
@@ -184,50 +184,50 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
     if data.get("tags") is not None:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_codebuild.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("lastModified") is not None:
         import capo_codebuild.types.timestamp
 
-        out["last_modified"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["lastModified"]
         )
     if data.get("webhook") is not None:
         import capo_codebuild.types.webhook
 
-        out["webhook"] = capo_codebuild.types.webhook.deserialize_aws_json_1_1(
+        out["webhook"] = capo_codebuild.types.webhook._deserialize_aws_json_1_1(
             data["webhook"]
         )
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_aws_json_1_1(
             data["vpcConfig"]
         )
     if data.get("badge") is not None:
         import capo_codebuild.types.project_badge
 
-        out["badge"] = capo_codebuild.types.project_badge.deserialize_aws_json_1_1(
+        out["badge"] = capo_codebuild.types.project_badge._deserialize_aws_json_1_1(
             data["badge"]
         )
     if data.get("logsConfig") is not None:
         import capo_codebuild.types.logs_config
 
-        out["logs_config"] = capo_codebuild.types.logs_config.deserialize_aws_json_1_1(
+        out["logs_config"] = capo_codebuild.types.logs_config._deserialize_aws_json_1_1(
             data["logsConfig"]
         )
     if data.get("fileSystemLocations") is not None:
         import capo_codebuild.types.project_file_system_locations
 
         out["file_system_locations"] = (
-            capo_codebuild.types.project_file_system_locations.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_file_system_locations._deserialize_aws_json_1_1(
                 data["fileSystemLocations"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
         import capo_codebuild.types.project_build_batch_config
 
         out["build_batch_config"] = (
-            capo_codebuild.types.project_build_batch_config.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_build_batch_config._deserialize_aws_json_1_1(
                 data["buildBatchConfig"]
             )
         )
@@ -245,7 +245,7 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
         import capo_codebuild.types.project_visibility_type
 
         out["project_visibility"] = (
-            capo_codebuild.types.project_visibility_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_visibility_type._deserialize_aws_json_1_1(
                 data["projectVisibility"]
             )
         )
@@ -259,7 +259,7 @@ def deserialize_aws_json_1_1(data: dict) -> Project:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Project:
+def _deserialize_cbor(data: dict) -> Project:
     out: Project = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -270,14 +270,14 @@ def deserialize_cbor(data: dict) -> Project:
     if data.get("source") is not None:
         import capo_codebuild.types.project_source
 
-        out["source"] = capo_codebuild.types.project_source.deserialize_cbor(
+        out["source"] = capo_codebuild.types.project_source._deserialize_cbor(
             data["source"]
         )
     if data.get("secondarySources") is not None:
         import capo_codebuild.types.project_sources
 
         out["secondary_sources"] = (
-            capo_codebuild.types.project_sources.deserialize_cbor(
+            capo_codebuild.types.project_sources._deserialize_cbor(
                 data["secondarySources"]
             )
         )
@@ -287,34 +287,34 @@ def deserialize_cbor(data: dict) -> Project:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondary_source_versions"] = (
-            capo_codebuild.types.project_secondary_source_versions.deserialize_cbor(
+            capo_codebuild.types.project_secondary_source_versions._deserialize_cbor(
                 data["secondarySourceVersions"]
             )
         )
     if data.get("artifacts") is not None:
         import capo_codebuild.types.project_artifacts
 
-        out["artifacts"] = capo_codebuild.types.project_artifacts.deserialize_cbor(
+        out["artifacts"] = capo_codebuild.types.project_artifacts._deserialize_cbor(
             data["artifacts"]
         )
     if data.get("secondaryArtifacts") is not None:
         import capo_codebuild.types.project_artifacts_list
 
         out["secondary_artifacts"] = (
-            capo_codebuild.types.project_artifacts_list.deserialize_cbor(
+            capo_codebuild.types.project_artifacts_list._deserialize_cbor(
                 data["secondaryArtifacts"]
             )
         )
     if data.get("cache") is not None:
         import capo_codebuild.types.project_cache
 
-        out["cache"] = capo_codebuild.types.project_cache.deserialize_cbor(
+        out["cache"] = capo_codebuild.types.project_cache._deserialize_cbor(
             data["cache"]
         )
     if data.get("environment") is not None:
         import capo_codebuild.types.project_environment
 
-        out["environment"] = capo_codebuild.types.project_environment.deserialize_cbor(
+        out["environment"] = capo_codebuild.types.project_environment._deserialize_cbor(
             data["environment"]
         )
     if data.get("serviceRole") is not None:
@@ -328,46 +328,46 @@ def deserialize_cbor(data: dict) -> Project:
     if data.get("tags") is not None:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_codebuild.types.tag_list._deserialize_cbor(data["tags"])
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["created"]
         )
     if data.get("lastModified") is not None:
         import capo_codebuild.types.timestamp
 
-        out["last_modified"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["last_modified"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["lastModified"]
         )
     if data.get("webhook") is not None:
         import capo_codebuild.types.webhook
 
-        out["webhook"] = capo_codebuild.types.webhook.deserialize_cbor(data["webhook"])
+        out["webhook"] = capo_codebuild.types.webhook._deserialize_cbor(data["webhook"])
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_cbor(
             data["vpcConfig"]
         )
     if data.get("badge") is not None:
         import capo_codebuild.types.project_badge
 
-        out["badge"] = capo_codebuild.types.project_badge.deserialize_cbor(
+        out["badge"] = capo_codebuild.types.project_badge._deserialize_cbor(
             data["badge"]
         )
     if data.get("logsConfig") is not None:
         import capo_codebuild.types.logs_config
 
-        out["logs_config"] = capo_codebuild.types.logs_config.deserialize_cbor(
+        out["logs_config"] = capo_codebuild.types.logs_config._deserialize_cbor(
             data["logsConfig"]
         )
     if data.get("fileSystemLocations") is not None:
         import capo_codebuild.types.project_file_system_locations
 
         out["file_system_locations"] = (
-            capo_codebuild.types.project_file_system_locations.deserialize_cbor(
+            capo_codebuild.types.project_file_system_locations._deserialize_cbor(
                 data["fileSystemLocations"]
             )
         )
@@ -375,7 +375,7 @@ def deserialize_cbor(data: dict) -> Project:
         import capo_codebuild.types.project_build_batch_config
 
         out["build_batch_config"] = (
-            capo_codebuild.types.project_build_batch_config.deserialize_cbor(
+            capo_codebuild.types.project_build_batch_config._deserialize_cbor(
                 data["buildBatchConfig"]
             )
         )
@@ -385,7 +385,7 @@ def deserialize_cbor(data: dict) -> Project:
         import capo_codebuild.types.project_visibility_type
 
         out["project_visibility"] = (
-            capo_codebuild.types.project_visibility_type.deserialize_cbor(
+            capo_codebuild.types.project_visibility_type._deserialize_cbor(
                 data["projectVisibility"]
             )
         )

@@ -14,23 +14,23 @@ class SourceApiAssociationConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceApiAssociationConfig) -> dict:
+def _serialize_json(value: SourceApiAssociationConfig) -> dict:
     out: dict = {}
     if "merge_type" in value:
         import capo_appsync.types.merge_type
 
-        out["mergeType"] = capo_appsync.types.merge_type.serialize_json(
+        out["mergeType"] = capo_appsync.types.merge_type._serialize_json(
             value["merge_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceApiAssociationConfig:
+def _deserialize_json(data: dict) -> SourceApiAssociationConfig:
     out: SourceApiAssociationConfig = {}  # type: ignore[typeddict-item]
     if data.get("mergeType") is not None:
         import capo_appsync.types.merge_type
 
-        out["merge_type"] = capo_appsync.types.merge_type.deserialize_json(
+        out["merge_type"] = capo_appsync.types.merge_type._deserialize_json(
             data["mergeType"]
         )
     return out

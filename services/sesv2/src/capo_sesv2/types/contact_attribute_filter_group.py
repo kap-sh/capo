@@ -19,30 +19,30 @@ class ContactAttributeFilterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeFilterGroup) -> dict:
+def _serialize_json(value: ContactAttributeFilterGroup) -> dict:
     out: dict = {}
     import capo_sesv2.types.contact_attribute_logical_operator
 
     out["LogicalOperator"] = (
-        capo_sesv2.types.contact_attribute_logical_operator.serialize_json(
+        capo_sesv2.types.contact_attribute_logical_operator._serialize_json(
             value["logical_operator"]
         )
     )
     import capo_sesv2.types.contact_attribute_expressions
 
-    out["Expressions"] = capo_sesv2.types.contact_attribute_expressions.serialize_json(
+    out["Expressions"] = capo_sesv2.types.contact_attribute_expressions._serialize_json(
         value["expressions"]
     )
     return out
 
 
-def redact_sensitive(value: ContactAttributeFilterGroup) -> dict[str, Any]:
+def _redact_sensitive(value: ContactAttributeFilterGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expressions" in value:
         import capo_sesv2.types.contact_attribute_expressions
 
         out["expressions"] = (
-            capo_sesv2.types.contact_attribute_expressions.redact_sensitive(
+            capo_sesv2.types.contact_attribute_expressions._redact_sensitive(
                 value["expressions"]
             )
         )

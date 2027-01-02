@@ -27,7 +27,7 @@ class ListCustomRoutingPortMappingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCustomRoutingPortMappingsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCustomRoutingPortMappingsRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     if "endpoint_group_arn" in value:

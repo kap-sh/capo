@@ -9,9 +9,9 @@ AwsIamAccessKeyStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsIamAccessKeyStatus) -> str:
+def _serialize_json(value: AwsIamAccessKeyStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AwsIamAccessKeyStatus:
+def _deserialize_json(data: str) -> AwsIamAccessKeyStatus:
     return cast(AwsIamAccessKeyStatus, data)

@@ -16,13 +16,13 @@ class ListAccessControlRulesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAccessControlRulesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAccessControlRulesResponse:
     out: ListAccessControlRulesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_workmail.types.access_control_rules_list
 
         out["rules"] = (
-            capo_workmail.types.access_control_rules_list.deserialize_aws_json_1_1(
+            capo_workmail.types.access_control_rules_list._deserialize_aws_json_1_1(
                 data["Rules"]
             )
         )

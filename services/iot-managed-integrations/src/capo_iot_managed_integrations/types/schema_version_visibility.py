@@ -9,9 +9,9 @@ SchemaVersionVisibility: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaVersionVisibility) -> str:
+def _serialize_json(value: SchemaVersionVisibility) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SchemaVersionVisibility:
+def _deserialize_json(data: str) -> SchemaVersionVisibility:
     return cast(SchemaVersionVisibility, data)

@@ -29,7 +29,7 @@ class InstanceStorageInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceStorageInfo:
+def _deserialize_ec2_query(el: Element) -> InstanceStorageInfo:
     out: InstanceStorageInfo = {}  # type: ignore[typeddict-item]
     child_total_size_in_gb = el.find("totalSizeInGB")
     if child_total_size_in_gb is not None:
@@ -38,13 +38,13 @@ def deserialize_ec2_query(el: Element) -> InstanceStorageInfo:
     if child_disks is not None:
         import capo_ec2.types.disk_info_list
 
-        out["disks"] = capo_ec2.types.disk_info_list.deserialize_ec2_query(child_disks)
+        out["disks"] = capo_ec2.types.disk_info_list._deserialize_ec2_query(child_disks)
     child_nvme_support = el.find("nvmeSupport")
     if child_nvme_support is not None:
         import capo_ec2.types.ephemeral_nvme_support
 
         out["nvme_support"] = (
-            capo_ec2.types.ephemeral_nvme_support.deserialize_ec2_query(
+            capo_ec2.types.ephemeral_nvme_support._deserialize_ec2_query(
                 child_nvme_support
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> InstanceStorageInfo:
         import capo_ec2.types.instance_storage_encryption_support
 
         out["encryption_support"] = (
-            capo_ec2.types.instance_storage_encryption_support.deserialize_ec2_query(
+            capo_ec2.types.instance_storage_encryption_support._deserialize_ec2_query(
                 child_encryption_support
             )
         )

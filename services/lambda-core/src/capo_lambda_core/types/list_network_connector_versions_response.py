@@ -19,13 +19,13 @@ class ListNetworkConnectorVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListNetworkConnectorVersionsResponse:
+def _deserialize_json(data: dict) -> ListNetworkConnectorVersionsResponse:
     out: ListNetworkConnectorVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NetworkConnectorVersions") is not None:
         import capo_lambda_core.types.network_connector_versions_list
 
         out["network_connector_versions"] = (
-            capo_lambda_core.types.network_connector_versions_list.deserialize_json(
+            capo_lambda_core.types.network_connector_versions_list._deserialize_json(
                 data["NetworkConnectorVersions"]
             )
         )

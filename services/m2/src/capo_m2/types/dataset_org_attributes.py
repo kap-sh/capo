@@ -40,7 +40,7 @@ DatasetOrgAttributes: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetOrgAttributes) -> dict:
+def _serialize_json(value: DatasetOrgAttributes) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DatasetOrgAttributes: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -48,18 +48,18 @@ def serialize_json(value: DatasetOrgAttributes) -> dict:
     elif "vsam" in value:
         import capo_m2.types.vsam_attributes
 
-        return {"vsam": capo_m2.types.vsam_attributes.serialize_json(value["vsam"])}
+        return {"vsam": capo_m2.types.vsam_attributes._serialize_json(value["vsam"])}
     elif "gdg" in value:
         import capo_m2.types.gdg_attributes
 
-        return {"gdg": capo_m2.types.gdg_attributes.serialize_json(value["gdg"])}
+        return {"gdg": capo_m2.types.gdg_attributes._serialize_json(value["gdg"])}
     elif "po" in value:
         import capo_m2.types.po_attributes
 
-        return {"po": capo_m2.types.po_attributes.serialize_json(value["po"])}
+        return {"po": capo_m2.types.po_attributes._serialize_json(value["po"])}
     elif "ps" in value:
         import capo_m2.types.ps_attributes
 
-        return {"ps": capo_m2.types.ps_attributes.serialize_json(value["ps"])}
+        return {"ps": capo_m2.types.ps_attributes._serialize_json(value["ps"])}
     else:
         raise SerializationError("DatasetOrgAttributes: no variant present")

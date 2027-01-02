@@ -55,7 +55,9 @@ class JobManifestGeneratorFilter(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobManifestGeneratorFilter, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: JobManifestGeneratorFilter, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     if "eligible_for_replication" in value:
         SubElement(el, "EligibleForReplication").text = (
@@ -64,25 +66,25 @@ def serialize_xml(value: JobManifestGeneratorFilter, parent: Element, tag: str) 
     if "created_after" in value:
         import capo_s3_control.types.object_creation_time
 
-        capo_s3_control.types.object_creation_time.serialize_xml(
+        capo_s3_control.types.object_creation_time._serialize_xml(
             value["created_after"], el, "CreatedAfter"
         )
     if "created_before" in value:
         import capo_s3_control.types.object_creation_time
 
-        capo_s3_control.types.object_creation_time.serialize_xml(
+        capo_s3_control.types.object_creation_time._serialize_xml(
             value["created_before"], el, "CreatedBefore"
         )
     if "object_replication_statuses" in value:
         import capo_s3_control.types.replication_status_filter_list
 
-        capo_s3_control.types.replication_status_filter_list.serialize_xml(
+        capo_s3_control.types.replication_status_filter_list._serialize_xml(
             value["object_replication_statuses"], el, "ObjectReplicationStatuses"
         )
     if "key_name_constraint" in value:
         import capo_s3_control.types.key_name_constraint
 
-        capo_s3_control.types.key_name_constraint.serialize_xml(
+        capo_s3_control.types.key_name_constraint._serialize_xml(
             value["key_name_constraint"], el, "KeyNameConstraint"
         )
     if "object_size_greater_than_bytes" in value:
@@ -96,18 +98,18 @@ def serialize_xml(value: JobManifestGeneratorFilter, parent: Element, tag: str) 
     if "match_any_storage_class" in value:
         import capo_s3_control.types.storage_class_list
 
-        capo_s3_control.types.storage_class_list.serialize_xml(
+        capo_s3_control.types.storage_class_list._serialize_xml(
             value["match_any_storage_class"], el, "MatchAnyStorageClass"
         )
     if "match_any_object_encryption" in value:
         import capo_s3_control.types.object_encryption_filter_list
 
-        capo_s3_control.types.object_encryption_filter_list.serialize_xml(
+        capo_s3_control.types.object_encryption_filter_list._serialize_xml(
             value["match_any_object_encryption"], el, "MatchAnyObjectEncryption"
         )
 
 
-def deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
+def _deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
     out: JobManifestGeneratorFilter = {}  # type: ignore[typeddict-item]
     child_eligible_for_replication = el.find("EligibleForReplication")
     if child_eligible_for_replication is not None:
@@ -119,7 +121,7 @@ def deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
         import capo_s3_control.types.object_creation_time
 
         out["created_after"] = (
-            capo_s3_control.types.object_creation_time.deserialize_xml(
+            capo_s3_control.types.object_creation_time._deserialize_xml(
                 child_created_after
             )
         )
@@ -128,7 +130,7 @@ def deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
         import capo_s3_control.types.object_creation_time
 
         out["created_before"] = (
-            capo_s3_control.types.object_creation_time.deserialize_xml(
+            capo_s3_control.types.object_creation_time._deserialize_xml(
                 child_created_before
             )
         )
@@ -137,7 +139,7 @@ def deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
         import capo_s3_control.types.replication_status_filter_list
 
         out["object_replication_statuses"] = (
-            capo_s3_control.types.replication_status_filter_list.deserialize_xml(
+            capo_s3_control.types.replication_status_filter_list._deserialize_xml(
                 child_object_replication_statuses
             )
         )
@@ -146,7 +148,7 @@ def deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
         import capo_s3_control.types.key_name_constraint
 
         out["key_name_constraint"] = (
-            capo_s3_control.types.key_name_constraint.deserialize_xml(
+            capo_s3_control.types.key_name_constraint._deserialize_xml(
                 child_key_name_constraint
             )
         )
@@ -165,7 +167,7 @@ def deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
         import capo_s3_control.types.storage_class_list
 
         out["match_any_storage_class"] = (
-            capo_s3_control.types.storage_class_list.deserialize_xml(
+            capo_s3_control.types.storage_class_list._deserialize_xml(
                 child_match_any_storage_class
             )
         )
@@ -174,7 +176,7 @@ def deserialize_xml(el: Element) -> JobManifestGeneratorFilter:
         import capo_s3_control.types.object_encryption_filter_list
 
         out["match_any_object_encryption"] = (
-            capo_s3_control.types.object_encryption_filter_list.deserialize_xml(
+            capo_s3_control.types.object_encryption_filter_list._deserialize_xml(
                 child_match_any_object_encryption
             )
         )

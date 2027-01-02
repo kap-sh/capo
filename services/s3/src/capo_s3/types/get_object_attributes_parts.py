@@ -33,7 +33,7 @@ class GetObjectAttributesParts(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetObjectAttributesParts:
+def _deserialize_xml(el: Element) -> GetObjectAttributesParts:
     out: GetObjectAttributesParts = {}  # type: ignore[typeddict-item]
     child_total_parts_count = el.find("PartsCount")
     if child_total_parts_count is not None:
@@ -53,5 +53,5 @@ def deserialize_xml(el: Element) -> GetObjectAttributesParts:
     if el.find("Part") is not None:
         import capo_s3.types.parts_list
 
-        out["parts"] = capo_s3.types.parts_list.deserialize_xml_flat(el, "Part")
+        out["parts"] = capo_s3.types.parts_list._deserialize_xml_flat(el, "Part")
     return out

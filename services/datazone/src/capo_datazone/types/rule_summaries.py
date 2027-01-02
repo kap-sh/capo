@@ -9,18 +9,18 @@ RuleSummaries: TypeAlias = list["capo_datazone.types.rule_summary.RuleSummary"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RuleSummaries:
+def _deserialize_json(data: list) -> RuleSummaries:
     import capo_datazone.types.rule_summary
 
     out: RuleSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.rule_summary.deserialize_json(item))
+        out.append(capo_datazone.types.rule_summary._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RuleSummaries) -> list[Any]:
+def _redact_sensitive(value: RuleSummaries) -> list[Any]:
     import capo_datazone.types.rule_summary
 
-    return [capo_datazone.types.rule_summary.redact_sensitive(item) for item in value]
+    return [capo_datazone.types.rule_summary._redact_sensitive(item) for item in value]

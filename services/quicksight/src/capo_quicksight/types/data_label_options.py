@@ -46,51 +46,53 @@ class DataLabelOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLabelOptions) -> dict:
+def _serialize_json(value: DataLabelOptions) -> dict:
     out: dict = {}
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "category_label_visibility" in value:
         import capo_quicksight.types.visibility
 
         out["CategoryLabelVisibility"] = (
-            capo_quicksight.types.visibility.serialize_json(
+            capo_quicksight.types.visibility._serialize_json(
                 value["category_label_visibility"]
             )
         )
     if "measure_label_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["MeasureLabelVisibility"] = capo_quicksight.types.visibility.serialize_json(
-            value["measure_label_visibility"]
+        out["MeasureLabelVisibility"] = (
+            capo_quicksight.types.visibility._serialize_json(
+                value["measure_label_visibility"]
+            )
         )
     if "data_label_types" in value:
         import capo_quicksight.types.data_label_types
 
-        out["DataLabelTypes"] = capo_quicksight.types.data_label_types.serialize_json(
+        out["DataLabelTypes"] = capo_quicksight.types.data_label_types._serialize_json(
             value["data_label_types"]
         )
     if "position" in value:
         import capo_quicksight.types.data_label_position
 
-        out["Position"] = capo_quicksight.types.data_label_position.serialize_json(
+        out["Position"] = capo_quicksight.types.data_label_position._serialize_json(
             value["position"]
         )
     if "label_content" in value:
         import capo_quicksight.types.data_label_content
 
-        out["LabelContent"] = capo_quicksight.types.data_label_content.serialize_json(
+        out["LabelContent"] = capo_quicksight.types.data_label_content._serialize_json(
             value["label_content"]
         )
     if "label_font_configuration" in value:
         import capo_quicksight.types.font_configuration
 
         out["LabelFontConfiguration"] = (
-            capo_quicksight.types.font_configuration.serialize_json(
+            capo_quicksight.types.font_configuration._serialize_json(
                 value["label_font_configuration"]
             )
         )
@@ -99,31 +101,31 @@ def serialize_json(value: DataLabelOptions) -> dict:
     if "overlap" in value:
         import capo_quicksight.types.data_label_overlap
 
-        out["Overlap"] = capo_quicksight.types.data_label_overlap.serialize_json(
+        out["Overlap"] = capo_quicksight.types.data_label_overlap._serialize_json(
             value["overlap"]
         )
     if "totals_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["TotalsVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["TotalsVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["totals_visibility"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataLabelOptions:
+def _deserialize_json(data: dict) -> DataLabelOptions:
     out: DataLabelOptions = {}  # type: ignore[typeddict-item]
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("CategoryLabelVisibility") is not None:
         import capo_quicksight.types.visibility
 
         out["category_label_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["CategoryLabelVisibility"]
             )
         )
@@ -131,7 +133,7 @@ def deserialize_json(data: dict) -> DataLabelOptions:
         import capo_quicksight.types.visibility
 
         out["measure_label_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["MeasureLabelVisibility"]
             )
         )
@@ -139,21 +141,21 @@ def deserialize_json(data: dict) -> DataLabelOptions:
         import capo_quicksight.types.data_label_types
 
         out["data_label_types"] = (
-            capo_quicksight.types.data_label_types.deserialize_json(
+            capo_quicksight.types.data_label_types._deserialize_json(
                 data["DataLabelTypes"]
             )
         )
     if data.get("Position") is not None:
         import capo_quicksight.types.data_label_position
 
-        out["position"] = capo_quicksight.types.data_label_position.deserialize_json(
+        out["position"] = capo_quicksight.types.data_label_position._deserialize_json(
             data["Position"]
         )
     if data.get("LabelContent") is not None:
         import capo_quicksight.types.data_label_content
 
         out["label_content"] = (
-            capo_quicksight.types.data_label_content.deserialize_json(
+            capo_quicksight.types.data_label_content._deserialize_json(
                 data["LabelContent"]
             )
         )
@@ -161,7 +163,7 @@ def deserialize_json(data: dict) -> DataLabelOptions:
         import capo_quicksight.types.font_configuration
 
         out["label_font_configuration"] = (
-            capo_quicksight.types.font_configuration.deserialize_json(
+            capo_quicksight.types.font_configuration._deserialize_json(
                 data["LabelFontConfiguration"]
             )
         )
@@ -170,25 +172,25 @@ def deserialize_json(data: dict) -> DataLabelOptions:
     if data.get("Overlap") is not None:
         import capo_quicksight.types.data_label_overlap
 
-        out["overlap"] = capo_quicksight.types.data_label_overlap.deserialize_json(
+        out["overlap"] = capo_quicksight.types.data_label_overlap._deserialize_json(
             data["Overlap"]
         )
     if data.get("TotalsVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["totals_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["totals_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["TotalsVisibility"]
         )
     return out
 
 
-def redact_sensitive(value: DataLabelOptions) -> dict[str, Any]:
+def _redact_sensitive(value: DataLabelOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_label_types" in value:
         import capo_quicksight.types.data_label_types
 
         out["data_label_types"] = (
-            capo_quicksight.types.data_label_types.redact_sensitive(
+            capo_quicksight.types.data_label_types._redact_sensitive(
                 value["data_label_types"]
             )
         )

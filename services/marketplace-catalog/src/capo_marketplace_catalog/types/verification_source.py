@@ -9,5 +9,5 @@ VerificationSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VerificationSource:
+def _deserialize_json(data: str) -> VerificationSource:
     return cast(VerificationSource, data)

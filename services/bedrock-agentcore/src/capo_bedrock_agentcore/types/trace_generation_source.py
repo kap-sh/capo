@@ -34,12 +34,12 @@ class TraceGenerationSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TraceGenerationSource) -> dict:
+def _serialize_json(value: TraceGenerationSource) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.trace_source_config
 
     out["sourceConfig"] = (
-        capo_bedrock_agentcore.types.trace_source_config.serialize_json(
+        capo_bedrock_agentcore.types.trace_source_config._serialize_json(
             value["source_config"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: TraceGenerationSource) -> dict:
         import capo_bedrock_agentcore.types.generation_selection
 
         out["selection"] = (
-            capo_bedrock_agentcore.types.generation_selection.serialize_json(
+            capo_bedrock_agentcore.types.generation_selection._serialize_json(
                 value["selection"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: TraceGenerationSource) -> dict:
         import capo_bedrock_agentcore.types.generation_sampling_config
 
         out["sampling"] = (
-            capo_bedrock_agentcore.types.generation_sampling_config.serialize_json(
+            capo_bedrock_agentcore.types.generation_sampling_config._serialize_json(
                 value["sampling"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: TraceGenerationSource) -> dict:
         import capo_bedrock_agentcore.types.ground_truth_config
 
         out["groundTruth"] = (
-            capo_bedrock_agentcore.types.ground_truth_config.serialize_json(
+            capo_bedrock_agentcore.types.ground_truth_config._serialize_json(
                 value["ground_truth"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: TraceGenerationSource) -> dict:
         import capo_bedrock_agentcore.types.redaction_configuration
 
         out["redactionConfiguration"] = (
-            capo_bedrock_agentcore.types.redaction_configuration.serialize_json(
+            capo_bedrock_agentcore.types.redaction_configuration._serialize_json(
                 value["redaction_configuration"]
             )
         )

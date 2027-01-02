@@ -19,7 +19,7 @@ class ReportFrequency(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportFrequency) -> dict:
+def _serialize_aws_json_1_1(value: ReportFrequency) -> dict:
     out: dict = {}
     if "value" in value:
         out["value"] = value["value"]
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(value: ReportFrequency) -> dict:
         import capo_license_manager.types.report_frequency_type
 
         out["period"] = (
-            capo_license_manager.types.report_frequency_type.serialize_aws_json_1_1(
+            capo_license_manager.types.report_frequency_type._serialize_aws_json_1_1(
                 value["period"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReportFrequency:
+def _deserialize_aws_json_1_1(data: dict) -> ReportFrequency:
     out: ReportFrequency = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportFrequency:
         import capo_license_manager.types.report_frequency_type
 
         out["period"] = (
-            capo_license_manager.types.report_frequency_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.report_frequency_type._deserialize_aws_json_1_1(
                 data["period"]
             )
         )

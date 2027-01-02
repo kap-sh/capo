@@ -28,7 +28,7 @@ AnalyzerConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyzerConfiguration) -> dict:
+def _serialize_json(value: AnalyzerConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AnalyzerConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: AnalyzerConfiguration) -> dict:
         import capo_accessanalyzer.types.unused_access_configuration
 
         return {
-            "unusedAccess": capo_accessanalyzer.types.unused_access_configuration.serialize_json(
+            "unusedAccess": capo_accessanalyzer.types.unused_access_configuration._serialize_json(
                 value["unusedAccess"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: AnalyzerConfiguration) -> dict:
         import capo_accessanalyzer.types.internal_access_configuration
 
         return {
-            "internalAccess": capo_accessanalyzer.types.internal_access_configuration.serialize_json(
+            "internalAccess": capo_accessanalyzer.types.internal_access_configuration._serialize_json(
                 value["internalAccess"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: AnalyzerConfiguration) -> dict:
         raise SerializationError("AnalyzerConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> AnalyzerConfiguration:
+def _deserialize_json(data: dict) -> AnalyzerConfiguration:
     if data.get("unusedAccess") is not None:
         import capo_accessanalyzer.types.unused_access_configuration
 
         return {
-            "unusedAccess": capo_accessanalyzer.types.unused_access_configuration.deserialize_json(
+            "unusedAccess": capo_accessanalyzer.types.unused_access_configuration._deserialize_json(
                 data["unusedAccess"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> AnalyzerConfiguration:
         import capo_accessanalyzer.types.internal_access_configuration
 
         return {
-            "internalAccess": capo_accessanalyzer.types.internal_access_configuration.deserialize_json(
+            "internalAccess": capo_accessanalyzer.types.internal_access_configuration._deserialize_json(
                 data["internalAccess"]
             )
         }

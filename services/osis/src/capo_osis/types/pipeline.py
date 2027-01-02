@@ -73,7 +73,7 @@ class Pipeline(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Pipeline:
+def _deserialize_json(data: dict) -> Pipeline:
     out: Pipeline = {}  # type: ignore[typeddict-item]
     if data.get("PipelineName") is not None:
         out["pipeline_name"] = data["PipelineName"]
@@ -90,11 +90,13 @@ def deserialize_json(data: dict) -> Pipeline:
     if data.get("Status") is not None:
         import capo_osis.types.pipeline_status
 
-        out["status"] = capo_osis.types.pipeline_status.deserialize_json(data["Status"])
+        out["status"] = capo_osis.types.pipeline_status._deserialize_json(
+            data["Status"]
+        )
     if data.get("StatusReason") is not None:
         import capo_osis.types.pipeline_status_reason
 
-        out["status_reason"] = capo_osis.types.pipeline_status_reason.deserialize_json(
+        out["status_reason"] = capo_osis.types.pipeline_status_reason._deserialize_json(
             data["StatusReason"]
         )
     if data.get("PipelineConfigurationBody") is not None:
@@ -102,20 +104,20 @@ def deserialize_json(data: dict) -> Pipeline:
     if data.get("CreatedAt") is not None:
         import capo_osis.types.timestamp
 
-        out["created_at"] = capo_osis.types.timestamp.deserialize_json(
+        out["created_at"] = capo_osis.types.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     if data.get("LastUpdatedAt") is not None:
         import capo_osis.types.timestamp
 
-        out["last_updated_at"] = capo_osis.types.timestamp.deserialize_json(
+        out["last_updated_at"] = capo_osis.types.timestamp._deserialize_json(
             data["LastUpdatedAt"]
         )
     if data.get("IngestEndpointUrls") is not None:
         import capo_osis.types.ingest_endpoint_urls_list
 
         out["ingest_endpoint_urls"] = (
-            capo_osis.types.ingest_endpoint_urls_list.deserialize_json(
+            capo_osis.types.ingest_endpoint_urls_list._deserialize_json(
                 data["IngestEndpointUrls"]
             )
         )
@@ -123,27 +125,27 @@ def deserialize_json(data: dict) -> Pipeline:
         import capo_osis.types.log_publishing_options
 
         out["log_publishing_options"] = (
-            capo_osis.types.log_publishing_options.deserialize_json(
+            capo_osis.types.log_publishing_options._deserialize_json(
                 data["LogPublishingOptions"]
             )
         )
     if data.get("VpcEndpoints") is not None:
         import capo_osis.types.vpc_endpoints_list
 
-        out["vpc_endpoints"] = capo_osis.types.vpc_endpoints_list.deserialize_json(
+        out["vpc_endpoints"] = capo_osis.types.vpc_endpoints_list._deserialize_json(
             data["VpcEndpoints"]
         )
     if data.get("BufferOptions") is not None:
         import capo_osis.types.buffer_options
 
-        out["buffer_options"] = capo_osis.types.buffer_options.deserialize_json(
+        out["buffer_options"] = capo_osis.types.buffer_options._deserialize_json(
             data["BufferOptions"]
         )
     if data.get("EncryptionAtRestOptions") is not None:
         import capo_osis.types.encryption_at_rest_options
 
         out["encryption_at_rest_options"] = (
-            capo_osis.types.encryption_at_rest_options.deserialize_json(
+            capo_osis.types.encryption_at_rest_options._deserialize_json(
                 data["EncryptionAtRestOptions"]
             )
         )
@@ -153,7 +155,7 @@ def deserialize_json(data: dict) -> Pipeline:
         import capo_osis.types.service_vpc_endpoints_list
 
         out["service_vpc_endpoints"] = (
-            capo_osis.types.service_vpc_endpoints_list.deserialize_json(
+            capo_osis.types.service_vpc_endpoints_list._deserialize_json(
                 data["ServiceVpcEndpoints"]
             )
         )
@@ -161,14 +163,14 @@ def deserialize_json(data: dict) -> Pipeline:
         import capo_osis.types.pipeline_destination_list
 
         out["destinations"] = (
-            capo_osis.types.pipeline_destination_list.deserialize_json(
+            capo_osis.types.pipeline_destination_list._deserialize_json(
                 data["Destinations"]
             )
         )
     if data.get("Tags") is not None:
         import capo_osis.types.tag_list
 
-        out["tags"] = capo_osis.types.tag_list.deserialize_json(data["Tags"])
+        out["tags"] = capo_osis.types.tag_list._deserialize_json(data["Tags"])
     if data.get("PipelineRoleArn") is not None:
         out["pipeline_role_arn"] = data["PipelineRoleArn"]
     return out

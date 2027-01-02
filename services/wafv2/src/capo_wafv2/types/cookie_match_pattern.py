@@ -19,38 +19,38 @@ class CookieMatchPattern(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CookieMatchPattern) -> dict:
+def _serialize_aws_json_1_1(value: CookieMatchPattern) -> dict:
     out: dict = {}
     if "all" in value:
         import capo_wafv2.types.all
 
-        out["All"] = capo_wafv2.types.all.serialize_aws_json_1_1(value["all"])
+        out["All"] = capo_wafv2.types.all._serialize_aws_json_1_1(value["all"])
     if "included_cookies" in value:
         import capo_wafv2.types.cookie_names
 
-        out["IncludedCookies"] = capo_wafv2.types.cookie_names.serialize_aws_json_1_1(
+        out["IncludedCookies"] = capo_wafv2.types.cookie_names._serialize_aws_json_1_1(
             value["included_cookies"]
         )
     if "excluded_cookies" in value:
         import capo_wafv2.types.cookie_names
 
-        out["ExcludedCookies"] = capo_wafv2.types.cookie_names.serialize_aws_json_1_1(
+        out["ExcludedCookies"] = capo_wafv2.types.cookie_names._serialize_aws_json_1_1(
             value["excluded_cookies"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CookieMatchPattern:
+def _deserialize_aws_json_1_1(data: dict) -> CookieMatchPattern:
     out: CookieMatchPattern = {}  # type: ignore[typeddict-item]
     if data.get("All") is not None:
         import capo_wafv2.types.all
 
-        out["all"] = capo_wafv2.types.all.deserialize_aws_json_1_1(data["All"])
+        out["all"] = capo_wafv2.types.all._deserialize_aws_json_1_1(data["All"])
     if data.get("IncludedCookies") is not None:
         import capo_wafv2.types.cookie_names
 
         out["included_cookies"] = (
-            capo_wafv2.types.cookie_names.deserialize_aws_json_1_1(
+            capo_wafv2.types.cookie_names._deserialize_aws_json_1_1(
                 data["IncludedCookies"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> CookieMatchPattern:
         import capo_wafv2.types.cookie_names
 
         out["excluded_cookies"] = (
-            capo_wafv2.types.cookie_names.deserialize_aws_json_1_1(
+            capo_wafv2.types.cookie_names._deserialize_aws_json_1_1(
                 data["ExcludedCookies"]
             )
         )

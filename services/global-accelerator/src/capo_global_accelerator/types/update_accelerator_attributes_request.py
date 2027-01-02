@@ -27,7 +27,7 @@ class UpdateAcceleratorAttributesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAcceleratorAttributesRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAcceleratorAttributesRequest) -> dict:
     out: dict = {}
     out["AcceleratorArn"] = value["accelerator_arn"]
     if "flow_logs_enabled" in value:

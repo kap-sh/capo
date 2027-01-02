@@ -45,7 +45,7 @@ class GetStateTemplateResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
     out: GetStateTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
         import capo_iotfleetwise.types.state_template_properties
 
         out["state_template_properties"] = (
-            capo_iotfleetwise.types.state_template_properties.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_properties._deserialize_aws_json_1_0(
                 data["stateTemplateProperties"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
         import capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list
 
         out["data_extra_dimensions"] = (
-            capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_data_extra_dimension_node_path_list._deserialize_aws_json_1_0(
                 data["dataExtraDimensions"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
         import capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list
 
         out["metadata_extra_dimensions"] = (
-            capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.state_template_metadata_extra_dimension_node_path_list._deserialize_aws_json_1_0(
                 data["metadataExtraDimensions"]
             )
         )
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["creation_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["creationTime"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetStateTemplateResponse:
         import capo_iotfleetwise.types.timestamp
 
         out["last_modification_time"] = (
-            capo_iotfleetwise.types.timestamp.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.timestamp._deserialize_aws_json_1_0(
                 data["lastModificationTime"]
             )
         )

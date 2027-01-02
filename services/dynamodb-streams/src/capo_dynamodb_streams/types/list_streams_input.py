@@ -24,7 +24,7 @@ class ListStreamsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListStreamsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListStreamsInput) -> dict:
     out: dict = {}
     if "table_name" in value:
         out["TableName"] = value["table_name"]

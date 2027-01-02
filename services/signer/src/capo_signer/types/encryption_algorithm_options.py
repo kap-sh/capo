@@ -17,13 +17,13 @@ class EncryptionAlgorithmOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EncryptionAlgorithmOptions:
+def _deserialize_json(data: dict) -> EncryptionAlgorithmOptions:
     out: EncryptionAlgorithmOptions = {}  # type: ignore[typeddict-item]
     if data.get("allowedValues") is not None:
         import capo_signer.types.encryption_algorithms
 
         out["allowed_values"] = (
-            capo_signer.types.encryption_algorithms.deserialize_json(
+            capo_signer.types.encryption_algorithms._deserialize_json(
                 data["allowedValues"]
             )
         )
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> EncryptionAlgorithmOptions:
     if data.get("defaultValue") is not None:
         import capo_signer.types.encryption_algorithm
 
-        out["default_value"] = capo_signer.types.encryption_algorithm.deserialize_json(
+        out["default_value"] = capo_signer.types.encryption_algorithm._deserialize_json(
             data["defaultValue"]
         )
     else:

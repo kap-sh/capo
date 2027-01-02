@@ -37,15 +37,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "GlobalReplicationGroupNotFoundFault":
-            raise capo_elasticache.errors.global_replication_group_not_found_fault.GlobalReplicationGroupNotFoundFault.from_query(
+            raise capo_elasticache.errors.global_replication_group_not_found_fault.GlobalReplicationGroupNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidGlobalReplicationGroupState":
-            raise capo_elasticache.errors.invalid_global_replication_group_state_fault.InvalidGlobalReplicationGroupStateFault.from_query(
+            raise capo_elasticache.errors.invalid_global_replication_group_state_fault.InvalidGlobalReplicationGroupStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidParameterValue":
-            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_query(
+            raise capo_elasticache.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
 ) -> capo_elasticache.types.modify_global_replication_group_result.ModifyGlobalReplicationGroupResult:
     root = fromstring(response.read())
     result = root.find("ModifyGlobalReplicationGroupResult")
-    out: capo_elasticache.types.modify_global_replication_group_result.ModifyGlobalReplicationGroupResult = capo_elasticache.types.modify_global_replication_group_result.deserialize_query(
+    out: capo_elasticache.types.modify_global_replication_group_result.ModifyGlobalReplicationGroupResult = capo_elasticache.types.modify_global_replication_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -68,7 +68,7 @@ async def async_handle_response(
 ) -> capo_elasticache.types.modify_global_replication_group_result.ModifyGlobalReplicationGroupResult:
     root = fromstring(await response.aread())
     result = root.find("ModifyGlobalReplicationGroupResult")
-    out: capo_elasticache.types.modify_global_replication_group_result.ModifyGlobalReplicationGroupResult = capo_elasticache.types.modify_global_replication_group_result.deserialize_query(
+    out: capo_elasticache.types.modify_global_replication_group_result.ModifyGlobalReplicationGroupResult = capo_elasticache.types.modify_global_replication_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -120,7 +120,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyGlobalReplicationGroup"))
     pairs.append(("Version", "2015-02-02"))
-    capo_elasticache.types.modify_global_replication_group_message.serialize_query(
+    capo_elasticache.types.modify_global_replication_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

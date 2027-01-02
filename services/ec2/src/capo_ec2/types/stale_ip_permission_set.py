@@ -13,19 +13,19 @@ StaleIpPermissionSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> StaleIpPermissionSet:
+def _deserialize_ec2_query(el: Element) -> StaleIpPermissionSet:
     import capo_ec2.types.stale_ip_permission
 
     out: StaleIpPermissionSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.stale_ip_permission.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.stale_ip_permission._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> StaleIpPermissionSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> StaleIpPermissionSet:
     import capo_ec2.types.stale_ip_permission
 
     out: StaleIpPermissionSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.stale_ip_permission.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.stale_ip_permission._deserialize_ec2_query(child))
     return out

@@ -17,7 +17,7 @@ class ApprovalStateChangedEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApprovalStateChangedEventMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ApprovalStateChangedEventMetadata:
     out: ApprovalStateChangedEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("revisionId") is not None:
         out["revision_id"] = data["revisionId"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApprovalStateChangedEventMetadata:
         import capo_codecommit.types.approval_state
 
         out["approval_status"] = (
-            capo_codecommit.types.approval_state.deserialize_aws_json_1_1(
+            capo_codecommit.types.approval_state._deserialize_aws_json_1_1(
                 data["approvalStatus"]
             )
         )

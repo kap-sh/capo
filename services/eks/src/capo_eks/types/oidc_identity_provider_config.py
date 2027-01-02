@@ -39,7 +39,7 @@ class OidcIdentityProviderConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OidcIdentityProviderConfig:
+def _deserialize_json(data: dict) -> OidcIdentityProviderConfig:
     out: OidcIdentityProviderConfig = {}  # type: ignore[typeddict-item]
     if data.get("identityProviderConfigName") is not None:
         out["identity_provider_config_name"] = data["identityProviderConfigName"]
@@ -62,15 +62,15 @@ def deserialize_json(data: dict) -> OidcIdentityProviderConfig:
     if data.get("requiredClaims") is not None:
         import capo_eks.types.required_claims_map
 
-        out["required_claims"] = capo_eks.types.required_claims_map.deserialize_json(
+        out["required_claims"] = capo_eks.types.required_claims_map._deserialize_json(
             data["requiredClaims"]
         )
     if data.get("tags") is not None:
         import capo_eks.types.tag_map
 
-        out["tags"] = capo_eks.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_eks.types.tag_map._deserialize_json(data["tags"])
     if data.get("status") is not None:
         import capo_eks.types.config_status
 
-        out["status"] = capo_eks.types.config_status.deserialize_json(data["status"])
+        out["status"] = capo_eks.types.config_status._deserialize_json(data["status"])
     return out

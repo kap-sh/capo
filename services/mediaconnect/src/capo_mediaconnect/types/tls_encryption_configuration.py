@@ -21,7 +21,7 @@ TlsEncryptionConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TlsEncryptionConfiguration) -> dict:
+def _serialize_json(value: TlsEncryptionConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TlsEncryptionConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: TlsEncryptionConfiguration) -> dict:
         import capo_mediaconnect.types.public_tls_encryption_configuration
 
         return {
-            "public": capo_mediaconnect.types.public_tls_encryption_configuration.serialize_json(
+            "public": capo_mediaconnect.types.public_tls_encryption_configuration._serialize_json(
                 value["Public"]
             )
         }
@@ -38,12 +38,12 @@ def serialize_json(value: TlsEncryptionConfiguration) -> dict:
         raise SerializationError("TlsEncryptionConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> TlsEncryptionConfiguration:
+def _deserialize_json(data: dict) -> TlsEncryptionConfiguration:
     if data.get("public") is not None:
         import capo_mediaconnect.types.public_tls_encryption_configuration
 
         return {
-            "Public": capo_mediaconnect.types.public_tls_encryption_configuration.deserialize_json(
+            "Public": capo_mediaconnect.types.public_tls_encryption_configuration._deserialize_json(
                 data["public"]
             )
         }

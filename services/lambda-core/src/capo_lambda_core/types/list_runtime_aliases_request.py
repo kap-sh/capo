@@ -18,6 +18,6 @@ class ListRuntimeAliasesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRuntimeAliasesRequest) -> dict:
+def _serialize_json(value: ListRuntimeAliasesRequest) -> dict:
     out: dict = {}
     return out

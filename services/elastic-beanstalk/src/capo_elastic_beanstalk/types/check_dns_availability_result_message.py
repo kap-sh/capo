@@ -23,7 +23,7 @@ class CheckDNSAvailabilityResultMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CheckDNSAvailabilityResultMessage:
+def _deserialize_query(el: Element) -> CheckDNSAvailabilityResultMessage:
     out: CheckDNSAvailabilityResultMessage = {}  # type: ignore[typeddict-item]
     child_available = el.find("Available")
     if child_available is not None:

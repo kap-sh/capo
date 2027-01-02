@@ -21,13 +21,13 @@ class UpdateCodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCodeConfiguration) -> dict:
+def _serialize_json(value: UpdateCodeConfiguration) -> dict:
     out: dict = {}
     if "source_configuration" in value:
         import capo_continuum.types.environment_source_configuration
 
         out["sourceConfiguration"] = (
-            capo_continuum.types.environment_source_configuration.serialize_json(
+            capo_continuum.types.environment_source_configuration._serialize_json(
                 value["source_configuration"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateCodeConfiguration) -> dict:
         import capo_continuum.types.environment_configuration
 
         out["environmentConfiguration"] = (
-            capo_continuum.types.environment_configuration.serialize_json(
+            capo_continuum.types.environment_configuration._serialize_json(
                 value["environment_configuration"]
             )
         )

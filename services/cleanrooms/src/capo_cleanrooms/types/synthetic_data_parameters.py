@@ -23,7 +23,7 @@ SyntheticDataParameters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SyntheticDataParameters) -> dict:
+def _serialize_json(value: SyntheticDataParameters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SyntheticDataParameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: SyntheticDataParameters) -> dict:
         import capo_cleanrooms.types.ml_synthetic_data_parameters
 
         return {
-            "mlSyntheticDataParameters": capo_cleanrooms.types.ml_synthetic_data_parameters.serialize_json(
+            "mlSyntheticDataParameters": capo_cleanrooms.types.ml_synthetic_data_parameters._serialize_json(
                 value["mlSyntheticDataParameters"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: SyntheticDataParameters) -> dict:
         raise SerializationError("SyntheticDataParameters: no variant present")
 
 
-def deserialize_json(data: dict) -> SyntheticDataParameters:
+def _deserialize_json(data: dict) -> SyntheticDataParameters:
     if data.get("mlSyntheticDataParameters") is not None:
         import capo_cleanrooms.types.ml_synthetic_data_parameters
 
         return {
-            "mlSyntheticDataParameters": capo_cleanrooms.types.ml_synthetic_data_parameters.deserialize_json(
+            "mlSyntheticDataParameters": capo_cleanrooms.types.ml_synthetic_data_parameters._deserialize_json(
                 data["mlSyntheticDataParameters"]
             )
         }

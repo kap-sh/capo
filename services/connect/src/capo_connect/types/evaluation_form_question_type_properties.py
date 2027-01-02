@@ -40,7 +40,7 @@ EvaluationFormQuestionTypeProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormQuestionTypeProperties) -> dict:
+def _serialize_json(value: EvaluationFormQuestionTypeProperties) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluationFormQuestionTypeProperties: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -49,7 +49,7 @@ def serialize_json(value: EvaluationFormQuestionTypeProperties) -> dict:
         import capo_connect.types.evaluation_form_numeric_question_properties
 
         return {
-            "Numeric": capo_connect.types.evaluation_form_numeric_question_properties.serialize_json(
+            "Numeric": capo_connect.types.evaluation_form_numeric_question_properties._serialize_json(
                 value["Numeric"]
             )
         }
@@ -57,7 +57,7 @@ def serialize_json(value: EvaluationFormQuestionTypeProperties) -> dict:
         import capo_connect.types.evaluation_form_single_select_question_properties
 
         return {
-            "SingleSelect": capo_connect.types.evaluation_form_single_select_question_properties.serialize_json(
+            "SingleSelect": capo_connect.types.evaluation_form_single_select_question_properties._serialize_json(
                 value["SingleSelect"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: EvaluationFormQuestionTypeProperties) -> dict:
         import capo_connect.types.evaluation_form_text_question_properties
 
         return {
-            "Text": capo_connect.types.evaluation_form_text_question_properties.serialize_json(
+            "Text": capo_connect.types.evaluation_form_text_question_properties._serialize_json(
                 value["Text"]
             )
         }
@@ -73,7 +73,7 @@ def serialize_json(value: EvaluationFormQuestionTypeProperties) -> dict:
         import capo_connect.types.evaluation_form_multi_select_question_properties
 
         return {
-            "MultiSelect": capo_connect.types.evaluation_form_multi_select_question_properties.serialize_json(
+            "MultiSelect": capo_connect.types.evaluation_form_multi_select_question_properties._serialize_json(
                 value["MultiSelect"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_json(value: EvaluationFormQuestionTypeProperties) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> EvaluationFormQuestionTypeProperties:
+def _deserialize_json(data: dict) -> EvaluationFormQuestionTypeProperties:
     if data.get("Numeric") is not None:
         import capo_connect.types.evaluation_form_numeric_question_properties
 
         return {
-            "Numeric": capo_connect.types.evaluation_form_numeric_question_properties.deserialize_json(
+            "Numeric": capo_connect.types.evaluation_form_numeric_question_properties._deserialize_json(
                 data["Numeric"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestionTypeProperties:
         import capo_connect.types.evaluation_form_single_select_question_properties
 
         return {
-            "SingleSelect": capo_connect.types.evaluation_form_single_select_question_properties.deserialize_json(
+            "SingleSelect": capo_connect.types.evaluation_form_single_select_question_properties._deserialize_json(
                 data["SingleSelect"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestionTypeProperties:
         import capo_connect.types.evaluation_form_text_question_properties
 
         return {
-            "Text": capo_connect.types.evaluation_form_text_question_properties.deserialize_json(
+            "Text": capo_connect.types.evaluation_form_text_question_properties._deserialize_json(
                 data["Text"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> EvaluationFormQuestionTypeProperties:
         import capo_connect.types.evaluation_form_multi_select_question_properties
 
         return {
-            "MultiSelect": capo_connect.types.evaluation_form_multi_select_question_properties.deserialize_json(
+            "MultiSelect": capo_connect.types.evaluation_form_multi_select_question_properties._deserialize_json(
                 data["MultiSelect"]
             )
         }

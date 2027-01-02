@@ -9,7 +9,7 @@ Jobs: TypeAlias = list["capo_workmail.types.mailbox_export_job.MailboxExportJob"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Jobs:
+def _deserialize_aws_json_1_1(data: list) -> Jobs:
     import capo_workmail.types.mailbox_export_job
 
     out: Jobs = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> Jobs:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.mailbox_export_job.deserialize_aws_json_1_1(item)
+            capo_workmail.types.mailbox_export_job._deserialize_aws_json_1_1(item)
         )
     return out

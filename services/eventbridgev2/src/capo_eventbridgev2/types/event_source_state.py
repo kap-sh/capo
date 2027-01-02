@@ -15,5 +15,5 @@ EventSourceState: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> EventSourceState:
+def _deserialize_cbor(data: str) -> EventSourceState:
     return cast(EventSourceState, data)

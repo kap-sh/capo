@@ -27,7 +27,7 @@ class GetFlagRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetFlagRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetFlagRequest) -> dict:
     out: dict = {}
     out["application"] = value["application"]
     out["environment"] = value["environment"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: GetFlagRequest) -> dict:
         import capo_appconfigcloudextension.types.request_context
 
         out["context"] = (
-            capo_appconfigcloudextension.types.request_context.serialize_aws_json_1_1(
+            capo_appconfigcloudextension.types.request_context._serialize_aws_json_1_1(
                 value["context"]
             )
         )

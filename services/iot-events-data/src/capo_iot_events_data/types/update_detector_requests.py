@@ -11,12 +11,12 @@ UpdateDetectorRequests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDetectorRequests) -> list:
+def _serialize_json(value: UpdateDetectorRequests) -> list:
     import capo_iot_events_data.types.update_detector_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_events_data.types.update_detector_request.serialize_json(item)
+            capo_iot_events_data.types.update_detector_request._serialize_json(item)
         )
     return out

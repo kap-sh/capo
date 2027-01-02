@@ -19,7 +19,7 @@ class ServerSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServerSummary:
+def _deserialize_json(data: dict) -> ServerSummary:
     out: ServerSummary = {}  # type: ignore[typeddict-item]
     if data.get("ServerOsType") is not None:
         out["server_os_type"] = data["ServerOsType"]

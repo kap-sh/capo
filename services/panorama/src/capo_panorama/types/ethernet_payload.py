@@ -19,21 +19,21 @@ class EthernetPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EthernetPayload) -> dict:
+def _serialize_json(value: EthernetPayload) -> dict:
     out: dict = {}
     out["ConnectionType"] = value["connection_type"]
     if "static_ip_connection_info" in value:
         import capo_panorama.types.static_ip_connection_info
 
         out["StaticIpConnectionInfo"] = (
-            capo_panorama.types.static_ip_connection_info.serialize_json(
+            capo_panorama.types.static_ip_connection_info._serialize_json(
                 value["static_ip_connection_info"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EthernetPayload:
+def _deserialize_json(data: dict) -> EthernetPayload:
     out: EthernetPayload = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionType") is not None:
         out["connection_type"] = data["ConnectionType"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> EthernetPayload:
         import capo_panorama.types.static_ip_connection_info
 
         out["static_ip_connection_info"] = (
-            capo_panorama.types.static_ip_connection_info.deserialize_json(
+            capo_panorama.types.static_ip_connection_info._deserialize_json(
                 data["StaticIpConnectionInfo"]
             )
         )

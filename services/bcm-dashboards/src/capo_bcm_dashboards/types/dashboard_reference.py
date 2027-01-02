@@ -28,7 +28,7 @@ class DashboardReference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DashboardReference:
+def _deserialize_aws_json_1_0(data: dict) -> DashboardReference:
     out: DashboardReference = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -43,8 +43,10 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardReference:
     if data.get("type") is not None:
         import capo_bcm_dashboards.types.dashboard_type
 
-        out["type"] = capo_bcm_dashboards.types.dashboard_type.deserialize_aws_json_1_0(
-            data["type"]
+        out["type"] = (
+            capo_bcm_dashboards.types.dashboard_type._deserialize_aws_json_1_0(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -56,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardReference:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["created_at"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -68,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> DashboardReference:
         import capo_bcm_dashboards.types.generic_time_stamp
 
         out["updated_at"] = (
-            capo_bcm_dashboards.types.generic_time_stamp.deserialize_aws_json_1_0(
+            capo_bcm_dashboards.types.generic_time_stamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )

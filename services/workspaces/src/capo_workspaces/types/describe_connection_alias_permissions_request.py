@@ -20,7 +20,7 @@ class DescribeConnectionAliasPermissionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionAliasPermissionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConnectionAliasPermissionsRequest) -> dict:
     out: dict = {}
     out["AliasId"] = value["alias_id"]
     if "next_token" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DescribeConnectionAliasPermissionsRequest) -> 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConnectionAliasPermissionsRequest) -> dict:
+def _serialize_cbor(value: DescribeConnectionAliasPermissionsRequest) -> dict:
     out: dict = {}
     out["AliasId"] = value["alias_id"]
     if "next_token" in value:

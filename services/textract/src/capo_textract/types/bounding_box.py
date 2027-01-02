@@ -20,7 +20,7 @@ class BoundingBox(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BoundingBox:
+def _deserialize_aws_json_1_1(data: dict) -> BoundingBox:
     out: BoundingBox = {}  # type: ignore[typeddict-item]
     if data.get("Width") is not None:
         out["width"] = float(data["Width"])
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> BoundingBox:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> BoundingBox:
+def _deserialize_cbor(data: dict) -> BoundingBox:
     out: BoundingBox = {}  # type: ignore[typeddict-item]
     if data.get("Width") is not None:
         out["width"] = float(data["Width"])

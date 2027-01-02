@@ -11,7 +11,7 @@ InputSourceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> InputSourceSummaryList:
+def _deserialize_json(data: list) -> InputSourceSummaryList:
     import capo_resiliencehubv2.types.input_source_summary
 
     out: InputSourceSummaryList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> InputSourceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.input_source_summary.deserialize_json(item)
+            capo_resiliencehubv2.types.input_source_summary._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: InputSourceSummaryList) -> list[Any]:
+def _redact_sensitive(value: InputSourceSummaryList) -> list[Any]:
     import capo_resiliencehubv2.types.input_source_summary
 
     return [
-        capo_resiliencehubv2.types.input_source_summary.redact_sensitive(item)
+        capo_resiliencehubv2.types.input_source_summary._redact_sensitive(item)
         for item in value
     ]

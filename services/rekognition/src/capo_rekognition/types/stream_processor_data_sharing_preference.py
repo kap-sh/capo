@@ -14,13 +14,13 @@ class StreamProcessorDataSharingPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamProcessorDataSharingPreference) -> dict:
+def _serialize_aws_json_1_1(value: StreamProcessorDataSharingPreference) -> dict:
     out: dict = {}
     out["OptIn"] = value.get("opt_in", False)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamProcessorDataSharingPreference:
+def _deserialize_aws_json_1_1(data: dict) -> StreamProcessorDataSharingPreference:
     out: StreamProcessorDataSharingPreference = {}  # type: ignore[typeddict-item]
     if data.get("OptIn") is not None:
         out["opt_in"] = data["OptIn"]

@@ -94,7 +94,7 @@ class CollectionGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.create_collection_group_request.CreateCollectionGroupRequest = {
@@ -164,7 +164,7 @@ class CollectionGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.update_collection_group_request.UpdateCollectionGroupRequest = {
@@ -223,7 +223,7 @@ class CollectionGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCollectionGroup")
         )
         input_: capo_opensearchserverless.types.delete_collection_group_request.DeleteCollectionGroupRequest = {
@@ -274,7 +274,7 @@ class CollectionGroup:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollectionGroups")
         )
         input_: capo_opensearchserverless.types.list_collection_groups_request.ListCollectionGroupsRequest = {}
@@ -348,7 +348,7 @@ class AsyncCollectionGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.create_collection_group_request.CreateCollectionGroupRequest = {
@@ -419,7 +419,7 @@ class AsyncCollectionGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateCollectionGroup")
         )
         input_: capo_opensearchserverless.types.update_collection_group_request.UpdateCollectionGroupRequest = {
@@ -479,7 +479,7 @@ class AsyncCollectionGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteCollectionGroup")
         )
         input_: capo_opensearchserverless.types.delete_collection_group_request.DeleteCollectionGroupRequest = {
@@ -531,7 +531,7 @@ class AsyncCollectionGroup:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListCollectionGroups")
         )
         input_: capo_opensearchserverless.types.list_collection_groups_request.ListCollectionGroupsRequest = {}

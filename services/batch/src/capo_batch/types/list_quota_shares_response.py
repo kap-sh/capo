@@ -17,12 +17,12 @@ class ListQuotaSharesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQuotaSharesResponse:
+def _deserialize_json(data: dict) -> ListQuotaSharesResponse:
     out: ListQuotaSharesResponse = {}  # type: ignore[typeddict-item]
     if data.get("quotaShares") is not None:
         import capo_batch.types.quota_share_list
 
-        out["quota_shares"] = capo_batch.types.quota_share_list.deserialize_json(
+        out["quota_shares"] = capo_batch.types.quota_share_list._deserialize_json(
             data["quotaShares"]
         )
     if data.get("nextToken") is not None:

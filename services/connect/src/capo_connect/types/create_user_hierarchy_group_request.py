@@ -25,7 +25,7 @@ class CreateUserHierarchyGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateUserHierarchyGroupRequest) -> dict:
+def _serialize_json(value: CreateUserHierarchyGroupRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "parent_group_id" in value:
@@ -33,5 +33,5 @@ def serialize_json(value: CreateUserHierarchyGroupRequest) -> dict:
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

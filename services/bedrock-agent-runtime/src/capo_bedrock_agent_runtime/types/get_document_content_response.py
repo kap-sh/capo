@@ -18,7 +18,7 @@ class GetDocumentContentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDocumentContentResponse:
+def _deserialize_json(data: dict) -> GetDocumentContentResponse:
     out: GetDocumentContentResponse = {}  # type: ignore[typeddict-item]
     if data.get("mimeType") is not None:
         out["mime_type"] = data["mimeType"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GetDocumentContentResponse:
     return out
 
 
-def redact_sensitive(value: GetDocumentContentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDocumentContentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "presigned_url" in value:
         out["presigned_url"] = "*** Sensitive Data Redacted ***"

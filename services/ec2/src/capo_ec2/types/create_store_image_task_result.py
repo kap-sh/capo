@@ -16,7 +16,7 @@ class CreateStoreImageTaskResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateStoreImageTaskResult:
+def _deserialize_ec2_query(el: Element) -> CreateStoreImageTaskResult:
     out: CreateStoreImageTaskResult = {}  # type: ignore[typeddict-item]
     child_object_key = el.find("objectKey")
     if child_object_key is not None:

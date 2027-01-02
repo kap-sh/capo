@@ -9,12 +9,12 @@ LogGroupSummaries: TypeAlias = list["capo_m2.types.log_group_summary.LogGroupSum
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LogGroupSummaries:
+def _deserialize_json(data: list) -> LogGroupSummaries:
     import capo_m2.types.log_group_summary
 
     out: LogGroupSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_m2.types.log_group_summary.deserialize_json(item))
+        out.append(capo_m2.types.log_group_summary._deserialize_json(item))
     return out

@@ -18,19 +18,21 @@ class StorageLensTableDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageLensTableDestination) -> dict:
+def _serialize_json(value: StorageLensTableDestination) -> dict:
     out: dict = {}
     out["isEnabled"] = value["is_enabled"]
     if "encryption" in value:
         import capo_s3tables.types.encryption_configuration
 
-        out["encryption"] = capo_s3tables.types.encryption_configuration.serialize_json(
-            value["encryption"]
+        out["encryption"] = (
+            capo_s3tables.types.encryption_configuration._serialize_json(
+                value["encryption"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StorageLensTableDestination:
+def _deserialize_json(data: dict) -> StorageLensTableDestination:
     out: StorageLensTableDestination = {}  # type: ignore[typeddict-item]
     if data.get("isEnabled") is not None:
         out["is_enabled"] = data["isEnabled"]
@@ -40,7 +42,7 @@ def deserialize_json(data: dict) -> StorageLensTableDestination:
         import capo_s3tables.types.encryption_configuration
 
         out["encryption"] = (
-            capo_s3tables.types.encryption_configuration.deserialize_json(
+            capo_s3tables.types.encryption_configuration._deserialize_json(
                 data["encryption"]
             )
         )

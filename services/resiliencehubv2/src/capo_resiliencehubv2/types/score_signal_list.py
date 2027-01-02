@@ -9,12 +9,12 @@ ScoreSignalList: TypeAlias = list["capo_resiliencehubv2.types.score_signal.Score
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ScoreSignalList:
+def _deserialize_json(data: list) -> ScoreSignalList:
     import capo_resiliencehubv2.types.score_signal
 
     out: ScoreSignalList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resiliencehubv2.types.score_signal.deserialize_json(item))
+        out.append(capo_resiliencehubv2.types.score_signal._deserialize_json(item))
     return out

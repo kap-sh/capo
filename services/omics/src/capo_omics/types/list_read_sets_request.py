@@ -22,10 +22,12 @@ class ListReadSetsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListReadSetsRequest) -> dict:
+def _serialize_json(value: ListReadSetsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_omics.types.read_set_filter
 
-        out["filter"] = capo_omics.types.read_set_filter.serialize_json(value["filter"])
+        out["filter"] = capo_omics.types.read_set_filter._serialize_json(
+            value["filter"]
+        )
     return out

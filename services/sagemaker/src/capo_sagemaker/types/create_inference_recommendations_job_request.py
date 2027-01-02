@@ -47,7 +47,7 @@ class CreateInferenceRecommendationsJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateInferenceRecommendationsJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateInferenceRecommendationsJobRequest) -> dict:
     out: dict = {}
     if "job_name" in value:
         out["JobName"] = value["job_name"]
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: CreateInferenceRecommendationsJobRequest) -> d
         import capo_sagemaker.types.recommendation_job_type
 
         out["JobType"] = (
-            capo_sagemaker.types.recommendation_job_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_type._serialize_aws_json_1_1(
                 value["job_type"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: CreateInferenceRecommendationsJobRequest) -> d
         import capo_sagemaker.types.recommendation_job_input_config
 
         out["InputConfig"] = (
-            capo_sagemaker.types.recommendation_job_input_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_input_config._serialize_aws_json_1_1(
                 value["input_config"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_1(value: CreateInferenceRecommendationsJobRequest) -> d
         import capo_sagemaker.types.recommendation_job_stopping_conditions
 
         out["StoppingConditions"] = (
-            capo_sagemaker.types.recommendation_job_stopping_conditions.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_stopping_conditions._serialize_aws_json_1_1(
                 value["stopping_conditions"]
             )
         )
@@ -83,14 +83,14 @@ def serialize_aws_json_1_1(value: CreateInferenceRecommendationsJobRequest) -> d
         import capo_sagemaker.types.recommendation_job_output_config
 
         out["OutputConfig"] = (
-            capo_sagemaker.types.recommendation_job_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.recommendation_job_output_config._serialize_aws_json_1_1(
                 value["output_config"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

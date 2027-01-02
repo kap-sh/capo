@@ -43,7 +43,7 @@ class CreateRuleInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRuleInput) -> dict:
+def _serialize_json(value: CreateRuleInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -51,13 +51,13 @@ def serialize_json(value: CreateRuleInput) -> dict:
     import capo_network_security_manager.types.rule_firewall_type
 
     out["firewallType"] = (
-        capo_network_security_manager.types.rule_firewall_type.serialize_json(
+        capo_network_security_manager.types.rule_firewall_type._serialize_json(
             value["firewall_type"]
         )
     )
     import capo_network_security_manager.types.rule_type
 
-    out["ruleType"] = capo_network_security_manager.types.rule_type.serialize_json(
+    out["ruleType"] = capo_network_security_manager.types.rule_type._serialize_json(
         value["rule_type"]
     )
     if "rule_description" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: CreateRuleInput) -> dict:
     if "tags" in value:
         import capo_network_security_manager.types.tag_map
 
-        out["tags"] = capo_network_security_manager.types.tag_map.serialize_json(
+        out["tags"] = capo_network_security_manager.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

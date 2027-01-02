@@ -16,7 +16,7 @@ class AwsEc2VpcPeeringConnectionStatusDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2VpcPeeringConnectionStatusDetails) -> dict:
+def _serialize_json(value: AwsEc2VpcPeeringConnectionStatusDetails) -> dict:
     out: dict = {}
     if "code" in value:
         out["Code"] = value["code"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsEc2VpcPeeringConnectionStatusDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionStatusDetails:
+def _deserialize_json(data: dict) -> AwsEc2VpcPeeringConnectionStatusDetails:
     out: AwsEc2VpcPeeringConnectionStatusDetails = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

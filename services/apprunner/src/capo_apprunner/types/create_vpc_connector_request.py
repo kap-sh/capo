@@ -22,24 +22,26 @@ class CreateVpcConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateVpcConnectorRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateVpcConnectorRequest) -> dict:
     out: dict = {}
     out["VpcConnectorName"] = value["vpc_connector_name"]
     import capo_apprunner.types.string_list
 
-    out["Subnets"] = capo_apprunner.types.string_list.serialize_aws_json_1_0(
+    out["Subnets"] = capo_apprunner.types.string_list._serialize_aws_json_1_0(
         value["subnets"]
     )
     if "security_groups" in value:
         import capo_apprunner.types.string_list
 
-        out["SecurityGroups"] = capo_apprunner.types.string_list.serialize_aws_json_1_0(
-            value["security_groups"]
+        out["SecurityGroups"] = (
+            capo_apprunner.types.string_list._serialize_aws_json_1_0(
+                value["security_groups"]
+            )
         )
     if "tags" in value:
         import capo_apprunner.types.tag_list
 
-        out["Tags"] = capo_apprunner.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_apprunner.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     return out

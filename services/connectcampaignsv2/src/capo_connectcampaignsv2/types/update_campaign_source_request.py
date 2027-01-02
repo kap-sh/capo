@@ -15,9 +15,11 @@ class UpdateCampaignSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignSourceRequest) -> dict:
+def _serialize_json(value: UpdateCampaignSourceRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.source
 
-    out["source"] = capo_connectcampaignsv2.types.source.serialize_json(value["source"])
+    out["source"] = capo_connectcampaignsv2.types.source._serialize_json(
+        value["source"]
+    )
     return out

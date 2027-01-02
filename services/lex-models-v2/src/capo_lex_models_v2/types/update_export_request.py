@@ -19,14 +19,14 @@ class UpdateExportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateExportRequest) -> dict:
+def _serialize_json(value: UpdateExportRequest) -> dict:
     out: dict = {}
     if "file_password" in value:
         out["filePassword"] = value["file_password"]
     return out
 
 
-def redact_sensitive(value: UpdateExportRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateExportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "file_password" in value:
         out["file_password"] = "*** Sensitive Data Redacted ***"

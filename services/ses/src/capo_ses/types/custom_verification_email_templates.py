@@ -13,18 +13,18 @@ CustomVerificationEmailTemplates: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CustomVerificationEmailTemplates:
+def _deserialize_query(el: Element) -> CustomVerificationEmailTemplates:
     import capo_ses.types.custom_verification_email_template
 
     out: CustomVerificationEmailTemplates = []
     for child in el.findall("member"):
         out.append(
-            capo_ses.types.custom_verification_email_template.deserialize_query(child)
+            capo_ses.types.custom_verification_email_template._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> CustomVerificationEmailTemplates:
     import capo_ses.types.custom_verification_email_template
@@ -32,6 +32,6 @@ def deserialize_query_flat(
     out: CustomVerificationEmailTemplates = []
     for child in parent.findall(tag):
         out.append(
-            capo_ses.types.custom_verification_email_template.deserialize_query(child)
+            capo_ses.types.custom_verification_email_template._deserialize_query(child)
         )
     return out

@@ -21,7 +21,7 @@ EncryptionKeyConfigurationInput: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionKeyConfigurationInput) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionKeyConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EncryptionKeyConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: EncryptionKeyConfigurationInput) -> dict:
         import capo_odb.types.aws_encryption_key_configuration_input
 
         return {
-            "awsEncryptionKey": capo_odb.types.aws_encryption_key_configuration_input.serialize_aws_json_1_0(
+            "awsEncryptionKey": capo_odb.types.aws_encryption_key_configuration_input._serialize_aws_json_1_0(
                 value["awsEncryptionKey"]
             )
         }

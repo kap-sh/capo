@@ -21,13 +21,13 @@ class SearchVocabulariesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchVocabulariesResponse:
+def _deserialize_json(data: dict) -> SearchVocabulariesResponse:
     out: SearchVocabulariesResponse = {}  # type: ignore[typeddict-item]
     if data.get("VocabularySummaryList") is not None:
         import capo_connect.types.vocabulary_summary_list
 
         out["vocabulary_summary_list"] = (
-            capo_connect.types.vocabulary_summary_list.deserialize_json(
+            capo_connect.types.vocabulary_summary_list._deserialize_json(
                 data["VocabularySummaryList"]
             )
         )

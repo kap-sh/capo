@@ -23,7 +23,7 @@ class AwsEcsServiceServiceRegistriesDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsServiceServiceRegistriesDetails) -> dict:
+def _serialize_json(value: AwsEcsServiceServiceRegistriesDetails) -> dict:
     out: dict = {}
     if "container_name" in value:
         out["ContainerName"] = value["container_name"]
@@ -36,7 +36,7 @@ def serialize_json(value: AwsEcsServiceServiceRegistriesDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEcsServiceServiceRegistriesDetails:
+def _deserialize_json(data: dict) -> AwsEcsServiceServiceRegistriesDetails:
     out: AwsEcsServiceServiceRegistriesDetails = {}  # type: ignore[typeddict-item]
     if data.get("ContainerName") is not None:
         out["container_name"] = data["ContainerName"]

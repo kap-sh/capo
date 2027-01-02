@@ -26,7 +26,7 @@ class CreateUserPoolDomainResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolDomainResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateUserPoolDomainResponse:
     out: CreateUserPoolDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedLoginVersion") is not None:
         out["managed_login_version"] = data["ManagedLoginVersion"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolDomainResponse:
         import capo_cognito_identity_provider.types.routing_type
 
         out["routing"] = (
-            capo_cognito_identity_provider.types.routing_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.routing_type._deserialize_aws_json_1_1(
                 data["Routing"]
             )
         )

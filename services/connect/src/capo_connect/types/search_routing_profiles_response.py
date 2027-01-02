@@ -24,13 +24,13 @@ class SearchRoutingProfilesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchRoutingProfilesResponse:
+def _deserialize_json(data: dict) -> SearchRoutingProfilesResponse:
     out: SearchRoutingProfilesResponse = {}  # type: ignore[typeddict-item]
     if data.get("RoutingProfiles") is not None:
         import capo_connect.types.routing_profile_list
 
         out["routing_profiles"] = (
-            capo_connect.types.routing_profile_list.deserialize_json(
+            capo_connect.types.routing_profile_list._deserialize_json(
                 data["RoutingProfiles"]
             )
         )

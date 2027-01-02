@@ -21,13 +21,13 @@ class ProductionVariantCapacityReservationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProductionVariantCapacityReservationConfig) -> dict:
+def _serialize_aws_json_1_1(value: ProductionVariantCapacityReservationConfig) -> dict:
     out: dict = {}
     if "capacity_reservation_preference" in value:
         import capo_sagemaker.types.capacity_reservation_preference
 
         out["CapacityReservationPreference"] = (
-            capo_sagemaker.types.capacity_reservation_preference.serialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_preference._serialize_aws_json_1_1(
                 value["capacity_reservation_preference"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: ProductionVariantCapacityReservationConfig) ->
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProductionVariantCapacityReservationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ProductionVariantCapacityReservationConfig:
     out: ProductionVariantCapacityReservationConfig = {}  # type: ignore[typeddict-item]
     if data.get("CapacityReservationPreference") is not None:
         import capo_sagemaker.types.capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_sagemaker.types.capacity_reservation_preference.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_preference._deserialize_aws_json_1_1(
                 data["CapacityReservationPreference"]
             )
         )

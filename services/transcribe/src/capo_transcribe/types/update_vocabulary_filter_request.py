@@ -32,13 +32,13 @@ class UpdateVocabularyFilterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateVocabularyFilterRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateVocabularyFilterRequest) -> dict:
     out: dict = {}
     out["VocabularyFilterName"] = value["vocabulary_filter_name"]
     if "words" in value:
         import capo_transcribe.types.words
 
-        out["Words"] = capo_transcribe.types.words.serialize_aws_json_1_1(
+        out["Words"] = capo_transcribe.types.words._serialize_aws_json_1_1(
             value["words"]
         )
     if "vocabulary_filter_file_uri" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(value: UpdateVocabularyFilterRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_aws_json_1_1(
+            capo_transcribe.types.encryption_configuration._serialize_aws_json_1_1(
                 value["encryption_configuration"]
             )
         )
@@ -57,13 +57,13 @@ def serialize_aws_json_1_1(value: UpdateVocabularyFilterRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateVocabularyFilterRequest) -> dict:
+def _serialize_cbor(value: UpdateVocabularyFilterRequest) -> dict:
     out: dict = {}
     out["VocabularyFilterName"] = value["vocabulary_filter_name"]
     if "words" in value:
         import capo_transcribe.types.words
 
-        out["Words"] = capo_transcribe.types.words.serialize_cbor(value["words"])
+        out["Words"] = capo_transcribe.types.words._serialize_cbor(value["words"])
     if "vocabulary_filter_file_uri" in value:
         out["VocabularyFilterFileUri"] = value["vocabulary_filter_file_uri"]
     if "data_access_role_arn" in value:
@@ -72,7 +72,7 @@ def serialize_cbor(value: UpdateVocabularyFilterRequest) -> dict:
         import capo_transcribe.types.encryption_configuration
 
         out["EncryptionConfiguration"] = (
-            capo_transcribe.types.encryption_configuration.serialize_cbor(
+            capo_transcribe.types.encryption_configuration._serialize_cbor(
                 value["encryption_configuration"]
             )
         )

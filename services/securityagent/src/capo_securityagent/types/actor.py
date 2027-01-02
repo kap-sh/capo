@@ -30,18 +30,18 @@ class Actor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Actor) -> dict:
+def _serialize_json(value: Actor) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["identifier"] = value["identifier"]
     if "uris" in value:
         import capo_securityagent.types.uri_list
 
-        out["uris"] = capo_securityagent.types.uri_list.serialize_json(value["uris"])
+        out["uris"] = capo_securityagent.types.uri_list._serialize_json(value["uris"])
     if "authentication" in value:
         import capo_securityagent.types.authentication
 
-        out["authentication"] = capo_securityagent.types.authentication.serialize_json(
+        out["authentication"] = capo_securityagent.types.authentication._serialize_json(
             value["authentication"]
         )
     if "description" in value:
@@ -53,19 +53,19 @@ def serialize_json(value: Actor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Actor:
+def _deserialize_json(data: dict) -> Actor:
     out: Actor = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
     if data.get("uris") is not None:
         import capo_securityagent.types.uri_list
 
-        out["uris"] = capo_securityagent.types.uri_list.deserialize_json(data["uris"])
+        out["uris"] = capo_securityagent.types.uri_list._deserialize_json(data["uris"])
     if data.get("authentication") is not None:
         import capo_securityagent.types.authentication
 
         out["authentication"] = (
-            capo_securityagent.types.authentication.deserialize_json(
+            capo_securityagent.types.authentication._deserialize_json(
                 data["authentication"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> Actor:
     return out
 
 
-def redact_sensitive(value: Actor) -> dict[str, Any]:
+def _redact_sensitive(value: Actor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "mfa_forwarding_address" in value:
         out["mfa_forwarding_address"] = "*** Sensitive Data Redacted ***"

@@ -17,5 +17,5 @@ TestRunReasonCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TestRunReasonCode:
+def _deserialize_json(data: str) -> TestRunReasonCode:
     return cast(TestRunReasonCode, data)

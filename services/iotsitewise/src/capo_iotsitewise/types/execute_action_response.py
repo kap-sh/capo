@@ -14,7 +14,7 @@ class ExecuteActionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecuteActionResponse:
+def _deserialize_json(data: dict) -> ExecuteActionResponse:
     out: ExecuteActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("actionId") is not None:
         out["action_id"] = data["actionId"]

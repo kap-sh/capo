@@ -17,13 +17,13 @@ class SortObject(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SortObject) -> dict:
+def _serialize_aws_json_1_0(value: SortObject) -> dict:
     out: dict = {}
     if "sort_by" in value:
         import capo_partnercentral_selling.types.sort_by
 
         out["SortBy"] = (
-            capo_partnercentral_selling.types.sort_by.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sort_by._serialize_aws_json_1_0(
                 value["sort_by"]
             )
         )
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: SortObject) -> dict:
         import capo_partnercentral_selling.types.sort_order
 
         out["SortOrder"] = (
-            capo_partnercentral_selling.types.sort_order.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sort_order._serialize_aws_json_1_0(
                 value["sort_order"]
             )
         )

@@ -49,7 +49,7 @@ class ExperimentSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ExperimentSummary:
+def _deserialize_cbor(data: dict) -> ExperimentSummary:
     out: ExperimentSummary = {}  # type: ignore[typeddict-item]
     if data.get("experimentId") is not None:
         out["experiment_id"] = data["experimentId"]
@@ -64,7 +64,7 @@ def deserialize_cbor(data: dict) -> ExperimentSummary:
     if data.get("target") is not None:
         import capo_cloudwatchomni.types.experiment_target
 
-        out["target"] = capo_cloudwatchomni.types.experiment_target.deserialize_cbor(
+        out["target"] = capo_cloudwatchomni.types.experiment_target._deserialize_cbor(
             data["target"]
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> ExperimentSummary:
         import capo_cloudwatchomni.types.experiment_type
 
         out["experiment_type"] = (
-            capo_cloudwatchomni.types.experiment_type.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_type._deserialize_cbor(
                 data["experimentType"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_cbor(data: dict) -> ExperimentSummary:
         import capo_cloudwatchomni.types.experiment_config
 
         out["experiment_config"] = (
-            capo_cloudwatchomni.types.experiment_config.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_config._deserialize_cbor(
                 data["experimentConfig"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> ExperimentSummary:
         import capo_cloudwatchomni.types.experiment_run_summary
 
         out["latest_run"] = (
-            capo_cloudwatchomni.types.experiment_run_summary.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_run_summary._deserialize_cbor(
                 data["latestRun"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_cbor(data: dict) -> ExperimentSummary:
         import capo_cloudwatchomni.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_cloudwatchomni.types._prelude.timestamp.deserialize_cbor(
+            capo_cloudwatchomni.types._prelude.timestamp._deserialize_cbor(
                 data["createdAt"]
             )
         )
@@ -126,13 +126,13 @@ def deserialize_cbor(data: dict) -> ExperimentSummary:
     return out
 
 
-def redact_sensitive(value: ExperimentSummary) -> dict[str, Any]:
+def _redact_sensitive(value: ExperimentSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "latest_run" in value:
         import capo_cloudwatchomni.types.experiment_run_summary
 
         out["latest_run"] = (
-            capo_cloudwatchomni.types.experiment_run_summary.redact_sensitive(
+            capo_cloudwatchomni.types.experiment_run_summary._redact_sensitive(
                 value["latest_run"]
             )
         )

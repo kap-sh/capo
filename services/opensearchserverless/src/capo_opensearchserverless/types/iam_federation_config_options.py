@@ -21,7 +21,7 @@ class IamFederationConfigOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IamFederationConfigOptions) -> dict:
+def _serialize_aws_json_1_0(value: IamFederationConfigOptions) -> dict:
     out: dict = {}
     if "group_attribute" in value:
         out["groupAttribute"] = value["group_attribute"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_0(value: IamFederationConfigOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IamFederationConfigOptions:
+def _deserialize_aws_json_1_0(data: dict) -> IamFederationConfigOptions:
     out: IamFederationConfigOptions = {}  # type: ignore[typeddict-item]
     if data.get("groupAttribute") is not None:
         out["group_attribute"] = data["groupAttribute"]

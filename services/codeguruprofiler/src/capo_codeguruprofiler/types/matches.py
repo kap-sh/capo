@@ -9,12 +9,12 @@ Matches: TypeAlias = list["capo_codeguruprofiler.types.match.Match"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Matches:
+def _deserialize_json(data: list) -> Matches:
     import capo_codeguruprofiler.types.match
 
     out: Matches = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codeguruprofiler.types.match.deserialize_json(item))
+        out.append(capo_codeguruprofiler.types.match._deserialize_json(item))
     return out

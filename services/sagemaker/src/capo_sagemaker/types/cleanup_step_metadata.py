@@ -25,13 +25,13 @@ class CleanupStepMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CleanupStepMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> CleanupStepMetadata:
     out: CleanupStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("CleanedSteps") is not None:
         import capo_sagemaker.types.cleanup_step_name_list
 
         out["cleaned_steps"] = (
-            capo_sagemaker.types.cleanup_step_name_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cleanup_step_name_list._deserialize_aws_json_1_1(
                 data["CleanedSteps"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> CleanupStepMetadata:
         import capo_sagemaker.types.cleanup_failure_list
 
         out["failed_steps"] = (
-            capo_sagemaker.types.cleanup_failure_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cleanup_failure_list._deserialize_aws_json_1_1(
                 data["FailedSteps"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> CleanupStepMetadata:
         import capo_sagemaker.types.cleanup_step_name_list
 
         out["skipped_steps"] = (
-            capo_sagemaker.types.cleanup_step_name_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.cleanup_step_name_list._deserialize_aws_json_1_1(
                 data["SkippedSteps"]
             )
         )

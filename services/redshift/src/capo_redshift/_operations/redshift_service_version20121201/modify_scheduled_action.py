@@ -44,31 +44,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "ClusterNotFound":
-            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault.from_query(
+            raise capo_redshift.errors.cluster_not_found_fault.ClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidScheduledAction":
-            raise capo_redshift.errors.invalid_scheduled_action_fault.InvalidScheduledActionFault.from_query(
+            raise capo_redshift.errors.invalid_scheduled_action_fault.InvalidScheduledActionFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidSchedule":
-            raise capo_redshift.errors.invalid_schedule_fault.InvalidScheduleFault.from_query(
+            raise capo_redshift.errors.invalid_schedule_fault.InvalidScheduleFault._from_query(
                 error_el, message, response=response
             )
         case "ScheduledActionNotFound":
-            raise capo_redshift.errors.scheduled_action_not_found_fault.ScheduledActionNotFoundFault.from_query(
+            raise capo_redshift.errors.scheduled_action_not_found_fault.ScheduledActionNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "ScheduledActionTypeUnsupported":
-            raise capo_redshift.errors.scheduled_action_type_unsupported_fault.ScheduledActionTypeUnsupportedFault.from_query(
+            raise capo_redshift.errors.scheduled_action_type_unsupported_fault.ScheduledActionTypeUnsupportedFault._from_query(
                 error_el, message, response=response
             )
         case "UnauthorizedOperation":
-            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation.from_query(
+            raise capo_redshift.errors.unauthorized_operation.UnauthorizedOperation._from_query(
                 error_el, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault.from_query(
+            raise capo_redshift.errors.unsupported_operation_fault.UnsupportedOperationFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -81,7 +81,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("ModifyScheduledActionResult")
     out: capo_redshift.types.scheduled_action.ScheduledAction = (
-        capo_redshift.types.scheduled_action.deserialize_query(
+        capo_redshift.types.scheduled_action._deserialize_query(
             result if result is not None else root
         )
     )
@@ -94,7 +94,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("ModifyScheduledActionResult")
     out: capo_redshift.types.scheduled_action.ScheduledAction = (
-        capo_redshift.types.scheduled_action.deserialize_query(
+        capo_redshift.types.scheduled_action._deserialize_query(
             result if result is not None else root
         )
     )
@@ -147,7 +147,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyScheduledAction"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.modify_scheduled_action_message.serialize_query(
+    capo_redshift.types.modify_scheduled_action_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -11,12 +11,12 @@ KnowledgeBaseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> KnowledgeBaseList:
+def _deserialize_json(data: list) -> KnowledgeBaseList:
     import capo_wisdom.types.knowledge_base_summary
 
     out: KnowledgeBaseList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wisdom.types.knowledge_base_summary.deserialize_json(item))
+        out.append(capo_wisdom.types.knowledge_base_summary._deserialize_json(item))
     return out

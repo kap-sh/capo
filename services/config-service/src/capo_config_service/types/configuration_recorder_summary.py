@@ -28,7 +28,7 @@ class ConfigurationRecorderSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderSummary:
     out: ConfigurationRecorderSummary = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderSummary:
         import capo_config_service.types.recording_scope
 
         out["recording_scope"] = (
-            capo_config_service.types.recording_scope.deserialize_aws_json_1_1(
+            capo_config_service.types.recording_scope._deserialize_aws_json_1_1(
                 data["recordingScope"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigurationRecorderSummary:
     if data.get("provider") is not None:
         import capo_config_service.types.provider
 
-        out["provider"] = capo_config_service.types.provider.deserialize_aws_json_1_1(
+        out["provider"] = capo_config_service.types.provider._deserialize_aws_json_1_1(
             data["provider"]
         )
     return out

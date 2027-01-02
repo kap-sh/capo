@@ -40,7 +40,7 @@ class AwsApiCallAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AwsApiCallAction:
+def _deserialize_json(data: dict) -> AwsApiCallAction:
     out: AwsApiCallAction = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:
         out["api"] = data["api"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> AwsApiCallAction:
     if data.get("domainDetails") is not None:
         import capo_guardduty.types.domain_details
 
-        out["domain_details"] = capo_guardduty.types.domain_details.deserialize_json(
+        out["domain_details"] = capo_guardduty.types.domain_details._deserialize_json(
             data["domainDetails"]
         )
     if data.get("errorCode") is not None:
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> AwsApiCallAction:
         import capo_guardduty.types.remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_guardduty.types.remote_ip_details.deserialize_json(
+            capo_guardduty.types.remote_ip_details._deserialize_json(
                 data["remoteIpDetails"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> AwsApiCallAction:
         import capo_guardduty.types.remote_account_details
 
         out["remote_account_details"] = (
-            capo_guardduty.types.remote_account_details.deserialize_json(
+            capo_guardduty.types.remote_account_details._deserialize_json(
                 data["remoteAccountDetails"]
             )
         )
@@ -78,20 +78,20 @@ def deserialize_json(data: dict) -> AwsApiCallAction:
         import capo_guardduty.types.affected_resources
 
         out["affected_resources"] = (
-            capo_guardduty.types.affected_resources.deserialize_json(
+            capo_guardduty.types.affected_resources._deserialize_json(
                 data["affectedResources"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsApiCallAction) -> dict[str, Any]:
+def _redact_sensitive(value: AwsApiCallAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "remote_ip_details" in value:
         import capo_guardduty.types.remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_guardduty.types.remote_ip_details.redact_sensitive(
+            capo_guardduty.types.remote_ip_details._redact_sensitive(
                 value["remote_ip_details"]
             )
         )

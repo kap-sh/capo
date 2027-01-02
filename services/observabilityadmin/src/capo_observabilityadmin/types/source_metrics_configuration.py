@@ -16,14 +16,14 @@ class SourceMetricsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceMetricsConfiguration) -> dict:
+def _serialize_json(value: SourceMetricsConfiguration) -> dict:
     out: dict = {}
     if "metrics_selection_criteria" in value:
         out["MetricsSelectionCriteria"] = value["metrics_selection_criteria"]
     return out
 
 
-def deserialize_json(data: dict) -> SourceMetricsConfiguration:
+def _deserialize_json(data: dict) -> SourceMetricsConfiguration:
     out: SourceMetricsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MetricsSelectionCriteria") is not None:
         out["metrics_selection_criteria"] = data["MetricsSelectionCriteria"]

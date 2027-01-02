@@ -9,5 +9,5 @@ PendingAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PendingAction:
+def _deserialize_json(data: str) -> PendingAction:
     return cast(PendingAction, data)

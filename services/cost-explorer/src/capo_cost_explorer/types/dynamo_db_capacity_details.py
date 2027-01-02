@@ -16,7 +16,7 @@ class DynamoDBCapacityDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DynamoDBCapacityDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DynamoDBCapacityDetails:
     out: DynamoDBCapacityDetails = {}  # type: ignore[typeddict-item]
     if data.get("CapacityUnits") is not None:
         out["capacity_units"] = data["CapacityUnits"]

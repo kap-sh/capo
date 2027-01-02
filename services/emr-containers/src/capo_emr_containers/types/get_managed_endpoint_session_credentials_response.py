@@ -24,48 +24,48 @@ class GetManagedEndpointSessionCredentialsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedEndpointSessionCredentialsResponse:
+def _deserialize_json(data: dict) -> GetManagedEndpointSessionCredentialsResponse:
     out: GetManagedEndpointSessionCredentialsResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
     if data.get("credentials") is not None:
         import capo_emr_containers.types.credentials
 
-        out["credentials"] = capo_emr_containers.types.credentials.deserialize_json(
+        out["credentials"] = capo_emr_containers.types.credentials._deserialize_json(
             data["credentials"]
         )
     if data.get("endpointCredentials") is not None:
         import capo_emr_containers.types.credentials
 
         out["endpoint_credentials"] = (
-            capo_emr_containers.types.credentials.deserialize_json(
+            capo_emr_containers.types.credentials._deserialize_json(
                 data["endpointCredentials"]
             )
         )
     if data.get("expiresAt") is not None:
         import capo_emr_containers.types.date
 
-        out["expires_at"] = capo_emr_containers.types.date.deserialize_json(
+        out["expires_at"] = capo_emr_containers.types.date._deserialize_json(
             data["expiresAt"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetManagedEndpointSessionCredentialsResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credentials" in value:
         import capo_emr_containers.types.credentials
 
-        out["credentials"] = capo_emr_containers.types.credentials.redact_sensitive(
+        out["credentials"] = capo_emr_containers.types.credentials._redact_sensitive(
             value["credentials"]
         )
     if "endpoint_credentials" in value:
         import capo_emr_containers.types.credentials
 
         out["endpoint_credentials"] = (
-            capo_emr_containers.types.credentials.redact_sensitive(
+            capo_emr_containers.types.credentials._redact_sensitive(
                 value["endpoint_credentials"]
             )
         )

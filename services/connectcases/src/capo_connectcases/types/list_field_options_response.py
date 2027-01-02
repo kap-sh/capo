@@ -17,12 +17,12 @@ class ListFieldOptionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListFieldOptionsResponse:
+def _deserialize_json(data: dict) -> ListFieldOptionsResponse:
     out: ListFieldOptionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("options") is not None:
         import capo_connectcases.types.field_options_list
 
-        out["options"] = capo_connectcases.types.field_options_list.deserialize_json(
+        out["options"] = capo_connectcases.types.field_options_list._deserialize_json(
             data["options"]
         )
     else:

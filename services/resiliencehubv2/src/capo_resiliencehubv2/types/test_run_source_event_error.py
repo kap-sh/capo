@@ -16,13 +16,13 @@ class TestRunSourceEventError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunSourceEventError:
+def _deserialize_json(data: dict) -> TestRunSourceEventError:
     out: TestRunSourceEventError = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         import capo_resiliencehubv2.types.test_run_source_event_error_code
 
         out["error_code"] = (
-            capo_resiliencehubv2.types.test_run_source_event_error_code.deserialize_json(
+            capo_resiliencehubv2.types.test_run_source_event_error_code._deserialize_json(
                 data["errorCode"]
             )
         )

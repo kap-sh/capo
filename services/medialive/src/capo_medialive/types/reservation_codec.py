@@ -15,5 +15,5 @@ ReservationCodec: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ReservationCodec:
+def _deserialize_json(data: str) -> ReservationCodec:
     return cast(ReservationCodec, data)

@@ -79,7 +79,7 @@ class IngestionStreamDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
+def _deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
     out: IngestionStreamDetail = {}  # type: ignore[typeddict-item]
     if data.get("ingestionStreamId") is not None:
         out["ingestion_stream_id"] = data["ingestionStreamId"]
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
         import capo_opensearchserverless.types.ingestion_stream_source
 
         out["source"] = (
-            capo_opensearchserverless.types.ingestion_stream_source.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.ingestion_stream_source._deserialize_aws_json_1_0(
                 data["source"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
         import capo_opensearchserverless.types.ingestion_statistics
 
         out["statistics"] = (
-            capo_opensearchserverless.types.ingestion_statistics.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.ingestion_statistics._deserialize_aws_json_1_0(
                 data["statistics"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
         import capo_opensearchserverless.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_opensearchserverless.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
         import capo_opensearchserverless.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_opensearchserverless.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["updatedAt"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
         import capo_opensearchserverless.types.ingestion_failure_reasons
 
         out["failure_reasons"] = (
-            capo_opensearchserverless.types.ingestion_failure_reasons.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.ingestion_failure_reasons._deserialize_aws_json_1_0(
                 data["failureReasons"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestionStreamDetail:
         import capo_opensearchserverless.types.ingestion_alerts
 
         out["active_alerts"] = (
-            capo_opensearchserverless.types.ingestion_alerts.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.ingestion_alerts._deserialize_aws_json_1_0(
                 data["activeAlerts"]
             )
         )

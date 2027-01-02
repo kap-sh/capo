@@ -23,7 +23,7 @@ class ListLogAnomalyDetectorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLogAnomalyDetectorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLogAnomalyDetectorsRequest) -> dict:
     out: dict = {}
     if "filter_log_group_arn" in value:
         out["filterLogGroupArn"] = value["filter_log_group_arn"]

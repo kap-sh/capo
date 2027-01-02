@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBProxyEndpointAlreadyExistsFault":
-            raise capo_rds.errors.db_proxy_endpoint_already_exists_fault.DBProxyEndpointAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_proxy_endpoint_already_exists_fault.DBProxyEndpointAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBProxyEndpointNotFoundFault":
-            raise capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault.from_query(
+            raise capo_rds.errors.db_proxy_endpoint_not_found_fault.DBProxyEndpointNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBProxyEndpointStateFault":
-            raise capo_rds.errors.invalid_db_proxy_endpoint_state_fault.InvalidDBProxyEndpointStateFault.from_query(
+            raise capo_rds.errors.invalid_db_proxy_endpoint_state_fault.InvalidDBProxyEndpointStateFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBProxyStateFault":
-            raise capo_rds.errors.invalid_db_proxy_state_fault.InvalidDBProxyStateFault.from_query(
+            raise capo_rds.errors.invalid_db_proxy_state_fault.InvalidDBProxyStateFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
 ) -> capo_rds.types.modify_db_proxy_endpoint_response.ModifyDBProxyEndpointResponse:
     root = fromstring(response.read())
     result = root.find("ModifyDBProxyEndpointResult")
-    out: capo_rds.types.modify_db_proxy_endpoint_response.ModifyDBProxyEndpointResponse = capo_rds.types.modify_db_proxy_endpoint_response.deserialize_query(
+    out: capo_rds.types.modify_db_proxy_endpoint_response.ModifyDBProxyEndpointResponse = capo_rds.types.modify_db_proxy_endpoint_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> capo_rds.types.modify_db_proxy_endpoint_response.ModifyDBProxyEndpointResponse:
     root = fromstring(await response.aread())
     result = root.find("ModifyDBProxyEndpointResult")
-    out: capo_rds.types.modify_db_proxy_endpoint_response.ModifyDBProxyEndpointResponse = capo_rds.types.modify_db_proxy_endpoint_response.deserialize_query(
+    out: capo_rds.types.modify_db_proxy_endpoint_response.ModifyDBProxyEndpointResponse = capo_rds.types.modify_db_proxy_endpoint_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyDBProxyEndpoint"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.modify_db_proxy_endpoint_request.serialize_query(input_, pairs, "")
+    capo_rds.types.modify_db_proxy_endpoint_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

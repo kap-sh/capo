@@ -16,13 +16,13 @@ class StartReplicationTaskAssessmentRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartReplicationTaskAssessmentRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartReplicationTaskAssessmentRunResponse:
     out: StartReplicationTaskAssessmentRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplicationTaskAssessmentRun") is not None:
         import capo_database_migration_service.types.replication_task_assessment_run
 
         out["replication_task_assessment_run"] = (
-            capo_database_migration_service.types.replication_task_assessment_run.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.replication_task_assessment_run._deserialize_aws_json_1_1(
                 data["ReplicationTaskAssessmentRun"]
             )
         )

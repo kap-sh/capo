@@ -23,7 +23,7 @@ class CreateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceRequest) -> dict:
+def _serialize_json(value: CreateWorkspaceRequest) -> dict:
     out: dict = {}
     if "alias" in value:
         out["alias"] = value["alias"]
@@ -32,7 +32,7 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
     if "tags" in value:
         import capo_amp.types.tag_map
 
-        out["tags"] = capo_amp.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_amp.types.tag_map._serialize_json(value["tags"])
     if "kms_key_arn" in value:
         out["kmsKeyArn"] = value["kms_key_arn"]
     return out

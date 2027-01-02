@@ -11,7 +11,7 @@ CpuManufacturerSet: TypeAlias = list["capo_ec2.types.cpu_manufacturer.CpuManufac
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CpuManufacturerSet, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,24 +19,24 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.cpu_manufacturer
 
-        capo_ec2.types.cpu_manufacturer.serialize_ec2_query(
+        capo_ec2.types.cpu_manufacturer._serialize_ec2_query(
             item, pairs, f"{prefix}.{n}"
         )
 
 
-def deserialize_ec2_query(el: Element) -> CpuManufacturerSet:
+def _deserialize_ec2_query(el: Element) -> CpuManufacturerSet:
     import capo_ec2.types.cpu_manufacturer
 
     out: CpuManufacturerSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.cpu_manufacturer.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.cpu_manufacturer._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> CpuManufacturerSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> CpuManufacturerSet:
     import capo_ec2.types.cpu_manufacturer
 
     out: CpuManufacturerSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.cpu_manufacturer.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.cpu_manufacturer._deserialize_ec2_query(child))
     return out

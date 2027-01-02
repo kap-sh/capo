@@ -44,51 +44,51 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientTimeoutException":
-            raise capo_neptunedata.errors.client_timeout_exception.ClientTimeoutException.from_json(
+            raise capo_neptunedata.errors.client_timeout_exception.ClientTimeoutException._from_json(
                 data, message, response=response
             )
         case "ConstraintViolationException":
-            raise capo_neptunedata.errors.constraint_violation_exception.ConstraintViolationException.from_json(
+            raise capo_neptunedata.errors.constraint_violation_exception.ConstraintViolationException._from_json(
                 data, message, response=response
             )
         case "ExpiredStreamException":
-            raise capo_neptunedata.errors.expired_stream_exception.ExpiredStreamException.from_json(
+            raise capo_neptunedata.errors.expired_stream_exception.ExpiredStreamException._from_json(
                 data, message, response=response
             )
         case "IllegalArgumentException":
-            raise capo_neptunedata.errors.illegal_argument_exception.IllegalArgumentException.from_json(
+            raise capo_neptunedata.errors.illegal_argument_exception.IllegalArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_neptunedata.errors.invalid_argument_exception.InvalidArgumentException.from_json(
+            raise capo_neptunedata.errors.invalid_argument_exception.InvalidArgumentException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_neptunedata.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_neptunedata.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "MemoryLimitExceededException":
-            raise capo_neptunedata.errors.memory_limit_exceeded_exception.MemoryLimitExceededException.from_json(
+            raise capo_neptunedata.errors.memory_limit_exceeded_exception.MemoryLimitExceededException._from_json(
                 data, message, response=response
             )
         case "PreconditionsFailedException":
-            raise capo_neptunedata.errors.preconditions_failed_exception.PreconditionsFailedException.from_json(
+            raise capo_neptunedata.errors.preconditions_failed_exception.PreconditionsFailedException._from_json(
                 data, message, response=response
             )
         case "StreamRecordsNotFoundException":
-            raise capo_neptunedata.errors.stream_records_not_found_exception.StreamRecordsNotFoundException.from_json(
+            raise capo_neptunedata.errors.stream_records_not_found_exception.StreamRecordsNotFoundException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_neptunedata.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_neptunedata.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_neptunedata.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_neptunedata.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_neptunedata.errors.unsupported_operation_exception.UnsupportedOperationException.from_json(
+            raise capo_neptunedata.errors.unsupported_operation_exception.UnsupportedOperationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def handle_response(
 ) -> (
     capo_neptunedata.types.get_propertygraph_stream_output.GetPropertygraphStreamOutput
 ):
-    out: capo_neptunedata.types.get_propertygraph_stream_output.GetPropertygraphStreamOutput = capo_neptunedata.types.get_propertygraph_stream_output.deserialize_json(
+    out: capo_neptunedata.types.get_propertygraph_stream_output.GetPropertygraphStreamOutput = capo_neptunedata.types.get_propertygraph_stream_output._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -111,7 +111,7 @@ async def async_handle_response(
 ) -> (
     capo_neptunedata.types.get_propertygraph_stream_output.GetPropertygraphStreamOutput
 ):
-    out: capo_neptunedata.types.get_propertygraph_stream_output.GetPropertygraphStreamOutput = capo_neptunedata.types.get_propertygraph_stream_output.deserialize_json(
+    out: capo_neptunedata.types.get_propertygraph_stream_output.GetPropertygraphStreamOutput = capo_neptunedata.types.get_propertygraph_stream_output._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -168,7 +168,7 @@ def build_request(
         params.append(
             (
                 "iteratorType",
-                capo_neptunedata.types.iterator_type.serialize_json(
+                capo_neptunedata.types.iterator_type._serialize_json(
                     input_["iterator_type"]
                 ),
             )
@@ -179,7 +179,7 @@ def build_request(
         params.append(("opNum", str(input_["op_num"])))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "encoding" in input_:
-        headers["Accept-Encoding"] = capo_neptunedata.types.encoding.serialize_json(
+        headers["Accept-Encoding"] = capo_neptunedata.types.encoding._serialize_json(
             input_["encoding"]
         )
     body: bytes | None = None

@@ -30,7 +30,7 @@ class UtteranceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UtteranceData:
+def _deserialize_json(data: dict) -> UtteranceData:
     out: UtteranceData = {}  # type: ignore[typeddict-item]
     if data.get("utteranceString") is not None:
         out["utterance_string"] = data["utteranceString"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> UtteranceData:
         import capo_lex_model_building_service.types.timestamp
 
         out["first_uttered_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["firstUtteredDate"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UtteranceData:
         import capo_lex_model_building_service.types.timestamp
 
         out["last_uttered_date"] = (
-            capo_lex_model_building_service.types.timestamp.deserialize_json(
+            capo_lex_model_building_service.types.timestamp._deserialize_json(
                 data["lastUtteredDate"]
             )
         )

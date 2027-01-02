@@ -9,12 +9,12 @@ __listOfUsageRecord: TypeAlias = list["capo_macie2.types.usage_record.UsageRecor
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfUsageRecord:
+def _deserialize_json(data: list) -> __listOfUsageRecord:
     import capo_macie2.types.usage_record
 
     out: __listOfUsageRecord = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_macie2.types.usage_record.deserialize_json(item))
+        out.append(capo_macie2.types.usage_record._deserialize_json(item))
     return out

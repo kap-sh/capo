@@ -16,26 +16,26 @@ class TestSetDiscrepancyReportResourceTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetDiscrepancyReportResourceTarget) -> dict:
+def _serialize_json(value: TestSetDiscrepancyReportResourceTarget) -> dict:
     out: dict = {}
     if "bot_alias_target" in value:
         import capo_lex_models_v2.types.test_set_discrepancy_report_bot_alias_target
 
         out["botAliasTarget"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_bot_alias_target.serialize_json(
+            capo_lex_models_v2.types.test_set_discrepancy_report_bot_alias_target._serialize_json(
                 value["bot_alias_target"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TestSetDiscrepancyReportResourceTarget:
+def _deserialize_json(data: dict) -> TestSetDiscrepancyReportResourceTarget:
     out: TestSetDiscrepancyReportResourceTarget = {}  # type: ignore[typeddict-item]
     if data.get("botAliasTarget") is not None:
         import capo_lex_models_v2.types.test_set_discrepancy_report_bot_alias_target
 
         out["bot_alias_target"] = (
-            capo_lex_models_v2.types.test_set_discrepancy_report_bot_alias_target.deserialize_json(
+            capo_lex_models_v2.types.test_set_discrepancy_report_bot_alias_target._deserialize_json(
                 data["botAliasTarget"]
             )
         )

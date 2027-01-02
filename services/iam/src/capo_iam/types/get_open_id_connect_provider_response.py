@@ -45,7 +45,7 @@ class GetOpenIDConnectProviderResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetOpenIDConnectProviderResponse:
+def _deserialize_query(el: Element) -> GetOpenIDConnectProviderResponse:
     out: GetOpenIDConnectProviderResponse = {}  # type: ignore[typeddict-item]
     child_url = el.find("Url")
     if child_url is not None:
@@ -54,33 +54,33 @@ def deserialize_query(el: Element) -> GetOpenIDConnectProviderResponse:
     if child_client_id_list is not None:
         import capo_iam.types.client_id_list_type
 
-        out["client_id_list"] = capo_iam.types.client_id_list_type.deserialize_query(
+        out["client_id_list"] = capo_iam.types.client_id_list_type._deserialize_query(
             child_client_id_list
         )
     child_thumbprint_list = el.find("ThumbprintList")
     if child_thumbprint_list is not None:
         import capo_iam.types.thumbprint_list_type
 
-        out["thumbprint_list"] = capo_iam.types.thumbprint_list_type.deserialize_query(
+        out["thumbprint_list"] = capo_iam.types.thumbprint_list_type._deserialize_query(
             child_thumbprint_list
         )
     child_create_date = el.find("CreateDate")
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     child_tags = el.find("Tags")
     if child_tags is not None:
         import capo_iam.types.tag_list_type
 
-        out["tags"] = capo_iam.types.tag_list_type.deserialize_query(child_tags)
+        out["tags"] = capo_iam.types.tag_list_type._deserialize_query(child_tags)
     child_context_provider = el.find("ContextProvider")
     if child_context_provider is not None:
         import capo_iam.types.context_provider
 
-        out["context_provider"] = capo_iam.types.context_provider.deserialize_query(
+        out["context_provider"] = capo_iam.types.context_provider._deserialize_query(
             child_context_provider
         )
     child_identity_center_instance_arn = el.find("IdentityCenterInstanceArn")

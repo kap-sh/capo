@@ -16,13 +16,13 @@ class DescribePredefinedAttributeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePredefinedAttributeResponse:
+def _deserialize_json(data: dict) -> DescribePredefinedAttributeResponse:
     out: DescribePredefinedAttributeResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredefinedAttribute") is not None:
         import capo_connect.types.predefined_attribute
 
         out["predefined_attribute"] = (
-            capo_connect.types.predefined_attribute.deserialize_json(
+            capo_connect.types.predefined_attribute._deserialize_json(
                 data["PredefinedAttribute"]
             )
         )

@@ -11,7 +11,7 @@ class EgressGatewayBridge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EgressGatewayBridge:
+def _deserialize_json(data: dict) -> EgressGatewayBridge:
     out: EgressGatewayBridge = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]

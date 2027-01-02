@@ -19,11 +19,13 @@ class BatchGetCaseRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCaseRuleRequest) -> dict:
+def _serialize_json(value: BatchGetCaseRuleRequest) -> dict:
     out: dict = {}
     import capo_connectcases.types.case_rule_identifier_list
 
-    out["caseRules"] = capo_connectcases.types.case_rule_identifier_list.serialize_json(
-        value["case_rules"]
+    out["caseRules"] = (
+        capo_connectcases.types.case_rule_identifier_list._serialize_json(
+            value["case_rules"]
+        )
     )
     return out

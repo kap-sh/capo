@@ -11,12 +11,12 @@ __listOfInputConfigurationRequest: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfInputConfigurationRequest) -> list:
+def _serialize_json(value: __listOfInputConfigurationRequest) -> list:
     import capo_mediaconnect.types.input_configuration_request
 
     out: list = []
     for item in value:
         out.append(
-            capo_mediaconnect.types.input_configuration_request.serialize_json(item)
+            capo_mediaconnect.types.input_configuration_request._serialize_json(item)
         )
     return out

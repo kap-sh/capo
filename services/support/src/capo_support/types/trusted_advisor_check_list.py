@@ -11,7 +11,7 @@ TrustedAdvisorCheckList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> TrustedAdvisorCheckList:
+def _deserialize_aws_json_1_1(data: list) -> TrustedAdvisorCheckList:
     import capo_support.types.trusted_advisor_check_description
 
     out: TrustedAdvisorCheckList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> TrustedAdvisorCheckList:
         if item is None:
             continue
         out.append(
-            capo_support.types.trusted_advisor_check_description.deserialize_aws_json_1_1(
+            capo_support.types.trusted_advisor_check_description._deserialize_aws_json_1_1(
                 item
             )
         )

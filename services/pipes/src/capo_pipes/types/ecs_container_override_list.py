@@ -11,21 +11,21 @@ EcsContainerOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsContainerOverrideList) -> list:
+def _serialize_json(value: EcsContainerOverrideList) -> list:
     import capo_pipes.types.ecs_container_override
 
     out: list = []
     for item in value:
-        out.append(capo_pipes.types.ecs_container_override.serialize_json(item))
+        out.append(capo_pipes.types.ecs_container_override._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> EcsContainerOverrideList:
+def _deserialize_json(data: list) -> EcsContainerOverrideList:
     import capo_pipes.types.ecs_container_override
 
     out: EcsContainerOverrideList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pipes.types.ecs_container_override.deserialize_json(item))
+        out.append(capo_pipes.types.ecs_container_override._deserialize_json(item))
     return out

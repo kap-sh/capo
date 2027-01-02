@@ -16,26 +16,26 @@ class DataPathType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataPathType) -> dict:
+def _serialize_json(value: DataPathType) -> dict:
     out: dict = {}
     if "pivot_table_data_path_type" in value:
         import capo_quicksight.types.pivot_table_data_path_type
 
         out["PivotTableDataPathType"] = (
-            capo_quicksight.types.pivot_table_data_path_type.serialize_json(
+            capo_quicksight.types.pivot_table_data_path_type._serialize_json(
                 value["pivot_table_data_path_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataPathType:
+def _deserialize_json(data: dict) -> DataPathType:
     out: DataPathType = {}  # type: ignore[typeddict-item]
     if data.get("PivotTableDataPathType") is not None:
         import capo_quicksight.types.pivot_table_data_path_type
 
         out["pivot_table_data_path_type"] = (
-            capo_quicksight.types.pivot_table_data_path_type.deserialize_json(
+            capo_quicksight.types.pivot_table_data_path_type._deserialize_json(
                 data["PivotTableDataPathType"]
             )
         )

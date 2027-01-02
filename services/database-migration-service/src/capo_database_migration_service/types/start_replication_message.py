@@ -31,7 +31,7 @@ class StartReplicationMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartReplicationMessage) -> dict:
+def _serialize_aws_json_1_1(value: StartReplicationMessage) -> dict:
     out: dict = {}
     out["ReplicationConfigArn"] = value["replication_config_arn"]
     out["StartReplicationType"] = value["start_replication_type"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: StartReplicationMessage) -> dict:
         import capo_database_migration_service.types.t_stamp
 
         out["CdcStartTime"] = (
-            capo_database_migration_service.types.t_stamp.serialize_aws_json_1_1(
+            capo_database_migration_service.types.t_stamp._serialize_aws_json_1_1(
                 value["cdc_start_time"]
             )
         )

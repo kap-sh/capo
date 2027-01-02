@@ -29,7 +29,7 @@ class LogConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogConfiguration:
+def _deserialize_json(data: dict) -> LogConfiguration:
     out: LogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PercentEnabled") is not None:
         out["percent_enabled"] = data["PercentEnabled"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> LogConfiguration:
         import capo_mediatailor.types.__list_of_logging_strategies
 
         out["enabled_logging_strategies"] = (
-            capo_mediatailor.types.__list_of_logging_strategies.deserialize_json(
+            capo_mediatailor.types.__list_of_logging_strategies._deserialize_json(
                 data["EnabledLoggingStrategies"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> LogConfiguration:
         import capo_mediatailor.types.ads_interaction_log
 
         out["ads_interaction_log"] = (
-            capo_mediatailor.types.ads_interaction_log.deserialize_json(
+            capo_mediatailor.types.ads_interaction_log._deserialize_json(
                 data["AdsInteractionLog"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> LogConfiguration:
         import capo_mediatailor.types.manifest_service_interaction_log
 
         out["manifest_service_interaction_log"] = (
-            capo_mediatailor.types.manifest_service_interaction_log.deserialize_json(
+            capo_mediatailor.types.manifest_service_interaction_log._deserialize_json(
                 data["ManifestServiceInteractionLog"]
             )
         )

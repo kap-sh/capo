@@ -19,12 +19,12 @@ class ListSecurityGroupsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSecurityGroupsResponse:
+def _deserialize_json(data: dict) -> ListSecurityGroupsResponse:
     out: ListSecurityGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("securityGroups") is not None:
         import capo_wickr.types.security_group_list
 
-        out["security_groups"] = capo_wickr.types.security_group_list.deserialize_json(
+        out["security_groups"] = capo_wickr.types.security_group_list._deserialize_json(
             data["securityGroups"]
         )
     if data.get("nextToken") is not None:

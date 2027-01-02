@@ -23,7 +23,7 @@ class ComputeNodeGroupSlurmConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ComputeNodeGroupSlurmConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: ComputeNodeGroupSlurmConfigurationRequest) -> dict:
     out: dict = {}
     if "scale_down_idle_time_in_seconds" in value:
         out["scaleDownIdleTimeInSeconds"] = value["scale_down_idle_time_in_seconds"]
@@ -31,7 +31,7 @@ def serialize_aws_json_1_0(value: ComputeNodeGroupSlurmConfigurationRequest) -> 
         import capo_pcs.types.slurm_custom_settings
 
         out["slurmCustomSettings"] = (
-            capo_pcs.types.slurm_custom_settings.serialize_aws_json_1_0(
+            capo_pcs.types.slurm_custom_settings._serialize_aws_json_1_0(
                 value["slurm_custom_settings"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_0(value: ComputeNodeGroupSlurmConfigurationRequest) -> 
         import capo_pcs.types.gres_custom_settings
 
         out["gresCustomSettings"] = (
-            capo_pcs.types.gres_custom_settings.serialize_aws_json_1_0(
+            capo_pcs.types.gres_custom_settings._serialize_aws_json_1_0(
                 value["gres_custom_settings"]
             )
         )

@@ -13,12 +13,12 @@ LimitsByRole: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LimitsByRole:
+def _deserialize_json(data: dict) -> LimitsByRole:
     out: LimitsByRole = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_elasticsearch_service.types.limits
 
-        out[key] = capo_elasticsearch_service.types.limits.deserialize_json(value)
+        out[key] = capo_elasticsearch_service.types.limits._deserialize_json(value)
     return out

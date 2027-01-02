@@ -23,7 +23,7 @@ class ListSessionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListSessionsRequest) -> dict:
+def _serialize_json(value: ListSessionsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -32,5 +32,5 @@ def serialize_json(value: ListSessionsRequest) -> dict:
     if "filters" in value:
         import capo_mpa.types.filters
 
-        out["Filters"] = capo_mpa.types.filters.serialize_json(value["filters"])
+        out["Filters"] = capo_mpa.types.filters._serialize_json(value["filters"])
     return out

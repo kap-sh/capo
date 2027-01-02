@@ -19,14 +19,14 @@ class SchemaRegistryConfiguration(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SchemaRegistryConfiguration) -> dict:
+def _serialize_cbor(value: SchemaRegistryConfiguration) -> dict:
     out: dict = {}
     out["RegistryUri"] = value["registry_uri"]
     if "confluent_public_registry_configuration" in value:
         import capo_eventbridgev2.types.confluent_public_registry_configuration
 
         out["ConfluentPublicRegistryConfiguration"] = (
-            capo_eventbridgev2.types.confluent_public_registry_configuration.serialize_cbor(
+            capo_eventbridgev2.types.confluent_public_registry_configuration._serialize_cbor(
                 value["confluent_public_registry_configuration"]
             )
         )

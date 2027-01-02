@@ -18,13 +18,13 @@ class UpdateFHIRDatastoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> UpdateFHIRDatastoreResponse:
+def _deserialize_aws_json_1_0(data: dict) -> UpdateFHIRDatastoreResponse:
     out: UpdateFHIRDatastoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatastoreProperties") is not None:
         import capo_healthlake.types.datastore_properties
 
         out["datastore_properties"] = (
-            capo_healthlake.types.datastore_properties.deserialize_aws_json_1_0(
+            capo_healthlake.types.datastore_properties._deserialize_aws_json_1_0(
                 data["DatastoreProperties"]
             )
         )

@@ -9,5 +9,5 @@ FlowValidationSeverity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowValidationSeverity:
+def _deserialize_json(data: str) -> FlowValidationSeverity:
     return cast(FlowValidationSeverity, data)

@@ -14,7 +14,7 @@ class PutResourcePolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutResourcePolicyOutput:
+def _deserialize_json(data: dict) -> PutResourcePolicyOutput:
     out: PutResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("policyId") is not None:
         out["policy_id"] = data["policyId"]

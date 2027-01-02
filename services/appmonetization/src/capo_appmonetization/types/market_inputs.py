@@ -31,7 +31,7 @@ class MarketInputs(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MarketInputs) -> dict:
+def _serialize_json(value: MarketInputs) -> dict:
     out: dict = {}
     if "expected_users" in value:
         out["expectedUsers"] = value["expected_users"]
@@ -39,7 +39,7 @@ def serialize_json(value: MarketInputs) -> dict:
         import capo_appmonetization.types.measured_conversion
 
         out["measuredConversion"] = (
-            capo_appmonetization.types.measured_conversion.serialize_json(
+            capo_appmonetization.types.measured_conversion._serialize_json(
                 value["measured_conversion"]
             )
         )
@@ -47,7 +47,7 @@ def serialize_json(value: MarketInputs) -> dict:
         import capo_appmonetization.types.customer_type_list
 
         out["customerTypes"] = (
-            capo_appmonetization.types.customer_type_list.serialize_json(
+            capo_appmonetization.types.customer_type_list._serialize_json(
                 value["customer_types"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_json(value: MarketInputs) -> dict:
         import capo_appmonetization.types.checkout_drop_off
 
         out["checkoutDropOff"] = (
-            capo_appmonetization.types.checkout_drop_off.serialize_json(
+            capo_appmonetization.types.checkout_drop_off._serialize_json(
                 value["checkout_drop_off"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MarketInputs) -> dict[str, Any]:
+def _redact_sensitive(value: MarketInputs) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expected_users" in value:
         out["expected_users"] = "*** Sensitive Data Redacted ***"
@@ -72,7 +72,7 @@ def redact_sensitive(value: MarketInputs) -> dict[str, Any]:
         import capo_appmonetization.types.customer_type_list
 
         out["customer_types"] = (
-            capo_appmonetization.types.customer_type_list.redact_sensitive(
+            capo_appmonetization.types.customer_type_list._redact_sensitive(
                 value["customer_types"]
             )
         )

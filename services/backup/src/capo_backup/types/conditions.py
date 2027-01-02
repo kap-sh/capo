@@ -28,62 +28,62 @@ class Conditions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Conditions) -> dict:
+def _serialize_json(value: Conditions) -> dict:
     out: dict = {}
     if "string_equals" in value:
         import capo_backup.types.condition_parameters
 
-        out["StringEquals"] = capo_backup.types.condition_parameters.serialize_json(
+        out["StringEquals"] = capo_backup.types.condition_parameters._serialize_json(
             value["string_equals"]
         )
     if "string_not_equals" in value:
         import capo_backup.types.condition_parameters
 
-        out["StringNotEquals"] = capo_backup.types.condition_parameters.serialize_json(
+        out["StringNotEquals"] = capo_backup.types.condition_parameters._serialize_json(
             value["string_not_equals"]
         )
     if "string_like" in value:
         import capo_backup.types.condition_parameters
 
-        out["StringLike"] = capo_backup.types.condition_parameters.serialize_json(
+        out["StringLike"] = capo_backup.types.condition_parameters._serialize_json(
             value["string_like"]
         )
     if "string_not_like" in value:
         import capo_backup.types.condition_parameters
 
-        out["StringNotLike"] = capo_backup.types.condition_parameters.serialize_json(
+        out["StringNotLike"] = capo_backup.types.condition_parameters._serialize_json(
             value["string_not_like"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Conditions:
+def _deserialize_json(data: dict) -> Conditions:
     out: Conditions = {}  # type: ignore[typeddict-item]
     if data.get("StringEquals") is not None:
         import capo_backup.types.condition_parameters
 
-        out["string_equals"] = capo_backup.types.condition_parameters.deserialize_json(
+        out["string_equals"] = capo_backup.types.condition_parameters._deserialize_json(
             data["StringEquals"]
         )
     if data.get("StringNotEquals") is not None:
         import capo_backup.types.condition_parameters
 
         out["string_not_equals"] = (
-            capo_backup.types.condition_parameters.deserialize_json(
+            capo_backup.types.condition_parameters._deserialize_json(
                 data["StringNotEquals"]
             )
         )
     if data.get("StringLike") is not None:
         import capo_backup.types.condition_parameters
 
-        out["string_like"] = capo_backup.types.condition_parameters.deserialize_json(
+        out["string_like"] = capo_backup.types.condition_parameters._deserialize_json(
             data["StringLike"]
         )
     if data.get("StringNotLike") is not None:
         import capo_backup.types.condition_parameters
 
         out["string_not_like"] = (
-            capo_backup.types.condition_parameters.deserialize_json(
+            capo_backup.types.condition_parameters._deserialize_json(
                 data["StringNotLike"]
             )
         )

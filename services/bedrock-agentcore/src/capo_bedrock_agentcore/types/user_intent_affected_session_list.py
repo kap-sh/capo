@@ -11,7 +11,7 @@ UserIntentAffectedSessionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserIntentAffectedSessionList:
+def _deserialize_json(data: list) -> UserIntentAffectedSessionList:
     import capo_bedrock_agentcore.types.user_intent_affected_session
 
     out: UserIntentAffectedSessionList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> UserIntentAffectedSessionList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.user_intent_affected_session.deserialize_json(
+            capo_bedrock_agentcore.types.user_intent_affected_session._deserialize_json(
                 item
             )
         )

@@ -11,7 +11,7 @@ SnapshotJobResultErrorInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SnapshotJobResultErrorInfoList:
+def _deserialize_json(data: list) -> SnapshotJobResultErrorInfoList:
     import capo_quicksight.types.snapshot_job_result_error_info
 
     out: SnapshotJobResultErrorInfoList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SnapshotJobResultErrorInfoList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.snapshot_job_result_error_info.deserialize_json(item)
+            capo_quicksight.types.snapshot_job_result_error_info._deserialize_json(item)
         )
     return out

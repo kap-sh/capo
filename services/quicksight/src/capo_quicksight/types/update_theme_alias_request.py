@@ -25,7 +25,7 @@ class UpdateThemeAliasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateThemeAliasRequest) -> dict:
+def _serialize_json(value: UpdateThemeAliasRequest) -> dict:
     out: dict = {}
     out["ThemeVersionNumber"] = value["theme_version_number"]
     return out

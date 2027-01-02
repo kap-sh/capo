@@ -11,12 +11,12 @@ CustomerSegmentFilterList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomerSegmentFilterList) -> list:
+def _serialize_cbor(value: CustomerSegmentFilterList) -> list:
     import capo_partnercentral_marketing.types.customer_segment
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_marketing.types.customer_segment.serialize_cbor(item)
+            capo_partnercentral_marketing.types.customer_segment._serialize_cbor(item)
         )
     return out

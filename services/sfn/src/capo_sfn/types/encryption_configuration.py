@@ -22,7 +22,7 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "kms_key_id" in value:
         out["kmsKeyId"] = value["kms_key_id"]
@@ -30,11 +30,11 @@ def serialize_aws_json_1_0(value: EncryptionConfiguration) -> dict:
         out["kmsDataKeyReusePeriodSeconds"] = value["kms_data_key_reuse_period_seconds"]
     import capo_sfn.types.encryption_type
 
-    out["type"] = capo_sfn.types.encryption_type.serialize_aws_json_1_0(value["type"])
+    out["type"] = capo_sfn.types.encryption_type._serialize_aws_json_1_0(value["type"])
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyId") is not None:
         out["kms_key_id"] = data["kmsKeyId"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> EncryptionConfiguration:
     if data.get("type") is not None:
         import capo_sfn.types.encryption_type
 
-        out["type"] = capo_sfn.types.encryption_type.deserialize_aws_json_1_0(
+        out["type"] = capo_sfn.types.encryption_type._deserialize_aws_json_1_0(
             data["type"]
         )
     else:

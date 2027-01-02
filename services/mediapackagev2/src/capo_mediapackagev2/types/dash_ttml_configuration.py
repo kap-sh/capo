@@ -14,23 +14,23 @@ class DashTtmlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashTtmlConfiguration) -> dict:
+def _serialize_json(value: DashTtmlConfiguration) -> dict:
     out: dict = {}
     import capo_mediapackagev2.types.dash_ttml_profile
 
-    out["TtmlProfile"] = capo_mediapackagev2.types.dash_ttml_profile.serialize_json(
+    out["TtmlProfile"] = capo_mediapackagev2.types.dash_ttml_profile._serialize_json(
         value["ttml_profile"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> DashTtmlConfiguration:
+def _deserialize_json(data: dict) -> DashTtmlConfiguration:
     out: DashTtmlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TtmlProfile") is not None:
         import capo_mediapackagev2.types.dash_ttml_profile
 
         out["ttml_profile"] = (
-            capo_mediapackagev2.types.dash_ttml_profile.deserialize_json(
+            capo_mediapackagev2.types.dash_ttml_profile._deserialize_json(
                 data["TtmlProfile"]
             )
         )

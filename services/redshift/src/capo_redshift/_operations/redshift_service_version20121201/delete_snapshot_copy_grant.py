@@ -34,11 +34,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidSnapshotCopyGrantStateFault":
-            raise capo_redshift.errors.invalid_snapshot_copy_grant_state_fault.InvalidSnapshotCopyGrantStateFault.from_query(
+            raise capo_redshift.errors.invalid_snapshot_copy_grant_state_fault.InvalidSnapshotCopyGrantStateFault._from_query(
                 error_el, message, response=response
             )
         case "SnapshotCopyGrantNotFoundFault":
-            raise capo_redshift.errors.snapshot_copy_grant_not_found_fault.SnapshotCopyGrantNotFoundFault.from_query(
+            raise capo_redshift.errors.snapshot_copy_grant_not_found_fault.SnapshotCopyGrantNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -91,7 +91,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DeleteSnapshotCopyGrant"))
     pairs.append(("Version", "2012-12-01"))
-    capo_redshift.types.delete_snapshot_copy_grant_message.serialize_query(
+    capo_redshift.types.delete_snapshot_copy_grant_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

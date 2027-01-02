@@ -24,13 +24,13 @@ class ListEntityRecognizersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEntityRecognizersRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListEntityRecognizersRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.entity_recognizer_filter
 
         out["Filter"] = (
-            capo_comprehend.types.entity_recognizer_filter.serialize_aws_json_1_1(
+            capo_comprehend.types.entity_recognizer_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,12 +42,12 @@ def serialize_aws_json_1_1(value: ListEntityRecognizersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListEntityRecognizersRequest) -> dict:
+def _serialize_cbor(value: ListEntityRecognizersRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.entity_recognizer_filter
 
-        out["Filter"] = capo_comprehend.types.entity_recognizer_filter.serialize_cbor(
+        out["Filter"] = capo_comprehend.types.entity_recognizer_filter._serialize_cbor(
             value["filter"]
         )
     if "next_token" in value:

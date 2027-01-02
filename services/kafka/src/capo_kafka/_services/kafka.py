@@ -322,7 +322,7 @@ class KafkaClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KafkaClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -399,7 +399,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchAssociateScramSecret")
         )
         input_: capo_kafka.types.batch_associate_scram_secret_request.BatchAssociateScramSecretRequest = {
@@ -456,7 +456,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDisassociateScramSecret")
         )
         input_: capo_kafka.types.batch_disassociate_scram_secret_request.BatchDisassociateScramSecretRequest = {
@@ -520,7 +520,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateAssessment")
         )
         input_: capo_kafka.types.create_assessment_request.CreateAssessmentRequest = {
@@ -602,7 +602,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateChannel")
         )
         input_: capo_kafka.types.create_channel_request.CreateChannelRequest = {
@@ -710,7 +710,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCluster")
         )
         input_: capo_kafka.types.create_cluster_request.CreateClusterRequest = {}
@@ -797,7 +797,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClusterV2")
         )
         input_: capo_kafka.types.create_cluster_v2_request.CreateClusterV2Request = {}
@@ -862,7 +862,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConfiguration")
         )
         input_: capo_kafka.types.create_configuration_request.CreateConfigurationRequest = {}
@@ -942,7 +942,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplicator")
         )
         input_: capo_kafka.types.create_replicator_request.CreateReplicatorRequest = {}
@@ -1026,7 +1026,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTopic")
         )
         input_: capo_kafka.types.create_topic_request.CreateTopicRequest = {
@@ -1098,7 +1098,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcConnection")
         )
         input_: capo_kafka.types.create_vpc_connection_request.CreateVpcConnectionRequest = {}
@@ -1162,7 +1162,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAssessment")
         )
         input_: capo_kafka.types.delete_assessment_request.DeleteAssessmentRequest = {
@@ -1216,7 +1216,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteChannel")
         )
         input_: capo_kafka.types.delete_channel_request.DeleteChannelRequest = {
@@ -1267,7 +1267,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCluster")
         )
         input_: capo_kafka.types.delete_cluster_request.DeleteClusterRequest = {
@@ -1317,7 +1317,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClusterPolicy")
         )
         input_: capo_kafka.types.delete_cluster_policy_request.DeleteClusterPolicyRequest = {
@@ -1365,7 +1365,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConfiguration")
         )
         input_: capo_kafka.types.delete_configuration_request.DeleteConfigurationRequest = {
@@ -1418,7 +1418,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteReplicator")
         )
         input_: capo_kafka.types.delete_replicator_request.DeleteReplicatorRequest = {
@@ -1478,7 +1478,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTopic")
         )
         input_: capo_kafka.types.delete_topic_request.DeleteTopicRequest = {
@@ -1527,7 +1527,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcConnection")
         )
         input_: capo_kafka.types.delete_vpc_connection_request.DeleteVpcConnectionRequest = {
@@ -1580,7 +1580,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAssessment")
         )
         input_: capo_kafka.types.describe_assessment_request.DescribeAssessmentRequest = {
@@ -1634,7 +1634,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeChannel")
         )
         input_: capo_kafka.types.describe_channel_request.DescribeChannelRequest = {
@@ -1684,7 +1684,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCluster")
         )
         input_: capo_kafka.types.describe_cluster_request.DescribeClusterRequest = {
@@ -1733,7 +1733,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterOperation")
         )
         input_: capo_kafka.types.describe_cluster_operation_request.DescribeClusterOperationRequest = {
@@ -1784,7 +1784,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterOperationV2")
         )
         input_: capo_kafka.types.describe_cluster_operation_v2_request.DescribeClusterOperationV2Request = {
@@ -1833,7 +1833,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClusterV2")
         )
         input_: capo_kafka.types.describe_cluster_v2_request.DescribeClusterV2Request = {
@@ -1885,7 +1885,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfiguration")
         )
         input_: capo_kafka.types.describe_configuration_request.DescribeConfigurationRequest = {
@@ -1937,7 +1937,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeConfigurationRevision")
         )
         input_: capo_kafka.types.describe_configuration_revision_request.DescribeConfigurationRevisionRequest = {
@@ -1989,7 +1989,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplicator")
         )
         input_: capo_kafka.types.describe_replicator_request.DescribeReplicatorRequest = {
@@ -2040,7 +2040,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopic")
         )
         input_: capo_kafka.types.describe_topic_request.DescribeTopicRequest = {
@@ -2096,7 +2096,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopicPartitions")
         )
         input_: capo_kafka.types.describe_topic_partitions_request.DescribeTopicPartitionsRequest = {
@@ -2180,7 +2180,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTopicReassignment")
         )
         input_: capo_kafka.types.describe_topic_reassignment_request.DescribeTopicReassignmentRequest = {
@@ -2231,7 +2231,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcConnection")
         )
         input_: capo_kafka.types.describe_vpc_connection_request.DescribeVpcConnectionRequest = {
@@ -2280,7 +2280,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBootstrapBrokers")
         )
         input_: capo_kafka.types.get_bootstrap_brokers_request.GetBootstrapBrokersRequest = {
@@ -2328,7 +2328,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClusterPolicy")
         )
         input_: capo_kafka.types.get_cluster_policy_request.GetClusterPolicyRequest = {
@@ -2379,7 +2379,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCompatibleKafkaVersions")
         )
         input_: capo_kafka.types.get_compatible_kafka_versions_request.GetCompatibleKafkaVersionsRequest = {}
@@ -2443,7 +2443,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessmentFindings")
         )
         input_: capo_kafka.types.list_assessment_findings_request.ListAssessmentFindingsRequest = {
@@ -2541,7 +2541,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssessments")
         )
         input_: capo_kafka.types.list_assessments_request.ListAssessmentsRequest = {
@@ -2630,7 +2630,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListChannels")
         )
         input_: capo_kafka.types.list_channels_request.ListChannelsRequest = {
@@ -2689,7 +2689,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClientVpcConnections")
         )
         input_: capo_kafka.types.list_client_vpc_connections_request.ListClientVpcConnectionsRequest = {
@@ -2769,7 +2769,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterOperations")
         )
         input_: capo_kafka.types.list_cluster_operations_request.ListClusterOperationsRequest = {
@@ -2852,7 +2852,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusterOperationsV2")
         )
         input_: capo_kafka.types.list_cluster_operations_v2_request.ListClusterOperationsV2Request = {
@@ -2932,7 +2932,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClusters")
         )
         input_: capo_kafka.types.list_clusters_request.ListClustersRequest = {}
@@ -3014,7 +3014,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListClustersV2")
         )
         input_: capo_kafka.types.list_clusters_v2_request.ListClustersV2Request = {}
@@ -3100,7 +3100,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationRevisions")
         )
         input_: capo_kafka.types.list_configuration_revisions_request.ListConfigurationRevisionsRequest = {
@@ -3179,7 +3179,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurations")
         )
         input_: capo_kafka.types.list_configurations_request.ListConfigurationsRequest = {}
@@ -3253,7 +3253,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKafkaVersions")
         )
         input_: capo_kafka.types.list_kafka_versions_request.ListKafkaVersionsRequest = {}
@@ -3327,7 +3327,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodes")
         )
         input_: capo_kafka.types.list_nodes_request.ListNodesRequest = {
@@ -3410,7 +3410,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListReplicators")
         )
         input_: capo_kafka.types.list_replicators_request.ListReplicatorsRequest = {}
@@ -3493,7 +3493,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScramSecrets")
         )
         input_: capo_kafka.types.list_scram_secrets_request.ListScramSecretsRequest = {
@@ -3568,7 +3568,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_kafka.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3625,7 +3625,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTopicReassignments")
         )
         input_: capo_kafka.types.list_topic_reassignments_request.ListTopicReassignmentsRequest = {
@@ -3712,7 +3712,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTopics")
         )
         input_: capo_kafka.types.list_topics_request.ListTopicsRequest = {
@@ -3795,7 +3795,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVpcConnections")
         )
         input_: capo_kafka.types.list_vpc_connections_request.ListVpcConnectionsRequest = {}
@@ -3870,7 +3870,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutClusterPolicy")
         )
         input_: capo_kafka.types.put_cluster_policy_request.PutClusterPolicyRequest = {
@@ -3929,7 +3929,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootBroker")
         )
         input_: capo_kafka.types.reboot_broker_request.RebootBrokerRequest = {
@@ -3982,7 +3982,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectClientVpcConnection")
         )
         input_: capo_kafka.types.reject_client_vpc_connection_request.RejectClientVpcConnectionRequest = {
@@ -4052,7 +4052,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartTopicReassignment")
         )
         input_: capo_kafka.types.start_topic_reassignment_request.StartTopicReassignmentRequest = {
@@ -4113,7 +4113,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopTopicReassignment")
         )
         input_: capo_kafka.types.stop_topic_reassignment_request.StopTopicReassignmentRequest = {
@@ -4161,7 +4161,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_kafka.types.tag_resource_request.TagResourceRequest = {
@@ -4212,7 +4212,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_kafka.types.untag_resource_request.UntagResourceRequest = {
@@ -4269,7 +4269,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrokerCount")
         )
         input_: capo_kafka.types.update_broker_count_request.UpdateBrokerCountRequest = {
@@ -4328,7 +4328,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrokerStorage")
         )
         input_: capo_kafka.types.update_broker_storage_request.UpdateBrokerStorageRequest = {
@@ -4391,7 +4391,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBrokerType")
         )
         input_: capo_kafka.types.update_broker_type_request.UpdateBrokerTypeRequest = {
@@ -4458,7 +4458,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateChannel")
         )
         input_: capo_kafka.types.update_channel_request.UpdateChannelRequest = {
@@ -4519,7 +4519,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterConfiguration")
         )
         input_: capo_kafka.types.update_cluster_configuration_request.UpdateClusterConfigurationRequest = {
@@ -4582,7 +4582,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateClusterKafkaVersion")
         )
         input_: capo_kafka.types.update_cluster_kafka_version_request.UpdateClusterKafkaVersionRequest = {
@@ -4642,7 +4642,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConfiguration")
         )
         input_: capo_kafka.types.update_configuration_request.UpdateConfigurationRequest = {
@@ -4706,7 +4706,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateConnectivity")
         )
         input_: capo_kafka.types.update_connectivity_request.UpdateConnectivityRequest = {
@@ -4772,7 +4772,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMonitoring")
         )
         input_: capo_kafka.types.update_monitoring_request.UpdateMonitoringRequest = {
@@ -4835,7 +4835,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRebalancing")
         )
         input_: capo_kafka.types.update_rebalancing_request.UpdateRebalancingRequest = {
@@ -4910,7 +4910,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateReplicationInfo")
         )
         input_: capo_kafka.types.update_replication_info_request.UpdateReplicationInfoRequest = {
@@ -4987,7 +4987,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecurity")
         )
         input_: capo_kafka.types.update_security_request.UpdateSecurityRequest = {
@@ -5054,7 +5054,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateStorage")
         )
         input_: capo_kafka.types.update_storage_request.UpdateStorageRequest = {
@@ -5126,7 +5126,7 @@ class KafkaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTopic")
         )
         input_: capo_kafka.types.update_topic_request.UpdateTopicRequest = {

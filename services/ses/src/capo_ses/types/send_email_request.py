@@ -40,25 +40,25 @@ class SendEmailRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SendEmailRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Source", str(value["source"])))
     import capo_ses.types.destination
 
-    capo_ses.types.destination.serialize_query(
+    capo_ses.types.destination._serialize_query(
         value["destination"], pairs, f"{key_prefix}Destination"
     )
     import capo_ses.types.message
 
-    capo_ses.types.message.serialize_query(
+    capo_ses.types.message._serialize_query(
         value["message"], pairs, f"{key_prefix}Message"
     )
     if "reply_to_addresses" in value:
         import capo_ses.types.address_list
 
-        capo_ses.types.address_list.serialize_query(
+        capo_ses.types.address_list._serialize_query(
             value["reply_to_addresses"], pairs, f"{key_prefix}ReplyToAddresses"
         )
     if "return_path" in value:
@@ -70,7 +70,7 @@ def serialize_query(
     if "tags" in value:
         import capo_ses.types.message_tag_list
 
-        capo_ses.types.message_tag_list.serialize_query(
+        capo_ses.types.message_tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "configuration_set_name" in value:

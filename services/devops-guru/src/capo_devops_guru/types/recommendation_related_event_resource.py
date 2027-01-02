@@ -21,7 +21,7 @@ class RecommendationRelatedEventResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationRelatedEventResource:
+def _deserialize_json(data: dict) -> RecommendationRelatedEventResource:
     out: RecommendationRelatedEventResource = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

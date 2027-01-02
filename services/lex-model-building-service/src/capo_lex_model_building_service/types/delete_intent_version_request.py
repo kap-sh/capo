@@ -17,6 +17,6 @@ class DeleteIntentVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteIntentVersionRequest) -> dict:
+def _serialize_json(value: DeleteIntentVersionRequest) -> dict:
     out: dict = {}
     return out

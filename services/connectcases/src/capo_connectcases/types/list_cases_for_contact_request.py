@@ -22,7 +22,7 @@ class ListCasesForContactRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCasesForContactRequest) -> dict:
+def _serialize_json(value: ListCasesForContactRequest) -> dict:
     out: dict = {}
     out["contactArn"] = value["contact_arn"]
     if "max_results" in value:

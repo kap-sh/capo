@@ -21,7 +21,7 @@ class InputConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputConfigOutput:
+def _deserialize_json(data: dict) -> InputConfigOutput:
     out: InputConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("PreviousEarthObservationJobArn") is not None:
         out["previous_earth_observation_job_arn"] = data[
@@ -31,20 +31,20 @@ def deserialize_json(data: dict) -> InputConfigOutput:
         import capo_sagemaker_geospatial.types.raster_data_collection_query_output
 
         out["raster_data_collection_query"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_output.deserialize_json(
+            capo_sagemaker_geospatial.types.raster_data_collection_query_output._deserialize_json(
                 data["RasterDataCollectionQuery"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InputConfigOutput) -> dict[str, Any]:
+def _redact_sensitive(value: InputConfigOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "raster_data_collection_query" in value:
         import capo_sagemaker_geospatial.types.raster_data_collection_query_output
 
         out["raster_data_collection_query"] = (
-            capo_sagemaker_geospatial.types.raster_data_collection_query_output.redact_sensitive(
+            capo_sagemaker_geospatial.types.raster_data_collection_query_output._redact_sensitive(
                 value["raster_data_collection_query"]
             )
         )

@@ -26,7 +26,7 @@ class DynamodbDataSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamodbDataSourceConfig) -> dict:
+def _serialize_json(value: DynamodbDataSourceConfig) -> dict:
     out: dict = {}
     out["tableName"] = value["table_name"]
     out["awsRegion"] = value["aws_region"]
@@ -34,14 +34,14 @@ def serialize_json(value: DynamodbDataSourceConfig) -> dict:
     if "delta_sync_config" in value:
         import capo_appsync.types.delta_sync_config
 
-        out["deltaSyncConfig"] = capo_appsync.types.delta_sync_config.serialize_json(
+        out["deltaSyncConfig"] = capo_appsync.types.delta_sync_config._serialize_json(
             value["delta_sync_config"]
         )
     out["versioned"] = value.get("versioned", False)
     return out
 
 
-def deserialize_json(data: dict) -> DynamodbDataSourceConfig:
+def _deserialize_json(data: dict) -> DynamodbDataSourceConfig:
     out: DynamodbDataSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("tableName") is not None:
         out["table_name"] = data["tableName"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DynamodbDataSourceConfig:
         import capo_appsync.types.delta_sync_config
 
         out["delta_sync_config"] = (
-            capo_appsync.types.delta_sync_config.deserialize_json(
+            capo_appsync.types.delta_sync_config._deserialize_json(
                 data["deltaSyncConfig"]
             )
         )

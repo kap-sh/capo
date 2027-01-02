@@ -18,13 +18,13 @@ class ProfileConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProfileConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ProfileConfiguration) -> dict:
     out: dict = {}
     if "session_configuration" in value:
         import capo_glue.types.configuration_map
 
         out["SessionConfiguration"] = (
-            capo_glue.types.configuration_map.serialize_aws_json_1_1(
+            capo_glue.types.configuration_map._serialize_aws_json_1_1(
                 value["session_configuration"]
             )
         )
@@ -32,20 +32,20 @@ def serialize_aws_json_1_1(value: ProfileConfiguration) -> dict:
         import capo_glue.types.configuration_map
 
         out["JobConfiguration"] = (
-            capo_glue.types.configuration_map.serialize_aws_json_1_1(
+            capo_glue.types.configuration_map._serialize_aws_json_1_1(
                 value["job_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProfileConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ProfileConfiguration:
     out: ProfileConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SessionConfiguration") is not None:
         import capo_glue.types.configuration_map
 
         out["session_configuration"] = (
-            capo_glue.types.configuration_map.deserialize_aws_json_1_1(
+            capo_glue.types.configuration_map._deserialize_aws_json_1_1(
                 data["SessionConfiguration"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProfileConfiguration:
         import capo_glue.types.configuration_map
 
         out["job_configuration"] = (
-            capo_glue.types.configuration_map.deserialize_aws_json_1_1(
+            capo_glue.types.configuration_map._deserialize_aws_json_1_1(
                 data["JobConfiguration"]
             )
         )

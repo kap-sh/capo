@@ -11,16 +11,18 @@ RecordingModeResourceTypesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RecordingModeResourceTypesList) -> list:
+def _serialize_aws_json_1_1(value: RecordingModeResourceTypesList) -> list:
     import capo_config_service.types.resource_type
 
     out: list = []
     for item in value:
-        out.append(capo_config_service.types.resource_type.serialize_aws_json_1_1(item))
+        out.append(
+            capo_config_service.types.resource_type._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> RecordingModeResourceTypesList:
+def _deserialize_aws_json_1_1(data: list) -> RecordingModeResourceTypesList:
     import capo_config_service.types.resource_type
 
     out: RecordingModeResourceTypesList = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> RecordingModeResourceTypesList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.resource_type.deserialize_aws_json_1_1(item)
+            capo_config_service.types.resource_type._deserialize_aws_json_1_1(item)
         )
     return out

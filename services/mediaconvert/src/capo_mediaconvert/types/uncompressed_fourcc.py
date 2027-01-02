@@ -11,9 +11,9 @@ UncompressedFourcc: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UncompressedFourcc) -> str:
+def _serialize_json(value: UncompressedFourcc) -> str:
     return value
 
 
-def deserialize_json(data: str) -> UncompressedFourcc:
+def _deserialize_json(data: str) -> UncompressedFourcc:
     return cast(UncompressedFourcc, data)

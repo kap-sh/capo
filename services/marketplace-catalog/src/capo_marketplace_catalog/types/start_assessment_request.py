@@ -33,7 +33,7 @@ class StartAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartAssessmentRequest) -> dict:
+def _serialize_json(value: StartAssessmentRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "client_token" in value:
@@ -44,14 +44,14 @@ def serialize_json(value: StartAssessmentRequest) -> dict:
         import capo_marketplace_catalog.types.control_input_list
 
         out["Controls"] = (
-            capo_marketplace_catalog.types.control_input_list.serialize_json(
+            capo_marketplace_catalog.types.control_input_list._serialize_json(
                 value["controls"]
             )
         )
     if "tags" in value:
         import capo_marketplace_catalog.types.tag_map
 
-        out["Tags"] = capo_marketplace_catalog.types.tag_map.serialize_json(
+        out["Tags"] = capo_marketplace_catalog.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

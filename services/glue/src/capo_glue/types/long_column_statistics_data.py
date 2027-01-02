@@ -21,7 +21,7 @@ class LongColumnStatisticsData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LongColumnStatisticsData) -> dict:
+def _serialize_aws_json_1_1(value: LongColumnStatisticsData) -> dict:
     out: dict = {}
     out["MinimumValue"] = value.get("minimum_value", 0)
     out["MaximumValue"] = value.get("maximum_value", 0)
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: LongColumnStatisticsData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LongColumnStatisticsData:
+def _deserialize_aws_json_1_1(data: dict) -> LongColumnStatisticsData:
     out: LongColumnStatisticsData = {}  # type: ignore[typeddict-item]
     if data.get("MinimumValue") is not None:
         out["minimum_value"] = data["MinimumValue"]

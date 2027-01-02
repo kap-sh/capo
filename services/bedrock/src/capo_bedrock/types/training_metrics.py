@@ -14,7 +14,7 @@ class TrainingMetrics(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TrainingMetrics:
+def _deserialize_json(data: dict) -> TrainingMetrics:
     out: TrainingMetrics = {}  # type: ignore[typeddict-item]
     if data.get("trainingLoss") is not None:
         out["training_loss"] = float(data["trainingLoss"])

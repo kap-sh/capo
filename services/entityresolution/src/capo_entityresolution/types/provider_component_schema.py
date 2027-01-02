@@ -19,19 +19,19 @@ class ProviderComponentSchema(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProviderComponentSchema:
+def _deserialize_json(data: dict) -> ProviderComponentSchema:
     out: ProviderComponentSchema = {}  # type: ignore[typeddict-item]
     if data.get("schemas") is not None:
         import capo_entityresolution.types.schemas
 
-        out["schemas"] = capo_entityresolution.types.schemas.deserialize_json(
+        out["schemas"] = capo_entityresolution.types.schemas._deserialize_json(
             data["schemas"]
         )
     if data.get("providerSchemaAttributes") is not None:
         import capo_entityresolution.types.provider_schema_attributes
 
         out["provider_schema_attributes"] = (
-            capo_entityresolution.types.provider_schema_attributes.deserialize_json(
+            capo_entityresolution.types.provider_schema_attributes._deserialize_json(
                 data["providerSchemaAttributes"]
             )
         )

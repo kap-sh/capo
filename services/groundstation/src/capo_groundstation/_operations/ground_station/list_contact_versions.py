@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "DependencyException":
-            raise capo_groundstation.errors.dependency_exception.DependencyException.from_json(
+            raise capo_groundstation.errors.dependency_exception.DependencyException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_groundstation.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_groundstation.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_groundstation.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_groundstation.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
 ) -> (
     capo_groundstation.types.list_contact_versions_response.ListContactVersionsResponse
 ):
-    out: capo_groundstation.types.list_contact_versions_response.ListContactVersionsResponse = capo_groundstation.types.list_contact_versions_response.deserialize_json(
+    out: capo_groundstation.types.list_contact_versions_response.ListContactVersionsResponse = capo_groundstation.types.list_contact_versions_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> (
     capo_groundstation.types.list_contact_versions_response.ListContactVersionsResponse
 ):
-    out: capo_groundstation.types.list_contact_versions_response.ListContactVersionsResponse = capo_groundstation.types.list_contact_versions_response.deserialize_json(
+    out: capo_groundstation.types.list_contact_versions_response.ListContactVersionsResponse = capo_groundstation.types.list_contact_versions_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

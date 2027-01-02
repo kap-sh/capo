@@ -18,13 +18,13 @@ class GetSyncBlockerSummaryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetSyncBlockerSummaryOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetSyncBlockerSummaryOutput:
     out: GetSyncBlockerSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncBlockerSummary") is not None:
         import capo_codeconnections.types.sync_blocker_summary
 
         out["sync_blocker_summary"] = (
-            capo_codeconnections.types.sync_blocker_summary.deserialize_aws_json_1_0(
+            capo_codeconnections.types.sync_blocker_summary._deserialize_aws_json_1_0(
                 data["SyncBlockerSummary"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetSyncBlockerSummaryOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetSyncBlockerSummaryOutput:
+def _deserialize_cbor(data: dict) -> GetSyncBlockerSummaryOutput:
     out: GetSyncBlockerSummaryOutput = {}  # type: ignore[typeddict-item]
     if data.get("SyncBlockerSummary") is not None:
         import capo_codeconnections.types.sync_blocker_summary
 
         out["sync_blocker_summary"] = (
-            capo_codeconnections.types.sync_blocker_summary.deserialize_cbor(
+            capo_codeconnections.types.sync_blocker_summary._deserialize_cbor(
                 data["SyncBlockerSummary"]
             )
         )

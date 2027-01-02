@@ -14,12 +14,12 @@ class UpdateAccountConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateAccountConfigurationRequest) -> dict:
     out: dict = {}
     import capo_codeguru_security.types.encryption_config
 
     out["encryptionConfig"] = (
-        capo_codeguru_security.types.encryption_config.serialize_json(
+        capo_codeguru_security.types.encryption_config._serialize_json(
             value["encryption_config"]
         )
     )

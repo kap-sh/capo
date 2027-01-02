@@ -28,12 +28,12 @@ DomainUnitOwnerProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainUnitOwnerProperties:
+def _deserialize_json(data: dict) -> DomainUnitOwnerProperties:
     if data.get("user") is not None:
         import capo_datazone.types.domain_unit_user_properties
 
         return {
-            "user": capo_datazone.types.domain_unit_user_properties.deserialize_json(
+            "user": capo_datazone.types.domain_unit_user_properties._deserialize_json(
                 data["user"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> DomainUnitOwnerProperties:
         import capo_datazone.types.domain_unit_group_properties
 
         return {
-            "group": capo_datazone.types.domain_unit_group_properties.deserialize_json(
+            "group": capo_datazone.types.domain_unit_group_properties._deserialize_json(
                 data["group"]
             )
         }

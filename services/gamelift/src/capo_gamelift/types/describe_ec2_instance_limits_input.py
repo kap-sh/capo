@@ -21,13 +21,13 @@ class DescribeEC2InstanceLimitsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEC2InstanceLimitsInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEC2InstanceLimitsInput) -> dict:
     out: dict = {}
     if "ec2_instance_type" in value:
         import capo_gamelift.types.ec2_instance_type
 
         out["EC2InstanceType"] = (
-            capo_gamelift.types.ec2_instance_type.serialize_aws_json_1_1(
+            capo_gamelift.types.ec2_instance_type._serialize_aws_json_1_1(
                 value["ec2_instance_type"]
             )
         )
@@ -37,12 +37,12 @@ def serialize_aws_json_1_1(value: DescribeEC2InstanceLimitsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEC2InstanceLimitsInput) -> dict:
+def _serialize_cbor(value: DescribeEC2InstanceLimitsInput) -> dict:
     out: dict = {}
     if "ec2_instance_type" in value:
         import capo_gamelift.types.ec2_instance_type
 
-        out["EC2InstanceType"] = capo_gamelift.types.ec2_instance_type.serialize_cbor(
+        out["EC2InstanceType"] = capo_gamelift.types.ec2_instance_type._serialize_cbor(
             value["ec2_instance_type"]
         )
     if "location" in value:

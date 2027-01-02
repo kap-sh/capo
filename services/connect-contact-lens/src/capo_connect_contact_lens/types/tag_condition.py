@@ -22,7 +22,7 @@ class TagCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagCondition) -> dict:
+def _serialize_json(value: TagCondition) -> dict:
     out: dict = {}
     if "tag_key" in value:
         out["TagKey"] = value["tag_key"]
@@ -32,7 +32,7 @@ def serialize_json(value: TagCondition) -> dict:
         import capo_connect_contact_lens.types.tag_comparison_type
 
         out["ComparisonType"] = (
-            capo_connect_contact_lens.types.tag_comparison_type.serialize_json(
+            capo_connect_contact_lens.types.tag_comparison_type._serialize_json(
                 value["comparison_type"]
             )
         )

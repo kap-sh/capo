@@ -12,9 +12,9 @@ DeleteQueuedReservedInstancesErrorCode: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> DeleteQueuedReservedInstancesErrorCode:
+def _from_ec2_query_text(text: str) -> DeleteQueuedReservedInstancesErrorCode:
     return cast(DeleteQueuedReservedInstancesErrorCode, text)
 
 
-def deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesErrorCode:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> DeleteQueuedReservedInstancesErrorCode:
+    return _from_ec2_query_text(el.text or "")

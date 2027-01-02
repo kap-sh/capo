@@ -9,9 +9,9 @@ CompromisedCredentialsEventActionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CompromisedCredentialsEventActionType) -> str:
+def _serialize_aws_json_1_1(value: CompromisedCredentialsEventActionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CompromisedCredentialsEventActionType:
+def _deserialize_aws_json_1_1(data: str) -> CompromisedCredentialsEventActionType:
     return cast(CompromisedCredentialsEventActionType, data)

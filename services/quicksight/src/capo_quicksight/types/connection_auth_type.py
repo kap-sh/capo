@@ -13,9 +13,9 @@ ConnectionAuthType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionAuthType) -> str:
+def _serialize_json(value: ConnectionAuthType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConnectionAuthType:
+def _deserialize_json(data: str) -> ConnectionAuthType:
     return cast(ConnectionAuthType, data)

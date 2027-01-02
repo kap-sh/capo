@@ -19,7 +19,7 @@ BlobSource: TypeAlias = BlobSourceS3LocationMember | UnknownUnionMember
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BlobSource) -> dict:
+def _serialize_aws_json_1_0(value: BlobSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BlobSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_0(value: BlobSource) -> dict:
         import capo_opensearchmemory.types.s3_location
 
         return {
-            "s3Location": capo_opensearchmemory.types.s3_location.serialize_aws_json_1_0(
+            "s3Location": capo_opensearchmemory.types.s3_location._serialize_aws_json_1_0(
                 value["s3Location"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_0(value: BlobSource) -> dict:
         raise SerializationError("BlobSource: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> BlobSource:
+def _deserialize_aws_json_1_0(data: dict) -> BlobSource:
     if data.get("s3Location") is not None:
         import capo_opensearchmemory.types.s3_location
 
         return {
-            "s3Location": capo_opensearchmemory.types.s3_location.deserialize_aws_json_1_0(
+            "s3Location": capo_opensearchmemory.types.s3_location._deserialize_aws_json_1_0(
                 data["s3Location"]
             )
         }

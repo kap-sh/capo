@@ -11,20 +11,20 @@ DataQualityResultsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DataQualityResultsList:
+def _deserialize_aws_json_1_1(data: list) -> DataQualityResultsList:
     import capo_glue.types.data_quality_result
 
     out: DataQualityResultsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.data_quality_result.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.data_quality_result._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: DataQualityResultsList) -> list[Any]:
+def _redact_sensitive(value: DataQualityResultsList) -> list[Any]:
     import capo_glue.types.data_quality_result
 
     return [
-        capo_glue.types.data_quality_result.redact_sensitive(item) for item in value
+        capo_glue.types.data_quality_result._redact_sensitive(item) for item in value
     ]

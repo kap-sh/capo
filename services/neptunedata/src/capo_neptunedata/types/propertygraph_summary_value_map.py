@@ -22,7 +22,7 @@ class PropertygraphSummaryValueMap(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PropertygraphSummaryValueMap:
+def _deserialize_json(data: dict) -> PropertygraphSummaryValueMap:
     out: PropertygraphSummaryValueMap = {}  # type: ignore[typeddict-item]
     if data.get("version") is not None:
         out["version"] = data["version"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> PropertygraphSummaryValueMap:
         import capo_neptunedata.types.propertygraph_summary
 
         out["graph_summary"] = (
-            capo_neptunedata.types.propertygraph_summary.deserialize_json(
+            capo_neptunedata.types.propertygraph_summary._deserialize_json(
                 data["graphSummary"]
             )
         )

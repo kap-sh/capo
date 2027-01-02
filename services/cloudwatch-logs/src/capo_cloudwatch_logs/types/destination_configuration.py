@@ -21,13 +21,13 @@ class DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DestinationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DestinationConfiguration) -> dict:
     out: dict = {}
     if "s3_configuration" in value:
         import capo_cloudwatch_logs.types.s3_configuration
 
         out["s3Configuration"] = (
-            capo_cloudwatch_logs.types.s3_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_configuration._serialize_aws_json_1_1(
                 value["s3_configuration"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: DestinationConfiguration) -> dict:
         import capo_cloudwatch_logs.types.lookup_table_configuration
 
         out["lookupTableConfiguration"] = (
-            capo_cloudwatch_logs.types.lookup_table_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.lookup_table_configuration._serialize_aws_json_1_1(
                 value["lookup_table_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DestinationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DestinationConfiguration:
     out: DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("s3Configuration") is not None:
         import capo_cloudwatch_logs.types.s3_configuration
 
         out["s3_configuration"] = (
-            capo_cloudwatch_logs.types.s3_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.s3_configuration._deserialize_aws_json_1_1(
                 data["s3Configuration"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DestinationConfiguration:
         import capo_cloudwatch_logs.types.lookup_table_configuration
 
         out["lookup_table_configuration"] = (
-            capo_cloudwatch_logs.types.lookup_table_configuration.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.lookup_table_configuration._deserialize_aws_json_1_1(
                 data["lookupTableConfiguration"]
             )
         )

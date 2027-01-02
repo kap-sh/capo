@@ -34,7 +34,7 @@ SegmentOperation: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SegmentOperation) -> dict:
+def _serialize_json(value: SegmentOperation) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SegmentOperation: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: SegmentOperation) -> dict:
         import capo_mgn.types.segment_create_operation
 
         return {
-            "create": capo_mgn.types.segment_create_operation.serialize_json(
+            "create": capo_mgn.types.segment_create_operation._serialize_json(
                 value["create"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: SegmentOperation) -> dict:
         import capo_mgn.types.segment_update_operation
 
         return {
-            "update": capo_mgn.types.segment_update_operation.serialize_json(
+            "update": capo_mgn.types.segment_update_operation._serialize_json(
                 value["update"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: SegmentOperation) -> dict:
         import capo_mgn.types.segment_delete_operation
 
         return {
-            "delete": capo_mgn.types.segment_delete_operation.serialize_json(
+            "delete": capo_mgn.types.segment_delete_operation._serialize_json(
                 value["delete"]
             )
         }
@@ -67,18 +67,18 @@ def serialize_json(value: SegmentOperation) -> dict:
         raise SerializationError("SegmentOperation: no variant present")
 
 
-def redact_sensitive(value: SegmentOperation) -> dict[str, Any]:
+def _redact_sensitive(value: SegmentOperation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create" in value:
         import capo_mgn.types.segment_create_operation
 
-        out["create"] = capo_mgn.types.segment_create_operation.redact_sensitive(
+        out["create"] = capo_mgn.types.segment_create_operation._redact_sensitive(
             value["create"]
         )
     if "update" in value:
         import capo_mgn.types.segment_update_operation
 
-        out["update"] = capo_mgn.types.segment_update_operation.redact_sensitive(
+        out["update"] = capo_mgn.types.segment_update_operation._redact_sensitive(
             value["update"]
         )
     return out

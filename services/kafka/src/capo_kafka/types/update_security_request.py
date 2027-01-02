@@ -24,13 +24,13 @@ class UpdateSecurityRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityRequest) -> dict:
+def _serialize_json(value: UpdateSecurityRequest) -> dict:
     out: dict = {}
     if "client_authentication" in value:
         import capo_kafka.types.client_authentication
 
         out["clientAuthentication"] = (
-            capo_kafka.types.client_authentication.serialize_json(
+            capo_kafka.types.client_authentication._serialize_json(
                 value["client_authentication"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_json(value: UpdateSecurityRequest) -> dict:
     if "encryption_info" in value:
         import capo_kafka.types.encryption_info
 
-        out["encryptionInfo"] = capo_kafka.types.encryption_info.serialize_json(
+        out["encryptionInfo"] = capo_kafka.types.encryption_info._serialize_json(
             value["encryption_info"]
         )
     return out

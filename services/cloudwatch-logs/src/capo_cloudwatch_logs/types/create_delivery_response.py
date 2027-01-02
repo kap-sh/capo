@@ -14,12 +14,12 @@ class CreateDeliveryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateDeliveryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateDeliveryResponse:
     out: CreateDeliveryResponse = {}  # type: ignore[typeddict-item]
     if data.get("delivery") is not None:
         import capo_cloudwatch_logs.types.delivery
 
-        out["delivery"] = capo_cloudwatch_logs.types.delivery.deserialize_aws_json_1_1(
+        out["delivery"] = capo_cloudwatch_logs.types.delivery._deserialize_aws_json_1_1(
             data["delivery"]
         )
     return out

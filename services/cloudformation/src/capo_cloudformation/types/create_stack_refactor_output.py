@@ -18,7 +18,7 @@ class CreateStackRefactorOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateStackRefactorOutput:
+def _deserialize_query(el: Element) -> CreateStackRefactorOutput:
     out: CreateStackRefactorOutput = {}  # type: ignore[typeddict-item]
     child_stack_refactor_id = el.find("StackRefactorId")
     if child_stack_refactor_id is not None:

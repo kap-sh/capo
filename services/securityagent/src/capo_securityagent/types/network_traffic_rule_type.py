@@ -7,9 +7,9 @@ NetworkTrafficRuleType: TypeAlias = Literal["URL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkTrafficRuleType) -> str:
+def _serialize_json(value: NetworkTrafficRuleType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NetworkTrafficRuleType:
+def _deserialize_json(data: str) -> NetworkTrafficRuleType:
     return cast(NetworkTrafficRuleType, data)

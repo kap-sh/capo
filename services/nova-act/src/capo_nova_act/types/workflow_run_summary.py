@@ -28,7 +28,7 @@ class WorkflowRunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowRunSummary:
+def _deserialize_json(data: dict) -> WorkflowRunSummary:
     out: WorkflowRunSummary = {}  # type: ignore[typeddict-item]
     if data.get("workflowRunArn") is not None:
         out["workflow_run_arn"] = data["workflowRunArn"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> WorkflowRunSummary:
     if data.get("status") is not None:
         import capo_nova_act.types.workflow_run_status
 
-        out["status"] = capo_nova_act.types.workflow_run_status.deserialize_json(
+        out["status"] = capo_nova_act.types.workflow_run_status._deserialize_json(
             data["status"]
         )
     else:
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> WorkflowRunSummary:
     if data.get("startedAt") is not None:
         import capo_nova_act.types.date_timestamp
 
-        out["started_at"] = capo_nova_act.types.date_timestamp.deserialize_json(
+        out["started_at"] = capo_nova_act.types.date_timestamp._deserialize_json(
             data["startedAt"]
         )
     else:
@@ -63,13 +63,13 @@ def deserialize_json(data: dict) -> WorkflowRunSummary:
     if data.get("endedAt") is not None:
         import capo_nova_act.types.date_timestamp
 
-        out["ended_at"] = capo_nova_act.types.date_timestamp.deserialize_json(
+        out["ended_at"] = capo_nova_act.types.date_timestamp._deserialize_json(
             data["endedAt"]
         )
     if data.get("traceLocation") is not None:
         import capo_nova_act.types.trace_location
 
-        out["trace_location"] = capo_nova_act.types.trace_location.deserialize_json(
+        out["trace_location"] = capo_nova_act.types.trace_location._deserialize_json(
             data["traceLocation"]
         )
     return out

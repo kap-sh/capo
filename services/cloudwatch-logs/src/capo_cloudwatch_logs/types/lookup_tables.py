@@ -9,7 +9,7 @@ LookupTables: TypeAlias = list["capo_cloudwatch_logs.types.lookup_table.LookupTa
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LookupTables:
+def _deserialize_aws_json_1_1(data: list) -> LookupTables:
     import capo_cloudwatch_logs.types.lookup_table
 
     out: LookupTables = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> LookupTables:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.lookup_table.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.lookup_table._deserialize_aws_json_1_1(item)
         )
     return out

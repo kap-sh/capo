@@ -11,7 +11,7 @@ PromotionalMediaList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PromotionalMediaList:
+def _deserialize_json(data: list) -> PromotionalMediaList:
     import capo_marketplace_discovery.types.promotional_media
 
     out: PromotionalMediaList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> PromotionalMediaList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.promotional_media.deserialize_json(item)
+            capo_marketplace_discovery.types.promotional_media._deserialize_json(item)
         )
     return out

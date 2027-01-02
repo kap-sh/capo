@@ -45,7 +45,7 @@ class WorkloadDeploymentPatternDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkloadDeploymentPatternDataSummary:
+def _deserialize_json(data: dict) -> WorkloadDeploymentPatternDataSummary:
     out: WorkloadDeploymentPatternDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("workloadName") is not None:
         out["workload_name"] = data["workloadName"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> WorkloadDeploymentPatternDataSummary:
         import capo_launch_wizard.types.workload_deployment_pattern_status
 
         out["status"] = (
-            capo_launch_wizard.types.workload_deployment_pattern_status.deserialize_json(
+            capo_launch_wizard.types.workload_deployment_pattern_status._deserialize_json(
                 data["status"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> WorkloadDeploymentPatternDataSummary:
         import capo_launch_wizard.types.account_constraints_list
 
         out["account_constraints"] = (
-            capo_launch_wizard.types.account_constraints_list.deserialize_json(
+            capo_launch_wizard.types.account_constraints_list._deserialize_json(
                 data["accountConstraints"]
             )
         )

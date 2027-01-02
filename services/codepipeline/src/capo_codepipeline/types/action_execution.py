@@ -54,7 +54,7 @@ class ActionExecution(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ActionExecution:
+def _deserialize_aws_json_1_1(data: dict) -> ActionExecution:
     out: ActionExecution = {}  # type: ignore[typeddict-item]
     if data.get("actionExecutionId") is not None:
         out["action_execution_id"] = data["actionExecutionId"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecution:
         import capo_codepipeline.types.action_execution_status
 
         out["status"] = (
-            capo_codepipeline.types.action_execution_status.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_execution_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecution:
         import capo_codepipeline.types.timestamp
 
         out["last_status_change"] = (
-            capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+            capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
                 data["lastStatusChange"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecution:
         import capo_codepipeline.types.error_details
 
         out["error_details"] = (
-            capo_codepipeline.types.error_details.deserialize_aws_json_1_1(
+            capo_codepipeline.types.error_details._deserialize_aws_json_1_1(
                 data["errorDetails"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> ActionExecution:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ActionExecution:
+def _deserialize_cbor(data: dict) -> ActionExecution:
     out: ActionExecution = {}  # type: ignore[typeddict-item]
     if data.get("actionExecutionId") is not None:
         out["action_execution_id"] = data["actionExecutionId"]
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> ActionExecution:
         import capo_codepipeline.types.action_execution_status
 
         out["status"] = (
-            capo_codepipeline.types.action_execution_status.deserialize_cbor(
+            capo_codepipeline.types.action_execution_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_cbor(data: dict) -> ActionExecution:
     if data.get("lastStatusChange") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["last_status_change"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["last_status_change"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["lastStatusChange"]
         )
     if data.get("token") is not None:
@@ -133,7 +133,7 @@ def deserialize_cbor(data: dict) -> ActionExecution:
     if data.get("errorDetails") is not None:
         import capo_codepipeline.types.error_details
 
-        out["error_details"] = capo_codepipeline.types.error_details.deserialize_cbor(
+        out["error_details"] = capo_codepipeline.types.error_details._deserialize_cbor(
             data["errorDetails"]
         )
     if data.get("logStreamARN") is not None:

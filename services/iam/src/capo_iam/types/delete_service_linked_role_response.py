@@ -16,7 +16,7 @@ class DeleteServiceLinkedRoleResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteServiceLinkedRoleResponse:
+def _deserialize_query(el: Element) -> DeleteServiceLinkedRoleResponse:
     out: DeleteServiceLinkedRoleResponse = {}  # type: ignore[typeddict-item]
     child_deletion_task_id = el.find("DeletionTaskId")
     if child_deletion_task_id is not None:

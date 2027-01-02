@@ -16,25 +16,25 @@ class TextLogDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextLogDestination) -> dict:
+def _serialize_json(value: TextLogDestination) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.cloud_watch_log_group_log_destination
 
     out["cloudWatch"] = (
-        capo_lex_models_v2.types.cloud_watch_log_group_log_destination.serialize_json(
+        capo_lex_models_v2.types.cloud_watch_log_group_log_destination._serialize_json(
             value["cloud_watch"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> TextLogDestination:
+def _deserialize_json(data: dict) -> TextLogDestination:
     out: TextLogDestination = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatch") is not None:
         import capo_lex_models_v2.types.cloud_watch_log_group_log_destination
 
         out["cloud_watch"] = (
-            capo_lex_models_v2.types.cloud_watch_log_group_log_destination.deserialize_json(
+            capo_lex_models_v2.types.cloud_watch_log_group_log_destination._deserialize_json(
                 data["cloudWatch"]
             )
         )

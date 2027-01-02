@@ -17,14 +17,14 @@ class OpenIDConnectProviderConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenIDConnectProviderConfiguration) -> dict:
+def _serialize_json(value: OpenIDConnectProviderConfiguration) -> dict:
     out: dict = {}
     out["secretsArn"] = value["secrets_arn"]
     out["secretsRole"] = value["secrets_role"]
     return out
 
 
-def deserialize_json(data: dict) -> OpenIDConnectProviderConfiguration:
+def _deserialize_json(data: dict) -> OpenIDConnectProviderConfiguration:
     out: OpenIDConnectProviderConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("secretsArn") is not None:
         out["secrets_arn"] = data["secretsArn"]

@@ -17,7 +17,7 @@ class EvaluateSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EvaluateSessionRequest) -> dict:
+def _serialize_aws_json_1_0(value: EvaluateSessionRequest) -> dict:
     out: dict = {}
     out["DomainId"] = value["domain_id"]
     out["SessionNameOrId"] = value["session_name_or_id"]

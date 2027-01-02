@@ -10,9 +10,9 @@ RecurrenceFrequency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecurrenceFrequency) -> str:
+def _serialize_json(value: RecurrenceFrequency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RecurrenceFrequency:
+def _deserialize_json(data: str) -> RecurrenceFrequency:
     return cast(RecurrenceFrequency, data)

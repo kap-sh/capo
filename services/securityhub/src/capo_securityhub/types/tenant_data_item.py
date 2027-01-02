@@ -19,7 +19,7 @@ class TenantDataItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TenantDataItem) -> dict:
+def _serialize_json(value: TenantDataItem) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -28,7 +28,7 @@ def serialize_json(value: TenantDataItem) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TenantDataItem:
+def _deserialize_json(data: dict) -> TenantDataItem:
     out: TenantDataItem = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> TenantDataItem:
     return out
 
 
-def redact_sensitive(value: TenantDataItem) -> dict[str, Any]:
+def _redact_sensitive(value: TenantDataItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

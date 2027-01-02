@@ -30,12 +30,12 @@ class DescribeEncryptionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEncryptionConfigurationResponse:
+def _deserialize_json(data: dict) -> DescribeEncryptionConfigurationResponse:
     out: DescribeEncryptionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("encryptionType") is not None:
         import capo_iot.types.encryption_type
 
-        out["encryption_type"] = capo_iot.types.encryption_type.deserialize_json(
+        out["encryption_type"] = capo_iot.types.encryption_type._deserialize_json(
             data["encryptionType"]
         )
     if data.get("kmsKeyArn") is not None:
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> DescribeEncryptionConfigurationResponse:
         import capo_iot.types.configuration_details
 
         out["configuration_details"] = (
-            capo_iot.types.configuration_details.deserialize_json(
+            capo_iot.types.configuration_details._deserialize_json(
                 data["configurationDetails"]
             )
         )
     if data.get("lastModifiedDate") is not None:
         import capo_iot.types.date_type
 
-        out["last_modified_date"] = capo_iot.types.date_type.deserialize_json(
+        out["last_modified_date"] = capo_iot.types.date_type._deserialize_json(
             data["lastModifiedDate"]
         )
     return out

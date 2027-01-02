@@ -11,7 +11,7 @@ TestTemplateParameterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TestTemplateParameterList:
+def _deserialize_json(data: list) -> TestTemplateParameterList:
     import capo_resiliencehubv2.types.test_template_parameter
 
     out: TestTemplateParameterList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> TestTemplateParameterList:
         if item is None:
             continue
         out.append(
-            capo_resiliencehubv2.types.test_template_parameter.deserialize_json(item)
+            capo_resiliencehubv2.types.test_template_parameter._deserialize_json(item)
         )
     return out

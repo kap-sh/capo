@@ -38,21 +38,21 @@ class CreatePaymentIntentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePaymentIntentRequest) -> dict:
+def _serialize_json(value: CreatePaymentIntentRequest) -> dict:
     out: dict = {}
     out["paymentManagerArn"] = value["payment_manager_arn"]
     out["paymentConnectorId"] = value["payment_connector_id"]
     import capo_bedrock_agentcore.types.payment_intent_checkout_details
 
     out["checkoutDetails"] = (
-        capo_bedrock_agentcore.types.payment_intent_checkout_details.serialize_json(
+        capo_bedrock_agentcore.types.payment_intent_checkout_details._serialize_json(
             value["checkout_details"]
         )
     )
     import capo_bedrock_agentcore.types.capture_strategy
 
     out["captureStrategy"] = (
-        capo_bedrock_agentcore.types.capture_strategy.serialize_json(
+        capo_bedrock_agentcore.types.capture_strategy._serialize_json(
             value["capture_strategy"]
         )
     )

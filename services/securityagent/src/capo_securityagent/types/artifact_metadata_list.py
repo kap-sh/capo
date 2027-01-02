@@ -11,7 +11,7 @@ ArtifactMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ArtifactMetadataList:
+def _deserialize_json(data: list) -> ArtifactMetadataList:
     import capo_securityagent.types.artifact_metadata_item
 
     out: ArtifactMetadataList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ArtifactMetadataList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.artifact_metadata_item.deserialize_json(item)
+            capo_securityagent.types.artifact_metadata_item._deserialize_json(item)
         )
     return out

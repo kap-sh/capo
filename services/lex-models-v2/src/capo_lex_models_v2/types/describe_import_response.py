@@ -43,7 +43,7 @@ class DescribeImportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeImportResponse:
+def _deserialize_json(data: dict) -> DescribeImportResponse:
     out: DescribeImportResponse = {}  # type: ignore[typeddict-item]
     if data.get("importId") is not None:
         out["import_id"] = data["importId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> DescribeImportResponse:
         import capo_lex_models_v2.types.import_resource_specification
 
         out["resource_specification"] = (
-            capo_lex_models_v2.types.import_resource_specification.deserialize_json(
+            capo_lex_models_v2.types.import_resource_specification._deserialize_json(
                 data["resourceSpecification"]
             )
         )
@@ -63,35 +63,37 @@ def deserialize_json(data: dict) -> DescribeImportResponse:
         import capo_lex_models_v2.types.merge_strategy
 
         out["merge_strategy"] = (
-            capo_lex_models_v2.types.merge_strategy.deserialize_json(
+            capo_lex_models_v2.types.merge_strategy._deserialize_json(
                 data["mergeStrategy"]
             )
         )
     if data.get("importStatus") is not None:
         import capo_lex_models_v2.types.import_status
 
-        out["import_status"] = capo_lex_models_v2.types.import_status.deserialize_json(
+        out["import_status"] = capo_lex_models_v2.types.import_status._deserialize_json(
             data["importStatus"]
         )
     if data.get("failureReasons") is not None:
         import capo_lex_models_v2.types.failure_reasons
 
         out["failure_reasons"] = (
-            capo_lex_models_v2.types.failure_reasons.deserialize_json(
+            capo_lex_models_v2.types.failure_reasons._deserialize_json(
                 data["failureReasons"]
             )
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     if data.get("lastUpdatedDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
         out["last_updated_date_time"] = (
-            capo_lex_models_v2.types.timestamp.deserialize_json(
+            capo_lex_models_v2.types.timestamp._deserialize_json(
                 data["lastUpdatedDateTime"]
             )
         )

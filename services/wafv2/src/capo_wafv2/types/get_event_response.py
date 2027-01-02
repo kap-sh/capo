@@ -14,12 +14,12 @@ class GetEventResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetEventResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetEventResponse:
     out: GetEventResponse = {}  # type: ignore[typeddict-item]
     if data.get("Event") is not None:
         import capo_wafv2.types.event_detail_summary
 
-        out["event"] = capo_wafv2.types.event_detail_summary.deserialize_aws_json_1_1(
+        out["event"] = capo_wafv2.types.event_detail_summary._deserialize_aws_json_1_1(
             data["Event"]
         )
     return out

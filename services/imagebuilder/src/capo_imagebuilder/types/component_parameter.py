@@ -17,20 +17,20 @@ class ComponentParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentParameter) -> dict:
+def _serialize_json(value: ComponentParameter) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_imagebuilder.types.component_parameter_value_list
 
     out["value"] = (
-        capo_imagebuilder.types.component_parameter_value_list.serialize_json(
+        capo_imagebuilder.types.component_parameter_value_list._serialize_json(
             value["value"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> ComponentParameter:
+def _deserialize_json(data: dict) -> ComponentParameter:
     out: ComponentParameter = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ComponentParameter:
         import capo_imagebuilder.types.component_parameter_value_list
 
         out["value"] = (
-            capo_imagebuilder.types.component_parameter_value_list.deserialize_json(
+            capo_imagebuilder.types.component_parameter_value_list._deserialize_json(
                 data["value"]
             )
         )

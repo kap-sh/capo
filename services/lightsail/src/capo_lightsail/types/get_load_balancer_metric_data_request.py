@@ -31,34 +31,36 @@ class GetLoadBalancerMetricDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetLoadBalancerMetricDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetLoadBalancerMetricDataRequest) -> dict:
     out: dict = {}
     out["loadBalancerName"] = value["load_balancer_name"]
     import capo_lightsail.types.load_balancer_metric_name
 
     out["metricName"] = (
-        capo_lightsail.types.load_balancer_metric_name.serialize_aws_json_1_1(
+        capo_lightsail.types.load_balancer_metric_name._serialize_aws_json_1_1(
             value["metric_name"]
         )
     )
     out["period"] = value["period"]
     import capo_lightsail.types.timestamp
 
-    out["startTime"] = capo_lightsail.types.timestamp.serialize_aws_json_1_1(
+    out["startTime"] = capo_lightsail.types.timestamp._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_lightsail.types.timestamp
 
-    out["endTime"] = capo_lightsail.types.timestamp.serialize_aws_json_1_1(
+    out["endTime"] = capo_lightsail.types.timestamp._serialize_aws_json_1_1(
         value["end_time"]
     )
     import capo_lightsail.types.metric_unit
 
-    out["unit"] = capo_lightsail.types.metric_unit.serialize_aws_json_1_1(value["unit"])
+    out["unit"] = capo_lightsail.types.metric_unit._serialize_aws_json_1_1(
+        value["unit"]
+    )
     import capo_lightsail.types.metric_statistic_list
 
     out["statistics"] = (
-        capo_lightsail.types.metric_statistic_list.serialize_aws_json_1_1(
+        capo_lightsail.types.metric_statistic_list._serialize_aws_json_1_1(
             value["statistics"]
         )
     )

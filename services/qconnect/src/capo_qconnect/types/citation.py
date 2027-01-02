@@ -28,7 +28,7 @@ class Citation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Citation) -> dict:
+def _serialize_json(value: Citation) -> dict:
     out: dict = {}
     if "content_id" in value:
         out["contentId"] = value["content_id"]
@@ -38,7 +38,7 @@ def serialize_json(value: Citation) -> dict:
         out["knowledgeBaseId"] = value["knowledge_base_id"]
     import capo_qconnect.types.citation_span
 
-    out["citationSpan"] = capo_qconnect.types.citation_span.serialize_json(
+    out["citationSpan"] = capo_qconnect.types.citation_span._serialize_json(
         value["citation_span"]
     )
     if "source_url" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: Citation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Citation:
+def _deserialize_json(data: dict) -> Citation:
     out: Citation = {}  # type: ignore[typeddict-item]
     if data.get("contentId") is not None:
         out["content_id"] = data["contentId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> Citation:
     if data.get("citationSpan") is not None:
         import capo_qconnect.types.citation_span
 
-        out["citation_span"] = capo_qconnect.types.citation_span.deserialize_json(
+        out["citation_span"] = capo_qconnect.types.citation_span._deserialize_json(
             data["citationSpan"]
         )
     else:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> Citation:
     return out
 
 
-def redact_sensitive(value: Citation) -> dict[str, Any]:
+def _redact_sensitive(value: Citation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"

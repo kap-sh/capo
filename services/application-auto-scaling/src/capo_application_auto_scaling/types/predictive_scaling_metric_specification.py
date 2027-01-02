@@ -42,7 +42,7 @@ class PredictiveScalingMetricSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
+def _serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
     out: dict = {}
     out["TargetValue"] = (
         "NaN"
@@ -57,7 +57,7 @@ def serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_predefined_metric_pair_specification
 
         out["PredefinedMetricPairSpecification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_predefined_metric_pair_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_predefined_metric_pair_specification._serialize_aws_json_1_1(
                 value["predefined_metric_pair_specification"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_predefined_scaling_metric_specification
 
         out["PredefinedScalingMetricSpecification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_predefined_scaling_metric_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_predefined_scaling_metric_specification._serialize_aws_json_1_1(
                 value["predefined_scaling_metric_specification"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_predefined_load_metric_specification
 
         out["PredefinedLoadMetricSpecification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_predefined_load_metric_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_predefined_load_metric_specification._serialize_aws_json_1_1(
                 value["predefined_load_metric_specification"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification
 
         out["CustomizedScalingMetricSpecification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification._serialize_aws_json_1_1(
                 value["customized_scaling_metric_specification"]
             )
         )
@@ -89,7 +89,7 @@ def serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification
 
         out["CustomizedLoadMetricSpecification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification._serialize_aws_json_1_1(
                 value["customized_load_metric_specification"]
             )
         )
@@ -97,14 +97,14 @@ def serialize_aws_json_1_1(value: PredictiveScalingMetricSpecification) -> dict:
         import capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification
 
         out["CustomizedCapacityMetricSpecification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification.serialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification._serialize_aws_json_1_1(
                 value["customized_capacity_metric_specification"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification:
     out: PredictiveScalingMetricSpecification = {}  # type: ignore[typeddict-item]
     if data.get("TargetValue") is not None:
         out["target_value"] = float(data["TargetValue"])
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification
         import capo_application_auto_scaling.types.predictive_scaling_predefined_metric_pair_specification
 
         out["predefined_metric_pair_specification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_predefined_metric_pair_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_predefined_metric_pair_specification._deserialize_aws_json_1_1(
                 data["PredefinedMetricPairSpecification"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification
         import capo_application_auto_scaling.types.predictive_scaling_predefined_scaling_metric_specification
 
         out["predefined_scaling_metric_specification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_predefined_scaling_metric_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_predefined_scaling_metric_specification._deserialize_aws_json_1_1(
                 data["PredefinedScalingMetricSpecification"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification
         import capo_application_auto_scaling.types.predictive_scaling_predefined_load_metric_specification
 
         out["predefined_load_metric_specification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_predefined_load_metric_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_predefined_load_metric_specification._deserialize_aws_json_1_1(
                 data["PredefinedLoadMetricSpecification"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification
         import capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification
 
         out["customized_scaling_metric_specification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification._deserialize_aws_json_1_1(
                 data["CustomizedScalingMetricSpecification"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification
         import capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification
 
         out["customized_load_metric_specification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification._deserialize_aws_json_1_1(
                 data["CustomizedLoadMetricSpecification"]
             )
         )
@@ -154,7 +154,7 @@ def deserialize_aws_json_1_1(data: dict) -> PredictiveScalingMetricSpecification
         import capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification
 
         out["customized_capacity_metric_specification"] = (
-            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification.deserialize_aws_json_1_1(
+            capo_application_auto_scaling.types.predictive_scaling_customized_metric_specification._deserialize_aws_json_1_1(
                 data["CustomizedCapacityMetricSpecification"]
             )
         )

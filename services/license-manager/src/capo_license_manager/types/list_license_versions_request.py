@@ -20,7 +20,7 @@ class ListLicenseVersionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListLicenseVersionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListLicenseVersionsRequest) -> dict:
     out: dict = {}
     out["LicenseArn"] = value["license_arn"]
     if "next_token" in value:

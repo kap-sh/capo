@@ -48,35 +48,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadGatewayException":
-            raise capo_lex_runtime_service.errors.bad_gateway_exception.BadGatewayException.from_json(
+            raise capo_lex_runtime_service.errors.bad_gateway_exception.BadGatewayException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_lex_runtime_service.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_lex_runtime_service.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_lex_runtime_service.errors.conflict_exception.ConflictException.from_json(
+            raise capo_lex_runtime_service.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "DependencyFailedException":
-            raise capo_lex_runtime_service.errors.dependency_failed_exception.DependencyFailedException.from_json(
+            raise capo_lex_runtime_service.errors.dependency_failed_exception.DependencyFailedException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_lex_runtime_service.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_lex_runtime_service.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_lex_runtime_service.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_lex_runtime_service.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "NotAcceptableException":
-            raise capo_lex_runtime_service.errors.not_acceptable_exception.NotAcceptableException.from_json(
+            raise capo_lex_runtime_service.errors.not_acceptable_exception.NotAcceptableException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_lex_runtime_service.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_lex_runtime_service.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -106,13 +106,13 @@ def handle_response(
         out["encoded_message"] = response.headers["x-amz-lex-encoded-message"]
     if "x-amz-lex-message-format" in response.headers:
         out["message_format"] = (
-            capo_lex_runtime_service.types.message_format_type.deserialize_json(
+            capo_lex_runtime_service.types.message_format_type._deserialize_json(
                 response.headers["x-amz-lex-message-format"]
             )
         )
     if "x-amz-lex-dialog-state" in response.headers:
         out["dialog_state"] = (
-            capo_lex_runtime_service.types.dialog_state.deserialize_json(
+            capo_lex_runtime_service.types.dialog_state._deserialize_json(
                 response.headers["x-amz-lex-dialog-state"]
             )
         )
@@ -150,13 +150,13 @@ async def async_handle_response(
         out["encoded_message"] = response.headers["x-amz-lex-encoded-message"]
     if "x-amz-lex-message-format" in response.headers:
         out["message_format"] = (
-            capo_lex_runtime_service.types.message_format_type.deserialize_json(
+            capo_lex_runtime_service.types.message_format_type._deserialize_json(
                 response.headers["x-amz-lex-message-format"]
             )
         )
     if "x-amz-lex-dialog-state" in response.headers:
         out["dialog_state"] = (
-            capo_lex_runtime_service.types.dialog_state.deserialize_json(
+            capo_lex_runtime_service.types.dialog_state._deserialize_json(
                 response.headers["x-amz-lex-dialog-state"]
             )
         )
@@ -225,7 +225,7 @@ def build_request(
     if "accept" in input_:
         headers["Accept"] = input_["accept"]
     body: bytes | None = json.dumps(
-        capo_lex_runtime_service.types.put_session_request.serialize_json(input_),
+        capo_lex_runtime_service.types.put_session_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

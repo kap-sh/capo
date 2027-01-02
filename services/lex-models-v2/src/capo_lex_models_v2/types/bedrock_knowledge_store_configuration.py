@@ -24,7 +24,7 @@ class BedrockKnowledgeStoreConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockKnowledgeStoreConfiguration) -> dict:
+def _serialize_json(value: BedrockKnowledgeStoreConfiguration) -> dict:
     out: dict = {}
     out["bedrockKnowledgeBaseArn"] = value["bedrock_knowledge_base_arn"]
     out["exactResponse"] = value.get("exact_response", False)
@@ -32,14 +32,14 @@ def serialize_json(value: BedrockKnowledgeStoreConfiguration) -> dict:
         import capo_lex_models_v2.types.bedrock_knowledge_store_exact_response_fields
 
         out["exactResponseFields"] = (
-            capo_lex_models_v2.types.bedrock_knowledge_store_exact_response_fields.serialize_json(
+            capo_lex_models_v2.types.bedrock_knowledge_store_exact_response_fields._serialize_json(
                 value["exact_response_fields"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BedrockKnowledgeStoreConfiguration:
+def _deserialize_json(data: dict) -> BedrockKnowledgeStoreConfiguration:
     out: BedrockKnowledgeStoreConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("bedrockKnowledgeBaseArn") is not None:
         out["bedrock_knowledge_base_arn"] = data["bedrockKnowledgeBaseArn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> BedrockKnowledgeStoreConfiguration:
         import capo_lex_models_v2.types.bedrock_knowledge_store_exact_response_fields
 
         out["exact_response_fields"] = (
-            capo_lex_models_v2.types.bedrock_knowledge_store_exact_response_fields.deserialize_json(
+            capo_lex_models_v2.types.bedrock_knowledge_store_exact_response_fields._deserialize_json(
                 data["exactResponseFields"]
             )
         )

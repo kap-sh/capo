@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_cbor(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_cbor(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_service_catalog.errors.limit_exceeded_exception.LimitExceededException.from_cbor(
+            raise capo_service_catalog.errors.limit_exceeded_exception.LimitExceededException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_service_catalog.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "TagOptionNotMigratedException":
-            raise capo_service_catalog.errors.tag_option_not_migrated_exception.TagOptionNotMigratedException.from_cbor(
+            raise capo_service_catalog.errors.tag_option_not_migrated_exception.TagOptionNotMigratedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.update_portfolio_output.UpdatePortfolioOutput:
     out: capo_service_catalog.types.update_portfolio_output.UpdatePortfolioOutput = (
-        capo_service_catalog.types.update_portfolio_output.deserialize_cbor(
+        capo_service_catalog.types.update_portfolio_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.update_portfolio_output.UpdatePortfolioOutput:
     out: capo_service_catalog.types.update_portfolio_output.UpdatePortfolioOutput = (
-        capo_service_catalog.types.update_portfolio_output.deserialize_cbor(
+        capo_service_catalog.types.update_portfolio_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -124,7 +124,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_service_catalog.types.update_portfolio_input.serialize_cbor(input_)
+        capo_service_catalog.types.update_portfolio_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

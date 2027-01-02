@@ -21,7 +21,7 @@ class RetryPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryPolicy) -> dict:
+def _serialize_json(value: RetryPolicy) -> dict:
     out: dict = {}
     if "maximum_event_age_in_seconds" in value:
         out["MaximumEventAgeInSeconds"] = value["maximum_event_age_in_seconds"]
@@ -30,7 +30,7 @@ def serialize_json(value: RetryPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RetryPolicy:
+def _deserialize_json(data: dict) -> RetryPolicy:
     out: RetryPolicy = {}  # type: ignore[typeddict-item]
     if data.get("MaximumEventAgeInSeconds") is not None:
         out["maximum_event_age_in_seconds"] = data["MaximumEventAgeInSeconds"]

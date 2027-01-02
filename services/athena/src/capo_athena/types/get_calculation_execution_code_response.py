@@ -14,7 +14,7 @@ class GetCalculationExecutionCodeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCalculationExecutionCodeResponse:
+def _deserialize_json(data: dict) -> GetCalculationExecutionCodeResponse:
     out: GetCalculationExecutionCodeResponse = {}  # type: ignore[typeddict-item]
     if data.get("CodeBlock") is not None:
         out["code_block"] = data["CodeBlock"]

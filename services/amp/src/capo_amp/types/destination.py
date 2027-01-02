@@ -30,7 +30,7 @@ Destination: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Destination) -> dict:
+def _serialize_json(value: Destination) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Destination: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: Destination) -> dict:
         import capo_amp.types.amp_configuration
 
         return {
-            "ampConfiguration": capo_amp.types.amp_configuration.serialize_json(
+            "ampConfiguration": capo_amp.types.amp_configuration._serialize_json(
                 value["ampConfiguration"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: Destination) -> dict:
         import capo_amp.types.cloud_watch_configuration
 
         return {
-            "cloudWatchConfiguration": capo_amp.types.cloud_watch_configuration.serialize_json(
+            "cloudWatchConfiguration": capo_amp.types.cloud_watch_configuration._serialize_json(
                 value["cloudWatchConfiguration"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: Destination) -> dict:
         raise SerializationError("Destination: no variant present")
 
 
-def deserialize_json(data: dict) -> Destination:
+def _deserialize_json(data: dict) -> Destination:
     if data.get("ampConfiguration") is not None:
         import capo_amp.types.amp_configuration
 
         return {
-            "ampConfiguration": capo_amp.types.amp_configuration.deserialize_json(
+            "ampConfiguration": capo_amp.types.amp_configuration._deserialize_json(
                 data["ampConfiguration"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> Destination:
         import capo_amp.types.cloud_watch_configuration
 
         return {
-            "cloudWatchConfiguration": capo_amp.types.cloud_watch_configuration.deserialize_json(
+            "cloudWatchConfiguration": capo_amp.types.cloud_watch_configuration._deserialize_json(
                 data["cloudWatchConfiguration"]
             )
         }

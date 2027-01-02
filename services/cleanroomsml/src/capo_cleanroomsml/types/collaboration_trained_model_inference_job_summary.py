@@ -68,7 +68,7 @@ class CollaborationTrainedModelInferenceJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationTrainedModelInferenceJobSummary:
+def _deserialize_json(data: dict) -> CollaborationTrainedModelInferenceJobSummary:
     out: CollaborationTrainedModelInferenceJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("trainedModelInferenceJobArn") is not None:
         out["trained_model_inference_job_arn"] = data["trainedModelInferenceJobArn"]
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelInferenceJobSummary
         import capo_cleanroomsml.types.trained_model_inference_job_status
 
         out["status"] = (
-            capo_cleanroomsml.types.trained_model_inference_job_status.deserialize_json(
+            capo_cleanroomsml.types.trained_model_inference_job_status._deserialize_json(
                 data["status"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelInferenceJobSummary
         import capo_cleanroomsml.types.inference_output_configuration
 
         out["output_configuration"] = (
-            capo_cleanroomsml.types.inference_output_configuration.deserialize_json(
+            capo_cleanroomsml.types.inference_output_configuration._deserialize_json(
                 data["outputConfiguration"]
             )
         )
@@ -128,15 +128,17 @@ def deserialize_json(data: dict) -> CollaborationTrainedModelInferenceJobSummary
     if data.get("metricsStatus") is not None:
         import capo_cleanroomsml.types.metrics_status
 
-        out["metrics_status"] = capo_cleanroomsml.types.metrics_status.deserialize_json(
-            data["metricsStatus"]
+        out["metrics_status"] = (
+            capo_cleanroomsml.types.metrics_status._deserialize_json(
+                data["metricsStatus"]
+            )
         )
     if data.get("metricsStatusDetails") is not None:
         out["metrics_status_details"] = data["metricsStatusDetails"]
     if data.get("logsStatus") is not None:
         import capo_cleanroomsml.types.logs_status
 
-        out["logs_status"] = capo_cleanroomsml.types.logs_status.deserialize_json(
+        out["logs_status"] = capo_cleanroomsml.types.logs_status._deserialize_json(
             data["logsStatus"]
         )
     if data.get("logsStatusDetails") is not None:

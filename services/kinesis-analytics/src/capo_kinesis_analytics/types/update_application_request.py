@@ -24,14 +24,14 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     out["CurrentApplicationVersionId"] = value["current_application_version_id"]
     import capo_kinesis_analytics.types.application_update
 
     out["ApplicationUpdate"] = (
-        capo_kinesis_analytics.types.application_update.serialize_aws_json_1_1(
+        capo_kinesis_analytics.types.application_update._serialize_aws_json_1_1(
             value["application_update"]
         )
     )

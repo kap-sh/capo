@@ -78,7 +78,7 @@ class DescribeAutoPredictorResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
     out: DescribeAutoPredictorResponse = {}  # type: ignore[typeddict-item]
     if data.get("PredictorArn") is not None:
         out["predictor_arn"] = data["PredictorArn"]
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
         import capo_forecast.types.forecast_types
 
         out["forecast_types"] = (
-            capo_forecast.types.forecast_types.deserialize_aws_json_1_1(
+            capo_forecast.types.forecast_types._deserialize_aws_json_1_1(
                 data["ForecastTypes"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
         import capo_forecast.types.forecast_dimensions
 
         out["forecast_dimensions"] = (
-            capo_forecast.types.forecast_dimensions.deserialize_aws_json_1_1(
+            capo_forecast.types.forecast_dimensions._deserialize_aws_json_1_1(
                 data["ForecastDimensions"]
             )
         )
@@ -108,21 +108,21 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
         import capo_forecast.types.arn_list
 
         out["dataset_import_job_arns"] = (
-            capo_forecast.types.arn_list.deserialize_aws_json_1_1(
+            capo_forecast.types.arn_list._deserialize_aws_json_1_1(
                 data["DatasetImportJobArns"]
             )
         )
     if data.get("DataConfig") is not None:
         import capo_forecast.types.data_config
 
-        out["data_config"] = capo_forecast.types.data_config.deserialize_aws_json_1_1(
+        out["data_config"] = capo_forecast.types.data_config._deserialize_aws_json_1_1(
             data["DataConfig"]
         )
     if data.get("EncryptionConfig") is not None:
         import capo_forecast.types.encryption_config
 
         out["encryption_config"] = (
-            capo_forecast.types.encryption_config.deserialize_aws_json_1_1(
+            capo_forecast.types.encryption_config._deserialize_aws_json_1_1(
                 data["EncryptionConfig"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
         import capo_forecast.types.reference_predictor_summary
 
         out["reference_predictor_summary"] = (
-            capo_forecast.types.reference_predictor_summary.deserialize_aws_json_1_1(
+            capo_forecast.types.reference_predictor_summary._deserialize_aws_json_1_1(
                 data["ReferencePredictorSummary"]
             )
         )
@@ -145,14 +145,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )
@@ -160,7 +160,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
         import capo_forecast.types.optimization_metric
 
         out["optimization_metric"] = (
-            capo_forecast.types.optimization_metric.deserialize_aws_json_1_1(
+            capo_forecast.types.optimization_metric._deserialize_aws_json_1_1(
                 data["OptimizationMetric"]
             )
         )
@@ -168,21 +168,23 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoPredictorResponse:
         import capo_forecast.types.explainability_info
 
         out["explainability_info"] = (
-            capo_forecast.types.explainability_info.deserialize_aws_json_1_1(
+            capo_forecast.types.explainability_info._deserialize_aws_json_1_1(
                 data["ExplainabilityInfo"]
             )
         )
     if data.get("MonitorInfo") is not None:
         import capo_forecast.types.monitor_info
 
-        out["monitor_info"] = capo_forecast.types.monitor_info.deserialize_aws_json_1_1(
-            data["MonitorInfo"]
+        out["monitor_info"] = (
+            capo_forecast.types.monitor_info._deserialize_aws_json_1_1(
+                data["MonitorInfo"]
+            )
         )
     if data.get("TimeAlignmentBoundary") is not None:
         import capo_forecast.types.time_alignment_boundary
 
         out["time_alignment_boundary"] = (
-            capo_forecast.types.time_alignment_boundary.deserialize_aws_json_1_1(
+            capo_forecast.types.time_alignment_boundary._deserialize_aws_json_1_1(
                 data["TimeAlignmentBoundary"]
             )
         )

@@ -25,12 +25,12 @@ class ListRecommendationSummariesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListRecommendationSummariesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListRecommendationSummariesRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_cost_optimization_hub.types.filter
 
-        out["filter"] = capo_cost_optimization_hub.types.filter.serialize_aws_json_1_0(
+        out["filter"] = capo_cost_optimization_hub.types.filter._serialize_aws_json_1_0(
             value["filter"]
         )
     out["groupBy"] = value["group_by"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: ListRecommendationSummariesRequest) -> dict:
         import capo_cost_optimization_hub.types.summary_metrics_list
 
         out["metrics"] = (
-            capo_cost_optimization_hub.types.summary_metrics_list.serialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.summary_metrics_list._serialize_aws_json_1_0(
                 value["metrics"]
             )
         )

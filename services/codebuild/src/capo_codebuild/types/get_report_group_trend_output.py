@@ -21,13 +21,13 @@ class GetReportGroupTrendOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetReportGroupTrendOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetReportGroupTrendOutput:
     out: GetReportGroupTrendOutput = {}  # type: ignore[typeddict-item]
     if data.get("stats") is not None:
         import capo_codebuild.types.report_group_trend_stats
 
         out["stats"] = (
-            capo_codebuild.types.report_group_trend_stats.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_group_trend_stats._deserialize_aws_json_1_1(
                 data["stats"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetReportGroupTrendOutput:
         import capo_codebuild.types.report_group_trend_raw_data_list
 
         out["raw_data"] = (
-            capo_codebuild.types.report_group_trend_raw_data_list.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_group_trend_raw_data_list._deserialize_aws_json_1_1(
                 data["rawData"]
             )
         )
@@ -43,19 +43,19 @@ def deserialize_aws_json_1_1(data: dict) -> GetReportGroupTrendOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetReportGroupTrendOutput:
+def _deserialize_cbor(data: dict) -> GetReportGroupTrendOutput:
     out: GetReportGroupTrendOutput = {}  # type: ignore[typeddict-item]
     if data.get("stats") is not None:
         import capo_codebuild.types.report_group_trend_stats
 
-        out["stats"] = capo_codebuild.types.report_group_trend_stats.deserialize_cbor(
+        out["stats"] = capo_codebuild.types.report_group_trend_stats._deserialize_cbor(
             data["stats"]
         )
     if data.get("rawData") is not None:
         import capo_codebuild.types.report_group_trend_raw_data_list
 
         out["raw_data"] = (
-            capo_codebuild.types.report_group_trend_raw_data_list.deserialize_cbor(
+            capo_codebuild.types.report_group_trend_raw_data_list._deserialize_cbor(
                 data["rawData"]
             )
         )

@@ -14,7 +14,7 @@ class GetVectorBucketPolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetVectorBucketPolicyOutput:
+def _deserialize_json(data: dict) -> GetVectorBucketPolicyOutput:
     out: GetVectorBucketPolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("policy") is not None:
         out["policy"] = data["policy"]

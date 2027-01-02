@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidOperationException":
-            raise capo_cloudformation.errors.invalid_operation_exception.InvalidOperationException.from_query(
+            raise capo_cloudformation.errors.invalid_operation_exception.InvalidOperationException._from_query(
                 error_el, message, response=response
             )
         case "OperationInProgressException":
-            raise capo_cloudformation.errors.operation_in_progress_exception.OperationInProgressException.from_query(
+            raise capo_cloudformation.errors.operation_in_progress_exception.OperationInProgressException._from_query(
                 error_el, message, response=response
             )
         case "StackSetNotFoundException":
-            raise capo_cloudformation.errors.stack_set_not_found_exception.StackSetNotFoundException.from_query(
+            raise capo_cloudformation.errors.stack_set_not_found_exception.StackSetNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_cloudformation.types.detect_stack_set_drift_output.DetectStackSetDriftOutput:
     root = fromstring(response.read())
     result = root.find("DetectStackSetDriftResult")
-    out: capo_cloudformation.types.detect_stack_set_drift_output.DetectStackSetDriftOutput = capo_cloudformation.types.detect_stack_set_drift_output.deserialize_query(
+    out: capo_cloudformation.types.detect_stack_set_drift_output.DetectStackSetDriftOutput = capo_cloudformation.types.detect_stack_set_drift_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.detect_stack_set_drift_output.DetectStackSetDriftOutput:
     root = fromstring(await response.aread())
     result = root.find("DetectStackSetDriftResult")
-    out: capo_cloudformation.types.detect_stack_set_drift_output.DetectStackSetDriftOutput = capo_cloudformation.types.detect_stack_set_drift_output.deserialize_query(
+    out: capo_cloudformation.types.detect_stack_set_drift_output.DetectStackSetDriftOutput = capo_cloudformation.types.detect_stack_set_drift_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "DetectStackSetDrift"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.detect_stack_set_drift_input.serialize_query(
+    capo_cloudformation.types.detect_stack_set_drift_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

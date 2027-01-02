@@ -16,14 +16,14 @@ class IcmpTypeCode(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IcmpTypeCode) -> dict:
+def _serialize_json(value: IcmpTypeCode) -> dict:
     out: dict = {}
     out["type"] = value.get("type", 0)
     out["code"] = value.get("code", 0)
     return out
 
 
-def deserialize_json(data: dict) -> IcmpTypeCode:
+def _deserialize_json(data: dict) -> IcmpTypeCode:
     out: IcmpTypeCode = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

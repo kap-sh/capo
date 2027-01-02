@@ -46,7 +46,7 @@ class CreateStageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateStageRequest) -> dict:
+def _serialize_json(value: CreateStageRequest) -> dict:
     out: dict = {}
     out["stageName"] = value["stage_name"]
     out["deploymentId"] = value["deployment_id"]
@@ -58,7 +58,7 @@ def serialize_json(value: CreateStageRequest) -> dict:
         import capo_api_gateway.types.cache_cluster_size
 
         out["cacheClusterSize"] = (
-            capo_api_gateway.types.cache_cluster_size.serialize_json(
+            capo_api_gateway.types.cache_cluster_size._serialize_json(
                 value["cache_cluster_size"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: CreateStageRequest) -> dict:
         import capo_api_gateway.types.map_of_string_to_string
 
         out["variables"] = (
-            capo_api_gateway.types.map_of_string_to_string.serialize_json(
+            capo_api_gateway.types.map_of_string_to_string._serialize_json(
                 value["variables"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_json(value: CreateStageRequest) -> dict:
     if "canary_settings" in value:
         import capo_api_gateway.types.canary_settings
 
-        out["canarySettings"] = capo_api_gateway.types.canary_settings.serialize_json(
+        out["canarySettings"] = capo_api_gateway.types.canary_settings._serialize_json(
             value["canary_settings"]
         )
     if "tracing_enabled" in value:
@@ -83,7 +83,7 @@ def serialize_json(value: CreateStageRequest) -> dict:
     if "tags" in value:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.serialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._serialize_json(
             value["tags"]
         )
     return out

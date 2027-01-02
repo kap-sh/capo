@@ -23,24 +23,24 @@ class CreateClusterV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateClusterV2Request) -> dict:
+def _serialize_json(value: CreateClusterV2Request) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["clusterName"] = value["cluster_name"]
     if "tags" in value:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._serialize_json(value["tags"])
     if "provisioned" in value:
         import capo_kafka.types.provisioned_request
 
-        out["provisioned"] = capo_kafka.types.provisioned_request.serialize_json(
+        out["provisioned"] = capo_kafka.types.provisioned_request._serialize_json(
             value["provisioned"]
         )
     if "serverless" in value:
         import capo_kafka.types.serverless_request
 
-        out["serverless"] = capo_kafka.types.serverless_request.serialize_json(
+        out["serverless"] = capo_kafka.types.serverless_request._serialize_json(
             value["serverless"]
         )
     return out

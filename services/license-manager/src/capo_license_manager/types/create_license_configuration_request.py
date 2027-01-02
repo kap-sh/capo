@@ -46,7 +46,7 @@ class CreateLicenseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateLicenseConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateLicenseConfigurationRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: CreateLicenseConfigurationRequest) -> dict:
     import capo_license_manager.types.license_counting_type
 
     out["LicenseCountingType"] = (
-        capo_license_manager.types.license_counting_type.serialize_aws_json_1_1(
+        capo_license_manager.types.license_counting_type._serialize_aws_json_1_1(
             value["license_counting_type"]
         )
     )
@@ -66,14 +66,14 @@ def serialize_aws_json_1_1(value: CreateLicenseConfigurationRequest) -> dict:
         import capo_license_manager.types.string_list
 
         out["LicenseRules"] = (
-            capo_license_manager.types.string_list.serialize_aws_json_1_1(
+            capo_license_manager.types.string_list._serialize_aws_json_1_1(
                 value["license_rules"]
             )
         )
     if "tags" in value:
         import capo_license_manager.types.tag_list
 
-        out["Tags"] = capo_license_manager.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_license_manager.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "disassociate_when_not_found" in value:
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateLicenseConfigurationRequest) -> dict:
         import capo_license_manager.types.product_information_list
 
         out["ProductInformationList"] = (
-            capo_license_manager.types.product_information_list.serialize_aws_json_1_1(
+            capo_license_manager.types.product_information_list._serialize_aws_json_1_1(
                 value["product_information_list"]
             )
         )

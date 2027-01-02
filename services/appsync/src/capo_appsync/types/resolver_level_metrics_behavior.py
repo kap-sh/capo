@@ -9,9 +9,9 @@ ResolverLevelMetricsBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResolverLevelMetricsBehavior) -> str:
+def _serialize_json(value: ResolverLevelMetricsBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResolverLevelMetricsBehavior:
+def _deserialize_json(data: str) -> ResolverLevelMetricsBehavior:
     return cast(ResolverLevelMetricsBehavior, data)

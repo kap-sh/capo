@@ -24,17 +24,17 @@ class SourceAwsOrgConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceAwsOrgConfiguration) -> dict:
+def _serialize_json(value: SourceAwsOrgConfiguration) -> dict:
     out: dict = {}
     import capo_devops_agent.types.source_account_type
 
-    out["accountType"] = capo_devops_agent.types.source_account_type.serialize_json(
+    out["accountType"] = capo_devops_agent.types.source_account_type._serialize_json(
         value["account_type"]
     )
     import capo_devops_agent.types.source_aws_org_unit
 
     out["organizationalUnit"] = (
-        capo_devops_agent.types.source_aws_org_unit.serialize_json(
+        capo_devops_agent.types.source_aws_org_unit._serialize_json(
             value["organizational_unit"]
         )
     )
@@ -42,20 +42,20 @@ def serialize_json(value: SourceAwsOrgConfiguration) -> dict:
         import capo_devops_agent.types.org_source_deployment_state
 
         out["deploymentState"] = (
-            capo_devops_agent.types.org_source_deployment_state.serialize_json(
+            capo_devops_agent.types.org_source_deployment_state._serialize_json(
                 value["deployment_state"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceAwsOrgConfiguration:
+def _deserialize_json(data: dict) -> SourceAwsOrgConfiguration:
     out: SourceAwsOrgConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("accountType") is not None:
         import capo_devops_agent.types.source_account_type
 
         out["account_type"] = (
-            capo_devops_agent.types.source_account_type.deserialize_json(
+            capo_devops_agent.types.source_account_type._deserialize_json(
                 data["accountType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> SourceAwsOrgConfiguration:
         import capo_devops_agent.types.source_aws_org_unit
 
         out["organizational_unit"] = (
-            capo_devops_agent.types.source_aws_org_unit.deserialize_json(
+            capo_devops_agent.types.source_aws_org_unit._deserialize_json(
                 data["organizationalUnit"]
             )
         )
@@ -81,20 +81,20 @@ def deserialize_json(data: dict) -> SourceAwsOrgConfiguration:
         import capo_devops_agent.types.org_source_deployment_state
 
         out["deployment_state"] = (
-            capo_devops_agent.types.org_source_deployment_state.deserialize_json(
+            capo_devops_agent.types.org_source_deployment_state._deserialize_json(
                 data["deploymentState"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SourceAwsOrgConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: SourceAwsOrgConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "deployment_state" in value:
         import capo_devops_agent.types.org_source_deployment_state
 
         out["deployment_state"] = (
-            capo_devops_agent.types.org_source_deployment_state.redact_sensitive(
+            capo_devops_agent.types.org_source_deployment_state._redact_sensitive(
                 value["deployment_state"]
             )
         )

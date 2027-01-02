@@ -11,7 +11,7 @@ AssociationDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AssociationDescriptionList:
+def _deserialize_aws_json_1_1(data: list) -> AssociationDescriptionList:
     import capo_ssm.types.association_description
 
     out: AssociationDescriptionList = []
@@ -19,14 +19,14 @@ def deserialize_aws_json_1_1(data: list) -> AssociationDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.association_description.deserialize_aws_json_1_1(item)
+            capo_ssm.types.association_description._deserialize_aws_json_1_1(item)
         )
     return out
 
 
-def redact_sensitive(value: AssociationDescriptionList) -> list[Any]:
+def _redact_sensitive(value: AssociationDescriptionList) -> list[Any]:
     import capo_ssm.types.association_description
 
     return [
-        capo_ssm.types.association_description.redact_sensitive(item) for item in value
+        capo_ssm.types.association_description._redact_sensitive(item) for item in value
     ]

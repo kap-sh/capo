@@ -32,11 +32,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -46,7 +46,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_backup_access_points_by_resource_response.ListBackupAccessPointsByResourceResponse:
-    out: capo_backup.types.list_backup_access_points_by_resource_response.ListBackupAccessPointsByResourceResponse = capo_backup.types.list_backup_access_points_by_resource_response.deserialize_json(
+    out: capo_backup.types.list_backup_access_points_by_resource_response.ListBackupAccessPointsByResourceResponse = capo_backup.types.list_backup_access_points_by_resource_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -55,7 +55,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup.types.list_backup_access_points_by_resource_response.ListBackupAccessPointsByResourceResponse:
-    out: capo_backup.types.list_backup_access_points_by_resource_response.ListBackupAccessPointsByResourceResponse = capo_backup.types.list_backup_access_points_by_resource_response.deserialize_json(
+    out: capo_backup.types.list_backup_access_points_by_resource_response.ListBackupAccessPointsByResourceResponse = capo_backup.types.list_backup_access_points_by_resource_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

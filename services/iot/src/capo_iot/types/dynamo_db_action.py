@@ -40,7 +40,7 @@ class DynamoDBAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamoDBAction) -> dict:
+def _serialize_json(value: DynamoDBAction) -> dict:
     out: dict = {}
     out["tableName"] = value["table_name"]
     out["roleArn"] = value["role_arn"]
@@ -51,7 +51,7 @@ def serialize_json(value: DynamoDBAction) -> dict:
     if "hash_key_type" in value:
         import capo_iot.types.dynamo_key_type
 
-        out["hashKeyType"] = capo_iot.types.dynamo_key_type.serialize_json(
+        out["hashKeyType"] = capo_iot.types.dynamo_key_type._serialize_json(
             value["hash_key_type"]
         )
     if "range_key_field" in value:
@@ -61,7 +61,7 @@ def serialize_json(value: DynamoDBAction) -> dict:
     if "range_key_type" in value:
         import capo_iot.types.dynamo_key_type
 
-        out["rangeKeyType"] = capo_iot.types.dynamo_key_type.serialize_json(
+        out["rangeKeyType"] = capo_iot.types.dynamo_key_type._serialize_json(
             value["range_key_type"]
         )
     if "payload_field" in value:
@@ -69,7 +69,7 @@ def serialize_json(value: DynamoDBAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DynamoDBAction:
+def _deserialize_json(data: dict) -> DynamoDBAction:
     out: DynamoDBAction = {}  # type: ignore[typeddict-item]
     if data.get("tableName") is not None:
         out["table_name"] = data["tableName"]
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> DynamoDBAction:
     if data.get("hashKeyType") is not None:
         import capo_iot.types.dynamo_key_type
 
-        out["hash_key_type"] = capo_iot.types.dynamo_key_type.deserialize_json(
+        out["hash_key_type"] = capo_iot.types.dynamo_key_type._deserialize_json(
             data["hashKeyType"]
         )
     if data.get("rangeKeyField") is not None:
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> DynamoDBAction:
     if data.get("rangeKeyType") is not None:
         import capo_iot.types.dynamo_key_type
 
-        out["range_key_type"] = capo_iot.types.dynamo_key_type.deserialize_json(
+        out["range_key_type"] = capo_iot.types.dynamo_key_type._deserialize_json(
             data["rangeKeyType"]
         )
     if data.get("payloadField") is not None:

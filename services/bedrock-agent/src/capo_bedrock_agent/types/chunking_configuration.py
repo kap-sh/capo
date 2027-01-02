@@ -29,18 +29,20 @@ class ChunkingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChunkingConfiguration) -> dict:
+def _serialize_json(value: ChunkingConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.chunking_strategy
 
-    out["chunkingStrategy"] = capo_bedrock_agent.types.chunking_strategy.serialize_json(
-        value["chunking_strategy"]
+    out["chunkingStrategy"] = (
+        capo_bedrock_agent.types.chunking_strategy._serialize_json(
+            value["chunking_strategy"]
+        )
     )
     if "fixed_size_chunking_configuration" in value:
         import capo_bedrock_agent.types.fixed_size_chunking_configuration
 
         out["fixedSizeChunkingConfiguration"] = (
-            capo_bedrock_agent.types.fixed_size_chunking_configuration.serialize_json(
+            capo_bedrock_agent.types.fixed_size_chunking_configuration._serialize_json(
                 value["fixed_size_chunking_configuration"]
             )
         )
@@ -48,7 +50,7 @@ def serialize_json(value: ChunkingConfiguration) -> dict:
         import capo_bedrock_agent.types.hierarchical_chunking_configuration
 
         out["hierarchicalChunkingConfiguration"] = (
-            capo_bedrock_agent.types.hierarchical_chunking_configuration.serialize_json(
+            capo_bedrock_agent.types.hierarchical_chunking_configuration._serialize_json(
                 value["hierarchical_chunking_configuration"]
             )
         )
@@ -56,20 +58,20 @@ def serialize_json(value: ChunkingConfiguration) -> dict:
         import capo_bedrock_agent.types.semantic_chunking_configuration
 
         out["semanticChunkingConfiguration"] = (
-            capo_bedrock_agent.types.semantic_chunking_configuration.serialize_json(
+            capo_bedrock_agent.types.semantic_chunking_configuration._serialize_json(
                 value["semantic_chunking_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ChunkingConfiguration:
+def _deserialize_json(data: dict) -> ChunkingConfiguration:
     out: ChunkingConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("chunkingStrategy") is not None:
         import capo_bedrock_agent.types.chunking_strategy
 
         out["chunking_strategy"] = (
-            capo_bedrock_agent.types.chunking_strategy.deserialize_json(
+            capo_bedrock_agent.types.chunking_strategy._deserialize_json(
                 data["chunkingStrategy"]
             )
         )
@@ -83,7 +85,7 @@ def deserialize_json(data: dict) -> ChunkingConfiguration:
         import capo_bedrock_agent.types.fixed_size_chunking_configuration
 
         out["fixed_size_chunking_configuration"] = (
-            capo_bedrock_agent.types.fixed_size_chunking_configuration.deserialize_json(
+            capo_bedrock_agent.types.fixed_size_chunking_configuration._deserialize_json(
                 data["fixedSizeChunkingConfiguration"]
             )
         )
@@ -91,7 +93,7 @@ def deserialize_json(data: dict) -> ChunkingConfiguration:
         import capo_bedrock_agent.types.hierarchical_chunking_configuration
 
         out["hierarchical_chunking_configuration"] = (
-            capo_bedrock_agent.types.hierarchical_chunking_configuration.deserialize_json(
+            capo_bedrock_agent.types.hierarchical_chunking_configuration._deserialize_json(
                 data["hierarchicalChunkingConfiguration"]
             )
         )
@@ -99,7 +101,7 @@ def deserialize_json(data: dict) -> ChunkingConfiguration:
         import capo_bedrock_agent.types.semantic_chunking_configuration
 
         out["semantic_chunking_configuration"] = (
-            capo_bedrock_agent.types.semantic_chunking_configuration.deserialize_json(
+            capo_bedrock_agent.types.semantic_chunking_configuration._deserialize_json(
                 data["semanticChunkingConfiguration"]
             )
         )

@@ -19,7 +19,7 @@ class MediaAnalysisDetectModerationLabelsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MediaAnalysisDetectModerationLabelsConfig) -> dict:
+def _serialize_aws_json_1_1(value: MediaAnalysisDetectModerationLabelsConfig) -> dict:
     out: dict = {}
     if "min_confidence" in value:
         out["MinConfidence"] = (
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: MediaAnalysisDetectModerationLabelsConfig) -> 
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MediaAnalysisDetectModerationLabelsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> MediaAnalysisDetectModerationLabelsConfig:
     out: MediaAnalysisDetectModerationLabelsConfig = {}  # type: ignore[typeddict-item]
     if data.get("MinConfidence") is not None:
         out["min_confidence"] = float(data["MinConfidence"])

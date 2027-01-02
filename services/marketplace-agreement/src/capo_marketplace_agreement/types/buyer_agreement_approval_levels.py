@@ -11,7 +11,7 @@ BuyerAgreementApprovalLevels: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalLevels:
+def _deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalLevels:
     import capo_marketplace_agreement.types.buyer_agreement_approval_level
 
     out: BuyerAgreementApprovalLevels = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalLevels:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.buyer_agreement_approval_level.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval_level._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> BuyerAgreementApprovalLevels:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> BuyerAgreementApprovalLevels:
+def _deserialize_cbor(data: list) -> BuyerAgreementApprovalLevels:
     import capo_marketplace_agreement.types.buyer_agreement_approval_level
 
     out: BuyerAgreementApprovalLevels = []
@@ -35,18 +35,18 @@ def deserialize_cbor(data: list) -> BuyerAgreementApprovalLevels:
         if item is None:
             continue
         out.append(
-            capo_marketplace_agreement.types.buyer_agreement_approval_level.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval_level._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: BuyerAgreementApprovalLevels) -> list[Any]:
+def _redact_sensitive(value: BuyerAgreementApprovalLevels) -> list[Any]:
     import capo_marketplace_agreement.types.buyer_agreement_approval_level
 
     return [
-        capo_marketplace_agreement.types.buyer_agreement_approval_level.redact_sensitive(
+        capo_marketplace_agreement.types.buyer_agreement_approval_level._redact_sensitive(
             item
         )
         for item in value

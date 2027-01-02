@@ -21,14 +21,14 @@ class DescribeRedshiftIdcApplicationsResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeRedshiftIdcApplicationsResult:
+def _deserialize_query(el: Element) -> DescribeRedshiftIdcApplicationsResult:
     out: DescribeRedshiftIdcApplicationsResult = {}  # type: ignore[typeddict-item]
     child_redshift_idc_applications = el.find("RedshiftIdcApplications")
     if child_redshift_idc_applications is not None:
         import capo_redshift.types.redshift_idc_application_list
 
         out["redshift_idc_applications"] = (
-            capo_redshift.types.redshift_idc_application_list.deserialize_query(
+            capo_redshift.types.redshift_idc_application_list._deserialize_query(
                 child_redshift_idc_applications
             )
         )

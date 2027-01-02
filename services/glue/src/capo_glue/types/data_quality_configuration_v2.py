@@ -19,13 +19,13 @@ class DataQualityConfigurationV2(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityConfigurationV2) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityConfigurationV2) -> dict:
     out: dict = {}
     if "observations_enabled" in value:
         import capo_glue.types.observation_configuration
 
         out["ObservationsEnabled"] = (
-            capo_glue.types.observation_configuration.serialize_aws_json_1_1(
+            capo_glue.types.observation_configuration._serialize_aws_json_1_1(
                 value["observations_enabled"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: DataQualityConfigurationV2) -> dict:
         import capo_glue.types.observation_mode
 
         out["ObservationMode"] = (
-            capo_glue.types.observation_mode.serialize_aws_json_1_1(
+            capo_glue.types.observation_mode._serialize_aws_json_1_1(
                 value["observation_mode"]
             )
         )

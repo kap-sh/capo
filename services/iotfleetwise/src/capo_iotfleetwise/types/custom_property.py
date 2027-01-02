@@ -35,19 +35,19 @@ class CustomProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomProperty) -> dict:
+def _serialize_aws_json_1_0(value: CustomProperty) -> dict:
     out: dict = {}
     out["fullyQualifiedName"] = value["fully_qualified_name"]
     import capo_iotfleetwise.types.node_data_type
 
-    out["dataType"] = capo_iotfleetwise.types.node_data_type.serialize_aws_json_1_0(
+    out["dataType"] = capo_iotfleetwise.types.node_data_type._serialize_aws_json_1_0(
         value["data_type"]
     )
     if "data_encoding" in value:
         import capo_iotfleetwise.types.node_data_encoding
 
         out["dataEncoding"] = (
-            capo_iotfleetwise.types.node_data_encoding.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.node_data_encoding._serialize_aws_json_1_0(
                 value["data_encoding"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: CustomProperty) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomProperty:
+def _deserialize_aws_json_1_0(data: dict) -> CustomProperty:
     out: CustomProperty = {}  # type: ignore[typeddict-item]
     if data.get("fullyQualifiedName") is not None:
         out["fully_qualified_name"] = data["fullyQualifiedName"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomProperty:
         import capo_iotfleetwise.types.node_data_type
 
         out["data_type"] = (
-            capo_iotfleetwise.types.node_data_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.node_data_type._deserialize_aws_json_1_0(
                 data["dataType"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomProperty:
         import capo_iotfleetwise.types.node_data_encoding
 
         out["data_encoding"] = (
-            capo_iotfleetwise.types.node_data_encoding.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.node_data_encoding._deserialize_aws_json_1_0(
                 data["dataEncoding"]
             )
         )

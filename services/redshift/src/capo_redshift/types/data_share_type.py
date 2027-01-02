@@ -8,9 +8,9 @@ DataShareType: TypeAlias = Literal["INTERNAL",]
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> DataShareType:
+def _from_query_text(text: str) -> DataShareType:
     return cast(DataShareType, text)
 
 
-def deserialize_query(el: Element) -> DataShareType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DataShareType:
+    return _from_query_text(el.text or "")

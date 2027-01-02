@@ -27,13 +27,13 @@ class AwsBackupBackupPlanDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupPlanDetails) -> dict:
+def _serialize_json(value: AwsBackupBackupPlanDetails) -> dict:
     out: dict = {}
     if "backup_plan" in value:
         import capo_securityhub.types.aws_backup_backup_plan_backup_plan_details
 
         out["BackupPlan"] = (
-            capo_securityhub.types.aws_backup_backup_plan_backup_plan_details.serialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_backup_plan_details._serialize_json(
                 value["backup_plan"]
             )
         )
@@ -46,13 +46,13 @@ def serialize_json(value: AwsBackupBackupPlanDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupBackupPlanDetails:
+def _deserialize_json(data: dict) -> AwsBackupBackupPlanDetails:
     out: AwsBackupBackupPlanDetails = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlan") is not None:
         import capo_securityhub.types.aws_backup_backup_plan_backup_plan_details
 
         out["backup_plan"] = (
-            capo_securityhub.types.aws_backup_backup_plan_backup_plan_details.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_backup_plan_details._deserialize_json(
                 data["BackupPlan"]
             )
         )

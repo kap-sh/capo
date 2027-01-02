@@ -6,5 +6,5 @@ RequiredBucketActionsList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RequiredBucketActionsList:
+def _deserialize_json(data: list) -> RequiredBucketActionsList:
     return [item for item in data if item is not None]

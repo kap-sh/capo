@@ -17,7 +17,7 @@ class StartExportLabelsTaskRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartExportLabelsTaskRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartExportLabelsTaskRunRequest) -> dict:
     out: dict = {}
     out["TransformId"] = value["transform_id"]
     out["OutputS3Path"] = value["output_s3_path"]

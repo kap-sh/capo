@@ -17,27 +17,27 @@ class JobDependency(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobDependency) -> dict:
+def _serialize_json(value: JobDependency) -> dict:
     out: dict = {}
     if "job_id" in value:
         out["jobId"] = value["job_id"]
     if "type" in value:
         import capo_batch.types.array_job_dependency
 
-        out["type"] = capo_batch.types.array_job_dependency.serialize_json(
+        out["type"] = capo_batch.types.array_job_dependency._serialize_json(
             value["type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> JobDependency:
+def _deserialize_json(data: dict) -> JobDependency:
     out: JobDependency = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
     if data.get("type") is not None:
         import capo_batch.types.array_job_dependency
 
-        out["type"] = capo_batch.types.array_job_dependency.deserialize_json(
+        out["type"] = capo_batch.types.array_job_dependency._deserialize_json(
             data["type"]
         )
     return out

@@ -8,6 +8,6 @@ class DisableMacieResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisableMacieResponse:
+def _deserialize_json(data: dict) -> DisableMacieResponse:
     out: DisableMacieResponse = {}  # type: ignore[typeddict-item]
     return out

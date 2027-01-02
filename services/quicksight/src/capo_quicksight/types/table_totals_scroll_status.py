@@ -9,9 +9,9 @@ TableTotalsScrollStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableTotalsScrollStatus) -> str:
+def _serialize_json(value: TableTotalsScrollStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TableTotalsScrollStatus:
+def _deserialize_json(data: str) -> TableTotalsScrollStatus:
     return cast(TableTotalsScrollStatus, data)

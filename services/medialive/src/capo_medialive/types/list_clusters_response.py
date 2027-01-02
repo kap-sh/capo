@@ -19,13 +19,13 @@ class ListClustersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListClustersResponse:
+def _deserialize_json(data: dict) -> ListClustersResponse:
     out: ListClustersResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusters") is not None:
         import capo_medialive.types.__list_of_describe_cluster_summary
 
         out["clusters"] = (
-            capo_medialive.types.__list_of_describe_cluster_summary.deserialize_json(
+            capo_medialive.types.__list_of_describe_cluster_summary._deserialize_json(
                 data["clusters"]
             )
         )

@@ -24,13 +24,13 @@ class ListKeyPhrasesDetectionJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListKeyPhrasesDetectionJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListKeyPhrasesDetectionJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.key_phrases_detection_job_filter
 
         out["Filter"] = (
-            capo_comprehend.types.key_phrases_detection_job_filter.serialize_aws_json_1_1(
+            capo_comprehend.types.key_phrases_detection_job_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_aws_json_1_1(value: ListKeyPhrasesDetectionJobsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListKeyPhrasesDetectionJobsRequest) -> dict:
+def _serialize_cbor(value: ListKeyPhrasesDetectionJobsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_comprehend.types.key_phrases_detection_job_filter
 
         out["Filter"] = (
-            capo_comprehend.types.key_phrases_detection_job_filter.serialize_cbor(
+            capo_comprehend.types.key_phrases_detection_job_filter._serialize_cbor(
                 value["filter"]
             )
         )

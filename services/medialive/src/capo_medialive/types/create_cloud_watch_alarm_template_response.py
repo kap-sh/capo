@@ -78,7 +78,7 @@ class CreateCloudWatchAlarmTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateCloudWatchAlarmTemplateResponse:
+def _deserialize_json(data: dict) -> CreateCloudWatchAlarmTemplateResponse:
     out: CreateCloudWatchAlarmTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -86,14 +86,14 @@ def deserialize_json(data: dict) -> CreateCloudWatchAlarmTemplateResponse:
         import capo_medialive.types.cloud_watch_alarm_template_comparison_operator
 
         out["comparison_operator"] = (
-            capo_medialive.types.cloud_watch_alarm_template_comparison_operator.deserialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_comparison_operator._deserialize_json(
                 data["comparisonOperator"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_medialive.types.__timestamp_iso8601
 
-        out["created_at"] = capo_medialive.types.__timestamp_iso8601.deserialize_json(
+        out["created_at"] = capo_medialive.types.__timestamp_iso8601._deserialize_json(
             data["createdAt"]
         )
     if data.get("datapointsToAlarm") is not None:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> CreateCloudWatchAlarmTemplateResponse:
     if data.get("modifiedAt") is not None:
         import capo_medialive.types.__timestamp_iso8601
 
-        out["modified_at"] = capo_medialive.types.__timestamp_iso8601.deserialize_json(
+        out["modified_at"] = capo_medialive.types.__timestamp_iso8601._deserialize_json(
             data["modifiedAt"]
         )
     if data.get("name") is not None:
@@ -122,19 +122,19 @@ def deserialize_json(data: dict) -> CreateCloudWatchAlarmTemplateResponse:
         import capo_medialive.types.cloud_watch_alarm_template_statistic
 
         out["statistic"] = (
-            capo_medialive.types.cloud_watch_alarm_template_statistic.deserialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_statistic._deserialize_json(
                 data["statistic"]
             )
         )
     if data.get("tags") is not None:
         import capo_medialive.types.tag_map
 
-        out["tags"] = capo_medialive.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_medialive.types.tag_map._deserialize_json(data["tags"])
     if data.get("targetResourceType") is not None:
         import capo_medialive.types.cloud_watch_alarm_template_target_resource_type
 
         out["target_resource_type"] = (
-            capo_medialive.types.cloud_watch_alarm_template_target_resource_type.deserialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_target_resource_type._deserialize_json(
                 data["targetResourceType"]
             )
         )
@@ -144,7 +144,7 @@ def deserialize_json(data: dict) -> CreateCloudWatchAlarmTemplateResponse:
         import capo_medialive.types.cloud_watch_alarm_template_treat_missing_data
 
         out["treat_missing_data"] = (
-            capo_medialive.types.cloud_watch_alarm_template_treat_missing_data.deserialize_json(
+            capo_medialive.types.cloud_watch_alarm_template_treat_missing_data._deserialize_json(
                 data["treatMissingData"]
             )
         )

@@ -11,12 +11,12 @@ UnprocessedNamedQueryIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnprocessedNamedQueryIdList:
+def _deserialize_json(data: list) -> UnprocessedNamedQueryIdList:
     import capo_athena.types.unprocessed_named_query_id
 
     out: UnprocessedNamedQueryIdList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_athena.types.unprocessed_named_query_id.deserialize_json(item))
+        out.append(capo_athena.types.unprocessed_named_query_id._deserialize_json(item))
     return out

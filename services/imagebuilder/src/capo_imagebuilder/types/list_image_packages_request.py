@@ -24,7 +24,7 @@ class ListImagePackagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImagePackagesRequest) -> dict:
+def _serialize_json(value: ListImagePackagesRequest) -> dict:
     out: dict = {}
     out["imageBuildVersionArn"] = value["image_build_version_arn"]
     if "max_results" in value:

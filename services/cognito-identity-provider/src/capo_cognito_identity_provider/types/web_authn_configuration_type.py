@@ -26,7 +26,7 @@ class WebAuthnConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: WebAuthnConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: WebAuthnConfigurationType) -> dict:
     out: dict = {}
     if "relying_party_id" in value:
         out["RelyingPartyId"] = value["relying_party_id"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: WebAuthnConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.user_verification_type
 
         out["UserVerification"] = (
-            capo_cognito_identity_provider.types.user_verification_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_verification_type._serialize_aws_json_1_1(
                 value["user_verification"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: WebAuthnConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.web_authn_factor_configuration_type
 
         out["FactorConfiguration"] = (
-            capo_cognito_identity_provider.types.web_authn_factor_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.web_authn_factor_configuration_type._serialize_aws_json_1_1(
                 value["factor_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> WebAuthnConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> WebAuthnConfigurationType:
     out: WebAuthnConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("RelyingPartyId") is not None:
         out["relying_party_id"] = data["RelyingPartyId"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebAuthnConfigurationType:
         import capo_cognito_identity_provider.types.user_verification_type
 
         out["user_verification"] = (
-            capo_cognito_identity_provider.types.user_verification_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_verification_type._deserialize_aws_json_1_1(
                 data["UserVerification"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebAuthnConfigurationType:
         import capo_cognito_identity_provider.types.web_authn_factor_configuration_type
 
         out["factor_configuration"] = (
-            capo_cognito_identity_provider.types.web_authn_factor_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.web_authn_factor_configuration_type._deserialize_aws_json_1_1(
                 data["FactorConfiguration"]
             )
         )

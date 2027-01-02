@@ -14,7 +14,7 @@ class CustomizationFeatureContentModerationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomizationFeatureContentModerationConfig) -> dict:
+def _serialize_aws_json_1_1(value: CustomizationFeatureContentModerationConfig) -> dict:
     out: dict = {}
     if "confidence_threshold" in value:
         out["ConfidenceThreshold"] = (
@@ -29,7 +29,9 @@ def serialize_aws_json_1_1(value: CustomizationFeatureContentModerationConfig) -
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomizationFeatureContentModerationConfig:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> CustomizationFeatureContentModerationConfig:
     out: CustomizationFeatureContentModerationConfig = {}  # type: ignore[typeddict-item]
     if data.get("ConfidenceThreshold") is not None:
         out["confidence_threshold"] = float(data["ConfidenceThreshold"])

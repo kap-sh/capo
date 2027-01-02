@@ -21,13 +21,13 @@ class TreeMapSortConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TreeMapSortConfiguration) -> dict:
+def _serialize_json(value: TreeMapSortConfiguration) -> dict:
     out: dict = {}
     if "tree_map_sort" in value:
         import capo_quicksight.types.field_sort_options_list
 
         out["TreeMapSort"] = (
-            capo_quicksight.types.field_sort_options_list.serialize_json(
+            capo_quicksight.types.field_sort_options_list._serialize_json(
                 value["tree_map_sort"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TreeMapSortConfiguration) -> dict:
         import capo_quicksight.types.items_limit_configuration
 
         out["TreeMapGroupItemsLimitConfiguration"] = (
-            capo_quicksight.types.items_limit_configuration.serialize_json(
+            capo_quicksight.types.items_limit_configuration._serialize_json(
                 value["tree_map_group_items_limit_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TreeMapSortConfiguration:
+def _deserialize_json(data: dict) -> TreeMapSortConfiguration:
     out: TreeMapSortConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TreeMapSort") is not None:
         import capo_quicksight.types.field_sort_options_list
 
         out["tree_map_sort"] = (
-            capo_quicksight.types.field_sort_options_list.deserialize_json(
+            capo_quicksight.types.field_sort_options_list._deserialize_json(
                 data["TreeMapSort"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TreeMapSortConfiguration:
         import capo_quicksight.types.items_limit_configuration
 
         out["tree_map_group_items_limit_configuration"] = (
-            capo_quicksight.types.items_limit_configuration.deserialize_json(
+            capo_quicksight.types.items_limit_configuration._deserialize_json(
                 data["TreeMapGroupItemsLimitConfiguration"]
             )
         )

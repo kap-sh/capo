@@ -144,7 +144,7 @@ class LexRuntimeV2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LexRuntimeV2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -222,7 +222,7 @@ class LexRuntimeV2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSession")
         )
         input_: capo_lex_runtime_v2.types.delete_session_request.DeleteSessionRequest = {
@@ -285,11 +285,11 @@ class LexRuntimeV2Client:
         ) -> dict[str, Any]:
             import capo_lex_runtime_v2.types.get_session_response
 
-            return capo_lex_runtime_v2.types.get_session_response.redact_sensitive(
+            return capo_lex_runtime_v2.types.get_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -369,7 +369,7 @@ class LexRuntimeV2Client:
         ) -> dict[str, Any]:
             import capo_lex_runtime_v2.types.put_session_request
 
-            return capo_lex_runtime_v2.types.put_session_request.redact_sensitive(
+            return capo_lex_runtime_v2.types.put_session_request._redact_sensitive(
                 input_
             )
 
@@ -378,11 +378,11 @@ class LexRuntimeV2Client:
         ) -> dict[str, Any]:
             import capo_lex_runtime_v2.types.put_session_response
 
-            return capo_lex_runtime_v2.types.put_session_response.redact_sensitive(
+            return capo_lex_runtime_v2.types.put_session_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutSession", redact_input=_redact_input, redact_output=_redact_output
@@ -470,7 +470,7 @@ class LexRuntimeV2Client:
         ) -> dict[str, Any]:
             import capo_lex_runtime_v2.types.recognize_text_request
 
-            return capo_lex_runtime_v2.types.recognize_text_request.redact_sensitive(
+            return capo_lex_runtime_v2.types.recognize_text_request._redact_sensitive(
                 input_
             )
 
@@ -479,11 +479,11 @@ class LexRuntimeV2Client:
         ) -> dict[str, Any]:
             import capo_lex_runtime_v2.types.recognize_text_response
 
-            return capo_lex_runtime_v2.types.recognize_text_response.redact_sensitive(
+            return capo_lex_runtime_v2.types.recognize_text_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RecognizeText",
@@ -577,7 +577,7 @@ class LexRuntimeV2Client:
             import capo_lex_runtime_v2.types.recognize_utterance_request
 
             return (
-                capo_lex_runtime_v2.types.recognize_utterance_request.redact_sensitive(
+                capo_lex_runtime_v2.types.recognize_utterance_request._redact_sensitive(
                     input_
                 )
             )
@@ -587,13 +587,11 @@ class LexRuntimeV2Client:
         ) -> dict[str, Any]:
             import capo_lex_runtime_v2.types.recognize_utterance_response
 
-            return (
-                capo_lex_runtime_v2.types.recognize_utterance_response.redact_sensitive(
-                    output
-                )
+            return capo_lex_runtime_v2.types.recognize_utterance_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RecognizeUtterance",
@@ -680,7 +678,7 @@ class LexRuntimeV2Client:
             import capo_lex_runtime_v2.types.start_conversation_request
 
             return (
-                capo_lex_runtime_v2.types.start_conversation_request.redact_sensitive(
+                capo_lex_runtime_v2.types.start_conversation_request._redact_sensitive(
                     input_
                 )
             )
@@ -691,12 +689,12 @@ class LexRuntimeV2Client:
             import capo_lex_runtime_v2.types.start_conversation_response
 
             return (
-                capo_lex_runtime_v2.types.start_conversation_response.redact_sensitive(
+                capo_lex_runtime_v2.types.start_conversation_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartConversation",

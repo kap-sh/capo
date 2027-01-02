@@ -25,7 +25,7 @@ class OrganizationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OrganizationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> OrganizationSummary:
     out: OrganizationSummary = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationId") is not None:
         out["organization_id"] = data["OrganizationId"]

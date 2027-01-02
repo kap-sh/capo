@@ -14,24 +14,24 @@ class StartBuildBatchOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartBuildBatchOutput:
+def _deserialize_aws_json_1_1(data: dict) -> StartBuildBatchOutput:
     out: StartBuildBatchOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildBatch") is not None:
         import capo_codebuild.types.build_batch
 
-        out["build_batch"] = capo_codebuild.types.build_batch.deserialize_aws_json_1_1(
+        out["build_batch"] = capo_codebuild.types.build_batch._deserialize_aws_json_1_1(
             data["buildBatch"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> StartBuildBatchOutput:
+def _deserialize_cbor(data: dict) -> StartBuildBatchOutput:
     out: StartBuildBatchOutput = {}  # type: ignore[typeddict-item]
     if data.get("buildBatch") is not None:
         import capo_codebuild.types.build_batch
 
-        out["build_batch"] = capo_codebuild.types.build_batch.deserialize_cbor(
+        out["build_batch"] = capo_codebuild.types.build_batch._deserialize_cbor(
             data["buildBatch"]
         )
     return out

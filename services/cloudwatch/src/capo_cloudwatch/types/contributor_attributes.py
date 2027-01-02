@@ -15,7 +15,7 @@ ContributorAttributes: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ContributorAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> ContributorAttributes:
     out: ContributorAttributes = {}
     for key, value in data.items():
         if value is None:
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContributorAttributes:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ContributorAttributes:
+def _deserialize_query(el: Element) -> ContributorAttributes:
     out: ContributorAttributes = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -38,7 +38,7 @@ def deserialize_query(el: Element) -> ContributorAttributes:
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ContributorAttributes:
+def _deserialize_query_flat(parent: Element, tag: str) -> ContributorAttributes:
     out: ContributorAttributes = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")
@@ -52,7 +52,7 @@ def deserialize_query_flat(parent: Element, tag: str) -> ContributorAttributes:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContributorAttributes:
+def _deserialize_cbor(data: dict) -> ContributorAttributes:
     out: ContributorAttributes = {}
     for key, value in data.items():
         if value is None:

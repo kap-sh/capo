@@ -76,12 +76,12 @@ AutomatedReasoningPolicyBuildResultAssets: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
     if data.get("policyDefinition") is not None:
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         return {
-            "policyDefinition": capo_bedrock.types.automated_reasoning_policy_definition.deserialize_json(
+            "policyDefinition": capo_bedrock.types.automated_reasoning_policy_definition._deserialize_json(
                 data["policyDefinition"]
             )
         }
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         import capo_bedrock.types.automated_reasoning_policy_definition_quality_report
 
         return {
-            "qualityReport": capo_bedrock.types.automated_reasoning_policy_definition_quality_report.deserialize_json(
+            "qualityReport": capo_bedrock.types.automated_reasoning_policy_definition_quality_report._deserialize_json(
                 data["qualityReport"]
             )
         }
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         import capo_bedrock.types.automated_reasoning_policy_build_log
 
         return {
-            "buildLog": capo_bedrock.types.automated_reasoning_policy_build_log.deserialize_json(
+            "buildLog": capo_bedrock.types.automated_reasoning_policy_build_log._deserialize_json(
                 data["buildLog"]
             )
         }
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         import capo_bedrock.types.automated_reasoning_policy_generated_test_cases
 
         return {
-            "generatedTestCases": capo_bedrock.types.automated_reasoning_policy_generated_test_cases.deserialize_json(
+            "generatedTestCases": capo_bedrock.types.automated_reasoning_policy_generated_test_cases._deserialize_json(
                 data["generatedTestCases"]
             )
         }
@@ -113,7 +113,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         import capo_bedrock.types.automated_reasoning_policy_scenarios
 
         return {
-            "policyScenarios": capo_bedrock.types.automated_reasoning_policy_scenarios.deserialize_json(
+            "policyScenarios": capo_bedrock.types.automated_reasoning_policy_scenarios._deserialize_json(
                 data["policyScenarios"]
             )
         }
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest
 
         return {
-            "assetManifest": capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest.deserialize_json(
+            "assetManifest": capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest._deserialize_json(
                 data["assetManifest"]
             )
         }
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         import capo_bedrock.types.automated_reasoning_policy_source_document
 
         return {
-            "document": capo_bedrock.types.automated_reasoning_policy_source_document.deserialize_json(
+            "document": capo_bedrock.types.automated_reasoning_policy_source_document._deserialize_json(
                 data["document"]
             )
         }
@@ -137,7 +137,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         import capo_bedrock.types.automated_reasoning_policy_fidelity_report
 
         return {
-            "fidelityReport": capo_bedrock.types.automated_reasoning_policy_fidelity_report.deserialize_json(
+            "fidelityReport": capo_bedrock.types.automated_reasoning_policy_fidelity_report._deserialize_json(
                 data["fidelityReport"]
             )
         }
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyBuildResultAssets:
         )
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AutomatedReasoningPolicyBuildResultAssets,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -160,7 +160,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition
 
         out["policyDefinition"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition._redact_sensitive(
                 value["policyDefinition"]
             )
         )
@@ -168,7 +168,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_definition_quality_report
 
         out["qualityReport"] = (
-            capo_bedrock.types.automated_reasoning_policy_definition_quality_report.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_definition_quality_report._redact_sensitive(
                 value["qualityReport"]
             )
         )
@@ -176,7 +176,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_build_log
 
         out["buildLog"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_log.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_log._redact_sensitive(
                 value["buildLog"]
             )
         )
@@ -184,7 +184,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_generated_test_cases
 
         out["generatedTestCases"] = (
-            capo_bedrock.types.automated_reasoning_policy_generated_test_cases.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_generated_test_cases._redact_sensitive(
                 value["generatedTestCases"]
             )
         )
@@ -192,7 +192,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_scenarios
 
         out["policyScenarios"] = (
-            capo_bedrock.types.automated_reasoning_policy_scenarios.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_scenarios._redact_sensitive(
                 value["policyScenarios"]
             )
         )
@@ -200,7 +200,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest
 
         out["assetManifest"] = (
-            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_build_result_asset_manifest._redact_sensitive(
                 value["assetManifest"]
             )
         )
@@ -208,7 +208,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_source_document
 
         out["document"] = (
-            capo_bedrock.types.automated_reasoning_policy_source_document.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_source_document._redact_sensitive(
                 value["document"]
             )
         )
@@ -216,7 +216,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_fidelity_report
 
         out["fidelityReport"] = (
-            capo_bedrock.types.automated_reasoning_policy_fidelity_report.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_fidelity_report._redact_sensitive(
                 value["fidelityReport"]
             )
         )

@@ -51,7 +51,7 @@ class CreateBatchInferenceJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBatchInferenceJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBatchInferenceJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["solutionVersionArn"] = value["solution_version_arn"]
@@ -62,14 +62,14 @@ def serialize_aws_json_1_1(value: CreateBatchInferenceJobRequest) -> dict:
     import capo_personalize.types.batch_inference_job_input
 
     out["jobInput"] = (
-        capo_personalize.types.batch_inference_job_input.serialize_aws_json_1_1(
+        capo_personalize.types.batch_inference_job_input._serialize_aws_json_1_1(
             value["job_input"]
         )
     )
     import capo_personalize.types.batch_inference_job_output
 
     out["jobOutput"] = (
-        capo_personalize.types.batch_inference_job_output.serialize_aws_json_1_1(
+        capo_personalize.types.batch_inference_job_output._serialize_aws_json_1_1(
             value["job_output"]
         )
     )
@@ -78,19 +78,19 @@ def serialize_aws_json_1_1(value: CreateBatchInferenceJobRequest) -> dict:
         import capo_personalize.types.batch_inference_job_config
 
         out["batchInferenceJobConfig"] = (
-            capo_personalize.types.batch_inference_job_config.serialize_aws_json_1_1(
+            capo_personalize.types.batch_inference_job_config._serialize_aws_json_1_1(
                 value["batch_inference_job_config"]
             )
         )
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_personalize.types.tags._serialize_aws_json_1_1(value["tags"])
     if "batch_inference_job_mode" in value:
         import capo_personalize.types.batch_inference_job_mode
 
         out["batchInferenceJobMode"] = (
-            capo_personalize.types.batch_inference_job_mode.serialize_aws_json_1_1(
+            capo_personalize.types.batch_inference_job_mode._serialize_aws_json_1_1(
                 value["batch_inference_job_mode"]
             )
         )
@@ -98,17 +98,17 @@ def serialize_aws_json_1_1(value: CreateBatchInferenceJobRequest) -> dict:
         import capo_personalize.types.theme_generation_config
 
         out["themeGenerationConfig"] = (
-            capo_personalize.types.theme_generation_config.serialize_aws_json_1_1(
+            capo_personalize.types.theme_generation_config._serialize_aws_json_1_1(
                 value["theme_generation_config"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateBatchInferenceJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBatchInferenceJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_personalize.types.tags
 
-        out["tags"] = capo_personalize.types.tags.redact_sensitive(value["tags"])
+        out["tags"] = capo_personalize.types.tags._redact_sensitive(value["tags"])
     return out

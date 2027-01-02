@@ -17,10 +17,10 @@ class UpdateMemberSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMemberSessionRequest) -> dict:
+def _serialize_json(value: UpdateMemberSessionRequest) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_macie2.types.macie_status
 
-        out["status"] = capo_macie2.types.macie_status.serialize_json(value["status"])
+        out["status"] = capo_macie2.types.macie_status._serialize_json(value["status"])
     return out

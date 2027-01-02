@@ -26,7 +26,7 @@ class CreateWorkspaceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateWorkspaceRequest) -> dict:
+def _serialize_json(value: CreateWorkspaceRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -37,5 +37,5 @@ def serialize_json(value: CreateWorkspaceRequest) -> dict:
     if "tags" in value:
         import capo_iottwinmaker.types.tag_map
 
-        out["tags"] = capo_iottwinmaker.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_iottwinmaker.types.tag_map._serialize_json(value["tags"])
     return out

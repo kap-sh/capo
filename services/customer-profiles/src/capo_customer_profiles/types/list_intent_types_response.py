@@ -17,13 +17,13 @@ class ListIntentTypesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIntentTypesResponse:
+def _deserialize_json(data: dict) -> ListIntentTypesResponse:
     out: ListIntentTypesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_customer_profiles.types.intent_type_group_list
 
         out["items"] = (
-            capo_customer_profiles.types.intent_type_group_list.deserialize_json(
+            capo_customer_profiles.types.intent_type_group_list._deserialize_json(
                 data["Items"]
             )
         )

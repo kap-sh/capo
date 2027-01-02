@@ -21,13 +21,13 @@ class AmiScanModeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmiScanModeConfiguration) -> dict:
+def _serialize_json(value: AmiScanModeConfiguration) -> dict:
     out: dict = {}
     out["scanMode"] = value["scan_mode"]
     if "tags" in value:
         import capo_inspector2.types.ami_tag_filter_list
 
-        out["tags"] = capo_inspector2.types.ami_tag_filter_list.serialize_json(
+        out["tags"] = capo_inspector2.types.ami_tag_filter_list._serialize_json(
             value["tags"]
         )
     if "exclude_copied_amis" in value:
@@ -37,7 +37,7 @@ def serialize_json(value: AmiScanModeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AmiScanModeConfiguration:
+def _deserialize_json(data: dict) -> AmiScanModeConfiguration:
     out: AmiScanModeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scanMode") is not None:
         out["scan_mode"] = data["scanMode"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> AmiScanModeConfiguration:
     if data.get("tags") is not None:
         import capo_inspector2.types.ami_tag_filter_list
 
-        out["tags"] = capo_inspector2.types.ami_tag_filter_list.deserialize_json(
+        out["tags"] = capo_inspector2.types.ami_tag_filter_list._deserialize_json(
             data["tags"]
         )
     if data.get("excludeCopiedAmis") is not None:

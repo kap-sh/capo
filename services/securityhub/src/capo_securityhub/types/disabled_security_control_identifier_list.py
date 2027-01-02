@@ -11,9 +11,9 @@ DisabledSecurityControlIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisabledSecurityControlIdentifierList) -> list:
+def _serialize_json(value: DisabledSecurityControlIdentifierList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DisabledSecurityControlIdentifierList:
+def _deserialize_json(data: list) -> DisabledSecurityControlIdentifierList:
     return [item for item in data if item is not None]

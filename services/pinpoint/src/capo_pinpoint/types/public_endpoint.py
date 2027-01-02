@@ -44,26 +44,26 @@ class PublicEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicEndpoint) -> dict:
+def _serialize_json(value: PublicEndpoint) -> dict:
     out: dict = {}
     if "address" in value:
         out["Address"] = value["address"]
     if "attributes" in value:
         import capo_pinpoint.types.map_of_list_of__string
 
-        out["Attributes"] = capo_pinpoint.types.map_of_list_of__string.serialize_json(
+        out["Attributes"] = capo_pinpoint.types.map_of_list_of__string._serialize_json(
             value["attributes"]
         )
     if "channel_type" in value:
         import capo_pinpoint.types.channel_type
 
-        out["ChannelType"] = capo_pinpoint.types.channel_type.serialize_json(
+        out["ChannelType"] = capo_pinpoint.types.channel_type._serialize_json(
             value["channel_type"]
         )
     if "demographic" in value:
         import capo_pinpoint.types.endpoint_demographic
 
-        out["Demographic"] = capo_pinpoint.types.endpoint_demographic.serialize_json(
+        out["Demographic"] = capo_pinpoint.types.endpoint_demographic._serialize_json(
             value["demographic"]
         )
     if "effective_date" in value:
@@ -73,13 +73,13 @@ def serialize_json(value: PublicEndpoint) -> dict:
     if "location" in value:
         import capo_pinpoint.types.endpoint_location
 
-        out["Location"] = capo_pinpoint.types.endpoint_location.serialize_json(
+        out["Location"] = capo_pinpoint.types.endpoint_location._serialize_json(
             value["location"]
         )
     if "metrics" in value:
         import capo_pinpoint.types.map_of__double
 
-        out["Metrics"] = capo_pinpoint.types.map_of__double.serialize_json(
+        out["Metrics"] = capo_pinpoint.types.map_of__double._serialize_json(
             value["metrics"]
         )
     if "opt_out" in value:
@@ -89,5 +89,5 @@ def serialize_json(value: PublicEndpoint) -> dict:
     if "user" in value:
         import capo_pinpoint.types.endpoint_user
 
-        out["User"] = capo_pinpoint.types.endpoint_user.serialize_json(value["user"])
+        out["User"] = capo_pinpoint.types.endpoint_user._serialize_json(value["user"])
     return out

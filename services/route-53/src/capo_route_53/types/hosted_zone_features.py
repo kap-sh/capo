@@ -38,14 +38,14 @@ class HostedZoneFeatures(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> HostedZoneFeatures:
+def _deserialize_xml(el: Element) -> HostedZoneFeatures:
     out: HostedZoneFeatures = {}  # type: ignore[typeddict-item]
     child_accelerated_recovery_status = el.find("AcceleratedRecoveryStatus")
     if child_accelerated_recovery_status is not None:
         import capo_route_53.types.accelerated_recovery_status
 
         out["accelerated_recovery_status"] = (
-            capo_route_53.types.accelerated_recovery_status.deserialize_xml(
+            capo_route_53.types.accelerated_recovery_status._deserialize_xml(
                 child_accelerated_recovery_status
             )
         )
@@ -54,7 +54,7 @@ def deserialize_xml(el: Element) -> HostedZoneFeatures:
         import capo_route_53.types.feature_status
 
         out["public_dns_fallback_status"] = (
-            capo_route_53.types.feature_status.deserialize_xml(
+            capo_route_53.types.feature_status._deserialize_xml(
                 child_public_dns_fallback_status
             )
         )
@@ -63,7 +63,7 @@ def deserialize_xml(el: Element) -> HostedZoneFeatures:
         import capo_route_53.types.change_history_feature
 
         out["change_history"] = (
-            capo_route_53.types.change_history_feature.deserialize_xml(
+            capo_route_53.types.change_history_feature._deserialize_xml(
                 child_change_history
             )
         )
@@ -72,7 +72,7 @@ def deserialize_xml(el: Element) -> HostedZoneFeatures:
         import capo_route_53.types.hosted_zone_failure_reasons
 
         out["failure_reasons"] = (
-            capo_route_53.types.hosted_zone_failure_reasons.deserialize_xml(
+            capo_route_53.types.hosted_zone_failure_reasons._deserialize_xml(
                 child_failure_reasons
             )
         )
@@ -81,7 +81,7 @@ def deserialize_xml(el: Element) -> HostedZoneFeatures:
         import capo_route_53.types.change_guardrails
 
         out["change_guardrails"] = (
-            capo_route_53.types.change_guardrails.deserialize_xml(
+            capo_route_53.types.change_guardrails._deserialize_xml(
                 child_change_guardrails
             )
         )

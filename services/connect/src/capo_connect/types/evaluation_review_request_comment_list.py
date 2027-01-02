@@ -11,7 +11,7 @@ EvaluationReviewRequestCommentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EvaluationReviewRequestCommentList:
+def _deserialize_json(data: list) -> EvaluationReviewRequestCommentList:
     import capo_connect.types.evaluation_review_request_comment
 
     out: EvaluationReviewRequestCommentList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EvaluationReviewRequestCommentList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.evaluation_review_request_comment.deserialize_json(item)
+            capo_connect.types.evaluation_review_request_comment._deserialize_json(item)
         )
     return out

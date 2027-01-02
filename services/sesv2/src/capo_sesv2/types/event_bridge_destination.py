@@ -14,13 +14,13 @@ class EventBridgeDestination(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeDestination) -> dict:
+def _serialize_json(value: EventBridgeDestination) -> dict:
     out: dict = {}
     out["EventBusArn"] = value["event_bus_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> EventBridgeDestination:
+def _deserialize_json(data: dict) -> EventBridgeDestination:
     out: EventBridgeDestination = {}  # type: ignore[typeddict-item]
     if data.get("EventBusArn") is not None:
         out["event_bus_arn"] = data["EventBusArn"]

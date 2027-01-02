@@ -25,7 +25,7 @@ class TestAvailabilityConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TestAvailabilityConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: TestAvailabilityConfigurationRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     if "domain_name" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: TestAvailabilityConfigurationRequest) -> dict:
         import capo_workmail.types.ews_availability_provider
 
         out["EwsProvider"] = (
-            capo_workmail.types.ews_availability_provider.serialize_aws_json_1_1(
+            capo_workmail.types.ews_availability_provider._serialize_aws_json_1_1(
                 value["ews_provider"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_aws_json_1_1(value: TestAvailabilityConfigurationRequest) -> dict:
         import capo_workmail.types.lambda_availability_provider
 
         out["LambdaProvider"] = (
-            capo_workmail.types.lambda_availability_provider.serialize_aws_json_1_1(
+            capo_workmail.types.lambda_availability_provider._serialize_aws_json_1_1(
                 value["lambda_provider"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TestAvailabilityConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: TestAvailabilityConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ews_provider" in value:
         import capo_workmail.types.ews_availability_provider
 
         out["ews_provider"] = (
-            capo_workmail.types.ews_availability_provider.redact_sensitive(
+            capo_workmail.types.ews_availability_provider._redact_sensitive(
                 value["ews_provider"]
             )
         )

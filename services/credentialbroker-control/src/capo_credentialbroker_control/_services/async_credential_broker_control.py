@@ -172,7 +172,7 @@ class AsyncCredentialBrokerControlClient:
         # resources
         self.credential_provider_pool = AsyncCredentialProviderPool(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCredentialBrokerControlClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -241,7 +241,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_credentialbroker_control.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -295,7 +295,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_credentialbroker_control.types.tag_resource_request.TagResourceRequest = {
@@ -348,7 +348,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_credentialbroker_control.types.untag_resource_request.UntagResourceRequest = {
@@ -414,7 +414,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCredentialProviderPool")
         )
         input_: capo_credentialbroker_control.types.create_credential_provider_pool_request.CreateCredentialProviderPoolRequest = {
@@ -473,7 +473,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCredentialProviderPool")
         )
         input_: capo_credentialbroker_control.types.get_credential_provider_pool_request.GetCredentialProviderPoolRequest = {
@@ -636,7 +636,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCredentialProviderPool")
         )
         input_: capo_credentialbroker_control.types.update_credential_provider_pool_request.UpdateCredentialProviderPoolRequest = {
@@ -693,7 +693,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCredentialProviderPool")
         )
         input_: capo_credentialbroker_control.types.delete_credential_provider_pool_request.DeleteCredentialProviderPoolRequest = {
@@ -750,7 +750,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCredentialProviderPools")
         )
         input_: capo_credentialbroker_control.types.list_credential_provider_pools_request.ListCredentialProviderPoolsRequest = {}
@@ -849,11 +849,11 @@ class AsyncCredentialBrokerControlClient:
         ) -> dict[str, Any]:
             import capo_credentialbroker_control.types.create_credential_provider_request
 
-            return capo_credentialbroker_control.types.create_credential_provider_request.redact_sensitive(
+            return capo_credentialbroker_control.types.create_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCredentialProvider", redact_input=_redact_input),
         )
@@ -913,7 +913,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCredentialProvider")
         )
         input_: capo_credentialbroker_control.types.get_credential_provider_request.GetCredentialProviderRequest = {
@@ -1083,11 +1083,11 @@ class AsyncCredentialBrokerControlClient:
         ) -> dict[str, Any]:
             import capo_credentialbroker_control.types.update_credential_provider_request
 
-            return capo_credentialbroker_control.types.update_credential_provider_request.redact_sensitive(
+            return capo_credentialbroker_control.types.update_credential_provider_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCredentialProvider", redact_input=_redact_input),
         )
@@ -1146,7 +1146,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCredentialProvider")
         )
         input_: capo_credentialbroker_control.types.delete_credential_provider_request.DeleteCredentialProviderRequest = {
@@ -1211,7 +1211,7 @@ class AsyncCredentialBrokerControlClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCredentialProviders")
         )
         input_: capo_credentialbroker_control.types.list_credential_providers_request.ListCredentialProvidersRequest = {

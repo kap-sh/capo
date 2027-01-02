@@ -24,7 +24,7 @@ class ManagedInstancesStorageConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedInstancesStorageConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ManagedInstancesStorageConfiguration) -> dict:
     out: dict = {}
     if "storage_size_gi_b" in value:
         out["storageSizeGiB"] = value["storage_size_gi_b"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: ManagedInstancesStorageConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ManagedInstancesStorageConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ManagedInstancesStorageConfiguration:
     out: ManagedInstancesStorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageSizeGiB") is not None:
         out["storage_size_gi_b"] = data["storageSizeGiB"]

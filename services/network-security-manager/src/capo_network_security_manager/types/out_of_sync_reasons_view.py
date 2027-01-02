@@ -32,12 +32,12 @@ OutOfSyncReasonsView: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutOfSyncReasonsView:
+def _deserialize_json(data: dict) -> OutOfSyncReasonsView:
     if data.get("reasons") is not None:
         import capo_network_security_manager.types.out_of_sync_reasons
 
         return {
-            "reasons": capo_network_security_manager.types.out_of_sync_reasons.deserialize_json(
+            "reasons": capo_network_security_manager.types.out_of_sync_reasons._deserialize_json(
                 data["reasons"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> OutOfSyncReasonsView:
         import capo_network_security_manager.types.not_visible_marker
 
         return {
-            "notVisible": capo_network_security_manager.types.not_visible_marker.deserialize_json(
+            "notVisible": capo_network_security_manager.types.not_visible_marker._deserialize_json(
                 data["notVisible"]
             )
         }

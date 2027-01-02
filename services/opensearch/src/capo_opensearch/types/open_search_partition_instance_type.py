@@ -110,9 +110,9 @@ OpenSearchPartitionInstanceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OpenSearchPartitionInstanceType) -> str:
+def _serialize_json(value: OpenSearchPartitionInstanceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OpenSearchPartitionInstanceType:
+def _deserialize_json(data: str) -> OpenSearchPartitionInstanceType:
     return cast(OpenSearchPartitionInstanceType, data)

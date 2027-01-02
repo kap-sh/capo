@@ -9,7 +9,7 @@ class SendAgentOrganizationalReportDataToS3Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendAgentOrganizationalReportDataToS3Response:
+def _deserialize_json(data: dict) -> SendAgentOrganizationalReportDataToS3Response:
     out: SendAgentOrganizationalReportDataToS3Response = {}  # type: ignore[typeddict-item]
     if data.get("deliveredTo") is not None:
         out["delivered_to"] = data["deliveredTo"]

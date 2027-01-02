@@ -16,7 +16,7 @@ class SubnetOutpost(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SubnetOutpost:
+def _deserialize_query(el: Element) -> SubnetOutpost:
     out: SubnetOutpost = {}  # type: ignore[typeddict-item]
     child_subnet_outpost_arn = el.find("SubnetOutpostArn")
     if child_subnet_outpost_arn is not None:

@@ -9,9 +9,9 @@ MedicalScribeMediaEncoding: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalScribeMediaEncoding) -> str:
+def _serialize_json(value: MedicalScribeMediaEncoding) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MedicalScribeMediaEncoding:
+def _deserialize_json(data: str) -> MedicalScribeMediaEncoding:
     return cast(MedicalScribeMediaEncoding, data)

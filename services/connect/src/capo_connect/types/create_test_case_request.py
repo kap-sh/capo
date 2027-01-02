@@ -55,7 +55,7 @@ class CreateTestCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTestCaseRequest) -> dict:
+def _serialize_json(value: CreateTestCaseRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: CreateTestCaseRequest) -> dict:
     if "entry_point" in value:
         import capo_connect.types.test_case_entry_point
 
-        out["EntryPoint"] = capo_connect.types.test_case_entry_point.serialize_json(
+        out["EntryPoint"] = capo_connect.types.test_case_entry_point._serialize_json(
             value["entry_point"]
         )
     if "initialization_data" in value:
@@ -73,30 +73,30 @@ def serialize_json(value: CreateTestCaseRequest) -> dict:
         import capo_connect.types.synthetic_customer_configuration
 
         out["SyntheticCustomerConfiguration"] = (
-            capo_connect.types.synthetic_customer_configuration.serialize_json(
+            capo_connect.types.synthetic_customer_configuration._serialize_json(
                 value["synthetic_customer_configuration"]
             )
         )
     if "status" in value:
         import capo_connect.types.test_case_status
 
-        out["Status"] = capo_connect.types.test_case_status.serialize_json(
+        out["Status"] = capo_connect.types.test_case_status._serialize_json(
             value["status"]
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: CreateTestCaseRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateTestCaseRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "synthetic_customer_configuration" in value:
         import capo_connect.types.synthetic_customer_configuration
 
         out["synthetic_customer_configuration"] = (
-            capo_connect.types.synthetic_customer_configuration.redact_sensitive(
+            capo_connect.types.synthetic_customer_configuration._redact_sensitive(
                 value["synthetic_customer_configuration"]
             )
         )

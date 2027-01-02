@@ -16,26 +16,26 @@ class EcsProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsProperties) -> dict:
+def _serialize_json(value: EcsProperties) -> dict:
     out: dict = {}
     if "task_properties" in value:
         import capo_batch.types.list_ecs_task_properties
 
         out["taskProperties"] = (
-            capo_batch.types.list_ecs_task_properties.serialize_json(
+            capo_batch.types.list_ecs_task_properties._serialize_json(
                 value["task_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EcsProperties:
+def _deserialize_json(data: dict) -> EcsProperties:
     out: EcsProperties = {}  # type: ignore[typeddict-item]
     if data.get("taskProperties") is not None:
         import capo_batch.types.list_ecs_task_properties
 
         out["task_properties"] = (
-            capo_batch.types.list_ecs_task_properties.deserialize_json(
+            capo_batch.types.list_ecs_task_properties._deserialize_json(
                 data["taskProperties"]
             )
         )

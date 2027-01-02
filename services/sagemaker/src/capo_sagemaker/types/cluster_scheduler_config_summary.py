@@ -42,7 +42,7 @@ class ClusterSchedulerConfigSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ClusterSchedulerConfigSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ClusterSchedulerConfigSummary:
     out: ClusterSchedulerConfigSummary = {}  # type: ignore[typeddict-item]
     if data.get("ClusterSchedulerConfigArn") is not None:
         out["cluster_scheduler_config_arn"] = data["ClusterSchedulerConfigArn"]
@@ -55,14 +55,14 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSchedulerConfigSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClusterSchedulerConfigSummary:
         import capo_sagemaker.types.scheduler_resource_status
 
         out["status"] = (
-            capo_sagemaker.types.scheduler_resource_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.scheduler_resource_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

@@ -26,7 +26,7 @@ class TimeSeriesDataPointFormInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeSeriesDataPointFormInput) -> dict:
+def _serialize_json(value: TimeSeriesDataPointFormInput) -> dict:
     out: dict = {}
     out["formName"] = value["form_name"]
     out["typeIdentifier"] = value["type_identifier"]
@@ -34,7 +34,7 @@ def serialize_json(value: TimeSeriesDataPointFormInput) -> dict:
         out["typeRevision"] = value["type_revision"]
     import capo_datazone.types._prelude.timestamp
 
-    out["timestamp"] = capo_datazone.types._prelude.timestamp.serialize_json(
+    out["timestamp"] = capo_datazone.types._prelude.timestamp._serialize_json(
         value["timestamp"]
     )
     if "content" in value:

@@ -9,9 +9,9 @@ DnsSecValidationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DnsSecValidationType) -> str:
+def _serialize_json(value: DnsSecValidationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DnsSecValidationType:
+def _deserialize_json(data: str) -> DnsSecValidationType:
     return cast(DnsSecValidationType, data)

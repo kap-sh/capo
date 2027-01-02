@@ -16,7 +16,7 @@ class CancelMLTaskRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelMLTaskRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelMLTaskRunRequest) -> dict:
     out: dict = {}
     out["TransformId"] = value["transform_id"]
     out["TaskRunId"] = value["task_run_id"]

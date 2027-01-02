@@ -24,19 +24,19 @@ class VpcConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfigInput) -> dict:
+def _serialize_json(value: VpcConfigInput) -> dict:
     out: dict = {}
     if "subnet_ids" in value:
         import capo_synthetics.types.subnet_ids
 
-        out["SubnetIds"] = capo_synthetics.types.subnet_ids.serialize_json(
+        out["SubnetIds"] = capo_synthetics.types.subnet_ids._serialize_json(
             value["subnet_ids"]
         )
     if "security_group_ids" in value:
         import capo_synthetics.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_synthetics.types.security_group_ids.serialize_json(
+            capo_synthetics.types.security_group_ids._serialize_json(
                 value["security_group_ids"]
             )
         )

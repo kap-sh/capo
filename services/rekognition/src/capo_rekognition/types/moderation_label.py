@@ -22,7 +22,7 @@ class ModerationLabel(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModerationLabel:
+def _deserialize_aws_json_1_1(data: dict) -> ModerationLabel:
     out: ModerationLabel = {}  # type: ignore[typeddict-item]
     if data.get("Confidence") is not None:
         out["confidence"] = float(data["Confidence"])

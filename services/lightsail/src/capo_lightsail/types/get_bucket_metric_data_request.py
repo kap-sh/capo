@@ -31,33 +31,35 @@ class GetBucketMetricDataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetBucketMetricDataRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetBucketMetricDataRequest) -> dict:
     out: dict = {}
     out["bucketName"] = value["bucket_name"]
     import capo_lightsail.types.bucket_metric_name
 
-    out["metricName"] = capo_lightsail.types.bucket_metric_name.serialize_aws_json_1_1(
+    out["metricName"] = capo_lightsail.types.bucket_metric_name._serialize_aws_json_1_1(
         value["metric_name"]
     )
     import capo_lightsail.types.iso_date
 
-    out["startTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+    out["startTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_lightsail.types.iso_date
 
-    out["endTime"] = capo_lightsail.types.iso_date.serialize_aws_json_1_1(
+    out["endTime"] = capo_lightsail.types.iso_date._serialize_aws_json_1_1(
         value["end_time"]
     )
     out["period"] = value["period"]
     import capo_lightsail.types.metric_statistic_list
 
     out["statistics"] = (
-        capo_lightsail.types.metric_statistic_list.serialize_aws_json_1_1(
+        capo_lightsail.types.metric_statistic_list._serialize_aws_json_1_1(
             value["statistics"]
         )
     )
     import capo_lightsail.types.metric_unit
 
-    out["unit"] = capo_lightsail.types.metric_unit.serialize_aws_json_1_1(value["unit"])
+    out["unit"] = capo_lightsail.types.metric_unit._serialize_aws_json_1_1(
+        value["unit"]
+    )
     return out

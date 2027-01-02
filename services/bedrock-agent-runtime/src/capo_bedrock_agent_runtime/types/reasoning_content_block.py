@@ -29,12 +29,12 @@ ReasoningContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReasoningContentBlock:
+def _deserialize_json(data: dict) -> ReasoningContentBlock:
     if data.get("reasoningText") is not None:
         import capo_bedrock_agent_runtime.types.reasoning_text_block
 
         return {
-            "reasoningText": capo_bedrock_agent_runtime.types.reasoning_text_block.deserialize_json(
+            "reasoningText": capo_bedrock_agent_runtime.types.reasoning_text_block._deserialize_json(
                 data["reasoningText"]
             )
         }
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ReasoningContentBlock:
         import capo_bedrock_agent_runtime.types._prelude.blob
 
         return {
-            "redactedContent": capo_bedrock_agent_runtime.types._prelude.blob.deserialize_json(
+            "redactedContent": capo_bedrock_agent_runtime.types._prelude.blob._deserialize_json(
                 data["redactedContent"]
             )
         }

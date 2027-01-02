@@ -11,7 +11,7 @@ DataLakeSourceStatusList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataLakeSourceStatusList:
+def _deserialize_json(data: list) -> DataLakeSourceStatusList:
     import capo_securitylake.types.data_lake_source_status
 
     out: DataLakeSourceStatusList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DataLakeSourceStatusList:
         if item is None:
             continue
         out.append(
-            capo_securitylake.types.data_lake_source_status.deserialize_json(item)
+            capo_securitylake.types.data_lake_source_status._deserialize_json(item)
         )
     return out

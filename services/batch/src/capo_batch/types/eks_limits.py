@@ -12,14 +12,14 @@ EksLimits: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EksLimits) -> dict:
+def _serialize_json(input_to_serialize: EksLimits) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> EksLimits:
+def _deserialize_json(data: dict) -> EksLimits:
     out: EksLimits = {}
     for key, value in data.items():
         if value is None:

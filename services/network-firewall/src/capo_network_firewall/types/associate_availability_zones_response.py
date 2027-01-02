@@ -25,7 +25,7 @@ class AssociateAvailabilityZonesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AssociateAvailabilityZonesResponse:
+def _deserialize_aws_json_1_0(data: dict) -> AssociateAvailabilityZonesResponse:
     out: AssociateAvailabilityZonesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssociateAvailabilityZonesResponse:
         import capo_network_firewall.types.availability_zone_mappings
 
         out["availability_zone_mappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.deserialize_aws_json_1_0(
+            capo_network_firewall.types.availability_zone_mappings._deserialize_aws_json_1_0(
                 data["AvailabilityZoneMappings"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssociateAvailabilityZonesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateAvailabilityZonesResponse:
+def _deserialize_cbor(data: dict) -> AssociateAvailabilityZonesResponse:
     out: AssociateAvailabilityZonesResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> AssociateAvailabilityZonesResponse:
         import capo_network_firewall.types.availability_zone_mappings
 
         out["availability_zone_mappings"] = (
-            capo_network_firewall.types.availability_zone_mappings.deserialize_cbor(
+            capo_network_firewall.types.availability_zone_mappings._deserialize_cbor(
                 data["AvailabilityZoneMappings"]
             )
         )

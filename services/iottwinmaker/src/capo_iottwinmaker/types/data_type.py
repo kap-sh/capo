@@ -26,19 +26,19 @@ class DataType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataType) -> dict:
+def _serialize_json(value: DataType) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "nested_type" in value:
         import capo_iottwinmaker.types.data_type
 
-        out["nestedType"] = capo_iottwinmaker.types.data_type.serialize_json(
+        out["nestedType"] = capo_iottwinmaker.types.data_type._serialize_json(
             value["nested_type"]
         )
     if "allowed_values" in value:
         import capo_iottwinmaker.types.data_value_list
 
-        out["allowedValues"] = capo_iottwinmaker.types.data_value_list.serialize_json(
+        out["allowedValues"] = capo_iottwinmaker.types.data_value_list._serialize_json(
             value["allowed_values"]
         )
     if "unit_of_measure" in value:
@@ -46,13 +46,13 @@ def serialize_json(value: DataType) -> dict:
     if "relationship" in value:
         import capo_iottwinmaker.types.relationship
 
-        out["relationship"] = capo_iottwinmaker.types.relationship.serialize_json(
+        out["relationship"] = capo_iottwinmaker.types.relationship._serialize_json(
             value["relationship"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataType:
+def _deserialize_json(data: dict) -> DataType:
     out: DataType = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -61,14 +61,14 @@ def deserialize_json(data: dict) -> DataType:
     if data.get("nestedType") is not None:
         import capo_iottwinmaker.types.data_type
 
-        out["nested_type"] = capo_iottwinmaker.types.data_type.deserialize_json(
+        out["nested_type"] = capo_iottwinmaker.types.data_type._deserialize_json(
             data["nestedType"]
         )
     if data.get("allowedValues") is not None:
         import capo_iottwinmaker.types.data_value_list
 
         out["allowed_values"] = (
-            capo_iottwinmaker.types.data_value_list.deserialize_json(
+            capo_iottwinmaker.types.data_value_list._deserialize_json(
                 data["allowedValues"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DataType:
     if data.get("relationship") is not None:
         import capo_iottwinmaker.types.relationship
 
-        out["relationship"] = capo_iottwinmaker.types.relationship.deserialize_json(
+        out["relationship"] = capo_iottwinmaker.types.relationship._deserialize_json(
             data["relationship"]
         )
     return out

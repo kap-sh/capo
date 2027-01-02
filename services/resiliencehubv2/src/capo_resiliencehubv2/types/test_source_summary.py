@@ -28,12 +28,12 @@ TestSourceSummary: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestSourceSummary:
+def _deserialize_json(data: dict) -> TestSourceSummary:
     if data.get("successCriteriaAlarm") is not None:
         import capo_resiliencehubv2.types.success_criteria_alarm_summary
 
         return {
-            "successCriteriaAlarm": capo_resiliencehubv2.types.success_criteria_alarm_summary.deserialize_json(
+            "successCriteriaAlarm": capo_resiliencehubv2.types.success_criteria_alarm_summary._deserialize_json(
                 data["successCriteriaAlarm"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> TestSourceSummary:
         import capo_resiliencehubv2.types.observability_alarm_summary
 
         return {
-            "observabilityAlarm": capo_resiliencehubv2.types.observability_alarm_summary.deserialize_json(
+            "observabilityAlarm": capo_resiliencehubv2.types.observability_alarm_summary._deserialize_json(
                 data["observabilityAlarm"]
             )
         }

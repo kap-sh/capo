@@ -9,9 +9,9 @@ JoinOperatorsList: TypeAlias = list["capo_cleanrooms.types.join_operator.JoinOpe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JoinOperatorsList) -> list:
+def _serialize_json(value: JoinOperatorsList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> JoinOperatorsList:
+def _deserialize_json(data: list) -> JoinOperatorsList:
     return [item for item in data if item is not None]

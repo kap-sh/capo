@@ -125,7 +125,7 @@ InventoryFilterPredicate: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
+def _serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InventoryFilterPredicate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -136,7 +136,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.material_type
 
         return {
-            "MaterialType": capo_acm.types.material_type.serialize_aws_json_1_1(
+            "MaterialType": capo_acm.types.material_type._serialize_aws_json_1_1(
                 value["MaterialType"]
             )
         }
@@ -148,7 +148,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.issuance_type
 
         return {
-            "IssuanceType": capo_acm.types.issuance_type.serialize_aws_json_1_1(
+            "IssuanceType": capo_acm.types.issuance_type._serialize_aws_json_1_1(
                 value["IssuanceType"]
             )
         }
@@ -156,7 +156,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.inventory_key_algorithm
 
         return {
-            "KeyAlgorithm": capo_acm.types.inventory_key_algorithm.serialize_aws_json_1_1(
+            "KeyAlgorithm": capo_acm.types.inventory_key_algorithm._serialize_aws_json_1_1(
                 value["KeyAlgorithm"]
             )
         }
@@ -164,7 +164,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.inventory_usage_status
 
         return {
-            "UsageStatus": capo_acm.types.inventory_usage_status.serialize_aws_json_1_1(
+            "UsageStatus": capo_acm.types.inventory_usage_status._serialize_aws_json_1_1(
                 value["UsageStatus"]
             )
         }
@@ -174,7 +174,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.domain_predicate
 
         return {
-            "Domain": capo_acm.types.domain_predicate.serialize_aws_json_1_1(
+            "Domain": capo_acm.types.domain_predicate._serialize_aws_json_1_1(
                 value["Domain"]
             )
         }
@@ -182,7 +182,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.inventory_time_range
 
         return {
-            "NotAfter": capo_acm.types.inventory_time_range.serialize_aws_json_1_1(
+            "NotAfter": capo_acm.types.inventory_time_range._serialize_aws_json_1_1(
                 value["NotAfter"]
             )
         }
@@ -190,7 +190,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.related_resource_type
 
         return {
-            "RelatedResourceType": capo_acm.types.related_resource_type.serialize_aws_json_1_1(
+            "RelatedResourceType": capo_acm.types.related_resource_type._serialize_aws_json_1_1(
                 value["RelatedResourceType"]
             )
         }
@@ -198,7 +198,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.certificate_health_severity
 
         return {
-            "HighestFindingSeverity": capo_acm.types.certificate_health_severity.serialize_aws_json_1_1(
+            "HighestFindingSeverity": capo_acm.types.certificate_health_severity._serialize_aws_json_1_1(
                 value["HighestFindingSeverity"]
             )
         }
@@ -206,7 +206,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.acm_certificate_arn_predicate
 
         return {
-            "AcmCertificateArn": capo_acm.types.acm_certificate_arn_predicate.serialize_aws_json_1_1(
+            "AcmCertificateArn": capo_acm.types.acm_certificate_arn_predicate._serialize_aws_json_1_1(
                 value["AcmCertificateArn"]
             )
         }
@@ -216,7 +216,7 @@ def serialize_aws_json_1_1(value: InventoryFilterPredicate) -> dict:
         import capo_acm.types.private_ca_certificate_authority_arn_predicate
 
         return {
-            "PcaCertificateAuthorityArn": capo_acm.types.private_ca_certificate_authority_arn_predicate.serialize_aws_json_1_1(
+            "PcaCertificateAuthorityArn": capo_acm.types.private_ca_certificate_authority_arn_predicate._serialize_aws_json_1_1(
                 value["PcaCertificateAuthorityArn"]
             )
         }

@@ -23,7 +23,7 @@ class BatchStartViewerSessionRevocationError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchStartViewerSessionRevocationError:
+def _deserialize_json(data: dict) -> BatchStartViewerSessionRevocationError:
     out: BatchStartViewerSessionRevocationError = {}  # type: ignore[typeddict-item]
     if data.get("channelArn") is not None:
         out["channel_arn"] = data["channelArn"]

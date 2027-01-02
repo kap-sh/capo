@@ -11,9 +11,9 @@ NewRelicRegion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewRelicRegion) -> str:
+def _serialize_json(value: NewRelicRegion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NewRelicRegion:
+def _deserialize_json(data: str) -> NewRelicRegion:
     return cast(NewRelicRegion, data)

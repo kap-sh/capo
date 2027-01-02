@@ -16,7 +16,7 @@ class ListAccessSourcesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAccessSourcesOutput:
+def _deserialize_json(data: dict) -> ListAccessSourcesOutput:
     out: ListAccessSourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_json(data: dict) -> ListAccessSourcesOutput:
         import capo_route53globalresolver.types.access_sources
 
         out["access_sources"] = (
-            capo_route53globalresolver.types.access_sources.deserialize_json(
+            capo_route53globalresolver.types.access_sources._deserialize_json(
                 data["accessSources"]
             )
         )

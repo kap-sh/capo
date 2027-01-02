@@ -11,9 +11,9 @@ QuoteFields: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: QuoteFields) -> str:
+def _to_xml_text(value: QuoteFields) -> str:
     return value
 
 
-def serialize_xml(value: QuoteFields, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: QuoteFields, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)

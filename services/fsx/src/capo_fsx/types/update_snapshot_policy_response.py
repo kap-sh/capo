@@ -14,13 +14,13 @@ class UpdateSnapshotPolicyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateSnapshotPolicyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateSnapshotPolicyResponse:
     out: UpdateSnapshotPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotPolicy") is not None:
         import capo_fsx.types.snapshot_policy
 
         out["snapshot_policy"] = (
-            capo_fsx.types.snapshot_policy.deserialize_aws_json_1_1(
+            capo_fsx.types.snapshot_policy._deserialize_aws_json_1_1(
                 data["SnapshotPolicy"]
             )
         )

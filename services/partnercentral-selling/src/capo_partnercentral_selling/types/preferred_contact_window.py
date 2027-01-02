@@ -18,13 +18,13 @@ class PreferredContactWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PreferredContactWindow) -> dict:
+def _serialize_aws_json_1_0(value: PreferredContactWindow) -> dict:
     out: dict = {}
     if "window" in value:
         import capo_partnercentral_selling.types.contact_window
 
         out["Window"] = (
-            capo_partnercentral_selling.types.contact_window.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.contact_window._serialize_aws_json_1_0(
                 value["window"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_0(value: PreferredContactWindow) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PreferredContactWindow:
+def _deserialize_aws_json_1_0(data: dict) -> PreferredContactWindow:
     out: PreferredContactWindow = {}  # type: ignore[typeddict-item]
     if data.get("Window") is not None:
         import capo_partnercentral_selling.types.contact_window
 
         out["window"] = (
-            capo_partnercentral_selling.types.contact_window.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.contact_window._deserialize_aws_json_1_0(
                 data["Window"]
             )
         )

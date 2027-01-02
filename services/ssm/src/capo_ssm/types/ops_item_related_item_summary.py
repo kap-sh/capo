@@ -42,7 +42,7 @@ class OpsItemRelatedItemSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpsItemRelatedItemSummary:
+def _deserialize_aws_json_1_1(data: dict) -> OpsItemRelatedItemSummary:
     out: OpsItemRelatedItemSummary = {}  # type: ignore[typeddict-item]
     if data.get("OpsItemId") is not None:
         out["ops_item_id"] = data["OpsItemId"]
@@ -57,27 +57,27 @@ def deserialize_aws_json_1_1(data: dict) -> OpsItemRelatedItemSummary:
     if data.get("CreatedBy") is not None:
         import capo_ssm.types.ops_item_identity
 
-        out["created_by"] = capo_ssm.types.ops_item_identity.deserialize_aws_json_1_1(
+        out["created_by"] = capo_ssm.types.ops_item_identity._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("CreatedTime") is not None:
         import capo_ssm.types.date_time
 
-        out["created_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("LastModifiedBy") is not None:
         import capo_ssm.types.ops_item_identity
 
         out["last_modified_by"] = (
-            capo_ssm.types.ops_item_identity.deserialize_aws_json_1_1(
+            capo_ssm.types.ops_item_identity._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_ssm.types.date_time
 
-        out["last_modified_time"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["last_modified_time"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["LastModifiedTime"]
         )
     return out

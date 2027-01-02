@@ -24,7 +24,7 @@ class ReservationPurchaseRecommendationMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ReservationPurchaseRecommendationMetadata:
     out: ReservationPurchaseRecommendationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("RecommendationId") is not None:
         out["recommendation_id"] = data["RecommendationId"]

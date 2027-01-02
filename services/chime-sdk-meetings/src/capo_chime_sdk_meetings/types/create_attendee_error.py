@@ -21,7 +21,7 @@ class CreateAttendeeError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateAttendeeError:
+def _deserialize_json(data: dict) -> CreateAttendeeError:
     out: CreateAttendeeError = {}  # type: ignore[typeddict-item]
     if data.get("ExternalUserId") is not None:
         out["external_user_id"] = data["ExternalUserId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> CreateAttendeeError:
     return out
 
 
-def redact_sensitive(value: CreateAttendeeError) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAttendeeError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "external_user_id" in value:
         out["external_user_id"] = "*** Sensitive Data Redacted ***"

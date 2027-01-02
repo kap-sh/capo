@@ -17,14 +17,18 @@ class WorkflowGraph(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkflowGraph:
+def _deserialize_aws_json_1_1(data: dict) -> WorkflowGraph:
     out: WorkflowGraph = {}  # type: ignore[typeddict-item]
     if data.get("Nodes") is not None:
         import capo_glue.types.node_list
 
-        out["nodes"] = capo_glue.types.node_list.deserialize_aws_json_1_1(data["Nodes"])
+        out["nodes"] = capo_glue.types.node_list._deserialize_aws_json_1_1(
+            data["Nodes"]
+        )
     if data.get("Edges") is not None:
         import capo_glue.types.edge_list
 
-        out["edges"] = capo_glue.types.edge_list.deserialize_aws_json_1_1(data["Edges"])
+        out["edges"] = capo_glue.types.edge_list._deserialize_aws_json_1_1(
+            data["Edges"]
+        )
     return out

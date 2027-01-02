@@ -11,9 +11,9 @@ LaunchCommandList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchCommandList) -> list:
+def _serialize_json(value: LaunchCommandList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> LaunchCommandList:
+def _deserialize_json(data: list) -> LaunchCommandList:
     return [item for item in data if item is not None]

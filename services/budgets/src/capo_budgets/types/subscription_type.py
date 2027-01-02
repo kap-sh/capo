@@ -10,9 +10,9 @@ SubscriptionType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscriptionType) -> str:
+def _serialize_aws_json_1_1(value: SubscriptionType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SubscriptionType:
+def _deserialize_aws_json_1_1(data: str) -> SubscriptionType:
     return cast(SubscriptionType, data)

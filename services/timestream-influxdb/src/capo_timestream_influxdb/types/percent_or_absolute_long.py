@@ -24,7 +24,7 @@ PercentOrAbsoluteLong: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PercentOrAbsoluteLong) -> dict:
+def _serialize_aws_json_1_0(value: PercentOrAbsoluteLong) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"PercentOrAbsoluteLong: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: PercentOrAbsoluteLong) -> dict:
         raise SerializationError("PercentOrAbsoluteLong: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> PercentOrAbsoluteLong:
+def _deserialize_aws_json_1_0(data: dict) -> PercentOrAbsoluteLong:
     if data.get("percent") is not None:
         return {"percent": data["percent"]}
     elif data.get("absolute") is not None:

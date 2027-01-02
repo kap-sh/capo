@@ -36,7 +36,7 @@ ConnectionProviderConfig: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConnectionProviderConfig) -> dict:
+def _serialize_cbor(value: ConnectionProviderConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ConnectionProviderConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,13 +45,13 @@ def serialize_cbor(value: ConnectionProviderConfig) -> dict:
         import capo_assurance.types.s3_connection_config
 
         return {
-            "s3": capo_assurance.types.s3_connection_config.serialize_cbor(value["s3"])
+            "s3": capo_assurance.types.s3_connection_config._serialize_cbor(value["s3"])
         }
     elif "github" in value:
         import capo_assurance.types.git_hub_connection_config
 
         return {
-            "github": capo_assurance.types.git_hub_connection_config.serialize_cbor(
+            "github": capo_assurance.types.git_hub_connection_config._serialize_cbor(
                 value["github"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_cbor(value: ConnectionProviderConfig) -> dict:
         import capo_assurance.types.share_point_connection_config
 
         return {
-            "sharepoint": capo_assurance.types.share_point_connection_config.serialize_cbor(
+            "sharepoint": capo_assurance.types.share_point_connection_config._serialize_cbor(
                 value["sharepoint"]
             )
         }

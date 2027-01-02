@@ -9,5 +9,5 @@ Ec2NetworkInterfaceUids: TypeAlias = list["capo_guardduty.types.string.String"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Ec2NetworkInterfaceUids:
+def _deserialize_json(data: list) -> Ec2NetworkInterfaceUids:
     return [item for item in data if item is not None]

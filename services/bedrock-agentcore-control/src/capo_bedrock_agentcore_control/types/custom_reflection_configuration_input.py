@@ -26,7 +26,7 @@ CustomReflectionConfigurationInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomReflectionConfigurationInput) -> dict:
+def _serialize_json(value: CustomReflectionConfigurationInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomReflectionConfigurationInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -35,7 +35,7 @@ def serialize_json(value: CustomReflectionConfigurationInput) -> dict:
         import capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input
 
         return {
-            "episodicReflectionOverride": capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input.serialize_json(
+            "episodicReflectionOverride": capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input._serialize_json(
                 value["episodicReflectionOverride"]
             )
         }
@@ -45,13 +45,13 @@ def serialize_json(value: CustomReflectionConfigurationInput) -> dict:
         )
 
 
-def redact_sensitive(value: CustomReflectionConfigurationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CustomReflectionConfigurationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "episodicReflectionOverride" in value:
         import capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input
 
         out["episodicReflectionOverride"] = (
-            capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input.redact_sensitive(
+            capo_bedrock_agentcore_control.types.episodic_override_reflection_configuration_input._redact_sensitive(
                 value["episodicReflectionOverride"]
             )
         )

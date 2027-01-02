@@ -9,9 +9,9 @@ SpotProvisioningTimeoutAction: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpotProvisioningTimeoutAction) -> str:
+def _serialize_aws_json_1_1(value: SpotProvisioningTimeoutAction) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SpotProvisioningTimeoutAction:
+def _deserialize_aws_json_1_1(data: str) -> SpotProvisioningTimeoutAction:
     return cast(SpotProvisioningTimeoutAction, data)

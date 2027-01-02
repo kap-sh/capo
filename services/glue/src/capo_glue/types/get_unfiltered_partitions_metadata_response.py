@@ -19,13 +19,13 @@ class GetUnfilteredPartitionsMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetUnfilteredPartitionsMetadataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetUnfilteredPartitionsMetadataResponse:
     out: GetUnfilteredPartitionsMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("UnfilteredPartitions") is not None:
         import capo_glue.types.unfiltered_partition_list
 
         out["unfiltered_partitions"] = (
-            capo_glue.types.unfiltered_partition_list.deserialize_aws_json_1_1(
+            capo_glue.types.unfiltered_partition_list._deserialize_aws_json_1_1(
                 data["UnfilteredPartitions"]
             )
         )

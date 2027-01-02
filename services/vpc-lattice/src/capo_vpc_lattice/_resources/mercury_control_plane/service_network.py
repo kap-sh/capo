@@ -97,7 +97,7 @@ class ServiceNetwork:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceNetwork")
         )
         input_: capo_vpc_lattice.types.create_service_network_request.CreateServiceNetworkRequest = {
@@ -157,7 +157,7 @@ class ServiceNetwork:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceNetwork")
         )
         input_: capo_vpc_lattice.types.get_service_network_request.GetServiceNetworkRequest = {
@@ -209,7 +209,7 @@ class ServiceNetwork:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceNetwork")
         )
         input_: capo_vpc_lattice.types.update_service_network_request.UpdateServiceNetworkRequest = {
@@ -260,7 +260,7 @@ class ServiceNetwork:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceNetwork")
         )
         input_: capo_vpc_lattice.types.delete_service_network_request.DeleteServiceNetworkRequest = {
@@ -310,7 +310,7 @@ class ServiceNetwork:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceNetworks")
         )
         input_: capo_vpc_lattice.types.list_service_networks_request.ListServiceNetworksRequest = {}
@@ -381,7 +381,7 @@ class AsyncServiceNetwork:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateServiceNetwork")
         )
         input_: capo_vpc_lattice.types.create_service_network_request.CreateServiceNetworkRequest = {
@@ -442,7 +442,7 @@ class AsyncServiceNetwork:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetServiceNetwork")
         )
         input_: capo_vpc_lattice.types.get_service_network_request.GetServiceNetworkRequest = {
@@ -495,7 +495,7 @@ class AsyncServiceNetwork:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateServiceNetwork")
         )
         input_: capo_vpc_lattice.types.update_service_network_request.UpdateServiceNetworkRequest = {
@@ -547,7 +547,7 @@ class AsyncServiceNetwork:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteServiceNetwork")
         )
         input_: capo_vpc_lattice.types.delete_service_network_request.DeleteServiceNetworkRequest = {
@@ -598,7 +598,7 @@ class AsyncServiceNetwork:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListServiceNetworks")
         )
         input_: capo_vpc_lattice.types.list_service_networks_request.ListServiceNetworksRequest = {}

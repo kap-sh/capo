@@ -76,7 +76,7 @@ JobConfigInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobConfigInput) -> dict:
+def _serialize_json(value: JobConfigInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"JobConfigInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -85,7 +85,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.band_math_config_input
 
         return {
-            "BandMathConfig": capo_sagemaker_geospatial.types.band_math_config_input.serialize_json(
+            "BandMathConfig": capo_sagemaker_geospatial.types.band_math_config_input._serialize_json(
                 value["BandMathConfig"]
             )
         }
@@ -93,7 +93,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.resampling_config_input
 
         return {
-            "ResamplingConfig": capo_sagemaker_geospatial.types.resampling_config_input.serialize_json(
+            "ResamplingConfig": capo_sagemaker_geospatial.types.resampling_config_input._serialize_json(
                 value["ResamplingConfig"]
             )
         }
@@ -101,7 +101,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.temporal_statistics_config_input
 
         return {
-            "TemporalStatisticsConfig": capo_sagemaker_geospatial.types.temporal_statistics_config_input.serialize_json(
+            "TemporalStatisticsConfig": capo_sagemaker_geospatial.types.temporal_statistics_config_input._serialize_json(
                 value["TemporalStatisticsConfig"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.cloud_removal_config_input
 
         return {
-            "CloudRemovalConfig": capo_sagemaker_geospatial.types.cloud_removal_config_input.serialize_json(
+            "CloudRemovalConfig": capo_sagemaker_geospatial.types.cloud_removal_config_input._serialize_json(
                 value["CloudRemovalConfig"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.zonal_statistics_config_input
 
         return {
-            "ZonalStatisticsConfig": capo_sagemaker_geospatial.types.zonal_statistics_config_input.serialize_json(
+            "ZonalStatisticsConfig": capo_sagemaker_geospatial.types.zonal_statistics_config_input._serialize_json(
                 value["ZonalStatisticsConfig"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.geo_mosaic_config_input
 
         return {
-            "GeoMosaicConfig": capo_sagemaker_geospatial.types.geo_mosaic_config_input.serialize_json(
+            "GeoMosaicConfig": capo_sagemaker_geospatial.types.geo_mosaic_config_input._serialize_json(
                 value["GeoMosaicConfig"]
             )
         }
@@ -133,7 +133,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.stack_config_input
 
         return {
-            "StackConfig": capo_sagemaker_geospatial.types.stack_config_input.serialize_json(
+            "StackConfig": capo_sagemaker_geospatial.types.stack_config_input._serialize_json(
                 value["StackConfig"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.cloud_masking_config_input
 
         return {
-            "CloudMaskingConfig": capo_sagemaker_geospatial.types.cloud_masking_config_input.serialize_json(
+            "CloudMaskingConfig": capo_sagemaker_geospatial.types.cloud_masking_config_input._serialize_json(
                 value["CloudMaskingConfig"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_json(value: JobConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.land_cover_segmentation_config_input
 
         return {
-            "LandCoverSegmentationConfig": capo_sagemaker_geospatial.types.land_cover_segmentation_config_input.serialize_json(
+            "LandCoverSegmentationConfig": capo_sagemaker_geospatial.types.land_cover_segmentation_config_input._serialize_json(
                 value["LandCoverSegmentationConfig"]
             )
         }
@@ -157,12 +157,12 @@ def serialize_json(value: JobConfigInput) -> dict:
         raise SerializationError("JobConfigInput: no variant present")
 
 
-def deserialize_json(data: dict) -> JobConfigInput:
+def _deserialize_json(data: dict) -> JobConfigInput:
     if data.get("BandMathConfig") is not None:
         import capo_sagemaker_geospatial.types.band_math_config_input
 
         return {
-            "BandMathConfig": capo_sagemaker_geospatial.types.band_math_config_input.deserialize_json(
+            "BandMathConfig": capo_sagemaker_geospatial.types.band_math_config_input._deserialize_json(
                 data["BandMathConfig"]
             )
         }
@@ -170,7 +170,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.resampling_config_input
 
         return {
-            "ResamplingConfig": capo_sagemaker_geospatial.types.resampling_config_input.deserialize_json(
+            "ResamplingConfig": capo_sagemaker_geospatial.types.resampling_config_input._deserialize_json(
                 data["ResamplingConfig"]
             )
         }
@@ -178,7 +178,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.temporal_statistics_config_input
 
         return {
-            "TemporalStatisticsConfig": capo_sagemaker_geospatial.types.temporal_statistics_config_input.deserialize_json(
+            "TemporalStatisticsConfig": capo_sagemaker_geospatial.types.temporal_statistics_config_input._deserialize_json(
                 data["TemporalStatisticsConfig"]
             )
         }
@@ -186,7 +186,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.cloud_removal_config_input
 
         return {
-            "CloudRemovalConfig": capo_sagemaker_geospatial.types.cloud_removal_config_input.deserialize_json(
+            "CloudRemovalConfig": capo_sagemaker_geospatial.types.cloud_removal_config_input._deserialize_json(
                 data["CloudRemovalConfig"]
             )
         }
@@ -194,7 +194,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.zonal_statistics_config_input
 
         return {
-            "ZonalStatisticsConfig": capo_sagemaker_geospatial.types.zonal_statistics_config_input.deserialize_json(
+            "ZonalStatisticsConfig": capo_sagemaker_geospatial.types.zonal_statistics_config_input._deserialize_json(
                 data["ZonalStatisticsConfig"]
             )
         }
@@ -202,7 +202,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.geo_mosaic_config_input
 
         return {
-            "GeoMosaicConfig": capo_sagemaker_geospatial.types.geo_mosaic_config_input.deserialize_json(
+            "GeoMosaicConfig": capo_sagemaker_geospatial.types.geo_mosaic_config_input._deserialize_json(
                 data["GeoMosaicConfig"]
             )
         }
@@ -210,7 +210,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.stack_config_input
 
         return {
-            "StackConfig": capo_sagemaker_geospatial.types.stack_config_input.deserialize_json(
+            "StackConfig": capo_sagemaker_geospatial.types.stack_config_input._deserialize_json(
                 data["StackConfig"]
             )
         }
@@ -218,7 +218,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.cloud_masking_config_input
 
         return {
-            "CloudMaskingConfig": capo_sagemaker_geospatial.types.cloud_masking_config_input.deserialize_json(
+            "CloudMaskingConfig": capo_sagemaker_geospatial.types.cloud_masking_config_input._deserialize_json(
                 data["CloudMaskingConfig"]
             )
         }
@@ -226,7 +226,7 @@ def deserialize_json(data: dict) -> JobConfigInput:
         import capo_sagemaker_geospatial.types.land_cover_segmentation_config_input
 
         return {
-            "LandCoverSegmentationConfig": capo_sagemaker_geospatial.types.land_cover_segmentation_config_input.deserialize_json(
+            "LandCoverSegmentationConfig": capo_sagemaker_geospatial.types.land_cover_segmentation_config_input._deserialize_json(
                 data["LandCoverSegmentationConfig"]
             )
         }

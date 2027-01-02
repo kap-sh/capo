@@ -9,13 +9,13 @@ JSONDocumentList: TypeAlias = list["capo_qconnect.types.json_document.JSONDocume
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JSONDocumentList) -> list:
+def _serialize_json(value: JSONDocumentList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> JSONDocumentList:
+def _deserialize_json(data: list) -> JSONDocumentList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: JSONDocumentList) -> list[Any]:
+def _redact_sensitive(value: JSONDocumentList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

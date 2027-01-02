@@ -14,22 +14,22 @@ class ListenerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListenerConfig) -> dict:
+def _serialize_json(value: ListenerConfig) -> dict:
     out: dict = {}
     import capo_rtbfabric.types.protocol_list
 
-    out["protocols"] = capo_rtbfabric.types.protocol_list.serialize_json(
+    out["protocols"] = capo_rtbfabric.types.protocol_list._serialize_json(
         value["protocols"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ListenerConfig:
+def _deserialize_json(data: dict) -> ListenerConfig:
     out: ListenerConfig = {}  # type: ignore[typeddict-item]
     if data.get("protocols") is not None:
         import capo_rtbfabric.types.protocol_list
 
-        out["protocols"] = capo_rtbfabric.types.protocol_list.deserialize_json(
+        out["protocols"] = capo_rtbfabric.types.protocol_list._deserialize_json(
             data["protocols"]
         )
     else:

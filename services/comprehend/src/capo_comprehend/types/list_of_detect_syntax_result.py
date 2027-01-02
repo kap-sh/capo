@@ -11,7 +11,7 @@ ListOfDetectSyntaxResult: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ListOfDetectSyntaxResult:
+def _deserialize_aws_json_1_1(data: list) -> ListOfDetectSyntaxResult:
     import capo_comprehend.types.batch_detect_syntax_item_result
 
     out: ListOfDetectSyntaxResult = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ListOfDetectSyntaxResult:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.batch_detect_syntax_item_result.deserialize_aws_json_1_1(
+            capo_comprehend.types.batch_detect_syntax_item_result._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ListOfDetectSyntaxResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ListOfDetectSyntaxResult:
+def _deserialize_cbor(data: list) -> ListOfDetectSyntaxResult:
     import capo_comprehend.types.batch_detect_syntax_item_result
 
     out: ListOfDetectSyntaxResult = []
@@ -35,6 +35,8 @@ def deserialize_cbor(data: list) -> ListOfDetectSyntaxResult:
         if item is None:
             continue
         out.append(
-            capo_comprehend.types.batch_detect_syntax_item_result.deserialize_cbor(item)
+            capo_comprehend.types.batch_detect_syntax_item_result._deserialize_cbor(
+                item
+            )
         )
     return out

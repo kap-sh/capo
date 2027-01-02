@@ -21,12 +21,12 @@ class UpdateAttendeeCapabilitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAttendeeCapabilitiesRequest) -> dict:
+def _serialize_json(value: UpdateAttendeeCapabilitiesRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_meetings.types.attendee_capabilities
 
     out["Capabilities"] = (
-        capo_chime_sdk_meetings.types.attendee_capabilities.serialize_json(
+        capo_chime_sdk_meetings.types.attendee_capabilities._serialize_json(
             value["capabilities"]
         )
     )

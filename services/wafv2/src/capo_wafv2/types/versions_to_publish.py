@@ -13,10 +13,10 @@ VersionsToPublish: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: VersionsToPublish) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: VersionsToPublish) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_wafv2.types.version_to_publish
 
-        out[key] = capo_wafv2.types.version_to_publish.serialize_aws_json_1_1(value)
+        out[key] = capo_wafv2.types.version_to_publish._serialize_aws_json_1_1(value)
     return out

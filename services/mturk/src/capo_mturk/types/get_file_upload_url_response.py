@@ -14,7 +14,7 @@ class GetFileUploadURLResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetFileUploadURLResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetFileUploadURLResponse:
     out: GetFileUploadURLResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileUploadURL") is not None:
         out["file_upload_url"] = data["FileUploadURL"]

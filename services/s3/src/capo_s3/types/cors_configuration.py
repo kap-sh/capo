@@ -16,8 +16,8 @@ class CORSConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CORSConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CORSConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.cors_rules
 
-    capo_s3.types.cors_rules.serialize_xml_flat(value["cors_rules"], el, "CORSRule")
+    capo_s3.types.cors_rules._serialize_xml_flat(value["cors_rules"], el, "CORSRule")

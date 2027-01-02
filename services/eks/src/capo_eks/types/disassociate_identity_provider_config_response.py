@@ -13,10 +13,10 @@ class DisassociateIdentityProviderConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisassociateIdentityProviderConfigResponse:
+def _deserialize_json(data: dict) -> DisassociateIdentityProviderConfigResponse:
     out: DisassociateIdentityProviderConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("update") is not None:
         import capo_eks.types.update
 
-        out["update"] = capo_eks.types.update.deserialize_json(data["update"])
+        out["update"] = capo_eks.types.update._deserialize_json(data["update"])
     return out

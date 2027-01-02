@@ -29,7 +29,7 @@ class ListConnectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
     if "state" in value:
         import capo_interconnect.types.connection_state
 
-        out["state"] = capo_interconnect.types.connection_state.serialize_aws_json_1_0(
+        out["state"] = capo_interconnect.types.connection_state._serialize_aws_json_1_0(
             value["state"]
         )
     if "environment_id" in value:
@@ -46,14 +46,14 @@ def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
     if "provider" in value:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.serialize_aws_json_1_0(
+        out["provider"] = capo_interconnect.types.provider._serialize_aws_json_1_0(
             value["provider"]
         )
     if "attach_point" in value:
         import capo_interconnect.types.attach_point
 
         out["attachPoint"] = (
-            capo_interconnect.types.attach_point.serialize_aws_json_1_0(
+            capo_interconnect.types.attach_point._serialize_aws_json_1_0(
                 value["attach_point"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: ListConnectionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListConnectionsRequest) -> dict:
+def _serialize_cbor(value: ListConnectionsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -70,7 +70,7 @@ def serialize_cbor(value: ListConnectionsRequest) -> dict:
     if "state" in value:
         import capo_interconnect.types.connection_state
 
-        out["state"] = capo_interconnect.types.connection_state.serialize_cbor(
+        out["state"] = capo_interconnect.types.connection_state._serialize_cbor(
             value["state"]
         )
     if "environment_id" in value:
@@ -78,13 +78,13 @@ def serialize_cbor(value: ListConnectionsRequest) -> dict:
     if "provider" in value:
         import capo_interconnect.types.provider
 
-        out["provider"] = capo_interconnect.types.provider.serialize_cbor(
+        out["provider"] = capo_interconnect.types.provider._serialize_cbor(
             value["provider"]
         )
     if "attach_point" in value:
         import capo_interconnect.types.attach_point
 
-        out["attachPoint"] = capo_interconnect.types.attach_point.serialize_cbor(
+        out["attachPoint"] = capo_interconnect.types.attach_point._serialize_cbor(
             value["attach_point"]
         )
     return out

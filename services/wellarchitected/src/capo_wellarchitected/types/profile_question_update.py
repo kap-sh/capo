@@ -18,7 +18,7 @@ class ProfileQuestionUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProfileQuestionUpdate) -> dict:
+def _serialize_json(value: ProfileQuestionUpdate) -> dict:
     out: dict = {}
     if "question_id" in value:
         out["QuestionId"] = value["question_id"]
@@ -26,7 +26,7 @@ def serialize_json(value: ProfileQuestionUpdate) -> dict:
         import capo_wellarchitected.types.selected_profile_choice_ids
 
         out["SelectedChoiceIds"] = (
-            capo_wellarchitected.types.selected_profile_choice_ids.serialize_json(
+            capo_wellarchitected.types.selected_profile_choice_ids._serialize_json(
                 value["selected_choice_ids"]
             )
         )

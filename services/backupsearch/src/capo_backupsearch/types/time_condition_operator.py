@@ -11,9 +11,9 @@ TimeConditionOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeConditionOperator) -> str:
+def _serialize_json(value: TimeConditionOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TimeConditionOperator:
+def _deserialize_json(data: str) -> TimeConditionOperator:
     return cast(TimeConditionOperator, data)

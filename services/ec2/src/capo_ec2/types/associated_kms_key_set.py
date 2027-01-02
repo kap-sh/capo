@@ -13,19 +13,19 @@ AssociatedKmsKeySet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociatedKmsKeySet:
+def _deserialize_ec2_query(el: Element) -> AssociatedKmsKeySet:
     import capo_ec2.types.associated_kms_key
 
     out: AssociatedKmsKeySet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.associated_kms_key.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.associated_kms_key._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> AssociatedKmsKeySet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> AssociatedKmsKeySet:
     import capo_ec2.types.associated_kms_key
 
     out: AssociatedKmsKeySet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.associated_kms_key.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.associated_kms_key._deserialize_ec2_query(child))
     return out

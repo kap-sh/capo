@@ -253,7 +253,7 @@ class ElementalInferenceClient:
         self.function_resource = FunctionResource(self)
         self.question_set_resource = QuestionSetResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[ElementalInferenceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -326,7 +326,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFixture")
         )
         input_: capo_elementalinference.types.get_fixture_request.GetFixtureRequest = {
@@ -375,7 +375,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_elementalinference.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -441,7 +441,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchFixtures")
         )
         input_: capo_elementalinference.types.search_fixtures_request.SearchFixturesRequest = {
@@ -534,7 +534,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_elementalinference.types.tag_resource_request.TagResourceRequest = {
@@ -585,7 +585,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_elementalinference.types.untag_resource_request.UntagResourceRequest = {
@@ -644,7 +644,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDictionary")
         )
         input_: capo_elementalinference.types.create_dictionary_request.CreateDictionaryRequest = {
@@ -698,7 +698,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDictionary")
         )
         input_: capo_elementalinference.types.get_dictionary_request.GetDictionaryRequest = {
@@ -760,7 +760,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDictionary")
         )
         input_: capo_elementalinference.types.update_dictionary_request.UpdateDictionaryRequest = {
@@ -816,7 +816,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDictionary")
         )
         input_: capo_elementalinference.types.delete_dictionary_request.DeleteDictionaryRequest = {
@@ -866,7 +866,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDictionaries")
         )
         input_: capo_elementalinference.types.list_dictionaries_request.ListDictionariesRequest = {}
@@ -939,7 +939,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportDictionaryEntries")
         )
         input_: capo_elementalinference.types.export_dictionary_entries_request.ExportDictionaryEntriesRequest = {
@@ -997,7 +997,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFeed")
         )
         input_: capo_elementalinference.types.create_feed_request.CreateFeedRequest = {
@@ -1050,7 +1050,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFeed")
         )
         input_: capo_elementalinference.types.get_feed_request.GetFeedRequest = {
@@ -1168,7 +1168,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateFeed")
         )
         input_: capo_elementalinference.types.update_feed_request.UpdateFeedRequest = {
@@ -1222,7 +1222,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFeed")
         )
         input_: capo_elementalinference.types.delete_feed_request.DeleteFeedRequest = {
@@ -1273,7 +1273,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFeeds")
         )
         input_: capo_elementalinference.types.list_feeds_request.ListFeedsRequest = {}
@@ -1356,7 +1356,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateFeed")
         )
         input_: capo_elementalinference.types.associate_feed_request.AssociateFeedRequest = {
@@ -1419,7 +1419,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScheduleAction")
         )
         input_: capo_elementalinference.types.create_schedule_action_request.CreateScheduleActionRequest = {
@@ -1470,7 +1470,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFeedPolicy")
         )
         input_: capo_elementalinference.types.delete_feed_policy_request.DeleteFeedPolicyRequest = {
@@ -1522,7 +1522,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteScheduleAction")
         )
         input_: capo_elementalinference.types.delete_schedule_action_request.DeleteScheduleActionRequest = {
@@ -1579,7 +1579,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateFeed")
         )
         input_: capo_elementalinference.types.disassociate_feed_request.DisassociateFeedRequest = {
@@ -1633,7 +1633,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFeedPolicy")
         )
         input_: capo_elementalinference.types.get_feed_policy_request.GetFeedPolicyRequest = {
@@ -1686,7 +1686,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScheduleActions")
         )
         input_: capo_elementalinference.types.list_schedule_actions_request.ListScheduleActionsRequest = {
@@ -1766,7 +1766,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutFeedPolicy")
         )
         input_: capo_elementalinference.types.put_feed_policy_request.PutFeedPolicyRequest = {
@@ -1843,7 +1843,7 @@ class ElementalInferenceClient:
             import capo_elementalinference.types.create_function_request
 
             return (
-                capo_elementalinference.types.create_function_request.redact_sensitive(
+                capo_elementalinference.types.create_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -1853,13 +1853,11 @@ class ElementalInferenceClient:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.create_function_response
 
-            return (
-                capo_elementalinference.types.create_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.create_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateFunction",
@@ -1928,11 +1926,13 @@ class ElementalInferenceClient:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.get_function_response
 
-            return capo_elementalinference.types.get_function_response.redact_sensitive(
-                output
+            return (
+                capo_elementalinference.types.get_function_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetFunction", redact_output=_redact_output),
         )
@@ -2015,7 +2015,7 @@ class ElementalInferenceClient:
             import capo_elementalinference.types.update_function_request
 
             return (
-                capo_elementalinference.types.update_function_request.redact_sensitive(
+                capo_elementalinference.types.update_function_request._redact_sensitive(
                     input_
                 )
             )
@@ -2025,13 +2025,11 @@ class ElementalInferenceClient:
         ) -> dict[str, Any]:
             import capo_elementalinference.types.update_function_response
 
-            return (
-                capo_elementalinference.types.update_function_response.redact_sensitive(
-                    output
-                )
+            return capo_elementalinference.types.update_function_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateFunction",
@@ -2100,7 +2098,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFunction")
         )
         input_: capo_elementalinference.types.delete_function_request.DeleteFunctionRequest = {
@@ -2156,12 +2154,12 @@ class ElementalInferenceClient:
             import capo_elementalinference.types.list_functions_response
 
             return (
-                capo_elementalinference.types.list_functions_response.redact_sensitive(
+                capo_elementalinference.types.list_functions_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListFunctions", redact_output=_redact_output),
         )
@@ -2250,7 +2248,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuestionSet")
         )
         input_: capo_elementalinference.types.create_question_set_request.CreateQuestionSetRequest = {
@@ -2313,7 +2311,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQuestionSet")
         )
         input_: capo_elementalinference.types.get_question_set_request.GetQuestionSetRequest = {
@@ -2381,7 +2379,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQuestionSet")
         )
         input_: capo_elementalinference.types.update_question_set_request.UpdateQuestionSetRequest = {
@@ -2439,7 +2437,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSet")
         )
         input_: capo_elementalinference.types.delete_question_set_request.DeleteQuestionSetRequest = {
@@ -2489,7 +2487,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuestionSets")
         )
         input_: capo_elementalinference.types.list_question_sets_request.ListQuestionSetsRequest = {}
@@ -2572,7 +2570,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQuestionSetVersion")
         )
         input_: capo_elementalinference.types.create_question_set_version_request.CreateQuestionSetVersionRequest = {
@@ -2628,7 +2626,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQuestionSetVersion")
         )
         input_: capo_elementalinference.types.delete_question_set_version_request.DeleteQuestionSetVersionRequest = {
@@ -2682,7 +2680,7 @@ class ElementalInferenceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQuestionSetVersions")
         )
         input_: capo_elementalinference.types.list_question_set_versions_request.ListQuestionSetVersionsRequest = {

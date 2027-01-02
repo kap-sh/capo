@@ -71,30 +71,30 @@ class DefaultCacheBehavior(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: DefaultCacheBehavior, parent: Element, tag: str) -> None:
+def _serialize_xml(value: DefaultCacheBehavior, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "TargetOriginId").text = str(value["target_origin_id"])
     if "trusted_signers" in value:
         import capo_cloudfront.types.trusted_signers
 
-        capo_cloudfront.types.trusted_signers.serialize_xml(
+        capo_cloudfront.types.trusted_signers._serialize_xml(
             value["trusted_signers"], el, "TrustedSigners"
         )
     if "trusted_key_groups" in value:
         import capo_cloudfront.types.trusted_key_groups
 
-        capo_cloudfront.types.trusted_key_groups.serialize_xml(
+        capo_cloudfront.types.trusted_key_groups._serialize_xml(
             value["trusted_key_groups"], el, "TrustedKeyGroups"
         )
     import capo_cloudfront.types.viewer_protocol_policy
 
-    capo_cloudfront.types.viewer_protocol_policy.serialize_xml(
+    capo_cloudfront.types.viewer_protocol_policy._serialize_xml(
         value["viewer_protocol_policy"], el, "ViewerProtocolPolicy"
     )
     if "allowed_methods" in value:
         import capo_cloudfront.types.allowed_methods
 
-        capo_cloudfront.types.allowed_methods.serialize_xml(
+        capo_cloudfront.types.allowed_methods._serialize_xml(
             value["allowed_methods"], el, "AllowedMethods"
         )
     if "smooth_streaming" in value:
@@ -106,13 +106,13 @@ def serialize_xml(value: DefaultCacheBehavior, parent: Element, tag: str) -> Non
     if "lambda_function_associations" in value:
         import capo_cloudfront.types.lambda_function_associations
 
-        capo_cloudfront.types.lambda_function_associations.serialize_xml(
+        capo_cloudfront.types.lambda_function_associations._serialize_xml(
             value["lambda_function_associations"], el, "LambdaFunctionAssociations"
         )
     if "function_associations" in value:
         import capo_cloudfront.types.function_associations
 
-        capo_cloudfront.types.function_associations.serialize_xml(
+        capo_cloudfront.types.function_associations._serialize_xml(
             value["function_associations"], el, "FunctionAssociations"
         )
     if "field_level_encryption_id" in value:
@@ -136,13 +136,13 @@ def serialize_xml(value: DefaultCacheBehavior, parent: Element, tag: str) -> Non
     if "grpc_config" in value:
         import capo_cloudfront.types.grpc_config
 
-        capo_cloudfront.types.grpc_config.serialize_xml(
+        capo_cloudfront.types.grpc_config._serialize_xml(
             value["grpc_config"], el, "GrpcConfig"
         )
     if "forwarded_values" in value:
         import capo_cloudfront.types.forwarded_values
 
-        capo_cloudfront.types.forwarded_values.serialize_xml(
+        capo_cloudfront.types.forwarded_values._serialize_xml(
             value["forwarded_values"], el, "ForwardedValues"
         )
     if "min_ttl" in value:
@@ -153,7 +153,7 @@ def serialize_xml(value: DefaultCacheBehavior, parent: Element, tag: str) -> Non
         SubElement(el, "MaxTTL").text = str(value["max_ttl"])
 
 
-def deserialize_xml(el: Element) -> DefaultCacheBehavior:
+def _deserialize_xml(el: Element) -> DefaultCacheBehavior:
     out: DefaultCacheBehavior = {}  # type: ignore[typeddict-item]
     child_target_origin_id = el.find("TargetOriginId")
     if child_target_origin_id is not None:
@@ -164,7 +164,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
     if child_trusted_signers is not None:
         import capo_cloudfront.types.trusted_signers
 
-        out["trusted_signers"] = capo_cloudfront.types.trusted_signers.deserialize_xml(
+        out["trusted_signers"] = capo_cloudfront.types.trusted_signers._deserialize_xml(
             child_trusted_signers
         )
     child_trusted_key_groups = el.find("TrustedKeyGroups")
@@ -172,7 +172,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
         import capo_cloudfront.types.trusted_key_groups
 
         out["trusted_key_groups"] = (
-            capo_cloudfront.types.trusted_key_groups.deserialize_xml(
+            capo_cloudfront.types.trusted_key_groups._deserialize_xml(
                 child_trusted_key_groups
             )
         )
@@ -181,7 +181,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
         import capo_cloudfront.types.viewer_protocol_policy
 
         out["viewer_protocol_policy"] = (
-            capo_cloudfront.types.viewer_protocol_policy.deserialize_xml(
+            capo_cloudfront.types.viewer_protocol_policy._deserialize_xml(
                 child_viewer_protocol_policy
             )
         )
@@ -195,7 +195,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
     if child_allowed_methods is not None:
         import capo_cloudfront.types.allowed_methods
 
-        out["allowed_methods"] = capo_cloudfront.types.allowed_methods.deserialize_xml(
+        out["allowed_methods"] = capo_cloudfront.types.allowed_methods._deserialize_xml(
             child_allowed_methods
         )
     child_smooth_streaming = el.find("SmoothStreaming")
@@ -209,7 +209,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
         import capo_cloudfront.types.lambda_function_associations
 
         out["lambda_function_associations"] = (
-            capo_cloudfront.types.lambda_function_associations.deserialize_xml(
+            capo_cloudfront.types.lambda_function_associations._deserialize_xml(
                 child_lambda_function_associations
             )
         )
@@ -218,7 +218,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
         import capo_cloudfront.types.function_associations
 
         out["function_associations"] = (
-            capo_cloudfront.types.function_associations.deserialize_xml(
+            capo_cloudfront.types.function_associations._deserialize_xml(
                 child_function_associations
             )
         )
@@ -245,7 +245,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
     if child_grpc_config is not None:
         import capo_cloudfront.types.grpc_config
 
-        out["grpc_config"] = capo_cloudfront.types.grpc_config.deserialize_xml(
+        out["grpc_config"] = capo_cloudfront.types.grpc_config._deserialize_xml(
             child_grpc_config
         )
     child_forwarded_values = el.find("ForwardedValues")
@@ -253,7 +253,7 @@ def deserialize_xml(el: Element) -> DefaultCacheBehavior:
         import capo_cloudfront.types.forwarded_values
 
         out["forwarded_values"] = (
-            capo_cloudfront.types.forwarded_values.deserialize_xml(
+            capo_cloudfront.types.forwarded_values._deserialize_xml(
                 child_forwarded_values
             )
         )

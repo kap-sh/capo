@@ -21,35 +21,35 @@ class ColumnStatisticsConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnStatisticsConfiguration) -> dict:
+def _serialize_json(value: ColumnStatisticsConfiguration) -> dict:
     out: dict = {}
     if "selectors" in value:
         import capo_databrew.types.column_selector_list
 
-        out["Selectors"] = capo_databrew.types.column_selector_list.serialize_json(
+        out["Selectors"] = capo_databrew.types.column_selector_list._serialize_json(
             value["selectors"]
         )
     import capo_databrew.types.statistics_configuration
 
-    out["Statistics"] = capo_databrew.types.statistics_configuration.serialize_json(
+    out["Statistics"] = capo_databrew.types.statistics_configuration._serialize_json(
         value["statistics"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ColumnStatisticsConfiguration:
+def _deserialize_json(data: dict) -> ColumnStatisticsConfiguration:
     out: ColumnStatisticsConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Selectors") is not None:
         import capo_databrew.types.column_selector_list
 
-        out["selectors"] = capo_databrew.types.column_selector_list.deserialize_json(
+        out["selectors"] = capo_databrew.types.column_selector_list._deserialize_json(
             data["Selectors"]
         )
     if data.get("Statistics") is not None:
         import capo_databrew.types.statistics_configuration
 
         out["statistics"] = (
-            capo_databrew.types.statistics_configuration.deserialize_json(
+            capo_databrew.types.statistics_configuration._deserialize_json(
                 data["Statistics"]
             )
         )

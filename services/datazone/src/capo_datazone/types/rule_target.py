@@ -19,7 +19,7 @@ RuleTarget: TypeAlias = RuleTargetDomainUnitTargetMember | UnknownUnionMember
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleTarget) -> dict:
+def _serialize_json(value: RuleTarget) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleTarget: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_json(value: RuleTarget) -> dict:
         import capo_datazone.types.domain_unit_target
 
         return {
-            "domainUnitTarget": capo_datazone.types.domain_unit_target.serialize_json(
+            "domainUnitTarget": capo_datazone.types.domain_unit_target._serialize_json(
                 value["domainUnitTarget"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_json(value: RuleTarget) -> dict:
         raise SerializationError("RuleTarget: no variant present")
 
 
-def deserialize_json(data: dict) -> RuleTarget:
+def _deserialize_json(data: dict) -> RuleTarget:
     if data.get("domainUnitTarget") is not None:
         import capo_datazone.types.domain_unit_target
 
         return {
-            "domainUnitTarget": capo_datazone.types.domain_unit_target.deserialize_json(
+            "domainUnitTarget": capo_datazone.types.domain_unit_target._deserialize_json(
                 data["domainUnitTarget"]
             )
         }

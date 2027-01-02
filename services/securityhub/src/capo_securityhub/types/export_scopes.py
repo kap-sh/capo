@@ -16,26 +16,26 @@ class ExportScopes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportScopes) -> dict:
+def _serialize_json(value: ExportScopes) -> dict:
     out: dict = {}
     if "aws_organizations" in value:
         import capo_securityhub.types.aws_organization_scope_list
 
         out["AwsOrganizations"] = (
-            capo_securityhub.types.aws_organization_scope_list.serialize_json(
+            capo_securityhub.types.aws_organization_scope_list._serialize_json(
                 value["aws_organizations"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExportScopes:
+def _deserialize_json(data: dict) -> ExportScopes:
     out: ExportScopes = {}  # type: ignore[typeddict-item]
     if data.get("AwsOrganizations") is not None:
         import capo_securityhub.types.aws_organization_scope_list
 
         out["aws_organizations"] = (
-            capo_securityhub.types.aws_organization_scope_list.deserialize_json(
+            capo_securityhub.types.aws_organization_scope_list._deserialize_json(
                 data["AwsOrganizations"]
             )
         )

@@ -36,12 +36,12 @@ class UpdateDirectQueryDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDirectQueryDataSourceRequest) -> dict:
+def _serialize_json(value: UpdateDirectQueryDataSourceRequest) -> dict:
     out: dict = {}
     import capo_opensearch.types.direct_query_data_source_type
 
     out["DataSourceType"] = (
-        capo_opensearch.types.direct_query_data_source_type.serialize_json(
+        capo_opensearch.types.direct_query_data_source_type._serialize_json(
             value["data_source_type"]
         )
     )
@@ -51,7 +51,7 @@ def serialize_json(value: UpdateDirectQueryDataSourceRequest) -> dict:
         import capo_opensearch.types.direct_query_open_search_arn_list
 
         out["OpenSearchArns"] = (
-            capo_opensearch.types.direct_query_open_search_arn_list.serialize_json(
+            capo_opensearch.types.direct_query_open_search_arn_list._serialize_json(
                 value["open_search_arns"]
             )
         )

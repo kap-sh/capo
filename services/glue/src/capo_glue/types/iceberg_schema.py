@@ -23,30 +23,32 @@ class IcebergSchema(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergSchema) -> dict:
+def _serialize_aws_json_1_1(value: IcebergSchema) -> dict:
     out: dict = {}
     out["SchemaId"] = value.get("schema_id", 0)
     if "identifier_field_ids" in value:
         import capo_glue.types.integer_list
 
-        out["IdentifierFieldIds"] = capo_glue.types.integer_list.serialize_aws_json_1_1(
-            value["identifier_field_ids"]
+        out["IdentifierFieldIds"] = (
+            capo_glue.types.integer_list._serialize_aws_json_1_1(
+                value["identifier_field_ids"]
+            )
         )
     if "type" in value:
         import capo_glue.types.iceberg_struct_type_enum
 
-        out["Type"] = capo_glue.types.iceberg_struct_type_enum.serialize_aws_json_1_1(
+        out["Type"] = capo_glue.types.iceberg_struct_type_enum._serialize_aws_json_1_1(
             value["type"]
         )
     import capo_glue.types.iceberg_struct_field_list
 
-    out["Fields"] = capo_glue.types.iceberg_struct_field_list.serialize_aws_json_1_1(
+    out["Fields"] = capo_glue.types.iceberg_struct_field_list._serialize_aws_json_1_1(
         value["fields"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> IcebergSchema:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergSchema:
     out: IcebergSchema = {}  # type: ignore[typeddict-item]
     if data.get("SchemaId") is not None:
         out["schema_id"] = data["SchemaId"]
@@ -56,21 +58,23 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergSchema:
         import capo_glue.types.integer_list
 
         out["identifier_field_ids"] = (
-            capo_glue.types.integer_list.deserialize_aws_json_1_1(
+            capo_glue.types.integer_list._deserialize_aws_json_1_1(
                 data["IdentifierFieldIds"]
             )
         )
     if data.get("Type") is not None:
         import capo_glue.types.iceberg_struct_type_enum
 
-        out["type"] = capo_glue.types.iceberg_struct_type_enum.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_glue.types.iceberg_struct_type_enum._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     if data.get("Fields") is not None:
         import capo_glue.types.iceberg_struct_field_list
 
         out["fields"] = (
-            capo_glue.types.iceberg_struct_field_list.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_struct_field_list._deserialize_aws_json_1_1(
                 data["Fields"]
             )
         )

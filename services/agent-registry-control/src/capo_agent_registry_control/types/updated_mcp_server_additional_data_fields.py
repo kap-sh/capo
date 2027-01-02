@@ -16,26 +16,26 @@ class UpdatedMcpServerAdditionalDataFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedMcpServerAdditionalDataFields) -> dict:
+def _serialize_json(value: UpdatedMcpServerAdditionalDataFields) -> dict:
     out: dict = {}
     if "tools" in value:
         import capo_agent_registry_control.types.updated_mcp_tools_descriptor
 
         out["tools"] = (
-            capo_agent_registry_control.types.updated_mcp_tools_descriptor.serialize_json(
+            capo_agent_registry_control.types.updated_mcp_tools_descriptor._serialize_json(
                 value["tools"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatedMcpServerAdditionalDataFields) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatedMcpServerAdditionalDataFields) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tools" in value:
         import capo_agent_registry_control.types.updated_mcp_tools_descriptor
 
         out["tools"] = (
-            capo_agent_registry_control.types.updated_mcp_tools_descriptor.redact_sensitive(
+            capo_agent_registry_control.types.updated_mcp_tools_descriptor._redact_sensitive(
                 value["tools"]
             )
         )

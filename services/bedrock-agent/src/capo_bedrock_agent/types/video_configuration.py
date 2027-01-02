@@ -16,25 +16,25 @@ class VideoConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoConfiguration) -> dict:
+def _serialize_json(value: VideoConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.video_segmentation_configuration
 
     out["segmentationConfiguration"] = (
-        capo_bedrock_agent.types.video_segmentation_configuration.serialize_json(
+        capo_bedrock_agent.types.video_segmentation_configuration._serialize_json(
             value["segmentation_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> VideoConfiguration:
+def _deserialize_json(data: dict) -> VideoConfiguration:
     out: VideoConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("segmentationConfiguration") is not None:
         import capo_bedrock_agent.types.video_segmentation_configuration
 
         out["segmentation_configuration"] = (
-            capo_bedrock_agent.types.video_segmentation_configuration.deserialize_json(
+            capo_bedrock_agent.types.video_segmentation_configuration._deserialize_json(
                 data["segmentationConfiguration"]
             )
         )

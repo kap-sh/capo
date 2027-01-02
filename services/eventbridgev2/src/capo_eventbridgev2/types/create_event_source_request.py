@@ -31,14 +31,14 @@ class CreateEventSourceRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateEventSourceRequest) -> dict:
+def _serialize_cbor(value: CreateEventSourceRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["EventBusArn"] = value["event_bus_arn"]
     import capo_eventbridgev2.types.event_source_configuration
 
     out["Configuration"] = (
-        capo_eventbridgev2.types.event_source_configuration.serialize_cbor(
+        capo_eventbridgev2.types.event_source_configuration._serialize_cbor(
             value["configuration"]
         )
     )
@@ -47,19 +47,19 @@ def serialize_cbor(value: CreateEventSourceRequest) -> dict:
     if "tags" in value:
         import capo_eventbridgev2.types.tag_map
 
-        out["Tags"] = capo_eventbridgev2.types.tag_map.serialize_cbor(value["tags"])
+        out["Tags"] = capo_eventbridgev2.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateEventSourceRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEventSourceRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configuration" in value:
         import capo_eventbridgev2.types.event_source_configuration
 
         out["configuration"] = (
-            capo_eventbridgev2.types.event_source_configuration.redact_sensitive(
+            capo_eventbridgev2.types.event_source_configuration._redact_sensitive(
                 value["configuration"]
             )
         )

@@ -25,12 +25,12 @@ class CreateMediaPipelineKinesisVideoStreamPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMediaPipelineKinesisVideoStreamPoolRequest) -> dict:
+def _serialize_json(value: CreateMediaPipelineKinesisVideoStreamPoolRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration
 
     out["StreamConfiguration"] = (
-        capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration.serialize_json(
+        capo_chime_sdk_media_pipelines.types.kinesis_video_stream_configuration._serialize_json(
             value["stream_configuration"]
         )
     )
@@ -40,13 +40,13 @@ def serialize_json(value: CreateMediaPipelineKinesisVideoStreamPoolRequest) -> d
     if "tags" in value:
         import capo_chime_sdk_media_pipelines.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_media_pipelines.types.tag_list._serialize_json(
             value["tags"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: CreateMediaPipelineKinesisVideoStreamPoolRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

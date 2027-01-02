@@ -71,7 +71,7 @@ class GetApplicationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetApplicationResponse:
+def _deserialize_json(data: dict) -> GetApplicationResponse:
     out: GetApplicationResponse = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_m2.types.application_version_summary
 
         out["latest_version"] = (
-            capo_m2.types.application_version_summary.deserialize_json(
+            capo_m2.types.application_version_summary._deserialize_json(
                 data["latestVersion"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
         import capo_m2.types.deployed_version_summary
 
         out["deployed_version"] = (
-            capo_m2.types.deployed_version_summary.deserialize_json(
+            capo_m2.types.deployed_version_summary._deserialize_json(
                 data["deployedVersion"]
             )
         )
@@ -116,13 +116,13 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("logGroups") is not None:
         import capo_m2.types.log_group_summaries
 
-        out["log_groups"] = capo_m2.types.log_group_summaries.deserialize_json(
+        out["log_groups"] = capo_m2.types.log_group_summaries._deserialize_json(
             data["logGroups"]
         )
     if data.get("creationTime") is not None:
         import capo_m2.types.timestamp
 
-        out["creation_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_m2.types.timestamp._deserialize_json(
             data["creationTime"]
         )
     else:
@@ -134,31 +134,31 @@ def deserialize_json(data: dict) -> GetApplicationResponse:
     if data.get("lastStartTime") is not None:
         import capo_m2.types.timestamp
 
-        out["last_start_time"] = capo_m2.types.timestamp.deserialize_json(
+        out["last_start_time"] = capo_m2.types.timestamp._deserialize_json(
             data["lastStartTime"]
         )
     if data.get("tags") is not None:
         import capo_m2.types.tag_map
 
-        out["tags"] = capo_m2.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_m2.types.tag_map._deserialize_json(data["tags"])
     if data.get("environmentId") is not None:
         out["environment_id"] = data["environmentId"]
     if data.get("targetGroupArns") is not None:
         import capo_m2.types.arn_list
 
-        out["target_group_arns"] = capo_m2.types.arn_list.deserialize_json(
+        out["target_group_arns"] = capo_m2.types.arn_list._deserialize_json(
             data["targetGroupArns"]
         )
     if data.get("listenerArns") is not None:
         import capo_m2.types.arn_list
 
-        out["listener_arns"] = capo_m2.types.arn_list.deserialize_json(
+        out["listener_arns"] = capo_m2.types.arn_list._deserialize_json(
             data["listenerArns"]
         )
     if data.get("listenerPorts") is not None:
         import capo_m2.types.port_list
 
-        out["listener_ports"] = capo_m2.types.port_list.deserialize_json(
+        out["listener_ports"] = capo_m2.types.port_list._deserialize_json(
             data["listenerPorts"]
         )
     if data.get("loadBalancerDnsName") is not None:

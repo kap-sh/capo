@@ -147,13 +147,13 @@ class CoverageFilterCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoverageFilterCriteria) -> dict:
+def _serialize_json(value: CoverageFilterCriteria) -> dict:
     out: dict = {}
     if "scan_status_code" in value:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["scanStatusCode"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["scan_status_code"]
             )
         )
@@ -161,7 +161,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["scanStatusReason"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["scan_status_reason"]
             )
         )
@@ -169,7 +169,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["accountId"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["account_id"]
             )
         )
@@ -177,7 +177,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["resourceId"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["resource_id"]
             )
         )
@@ -185,7 +185,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["resourceType"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["resource_type"]
             )
         )
@@ -193,7 +193,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["scanType"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["scan_type"]
             )
         )
@@ -201,7 +201,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["ecrRepositoryName"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["ecr_repository_name"]
             )
         )
@@ -209,7 +209,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["ecrImageTags"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["ecr_image_tags"]
             )
         )
@@ -217,7 +217,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_map_filter_list
 
         out["ec2InstanceTags"] = (
-            capo_inspector2.types.coverage_map_filter_list.serialize_json(
+            capo_inspector2.types.coverage_map_filter_list._serialize_json(
                 value["ec2_instance_tags"]
             )
         )
@@ -225,7 +225,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["lambdaFunctionName"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["lambda_function_name"]
             )
         )
@@ -233,7 +233,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_map_filter_list
 
         out["lambdaFunctionTags"] = (
-            capo_inspector2.types.coverage_map_filter_list.serialize_json(
+            capo_inspector2.types.coverage_map_filter_list._serialize_json(
                 value["lambda_function_tags"]
             )
         )
@@ -241,7 +241,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["lambdaFunctionRuntime"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["lambda_function_runtime"]
             )
         )
@@ -249,7 +249,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_map_filter_list
 
         out["machineImageTags"] = (
-            capo_inspector2.types.coverage_map_filter_list.serialize_json(
+            capo_inspector2.types.coverage_map_filter_list._serialize_json(
                 value["machine_image_tags"]
             )
         )
@@ -257,7 +257,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_date_filter_list
 
         out["lastScannedAt"] = (
-            capo_inspector2.types.coverage_date_filter_list.serialize_json(
+            capo_inspector2.types.coverage_date_filter_list._serialize_json(
                 value["last_scanned_at"]
             )
         )
@@ -265,7 +265,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["scanMode"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["scan_mode"]
             )
         )
@@ -273,7 +273,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_date_filter_list
 
         out["imagePulledAt"] = (
-            capo_inspector2.types.coverage_date_filter_list.serialize_json(
+            capo_inspector2.types.coverage_date_filter_list._serialize_json(
                 value["image_pulled_at"]
             )
         )
@@ -281,7 +281,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_date_filter_list
 
         out["ecrImageLastInUseAt"] = (
-            capo_inspector2.types.coverage_date_filter_list.serialize_json(
+            capo_inspector2.types.coverage_date_filter_list._serialize_json(
                 value["ecr_image_last_in_use_at"]
             )
         )
@@ -289,7 +289,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_number_filter_list
 
         out["ecrImageInUseCount"] = (
-            capo_inspector2.types.coverage_number_filter_list.serialize_json(
+            capo_inspector2.types.coverage_number_filter_list._serialize_json(
                 value["ecr_image_in_use_count"]
             )
         )
@@ -297,7 +297,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["codeRepositoryProjectName"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["code_repository_project_name"]
             )
         )
@@ -305,7 +305,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["codeRepositoryProviderType"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["code_repository_provider_type"]
             )
         )
@@ -313,7 +313,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["codeRepositoryProviderTypeVisibility"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["code_repository_provider_type_visibility"]
             )
         )
@@ -321,7 +321,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["lastScannedCommitId"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["last_scanned_commit_id"]
             )
         )
@@ -329,7 +329,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudProvider"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_provider"]
             )
         )
@@ -337,7 +337,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudProviderAccountId"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_provider_account_id"]
             )
         )
@@ -345,7 +345,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudProviderRegion"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_provider_region"]
             )
         )
@@ -353,7 +353,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_map_filter_list
 
         out["cloudVmInstanceTags"] = (
-            capo_inspector2.types.coverage_map_filter_list.serialize_json(
+            capo_inspector2.types.coverage_map_filter_list._serialize_json(
                 value["cloud_vm_instance_tags"]
             )
         )
@@ -361,7 +361,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudContainerImageTags"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_container_image_tags"]
             )
         )
@@ -369,7 +369,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudContainerRepositoryName"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_container_repository_name"]
             )
         )
@@ -377,7 +377,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudContainerRegistryName"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_container_registry_name"]
             )
         )
@@ -385,7 +385,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudServerlessFunctionName"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_serverless_function_name"]
             )
         )
@@ -393,7 +393,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudServerlessFunctionRuntime"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_serverless_function_runtime"]
             )
         )
@@ -401,7 +401,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_map_filter_list
 
         out["cloudServerlessFunctionTags"] = (
-            capo_inspector2.types.coverage_map_filter_list.serialize_json(
+            capo_inspector2.types.coverage_map_filter_list._serialize_json(
                 value["cloud_serverless_function_tags"]
             )
         )
@@ -409,7 +409,7 @@ def serialize_json(value: CoverageFilterCriteria) -> dict:
         import capo_inspector2.types.coverage_string_filter_list
 
         out["cloudProviderOrgId"] = (
-            capo_inspector2.types.coverage_string_filter_list.serialize_json(
+            capo_inspector2.types.coverage_string_filter_list._serialize_json(
                 value["cloud_provider_org_id"]
             )
         )

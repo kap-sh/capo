@@ -198,7 +198,7 @@ class InvoicingClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[InvoicingClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -276,11 +276,11 @@ class InvoicingClient:
         ) -> dict[str, Any]:
             import capo_invoicing.types.batch_get_invoice_profile_response
 
-            return capo_invoicing.types.batch_get_invoice_profile_response.redact_sensitive(
+            return capo_invoicing.types.batch_get_invoice_profile_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetInvoiceProfile", redact_output=_redact_output),
         )
@@ -354,7 +354,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInvoiceUnit")
         )
         input_: capo_invoicing.types.create_invoice_unit_request.CreateInvoiceUnitRequest = {
@@ -476,11 +476,11 @@ class InvoicingClient:
         ) -> dict[str, Any]:
             import capo_invoicing.types.create_procurement_portal_preference_request
 
-            return capo_invoicing.types.create_procurement_portal_preference_request.redact_sensitive(
+            return capo_invoicing.types.create_procurement_portal_preference_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateProcurementPortalPreference", redact_input=_redact_input
@@ -576,7 +576,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInvoiceUnit")
         )
         input_: capo_invoicing.types.delete_invoice_unit_request.DeleteInvoiceUnitRequest = {
@@ -639,7 +639,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteProcurementPortalPreference")
         )
         input_: capo_invoicing.types.delete_procurement_portal_preference_request.DeleteProcurementPortalPreferenceRequest = {
@@ -706,11 +706,13 @@ class InvoicingClient:
         ) -> dict[str, Any]:
             import capo_invoicing.types.get_einvoice_document_response
 
-            return capo_invoicing.types.get_einvoice_document_response.redact_sensitive(
-                output
+            return (
+                capo_invoicing.types.get_einvoice_document_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetEinvoiceDocument", redact_output=_redact_output),
         )
@@ -769,7 +771,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvoicePDF")
         )
         input_: capo_invoicing.types.get_invoice_pdf_request.GetInvoicePDFRequest = {
@@ -828,7 +830,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInvoiceUnit")
         )
         input_: capo_invoicing.types.get_invoice_unit_request.GetInvoiceUnitRequest = {
@@ -891,11 +893,11 @@ class InvoicingClient:
         ) -> dict[str, Any]:
             import capo_invoicing.types.get_procurement_portal_preference_response
 
-            return capo_invoicing.types.get_procurement_portal_preference_response.redact_sensitive(
+            return capo_invoicing.types.get_procurement_portal_preference_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetProcurementPortalPreference", redact_output=_redact_output
@@ -979,7 +981,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvoiceSummaries")
         )
         input_: capo_invoicing.types.list_invoice_summaries_request.ListInvoiceSummariesRequest = {
@@ -1089,7 +1091,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListInvoiceUnits")
         )
         input_: capo_invoicing.types.list_invoice_units_request.ListInvoiceUnitsRequest = {}
@@ -1187,7 +1189,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProcurementPortalPreferences")
         )
         input_: capo_invoicing.types.list_procurement_portal_preferences_request.ListProcurementPortalPreferencesRequest = {}
@@ -1270,7 +1272,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProcurementPortals")
         )
         input_: capo_invoicing.types.list_procurement_portals_request.ListProcurementPortalsRequest = {}
@@ -1356,7 +1358,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListProcurementPortalSuppliers")
         )
         input_: capo_invoicing.types.list_procurement_portal_suppliers_request.ListProcurementPortalSuppliersRequest = {
@@ -1440,7 +1442,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_invoicing.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1536,11 +1538,11 @@ class InvoicingClient:
         ) -> dict[str, Any]:
             import capo_invoicing.types.put_procurement_portal_preference_request
 
-            return capo_invoicing.types.put_procurement_portal_preference_request.redact_sensitive(
+            return capo_invoicing.types.put_procurement_portal_preference_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutProcurementPortalPreference", redact_input=_redact_input
@@ -1628,7 +1630,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendProcurementPortalValidation")
         )
         input_: capo_invoicing.types.send_procurement_portal_validation_request.SendProcurementPortalValidationRequest = {
@@ -1688,7 +1690,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_invoicing.types.tag_resource_request.TagResourceRequest = {
@@ -1745,7 +1747,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_invoicing.types.untag_resource_request.UntagResourceRequest = {
@@ -1817,7 +1819,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateInvoiceUnit")
         )
         input_: capo_invoicing.types.update_invoice_unit_request.UpdateInvoiceUnitRequest = {
@@ -1902,7 +1904,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateProcurementPortalPreferenceStatus"),
         )
@@ -1982,7 +1984,7 @@ class InvoicingClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("VerifyProcurementPortalValidation")
         )
         input_: capo_invoicing.types.verify_procurement_portal_validation_request.VerifyProcurementPortalValidationRequest = {

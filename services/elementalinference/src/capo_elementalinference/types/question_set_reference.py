@@ -17,14 +17,14 @@ class QuestionSetReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuestionSetReference) -> dict:
+def _serialize_json(value: QuestionSetReference) -> dict:
     out: dict = {}
     out["questionSetId"] = value["question_set_id"]
     out["version"] = value["version"]
     return out
 
 
-def deserialize_json(data: dict) -> QuestionSetReference:
+def _deserialize_json(data: dict) -> QuestionSetReference:
     out: QuestionSetReference = {}  # type: ignore[typeddict-item]
     if data.get("questionSetId") is not None:
         out["question_set_id"] = data["questionSetId"]

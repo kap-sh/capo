@@ -16,5 +16,5 @@ KnowledgeBaseSearchFilterName: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KnowledgeBaseSearchFilterName) -> str:
+def _serialize_json(value: KnowledgeBaseSearchFilterName) -> str:
     return value

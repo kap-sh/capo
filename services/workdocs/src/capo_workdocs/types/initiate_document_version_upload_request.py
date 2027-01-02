@@ -41,7 +41,7 @@ class InitiateDocumentVersionUploadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InitiateDocumentVersionUploadRequest) -> dict:
+def _serialize_json(value: InitiateDocumentVersionUploadRequest) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -51,7 +51,7 @@ def serialize_json(value: InitiateDocumentVersionUploadRequest) -> dict:
         import capo_workdocs.types.timestamp_type
 
         out["ContentCreatedTimestamp"] = (
-            capo_workdocs.types.timestamp_type.serialize_json(
+            capo_workdocs.types.timestamp_type._serialize_json(
                 value["content_created_timestamp"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: InitiateDocumentVersionUploadRequest) -> dict:
         import capo_workdocs.types.timestamp_type
 
         out["ContentModifiedTimestamp"] = (
-            capo_workdocs.types.timestamp_type.serialize_json(
+            capo_workdocs.types.timestamp_type._serialize_json(
                 value["content_modified_timestamp"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_json(value: InitiateDocumentVersionUploadRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: InitiateDocumentVersionUploadRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InitiateDocumentVersionUploadRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

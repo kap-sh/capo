@@ -18,7 +18,7 @@ class DecodeAuthorizationMessageResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DecodeAuthorizationMessageResponse:
+def _deserialize_query(el: Element) -> DecodeAuthorizationMessageResponse:
     out: DecodeAuthorizationMessageResponse = {}  # type: ignore[typeddict-item]
     child_decoded_message = el.find("DecodedMessage")
     if child_decoded_message is not None:

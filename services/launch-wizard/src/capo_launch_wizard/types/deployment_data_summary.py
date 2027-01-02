@@ -33,7 +33,7 @@ class DeploymentDataSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeploymentDataSummary:
+def _deserialize_json(data: dict) -> DeploymentDataSummary:
     out: DeploymentDataSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -46,14 +46,14 @@ def deserialize_json(data: dict) -> DeploymentDataSummary:
     if data.get("status") is not None:
         import capo_launch_wizard.types.deployment_status
 
-        out["status"] = capo_launch_wizard.types.deployment_status.deserialize_json(
+        out["status"] = capo_launch_wizard.types.deployment_status._deserialize_json(
             data["status"]
         )
     if data.get("createdAt") is not None:
         import capo_launch_wizard.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_launch_wizard.types._prelude.timestamp.deserialize_json(
+            capo_launch_wizard.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> DeploymentDataSummary:
         import capo_launch_wizard.types._prelude.timestamp
 
         out["modified_at"] = (
-            capo_launch_wizard.types._prelude.timestamp.deserialize_json(
+            capo_launch_wizard.types._prelude.timestamp._deserialize_json(
                 data["modifiedAt"]
             )
         )

@@ -60,7 +60,7 @@ class Container(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Container:
+def _deserialize_aws_json_1_1(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("containerArn") is not None:
         out["container_arn"] = data["containerArn"]
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Container:
         import capo_ecs.types.network_bindings
 
         out["network_bindings"] = (
-            capo_ecs.types.network_bindings.deserialize_aws_json_1_1(
+            capo_ecs.types.network_bindings._deserialize_aws_json_1_1(
                 data["networkBindings"]
             )
         )
@@ -92,20 +92,20 @@ def deserialize_aws_json_1_1(data: dict) -> Container:
         import capo_ecs.types.network_interfaces
 
         out["network_interfaces"] = (
-            capo_ecs.types.network_interfaces.deserialize_aws_json_1_1(
+            capo_ecs.types.network_interfaces._deserialize_aws_json_1_1(
                 data["networkInterfaces"]
             )
         )
     if data.get("healthStatus") is not None:
         import capo_ecs.types.health_status
 
-        out["health_status"] = capo_ecs.types.health_status.deserialize_aws_json_1_1(
+        out["health_status"] = capo_ecs.types.health_status._deserialize_aws_json_1_1(
             data["healthStatus"]
         )
     if data.get("managedAgents") is not None:
         import capo_ecs.types.managed_agents
 
-        out["managed_agents"] = capo_ecs.types.managed_agents.deserialize_aws_json_1_1(
+        out["managed_agents"] = capo_ecs.types.managed_agents._deserialize_aws_json_1_1(
             data["managedAgents"]
         )
     if data.get("cpu") is not None:
@@ -117,12 +117,14 @@ def deserialize_aws_json_1_1(data: dict) -> Container:
     if data.get("gpuIds") is not None:
         import capo_ecs.types.gpu_ids
 
-        out["gpu_ids"] = capo_ecs.types.gpu_ids.deserialize_aws_json_1_1(data["gpuIds"])
+        out["gpu_ids"] = capo_ecs.types.gpu_ids._deserialize_aws_json_1_1(
+            data["gpuIds"]
+        )
     if data.get("neuronDeviceIds") is not None:
         import capo_ecs.types.neuron_device_ids
 
         out["neuron_device_ids"] = (
-            capo_ecs.types.neuron_device_ids.deserialize_aws_json_1_1(
+            capo_ecs.types.neuron_device_ids._deserialize_aws_json_1_1(
                 data["neuronDeviceIds"]
             )
         )
@@ -130,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> Container:
         import capo_ecs.types.sharing_strategy
 
         out["gpu_sharing_strategy"] = (
-            capo_ecs.types.sharing_strategy.deserialize_aws_json_1_1(
+            capo_ecs.types.sharing_strategy._deserialize_aws_json_1_1(
                 data["gpuSharingStrategy"]
             )
         )

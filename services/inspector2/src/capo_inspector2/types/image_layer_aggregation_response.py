@@ -34,7 +34,7 @@ class ImageLayerAggregationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImageLayerAggregationResponse:
+def _deserialize_json(data: dict) -> ImageLayerAggregationResponse:
     out: ImageLayerAggregationResponse = {}  # type: ignore[typeddict-item]
     if data.get("repository") is not None:
         out["repository"] = data["repository"]
@@ -65,7 +65,9 @@ def deserialize_json(data: dict) -> ImageLayerAggregationResponse:
     if data.get("severityCounts") is not None:
         import capo_inspector2.types.severity_counts
 
-        out["severity_counts"] = capo_inspector2.types.severity_counts.deserialize_json(
-            data["severityCounts"]
+        out["severity_counts"] = (
+            capo_inspector2.types.severity_counts._deserialize_json(
+                data["severityCounts"]
+            )
         )
     return out

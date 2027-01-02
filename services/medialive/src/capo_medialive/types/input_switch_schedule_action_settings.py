@@ -24,7 +24,7 @@ class InputSwitchScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSwitchScheduleActionSettings) -> dict:
+def _serialize_json(value: InputSwitchScheduleActionSettings) -> dict:
     out: dict = {}
     if "input_attachment_name_reference" in value:
         out["inputAttachmentNameReference"] = value["input_attachment_name_reference"]
@@ -32,20 +32,20 @@ def serialize_json(value: InputSwitchScheduleActionSettings) -> dict:
         import capo_medialive.types.input_clipping_settings
 
         out["inputClippingSettings"] = (
-            capo_medialive.types.input_clipping_settings.serialize_json(
+            capo_medialive.types.input_clipping_settings._serialize_json(
                 value["input_clipping_settings"]
             )
         )
     if "url_path" in value:
         import capo_medialive.types.__list_of__string
 
-        out["urlPath"] = capo_medialive.types.__list_of__string.serialize_json(
+        out["urlPath"] = capo_medialive.types.__list_of__string._serialize_json(
             value["url_path"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> InputSwitchScheduleActionSettings:
+def _deserialize_json(data: dict) -> InputSwitchScheduleActionSettings:
     out: InputSwitchScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("inputAttachmentNameReference") is not None:
         out["input_attachment_name_reference"] = data["inputAttachmentNameReference"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> InputSwitchScheduleActionSettings:
         import capo_medialive.types.input_clipping_settings
 
         out["input_clipping_settings"] = (
-            capo_medialive.types.input_clipping_settings.deserialize_json(
+            capo_medialive.types.input_clipping_settings._deserialize_json(
                 data["inputClippingSettings"]
             )
         )
     if data.get("urlPath") is not None:
         import capo_medialive.types.__list_of__string
 
-        out["url_path"] = capo_medialive.types.__list_of__string.deserialize_json(
+        out["url_path"] = capo_medialive.types.__list_of__string._deserialize_json(
             data["urlPath"]
         )
     return out

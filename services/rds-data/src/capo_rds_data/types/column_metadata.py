@@ -42,7 +42,7 @@ class ColumnMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ColumnMetadata:
+def _deserialize_json(data: dict) -> ColumnMetadata:
     out: ColumnMetadata = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

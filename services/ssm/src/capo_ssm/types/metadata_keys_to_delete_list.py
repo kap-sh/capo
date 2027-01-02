@@ -9,5 +9,5 @@ MetadataKeysToDeleteList: TypeAlias = list["capo_ssm.types.metadata_key.Metadata
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MetadataKeysToDeleteList) -> list:
+def _serialize_aws_json_1_1(value: MetadataKeysToDeleteList) -> list:
     return list(value)

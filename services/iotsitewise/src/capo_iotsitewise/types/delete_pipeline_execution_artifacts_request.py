@@ -20,6 +20,6 @@ class DeletePipelineExecutionArtifactsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeletePipelineExecutionArtifactsRequest) -> dict:
+def _serialize_json(value: DeletePipelineExecutionArtifactsRequest) -> dict:
     out: dict = {}
     return out

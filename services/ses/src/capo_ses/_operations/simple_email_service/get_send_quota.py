@@ -39,7 +39,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetSendQuotaResult")
     out: capo_ses.types.get_send_quota_response.GetSendQuotaResponse = (
-        capo_ses.types.get_send_quota_response.deserialize_query(
+        capo_ses.types.get_send_quota_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -52,7 +52,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetSendQuotaResult")
     out: capo_ses.types.get_send_quota_response.GetSendQuotaResponse = (
-        capo_ses.types.get_send_quota_response.deserialize_query(
+        capo_ses.types.get_send_quota_response._deserialize_query(
             result if result is not None else root
         )
     )

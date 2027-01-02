@@ -14,13 +14,13 @@ class GetScalingPlanResourceForecastDataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetScalingPlanResourceForecastDataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetScalingPlanResourceForecastDataResponse:
     out: GetScalingPlanResourceForecastDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("Datapoints") is not None:
         import capo_auto_scaling_plans.types.datapoints
 
         out["datapoints"] = (
-            capo_auto_scaling_plans.types.datapoints.deserialize_aws_json_1_1(
+            capo_auto_scaling_plans.types.datapoints._deserialize_aws_json_1_1(
                 data["Datapoints"]
             )
         )

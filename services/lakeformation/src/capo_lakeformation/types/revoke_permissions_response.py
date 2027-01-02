@@ -8,6 +8,6 @@ class RevokePermissionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RevokePermissionsResponse:
+def _deserialize_json(data: dict) -> RevokePermissionsResponse:
     out: RevokePermissionsResponse = {}  # type: ignore[typeddict-item]
     return out

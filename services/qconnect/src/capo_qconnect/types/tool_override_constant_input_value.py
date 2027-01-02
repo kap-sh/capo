@@ -19,14 +19,14 @@ class ToolOverrideConstantInputValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolOverrideConstantInputValue) -> dict:
+def _serialize_json(value: ToolOverrideConstantInputValue) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_json(data: dict) -> ToolOverrideConstantInputValue:
+def _deserialize_json(data: dict) -> ToolOverrideConstantInputValue:
     out: ToolOverrideConstantInputValue = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ToolOverrideConstantInputValue:
     return out
 
 
-def redact_sensitive(value: ToolOverrideConstantInputValue) -> dict[str, Any]:
+def _redact_sensitive(value: ToolOverrideConstantInputValue) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

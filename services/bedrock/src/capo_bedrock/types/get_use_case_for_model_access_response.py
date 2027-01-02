@@ -16,13 +16,13 @@ class GetUseCaseForModelAccessResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetUseCaseForModelAccessResponse:
+def _deserialize_json(data: dict) -> GetUseCaseForModelAccessResponse:
     out: GetUseCaseForModelAccessResponse = {}  # type: ignore[typeddict-item]
     if data.get("formData") is not None:
         import capo_bedrock.types.acknowledgement_form_data_body
 
         out["form_data"] = (
-            capo_bedrock.types.acknowledgement_form_data_body.deserialize_json(
+            capo_bedrock.types.acknowledgement_form_data_body._deserialize_json(
                 data["formData"]
             )
         )

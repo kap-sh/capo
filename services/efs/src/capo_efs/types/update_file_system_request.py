@@ -22,12 +22,12 @@ class UpdateFileSystemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFileSystemRequest) -> dict:
+def _serialize_json(value: UpdateFileSystemRequest) -> dict:
     out: dict = {}
     if "throughput_mode" in value:
         import capo_efs.types.throughput_mode
 
-        out["ThroughputMode"] = capo_efs.types.throughput_mode.serialize_json(
+        out["ThroughputMode"] = capo_efs.types.throughput_mode._serialize_json(
             value["throughput_mode"]
         )
     if "provisioned_throughput_in_mibps" in value:

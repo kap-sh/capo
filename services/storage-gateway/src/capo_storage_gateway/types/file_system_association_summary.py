@@ -28,7 +28,7 @@ class FileSystemAssociationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationSummary:
+def _deserialize_aws_json_1_1(data: dict) -> FileSystemAssociationSummary:
     out: FileSystemAssociationSummary = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemAssociationId") is not None:
         out["file_system_association_id"] = data["FileSystemAssociationId"]

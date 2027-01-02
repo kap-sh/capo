@@ -14,13 +14,13 @@ class CloudWatchConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchConfiguration) -> dict:
+def _serialize_json(value: CloudWatchConfiguration) -> dict:
     out: dict = {}
     out["datasetArn"] = value["dataset_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchConfiguration:
+def _deserialize_json(data: dict) -> CloudWatchConfiguration:
     out: CloudWatchConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("datasetArn") is not None:
         out["dataset_arn"] = data["datasetArn"]

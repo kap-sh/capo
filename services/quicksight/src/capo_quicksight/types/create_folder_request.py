@@ -37,14 +37,14 @@ class CreateFolderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFolderRequest) -> dict:
+def _serialize_json(value: CreateFolderRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "folder_type" in value:
         import capo_quicksight.types.folder_type
 
-        out["FolderType"] = capo_quicksight.types.folder_type.serialize_json(
+        out["FolderType"] = capo_quicksight.types.folder_type._serialize_json(
             value["folder_type"]
         )
     if "parent_folder_arn" in value:
@@ -53,18 +53,18 @@ def serialize_json(value: CreateFolderRequest) -> dict:
         import capo_quicksight.types.resource_permission_list
 
         out["Permissions"] = (
-            capo_quicksight.types.resource_permission_list.serialize_json(
+            capo_quicksight.types.resource_permission_list._serialize_json(
                 value["permissions"]
             )
         )
     if "tags" in value:
         import capo_quicksight.types.tag_list
 
-        out["Tags"] = capo_quicksight.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_quicksight.types.tag_list._serialize_json(value["tags"])
     if "sharing_model" in value:
         import capo_quicksight.types.sharing_model
 
-        out["SharingModel"] = capo_quicksight.types.sharing_model.serialize_json(
+        out["SharingModel"] = capo_quicksight.types.sharing_model._serialize_json(
             value["sharing_model"]
         )
     return out

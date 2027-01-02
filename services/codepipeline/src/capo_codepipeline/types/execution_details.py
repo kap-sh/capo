@@ -22,7 +22,7 @@ class ExecutionDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecutionDetails) -> dict:
+def _serialize_aws_json_1_1(value: ExecutionDetails) -> dict:
     out: dict = {}
     if "summary" in value:
         out["summary"] = value["summary"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ExecutionDetails) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ExecutionDetails) -> dict:
+def _serialize_cbor(value: ExecutionDetails) -> dict:
     out: dict = {}
     if "summary" in value:
         out["summary"] = value["summary"]

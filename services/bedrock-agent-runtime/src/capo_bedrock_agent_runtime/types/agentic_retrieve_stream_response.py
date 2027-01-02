@@ -13,7 +13,7 @@ class AgenticRetrieveStreamResponse(TypedDict, closed=True):
     """<p>The output stream containing retrieval results and trace events.</p>"""
 
 
-def redact_sensitive(value: AgenticRetrieveStreamResponse) -> dict[str, Any]:
+def _redact_sensitive(value: AgenticRetrieveStreamResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "stream" in value:
         out["stream"] = "*** Streaming Data Redacted ***"

@@ -11,9 +11,9 @@ BeforeValueFrom: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> BeforeValueFrom:
+def _from_query_text(text: str) -> BeforeValueFrom:
     return cast(BeforeValueFrom, text)
 
 
-def deserialize_query(el: Element) -> BeforeValueFrom:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> BeforeValueFrom:
+    return _from_query_text(el.text or "")

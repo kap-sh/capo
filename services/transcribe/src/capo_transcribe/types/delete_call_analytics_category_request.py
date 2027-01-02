@@ -14,14 +14,14 @@ class DeleteCallAnalyticsCategoryRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCallAnalyticsCategoryRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteCallAnalyticsCategoryRequest) -> dict:
+def _serialize_cbor(value: DeleteCallAnalyticsCategoryRequest) -> dict:
     out: dict = {}
     out["CategoryName"] = value["category_name"]
     return out

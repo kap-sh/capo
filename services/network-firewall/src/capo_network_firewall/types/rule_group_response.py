@@ -73,7 +73,7 @@ class RuleGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
+def _deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
     out: RuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupArn") is not None:
         out["rule_group_arn"] = data["RuleGroupArn"]
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.rule_group_type
 
         out["type"] = (
-            capo_network_firewall.types.rule_group_type.deserialize_aws_json_1_0(
+            capo_network_firewall.types.rule_group_type._deserialize_aws_json_1_0(
                 data["Type"]
             )
         )
@@ -103,14 +103,14 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.resource_status
 
         out["rule_group_status"] = (
-            capo_network_firewall.types.resource_status.deserialize_aws_json_1_0(
+            capo_network_firewall.types.resource_status._deserialize_aws_json_1_0(
                 data["RuleGroupStatus"]
             )
         )
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_aws_json_1_0(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_aws_json_1_0(
             data["Tags"]
         )
     if data.get("ConsumedCapacity") is not None:
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.encryption_configuration._deserialize_aws_json_1_0(
                 data["EncryptionConfiguration"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.source_metadata
 
         out["source_metadata"] = (
-            capo_network_firewall.types.source_metadata.deserialize_aws_json_1_0(
+            capo_network_firewall.types.source_metadata._deserialize_aws_json_1_0(
                 data["SourceMetadata"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_aws_json_1_0(
+            capo_network_firewall.types.last_update_time._deserialize_aws_json_1_0(
                 data["LastModifiedTime"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.analysis_result_list
 
         out["analysis_results"] = (
-            capo_network_firewall.types.analysis_result_list.deserialize_aws_json_1_0(
+            capo_network_firewall.types.analysis_result_list._deserialize_aws_json_1_0(
                 data["AnalysisResults"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.summary_configuration
 
         out["summary_configuration"] = (
-            capo_network_firewall.types.summary_configuration.deserialize_aws_json_1_0(
+            capo_network_firewall.types.summary_configuration._deserialize_aws_json_1_0(
                 data["SummaryConfiguration"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleGroupResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleGroupResponse:
+def _deserialize_cbor(data: dict) -> RuleGroupResponse:
     out: RuleGroupResponse = {}  # type: ignore[typeddict-item]
     if data.get("RuleGroupArn") is not None:
         out["rule_group_arn"] = data["RuleGroupArn"]
@@ -182,7 +182,7 @@ def deserialize_cbor(data: dict) -> RuleGroupResponse:
     if data.get("Type") is not None:
         import capo_network_firewall.types.rule_group_type
 
-        out["type"] = capo_network_firewall.types.rule_group_type.deserialize_cbor(
+        out["type"] = capo_network_firewall.types.rule_group_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Capacity") is not None:
@@ -191,14 +191,14 @@ def deserialize_cbor(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.resource_status
 
         out["rule_group_status"] = (
-            capo_network_firewall.types.resource_status.deserialize_cbor(
+            capo_network_firewall.types.resource_status._deserialize_cbor(
                 data["RuleGroupStatus"]
             )
         )
     if data.get("Tags") is not None:
         import capo_network_firewall.types.tag_list
 
-        out["tags"] = capo_network_firewall.types.tag_list.deserialize_cbor(
+        out["tags"] = capo_network_firewall.types.tag_list._deserialize_cbor(
             data["Tags"]
         )
     if data.get("ConsumedCapacity") is not None:
@@ -209,7 +209,7 @@ def deserialize_cbor(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_network_firewall.types.encryption_configuration.deserialize_cbor(
+            capo_network_firewall.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_cbor(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.source_metadata
 
         out["source_metadata"] = (
-            capo_network_firewall.types.source_metadata.deserialize_cbor(
+            capo_network_firewall.types.source_metadata._deserialize_cbor(
                 data["SourceMetadata"]
             )
         )
@@ -227,7 +227,7 @@ def deserialize_cbor(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.last_update_time
 
         out["last_modified_time"] = (
-            capo_network_firewall.types.last_update_time.deserialize_cbor(
+            capo_network_firewall.types.last_update_time._deserialize_cbor(
                 data["LastModifiedTime"]
             )
         )
@@ -235,7 +235,7 @@ def deserialize_cbor(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.analysis_result_list
 
         out["analysis_results"] = (
-            capo_network_firewall.types.analysis_result_list.deserialize_cbor(
+            capo_network_firewall.types.analysis_result_list._deserialize_cbor(
                 data["AnalysisResults"]
             )
         )
@@ -243,7 +243,7 @@ def deserialize_cbor(data: dict) -> RuleGroupResponse:
         import capo_network_firewall.types.summary_configuration
 
         out["summary_configuration"] = (
-            capo_network_firewall.types.summary_configuration.deserialize_cbor(
+            capo_network_firewall.types.summary_configuration._deserialize_cbor(
                 data["SummaryConfiguration"]
             )
         )

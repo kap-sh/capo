@@ -62,7 +62,7 @@ class LocationState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LocationState:
+def _deserialize_json(data: dict) -> LocationState:
     out: LocationState = {}  # type: ignore[typeddict-item]
     if data.get("LocationName") is not None:
         out["location_name"] = data["LocationName"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> LocationState:
         import capo_gameliftstreams.types.stream_group_location_status
 
         out["status"] = (
-            capo_gameliftstreams.types.stream_group_location_status.deserialize_json(
+            capo_gameliftstreams.types.stream_group_location_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> LocationState:
         import capo_gameliftstreams.types.vpc_transit_configuration_response
 
         out["vpc_transit_configuration"] = (
-            capo_gameliftstreams.types.vpc_transit_configuration_response.deserialize_json(
+            capo_gameliftstreams.types.vpc_transit_configuration_response._deserialize_json(
                 data["VpcTransitConfiguration"]
             )
         )

@@ -17,7 +17,7 @@ class ProvisioningHook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisioningHook) -> dict:
+def _serialize_json(value: ProvisioningHook) -> dict:
     out: dict = {}
     if "payload_version" in value:
         out["payloadVersion"] = value["payload_version"]
@@ -25,7 +25,7 @@ def serialize_json(value: ProvisioningHook) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProvisioningHook:
+def _deserialize_json(data: dict) -> ProvisioningHook:
     out: ProvisioningHook = {}  # type: ignore[typeddict-item]
     if data.get("payloadVersion") is not None:
         out["payload_version"] = data["payloadVersion"]

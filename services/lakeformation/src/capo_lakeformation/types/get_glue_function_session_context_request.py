@@ -21,12 +21,12 @@ class GetGlueFunctionSessionContextRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetGlueFunctionSessionContextRequest) -> dict:
+def _serialize_json(value: GetGlueFunctionSessionContextRequest) -> dict:
     out: dict = {}
     import capo_lakeformation.types.resource_arn_list
 
     out["UserDefinedFunctionArns"] = (
-        capo_lakeformation.types.resource_arn_list.serialize_json(
+        capo_lakeformation.types.resource_arn_list._serialize_json(
             value["user_defined_function_arns"]
         )
     )

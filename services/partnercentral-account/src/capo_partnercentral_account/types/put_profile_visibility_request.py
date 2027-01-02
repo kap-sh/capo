@@ -20,14 +20,14 @@ class PutProfileVisibilityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutProfileVisibilityRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutProfileVisibilityRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["Identifier"] = value["identifier"]
     import capo_partnercentral_account.types.profile_visibility
 
     out["Visibility"] = (
-        capo_partnercentral_account.types.profile_visibility.serialize_aws_json_1_0(
+        capo_partnercentral_account.types.profile_visibility._serialize_aws_json_1_0(
             value["visibility"]
         )
     )

@@ -12,9 +12,9 @@ InferenceComponentStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceComponentStatus) -> str:
+def _serialize_aws_json_1_1(value: InferenceComponentStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InferenceComponentStatus:
+def _deserialize_aws_json_1_1(data: str) -> InferenceComponentStatus:
     return cast(InferenceComponentStatus, data)

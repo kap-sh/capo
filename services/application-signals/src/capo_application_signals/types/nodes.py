@@ -9,12 +9,12 @@ Nodes: TypeAlias = list["capo_application_signals.types.node.Node"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Nodes:
+def _deserialize_json(data: list) -> Nodes:
     import capo_application_signals.types.node
 
     out: Nodes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_signals.types.node.deserialize_json(item))
+        out.append(capo_application_signals.types.node._deserialize_json(item))
     return out

@@ -11,7 +11,7 @@ SpecializationTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SpecializationTypeList:
+def _deserialize_json(data: list) -> SpecializationTypeList:
     import capo_marketplace_discovery.types.specialization_type_detail
 
     out: SpecializationTypeList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SpecializationTypeList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.specialization_type_detail.deserialize_json(
+            capo_marketplace_discovery.types.specialization_type_detail._deserialize_json(
                 item
             )
         )

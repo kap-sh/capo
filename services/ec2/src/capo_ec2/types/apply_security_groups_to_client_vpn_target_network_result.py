@@ -18,7 +18,7 @@ class ApplySecurityGroupsToClientVpnTargetNetworkResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> ApplySecurityGroupsToClientVpnTargetNetworkResult:
     out: ApplySecurityGroupsToClientVpnTargetNetworkResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.client_vpn_security_group_id_set
 
         out["security_group_ids"] = (
-            capo_ec2.types.client_vpn_security_group_id_set.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_security_group_id_set._deserialize_ec2_query(
                 child_security_group_ids
             )
         )

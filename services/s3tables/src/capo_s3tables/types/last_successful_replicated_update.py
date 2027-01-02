@@ -18,7 +18,7 @@ class LastSuccessfulReplicatedUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LastSuccessfulReplicatedUpdate:
+def _deserialize_json(data: dict) -> LastSuccessfulReplicatedUpdate:
     out: LastSuccessfulReplicatedUpdate = {}  # type: ignore[typeddict-item]
     if data.get("metadataLocation") is not None:
         out["metadata_location"] = data["metadataLocation"]

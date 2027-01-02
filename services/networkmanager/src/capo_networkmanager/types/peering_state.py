@@ -11,9 +11,9 @@ PeeringState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PeeringState) -> str:
+def _serialize_json(value: PeeringState) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PeeringState:
+def _deserialize_json(data: str) -> PeeringState:
     return cast(PeeringState, data)

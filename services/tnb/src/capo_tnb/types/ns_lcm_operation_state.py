@@ -12,5 +12,5 @@ NsLcmOperationState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> NsLcmOperationState:
+def _deserialize_json(data: str) -> NsLcmOperationState:
     return cast(NsLcmOperationState, data)

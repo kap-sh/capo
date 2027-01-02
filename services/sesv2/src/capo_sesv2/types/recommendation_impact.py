@@ -12,5 +12,5 @@ RecommendationImpact: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RecommendationImpact:
+def _deserialize_json(data: str) -> RecommendationImpact:
     return cast(RecommendationImpact, data)

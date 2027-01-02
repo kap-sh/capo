@@ -13,5 +13,5 @@ InventoryNotificationDeliveryStatusCode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> InventoryNotificationDeliveryStatusCode:
+def _deserialize_aws_json_1_1(data: str) -> InventoryNotificationDeliveryStatusCode:
     return cast(InventoryNotificationDeliveryStatusCode, data)

@@ -19,7 +19,7 @@ class HttpRequestCacheConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HttpRequestCacheConfiguration) -> dict:
+def _serialize_json(value: HttpRequestCacheConfiguration) -> dict:
     out: dict = {}
     out["TtlMinimumSeconds"] = value["ttl_minimum_seconds"]
     out["TtlMaximumSeconds"] = value["ttl_maximum_seconds"]
@@ -28,7 +28,7 @@ def serialize_json(value: HttpRequestCacheConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HttpRequestCacheConfiguration:
+def _deserialize_json(data: dict) -> HttpRequestCacheConfiguration:
     out: HttpRequestCacheConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TtlMinimumSeconds") is not None:
         out["ttl_minimum_seconds"] = data["TtlMinimumSeconds"]

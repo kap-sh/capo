@@ -10,10 +10,10 @@ TargetIdType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> TargetIdType:
+def _deserialize_aws_json_1_1(data: str) -> TargetIdType:
     return cast(TargetIdType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> TargetIdType:
+def _deserialize_cbor(data: str) -> TargetIdType:
     return cast(TargetIdType, data)

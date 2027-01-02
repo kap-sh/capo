@@ -26,28 +26,28 @@ class SparkSQL(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SparkSQL) -> dict:
+def _serialize_aws_json_1_1(value: SparkSQL) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.many_inputs
 
-    out["Inputs"] = capo_glue.types.many_inputs.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.many_inputs._serialize_aws_json_1_1(value["inputs"])
     out["SqlQuery"] = value["sql_query"]
     import capo_glue.types.sql_aliases
 
-    out["SqlAliases"] = capo_glue.types.sql_aliases.serialize_aws_json_1_1(
+    out["SqlAliases"] = capo_glue.types.sql_aliases._serialize_aws_json_1_1(
         value["sql_aliases"]
     )
     if "output_schemas" in value:
         import capo_glue.types.glue_schemas
 
-        out["OutputSchemas"] = capo_glue.types.glue_schemas.serialize_aws_json_1_1(
+        out["OutputSchemas"] = capo_glue.types.glue_schemas._serialize_aws_json_1_1(
             value["output_schemas"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SparkSQL:
+def _deserialize_aws_json_1_1(data: dict) -> SparkSQL:
     out: SparkSQL = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> SparkSQL:
     if data.get("Inputs") is not None:
         import capo_glue.types.many_inputs
 
-        out["inputs"] = capo_glue.types.many_inputs.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.many_inputs._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> SparkSQL:
     if data.get("SqlAliases") is not None:
         import capo_glue.types.sql_aliases
 
-        out["sql_aliases"] = capo_glue.types.sql_aliases.deserialize_aws_json_1_1(
+        out["sql_aliases"] = capo_glue.types.sql_aliases._deserialize_aws_json_1_1(
             data["SqlAliases"]
         )
     else:
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_1(data: dict) -> SparkSQL:
     if data.get("OutputSchemas") is not None:
         import capo_glue.types.glue_schemas
 
-        out["output_schemas"] = capo_glue.types.glue_schemas.deserialize_aws_json_1_1(
+        out["output_schemas"] = capo_glue.types.glue_schemas._deserialize_aws_json_1_1(
             data["OutputSchemas"]
         )
     return out

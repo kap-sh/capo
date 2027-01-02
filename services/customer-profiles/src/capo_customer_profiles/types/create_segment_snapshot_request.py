@@ -32,11 +32,11 @@ class CreateSegmentSnapshotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSegmentSnapshotRequest) -> dict:
+def _serialize_json(value: CreateSegmentSnapshotRequest) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.data_format
 
-    out["DataFormat"] = capo_customer_profiles.types.data_format.serialize_json(
+    out["DataFormat"] = capo_customer_profiles.types.data_format._serialize_json(
         value["data_format"]
     )
     if "encryption_key" in value:

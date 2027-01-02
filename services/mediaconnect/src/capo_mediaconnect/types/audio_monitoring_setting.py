@@ -14,23 +14,23 @@ class AudioMonitoringSetting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioMonitoringSetting) -> dict:
+def _serialize_json(value: AudioMonitoringSetting) -> dict:
     out: dict = {}
     if "silent_audio" in value:
         import capo_mediaconnect.types.silent_audio
 
-        out["silentAudio"] = capo_mediaconnect.types.silent_audio.serialize_json(
+        out["silentAudio"] = capo_mediaconnect.types.silent_audio._serialize_json(
             value["silent_audio"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioMonitoringSetting:
+def _deserialize_json(data: dict) -> AudioMonitoringSetting:
     out: AudioMonitoringSetting = {}  # type: ignore[typeddict-item]
     if data.get("silentAudio") is not None:
         import capo_mediaconnect.types.silent_audio
 
-        out["silent_audio"] = capo_mediaconnect.types.silent_audio.deserialize_json(
+        out["silent_audio"] = capo_mediaconnect.types.silent_audio._deserialize_json(
             data["silentAudio"]
         )
     return out

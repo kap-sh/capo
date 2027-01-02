@@ -23,7 +23,7 @@ class CloudRemovalConfigInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudRemovalConfigInput) -> dict:
+def _serialize_json(value: CloudRemovalConfigInput) -> dict:
     out: dict = {}
     if "algorithm_name" in value:
         out["AlgorithmName"] = value["algorithm_name"]
@@ -33,14 +33,14 @@ def serialize_json(value: CloudRemovalConfigInput) -> dict:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["TargetBands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.serialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._serialize_json(
                 value["target_bands"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CloudRemovalConfigInput:
+def _deserialize_json(data: dict) -> CloudRemovalConfigInput:
     out: CloudRemovalConfigInput = {}  # type: ignore[typeddict-item]
     if data.get("AlgorithmName") is not None:
         out["algorithm_name"] = data["AlgorithmName"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> CloudRemovalConfigInput:
         import capo_sagemaker_geospatial.types.string_list_input
 
         out["target_bands"] = (
-            capo_sagemaker_geospatial.types.string_list_input.deserialize_json(
+            capo_sagemaker_geospatial.types.string_list_input._deserialize_json(
                 data["TargetBands"]
             )
         )

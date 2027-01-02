@@ -9,21 +9,21 @@ NotificationTriggerList: TypeAlias = list["capo_lightsail.types.alarm_state.Alar
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NotificationTriggerList) -> list:
+def _serialize_aws_json_1_1(value: NotificationTriggerList) -> list:
     import capo_lightsail.types.alarm_state
 
     out: list = []
     for item in value:
-        out.append(capo_lightsail.types.alarm_state.serialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.alarm_state._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> NotificationTriggerList:
+def _deserialize_aws_json_1_1(data: list) -> NotificationTriggerList:
     import capo_lightsail.types.alarm_state
 
     out: NotificationTriggerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lightsail.types.alarm_state.deserialize_aws_json_1_1(item))
+        out.append(capo_lightsail.types.alarm_state._deserialize_aws_json_1_1(item))
     return out

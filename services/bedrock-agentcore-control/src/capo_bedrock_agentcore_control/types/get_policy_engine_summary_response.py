@@ -37,7 +37,7 @@ class GetPolicyEngineSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetPolicyEngineSummaryResponse:
+def _deserialize_json(data: dict) -> GetPolicyEngineSummaryResponse:
     out: GetPolicyEngineSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("policyEngineId") is not None:
         out["policy_engine_id"] = data["policyEngineId"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> GetPolicyEngineSummaryResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["created_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> GetPolicyEngineSummaryResponse:
         import capo_bedrock_agentcore_control.types.date_timestamp
 
         out["updated_at"] = (
-            capo_bedrock_agentcore_control.types.date_timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types.date_timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> GetPolicyEngineSummaryResponse:
         import capo_bedrock_agentcore_control.types.policy_engine_status
 
         out["status"] = (
-            capo_bedrock_agentcore_control.types.policy_engine_status.deserialize_json(
+            capo_bedrock_agentcore_control.types.policy_engine_status._deserialize_json(
                 data["status"]
             )
         )

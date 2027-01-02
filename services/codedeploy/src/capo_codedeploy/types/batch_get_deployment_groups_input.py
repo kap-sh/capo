@@ -19,13 +19,13 @@ class BatchGetDeploymentGroupsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetDeploymentGroupsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetDeploymentGroupsInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     import capo_codedeploy.types.deployment_groups_list
 
     out["deploymentGroupNames"] = (
-        capo_codedeploy.types.deployment_groups_list.serialize_aws_json_1_1(
+        capo_codedeploy.types.deployment_groups_list._serialize_aws_json_1_1(
             value["deployment_group_names"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: BatchGetDeploymentGroupsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetDeploymentGroupsInput) -> dict:
+def _serialize_cbor(value: BatchGetDeploymentGroupsInput) -> dict:
     out: dict = {}
     out["applicationName"] = value["application_name"]
     import capo_codedeploy.types.deployment_groups_list
 
     out["deploymentGroupNames"] = (
-        capo_codedeploy.types.deployment_groups_list.serialize_cbor(
+        capo_codedeploy.types.deployment_groups_list._serialize_cbor(
             value["deployment_group_names"]
         )
     )

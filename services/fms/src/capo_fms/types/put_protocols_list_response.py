@@ -17,13 +17,13 @@ class PutProtocolsListResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutProtocolsListResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutProtocolsListResponse:
     out: PutProtocolsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtocolsList") is not None:
         import capo_fms.types.protocols_list_data
 
         out["protocols_list"] = (
-            capo_fms.types.protocols_list_data.deserialize_aws_json_1_1(
+            capo_fms.types.protocols_list_data._deserialize_aws_json_1_1(
                 data["ProtocolsList"]
             )
         )
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> PutProtocolsListResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutProtocolsListResponse:
+def _deserialize_cbor(data: dict) -> PutProtocolsListResponse:
     out: PutProtocolsListResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProtocolsList") is not None:
         import capo_fms.types.protocols_list_data
 
-        out["protocols_list"] = capo_fms.types.protocols_list_data.deserialize_cbor(
+        out["protocols_list"] = capo_fms.types.protocols_list_data._deserialize_cbor(
             data["ProtocolsList"]
         )
     if data.get("ProtocolsListArn") is not None:

@@ -17,13 +17,13 @@ class RegisterThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterThingRequest) -> dict:
+def _serialize_json(value: RegisterThingRequest) -> dict:
     out: dict = {}
     out["templateBody"] = value["template_body"]
     if "parameters" in value:
         import capo_iot.types.parameters
 
-        out["parameters"] = capo_iot.types.parameters.serialize_json(
+        out["parameters"] = capo_iot.types.parameters._serialize_json(
             value["parameters"]
         )
     return out

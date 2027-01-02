@@ -20,7 +20,7 @@ class StartDeviceAuthorizationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeviceAuthorizationRequest) -> dict:
+def _serialize_json(value: StartDeviceAuthorizationRequest) -> dict:
     out: dict = {}
     out["clientId"] = value["client_id"]
     out["clientSecret"] = value["client_secret"]
@@ -28,7 +28,7 @@ def serialize_json(value: StartDeviceAuthorizationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartDeviceAuthorizationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartDeviceAuthorizationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"

@@ -10,5 +10,5 @@ LinkSource: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> LinkSource:
+def _deserialize_cbor(data: str) -> LinkSource:
     return cast(LinkSource, data)

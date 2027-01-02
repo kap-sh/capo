@@ -29,7 +29,7 @@ class CreateMountTargetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMountTargetRequest) -> dict:
+def _serialize_json(value: CreateMountTargetRequest) -> dict:
     out: dict = {}
     out["fileSystemId"] = value["file_system_id"]
     out["subnetId"] = value["subnet_id"]
@@ -40,13 +40,13 @@ def serialize_json(value: CreateMountTargetRequest) -> dict:
     if "ip_address_type" in value:
         import capo_s3files.types.ip_address_type
 
-        out["ipAddressType"] = capo_s3files.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_s3files.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "security_groups" in value:
         import capo_s3files.types.security_groups
 
-        out["securityGroups"] = capo_s3files.types.security_groups.serialize_json(
+        out["securityGroups"] = capo_s3files.types.security_groups._serialize_json(
             value["security_groups"]
         )
     return out

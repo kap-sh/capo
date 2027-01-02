@@ -9,12 +9,12 @@ PolicyStatements: TypeAlias = list["capo_signin.types.policy_statement.PolicySta
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PolicyStatements:
+def _deserialize_json(data: list) -> PolicyStatements:
     import capo_signin.types.policy_statement
 
     out: PolicyStatements = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_signin.types.policy_statement.deserialize_json(item))
+        out.append(capo_signin.types.policy_statement._deserialize_json(item))
     return out

@@ -10,9 +10,9 @@ ParticipantRecordingMediaType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParticipantRecordingMediaType) -> str:
+def _serialize_json(value: ParticipantRecordingMediaType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ParticipantRecordingMediaType:
+def _deserialize_json(data: str) -> ParticipantRecordingMediaType:
     return cast(ParticipantRecordingMediaType, data)

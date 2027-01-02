@@ -11,7 +11,7 @@ BenefitAllocationSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> BenefitAllocationSummaries:
+def _deserialize_aws_json_1_0(data: list) -> BenefitAllocationSummaries:
     import capo_partnercentral_benefits.types.benefit_allocation_summary
 
     out: BenefitAllocationSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> BenefitAllocationSummaries:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_benefits.types.benefit_allocation_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_allocation_summary._deserialize_aws_json_1_0(
                 item
             )
         )

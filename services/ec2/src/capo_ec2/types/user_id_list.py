@@ -11,14 +11,14 @@ UserIdList: TypeAlias = list["capo_ec2.types.string.String"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> UserIdList:
+def _deserialize_ec2_query(el: Element) -> UserIdList:
     out: UserIdList = []
     for child in el.findall("item"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> UserIdList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> UserIdList:
     out: UserIdList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

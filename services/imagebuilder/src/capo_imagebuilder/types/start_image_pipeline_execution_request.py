@@ -20,12 +20,12 @@ class StartImagePipelineExecutionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImagePipelineExecutionRequest) -> dict:
+def _serialize_json(value: StartImagePipelineExecutionRequest) -> dict:
     out: dict = {}
     out["imagePipelineArn"] = value["image_pipeline_arn"]
     out["clientToken"] = value["client_token"]
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     return out

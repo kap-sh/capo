@@ -10,34 +10,34 @@ class SlidingWindow(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SlidingWindow) -> dict:
+def _serialize_aws_json_1_0(value: SlidingWindow) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SlidingWindow:
+def _deserialize_aws_json_1_0(data: dict) -> SlidingWindow:
     out: SlidingWindow = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: SlidingWindow, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     pass
 
 
-def deserialize_query(el: Element) -> SlidingWindow:
+def _deserialize_query(el: Element) -> SlidingWindow:
     out: SlidingWindow = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SlidingWindow) -> dict:
+def _serialize_cbor(value: SlidingWindow) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_cbor(data: dict) -> SlidingWindow:
+def _deserialize_cbor(data: dict) -> SlidingWindow:
     out: SlidingWindow = {}  # type: ignore[typeddict-item]
     return out

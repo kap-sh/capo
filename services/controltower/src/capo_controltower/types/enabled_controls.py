@@ -11,7 +11,7 @@ EnabledControls: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EnabledControls:
+def _deserialize_json(data: list) -> EnabledControls:
     import capo_controltower.types.enabled_control_summary
 
     out: EnabledControls = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EnabledControls:
         if item is None:
             continue
         out.append(
-            capo_controltower.types.enabled_control_summary.deserialize_json(item)
+            capo_controltower.types.enabled_control_summary._deserialize_json(item)
         )
     return out

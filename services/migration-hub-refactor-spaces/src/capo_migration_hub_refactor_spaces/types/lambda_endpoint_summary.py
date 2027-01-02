@@ -14,7 +14,7 @@ class LambdaEndpointSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LambdaEndpointSummary:
+def _deserialize_json(data: dict) -> LambdaEndpointSummary:
     out: LambdaEndpointSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

@@ -14,12 +14,12 @@ class ReferenceTrackerConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ReferenceTrackerConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ReferenceTrackerConfiguration) -> dict:
     out: dict = {}
     import capo_kiro_admin.types.recommendations_with_references_preference
 
     out["recommendationsWithReferences"] = (
-        capo_kiro_admin.types.recommendations_with_references_preference.serialize_aws_json_1_0(
+        capo_kiro_admin.types.recommendations_with_references_preference._serialize_aws_json_1_0(
             value["recommendations_with_references"]
         )
     )
@@ -27,12 +27,12 @@ def serialize_aws_json_1_0(value: ReferenceTrackerConfiguration) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ReferenceTrackerConfiguration) -> dict:
+def _serialize_cbor(value: ReferenceTrackerConfiguration) -> dict:
     out: dict = {}
     import capo_kiro_admin.types.recommendations_with_references_preference
 
     out["recommendationsWithReferences"] = (
-        capo_kiro_admin.types.recommendations_with_references_preference.serialize_cbor(
+        capo_kiro_admin.types.recommendations_with_references_preference._serialize_cbor(
             value["recommendations_with_references"]
         )
     )

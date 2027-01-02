@@ -11,12 +11,12 @@ FaultRootCauseEntityPath: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FaultRootCauseEntityPath:
+def _deserialize_json(data: list) -> FaultRootCauseEntityPath:
     import capo_xray.types.fault_root_cause_entity
 
     out: FaultRootCauseEntityPath = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.fault_root_cause_entity.deserialize_json(item))
+        out.append(capo_xray.types.fault_root_cause_entity._deserialize_json(item))
     return out

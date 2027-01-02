@@ -120,91 +120,95 @@ class Visual(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Visual) -> dict:
+def _serialize_json(value: Visual) -> dict:
     out: dict = {}
     if "table_visual" in value:
         import capo_quicksight.types.table_visual
 
-        out["TableVisual"] = capo_quicksight.types.table_visual.serialize_json(
+        out["TableVisual"] = capo_quicksight.types.table_visual._serialize_json(
             value["table_visual"]
         )
     if "pivot_table_visual" in value:
         import capo_quicksight.types.pivot_table_visual
 
         out["PivotTableVisual"] = (
-            capo_quicksight.types.pivot_table_visual.serialize_json(
+            capo_quicksight.types.pivot_table_visual._serialize_json(
                 value["pivot_table_visual"]
             )
         )
     if "bar_chart_visual" in value:
         import capo_quicksight.types.bar_chart_visual
 
-        out["BarChartVisual"] = capo_quicksight.types.bar_chart_visual.serialize_json(
+        out["BarChartVisual"] = capo_quicksight.types.bar_chart_visual._serialize_json(
             value["bar_chart_visual"]
         )
     if "kpi_visual" in value:
         import capo_quicksight.types.kpi_visual
 
-        out["KPIVisual"] = capo_quicksight.types.kpi_visual.serialize_json(
+        out["KPIVisual"] = capo_quicksight.types.kpi_visual._serialize_json(
             value["kpi_visual"]
         )
     if "pie_chart_visual" in value:
         import capo_quicksight.types.pie_chart_visual
 
-        out["PieChartVisual"] = capo_quicksight.types.pie_chart_visual.serialize_json(
+        out["PieChartVisual"] = capo_quicksight.types.pie_chart_visual._serialize_json(
             value["pie_chart_visual"]
         )
     if "gauge_chart_visual" in value:
         import capo_quicksight.types.gauge_chart_visual
 
         out["GaugeChartVisual"] = (
-            capo_quicksight.types.gauge_chart_visual.serialize_json(
+            capo_quicksight.types.gauge_chart_visual._serialize_json(
                 value["gauge_chart_visual"]
             )
         )
     if "line_chart_visual" in value:
         import capo_quicksight.types.line_chart_visual
 
-        out["LineChartVisual"] = capo_quicksight.types.line_chart_visual.serialize_json(
-            value["line_chart_visual"]
+        out["LineChartVisual"] = (
+            capo_quicksight.types.line_chart_visual._serialize_json(
+                value["line_chart_visual"]
+            )
         )
     if "heat_map_visual" in value:
         import capo_quicksight.types.heat_map_visual
 
-        out["HeatMapVisual"] = capo_quicksight.types.heat_map_visual.serialize_json(
+        out["HeatMapVisual"] = capo_quicksight.types.heat_map_visual._serialize_json(
             value["heat_map_visual"]
         )
     if "tree_map_visual" in value:
         import capo_quicksight.types.tree_map_visual
 
-        out["TreeMapVisual"] = capo_quicksight.types.tree_map_visual.serialize_json(
+        out["TreeMapVisual"] = capo_quicksight.types.tree_map_visual._serialize_json(
             value["tree_map_visual"]
         )
     if "geospatial_map_visual" in value:
         import capo_quicksight.types.geospatial_map_visual
 
         out["GeospatialMapVisual"] = (
-            capo_quicksight.types.geospatial_map_visual.serialize_json(
+            capo_quicksight.types.geospatial_map_visual._serialize_json(
                 value["geospatial_map_visual"]
             )
         )
     if "filled_map_visual" in value:
         import capo_quicksight.types.filled_map_visual
 
-        out["FilledMapVisual"] = capo_quicksight.types.filled_map_visual.serialize_json(
-            value["filled_map_visual"]
+        out["FilledMapVisual"] = (
+            capo_quicksight.types.filled_map_visual._serialize_json(
+                value["filled_map_visual"]
+            )
         )
     if "layer_map_visual" in value:
         import capo_quicksight.types.layer_map_visual
 
-        out["LayerMapVisual"] = capo_quicksight.types.layer_map_visual.serialize_json(
+        out["LayerMapVisual"] = capo_quicksight.types.layer_map_visual._serialize_json(
             value["layer_map_visual"]
         )
     if "funnel_chart_visual" in value:
         import capo_quicksight.types.funnel_chart_visual
 
         out["FunnelChartVisual"] = (
-            capo_quicksight.types.funnel_chart_visual.serialize_json(
+            capo_quicksight.types.funnel_chart_visual._serialize_json(
                 value["funnel_chart_visual"]
             )
         )
@@ -212,7 +216,7 @@ def serialize_json(value: Visual) -> dict:
         import capo_quicksight.types.scatter_plot_visual
 
         out["ScatterPlotVisual"] = (
-            capo_quicksight.types.scatter_plot_visual.serialize_json(
+            capo_quicksight.types.scatter_plot_visual._serialize_json(
                 value["scatter_plot_visual"]
             )
         )
@@ -220,45 +224,47 @@ def serialize_json(value: Visual) -> dict:
         import capo_quicksight.types.combo_chart_visual
 
         out["ComboChartVisual"] = (
-            capo_quicksight.types.combo_chart_visual.serialize_json(
+            capo_quicksight.types.combo_chart_visual._serialize_json(
                 value["combo_chart_visual"]
             )
         )
     if "box_plot_visual" in value:
         import capo_quicksight.types.box_plot_visual
 
-        out["BoxPlotVisual"] = capo_quicksight.types.box_plot_visual.serialize_json(
+        out["BoxPlotVisual"] = capo_quicksight.types.box_plot_visual._serialize_json(
             value["box_plot_visual"]
         )
     if "waterfall_visual" in value:
         import capo_quicksight.types.waterfall_visual
 
-        out["WaterfallVisual"] = capo_quicksight.types.waterfall_visual.serialize_json(
+        out["WaterfallVisual"] = capo_quicksight.types.waterfall_visual._serialize_json(
             value["waterfall_visual"]
         )
     if "histogram_visual" in value:
         import capo_quicksight.types.histogram_visual
 
-        out["HistogramVisual"] = capo_quicksight.types.histogram_visual.serialize_json(
+        out["HistogramVisual"] = capo_quicksight.types.histogram_visual._serialize_json(
             value["histogram_visual"]
         )
     if "word_cloud_visual" in value:
         import capo_quicksight.types.word_cloud_visual
 
-        out["WordCloudVisual"] = capo_quicksight.types.word_cloud_visual.serialize_json(
-            value["word_cloud_visual"]
+        out["WordCloudVisual"] = (
+            capo_quicksight.types.word_cloud_visual._serialize_json(
+                value["word_cloud_visual"]
+            )
         )
     if "insight_visual" in value:
         import capo_quicksight.types.insight_visual
 
-        out["InsightVisual"] = capo_quicksight.types.insight_visual.serialize_json(
+        out["InsightVisual"] = capo_quicksight.types.insight_visual._serialize_json(
             value["insight_visual"]
         )
     if "sankey_diagram_visual" in value:
         import capo_quicksight.types.sankey_diagram_visual
 
         out["SankeyDiagramVisual"] = (
-            capo_quicksight.types.sankey_diagram_visual.serialize_json(
+            capo_quicksight.types.sankey_diagram_visual._serialize_json(
                 value["sankey_diagram_visual"]
             )
         )
@@ -266,46 +272,46 @@ def serialize_json(value: Visual) -> dict:
         import capo_quicksight.types.custom_content_visual
 
         out["CustomContentVisual"] = (
-            capo_quicksight.types.custom_content_visual.serialize_json(
+            capo_quicksight.types.custom_content_visual._serialize_json(
                 value["custom_content_visual"]
             )
         )
     if "empty_visual" in value:
         import capo_quicksight.types.empty_visual
 
-        out["EmptyVisual"] = capo_quicksight.types.empty_visual.serialize_json(
+        out["EmptyVisual"] = capo_quicksight.types.empty_visual._serialize_json(
             value["empty_visual"]
         )
     if "radar_chart_visual" in value:
         import capo_quicksight.types.radar_chart_visual
 
         out["RadarChartVisual"] = (
-            capo_quicksight.types.radar_chart_visual.serialize_json(
+            capo_quicksight.types.radar_chart_visual._serialize_json(
                 value["radar_chart_visual"]
             )
         )
     if "plugin_visual" in value:
         import capo_quicksight.types.plugin_visual
 
-        out["PluginVisual"] = capo_quicksight.types.plugin_visual.serialize_json(
+        out["PluginVisual"] = capo_quicksight.types.plugin_visual._serialize_json(
             value["plugin_visual"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Visual:
+def _deserialize_json(data: dict) -> Visual:
     out: Visual = {}  # type: ignore[typeddict-item]
     if data.get("TableVisual") is not None:
         import capo_quicksight.types.table_visual
 
-        out["table_visual"] = capo_quicksight.types.table_visual.deserialize_json(
+        out["table_visual"] = capo_quicksight.types.table_visual._deserialize_json(
             data["TableVisual"]
         )
     if data.get("PivotTableVisual") is not None:
         import capo_quicksight.types.pivot_table_visual
 
         out["pivot_table_visual"] = (
-            capo_quicksight.types.pivot_table_visual.deserialize_json(
+            capo_quicksight.types.pivot_table_visual._deserialize_json(
                 data["PivotTableVisual"]
             )
         )
@@ -313,21 +319,21 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.bar_chart_visual
 
         out["bar_chart_visual"] = (
-            capo_quicksight.types.bar_chart_visual.deserialize_json(
+            capo_quicksight.types.bar_chart_visual._deserialize_json(
                 data["BarChartVisual"]
             )
         )
     if data.get("KPIVisual") is not None:
         import capo_quicksight.types.kpi_visual
 
-        out["kpi_visual"] = capo_quicksight.types.kpi_visual.deserialize_json(
+        out["kpi_visual"] = capo_quicksight.types.kpi_visual._deserialize_json(
             data["KPIVisual"]
         )
     if data.get("PieChartVisual") is not None:
         import capo_quicksight.types.pie_chart_visual
 
         out["pie_chart_visual"] = (
-            capo_quicksight.types.pie_chart_visual.deserialize_json(
+            capo_quicksight.types.pie_chart_visual._deserialize_json(
                 data["PieChartVisual"]
             )
         )
@@ -335,7 +341,7 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.gauge_chart_visual
 
         out["gauge_chart_visual"] = (
-            capo_quicksight.types.gauge_chart_visual.deserialize_json(
+            capo_quicksight.types.gauge_chart_visual._deserialize_json(
                 data["GaugeChartVisual"]
             )
         )
@@ -343,27 +349,31 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.line_chart_visual
 
         out["line_chart_visual"] = (
-            capo_quicksight.types.line_chart_visual.deserialize_json(
+            capo_quicksight.types.line_chart_visual._deserialize_json(
                 data["LineChartVisual"]
             )
         )
     if data.get("HeatMapVisual") is not None:
         import capo_quicksight.types.heat_map_visual
 
-        out["heat_map_visual"] = capo_quicksight.types.heat_map_visual.deserialize_json(
-            data["HeatMapVisual"]
+        out["heat_map_visual"] = (
+            capo_quicksight.types.heat_map_visual._deserialize_json(
+                data["HeatMapVisual"]
+            )
         )
     if data.get("TreeMapVisual") is not None:
         import capo_quicksight.types.tree_map_visual
 
-        out["tree_map_visual"] = capo_quicksight.types.tree_map_visual.deserialize_json(
-            data["TreeMapVisual"]
+        out["tree_map_visual"] = (
+            capo_quicksight.types.tree_map_visual._deserialize_json(
+                data["TreeMapVisual"]
+            )
         )
     if data.get("GeospatialMapVisual") is not None:
         import capo_quicksight.types.geospatial_map_visual
 
         out["geospatial_map_visual"] = (
-            capo_quicksight.types.geospatial_map_visual.deserialize_json(
+            capo_quicksight.types.geospatial_map_visual._deserialize_json(
                 data["GeospatialMapVisual"]
             )
         )
@@ -371,7 +381,7 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.filled_map_visual
 
         out["filled_map_visual"] = (
-            capo_quicksight.types.filled_map_visual.deserialize_json(
+            capo_quicksight.types.filled_map_visual._deserialize_json(
                 data["FilledMapVisual"]
             )
         )
@@ -379,7 +389,7 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.layer_map_visual
 
         out["layer_map_visual"] = (
-            capo_quicksight.types.layer_map_visual.deserialize_json(
+            capo_quicksight.types.layer_map_visual._deserialize_json(
                 data["LayerMapVisual"]
             )
         )
@@ -387,7 +397,7 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.funnel_chart_visual
 
         out["funnel_chart_visual"] = (
-            capo_quicksight.types.funnel_chart_visual.deserialize_json(
+            capo_quicksight.types.funnel_chart_visual._deserialize_json(
                 data["FunnelChartVisual"]
             )
         )
@@ -395,7 +405,7 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.scatter_plot_visual
 
         out["scatter_plot_visual"] = (
-            capo_quicksight.types.scatter_plot_visual.deserialize_json(
+            capo_quicksight.types.scatter_plot_visual._deserialize_json(
                 data["ScatterPlotVisual"]
             )
         )
@@ -403,21 +413,23 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.combo_chart_visual
 
         out["combo_chart_visual"] = (
-            capo_quicksight.types.combo_chart_visual.deserialize_json(
+            capo_quicksight.types.combo_chart_visual._deserialize_json(
                 data["ComboChartVisual"]
             )
         )
     if data.get("BoxPlotVisual") is not None:
         import capo_quicksight.types.box_plot_visual
 
-        out["box_plot_visual"] = capo_quicksight.types.box_plot_visual.deserialize_json(
-            data["BoxPlotVisual"]
+        out["box_plot_visual"] = (
+            capo_quicksight.types.box_plot_visual._deserialize_json(
+                data["BoxPlotVisual"]
+            )
         )
     if data.get("WaterfallVisual") is not None:
         import capo_quicksight.types.waterfall_visual
 
         out["waterfall_visual"] = (
-            capo_quicksight.types.waterfall_visual.deserialize_json(
+            capo_quicksight.types.waterfall_visual._deserialize_json(
                 data["WaterfallVisual"]
             )
         )
@@ -425,7 +437,7 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.histogram_visual
 
         out["histogram_visual"] = (
-            capo_quicksight.types.histogram_visual.deserialize_json(
+            capo_quicksight.types.histogram_visual._deserialize_json(
                 data["HistogramVisual"]
             )
         )
@@ -433,21 +445,21 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.word_cloud_visual
 
         out["word_cloud_visual"] = (
-            capo_quicksight.types.word_cloud_visual.deserialize_json(
+            capo_quicksight.types.word_cloud_visual._deserialize_json(
                 data["WordCloudVisual"]
             )
         )
     if data.get("InsightVisual") is not None:
         import capo_quicksight.types.insight_visual
 
-        out["insight_visual"] = capo_quicksight.types.insight_visual.deserialize_json(
+        out["insight_visual"] = capo_quicksight.types.insight_visual._deserialize_json(
             data["InsightVisual"]
         )
     if data.get("SankeyDiagramVisual") is not None:
         import capo_quicksight.types.sankey_diagram_visual
 
         out["sankey_diagram_visual"] = (
-            capo_quicksight.types.sankey_diagram_visual.deserialize_json(
+            capo_quicksight.types.sankey_diagram_visual._deserialize_json(
                 data["SankeyDiagramVisual"]
             )
         )
@@ -455,46 +467,46 @@ def deserialize_json(data: dict) -> Visual:
         import capo_quicksight.types.custom_content_visual
 
         out["custom_content_visual"] = (
-            capo_quicksight.types.custom_content_visual.deserialize_json(
+            capo_quicksight.types.custom_content_visual._deserialize_json(
                 data["CustomContentVisual"]
             )
         )
     if data.get("EmptyVisual") is not None:
         import capo_quicksight.types.empty_visual
 
-        out["empty_visual"] = capo_quicksight.types.empty_visual.deserialize_json(
+        out["empty_visual"] = capo_quicksight.types.empty_visual._deserialize_json(
             data["EmptyVisual"]
         )
     if data.get("RadarChartVisual") is not None:
         import capo_quicksight.types.radar_chart_visual
 
         out["radar_chart_visual"] = (
-            capo_quicksight.types.radar_chart_visual.deserialize_json(
+            capo_quicksight.types.radar_chart_visual._deserialize_json(
                 data["RadarChartVisual"]
             )
         )
     if data.get("PluginVisual") is not None:
         import capo_quicksight.types.plugin_visual
 
-        out["plugin_visual"] = capo_quicksight.types.plugin_visual.deserialize_json(
+        out["plugin_visual"] = capo_quicksight.types.plugin_visual._deserialize_json(
             data["PluginVisual"]
         )
     return out
 
 
-def redact_sensitive(value: Visual) -> dict[str, Any]:
+def _redact_sensitive(value: Visual) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "table_visual" in value:
         import capo_quicksight.types.table_visual
 
-        out["table_visual"] = capo_quicksight.types.table_visual.redact_sensitive(
+        out["table_visual"] = capo_quicksight.types.table_visual._redact_sensitive(
             value["table_visual"]
         )
     if "pivot_table_visual" in value:
         import capo_quicksight.types.pivot_table_visual
 
         out["pivot_table_visual"] = (
-            capo_quicksight.types.pivot_table_visual.redact_sensitive(
+            capo_quicksight.types.pivot_table_visual._redact_sensitive(
                 value["pivot_table_visual"]
             )
         )
@@ -502,21 +514,21 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.bar_chart_visual
 
         out["bar_chart_visual"] = (
-            capo_quicksight.types.bar_chart_visual.redact_sensitive(
+            capo_quicksight.types.bar_chart_visual._redact_sensitive(
                 value["bar_chart_visual"]
             )
         )
     if "kpi_visual" in value:
         import capo_quicksight.types.kpi_visual
 
-        out["kpi_visual"] = capo_quicksight.types.kpi_visual.redact_sensitive(
+        out["kpi_visual"] = capo_quicksight.types.kpi_visual._redact_sensitive(
             value["kpi_visual"]
         )
     if "pie_chart_visual" in value:
         import capo_quicksight.types.pie_chart_visual
 
         out["pie_chart_visual"] = (
-            capo_quicksight.types.pie_chart_visual.redact_sensitive(
+            capo_quicksight.types.pie_chart_visual._redact_sensitive(
                 value["pie_chart_visual"]
             )
         )
@@ -524,7 +536,7 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.gauge_chart_visual
 
         out["gauge_chart_visual"] = (
-            capo_quicksight.types.gauge_chart_visual.redact_sensitive(
+            capo_quicksight.types.gauge_chart_visual._redact_sensitive(
                 value["gauge_chart_visual"]
             )
         )
@@ -532,27 +544,31 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.line_chart_visual
 
         out["line_chart_visual"] = (
-            capo_quicksight.types.line_chart_visual.redact_sensitive(
+            capo_quicksight.types.line_chart_visual._redact_sensitive(
                 value["line_chart_visual"]
             )
         )
     if "heat_map_visual" in value:
         import capo_quicksight.types.heat_map_visual
 
-        out["heat_map_visual"] = capo_quicksight.types.heat_map_visual.redact_sensitive(
-            value["heat_map_visual"]
+        out["heat_map_visual"] = (
+            capo_quicksight.types.heat_map_visual._redact_sensitive(
+                value["heat_map_visual"]
+            )
         )
     if "tree_map_visual" in value:
         import capo_quicksight.types.tree_map_visual
 
-        out["tree_map_visual"] = capo_quicksight.types.tree_map_visual.redact_sensitive(
-            value["tree_map_visual"]
+        out["tree_map_visual"] = (
+            capo_quicksight.types.tree_map_visual._redact_sensitive(
+                value["tree_map_visual"]
+            )
         )
     if "geospatial_map_visual" in value:
         import capo_quicksight.types.geospatial_map_visual
 
         out["geospatial_map_visual"] = (
-            capo_quicksight.types.geospatial_map_visual.redact_sensitive(
+            capo_quicksight.types.geospatial_map_visual._redact_sensitive(
                 value["geospatial_map_visual"]
             )
         )
@@ -560,7 +576,7 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.filled_map_visual
 
         out["filled_map_visual"] = (
-            capo_quicksight.types.filled_map_visual.redact_sensitive(
+            capo_quicksight.types.filled_map_visual._redact_sensitive(
                 value["filled_map_visual"]
             )
         )
@@ -568,7 +584,7 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.layer_map_visual
 
         out["layer_map_visual"] = (
-            capo_quicksight.types.layer_map_visual.redact_sensitive(
+            capo_quicksight.types.layer_map_visual._redact_sensitive(
                 value["layer_map_visual"]
             )
         )
@@ -576,7 +592,7 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.funnel_chart_visual
 
         out["funnel_chart_visual"] = (
-            capo_quicksight.types.funnel_chart_visual.redact_sensitive(
+            capo_quicksight.types.funnel_chart_visual._redact_sensitive(
                 value["funnel_chart_visual"]
             )
         )
@@ -584,7 +600,7 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.scatter_plot_visual
 
         out["scatter_plot_visual"] = (
-            capo_quicksight.types.scatter_plot_visual.redact_sensitive(
+            capo_quicksight.types.scatter_plot_visual._redact_sensitive(
                 value["scatter_plot_visual"]
             )
         )
@@ -592,21 +608,23 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.combo_chart_visual
 
         out["combo_chart_visual"] = (
-            capo_quicksight.types.combo_chart_visual.redact_sensitive(
+            capo_quicksight.types.combo_chart_visual._redact_sensitive(
                 value["combo_chart_visual"]
             )
         )
     if "box_plot_visual" in value:
         import capo_quicksight.types.box_plot_visual
 
-        out["box_plot_visual"] = capo_quicksight.types.box_plot_visual.redact_sensitive(
-            value["box_plot_visual"]
+        out["box_plot_visual"] = (
+            capo_quicksight.types.box_plot_visual._redact_sensitive(
+                value["box_plot_visual"]
+            )
         )
     if "waterfall_visual" in value:
         import capo_quicksight.types.waterfall_visual
 
         out["waterfall_visual"] = (
-            capo_quicksight.types.waterfall_visual.redact_sensitive(
+            capo_quicksight.types.waterfall_visual._redact_sensitive(
                 value["waterfall_visual"]
             )
         )
@@ -614,7 +632,7 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.histogram_visual
 
         out["histogram_visual"] = (
-            capo_quicksight.types.histogram_visual.redact_sensitive(
+            capo_quicksight.types.histogram_visual._redact_sensitive(
                 value["histogram_visual"]
             )
         )
@@ -622,21 +640,21 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.word_cloud_visual
 
         out["word_cloud_visual"] = (
-            capo_quicksight.types.word_cloud_visual.redact_sensitive(
+            capo_quicksight.types.word_cloud_visual._redact_sensitive(
                 value["word_cloud_visual"]
             )
         )
     if "insight_visual" in value:
         import capo_quicksight.types.insight_visual
 
-        out["insight_visual"] = capo_quicksight.types.insight_visual.redact_sensitive(
+        out["insight_visual"] = capo_quicksight.types.insight_visual._redact_sensitive(
             value["insight_visual"]
         )
     if "sankey_diagram_visual" in value:
         import capo_quicksight.types.sankey_diagram_visual
 
         out["sankey_diagram_visual"] = (
-            capo_quicksight.types.sankey_diagram_visual.redact_sensitive(
+            capo_quicksight.types.sankey_diagram_visual._redact_sensitive(
                 value["sankey_diagram_visual"]
             )
         )
@@ -644,28 +662,28 @@ def redact_sensitive(value: Visual) -> dict[str, Any]:
         import capo_quicksight.types.custom_content_visual
 
         out["custom_content_visual"] = (
-            capo_quicksight.types.custom_content_visual.redact_sensitive(
+            capo_quicksight.types.custom_content_visual._redact_sensitive(
                 value["custom_content_visual"]
             )
         )
     if "empty_visual" in value:
         import capo_quicksight.types.empty_visual
 
-        out["empty_visual"] = capo_quicksight.types.empty_visual.redact_sensitive(
+        out["empty_visual"] = capo_quicksight.types.empty_visual._redact_sensitive(
             value["empty_visual"]
         )
     if "radar_chart_visual" in value:
         import capo_quicksight.types.radar_chart_visual
 
         out["radar_chart_visual"] = (
-            capo_quicksight.types.radar_chart_visual.redact_sensitive(
+            capo_quicksight.types.radar_chart_visual._redact_sensitive(
                 value["radar_chart_visual"]
             )
         )
     if "plugin_visual" in value:
         import capo_quicksight.types.plugin_visual
 
-        out["plugin_visual"] = capo_quicksight.types.plugin_visual.redact_sensitive(
+        out["plugin_visual"] = capo_quicksight.types.plugin_visual._redact_sensitive(
             value["plugin_visual"]
         )
     return out

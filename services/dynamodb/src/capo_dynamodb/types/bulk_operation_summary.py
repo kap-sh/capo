@@ -27,7 +27,7 @@ class BulkOperationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BulkOperationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BulkOperationSummary:
     out: BulkOperationSummary = {}  # type: ignore[typeddict-item]
     if data.get("BulkOperationArn") is not None:
         out["bulk_operation_arn"] = data["BulkOperationArn"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationSummary:
         import capo_dynamodb.types.bulk_operation_status
 
         out["bulk_operation_status"] = (
-            capo_dynamodb.types.bulk_operation_status.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_status._deserialize_aws_json_1_0(
                 data["BulkOperationStatus"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationSummary:
         import capo_dynamodb.types.bulk_operation_start_time
 
         out["start_time"] = (
-            capo_dynamodb.types.bulk_operation_start_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_start_time._deserialize_aws_json_1_0(
                 data["StartTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationSummary:
         import capo_dynamodb.types.bulk_operation_end_time
 
         out["end_time"] = (
-            capo_dynamodb.types.bulk_operation_end_time.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_end_time._deserialize_aws_json_1_0(
                 data["EndTime"]
             )
         )

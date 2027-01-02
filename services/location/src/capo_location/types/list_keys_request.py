@@ -19,7 +19,7 @@ class ListKeysRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListKeysRequest) -> dict:
+def _serialize_json(value: ListKeysRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -28,7 +28,7 @@ def serialize_json(value: ListKeysRequest) -> dict:
     if "filter" in value:
         import capo_location.types.api_key_filter
 
-        out["Filter"] = capo_location.types.api_key_filter.serialize_json(
+        out["Filter"] = capo_location.types.api_key_filter._serialize_json(
             value["filter"]
         )
     return out

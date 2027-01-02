@@ -11,20 +11,20 @@ AwsEcsTaskDefinitionInferenceAcceleratorsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEcsTaskDefinitionInferenceAcceleratorsList) -> list:
+def _serialize_json(value: AwsEcsTaskDefinitionInferenceAcceleratorsList) -> list:
     import capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> AwsEcsTaskDefinitionInferenceAcceleratorsList:
+def _deserialize_json(data: list) -> AwsEcsTaskDefinitionInferenceAcceleratorsList:
     import capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_details
 
     out: AwsEcsTaskDefinitionInferenceAcceleratorsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> AwsEcsTaskDefinitionInferenceAcceleratorsLis
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_inference_accelerators_details._deserialize_json(
                 item
             )
         )

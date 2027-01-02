@@ -16,7 +16,7 @@ class Authorization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Authorization) -> dict:
+def _serialize_json(value: Authorization) -> dict:
     out: dict = {}
     if "cdn_identifier_secret" in value:
         out["cdnIdentifierSecret"] = value["cdn_identifier_secret"]
@@ -25,7 +25,7 @@ def serialize_json(value: Authorization) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Authorization:
+def _deserialize_json(data: dict) -> Authorization:
     out: Authorization = {}  # type: ignore[typeddict-item]
     if data.get("cdnIdentifierSecret") is not None:
         out["cdn_identifier_secret"] = data["cdnIdentifierSecret"]

@@ -42,7 +42,7 @@ class ReservedElasticsearchInstanceOffering(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReservedElasticsearchInstanceOffering:
+def _deserialize_json(data: dict) -> ReservedElasticsearchInstanceOffering:
     out: ReservedElasticsearchInstanceOffering = {}  # type: ignore[typeddict-item]
     if data.get("ReservedElasticsearchInstanceOfferingId") is not None:
         out["reserved_elasticsearch_instance_offering_id"] = data[
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ReservedElasticsearchInstanceOffering:
         import capo_elasticsearch_service.types.es_partition_instance_type
 
         out["elasticsearch_instance_type"] = (
-            capo_elasticsearch_service.types.es_partition_instance_type.deserialize_json(
+            capo_elasticsearch_service.types.es_partition_instance_type._deserialize_json(
                 data["ElasticsearchInstanceType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ReservedElasticsearchInstanceOffering:
         import capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option
 
         out["payment_option"] = (
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option.deserialize_json(
+            capo_elasticsearch_service.types.reserved_elasticsearch_instance_payment_option._deserialize_json(
                 data["PaymentOption"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> ReservedElasticsearchInstanceOffering:
         import capo_elasticsearch_service.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_elasticsearch_service.types.recurring_charge_list.deserialize_json(
+            capo_elasticsearch_service.types.recurring_charge_list._deserialize_json(
                 data["RecurringCharges"]
             )
         )

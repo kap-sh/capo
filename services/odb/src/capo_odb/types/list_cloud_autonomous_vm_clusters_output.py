@@ -18,7 +18,7 @@ class ListCloudAutonomousVmClustersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListCloudAutonomousVmClustersOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListCloudAutonomousVmClustersOutput:
     out: ListCloudAutonomousVmClustersOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListCloudAutonomousVmClustersOutput:
         import capo_odb.types.cloud_autonomous_vm_cluster_list
 
         out["cloud_autonomous_vm_clusters"] = (
-            capo_odb.types.cloud_autonomous_vm_cluster_list.deserialize_aws_json_1_0(
+            capo_odb.types.cloud_autonomous_vm_cluster_list._deserialize_aws_json_1_0(
                 data["cloudAutonomousVmClusters"]
             )
         )

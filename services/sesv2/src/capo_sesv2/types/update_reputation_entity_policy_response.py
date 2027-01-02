@@ -8,6 +8,6 @@ class UpdateReputationEntityPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateReputationEntityPolicyResponse:
+def _deserialize_json(data: dict) -> UpdateReputationEntityPolicyResponse:
     out: UpdateReputationEntityPolicyResponse = {}  # type: ignore[typeddict-item]
     return out

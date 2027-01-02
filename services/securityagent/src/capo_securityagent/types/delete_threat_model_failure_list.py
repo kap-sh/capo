@@ -11,7 +11,7 @@ DeleteThreatModelFailureList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeleteThreatModelFailureList:
+def _deserialize_json(data: list) -> DeleteThreatModelFailureList:
     import capo_securityagent.types.delete_threat_model_failure
 
     out: DeleteThreatModelFailureList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DeleteThreatModelFailureList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.delete_threat_model_failure.deserialize_json(item)
+            capo_securityagent.types.delete_threat_model_failure._deserialize_json(item)
         )
     return out

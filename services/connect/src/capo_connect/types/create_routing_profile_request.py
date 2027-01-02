@@ -46,7 +46,7 @@ class CreateRoutingProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRoutingProfileRequest) -> dict:
+def _serialize_json(value: CreateRoutingProfileRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Description"] = value["description"]
@@ -55,7 +55,7 @@ def serialize_json(value: CreateRoutingProfileRequest) -> dict:
         import capo_connect.types.routing_profile_queue_config_list
 
         out["QueueConfigs"] = (
-            capo_connect.types.routing_profile_queue_config_list.serialize_json(
+            capo_connect.types.routing_profile_queue_config_list._serialize_json(
                 value["queue_configs"]
             )
         )
@@ -63,24 +63,24 @@ def serialize_json(value: CreateRoutingProfileRequest) -> dict:
         import capo_connect.types.routing_profile_manual_assignment_queue_config_list
 
         out["ManualAssignmentQueueConfigs"] = (
-            capo_connect.types.routing_profile_manual_assignment_queue_config_list.serialize_json(
+            capo_connect.types.routing_profile_manual_assignment_queue_config_list._serialize_json(
                 value["manual_assignment_queue_configs"]
             )
         )
     import capo_connect.types.media_concurrencies
 
-    out["MediaConcurrencies"] = capo_connect.types.media_concurrencies.serialize_json(
+    out["MediaConcurrencies"] = capo_connect.types.media_concurrencies._serialize_json(
         value["media_concurrencies"]
     )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     if "agent_availability_timer" in value:
         import capo_connect.types.agent_availability_timer
 
         out["AgentAvailabilityTimer"] = (
-            capo_connect.types.agent_availability_timer.serialize_json(
+            capo_connect.types.agent_availability_timer._serialize_json(
                 value["agent_availability_timer"]
             )
         )

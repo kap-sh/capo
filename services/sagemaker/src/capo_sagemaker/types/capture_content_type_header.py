@@ -21,13 +21,13 @@ class CaptureContentTypeHeader(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CaptureContentTypeHeader) -> dict:
+def _serialize_aws_json_1_1(value: CaptureContentTypeHeader) -> dict:
     out: dict = {}
     if "csv_content_types" in value:
         import capo_sagemaker.types.csv_content_types
 
         out["CsvContentTypes"] = (
-            capo_sagemaker.types.csv_content_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.csv_content_types._serialize_aws_json_1_1(
                 value["csv_content_types"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: CaptureContentTypeHeader) -> dict:
         import capo_sagemaker.types.json_content_types
 
         out["JsonContentTypes"] = (
-            capo_sagemaker.types.json_content_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.json_content_types._serialize_aws_json_1_1(
                 value["json_content_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CaptureContentTypeHeader:
+def _deserialize_aws_json_1_1(data: dict) -> CaptureContentTypeHeader:
     out: CaptureContentTypeHeader = {}  # type: ignore[typeddict-item]
     if data.get("CsvContentTypes") is not None:
         import capo_sagemaker.types.csv_content_types
 
         out["csv_content_types"] = (
-            capo_sagemaker.types.csv_content_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.csv_content_types._deserialize_aws_json_1_1(
                 data["CsvContentTypes"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> CaptureContentTypeHeader:
         import capo_sagemaker.types.json_content_types
 
         out["json_content_types"] = (
-            capo_sagemaker.types.json_content_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.json_content_types._deserialize_aws_json_1_1(
                 data["JsonContentTypes"]
             )
         )

@@ -22,18 +22,18 @@ class DeleteTagsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteTagsInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteTagsInput) -> dict:
     out: dict = {}
     import capo_machine_learning.types.tag_key_list
 
-    out["TagKeys"] = capo_machine_learning.types.tag_key_list.serialize_aws_json_1_1(
+    out["TagKeys"] = capo_machine_learning.types.tag_key_list._serialize_aws_json_1_1(
         value["tag_keys"]
     )
     out["ResourceId"] = value["resource_id"]
     import capo_machine_learning.types.taggable_resource_type
 
     out["ResourceType"] = (
-        capo_machine_learning.types.taggable_resource_type.serialize_aws_json_1_1(
+        capo_machine_learning.types.taggable_resource_type._serialize_aws_json_1_1(
             value["resource_type"]
         )
     )

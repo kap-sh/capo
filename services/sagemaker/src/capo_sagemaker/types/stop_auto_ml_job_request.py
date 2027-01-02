@@ -14,7 +14,7 @@ class StopAutoMLJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopAutoMLJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopAutoMLJobRequest) -> dict:
     out: dict = {}
     if "auto_ml_job_name" in value:
         out["AutoMLJobName"] = value["auto_ml_job_name"]

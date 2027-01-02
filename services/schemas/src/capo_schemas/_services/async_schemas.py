@@ -195,7 +195,7 @@ class AsyncschemasClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncschemasClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -278,7 +278,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDiscoverer")
         )
         input_: capo_schemas.types.create_discoverer_request.CreateDiscovererRequest = {}
@@ -341,7 +341,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegistry")
         )
         input_: capo_schemas.types.create_registry_request.CreateRegistryRequest = {
@@ -408,7 +408,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSchema")
         )
         input_: capo_schemas.types.create_schema_request.CreateSchemaRequest = {
@@ -466,7 +466,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDiscoverer")
         )
         input_: capo_schemas.types.delete_discoverer_request.DeleteDiscovererRequest = {
@@ -515,7 +515,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegistry")
         )
         input_: capo_schemas.types.delete_registry_request.DeleteRegistryRequest = {
@@ -564,7 +564,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_schemas.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {}
@@ -615,7 +615,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchema")
         )
         input_: capo_schemas.types.delete_schema_request.DeleteSchemaRequest = {
@@ -669,7 +669,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSchemaVersion")
         )
         input_: capo_schemas.types.delete_schema_version_request.DeleteSchemaVersionRequest = {
@@ -730,7 +730,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCodeBinding")
         )
         input_: capo_schemas.types.describe_code_binding_request.DescribeCodeBindingRequest = {
@@ -859,7 +859,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDiscoverer")
         )
         input_: capo_schemas.types.describe_discoverer_request.DescribeDiscovererRequest = {
@@ -910,7 +910,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegistry")
         )
         input_: capo_schemas.types.describe_registry_request.DescribeRegistryRequest = {
@@ -965,7 +965,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSchema")
         )
         input_: capo_schemas.types.describe_schema_request.DescribeSchemaRequest = {
@@ -1025,7 +1025,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportSchema")
         )
         input_: capo_schemas.types.export_schema_request.ExportSchemaRequest = {
@@ -1087,7 +1087,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCodeBindingSource")
         )
         input_: capo_schemas.types.get_code_binding_source_request.GetCodeBindingSourceRequest = {
@@ -1147,7 +1147,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDiscoveredSchema")
         )
         input_: capo_schemas.types.get_discovered_schema_request.GetDiscoveredSchemaRequest = {}
@@ -1200,7 +1200,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_schemas.types.get_resource_policy_request.GetResourcePolicyRequest = {}
@@ -1255,7 +1255,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDiscoverers")
         )
         input_: capo_schemas.types.list_discoverers_request.ListDiscoverersRequest = {}
@@ -1342,7 +1342,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegistries")
         )
         input_: capo_schemas.types.list_registries_request.ListRegistriesRequest = {}
@@ -1429,7 +1429,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemas")
         )
         input_: capo_schemas.types.list_schemas_request.ListSchemasRequest = {
@@ -1517,7 +1517,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemaVersions")
         )
         input_: capo_schemas.types.list_schema_versions_request.ListSchemaVersionsRequest = {
@@ -1601,7 +1601,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_schemas.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1659,7 +1659,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutCodeBinding")
         )
         input_: capo_schemas.types.put_code_binding_request.PutCodeBindingRequest = {
@@ -1721,7 +1721,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_schemas.types.put_resource_policy_request.PutResourcePolicyRequest = {}
@@ -1780,7 +1780,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchSchemas")
         )
         input_: capo_schemas.types.search_schemas_request.SearchSchemasRequest = {
@@ -1863,7 +1863,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDiscoverer")
         )
         input_: capo_schemas.types.start_discoverer_request.StartDiscovererRequest = {
@@ -1914,7 +1914,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopDiscoverer")
         )
         input_: capo_schemas.types.stop_discoverer_request.StopDiscovererRequest = {
@@ -1963,7 +1963,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_schemas.types.tag_resource_request.TagResourceRequest = {
@@ -2016,7 +2016,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_schemas.types.untag_resource_request.UntagResourceRequest = {
@@ -2075,7 +2075,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDiscoverer")
         )
         input_: capo_schemas.types.update_discoverer_request.UpdateDiscovererRequest = {
@@ -2134,7 +2134,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegistry")
         )
         input_: capo_schemas.types.update_registry_request.UpdateRegistryRequest = {
@@ -2202,7 +2202,7 @@ class AsyncschemasClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSchema")
         )
         input_: capo_schemas.types.update_schema_request.UpdateSchemaRequest = {

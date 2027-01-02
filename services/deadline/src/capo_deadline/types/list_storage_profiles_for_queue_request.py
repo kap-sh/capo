@@ -23,6 +23,6 @@ class ListStorageProfilesForQueueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListStorageProfilesForQueueRequest) -> dict:
+def _serialize_json(value: ListStorageProfilesForQueueRequest) -> dict:
     out: dict = {}
     return out

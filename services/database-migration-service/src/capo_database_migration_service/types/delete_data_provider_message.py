@@ -14,7 +14,7 @@ class DeleteDataProviderMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteDataProviderMessage) -> dict:
+def _serialize_aws_json_1_1(value: DeleteDataProviderMessage) -> dict:
     out: dict = {}
     out["DataProviderIdentifier"] = value["data_provider_identifier"]
     return out

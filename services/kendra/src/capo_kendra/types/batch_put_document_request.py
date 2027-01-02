@@ -25,21 +25,21 @@ class BatchPutDocumentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchPutDocumentRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchPutDocumentRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
     import capo_kendra.types.document_list
 
-    out["Documents"] = capo_kendra.types.document_list.serialize_aws_json_1_1(
+    out["Documents"] = capo_kendra.types.document_list._serialize_aws_json_1_1(
         value["documents"]
     )
     if "custom_document_enrichment_configuration" in value:
         import capo_kendra.types.custom_document_enrichment_configuration
 
         out["CustomDocumentEnrichmentConfiguration"] = (
-            capo_kendra.types.custom_document_enrichment_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.custom_document_enrichment_configuration._serialize_aws_json_1_1(
                 value["custom_document_enrichment_configuration"]
             )
         )

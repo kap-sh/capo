@@ -11,12 +11,12 @@ ProvenanceLinkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProvenanceLinkList:
+def _deserialize_json(data: list) -> ProvenanceLinkList:
     import capo_agent_discovery.types.provenance_link
 
     out: ProvenanceLinkList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_agent_discovery.types.provenance_link.deserialize_json(item))
+        out.append(capo_agent_discovery.types.provenance_link._deserialize_json(item))
     return out

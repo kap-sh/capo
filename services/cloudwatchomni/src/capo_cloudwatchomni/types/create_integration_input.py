@@ -33,11 +33,11 @@ class CreateIntegrationInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateIntegrationInput) -> dict:
+def _serialize_cbor(value: CreateIntegrationInput) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.integration_type
 
-    out["integrationType"] = capo_cloudwatchomni.types.integration_type.serialize_cbor(
+    out["integrationType"] = capo_cloudwatchomni.types.integration_type._serialize_cbor(
         value["integration_type"]
     )
     out["name"] = value["name"]
@@ -45,7 +45,7 @@ def serialize_cbor(value: CreateIntegrationInput) -> dict:
         import capo_cloudwatchomni.types.integration_credential
 
         out["credential"] = (
-            capo_cloudwatchomni.types.integration_credential.serialize_cbor(
+            capo_cloudwatchomni.types.integration_credential._serialize_cbor(
                 value["credential"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_cbor(value: CreateIntegrationInput) -> dict:
         import capo_cloudwatchomni.types.string_map
 
         out["integrationAttributes"] = (
-            capo_cloudwatchomni.types.string_map.serialize_cbor(
+            capo_cloudwatchomni.types.string_map._serialize_cbor(
                 value["integration_attributes"]
             )
         )
@@ -62,19 +62,19 @@ def serialize_cbor(value: CreateIntegrationInput) -> dict:
     if "tags" in value:
         import capo_cloudwatchomni.types.tag_map
 
-        out["tags"] = capo_cloudwatchomni.types.tag_map.serialize_cbor(value["tags"])
+        out["tags"] = capo_cloudwatchomni.types.tag_map._serialize_cbor(value["tags"])
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     return out
 
 
-def redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "credential" in value:
         import capo_cloudwatchomni.types.integration_credential
 
         out["credential"] = (
-            capo_cloudwatchomni.types.integration_credential.redact_sensitive(
+            capo_cloudwatchomni.types.integration_credential._redact_sensitive(
                 value["credential"]
             )
         )

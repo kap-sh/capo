@@ -20,6 +20,6 @@ class DisassociateSbomFromPackageVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateSbomFromPackageVersionRequest) -> dict:
+def _serialize_json(value: DisassociateSbomFromPackageVersionRequest) -> dict:
     out: dict = {}
     return out

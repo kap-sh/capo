@@ -22,20 +22,20 @@ class UpdateServiceEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateServiceEnvironmentRequest) -> dict:
+def _serialize_json(value: UpdateServiceEnvironmentRequest) -> dict:
     out: dict = {}
     if "service_environment" in value:
         out["serviceEnvironment"] = value["service_environment"]
     if "state" in value:
         import capo_batch.types.service_environment_state
 
-        out["state"] = capo_batch.types.service_environment_state.serialize_json(
+        out["state"] = capo_batch.types.service_environment_state._serialize_json(
             value["state"]
         )
     if "capacity_limits" in value:
         import capo_batch.types.capacity_limits
 
-        out["capacityLimits"] = capo_batch.types.capacity_limits.serialize_json(
+        out["capacityLimits"] = capo_batch.types.capacity_limits._serialize_json(
             value["capacity_limits"]
         )
     return out

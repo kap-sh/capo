@@ -21,7 +21,7 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: Certificate, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -33,7 +33,7 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> Certificate:
+def _deserialize_query(el: Element) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     child_certificate_arn = el.find("CertificateArn")
     if child_certificate_arn is not None:

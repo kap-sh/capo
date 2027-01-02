@@ -58,12 +58,12 @@ PaymentProviderConfigurationOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PaymentProviderConfigurationOutput:
+def _deserialize_json(data: dict) -> PaymentProviderConfigurationOutput:
     if data.get("coinbaseCdpConfiguration") is not None:
         import capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_output
 
         return {
-            "coinbaseCdpConfiguration": capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_output.deserialize_json(
+            "coinbaseCdpConfiguration": capo_bedrock_agentcore_control.types.coinbase_cdp_configuration_output._deserialize_json(
                 data["coinbaseCdpConfiguration"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PaymentProviderConfigurationOutput:
         import capo_bedrock_agentcore_control.types.stripe_privy_configuration_output
 
         return {
-            "stripePrivyConfiguration": capo_bedrock_agentcore_control.types.stripe_privy_configuration_output.deserialize_json(
+            "stripePrivyConfiguration": capo_bedrock_agentcore_control.types.stripe_privy_configuration_output._deserialize_json(
                 data["stripePrivyConfiguration"]
             )
         }
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> PaymentProviderConfigurationOutput:
         import capo_bedrock_agentcore_control.types.stripe_configuration_output
 
         return {
-            "stripeConfiguration": capo_bedrock_agentcore_control.types.stripe_configuration_output.deserialize_json(
+            "stripeConfiguration": capo_bedrock_agentcore_control.types.stripe_configuration_output._deserialize_json(
                 data["stripeConfiguration"]
             )
         }
@@ -87,7 +87,7 @@ def deserialize_json(data: dict) -> PaymentProviderConfigurationOutput:
         import capo_bedrock_agentcore_control.types.pay_pal_configuration_output
 
         return {
-            "payPalConfiguration": capo_bedrock_agentcore_control.types.pay_pal_configuration_output.deserialize_json(
+            "payPalConfiguration": capo_bedrock_agentcore_control.types.pay_pal_configuration_output._deserialize_json(
                 data["payPalConfiguration"]
             )
         }
@@ -95,7 +95,7 @@ def deserialize_json(data: dict) -> PaymentProviderConfigurationOutput:
         import capo_bedrock_agentcore_control.types.amazon_pay_configuration_output
 
         return {
-            "amazonPayConfiguration": capo_bedrock_agentcore_control.types.amazon_pay_configuration_output.deserialize_json(
+            "amazonPayConfiguration": capo_bedrock_agentcore_control.types.amazon_pay_configuration_output._deserialize_json(
                 data["amazonPayConfiguration"]
             )
         }

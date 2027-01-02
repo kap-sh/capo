@@ -17,13 +17,13 @@ class CampaignAssetExportFailureReason(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CampaignAssetExportFailureReason:
+def _deserialize_cbor(data: dict) -> CampaignAssetExportFailureReason:
     out: CampaignAssetExportFailureReason = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         import capo_partnercentral_marketing.types.campaign_asset_export_failure_code
 
         out["code"] = (
-            capo_partnercentral_marketing.types.campaign_asset_export_failure_code.deserialize_cbor(
+            capo_partnercentral_marketing.types.campaign_asset_export_failure_code._deserialize_cbor(
                 data["Code"]
             )
         )

@@ -8,6 +8,6 @@ class DeleteLicenseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteLicenseConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteLicenseConfigurationResponse:
     out: DeleteLicenseConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

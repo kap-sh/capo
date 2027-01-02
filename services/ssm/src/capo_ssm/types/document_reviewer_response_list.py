@@ -11,7 +11,7 @@ DocumentReviewerResponseList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DocumentReviewerResponseList:
+def _deserialize_aws_json_1_1(data: list) -> DocumentReviewerResponseList:
     import capo_ssm.types.document_reviewer_response_source
 
     out: DocumentReviewerResponseList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> DocumentReviewerResponseList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.document_reviewer_response_source.deserialize_aws_json_1_1(
+            capo_ssm.types.document_reviewer_response_source._deserialize_aws_json_1_1(
                 item
             )
         )

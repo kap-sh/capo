@@ -17,27 +17,27 @@ class ExternalFilteringConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalFilteringConfiguration) -> dict:
+def _serialize_json(value: ExternalFilteringConfiguration) -> dict:
     out: dict = {}
     import capo_lakeformation.types.enable_status
 
-    out["Status"] = capo_lakeformation.types.enable_status.serialize_json(
+    out["Status"] = capo_lakeformation.types.enable_status._serialize_json(
         value["status"]
     )
     import capo_lakeformation.types.scope_targets
 
-    out["AuthorizedTargets"] = capo_lakeformation.types.scope_targets.serialize_json(
+    out["AuthorizedTargets"] = capo_lakeformation.types.scope_targets._serialize_json(
         value["authorized_targets"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> ExternalFilteringConfiguration:
+def _deserialize_json(data: dict) -> ExternalFilteringConfiguration:
     out: ExternalFilteringConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_lakeformation.types.enable_status
 
-        out["status"] = capo_lakeformation.types.enable_status.deserialize_json(
+        out["status"] = capo_lakeformation.types.enable_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ExternalFilteringConfiguration:
         import capo_lakeformation.types.scope_targets
 
         out["authorized_targets"] = (
-            capo_lakeformation.types.scope_targets.deserialize_json(
+            capo_lakeformation.types.scope_targets._deserialize_json(
                 data["AuthorizedTargets"]
             )
         )

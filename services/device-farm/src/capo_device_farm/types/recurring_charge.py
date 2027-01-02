@@ -19,19 +19,19 @@ class RecurringCharge(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RecurringCharge:
+def _deserialize_aws_json_1_1(data: dict) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     if data.get("cost") is not None:
         import capo_device_farm.types.monetary_amount
 
-        out["cost"] = capo_device_farm.types.monetary_amount.deserialize_aws_json_1_1(
+        out["cost"] = capo_device_farm.types.monetary_amount._deserialize_aws_json_1_1(
             data["cost"]
         )
     if data.get("frequency") is not None:
         import capo_device_farm.types.recurring_charge_frequency
 
         out["frequency"] = (
-            capo_device_farm.types.recurring_charge_frequency.deserialize_aws_json_1_1(
+            capo_device_farm.types.recurring_charge_frequency._deserialize_aws_json_1_1(
                 data["frequency"]
             )
         )

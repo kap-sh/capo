@@ -21,13 +21,13 @@ class Authentication(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Authentication:
+def _deserialize_query(el: Element) -> Authentication:
     out: Authentication = {}  # type: ignore[typeddict-item]
     child_type = el.find("Type")
     if child_type is not None:
         import capo_elasticache.types.authentication_type
 
-        out["type"] = capo_elasticache.types.authentication_type.deserialize_query(
+        out["type"] = capo_elasticache.types.authentication_type._deserialize_query(
             child_type
         )
     child_password_count = el.find("PasswordCount")

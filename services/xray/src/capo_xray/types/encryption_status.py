@@ -9,5 +9,5 @@ EncryptionStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EncryptionStatus:
+def _deserialize_json(data: str) -> EncryptionStatus:
     return cast(EncryptionStatus, data)

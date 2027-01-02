@@ -22,6 +22,6 @@ class ListAgentOrganizationalReportsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAgentOrganizationalReportsRequest) -> dict:
+def _serialize_json(value: ListAgentOrganizationalReportsRequest) -> dict:
     out: dict = {}
     return out

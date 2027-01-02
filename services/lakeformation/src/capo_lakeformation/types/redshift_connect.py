@@ -14,25 +14,25 @@ class RedshiftConnect(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftConnect) -> dict:
+def _serialize_json(value: RedshiftConnect) -> dict:
     out: dict = {}
     import capo_lakeformation.types.service_authorization
 
     out["Authorization"] = (
-        capo_lakeformation.types.service_authorization.serialize_json(
+        capo_lakeformation.types.service_authorization._serialize_json(
             value["authorization"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftConnect:
+def _deserialize_json(data: dict) -> RedshiftConnect:
     out: RedshiftConnect = {}  # type: ignore[typeddict-item]
     if data.get("Authorization") is not None:
         import capo_lakeformation.types.service_authorization
 
         out["authorization"] = (
-            capo_lakeformation.types.service_authorization.deserialize_json(
+            capo_lakeformation.types.service_authorization._deserialize_json(
                 data["Authorization"]
             )
         )

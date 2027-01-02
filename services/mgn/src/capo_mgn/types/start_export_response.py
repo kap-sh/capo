@@ -14,23 +14,23 @@ class StartExportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartExportResponse:
+def _deserialize_json(data: dict) -> StartExportResponse:
     out: StartExportResponse = {}  # type: ignore[typeddict-item]
     if data.get("exportTask") is not None:
         import capo_mgn.types.export_task
 
-        out["export_task"] = capo_mgn.types.export_task.deserialize_json(
+        out["export_task"] = capo_mgn.types.export_task._deserialize_json(
             data["exportTask"]
         )
     return out
 
 
-def redact_sensitive(value: StartExportResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartExportResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "export_task" in value:
         import capo_mgn.types.export_task
 
-        out["export_task"] = capo_mgn.types.export_task.redact_sensitive(
+        out["export_task"] = capo_mgn.types.export_task._redact_sensitive(
             value["export_task"]
         )
     return out

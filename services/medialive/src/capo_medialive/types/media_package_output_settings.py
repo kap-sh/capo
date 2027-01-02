@@ -16,26 +16,26 @@ class MediaPackageOutputSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaPackageOutputSettings) -> dict:
+def _serialize_json(value: MediaPackageOutputSettings) -> dict:
     out: dict = {}
     if "media_package_v2_destination_settings" in value:
         import capo_medialive.types.media_package_v2_destination_settings
 
         out["mediaPackageV2DestinationSettings"] = (
-            capo_medialive.types.media_package_v2_destination_settings.serialize_json(
+            capo_medialive.types.media_package_v2_destination_settings._serialize_json(
                 value["media_package_v2_destination_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaPackageOutputSettings:
+def _deserialize_json(data: dict) -> MediaPackageOutputSettings:
     out: MediaPackageOutputSettings = {}  # type: ignore[typeddict-item]
     if data.get("mediaPackageV2DestinationSettings") is not None:
         import capo_medialive.types.media_package_v2_destination_settings
 
         out["media_package_v2_destination_settings"] = (
-            capo_medialive.types.media_package_v2_destination_settings.deserialize_json(
+            capo_medialive.types.media_package_v2_destination_settings._deserialize_json(
                 data["mediaPackageV2DestinationSettings"]
             )
         )

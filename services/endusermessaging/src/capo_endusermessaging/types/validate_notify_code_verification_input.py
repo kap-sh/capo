@@ -22,7 +22,7 @@ class ValidateNotifyCodeVerificationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidateNotifyCodeVerificationInput) -> dict:
+def _serialize_json(value: ValidateNotifyCodeVerificationInput) -> dict:
     out: dict = {}
     out["destinationIdentity"] = value["destination_identity"]
     if "reference_id" in value:
@@ -31,7 +31,7 @@ def serialize_json(value: ValidateNotifyCodeVerificationInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ValidateNotifyCodeVerificationInput) -> dict[str, Any]:
+def _redact_sensitive(value: ValidateNotifyCodeVerificationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_identity" in value:
         out["destination_identity"] = "*** Sensitive Data Redacted ***"

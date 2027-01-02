@@ -11,13 +11,13 @@ ServicePeriodTypeList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServicePeriodTypeList) -> list:
+def _serialize_aws_json_1_0(value: ServicePeriodTypeList) -> list:
     import capo_partnercentral_channel.types.service_period_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_channel.types.service_period_type.serialize_aws_json_1_0(
+            capo_partnercentral_channel.types.service_period_type._serialize_aws_json_1_0(
                 item
             )
         )

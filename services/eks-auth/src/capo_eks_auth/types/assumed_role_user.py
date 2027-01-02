@@ -11,7 +11,7 @@ class AssumedRoleUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssumedRoleUser:
+def _deserialize_json(data: dict) -> AssumedRoleUser:
     out: AssumedRoleUser = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

@@ -21,13 +21,13 @@ class DisposePackageVersionsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DisposePackageVersionsResult:
+def _deserialize_json(data: dict) -> DisposePackageVersionsResult:
     out: DisposePackageVersionsResult = {}  # type: ignore[typeddict-item]
     if data.get("successfulVersions") is not None:
         import capo_codeartifact.types.successful_package_version_info_map
 
         out["successful_versions"] = (
-            capo_codeartifact.types.successful_package_version_info_map.deserialize_json(
+            capo_codeartifact.types.successful_package_version_info_map._deserialize_json(
                 data["successfulVersions"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> DisposePackageVersionsResult:
         import capo_codeartifact.types.package_version_error_map
 
         out["failed_versions"] = (
-            capo_codeartifact.types.package_version_error_map.deserialize_json(
+            capo_codeartifact.types.package_version_error_map._deserialize_json(
                 data["failedVersions"]
             )
         )

@@ -26,7 +26,7 @@ class UpdateUserProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateUserProfileOutput:
+def _deserialize_json(data: dict) -> UpdateUserProfileOutput:
     out: UpdateUserProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -35,30 +35,30 @@ def deserialize_json(data: dict) -> UpdateUserProfileOutput:
     if data.get("type") is not None:
         import capo_datazone.types.user_profile_type
 
-        out["type"] = capo_datazone.types.user_profile_type.deserialize_json(
+        out["type"] = capo_datazone.types.user_profile_type._deserialize_json(
             data["type"]
         )
     if data.get("status") is not None:
         import capo_datazone.types.user_profile_status
 
-        out["status"] = capo_datazone.types.user_profile_status.deserialize_json(
+        out["status"] = capo_datazone.types.user_profile_status._deserialize_json(
             data["status"]
         )
     if data.get("details") is not None:
         import capo_datazone.types.user_profile_details
 
-        out["details"] = capo_datazone.types.user_profile_details.deserialize_json(
+        out["details"] = capo_datazone.types.user_profile_details._deserialize_json(
             data["details"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateUserProfileOutput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateUserProfileOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "details" in value:
         import capo_datazone.types.user_profile_details
 
-        out["details"] = capo_datazone.types.user_profile_details.redact_sensitive(
+        out["details"] = capo_datazone.types.user_profile_details._redact_sensitive(
             value["details"]
         )
     return out

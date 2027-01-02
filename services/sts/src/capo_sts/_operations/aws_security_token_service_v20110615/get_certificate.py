@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "MalformedCertificateSigningRequestException":
-            raise capo_sts.errors.malformed_certificate_signing_request_exception.MalformedCertificateSigningRequestException.from_query(
+            raise capo_sts.errors.malformed_certificate_signing_request_exception.MalformedCertificateSigningRequestException._from_query(
                 error_el, message, response=response
             )
         case "RegionalSignerUnavailableException":
-            raise capo_sts.errors.regional_signer_unavailable_exception.RegionalSignerUnavailableException.from_query(
+            raise capo_sts.errors.regional_signer_unavailable_exception.RegionalSignerUnavailableException._from_query(
                 error_el, message, response=response
             )
         case "SignerNotConfiguredException":
-            raise capo_sts.errors.signer_not_configured_exception.SignerNotConfiguredException.from_query(
+            raise capo_sts.errors.signer_not_configured_exception.SignerNotConfiguredException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -59,7 +59,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("GetCertificateResult")
     out: capo_sts.types.get_certificate_response.GetCertificateResponse = (
-        capo_sts.types.get_certificate_response.deserialize_query(
+        capo_sts.types.get_certificate_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -72,7 +72,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("GetCertificateResult")
     out: capo_sts.types.get_certificate_response.GetCertificateResponse = (
-        capo_sts.types.get_certificate_response.deserialize_query(
+        capo_sts.types.get_certificate_response._deserialize_query(
             result if result is not None else root
         )
     )
@@ -134,7 +134,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "GetCertificate"))
     pairs.append(("Version", "2011-06-15"))
-    capo_sts.types.get_certificate_request.serialize_query(input_, pairs, "")
+    capo_sts.types.get_certificate_request._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

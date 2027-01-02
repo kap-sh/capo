@@ -16,12 +16,12 @@ class DescribeIndexPoliciesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeIndexPoliciesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeIndexPoliciesRequest) -> dict:
     out: dict = {}
     import capo_cloudwatch_logs.types.describe_index_policies_log_group_identifiers
 
     out["logGroupIdentifiers"] = (
-        capo_cloudwatch_logs.types.describe_index_policies_log_group_identifiers.serialize_aws_json_1_1(
+        capo_cloudwatch_logs.types.describe_index_policies_log_group_identifiers._serialize_aws_json_1_1(
             value["log_group_identifiers"]
         )
     )

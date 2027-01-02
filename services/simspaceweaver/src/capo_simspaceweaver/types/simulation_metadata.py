@@ -30,7 +30,7 @@ class SimulationMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SimulationMetadata:
+def _deserialize_json(data: dict) -> SimulationMetadata:
     out: SimulationMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> SimulationMetadata:
     if data.get("CreationTime") is not None:
         import capo_simspaceweaver.types.timestamp
 
-        out["creation_time"] = capo_simspaceweaver.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_simspaceweaver.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("Status") is not None:

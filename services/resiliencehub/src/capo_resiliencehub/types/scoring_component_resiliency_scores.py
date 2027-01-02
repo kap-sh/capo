@@ -13,7 +13,7 @@ ScoringComponentResiliencyScores: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScoringComponentResiliencyScores:
+def _deserialize_json(data: dict) -> ScoringComponentResiliencyScores:
     out: ScoringComponentResiliencyScores = {}
     for key, value in data.items():
         import capo_resiliencehub.types.resiliency_score_type
@@ -22,8 +22,8 @@ def deserialize_json(data: dict) -> ScoringComponentResiliencyScores:
             continue
         import capo_resiliencehub.types.scoring_component_resiliency_score
 
-        out[capo_resiliencehub.types.resiliency_score_type.deserialize_json(key)] = (
-            capo_resiliencehub.types.scoring_component_resiliency_score.deserialize_json(
+        out[capo_resiliencehub.types.resiliency_score_type._deserialize_json(key)] = (
+            capo_resiliencehub.types.scoring_component_resiliency_score._deserialize_json(
                 value
             )
         )

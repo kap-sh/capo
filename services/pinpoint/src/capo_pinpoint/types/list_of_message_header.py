@@ -11,21 +11,21 @@ ListOfMessageHeader: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfMessageHeader) -> list:
+def _serialize_json(value: ListOfMessageHeader) -> list:
     import capo_pinpoint.types.message_header
 
     out: list = []
     for item in value:
-        out.append(capo_pinpoint.types.message_header.serialize_json(item))
+        out.append(capo_pinpoint.types.message_header._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ListOfMessageHeader:
+def _deserialize_json(data: list) -> ListOfMessageHeader:
     import capo_pinpoint.types.message_header
 
     out: ListOfMessageHeader = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.message_header.deserialize_json(item))
+        out.append(capo_pinpoint.types.message_header._deserialize_json(item))
     return out

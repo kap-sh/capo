@@ -21,12 +21,12 @@ class UpdateNodeStateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNodeStateRequest) -> dict:
+def _serialize_json(value: UpdateNodeStateRequest) -> dict:
     out: dict = {}
     if "state" in value:
         import capo_medialive.types.update_node_state_shape
 
-        out["state"] = capo_medialive.types.update_node_state_shape.serialize_json(
+        out["state"] = capo_medialive.types.update_node_state_shape._serialize_json(
             value["state"]
         )
     return out

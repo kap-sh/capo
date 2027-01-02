@@ -11,5 +11,5 @@ SignalBlastRadius: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SignalBlastRadius:
+def _deserialize_json(data: str) -> SignalBlastRadius:
     return cast(SignalBlastRadius, data)

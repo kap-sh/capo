@@ -196,7 +196,7 @@ class EventSourceMapping:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEventSourceMapping")
         )
         input_: capo_lambda.types.create_event_source_mapping_request.CreateEventSourceMappingRequest = {
@@ -310,7 +310,7 @@ class EventSourceMapping:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEventSourceMapping")
         )
         input_: capo_lambda.types.get_event_source_mapping_request.GetEventSourceMappingRequest = {
@@ -441,7 +441,7 @@ class EventSourceMapping:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEventSourceMapping")
         )
         input_: capo_lambda.types.update_event_source_mapping_request.UpdateEventSourceMappingRequest = {
@@ -545,7 +545,7 @@ class EventSourceMapping:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEventSourceMapping")
         )
         input_: capo_lambda.types.delete_event_source_mapping_request.DeleteEventSourceMappingRequest = {
@@ -607,7 +607,7 @@ class EventSourceMapping:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEventSourceMappings")
         )
         input_: capo_lambda.types.list_event_source_mappings_request.ListEventSourceMappingsRequest = {}
@@ -766,7 +766,7 @@ class AsyncEventSourceMapping:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateEventSourceMapping")
         )
         input_: capo_lambda.types.create_event_source_mapping_request.CreateEventSourceMappingRequest = {
@@ -881,7 +881,7 @@ class AsyncEventSourceMapping:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetEventSourceMapping")
         )
         input_: capo_lambda.types.get_event_source_mapping_request.GetEventSourceMappingRequest = {
@@ -1013,7 +1013,7 @@ class AsyncEventSourceMapping:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateEventSourceMapping")
         )
         input_: capo_lambda.types.update_event_source_mapping_request.UpdateEventSourceMappingRequest = {
@@ -1118,7 +1118,7 @@ class AsyncEventSourceMapping:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEventSourceMapping")
         )
         input_: capo_lambda.types.delete_event_source_mapping_request.DeleteEventSourceMappingRequest = {
@@ -1181,7 +1181,7 @@ class AsyncEventSourceMapping:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListEventSourceMappings")
         )
         input_: capo_lambda.types.list_event_source_mappings_request.ListEventSourceMappingsRequest = {}

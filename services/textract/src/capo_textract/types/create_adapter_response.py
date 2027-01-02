@@ -14,7 +14,7 @@ class CreateAdapterResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateAdapterResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateAdapterResponse:
     out: CreateAdapterResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> CreateAdapterResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateAdapterResponse:
+def _deserialize_cbor(data: dict) -> CreateAdapterResponse:
     out: CreateAdapterResponse = {}  # type: ignore[typeddict-item]
     if data.get("AdapterId") is not None:
         out["adapter_id"] = data["AdapterId"]

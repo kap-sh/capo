@@ -16,13 +16,13 @@ class EnvironmentInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentInfo:
+def _deserialize_json(data: dict) -> EnvironmentInfo:
     out: EnvironmentInfo = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZoneInformation") is not None:
         import capo_opensearch.types.availability_zone_info_list
 
         out["availability_zone_information"] = (
-            capo_opensearch.types.availability_zone_info_list.deserialize_json(
+            capo_opensearch.types.availability_zone_info_list._deserialize_json(
                 data["AvailabilityZoneInformation"]
             )
         )

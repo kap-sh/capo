@@ -14,6 +14,6 @@ class GetMonitorInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMonitorInput) -> dict:
+def _serialize_json(value: GetMonitorInput) -> dict:
     out: dict = {}
     return out

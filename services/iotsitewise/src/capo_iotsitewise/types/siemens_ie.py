@@ -14,13 +14,13 @@ class SiemensIE(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SiemensIE) -> dict:
+def _serialize_json(value: SiemensIE) -> dict:
     out: dict = {}
     out["iotCoreThingName"] = value["iot_core_thing_name"]
     return out
 
 
-def deserialize_json(data: dict) -> SiemensIE:
+def _deserialize_json(data: dict) -> SiemensIE:
     out: SiemensIE = {}  # type: ignore[typeddict-item]
     if data.get("iotCoreThingName") is not None:
         out["iot_core_thing_name"] = data["iotCoreThingName"]

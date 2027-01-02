@@ -39,7 +39,7 @@ class CreateCostCategoryDefinitionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCostCategoryDefinitionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCostCategoryDefinitionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "effective_start" in value:
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: CreateCostCategoryDefinitionRequest) -> dict:
     import capo_cost_explorer.types.cost_category_rule_version
 
     out["RuleVersion"] = (
-        capo_cost_explorer.types.cost_category_rule_version.serialize_aws_json_1_1(
+        capo_cost_explorer.types.cost_category_rule_version._serialize_aws_json_1_1(
             value["rule_version"]
         )
     )
     import capo_cost_explorer.types.cost_category_rules_list
 
     out["Rules"] = (
-        capo_cost_explorer.types.cost_category_rules_list.serialize_aws_json_1_1(
+        capo_cost_explorer.types.cost_category_rules_list._serialize_aws_json_1_1(
             value["rules"]
         )
     )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateCostCategoryDefinitionRequest) -> dict:
         import capo_cost_explorer.types.cost_category_split_charge_rules_list
 
         out["SplitChargeRules"] = (
-            capo_cost_explorer.types.cost_category_split_charge_rules_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_split_charge_rules_list._serialize_aws_json_1_1(
                 value["split_charge_rules"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: CreateCostCategoryDefinitionRequest) -> dict:
         import capo_cost_explorer.types.resource_tag_list
 
         out["ResourceTags"] = (
-            capo_cost_explorer.types.resource_tag_list.serialize_aws_json_1_1(
+            capo_cost_explorer.types.resource_tag_list._serialize_aws_json_1_1(
                 value["resource_tags"]
             )
         )

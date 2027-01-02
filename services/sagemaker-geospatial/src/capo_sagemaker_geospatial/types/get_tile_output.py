@@ -13,7 +13,7 @@ class GetTileOutput(TypedDict, closed=True):
     """<p>The output binary file.</p>"""
 
 
-def redact_sensitive(value: GetTileOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetTileOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "binary_file" in value:
         out["binary_file"] = "*** Streaming Data Redacted ***"

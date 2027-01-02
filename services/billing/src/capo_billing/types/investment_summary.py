@@ -24,7 +24,7 @@ class InvestmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvestmentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> InvestmentSummary:
     out: InvestmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("investmentSummaryId") is not None:
         out["investment_summary_id"] = data["investmentSummaryId"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentSummary:
         import capo_billing.types.investment_type
 
         out["investment_type"] = (
-            capo_billing.types.investment_type.deserialize_aws_json_1_0(
+            capo_billing.types.investment_type._deserialize_aws_json_1_0(
                 data["investmentType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvestmentSummary:
         import capo_billing.types.amount
 
         out["max_allowed_investment_disbursement_value"] = (
-            capo_billing.types.amount.deserialize_aws_json_1_0(
+            capo_billing.types.amount._deserialize_aws_json_1_0(
                 data["maxAllowedInvestmentDisbursementValue"]
             )
         )

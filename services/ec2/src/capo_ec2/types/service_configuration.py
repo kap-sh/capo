@@ -77,14 +77,14 @@ class ServiceConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
+def _deserialize_ec2_query(el: Element) -> ServiceConfiguration:
     out: ServiceConfiguration = {}  # type: ignore[typeddict-item]
     child_service_type = el.find("serviceType")
     if child_service_type is not None:
         import capo_ec2.types.service_type_detail_set
 
         out["service_type"] = (
-            capo_ec2.types.service_type_detail_set.deserialize_ec2_query(
+            capo_ec2.types.service_type_detail_set._deserialize_ec2_query(
                 child_service_type
             )
         )
@@ -98,7 +98,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
     if child_service_state is not None:
         import capo_ec2.types.service_state
 
-        out["service_state"] = capo_ec2.types.service_state.deserialize_ec2_query(
+        out["service_state"] = capo_ec2.types.service_state._deserialize_ec2_query(
             child_service_state
         )
     child_availability_zone_ids = el.find("availabilityZoneIdSet")
@@ -106,7 +106,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.value_string_list
 
         out["availability_zone_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_availability_zone_ids
             )
         )
@@ -115,7 +115,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.value_string_list
 
         out["availability_zones"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_availability_zones
             )
         )
@@ -134,7 +134,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.value_string_list
 
         out["network_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_network_load_balancer_arns
             )
         )
@@ -143,7 +143,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.value_string_list
 
         out["gateway_load_balancer_arns"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_gateway_load_balancer_arns
             )
         )
@@ -152,7 +152,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.supported_ip_address_types
 
         out["supported_ip_address_types"] = (
-            capo_ec2.types.supported_ip_address_types.deserialize_ec2_query(
+            capo_ec2.types.supported_ip_address_types._deserialize_ec2_query(
                 child_supported_ip_address_types
             )
         )
@@ -161,7 +161,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.value_string_list
 
         out["base_endpoint_dns_names"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_base_endpoint_dns_names
             )
         )
@@ -173,7 +173,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.private_dns_name_configuration
 
         out["private_dns_name_configuration"] = (
-            capo_ec2.types.private_dns_name_configuration.deserialize_ec2_query(
+            capo_ec2.types.private_dns_name_configuration._deserialize_ec2_query(
                 child_private_dns_name_configuration
             )
         )
@@ -182,7 +182,7 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
         import capo_ec2.types.payer_responsibility
 
         out["payer_responsibility"] = (
-            capo_ec2.types.payer_responsibility.deserialize_ec2_query(
+            capo_ec2.types.payer_responsibility._deserialize_ec2_query(
                 child_payer_responsibility
             )
         )
@@ -190,13 +190,13 @@ def deserialize_ec2_query(el: Element) -> ServiceConfiguration:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_supported_regions = el.find("supportedRegionSet")
     if child_supported_regions is not None:
         import capo_ec2.types.supported_region_set
 
         out["supported_regions"] = (
-            capo_ec2.types.supported_region_set.deserialize_ec2_query(
+            capo_ec2.types.supported_region_set._deserialize_ec2_query(
                 child_supported_regions
             )
         )

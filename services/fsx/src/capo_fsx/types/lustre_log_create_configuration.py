@@ -19,13 +19,13 @@ class LustreLogCreateConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LustreLogCreateConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LustreLogCreateConfiguration) -> dict:
     out: dict = {}
     if "level" in value:
         import capo_fsx.types.lustre_access_audit_log_level
 
         out["Level"] = (
-            capo_fsx.types.lustre_access_audit_log_level.serialize_aws_json_1_1(
+            capo_fsx.types.lustre_access_audit_log_level._serialize_aws_json_1_1(
                 value["level"]
             )
         )

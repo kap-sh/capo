@@ -23,7 +23,7 @@ class CustomRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomRule) -> dict:
+def _serialize_json(value: CustomRule) -> dict:
     out: dict = {}
     out["source"] = value["source"]
     out["target"] = value["target"]
@@ -34,7 +34,7 @@ def serialize_json(value: CustomRule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomRule:
+def _deserialize_json(data: dict) -> CustomRule:
     out: CustomRule = {}  # type: ignore[typeddict-item]
     if data.get("source") is not None:
         out["source"] = data["source"]

@@ -17,7 +17,7 @@ class GetComplianceDetailRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetComplianceDetailRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetComplianceDetailRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     out["MemberAccount"] = value["member_account"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: GetComplianceDetailRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetComplianceDetailRequest) -> dict:
+def _serialize_cbor(value: GetComplianceDetailRequest) -> dict:
     out: dict = {}
     out["PolicyId"] = value["policy_id"]
     out["MemberAccount"] = value["member_account"]

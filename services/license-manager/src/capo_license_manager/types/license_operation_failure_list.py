@@ -11,7 +11,7 @@ LicenseOperationFailureList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LicenseOperationFailureList:
+def _deserialize_aws_json_1_1(data: list) -> LicenseOperationFailureList:
     import capo_license_manager.types.license_operation_failure
 
     out: LicenseOperationFailureList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LicenseOperationFailureList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.license_operation_failure.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_operation_failure._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -17,12 +17,12 @@ class ListSessionsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSessionsOutput:
+def _deserialize_json(data: dict) -> ListSessionsOutput:
     out: ListSessionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_signin.types.session_summary_list
 
-        out["items"] = capo_signin.types.session_summary_list.deserialize_json(
+        out["items"] = capo_signin.types.session_summary_list._deserialize_json(
             data["items"]
         )
     else:

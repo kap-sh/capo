@@ -11,5 +11,5 @@ KeyFilterValues: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KeyFilterValues) -> list:
+def _serialize_cbor(value: KeyFilterValues) -> list:
     return list(value)

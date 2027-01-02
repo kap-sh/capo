@@ -19,13 +19,13 @@ class ListVpcConnectionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListVpcConnectionsResponse:
+def _deserialize_json(data: dict) -> ListVpcConnectionsResponse:
     out: ListVpcConnectionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("vpcConnections") is not None:
         import capo_kafka.types.__list_of_vpc_connection
 
         out["vpc_connections"] = (
-            capo_kafka.types.__list_of_vpc_connection.deserialize_json(
+            capo_kafka.types.__list_of_vpc_connection._deserialize_json(
                 data["vpcConnections"]
             )
         )

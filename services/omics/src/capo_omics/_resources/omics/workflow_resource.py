@@ -154,7 +154,7 @@ class WorkflowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_omics.types.create_workflow_request.CreateWorkflowRequest = {
@@ -254,7 +254,7 @@ class WorkflowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkflow")
         )
         input_: capo_omics.types.get_workflow_request.GetWorkflowRequest = {"id": id}
@@ -322,7 +322,7 @@ class WorkflowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkflow")
         )
         input_: capo_omics.types.update_workflow_request.UpdateWorkflowRequest = {
@@ -382,7 +382,7 @@ class WorkflowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_omics.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -442,7 +442,7 @@ class WorkflowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_omics.types.list_workflows_request.ListWorkflowsRequest = {}
@@ -564,7 +564,7 @@ class AsyncWorkflowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateWorkflow")
         )
         input_: capo_omics.types.create_workflow_request.CreateWorkflowRequest = {
@@ -665,7 +665,7 @@ class AsyncWorkflowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkflow")
         )
         input_: capo_omics.types.get_workflow_request.GetWorkflowRequest = {"id": id}
@@ -734,7 +734,7 @@ class AsyncWorkflowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateWorkflow")
         )
         input_: capo_omics.types.update_workflow_request.UpdateWorkflowRequest = {
@@ -795,7 +795,7 @@ class AsyncWorkflowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_omics.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -856,7 +856,7 @@ class AsyncWorkflowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_omics.types.list_workflows_request.ListWorkflowsRequest = {}

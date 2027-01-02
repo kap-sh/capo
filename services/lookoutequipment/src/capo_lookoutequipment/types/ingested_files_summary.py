@@ -21,7 +21,7 @@ class IngestedFilesSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IngestedFilesSummary:
+def _deserialize_aws_json_1_0(data: dict) -> IngestedFilesSummary:
     out: IngestedFilesSummary = {}  # type: ignore[typeddict-item]
     if data.get("TotalNumberOfFiles") is not None:
         out["total_number_of_files"] = data["TotalNumberOfFiles"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> IngestedFilesSummary:
         import capo_lookoutequipment.types.list_of_discarded_files
 
         out["discarded_files"] = (
-            capo_lookoutequipment.types.list_of_discarded_files.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.list_of_discarded_files._deserialize_aws_json_1_0(
                 data["DiscardedFiles"]
             )
         )

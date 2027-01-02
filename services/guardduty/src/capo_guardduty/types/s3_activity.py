@@ -39,7 +39,7 @@ class S3Activity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Activity:
+def _deserialize_json(data: dict) -> S3Activity:
     out: S3Activity = {}  # type: ignore[typeddict-item]
     if data.get("api") is not None:
         out["api"] = data["api"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> S3Activity:
     if data.get("actor") is not None:
         import capo_guardduty.types.investigation_actor
 
-        out["actor"] = capo_guardduty.types.investigation_actor.deserialize_json(
+        out["actor"] = capo_guardduty.types.investigation_actor._deserialize_json(
             data["actor"]
         )
     if data.get("sourceIp") is not None:
@@ -64,13 +64,13 @@ def deserialize_json(data: dict) -> S3Activity:
     if data.get("enrichment") is not None:
         import capo_guardduty.types.enrichment
 
-        out["enrichment"] = capo_guardduty.types.enrichment.deserialize_json(
+        out["enrichment"] = capo_guardduty.types.enrichment._deserialize_json(
             data["enrichment"]
         )
     if data.get("activityWindow") is not None:
         import capo_guardduty.types.activity_window
 
-        out["activity_window"] = capo_guardduty.types.activity_window.deserialize_json(
+        out["activity_window"] = capo_guardduty.types.activity_window._deserialize_json(
             data["activityWindow"]
         )
     return out

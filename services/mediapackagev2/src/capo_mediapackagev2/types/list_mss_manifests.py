@@ -11,7 +11,7 @@ ListMssManifests: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListMssManifests:
+def _deserialize_json(data: list) -> ListMssManifests:
     import capo_mediapackagev2.types.list_mss_manifest_configuration
 
     out: ListMssManifests = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListMssManifests:
         if item is None:
             continue
         out.append(
-            capo_mediapackagev2.types.list_mss_manifest_configuration.deserialize_json(
+            capo_mediapackagev2.types.list_mss_manifest_configuration._deserialize_json(
                 item
             )
         )

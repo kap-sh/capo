@@ -17,7 +17,7 @@ class ListServiceTemplateVersionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListServiceTemplateVersionsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListServiceTemplateVersionsOutput:
     out: ListServiceTemplateVersionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListServiceTemplateVersionsOutput:
         import capo_proton.types.service_template_version_summary_list
 
         out["template_versions"] = (
-            capo_proton.types.service_template_version_summary_list.deserialize_aws_json_1_0(
+            capo_proton.types.service_template_version_summary_list._deserialize_aws_json_1_0(
                 data["templateVersions"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListServiceTemplateVersionsOutput:
     return out
 
 
-def redact_sensitive(value: ListServiceTemplateVersionsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListServiceTemplateVersionsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "template_versions" in value:
         import capo_proton.types.service_template_version_summary_list
 
         out["template_versions"] = (
-            capo_proton.types.service_template_version_summary_list.redact_sensitive(
+            capo_proton.types.service_template_version_summary_list._redact_sensitive(
                 value["template_versions"]
             )
         )

@@ -97,7 +97,7 @@ class ConfiguredModelAlgorithmAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredModelAlgorithmAssociation"),
         )
@@ -156,7 +156,7 @@ class ConfiguredModelAlgorithmAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredModelAlgorithmAssociation")
         )
         input_: capo_cleanroomsml.types.get_configured_model_algorithm_association_request.GetConfiguredModelAlgorithmAssociationRequest = {
@@ -206,7 +206,7 @@ class ConfiguredModelAlgorithmAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredModelAlgorithmAssociation"),
         )
@@ -259,7 +259,7 @@ class ConfiguredModelAlgorithmAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListConfiguredModelAlgorithmAssociations"),
         )
@@ -314,7 +314,7 @@ class ConfiguredModelAlgorithmAssociation:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCollaborationConfiguredModelAlgorithmAssociation"),
         )
@@ -386,7 +386,7 @@ class AsyncConfiguredModelAlgorithmAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateConfiguredModelAlgorithmAssociation"),
         )
@@ -446,7 +446,7 @@ class AsyncConfiguredModelAlgorithmAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguredModelAlgorithmAssociation")
         )
         input_: capo_cleanroomsml.types.get_configured_model_algorithm_association_request.GetConfiguredModelAlgorithmAssociationRequest = {
@@ -497,7 +497,7 @@ class AsyncConfiguredModelAlgorithmAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteConfiguredModelAlgorithmAssociation"),
         )
@@ -551,7 +551,7 @@ class AsyncConfiguredModelAlgorithmAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListConfiguredModelAlgorithmAssociations"),
         )
@@ -607,7 +607,7 @@ class AsyncConfiguredModelAlgorithmAssociation:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetCollaborationConfiguredModelAlgorithmAssociation"),
         )

@@ -11,7 +11,7 @@ BatchDeleteEvaluationJobItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteEvaluationJobItems:
+def _deserialize_json(data: list) -> BatchDeleteEvaluationJobItems:
     import capo_bedrock.types.batch_delete_evaluation_job_item
 
     out: BatchDeleteEvaluationJobItems = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> BatchDeleteEvaluationJobItems:
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.batch_delete_evaluation_job_item.deserialize_json(item)
+            capo_bedrock.types.batch_delete_evaluation_job_item._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: BatchDeleteEvaluationJobItems) -> list[Any]:
+def _redact_sensitive(value: BatchDeleteEvaluationJobItems) -> list[Any]:
     import capo_bedrock.types.batch_delete_evaluation_job_item
 
     return [
-        capo_bedrock.types.batch_delete_evaluation_job_item.redact_sensitive(item)
+        capo_bedrock.types.batch_delete_evaluation_job_item._redact_sensitive(item)
         for item in value
     ]

@@ -27,12 +27,12 @@ class ListInvoiceSummariesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListInvoiceSummariesRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListInvoiceSummariesRequest) -> dict:
     out: dict = {}
     import capo_invoicing.types.invoice_summaries_selector
 
     out["Selector"] = (
-        capo_invoicing.types.invoice_summaries_selector.serialize_aws_json_1_0(
+        capo_invoicing.types.invoice_summaries_selector._serialize_aws_json_1_0(
             value["selector"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_0(value: ListInvoiceSummariesRequest) -> dict:
         import capo_invoicing.types.invoice_summaries_filter
 
         out["Filter"] = (
-            capo_invoicing.types.invoice_summaries_filter.serialize_aws_json_1_0(
+            capo_invoicing.types.invoice_summaries_filter._serialize_aws_json_1_0(
                 value["filter"]
             )
         )

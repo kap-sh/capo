@@ -23,7 +23,7 @@ CustomModelDataSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomModelDataSource) -> dict:
+def _serialize_json(value: CustomModelDataSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomModelDataSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: CustomModelDataSource) -> dict:
         import capo_bedrock.types.model_package_arn_data_source
 
         return {
-            "modelPackageArnDataSource": capo_bedrock.types.model_package_arn_data_source.serialize_json(
+            "modelPackageArnDataSource": capo_bedrock.types.model_package_arn_data_source._serialize_json(
                 value["modelPackageArnDataSource"]
             )
         }

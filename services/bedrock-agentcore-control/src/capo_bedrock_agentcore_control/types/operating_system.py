@@ -10,9 +10,9 @@ OperatingSystem: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperatingSystem) -> str:
+def _serialize_json(value: OperatingSystem) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OperatingSystem:
+def _deserialize_json(data: str) -> OperatingSystem:
     return cast(OperatingSystem, data)

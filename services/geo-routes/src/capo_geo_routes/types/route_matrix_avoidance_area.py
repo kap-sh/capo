@@ -14,25 +14,25 @@ class RouteMatrixAvoidanceArea(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixAvoidanceArea) -> dict:
+def _serialize_json(value: RouteMatrixAvoidanceArea) -> dict:
     out: dict = {}
     import capo_geo_routes.types.route_matrix_avoidance_area_geometry
 
     out["Geometry"] = (
-        capo_geo_routes.types.route_matrix_avoidance_area_geometry.serialize_json(
+        capo_geo_routes.types.route_matrix_avoidance_area_geometry._serialize_json(
             value["geometry"]
         )
     )
     return out
 
 
-def redact_sensitive(value: RouteMatrixAvoidanceArea) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixAvoidanceArea) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "geometry" in value:
         import capo_geo_routes.types.route_matrix_avoidance_area_geometry
 
         out["geometry"] = (
-            capo_geo_routes.types.route_matrix_avoidance_area_geometry.redact_sensitive(
+            capo_geo_routes.types.route_matrix_avoidance_area_geometry._redact_sensitive(
                 value["geometry"]
             )
         )

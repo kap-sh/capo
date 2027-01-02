@@ -14,13 +14,13 @@ class PartnerAppEventBridgeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartnerAppEventBridgeConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PartnerAppEventBridgeConfiguration) -> dict:
     out: dict = {}
     out["EventBusName"] = value["event_bus_name"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PartnerAppEventBridgeConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> PartnerAppEventBridgeConfiguration:
     out: PartnerAppEventBridgeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EventBusName") is not None:
         out["event_bus_name"] = data["EventBusName"]

@@ -9,9 +9,9 @@ NumberSelectionBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NumberSelectionBehavior) -> str:
+def _serialize_json(value: NumberSelectionBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NumberSelectionBehavior:
+def _deserialize_json(data: str) -> NumberSelectionBehavior:
     return cast(NumberSelectionBehavior, data)

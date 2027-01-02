@@ -24,13 +24,13 @@ class GetResourceLFTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetResourceLFTagsRequest) -> dict:
+def _serialize_json(value: GetResourceLFTagsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.resource
 
-    out["Resource"] = capo_lakeformation.types.resource.serialize_json(
+    out["Resource"] = capo_lakeformation.types.resource._serialize_json(
         value["resource"]
     )
     if "show_assigned_lf_tags" in value:

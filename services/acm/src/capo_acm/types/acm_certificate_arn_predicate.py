@@ -17,12 +17,12 @@ class AcmCertificateArnPredicate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcmCertificateArnPredicate) -> dict:
+def _serialize_aws_json_1_1(value: AcmCertificateArnPredicate) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     import capo_acm.types.acm_certificate_arn_match
 
-    out["Match"] = capo_acm.types.acm_certificate_arn_match.serialize_aws_json_1_1(
+    out["Match"] = capo_acm.types.acm_certificate_arn_match._serialize_aws_json_1_1(
         value["match"]
     )
     return out

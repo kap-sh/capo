@@ -16,13 +16,13 @@ class GetAgreementApprovalOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetAgreementApprovalOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetAgreementApprovalOutput:
     out: GetAgreementApprovalOutput = {}  # type: ignore[typeddict-item]
     if data.get("buyerAgreementApproval") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval
 
         out["buyer_agreement_approval"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.buyer_agreement_approval._deserialize_aws_json_1_0(
                 data["buyerAgreementApproval"]
             )
         )
@@ -30,26 +30,26 @@ def deserialize_aws_json_1_0(data: dict) -> GetAgreementApprovalOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAgreementApprovalOutput:
+def _deserialize_cbor(data: dict) -> GetAgreementApprovalOutput:
     out: GetAgreementApprovalOutput = {}  # type: ignore[typeddict-item]
     if data.get("buyerAgreementApproval") is not None:
         import capo_marketplace_agreement.types.buyer_agreement_approval
 
         out["buyer_agreement_approval"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval.deserialize_cbor(
+            capo_marketplace_agreement.types.buyer_agreement_approval._deserialize_cbor(
                 data["buyerAgreementApproval"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetAgreementApprovalOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgreementApprovalOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "buyer_agreement_approval" in value:
         import capo_marketplace_agreement.types.buyer_agreement_approval
 
         out["buyer_agreement_approval"] = (
-            capo_marketplace_agreement.types.buyer_agreement_approval.redact_sensitive(
+            capo_marketplace_agreement.types.buyer_agreement_approval._redact_sensitive(
                 value["buyer_agreement_approval"]
             )
         )

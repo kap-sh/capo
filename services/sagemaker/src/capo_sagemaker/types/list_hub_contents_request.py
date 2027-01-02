@@ -44,7 +44,7 @@ class ListHubContentsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListHubContentsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListHubContentsRequest) -> dict:
     out: dict = {}
     if "hub_name" in value:
         out["HubName"] = value["hub_name"]
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: ListHubContentsRequest) -> dict:
         import capo_sagemaker.types.hub_content_type
 
         out["HubContentType"] = (
-            capo_sagemaker.types.hub_content_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_type._serialize_aws_json_1_1(
                 value["hub_content_type"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: ListHubContentsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -72,20 +72,22 @@ def serialize_aws_json_1_1(value: ListHubContentsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
     if "sort_by" in value:
         import capo_sagemaker.types.hub_content_sort_by
 
-        out["SortBy"] = capo_sagemaker.types.hub_content_sort_by.serialize_aws_json_1_1(
-            value["sort_by"]
+        out["SortBy"] = (
+            capo_sagemaker.types.hub_content_sort_by._serialize_aws_json_1_1(
+                value["sort_by"]
+            )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "max_results" in value:

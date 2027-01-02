@@ -21,7 +21,7 @@ class InstanceRefreshWarmPoolProgress(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InstanceRefreshWarmPoolProgress:
+def _deserialize_query(el: Element) -> InstanceRefreshWarmPoolProgress:
     out: InstanceRefreshWarmPoolProgress = {}  # type: ignore[typeddict-item]
     child_percentage_complete = el.find("PercentageComplete")
     if child_percentage_complete is not None:

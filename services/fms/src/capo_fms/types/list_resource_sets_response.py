@@ -19,13 +19,13 @@ class ListResourceSetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListResourceSetsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListResourceSetsResponse:
     out: ListResourceSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSets") is not None:
         import capo_fms.types.resource_set_summary_list
 
         out["resource_sets"] = (
-            capo_fms.types.resource_set_summary_list.deserialize_aws_json_1_1(
+            capo_fms.types.resource_set_summary_list._deserialize_aws_json_1_1(
                 data["ResourceSets"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListResourceSetsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListResourceSetsResponse:
+def _deserialize_cbor(data: dict) -> ListResourceSetsResponse:
     out: ListResourceSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceSets") is not None:
         import capo_fms.types.resource_set_summary_list
 
         out["resource_sets"] = (
-            capo_fms.types.resource_set_summary_list.deserialize_cbor(
+            capo_fms.types.resource_set_summary_list._deserialize_cbor(
                 data["ResourceSets"]
             )
         )

@@ -16,13 +16,13 @@ class ExampleFieldCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExampleFieldCondition) -> dict:
+def _serialize_json(value: ExampleFieldCondition) -> dict:
     out: dict = {}
     if "any_of" in value:
         import capo_bedrock_agentcore_control.types.example_field_list
 
         out["anyOf"] = (
-            capo_bedrock_agentcore_control.types.example_field_list.serialize_json(
+            capo_bedrock_agentcore_control.types.example_field_list._serialize_json(
                 value["any_of"]
             )
         )

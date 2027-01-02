@@ -37,7 +37,7 @@ class UpdateTemplateInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateTemplateInput) -> dict:
+def _serialize_json(value: UpdateTemplateInput) -> dict:
     out: dict = {}
     out["updateToken"] = value["update_token"]
     if "template_description" in value:
@@ -46,7 +46,7 @@ def serialize_json(value: UpdateTemplateInput) -> dict:
         import capo_network_security_manager.types.rule_reference_list
 
         out["associatedRuleList"] = (
-            capo_network_security_manager.types.rule_reference_list.serialize_json(
+            capo_network_security_manager.types.rule_reference_list._serialize_json(
                 value["associated_rule_list"]
             )
         )

@@ -40,7 +40,7 @@ class RedshiftDatasetDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftDatasetDefinition) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftDatasetDefinition) -> dict:
     out: dict = {}
     if "cluster_id" in value:
         out["ClusterId"] = value["cluster_id"]
@@ -60,7 +60,7 @@ def serialize_aws_json_1_1(value: RedshiftDatasetDefinition) -> dict:
         import capo_sagemaker.types.redshift_result_format
 
         out["OutputFormat"] = (
-            capo_sagemaker.types.redshift_result_format.serialize_aws_json_1_1(
+            capo_sagemaker.types.redshift_result_format._serialize_aws_json_1_1(
                 value["output_format"]
             )
         )
@@ -68,14 +68,14 @@ def serialize_aws_json_1_1(value: RedshiftDatasetDefinition) -> dict:
         import capo_sagemaker.types.redshift_result_compression_type
 
         out["OutputCompression"] = (
-            capo_sagemaker.types.redshift_result_compression_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.redshift_result_compression_type._serialize_aws_json_1_1(
                 value["output_compression"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftDatasetDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftDatasetDefinition:
     out: RedshiftDatasetDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ClusterId") is not None:
         out["cluster_id"] = data["ClusterId"]
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedshiftDatasetDefinition:
         import capo_sagemaker.types.redshift_result_format
 
         out["output_format"] = (
-            capo_sagemaker.types.redshift_result_format.deserialize_aws_json_1_1(
+            capo_sagemaker.types.redshift_result_format._deserialize_aws_json_1_1(
                 data["OutputFormat"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedshiftDatasetDefinition:
         import capo_sagemaker.types.redshift_result_compression_type
 
         out["output_compression"] = (
-            capo_sagemaker.types.redshift_result_compression_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.redshift_result_compression_type._deserialize_aws_json_1_1(
                 data["OutputCompression"]
             )
         )

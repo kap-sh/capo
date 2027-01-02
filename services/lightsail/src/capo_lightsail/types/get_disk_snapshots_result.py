@@ -19,13 +19,13 @@ class GetDiskSnapshotsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDiskSnapshotsResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDiskSnapshotsResult:
     out: GetDiskSnapshotsResult = {}  # type: ignore[typeddict-item]
     if data.get("diskSnapshots") is not None:
         import capo_lightsail.types.disk_snapshot_list
 
         out["disk_snapshots"] = (
-            capo_lightsail.types.disk_snapshot_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.disk_snapshot_list._deserialize_aws_json_1_1(
                 data["diskSnapshots"]
             )
         )

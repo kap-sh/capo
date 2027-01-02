@@ -40,7 +40,7 @@ class DescribePlaceIndexResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribePlaceIndexResponse:
+def _deserialize_json(data: dict) -> DescribePlaceIndexResponse:
     out: DescribePlaceIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("IndexName") is not None:
         out["index_name"] = data["IndexName"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> DescribePlaceIndexResponse:
     if data.get("CreateTime") is not None:
         import capo_location.types.timestamp
 
-        out["create_time"] = capo_location.types.timestamp.deserialize_json(
+        out["create_time"] = capo_location.types.timestamp._deserialize_json(
             data["CreateTime"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> DescribePlaceIndexResponse:
     if data.get("UpdateTime") is not None:
         import capo_location.types.timestamp
 
-        out["update_time"] = capo_location.types.timestamp.deserialize_json(
+        out["update_time"] = capo_location.types.timestamp._deserialize_json(
             data["UpdateTime"]
         )
     else:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> DescribePlaceIndexResponse:
         import capo_location.types.data_source_configuration
 
         out["data_source_configuration"] = (
-            capo_location.types.data_source_configuration.deserialize_json(
+            capo_location.types.data_source_configuration._deserialize_json(
                 data["DataSourceConfiguration"]
             )
         )
@@ -99,11 +99,11 @@ def deserialize_json(data: dict) -> DescribePlaceIndexResponse:
     if data.get("Tags") is not None:
         import capo_location.types.tag_map
 
-        out["tags"] = capo_location.types.tag_map.deserialize_json(data["Tags"])
+        out["tags"] = capo_location.types.tag_map._deserialize_json(data["Tags"])
     return out
 
 
-def redact_sensitive(value: DescribePlaceIndexResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribePlaceIndexResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "create_time" in value:
         out["create_time"] = "*** Sensitive Data Redacted ***"

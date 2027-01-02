@@ -11,7 +11,7 @@ EnhancedImageScanFindingList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EnhancedImageScanFindingList:
+def _deserialize_aws_json_1_1(data: list) -> EnhancedImageScanFindingList:
     import capo_ecr.types.enhanced_image_scan_finding
 
     out: EnhancedImageScanFindingList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EnhancedImageScanFindingList:
         if item is None:
             continue
         out.append(
-            capo_ecr.types.enhanced_image_scan_finding.deserialize_aws_json_1_1(item)
+            capo_ecr.types.enhanced_image_scan_finding._deserialize_aws_json_1_1(item)
         )
     return out

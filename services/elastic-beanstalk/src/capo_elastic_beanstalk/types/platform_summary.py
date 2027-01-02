@@ -71,7 +71,7 @@ class PlatformSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PlatformSummary:
+def _deserialize_query(el: Element) -> PlatformSummary:
     out: PlatformSummary = {}  # type: ignore[typeddict-item]
     child_platform_arn = el.find("PlatformArn")
     if child_platform_arn is not None:
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> PlatformSummary:
         import capo_elastic_beanstalk.types.platform_status
 
         out["platform_status"] = (
-            capo_elastic_beanstalk.types.platform_status.deserialize_query(
+            capo_elastic_beanstalk.types.platform_status._deserialize_query(
                 child_platform_status
             )
         )
@@ -102,7 +102,7 @@ def deserialize_query(el: Element) -> PlatformSummary:
         import capo_elastic_beanstalk.types.supported_tier_list
 
         out["supported_tier_list"] = (
-            capo_elastic_beanstalk.types.supported_tier_list.deserialize_query(
+            capo_elastic_beanstalk.types.supported_tier_list._deserialize_query(
                 child_supported_tier_list
             )
         )
@@ -111,7 +111,7 @@ def deserialize_query(el: Element) -> PlatformSummary:
         import capo_elastic_beanstalk.types.supported_addon_list
 
         out["supported_addon_list"] = (
-            capo_elastic_beanstalk.types.supported_addon_list.deserialize_query(
+            capo_elastic_beanstalk.types.supported_addon_list._deserialize_query(
                 child_supported_addon_list
             )
         )

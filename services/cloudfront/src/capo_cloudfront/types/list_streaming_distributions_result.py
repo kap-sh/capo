@@ -18,14 +18,14 @@ class ListStreamingDistributionsResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListStreamingDistributionsResult:
+def _deserialize_xml(el: Element) -> ListStreamingDistributionsResult:
     out: ListStreamingDistributionsResult = {}  # type: ignore[typeddict-item]
     child_streaming_distribution_list = el.find("StreamingDistributionList")
     if child_streaming_distribution_list is not None:
         import capo_cloudfront.types.streaming_distribution_list
 
         out["streaming_distribution_list"] = (
-            capo_cloudfront.types.streaming_distribution_list.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution_list._deserialize_xml(
                 child_streaming_distribution_list
             )
         )

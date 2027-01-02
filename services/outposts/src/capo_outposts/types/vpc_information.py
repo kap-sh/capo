@@ -20,14 +20,14 @@ class VpcInformation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcInformation) -> dict:
+def _serialize_json(value: VpcInformation) -> dict:
     out: dict = {}
     if "vpc_id" in value:
         out["VpcId"] = value["vpc_id"]
     if "subnet_ids" in value:
         import capo_outposts.types.subnet_ids
 
-        out["SubnetIds"] = capo_outposts.types.subnet_ids.serialize_json(
+        out["SubnetIds"] = capo_outposts.types.subnet_ids._serialize_json(
             value["subnet_ids"]
         )
     if "vpc_endpoint_id" in value:
@@ -35,14 +35,14 @@ def serialize_json(value: VpcInformation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> VpcInformation:
+def _deserialize_json(data: dict) -> VpcInformation:
     out: VpcInformation = {}  # type: ignore[typeddict-item]
     if data.get("VpcId") is not None:
         out["vpc_id"] = data["VpcId"]
     if data.get("SubnetIds") is not None:
         import capo_outposts.types.subnet_ids
 
-        out["subnet_ids"] = capo_outposts.types.subnet_ids.deserialize_json(
+        out["subnet_ids"] = capo_outposts.types.subnet_ids._deserialize_json(
             data["SubnetIds"]
         )
     if data.get("VpcEndpointId") is not None:

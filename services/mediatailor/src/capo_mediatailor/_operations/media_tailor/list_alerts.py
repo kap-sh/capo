@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.list_alerts_response.ListAlertsResponse:
     out: capo_mediatailor.types.list_alerts_response.ListAlertsResponse = (
-        capo_mediatailor.types.list_alerts_response.deserialize_json(
+        capo_mediatailor.types.list_alerts_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -47,7 +47,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.list_alerts_response.ListAlertsResponse:
     out: capo_mediatailor.types.list_alerts_response.ListAlertsResponse = (
-        capo_mediatailor.types.list_alerts_response.deserialize_json(
+        capo_mediatailor.types.list_alerts_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

@@ -38,7 +38,7 @@ class VerifiedAccessInstance(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VerifiedAccessInstance:
+def _deserialize_ec2_query(el: Element) -> VerifiedAccessInstance:
     out: VerifiedAccessInstance = {}  # type: ignore[typeddict-item]
     child_verified_access_instance_id = el.find("verifiedAccessInstanceId")
     if child_verified_access_instance_id is not None:
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessInstance:
         import capo_ec2.types.verified_access_trust_provider_condensed_list
 
         out["verified_access_trust_providers"] = (
-            capo_ec2.types.verified_access_trust_provider_condensed_list.deserialize_ec2_query(
+            capo_ec2.types.verified_access_trust_provider_condensed_list._deserialize_ec2_query(
                 child_verified_access_trust_providers
             )
         )
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessInstance:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_fips_enabled = el.find("fipsEnabled")
     if child_fips_enabled is not None:
         out["fips_enabled"] = (child_fips_enabled.text or "").lower() == "true"
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> VerifiedAccessInstance:
         import capo_ec2.types.verified_access_instance_custom_sub_domain
 
         out["cidr_endpoints_custom_sub_domain"] = (
-            capo_ec2.types.verified_access_instance_custom_sub_domain.deserialize_ec2_query(
+            capo_ec2.types.verified_access_instance_custom_sub_domain._deserialize_ec2_query(
                 child_cidr_endpoints_custom_sub_domain
             )
         )

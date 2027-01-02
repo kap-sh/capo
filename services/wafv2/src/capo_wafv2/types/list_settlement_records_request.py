@@ -37,39 +37,39 @@ class ListSettlementRecordsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListSettlementRecordsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListSettlementRecordsRequest) -> dict:
     out: dict = {}
     import capo_wafv2.types.time_window
 
-    out["TimeWindow"] = capo_wafv2.types.time_window.serialize_aws_json_1_1(
+    out["TimeWindow"] = capo_wafv2.types.time_window._serialize_aws_json_1_1(
         value["time_window"]
     )
     import capo_wafv2.types.scope
 
-    out["Scope"] = capo_wafv2.types.scope.serialize_aws_json_1_1(value["scope"])
+    out["Scope"] = capo_wafv2.types.scope._serialize_aws_json_1_1(value["scope"])
     import capo_wafv2.types.currency
 
-    out["Currency"] = capo_wafv2.types.currency.serialize_aws_json_1_1(
+    out["Currency"] = capo_wafv2.types.currency._serialize_aws_json_1_1(
         value["currency"]
     )
     if "filters" in value:
         import capo_wafv2.types.monetization_filter_list
 
         out["Filters"] = (
-            capo_wafv2.types.monetization_filter_list.serialize_aws_json_1_1(
+            capo_wafv2.types.monetization_filter_list._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
     if "sort_by" in value:
         import capo_wafv2.types.settlement_sort_by
 
-        out["SortBy"] = capo_wafv2.types.settlement_sort_by.serialize_aws_json_1_1(
+        out["SortBy"] = capo_wafv2.types.settlement_sort_by._serialize_aws_json_1_1(
             value["sort_by"]
         )
     if "sort_order" in value:
         import capo_wafv2.types.sort_order
 
-        out["SortOrder"] = capo_wafv2.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_wafv2.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "limit" in value:

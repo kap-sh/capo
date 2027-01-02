@@ -39,19 +39,19 @@ class ServerCertificateScope(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
+def _serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
     out: dict = {}
     if "sources" in value:
         import capo_network_firewall.types.addresses
 
-        out["Sources"] = capo_network_firewall.types.addresses.serialize_aws_json_1_0(
+        out["Sources"] = capo_network_firewall.types.addresses._serialize_aws_json_1_0(
             value["sources"]
         )
     if "destinations" in value:
         import capo_network_firewall.types.addresses
 
         out["Destinations"] = (
-            capo_network_firewall.types.addresses.serialize_aws_json_1_0(
+            capo_network_firewall.types.addresses._serialize_aws_json_1_0(
                 value["destinations"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
         import capo_network_firewall.types.port_ranges
 
         out["SourcePorts"] = (
-            capo_network_firewall.types.port_ranges.serialize_aws_json_1_0(
+            capo_network_firewall.types.port_ranges._serialize_aws_json_1_0(
                 value["source_ports"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
         import capo_network_firewall.types.port_ranges
 
         out["DestinationPorts"] = (
-            capo_network_firewall.types.port_ranges.serialize_aws_json_1_0(
+            capo_network_firewall.types.port_ranges._serialize_aws_json_1_0(
                 value["destination_ports"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
         import capo_network_firewall.types.protocol_numbers
 
         out["Protocols"] = (
-            capo_network_firewall.types.protocol_numbers.serialize_aws_json_1_0(
+            capo_network_firewall.types.protocol_numbers._serialize_aws_json_1_0(
                 value["protocols"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
         import capo_network_firewall.types.domain_match
 
         out["DomainMatch"] = (
-            capo_network_firewall.types.domain_match.serialize_aws_json_1_0(
+            capo_network_firewall.types.domain_match._serialize_aws_json_1_0(
                 value["domain_match"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
         import capo_network_firewall.types.decryption_action
 
         out["DecryptionAction"] = (
-            capo_network_firewall.types.decryption_action.serialize_aws_json_1_0(
+            capo_network_firewall.types.decryption_action._serialize_aws_json_1_0(
                 value["decryption_action"]
             )
         )
@@ -99,26 +99,28 @@ def serialize_aws_json_1_0(value: ServerCertificateScope) -> dict:
         import capo_network_firewall.types.tls_inspection_scope_deployment_mode
 
         out["DeploymentMode"] = (
-            capo_network_firewall.types.tls_inspection_scope_deployment_mode.serialize_aws_json_1_0(
+            capo_network_firewall.types.tls_inspection_scope_deployment_mode._serialize_aws_json_1_0(
                 value["deployment_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
+def _deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
     out: ServerCertificateScope = {}  # type: ignore[typeddict-item]
     if data.get("Sources") is not None:
         import capo_network_firewall.types.addresses
 
-        out["sources"] = capo_network_firewall.types.addresses.deserialize_aws_json_1_0(
-            data["Sources"]
+        out["sources"] = (
+            capo_network_firewall.types.addresses._deserialize_aws_json_1_0(
+                data["Sources"]
+            )
         )
     if data.get("Destinations") is not None:
         import capo_network_firewall.types.addresses
 
         out["destinations"] = (
-            capo_network_firewall.types.addresses.deserialize_aws_json_1_0(
+            capo_network_firewall.types.addresses._deserialize_aws_json_1_0(
                 data["Destinations"]
             )
         )
@@ -126,7 +128,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.port_ranges
 
         out["source_ports"] = (
-            capo_network_firewall.types.port_ranges.deserialize_aws_json_1_0(
+            capo_network_firewall.types.port_ranges._deserialize_aws_json_1_0(
                 data["SourcePorts"]
             )
         )
@@ -134,7 +136,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.port_ranges
 
         out["destination_ports"] = (
-            capo_network_firewall.types.port_ranges.deserialize_aws_json_1_0(
+            capo_network_firewall.types.port_ranges._deserialize_aws_json_1_0(
                 data["DestinationPorts"]
             )
         )
@@ -142,7 +144,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.protocol_numbers
 
         out["protocols"] = (
-            capo_network_firewall.types.protocol_numbers.deserialize_aws_json_1_0(
+            capo_network_firewall.types.protocol_numbers._deserialize_aws_json_1_0(
                 data["Protocols"]
             )
         )
@@ -150,7 +152,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.domain_match
 
         out["domain_match"] = (
-            capo_network_firewall.types.domain_match.deserialize_aws_json_1_0(
+            capo_network_firewall.types.domain_match._deserialize_aws_json_1_0(
                 data["DomainMatch"]
             )
         )
@@ -158,7 +160,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.decryption_action
 
         out["decryption_action"] = (
-            capo_network_firewall.types.decryption_action.deserialize_aws_json_1_0(
+            capo_network_firewall.types.decryption_action._deserialize_aws_json_1_0(
                 data["DecryptionAction"]
             )
         )
@@ -166,7 +168,7 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.tls_inspection_scope_deployment_mode
 
         out["deployment_mode"] = (
-            capo_network_firewall.types.tls_inspection_scope_deployment_mode.deserialize_aws_json_1_0(
+            capo_network_firewall.types.tls_inspection_scope_deployment_mode._deserialize_aws_json_1_0(
                 data["DeploymentMode"]
             )
         )
@@ -174,51 +176,51 @@ def deserialize_aws_json_1_0(data: dict) -> ServerCertificateScope:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ServerCertificateScope) -> dict:
+def _serialize_cbor(value: ServerCertificateScope) -> dict:
     out: dict = {}
     if "sources" in value:
         import capo_network_firewall.types.addresses
 
-        out["Sources"] = capo_network_firewall.types.addresses.serialize_cbor(
+        out["Sources"] = capo_network_firewall.types.addresses._serialize_cbor(
             value["sources"]
         )
     if "destinations" in value:
         import capo_network_firewall.types.addresses
 
-        out["Destinations"] = capo_network_firewall.types.addresses.serialize_cbor(
+        out["Destinations"] = capo_network_firewall.types.addresses._serialize_cbor(
             value["destinations"]
         )
     if "source_ports" in value:
         import capo_network_firewall.types.port_ranges
 
-        out["SourcePorts"] = capo_network_firewall.types.port_ranges.serialize_cbor(
+        out["SourcePorts"] = capo_network_firewall.types.port_ranges._serialize_cbor(
             value["source_ports"]
         )
     if "destination_ports" in value:
         import capo_network_firewall.types.port_ranges
 
         out["DestinationPorts"] = (
-            capo_network_firewall.types.port_ranges.serialize_cbor(
+            capo_network_firewall.types.port_ranges._serialize_cbor(
                 value["destination_ports"]
             )
         )
     if "protocols" in value:
         import capo_network_firewall.types.protocol_numbers
 
-        out["Protocols"] = capo_network_firewall.types.protocol_numbers.serialize_cbor(
+        out["Protocols"] = capo_network_firewall.types.protocol_numbers._serialize_cbor(
             value["protocols"]
         )
     if "domain_match" in value:
         import capo_network_firewall.types.domain_match
 
-        out["DomainMatch"] = capo_network_firewall.types.domain_match.serialize_cbor(
+        out["DomainMatch"] = capo_network_firewall.types.domain_match._serialize_cbor(
             value["domain_match"]
         )
     if "decryption_action" in value:
         import capo_network_firewall.types.decryption_action
 
         out["DecryptionAction"] = (
-            capo_network_firewall.types.decryption_action.serialize_cbor(
+            capo_network_firewall.types.decryption_action._serialize_cbor(
                 value["decryption_action"]
             )
         )
@@ -226,38 +228,38 @@ def serialize_cbor(value: ServerCertificateScope) -> dict:
         import capo_network_firewall.types.tls_inspection_scope_deployment_mode
 
         out["DeploymentMode"] = (
-            capo_network_firewall.types.tls_inspection_scope_deployment_mode.serialize_cbor(
+            capo_network_firewall.types.tls_inspection_scope_deployment_mode._serialize_cbor(
                 value["deployment_mode"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ServerCertificateScope:
+def _deserialize_cbor(data: dict) -> ServerCertificateScope:
     out: ServerCertificateScope = {}  # type: ignore[typeddict-item]
     if data.get("Sources") is not None:
         import capo_network_firewall.types.addresses
 
-        out["sources"] = capo_network_firewall.types.addresses.deserialize_cbor(
+        out["sources"] = capo_network_firewall.types.addresses._deserialize_cbor(
             data["Sources"]
         )
     if data.get("Destinations") is not None:
         import capo_network_firewall.types.addresses
 
-        out["destinations"] = capo_network_firewall.types.addresses.deserialize_cbor(
+        out["destinations"] = capo_network_firewall.types.addresses._deserialize_cbor(
             data["Destinations"]
         )
     if data.get("SourcePorts") is not None:
         import capo_network_firewall.types.port_ranges
 
-        out["source_ports"] = capo_network_firewall.types.port_ranges.deserialize_cbor(
+        out["source_ports"] = capo_network_firewall.types.port_ranges._deserialize_cbor(
             data["SourcePorts"]
         )
     if data.get("DestinationPorts") is not None:
         import capo_network_firewall.types.port_ranges
 
         out["destination_ports"] = (
-            capo_network_firewall.types.port_ranges.deserialize_cbor(
+            capo_network_firewall.types.port_ranges._deserialize_cbor(
                 data["DestinationPorts"]
             )
         )
@@ -265,21 +267,23 @@ def deserialize_cbor(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.protocol_numbers
 
         out["protocols"] = (
-            capo_network_firewall.types.protocol_numbers.deserialize_cbor(
+            capo_network_firewall.types.protocol_numbers._deserialize_cbor(
                 data["Protocols"]
             )
         )
     if data.get("DomainMatch") is not None:
         import capo_network_firewall.types.domain_match
 
-        out["domain_match"] = capo_network_firewall.types.domain_match.deserialize_cbor(
-            data["DomainMatch"]
+        out["domain_match"] = (
+            capo_network_firewall.types.domain_match._deserialize_cbor(
+                data["DomainMatch"]
+            )
         )
     if data.get("DecryptionAction") is not None:
         import capo_network_firewall.types.decryption_action
 
         out["decryption_action"] = (
-            capo_network_firewall.types.decryption_action.deserialize_cbor(
+            capo_network_firewall.types.decryption_action._deserialize_cbor(
                 data["DecryptionAction"]
             )
         )
@@ -287,7 +291,7 @@ def deserialize_cbor(data: dict) -> ServerCertificateScope:
         import capo_network_firewall.types.tls_inspection_scope_deployment_mode
 
         out["deployment_mode"] = (
-            capo_network_firewall.types.tls_inspection_scope_deployment_mode.deserialize_cbor(
+            capo_network_firewall.types.tls_inspection_scope_deployment_mode._deserialize_cbor(
                 data["DeploymentMode"]
             )
         )

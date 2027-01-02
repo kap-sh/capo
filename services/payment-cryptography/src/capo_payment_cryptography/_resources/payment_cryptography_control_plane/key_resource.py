@@ -109,7 +109,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateKey")
         )
         input_: capo_payment_cryptography.types.create_key_input.CreateKeyInput = {
@@ -170,7 +170,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetKey")
         )
         input_: capo_payment_cryptography.types.get_key_input.GetKeyInput = {
@@ -223,7 +223,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKey")
         )
         input_: capo_payment_cryptography.types.delete_key_input.DeleteKeyInput = {
@@ -285,7 +285,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKeys")
         )
         input_: capo_payment_cryptography.types.list_keys_input.ListKeysInput = {}
@@ -342,7 +342,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.add_key_replication_regions_input.AddKeyReplicationRegionsInput = {
@@ -396,7 +396,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.remove_key_replication_regions_input.RemoveKeyReplicationRegionsInput = {
@@ -449,7 +449,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreKey")
         )
         input_: capo_payment_cryptography.types.restore_key_input.RestoreKeyInput = {
@@ -501,7 +501,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartKeyUsage")
         )
         input_: capo_payment_cryptography.types.start_key_usage_input.StartKeyUsageInput = {
@@ -553,7 +553,7 @@ class KeyResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopKeyUsage")
         )
         input_: capo_payment_cryptography.types.stop_key_usage_input.StopKeyUsageInput = {
@@ -628,7 +628,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateKey")
         )
         input_: capo_payment_cryptography.types.create_key_input.CreateKeyInput = {
@@ -690,7 +690,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetKey")
         )
         input_: capo_payment_cryptography.types.get_key_input.GetKeyInput = {
@@ -744,7 +744,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteKey")
         )
         input_: capo_payment_cryptography.types.delete_key_input.DeleteKeyInput = {
@@ -807,7 +807,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListKeys")
         )
         input_: capo_payment_cryptography.types.list_keys_input.ListKeysInput = {}
@@ -865,7 +865,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.add_key_replication_regions_input.AddKeyReplicationRegionsInput = {
@@ -920,7 +920,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveKeyReplicationRegions")
         )
         input_: capo_payment_cryptography.types.remove_key_replication_regions_input.RemoveKeyReplicationRegionsInput = {
@@ -974,7 +974,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RestoreKey")
         )
         input_: capo_payment_cryptography.types.restore_key_input.RestoreKeyInput = {
@@ -1027,7 +1027,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StartKeyUsage")
         )
         input_: capo_payment_cryptography.types.start_key_usage_input.StartKeyUsageInput = {
@@ -1080,7 +1080,7 @@ class AsyncKeyResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("StopKeyUsage")
         )
         input_: capo_payment_cryptography.types.stop_key_usage_input.StopKeyUsageInput = {

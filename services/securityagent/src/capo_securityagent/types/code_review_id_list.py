@@ -6,9 +6,9 @@ CodeReviewIdList: TypeAlias = list["str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CodeReviewIdList) -> list:
+def _serialize_json(value: CodeReviewIdList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CodeReviewIdList:
+def _deserialize_json(data: list) -> CodeReviewIdList:
     return [item for item in data if item is not None]

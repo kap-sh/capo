@@ -21,7 +21,7 @@ class CreateQueryLoggingConfigRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: CreateQueryLoggingConfigRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)

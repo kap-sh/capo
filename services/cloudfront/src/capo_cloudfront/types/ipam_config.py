@@ -19,7 +19,7 @@ class IpamConfig(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> IpamConfig:
+def _deserialize_xml(el: Element) -> IpamConfig:
     out: IpamConfig = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -31,7 +31,7 @@ def deserialize_xml(el: Element) -> IpamConfig:
         import capo_cloudfront.types.ipam_cidr_config_list
 
         out["ipam_cidr_configs"] = (
-            capo_cloudfront.types.ipam_cidr_config_list.deserialize_xml(
+            capo_cloudfront.types.ipam_cidr_config_list._deserialize_xml(
                 child_ipam_cidr_configs
             )
         )

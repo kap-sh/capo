@@ -11,9 +11,9 @@ CaptureStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CaptureStrategy) -> str:
+def _serialize_json(value: CaptureStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CaptureStrategy:
+def _deserialize_json(data: str) -> CaptureStrategy:
     return cast(CaptureStrategy, data)

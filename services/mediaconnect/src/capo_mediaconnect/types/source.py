@@ -61,7 +61,7 @@ class Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Source:
+def _deserialize_json(data: dict) -> Source:
     out: Source = {}  # type: ignore[typeddict-item]
     if data.get("dataTransferSubscriberFeePercent") is not None:
         out["data_transfer_subscriber_fee_percent"] = data[
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> Source:
     if data.get("decryption") is not None:
         import capo_mediaconnect.types.encryption
 
-        out["decryption"] = capo_mediaconnect.types.encryption.deserialize_json(
+        out["decryption"] = capo_mediaconnect.types.encryption._deserialize_json(
             data["decryption"]
         )
     if data.get("description") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Source:
         import capo_mediaconnect.types.__list_of_media_stream_source_configuration
 
         out["media_stream_source_configurations"] = (
-            capo_mediaconnect.types.__list_of_media_stream_source_configuration.deserialize_json(
+            capo_mediaconnect.types.__list_of_media_stream_source_configuration._deserialize_json(
                 data["mediaStreamSourceConfigurations"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> Source:
     if data.get("transport") is not None:
         import capo_mediaconnect.types.transport
 
-        out["transport"] = capo_mediaconnect.types.transport.deserialize_json(
+        out["transport"] = capo_mediaconnect.types.transport._deserialize_json(
             data["transport"]
         )
     if data.get("vpcInterfaceName") is not None:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> Source:
         import capo_mediaconnect.types.gateway_bridge_source
 
         out["gateway_bridge_source"] = (
-            capo_mediaconnect.types.gateway_bridge_source.deserialize_json(
+            capo_mediaconnect.types.gateway_bridge_source._deserialize_json(
                 data["gatewayBridgeSource"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> Source:
         import capo_mediaconnect.types.state
 
         out["router_integration_state"] = (
-            capo_mediaconnect.types.state.deserialize_json(
+            capo_mediaconnect.types.state._deserialize_json(
                 data["routerIntegrationState"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> Source:
         import capo_mediaconnect.types.flow_transit_encryption
 
         out["router_integration_transit_decryption"] = (
-            capo_mediaconnect.types.flow_transit_encryption.deserialize_json(
+            capo_mediaconnect.types.flow_transit_encryption._deserialize_json(
                 data["routerIntegrationTransitDecryption"]
             )
         )

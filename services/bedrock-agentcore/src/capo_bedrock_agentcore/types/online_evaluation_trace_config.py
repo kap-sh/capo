@@ -20,7 +20,7 @@ class OnlineEvaluationTraceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnlineEvaluationTraceConfig) -> dict:
+def _serialize_json(value: OnlineEvaluationTraceConfig) -> dict:
     out: dict = {}
     out["onlineEvaluationConfigArn"] = value["online_evaluation_config_arn"]
     import capo_bedrock_agentcore._protocol.serialize
@@ -36,7 +36,7 @@ def serialize_json(value: OnlineEvaluationTraceConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OnlineEvaluationTraceConfig:
+def _deserialize_json(data: dict) -> OnlineEvaluationTraceConfig:
     out: OnlineEvaluationTraceConfig = {}  # type: ignore[typeddict-item]
     if data.get("onlineEvaluationConfigArn") is not None:
         out["online_evaluation_config_arn"] = data["onlineEvaluationConfigArn"]

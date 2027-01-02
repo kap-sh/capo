@@ -14,33 +14,35 @@ class TextData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TextData:
+def _deserialize_json(data: dict) -> TextData:
     out: TextData = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         import capo_qconnect.types.document_text
 
-        out["title"] = capo_qconnect.types.document_text.deserialize_json(data["title"])
+        out["title"] = capo_qconnect.types.document_text._deserialize_json(
+            data["title"]
+        )
     if data.get("excerpt") is not None:
         import capo_qconnect.types.document_text
 
-        out["excerpt"] = capo_qconnect.types.document_text.deserialize_json(
+        out["excerpt"] = capo_qconnect.types.document_text._deserialize_json(
             data["excerpt"]
         )
     return out
 
 
-def redact_sensitive(value: TextData) -> dict[str, Any]:
+def _redact_sensitive(value: TextData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         import capo_qconnect.types.document_text
 
-        out["title"] = capo_qconnect.types.document_text.redact_sensitive(
+        out["title"] = capo_qconnect.types.document_text._redact_sensitive(
             value["title"]
         )
     if "excerpt" in value:
         import capo_qconnect.types.document_text
 
-        out["excerpt"] = capo_qconnect.types.document_text.redact_sensitive(
+        out["excerpt"] = capo_qconnect.types.document_text._redact_sensitive(
             value["excerpt"]
         )
     return out

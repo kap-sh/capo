@@ -27,7 +27,7 @@ class GrpcGatewayRouteMatch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GrpcGatewayRouteMatch) -> dict:
+def _serialize_json(value: GrpcGatewayRouteMatch) -> dict:
     out: dict = {}
     if "service_name" in value:
         out["serviceName"] = value["service_name"]
@@ -35,7 +35,7 @@ def serialize_json(value: GrpcGatewayRouteMatch) -> dict:
         import capo_app_mesh.types.gateway_route_hostname_match
 
         out["hostname"] = (
-            capo_app_mesh.types.gateway_route_hostname_match.serialize_json(
+            capo_app_mesh.types.gateway_route_hostname_match._serialize_json(
                 value["hostname"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_json(value: GrpcGatewayRouteMatch) -> dict:
         import capo_app_mesh.types.grpc_gateway_route_metadata_list
 
         out["metadata"] = (
-            capo_app_mesh.types.grpc_gateway_route_metadata_list.serialize_json(
+            capo_app_mesh.types.grpc_gateway_route_metadata_list._serialize_json(
                 value["metadata"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: GrpcGatewayRouteMatch) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GrpcGatewayRouteMatch:
+def _deserialize_json(data: dict) -> GrpcGatewayRouteMatch:
     out: GrpcGatewayRouteMatch = {}  # type: ignore[typeddict-item]
     if data.get("serviceName") is not None:
         out["service_name"] = data["serviceName"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> GrpcGatewayRouteMatch:
         import capo_app_mesh.types.gateway_route_hostname_match
 
         out["hostname"] = (
-            capo_app_mesh.types.gateway_route_hostname_match.deserialize_json(
+            capo_app_mesh.types.gateway_route_hostname_match._deserialize_json(
                 data["hostname"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> GrpcGatewayRouteMatch:
         import capo_app_mesh.types.grpc_gateway_route_metadata_list
 
         out["metadata"] = (
-            capo_app_mesh.types.grpc_gateway_route_metadata_list.deserialize_json(
+            capo_app_mesh.types.grpc_gateway_route_metadata_list._deserialize_json(
                 data["metadata"]
             )
         )

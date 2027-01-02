@@ -26,6 +26,6 @@ class ListAIAgentVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAIAgentVersionsRequest) -> dict:
+def _serialize_json(value: ListAIAgentVersionsRequest) -> dict:
     out: dict = {}
     return out

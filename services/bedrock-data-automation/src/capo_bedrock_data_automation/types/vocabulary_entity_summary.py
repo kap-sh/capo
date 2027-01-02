@@ -25,7 +25,7 @@ class VocabularyEntitySummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VocabularyEntitySummary:
+def _deserialize_json(data: dict) -> VocabularyEntitySummary:
     out: VocabularyEntitySummary = {}  # type: ignore[typeddict-item]
     if data.get("entityId") is not None:
         out["entity_id"] = data["entityId"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> VocabularyEntitySummary:
     if data.get("language") is not None:
         import capo_bedrock_data_automation.types.language
 
-        out["language"] = capo_bedrock_data_automation.types.language.deserialize_json(
+        out["language"] = capo_bedrock_data_automation.types.language._deserialize_json(
             data["language"]
         )
     if data.get("numOfPhrases") is not None:
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> VocabularyEntitySummary:
         import capo_bedrock_data_automation.types.date_timestamp
 
         out["last_modified_time"] = (
-            capo_bedrock_data_automation.types.date_timestamp.deserialize_json(
+            capo_bedrock_data_automation.types.date_timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
     return out
 
 
-def redact_sensitive(value: VocabularyEntitySummary) -> dict[str, Any]:
+def _redact_sensitive(value: VocabularyEntitySummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

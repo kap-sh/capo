@@ -9,12 +9,12 @@ ServiceList: TypeAlias = list["capo_xray.types.service.Service"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceList:
+def _deserialize_json(data: list) -> ServiceList:
     import capo_xray.types.service
 
     out: ServiceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_xray.types.service.deserialize_json(item))
+        out.append(capo_xray.types.service._deserialize_json(item))
     return out

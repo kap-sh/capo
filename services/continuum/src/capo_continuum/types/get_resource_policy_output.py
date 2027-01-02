@@ -22,7 +22,7 @@ class GetResourcePolicyOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourcePolicyOutput:
+def _deserialize_json(data: dict) -> GetResourcePolicyOutput:
     out: GetResourcePolicyOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> GetResourcePolicyOutput:
     return out
 
 
-def redact_sensitive(value: GetResourcePolicyOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetResourcePolicyOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "policy" in value:
         out["policy"] = "*** Sensitive Data Redacted ***"

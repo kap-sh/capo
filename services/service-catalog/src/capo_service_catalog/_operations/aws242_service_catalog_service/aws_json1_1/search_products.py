@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParametersException":
-            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException.from_aws_json_1_1(
+            raise capo_service_catalog.errors.invalid_parameters_exception.InvalidParametersException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.search_products_output.SearchProductsOutput:
     out: capo_service_catalog.types.search_products_output.SearchProductsOutput = (
-        capo_service_catalog.types.search_products_output.deserialize_aws_json_1_1(
+        capo_service_catalog.types.search_products_output._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_service_catalog.types.search_products_output.SearchProductsOutput:
     out: capo_service_catalog.types.search_products_output.SearchProductsOutput = (
-        capo_service_catalog.types.search_products_output.deserialize_aws_json_1_1(
+        capo_service_catalog.types.search_products_output._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -108,7 +108,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWS242ServiceCatalogService.SearchProducts"
     body: bytes | None = json.dumps(
-        capo_service_catalog.types.search_products_input.serialize_aws_json_1_1(input_),
+        capo_service_catalog.types.search_products_input._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

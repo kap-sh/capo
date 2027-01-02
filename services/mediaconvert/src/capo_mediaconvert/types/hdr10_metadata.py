@@ -62,7 +62,7 @@ class Hdr10Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Hdr10Metadata) -> dict:
+def _serialize_json(value: Hdr10Metadata) -> dict:
     out: dict = {}
     if "blue_primary_x" in value:
         out["bluePrimaryX"] = value["blue_primary_x"]
@@ -91,7 +91,7 @@ def serialize_json(value: Hdr10Metadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Hdr10Metadata:
+def _deserialize_json(data: dict) -> Hdr10Metadata:
     out: Hdr10Metadata = {}  # type: ignore[typeddict-item]
     if data.get("bluePrimaryX") is not None:
         out["blue_primary_x"] = data["bluePrimaryX"]

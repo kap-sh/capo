@@ -10,9 +10,9 @@ AudioDefaultSelection: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioDefaultSelection) -> str:
+def _serialize_json(value: AudioDefaultSelection) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AudioDefaultSelection:
+def _deserialize_json(data: str) -> AudioDefaultSelection:
     return cast(AudioDefaultSelection, data)

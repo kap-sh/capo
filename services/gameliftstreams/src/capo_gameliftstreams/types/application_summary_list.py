@@ -11,7 +11,7 @@ ApplicationSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApplicationSummaryList:
+def _deserialize_json(data: list) -> ApplicationSummaryList:
     import capo_gameliftstreams.types.application_summary
 
     out: ApplicationSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ApplicationSummaryList:
         if item is None:
             continue
         out.append(
-            capo_gameliftstreams.types.application_summary.deserialize_json(item)
+            capo_gameliftstreams.types.application_summary._deserialize_json(item)
         )
     return out

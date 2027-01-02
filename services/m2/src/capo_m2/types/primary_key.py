@@ -18,7 +18,7 @@ class PrimaryKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrimaryKey) -> dict:
+def _serialize_json(value: PrimaryKey) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -27,7 +27,7 @@ def serialize_json(value: PrimaryKey) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PrimaryKey:
+def _deserialize_json(data: dict) -> PrimaryKey:
     out: PrimaryKey = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

@@ -17,7 +17,7 @@ class UpdateConfigurationSetReputationMetricsEnabledRequest(TypedDict, closed=Tr
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: UpdateConfigurationSetReputationMetricsEnabledRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

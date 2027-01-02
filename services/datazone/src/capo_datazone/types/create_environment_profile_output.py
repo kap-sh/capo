@@ -50,7 +50,7 @@ class CreateEnvironmentProfileOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateEnvironmentProfileOutput:
+def _deserialize_json(data: dict) -> CreateEnvironmentProfileOutput:
     out: CreateEnvironmentProfileOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -96,14 +96,14 @@ def deserialize_json(data: dict) -> CreateEnvironmentProfileOutput:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.deserialize_json(
+            capo_datazone.types.custom_parameter_list._deserialize_json(
                 data["userParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentProfileOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentProfileOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -113,7 +113,7 @@ def redact_sensitive(value: CreateEnvironmentProfileOutput) -> dict[str, Any]:
         import capo_datazone.types.custom_parameter_list
 
         out["user_parameters"] = (
-            capo_datazone.types.custom_parameter_list.redact_sensitive(
+            capo_datazone.types.custom_parameter_list._redact_sensitive(
                 value["user_parameters"]
             )
         )

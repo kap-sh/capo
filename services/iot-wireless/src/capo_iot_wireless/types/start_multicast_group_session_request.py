@@ -17,11 +17,13 @@ class StartMulticastGroupSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMulticastGroupSessionRequest) -> dict:
+def _serialize_json(value: StartMulticastGroupSessionRequest) -> dict:
     out: dict = {}
     import capo_iot_wireless.types.lo_ra_wan_multicast_session
 
-    out["LoRaWAN"] = capo_iot_wireless.types.lo_ra_wan_multicast_session.serialize_json(
-        value["lo_ra_wan"]
+    out["LoRaWAN"] = (
+        capo_iot_wireless.types.lo_ra_wan_multicast_session._serialize_json(
+            value["lo_ra_wan"]
+        )
     )
     return out

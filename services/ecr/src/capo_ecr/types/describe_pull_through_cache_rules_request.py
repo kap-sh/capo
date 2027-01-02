@@ -25,7 +25,7 @@ class DescribePullThroughCacheRulesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePullThroughCacheRulesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribePullThroughCacheRulesRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: DescribePullThroughCacheRulesRequest) -> dict:
         import capo_ecr.types.pull_through_cache_rule_repository_prefix_list
 
         out["ecrRepositoryPrefixes"] = (
-            capo_ecr.types.pull_through_cache_rule_repository_prefix_list.serialize_aws_json_1_1(
+            capo_ecr.types.pull_through_cache_rule_repository_prefix_list._serialize_aws_json_1_1(
                 value["ecr_repository_prefixes"]
             )
         )

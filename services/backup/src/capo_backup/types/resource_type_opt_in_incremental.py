@@ -13,14 +13,14 @@ ResourceTypeOptInIncremental: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ResourceTypeOptInIncremental) -> dict:
+def _serialize_json(input_to_serialize: ResourceTypeOptInIncremental) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ResourceTypeOptInIncremental:
+def _deserialize_json(data: dict) -> ResourceTypeOptInIncremental:
     out: ResourceTypeOptInIncremental = {}
     for key, value in data.items():
         if value is None:

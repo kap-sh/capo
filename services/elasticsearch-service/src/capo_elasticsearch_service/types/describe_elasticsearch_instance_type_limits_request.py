@@ -20,6 +20,6 @@ class DescribeElasticsearchInstanceTypeLimitsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeElasticsearchInstanceTypeLimitsRequest) -> dict:
+def _serialize_json(value: DescribeElasticsearchInstanceTypeLimitsRequest) -> dict:
     out: dict = {}
     return out

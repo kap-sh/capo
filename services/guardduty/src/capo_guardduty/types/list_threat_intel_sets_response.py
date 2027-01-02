@@ -19,13 +19,13 @@ class ListThreatIntelSetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListThreatIntelSetsResponse:
+def _deserialize_json(data: dict) -> ListThreatIntelSetsResponse:
     out: ListThreatIntelSetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("threatIntelSetIds") is not None:
         import capo_guardduty.types.threat_intel_set_ids
 
         out["threat_intel_set_ids"] = (
-            capo_guardduty.types.threat_intel_set_ids.deserialize_json(
+            capo_guardduty.types.threat_intel_set_ids._deserialize_json(
                 data["threatIntelSetIds"]
             )
         )

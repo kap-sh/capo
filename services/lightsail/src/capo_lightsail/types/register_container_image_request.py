@@ -20,7 +20,7 @@ class RegisterContainerImageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterContainerImageRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterContainerImageRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     out["label"] = value["label"]

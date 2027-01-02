@@ -16,7 +16,7 @@ class PolicyStoreAliasFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PolicyStoreAliasFilter) -> dict:
+def _serialize_aws_json_1_0(value: PolicyStoreAliasFilter) -> dict:
     out: dict = {}
     if "policy_store_id" in value:
         out["policyStoreId"] = value["policy_store_id"]

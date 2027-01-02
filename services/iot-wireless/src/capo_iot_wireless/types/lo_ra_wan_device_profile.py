@@ -80,7 +80,7 @@ class LoRaWANDeviceProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANDeviceProfile) -> dict:
+def _serialize_json(value: LoRaWANDeviceProfile) -> dict:
     out: dict = {}
     out["SupportsClassB"] = value.get("supports_class_b", False)
     if "class_b_timeout" in value:
@@ -110,7 +110,7 @@ def serialize_json(value: LoRaWANDeviceProfile) -> dict:
         import capo_iot_wireless.types.factory_preset_freqs_list
 
         out["FactoryPresetFreqsList"] = (
-            capo_iot_wireless.types.factory_preset_freqs_list.serialize_json(
+            capo_iot_wireless.types.factory_preset_freqs_list._serialize_json(
                 value["factory_preset_freqs_list"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_json(value: LoRaWANDeviceProfile) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANDeviceProfile:
+def _deserialize_json(data: dict) -> LoRaWANDeviceProfile:
     out: LoRaWANDeviceProfile = {}  # type: ignore[typeddict-item]
     if data.get("SupportsClassB") is not None:
         out["supports_class_b"] = data["SupportsClassB"]
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> LoRaWANDeviceProfile:
         import capo_iot_wireless.types.factory_preset_freqs_list
 
         out["factory_preset_freqs_list"] = (
-            capo_iot_wireless.types.factory_preset_freqs_list.deserialize_json(
+            capo_iot_wireless.types.factory_preset_freqs_list._deserialize_json(
                 data["FactoryPresetFreqsList"]
             )
         )

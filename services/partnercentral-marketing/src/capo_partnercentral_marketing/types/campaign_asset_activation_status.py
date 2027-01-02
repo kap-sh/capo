@@ -11,5 +11,5 @@ CampaignAssetActivationStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CampaignAssetActivationStatus:
+def _deserialize_cbor(data: str) -> CampaignAssetActivationStatus:
     return cast(CampaignAssetActivationStatus, data)

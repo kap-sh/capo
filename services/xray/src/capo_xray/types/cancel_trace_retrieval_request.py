@@ -14,7 +14,7 @@ class CancelTraceRetrievalRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelTraceRetrievalRequest) -> dict:
+def _serialize_json(value: CancelTraceRetrievalRequest) -> dict:
     out: dict = {}
     out["RetrievalToken"] = value["retrieval_token"]
     return out

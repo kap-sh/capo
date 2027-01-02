@@ -29,24 +29,24 @@ class ChatPromptTemplateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatPromptTemplateConfiguration) -> dict:
+def _serialize_json(value: ChatPromptTemplateConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agent.types.messages
 
-    out["messages"] = capo_bedrock_agent.types.messages.serialize_json(
+    out["messages"] = capo_bedrock_agent.types.messages._serialize_json(
         value["messages"]
     )
     if "system" in value:
         import capo_bedrock_agent.types.system_content_blocks
 
-        out["system"] = capo_bedrock_agent.types.system_content_blocks.serialize_json(
+        out["system"] = capo_bedrock_agent.types.system_content_blocks._serialize_json(
             value["system"]
         )
     if "input_variables" in value:
         import capo_bedrock_agent.types.prompt_input_variables_list
 
         out["inputVariables"] = (
-            capo_bedrock_agent.types.prompt_input_variables_list.serialize_json(
+            capo_bedrock_agent.types.prompt_input_variables_list._serialize_json(
                 value["input_variables"]
             )
         )
@@ -54,19 +54,19 @@ def serialize_json(value: ChatPromptTemplateConfiguration) -> dict:
         import capo_bedrock_agent.types.tool_configuration
 
         out["toolConfiguration"] = (
-            capo_bedrock_agent.types.tool_configuration.serialize_json(
+            capo_bedrock_agent.types.tool_configuration._serialize_json(
                 value["tool_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ChatPromptTemplateConfiguration:
+def _deserialize_json(data: dict) -> ChatPromptTemplateConfiguration:
     out: ChatPromptTemplateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_bedrock_agent.types.messages
 
-        out["messages"] = capo_bedrock_agent.types.messages.deserialize_json(
+        out["messages"] = capo_bedrock_agent.types.messages._deserialize_json(
             data["messages"]
         )
     else:
@@ -74,14 +74,16 @@ def deserialize_json(data: dict) -> ChatPromptTemplateConfiguration:
     if data.get("system") is not None:
         import capo_bedrock_agent.types.system_content_blocks
 
-        out["system"] = capo_bedrock_agent.types.system_content_blocks.deserialize_json(
-            data["system"]
+        out["system"] = (
+            capo_bedrock_agent.types.system_content_blocks._deserialize_json(
+                data["system"]
+            )
         )
     if data.get("inputVariables") is not None:
         import capo_bedrock_agent.types.prompt_input_variables_list
 
         out["input_variables"] = (
-            capo_bedrock_agent.types.prompt_input_variables_list.deserialize_json(
+            capo_bedrock_agent.types.prompt_input_variables_list._deserialize_json(
                 data["inputVariables"]
             )
         )
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> ChatPromptTemplateConfiguration:
         import capo_bedrock_agent.types.tool_configuration
 
         out["tool_configuration"] = (
-            capo_bedrock_agent.types.tool_configuration.deserialize_json(
+            capo_bedrock_agent.types.tool_configuration._deserialize_json(
                 data["toolConfiguration"]
             )
         )

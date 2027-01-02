@@ -14,20 +14,20 @@ class AnalyticsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyticsConfig) -> dict:
+def _serialize_aws_json_1_1(value: AnalyticsConfig) -> dict:
     out: dict = {}
     import capo_wafv2.types.analytics_mode
 
-    out["Mode"] = capo_wafv2.types.analytics_mode.serialize_aws_json_1_1(value["mode"])
+    out["Mode"] = capo_wafv2.types.analytics_mode._serialize_aws_json_1_1(value["mode"])
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AnalyticsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AnalyticsConfig:
     out: AnalyticsConfig = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_wafv2.types.analytics_mode
 
-        out["mode"] = capo_wafv2.types.analytics_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_wafv2.types.analytics_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     else:

@@ -13,7 +13,7 @@ ManagedRuleDescriptions: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ManagedRuleDescriptions:
+def _deserialize_aws_json_1_0(data: list) -> ManagedRuleDescriptions:
     import capo_cloudwatch.types.managed_rule_description
 
     out: ManagedRuleDescriptions = []
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> ManagedRuleDescriptions:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.managed_rule_description.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.managed_rule_description._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -29,30 +29,30 @@ def deserialize_aws_json_1_0(data: list) -> ManagedRuleDescriptions:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ManagedRuleDescriptions:
+def _deserialize_query(el: Element) -> ManagedRuleDescriptions:
     import capo_cloudwatch.types.managed_rule_description
 
     out: ManagedRuleDescriptions = []
     for child in el.findall("member"):
         out.append(
-            capo_cloudwatch.types.managed_rule_description.deserialize_query(child)
+            capo_cloudwatch.types.managed_rule_description._deserialize_query(child)
         )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ManagedRuleDescriptions:
+def _deserialize_query_flat(parent: Element, tag: str) -> ManagedRuleDescriptions:
     import capo_cloudwatch.types.managed_rule_description
 
     out: ManagedRuleDescriptions = []
     for child in parent.findall(tag):
         out.append(
-            capo_cloudwatch.types.managed_rule_description.deserialize_query(child)
+            capo_cloudwatch.types.managed_rule_description._deserialize_query(child)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ManagedRuleDescriptions:
+def _deserialize_cbor(data: list) -> ManagedRuleDescriptions:
     import capo_cloudwatch.types.managed_rule_description
 
     out: ManagedRuleDescriptions = []
@@ -60,6 +60,6 @@ def deserialize_cbor(data: list) -> ManagedRuleDescriptions:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch.types.managed_rule_description.deserialize_cbor(item)
+            capo_cloudwatch.types.managed_rule_description._deserialize_cbor(item)
         )
     return out

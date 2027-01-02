@@ -18,14 +18,14 @@ class DeleteApplicationStatusCheckResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeleteApplicationStatusCheckResult:
+def _deserialize_ec2_query(el: Element) -> DeleteApplicationStatusCheckResult:
     out: DeleteApplicationStatusCheckResult = {}  # type: ignore[typeddict-item]
     child_application_status_check = el.find("applicationStatusCheck")
     if child_application_status_check is not None:
         import capo_ec2.types.application_status_check_response_object
 
         out["application_status_check"] = (
-            capo_ec2.types.application_status_check_response_object.deserialize_ec2_query(
+            capo_ec2.types.application_status_check_response_object._deserialize_ec2_query(
                 child_application_status_check
             )
         )

@@ -30,7 +30,7 @@ class GetUserDefinedFunctionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetUserDefinedFunctionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetUserDefinedFunctionsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: GetUserDefinedFunctionsRequest) -> dict:
     if "function_type" in value:
         import capo_glue.types.function_type
 
-        out["FunctionType"] = capo_glue.types.function_type.serialize_aws_json_1_1(
+        out["FunctionType"] = capo_glue.types.function_type._serialize_aws_json_1_1(
             value["function_type"]
         )
     if "next_token" in value:

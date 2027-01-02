@@ -17,12 +17,12 @@ class VerifyNodesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyNodesInput) -> dict:
+def _serialize_json(value: VerifyNodesInput) -> dict:
     out: dict = {}
     out["ApplianceArn"] = value["appliance_arn"]
     import capo_backup_external.types.node_arn_list
 
-    out["NodeArns"] = capo_backup_external.types.node_arn_list.serialize_json(
+    out["NodeArns"] = capo_backup_external.types.node_arn_list._serialize_json(
         value["node_arns"]
     )
     return out

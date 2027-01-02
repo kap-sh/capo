@@ -19,13 +19,13 @@ class DescribeFlowExecutionRecordsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeFlowExecutionRecordsResponse:
+def _deserialize_json(data: dict) -> DescribeFlowExecutionRecordsResponse:
     out: DescribeFlowExecutionRecordsResponse = {}  # type: ignore[typeddict-item]
     if data.get("flowExecutions") is not None:
         import capo_appflow.types.flow_execution_list
 
         out["flow_executions"] = (
-            capo_appflow.types.flow_execution_list.deserialize_json(
+            capo_appflow.types.flow_execution_list._deserialize_json(
                 data["flowExecutions"]
             )
         )

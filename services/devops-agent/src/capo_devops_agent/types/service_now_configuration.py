@@ -18,7 +18,7 @@ class ServiceNowConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowConfiguration) -> dict:
+def _serialize_json(value: ServiceNowConfiguration) -> dict:
     out: dict = {}
     if "instance_id" in value:
         out["instanceId"] = value["instance_id"]
@@ -26,14 +26,14 @@ def serialize_json(value: ServiceNowConfiguration) -> dict:
         import capo_devops_agent.types.service_now_authentication_scope_list
 
         out["authScopes"] = (
-            capo_devops_agent.types.service_now_authentication_scope_list.serialize_json(
+            capo_devops_agent.types.service_now_authentication_scope_list._serialize_json(
                 value["auth_scopes"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ServiceNowConfiguration:
+def _deserialize_json(data: dict) -> ServiceNowConfiguration:
     out: ServiceNowConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("instanceId") is not None:
         out["instance_id"] = data["instanceId"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> ServiceNowConfiguration:
         import capo_devops_agent.types.service_now_authentication_scope_list
 
         out["auth_scopes"] = (
-            capo_devops_agent.types.service_now_authentication_scope_list.deserialize_json(
+            capo_devops_agent.types.service_now_authentication_scope_list._deserialize_json(
                 data["authScopes"]
             )
         )

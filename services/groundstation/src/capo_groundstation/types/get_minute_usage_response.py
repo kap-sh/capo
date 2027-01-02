@@ -17,7 +17,7 @@ class GetMinuteUsageResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMinuteUsageResponse:
+def _deserialize_json(data: dict) -> GetMinuteUsageResponse:
     out: GetMinuteUsageResponse = {}  # type: ignore[typeddict-item]
     if data.get("isReservedMinutesCustomer") is not None:
         out["is_reserved_minutes_customer"] = data["isReservedMinutesCustomer"]

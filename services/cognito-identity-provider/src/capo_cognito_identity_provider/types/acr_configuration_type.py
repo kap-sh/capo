@@ -13,20 +13,20 @@ AcrConfigurationType: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: AcrConfigurationType) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: AcrConfigurationType) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_cognito_identity_provider.types.acr_level_config_type
 
         out[key] = (
-            capo_cognito_identity_provider.types.acr_level_config_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.acr_level_config_type._serialize_aws_json_1_1(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AcrConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> AcrConfigurationType:
     out: AcrConfigurationType = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> AcrConfigurationType:
         import capo_cognito_identity_provider.types.acr_level_config_type
 
         out[key] = (
-            capo_cognito_identity_provider.types.acr_level_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.acr_level_config_type._deserialize_aws_json_1_1(
                 value
             )
         )

@@ -19,7 +19,7 @@ class SlotResolutionTestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SlotResolutionTestResultItem:
+def _deserialize_json(data: dict) -> SlotResolutionTestResultItem:
     out: SlotResolutionTestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("slotName") is not None:
         out["slot_name"] = data["slotName"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> SlotResolutionTestResultItem:
         import capo_lex_models_v2.types.slot_resolution_test_result_item_counts
 
         out["result_counts"] = (
-            capo_lex_models_v2.types.slot_resolution_test_result_item_counts.deserialize_json(
+            capo_lex_models_v2.types.slot_resolution_test_result_item_counts._deserialize_json(
                 data["resultCounts"]
             )
         )

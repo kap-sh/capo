@@ -21,7 +21,7 @@ class StartBulkDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartBulkDeploymentRequest) -> dict:
+def _serialize_json(value: StartBulkDeploymentRequest) -> dict:
     out: dict = {}
     if "execution_role_arn" in value:
         out["ExecutionRoleArn"] = value["execution_role_arn"]
@@ -30,5 +30,5 @@ def serialize_json(value: StartBulkDeploymentRequest) -> dict:
     if "tags" in value:
         import capo_greengrass.types.tags
 
-        out["tags"] = capo_greengrass.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_greengrass.types.tags._serialize_json(value["tags"])
     return out

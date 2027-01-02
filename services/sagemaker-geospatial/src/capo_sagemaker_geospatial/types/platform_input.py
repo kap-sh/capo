@@ -18,7 +18,7 @@ class PlatformInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlatformInput) -> dict:
+def _serialize_json(value: PlatformInput) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     if "comparison_operator" in value:
@@ -26,7 +26,7 @@ def serialize_json(value: PlatformInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PlatformInput:
+def _deserialize_json(data: dict) -> PlatformInput:
     out: PlatformInput = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]

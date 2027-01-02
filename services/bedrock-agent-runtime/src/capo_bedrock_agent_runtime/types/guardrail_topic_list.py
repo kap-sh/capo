@@ -11,7 +11,7 @@ GuardrailTopicList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailTopicList:
+def _deserialize_json(data: list) -> GuardrailTopicList:
     import capo_bedrock_agent_runtime.types.guardrail_topic
 
     out: GuardrailTopicList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> GuardrailTopicList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent_runtime.types.guardrail_topic.deserialize_json(item)
+            capo_bedrock_agent_runtime.types.guardrail_topic._deserialize_json(item)
         )
     return out

@@ -14,13 +14,13 @@ class RetryPolicyConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetryPolicyConfiguration) -> dict:
+def _serialize_json(value: RetryPolicyConfiguration) -> dict:
     out: dict = {}
     out["maxAttempts"] = value["max_attempts"]
     return out
 
 
-def deserialize_json(data: dict) -> RetryPolicyConfiguration:
+def _deserialize_json(data: dict) -> RetryPolicyConfiguration:
     out: RetryPolicyConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("maxAttempts") is not None:
         out["max_attempts"] = data["maxAttempts"]

@@ -21,7 +21,7 @@ class DisassociateFileSystemAliasesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateFileSystemAliasesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateFileSystemAliasesRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DisassociateFileSystemAliasesRequest) -> dict:
     if "aliases" in value:
         import capo_fsx.types.alternate_dns_names
 
-        out["Aliases"] = capo_fsx.types.alternate_dns_names.serialize_aws_json_1_1(
+        out["Aliases"] = capo_fsx.types.alternate_dns_names._serialize_aws_json_1_1(
             value["aliases"]
         )
     return out

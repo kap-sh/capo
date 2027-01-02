@@ -10,9 +10,9 @@ VideoTimecodeInsertion: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoTimecodeInsertion) -> str:
+def _serialize_json(value: VideoTimecodeInsertion) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoTimecodeInsertion:
+def _deserialize_json(data: str) -> VideoTimecodeInsertion:
     return cast(VideoTimecodeInsertion, data)

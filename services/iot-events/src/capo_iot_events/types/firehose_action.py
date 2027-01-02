@@ -22,7 +22,7 @@ class FirehoseAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirehoseAction) -> dict:
+def _serialize_json(value: FirehoseAction) -> dict:
     out: dict = {}
     out["deliveryStreamName"] = value["delivery_stream_name"]
     if "separator" in value:
@@ -30,11 +30,11 @@ def serialize_json(value: FirehoseAction) -> dict:
     if "payload" in value:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.serialize_json(value["payload"])
+        out["payload"] = capo_iot_events.types.payload._serialize_json(value["payload"])
     return out
 
 
-def deserialize_json(data: dict) -> FirehoseAction:
+def _deserialize_json(data: dict) -> FirehoseAction:
     out: FirehoseAction = {}  # type: ignore[typeddict-item]
     if data.get("deliveryStreamName") is not None:
         out["delivery_stream_name"] = data["deliveryStreamName"]
@@ -45,5 +45,7 @@ def deserialize_json(data: dict) -> FirehoseAction:
     if data.get("payload") is not None:
         import capo_iot_events.types.payload
 
-        out["payload"] = capo_iot_events.types.payload.deserialize_json(data["payload"])
+        out["payload"] = capo_iot_events.types.payload._deserialize_json(
+            data["payload"]
+        )
     return out

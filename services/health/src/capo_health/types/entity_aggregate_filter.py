@@ -16,13 +16,13 @@ class EntityAggregateFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EntityAggregateFilter) -> dict:
+def _serialize_aws_json_1_1(value: EntityAggregateFilter) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_health.types.describe_entity_aggregates_tag_filter
 
         out["tags"] = (
-            capo_health.types.describe_entity_aggregates_tag_filter.serialize_aws_json_1_1(
+            capo_health.types.describe_entity_aggregates_tag_filter._serialize_aws_json_1_1(
                 value["tags"]
             )
         )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: EntityAggregateFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EntityAggregateFilter) -> dict:
+def _serialize_cbor(value: EntityAggregateFilter) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_health.types.describe_entity_aggregates_tag_filter
 
         out["tags"] = (
-            capo_health.types.describe_entity_aggregates_tag_filter.serialize_cbor(
+            capo_health.types.describe_entity_aggregates_tag_filter._serialize_cbor(
                 value["tags"]
             )
         )

@@ -11,12 +11,12 @@ __listOfOutputGroupDetail: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfOutputGroupDetail:
+def _deserialize_json(data: list) -> __listOfOutputGroupDetail:
     import capo_mediaconvert.types.output_group_detail
 
     out: __listOfOutputGroupDetail = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediaconvert.types.output_group_detail.deserialize_json(item))
+        out.append(capo_mediaconvert.types.output_group_detail._deserialize_json(item))
     return out

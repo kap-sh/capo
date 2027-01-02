@@ -14,7 +14,7 @@ class LoRaWANListDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LoRaWANListDevice:
+def _deserialize_json(data: dict) -> LoRaWANListDevice:
     out: LoRaWANListDevice = {}  # type: ignore[typeddict-item]
     if data.get("DevEui") is not None:
         out["dev_eui"] = data["DevEui"]

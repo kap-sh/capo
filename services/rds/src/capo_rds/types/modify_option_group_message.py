@@ -25,7 +25,7 @@ class ModifyOptionGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyOptionGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,13 +34,13 @@ def serialize_query(
     if "options_to_include" in value:
         import capo_rds.types.option_configuration_list
 
-        capo_rds.types.option_configuration_list.serialize_query(
+        capo_rds.types.option_configuration_list._serialize_query(
             value["options_to_include"], pairs, f"{key_prefix}OptionsToInclude"
         )
     if "options_to_remove" in value:
         import capo_rds.types.option_names_list
 
-        capo_rds.types.option_names_list.serialize_query(
+        capo_rds.types.option_names_list._serialize_query(
             value["options_to_remove"], pairs, f"{key_prefix}OptionsToRemove"
         )
     if "apply_immediately" in value:
@@ -52,13 +52,13 @@ def serialize_query(
         )
 
 
-def redact_sensitive(value: ModifyOptionGroupMessage) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyOptionGroupMessage) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "options_to_include" in value:
         import capo_rds.types.option_configuration_list
 
         out["options_to_include"] = (
-            capo_rds.types.option_configuration_list.redact_sensitive(
+            capo_rds.types.option_configuration_list._redact_sensitive(
                 value["options_to_include"]
             )
         )

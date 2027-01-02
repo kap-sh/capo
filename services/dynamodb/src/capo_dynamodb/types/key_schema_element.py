@@ -19,18 +19,18 @@ class KeySchemaElement(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: KeySchemaElement) -> dict:
+def _serialize_aws_json_1_0(value: KeySchemaElement) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_dynamodb.types.key_type
 
-    out["KeyType"] = capo_dynamodb.types.key_type.serialize_aws_json_1_0(
+    out["KeyType"] = capo_dynamodb.types.key_type._serialize_aws_json_1_0(
         value["key_type"]
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> KeySchemaElement:
+def _deserialize_aws_json_1_0(data: dict) -> KeySchemaElement:
     out: KeySchemaElement = {}  # type: ignore[typeddict-item]
     if data.get("AttributeName") is not None:
         out["attribute_name"] = data["AttributeName"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeySchemaElement:
     if data.get("KeyType") is not None:
         import capo_dynamodb.types.key_type
 
-        out["key_type"] = capo_dynamodb.types.key_type.deserialize_aws_json_1_0(
+        out["key_type"] = capo_dynamodb.types.key_type._deserialize_aws_json_1_0(
             data["KeyType"]
         )
     else:

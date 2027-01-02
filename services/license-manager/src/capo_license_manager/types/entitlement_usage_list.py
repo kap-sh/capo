@@ -11,7 +11,7 @@ EntitlementUsageList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EntitlementUsageList:
+def _deserialize_aws_json_1_1(data: list) -> EntitlementUsageList:
     import capo_license_manager.types.entitlement_usage
 
     out: EntitlementUsageList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> EntitlementUsageList:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.entitlement_usage.deserialize_aws_json_1_1(item)
+            capo_license_manager.types.entitlement_usage._deserialize_aws_json_1_1(item)
         )
     return out

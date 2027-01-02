@@ -9,9 +9,9 @@ DefaultAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultAction) -> str:
+def _serialize_json(value: DefaultAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DefaultAction:
+def _deserialize_json(data: str) -> DefaultAction:
     return cast(DefaultAction, data)

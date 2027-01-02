@@ -39,18 +39,20 @@ class TestEnvPreferenceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TestEnvPreferenceInput) -> dict:
+def _serialize_aws_json_1_0(value: TestEnvPreferenceInput) -> dict:
     out: dict = {}
     import capo_invoicing.types.buyer_domain
 
-    out["BuyerDomain"] = capo_invoicing.types.buyer_domain.serialize_aws_json_1_0(
+    out["BuyerDomain"] = capo_invoicing.types.buyer_domain._serialize_aws_json_1_0(
         value["buyer_domain"]
     )
     out["BuyerIdentifier"] = value["buyer_identifier"]
     import capo_invoicing.types.supplier_domain
 
-    out["SupplierDomain"] = capo_invoicing.types.supplier_domain.serialize_aws_json_1_0(
-        value["supplier_domain"]
+    out["SupplierDomain"] = (
+        capo_invoicing.types.supplier_domain._serialize_aws_json_1_0(
+            value["supplier_domain"]
+        )
     )
     out["SupplierIdentifier"] = value["supplier_identifier"]
     if "procurement_portal_shared_secret" in value:
@@ -64,7 +66,7 @@ def serialize_aws_json_1_0(value: TestEnvPreferenceInput) -> dict:
     return out
 
 
-def redact_sensitive(value: TestEnvPreferenceInput) -> dict[str, Any]:
+def _redact_sensitive(value: TestEnvPreferenceInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "einvoice_delivery_email" in value:
         out["einvoice_delivery_email"] = "*** Sensitive Data Redacted ***"

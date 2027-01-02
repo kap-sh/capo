@@ -21,13 +21,13 @@ class ModelMonitorTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelMonitorTarget:
+def _deserialize_aws_json_1_1(data: dict) -> ModelMonitorTarget:
     out: ModelMonitorTarget = {}  # type: ignore[typeddict-item]
     if data.get("TargetType") is not None:
         import capo_sagemaker.types.model_monitor_target_type
 
         out["target_type"] = (
-            capo_sagemaker.types.model_monitor_target_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_monitor_target_type._deserialize_aws_json_1_1(
                 data["TargetType"]
             )
         )

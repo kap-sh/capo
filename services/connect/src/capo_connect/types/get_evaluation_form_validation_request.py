@@ -22,6 +22,6 @@ class GetEvaluationFormValidationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetEvaluationFormValidationRequest) -> dict:
+def _serialize_json(value: GetEvaluationFormValidationRequest) -> dict:
     out: dict = {}
     return out

@@ -23,7 +23,7 @@ class ConsumableResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConsumableResourceSummary:
+def _deserialize_json(data: dict) -> ConsumableResourceSummary:
     out: ConsumableResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("consumableResourceArn") is not None:
         out["consumable_resource_arn"] = data["consumableResourceArn"]

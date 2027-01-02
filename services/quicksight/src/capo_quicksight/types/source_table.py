@@ -19,27 +19,27 @@ class SourceTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceTable) -> dict:
+def _serialize_json(value: SourceTable) -> dict:
     out: dict = {}
     if "physical_table_id" in value:
         out["PhysicalTableId"] = value["physical_table_id"]
     if "data_set" in value:
         import capo_quicksight.types.parent_data_set
 
-        out["DataSet"] = capo_quicksight.types.parent_data_set.serialize_json(
+        out["DataSet"] = capo_quicksight.types.parent_data_set._serialize_json(
             value["data_set"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SourceTable:
+def _deserialize_json(data: dict) -> SourceTable:
     out: SourceTable = {}  # type: ignore[typeddict-item]
     if data.get("PhysicalTableId") is not None:
         out["physical_table_id"] = data["PhysicalTableId"]
     if data.get("DataSet") is not None:
         import capo_quicksight.types.parent_data_set
 
-        out["data_set"] = capo_quicksight.types.parent_data_set.deserialize_json(
+        out["data_set"] = capo_quicksight.types.parent_data_set._deserialize_json(
             data["DataSet"]
         )
     return out

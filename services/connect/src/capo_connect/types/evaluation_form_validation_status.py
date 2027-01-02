@@ -10,5 +10,5 @@ EvaluationFormValidationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EvaluationFormValidationStatus:
+def _deserialize_json(data: str) -> EvaluationFormValidationStatus:
     return cast(EvaluationFormValidationStatus, data)

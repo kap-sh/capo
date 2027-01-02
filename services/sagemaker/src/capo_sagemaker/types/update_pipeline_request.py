@@ -46,7 +46,7 @@ class UpdatePipelineRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdatePipelineRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdatePipelineRequest) -> dict:
     out: dict = {}
     if "pipeline_name" in value:
         out["PipelineName"] = value["pipeline_name"]
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: UpdatePipelineRequest) -> dict:
         import capo_sagemaker.types.pipeline_definition_s3_location
 
         out["PipelineDefinitionS3Location"] = (
-            capo_sagemaker.types.pipeline_definition_s3_location.serialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_definition_s3_location._serialize_aws_json_1_1(
                 value["pipeline_definition_s3_location"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_1(value: UpdatePipelineRequest) -> dict:
         import capo_sagemaker.types.parallelism_configuration
 
         out["ParallelismConfiguration"] = (
-            capo_sagemaker.types.parallelism_configuration.serialize_aws_json_1_1(
+            capo_sagemaker.types.parallelism_configuration._serialize_aws_json_1_1(
                 value["parallelism_configuration"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_1(value: UpdatePipelineRequest) -> dict:
         import capo_sagemaker.types.pipeline_version_alias_list
 
         out["PipelineVersionAliases"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_version_alias_list._serialize_aws_json_1_1(
                 value["pipeline_version_aliases"]
             )
         )

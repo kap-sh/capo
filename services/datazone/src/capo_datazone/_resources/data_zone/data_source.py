@@ -129,18 +129,20 @@ class DataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_source_input
 
-            return capo_datazone.types.create_data_source_input.redact_sensitive(input_)
+            return capo_datazone.types.create_data_source_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.create_data_source_output.CreateDataSourceOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_source_output
 
-            return capo_datazone.types.create_data_source_output.redact_sensitive(
+            return capo_datazone.types.create_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataSource",
@@ -228,9 +230,9 @@ class DataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_data_source_output
 
-            return capo_datazone.types.get_data_source_output.redact_sensitive(output)
+            return capo_datazone.types.get_data_source_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataSource", redact_output=_redact_output),
         )
@@ -319,18 +321,20 @@ class DataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_data_source_input
 
-            return capo_datazone.types.update_data_source_input.redact_sensitive(input_)
+            return capo_datazone.types.update_data_source_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.update_data_source_output.UpdateDataSourceOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_data_source_output
 
-            return capo_datazone.types.update_data_source_output.redact_sensitive(
+            return capo_datazone.types.update_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDataSource",
@@ -419,11 +423,11 @@ class DataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.delete_data_source_output
 
-            return capo_datazone.types.delete_data_source_output.redact_sensitive(
+            return capo_datazone.types.delete_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteDataSource", redact_output=_redact_output),
         )
@@ -509,16 +513,18 @@ class DataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_data_sources_input
 
-            return capo_datazone.types.list_data_sources_input.redact_sensitive(input_)
+            return capo_datazone.types.list_data_sources_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.list_data_sources_output.ListDataSourcesOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.list_data_sources_output
 
-            return capo_datazone.types.list_data_sources_output.redact_sensitive(output)
+            return capo_datazone.types.list_data_sources_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDataSources",
@@ -637,18 +643,20 @@ class AsyncDataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_source_input
 
-            return capo_datazone.types.create_data_source_input.redact_sensitive(input_)
+            return capo_datazone.types.create_data_source_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.create_data_source_output.CreateDataSourceOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_source_output
 
-            return capo_datazone.types.create_data_source_output.redact_sensitive(
+            return capo_datazone.types.create_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataSource",
@@ -737,9 +745,9 @@ class AsyncDataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_data_source_output
 
-            return capo_datazone.types.get_data_source_output.redact_sensitive(output)
+            return capo_datazone.types.get_data_source_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataSource", redact_output=_redact_output),
         )
@@ -829,18 +837,20 @@ class AsyncDataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.update_data_source_input
 
-            return capo_datazone.types.update_data_source_input.redact_sensitive(input_)
+            return capo_datazone.types.update_data_source_input._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_datazone.types.update_data_source_output.UpdateDataSourceOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.update_data_source_output
 
-            return capo_datazone.types.update_data_source_output.redact_sensitive(
+            return capo_datazone.types.update_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateDataSource",
@@ -930,11 +940,11 @@ class AsyncDataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.delete_data_source_output
 
-            return capo_datazone.types.delete_data_source_output.redact_sensitive(
+            return capo_datazone.types.delete_data_source_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteDataSource", redact_output=_redact_output),
         )
@@ -1021,16 +1031,18 @@ class AsyncDataSource:
         ) -> dict[str, Any]:
             import capo_datazone.types.list_data_sources_input
 
-            return capo_datazone.types.list_data_sources_input.redact_sensitive(input_)
+            return capo_datazone.types.list_data_sources_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_datazone.types.list_data_sources_output.ListDataSourcesOutput",
         ) -> dict[str, Any]:
             import capo_datazone.types.list_data_sources_output
 
-            return capo_datazone.types.list_data_sources_output.redact_sensitive(output)
+            return capo_datazone.types.list_data_sources_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "ListDataSources",

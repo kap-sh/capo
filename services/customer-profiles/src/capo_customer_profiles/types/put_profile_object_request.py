@@ -20,14 +20,14 @@ class PutProfileObjectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutProfileObjectRequest) -> dict:
+def _serialize_json(value: PutProfileObjectRequest) -> dict:
     out: dict = {}
     out["ObjectTypeName"] = value["object_type_name"]
     out["Object"] = value["object"]
     return out
 
 
-def redact_sensitive(value: PutProfileObjectRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutProfileObjectRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "object" in value:
         out["object"] = "*** Sensitive Data Redacted ***"

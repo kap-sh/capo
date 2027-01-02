@@ -9,5 +9,5 @@ OperationList: TypeAlias = list["capo_cloudextensions.types.string_1_128.String_
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OperationList:
+def _deserialize_json(data: list) -> OperationList:
     return [item for item in data if item is not None]

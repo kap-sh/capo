@@ -22,7 +22,7 @@ class RecommendedQuota(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendedQuota:
+def _deserialize_json(data: dict) -> RecommendedQuota:
     out: RecommendedQuota = {}  # type: ignore[typeddict-item]
     if data.get("actionName") is not None:
         out["action_name"] = data["actionName"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> RecommendedQuota:
         import capo_appmonetization.types.overage_policy
 
         out["overage_policy"] = (
-            capo_appmonetization.types.overage_policy.deserialize_json(
+            capo_appmonetization.types.overage_policy._deserialize_json(
                 data["overagePolicy"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> RecommendedQuota:
     if data.get("overagePrice") is not None:
         import capo_appmonetization.types.price
 
-        out["overage_price"] = capo_appmonetization.types.price.deserialize_json(
+        out["overage_price"] = capo_appmonetization.types.price._deserialize_json(
             data["overagePrice"]
         )
     return out

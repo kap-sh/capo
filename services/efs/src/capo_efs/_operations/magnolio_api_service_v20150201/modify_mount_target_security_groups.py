@@ -36,31 +36,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "IncorrectMountTargetState":
-            raise capo_efs.errors.incorrect_mount_target_state.IncorrectMountTargetState.from_json(
+            raise capo_efs.errors.incorrect_mount_target_state.IncorrectMountTargetState._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "MountTargetNotFound":
-            raise capo_efs.errors.mount_target_not_found.MountTargetNotFound.from_json(
+            raise capo_efs.errors.mount_target_not_found.MountTargetNotFound._from_json(
                 data, message, response=response
             )
         case "SecurityGroupLimitExceeded":
-            raise capo_efs.errors.security_group_limit_exceeded.SecurityGroupLimitExceeded.from_json(
+            raise capo_efs.errors.security_group_limit_exceeded.SecurityGroupLimitExceeded._from_json(
                 data, message, response=response
             )
         case "SecurityGroupNotFound":
-            raise capo_efs.errors.security_group_not_found.SecurityGroupNotFound.from_json(
+            raise capo_efs.errors.security_group_not_found.SecurityGroupNotFound._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_efs.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case _:
@@ -115,7 +115,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_efs.types.modify_mount_target_security_groups_request.serialize_json(
+        capo_efs.types.modify_mount_target_security_groups_request._serialize_json(
             input_
         ),
         allow_nan=False,

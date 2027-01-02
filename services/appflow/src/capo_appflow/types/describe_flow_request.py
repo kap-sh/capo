@@ -14,7 +14,7 @@ class DescribeFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeFlowRequest) -> dict:
+def _serialize_json(value: DescribeFlowRequest) -> dict:
     out: dict = {}
     out["flowName"] = value["flow_name"]
     return out

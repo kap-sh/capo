@@ -11,9 +11,9 @@ InterfaceProtocolType: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> InterfaceProtocolType:
+def _from_ec2_query_text(text: str) -> InterfaceProtocolType:
     return cast(InterfaceProtocolType, text)
 
 
-def deserialize_ec2_query(el: Element) -> InterfaceProtocolType:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> InterfaceProtocolType:
+    return _from_ec2_query_text(el.text or "")

@@ -19,7 +19,7 @@ class ListInferenceEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListInferenceEventsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListInferenceEventsResponse:
     out: ListInferenceEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListInferenceEventsResponse:
         import capo_lookoutequipment.types.inference_event_summaries
 
         out["inference_event_summaries"] = (
-            capo_lookoutequipment.types.inference_event_summaries.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_event_summaries._deserialize_aws_json_1_0(
                 data["InferenceEventSummaries"]
             )
         )

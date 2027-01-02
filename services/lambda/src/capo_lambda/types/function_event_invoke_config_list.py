@@ -11,7 +11,7 @@ FunctionEventInvokeConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FunctionEventInvokeConfigList:
+def _deserialize_json(data: list) -> FunctionEventInvokeConfigList:
     import capo_lambda.types.function_event_invoke_config
 
     out: FunctionEventInvokeConfigList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FunctionEventInvokeConfigList:
         if item is None:
             continue
         out.append(
-            capo_lambda.types.function_event_invoke_config.deserialize_json(item)
+            capo_lambda.types.function_event_invoke_config._deserialize_json(item)
         )
     return out

@@ -34,7 +34,7 @@ class AgentDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgentDetails) -> dict:
+def _serialize_json(value: AgentDetails) -> dict:
     out: dict = {}
     out["agentVersion"] = value["agent_version"]
     out["instanceId"] = value["instance_id"]
@@ -43,7 +43,7 @@ def serialize_json(value: AgentDetails) -> dict:
         import capo_groundstation.types.agent_cpu_cores_list
 
         out["reservedCpuCores"] = (
-            capo_groundstation.types.agent_cpu_cores_list.serialize_json(
+            capo_groundstation.types.agent_cpu_cores_list._serialize_json(
                 value["reserved_cpu_cores"]
             )
         )
@@ -51,14 +51,14 @@ def serialize_json(value: AgentDetails) -> dict:
         import capo_groundstation.types.agent_cpu_cores_list
 
         out["agentCpuCores"] = (
-            capo_groundstation.types.agent_cpu_cores_list.serialize_json(
+            capo_groundstation.types.agent_cpu_cores_list._serialize_json(
                 value["agent_cpu_cores"]
             )
         )
     import capo_groundstation.types.component_version_list
 
     out["componentVersions"] = (
-        capo_groundstation.types.component_version_list.serialize_json(
+        capo_groundstation.types.component_version_list._serialize_json(
             value["component_versions"]
         )
     )

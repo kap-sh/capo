@@ -6,9 +6,9 @@ TransitionToPrimaryStorageClassRules: TypeAlias = Literal["AFTER_1_ACCESS",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransitionToPrimaryStorageClassRules) -> str:
+def _serialize_json(value: TransitionToPrimaryStorageClassRules) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TransitionToPrimaryStorageClassRules:
+def _deserialize_json(data: str) -> TransitionToPrimaryStorageClassRules:
     return cast(TransitionToPrimaryStorageClassRules, data)

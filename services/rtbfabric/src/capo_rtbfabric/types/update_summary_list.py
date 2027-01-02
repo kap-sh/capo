@@ -9,12 +9,12 @@ UpdateSummaryList: TypeAlias = list["capo_rtbfabric.types.update_summary.UpdateS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UpdateSummaryList:
+def _deserialize_json(data: list) -> UpdateSummaryList:
     import capo_rtbfabric.types.update_summary
 
     out: UpdateSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rtbfabric.types.update_summary.deserialize_json(item))
+        out.append(capo_rtbfabric.types.update_summary._deserialize_json(item))
     return out

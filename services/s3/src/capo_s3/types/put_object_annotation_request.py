@@ -75,7 +75,7 @@ class PutObjectAnnotationRequest(TypedDict, closed=True):
     """<p>The account ID of the expected bucket owner. If the bucket is owned by a different account, the request fails with an HTTP 403 (Access Denied) error.</p>"""
 
 
-def redact_sensitive(value: PutObjectAnnotationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutObjectAnnotationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "annotation_payload" in value:
         out["annotation_payload"] = "*** Streaming Data Redacted ***"

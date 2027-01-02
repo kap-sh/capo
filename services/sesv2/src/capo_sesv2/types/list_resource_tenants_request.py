@@ -20,7 +20,7 @@ class ListResourceTenantsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListResourceTenantsRequest) -> dict:
+def _serialize_json(value: ListResourceTenantsRequest) -> dict:
     out: dict = {}
     out["ResourceArn"] = value["resource_arn"]
     if "page_size" in value:

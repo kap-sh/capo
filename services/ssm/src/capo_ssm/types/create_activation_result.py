@@ -17,7 +17,7 @@ class CreateActivationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateActivationResult:
+def _deserialize_aws_json_1_1(data: dict) -> CreateActivationResult:
     out: CreateActivationResult = {}  # type: ignore[typeddict-item]
     if data.get("ActivationId") is not None:
         out["activation_id"] = data["ActivationId"]

@@ -14,14 +14,14 @@ class CrossAccountConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CrossAccountConfiguration) -> dict:
+def _serialize_json(value: CrossAccountConfiguration) -> dict:
     out: dict = {}
     if "source_role_arn" in value:
         out["sourceRoleArn"] = value["source_role_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> CrossAccountConfiguration:
+def _deserialize_json(data: dict) -> CrossAccountConfiguration:
     out: CrossAccountConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("sourceRoleArn") is not None:
         out["source_role_arn"] = data["sourceRoleArn"]

@@ -19,7 +19,7 @@ class AzureSubscription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AzureSubscription) -> dict:
+def _serialize_aws_json_1_1(value: AzureSubscription) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "display_name" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_1(value: AzureSubscription) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AzureSubscription:
+def _deserialize_aws_json_1_1(data: dict) -> AzureSubscription:
     out: AzureSubscription = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

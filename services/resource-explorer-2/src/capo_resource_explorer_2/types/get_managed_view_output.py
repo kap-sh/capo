@@ -14,26 +14,26 @@ class GetManagedViewOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedViewOutput:
+def _deserialize_json(data: dict) -> GetManagedViewOutput:
     out: GetManagedViewOutput = {}  # type: ignore[typeddict-item]
     if data.get("ManagedView") is not None:
         import capo_resource_explorer_2.types.managed_view
 
         out["managed_view"] = (
-            capo_resource_explorer_2.types.managed_view.deserialize_json(
+            capo_resource_explorer_2.types.managed_view._deserialize_json(
                 data["ManagedView"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetManagedViewOutput) -> dict[str, Any]:
+def _redact_sensitive(value: GetManagedViewOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "managed_view" in value:
         import capo_resource_explorer_2.types.managed_view
 
         out["managed_view"] = (
-            capo_resource_explorer_2.types.managed_view.redact_sensitive(
+            capo_resource_explorer_2.types.managed_view._redact_sensitive(
                 value["managed_view"]
             )
         )

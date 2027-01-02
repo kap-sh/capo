@@ -25,7 +25,7 @@ class AiAgentSearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AiAgentSearchCriteria) -> dict:
+def _serialize_json(value: AiAgentSearchCriteria) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -36,7 +36,7 @@ def serialize_json(value: AiAgentSearchCriteria) -> dict:
     if "ai_use_case" in value:
         import capo_connect.types.ai_use_case
 
-        out["AiUseCase"] = capo_connect.types.ai_use_case.serialize_json(
+        out["AiUseCase"] = capo_connect.types.ai_use_case._serialize_json(
             value["ai_use_case"]
         )
     return out

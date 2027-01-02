@@ -17,12 +17,12 @@ class AdminAccount(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdminAccount:
+def _deserialize_json(data: dict) -> AdminAccount:
     out: AdminAccount = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
     if data.get("status") is not None:
         import capo_macie2.types.admin_status
 
-        out["status"] = capo_macie2.types.admin_status.deserialize_json(data["status"])
+        out["status"] = capo_macie2.types.admin_status._deserialize_json(data["status"])
     return out

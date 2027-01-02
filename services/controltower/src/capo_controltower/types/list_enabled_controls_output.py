@@ -16,13 +16,13 @@ class ListEnabledControlsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEnabledControlsOutput:
+def _deserialize_json(data: dict) -> ListEnabledControlsOutput:
     out: ListEnabledControlsOutput = {}  # type: ignore[typeddict-item]
     if data.get("enabledControls") is not None:
         import capo_controltower.types.enabled_controls
 
         out["enabled_controls"] = (
-            capo_controltower.types.enabled_controls.deserialize_json(
+            capo_controltower.types.enabled_controls._deserialize_json(
                 data["enabledControls"]
             )
         )

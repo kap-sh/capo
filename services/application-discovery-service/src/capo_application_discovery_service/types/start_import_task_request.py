@@ -22,7 +22,7 @@ class StartImportTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartImportTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartImportTaskRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["clientRequestToken"] = value["client_request_token"]

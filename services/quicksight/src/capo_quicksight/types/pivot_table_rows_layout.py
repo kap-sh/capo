@@ -9,9 +9,9 @@ PivotTableRowsLayout: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PivotTableRowsLayout) -> str:
+def _serialize_json(value: PivotTableRowsLayout) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PivotTableRowsLayout:
+def _deserialize_json(data: str) -> PivotTableRowsLayout:
     return cast(PivotTableRowsLayout, data)

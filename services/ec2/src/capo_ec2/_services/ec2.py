@@ -2848,7 +2848,7 @@ class EC2Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[EC2ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -2920,7 +2920,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptAddressTransfer")
         )
         input_: capo_ec2.types.accept_address_transfer_request.AcceptAddressTransferRequest = {}
@@ -2972,7 +2972,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptCapacityReservationBillingOwnership"),
         )
@@ -3027,7 +3027,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptReservedInstancesExchangeQuote")
         )
         input_: capo_ec2.types.accept_reserved_instances_exchange_quote_request.AcceptReservedInstancesExchangeQuoteRequest = {}
@@ -3079,7 +3079,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptTransitGatewayClientVpnAttachment"),
         )
@@ -3136,7 +3136,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptTransitGatewayMulticastDomainAssociations"),
         )
@@ -3193,7 +3193,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptTransitGatewayPeeringAttachment")
         )
         input_: capo_ec2.types.accept_transit_gateway_peering_attachment_request.AcceptTransitGatewayPeeringAttachmentRequest = {}
@@ -3243,7 +3243,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptTransitGatewaySseConnectAttachment"),
         )
@@ -3294,7 +3294,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptTransitGatewayVpcAttachment")
         )
         input_: capo_ec2.types.accept_transit_gateway_vpc_attachment_request.AcceptTransitGatewayVpcAttachmentRequest = {}
@@ -3352,7 +3352,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptVpcEndpointConnections")
         )
         input_: capo_ec2.types.accept_vpc_endpoint_connections_request.AcceptVpcEndpointConnectionsRequest = {}
@@ -3406,7 +3406,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AcceptVpcPeeringConnection")
         )
         input_: capo_ec2.types.accept_vpc_peering_connection_request.AcceptVpcPeeringConnectionRequest = {}
@@ -3458,7 +3458,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AdvertiseByoipCidr")
         )
         input_: capo_ec2.types.advertise_byoip_cidr_request.AdvertiseByoipCidrRequest = {}
@@ -3532,7 +3532,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocateAddress")
         )
         input_: capo_ec2.types.allocate_address_request.AllocateAddressRequest = {}
@@ -3624,7 +3624,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocateHosts")
         )
         input_: capo_ec2.types.allocate_hosts_request.AllocateHostsRequest = {}
@@ -3716,7 +3716,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AllocateIpamPoolCidr")
         )
         input_: capo_ec2.types.allocate_ipam_pool_cidr_request.AllocateIpamPoolCidrRequest = {}
@@ -3789,7 +3789,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ApplySecurityGroupsToClientVpnTargetNetwork"),
         )
@@ -3852,7 +3852,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssignIpv6Addresses")
         )
         input_: capo_ec2.types.assign_ipv6_addresses_request.AssignIpv6AddressesRequest = {}
@@ -3930,7 +3930,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssignPrivateIpAddresses")
         )
         input_: capo_ec2.types.assign_private_ip_addresses_request.AssignPrivateIpAddressesRequest = {}
@@ -3994,7 +3994,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssignPrivateNatGatewayAddress")
         )
         input_: capo_ec2.types.assign_private_nat_gateway_address_request.AssignPrivateNatGatewayAddressRequest = {}
@@ -4070,7 +4070,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateAddress")
         )
         input_: capo_ec2.types.associate_address_request.AssociateAddressRequest = {}
@@ -4144,7 +4144,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateApplicationStatusCheck")
         )
         input_: capo_ec2.types.associate_application_status_check_request.AssociateApplicationStatusCheckRequest = {}
@@ -4205,7 +4205,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateCapacityReservationBillingOwner"),
         )
@@ -4272,7 +4272,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateClientVpnTargetNetwork")
         )
         input_: capo_ec2.types.associate_client_vpn_target_network_request.AssociateClientVpnTargetNetworkRequest = {}
@@ -4341,7 +4341,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateDhcpOptions")
         )
         input_: capo_ec2.types.associate_dhcp_options_request.AssociateDhcpOptionsRequest = {}
@@ -4393,7 +4393,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateEnclaveCertificateIamRole")
         )
         input_: capo_ec2.types.associate_enclave_certificate_iam_role_request.AssociateEnclaveCertificateIamRoleRequest = {}
@@ -4451,7 +4451,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateIamInstanceProfile")
         )
         input_: capo_ec2.types.associate_iam_instance_profile_request.AssociateIamInstanceProfileRequest = {}
@@ -4505,7 +4505,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateInstanceEventWindow")
         )
         input_: capo_ec2.types.associate_instance_event_window_request.AssociateInstanceEventWindowRequest = {}
@@ -4557,7 +4557,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateIpamByoasn")
         )
         input_: capo_ec2.types.associate_ipam_byoasn_request.AssociateIpamByoasnRequest = {}
@@ -4617,7 +4617,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateIpamResourceDiscovery")
         )
         input_: capo_ec2.types.associate_ipam_resource_discovery_request.AssociateIpamResourceDiscoveryRequest = {}
@@ -4674,7 +4674,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateKmsKeyId")
         )
         input_: capo_ec2.types.associate_kms_key_id_request.AssociateKmsKeyIdRequest = {}
@@ -4738,7 +4738,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateNatGatewayAddress")
         )
         input_: capo_ec2.types.associate_nat_gateway_address_request.AssociateNatGatewayAddressRequest = {}
@@ -4806,7 +4806,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AssociateNetworkingFlexCostAllocationPolicy"),
         )
@@ -4866,7 +4866,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateRouteServer")
         )
         input_: capo_ec2.types.associate_route_server_request.AssociateRouteServerRequest = {}
@@ -4930,7 +4930,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateRouteTable")
         )
         input_: capo_ec2.types.associate_route_table_request.AssociateRouteTableRequest = {}
@@ -4986,7 +4986,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSecurityGroupVpc")
         )
         input_: capo_ec2.types.associate_security_group_vpc_request.AssociateSecurityGroupVpcRequest = {}
@@ -5042,7 +5042,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateSubnetCidrBlock")
         )
         input_: capo_ec2.types.associate_subnet_cidr_block_request.AssociateSubnetCidrBlockRequest = {}
@@ -5104,7 +5104,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTransitGatewayMulticastDomain")
         )
         input_: capo_ec2.types.associate_transit_gateway_multicast_domain_request.AssociateTransitGatewayMulticastDomainRequest = {}
@@ -5164,7 +5164,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTransitGatewayPolicyTable")
         )
         input_: capo_ec2.types.associate_transit_gateway_policy_table_request.AssociateTransitGatewayPolicyTableRequest = {}
@@ -5220,7 +5220,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTransitGatewayRouteTable")
         )
         input_: capo_ec2.types.associate_transit_gateway_route_table_request.AssociateTransitGatewayRouteTableRequest = {}
@@ -5284,7 +5284,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateTrunkInterface")
         )
         input_: capo_ec2.types.associate_trunk_interface_request.AssociateTrunkInterfaceRequest = {}
@@ -5365,7 +5365,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateVpcCidrBlock")
         )
         input_: capo_ec2.types.associate_vpc_cidr_block_request.AssociateVpcCidrBlockRequest = {}
@@ -5437,7 +5437,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachClassicLinkVpc")
         )
         input_: capo_ec2.types.attach_classic_link_vpc_request.AttachClassicLinkVpcRequest = {}
@@ -5493,7 +5493,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachImageWatermark")
         )
         input_: capo_ec2.types.attach_image_watermark_request.AttachImageWatermarkRequest = {}
@@ -5551,7 +5551,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachInternetGateway")
         )
         input_: capo_ec2.types.attach_internet_gateway_request.AttachInternetGatewayRequest = {}
@@ -5621,7 +5621,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachNetworkInterface")
         )
         input_: capo_ec2.types.attach_network_interface_request.AttachNetworkInterfaceRequest = {}
@@ -5692,11 +5692,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.attach_verified_access_trust_provider_result
 
-            return capo_ec2.types.attach_verified_access_trust_provider_result.redact_sensitive(
+            return capo_ec2.types.attach_verified_access_trust_provider_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "AttachVerifiedAccessTrustProvider", redact_output=_redact_output
@@ -5764,7 +5764,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachVolume")
         )
         input_: capo_ec2.types.attach_volume_request.AttachVolumeRequest = {}
@@ -5820,7 +5820,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AttachVpnGateway")
         )
         input_: capo_ec2.types.attach_vpn_gateway_request.AttachVpnGatewayRequest = {}
@@ -5882,7 +5882,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeClientVpnIngress")
         )
         input_: capo_ec2.types.authorize_client_vpn_ingress_request.AuthorizeClientVpnIngressRequest = {}
@@ -5971,7 +5971,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeSecurityGroupEgress")
         )
         input_: capo_ec2.types.authorize_security_group_egress_request.AuthorizeSecurityGroupEgressRequest = {}
@@ -6073,7 +6073,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AuthorizeSecurityGroupIngress")
         )
         input_: capo_ec2.types.authorize_security_group_ingress_request.AuthorizeSecurityGroupIngressRequest = {}
@@ -6147,7 +6147,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchModifyIpamRoutingPolicyRegistrations"),
         )
@@ -6212,16 +6212,16 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.bundle_instance_request
 
-            return capo_ec2.types.bundle_instance_request.redact_sensitive(input_)
+            return capo_ec2.types.bundle_instance_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ec2.types.bundle_instance_result.BundleInstanceResult",
         ) -> dict[str, Any]:
             import capo_ec2.types.bundle_instance_result
 
-            return capo_ec2.types.bundle_instance_result.redact_sensitive(output)
+            return capo_ec2.types.bundle_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "BundleInstance",
@@ -6281,9 +6281,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.cancel_bundle_task_result
 
-            return capo_ec2.types.cancel_bundle_task_result.redact_sensitive(output)
+            return capo_ec2.types.cancel_bundle_task_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CancelBundleTask", redact_output=_redact_output),
         )
@@ -6342,7 +6342,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelCapacityReservation")
         )
         input_: capo_ec2.types.cancel_capacity_reservation_request.CancelCapacityReservationRequest = {}
@@ -6396,7 +6396,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelCapacityReservationFleets")
         )
         input_: capo_ec2.types.cancel_capacity_reservation_fleets_request.CancelCapacityReservationFleetsRequest = {}
@@ -6446,7 +6446,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelConversionTask")
         )
         input_: capo_ec2.types.cancel_conversion_request.CancelConversionRequest = {}
@@ -6498,7 +6498,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelDeclarativePoliciesReport")
         )
         input_: capo_ec2.types.cancel_declarative_policies_report_request.CancelDeclarativePoliciesReportRequest = {}
@@ -6544,7 +6544,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelExportTask")
         )
         input_: capo_ec2.types.cancel_export_task_request.CancelExportTaskRequest = {}
@@ -6590,7 +6590,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelImageLaunchPermission")
         )
         input_: capo_ec2.types.cancel_image_launch_permission_request.CancelImageLaunchPermissionRequest = {}
@@ -6640,7 +6640,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelImportTask")
         )
         input_: capo_ec2.types.cancel_import_task_request.CancelImportTaskRequest = {}
@@ -6690,7 +6690,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelReservedInstancesListing")
         )
         input_: capo_ec2.types.cancel_reserved_instances_listing_request.CancelReservedInstancesListingRequest = {}
@@ -6750,7 +6750,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSpotFleetRequests")
         )
         input_: capo_ec2.types.cancel_spot_fleet_requests_request.CancelSpotFleetRequestsRequest = {}
@@ -6808,7 +6808,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelSpotInstanceRequests")
         )
         input_: capo_ec2.types.cancel_spot_instance_requests_request.CancelSpotInstanceRequestsRequest = {}
@@ -6864,7 +6864,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ConfirmProductInstance")
         )
         input_: capo_ec2.types.confirm_product_instance_request.ConfirmProductInstanceRequest = {}
@@ -6922,7 +6922,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyFpgaImage")
         )
         input_: capo_ec2.types.copy_fpga_image_request.CopyFpgaImageRequest = {}
@@ -7016,7 +7016,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyImage")
         )
         input_: capo_ec2.types.copy_image_request.CopyImageRequest = {}
@@ -7130,9 +7130,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.copy_snapshot_request
 
-            return capo_ec2.types.copy_snapshot_request.redact_sensitive(input_)
+            return capo_ec2.types.copy_snapshot_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CopySnapshot", redact_input=_redact_input),
         )
@@ -7219,7 +7219,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyVolumes")
         )
         input_: capo_ec2.types.copy_volumes_request.CopyVolumesRequest = {}
@@ -7332,7 +7332,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplicationStatusCheck")
         )
         input_: capo_ec2.types.create_application_status_check_request.CreateApplicationStatusCheckRequest = {}
@@ -7425,7 +7425,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapacityManagerDataExport")
         )
         input_: capo_ec2.types.create_capacity_manager_data_export_request.CreateCapacityManagerDataExportRequest = {}
@@ -7538,7 +7538,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapacityReservation")
         )
         input_: capo_ec2.types.create_capacity_reservation_request.CreateCapacityReservationRequest = {}
@@ -7630,7 +7630,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapacityReservationBySplitting")
         )
         input_: capo_ec2.types.create_capacity_reservation_by_splitting_request.CreateCapacityReservationBySplittingRequest = {}
@@ -7693,7 +7693,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCapacityReservationCancellationQuote"),
         )
@@ -7759,7 +7759,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateCapacityReservationDateChangeQuote"),
         )
@@ -7851,7 +7851,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCapacityReservationFleet")
         )
         input_: capo_ec2.types.create_capacity_reservation_fleet_request.CreateCapacityReservationFleetRequest = {}
@@ -7926,7 +7926,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCarrierGateway")
         )
         input_: capo_ec2.types.create_carrier_gateway_request.CreateCarrierGatewayRequest = {}
@@ -8055,7 +8055,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClientVpnEndpoint")
         )
         input_: capo_ec2.types.create_client_vpn_endpoint_request.CreateClientVpnEndpointRequest = {}
@@ -8160,7 +8160,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateClientVpnRoute")
         )
         input_: capo_ec2.types.create_client_vpn_route_request.CreateClientVpnRouteRequest = {}
@@ -8221,7 +8221,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCoipCidr")
         )
         input_: capo_ec2.types.create_coip_cidr_request.CreateCoipCidrRequest = {}
@@ -8277,7 +8277,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCoipPool")
         )
         input_: capo_ec2.types.create_coip_pool_request.CreateCoipPoolRequest = {}
@@ -8349,7 +8349,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateCustomerGateway")
         )
         input_: capo_ec2.types.create_customer_gateway_request.CreateCustomerGatewayRequest = {}
@@ -8419,7 +8419,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDefaultSubnet")
         )
         input_: capo_ec2.types.create_default_subnet_request.CreateDefaultSubnetRequest = {}
@@ -8469,7 +8469,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDefaultVpc")
         )
         input_: capo_ec2.types.create_default_vpc_request.CreateDefaultVpcRequest = {}
@@ -8530,11 +8530,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.create_delegate_mac_volume_ownership_task_request
 
-            return capo_ec2.types.create_delegate_mac_volume_ownership_task_request.redact_sensitive(
+            return capo_ec2.types.create_delegate_mac_volume_ownership_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDelegateMacVolumeOwnershipTask", redact_input=_redact_input
@@ -8604,7 +8604,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDhcpOptions")
         )
         input_: capo_ec2.types.create_dhcp_options_request.CreateDhcpOptionsRequest = {}
@@ -8660,7 +8660,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEgressOnlyInternetGateway")
         )
         input_: capo_ec2.types.create_egress_only_internet_gateway_request.CreateEgressOnlyInternetGatewayRequest = {}
@@ -8757,9 +8757,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.create_fleet_request
 
-            return capo_ec2.types.create_fleet_request.redact_sensitive(input_)
+            return capo_ec2.types.create_fleet_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateFleet", redact_input=_redact_input),
         )
@@ -8877,7 +8877,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFlowLogs")
         )
         input_: capo_ec2.types.create_flow_logs_request.CreateFlowLogsRequest = {}
@@ -8967,7 +8967,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateFpgaImage")
         )
         input_: capo_ec2.types.create_fpga_image_request.CreateFpgaImageRequest = {}
@@ -9047,7 +9047,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImage")
         )
         input_: capo_ec2.types.create_image_request.CreateImageRequest = {}
@@ -9125,7 +9125,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateImageUsageReport")
         )
         input_: capo_ec2.types.create_image_usage_report_request.CreateImageUsageReportRequest = {}
@@ -9198,7 +9198,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstanceConnectEndpoint")
         )
         input_: capo_ec2.types.create_instance_connect_endpoint_request.CreateInstanceConnectEndpointRequest = {}
@@ -9269,7 +9269,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstanceEventWindow")
         )
         input_: capo_ec2.types.create_instance_event_window_request.CreateInstanceEventWindowRequest = {}
@@ -9335,7 +9335,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInstanceExportTask")
         )
         input_: capo_ec2.types.create_instance_export_task_request.CreateInstanceExportTaskRequest = {}
@@ -9397,7 +9397,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateInternetGateway")
         )
         input_: capo_ec2.types.create_internet_gateway_request.CreateInternetGatewayRequest = {}
@@ -9459,7 +9459,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateInterruptibleCapacityReservationAllocation"),
         )
@@ -9533,7 +9533,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpam")
         )
         input_: capo_ec2.types.create_ipam_request.CreateIpamRequest = {}
@@ -9600,7 +9600,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateIpamExternalResourceVerificationToken"),
         )
@@ -9666,7 +9666,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamInternetRegistryAssociation")
         )
         input_: capo_ec2.types.create_ipam_internet_registry_association_request.CreateIpamInternetRegistryAssociationRequest = {}
@@ -9731,7 +9731,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamPolicy")
         )
         input_: capo_ec2.types.create_ipam_policy_request.CreateIpamPolicyRequest = {}
@@ -9830,7 +9830,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamPool")
         )
         input_: capo_ec2.types.create_ipam_pool_request.CreateIpamPoolRequest = {}
@@ -9925,7 +9925,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamPrefixListResolver")
         )
         input_: capo_ec2.types.create_ipam_prefix_list_resolver_request.CreateIpamPrefixListResolverRequest = {}
@@ -10000,7 +10000,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamPrefixListResolverTarget")
         )
         input_: capo_ec2.types.create_ipam_prefix_list_resolver_target_request.CreateIpamPrefixListResolverTargetRequest = {}
@@ -10071,7 +10071,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamResourceDiscovery")
         )
         input_: capo_ec2.types.create_ipam_resource_discovery_request.CreateIpamResourceDiscoveryRequest = {}
@@ -10146,7 +10146,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamRoutingPolicyRegistration")
         )
         input_: capo_ec2.types.create_ipam_routing_policy_registration_request.CreateIpamRoutingPolicyRegistrationRequest = {}
@@ -10225,7 +10225,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIpamScope")
         )
         input_: capo_ec2.types.create_ipam_scope_request.CreateIpamScopeRequest = {}
@@ -10299,9 +10299,9 @@ class EC2Client:
         def _redact_output(output: "capo_ec2.types.key_pair.KeyPair") -> dict[str, Any]:
             import capo_ec2.types.key_pair
 
-            return capo_ec2.types.key_pair.redact_sensitive(output)
+            return capo_ec2.types.key_pair._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateKeyPair", redact_output=_redact_output),
         )
@@ -10383,11 +10383,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.create_launch_template_request
 
-            return capo_ec2.types.create_launch_template_request.redact_sensitive(
+            return capo_ec2.types.create_launch_template_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLaunchTemplate", redact_input=_redact_input),
         )
@@ -10479,7 +10479,7 @@ class EC2Client:
             import capo_ec2.types.create_launch_template_version_request
 
             return (
-                capo_ec2.types.create_launch_template_version_request.redact_sensitive(
+                capo_ec2.types.create_launch_template_version_request._redact_sensitive(
                     input_
                 )
             )
@@ -10490,12 +10490,12 @@ class EC2Client:
             import capo_ec2.types.create_launch_template_version_result
 
             return (
-                capo_ec2.types.create_launch_template_version_result.redact_sensitive(
+                capo_ec2.types.create_launch_template_version_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateLaunchTemplateVersion",
@@ -10579,7 +10579,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocalGatewayRoute")
         )
         input_: capo_ec2.types.create_local_gateway_route_request.CreateLocalGatewayRouteRequest = {}
@@ -10647,7 +10647,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocalGatewayRouteTable")
         )
         input_: capo_ec2.types.create_local_gateway_route_table_request.CreateLocalGatewayRouteTableRequest = {}
@@ -10709,7 +10709,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateLocalGatewayRouteTableVirtualInterfaceGroupAssociation"
@@ -10774,7 +10774,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocalGatewayRouteTableVpcAssociation"),
         )
@@ -10845,7 +10845,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLocalGatewayVirtualInterface")
         )
         input_: capo_ec2.types.create_local_gateway_virtual_interface_request.CreateLocalGatewayVirtualInterfaceRequest = {}
@@ -10919,7 +10919,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateLocalGatewayVirtualInterfaceGroup"),
         )
@@ -10997,11 +10997,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.create_mac_system_integrity_protection_modification_task_request
 
-            return capo_ec2.types.create_mac_system_integrity_protection_modification_task_request.redact_sensitive(
+            return capo_ec2.types.create_mac_system_integrity_protection_modification_task_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateMacSystemIntegrityProtectionModificationTask",
@@ -11084,7 +11084,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateManagedPrefixList")
         )
         input_: capo_ec2.types.create_managed_prefix_list_request.CreateManagedPrefixListRequest = {}
@@ -11151,7 +11151,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMetricCategory")
         )
         input_: capo_ec2.types.create_metric_category_request.CreateMetricCategoryRequest = {}
@@ -11246,7 +11246,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNatGateway")
         )
         input_: capo_ec2.types.create_nat_gateway_request.CreateNatGatewayRequest = {}
@@ -11331,7 +11331,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkAcl")
         )
         input_: capo_ec2.types.create_network_acl_request.CreateNetworkAclRequest = {}
@@ -11404,7 +11404,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkAclEntry")
         )
         input_: capo_ec2.types.create_network_acl_entry_request.CreateNetworkAclEntryRequest = {}
@@ -11492,7 +11492,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateNetworkingFlexCostAllocationPolicy"),
         )
@@ -11568,7 +11568,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkInsightsAccessScope")
         )
         input_: capo_ec2.types.create_network_insights_access_scope_request.CreateNetworkInsightsAccessScopeRequest = {}
@@ -11651,7 +11651,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkInsightsPath")
         )
         input_: capo_ec2.types.create_network_insights_path_request.CreateNetworkInsightsPathRequest = {}
@@ -11770,7 +11770,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkInterface")
         )
         input_: capo_ec2.types.create_network_interface_request.CreateNetworkInterfaceRequest = {}
@@ -11867,7 +11867,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateNetworkInterfacePermission")
         )
         input_: capo_ec2.types.create_network_interface_permission_request.CreateNetworkInterfacePermissionRequest = {}
@@ -11949,7 +11949,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePlacementGroup")
         )
         input_: capo_ec2.types.create_placement_group_request.CreatePlacementGroupRequest = {}
@@ -12015,7 +12015,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePublicIpv4Pool")
         )
         input_: capo_ec2.types.create_public_ipv4_pool_request.CreatePublicIpv4PoolRequest = {}
@@ -12081,7 +12081,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReplaceRootVolumeTask")
         )
         input_: capo_ec2.types.create_replace_root_volume_task_request.CreateReplaceRootVolumeTaskRequest = {}
@@ -12152,7 +12152,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateReservedInstancesListing")
         )
         input_: capo_ec2.types.create_reserved_instances_listing_request.CreateReservedInstancesListingRequest = {}
@@ -12212,7 +12212,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRestoreImageTask")
         )
         input_: capo_ec2.types.create_restore_image_task_request.CreateRestoreImageTaskRequest = {}
@@ -12320,7 +12320,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoute")
         )
         input_: capo_ec2.types.create_route_request.CreateRouteRequest = {}
@@ -12412,7 +12412,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouteServer")
         )
         input_: capo_ec2.types.create_route_server_request.CreateRouteServerRequest = {}
@@ -12481,7 +12481,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouteServerEndpoint")
         )
         input_: capo_ec2.types.create_route_server_endpoint_request.CreateRouteServerEndpointRequest = {}
@@ -12548,7 +12548,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouteServerPeer")
         )
         input_: capo_ec2.types.create_route_server_peer_request.CreateRouteServerPeerRequest = {}
@@ -12614,7 +12614,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRouteTable")
         )
         input_: capo_ec2.types.create_route_table_request.CreateRouteTableRequest = {}
@@ -12699,7 +12699,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecondaryNetwork")
         )
         input_: capo_ec2.types.create_secondary_network_request.CreateSecondaryNetworkRequest = {}
@@ -12780,7 +12780,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecondaryNetworkAcl")
         )
         input_: capo_ec2.types.create_secondary_network_acl_request.CreateSecondaryNetworkAclRequest = {}
@@ -12853,7 +12853,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecondaryNetworkAclAssociation")
         )
         input_: capo_ec2.types.create_secondary_network_acl_association_request.CreateSecondaryNetworkAclAssociationRequest = {}
@@ -12920,7 +12920,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecondaryNetworkAclEntries")
         )
         input_: capo_ec2.types.create_secondary_network_acl_entries_request.CreateSecondaryNetworkAclEntriesRequest = {}
@@ -12996,7 +12996,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecondarySubnet")
         )
         input_: capo_ec2.types.create_secondary_subnet_request.CreateSecondarySubnetRequest = {}
@@ -13073,7 +13073,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSecurityGroup")
         )
         input_: capo_ec2.types.create_security_group_request.CreateSecurityGroupRequest = {}
@@ -13145,7 +13145,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshot")
         )
         input_: capo_ec2.types.create_snapshot_request.CreateSnapshotRequest = {}
@@ -13219,7 +13219,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSnapshots")
         )
         input_: capo_ec2.types.create_snapshots_request.CreateSnapshotsRequest = {}
@@ -13285,7 +13285,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSpotDatafeedSubscription")
         )
         input_: capo_ec2.types.create_spot_datafeed_subscription_request.CreateSpotDatafeedSubscriptionRequest = {}
@@ -13341,7 +13341,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateStoreImageTask")
         )
         input_: capo_ec2.types.create_store_image_task_request.CreateStoreImageTaskRequest = {}
@@ -13427,7 +13427,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubnet")
         )
         input_: capo_ec2.types.create_subnet_request.CreateSubnetRequest = {}
@@ -13509,7 +13509,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSubnetCidrReservation")
         )
         input_: capo_ec2.types.create_subnet_cidr_reservation_request.CreateSubnetCidrReservationRequest = {}
@@ -13571,7 +13571,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTags")
         )
         input_: capo_ec2.types.create_tags_request.CreateTagsRequest = {}
@@ -13627,7 +13627,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrafficMirrorFilter")
         )
         input_: capo_ec2.types.create_traffic_mirror_filter_request.CreateTrafficMirrorFilterRequest = {}
@@ -13714,7 +13714,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrafficMirrorFilterRule")
         )
         input_: capo_ec2.types.create_traffic_mirror_filter_rule_request.CreateTrafficMirrorFilterRuleRequest = {}
@@ -13809,7 +13809,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrafficMirrorSession")
         )
         input_: capo_ec2.types.create_traffic_mirror_session_request.CreateTrafficMirrorSessionRequest = {}
@@ -13890,7 +13890,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTrafficMirrorTarget")
         )
         input_: capo_ec2.types.create_traffic_mirror_target_request.CreateTrafficMirrorTargetRequest = {}
@@ -13959,7 +13959,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGateway")
         )
         input_: capo_ec2.types.create_transit_gateway_request.CreateTransitGatewayRequest = {}
@@ -14021,7 +14021,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayConnect")
         )
         input_: capo_ec2.types.create_transit_gateway_connect_request.CreateTransitGatewayConnectRequest = {}
@@ -14093,7 +14093,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayConnectPeer")
         )
         input_: capo_ec2.types.create_transit_gateway_connect_peer_request.CreateTransitGatewayConnectPeerRequest = {}
@@ -14161,7 +14161,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayMeteringPolicy")
         )
         input_: capo_ec2.types.create_transit_gateway_metering_policy_request.CreateTransitGatewayMeteringPolicyRequest = {}
@@ -14247,7 +14247,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTransitGatewayMeteringPolicyEntry"),
         )
@@ -14338,7 +14338,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayMulticastDomain")
         )
         input_: capo_ec2.types.create_transit_gateway_multicast_domain_request.CreateTransitGatewayMulticastDomainRequest = {}
@@ -14406,7 +14406,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTransitGatewayNetworkFunctionAttachment"),
         )
@@ -14481,7 +14481,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayPeeringAttachment")
         )
         input_: capo_ec2.types.create_transit_gateway_peering_attachment_request.CreateTransitGatewayPeeringAttachmentRequest = {}
@@ -14545,7 +14545,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayPolicyTable")
         )
         input_: capo_ec2.types.create_transit_gateway_policy_table_request.CreateTransitGatewayPolicyTableRequest = {}
@@ -14607,7 +14607,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayPolicyTableEntry")
         )
         input_: capo_ec2.types.create_transit_gateway_policy_table_entry_request.CreateTransitGatewayPolicyTableEntryRequest = {}
@@ -14673,7 +14673,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTransitGatewayPrefixListReference"),
         )
@@ -14738,7 +14738,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayRoute")
         )
         input_: capo_ec2.types.create_transit_gateway_route_request.CreateTransitGatewayRouteRequest = {}
@@ -14798,7 +14798,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayRouteTable")
         )
         input_: capo_ec2.types.create_transit_gateway_route_table_request.CreateTransitGatewayRouteTableRequest = {}
@@ -14858,7 +14858,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateTransitGatewayRouteTableAnnouncement"),
         )
@@ -14927,7 +14927,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTransitGatewayVpcAttachment")
         )
         input_: capo_ec2.types.create_transit_gateway_vpc_attachment_request.CreateTransitGatewayVpcAttachmentRequest = {}
@@ -15035,7 +15035,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVerifiedAccessEndpoint")
         )
         input_: capo_ec2.types.create_verified_access_endpoint_request.CreateVerifiedAccessEndpointRequest = {}
@@ -15130,7 +15130,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVerifiedAccessGroup")
         )
         input_: capo_ec2.types.create_verified_access_group_request.CreateVerifiedAccessGroupRequest = {}
@@ -15201,7 +15201,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVerifiedAccessInstance")
         )
         input_: capo_ec2.types.create_verified_access_instance_request.CreateVerifiedAccessInstanceRequest = {}
@@ -15301,7 +15301,7 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.create_verified_access_trust_provider_request
 
-            return capo_ec2.types.create_verified_access_trust_provider_request.redact_sensitive(
+            return capo_ec2.types.create_verified_access_trust_provider_request._redact_sensitive(
                 input_
             )
 
@@ -15310,11 +15310,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.create_verified_access_trust_provider_result
 
-            return capo_ec2.types.create_verified_access_trust_provider_result.redact_sensitive(
+            return capo_ec2.types.create_verified_access_trust_provider_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateVerifiedAccessTrustProvider",
@@ -15402,7 +15402,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVirtualEdgeNetworkGateway")
         )
         input_: capo_ec2.types.create_virtual_edge_network_gateway_request.CreateVirtualEdgeNetworkGatewayRequest = {}
@@ -15481,7 +15481,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVirtualEdgeNetworkGatewayAllowedAdvertisement"),
         )
@@ -15554,7 +15554,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVirtualEdgeNetworkGatewayRoutes")
         )
         input_: capo_ec2.types.create_virtual_edge_network_gateway_routes_request.CreateVirtualEdgeNetworkGatewayRoutesRequest = {}
@@ -15624,7 +15624,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVirtualEdgeNetworkGatewayRouteTable"),
         )
@@ -15702,7 +15702,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVirtualEdgeNetworkGatewayRouteTableAssociation"),
         )
@@ -15790,7 +15790,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVirtualEdgeNetworkRouteServerPeer"),
         )
@@ -15914,7 +15914,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVolume")
         )
         input_: capo_ec2.types.create_volume_request.CreateVolumeRequest = {}
@@ -16037,7 +16037,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpc")
         )
         input_: capo_ec2.types.create_vpc_request.CreateVpcRequest = {}
@@ -16119,7 +16119,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcBlockPublicAccessExclusion")
         )
         input_: capo_ec2.types.create_vpc_block_public_access_exclusion_request.CreateVpcBlockPublicAccessExclusionRequest = {}
@@ -16177,7 +16177,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEncryptionControl")
         )
         input_: capo_ec2.types.create_vpc_encryption_control_request.CreateVpcEncryptionControlRequest = {}
@@ -16277,7 +16277,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpoint")
         )
         input_: capo_ec2.types.create_vpc_endpoint_request.CreateVpcEndpointRequest = {}
@@ -16369,7 +16369,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateVpcEndpointConnectionNotification"),
         )
@@ -16450,7 +16450,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcEndpointServiceConfiguration")
         )
         input_: capo_ec2.types.create_vpc_endpoint_service_configuration_request.CreateVpcEndpointServiceConfigurationRequest = {}
@@ -16526,7 +16526,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpcPeeringConnection")
         )
         input_: capo_ec2.types.create_vpc_peering_connection_request.CreateVpcPeeringConnectionRequest = {}
@@ -16596,7 +16596,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpnConcentrator")
         )
         input_: capo_ec2.types.create_vpn_concentrator_request.CreateVpnConcentratorRequest = {}
@@ -16677,16 +16677,18 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.create_vpn_connection_request
 
-            return capo_ec2.types.create_vpn_connection_request.redact_sensitive(input_)
+            return capo_ec2.types.create_vpn_connection_request._redact_sensitive(
+                input_
+            )
 
         def _redact_output(
             output: "capo_ec2.types.create_vpn_connection_result.CreateVpnConnectionResult",
         ) -> dict[str, Any]:
             import capo_ec2.types.create_vpn_connection_result
 
-            return capo_ec2.types.create_vpn_connection_result.redact_sensitive(output)
+            return capo_ec2.types.create_vpn_connection_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateVpnConnection",
@@ -16753,7 +16755,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpnConnectionRoute")
         )
         input_: capo_ec2.types.create_vpn_connection_route_request.CreateVpnConnectionRouteRequest = {}
@@ -16809,7 +16811,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVpnGateway")
         )
         input_: capo_ec2.types.create_vpn_gateway_request.CreateVpnGatewayRequest = {}
@@ -16873,7 +16875,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteApplicationStatusCheck")
         )
         input_: capo_ec2.types.delete_application_status_check_request.DeleteApplicationStatusCheckRequest = {}
@@ -16926,7 +16928,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCapacityManagerDataExport")
         )
         input_: capo_ec2.types.delete_capacity_manager_data_export_request.DeleteCapacityManagerDataExportRequest = {}
@@ -16976,7 +16978,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCarrierGateway")
         )
         input_: capo_ec2.types.delete_carrier_gateway_request.DeleteCarrierGatewayRequest = {}
@@ -17028,7 +17030,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClientVpnEndpoint")
         )
         input_: capo_ec2.types.delete_client_vpn_endpoint_request.DeleteClientVpnEndpointRequest = {}
@@ -17078,7 +17080,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteClientVpnEndpointAuthorizationPolicy"),
         )
@@ -17133,7 +17135,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteClientVpnRoute")
         )
         input_: capo_ec2.types.delete_client_vpn_route_request.DeleteClientVpnRouteRequest = {}
@@ -17189,7 +17191,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCoipCidr")
         )
         input_: capo_ec2.types.delete_coip_cidr_request.DeleteCoipCidrRequest = {}
@@ -17241,7 +17243,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCoipPool")
         )
         input_: capo_ec2.types.delete_coip_pool_request.DeleteCoipPoolRequest = {}
@@ -17295,7 +17297,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteCustomerGateway")
         )
         input_: capo_ec2.types.delete_customer_gateway_request.DeleteCustomerGatewayRequest = {}
@@ -17349,7 +17351,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDhcpOptions")
         )
         input_: capo_ec2.types.delete_dhcp_options_request.DeleteDhcpOptionsRequest = {}
@@ -17399,7 +17401,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEgressOnlyInternetGateway")
         )
         input_: capo_ec2.types.delete_egress_only_internet_gateway_request.DeleteEgressOnlyInternetGatewayRequest = {}
@@ -17449,7 +17451,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFleets")
         )
         input_: capo_ec2.types.delete_fleets_request.DeleteFleetsRequest = {}
@@ -17499,7 +17501,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFlowLogs")
         )
         input_: capo_ec2.types.delete_flow_logs_request.DeleteFlowLogsRequest = {}
@@ -17547,7 +17549,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteFpgaImage")
         )
         input_: capo_ec2.types.delete_fpga_image_request.DeleteFpgaImageRequest = {}
@@ -17597,7 +17599,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteImageUsageReport")
         )
         input_: capo_ec2.types.delete_image_usage_report_request.DeleteImageUsageReportRequest = {}
@@ -17647,7 +17649,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstanceConnectEndpoint")
         )
         input_: capo_ec2.types.delete_instance_connect_endpoint_request.DeleteInstanceConnectEndpointRequest = {}
@@ -17699,7 +17701,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInstanceEventWindow")
         )
         input_: capo_ec2.types.delete_instance_event_window_request.DeleteInstanceEventWindowRequest = {}
@@ -17755,7 +17757,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteInternetGateway")
         )
         input_: capo_ec2.types.delete_internet_gateway_request.DeleteInternetGatewayRequest = {}
@@ -17803,7 +17805,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpam")
         )
         input_: capo_ec2.types.delete_ipam_request.DeleteIpamRequest = {}
@@ -17855,7 +17857,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteIpamExternalResourceVerificationToken"),
         )
@@ -17908,7 +17910,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamInternetRegistryAssociation")
         )
         input_: capo_ec2.types.delete_ipam_internet_registry_association_request.DeleteIpamInternetRegistryAssociationRequest = {}
@@ -17958,7 +17960,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamPolicy")
         )
         input_: capo_ec2.types.delete_ipam_policy_request.DeleteIpamPolicyRequest = {}
@@ -18008,7 +18010,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamPool")
         )
         input_: capo_ec2.types.delete_ipam_pool_request.DeleteIpamPoolRequest = {}
@@ -18060,7 +18062,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamPrefixListResolver")
         )
         input_: capo_ec2.types.delete_ipam_prefix_list_resolver_request.DeleteIpamPrefixListResolverRequest = {}
@@ -18110,7 +18112,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamPrefixListResolverTarget")
         )
         input_: capo_ec2.types.delete_ipam_prefix_list_resolver_target_request.DeleteIpamPrefixListResolverTargetRequest = {}
@@ -18162,7 +18164,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamResourceDiscovery")
         )
         input_: capo_ec2.types.delete_ipam_resource_discovery_request.DeleteIpamResourceDiscoveryRequest = {}
@@ -18218,7 +18220,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamRoutingPolicyRegistration")
         )
         input_: capo_ec2.types.delete_ipam_routing_policy_registration_request.DeleteIpamRoutingPolicyRegistrationRequest = {}
@@ -18275,7 +18277,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIpamScope")
         )
         input_: capo_ec2.types.delete_ipam_scope_request.DeleteIpamScopeRequest = {}
@@ -18333,7 +18335,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKeyPair")
         )
         input_: capo_ec2.types.delete_key_pair_request.DeleteKeyPairRequest = {}
@@ -18395,7 +18397,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLaunchTemplate")
         )
         input_: capo_ec2.types.delete_launch_template_request.DeleteLaunchTemplateRequest = {}
@@ -18461,7 +18463,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLaunchTemplateVersions")
         )
         input_: capo_ec2.types.delete_launch_template_versions_request.DeleteLaunchTemplateVersionsRequest = {}
@@ -18523,7 +18525,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLocalGatewayRoute")
         )
         input_: capo_ec2.types.delete_local_gateway_route_request.DeleteLocalGatewayRouteRequest = {}
@@ -18577,7 +18579,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLocalGatewayRouteTable")
         )
         input_: capo_ec2.types.delete_local_gateway_route_table_request.DeleteLocalGatewayRouteTableRequest = {}
@@ -18627,7 +18629,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteLocalGatewayRouteTableVirtualInterfaceGroupAssociation"
@@ -18682,7 +18684,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteLocalGatewayRouteTableVpcAssociation"),
         )
@@ -18735,7 +18737,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLocalGatewayVirtualInterface")
         )
         input_: capo_ec2.types.delete_local_gateway_virtual_interface_request.DeleteLocalGatewayVirtualInterfaceRequest = {}
@@ -18787,7 +18789,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteLocalGatewayVirtualInterfaceGroup"),
         )
@@ -18842,7 +18844,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteManagedPrefixList")
         )
         input_: capo_ec2.types.delete_managed_prefix_list_request.DeleteManagedPrefixListRequest = {}
@@ -18892,7 +18894,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMetricCategory")
         )
         input_: capo_ec2.types.delete_metric_category_request.DeleteMetricCategoryRequest = {}
@@ -18946,7 +18948,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNatGateway")
         )
         input_: capo_ec2.types.delete_nat_gateway_request.DeleteNatGatewayRequest = {}
@@ -18998,7 +19000,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkAcl")
         )
         input_: capo_ec2.types.delete_network_acl_request.DeleteNetworkAclRequest = {}
@@ -19054,7 +19056,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkAclEntry")
         )
         input_: capo_ec2.types.delete_network_acl_entry_request.DeleteNetworkAclEntryRequest = {}
@@ -19108,7 +19110,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteNetworkingFlexCostAllocationPolicies"),
         )
@@ -19159,7 +19161,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkInsightsAccessScope")
         )
         input_: capo_ec2.types.delete_network_insights_access_scope_request.DeleteNetworkInsightsAccessScopeRequest = {}
@@ -19211,7 +19213,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteNetworkInsightsAccessScopeAnalysis"),
         )
@@ -19264,7 +19266,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkInsightsAnalysis")
         )
         input_: capo_ec2.types.delete_network_insights_analysis_request.DeleteNetworkInsightsAnalysisRequest = {}
@@ -19314,7 +19316,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkInsightsPath")
         )
         input_: capo_ec2.types.delete_network_insights_path_request.DeleteNetworkInsightsPathRequest = {}
@@ -19368,7 +19370,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkInterface")
         )
         input_: capo_ec2.types.delete_network_interface_request.DeleteNetworkInterfaceRequest = {}
@@ -19420,7 +19422,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteNetworkInterfacePermission")
         )
         input_: capo_ec2.types.delete_network_interface_permission_request.DeleteNetworkInterfacePermissionRequest = {}
@@ -19477,7 +19479,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePlacementGroup")
         )
         input_: capo_ec2.types.delete_placement_group_request.DeletePlacementGroupRequest = {}
@@ -19527,7 +19529,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePublicIpv4Pool")
         )
         input_: capo_ec2.types.delete_public_ipv4_pool_request.DeletePublicIpv4PoolRequest = {}
@@ -19579,7 +19581,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQueuedReservedInstances")
         )
         input_: capo_ec2.types.delete_queued_reserved_instances_request.DeleteQueuedReservedInstancesRequest = {}
@@ -19639,7 +19641,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoute")
         )
         input_: capo_ec2.types.delete_route_request.DeleteRouteRequest = {}
@@ -19695,7 +19697,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteServer")
         )
         input_: capo_ec2.types.delete_route_server_request.DeleteRouteServerRequest = {}
@@ -19745,7 +19747,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteServerEndpoint")
         )
         input_: capo_ec2.types.delete_route_server_endpoint_request.DeleteRouteServerEndpointRequest = {}
@@ -19795,7 +19797,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteServerPeer")
         )
         input_: capo_ec2.types.delete_route_server_peer_request.DeleteRouteServerPeerRequest = {}
@@ -19847,7 +19849,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRouteTable")
         )
         input_: capo_ec2.types.delete_route_table_request.DeleteRouteTableRequest = {}
@@ -19905,7 +19907,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecondaryNetwork")
         )
         input_: capo_ec2.types.delete_secondary_network_request.DeleteSecondaryNetworkRequest = {}
@@ -19966,7 +19968,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecondaryNetworkAcl")
         )
         input_: capo_ec2.types.delete_secondary_network_acl_request.DeleteSecondaryNetworkAclRequest = {}
@@ -20027,7 +20029,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecondaryNetworkAclAssociation")
         )
         input_: capo_ec2.types.delete_secondary_network_acl_association_request.DeleteSecondaryNetworkAclAssociationRequest = {}
@@ -20092,7 +20094,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecondaryNetworkAclEntries")
         )
         input_: capo_ec2.types.delete_secondary_network_acl_entries_request.DeleteSecondaryNetworkAclEntriesRequest = {}
@@ -20152,7 +20154,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecondarySubnet")
         )
         input_: capo_ec2.types.delete_secondary_subnet_request.DeleteSecondarySubnetRequest = {}
@@ -20213,7 +20215,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecurityGroup")
         )
         input_: capo_ec2.types.delete_security_group_request.DeleteSecurityGroupRequest = {}
@@ -20267,7 +20269,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSnapshot")
         )
         input_: capo_ec2.types.delete_snapshot_request.DeleteSnapshotRequest = {}
@@ -20317,7 +20319,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSpotDatafeedSubscription")
         )
         input_: capo_ec2.types.delete_spot_datafeed_subscription_request.DeleteSpotDatafeedSubscriptionRequest = {}
@@ -20367,7 +20369,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubnet")
         )
         input_: capo_ec2.types.delete_subnet_request.DeleteSubnetRequest = {}
@@ -20417,7 +20419,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSubnetCidrReservation")
         )
         input_: capo_ec2.types.delete_subnet_cidr_reservation_request.DeleteSubnetCidrReservationRequest = {}
@@ -20471,7 +20473,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_ec2.types.delete_tags_request.DeleteTagsRequest = {}
@@ -20523,7 +20525,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrafficMirrorFilter")
         )
         input_: capo_ec2.types.delete_traffic_mirror_filter_request.DeleteTrafficMirrorFilterRequest = {}
@@ -20573,7 +20575,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrafficMirrorFilterRule")
         )
         input_: capo_ec2.types.delete_traffic_mirror_filter_rule_request.DeleteTrafficMirrorFilterRuleRequest = {}
@@ -20623,7 +20625,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrafficMirrorSession")
         )
         input_: capo_ec2.types.delete_traffic_mirror_session_request.DeleteTrafficMirrorSessionRequest = {}
@@ -20673,7 +20675,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTrafficMirrorTarget")
         )
         input_: capo_ec2.types.delete_traffic_mirror_target_request.DeleteTrafficMirrorTargetRequest = {}
@@ -20723,7 +20725,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGateway")
         )
         input_: capo_ec2.types.delete_transit_gateway_request.DeleteTransitGatewayRequest = {}
@@ -20773,7 +20775,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTransitGatewayClientVpnAttachment"),
         )
@@ -20824,7 +20826,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayConnect")
         )
         input_: capo_ec2.types.delete_transit_gateway_connect_request.DeleteTransitGatewayConnectRequest = {}
@@ -20874,7 +20876,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayConnectPeer")
         )
         input_: capo_ec2.types.delete_transit_gateway_connect_peer_request.DeleteTransitGatewayConnectPeerRequest = {}
@@ -20924,7 +20926,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayMeteringPolicy")
         )
         input_: capo_ec2.types.delete_transit_gateway_metering_policy_request.DeleteTransitGatewayMeteringPolicyRequest = {}
@@ -20978,7 +20980,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTransitGatewayMeteringPolicyEntry"),
         )
@@ -21033,7 +21035,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayMulticastDomain")
         )
         input_: capo_ec2.types.delete_transit_gateway_multicast_domain_request.DeleteTransitGatewayMulticastDomainRequest = {}
@@ -21085,7 +21087,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTransitGatewayNetworkFunctionAttachment"),
         )
@@ -21136,7 +21138,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayPeeringAttachment")
         )
         input_: capo_ec2.types.delete_transit_gateway_peering_attachment_request.DeleteTransitGatewayPeeringAttachmentRequest = {}
@@ -21186,7 +21188,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayPolicyTable")
         )
         input_: capo_ec2.types.delete_transit_gateway_policy_table_request.DeleteTransitGatewayPolicyTableRequest = {}
@@ -21238,7 +21240,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayPolicyTableEntry")
         )
         input_: capo_ec2.types.delete_transit_gateway_policy_table_entry_request.DeleteTransitGatewayPolicyTableEntryRequest = {}
@@ -21294,7 +21296,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTransitGatewayPrefixListReference"),
         )
@@ -21349,7 +21351,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayRoute")
         )
         input_: capo_ec2.types.delete_transit_gateway_route_request.DeleteTransitGatewayRouteRequest = {}
@@ -21401,7 +21403,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayRouteTable")
         )
         input_: capo_ec2.types.delete_transit_gateway_route_table_request.DeleteTransitGatewayRouteTableRequest = {}
@@ -21451,7 +21453,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteTransitGatewayRouteTableAnnouncement"),
         )
@@ -21504,7 +21506,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTransitGatewayVpcAttachment")
         )
         input_: capo_ec2.types.delete_transit_gateway_vpc_attachment_request.DeleteTransitGatewayVpcAttachmentRequest = {}
@@ -21556,7 +21558,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVerifiedAccessEndpoint")
         )
         input_: capo_ec2.types.delete_verified_access_endpoint_request.DeleteVerifiedAccessEndpointRequest = {}
@@ -21611,7 +21613,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVerifiedAccessGroup")
         )
         input_: capo_ec2.types.delete_verified_access_group_request.DeleteVerifiedAccessGroupRequest = {}
@@ -21666,7 +21668,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVerifiedAccessInstance")
         )
         input_: capo_ec2.types.delete_verified_access_instance_request.DeleteVerifiedAccessInstanceRequest = {}
@@ -21726,11 +21728,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.delete_verified_access_trust_provider_result
 
-            return capo_ec2.types.delete_verified_access_trust_provider_result.redact_sensitive(
+            return capo_ec2.types.delete_verified_access_trust_provider_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DeleteVerifiedAccessTrustProvider", redact_output=_redact_output
@@ -21796,7 +21798,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualEdgeNetworkGateway")
         )
         input_: capo_ec2.types.delete_virtual_edge_network_gateway_request.DeleteVirtualEdgeNetworkGatewayRequest = {}
@@ -21859,7 +21861,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVirtualEdgeNetworkGatewayAllowedAdvertisement"),
         )
@@ -21928,7 +21930,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualEdgeNetworkGatewayRoutes")
         )
         input_: capo_ec2.types.delete_virtual_edge_network_gateway_routes_request.DeleteVirtualEdgeNetworkGatewayRoutesRequest = {}
@@ -21992,7 +21994,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVirtualEdgeNetworkGatewayRouteTable"),
         )
@@ -22056,7 +22058,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVirtualEdgeNetworkGatewayRouteTableAssociation"),
         )
@@ -22120,7 +22122,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVirtualEdgeNetworkRouteServerPeer"),
         )
@@ -22178,7 +22180,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVolume")
         )
         input_: capo_ec2.types.delete_volume_request.DeleteVolumeRequest = {}
@@ -22230,7 +22232,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpc")
         )
         input_: capo_ec2.types.delete_vpc_request.DeleteVpcRequest = {}
@@ -22280,7 +22282,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcBlockPublicAccessExclusion")
         )
         input_: capo_ec2.types.delete_vpc_block_public_access_exclusion_request.DeleteVpcBlockPublicAccessExclusionRequest = {}
@@ -22330,7 +22332,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEncryptionControl")
         )
         input_: capo_ec2.types.delete_vpc_encryption_control_request.DeleteVpcEncryptionControlRequest = {}
@@ -22380,7 +22382,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteVpcEndpointConnectionNotifications"),
         )
@@ -22431,7 +22433,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpoints")
         )
         input_: capo_ec2.types.delete_vpc_endpoints_request.DeleteVpcEndpointsRequest = {}
@@ -22481,7 +22483,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcEndpointServiceConfigurations")
         )
         input_: capo_ec2.types.delete_vpc_endpoint_service_configurations_request.DeleteVpcEndpointServiceConfigurationsRequest = {}
@@ -22531,7 +22533,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpcPeeringConnection")
         )
         input_: capo_ec2.types.delete_vpc_peering_connection_request.DeleteVpcPeeringConnectionRequest = {}
@@ -22581,7 +22583,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpnConcentrator")
         )
         input_: capo_ec2.types.delete_vpn_concentrator_request.DeleteVpnConcentratorRequest = {}
@@ -22629,7 +22631,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpnConnection")
         )
         input_: capo_ec2.types.delete_vpn_connection_request.DeleteVpnConnectionRequest = {}
@@ -22677,7 +22679,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpnConnectionRoute")
         )
         input_: capo_ec2.types.delete_vpn_connection_route_request.DeleteVpnConnectionRouteRequest = {}
@@ -22723,7 +22725,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVpnGateway")
         )
         input_: capo_ec2.types.delete_vpn_gateway_request.DeleteVpnGatewayRequest = {}
@@ -22771,7 +22773,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprovisionByoipCidr")
         )
         input_: capo_ec2.types.deprovision_byoip_cidr_request.DeprovisionByoipCidrRequest = {}
@@ -22821,7 +22823,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprovisionIpamByoasn")
         )
         input_: capo_ec2.types.deprovision_ipam_byoasn_request.DeprovisionIpamByoasnRequest = {}
@@ -22875,7 +22877,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprovisionIpamPoolCidr")
         )
         input_: capo_ec2.types.deprovision_ipam_pool_cidr_request.DeprovisionIpamPoolCidrRequest = {}
@@ -22927,7 +22929,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeprovisionPublicIpv4PoolCidr")
         )
         input_: capo_ec2.types.deprovision_public_ipv4_pool_cidr_request.DeprovisionPublicIpv4PoolCidrRequest = {}
@@ -22979,7 +22981,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterImage")
         )
         input_: capo_ec2.types.deregister_image_request.DeregisterImageRequest = {}
@@ -23031,7 +23033,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeregisterInstanceEventNotificationAttributes"),
         )
@@ -23088,7 +23090,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeregisterTransitGatewayMulticastGroupMembers"),
         )
@@ -23151,7 +23153,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeregisterTransitGatewayMulticastGroupSources"),
         )
@@ -23218,7 +23220,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountAttributes")
         )
         input_: capo_ec2.types.describe_account_attributes_request.DescribeAccountAttributesRequest = {}
@@ -23264,7 +23266,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAccountVpcEncryptionControl")
         )
         input_: capo_ec2.types.describe_account_vpc_encryption_control_request.DescribeAccountVpcEncryptionControlRequest = {}
@@ -23324,7 +23326,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddresses")
         )
         input_: capo_ec2.types.describe_addresses_request.DescribeAddressesRequest = {}
@@ -23386,7 +23388,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddressesAttribute")
         )
         input_: capo_ec2.types.describe_addresses_attribute_request.DescribeAddressesAttributeRequest = {}
@@ -23480,7 +23482,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAddressTransfers")
         )
         input_: capo_ec2.types.describe_address_transfers_request.DescribeAddressTransfersRequest = {}
@@ -23560,7 +23562,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAggregateIdFormat")
         )
         input_: capo_ec2.types.describe_aggregate_id_format_request.DescribeAggregateIdFormatRequest = {}
@@ -23624,7 +23626,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationStatus")
         )
         input_: capo_ec2.types.describe_application_status_request.DescribeApplicationStatusRequest = {}
@@ -23694,7 +23696,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeApplicationStatusCheckAssociations"),
         )
@@ -23771,7 +23773,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationStatusChecks")
         )
         input_: capo_ec2.types.describe_application_status_checks_request.DescribeApplicationStatusChecksRequest = {}
@@ -23843,7 +23845,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeAvailabilityZones")
         )
         input_: capo_ec2.types.describe_availability_zones_request.DescribeAvailabilityZonesRequest = {}
@@ -23903,7 +23905,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeAwsNetworkPerformanceMetricSubscriptions"),
         )
@@ -23993,9 +23995,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.describe_bundle_tasks_result
 
-            return capo_ec2.types.describe_bundle_tasks_result.redact_sensitive(output)
+            return capo_ec2.types.describe_bundle_tasks_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeBundleTasks", redact_output=_redact_output),
         )
@@ -24115,7 +24117,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeByoipCidrs")
         )
         input_: capo_ec2.types.describe_byoip_cidrs_request.DescribeByoipCidrsRequest = {}
@@ -24201,7 +24203,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityBlockExtensionHistory")
         )
         input_: capo_ec2.types.describe_capacity_block_extension_history_request.DescribeCapacityBlockExtensionHistoryRequest = {}
@@ -24299,7 +24301,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCapacityBlockExtensionOfferings"),
         )
@@ -24418,7 +24420,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityBlockOfferings")
         )
         input_: capo_ec2.types.describe_capacity_block_offerings_request.DescribeCapacityBlockOfferingsRequest = {}
@@ -24546,7 +24548,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityBlocks")
         )
         input_: capo_ec2.types.describe_capacity_blocks_request.DescribeCapacityBlocksRequest = {}
@@ -24642,7 +24644,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityBlockStatus")
         )
         input_: capo_ec2.types.describe_capacity_block_status_request.DescribeCapacityBlockStatusRequest = {}
@@ -24738,7 +24740,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityManagerDataExports")
         )
         input_: capo_ec2.types.describe_capacity_manager_data_exports_request.DescribeCapacityManagerDataExportsRequest = {}
@@ -24838,7 +24840,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCapacityReservationBillingRequests"),
         )
@@ -24939,7 +24941,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCapacityReservationCancellationQuotes"),
         )
@@ -25006,7 +25008,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeCapacityReservationDateChangeQuotes"),
         )
@@ -25107,7 +25109,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityReservationFleets")
         )
         input_: capo_ec2.types.describe_capacity_reservation_fleets_request.DescribeCapacityReservationFleetsRequest = {}
@@ -25203,7 +25205,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityReservations")
         )
         input_: capo_ec2.types.describe_capacity_reservations_request.DescribeCapacityReservationsRequest = {}
@@ -25299,7 +25301,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCapacityReservationTopology")
         )
         input_: capo_ec2.types.describe_capacity_reservation_topology_request.DescribeCapacityReservationTopologyRequest = {}
@@ -25365,7 +25367,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCarrierGateways")
         )
         input_: capo_ec2.types.describe_carrier_gateways_request.DescribeCarrierGatewaysRequest = {}
@@ -25461,7 +25463,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClassicLinkInstances")
         )
         input_: capo_ec2.types.describe_classic_link_instances_request.DescribeClassicLinkInstancesRequest = {}
@@ -25557,7 +25559,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientVpnAuthorizationRules")
         )
         input_: capo_ec2.types.describe_client_vpn_authorization_rules_request.DescribeClientVpnAuthorizationRulesRequest = {}
@@ -25653,7 +25655,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientVpnConnections")
         )
         input_: capo_ec2.types.describe_client_vpn_connections_request.DescribeClientVpnConnectionsRequest = {}
@@ -25749,7 +25751,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientVpnEndpoints")
         )
         input_: capo_ec2.types.describe_client_vpn_endpoints_request.DescribeClientVpnEndpointsRequest = {}
@@ -25847,7 +25849,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientVpnRoutes")
         )
         input_: capo_ec2.types.describe_client_vpn_routes_request.DescribeClientVpnRoutesRequest = {}
@@ -25947,7 +25949,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeClientVpnTargetNetworks")
         )
         input_: capo_ec2.types.describe_client_vpn_target_networks_request.DescribeClientVpnTargetNetworksRequest = {}
@@ -26047,7 +26049,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCoipPools")
         )
         input_: capo_ec2.types.describe_coip_pools_request.DescribeCoipPoolsRequest = {}
@@ -26140,11 +26142,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.describe_conversion_tasks_result
 
-            return capo_ec2.types.describe_conversion_tasks_result.redact_sensitive(
+            return capo_ec2.types.describe_conversion_tasks_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeConversionTasks", redact_output=_redact_output),
         )
@@ -26386,7 +26388,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeCustomerGateways")
         )
         input_: capo_ec2.types.describe_customer_gateways_request.DescribeCustomerGatewaysRequest = {}
@@ -26516,7 +26518,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeclarativePoliciesReports")
         )
         input_: capo_ec2.types.describe_declarative_policies_reports_request.DescribeDeclarativePoliciesReportsRequest = {}
@@ -26584,7 +26586,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDhcpOptions")
         )
         input_: capo_ec2.types.describe_dhcp_options_request.DescribeDhcpOptionsRequest = {}
@@ -26680,7 +26682,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEgressOnlyInternetGateways")
         )
         input_: capo_ec2.types.describe_egress_only_internet_gateways_request.DescribeEgressOnlyInternetGatewaysRequest = {}
@@ -26778,7 +26780,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeElasticGpus")
         )
         input_: capo_ec2.types.describe_elastic_gpus_request.DescribeElasticGpusRequest = {}
@@ -26842,7 +26844,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExportImageTasks")
         )
         input_: capo_ec2.types.describe_export_image_tasks_request.DescribeExportImageTasksRequest = {}
@@ -26930,7 +26932,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeExportTasks")
         )
         input_: capo_ec2.types.describe_export_tasks_request.DescribeExportTasksRequest = {}
@@ -27094,7 +27096,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFastLaunchImages")
         )
         input_: capo_ec2.types.describe_fast_launch_images_request.DescribeFastLaunchImagesRequest = {}
@@ -27186,7 +27188,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFastSnapshotRestores")
         )
         input_: capo_ec2.types.describe_fast_snapshot_restores_request.DescribeFastSnapshotRestoresRequest = {}
@@ -27274,7 +27276,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetHistory")
         )
         input_: capo_ec2.types.describe_fleet_history_request.DescribeFleetHistoryRequest = {}
@@ -27336,7 +27338,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleetInstances")
         )
         input_: capo_ec2.types.describe_fleet_instances_request.DescribeFleetInstancesRequest = {}
@@ -27396,7 +27398,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFleets")
         )
         input_: capo_ec2.types.describe_fleets_request.DescribeFleetsRequest = {}
@@ -27484,7 +27486,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFlowLogs")
         )
         input_: capo_ec2.types.describe_flow_logs_request.DescribeFlowLogsRequest = {}
@@ -27570,7 +27572,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFpgaImageAttribute")
         )
         input_: capo_ec2.types.describe_fpga_image_attribute_request.DescribeFpgaImageAttributeRequest = {}
@@ -27632,7 +27634,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeFpgaImages")
         )
         input_: capo_ec2.types.describe_fpga_images_request.DescribeFpgaImagesRequest = {}
@@ -27732,7 +27734,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHostReservationOfferings")
         )
         input_: capo_ec2.types.describe_host_reservation_offerings_request.DescribeHostReservationOfferingsRequest = {}
@@ -27826,7 +27828,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHostReservations")
         )
         input_: capo_ec2.types.describe_host_reservations_request.DescribeHostReservationsRequest = {}
@@ -27912,7 +27914,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeHosts")
         )
         input_: capo_ec2.types.describe_hosts_request.DescribeHostsRequest = {}
@@ -28006,7 +28008,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIamInstanceProfileAssociations")
         )
         input_: capo_ec2.types.describe_iam_instance_profile_associations_request.DescribeIamInstanceProfileAssociationsRequest = {}
@@ -28088,7 +28090,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdentityIdFormat")
         )
         input_: capo_ec2.types.describe_identity_id_format_request.DescribeIdentityIdFormatRequest = {}
@@ -28134,7 +28136,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIdFormat")
         )
         input_: capo_ec2.types.describe_id_format_request.DescribeIdFormatRequest = {}
@@ -28188,7 +28190,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageAttribute")
         )
         input_: capo_ec2.types.describe_image_attribute_request.DescribeImageAttributeRequest = {}
@@ -28254,7 +28256,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageReferences")
         )
         input_: capo_ec2.types.describe_image_references_request.DescribeImageReferencesRequest = {}
@@ -28370,7 +28372,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImages")
         )
         input_: capo_ec2.types.describe_images_request.DescribeImagesRequest = {}
@@ -28649,7 +28651,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageUsageReportEntries")
         )
         input_: capo_ec2.types.describe_image_usage_report_entries_request.DescribeImageUsageReportEntriesRequest = {}
@@ -28755,7 +28757,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeImageUsageReports")
         )
         input_: capo_ec2.types.describe_image_usage_reports_request.DescribeImageUsageReportsRequest = {}
@@ -28938,11 +28940,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.describe_import_image_tasks_result
 
-            return capo_ec2.types.describe_import_image_tasks_result.redact_sensitive(
+            return capo_ec2.types.describe_import_image_tasks_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeImportImageTasks", redact_output=_redact_output),
         )
@@ -29041,12 +29043,12 @@ class EC2Client:
             import capo_ec2.types.describe_import_snapshot_tasks_result
 
             return (
-                capo_ec2.types.describe_import_snapshot_tasks_result.redact_sensitive(
+                capo_ec2.types.describe_import_snapshot_tasks_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeImportSnapshotTasks", redact_output=_redact_output
@@ -29222,7 +29224,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceAttribute")
         )
         input_: capo_ec2.types.describe_instance_attribute_request.DescribeInstanceAttributeRequest = {}
@@ -29282,7 +29284,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceConnectEndpoints")
         )
         input_: capo_ec2.types.describe_instance_connect_endpoints_request.DescribeInstanceConnectEndpointsRequest = {}
@@ -29378,7 +29380,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceCreditSpecifications")
         )
         input_: capo_ec2.types.describe_instance_credit_specifications_request.DescribeInstanceCreditSpecificationsRequest = {}
@@ -29462,7 +29464,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeInstanceEventNotificationAttributes"),
         )
@@ -29517,7 +29519,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceEventWindows")
         )
         input_: capo_ec2.types.describe_instance_event_windows_request.DescribeInstanceEventWindowsRequest = {}
@@ -29611,7 +29613,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceImageMetadata")
         )
         input_: capo_ec2.types.describe_instance_image_metadata_request.DescribeInstanceImageMetadataRequest = {}
@@ -29721,7 +29723,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstances")
         )
         input_: capo_ec2.types.describe_instances_request.DescribeInstancesRequest = {}
@@ -30154,7 +30156,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceSqlHaHistoryStates")
         )
         input_: capo_ec2.types.describe_instance_sql_ha_history_states_request.DescribeInstanceSqlHaHistoryStatesRequest = {}
@@ -30222,7 +30224,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceSqlHaStates")
         )
         input_: capo_ec2.types.describe_instance_sql_ha_states_request.DescribeInstanceSqlHaStatesRequest = {}
@@ -30294,7 +30296,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceStatus")
         )
         input_: capo_ec2.types.describe_instance_status_request.DescribeInstanceStatusRequest = {}
@@ -30540,7 +30542,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceTopology")
         )
         input_: capo_ec2.types.describe_instance_topology_request.DescribeInstanceTopologyRequest = {}
@@ -30638,7 +30640,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceTypeOfferings")
         )
         input_: capo_ec2.types.describe_instance_type_offerings_request.DescribeInstanceTypeOfferingsRequest = {}
@@ -30732,7 +30734,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInstanceTypes")
         )
         input_: capo_ec2.types.describe_instance_types_request.DescribeInstanceTypesRequest = {}
@@ -30838,7 +30840,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeInternetGateways")
         )
         input_: capo_ec2.types.describe_internet_gateways_request.DescribeInternetGatewaysRequest = {}
@@ -30999,7 +31001,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamByoasn")
         )
         input_: capo_ec2.types.describe_ipam_byoasn_request.DescribeIpamByoasnRequest = {}
@@ -31057,7 +31059,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeIpamExternalResourceVerificationTokens"),
         )
@@ -31122,7 +31124,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeIpamInternetRegistryAssociations"),
         )
@@ -31187,7 +31189,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamPolicies")
         )
         input_: capo_ec2.types.describe_ipam_policies_request.DescribeIpamPoliciesRequest = {}
@@ -31251,7 +31253,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamPoolAllocations")
         )
         input_: capo_ec2.types.describe_ipam_pool_allocations_request.DescribeIpamPoolAllocationsRequest = {}
@@ -31345,7 +31347,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamPools")
         )
         input_: capo_ec2.types.describe_ipam_pools_request.DescribeIpamPoolsRequest = {}
@@ -31437,7 +31439,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamPrefixListResolvers")
         )
         input_: capo_ec2.types.describe_ipam_prefix_list_resolvers_request.DescribeIpamPrefixListResolversRequest = {}
@@ -31533,7 +31535,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamPrefixListResolverTargets")
         )
         input_: capo_ec2.types.describe_ipam_prefix_list_resolver_targets_request.DescribeIpamPrefixListResolverTargetsRequest = {}
@@ -31633,7 +31635,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamResourceDiscoveries")
         )
         input_: capo_ec2.types.describe_ipam_resource_discoveries_request.DescribeIpamResourceDiscoveriesRequest = {}
@@ -31725,7 +31727,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeIpamResourceDiscoveryAssociations"),
         )
@@ -31818,7 +31820,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpams")
         )
         input_: capo_ec2.types.describe_ipams_request.DescribeIpamsRequest = {}
@@ -31908,7 +31910,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpamScopes")
         )
         input_: capo_ec2.types.describe_ipam_scopes_request.DescribeIpamScopesRequest = {}
@@ -32000,7 +32002,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeIpv6Pools")
         )
         input_: capo_ec2.types.describe_ipv6_pools_request.DescribeIpv6PoolsRequest = {}
@@ -32100,7 +32102,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeKeyPairs")
         )
         input_: capo_ec2.types.describe_key_pairs_request.DescribeKeyPairsRequest = {}
@@ -32244,7 +32246,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLaunchTemplates")
         )
         input_: capo_ec2.types.describe_launch_templates_request.DescribeLaunchTemplatesRequest = {}
@@ -32375,11 +32377,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.describe_launch_template_versions_result
 
-            return capo_ec2.types.describe_launch_template_versions_result.redact_sensitive(
+            return capo_ec2.types.describe_launch_template_versions_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeLaunchTemplateVersions", redact_output=_redact_output
@@ -32504,7 +32506,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocalGatewayRouteTables")
         )
         input_: capo_ec2.types.describe_local_gateway_route_tables_request.DescribeLocalGatewayRouteTablesRequest = {}
@@ -32600,7 +32602,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations"
@@ -32707,7 +32709,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeLocalGatewayRouteTableVpcAssociations"),
         )
@@ -32808,7 +32810,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocalGateways")
         )
         input_: capo_ec2.types.describe_local_gateways_request.DescribeLocalGatewaysRequest = {}
@@ -32904,7 +32906,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeLocalGatewayVirtualInterfaceGroups"),
         )
@@ -33005,7 +33007,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLocalGatewayVirtualInterfaces")
         )
         input_: capo_ec2.types.describe_local_gateway_virtual_interfaces_request.DescribeLocalGatewayVirtualInterfacesRequest = {}
@@ -33105,7 +33107,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeLockedSnapshots")
         )
         input_: capo_ec2.types.describe_locked_snapshots_request.DescribeLockedSnapshotsRequest = {}
@@ -33167,7 +33169,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMacHosts")
         )
         input_: capo_ec2.types.describe_mac_hosts_request.DescribeMacHostsRequest = {}
@@ -33259,7 +33261,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMacModificationTasks")
         )
         input_: capo_ec2.types.describe_mac_modification_tasks_request.DescribeMacModificationTasksRequest = {}
@@ -33355,7 +33357,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeManagedPrefixLists")
         )
         input_: capo_ec2.types.describe_managed_prefix_lists_request.DescribeManagedPrefixListsRequest = {}
@@ -33451,7 +33453,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMetricCategories")
         )
         input_: capo_ec2.types.describe_metric_categories_request.DescribeMetricCategoriesRequest = {}
@@ -33553,7 +33555,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMovingAddresses")
         )
         input_: capo_ec2.types.describe_moving_addresses_request.DescribeMovingAddressesRequest = {}
@@ -33653,7 +33655,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNatGateways")
         )
         input_: capo_ec2.types.describe_nat_gateways_request.DescribeNatGatewaysRequest = {}
@@ -33914,7 +33916,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetworkAcls")
         )
         input_: capo_ec2.types.describe_network_acls_request.DescribeNetworkAclsRequest = {}
@@ -34010,7 +34012,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeNetworkingFlexCostAllocationPolicies"),
         )
@@ -34107,7 +34109,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeNetworkingFlexCostAllocationPolicyAssociations"),
         )
@@ -34218,7 +34220,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeNetworkInsightsAccessScopeAnalyses"),
         )
@@ -34339,7 +34341,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetworkInsightsAccessScopes")
         )
         input_: capo_ec2.types.describe_network_insights_access_scopes_request.DescribeNetworkInsightsAccessScopesRequest = {}
@@ -34449,7 +34451,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetworkInsightsAnalyses")
         )
         input_: capo_ec2.types.describe_network_insights_analyses_request.DescribeNetworkInsightsAnalysesRequest = {}
@@ -34563,7 +34565,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetworkInsightsPaths")
         )
         input_: capo_ec2.types.describe_network_insights_paths_request.DescribeNetworkInsightsPathsRequest = {}
@@ -34673,7 +34675,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetworkInterfaceAttribute")
         )
         input_: capo_ec2.types.describe_network_interface_attribute_request.DescribeNetworkInterfaceAttributeRequest = {}
@@ -34731,7 +34733,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetworkInterfacePermissions")
         )
         input_: capo_ec2.types.describe_network_interface_permissions_request.DescribeNetworkInterfacePermissionsRequest = {}
@@ -34832,7 +34834,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNetworkInterfaces")
         )
         input_: capo_ec2.types.describe_network_interfaces_request.DescribeNetworkInterfacesRequest = {}
@@ -35007,7 +35009,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeOutpostLags")
         )
         input_: capo_ec2.types.describe_outpost_lags_request.DescribeOutpostLagsRequest = {}
@@ -35071,7 +35073,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePlacementGroups")
         )
         input_: capo_ec2.types.describe_placement_groups_request.DescribePlacementGroupsRequest = {}
@@ -35131,7 +35133,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePrefixLists")
         )
         input_: capo_ec2.types.describe_prefix_lists_request.DescribePrefixListsRequest = {}
@@ -35221,7 +35223,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePrincipalIdFormat")
         )
         input_: capo_ec2.types.describe_principal_id_format_request.DescribePrincipalIdFormatRequest = {}
@@ -35309,7 +35311,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePublicIpv4Pools")
         )
         input_: capo_ec2.types.describe_public_ipv4_pools_request.DescribePublicIpv4PoolsRequest = {}
@@ -35401,7 +35403,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRegions")
         )
         input_: capo_ec2.types.describe_regions_request.DescribeRegionsRequest = {}
@@ -35463,7 +35465,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReplaceRootVolumeTasks")
         )
         input_: capo_ec2.types.describe_replace_root_volume_tasks_request.DescribeReplaceRootVolumeTasksRequest = {}
@@ -35561,7 +35563,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedInstances")
         )
         input_: capo_ec2.types.describe_reserved_instances_request.DescribeReservedInstancesRequest = {}
@@ -35621,7 +35623,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedInstancesListings")
         )
         input_: capo_ec2.types.describe_reserved_instances_listings_request.DescribeReservedInstancesListingsRequest = {}
@@ -35675,7 +35677,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedInstancesModifications")
         )
         input_: capo_ec2.types.describe_reserved_instances_modifications_request.DescribeReservedInstancesModificationsRequest = {}
@@ -35791,7 +35793,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeReservedInstancesOfferings")
         )
         input_: capo_ec2.types.describe_reserved_instances_offerings_request.DescribeReservedInstancesOfferingsRequest = {}
@@ -35939,7 +35941,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRouteServerEndpoints")
         )
         input_: capo_ec2.types.describe_route_server_endpoints_request.DescribeRouteServerEndpointsRequest = {}
@@ -36035,7 +36037,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRouteServerPeers")
         )
         input_: capo_ec2.types.describe_route_server_peers_request.DescribeRouteServerPeersRequest = {}
@@ -36131,7 +36133,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRouteServers")
         )
         input_: capo_ec2.types.describe_route_servers_request.DescribeRouteServersRequest = {}
@@ -36233,7 +36235,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRouteTables")
         )
         input_: capo_ec2.types.describe_route_tables_request.DescribeRouteTablesRequest = {}
@@ -36337,7 +36339,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScheduledInstanceAvailability")
         )
         input_: capo_ec2.types.describe_scheduled_instance_availability_request.DescribeScheduledInstanceAvailabilityRequest = {}
@@ -36449,7 +36451,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeScheduledInstances")
         )
         input_: capo_ec2.types.describe_scheduled_instances_request.DescribeScheduledInstancesRequest = {}
@@ -36559,7 +36561,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecondaryInterfaces")
         )
         input_: capo_ec2.types.describe_secondary_interfaces_request.DescribeSecondaryInterfacesRequest = {}
@@ -36661,7 +36663,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeSecondaryNetworkAclAssociations"),
         )
@@ -36925,7 +36927,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecondaryNetworkAclEntries")
         )
         input_: capo_ec2.types.describe_secondary_network_acl_entries_request.DescribeSecondaryNetworkAclEntriesRequest = {}
@@ -37023,7 +37025,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecondaryNetworkAcls")
         )
         input_: capo_ec2.types.describe_secondary_network_acls_request.DescribeSecondaryNetworkAclsRequest = {}
@@ -37284,7 +37286,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecondaryNetworks")
         )
         input_: capo_ec2.types.describe_secondary_networks_request.DescribeSecondaryNetworksRequest = {}
@@ -37541,7 +37543,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecondarySubnets")
         )
         input_: capo_ec2.types.describe_secondary_subnets_request.DescribeSecondarySubnetsRequest = {}
@@ -37797,7 +37799,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityGroupReferences")
         )
         input_: capo_ec2.types.describe_security_group_references_request.DescribeSecurityGroupReferencesRequest = {}
@@ -37855,7 +37857,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityGroupRules")
         )
         input_: capo_ec2.types.describe_security_group_rules_request.DescribeSecurityGroupRulesRequest = {}
@@ -37965,7 +37967,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityGroups")
         )
         input_: capo_ec2.types.describe_security_groups_request.DescribeSecurityGroupsRequest = {}
@@ -38134,7 +38136,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecurityGroupVpcAssociations")
         )
         input_: capo_ec2.types.describe_security_group_vpc_associations_request.DescribeSecurityGroupVpcAssociationsRequest = {}
@@ -38384,7 +38386,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeServiceLinkVirtualInterfaces")
         )
         input_: capo_ec2.types.describe_service_link_virtual_interfaces_request.DescribeServiceLinkVirtualInterfacesRequest = {}
@@ -38450,7 +38452,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshotAttribute")
         )
         input_: capo_ec2.types.describe_snapshot_attribute_request.DescribeSnapshotAttributeRequest = {}
@@ -38524,7 +38526,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshots")
         )
         input_: capo_ec2.types.describe_snapshots_request.DescribeSnapshotsRequest = {}
@@ -38703,7 +38705,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSnapshotTierStatus")
         )
         input_: capo_ec2.types.describe_snapshot_tier_status_request.DescribeSnapshotTierStatusRequest = {}
@@ -38787,7 +38789,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSpotDatafeedSubscription")
         )
         input_: capo_ec2.types.describe_spot_datafeed_subscription_request.DescribeSpotDatafeedSubscriptionRequest = {}
@@ -38847,7 +38849,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSpotFleetInstances")
         )
         input_: capo_ec2.types.describe_spot_fleet_instances_request.DescribeSpotFleetInstancesRequest = {}
@@ -38917,7 +38919,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSpotFleetRequestHistory")
         )
         input_: capo_ec2.types.describe_spot_fleet_request_history_request.DescribeSpotFleetRequestHistoryRequest = {}
@@ -38991,12 +38993,12 @@ class EC2Client:
             import capo_ec2.types.describe_spot_fleet_requests_response
 
             return (
-                capo_ec2.types.describe_spot_fleet_requests_response.redact_sensitive(
+                capo_ec2.types.describe_spot_fleet_requests_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeSpotFleetRequests", redact_output=_redact_output),
         )
@@ -39097,12 +39099,12 @@ class EC2Client:
             import capo_ec2.types.describe_spot_instance_requests_result
 
             return (
-                capo_ec2.types.describe_spot_instance_requests_result.redact_sensitive(
+                capo_ec2.types.describe_spot_instance_requests_result._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeSpotInstanceRequests", redact_output=_redact_output
@@ -39328,7 +39330,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSpotPriceHistory")
         )
         input_: capo_ec2.types.describe_spot_price_history_request.DescribeSpotPriceHistoryRequest = {}
@@ -39444,7 +39446,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStaleSecurityGroups")
         )
         input_: capo_ec2.types.describe_stale_security_groups_request.DescribeStaleSecurityGroupsRequest = {}
@@ -39536,7 +39538,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStoreImageTasks")
         )
         input_: capo_ec2.types.describe_store_image_tasks_request.DescribeStoreImageTasksRequest = {}
@@ -39721,7 +39723,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSubnets")
         )
         input_: capo_ec2.types.describe_subnets_request.DescribeSubnetsRequest = {}
@@ -39881,7 +39883,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_ec2.types.describe_tags_request.DescribeTagsRequest = {}
@@ -39973,7 +39975,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrafficMirrorFilterRules")
         )
         input_: capo_ec2.types.describe_traffic_mirror_filter_rules_request.DescribeTrafficMirrorFilterRulesRequest = {}
@@ -40039,7 +40041,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrafficMirrorFilters")
         )
         input_: capo_ec2.types.describe_traffic_mirror_filters_request.DescribeTrafficMirrorFiltersRequest = {}
@@ -40135,7 +40137,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrafficMirrorSessions")
         )
         input_: capo_ec2.types.describe_traffic_mirror_sessions_request.DescribeTrafficMirrorSessionsRequest = {}
@@ -40231,7 +40233,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrafficMirrorTargets")
         )
         input_: capo_ec2.types.describe_traffic_mirror_targets_request.DescribeTrafficMirrorTargetsRequest = {}
@@ -40327,7 +40329,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayAttachments")
         )
         input_: capo_ec2.types.describe_transit_gateway_attachments_request.DescribeTransitGatewayAttachmentsRequest = {}
@@ -40423,7 +40425,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayConnectPeers")
         )
         input_: capo_ec2.types.describe_transit_gateway_connect_peers_request.DescribeTransitGatewayConnectPeersRequest = {}
@@ -40521,7 +40523,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayConnects")
         )
         input_: capo_ec2.types.describe_transit_gateway_connects_request.DescribeTransitGatewayConnectsRequest = {}
@@ -40617,7 +40619,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayMeteringPolicies")
         )
         input_: capo_ec2.types.describe_transit_gateway_metering_policies_request.DescribeTransitGatewayMeteringPoliciesRequest = {}
@@ -40683,7 +40685,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayMulticastDomains")
         )
         input_: capo_ec2.types.describe_transit_gateway_multicast_domains_request.DescribeTransitGatewayMulticastDomainsRequest = {}
@@ -40781,7 +40783,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTransitGatewayNetworkFunctionAttachments"),
         )
@@ -40846,7 +40848,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTransitGatewayPeeringAttachments"),
         )
@@ -40943,7 +40945,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayPolicyTables")
         )
         input_: capo_ec2.types.describe_transit_gateway_policy_tables_request.DescribeTransitGatewayPolicyTablesRequest = {}
@@ -41041,7 +41043,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeTransitGatewayRouteTableAnnouncements"),
         )
@@ -41142,7 +41144,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayRouteTables")
         )
         input_: capo_ec2.types.describe_transit_gateway_route_tables_request.DescribeTransitGatewayRouteTablesRequest = {}
@@ -41242,7 +41244,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGateways")
         )
         input_: capo_ec2.types.describe_transit_gateways_request.DescribeTransitGatewaysRequest = {}
@@ -41338,7 +41340,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTransitGatewayVpcAttachments")
         )
         input_: capo_ec2.types.describe_transit_gateway_vpc_attachments_request.DescribeTransitGatewayVpcAttachmentsRequest = {}
@@ -41434,7 +41436,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTrunkInterfaceAssociations")
         )
         input_: capo_ec2.types.describe_trunk_interface_associations_request.DescribeTrunkInterfaceAssociationsRequest = {}
@@ -41540,7 +41542,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVerifiedAccessEndpoints")
         )
         input_: capo_ec2.types.describe_verified_access_endpoints_request.DescribeVerifiedAccessEndpointsRequest = {}
@@ -41652,7 +41654,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVerifiedAccessGroups")
         )
         input_: capo_ec2.types.describe_verified_access_groups_request.DescribeVerifiedAccessGroupsRequest = {}
@@ -41754,7 +41756,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVerifiedAccessInstanceLoggingConfigurations"),
         )
@@ -41851,7 +41853,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVerifiedAccessInstances")
         )
         input_: capo_ec2.types.describe_verified_access_instances_request.DescribeVerifiedAccessInstancesRequest = {}
@@ -41952,11 +41954,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.describe_verified_access_trust_providers_result
 
-            return capo_ec2.types.describe_verified_access_trust_providers_result.redact_sensitive(
+            return capo_ec2.types.describe_verified_access_trust_providers_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeVerifiedAccessTrustProviders", redact_output=_redact_output
@@ -42059,7 +42061,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVirtualEdgeNetworkGatewayAllowedAdvertisements"),
         )
@@ -42156,7 +42158,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVirtualEdgeNetworkGatewayRoutes"),
         )
@@ -42253,7 +42255,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTableAssociations"),
         )
@@ -42530,7 +42532,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTableFib"),
         )
@@ -42635,7 +42637,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTableRib"),
         )
@@ -42740,7 +42742,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVirtualEdgeNetworkGatewayRouteTables"),
         )
@@ -43013,7 +43015,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualEdgeNetworkGateways")
         )
         input_: capo_ec2.types.describe_virtual_edge_network_gateways_request.DescribeVirtualEdgeNetworkGatewaysRequest = {}
@@ -43272,7 +43274,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVirtualEdgeNetworkRouteServerPeers"),
         )
@@ -43541,7 +43543,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVolumeAttribute")
         )
         input_: capo_ec2.types.describe_volume_attribute_request.DescribeVolumeAttributeRequest = {}
@@ -43619,7 +43621,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVolumes")
         )
         input_: capo_ec2.types.describe_volumes_request.DescribeVolumesRequest = {}
@@ -43942,7 +43944,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVolumesModifications")
         )
         input_: capo_ec2.types.describe_volumes_modifications_request.DescribeVolumesModificationsRequest = {}
@@ -44058,7 +44060,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVolumeStatus")
         )
         input_: capo_ec2.types.describe_volume_status_request.DescribeVolumeStatusRequest = {}
@@ -44160,7 +44162,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcAttribute")
         )
         input_: capo_ec2.types.describe_vpc_attribute_request.DescribeVpcAttributeRequest = {}
@@ -44220,7 +44222,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcBlockPublicAccessExclusions")
         )
         input_: capo_ec2.types.describe_vpc_block_public_access_exclusions_request.DescribeVpcBlockPublicAccessExclusionsRequest = {}
@@ -44272,7 +44274,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcBlockPublicAccessOptions")
         )
         input_: capo_ec2.types.describe_vpc_block_public_access_options_request.DescribeVpcBlockPublicAccessOptionsRequest = {}
@@ -44322,7 +44324,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcClassicLink")
         )
         input_: capo_ec2.types.describe_vpc_classic_link_request.DescribeVpcClassicLinkRequest = {}
@@ -44380,7 +44382,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcClassicLinkDnsSupport")
         )
         input_: capo_ec2.types.describe_vpc_classic_link_dns_support_request.DescribeVpcClassicLinkDnsSupportRequest = {}
@@ -44472,7 +44474,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEncryptionControls")
         )
         input_: capo_ec2.types.describe_vpc_encryption_controls_request.DescribeVpcEncryptionControlsRequest = {}
@@ -44536,7 +44538,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpointAssociations")
         )
         input_: capo_ec2.types.describe_vpc_endpoint_associations_request.DescribeVpcEndpointAssociationsRequest = {}
@@ -44598,7 +44600,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVpcEndpointConnectionNotifications"),
         )
@@ -44687,7 +44689,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpointConnections")
         )
         input_: capo_ec2.types.describe_vpc_endpoint_connections_request.DescribeVpcEndpointConnectionsRequest = {}
@@ -44773,7 +44775,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpoints")
         )
         input_: capo_ec2.types.describe_vpc_endpoints_request.DescribeVpcEndpointsRequest = {}
@@ -44865,7 +44867,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVpcEndpointServiceConfigurations"),
         )
@@ -44958,7 +44960,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpointServicePermissions")
         )
         input_: capo_ec2.types.describe_vpc_endpoint_service_permissions_request.DescribeVpcEndpointServicePermissionsRequest = {}
@@ -45054,7 +45056,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcEndpointServices")
         )
         input_: capo_ec2.types.describe_vpc_endpoint_services_request.DescribeVpcEndpointServicesRequest = {}
@@ -45120,7 +45122,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcPeeringConnections")
         )
         input_: capo_ec2.types.describe_vpc_peering_connections_request.DescribeVpcPeeringConnectionsRequest = {}
@@ -45356,7 +45358,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpcs")
         )
         input_: capo_ec2.types.describe_vpcs_request.DescribeVpcsRequest = {}
@@ -45570,7 +45572,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpnConcentrators")
         )
         input_: capo_ec2.types.describe_vpn_concentrators_request.DescribeVpnConcentratorsRequest = {}
@@ -45663,11 +45665,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.describe_vpn_connections_result
 
-            return capo_ec2.types.describe_vpn_connections_result.redact_sensitive(
+            return capo_ec2.types.describe_vpn_connections_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeVpnConnections", redact_output=_redact_output),
         )
@@ -45861,7 +45863,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVpnGateways")
         )
         input_: capo_ec2.types.describe_vpn_gateways_request.DescribeVpnGatewaysRequest = {}
@@ -45913,7 +45915,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachClassicLinkVpc")
         )
         input_: capo_ec2.types.detach_classic_link_vpc_request.DetachClassicLinkVpcRequest = {}
@@ -45965,7 +45967,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachImageWatermark")
         )
         input_: capo_ec2.types.detach_image_watermark_request.DetachImageWatermarkRequest = {}
@@ -46023,7 +46025,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachInternetGateway")
         )
         input_: capo_ec2.types.detach_internet_gateway_request.DetachInternetGatewayRequest = {}
@@ -46081,7 +46083,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachNetworkInterface")
         )
         input_: capo_ec2.types.detach_network_interface_request.DetachNetworkInterfaceRequest = {}
@@ -46144,11 +46146,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.detach_verified_access_trust_provider_result
 
-            return capo_ec2.types.detach_verified_access_trust_provider_result.redact_sensitive(
+            return capo_ec2.types.detach_verified_access_trust_provider_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DetachVerifiedAccessTrustProvider", redact_output=_redact_output
@@ -46220,7 +46222,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachVolume")
         )
         input_: capo_ec2.types.detach_volume_request.DetachVolumeRequest = {}
@@ -46274,7 +46276,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DetachVpnGateway")
         )
         input_: capo_ec2.types.detach_vpn_gateway_request.DetachVpnGatewayRequest = {}
@@ -46324,7 +46326,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAddressTransfer")
         )
         input_: capo_ec2.types.disable_address_transfer_request.DisableAddressTransferRequest = {}
@@ -46370,7 +46372,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAllowedImagesSettings")
         )
         input_: capo_ec2.types.disable_allowed_images_settings_request.DisableAllowedImagesSettingsRequest = {}
@@ -46424,7 +46426,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableApplicationStatusCheckSuppression"),
         )
@@ -46482,7 +46484,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableAwsNetworkPerformanceMetricSubscription"),
         )
@@ -46545,7 +46547,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAwsOrganizationsFeature")
         )
         input_: capo_ec2.types.disable_aws_organizations_feature_request.DisableAwsOrganizationsFeatureRequest = {}
@@ -46597,7 +46599,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableAwsOrganizationsManagement")
         )
         input_: capo_ec2.types.disable_aws_organizations_management_request.DisableAwsOrganizationsManagementRequest = {}
@@ -46643,7 +46645,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableCapacityManager")
         )
         input_: capo_ec2.types.disable_capacity_manager_request.DisableCapacityManagerRequest = {}
@@ -46690,7 +46692,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableEbsEncryptionByDefault")
         )
         input_: capo_ec2.types.disable_ebs_encryption_by_default_request.DisableEbsEncryptionByDefaultRequest = {}
@@ -46738,7 +46740,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableFastLaunch")
         )
         input_: capo_ec2.types.disable_fast_launch_request.DisableFastLaunchRequest = {}
@@ -46798,7 +46800,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableFastSnapshotRestores")
         )
         input_: capo_ec2.types.disable_fast_snapshot_restores_request.DisableFastSnapshotRestoresRequest = {}
@@ -46850,7 +46852,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableImage")
         )
         input_: capo_ec2.types.disable_image_request.DisableImageRequest = {}
@@ -46896,7 +46898,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableImageBlockPublicAccess")
         )
         input_: capo_ec2.types.disable_image_block_public_access_request.DisableImageBlockPublicAccessRequest = {}
@@ -46944,7 +46946,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableImageDeprecation")
         )
         input_: capo_ec2.types.disable_image_deprecation_request.DisableImageDeprecationRequest = {}
@@ -46992,7 +46994,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableImageDeregistrationProtection")
         )
         input_: capo_ec2.types.disable_image_deregistration_protection_request.DisableImageDeregistrationProtectionRequest = {}
@@ -47042,7 +47044,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableInstanceSqlHaStandbyDetections")
         )
         input_: capo_ec2.types.disable_instance_sql_ha_standby_detections_request.DisableInstanceSqlHaStandbyDetectionsRequest = {}
@@ -47090,7 +47092,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableIpamOrganizationAdminAccount")
         )
         input_: capo_ec2.types.disable_ipam_organization_admin_account_request.DisableIpamOrganizationAdminAccountRequest = {}
@@ -47140,7 +47142,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableIpamPolicy")
         )
         input_: capo_ec2.types.disable_ipam_policy_request.DisableIpamPolicyRequest = {}
@@ -47194,7 +47196,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableRouteServerPropagation")
         )
         input_: capo_ec2.types.disable_route_server_propagation_request.DisableRouteServerPropagationRequest = {}
@@ -47242,7 +47244,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableSerialConsoleAccess")
         )
         input_: capo_ec2.types.disable_serial_console_access_request.DisableSerialConsoleAccessRequest = {}
@@ -47286,7 +47288,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableSnapshotBlockPublicAccess")
         )
         input_: capo_ec2.types.disable_snapshot_block_public_access_request.DisableSnapshotBlockPublicAccessRequest = {}
@@ -47342,7 +47344,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisableTransitGatewayRouteTablePropagation"),
         )
@@ -47403,7 +47405,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableVgwRoutePropagation")
         )
         input_: capo_ec2.types.disable_vgw_route_propagation_request.DisableVgwRoutePropagationRequest = {}
@@ -47453,7 +47455,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableVpcClassicLink")
         )
         input_: capo_ec2.types.disable_vpc_classic_link_request.DisableVpcClassicLinkRequest = {}
@@ -47499,7 +47501,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableVpcClassicLinkDnsSupport")
         )
         input_: capo_ec2.types.disable_vpc_classic_link_dns_support_request.DisableVpcClassicLinkDnsSupportRequest = {}
@@ -47555,7 +47557,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateAddress")
         )
         input_: capo_ec2.types.disassociate_address_request.DisassociateAddressRequest = {}
@@ -47621,7 +47623,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateApplicationStatusCheck")
         )
         input_: capo_ec2.types.disassociate_application_status_check_request.DisassociateApplicationStatusCheckRequest = {}
@@ -47682,7 +47684,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateCapacityReservationBillingOwner"),
         )
@@ -47739,7 +47741,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateClientVpnTargetNetwork")
         )
         input_: capo_ec2.types.disassociate_client_vpn_target_network_request.DisassociateClientVpnTargetNetworkRequest = {}
@@ -47791,7 +47793,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateEnclaveCertificateIamRole")
         )
         input_: capo_ec2.types.disassociate_enclave_certificate_iam_role_request.DisassociateEnclaveCertificateIamRoleRequest = {}
@@ -47847,7 +47849,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateIamInstanceProfile")
         )
         input_: capo_ec2.types.disassociate_iam_instance_profile_request.DisassociateIamInstanceProfileRequest = {}
@@ -47899,7 +47901,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateInstanceEventWindow")
         )
         input_: capo_ec2.types.disassociate_instance_event_window_request.DisassociateInstanceEventWindowRequest = {}
@@ -47951,7 +47953,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateIpamByoasn")
         )
         input_: capo_ec2.types.disassociate_ipam_byoasn_request.DisassociateIpamByoasnRequest = {}
@@ -48003,7 +48005,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateIpamResourceDiscovery")
         )
         input_: capo_ec2.types.disassociate_ipam_resource_discovery_request.DisassociateIpamResourceDiscoveryRequest = {}
@@ -48055,7 +48057,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateKmsKeyId")
         )
         input_: capo_ec2.types.disassociate_kms_key_id_request.DisassociateKmsKeyIdRequest = {}
@@ -48113,7 +48115,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateNatGatewayAddress")
         )
         input_: capo_ec2.types.disassociate_nat_gateway_address_request.DisassociateNatGatewayAddressRequest = {}
@@ -48167,7 +48169,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateNetworkingFlexCostAllocationPolicy"),
         )
@@ -48222,7 +48224,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateRouteServer")
         )
         input_: capo_ec2.types.disassociate_route_server_request.DisassociateRouteServerRequest = {}
@@ -48278,7 +48280,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateRouteTable")
         )
         input_: capo_ec2.types.disassociate_route_table_request.DisassociateRouteTableRequest = {}
@@ -48330,7 +48332,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSecurityGroupVpc")
         )
         input_: capo_ec2.types.disassociate_security_group_vpc_request.DisassociateSecurityGroupVpcRequest = {}
@@ -48380,7 +48382,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateSubnetCidrBlock")
         )
         input_: capo_ec2.types.disassociate_subnet_cidr_block_request.DisassociateSubnetCidrBlockRequest = {}
@@ -48436,7 +48438,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DisassociateTransitGatewayMulticastDomain"),
         )
@@ -48497,7 +48499,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateTransitGatewayPolicyTable")
         )
         input_: capo_ec2.types.disassociate_transit_gateway_policy_table_request.DisassociateTransitGatewayPolicyTableRequest = {}
@@ -48553,7 +48555,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateTransitGatewayRouteTable")
         )
         input_: capo_ec2.types.disassociate_transit_gateway_route_table_request.DisassociateTransitGatewayRouteTableRequest = {}
@@ -48607,7 +48609,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateTrunkInterface")
         )
         input_: capo_ec2.types.disassociate_trunk_interface_request.DisassociateTrunkInterfaceRequest = {}
@@ -48658,7 +48660,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateVpcCidrBlock")
         )
         input_: capo_ec2.types.disassociate_vpc_cidr_block_request.DisassociateVpcCidrBlockRequest = {}
@@ -48706,7 +48708,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAddressTransfer")
         )
         input_: capo_ec2.types.enable_address_transfer_request.EnableAddressTransferRequest = {}
@@ -48758,7 +48760,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAllowedImagesSettings")
         )
         input_: capo_ec2.types.enable_allowed_images_settings_request.EnableAllowedImagesSettingsRequest = {}
@@ -48816,7 +48818,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableApplicationStatusCheckSuppression"),
         )
@@ -48876,7 +48878,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableAwsNetworkPerformanceMetricSubscription"),
         )
@@ -48939,7 +48941,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAwsOrganizationsFeature")
         )
         input_: capo_ec2.types.enable_aws_organizations_feature_request.EnableAwsOrganizationsFeatureRequest = {}
@@ -48995,7 +48997,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableAwsOrganizationsManagement")
         )
         input_: capo_ec2.types.enable_aws_organizations_management_request.EnableAwsOrganizationsManagementRequest = {}
@@ -49045,7 +49047,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableCapacityManager")
         )
         input_: capo_ec2.types.enable_capacity_manager_request.EnableCapacityManagerRequest = {}
@@ -49094,7 +49096,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableEbsEncryptionByDefault")
         )
         input_: capo_ec2.types.enable_ebs_encryption_by_default_request.EnableEbsEncryptionByDefaultRequest = {}
@@ -49152,7 +49154,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableFastLaunch")
         )
         input_: capo_ec2.types.enable_fast_launch_request.EnableFastLaunchRequest = {}
@@ -49218,7 +49220,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableFastSnapshotRestores")
         )
         input_: capo_ec2.types.enable_fast_snapshot_restores_request.EnableFastSnapshotRestoresRequest = {}
@@ -49268,7 +49270,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableImage")
         )
         input_: capo_ec2.types.enable_image_request.EnableImageRequest = {}
@@ -49318,7 +49320,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableImageBlockPublicAccess")
         )
         input_: capo_ec2.types.enable_image_block_public_access_request.EnableImageBlockPublicAccessRequest = {}
@@ -49370,7 +49372,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableImageDeprecation")
         )
         input_: capo_ec2.types.enable_image_deprecation_request.EnableImageDeprecationRequest = {}
@@ -49422,7 +49424,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableImageDeregistrationProtection")
         )
         input_: capo_ec2.types.enable_image_deregistration_protection_request.EnableImageDeregistrationProtectionRequest = {}
@@ -49476,7 +49478,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableInstanceSqlHaStandbyDetections")
         )
         input_: capo_ec2.types.enable_instance_sql_ha_standby_detections_request.EnableInstanceSqlHaStandbyDetectionsRequest = {}
@@ -49540,7 +49542,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableIpamInternetRegistryAssociation")
         )
         input_: capo_ec2.types.enable_ipam_internet_registry_association_request.EnableIpamInternetRegistryAssociationRequest = {}
@@ -49603,7 +49605,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableIpamOrganizationAdminAccount")
         )
         input_: capo_ec2.types.enable_ipam_organization_admin_account_request.EnableIpamOrganizationAdminAccountRequest = {}
@@ -49653,7 +49655,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableIpamPolicy")
         )
         input_: capo_ec2.types.enable_ipam_policy_request.EnableIpamPolicyRequest = {}
@@ -49701,7 +49703,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableReachabilityAnalyzerOrganizationSharing"),
         )
@@ -49752,7 +49754,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableRouteServerPropagation")
         )
         input_: capo_ec2.types.enable_route_server_propagation_request.EnableRouteServerPropagationRequest = {}
@@ -49800,7 +49802,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSerialConsoleAccess")
         )
         input_: capo_ec2.types.enable_serial_console_access_request.EnableSerialConsoleAccessRequest = {}
@@ -49848,7 +49850,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableSnapshotBlockPublicAccess")
         )
         input_: capo_ec2.types.enable_snapshot_block_public_access_request.EnableSnapshotBlockPublicAccessRequest = {}
@@ -49906,7 +49908,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("EnableTransitGatewayRouteTablePropagation"),
         )
@@ -49967,7 +49969,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableVgwRoutePropagation")
         )
         input_: capo_ec2.types.enable_vgw_route_propagation_request.EnableVgwRoutePropagationRequest = {}
@@ -50021,7 +50023,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableVolumeIO")
         )
         input_: capo_ec2.types.enable_volume_io_request.EnableVolumeIORequest = {}
@@ -50069,7 +50071,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableVpcClassicLink")
         )
         input_: capo_ec2.types.enable_vpc_classic_link_request.EnableVpcClassicLinkRequest = {}
@@ -50115,7 +50117,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableVpcClassicLinkDnsSupport")
         )
         input_: capo_ec2.types.enable_vpc_classic_link_dns_support_request.EnableVpcClassicLinkDnsSupportRequest = {}
@@ -50163,7 +50165,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ExportClientVpnClientCertificateRevocationList"),
         )
@@ -50214,7 +50216,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportClientVpnClientConfiguration")
         )
         input_: capo_ec2.types.export_client_vpn_client_configuration_request.ExportClientVpnClientConfigurationRequest = {}
@@ -50278,7 +50280,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportImage")
         )
         input_: capo_ec2.types.export_image_request.ExportImageRequest = {}
@@ -50345,7 +50347,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportTransitGatewayRoutes")
         )
         input_: capo_ec2.types.export_transit_gateway_routes_request.ExportTransitGatewayRoutesRequest = {}
@@ -50404,11 +50406,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.export_verified_access_instance_client_configuration_result
 
-            return capo_ec2.types.export_verified_access_instance_client_configuration_result.redact_sensitive(
+            return capo_ec2.types.export_verified_access_instance_client_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ExportVerifiedAccessInstanceClientConfiguration",
@@ -50472,7 +50474,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("FailoverVolumes")
         )
         input_: capo_ec2.types.failover_volumes_request.FailoverVolumesRequest = {}
@@ -50532,7 +50534,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetActiveVpnTunnelStatus")
         )
         input_: capo_ec2.types.get_active_vpn_tunnel_status_request.GetActiveVpnTunnelStatusRequest = {}
@@ -50580,7 +50582,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAllowedImagesSettings")
         )
         input_: capo_ec2.types.get_allowed_images_settings_request.GetAllowedImagesSettingsRequest = {}
@@ -50626,7 +50628,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAssociatedEnclaveCertificateIamRoles"),
         )
@@ -50681,7 +50683,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssociatedIpv6PoolCidrs")
         )
         input_: capo_ec2.types.get_associated_ipv6_pool_cidrs_request.GetAssociatedIpv6PoolCidrsRequest = {}
@@ -50773,7 +50775,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAwsNetworkPerformanceData")
         )
         input_: capo_ec2.types.get_aws_network_performance_data_request.GetAwsNetworkPerformanceDataRequest = {}
@@ -50871,7 +50873,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAwsOrganizationsFeatureState")
         )
         input_: capo_ec2.types.get_aws_organizations_feature_state_request.GetAwsOrganizationsFeatureStateRequest = {}
@@ -50917,7 +50919,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityManagerAttributes")
         )
         input_: capo_ec2.types.get_capacity_manager_attributes_request.GetCapacityManagerAttributesRequest = {}
@@ -50983,7 +50985,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityManagerMetricData")
         )
         input_: capo_ec2.types.get_capacity_manager_metric_data_request.GetCapacityManagerMetricDataRequest = {}
@@ -51105,7 +51107,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityManagerMetricDimensions")
         )
         input_: capo_ec2.types.get_capacity_manager_metric_dimensions_request.GetCapacityManagerMetricDimensionsRequest = {}
@@ -51209,7 +51211,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityManagerMonitoredTagKeys")
         )
         input_: capo_ec2.types.get_capacity_manager_monitored_tag_keys_request.GetCapacityManagerMonitoredTagKeysRequest = {}
@@ -51305,7 +51307,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityManagerSupportabilityScores")
         )
         input_: capo_ec2.types.get_capacity_manager_supportability_scores_request.GetCapacityManagerSupportabilityScoresRequest = {}
@@ -51373,7 +51375,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCapacityReservationUsage")
         )
         input_: capo_ec2.types.get_capacity_reservation_usage_request.GetCapacityReservationUsageRequest = {}
@@ -51427,7 +51429,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetClientVpnEndpointAuthorizationPolicy"),
         )
@@ -51484,7 +51486,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetCoipPoolUsage")
         )
         input_: capo_ec2.types.get_coip_pool_usage_request.GetCoipPoolUsageRequest = {}
@@ -51546,7 +51548,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConsoleOutput")
         )
         input_: capo_ec2.types.get_console_output_request.GetConsoleOutputRequest = {}
@@ -51598,7 +51600,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConsoleScreenshot")
         )
         input_: capo_ec2.types.get_console_screenshot_request.GetConsoleScreenshotRequest = {}
@@ -51650,7 +51652,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDeclarativePoliciesReportSummary")
         )
         input_: capo_ec2.types.get_declarative_policies_report_summary_request.GetDeclarativePoliciesReportSummaryRequest = {}
@@ -51700,7 +51702,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDefaultCreditSpecification")
         )
         input_: capo_ec2.types.get_default_credit_specification_request.GetDefaultCreditSpecificationRequest = {}
@@ -51746,7 +51748,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEbsDefaultKmsKeyId")
         )
         input_: capo_ec2.types.get_ebs_default_kms_key_id_request.GetEbsDefaultKmsKeyIdRequest = {}
@@ -51790,7 +51792,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEbsEncryptionByDefault")
         )
         input_: capo_ec2.types.get_ebs_encryption_by_default_request.GetEbsEncryptionByDefaultRequest = {}
@@ -51834,7 +51836,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEnabledIpamPolicy")
         )
         input_: capo_ec2.types.get_enabled_ipam_policy_request.GetEnabledIpamPolicyRequest = {}
@@ -51888,7 +51890,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFlowLogsIntegrationTemplate")
         )
         input_: capo_ec2.types.get_flow_logs_integration_template_request.GetFlowLogsIntegrationTemplateRequest = {}
@@ -51950,7 +51952,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGroupsForCapacityReservation")
         )
         input_: capo_ec2.types.get_groups_for_capacity_reservation_request.GetGroupsForCapacityReservationRequest = {}
@@ -52034,7 +52036,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHostReservationPurchasePreview")
         )
         input_: capo_ec2.types.get_host_reservation_purchase_preview_request.GetHostReservationPurchasePreviewRequest = {}
@@ -52082,7 +52084,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImageAncestry")
         )
         input_: capo_ec2.types.get_image_ancestry_request.GetImageAncestryRequest = {}
@@ -52128,7 +52130,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImageBlockPublicAccessState")
         )
         input_: capo_ec2.types.get_image_block_public_access_state_request.GetImageBlockPublicAccessStateRequest = {}
@@ -52180,7 +52182,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImageFindings")
         )
         input_: capo_ec2.types.get_image_findings_request.GetImageFindingsRequest = {}
@@ -52258,7 +52260,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetInstanceMetadataDefaults")
         )
         input_: capo_ec2.types.get_instance_metadata_defaults_request.GetInstanceMetadataDefaultsRequest = {}
@@ -52313,11 +52315,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.get_instance_tpm_ek_pub_result
 
-            return capo_ec2.types.get_instance_tpm_ek_pub_result.redact_sensitive(
+            return capo_ec2.types.get_instance_tpm_ek_pub_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetInstanceTpmEkPub", redact_output=_redact_output),
         )
@@ -52386,7 +52388,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetInstanceTypesFromInstanceRequirements"),
         )
@@ -52488,9 +52490,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.get_instance_uefi_data_result
 
-            return capo_ec2.types.get_instance_uefi_data_result.redact_sensitive(output)
+            return capo_ec2.types.get_instance_uefi_data_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetInstanceUefiData", redact_output=_redact_output),
         )
@@ -52557,7 +52561,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamAddressHistory")
         )
         input_: capo_ec2.types.get_ipam_address_history_request.GetIpamAddressHistoryRequest = {}
@@ -52669,7 +52673,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamDiscoveredAccounts")
         )
         input_: capo_ec2.types.get_ipam_discovered_accounts_request.GetIpamDiscoveredAccountsRequest = {}
@@ -52767,7 +52771,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamDiscoveredPublicAddresses")
         )
         input_: capo_ec2.types.get_ipam_discovered_public_addresses_request.GetIpamDiscoveredPublicAddressesRequest = {}
@@ -52833,7 +52837,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamDiscoveredResourceCidrs")
         )
         input_: capo_ec2.types.get_ipam_discovered_resource_cidrs_request.GetIpamDiscoveredResourceCidrsRequest = {}
@@ -52933,7 +52937,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamDiscoveredRoutes")
         )
         input_: capo_ec2.types.get_ipam_discovered_routes_request.GetIpamDiscoveredRoutesRequest = {}
@@ -52997,7 +53001,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamInternetRegistryAssociationAsns")
         )
         input_: capo_ec2.types.get_ipam_internet_registry_association_asns_request.GetIpamInternetRegistryAssociationAsnsRequest = {}
@@ -53061,7 +53065,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIpamInternetRegistryAssociationCidrs"),
         )
@@ -53130,7 +53134,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamPolicyAllocationRules")
         )
         input_: capo_ec2.types.get_ipam_policy_allocation_rules_request.GetIpamPolicyAllocationRulesRequest = {}
@@ -53194,7 +53198,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamPolicyOrganizationTargets")
         )
         input_: capo_ec2.types.get_ipam_policy_organization_targets_request.GetIpamPolicyOrganizationTargetsRequest = {}
@@ -53260,7 +53264,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamPoolAllocations")
         )
         input_: capo_ec2.types.get_ipam_pool_allocations_request.GetIpamPoolAllocationsRequest = {}
@@ -53356,7 +53360,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamPoolCidrs")
         )
         input_: capo_ec2.types.get_ipam_pool_cidrs_request.GetIpamPoolCidrsRequest = {}
@@ -53446,7 +53450,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamPrefixListResolverRules")
         )
         input_: capo_ec2.types.get_ipam_prefix_list_resolver_rules_request.GetIpamPrefixListResolverRulesRequest = {}
@@ -53538,7 +53542,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetIpamPrefixListResolverVersionEntries"),
         )
@@ -53637,7 +53641,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamPrefixListResolverVersions")
         )
         input_: capo_ec2.types.get_ipam_prefix_list_resolver_versions_request.GetIpamPrefixListResolverVersionsRequest = {}
@@ -53749,7 +53753,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamResourceCidrs")
         )
         input_: capo_ec2.types.get_ipam_resource_cidrs_request.GetIpamResourceCidrsRequest = {}
@@ -53863,7 +53867,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamRouteOriginAuthorizations")
         )
         input_: capo_ec2.types.get_ipam_route_origin_authorizations_request.GetIpamRouteOriginAuthorizationsRequest = {}
@@ -53925,7 +53929,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamRouteProtectionFindings")
         )
         input_: capo_ec2.types.get_ipam_route_protection_findings_request.GetIpamRouteProtectionFindingsRequest = {}
@@ -53999,7 +54003,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamRoutingPolicyRegistrationDeltas")
         )
         input_: capo_ec2.types.get_ipam_routing_policy_registration_deltas_request.GetIpamRoutingPolicyRegistrationDeltasRequest = {}
@@ -54069,7 +54073,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIpamRoutingPolicyRegistrations")
         )
         input_: capo_ec2.types.get_ipam_routing_policy_registrations_request.GetIpamRoutingPolicyRegistrationsRequest = {}
@@ -54136,11 +54140,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.get_launch_template_data_result
 
-            return capo_ec2.types.get_launch_template_data_result.redact_sensitive(
+            return capo_ec2.types.get_launch_template_data_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetLaunchTemplateData", redact_output=_redact_output),
         )
@@ -54197,7 +54201,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedPrefixListAssociations")
         )
         input_: capo_ec2.types.get_managed_prefix_list_associations_request.GetManagedPrefixListAssociationsRequest = {}
@@ -54289,7 +54293,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedPrefixListEntries")
         )
         input_: capo_ec2.types.get_managed_prefix_list_entries_request.GetManagedPrefixListEntriesRequest = {}
@@ -54373,7 +54377,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetManagedResourceVisibility")
         )
         input_: capo_ec2.types.get_managed_resource_visibility_request.GetManagedResourceVisibilityRequest = {}
@@ -54425,7 +54429,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNetworkingFlexCostAllocationPolicyVersions"),
         )
@@ -54484,7 +54488,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetNetworkInsightsAccessScopeAnalysisFindings"),
         )
@@ -54571,7 +54575,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetNetworkInsightsAccessScopeContent")
         )
         input_: capo_ec2.types.get_network_insights_access_scope_content_request.GetNetworkInsightsAccessScopeContentRequest = {}
@@ -54626,9 +54630,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.get_password_data_result
 
-            return capo_ec2.types.get_password_data_result.redact_sensitive(output)
+            return capo_ec2.types.get_password_data_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPasswordData", redact_output=_redact_output),
         )
@@ -54734,7 +54738,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetReservedInstancesExchangeQuote")
         )
         input_: capo_ec2.types.get_reserved_instances_exchange_quote_request.GetReservedInstancesExchangeQuoteRequest = {}
@@ -54786,7 +54790,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouteServerAssociations")
         )
         input_: capo_ec2.types.get_route_server_associations_request.GetRouteServerAssociationsRequest = {}
@@ -54838,7 +54842,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouteServerPropagations")
         )
         input_: capo_ec2.types.get_route_server_propagations_request.GetRouteServerPropagationsRequest = {}
@@ -54898,7 +54902,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRouteServerRoutingDatabase")
         )
         input_: capo_ec2.types.get_route_server_routing_database_request.GetRouteServerRoutingDatabaseRequest = {}
@@ -54960,7 +54964,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSecurityGroupsForVpc")
         )
         input_: capo_ec2.types.get_security_groups_for_vpc_request.GetSecurityGroupsForVpcRequest = {}
@@ -55042,7 +55046,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSerialConsoleAccessStatus")
         )
         input_: capo_ec2.types.get_serial_console_access_status_request.GetSerialConsoleAccessStatusRequest = {}
@@ -55086,7 +55090,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSnapshotBlockPublicAccessState")
         )
         input_: capo_ec2.types.get_snapshot_block_public_access_state_request.GetSnapshotBlockPublicAccessStateRequest = {}
@@ -55156,7 +55160,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSpotPlacementScores")
         )
         input_: capo_ec2.types.get_spot_placement_scores_request.GetSpotPlacementScoresRequest = {}
@@ -55276,7 +55280,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSubnetCidrReservations")
         )
         input_: capo_ec2.types.get_subnet_cidr_reservations_request.GetSubnetCidrReservationsRequest = {}
@@ -55332,7 +55336,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTransitGatewayAttachmentNatConfiguration"),
         )
@@ -55391,7 +55395,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTransitGatewayAttachmentPropagations"),
         )
@@ -55490,7 +55494,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransitGatewayMeteringPolicyEntries")
         )
         input_: capo_ec2.types.get_transit_gateway_metering_policy_entries_request.GetTransitGatewayMeteringPolicyEntriesRequest = {}
@@ -55556,7 +55560,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTransitGatewayMulticastDomainAssociations"),
         )
@@ -55655,7 +55659,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTransitGatewayPolicyTableAssociations"),
         )
@@ -55752,7 +55756,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransitGatewayPolicyTableEntries")
         )
         input_: capo_ec2.types.get_transit_gateway_policy_table_entries_request.GetTransitGatewayPolicyTableEntriesRequest = {}
@@ -55848,7 +55852,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTransitGatewayPrefixListReferences")
         )
         input_: capo_ec2.types.get_transit_gateway_prefix_list_references_request.GetTransitGatewayPrefixListReferencesRequest = {}
@@ -55946,7 +55950,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTransitGatewayRouteTableAssociations"),
         )
@@ -56043,7 +56047,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetTransitGatewayRouteTablePropagations"),
         )
@@ -56134,7 +56138,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVerifiedAccessEndpointPolicy")
         )
         input_: capo_ec2.types.get_verified_access_endpoint_policy_request.GetVerifiedAccessEndpointPolicyRequest = {}
@@ -56190,7 +56194,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVerifiedAccessEndpointTargets")
         )
         input_: capo_ec2.types.get_verified_access_endpoint_targets_request.GetVerifiedAccessEndpointTargetsRequest = {}
@@ -56244,7 +56248,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVerifiedAccessGroupPolicy")
         )
         input_: capo_ec2.types.get_verified_access_group_policy_request.GetVerifiedAccessGroupPolicyRequest = {}
@@ -56298,7 +56302,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetVpcResourcesBlockingEncryptionEnforcement"),
         )
@@ -56366,11 +56370,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.get_vpn_connection_device_sample_configuration_result
 
-            return capo_ec2.types.get_vpn_connection_device_sample_configuration_result.redact_sensitive(
+            return capo_ec2.types.get_vpn_connection_device_sample_configuration_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "GetVpnConnectionDeviceSampleConfiguration",
@@ -56430,7 +56434,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpnConnectionDeviceTypes")
         )
         input_: capo_ec2.types.get_vpn_connection_device_types_request.GetVpnConnectionDeviceTypesRequest = {}
@@ -56508,7 +56512,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetVpnTunnelReplacementStatus")
         )
         input_: capo_ec2.types.get_vpn_tunnel_replacement_status_request.GetVpnTunnelReplacementStatusRequest = {}
@@ -56562,7 +56566,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ImportClientVpnClientCertificateRevocationList"),
         )
@@ -56650,16 +56654,16 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.import_image_request
 
-            return capo_ec2.types.import_image_request.redact_sensitive(input_)
+            return capo_ec2.types.import_image_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ec2.types.import_image_result.ImportImageResult",
         ) -> dict[str, Any]:
             import capo_ec2.types.import_image_result
 
-            return capo_ec2.types.import_image_result.redact_sensitive(output)
+            return capo_ec2.types.import_image_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportImage", redact_input=_redact_input, redact_output=_redact_output
@@ -56751,16 +56755,16 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.import_instance_request
 
-            return capo_ec2.types.import_instance_request.redact_sensitive(input_)
+            return capo_ec2.types.import_instance_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ec2.types.import_instance_result.ImportInstanceResult",
         ) -> dict[str, Any]:
             import capo_ec2.types.import_instance_result
 
-            return capo_ec2.types.import_instance_result.redact_sensitive(output)
+            return capo_ec2.types.import_instance_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportInstance",
@@ -56825,7 +56829,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportKeyPair")
         )
         input_: capo_ec2.types.import_key_pair_request.ImportKeyPairRequest = {}
@@ -56900,16 +56904,16 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.import_snapshot_request
 
-            return capo_ec2.types.import_snapshot_request.redact_sensitive(input_)
+            return capo_ec2.types.import_snapshot_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ec2.types.import_snapshot_result.ImportSnapshotResult",
         ) -> dict[str, Any]:
             import capo_ec2.types.import_snapshot_result
 
-            return capo_ec2.types.import_snapshot_result.redact_sensitive(output)
+            return capo_ec2.types.import_snapshot_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportSnapshot",
@@ -56991,16 +56995,16 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.import_volume_request
 
-            return capo_ec2.types.import_volume_request.redact_sensitive(input_)
+            return capo_ec2.types.import_volume_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_ec2.types.import_volume_result.ImportVolumeResult",
         ) -> dict[str, Any]:
             import capo_ec2.types.import_volume_result
 
-            return capo_ec2.types.import_volume_result.redact_sensitive(output)
+            return capo_ec2.types.import_volume_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ImportVolume", redact_input=_redact_input, redact_output=_redact_output
@@ -57069,7 +57073,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListImagesInRecycleBin")
         )
         input_: capo_ec2.types.list_images_in_recycle_bin_request.ListImagesInRecycleBinRequest = {}
@@ -57159,7 +57163,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSnapshotsInRecycleBin")
         )
         input_: capo_ec2.types.list_snapshots_in_recycle_bin_request.ListSnapshotsInRecycleBinRequest = {}
@@ -57247,7 +57251,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVolumesInRecycleBin")
         )
         input_: capo_ec2.types.list_volumes_in_recycle_bin_request.ListVolumesInRecycleBinRequest = {}
@@ -57313,7 +57317,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("LockSnapshot")
         )
         input_: capo_ec2.types.lock_snapshot_request.LockSnapshotRequest = {}
@@ -57411,7 +57415,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyAccountVpcEncryptionControl")
         )
         input_: capo_ec2.types.modify_account_vpc_encryption_control_request.ModifyAccountVpcEncryptionControlRequest = {}
@@ -57481,7 +57485,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyAddressAttribute")
         )
         input_: capo_ec2.types.modify_address_attribute_request.ModifyAddressAttributeRequest = {}
@@ -57577,7 +57581,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyApplicationStatusCheck")
         )
         input_: capo_ec2.types.modify_application_status_check_request.ModifyApplicationStatusCheckRequest = {}
@@ -57662,7 +57666,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyAvailabilityZoneGroup")
         )
         input_: capo_ec2.types.modify_availability_zone_group_request.ModifyAvailabilityZoneGroupRequest = {}
@@ -57738,7 +57742,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCapacityReservation")
         )
         input_: capo_ec2.types.modify_capacity_reservation_request.ModifyCapacityReservationRequest = {}
@@ -57814,7 +57818,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyCapacityReservationFleet")
         )
         input_: capo_ec2.types.modify_capacity_reservation_fleet_request.ModifyCapacityReservationFleetRequest = {}
@@ -57924,7 +57928,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyClientVpnEndpoint")
         )
         input_: capo_ec2.types.modify_client_vpn_endpoint_request.ModifyClientVpnEndpointRequest = {}
@@ -58018,7 +58022,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyClientVpnEndpointAuthorizationPolicy"),
         )
@@ -58080,7 +58084,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyDefaultCreditSpecification")
         )
         input_: capo_ec2.types.modify_default_credit_specification_request.ModifyDefaultCreditSpecificationRequest = {}
@@ -58130,7 +58134,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyEbsDefaultKmsKeyId")
         )
         input_: capo_ec2.types.modify_ebs_default_kms_key_id_request.ModifyEbsDefaultKmsKeyIdRequest = {}
@@ -58195,9 +58199,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_fleet_request
 
-            return capo_ec2.types.modify_fleet_request.redact_sensitive(input_)
+            return capo_ec2.types.modify_fleet_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyFleet", redact_input=_redact_input),
         )
@@ -58282,7 +58286,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyFpgaImageAttribute")
         )
         input_: capo_ec2.types.modify_fpga_image_attribute_request.ModifyFpgaImageAttributeRequest = {}
@@ -58356,7 +58360,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyHosts")
         )
         input_: capo_ec2.types.modify_hosts_request.ModifyHostsRequest = {}
@@ -58412,7 +58416,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIdentityIdFormat")
         )
         input_: capo_ec2.types.modify_identity_id_format_request.ModifyIdentityIdFormatRequest = {}
@@ -58460,7 +58464,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIdFormat")
         )
         input_: capo_ec2.types.modify_id_format_request.ModifyIdFormatRequest = {}
@@ -58550,7 +58554,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyImageAttribute")
         )
         input_: capo_ec2.types.modify_image_attribute_request.ModifyImageAttributeRequest = {}
@@ -58691,11 +58695,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_instance_attribute_request
 
-            return capo_ec2.types.modify_instance_attribute_request.redact_sensitive(
+            return capo_ec2.types.modify_instance_attribute_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyInstanceAttribute", redact_input=_redact_input),
         )
@@ -58782,7 +58786,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyInstanceCapacityReservationAttributes"),
         )
@@ -58847,7 +58851,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceConnectEndpoint")
         )
         input_: capo_ec2.types.modify_instance_connect_endpoint_request.ModifyInstanceConnectEndpointRequest = {}
@@ -58909,7 +58913,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceCpuOptions")
         )
         input_: capo_ec2.types.modify_instance_cpu_options_request.ModifyInstanceCpuOptionsRequest = {}
@@ -58967,7 +58971,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceCreditSpecification")
         )
         input_: capo_ec2.types.modify_instance_credit_specification_request.ModifyInstanceCreditSpecificationRequest = {}
@@ -59021,7 +59025,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceEventStartTime")
         )
         input_: capo_ec2.types.modify_instance_event_start_time_request.ModifyInstanceEventStartTimeRequest = {}
@@ -59085,7 +59089,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceEventWindow")
         )
         input_: capo_ec2.types.modify_instance_event_window_request.ModifyInstanceEventWindowRequest = {}
@@ -59147,7 +59151,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceMaintenanceOptions")
         )
         input_: capo_ec2.types.modify_instance_maintenance_options_request.ModifyInstanceMaintenanceOptionsRequest = {}
@@ -59217,7 +59221,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceMetadataDefaults")
         )
         input_: capo_ec2.types.modify_instance_metadata_defaults_request.ModifyInstanceMetadataDefaultsRequest = {}
@@ -59291,7 +59295,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstanceMetadataOptions")
         )
         input_: capo_ec2.types.modify_instance_metadata_options_request.ModifyInstanceMetadataOptionsRequest = {}
@@ -59353,7 +59357,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyInstanceNetworkPerformanceOptions"),
         )
@@ -59420,7 +59424,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyInstancePlacement")
         )
         input_: capo_ec2.types.modify_instance_placement_request.ModifyInstancePlacementRequest = {}
@@ -59496,7 +59500,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpam")
         )
         input_: capo_ec2.types.modify_ipam_request.ModifyIpamRequest = {}
@@ -59566,7 +59570,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamPolicyAllocationRules")
         )
         input_: capo_ec2.types.modify_ipam_policy_allocation_rules_request.ModifyIpamPolicyAllocationRulesRequest = {}
@@ -59648,7 +59652,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamPool")
         )
         input_: capo_ec2.types.modify_ipam_pool_request.ModifyIpamPoolRequest = {}
@@ -59720,7 +59724,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamPoolAllocation")
         )
         input_: capo_ec2.types.modify_ipam_pool_allocation_request.ModifyIpamPoolAllocationRequest = {}
@@ -59778,7 +59782,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamPrefixListResolver")
         )
         input_: capo_ec2.types.modify_ipam_prefix_list_resolver_request.ModifyIpamPrefixListResolverRequest = {}
@@ -59840,7 +59844,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamPrefixListResolverTarget")
         )
         input_: capo_ec2.types.modify_ipam_prefix_list_resolver_target_request.ModifyIpamPrefixListResolverTargetRequest = {}
@@ -59911,7 +59915,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamResourceCidr")
         )
         input_: capo_ec2.types.modify_ipam_resource_cidr_request.ModifyIpamResourceCidrRequest = {}
@@ -59989,7 +59993,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamResourceDiscovery")
         )
         input_: capo_ec2.types.modify_ipam_resource_discovery_request.ModifyIpamResourceDiscoveryRequest = {}
@@ -60071,7 +60075,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamRoutingPolicyRegistration")
         )
         input_: capo_ec2.types.modify_ipam_routing_policy_registration_request.ModifyIpamRoutingPolicyRegistrationRequest = {}
@@ -60148,7 +60152,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyIpamScope")
         )
         input_: capo_ec2.types.modify_ipam_scope_request.ModifyIpamScopeRequest = {}
@@ -60222,7 +60226,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyLaunchTemplate")
         )
         input_: capo_ec2.types.modify_launch_template_request.ModifyLaunchTemplateRequest = {}
@@ -60295,7 +60299,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyLocalGatewayRoute")
         )
         input_: capo_ec2.types.modify_local_gateway_route_request.ModifyLocalGatewayRouteRequest = {}
@@ -60375,7 +60379,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyManagedPrefixList")
         )
         input_: capo_ec2.types.modify_managed_prefix_list_request.ModifyManagedPrefixListRequest = {}
@@ -60439,7 +60443,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyManagedResourceVisibility")
         )
         input_: capo_ec2.types.modify_managed_resource_visibility_request.ModifyManagedResourceVisibilityRequest = {}
@@ -60493,7 +60497,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyMetricCategory")
         )
         input_: capo_ec2.types.modify_metric_category_request.ModifyMetricCategoryRequest = {}
@@ -60563,7 +60567,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyNetworkingFlexCostAllocationPolicy"),
         )
@@ -60673,7 +60677,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyNetworkInterfaceAttribute")
         )
         input_: capo_ec2.types.modify_network_interface_attribute_request.ModifyNetworkInterfaceAttributeRequest = {}
@@ -60753,7 +60757,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyPrivateDnsNameOptions")
         )
         input_: capo_ec2.types.modify_private_dns_name_options_request.ModifyPrivateDnsNameOptionsRequest = {}
@@ -60817,7 +60821,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyPublicIpDnsNameOptions")
         )
         input_: capo_ec2.types.modify_public_ip_dns_name_options_request.ModifyPublicIpDnsNameOptionsRequest = {}
@@ -60875,7 +60879,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyReservedInstances")
         )
         input_: capo_ec2.types.modify_reserved_instances_request.ModifyReservedInstancesRequest = {}
@@ -60935,7 +60939,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyRouteServer")
         )
         input_: capo_ec2.types.modify_route_server_request.ModifyRouteServerRequest = {}
@@ -60991,7 +60995,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySecurityGroupAttribute")
         )
         input_: capo_ec2.types.modify_security_group_attribute_request.ModifySecurityGroupAttributeRequest = {}
@@ -61045,7 +61049,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySecurityGroupRules")
         )
         input_: capo_ec2.types.modify_security_group_rules_request.ModifySecurityGroupRulesRequest = {}
@@ -61121,7 +61125,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySnapshotAttribute")
         )
         input_: capo_ec2.types.modify_snapshot_attribute_request.ModifySnapshotAttributeRequest = {}
@@ -61183,7 +61187,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySnapshotTier")
         )
         input_: capo_ec2.types.modify_snapshot_tier_request.ModifySnapshotTierRequest = {}
@@ -61253,7 +61257,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySpotFleetRequest")
         )
         input_: capo_ec2.types.modify_spot_fleet_request_request.ModifySpotFleetRequestRequest = {}
@@ -61351,7 +61355,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifySubnetAttribute")
         )
         input_: capo_ec2.types.modify_subnet_attribute_request.ModifySubnetAttributeRequest = {}
@@ -61433,7 +61437,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyTrafficMirrorFilterNetworkServices"),
         )
@@ -61518,7 +61522,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTrafficMirrorFilterRule")
         )
         input_: capo_ec2.types.modify_traffic_mirror_filter_rule_request.ModifyTrafficMirrorFilterRuleRequest = {}
@@ -61608,7 +61612,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTrafficMirrorSession")
         )
         input_: capo_ec2.types.modify_traffic_mirror_session_request.ModifyTrafficMirrorSessionRequest = {}
@@ -61678,7 +61682,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTransitGateway")
         )
         input_: capo_ec2.types.modify_transit_gateway_request.ModifyTransitGatewayRequest = {}
@@ -61746,7 +61750,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyTransitGatewayAttachmentNatConfiguration"),
         )
@@ -61813,7 +61817,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTransitGatewayMeteringPolicy")
         )
         input_: capo_ec2.types.modify_transit_gateway_metering_policy_request.ModifyTransitGatewayMeteringPolicyRequest = {}
@@ -61885,7 +61889,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyTransitGatewayNetworkFunctionAttachment"),
         )
@@ -61948,7 +61952,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTransitGatewayPeeringAttachment")
         )
         input_: capo_ec2.types.modify_transit_gateway_peering_attachment_request.ModifyTransitGatewayPeeringAttachmentRequest = {}
@@ -62010,7 +62014,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTransitGatewayPolicyTableEntry")
         )
         input_: capo_ec2.types.modify_transit_gateway_policy_table_entry_request.ModifyTransitGatewayPolicyTableEntryRequest = {}
@@ -62076,7 +62080,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyTransitGatewayPrefixListReference"),
         )
@@ -62145,7 +62149,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyTransitGatewayVpcAttachment")
         )
         input_: capo_ec2.types.modify_transit_gateway_vpc_attachment_request.ModifyTransitGatewayVpcAttachmentRequest = {}
@@ -62225,7 +62229,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVerifiedAccessEndpoint")
         )
         input_: capo_ec2.types.modify_verified_access_endpoint_request.ModifyVerifiedAccessEndpointRequest = {}
@@ -62300,7 +62304,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVerifiedAccessEndpointPolicy")
         )
         input_: capo_ec2.types.modify_verified_access_endpoint_policy_request.ModifyVerifiedAccessEndpointPolicyRequest = {}
@@ -62367,7 +62371,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVerifiedAccessGroup")
         )
         input_: capo_ec2.types.modify_verified_access_group_request.ModifyVerifiedAccessGroupRequest = {}
@@ -62434,7 +62438,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVerifiedAccessGroupPolicy")
         )
         input_: capo_ec2.types.modify_verified_access_group_policy_request.ModifyVerifiedAccessGroupPolicyRequest = {}
@@ -62501,7 +62505,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVerifiedAccessInstance")
         )
         input_: capo_ec2.types.modify_verified_access_instance_request.ModifyVerifiedAccessInstanceRequest = {}
@@ -62566,7 +62570,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyVerifiedAccessInstanceLoggingConfiguration"),
         )
@@ -62647,7 +62651,7 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_verified_access_trust_provider_request
 
-            return capo_ec2.types.modify_verified_access_trust_provider_request.redact_sensitive(
+            return capo_ec2.types.modify_verified_access_trust_provider_request._redact_sensitive(
                 input_
             )
 
@@ -62656,11 +62660,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_verified_access_trust_provider_result
 
-            return capo_ec2.types.modify_verified_access_trust_provider_result.redact_sensitive(
+            return capo_ec2.types.modify_verified_access_trust_provider_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyVerifiedAccessTrustProvider",
@@ -62758,7 +62762,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVolume")
         )
         input_: capo_ec2.types.modify_volume_request.ModifyVolumeRequest = {}
@@ -62830,7 +62834,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVolumeAttribute")
         )
         input_: capo_ec2.types.modify_volume_attribute_request.ModifyVolumeAttributeRequest = {}
@@ -62898,7 +62902,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcAttribute")
         )
         input_: capo_ec2.types.modify_vpc_attribute_request.ModifyVpcAttributeRequest = {}
@@ -62958,7 +62962,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcBlockPublicAccessExclusion")
         )
         input_: capo_ec2.types.modify_vpc_block_public_access_exclusion_request.ModifyVpcBlockPublicAccessExclusionRequest = {}
@@ -63010,7 +63014,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcBlockPublicAccessOptions")
         )
         input_: capo_ec2.types.modify_vpc_block_public_access_options_request.ModifyVpcBlockPublicAccessOptionsRequest = {}
@@ -63104,7 +63108,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcEncryptionControl")
         )
         input_: capo_ec2.types.modify_vpc_encryption_control_request.ModifyVpcEncryptionControlRequest = {}
@@ -63222,7 +63226,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcEndpoint")
         )
         input_: capo_ec2.types.modify_vpc_endpoint_request.ModifyVpcEndpointRequest = {}
@@ -63302,7 +63306,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyVpcEndpointConnectionNotification"),
         )
@@ -63369,7 +63373,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcEndpointPayerResponsibility")
         )
         input_: capo_ec2.types.modify_vpc_endpoint_payer_responsibility_request.ModifyVpcEndpointPayerResponsibilityRequest = {}
@@ -63463,7 +63467,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcEndpointServiceConfiguration")
         )
         input_: capo_ec2.types.modify_vpc_endpoint_service_configuration_request.ModifyVpcEndpointServiceConfigurationRequest = {}
@@ -63545,7 +63549,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyVpcEndpointServicePayerResponsibility"),
         )
@@ -63610,7 +63614,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcEndpointServicePermissions")
         )
         input_: capo_ec2.types.modify_vpc_endpoint_service_permissions_request.ModifyVpcEndpointServicePermissionsRequest = {}
@@ -63674,7 +63678,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcPeeringConnectionOptions")
         )
         input_: capo_ec2.types.modify_vpc_peering_connection_options_request.ModifyVpcPeeringConnectionOptionsRequest = {}
@@ -63732,7 +63736,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ModifyVpcTenancy")
         )
         input_: capo_ec2.types.modify_vpc_tenancy_request.ModifyVpcTenancyRequest = {}
@@ -63799,9 +63803,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_vpn_connection_result
 
-            return capo_ec2.types.modify_vpn_connection_result.redact_sensitive(output)
+            return capo_ec2.types.modify_vpn_connection_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ModifyVpnConnection", redact_output=_redact_output),
         )
@@ -63875,11 +63879,13 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_vpn_connection_options_result
 
-            return capo_ec2.types.modify_vpn_connection_options_result.redact_sensitive(
-                output
+            return (
+                capo_ec2.types.modify_vpn_connection_options_result._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyVpnConnectionOptions", redact_output=_redact_output
@@ -63949,11 +63955,13 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_vpn_tunnel_certificate_result
 
-            return capo_ec2.types.modify_vpn_tunnel_certificate_result.redact_sensitive(
-                output
+            return (
+                capo_ec2.types.modify_vpn_tunnel_certificate_result._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyVpnTunnelCertificate", redact_output=_redact_output
@@ -64023,7 +64031,7 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_vpn_tunnel_options_request
 
-            return capo_ec2.types.modify_vpn_tunnel_options_request.redact_sensitive(
+            return capo_ec2.types.modify_vpn_tunnel_options_request._redact_sensitive(
                 input_
             )
 
@@ -64032,11 +64040,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.modify_vpn_tunnel_options_result
 
-            return capo_ec2.types.modify_vpn_tunnel_options_result.redact_sensitive(
+            return capo_ec2.types.modify_vpn_tunnel_options_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ModifyVpnTunnelOptions",
@@ -64103,7 +64111,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MonitorInstances")
         )
         input_: capo_ec2.types.monitor_instances_request.MonitorInstancesRequest = {}
@@ -64159,7 +64167,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MoveAddressToVpc")
         )
         input_: capo_ec2.types.move_address_to_vpc_request.MoveAddressToVpcRequest = {}
@@ -64211,7 +64219,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MoveByoipCidrToIpam")
         )
         input_: capo_ec2.types.move_byoip_cidr_to_ipam_request.MoveByoipCidrToIpamRequest = {}
@@ -64273,7 +64281,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("MoveCapacityReservationInstances")
         )
         input_: capo_ec2.types.move_capacity_reservation_instances_request.MoveCapacityReservationInstancesRequest = {}
@@ -64346,7 +64354,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionByoipCidr")
         )
         input_: capo_ec2.types.provision_byoip_cidr_request.ProvisionByoipCidrRequest = {}
@@ -64412,7 +64420,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionIpamByoasn")
         )
         input_: capo_ec2.types.provision_ipam_byoasn_request.ProvisionIpamByoasnRequest = {}
@@ -64482,7 +64490,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionIpamPoolCidr")
         )
         input_: capo_ec2.types.provision_ipam_pool_cidr_request.ProvisionIpamPoolCidrRequest = {}
@@ -64551,7 +64559,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionPublicIpv4PoolCidr")
         )
         input_: capo_ec2.types.provision_public_ipv4_pool_cidr_request.ProvisionPublicIpv4PoolCidrRequest = {}
@@ -64615,7 +64623,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseCapacityBlock")
         )
         input_: capo_ec2.types.purchase_capacity_block_request.PurchaseCapacityBlockRequest = {}
@@ -64673,7 +64681,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseCapacityBlockExtension")
         )
         input_: capo_ec2.types.purchase_capacity_block_extension_request.PurchaseCapacityBlockExtensionRequest = {}
@@ -64741,7 +64749,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseHostReservation")
         )
         input_: capo_ec2.types.purchase_host_reservation_request.PurchaseHostReservationRequest = {}
@@ -64807,7 +64815,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseReservedInstancesOffering")
         )
         input_: capo_ec2.types.purchase_reserved_instances_offering_request.PurchaseReservedInstancesOfferingRequest = {}
@@ -64865,7 +64873,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PurchaseScheduledInstances")
         )
         input_: capo_ec2.types.purchase_scheduled_instances_request.PurchaseScheduledInstancesRequest = {}
@@ -64922,7 +64930,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RebootInstances")
         )
         input_: capo_ec2.types.reboot_instances_request.RebootInstancesRequest = {}
@@ -65023,9 +65031,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.register_image_request
 
-            return capo_ec2.types.register_image_request.redact_sensitive(input_)
+            return capo_ec2.types.register_image_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterImage", redact_input=_redact_input),
         )
@@ -65108,7 +65116,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterInstanceEventNotificationAttributes"),
         )
@@ -65165,7 +65173,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterTransitGatewayMulticastGroupMembers"),
         )
@@ -65228,7 +65236,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterTransitGatewayMulticastGroupSources"),
         )
@@ -65285,7 +65293,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectCapacityReservationBillingOwnership"),
         )
@@ -65336,7 +65344,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectTransitGatewayClientVpnAttachment"),
         )
@@ -65393,7 +65401,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectTransitGatewayMulticastDomainAssociations"),
         )
@@ -65450,7 +65458,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectTransitGatewayPeeringAttachment")
         )
         input_: capo_ec2.types.reject_transit_gateway_peering_attachment_request.RejectTransitGatewayPeeringAttachmentRequest = {}
@@ -65500,7 +65508,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RejectTransitGatewaySseConnectAttachment"),
         )
@@ -65551,7 +65559,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectTransitGatewayVpcAttachment")
         )
         input_: capo_ec2.types.reject_transit_gateway_vpc_attachment_request.RejectTransitGatewayVpcAttachmentRequest = {}
@@ -65609,7 +65617,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectVpcEndpointConnections")
         )
         input_: capo_ec2.types.reject_vpc_endpoint_connections_request.RejectVpcEndpointConnectionsRequest = {}
@@ -65663,7 +65671,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RejectVpcPeeringConnection")
         )
         input_: capo_ec2.types.reject_vpc_peering_connection_request.RejectVpcPeeringConnectionRequest = {}
@@ -65719,7 +65727,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReleaseAddress")
         )
         input_: capo_ec2.types.release_address_request.ReleaseAddressRequest = {}
@@ -65771,7 +65779,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReleaseHosts")
         )
         input_: capo_ec2.types.release_hosts_request.ReleaseHostsRequest = {}
@@ -65823,7 +65831,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReleaseIpamPoolAllocation")
         )
         input_: capo_ec2.types.release_ipam_pool_allocation_request.ReleaseIpamPoolAllocationRequest = {}
@@ -65879,7 +65887,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceIamInstanceProfileAssociation")
         )
         input_: capo_ec2.types.replace_iam_instance_profile_association_request.ReplaceIamInstanceProfileAssociationRequest = {}
@@ -65929,7 +65937,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ReplaceImageCriteriaInAllowedImagesSettings"),
         )
@@ -65982,7 +65990,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceImageInstanceTypeSpecification")
         )
         input_: capo_ec2.types.replace_image_instance_type_specification_request.ReplaceImageInstanceTypeSpecificationRequest = {}
@@ -66042,7 +66050,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceNetworkAclAssociation")
         )
         input_: capo_ec2.types.replace_network_acl_association_request.ReplaceNetworkAclAssociationRequest = {}
@@ -66112,7 +66120,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceNetworkAclEntry")
         )
         input_: capo_ec2.types.replace_network_acl_entry_request.ReplaceNetworkAclEntryRequest = {}
@@ -66232,7 +66240,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceRoute")
         )
         input_: capo_ec2.types.replace_route_request.ReplaceRouteRequest = {}
@@ -66322,7 +66330,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceRouteTableAssociation")
         )
         input_: capo_ec2.types.replace_route_table_association_request.ReplaceRouteTableAssociationRequest = {}
@@ -66382,7 +66390,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceTransitGatewayRoute")
         )
         input_: capo_ec2.types.replace_transit_gateway_route_request.ReplaceTransitGatewayRouteRequest = {}
@@ -66442,7 +66450,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplaceVpnTunnel")
         )
         input_: capo_ec2.types.replace_vpn_tunnel_request.ReplaceVpnTunnelRequest = {}
@@ -66513,11 +66521,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.report_instance_status_request
 
-            return capo_ec2.types.report_instance_status_request.redact_sensitive(
+            return capo_ec2.types.report_instance_status_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ReportInstanceStatus", redact_input=_redact_input),
         )
@@ -66601,9 +66609,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.request_spot_fleet_request
 
-            return capo_ec2.types.request_spot_fleet_request.redact_sensitive(input_)
+            return capo_ec2.types.request_spot_fleet_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RequestSpotFleet", redact_input=_redact_input),
         )
@@ -66695,7 +66703,7 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.request_spot_instances_request
 
-            return capo_ec2.types.request_spot_instances_request.redact_sensitive(
+            return capo_ec2.types.request_spot_instances_request._redact_sensitive(
                 input_
             )
 
@@ -66704,9 +66712,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.request_spot_instances_result
 
-            return capo_ec2.types.request_spot_instances_result.redact_sensitive(output)
+            return capo_ec2.types.request_spot_instances_result._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "RequestSpotInstances",
@@ -66785,7 +66795,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetAddressAttribute")
         )
         input_: capo_ec2.types.reset_address_attribute_request.ResetAddressAttributeRequest = {}
@@ -66833,7 +66843,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetEbsDefaultKmsKeyId")
         )
         input_: capo_ec2.types.reset_ebs_default_kms_key_id_request.ResetEbsDefaultKmsKeyIdRequest = {}
@@ -66885,7 +66895,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetFpgaImageAttribute")
         )
         input_: capo_ec2.types.reset_fpga_image_attribute_request.ResetFpgaImageAttributeRequest = {}
@@ -66943,7 +66953,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetImageAttribute")
         )
         input_: capo_ec2.types.reset_image_attribute_request.ResetImageAttributeRequest = {}
@@ -67001,7 +67011,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetInstanceAttribute")
         )
         input_: capo_ec2.types.reset_instance_attribute_request.ResetInstanceAttributeRequest = {}
@@ -67053,7 +67063,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetNetworkInterfaceAttribute")
         )
         input_: capo_ec2.types.reset_network_interface_attribute_request.ResetNetworkInterfaceAttributeRequest = {}
@@ -67107,7 +67117,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetSecurityGroupAttribute")
         )
         input_: capo_ec2.types.reset_security_group_attribute_request.ResetSecurityGroupAttributeRequest = {}
@@ -67165,7 +67175,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ResetSnapshotAttribute")
         )
         input_: capo_ec2.types.reset_snapshot_attribute_request.ResetSnapshotAttributeRequest = {}
@@ -67217,7 +67227,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreAddressToClassic")
         )
         input_: capo_ec2.types.restore_address_to_classic_request.RestoreAddressToClassicRequest = {}
@@ -67265,7 +67275,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreImageFromRecycleBin")
         )
         input_: capo_ec2.types.restore_image_from_recycle_bin_request.RestoreImageFromRecycleBinRequest = {}
@@ -67319,7 +67329,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreManagedPrefixListVersion")
         )
         input_: capo_ec2.types.restore_managed_prefix_list_version_request.RestoreManagedPrefixListVersionRequest = {}
@@ -67371,7 +67381,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreSnapshotFromRecycleBin")
         )
         input_: capo_ec2.types.restore_snapshot_from_recycle_bin_request.RestoreSnapshotFromRecycleBinRequest = {}
@@ -67425,7 +67435,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreSnapshotTier")
         )
         input_: capo_ec2.types.restore_snapshot_tier_request.RestoreSnapshotTierRequest = {}
@@ -67477,7 +67487,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreVolumeFromRecycleBin")
         )
         input_: capo_ec2.types.restore_volume_from_recycle_bin_request.RestoreVolumeFromRecycleBinRequest = {}
@@ -67533,7 +67543,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeClientVpnIngress")
         )
         input_: capo_ec2.types.revoke_client_vpn_ingress_request.RevokeClientVpnIngressRequest = {}
@@ -67607,7 +67617,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeSecurityGroupEgress")
         )
         input_: capo_ec2.types.revoke_security_group_egress_request.RevokeSecurityGroupEgressRequest = {}
@@ -67695,7 +67705,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RevokeSecurityGroupIngress")
         )
         input_: capo_ec2.types.revoke_security_group_ingress_request.RevokeSecurityGroupIngressRequest = {}
@@ -67904,9 +67914,9 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.run_instances_request
 
-            return capo_ec2.types.run_instances_request.redact_sensitive(input_)
+            return capo_ec2.types.run_instances_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RunInstances", redact_input=_redact_input),
         )
@@ -68059,11 +68069,11 @@ class EC2Client:
         ) -> dict[str, Any]:
             import capo_ec2.types.run_scheduled_instances_request
 
-            return capo_ec2.types.run_scheduled_instances_request.redact_sensitive(
+            return capo_ec2.types.run_scheduled_instances_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RunScheduledInstances", redact_input=_redact_input),
         )
@@ -68127,7 +68137,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchLocalGatewayRoutes")
         )
         input_: capo_ec2.types.search_local_gateway_routes_request.SearchLocalGatewayRoutesRequest = {}
@@ -68221,7 +68231,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchTransitGatewayMulticastGroups")
         )
         input_: capo_ec2.types.search_transit_gateway_multicast_groups_request.SearchTransitGatewayMulticastGroupsRequest = {}
@@ -68319,7 +68329,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SearchTransitGatewayRoutes")
         )
         input_: capo_ec2.types.search_transit_gateway_routes_request.SearchTransitGatewayRoutesRequest = {}
@@ -68403,7 +68413,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendDiagnosticInterrupt")
         )
         input_: capo_ec2.types.send_diagnostic_interrupt_request.SendDiagnosticInterruptRequest = {}
@@ -68459,7 +68469,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDeclarativePoliciesReport")
         )
         input_: capo_ec2.types.start_declarative_policies_report_request.StartDeclarativePoliciesReportRequest = {}
@@ -68523,7 +68533,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartInstances")
         )
         input_: capo_ec2.types.start_instances_request.StartInstancesRequest = {}
@@ -68581,7 +68591,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartNetworkInsightsAccessScopeAnalysis"),
         )
@@ -68653,7 +68663,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartNetworkInsightsAnalysis")
         )
         input_: capo_ec2.types.start_network_insights_analysis_request.StartNetworkInsightsAnalysisRequest = {}
@@ -68714,7 +68724,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartVpcEndpointServicePrivateDnsVerification"),
         )
@@ -68777,7 +68787,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopInstances")
         )
         input_: capo_ec2.types.stop_instances_request.StopInstancesRequest = {}
@@ -68837,7 +68847,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateClientVpnConnections")
         )
         input_: capo_ec2.types.terminate_client_vpn_connections_request.TerminateClientVpnConnectionsRequest = {}
@@ -68901,7 +68911,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TerminateInstances")
         )
         input_: capo_ec2.types.terminate_instances_request.TerminateInstancesRequest = {}
@@ -68959,7 +68969,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnassignIpv6Addresses")
         )
         input_: capo_ec2.types.unassign_ipv6_addresses_request.UnassignIpv6AddressesRequest = {}
@@ -69019,7 +69029,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnassignPrivateIpAddresses")
         )
         input_: capo_ec2.types.unassign_private_ip_addresses_request.UnassignPrivateIpAddressesRequest = {}
@@ -69075,7 +69085,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnassignPrivateNatGatewayAddress")
         )
         input_: capo_ec2.types.unassign_private_nat_gateway_address_request.UnassignPrivateNatGatewayAddressRequest = {}
@@ -69127,7 +69137,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnlockSnapshot")
         )
         input_: capo_ec2.types.unlock_snapshot_request.UnlockSnapshotRequest = {}
@@ -69181,7 +69191,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UnmonitorInstances")
         )
         input_: capo_ec2.types.unmonitor_instances_request.UnmonitorInstancesRequest = {}
@@ -69239,7 +69249,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateCapacityManagerMonitoredTagKeys")
         )
         input_: capo_ec2.types.update_capacity_manager_monitored_tag_keys_request.UpdateCapacityManagerMonitoredTagKeysRequest = {}
@@ -69296,7 +69306,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateCapacityManagerOrganizationsAccess"),
         )
@@ -69356,7 +69366,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateInterruptibleCapacityReservationAllocation"),
         )
@@ -69427,7 +69437,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSecurityGroupRuleDescriptionsEgress"),
         )
@@ -69502,7 +69512,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSecurityGroupRuleDescriptionsIngress"),
         )
@@ -69561,7 +69571,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ValidateSecurityGroupQuotasForInterface"),
         )
@@ -69610,7 +69620,7 @@ class EC2Client:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("WithdrawByoipCidr")
         )
         input_: capo_ec2.types.withdraw_byoip_cidr_request.WithdrawByoipCidrRequest = {}

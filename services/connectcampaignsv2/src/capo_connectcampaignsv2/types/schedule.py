@@ -18,16 +18,16 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Schedule) -> dict:
+def _serialize_json(value: Schedule) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.time_stamp
 
-    out["startTime"] = capo_connectcampaignsv2.types.time_stamp.serialize_json(
+    out["startTime"] = capo_connectcampaignsv2.types.time_stamp._serialize_json(
         value["start_time"]
     )
     import capo_connectcampaignsv2.types.time_stamp
 
-    out["endTime"] = capo_connectcampaignsv2.types.time_stamp.serialize_json(
+    out["endTime"] = capo_connectcampaignsv2.types.time_stamp._serialize_json(
         value["end_time"]
     )
     if "refresh_frequency" in value:
@@ -35,12 +35,12 @@ def serialize_json(value: Schedule) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Schedule:
+def _deserialize_json(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_connectcampaignsv2.types.time_stamp
 
-        out["start_time"] = capo_connectcampaignsv2.types.time_stamp.deserialize_json(
+        out["start_time"] = capo_connectcampaignsv2.types.time_stamp._deserialize_json(
             data["startTime"]
         )
     else:
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Schedule:
     if data.get("endTime") is not None:
         import capo_connectcampaignsv2.types.time_stamp
 
-        out["end_time"] = capo_connectcampaignsv2.types.time_stamp.deserialize_json(
+        out["end_time"] = capo_connectcampaignsv2.types.time_stamp._deserialize_json(
             data["endTime"]
         )
     else:

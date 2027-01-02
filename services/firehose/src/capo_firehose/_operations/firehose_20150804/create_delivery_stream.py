@@ -49,19 +49,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidArgumentException":
-            raise capo_firehose.errors.invalid_argument_exception.InvalidArgumentException.from_aws_json_1_1(
+            raise capo_firehose.errors.invalid_argument_exception.InvalidArgumentException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidKMSResourceException":
-            raise capo_firehose.errors.invalid_kms_resource_exception.InvalidKMSResourceException.from_aws_json_1_1(
+            raise capo_firehose.errors.invalid_kms_resource_exception.InvalidKMSResourceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_firehose.errors.limit_exceeded_exception.LimitExceededException.from_aws_json_1_1(
+            raise capo_firehose.errors.limit_exceeded_exception.LimitExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_firehose.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
+            raise capo_firehose.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -71,7 +71,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_firehose.types.create_delivery_stream_output.CreateDeliveryStreamOutput:
-    out: capo_firehose.types.create_delivery_stream_output.CreateDeliveryStreamOutput = capo_firehose.types.create_delivery_stream_output.deserialize_aws_json_1_1(
+    out: capo_firehose.types.create_delivery_stream_output.CreateDeliveryStreamOutput = capo_firehose.types.create_delivery_stream_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -80,7 +80,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_firehose.types.create_delivery_stream_output.CreateDeliveryStreamOutput:
-    out: capo_firehose.types.create_delivery_stream_output.CreateDeliveryStreamOutput = capo_firehose.types.create_delivery_stream_output.deserialize_aws_json_1_1(
+    out: capo_firehose.types.create_delivery_stream_output.CreateDeliveryStreamOutput = capo_firehose.types.create_delivery_stream_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -131,7 +131,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Firehose_20150804.CreateDeliveryStream"
     body: bytes | None = json.dumps(
-        capo_firehose.types.create_delivery_stream_input.serialize_aws_json_1_1(input_),
+        capo_firehose.types.create_delivery_stream_input._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

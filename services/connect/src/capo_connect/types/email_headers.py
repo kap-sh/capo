@@ -13,10 +13,10 @@ EmailHeaders: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: EmailHeaders) -> dict:
+def _serialize_json(input_to_serialize: EmailHeaders) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_connect.types.email_header_type
 
-        out[capo_connect.types.email_header_type.serialize_json(key)] = value
+        out[capo_connect.types.email_header_type._serialize_json(key)] = value
     return out

@@ -21,13 +21,13 @@ class AggregatorFilterResourceType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AggregatorFilterResourceType) -> dict:
+def _serialize_aws_json_1_1(value: AggregatorFilterResourceType) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_config_service.types.aggregator_filter_type
 
         out["Type"] = (
-            capo_config_service.types.aggregator_filter_type.serialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_type._serialize_aws_json_1_1(
                 value["type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: AggregatorFilterResourceType) -> dict:
         import capo_config_service.types.resource_type_value_list
 
         out["Value"] = (
-            capo_config_service.types.resource_type_value_list.serialize_aws_json_1_1(
+            capo_config_service.types.resource_type_value_list._serialize_aws_json_1_1(
                 value["value"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AggregatorFilterResourceType:
+def _deserialize_aws_json_1_1(data: dict) -> AggregatorFilterResourceType:
     out: AggregatorFilterResourceType = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_config_service.types.aggregator_filter_type
 
         out["type"] = (
-            capo_config_service.types.aggregator_filter_type.deserialize_aws_json_1_1(
+            capo_config_service.types.aggregator_filter_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> AggregatorFilterResourceType:
         import capo_config_service.types.resource_type_value_list
 
         out["value"] = (
-            capo_config_service.types.resource_type_value_list.deserialize_aws_json_1_1(
+            capo_config_service.types.resource_type_value_list._deserialize_aws_json_1_1(
                 data["Value"]
             )
         )

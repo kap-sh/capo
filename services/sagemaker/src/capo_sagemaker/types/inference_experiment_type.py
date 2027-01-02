@@ -6,9 +6,9 @@ InferenceExperimentType: TypeAlias = Literal["ShadowMode",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InferenceExperimentType) -> str:
+def _serialize_aws_json_1_1(value: InferenceExperimentType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> InferenceExperimentType:
+def _deserialize_aws_json_1_1(data: str) -> InferenceExperimentType:
     return cast(InferenceExperimentType, data)

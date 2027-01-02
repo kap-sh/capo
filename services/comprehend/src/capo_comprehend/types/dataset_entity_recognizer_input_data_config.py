@@ -24,20 +24,20 @@ class DatasetEntityRecognizerInputDataConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetEntityRecognizerInputDataConfig) -> dict:
+def _serialize_aws_json_1_1(value: DatasetEntityRecognizerInputDataConfig) -> dict:
     out: dict = {}
     if "annotations" in value:
         import capo_comprehend.types.dataset_entity_recognizer_annotations
 
         out["Annotations"] = (
-            capo_comprehend.types.dataset_entity_recognizer_annotations.serialize_aws_json_1_1(
+            capo_comprehend.types.dataset_entity_recognizer_annotations._serialize_aws_json_1_1(
                 value["annotations"]
             )
         )
     import capo_comprehend.types.dataset_entity_recognizer_documents
 
     out["Documents"] = (
-        capo_comprehend.types.dataset_entity_recognizer_documents.serialize_aws_json_1_1(
+        capo_comprehend.types.dataset_entity_recognizer_documents._serialize_aws_json_1_1(
             value["documents"]
         )
     )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DatasetEntityRecognizerInputDataConfig) -> dic
         import capo_comprehend.types.dataset_entity_recognizer_entity_list
 
         out["EntityList"] = (
-            capo_comprehend.types.dataset_entity_recognizer_entity_list.serialize_aws_json_1_1(
+            capo_comprehend.types.dataset_entity_recognizer_entity_list._serialize_aws_json_1_1(
                 value["entity_list"]
             )
         )
@@ -53,20 +53,20 @@ def serialize_aws_json_1_1(value: DatasetEntityRecognizerInputDataConfig) -> dic
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetEntityRecognizerInputDataConfig) -> dict:
+def _serialize_cbor(value: DatasetEntityRecognizerInputDataConfig) -> dict:
     out: dict = {}
     if "annotations" in value:
         import capo_comprehend.types.dataset_entity_recognizer_annotations
 
         out["Annotations"] = (
-            capo_comprehend.types.dataset_entity_recognizer_annotations.serialize_cbor(
+            capo_comprehend.types.dataset_entity_recognizer_annotations._serialize_cbor(
                 value["annotations"]
             )
         )
     import capo_comprehend.types.dataset_entity_recognizer_documents
 
     out["Documents"] = (
-        capo_comprehend.types.dataset_entity_recognizer_documents.serialize_cbor(
+        capo_comprehend.types.dataset_entity_recognizer_documents._serialize_cbor(
             value["documents"]
         )
     )
@@ -74,7 +74,7 @@ def serialize_cbor(value: DatasetEntityRecognizerInputDataConfig) -> dict:
         import capo_comprehend.types.dataset_entity_recognizer_entity_list
 
         out["EntityList"] = (
-            capo_comprehend.types.dataset_entity_recognizer_entity_list.serialize_cbor(
+            capo_comprehend.types.dataset_entity_recognizer_entity_list._serialize_cbor(
                 value["entity_list"]
             )
         )

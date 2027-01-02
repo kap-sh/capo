@@ -17,11 +17,11 @@ class DisableAddOnRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisableAddOnRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisableAddOnRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.add_on_type
 
-    out["addOnType"] = capo_lightsail.types.add_on_type.serialize_aws_json_1_1(
+    out["addOnType"] = capo_lightsail.types.add_on_type._serialize_aws_json_1_1(
         value["add_on_type"]
     )
     out["resourceName"] = value["resource_name"]

@@ -27,7 +27,7 @@ class ListUsersFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsersFilters) -> dict:
+def _serialize_aws_json_1_1(value: ListUsersFilters) -> dict:
     out: dict = {}
     if "username_prefix" in value:
         out["UsernamePrefix"] = value["username_prefix"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ListUsersFilters) -> dict:
     if "state" in value:
         import capo_workmail.types.entity_state
 
-        out["State"] = capo_workmail.types.entity_state.serialize_aws_json_1_1(
+        out["State"] = capo_workmail.types.entity_state._serialize_aws_json_1_1(
             value["state"]
         )
     if "identity_provider_user_id_prefix" in value:
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: ListUsersFilters) -> dict:
     return out
 
 
-def redact_sensitive(value: ListUsersFilters) -> dict[str, Any]:
+def _redact_sensitive(value: ListUsersFilters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name_prefix" in value:
         out["display_name_prefix"] = "*** Sensitive Data Redacted ***"

@@ -35,7 +35,7 @@ class DescribeExecutionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeExecutionOutput:
+def _deserialize_json(data: dict) -> DescribeExecutionOutput:
     out: DescribeExecutionOutput = {}  # type: ignore[typeddict-item]
     if data.get("taskId") is not None:
         out["task_id"] = data["taskId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> DescribeExecutionOutput:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["startedAt"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> DescribeExecutionOutput:
         import capo_snow_device_management.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_snow_device_management.types._prelude.timestamp.deserialize_json(
+            capo_snow_device_management.types._prelude.timestamp._deserialize_json(
                 data["lastUpdatedAt"]
             )
         )

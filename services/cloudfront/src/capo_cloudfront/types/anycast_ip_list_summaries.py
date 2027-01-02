@@ -13,19 +13,23 @@ AnycastIpListSummaries: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AnycastIpListSummaries:
+def _deserialize_xml(el: Element) -> AnycastIpListSummaries:
     import capo_cloudfront.types.anycast_ip_list_summary
 
     out: AnycastIpListSummaries = []
     for child in el.findall("AnycastIpListSummary"):
-        out.append(capo_cloudfront.types.anycast_ip_list_summary.deserialize_xml(child))
+        out.append(
+            capo_cloudfront.types.anycast_ip_list_summary._deserialize_xml(child)
+        )
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> AnycastIpListSummaries:
+def _deserialize_xml_flat(parent: Element, tag: str) -> AnycastIpListSummaries:
     import capo_cloudfront.types.anycast_ip_list_summary
 
     out: AnycastIpListSummaries = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.anycast_ip_list_summary.deserialize_xml(child))
+        out.append(
+            capo_cloudfront.types.anycast_ip_list_summary._deserialize_xml(child)
+        )
     return out

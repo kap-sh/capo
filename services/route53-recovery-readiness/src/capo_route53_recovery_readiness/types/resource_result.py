@@ -24,7 +24,7 @@ class ResourceResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceResult:
+def _deserialize_json(data: dict) -> ResourceResult:
     out: ResourceResult = {}  # type: ignore[typeddict-item]
     if data.get("componentId") is not None:
         out["component_id"] = data["componentId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> ResourceResult:
         import capo_route53_recovery_readiness.types.readiness_check_timestamp
 
         out["last_checked_timestamp"] = (
-            capo_route53_recovery_readiness.types.readiness_check_timestamp.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness_check_timestamp._deserialize_json(
                 data["lastCheckedTimestamp"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> ResourceResult:
         import capo_route53_recovery_readiness.types.readiness
 
         out["readiness"] = (
-            capo_route53_recovery_readiness.types.readiness.deserialize_json(
+            capo_route53_recovery_readiness.types.readiness._deserialize_json(
                 data["readiness"]
             )
         )

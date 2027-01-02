@@ -26,7 +26,7 @@ class ProfilingResultsOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProfilingResultsOptions) -> dict:
+def _serialize_aws_json_1_1(value: ProfilingResultsOptions) -> dict:
     out: dict = {}
     if "write_profiling_results_enabled" in value:
         out["WriteProfilingResultsEnabled"] = value["write_profiling_results_enabled"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ProfilingResultsOptions) -> dict:
         import capo_glue.types.catalog_table_config_options
 
         out["CatalogTableConfig"] = (
-            capo_glue.types.catalog_table_config_options.serialize_aws_json_1_1(
+            capo_glue.types.catalog_table_config_options._serialize_aws_json_1_1(
                 value["catalog_table_config"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: ProfilingResultsOptions) -> dict:
         import capo_glue.types.distribution_results_options
 
         out["DistributionResults"] = (
-            capo_glue.types.distribution_results_options.serialize_aws_json_1_1(
+            capo_glue.types.distribution_results_options._serialize_aws_json_1_1(
                 value["distribution_results"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ProfilingResultsOptions:
+def _deserialize_aws_json_1_1(data: dict) -> ProfilingResultsOptions:
     out: ProfilingResultsOptions = {}  # type: ignore[typeddict-item]
     if data.get("WriteProfilingResultsEnabled") is not None:
         out["write_profiling_results_enabled"] = data["WriteProfilingResultsEnabled"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProfilingResultsOptions:
         import capo_glue.types.catalog_table_config_options
 
         out["catalog_table_config"] = (
-            capo_glue.types.catalog_table_config_options.deserialize_aws_json_1_1(
+            capo_glue.types.catalog_table_config_options._deserialize_aws_json_1_1(
                 data["CatalogTableConfig"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProfilingResultsOptions:
         import capo_glue.types.distribution_results_options
 
         out["distribution_results"] = (
-            capo_glue.types.distribution_results_options.deserialize_aws_json_1_1(
+            capo_glue.types.distribution_results_options._deserialize_aws_json_1_1(
                 data["DistributionResults"]
             )
         )

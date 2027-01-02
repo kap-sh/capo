@@ -9,9 +9,9 @@ SsoIdentityType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SsoIdentityType) -> str:
+def _serialize_json(value: SsoIdentityType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SsoIdentityType:
+def _deserialize_json(data: str) -> SsoIdentityType:
     return cast(SsoIdentityType, data)

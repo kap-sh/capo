@@ -36,7 +36,7 @@ class LeaderboardCandidateSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateSummary:
     out: LeaderboardCandidateSummary = {}  # type: ignore[typeddict-item]
     if data.get("CandidateId") is not None:
         out["candidate_id"] = data["CandidateId"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateSummary:
         import capo_sagemaker.types.leaderboard_label_map
 
         out["labels"] = (
-            capo_sagemaker.types.leaderboard_label_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_label_map._deserialize_aws_json_1_1(
                 data["Labels"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateSummary:
         import capo_sagemaker.types.leaderboard_candidate_config
 
         out["candidate_config"] = (
-            capo_sagemaker.types.leaderboard_candidate_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_config._deserialize_aws_json_1_1(
                 data["CandidateConfig"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> LeaderboardCandidateSummary:
         import capo_sagemaker.types.leaderboard_candidate_evaluation_result_list
 
         out["evaluation_results"] = (
-            capo_sagemaker.types.leaderboard_candidate_evaluation_result_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.leaderboard_candidate_evaluation_result_list._deserialize_aws_json_1_1(
                 data["EvaluationResults"]
             )
         )

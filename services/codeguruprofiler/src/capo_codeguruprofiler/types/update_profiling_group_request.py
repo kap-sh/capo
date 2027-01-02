@@ -19,12 +19,12 @@ class UpdateProfilingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfilingGroupRequest) -> dict:
+def _serialize_json(value: UpdateProfilingGroupRequest) -> dict:
     out: dict = {}
     import capo_codeguruprofiler.types.agent_orchestration_config
 
     out["agentOrchestrationConfig"] = (
-        capo_codeguruprofiler.types.agent_orchestration_config.serialize_json(
+        capo_codeguruprofiler.types.agent_orchestration_config._serialize_json(
             value["agent_orchestration_config"]
         )
     )

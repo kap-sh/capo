@@ -80,7 +80,7 @@ class GetTableResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
     out: GetTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.timestamp
 
         out["creation_timestamp"] = (
-            capo_keyspaces.types.timestamp.deserialize_aws_json_1_0(
+            capo_keyspaces.types.timestamp._deserialize_aws_json_1_0(
                 data["creationTimestamp"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.schema_definition
 
         out["schema_definition"] = (
-            capo_keyspaces.types.schema_definition.deserialize_aws_json_1_0(
+            capo_keyspaces.types.schema_definition._deserialize_aws_json_1_0(
                 data["schemaDefinition"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.capacity_specification_summary
 
         out["capacity_specification"] = (
-            capo_keyspaces.types.capacity_specification_summary.deserialize_aws_json_1_0(
+            capo_keyspaces.types.capacity_specification_summary._deserialize_aws_json_1_0(
                 data["capacitySpecification"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.encryption_specification
 
         out["encryption_specification"] = (
-            capo_keyspaces.types.encryption_specification.deserialize_aws_json_1_0(
+            capo_keyspaces.types.encryption_specification._deserialize_aws_json_1_0(
                 data["encryptionSpecification"]
             )
         )
@@ -132,14 +132,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.point_in_time_recovery_summary
 
         out["point_in_time_recovery"] = (
-            capo_keyspaces.types.point_in_time_recovery_summary.deserialize_aws_json_1_0(
+            capo_keyspaces.types.point_in_time_recovery_summary._deserialize_aws_json_1_0(
                 data["pointInTimeRecovery"]
             )
         )
     if data.get("ttl") is not None:
         import capo_keyspaces.types.time_to_live
 
-        out["ttl"] = capo_keyspaces.types.time_to_live.deserialize_aws_json_1_0(
+        out["ttl"] = capo_keyspaces.types.time_to_live._deserialize_aws_json_1_0(
             data["ttl"]
         )
     if data.get("defaultTimeToLive") is not None:
@@ -147,14 +147,14 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
     if data.get("comment") is not None:
         import capo_keyspaces.types.comment
 
-        out["comment"] = capo_keyspaces.types.comment.deserialize_aws_json_1_0(
+        out["comment"] = capo_keyspaces.types.comment._deserialize_aws_json_1_0(
             data["comment"]
         )
     if data.get("clientSideTimestamps") is not None:
         import capo_keyspaces.types.client_side_timestamps
 
         out["client_side_timestamps"] = (
-            capo_keyspaces.types.client_side_timestamps.deserialize_aws_json_1_0(
+            capo_keyspaces.types.client_side_timestamps._deserialize_aws_json_1_0(
                 data["clientSideTimestamps"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.replica_specification_summary_list
 
         out["replica_specifications"] = (
-            capo_keyspaces.types.replica_specification_summary_list.deserialize_aws_json_1_0(
+            capo_keyspaces.types.replica_specification_summary_list._deserialize_aws_json_1_0(
                 data["replicaSpecifications"]
             )
         )
@@ -172,7 +172,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.cdc_specification_summary
 
         out["cdc_specification"] = (
-            capo_keyspaces.types.cdc_specification_summary.deserialize_aws_json_1_0(
+            capo_keyspaces.types.cdc_specification_summary._deserialize_aws_json_1_0(
                 data["cdcSpecification"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.warm_throughput_specification_summary
 
         out["warm_throughput_specification"] = (
-            capo_keyspaces.types.warm_throughput_specification_summary.deserialize_aws_json_1_0(
+            capo_keyspaces.types.warm_throughput_specification_summary._deserialize_aws_json_1_0(
                 data["warmThroughputSpecification"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetTableResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetTableResponse:
+def _deserialize_cbor(data: dict) -> GetTableResponse:
     out: GetTableResponse = {}  # type: ignore[typeddict-item]
     if data.get("keyspaceName") is not None:
         out["keyspace_name"] = data["keyspaceName"]
@@ -205,7 +205,7 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
     if data.get("creationTimestamp") is not None:
         import capo_keyspaces.types.timestamp
 
-        out["creation_timestamp"] = capo_keyspaces.types.timestamp.deserialize_cbor(
+        out["creation_timestamp"] = capo_keyspaces.types.timestamp._deserialize_cbor(
             data["creationTimestamp"]
         )
     if data.get("status") is not None:
@@ -214,7 +214,7 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.schema_definition
 
         out["schema_definition"] = (
-            capo_keyspaces.types.schema_definition.deserialize_cbor(
+            capo_keyspaces.types.schema_definition._deserialize_cbor(
                 data["schemaDefinition"]
             )
         )
@@ -222,7 +222,7 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.capacity_specification_summary
 
         out["capacity_specification"] = (
-            capo_keyspaces.types.capacity_specification_summary.deserialize_cbor(
+            capo_keyspaces.types.capacity_specification_summary._deserialize_cbor(
                 data["capacitySpecification"]
             )
         )
@@ -230,7 +230,7 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.encryption_specification
 
         out["encryption_specification"] = (
-            capo_keyspaces.types.encryption_specification.deserialize_cbor(
+            capo_keyspaces.types.encryption_specification._deserialize_cbor(
                 data["encryptionSpecification"]
             )
         )
@@ -238,25 +238,25 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.point_in_time_recovery_summary
 
         out["point_in_time_recovery"] = (
-            capo_keyspaces.types.point_in_time_recovery_summary.deserialize_cbor(
+            capo_keyspaces.types.point_in_time_recovery_summary._deserialize_cbor(
                 data["pointInTimeRecovery"]
             )
         )
     if data.get("ttl") is not None:
         import capo_keyspaces.types.time_to_live
 
-        out["ttl"] = capo_keyspaces.types.time_to_live.deserialize_cbor(data["ttl"])
+        out["ttl"] = capo_keyspaces.types.time_to_live._deserialize_cbor(data["ttl"])
     if data.get("defaultTimeToLive") is not None:
         out["default_time_to_live"] = data["defaultTimeToLive"]
     if data.get("comment") is not None:
         import capo_keyspaces.types.comment
 
-        out["comment"] = capo_keyspaces.types.comment.deserialize_cbor(data["comment"])
+        out["comment"] = capo_keyspaces.types.comment._deserialize_cbor(data["comment"])
     if data.get("clientSideTimestamps") is not None:
         import capo_keyspaces.types.client_side_timestamps
 
         out["client_side_timestamps"] = (
-            capo_keyspaces.types.client_side_timestamps.deserialize_cbor(
+            capo_keyspaces.types.client_side_timestamps._deserialize_cbor(
                 data["clientSideTimestamps"]
             )
         )
@@ -264,7 +264,7 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.replica_specification_summary_list
 
         out["replica_specifications"] = (
-            capo_keyspaces.types.replica_specification_summary_list.deserialize_cbor(
+            capo_keyspaces.types.replica_specification_summary_list._deserialize_cbor(
                 data["replicaSpecifications"]
             )
         )
@@ -274,7 +274,7 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.cdc_specification_summary
 
         out["cdc_specification"] = (
-            capo_keyspaces.types.cdc_specification_summary.deserialize_cbor(
+            capo_keyspaces.types.cdc_specification_summary._deserialize_cbor(
                 data["cdcSpecification"]
             )
         )
@@ -282,7 +282,7 @@ def deserialize_cbor(data: dict) -> GetTableResponse:
         import capo_keyspaces.types.warm_throughput_specification_summary
 
         out["warm_throughput_specification"] = (
-            capo_keyspaces.types.warm_throughput_specification_summary.deserialize_cbor(
+            capo_keyspaces.types.warm_throughput_specification_summary._deserialize_cbor(
                 data["warmThroughputSpecification"]
             )
         )

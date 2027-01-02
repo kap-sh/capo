@@ -16,7 +16,7 @@ class ChangePasswordRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ChangePasswordRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -24,7 +24,7 @@ def serialize_query(
     pairs.append((f"{key_prefix}NewPassword", str(value["new_password"])))
 
 
-def redact_sensitive(value: ChangePasswordRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ChangePasswordRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "old_password" in value:
         out["old_password"] = "*** Sensitive Data Redacted ***"

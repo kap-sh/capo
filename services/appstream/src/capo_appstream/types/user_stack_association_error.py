@@ -24,13 +24,13 @@ class UserStackAssociationError(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserStackAssociationError:
+def _deserialize_aws_json_1_1(data: dict) -> UserStackAssociationError:
     out: UserStackAssociationError = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociation") is not None:
         import capo_appstream.types.user_stack_association
 
         out["user_stack_association"] = (
-            capo_appstream.types.user_stack_association.deserialize_aws_json_1_1(
+            capo_appstream.types.user_stack_association._deserialize_aws_json_1_1(
                 data["UserStackAssociation"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserStackAssociationError:
         import capo_appstream.types.user_stack_association_error_code
 
         out["error_code"] = (
-            capo_appstream.types.user_stack_association_error_code.deserialize_aws_json_1_1(
+            capo_appstream.types.user_stack_association_error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_aws_json_1_1(data: dict) -> UserStackAssociationError:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UserStackAssociationError:
+def _deserialize_cbor(data: dict) -> UserStackAssociationError:
     out: UserStackAssociationError = {}  # type: ignore[typeddict-item]
     if data.get("UserStackAssociation") is not None:
         import capo_appstream.types.user_stack_association
 
         out["user_stack_association"] = (
-            capo_appstream.types.user_stack_association.deserialize_cbor(
+            capo_appstream.types.user_stack_association._deserialize_cbor(
                 data["UserStackAssociation"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_cbor(data: dict) -> UserStackAssociationError:
         import capo_appstream.types.user_stack_association_error_code
 
         out["error_code"] = (
-            capo_appstream.types.user_stack_association_error_code.deserialize_cbor(
+            capo_appstream.types.user_stack_association_error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )
@@ -71,13 +71,13 @@ def deserialize_cbor(data: dict) -> UserStackAssociationError:
     return out
 
 
-def redact_sensitive(value: UserStackAssociationError) -> dict[str, Any]:
+def _redact_sensitive(value: UserStackAssociationError) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_stack_association" in value:
         import capo_appstream.types.user_stack_association
 
         out["user_stack_association"] = (
-            capo_appstream.types.user_stack_association.redact_sensitive(
+            capo_appstream.types.user_stack_association._redact_sensitive(
                 value["user_stack_association"]
             )
         )

@@ -20,7 +20,7 @@ class JiraConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JiraConfiguration:
+def _deserialize_json(data: dict) -> JiraConfiguration:
     out: JiraConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("JiraIssueUrl") is not None:
         out["jira_issue_url"] = data["JiraIssueUrl"]
@@ -28,7 +28,7 @@ def deserialize_json(data: dict) -> JiraConfiguration:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["last_synced_time"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["LastSyncedTime"]
             )
         )

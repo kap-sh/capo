@@ -19,7 +19,7 @@ class LaunchTemplateInstanceMarketOptionsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: LaunchTemplateInstanceMarketOptionsRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -28,12 +28,12 @@ def serialize_ec2_query(
     if "market_type" in value:
         import capo_ec2.types.market_type
 
-        capo_ec2.types.market_type.serialize_ec2_query(
+        capo_ec2.types.market_type._serialize_ec2_query(
             value["market_type"], pairs, f"{key_prefix}MarketType"
         )
     if "spot_options" in value:
         import capo_ec2.types.launch_template_spot_market_options_request
 
-        capo_ec2.types.launch_template_spot_market_options_request.serialize_ec2_query(
+        capo_ec2.types.launch_template_spot_market_options_request._serialize_ec2_query(
             value["spot_options"], pairs, f"{key_prefix}SpotOptions"
         )

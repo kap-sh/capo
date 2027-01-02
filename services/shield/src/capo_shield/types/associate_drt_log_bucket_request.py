@@ -14,14 +14,14 @@ class AssociateDRTLogBucketRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateDRTLogBucketRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateDRTLogBucketRequest) -> dict:
     out: dict = {}
     out["LogBucket"] = value["log_bucket"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateDRTLogBucketRequest) -> dict:
+def _serialize_cbor(value: AssociateDRTLogBucketRequest) -> dict:
     out: dict = {}
     out["LogBucket"] = value["log_bucket"]
     return out

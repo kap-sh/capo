@@ -29,7 +29,7 @@ class SuggestResultItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SuggestResultItem:
+def _deserialize_json(data: dict) -> SuggestResultItem:
     out: SuggestResultItem = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         out["title"] = data["Title"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> SuggestResultItem:
         import capo_geo_places.types.suggest_result_item_type
 
         out["suggest_result_item_type"] = (
-            capo_geo_places.types.suggest_result_item_type.deserialize_json(
+            capo_geo_places.types.suggest_result_item_type._deserialize_json(
                 data["SuggestResultItemType"]
             )
         )
@@ -52,44 +52,44 @@ def deserialize_json(data: dict) -> SuggestResultItem:
     if data.get("Place") is not None:
         import capo_geo_places.types.suggest_place_result
 
-        out["place"] = capo_geo_places.types.suggest_place_result.deserialize_json(
+        out["place"] = capo_geo_places.types.suggest_place_result._deserialize_json(
             data["Place"]
         )
     if data.get("Query") is not None:
         import capo_geo_places.types.suggest_query_result
 
-        out["query"] = capo_geo_places.types.suggest_query_result.deserialize_json(
+        out["query"] = capo_geo_places.types.suggest_query_result._deserialize_json(
             data["Query"]
         )
     if data.get("Highlights") is not None:
         import capo_geo_places.types.suggest_highlights
 
-        out["highlights"] = capo_geo_places.types.suggest_highlights.deserialize_json(
+        out["highlights"] = capo_geo_places.types.suggest_highlights._deserialize_json(
             data["Highlights"]
         )
     return out
 
 
-def redact_sensitive(value: SuggestResultItem) -> dict[str, Any]:
+def _redact_sensitive(value: SuggestResultItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         out["title"] = "*** Sensitive Data Redacted ***"
     if "place" in value:
         import capo_geo_places.types.suggest_place_result
 
-        out["place"] = capo_geo_places.types.suggest_place_result.redact_sensitive(
+        out["place"] = capo_geo_places.types.suggest_place_result._redact_sensitive(
             value["place"]
         )
     if "query" in value:
         import capo_geo_places.types.suggest_query_result
 
-        out["query"] = capo_geo_places.types.suggest_query_result.redact_sensitive(
+        out["query"] = capo_geo_places.types.suggest_query_result._redact_sensitive(
             value["query"]
         )
     if "highlights" in value:
         import capo_geo_places.types.suggest_highlights
 
-        out["highlights"] = capo_geo_places.types.suggest_highlights.redact_sensitive(
+        out["highlights"] = capo_geo_places.types.suggest_highlights._redact_sensitive(
             value["highlights"]
         )
     return out

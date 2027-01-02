@@ -36,7 +36,7 @@ class ListModelBiasJobDefinitionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListModelBiasJobDefinitionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListModelBiasJobDefinitionsRequest) -> dict:
     out: dict = {}
     if "endpoint_name" in value:
         out["EndpointName"] = value["endpoint_name"]
@@ -44,14 +44,14 @@ def serialize_aws_json_1_1(value: ListModelBiasJobDefinitionsRequest) -> dict:
         import capo_sagemaker.types.monitoring_job_definition_sort_key
 
         out["SortBy"] = (
-            capo_sagemaker.types.monitoring_job_definition_sort_key.serialize_aws_json_1_1(
+            capo_sagemaker.types.monitoring_job_definition_sort_key._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     if "next_token" in value:
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: ListModelBiasJobDefinitionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: ListModelBiasJobDefinitionsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )

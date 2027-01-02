@@ -16,24 +16,24 @@ class SectionAfterPageBreak(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SectionAfterPageBreak) -> dict:
+def _serialize_json(value: SectionAfterPageBreak) -> dict:
     out: dict = {}
     if "status" in value:
         import capo_quicksight.types.section_page_break_status
 
-        out["Status"] = capo_quicksight.types.section_page_break_status.serialize_json(
+        out["Status"] = capo_quicksight.types.section_page_break_status._serialize_json(
             value["status"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SectionAfterPageBreak:
+def _deserialize_json(data: dict) -> SectionAfterPageBreak:
     out: SectionAfterPageBreak = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_quicksight.types.section_page_break_status
 
         out["status"] = (
-            capo_quicksight.types.section_page_break_status.deserialize_json(
+            capo_quicksight.types.section_page_break_status._deserialize_json(
                 data["Status"]
             )
         )

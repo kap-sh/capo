@@ -10,9 +10,9 @@ EmbeddingModelType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmbeddingModelType) -> str:
+def _serialize_json(value: EmbeddingModelType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EmbeddingModelType:
+def _deserialize_json(data: str) -> EmbeddingModelType:
     return cast(EmbeddingModelType, data)

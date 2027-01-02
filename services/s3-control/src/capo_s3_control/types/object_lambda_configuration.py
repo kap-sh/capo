@@ -27,7 +27,7 @@ class ObjectLambdaConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectLambdaConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectLambdaConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "SupportingAccessPoint").text = str(value["supporting_access_point"])
     SubElement(el, "CloudWatchMetricsEnabled").text = (
@@ -36,17 +36,17 @@ def serialize_xml(value: ObjectLambdaConfiguration, parent: Element, tag: str) -
     if "allowed_features" in value:
         import capo_s3_control.types.object_lambda_allowed_features_list
 
-        capo_s3_control.types.object_lambda_allowed_features_list.serialize_xml(
+        capo_s3_control.types.object_lambda_allowed_features_list._serialize_xml(
             value["allowed_features"], el, "AllowedFeatures"
         )
     import capo_s3_control.types.object_lambda_transformation_configurations_list
 
-    capo_s3_control.types.object_lambda_transformation_configurations_list.serialize_xml(
+    capo_s3_control.types.object_lambda_transformation_configurations_list._serialize_xml(
         value["transformation_configurations"], el, "TransformationConfigurations"
     )
 
 
-def deserialize_xml(el: Element) -> ObjectLambdaConfiguration:
+def _deserialize_xml(el: Element) -> ObjectLambdaConfiguration:
     out: ObjectLambdaConfiguration = {}  # type: ignore[typeddict-item]
     child_supporting_access_point = el.find("SupportingAccessPoint")
     if child_supporting_access_point is not None:
@@ -65,7 +65,7 @@ def deserialize_xml(el: Element) -> ObjectLambdaConfiguration:
         import capo_s3_control.types.object_lambda_allowed_features_list
 
         out["allowed_features"] = (
-            capo_s3_control.types.object_lambda_allowed_features_list.deserialize_xml(
+            capo_s3_control.types.object_lambda_allowed_features_list._deserialize_xml(
                 child_allowed_features
             )
         )
@@ -74,7 +74,7 @@ def deserialize_xml(el: Element) -> ObjectLambdaConfiguration:
         import capo_s3_control.types.object_lambda_transformation_configurations_list
 
         out["transformation_configurations"] = (
-            capo_s3_control.types.object_lambda_transformation_configurations_list.deserialize_xml(
+            capo_s3_control.types.object_lambda_transformation_configurations_list._deserialize_xml(
                 child_transformation_configurations
             )
         )

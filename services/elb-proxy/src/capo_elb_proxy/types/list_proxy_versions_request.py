@@ -19,11 +19,11 @@ class ListProxyVersionsRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListProxyVersionsRequest) -> dict:
+def _serialize_cbor(value: ListProxyVersionsRequest) -> dict:
     out: dict = {}
     import capo_elb_proxy.types.proxy_type
 
-    out["type"] = capo_elb_proxy.types.proxy_type.serialize_cbor(value["type"])
+    out["type"] = capo_elb_proxy.types.proxy_type._serialize_cbor(value["type"])
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
     if "next_token" in value:

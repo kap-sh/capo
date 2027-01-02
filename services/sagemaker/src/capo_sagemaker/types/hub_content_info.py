@@ -69,7 +69,7 @@ class HubContentInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> HubContentInfo:
+def _deserialize_aws_json_1_1(data: dict) -> HubContentInfo:
     out: HubContentInfo = {}  # type: ignore[typeddict-item]
     if data.get("HubContentName") is not None:
         out["hub_content_name"] = data["HubContentName"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> HubContentInfo:
         import capo_sagemaker.types.hub_content_type
 
         out["hub_content_type"] = (
-            capo_sagemaker.types.hub_content_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_type._deserialize_aws_json_1_1(
                 data["HubContentType"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> HubContentInfo:
         import capo_sagemaker.types.hub_content_support_status
 
         out["support_status"] = (
-            capo_sagemaker.types.hub_content_support_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_support_status._deserialize_aws_json_1_1(
                 data["SupportStatus"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> HubContentInfo:
         import capo_sagemaker.types.hub_content_search_keyword_list
 
         out["hub_content_search_keywords"] = (
-            capo_sagemaker.types.hub_content_search_keyword_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_search_keyword_list._deserialize_aws_json_1_1(
                 data["HubContentSearchKeywords"]
             )
         )
@@ -113,21 +113,21 @@ def deserialize_aws_json_1_1(data: dict) -> HubContentInfo:
         import capo_sagemaker.types.hub_content_status
 
         out["hub_content_status"] = (
-            capo_sagemaker.types.hub_content_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hub_content_status._deserialize_aws_json_1_1(
                 data["HubContentStatus"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("OriginalCreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["original_creation_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["OriginalCreationTime"]
             )
         )

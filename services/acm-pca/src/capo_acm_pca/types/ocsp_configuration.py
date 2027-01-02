@@ -17,7 +17,7 @@ class OcspConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OcspConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: OcspConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "ocsp_custom_cname" in value:
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: OcspConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OcspConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> OcspConfiguration:
     out: OcspConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> OcspConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OcspConfiguration) -> dict:
+def _serialize_cbor(value: OcspConfiguration) -> dict:
     out: dict = {}
     out["Enabled"] = value["enabled"]
     if "ocsp_custom_cname" in value:
@@ -45,7 +45,7 @@ def serialize_cbor(value: OcspConfiguration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> OcspConfiguration:
+def _deserialize_cbor(data: dict) -> OcspConfiguration:
     out: OcspConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]

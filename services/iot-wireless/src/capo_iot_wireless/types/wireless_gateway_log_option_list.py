@@ -11,18 +11,18 @@ WirelessGatewayLogOptionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WirelessGatewayLogOptionList) -> list:
+def _serialize_json(value: WirelessGatewayLogOptionList) -> list:
     import capo_iot_wireless.types.wireless_gateway_log_option
 
     out: list = []
     for item in value:
         out.append(
-            capo_iot_wireless.types.wireless_gateway_log_option.serialize_json(item)
+            capo_iot_wireless.types.wireless_gateway_log_option._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> WirelessGatewayLogOptionList:
+def _deserialize_json(data: list) -> WirelessGatewayLogOptionList:
     import capo_iot_wireless.types.wireless_gateway_log_option
 
     out: WirelessGatewayLogOptionList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> WirelessGatewayLogOptionList:
         if item is None:
             continue
         out.append(
-            capo_iot_wireless.types.wireless_gateway_log_option.deserialize_json(item)
+            capo_iot_wireless.types.wireless_gateway_log_option._deserialize_json(item)
         )
     return out

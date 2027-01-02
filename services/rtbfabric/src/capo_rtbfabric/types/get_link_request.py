@@ -17,6 +17,6 @@ class GetLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLinkRequest) -> dict:
+def _serialize_json(value: GetLinkRequest) -> dict:
     out: dict = {}
     return out

@@ -11,7 +11,7 @@ NotifyRecommendationsReceivedErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NotifyRecommendationsReceivedErrorList:
+def _deserialize_json(data: list) -> NotifyRecommendationsReceivedErrorList:
     import capo_wisdom.types.notify_recommendations_received_error
 
     out: NotifyRecommendationsReceivedErrorList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> NotifyRecommendationsReceivedErrorList:
         if item is None:
             continue
         out.append(
-            capo_wisdom.types.notify_recommendations_received_error.deserialize_json(
+            capo_wisdom.types.notify_recommendations_received_error._deserialize_json(
                 item
             )
         )

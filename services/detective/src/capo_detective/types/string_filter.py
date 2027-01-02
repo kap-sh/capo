@@ -14,7 +14,7 @@ class StringFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StringFilter) -> dict:
+def _serialize_json(value: StringFilter) -> dict:
     out: dict = {}
     out["Value"] = value["value"]
     return out

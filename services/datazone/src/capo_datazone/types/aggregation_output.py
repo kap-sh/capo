@@ -24,7 +24,7 @@ class AggregationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AggregationOutput:
+def _deserialize_json(data: dict) -> AggregationOutput:
     out: AggregationOutput = {}  # type: ignore[typeddict-item]
     if data.get("attribute") is not None:
         out["attribute"] = data["attribute"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> AggregationOutput:
     if data.get("items") is not None:
         import capo_datazone.types.aggregation_output_items
 
-        out["items"] = capo_datazone.types.aggregation_output_items.deserialize_json(
+        out["items"] = capo_datazone.types.aggregation_output_items._deserialize_json(
             data["items"]
         )
     return out

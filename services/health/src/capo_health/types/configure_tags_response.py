@@ -16,13 +16,13 @@ class ConfigureTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConfigureTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ConfigureTagsResponse:
     out: ConfigureTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuredTagKeys") is not None:
         import capo_health.types.configure_tags_resource_tag_key_list
 
         out["configured_tag_keys"] = (
-            capo_health.types.configure_tags_resource_tag_key_list.deserialize_aws_json_1_1(
+            capo_health.types.configure_tags_resource_tag_key_list._deserialize_aws_json_1_1(
                 data["configuredTagKeys"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> ConfigureTagsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ConfigureTagsResponse:
+def _deserialize_cbor(data: dict) -> ConfigureTagsResponse:
     out: ConfigureTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuredTagKeys") is not None:
         import capo_health.types.configure_tags_resource_tag_key_list
 
         out["configured_tag_keys"] = (
-            capo_health.types.configure_tags_resource_tag_key_list.deserialize_cbor(
+            capo_health.types.configure_tags_resource_tag_key_list._deserialize_cbor(
                 data["configuredTagKeys"]
             )
         )

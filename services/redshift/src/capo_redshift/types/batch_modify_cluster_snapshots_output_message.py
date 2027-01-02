@@ -23,14 +23,14 @@ class BatchModifyClusterSnapshotsOutputMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> BatchModifyClusterSnapshotsOutputMessage:
+def _deserialize_query(el: Element) -> BatchModifyClusterSnapshotsOutputMessage:
     out: BatchModifyClusterSnapshotsOutputMessage = {}  # type: ignore[typeddict-item]
     child_resources = el.find("Resources")
     if child_resources is not None:
         import capo_redshift.types.snapshot_identifier_list
 
         out["resources"] = (
-            capo_redshift.types.snapshot_identifier_list.deserialize_query(
+            capo_redshift.types.snapshot_identifier_list._deserialize_query(
                 child_resources
             )
         )
@@ -39,7 +39,7 @@ def deserialize_query(el: Element) -> BatchModifyClusterSnapshotsOutputMessage:
         import capo_redshift.types.batch_snapshot_operation_errors
 
         out["errors"] = (
-            capo_redshift.types.batch_snapshot_operation_errors.deserialize_query(
+            capo_redshift.types.batch_snapshot_operation_errors._deserialize_query(
                 child_errors
             )
         )

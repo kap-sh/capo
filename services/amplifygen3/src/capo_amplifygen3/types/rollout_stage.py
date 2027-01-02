@@ -16,7 +16,7 @@ class RolloutStage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RolloutStage:
+def _deserialize_json(data: dict) -> RolloutStage:
     out: RolloutStage = {}  # type: ignore[typeddict-item]
     if data.get("Weight") is not None:
         out["weight"] = data["Weight"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> RolloutStage:
         import capo_amplifygen3.types._prelude.timestamp
 
         out["effective_at"] = (
-            capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+            capo_amplifygen3.types._prelude.timestamp._deserialize_json(
                 data["EffectiveAt"]
             )
         )

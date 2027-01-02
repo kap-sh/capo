@@ -14,7 +14,7 @@ class DisconnectReason(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisconnectReason) -> dict:
+def _serialize_json(value: DisconnectReason) -> dict:
     out: dict = {}
     if "code" in value:
         out["Code"] = value["code"]

@@ -24,12 +24,12 @@ DescribedWebAppIdentityProviderDetails: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedWebAppIdentityProviderDetails:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedWebAppIdentityProviderDetails:
     if data.get("IdentityCenterConfig") is not None:
         import capo_transfer.types.described_identity_center_config
 
         return {
-            "IdentityCenterConfig": capo_transfer.types.described_identity_center_config.deserialize_aws_json_1_1(
+            "IdentityCenterConfig": capo_transfer.types.described_identity_center_config._deserialize_aws_json_1_1(
                 data["IdentityCenterConfig"]
             )
         }

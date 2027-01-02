@@ -14,7 +14,7 @@ class VerificationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerificationResponse:
+def _deserialize_json(data: dict) -> VerificationResponse:
     out: VerificationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Valid") is not None:
         out["valid"] = data["Valid"]

@@ -9,5 +9,5 @@ EntityIdList: TypeAlias = list["capo_marketplace_catalog.types.resource_id.Resou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityIdList) -> list:
+def _serialize_json(value: EntityIdList) -> list:
     return list(value)

@@ -9,9 +9,9 @@ GlossaryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GlossaryStatus) -> str:
+def _serialize_json(value: GlossaryStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GlossaryStatus:
+def _deserialize_json(data: str) -> GlossaryStatus:
     return cast(GlossaryStatus, data)

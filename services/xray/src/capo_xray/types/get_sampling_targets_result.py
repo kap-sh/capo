@@ -28,27 +28,27 @@ class GetSamplingTargetsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSamplingTargetsResult:
+def _deserialize_json(data: dict) -> GetSamplingTargetsResult:
     out: GetSamplingTargetsResult = {}  # type: ignore[typeddict-item]
     if data.get("SamplingTargetDocuments") is not None:
         import capo_xray.types.sampling_target_document_list
 
         out["sampling_target_documents"] = (
-            capo_xray.types.sampling_target_document_list.deserialize_json(
+            capo_xray.types.sampling_target_document_list._deserialize_json(
                 data["SamplingTargetDocuments"]
             )
         )
     if data.get("LastRuleModification") is not None:
         import capo_xray.types.timestamp
 
-        out["last_rule_modification"] = capo_xray.types.timestamp.deserialize_json(
+        out["last_rule_modification"] = capo_xray.types.timestamp._deserialize_json(
             data["LastRuleModification"]
         )
     if data.get("UnprocessedStatistics") is not None:
         import capo_xray.types.unprocessed_statistics_list
 
         out["unprocessed_statistics"] = (
-            capo_xray.types.unprocessed_statistics_list.deserialize_json(
+            capo_xray.types.unprocessed_statistics_list._deserialize_json(
                 data["UnprocessedStatistics"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> GetSamplingTargetsResult:
         import capo_xray.types.unprocessed_statistics_list
 
         out["unprocessed_boost_statistics"] = (
-            capo_xray.types.unprocessed_statistics_list.deserialize_json(
+            capo_xray.types.unprocessed_statistics_list._deserialize_json(
                 data["UnprocessedBoostStatistics"]
             )
         )

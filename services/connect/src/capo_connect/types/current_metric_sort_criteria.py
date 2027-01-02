@@ -18,18 +18,18 @@ class CurrentMetricSortCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentMetricSortCriteria) -> dict:
+def _serialize_json(value: CurrentMetricSortCriteria) -> dict:
     out: dict = {}
     if "sort_by_metric" in value:
         import capo_connect.types.current_metric_name
 
-        out["SortByMetric"] = capo_connect.types.current_metric_name.serialize_json(
+        out["SortByMetric"] = capo_connect.types.current_metric_name._serialize_json(
             value["sort_by_metric"]
         )
     if "sort_order" in value:
         import capo_connect.types.sort_order
 
-        out["SortOrder"] = capo_connect.types.sort_order.serialize_json(
+        out["SortOrder"] = capo_connect.types.sort_order._serialize_json(
             value["sort_order"]
         )
     return out

@@ -14,14 +14,14 @@ class EmrServerlessComputeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EmrServerlessComputeConfig) -> dict:
+def _serialize_aws_json_1_1(value: EmrServerlessComputeConfig) -> dict:
     out: dict = {}
     if "execution_role_arn" in value:
         out["ExecutionRoleARN"] = value["execution_role_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EmrServerlessComputeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EmrServerlessComputeConfig:
     out: EmrServerlessComputeConfig = {}  # type: ignore[typeddict-item]
     if data.get("ExecutionRoleARN") is not None:
         out["execution_role_arn"] = data["ExecutionRoleARN"]

@@ -21,7 +21,7 @@ class TargetResourceTypeParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TargetResourceTypeParameter:
+def _deserialize_json(data: dict) -> TargetResourceTypeParameter:
     out: TargetResourceTypeParameter = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]

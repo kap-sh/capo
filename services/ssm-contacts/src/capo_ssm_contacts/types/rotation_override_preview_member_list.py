@@ -11,5 +11,5 @@ RotationOverridePreviewMemberList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RotationOverridePreviewMemberList) -> list:
+def _serialize_aws_json_1_1(value: RotationOverridePreviewMemberList) -> list:
     return list(value)

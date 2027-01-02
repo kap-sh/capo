@@ -20,7 +20,7 @@ class ConnectionTrackingSpecificationResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ConnectionTrackingSpecificationResponse:
+def _deserialize_ec2_query(el: Element) -> ConnectionTrackingSpecificationResponse:
     out: ConnectionTrackingSpecificationResponse = {}  # type: ignore[typeddict-item]
     child_tcp_established_timeout = el.find("tcpEstablishedTimeout")
     if child_tcp_established_timeout is not None:

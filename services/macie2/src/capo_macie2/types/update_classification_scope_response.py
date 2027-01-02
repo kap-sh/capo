@@ -8,6 +8,6 @@ class UpdateClassificationScopeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateClassificationScopeResponse:
+def _deserialize_json(data: dict) -> UpdateClassificationScopeResponse:
     out: UpdateClassificationScopeResponse = {}  # type: ignore[typeddict-item]
     return out

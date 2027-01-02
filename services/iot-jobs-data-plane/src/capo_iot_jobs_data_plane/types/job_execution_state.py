@@ -22,13 +22,13 @@ class JobExecutionState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobExecutionState:
+def _deserialize_json(data: dict) -> JobExecutionState:
     out: JobExecutionState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_iot_jobs_data_plane.types.job_execution_status
 
         out["status"] = (
-            capo_iot_jobs_data_plane.types.job_execution_status.deserialize_json(
+            capo_iot_jobs_data_plane.types.job_execution_status._deserialize_json(
                 data["status"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> JobExecutionState:
         import capo_iot_jobs_data_plane.types.details_map
 
         out["status_details"] = (
-            capo_iot_jobs_data_plane.types.details_map.deserialize_json(
+            capo_iot_jobs_data_plane.types.details_map._deserialize_json(
                 data["statusDetails"]
             )
         )

@@ -21,7 +21,7 @@ class DescribeTLSInspectionConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeTLSInspectionConfigurationRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
     if "tls_inspection_configuration_arn" in value:
         out["TLSInspectionConfigurationArn"] = value["tls_inspection_configuration_arn"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: DescribeTLSInspectionConfigurationRequest) -> 
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeTLSInspectionConfigurationRequest) -> dict:
+def _serialize_cbor(value: DescribeTLSInspectionConfigurationRequest) -> dict:
     out: dict = {}
     if "tls_inspection_configuration_arn" in value:
         out["TLSInspectionConfigurationArn"] = value["tls_inspection_configuration_arn"]

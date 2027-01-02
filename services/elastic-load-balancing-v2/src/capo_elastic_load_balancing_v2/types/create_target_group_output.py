@@ -18,14 +18,14 @@ class CreateTargetGroupOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateTargetGroupOutput:
+def _deserialize_query(el: Element) -> CreateTargetGroupOutput:
     out: CreateTargetGroupOutput = {}  # type: ignore[typeddict-item]
     child_target_groups = el.find("TargetGroups")
     if child_target_groups is not None:
         import capo_elastic_load_balancing_v2.types.target_groups
 
         out["target_groups"] = (
-            capo_elastic_load_balancing_v2.types.target_groups.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_groups._deserialize_query(
                 child_target_groups
             )
         )

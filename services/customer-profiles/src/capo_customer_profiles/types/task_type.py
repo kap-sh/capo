@@ -14,5 +14,5 @@ TaskType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskType) -> str:
+def _serialize_json(value: TaskType) -> str:
     return value

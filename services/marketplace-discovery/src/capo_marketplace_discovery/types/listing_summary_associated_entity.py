@@ -16,13 +16,13 @@ class ListingSummaryAssociatedEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListingSummaryAssociatedEntity:
+def _deserialize_json(data: dict) -> ListingSummaryAssociatedEntity:
     out: ListingSummaryAssociatedEntity = {}  # type: ignore[typeddict-item]
     if data.get("product") is not None:
         import capo_marketplace_discovery.types.product_information
 
         out["product"] = (
-            capo_marketplace_discovery.types.product_information.deserialize_json(
+            capo_marketplace_discovery.types.product_information._deserialize_json(
                 data["product"]
             )
         )

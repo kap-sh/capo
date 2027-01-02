@@ -22,13 +22,13 @@ class ListVpcIngressConnectionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVpcIngressConnectionsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListVpcIngressConnectionsRequest) -> dict:
     out: dict = {}
     if "filter" in value:
         import capo_apprunner.types.list_vpc_ingress_connections_filter
 
         out["Filter"] = (
-            capo_apprunner.types.list_vpc_ingress_connections_filter.serialize_aws_json_1_0(
+            capo_apprunner.types.list_vpc_ingress_connections_filter._serialize_aws_json_1_0(
                 value["filter"]
             )
         )

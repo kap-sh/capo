@@ -11,19 +11,19 @@ ConnectionType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def to_query_text(value: ConnectionType) -> str:
+def _to_query_text(value: ConnectionType) -> str:
     return value
 
 
-def from_query_text(text: str) -> ConnectionType:
+def _from_query_text(text: str) -> ConnectionType:
     return cast(ConnectionType, text)
 
 
-def serialize_query(
+def _serialize_query(
     value: ConnectionType, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
-    pairs.append((prefix, to_query_text(value)))
+    pairs.append((prefix, _to_query_text(value)))
 
 
-def deserialize_query(el: Element) -> ConnectionType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> ConnectionType:
+    return _from_query_text(el.text or "")

@@ -18,7 +18,7 @@ class InstallToRemoteAccessSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: InstallToRemoteAccessSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: InstallToRemoteAccessSessionRequest) -> dict:
     out: dict = {}
     out["remoteAccessSessionArn"] = value["remote_access_session_arn"]
     out["appArn"] = value["app_arn"]

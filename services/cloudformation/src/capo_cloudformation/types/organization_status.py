@@ -12,9 +12,9 @@ OrganizationStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> OrganizationStatus:
+def _from_query_text(text: str) -> OrganizationStatus:
     return cast(OrganizationStatus, text)
 
 
-def deserialize_query(el: Element) -> OrganizationStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> OrganizationStatus:
+    return _from_query_text(el.text or "")

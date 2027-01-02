@@ -11,7 +11,7 @@ ReservedElasticsearchInstanceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ReservedElasticsearchInstanceList:
+def _deserialize_json(data: list) -> ReservedElasticsearchInstanceList:
     import capo_elasticsearch_service.types.reserved_elasticsearch_instance
 
     out: ReservedElasticsearchInstanceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ReservedElasticsearchInstanceList:
         if item is None:
             continue
         out.append(
-            capo_elasticsearch_service.types.reserved_elasticsearch_instance.deserialize_json(
+            capo_elasticsearch_service.types.reserved_elasticsearch_instance._deserialize_json(
                 item
             )
         )

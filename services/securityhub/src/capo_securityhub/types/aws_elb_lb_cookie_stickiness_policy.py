@@ -17,7 +17,7 @@ class AwsElbLbCookieStickinessPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLbCookieStickinessPolicy) -> dict:
+def _serialize_json(value: AwsElbLbCookieStickinessPolicy) -> dict:
     out: dict = {}
     if "cookie_expiration_period" in value:
         out["CookieExpirationPeriod"] = value["cookie_expiration_period"]
@@ -26,7 +26,7 @@ def serialize_json(value: AwsElbLbCookieStickinessPolicy) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLbCookieStickinessPolicy:
+def _deserialize_json(data: dict) -> AwsElbLbCookieStickinessPolicy:
     out: AwsElbLbCookieStickinessPolicy = {}  # type: ignore[typeddict-item]
     if data.get("CookieExpirationPeriod") is not None:
         out["cookie_expiration_period"] = data["CookieExpirationPeriod"]

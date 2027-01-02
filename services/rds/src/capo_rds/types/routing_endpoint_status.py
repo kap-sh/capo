@@ -15,9 +15,9 @@ RoutingEndpointStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> RoutingEndpointStatus:
+def _from_query_text(text: str) -> RoutingEndpointStatus:
     return cast(RoutingEndpointStatus, text)
 
 
-def deserialize_query(el: Element) -> RoutingEndpointStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> RoutingEndpointStatus:
+    return _from_query_text(el.text or "")

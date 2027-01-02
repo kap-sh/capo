@@ -9,9 +9,9 @@ ColumnRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnRole) -> str:
+def _serialize_json(value: ColumnRole) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ColumnRole:
+def _deserialize_json(data: str) -> ColumnRole:
     return cast(ColumnRole, data)

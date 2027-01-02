@@ -25,7 +25,7 @@ class KxScalingGroupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KxScalingGroupConfiguration) -> dict:
+def _serialize_json(value: KxScalingGroupConfiguration) -> dict:
     out: dict = {}
     out["scalingGroupName"] = value["scaling_group_name"]
     if "memory_limit" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: KxScalingGroupConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> KxScalingGroupConfiguration:
+def _deserialize_json(data: dict) -> KxScalingGroupConfiguration:
     out: KxScalingGroupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("scalingGroupName") is not None:
         out["scaling_group_name"] = data["scalingGroupName"]

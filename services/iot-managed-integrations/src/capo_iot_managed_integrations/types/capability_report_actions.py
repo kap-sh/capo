@@ -11,9 +11,9 @@ CapabilityReportActions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityReportActions) -> list:
+def _serialize_json(value: CapabilityReportActions) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> CapabilityReportActions:
+def _deserialize_json(data: list) -> CapabilityReportActions:
     return [item for item in data if item is not None]

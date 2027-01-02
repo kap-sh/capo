@@ -11,12 +11,12 @@ UnusedActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UnusedActionList:
+def _deserialize_json(data: list) -> UnusedActionList:
     import capo_accessanalyzer.types.unused_action
 
     out: UnusedActionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_accessanalyzer.types.unused_action.deserialize_json(item))
+        out.append(capo_accessanalyzer.types.unused_action._deserialize_json(item))
     return out

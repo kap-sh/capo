@@ -20,9 +20,9 @@ Industry: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Industry) -> str:
+def _serialize_cbor(value: Industry) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> Industry:
+def _deserialize_cbor(data: str) -> Industry:
     return cast(Industry, data)

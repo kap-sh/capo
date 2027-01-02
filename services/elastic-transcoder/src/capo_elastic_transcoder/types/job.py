@@ -48,7 +48,7 @@ class Job(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Job:
+def _deserialize_json(data: dict) -> Job:
     out: Job = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -59,25 +59,25 @@ def deserialize_json(data: dict) -> Job:
     if data.get("Input") is not None:
         import capo_elastic_transcoder.types.job_input
 
-        out["input"] = capo_elastic_transcoder.types.job_input.deserialize_json(
+        out["input"] = capo_elastic_transcoder.types.job_input._deserialize_json(
             data["Input"]
         )
     if data.get("Inputs") is not None:
         import capo_elastic_transcoder.types.job_inputs
 
-        out["inputs"] = capo_elastic_transcoder.types.job_inputs.deserialize_json(
+        out["inputs"] = capo_elastic_transcoder.types.job_inputs._deserialize_json(
             data["Inputs"]
         )
     if data.get("Output") is not None:
         import capo_elastic_transcoder.types.job_output
 
-        out["output"] = capo_elastic_transcoder.types.job_output.deserialize_json(
+        out["output"] = capo_elastic_transcoder.types.job_output._deserialize_json(
             data["Output"]
         )
     if data.get("Outputs") is not None:
         import capo_elastic_transcoder.types.job_outputs
 
-        out["outputs"] = capo_elastic_transcoder.types.job_outputs.deserialize_json(
+        out["outputs"] = capo_elastic_transcoder.types.job_outputs._deserialize_json(
             data["Outputs"]
         )
     if data.get("OutputKeyPrefix") is not None:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Job:
     if data.get("Playlists") is not None:
         import capo_elastic_transcoder.types.playlists
 
-        out["playlists"] = capo_elastic_transcoder.types.playlists.deserialize_json(
+        out["playlists"] = capo_elastic_transcoder.types.playlists._deserialize_json(
             data["Playlists"]
         )
     if data.get("Status") is not None:
@@ -94,14 +94,14 @@ def deserialize_json(data: dict) -> Job:
         import capo_elastic_transcoder.types.user_metadata
 
         out["user_metadata"] = (
-            capo_elastic_transcoder.types.user_metadata.deserialize_json(
+            capo_elastic_transcoder.types.user_metadata._deserialize_json(
                 data["UserMetadata"]
             )
         )
     if data.get("Timing") is not None:
         import capo_elastic_transcoder.types.timing
 
-        out["timing"] = capo_elastic_transcoder.types.timing.deserialize_json(
+        out["timing"] = capo_elastic_transcoder.types.timing._deserialize_json(
             data["Timing"]
         )
     return out

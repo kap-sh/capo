@@ -14,7 +14,7 @@ class ValidateMatchmakingRuleSetOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ValidateMatchmakingRuleSetOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ValidateMatchmakingRuleSetOutput:
     out: ValidateMatchmakingRuleSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("Valid") is not None:
         out["valid"] = data["Valid"]
@@ -22,7 +22,7 @@ def deserialize_aws_json_1_1(data: dict) -> ValidateMatchmakingRuleSetOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ValidateMatchmakingRuleSetOutput:
+def _deserialize_cbor(data: dict) -> ValidateMatchmakingRuleSetOutput:
     out: ValidateMatchmakingRuleSetOutput = {}  # type: ignore[typeddict-item]
     if data.get("Valid") is not None:
         out["valid"] = data["Valid"]

@@ -68,7 +68,7 @@ class NetworkMigrationDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationDefinition:
+def _deserialize_json(data: dict) -> NetworkMigrationDefinition:
     out: NetworkMigrationDefinition = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> NetworkMigrationDefinition:
         import capo_mgn.types.source_configuration_list
 
         out["source_configurations"] = (
-            capo_mgn.types.source_configuration_list.deserialize_json(
+            capo_mgn.types.source_configuration_list._deserialize_json(
                 data["sourceConfigurations"]
             )
         )
@@ -92,14 +92,14 @@ def deserialize_json(data: dict) -> NetworkMigrationDefinition:
         import capo_mgn.types.target_s3_configuration
 
         out["target_s3_configuration"] = (
-            capo_mgn.types.target_s3_configuration.deserialize_json(
+            capo_mgn.types.target_s3_configuration._deserialize_json(
                 data["targetS3Configuration"]
             )
         )
     if data.get("targetNetwork") is not None:
         import capo_mgn.types.target_network
 
-        out["target_network"] = capo_mgn.types.target_network.deserialize_json(
+        out["target_network"] = capo_mgn.types.target_network._deserialize_json(
             data["targetNetwork"]
         )
     if data.get("targetDeployment") is not None:
@@ -109,35 +109,35 @@ def deserialize_json(data: dict) -> NetworkMigrationDefinition:
     if data.get("cidrMappings") is not None:
         import capo_mgn.types.cidr_mappings_list
 
-        out["cidr_mappings"] = capo_mgn.types.cidr_mappings_list.deserialize_json(
+        out["cidr_mappings"] = capo_mgn.types.cidr_mappings_list._deserialize_json(
             data["cidrMappings"]
         )
     if data.get("createdAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["created_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_mgn.types._prelude.timestamp
 
-        out["updated_at"] = capo_mgn.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_mgn.types._prelude.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     if data.get("scopeTags") is not None:
         import capo_mgn.types.scope_tags_map
 
-        out["scope_tags"] = capo_mgn.types.scope_tags_map.deserialize_json(
+        out["scope_tags"] = capo_mgn.types.scope_tags_map._deserialize_json(
             data["scopeTags"]
         )
     return out
 
 
-def redact_sensitive(value: NetworkMigrationDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: NetworkMigrationDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

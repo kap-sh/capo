@@ -25,12 +25,12 @@ class StartVoiceToneAnalysisTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
+def _serialize_json(value: StartVoiceToneAnalysisTaskRequest) -> dict:
     out: dict = {}
     out["TransactionId"] = value["transaction_id"]
     import capo_chime_sdk_voice.types.language_code
 
-    out["LanguageCode"] = capo_chime_sdk_voice.types.language_code.serialize_json(
+    out["LanguageCode"] = capo_chime_sdk_voice.types.language_code._serialize_json(
         value["language_code"]
     )
     if "client_request_token" in value:

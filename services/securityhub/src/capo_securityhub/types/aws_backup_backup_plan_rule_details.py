@@ -42,7 +42,7 @@ class AwsBackupBackupPlanRuleDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsBackupBackupPlanRuleDetails) -> dict:
+def _serialize_json(value: AwsBackupBackupPlanRuleDetails) -> dict:
     out: dict = {}
     if "target_backup_vault" in value:
         out["TargetBackupVault"] = value["target_backup_vault"]
@@ -62,7 +62,7 @@ def serialize_json(value: AwsBackupBackupPlanRuleDetails) -> dict:
         import capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_list
 
         out["CopyActions"] = (
-            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_list.serialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_list._serialize_json(
                 value["copy_actions"]
             )
         )
@@ -70,14 +70,14 @@ def serialize_json(value: AwsBackupBackupPlanRuleDetails) -> dict:
         import capo_securityhub.types.aws_backup_backup_plan_lifecycle_details
 
         out["Lifecycle"] = (
-            capo_securityhub.types.aws_backup_backup_plan_lifecycle_details.serialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_lifecycle_details._serialize_json(
                 value["lifecycle"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsBackupBackupPlanRuleDetails:
+def _deserialize_json(data: dict) -> AwsBackupBackupPlanRuleDetails:
     out: AwsBackupBackupPlanRuleDetails = {}  # type: ignore[typeddict-item]
     if data.get("TargetBackupVault") is not None:
         out["target_backup_vault"] = data["TargetBackupVault"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> AwsBackupBackupPlanRuleDetails:
         import capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_list
 
         out["copy_actions"] = (
-            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_list.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_rule_copy_actions_list._deserialize_json(
                 data["CopyActions"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_json(data: dict) -> AwsBackupBackupPlanRuleDetails:
         import capo_securityhub.types.aws_backup_backup_plan_lifecycle_details
 
         out["lifecycle"] = (
-            capo_securityhub.types.aws_backup_backup_plan_lifecycle_details.deserialize_json(
+            capo_securityhub.types.aws_backup_backup_plan_lifecycle_details._deserialize_json(
                 data["Lifecycle"]
             )
         )

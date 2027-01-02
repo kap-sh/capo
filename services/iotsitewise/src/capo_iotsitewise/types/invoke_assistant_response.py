@@ -15,7 +15,7 @@ class InvokeAssistantResponse(TypedDict, closed=True):
     """<p>The ID of the conversation, in UUID format. This ID uniquely identifies the conversation within IoT SiteWise.</p>"""
 
 
-def redact_sensitive(value: InvokeAssistantResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeAssistantResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Streaming Data Redacted ***"

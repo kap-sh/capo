@@ -30,7 +30,7 @@ class CodeRepositorySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CodeRepositorySummary:
+def _deserialize_aws_json_1_1(data: dict) -> CodeRepositorySummary:
     out: CodeRepositorySummary = {}  # type: ignore[typeddict-item]
     if data.get("CodeRepositoryName") is not None:
         out["code_repository_name"] = data["CodeRepositoryName"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> CodeRepositorySummary:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> CodeRepositorySummary:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("GitConfig") is not None:
         import capo_sagemaker.types.git_config
 
-        out["git_config"] = capo_sagemaker.types.git_config.deserialize_aws_json_1_1(
+        out["git_config"] = capo_sagemaker.types.git_config._deserialize_aws_json_1_1(
             data["GitConfig"]
         )
     return out

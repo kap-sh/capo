@@ -19,7 +19,7 @@ class RecurringCharge(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RecurringCharge:
+def _deserialize_query(el: Element) -> RecurringCharge:
     out: RecurringCharge = {}  # type: ignore[typeddict-item]
     child_recurring_charge_amount = el.find("RecurringChargeAmount")
     if child_recurring_charge_amount is not None:

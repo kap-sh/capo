@@ -10,9 +10,9 @@ ClusterOnDrainTimeout: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClusterOnDrainTimeout) -> str:
+def _serialize_aws_json_1_1(value: ClusterOnDrainTimeout) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ClusterOnDrainTimeout:
+def _deserialize_aws_json_1_1(data: str) -> ClusterOnDrainTimeout:
     return cast(ClusterOnDrainTimeout, data)

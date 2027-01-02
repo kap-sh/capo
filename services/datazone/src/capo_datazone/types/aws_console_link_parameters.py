@@ -9,14 +9,14 @@ class AwsConsoleLinkParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsConsoleLinkParameters) -> dict:
+def _serialize_json(value: AwsConsoleLinkParameters) -> dict:
     out: dict = {}
     if "uri" in value:
         out["uri"] = value["uri"]
     return out
 
 
-def deserialize_json(data: dict) -> AwsConsoleLinkParameters:
+def _deserialize_json(data: dict) -> AwsConsoleLinkParameters:
     out: AwsConsoleLinkParameters = {}  # type: ignore[typeddict-item]
     if data.get("uri") is not None:
         out["uri"] = data["uri"]

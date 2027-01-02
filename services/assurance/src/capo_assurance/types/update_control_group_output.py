@@ -8,6 +8,6 @@ class UpdateControlGroupOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateControlGroupOutput:
+def _deserialize_cbor(data: dict) -> UpdateControlGroupOutput:
     out: UpdateControlGroupOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -69,7 +69,7 @@ class JobDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobDefinition:
+def _deserialize_json(data: dict) -> JobDefinition:
     out: JobDefinition = {}  # type: ignore[typeddict-item]
     if data.get("jobDefinitionName") is not None:
         out["job_definition_name"] = data["jobDefinitionName"]
@@ -86,64 +86,64 @@ def deserialize_json(data: dict) -> JobDefinition:
     if data.get("parameters") is not None:
         import capo_batch.types.parameters_map
 
-        out["parameters"] = capo_batch.types.parameters_map.deserialize_json(
+        out["parameters"] = capo_batch.types.parameters_map._deserialize_json(
             data["parameters"]
         )
     if data.get("retryStrategy") is not None:
         import capo_batch.types.retry_strategy
 
-        out["retry_strategy"] = capo_batch.types.retry_strategy.deserialize_json(
+        out["retry_strategy"] = capo_batch.types.retry_strategy._deserialize_json(
             data["retryStrategy"]
         )
     if data.get("containerProperties") is not None:
         import capo_batch.types.container_properties
 
         out["container_properties"] = (
-            capo_batch.types.container_properties.deserialize_json(
+            capo_batch.types.container_properties._deserialize_json(
                 data["containerProperties"]
             )
         )
     if data.get("timeout") is not None:
         import capo_batch.types.job_timeout
 
-        out["timeout"] = capo_batch.types.job_timeout.deserialize_json(data["timeout"])
+        out["timeout"] = capo_batch.types.job_timeout._deserialize_json(data["timeout"])
     if data.get("nodeProperties") is not None:
         import capo_batch.types.node_properties
 
-        out["node_properties"] = capo_batch.types.node_properties.deserialize_json(
+        out["node_properties"] = capo_batch.types.node_properties._deserialize_json(
             data["nodeProperties"]
         )
     if data.get("tags") is not None:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._deserialize_json(data["tags"])
     if data.get("propagateTags") is not None:
         out["propagate_tags"] = data["propagateTags"]
     if data.get("platformCapabilities") is not None:
         import capo_batch.types.platform_capability_list
 
         out["platform_capabilities"] = (
-            capo_batch.types.platform_capability_list.deserialize_json(
+            capo_batch.types.platform_capability_list._deserialize_json(
                 data["platformCapabilities"]
             )
         )
     if data.get("ecsProperties") is not None:
         import capo_batch.types.ecs_properties
 
-        out["ecs_properties"] = capo_batch.types.ecs_properties.deserialize_json(
+        out["ecs_properties"] = capo_batch.types.ecs_properties._deserialize_json(
             data["ecsProperties"]
         )
     if data.get("eksProperties") is not None:
         import capo_batch.types.eks_properties
 
-        out["eks_properties"] = capo_batch.types.eks_properties.deserialize_json(
+        out["eks_properties"] = capo_batch.types.eks_properties._deserialize_json(
             data["eksProperties"]
         )
     if data.get("containerOrchestrationType") is not None:
         import capo_batch.types.orchestration_type
 
         out["container_orchestration_type"] = (
-            capo_batch.types.orchestration_type.deserialize_json(
+            capo_batch.types.orchestration_type._deserialize_json(
                 data["containerOrchestrationType"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_json(data: dict) -> JobDefinition:
         import capo_batch.types.consumable_resource_properties
 
         out["consumable_resource_properties"] = (
-            capo_batch.types.consumable_resource_properties.deserialize_json(
+            capo_batch.types.consumable_resource_properties._deserialize_json(
                 data["consumableResourceProperties"]
             )
         )

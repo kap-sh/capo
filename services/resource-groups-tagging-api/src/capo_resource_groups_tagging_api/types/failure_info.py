@@ -24,7 +24,7 @@ class FailureInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FailureInfo:
+def _deserialize_aws_json_1_1(data: dict) -> FailureInfo:
     out: FailureInfo = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:
         out["status_code"] = data["StatusCode"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailureInfo:
         import capo_resource_groups_tagging_api.types.error_code
 
         out["error_code"] = (
-            capo_resource_groups_tagging_api.types.error_code.deserialize_aws_json_1_1(
+            capo_resource_groups_tagging_api.types.error_code._deserialize_aws_json_1_1(
                 data["ErrorCode"]
             )
         )
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> FailureInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FailureInfo:
+def _deserialize_cbor(data: dict) -> FailureInfo:
     out: FailureInfo = {}  # type: ignore[typeddict-item]
     if data.get("StatusCode") is not None:
         out["status_code"] = data["StatusCode"]
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> FailureInfo:
         import capo_resource_groups_tagging_api.types.error_code
 
         out["error_code"] = (
-            capo_resource_groups_tagging_api.types.error_code.deserialize_cbor(
+            capo_resource_groups_tagging_api.types.error_code._deserialize_cbor(
                 data["ErrorCode"]
             )
         )

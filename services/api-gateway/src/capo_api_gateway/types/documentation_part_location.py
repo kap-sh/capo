@@ -26,11 +26,11 @@ class DocumentationPartLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentationPartLocation) -> dict:
+def _serialize_json(value: DocumentationPartLocation) -> dict:
     out: dict = {}
     import capo_api_gateway.types.documentation_part_type
 
-    out["type"] = capo_api_gateway.types.documentation_part_type.serialize_json(
+    out["type"] = capo_api_gateway.types.documentation_part_type._serialize_json(
         value["type"]
     )
     if "path" in value:
@@ -44,12 +44,12 @@ def serialize_json(value: DocumentationPartLocation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DocumentationPartLocation:
+def _deserialize_json(data: dict) -> DocumentationPartLocation:
     out: DocumentationPartLocation = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_api_gateway.types.documentation_part_type
 
-        out["type"] = capo_api_gateway.types.documentation_part_type.deserialize_json(
+        out["type"] = capo_api_gateway.types.documentation_part_type._deserialize_json(
             data["type"]
         )
     else:

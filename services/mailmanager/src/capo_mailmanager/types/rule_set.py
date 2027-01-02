@@ -21,7 +21,7 @@ class RuleSet(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RuleSet:
+def _deserialize_aws_json_1_0(data: dict) -> RuleSet:
     out: RuleSet = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:
         out["rule_set_id"] = data["RuleSetId"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleSet:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_modification_date"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_mailmanager.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastModificationDate"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RuleSet:
+def _deserialize_cbor(data: dict) -> RuleSet:
     out: RuleSet = {}  # type: ignore[typeddict-item]
     if data.get("RuleSetId") is not None:
         out["rule_set_id"] = data["RuleSetId"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> RuleSet:
         import capo_mailmanager.types._prelude.timestamp
 
         out["last_modification_date"] = (
-            capo_mailmanager.types._prelude.timestamp.deserialize_cbor(
+            capo_mailmanager.types._prelude.timestamp._deserialize_cbor(
                 data["LastModificationDate"]
             )
         )

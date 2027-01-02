@@ -46,7 +46,7 @@ class AlgorithmSpecification(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AlgorithmSpecification) -> dict:
+def _serialize_aws_json_1_1(value: AlgorithmSpecification) -> dict:
     out: dict = {}
     if "training_image" in value:
         out["TrainingImage"] = value["training_image"]
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: AlgorithmSpecification) -> dict:
         import capo_sagemaker.types.training_input_mode
 
         out["TrainingInputMode"] = (
-            capo_sagemaker.types.training_input_mode.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._serialize_aws_json_1_1(
                 value["training_input_mode"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: AlgorithmSpecification) -> dict:
         import capo_sagemaker.types.metric_definition_list
 
         out["MetricDefinitions"] = (
-            capo_sagemaker.types.metric_definition_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.metric_definition_list._serialize_aws_json_1_1(
                 value["metric_definitions"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: AlgorithmSpecification) -> dict:
         import capo_sagemaker.types.training_container_entrypoint
 
         out["ContainerEntrypoint"] = (
-            capo_sagemaker.types.training_container_entrypoint.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_container_entrypoint._serialize_aws_json_1_1(
                 value["container_entrypoint"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_aws_json_1_1(value: AlgorithmSpecification) -> dict:
         import capo_sagemaker.types.training_container_arguments
 
         out["ContainerArguments"] = (
-            capo_sagemaker.types.training_container_arguments.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_container_arguments._serialize_aws_json_1_1(
                 value["container_arguments"]
             )
         )
@@ -92,14 +92,14 @@ def serialize_aws_json_1_1(value: AlgorithmSpecification) -> dict:
         import capo_sagemaker.types.training_image_config
 
         out["TrainingImageConfig"] = (
-            capo_sagemaker.types.training_image_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_image_config._serialize_aws_json_1_1(
                 value["training_image_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AlgorithmSpecification:
+def _deserialize_aws_json_1_1(data: dict) -> AlgorithmSpecification:
     out: AlgorithmSpecification = {}  # type: ignore[typeddict-item]
     if data.get("TrainingImage") is not None:
         out["training_image"] = data["TrainingImage"]
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmSpecification:
         import capo_sagemaker.types.training_input_mode
 
         out["training_input_mode"] = (
-            capo_sagemaker.types.training_input_mode.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_input_mode._deserialize_aws_json_1_1(
                 data["TrainingInputMode"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmSpecification:
         import capo_sagemaker.types.metric_definition_list
 
         out["metric_definitions"] = (
-            capo_sagemaker.types.metric_definition_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.metric_definition_list._deserialize_aws_json_1_1(
                 data["MetricDefinitions"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmSpecification:
         import capo_sagemaker.types.training_container_entrypoint
 
         out["container_entrypoint"] = (
-            capo_sagemaker.types.training_container_entrypoint.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_container_entrypoint._deserialize_aws_json_1_1(
                 data["ContainerEntrypoint"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmSpecification:
         import capo_sagemaker.types.training_container_arguments
 
         out["container_arguments"] = (
-            capo_sagemaker.types.training_container_arguments.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_container_arguments._deserialize_aws_json_1_1(
                 data["ContainerArguments"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_aws_json_1_1(data: dict) -> AlgorithmSpecification:
         import capo_sagemaker.types.training_image_config
 
         out["training_image_config"] = (
-            capo_sagemaker.types.training_image_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_image_config._deserialize_aws_json_1_1(
                 data["TrainingImageConfig"]
             )
         )

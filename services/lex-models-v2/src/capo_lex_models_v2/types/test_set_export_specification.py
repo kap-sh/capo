@@ -14,13 +14,13 @@ class TestSetExportSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetExportSpecification) -> dict:
+def _serialize_json(value: TestSetExportSpecification) -> dict:
     out: dict = {}
     out["testSetId"] = value["test_set_id"]
     return out
 
 
-def deserialize_json(data: dict) -> TestSetExportSpecification:
+def _deserialize_json(data: dict) -> TestSetExportSpecification:
     out: TestSetExportSpecification = {}  # type: ignore[typeddict-item]
     if data.get("testSetId") is not None:
         out["test_set_id"] = data["testSetId"]

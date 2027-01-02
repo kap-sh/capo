@@ -11,21 +11,21 @@ RemotePodNetworkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemotePodNetworkList) -> list:
+def _serialize_json(value: RemotePodNetworkList) -> list:
     import capo_eks.types.remote_pod_network
 
     out: list = []
     for item in value:
-        out.append(capo_eks.types.remote_pod_network.serialize_json(item))
+        out.append(capo_eks.types.remote_pod_network._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> RemotePodNetworkList:
+def _deserialize_json(data: list) -> RemotePodNetworkList:
     import capo_eks.types.remote_pod_network
 
     out: RemotePodNetworkList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_eks.types.remote_pod_network.deserialize_json(item))
+        out.append(capo_eks.types.remote_pod_network._deserialize_json(item))
     return out

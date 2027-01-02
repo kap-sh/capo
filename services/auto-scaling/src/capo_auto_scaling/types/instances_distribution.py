@@ -47,7 +47,7 @@ class InstancesDistribution(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: InstancesDistribution, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -85,12 +85,12 @@ def serialize_query(
     if "distribution_segments" in value:
         import capo_auto_scaling.types.distribution_segments
 
-        capo_auto_scaling.types.distribution_segments.serialize_query(
+        capo_auto_scaling.types.distribution_segments._serialize_query(
             value["distribution_segments"], pairs, f"{key_prefix}DistributionSegments"
         )
 
 
-def deserialize_query(el: Element) -> InstancesDistribution:
+def _deserialize_query(el: Element) -> InstancesDistribution:
     out: InstancesDistribution = {}  # type: ignore[typeddict-item]
     child_on_demand_allocation_strategy = el.find("OnDemandAllocationStrategy")
     if child_on_demand_allocation_strategy is not None:
@@ -121,7 +121,7 @@ def deserialize_query(el: Element) -> InstancesDistribution:
         import capo_auto_scaling.types.distribution_segments
 
         out["distribution_segments"] = (
-            capo_auto_scaling.types.distribution_segments.deserialize_query(
+            capo_auto_scaling.types.distribution_segments._deserialize_query(
                 child_distribution_segments
             )
         )

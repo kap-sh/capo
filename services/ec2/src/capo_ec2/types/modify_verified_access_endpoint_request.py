@@ -49,7 +49,7 @@ class ModifyVerifiedAccessEndpointRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVerifiedAccessEndpointRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -72,13 +72,13 @@ def serialize_ec2_query(
     if "load_balancer_options" in value:
         import capo_ec2.types.modify_verified_access_endpoint_load_balancer_options
 
-        capo_ec2.types.modify_verified_access_endpoint_load_balancer_options.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_endpoint_load_balancer_options._serialize_ec2_query(
             value["load_balancer_options"], pairs, f"{key_prefix}LoadBalancerOptions"
         )
     if "network_interface_options" in value:
         import capo_ec2.types.modify_verified_access_endpoint_eni_options
 
-        capo_ec2.types.modify_verified_access_endpoint_eni_options.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_endpoint_eni_options._serialize_ec2_query(
             value["network_interface_options"],
             pairs,
             f"{key_prefix}NetworkInterfaceOptions",
@@ -92,12 +92,12 @@ def serialize_ec2_query(
     if "rds_options" in value:
         import capo_ec2.types.modify_verified_access_endpoint_rds_options
 
-        capo_ec2.types.modify_verified_access_endpoint_rds_options.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_endpoint_rds_options._serialize_ec2_query(
             value["rds_options"], pairs, f"{key_prefix}RdsOptions"
         )
     if "cidr_options" in value:
         import capo_ec2.types.modify_verified_access_endpoint_cidr_options
 
-        capo_ec2.types.modify_verified_access_endpoint_cidr_options.serialize_ec2_query(
+        capo_ec2.types.modify_verified_access_endpoint_cidr_options._serialize_ec2_query(
             value["cidr_options"], pairs, f"{key_prefix}CidrOptions"
         )

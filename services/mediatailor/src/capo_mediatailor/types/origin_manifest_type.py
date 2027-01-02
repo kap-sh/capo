@@ -9,9 +9,9 @@ OriginManifestType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OriginManifestType) -> str:
+def _serialize_json(value: OriginManifestType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OriginManifestType:
+def _deserialize_json(data: str) -> OriginManifestType:
     return cast(OriginManifestType, data)

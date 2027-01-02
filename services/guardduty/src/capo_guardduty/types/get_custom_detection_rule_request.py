@@ -14,6 +14,6 @@ class GetCustomDetectionRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCustomDetectionRuleRequest) -> dict:
+def _serialize_json(value: GetCustomDetectionRuleRequest) -> dict:
     out: dict = {}
     return out

@@ -17,24 +17,24 @@ class AttributeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeDetails) -> dict:
+def _serialize_json(value: AttributeDetails) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.attribute_list
 
-    out["Attributes"] = capo_customer_profiles.types.attribute_list.serialize_json(
+    out["Attributes"] = capo_customer_profiles.types.attribute_list._serialize_json(
         value["attributes"]
     )
     out["Expression"] = value["expression"]
     return out
 
 
-def deserialize_json(data: dict) -> AttributeDetails:
+def _deserialize_json(data: dict) -> AttributeDetails:
     out: AttributeDetails = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_customer_profiles.types.attribute_list
 
         out["attributes"] = (
-            capo_customer_profiles.types.attribute_list.deserialize_json(
+            capo_customer_profiles.types.attribute_list._deserialize_json(
                 data["Attributes"]
             )
         )

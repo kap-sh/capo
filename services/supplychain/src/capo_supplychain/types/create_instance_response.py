@@ -16,12 +16,12 @@ class CreateInstanceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateInstanceResponse:
+def _deserialize_json(data: dict) -> CreateInstanceResponse:
     out: CreateInstanceResponse = {}  # type: ignore[typeddict-item]
     if data.get("instance") is not None:
         import capo_supplychain.types.instance
 
-        out["instance"] = capo_supplychain.types.instance.deserialize_json(
+        out["instance"] = capo_supplychain.types.instance._deserialize_json(
             data["instance"]
         )
     else:

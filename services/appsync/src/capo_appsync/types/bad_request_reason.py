@@ -7,5 +7,5 @@ BadRequestReason: TypeAlias = Literal["CODE_ERROR",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> BadRequestReason:
+def _deserialize_json(data: str) -> BadRequestReason:
     return cast(BadRequestReason, data)

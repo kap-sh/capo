@@ -21,7 +21,7 @@ class AttributeDetails(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AttributeDetails:
+def _deserialize_cbor(data: dict) -> AttributeDetails:
     out: AttributeDetails = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

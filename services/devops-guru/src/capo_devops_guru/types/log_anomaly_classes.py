@@ -11,12 +11,12 @@ LogAnomalyClasses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LogAnomalyClasses:
+def _deserialize_json(data: list) -> LogAnomalyClasses:
     import capo_devops_guru.types.log_anomaly_class
 
     out: LogAnomalyClasses = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_devops_guru.types.log_anomaly_class.deserialize_json(item))
+        out.append(capo_devops_guru.types.log_anomaly_class._deserialize_json(item))
     return out

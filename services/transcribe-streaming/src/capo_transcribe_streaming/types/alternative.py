@@ -20,20 +20,20 @@ class Alternative(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Alternative:
+def _deserialize_json(data: dict) -> Alternative:
     out: Alternative = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:
         out["transcript"] = data["Transcript"]
     if data.get("Items") is not None:
         import capo_transcribe_streaming.types.item_list
 
-        out["items"] = capo_transcribe_streaming.types.item_list.deserialize_json(
+        out["items"] = capo_transcribe_streaming.types.item_list._deserialize_json(
             data["Items"]
         )
     if data.get("Entities") is not None:
         import capo_transcribe_streaming.types.entity_list
 
-        out["entities"] = capo_transcribe_streaming.types.entity_list.deserialize_json(
+        out["entities"] = capo_transcribe_streaming.types.entity_list._deserialize_json(
             data["Entities"]
         )
     return out

@@ -11,7 +11,7 @@ NetworkConnectorsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> NetworkConnectorsList:
+def _deserialize_json(data: list) -> NetworkConnectorsList:
     import capo_lambda_core.types.network_connector_summary
 
     out: NetworkConnectorsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> NetworkConnectorsList:
         if item is None:
             continue
         out.append(
-            capo_lambda_core.types.network_connector_summary.deserialize_json(item)
+            capo_lambda_core.types.network_connector_summary._deserialize_json(item)
         )
     return out

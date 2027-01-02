@@ -26,7 +26,7 @@ class CommandExecutionResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CommandExecutionResult:
+def _deserialize_json(data: dict) -> CommandExecutionResult:
     out: CommandExecutionResult = {}  # type: ignore[typeddict-item]
     if data.get("S") is not None:
         out["s"] = data["S"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> CommandExecutionResult:
     if data.get("BIN") is not None:
         import capo_iot.types.binary_command_execution_result
 
-        out["bin"] = capo_iot.types.binary_command_execution_result.deserialize_json(
+        out["bin"] = capo_iot.types.binary_command_execution_result._deserialize_json(
             data["BIN"]
         )
     return out

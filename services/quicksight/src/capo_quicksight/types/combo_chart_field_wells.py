@@ -16,39 +16,39 @@ class ComboChartFieldWells(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComboChartFieldWells) -> dict:
+def _serialize_json(value: ComboChartFieldWells) -> dict:
     out: dict = {}
     if "combo_chart_aggregated_field_wells" in value:
         import capo_quicksight.types.combo_chart_aggregated_field_wells
 
         out["ComboChartAggregatedFieldWells"] = (
-            capo_quicksight.types.combo_chart_aggregated_field_wells.serialize_json(
+            capo_quicksight.types.combo_chart_aggregated_field_wells._serialize_json(
                 value["combo_chart_aggregated_field_wells"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComboChartFieldWells:
+def _deserialize_json(data: dict) -> ComboChartFieldWells:
     out: ComboChartFieldWells = {}  # type: ignore[typeddict-item]
     if data.get("ComboChartAggregatedFieldWells") is not None:
         import capo_quicksight.types.combo_chart_aggregated_field_wells
 
         out["combo_chart_aggregated_field_wells"] = (
-            capo_quicksight.types.combo_chart_aggregated_field_wells.deserialize_json(
+            capo_quicksight.types.combo_chart_aggregated_field_wells._deserialize_json(
                 data["ComboChartAggregatedFieldWells"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ComboChartFieldWells) -> dict[str, Any]:
+def _redact_sensitive(value: ComboChartFieldWells) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "combo_chart_aggregated_field_wells" in value:
         import capo_quicksight.types.combo_chart_aggregated_field_wells
 
         out["combo_chart_aggregated_field_wells"] = (
-            capo_quicksight.types.combo_chart_aggregated_field_wells.redact_sensitive(
+            capo_quicksight.types.combo_chart_aggregated_field_wells._redact_sensitive(
                 value["combo_chart_aggregated_field_wells"]
             )
         )

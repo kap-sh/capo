@@ -42,7 +42,7 @@ class ImportJobSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportJobSummary:
+def _deserialize_json(data: dict) -> ImportJobSummary:
     out: ImportJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("importJobId") is not None:
         out["import_job_id"] = data["importJobId"]
@@ -95,14 +95,14 @@ def deserialize_json(data: dict) -> ImportJobSummary:
     if data.get("metadata") is not None:
         import capo_wisdom.types.content_metadata
 
-        out["metadata"] = capo_wisdom.types.content_metadata.deserialize_json(
+        out["metadata"] = capo_wisdom.types.content_metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("externalSourceConfiguration") is not None:
         import capo_wisdom.types.external_source_configuration
 
         out["external_source_configuration"] = (
-            capo_wisdom.types.external_source_configuration.deserialize_json(
+            capo_wisdom.types.external_source_configuration._deserialize_json(
                 data["externalSourceConfiguration"]
             )
         )

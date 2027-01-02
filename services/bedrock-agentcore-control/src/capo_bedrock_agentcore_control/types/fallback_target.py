@@ -26,7 +26,7 @@ class FallbackTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FallbackTarget) -> dict:
+def _serialize_json(value: FallbackTarget) -> dict:
     out: dict = {}
     out["targetName"] = value["target_name"]
     if "model" in value:
@@ -35,7 +35,7 @@ def serialize_json(value: FallbackTarget) -> dict:
         import capo_bedrock_agentcore_control.types.fallback_triggers
 
         out["triggerOn"] = (
-            capo_bedrock_agentcore_control.types.fallback_triggers.serialize_json(
+            capo_bedrock_agentcore_control.types.fallback_triggers._serialize_json(
                 value["trigger_on"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: FallbackTarget) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FallbackTarget:
+def _deserialize_json(data: dict) -> FallbackTarget:
     out: FallbackTarget = {}  # type: ignore[typeddict-item]
     if data.get("targetName") is not None:
         out["target_name"] = data["targetName"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> FallbackTarget:
         import capo_bedrock_agentcore_control.types.fallback_triggers
 
         out["trigger_on"] = (
-            capo_bedrock_agentcore_control.types.fallback_triggers.deserialize_json(
+            capo_bedrock_agentcore_control.types.fallback_triggers._deserialize_json(
                 data["triggerOn"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> FallbackTarget:
     return out
 
 
-def redact_sensitive(value: FallbackTarget) -> dict[str, Any]:
+def _redact_sensitive(value: FallbackTarget) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_name" in value:
         out["target_name"] = "*** Sensitive Data Redacted ***"

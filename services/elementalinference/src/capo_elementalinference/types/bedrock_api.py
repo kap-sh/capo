@@ -6,9 +6,9 @@ BedrockApi: TypeAlias = Literal["INVOKE_MODEL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BedrockApi) -> str:
+def _serialize_json(value: BedrockApi) -> str:
     return value
 
 
-def deserialize_json(data: str) -> BedrockApi:
+def _deserialize_json(data: str) -> BedrockApi:
     return cast(BedrockApi, data)

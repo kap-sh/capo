@@ -16,7 +16,7 @@ class ListAutonomousDatabaseRefreshableClonesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListAutonomousDatabaseRefreshableClonesOutput:
     out: ListAutonomousDatabaseRefreshableClonesOutput = {}  # type: ignore[typeddict-item]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_0(
         import capo_odb.types.autonomous_database_refreshable_clone_list
 
         out["autonomous_database_refreshable_clones"] = (
-            capo_odb.types.autonomous_database_refreshable_clone_list.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_refreshable_clone_list._deserialize_aws_json_1_0(
                 data["autonomousDatabaseRefreshableClones"]
             )
         )

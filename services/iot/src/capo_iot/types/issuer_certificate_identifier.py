@@ -24,7 +24,7 @@ class IssuerCertificateIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IssuerCertificateIdentifier) -> dict:
+def _serialize_json(value: IssuerCertificateIdentifier) -> dict:
     out: dict = {}
     if "issuer_certificate_subject" in value:
         out["issuerCertificateSubject"] = value["issuer_certificate_subject"]
@@ -35,7 +35,7 @@ def serialize_json(value: IssuerCertificateIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IssuerCertificateIdentifier:
+def _deserialize_json(data: dict) -> IssuerCertificateIdentifier:
     out: IssuerCertificateIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("issuerCertificateSubject") is not None:
         out["issuer_certificate_subject"] = data["issuerCertificateSubject"]

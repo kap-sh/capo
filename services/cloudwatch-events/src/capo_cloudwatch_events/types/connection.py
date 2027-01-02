@@ -43,7 +43,7 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Connection:
+def _deserialize_aws_json_1_1(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionArn") is not None:
         out["connection_arn"] = data["ConnectionArn"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_cloudwatch_events.types.connection_state
 
         out["connection_state"] = (
-            capo_cloudwatch_events.types.connection_state.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_state._deserialize_aws_json_1_1(
                 data["ConnectionState"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_cloudwatch_events.types.connection_authorization_type
 
         out["authorization_type"] = (
-            capo_cloudwatch_events.types.connection_authorization_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_authorization_type._deserialize_aws_json_1_1(
                 data["AuthorizationType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_cloudwatch_events.types.timestamp
 
         out["creation_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_cloudwatch_events.types.timestamp
 
         out["last_modified_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> Connection:
         import capo_cloudwatch_events.types.timestamp
 
         out["last_authorized_time"] = (
-            capo_cloudwatch_events.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudwatch_events.types.timestamp._deserialize_aws_json_1_1(
                 data["LastAuthorizedTime"]
             )
         )

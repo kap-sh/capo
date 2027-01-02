@@ -10,5 +10,5 @@ ContactAttributeDateOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeDateOperator) -> str:
+def _serialize_json(value: ContactAttributeDateOperator) -> str:
     return value

@@ -16,12 +16,14 @@ class FilterExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterExpression) -> dict:
+def _serialize_json(value: FilterExpression) -> dict:
     out: dict = {}
     if "dimensions" in value:
         import capo_sustainability.types.dimension_list_map
 
-        out["Dimensions"] = capo_sustainability.types.dimension_list_map.serialize_json(
-            value["dimensions"]
+        out["Dimensions"] = (
+            capo_sustainability.types.dimension_list_map._serialize_json(
+                value["dimensions"]
+            )
         )
     return out

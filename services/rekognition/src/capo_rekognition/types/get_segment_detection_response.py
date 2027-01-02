@@ -46,13 +46,13 @@ class GetSegmentDetectionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSegmentDetectionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSegmentDetectionResponse:
     out: GetSegmentDetectionResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobStatus") is not None:
         import capo_rekognition.types.video_job_status
 
         out["job_status"] = (
-            capo_rekognition.types.video_job_status.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_job_status._deserialize_aws_json_1_1(
                 data["JobStatus"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSegmentDetectionResponse:
         import capo_rekognition.types.video_metadata_list
 
         out["video_metadata"] = (
-            capo_rekognition.types.video_metadata_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.video_metadata_list._deserialize_aws_json_1_1(
                 data["VideoMetadata"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSegmentDetectionResponse:
         import capo_rekognition.types.audio_metadata_list
 
         out["audio_metadata"] = (
-            capo_rekognition.types.audio_metadata_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.audio_metadata_list._deserialize_aws_json_1_1(
                 data["AudioMetadata"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSegmentDetectionResponse:
         import capo_rekognition.types.segment_detections
 
         out["segments"] = (
-            capo_rekognition.types.segment_detections.deserialize_aws_json_1_1(
+            capo_rekognition.types.segment_detections._deserialize_aws_json_1_1(
                 data["Segments"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSegmentDetectionResponse:
         import capo_rekognition.types.segment_types_info
 
         out["selected_segment_types"] = (
-            capo_rekognition.types.segment_types_info.deserialize_aws_json_1_1(
+            capo_rekognition.types.segment_types_info._deserialize_aws_json_1_1(
                 data["SelectedSegmentTypes"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSegmentDetectionResponse:
     if data.get("Video") is not None:
         import capo_rekognition.types.video
 
-        out["video"] = capo_rekognition.types.video.deserialize_aws_json_1_1(
+        out["video"] = capo_rekognition.types.video._deserialize_aws_json_1_1(
             data["Video"]
         )
     if data.get("JobTag") is not None:

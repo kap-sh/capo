@@ -19,13 +19,13 @@ class AssociatePhoneNumberWithUserRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociatePhoneNumberWithUserRequest) -> dict:
+def _serialize_json(value: AssociatePhoneNumberWithUserRequest) -> dict:
     out: dict = {}
     out["E164PhoneNumber"] = value["e164_phone_number"]
     return out
 
 
-def redact_sensitive(value: AssociatePhoneNumberWithUserRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AssociatePhoneNumberWithUserRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "e164_phone_number" in value:
         out["e164_phone_number"] = "*** Sensitive Data Redacted ***"

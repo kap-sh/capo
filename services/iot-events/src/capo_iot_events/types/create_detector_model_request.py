@@ -38,13 +38,13 @@ class CreateDetectorModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDetectorModelRequest) -> dict:
+def _serialize_json(value: CreateDetectorModelRequest) -> dict:
     out: dict = {}
     out["detectorModelName"] = value["detector_model_name"]
     import capo_iot_events.types.detector_model_definition
 
     out["detectorModelDefinition"] = (
-        capo_iot_events.types.detector_model_definition.serialize_json(
+        capo_iot_events.types.detector_model_definition._serialize_json(
             value["detector_model_definition"]
         )
     )
@@ -56,12 +56,12 @@ def serialize_json(value: CreateDetectorModelRequest) -> dict:
     if "tags" in value:
         import capo_iot_events.types.tags
 
-        out["tags"] = capo_iot_events.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_iot_events.types.tags._serialize_json(value["tags"])
     if "evaluation_method" in value:
         import capo_iot_events.types.evaluation_method
 
         out["evaluationMethod"] = (
-            capo_iot_events.types.evaluation_method.serialize_json(
+            capo_iot_events.types.evaluation_method._serialize_json(
                 value["evaluation_method"]
             )
         )

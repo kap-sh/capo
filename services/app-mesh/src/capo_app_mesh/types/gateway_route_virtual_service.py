@@ -14,13 +14,13 @@ class GatewayRouteVirtualService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GatewayRouteVirtualService) -> dict:
+def _serialize_json(value: GatewayRouteVirtualService) -> dict:
     out: dict = {}
     out["virtualServiceName"] = value["virtual_service_name"]
     return out
 
 
-def deserialize_json(data: dict) -> GatewayRouteVirtualService:
+def _deserialize_json(data: dict) -> GatewayRouteVirtualService:
     out: GatewayRouteVirtualService = {}  # type: ignore[typeddict-item]
     if data.get("virtualServiceName") is not None:
         out["virtual_service_name"] = data["virtualServiceName"]

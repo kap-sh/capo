@@ -26,40 +26,42 @@ class GenerationFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationFilters) -> dict:
+def _serialize_json(value: GenerationFilters) -> dict:
     out: dict = {}
     if "attribute_filters" in value:
         import capo_bedrock_agentcore.types.generation_attribute_filter_list
 
         out["attributeFilters"] = (
-            capo_bedrock_agentcore.types.generation_attribute_filter_list.serialize_json(
+            capo_bedrock_agentcore.types.generation_attribute_filter_list._serialize_json(
                 value["attribute_filters"]
             )
         )
     if "turn_count" in value:
         import capo_bedrock_agentcore.types.turn_count_range
 
-        out["turnCount"] = capo_bedrock_agentcore.types.turn_count_range.serialize_json(
-            value["turn_count"]
+        out["turnCount"] = (
+            capo_bedrock_agentcore.types.turn_count_range._serialize_json(
+                value["turn_count"]
+            )
         )
     if "evaluator_filters" in value:
         import capo_bedrock_agentcore.types.evaluator_filter_list
 
         out["evaluatorFilters"] = (
-            capo_bedrock_agentcore.types.evaluator_filter_list.serialize_json(
+            capo_bedrock_agentcore.types.evaluator_filter_list._serialize_json(
                 value["evaluator_filters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> GenerationFilters:
+def _deserialize_json(data: dict) -> GenerationFilters:
     out: GenerationFilters = {}  # type: ignore[typeddict-item]
     if data.get("attributeFilters") is not None:
         import capo_bedrock_agentcore.types.generation_attribute_filter_list
 
         out["attribute_filters"] = (
-            capo_bedrock_agentcore.types.generation_attribute_filter_list.deserialize_json(
+            capo_bedrock_agentcore.types.generation_attribute_filter_list._deserialize_json(
                 data["attributeFilters"]
             )
         )
@@ -67,7 +69,7 @@ def deserialize_json(data: dict) -> GenerationFilters:
         import capo_bedrock_agentcore.types.turn_count_range
 
         out["turn_count"] = (
-            capo_bedrock_agentcore.types.turn_count_range.deserialize_json(
+            capo_bedrock_agentcore.types.turn_count_range._deserialize_json(
                 data["turnCount"]
             )
         )
@@ -75,7 +77,7 @@ def deserialize_json(data: dict) -> GenerationFilters:
         import capo_bedrock_agentcore.types.evaluator_filter_list
 
         out["evaluator_filters"] = (
-            capo_bedrock_agentcore.types.evaluator_filter_list.deserialize_json(
+            capo_bedrock_agentcore.types.evaluator_filter_list._deserialize_json(
                 data["evaluatorFilters"]
             )
         )

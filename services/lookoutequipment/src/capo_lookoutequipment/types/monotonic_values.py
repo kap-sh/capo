@@ -19,13 +19,13 @@ class MonotonicValues(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> MonotonicValues:
+def _deserialize_aws_json_1_0(data: dict) -> MonotonicValues:
     out: MonotonicValues = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_lookoutequipment.types.statistical_issue_status
 
         out["status"] = (
-            capo_lookoutequipment.types.statistical_issue_status.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.statistical_issue_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> MonotonicValues:
         import capo_lookoutequipment.types.monotonicity
 
         out["monotonicity"] = (
-            capo_lookoutequipment.types.monotonicity.deserialize_aws_json_1_0(
+            capo_lookoutequipment.types.monotonicity._deserialize_aws_json_1_0(
                 data["Monotonicity"]
             )
         )

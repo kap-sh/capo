@@ -26,7 +26,7 @@ class ModifyUserGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyUserGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -35,13 +35,13 @@ def serialize_query(
     if "user_ids_to_add" in value:
         import capo_elasticache.types.user_id_list_input
 
-        capo_elasticache.types.user_id_list_input.serialize_query(
+        capo_elasticache.types.user_id_list_input._serialize_query(
             value["user_ids_to_add"], pairs, f"{key_prefix}UserIdsToAdd"
         )
     if "user_ids_to_remove" in value:
         import capo_elasticache.types.user_id_list_input
 
-        capo_elasticache.types.user_id_list_input.serialize_query(
+        capo_elasticache.types.user_id_list_input._serialize_query(
             value["user_ids_to_remove"], pairs, f"{key_prefix}UserIdsToRemove"
         )
     if "engine" in value:

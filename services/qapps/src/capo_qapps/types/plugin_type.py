@@ -23,5 +23,5 @@ PluginType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> PluginType:
+def _deserialize_json(data: str) -> PluginType:
     return cast(PluginType, data)

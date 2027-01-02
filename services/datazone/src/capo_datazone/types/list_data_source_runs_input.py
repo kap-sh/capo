@@ -28,6 +28,6 @@ class ListDataSourceRunsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDataSourceRunsInput) -> dict:
+def _serialize_json(value: ListDataSourceRunsInput) -> dict:
     out: dict = {}
     return out

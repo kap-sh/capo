@@ -35,7 +35,7 @@ class DescribeEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeEntityResponse:
+def _deserialize_json(data: dict) -> DescribeEntityResponse:
     out: DescribeEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("EntityType") is not None:
         out["entity_type"] = data["EntityType"]

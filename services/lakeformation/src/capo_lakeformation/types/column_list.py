@@ -9,21 +9,21 @@ ColumnList: TypeAlias = list["capo_lakeformation.types.column.Column"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ColumnList) -> list:
+def _serialize_json(value: ColumnList) -> list:
     import capo_lakeformation.types.column
 
     out: list = []
     for item in value:
-        out.append(capo_lakeformation.types.column.serialize_json(item))
+        out.append(capo_lakeformation.types.column._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ColumnList:
+def _deserialize_json(data: list) -> ColumnList:
     import capo_lakeformation.types.column
 
     out: ColumnList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.column.deserialize_json(item))
+        out.append(capo_lakeformation.types.column._deserialize_json(item))
     return out

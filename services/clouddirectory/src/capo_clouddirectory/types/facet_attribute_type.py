@@ -13,9 +13,9 @@ FacetAttributeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FacetAttributeType) -> str:
+def _serialize_json(value: FacetAttributeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FacetAttributeType:
+def _deserialize_json(data: str) -> FacetAttributeType:
     return cast(FacetAttributeType, data)

@@ -11,12 +11,12 @@ HistoricalMetricResults: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HistoricalMetricResults:
+def _deserialize_json(data: list) -> HistoricalMetricResults:
     import capo_connect.types.historical_metric_result
 
     out: HistoricalMetricResults = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.historical_metric_result.deserialize_json(item))
+        out.append(capo_connect.types.historical_metric_result._deserialize_json(item))
     return out

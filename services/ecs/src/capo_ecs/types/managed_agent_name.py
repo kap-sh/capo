@@ -6,9 +6,9 @@ ManagedAgentName: TypeAlias = Literal["ExecuteCommandAgent",]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ManagedAgentName) -> str:
+def _serialize_aws_json_1_1(value: ManagedAgentName) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> ManagedAgentName:
+def _deserialize_aws_json_1_1(data: str) -> ManagedAgentName:
     return cast(ManagedAgentName, data)

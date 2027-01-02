@@ -17,7 +17,7 @@ class AcceptDomainTransferFromAnotherAwsAccountRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: AcceptDomainTransferFromAnotherAwsAccountRequest,
 ) -> dict:
     out: dict = {}
@@ -27,14 +27,14 @@ def serialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AcceptDomainTransferFromAnotherAwsAccountRequest) -> dict:
+def _serialize_cbor(value: AcceptDomainTransferFromAnotherAwsAccountRequest) -> dict:
     out: dict = {}
     out["DomainName"] = value["domain_name"]
     out["Password"] = value["password"]
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: AcceptDomainTransferFromAnotherAwsAccountRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

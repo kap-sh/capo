@@ -23,7 +23,7 @@ class StreamSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StreamSelection) -> dict:
+def _serialize_json(value: StreamSelection) -> dict:
     out: dict = {}
     if "max_video_bits_per_second" in value:
         out["maxVideoBitsPerSecond"] = value["max_video_bits_per_second"]
@@ -32,13 +32,13 @@ def serialize_json(value: StreamSelection) -> dict:
     if "stream_order" in value:
         import capo_mediapackage_vod.types.stream_order
 
-        out["streamOrder"] = capo_mediapackage_vod.types.stream_order.serialize_json(
+        out["streamOrder"] = capo_mediapackage_vod.types.stream_order._serialize_json(
             value["stream_order"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> StreamSelection:
+def _deserialize_json(data: dict) -> StreamSelection:
     out: StreamSelection = {}  # type: ignore[typeddict-item]
     if data.get("maxVideoBitsPerSecond") is not None:
         out["max_video_bits_per_second"] = data["maxVideoBitsPerSecond"]
@@ -47,7 +47,9 @@ def deserialize_json(data: dict) -> StreamSelection:
     if data.get("streamOrder") is not None:
         import capo_mediapackage_vod.types.stream_order
 
-        out["stream_order"] = capo_mediapackage_vod.types.stream_order.deserialize_json(
-            data["streamOrder"]
+        out["stream_order"] = (
+            capo_mediapackage_vod.types.stream_order._deserialize_json(
+                data["streamOrder"]
+            )
         )
     return out

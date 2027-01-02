@@ -9,5 +9,5 @@ FilterArnList: TypeAlias = list["capo_inspector2.types.filter_arn.FilterArn"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FilterArnList) -> list:
+def _serialize_json(value: FilterArnList) -> list:
     return list(value)

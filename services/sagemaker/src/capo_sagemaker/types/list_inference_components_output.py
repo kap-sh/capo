@@ -19,13 +19,13 @@ class ListInferenceComponentsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInferenceComponentsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListInferenceComponentsOutput:
     out: ListInferenceComponentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("InferenceComponents") is not None:
         import capo_sagemaker.types.inference_component_summary_list
 
         out["inference_components"] = (
-            capo_sagemaker.types.inference_component_summary_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_component_summary_list._deserialize_aws_json_1_1(
                 data["InferenceComponents"]
             )
         )

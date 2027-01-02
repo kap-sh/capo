@@ -16,23 +16,23 @@ class BoxPlotStyleOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BoxPlotStyleOptions) -> dict:
+def _serialize_json(value: BoxPlotStyleOptions) -> dict:
     out: dict = {}
     if "fill_style" in value:
         import capo_quicksight.types.box_plot_fill_style
 
-        out["FillStyle"] = capo_quicksight.types.box_plot_fill_style.serialize_json(
+        out["FillStyle"] = capo_quicksight.types.box_plot_fill_style._serialize_json(
             value["fill_style"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> BoxPlotStyleOptions:
+def _deserialize_json(data: dict) -> BoxPlotStyleOptions:
     out: BoxPlotStyleOptions = {}  # type: ignore[typeddict-item]
     if data.get("FillStyle") is not None:
         import capo_quicksight.types.box_plot_fill_style
 
-        out["fill_style"] = capo_quicksight.types.box_plot_fill_style.deserialize_json(
+        out["fill_style"] = capo_quicksight.types.box_plot_fill_style._deserialize_json(
             data["FillStyle"]
         )
     return out

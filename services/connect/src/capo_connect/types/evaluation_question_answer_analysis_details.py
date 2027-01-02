@@ -28,12 +28,12 @@ EvaluationQuestionAnswerAnalysisDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationQuestionAnswerAnalysisDetails:
+def _deserialize_json(data: dict) -> EvaluationQuestionAnswerAnalysisDetails:
     if data.get("GenAI") is not None:
         import capo_connect.types.evaluation_gen_ai_answer_analysis_details
 
         return {
-            "GenAI": capo_connect.types.evaluation_gen_ai_answer_analysis_details.deserialize_json(
+            "GenAI": capo_connect.types.evaluation_gen_ai_answer_analysis_details._deserialize_json(
                 data["GenAI"]
             )
         }
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> EvaluationQuestionAnswerAnalysisDetails:
         import capo_connect.types.evaluation_contact_lens_answer_analysis_details
 
         return {
-            "ContactLens": capo_connect.types.evaluation_contact_lens_answer_analysis_details.deserialize_json(
+            "ContactLens": capo_connect.types.evaluation_contact_lens_answer_analysis_details._deserialize_json(
                 data["ContactLens"]
             )
         }

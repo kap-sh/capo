@@ -24,14 +24,14 @@ class NetworkConfigurationInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: NetworkConfigurationInfo) -> dict:
+def _serialize_aws_json_1_1(value: NetworkConfigurationInfo) -> dict:
     out: dict = {}
     out["VpceAccessRequired"] = value["vpce_access_required"]
     if "restrict_source_vpcs" in value:
         import capo_sso_admin.types.vpc_arn_list
 
         out["RestrictSourceVpcs"] = (
-            capo_sso_admin.types.vpc_arn_list.serialize_aws_json_1_1(
+            capo_sso_admin.types.vpc_arn_list._serialize_aws_json_1_1(
                 value["restrict_source_vpcs"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: NetworkConfigurationInfo) -> dict:
         import capo_sso_admin.types.ip_cidr_list
 
         out["AllowSourceIps"] = (
-            capo_sso_admin.types.ip_cidr_list.serialize_aws_json_1_1(
+            capo_sso_admin.types.ip_cidr_list._serialize_aws_json_1_1(
                 value["allow_source_ips"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_aws_json_1_1(value: NetworkConfigurationInfo) -> dict:
         import capo_sso_admin.types.application_arn_list
 
         out["ExcludeApplicationArns"] = (
-            capo_sso_admin.types.application_arn_list.serialize_aws_json_1_1(
+            capo_sso_admin.types.application_arn_list._serialize_aws_json_1_1(
                 value["exclude_application_arns"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationInfo:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationInfo:
     out: NetworkConfigurationInfo = {}  # type: ignore[typeddict-item]
     if data.get("VpceAccessRequired") is not None:
         out["vpce_access_required"] = data["VpceAccessRequired"]
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationInfo:
         import capo_sso_admin.types.vpc_arn_list
 
         out["restrict_source_vpcs"] = (
-            capo_sso_admin.types.vpc_arn_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.vpc_arn_list._deserialize_aws_json_1_1(
                 data["RestrictSourceVpcs"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationInfo:
         import capo_sso_admin.types.ip_cidr_list
 
         out["allow_source_ips"] = (
-            capo_sso_admin.types.ip_cidr_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.ip_cidr_list._deserialize_aws_json_1_1(
                 data["AllowSourceIps"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkConfigurationInfo:
         import capo_sso_admin.types.application_arn_list
 
         out["exclude_application_arns"] = (
-            capo_sso_admin.types.application_arn_list.deserialize_aws_json_1_1(
+            capo_sso_admin.types.application_arn_list._deserialize_aws_json_1_1(
                 data["ExcludeApplicationArns"]
             )
         )

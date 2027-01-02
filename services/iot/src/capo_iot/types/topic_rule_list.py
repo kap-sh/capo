@@ -9,12 +9,12 @@ TopicRuleList: TypeAlias = list["capo_iot.types.topic_rule_list_item.TopicRuleLi
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> TopicRuleList:
+def _deserialize_json(data: list) -> TopicRuleList:
     import capo_iot.types.topic_rule_list_item
 
     out: TopicRuleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.topic_rule_list_item.deserialize_json(item))
+        out.append(capo_iot.types.topic_rule_list_item._deserialize_json(item))
     return out

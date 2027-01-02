@@ -16,26 +16,26 @@ class SageMakerPipelineParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SageMakerPipelineParameters) -> dict:
+def _serialize_json(value: SageMakerPipelineParameters) -> dict:
     out: dict = {}
     if "pipeline_parameter_list" in value:
         import capo_scheduler.types.sage_maker_pipeline_parameter_list
 
         out["PipelineParameterList"] = (
-            capo_scheduler.types.sage_maker_pipeline_parameter_list.serialize_json(
+            capo_scheduler.types.sage_maker_pipeline_parameter_list._serialize_json(
                 value["pipeline_parameter_list"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SageMakerPipelineParameters:
+def _deserialize_json(data: dict) -> SageMakerPipelineParameters:
     out: SageMakerPipelineParameters = {}  # type: ignore[typeddict-item]
     if data.get("PipelineParameterList") is not None:
         import capo_scheduler.types.sage_maker_pipeline_parameter_list
 
         out["pipeline_parameter_list"] = (
-            capo_scheduler.types.sage_maker_pipeline_parameter_list.deserialize_json(
+            capo_scheduler.types.sage_maker_pipeline_parameter_list._deserialize_json(
                 data["PipelineParameterList"]
             )
         )

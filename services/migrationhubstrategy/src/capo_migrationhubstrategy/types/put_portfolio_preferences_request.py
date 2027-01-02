@@ -31,13 +31,13 @@ class PutPortfolioPreferencesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutPortfolioPreferencesRequest) -> dict:
+def _serialize_json(value: PutPortfolioPreferencesRequest) -> dict:
     out: dict = {}
     if "prioritize_business_goals" in value:
         import capo_migrationhubstrategy.types.prioritize_business_goals
 
         out["prioritizeBusinessGoals"] = (
-            capo_migrationhubstrategy.types.prioritize_business_goals.serialize_json(
+            capo_migrationhubstrategy.types.prioritize_business_goals._serialize_json(
                 value["prioritize_business_goals"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: PutPortfolioPreferencesRequest) -> dict:
         import capo_migrationhubstrategy.types.application_preferences
 
         out["applicationPreferences"] = (
-            capo_migrationhubstrategy.types.application_preferences.serialize_json(
+            capo_migrationhubstrategy.types.application_preferences._serialize_json(
                 value["application_preferences"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: PutPortfolioPreferencesRequest) -> dict:
         import capo_migrationhubstrategy.types.database_preferences
 
         out["databasePreferences"] = (
-            capo_migrationhubstrategy.types.database_preferences.serialize_json(
+            capo_migrationhubstrategy.types.database_preferences._serialize_json(
                 value["database_preferences"]
             )
         )

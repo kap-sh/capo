@@ -21,13 +21,13 @@ class BatchDeleteFirewallRuleResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeleteFirewallRuleResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeleteFirewallRuleResponse:
     out: BatchDeleteFirewallRuleResponse = {}  # type: ignore[typeddict-item]
     if data.get("DeletedFirewallRules") is not None:
         import capo_route53resolver.types.firewall_rules
 
         out["deleted_firewall_rules"] = (
-            capo_route53resolver.types.firewall_rules.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_rules._deserialize_aws_json_1_1(
                 data["DeletedFirewallRules"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> BatchDeleteFirewallRuleResponse:
         import capo_route53resolver.types.batch_delete_firewall_rule_errors
 
         out["delete_errors"] = (
-            capo_route53resolver.types.batch_delete_firewall_rule_errors.deserialize_aws_json_1_1(
+            capo_route53resolver.types.batch_delete_firewall_rule_errors._deserialize_aws_json_1_1(
                 data["DeleteErrors"]
             )
         )

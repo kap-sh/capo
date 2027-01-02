@@ -17,18 +17,18 @@ class GetFindingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFindingsRequest) -> dict:
+def _serialize_json(value: GetFindingsRequest) -> dict:
     out: dict = {}
     if "finding_ids" in value:
         import capo_macie2.types.__list_of__string
 
-        out["findingIds"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["findingIds"] = capo_macie2.types.__list_of__string._serialize_json(
             value["finding_ids"]
         )
     if "sort_criteria" in value:
         import capo_macie2.types.sort_criteria
 
-        out["sortCriteria"] = capo_macie2.types.sort_criteria.serialize_json(
+        out["sortCriteria"] = capo_macie2.types.sort_criteria._serialize_json(
             value["sort_criteria"]
         )
     return out

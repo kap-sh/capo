@@ -19,13 +19,13 @@ class ListAssessmentRunAgentsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAssessmentRunAgentsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAssessmentRunAgentsResponse:
     out: ListAssessmentRunAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("assessmentRunAgents") is not None:
         import capo_inspector.types.assessment_run_agent_list
 
         out["assessment_run_agents"] = (
-            capo_inspector.types.assessment_run_agent_list.deserialize_aws_json_1_1(
+            capo_inspector.types.assessment_run_agent_list._deserialize_aws_json_1_1(
                 data["assessmentRunAgents"]
             )
         )

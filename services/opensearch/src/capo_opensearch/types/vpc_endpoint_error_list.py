@@ -11,12 +11,12 @@ VpcEndpointErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VpcEndpointErrorList:
+def _deserialize_json(data: list) -> VpcEndpointErrorList:
     import capo_opensearch.types.vpc_endpoint_error
 
     out: VpcEndpointErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.vpc_endpoint_error.deserialize_json(item))
+        out.append(capo_opensearch.types.vpc_endpoint_error._deserialize_json(item))
     return out

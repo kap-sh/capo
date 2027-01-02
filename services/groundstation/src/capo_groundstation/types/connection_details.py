@@ -18,11 +18,11 @@ class ConnectionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectionDetails) -> dict:
+def _serialize_json(value: ConnectionDetails) -> dict:
     out: dict = {}
     import capo_groundstation.types.socket_address
 
-    out["socketAddress"] = capo_groundstation.types.socket_address.serialize_json(
+    out["socketAddress"] = capo_groundstation.types.socket_address._serialize_json(
         value["socket_address"]
     )
     if "mtu" in value:
@@ -30,13 +30,13 @@ def serialize_json(value: ConnectionDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ConnectionDetails:
+def _deserialize_json(data: dict) -> ConnectionDetails:
     out: ConnectionDetails = {}  # type: ignore[typeddict-item]
     if data.get("socketAddress") is not None:
         import capo_groundstation.types.socket_address
 
         out["socket_address"] = (
-            capo_groundstation.types.socket_address.deserialize_json(
+            capo_groundstation.types.socket_address._deserialize_json(
                 data["socketAddress"]
             )
         )

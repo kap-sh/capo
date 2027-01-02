@@ -25,7 +25,7 @@ class DescribeCanariesLastRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeCanariesLastRunRequest) -> dict:
+def _serialize_json(value: DescribeCanariesLastRunRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -35,14 +35,14 @@ def serialize_json(value: DescribeCanariesLastRunRequest) -> dict:
         import capo_synthetics.types.describe_canaries_last_run_name_filter
 
         out["Names"] = (
-            capo_synthetics.types.describe_canaries_last_run_name_filter.serialize_json(
+            capo_synthetics.types.describe_canaries_last_run_name_filter._serialize_json(
                 value["names"]
             )
         )
     if "browser_type" in value:
         import capo_synthetics.types.browser_type
 
-        out["BrowserType"] = capo_synthetics.types.browser_type.serialize_json(
+        out["BrowserType"] = capo_synthetics.types.browser_type._serialize_json(
             value["browser_type"]
         )
     return out

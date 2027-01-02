@@ -17,25 +17,25 @@ class ViewInputContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewInputContent) -> dict:
+def _serialize_json(value: ViewInputContent) -> dict:
     out: dict = {}
     if "template" in value:
         out["Template"] = value["template"]
     if "actions" in value:
         import capo_connect.types.view_actions
 
-        out["Actions"] = capo_connect.types.view_actions.serialize_json(
+        out["Actions"] = capo_connect.types.view_actions._serialize_json(
             value["actions"]
         )
     return out
 
 
-def redact_sensitive(value: ViewInputContent) -> dict[str, Any]:
+def _redact_sensitive(value: ViewInputContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "actions" in value:
         import capo_connect.types.view_actions
 
-        out["actions"] = capo_connect.types.view_actions.redact_sensitive(
+        out["actions"] = capo_connect.types.view_actions._redact_sensitive(
             value["actions"]
         )
     return out

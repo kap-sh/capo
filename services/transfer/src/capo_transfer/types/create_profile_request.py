@@ -23,24 +23,24 @@ class CreateProfileRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateProfileRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateProfileRequest) -> dict:
     out: dict = {}
     out["As2Id"] = value["as2_id"]
     import capo_transfer.types.profile_type
 
-    out["ProfileType"] = capo_transfer.types.profile_type.serialize_aws_json_1_1(
+    out["ProfileType"] = capo_transfer.types.profile_type._serialize_aws_json_1_1(
         value["profile_type"]
     )
     if "certificate_ids" in value:
         import capo_transfer.types.certificate_ids
 
         out["CertificateIds"] = (
-            capo_transfer.types.certificate_ids.serialize_aws_json_1_1(
+            capo_transfer.types.certificate_ids._serialize_aws_json_1_1(
                 value["certificate_ids"]
             )
         )
     if "tags" in value:
         import capo_transfer.types.tags
 
-        out["Tags"] = capo_transfer.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_transfer.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

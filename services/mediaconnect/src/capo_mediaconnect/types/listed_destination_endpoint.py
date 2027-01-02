@@ -68,7 +68,7 @@ class ListedDestinationEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListedDestinationEndpoint:
+def _deserialize_json(data: dict) -> ListedDestinationEndpoint:
     out: ListedDestinationEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> ListedDestinationEndpoint:
         import capo_mediaconnect.types.destination_endpoint_type
 
         out["destination_type"] = (
-            capo_mediaconnect.types.destination_endpoint_type.deserialize_json(
+            capo_mediaconnect.types.destination_endpoint_type._deserialize_json(
                 data["destinationType"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_json(data: dict) -> ListedDestinationEndpoint:
         import capo_mediaconnect.types.endpoint_lifecycle
 
         out["lifecycle_management"] = (
-            capo_mediaconnect.types.endpoint_lifecycle.deserialize_json(
+            capo_mediaconnect.types.endpoint_lifecycle._deserialize_json(
                 data["lifecycleManagement"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> ListedDestinationEndpoint:
         import capo_mediaconnect.types.resource_share_ownership
 
         out["resource_share_ownership"] = (
-            capo_mediaconnect.types.resource_share_ownership.deserialize_json(
+            capo_mediaconnect.types.resource_share_ownership._deserialize_json(
                 data["resourceShareOwnership"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_json(data: dict) -> ListedDestinationEndpoint:
         import capo_mediaconnect.types.resource_share_state
 
         out["resource_share_state"] = (
-            capo_mediaconnect.types.resource_share_state.deserialize_json(
+            capo_mediaconnect.types.resource_share_state._deserialize_json(
                 data["resourceShareState"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_json(data: dict) -> ListedDestinationEndpoint:
         import capo_mediaconnect.types.destination_endpoint_registration_state
 
         out["registration_state"] = (
-            capo_mediaconnect.types.destination_endpoint_registration_state.deserialize_json(
+            capo_mediaconnect.types.destination_endpoint_registration_state._deserialize_json(
                 data["registrationState"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_json(data: dict) -> ListedDestinationEndpoint:
         import capo_mediaconnect.types.destination_endpoint_connection_state
 
         out["connection_state"] = (
-            capo_mediaconnect.types.destination_endpoint_connection_state.deserialize_json(
+            capo_mediaconnect.types.destination_endpoint_connection_state._deserialize_json(
                 data["connectionState"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> ListedDestinationEndpoint:
         import capo_mediaconnect.types.endpoint_encryption_type
 
         out["decryption_type"] = (
-            capo_mediaconnect.types.endpoint_encryption_type.deserialize_json(
+            capo_mediaconnect.types.endpoint_encryption_type._deserialize_json(
                 data["decryptionType"]
             )
         )

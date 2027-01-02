@@ -21,7 +21,7 @@ class ComponentDependencyRequirement(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentDependencyRequirement) -> dict:
+def _serialize_json(value: ComponentDependencyRequirement) -> dict:
     out: dict = {}
     if "version_requirement" in value:
         out["versionRequirement"] = value["version_requirement"]
@@ -29,7 +29,7 @@ def serialize_json(value: ComponentDependencyRequirement) -> dict:
         import capo_greengrassv2.types.component_dependency_type
 
         out["dependencyType"] = (
-            capo_greengrassv2.types.component_dependency_type.serialize_json(
+            capo_greengrassv2.types.component_dependency_type._serialize_json(
                 value["dependency_type"]
             )
         )

@@ -34,7 +34,7 @@ class StreamingDistribution(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> StreamingDistribution:
+def _deserialize_xml(el: Element) -> StreamingDistribution:
     out: StreamingDistribution = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -55,7 +55,7 @@ def deserialize_xml(el: Element) -> StreamingDistribution:
     if child_last_modified_time is not None:
         import capo_cloudfront.types.timestamp
 
-        out["last_modified_time"] = capo_cloudfront.types.timestamp.deserialize_xml(
+        out["last_modified_time"] = capo_cloudfront.types.timestamp._deserialize_xml(
             child_last_modified_time
         )
     child_domain_name = el.find("DomainName")
@@ -68,7 +68,7 @@ def deserialize_xml(el: Element) -> StreamingDistribution:
         import capo_cloudfront.types.active_trusted_signers
 
         out["active_trusted_signers"] = (
-            capo_cloudfront.types.active_trusted_signers.deserialize_xml(
+            capo_cloudfront.types.active_trusted_signers._deserialize_xml(
                 child_active_trusted_signers
             )
         )
@@ -81,7 +81,7 @@ def deserialize_xml(el: Element) -> StreamingDistribution:
         import capo_cloudfront.types.streaming_distribution_config
 
         out["streaming_distribution_config"] = (
-            capo_cloudfront.types.streaming_distribution_config.deserialize_xml(
+            capo_cloudfront.types.streaming_distribution_config._deserialize_xml(
                 child_streaming_distribution_config
             )
         )

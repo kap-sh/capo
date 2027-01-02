@@ -19,7 +19,7 @@ class GetManagedThingMetaDataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedThingMetaDataResponse:
+def _deserialize_json(data: dict) -> GetManagedThingMetaDataResponse:
     out: GetManagedThingMetaDataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedThingId") is not None:
         out["managed_thing_id"] = data["ManagedThingId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> GetManagedThingMetaDataResponse:
         import capo_iot_managed_integrations.types.meta_data
 
         out["meta_data"] = (
-            capo_iot_managed_integrations.types.meta_data.deserialize_json(
+            capo_iot_managed_integrations.types.meta_data._deserialize_json(
                 data["MetaData"]
             )
         )

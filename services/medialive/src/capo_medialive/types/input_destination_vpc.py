@@ -16,7 +16,7 @@ class InputDestinationVpc(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputDestinationVpc:
+def _deserialize_json(data: dict) -> InputDestinationVpc:
     out: InputDestinationVpc = {}  # type: ignore[typeddict-item]
     if data.get("availabilityZone") is not None:
         out["availability_zone"] = data["availabilityZone"]

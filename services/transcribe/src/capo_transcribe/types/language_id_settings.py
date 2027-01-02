@@ -22,7 +22,7 @@ class LanguageIdSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LanguageIdSettings) -> dict:
+def _serialize_aws_json_1_1(value: LanguageIdSettings) -> dict:
     out: dict = {}
     if "vocabulary_name" in value:
         out["VocabularyName"] = value["vocabulary_name"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: LanguageIdSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LanguageIdSettings:
+def _deserialize_aws_json_1_1(data: dict) -> LanguageIdSettings:
     out: LanguageIdSettings = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> LanguageIdSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: LanguageIdSettings) -> dict:
+def _serialize_cbor(value: LanguageIdSettings) -> dict:
     out: dict = {}
     if "vocabulary_name" in value:
         out["VocabularyName"] = value["vocabulary_name"]
@@ -56,7 +56,7 @@ def serialize_cbor(value: LanguageIdSettings) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> LanguageIdSettings:
+def _deserialize_cbor(data: dict) -> LanguageIdSettings:
     out: LanguageIdSettings = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]

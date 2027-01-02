@@ -19,21 +19,21 @@ class SftpPortWithOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SftpPortWithOptions) -> dict:
+def _serialize_aws_json_1_1(value: SftpPortWithOptions) -> dict:
     out: dict = {}
     out["SftpPort"] = value["sftp_port"]
     if "communication_mode" in value:
         import capo_transfer.types.communication_mode
 
         out["CommunicationMode"] = (
-            capo_transfer.types.communication_mode.serialize_aws_json_1_1(
+            capo_transfer.types.communication_mode._serialize_aws_json_1_1(
                 value["communication_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SftpPortWithOptions:
+def _deserialize_aws_json_1_1(data: dict) -> SftpPortWithOptions:
     out: SftpPortWithOptions = {}  # type: ignore[typeddict-item]
     if data.get("SftpPort") is not None:
         out["sftp_port"] = data["SftpPort"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> SftpPortWithOptions:
         import capo_transfer.types.communication_mode
 
         out["communication_mode"] = (
-            capo_transfer.types.communication_mode.deserialize_aws_json_1_1(
+            capo_transfer.types.communication_mode._deserialize_aws_json_1_1(
                 data["CommunicationMode"]
             )
         )

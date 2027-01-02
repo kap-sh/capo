@@ -22,7 +22,7 @@ class ListExposuresByRemediationV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListExposuresByRemediationV2Request) -> dict:
+def _serialize_json(value: ListExposuresByRemediationV2Request) -> dict:
     out: dict = {}
     if "target_uid" in value:
         out["TargetUid"] = value["target_uid"]

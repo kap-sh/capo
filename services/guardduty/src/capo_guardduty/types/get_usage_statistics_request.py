@@ -30,20 +30,20 @@ class GetUsageStatisticsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetUsageStatisticsRequest) -> dict:
+def _serialize_json(value: GetUsageStatisticsRequest) -> dict:
     out: dict = {}
     if "usage_statistic_type" in value:
         import capo_guardduty.types.usage_statistic_type
 
         out["usageStatisticsType"] = (
-            capo_guardduty.types.usage_statistic_type.serialize_json(
+            capo_guardduty.types.usage_statistic_type._serialize_json(
                 value["usage_statistic_type"]
             )
         )
     if "usage_criteria" in value:
         import capo_guardduty.types.usage_criteria
 
-        out["usageCriteria"] = capo_guardduty.types.usage_criteria.serialize_json(
+        out["usageCriteria"] = capo_guardduty.types.usage_criteria._serialize_json(
             value["usage_criteria"]
         )
     if "unit" in value:

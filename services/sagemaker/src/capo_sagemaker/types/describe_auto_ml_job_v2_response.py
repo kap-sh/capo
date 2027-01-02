@@ -111,7 +111,7 @@ class DescribeAutoMLJobV2Response(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
     out: DescribeAutoMLJobV2Response = {}  # type: ignore[typeddict-item]
     if data.get("AutoMLJobName") is not None:
         out["auto_ml_job_name"] = data["AutoMLJobName"]
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_job_input_data_config
 
         out["auto_ml_job_input_data_config"] = (
-            capo_sagemaker.types.auto_ml_job_input_data_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_input_data_config._deserialize_aws_json_1_1(
                 data["AutoMLJobInputDataConfig"]
             )
         )
@@ -129,7 +129,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_output_data_config
 
         out["output_data_config"] = (
-            capo_sagemaker.types.auto_ml_output_data_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_output_data_config._deserialize_aws_json_1_1(
                 data["OutputDataConfig"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_job_objective
 
         out["auto_ml_job_objective"] = (
-            capo_sagemaker.types.auto_ml_job_objective.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_objective._deserialize_aws_json_1_1(
                 data["AutoMLJobObjective"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_problem_type_config
 
         out["auto_ml_problem_type_config"] = (
-            capo_sagemaker.types.auto_ml_problem_type_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_problem_type_config._deserialize_aws_json_1_1(
                 data["AutoMLProblemTypeConfig"]
             )
         )
@@ -155,27 +155,27 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_problem_type_config_name
 
         out["auto_ml_problem_type_config_name"] = (
-            capo_sagemaker.types.auto_ml_problem_type_config_name.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_problem_type_config_name._deserialize_aws_json_1_1(
                 data["AutoMLProblemTypeConfigName"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("EndTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["end_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["EndTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_partial_failure_reasons
 
         out["partial_failure_reasons"] = (
-            capo_sagemaker.types.auto_ml_partial_failure_reasons.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_partial_failure_reasons._deserialize_aws_json_1_1(
                 data["PartialFailureReasons"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_candidate
 
         out["best_candidate"] = (
-            capo_sagemaker.types.auto_ml_candidate.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_candidate._deserialize_aws_json_1_1(
                 data["BestCandidate"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_job_status
 
         out["auto_ml_job_status"] = (
-            capo_sagemaker.types.auto_ml_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_status._deserialize_aws_json_1_1(
                 data["AutoMLJobStatus"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_job_secondary_status
 
         out["auto_ml_job_secondary_status"] = (
-            capo_sagemaker.types.auto_ml_job_secondary_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_secondary_status._deserialize_aws_json_1_1(
                 data["AutoMLJobSecondaryStatus"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_job_artifacts
 
         out["auto_ml_job_artifacts"] = (
-            capo_sagemaker.types.auto_ml_job_artifacts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_artifacts._deserialize_aws_json_1_1(
                 data["AutoMLJobArtifacts"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_resolved_attributes
 
         out["resolved_attributes"] = (
-            capo_sagemaker.types.auto_ml_resolved_attributes.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_resolved_attributes._deserialize_aws_json_1_1(
                 data["ResolvedAttributes"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.model_deploy_config
 
         out["model_deploy_config"] = (
-            capo_sagemaker.types.model_deploy_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_deploy_config._deserialize_aws_json_1_1(
                 data["ModelDeployConfig"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.model_deploy_result
 
         out["model_deploy_result"] = (
-            capo_sagemaker.types.model_deploy_result.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_deploy_result._deserialize_aws_json_1_1(
                 data["ModelDeployResult"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_data_split_config
 
         out["data_split_config"] = (
-            capo_sagemaker.types.auto_ml_data_split_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_data_split_config._deserialize_aws_json_1_1(
                 data["DataSplitConfig"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_security_config
 
         out["security_config"] = (
-            capo_sagemaker.types.auto_ml_security_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_security_config._deserialize_aws_json_1_1(
                 data["SecurityConfig"]
             )
         )
@@ -265,7 +265,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAutoMLJobV2Response:
         import capo_sagemaker.types.auto_ml_compute_config
 
         out["auto_ml_compute_config"] = (
-            capo_sagemaker.types.auto_ml_compute_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_compute_config._deserialize_aws_json_1_1(
                 data["AutoMLComputeConfig"]
             )
         )

@@ -6,5 +6,5 @@ ResourceToTag: TypeAlias = Literal["lambda-function",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceToTag) -> str:
+def _serialize_json(value: ResourceToTag) -> str:
     return value

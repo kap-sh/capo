@@ -32,7 +32,7 @@ class OrderableDBInstanceOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OrderableDBInstanceOption:
+def _deserialize_query(el: Element) -> OrderableDBInstanceOption:
     out: OrderableDBInstanceOption = {}  # type: ignore[typeddict-item]
     child_engine = el.find("Engine")
     if child_engine is not None:
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> OrderableDBInstanceOption:
         import capo_docdb.types.availability_zone_list
 
         out["availability_zones"] = (
-            capo_docdb.types.availability_zone_list.deserialize_query(
+            capo_docdb.types.availability_zone_list._deserialize_query(
                 child_availability_zones
             )
         )

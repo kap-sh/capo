@@ -9,5 +9,5 @@ Results: TypeAlias = list["capo_config_service.types.string.String"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Results:
+def _deserialize_aws_json_1_1(data: list) -> Results:
     return [item for item in data if item is not None]

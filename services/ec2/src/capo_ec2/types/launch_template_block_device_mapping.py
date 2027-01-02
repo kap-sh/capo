@@ -25,7 +25,7 @@ class LaunchTemplateBlockDeviceMapping(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateBlockDeviceMapping:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateBlockDeviceMapping:
     out: LaunchTemplateBlockDeviceMapping = {}  # type: ignore[typeddict-item]
     child_device_name = el.find("deviceName")
     if child_device_name is not None:
@@ -38,7 +38,7 @@ def deserialize_ec2_query(el: Element) -> LaunchTemplateBlockDeviceMapping:
         import capo_ec2.types.launch_template_ebs_block_device
 
         out["ebs"] = (
-            capo_ec2.types.launch_template_ebs_block_device.deserialize_ec2_query(
+            capo_ec2.types.launch_template_ebs_block_device._deserialize_ec2_query(
                 child_ebs
             )
         )

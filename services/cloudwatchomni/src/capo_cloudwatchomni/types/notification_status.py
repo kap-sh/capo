@@ -9,5 +9,5 @@ NotificationStatus: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> NotificationStatus:
+def _deserialize_cbor(data: str) -> NotificationStatus:
     return cast(NotificationStatus, data)

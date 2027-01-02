@@ -11,9 +11,9 @@ ValueAsStringList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueAsStringList) -> list:
+def _serialize_json(value: ValueAsStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ValueAsStringList:
+def _deserialize_json(data: list) -> ValueAsStringList:
     return [item for item in data if item is not None]

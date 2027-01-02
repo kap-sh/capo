@@ -11,7 +11,7 @@ MetaLibraryTemplatesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetaLibraryTemplatesList:
+def _deserialize_json(data: list) -> MetaLibraryTemplatesList:
     import capo_socialmessaging.types.meta_library_template_definition
 
     out: MetaLibraryTemplatesList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> MetaLibraryTemplatesList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.meta_library_template_definition.deserialize_json(
+            capo_socialmessaging.types.meta_library_template_definition._deserialize_json(
                 item
             )
         )

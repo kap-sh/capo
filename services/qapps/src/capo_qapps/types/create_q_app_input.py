@@ -26,18 +26,18 @@ class CreateQAppInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateQAppInput) -> dict:
+def _serialize_json(value: CreateQAppInput) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     if "description" in value:
         out["description"] = value["description"]
     import capo_qapps.types.app_definition_input
 
-    out["appDefinition"] = capo_qapps.types.app_definition_input.serialize_json(
+    out["appDefinition"] = capo_qapps.types.app_definition_input._serialize_json(
         value["app_definition"]
     )
     if "tags" in value:
         import capo_qapps.types.tag_map
 
-        out["tags"] = capo_qapps.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_qapps.types.tag_map._serialize_json(value["tags"])
     return out

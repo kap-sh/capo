@@ -16,14 +16,14 @@ class TimestampRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TimestampRange) -> dict:
+def _serialize_aws_json_1_1(value: TimestampRange) -> dict:
     out: dict = {}
     if "start" in value:
         import capo_acm.types.t_stamp
 
-        out["Start"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(value["start"])
+        out["Start"] = capo_acm.types.t_stamp._serialize_aws_json_1_1(value["start"])
     if "end" in value:
         import capo_acm.types.t_stamp
 
-        out["End"] = capo_acm.types.t_stamp.serialize_aws_json_1_1(value["end"])
+        out["End"] = capo_acm.types.t_stamp._serialize_aws_json_1_1(value["end"])
     return out

@@ -32,13 +32,13 @@ class OfferingTransaction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OfferingTransaction:
+def _deserialize_aws_json_1_1(data: dict) -> OfferingTransaction:
     out: OfferingTransaction = {}  # type: ignore[typeddict-item]
     if data.get("offeringStatus") is not None:
         import capo_device_farm.types.offering_status
 
         out["offering_status"] = (
-            capo_device_farm.types.offering_status.deserialize_aws_json_1_1(
+            capo_device_farm.types.offering_status._deserialize_aws_json_1_1(
                 data["offeringStatus"]
             )
         )
@@ -49,13 +49,13 @@ def deserialize_aws_json_1_1(data: dict) -> OfferingTransaction:
     if data.get("createdOn") is not None:
         import capo_device_farm.types.date_time
 
-        out["created_on"] = capo_device_farm.types.date_time.deserialize_aws_json_1_1(
+        out["created_on"] = capo_device_farm.types.date_time._deserialize_aws_json_1_1(
             data["createdOn"]
         )
     if data.get("cost") is not None:
         import capo_device_farm.types.monetary_amount
 
-        out["cost"] = capo_device_farm.types.monetary_amount.deserialize_aws_json_1_1(
+        out["cost"] = capo_device_farm.types.monetary_amount._deserialize_aws_json_1_1(
             data["cost"]
         )
     return out

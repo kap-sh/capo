@@ -14,7 +14,7 @@ class DescribeDeviceFleetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeDeviceFleetRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeDeviceFleetRequest) -> dict:
     out: dict = {}
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]

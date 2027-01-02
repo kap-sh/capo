@@ -11,17 +11,17 @@ JobManifestFormat: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def to_xml_text(value: JobManifestFormat) -> str:
+def _to_xml_text(value: JobManifestFormat) -> str:
     return value
 
 
-def from_xml_text(text: str) -> JobManifestFormat:
+def _from_xml_text(text: str) -> JobManifestFormat:
     return cast(JobManifestFormat, text)
 
 
-def serialize_xml(value: JobManifestFormat, parent: Element, tag: str) -> None:
-    SubElement(parent, tag).text = to_xml_text(value)
+def _serialize_xml(value: JobManifestFormat, parent: Element, tag: str) -> None:
+    SubElement(parent, tag).text = _to_xml_text(value)
 
 
-def deserialize_xml(el: Element) -> JobManifestFormat:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> JobManifestFormat:
+    return _from_xml_text(el.text or "")

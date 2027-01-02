@@ -40,18 +40,18 @@ class PanelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PanelConfiguration) -> dict:
+def _serialize_json(value: PanelConfiguration) -> dict:
     out: dict = {}
     if "title" in value:
         import capo_quicksight.types.panel_title_options
 
-        out["Title"] = capo_quicksight.types.panel_title_options.serialize_json(
+        out["Title"] = capo_quicksight.types.panel_title_options._serialize_json(
             value["title"]
         )
     if "border_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["BorderVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["BorderVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["border_visibility"]
         )
     if "border_thickness" in value:
@@ -59,7 +59,7 @@ def serialize_json(value: PanelConfiguration) -> dict:
     if "border_style" in value:
         import capo_quicksight.types.panel_border_style
 
-        out["BorderStyle"] = capo_quicksight.types.panel_border_style.serialize_json(
+        out["BorderStyle"] = capo_quicksight.types.panel_border_style._serialize_json(
             value["border_style"]
         )
     if "border_color" in value:
@@ -67,7 +67,7 @@ def serialize_json(value: PanelConfiguration) -> dict:
     if "gutter_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["GutterVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["GutterVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["gutter_visibility"]
         )
     if "gutter_spacing" in value:
@@ -75,7 +75,7 @@ def serialize_json(value: PanelConfiguration) -> dict:
     if "background_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["BackgroundVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["BackgroundVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["background_visibility"]
         )
     if "background_color" in value:
@@ -83,18 +83,18 @@ def serialize_json(value: PanelConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PanelConfiguration:
+def _deserialize_json(data: dict) -> PanelConfiguration:
     out: PanelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         import capo_quicksight.types.panel_title_options
 
-        out["title"] = capo_quicksight.types.panel_title_options.deserialize_json(
+        out["title"] = capo_quicksight.types.panel_title_options._deserialize_json(
             data["Title"]
         )
     if data.get("BorderVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["border_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["border_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["BorderVisibility"]
         )
     if data.get("BorderThickness") is not None:
@@ -102,15 +102,17 @@ def deserialize_json(data: dict) -> PanelConfiguration:
     if data.get("BorderStyle") is not None:
         import capo_quicksight.types.panel_border_style
 
-        out["border_style"] = capo_quicksight.types.panel_border_style.deserialize_json(
-            data["BorderStyle"]
+        out["border_style"] = (
+            capo_quicksight.types.panel_border_style._deserialize_json(
+                data["BorderStyle"]
+            )
         )
     if data.get("BorderColor") is not None:
         out["border_color"] = data["BorderColor"]
     if data.get("GutterVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["gutter_visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["gutter_visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["GutterVisibility"]
         )
     if data.get("GutterSpacing") is not None:
@@ -119,7 +121,7 @@ def deserialize_json(data: dict) -> PanelConfiguration:
         import capo_quicksight.types.visibility
 
         out["background_visibility"] = (
-            capo_quicksight.types.visibility.deserialize_json(
+            capo_quicksight.types.visibility._deserialize_json(
                 data["BackgroundVisibility"]
             )
         )

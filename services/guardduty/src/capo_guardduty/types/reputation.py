@@ -18,7 +18,7 @@ class Reputation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Reputation:
+def _deserialize_json(data: dict) -> Reputation:
     out: Reputation = {}  # type: ignore[typeddict-item]
     if data.get("findingTimeDisposition") is not None:
         out["finding_time_disposition"] = data["findingTimeDisposition"]

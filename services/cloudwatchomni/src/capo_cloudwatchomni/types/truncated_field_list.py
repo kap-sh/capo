@@ -11,10 +11,10 @@ TruncatedFieldList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TruncatedFieldList) -> list:
+def _serialize_cbor(value: TruncatedFieldList) -> list:
     import capo_cloudwatchomni.types.truncated_field
 
     out: list = []
     for item in value:
-        out.append(capo_cloudwatchomni.types.truncated_field.serialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.truncated_field._serialize_cbor(item))
     return out

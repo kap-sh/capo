@@ -11,7 +11,7 @@ KeySchema: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> KeySchema:
+def _deserialize_aws_json_1_0(data: list) -> KeySchema:
     import capo_dynamodb_streams.types.key_schema_element
 
     out: KeySchema = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> KeySchema:
         if item is None:
             continue
         out.append(
-            capo_dynamodb_streams.types.key_schema_element.deserialize_aws_json_1_0(
+            capo_dynamodb_streams.types.key_schema_element._deserialize_aws_json_1_0(
                 item
             )
         )

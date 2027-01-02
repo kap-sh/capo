@@ -16,6 +16,6 @@ class DeleteServiceLinkedAnalyzerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteServiceLinkedAnalyzerRequest) -> dict:
+def _serialize_json(value: DeleteServiceLinkedAnalyzerRequest) -> dict:
     out: dict = {}
     return out

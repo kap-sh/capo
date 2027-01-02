@@ -17,14 +17,14 @@ class ReplicationDestination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicationDestination) -> dict:
+def _serialize_aws_json_1_1(value: ReplicationDestination) -> dict:
     out: dict = {}
     out["region"] = value["region"]
     out["registryId"] = value["registry_id"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReplicationDestination:
+def _deserialize_aws_json_1_1(data: dict) -> ReplicationDestination:
     out: ReplicationDestination = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         out["region"] = data["region"]

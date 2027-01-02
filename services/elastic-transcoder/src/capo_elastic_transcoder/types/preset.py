@@ -40,7 +40,7 @@ class Preset(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Preset:
+def _deserialize_json(data: dict) -> Preset:
     out: Preset = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -55,19 +55,19 @@ def deserialize_json(data: dict) -> Preset:
     if data.get("Audio") is not None:
         import capo_elastic_transcoder.types.audio_parameters
 
-        out["audio"] = capo_elastic_transcoder.types.audio_parameters.deserialize_json(
+        out["audio"] = capo_elastic_transcoder.types.audio_parameters._deserialize_json(
             data["Audio"]
         )
     if data.get("Video") is not None:
         import capo_elastic_transcoder.types.video_parameters
 
-        out["video"] = capo_elastic_transcoder.types.video_parameters.deserialize_json(
+        out["video"] = capo_elastic_transcoder.types.video_parameters._deserialize_json(
             data["Video"]
         )
     if data.get("Thumbnails") is not None:
         import capo_elastic_transcoder.types.thumbnails
 
-        out["thumbnails"] = capo_elastic_transcoder.types.thumbnails.deserialize_json(
+        out["thumbnails"] = capo_elastic_transcoder.types.thumbnails._deserialize_json(
             data["Thumbnails"]
         )
     if data.get("Type") is not None:

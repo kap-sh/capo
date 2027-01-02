@@ -10,9 +10,9 @@ ScopeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScopeType) -> str:
+def _serialize_json(value: ScopeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScopeType:
+def _deserialize_json(data: str) -> ScopeType:
     return cast(ScopeType, data)

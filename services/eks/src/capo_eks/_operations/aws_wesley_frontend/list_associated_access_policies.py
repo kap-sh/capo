@@ -33,15 +33,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidRequestException":
-            raise capo_eks.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_eks.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_eks.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_eks.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServerException":
-            raise capo_eks.errors.server_exception.ServerException.from_json(
+            raise capo_eks.errors.server_exception.ServerException._from_json(
                 data, message, response=response
             )
         case _:
@@ -51,7 +51,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.list_associated_access_policies_response.ListAssociatedAccessPoliciesResponse:
-    out: capo_eks.types.list_associated_access_policies_response.ListAssociatedAccessPoliciesResponse = capo_eks.types.list_associated_access_policies_response.deserialize_json(
+    out: capo_eks.types.list_associated_access_policies_response.ListAssociatedAccessPoliciesResponse = capo_eks.types.list_associated_access_policies_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -60,7 +60,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_eks.types.list_associated_access_policies_response.ListAssociatedAccessPoliciesResponse:
-    out: capo_eks.types.list_associated_access_policies_response.ListAssociatedAccessPoliciesResponse = capo_eks.types.list_associated_access_policies_response.deserialize_json(
+    out: capo_eks.types.list_associated_access_policies_response.ListAssociatedAccessPoliciesResponse = capo_eks.types.list_associated_access_policies_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

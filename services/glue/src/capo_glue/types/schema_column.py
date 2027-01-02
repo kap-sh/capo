@@ -17,7 +17,7 @@ class SchemaColumn(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaColumn) -> dict:
+def _serialize_aws_json_1_1(value: SchemaColumn) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: SchemaColumn) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaColumn:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaColumn:
     out: SchemaColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]

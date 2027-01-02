@@ -49,7 +49,7 @@ class Environment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Environment:
+def _deserialize_json(data: dict) -> Environment:
     out: Environment = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> Environment:
     if data.get("status") is not None:
         import capo_finspace.types.environment_status
 
-        out["status"] = capo_finspace.types.environment_status.deserialize_json(
+        out["status"] = capo_finspace.types.environment_status._deserialize_json(
             data["status"]
         )
     if data.get("environmentUrl") is not None:
@@ -78,14 +78,14 @@ def deserialize_json(data: dict) -> Environment:
     if data.get("federationMode") is not None:
         import capo_finspace.types.federation_mode
 
-        out["federation_mode"] = capo_finspace.types.federation_mode.deserialize_json(
+        out["federation_mode"] = capo_finspace.types.federation_mode._deserialize_json(
             data["federationMode"]
         )
     if data.get("federationParameters") is not None:
         import capo_finspace.types.federation_parameters
 
         out["federation_parameters"] = (
-            capo_finspace.types.federation_parameters.deserialize_json(
+            capo_finspace.types.federation_parameters._deserialize_json(
                 data["federationParameters"]
             )
         )

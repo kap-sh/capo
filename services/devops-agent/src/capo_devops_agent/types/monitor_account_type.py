@@ -7,9 +7,9 @@ MonitorAccountType: TypeAlias = Literal["monitor",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonitorAccountType) -> str:
+def _serialize_json(value: MonitorAccountType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MonitorAccountType:
+def _deserialize_json(data: str) -> MonitorAccountType:
     return cast(MonitorAccountType, data)

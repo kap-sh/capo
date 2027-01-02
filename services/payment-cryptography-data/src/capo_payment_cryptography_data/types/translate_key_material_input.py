@@ -26,19 +26,19 @@ class TranslateKeyMaterialInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranslateKeyMaterialInput) -> dict:
+def _serialize_json(value: TranslateKeyMaterialInput) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.incoming_key_material
 
     out["IncomingKeyMaterial"] = (
-        capo_payment_cryptography_data.types.incoming_key_material.serialize_json(
+        capo_payment_cryptography_data.types.incoming_key_material._serialize_json(
             value["incoming_key_material"]
         )
     )
     import capo_payment_cryptography_data.types.outgoing_key_material
 
     out["OutgoingKeyMaterial"] = (
-        capo_payment_cryptography_data.types.outgoing_key_material.serialize_json(
+        capo_payment_cryptography_data.types.outgoing_key_material._serialize_json(
             value["outgoing_key_material"]
         )
     )
@@ -46,20 +46,20 @@ def serialize_json(value: TranslateKeyMaterialInput) -> dict:
         import capo_payment_cryptography_data.types.key_check_value_algorithm
 
         out["KeyCheckValueAlgorithm"] = (
-            capo_payment_cryptography_data.types.key_check_value_algorithm.serialize_json(
+            capo_payment_cryptography_data.types.key_check_value_algorithm._serialize_json(
                 value["key_check_value_algorithm"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TranslateKeyMaterialInput) -> dict[str, Any]:
+def _redact_sensitive(value: TranslateKeyMaterialInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "incoming_key_material" in value:
         import capo_payment_cryptography_data.types.incoming_key_material
 
         out["incoming_key_material"] = (
-            capo_payment_cryptography_data.types.incoming_key_material.redact_sensitive(
+            capo_payment_cryptography_data.types.incoming_key_material._redact_sensitive(
                 value["incoming_key_material"]
             )
         )

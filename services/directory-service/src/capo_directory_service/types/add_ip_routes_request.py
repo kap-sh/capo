@@ -22,12 +22,12 @@ class AddIpRoutesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AddIpRoutesRequest) -> dict:
+def _serialize_aws_json_1_1(value: AddIpRoutesRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.ip_routes
 
-    out["IpRoutes"] = capo_directory_service.types.ip_routes.serialize_aws_json_1_1(
+    out["IpRoutes"] = capo_directory_service.types.ip_routes._serialize_aws_json_1_1(
         value["ip_routes"]
     )
     if "update_security_group_for_directory_controllers" in value:
@@ -38,12 +38,12 @@ def serialize_aws_json_1_1(value: AddIpRoutesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AddIpRoutesRequest) -> dict:
+def _serialize_cbor(value: AddIpRoutesRequest) -> dict:
     out: dict = {}
     out["DirectoryId"] = value["directory_id"]
     import capo_directory_service.types.ip_routes
 
-    out["IpRoutes"] = capo_directory_service.types.ip_routes.serialize_cbor(
+    out["IpRoutes"] = capo_directory_service.types.ip_routes._serialize_cbor(
         value["ip_routes"]
     )
     if "update_security_group_for_directory_controllers" in value:

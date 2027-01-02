@@ -9,7 +9,7 @@ class SaveStateConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SaveStateConfig) -> dict:
+def _serialize_json(value: SaveStateConfig) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]

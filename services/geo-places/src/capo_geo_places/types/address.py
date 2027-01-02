@@ -58,22 +58,24 @@ class Address(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Address:
+def _deserialize_json(data: dict) -> Address:
     out: Address = {}  # type: ignore[typeddict-item]
     if data.get("Label") is not None:
         out["label"] = data["Label"]
     if data.get("Country") is not None:
         import capo_geo_places.types.country
 
-        out["country"] = capo_geo_places.types.country.deserialize_json(data["Country"])
+        out["country"] = capo_geo_places.types.country._deserialize_json(
+            data["Country"]
+        )
     if data.get("Region") is not None:
         import capo_geo_places.types.region
 
-        out["region"] = capo_geo_places.types.region.deserialize_json(data["Region"])
+        out["region"] = capo_geo_places.types.region._deserialize_json(data["Region"])
     if data.get("SubRegion") is not None:
         import capo_geo_places.types.sub_region
 
-        out["sub_region"] = capo_geo_places.types.sub_region.deserialize_json(
+        out["sub_region"] = capo_geo_places.types.sub_region._deserialize_json(
             data["SubRegion"]
         )
     if data.get("Locality") is not None:
@@ -92,7 +94,7 @@ def deserialize_json(data: dict) -> Address:
         import capo_geo_places.types.intersection_street_list
 
         out["intersection"] = (
-            capo_geo_places.types.intersection_street_list.deserialize_json(
+            capo_geo_places.types.intersection_street_list._deserialize_json(
                 data["Intersection"]
             )
         )
@@ -102,7 +104,7 @@ def deserialize_json(data: dict) -> Address:
         import capo_geo_places.types.street_components_list
 
         out["street_components"] = (
-            capo_geo_places.types.street_components_list.deserialize_json(
+            capo_geo_places.types.street_components_list._deserialize_json(
                 data["StreetComponents"]
             )
         )
@@ -114,31 +116,31 @@ def deserialize_json(data: dict) -> Address:
         import capo_geo_places.types.secondary_address_component_list
 
         out["secondary_address_components"] = (
-            capo_geo_places.types.secondary_address_component_list.deserialize_json(
+            capo_geo_places.types.secondary_address_component_list._deserialize_json(
                 data["SecondaryAddressComponents"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Address) -> dict[str, Any]:
+def _redact_sensitive(value: Address) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label" in value:
         out["label"] = "*** Sensitive Data Redacted ***"
     if "country" in value:
         import capo_geo_places.types.country
 
-        out["country"] = capo_geo_places.types.country.redact_sensitive(
+        out["country"] = capo_geo_places.types.country._redact_sensitive(
             value["country"]
         )
     if "region" in value:
         import capo_geo_places.types.region
 
-        out["region"] = capo_geo_places.types.region.redact_sensitive(value["region"])
+        out["region"] = capo_geo_places.types.region._redact_sensitive(value["region"])
     if "sub_region" in value:
         import capo_geo_places.types.sub_region
 
-        out["sub_region"] = capo_geo_places.types.sub_region.redact_sensitive(
+        out["sub_region"] = capo_geo_places.types.sub_region._redact_sensitive(
             value["sub_region"]
         )
     if "locality" in value:
@@ -159,7 +161,7 @@ def redact_sensitive(value: Address) -> dict[str, Any]:
         import capo_geo_places.types.street_components_list
 
         out["street_components"] = (
-            capo_geo_places.types.street_components_list.redact_sensitive(
+            capo_geo_places.types.street_components_list._redact_sensitive(
                 value["street_components"]
             )
         )
@@ -171,7 +173,7 @@ def redact_sensitive(value: Address) -> dict[str, Any]:
         import capo_geo_places.types.secondary_address_component_list
 
         out["secondary_address_components"] = (
-            capo_geo_places.types.secondary_address_component_list.redact_sensitive(
+            capo_geo_places.types.secondary_address_component_list._redact_sensitive(
                 value["secondary_address_components"]
             )
         )

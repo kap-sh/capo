@@ -11,9 +11,9 @@ ClarifyFeatureHeaders: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyFeatureHeaders) -> list:
+def _serialize_aws_json_1_1(value: ClarifyFeatureHeaders) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> ClarifyFeatureHeaders:
+def _deserialize_aws_json_1_1(data: list) -> ClarifyFeatureHeaders:
     return [item for item in data if item is not None]

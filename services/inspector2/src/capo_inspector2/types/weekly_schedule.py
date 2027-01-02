@@ -19,23 +19,23 @@ class WeeklySchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WeeklySchedule) -> dict:
+def _serialize_json(value: WeeklySchedule) -> dict:
     out: dict = {}
     import capo_inspector2.types.time
 
-    out["startTime"] = capo_inspector2.types.time.serialize_json(value["start_time"])
+    out["startTime"] = capo_inspector2.types.time._serialize_json(value["start_time"])
     import capo_inspector2.types.days_list
 
-    out["days"] = capo_inspector2.types.days_list.serialize_json(value["days"])
+    out["days"] = capo_inspector2.types.days_list._serialize_json(value["days"])
     return out
 
 
-def deserialize_json(data: dict) -> WeeklySchedule:
+def _deserialize_json(data: dict) -> WeeklySchedule:
     out: WeeklySchedule = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import capo_inspector2.types.time
 
-        out["start_time"] = capo_inspector2.types.time.deserialize_json(
+        out["start_time"] = capo_inspector2.types.time._deserialize_json(
             data["startTime"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> WeeklySchedule:
     if data.get("days") is not None:
         import capo_inspector2.types.days_list
 
-        out["days"] = capo_inspector2.types.days_list.deserialize_json(data["days"])
+        out["days"] = capo_inspector2.types.days_list._deserialize_json(data["days"])
     else:
         out["days"] = []
     return out

@@ -31,13 +31,13 @@ class UpdateConnectionAuthRequestParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectionAuthRequestParameters) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectionAuthRequestParameters) -> dict:
     out: dict = {}
     if "basic_auth_parameters" in value:
         import capo_cloudwatch_events.types.update_connection_basic_auth_request_parameters
 
         out["BasicAuthParameters"] = (
-            capo_cloudwatch_events.types.update_connection_basic_auth_request_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.update_connection_basic_auth_request_parameters._serialize_aws_json_1_1(
                 value["basic_auth_parameters"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: UpdateConnectionAuthRequestParameters) -> dict
         import capo_cloudwatch_events.types.update_connection_o_auth_request_parameters
 
         out["OAuthParameters"] = (
-            capo_cloudwatch_events.types.update_connection_o_auth_request_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.update_connection_o_auth_request_parameters._serialize_aws_json_1_1(
                 value["o_auth_parameters"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: UpdateConnectionAuthRequestParameters) -> dict
         import capo_cloudwatch_events.types.update_connection_api_key_auth_request_parameters
 
         out["ApiKeyAuthParameters"] = (
-            capo_cloudwatch_events.types.update_connection_api_key_auth_request_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.update_connection_api_key_auth_request_parameters._serialize_aws_json_1_1(
                 value["api_key_auth_parameters"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_aws_json_1_1(value: UpdateConnectionAuthRequestParameters) -> dict
         import capo_cloudwatch_events.types.connection_http_parameters
 
         out["InvocationHttpParameters"] = (
-            capo_cloudwatch_events.types.connection_http_parameters.serialize_aws_json_1_1(
+            capo_cloudwatch_events.types.connection_http_parameters._serialize_aws_json_1_1(
                 value["invocation_http_parameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateConnectionAuthRequestParameters) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectionAuthRequestParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "basic_auth_parameters" in value:
         import capo_cloudwatch_events.types.update_connection_basic_auth_request_parameters
 
         out["basic_auth_parameters"] = (
-            capo_cloudwatch_events.types.update_connection_basic_auth_request_parameters.redact_sensitive(
+            capo_cloudwatch_events.types.update_connection_basic_auth_request_parameters._redact_sensitive(
                 value["basic_auth_parameters"]
             )
         )
@@ -82,7 +82,7 @@ def redact_sensitive(value: UpdateConnectionAuthRequestParameters) -> dict[str, 
         import capo_cloudwatch_events.types.update_connection_o_auth_request_parameters
 
         out["o_auth_parameters"] = (
-            capo_cloudwatch_events.types.update_connection_o_auth_request_parameters.redact_sensitive(
+            capo_cloudwatch_events.types.update_connection_o_auth_request_parameters._redact_sensitive(
                 value["o_auth_parameters"]
             )
         )
@@ -90,7 +90,7 @@ def redact_sensitive(value: UpdateConnectionAuthRequestParameters) -> dict[str, 
         import capo_cloudwatch_events.types.update_connection_api_key_auth_request_parameters
 
         out["api_key_auth_parameters"] = (
-            capo_cloudwatch_events.types.update_connection_api_key_auth_request_parameters.redact_sensitive(
+            capo_cloudwatch_events.types.update_connection_api_key_auth_request_parameters._redact_sensitive(
                 value["api_key_auth_parameters"]
             )
         )
@@ -98,7 +98,7 @@ def redact_sensitive(value: UpdateConnectionAuthRequestParameters) -> dict[str, 
         import capo_cloudwatch_events.types.connection_http_parameters
 
         out["invocation_http_parameters"] = (
-            capo_cloudwatch_events.types.connection_http_parameters.redact_sensitive(
+            capo_cloudwatch_events.types.connection_http_parameters._redact_sensitive(
                 value["invocation_http_parameters"]
             )
         )

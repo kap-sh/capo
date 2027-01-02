@@ -20,13 +20,13 @@ class InsightsFailureSignal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InsightsFailureSignal:
+def _deserialize_json(data: dict) -> InsightsFailureSignal:
     out: InsightsFailureSignal = {}  # type: ignore[typeddict-item]
     if data.get("category") is not None:
         import capo_bedrock_agentcore.types.insights_failure_category
 
         out["category"] = (
-            capo_bedrock_agentcore.types.insights_failure_category.deserialize_json(
+            capo_bedrock_agentcore.types.insights_failure_category._deserialize_json(
                 data["category"]
             )
         )

@@ -6,5 +6,5 @@ VolumeType: TypeAlias = Literal["NAS_1",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> VolumeType:
+def _deserialize_json(data: str) -> VolumeType:
     return cast(VolumeType, data)

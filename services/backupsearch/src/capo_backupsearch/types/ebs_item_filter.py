@@ -28,25 +28,27 @@ class EBSItemFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EBSItemFilter) -> dict:
+def _serialize_json(value: EBSItemFilter) -> dict:
     out: dict = {}
     if "file_paths" in value:
         import capo_backupsearch.types.string_condition_list
 
-        out["FilePaths"] = capo_backupsearch.types.string_condition_list.serialize_json(
-            value["file_paths"]
+        out["FilePaths"] = (
+            capo_backupsearch.types.string_condition_list._serialize_json(
+                value["file_paths"]
+            )
         )
     if "sizes" in value:
         import capo_backupsearch.types.long_condition_list
 
-        out["Sizes"] = capo_backupsearch.types.long_condition_list.serialize_json(
+        out["Sizes"] = capo_backupsearch.types.long_condition_list._serialize_json(
             value["sizes"]
         )
     if "creation_times" in value:
         import capo_backupsearch.types.time_condition_list
 
         out["CreationTimes"] = (
-            capo_backupsearch.types.time_condition_list.serialize_json(
+            capo_backupsearch.types.time_condition_list._serialize_json(
                 value["creation_times"]
             )
         )
@@ -54,34 +56,34 @@ def serialize_json(value: EBSItemFilter) -> dict:
         import capo_backupsearch.types.time_condition_list
 
         out["LastModificationTimes"] = (
-            capo_backupsearch.types.time_condition_list.serialize_json(
+            capo_backupsearch.types.time_condition_list._serialize_json(
                 value["last_modification_times"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EBSItemFilter:
+def _deserialize_json(data: dict) -> EBSItemFilter:
     out: EBSItemFilter = {}  # type: ignore[typeddict-item]
     if data.get("FilePaths") is not None:
         import capo_backupsearch.types.string_condition_list
 
         out["file_paths"] = (
-            capo_backupsearch.types.string_condition_list.deserialize_json(
+            capo_backupsearch.types.string_condition_list._deserialize_json(
                 data["FilePaths"]
             )
         )
     if data.get("Sizes") is not None:
         import capo_backupsearch.types.long_condition_list
 
-        out["sizes"] = capo_backupsearch.types.long_condition_list.deserialize_json(
+        out["sizes"] = capo_backupsearch.types.long_condition_list._deserialize_json(
             data["Sizes"]
         )
     if data.get("CreationTimes") is not None:
         import capo_backupsearch.types.time_condition_list
 
         out["creation_times"] = (
-            capo_backupsearch.types.time_condition_list.deserialize_json(
+            capo_backupsearch.types.time_condition_list._deserialize_json(
                 data["CreationTimes"]
             )
         )
@@ -89,7 +91,7 @@ def deserialize_json(data: dict) -> EBSItemFilter:
         import capo_backupsearch.types.time_condition_list
 
         out["last_modification_times"] = (
-            capo_backupsearch.types.time_condition_list.deserialize_json(
+            capo_backupsearch.types.time_condition_list._deserialize_json(
                 data["LastModificationTimes"]
             )
         )

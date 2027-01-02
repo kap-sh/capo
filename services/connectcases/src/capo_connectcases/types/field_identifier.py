@@ -17,7 +17,7 @@ class FieldIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FieldIdentifier) -> dict:
+def _serialize_json(value: FieldIdentifier) -> dict:
     out: dict = {}
     out["id"] = value.get("id", "NULL")
     if "name" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: FieldIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> FieldIdentifier:
+def _deserialize_json(data: dict) -> FieldIdentifier:
     out: FieldIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

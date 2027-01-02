@@ -21,13 +21,13 @@ class SrtListenerSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SrtListenerSettingsRequest) -> dict:
+def _serialize_json(value: SrtListenerSettingsRequest) -> dict:
     out: dict = {}
     if "decryption" in value:
         import capo_medialive.types.srt_listener_decryption_request
 
         out["decryption"] = (
-            capo_medialive.types.srt_listener_decryption_request.serialize_json(
+            capo_medialive.types.srt_listener_decryption_request._serialize_json(
                 value["decryption"]
             )
         )

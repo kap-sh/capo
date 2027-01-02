@@ -14,7 +14,7 @@ class GetServiceSyncConfigInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetServiceSyncConfigInput) -> dict:
+def _serialize_aws_json_1_0(value: GetServiceSyncConfigInput) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     return out

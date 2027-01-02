@@ -22,7 +22,7 @@ class CreateMessageTemplateVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMessageTemplateVersionRequest) -> dict:
+def _serialize_json(value: CreateMessageTemplateVersionRequest) -> dict:
     out: dict = {}
     if "message_template_content_sha256" in value:
         out["messageTemplateContentSha256"] = value["message_template_content_sha256"]

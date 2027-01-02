@@ -11,7 +11,7 @@ ProjectPeriodicScanConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProjectPeriodicScanConfigurationList:
+def _deserialize_json(data: list) -> ProjectPeriodicScanConfigurationList:
     import capo_inspector2.types.project_periodic_scan_configuration
 
     out: ProjectPeriodicScanConfigurationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ProjectPeriodicScanConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.project_periodic_scan_configuration.deserialize_json(
+            capo_inspector2.types.project_periodic_scan_configuration._deserialize_json(
                 item
             )
         )

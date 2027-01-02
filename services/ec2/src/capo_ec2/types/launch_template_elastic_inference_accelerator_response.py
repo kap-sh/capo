@@ -19,7 +19,7 @@ class LaunchTemplateElasticInferenceAcceleratorResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> LaunchTemplateElasticInferenceAcceleratorResponse:
     out: LaunchTemplateElasticInferenceAcceleratorResponse = {}  # type: ignore[typeddict-item]

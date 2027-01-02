@@ -35,7 +35,7 @@ class ListTrainingJobsForHyperParameterTuningJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: ListTrainingJobsForHyperParameterTuningJobRequest,
 ) -> dict:
     out: dict = {}
@@ -49,7 +49,7 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.training_job_status
 
         out["StatusEquals"] = (
-            capo_sagemaker.types.training_job_status.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_status._serialize_aws_json_1_1(
                 value["status_equals"]
             )
         )
@@ -57,14 +57,14 @@ def serialize_aws_json_1_1(
         import capo_sagemaker.types.training_job_sort_by_options
 
         out["SortBy"] = (
-            capo_sagemaker.types.training_job_sort_by_options.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_sort_by_options._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     return out

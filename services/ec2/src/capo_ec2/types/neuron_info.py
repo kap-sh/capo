@@ -23,14 +23,14 @@ class NeuronInfo(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> NeuronInfo:
+def _deserialize_ec2_query(el: Element) -> NeuronInfo:
     out: NeuronInfo = {}  # type: ignore[typeddict-item]
     child_neuron_devices = el.find("neuronDevices")
     if child_neuron_devices is not None:
         import capo_ec2.types.neuron_device_info_list
 
         out["neuron_devices"] = (
-            capo_ec2.types.neuron_device_info_list.deserialize_ec2_query(
+            capo_ec2.types.neuron_device_info_list._deserialize_ec2_query(
                 child_neuron_devices
             )
         )

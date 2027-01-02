@@ -24,7 +24,7 @@ class ListResourcesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListResourcesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListResourcesOutput:
     out: ListResourcesOutput = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListResourcesOutput:
         import capo_cloudcontrol.types.resource_descriptions
 
         out["resource_descriptions"] = (
-            capo_cloudcontrol.types.resource_descriptions.deserialize_aws_json_1_0(
+            capo_cloudcontrol.types.resource_descriptions._deserialize_aws_json_1_0(
                 data["ResourceDescriptions"]
             )
         )
@@ -41,13 +41,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListResourcesOutput:
     return out
 
 
-def redact_sensitive(value: ListResourcesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListResourcesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "resource_descriptions" in value:
         import capo_cloudcontrol.types.resource_descriptions
 
         out["resource_descriptions"] = (
-            capo_cloudcontrol.types.resource_descriptions.redact_sensitive(
+            capo_cloudcontrol.types.resource_descriptions._redact_sensitive(
                 value["resource_descriptions"]
             )
         )

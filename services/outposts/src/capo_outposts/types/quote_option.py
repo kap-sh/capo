@@ -34,27 +34,29 @@ class QuoteOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuoteOption:
+def _deserialize_json(data: dict) -> QuoteOption:
     out: QuoteOption = {}  # type: ignore[typeddict-item]
     if data.get("QuoteOptionIdentifier") is not None:
         out["quote_option_identifier"] = data["QuoteOptionIdentifier"]
     if data.get("Capacities") is not None:
         import capo_outposts.types.quote_capacity_list
 
-        out["capacities"] = capo_outposts.types.quote_capacity_list.deserialize_json(
+        out["capacities"] = capo_outposts.types.quote_capacity_list._deserialize_json(
             data["Capacities"]
         )
     if data.get("CapacitySummary") is not None:
         import capo_outposts.types.capacity_summary
 
-        out["capacity_summary"] = capo_outposts.types.capacity_summary.deserialize_json(
-            data["CapacitySummary"]
+        out["capacity_summary"] = (
+            capo_outposts.types.capacity_summary._deserialize_json(
+                data["CapacitySummary"]
+            )
         )
     if data.get("Specifications") is not None:
         import capo_outposts.types.quote_specification_list
 
         out["specifications"] = (
-            capo_outposts.types.quote_specification_list.deserialize_json(
+            capo_outposts.types.quote_specification_list._deserialize_json(
                 data["Specifications"]
             )
         )
@@ -62,7 +64,7 @@ def deserialize_json(data: dict) -> QuoteOption:
         import capo_outposts.types.pricing_option_list
 
         out["pricing_options"] = (
-            capo_outposts.types.pricing_option_list.deserialize_json(
+            capo_outposts.types.pricing_option_list._deserialize_json(
                 data["PricingOptions"]
             )
         )

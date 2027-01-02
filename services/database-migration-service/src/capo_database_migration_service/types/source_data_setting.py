@@ -27,7 +27,7 @@ class SourceDataSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SourceDataSetting) -> dict:
+def _serialize_aws_json_1_1(value: SourceDataSetting) -> dict:
     out: dict = {}
     if "cdc_start_position" in value:
         out["CDCStartPosition"] = value["cdc_start_position"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SourceDataSetting) -> dict:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["CDCStartTime"] = (
-            capo_database_migration_service.types.iso8601_date_time.serialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._serialize_aws_json_1_1(
                 value["cdc_start_time"]
             )
         )
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: SourceDataSetting) -> dict:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["CDCStopTime"] = (
-            capo_database_migration_service.types.iso8601_date_time.serialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._serialize_aws_json_1_1(
                 value["cdc_stop_time"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_1(value: SourceDataSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SourceDataSetting:
+def _deserialize_aws_json_1_1(data: dict) -> SourceDataSetting:
     out: SourceDataSetting = {}  # type: ignore[typeddict-item]
     if data.get("CDCStartPosition") is not None:
         out["cdc_start_position"] = data["CDCStartPosition"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDataSetting:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["cdc_start_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["CDCStartTime"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> SourceDataSetting:
         import capo_database_migration_service.types.iso8601_date_time
 
         out["cdc_stop_time"] = (
-            capo_database_migration_service.types.iso8601_date_time.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.iso8601_date_time._deserialize_aws_json_1_1(
                 data["CDCStopTime"]
             )
         )

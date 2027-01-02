@@ -37,7 +37,7 @@ class ListShardsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListShardsInput) -> dict:
+def _serialize_aws_json_1_1(value: ListShardsInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -51,14 +51,14 @@ def serialize_aws_json_1_1(value: ListShardsInput) -> dict:
         import capo_kinesis.types.timestamp
 
         out["StreamCreationTimestamp"] = (
-            capo_kinesis.types.timestamp.serialize_aws_json_1_1(
+            capo_kinesis.types.timestamp._serialize_aws_json_1_1(
                 value["stream_creation_timestamp"]
             )
         )
     if "shard_filter" in value:
         import capo_kinesis.types.shard_filter
 
-        out["ShardFilter"] = capo_kinesis.types.shard_filter.serialize_aws_json_1_1(
+        out["ShardFilter"] = capo_kinesis.types.shard_filter._serialize_aws_json_1_1(
             value["shard_filter"]
         )
     if "stream_arn" in value:

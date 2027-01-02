@@ -17,22 +17,22 @@ class PutVoiceConnectorTerminationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVoiceConnectorTerminationRequest) -> dict:
+def _serialize_json(value: PutVoiceConnectorTerminationRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_voice.types.termination
 
-    out["Termination"] = capo_chime_sdk_voice.types.termination.serialize_json(
+    out["Termination"] = capo_chime_sdk_voice.types.termination._serialize_json(
         value["termination"]
     )
     return out
 
 
-def redact_sensitive(value: PutVoiceConnectorTerminationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutVoiceConnectorTerminationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "termination" in value:
         import capo_chime_sdk_voice.types.termination
 
-        out["termination"] = capo_chime_sdk_voice.types.termination.redact_sensitive(
+        out["termination"] = capo_chime_sdk_voice.types.termination._redact_sensitive(
             value["termination"]
         )
     return out

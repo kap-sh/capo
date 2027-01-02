@@ -18,13 +18,13 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: EncryptionConfiguration, parent: Element, tag: str) -> None:
+def _serialize_xml(value: EncryptionConfiguration, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "replica_kms_key_id" in value:
         SubElement(el, "ReplicaKmsKeyID").text = str(value["replica_kms_key_id"])
 
 
-def deserialize_xml(el: Element) -> EncryptionConfiguration:
+def _deserialize_xml(el: Element) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     child_replica_kms_key_id = el.find("ReplicaKmsKeyID")
     if child_replica_kms_key_id is not None:

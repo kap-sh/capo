@@ -26,7 +26,7 @@ class ProvisionedPollerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisionedPollerConfig) -> dict:
+def _serialize_json(value: ProvisionedPollerConfig) -> dict:
     out: dict = {}
     if "minimum_pollers" in value:
         out["MinimumPollers"] = value["minimum_pollers"]
@@ -37,7 +37,7 @@ def serialize_json(value: ProvisionedPollerConfig) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ProvisionedPollerConfig:
+def _deserialize_json(data: dict) -> ProvisionedPollerConfig:
     out: ProvisionedPollerConfig = {}  # type: ignore[typeddict-item]
     if data.get("MinimumPollers") is not None:
         out["minimum_pollers"] = data["MinimumPollers"]

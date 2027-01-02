@@ -31,7 +31,7 @@ class DeleteNetworkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteNetworkResponse:
+def _deserialize_json(data: dict) -> DeleteNetworkResponse:
     out: DeleteNetworkResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> DeleteNetworkResponse:
         import capo_medialive.types.__list_of__string
 
         out["associated_cluster_ids"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["associatedClusterIds"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> DeleteNetworkResponse:
     if data.get("ipPools") is not None:
         import capo_medialive.types.__list_of_ip_pool
 
-        out["ip_pools"] = capo_medialive.types.__list_of_ip_pool.deserialize_json(
+        out["ip_pools"] = capo_medialive.types.__list_of_ip_pool._deserialize_json(
             data["ipPools"]
         )
     if data.get("name") is not None:
@@ -56,13 +56,13 @@ def deserialize_json(data: dict) -> DeleteNetworkResponse:
     if data.get("routes") is not None:
         import capo_medialive.types.__list_of_route
 
-        out["routes"] = capo_medialive.types.__list_of_route.deserialize_json(
+        out["routes"] = capo_medialive.types.__list_of_route._deserialize_json(
             data["routes"]
         )
     if data.get("state") is not None:
         import capo_medialive.types.network_state
 
-        out["state"] = capo_medialive.types.network_state.deserialize_json(
+        out["state"] = capo_medialive.types.network_state._deserialize_json(
             data["state"]
         )
     return out

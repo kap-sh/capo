@@ -19,13 +19,13 @@ class SearchPrincipalsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchPrincipalsOutput:
+def _deserialize_cbor(data: dict) -> SearchPrincipalsOutput:
     out: SearchPrincipalsOutput = {}  # type: ignore[typeddict-item]
     if data.get("results") is not None:
         import capo_cloudwatchomni.types.principal_search_result_list
 
         out["results"] = (
-            capo_cloudwatchomni.types.principal_search_result_list.deserialize_cbor(
+            capo_cloudwatchomni.types.principal_search_result_list._deserialize_cbor(
                 data["results"]
             )
         )

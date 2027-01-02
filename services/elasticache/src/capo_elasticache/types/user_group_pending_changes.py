@@ -18,14 +18,14 @@ class UserGroupPendingChanges(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UserGroupPendingChanges:
+def _deserialize_query(el: Element) -> UserGroupPendingChanges:
     out: UserGroupPendingChanges = {}  # type: ignore[typeddict-item]
     child_user_ids_to_remove = el.find("UserIdsToRemove")
     if child_user_ids_to_remove is not None:
         import capo_elasticache.types.user_id_list
 
         out["user_ids_to_remove"] = (
-            capo_elasticache.types.user_id_list.deserialize_query(
+            capo_elasticache.types.user_id_list._deserialize_query(
                 child_user_ids_to_remove
             )
         )
@@ -33,7 +33,7 @@ def deserialize_query(el: Element) -> UserGroupPendingChanges:
     if child_user_ids_to_add is not None:
         import capo_elasticache.types.user_id_list
 
-        out["user_ids_to_add"] = capo_elasticache.types.user_id_list.deserialize_query(
+        out["user_ids_to_add"] = capo_elasticache.types.user_id_list._deserialize_query(
             child_user_ids_to_add
         )
     return out

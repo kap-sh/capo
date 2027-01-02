@@ -25,7 +25,7 @@ class EffectivePolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EffectivePolicy:
+def _deserialize_aws_json_1_1(data: dict) -> EffectivePolicy:
     out: EffectivePolicy = {}  # type: ignore[typeddict-item]
     if data.get("PolicyContent") is not None:
         out["policy_content"] = data["PolicyContent"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> EffectivePolicy:
         import capo_organizations.types.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_organizations.types.timestamp.deserialize_aws_json_1_1(
+            capo_organizations.types.timestamp._deserialize_aws_json_1_1(
                 data["LastUpdatedTimestamp"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> EffectivePolicy:
         import capo_organizations.types.effective_policy_type
 
         out["policy_type"] = (
-            capo_organizations.types.effective_policy_type.deserialize_aws_json_1_1(
+            capo_organizations.types.effective_policy_type._deserialize_aws_json_1_1(
                 data["PolicyType"]
             )
         )

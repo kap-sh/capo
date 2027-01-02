@@ -21,7 +21,7 @@ class ReimportApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReimportApiRequest) -> dict:
+def _serialize_json(value: ReimportApiRequest) -> dict:
     out: dict = {}
     if "body" in value:
         out["body"] = value["body"]

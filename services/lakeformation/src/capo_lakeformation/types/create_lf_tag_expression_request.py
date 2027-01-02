@@ -27,7 +27,7 @@ class CreateLFTagExpressionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLFTagExpressionRequest) -> dict:
+def _serialize_json(value: CreateLFTagExpressionRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_json(value: CreateLFTagExpressionRequest) -> dict:
         out["CatalogId"] = value["catalog_id"]
     import capo_lakeformation.types.expression
 
-    out["Expression"] = capo_lakeformation.types.expression.serialize_json(
+    out["Expression"] = capo_lakeformation.types.expression._serialize_json(
         value["expression"]
     )
     return out

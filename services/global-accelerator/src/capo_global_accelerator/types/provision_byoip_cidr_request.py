@@ -17,13 +17,13 @@ class ProvisionByoipCidrRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ProvisionByoipCidrRequest) -> dict:
+def _serialize_aws_json_1_1(value: ProvisionByoipCidrRequest) -> dict:
     out: dict = {}
     out["Cidr"] = value["cidr"]
     import capo_global_accelerator.types.cidr_authorization_context
 
     out["CidrAuthorizationContext"] = (
-        capo_global_accelerator.types.cidr_authorization_context.serialize_aws_json_1_1(
+        capo_global_accelerator.types.cidr_authorization_context._serialize_aws_json_1_1(
             value["cidr_authorization_context"]
         )
     )

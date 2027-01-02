@@ -50,23 +50,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "BadRequestException":
-            raise capo_transcribe_streaming.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_transcribe_streaming.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "ConflictException":
-            raise capo_transcribe_streaming.errors.conflict_exception.ConflictException.from_json(
+            raise capo_transcribe_streaming.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_transcribe_streaming.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_transcribe_streaming.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_transcribe_streaming.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_transcribe_streaming.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_transcribe_streaming.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_transcribe_streaming.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -78,7 +78,7 @@ def handle_response(
 ) -> capo_transcribe_streaming.types.start_medical_stream_transcription_response.StartMedicalStreamTranscriptionResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_transcribe_streaming.types.medical_transcript_result_stream.deserialize_event_json,
+        capo_transcribe_streaming.types.medical_transcript_result_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.iter_bytes())
@@ -91,7 +91,7 @@ def handle_response(
         out["request_id"] = response.headers["x-amzn-request-id"]
     if "x-amzn-transcribe-language-code" in response.headers:
         out["language_code"] = (
-            capo_transcribe_streaming.types.language_code.deserialize_json(
+            capo_transcribe_streaming.types.language_code._deserialize_json(
                 response.headers["x-amzn-transcribe-language-code"]
             )
         )
@@ -101,18 +101,18 @@ def handle_response(
         )
     if "x-amzn-transcribe-media-encoding" in response.headers:
         out["media_encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.deserialize_json(
+            capo_transcribe_streaming.types.media_encoding._deserialize_json(
                 response.headers["x-amzn-transcribe-media-encoding"]
             )
         )
     if "x-amzn-transcribe-vocabulary-name" in response.headers:
         out["vocabulary_name"] = response.headers["x-amzn-transcribe-vocabulary-name"]
     if "x-amzn-transcribe-specialty" in response.headers:
-        out["specialty"] = capo_transcribe_streaming.types.specialty.deserialize_json(
+        out["specialty"] = capo_transcribe_streaming.types.specialty._deserialize_json(
             response.headers["x-amzn-transcribe-specialty"]
         )
     if "x-amzn-transcribe-type" in response.headers:
-        out["type"] = capo_transcribe_streaming.types.type.deserialize_json(
+        out["type"] = capo_transcribe_streaming.types.type._deserialize_json(
             response.headers["x-amzn-transcribe-type"]
         )
     if "x-amzn-transcribe-show-speaker-label" in response.headers:
@@ -136,7 +136,7 @@ def handle_response(
         )
     if "x-amzn-transcribe-content-identification-type" in response.headers:
         out["content_identification_type"] = (
-            capo_transcribe_streaming.types.medical_content_identification_type.deserialize_json(
+            capo_transcribe_streaming.types.medical_content_identification_type._deserialize_json(
                 response.headers["x-amzn-transcribe-content-identification-type"]
             )
         )
@@ -148,7 +148,7 @@ async def async_handle_response(
 ) -> capo_transcribe_streaming.types.start_medical_stream_transcription_response.StartMedicalStreamTranscriptionResponse:
     _message_decoder = MessageDecoder()
     _union_deser = functools.partial(
-        capo_transcribe_streaming.types.medical_transcript_result_stream.deserialize_event_json,
+        capo_transcribe_streaming.types.medical_transcript_result_stream._deserialize_event_json,
         response=response,
     )
     _iter = cast(Any, response.async_iter_bytes())
@@ -161,7 +161,7 @@ async def async_handle_response(
         out["request_id"] = response.headers["x-amzn-request-id"]
     if "x-amzn-transcribe-language-code" in response.headers:
         out["language_code"] = (
-            capo_transcribe_streaming.types.language_code.deserialize_json(
+            capo_transcribe_streaming.types.language_code._deserialize_json(
                 response.headers["x-amzn-transcribe-language-code"]
             )
         )
@@ -171,18 +171,18 @@ async def async_handle_response(
         )
     if "x-amzn-transcribe-media-encoding" in response.headers:
         out["media_encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.deserialize_json(
+            capo_transcribe_streaming.types.media_encoding._deserialize_json(
                 response.headers["x-amzn-transcribe-media-encoding"]
             )
         )
     if "x-amzn-transcribe-vocabulary-name" in response.headers:
         out["vocabulary_name"] = response.headers["x-amzn-transcribe-vocabulary-name"]
     if "x-amzn-transcribe-specialty" in response.headers:
-        out["specialty"] = capo_transcribe_streaming.types.specialty.deserialize_json(
+        out["specialty"] = capo_transcribe_streaming.types.specialty._deserialize_json(
             response.headers["x-amzn-transcribe-specialty"]
         )
     if "x-amzn-transcribe-type" in response.headers:
-        out["type"] = capo_transcribe_streaming.types.type.deserialize_json(
+        out["type"] = capo_transcribe_streaming.types.type._deserialize_json(
             response.headers["x-amzn-transcribe-type"]
         )
     if "x-amzn-transcribe-show-speaker-label" in response.headers:
@@ -206,7 +206,7 @@ async def async_handle_response(
         )
     if "x-amzn-transcribe-content-identification-type" in response.headers:
         out["content_identification_type"] = (
-            capo_transcribe_streaming.types.medical_content_identification_type.deserialize_json(
+            capo_transcribe_streaming.types.medical_content_identification_type._deserialize_json(
                 response.headers["x-amzn-transcribe-content-identification-type"]
             )
         )
@@ -268,7 +268,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "language_code" in input_:
         headers["x-amzn-transcribe-language-code"] = (
-            capo_transcribe_streaming.types.language_code.serialize_json(
+            capo_transcribe_streaming.types.language_code._serialize_json(
                 input_["language_code"]
             )
         )
@@ -278,7 +278,7 @@ def build_request(
         )
     if "media_encoding" in input_:
         headers["x-amzn-transcribe-media-encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.serialize_json(
+            capo_transcribe_streaming.types.media_encoding._serialize_json(
                 input_["media_encoding"]
             )
         )
@@ -286,13 +286,13 @@ def build_request(
         headers["x-amzn-transcribe-vocabulary-name"] = input_["vocabulary_name"]
     if "specialty" in input_:
         headers["x-amzn-transcribe-specialty"] = (
-            capo_transcribe_streaming.types.specialty.serialize_json(
+            capo_transcribe_streaming.types.specialty._serialize_json(
                 input_["specialty"]
             )
         )
     if "type" in input_:
         headers["x-amzn-transcribe-type"] = (
-            capo_transcribe_streaming.types.type.serialize_json(input_["type"])
+            capo_transcribe_streaming.types.type._serialize_json(input_["type"])
         )
     if "show_speaker_label" in input_:
         headers["x-amzn-transcribe-show-speaker-label"] = (
@@ -310,14 +310,14 @@ def build_request(
         )
     if "content_identification_type" in input_:
         headers["x-amzn-transcribe-content-identification-type"] = (
-            capo_transcribe_streaming.types.medical_content_identification_type.serialize_json(
+            capo_transcribe_streaming.types.medical_content_identification_type._serialize_json(
                 input_["content_identification_type"]
             )
         )
 
     body = capo_transcribe_streaming._iter.map_sync_iterator(
         input_["audio_stream"],
-        capo_transcribe_streaming.types.audio_stream.serialize_event_json,
+        capo_transcribe_streaming.types.audio_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"
@@ -370,7 +370,7 @@ def async_build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "language_code" in input_:
         headers["x-amzn-transcribe-language-code"] = (
-            capo_transcribe_streaming.types.language_code.serialize_json(
+            capo_transcribe_streaming.types.language_code._serialize_json(
                 input_["language_code"]
             )
         )
@@ -380,7 +380,7 @@ def async_build_request(
         )
     if "media_encoding" in input_:
         headers["x-amzn-transcribe-media-encoding"] = (
-            capo_transcribe_streaming.types.media_encoding.serialize_json(
+            capo_transcribe_streaming.types.media_encoding._serialize_json(
                 input_["media_encoding"]
             )
         )
@@ -388,13 +388,13 @@ def async_build_request(
         headers["x-amzn-transcribe-vocabulary-name"] = input_["vocabulary_name"]
     if "specialty" in input_:
         headers["x-amzn-transcribe-specialty"] = (
-            capo_transcribe_streaming.types.specialty.serialize_json(
+            capo_transcribe_streaming.types.specialty._serialize_json(
                 input_["specialty"]
             )
         )
     if "type" in input_:
         headers["x-amzn-transcribe-type"] = (
-            capo_transcribe_streaming.types.type.serialize_json(input_["type"])
+            capo_transcribe_streaming.types.type._serialize_json(input_["type"])
         )
     if "show_speaker_label" in input_:
         headers["x-amzn-transcribe-show-speaker-label"] = (
@@ -412,14 +412,14 @@ def async_build_request(
         )
     if "content_identification_type" in input_:
         headers["x-amzn-transcribe-content-identification-type"] = (
-            capo_transcribe_streaming.types.medical_content_identification_type.serialize_json(
+            capo_transcribe_streaming.types.medical_content_identification_type._serialize_json(
                 input_["content_identification_type"]
             )
         )
 
     body = capo_transcribe_streaming._iter.map_async_iterator(
         input_["audio_stream"],
-        capo_transcribe_streaming.types.audio_stream.serialize_event_json,
+        capo_transcribe_streaming.types.audio_stream._serialize_event_json,
     )
 
     headers["content-type"] = "application/vnd.amazon-eventstream"

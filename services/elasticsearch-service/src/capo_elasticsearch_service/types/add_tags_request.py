@@ -17,12 +17,12 @@ class AddTagsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AddTagsRequest) -> dict:
+def _serialize_json(value: AddTagsRequest) -> dict:
     out: dict = {}
     out["ARN"] = value["arn"]
     import capo_elasticsearch_service.types.tag_list
 
-    out["TagList"] = capo_elasticsearch_service.types.tag_list.serialize_json(
+    out["TagList"] = capo_elasticsearch_service.types.tag_list._serialize_json(
         value["tag_list"]
     )
     return out

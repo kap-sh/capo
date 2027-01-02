@@ -38,7 +38,7 @@ class GetSegmentSnapshotResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetSegmentSnapshotResponse:
+def _deserialize_json(data: dict) -> GetSegmentSnapshotResponse:
     out: GetSegmentSnapshotResponse = {}  # type: ignore[typeddict-item]
     if data.get("SnapshotId") is not None:
         out["snapshot_id"] = data["SnapshotId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> GetSegmentSnapshotResponse:
         import capo_customer_profiles.types.segment_snapshot_status
 
         out["status"] = (
-            capo_customer_profiles.types.segment_snapshot_status.deserialize_json(
+            capo_customer_profiles.types.segment_snapshot_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> GetSegmentSnapshotResponse:
     if data.get("DataFormat") is not None:
         import capo_customer_profiles.types.data_format
 
-        out["data_format"] = capo_customer_profiles.types.data_format.deserialize_json(
+        out["data_format"] = capo_customer_profiles.types.data_format._deserialize_json(
             data["DataFormat"]
         )
     else:

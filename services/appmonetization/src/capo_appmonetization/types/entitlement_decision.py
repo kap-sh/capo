@@ -10,5 +10,5 @@ EntitlementDecision: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EntitlementDecision:
+def _deserialize_json(data: str) -> EntitlementDecision:
     return cast(EntitlementDecision, data)

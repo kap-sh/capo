@@ -14,13 +14,13 @@ class GetAccountLinkResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetAccountLinkResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetAccountLinkResult:
     out: GetAccountLinkResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLink") is not None:
         import capo_workspaces.types.account_link
 
         out["account_link"] = (
-            capo_workspaces.types.account_link.deserialize_aws_json_1_1(
+            capo_workspaces.types.account_link._deserialize_aws_json_1_1(
                 data["AccountLink"]
             )
         )
@@ -28,12 +28,12 @@ def deserialize_aws_json_1_1(data: dict) -> GetAccountLinkResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetAccountLinkResult:
+def _deserialize_cbor(data: dict) -> GetAccountLinkResult:
     out: GetAccountLinkResult = {}  # type: ignore[typeddict-item]
     if data.get("AccountLink") is not None:
         import capo_workspaces.types.account_link
 
-        out["account_link"] = capo_workspaces.types.account_link.deserialize_cbor(
+        out["account_link"] = capo_workspaces.types.account_link._deserialize_cbor(
             data["AccountLink"]
         )
     return out

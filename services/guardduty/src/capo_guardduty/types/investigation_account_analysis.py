@@ -17,16 +17,16 @@ class InvestigationAccountAnalysis(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvestigationAccountAnalysis:
+def _deserialize_json(data: dict) -> InvestigationAccountAnalysis:
     out: InvestigationAccountAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("trend") is not None:
         import capo_guardduty.types.trend
 
-        out["trend"] = capo_guardduty.types.trend.deserialize_json(data["trend"])
+        out["trend"] = capo_guardduty.types.trend._deserialize_json(data["trend"])
     if data.get("baseline") is not None:
         import capo_guardduty.types.baseline
 
-        out["baseline"] = capo_guardduty.types.baseline.deserialize_json(
+        out["baseline"] = capo_guardduty.types.baseline._deserialize_json(
             data["baseline"]
         )
     return out

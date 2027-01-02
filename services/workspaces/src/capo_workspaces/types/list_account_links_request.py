@@ -22,13 +22,13 @@ class ListAccountLinksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAccountLinksRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAccountLinksRequest) -> dict:
     out: dict = {}
     if "link_status_filter" in value:
         import capo_workspaces.types.link_status_filter_list
 
         out["LinkStatusFilter"] = (
-            capo_workspaces.types.link_status_filter_list.serialize_aws_json_1_1(
+            capo_workspaces.types.link_status_filter_list._serialize_aws_json_1_1(
                 value["link_status_filter"]
             )
         )
@@ -40,13 +40,13 @@ def serialize_aws_json_1_1(value: ListAccountLinksRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAccountLinksRequest) -> dict:
+def _serialize_cbor(value: ListAccountLinksRequest) -> dict:
     out: dict = {}
     if "link_status_filter" in value:
         import capo_workspaces.types.link_status_filter_list
 
         out["LinkStatusFilter"] = (
-            capo_workspaces.types.link_status_filter_list.serialize_cbor(
+            capo_workspaces.types.link_status_filter_list._serialize_cbor(
                 value["link_status_filter"]
             )
         )

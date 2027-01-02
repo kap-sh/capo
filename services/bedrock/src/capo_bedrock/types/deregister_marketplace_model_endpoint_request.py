@@ -14,6 +14,6 @@ class DeregisterMarketplaceModelEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterMarketplaceModelEndpointRequest) -> dict:
+def _serialize_json(value: DeregisterMarketplaceModelEndpointRequest) -> dict:
     out: dict = {}
     return out

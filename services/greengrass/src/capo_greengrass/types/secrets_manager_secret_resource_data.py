@@ -19,7 +19,7 @@ class SecretsManagerSecretResourceData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretsManagerSecretResourceData) -> dict:
+def _serialize_json(value: SecretsManagerSecretResourceData) -> dict:
     out: dict = {}
     if "arn" in value:
         out["ARN"] = value["arn"]
@@ -27,14 +27,14 @@ def serialize_json(value: SecretsManagerSecretResourceData) -> dict:
         import capo_greengrass.types.__list_of__string
 
         out["AdditionalStagingLabelsToDownload"] = (
-            capo_greengrass.types.__list_of__string.serialize_json(
+            capo_greengrass.types.__list_of__string._serialize_json(
                 value["additional_staging_labels_to_download"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SecretsManagerSecretResourceData:
+def _deserialize_json(data: dict) -> SecretsManagerSecretResourceData:
     out: SecretsManagerSecretResourceData = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> SecretsManagerSecretResourceData:
         import capo_greengrass.types.__list_of__string
 
         out["additional_staging_labels_to_download"] = (
-            capo_greengrass.types.__list_of__string.deserialize_json(
+            capo_greengrass.types.__list_of__string._deserialize_json(
                 data["AdditionalStagingLabelsToDownload"]
             )
         )

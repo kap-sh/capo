@@ -45,7 +45,7 @@ class InboundConnector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InboundConnector:
+def _deserialize_json(data: dict) -> InboundConnector:
     out: InboundConnector = {}  # type: ignore[typeddict-item]
     if data.get("InboundConnectorId") is not None:
         out["inbound_connector_id"] = data["InboundConnectorId"]
@@ -62,8 +62,10 @@ def deserialize_json(data: dict) -> InboundConnector:
     if data.get("Status") is not None:
         import capo_quicksight.types.inbound_connector_status
 
-        out["status"] = capo_quicksight.types.inbound_connector_status.deserialize_json(
-            data["Status"]
+        out["status"] = (
+            capo_quicksight.types.inbound_connector_status._deserialize_json(
+                data["Status"]
+            )
         )
     else:
         import typing
@@ -78,8 +80,10 @@ def deserialize_json(data: dict) -> InboundConnector:
     if data.get("CreatedTime") is not None:
         import capo_quicksight.types._prelude.timestamp
 
-        out["created_time"] = capo_quicksight.types._prelude.timestamp.deserialize_json(
-            data["CreatedTime"]
+        out["created_time"] = (
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
+                data["CreatedTime"]
+            )
         )
     else:
         import datetime
@@ -91,7 +95,7 @@ def deserialize_json(data: dict) -> InboundConnector:
         import capo_quicksight.types._prelude.timestamp
 
         out["last_updated_time"] = (
-            capo_quicksight.types._prelude.timestamp.deserialize_json(
+            capo_quicksight.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedTime"]
             )
         )
@@ -105,7 +109,7 @@ def deserialize_json(data: dict) -> InboundConnector:
         import capo_quicksight.types.inbound_connector_config
 
         out["inbound_connector_configuration"] = (
-            capo_quicksight.types.inbound_connector_config.deserialize_json(
+            capo_quicksight.types.inbound_connector_config._deserialize_json(
                 data["InboundConnectorConfiguration"]
             )
         )

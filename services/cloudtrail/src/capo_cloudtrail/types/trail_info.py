@@ -18,7 +18,7 @@ class TrailInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TrailInfo:
+def _deserialize_aws_json_1_1(data: dict) -> TrailInfo:
     out: TrailInfo = {}  # type: ignore[typeddict-item]
     if data.get("TrailARN") is not None:
         out["trail_arn"] = data["TrailARN"]

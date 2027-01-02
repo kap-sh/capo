@@ -35,7 +35,7 @@ class Deployment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Deployment:
+def _deserialize_json(data: dict) -> Deployment:
     out: Deployment = {}  # type: ignore[typeddict-item]
     if data.get("autoDeployed") is not None:
         out["auto_deployed"] = data["autoDeployed"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> Deployment:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["created_date"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> Deployment:
         import capo_apigatewayv2.types.deployment_status
 
         out["deployment_status"] = (
-            capo_apigatewayv2.types.deployment_status.deserialize_json(
+            capo_apigatewayv2.types.deployment_status._deserialize_json(
                 data["deploymentStatus"]
             )
         )

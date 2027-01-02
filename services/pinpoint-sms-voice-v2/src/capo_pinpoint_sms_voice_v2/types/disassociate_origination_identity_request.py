@@ -27,7 +27,7 @@ class DisassociateOriginationIdentityRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DisassociateOriginationIdentityRequest) -> dict:
+def _serialize_aws_json_1_0(value: DisassociateOriginationIdentityRequest) -> dict:
     out: dict = {}
     out["PoolId"] = value["pool_id"]
     out["OriginationIdentity"] = value["origination_identity"]

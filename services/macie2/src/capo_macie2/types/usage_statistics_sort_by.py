@@ -19,16 +19,16 @@ class UsageStatisticsSortBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UsageStatisticsSortBy) -> dict:
+def _serialize_json(value: UsageStatisticsSortBy) -> dict:
     out: dict = {}
     if "key" in value:
         import capo_macie2.types.usage_statistics_sort_key
 
-        out["key"] = capo_macie2.types.usage_statistics_sort_key.serialize_json(
+        out["key"] = capo_macie2.types.usage_statistics_sort_key._serialize_json(
             value["key"]
         )
     if "order_by" in value:
         import capo_macie2.types.order_by
 
-        out["orderBy"] = capo_macie2.types.order_by.serialize_json(value["order_by"])
+        out["orderBy"] = capo_macie2.types.order_by._serialize_json(value["order_by"])
     return out

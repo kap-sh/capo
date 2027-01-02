@@ -25,7 +25,7 @@ class ChatInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ChatInput) -> dict:
+def _serialize_cbor(value: ChatInput) -> dict:
     out: dict = {}
     out["message"] = value["message"]
     if "session_id" in value:
@@ -36,7 +36,7 @@ def serialize_cbor(value: ChatInput) -> dict:
     return out
 
 
-def redact_sensitive(value: ChatInput) -> dict[str, Any]:
+def _redact_sensitive(value: ChatInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

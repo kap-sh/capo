@@ -13,5 +13,5 @@ CampaignAssetTemplateType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CampaignAssetTemplateType:
+def _deserialize_cbor(data: str) -> CampaignAssetTemplateType:
     return cast(CampaignAssetTemplateType, data)

@@ -34,15 +34,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerException":
-            raise capo_athena.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_athena.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_athena.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_athena.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "MetadataException":
-            raise capo_athena.errors.metadata_exception.MetadataException.from_json(
+            raise capo_athena.errors.metadata_exception.MetadataException._from_json(
                 data, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.list_databases_output.ListDatabasesOutput:
     out: capo_athena.types.list_databases_output.ListDatabasesOutput = (
-        capo_athena.types.list_databases_output.deserialize_json(
+        capo_athena.types.list_databases_output._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -64,7 +64,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_athena.types.list_databases_output.ListDatabasesOutput:
     out: capo_athena.types.list_databases_output.ListDatabasesOutput = (
-        capo_athena.types.list_databases_output.deserialize_json(
+        capo_athena.types.list_databases_output._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -127,7 +127,7 @@ def build_request(
             params.append(
                 (
                     "AttributesToGet",
-                    capo_athena.types.database_attributes.serialize_json(item),
+                    capo_athena.types.database_attributes._serialize_json(item),
                 )
             )
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}

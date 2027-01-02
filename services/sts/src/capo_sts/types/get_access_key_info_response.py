@@ -16,7 +16,7 @@ class GetAccessKeyInfoResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetAccessKeyInfoResponse:
+def _deserialize_query(el: Element) -> GetAccessKeyInfoResponse:
     out: GetAccessKeyInfoResponse = {}  # type: ignore[typeddict-item]
     child_account = el.find("Account")
     if child_account is not None:

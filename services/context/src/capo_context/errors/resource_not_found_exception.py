@@ -21,7 +21,7 @@ class ResourceNotFoundException_(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ResourceNotFoundException_:
+def _deserialize_cbor(data: dict) -> ResourceNotFoundException_:
     out: ResourceNotFoundException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -32,7 +32,7 @@ def deserialize_cbor(data: dict) -> ResourceNotFoundException_:
     if data.get("resourceType") is not None:
         import capo_context.types.resource_type
 
-        out["resource_type"] = capo_context.types.resource_type.deserialize_cbor(
+        out["resource_type"] = capo_context.types.resource_type._deserialize_cbor(
             data["resourceType"]
         )
     return out
@@ -61,7 +61,7 @@ class ResourceNotFoundException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_cbor(
+    def _from_cbor(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "ResourceNotFoundException":
-        return cls(deserialize_cbor(data), message, response=response)
+        return cls(_deserialize_cbor(data), message, response=response)

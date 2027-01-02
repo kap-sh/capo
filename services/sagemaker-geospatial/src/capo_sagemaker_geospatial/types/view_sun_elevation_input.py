@@ -11,7 +11,7 @@ class ViewSunElevationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ViewSunElevationInput) -> dict:
+def _serialize_json(value: ViewSunElevationInput) -> dict:
     out: dict = {}
     out["LowerBound"] = (
         "NaN"
@@ -34,7 +34,7 @@ def serialize_json(value: ViewSunElevationInput) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ViewSunElevationInput:
+def _deserialize_json(data: dict) -> ViewSunElevationInput:
     out: ViewSunElevationInput = {}  # type: ignore[typeddict-item]
     if data.get("LowerBound") is not None:
         out["lower_bound"] = float(data["LowerBound"])

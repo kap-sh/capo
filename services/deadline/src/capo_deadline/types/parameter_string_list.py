@@ -11,9 +11,9 @@ ParameterStringList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParameterStringList) -> list:
+def _serialize_json(value: ParameterStringList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ParameterStringList:
+def _deserialize_json(data: list) -> ParameterStringList:
     return [item for item in data if item is not None]

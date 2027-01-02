@@ -36,7 +36,7 @@ class ListFragmentsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFragmentsInput) -> dict:
+def _serialize_json(value: ListFragmentsInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -50,7 +50,7 @@ def serialize_json(value: ListFragmentsInput) -> dict:
         import capo_kinesis_video_archived_media.types.fragment_selector
 
         out["FragmentSelector"] = (
-            capo_kinesis_video_archived_media.types.fragment_selector.serialize_json(
+            capo_kinesis_video_archived_media.types.fragment_selector._serialize_json(
                 value["fragment_selector"]
             )
         )

@@ -23,13 +23,13 @@ class SignPayloadRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignPayloadRequest) -> dict:
+def _serialize_json(value: SignPayloadRequest) -> dict:
     out: dict = {}
     out["profileName"] = value["profile_name"]
     if "profile_owner" in value:
         out["profileOwner"] = value["profile_owner"]
     import capo_signer.types.payload
 
-    out["payload"] = capo_signer.types.payload.serialize_json(value["payload"])
+    out["payload"] = capo_signer.types.payload._serialize_json(value["payload"])
     out["payloadFormat"] = value["payload_format"]
     return out

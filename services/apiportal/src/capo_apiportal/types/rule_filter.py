@@ -16,25 +16,25 @@ class RuleFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleFilter) -> dict:
+def _serialize_json(value: RuleFilter) -> dict:
     out: dict = {}
     import capo_apiportal.types.rule_filter_key
 
-    out["key"] = capo_apiportal.types.rule_filter_key.serialize_json(value["key"])
+    out["key"] = capo_apiportal.types.rule_filter_key._serialize_json(value["key"])
     import capo_apiportal.types.rule_filter_value_list
 
-    out["values"] = capo_apiportal.types.rule_filter_value_list.serialize_json(
+    out["values"] = capo_apiportal.types.rule_filter_value_list._serialize_json(
         value["values"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> RuleFilter:
+def _deserialize_json(data: dict) -> RuleFilter:
     out: RuleFilter = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_apiportal.types.rule_filter_key
 
-        out["key"] = capo_apiportal.types.rule_filter_key.deserialize_json(data["key"])
+        out["key"] = capo_apiportal.types.rule_filter_key._deserialize_json(data["key"])
     else:
         import typing
 
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> RuleFilter:
     if data.get("values") is not None:
         import capo_apiportal.types.rule_filter_value_list
 
-        out["values"] = capo_apiportal.types.rule_filter_value_list.deserialize_json(
+        out["values"] = capo_apiportal.types.rule_filter_value_list._deserialize_json(
             data["values"]
         )
     else:

@@ -42,7 +42,7 @@ class WorkflowStepExecution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowStepExecution:
+def _deserialize_json(data: dict) -> WorkflowStepExecution:
     out: WorkflowStepExecution = {}  # type: ignore[typeddict-item]
     if data.get("stepExecutionId") is not None:
         out["step_execution_id"] = data["stepExecutionId"]

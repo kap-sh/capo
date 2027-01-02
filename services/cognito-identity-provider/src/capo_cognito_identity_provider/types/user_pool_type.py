@@ -191,7 +191,7 @@ class UserPoolType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
+def _deserialize_aws_json_1_1(data: dict) -> UserPoolType:
     out: UserPoolType = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -201,7 +201,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.user_pool_policy_type
 
         out["policies"] = (
-            capo_cognito_identity_provider.types.user_pool_policy_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_policy_type._deserialize_aws_json_1_1(
                 data["Policies"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.deletion_protection_type
 
         out["deletion_protection"] = (
-            capo_cognito_identity_provider.types.deletion_protection_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.deletion_protection_type._deserialize_aws_json_1_1(
                 data["DeletionProtection"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.lambda_config_type
 
         out["lambda_config"] = (
-            capo_cognito_identity_provider.types.lambda_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.lambda_config_type._deserialize_aws_json_1_1(
                 data["LambdaConfig"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.status_type
 
         out["status"] = (
-            capo_cognito_identity_provider.types.status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.schema_attributes_list_type
 
         out["schema_attributes"] = (
-            capo_cognito_identity_provider.types.schema_attributes_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.schema_attributes_list_type._deserialize_aws_json_1_1(
                 data["SchemaAttributes"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.verified_attributes_list_type
 
         out["auto_verified_attributes"] = (
-            capo_cognito_identity_provider.types.verified_attributes_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.verified_attributes_list_type._deserialize_aws_json_1_1(
                 data["AutoVerifiedAttributes"]
             )
         )
@@ -265,7 +265,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.alias_attributes_list_type
 
         out["alias_attributes"] = (
-            capo_cognito_identity_provider.types.alias_attributes_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.alias_attributes_list_type._deserialize_aws_json_1_1(
                 data["AliasAttributes"]
             )
         )
@@ -273,7 +273,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.username_attributes_list_type
 
         out["username_attributes"] = (
-            capo_cognito_identity_provider.types.username_attributes_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.username_attributes_list_type._deserialize_aws_json_1_1(
                 data["UsernameAttributes"]
             )
         )
@@ -287,7 +287,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.verification_message_template_type
 
         out["verification_message_template"] = (
-            capo_cognito_identity_provider.types.verification_message_template_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.verification_message_template_type._deserialize_aws_json_1_1(
                 data["VerificationMessageTemplate"]
             )
         )
@@ -297,7 +297,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.user_attribute_update_settings_type
 
         out["user_attribute_update_settings"] = (
-            capo_cognito_identity_provider.types.user_attribute_update_settings_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_attribute_update_settings_type._deserialize_aws_json_1_1(
                 data["UserAttributeUpdateSettings"]
             )
         )
@@ -305,7 +305,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.user_pool_mfa_type
 
         out["mfa_configuration"] = (
-            capo_cognito_identity_provider.types.user_pool_mfa_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_mfa_type._deserialize_aws_json_1_1(
                 data["MfaConfiguration"]
             )
         )
@@ -313,7 +313,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.device_configuration_type
 
         out["device_configuration"] = (
-            capo_cognito_identity_provider.types.device_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.device_configuration_type._deserialize_aws_json_1_1(
                 data["DeviceConfiguration"]
             )
         )
@@ -325,7 +325,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.email_configuration_type
 
         out["email_configuration"] = (
-            capo_cognito_identity_provider.types.email_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.email_configuration_type._deserialize_aws_json_1_1(
                 data["EmailConfiguration"]
             )
         )
@@ -333,7 +333,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.sms_configuration_type
 
         out["sms_configuration"] = (
-            capo_cognito_identity_provider.types.sms_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.sms_configuration_type._deserialize_aws_json_1_1(
                 data["SmsConfiguration"]
             )
         )
@@ -341,7 +341,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.user_pool_tags_type
 
         out["user_pool_tags"] = (
-            capo_cognito_identity_provider.types.user_pool_tags_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_tags_type._deserialize_aws_json_1_1(
                 data["UserPoolTags"]
             )
         )
@@ -357,7 +357,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.admin_create_user_config_type
 
         out["admin_create_user_config"] = (
-            capo_cognito_identity_provider.types.admin_create_user_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.admin_create_user_config_type._deserialize_aws_json_1_1(
                 data["AdminCreateUserConfig"]
             )
         )
@@ -365,7 +365,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.user_pool_add_ons_type
 
         out["user_pool_add_ons"] = (
-            capo_cognito_identity_provider.types.user_pool_add_ons_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_add_ons_type._deserialize_aws_json_1_1(
                 data["UserPoolAddOns"]
             )
         )
@@ -373,7 +373,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.dcr_configuration_type
 
         out["dcr_configuration"] = (
-            capo_cognito_identity_provider.types.dcr_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.dcr_configuration_type._deserialize_aws_json_1_1(
                 data["DcrConfiguration"]
             )
         )
@@ -381,7 +381,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.username_configuration_type
 
         out["username_configuration"] = (
-            capo_cognito_identity_provider.types.username_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.username_configuration_type._deserialize_aws_json_1_1(
                 data["UsernameConfiguration"]
             )
         )
@@ -391,7 +391,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.account_recovery_setting_type
 
         out["account_recovery_setting"] = (
-            capo_cognito_identity_provider.types.account_recovery_setting_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.account_recovery_setting_type._deserialize_aws_json_1_1(
                 data["AccountRecoverySetting"]
             )
         )
@@ -399,7 +399,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.user_pool_tier_type
 
         out["user_pool_tier"] = (
-            capo_cognito_identity_provider.types.user_pool_tier_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_tier_type._deserialize_aws_json_1_1(
                 data["UserPoolTier"]
             )
         )
@@ -407,7 +407,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.key_configuration_type
 
         out["key_configuration"] = (
-            capo_cognito_identity_provider.types.key_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.key_configuration_type._deserialize_aws_json_1_1(
                 data["KeyConfiguration"]
             )
         )
@@ -415,7 +415,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.issuer_configuration_type
 
         out["issuer_configuration"] = (
-            capo_cognito_identity_provider.types.issuer_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.issuer_configuration_type._deserialize_aws_json_1_1(
                 data["IssuerConfiguration"]
             )
         )
@@ -423,7 +423,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolType:
         import capo_cognito_identity_provider.types.acr_configuration_type
 
         out["acr_configuration"] = (
-            capo_cognito_identity_provider.types.acr_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.acr_configuration_type._deserialize_aws_json_1_1(
                 data["AcrConfiguration"]
             )
         )

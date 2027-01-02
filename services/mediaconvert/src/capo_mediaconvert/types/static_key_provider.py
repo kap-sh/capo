@@ -29,7 +29,7 @@ class StaticKeyProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StaticKeyProvider) -> dict:
+def _serialize_json(value: StaticKeyProvider) -> dict:
     out: dict = {}
     if "key_format" in value:
         out["keyFormat"] = value["key_format"]
@@ -42,7 +42,7 @@ def serialize_json(value: StaticKeyProvider) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> StaticKeyProvider:
+def _deserialize_json(data: dict) -> StaticKeyProvider:
     out: StaticKeyProvider = {}  # type: ignore[typeddict-item]
     if data.get("keyFormat") is not None:
         out["key_format"] = data["keyFormat"]

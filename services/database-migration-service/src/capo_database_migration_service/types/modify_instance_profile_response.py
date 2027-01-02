@@ -16,13 +16,13 @@ class ModifyInstanceProfileResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModifyInstanceProfileResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ModifyInstanceProfileResponse:
     out: ModifyInstanceProfileResponse = {}  # type: ignore[typeddict-item]
     if data.get("InstanceProfile") is not None:
         import capo_database_migration_service.types.instance_profile
 
         out["instance_profile"] = (
-            capo_database_migration_service.types.instance_profile.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.instance_profile._deserialize_aws_json_1_1(
                 data["InstanceProfile"]
             )
         )

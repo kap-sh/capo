@@ -17,7 +17,7 @@ class PutImagePolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutImagePolicyRequest) -> dict:
+def _serialize_json(value: PutImagePolicyRequest) -> dict:
     out: dict = {}
     out["imageArn"] = value["image_arn"]
     out["policy"] = value["policy"]

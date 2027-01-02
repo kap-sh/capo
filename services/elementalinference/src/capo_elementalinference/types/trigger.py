@@ -42,7 +42,7 @@ Trigger: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Trigger) -> dict:
+def _serialize_json(value: Trigger) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Trigger: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: Trigger) -> dict:
         import capo_elementalinference.types.fixed_interval_trigger
 
         return {
-            "fixedInterval": capo_elementalinference.types.fixed_interval_trigger.serialize_json(
+            "fixedInterval": capo_elementalinference.types.fixed_interval_trigger._serialize_json(
                 value["fixedInterval"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: Trigger) -> dict:
         import capo_elementalinference.types.shot_trigger
 
         return {
-            "perShot": capo_elementalinference.types.shot_trigger.serialize_json(
+            "perShot": capo_elementalinference.types.shot_trigger._serialize_json(
                 value["perShot"]
             )
         }
@@ -67,7 +67,7 @@ def serialize_json(value: Trigger) -> dict:
         import capo_elementalinference.types.scene_trigger
 
         return {
-            "perScene": capo_elementalinference.types.scene_trigger.serialize_json(
+            "perScene": capo_elementalinference.types.scene_trigger._serialize_json(
                 value["perScene"]
             )
         }
@@ -75,7 +75,7 @@ def serialize_json(value: Trigger) -> dict:
         import capo_elementalinference.types.clip_trigger
 
         return {
-            "perClip": capo_elementalinference.types.clip_trigger.serialize_json(
+            "perClip": capo_elementalinference.types.clip_trigger._serialize_json(
                 value["perClip"]
             )
         }
@@ -83,12 +83,12 @@ def serialize_json(value: Trigger) -> dict:
         raise SerializationError("Trigger: no variant present")
 
 
-def deserialize_json(data: dict) -> Trigger:
+def _deserialize_json(data: dict) -> Trigger:
     if data.get("fixedInterval") is not None:
         import capo_elementalinference.types.fixed_interval_trigger
 
         return {
-            "fixedInterval": capo_elementalinference.types.fixed_interval_trigger.deserialize_json(
+            "fixedInterval": capo_elementalinference.types.fixed_interval_trigger._deserialize_json(
                 data["fixedInterval"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> Trigger:
         import capo_elementalinference.types.shot_trigger
 
         return {
-            "perShot": capo_elementalinference.types.shot_trigger.deserialize_json(
+            "perShot": capo_elementalinference.types.shot_trigger._deserialize_json(
                 data["perShot"]
             )
         }
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> Trigger:
         import capo_elementalinference.types.scene_trigger
 
         return {
-            "perScene": capo_elementalinference.types.scene_trigger.deserialize_json(
+            "perScene": capo_elementalinference.types.scene_trigger._deserialize_json(
                 data["perScene"]
             )
         }
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> Trigger:
         import capo_elementalinference.types.clip_trigger
 
         return {
-            "perClip": capo_elementalinference.types.clip_trigger.deserialize_json(
+            "perClip": capo_elementalinference.types.clip_trigger._deserialize_json(
                 data["perClip"]
             )
         }

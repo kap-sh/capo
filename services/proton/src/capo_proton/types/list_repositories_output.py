@@ -17,7 +17,7 @@ class ListRepositoriesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRepositoriesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListRepositoriesOutput:
     out: ListRepositoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListRepositoriesOutput:
         import capo_proton.types.repository_summary_list
 
         out["repositories"] = (
-            capo_proton.types.repository_summary_list.deserialize_aws_json_1_0(
+            capo_proton.types.repository_summary_list._deserialize_aws_json_1_0(
                 data["repositories"]
             )
         )

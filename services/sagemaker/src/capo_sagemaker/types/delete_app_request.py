@@ -28,7 +28,7 @@ class DeleteAppRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAppRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAppRequest) -> dict:
     out: dict = {}
     if "domain_id" in value:
         out["DomainId"] = value["domain_id"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DeleteAppRequest) -> dict:
     if "app_type" in value:
         import capo_sagemaker.types.app_type
 
-        out["AppType"] = capo_sagemaker.types.app_type.serialize_aws_json_1_1(
+        out["AppType"] = capo_sagemaker.types.app_type._serialize_aws_json_1_1(
             value["app_type"]
         )
     if "app_name" in value:

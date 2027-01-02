@@ -15,7 +15,7 @@ class OptimizePromptResponse(TypedDict, closed=True):
     """<p>The prompt after being optimized for the task.</p>"""
 
 
-def redact_sensitive(value: OptimizePromptResponse) -> dict[str, Any]:
+def _redact_sensitive(value: OptimizePromptResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "optimized_prompt" in value:
         out["optimized_prompt"] = "*** Streaming Data Redacted ***"

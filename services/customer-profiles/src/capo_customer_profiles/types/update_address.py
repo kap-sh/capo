@@ -32,7 +32,7 @@ class UpdateAddress(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAddress) -> dict:
+def _serialize_json(value: UpdateAddress) -> dict:
     out: dict = {}
     if "address1" in value:
         out["Address1"] = value["address1"]

@@ -11,20 +11,20 @@ ImageStandardGenerativeFieldTypes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImageStandardGenerativeFieldTypes) -> list:
+def _serialize_json(value: ImageStandardGenerativeFieldTypes) -> list:
     import capo_bedrock_data_automation.types.image_standard_generative_field_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_data_automation.types.image_standard_generative_field_type.serialize_json(
+            capo_bedrock_data_automation.types.image_standard_generative_field_type._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ImageStandardGenerativeFieldTypes:
+def _deserialize_json(data: list) -> ImageStandardGenerativeFieldTypes:
     import capo_bedrock_data_automation.types.image_standard_generative_field_type
 
     out: ImageStandardGenerativeFieldTypes = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ImageStandardGenerativeFieldTypes:
         if item is None:
             continue
         out.append(
-            capo_bedrock_data_automation.types.image_standard_generative_field_type.deserialize_json(
+            capo_bedrock_data_automation.types.image_standard_generative_field_type._deserialize_json(
                 item
             )
         )

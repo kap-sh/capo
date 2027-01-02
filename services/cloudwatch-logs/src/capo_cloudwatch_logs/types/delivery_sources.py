@@ -11,7 +11,7 @@ DeliverySources: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DeliverySources:
+def _deserialize_aws_json_1_1(data: list) -> DeliverySources:
     import capo_cloudwatch_logs.types.delivery_source
 
     out: DeliverySources = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DeliverySources:
         if item is None:
             continue
         out.append(
-            capo_cloudwatch_logs.types.delivery_source.deserialize_aws_json_1_1(item)
+            capo_cloudwatch_logs.types.delivery_source._deserialize_aws_json_1_1(item)
         )
     return out

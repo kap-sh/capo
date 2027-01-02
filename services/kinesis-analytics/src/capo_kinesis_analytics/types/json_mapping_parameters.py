@@ -14,13 +14,13 @@ class JSONMappingParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JSONMappingParameters) -> dict:
+def _serialize_aws_json_1_1(value: JSONMappingParameters) -> dict:
     out: dict = {}
     out["RecordRowPath"] = value["record_row_path"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JSONMappingParameters:
+def _deserialize_aws_json_1_1(data: dict) -> JSONMappingParameters:
     out: JSONMappingParameters = {}  # type: ignore[typeddict-item]
     if data.get("RecordRowPath") is not None:
         out["record_row_path"] = data["RecordRowPath"]

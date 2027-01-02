@@ -14,12 +14,12 @@ class ListDataSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDataSourcesResponse:
+def _deserialize_json(data: dict) -> ListDataSourcesResponse:
     out: ListDataSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DataSources") is not None:
         import capo_opensearch.types.data_source_list
 
-        out["data_sources"] = capo_opensearch.types.data_source_list.deserialize_json(
+        out["data_sources"] = capo_opensearch.types.data_source_list._deserialize_json(
             data["DataSources"]
         )
     return out

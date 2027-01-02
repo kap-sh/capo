@@ -55,7 +55,7 @@ class DescribedAgreement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedAgreement:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedAgreement:
     out: DescribedAgreement = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedAgreement:
         import capo_transfer.types.agreement_status_type
 
         out["status"] = (
-            capo_transfer.types.agreement_status_type.deserialize_aws_json_1_1(
+            capo_transfer.types.agreement_status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -86,12 +86,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedAgreement:
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("PreserveFilename") is not None:
         import capo_transfer.types.preserve_filename_type
 
         out["preserve_filename"] = (
-            capo_transfer.types.preserve_filename_type.deserialize_aws_json_1_1(
+            capo_transfer.types.preserve_filename_type._deserialize_aws_json_1_1(
                 data["PreserveFilename"]
             )
         )
@@ -99,7 +99,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedAgreement:
         import capo_transfer.types.enforce_message_signing_type
 
         out["enforce_message_signing"] = (
-            capo_transfer.types.enforce_message_signing_type.deserialize_aws_json_1_1(
+            capo_transfer.types.enforce_message_signing_type._deserialize_aws_json_1_1(
                 data["EnforceMessageSigning"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedAgreement:
         import capo_transfer.types.custom_directories_type
 
         out["custom_directories"] = (
-            capo_transfer.types.custom_directories_type.deserialize_aws_json_1_1(
+            capo_transfer.types.custom_directories_type._deserialize_aws_json_1_1(
                 data["CustomDirectories"]
             )
         )

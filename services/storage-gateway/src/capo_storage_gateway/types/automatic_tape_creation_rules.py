@@ -11,20 +11,20 @@ AutomaticTapeCreationRules: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutomaticTapeCreationRules) -> list:
+def _serialize_aws_json_1_1(value: AutomaticTapeCreationRules) -> list:
     import capo_storage_gateway.types.automatic_tape_creation_rule
 
     out: list = []
     for item in value:
         out.append(
-            capo_storage_gateway.types.automatic_tape_creation_rule.serialize_aws_json_1_1(
+            capo_storage_gateway.types.automatic_tape_creation_rule._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AutomaticTapeCreationRules:
+def _deserialize_aws_json_1_1(data: list) -> AutomaticTapeCreationRules:
     import capo_storage_gateway.types.automatic_tape_creation_rule
 
     out: AutomaticTapeCreationRules = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AutomaticTapeCreationRules:
         if item is None:
             continue
         out.append(
-            capo_storage_gateway.types.automatic_tape_creation_rule.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.automatic_tape_creation_rule._deserialize_aws_json_1_1(
                 item
             )
         )

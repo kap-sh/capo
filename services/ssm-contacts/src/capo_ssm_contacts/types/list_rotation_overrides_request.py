@@ -25,17 +25,17 @@ class ListRotationOverridesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRotationOverridesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListRotationOverridesRequest) -> dict:
     out: dict = {}
     out["RotationId"] = value["rotation_id"]
     import capo_ssm_contacts.types.date_time
 
-    out["StartTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+    out["StartTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_ssm_contacts.types.date_time
 
-    out["EndTime"] = capo_ssm_contacts.types.date_time.serialize_aws_json_1_1(
+    out["EndTime"] = capo_ssm_contacts.types.date_time._serialize_aws_json_1_1(
         value["end_time"]
     )
     if "next_token" in value:

@@ -17,12 +17,12 @@ class ListMessagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMessagesResponse:
+def _deserialize_json(data: dict) -> ListMessagesResponse:
     out: ListMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_qconnect.types.message_list
 
-        out["messages"] = capo_qconnect.types.message_list.deserialize_json(
+        out["messages"] = capo_qconnect.types.message_list._deserialize_json(
             data["messages"]
         )
     else:
@@ -32,12 +32,12 @@ def deserialize_json(data: dict) -> ListMessagesResponse:
     return out
 
 
-def redact_sensitive(value: ListMessagesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListMessagesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "messages" in value:
         import capo_qconnect.types.message_list
 
-        out["messages"] = capo_qconnect.types.message_list.redact_sensitive(
+        out["messages"] = capo_qconnect.types.message_list._redact_sensitive(
             value["messages"]
         )
     return out

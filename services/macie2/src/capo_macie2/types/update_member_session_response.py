@@ -8,6 +8,6 @@ class UpdateMemberSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateMemberSessionResponse:
+def _deserialize_json(data: dict) -> UpdateMemberSessionResponse:
     out: UpdateMemberSessionResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -107,7 +107,7 @@ class LayerVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLayerVersions")
         )
         input_: capo_lambda.types.list_layer_versions_request.ListLayerVersionsRequest = {
@@ -186,7 +186,7 @@ class LayerVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddLayerVersionPermission")
         )
         input_: capo_lambda.types.add_layer_version_permission_request.AddLayerVersionPermissionRequest = {
@@ -248,7 +248,7 @@ class LayerVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLayerVersion")
         )
         input_: capo_lambda.types.delete_layer_version_request.DeleteLayerVersionRequest = {
@@ -305,7 +305,7 @@ class LayerVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayerVersion")
         )
         input_: capo_lambda.types.get_layer_version_request.GetLayerVersionRequest = {
@@ -360,7 +360,7 @@ class LayerVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayerVersionByArn")
         )
         input_: capo_lambda.types.get_layer_version_by_arn_request.GetLayerVersionByArnRequest = {
@@ -410,7 +410,7 @@ class LayerVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayerVersionPolicy")
         )
         input_: capo_lambda.types.get_layer_version_policy_request.GetLayerVersionPolicyRequest = {
@@ -485,11 +485,11 @@ class LayerVersion:
         ) -> dict[str, Any]:
             import capo_lambda.types.publish_layer_version_request
 
-            return capo_lambda.types.publish_layer_version_request.redact_sensitive(
+            return capo_lambda.types.publish_layer_version_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PublishLayerVersion", redact_input=_redact_input),
         )
@@ -559,7 +559,7 @@ class LayerVersion:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveLayerVersionPermission")
         )
         input_: capo_lambda.types.remove_layer_version_permission_request.RemoveLayerVersionPermissionRequest = {
@@ -635,7 +635,7 @@ class AsyncLayerVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListLayerVersions")
         )
         input_: capo_lambda.types.list_layer_versions_request.ListLayerVersionsRequest = {
@@ -715,7 +715,7 @@ class AsyncLayerVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AddLayerVersionPermission")
         )
         input_: capo_lambda.types.add_layer_version_permission_request.AddLayerVersionPermissionRequest = {
@@ -778,7 +778,7 @@ class AsyncLayerVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteLayerVersion")
         )
         input_: capo_lambda.types.delete_layer_version_request.DeleteLayerVersionRequest = {
@@ -836,7 +836,7 @@ class AsyncLayerVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayerVersion")
         )
         input_: capo_lambda.types.get_layer_version_request.GetLayerVersionRequest = {
@@ -892,7 +892,7 @@ class AsyncLayerVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayerVersionByArn")
         )
         input_: capo_lambda.types.get_layer_version_by_arn_request.GetLayerVersionByArnRequest = {
@@ -943,7 +943,7 @@ class AsyncLayerVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetLayerVersionPolicy")
         )
         input_: capo_lambda.types.get_layer_version_policy_request.GetLayerVersionPolicyRequest = {
@@ -1019,11 +1019,11 @@ class AsyncLayerVersion:
         ) -> dict[str, Any]:
             import capo_lambda.types.publish_layer_version_request
 
-            return capo_lambda.types.publish_layer_version_request.redact_sensitive(
+            return capo_lambda.types.publish_layer_version_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("PublishLayerVersion", redact_input=_redact_input),
         )
@@ -1094,7 +1094,7 @@ class AsyncLayerVersion:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("RemoveLayerVersionPermission")
         )
         input_: capo_lambda.types.remove_layer_version_permission_request.RemoveLayerVersionPermissionRequest = {

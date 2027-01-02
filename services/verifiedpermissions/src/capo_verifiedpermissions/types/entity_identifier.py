@@ -17,14 +17,14 @@ class EntityIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EntityIdentifier) -> dict:
+def _serialize_aws_json_1_0(value: EntityIdentifier) -> dict:
     out: dict = {}
     out["entityType"] = value["entity_type"]
     out["entityId"] = value["entity_id"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> EntityIdentifier:
+def _deserialize_aws_json_1_0(data: dict) -> EntityIdentifier:
     out: EntityIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("entityType") is not None:
         out["entity_type"] = data["entityType"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> EntityIdentifier:
     return out
 
 
-def redact_sensitive(value: EntityIdentifier) -> dict[str, Any]:
+def _redact_sensitive(value: EntityIdentifier) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entity_type" in value:
         out["entity_type"] = "*** Sensitive Data Redacted ***"

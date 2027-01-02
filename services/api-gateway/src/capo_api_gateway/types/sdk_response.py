@@ -19,10 +19,10 @@ class SdkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SdkResponse:
+def _deserialize_json(data: dict) -> SdkResponse:
     out: SdkResponse = {}  # type: ignore[typeddict-item]
     if data.get("body") is not None:
         import capo_api_gateway.types.blob
 
-        out["body"] = capo_api_gateway.types.blob.deserialize_json(data["body"])
+        out["body"] = capo_api_gateway.types.blob._deserialize_json(data["body"])
     return out

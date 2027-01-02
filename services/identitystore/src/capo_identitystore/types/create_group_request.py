@@ -24,7 +24,7 @@ class CreateGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateGroupRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     if "display_name" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CreateGroupRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateGroupRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateGroupRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

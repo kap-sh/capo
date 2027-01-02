@@ -31,13 +31,13 @@ class RenderMessageTemplateResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RenderMessageTemplateResponse:
+def _deserialize_json(data: dict) -> RenderMessageTemplateResponse:
     out: RenderMessageTemplateResponse = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.deserialize_json(
+            capo_qconnect.types.message_template_content_provider._deserialize_json(
                 data["content"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> RenderMessageTemplateResponse:
         import capo_qconnect.types.message_template_source_configuration_summary
 
         out["source_configuration_summary"] = (
-            capo_qconnect.types.message_template_source_configuration_summary.deserialize_json(
+            capo_qconnect.types.message_template_source_configuration_summary._deserialize_json(
                 data["sourceConfigurationSummary"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> RenderMessageTemplateResponse:
         import capo_qconnect.types.message_template_attribute_key_list
 
         out["attributes_not_interpolated"] = (
-            capo_qconnect.types.message_template_attribute_key_list.deserialize_json(
+            capo_qconnect.types.message_template_attribute_key_list._deserialize_json(
                 data["attributesNotInterpolated"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> RenderMessageTemplateResponse:
         import capo_qconnect.types.message_template_attachment_list
 
         out["attachments"] = (
-            capo_qconnect.types.message_template_attachment_list.deserialize_json(
+            capo_qconnect.types.message_template_attachment_list._deserialize_json(
                 data["attachments"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RenderMessageTemplateResponse) -> dict[str, Any]:
+def _redact_sensitive(value: RenderMessageTemplateResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_qconnect.types.message_template_content_provider
 
         out["content"] = (
-            capo_qconnect.types.message_template_content_provider.redact_sensitive(
+            capo_qconnect.types.message_template_content_provider._redact_sensitive(
                 value["content"]
             )
         )
@@ -82,7 +82,7 @@ def redact_sensitive(value: RenderMessageTemplateResponse) -> dict[str, Any]:
         import capo_qconnect.types.message_template_source_configuration_summary
 
         out["source_configuration_summary"] = (
-            capo_qconnect.types.message_template_source_configuration_summary.redact_sensitive(
+            capo_qconnect.types.message_template_source_configuration_summary._redact_sensitive(
                 value["source_configuration_summary"]
             )
         )
@@ -92,7 +92,7 @@ def redact_sensitive(value: RenderMessageTemplateResponse) -> dict[str, Any]:
         import capo_qconnect.types.message_template_attachment_list
 
         out["attachments"] = (
-            capo_qconnect.types.message_template_attachment_list.redact_sensitive(
+            capo_qconnect.types.message_template_attachment_list._redact_sensitive(
                 value["attachments"]
             )
         )

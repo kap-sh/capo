@@ -17,11 +17,11 @@ class DeleteAccountSettingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteAccountSettingRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteAccountSettingRequest) -> dict:
     out: dict = {}
     import capo_ecs.types.setting_name
 
-    out["name"] = capo_ecs.types.setting_name.serialize_aws_json_1_1(value["name"])
+    out["name"] = capo_ecs.types.setting_name._serialize_aws_json_1_1(value["name"])
     if "principal_arn" in value:
         out["principalArn"] = value["principal_arn"]
     return out

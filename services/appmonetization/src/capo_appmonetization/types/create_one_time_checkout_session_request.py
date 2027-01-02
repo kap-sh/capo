@@ -29,11 +29,11 @@ class CreateOneTimeCheckoutSessionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateOneTimeCheckoutSessionRequest) -> dict:
+def _serialize_json(value: CreateOneTimeCheckoutSessionRequest) -> dict:
     out: dict = {}
     import capo_appmonetization.types.checkout_item_list
 
-    out["items"] = capo_appmonetization.types.checkout_item_list.serialize_json(
+    out["items"] = capo_appmonetization.types.checkout_item_list._serialize_json(
         value["items"]
     )
     out["returnUrl"] = value["return_url"]

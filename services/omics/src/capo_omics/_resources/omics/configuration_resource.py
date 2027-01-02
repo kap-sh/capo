@@ -90,7 +90,7 @@ class ConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguration")
         )
         input_: capo_omics.types.create_configuration_request.CreateConfigurationRequest = {
@@ -148,7 +148,7 @@ class ConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguration")
         )
         input_: capo_omics.types.get_configuration_request.GetConfigurationRequest = {
@@ -198,7 +198,7 @@ class ConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguration")
         )
         input_: capo_omics.types.delete_configuration_request.DeleteConfigurationRequest = {
@@ -254,7 +254,7 @@ class ConfigurationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfigurations")
         )
         input_: capo_omics.types.list_configurations_request.ListConfigurationsRequest = {}
@@ -326,7 +326,7 @@ class AsyncConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateConfiguration")
         )
         input_: capo_omics.types.create_configuration_request.CreateConfigurationRequest = {
@@ -385,7 +385,7 @@ class AsyncConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetConfiguration")
         )
         input_: capo_omics.types.get_configuration_request.GetConfigurationRequest = {
@@ -436,7 +436,7 @@ class AsyncConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteConfiguration")
         )
         input_: capo_omics.types.delete_configuration_request.DeleteConfigurationRequest = {
@@ -493,7 +493,7 @@ class AsyncConfigurationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListConfigurations")
         )
         input_: capo_omics.types.list_configurations_request.ListConfigurationsRequest = {}

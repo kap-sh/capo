@@ -16,13 +16,13 @@ class CatalogConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CatalogConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> CatalogConfigurationDescription:
     out: CatalogConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("GlueDataCatalogConfigurationDescription") is not None:
         import capo_kinesis_analytics_v2.types.glue_data_catalog_configuration_description
 
         out["glue_data_catalog_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.glue_data_catalog_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.glue_data_catalog_configuration_description._deserialize_aws_json_1_1(
                 data["GlueDataCatalogConfigurationDescription"]
             )
         )

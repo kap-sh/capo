@@ -9,5 +9,5 @@ ConnectorIDsFilter: TypeAlias = list["capo_mgn.types.connector_id.ConnectorID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectorIDsFilter) -> list:
+def _serialize_json(value: ConnectorIDsFilter) -> list:
     return list(value)

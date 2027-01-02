@@ -14,11 +14,11 @@ class DescribePipelinesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribePipelinesInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribePipelinesInput) -> dict:
     out: dict = {}
     import capo_data_pipeline.types.id_list
 
-    out["pipelineIds"] = capo_data_pipeline.types.id_list.serialize_aws_json_1_1(
+    out["pipelineIds"] = capo_data_pipeline.types.id_list._serialize_aws_json_1_1(
         value["pipeline_ids"]
     )
     return out

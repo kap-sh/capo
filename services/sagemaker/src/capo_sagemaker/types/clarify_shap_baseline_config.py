@@ -22,7 +22,7 @@ class ClarifyShapBaselineConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyShapBaselineConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClarifyShapBaselineConfig) -> dict:
     out: dict = {}
     if "mime_type" in value:
         out["MimeType"] = value["mime_type"]
@@ -33,7 +33,7 @@ def serialize_aws_json_1_1(value: ClarifyShapBaselineConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClarifyShapBaselineConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClarifyShapBaselineConfig:
     out: ClarifyShapBaselineConfig = {}  # type: ignore[typeddict-item]
     if data.get("MimeType") is not None:
         out["mime_type"] = data["MimeType"]

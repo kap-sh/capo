@@ -21,13 +21,13 @@ class UpdateIndexingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexingConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateIndexingConfigurationRequest) -> dict:
     out: dict = {}
     if "thing_indexing_configuration" in value:
         import capo_iot.types.thing_indexing_configuration
 
         out["thingIndexingConfiguration"] = (
-            capo_iot.types.thing_indexing_configuration.serialize_json(
+            capo_iot.types.thing_indexing_configuration._serialize_json(
                 value["thing_indexing_configuration"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateIndexingConfigurationRequest) -> dict:
         import capo_iot.types.thing_group_indexing_configuration
 
         out["thingGroupIndexingConfiguration"] = (
-            capo_iot.types.thing_group_indexing_configuration.serialize_json(
+            capo_iot.types.thing_group_indexing_configuration._serialize_json(
                 value["thing_group_indexing_configuration"]
             )
         )

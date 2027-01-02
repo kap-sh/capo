@@ -39,19 +39,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessForbidden":
-            raise capo_sagemaker_featurestore_runtime.errors.access_forbidden.AccessForbidden.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.access_forbidden.AccessForbidden._from_json(
                 data, message, response=response
             )
         case "InternalFailure":
-            raise capo_sagemaker_featurestore_runtime.errors.internal_failure.InternalFailure.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.internal_failure.InternalFailure._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailable":
-            raise capo_sagemaker_featurestore_runtime.errors.service_unavailable.ServiceUnavailable.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.service_unavailable.ServiceUnavailable._from_json(
                 data, message, response=response
             )
         case "ValidationError":
-            raise capo_sagemaker_featurestore_runtime.errors.validation_error.ValidationError.from_json(
+            raise capo_sagemaker_featurestore_runtime.errors.validation_error.ValidationError._from_json(
                 data, message, response=response
             )
         case _:
@@ -120,7 +120,7 @@ def build_request(
             params.append(
                 (
                     "TargetStores",
-                    capo_sagemaker_featurestore_runtime.types.target_store.serialize_json(
+                    capo_sagemaker_featurestore_runtime.types.target_store._serialize_json(
                         item
                     ),
                 )
@@ -129,7 +129,7 @@ def build_request(
         params.append(
             (
                 "DeletionMode",
-                capo_sagemaker_featurestore_runtime.types.deletion_mode.serialize_json(
+                capo_sagemaker_featurestore_runtime.types.deletion_mode._serialize_json(
                     input_["deletion_mode"]
                 ),
             )

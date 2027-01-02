@@ -14,13 +14,13 @@ class LambdaAvailabilityProvider(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LambdaAvailabilityProvider) -> dict:
+def _serialize_aws_json_1_1(value: LambdaAvailabilityProvider) -> dict:
     out: dict = {}
     out["LambdaArn"] = value["lambda_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LambdaAvailabilityProvider:
+def _deserialize_aws_json_1_1(data: dict) -> LambdaAvailabilityProvider:
     out: LambdaAvailabilityProvider = {}  # type: ignore[typeddict-item]
     if data.get("LambdaArn") is not None:
         out["lambda_arn"] = data["LambdaArn"]

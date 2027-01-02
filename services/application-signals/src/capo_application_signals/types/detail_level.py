@@ -9,5 +9,5 @@ DetailLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetailLevel) -> str:
+def _serialize_json(value: DetailLevel) -> str:
     return value

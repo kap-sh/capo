@@ -29,17 +29,17 @@ class CreateFormTypeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateFormTypeInput) -> dict:
+def _serialize_json(value: CreateFormTypeInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     import capo_datazone.types.model
 
-    out["model"] = capo_datazone.types.model.serialize_json(value["model"])
+    out["model"] = capo_datazone.types.model._serialize_json(value["model"])
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
     if "status" in value:
         import capo_datazone.types.form_type_status
 
-        out["status"] = capo_datazone.types.form_type_status.serialize_json(
+        out["status"] = capo_datazone.types.form_type_status._serialize_json(
             value["status"]
         )
     if "description" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: CreateFormTypeInput) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateFormTypeInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateFormTypeInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

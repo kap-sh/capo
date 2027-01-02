@@ -39,7 +39,7 @@ class AwsS3AccessPointDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3AccessPointDetails) -> dict:
+def _serialize_json(value: AwsS3AccessPointDetails) -> dict:
     out: dict = {}
     if "access_point_arn" in value:
         out["AccessPointArn"] = value["access_point_arn"]
@@ -57,7 +57,7 @@ def serialize_json(value: AwsS3AccessPointDetails) -> dict:
         import capo_securityhub.types.aws_s3_account_public_access_block_details
 
         out["PublicAccessBlockConfiguration"] = (
-            capo_securityhub.types.aws_s3_account_public_access_block_details.serialize_json(
+            capo_securityhub.types.aws_s3_account_public_access_block_details._serialize_json(
                 value["public_access_block_configuration"]
             )
         )
@@ -65,14 +65,14 @@ def serialize_json(value: AwsS3AccessPointDetails) -> dict:
         import capo_securityhub.types.aws_s3_access_point_vpc_configuration_details
 
         out["VpcConfiguration"] = (
-            capo_securityhub.types.aws_s3_access_point_vpc_configuration_details.serialize_json(
+            capo_securityhub.types.aws_s3_access_point_vpc_configuration_details._serialize_json(
                 value["vpc_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3AccessPointDetails:
+def _deserialize_json(data: dict) -> AwsS3AccessPointDetails:
     out: AwsS3AccessPointDetails = {}  # type: ignore[typeddict-item]
     if data.get("AccessPointArn") is not None:
         out["access_point_arn"] = data["AccessPointArn"]
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AwsS3AccessPointDetails:
         import capo_securityhub.types.aws_s3_account_public_access_block_details
 
         out["public_access_block_configuration"] = (
-            capo_securityhub.types.aws_s3_account_public_access_block_details.deserialize_json(
+            capo_securityhub.types.aws_s3_account_public_access_block_details._deserialize_json(
                 data["PublicAccessBlockConfiguration"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AwsS3AccessPointDetails:
         import capo_securityhub.types.aws_s3_access_point_vpc_configuration_details
 
         out["vpc_configuration"] = (
-            capo_securityhub.types.aws_s3_access_point_vpc_configuration_details.deserialize_json(
+            capo_securityhub.types.aws_s3_access_point_vpc_configuration_details._deserialize_json(
                 data["VpcConfiguration"]
             )
         )

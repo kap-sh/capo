@@ -9,9 +9,9 @@ S3SseAlgorithm: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3SseAlgorithm) -> str:
+def _serialize_json(value: S3SseAlgorithm) -> str:
     return value
 
 
-def deserialize_json(data: str) -> S3SseAlgorithm:
+def _deserialize_json(data: str) -> S3SseAlgorithm:
     return cast(S3SseAlgorithm, data)

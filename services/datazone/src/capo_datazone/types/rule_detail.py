@@ -28,7 +28,7 @@ RuleDetail: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleDetail) -> dict:
+def _serialize_json(value: RuleDetail) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleDetail: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: RuleDetail) -> dict:
         import capo_datazone.types.metadata_form_enforcement_detail
 
         return {
-            "metadataFormEnforcementDetail": capo_datazone.types.metadata_form_enforcement_detail.serialize_json(
+            "metadataFormEnforcementDetail": capo_datazone.types.metadata_form_enforcement_detail._serialize_json(
                 value["metadataFormEnforcementDetail"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: RuleDetail) -> dict:
         import capo_datazone.types.glossary_term_enforcement_detail
 
         return {
-            "glossaryTermEnforcementDetail": capo_datazone.types.glossary_term_enforcement_detail.serialize_json(
+            "glossaryTermEnforcementDetail": capo_datazone.types.glossary_term_enforcement_detail._serialize_json(
                 value["glossaryTermEnforcementDetail"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: RuleDetail) -> dict:
         raise SerializationError("RuleDetail: no variant present")
 
 
-def deserialize_json(data: dict) -> RuleDetail:
+def _deserialize_json(data: dict) -> RuleDetail:
     if data.get("metadataFormEnforcementDetail") is not None:
         import capo_datazone.types.metadata_form_enforcement_detail
 
         return {
-            "metadataFormEnforcementDetail": capo_datazone.types.metadata_form_enforcement_detail.deserialize_json(
+            "metadataFormEnforcementDetail": capo_datazone.types.metadata_form_enforcement_detail._deserialize_json(
                 data["metadataFormEnforcementDetail"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> RuleDetail:
         import capo_datazone.types.glossary_term_enforcement_detail
 
         return {
-            "glossaryTermEnforcementDetail": capo_datazone.types.glossary_term_enforcement_detail.deserialize_json(
+            "glossaryTermEnforcementDetail": capo_datazone.types.glossary_term_enforcement_detail._deserialize_json(
                 data["glossaryTermEnforcementDetail"]
             )
         }

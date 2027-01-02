@@ -18,13 +18,15 @@ class DescribeDlpSettingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeDlpSettingResponse:
+def _deserialize_json(data: dict) -> DescribeDlpSettingResponse:
     out: DescribeDlpSettingResponse = {}  # type: ignore[typeddict-item]
     if data.get("DlpSetting") is not None:
         import capo_quicksight.types.dlp_setting_details
 
-        out["dlp_setting"] = capo_quicksight.types.dlp_setting_details.deserialize_json(
-            data["DlpSetting"]
+        out["dlp_setting"] = (
+            capo_quicksight.types.dlp_setting_details._deserialize_json(
+                data["DlpSetting"]
+            )
         )
     else:
         raise DeserializationError("DescribeDlpSettingResponse.dlp_setting required")

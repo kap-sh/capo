@@ -51,7 +51,7 @@ class CreateSlotRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSlotRequest) -> dict:
+def _serialize_json(value: CreateSlotRequest) -> dict:
     out: dict = {}
     out["slotName"] = value["slot_name"]
     if "description" in value:
@@ -61,7 +61,7 @@ def serialize_json(value: CreateSlotRequest) -> dict:
     import capo_lex_models_v2.types.slot_value_elicitation_setting
 
     out["valueElicitationSetting"] = (
-        capo_lex_models_v2.types.slot_value_elicitation_setting.serialize_json(
+        capo_lex_models_v2.types.slot_value_elicitation_setting._serialize_json(
             value["value_elicitation_setting"]
         )
     )
@@ -69,7 +69,7 @@ def serialize_json(value: CreateSlotRequest) -> dict:
         import capo_lex_models_v2.types.obfuscation_setting
 
         out["obfuscationSetting"] = (
-            capo_lex_models_v2.types.obfuscation_setting.serialize_json(
+            capo_lex_models_v2.types.obfuscation_setting._serialize_json(
                 value["obfuscation_setting"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_json(value: CreateSlotRequest) -> dict:
         import capo_lex_models_v2.types.multiple_values_setting
 
         out["multipleValuesSetting"] = (
-            capo_lex_models_v2.types.multiple_values_setting.serialize_json(
+            capo_lex_models_v2.types.multiple_values_setting._serialize_json(
                 value["multiple_values_setting"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_json(value: CreateSlotRequest) -> dict:
         import capo_lex_models_v2.types.sub_slot_setting
 
         out["subSlotSetting"] = (
-            capo_lex_models_v2.types.sub_slot_setting.serialize_json(
+            capo_lex_models_v2.types.sub_slot_setting._serialize_json(
                 value["sub_slot_setting"]
             )
         )

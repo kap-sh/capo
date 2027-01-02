@@ -6,9 +6,9 @@ AutoScalingMetric: TypeAlias = Literal["CPU_UTILIZATION_PERCENTAGE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoScalingMetric) -> str:
+def _serialize_json(value: AutoScalingMetric) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoScalingMetric:
+def _deserialize_json(data: str) -> AutoScalingMetric:
     return cast(AutoScalingMetric, data)

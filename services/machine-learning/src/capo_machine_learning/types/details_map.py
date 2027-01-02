@@ -13,7 +13,7 @@ DetailsMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DetailsMap:
+def _deserialize_aws_json_1_1(data: dict) -> DetailsMap:
     out: DetailsMap = {}
     for key, value in data.items():
         import capo_machine_learning.types.details_attributes
@@ -21,6 +21,8 @@ def deserialize_aws_json_1_1(data: dict) -> DetailsMap:
         if value is None:
             continue
         out[
-            capo_machine_learning.types.details_attributes.deserialize_aws_json_1_1(key)
+            capo_machine_learning.types.details_attributes._deserialize_aws_json_1_1(
+                key
+            )
         ] = value
     return out

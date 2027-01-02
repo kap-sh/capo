@@ -19,13 +19,15 @@ class GetImagesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetImagesOutput:
+def _deserialize_json(data: dict) -> GetImagesOutput:
     out: GetImagesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Images") is not None:
         import capo_kinesis_video_archived_media.types.images
 
-        out["images"] = capo_kinesis_video_archived_media.types.images.deserialize_json(
-            data["Images"]
+        out["images"] = (
+            capo_kinesis_video_archived_media.types.images._deserialize_json(
+                data["Images"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

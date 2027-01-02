@@ -9,12 +9,12 @@ ApplicationList: TypeAlias = list["capo_sso_admin.types.application.Application"
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ApplicationList:
+def _deserialize_aws_json_1_1(data: list) -> ApplicationList:
     import capo_sso_admin.types.application
 
     out: ApplicationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sso_admin.types.application.deserialize_aws_json_1_1(item))
+        out.append(capo_sso_admin.types.application._deserialize_aws_json_1_1(item))
     return out

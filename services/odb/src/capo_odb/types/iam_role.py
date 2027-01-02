@@ -24,14 +24,14 @@ class IamRole(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IamRole:
+def _deserialize_aws_json_1_0(data: dict) -> IamRole:
     out: IamRole = {}  # type: ignore[typeddict-item]
     if data.get("iamRoleArn") is not None:
         out["iam_role_arn"] = data["iamRoleArn"]
     if data.get("status") is not None:
         import capo_odb.types.iam_role_status
 
-        out["status"] = capo_odb.types.iam_role_status.deserialize_aws_json_1_0(
+        out["status"] = capo_odb.types.iam_role_status._deserialize_aws_json_1_0(
             data["status"]
         )
     if data.get("statusReason") is not None:
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_0(data: dict) -> IamRole:
         import capo_odb.types.supported_aws_integration
 
         out["aws_integration"] = (
-            capo_odb.types.supported_aws_integration.deserialize_aws_json_1_0(
+            capo_odb.types.supported_aws_integration._deserialize_aws_json_1_0(
                 data["awsIntegration"]
             )
         )

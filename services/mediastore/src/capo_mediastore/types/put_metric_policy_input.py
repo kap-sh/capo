@@ -17,12 +17,12 @@ class PutMetricPolicyInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutMetricPolicyInput) -> dict:
+def _serialize_aws_json_1_1(value: PutMetricPolicyInput) -> dict:
     out: dict = {}
     out["ContainerName"] = value["container_name"]
     import capo_mediastore.types.metric_policy
 
-    out["MetricPolicy"] = capo_mediastore.types.metric_policy.serialize_aws_json_1_1(
+    out["MetricPolicy"] = capo_mediastore.types.metric_policy._serialize_aws_json_1_1(
         value["metric_policy"]
     )
     return out

@@ -31,7 +31,7 @@ class StartNetworkMigrationMappingUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNetworkMigrationMappingUpdateRequest) -> dict:
+def _serialize_json(value: StartNetworkMigrationMappingUpdateRequest) -> dict:
     out: dict = {}
     out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
@@ -39,7 +39,7 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateRequest) -> dict:
         import capo_mgn.types.start_network_migration_mapping_update_constructs
 
         out["constructs"] = (
-            capo_mgn.types.start_network_migration_mapping_update_constructs.serialize_json(
+            capo_mgn.types.start_network_migration_mapping_update_constructs._serialize_json(
                 value["constructs"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_json(value: StartNetworkMigrationMappingUpdateRequest) -> dict:
         import capo_mgn.types.start_network_migration_mapping_update_segments
 
         out["segments"] = (
-            capo_mgn.types.start_network_migration_mapping_update_segments.serialize_json(
+            capo_mgn.types.start_network_migration_mapping_update_segments._serialize_json(
                 value["segments"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: StartNetworkMigrationMappingUpdateRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -62,7 +62,7 @@ def redact_sensitive(
         import capo_mgn.types.start_network_migration_mapping_update_segments
 
         out["segments"] = (
-            capo_mgn.types.start_network_migration_mapping_update_segments.redact_sensitive(
+            capo_mgn.types.start_network_migration_mapping_update_segments._redact_sensitive(
                 value["segments"]
             )
         )

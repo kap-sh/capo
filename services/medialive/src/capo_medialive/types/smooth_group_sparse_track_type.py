@@ -11,9 +11,9 @@ SmoothGroupSparseTrackType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmoothGroupSparseTrackType) -> str:
+def _serialize_json(value: SmoothGroupSparseTrackType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmoothGroupSparseTrackType:
+def _deserialize_json(data: str) -> SmoothGroupSparseTrackType:
     return cast(SmoothGroupSparseTrackType, data)

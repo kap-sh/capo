@@ -41,13 +41,13 @@ class GetOrganizationsAccessReportResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetOrganizationsAccessReportResponse:
+def _deserialize_query(el: Element) -> GetOrganizationsAccessReportResponse:
     out: GetOrganizationsAccessReportResponse = {}  # type: ignore[typeddict-item]
     child_job_status = el.find("JobStatus")
     if child_job_status is not None:
         import capo_iam.types.job_status_type
 
-        out["job_status"] = capo_iam.types.job_status_type.deserialize_query(
+        out["job_status"] = capo_iam.types.job_status_type._deserialize_query(
             child_job_status
         )
     else:
@@ -60,7 +60,7 @@ def deserialize_query(el: Element) -> GetOrganizationsAccessReportResponse:
     if child_job_creation_date is not None:
         import capo_iam.types.date_type
 
-        out["job_creation_date"] = capo_iam.types.date_type.deserialize_query(
+        out["job_creation_date"] = capo_iam.types.date_type._deserialize_query(
             child_job_creation_date
         )
     else:
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> GetOrganizationsAccessReportResponse:
     if child_job_completion_date is not None:
         import capo_iam.types.date_type
 
-        out["job_completion_date"] = capo_iam.types.date_type.deserialize_query(
+        out["job_completion_date"] = capo_iam.types.date_type._deserialize_query(
             child_job_completion_date
         )
     child_number_of_services_accessible = el.find("NumberOfServicesAccessible")
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> GetOrganizationsAccessReportResponse:
     if child_access_details is not None:
         import capo_iam.types.access_details
 
-        out["access_details"] = capo_iam.types.access_details.deserialize_query(
+        out["access_details"] = capo_iam.types.access_details._deserialize_query(
             child_access_details
         )
     child_is_truncated = el.find("IsTruncated")
@@ -105,7 +105,7 @@ def deserialize_query(el: Element) -> GetOrganizationsAccessReportResponse:
     if child_error_details is not None:
         import capo_iam.types.error_details
 
-        out["error_details"] = capo_iam.types.error_details.deserialize_query(
+        out["error_details"] = capo_iam.types.error_details._deserialize_query(
             child_error_details
         )
     return out

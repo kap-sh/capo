@@ -26,12 +26,12 @@ class DatasetAugmentedManifestsListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetAugmentedManifestsListItem) -> dict:
+def _serialize_aws_json_1_1(value: DatasetAugmentedManifestsListItem) -> dict:
     out: dict = {}
     import capo_comprehend.types.attribute_names_list
 
     out["AttributeNames"] = (
-        capo_comprehend.types.attribute_names_list.serialize_aws_json_1_1(
+        capo_comprehend.types.attribute_names_list._serialize_aws_json_1_1(
             value["attribute_names"]
         )
     )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: DatasetAugmentedManifestsListItem) -> dict:
         import capo_comprehend.types.augmented_manifests_document_type_format
 
         out["DocumentType"] = (
-            capo_comprehend.types.augmented_manifests_document_type_format.serialize_aws_json_1_1(
+            capo_comprehend.types.augmented_manifests_document_type_format._serialize_aws_json_1_1(
                 value["document_type"]
             )
         )
@@ -52,11 +52,11 @@ def serialize_aws_json_1_1(value: DatasetAugmentedManifestsListItem) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DatasetAugmentedManifestsListItem) -> dict:
+def _serialize_cbor(value: DatasetAugmentedManifestsListItem) -> dict:
     out: dict = {}
     import capo_comprehend.types.attribute_names_list
 
-    out["AttributeNames"] = capo_comprehend.types.attribute_names_list.serialize_cbor(
+    out["AttributeNames"] = capo_comprehend.types.attribute_names_list._serialize_cbor(
         value["attribute_names"]
     )
     out["S3Uri"] = value["s3_uri"]
@@ -68,7 +68,7 @@ def serialize_cbor(value: DatasetAugmentedManifestsListItem) -> dict:
         import capo_comprehend.types.augmented_manifests_document_type_format
 
         out["DocumentType"] = (
-            capo_comprehend.types.augmented_manifests_document_type_format.serialize_cbor(
+            capo_comprehend.types.augmented_manifests_document_type_format._serialize_cbor(
                 value["document_type"]
             )
         )

@@ -49,7 +49,7 @@ class ImageDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ImageDetail:
     out: ImageDetail = {}  # type: ignore[typeddict-item]
     if data.get("registryId") is not None:
         out["registry_id"] = data["registryId"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr_public.types.image_tag_list
 
         out["image_tags"] = (
-            capo_ecr_public.types.image_tag_list.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_tag_list._deserialize_aws_json_1_1(
                 data["imageTags"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr_public.types.push_timestamp
 
         out["image_pushed_at"] = (
-            capo_ecr_public.types.push_timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.push_timestamp._deserialize_aws_json_1_1(
                 data["imagePushedAt"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr_public.types.image_status
 
         out["image_status"] = (
-            capo_ecr_public.types.image_status.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_status._deserialize_aws_json_1_1(
                 data["imageStatus"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImageDetail:
         import capo_ecr_public.types.timestamp
 
         out["scheduled_deletion_at"] = (
-            capo_ecr_public.types.timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.timestamp._deserialize_aws_json_1_1(
                 data["scheduledDeletionAt"]
             )
         )

@@ -22,13 +22,13 @@ class DescribeConfigurationAggregatorsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigurationAggregatorsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConfigurationAggregatorsRequest) -> dict:
     out: dict = {}
     if "configuration_aggregator_names" in value:
         import capo_config_service.types.configuration_aggregator_name_list
 
         out["ConfigurationAggregatorNames"] = (
-            capo_config_service.types.configuration_aggregator_name_list.serialize_aws_json_1_1(
+            capo_config_service.types.configuration_aggregator_name_list._serialize_aws_json_1_1(
                 value["configuration_aggregator_names"]
             )
         )

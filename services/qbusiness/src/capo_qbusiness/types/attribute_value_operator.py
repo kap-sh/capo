@@ -6,9 +6,9 @@ AttributeValueOperator: TypeAlias = Literal["DELETE",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeValueOperator) -> str:
+def _serialize_json(value: AttributeValueOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AttributeValueOperator:
+def _deserialize_json(data: str) -> AttributeValueOperator:
     return cast(AttributeValueOperator, data)

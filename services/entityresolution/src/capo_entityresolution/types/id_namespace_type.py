@@ -9,9 +9,9 @@ IdNamespaceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdNamespaceType) -> str:
+def _serialize_json(value: IdNamespaceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IdNamespaceType:
+def _deserialize_json(data: str) -> IdNamespaceType:
     return cast(IdNamespaceType, data)

@@ -28,7 +28,7 @@ EnvironmentLookup: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EnvironmentLookup) -> dict:
+def _serialize_cbor(value: EnvironmentLookup) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EnvironmentLookup: cannot serialize unknown variant {value['$unknown']['name']!r}"

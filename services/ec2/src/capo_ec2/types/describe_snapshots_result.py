@@ -19,7 +19,7 @@ class DescribeSnapshotsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSnapshotsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeSnapshotsResult:
     out: DescribeSnapshotsResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> DescribeSnapshotsResult:
     if child_snapshots is not None:
         import capo_ec2.types.snapshot_list
 
-        out["snapshots"] = capo_ec2.types.snapshot_list.deserialize_ec2_query(
+        out["snapshots"] = capo_ec2.types.snapshot_list._deserialize_ec2_query(
             child_snapshots
         )
     return out

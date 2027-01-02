@@ -20,14 +20,14 @@ class PutWorkflowRunPropertiesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutWorkflowRunPropertiesRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutWorkflowRunPropertiesRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["RunId"] = value["run_id"]
     import capo_glue.types.workflow_run_properties
 
     out["RunProperties"] = (
-        capo_glue.types.workflow_run_properties.serialize_aws_json_1_1(
+        capo_glue.types.workflow_run_properties._serialize_aws_json_1_1(
             value["run_properties"]
         )
     )

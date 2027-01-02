@@ -66,7 +66,7 @@ class ClarifyInferenceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ClarifyInferenceConfig) -> dict:
+def _serialize_aws_json_1_1(value: ClarifyInferenceConfig) -> dict:
     out: dict = {}
     if "features_attribute" in value:
         out["FeaturesAttribute"] = value["features_attribute"]
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: ClarifyInferenceConfig) -> dict:
         import capo_sagemaker.types.clarify_label_headers
 
         out["LabelHeaders"] = (
-            capo_sagemaker.types.clarify_label_headers.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_label_headers._serialize_aws_json_1_1(
                 value["label_headers"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: ClarifyInferenceConfig) -> dict:
         import capo_sagemaker.types.clarify_feature_headers
 
         out["FeatureHeaders"] = (
-            capo_sagemaker.types.clarify_feature_headers.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_feature_headers._serialize_aws_json_1_1(
                 value["feature_headers"]
             )
         )
@@ -104,14 +104,14 @@ def serialize_aws_json_1_1(value: ClarifyInferenceConfig) -> dict:
         import capo_sagemaker.types.clarify_feature_types
 
         out["FeatureTypes"] = (
-            capo_sagemaker.types.clarify_feature_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_feature_types._serialize_aws_json_1_1(
                 value["feature_types"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ClarifyInferenceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ClarifyInferenceConfig:
     out: ClarifyInferenceConfig = {}  # type: ignore[typeddict-item]
     if data.get("FeaturesAttribute") is not None:
         out["features_attribute"] = data["FeaturesAttribute"]
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClarifyInferenceConfig:
         import capo_sagemaker.types.clarify_label_headers
 
         out["label_headers"] = (
-            capo_sagemaker.types.clarify_label_headers.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_label_headers._deserialize_aws_json_1_1(
                 data["LabelHeaders"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClarifyInferenceConfig:
         import capo_sagemaker.types.clarify_feature_headers
 
         out["feature_headers"] = (
-            capo_sagemaker.types.clarify_feature_headers.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_feature_headers._deserialize_aws_json_1_1(
                 data["FeatureHeaders"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_1(data: dict) -> ClarifyInferenceConfig:
         import capo_sagemaker.types.clarify_feature_types
 
         out["feature_types"] = (
-            capo_sagemaker.types.clarify_feature_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.clarify_feature_types._deserialize_aws_json_1_1(
                 data["FeatureTypes"]
             )
         )

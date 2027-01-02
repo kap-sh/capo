@@ -19,7 +19,7 @@ class ListGatewaysInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListGatewaysInput) -> dict:
+def _serialize_aws_json_1_1(value: ListGatewaysInput) -> dict:
     out: dict = {}
     if "marker" in value:
         out["Marker"] = value["marker"]

@@ -13,18 +13,18 @@ IntelligentTieringConfigurationList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> IntelligentTieringConfigurationList:
+def _deserialize_xml(el: Element) -> IntelligentTieringConfigurationList:
     import capo_s3.types.intelligent_tiering_configuration
 
     out: IntelligentTieringConfigurationList = []
     for child in el.findall("member"):
         out.append(
-            capo_s3.types.intelligent_tiering_configuration.deserialize_xml(child)
+            capo_s3.types.intelligent_tiering_configuration._deserialize_xml(child)
         )
     return out
 
 
-def deserialize_xml_flat(
+def _deserialize_xml_flat(
     parent: Element, tag: str
 ) -> IntelligentTieringConfigurationList:
     import capo_s3.types.intelligent_tiering_configuration
@@ -32,6 +32,6 @@ def deserialize_xml_flat(
     out: IntelligentTieringConfigurationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3.types.intelligent_tiering_configuration.deserialize_xml(child)
+            capo_s3.types.intelligent_tiering_configuration._deserialize_xml(child)
         )
     return out

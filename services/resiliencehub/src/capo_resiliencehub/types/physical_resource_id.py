@@ -23,12 +23,12 @@ class PhysicalResourceId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PhysicalResourceId) -> dict:
+def _serialize_json(value: PhysicalResourceId) -> dict:
     out: dict = {}
     out["identifier"] = value["identifier"]
     import capo_resiliencehub.types.physical_identifier_type
 
-    out["type"] = capo_resiliencehub.types.physical_identifier_type.serialize_json(
+    out["type"] = capo_resiliencehub.types.physical_identifier_type._serialize_json(
         value["type"]
     )
     if "aws_region" in value:
@@ -38,7 +38,7 @@ def serialize_json(value: PhysicalResourceId) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PhysicalResourceId:
+def _deserialize_json(data: dict) -> PhysicalResourceId:
     out: PhysicalResourceId = {}  # type: ignore[typeddict-item]
     if data.get("identifier") is not None:
         out["identifier"] = data["identifier"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> PhysicalResourceId:
         import capo_resiliencehub.types.physical_identifier_type
 
         out["type"] = (
-            capo_resiliencehub.types.physical_identifier_type.deserialize_json(
+            capo_resiliencehub.types.physical_identifier_type._deserialize_json(
                 data["type"]
             )
         )

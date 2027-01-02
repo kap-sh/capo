@@ -14,7 +14,7 @@ class DeleteDeploymentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDeploymentInput) -> dict:
+def _serialize_json(value: DeleteDeploymentInput) -> dict:
     out: dict = {}
     out["deploymentId"] = value["deployment_id"]
     return out

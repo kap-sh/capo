@@ -44,7 +44,7 @@ class AwsWafv2WebAclDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2WebAclDetails) -> dict:
+def _serialize_json(value: AwsWafv2WebAclDetails) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -60,7 +60,7 @@ def serialize_json(value: AwsWafv2WebAclDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_web_acl_captcha_config_details
 
         out["CaptchaConfig"] = (
-            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_details._serialize_json(
                 value["captcha_config"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_json(value: AwsWafv2WebAclDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_web_acl_action_details
 
         out["DefaultAction"] = (
-            capo_securityhub.types.aws_wafv2_web_acl_action_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_web_acl_action_details._serialize_json(
                 value["default_action"]
             )
         )
@@ -77,21 +77,21 @@ def serialize_json(value: AwsWafv2WebAclDetails) -> dict:
     if "rules" in value:
         import capo_securityhub.types.aws_wafv2_rules_list
 
-        out["Rules"] = capo_securityhub.types.aws_wafv2_rules_list.serialize_json(
+        out["Rules"] = capo_securityhub.types.aws_wafv2_rules_list._serialize_json(
             value["rules"]
         )
     if "visibility_config" in value:
         import capo_securityhub.types.aws_wafv2_visibility_config_details
 
         out["VisibilityConfig"] = (
-            capo_securityhub.types.aws_wafv2_visibility_config_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_visibility_config_details._serialize_json(
                 value["visibility_config"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2WebAclDetails:
+def _deserialize_json(data: dict) -> AwsWafv2WebAclDetails:
     out: AwsWafv2WebAclDetails = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> AwsWafv2WebAclDetails:
         import capo_securityhub.types.aws_wafv2_web_acl_captcha_config_details
 
         out["captcha_config"] = (
-            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_web_acl_captcha_config_details._deserialize_json(
                 data["CaptchaConfig"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> AwsWafv2WebAclDetails:
         import capo_securityhub.types.aws_wafv2_web_acl_action_details
 
         out["default_action"] = (
-            capo_securityhub.types.aws_wafv2_web_acl_action_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_web_acl_action_details._deserialize_json(
                 data["DefaultAction"]
             )
         )
@@ -124,14 +124,14 @@ def deserialize_json(data: dict) -> AwsWafv2WebAclDetails:
     if data.get("Rules") is not None:
         import capo_securityhub.types.aws_wafv2_rules_list
 
-        out["rules"] = capo_securityhub.types.aws_wafv2_rules_list.deserialize_json(
+        out["rules"] = capo_securityhub.types.aws_wafv2_rules_list._deserialize_json(
             data["Rules"]
         )
     if data.get("VisibilityConfig") is not None:
         import capo_securityhub.types.aws_wafv2_visibility_config_details
 
         out["visibility_config"] = (
-            capo_securityhub.types.aws_wafv2_visibility_config_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_visibility_config_details._deserialize_json(
                 data["VisibilityConfig"]
             )
         )

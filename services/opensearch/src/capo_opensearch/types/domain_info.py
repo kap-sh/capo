@@ -17,14 +17,14 @@ class DomainInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DomainInfo:
+def _deserialize_json(data: dict) -> DomainInfo:
     out: DomainInfo = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
     if data.get("EngineType") is not None:
         import capo_opensearch.types.engine_type
 
-        out["engine_type"] = capo_opensearch.types.engine_type.deserialize_json(
+        out["engine_type"] = capo_opensearch.types.engine_type._deserialize_json(
             data["EngineType"]
         )
     return out

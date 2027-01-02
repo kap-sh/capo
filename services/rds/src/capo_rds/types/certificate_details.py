@@ -19,7 +19,7 @@ class CertificateDetails(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CertificateDetails:
+def _deserialize_query(el: Element) -> CertificateDetails:
     out: CertificateDetails = {}  # type: ignore[typeddict-item]
     child_ca_identifier = el.find("CAIdentifier")
     if child_ca_identifier is not None:
@@ -28,5 +28,5 @@ def deserialize_query(el: Element) -> CertificateDetails:
     if child_valid_till is not None:
         import capo_rds.types.t_stamp
 
-        out["valid_till"] = capo_rds.types.t_stamp.deserialize_query(child_valid_till)
+        out["valid_till"] = capo_rds.types.t_stamp._deserialize_query(child_valid_till)
     return out

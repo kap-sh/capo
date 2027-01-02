@@ -33,7 +33,7 @@ class CreateBotVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateBotVersionResponse:
+def _deserialize_json(data: dict) -> CreateBotVersionResponse:
     out: CreateBotVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("botId") is not None:
         out["bot_id"] = data["botId"]
@@ -45,20 +45,22 @@ def deserialize_json(data: dict) -> CreateBotVersionResponse:
         import capo_lex_models_v2.types.bot_version_locale_specification
 
         out["bot_version_locale_specification"] = (
-            capo_lex_models_v2.types.bot_version_locale_specification.deserialize_json(
+            capo_lex_models_v2.types.bot_version_locale_specification._deserialize_json(
                 data["botVersionLocaleSpecification"]
             )
         )
     if data.get("botStatus") is not None:
         import capo_lex_models_v2.types.bot_status
 
-        out["bot_status"] = capo_lex_models_v2.types.bot_status.deserialize_json(
+        out["bot_status"] = capo_lex_models_v2.types.bot_status._deserialize_json(
             data["botStatus"]
         )
     if data.get("creationDateTime") is not None:
         import capo_lex_models_v2.types.timestamp
 
-        out["creation_date_time"] = capo_lex_models_v2.types.timestamp.deserialize_json(
-            data["creationDateTime"]
+        out["creation_date_time"] = (
+            capo_lex_models_v2.types.timestamp._deserialize_json(
+                data["creationDateTime"]
+            )
         )
     return out

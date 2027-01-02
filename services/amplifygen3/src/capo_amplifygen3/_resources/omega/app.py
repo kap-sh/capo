@@ -93,7 +93,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApp")
         )
         input_: capo_amplifygen3.types.get_app_request.GetAppRequest = {
@@ -156,7 +156,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateApp")
         )
         input_: capo_amplifygen3.types.update_app_request.UpdateAppRequest = {
@@ -211,7 +211,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_amplifygen3.types.delete_app_request.DeleteAppRequest = {
@@ -261,7 +261,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_amplifygen3.types.list_apps_request.ListAppsRequest = {}
@@ -320,7 +320,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptForkPullRequestDeployment")
         )
         input_: capo_amplifygen3.types.accept_fork_pull_request_deployment_request.AcceptForkPullRequestDeploymentRequest = {
@@ -390,7 +390,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateApp")
         )
         input_: capo_amplifygen3.types.create_app_request.CreateAppRequest = {
@@ -449,7 +449,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBackendFromApp")
         )
         input_: capo_amplifygen3.types.delete_backend_from_app_request.DeleteBackendFromAppRequest = {
@@ -502,7 +502,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeploymentsForApp")
         )
         input_: capo_amplifygen3.types.list_deployments_for_app_request.ListDeploymentsForAppRequest = {
@@ -557,7 +557,7 @@ class App:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResumeBackend")
         )
         input_: capo_amplifygen3.types.resume_backend_request.ResumeBackendRequest = {
@@ -611,7 +611,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetApp")
         )
         input_: capo_amplifygen3.types.get_app_request.GetAppRequest = {
@@ -675,7 +675,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateApp")
         )
         input_: capo_amplifygen3.types.update_app_request.UpdateAppRequest = {
@@ -731,7 +731,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteApp")
         )
         input_: capo_amplifygen3.types.delete_app_request.DeleteAppRequest = {
@@ -782,7 +782,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListApps")
         )
         input_: capo_amplifygen3.types.list_apps_request.ListAppsRequest = {}
@@ -842,7 +842,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("AcceptForkPullRequestDeployment")
         )
         input_: capo_amplifygen3.types.accept_fork_pull_request_deployment_request.AcceptForkPullRequestDeploymentRequest = {
@@ -913,7 +913,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateApp")
         )
         input_: capo_amplifygen3.types.create_app_request.CreateAppRequest = {
@@ -973,7 +973,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteBackendFromApp")
         )
         input_: capo_amplifygen3.types.delete_backend_from_app_request.DeleteBackendFromAppRequest = {
@@ -1027,7 +1027,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDeploymentsForApp")
         )
         input_: capo_amplifygen3.types.list_deployments_for_app_request.ListDeploymentsForAppRequest = {
@@ -1083,7 +1083,7 @@ class AsyncApp:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ResumeBackend")
         )
         input_: capo_amplifygen3.types.resume_backend_request.ResumeBackendRequest = {

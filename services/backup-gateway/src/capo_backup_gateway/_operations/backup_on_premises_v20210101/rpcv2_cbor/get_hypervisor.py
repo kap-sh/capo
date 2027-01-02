@@ -31,19 +31,19 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServerException":
-            raise capo_backup_gateway.errors.internal_server_exception.InternalServerException.from_cbor(
+            raise capo_backup_gateway.errors.internal_server_exception.InternalServerException._from_cbor(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_backup_gateway.errors.throttling_exception.ThrottlingException.from_cbor(
+            raise capo_backup_gateway.errors.throttling_exception.ThrottlingException._from_cbor(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_backup_gateway.errors.validation_exception.ValidationException.from_cbor(
+            raise capo_backup_gateway.errors.validation_exception.ValidationException._from_cbor(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_backup_gateway.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_backup_gateway.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_backup_gateway.types.get_hypervisor_output.GetHypervisorOutput:
     out: capo_backup_gateway.types.get_hypervisor_output.GetHypervisorOutput = (
-        capo_backup_gateway.types.get_hypervisor_output.deserialize_cbor(
+        capo_backup_gateway.types.get_hypervisor_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_backup_gateway.types.get_hypervisor_output.GetHypervisorOutput:
     out: capo_backup_gateway.types.get_hypervisor_output.GetHypervisorOutput = (
-        capo_backup_gateway.types.get_hypervisor_output.deserialize_cbor(
+        capo_backup_gateway.types.get_hypervisor_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_backup_gateway.types.get_hypervisor_input.serialize_cbor(input_)
+        capo_backup_gateway.types.get_hypervisor_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

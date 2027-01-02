@@ -24,7 +24,7 @@ class ListTaskDefinitionFamiliesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTaskDefinitionFamiliesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTaskDefinitionFamiliesRequest) -> dict:
     out: dict = {}
     if "family_prefix" in value:
         out["familyPrefix"] = value["family_prefix"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListTaskDefinitionFamiliesRequest) -> dict:
         import capo_ecs.types.task_definition_family_status
 
         out["status"] = (
-            capo_ecs.types.task_definition_family_status.serialize_aws_json_1_1(
+            capo_ecs.types.task_definition_family_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )

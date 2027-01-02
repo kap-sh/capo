@@ -16,7 +16,7 @@ class AssociateConnectionAliasResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateConnectionAliasResult:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateConnectionAliasResult:
     out: AssociateConnectionAliasResult = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionIdentifier") is not None:
         out["connection_identifier"] = data["ConnectionIdentifier"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(data: dict) -> AssociateConnectionAliasResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssociateConnectionAliasResult:
+def _deserialize_cbor(data: dict) -> AssociateConnectionAliasResult:
     out: AssociateConnectionAliasResult = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionIdentifier") is not None:
         out["connection_identifier"] = data["ConnectionIdentifier"]

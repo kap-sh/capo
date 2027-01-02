@@ -38,7 +38,7 @@ class TrustStore(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrustStore:
+def _deserialize_query(el: Element) -> TrustStore:
     out: TrustStore = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -51,7 +51,7 @@ def deserialize_query(el: Element) -> TrustStore:
         import capo_elastic_load_balancing_v2.types.trust_store_status
 
         out["status"] = (
-            capo_elastic_load_balancing_v2.types.trust_store_status.deserialize_query(
+            capo_elastic_load_balancing_v2.types.trust_store_status._deserialize_query(
                 child_status
             )
         )

@@ -21,14 +21,14 @@ class ImportTr31KeyBlock(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportTr31KeyBlock) -> dict:
+def _serialize_aws_json_1_0(value: ImportTr31KeyBlock) -> dict:
     out: dict = {}
     out["WrappingKeyIdentifier"] = value["wrapping_key_identifier"]
     out["WrappedKeyBlock"] = value["wrapped_key_block"]
     return out
 
 
-def redact_sensitive(value: ImportTr31KeyBlock) -> dict[str, Any]:
+def _redact_sensitive(value: ImportTr31KeyBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_block" in value:
         out["wrapped_key_block"] = "*** Sensitive Data Redacted ***"

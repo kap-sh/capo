@@ -124,7 +124,7 @@ class RedshiftSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RedshiftSettings) -> dict:
+def _serialize_aws_json_1_1(value: RedshiftSettings) -> dict:
     out: dict = {}
     if "accept_any_date" in value:
         out["AcceptAnyDate"] = value["accept_any_date"]
@@ -150,7 +150,7 @@ def serialize_aws_json_1_1(value: RedshiftSettings) -> dict:
         import capo_database_migration_service.types.encryption_mode_value
 
         out["EncryptionMode"] = (
-            capo_database_migration_service.types.encryption_mode_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.encryption_mode_value._serialize_aws_json_1_1(
                 value["encryption_mode"]
             )
         )
@@ -197,7 +197,7 @@ def serialize_aws_json_1_1(value: RedshiftSettings) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RedshiftSettings:
+def _deserialize_aws_json_1_1(data: dict) -> RedshiftSettings:
     out: RedshiftSettings = {}  # type: ignore[typeddict-item]
     if data.get("AcceptAnyDate") is not None:
         out["accept_any_date"] = data["AcceptAnyDate"]
@@ -223,7 +223,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedshiftSettings:
         import capo_database_migration_service.types.encryption_mode_value
 
         out["encryption_mode"] = (
-            capo_database_migration_service.types.encryption_mode_value.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.encryption_mode_value._deserialize_aws_json_1_1(
                 data["EncryptionMode"]
             )
         )
@@ -270,7 +270,7 @@ def deserialize_aws_json_1_1(data: dict) -> RedshiftSettings:
     return out
 
 
-def redact_sensitive(value: RedshiftSettings) -> dict[str, Any]:
+def _redact_sensitive(value: RedshiftSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

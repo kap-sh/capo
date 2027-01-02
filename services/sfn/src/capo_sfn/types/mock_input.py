@@ -22,35 +22,35 @@ class MockInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MockInput) -> dict:
+def _serialize_aws_json_1_0(value: MockInput) -> dict:
     out: dict = {}
     if "result" in value:
         out["result"] = value["result"]
     if "error_output" in value:
         import capo_sfn.types.mock_error_output
 
-        out["errorOutput"] = capo_sfn.types.mock_error_output.serialize_aws_json_1_0(
+        out["errorOutput"] = capo_sfn.types.mock_error_output._serialize_aws_json_1_0(
             value["error_output"]
         )
     if "field_validation_mode" in value:
         import capo_sfn.types.mock_response_validation_mode
 
         out["fieldValidationMode"] = (
-            capo_sfn.types.mock_response_validation_mode.serialize_aws_json_1_0(
+            capo_sfn.types.mock_response_validation_mode._serialize_aws_json_1_0(
                 value["field_validation_mode"]
             )
         )
     return out
 
 
-def redact_sensitive(value: MockInput) -> dict[str, Any]:
+def _redact_sensitive(value: MockInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "result" in value:
         out["result"] = "*** Sensitive Data Redacted ***"
     if "error_output" in value:
         import capo_sfn.types.mock_error_output
 
-        out["error_output"] = capo_sfn.types.mock_error_output.redact_sensitive(
+        out["error_output"] = capo_sfn.types.mock_error_output._redact_sensitive(
             value["error_output"]
         )
     return out

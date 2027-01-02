@@ -41,7 +41,7 @@ class ModifyIpamRoutingPolicyRegistrationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyIpamRoutingPolicyRegistrationRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -61,7 +61,7 @@ def serialize_ec2_query(
     if "asns" in value:
         import capo_ec2.types.asn_list
 
-        capo_ec2.types.asn_list.serialize_ec2_query(
+        capo_ec2.types.asn_list._serialize_ec2_query(
             value["asns"], pairs, f"{key_prefix}Asn"
         )
     if "permit_more_specific_announcements" in value:

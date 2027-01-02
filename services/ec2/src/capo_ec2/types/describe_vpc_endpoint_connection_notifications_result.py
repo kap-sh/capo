@@ -21,7 +21,7 @@ class DescribeVpcEndpointConnectionNotificationsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> DescribeVpcEndpointConnectionNotificationsResult:
     out: DescribeVpcEndpointConnectionNotificationsResult = {}  # type: ignore[typeddict-item]
@@ -30,7 +30,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.connection_notification_set
 
         out["connection_notification_set"] = (
-            capo_ec2.types.connection_notification_set.deserialize_ec2_query(
+            capo_ec2.types.connection_notification_set._deserialize_ec2_query(
                 child_connection_notification_set
             )
         )

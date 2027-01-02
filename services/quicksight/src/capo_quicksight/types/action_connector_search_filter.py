@@ -19,18 +19,18 @@ class ActionConnectorSearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ActionConnectorSearchFilter) -> dict:
+def _serialize_json(value: ActionConnectorSearchFilter) -> dict:
     out: dict = {}
     import capo_quicksight.types.action_connector_search_filter_name_enum
 
     out["Name"] = (
-        capo_quicksight.types.action_connector_search_filter_name_enum.serialize_json(
+        capo_quicksight.types.action_connector_search_filter_name_enum._serialize_json(
             value["name"]
         )
     )
     import capo_quicksight.types.filter_operator
 
-    out["Operator"] = capo_quicksight.types.filter_operator.serialize_json(
+    out["Operator"] = capo_quicksight.types.filter_operator._serialize_json(
         value["operator"]
     )
     out["Value"] = value["value"]

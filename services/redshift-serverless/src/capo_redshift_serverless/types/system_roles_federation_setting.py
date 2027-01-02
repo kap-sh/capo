@@ -18,13 +18,13 @@ class SystemRolesFederationSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SystemRolesFederationSetting) -> dict:
+def _serialize_aws_json_1_1(value: SystemRolesFederationSetting) -> dict:
     out: dict = {}
     if "roles" in value:
         import capo_redshift_serverless.types.system_role_name_list
 
         out["roles"] = (
-            capo_redshift_serverless.types.system_role_name_list.serialize_aws_json_1_1(
+            capo_redshift_serverless.types.system_role_name_list._serialize_aws_json_1_1(
                 value["roles"]
             )
         )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: SystemRolesFederationSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SystemRolesFederationSetting:
+def _deserialize_aws_json_1_1(data: dict) -> SystemRolesFederationSetting:
     out: SystemRolesFederationSetting = {}  # type: ignore[typeddict-item]
     if data.get("roles") is not None:
         import capo_redshift_serverless.types.system_role_name_list
 
         out["roles"] = (
-            capo_redshift_serverless.types.system_role_name_list.deserialize_aws_json_1_1(
+            capo_redshift_serverless.types.system_role_name_list._deserialize_aws_json_1_1(
                 data["roles"]
             )
         )

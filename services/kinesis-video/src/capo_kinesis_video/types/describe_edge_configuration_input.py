@@ -17,7 +17,7 @@ class DescribeEdgeConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEdgeConfigurationInput) -> dict:
+def _serialize_json(value: DescribeEdgeConfigurationInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]

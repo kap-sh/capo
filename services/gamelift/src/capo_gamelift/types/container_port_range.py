@@ -19,7 +19,7 @@ class ContainerPortRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContainerPortRange) -> dict:
+def _serialize_aws_json_1_1(value: ContainerPortRange) -> dict:
     out: dict = {}
     if "from_port" in value:
         out["FromPort"] = value["from_port"]
@@ -28,13 +28,13 @@ def serialize_aws_json_1_1(value: ContainerPortRange) -> dict:
     if "protocol" in value:
         import capo_gamelift.types.ip_protocol
 
-        out["Protocol"] = capo_gamelift.types.ip_protocol.serialize_aws_json_1_1(
+        out["Protocol"] = capo_gamelift.types.ip_protocol._serialize_aws_json_1_1(
             value["protocol"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContainerPortRange:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerPortRange:
     out: ContainerPortRange = {}  # type: ignore[typeddict-item]
     if data.get("FromPort") is not None:
         out["from_port"] = data["FromPort"]
@@ -43,14 +43,14 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerPortRange:
     if data.get("Protocol") is not None:
         import capo_gamelift.types.ip_protocol
 
-        out["protocol"] = capo_gamelift.types.ip_protocol.deserialize_aws_json_1_1(
+        out["protocol"] = capo_gamelift.types.ip_protocol._deserialize_aws_json_1_1(
             data["Protocol"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContainerPortRange) -> dict:
+def _serialize_cbor(value: ContainerPortRange) -> dict:
     out: dict = {}
     if "from_port" in value:
         out["FromPort"] = value["from_port"]
@@ -59,13 +59,13 @@ def serialize_cbor(value: ContainerPortRange) -> dict:
     if "protocol" in value:
         import capo_gamelift.types.ip_protocol
 
-        out["Protocol"] = capo_gamelift.types.ip_protocol.serialize_cbor(
+        out["Protocol"] = capo_gamelift.types.ip_protocol._serialize_cbor(
             value["protocol"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ContainerPortRange:
+def _deserialize_cbor(data: dict) -> ContainerPortRange:
     out: ContainerPortRange = {}  # type: ignore[typeddict-item]
     if data.get("FromPort") is not None:
         out["from_port"] = data["FromPort"]
@@ -74,13 +74,13 @@ def deserialize_cbor(data: dict) -> ContainerPortRange:
     if data.get("Protocol") is not None:
         import capo_gamelift.types.ip_protocol
 
-        out["protocol"] = capo_gamelift.types.ip_protocol.deserialize_cbor(
+        out["protocol"] = capo_gamelift.types.ip_protocol._deserialize_cbor(
             data["Protocol"]
         )
     return out
 
 
-def redact_sensitive(value: ContainerPortRange) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerPortRange) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_port" in value:
         out["from_port"] = "*** Sensitive Data Redacted ***"

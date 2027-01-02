@@ -30,7 +30,7 @@ class Fragment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Fragment:
+def _deserialize_json(data: dict) -> Fragment:
     out: Fragment = {}  # type: ignore[typeddict-item]
     if data.get("FragmentNumber") is not None:
         out["fragment_number"] = data["FragmentNumber"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> Fragment:
         import capo_kinesis_video_archived_media.types.timestamp
 
         out["producer_timestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.deserialize_json(
+            capo_kinesis_video_archived_media.types.timestamp._deserialize_json(
                 data["ProducerTimestamp"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> Fragment:
         import capo_kinesis_video_archived_media.types.timestamp
 
         out["server_timestamp"] = (
-            capo_kinesis_video_archived_media.types.timestamp.deserialize_json(
+            capo_kinesis_video_archived_media.types.timestamp._deserialize_json(
                 data["ServerTimestamp"]
             )
         )

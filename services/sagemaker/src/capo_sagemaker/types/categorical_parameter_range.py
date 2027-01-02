@@ -17,27 +17,27 @@ class CategoricalParameterRange(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CategoricalParameterRange) -> dict:
+def _serialize_aws_json_1_1(value: CategoricalParameterRange) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
     if "values" in value:
         import capo_sagemaker.types.parameter_values
 
-        out["Values"] = capo_sagemaker.types.parameter_values.serialize_aws_json_1_1(
+        out["Values"] = capo_sagemaker.types.parameter_values._serialize_aws_json_1_1(
             value["values"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CategoricalParameterRange:
+def _deserialize_aws_json_1_1(data: dict) -> CategoricalParameterRange:
     out: CategoricalParameterRange = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Values") is not None:
         import capo_sagemaker.types.parameter_values
 
-        out["values"] = capo_sagemaker.types.parameter_values.deserialize_aws_json_1_1(
+        out["values"] = capo_sagemaker.types.parameter_values._deserialize_aws_json_1_1(
             data["Values"]
         )
     return out

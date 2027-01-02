@@ -22,7 +22,7 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VpcConfig) -> dict:
+def _serialize_json(value: VpcConfig) -> dict:
     out: dict = {}
     if "vpc_arn" in value:
         out["vpcArn"] = value["vpc_arn"]
@@ -30,20 +30,20 @@ def serialize_json(value: VpcConfig) -> dict:
         import capo_securityagent.types.security_group_arns
 
         out["securityGroupArns"] = (
-            capo_securityagent.types.security_group_arns.serialize_json(
+            capo_securityagent.types.security_group_arns._serialize_json(
                 value["security_group_arns"]
             )
         )
     if "subnet_arns" in value:
         import capo_securityagent.types.subnet_arns
 
-        out["subnetArns"] = capo_securityagent.types.subnet_arns.serialize_json(
+        out["subnetArns"] = capo_securityagent.types.subnet_arns._serialize_json(
             value["subnet_arns"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> VpcConfig:
+def _deserialize_json(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("vpcArn") is not None:
         out["vpc_arn"] = data["vpcArn"]
@@ -51,14 +51,14 @@ def deserialize_json(data: dict) -> VpcConfig:
         import capo_securityagent.types.security_group_arns
 
         out["security_group_arns"] = (
-            capo_securityagent.types.security_group_arns.deserialize_json(
+            capo_securityagent.types.security_group_arns._deserialize_json(
                 data["securityGroupArns"]
             )
         )
     if data.get("subnetArns") is not None:
         import capo_securityagent.types.subnet_arns
 
-        out["subnet_arns"] = capo_securityagent.types.subnet_arns.deserialize_json(
+        out["subnet_arns"] = capo_securityagent.types.subnet_arns._deserialize_json(
             data["subnetArns"]
         )
     return out

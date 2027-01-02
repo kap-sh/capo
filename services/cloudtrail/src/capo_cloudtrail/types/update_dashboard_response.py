@@ -38,7 +38,7 @@ class UpdateDashboardResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateDashboardResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateDashboardResponse:
     out: UpdateDashboardResponse = {}  # type: ignore[typeddict-item]
     if data.get("DashboardArn") is not None:
         out["dashboard_arn"] = data["DashboardArn"]
@@ -47,20 +47,20 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDashboardResponse:
     if data.get("Type") is not None:
         import capo_cloudtrail.types.dashboard_type
 
-        out["type"] = capo_cloudtrail.types.dashboard_type.deserialize_aws_json_1_1(
+        out["type"] = capo_cloudtrail.types.dashboard_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     if data.get("Widgets") is not None:
         import capo_cloudtrail.types.widget_list
 
-        out["widgets"] = capo_cloudtrail.types.widget_list.deserialize_aws_json_1_1(
+        out["widgets"] = capo_cloudtrail.types.widget_list._deserialize_aws_json_1_1(
             data["Widgets"]
         )
     if data.get("RefreshSchedule") is not None:
         import capo_cloudtrail.types.refresh_schedule
 
         out["refresh_schedule"] = (
-            capo_cloudtrail.types.refresh_schedule.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.refresh_schedule._deserialize_aws_json_1_1(
                 data["RefreshSchedule"]
             )
         )
@@ -69,13 +69,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateDashboardResponse:
     if data.get("CreatedTimestamp") is not None:
         import capo_cloudtrail.types.date
 
-        out["created_timestamp"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["created_timestamp"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["CreatedTimestamp"]
         )
     if data.get("UpdatedTimestamp") is not None:
         import capo_cloudtrail.types.date
 
-        out["updated_timestamp"] = capo_cloudtrail.types.date.deserialize_aws_json_1_1(
+        out["updated_timestamp"] = capo_cloudtrail.types.date._deserialize_aws_json_1_1(
             data["UpdatedTimestamp"]
         )
     return out

@@ -20,36 +20,36 @@ class TaskFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskFilter) -> dict:
+def _serialize_aws_json_1_1(value: TaskFilter) -> dict:
     out: dict = {}
     import capo_datasync.types.task_filter_name
 
-    out["Name"] = capo_datasync.types.task_filter_name.serialize_aws_json_1_1(
+    out["Name"] = capo_datasync.types.task_filter_name._serialize_aws_json_1_1(
         value["name"]
     )
     import capo_datasync.types.filter_values
 
-    out["Values"] = capo_datasync.types.filter_values.serialize_aws_json_1_1(
+    out["Values"] = capo_datasync.types.filter_values._serialize_aws_json_1_1(
         value["values"]
     )
     import capo_datasync.types.operator
 
-    out["Operator"] = capo_datasync.types.operator.serialize_aws_json_1_1(
+    out["Operator"] = capo_datasync.types.operator._serialize_aws_json_1_1(
         value["operator"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: TaskFilter) -> dict:
+def _serialize_cbor(value: TaskFilter) -> dict:
     out: dict = {}
     import capo_datasync.types.task_filter_name
 
-    out["Name"] = capo_datasync.types.task_filter_name.serialize_cbor(value["name"])
+    out["Name"] = capo_datasync.types.task_filter_name._serialize_cbor(value["name"])
     import capo_datasync.types.filter_values
 
-    out["Values"] = capo_datasync.types.filter_values.serialize_cbor(value["values"])
+    out["Values"] = capo_datasync.types.filter_values._serialize_cbor(value["values"])
     import capo_datasync.types.operator
 
-    out["Operator"] = capo_datasync.types.operator.serialize_cbor(value["operator"])
+    out["Operator"] = capo_datasync.types.operator._serialize_cbor(value["operator"])
     return out

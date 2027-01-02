@@ -19,13 +19,13 @@ class ListTagSyncTasksOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagSyncTasksOutput:
+def _deserialize_json(data: dict) -> ListTagSyncTasksOutput:
     out: ListTagSyncTasksOutput = {}  # type: ignore[typeddict-item]
     if data.get("TagSyncTasks") is not None:
         import capo_resource_groups.types.tag_sync_task_list
 
         out["tag_sync_tasks"] = (
-            capo_resource_groups.types.tag_sync_task_list.deserialize_json(
+            capo_resource_groups.types.tag_sync_task_list._deserialize_json(
                 data["TagSyncTasks"]
             )
         )

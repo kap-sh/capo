@@ -11,12 +11,12 @@ AggregatedUtterancesFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregatedUtterancesFilters) -> list:
+def _serialize_json(value: AggregatedUtterancesFilters) -> list:
     import capo_lex_models_v2.types.aggregated_utterances_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_lex_models_v2.types.aggregated_utterances_filter.serialize_json(item)
+            capo_lex_models_v2.types.aggregated_utterances_filter._serialize_json(item)
         )
     return out

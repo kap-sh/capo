@@ -21,7 +21,7 @@ class SpotInstanceStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotInstanceStatus:
+def _deserialize_ec2_query(el: Element) -> SpotInstanceStatus:
     out: SpotInstanceStatus = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> SpotInstanceStatus:
     if child_update_time is not None:
         import capo_ec2.types.date_time
 
-        out["update_time"] = capo_ec2.types.date_time.deserialize_ec2_query(
+        out["update_time"] = capo_ec2.types.date_time._deserialize_ec2_query(
             child_update_time
         )
     return out

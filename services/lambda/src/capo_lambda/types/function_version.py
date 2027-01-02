@@ -6,5 +6,5 @@ FunctionVersion: TypeAlias = Literal["ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FunctionVersion) -> str:
+def _serialize_json(value: FunctionVersion) -> str:
     return value

@@ -32,7 +32,7 @@ class CreateCredentialProviderPoolRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCredentialProviderPoolRequest) -> dict:
+def _serialize_json(value: CreateCredentialProviderPoolRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "client_token" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: CreateCredentialProviderPoolRequest) -> dict:
         import capo_credentialbroker_control.types.encryption_configuration
 
         out["encryptionConfiguration"] = (
-            capo_credentialbroker_control.types.encryption_configuration.serialize_json(
+            capo_credentialbroker_control.types.encryption_configuration._serialize_json(
                 value["encryption_configuration"]
             )
         )
@@ -49,14 +49,14 @@ def serialize_json(value: CreateCredentialProviderPoolRequest) -> dict:
         import capo_credentialbroker_control.types.identity_center_configuration
 
         out["identityCenterConfiguration"] = (
-            capo_credentialbroker_control.types.identity_center_configuration.serialize_json(
+            capo_credentialbroker_control.types.identity_center_configuration._serialize_json(
                 value["identity_center_configuration"]
             )
         )
     if "tags" in value:
         import capo_credentialbroker_control.types.tag_map
 
-        out["tags"] = capo_credentialbroker_control.types.tag_map.serialize_json(
+        out["tags"] = capo_credentialbroker_control.types.tag_map._serialize_json(
             value["tags"]
         )
     return out

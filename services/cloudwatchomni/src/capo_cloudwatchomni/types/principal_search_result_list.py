@@ -11,7 +11,7 @@ PrincipalSearchResultList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> PrincipalSearchResultList:
+def _deserialize_cbor(data: list) -> PrincipalSearchResultList:
     import capo_cloudwatchomni.types.principal_search_result
 
     out: PrincipalSearchResultList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> PrincipalSearchResultList:
         if item is None:
             continue
         out.append(
-            capo_cloudwatchomni.types.principal_search_result.deserialize_cbor(item)
+            capo_cloudwatchomni.types.principal_search_result._deserialize_cbor(item)
         )
     return out

@@ -26,13 +26,13 @@ class AwsS3BucketNotificationConfigurationDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsS3BucketNotificationConfigurationDetail) -> dict:
+def _serialize_json(value: AwsS3BucketNotificationConfigurationDetail) -> dict:
     out: dict = {}
     if "events" in value:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_events
 
         out["Events"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_events.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_events._serialize_json(
                 value["events"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: AwsS3BucketNotificationConfigurationDetail) -> dict:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_filter
 
         out["Filter"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_filter.serialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_filter._serialize_json(
                 value["filter"]
             )
         )
@@ -51,13 +51,13 @@ def serialize_json(value: AwsS3BucketNotificationConfigurationDetail) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsS3BucketNotificationConfigurationDetail:
+def _deserialize_json(data: dict) -> AwsS3BucketNotificationConfigurationDetail:
     out: AwsS3BucketNotificationConfigurationDetail = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_events
 
         out["events"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_events.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_events._deserialize_json(
                 data["Events"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AwsS3BucketNotificationConfigurationDetail:
         import capo_securityhub.types.aws_s3_bucket_notification_configuration_filter
 
         out["filter"] = (
-            capo_securityhub.types.aws_s3_bucket_notification_configuration_filter.deserialize_json(
+            capo_securityhub.types.aws_s3_bucket_notification_configuration_filter._deserialize_json(
                 data["Filter"]
             )
         )

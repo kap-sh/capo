@@ -25,13 +25,13 @@ class KeyspacesCellMapDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellMapDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> KeyspacesCellMapDefinition:
     out: KeyspacesCellMapDefinition = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         import capo_keyspacesstreams.types.keyspaces_cell_value
 
         out["key"] = (
-            capo_keyspacesstreams.types.keyspaces_cell_value.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_cell_value._deserialize_aws_json_1_0(
                 data["key"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellMapDefinition:
         import capo_keyspacesstreams.types.keyspaces_cell_value
 
         out["value"] = (
-            capo_keyspacesstreams.types.keyspaces_cell_value.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_cell_value._deserialize_aws_json_1_0(
                 data["value"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> KeyspacesCellMapDefinition:
         import capo_keyspacesstreams.types.keyspaces_metadata
 
         out["metadata"] = (
-            capo_keyspacesstreams.types.keyspaces_metadata.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_metadata._deserialize_aws_json_1_0(
                 data["metadata"]
             )
         )

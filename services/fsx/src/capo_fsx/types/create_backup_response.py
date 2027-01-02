@@ -14,19 +14,19 @@ class CreateBackupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateBackupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateBackupResponse:
     out: CreateBackupResponse = {}  # type: ignore[typeddict-item]
     if data.get("Backup") is not None:
         import capo_fsx.types.backup
 
-        out["backup"] = capo_fsx.types.backup.deserialize_aws_json_1_1(data["Backup"])
+        out["backup"] = capo_fsx.types.backup._deserialize_aws_json_1_1(data["Backup"])
     return out
 
 
-def redact_sensitive(value: CreateBackupResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBackupResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "backup" in value:
         import capo_fsx.types.backup
 
-        out["backup"] = capo_fsx.types.backup.redact_sensitive(value["backup"])
+        out["backup"] = capo_fsx.types.backup._redact_sensitive(value["backup"])
     return out

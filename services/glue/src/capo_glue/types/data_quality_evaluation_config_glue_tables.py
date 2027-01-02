@@ -30,7 +30,7 @@ class DataQualityEvaluationConfigGlueTables(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityEvaluationConfigGlueTables) -> dict:
+def _serialize_aws_json_1_1(value: DataQualityEvaluationConfigGlueTables) -> dict:
     out: dict = {}
     out["CatalogId"] = value["catalog_id"]
     if "database_name" in value:
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationConfigGlueTables) -> dict
         import capo_glue.types.glue_table_additional_options
 
         out["AdditionalOptions"] = (
-            capo_glue.types.glue_table_additional_options.serialize_aws_json_1_1(
+            capo_glue.types.glue_table_additional_options._serialize_aws_json_1_1(
                 value["additional_options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQualityEvaluationConfigGlueTables:
+def _deserialize_aws_json_1_1(data: dict) -> DataQualityEvaluationConfigGlueTables:
     out: DataQualityEvaluationConfigGlueTables = {}  # type: ignore[typeddict-item]
     if data.get("CatalogId") is not None:
         out["catalog_id"] = data["CatalogId"]
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQualityEvaluationConfigGlueTable
         import capo_glue.types.glue_table_additional_options
 
         out["additional_options"] = (
-            capo_glue.types.glue_table_additional_options.deserialize_aws_json_1_1(
+            capo_glue.types.glue_table_additional_options._deserialize_aws_json_1_1(
                 data["AdditionalOptions"]
             )
         )

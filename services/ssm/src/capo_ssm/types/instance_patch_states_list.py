@@ -11,20 +11,20 @@ InstancePatchStatesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InstancePatchStatesList:
+def _deserialize_aws_json_1_1(data: list) -> InstancePatchStatesList:
     import capo_ssm.types.instance_patch_state
 
     out: InstancePatchStatesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ssm.types.instance_patch_state.deserialize_aws_json_1_1(item))
+        out.append(capo_ssm.types.instance_patch_state._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: InstancePatchStatesList) -> list[Any]:
+def _redact_sensitive(value: InstancePatchStatesList) -> list[Any]:
     import capo_ssm.types.instance_patch_state
 
     return [
-        capo_ssm.types.instance_patch_state.redact_sensitive(item) for item in value
+        capo_ssm.types.instance_patch_state._redact_sensitive(item) for item in value
     ]

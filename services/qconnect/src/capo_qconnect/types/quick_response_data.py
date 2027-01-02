@@ -71,7 +71,7 @@ class QuickResponseData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QuickResponseData:
+def _deserialize_json(data: dict) -> QuickResponseData:
     out: QuickResponseData = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseArn") is not None:
         out["quick_response_arn"] = data["quickResponseArn"]
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> QuickResponseData:
     if data.get("contents") is not None:
         import capo_qconnect.types.quick_response_contents
 
-        out["contents"] = capo_qconnect.types.quick_response_contents.deserialize_json(
+        out["contents"] = capo_qconnect.types.quick_response_contents._deserialize_json(
             data["contents"]
         )
     if data.get("description") is not None:
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> QuickResponseData:
         import capo_qconnect.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.deserialize_json(
+            capo_qconnect.types.grouping_configuration._deserialize_json(
                 data["groupingConfiguration"]
             )
         )
@@ -152,7 +152,7 @@ def deserialize_json(data: dict) -> QuickResponseData:
     if data.get("channels") is not None:
         import capo_qconnect.types.channels
 
-        out["channels"] = capo_qconnect.types.channels.deserialize_json(
+        out["channels"] = capo_qconnect.types.channels._deserialize_json(
             data["channels"]
         )
     if data.get("language") is not None:
@@ -160,30 +160,30 @@ def deserialize_json(data: dict) -> QuickResponseData:
     if data.get("tags") is not None:
         import capo_qconnect.types.tags
 
-        out["tags"] = capo_qconnect.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_qconnect.types.tags._deserialize_json(data["tags"])
     return out
 
 
-def redact_sensitive(value: QuickResponseData) -> dict[str, Any]:
+def _redact_sensitive(value: QuickResponseData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contents" in value:
         import capo_qconnect.types.quick_response_contents
 
-        out["contents"] = capo_qconnect.types.quick_response_contents.redact_sensitive(
+        out["contents"] = capo_qconnect.types.quick_response_contents._redact_sensitive(
             value["contents"]
         )
     if "grouping_configuration" in value:
         import capo_qconnect.types.grouping_configuration
 
         out["grouping_configuration"] = (
-            capo_qconnect.types.grouping_configuration.redact_sensitive(
+            capo_qconnect.types.grouping_configuration._redact_sensitive(
                 value["grouping_configuration"]
             )
         )
     if "channels" in value:
         import capo_qconnect.types.channels
 
-        out["channels"] = capo_qconnect.types.channels.redact_sensitive(
+        out["channels"] = capo_qconnect.types.channels._redact_sensitive(
             value["channels"]
         )
     return out

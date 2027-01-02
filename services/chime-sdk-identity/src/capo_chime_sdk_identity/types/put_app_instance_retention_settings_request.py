@@ -17,12 +17,12 @@ class PutAppInstanceRetentionSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAppInstanceRetentionSettingsRequest) -> dict:
+def _serialize_json(value: PutAppInstanceRetentionSettingsRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_identity.types.app_instance_retention_settings
 
     out["AppInstanceRetentionSettings"] = (
-        capo_chime_sdk_identity.types.app_instance_retention_settings.serialize_json(
+        capo_chime_sdk_identity.types.app_instance_retention_settings._serialize_json(
             value["app_instance_retention_settings"]
         )
     )

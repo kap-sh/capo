@@ -26,13 +26,13 @@ class AIRecommendationConstraint(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIRecommendationConstraint) -> dict:
+def _serialize_aws_json_1_1(value: AIRecommendationConstraint) -> dict:
     out: dict = {}
     if "metric" in value:
         import capo_sagemaker.types.ai_recommendation_metric
 
         out["Metric"] = (
-            capo_sagemaker.types.ai_recommendation_metric.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_metric._serialize_aws_json_1_1(
                 value["metric"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: AIRecommendationConstraint) -> dict:
         import capo_sagemaker.types.ai_recommendation_stat
 
         out["Stat"] = (
-            capo_sagemaker.types.ai_recommendation_stat.serialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_stat._serialize_aws_json_1_1(
                 value["stat"]
             )
         )
@@ -57,13 +57,13 @@ def serialize_aws_json_1_1(value: AIRecommendationConstraint) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIRecommendationConstraint:
+def _deserialize_aws_json_1_1(data: dict) -> AIRecommendationConstraint:
     out: AIRecommendationConstraint = {}  # type: ignore[typeddict-item]
     if data.get("Metric") is not None:
         import capo_sagemaker.types.ai_recommendation_metric
 
         out["metric"] = (
-            capo_sagemaker.types.ai_recommendation_metric.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_metric._deserialize_aws_json_1_1(
                 data["Metric"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIRecommendationConstraint:
         import capo_sagemaker.types.ai_recommendation_stat
 
         out["stat"] = (
-            capo_sagemaker.types.ai_recommendation_stat.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_stat._deserialize_aws_json_1_1(
                 data["Stat"]
             )
         )

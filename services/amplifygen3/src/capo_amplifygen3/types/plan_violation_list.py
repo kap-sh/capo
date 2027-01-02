@@ -11,12 +11,12 @@ PlanViolationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PlanViolationList:
+def _deserialize_json(data: list) -> PlanViolationList:
     import capo_amplifygen3.types.plan_violation
 
     out: PlanViolationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_amplifygen3.types.plan_violation.deserialize_json(item))
+        out.append(capo_amplifygen3.types.plan_violation._deserialize_json(item))
     return out

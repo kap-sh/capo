@@ -64,7 +64,7 @@ class GetMigrationWorkflowResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
+def _deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
     out: GetMigrationWorkflowResponse = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["creation_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["creationTime"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["last_start_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["lastStartTime"]
             )
         )
@@ -104,7 +104,7 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["last_stop_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["lastStopTime"]
             )
         )
@@ -112,7 +112,7 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["last_modified_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["lastModifiedTime"]
             )
         )
@@ -120,14 +120,14 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types._prelude.timestamp
 
         out["end_time"] = (
-            capo_migrationhuborchestrator.types._prelude.timestamp.deserialize_json(
+            capo_migrationhuborchestrator.types._prelude.timestamp._deserialize_json(
                 data["endTime"]
             )
         )
     if data.get("tools") is not None:
         import capo_migrationhuborchestrator.types.tools_list
 
-        out["tools"] = capo_migrationhuborchestrator.types.tools_list.deserialize_json(
+        out["tools"] = capo_migrationhuborchestrator.types.tools_list._deserialize_json(
             data["tools"]
         )
     if data.get("totalSteps") is not None:
@@ -138,14 +138,14 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
         import capo_migrationhuborchestrator.types.step_input_parameters
 
         out["workflow_inputs"] = (
-            capo_migrationhuborchestrator.types.step_input_parameters.deserialize_json(
+            capo_migrationhuborchestrator.types.step_input_parameters._deserialize_json(
                 data["workflowInputs"]
             )
         )
     if data.get("tags") is not None:
         import capo_migrationhuborchestrator.types.string_map
 
-        out["tags"] = capo_migrationhuborchestrator.types.string_map.deserialize_json(
+        out["tags"] = capo_migrationhuborchestrator.types.string_map._deserialize_json(
             data["tags"]
         )
     if data.get("workflowBucket") is not None:
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> GetMigrationWorkflowResponse:
     return out
 
 
-def redact_sensitive(value: GetMigrationWorkflowResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetMigrationWorkflowResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "workflow_inputs" in value:
         out["workflow_inputs"] = "*** Sensitive Data Redacted ***"

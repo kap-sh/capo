@@ -29,7 +29,7 @@ class UpdateOperationV2(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOperationV2) -> dict:
+def _serialize_json(value: UpdateOperationV2) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -38,20 +38,20 @@ def serialize_json(value: UpdateOperationV2) -> dict:
     if "properties" in value:
         import capo_mgn.types.enriched_properties
 
-        out["properties"] = capo_mgn.types.enriched_properties.serialize_json(
+        out["properties"] = capo_mgn.types.enriched_properties._serialize_json(
             value["properties"]
         )
     if "properties_to_delete" in value:
         import capo_mgn.types.properties_to_delete
 
-        out["propertiesToDelete"] = capo_mgn.types.properties_to_delete.serialize_json(
+        out["propertiesToDelete"] = capo_mgn.types.properties_to_delete._serialize_json(
             value["properties_to_delete"]
         )
     if "configuration" in value:
         import capo_mgn.types.operation_configuration_union
 
         out["configuration"] = (
-            capo_mgn.types.operation_configuration_union.serialize_json(
+            capo_mgn.types.operation_configuration_union._serialize_json(
                 value["configuration"]
             )
         )

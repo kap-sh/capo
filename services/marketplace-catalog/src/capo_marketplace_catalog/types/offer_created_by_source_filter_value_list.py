@@ -11,13 +11,13 @@ OfferCreatedBySourceFilterValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OfferCreatedBySourceFilterValueList) -> list:
+def _serialize_json(value: OfferCreatedBySourceFilterValueList) -> list:
     import capo_marketplace_catalog.types.offer_created_by_source_string
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_catalog.types.offer_created_by_source_string.serialize_json(
+            capo_marketplace_catalog.types.offer_created_by_source_string._serialize_json(
                 item
             )
         )

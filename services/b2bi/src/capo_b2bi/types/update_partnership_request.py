@@ -27,7 +27,7 @@ class UpdatePartnershipRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePartnershipRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePartnershipRequest) -> dict:
     out: dict = {}
     out["partnershipId"] = value["partnership_id"]
     if "name" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: UpdatePartnershipRequest) -> dict:
         import capo_b2bi.types.partnership_capabilities
 
         out["capabilities"] = (
-            capo_b2bi.types.partnership_capabilities.serialize_aws_json_1_0(
+            capo_b2bi.types.partnership_capabilities._serialize_aws_json_1_0(
                 value["capabilities"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_0(value: UpdatePartnershipRequest) -> dict:
         import capo_b2bi.types.capability_options
 
         out["capabilityOptions"] = (
-            capo_b2bi.types.capability_options.serialize_aws_json_1_0(
+            capo_b2bi.types.capability_options._serialize_aws_json_1_0(
                 value["capability_options"]
             )
         )

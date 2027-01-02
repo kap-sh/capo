@@ -32,20 +32,20 @@ class SalesforceDestinationProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceDestinationProperties) -> dict:
+def _serialize_json(value: SalesforceDestinationProperties) -> dict:
     out: dict = {}
     out["object"] = value["object"]
     if "id_field_names" in value:
         import capo_appflow.types.id_field_name_list
 
-        out["idFieldNames"] = capo_appflow.types.id_field_name_list.serialize_json(
+        out["idFieldNames"] = capo_appflow.types.id_field_name_list._serialize_json(
             value["id_field_names"]
         )
     if "error_handling_config" in value:
         import capo_appflow.types.error_handling_config
 
         out["errorHandlingConfig"] = (
-            capo_appflow.types.error_handling_config.serialize_json(
+            capo_appflow.types.error_handling_config._serialize_json(
                 value["error_handling_config"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: SalesforceDestinationProperties) -> dict:
         import capo_appflow.types.write_operation_type
 
         out["writeOperationType"] = (
-            capo_appflow.types.write_operation_type.serialize_json(
+            capo_appflow.types.write_operation_type._serialize_json(
                 value["write_operation_type"]
             )
         )
@@ -61,14 +61,14 @@ def serialize_json(value: SalesforceDestinationProperties) -> dict:
         import capo_appflow.types.salesforce_data_transfer_api
 
         out["dataTransferApi"] = (
-            capo_appflow.types.salesforce_data_transfer_api.serialize_json(
+            capo_appflow.types.salesforce_data_transfer_api._serialize_json(
                 value["data_transfer_api"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SalesforceDestinationProperties:
+def _deserialize_json(data: dict) -> SalesforceDestinationProperties:
     out: SalesforceDestinationProperties = {}  # type: ignore[typeddict-item]
     if data.get("object") is not None:
         out["object"] = data["object"]
@@ -77,14 +77,14 @@ def deserialize_json(data: dict) -> SalesforceDestinationProperties:
     if data.get("idFieldNames") is not None:
         import capo_appflow.types.id_field_name_list
 
-        out["id_field_names"] = capo_appflow.types.id_field_name_list.deserialize_json(
+        out["id_field_names"] = capo_appflow.types.id_field_name_list._deserialize_json(
             data["idFieldNames"]
         )
     if data.get("errorHandlingConfig") is not None:
         import capo_appflow.types.error_handling_config
 
         out["error_handling_config"] = (
-            capo_appflow.types.error_handling_config.deserialize_json(
+            capo_appflow.types.error_handling_config._deserialize_json(
                 data["errorHandlingConfig"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_json(data: dict) -> SalesforceDestinationProperties:
         import capo_appflow.types.write_operation_type
 
         out["write_operation_type"] = (
-            capo_appflow.types.write_operation_type.deserialize_json(
+            capo_appflow.types.write_operation_type._deserialize_json(
                 data["writeOperationType"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> SalesforceDestinationProperties:
         import capo_appflow.types.salesforce_data_transfer_api
 
         out["data_transfer_api"] = (
-            capo_appflow.types.salesforce_data_transfer_api.deserialize_json(
+            capo_appflow.types.salesforce_data_transfer_api._deserialize_json(
                 data["dataTransferApi"]
             )
         )

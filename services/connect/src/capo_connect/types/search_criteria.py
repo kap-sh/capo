@@ -70,57 +70,57 @@ class SearchCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchCriteria) -> dict:
+def _serialize_json(value: SearchCriteria) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_connect.types.name_criteria
 
-        out["Name"] = capo_connect.types.name_criteria.serialize_json(value["name"])
+        out["Name"] = capo_connect.types.name_criteria._serialize_json(value["name"])
     if "agent_ids" in value:
         import capo_connect.types.agent_resource_id_list
 
-        out["AgentIds"] = capo_connect.types.agent_resource_id_list.serialize_json(
+        out["AgentIds"] = capo_connect.types.agent_resource_id_list._serialize_json(
             value["agent_ids"]
         )
     if "agent_hierarchy_groups" in value:
         import capo_connect.types.agent_hierarchy_groups
 
         out["AgentHierarchyGroups"] = (
-            capo_connect.types.agent_hierarchy_groups.serialize_json(
+            capo_connect.types.agent_hierarchy_groups._serialize_json(
                 value["agent_hierarchy_groups"]
             )
         )
     if "channels" in value:
         import capo_connect.types.channel_list
 
-        out["Channels"] = capo_connect.types.channel_list.serialize_json(
+        out["Channels"] = capo_connect.types.channel_list._serialize_json(
             value["channels"]
         )
     if "contact_analysis" in value:
         import capo_connect.types.contact_analysis
 
-        out["ContactAnalysis"] = capo_connect.types.contact_analysis.serialize_json(
+        out["ContactAnalysis"] = capo_connect.types.contact_analysis._serialize_json(
             value["contact_analysis"]
         )
     if "initiation_methods" in value:
         import capo_connect.types.initiation_method_list
 
         out["InitiationMethods"] = (
-            capo_connect.types.initiation_method_list.serialize_json(
+            capo_connect.types.initiation_method_list._serialize_json(
                 value["initiation_methods"]
             )
         )
     if "queue_ids" in value:
         import capo_connect.types.queue_id_list
 
-        out["QueueIds"] = capo_connect.types.queue_id_list.serialize_json(
+        out["QueueIds"] = capo_connect.types.queue_id_list._serialize_json(
             value["queue_ids"]
         )
     if "routing_criteria" in value:
         import capo_connect.types.searchable_routing_criteria
 
         out["RoutingCriteria"] = (
-            capo_connect.types.searchable_routing_criteria.serialize_json(
+            capo_connect.types.searchable_routing_criteria._serialize_json(
                 value["routing_criteria"]
             )
         )
@@ -128,7 +128,7 @@ def serialize_json(value: SearchCriteria) -> dict:
         import capo_connect.types.search_contacts_additional_time_range
 
         out["AdditionalTimeRange"] = (
-            capo_connect.types.search_contacts_additional_time_range.serialize_json(
+            capo_connect.types.search_contacts_additional_time_range._serialize_json(
                 value["additional_time_range"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_json(value: SearchCriteria) -> dict:
         import capo_connect.types.searchable_contact_attributes
 
         out["SearchableContactAttributes"] = (
-            capo_connect.types.searchable_contact_attributes.serialize_json(
+            capo_connect.types.searchable_contact_attributes._serialize_json(
                 value["searchable_contact_attributes"]
             )
         )
@@ -144,48 +144,50 @@ def serialize_json(value: SearchCriteria) -> dict:
         import capo_connect.types.searchable_segment_attributes
 
         out["SearchableSegmentAttributes"] = (
-            capo_connect.types.searchable_segment_attributes.serialize_json(
+            capo_connect.types.searchable_segment_attributes._serialize_json(
                 value["searchable_segment_attributes"]
             )
         )
     if "active_regions" in value:
         import capo_connect.types.active_region_list
 
-        out["ActiveRegions"] = capo_connect.types.active_region_list.serialize_json(
+        out["ActiveRegions"] = capo_connect.types.active_region_list._serialize_json(
             value["active_regions"]
         )
     if "contact_tags" in value:
         import capo_connect.types.control_plane_tag_filter
 
-        out["ContactTags"] = capo_connect.types.control_plane_tag_filter.serialize_json(
-            value["contact_tags"]
+        out["ContactTags"] = (
+            capo_connect.types.control_plane_tag_filter._serialize_json(
+                value["contact_tags"]
+            )
         )
     if "ai_agents" in value:
         import capo_connect.types.ai_agents_criteria
 
-        out["AiAgents"] = capo_connect.types.ai_agents_criteria.serialize_json(
+        out["AiAgents"] = capo_connect.types.ai_agents_criteria._serialize_json(
             value["ai_agents"]
         )
     return out
 
 
-def redact_sensitive(value: SearchCriteria) -> dict[str, Any]:
+def _redact_sensitive(value: SearchCriteria) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         import capo_connect.types.name_criteria
 
-        out["name"] = capo_connect.types.name_criteria.redact_sensitive(value["name"])
+        out["name"] = capo_connect.types.name_criteria._redact_sensitive(value["name"])
     if "contact_analysis" in value:
         import capo_connect.types.contact_analysis
 
-        out["contact_analysis"] = capo_connect.types.contact_analysis.redact_sensitive(
+        out["contact_analysis"] = capo_connect.types.contact_analysis._redact_sensitive(
             value["contact_analysis"]
         )
     if "searchable_contact_attributes" in value:
         import capo_connect.types.searchable_contact_attributes
 
         out["searchable_contact_attributes"] = (
-            capo_connect.types.searchable_contact_attributes.redact_sensitive(
+            capo_connect.types.searchable_contact_attributes._redact_sensitive(
                 value["searchable_contact_attributes"]
             )
         )
@@ -193,7 +195,7 @@ def redact_sensitive(value: SearchCriteria) -> dict[str, Any]:
         import capo_connect.types.searchable_segment_attributes
 
         out["searchable_segment_attributes"] = (
-            capo_connect.types.searchable_segment_attributes.redact_sensitive(
+            capo_connect.types.searchable_segment_attributes._redact_sensitive(
                 value["searchable_segment_attributes"]
             )
         )

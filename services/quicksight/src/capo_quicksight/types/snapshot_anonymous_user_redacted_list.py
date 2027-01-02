@@ -11,7 +11,7 @@ SnapshotAnonymousUserRedactedList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SnapshotAnonymousUserRedactedList:
+def _deserialize_json(data: list) -> SnapshotAnonymousUserRedactedList:
     import capo_quicksight.types.snapshot_anonymous_user_redacted
 
     out: SnapshotAnonymousUserRedactedList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> SnapshotAnonymousUserRedactedList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.snapshot_anonymous_user_redacted.deserialize_json(
+            capo_quicksight.types.snapshot_anonymous_user_redacted._deserialize_json(
                 item
             )
         )

@@ -45,7 +45,7 @@ class ImportModelVersionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportModelVersionRequest) -> dict:
+def _serialize_aws_json_1_0(value: ImportModelVersionRequest) -> dict:
     out: dict = {}
     out["SourceModelVersionArn"] = value["source_model_version_arn"]
     if "model_name" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: ImportModelVersionRequest) -> dict:
         import capo_lookoutequipment.types.labels_input_configuration
 
         out["LabelsInputConfiguration"] = (
-            capo_lookoutequipment.types.labels_input_configuration.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.labels_input_configuration._serialize_aws_json_1_0(
                 value["labels_input_configuration"]
             )
         )
@@ -67,14 +67,14 @@ def serialize_aws_json_1_0(value: ImportModelVersionRequest) -> dict:
     if "tags" in value:
         import capo_lookoutequipment.types.tag_list
 
-        out["Tags"] = capo_lookoutequipment.types.tag_list.serialize_aws_json_1_0(
+        out["Tags"] = capo_lookoutequipment.types.tag_list._serialize_aws_json_1_0(
             value["tags"]
         )
     if "inference_data_import_strategy" in value:
         import capo_lookoutequipment.types.inference_data_import_strategy
 
         out["InferenceDataImportStrategy"] = (
-            capo_lookoutequipment.types.inference_data_import_strategy.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.inference_data_import_strategy._serialize_aws_json_1_0(
                 value["inference_data_import_strategy"]
             )
         )

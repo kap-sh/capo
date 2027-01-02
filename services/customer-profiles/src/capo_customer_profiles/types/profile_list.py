@@ -9,20 +9,20 @@ ProfileList: TypeAlias = list["capo_customer_profiles.types.profile.Profile"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProfileList:
+def _deserialize_json(data: list) -> ProfileList:
     import capo_customer_profiles.types.profile
 
     out: ProfileList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.profile.deserialize_json(item))
+        out.append(capo_customer_profiles.types.profile._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ProfileList) -> list[Any]:
+def _redact_sensitive(value: ProfileList) -> list[Any]:
     import capo_customer_profiles.types.profile
 
     return [
-        capo_customer_profiles.types.profile.redact_sensitive(item) for item in value
+        capo_customer_profiles.types.profile._redact_sensitive(item) for item in value
     ]

@@ -6,9 +6,9 @@ OnDemandResourceType: TypeAlias = Literal["AMI",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OnDemandResourceType) -> str:
+def _serialize_json(value: OnDemandResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> OnDemandResourceType:
+def _deserialize_json(data: str) -> OnDemandResourceType:
     return cast(OnDemandResourceType, data)

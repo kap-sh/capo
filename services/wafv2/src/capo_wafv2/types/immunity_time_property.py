@@ -14,13 +14,13 @@ class ImmunityTimeProperty(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ImmunityTimeProperty) -> dict:
+def _serialize_aws_json_1_1(value: ImmunityTimeProperty) -> dict:
     out: dict = {}
     out["ImmunityTime"] = value["immunity_time"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ImmunityTimeProperty:
+def _deserialize_aws_json_1_1(data: dict) -> ImmunityTimeProperty:
     out: ImmunityTimeProperty = {}  # type: ignore[typeddict-item]
     if data.get("ImmunityTime") is not None:
         out["immunity_time"] = data["ImmunityTime"]

@@ -19,13 +19,13 @@ class PortProbeAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortProbeAction) -> dict:
+def _serialize_json(value: PortProbeAction) -> dict:
     out: dict = {}
     if "port_probe_details" in value:
         import capo_securityhub.types.port_probe_detail_list
 
         out["PortProbeDetails"] = (
-            capo_securityhub.types.port_probe_detail_list.serialize_json(
+            capo_securityhub.types.port_probe_detail_list._serialize_json(
                 value["port_probe_details"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_json(value: PortProbeAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> PortProbeAction:
+def _deserialize_json(data: dict) -> PortProbeAction:
     out: PortProbeAction = {}  # type: ignore[typeddict-item]
     if data.get("PortProbeDetails") is not None:
         import capo_securityhub.types.port_probe_detail_list
 
         out["port_probe_details"] = (
-            capo_securityhub.types.port_probe_detail_list.deserialize_json(
+            capo_securityhub.types.port_probe_detail_list._deserialize_json(
                 data["PortProbeDetails"]
             )
         )

@@ -9,12 +9,12 @@ DevicePools: TypeAlias = list["capo_device_farm.types.device_pool.DevicePool"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DevicePools:
+def _deserialize_aws_json_1_1(data: list) -> DevicePools:
     import capo_device_farm.types.device_pool
 
     out: DevicePools = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_device_farm.types.device_pool.deserialize_aws_json_1_1(item))
+        out.append(capo_device_farm.types.device_pool._deserialize_aws_json_1_1(item))
     return out

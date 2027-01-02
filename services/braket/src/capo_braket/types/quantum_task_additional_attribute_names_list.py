@@ -11,5 +11,5 @@ QuantumTaskAdditionalAttributeNamesList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuantumTaskAdditionalAttributeNamesList) -> list:
+def _serialize_json(value: QuantumTaskAdditionalAttributeNamesList) -> list:
     return list(value)

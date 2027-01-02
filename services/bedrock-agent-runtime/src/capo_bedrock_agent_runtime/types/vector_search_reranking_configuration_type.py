@@ -6,5 +6,5 @@ VectorSearchRerankingConfigurationType: TypeAlias = Literal["BEDROCK_RERANKING_M
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VectorSearchRerankingConfigurationType) -> str:
+def _serialize_json(value: VectorSearchRerankingConfigurationType) -> str:
     return value

@@ -21,7 +21,7 @@ class PointInTimeRecoverySummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoverySummary:
+def _deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoverySummary:
     out: PointInTimeRecoverySummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoverySummary:
         import capo_keyspaces.types.timestamp
 
         out["earliest_restorable_timestamp"] = (
-            capo_keyspaces.types.timestamp.deserialize_aws_json_1_0(
+            capo_keyspaces.types.timestamp._deserialize_aws_json_1_0(
                 data["earliestRestorableTimestamp"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> PointInTimeRecoverySummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PointInTimeRecoverySummary:
+def _deserialize_cbor(data: dict) -> PointInTimeRecoverySummary:
     out: PointInTimeRecoverySummary = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         out["status"] = data["status"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> PointInTimeRecoverySummary:
         import capo_keyspaces.types.timestamp
 
         out["earliest_restorable_timestamp"] = (
-            capo_keyspaces.types.timestamp.deserialize_cbor(
+            capo_keyspaces.types.timestamp._deserialize_cbor(
                 data["earliestRestorableTimestamp"]
             )
         )

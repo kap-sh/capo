@@ -16,25 +16,25 @@ class AudioExtractionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioExtractionConfiguration) -> dict:
+def _serialize_json(value: AudioExtractionConfiguration) -> dict:
     out: dict = {}
     import capo_quicksight.types.audio_extraction_status
 
     out["audioExtractionStatus"] = (
-        capo_quicksight.types.audio_extraction_status.serialize_json(
+        capo_quicksight.types.audio_extraction_status._serialize_json(
             value["audio_extraction_status"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AudioExtractionConfiguration:
+def _deserialize_json(data: dict) -> AudioExtractionConfiguration:
     out: AudioExtractionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("audioExtractionStatus") is not None:
         import capo_quicksight.types.audio_extraction_status
 
         out["audio_extraction_status"] = (
-            capo_quicksight.types.audio_extraction_status.deserialize_json(
+            capo_quicksight.types.audio_extraction_status._deserialize_json(
                 data["audioExtractionStatus"]
             )
         )

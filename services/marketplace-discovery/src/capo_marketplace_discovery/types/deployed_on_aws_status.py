@@ -10,5 +10,5 @@ DeployedOnAwsStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DeployedOnAwsStatus:
+def _deserialize_json(data: str) -> DeployedOnAwsStatus:
     return cast(DeployedOnAwsStatus, data)

@@ -24,27 +24,31 @@ class SearchEmailAddressesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchEmailAddressesResponse:
+def _deserialize_json(data: dict) -> SearchEmailAddressesResponse:
     out: SearchEmailAddressesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     if data.get("EmailAddresses") is not None:
         import capo_connect.types.email_address_list
 
-        out["email_addresses"] = capo_connect.types.email_address_list.deserialize_json(
-            data["EmailAddresses"]
+        out["email_addresses"] = (
+            capo_connect.types.email_address_list._deserialize_json(
+                data["EmailAddresses"]
+            )
         )
     if data.get("ApproximateTotalCount") is not None:
         out["approximate_total_count"] = data["ApproximateTotalCount"]
     return out
 
 
-def redact_sensitive(value: SearchEmailAddressesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchEmailAddressesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_addresses" in value:
         import capo_connect.types.email_address_list
 
-        out["email_addresses"] = capo_connect.types.email_address_list.redact_sensitive(
-            value["email_addresses"]
+        out["email_addresses"] = (
+            capo_connect.types.email_address_list._redact_sensitive(
+                value["email_addresses"]
+            )
         )
     return out

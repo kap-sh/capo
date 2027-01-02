@@ -11,9 +11,9 @@ PricingPlanArns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PricingPlanArns) -> list:
+def _serialize_json(value: PricingPlanArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> PricingPlanArns:
+def _deserialize_json(data: list) -> PricingPlanArns:
     return [item for item in data if item is not None]

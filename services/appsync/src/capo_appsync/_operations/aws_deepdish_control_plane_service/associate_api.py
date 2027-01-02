@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_appsync.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_appsync.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "BadRequestException":
-            raise capo_appsync.errors.bad_request_exception.BadRequestException.from_json(
+            raise capo_appsync.errors.bad_request_exception.BadRequestException._from_json(
                 data, message, response=response
             )
         case "InternalFailureException":
-            raise capo_appsync.errors.internal_failure_exception.InternalFailureException.from_json(
+            raise capo_appsync.errors.internal_failure_exception.InternalFailureException._from_json(
                 data, message, response=response
             )
         case "NotFoundException":
-            raise capo_appsync.errors.not_found_exception.NotFoundException.from_json(
+            raise capo_appsync.errors.not_found_exception.NotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -57,7 +57,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.associate_api_response.AssociateApiResponse:
     out: capo_appsync.types.associate_api_response.AssociateApiResponse = (
-        capo_appsync.types.associate_api_response.deserialize_json(
+        capo_appsync.types.associate_api_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -68,7 +68,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_appsync.types.associate_api_response.AssociateApiResponse:
     out: capo_appsync.types.associate_api_response.AssociateApiResponse = (
-        capo_appsync.types.associate_api_response.deserialize_json(
+        capo_appsync.types.associate_api_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -120,7 +120,8 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_appsync.types.associate_api_request.serialize_json(input_), allow_nan=False
+        capo_appsync.types.associate_api_request._serialize_json(input_),
+        allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

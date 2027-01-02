@@ -17,7 +17,7 @@ class EligibleDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EligibleDataSource) -> dict:
+def _serialize_json(value: EligibleDataSource) -> dict:
     out: dict = {}
     if "index_id" in value:
         out["indexId"] = value["index_id"]
@@ -26,7 +26,7 @@ def serialize_json(value: EligibleDataSource) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EligibleDataSource:
+def _deserialize_json(data: dict) -> EligibleDataSource:
     out: EligibleDataSource = {}  # type: ignore[typeddict-item]
     if data.get("indexId") is not None:
         out["index_id"] = data["indexId"]

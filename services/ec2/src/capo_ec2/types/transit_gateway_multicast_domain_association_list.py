@@ -13,20 +13,20 @@ TransitGatewayMulticastDomainAssociationList: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainAssociationList:
+def _deserialize_ec2_query(el: Element) -> TransitGatewayMulticastDomainAssociationList:
     import capo_ec2.types.transit_gateway_multicast_domain_association
 
     out: TransitGatewayMulticastDomainAssociationList = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.transit_gateway_multicast_domain_association.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_domain_association._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> TransitGatewayMulticastDomainAssociationList:
     import capo_ec2.types.transit_gateway_multicast_domain_association
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: TransitGatewayMulticastDomainAssociationList = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.transit_gateway_multicast_domain_association.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_multicast_domain_association._deserialize_ec2_query(
                 child
             )
         )

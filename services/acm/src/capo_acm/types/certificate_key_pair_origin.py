@@ -11,9 +11,9 @@ CertificateKeyPairOrigin: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CertificateKeyPairOrigin) -> str:
+def _serialize_aws_json_1_1(value: CertificateKeyPairOrigin) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CertificateKeyPairOrigin:
+def _deserialize_aws_json_1_1(data: str) -> CertificateKeyPairOrigin:
     return cast(CertificateKeyPairOrigin, data)

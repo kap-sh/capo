@@ -39,7 +39,7 @@ def handle_response(
 ) -> capo_cloudformation.types.update_termination_protection_output.UpdateTerminationProtectionOutput:
     root = fromstring(response.read())
     result = root.find("UpdateTerminationProtectionResult")
-    out: capo_cloudformation.types.update_termination_protection_output.UpdateTerminationProtectionOutput = capo_cloudformation.types.update_termination_protection_output.deserialize_query(
+    out: capo_cloudformation.types.update_termination_protection_output.UpdateTerminationProtectionOutput = capo_cloudformation.types.update_termination_protection_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -50,7 +50,7 @@ async def async_handle_response(
 ) -> capo_cloudformation.types.update_termination_protection_output.UpdateTerminationProtectionOutput:
     root = fromstring(await response.aread())
     result = root.find("UpdateTerminationProtectionResult")
-    out: capo_cloudformation.types.update_termination_protection_output.UpdateTerminationProtectionOutput = capo_cloudformation.types.update_termination_protection_output.deserialize_query(
+    out: capo_cloudformation.types.update_termination_protection_output.UpdateTerminationProtectionOutput = capo_cloudformation.types.update_termination_protection_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -102,7 +102,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "UpdateTerminationProtection"))
     pairs.append(("Version", "2010-05-15"))
-    capo_cloudformation.types.update_termination_protection_input.serialize_query(
+    capo_cloudformation.types.update_termination_protection_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

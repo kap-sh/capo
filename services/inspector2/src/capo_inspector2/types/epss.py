@@ -14,7 +14,7 @@ class Epss(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Epss:
+def _deserialize_json(data: dict) -> Epss:
     out: Epss = {}  # type: ignore[typeddict-item]
     if data.get("score") is not None:
         out["score"] = float(data["score"])

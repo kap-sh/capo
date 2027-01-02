@@ -24,14 +24,14 @@ class CreateCustomRoutingEndpointGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCustomRoutingEndpointGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCustomRoutingEndpointGroupRequest) -> dict:
     out: dict = {}
     out["ListenerArn"] = value["listener_arn"]
     out["EndpointGroupRegion"] = value["endpoint_group_region"]
     import capo_global_accelerator.types.custom_routing_destination_configurations
 
     out["DestinationConfigurations"] = (
-        capo_global_accelerator.types.custom_routing_destination_configurations.serialize_aws_json_1_1(
+        capo_global_accelerator.types.custom_routing_destination_configurations._serialize_aws_json_1_1(
             value["destination_configurations"]
         )
     )

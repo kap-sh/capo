@@ -30,7 +30,7 @@ class Container(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Container:
+def _deserialize_json(data: dict) -> Container:
     out: Container = {}  # type: ignore[typeddict-item]
     if data.get("containerRuntime") is not None:
         out["container_runtime"] = data["containerRuntime"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> Container:
     if data.get("volumeMounts") is not None:
         import capo_guardduty.types.volume_mounts
 
-        out["volume_mounts"] = capo_guardduty.types.volume_mounts.deserialize_json(
+        out["volume_mounts"] = capo_guardduty.types.volume_mounts._deserialize_json(
             data["volumeMounts"]
         )
     if data.get("securityContext") is not None:
         import capo_guardduty.types.security_context
 
         out["security_context"] = (
-            capo_guardduty.types.security_context.deserialize_json(
+            capo_guardduty.types.security_context._deserialize_json(
                 data["securityContext"]
             )
         )

@@ -36,7 +36,7 @@ class PolicyVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyVersionSummary:
+def _deserialize_json(data: dict) -> PolicyVersionSummary:
     out: PolicyVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -53,7 +53,7 @@ def deserialize_json(data: dict) -> PolicyVersionSummary:
     if data.get("PolicyType") is not None:
         import capo_mpa.types.policy_type
 
-        out["policy_type"] = capo_mpa.types.policy_type.deserialize_json(
+        out["policy_type"] = capo_mpa.types.policy_type._deserialize_json(
             data["PolicyType"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> PolicyVersionSummary:
     if data.get("Status") is not None:
         import capo_mpa.types.policy_status
 
-        out["status"] = capo_mpa.types.policy_status.deserialize_json(data["Status"])
+        out["status"] = capo_mpa.types.policy_status._deserialize_json(data["Status"])
     else:
         import typing
 
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> PolicyVersionSummary:
     if data.get("CreationTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["creation_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["creation_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> PolicyVersionSummary:
     if data.get("LastUpdatedTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["last_updated_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["last_updated_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["LastUpdatedTime"]
         )
     else:

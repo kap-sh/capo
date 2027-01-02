@@ -57,7 +57,7 @@ class SyncConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
     out: SyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:
         out["branch"] = data["Branch"]
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_aws_json_1_0(
+            capo_codeconnections.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.sync_configuration_type
 
         out["sync_type"] = (
-            capo_codeconnections.types.sync_configuration_type.deserialize_aws_json_1_0(
+            capo_codeconnections.types.sync_configuration_type._deserialize_aws_json_1_0(
                 data["SyncType"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.publish_deployment_status
 
         out["publish_deployment_status"] = (
-            capo_codeconnections.types.publish_deployment_status.deserialize_aws_json_1_0(
+            capo_codeconnections.types.publish_deployment_status._deserialize_aws_json_1_0(
                 data["PublishDeploymentStatus"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.trigger_resource_update_on
 
         out["trigger_resource_update_on"] = (
-            capo_codeconnections.types.trigger_resource_update_on.deserialize_aws_json_1_0(
+            capo_codeconnections.types.trigger_resource_update_on._deserialize_aws_json_1_0(
                 data["TriggerResourceUpdateOn"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.pull_request_comment
 
         out["pull_request_comment"] = (
-            capo_codeconnections.types.pull_request_comment.deserialize_aws_json_1_0(
+            capo_codeconnections.types.pull_request_comment._deserialize_aws_json_1_0(
                 data["PullRequestComment"]
             )
         )
@@ -142,7 +142,7 @@ def deserialize_aws_json_1_0(data: dict) -> SyncConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SyncConfiguration:
+def _deserialize_cbor(data: dict) -> SyncConfiguration:
     out: SyncConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Branch") is not None:
         out["branch"] = data["Branch"]
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.provider_type
 
         out["provider_type"] = (
-            capo_codeconnections.types.provider_type.deserialize_cbor(
+            capo_codeconnections.types.provider_type._deserialize_cbor(
                 data["ProviderType"]
             )
         )
@@ -188,7 +188,7 @@ def deserialize_cbor(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.sync_configuration_type
 
         out["sync_type"] = (
-            capo_codeconnections.types.sync_configuration_type.deserialize_cbor(
+            capo_codeconnections.types.sync_configuration_type._deserialize_cbor(
                 data["SyncType"]
             )
         )
@@ -203,7 +203,7 @@ def deserialize_cbor(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.publish_deployment_status
 
         out["publish_deployment_status"] = (
-            capo_codeconnections.types.publish_deployment_status.deserialize_cbor(
+            capo_codeconnections.types.publish_deployment_status._deserialize_cbor(
                 data["PublishDeploymentStatus"]
             )
         )
@@ -211,7 +211,7 @@ def deserialize_cbor(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.trigger_resource_update_on
 
         out["trigger_resource_update_on"] = (
-            capo_codeconnections.types.trigger_resource_update_on.deserialize_cbor(
+            capo_codeconnections.types.trigger_resource_update_on._deserialize_cbor(
                 data["TriggerResourceUpdateOn"]
             )
         )
@@ -219,7 +219,7 @@ def deserialize_cbor(data: dict) -> SyncConfiguration:
         import capo_codeconnections.types.pull_request_comment
 
         out["pull_request_comment"] = (
-            capo_codeconnections.types.pull_request_comment.deserialize_cbor(
+            capo_codeconnections.types.pull_request_comment._deserialize_cbor(
                 data["PullRequestComment"]
             )
         )

@@ -11,12 +11,12 @@ AssociatedEnvironments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AssociatedEnvironments:
+def _deserialize_json(data: list) -> AssociatedEnvironments:
     import capo_continuum.types.associated_environment
 
     out: AssociatedEnvironments = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_continuum.types.associated_environment.deserialize_json(item))
+        out.append(capo_continuum.types.associated_environment._deserialize_json(item))
     return out

@@ -31,14 +31,14 @@ class JobReport(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: JobReport, parent: Element, tag: str) -> None:
+def _serialize_xml(value: JobReport, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "bucket" in value:
         SubElement(el, "Bucket").text = str(value["bucket"])
     if "format" in value:
         import capo_s3_control.types.job_report_format
 
-        capo_s3_control.types.job_report_format.serialize_xml(
+        capo_s3_control.types.job_report_format._serialize_xml(
             value["format"], el, "Format"
         )
     SubElement(el, "Enabled").text = "true" if value.get("enabled", False) else "false"
@@ -47,14 +47,14 @@ def serialize_xml(value: JobReport, parent: Element, tag: str) -> None:
     if "report_scope" in value:
         import capo_s3_control.types.job_report_scope
 
-        capo_s3_control.types.job_report_scope.serialize_xml(
+        capo_s3_control.types.job_report_scope._serialize_xml(
             value["report_scope"], el, "ReportScope"
         )
     if "expected_bucket_owner" in value:
         SubElement(el, "ExpectedBucketOwner").text = str(value["expected_bucket_owner"])
 
 
-def deserialize_xml(el: Element) -> JobReport:
+def _deserialize_xml(el: Element) -> JobReport:
     out: JobReport = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:
@@ -63,7 +63,7 @@ def deserialize_xml(el: Element) -> JobReport:
     if child_format is not None:
         import capo_s3_control.types.job_report_format
 
-        out["format"] = capo_s3_control.types.job_report_format.deserialize_xml(
+        out["format"] = capo_s3_control.types.job_report_format._deserialize_xml(
             child_format
         )
     child_enabled = el.find("Enabled")
@@ -78,7 +78,7 @@ def deserialize_xml(el: Element) -> JobReport:
     if child_report_scope is not None:
         import capo_s3_control.types.job_report_scope
 
-        out["report_scope"] = capo_s3_control.types.job_report_scope.deserialize_xml(
+        out["report_scope"] = capo_s3_control.types.job_report_scope._deserialize_xml(
             child_report_scope
         )
     child_expected_bucket_owner = el.find("ExpectedBucketOwner")

@@ -16,12 +16,12 @@ class GetEffectivePoliciesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEffectivePoliciesResponse:
+def _deserialize_json(data: dict) -> GetEffectivePoliciesResponse:
     out: GetEffectivePoliciesResponse = {}  # type: ignore[typeddict-item]
     if data.get("effectivePolicies") is not None:
         import capo_iot.types.effective_policies
 
-        out["effective_policies"] = capo_iot.types.effective_policies.deserialize_json(
+        out["effective_policies"] = capo_iot.types.effective_policies._deserialize_json(
             data["effectivePolicies"]
         )
     return out

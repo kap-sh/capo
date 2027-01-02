@@ -31,54 +31,54 @@ class RequestInspectionACFP(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RequestInspectionACFP) -> dict:
+def _serialize_aws_json_1_1(value: RequestInspectionACFP) -> dict:
     out: dict = {}
     import capo_wafv2.types.payload_type
 
-    out["PayloadType"] = capo_wafv2.types.payload_type.serialize_aws_json_1_1(
+    out["PayloadType"] = capo_wafv2.types.payload_type._serialize_aws_json_1_1(
         value["payload_type"]
     )
     if "username_field" in value:
         import capo_wafv2.types.username_field
 
-        out["UsernameField"] = capo_wafv2.types.username_field.serialize_aws_json_1_1(
+        out["UsernameField"] = capo_wafv2.types.username_field._serialize_aws_json_1_1(
             value["username_field"]
         )
     if "password_field" in value:
         import capo_wafv2.types.password_field
 
-        out["PasswordField"] = capo_wafv2.types.password_field.serialize_aws_json_1_1(
+        out["PasswordField"] = capo_wafv2.types.password_field._serialize_aws_json_1_1(
             value["password_field"]
         )
     if "email_field" in value:
         import capo_wafv2.types.email_field
 
-        out["EmailField"] = capo_wafv2.types.email_field.serialize_aws_json_1_1(
+        out["EmailField"] = capo_wafv2.types.email_field._serialize_aws_json_1_1(
             value["email_field"]
         )
     if "phone_number_fields" in value:
         import capo_wafv2.types.phone_number_fields
 
         out["PhoneNumberFields"] = (
-            capo_wafv2.types.phone_number_fields.serialize_aws_json_1_1(
+            capo_wafv2.types.phone_number_fields._serialize_aws_json_1_1(
                 value["phone_number_fields"]
             )
         )
     if "address_fields" in value:
         import capo_wafv2.types.address_fields
 
-        out["AddressFields"] = capo_wafv2.types.address_fields.serialize_aws_json_1_1(
+        out["AddressFields"] = capo_wafv2.types.address_fields._serialize_aws_json_1_1(
             value["address_fields"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RequestInspectionACFP:
+def _deserialize_aws_json_1_1(data: dict) -> RequestInspectionACFP:
     out: RequestInspectionACFP = {}  # type: ignore[typeddict-item]
     if data.get("PayloadType") is not None:
         import capo_wafv2.types.payload_type
 
-        out["payload_type"] = capo_wafv2.types.payload_type.deserialize_aws_json_1_1(
+        out["payload_type"] = capo_wafv2.types.payload_type._deserialize_aws_json_1_1(
             data["PayloadType"]
         )
     else:
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestInspectionACFP:
         import capo_wafv2.types.username_field
 
         out["username_field"] = (
-            capo_wafv2.types.username_field.deserialize_aws_json_1_1(
+            capo_wafv2.types.username_field._deserialize_aws_json_1_1(
                 data["UsernameField"]
             )
         )
@@ -99,21 +99,21 @@ def deserialize_aws_json_1_1(data: dict) -> RequestInspectionACFP:
         import capo_wafv2.types.password_field
 
         out["password_field"] = (
-            capo_wafv2.types.password_field.deserialize_aws_json_1_1(
+            capo_wafv2.types.password_field._deserialize_aws_json_1_1(
                 data["PasswordField"]
             )
         )
     if data.get("EmailField") is not None:
         import capo_wafv2.types.email_field
 
-        out["email_field"] = capo_wafv2.types.email_field.deserialize_aws_json_1_1(
+        out["email_field"] = capo_wafv2.types.email_field._deserialize_aws_json_1_1(
             data["EmailField"]
         )
     if data.get("PhoneNumberFields") is not None:
         import capo_wafv2.types.phone_number_fields
 
         out["phone_number_fields"] = (
-            capo_wafv2.types.phone_number_fields.deserialize_aws_json_1_1(
+            capo_wafv2.types.phone_number_fields._deserialize_aws_json_1_1(
                 data["PhoneNumberFields"]
             )
         )
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> RequestInspectionACFP:
         import capo_wafv2.types.address_fields
 
         out["address_fields"] = (
-            capo_wafv2.types.address_fields.deserialize_aws_json_1_1(
+            capo_wafv2.types.address_fields._deserialize_aws_json_1_1(
                 data["AddressFields"]
             )
         )

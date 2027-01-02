@@ -12,9 +12,9 @@ VirtualEdgeNetworkGatewayRouteBorderScope: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> VirtualEdgeNetworkGatewayRouteBorderScope:
+def _from_ec2_query_text(text: str) -> VirtualEdgeNetworkGatewayRouteBorderScope:
     return cast(VirtualEdgeNetworkGatewayRouteBorderScope, text)
 
 
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteBorderScope:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayRouteBorderScope:
+    return _from_ec2_query_text(el.text or "")

@@ -21,13 +21,13 @@ class DeploymentTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentTargets) -> dict:
+def _serialize_json(value: DeploymentTargets) -> dict:
     out: dict = {}
     if "target_type" in value:
         import capo_securityhub.types.deployment_target_type
 
         out["TargetType"] = (
-            capo_securityhub.types.deployment_target_type.serialize_json(
+            capo_securityhub.types.deployment_target_type._serialize_json(
                 value["target_type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: DeploymentTargets) -> dict:
         import capo_securityhub.types.auto_deployment_organizational_unit_id_list
 
         out["OrganizationalUnitIds"] = (
-            capo_securityhub.types.auto_deployment_organizational_unit_id_list.serialize_json(
+            capo_securityhub.types.auto_deployment_organizational_unit_id_list._serialize_json(
                 value["organizational_unit_ids"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DeploymentTargets:
+def _deserialize_json(data: dict) -> DeploymentTargets:
     out: DeploymentTargets = {}  # type: ignore[typeddict-item]
     if data.get("TargetType") is not None:
         import capo_securityhub.types.deployment_target_type
 
         out["target_type"] = (
-            capo_securityhub.types.deployment_target_type.deserialize_json(
+            capo_securityhub.types.deployment_target_type._deserialize_json(
                 data["TargetType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> DeploymentTargets:
         import capo_securityhub.types.auto_deployment_organizational_unit_id_list
 
         out["organizational_unit_ids"] = (
-            capo_securityhub.types.auto_deployment_organizational_unit_id_list.deserialize_json(
+            capo_securityhub.types.auto_deployment_organizational_unit_id_list._deserialize_json(
                 data["OrganizationalUnitIds"]
             )
         )

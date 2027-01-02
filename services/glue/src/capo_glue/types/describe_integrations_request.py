@@ -24,7 +24,7 @@ class DescribeIntegrationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeIntegrationsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeIntegrationsRequest) -> dict:
     out: dict = {}
     if "integration_identifier" in value:
         out["IntegrationIdentifier"] = value["integration_identifier"]
@@ -35,7 +35,9 @@ def serialize_aws_json_1_1(value: DescribeIntegrationsRequest) -> dict:
     if "filters" in value:
         import capo_glue.types.integration_filter_list
 
-        out["Filters"] = capo_glue.types.integration_filter_list.serialize_aws_json_1_1(
-            value["filters"]
+        out["Filters"] = (
+            capo_glue.types.integration_filter_list._serialize_aws_json_1_1(
+                value["filters"]
+            )
         )
     return out

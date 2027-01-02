@@ -20,6 +20,6 @@ class ListThingRegistrationTasksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListThingRegistrationTasksRequest) -> dict:
+def _serialize_json(value: ListThingRegistrationTasksRequest) -> dict:
     out: dict = {}
     return out

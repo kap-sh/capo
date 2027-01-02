@@ -17,14 +17,14 @@ class EncryptionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionConfig) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionConfig) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     out["KMSKeyArn"] = value["kms_key_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionConfig:
     out: EncryptionConfig = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

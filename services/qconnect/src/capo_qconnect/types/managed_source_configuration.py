@@ -23,7 +23,7 @@ ManagedSourceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ManagedSourceConfiguration) -> dict:
+def _serialize_json(value: ManagedSourceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ManagedSourceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ManagedSourceConfiguration) -> dict:
         import capo_qconnect.types.web_crawler_configuration
 
         return {
-            "webCrawlerConfiguration": capo_qconnect.types.web_crawler_configuration.serialize_json(
+            "webCrawlerConfiguration": capo_qconnect.types.web_crawler_configuration._serialize_json(
                 value["webCrawlerConfiguration"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ManagedSourceConfiguration) -> dict:
         raise SerializationError("ManagedSourceConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ManagedSourceConfiguration:
+def _deserialize_json(data: dict) -> ManagedSourceConfiguration:
     if data.get("webCrawlerConfiguration") is not None:
         import capo_qconnect.types.web_crawler_configuration
 
         return {
-            "webCrawlerConfiguration": capo_qconnect.types.web_crawler_configuration.deserialize_json(
+            "webCrawlerConfiguration": capo_qconnect.types.web_crawler_configuration._deserialize_json(
                 data["webCrawlerConfiguration"]
             )
         }
@@ -60,13 +60,13 @@ def deserialize_json(data: dict) -> ManagedSourceConfiguration:
         )
 
 
-def redact_sensitive(value: ManagedSourceConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ManagedSourceConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webCrawlerConfiguration" in value:
         import capo_qconnect.types.web_crawler_configuration
 
         out["webCrawlerConfiguration"] = (
-            capo_qconnect.types.web_crawler_configuration.redact_sensitive(
+            capo_qconnect.types.web_crawler_configuration._redact_sensitive(
                 value["webCrawlerConfiguration"]
             )
         )

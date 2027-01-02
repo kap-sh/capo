@@ -11,12 +11,14 @@ ServerDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServerDetails:
+def _deserialize_json(data: list) -> ServerDetails:
     import capo_migrationhubstrategy.types.server_detail
 
     out: ServerDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_migrationhubstrategy.types.server_detail.deserialize_json(item))
+        out.append(
+            capo_migrationhubstrategy.types.server_detail._deserialize_json(item)
+        )
     return out

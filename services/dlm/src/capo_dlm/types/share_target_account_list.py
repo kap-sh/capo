@@ -9,9 +9,9 @@ ShareTargetAccountList: TypeAlias = list["capo_dlm.types.aws_account_id.AwsAccou
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ShareTargetAccountList) -> list:
+def _serialize_json(value: ShareTargetAccountList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> ShareTargetAccountList:
+def _deserialize_json(data: list) -> ShareTargetAccountList:
     return [item for item in data if item is not None]

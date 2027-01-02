@@ -52,20 +52,20 @@ class Mp4Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mp4Settings) -> dict:
+def _serialize_json(value: Mp4Settings) -> dict:
     out: dict = {}
     if "audio_duration" in value:
         import capo_mediaconvert.types.cmfc_audio_duration
 
         out["audioDuration"] = (
-            capo_mediaconvert.types.cmfc_audio_duration.serialize_json(
+            capo_mediaconvert.types.cmfc_audio_duration._serialize_json(
                 value["audio_duration"]
             )
         )
     if "c2pa_manifest" in value:
         import capo_mediaconvert.types.mp4_c2pa_manifest
 
-        out["c2paManifest"] = capo_mediaconvert.types.mp4_c2pa_manifest.serialize_json(
+        out["c2paManifest"] = capo_mediaconvert.types.mp4_c2pa_manifest._serialize_json(
             value["c2pa_manifest"]
         )
     if "certificate_secret" in value:
@@ -73,7 +73,7 @@ def serialize_json(value: Mp4Settings) -> dict:
     if "cslg_atom" in value:
         import capo_mediaconvert.types.mp4_cslg_atom
 
-        out["cslgAtom"] = capo_mediaconvert.types.mp4_cslg_atom.serialize_json(
+        out["cslgAtom"] = capo_mediaconvert.types.mp4_cslg_atom._serialize_json(
             value["cslg_atom"]
         )
     if "ctts_version" in value:
@@ -81,14 +81,16 @@ def serialize_json(value: Mp4Settings) -> dict:
     if "free_space_box" in value:
         import capo_mediaconvert.types.mp4_free_space_box
 
-        out["freeSpaceBox"] = capo_mediaconvert.types.mp4_free_space_box.serialize_json(
-            value["free_space_box"]
+        out["freeSpaceBox"] = (
+            capo_mediaconvert.types.mp4_free_space_box._serialize_json(
+                value["free_space_box"]
+            )
         )
     if "moov_placement" in value:
         import capo_mediaconvert.types.mp4_moov_placement
 
         out["moovPlacement"] = (
-            capo_mediaconvert.types.mp4_moov_placement.serialize_json(
+            capo_mediaconvert.types.mp4_moov_placement._serialize_json(
                 value["moov_placement"]
             )
         )
@@ -99,13 +101,13 @@ def serialize_json(value: Mp4Settings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Mp4Settings:
+def _deserialize_json(data: dict) -> Mp4Settings:
     out: Mp4Settings = {}  # type: ignore[typeddict-item]
     if data.get("audioDuration") is not None:
         import capo_mediaconvert.types.cmfc_audio_duration
 
         out["audio_duration"] = (
-            capo_mediaconvert.types.cmfc_audio_duration.deserialize_json(
+            capo_mediaconvert.types.cmfc_audio_duration._deserialize_json(
                 data["audioDuration"]
             )
         )
@@ -113,7 +115,7 @@ def deserialize_json(data: dict) -> Mp4Settings:
         import capo_mediaconvert.types.mp4_c2pa_manifest
 
         out["c2pa_manifest"] = (
-            capo_mediaconvert.types.mp4_c2pa_manifest.deserialize_json(
+            capo_mediaconvert.types.mp4_c2pa_manifest._deserialize_json(
                 data["c2paManifest"]
             )
         )
@@ -122,7 +124,7 @@ def deserialize_json(data: dict) -> Mp4Settings:
     if data.get("cslgAtom") is not None:
         import capo_mediaconvert.types.mp4_cslg_atom
 
-        out["cslg_atom"] = capo_mediaconvert.types.mp4_cslg_atom.deserialize_json(
+        out["cslg_atom"] = capo_mediaconvert.types.mp4_cslg_atom._deserialize_json(
             data["cslgAtom"]
         )
     if data.get("cttsVersion") is not None:
@@ -131,7 +133,7 @@ def deserialize_json(data: dict) -> Mp4Settings:
         import capo_mediaconvert.types.mp4_free_space_box
 
         out["free_space_box"] = (
-            capo_mediaconvert.types.mp4_free_space_box.deserialize_json(
+            capo_mediaconvert.types.mp4_free_space_box._deserialize_json(
                 data["freeSpaceBox"]
             )
         )
@@ -139,7 +141,7 @@ def deserialize_json(data: dict) -> Mp4Settings:
         import capo_mediaconvert.types.mp4_moov_placement
 
         out["moov_placement"] = (
-            capo_mediaconvert.types.mp4_moov_placement.deserialize_json(
+            capo_mediaconvert.types.mp4_moov_placement._deserialize_json(
                 data["moovPlacement"]
             )
         )

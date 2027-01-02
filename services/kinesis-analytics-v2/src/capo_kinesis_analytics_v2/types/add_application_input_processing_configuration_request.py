@@ -25,7 +25,7 @@ class AddApplicationInputProcessingConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: AddApplicationInputProcessingConfigurationRequest,
 ) -> dict:
     out: dict = {}
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(
     import capo_kinesis_analytics_v2.types.input_processing_configuration
 
     out["InputProcessingConfiguration"] = (
-        capo_kinesis_analytics_v2.types.input_processing_configuration.serialize_aws_json_1_1(
+        capo_kinesis_analytics_v2.types.input_processing_configuration._serialize_aws_json_1_1(
             value["input_processing_configuration"]
         )
     )

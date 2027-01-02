@@ -14,22 +14,22 @@ class UpdateProjectOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateProjectOutput:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateProjectOutput:
     out: UpdateProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:
         import capo_codebuild.types.project
 
-        out["project"] = capo_codebuild.types.project.deserialize_aws_json_1_1(
+        out["project"] = capo_codebuild.types.project._deserialize_aws_json_1_1(
             data["project"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateProjectOutput:
+def _deserialize_cbor(data: dict) -> UpdateProjectOutput:
     out: UpdateProjectOutput = {}  # type: ignore[typeddict-item]
     if data.get("project") is not None:
         import capo_codebuild.types.project
 
-        out["project"] = capo_codebuild.types.project.deserialize_cbor(data["project"])
+        out["project"] = capo_codebuild.types.project._deserialize_cbor(data["project"])
     return out

@@ -44,7 +44,7 @@ class GetCloudConnectorResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetCloudConnectorResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetCloudConnectorResult:
     out: GetCloudConnectorResult = {}  # type: ignore[typeddict-item]
     if data.get("CloudConnectorArn") is not None:
         out["cloud_connector_arn"] = data["CloudConnectorArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetCloudConnectorResult:
         import capo_ssm.types.cloud_connector_configuration
 
         out["configuration"] = (
-            capo_ssm.types.cloud_connector_configuration.deserialize_aws_json_1_1(
+            capo_ssm.types.cloud_connector_configuration._deserialize_aws_json_1_1(
                 data["Configuration"]
             )
         )
@@ -67,13 +67,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetCloudConnectorResult:
     if data.get("CreatedAt") is not None:
         import capo_ssm.types.date_time
 
-        out["created_at"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["created_at"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_ssm.types.date_time
 
-        out["updated_at"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     return out

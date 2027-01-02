@@ -11,7 +11,7 @@ GlobalSecondaryIndexDescriptionList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> GlobalSecondaryIndexDescriptionList:
+def _deserialize_aws_json_1_0(data: list) -> GlobalSecondaryIndexDescriptionList:
     import capo_dynamodb.types.global_secondary_index_description
 
     out: GlobalSecondaryIndexDescriptionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> GlobalSecondaryIndexDescriptionList:
         if item is None:
             continue
         out.append(
-            capo_dynamodb.types.global_secondary_index_description.deserialize_aws_json_1_0(
+            capo_dynamodb.types.global_secondary_index_description._deserialize_aws_json_1_0(
                 item
             )
         )

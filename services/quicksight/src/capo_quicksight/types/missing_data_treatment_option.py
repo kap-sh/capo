@@ -10,9 +10,9 @@ MissingDataTreatmentOption: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MissingDataTreatmentOption) -> str:
+def _serialize_json(value: MissingDataTreatmentOption) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MissingDataTreatmentOption:
+def _deserialize_json(data: str) -> MissingDataTreatmentOption:
     return cast(MissingDataTreatmentOption, data)

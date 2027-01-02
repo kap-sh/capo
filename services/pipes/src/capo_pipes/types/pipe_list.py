@@ -9,12 +9,12 @@ PipeList: TypeAlias = list["capo_pipes.types.pipe.Pipe"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PipeList:
+def _deserialize_json(data: list) -> PipeList:
     import capo_pipes.types.pipe
 
     out: PipeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pipes.types.pipe.deserialize_json(item))
+        out.append(capo_pipes.types.pipe._deserialize_json(item))
     return out

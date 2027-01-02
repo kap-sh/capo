@@ -28,11 +28,11 @@ class ListServiceDependentsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListServiceDependentsInput) -> dict:
+def _serialize_json(value: ListServiceDependentsInput) -> dict:
     out: dict = {}
     import capo_application_signals.types.attributes
 
-    out["KeyAttributes"] = capo_application_signals.types.attributes.serialize_json(
+    out["KeyAttributes"] = capo_application_signals.types.attributes._serialize_json(
         value["key_attributes"]
     )
     return out

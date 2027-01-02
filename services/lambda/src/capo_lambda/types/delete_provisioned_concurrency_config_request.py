@@ -17,6 +17,6 @@ class DeleteProvisionedConcurrencyConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteProvisionedConcurrencyConfigRequest) -> dict:
+def _serialize_json(value: DeleteProvisionedConcurrencyConfigRequest) -> dict:
     out: dict = {}
     return out

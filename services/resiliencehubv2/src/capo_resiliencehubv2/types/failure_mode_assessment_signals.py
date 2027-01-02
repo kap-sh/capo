@@ -31,13 +31,13 @@ class FailureModeAssessmentSignals(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FailureModeAssessmentSignals) -> dict:
+def _serialize_json(value: FailureModeAssessmentSignals) -> dict:
     out: dict = {}
     if "failure_mode_finding_severity" in value:
         import capo_resiliencehubv2.types.failure_mode_finding_severity_signal
 
         out["failureModeFindingSeverity"] = (
-            capo_resiliencehubv2.types.failure_mode_finding_severity_signal.serialize_json(
+            capo_resiliencehubv2.types.failure_mode_finding_severity_signal._serialize_json(
                 value["failure_mode_finding_severity"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: FailureModeAssessmentSignals) -> dict:
         import capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_signal
 
         out["failureModeFindingResolutionRate"] = (
-            capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_signal.serialize_json(
+            capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_signal._serialize_json(
                 value["failure_mode_finding_resolution_rate"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: FailureModeAssessmentSignals) -> dict:
         import capo_resiliencehubv2.types.policy_achievability_signal
 
         out["policyAchievability"] = (
-            capo_resiliencehubv2.types.policy_achievability_signal.serialize_json(
+            capo_resiliencehubv2.types.policy_achievability_signal._serialize_json(
                 value["policy_achievability"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: FailureModeAssessmentSignals) -> dict:
         import capo_resiliencehubv2.types.failure_mode_assessment_recency_signal
 
         out["failureModeAssessmentRecency"] = (
-            capo_resiliencehubv2.types.failure_mode_assessment_recency_signal.serialize_json(
+            capo_resiliencehubv2.types.failure_mode_assessment_recency_signal._serialize_json(
                 value["failure_mode_assessment_recency"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> FailureModeAssessmentSignals:
+def _deserialize_json(data: dict) -> FailureModeAssessmentSignals:
     out: FailureModeAssessmentSignals = {}  # type: ignore[typeddict-item]
     if data.get("failureModeFindingSeverity") is not None:
         import capo_resiliencehubv2.types.failure_mode_finding_severity_signal
 
         out["failure_mode_finding_severity"] = (
-            capo_resiliencehubv2.types.failure_mode_finding_severity_signal.deserialize_json(
+            capo_resiliencehubv2.types.failure_mode_finding_severity_signal._deserialize_json(
                 data["failureModeFindingSeverity"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> FailureModeAssessmentSignals:
         import capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_signal
 
         out["failure_mode_finding_resolution_rate"] = (
-            capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_signal.deserialize_json(
+            capo_resiliencehubv2.types.failure_mode_finding_resolution_rate_signal._deserialize_json(
                 data["failureModeFindingResolutionRate"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> FailureModeAssessmentSignals:
         import capo_resiliencehubv2.types.policy_achievability_signal
 
         out["policy_achievability"] = (
-            capo_resiliencehubv2.types.policy_achievability_signal.deserialize_json(
+            capo_resiliencehubv2.types.policy_achievability_signal._deserialize_json(
                 data["policyAchievability"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> FailureModeAssessmentSignals:
         import capo_resiliencehubv2.types.failure_mode_assessment_recency_signal
 
         out["failure_mode_assessment_recency"] = (
-            capo_resiliencehubv2.types.failure_mode_assessment_recency_signal.deserialize_json(
+            capo_resiliencehubv2.types.failure_mode_assessment_recency_signal._deserialize_json(
                 data["failureModeAssessmentRecency"]
             )
         )

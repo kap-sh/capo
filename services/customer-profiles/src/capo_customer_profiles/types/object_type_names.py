@@ -13,14 +13,14 @@ ObjectTypeNames: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ObjectTypeNames) -> dict:
+def _serialize_json(input_to_serialize: ObjectTypeNames) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value
     return out
 
 
-def deserialize_json(data: dict) -> ObjectTypeNames:
+def _deserialize_json(data: dict) -> ObjectTypeNames:
     out: ObjectTypeNames = {}
     for key, value in data.items():
         if value is None:

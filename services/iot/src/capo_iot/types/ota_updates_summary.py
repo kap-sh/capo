@@ -11,12 +11,12 @@ OTAUpdatesSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OTAUpdatesSummary:
+def _deserialize_json(data: list) -> OTAUpdatesSummary:
     import capo_iot.types.ota_update_summary
 
     out: OTAUpdatesSummary = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.ota_update_summary.deserialize_json(item))
+        out.append(capo_iot.types.ota_update_summary._deserialize_json(item))
     return out

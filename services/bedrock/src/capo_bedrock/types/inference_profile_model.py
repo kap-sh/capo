@@ -14,7 +14,7 @@ class InferenceProfileModel(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InferenceProfileModel:
+def _deserialize_json(data: dict) -> InferenceProfileModel:
     out: InferenceProfileModel = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]

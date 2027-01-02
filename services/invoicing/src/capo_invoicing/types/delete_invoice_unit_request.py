@@ -21,7 +21,7 @@ class DeleteInvoiceUnitRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteInvoiceUnitRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteInvoiceUnitRequest) -> dict:
     out: dict = {}
     out["InvoiceUnitArn"] = value["invoice_unit_arn"]
     if "client_token" in value:

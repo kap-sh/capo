@@ -44,13 +44,13 @@ class TabularJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TabularJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: TabularJobConfig) -> dict:
     out: dict = {}
     if "candidate_generation_config" in value:
         import capo_sagemaker.types.candidate_generation_config
 
         out["CandidateGenerationConfig"] = (
-            capo_sagemaker.types.candidate_generation_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.candidate_generation_config._serialize_aws_json_1_1(
                 value["candidate_generation_config"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: TabularJobConfig) -> dict:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["CompletionCriteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.serialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._serialize_aws_json_1_1(
                 value["completion_criteria"]
             )
         )
@@ -67,7 +67,7 @@ def serialize_aws_json_1_1(value: TabularJobConfig) -> dict:
     if "mode" in value:
         import capo_sagemaker.types.auto_ml_mode
 
-        out["Mode"] = capo_sagemaker.types.auto_ml_mode.serialize_aws_json_1_1(
+        out["Mode"] = capo_sagemaker.types.auto_ml_mode._serialize_aws_json_1_1(
             value["mode"]
         )
     if "generate_candidate_definitions_only" in value:
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: TabularJobConfig) -> dict:
     if "problem_type" in value:
         import capo_sagemaker.types.problem_type
 
-        out["ProblemType"] = capo_sagemaker.types.problem_type.serialize_aws_json_1_1(
+        out["ProblemType"] = capo_sagemaker.types.problem_type._serialize_aws_json_1_1(
             value["problem_type"]
         )
     if "target_attribute_name" in value:
@@ -87,13 +87,13 @@ def serialize_aws_json_1_1(value: TabularJobConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TabularJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> TabularJobConfig:
     out: TabularJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("CandidateGenerationConfig") is not None:
         import capo_sagemaker.types.candidate_generation_config
 
         out["candidate_generation_config"] = (
-            capo_sagemaker.types.candidate_generation_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.candidate_generation_config._deserialize_aws_json_1_1(
                 data["CandidateGenerationConfig"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> TabularJobConfig:
         import capo_sagemaker.types.auto_ml_job_completion_criteria
 
         out["completion_criteria"] = (
-            capo_sagemaker.types.auto_ml_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.auto_ml_job_completion_criteria._deserialize_aws_json_1_1(
                 data["CompletionCriteria"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> TabularJobConfig:
     if data.get("Mode") is not None:
         import capo_sagemaker.types.auto_ml_mode
 
-        out["mode"] = capo_sagemaker.types.auto_ml_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_sagemaker.types.auto_ml_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     if data.get("GenerateCandidateDefinitionsOnly") is not None:
@@ -121,7 +121,7 @@ def deserialize_aws_json_1_1(data: dict) -> TabularJobConfig:
         import capo_sagemaker.types.problem_type
 
         out["problem_type"] = (
-            capo_sagemaker.types.problem_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.problem_type._deserialize_aws_json_1_1(
                 data["ProblemType"]
             )
         )

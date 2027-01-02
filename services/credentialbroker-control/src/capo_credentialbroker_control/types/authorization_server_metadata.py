@@ -20,7 +20,7 @@ class AuthorizationServerMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationServerMetadata) -> dict:
+def _serialize_json(value: AuthorizationServerMetadata) -> dict:
     out: dict = {}
     out["issuer"] = value["issuer"]
     out["tokenEndpoint"] = value["token_endpoint"]
@@ -29,7 +29,7 @@ def serialize_json(value: AuthorizationServerMetadata) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizationServerMetadata:
+def _deserialize_json(data: dict) -> AuthorizationServerMetadata:
     out: AuthorizationServerMetadata = {}  # type: ignore[typeddict-item]
     if data.get("issuer") is not None:
         out["issuer"] = data["issuer"]

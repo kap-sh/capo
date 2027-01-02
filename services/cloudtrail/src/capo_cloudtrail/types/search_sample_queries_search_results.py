@@ -11,7 +11,7 @@ SearchSampleQueriesSearchResults: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SearchSampleQueriesSearchResults:
+def _deserialize_aws_json_1_1(data: list) -> SearchSampleQueriesSearchResults:
     import capo_cloudtrail.types.search_sample_queries_search_result
 
     out: SearchSampleQueriesSearchResults = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> SearchSampleQueriesSearchResults:
         if item is None:
             continue
         out.append(
-            capo_cloudtrail.types.search_sample_queries_search_result.deserialize_aws_json_1_1(
+            capo_cloudtrail.types.search_sample_queries_search_result._deserialize_aws_json_1_1(
                 item
             )
         )

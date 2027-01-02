@@ -10,5 +10,5 @@ AutoScalingStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AutoScalingStatus:
+def _deserialize_json(data: str) -> AutoScalingStatus:
     return cast(AutoScalingStatus, data)

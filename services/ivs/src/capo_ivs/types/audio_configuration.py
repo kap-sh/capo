@@ -23,7 +23,7 @@ class AudioConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AudioConfiguration:
+def _deserialize_json(data: dict) -> AudioConfiguration:
     out: AudioConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("codec") is not None:
         out["codec"] = data["codec"]

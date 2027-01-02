@@ -21,13 +21,13 @@ class DataAggregation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAggregation) -> dict:
+def _serialize_json(value: DataAggregation) -> dict:
     out: dict = {}
     if "dataset_row_date_granularity" in value:
         import capo_quicksight.types.topic_time_granularity
 
         out["DatasetRowDateGranularity"] = (
-            capo_quicksight.types.topic_time_granularity.serialize_json(
+            capo_quicksight.types.topic_time_granularity._serialize_json(
                 value["dataset_row_date_granularity"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_json(value: DataAggregation) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataAggregation:
+def _deserialize_json(data: dict) -> DataAggregation:
     out: DataAggregation = {}  # type: ignore[typeddict-item]
     if data.get("DatasetRowDateGranularity") is not None:
         import capo_quicksight.types.topic_time_granularity
 
         out["dataset_row_date_granularity"] = (
-            capo_quicksight.types.topic_time_granularity.deserialize_json(
+            capo_quicksight.types.topic_time_granularity._deserialize_json(
                 data["DatasetRowDateGranularity"]
             )
         )

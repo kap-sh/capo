@@ -17,10 +17,10 @@ class PartitionIndex(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PartitionIndex) -> dict:
+def _serialize_aws_json_1_1(value: PartitionIndex) -> dict:
     out: dict = {}
     import capo_glue.types.key_list
 
-    out["Keys"] = capo_glue.types.key_list.serialize_aws_json_1_1(value["keys"])
+    out["Keys"] = capo_glue.types.key_list._serialize_aws_json_1_1(value["keys"])
     out["IndexName"] = value["index_name"]
     return out

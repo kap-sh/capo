@@ -152,13 +152,13 @@ class DvbSubDestinationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DvbSubDestinationSettings) -> dict:
+def _serialize_json(value: DvbSubDestinationSettings) -> dict:
     out: dict = {}
     if "alignment" in value:
         import capo_mediaconvert.types.dvb_subtitle_alignment
 
         out["alignment"] = (
-            capo_mediaconvert.types.dvb_subtitle_alignment.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_alignment._serialize_json(
                 value["alignment"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitle_apply_font_color
 
         out["applyFontColor"] = (
-            capo_mediaconvert.types.dvb_subtitle_apply_font_color.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_apply_font_color._serialize_json(
                 value["apply_font_color"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitle_background_color
 
         out["backgroundColor"] = (
-            capo_mediaconvert.types.dvb_subtitle_background_color.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_background_color._serialize_json(
                 value["background_color"]
             )
         )
@@ -183,7 +183,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
     if "dds_handling" in value:
         import capo_mediaconvert.types.dvbdds_handling
 
-        out["ddsHandling"] = capo_mediaconvert.types.dvbdds_handling.serialize_json(
+        out["ddsHandling"] = capo_mediaconvert.types.dvbdds_handling._serialize_json(
             value["dds_handling"]
         )
     if "dds_x_coordinate" in value:
@@ -194,7 +194,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_sub_subtitle_fallback_font
 
         out["fallbackFont"] = (
-            capo_mediaconvert.types.dvb_sub_subtitle_fallback_font.serialize_json(
+            capo_mediaconvert.types.dvb_sub_subtitle_fallback_font._serialize_json(
                 value["fallback_font"]
             )
         )
@@ -202,7 +202,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitle_font_color
 
         out["fontColor"] = (
-            capo_mediaconvert.types.dvb_subtitle_font_color.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_font_color._serialize_json(
                 value["font_color"]
             )
         )
@@ -221,7 +221,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
     if "font_script" in value:
         import capo_mediaconvert.types.font_script
 
-        out["fontScript"] = capo_mediaconvert.types.font_script.serialize_json(
+        out["fontScript"] = capo_mediaconvert.types.font_script._serialize_json(
             value["font_script"]
         )
     if "font_size" in value:
@@ -234,7 +234,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitle_outline_color
 
         out["outlineColor"] = (
-            capo_mediaconvert.types.dvb_subtitle_outline_color.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_outline_color._serialize_json(
                 value["outline_color"]
             )
         )
@@ -244,7 +244,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitle_shadow_color
 
         out["shadowColor"] = (
-            capo_mediaconvert.types.dvb_subtitle_shadow_color.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_shadow_color._serialize_json(
                 value["shadow_color"]
             )
         )
@@ -258,7 +258,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitle_style_passthrough
 
         out["stylePassthrough"] = (
-            capo_mediaconvert.types.dvb_subtitle_style_passthrough.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_style_passthrough._serialize_json(
                 value["style_passthrough"]
             )
         )
@@ -266,7 +266,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitling_type
 
         out["subtitlingType"] = (
-            capo_mediaconvert.types.dvb_subtitling_type.serialize_json(
+            capo_mediaconvert.types.dvb_subtitling_type._serialize_json(
                 value["subtitling_type"]
             )
         )
@@ -274,7 +274,7 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
         import capo_mediaconvert.types.dvb_subtitle_teletext_spacing
 
         out["teletextSpacing"] = (
-            capo_mediaconvert.types.dvb_subtitle_teletext_spacing.serialize_json(
+            capo_mediaconvert.types.dvb_subtitle_teletext_spacing._serialize_json(
                 value["teletext_spacing"]
             )
         )
@@ -287,13 +287,13 @@ def serialize_json(value: DvbSubDestinationSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DvbSubDestinationSettings:
+def _deserialize_json(data: dict) -> DvbSubDestinationSettings:
     out: DvbSubDestinationSettings = {}  # type: ignore[typeddict-item]
     if data.get("alignment") is not None:
         import capo_mediaconvert.types.dvb_subtitle_alignment
 
         out["alignment"] = (
-            capo_mediaconvert.types.dvb_subtitle_alignment.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_alignment._deserialize_json(
                 data["alignment"]
             )
         )
@@ -301,7 +301,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitle_apply_font_color
 
         out["apply_font_color"] = (
-            capo_mediaconvert.types.dvb_subtitle_apply_font_color.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_apply_font_color._deserialize_json(
                 data["applyFontColor"]
             )
         )
@@ -309,7 +309,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitle_background_color
 
         out["background_color"] = (
-            capo_mediaconvert.types.dvb_subtitle_background_color.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_background_color._deserialize_json(
                 data["backgroundColor"]
             )
         )
@@ -318,7 +318,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
     if data.get("ddsHandling") is not None:
         import capo_mediaconvert.types.dvbdds_handling
 
-        out["dds_handling"] = capo_mediaconvert.types.dvbdds_handling.deserialize_json(
+        out["dds_handling"] = capo_mediaconvert.types.dvbdds_handling._deserialize_json(
             data["ddsHandling"]
         )
     if data.get("ddsXCoordinate") is not None:
@@ -329,7 +329,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_sub_subtitle_fallback_font
 
         out["fallback_font"] = (
-            capo_mediaconvert.types.dvb_sub_subtitle_fallback_font.deserialize_json(
+            capo_mediaconvert.types.dvb_sub_subtitle_fallback_font._deserialize_json(
                 data["fallbackFont"]
             )
         )
@@ -337,7 +337,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitle_font_color
 
         out["font_color"] = (
-            capo_mediaconvert.types.dvb_subtitle_font_color.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_font_color._deserialize_json(
                 data["fontColor"]
             )
         )
@@ -356,7 +356,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
     if data.get("fontScript") is not None:
         import capo_mediaconvert.types.font_script
 
-        out["font_script"] = capo_mediaconvert.types.font_script.deserialize_json(
+        out["font_script"] = capo_mediaconvert.types.font_script._deserialize_json(
             data["fontScript"]
         )
     if data.get("fontSize") is not None:
@@ -369,7 +369,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitle_outline_color
 
         out["outline_color"] = (
-            capo_mediaconvert.types.dvb_subtitle_outline_color.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_outline_color._deserialize_json(
                 data["outlineColor"]
             )
         )
@@ -379,7 +379,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitle_shadow_color
 
         out["shadow_color"] = (
-            capo_mediaconvert.types.dvb_subtitle_shadow_color.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_shadow_color._deserialize_json(
                 data["shadowColor"]
             )
         )
@@ -393,7 +393,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitle_style_passthrough
 
         out["style_passthrough"] = (
-            capo_mediaconvert.types.dvb_subtitle_style_passthrough.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_style_passthrough._deserialize_json(
                 data["stylePassthrough"]
             )
         )
@@ -401,7 +401,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitling_type
 
         out["subtitling_type"] = (
-            capo_mediaconvert.types.dvb_subtitling_type.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitling_type._deserialize_json(
                 data["subtitlingType"]
             )
         )
@@ -409,7 +409,7 @@ def deserialize_json(data: dict) -> DvbSubDestinationSettings:
         import capo_mediaconvert.types.dvb_subtitle_teletext_spacing
 
         out["teletext_spacing"] = (
-            capo_mediaconvert.types.dvb_subtitle_teletext_spacing.deserialize_json(
+            capo_mediaconvert.types.dvb_subtitle_teletext_spacing._deserialize_json(
                 data["teletextSpacing"]
             )
         )

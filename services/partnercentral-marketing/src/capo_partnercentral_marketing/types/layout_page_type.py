@@ -10,5 +10,5 @@ LayoutPageType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> LayoutPageType:
+def _deserialize_cbor(data: str) -> LayoutPageType:
     return cast(LayoutPageType, data)

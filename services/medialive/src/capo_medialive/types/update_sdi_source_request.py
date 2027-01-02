@@ -22,16 +22,20 @@ class UpdateSdiSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSdiSourceRequest) -> dict:
+def _serialize_json(value: UpdateSdiSourceRequest) -> dict:
     out: dict = {}
     if "mode" in value:
         import capo_medialive.types.sdi_source_mode
 
-        out["mode"] = capo_medialive.types.sdi_source_mode.serialize_json(value["mode"])
+        out["mode"] = capo_medialive.types.sdi_source_mode._serialize_json(
+            value["mode"]
+        )
     if "name" in value:
         out["name"] = value["name"]
     if "type" in value:
         import capo_medialive.types.sdi_source_type
 
-        out["type"] = capo_medialive.types.sdi_source_type.serialize_json(value["type"])
+        out["type"] = capo_medialive.types.sdi_source_type._serialize_json(
+            value["type"]
+        )
     return out

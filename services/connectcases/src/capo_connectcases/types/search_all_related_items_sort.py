@@ -17,7 +17,7 @@ class SearchAllRelatedItemsSort(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchAllRelatedItemsSort) -> dict:
+def _serialize_json(value: SearchAllRelatedItemsSort) -> dict:
     out: dict = {}
     out["sortProperty"] = value["sort_property"]
     out["sortOrder"] = value["sort_order"]

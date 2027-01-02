@@ -16,13 +16,15 @@ class ServiceMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceMetadata:
     out: ServiceMetadata = {}  # type: ignore[typeddict-item]
     if data.get("UserDetails") is not None:
         import capo_transfer.types.user_details
 
-        out["user_details"] = capo_transfer.types.user_details.deserialize_aws_json_1_1(
-            data["UserDetails"]
+        out["user_details"] = (
+            capo_transfer.types.user_details._deserialize_aws_json_1_1(
+                data["UserDetails"]
+            )
         )
     else:
         raise DeserializationError("ServiceMetadata.user_details required")

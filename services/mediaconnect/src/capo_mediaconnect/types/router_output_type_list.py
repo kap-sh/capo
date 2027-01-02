@@ -11,10 +11,10 @@ RouterOutputTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouterOutputTypeList) -> list:
+def _serialize_json(value: RouterOutputTypeList) -> list:
     import capo_mediaconnect.types.router_output_type
 
     out: list = []
     for item in value:
-        out.append(capo_mediaconnect.types.router_output_type.serialize_json(item))
+        out.append(capo_mediaconnect.types.router_output_type._serialize_json(item))
     return out

@@ -28,7 +28,7 @@ class TableFieldOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableFieldOption) -> dict:
+def _serialize_json(value: TableFieldOption) -> dict:
     out: dict = {}
     out["FieldId"] = value["field_id"]
     if "width" in value:
@@ -38,21 +38,21 @@ def serialize_json(value: TableFieldOption) -> dict:
     if "visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["Visibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["Visibility"] = capo_quicksight.types.visibility._serialize_json(
             value["visibility"]
         )
     if "url_styling" in value:
         import capo_quicksight.types.table_field_url_configuration
 
         out["URLStyling"] = (
-            capo_quicksight.types.table_field_url_configuration.serialize_json(
+            capo_quicksight.types.table_field_url_configuration._serialize_json(
                 value["url_styling"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TableFieldOption:
+def _deserialize_json(data: dict) -> TableFieldOption:
     out: TableFieldOption = {}  # type: ignore[typeddict-item]
     if data.get("FieldId") is not None:
         out["field_id"] = data["FieldId"]
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> TableFieldOption:
     if data.get("Visibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["visibility"] = capo_quicksight.types.visibility.deserialize_json(
+        out["visibility"] = capo_quicksight.types.visibility._deserialize_json(
             data["Visibility"]
         )
     if data.get("URLStyling") is not None:
         import capo_quicksight.types.table_field_url_configuration
 
         out["url_styling"] = (
-            capo_quicksight.types.table_field_url_configuration.deserialize_json(
+            capo_quicksight.types.table_field_url_configuration._deserialize_json(
                 data["URLStyling"]
             )
         )

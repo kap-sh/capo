@@ -16,13 +16,13 @@ class EnabledBaselineDriftStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnabledBaselineDriftStatusSummary:
+def _deserialize_json(data: dict) -> EnabledBaselineDriftStatusSummary:
     out: EnabledBaselineDriftStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("types") is not None:
         import capo_controltower.types.enabled_baseline_drift_types
 
         out["types"] = (
-            capo_controltower.types.enabled_baseline_drift_types.deserialize_json(
+            capo_controltower.types.enabled_baseline_drift_types._deserialize_json(
                 data["types"]
             )
         )

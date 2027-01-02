@@ -14,13 +14,13 @@ class ContextualMetadataSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContextualMetadataSettings) -> dict:
+def _serialize_json(value: ContextualMetadataSettings) -> dict:
     out: dict = {}
     out["outputName"] = value["output_name"]
     return out
 
 
-def deserialize_json(data: dict) -> ContextualMetadataSettings:
+def _deserialize_json(data: dict) -> ContextualMetadataSettings:
     out: ContextualMetadataSettings = {}  # type: ignore[typeddict-item]
     if data.get("outputName") is not None:
         out["output_name"] = data["outputName"]

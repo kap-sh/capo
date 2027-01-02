@@ -17,13 +17,13 @@ class DatasetEnrichmentEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DatasetEnrichmentEntry:
+def _deserialize_json(data: dict) -> DatasetEnrichmentEntry:
     out: DatasetEnrichmentEntry = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_iotsitewise.types.dataset_enrichment_status
 
         out["status"] = (
-            capo_iotsitewise.types.dataset_enrichment_status.deserialize_json(
+            capo_iotsitewise.types.dataset_enrichment_status._deserialize_json(
                 data["status"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> DatasetEnrichmentEntry:
     if data.get("lastEnrichedAt") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["last_enriched_at"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["last_enriched_at"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["lastEnrichedAt"]
         )
     return out

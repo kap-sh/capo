@@ -22,26 +22,26 @@ class ExternalSourcesRetrieveAndGenerateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExternalSourcesRetrieveAndGenerateConfiguration) -> dict:
+def _serialize_json(value: ExternalSourcesRetrieveAndGenerateConfiguration) -> dict:
     out: dict = {}
     out["modelArn"] = value["model_arn"]
     import capo_bedrock.types.external_sources
 
-    out["sources"] = capo_bedrock.types.external_sources.serialize_json(
+    out["sources"] = capo_bedrock.types.external_sources._serialize_json(
         value["sources"]
     )
     if "generation_configuration" in value:
         import capo_bedrock.types.external_sources_generation_configuration
 
         out["generationConfiguration"] = (
-            capo_bedrock.types.external_sources_generation_configuration.serialize_json(
+            capo_bedrock.types.external_sources_generation_configuration._serialize_json(
                 value["generation_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExternalSourcesRetrieveAndGenerateConfiguration:
+def _deserialize_json(data: dict) -> ExternalSourcesRetrieveAndGenerateConfiguration:
     out: ExternalSourcesRetrieveAndGenerateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("modelArn") is not None:
         out["model_arn"] = data["modelArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ExternalSourcesRetrieveAndGenerateConfigurat
     if data.get("sources") is not None:
         import capo_bedrock.types.external_sources
 
-        out["sources"] = capo_bedrock.types.external_sources.deserialize_json(
+        out["sources"] = capo_bedrock.types.external_sources._deserialize_json(
             data["sources"]
         )
     else:
@@ -59,28 +59,28 @@ def deserialize_json(data: dict) -> ExternalSourcesRetrieveAndGenerateConfigurat
         import capo_bedrock.types.external_sources_generation_configuration
 
         out["generation_configuration"] = (
-            capo_bedrock.types.external_sources_generation_configuration.deserialize_json(
+            capo_bedrock.types.external_sources_generation_configuration._deserialize_json(
                 data["generationConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: ExternalSourcesRetrieveAndGenerateConfiguration,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sources" in value:
         import capo_bedrock.types.external_sources
 
-        out["sources"] = capo_bedrock.types.external_sources.redact_sensitive(
+        out["sources"] = capo_bedrock.types.external_sources._redact_sensitive(
             value["sources"]
         )
     if "generation_configuration" in value:
         import capo_bedrock.types.external_sources_generation_configuration
 
         out["generation_configuration"] = (
-            capo_bedrock.types.external_sources_generation_configuration.redact_sensitive(
+            capo_bedrock.types.external_sources_generation_configuration._redact_sensitive(
                 value["generation_configuration"]
             )
         )

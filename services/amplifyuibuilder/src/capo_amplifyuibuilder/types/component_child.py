@@ -28,27 +28,29 @@ class ComponentChild(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComponentChild) -> dict:
+def _serialize_json(value: ComponentChild) -> dict:
     out: dict = {}
     out["componentType"] = value["component_type"]
     out["name"] = value["name"]
     import capo_amplifyuibuilder.types.component_properties
 
-    out["properties"] = capo_amplifyuibuilder.types.component_properties.serialize_json(
-        value["properties"]
+    out["properties"] = (
+        capo_amplifyuibuilder.types.component_properties._serialize_json(
+            value["properties"]
+        )
     )
     if "children" in value:
         import capo_amplifyuibuilder.types.component_child_list
 
         out["children"] = (
-            capo_amplifyuibuilder.types.component_child_list.serialize_json(
+            capo_amplifyuibuilder.types.component_child_list._serialize_json(
                 value["children"]
             )
         )
     if "events" in value:
         import capo_amplifyuibuilder.types.component_events
 
-        out["events"] = capo_amplifyuibuilder.types.component_events.serialize_json(
+        out["events"] = capo_amplifyuibuilder.types.component_events._serialize_json(
             value["events"]
         )
     if "source_id" in value:
@@ -56,7 +58,7 @@ def serialize_json(value: ComponentChild) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ComponentChild:
+def _deserialize_json(data: dict) -> ComponentChild:
     out: ComponentChild = {}  # type: ignore[typeddict-item]
     if data.get("componentType") is not None:
         out["component_type"] = data["componentType"]
@@ -70,7 +72,7 @@ def deserialize_json(data: dict) -> ComponentChild:
         import capo_amplifyuibuilder.types.component_properties
 
         out["properties"] = (
-            capo_amplifyuibuilder.types.component_properties.deserialize_json(
+            capo_amplifyuibuilder.types.component_properties._deserialize_json(
                 data["properties"]
             )
         )
@@ -80,14 +82,14 @@ def deserialize_json(data: dict) -> ComponentChild:
         import capo_amplifyuibuilder.types.component_child_list
 
         out["children"] = (
-            capo_amplifyuibuilder.types.component_child_list.deserialize_json(
+            capo_amplifyuibuilder.types.component_child_list._deserialize_json(
                 data["children"]
             )
         )
     if data.get("events") is not None:
         import capo_amplifyuibuilder.types.component_events
 
-        out["events"] = capo_amplifyuibuilder.types.component_events.deserialize_json(
+        out["events"] = capo_amplifyuibuilder.types.component_events._deserialize_json(
             data["events"]
         )
     if data.get("sourceId") is not None:

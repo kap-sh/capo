@@ -26,7 +26,7 @@ class ElasticsearchAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ElasticsearchAction) -> dict:
+def _serialize_json(value: ElasticsearchAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["endpoint"] = value["endpoint"]
@@ -36,7 +36,7 @@ def serialize_json(value: ElasticsearchAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ElasticsearchAction:
+def _deserialize_json(data: dict) -> ElasticsearchAction:
     out: ElasticsearchAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]

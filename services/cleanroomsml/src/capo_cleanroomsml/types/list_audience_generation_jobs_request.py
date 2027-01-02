@@ -25,6 +25,6 @@ class ListAudienceGenerationJobsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAudienceGenerationJobsRequest) -> dict:
+def _serialize_json(value: ListAudienceGenerationJobsRequest) -> dict:
     out: dict = {}
     return out

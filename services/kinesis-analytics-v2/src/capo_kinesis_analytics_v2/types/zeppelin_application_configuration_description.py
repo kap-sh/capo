@@ -31,13 +31,15 @@ class ZeppelinApplicationConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ZeppelinApplicationConfigurationDescription:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> ZeppelinApplicationConfigurationDescription:
     out: ZeppelinApplicationConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("MonitoringConfigurationDescription") is not None:
         import capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_description
 
         out["monitoring_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.zeppelin_monitoring_configuration_description._deserialize_aws_json_1_1(
                 data["MonitoringConfigurationDescription"]
             )
         )
@@ -49,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> ZeppelinApplicationConfigurationDesc
         import capo_kinesis_analytics_v2.types.catalog_configuration_description
 
         out["catalog_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.catalog_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.catalog_configuration_description._deserialize_aws_json_1_1(
                 data["CatalogConfigurationDescription"]
             )
         )
@@ -57,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> ZeppelinApplicationConfigurationDesc
         import capo_kinesis_analytics_v2.types.deploy_as_application_configuration_description
 
         out["deploy_as_application_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.deploy_as_application_configuration_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.deploy_as_application_configuration_description._deserialize_aws_json_1_1(
                 data["DeployAsApplicationConfigurationDescription"]
             )
         )
@@ -65,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> ZeppelinApplicationConfigurationDesc
         import capo_kinesis_analytics_v2.types.custom_artifacts_configuration_description_list
 
         out["custom_artifacts_configuration_description"] = (
-            capo_kinesis_analytics_v2.types.custom_artifacts_configuration_description_list.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.custom_artifacts_configuration_description_list._deserialize_aws_json_1_1(
                 data["CustomArtifactsConfigurationDescription"]
             )
         )

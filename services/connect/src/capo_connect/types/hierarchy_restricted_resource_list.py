@@ -11,9 +11,9 @@ HierarchyRestrictedResourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyRestrictedResourceList) -> list:
+def _serialize_json(value: HierarchyRestrictedResourceList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> HierarchyRestrictedResourceList:
+def _deserialize_json(data: list) -> HierarchyRestrictedResourceList:
     return [item for item in data if item is not None]

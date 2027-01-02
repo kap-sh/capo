@@ -21,13 +21,13 @@ class ListMemoriesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListMemoriesOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListMemoriesOutput:
     out: ListMemoriesOutput = {}  # type: ignore[typeddict-item]
     if data.get("memories") is not None:
         import capo_opensearchmemory.types.memory_list_summary_list
 
         out["memories"] = (
-            capo_opensearchmemory.types.memory_list_summary_list.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.memory_list_summary_list._deserialize_aws_json_1_0(
                 data["memories"]
             )
         )

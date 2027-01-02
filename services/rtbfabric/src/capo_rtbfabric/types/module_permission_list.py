@@ -11,12 +11,12 @@ ModulePermissionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ModulePermissionList:
+def _deserialize_json(data: list) -> ModulePermissionList:
     import capo_rtbfabric.types.module_permission
 
     out: ModulePermissionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rtbfabric.types.module_permission.deserialize_json(item))
+        out.append(capo_rtbfabric.types.module_permission._deserialize_json(item))
     return out

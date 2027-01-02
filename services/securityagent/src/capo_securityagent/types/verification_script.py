@@ -22,7 +22,7 @@ class VerificationScript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerificationScript:
+def _deserialize_json(data: dict) -> VerificationScript:
     out: VerificationScript = {}  # type: ignore[typeddict-item]
     if data.get("scriptType") is not None:
         out["script_type"] = data["scriptType"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> VerificationScript:
         import capo_securityagent.types.verification_script_env_var_list
 
         out["env_vars"] = (
-            capo_securityagent.types.verification_script_env_var_list.deserialize_json(
+            capo_securityagent.types.verification_script_env_var_list._deserialize_json(
                 data["envVars"]
             )
         )

@@ -31,13 +31,13 @@ class OverrideConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OverrideConfiguration) -> dict:
+def _serialize_json(value: OverrideConfiguration) -> dict:
     out: dict = {}
     if "document" in value:
         import capo_bedrock_data_automation.types.document_override_configuration
 
         out["document"] = (
-            capo_bedrock_data_automation.types.document_override_configuration.serialize_json(
+            capo_bedrock_data_automation.types.document_override_configuration._serialize_json(
                 value["document"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: OverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.image_override_configuration
 
         out["image"] = (
-            capo_bedrock_data_automation.types.image_override_configuration.serialize_json(
+            capo_bedrock_data_automation.types.image_override_configuration._serialize_json(
                 value["image"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: OverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.video_override_configuration
 
         out["video"] = (
-            capo_bedrock_data_automation.types.video_override_configuration.serialize_json(
+            capo_bedrock_data_automation.types.video_override_configuration._serialize_json(
                 value["video"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: OverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.audio_override_configuration
 
         out["audio"] = (
-            capo_bedrock_data_automation.types.audio_override_configuration.serialize_json(
+            capo_bedrock_data_automation.types.audio_override_configuration._serialize_json(
                 value["audio"]
             )
         )
@@ -69,20 +69,20 @@ def serialize_json(value: OverrideConfiguration) -> dict:
         import capo_bedrock_data_automation.types.modality_routing_configuration
 
         out["modalityRouting"] = (
-            capo_bedrock_data_automation.types.modality_routing_configuration.serialize_json(
+            capo_bedrock_data_automation.types.modality_routing_configuration._serialize_json(
                 value["modality_routing"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OverrideConfiguration:
+def _deserialize_json(data: dict) -> OverrideConfiguration:
     out: OverrideConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("document") is not None:
         import capo_bedrock_data_automation.types.document_override_configuration
 
         out["document"] = (
-            capo_bedrock_data_automation.types.document_override_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.document_override_configuration._deserialize_json(
                 data["document"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> OverrideConfiguration:
         import capo_bedrock_data_automation.types.image_override_configuration
 
         out["image"] = (
-            capo_bedrock_data_automation.types.image_override_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.image_override_configuration._deserialize_json(
                 data["image"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> OverrideConfiguration:
         import capo_bedrock_data_automation.types.video_override_configuration
 
         out["video"] = (
-            capo_bedrock_data_automation.types.video_override_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.video_override_configuration._deserialize_json(
                 data["video"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> OverrideConfiguration:
         import capo_bedrock_data_automation.types.audio_override_configuration
 
         out["audio"] = (
-            capo_bedrock_data_automation.types.audio_override_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.audio_override_configuration._deserialize_json(
                 data["audio"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> OverrideConfiguration:
         import capo_bedrock_data_automation.types.modality_routing_configuration
 
         out["modality_routing"] = (
-            capo_bedrock_data_automation.types.modality_routing_configuration.deserialize_json(
+            capo_bedrock_data_automation.types.modality_routing_configuration._deserialize_json(
                 data["modalityRouting"]
             )
         )

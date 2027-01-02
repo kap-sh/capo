@@ -25,7 +25,7 @@ class PolicyVersion(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PolicyVersion:
+def _deserialize_query(el: Element) -> PolicyVersion:
     out: PolicyVersion = {}  # type: ignore[typeddict-item]
     child_document = el.find("Document")
     if child_document is not None:
@@ -44,7 +44,7 @@ def deserialize_query(el: Element) -> PolicyVersion:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     return out

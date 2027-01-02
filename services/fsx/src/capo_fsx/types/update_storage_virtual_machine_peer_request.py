@@ -33,7 +33,7 @@ class UpdateStorageVirtualMachinePeerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStorageVirtualMachinePeerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateStorageVirtualMachinePeerRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: UpdateStorageVirtualMachinePeerRequest) -> dic
         import capo_fsx.types.storage_virtual_machine_peer_applications
 
         out["Applications"] = (
-            capo_fsx.types.storage_virtual_machine_peer_applications.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_applications._serialize_aws_json_1_1(
                 value["applications"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_aws_json_1_1(value: UpdateStorageVirtualMachinePeerRequest) -> dic
         import capo_fsx.types.storage_virtual_machine_peer_update_state
 
         out["State"] = (
-            capo_fsx.types.storage_virtual_machine_peer_update_state.serialize_aws_json_1_1(
+            capo_fsx.types.storage_virtual_machine_peer_update_state._serialize_aws_json_1_1(
                 value["state"]
             )
         )

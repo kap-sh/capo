@@ -14,14 +14,14 @@ class ServiceConnectTlsCertificateAuthority(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ServiceConnectTlsCertificateAuthority) -> dict:
+def _serialize_aws_json_1_1(value: ServiceConnectTlsCertificateAuthority) -> dict:
     out: dict = {}
     if "aws_pca_authority_arn" in value:
         out["awsPcaAuthorityArn"] = value["aws_pca_authority_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceConnectTlsCertificateAuthority:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceConnectTlsCertificateAuthority:
     out: ServiceConnectTlsCertificateAuthority = {}  # type: ignore[typeddict-item]
     if data.get("awsPcaAuthorityArn") is not None:
         out["aws_pca_authority_arn"] = data["awsPcaAuthorityArn"]

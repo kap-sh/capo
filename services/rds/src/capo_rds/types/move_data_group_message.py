@@ -22,7 +22,7 @@ class MoveDataGroupMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: MoveDataGroupMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -31,7 +31,7 @@ def serialize_query(
     )
     import capo_rds.types.move_data_group_operation
 
-    capo_rds.types.move_data_group_operation.serialize_query(
+    capo_rds.types.move_data_group_operation._serialize_query(
         value["move_operation"], pairs, f"{key_prefix}MoveOperation"
     )
     if "target_db_cluster_identifier" in value:

@@ -6,5 +6,5 @@ AttachmentHashType: TypeAlias = Literal["Sha256",]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> AttachmentHashType:
+def _deserialize_aws_json_1_1(data: str) -> AttachmentHashType:
     return cast(AttachmentHashType, data)

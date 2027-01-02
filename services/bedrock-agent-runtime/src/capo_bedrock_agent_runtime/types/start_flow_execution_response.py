@@ -16,7 +16,7 @@ class StartFlowExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartFlowExecutionResponse:
+def _deserialize_json(data: dict) -> StartFlowExecutionResponse:
     out: StartFlowExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:
         out["execution_arn"] = data["executionArn"]

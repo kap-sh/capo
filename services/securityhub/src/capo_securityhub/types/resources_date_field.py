@@ -9,9 +9,9 @@ ResourcesDateField: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesDateField) -> str:
+def _serialize_json(value: ResourcesDateField) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ResourcesDateField:
+def _deserialize_json(data: str) -> ResourcesDateField:
     return cast(ResourcesDateField, data)

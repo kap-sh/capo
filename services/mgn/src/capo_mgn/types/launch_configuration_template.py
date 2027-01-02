@@ -77,7 +77,7 @@ class LaunchConfigurationTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
+def _deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     out: LaunchConfigurationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("launchConfigurationTemplateID") is not None:
         out["launch_configuration_template_id"] = data["launchConfigurationTemplateID"]
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
         import capo_mgn.types.post_launch_actions
 
         out["post_launch_actions"] = (
-            capo_mgn.types.post_launch_actions.deserialize_json(
+            capo_mgn.types.post_launch_actions._deserialize_json(
                 data["postLaunchActions"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     if data.get("tags") is not None:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_mgn.types.tags_map._deserialize_json(data["tags"])
     if data.get("ec2LaunchTemplateID") is not None:
         out["ec2_launch_template_id"] = data["ec2LaunchTemplateID"]
     if data.get("launchDisposition") is not None:
@@ -120,7 +120,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     if data.get("licensing") is not None:
         import capo_mgn.types.licensing
 
-        out["licensing"] = capo_mgn.types.licensing.deserialize_json(data["licensing"])
+        out["licensing"] = capo_mgn.types.licensing._deserialize_json(data["licensing"])
     if data.get("bootMode") is not None:
         out["boot_mode"] = data["bootMode"]
     if data.get("smallVolumeMaxSize") is not None:
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
         import capo_mgn.types.launch_template_disk_conf
 
         out["small_volume_conf"] = (
-            capo_mgn.types.launch_template_disk_conf.deserialize_json(
+            capo_mgn.types.launch_template_disk_conf._deserialize_json(
                 data["smallVolumeConf"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
         import capo_mgn.types.launch_template_disk_conf
 
         out["large_volume_conf"] = (
-            capo_mgn.types.launch_template_disk_conf.deserialize_json(
+            capo_mgn.types.launch_template_disk_conf._deserialize_json(
                 data["largeVolumeConf"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_json(data: dict) -> LaunchConfigurationTemplate:
     return out
 
 
-def redact_sensitive(value: LaunchConfigurationTemplate) -> dict[str, Any]:
+def _redact_sensitive(value: LaunchConfigurationTemplate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

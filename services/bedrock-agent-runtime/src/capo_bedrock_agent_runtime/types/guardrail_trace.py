@@ -31,13 +31,13 @@ class GuardrailTrace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailTrace:
+def _deserialize_json(data: dict) -> GuardrailTrace:
     out: GuardrailTrace = {}  # type: ignore[typeddict-item]
     if data.get("action") is not None:
         import capo_bedrock_agent_runtime.types.guardrail_action
 
         out["action"] = (
-            capo_bedrock_agent_runtime.types.guardrail_action.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_action._deserialize_json(
                 data["action"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> GuardrailTrace:
         import capo_bedrock_agent_runtime.types.guardrail_assessment_list
 
         out["input_assessments"] = (
-            capo_bedrock_agent_runtime.types.guardrail_assessment_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_assessment_list._deserialize_json(
                 data["inputAssessments"]
             )
         )
@@ -55,14 +55,14 @@ def deserialize_json(data: dict) -> GuardrailTrace:
         import capo_bedrock_agent_runtime.types.guardrail_assessment_list
 
         out["output_assessments"] = (
-            capo_bedrock_agent_runtime.types.guardrail_assessment_list.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_assessment_list._deserialize_json(
                 data["outputAssessments"]
             )
         )
     if data.get("metadata") is not None:
         import capo_bedrock_agent_runtime.types.metadata
 
-        out["metadata"] = capo_bedrock_agent_runtime.types.metadata.deserialize_json(
+        out["metadata"] = capo_bedrock_agent_runtime.types.metadata._deserialize_json(
             data["metadata"]
         )
     return out

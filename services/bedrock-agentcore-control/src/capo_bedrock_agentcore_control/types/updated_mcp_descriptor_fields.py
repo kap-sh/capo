@@ -21,13 +21,13 @@ class UpdatedMcpDescriptorFields(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatedMcpDescriptorFields) -> dict:
+def _serialize_json(value: UpdatedMcpDescriptorFields) -> dict:
     out: dict = {}
     if "server" in value:
         import capo_bedrock_agentcore_control.types.updated_server_definition
 
         out["server"] = (
-            capo_bedrock_agentcore_control.types.updated_server_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_server_definition._serialize_json(
                 value["server"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdatedMcpDescriptorFields) -> dict:
         import capo_bedrock_agentcore_control.types.updated_tools_definition
 
         out["tools"] = (
-            capo_bedrock_agentcore_control.types.updated_tools_definition.serialize_json(
+            capo_bedrock_agentcore_control.types.updated_tools_definition._serialize_json(
                 value["tools"]
             )
         )

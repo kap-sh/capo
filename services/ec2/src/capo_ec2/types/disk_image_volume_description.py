@@ -19,7 +19,7 @@ class DiskImageVolumeDescription(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DiskImageVolumeDescription:
+def _deserialize_ec2_query(el: Element) -> DiskImageVolumeDescription:
     out: DiskImageVolumeDescription = {}  # type: ignore[typeddict-item]
     child_id = el.find("id")
     if child_id is not None:

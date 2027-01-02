@@ -10,6 +10,6 @@ class DeregisterTypeOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeregisterTypeOutput:
+def _deserialize_query(el: Element) -> DeregisterTypeOutput:
     out: DeregisterTypeOutput = {}  # type: ignore[typeddict-item]
     return out

@@ -16,7 +16,7 @@ class EpochLockingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EpochLockingSettings) -> dict:
+def _serialize_json(value: EpochLockingSettings) -> dict:
     out: dict = {}
     if "custom_epoch" in value:
         out["customEpoch"] = value["custom_epoch"]
@@ -25,7 +25,7 @@ def serialize_json(value: EpochLockingSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EpochLockingSettings:
+def _deserialize_json(data: dict) -> EpochLockingSettings:
     out: EpochLockingSettings = {}  # type: ignore[typeddict-item]
     if data.get("customEpoch") is not None:
         out["custom_epoch"] = data["customEpoch"]

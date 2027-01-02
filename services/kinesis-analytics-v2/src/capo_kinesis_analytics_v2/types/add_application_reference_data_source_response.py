@@ -26,7 +26,7 @@ class AddApplicationReferenceDataSourceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AddApplicationReferenceDataSourceResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AddApplicationReferenceDataSourceResponse:
     out: AddApplicationReferenceDataSourceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationARN") is not None:
         out["application_arn"] = data["ApplicationARN"]
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> AddApplicationReferenceDataSourceRes
         import capo_kinesis_analytics_v2.types.reference_data_source_descriptions
 
         out["reference_data_source_descriptions"] = (
-            capo_kinesis_analytics_v2.types.reference_data_source_descriptions.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.reference_data_source_descriptions._deserialize_aws_json_1_1(
                 data["ReferenceDataSourceDescriptions"]
             )
         )

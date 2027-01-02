@@ -37,7 +37,7 @@ class FleetEbsBlockDeviceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetEbsBlockDeviceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -65,13 +65,13 @@ def serialize_ec2_query(
     if "volume_type" in value:
         import capo_ec2.types.volume_type
 
-        capo_ec2.types.volume_type.serialize_ec2_query(
+        capo_ec2.types.volume_type._serialize_ec2_query(
             value["volume_type"], pairs, f"{key_prefix}VolumeType"
         )
     if "multi_availability_zone_configuration" in value:
         import capo_ec2.types.multi_availability_zone_volume_configuration_request
 
-        capo_ec2.types.multi_availability_zone_volume_configuration_request.serialize_ec2_query(
+        capo_ec2.types.multi_availability_zone_volume_configuration_request._serialize_ec2_query(
             value["multi_availability_zone_configuration"],
             pairs,
             f"{key_prefix}MultiAvailabilityZoneConfiguration",

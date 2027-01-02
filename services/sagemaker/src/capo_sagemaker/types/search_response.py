@@ -20,13 +20,13 @@ class SearchResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchResponse:
     out: SearchResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_sagemaker.types.search_results_list
 
         out["results"] = (
-            capo_sagemaker.types.search_results_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.search_results_list._deserialize_aws_json_1_1(
                 data["Results"]
             )
         )
@@ -35,18 +35,18 @@ def deserialize_aws_json_1_1(data: dict) -> SearchResponse:
     if data.get("TotalHits") is not None:
         import capo_sagemaker.types.total_hits
 
-        out["total_hits"] = capo_sagemaker.types.total_hits.deserialize_aws_json_1_1(
+        out["total_hits"] = capo_sagemaker.types.total_hits._deserialize_aws_json_1_1(
             data["TotalHits"]
         )
     return out
 
 
-def redact_sensitive(value: SearchResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "results" in value:
         import capo_sagemaker.types.search_results_list
 
-        out["results"] = capo_sagemaker.types.search_results_list.redact_sensitive(
+        out["results"] = capo_sagemaker.types.search_results_list._redact_sensitive(
             value["results"]
         )
     return out

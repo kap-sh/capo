@@ -44,13 +44,13 @@ class OutputGroupSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OutputGroupSettings) -> dict:
+def _serialize_json(value: OutputGroupSettings) -> dict:
     out: dict = {}
     if "cmaf_group_settings" in value:
         import capo_mediaconvert.types.cmaf_group_settings
 
         out["cmafGroupSettings"] = (
-            capo_mediaconvert.types.cmaf_group_settings.serialize_json(
+            capo_mediaconvert.types.cmaf_group_settings._serialize_json(
                 value["cmaf_group_settings"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_json(value: OutputGroupSettings) -> dict:
         import capo_mediaconvert.types.dash_iso_group_settings
 
         out["dashIsoGroupSettings"] = (
-            capo_mediaconvert.types.dash_iso_group_settings.serialize_json(
+            capo_mediaconvert.types.dash_iso_group_settings._serialize_json(
                 value["dash_iso_group_settings"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_json(value: OutputGroupSettings) -> dict:
         import capo_mediaconvert.types.file_group_settings
 
         out["fileGroupSettings"] = (
-            capo_mediaconvert.types.file_group_settings.serialize_json(
+            capo_mediaconvert.types.file_group_settings._serialize_json(
                 value["file_group_settings"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: OutputGroupSettings) -> dict:
         import capo_mediaconvert.types.hls_group_settings
 
         out["hlsGroupSettings"] = (
-            capo_mediaconvert.types.hls_group_settings.serialize_json(
+            capo_mediaconvert.types.hls_group_settings._serialize_json(
                 value["hls_group_settings"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_json(value: OutputGroupSettings) -> dict:
         import capo_mediaconvert.types.ms_smooth_group_settings
 
         out["msSmoothGroupSettings"] = (
-            capo_mediaconvert.types.ms_smooth_group_settings.serialize_json(
+            capo_mediaconvert.types.ms_smooth_group_settings._serialize_json(
                 value["ms_smooth_group_settings"]
             )
         )
@@ -90,26 +90,26 @@ def serialize_json(value: OutputGroupSettings) -> dict:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["perFrameMetrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.serialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._serialize_json(
                 value["per_frame_metrics"]
             )
         )
     if "type" in value:
         import capo_mediaconvert.types.output_group_type
 
-        out["type"] = capo_mediaconvert.types.output_group_type.serialize_json(
+        out["type"] = capo_mediaconvert.types.output_group_type._serialize_json(
             value["type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OutputGroupSettings:
+def _deserialize_json(data: dict) -> OutputGroupSettings:
     out: OutputGroupSettings = {}  # type: ignore[typeddict-item]
     if data.get("cmafGroupSettings") is not None:
         import capo_mediaconvert.types.cmaf_group_settings
 
         out["cmaf_group_settings"] = (
-            capo_mediaconvert.types.cmaf_group_settings.deserialize_json(
+            capo_mediaconvert.types.cmaf_group_settings._deserialize_json(
                 data["cmafGroupSettings"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> OutputGroupSettings:
         import capo_mediaconvert.types.dash_iso_group_settings
 
         out["dash_iso_group_settings"] = (
-            capo_mediaconvert.types.dash_iso_group_settings.deserialize_json(
+            capo_mediaconvert.types.dash_iso_group_settings._deserialize_json(
                 data["dashIsoGroupSettings"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> OutputGroupSettings:
         import capo_mediaconvert.types.file_group_settings
 
         out["file_group_settings"] = (
-            capo_mediaconvert.types.file_group_settings.deserialize_json(
+            capo_mediaconvert.types.file_group_settings._deserialize_json(
                 data["fileGroupSettings"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> OutputGroupSettings:
         import capo_mediaconvert.types.hls_group_settings
 
         out["hls_group_settings"] = (
-            capo_mediaconvert.types.hls_group_settings.deserialize_json(
+            capo_mediaconvert.types.hls_group_settings._deserialize_json(
                 data["hlsGroupSettings"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> OutputGroupSettings:
         import capo_mediaconvert.types.ms_smooth_group_settings
 
         out["ms_smooth_group_settings"] = (
-            capo_mediaconvert.types.ms_smooth_group_settings.deserialize_json(
+            capo_mediaconvert.types.ms_smooth_group_settings._deserialize_json(
                 data["msSmoothGroupSettings"]
             )
         )
@@ -149,14 +149,14 @@ def deserialize_json(data: dict) -> OutputGroupSettings:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["per_frame_metrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._deserialize_json(
                 data["perFrameMetrics"]
             )
         )
     if data.get("type") is not None:
         import capo_mediaconvert.types.output_group_type
 
-        out["type"] = capo_mediaconvert.types.output_group_type.deserialize_json(
+        out["type"] = capo_mediaconvert.types.output_group_type._deserialize_json(
             data["type"]
         )
     return out

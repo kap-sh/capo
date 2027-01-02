@@ -27,38 +27,38 @@ class SliPeriods(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SliPeriods) -> dict:
+def _serialize_cbor(value: SliPeriods) -> dict:
     out: dict = {}
     if "period_minutes" in value:
         out["periodMinutes"] = value["period_minutes"]
     import capo_cloudwatchomni.types.alert_rule_query
 
-    out["query"] = capo_cloudwatchomni.types.alert_rule_query.serialize_cbor(
+    out["query"] = capo_cloudwatchomni.types.alert_rule_query._serialize_cbor(
         value["query"]
     )
     if "good" in value:
         import capo_cloudwatchomni.types.sli_period_condition
 
-        out["good"] = capo_cloudwatchomni.types.sli_period_condition.serialize_cbor(
+        out["good"] = capo_cloudwatchomni.types.sli_period_condition._serialize_cbor(
             value["good"]
         )
     if "bad" in value:
         import capo_cloudwatchomni.types.sli_period_condition
 
-        out["bad"] = capo_cloudwatchomni.types.sli_period_condition.serialize_cbor(
+        out["bad"] = capo_cloudwatchomni.types.sli_period_condition._serialize_cbor(
             value["bad"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> SliPeriods:
+def _deserialize_cbor(data: dict) -> SliPeriods:
     out: SliPeriods = {}  # type: ignore[typeddict-item]
     if data.get("periodMinutes") is not None:
         out["period_minutes"] = data["periodMinutes"]
     if data.get("query") is not None:
         import capo_cloudwatchomni.types.alert_rule_query
 
-        out["query"] = capo_cloudwatchomni.types.alert_rule_query.deserialize_cbor(
+        out["query"] = capo_cloudwatchomni.types.alert_rule_query._deserialize_cbor(
             data["query"]
         )
     else:
@@ -66,13 +66,13 @@ def deserialize_cbor(data: dict) -> SliPeriods:
     if data.get("good") is not None:
         import capo_cloudwatchomni.types.sli_period_condition
 
-        out["good"] = capo_cloudwatchomni.types.sli_period_condition.deserialize_cbor(
+        out["good"] = capo_cloudwatchomni.types.sli_period_condition._deserialize_cbor(
             data["good"]
         )
     if data.get("bad") is not None:
         import capo_cloudwatchomni.types.sli_period_condition
 
-        out["bad"] = capo_cloudwatchomni.types.sli_period_condition.deserialize_cbor(
+        out["bad"] = capo_cloudwatchomni.types.sli_period_condition._deserialize_cbor(
             data["bad"]
         )
     return out

@@ -16,7 +16,7 @@ class PutRetentionPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRetentionPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutRetentionPolicyRequest) -> dict:
     out: dict = {}
     out["logGroupName"] = value["log_group_name"]
     out["retentionInDays"] = value["retention_in_days"]

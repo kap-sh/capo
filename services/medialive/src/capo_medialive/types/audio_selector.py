@@ -19,7 +19,7 @@ class AudioSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSelector) -> dict:
+def _serialize_json(value: AudioSelector) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -27,14 +27,14 @@ def serialize_json(value: AudioSelector) -> dict:
         import capo_medialive.types.audio_selector_settings
 
         out["selectorSettings"] = (
-            capo_medialive.types.audio_selector_settings.serialize_json(
+            capo_medialive.types.audio_selector_settings._serialize_json(
                 value["selector_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioSelector:
+def _deserialize_json(data: dict) -> AudioSelector:
     out: AudioSelector = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AudioSelector:
         import capo_medialive.types.audio_selector_settings
 
         out["selector_settings"] = (
-            capo_medialive.types.audio_selector_settings.deserialize_json(
+            capo_medialive.types.audio_selector_settings._deserialize_json(
                 data["selectorSettings"]
             )
         )

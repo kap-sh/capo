@@ -11,7 +11,7 @@ LoadBalancerTlsCertificateSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LoadBalancerTlsCertificateSummaryList:
+def _deserialize_aws_json_1_1(data: list) -> LoadBalancerTlsCertificateSummaryList:
     import capo_lightsail.types.load_balancer_tls_certificate_summary
 
     out: LoadBalancerTlsCertificateSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LoadBalancerTlsCertificateSummaryLis
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.load_balancer_tls_certificate_summary.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_summary._deserialize_aws_json_1_1(
                 item
             )
         )

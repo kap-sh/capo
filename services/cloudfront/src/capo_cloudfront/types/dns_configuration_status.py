@@ -12,9 +12,9 @@ DnsConfigurationStatus: TypeAlias = Literal[
 
 
 # --- restXml ser/de ---
-def from_xml_text(text: str) -> DnsConfigurationStatus:
+def _from_xml_text(text: str) -> DnsConfigurationStatus:
     return cast(DnsConfigurationStatus, text)
 
 
-def deserialize_xml(el: Element) -> DnsConfigurationStatus:
-    return from_xml_text(el.text or "")
+def _deserialize_xml(el: Element) -> DnsConfigurationStatus:
+    return _from_xml_text(el.text or "")

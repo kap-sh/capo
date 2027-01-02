@@ -19,13 +19,13 @@ class ListComponentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListComponentsResponse:
+def _deserialize_json(data: dict) -> ListComponentsResponse:
     out: ListComponentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("componentSummaries") is not None:
         import capo_iottwinmaker.types.component_summaries
 
         out["component_summaries"] = (
-            capo_iottwinmaker.types.component_summaries.deserialize_json(
+            capo_iottwinmaker.types.component_summaries._deserialize_json(
                 data["componentSummaries"]
             )
         )

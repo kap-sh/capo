@@ -13,20 +13,20 @@ MinimumEngineVersionPerAllowedValueList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MinimumEngineVersionPerAllowedValueList:
+def _deserialize_query(el: Element) -> MinimumEngineVersionPerAllowedValueList:
     import capo_rds.types.minimum_engine_version_per_allowed_value
 
     out: MinimumEngineVersionPerAllowedValueList = []
     for child in el.findall("MinimumEngineVersionPerAllowedValue"):
         out.append(
-            capo_rds.types.minimum_engine_version_per_allowed_value.deserialize_query(
+            capo_rds.types.minimum_engine_version_per_allowed_value._deserialize_query(
                 child
             )
         )
     return out
 
 
-def deserialize_query_flat(
+def _deserialize_query_flat(
     parent: Element, tag: str
 ) -> MinimumEngineVersionPerAllowedValueList:
     import capo_rds.types.minimum_engine_version_per_allowed_value
@@ -34,7 +34,7 @@ def deserialize_query_flat(
     out: MinimumEngineVersionPerAllowedValueList = []
     for child in parent.findall(tag):
         out.append(
-            capo_rds.types.minimum_engine_version_per_allowed_value.deserialize_query(
+            capo_rds.types.minimum_engine_version_per_allowed_value._deserialize_query(
                 child
             )
         )

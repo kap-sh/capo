@@ -29,7 +29,7 @@ class RecommendationData(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationData:
+def _deserialize_json(data: dict) -> RecommendationData:
     out: RecommendationData = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> RecommendationData:
     if data.get("document") is not None:
         import capo_qconnect.types.document
 
-        out["document"] = capo_qconnect.types.document.deserialize_json(
+        out["document"] = capo_qconnect.types.document._deserialize_json(
             data["document"]
         )
     if data.get("relevanceScore") is not None:
@@ -52,20 +52,20 @@ def deserialize_json(data: dict) -> RecommendationData:
     if data.get("data") is not None:
         import capo_qconnect.types.data_summary
 
-        out["data"] = capo_qconnect.types.data_summary.deserialize_json(data["data"])
+        out["data"] = capo_qconnect.types.data_summary._deserialize_json(data["data"])
     return out
 
 
-def redact_sensitive(value: RecommendationData) -> dict[str, Any]:
+def _redact_sensitive(value: RecommendationData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         import capo_qconnect.types.document
 
-        out["document"] = capo_qconnect.types.document.redact_sensitive(
+        out["document"] = capo_qconnect.types.document._redact_sensitive(
             value["document"]
         )
     if "data" in value:
         import capo_qconnect.types.data_summary
 
-        out["data"] = capo_qconnect.types.data_summary.redact_sensitive(value["data"])
+        out["data"] = capo_qconnect.types.data_summary._redact_sensitive(value["data"])
     return out

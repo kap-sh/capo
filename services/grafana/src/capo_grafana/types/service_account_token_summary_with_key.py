@@ -18,7 +18,7 @@ class ServiceAccountTokenSummaryWithKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ServiceAccountTokenSummaryWithKey:
+def _deserialize_json(data: dict) -> ServiceAccountTokenSummaryWithKey:
     out: ServiceAccountTokenSummaryWithKey = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> ServiceAccountTokenSummaryWithKey:
     return out
 
 
-def redact_sensitive(value: ServiceAccountTokenSummaryWithKey) -> dict[str, Any]:
+def _redact_sensitive(value: ServiceAccountTokenSummaryWithKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"

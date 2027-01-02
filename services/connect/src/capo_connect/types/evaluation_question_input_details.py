@@ -16,13 +16,13 @@ class EvaluationQuestionInputDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EvaluationQuestionInputDetails:
+def _deserialize_json(data: dict) -> EvaluationQuestionInputDetails:
     out: EvaluationQuestionInputDetails = {}  # type: ignore[typeddict-item]
     if data.get("TranscriptType") is not None:
         import capo_connect.types.evaluation_transcript_type
 
         out["transcript_type"] = (
-            capo_connect.types.evaluation_transcript_type.deserialize_json(
+            capo_connect.types.evaluation_transcript_type._deserialize_json(
                 data["TranscriptType"]
             )
         )

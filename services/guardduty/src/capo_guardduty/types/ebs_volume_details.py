@@ -20,13 +20,13 @@ class EbsVolumeDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EbsVolumeDetails:
+def _deserialize_json(data: dict) -> EbsVolumeDetails:
     out: EbsVolumeDetails = {}  # type: ignore[typeddict-item]
     if data.get("scannedVolumeDetails") is not None:
         import capo_guardduty.types.volume_details
 
         out["scanned_volume_details"] = (
-            capo_guardduty.types.volume_details.deserialize_json(
+            capo_guardduty.types.volume_details._deserialize_json(
                 data["scannedVolumeDetails"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> EbsVolumeDetails:
         import capo_guardduty.types.volume_details
 
         out["skipped_volume_details"] = (
-            capo_guardduty.types.volume_details.deserialize_json(
+            capo_guardduty.types.volume_details._deserialize_json(
                 data["skippedVolumeDetails"]
             )
         )

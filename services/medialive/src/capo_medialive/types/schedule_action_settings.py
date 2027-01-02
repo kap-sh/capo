@@ -96,13 +96,13 @@ class ScheduleActionSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScheduleActionSettings) -> dict:
+def _serialize_json(value: ScheduleActionSettings) -> dict:
     out: dict = {}
     if "hls_id3_segment_tagging_settings" in value:
         import capo_medialive.types.hls_id3_segment_tagging_schedule_action_settings
 
         out["hlsId3SegmentTaggingSettings"] = (
-            capo_medialive.types.hls_id3_segment_tagging_schedule_action_settings.serialize_json(
+            capo_medialive.types.hls_id3_segment_tagging_schedule_action_settings._serialize_json(
                 value["hls_id3_segment_tagging_settings"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.hls_timed_metadata_schedule_action_settings
 
         out["hlsTimedMetadataSettings"] = (
-            capo_medialive.types.hls_timed_metadata_schedule_action_settings.serialize_json(
+            capo_medialive.types.hls_timed_metadata_schedule_action_settings._serialize_json(
                 value["hls_timed_metadata_settings"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.input_prepare_schedule_action_settings
 
         out["inputPrepareSettings"] = (
-            capo_medialive.types.input_prepare_schedule_action_settings.serialize_json(
+            capo_medialive.types.input_prepare_schedule_action_settings._serialize_json(
                 value["input_prepare_settings"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.input_switch_schedule_action_settings
 
         out["inputSwitchSettings"] = (
-            capo_medialive.types.input_switch_schedule_action_settings.serialize_json(
+            capo_medialive.types.input_switch_schedule_action_settings._serialize_json(
                 value["input_switch_settings"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.motion_graphics_activate_schedule_action_settings
 
         out["motionGraphicsImageActivateSettings"] = (
-            capo_medialive.types.motion_graphics_activate_schedule_action_settings.serialize_json(
+            capo_medialive.types.motion_graphics_activate_schedule_action_settings._serialize_json(
                 value["motion_graphics_image_activate_settings"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.motion_graphics_deactivate_schedule_action_settings
 
         out["motionGraphicsImageDeactivateSettings"] = (
-            capo_medialive.types.motion_graphics_deactivate_schedule_action_settings.serialize_json(
+            capo_medialive.types.motion_graphics_deactivate_schedule_action_settings._serialize_json(
                 value["motion_graphics_image_deactivate_settings"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.pause_state_schedule_action_settings
 
         out["pauseStateSettings"] = (
-            capo_medialive.types.pause_state_schedule_action_settings.serialize_json(
+            capo_medialive.types.pause_state_schedule_action_settings._serialize_json(
                 value["pause_state_settings"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.scte35_input_schedule_action_settings
 
         out["scte35InputSettings"] = (
-            capo_medialive.types.scte35_input_schedule_action_settings.serialize_json(
+            capo_medialive.types.scte35_input_schedule_action_settings._serialize_json(
                 value["scte35_input_settings"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.scte35_return_to_network_schedule_action_settings
 
         out["scte35ReturnToNetworkSettings"] = (
-            capo_medialive.types.scte35_return_to_network_schedule_action_settings.serialize_json(
+            capo_medialive.types.scte35_return_to_network_schedule_action_settings._serialize_json(
                 value["scte35_return_to_network_settings"]
             )
         )
@@ -174,7 +174,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.scte35_splice_insert_schedule_action_settings
 
         out["scte35SpliceInsertSettings"] = (
-            capo_medialive.types.scte35_splice_insert_schedule_action_settings.serialize_json(
+            capo_medialive.types.scte35_splice_insert_schedule_action_settings._serialize_json(
                 value["scte35_splice_insert_settings"]
             )
         )
@@ -182,7 +182,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.scte35_time_signal_schedule_action_settings
 
         out["scte35TimeSignalSettings"] = (
-            capo_medialive.types.scte35_time_signal_schedule_action_settings.serialize_json(
+            capo_medialive.types.scte35_time_signal_schedule_action_settings._serialize_json(
                 value["scte35_time_signal_settings"]
             )
         )
@@ -190,7 +190,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.static_image_activate_schedule_action_settings
 
         out["staticImageActivateSettings"] = (
-            capo_medialive.types.static_image_activate_schedule_action_settings.serialize_json(
+            capo_medialive.types.static_image_activate_schedule_action_settings._serialize_json(
                 value["static_image_activate_settings"]
             )
         )
@@ -198,7 +198,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.static_image_deactivate_schedule_action_settings
 
         out["staticImageDeactivateSettings"] = (
-            capo_medialive.types.static_image_deactivate_schedule_action_settings.serialize_json(
+            capo_medialive.types.static_image_deactivate_schedule_action_settings._serialize_json(
                 value["static_image_deactivate_settings"]
             )
         )
@@ -206,7 +206,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.static_image_output_activate_schedule_action_settings
 
         out["staticImageOutputActivateSettings"] = (
-            capo_medialive.types.static_image_output_activate_schedule_action_settings.serialize_json(
+            capo_medialive.types.static_image_output_activate_schedule_action_settings._serialize_json(
                 value["static_image_output_activate_settings"]
             )
         )
@@ -214,7 +214,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.static_image_output_deactivate_schedule_action_settings
 
         out["staticImageOutputDeactivateSettings"] = (
-            capo_medialive.types.static_image_output_deactivate_schedule_action_settings.serialize_json(
+            capo_medialive.types.static_image_output_deactivate_schedule_action_settings._serialize_json(
                 value["static_image_output_deactivate_settings"]
             )
         )
@@ -222,7 +222,7 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.id3_segment_tagging_schedule_action_settings
 
         out["id3SegmentTaggingSettings"] = (
-            capo_medialive.types.id3_segment_tagging_schedule_action_settings.serialize_json(
+            capo_medialive.types.id3_segment_tagging_schedule_action_settings._serialize_json(
                 value["id3_segment_tagging_settings"]
             )
         )
@@ -230,20 +230,20 @@ def serialize_json(value: ScheduleActionSettings) -> dict:
         import capo_medialive.types.timed_metadata_schedule_action_settings
 
         out["timedMetadataSettings"] = (
-            capo_medialive.types.timed_metadata_schedule_action_settings.serialize_json(
+            capo_medialive.types.timed_metadata_schedule_action_settings._serialize_json(
                 value["timed_metadata_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScheduleActionSettings:
+def _deserialize_json(data: dict) -> ScheduleActionSettings:
     out: ScheduleActionSettings = {}  # type: ignore[typeddict-item]
     if data.get("hlsId3SegmentTaggingSettings") is not None:
         import capo_medialive.types.hls_id3_segment_tagging_schedule_action_settings
 
         out["hls_id3_segment_tagging_settings"] = (
-            capo_medialive.types.hls_id3_segment_tagging_schedule_action_settings.deserialize_json(
+            capo_medialive.types.hls_id3_segment_tagging_schedule_action_settings._deserialize_json(
                 data["hlsId3SegmentTaggingSettings"]
             )
         )
@@ -251,7 +251,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.hls_timed_metadata_schedule_action_settings
 
         out["hls_timed_metadata_settings"] = (
-            capo_medialive.types.hls_timed_metadata_schedule_action_settings.deserialize_json(
+            capo_medialive.types.hls_timed_metadata_schedule_action_settings._deserialize_json(
                 data["hlsTimedMetadataSettings"]
             )
         )
@@ -259,7 +259,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.input_prepare_schedule_action_settings
 
         out["input_prepare_settings"] = (
-            capo_medialive.types.input_prepare_schedule_action_settings.deserialize_json(
+            capo_medialive.types.input_prepare_schedule_action_settings._deserialize_json(
                 data["inputPrepareSettings"]
             )
         )
@@ -267,7 +267,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.input_switch_schedule_action_settings
 
         out["input_switch_settings"] = (
-            capo_medialive.types.input_switch_schedule_action_settings.deserialize_json(
+            capo_medialive.types.input_switch_schedule_action_settings._deserialize_json(
                 data["inputSwitchSettings"]
             )
         )
@@ -275,7 +275,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.motion_graphics_activate_schedule_action_settings
 
         out["motion_graphics_image_activate_settings"] = (
-            capo_medialive.types.motion_graphics_activate_schedule_action_settings.deserialize_json(
+            capo_medialive.types.motion_graphics_activate_schedule_action_settings._deserialize_json(
                 data["motionGraphicsImageActivateSettings"]
             )
         )
@@ -283,7 +283,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.motion_graphics_deactivate_schedule_action_settings
 
         out["motion_graphics_image_deactivate_settings"] = (
-            capo_medialive.types.motion_graphics_deactivate_schedule_action_settings.deserialize_json(
+            capo_medialive.types.motion_graphics_deactivate_schedule_action_settings._deserialize_json(
                 data["motionGraphicsImageDeactivateSettings"]
             )
         )
@@ -291,7 +291,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.pause_state_schedule_action_settings
 
         out["pause_state_settings"] = (
-            capo_medialive.types.pause_state_schedule_action_settings.deserialize_json(
+            capo_medialive.types.pause_state_schedule_action_settings._deserialize_json(
                 data["pauseStateSettings"]
             )
         )
@@ -299,7 +299,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.scte35_input_schedule_action_settings
 
         out["scte35_input_settings"] = (
-            capo_medialive.types.scte35_input_schedule_action_settings.deserialize_json(
+            capo_medialive.types.scte35_input_schedule_action_settings._deserialize_json(
                 data["scte35InputSettings"]
             )
         )
@@ -307,7 +307,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.scte35_return_to_network_schedule_action_settings
 
         out["scte35_return_to_network_settings"] = (
-            capo_medialive.types.scte35_return_to_network_schedule_action_settings.deserialize_json(
+            capo_medialive.types.scte35_return_to_network_schedule_action_settings._deserialize_json(
                 data["scte35ReturnToNetworkSettings"]
             )
         )
@@ -315,7 +315,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.scte35_splice_insert_schedule_action_settings
 
         out["scte35_splice_insert_settings"] = (
-            capo_medialive.types.scte35_splice_insert_schedule_action_settings.deserialize_json(
+            capo_medialive.types.scte35_splice_insert_schedule_action_settings._deserialize_json(
                 data["scte35SpliceInsertSettings"]
             )
         )
@@ -323,7 +323,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.scte35_time_signal_schedule_action_settings
 
         out["scte35_time_signal_settings"] = (
-            capo_medialive.types.scte35_time_signal_schedule_action_settings.deserialize_json(
+            capo_medialive.types.scte35_time_signal_schedule_action_settings._deserialize_json(
                 data["scte35TimeSignalSettings"]
             )
         )
@@ -331,7 +331,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.static_image_activate_schedule_action_settings
 
         out["static_image_activate_settings"] = (
-            capo_medialive.types.static_image_activate_schedule_action_settings.deserialize_json(
+            capo_medialive.types.static_image_activate_schedule_action_settings._deserialize_json(
                 data["staticImageActivateSettings"]
             )
         )
@@ -339,7 +339,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.static_image_deactivate_schedule_action_settings
 
         out["static_image_deactivate_settings"] = (
-            capo_medialive.types.static_image_deactivate_schedule_action_settings.deserialize_json(
+            capo_medialive.types.static_image_deactivate_schedule_action_settings._deserialize_json(
                 data["staticImageDeactivateSettings"]
             )
         )
@@ -347,7 +347,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.static_image_output_activate_schedule_action_settings
 
         out["static_image_output_activate_settings"] = (
-            capo_medialive.types.static_image_output_activate_schedule_action_settings.deserialize_json(
+            capo_medialive.types.static_image_output_activate_schedule_action_settings._deserialize_json(
                 data["staticImageOutputActivateSettings"]
             )
         )
@@ -355,7 +355,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.static_image_output_deactivate_schedule_action_settings
 
         out["static_image_output_deactivate_settings"] = (
-            capo_medialive.types.static_image_output_deactivate_schedule_action_settings.deserialize_json(
+            capo_medialive.types.static_image_output_deactivate_schedule_action_settings._deserialize_json(
                 data["staticImageOutputDeactivateSettings"]
             )
         )
@@ -363,7 +363,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.id3_segment_tagging_schedule_action_settings
 
         out["id3_segment_tagging_settings"] = (
-            capo_medialive.types.id3_segment_tagging_schedule_action_settings.deserialize_json(
+            capo_medialive.types.id3_segment_tagging_schedule_action_settings._deserialize_json(
                 data["id3SegmentTaggingSettings"]
             )
         )
@@ -371,7 +371,7 @@ def deserialize_json(data: dict) -> ScheduleActionSettings:
         import capo_medialive.types.timed_metadata_schedule_action_settings
 
         out["timed_metadata_settings"] = (
-            capo_medialive.types.timed_metadata_schedule_action_settings.deserialize_json(
+            capo_medialive.types.timed_metadata_schedule_action_settings._deserialize_json(
                 data["timedMetadataSettings"]
             )
         )

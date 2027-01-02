@@ -26,13 +26,13 @@ class JupyterServerAppSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: JupyterServerAppSettings) -> dict:
+def _serialize_aws_json_1_1(value: JupyterServerAppSettings) -> dict:
     out: dict = {}
     if "default_resource_spec" in value:
         import capo_sagemaker.types.resource_spec
 
         out["DefaultResourceSpec"] = (
-            capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
                 value["default_resource_spec"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: JupyterServerAppSettings) -> dict:
         import capo_sagemaker.types.lifecycle_config_arns
 
         out["LifecycleConfigArns"] = (
-            capo_sagemaker.types.lifecycle_config_arns.serialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_config_arns._serialize_aws_json_1_1(
                 value["lifecycle_config_arns"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: JupyterServerAppSettings) -> dict:
         import capo_sagemaker.types.code_repositories
 
         out["CodeRepositories"] = (
-            capo_sagemaker.types.code_repositories.serialize_aws_json_1_1(
+            capo_sagemaker.types.code_repositories._serialize_aws_json_1_1(
                 value["code_repositories"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> JupyterServerAppSettings:
+def _deserialize_aws_json_1_1(data: dict) -> JupyterServerAppSettings:
     out: JupyterServerAppSettings = {}  # type: ignore[typeddict-item]
     if data.get("DefaultResourceSpec") is not None:
         import capo_sagemaker.types.resource_spec
 
         out["default_resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["DefaultResourceSpec"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> JupyterServerAppSettings:
         import capo_sagemaker.types.lifecycle_config_arns
 
         out["lifecycle_config_arns"] = (
-            capo_sagemaker.types.lifecycle_config_arns.deserialize_aws_json_1_1(
+            capo_sagemaker.types.lifecycle_config_arns._deserialize_aws_json_1_1(
                 data["LifecycleConfigArns"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> JupyterServerAppSettings:
         import capo_sagemaker.types.code_repositories
 
         out["code_repositories"] = (
-            capo_sagemaker.types.code_repositories.deserialize_aws_json_1_1(
+            capo_sagemaker.types.code_repositories._deserialize_aws_json_1_1(
                 data["CodeRepositories"]
             )
         )

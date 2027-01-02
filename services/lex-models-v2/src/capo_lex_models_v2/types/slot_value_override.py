@@ -20,47 +20,47 @@ class SlotValueOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotValueOverride) -> dict:
+def _serialize_json(value: SlotValueOverride) -> dict:
     out: dict = {}
     if "shape" in value:
         import capo_lex_models_v2.types.slot_shape
 
-        out["shape"] = capo_lex_models_v2.types.slot_shape.serialize_json(
+        out["shape"] = capo_lex_models_v2.types.slot_shape._serialize_json(
             value["shape"]
         )
     if "value" in value:
         import capo_lex_models_v2.types.slot_value
 
-        out["value"] = capo_lex_models_v2.types.slot_value.serialize_json(
+        out["value"] = capo_lex_models_v2.types.slot_value._serialize_json(
             value["value"]
         )
     if "values" in value:
         import capo_lex_models_v2.types.slot_values
 
-        out["values"] = capo_lex_models_v2.types.slot_values.serialize_json(
+        out["values"] = capo_lex_models_v2.types.slot_values._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SlotValueOverride:
+def _deserialize_json(data: dict) -> SlotValueOverride:
     out: SlotValueOverride = {}  # type: ignore[typeddict-item]
     if data.get("shape") is not None:
         import capo_lex_models_v2.types.slot_shape
 
-        out["shape"] = capo_lex_models_v2.types.slot_shape.deserialize_json(
+        out["shape"] = capo_lex_models_v2.types.slot_shape._deserialize_json(
             data["shape"]
         )
     if data.get("value") is not None:
         import capo_lex_models_v2.types.slot_value
 
-        out["value"] = capo_lex_models_v2.types.slot_value.deserialize_json(
+        out["value"] = capo_lex_models_v2.types.slot_value._deserialize_json(
             data["value"]
         )
     if data.get("values") is not None:
         import capo_lex_models_v2.types.slot_values
 
-        out["values"] = capo_lex_models_v2.types.slot_values.deserialize_json(
+        out["values"] = capo_lex_models_v2.types.slot_values._deserialize_json(
             data["values"]
         )
     return out

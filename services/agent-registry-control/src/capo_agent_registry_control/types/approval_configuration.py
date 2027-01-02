@@ -16,26 +16,26 @@ class ApprovalConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApprovalConfiguration) -> dict:
+def _serialize_json(value: ApprovalConfiguration) -> dict:
     out: dict = {}
     if "auto_approval_rules" in value:
         import capo_agent_registry_control.types.auto_approval_rule_list
 
         out["autoApprovalRules"] = (
-            capo_agent_registry_control.types.auto_approval_rule_list.serialize_json(
+            capo_agent_registry_control.types.auto_approval_rule_list._serialize_json(
                 value["auto_approval_rules"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ApprovalConfiguration:
+def _deserialize_json(data: dict) -> ApprovalConfiguration:
     out: ApprovalConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("autoApprovalRules") is not None:
         import capo_agent_registry_control.types.auto_approval_rule_list
 
         out["auto_approval_rules"] = (
-            capo_agent_registry_control.types.auto_approval_rule_list.deserialize_json(
+            capo_agent_registry_control.types.auto_approval_rule_list._deserialize_json(
                 data["autoApprovalRules"]
             )
         )

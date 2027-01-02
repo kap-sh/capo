@@ -20,17 +20,17 @@ class CreateOpsMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOpsMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateOpsMetadataRequest) -> dict:
     out: dict = {}
     out["ResourceId"] = value["resource_id"]
     if "metadata" in value:
         import capo_ssm.types.metadata_map
 
-        out["Metadata"] = capo_ssm.types.metadata_map.serialize_aws_json_1_1(
+        out["Metadata"] = capo_ssm.types.metadata_map._serialize_aws_json_1_1(
             value["metadata"]
         )
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     return out

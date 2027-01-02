@@ -14,7 +14,7 @@ class DescribeQueueInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeQueueInput) -> dict:
+def _serialize_aws_json_1_1(value: DescribeQueueInput) -> dict:
     out: dict = {}
     out["QueueARN"] = value["queue_arn"]
     return out

@@ -13,20 +13,20 @@ ServiceActionDefinitionMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: ServiceActionDefinitionMap) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: ServiceActionDefinitionMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_service_catalog.types.service_action_definition_key
 
         out[
-            capo_service_catalog.types.service_action_definition_key.serialize_aws_json_1_1(
+            capo_service_catalog.types.service_action_definition_key._serialize_aws_json_1_1(
                 key
             )
         ] = value
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ServiceActionDefinitionMap:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceActionDefinitionMap:
     out: ServiceActionDefinitionMap = {}
     for key, value in data.items():
         import capo_service_catalog.types.service_action_definition_key
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceActionDefinitionMap:
         if value is None:
             continue
         out[
-            capo_service_catalog.types.service_action_definition_key.deserialize_aws_json_1_1(
+            capo_service_catalog.types.service_action_definition_key._deserialize_aws_json_1_1(
                 key
             )
         ] = value
@@ -42,18 +42,20 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceActionDefinitionMap:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(input_to_serialize: ServiceActionDefinitionMap) -> dict:
+def _serialize_cbor(input_to_serialize: ServiceActionDefinitionMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_service_catalog.types.service_action_definition_key
 
         out[
-            capo_service_catalog.types.service_action_definition_key.serialize_cbor(key)
+            capo_service_catalog.types.service_action_definition_key._serialize_cbor(
+                key
+            )
         ] = value
     return out
 
 
-def deserialize_cbor(data: dict) -> ServiceActionDefinitionMap:
+def _deserialize_cbor(data: dict) -> ServiceActionDefinitionMap:
     out: ServiceActionDefinitionMap = {}
     for key, value in data.items():
         import capo_service_catalog.types.service_action_definition_key
@@ -61,7 +63,7 @@ def deserialize_cbor(data: dict) -> ServiceActionDefinitionMap:
         if value is None:
             continue
         out[
-            capo_service_catalog.types.service_action_definition_key.deserialize_cbor(
+            capo_service_catalog.types.service_action_definition_key._deserialize_cbor(
                 key
             )
         ] = value

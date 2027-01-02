@@ -17,14 +17,14 @@ class VeevaConnectorProfileCredentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VeevaConnectorProfileCredentials) -> dict:
+def _serialize_json(value: VeevaConnectorProfileCredentials) -> dict:
     out: dict = {}
     out["username"] = value["username"]
     out["password"] = value["password"]
     return out
 
 
-def redact_sensitive(value: VeevaConnectorProfileCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: VeevaConnectorProfileCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

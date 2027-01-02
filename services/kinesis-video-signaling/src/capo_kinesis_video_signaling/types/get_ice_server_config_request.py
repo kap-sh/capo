@@ -25,7 +25,7 @@ class GetIceServerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetIceServerConfigRequest) -> dict:
+def _serialize_json(value: GetIceServerConfigRequest) -> dict:
     out: dict = {}
     if "channel_arn" in value:
         out["ChannelARN"] = value["channel_arn"]
@@ -34,7 +34,7 @@ def serialize_json(value: GetIceServerConfigRequest) -> dict:
     if "service" in value:
         import capo_kinesis_video_signaling.types.service
 
-        out["Service"] = capo_kinesis_video_signaling.types.service.serialize_json(
+        out["Service"] = capo_kinesis_video_signaling.types.service._serialize_json(
             value["service"]
         )
     if "username" in value:

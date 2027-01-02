@@ -9,7 +9,7 @@ class RecommendationGoal(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RecommendationGoal:
+def _deserialize_json(data: dict) -> RecommendationGoal:
     out: RecommendationGoal = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]

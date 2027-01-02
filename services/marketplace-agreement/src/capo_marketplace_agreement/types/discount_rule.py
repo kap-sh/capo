@@ -26,13 +26,13 @@ class DiscountRule(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DiscountRule:
+def _deserialize_aws_json_1_0(data: dict) -> DiscountRule:
     out: DiscountRule = {}  # type: ignore[typeddict-item]
     if data.get("appliesTo") is not None:
         import capo_marketplace_agreement.types.discount_applies_to
 
         out["applies_to"] = (
-            capo_marketplace_agreement.types.discount_applies_to.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.discount_applies_to._deserialize_aws_json_1_0(
                 data["appliesTo"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> DiscountRule:
         import capo_marketplace_agreement.types.dimension_discount_list
 
         out["dimension_discounts"] = (
-            capo_marketplace_agreement.types.dimension_discount_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.dimension_discount_list._deserialize_aws_json_1_0(
                 data["dimensionDiscounts"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> DiscountRule:
         import capo_marketplace_agreement.types.price_protection
 
         out["price_protection"] = (
-            capo_marketplace_agreement.types.price_protection.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.price_protection._deserialize_aws_json_1_0(
                 data["priceProtection"]
             )
         )
@@ -66,13 +66,13 @@ def deserialize_aws_json_1_0(data: dict) -> DiscountRule:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DiscountRule:
+def _deserialize_cbor(data: dict) -> DiscountRule:
     out: DiscountRule = {}  # type: ignore[typeddict-item]
     if data.get("appliesTo") is not None:
         import capo_marketplace_agreement.types.discount_applies_to
 
         out["applies_to"] = (
-            capo_marketplace_agreement.types.discount_applies_to.deserialize_cbor(
+            capo_marketplace_agreement.types.discount_applies_to._deserialize_cbor(
                 data["appliesTo"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_cbor(data: dict) -> DiscountRule:
         import capo_marketplace_agreement.types.dimension_discount_list
 
         out["dimension_discounts"] = (
-            capo_marketplace_agreement.types.dimension_discount_list.deserialize_cbor(
+            capo_marketplace_agreement.types.dimension_discount_list._deserialize_cbor(
                 data["dimensionDiscounts"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_cbor(data: dict) -> DiscountRule:
         import capo_marketplace_agreement.types.price_protection
 
         out["price_protection"] = (
-            capo_marketplace_agreement.types.price_protection.deserialize_cbor(
+            capo_marketplace_agreement.types.price_protection._deserialize_cbor(
                 data["priceProtection"]
             )
         )

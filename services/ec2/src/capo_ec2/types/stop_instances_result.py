@@ -18,14 +18,14 @@ class StopInstancesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> StopInstancesResult:
+def _deserialize_ec2_query(el: Element) -> StopInstancesResult:
     out: StopInstancesResult = {}  # type: ignore[typeddict-item]
     child_stopping_instances = el.find("instancesSet")
     if child_stopping_instances is not None:
         import capo_ec2.types.instance_state_change_list
 
         out["stopping_instances"] = (
-            capo_ec2.types.instance_state_change_list.deserialize_ec2_query(
+            capo_ec2.types.instance_state_change_list._deserialize_ec2_query(
                 child_stopping_instances
             )
         )

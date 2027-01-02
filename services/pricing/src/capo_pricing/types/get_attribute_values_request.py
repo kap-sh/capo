@@ -23,7 +23,7 @@ class GetAttributeValuesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetAttributeValuesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetAttributeValuesRequest) -> dict:
     out: dict = {}
     out["ServiceCode"] = value["service_code"]
     out["AttributeName"] = value["attribute_name"]

@@ -12,9 +12,9 @@ Stage: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Stage) -> str:
+def _serialize_json(value: Stage) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Stage:
+def _deserialize_json(data: str) -> Stage:
     return cast(Stage, data)

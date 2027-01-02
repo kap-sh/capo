@@ -23,7 +23,7 @@ class ContactLensRedactionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactLensRedactionConfiguration:
+def _deserialize_json(data: dict) -> ContactLensRedactionConfiguration:
     out: ContactLensRedactionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Behavior") is not None:
         out["behavior"] = data["Behavior"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> ContactLensRedactionConfiguration:
         import capo_connect.types.contact_lens_redaction_entities_list
 
         out["entities"] = (
-            capo_connect.types.contact_lens_redaction_entities_list.deserialize_json(
+            capo_connect.types.contact_lens_redaction_entities_list._deserialize_json(
                 data["Entities"]
             )
         )

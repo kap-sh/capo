@@ -42,12 +42,12 @@ TriggerCondition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TriggerCondition:
+def _deserialize_json(data: dict) -> TriggerCondition:
     if data.get("messageBasedTrigger") is not None:
         import capo_bedrock_agentcore_control.types.message_based_trigger
 
         return {
-            "messageBasedTrigger": capo_bedrock_agentcore_control.types.message_based_trigger.deserialize_json(
+            "messageBasedTrigger": capo_bedrock_agentcore_control.types.message_based_trigger._deserialize_json(
                 data["messageBasedTrigger"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> TriggerCondition:
         import capo_bedrock_agentcore_control.types.token_based_trigger
 
         return {
-            "tokenBasedTrigger": capo_bedrock_agentcore_control.types.token_based_trigger.deserialize_json(
+            "tokenBasedTrigger": capo_bedrock_agentcore_control.types.token_based_trigger._deserialize_json(
                 data["tokenBasedTrigger"]
             )
         }
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> TriggerCondition:
         import capo_bedrock_agentcore_control.types.time_based_trigger
 
         return {
-            "timeBasedTrigger": capo_bedrock_agentcore_control.types.time_based_trigger.deserialize_json(
+            "timeBasedTrigger": capo_bedrock_agentcore_control.types.time_based_trigger._deserialize_json(
                 data["timeBasedTrigger"]
             )
         }

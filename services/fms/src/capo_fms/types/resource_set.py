@@ -34,7 +34,7 @@ class ResourceSet(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ResourceSet) -> dict:
+def _serialize_aws_json_1_1(value: ResourceSet) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -45,27 +45,27 @@ def serialize_aws_json_1_1(value: ResourceSet) -> dict:
         out["UpdateToken"] = value["update_token"]
     import capo_fms.types.resource_type_list
 
-    out["ResourceTypeList"] = capo_fms.types.resource_type_list.serialize_aws_json_1_1(
+    out["ResourceTypeList"] = capo_fms.types.resource_type_list._serialize_aws_json_1_1(
         value["resource_type_list"]
     )
     if "last_update_time" in value:
         import capo_fms.types.time_stamp
 
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_aws_json_1_1(
+        out["LastUpdateTime"] = capo_fms.types.time_stamp._serialize_aws_json_1_1(
             value["last_update_time"]
         )
     if "resource_set_status" in value:
         import capo_fms.types.resource_set_status
 
         out["ResourceSetStatus"] = (
-            capo_fms.types.resource_set_status.serialize_aws_json_1_1(
+            capo_fms.types.resource_set_status._serialize_aws_json_1_1(
                 value["resource_set_status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ResourceSet:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceSet:
     out: ResourceSet = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSet:
         import capo_fms.types.resource_type_list
 
         out["resource_type_list"] = (
-            capo_fms.types.resource_type_list.deserialize_aws_json_1_1(
+            capo_fms.types.resource_type_list._deserialize_aws_json_1_1(
                 data["ResourceTypeList"]
             )
         )
@@ -90,14 +90,14 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSet:
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_aws_json_1_1(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_aws_json_1_1(
             data["LastUpdateTime"]
         )
     if data.get("ResourceSetStatus") is not None:
         import capo_fms.types.resource_set_status
 
         out["resource_set_status"] = (
-            capo_fms.types.resource_set_status.deserialize_aws_json_1_1(
+            capo_fms.types.resource_set_status._deserialize_aws_json_1_1(
                 data["ResourceSetStatus"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceSet:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ResourceSet) -> dict:
+def _serialize_cbor(value: ResourceSet) -> dict:
     out: dict = {}
     if "id" in value:
         out["Id"] = value["id"]
@@ -116,25 +116,25 @@ def serialize_cbor(value: ResourceSet) -> dict:
         out["UpdateToken"] = value["update_token"]
     import capo_fms.types.resource_type_list
 
-    out["ResourceTypeList"] = capo_fms.types.resource_type_list.serialize_cbor(
+    out["ResourceTypeList"] = capo_fms.types.resource_type_list._serialize_cbor(
         value["resource_type_list"]
     )
     if "last_update_time" in value:
         import capo_fms.types.time_stamp
 
-        out["LastUpdateTime"] = capo_fms.types.time_stamp.serialize_cbor(
+        out["LastUpdateTime"] = capo_fms.types.time_stamp._serialize_cbor(
             value["last_update_time"]
         )
     if "resource_set_status" in value:
         import capo_fms.types.resource_set_status
 
-        out["ResourceSetStatus"] = capo_fms.types.resource_set_status.serialize_cbor(
+        out["ResourceSetStatus"] = capo_fms.types.resource_set_status._serialize_cbor(
             value["resource_set_status"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ResourceSet:
+def _deserialize_cbor(data: dict) -> ResourceSet:
     out: ResourceSet = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -149,7 +149,7 @@ def deserialize_cbor(data: dict) -> ResourceSet:
     if data.get("ResourceTypeList") is not None:
         import capo_fms.types.resource_type_list
 
-        out["resource_type_list"] = capo_fms.types.resource_type_list.deserialize_cbor(
+        out["resource_type_list"] = capo_fms.types.resource_type_list._deserialize_cbor(
             data["ResourceTypeList"]
         )
     else:
@@ -157,14 +157,14 @@ def deserialize_cbor(data: dict) -> ResourceSet:
     if data.get("LastUpdateTime") is not None:
         import capo_fms.types.time_stamp
 
-        out["last_update_time"] = capo_fms.types.time_stamp.deserialize_cbor(
+        out["last_update_time"] = capo_fms.types.time_stamp._deserialize_cbor(
             data["LastUpdateTime"]
         )
     if data.get("ResourceSetStatus") is not None:
         import capo_fms.types.resource_set_status
 
         out["resource_set_status"] = (
-            capo_fms.types.resource_set_status.deserialize_cbor(
+            capo_fms.types.resource_set_status._deserialize_cbor(
                 data["ResourceSetStatus"]
             )
         )

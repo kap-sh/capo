@@ -6,5 +6,5 @@ DocumentBytes: TypeAlias = bytes
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DocumentBytes) -> DocumentBytes:
+def _serialize_cbor(value: DocumentBytes) -> DocumentBytes:
     return value

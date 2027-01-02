@@ -146,7 +146,7 @@ class BedrockDataAutomationRuntimeClient:
         # resources
         self.automation_job_resource = AutomationJobResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[BedrockDataAutomationRuntimeClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -235,7 +235,7 @@ class BedrockDataAutomationRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InvokeDataAutomation")
         )
         input_: capo_bedrock_data_automation_runtime.types.invoke_data_automation_request.InvokeDataAutomationRequest = {
@@ -290,7 +290,7 @@ class BedrockDataAutomationRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_bedrock_data_automation_runtime.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -338,7 +338,7 @@ class BedrockDataAutomationRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_bedrock_data_automation_runtime.types.tag_resource_request.TagResourceRequest = {
@@ -386,7 +386,7 @@ class BedrockDataAutomationRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_bedrock_data_automation_runtime.types.untag_resource_request.UntagResourceRequest = {
@@ -464,7 +464,7 @@ class BedrockDataAutomationRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("InvokeDataAutomationAsync")
         )
         input_: capo_bedrock_data_automation_runtime.types.invoke_data_automation_async_request.InvokeDataAutomationAsyncRequest = {
@@ -528,7 +528,7 @@ class BedrockDataAutomationRuntimeClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataAutomationStatus")
         )
         input_: capo_bedrock_data_automation_runtime.types.get_data_automation_status_request.GetDataAutomationStatusRequest = {

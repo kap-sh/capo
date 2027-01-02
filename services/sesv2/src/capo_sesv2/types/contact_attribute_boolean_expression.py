@@ -17,13 +17,13 @@ class ContactAttributeBooleanExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeBooleanExpression) -> dict:
+def _serialize_json(value: ContactAttributeBooleanExpression) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_sesv2.types.contact_attribute_boolean_operator
 
     out["Operator"] = (
-        capo_sesv2.types.contact_attribute_boolean_operator.serialize_json(
+        capo_sesv2.types.contact_attribute_boolean_operator._serialize_json(
             value["operator"]
         )
     )

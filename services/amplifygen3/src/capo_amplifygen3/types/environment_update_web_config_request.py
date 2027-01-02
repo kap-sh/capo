@@ -26,13 +26,13 @@ class EnvironmentUpdateWebConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentUpdateWebConfigRequest) -> dict:
+def _serialize_json(value: EnvironmentUpdateWebConfigRequest) -> dict:
     out: dict = {}
     if "access_log_config" in value:
         import capo_amplifygen3.types.access_log_config_request
 
         out["AccessLogConfig"] = (
-            capo_amplifygen3.types.access_log_config_request.serialize_json(
+            capo_amplifygen3.types.access_log_config_request._serialize_json(
                 value["access_log_config"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: EnvironmentUpdateWebConfigRequest) -> dict:
         import capo_amplifygen3.types.environment_alias_config
 
         out["EnvironmentAliasConfig"] = (
-            capo_amplifygen3.types.environment_alias_config.serialize_json(
+            capo_amplifygen3.types.environment_alias_config._serialize_json(
                 value["environment_alias_config"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: EnvironmentUpdateWebConfigRequest) -> dict:
         import capo_amplifygen3.types.skew_protection_config
 
         out["SkewProtectionConfig"] = (
-            capo_amplifygen3.types.skew_protection_config.serialize_json(
+            capo_amplifygen3.types.skew_protection_config._serialize_json(
                 value["skew_protection_config"]
             )
         )

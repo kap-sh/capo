@@ -9,10 +9,10 @@ MessageHeaderList: TypeAlias = list["capo_sesv2.types.message_header.MessageHead
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MessageHeaderList) -> list:
+def _serialize_json(value: MessageHeaderList) -> list:
     import capo_sesv2.types.message_header
 
     out: list = []
     for item in value:
-        out.append(capo_sesv2.types.message_header.serialize_json(item))
+        out.append(capo_sesv2.types.message_header._serialize_json(item))
     return out

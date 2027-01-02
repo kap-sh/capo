@@ -8,6 +8,6 @@ class StopModelCustomizationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopModelCustomizationJobResponse:
+def _deserialize_json(data: dict) -> StopModelCustomizationJobResponse:
     out: StopModelCustomizationJobResponse = {}  # type: ignore[typeddict-item]
     return out

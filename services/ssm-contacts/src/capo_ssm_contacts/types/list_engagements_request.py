@@ -23,7 +23,7 @@ class ListEngagementsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListEngagementsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListEngagementsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: ListEngagementsRequest) -> dict:
         import capo_ssm_contacts.types.time_range
 
         out["TimeRangeValue"] = (
-            capo_ssm_contacts.types.time_range.serialize_aws_json_1_1(
+            capo_ssm_contacts.types.time_range._serialize_aws_json_1_1(
                 value["time_range_value"]
             )
         )

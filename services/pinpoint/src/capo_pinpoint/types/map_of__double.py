@@ -12,7 +12,7 @@ MapOf__double: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: MapOf__double) -> dict:
+def _serialize_json(input_to_serialize: MapOf__double) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = (
@@ -27,7 +27,7 @@ def serialize_json(input_to_serialize: MapOf__double) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MapOf__double:
+def _deserialize_json(data: dict) -> MapOf__double:
     out: MapOf__double = {}
     for key, value in data.items():
         if value is None:

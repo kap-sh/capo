@@ -42,7 +42,7 @@ class ReviewTemplateLensReview(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReviewTemplateLensReview:
+def _deserialize_json(data: dict) -> ReviewTemplateLensReview:
     out: ReviewTemplateLensReview = {}  # type: ignore[typeddict-item]
     if data.get("LensAlias") is not None:
         out["lens_alias"] = data["LensAlias"]
@@ -55,14 +55,14 @@ def deserialize_json(data: dict) -> ReviewTemplateLensReview:
     if data.get("LensStatus") is not None:
         import capo_wellarchitected.types.lens_status
 
-        out["lens_status"] = capo_wellarchitected.types.lens_status.deserialize_json(
+        out["lens_status"] = capo_wellarchitected.types.lens_status._deserialize_json(
             data["LensStatus"]
         )
     if data.get("PillarReviewSummaries") is not None:
         import capo_wellarchitected.types.review_template_pillar_review_summaries
 
         out["pillar_review_summaries"] = (
-            capo_wellarchitected.types.review_template_pillar_review_summaries.deserialize_json(
+            capo_wellarchitected.types.review_template_pillar_review_summaries._deserialize_json(
                 data["PillarReviewSummaries"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> ReviewTemplateLensReview:
         import capo_wellarchitected.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_wellarchitected.types._prelude.timestamp.deserialize_json(
+            capo_wellarchitected.types._prelude.timestamp._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> ReviewTemplateLensReview:
         import capo_wellarchitected.types.question_counts
 
         out["question_counts"] = (
-            capo_wellarchitected.types.question_counts.deserialize_json(
+            capo_wellarchitected.types.question_counts._deserialize_json(
                 data["QuestionCounts"]
             )
         )

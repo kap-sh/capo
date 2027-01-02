@@ -23,7 +23,7 @@ class SchemaId(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SchemaId) -> dict:
+def _serialize_aws_json_1_1(value: SchemaId) -> dict:
     out: dict = {}
     if "schema_arn" in value:
         out["SchemaArn"] = value["schema_arn"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: SchemaId) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SchemaId:
+def _deserialize_aws_json_1_1(data: dict) -> SchemaId:
     out: SchemaId = {}  # type: ignore[typeddict-item]
     if data.get("SchemaArn") is not None:
         out["schema_arn"] = data["SchemaArn"]

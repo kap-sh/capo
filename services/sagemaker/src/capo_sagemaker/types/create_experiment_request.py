@@ -28,7 +28,7 @@ class CreateExperimentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateExperimentRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateExperimentRequest) -> dict:
     out: dict = {}
     if "experiment_name" in value:
         out["ExperimentName"] = value["experiment_name"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: CreateExperimentRequest) -> dict:
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

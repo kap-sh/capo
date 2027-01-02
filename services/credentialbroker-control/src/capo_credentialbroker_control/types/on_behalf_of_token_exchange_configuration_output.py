@@ -24,13 +24,13 @@ class OnBehalfOfTokenExchangeConfigurationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigurationOutput:
+def _deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigurationOutput:
     out: OnBehalfOfTokenExchangeConfigurationOutput = {}  # type: ignore[typeddict-item]
     if data.get("subjectTokenSource") is not None:
         import capo_credentialbroker_control.types.subject_token_source_configuration
 
         out["subject_token_source"] = (
-            capo_credentialbroker_control.types.subject_token_source_configuration.deserialize_json(
+            capo_credentialbroker_control.types.subject_token_source_configuration._deserialize_json(
                 data["subjectTokenSource"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigurationOutput:
         import capo_credentialbroker_control.types.token_exchange_actor_configuration_output
 
         out["token_exchange_actor_configuration"] = (
-            capo_credentialbroker_control.types.token_exchange_actor_configuration_output.deserialize_json(
+            capo_credentialbroker_control.types.token_exchange_actor_configuration_output._deserialize_json(
                 data["tokenExchangeActorConfiguration"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> OnBehalfOfTokenExchangeConfigurationOutput:
         import capo_credentialbroker_control.types.token_exchange_requester_configuration_output
 
         out["token_exchange_requester_configuration"] = (
-            capo_credentialbroker_control.types.token_exchange_requester_configuration_output.deserialize_json(
+            capo_credentialbroker_control.types.token_exchange_requester_configuration_output._deserialize_json(
                 data["tokenExchangeRequesterConfiguration"]
             )
         )

@@ -15,13 +15,13 @@ class DeleteDBSnapshotResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DeleteDBSnapshotResult:
+def _deserialize_query(el: Element) -> DeleteDBSnapshotResult:
     out: DeleteDBSnapshotResult = {}  # type: ignore[typeddict-item]
     child_db_snapshot = el.find("DBSnapshot")
     if child_db_snapshot is not None:
         import capo_rds.types.db_snapshot
 
-        out["db_snapshot"] = capo_rds.types.db_snapshot.deserialize_query(
+        out["db_snapshot"] = capo_rds.types.db_snapshot._deserialize_query(
             child_db_snapshot
         )
     return out

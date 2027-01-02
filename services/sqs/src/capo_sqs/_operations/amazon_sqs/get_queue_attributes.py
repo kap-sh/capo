@@ -36,27 +36,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidAddress":
-            raise capo_sqs.errors.invalid_address.InvalidAddress.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_address.InvalidAddress._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidAttributeName":
-            raise capo_sqs.errors.invalid_attribute_name.InvalidAttributeName.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_attribute_name.InvalidAttributeName._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidSecurity":
-            raise capo_sqs.errors.invalid_security.InvalidSecurity.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_security.InvalidSecurity._from_aws_json_1_0(
                 data, message, response=response
             )
         case "QueueDoesNotExist":
-            raise capo_sqs.errors.queue_does_not_exist.QueueDoesNotExist.from_aws_json_1_0(
+            raise capo_sqs.errors.queue_does_not_exist.QueueDoesNotExist._from_aws_json_1_0(
                 data, message, response=response
             )
         case "RequestThrottled":
-            raise capo_sqs.errors.request_throttled.RequestThrottled.from_aws_json_1_0(
+            raise capo_sqs.errors.request_throttled.RequestThrottled._from_aws_json_1_0(
                 data, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_sqs.errors.unsupported_operation.UnsupportedOperation.from_aws_json_1_0(
+            raise capo_sqs.errors.unsupported_operation.UnsupportedOperation._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sqs.types.get_queue_attributes_result.GetQueueAttributesResult:
     out: capo_sqs.types.get_queue_attributes_result.GetQueueAttributesResult = (
-        capo_sqs.types.get_queue_attributes_result.deserialize_aws_json_1_0(
+        capo_sqs.types.get_queue_attributes_result._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -78,7 +78,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sqs.types.get_queue_attributes_result.GetQueueAttributesResult:
     out: capo_sqs.types.get_queue_attributes_result.GetQueueAttributesResult = (
-        capo_sqs.types.get_queue_attributes_result.deserialize_aws_json_1_0(
+        capo_sqs.types.get_queue_attributes_result._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -130,7 +130,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSQS.GetQueueAttributes"
     body: bytes | None = json.dumps(
-        capo_sqs.types.get_queue_attributes_request.serialize_aws_json_1_0(input_),
+        capo_sqs.types.get_queue_attributes_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

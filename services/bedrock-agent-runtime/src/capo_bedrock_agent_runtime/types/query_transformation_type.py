@@ -6,5 +6,5 @@ QueryTransformationType: TypeAlias = Literal["QUERY_DECOMPOSITION",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryTransformationType) -> str:
+def _serialize_json(value: QueryTransformationType) -> str:
     return value

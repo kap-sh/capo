@@ -18,12 +18,14 @@ class CreateImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateImportJobRequest) -> dict:
+def _serialize_json(value: CreateImportJobRequest) -> dict:
     out: dict = {}
     if "import_job_request" in value:
         import capo_pinpoint.types.import_job_request
 
-        out["ImportJobRequest"] = capo_pinpoint.types.import_job_request.serialize_json(
-            value["import_job_request"]
+        out["ImportJobRequest"] = (
+            capo_pinpoint.types.import_job_request._serialize_json(
+                value["import_job_request"]
+            )
         )
     return out

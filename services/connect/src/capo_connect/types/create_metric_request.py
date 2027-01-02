@@ -50,26 +50,28 @@ class CreateMetricRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMetricRequest) -> dict:
+def _serialize_json(value: CreateMetricRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_connect.types.metric_calculation
 
-    out["MetricCalculation"] = capo_connect.types.metric_calculation.serialize_json(
+    out["MetricCalculation"] = capo_connect.types.metric_calculation._serialize_json(
         value["metric_calculation"]
     )
     import capo_connect.types.metric_unit
 
-    out["Unit"] = capo_connect.types.metric_unit.serialize_json(value["unit"])
+    out["Unit"] = capo_connect.types.metric_unit._serialize_json(value["unit"])
     if "status" in value:
         import capo_connect.types.metric_status
 
-        out["Status"] = capo_connect.types.metric_status.serialize_json(value["status"])
+        out["Status"] = capo_connect.types.metric_status._serialize_json(
+            value["status"]
+        )
     if "related_event_sources" in value:
         import capo_connect.types.related_event_source_list
 
         out["RelatedEventSources"] = (
-            capo_connect.types.related_event_source_list.serialize_json(
+            capo_connect.types.related_event_source_list._serialize_json(
                 value["related_event_sources"]
             )
         )
@@ -83,12 +85,12 @@ def serialize_json(value: CreateMetricRequest) -> dict:
         import capo_connect.types.trend_indicator
 
         out["PositiveTrendIndicator"] = (
-            capo_connect.types.trend_indicator.serialize_json(
+            capo_connect.types.trend_indicator._serialize_json(
                 value["positive_trend_indicator"]
             )
         )
     if "tags" in value:
         import capo_connect.types.tag_map
 
-        out["Tags"] = capo_connect.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_connect.types.tag_map._serialize_json(value["tags"])
     return out

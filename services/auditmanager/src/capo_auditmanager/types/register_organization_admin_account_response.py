@@ -19,7 +19,7 @@ class RegisterOrganizationAdminAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RegisterOrganizationAdminAccountResponse:
+def _deserialize_json(data: dict) -> RegisterOrganizationAdminAccountResponse:
     out: RegisterOrganizationAdminAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("adminAccountId") is not None:
         out["admin_account_id"] = data["adminAccountId"]

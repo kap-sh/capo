@@ -22,7 +22,7 @@ class AssessmentTemplateFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssessmentTemplateFilter) -> dict:
+def _serialize_aws_json_1_1(value: AssessmentTemplateFilter) -> dict:
     out: dict = {}
     if "name_pattern" in value:
         out["namePattern"] = value["name_pattern"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: AssessmentTemplateFilter) -> dict:
         import capo_inspector.types.duration_range
 
         out["durationRange"] = (
-            capo_inspector.types.duration_range.serialize_aws_json_1_1(
+            capo_inspector.types.duration_range._serialize_aws_json_1_1(
                 value["duration_range"]
             )
         )
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: AssessmentTemplateFilter) -> dict:
         import capo_inspector.types.filter_rules_package_arn_list
 
         out["rulesPackageArns"] = (
-            capo_inspector.types.filter_rules_package_arn_list.serialize_aws_json_1_1(
+            capo_inspector.types.filter_rules_package_arn_list._serialize_aws_json_1_1(
                 value["rules_package_arns"]
             )
         )

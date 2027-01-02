@@ -20,6 +20,6 @@ class SearchSchemasRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchSchemasRequest) -> dict:
+def _serialize_json(value: SearchSchemasRequest) -> dict:
     out: dict = {}
     return out

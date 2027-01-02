@@ -19,12 +19,12 @@ class PersonalAccessTokenConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PersonalAccessTokenConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: PersonalAccessTokenConfiguration) -> dict:
     out: dict = {}
     import capo_workmail.types.personal_access_token_configuration_status
 
     out["Status"] = (
-        capo_workmail.types.personal_access_token_configuration_status.serialize_aws_json_1_1(
+        capo_workmail.types.personal_access_token_configuration_status._serialize_aws_json_1_1(
             value["status"]
         )
     )
@@ -33,13 +33,13 @@ def serialize_aws_json_1_1(value: PersonalAccessTokenConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PersonalAccessTokenConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> PersonalAccessTokenConfiguration:
     out: PersonalAccessTokenConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_workmail.types.personal_access_token_configuration_status
 
         out["status"] = (
-            capo_workmail.types.personal_access_token_configuration_status.deserialize_aws_json_1_1(
+            capo_workmail.types.personal_access_token_configuration_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

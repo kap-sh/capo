@@ -11,12 +11,12 @@ DiscoverySourceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DiscoverySourceList:
+def _deserialize_json(data: list) -> DiscoverySourceList:
     import capo_apiportal.types.discovery_source
 
     out: DiscoverySourceList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_apiportal.types.discovery_source.deserialize_json(item))
+        out.append(capo_apiportal.types.discovery_source._deserialize_json(item))
     return out

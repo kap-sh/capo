@@ -22,12 +22,12 @@ class AggregatedValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AggregatedValue:
+def _deserialize_json(data: dict) -> AggregatedValue:
     out: AggregatedValue = {}  # type: ignore[typeddict-item]
     if data.get("timestamp") is not None:
         import capo_iotsitewise.types.timestamp
 
-        out["timestamp"] = capo_iotsitewise.types.timestamp.deserialize_json(
+        out["timestamp"] = capo_iotsitewise.types.timestamp._deserialize_json(
             data["timestamp"]
         )
     else:
@@ -37,13 +37,15 @@ def deserialize_json(data: dict) -> AggregatedValue:
     if data.get("quality") is not None:
         import capo_iotsitewise.types.quality
 
-        out["quality"] = capo_iotsitewise.types.quality.deserialize_json(
+        out["quality"] = capo_iotsitewise.types.quality._deserialize_json(
             data["quality"]
         )
     if data.get("value") is not None:
         import capo_iotsitewise.types.aggregates
 
-        out["value"] = capo_iotsitewise.types.aggregates.deserialize_json(data["value"])
+        out["value"] = capo_iotsitewise.types.aggregates._deserialize_json(
+            data["value"]
+        )
     else:
         raise DeserializationError("AggregatedValue.value required")
     return out

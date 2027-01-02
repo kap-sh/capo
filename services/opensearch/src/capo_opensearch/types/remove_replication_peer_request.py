@@ -16,7 +16,7 @@ class RemoveReplicationPeerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoveReplicationPeerRequest) -> dict:
+def _serialize_json(value: RemoveReplicationPeerRequest) -> dict:
     out: dict = {}
     out["PeerDomainArn"] = value["peer_domain_arn"]
     return out

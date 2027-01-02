@@ -29,7 +29,7 @@ class DescribeFleetHistoryRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeFleetHistoryRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -38,7 +38,7 @@ def serialize_ec2_query(
     if "event_type" in value:
         import capo_ec2.types.fleet_event_type
 
-        capo_ec2.types.fleet_event_type.serialize_ec2_query(
+        capo_ec2.types.fleet_event_type._serialize_ec2_query(
             value["event_type"], pairs, f"{key_prefix}EventType"
         )
     if "max_results" in value:
@@ -50,6 +50,6 @@ def serialize_ec2_query(
     if "start_time" in value:
         import capo_ec2.types.date_time
 
-        capo_ec2.types.date_time.serialize_ec2_query(
+        capo_ec2.types.date_time._serialize_ec2_query(
             value["start_time"], pairs, f"{key_prefix}StartTime"
         )

@@ -16,13 +16,13 @@ class GetActionTypeOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetActionTypeOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetActionTypeOutput:
     out: GetActionTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         import capo_codepipeline.types.action_type_declaration
 
         out["action_type"] = (
-            capo_codepipeline.types.action_type_declaration.deserialize_aws_json_1_1(
+            capo_codepipeline.types.action_type_declaration._deserialize_aws_json_1_1(
                 data["actionType"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GetActionTypeOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetActionTypeOutput:
+def _deserialize_cbor(data: dict) -> GetActionTypeOutput:
     out: GetActionTypeOutput = {}  # type: ignore[typeddict-item]
     if data.get("actionType") is not None:
         import capo_codepipeline.types.action_type_declaration
 
         out["action_type"] = (
-            capo_codepipeline.types.action_type_declaration.deserialize_cbor(
+            capo_codepipeline.types.action_type_declaration._deserialize_cbor(
                 data["actionType"]
             )
         )

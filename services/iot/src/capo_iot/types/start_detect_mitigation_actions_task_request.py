@@ -37,17 +37,19 @@ class StartDetectMitigationActionsTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDetectMitigationActionsTaskRequest) -> dict:
+def _serialize_json(value: StartDetectMitigationActionsTaskRequest) -> dict:
     out: dict = {}
     import capo_iot.types.detect_mitigation_actions_task_target
 
-    out["target"] = capo_iot.types.detect_mitigation_actions_task_target.serialize_json(
-        value["target"]
+    out["target"] = (
+        capo_iot.types.detect_mitigation_actions_task_target._serialize_json(
+            value["target"]
+        )
     )
     import capo_iot.types.detect_mitigation_actions_to_execute_list
 
     out["actions"] = (
-        capo_iot.types.detect_mitigation_actions_to_execute_list.serialize_json(
+        capo_iot.types.detect_mitigation_actions_to_execute_list._serialize_json(
             value["actions"]
         )
     )
@@ -55,7 +57,7 @@ def serialize_json(value: StartDetectMitigationActionsTaskRequest) -> dict:
         import capo_iot.types.violation_event_occurrence_range
 
         out["violationEventOccurrenceRange"] = (
-            capo_iot.types.violation_event_occurrence_range.serialize_json(
+            capo_iot.types.violation_event_occurrence_range._serialize_json(
                 value["violation_event_occurrence_range"]
             )
         )

@@ -24,13 +24,13 @@ class GuardrailChecksSensitiveInformationResultEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GuardrailChecksSensitiveInformationResultEntry:
+def _deserialize_json(data: dict) -> GuardrailChecksSensitiveInformationResultEntry:
     out: GuardrailChecksSensitiveInformationResultEntry = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type
 
         out["type"] = (
-            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_entity_type._deserialize_json(
                 data["type"]
             )
         )

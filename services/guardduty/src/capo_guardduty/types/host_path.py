@@ -14,7 +14,7 @@ class HostPath(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> HostPath:
+def _deserialize_json(data: dict) -> HostPath:
     out: HostPath = {}  # type: ignore[typeddict-item]
     if data.get("path") is not None:
         out["path"] = data["path"]

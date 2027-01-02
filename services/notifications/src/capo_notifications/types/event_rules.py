@@ -11,12 +11,14 @@ EventRules: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventRules:
+def _deserialize_json(data: list) -> EventRules:
     import capo_notifications.types.event_rule_structure
 
     out: EventRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_notifications.types.event_rule_structure.deserialize_json(item))
+        out.append(
+            capo_notifications.types.event_rule_structure._deserialize_json(item)
+        )
     return out

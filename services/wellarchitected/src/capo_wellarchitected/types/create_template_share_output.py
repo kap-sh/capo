@@ -16,7 +16,7 @@ class CreateTemplateShareOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTemplateShareOutput:
+def _deserialize_json(data: dict) -> CreateTemplateShareOutput:
     out: CreateTemplateShareOutput = {}  # type: ignore[typeddict-item]
     if data.get("TemplateArn") is not None:
         out["template_arn"] = data["TemplateArn"]

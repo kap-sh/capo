@@ -15,11 +15,11 @@ class UpdateCampaignScheduleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCampaignScheduleRequest) -> dict:
+def _serialize_json(value: UpdateCampaignScheduleRequest) -> dict:
     out: dict = {}
     import capo_connectcampaignsv2.types.schedule
 
-    out["schedule"] = capo_connectcampaignsv2.types.schedule.serialize_json(
+    out["schedule"] = capo_connectcampaignsv2.types.schedule._serialize_json(
         value["schedule"]
     )
     return out

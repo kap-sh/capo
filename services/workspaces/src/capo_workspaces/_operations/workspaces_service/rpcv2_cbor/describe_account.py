@@ -29,7 +29,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "AccessDeniedException":
-            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException.from_cbor(
+            raise capo_workspaces.errors.access_denied_exception.AccessDeniedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -40,7 +40,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_account_result.DescribeAccountResult:
     out: capo_workspaces.types.describe_account_result.DescribeAccountResult = (
-        capo_workspaces.types.describe_account_result.deserialize_cbor(
+        capo_workspaces.types.describe_account_result._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -51,7 +51,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_workspaces.types.describe_account_result.DescribeAccountResult:
     out: capo_workspaces.types.describe_account_result.DescribeAccountResult = (
-        capo_workspaces.types.describe_account_result.deserialize_cbor(
+        capo_workspaces.types.describe_account_result._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -107,7 +107,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_workspaces.types.describe_account_request.serialize_cbor(input_)
+        capo_workspaces.types.describe_account_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

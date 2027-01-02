@@ -17,7 +17,7 @@ class NetworkInterface(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkInterface:
     out: NetworkInterface = {}  # type: ignore[typeddict-item]
     if data.get("networkInterfaceId") is not None:
         out["network_interface_id"] = data["networkInterfaceId"]

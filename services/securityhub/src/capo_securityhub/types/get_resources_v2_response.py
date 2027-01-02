@@ -17,12 +17,12 @@ class GetResourcesV2Response(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetResourcesV2Response:
+def _deserialize_json(data: dict) -> GetResourcesV2Response:
     out: GetResourcesV2Response = {}  # type: ignore[typeddict-item]
     if data.get("Resources") is not None:
         import capo_securityhub.types.resources
 
-        out["resources"] = capo_securityhub.types.resources.deserialize_json(
+        out["resources"] = capo_securityhub.types.resources._deserialize_json(
             data["Resources"]
         )
     if data.get("NextToken") is not None:

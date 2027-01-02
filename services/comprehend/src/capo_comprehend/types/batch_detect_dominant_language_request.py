@@ -16,12 +16,12 @@ class BatchDetectDominantLanguageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchDetectDominantLanguageRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchDetectDominantLanguageRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.customer_input_string_list
 
     out["TextList"] = (
-        capo_comprehend.types.customer_input_string_list.serialize_aws_json_1_1(
+        capo_comprehend.types.customer_input_string_list._serialize_aws_json_1_1(
             value["text_list"]
         )
     )
@@ -29,17 +29,17 @@ def serialize_aws_json_1_1(value: BatchDetectDominantLanguageRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDetectDominantLanguageRequest) -> dict:
+def _serialize_cbor(value: BatchDetectDominantLanguageRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.customer_input_string_list
 
-    out["TextList"] = capo_comprehend.types.customer_input_string_list.serialize_cbor(
+    out["TextList"] = capo_comprehend.types.customer_input_string_list._serialize_cbor(
         value["text_list"]
     )
     return out
 
 
-def redact_sensitive(value: BatchDetectDominantLanguageRequest) -> dict[str, Any]:
+def _redact_sensitive(value: BatchDetectDominantLanguageRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text_list" in value:
         out["text_list"] = "*** Sensitive Data Redacted ***"

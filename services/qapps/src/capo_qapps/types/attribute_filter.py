@@ -38,134 +38,136 @@ class AttributeFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeFilter) -> dict:
+def _serialize_json(value: AttributeFilter) -> dict:
     out: dict = {}
     if "and_all_filters" in value:
         import capo_qapps.types.attribute_filters
 
-        out["andAllFilters"] = capo_qapps.types.attribute_filters.serialize_json(
+        out["andAllFilters"] = capo_qapps.types.attribute_filters._serialize_json(
             value["and_all_filters"]
         )
     if "or_all_filters" in value:
         import capo_qapps.types.attribute_filters
 
-        out["orAllFilters"] = capo_qapps.types.attribute_filters.serialize_json(
+        out["orAllFilters"] = capo_qapps.types.attribute_filters._serialize_json(
             value["or_all_filters"]
         )
     if "not_filter" in value:
         import capo_qapps.types.attribute_filter
 
-        out["notFilter"] = capo_qapps.types.attribute_filter.serialize_json(
+        out["notFilter"] = capo_qapps.types.attribute_filter._serialize_json(
             value["not_filter"]
         )
     if "equals_to" in value:
         import capo_qapps.types.document_attribute
 
-        out["equalsTo"] = capo_qapps.types.document_attribute.serialize_json(
+        out["equalsTo"] = capo_qapps.types.document_attribute._serialize_json(
             value["equals_to"]
         )
     if "contains_all" in value:
         import capo_qapps.types.document_attribute
 
-        out["containsAll"] = capo_qapps.types.document_attribute.serialize_json(
+        out["containsAll"] = capo_qapps.types.document_attribute._serialize_json(
             value["contains_all"]
         )
     if "contains_any" in value:
         import capo_qapps.types.document_attribute
 
-        out["containsAny"] = capo_qapps.types.document_attribute.serialize_json(
+        out["containsAny"] = capo_qapps.types.document_attribute._serialize_json(
             value["contains_any"]
         )
     if "greater_than" in value:
         import capo_qapps.types.document_attribute
 
-        out["greaterThan"] = capo_qapps.types.document_attribute.serialize_json(
+        out["greaterThan"] = capo_qapps.types.document_attribute._serialize_json(
             value["greater_than"]
         )
     if "greater_than_or_equals" in value:
         import capo_qapps.types.document_attribute
 
-        out["greaterThanOrEquals"] = capo_qapps.types.document_attribute.serialize_json(
-            value["greater_than_or_equals"]
+        out["greaterThanOrEquals"] = (
+            capo_qapps.types.document_attribute._serialize_json(
+                value["greater_than_or_equals"]
+            )
         )
     if "less_than" in value:
         import capo_qapps.types.document_attribute
 
-        out["lessThan"] = capo_qapps.types.document_attribute.serialize_json(
+        out["lessThan"] = capo_qapps.types.document_attribute._serialize_json(
             value["less_than"]
         )
     if "less_than_or_equals" in value:
         import capo_qapps.types.document_attribute
 
-        out["lessThanOrEquals"] = capo_qapps.types.document_attribute.serialize_json(
+        out["lessThanOrEquals"] = capo_qapps.types.document_attribute._serialize_json(
             value["less_than_or_equals"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AttributeFilter:
+def _deserialize_json(data: dict) -> AttributeFilter:
     out: AttributeFilter = {}  # type: ignore[typeddict-item]
     if data.get("andAllFilters") is not None:
         import capo_qapps.types.attribute_filters
 
-        out["and_all_filters"] = capo_qapps.types.attribute_filters.deserialize_json(
+        out["and_all_filters"] = capo_qapps.types.attribute_filters._deserialize_json(
             data["andAllFilters"]
         )
     if data.get("orAllFilters") is not None:
         import capo_qapps.types.attribute_filters
 
-        out["or_all_filters"] = capo_qapps.types.attribute_filters.deserialize_json(
+        out["or_all_filters"] = capo_qapps.types.attribute_filters._deserialize_json(
             data["orAllFilters"]
         )
     if data.get("notFilter") is not None:
         import capo_qapps.types.attribute_filter
 
-        out["not_filter"] = capo_qapps.types.attribute_filter.deserialize_json(
+        out["not_filter"] = capo_qapps.types.attribute_filter._deserialize_json(
             data["notFilter"]
         )
     if data.get("equalsTo") is not None:
         import capo_qapps.types.document_attribute
 
-        out["equals_to"] = capo_qapps.types.document_attribute.deserialize_json(
+        out["equals_to"] = capo_qapps.types.document_attribute._deserialize_json(
             data["equalsTo"]
         )
     if data.get("containsAll") is not None:
         import capo_qapps.types.document_attribute
 
-        out["contains_all"] = capo_qapps.types.document_attribute.deserialize_json(
+        out["contains_all"] = capo_qapps.types.document_attribute._deserialize_json(
             data["containsAll"]
         )
     if data.get("containsAny") is not None:
         import capo_qapps.types.document_attribute
 
-        out["contains_any"] = capo_qapps.types.document_attribute.deserialize_json(
+        out["contains_any"] = capo_qapps.types.document_attribute._deserialize_json(
             data["containsAny"]
         )
     if data.get("greaterThan") is not None:
         import capo_qapps.types.document_attribute
 
-        out["greater_than"] = capo_qapps.types.document_attribute.deserialize_json(
+        out["greater_than"] = capo_qapps.types.document_attribute._deserialize_json(
             data["greaterThan"]
         )
     if data.get("greaterThanOrEquals") is not None:
         import capo_qapps.types.document_attribute
 
         out["greater_than_or_equals"] = (
-            capo_qapps.types.document_attribute.deserialize_json(
+            capo_qapps.types.document_attribute._deserialize_json(
                 data["greaterThanOrEquals"]
             )
         )
     if data.get("lessThan") is not None:
         import capo_qapps.types.document_attribute
 
-        out["less_than"] = capo_qapps.types.document_attribute.deserialize_json(
+        out["less_than"] = capo_qapps.types.document_attribute._deserialize_json(
             data["lessThan"]
         )
     if data.get("lessThanOrEquals") is not None:
         import capo_qapps.types.document_attribute
 
         out["less_than_or_equals"] = (
-            capo_qapps.types.document_attribute.deserialize_json(
+            capo_qapps.types.document_attribute._deserialize_json(
                 data["lessThanOrEquals"]
             )
         )

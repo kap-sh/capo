@@ -36,19 +36,19 @@ class DataLabelType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataLabelType) -> dict:
+def _serialize_json(value: DataLabelType) -> dict:
     out: dict = {}
     if "field_label_type" in value:
         import capo_quicksight.types.field_label_type
 
-        out["FieldLabelType"] = capo_quicksight.types.field_label_type.serialize_json(
+        out["FieldLabelType"] = capo_quicksight.types.field_label_type._serialize_json(
             value["field_label_type"]
         )
     if "data_path_label_type" in value:
         import capo_quicksight.types.data_path_label_type
 
         out["DataPathLabelType"] = (
-            capo_quicksight.types.data_path_label_type.serialize_json(
+            capo_quicksight.types.data_path_label_type._serialize_json(
                 value["data_path_label_type"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_json(value: DataLabelType) -> dict:
         import capo_quicksight.types.range_ends_label_type
 
         out["RangeEndsLabelType"] = (
-            capo_quicksight.types.range_ends_label_type.serialize_json(
+            capo_quicksight.types.range_ends_label_type._serialize_json(
                 value["range_ends_label_type"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_json(value: DataLabelType) -> dict:
         import capo_quicksight.types.minimum_label_type
 
         out["MinimumLabelType"] = (
-            capo_quicksight.types.minimum_label_type.serialize_json(
+            capo_quicksight.types.minimum_label_type._serialize_json(
                 value["minimum_label_type"]
             )
         )
@@ -72,20 +72,20 @@ def serialize_json(value: DataLabelType) -> dict:
         import capo_quicksight.types.maximum_label_type
 
         out["MaximumLabelType"] = (
-            capo_quicksight.types.maximum_label_type.serialize_json(
+            capo_quicksight.types.maximum_label_type._serialize_json(
                 value["maximum_label_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DataLabelType:
+def _deserialize_json(data: dict) -> DataLabelType:
     out: DataLabelType = {}  # type: ignore[typeddict-item]
     if data.get("FieldLabelType") is not None:
         import capo_quicksight.types.field_label_type
 
         out["field_label_type"] = (
-            capo_quicksight.types.field_label_type.deserialize_json(
+            capo_quicksight.types.field_label_type._deserialize_json(
                 data["FieldLabelType"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> DataLabelType:
         import capo_quicksight.types.data_path_label_type
 
         out["data_path_label_type"] = (
-            capo_quicksight.types.data_path_label_type.deserialize_json(
+            capo_quicksight.types.data_path_label_type._deserialize_json(
                 data["DataPathLabelType"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> DataLabelType:
         import capo_quicksight.types.range_ends_label_type
 
         out["range_ends_label_type"] = (
-            capo_quicksight.types.range_ends_label_type.deserialize_json(
+            capo_quicksight.types.range_ends_label_type._deserialize_json(
                 data["RangeEndsLabelType"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> DataLabelType:
         import capo_quicksight.types.minimum_label_type
 
         out["minimum_label_type"] = (
-            capo_quicksight.types.minimum_label_type.deserialize_json(
+            capo_quicksight.types.minimum_label_type._deserialize_json(
                 data["MinimumLabelType"]
             )
         )
@@ -117,20 +117,20 @@ def deserialize_json(data: dict) -> DataLabelType:
         import capo_quicksight.types.maximum_label_type
 
         out["maximum_label_type"] = (
-            capo_quicksight.types.maximum_label_type.deserialize_json(
+            capo_quicksight.types.maximum_label_type._deserialize_json(
                 data["MaximumLabelType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DataLabelType) -> dict[str, Any]:
+def _redact_sensitive(value: DataLabelType) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "data_path_label_type" in value:
         import capo_quicksight.types.data_path_label_type
 
         out["data_path_label_type"] = (
-            capo_quicksight.types.data_path_label_type.redact_sensitive(
+            capo_quicksight.types.data_path_label_type._redact_sensitive(
                 value["data_path_label_type"]
             )
         )

@@ -19,9 +19,9 @@ FixedAfd: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FixedAfd) -> str:
+def _serialize_json(value: FixedAfd) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FixedAfd:
+def _deserialize_json(data: str) -> FixedAfd:
     return cast(FixedAfd, data)

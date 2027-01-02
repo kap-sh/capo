@@ -29,12 +29,12 @@ class AzureResourceIdsQuery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureResourceIdsQuery) -> dict:
+def _serialize_json(value: AzureResourceIdsQuery) -> dict:
     out: dict = {}
     if "scope" in value:
         import capo_observabilityadmin.types.azure_query_scope
 
-        out["Scope"] = capo_observabilityadmin.types.azure_query_scope.serialize_json(
+        out["Scope"] = capo_observabilityadmin.types.azure_query_scope._serialize_json(
             value["scope"]
         )
     if "resource_type" in value:
@@ -45,7 +45,7 @@ def serialize_json(value: AzureResourceIdsQuery) -> dict:
         import capo_observabilityadmin.types.tag_filter_list
 
         out["TagFilters"] = (
-            capo_observabilityadmin.types.tag_filter_list.serialize_json(
+            capo_observabilityadmin.types.tag_filter_list._serialize_json(
                 value["tag_filters"]
             )
         )

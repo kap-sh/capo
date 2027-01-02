@@ -10,9 +10,9 @@ FrequencyUnits: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrequencyUnits) -> str:
+def _serialize_json(value: FrequencyUnits) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FrequencyUnits:
+def _deserialize_json(data: str) -> FrequencyUnits:
     return cast(FrequencyUnits, data)

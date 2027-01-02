@@ -11,7 +11,7 @@ HostedConfigurationVersionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> HostedConfigurationVersionSummaryList:
+def _deserialize_json(data: list) -> HostedConfigurationVersionSummaryList:
     import capo_appconfig.types.hosted_configuration_version_summary
 
     out: HostedConfigurationVersionSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> HostedConfigurationVersionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_appconfig.types.hosted_configuration_version_summary.deserialize_json(
+            capo_appconfig.types.hosted_configuration_version_summary._deserialize_json(
                 item
             )
         )

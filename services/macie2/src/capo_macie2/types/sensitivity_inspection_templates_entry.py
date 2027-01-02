@@ -16,7 +16,7 @@ class SensitivityInspectionTemplatesEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SensitivityInspectionTemplatesEntry:
+def _deserialize_json(data: dict) -> SensitivityInspectionTemplatesEntry:
     out: SensitivityInspectionTemplatesEntry = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]

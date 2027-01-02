@@ -35,7 +35,7 @@ class Trigger(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Trigger:
+def _deserialize_json(data: dict) -> Trigger:
     out: Trigger = {}  # type: ignore[typeddict-item]
     if data.get("triggerId") is not None:
         out["trigger_id"] = data["triggerId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> Trigger:
     if data.get("condition") is not None:
         import capo_devops_agent.types.trigger_condition
 
-        out["condition"] = capo_devops_agent.types.trigger_condition.deserialize_json(
+        out["condition"] = capo_devops_agent.types.trigger_condition._deserialize_json(
             data["condition"]
         )
     else:
@@ -68,8 +68,10 @@ def deserialize_json(data: dict) -> Trigger:
     if data.get("createdAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["created_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["createdAt"]
+        out["created_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["createdAt"]
+            )
         )
     else:
         import datetime
@@ -78,8 +80,10 @@ def deserialize_json(data: dict) -> Trigger:
     if data.get("updatedAt") is not None:
         import capo_devops_agent.types._prelude.timestamp
 
-        out["updated_at"] = capo_devops_agent.types._prelude.timestamp.deserialize_json(
-            data["updatedAt"]
+        out["updated_at"] = (
+            capo_devops_agent.types._prelude.timestamp._deserialize_json(
+                data["updatedAt"]
+            )
         )
     else:
         import datetime

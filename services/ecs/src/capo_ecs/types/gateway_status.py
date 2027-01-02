@@ -13,9 +13,9 @@ GatewayStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayStatus) -> str:
+def _serialize_aws_json_1_1(value: GatewayStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> GatewayStatus:
+def _deserialize_aws_json_1_1(data: str) -> GatewayStatus:
     return cast(GatewayStatus, data)

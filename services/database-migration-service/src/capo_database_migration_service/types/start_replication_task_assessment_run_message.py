@@ -45,7 +45,7 @@ class StartReplicationTaskAssessmentRunMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartReplicationTaskAssessmentRunMessage) -> dict:
+def _serialize_aws_json_1_1(value: StartReplicationTaskAssessmentRunMessage) -> dict:
     out: dict = {}
     out["ReplicationTaskArn"] = value["replication_task_arn"]
     out["ServiceAccessRoleArn"] = value["service_access_role_arn"]
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: StartReplicationTaskAssessmentRunMessage) -> d
         import capo_database_migration_service.types.include_test_list
 
         out["IncludeOnly"] = (
-            capo_database_migration_service.types.include_test_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.include_test_list._serialize_aws_json_1_1(
                 value["include_only"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: StartReplicationTaskAssessmentRunMessage) -> d
         import capo_database_migration_service.types.exclude_test_list
 
         out["Exclude"] = (
-            capo_database_migration_service.types.exclude_test_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.exclude_test_list._serialize_aws_json_1_1(
                 value["exclude"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: StartReplicationTaskAssessmentRunMessage) -> d
         import capo_database_migration_service.types.tag_list
 
         out["Tags"] = (
-            capo_database_migration_service.types.tag_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.tag_list._serialize_aws_json_1_1(
                 value["tags"]
             )
         )

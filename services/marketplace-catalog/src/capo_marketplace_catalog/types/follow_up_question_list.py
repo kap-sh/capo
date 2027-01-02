@@ -11,7 +11,7 @@ FollowUpQuestionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FollowUpQuestionList:
+def _deserialize_json(data: list) -> FollowUpQuestionList:
     import capo_marketplace_catalog.types.follow_up_question
 
     out: FollowUpQuestionList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FollowUpQuestionList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.follow_up_question.deserialize_json(item)
+            capo_marketplace_catalog.types.follow_up_question._deserialize_json(item)
         )
     return out

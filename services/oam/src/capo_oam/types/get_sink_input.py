@@ -17,7 +17,7 @@ class GetSinkInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSinkInput) -> dict:
+def _serialize_json(value: GetSinkInput) -> dict:
     out: dict = {}
     out["Identifier"] = value["identifier"]
     if "include_tags" in value:

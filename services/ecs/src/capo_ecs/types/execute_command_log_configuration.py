@@ -23,7 +23,7 @@ class ExecuteCommandLogConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExecuteCommandLogConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ExecuteCommandLogConfiguration) -> dict:
     out: dict = {}
     if "cloud_watch_log_group_name" in value:
         out["cloudWatchLogGroupName"] = value["cloud_watch_log_group_name"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: ExecuteCommandLogConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExecuteCommandLogConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ExecuteCommandLogConfiguration:
     out: ExecuteCommandLogConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("cloudWatchLogGroupName") is not None:
         out["cloud_watch_log_group_name"] = data["cloudWatchLogGroupName"]

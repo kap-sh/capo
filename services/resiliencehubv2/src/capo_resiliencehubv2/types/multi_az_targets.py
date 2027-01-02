@@ -20,7 +20,7 @@ class MultiAzTargets(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiAzTargets) -> dict:
+def _serialize_json(value: MultiAzTargets) -> dict:
     out: dict = {}
     if "rto_in_minutes" in value:
         out["rtoInMinutes"] = value["rto_in_minutes"]
@@ -30,14 +30,14 @@ def serialize_json(value: MultiAzTargets) -> dict:
         import capo_resiliencehubv2.types.multi_az_disaster_recovery_approach
 
         out["disasterRecoveryApproach"] = (
-            capo_resiliencehubv2.types.multi_az_disaster_recovery_approach.serialize_json(
+            capo_resiliencehubv2.types.multi_az_disaster_recovery_approach._serialize_json(
                 value["disaster_recovery_approach"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiAzTargets:
+def _deserialize_json(data: dict) -> MultiAzTargets:
     out: MultiAzTargets = {}  # type: ignore[typeddict-item]
     if data.get("rtoInMinutes") is not None:
         out["rto_in_minutes"] = data["rtoInMinutes"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> MultiAzTargets:
         import capo_resiliencehubv2.types.multi_az_disaster_recovery_approach
 
         out["disaster_recovery_approach"] = (
-            capo_resiliencehubv2.types.multi_az_disaster_recovery_approach.deserialize_json(
+            capo_resiliencehubv2.types.multi_az_disaster_recovery_approach._deserialize_json(
                 data["disasterRecoveryApproach"]
             )
         )

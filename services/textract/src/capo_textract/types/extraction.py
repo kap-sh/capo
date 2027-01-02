@@ -24,13 +24,13 @@ class Extraction(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Extraction:
+def _deserialize_aws_json_1_1(data: dict) -> Extraction:
     out: Extraction = {}  # type: ignore[typeddict-item]
     if data.get("LendingDocument") is not None:
         import capo_textract.types.lending_document
 
         out["lending_document"] = (
-            capo_textract.types.lending_document.deserialize_aws_json_1_1(
+            capo_textract.types.lending_document._deserialize_aws_json_1_1(
                 data["LendingDocument"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> Extraction:
         import capo_textract.types.expense_document
 
         out["expense_document"] = (
-            capo_textract.types.expense_document.deserialize_aws_json_1_1(
+            capo_textract.types.expense_document._deserialize_aws_json_1_1(
                 data["ExpenseDocument"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> Extraction:
         import capo_textract.types.identity_document
 
         out["identity_document"] = (
-            capo_textract.types.identity_document.deserialize_aws_json_1_1(
+            capo_textract.types.identity_document._deserialize_aws_json_1_1(
                 data["IdentityDocument"]
             )
         )
@@ -54,25 +54,29 @@ def deserialize_aws_json_1_1(data: dict) -> Extraction:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Extraction:
+def _deserialize_cbor(data: dict) -> Extraction:
     out: Extraction = {}  # type: ignore[typeddict-item]
     if data.get("LendingDocument") is not None:
         import capo_textract.types.lending_document
 
-        out["lending_document"] = capo_textract.types.lending_document.deserialize_cbor(
-            data["LendingDocument"]
+        out["lending_document"] = (
+            capo_textract.types.lending_document._deserialize_cbor(
+                data["LendingDocument"]
+            )
         )
     if data.get("ExpenseDocument") is not None:
         import capo_textract.types.expense_document
 
-        out["expense_document"] = capo_textract.types.expense_document.deserialize_cbor(
-            data["ExpenseDocument"]
+        out["expense_document"] = (
+            capo_textract.types.expense_document._deserialize_cbor(
+                data["ExpenseDocument"]
+            )
         )
     if data.get("IdentityDocument") is not None:
         import capo_textract.types.identity_document
 
         out["identity_document"] = (
-            capo_textract.types.identity_document.deserialize_cbor(
+            capo_textract.types.identity_document._deserialize_cbor(
                 data["IdentityDocument"]
             )
         )

@@ -184,7 +184,7 @@ class KeyspacesClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[KeyspacesClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -275,7 +275,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateKeyspace")
         )
         input_: capo_keyspaces.types.create_keyspace_request.CreateKeyspaceRequest = {
@@ -386,7 +386,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateTable")
         )
         input_: capo_keyspaces.types.create_table_request.CreateTableRequest = {
@@ -477,7 +477,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateType")
         )
         input_: capo_keyspaces.types.create_type_request.CreateTypeRequest = {
@@ -540,7 +540,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteKeyspace")
         )
         input_: capo_keyspaces.types.delete_keyspace_request.DeleteKeyspaceRequest = {
@@ -603,7 +603,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTable")
         )
         input_: capo_keyspaces.types.delete_table_request.DeleteTableRequest = {
@@ -667,7 +667,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteType")
         )
         input_: capo_keyspaces.types.delete_type_request.DeleteTypeRequest = {
@@ -728,7 +728,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetKeyspace")
         )
         input_: capo_keyspaces.types.get_keyspace_request.GetKeyspaceRequest = {
@@ -790,7 +790,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTable")
         )
         input_: capo_keyspaces.types.get_table_request.GetTableRequest = {
@@ -853,7 +853,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetTableAutoScalingSettings")
         )
         input_: capo_keyspaces.types.get_table_auto_scaling_settings_request.GetTableAutoScalingSettingsRequest = {
@@ -916,7 +916,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetType")
         )
         input_: capo_keyspaces.types.get_type_request.GetTypeRequest = {
@@ -979,7 +979,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListKeyspaces")
         )
         input_: capo_keyspaces.types.list_keyspaces_request.ListKeyspacesRequest = {}
@@ -1067,7 +1067,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTables")
         )
         input_: capo_keyspaces.types.list_tables_request.ListTablesRequest = {
@@ -1159,7 +1159,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_keyspaces.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1251,7 +1251,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTypes")
         )
         input_: capo_keyspaces.types.list_types_request.ListTypesRequest = {
@@ -1370,7 +1370,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreTable")
         )
         input_: capo_keyspaces.types.restore_table_request.RestoreTableRequest = {
@@ -1452,7 +1452,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_keyspaces.types.tag_resource_request.TagResourceRequest = {
@@ -1516,7 +1516,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_keyspaces.types.untag_resource_request.UntagResourceRequest = {
@@ -1582,7 +1582,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateKeyspace")
         )
         input_: capo_keyspaces.types.update_keyspace_request.UpdateKeyspaceRequest = {
@@ -1690,7 +1690,7 @@ class KeyspacesClient:
                 raise ValueError(f"unknown protocol {req.options.protocol!r}")
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateTable")
         )
         input_: capo_keyspaces.types.update_table_request.UpdateTableRequest = {

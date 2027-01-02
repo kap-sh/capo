@@ -142,7 +142,7 @@ class LexRuntimeServiceClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[LexRuntimeServiceClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -217,7 +217,7 @@ class LexRuntimeServiceClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSession")
         )
         input_: capo_lex_runtime_service.types.delete_session_request.DeleteSessionRequest = {
@@ -280,11 +280,13 @@ class LexRuntimeServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_runtime_service.types.get_session_response
 
-            return capo_lex_runtime_service.types.get_session_response.redact_sensitive(
-                output
+            return (
+                capo_lex_runtime_service.types.get_session_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSession", redact_output=_redact_output),
         )
@@ -372,8 +374,10 @@ class LexRuntimeServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_runtime_service.types.post_content_request
 
-            return capo_lex_runtime_service.types.post_content_request.redact_sensitive(
-                input_
+            return (
+                capo_lex_runtime_service.types.post_content_request._redact_sensitive(
+                    input_
+                )
             )
 
         def _redact_output(
@@ -382,12 +386,12 @@ class LexRuntimeServiceClient:
             import capo_lex_runtime_service.types.post_content_response
 
             return (
-                capo_lex_runtime_service.types.post_content_response.redact_sensitive(
+                capo_lex_runtime_service.types.post_content_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PostContent", redact_input=_redact_input, redact_output=_redact_output
@@ -479,7 +483,7 @@ class LexRuntimeServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_runtime_service.types.post_text_request
 
-            return capo_lex_runtime_service.types.post_text_request.redact_sensitive(
+            return capo_lex_runtime_service.types.post_text_request._redact_sensitive(
                 input_
             )
 
@@ -488,11 +492,11 @@ class LexRuntimeServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_runtime_service.types.post_text_response
 
-            return capo_lex_runtime_service.types.post_text_response.redact_sensitive(
+            return capo_lex_runtime_service.types.post_text_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PostText", redact_input=_redact_input, redact_output=_redact_output
@@ -584,7 +588,7 @@ class LexRuntimeServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_runtime_service.types.put_session_request
 
-            return capo_lex_runtime_service.types.put_session_request.redact_sensitive(
+            return capo_lex_runtime_service.types.put_session_request._redact_sensitive(
                 input_
             )
 
@@ -593,11 +597,13 @@ class LexRuntimeServiceClient:
         ) -> dict[str, Any]:
             import capo_lex_runtime_service.types.put_session_response
 
-            return capo_lex_runtime_service.types.put_session_response.redact_sensitive(
-                output
+            return (
+                capo_lex_runtime_service.types.put_session_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "PutSession", redact_input=_redact_input, redact_output=_redact_output

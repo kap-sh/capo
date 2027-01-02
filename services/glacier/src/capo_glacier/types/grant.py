@@ -17,31 +17,31 @@ class Grant(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Grant) -> dict:
+def _serialize_json(value: Grant) -> dict:
     out: dict = {}
     if "grantee" in value:
         import capo_glacier.types.grantee
 
-        out["Grantee"] = capo_glacier.types.grantee.serialize_json(value["grantee"])
+        out["Grantee"] = capo_glacier.types.grantee._serialize_json(value["grantee"])
     if "permission" in value:
         import capo_glacier.types.permission
 
-        out["Permission"] = capo_glacier.types.permission.serialize_json(
+        out["Permission"] = capo_glacier.types.permission._serialize_json(
             value["permission"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> Grant:
+def _deserialize_json(data: dict) -> Grant:
     out: Grant = {}  # type: ignore[typeddict-item]
     if data.get("Grantee") is not None:
         import capo_glacier.types.grantee
 
-        out["grantee"] = capo_glacier.types.grantee.deserialize_json(data["Grantee"])
+        out["grantee"] = capo_glacier.types.grantee._deserialize_json(data["Grantee"])
     if data.get("Permission") is not None:
         import capo_glacier.types.permission
 
-        out["permission"] = capo_glacier.types.permission.deserialize_json(
+        out["permission"] = capo_glacier.types.permission._deserialize_json(
             data["Permission"]
         )
     return out

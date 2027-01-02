@@ -17,12 +17,12 @@ class UpdateMediaInsightsPipelineStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateMediaInsightsPipelineStatusRequest) -> dict:
+def _serialize_json(value: UpdateMediaInsightsPipelineStatusRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_media_pipelines.types.media_pipeline_status_update
 
     out["UpdateStatus"] = (
-        capo_chime_sdk_media_pipelines.types.media_pipeline_status_update.serialize_json(
+        capo_chime_sdk_media_pipelines.types.media_pipeline_status_update._serialize_json(
             value["update_status"]
         )
     )

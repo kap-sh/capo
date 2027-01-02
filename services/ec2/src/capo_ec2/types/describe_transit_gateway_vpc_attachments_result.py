@@ -21,14 +21,14 @@ class DescribeTransitGatewayVpcAttachmentsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeTransitGatewayVpcAttachmentsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeTransitGatewayVpcAttachmentsResult:
     out: DescribeTransitGatewayVpcAttachmentsResult = {}  # type: ignore[typeddict-item]
     child_transit_gateway_vpc_attachments = el.find("transitGatewayVpcAttachments")
     if child_transit_gateway_vpc_attachments is not None:
         import capo_ec2.types.transit_gateway_vpc_attachment_list
 
         out["transit_gateway_vpc_attachments"] = (
-            capo_ec2.types.transit_gateway_vpc_attachment_list.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_vpc_attachment_list._deserialize_ec2_query(
                 child_transit_gateway_vpc_attachments
             )
         )

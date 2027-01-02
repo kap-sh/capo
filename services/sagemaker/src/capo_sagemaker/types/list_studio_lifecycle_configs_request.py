@@ -44,7 +44,7 @@ class ListStudioLifecycleConfigsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
         import capo_sagemaker.types.studio_lifecycle_config_app_type
 
         out["AppTypeEquals"] = (
-            capo_sagemaker.types.studio_lifecycle_config_app_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.studio_lifecycle_config_app_type._serialize_aws_json_1_1(
                 value["app_type_equals"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_before"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["CreationTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["creation_time_after"]
             )
         )
@@ -80,7 +80,7 @@ def serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["ModifiedTimeBefore"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["modified_time_before"]
             )
         )
@@ -88,7 +88,7 @@ def serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
         import capo_sagemaker.types.timestamp
 
         out["ModifiedTimeAfter"] = (
-            capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
                 value["modified_time_after"]
             )
         )
@@ -96,14 +96,14 @@ def serialize_aws_json_1_1(value: ListStudioLifecycleConfigsRequest) -> dict:
         import capo_sagemaker.types.studio_lifecycle_config_sort_key
 
         out["SortBy"] = (
-            capo_sagemaker.types.studio_lifecycle_config_sort_key.serialize_aws_json_1_1(
+            capo_sagemaker.types.studio_lifecycle_config_sort_key._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )
     if "sort_order" in value:
         import capo_sagemaker.types.sort_order
 
-        out["SortOrder"] = capo_sagemaker.types.sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_sagemaker.types.sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     return out

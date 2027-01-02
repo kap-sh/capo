@@ -24,7 +24,7 @@ class GenericWebhook(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GenericWebhook:
+def _deserialize_json(data: dict) -> GenericWebhook:
     out: GenericWebhook = {}  # type: ignore[typeddict-item]
     if data.get("webhookUrl") is not None:
         out["webhook_url"] = data["webhookUrl"]
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GenericWebhook:
     if data.get("webhookType") is not None:
         import capo_devops_agent.types.webhook_type
 
-        out["webhook_type"] = capo_devops_agent.types.webhook_type.deserialize_json(
+        out["webhook_type"] = capo_devops_agent.types.webhook_type._deserialize_json(
             data["webhookType"]
         )
     if data.get("webhookSecret") is not None:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GenericWebhook:
     return out
 
 
-def redact_sensitive(value: GenericWebhook) -> dict[str, Any]:
+def _redact_sensitive(value: GenericWebhook) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "webhook_secret" in value:
         out["webhook_secret"] = "*** Sensitive Data Redacted ***"

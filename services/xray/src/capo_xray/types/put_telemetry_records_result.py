@@ -8,6 +8,6 @@ class PutTelemetryRecordsResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutTelemetryRecordsResult:
+def _deserialize_json(data: dict) -> PutTelemetryRecordsResult:
     out: PutTelemetryRecordsResult = {}  # type: ignore[typeddict-item]
     return out

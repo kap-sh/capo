@@ -13,7 +13,7 @@ DynamicParameterMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: DynamicParameterMap) -> dict:
+def _serialize_json(input_to_serialize: DynamicParameterMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

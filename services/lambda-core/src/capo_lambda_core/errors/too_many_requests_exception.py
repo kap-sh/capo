@@ -26,7 +26,7 @@ class TooManyRequestsException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TooManyRequestsException_:
+def _deserialize_json(data: dict) -> TooManyRequestsException_:
     out: TooManyRequestsException_ = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> TooManyRequestsException_:
     if data.get("Reason") is not None:
         import capo_lambda_core.types.throttle_reason
 
-        out["reason"] = capo_lambda_core.types.throttle_reason.deserialize_json(
+        out["reason"] = capo_lambda_core.types.throttle_reason._deserialize_json(
             data["Reason"]
         )
     return out
@@ -64,10 +64,10 @@ class TooManyRequestsException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "TooManyRequestsException":
-        out = deserialize_json(data)
+        out = _deserialize_json(data)
         if "Retry-After" in response.headers:
             out["retry_after_seconds"] = response.headers["Retry-After"]
         return cls(out, message, response=response)

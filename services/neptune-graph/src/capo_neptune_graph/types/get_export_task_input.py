@@ -14,6 +14,6 @@ class GetExportTaskInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExportTaskInput) -> dict:
+def _serialize_json(value: GetExportTaskInput) -> dict:
     out: dict = {}
     return out

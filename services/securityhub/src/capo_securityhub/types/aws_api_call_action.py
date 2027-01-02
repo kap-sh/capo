@@ -35,7 +35,7 @@ class AwsApiCallAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiCallAction) -> dict:
+def _serialize_json(value: AwsApiCallAction) -> dict:
     out: dict = {}
     if "api" in value:
         out["Api"] = value["api"]
@@ -47,7 +47,7 @@ def serialize_json(value: AwsApiCallAction) -> dict:
         import capo_securityhub.types.action_remote_ip_details
 
         out["RemoteIpDetails"] = (
-            capo_securityhub.types.action_remote_ip_details.serialize_json(
+            capo_securityhub.types.action_remote_ip_details._serialize_json(
                 value["remote_ip_details"]
             )
         )
@@ -55,14 +55,14 @@ def serialize_json(value: AwsApiCallAction) -> dict:
         import capo_securityhub.types.aws_api_call_action_domain_details
 
         out["DomainDetails"] = (
-            capo_securityhub.types.aws_api_call_action_domain_details.serialize_json(
+            capo_securityhub.types.aws_api_call_action_domain_details._serialize_json(
                 value["domain_details"]
             )
         )
     if "affected_resources" in value:
         import capo_securityhub.types.field_map
 
-        out["AffectedResources"] = capo_securityhub.types.field_map.serialize_json(
+        out["AffectedResources"] = capo_securityhub.types.field_map._serialize_json(
             value["affected_resources"]
         )
     if "first_seen" in value:
@@ -72,7 +72,7 @@ def serialize_json(value: AwsApiCallAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiCallAction:
+def _deserialize_json(data: dict) -> AwsApiCallAction:
     out: AwsApiCallAction = {}  # type: ignore[typeddict-item]
     if data.get("Api") is not None:
         out["api"] = data["Api"]
@@ -84,7 +84,7 @@ def deserialize_json(data: dict) -> AwsApiCallAction:
         import capo_securityhub.types.action_remote_ip_details
 
         out["remote_ip_details"] = (
-            capo_securityhub.types.action_remote_ip_details.deserialize_json(
+            capo_securityhub.types.action_remote_ip_details._deserialize_json(
                 data["RemoteIpDetails"]
             )
         )
@@ -92,14 +92,14 @@ def deserialize_json(data: dict) -> AwsApiCallAction:
         import capo_securityhub.types.aws_api_call_action_domain_details
 
         out["domain_details"] = (
-            capo_securityhub.types.aws_api_call_action_domain_details.deserialize_json(
+            capo_securityhub.types.aws_api_call_action_domain_details._deserialize_json(
                 data["DomainDetails"]
             )
         )
     if data.get("AffectedResources") is not None:
         import capo_securityhub.types.field_map
 
-        out["affected_resources"] = capo_securityhub.types.field_map.deserialize_json(
+        out["affected_resources"] = capo_securityhub.types.field_map._deserialize_json(
             data["AffectedResources"]
         )
     if data.get("FirstSeen") is not None:

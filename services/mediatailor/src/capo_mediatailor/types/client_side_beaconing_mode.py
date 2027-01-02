@@ -9,9 +9,9 @@ ClientSideBeaconingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClientSideBeaconingMode) -> str:
+def _serialize_json(value: ClientSideBeaconingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ClientSideBeaconingMode:
+def _deserialize_json(data: str) -> ClientSideBeaconingMode:
     return cast(ClientSideBeaconingMode, data)

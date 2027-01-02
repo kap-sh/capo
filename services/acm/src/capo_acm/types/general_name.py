@@ -54,12 +54,12 @@ GeneralName: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GeneralName:
+def _deserialize_aws_json_1_1(data: dict) -> GeneralName:
     if data.get("DirectoryName") is not None:
         import capo_acm.types.distinguished_name
 
         return {
-            "DirectoryName": capo_acm.types.distinguished_name.deserialize_aws_json_1_1(
+            "DirectoryName": capo_acm.types.distinguished_name._deserialize_aws_json_1_1(
                 data["DirectoryName"]
             )
         }
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> GeneralName:
         import capo_acm.types.other_name
 
         return {
-            "OtherName": capo_acm.types.other_name.deserialize_aws_json_1_1(
+            "OtherName": capo_acm.types.other_name._deserialize_aws_json_1_1(
                 data["OtherName"]
             )
         }

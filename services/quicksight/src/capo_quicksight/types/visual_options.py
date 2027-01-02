@@ -14,14 +14,14 @@ class VisualOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VisualOptions) -> dict:
+def _serialize_json(value: VisualOptions) -> dict:
     out: dict = {}
     if "type" in value:
         out["type"] = value["type"]
     return out
 
 
-def deserialize_json(data: dict) -> VisualOptions:
+def _deserialize_json(data: dict) -> VisualOptions:
     out: VisualOptions = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

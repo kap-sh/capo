@@ -26,7 +26,7 @@ class UpdateIpAccessSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIpAccessSettingsRequest) -> dict:
+def _serialize_json(value: UpdateIpAccessSettingsRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateIpAccessSettingsRequest) -> dict:
     if "ip_rules" in value:
         import capo_workspaces_web.types.ip_rule_list
 
-        out["ipRules"] = capo_workspaces_web.types.ip_rule_list.serialize_json(
+        out["ipRules"] = capo_workspaces_web.types.ip_rule_list._serialize_json(
             value["ip_rules"]
         )
     if "client_token" in value:
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateIpAccessSettingsRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateIpAccessSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIpAccessSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "display_name" in value:
         out["display_name"] = "*** Sensitive Data Redacted ***"

@@ -23,14 +23,16 @@ class AccountGateResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> AccountGateResult:
+def _deserialize_query(el: Element) -> AccountGateResult:
     out: AccountGateResult = {}  # type: ignore[typeddict-item]
     child_status = el.find("Status")
     if child_status is not None:
         import capo_cloudformation.types.account_gate_status
 
-        out["status"] = capo_cloudformation.types.account_gate_status.deserialize_query(
-            child_status
+        out["status"] = (
+            capo_cloudformation.types.account_gate_status._deserialize_query(
+                child_status
+            )
         )
     child_status_reason = el.find("StatusReason")
     if child_status_reason is not None:

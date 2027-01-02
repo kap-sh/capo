@@ -19,7 +19,7 @@ class SecretReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SecretReference) -> dict:
+def _serialize_json(value: SecretReference) -> dict:
     out: dict = {}
     out["secretId"] = value["secret_id"]
     out["jsonKey"] = value["json_key"]

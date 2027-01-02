@@ -9,12 +9,12 @@ Conversations: TypeAlias = list["capo_qbusiness.types.conversation.Conversation"
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Conversations:
+def _deserialize_json(data: list) -> Conversations:
     import capo_qbusiness.types.conversation
 
     out: Conversations = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qbusiness.types.conversation.deserialize_json(item))
+        out.append(capo_qbusiness.types.conversation._deserialize_json(item))
     return out

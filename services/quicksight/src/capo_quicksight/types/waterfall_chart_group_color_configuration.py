@@ -18,7 +18,7 @@ class WaterfallChartGroupColorConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WaterfallChartGroupColorConfiguration) -> dict:
+def _serialize_json(value: WaterfallChartGroupColorConfiguration) -> dict:
     out: dict = {}
     if "positive_bar_color" in value:
         out["PositiveBarColor"] = value["positive_bar_color"]
@@ -29,7 +29,7 @@ def serialize_json(value: WaterfallChartGroupColorConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> WaterfallChartGroupColorConfiguration:
+def _deserialize_json(data: dict) -> WaterfallChartGroupColorConfiguration:
     out: WaterfallChartGroupColorConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("PositiveBarColor") is not None:
         out["positive_bar_color"] = data["PositiveBarColor"]

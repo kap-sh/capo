@@ -20,7 +20,7 @@ class GetAuthenticationUrlRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAuthenticationUrlRequest) -> dict:
+def _serialize_json(value: GetAuthenticationUrlRequest) -> dict:
     out: dict = {}
     out["SessionId"] = value["session_id"]
     out["RedirectUri"] = value["redirect_uri"]

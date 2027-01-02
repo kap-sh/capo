@@ -23,7 +23,7 @@ class GetGroupVersionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetGroupVersionResponse:
+def _deserialize_json(data: dict) -> GetGroupVersionResponse:
     out: GetGroupVersionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetGroupVersionResponse:
     if data.get("Definition") is not None:
         import capo_greengrass.types.group_version
 
-        out["definition"] = capo_greengrass.types.group_version.deserialize_json(
+        out["definition"] = capo_greengrass.types.group_version._deserialize_json(
             data["Definition"]
         )
     if data.get("Id") is not None:

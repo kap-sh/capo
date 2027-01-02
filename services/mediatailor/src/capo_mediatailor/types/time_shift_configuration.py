@@ -14,13 +14,13 @@ class TimeShiftConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeShiftConfiguration) -> dict:
+def _serialize_json(value: TimeShiftConfiguration) -> dict:
     out: dict = {}
     out["MaxTimeDelaySeconds"] = value["max_time_delay_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> TimeShiftConfiguration:
+def _deserialize_json(data: dict) -> TimeShiftConfiguration:
     out: TimeShiftConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MaxTimeDelaySeconds") is not None:
         out["max_time_delay_seconds"] = data["MaxTimeDelaySeconds"]

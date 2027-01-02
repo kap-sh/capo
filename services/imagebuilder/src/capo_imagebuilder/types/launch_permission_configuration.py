@@ -27,25 +27,25 @@ class LaunchPermissionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchPermissionConfiguration) -> dict:
+def _serialize_json(value: LaunchPermissionConfiguration) -> dict:
     out: dict = {}
     if "user_ids" in value:
         import capo_imagebuilder.types.account_list
 
-        out["userIds"] = capo_imagebuilder.types.account_list.serialize_json(
+        out["userIds"] = capo_imagebuilder.types.account_list._serialize_json(
             value["user_ids"]
         )
     if "user_groups" in value:
         import capo_imagebuilder.types.string_list
 
-        out["userGroups"] = capo_imagebuilder.types.string_list.serialize_json(
+        out["userGroups"] = capo_imagebuilder.types.string_list._serialize_json(
             value["user_groups"]
         )
     if "organization_arns" in value:
         import capo_imagebuilder.types.organization_arn_list
 
         out["organizationArns"] = (
-            capo_imagebuilder.types.organization_arn_list.serialize_json(
+            capo_imagebuilder.types.organization_arn_list._serialize_json(
                 value["organization_arns"]
             )
         )
@@ -53,32 +53,32 @@ def serialize_json(value: LaunchPermissionConfiguration) -> dict:
         import capo_imagebuilder.types.organizational_unit_arn_list
 
         out["organizationalUnitArns"] = (
-            capo_imagebuilder.types.organizational_unit_arn_list.serialize_json(
+            capo_imagebuilder.types.organizational_unit_arn_list._serialize_json(
                 value["organizational_unit_arns"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LaunchPermissionConfiguration:
+def _deserialize_json(data: dict) -> LaunchPermissionConfiguration:
     out: LaunchPermissionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("userIds") is not None:
         import capo_imagebuilder.types.account_list
 
-        out["user_ids"] = capo_imagebuilder.types.account_list.deserialize_json(
+        out["user_ids"] = capo_imagebuilder.types.account_list._deserialize_json(
             data["userIds"]
         )
     if data.get("userGroups") is not None:
         import capo_imagebuilder.types.string_list
 
-        out["user_groups"] = capo_imagebuilder.types.string_list.deserialize_json(
+        out["user_groups"] = capo_imagebuilder.types.string_list._deserialize_json(
             data["userGroups"]
         )
     if data.get("organizationArns") is not None:
         import capo_imagebuilder.types.organization_arn_list
 
         out["organization_arns"] = (
-            capo_imagebuilder.types.organization_arn_list.deserialize_json(
+            capo_imagebuilder.types.organization_arn_list._deserialize_json(
                 data["organizationArns"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> LaunchPermissionConfiguration:
         import capo_imagebuilder.types.organizational_unit_arn_list
 
         out["organizational_unit_arns"] = (
-            capo_imagebuilder.types.organizational_unit_arn_list.deserialize_json(
+            capo_imagebuilder.types.organizational_unit_arn_list._deserialize_json(
                 data["organizationalUnitArns"]
             )
         )

@@ -35,6 +35,6 @@ class ListPackageVersionDependenciesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPackageVersionDependenciesRequest) -> dict:
+def _serialize_json(value: ListPackageVersionDependenciesRequest) -> dict:
     out: dict = {}
     return out

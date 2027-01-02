@@ -11,12 +11,12 @@ ExperimentRunEventList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ExperimentRunEventList:
+def _deserialize_json(data: list) -> ExperimentRunEventList:
     import capo_appconfig.types.experiment_run_event
 
     out: ExperimentRunEventList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appconfig.types.experiment_run_event.deserialize_json(item))
+        out.append(capo_appconfig.types.experiment_run_event._deserialize_json(item))
     return out

@@ -22,7 +22,7 @@ class CreateBasePathMappingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBasePathMappingRequest) -> dict:
+def _serialize_json(value: CreateBasePathMappingRequest) -> dict:
     out: dict = {}
     if "base_path" in value:
         out["basePath"] = value["base_path"]

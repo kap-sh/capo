@@ -19,12 +19,12 @@ class PutPublicAccessBlockRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: PutPublicAccessBlockRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_s3_control.types.public_access_block_configuration
 
-    capo_s3_control.types.public_access_block_configuration.serialize_xml(
+    capo_s3_control.types.public_access_block_configuration._serialize_xml(
         value["public_access_block_configuration"], el, "PublicAccessBlockConfiguration"
     )

@@ -11,9 +11,9 @@ ManifestStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ManifestStatus) -> str:
+def _serialize_aws_json_1_0(value: ManifestStatus) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> ManifestStatus:
+def _deserialize_aws_json_1_0(data: str) -> ManifestStatus:
     return cast(ManifestStatus, data)

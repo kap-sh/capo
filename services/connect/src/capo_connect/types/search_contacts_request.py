@@ -29,18 +29,18 @@ class SearchContactsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsRequest) -> dict:
+def _serialize_json(value: SearchContactsRequest) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     import capo_connect.types.search_contacts_time_range
 
-    out["TimeRange"] = capo_connect.types.search_contacts_time_range.serialize_json(
+    out["TimeRange"] = capo_connect.types.search_contacts_time_range._serialize_json(
         value["time_range"]
     )
     if "search_criteria" in value:
         import capo_connect.types.search_criteria
 
-        out["SearchCriteria"] = capo_connect.types.search_criteria.serialize_json(
+        out["SearchCriteria"] = capo_connect.types.search_criteria._serialize_json(
             value["search_criteria"]
         )
     if "max_results" in value:
@@ -50,16 +50,16 @@ def serialize_json(value: SearchContactsRequest) -> dict:
     if "sort" in value:
         import capo_connect.types.sort
 
-        out["Sort"] = capo_connect.types.sort.serialize_json(value["sort"])
+        out["Sort"] = capo_connect.types.sort._serialize_json(value["sort"])
     return out
 
 
-def redact_sensitive(value: SearchContactsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: SearchContactsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_criteria" in value:
         import capo_connect.types.search_criteria
 
-        out["search_criteria"] = capo_connect.types.search_criteria.redact_sensitive(
+        out["search_criteria"] = capo_connect.types.search_criteria._redact_sensitive(
             value["search_criteria"]
         )
     return out

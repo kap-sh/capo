@@ -128,11 +128,11 @@ class Dataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_dataset_request
 
-            return capo_bedrock_agentcore_control.types.create_dataset_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_dataset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataset", redact_input=_redact_input),
         )
@@ -205,11 +205,11 @@ class Dataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_dataset_response
 
-            return capo_bedrock_agentcore_control.types.get_dataset_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_dataset_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataset", redact_output=_redact_output),
         )
@@ -268,7 +268,7 @@ class Dataset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDataset")
         )
         input_: capo_bedrock_agentcore_control.types.update_dataset_request.UpdateDatasetRequest = {
@@ -327,7 +327,7 @@ class Dataset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_bedrock_agentcore_control.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -383,7 +383,7 @@ class Dataset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_bedrock_agentcore_control.types.list_datasets_request.ListDatasetsRequest = {}
@@ -449,11 +449,11 @@ class Dataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.add_dataset_examples_request
 
-            return capo_bedrock_agentcore_control.types.add_dataset_examples_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.add_dataset_examples_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AddDatasetExamples", redact_input=_redact_input),
         )
@@ -513,7 +513,7 @@ class Dataset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDatasetVersion")
         )
         input_: capo_bedrock_agentcore_control.types.create_dataset_version_request.CreateDatasetVersionRequest = {
@@ -572,7 +572,7 @@ class Dataset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDatasetExamples")
         )
         input_: capo_bedrock_agentcore_control.types.delete_dataset_examples_request.DeleteDatasetExamplesRequest = {
@@ -643,11 +643,11 @@ class Dataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_dataset_examples_response
 
-            return capo_bedrock_agentcore_control.types.list_dataset_examples_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_dataset_examples_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDatasetExamples", redact_output=_redact_output),
         )
@@ -713,7 +713,7 @@ class Dataset:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatasetVersions")
         )
         input_: capo_bedrock_agentcore_control.types.list_dataset_versions_request.ListDatasetVersionsRequest = {
@@ -781,11 +781,11 @@ class Dataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_dataset_examples_request
 
-            return capo_bedrock_agentcore_control.types.update_dataset_examples_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_dataset_examples_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateDatasetExamples", redact_input=_redact_input),
         )
@@ -871,11 +871,11 @@ class AsyncDataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_dataset_request
 
-            return capo_bedrock_agentcore_control.types.create_dataset_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_dataset_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateDataset", redact_input=_redact_input),
         )
@@ -949,11 +949,11 @@ class AsyncDataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_dataset_response
 
-            return capo_bedrock_agentcore_control.types.get_dataset_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_dataset_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataset", redact_output=_redact_output),
         )
@@ -1013,7 +1013,7 @@ class AsyncDataset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateDataset")
         )
         input_: capo_bedrock_agentcore_control.types.update_dataset_request.UpdateDatasetRequest = {
@@ -1073,7 +1073,7 @@ class AsyncDataset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataset")
         )
         input_: capo_bedrock_agentcore_control.types.delete_dataset_request.DeleteDatasetRequest = {
@@ -1130,7 +1130,7 @@ class AsyncDataset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatasets")
         )
         input_: capo_bedrock_agentcore_control.types.list_datasets_request.ListDatasetsRequest = {}
@@ -1197,11 +1197,11 @@ class AsyncDataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.add_dataset_examples_request
 
-            return capo_bedrock_agentcore_control.types.add_dataset_examples_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.add_dataset_examples_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("AddDatasetExamples", redact_input=_redact_input),
         )
@@ -1262,7 +1262,7 @@ class AsyncDataset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateDatasetVersion")
         )
         input_: capo_bedrock_agentcore_control.types.create_dataset_version_request.CreateDatasetVersionRequest = {
@@ -1322,7 +1322,7 @@ class AsyncDataset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDatasetExamples")
         )
         input_: capo_bedrock_agentcore_control.types.delete_dataset_examples_request.DeleteDatasetExamplesRequest = {
@@ -1394,11 +1394,11 @@ class AsyncDataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_dataset_examples_response
 
-            return capo_bedrock_agentcore_control.types.list_dataset_examples_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_dataset_examples_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListDatasetExamples", redact_output=_redact_output),
         )
@@ -1465,7 +1465,7 @@ class AsyncDataset:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListDatasetVersions")
         )
         input_: capo_bedrock_agentcore_control.types.list_dataset_versions_request.ListDatasetVersionsRequest = {
@@ -1534,11 +1534,11 @@ class AsyncDataset:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_dataset_examples_request
 
-            return capo_bedrock_agentcore_control.types.update_dataset_examples_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_dataset_examples_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateDatasetExamples", redact_input=_redact_input),
         )

@@ -17,13 +17,13 @@ class ListEarthObservationJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListEarthObservationJobOutput:
+def _deserialize_json(data: dict) -> ListEarthObservationJobOutput:
     out: ListEarthObservationJobOutput = {}  # type: ignore[typeddict-item]
     if data.get("EarthObservationJobSummaries") is not None:
         import capo_sagemaker_geospatial.types.earth_observation_job_list
 
         out["earth_observation_job_summaries"] = (
-            capo_sagemaker_geospatial.types.earth_observation_job_list.deserialize_json(
+            capo_sagemaker_geospatial.types.earth_observation_job_list._deserialize_json(
                 data["EarthObservationJobSummaries"]
             )
         )
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ListEarthObservationJobOutput:
     return out
 
 
-def redact_sensitive(value: ListEarthObservationJobOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListEarthObservationJobOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "next_token" in value:
         out["next_token"] = "*** Sensitive Data Redacted ***"

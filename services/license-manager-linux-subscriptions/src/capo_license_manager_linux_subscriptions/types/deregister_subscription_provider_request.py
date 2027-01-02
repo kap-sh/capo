@@ -14,7 +14,7 @@ class DeregisterSubscriptionProviderRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeregisterSubscriptionProviderRequest) -> dict:
+def _serialize_json(value: DeregisterSubscriptionProviderRequest) -> dict:
     out: dict = {}
     out["SubscriptionProviderArn"] = value["subscription_provider_arn"]
     return out

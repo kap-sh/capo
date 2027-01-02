@@ -19,7 +19,7 @@ class ListCertificateAuthoritiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthoritiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthoritiesResponse:
     out: ListCertificateAuthoritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthoritiesResponse:
         import capo_acm_pca.types.certificate_authorities
 
         out["certificate_authorities"] = (
-            capo_acm_pca.types.certificate_authorities.deserialize_aws_json_1_1(
+            capo_acm_pca.types.certificate_authorities._deserialize_aws_json_1_1(
                 data["CertificateAuthorities"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListCertificateAuthoritiesResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListCertificateAuthoritiesResponse:
+def _deserialize_cbor(data: dict) -> ListCertificateAuthoritiesResponse:
     out: ListCertificateAuthoritiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ListCertificateAuthoritiesResponse:
         import capo_acm_pca.types.certificate_authorities
 
         out["certificate_authorities"] = (
-            capo_acm_pca.types.certificate_authorities.deserialize_cbor(
+            capo_acm_pca.types.certificate_authorities._deserialize_cbor(
                 data["CertificateAuthorities"]
             )
         )

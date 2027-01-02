@@ -19,18 +19,18 @@ class TriggerConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerConfig) -> dict:
+def _serialize_json(value: TriggerConfig) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.trigger_type
 
-    out["TriggerType"] = capo_customer_profiles.types.trigger_type.serialize_json(
+    out["TriggerType"] = capo_customer_profiles.types.trigger_type._serialize_json(
         value["trigger_type"]
     )
     if "trigger_properties" in value:
         import capo_customer_profiles.types.trigger_properties
 
         out["TriggerProperties"] = (
-            capo_customer_profiles.types.trigger_properties.serialize_json(
+            capo_customer_profiles.types.trigger_properties._serialize_json(
                 value["trigger_properties"]
             )
         )

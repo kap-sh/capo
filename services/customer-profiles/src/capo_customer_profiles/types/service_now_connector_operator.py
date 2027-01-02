@@ -28,5 +28,5 @@ ServiceNowConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServiceNowConnectorOperator) -> str:
+def _serialize_json(value: ServiceNowConnectorOperator) -> str:
     return value

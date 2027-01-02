@@ -8,11 +8,11 @@ class OneTimeSchedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OneTimeSchedule) -> dict:
+def _serialize_json(value: OneTimeSchedule) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> OneTimeSchedule:
+def _deserialize_json(data: dict) -> OneTimeSchedule:
     out: OneTimeSchedule = {}  # type: ignore[typeddict-item]
     return out

@@ -11,21 +11,21 @@ ListOfClosedDaysRules: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfClosedDaysRules) -> list:
+def _serialize_json(value: ListOfClosedDaysRules) -> list:
     import capo_pinpoint.types.closed_days_rule
 
     out: list = []
     for item in value:
-        out.append(capo_pinpoint.types.closed_days_rule.serialize_json(item))
+        out.append(capo_pinpoint.types.closed_days_rule._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ListOfClosedDaysRules:
+def _deserialize_json(data: list) -> ListOfClosedDaysRules:
     import capo_pinpoint.types.closed_days_rule
 
     out: ListOfClosedDaysRules = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_pinpoint.types.closed_days_rule.deserialize_json(item))
+        out.append(capo_pinpoint.types.closed_days_rule._deserialize_json(item))
     return out

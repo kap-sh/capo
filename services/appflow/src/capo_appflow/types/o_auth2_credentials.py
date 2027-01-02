@@ -27,7 +27,7 @@ class OAuth2Credentials(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2Credentials) -> dict:
+def _serialize_json(value: OAuth2Credentials) -> dict:
     out: dict = {}
     if "client_id" in value:
         out["clientId"] = value["client_id"]
@@ -41,14 +41,14 @@ def serialize_json(value: OAuth2Credentials) -> dict:
         import capo_appflow.types.connector_o_auth_request
 
         out["oAuthRequest"] = (
-            capo_appflow.types.connector_o_auth_request.serialize_json(
+            capo_appflow.types.connector_o_auth_request._serialize_json(
                 value["o_auth_request"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OAuth2Credentials) -> dict[str, Any]:
+def _redact_sensitive(value: OAuth2Credentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_secret" in value:
         out["client_secret"] = "*** Sensitive Data Redacted ***"
@@ -58,7 +58,7 @@ def redact_sensitive(value: OAuth2Credentials) -> dict[str, Any]:
         import capo_appflow.types.connector_o_auth_request
 
         out["o_auth_request"] = (
-            capo_appflow.types.connector_o_auth_request.redact_sensitive(
+            capo_appflow.types.connector_o_auth_request._redact_sensitive(
                 value["o_auth_request"]
             )
         )

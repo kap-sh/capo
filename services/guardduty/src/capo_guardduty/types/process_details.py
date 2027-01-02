@@ -41,7 +41,7 @@ class ProcessDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProcessDetails:
+def _deserialize_json(data: dict) -> ProcessDetails:
     out: ProcessDetails = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> ProcessDetails:
     if data.get("startTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["start_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["start_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("uuid") is not None:
@@ -74,5 +74,5 @@ def deserialize_json(data: dict) -> ProcessDetails:
     if data.get("lineage") is not None:
         import capo_guardduty.types.lineage
 
-        out["lineage"] = capo_guardduty.types.lineage.deserialize_json(data["lineage"])
+        out["lineage"] = capo_guardduty.types.lineage._deserialize_json(data["lineage"])
     return out

@@ -14,12 +14,12 @@ class DescribeDatasetResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDatasetResponse:
     out: DescribeDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("dataset") is not None:
         import capo_personalize.types.dataset
 
-        out["dataset"] = capo_personalize.types.dataset.deserialize_aws_json_1_1(
+        out["dataset"] = capo_personalize.types.dataset._deserialize_aws_json_1_1(
             data["dataset"]
         )
     return out

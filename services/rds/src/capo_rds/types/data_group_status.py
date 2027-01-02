@@ -20,9 +20,9 @@ DataGroupStatus: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> DataGroupStatus:
+def _from_query_text(text: str) -> DataGroupStatus:
     return cast(DataGroupStatus, text)
 
 
-def deserialize_query(el: Element) -> DataGroupStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> DataGroupStatus:
+    return _from_query_text(el.text or "")

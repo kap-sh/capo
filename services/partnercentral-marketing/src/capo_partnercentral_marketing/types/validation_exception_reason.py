@@ -12,5 +12,5 @@ ValidationExceptionReason: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> ValidationExceptionReason:
+def _deserialize_cbor(data: str) -> ValidationExceptionReason:
     return cast(ValidationExceptionReason, data)

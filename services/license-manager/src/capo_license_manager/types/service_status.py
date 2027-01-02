@@ -21,13 +21,13 @@ class ServiceStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceStatus:
     out: ServiceStatus = {}  # type: ignore[typeddict-item]
     if data.get("CrossAccountDiscovery") is not None:
         import capo_license_manager.types.cross_account_discovery_service_status
 
         out["cross_account_discovery"] = (
-            capo_license_manager.types.cross_account_discovery_service_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.cross_account_discovery_service_status._deserialize_aws_json_1_1(
                 data["CrossAccountDiscovery"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceStatus:
         import capo_license_manager.types.cross_region_discovery_status
 
         out["cross_region_discovery"] = (
-            capo_license_manager.types.cross_region_discovery_status.deserialize_aws_json_1_1(
+            capo_license_manager.types.cross_region_discovery_status._deserialize_aws_json_1_1(
                 data["CrossRegionDiscovery"]
             )
         )

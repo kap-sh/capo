@@ -19,7 +19,7 @@ class StaticPolicyDefinitionDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StaticPolicyDefinitionDetail:
+def _deserialize_aws_json_1_0(data: dict) -> StaticPolicyDefinitionDetail:
     out: StaticPolicyDefinitionDetail = {}  # type: ignore[typeddict-item]
     if data.get("description") is not None:
         out["description"] = data["description"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_0(data: dict) -> StaticPolicyDefinitionDetail:
     return out
 
 
-def redact_sensitive(value: StaticPolicyDefinitionDetail) -> dict[str, Any]:
+def _redact_sensitive(value: StaticPolicyDefinitionDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

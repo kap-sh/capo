@@ -34,7 +34,7 @@ class GetUserResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetUserResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetUserResponse:
     out: GetUserResponse = {}  # type: ignore[typeddict-item]
     if data.get("Username") is not None:
         out["username"] = data["Username"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserResponse:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.attribute_list_type._deserialize_aws_json_1_1(
                 data["UserAttributes"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserResponse:
         import capo_cognito_identity_provider.types.mfa_option_list_type
 
         out["mfa_options"] = (
-            capo_cognito_identity_provider.types.mfa_option_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.mfa_option_list_type._deserialize_aws_json_1_1(
                 data["MFAOptions"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetUserResponse:
         import capo_cognito_identity_provider.types.user_mfa_setting_list_type
 
         out["user_mfa_setting_list"] = (
-            capo_cognito_identity_provider.types.user_mfa_setting_list_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_mfa_setting_list_type._deserialize_aws_json_1_1(
                 data["UserMFASettingList"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetUserResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetUserResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "username" in value:
         out["username"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: GetUserResponse) -> dict[str, Any]:
         import capo_cognito_identity_provider.types.attribute_list_type
 
         out["user_attributes"] = (
-            capo_cognito_identity_provider.types.attribute_list_type.redact_sensitive(
+            capo_cognito_identity_provider.types.attribute_list_type._redact_sensitive(
                 value["user_attributes"]
             )
         )

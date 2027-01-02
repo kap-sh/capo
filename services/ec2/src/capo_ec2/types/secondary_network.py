@@ -57,7 +57,7 @@ class SecondaryNetwork(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
+def _deserialize_ec2_query(el: Element) -> SecondaryNetwork:
     out: SecondaryNetwork = {}  # type: ignore[typeddict-item]
     child_secondary_network_id = el.find("secondaryNetworkId")
     if child_secondary_network_id is not None:
@@ -72,7 +72,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
     if child_type is not None:
         import capo_ec2.types.secondary_network_type
 
-        out["type"] = capo_ec2.types.secondary_network_type.deserialize_ec2_query(
+        out["type"] = capo_ec2.types.secondary_network_type._deserialize_ec2_query(
             child_type
         )
     child_vlan_mode = el.find("vlanMode")
@@ -80,7 +80,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
         import capo_ec2.types.secondary_network_vlan_mode
 
         out["vlan_mode"] = (
-            capo_ec2.types.secondary_network_vlan_mode.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_vlan_mode._deserialize_ec2_query(
                 child_vlan_mode
             )
         )
@@ -88,7 +88,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
     if child_state is not None:
         import capo_ec2.types.secondary_network_state
 
-        out["state"] = capo_ec2.types.secondary_network_state.deserialize_ec2_query(
+        out["state"] = capo_ec2.types.secondary_network_state._deserialize_ec2_query(
             child_state
         )
     child_state_reason = el.find("stateReason")
@@ -99,7 +99,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
         import capo_ec2.types.secondary_network_ipv4_cidr_block_association_list
 
         out["ipv4_cidr_block_associations"] = (
-            capo_ec2.types.secondary_network_ipv4_cidr_block_association_list.deserialize_ec2_query(
+            capo_ec2.types.secondary_network_ipv4_cidr_block_association_list._deserialize_ec2_query(
                 child_ipv4_cidr_block_associations
             )
         )
@@ -107,7 +107,7 @@ def deserialize_ec2_query(el: Element) -> SecondaryNetwork:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_availability_zone = el.find("availabilityZone")
     if child_availability_zone is not None:
         out["availability_zone"] = str(child_availability_zone.text or "")

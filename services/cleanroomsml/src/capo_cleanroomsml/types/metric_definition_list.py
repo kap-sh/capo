@@ -11,21 +11,21 @@ MetricDefinitionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetricDefinitionList) -> list:
+def _serialize_json(value: MetricDefinitionList) -> list:
     import capo_cleanroomsml.types.metric_definition
 
     out: list = []
     for item in value:
-        out.append(capo_cleanroomsml.types.metric_definition.serialize_json(item))
+        out.append(capo_cleanroomsml.types.metric_definition._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> MetricDefinitionList:
+def _deserialize_json(data: list) -> MetricDefinitionList:
     import capo_cleanroomsml.types.metric_definition
 
     out: MetricDefinitionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cleanroomsml.types.metric_definition.deserialize_json(item))
+        out.append(capo_cleanroomsml.types.metric_definition._deserialize_json(item))
     return out

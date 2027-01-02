@@ -37,13 +37,13 @@ class PutRecordInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutRecordInput) -> dict:
+def _serialize_aws_json_1_1(value: PutRecordInput) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
     import capo_kinesis.types.data
 
-    out["Data"] = capo_kinesis.types.data.serialize_aws_json_1_1(value["data"])
+    out["Data"] = capo_kinesis.types.data._serialize_aws_json_1_1(value["data"])
     if "partition_key" in value:
         out["PartitionKey"] = value["partition_key"]
     if "explicit_hash_key" in value:

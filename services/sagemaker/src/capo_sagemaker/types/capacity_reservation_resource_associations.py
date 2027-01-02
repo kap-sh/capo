@@ -11,7 +11,7 @@ CapacityReservationResourceAssociations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> CapacityReservationResourceAssociations:
+def _deserialize_aws_json_1_1(data: list) -> CapacityReservationResourceAssociations:
     import capo_sagemaker.types.capacity_reservation_resource_association
 
     out: CapacityReservationResourceAssociations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> CapacityReservationResourceAssociati
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.capacity_reservation_resource_association.deserialize_aws_json_1_1(
+            capo_sagemaker.types.capacity_reservation_resource_association._deserialize_aws_json_1_1(
                 item
             )
         )

@@ -16,7 +16,7 @@ class NoteUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NoteUpdate) -> dict:
+def _serialize_json(value: NoteUpdate) -> dict:
     out: dict = {}
     if "text" in value:
         out["Text"] = value["text"]
@@ -25,7 +25,7 @@ def serialize_json(value: NoteUpdate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> NoteUpdate:
+def _deserialize_json(data: dict) -> NoteUpdate:
     out: NoteUpdate = {}  # type: ignore[typeddict-item]
     if data.get("Text") is not None:
         out["text"] = data["Text"]

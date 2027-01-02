@@ -19,7 +19,7 @@ class InputContentBlock(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputContentBlock) -> dict:
+def _serialize_json(value: InputContentBlock) -> dict:
     out: dict = {}
     out["path"] = value["path"]
     if "text" in value:
@@ -27,11 +27,11 @@ def serialize_json(value: InputContentBlock) -> dict:
     if "blob" in value:
         import capo_bedrock_agentcore.types.body
 
-        out["blob"] = capo_bedrock_agentcore.types.body.serialize_json(value["blob"])
+        out["blob"] = capo_bedrock_agentcore.types.body._serialize_json(value["blob"])
     return out
 
 
-def redact_sensitive(value: InputContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: InputContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "blob" in value:
         out["blob"] = "*** Sensitive Data Redacted ***"

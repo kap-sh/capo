@@ -20,7 +20,7 @@ class ListTestGridSessionActionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTestGridSessionActionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTestGridSessionActionsRequest) -> dict:
     out: dict = {}
     out["sessionArn"] = value["session_arn"]
     if "max_result" in value:

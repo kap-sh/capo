@@ -11,43 +11,43 @@ Metrics: TypeAlias = list["capo_cloudwatch.types.metric.Metric"]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> Metrics:
+def _deserialize_aws_json_1_0(data: list) -> Metrics:
     import capo_cloudwatch.types.metric
 
     out: Metrics = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.metric.deserialize_aws_json_1_0(item))
+        out.append(capo_cloudwatch.types.metric._deserialize_aws_json_1_0(item))
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> Metrics:
+def _deserialize_query(el: Element) -> Metrics:
     import capo_cloudwatch.types.metric
 
     out: Metrics = []
     for child in el.findall("member"):
-        out.append(capo_cloudwatch.types.metric.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> Metrics:
+def _deserialize_query_flat(parent: Element, tag: str) -> Metrics:
     import capo_cloudwatch.types.metric
 
     out: Metrics = []
     for child in parent.findall(tag):
-        out.append(capo_cloudwatch.types.metric.deserialize_query(child))
+        out.append(capo_cloudwatch.types.metric._deserialize_query(child))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> Metrics:
+def _deserialize_cbor(data: list) -> Metrics:
     import capo_cloudwatch.types.metric
 
     out: Metrics = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch.types.metric.deserialize_cbor(item))
+        out.append(capo_cloudwatch.types.metric._deserialize_cbor(item))
     return out

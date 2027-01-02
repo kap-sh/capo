@@ -60,7 +60,7 @@ class Route(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> Route:
+def _deserialize_ec2_query(el: Element) -> Route:
     out: Route = {}  # type: ignore[typeddict-item]
     child_destination_cidr_block = el.find("destinationCidrBlock")
     if child_destination_cidr_block is not None:
@@ -108,12 +108,12 @@ def deserialize_ec2_query(el: Element) -> Route:
     if child_origin is not None:
         import capo_ec2.types.route_origin
 
-        out["origin"] = capo_ec2.types.route_origin.deserialize_ec2_query(child_origin)
+        out["origin"] = capo_ec2.types.route_origin._deserialize_ec2_query(child_origin)
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.route_state
 
-        out["state"] = capo_ec2.types.route_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.route_state._deserialize_ec2_query(child_state)
     child_vpc_peering_connection_id = el.find("vpcPeeringConnectionId")
     if child_vpc_peering_connection_id is not None:
         out["vpc_peering_connection_id"] = str(
@@ -132,7 +132,7 @@ def deserialize_ec2_query(el: Element) -> Route:
     if child_igw_firewall is not None:
         import capo_ec2.types.igw_firewall
 
-        out["igw_firewall"] = capo_ec2.types.igw_firewall.deserialize_ec2_query(
+        out["igw_firewall"] = capo_ec2.types.igw_firewall._deserialize_ec2_query(
             child_igw_firewall
         )
     return out

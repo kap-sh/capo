@@ -17,7 +17,7 @@ class ProductCodeListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProductCodeListItem:
+def _deserialize_json(data: dict) -> ProductCodeListItem:
     out: ProductCodeListItem = {}  # type: ignore[typeddict-item]
     if data.get("productCodeId") is not None:
         out["product_code_id"] = data["productCodeId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ProductCodeListItem:
         import capo_imagebuilder.types.product_code_type
 
         out["product_code_type"] = (
-            capo_imagebuilder.types.product_code_type.deserialize_json(
+            capo_imagebuilder.types.product_code_type._deserialize_json(
                 data["productCodeType"]
             )
         )

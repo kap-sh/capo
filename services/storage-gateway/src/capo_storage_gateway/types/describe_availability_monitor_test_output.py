@@ -21,7 +21,7 @@ class DescribeAvailabilityMonitorTestOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAvailabilityMonitorTestOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAvailabilityMonitorTestOutput:
     out: DescribeAvailabilityMonitorTestOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -29,14 +29,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeAvailabilityMonitorTestOutpu
         import capo_storage_gateway.types.availability_monitor_test_status
 
         out["status"] = (
-            capo_storage_gateway.types.availability_monitor_test_status.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.availability_monitor_test_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
     if data.get("StartTime") is not None:
         import capo_storage_gateway.types.time
 
-        out["start_time"] = capo_storage_gateway.types.time.deserialize_aws_json_1_1(
+        out["start_time"] = capo_storage_gateway.types.time._deserialize_aws_json_1_1(
             data["StartTime"]
         )
     return out

@@ -10,5 +10,5 @@ MetricAggregationTemporality: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> MetricAggregationTemporality:
+def _deserialize_cbor(data: str) -> MetricAggregationTemporality:
     return cast(MetricAggregationTemporality, data)

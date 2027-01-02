@@ -17,12 +17,12 @@ class UpdateIndexingRuleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIndexingRuleRequest) -> dict:
+def _serialize_json(value: UpdateIndexingRuleRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_xray.types.indexing_rule_value_update
 
-    out["Rule"] = capo_xray.types.indexing_rule_value_update.serialize_json(
+    out["Rule"] = capo_xray.types.indexing_rule_value_update._serialize_json(
         value["rule"]
     )
     return out

@@ -29,7 +29,7 @@ class AudioCodecOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioCodecOptions) -> dict:
+def _serialize_json(value: AudioCodecOptions) -> dict:
     out: dict = {}
     if "profile" in value:
         out["Profile"] = value["profile"]
@@ -42,7 +42,7 @@ def serialize_json(value: AudioCodecOptions) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioCodecOptions:
+def _deserialize_json(data: dict) -> AudioCodecOptions:
     out: AudioCodecOptions = {}  # type: ignore[typeddict-item]
     if data.get("Profile") is not None:
         out["profile"] = data["Profile"]

@@ -36,15 +36,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBClusterNotFoundFault":
-            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault.from_query(
+            raise capo_docdb.errors.db_cluster_not_found_fault.DBClusterNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBInstanceNotFound":
-            raise capo_docdb.errors.db_instance_not_found_fault.DBInstanceNotFoundFault.from_query(
+            raise capo_docdb.errors.db_instance_not_found_fault.DBInstanceNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "DBSnapshotNotFound":
-            raise capo_docdb.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault.from_query(
+            raise capo_docdb.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -97,7 +97,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "RemoveTagsFromResource"))
     pairs.append(("Version", "2014-10-31"))
-    capo_docdb.types.remove_tags_from_resource_message.serialize_query(
+    capo_docdb.types.remove_tags_from_resource_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

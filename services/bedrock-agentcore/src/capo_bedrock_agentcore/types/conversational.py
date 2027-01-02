@@ -17,25 +17,25 @@ class Conversational(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Conversational) -> dict:
+def _serialize_json(value: Conversational) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.content
 
-    out["content"] = capo_bedrock_agentcore.types.content.serialize_json(
+    out["content"] = capo_bedrock_agentcore.types.content._serialize_json(
         value["content"]
     )
     import capo_bedrock_agentcore.types.role
 
-    out["role"] = capo_bedrock_agentcore.types.role.serialize_json(value["role"])
+    out["role"] = capo_bedrock_agentcore.types.role._serialize_json(value["role"])
     return out
 
 
-def deserialize_json(data: dict) -> Conversational:
+def _deserialize_json(data: dict) -> Conversational:
     out: Conversational = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         import capo_bedrock_agentcore.types.content
 
-        out["content"] = capo_bedrock_agentcore.types.content.deserialize_json(
+        out["content"] = capo_bedrock_agentcore.types.content._deserialize_json(
             data["content"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> Conversational:
     if data.get("role") is not None:
         import capo_bedrock_agentcore.types.role
 
-        out["role"] = capo_bedrock_agentcore.types.role.deserialize_json(data["role"])
+        out["role"] = capo_bedrock_agentcore.types.role._deserialize_json(data["role"])
     else:
         import typing
 
@@ -51,12 +51,12 @@ def deserialize_json(data: dict) -> Conversational:
     return out
 
 
-def redact_sensitive(value: Conversational) -> dict[str, Any]:
+def _redact_sensitive(value: Conversational) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "content" in value:
         import capo_bedrock_agentcore.types.content
 
-        out["content"] = capo_bedrock_agentcore.types.content.redact_sensitive(
+        out["content"] = capo_bedrock_agentcore.types.content._redact_sensitive(
             value["content"]
         )
     return out

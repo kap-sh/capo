@@ -27,7 +27,7 @@ class EntityInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EntityInfo:
+def _deserialize_query(el: Element) -> EntityInfo:
     out: EntityInfo = {}  # type: ignore[typeddict-item]
     child_arn = el.find("Arn")
     if child_arn is not None:
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> EntityInfo:
     if child_type is not None:
         import capo_iam.types.policy_owner_entity_type
 
-        out["type"] = capo_iam.types.policy_owner_entity_type.deserialize_query(
+        out["type"] = capo_iam.types.policy_owner_entity_type._deserialize_query(
             child_type
         )
     else:

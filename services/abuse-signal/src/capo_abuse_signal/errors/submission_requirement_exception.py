@@ -21,7 +21,7 @@ class SubmissionRequirementException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubmissionRequirementException_:
+def _deserialize_json(data: dict) -> SubmissionRequirementException_:
     out: SubmissionRequirementException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SubmissionRequirementException_:
         import capo_abuse_signal.types.submission_requirement_list
 
         out["unmet_requirements"] = (
-            capo_abuse_signal.types.submission_requirement_list.deserialize_json(
+            capo_abuse_signal.types.submission_requirement_list._deserialize_json(
                 data["unmetRequirements"]
             )
         )
@@ -61,7 +61,7 @@ class SubmissionRequirementException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "SubmissionRequirementException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

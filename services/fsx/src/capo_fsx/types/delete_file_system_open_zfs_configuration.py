@@ -22,21 +22,21 @@ class DeleteFileSystemOpenZFSConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteFileSystemOpenZFSConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeleteFileSystemOpenZFSConfiguration) -> dict:
     out: dict = {}
     if "skip_final_backup" in value:
         out["SkipFinalBackup"] = value["skip_final_backup"]
     if "final_backup_tags" in value:
         import capo_fsx.types.tags
 
-        out["FinalBackupTags"] = capo_fsx.types.tags.serialize_aws_json_1_1(
+        out["FinalBackupTags"] = capo_fsx.types.tags._serialize_aws_json_1_1(
             value["final_backup_tags"]
         )
     if "options" in value:
         import capo_fsx.types.delete_file_system_open_zfs_options
 
         out["Options"] = (
-            capo_fsx.types.delete_file_system_open_zfs_options.serialize_aws_json_1_1(
+            capo_fsx.types.delete_file_system_open_zfs_options._serialize_aws_json_1_1(
                 value["options"]
             )
         )

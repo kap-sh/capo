@@ -46,7 +46,7 @@ class DescribeLakeFormationIdentityCenterConfigurationResponse(TypedDict, closed
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DescribeLakeFormationIdentityCenterConfigurationResponse:
     out: DescribeLakeFormationIdentityCenterConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -60,7 +60,7 @@ def deserialize_json(
         import capo_lakeformation.types.external_filtering_configuration
 
         out["external_filtering"] = (
-            capo_lakeformation.types.external_filtering_configuration.deserialize_json(
+            capo_lakeformation.types.external_filtering_configuration._deserialize_json(
                 data["ExternalFiltering"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(
         import capo_lakeformation.types.data_lake_principal_list
 
         out["share_recipients"] = (
-            capo_lakeformation.types.data_lake_principal_list.deserialize_json(
+            capo_lakeformation.types.data_lake_principal_list._deserialize_json(
                 data["ShareRecipients"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_json(
         import capo_lakeformation.types.service_integration_list
 
         out["service_integrations"] = (
-            capo_lakeformation.types.service_integration_list.deserialize_json(
+            capo_lakeformation.types.service_integration_list._deserialize_json(
                 data["ServiceIntegrations"]
             )
         )

@@ -17,12 +17,12 @@ class GetChangeLogsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetChangeLogsResponse:
+def _deserialize_json(data: dict) -> GetChangeLogsResponse:
     out: GetChangeLogsResponse = {}  # type: ignore[typeddict-item]
     if data.get("changeLogs") is not None:
         import capo_auditmanager.types.change_logs
 
-        out["change_logs"] = capo_auditmanager.types.change_logs.deserialize_json(
+        out["change_logs"] = capo_auditmanager.types.change_logs._deserialize_json(
             data["changeLogs"]
         )
     if data.get("nextToken") is not None:

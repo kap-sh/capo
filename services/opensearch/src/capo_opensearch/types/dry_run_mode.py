@@ -9,5 +9,5 @@ DryRunMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DryRunMode) -> str:
+def _serialize_json(value: DryRunMode) -> str:
     return value

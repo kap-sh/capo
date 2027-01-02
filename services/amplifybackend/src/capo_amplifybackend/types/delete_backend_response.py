@@ -24,7 +24,7 @@ class DeleteBackendResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteBackendResponse:
+def _deserialize_json(data: dict) -> DeleteBackendResponse:
     out: DeleteBackendResponse = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]

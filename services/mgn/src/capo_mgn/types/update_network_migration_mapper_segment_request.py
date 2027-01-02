@@ -27,7 +27,7 @@ class UpdateNetworkMigrationMapperSegmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateNetworkMigrationMapperSegmentRequest) -> dict:
+def _serialize_json(value: UpdateNetworkMigrationMapperSegmentRequest) -> dict:
     out: dict = {}
     out["networkMigrationDefinitionID"] = value["network_migration_definition_id"]
     out["networkMigrationExecutionID"] = value["network_migration_execution_id"]
@@ -35,13 +35,13 @@ def serialize_json(value: UpdateNetworkMigrationMapperSegmentRequest) -> dict:
     if "scope_tags" in value:
         import capo_mgn.types.scope_tags_map
 
-        out["scopeTags"] = capo_mgn.types.scope_tags_map.serialize_json(
+        out["scopeTags"] = capo_mgn.types.scope_tags_map._serialize_json(
             value["scope_tags"]
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateNetworkMigrationMapperSegmentRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

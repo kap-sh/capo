@@ -41,24 +41,24 @@ class BucketLevel(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: BucketLevel, parent: Element, tag: str) -> None:
+def _serialize_xml(value: BucketLevel, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "activity_metrics" in value:
         import capo_s3_control.types.activity_metrics
 
-        capo_s3_control.types.activity_metrics.serialize_xml(
+        capo_s3_control.types.activity_metrics._serialize_xml(
             value["activity_metrics"], el, "ActivityMetrics"
         )
     if "prefix_level" in value:
         import capo_s3_control.types.prefix_level
 
-        capo_s3_control.types.prefix_level.serialize_xml(
+        capo_s3_control.types.prefix_level._serialize_xml(
             value["prefix_level"], el, "PrefixLevel"
         )
     if "advanced_cost_optimization_metrics" in value:
         import capo_s3_control.types.advanced_cost_optimization_metrics
 
-        capo_s3_control.types.advanced_cost_optimization_metrics.serialize_xml(
+        capo_s3_control.types.advanced_cost_optimization_metrics._serialize_xml(
             value["advanced_cost_optimization_metrics"],
             el,
             "AdvancedCostOptimizationMetrics",
@@ -66,7 +66,7 @@ def serialize_xml(value: BucketLevel, parent: Element, tag: str) -> None:
     if "advanced_data_protection_metrics" in value:
         import capo_s3_control.types.advanced_data_protection_metrics
 
-        capo_s3_control.types.advanced_data_protection_metrics.serialize_xml(
+        capo_s3_control.types.advanced_data_protection_metrics._serialize_xml(
             value["advanced_data_protection_metrics"],
             el,
             "AdvancedDataProtectionMetrics",
@@ -74,25 +74,25 @@ def serialize_xml(value: BucketLevel, parent: Element, tag: str) -> None:
     if "detailed_status_codes_metrics" in value:
         import capo_s3_control.types.detailed_status_codes_metrics
 
-        capo_s3_control.types.detailed_status_codes_metrics.serialize_xml(
+        capo_s3_control.types.detailed_status_codes_metrics._serialize_xml(
             value["detailed_status_codes_metrics"], el, "DetailedStatusCodesMetrics"
         )
     if "advanced_performance_metrics" in value:
         import capo_s3_control.types.advanced_performance_metrics
 
-        capo_s3_control.types.advanced_performance_metrics.serialize_xml(
+        capo_s3_control.types.advanced_performance_metrics._serialize_xml(
             value["advanced_performance_metrics"], el, "AdvancedPerformanceMetrics"
         )
 
 
-def deserialize_xml(el: Element) -> BucketLevel:
+def _deserialize_xml(el: Element) -> BucketLevel:
     out: BucketLevel = {}  # type: ignore[typeddict-item]
     child_activity_metrics = el.find("ActivityMetrics")
     if child_activity_metrics is not None:
         import capo_s3_control.types.activity_metrics
 
         out["activity_metrics"] = (
-            capo_s3_control.types.activity_metrics.deserialize_xml(
+            capo_s3_control.types.activity_metrics._deserialize_xml(
                 child_activity_metrics
             )
         )
@@ -100,7 +100,7 @@ def deserialize_xml(el: Element) -> BucketLevel:
     if child_prefix_level is not None:
         import capo_s3_control.types.prefix_level
 
-        out["prefix_level"] = capo_s3_control.types.prefix_level.deserialize_xml(
+        out["prefix_level"] = capo_s3_control.types.prefix_level._deserialize_xml(
             child_prefix_level
         )
     child_advanced_cost_optimization_metrics = el.find(
@@ -110,7 +110,7 @@ def deserialize_xml(el: Element) -> BucketLevel:
         import capo_s3_control.types.advanced_cost_optimization_metrics
 
         out["advanced_cost_optimization_metrics"] = (
-            capo_s3_control.types.advanced_cost_optimization_metrics.deserialize_xml(
+            capo_s3_control.types.advanced_cost_optimization_metrics._deserialize_xml(
                 child_advanced_cost_optimization_metrics
             )
         )
@@ -119,7 +119,7 @@ def deserialize_xml(el: Element) -> BucketLevel:
         import capo_s3_control.types.advanced_data_protection_metrics
 
         out["advanced_data_protection_metrics"] = (
-            capo_s3_control.types.advanced_data_protection_metrics.deserialize_xml(
+            capo_s3_control.types.advanced_data_protection_metrics._deserialize_xml(
                 child_advanced_data_protection_metrics
             )
         )
@@ -128,7 +128,7 @@ def deserialize_xml(el: Element) -> BucketLevel:
         import capo_s3_control.types.detailed_status_codes_metrics
 
         out["detailed_status_codes_metrics"] = (
-            capo_s3_control.types.detailed_status_codes_metrics.deserialize_xml(
+            capo_s3_control.types.detailed_status_codes_metrics._deserialize_xml(
                 child_detailed_status_codes_metrics
             )
         )
@@ -137,7 +137,7 @@ def deserialize_xml(el: Element) -> BucketLevel:
         import capo_s3_control.types.advanced_performance_metrics
 
         out["advanced_performance_metrics"] = (
-            capo_s3_control.types.advanced_performance_metrics.deserialize_xml(
+            capo_s3_control.types.advanced_performance_metrics._deserialize_xml(
                 child_advanced_performance_metrics
             )
         )

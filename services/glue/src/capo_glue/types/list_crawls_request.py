@@ -23,7 +23,7 @@ class ListCrawlsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCrawlsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCrawlsRequest) -> dict:
     out: dict = {}
     out["CrawlerName"] = value["crawler_name"]
     if "max_results" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: ListCrawlsRequest) -> dict:
     if "filters" in value:
         import capo_glue.types.crawls_filter_list
 
-        out["Filters"] = capo_glue.types.crawls_filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_glue.types.crawls_filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     if "next_token" in value:

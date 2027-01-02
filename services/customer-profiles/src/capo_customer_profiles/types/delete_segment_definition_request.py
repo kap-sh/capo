@@ -16,6 +16,6 @@ class DeleteSegmentDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSegmentDefinitionRequest) -> dict:
+def _serialize_json(value: DeleteSegmentDefinitionRequest) -> dict:
     out: dict = {}
     return out

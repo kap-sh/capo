@@ -6,5 +6,5 @@ IvrRecordingTrack: TypeAlias = Literal["ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IvrRecordingTrack) -> str:
+def _serialize_json(value: IvrRecordingTrack) -> str:
     return value

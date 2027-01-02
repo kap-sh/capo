@@ -16,21 +16,21 @@ class GetAgentResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAgentResponse:
+def _deserialize_json(data: dict) -> GetAgentResponse:
     out: GetAgentResponse = {}  # type: ignore[typeddict-item]
     if data.get("agent") is not None:
         import capo_bedrock_agent.types.agent
 
-        out["agent"] = capo_bedrock_agent.types.agent.deserialize_json(data["agent"])
+        out["agent"] = capo_bedrock_agent.types.agent._deserialize_json(data["agent"])
     else:
         raise DeserializationError("GetAgentResponse.agent required")
     return out
 
 
-def redact_sensitive(value: GetAgentResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetAgentResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "agent" in value:
         import capo_bedrock_agent.types.agent
 
-        out["agent"] = capo_bedrock_agent.types.agent.redact_sensitive(value["agent"])
+        out["agent"] = capo_bedrock_agent.types.agent._redact_sensitive(value["agent"])
     return out

@@ -16,14 +16,14 @@ class SingleMasterConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SingleMasterConfiguration) -> dict:
+def _serialize_json(value: SingleMasterConfiguration) -> dict:
     out: dict = {}
     if "message_ttl_seconds" in value:
         out["MessageTtlSeconds"] = value["message_ttl_seconds"]
     return out
 
 
-def deserialize_json(data: dict) -> SingleMasterConfiguration:
+def _deserialize_json(data: dict) -> SingleMasterConfiguration:
     out: SingleMasterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("MessageTtlSeconds") is not None:
         out["message_ttl_seconds"] = data["MessageTtlSeconds"]

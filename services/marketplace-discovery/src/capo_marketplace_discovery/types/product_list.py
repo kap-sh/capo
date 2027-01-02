@@ -11,7 +11,7 @@ ProductList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ProductList:
+def _deserialize_json(data: list) -> ProductList:
     import capo_marketplace_discovery.types.discount_product
 
     out: ProductList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ProductList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.discount_product.deserialize_json(item)
+            capo_marketplace_discovery.types.discount_product._deserialize_json(item)
         )
     return out

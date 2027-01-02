@@ -19,7 +19,7 @@ class ListMigrationTasksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMigrationTasksResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListMigrationTasksResult:
     out: ListMigrationTasksResult = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListMigrationTasksResult:
         import capo_migration_hub.types.migration_task_summary_list
 
         out["migration_task_summary_list"] = (
-            capo_migration_hub.types.migration_task_summary_list.deserialize_aws_json_1_1(
+            capo_migration_hub.types.migration_task_summary_list._deserialize_aws_json_1_1(
                 data["MigrationTaskSummaryList"]
             )
         )

@@ -18,38 +18,38 @@ class DefaultConditionalBranch(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultConditionalBranch) -> dict:
+def _serialize_json(value: DefaultConditionalBranch) -> dict:
     out: dict = {}
     if "next_step" in value:
         import capo_lex_models_v2.types.dialog_state
 
-        out["nextStep"] = capo_lex_models_v2.types.dialog_state.serialize_json(
+        out["nextStep"] = capo_lex_models_v2.types.dialog_state._serialize_json(
             value["next_step"]
         )
     if "response" in value:
         import capo_lex_models_v2.types.response_specification
 
         out["response"] = (
-            capo_lex_models_v2.types.response_specification.serialize_json(
+            capo_lex_models_v2.types.response_specification._serialize_json(
                 value["response"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultConditionalBranch:
+def _deserialize_json(data: dict) -> DefaultConditionalBranch:
     out: DefaultConditionalBranch = {}  # type: ignore[typeddict-item]
     if data.get("nextStep") is not None:
         import capo_lex_models_v2.types.dialog_state
 
-        out["next_step"] = capo_lex_models_v2.types.dialog_state.deserialize_json(
+        out["next_step"] = capo_lex_models_v2.types.dialog_state._deserialize_json(
             data["nextStep"]
         )
     if data.get("response") is not None:
         import capo_lex_models_v2.types.response_specification
 
         out["response"] = (
-            capo_lex_models_v2.types.response_specification.deserialize_json(
+            capo_lex_models_v2.types.response_specification._deserialize_json(
                 data["response"]
             )
         )

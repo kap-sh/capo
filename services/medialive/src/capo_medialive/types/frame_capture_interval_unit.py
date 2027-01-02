@@ -10,9 +10,9 @@ FrameCaptureIntervalUnit: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameCaptureIntervalUnit) -> str:
+def _serialize_json(value: FrameCaptureIntervalUnit) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FrameCaptureIntervalUnit:
+def _deserialize_json(data: str) -> FrameCaptureIntervalUnit:
     return cast(FrameCaptureIntervalUnit, data)

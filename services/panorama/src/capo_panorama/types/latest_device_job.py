@@ -20,7 +20,7 @@ class LatestDeviceJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LatestDeviceJob:
+def _deserialize_json(data: dict) -> LatestDeviceJob:
     out: LatestDeviceJob = {}  # type: ignore[typeddict-item]
     if data.get("ImageVersion") is not None:
         out["image_version"] = data["ImageVersion"]

@@ -19,12 +19,12 @@ class KmsInvalidStateException_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> KmsInvalidStateException_:
+def _deserialize_aws_json_1_0(data: dict) -> KmsInvalidStateException_:
     out: KmsInvalidStateException_ = {}  # type: ignore[typeddict-item]
     if data.get("kmsKeyState") is not None:
         import capo_sfn.types.kms_key_state
 
-        out["kms_key_state"] = capo_sfn.types.kms_key_state.deserialize_aws_json_1_0(
+        out["kms_key_state"] = capo_sfn.types.kms_key_state._deserialize_aws_json_1_0(
             data["kmsKeyState"]
         )
     if data.get("message") is not None:
@@ -55,7 +55,7 @@ class KmsInvalidStateException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "KmsInvalidStateException":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

@@ -32,7 +32,7 @@ class CreateBillScenarioRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateBillScenarioRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateBillScenarioRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "client_token" in value:
@@ -40,14 +40,14 @@ def serialize_aws_json_1_0(value: CreateBillScenarioRequest) -> dict:
     if "tags" in value:
         import capo_bcm_pricing_calculator.types.tags
 
-        out["tags"] = capo_bcm_pricing_calculator.types.tags.serialize_aws_json_1_0(
+        out["tags"] = capo_bcm_pricing_calculator.types.tags._serialize_aws_json_1_0(
             value["tags"]
         )
     if "group_sharing_preference" in value:
         import capo_bcm_pricing_calculator.types.group_sharing_preference_enum
 
         out["groupSharingPreference"] = (
-            capo_bcm_pricing_calculator.types.group_sharing_preference_enum.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.group_sharing_preference_enum._serialize_aws_json_1_0(
                 value["group_sharing_preference"]
             )
         )

@@ -20,12 +20,12 @@ class GetInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetInsightsRequest) -> dict:
+def _serialize_json(value: GetInsightsRequest) -> dict:
     out: dict = {}
     if "insight_arns" in value:
         import capo_securityhub.types.arn_list
 
-        out["InsightArns"] = capo_securityhub.types.arn_list.serialize_json(
+        out["InsightArns"] = capo_securityhub.types.arn_list._serialize_json(
             value["insight_arns"]
         )
     if "next_token" in value:

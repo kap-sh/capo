@@ -26,13 +26,13 @@ class EsamSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EsamSettings) -> dict:
+def _serialize_json(value: EsamSettings) -> dict:
     out: dict = {}
     if "manifest_confirm_condition_notification" in value:
         import capo_mediaconvert.types.esam_manifest_confirm_condition_notification
 
         out["manifestConfirmConditionNotification"] = (
-            capo_mediaconvert.types.esam_manifest_confirm_condition_notification.serialize_json(
+            capo_mediaconvert.types.esam_manifest_confirm_condition_notification._serialize_json(
                 value["manifest_confirm_condition_notification"]
             )
         )
@@ -42,20 +42,20 @@ def serialize_json(value: EsamSettings) -> dict:
         import capo_mediaconvert.types.esam_signal_processing_notification
 
         out["signalProcessingNotification"] = (
-            capo_mediaconvert.types.esam_signal_processing_notification.serialize_json(
+            capo_mediaconvert.types.esam_signal_processing_notification._serialize_json(
                 value["signal_processing_notification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EsamSettings:
+def _deserialize_json(data: dict) -> EsamSettings:
     out: EsamSettings = {}  # type: ignore[typeddict-item]
     if data.get("manifestConfirmConditionNotification") is not None:
         import capo_mediaconvert.types.esam_manifest_confirm_condition_notification
 
         out["manifest_confirm_condition_notification"] = (
-            capo_mediaconvert.types.esam_manifest_confirm_condition_notification.deserialize_json(
+            capo_mediaconvert.types.esam_manifest_confirm_condition_notification._deserialize_json(
                 data["manifestConfirmConditionNotification"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> EsamSettings:
         import capo_mediaconvert.types.esam_signal_processing_notification
 
         out["signal_processing_notification"] = (
-            capo_mediaconvert.types.esam_signal_processing_notification.deserialize_json(
+            capo_mediaconvert.types.esam_signal_processing_notification._deserialize_json(
                 data["signalProcessingNotification"]
             )
         )

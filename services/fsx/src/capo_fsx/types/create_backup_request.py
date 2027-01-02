@@ -25,7 +25,7 @@ class CreateBackupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateBackupRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateBackupRequest) -> dict:
     out: dict = {}
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: CreateBackupRequest) -> dict:
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     if "volume_id" in value:
         out["VolumeId"] = value["volume_id"]
     return out

@@ -61,7 +61,7 @@ class CreateSessionRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateSessionRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateSessionRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "description" in value:
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: CreateSessionRequest) -> dict:
     out["Role"] = value["role"]
     import capo_glue.types.session_command
 
-    out["Command"] = capo_glue.types.session_command.serialize_aws_json_1_1(
+    out["Command"] = capo_glue.types.session_command._serialize_aws_json_1_1(
         value["command"]
     )
     if "timeout" in value:
@@ -80,14 +80,14 @@ def serialize_aws_json_1_1(value: CreateSessionRequest) -> dict:
         import capo_glue.types.orchestration_arguments_map
 
         out["DefaultArguments"] = (
-            capo_glue.types.orchestration_arguments_map.serialize_aws_json_1_1(
+            capo_glue.types.orchestration_arguments_map._serialize_aws_json_1_1(
                 value["default_arguments"]
             )
         )
     if "connections" in value:
         import capo_glue.types.connections_list
 
-        out["Connections"] = capo_glue.types.connections_list.serialize_aws_json_1_1(
+        out["Connections"] = capo_glue.types.connections_list._serialize_aws_json_1_1(
             value["connections"]
         )
     if "max_capacity" in value:
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: CreateSessionRequest) -> dict:
     if "worker_type" in value:
         import capo_glue.types.worker_type
 
-        out["WorkerType"] = capo_glue.types.worker_type.serialize_aws_json_1_1(
+        out["WorkerType"] = capo_glue.types.worker_type._serialize_aws_json_1_1(
             value["worker_type"]
         )
     if "security_configuration" in value:
@@ -115,13 +115,13 @@ def serialize_aws_json_1_1(value: CreateSessionRequest) -> dict:
     if "tags" in value:
         import capo_glue.types.tags_map
 
-        out["Tags"] = capo_glue.types.tags_map.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_glue.types.tags_map._serialize_aws_json_1_1(value["tags"])
     if "request_origin" in value:
         out["RequestOrigin"] = value["request_origin"]
     if "session_type" in value:
         import capo_glue.types.session_type
 
-        out["SessionType"] = capo_glue.types.session_type.serialize_aws_json_1_1(
+        out["SessionType"] = capo_glue.types.session_type._serialize_aws_json_1_1(
             value["session_type"]
         )
     return out

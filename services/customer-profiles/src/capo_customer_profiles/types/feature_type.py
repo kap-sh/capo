@@ -9,9 +9,9 @@ FeatureType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureType) -> str:
+def _serialize_json(value: FeatureType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> FeatureType:
+def _deserialize_json(data: str) -> FeatureType:
     return cast(FeatureType, data)

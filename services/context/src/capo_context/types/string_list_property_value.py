@@ -11,9 +11,9 @@ StringListPropertyValue: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StringListPropertyValue) -> list:
+def _serialize_cbor(value: StringListPropertyValue) -> list:
     return list(value)
 
 
-def deserialize_cbor(data: list) -> StringListPropertyValue:
+def _deserialize_cbor(data: list) -> StringListPropertyValue:
     return [item for item in data if item is not None]

@@ -16,13 +16,13 @@ class GetIdentityPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetIdentityPoliciesResponse:
+def _deserialize_query(el: Element) -> GetIdentityPoliciesResponse:
     out: GetIdentityPoliciesResponse = {}  # type: ignore[typeddict-item]
     child_policies = el.find("Policies")
     if child_policies is not None:
         import capo_ses.types.policy_map
 
-        out["policies"] = capo_ses.types.policy_map.deserialize_query(child_policies)
+        out["policies"] = capo_ses.types.policy_map._deserialize_query(child_policies)
     else:
         out["policies"] = {}
     return out

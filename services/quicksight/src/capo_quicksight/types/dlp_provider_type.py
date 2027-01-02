@@ -6,9 +6,9 @@ DlpProviderType: TypeAlias = Literal["MICROSOFT_PURVIEW",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DlpProviderType) -> str:
+def _serialize_json(value: DlpProviderType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DlpProviderType:
+def _deserialize_json(data: str) -> DlpProviderType:
     return cast(DlpProviderType, data)

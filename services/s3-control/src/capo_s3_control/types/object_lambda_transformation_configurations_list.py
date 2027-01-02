@@ -13,44 +13,44 @@ ObjectLambdaTransformationConfigurationsList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ObjectLambdaTransformationConfigurationsList, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_s3_control.types.object_lambda_transformation_configuration
 
-        capo_s3_control.types.object_lambda_transformation_configuration.serialize_xml(
+        capo_s3_control.types.object_lambda_transformation_configuration._serialize_xml(
             item, el, "TransformationConfiguration"
         )
 
 
-def deserialize_xml(el: Element) -> ObjectLambdaTransformationConfigurationsList:
+def _deserialize_xml(el: Element) -> ObjectLambdaTransformationConfigurationsList:
     import capo_s3_control.types.object_lambda_transformation_configuration
 
     out: ObjectLambdaTransformationConfigurationsList = []
     for child in el.findall("TransformationConfiguration"):
         out.append(
-            capo_s3_control.types.object_lambda_transformation_configuration.deserialize_xml(
+            capo_s3_control.types.object_lambda_transformation_configuration._deserialize_xml(
                 child
             )
         )
     return out
 
 
-def serialize_xml_flat(
+def _serialize_xml_flat(
     value: ObjectLambdaTransformationConfigurationsList, parent: Element, tag: str
 ) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3_control.types.object_lambda_transformation_configuration
 
-        capo_s3_control.types.object_lambda_transformation_configuration.serialize_xml(
+        capo_s3_control.types.object_lambda_transformation_configuration._serialize_xml(
             item, parent, tag
         )
 
 
-def deserialize_xml_flat(
+def _deserialize_xml_flat(
     parent: Element, tag: str
 ) -> ObjectLambdaTransformationConfigurationsList:
     import capo_s3_control.types.object_lambda_transformation_configuration
@@ -58,7 +58,7 @@ def deserialize_xml_flat(
     out: ObjectLambdaTransformationConfigurationsList = []
     for child in parent.findall(tag):
         out.append(
-            capo_s3_control.types.object_lambda_transformation_configuration.deserialize_xml(
+            capo_s3_control.types.object_lambda_transformation_configuration._deserialize_xml(
                 child
             )
         )

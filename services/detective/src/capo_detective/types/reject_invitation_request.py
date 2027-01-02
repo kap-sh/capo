@@ -14,7 +14,7 @@ class RejectInvitationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RejectInvitationRequest) -> dict:
+def _serialize_json(value: RejectInvitationRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     return out

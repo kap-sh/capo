@@ -16,12 +16,12 @@ class UseCaseEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UseCaseEntry:
+def _deserialize_json(data: dict) -> UseCaseEntry:
     out: UseCaseEntry = {}  # type: ignore[typeddict-item]
     if data.get("useCase") is not None:
         import capo_marketplace_discovery.types.use_case
 
-        out["use_case"] = capo_marketplace_discovery.types.use_case.deserialize_json(
+        out["use_case"] = capo_marketplace_discovery.types.use_case._deserialize_json(
             data["useCase"]
         )
     else:

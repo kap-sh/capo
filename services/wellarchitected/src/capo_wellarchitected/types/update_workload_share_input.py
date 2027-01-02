@@ -19,13 +19,13 @@ class UpdateWorkloadShareInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWorkloadShareInput) -> dict:
+def _serialize_json(value: UpdateWorkloadShareInput) -> dict:
     out: dict = {}
     if "permission_type" in value:
         import capo_wellarchitected.types.permission_type
 
         out["PermissionType"] = (
-            capo_wellarchitected.types.permission_type.serialize_json(
+            capo_wellarchitected.types.permission_type._serialize_json(
                 value["permission_type"]
             )
         )

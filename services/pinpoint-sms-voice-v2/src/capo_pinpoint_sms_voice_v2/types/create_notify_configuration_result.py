@@ -62,7 +62,7 @@ class CreateNotifyConfigurationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateNotifyConfigurationResult:
+def _deserialize_aws_json_1_0(data: dict) -> CreateNotifyConfigurationResult:
     out: CreateNotifyConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("NotifyConfigurationArn") is not None:
         out["notify_configuration_arn"] = data["NotifyConfigurationArn"]
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateNotifyConfigurationResult:
         import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
 
         out["enabled_countries"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.iso_country_code_list._deserialize_aws_json_1_0(
                 data["EnabledCountries"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateNotifyConfigurationResult:
         import capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list
 
         out["enabled_channels"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_enabled_channels_list._deserialize_aws_json_1_0(
                 data["EnabledChannels"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateNotifyConfigurationResult:
         import capo_pinpoint_sms_voice_v2.types.tag_list
 
         out["tags"] = (
-            capo_pinpoint_sms_voice_v2.types.tag_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.tag_list._deserialize_aws_json_1_0(
                 data["Tags"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateNotifyConfigurationResult:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

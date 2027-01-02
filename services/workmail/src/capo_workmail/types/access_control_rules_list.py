@@ -11,7 +11,7 @@ AccessControlRulesList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AccessControlRulesList:
+def _deserialize_aws_json_1_1(data: list) -> AccessControlRulesList:
     import capo_workmail.types.access_control_rule
 
     out: AccessControlRulesList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AccessControlRulesList:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.access_control_rule.deserialize_aws_json_1_1(item)
+            capo_workmail.types.access_control_rule._deserialize_aws_json_1_1(item)
         )
     return out

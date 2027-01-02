@@ -14,13 +14,13 @@ class GitSubmodulesConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GitSubmodulesConfig) -> dict:
+def _serialize_aws_json_1_1(value: GitSubmodulesConfig) -> dict:
     out: dict = {}
     out["fetchSubmodules"] = value["fetch_submodules"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GitSubmodulesConfig:
+def _deserialize_aws_json_1_1(data: dict) -> GitSubmodulesConfig:
     out: GitSubmodulesConfig = {}  # type: ignore[typeddict-item]
     if data.get("fetchSubmodules") is not None:
         out["fetch_submodules"] = data["fetchSubmodules"]
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> GitSubmodulesConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitSubmodulesConfig) -> dict:
+def _serialize_cbor(value: GitSubmodulesConfig) -> dict:
     out: dict = {}
     out["fetchSubmodules"] = value["fetch_submodules"]
     return out
 
 
-def deserialize_cbor(data: dict) -> GitSubmodulesConfig:
+def _deserialize_cbor(data: dict) -> GitSubmodulesConfig:
     out: GitSubmodulesConfig = {}  # type: ignore[typeddict-item]
     if data.get("fetchSubmodules") is not None:
         out["fetch_submodules"] = data["fetchSubmodules"]

@@ -14,12 +14,12 @@ class GetNetworkOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetNetworkOutput:
+def _deserialize_json(data: dict) -> GetNetworkOutput:
     out: GetNetworkOutput = {}  # type: ignore[typeddict-item]
     if data.get("Network") is not None:
         import capo_managedblockchain.types.network
 
-        out["network"] = capo_managedblockchain.types.network.deserialize_json(
+        out["network"] = capo_managedblockchain.types.network._deserialize_json(
             data["Network"]
         )
     return out

@@ -23,14 +23,14 @@ class CreateEnvironmentHostRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateEnvironmentHostRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateEnvironmentHostRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     out["environmentId"] = value["environment_id"]
     import capo_evs.types.host_info_for_create
 
-    out["host"] = capo_evs.types.host_info_for_create.serialize_aws_json_1_0(
+    out["host"] = capo_evs.types.host_info_for_create._serialize_aws_json_1_0(
         value["host"]
     )
     if "esx_version" in value:

@@ -24,13 +24,13 @@ class ConfigurationEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationEvent) -> dict:
+def _serialize_json(value: ConfigurationEvent) -> dict:
     out: dict = {}
     if "channel_definitions" in value:
         import capo_transcribe_streaming.types.channel_definitions
 
         out["ChannelDefinitions"] = (
-            capo_transcribe_streaming.types.channel_definitions.serialize_json(
+            capo_transcribe_streaming.types.channel_definitions._serialize_json(
                 value["channel_definitions"]
             )
         )
@@ -38,19 +38,19 @@ def serialize_json(value: ConfigurationEvent) -> dict:
         import capo_transcribe_streaming.types.post_call_analytics_settings
 
         out["PostCallAnalyticsSettings"] = (
-            capo_transcribe_streaming.types.post_call_analytics_settings.serialize_json(
+            capo_transcribe_streaming.types.post_call_analytics_settings._serialize_json(
                 value["post_call_analytics_settings"]
             )
         )
     return out
 
 
-def serialize_event_json(value: ConfigurationEvent) -> bytes:
+def _serialize_event_json(value: ConfigurationEvent) -> bytes:
     headers: dict[str, HeaderValue] = {
         ":message-type": "event",
         ":event-type": "ConfigurationEvent",
         ":content-type": "application/json",
     }
     payload = b""
-    payload = json.dumps(serialize_json(value)).encode("utf-8")
+    payload = json.dumps(_serialize_json(value)).encode("utf-8")
     return Message(headers=headers, payload=payload).encode()

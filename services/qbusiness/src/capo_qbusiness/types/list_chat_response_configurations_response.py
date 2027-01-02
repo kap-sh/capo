@@ -19,13 +19,13 @@ class ListChatResponseConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChatResponseConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListChatResponseConfigurationsResponse:
     out: ListChatResponseConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("chatResponseConfigurations") is not None:
         import capo_qbusiness.types.chat_response_configurations
 
         out["chat_response_configurations"] = (
-            capo_qbusiness.types.chat_response_configurations.deserialize_json(
+            capo_qbusiness.types.chat_response_configurations._deserialize_json(
                 data["chatResponseConfigurations"]
             )
         )

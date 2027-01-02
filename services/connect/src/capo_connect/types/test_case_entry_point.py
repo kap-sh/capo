@@ -26,19 +26,19 @@ class TestCaseEntryPoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestCaseEntryPoint) -> dict:
+def _serialize_json(value: TestCaseEntryPoint) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_connect.types.test_case_entry_point_type
 
-        out["Type"] = capo_connect.types.test_case_entry_point_type.serialize_json(
+        out["Type"] = capo_connect.types.test_case_entry_point_type._serialize_json(
             value["type"]
         )
     if "voice_call_entry_point_parameters" in value:
         import capo_connect.types.voice_call_entry_point_parameters
 
         out["VoiceCallEntryPointParameters"] = (
-            capo_connect.types.voice_call_entry_point_parameters.serialize_json(
+            capo_connect.types.voice_call_entry_point_parameters._serialize_json(
                 value["voice_call_entry_point_parameters"]
             )
         )
@@ -46,26 +46,26 @@ def serialize_json(value: TestCaseEntryPoint) -> dict:
         import capo_connect.types.chat_entry_point_parameters
 
         out["ChatEntryPointParameters"] = (
-            capo_connect.types.chat_entry_point_parameters.serialize_json(
+            capo_connect.types.chat_entry_point_parameters._serialize_json(
                 value["chat_entry_point_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TestCaseEntryPoint:
+def _deserialize_json(data: dict) -> TestCaseEntryPoint:
     out: TestCaseEntryPoint = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_connect.types.test_case_entry_point_type
 
-        out["type"] = capo_connect.types.test_case_entry_point_type.deserialize_json(
+        out["type"] = capo_connect.types.test_case_entry_point_type._deserialize_json(
             data["Type"]
         )
     if data.get("VoiceCallEntryPointParameters") is not None:
         import capo_connect.types.voice_call_entry_point_parameters
 
         out["voice_call_entry_point_parameters"] = (
-            capo_connect.types.voice_call_entry_point_parameters.deserialize_json(
+            capo_connect.types.voice_call_entry_point_parameters._deserialize_json(
                 data["VoiceCallEntryPointParameters"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> TestCaseEntryPoint:
         import capo_connect.types.chat_entry_point_parameters
 
         out["chat_entry_point_parameters"] = (
-            capo_connect.types.chat_entry_point_parameters.deserialize_json(
+            capo_connect.types.chat_entry_point_parameters._deserialize_json(
                 data["ChatEntryPointParameters"]
             )
         )

@@ -17,14 +17,14 @@ class DisassociateVirtualMachinesFromExadbVmClusterInput(TypedDict, closed=True)
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: DisassociateVirtualMachinesFromExadbVmClusterInput,
 ) -> dict:
     out: dict = {}
     out["exadbVmClusterId"] = value["exadb_vm_cluster_id"]
     import capo_odb.types.resource_id_list
 
-    out["dbNodeIds"] = capo_odb.types.resource_id_list.serialize_aws_json_1_0(
+    out["dbNodeIds"] = capo_odb.types.resource_id_list._serialize_aws_json_1_0(
         value["db_node_ids"]
     )
     return out

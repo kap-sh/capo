@@ -15,13 +15,13 @@ class BudgetNotificationsForAccount(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BudgetNotificationsForAccount:
+def _deserialize_aws_json_1_1(data: dict) -> BudgetNotificationsForAccount:
     out: BudgetNotificationsForAccount = {}  # type: ignore[typeddict-item]
     if data.get("Notifications") is not None:
         import capo_budgets.types.notifications
 
         out["notifications"] = (
-            capo_budgets.types.notifications.deserialize_aws_json_1_1(
+            capo_budgets.types.notifications._deserialize_aws_json_1_1(
                 data["Notifications"]
             )
         )

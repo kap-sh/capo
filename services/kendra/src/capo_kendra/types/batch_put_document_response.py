@@ -16,13 +16,13 @@ class BatchPutDocumentResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchPutDocumentResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchPutDocumentResponse:
     out: BatchPutDocumentResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedDocuments") is not None:
         import capo_kendra.types.batch_put_document_response_failed_documents
 
         out["failed_documents"] = (
-            capo_kendra.types.batch_put_document_response_failed_documents.deserialize_aws_json_1_1(
+            capo_kendra.types.batch_put_document_response_failed_documents._deserialize_aws_json_1_1(
                 data["FailedDocuments"]
             )
         )

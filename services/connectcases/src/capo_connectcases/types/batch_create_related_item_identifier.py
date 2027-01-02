@@ -14,12 +14,12 @@ class BatchCreateRelatedItemIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchCreateRelatedItemIdentifier) -> dict:
+def _serialize_json(value: BatchCreateRelatedItemIdentifier) -> dict:
     out: dict = {}
     import capo_connectcases.types.case_identifier_union
 
     out["caseIdentifier"] = (
-        capo_connectcases.types.case_identifier_union.serialize_json(
+        capo_connectcases.types.case_identifier_union._serialize_json(
             value["case_identifier"]
         )
     )

@@ -24,12 +24,12 @@ class CreateAIGuardrailVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateAIGuardrailVersionRequest) -> dict:
+def _serialize_json(value: CreateAIGuardrailVersionRequest) -> dict:
     out: dict = {}
     if "modified_time" in value:
         import capo_qconnect.types._prelude.timestamp
 
-        out["modifiedTime"] = capo_qconnect.types._prelude.timestamp.serialize_json(
+        out["modifiedTime"] = capo_qconnect.types._prelude.timestamp._serialize_json(
             value["modified_time"]
         )
     if "client_token" in value:

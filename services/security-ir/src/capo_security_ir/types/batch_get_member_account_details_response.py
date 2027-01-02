@@ -21,13 +21,13 @@ class BatchGetMemberAccountDetailsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetMemberAccountDetailsResponse:
+def _deserialize_json(data: dict) -> BatchGetMemberAccountDetailsResponse:
     out: BatchGetMemberAccountDetailsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_security_ir.types.get_membership_account_detail_items
 
         out["items"] = (
-            capo_security_ir.types.get_membership_account_detail_items.deserialize_json(
+            capo_security_ir.types.get_membership_account_detail_items._deserialize_json(
                 data["items"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchGetMemberAccountDetailsResponse:
         import capo_security_ir.types.get_membership_account_detail_errors
 
         out["errors"] = (
-            capo_security_ir.types.get_membership_account_detail_errors.deserialize_json(
+            capo_security_ir.types.get_membership_account_detail_errors._deserialize_json(
                 data["errors"]
             )
         )

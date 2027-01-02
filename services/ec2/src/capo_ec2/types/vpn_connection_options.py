@@ -44,7 +44,7 @@ class VpnConnectionOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> VpnConnectionOptions:
+def _deserialize_ec2_query(el: Element) -> VpnConnectionOptions:
     out: VpnConnectionOptions = {}  # type: ignore[typeddict-item]
     child_enable_acceleration = el.find("enableAcceleration")
     if child_enable_acceleration is not None:
@@ -83,7 +83,7 @@ def deserialize_ec2_query(el: Element) -> VpnConnectionOptions:
         import capo_ec2.types.tunnel_inside_ip_version
 
         out["tunnel_inside_ip_version"] = (
-            capo_ec2.types.tunnel_inside_ip_version.deserialize_ec2_query(
+            capo_ec2.types.tunnel_inside_ip_version._deserialize_ec2_query(
                 child_tunnel_inside_ip_version
             )
         )
@@ -92,7 +92,7 @@ def deserialize_ec2_query(el: Element) -> VpnConnectionOptions:
         import capo_ec2.types.tunnel_options_list
 
         out["tunnel_options"] = (
-            capo_ec2.types.tunnel_options_list.deserialize_ec2_query(
+            capo_ec2.types.tunnel_options_list._deserialize_ec2_query(
                 child_tunnel_options
             )
         )
@@ -101,19 +101,19 @@ def deserialize_ec2_query(el: Element) -> VpnConnectionOptions:
         import capo_ec2.types.vpn_tunnel_bandwidth
 
         out["tunnel_bandwidth"] = (
-            capo_ec2.types.vpn_tunnel_bandwidth.deserialize_ec2_query(
+            capo_ec2.types.vpn_tunnel_bandwidth._deserialize_ec2_query(
                 child_tunnel_bandwidth
             )
         )
     return out
 
 
-def redact_sensitive(value: VpnConnectionOptions) -> dict[str, Any]:
+def _redact_sensitive(value: VpnConnectionOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tunnel_options" in value:
         import capo_ec2.types.tunnel_options_list
 
-        out["tunnel_options"] = capo_ec2.types.tunnel_options_list.redact_sensitive(
+        out["tunnel_options"] = capo_ec2.types.tunnel_options_list._redact_sensitive(
             value["tunnel_options"]
         )
     return out

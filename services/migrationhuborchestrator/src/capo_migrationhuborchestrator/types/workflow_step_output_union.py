@@ -38,7 +38,7 @@ WorkflowStepOutputUnion: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WorkflowStepOutputUnion) -> dict:
+def _serialize_json(value: WorkflowStepOutputUnion) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WorkflowStepOutputUnion: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_json(value: WorkflowStepOutputUnion) -> dict:
         import capo_migrationhuborchestrator.types.max_string_list
 
         return {
-            "listOfStringValue": capo_migrationhuborchestrator.types.max_string_list.serialize_json(
+            "listOfStringValue": capo_migrationhuborchestrator.types.max_string_list._serialize_json(
                 value["listOfStringValue"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: WorkflowStepOutputUnion) -> dict:
         raise SerializationError("WorkflowStepOutputUnion: no variant present")
 
 
-def deserialize_json(data: dict) -> WorkflowStepOutputUnion:
+def _deserialize_json(data: dict) -> WorkflowStepOutputUnion:
     if data.get("integerValue") is not None:
         return {"integerValue": data["integerValue"]}
     elif data.get("stringValue") is not None:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> WorkflowStepOutputUnion:
         import capo_migrationhuborchestrator.types.max_string_list
 
         return {
-            "listOfStringValue": capo_migrationhuborchestrator.types.max_string_list.deserialize_json(
+            "listOfStringValue": capo_migrationhuborchestrator.types.max_string_list._deserialize_json(
                 data["listOfStringValue"]
             )
         }

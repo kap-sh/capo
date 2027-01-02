@@ -13,19 +13,19 @@ OptionGroupOptionsList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> OptionGroupOptionsList:
+def _deserialize_query(el: Element) -> OptionGroupOptionsList:
     import capo_rds.types.option_group_option
 
     out: OptionGroupOptionsList = []
     for child in el.findall("OptionGroupOption"):
-        out.append(capo_rds.types.option_group_option.deserialize_query(child))
+        out.append(capo_rds.types.option_group_option._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> OptionGroupOptionsList:
+def _deserialize_query_flat(parent: Element, tag: str) -> OptionGroupOptionsList:
     import capo_rds.types.option_group_option
 
     out: OptionGroupOptionsList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.option_group_option.deserialize_query(child))
+        out.append(capo_rds.types.option_group_option._deserialize_query(child))
     return out

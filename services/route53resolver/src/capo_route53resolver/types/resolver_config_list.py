@@ -11,7 +11,7 @@ ResolverConfigList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResolverConfigList:
+def _deserialize_aws_json_1_1(data: list) -> ResolverConfigList:
     import capo_route53resolver.types.resolver_config
 
     out: ResolverConfigList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ResolverConfigList:
         if item is None:
             continue
         out.append(
-            capo_route53resolver.types.resolver_config.deserialize_aws_json_1_1(item)
+            capo_route53resolver.types.resolver_config._deserialize_aws_json_1_1(item)
         )
     return out

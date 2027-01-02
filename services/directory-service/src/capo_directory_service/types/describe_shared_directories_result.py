@@ -19,13 +19,13 @@ class DescribeSharedDirectoriesResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSharedDirectoriesResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSharedDirectoriesResult:
     out: DescribeSharedDirectoriesResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectories") is not None:
         import capo_directory_service.types.shared_directories
 
         out["shared_directories"] = (
-            capo_directory_service.types.shared_directories.deserialize_aws_json_1_1(
+            capo_directory_service.types.shared_directories._deserialize_aws_json_1_1(
                 data["SharedDirectories"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSharedDirectoriesResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeSharedDirectoriesResult:
+def _deserialize_cbor(data: dict) -> DescribeSharedDirectoriesResult:
     out: DescribeSharedDirectoriesResult = {}  # type: ignore[typeddict-item]
     if data.get("SharedDirectories") is not None:
         import capo_directory_service.types.shared_directories
 
         out["shared_directories"] = (
-            capo_directory_service.types.shared_directories.deserialize_cbor(
+            capo_directory_service.types.shared_directories._deserialize_cbor(
                 data["SharedDirectories"]
             )
         )
@@ -50,13 +50,13 @@ def deserialize_cbor(data: dict) -> DescribeSharedDirectoriesResult:
     return out
 
 
-def redact_sensitive(value: DescribeSharedDirectoriesResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeSharedDirectoriesResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "shared_directories" in value:
         import capo_directory_service.types.shared_directories
 
         out["shared_directories"] = (
-            capo_directory_service.types.shared_directories.redact_sensitive(
+            capo_directory_service.types.shared_directories._redact_sensitive(
                 value["shared_directories"]
             )
         )

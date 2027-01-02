@@ -16,6 +16,6 @@ class GetDatasetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDatasetRequest) -> dict:
+def _serialize_json(value: GetDatasetRequest) -> dict:
     out: dict = {}
     return out

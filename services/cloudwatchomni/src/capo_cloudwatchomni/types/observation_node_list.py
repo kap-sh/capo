@@ -11,12 +11,12 @@ ObservationNodeList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ObservationNodeList:
+def _deserialize_cbor(data: list) -> ObservationNodeList:
     import capo_cloudwatchomni.types.observation_node
 
     out: ObservationNodeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.observation_node.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.observation_node._deserialize_cbor(item))
     return out

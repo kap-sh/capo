@@ -30,12 +30,12 @@ IdentityProviderConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdentityProviderConfig:
+def _deserialize_json(data: dict) -> IdentityProviderConfig:
     if data.get("Oidc") is not None:
         import capo_amplifygen3.types.oidc_config_output
 
         return {
-            "Oidc": capo_amplifygen3.types.oidc_config_output.deserialize_json(
+            "Oidc": capo_amplifygen3.types.oidc_config_output._deserialize_json(
                 data["Oidc"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> IdentityProviderConfig:
         import capo_amplifygen3.types.iam_identity_center_config
 
         return {
-            "IamIdentityCenter": capo_amplifygen3.types.iam_identity_center_config.deserialize_json(
+            "IamIdentityCenter": capo_amplifygen3.types.iam_identity_center_config._deserialize_json(
                 data["IamIdentityCenter"]
             )
         }

@@ -19,13 +19,13 @@ class UpdateDatasourcePackagesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDatasourcePackagesRequest) -> dict:
+def _serialize_json(value: UpdateDatasourcePackagesRequest) -> dict:
     out: dict = {}
     out["GraphArn"] = value["graph_arn"]
     import capo_detective.types.datasource_package_list
 
     out["DatasourcePackages"] = (
-        capo_detective.types.datasource_package_list.serialize_json(
+        capo_detective.types.datasource_package_list._serialize_json(
             value["datasource_packages"]
         )
     )

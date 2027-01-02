@@ -14,9 +14,9 @@ Action: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Action) -> str:
+def _serialize_json(value: Action) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Action:
+def _deserialize_json(data: str) -> Action:
     return cast(Action, data)

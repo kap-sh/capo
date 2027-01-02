@@ -41,15 +41,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "OperationNotPermitted":
-            raise capo_elastic_load_balancing_v2.errors.operation_not_permitted_exception.OperationNotPermittedException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.operation_not_permitted_exception.OperationNotPermittedException._from_query(
                 error_el, message, response=response
             )
         case "PriorityInUse":
-            raise capo_elastic_load_balancing_v2.errors.priority_in_use_exception.PriorityInUseException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.priority_in_use_exception.PriorityInUseException._from_query(
                 error_el, message, response=response
             )
         case "RuleNotFound":
-            raise capo_elastic_load_balancing_v2.errors.rule_not_found_exception.RuleNotFoundException.from_query(
+            raise capo_elastic_load_balancing_v2.errors.rule_not_found_exception.RuleNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -61,7 +61,7 @@ def handle_response(
 ) -> capo_elastic_load_balancing_v2.types.set_rule_priorities_output.SetRulePrioritiesOutput:
     root = fromstring(response.read())
     result = root.find("SetRulePrioritiesResult")
-    out: capo_elastic_load_balancing_v2.types.set_rule_priorities_output.SetRulePrioritiesOutput = capo_elastic_load_balancing_v2.types.set_rule_priorities_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.set_rule_priorities_output.SetRulePrioritiesOutput = capo_elastic_load_balancing_v2.types.set_rule_priorities_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -72,7 +72,7 @@ async def async_handle_response(
 ) -> capo_elastic_load_balancing_v2.types.set_rule_priorities_output.SetRulePrioritiesOutput:
     root = fromstring(await response.aread())
     result = root.find("SetRulePrioritiesResult")
-    out: capo_elastic_load_balancing_v2.types.set_rule_priorities_output.SetRulePrioritiesOutput = capo_elastic_load_balancing_v2.types.set_rule_priorities_output.deserialize_query(
+    out: capo_elastic_load_balancing_v2.types.set_rule_priorities_output.SetRulePrioritiesOutput = capo_elastic_load_balancing_v2.types.set_rule_priorities_output._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -126,7 +126,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SetRulePriorities"))
     pairs.append(("Version", "2015-12-01"))
-    capo_elastic_load_balancing_v2.types.set_rule_priorities_input.serialize_query(
+    capo_elastic_load_balancing_v2.types.set_rule_priorities_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

@@ -16,26 +16,26 @@ class RoutingType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RoutingType) -> dict:
+def _serialize_aws_json_1_1(value: RoutingType) -> dict:
     out: dict = {}
     if "failover" in value:
         import capo_cognito_identity_provider.types.failover_type
 
         out["Failover"] = (
-            capo_cognito_identity_provider.types.failover_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.failover_type._serialize_aws_json_1_1(
                 value["failover"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RoutingType:
+def _deserialize_aws_json_1_1(data: dict) -> RoutingType:
     out: RoutingType = {}  # type: ignore[typeddict-item]
     if data.get("Failover") is not None:
         import capo_cognito_identity_provider.types.failover_type
 
         out["failover"] = (
-            capo_cognito_identity_provider.types.failover_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.failover_type._deserialize_aws_json_1_1(
                 data["Failover"]
             )
         )

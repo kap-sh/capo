@@ -37,7 +37,7 @@ OperandTwo: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OperandTwo) -> dict:
+def _serialize_json(value: OperandTwo) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"OperandTwo: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -62,7 +62,7 @@ def serialize_json(value: OperandTwo) -> dict:
         import capo_connectcases.types.empty_operand_value
 
         return {
-            "emptyValue": capo_connectcases.types.empty_operand_value.serialize_json(
+            "emptyValue": capo_connectcases.types.empty_operand_value._serialize_json(
                 value["emptyValue"]
             )
         }
@@ -70,7 +70,7 @@ def serialize_json(value: OperandTwo) -> dict:
         raise SerializationError("OperandTwo: no variant present")
 
 
-def deserialize_json(data: dict) -> OperandTwo:
+def _deserialize_json(data: dict) -> OperandTwo:
     if data.get("stringValue") is not None:
         return {"stringValue": data["stringValue"]}
     elif data.get("booleanValue") is not None:
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> OperandTwo:
         import capo_connectcases.types.empty_operand_value
 
         return {
-            "emptyValue": capo_connectcases.types.empty_operand_value.deserialize_json(
+            "emptyValue": capo_connectcases.types.empty_operand_value._deserialize_json(
                 data["emptyValue"]
             )
         }

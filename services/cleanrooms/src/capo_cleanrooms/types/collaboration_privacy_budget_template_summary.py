@@ -35,7 +35,7 @@ class CollaborationPrivacyBudgetTemplateSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplateSummary:
+def _deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplateSummary:
     out: CollaborationPrivacyBudgetTemplateSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplateSummary:
         import capo_cleanrooms.types.privacy_budget_type
 
         out["privacy_budget_type"] = (
-            capo_cleanrooms.types.privacy_budget_type.deserialize_json(
+            capo_cleanrooms.types.privacy_budget_type._deserialize_json(
                 data["privacyBudgetType"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplateSummary:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> CollaborationPrivacyBudgetTemplateSummary:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:

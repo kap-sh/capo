@@ -62,7 +62,7 @@ class FleetLaunchTemplateOverridesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetLaunchTemplateOverridesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -71,7 +71,7 @@ def serialize_ec2_query(
     if "instance_type" in value:
         import capo_ec2.types.instance_type
 
-        capo_ec2.types.instance_type.serialize_ec2_query(
+        capo_ec2.types.instance_type._serialize_ec2_query(
             value["instance_type"], pairs, f"{key_prefix}InstanceType"
         )
     if "max_price" in value:
@@ -113,7 +113,7 @@ def serialize_ec2_query(
     if "placement" in value:
         import capo_ec2.types.placement
 
-        capo_ec2.types.placement.serialize_ec2_query(
+        capo_ec2.types.placement._serialize_ec2_query(
             value["placement"], pairs, f"{key_prefix}Placement"
         )
     if "key_name" in value:
@@ -121,25 +121,25 @@ def serialize_ec2_query(
     if "block_device_mappings" in value:
         import capo_ec2.types.fleet_block_device_mapping_request_list
 
-        capo_ec2.types.fleet_block_device_mapping_request_list.serialize_ec2_query(
+        capo_ec2.types.fleet_block_device_mapping_request_list._serialize_ec2_query(
             value["block_device_mappings"], pairs, f"{key_prefix}BlockDeviceMapping"
         )
     if "iam_instance_profile" in value:
         import capo_ec2.types.fleet_iam_instance_profile_specification_request
 
-        capo_ec2.types.fleet_iam_instance_profile_specification_request.serialize_ec2_query(
+        capo_ec2.types.fleet_iam_instance_profile_specification_request._serialize_ec2_query(
             value["iam_instance_profile"], pairs, f"{key_prefix}IamInstanceProfile"
         )
     if "metadata_options" in value:
         import capo_ec2.types.fleet_instance_metadata_options_request
 
-        capo_ec2.types.fleet_instance_metadata_options_request.serialize_ec2_query(
+        capo_ec2.types.fleet_instance_metadata_options_request._serialize_ec2_query(
             value["metadata_options"], pairs, f"{key_prefix}MetadataOptions"
         )
     if "instance_requirements" in value:
         import capo_ec2.types.instance_requirements_request
 
-        capo_ec2.types.instance_requirements_request.serialize_ec2_query(
+        capo_ec2.types.instance_requirements_request._serialize_ec2_query(
             value["instance_requirements"], pairs, f"{key_prefix}InstanceRequirements"
         )
     if "image_id" in value:

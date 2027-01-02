@@ -18,7 +18,7 @@ class AwsApiGatewayAccessLogSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsApiGatewayAccessLogSettings) -> dict:
+def _serialize_json(value: AwsApiGatewayAccessLogSettings) -> dict:
     out: dict = {}
     if "format" in value:
         out["Format"] = value["format"]
@@ -27,7 +27,7 @@ def serialize_json(value: AwsApiGatewayAccessLogSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsApiGatewayAccessLogSettings:
+def _deserialize_json(data: dict) -> AwsApiGatewayAccessLogSettings:
     out: AwsApiGatewayAccessLogSettings = {}  # type: ignore[typeddict-item]
     if data.get("Format") is not None:
         out["format"] = data["Format"]

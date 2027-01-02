@@ -27,12 +27,12 @@ class VerifyDevicePositionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> VerifyDevicePositionResponse:
+def _deserialize_json(data: dict) -> VerifyDevicePositionResponse:
     out: VerifyDevicePositionResponse = {}  # type: ignore[typeddict-item]
     if data.get("InferredState") is not None:
         import capo_location.types.inferred_state
 
-        out["inferred_state"] = capo_location.types.inferred_state.deserialize_json(
+        out["inferred_state"] = capo_location.types.inferred_state._deserialize_json(
             data["InferredState"]
         )
     else:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> VerifyDevicePositionResponse:
     if data.get("SampleTime") is not None:
         import capo_location.types.timestamp
 
-        out["sample_time"] = capo_location.types.timestamp.deserialize_json(
+        out["sample_time"] = capo_location.types.timestamp._deserialize_json(
             data["SampleTime"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> VerifyDevicePositionResponse:
     if data.get("ReceivedTime") is not None:
         import capo_location.types.timestamp
 
-        out["received_time"] = capo_location.types.timestamp.deserialize_json(
+        out["received_time"] = capo_location.types.timestamp._deserialize_json(
             data["ReceivedTime"]
         )
     else:
@@ -74,12 +74,12 @@ def deserialize_json(data: dict) -> VerifyDevicePositionResponse:
     return out
 
 
-def redact_sensitive(value: VerifyDevicePositionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: VerifyDevicePositionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "inferred_state" in value:
         import capo_location.types.inferred_state
 
-        out["inferred_state"] = capo_location.types.inferred_state.redact_sensitive(
+        out["inferred_state"] = capo_location.types.inferred_state._redact_sensitive(
             value["inferred_state"]
         )
     if "sample_time" in value:

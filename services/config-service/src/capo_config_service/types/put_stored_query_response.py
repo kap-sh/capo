@@ -14,7 +14,7 @@ class PutStoredQueryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutStoredQueryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutStoredQueryResponse:
     out: PutStoredQueryResponse = {}  # type: ignore[typeddict-item]
     if data.get("QueryArn") is not None:
         out["query_arn"] = data["QueryArn"]

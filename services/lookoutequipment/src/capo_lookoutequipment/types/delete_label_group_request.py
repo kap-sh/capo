@@ -14,7 +14,7 @@ class DeleteLabelGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteLabelGroupRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteLabelGroupRequest) -> dict:
     out: dict = {}
     out["LabelGroupName"] = value["label_group_name"]
     return out

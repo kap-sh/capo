@@ -14,13 +14,13 @@ class BatchArrayProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchArrayProperties) -> dict:
+def _serialize_aws_json_1_1(value: BatchArrayProperties) -> dict:
     out: dict = {}
     out["Size"] = value.get("size", 0)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> BatchArrayProperties:
+def _deserialize_aws_json_1_1(data: dict) -> BatchArrayProperties:
     out: BatchArrayProperties = {}  # type: ignore[typeddict-item]
     if data.get("Size") is not None:
         out["size"] = data["Size"]

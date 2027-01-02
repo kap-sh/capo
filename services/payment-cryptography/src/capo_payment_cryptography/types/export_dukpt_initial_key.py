@@ -16,7 +16,7 @@ class ExportDukptInitialKey(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportDukptInitialKey) -> dict:
+def _serialize_aws_json_1_0(value: ExportDukptInitialKey) -> dict:
     out: dict = {}
     out["KeySerialNumber"] = value["key_serial_number"]
     return out

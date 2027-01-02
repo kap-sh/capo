@@ -100,7 +100,7 @@ RuleAction: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleAction) -> dict:
+def _serialize_aws_json_1_0(value: RuleAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -109,7 +109,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.drop_action
 
         return {
-            "Drop": capo_mailmanager.types.drop_action.serialize_aws_json_1_0(
+            "Drop": capo_mailmanager.types.drop_action._serialize_aws_json_1_0(
                 value["Drop"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.relay_action
 
         return {
-            "Relay": capo_mailmanager.types.relay_action.serialize_aws_json_1_0(
+            "Relay": capo_mailmanager.types.relay_action._serialize_aws_json_1_0(
                 value["Relay"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.archive_action
 
         return {
-            "Archive": capo_mailmanager.types.archive_action.serialize_aws_json_1_0(
+            "Archive": capo_mailmanager.types.archive_action._serialize_aws_json_1_0(
                 value["Archive"]
             )
         }
@@ -133,7 +133,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.s3_action
 
         return {
-            "WriteToS3": capo_mailmanager.types.s3_action.serialize_aws_json_1_0(
+            "WriteToS3": capo_mailmanager.types.s3_action._serialize_aws_json_1_0(
                 value["WriteToS3"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.send_action
 
         return {
-            "Send": capo_mailmanager.types.send_action.serialize_aws_json_1_0(
+            "Send": capo_mailmanager.types.send_action._serialize_aws_json_1_0(
                 value["Send"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.add_header_action
 
         return {
-            "AddHeader": capo_mailmanager.types.add_header_action.serialize_aws_json_1_0(
+            "AddHeader": capo_mailmanager.types.add_header_action._serialize_aws_json_1_0(
                 value["AddHeader"]
             )
         }
@@ -157,7 +157,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.replace_recipient_action
 
         return {
-            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action.serialize_aws_json_1_0(
+            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action._serialize_aws_json_1_0(
                 value["ReplaceRecipient"]
             )
         }
@@ -165,7 +165,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.deliver_to_mailbox_action
 
         return {
-            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action.serialize_aws_json_1_0(
+            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action._serialize_aws_json_1_0(
                 value["DeliverToMailbox"]
             )
         }
@@ -173,7 +173,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.deliver_to_q_business_action
 
         return {
-            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action.serialize_aws_json_1_0(
+            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action._serialize_aws_json_1_0(
                 value["DeliverToQBusiness"]
             )
         }
@@ -181,7 +181,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.sns_action
 
         return {
-            "PublishToSns": capo_mailmanager.types.sns_action.serialize_aws_json_1_0(
+            "PublishToSns": capo_mailmanager.types.sns_action._serialize_aws_json_1_0(
                 value["PublishToSns"]
             )
         }
@@ -189,7 +189,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.bounce_action
 
         return {
-            "Bounce": capo_mailmanager.types.bounce_action.serialize_aws_json_1_0(
+            "Bounce": capo_mailmanager.types.bounce_action._serialize_aws_json_1_0(
                 value["Bounce"]
             )
         }
@@ -197,7 +197,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.invoke_lambda_action
 
         return {
-            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action.serialize_aws_json_1_0(
+            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action._serialize_aws_json_1_0(
                 value["InvokeLambda"]
             )
         }
@@ -205,7 +205,7 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         import capo_mailmanager.types.reply_action
 
         return {
-            "Reply": capo_mailmanager.types.reply_action.serialize_aws_json_1_0(
+            "Reply": capo_mailmanager.types.reply_action._serialize_aws_json_1_0(
                 value["Reply"]
             )
         }
@@ -213,12 +213,12 @@ def serialize_aws_json_1_0(value: RuleAction) -> dict:
         raise SerializationError("RuleAction: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleAction:
+def _deserialize_aws_json_1_0(data: dict) -> RuleAction:
     if data.get("Drop") is not None:
         import capo_mailmanager.types.drop_action
 
         return {
-            "Drop": capo_mailmanager.types.drop_action.deserialize_aws_json_1_0(
+            "Drop": capo_mailmanager.types.drop_action._deserialize_aws_json_1_0(
                 data["Drop"]
             )
         }
@@ -226,7 +226,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.relay_action
 
         return {
-            "Relay": capo_mailmanager.types.relay_action.deserialize_aws_json_1_0(
+            "Relay": capo_mailmanager.types.relay_action._deserialize_aws_json_1_0(
                 data["Relay"]
             )
         }
@@ -234,7 +234,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.archive_action
 
         return {
-            "Archive": capo_mailmanager.types.archive_action.deserialize_aws_json_1_0(
+            "Archive": capo_mailmanager.types.archive_action._deserialize_aws_json_1_0(
                 data["Archive"]
             )
         }
@@ -242,7 +242,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.s3_action
 
         return {
-            "WriteToS3": capo_mailmanager.types.s3_action.deserialize_aws_json_1_0(
+            "WriteToS3": capo_mailmanager.types.s3_action._deserialize_aws_json_1_0(
                 data["WriteToS3"]
             )
         }
@@ -250,7 +250,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.send_action
 
         return {
-            "Send": capo_mailmanager.types.send_action.deserialize_aws_json_1_0(
+            "Send": capo_mailmanager.types.send_action._deserialize_aws_json_1_0(
                 data["Send"]
             )
         }
@@ -258,7 +258,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.add_header_action
 
         return {
-            "AddHeader": capo_mailmanager.types.add_header_action.deserialize_aws_json_1_0(
+            "AddHeader": capo_mailmanager.types.add_header_action._deserialize_aws_json_1_0(
                 data["AddHeader"]
             )
         }
@@ -266,7 +266,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.replace_recipient_action
 
         return {
-            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action.deserialize_aws_json_1_0(
+            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action._deserialize_aws_json_1_0(
                 data["ReplaceRecipient"]
             )
         }
@@ -274,7 +274,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.deliver_to_mailbox_action
 
         return {
-            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action.deserialize_aws_json_1_0(
+            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action._deserialize_aws_json_1_0(
                 data["DeliverToMailbox"]
             )
         }
@@ -282,7 +282,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.deliver_to_q_business_action
 
         return {
-            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action.deserialize_aws_json_1_0(
+            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action._deserialize_aws_json_1_0(
                 data["DeliverToQBusiness"]
             )
         }
@@ -290,7 +290,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.sns_action
 
         return {
-            "PublishToSns": capo_mailmanager.types.sns_action.deserialize_aws_json_1_0(
+            "PublishToSns": capo_mailmanager.types.sns_action._deserialize_aws_json_1_0(
                 data["PublishToSns"]
             )
         }
@@ -298,7 +298,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.bounce_action
 
         return {
-            "Bounce": capo_mailmanager.types.bounce_action.deserialize_aws_json_1_0(
+            "Bounce": capo_mailmanager.types.bounce_action._deserialize_aws_json_1_0(
                 data["Bounce"]
             )
         }
@@ -306,7 +306,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.invoke_lambda_action
 
         return {
-            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action.deserialize_aws_json_1_0(
+            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action._deserialize_aws_json_1_0(
                 data["InvokeLambda"]
             )
         }
@@ -314,7 +314,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
         import capo_mailmanager.types.reply_action
 
         return {
-            "Reply": capo_mailmanager.types.reply_action.deserialize_aws_json_1_0(
+            "Reply": capo_mailmanager.types.reply_action._deserialize_aws_json_1_0(
                 data["Reply"]
             )
         }
@@ -328,7 +328,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleAction) -> dict:
+def _serialize_cbor(value: RuleAction) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleAction: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -337,19 +337,19 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.drop_action
 
         return {
-            "Drop": capo_mailmanager.types.drop_action.serialize_cbor(value["Drop"])
+            "Drop": capo_mailmanager.types.drop_action._serialize_cbor(value["Drop"])
         }
     elif "Relay" in value:
         import capo_mailmanager.types.relay_action
 
         return {
-            "Relay": capo_mailmanager.types.relay_action.serialize_cbor(value["Relay"])
+            "Relay": capo_mailmanager.types.relay_action._serialize_cbor(value["Relay"])
         }
     elif "Archive" in value:
         import capo_mailmanager.types.archive_action
 
         return {
-            "Archive": capo_mailmanager.types.archive_action.serialize_cbor(
+            "Archive": capo_mailmanager.types.archive_action._serialize_cbor(
                 value["Archive"]
             )
         }
@@ -357,7 +357,7 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.s3_action
 
         return {
-            "WriteToS3": capo_mailmanager.types.s3_action.serialize_cbor(
+            "WriteToS3": capo_mailmanager.types.s3_action._serialize_cbor(
                 value["WriteToS3"]
             )
         }
@@ -365,13 +365,13 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.send_action
 
         return {
-            "Send": capo_mailmanager.types.send_action.serialize_cbor(value["Send"])
+            "Send": capo_mailmanager.types.send_action._serialize_cbor(value["Send"])
         }
     elif "AddHeader" in value:
         import capo_mailmanager.types.add_header_action
 
         return {
-            "AddHeader": capo_mailmanager.types.add_header_action.serialize_cbor(
+            "AddHeader": capo_mailmanager.types.add_header_action._serialize_cbor(
                 value["AddHeader"]
             )
         }
@@ -379,7 +379,7 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.replace_recipient_action
 
         return {
-            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action.serialize_cbor(
+            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action._serialize_cbor(
                 value["ReplaceRecipient"]
             )
         }
@@ -387,7 +387,7 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.deliver_to_mailbox_action
 
         return {
-            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action.serialize_cbor(
+            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action._serialize_cbor(
                 value["DeliverToMailbox"]
             )
         }
@@ -395,7 +395,7 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.deliver_to_q_business_action
 
         return {
-            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action.serialize_cbor(
+            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action._serialize_cbor(
                 value["DeliverToQBusiness"]
             )
         }
@@ -403,7 +403,7 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.sns_action
 
         return {
-            "PublishToSns": capo_mailmanager.types.sns_action.serialize_cbor(
+            "PublishToSns": capo_mailmanager.types.sns_action._serialize_cbor(
                 value["PublishToSns"]
             )
         }
@@ -411,7 +411,7 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.bounce_action
 
         return {
-            "Bounce": capo_mailmanager.types.bounce_action.serialize_cbor(
+            "Bounce": capo_mailmanager.types.bounce_action._serialize_cbor(
                 value["Bounce"]
             )
         }
@@ -419,7 +419,7 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.invoke_lambda_action
 
         return {
-            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action.serialize_cbor(
+            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action._serialize_cbor(
                 value["InvokeLambda"]
             )
         }
@@ -427,30 +427,32 @@ def serialize_cbor(value: RuleAction) -> dict:
         import capo_mailmanager.types.reply_action
 
         return {
-            "Reply": capo_mailmanager.types.reply_action.serialize_cbor(value["Reply"])
+            "Reply": capo_mailmanager.types.reply_action._serialize_cbor(value["Reply"])
         }
     else:
         raise SerializationError("RuleAction: no variant present")
 
 
-def deserialize_cbor(data: dict) -> RuleAction:
+def _deserialize_cbor(data: dict) -> RuleAction:
     if data.get("Drop") is not None:
         import capo_mailmanager.types.drop_action
 
         return {
-            "Drop": capo_mailmanager.types.drop_action.deserialize_cbor(data["Drop"])
+            "Drop": capo_mailmanager.types.drop_action._deserialize_cbor(data["Drop"])
         }
     elif data.get("Relay") is not None:
         import capo_mailmanager.types.relay_action
 
         return {
-            "Relay": capo_mailmanager.types.relay_action.deserialize_cbor(data["Relay"])
+            "Relay": capo_mailmanager.types.relay_action._deserialize_cbor(
+                data["Relay"]
+            )
         }
     elif data.get("Archive") is not None:
         import capo_mailmanager.types.archive_action
 
         return {
-            "Archive": capo_mailmanager.types.archive_action.deserialize_cbor(
+            "Archive": capo_mailmanager.types.archive_action._deserialize_cbor(
                 data["Archive"]
             )
         }
@@ -458,7 +460,7 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.s3_action
 
         return {
-            "WriteToS3": capo_mailmanager.types.s3_action.deserialize_cbor(
+            "WriteToS3": capo_mailmanager.types.s3_action._deserialize_cbor(
                 data["WriteToS3"]
             )
         }
@@ -466,13 +468,13 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.send_action
 
         return {
-            "Send": capo_mailmanager.types.send_action.deserialize_cbor(data["Send"])
+            "Send": capo_mailmanager.types.send_action._deserialize_cbor(data["Send"])
         }
     elif data.get("AddHeader") is not None:
         import capo_mailmanager.types.add_header_action
 
         return {
-            "AddHeader": capo_mailmanager.types.add_header_action.deserialize_cbor(
+            "AddHeader": capo_mailmanager.types.add_header_action._deserialize_cbor(
                 data["AddHeader"]
             )
         }
@@ -480,7 +482,7 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.replace_recipient_action
 
         return {
-            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action.deserialize_cbor(
+            "ReplaceRecipient": capo_mailmanager.types.replace_recipient_action._deserialize_cbor(
                 data["ReplaceRecipient"]
             )
         }
@@ -488,7 +490,7 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.deliver_to_mailbox_action
 
         return {
-            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action.deserialize_cbor(
+            "DeliverToMailbox": capo_mailmanager.types.deliver_to_mailbox_action._deserialize_cbor(
                 data["DeliverToMailbox"]
             )
         }
@@ -496,7 +498,7 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.deliver_to_q_business_action
 
         return {
-            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action.deserialize_cbor(
+            "DeliverToQBusiness": capo_mailmanager.types.deliver_to_q_business_action._deserialize_cbor(
                 data["DeliverToQBusiness"]
             )
         }
@@ -504,7 +506,7 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.sns_action
 
         return {
-            "PublishToSns": capo_mailmanager.types.sns_action.deserialize_cbor(
+            "PublishToSns": capo_mailmanager.types.sns_action._deserialize_cbor(
                 data["PublishToSns"]
             )
         }
@@ -512,7 +514,7 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.bounce_action
 
         return {
-            "Bounce": capo_mailmanager.types.bounce_action.deserialize_cbor(
+            "Bounce": capo_mailmanager.types.bounce_action._deserialize_cbor(
                 data["Bounce"]
             )
         }
@@ -520,7 +522,7 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.invoke_lambda_action
 
         return {
-            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action.deserialize_cbor(
+            "InvokeLambda": capo_mailmanager.types.invoke_lambda_action._deserialize_cbor(
                 data["InvokeLambda"]
             )
         }
@@ -528,7 +530,9 @@ def deserialize_cbor(data: dict) -> RuleAction:
         import capo_mailmanager.types.reply_action
 
         return {
-            "Reply": capo_mailmanager.types.reply_action.deserialize_cbor(data["Reply"])
+            "Reply": capo_mailmanager.types.reply_action._deserialize_cbor(
+                data["Reply"]
+            )
         }
     else:
         name = next(
@@ -539,26 +543,26 @@ def deserialize_cbor(data: dict) -> RuleAction:
         raise DeserializationError("RuleAction: no recognized variant key")
 
 
-def redact_sensitive(value: RuleAction) -> dict[str, Any]:
+def _redact_sensitive(value: RuleAction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ReplaceRecipient" in value:
         import capo_mailmanager.types.replace_recipient_action
 
         out["ReplaceRecipient"] = (
-            capo_mailmanager.types.replace_recipient_action.redact_sensitive(
+            capo_mailmanager.types.replace_recipient_action._redact_sensitive(
                 value["ReplaceRecipient"]
             )
         )
     if "Bounce" in value:
         import capo_mailmanager.types.bounce_action
 
-        out["Bounce"] = capo_mailmanager.types.bounce_action.redact_sensitive(
+        out["Bounce"] = capo_mailmanager.types.bounce_action._redact_sensitive(
             value["Bounce"]
         )
     if "Reply" in value:
         import capo_mailmanager.types.reply_action
 
-        out["Reply"] = capo_mailmanager.types.reply_action.redact_sensitive(
+        out["Reply"] = capo_mailmanager.types.reply_action._redact_sensitive(
             value["Reply"]
         )
     return out

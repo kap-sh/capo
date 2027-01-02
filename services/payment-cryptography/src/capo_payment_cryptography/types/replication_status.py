@@ -13,7 +13,7 @@ ReplicationStatus: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ReplicationStatus:
+def _deserialize_aws_json_1_0(data: dict) -> ReplicationStatus:
     out: ReplicationStatus = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_0(data: dict) -> ReplicationStatus:
         import capo_payment_cryptography.types.replication_status_type
 
         out[key] = (
-            capo_payment_cryptography.types.replication_status_type.deserialize_aws_json_1_0(
+            capo_payment_cryptography.types.replication_status_type._deserialize_aws_json_1_0(
                 value
             )
         )

@@ -19,7 +19,7 @@ class Session(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Session:
+def _deserialize_aws_json_1_1(data: dict) -> Session:
     out: Session = {}  # type: ignore[typeddict-item]
     if data.get("sessionId") is not None:
         out["session_id"] = data["sessionId"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> Session:
     return out
 
 
-def redact_sensitive(value: Session) -> dict[str, Any]:
+def _redact_sensitive(value: Session) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token_value" in value:
         out["token_value"] = "*** Sensitive Data Redacted ***"

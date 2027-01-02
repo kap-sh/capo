@@ -22,7 +22,7 @@ class GetColumnStatisticsForTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetColumnStatisticsForTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetColumnStatisticsForTableRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: GetColumnStatisticsForTableRequest) -> dict:
     out["TableName"] = value["table_name"]
     import capo_glue.types.get_column_names_list
 
-    out["ColumnNames"] = capo_glue.types.get_column_names_list.serialize_aws_json_1_1(
+    out["ColumnNames"] = capo_glue.types.get_column_names_list._serialize_aws_json_1_1(
         value["column_names"]
     )
     return out

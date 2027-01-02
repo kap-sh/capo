@@ -10,9 +10,9 @@ StopConditionSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopConditionSource) -> str:
+def _serialize_json(value: StopConditionSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> StopConditionSource:
+def _deserialize_json(data: str) -> StopConditionSource:
     return cast(StopConditionSource, data)

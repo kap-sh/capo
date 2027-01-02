@@ -9,12 +9,12 @@ Deployments: TypeAlias = list["capo_greengrass.types.deployment.Deployment"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> Deployments:
+def _deserialize_json(data: list) -> Deployments:
     import capo_greengrass.types.deployment
 
     out: Deployments = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrass.types.deployment.deserialize_json(item))
+        out.append(capo_greengrass.types.deployment._deserialize_json(item))
     return out

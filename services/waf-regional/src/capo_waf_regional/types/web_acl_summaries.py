@@ -11,7 +11,7 @@ WebACLSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WebACLSummaries:
+def _deserialize_aws_json_1_1(data: list) -> WebACLSummaries:
     import capo_waf_regional.types.web_acl_summary
 
     out: WebACLSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> WebACLSummaries:
         if item is None:
             continue
         out.append(
-            capo_waf_regional.types.web_acl_summary.deserialize_aws_json_1_1(item)
+            capo_waf_regional.types.web_acl_summary._deserialize_aws_json_1_1(item)
         )
     return out

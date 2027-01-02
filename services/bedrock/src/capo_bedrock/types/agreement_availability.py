@@ -16,12 +16,12 @@ class AgreementAvailability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgreementAvailability:
+def _deserialize_json(data: dict) -> AgreementAvailability:
     out: AgreementAvailability = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_bedrock.types.agreement_status
 
-        out["status"] = capo_bedrock.types.agreement_status.deserialize_json(
+        out["status"] = capo_bedrock.types.agreement_status._deserialize_json(
             data["status"]
         )
     else:

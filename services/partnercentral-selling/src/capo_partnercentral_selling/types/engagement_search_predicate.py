@@ -17,32 +17,32 @@ class EngagementSearchPredicate(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementSearchPredicate) -> dict:
+def _serialize_aws_json_1_0(value: EngagementSearchPredicate) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.engagement_search_filter_name
 
     out["Key"] = (
-        capo_partnercentral_selling.types.engagement_search_filter_name.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.engagement_search_filter_name._serialize_aws_json_1_0(
             value["key"]
         )
     )
     import capo_partnercentral_selling.types.engagement_search_filter_value
 
     out["Value"] = (
-        capo_partnercentral_selling.types.engagement_search_filter_value.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.engagement_search_filter_value._serialize_aws_json_1_0(
             value["value"]
         )
     )
     return out
 
 
-def redact_sensitive(value: EngagementSearchPredicate) -> dict[str, Any]:
+def _redact_sensitive(value: EngagementSearchPredicate) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         import capo_partnercentral_selling.types.engagement_search_filter_value
 
         out["value"] = (
-            capo_partnercentral_selling.types.engagement_search_filter_value.redact_sensitive(
+            capo_partnercentral_selling.types.engagement_search_filter_value._redact_sensitive(
                 value["value"]
             )
         )

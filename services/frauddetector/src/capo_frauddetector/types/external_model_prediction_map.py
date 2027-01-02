@@ -11,7 +11,7 @@ ExternalModelPredictionMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ExternalModelPredictionMap:
+def _deserialize_aws_json_1_1(data: dict) -> ExternalModelPredictionMap:
     out: ExternalModelPredictionMap = {}
     for key, value in data.items():
         if value is None:

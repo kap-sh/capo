@@ -11,12 +11,12 @@ SessionMetadataList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionMetadataList) -> list:
+def _serialize_json(value: SessionMetadataList) -> list:
     import capo_bedrock_agentcore.types.session_metadata_shape
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore.types.session_metadata_shape.serialize_json(item)
+            capo_bedrock_agentcore.types.session_metadata_shape._serialize_json(item)
         )
     return out

@@ -46,7 +46,7 @@ BatchJobIdentifier: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchJobIdentifier) -> dict:
+def _serialize_json(value: BatchJobIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"BatchJobIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -55,7 +55,7 @@ def serialize_json(value: BatchJobIdentifier) -> dict:
         import capo_m2.types.file_batch_job_identifier
 
         return {
-            "fileBatchJobIdentifier": capo_m2.types.file_batch_job_identifier.serialize_json(
+            "fileBatchJobIdentifier": capo_m2.types.file_batch_job_identifier._serialize_json(
                 value["fileBatchJobIdentifier"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: BatchJobIdentifier) -> dict:
         import capo_m2.types.script_batch_job_identifier
 
         return {
-            "scriptBatchJobIdentifier": capo_m2.types.script_batch_job_identifier.serialize_json(
+            "scriptBatchJobIdentifier": capo_m2.types.script_batch_job_identifier._serialize_json(
                 value["scriptBatchJobIdentifier"]
             )
         }
@@ -71,7 +71,7 @@ def serialize_json(value: BatchJobIdentifier) -> dict:
         import capo_m2.types.s3_batch_job_identifier
 
         return {
-            "s3BatchJobIdentifier": capo_m2.types.s3_batch_job_identifier.serialize_json(
+            "s3BatchJobIdentifier": capo_m2.types.s3_batch_job_identifier._serialize_json(
                 value["s3BatchJobIdentifier"]
             )
         }
@@ -79,7 +79,7 @@ def serialize_json(value: BatchJobIdentifier) -> dict:
         import capo_m2.types.restart_batch_job_identifier
 
         return {
-            "restartBatchJobIdentifier": capo_m2.types.restart_batch_job_identifier.serialize_json(
+            "restartBatchJobIdentifier": capo_m2.types.restart_batch_job_identifier._serialize_json(
                 value["restartBatchJobIdentifier"]
             )
         }
@@ -87,12 +87,12 @@ def serialize_json(value: BatchJobIdentifier) -> dict:
         raise SerializationError("BatchJobIdentifier: no variant present")
 
 
-def deserialize_json(data: dict) -> BatchJobIdentifier:
+def _deserialize_json(data: dict) -> BatchJobIdentifier:
     if data.get("fileBatchJobIdentifier") is not None:
         import capo_m2.types.file_batch_job_identifier
 
         return {
-            "fileBatchJobIdentifier": capo_m2.types.file_batch_job_identifier.deserialize_json(
+            "fileBatchJobIdentifier": capo_m2.types.file_batch_job_identifier._deserialize_json(
                 data["fileBatchJobIdentifier"]
             )
         }
@@ -100,7 +100,7 @@ def deserialize_json(data: dict) -> BatchJobIdentifier:
         import capo_m2.types.script_batch_job_identifier
 
         return {
-            "scriptBatchJobIdentifier": capo_m2.types.script_batch_job_identifier.deserialize_json(
+            "scriptBatchJobIdentifier": capo_m2.types.script_batch_job_identifier._deserialize_json(
                 data["scriptBatchJobIdentifier"]
             )
         }
@@ -108,7 +108,7 @@ def deserialize_json(data: dict) -> BatchJobIdentifier:
         import capo_m2.types.s3_batch_job_identifier
 
         return {
-            "s3BatchJobIdentifier": capo_m2.types.s3_batch_job_identifier.deserialize_json(
+            "s3BatchJobIdentifier": capo_m2.types.s3_batch_job_identifier._deserialize_json(
                 data["s3BatchJobIdentifier"]
             )
         }
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> BatchJobIdentifier:
         import capo_m2.types.restart_batch_job_identifier
 
         return {
-            "restartBatchJobIdentifier": capo_m2.types.restart_batch_job_identifier.deserialize_json(
+            "restartBatchJobIdentifier": capo_m2.types.restart_batch_job_identifier._deserialize_json(
                 data["restartBatchJobIdentifier"]
             )
         }

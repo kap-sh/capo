@@ -10,9 +10,9 @@ DataAccessorAuthenticationType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataAccessorAuthenticationType) -> str:
+def _serialize_json(value: DataAccessorAuthenticationType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DataAccessorAuthenticationType:
+def _deserialize_json(data: str) -> DataAccessorAuthenticationType:
     return cast(DataAccessorAuthenticationType, data)

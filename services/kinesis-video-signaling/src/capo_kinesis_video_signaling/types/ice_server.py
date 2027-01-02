@@ -23,12 +23,12 @@ class IceServer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IceServer:
+def _deserialize_json(data: dict) -> IceServer:
     out: IceServer = {}  # type: ignore[typeddict-item]
     if data.get("Uris") is not None:
         import capo_kinesis_video_signaling.types.uris
 
-        out["uris"] = capo_kinesis_video_signaling.types.uris.deserialize_json(
+        out["uris"] = capo_kinesis_video_signaling.types.uris._deserialize_json(
             data["Uris"]
         )
     if data.get("Username") is not None:

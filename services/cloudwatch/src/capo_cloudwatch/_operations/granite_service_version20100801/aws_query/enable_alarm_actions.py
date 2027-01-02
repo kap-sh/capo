@@ -80,7 +80,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "EnableAlarmActions"))
     pairs.append(("Version", "2010-08-01"))
-    capo_cloudwatch.types.enable_alarm_actions_input.serialize_query(input_, pairs, "")
+    capo_cloudwatch.types.enable_alarm_actions_input._serialize_query(input_, pairs, "")
     body: bytes | None = urlencode(pairs).encode()
     headers["content-type"] = "application/x-www-form-urlencoded"
     signer = (

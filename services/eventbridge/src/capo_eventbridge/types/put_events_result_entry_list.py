@@ -11,7 +11,7 @@ PutEventsResultEntryList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> PutEventsResultEntryList:
+def _deserialize_aws_json_1_1(data: list) -> PutEventsResultEntryList:
     import capo_eventbridge.types.put_events_result_entry
 
     out: PutEventsResultEntryList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> PutEventsResultEntryList:
         if item is None:
             continue
         out.append(
-            capo_eventbridge.types.put_events_result_entry.deserialize_aws_json_1_1(
+            capo_eventbridge.types.put_events_result_entry._deserialize_aws_json_1_1(
                 item
             )
         )

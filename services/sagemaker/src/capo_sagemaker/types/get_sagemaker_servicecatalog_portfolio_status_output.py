@@ -16,7 +16,7 @@ class GetSagemakerServicecatalogPortfolioStatusOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetSagemakerServicecatalogPortfolioStatusOutput:
     out: GetSagemakerServicecatalogPortfolioStatusOutput = {}  # type: ignore[typeddict-item]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_1(
         import capo_sagemaker.types.sagemaker_servicecatalog_status
 
         out["status"] = (
-            capo_sagemaker.types.sagemaker_servicecatalog_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sagemaker_servicecatalog_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )

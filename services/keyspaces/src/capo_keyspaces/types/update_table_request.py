@@ -70,7 +70,7 @@ class UpdateTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["tableName"] = value["table_name"]
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.column_definition_list
 
         out["addColumns"] = (
-            capo_keyspaces.types.column_definition_list.serialize_aws_json_1_0(
+            capo_keyspaces.types.column_definition_list._serialize_aws_json_1_0(
                 value["add_columns"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.capacity_specification
 
         out["capacitySpecification"] = (
-            capo_keyspaces.types.capacity_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.capacity_specification._serialize_aws_json_1_0(
                 value["capacity_specification"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.encryption_specification
 
         out["encryptionSpecification"] = (
-            capo_keyspaces.types.encryption_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.encryption_specification._serialize_aws_json_1_0(
                 value["encryption_specification"]
             )
         )
@@ -102,14 +102,14 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.point_in_time_recovery
 
         out["pointInTimeRecovery"] = (
-            capo_keyspaces.types.point_in_time_recovery.serialize_aws_json_1_0(
+            capo_keyspaces.types.point_in_time_recovery._serialize_aws_json_1_0(
                 value["point_in_time_recovery"]
             )
         )
     if "ttl" in value:
         import capo_keyspaces.types.time_to_live
 
-        out["ttl"] = capo_keyspaces.types.time_to_live.serialize_aws_json_1_0(
+        out["ttl"] = capo_keyspaces.types.time_to_live._serialize_aws_json_1_0(
             value["ttl"]
         )
     if "default_time_to_live" in value:
@@ -118,7 +118,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.client_side_timestamps
 
         out["clientSideTimestamps"] = (
-            capo_keyspaces.types.client_side_timestamps.serialize_aws_json_1_0(
+            capo_keyspaces.types.client_side_timestamps._serialize_aws_json_1_0(
                 value["client_side_timestamps"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.auto_scaling_specification._serialize_aws_json_1_0(
                 value["auto_scaling_specification"]
             )
         )
@@ -134,7 +134,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.replica_specification_list
 
         out["replicaSpecifications"] = (
-            capo_keyspaces.types.replica_specification_list.serialize_aws_json_1_0(
+            capo_keyspaces.types.replica_specification_list._serialize_aws_json_1_0(
                 value["replica_specifications"]
             )
         )
@@ -142,7 +142,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.cdc_specification
 
         out["cdcSpecification"] = (
-            capo_keyspaces.types.cdc_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.cdc_specification._serialize_aws_json_1_0(
                 value["cdc_specification"]
             )
         )
@@ -150,7 +150,7 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.warm_throughput_specification
 
         out["warmThroughputSpecification"] = (
-            capo_keyspaces.types.warm_throughput_specification.serialize_aws_json_1_0(
+            capo_keyspaces.types.warm_throughput_specification._serialize_aws_json_1_0(
                 value["warm_throughput_specification"]
             )
         )
@@ -158,21 +158,21 @@ def serialize_aws_json_1_0(value: UpdateTableRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateTableRequest) -> dict:
+def _serialize_cbor(value: UpdateTableRequest) -> dict:
     out: dict = {}
     out["keyspaceName"] = value["keyspace_name"]
     out["tableName"] = value["table_name"]
     if "add_columns" in value:
         import capo_keyspaces.types.column_definition_list
 
-        out["addColumns"] = capo_keyspaces.types.column_definition_list.serialize_cbor(
+        out["addColumns"] = capo_keyspaces.types.column_definition_list._serialize_cbor(
             value["add_columns"]
         )
     if "capacity_specification" in value:
         import capo_keyspaces.types.capacity_specification
 
         out["capacitySpecification"] = (
-            capo_keyspaces.types.capacity_specification.serialize_cbor(
+            capo_keyspaces.types.capacity_specification._serialize_cbor(
                 value["capacity_specification"]
             )
         )
@@ -180,7 +180,7 @@ def serialize_cbor(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.encryption_specification
 
         out["encryptionSpecification"] = (
-            capo_keyspaces.types.encryption_specification.serialize_cbor(
+            capo_keyspaces.types.encryption_specification._serialize_cbor(
                 value["encryption_specification"]
             )
         )
@@ -188,21 +188,21 @@ def serialize_cbor(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.point_in_time_recovery
 
         out["pointInTimeRecovery"] = (
-            capo_keyspaces.types.point_in_time_recovery.serialize_cbor(
+            capo_keyspaces.types.point_in_time_recovery._serialize_cbor(
                 value["point_in_time_recovery"]
             )
         )
     if "ttl" in value:
         import capo_keyspaces.types.time_to_live
 
-        out["ttl"] = capo_keyspaces.types.time_to_live.serialize_cbor(value["ttl"])
+        out["ttl"] = capo_keyspaces.types.time_to_live._serialize_cbor(value["ttl"])
     if "default_time_to_live" in value:
         out["defaultTimeToLive"] = value["default_time_to_live"]
     if "client_side_timestamps" in value:
         import capo_keyspaces.types.client_side_timestamps
 
         out["clientSideTimestamps"] = (
-            capo_keyspaces.types.client_side_timestamps.serialize_cbor(
+            capo_keyspaces.types.client_side_timestamps._serialize_cbor(
                 value["client_side_timestamps"]
             )
         )
@@ -210,7 +210,7 @@ def serialize_cbor(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.auto_scaling_specification
 
         out["autoScalingSpecification"] = (
-            capo_keyspaces.types.auto_scaling_specification.serialize_cbor(
+            capo_keyspaces.types.auto_scaling_specification._serialize_cbor(
                 value["auto_scaling_specification"]
             )
         )
@@ -218,21 +218,23 @@ def serialize_cbor(value: UpdateTableRequest) -> dict:
         import capo_keyspaces.types.replica_specification_list
 
         out["replicaSpecifications"] = (
-            capo_keyspaces.types.replica_specification_list.serialize_cbor(
+            capo_keyspaces.types.replica_specification_list._serialize_cbor(
                 value["replica_specifications"]
             )
         )
     if "cdc_specification" in value:
         import capo_keyspaces.types.cdc_specification
 
-        out["cdcSpecification"] = capo_keyspaces.types.cdc_specification.serialize_cbor(
-            value["cdc_specification"]
+        out["cdcSpecification"] = (
+            capo_keyspaces.types.cdc_specification._serialize_cbor(
+                value["cdc_specification"]
+            )
         )
     if "warm_throughput_specification" in value:
         import capo_keyspaces.types.warm_throughput_specification
 
         out["warmThroughputSpecification"] = (
-            capo_keyspaces.types.warm_throughput_specification.serialize_cbor(
+            capo_keyspaces.types.warm_throughput_specification._serialize_cbor(
                 value["warm_throughput_specification"]
             )
         )

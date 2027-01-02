@@ -26,7 +26,7 @@ class DeployTargetEvent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeployTargetEvent:
+def _deserialize_aws_json_1_1(data: dict) -> DeployTargetEvent:
     out: DeployTargetEvent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -35,20 +35,20 @@ def deserialize_aws_json_1_1(data: dict) -> DeployTargetEvent:
     if data.get("startTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["start_time"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["end_time"] = capo_codepipeline.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codepipeline.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("context") is not None:
         import capo_codepipeline.types.deploy_target_event_context
 
         out["context"] = (
-            capo_codepipeline.types.deploy_target_event_context.deserialize_aws_json_1_1(
+            capo_codepipeline.types.deploy_target_event_context._deserialize_aws_json_1_1(
                 data["context"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> DeployTargetEvent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DeployTargetEvent:
+def _deserialize_cbor(data: dict) -> DeployTargetEvent:
     out: DeployTargetEvent = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -65,20 +65,20 @@ def deserialize_cbor(data: dict) -> DeployTargetEvent:
     if data.get("startTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["start_time"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codepipeline.types.timestamp
 
-        out["end_time"] = capo_codepipeline.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codepipeline.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("context") is not None:
         import capo_codepipeline.types.deploy_target_event_context
 
         out["context"] = (
-            capo_codepipeline.types.deploy_target_event_context.deserialize_cbor(
+            capo_codepipeline.types.deploy_target_event_context._deserialize_cbor(
                 data["context"]
             )
         )

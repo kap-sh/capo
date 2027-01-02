@@ -11,7 +11,7 @@ WorkspaceEnforcedPolicyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyList:
+def _deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyList:
     import capo_workspaces.types.workspace_enforced_policy
 
     out: WorkspaceEnforcedPolicyList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_enforced_policy.deserialize_aws_json_1_1(
+            capo_workspaces.types.workspace_enforced_policy._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> WorkspaceEnforcedPolicyList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyList:
+def _deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyList:
     import capo_workspaces.types.workspace_enforced_policy
 
     out: WorkspaceEnforcedPolicyList = []
@@ -35,15 +35,15 @@ def deserialize_cbor(data: list) -> WorkspaceEnforcedPolicyList:
         if item is None:
             continue
         out.append(
-            capo_workspaces.types.workspace_enforced_policy.deserialize_cbor(item)
+            capo_workspaces.types.workspace_enforced_policy._deserialize_cbor(item)
         )
     return out
 
 
-def redact_sensitive(value: WorkspaceEnforcedPolicyList) -> list[Any]:
+def _redact_sensitive(value: WorkspaceEnforcedPolicyList) -> list[Any]:
     import capo_workspaces.types.workspace_enforced_policy
 
     return [
-        capo_workspaces.types.workspace_enforced_policy.redact_sensitive(item)
+        capo_workspaces.types.workspace_enforced_policy._redact_sensitive(item)
         for item in value
     ]

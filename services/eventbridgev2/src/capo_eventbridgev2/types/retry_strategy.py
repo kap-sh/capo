@@ -7,9 +7,9 @@ RetryStrategy: TypeAlias = Literal["ALL",]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetryStrategy) -> str:
+def _serialize_cbor(value: RetryStrategy) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> RetryStrategy:
+def _deserialize_cbor(data: str) -> RetryStrategy:
     return cast(RetryStrategy, data)

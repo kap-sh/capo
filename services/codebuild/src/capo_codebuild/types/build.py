@@ -120,7 +120,7 @@ class Build(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Build:
+def _deserialize_aws_json_1_1(data: dict) -> Build:
     out: Build = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -131,13 +131,13 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["endTime"]
         )
     if data.get("currentPhase") is not None:
@@ -145,8 +145,10 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
     if data.get("buildStatus") is not None:
         import capo_codebuild.types.status_type
 
-        out["build_status"] = capo_codebuild.types.status_type.deserialize_aws_json_1_1(
-            data["buildStatus"]
+        out["build_status"] = (
+            capo_codebuild.types.status_type._deserialize_aws_json_1_1(
+                data["buildStatus"]
+            )
         )
     if data.get("sourceVersion") is not None:
         out["source_version"] = data["sourceVersion"]
@@ -157,20 +159,20 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
     if data.get("phases") is not None:
         import capo_codebuild.types.build_phases
 
-        out["phases"] = capo_codebuild.types.build_phases.deserialize_aws_json_1_1(
+        out["phases"] = capo_codebuild.types.build_phases._deserialize_aws_json_1_1(
             data["phases"]
         )
     if data.get("source") is not None:
         import capo_codebuild.types.project_source
 
-        out["source"] = capo_codebuild.types.project_source.deserialize_aws_json_1_1(
+        out["source"] = capo_codebuild.types.project_source._deserialize_aws_json_1_1(
             data["source"]
         )
     if data.get("secondarySources") is not None:
         import capo_codebuild.types.project_sources
 
         out["secondary_sources"] = (
-            capo_codebuild.types.project_sources.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_sources._deserialize_aws_json_1_1(
                 data["secondarySources"]
             )
         )
@@ -178,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondary_source_versions"] = (
-            capo_codebuild.types.project_secondary_source_versions.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_secondary_source_versions._deserialize_aws_json_1_1(
                 data["secondarySourceVersions"]
             )
         )
@@ -186,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.build_artifacts
 
         out["artifacts"] = (
-            capo_codebuild.types.build_artifacts.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_artifacts._deserialize_aws_json_1_1(
                 data["artifacts"]
             )
         )
@@ -194,21 +196,21 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.build_artifacts_list
 
         out["secondary_artifacts"] = (
-            capo_codebuild.types.build_artifacts_list.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_artifacts_list._deserialize_aws_json_1_1(
                 data["secondaryArtifacts"]
             )
         )
     if data.get("cache") is not None:
         import capo_codebuild.types.project_cache
 
-        out["cache"] = capo_codebuild.types.project_cache.deserialize_aws_json_1_1(
+        out["cache"] = capo_codebuild.types.project_cache._deserialize_aws_json_1_1(
             data["cache"]
         )
     if data.get("environment") is not None:
         import capo_codebuild.types.project_environment
 
         out["environment"] = (
-            capo_codebuild.types.project_environment.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_environment._deserialize_aws_json_1_1(
                 data["environment"]
             )
         )
@@ -217,7 +219,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
     if data.get("logs") is not None:
         import capo_codebuild.types.logs_location
 
-        out["logs"] = capo_codebuild.types.logs_location.deserialize_aws_json_1_1(
+        out["logs"] = capo_codebuild.types.logs_location._deserialize_aws_json_1_1(
             data["logs"]
         )
     if data.get("timeoutInMinutes") is not None:
@@ -233,14 +235,14 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_aws_json_1_1(
             data["vpcConfig"]
         )
     if data.get("networkInterface") is not None:
         import capo_codebuild.types.network_interface
 
         out["network_interface"] = (
-            capo_codebuild.types.network_interface.deserialize_aws_json_1_1(
+            capo_codebuild.types.network_interface._deserialize_aws_json_1_1(
                 data["networkInterface"]
             )
         )
@@ -250,7 +252,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.exported_environment_variables
 
         out["exported_environment_variables"] = (
-            capo_codebuild.types.exported_environment_variables.deserialize_aws_json_1_1(
+            capo_codebuild.types.exported_environment_variables._deserialize_aws_json_1_1(
                 data["exportedEnvironmentVariables"]
             )
         )
@@ -258,7 +260,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.build_report_arns
 
         out["report_arns"] = (
-            capo_codebuild.types.build_report_arns.deserialize_aws_json_1_1(
+            capo_codebuild.types.build_report_arns._deserialize_aws_json_1_1(
                 data["reportArns"]
             )
         )
@@ -266,7 +268,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.project_file_system_locations
 
         out["file_system_locations"] = (
-            capo_codebuild.types.project_file_system_locations.deserialize_aws_json_1_1(
+            capo_codebuild.types.project_file_system_locations._deserialize_aws_json_1_1(
                 data["fileSystemLocations"]
             )
         )
@@ -274,7 +276,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.debug_session
 
         out["debug_session"] = (
-            capo_codebuild.types.debug_session.deserialize_aws_json_1_1(
+            capo_codebuild.types.debug_session._deserialize_aws_json_1_1(
                 data["debugSession"]
             )
         )
@@ -284,7 +286,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
         import capo_codebuild.types.auto_retry_config
 
         out["auto_retry_config"] = (
-            capo_codebuild.types.auto_retry_config.deserialize_aws_json_1_1(
+            capo_codebuild.types.auto_retry_config._deserialize_aws_json_1_1(
                 data["autoRetryConfig"]
             )
         )
@@ -292,7 +294,7 @@ def deserialize_aws_json_1_1(data: dict) -> Build:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Build:
+def _deserialize_cbor(data: dict) -> Build:
     out: Build = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -303,13 +305,13 @@ def deserialize_cbor(data: dict) -> Build:
     if data.get("startTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["start_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["start_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_codebuild.types.timestamp
 
-        out["end_time"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["end_time"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["endTime"]
         )
     if data.get("currentPhase") is not None:
@@ -317,7 +319,7 @@ def deserialize_cbor(data: dict) -> Build:
     if data.get("buildStatus") is not None:
         import capo_codebuild.types.status_type
 
-        out["build_status"] = capo_codebuild.types.status_type.deserialize_cbor(
+        out["build_status"] = capo_codebuild.types.status_type._deserialize_cbor(
             data["buildStatus"]
         )
     if data.get("sourceVersion") is not None:
@@ -329,20 +331,20 @@ def deserialize_cbor(data: dict) -> Build:
     if data.get("phases") is not None:
         import capo_codebuild.types.build_phases
 
-        out["phases"] = capo_codebuild.types.build_phases.deserialize_cbor(
+        out["phases"] = capo_codebuild.types.build_phases._deserialize_cbor(
             data["phases"]
         )
     if data.get("source") is not None:
         import capo_codebuild.types.project_source
 
-        out["source"] = capo_codebuild.types.project_source.deserialize_cbor(
+        out["source"] = capo_codebuild.types.project_source._deserialize_cbor(
             data["source"]
         )
     if data.get("secondarySources") is not None:
         import capo_codebuild.types.project_sources
 
         out["secondary_sources"] = (
-            capo_codebuild.types.project_sources.deserialize_cbor(
+            capo_codebuild.types.project_sources._deserialize_cbor(
                 data["secondarySources"]
             )
         )
@@ -350,34 +352,34 @@ def deserialize_cbor(data: dict) -> Build:
         import capo_codebuild.types.project_secondary_source_versions
 
         out["secondary_source_versions"] = (
-            capo_codebuild.types.project_secondary_source_versions.deserialize_cbor(
+            capo_codebuild.types.project_secondary_source_versions._deserialize_cbor(
                 data["secondarySourceVersions"]
             )
         )
     if data.get("artifacts") is not None:
         import capo_codebuild.types.build_artifacts
 
-        out["artifacts"] = capo_codebuild.types.build_artifacts.deserialize_cbor(
+        out["artifacts"] = capo_codebuild.types.build_artifacts._deserialize_cbor(
             data["artifacts"]
         )
     if data.get("secondaryArtifacts") is not None:
         import capo_codebuild.types.build_artifacts_list
 
         out["secondary_artifacts"] = (
-            capo_codebuild.types.build_artifacts_list.deserialize_cbor(
+            capo_codebuild.types.build_artifacts_list._deserialize_cbor(
                 data["secondaryArtifacts"]
             )
         )
     if data.get("cache") is not None:
         import capo_codebuild.types.project_cache
 
-        out["cache"] = capo_codebuild.types.project_cache.deserialize_cbor(
+        out["cache"] = capo_codebuild.types.project_cache._deserialize_cbor(
             data["cache"]
         )
     if data.get("environment") is not None:
         import capo_codebuild.types.project_environment
 
-        out["environment"] = capo_codebuild.types.project_environment.deserialize_cbor(
+        out["environment"] = capo_codebuild.types.project_environment._deserialize_cbor(
             data["environment"]
         )
     if data.get("serviceRole") is not None:
@@ -385,7 +387,7 @@ def deserialize_cbor(data: dict) -> Build:
     if data.get("logs") is not None:
         import capo_codebuild.types.logs_location
 
-        out["logs"] = capo_codebuild.types.logs_location.deserialize_cbor(data["logs"])
+        out["logs"] = capo_codebuild.types.logs_location._deserialize_cbor(data["logs"])
     if data.get("timeoutInMinutes") is not None:
         out["timeout_in_minutes"] = data["timeoutInMinutes"]
     if data.get("queuedTimeoutInMinutes") is not None:
@@ -399,14 +401,14 @@ def deserialize_cbor(data: dict) -> Build:
     if data.get("vpcConfig") is not None:
         import capo_codebuild.types.vpc_config
 
-        out["vpc_config"] = capo_codebuild.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_codebuild.types.vpc_config._deserialize_cbor(
             data["vpcConfig"]
         )
     if data.get("networkInterface") is not None:
         import capo_codebuild.types.network_interface
 
         out["network_interface"] = (
-            capo_codebuild.types.network_interface.deserialize_cbor(
+            capo_codebuild.types.network_interface._deserialize_cbor(
                 data["networkInterface"]
             )
         )
@@ -416,28 +418,28 @@ def deserialize_cbor(data: dict) -> Build:
         import capo_codebuild.types.exported_environment_variables
 
         out["exported_environment_variables"] = (
-            capo_codebuild.types.exported_environment_variables.deserialize_cbor(
+            capo_codebuild.types.exported_environment_variables._deserialize_cbor(
                 data["exportedEnvironmentVariables"]
             )
         )
     if data.get("reportArns") is not None:
         import capo_codebuild.types.build_report_arns
 
-        out["report_arns"] = capo_codebuild.types.build_report_arns.deserialize_cbor(
+        out["report_arns"] = capo_codebuild.types.build_report_arns._deserialize_cbor(
             data["reportArns"]
         )
     if data.get("fileSystemLocations") is not None:
         import capo_codebuild.types.project_file_system_locations
 
         out["file_system_locations"] = (
-            capo_codebuild.types.project_file_system_locations.deserialize_cbor(
+            capo_codebuild.types.project_file_system_locations._deserialize_cbor(
                 data["fileSystemLocations"]
             )
         )
     if data.get("debugSession") is not None:
         import capo_codebuild.types.debug_session
 
-        out["debug_session"] = capo_codebuild.types.debug_session.deserialize_cbor(
+        out["debug_session"] = capo_codebuild.types.debug_session._deserialize_cbor(
             data["debugSession"]
         )
     if data.get("buildBatchArn") is not None:
@@ -446,7 +448,7 @@ def deserialize_cbor(data: dict) -> Build:
         import capo_codebuild.types.auto_retry_config
 
         out["auto_retry_config"] = (
-            capo_codebuild.types.auto_retry_config.deserialize_cbor(
+            capo_codebuild.types.auto_retry_config._deserialize_cbor(
                 data["autoRetryConfig"]
             )
         )

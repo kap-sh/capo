@@ -29,7 +29,7 @@ class Metadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Metadata:
+def _deserialize_json(data: dict) -> Metadata:
     out: Metadata = {}  # type: ignore[typeddict-item]
     if data.get("startTime") is not None:
         import datetime
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> Metadata:
     if data.get("usage") is not None:
         import capo_bedrock_agent_runtime.types.usage
 
-        out["usage"] = capo_bedrock_agent_runtime.types.usage.deserialize_json(
+        out["usage"] = capo_bedrock_agent_runtime.types.usage._deserialize_json(
             data["usage"]
         )
     return out

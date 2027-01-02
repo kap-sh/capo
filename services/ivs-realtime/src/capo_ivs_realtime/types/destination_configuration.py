@@ -26,7 +26,7 @@ class DestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfiguration) -> dict:
+def _serialize_json(value: DestinationConfiguration) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -34,20 +34,22 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         import capo_ivs_realtime.types.channel_destination_configuration
 
         out["channel"] = (
-            capo_ivs_realtime.types.channel_destination_configuration.serialize_json(
+            capo_ivs_realtime.types.channel_destination_configuration._serialize_json(
                 value["channel"]
             )
         )
     if "s3" in value:
         import capo_ivs_realtime.types.s3_destination_configuration
 
-        out["s3"] = capo_ivs_realtime.types.s3_destination_configuration.serialize_json(
-            value["s3"]
+        out["s3"] = (
+            capo_ivs_realtime.types.s3_destination_configuration._serialize_json(
+                value["s3"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DestinationConfiguration:
+def _deserialize_json(data: dict) -> DestinationConfiguration:
     out: DestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -55,7 +57,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
         import capo_ivs_realtime.types.channel_destination_configuration
 
         out["channel"] = (
-            capo_ivs_realtime.types.channel_destination_configuration.deserialize_json(
+            capo_ivs_realtime.types.channel_destination_configuration._deserialize_json(
                 data["channel"]
             )
         )
@@ -63,7 +65,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
         import capo_ivs_realtime.types.s3_destination_configuration
 
         out["s3"] = (
-            capo_ivs_realtime.types.s3_destination_configuration.deserialize_json(
+            capo_ivs_realtime.types.s3_destination_configuration._deserialize_json(
                 data["s3"]
             )
         )

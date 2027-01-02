@@ -9,7 +9,7 @@ class DeleteMemoryStrategyInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteMemoryStrategyInput) -> dict:
+def _serialize_json(value: DeleteMemoryStrategyInput) -> dict:
     out: dict = {}
     out["memoryStrategyId"] = value["memory_strategy_id"]
     return out

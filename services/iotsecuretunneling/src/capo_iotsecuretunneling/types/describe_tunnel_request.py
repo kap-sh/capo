@@ -14,7 +14,7 @@ class DescribeTunnelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeTunnelRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeTunnelRequest) -> dict:
     out: dict = {}
     out["tunnelId"] = value["tunnel_id"]
     return out

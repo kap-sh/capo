@@ -25,18 +25,18 @@ class UpdateCustomPermissionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCustomPermissionsRequest) -> dict:
+def _serialize_json(value: UpdateCustomPermissionsRequest) -> dict:
     out: dict = {}
     if "capabilities" in value:
         import capo_quicksight.types.capabilities
 
-        out["Capabilities"] = capo_quicksight.types.capabilities.serialize_json(
+        out["Capabilities"] = capo_quicksight.types.capabilities._serialize_json(
             value["capabilities"]
         )
     if "governance" in value:
         import capo_quicksight.types.governance
 
-        out["Governance"] = capo_quicksight.types.governance.serialize_json(
+        out["Governance"] = capo_quicksight.types.governance._serialize_json(
             value["governance"]
         )
     return out

@@ -22,7 +22,7 @@ class CreateDBClusterGroupSnapshotMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateDBClusterGroupSnapshotMessage,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -43,6 +43,6 @@ def serialize_query(
     if "tags" in value:
         import capo_rds.types.tag_list
 
-        capo_rds.types.tag_list.serialize_query(
+        capo_rds.types.tag_list._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )

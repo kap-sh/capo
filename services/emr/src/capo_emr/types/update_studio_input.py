@@ -26,7 +26,7 @@ class UpdateStudioInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateStudioInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateStudioInput) -> dict:
     out: dict = {}
     if "studio_id" in value:
         out["StudioId"] = value["studio_id"]
@@ -37,7 +37,7 @@ def serialize_aws_json_1_1(value: UpdateStudioInput) -> dict:
     if "subnet_ids" in value:
         import capo_emr.types.subnet_id_list
 
-        out["SubnetIds"] = capo_emr.types.subnet_id_list.serialize_aws_json_1_1(
+        out["SubnetIds"] = capo_emr.types.subnet_id_list._serialize_aws_json_1_1(
             value["subnet_ids"]
         )
     if "default_s3_location" in value:

@@ -34,12 +34,12 @@ SchemaTypeProperties: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SchemaTypeProperties:
+def _deserialize_json(data: dict) -> SchemaTypeProperties:
     if data.get("idMappingTable") is not None:
         import capo_cleanrooms.types.id_mapping_table_schema_type_properties
 
         return {
-            "idMappingTable": capo_cleanrooms.types.id_mapping_table_schema_type_properties.deserialize_json(
+            "idMappingTable": capo_cleanrooms.types.id_mapping_table_schema_type_properties._deserialize_json(
                 data["idMappingTable"]
             )
         }
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> SchemaTypeProperties:
         import capo_cleanrooms.types.intermediate_table_schema_type_properties
 
         return {
-            "intermediateTable": capo_cleanrooms.types.intermediate_table_schema_type_properties.deserialize_json(
+            "intermediateTable": capo_cleanrooms.types.intermediate_table_schema_type_properties._deserialize_json(
                 data["intermediateTable"]
             )
         }
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> SchemaTypeProperties:
         import capo_cleanrooms.types.configured_table_association_schema_type_properties
 
         return {
-            "configuredTableAssociation": capo_cleanrooms.types.configured_table_association_schema_type_properties.deserialize_json(
+            "configuredTableAssociation": capo_cleanrooms.types.configured_table_association_schema_type_properties._deserialize_json(
                 data["configuredTableAssociation"]
             )
         }

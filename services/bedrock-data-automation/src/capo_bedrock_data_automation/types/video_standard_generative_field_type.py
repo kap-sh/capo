@@ -10,9 +10,9 @@ VideoStandardGenerativeFieldType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoStandardGenerativeFieldType) -> str:
+def _serialize_json(value: VideoStandardGenerativeFieldType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoStandardGenerativeFieldType:
+def _deserialize_json(data: str) -> VideoStandardGenerativeFieldType:
     return cast(VideoStandardGenerativeFieldType, data)

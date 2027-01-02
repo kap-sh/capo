@@ -28,7 +28,7 @@ class SearchAssetsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SearchAssetsInput) -> dict:
+def _serialize_aws_json_1_1(value: SearchAssetsInput) -> dict:
     out: dict = {}
     if "search_text" in value:
         out["SearchText"] = value["search_text"]
@@ -39,12 +39,12 @@ def serialize_aws_json_1_1(value: SearchAssetsInput) -> dict:
     if "sort" in value:
         import capo_glue.types.search_sort
 
-        out["Sort"] = capo_glue.types.search_sort.serialize_aws_json_1_1(value["sort"])
+        out["Sort"] = capo_glue.types.search_sort._serialize_aws_json_1_1(value["sort"])
     if "filter_clause" in value:
         import capo_glue.types.search_filter_clause
 
         out["FilterClause"] = (
-            capo_glue.types.search_filter_clause.serialize_aws_json_1_1(
+            capo_glue.types.search_filter_clause._serialize_aws_json_1_1(
                 value["filter_clause"]
             )
         )

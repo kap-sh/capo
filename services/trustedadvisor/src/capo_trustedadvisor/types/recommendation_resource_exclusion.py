@@ -16,7 +16,7 @@ class RecommendationResourceExclusion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommendationResourceExclusion) -> dict:
+def _serialize_json(value: RecommendationResourceExclusion) -> dict:
     out: dict = {}
     out["arn"] = value["arn"]
     out["isExcluded"] = value["is_excluded"]

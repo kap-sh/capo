@@ -17,7 +17,7 @@ class NetworkMigrationAnalysisResultTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkMigrationAnalysisResultTarget:
+def _deserialize_json(data: dict) -> NetworkMigrationAnalysisResultTarget:
     out: NetworkMigrationAnalysisResultTarget = {}  # type: ignore[typeddict-item]
     if data.get("vpcID") is not None:
         out["vpc_id"] = data["vpcID"]

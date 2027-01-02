@@ -16,12 +16,12 @@ class GetBucketCorsOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> GetBucketCorsOutput:
+def _deserialize_xml(el: Element) -> GetBucketCorsOutput:
     out: GetBucketCorsOutput = {}  # type: ignore[typeddict-item]
     if el.find("CORSRule") is not None:
         import capo_s3.types.cors_rules
 
-        out["cors_rules"] = capo_s3.types.cors_rules.deserialize_xml_flat(
+        out["cors_rules"] = capo_s3.types.cors_rules._deserialize_xml_flat(
             el, "CORSRule"
         )
     return out

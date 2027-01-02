@@ -21,7 +21,7 @@ SpaceQuickSightResourceDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceQuickSightResourceDetails) -> dict:
+def _serialize_json(value: SpaceQuickSightResourceDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SpaceQuickSightResourceDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: SpaceQuickSightResourceDetails) -> dict:
         raise SerializationError("SpaceQuickSightResourceDetails: no variant present")
 
 
-def deserialize_json(data: dict) -> SpaceQuickSightResourceDetails:
+def _deserialize_json(data: dict) -> SpaceQuickSightResourceDetails:
     if data.get("resourceArn") is not None:
         return {"resourceArn": data["resourceArn"]}
     else:

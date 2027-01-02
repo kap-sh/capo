@@ -22,12 +22,12 @@ class WafCloudWatchLogsDeliveryConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafCloudWatchLogsDeliveryConfigRequest) -> dict:
+def _serialize_json(value: WafCloudWatchLogsDeliveryConfigRequest) -> dict:
     out: dict = {}
     import capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status
 
     out["Status"] = (
-        capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status.serialize_json(
+        capo_amplifygen3.types.waf_cloud_watch_logs_delivery_status._serialize_json(
             value["status"]
         )
     )
@@ -36,7 +36,7 @@ def serialize_json(value: WafCloudWatchLogsDeliveryConfigRequest) -> dict:
     if "scope" in value:
         import capo_amplifygen3.types.waf_log_scope
 
-        out["Scope"] = capo_amplifygen3.types.waf_log_scope.serialize_json(
+        out["Scope"] = capo_amplifygen3.types.waf_log_scope._serialize_json(
             value["scope"]
         )
     return out

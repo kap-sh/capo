@@ -14,25 +14,25 @@ class ActionTypePermissions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ActionTypePermissions) -> dict:
+def _serialize_aws_json_1_1(value: ActionTypePermissions) -> dict:
     out: dict = {}
     import capo_codepipeline.types.allowed_accounts
 
     out["allowedAccounts"] = (
-        capo_codepipeline.types.allowed_accounts.serialize_aws_json_1_1(
+        capo_codepipeline.types.allowed_accounts._serialize_aws_json_1_1(
             value["allowed_accounts"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ActionTypePermissions:
+def _deserialize_aws_json_1_1(data: dict) -> ActionTypePermissions:
     out: ActionTypePermissions = {}  # type: ignore[typeddict-item]
     if data.get("allowedAccounts") is not None:
         import capo_codepipeline.types.allowed_accounts
 
         out["allowed_accounts"] = (
-            capo_codepipeline.types.allowed_accounts.deserialize_aws_json_1_1(
+            capo_codepipeline.types.allowed_accounts._deserialize_aws_json_1_1(
                 data["allowedAccounts"]
             )
         )
@@ -42,23 +42,23 @@ def deserialize_aws_json_1_1(data: dict) -> ActionTypePermissions:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ActionTypePermissions) -> dict:
+def _serialize_cbor(value: ActionTypePermissions) -> dict:
     out: dict = {}
     import capo_codepipeline.types.allowed_accounts
 
-    out["allowedAccounts"] = capo_codepipeline.types.allowed_accounts.serialize_cbor(
+    out["allowedAccounts"] = capo_codepipeline.types.allowed_accounts._serialize_cbor(
         value["allowed_accounts"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ActionTypePermissions:
+def _deserialize_cbor(data: dict) -> ActionTypePermissions:
     out: ActionTypePermissions = {}  # type: ignore[typeddict-item]
     if data.get("allowedAccounts") is not None:
         import capo_codepipeline.types.allowed_accounts
 
         out["allowed_accounts"] = (
-            capo_codepipeline.types.allowed_accounts.deserialize_cbor(
+            capo_codepipeline.types.allowed_accounts._deserialize_cbor(
                 data["allowedAccounts"]
             )
         )

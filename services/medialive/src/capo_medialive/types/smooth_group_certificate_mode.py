@@ -10,9 +10,9 @@ SmoothGroupCertificateMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmoothGroupCertificateMode) -> str:
+def _serialize_json(value: SmoothGroupCertificateMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmoothGroupCertificateMode:
+def _deserialize_json(data: str) -> SmoothGroupCertificateMode:
     return cast(SmoothGroupCertificateMode, data)

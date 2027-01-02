@@ -18,7 +18,7 @@ class ListVolumeRecoveryPointsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListVolumeRecoveryPointsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListVolumeRecoveryPointsOutput:
     out: ListVolumeRecoveryPointsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GatewayARN") is not None:
         out["gateway_arn"] = data["GatewayARN"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListVolumeRecoveryPointsOutput:
         import capo_storage_gateway.types.volume_recovery_point_infos
 
         out["volume_recovery_point_infos"] = (
-            capo_storage_gateway.types.volume_recovery_point_infos.deserialize_aws_json_1_1(
+            capo_storage_gateway.types.volume_recovery_point_infos._deserialize_aws_json_1_1(
                 data["VolumeRecoveryPointInfos"]
             )
         )

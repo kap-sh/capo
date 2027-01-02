@@ -19,6 +19,6 @@ class GetRecommenderFilterRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetRecommenderFilterRequest) -> dict:
+def _serialize_json(value: GetRecommenderFilterRequest) -> dict:
     out: dict = {}
     return out

@@ -26,28 +26,28 @@ class IpAddressDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IpAddressDetails:
+def _deserialize_json(data: dict) -> IpAddressDetails:
     out: IpAddressDetails = {}  # type: ignore[typeddict-item]
     if data.get("ipAddressV4") is not None:
         out["ip_address_v4"] = data["ipAddressV4"]
     if data.get("ipCity") is not None:
         import capo_macie2.types.ip_city
 
-        out["ip_city"] = capo_macie2.types.ip_city.deserialize_json(data["ipCity"])
+        out["ip_city"] = capo_macie2.types.ip_city._deserialize_json(data["ipCity"])
     if data.get("ipCountry") is not None:
         import capo_macie2.types.ip_country
 
-        out["ip_country"] = capo_macie2.types.ip_country.deserialize_json(
+        out["ip_country"] = capo_macie2.types.ip_country._deserialize_json(
             data["ipCountry"]
         )
     if data.get("ipGeoLocation") is not None:
         import capo_macie2.types.ip_geo_location
 
-        out["ip_geo_location"] = capo_macie2.types.ip_geo_location.deserialize_json(
+        out["ip_geo_location"] = capo_macie2.types.ip_geo_location._deserialize_json(
             data["ipGeoLocation"]
         )
     if data.get("ipOwner") is not None:
         import capo_macie2.types.ip_owner
 
-        out["ip_owner"] = capo_macie2.types.ip_owner.deserialize_json(data["ipOwner"])
+        out["ip_owner"] = capo_macie2.types.ip_owner._deserialize_json(data["ipOwner"])
     return out

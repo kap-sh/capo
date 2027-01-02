@@ -21,13 +21,13 @@ class InvoiceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> InvoiceConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> InvoiceConfiguration:
     out: InvoiceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DocumentTypes") is not None:
         import capo_invoicing.types.einvoice_delivery_document_types
 
         out["document_types"] = (
-            capo_invoicing.types.einvoice_delivery_document_types.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_document_types._deserialize_aws_json_1_0(
                 data["DocumentTypes"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> InvoiceConfiguration:
         import capo_invoicing.types.einvoice_delivery_attachment_types
 
         out["attachment_types"] = (
-            capo_invoicing.types.einvoice_delivery_attachment_types.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_attachment_types._deserialize_aws_json_1_0(
                 data["AttachmentTypes"]
             )
         )

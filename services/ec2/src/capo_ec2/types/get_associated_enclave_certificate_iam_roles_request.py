@@ -17,7 +17,7 @@ class GetAssociatedEnclaveCertificateIamRolesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: GetAssociatedEnclaveCertificateIamRolesRequest,
     pairs: list[tuple[str, str]],
     prefix: str,

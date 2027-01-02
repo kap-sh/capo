@@ -16,13 +16,13 @@ class DescribeDatasetImportJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeDatasetImportJobResponse:
     out: DescribeDatasetImportJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasetImportJob") is not None:
         import capo_personalize.types.dataset_import_job
 
         out["dataset_import_job"] = (
-            capo_personalize.types.dataset_import_job.deserialize_aws_json_1_1(
+            capo_personalize.types.dataset_import_job._deserialize_aws_json_1_1(
                 data["datasetImportJob"]
             )
         )

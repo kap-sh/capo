@@ -17,14 +17,14 @@ class PrometheusDirectQueryDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PrometheusDirectQueryDataSource) -> dict:
+def _serialize_json(value: PrometheusDirectQueryDataSource) -> dict:
     out: dict = {}
     out["RoleArn"] = value["role_arn"]
     out["WorkspaceArn"] = value["workspace_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> PrometheusDirectQueryDataSource:
+def _deserialize_json(data: dict) -> PrometheusDirectQueryDataSource:
     out: PrometheusDirectQueryDataSource = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

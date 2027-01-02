@@ -24,7 +24,7 @@ class ListSpaceResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSpaceResourcesResponse:
+def _deserialize_json(data: dict) -> ListSpaceResourcesResponse:
     out: ListSpaceResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("spaceId") is not None:
         out["space_id"] = data["spaceId"]
@@ -36,7 +36,7 @@ def deserialize_json(data: dict) -> ListSpaceResourcesResponse:
         import capo_quicksight.types.space_resource_summaries
 
         out["space_resources"] = (
-            capo_quicksight.types.space_resource_summaries.deserialize_json(
+            capo_quicksight.types.space_resource_summaries._deserialize_json(
                 data["SpaceResources"]
             )
         )

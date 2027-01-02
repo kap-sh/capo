@@ -26,7 +26,7 @@ class SubscribeToShardInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SubscribeToShardInput) -> dict:
+def _serialize_aws_json_1_1(value: SubscribeToShardInput) -> dict:
     out: dict = {}
     out["ConsumerARN"] = value["consumer_arn"]
     if "stream_id" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: SubscribeToShardInput) -> dict:
     import capo_kinesis.types.starting_position
 
     out["StartingPosition"] = (
-        capo_kinesis.types.starting_position.serialize_aws_json_1_1(
+        capo_kinesis.types.starting_position._serialize_aws_json_1_1(
             value["starting_position"]
         )
     )

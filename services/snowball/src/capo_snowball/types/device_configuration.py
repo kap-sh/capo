@@ -16,26 +16,26 @@ class DeviceConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeviceConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeviceConfiguration) -> dict:
     out: dict = {}
     if "snowcone_device_configuration" in value:
         import capo_snowball.types.snowcone_device_configuration
 
         out["SnowconeDeviceConfiguration"] = (
-            capo_snowball.types.snowcone_device_configuration.serialize_aws_json_1_1(
+            capo_snowball.types.snowcone_device_configuration._serialize_aws_json_1_1(
                 value["snowcone_device_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeviceConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DeviceConfiguration:
     out: DeviceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SnowconeDeviceConfiguration") is not None:
         import capo_snowball.types.snowcone_device_configuration
 
         out["snowcone_device_configuration"] = (
-            capo_snowball.types.snowcone_device_configuration.deserialize_aws_json_1_1(
+            capo_snowball.types.snowcone_device_configuration._deserialize_aws_json_1_1(
                 data["SnowconeDeviceConfiguration"]
             )
         )
@@ -43,26 +43,26 @@ def deserialize_aws_json_1_1(data: dict) -> DeviceConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeviceConfiguration) -> dict:
+def _serialize_cbor(value: DeviceConfiguration) -> dict:
     out: dict = {}
     if "snowcone_device_configuration" in value:
         import capo_snowball.types.snowcone_device_configuration
 
         out["SnowconeDeviceConfiguration"] = (
-            capo_snowball.types.snowcone_device_configuration.serialize_cbor(
+            capo_snowball.types.snowcone_device_configuration._serialize_cbor(
                 value["snowcone_device_configuration"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> DeviceConfiguration:
+def _deserialize_cbor(data: dict) -> DeviceConfiguration:
     out: DeviceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SnowconeDeviceConfiguration") is not None:
         import capo_snowball.types.snowcone_device_configuration
 
         out["snowcone_device_configuration"] = (
-            capo_snowball.types.snowcone_device_configuration.deserialize_cbor(
+            capo_snowball.types.snowcone_device_configuration._deserialize_cbor(
                 data["SnowconeDeviceConfiguration"]
             )
         )

@@ -17,7 +17,7 @@ class MappedResourceConfigurationListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MappedResourceConfigurationListItem:
+def _deserialize_json(data: dict) -> MappedResourceConfigurationListItem:
     out: MappedResourceConfigurationListItem = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

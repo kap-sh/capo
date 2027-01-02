@@ -14,10 +14,10 @@ AttachmentStatus: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> AttachmentStatus:
+def _deserialize_aws_json_1_0(data: str) -> AttachmentStatus:
     return cast(AttachmentStatus, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> AttachmentStatus:
+def _deserialize_cbor(data: str) -> AttachmentStatus:
     return cast(AttachmentStatus, data)

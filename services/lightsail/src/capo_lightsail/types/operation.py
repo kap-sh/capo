@@ -44,7 +44,7 @@ class Operation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Operation:
+def _deserialize_aws_json_1_1(data: dict) -> Operation:
     out: Operation = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -54,21 +54,21 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
         import capo_lightsail.types.resource_type
 
         out["resource_type"] = (
-            capo_lightsail.types.resource_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_type._deserialize_aws_json_1_1(
                 data["resourceType"]
             )
         )
     if data.get("createdAt") is not None:
         import capo_lightsail.types.iso_date
 
-        out["created_at"] = capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+        out["created_at"] = capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
             data["createdAt"]
         )
     if data.get("location") is not None:
         import capo_lightsail.types.resource_location
 
         out["location"] = (
-            capo_lightsail.types.resource_location.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_location._deserialize_aws_json_1_1(
                 data["location"]
             )
         )
@@ -80,21 +80,21 @@ def deserialize_aws_json_1_1(data: dict) -> Operation:
         import capo_lightsail.types.operation_type
 
         out["operation_type"] = (
-            capo_lightsail.types.operation_type.deserialize_aws_json_1_1(
+            capo_lightsail.types.operation_type._deserialize_aws_json_1_1(
                 data["operationType"]
             )
         )
     if data.get("status") is not None:
         import capo_lightsail.types.operation_status
 
-        out["status"] = capo_lightsail.types.operation_status.deserialize_aws_json_1_1(
+        out["status"] = capo_lightsail.types.operation_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("statusChangedAt") is not None:
         import capo_lightsail.types.iso_date
 
         out["status_changed_at"] = (
-            capo_lightsail.types.iso_date.deserialize_aws_json_1_1(
+            capo_lightsail.types.iso_date._deserialize_aws_json_1_1(
                 data["statusChangedAt"]
             )
         )

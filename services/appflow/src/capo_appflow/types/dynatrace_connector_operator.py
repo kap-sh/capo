@@ -22,9 +22,9 @@ DynatraceConnectorOperator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynatraceConnectorOperator) -> str:
+def _serialize_json(value: DynatraceConnectorOperator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DynatraceConnectorOperator:
+def _deserialize_json(data: str) -> DynatraceConnectorOperator:
     return cast(DynatraceConnectorOperator, data)

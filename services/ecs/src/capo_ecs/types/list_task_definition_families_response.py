@@ -17,12 +17,12 @@ class ListTaskDefinitionFamiliesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTaskDefinitionFamiliesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListTaskDefinitionFamiliesResponse:
     out: ListTaskDefinitionFamiliesResponse = {}  # type: ignore[typeddict-item]
     if data.get("families") is not None:
         import capo_ecs.types.string_list
 
-        out["families"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["families"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["families"]
         )
     if data.get("nextToken") is not None:

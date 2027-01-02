@@ -23,16 +23,16 @@ class AssociateSecurityProfilesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateSecurityProfilesRequest) -> dict:
+def _serialize_json(value: AssociateSecurityProfilesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.security_profiles
 
-    out["SecurityProfiles"] = capo_connect.types.security_profiles.serialize_json(
+    out["SecurityProfiles"] = capo_connect.types.security_profiles._serialize_json(
         value["security_profiles"]
     )
     import capo_connect.types.entity_type
 
-    out["EntityType"] = capo_connect.types.entity_type.serialize_json(
+    out["EntityType"] = capo_connect.types.entity_type._serialize_json(
         value["entity_type"]
     )
     out["EntityArn"] = value["entity_arn"]

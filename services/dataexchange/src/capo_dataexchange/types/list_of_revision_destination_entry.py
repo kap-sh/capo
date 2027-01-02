@@ -11,18 +11,18 @@ ListOfRevisionDestinationEntry: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListOfRevisionDestinationEntry) -> list:
+def _serialize_json(value: ListOfRevisionDestinationEntry) -> list:
     import capo_dataexchange.types.revision_destination_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_dataexchange.types.revision_destination_entry.serialize_json(item)
+            capo_dataexchange.types.revision_destination_entry._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> ListOfRevisionDestinationEntry:
+def _deserialize_json(data: list) -> ListOfRevisionDestinationEntry:
     import capo_dataexchange.types.revision_destination_entry
 
     out: ListOfRevisionDestinationEntry = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> ListOfRevisionDestinationEntry:
         if item is None:
             continue
         out.append(
-            capo_dataexchange.types.revision_destination_entry.deserialize_json(item)
+            capo_dataexchange.types.revision_destination_entry._deserialize_json(item)
         )
     return out

@@ -28,13 +28,13 @@ class PutDefaultEncryptionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutDefaultEncryptionConfigurationResponse:
+def _deserialize_json(data: dict) -> PutDefaultEncryptionConfigurationResponse:
     out: PutDefaultEncryptionConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configurationStatus") is not None:
         import capo_iot_managed_integrations.types.configuration_status
 
         out["configuration_status"] = (
-            capo_iot_managed_integrations.types.configuration_status.deserialize_json(
+            capo_iot_managed_integrations.types.configuration_status._deserialize_json(
                 data["configurationStatus"]
             )
         )
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> PutDefaultEncryptionConfigurationResponse:
         import capo_iot_managed_integrations.types.encryption_type
 
         out["encryption_type"] = (
-            capo_iot_managed_integrations.types.encryption_type.deserialize_json(
+            capo_iot_managed_integrations.types.encryption_type._deserialize_json(
                 data["encryptionType"]
             )
         )

@@ -11,9 +11,9 @@ AwsOrganizationsFeatureStateValue: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> AwsOrganizationsFeatureStateValue:
+def _from_ec2_query_text(text: str) -> AwsOrganizationsFeatureStateValue:
     return cast(AwsOrganizationsFeatureStateValue, text)
 
 
-def deserialize_ec2_query(el: Element) -> AwsOrganizationsFeatureStateValue:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> AwsOrganizationsFeatureStateValue:
+    return _from_ec2_query_text(el.text or "")

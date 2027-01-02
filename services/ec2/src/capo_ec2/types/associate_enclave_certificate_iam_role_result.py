@@ -20,7 +20,7 @@ class AssociateEnclaveCertificateIamRoleResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> AssociateEnclaveCertificateIamRoleResult:
+def _deserialize_ec2_query(el: Element) -> AssociateEnclaveCertificateIamRoleResult:
     out: AssociateEnclaveCertificateIamRoleResult = {}  # type: ignore[typeddict-item]
     child_certificate_s3_bucket_name = el.find("certificateS3BucketName")
     if child_certificate_s3_bucket_name is not None:

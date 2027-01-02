@@ -27,13 +27,13 @@ class DescribeNotifyTemplatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeNotifyTemplatesRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeNotifyTemplatesRequest) -> dict:
     out: dict = {}
     if "template_ids" in value:
         import capo_pinpoint_sms_voice_v2.types.notify_template_id_list
 
         out["TemplateIds"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_template_id_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_template_id_list._serialize_aws_json_1_0(
                 value["template_ids"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_aws_json_1_0(value: DescribeNotifyTemplatesRequest) -> dict:
         import capo_pinpoint_sms_voice_v2.types.notify_template_filter_list
 
         out["Filters"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_template_filter_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_template_filter_list._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

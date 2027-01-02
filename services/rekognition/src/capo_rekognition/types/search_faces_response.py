@@ -20,7 +20,7 @@ class SearchFacesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SearchFacesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SearchFacesResponse:
     out: SearchFacesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SearchedFaceId") is not None:
         out["searched_face_id"] = data["SearchedFaceId"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_1(data: dict) -> SearchFacesResponse:
         import capo_rekognition.types.face_match_list
 
         out["face_matches"] = (
-            capo_rekognition.types.face_match_list.deserialize_aws_json_1_1(
+            capo_rekognition.types.face_match_list._deserialize_aws_json_1_1(
                 data["FaceMatches"]
             )
         )

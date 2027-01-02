@@ -30,7 +30,7 @@ class SourceServerVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceServerVolumeConfiguration) -> dict:
+def _serialize_json(value: SourceServerVolumeConfiguration) -> dict:
     out: dict = {}
     if "volume_type" in value:
         out["volumeType"] = value["volume_type"]
@@ -45,7 +45,7 @@ def serialize_json(value: SourceServerVolumeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SourceServerVolumeConfiguration:
+def _deserialize_json(data: dict) -> SourceServerVolumeConfiguration:
     out: SourceServerVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("volumeType") is not None:
         out["volume_type"] = data["volumeType"]

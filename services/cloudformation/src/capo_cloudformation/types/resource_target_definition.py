@@ -57,14 +57,14 @@ class ResourceTargetDefinition(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ResourceTargetDefinition:
+def _deserialize_query(el: Element) -> ResourceTargetDefinition:
     out: ResourceTargetDefinition = {}  # type: ignore[typeddict-item]
     child_attribute = el.find("Attribute")
     if child_attribute is not None:
         import capo_cloudformation.types.resource_attribute
 
         out["attribute"] = (
-            capo_cloudformation.types.resource_attribute.deserialize_query(
+            capo_cloudformation.types.resource_attribute._deserialize_query(
                 child_attribute
             )
         )
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> ResourceTargetDefinition:
         import capo_cloudformation.types.requires_recreation
 
         out["requires_recreation"] = (
-            capo_cloudformation.types.requires_recreation.deserialize_query(
+            capo_cloudformation.types.requires_recreation._deserialize_query(
                 child_requires_recreation
             )
         )
@@ -94,7 +94,7 @@ def deserialize_query(el: Element) -> ResourceTargetDefinition:
         import capo_cloudformation.types.before_value_from
 
         out["before_value_from"] = (
-            capo_cloudformation.types.before_value_from.deserialize_query(
+            capo_cloudformation.types.before_value_from._deserialize_query(
                 child_before_value_from
             )
         )
@@ -103,7 +103,7 @@ def deserialize_query(el: Element) -> ResourceTargetDefinition:
         import capo_cloudformation.types.after_value_from
 
         out["after_value_from"] = (
-            capo_cloudformation.types.after_value_from.deserialize_query(
+            capo_cloudformation.types.after_value_from._deserialize_query(
                 child_after_value_from
             )
         )
@@ -111,7 +111,7 @@ def deserialize_query(el: Element) -> ResourceTargetDefinition:
     if child_drift is not None:
         import capo_cloudformation.types.live_resource_drift
 
-        out["drift"] = capo_cloudformation.types.live_resource_drift.deserialize_query(
+        out["drift"] = capo_cloudformation.types.live_resource_drift._deserialize_query(
             child_drift
         )
     child_attribute_change_type = el.find("AttributeChangeType")
@@ -119,7 +119,7 @@ def deserialize_query(el: Element) -> ResourceTargetDefinition:
         import capo_cloudformation.types.attribute_change_type
 
         out["attribute_change_type"] = (
-            capo_cloudformation.types.attribute_change_type.deserialize_query(
+            capo_cloudformation.types.attribute_change_type._deserialize_query(
                 child_attribute_change_type
             )
         )

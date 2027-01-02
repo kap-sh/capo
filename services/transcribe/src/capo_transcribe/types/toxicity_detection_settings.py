@@ -14,25 +14,25 @@ class ToxicityDetectionSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ToxicityDetectionSettings) -> dict:
+def _serialize_aws_json_1_1(value: ToxicityDetectionSettings) -> dict:
     out: dict = {}
     import capo_transcribe.types.toxicity_categories
 
     out["ToxicityCategories"] = (
-        capo_transcribe.types.toxicity_categories.serialize_aws_json_1_1(
+        capo_transcribe.types.toxicity_categories._serialize_aws_json_1_1(
             value["toxicity_categories"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ToxicityDetectionSettings:
+def _deserialize_aws_json_1_1(data: dict) -> ToxicityDetectionSettings:
     out: ToxicityDetectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("ToxicityCategories") is not None:
         import capo_transcribe.types.toxicity_categories
 
         out["toxicity_categories"] = (
-            capo_transcribe.types.toxicity_categories.deserialize_aws_json_1_1(
+            capo_transcribe.types.toxicity_categories._deserialize_aws_json_1_1(
                 data["ToxicityCategories"]
             )
         )
@@ -42,25 +42,25 @@ def deserialize_aws_json_1_1(data: dict) -> ToxicityDetectionSettings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ToxicityDetectionSettings) -> dict:
+def _serialize_cbor(value: ToxicityDetectionSettings) -> dict:
     out: dict = {}
     import capo_transcribe.types.toxicity_categories
 
     out["ToxicityCategories"] = (
-        capo_transcribe.types.toxicity_categories.serialize_cbor(
+        capo_transcribe.types.toxicity_categories._serialize_cbor(
             value["toxicity_categories"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> ToxicityDetectionSettings:
+def _deserialize_cbor(data: dict) -> ToxicityDetectionSettings:
     out: ToxicityDetectionSettings = {}  # type: ignore[typeddict-item]
     if data.get("ToxicityCategories") is not None:
         import capo_transcribe.types.toxicity_categories
 
         out["toxicity_categories"] = (
-            capo_transcribe.types.toxicity_categories.deserialize_cbor(
+            capo_transcribe.types.toxicity_categories._deserialize_cbor(
                 data["ToxicityCategories"]
             )
         )

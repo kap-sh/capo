@@ -37,7 +37,7 @@ class UpdatePoolRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdatePoolRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdatePoolRequest) -> dict:
     out: dict = {}
     out["PoolId"] = value["pool_id"]
     if "two_way_enabled" in value:

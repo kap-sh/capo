@@ -11,12 +11,14 @@ ArtifactSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ArtifactSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ArtifactSummaries:
     import capo_sagemaker.types.artifact_summary
 
     out: ArtifactSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.artifact_summary.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_sagemaker.types.artifact_summary._deserialize_aws_json_1_1(item)
+        )
     return out

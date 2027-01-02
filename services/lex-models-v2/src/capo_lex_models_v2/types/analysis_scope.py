@@ -7,5 +7,5 @@ AnalysisScope: TypeAlias = Literal["BotLocale",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalysisScope) -> str:
+def _serialize_json(value: AnalysisScope) -> str:
     return value

@@ -236,7 +236,7 @@ class SFNClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SFNClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -315,7 +315,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateActivity")
         )
         input_: capo_sfn.types.create_activity_input.CreateActivityInput = {
@@ -409,9 +409,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.create_state_machine_input
 
-            return capo_sfn.types.create_state_machine_input.redact_sensitive(input_)
+            return capo_sfn.types.create_state_machine_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateStateMachine", redact_input=_redact_input),
         )
@@ -492,11 +492,11 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.create_state_machine_alias_input
 
-            return capo_sfn.types.create_state_machine_alias_input.redact_sensitive(
+            return capo_sfn.types.create_state_machine_alias_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateStateMachineAlias", redact_input=_redact_input),
         )
@@ -545,7 +545,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteActivity")
         )
         input_: capo_sfn.types.delete_activity_input.DeleteActivityInput = {
@@ -591,7 +591,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStateMachine")
         )
         input_: capo_sfn.types.delete_state_machine_input.DeleteStateMachineInput = {
@@ -641,7 +641,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStateMachineAlias")
         )
         input_: capo_sfn.types.delete_state_machine_alias_input.DeleteStateMachineAliasInput = {
@@ -688,7 +688,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteStateMachineVersion")
         )
         input_: capo_sfn.types.delete_state_machine_version_input.DeleteStateMachineVersionInput = {
@@ -734,7 +734,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeActivity")
         )
         input_: capo_sfn.types.describe_activity_input.DescribeActivityInput = {
@@ -790,9 +790,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.describe_execution_output
 
-            return capo_sfn.types.describe_execution_output.redact_sensitive(output)
+            return capo_sfn.types.describe_execution_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeExecution", redact_output=_redact_output),
         )
@@ -841,7 +841,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMapRun")
         )
         input_: capo_sfn.types.describe_map_run_input.DescribeMapRunInput = {
@@ -897,9 +897,11 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.describe_state_machine_output
 
-            return capo_sfn.types.describe_state_machine_output.redact_sensitive(output)
+            return capo_sfn.types.describe_state_machine_output._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeStateMachine", redact_output=_redact_output),
         )
@@ -954,11 +956,11 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.describe_state_machine_alias_output
 
-            return capo_sfn.types.describe_state_machine_alias_output.redact_sensitive(
+            return capo_sfn.types.describe_state_machine_alias_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeStateMachineAlias", redact_output=_redact_output),
         )
@@ -1015,11 +1017,11 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.describe_state_machine_for_execution_output
 
-            return capo_sfn.types.describe_state_machine_for_execution_output.redact_sensitive(
+            return capo_sfn.types.describe_state_machine_for_execution_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeStateMachineForExecution", redact_output=_redact_output
@@ -1081,9 +1083,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.get_activity_task_output
 
-            return capo_sfn.types.get_activity_task_output.redact_sensitive(output)
+            return capo_sfn.types.get_activity_task_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetActivityTask", redact_output=_redact_output),
         )
@@ -1151,9 +1153,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.get_execution_history_output
 
-            return capo_sfn.types.get_execution_history_output.redact_sensitive(output)
+            return capo_sfn.types.get_execution_history_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetExecutionHistory", redact_output=_redact_output),
         )
@@ -1239,7 +1241,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActivities")
         )
         input_: capo_sfn.types.list_activities_input.ListActivitiesInput = {}
@@ -1329,7 +1331,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListExecutions")
         )
         input_: capo_sfn.types.list_executions_input.ListExecutionsInput = {}
@@ -1424,7 +1426,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMapRuns")
         )
         input_: capo_sfn.types.list_map_runs_input.ListMapRunsInput = {
@@ -1507,7 +1509,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStateMachineAliases")
         )
         input_: capo_sfn.types.list_state_machine_aliases_input.ListStateMachineAliasesInput = {
@@ -1558,7 +1560,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStateMachines")
         )
         input_: capo_sfn.types.list_state_machines_input.ListStateMachinesInput = {}
@@ -1633,7 +1635,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStateMachineVersions")
         )
         input_: capo_sfn.types.list_state_machine_versions_input.ListStateMachineVersionsInput = {
@@ -1683,7 +1685,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_sfn.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1744,11 +1746,11 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.publish_state_machine_version_input
 
-            return capo_sfn.types.publish_state_machine_version_input.redact_sensitive(
+            return capo_sfn.types.publish_state_machine_version_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PublishStateMachineVersion", redact_input=_redact_input),
         )
@@ -1804,7 +1806,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RedriveExecution")
         )
         input_: capo_sfn.types.redrive_execution_input.RedriveExecutionInput = {
@@ -1866,9 +1868,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.send_task_failure_input
 
-            return capo_sfn.types.send_task_failure_input.redact_sensitive(input_)
+            return capo_sfn.types.send_task_failure_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendTaskFailure", redact_input=_redact_input),
         )
@@ -1925,9 +1927,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.send_task_heartbeat_input
 
-            return capo_sfn.types.send_task_heartbeat_input.redact_sensitive(input_)
+            return capo_sfn.types.send_task_heartbeat_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendTaskHeartbeat", redact_input=_redact_input),
         )
@@ -1986,9 +1988,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.send_task_success_input
 
-            return capo_sfn.types.send_task_success_input.redact_sensitive(input_)
+            return capo_sfn.types.send_task_success_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("SendTaskSuccess", redact_input=_redact_input),
         )
@@ -2056,9 +2058,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.start_execution_input
 
-            return capo_sfn.types.start_execution_input.redact_sensitive(input_)
+            return capo_sfn.types.start_execution_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartExecution", redact_input=_redact_input),
         )
@@ -2131,16 +2133,16 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.start_sync_execution_input
 
-            return capo_sfn.types.start_sync_execution_input.redact_sensitive(input_)
+            return capo_sfn.types.start_sync_execution_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_sfn.types.start_sync_execution_output.StartSyncExecutionOutput",
         ) -> dict[str, Any]:
             import capo_sfn.types.start_sync_execution_output
 
-            return capo_sfn.types.start_sync_execution_output.redact_sensitive(output)
+            return capo_sfn.types.start_sync_execution_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "StartSyncExecution",
@@ -2212,9 +2214,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.stop_execution_input
 
-            return capo_sfn.types.stop_execution_input.redact_sensitive(input_)
+            return capo_sfn.types.stop_execution_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StopExecution", redact_input=_redact_input),
         )
@@ -2266,7 +2268,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_sfn.types.tag_resource_input.TagResourceInput = {
@@ -2342,16 +2344,16 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.test_state_input
 
-            return capo_sfn.types.test_state_input.redact_sensitive(input_)
+            return capo_sfn.types.test_state_input._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_sfn.types.test_state_output.TestStateOutput",
         ) -> dict[str, Any]:
             import capo_sfn.types.test_state_output
 
-            return capo_sfn.types.test_state_output.redact_sensitive(output)
+            return capo_sfn.types.test_state_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "TestState", redact_input=_redact_input, redact_output=_redact_output
@@ -2420,7 +2422,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_sfn.types.untag_resource_input.UntagResourceInput = {
@@ -2480,7 +2482,7 @@ class SFNClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMapRun")
         )
         input_: capo_sfn.types.update_map_run_input.UpdateMapRunInput = {
@@ -2570,9 +2572,9 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.update_state_machine_input
 
-            return capo_sfn.types.update_state_machine_input.redact_sensitive(input_)
+            return capo_sfn.types.update_state_machine_input._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateStateMachine", redact_input=_redact_input),
         )
@@ -2651,11 +2653,11 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.update_state_machine_alias_input
 
-            return capo_sfn.types.update_state_machine_alias_input.redact_sensitive(
+            return capo_sfn.types.update_state_machine_alias_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateStateMachineAlias", redact_input=_redact_input),
         )
@@ -2720,10 +2722,8 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.validate_state_machine_definition_input
 
-            return (
-                capo_sfn.types.validate_state_machine_definition_input.redact_sensitive(
-                    input_
-                )
+            return capo_sfn.types.validate_state_machine_definition_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -2731,11 +2731,11 @@ class SFNClient:
         ) -> dict[str, Any]:
             import capo_sfn.types.validate_state_machine_definition_output
 
-            return capo_sfn.types.validate_state_machine_definition_output.redact_sensitive(
+            return capo_sfn.types.validate_state_machine_definition_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "ValidateStateMachineDefinition",

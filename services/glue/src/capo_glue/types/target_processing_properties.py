@@ -21,7 +21,7 @@ class TargetProcessingProperties(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetProcessingProperties) -> dict:
+def _serialize_aws_json_1_1(value: TargetProcessingProperties) -> dict:
     out: dict = {}
     if "role_arn" in value:
         out["RoleArn"] = value["role_arn"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: TargetProcessingProperties) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TargetProcessingProperties:
+def _deserialize_aws_json_1_1(data: dict) -> TargetProcessingProperties:
     out: TargetProcessingProperties = {}  # type: ignore[typeddict-item]
     if data.get("RoleArn") is not None:
         out["role_arn"] = data["RoleArn"]

@@ -257,7 +257,7 @@ class AmplifyClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AmplifyClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -395,16 +395,16 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.create_app_request
 
-            return capo_amplify.types.create_app_request.redact_sensitive(input_)
+            return capo_amplify.types.create_app_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_amplify.types.create_app_result.CreateAppResult",
         ) -> dict[str, Any]:
             import capo_amplify.types.create_app_result
 
-            return capo_amplify.types.create_app_result.redact_sensitive(output)
+            return capo_amplify.types.create_app_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateApp", redact_input=_redact_input, redact_output=_redact_output
@@ -504,7 +504,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBackendEnvironment")
         )
         input_: capo_amplify.types.create_backend_environment_request.CreateBackendEnvironmentRequest = {
@@ -626,16 +626,16 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.create_branch_request
 
-            return capo_amplify.types.create_branch_request.redact_sensitive(input_)
+            return capo_amplify.types.create_branch_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_amplify.types.create_branch_result.CreateBranchResult",
         ) -> dict[str, Any]:
             import capo_amplify.types.create_branch_result
 
-            return capo_amplify.types.create_branch_result.redact_sensitive(output)
+            return capo_amplify.types.create_branch_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateBranch", redact_input=_redact_input, redact_output=_redact_output
@@ -729,7 +729,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDeployment")
         )
         input_: capo_amplify.types.create_deployment_request.CreateDeploymentRequest = {
@@ -802,7 +802,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomainAssociation")
         )
         input_: capo_amplify.types.create_domain_association_request.CreateDomainAssociationRequest = {
@@ -868,7 +868,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebhook")
         )
         input_: capo_amplify.types.create_webhook_request.CreateWebhookRequest = {
@@ -923,9 +923,9 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.delete_app_result
 
-            return capo_amplify.types.delete_app_result.redact_sensitive(output)
+            return capo_amplify.types.delete_app_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteApp", redact_output=_redact_output),
         )
@@ -977,7 +977,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBackendEnvironment")
         )
         input_: capo_amplify.types.delete_backend_environment_request.DeleteBackendEnvironmentRequest = {
@@ -1034,9 +1034,9 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.delete_branch_result
 
-            return capo_amplify.types.delete_branch_result.redact_sensitive(output)
+            return capo_amplify.types.delete_branch_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteBranch", redact_output=_redact_output),
         )
@@ -1089,7 +1089,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainAssociation")
         )
         input_: capo_amplify.types.delete_domain_association_request.DeleteDomainAssociationRequest = {
@@ -1141,7 +1141,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteJob")
         )
         input_: capo_amplify.types.delete_job_request.DeleteJobRequest = {
@@ -1192,7 +1192,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebhook")
         )
         input_: capo_amplify.types.delete_webhook_request.DeleteWebhookRequest = {
@@ -1246,7 +1246,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GenerateAccessLogs")
         )
         input_: capo_amplify.types.generate_access_logs_request.GenerateAccessLogsRequest = {
@@ -1300,9 +1300,9 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.get_app_result
 
-            return capo_amplify.types.get_app_result.redact_sensitive(output)
+            return capo_amplify.types.get_app_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApp", redact_output=_redact_output)
         )
         input_: capo_amplify.types.get_app_request.GetAppRequest = {"app_id": app_id}
@@ -1349,7 +1349,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetArtifactUrl")
         )
         input_: capo_amplify.types.get_artifact_url_request.GetArtifactUrlRequest = {
@@ -1401,7 +1401,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBackendEnvironment")
         )
         input_: capo_amplify.types.get_backend_environment_request.GetBackendEnvironmentRequest = {
@@ -1455,9 +1455,9 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.get_branch_result
 
-            return capo_amplify.types.get_branch_result.redact_sensitive(output)
+            return capo_amplify.types.get_branch_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetBranch", redact_output=_redact_output),
         )
@@ -1509,7 +1509,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainAssociation")
         )
         input_: capo_amplify.types.get_domain_association_request.GetDomainAssociationRequest = {
@@ -1559,7 +1559,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetJob")
         )
         input_: capo_amplify.types.get_job_request.GetJobRequest = {
@@ -1610,7 +1610,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebhook")
         )
         input_: capo_amplify.types.get_webhook_request.GetWebhookRequest = {
@@ -1664,9 +1664,9 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.list_apps_result
 
-            return capo_amplify.types.list_apps_result.redact_sensitive(output)
+            return capo_amplify.types.list_apps_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApps", redact_output=_redact_output)
         )
         input_: capo_amplify.types.list_apps_request.ListAppsRequest = {}
@@ -1748,7 +1748,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListArtifacts")
         )
         input_: capo_amplify.types.list_artifacts_request.ListArtifactsRequest = {
@@ -1809,7 +1809,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListBackendEnvironments")
         )
         input_: capo_amplify.types.list_backend_environments_request.ListBackendEnvironmentsRequest = {
@@ -1871,9 +1871,9 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.list_branches_result
 
-            return capo_amplify.types.list_branches_result.redact_sensitive(output)
+            return capo_amplify.types.list_branches_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListBranches", redact_output=_redact_output),
         )
@@ -1953,7 +1953,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomainAssociations")
         )
         input_: capo_amplify.types.list_domain_associations_request.ListDomainAssociationsRequest = {
@@ -2033,7 +2033,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListJobs")
         )
         input_: capo_amplify.types.list_jobs_request.ListJobsRequest = {
@@ -2113,7 +2113,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_amplify.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2165,7 +2165,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebhooks")
         )
         input_: capo_amplify.types.list_webhooks_request.ListWebhooksRequest = {
@@ -2228,7 +2228,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartDeployment")
         )
         input_: capo_amplify.types.start_deployment_request.StartDeploymentRequest = {
@@ -2298,7 +2298,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartJob")
         )
         input_: capo_amplify.types.start_job_request.StartJobRequest = {
@@ -2359,7 +2359,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopJob")
         )
         input_: capo_amplify.types.stop_job_request.StopJobRequest = {
@@ -2410,7 +2410,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_amplify.types.tag_resource_request.TagResourceRequest = {
@@ -2460,7 +2460,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_amplify.types.untag_resource_request.UntagResourceRequest = {
@@ -2576,16 +2576,16 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.update_app_request
 
-            return capo_amplify.types.update_app_request.redact_sensitive(input_)
+            return capo_amplify.types.update_app_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_amplify.types.update_app_result.UpdateAppResult",
         ) -> dict[str, Any]:
             import capo_amplify.types.update_app_result
 
-            return capo_amplify.types.update_app_result.redact_sensitive(output)
+            return capo_amplify.types.update_app_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateApp", redact_input=_redact_input, redact_output=_redact_output
@@ -2744,16 +2744,16 @@ class AmplifyClient:
         ) -> dict[str, Any]:
             import capo_amplify.types.update_branch_request
 
-            return capo_amplify.types.update_branch_request.redact_sensitive(input_)
+            return capo_amplify.types.update_branch_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_amplify.types.update_branch_result.UpdateBranchResult",
         ) -> dict[str, Any]:
             import capo_amplify.types.update_branch_result
 
-            return capo_amplify.types.update_branch_result.redact_sensitive(output)
+            return capo_amplify.types.update_branch_result._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateBranch", redact_input=_redact_input, redact_output=_redact_output
@@ -2864,7 +2864,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDomainAssociation")
         )
         input_: capo_amplify.types.update_domain_association_request.UpdateDomainAssociationRequest = {
@@ -2930,7 +2930,7 @@ class AmplifyClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWebhook")
         )
         input_: capo_amplify.types.update_webhook_request.UpdateWebhookRequest = {

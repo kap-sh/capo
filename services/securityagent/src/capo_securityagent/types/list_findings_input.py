@@ -36,7 +36,7 @@ class ListFindingsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFindingsInput) -> dict:
+def _serialize_json(value: ListFindingsInput) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -52,19 +52,19 @@ def serialize_json(value: ListFindingsInput) -> dict:
     if "risk_level" in value:
         import capo_securityagent.types.risk_level
 
-        out["riskLevel"] = capo_securityagent.types.risk_level.serialize_json(
+        out["riskLevel"] = capo_securityagent.types.risk_level._serialize_json(
             value["risk_level"]
         )
     if "status" in value:
         import capo_securityagent.types.finding_status
 
-        out["status"] = capo_securityagent.types.finding_status.serialize_json(
+        out["status"] = capo_securityagent.types.finding_status._serialize_json(
             value["status"]
         )
     if "confidence" in value:
         import capo_securityagent.types.confidence_level
 
-        out["confidence"] = capo_securityagent.types.confidence_level.serialize_json(
+        out["confidence"] = capo_securityagent.types.confidence_level._serialize_json(
             value["confidence"]
         )
     if "name" in value:

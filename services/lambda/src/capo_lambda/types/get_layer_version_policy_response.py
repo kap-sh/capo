@@ -16,7 +16,7 @@ class GetLayerVersionPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetLayerVersionPolicyResponse:
+def _deserialize_json(data: dict) -> GetLayerVersionPolicyResponse:
     out: GetLayerVersionPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("Policy") is not None:
         out["policy"] = data["Policy"]

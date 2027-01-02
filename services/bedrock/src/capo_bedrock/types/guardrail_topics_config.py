@@ -11,19 +11,19 @@ GuardrailTopicsConfig: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailTopicsConfig) -> list:
+def _serialize_json(value: GuardrailTopicsConfig) -> list:
     import capo_bedrock.types.guardrail_topic_config
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock.types.guardrail_topic_config.serialize_json(item))
+        out.append(capo_bedrock.types.guardrail_topic_config._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: GuardrailTopicsConfig) -> list[Any]:
+def _redact_sensitive(value: GuardrailTopicsConfig) -> list[Any]:
     import capo_bedrock.types.guardrail_topic_config
 
     return [
-        capo_bedrock.types.guardrail_topic_config.redact_sensitive(item)
+        capo_bedrock.types.guardrail_topic_config._redact_sensitive(item)
         for item in value
     ]

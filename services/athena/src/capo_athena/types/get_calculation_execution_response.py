@@ -36,7 +36,7 @@ class GetCalculationExecutionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCalculationExecutionResponse:
+def _deserialize_json(data: dict) -> GetCalculationExecutionResponse:
     out: GetCalculationExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CalculationExecutionId") is not None:
         out["calculation_execution_id"] = data["CalculationExecutionId"]
@@ -49,19 +49,19 @@ def deserialize_json(data: dict) -> GetCalculationExecutionResponse:
     if data.get("Status") is not None:
         import capo_athena.types.calculation_status
 
-        out["status"] = capo_athena.types.calculation_status.deserialize_json(
+        out["status"] = capo_athena.types.calculation_status._deserialize_json(
             data["Status"]
         )
     if data.get("Statistics") is not None:
         import capo_athena.types.calculation_statistics
 
-        out["statistics"] = capo_athena.types.calculation_statistics.deserialize_json(
+        out["statistics"] = capo_athena.types.calculation_statistics._deserialize_json(
             data["Statistics"]
         )
     if data.get("Result") is not None:
         import capo_athena.types.calculation_result
 
-        out["result"] = capo_athena.types.calculation_result.deserialize_json(
+        out["result"] = capo_athena.types.calculation_result._deserialize_json(
             data["Result"]
         )
     return out

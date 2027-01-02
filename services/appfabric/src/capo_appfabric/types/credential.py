@@ -28,7 +28,7 @@ Credential: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Credential) -> dict:
+def _serialize_json(value: Credential) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Credential: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: Credential) -> dict:
         import capo_appfabric.types.oauth2_credential
 
         return {
-            "oauth2Credential": capo_appfabric.types.oauth2_credential.serialize_json(
+            "oauth2Credential": capo_appfabric.types.oauth2_credential._serialize_json(
                 value["oauth2Credential"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: Credential) -> dict:
         import capo_appfabric.types.api_key_credential
 
         return {
-            "apiKeyCredential": capo_appfabric.types.api_key_credential.serialize_json(
+            "apiKeyCredential": capo_appfabric.types.api_key_credential._serialize_json(
                 value["apiKeyCredential"]
             )
         }
@@ -53,13 +53,13 @@ def serialize_json(value: Credential) -> dict:
         raise SerializationError("Credential: no variant present")
 
 
-def redact_sensitive(value: Credential) -> dict[str, Any]:
+def _redact_sensitive(value: Credential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "oauth2Credential" in value:
         import capo_appfabric.types.oauth2_credential
 
         out["oauth2Credential"] = (
-            capo_appfabric.types.oauth2_credential.redact_sensitive(
+            capo_appfabric.types.oauth2_credential._redact_sensitive(
                 value["oauth2Credential"]
             )
         )
@@ -67,7 +67,7 @@ def redact_sensitive(value: Credential) -> dict[str, Any]:
         import capo_appfabric.types.api_key_credential
 
         out["apiKeyCredential"] = (
-            capo_appfabric.types.api_key_credential.redact_sensitive(
+            capo_appfabric.types.api_key_credential._redact_sensitive(
                 value["apiKeyCredential"]
             )
         )

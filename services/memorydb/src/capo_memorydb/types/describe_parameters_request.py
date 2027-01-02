@@ -19,7 +19,7 @@ class DescribeParametersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeParametersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeParametersRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     if "max_results" in value:
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: DescribeParametersRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeParametersRequest) -> dict:
+def _serialize_cbor(value: DescribeParametersRequest) -> dict:
     out: dict = {}
     out["ParameterGroupName"] = value["parameter_group_name"]
     if "max_results" in value:

@@ -67,7 +67,7 @@ class CreateMultipartUploadOutput(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CreateMultipartUploadOutput:
+def _deserialize_xml(el: Element) -> CreateMultipartUploadOutput:
     out: CreateMultipartUploadOutput = {}  # type: ignore[typeddict-item]
     child_bucket = el.find("Bucket")
     if child_bucket is not None:
@@ -81,7 +81,7 @@ def deserialize_xml(el: Element) -> CreateMultipartUploadOutput:
     return out
 
 
-def redact_sensitive(value: CreateMultipartUploadOutput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMultipartUploadOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ssekms_key_id" in value:
         out["ssekms_key_id"] = "*** Sensitive Data Redacted ***"

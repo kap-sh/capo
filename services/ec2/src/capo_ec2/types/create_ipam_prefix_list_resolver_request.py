@@ -35,7 +35,7 @@ class CreateIpamPrefixListResolverRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateIpamPrefixListResolverRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -50,19 +50,19 @@ def serialize_ec2_query(
     if "address_family" in value:
         import capo_ec2.types.address_family
 
-        capo_ec2.types.address_family.serialize_ec2_query(
+        capo_ec2.types.address_family._serialize_ec2_query(
             value["address_family"], pairs, f"{key_prefix}AddressFamily"
         )
     if "rules" in value:
         import capo_ec2.types.ipam_prefix_list_resolver_rule_request_set
 
-        capo_ec2.types.ipam_prefix_list_resolver_rule_request_set.serialize_ec2_query(
+        capo_ec2.types.ipam_prefix_list_resolver_rule_request_set._serialize_ec2_query(
             value["rules"], pairs, f"{key_prefix}Rule"
         )
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "client_token" in value:

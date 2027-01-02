@@ -26,7 +26,7 @@ class ListFirewallRulesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListFirewallRulesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListFirewallRulesRequest) -> dict:
     out: dict = {}
     out["FirewallRuleGroupId"] = value["firewall_rule_group_id"]
     if "priority" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListFirewallRulesRequest) -> dict:
     if "action" in value:
         import capo_route53resolver.types.action
 
-        out["Action"] = capo_route53resolver.types.action.serialize_aws_json_1_1(
+        out["Action"] = capo_route53resolver.types.action._serialize_aws_json_1_1(
             value["action"]
         )
     if "max_results" in value:

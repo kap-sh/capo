@@ -8,11 +8,11 @@ class LoopInputFlowNodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoopInputFlowNodeConfiguration) -> dict:
+def _serialize_json(value: LoopInputFlowNodeConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> LoopInputFlowNodeConfiguration:
+def _deserialize_json(data: dict) -> LoopInputFlowNodeConfiguration:
     out: LoopInputFlowNodeConfiguration = {}  # type: ignore[typeddict-item]
     return out

@@ -9,5 +9,5 @@ UsageServices: TypeAlias = list["capo_cost_explorer.types.generic_string.Generic
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageServices) -> list:
+def _serialize_aws_json_1_1(value: UsageServices) -> list:
     return list(value)

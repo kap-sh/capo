@@ -10,9 +10,9 @@ PromptCachingMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PromptCachingMode) -> str:
+def _serialize_json(value: PromptCachingMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PromptCachingMode:
+def _deserialize_json(data: str) -> PromptCachingMode:
     return cast(PromptCachingMode, data)

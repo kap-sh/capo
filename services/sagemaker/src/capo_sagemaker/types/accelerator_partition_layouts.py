@@ -11,20 +11,20 @@ AcceleratorPartitionLayouts: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcceleratorPartitionLayouts) -> list:
+def _serialize_aws_json_1_1(value: AcceleratorPartitionLayouts) -> list:
     import capo_sagemaker.types.accelerator_partition_layout
 
     out: list = []
     for item in value:
         out.append(
-            capo_sagemaker.types.accelerator_partition_layout.serialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_layout._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> AcceleratorPartitionLayouts:
+def _deserialize_aws_json_1_1(data: list) -> AcceleratorPartitionLayouts:
     import capo_sagemaker.types.accelerator_partition_layout
 
     out: AcceleratorPartitionLayouts = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> AcceleratorPartitionLayouts:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.accelerator_partition_layout.deserialize_aws_json_1_1(
+            capo_sagemaker.types.accelerator_partition_layout._deserialize_aws_json_1_1(
                 item
             )
         )

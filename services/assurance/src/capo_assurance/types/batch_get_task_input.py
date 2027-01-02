@@ -20,11 +20,11 @@ class BatchGetTaskInput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetTaskInput) -> dict:
+def _serialize_cbor(value: BatchGetTaskInput) -> dict:
     out: dict = {}
     out["environmentArn"] = value["environment_arn"]
     out["project"] = value["project"]
     import capo_assurance.types.task_key_list
 
-    out["keys"] = capo_assurance.types.task_key_list.serialize_cbor(value["keys"])
+    out["keys"] = capo_assurance.types.task_key_list._serialize_cbor(value["keys"])
     return out

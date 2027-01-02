@@ -16,13 +16,13 @@ class CreateQualificationTypeResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateQualificationTypeResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateQualificationTypeResponse:
     out: CreateQualificationTypeResponse = {}  # type: ignore[typeddict-item]
     if data.get("QualificationType") is not None:
         import capo_mturk.types.qualification_type
 
         out["qualification_type"] = (
-            capo_mturk.types.qualification_type.deserialize_aws_json_1_1(
+            capo_mturk.types.qualification_type._deserialize_aws_json_1_1(
                 data["QualificationType"]
             )
         )

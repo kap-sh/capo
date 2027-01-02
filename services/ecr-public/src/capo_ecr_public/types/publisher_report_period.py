@@ -16,7 +16,7 @@ class PublisherReportPeriod(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PublisherReportPeriod:
+def _deserialize_aws_json_1_1(data: dict) -> PublisherReportPeriod:
     out: PublisherReportPeriod = {}  # type: ignore[typeddict-item]
     if data.get("startDate") is not None:
         out["start_date"] = data["startDate"]

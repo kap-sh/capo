@@ -8,6 +8,6 @@ class DescribeDefaultAuthorizerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDefaultAuthorizerRequest) -> dict:
+def _serialize_json(value: DescribeDefaultAuthorizerRequest) -> dict:
     out: dict = {}
     return out

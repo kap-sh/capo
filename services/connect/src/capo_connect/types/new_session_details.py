@@ -27,13 +27,13 @@ class NewSessionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NewSessionDetails) -> dict:
+def _serialize_json(value: NewSessionDetails) -> dict:
     out: dict = {}
     if "supported_messaging_content_types" in value:
         import capo_connect.types.supported_messaging_content_types
 
         out["SupportedMessagingContentTypes"] = (
-            capo_connect.types.supported_messaging_content_types.serialize_json(
+            capo_connect.types.supported_messaging_content_types._serialize_json(
                 value["supported_messaging_content_types"]
             )
         )
@@ -41,21 +41,21 @@ def serialize_json(value: NewSessionDetails) -> dict:
         import capo_connect.types.participant_details
 
         out["ParticipantDetails"] = (
-            capo_connect.types.participant_details.serialize_json(
+            capo_connect.types.participant_details._serialize_json(
                 value["participant_details"]
             )
         )
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     if "streaming_configuration" in value:
         import capo_connect.types.chat_streaming_configuration
 
         out["StreamingConfiguration"] = (
-            capo_connect.types.chat_streaming_configuration.serialize_json(
+            capo_connect.types.chat_streaming_configuration._serialize_json(
                 value["streaming_configuration"]
             )
         )

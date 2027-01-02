@@ -13,19 +13,19 @@ SwitchoverDetailList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SwitchoverDetailList:
+def _deserialize_query(el: Element) -> SwitchoverDetailList:
     import capo_rds.types.switchover_detail
 
     out: SwitchoverDetailList = []
     for child in el.findall("member"):
-        out.append(capo_rds.types.switchover_detail.deserialize_query(child))
+        out.append(capo_rds.types.switchover_detail._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> SwitchoverDetailList:
+def _deserialize_query_flat(parent: Element, tag: str) -> SwitchoverDetailList:
     import capo_rds.types.switchover_detail
 
     out: SwitchoverDetailList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.switchover_detail.deserialize_query(child))
+        out.append(capo_rds.types.switchover_detail._deserialize_query(child))
     return out

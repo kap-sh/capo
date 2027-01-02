@@ -11,7 +11,7 @@ BatchDeleteDataTableValueSuccessResultList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchDeleteDataTableValueSuccessResultList:
+def _deserialize_json(data: list) -> BatchDeleteDataTableValueSuccessResultList:
     import capo_connect.types.batch_delete_data_table_value_success_result
 
     out: BatchDeleteDataTableValueSuccessResultList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> BatchDeleteDataTableValueSuccessResultList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.batch_delete_data_table_value_success_result.deserialize_json(
+            capo_connect.types.batch_delete_data_table_value_success_result._deserialize_json(
                 item
             )
         )

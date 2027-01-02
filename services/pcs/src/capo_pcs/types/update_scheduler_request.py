@@ -9,7 +9,7 @@ class UpdateSchedulerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateSchedulerRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateSchedulerRequest) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     return out

@@ -24,12 +24,12 @@ class MalaysiaAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MalaysiaAdditionalInfo) -> dict:
+def _serialize_json(value: MalaysiaAdditionalInfo) -> dict:
     out: dict = {}
     import capo_taxsettings.types.malaysia_service_tax_codes_list
 
     out["serviceTaxCodes"] = (
-        capo_taxsettings.types.malaysia_service_tax_codes_list.serialize_json(
+        capo_taxsettings.types.malaysia_service_tax_codes_list._serialize_json(
             value.get("service_tax_codes", [])
         )
     )
@@ -40,13 +40,13 @@ def serialize_json(value: MalaysiaAdditionalInfo) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MalaysiaAdditionalInfo:
+def _deserialize_json(data: dict) -> MalaysiaAdditionalInfo:
     out: MalaysiaAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("serviceTaxCodes") is not None:
         import capo_taxsettings.types.malaysia_service_tax_codes_list
 
         out["service_tax_codes"] = (
-            capo_taxsettings.types.malaysia_service_tax_codes_list.deserialize_json(
+            capo_taxsettings.types.malaysia_service_tax_codes_list._deserialize_json(
                 data["serviceTaxCodes"]
             )
         )

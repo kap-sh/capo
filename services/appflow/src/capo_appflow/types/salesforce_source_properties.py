@@ -24,7 +24,7 @@ class SalesforceSourceProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SalesforceSourceProperties) -> dict:
+def _serialize_json(value: SalesforceSourceProperties) -> dict:
     out: dict = {}
     out["object"] = value["object"]
     out["enableDynamicFieldUpdate"] = value.get("enable_dynamic_field_update", False)
@@ -33,14 +33,14 @@ def serialize_json(value: SalesforceSourceProperties) -> dict:
         import capo_appflow.types.salesforce_data_transfer_api
 
         out["dataTransferApi"] = (
-            capo_appflow.types.salesforce_data_transfer_api.serialize_json(
+            capo_appflow.types.salesforce_data_transfer_api._serialize_json(
                 value["data_transfer_api"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> SalesforceSourceProperties:
+def _deserialize_json(data: dict) -> SalesforceSourceProperties:
     out: SalesforceSourceProperties = {}  # type: ignore[typeddict-item]
     if data.get("object") is not None:
         out["object"] = data["object"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> SalesforceSourceProperties:
         import capo_appflow.types.salesforce_data_transfer_api
 
         out["data_transfer_api"] = (
-            capo_appflow.types.salesforce_data_transfer_api.deserialize_json(
+            capo_appflow.types.salesforce_data_transfer_api._deserialize_json(
                 data["dataTransferApi"]
             )
         )

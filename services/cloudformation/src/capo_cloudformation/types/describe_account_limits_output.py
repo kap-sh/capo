@@ -21,14 +21,14 @@ class DescribeAccountLimitsOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAccountLimitsOutput:
+def _deserialize_query(el: Element) -> DescribeAccountLimitsOutput:
     out: DescribeAccountLimitsOutput = {}  # type: ignore[typeddict-item]
     child_account_limits = el.find("AccountLimits")
     if child_account_limits is not None:
         import capo_cloudformation.types.account_limit_list
 
         out["account_limits"] = (
-            capo_cloudformation.types.account_limit_list.deserialize_query(
+            capo_cloudformation.types.account_limit_list._deserialize_query(
                 child_account_limits
             )
         )

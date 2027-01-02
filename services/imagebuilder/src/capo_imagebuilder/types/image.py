@@ -119,14 +119,14 @@ class Image(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Image:
+def _deserialize_json(data: dict) -> Image:
     out: Image = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
     if data.get("type") is not None:
         import capo_imagebuilder.types.image_type
 
-        out["type"] = capo_imagebuilder.types.image_type.deserialize_json(data["type"])
+        out["type"] = capo_imagebuilder.types.image_type._deserialize_json(data["type"])
     if data.get("name") is not None:
         out["name"] = data["name"]
     if data.get("version") is not None:
@@ -134,7 +134,7 @@ def deserialize_json(data: dict) -> Image:
     if data.get("platform") is not None:
         import capo_imagebuilder.types.platform
 
-        out["platform"] = capo_imagebuilder.types.platform.deserialize_json(
+        out["platform"] = capo_imagebuilder.types.platform._deserialize_json(
             data["platform"]
         )
     if data.get("enhancedImageMetadataEnabled") is not None:
@@ -144,20 +144,20 @@ def deserialize_json(data: dict) -> Image:
     if data.get("state") is not None:
         import capo_imagebuilder.types.image_state
 
-        out["state"] = capo_imagebuilder.types.image_state.deserialize_json(
+        out["state"] = capo_imagebuilder.types.image_state._deserialize_json(
             data["state"]
         )
     if data.get("imageRecipe") is not None:
         import capo_imagebuilder.types.image_recipe
 
-        out["image_recipe"] = capo_imagebuilder.types.image_recipe.deserialize_json(
+        out["image_recipe"] = capo_imagebuilder.types.image_recipe._deserialize_json(
             data["imageRecipe"]
         )
     if data.get("containerRecipe") is not None:
         import capo_imagebuilder.types.container_recipe
 
         out["container_recipe"] = (
-            capo_imagebuilder.types.container_recipe.deserialize_json(
+            capo_imagebuilder.types.container_recipe._deserialize_json(
                 data["containerRecipe"]
             )
         )
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_imagebuilder.types.infrastructure_configuration
 
         out["infrastructure_configuration"] = (
-            capo_imagebuilder.types.infrastructure_configuration.deserialize_json(
+            capo_imagebuilder.types.infrastructure_configuration._deserialize_json(
                 data["infrastructureConfiguration"]
             )
         )
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_imagebuilder.types.distribution_configuration
 
         out["distribution_configuration"] = (
-            capo_imagebuilder.types.distribution_configuration.deserialize_json(
+            capo_imagebuilder.types.distribution_configuration._deserialize_json(
                 data["distributionConfiguration"]
             )
         )
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_imagebuilder.types.image_tests_configuration
 
         out["image_tests_configuration"] = (
-            capo_imagebuilder.types.image_tests_configuration.deserialize_json(
+            capo_imagebuilder.types.image_tests_configuration._deserialize_json(
                 data["imageTestsConfiguration"]
             )
         )
@@ -195,37 +195,37 @@ def deserialize_json(data: dict) -> Image:
         import capo_imagebuilder.types.output_resources
 
         out["output_resources"] = (
-            capo_imagebuilder.types.output_resources.deserialize_json(
+            capo_imagebuilder.types.output_resources._deserialize_json(
                 data["outputResources"]
             )
         )
     if data.get("tags") is not None:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.deserialize_json(data["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._deserialize_json(data["tags"])
     if data.get("buildType") is not None:
         import capo_imagebuilder.types.build_type
 
-        out["build_type"] = capo_imagebuilder.types.build_type.deserialize_json(
+        out["build_type"] = capo_imagebuilder.types.build_type._deserialize_json(
             data["buildType"]
         )
     if data.get("imageSource") is not None:
         import capo_imagebuilder.types.image_source
 
-        out["image_source"] = capo_imagebuilder.types.image_source.deserialize_json(
+        out["image_source"] = capo_imagebuilder.types.image_source._deserialize_json(
             data["imageSource"]
         )
     if data.get("scanState") is not None:
         import capo_imagebuilder.types.image_scan_state
 
-        out["scan_state"] = capo_imagebuilder.types.image_scan_state.deserialize_json(
+        out["scan_state"] = capo_imagebuilder.types.image_scan_state._deserialize_json(
             data["scanState"]
         )
     if data.get("imageScanningConfiguration") is not None:
         import capo_imagebuilder.types.image_scanning_configuration
 
         out["image_scanning_configuration"] = (
-            capo_imagebuilder.types.image_scanning_configuration.deserialize_json(
+            capo_imagebuilder.types.image_scanning_configuration._deserialize_json(
                 data["imageScanningConfiguration"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_imagebuilder.types.date_time_timestamp
 
         out["deprecation_time"] = (
-            capo_imagebuilder.types.date_time_timestamp.deserialize_json(
+            capo_imagebuilder.types.date_time_timestamp._deserialize_json(
                 data["deprecationTime"]
             )
         )
@@ -245,7 +245,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_imagebuilder.types.workflow_configuration_list
 
         out["workflows"] = (
-            capo_imagebuilder.types.workflow_configuration_list.deserialize_json(
+            capo_imagebuilder.types.workflow_configuration_list._deserialize_json(
                 data["workflows"]
             )
         )
@@ -253,7 +253,7 @@ def deserialize_json(data: dict) -> Image:
         import capo_imagebuilder.types.image_logging_configuration
 
         out["logging_configuration"] = (
-            capo_imagebuilder.types.image_logging_configuration.deserialize_json(
+            capo_imagebuilder.types.image_logging_configuration._deserialize_json(
                 data["loggingConfiguration"]
             )
         )

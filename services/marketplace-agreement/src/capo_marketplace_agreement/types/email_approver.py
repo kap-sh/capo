@@ -17,7 +17,7 @@ class EmailApprover(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> EmailApprover:
+def _deserialize_aws_json_1_0(data: dict) -> EmailApprover:
     out: EmailApprover = {}  # type: ignore[typeddict-item]
     if data.get("emailAddress") is not None:
         out["email_address"] = data["emailAddress"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_0(data: dict) -> EmailApprover:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EmailApprover:
+def _deserialize_cbor(data: dict) -> EmailApprover:
     out: EmailApprover = {}  # type: ignore[typeddict-item]
     if data.get("emailAddress") is not None:
         out["email_address"] = data["emailAddress"]
@@ -40,7 +40,7 @@ def deserialize_cbor(data: dict) -> EmailApprover:
     return out
 
 
-def redact_sensitive(value: EmailApprover) -> dict[str, Any]:
+def _redact_sensitive(value: EmailApprover) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_address" in value:
         out["email_address"] = "*** Sensitive Data Redacted ***"

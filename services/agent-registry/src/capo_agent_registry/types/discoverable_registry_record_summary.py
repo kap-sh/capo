@@ -52,7 +52,7 @@ class DiscoverableRegistryRecordSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DiscoverableRegistryRecordSummary:
+def _deserialize_json(data: dict) -> DiscoverableRegistryRecordSummary:
     out: DiscoverableRegistryRecordSummary = {}  # type: ignore[typeddict-item]
     if data.get("registryArn") is not None:
         out["registry_arn"] = data["registryArn"]
@@ -77,7 +77,7 @@ def deserialize_json(data: dict) -> DiscoverableRegistryRecordSummary:
     if data.get("recordType") is not None:
         import capo_agent_registry.types.record_type
 
-        out["record_type"] = capo_agent_registry.types.record_type.deserialize_json(
+        out["record_type"] = capo_agent_registry.types.record_type._deserialize_json(
             data["recordType"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> DiscoverableRegistryRecordSummary:
         import capo_agent_registry.types.registry_record_status
 
         out["status"] = (
-            capo_agent_registry.types.registry_record_status.deserialize_json(
+            capo_agent_registry.types.registry_record_status._deserialize_json(
                 data["status"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> DiscoverableRegistryRecordSummary:
     if data.get("createdAt") is not None:
         import capo_agent_registry.types.date_timestamp
 
-        out["created_at"] = capo_agent_registry.types.date_timestamp.deserialize_json(
+        out["created_at"] = capo_agent_registry.types.date_timestamp._deserialize_json(
             data["createdAt"]
         )
     else:
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> DiscoverableRegistryRecordSummary:
     if data.get("updatedAt") is not None:
         import capo_agent_registry.types.date_timestamp
 
-        out["updated_at"] = capo_agent_registry.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_agent_registry.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     else:
@@ -128,14 +128,14 @@ def deserialize_json(data: dict) -> DiscoverableRegistryRecordSummary:
         import capo_agent_registry.types.descriptor_type_list
 
         out["descriptor_types"] = (
-            capo_agent_registry.types.descriptor_type_list.deserialize_json(
+            capo_agent_registry.types.descriptor_type_list._deserialize_json(
                 data["descriptorTypes"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DiscoverableRegistryRecordSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DiscoverableRegistryRecordSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

@@ -36,13 +36,13 @@ class AwsSecretsManagerSecretDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsSecretsManagerSecretDetails) -> dict:
+def _serialize_json(value: AwsSecretsManagerSecretDetails) -> dict:
     out: dict = {}
     if "rotation_rules" in value:
         import capo_securityhub.types.aws_secrets_manager_secret_rotation_rules
 
         out["RotationRules"] = (
-            capo_securityhub.types.aws_secrets_manager_secret_rotation_rules.serialize_json(
+            capo_securityhub.types.aws_secrets_manager_secret_rotation_rules._serialize_json(
                 value["rotation_rules"]
             )
         )
@@ -65,13 +65,13 @@ def serialize_json(value: AwsSecretsManagerSecretDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsSecretsManagerSecretDetails:
+def _deserialize_json(data: dict) -> AwsSecretsManagerSecretDetails:
     out: AwsSecretsManagerSecretDetails = {}  # type: ignore[typeddict-item]
     if data.get("RotationRules") is not None:
         import capo_securityhub.types.aws_secrets_manager_secret_rotation_rules
 
         out["rotation_rules"] = (
-            capo_securityhub.types.aws_secrets_manager_secret_rotation_rules.deserialize_json(
+            capo_securityhub.types.aws_secrets_manager_secret_rotation_rules._deserialize_json(
                 data["RotationRules"]
             )
         )

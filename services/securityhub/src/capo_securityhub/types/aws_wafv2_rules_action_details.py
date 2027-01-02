@@ -31,13 +31,13 @@ class AwsWafv2RulesActionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsWafv2RulesActionDetails) -> dict:
+def _serialize_json(value: AwsWafv2RulesActionDetails) -> dict:
     out: dict = {}
     if "allow" in value:
         import capo_securityhub.types.aws_wafv2_action_allow_details
 
         out["Allow"] = (
-            capo_securityhub.types.aws_wafv2_action_allow_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_action_allow_details._serialize_json(
                 value["allow"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AwsWafv2RulesActionDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_action_block_details
 
         out["Block"] = (
-            capo_securityhub.types.aws_wafv2_action_block_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_action_block_details._serialize_json(
                 value["block"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AwsWafv2RulesActionDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_rules_action_captcha_details
 
         out["Captcha"] = (
-            capo_securityhub.types.aws_wafv2_rules_action_captcha_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_rules_action_captcha_details._serialize_json(
                 value["captcha"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: AwsWafv2RulesActionDetails) -> dict:
         import capo_securityhub.types.aws_wafv2_rules_action_count_details
 
         out["Count"] = (
-            capo_securityhub.types.aws_wafv2_rules_action_count_details.serialize_json(
+            capo_securityhub.types.aws_wafv2_rules_action_count_details._serialize_json(
                 value["count"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsWafv2RulesActionDetails:
+def _deserialize_json(data: dict) -> AwsWafv2RulesActionDetails:
     out: AwsWafv2RulesActionDetails = {}  # type: ignore[typeddict-item]
     if data.get("Allow") is not None:
         import capo_securityhub.types.aws_wafv2_action_allow_details
 
         out["allow"] = (
-            capo_securityhub.types.aws_wafv2_action_allow_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_action_allow_details._deserialize_json(
                 data["Allow"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AwsWafv2RulesActionDetails:
         import capo_securityhub.types.aws_wafv2_action_block_details
 
         out["block"] = (
-            capo_securityhub.types.aws_wafv2_action_block_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_action_block_details._deserialize_json(
                 data["Block"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AwsWafv2RulesActionDetails:
         import capo_securityhub.types.aws_wafv2_rules_action_captcha_details
 
         out["captcha"] = (
-            capo_securityhub.types.aws_wafv2_rules_action_captcha_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_rules_action_captcha_details._deserialize_json(
                 data["Captcha"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AwsWafv2RulesActionDetails:
         import capo_securityhub.types.aws_wafv2_rules_action_count_details
 
         out["count"] = (
-            capo_securityhub.types.aws_wafv2_rules_action_count_details.deserialize_json(
+            capo_securityhub.types.aws_wafv2_rules_action_count_details._deserialize_json(
                 data["Count"]
             )
         )

@@ -36,7 +36,7 @@ class ScannedResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ScannedResource:
+def _deserialize_json(data: dict) -> ScannedResource:
     out: ScannedResource = {}  # type: ignore[typeddict-item]
     if data.get("scannedResourceArn") is not None:
         out["scanned_resource_arn"] = data["scannedResourceArn"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> ScannedResource:
         import capo_guardduty.types.malware_protection_resource_type
 
         out["scanned_resource_type"] = (
-            capo_guardduty.types.malware_protection_resource_type.deserialize_json(
+            capo_guardduty.types.malware_protection_resource_type._deserialize_json(
                 data["scannedResourceType"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ScannedResource:
         import capo_guardduty.types.malware_protection_scan_status
 
         out["scanned_resource_status"] = (
-            capo_guardduty.types.malware_protection_scan_status.deserialize_json(
+            capo_guardduty.types.malware_protection_scan_status._deserialize_json(
                 data["scannedResourceStatus"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> ScannedResource:
         import capo_guardduty.types.scan_status_reason
 
         out["scan_status_reason"] = (
-            capo_guardduty.types.scan_status_reason.deserialize_json(
+            capo_guardduty.types.scan_status_reason._deserialize_json(
                 data["scanStatusReason"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> ScannedResource:
         import capo_guardduty.types.scanned_resource_details
 
         out["resource_details"] = (
-            capo_guardduty.types.scanned_resource_details.deserialize_json(
+            capo_guardduty.types.scanned_resource_details._deserialize_json(
                 data["resourceDetails"]
             )
         )

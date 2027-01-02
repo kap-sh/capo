@@ -23,7 +23,7 @@ class RunSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RunSummary:
+def _deserialize_json(data: dict) -> RunSummary:
     out: RunSummary = {}  # type: ignore[typeddict-item]
     if data.get("pendingRunCount") is not None:
         out["pending_run_count"] = data["pendingRunCount"]

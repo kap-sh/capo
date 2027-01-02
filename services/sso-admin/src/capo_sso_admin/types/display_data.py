@@ -20,7 +20,7 @@ class DisplayData(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DisplayData:
+def _deserialize_aws_json_1_1(data: dict) -> DisplayData:
     out: DisplayData = {}  # type: ignore[typeddict-item]
     if data.get("DisplayName") is not None:
         out["display_name"] = data["DisplayName"]

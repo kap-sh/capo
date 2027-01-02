@@ -25,13 +25,13 @@ class DescribeOptOutListsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DescribeOptOutListsRequest) -> dict:
+def _serialize_aws_json_1_0(value: DescribeOptOutListsRequest) -> dict:
     out: dict = {}
     if "opt_out_list_names" in value:
         import capo_pinpoint_sms_voice_v2.types.opt_out_list_name_list
 
         out["OptOutListNames"] = (
-            capo_pinpoint_sms_voice_v2.types.opt_out_list_name_list.serialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.opt_out_list_name_list._serialize_aws_json_1_0(
                 value["opt_out_list_names"]
             )
         )

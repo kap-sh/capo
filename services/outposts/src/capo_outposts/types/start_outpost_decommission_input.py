@@ -17,7 +17,7 @@ class StartOutpostDecommissionInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartOutpostDecommissionInput) -> dict:
+def _serialize_json(value: StartOutpostDecommissionInput) -> dict:
     out: dict = {}
     if "validate_only" in value:
         out["ValidateOnly"] = value["validate_only"]

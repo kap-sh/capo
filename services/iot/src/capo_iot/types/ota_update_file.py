@@ -31,7 +31,7 @@ class OTAUpdateFile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OTAUpdateFile) -> dict:
+def _serialize_json(value: OTAUpdateFile) -> dict:
     out: dict = {}
     if "file_name" in value:
         out["fileName"] = value["file_name"]
@@ -42,25 +42,25 @@ def serialize_json(value: OTAUpdateFile) -> dict:
     if "file_location" in value:
         import capo_iot.types.file_location
 
-        out["fileLocation"] = capo_iot.types.file_location.serialize_json(
+        out["fileLocation"] = capo_iot.types.file_location._serialize_json(
             value["file_location"]
         )
     if "code_signing" in value:
         import capo_iot.types.code_signing
 
-        out["codeSigning"] = capo_iot.types.code_signing.serialize_json(
+        out["codeSigning"] = capo_iot.types.code_signing._serialize_json(
             value["code_signing"]
         )
     if "attributes" in value:
         import capo_iot.types.attributes_map
 
-        out["attributes"] = capo_iot.types.attributes_map.serialize_json(
+        out["attributes"] = capo_iot.types.attributes_map._serialize_json(
             value["attributes"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> OTAUpdateFile:
+def _deserialize_json(data: dict) -> OTAUpdateFile:
     out: OTAUpdateFile = {}  # type: ignore[typeddict-item]
     if data.get("fileName") is not None:
         out["file_name"] = data["fileName"]
@@ -71,19 +71,19 @@ def deserialize_json(data: dict) -> OTAUpdateFile:
     if data.get("fileLocation") is not None:
         import capo_iot.types.file_location
 
-        out["file_location"] = capo_iot.types.file_location.deserialize_json(
+        out["file_location"] = capo_iot.types.file_location._deserialize_json(
             data["fileLocation"]
         )
     if data.get("codeSigning") is not None:
         import capo_iot.types.code_signing
 
-        out["code_signing"] = capo_iot.types.code_signing.deserialize_json(
+        out["code_signing"] = capo_iot.types.code_signing._deserialize_json(
             data["codeSigning"]
         )
     if data.get("attributes") is not None:
         import capo_iot.types.attributes_map
 
-        out["attributes"] = capo_iot.types.attributes_map.deserialize_json(
+        out["attributes"] = capo_iot.types.attributes_map._deserialize_json(
             data["attributes"]
         )
     return out

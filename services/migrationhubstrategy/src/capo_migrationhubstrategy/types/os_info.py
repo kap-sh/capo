@@ -17,7 +17,7 @@ class OSInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OSInfo:
+def _deserialize_json(data: dict) -> OSInfo:
     out: OSInfo = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]

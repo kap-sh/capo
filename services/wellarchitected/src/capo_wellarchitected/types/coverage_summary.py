@@ -43,7 +43,7 @@ class CoverageSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoverageSummary:
+def _deserialize_json(data: dict) -> CoverageSummary:
     out: CoverageSummary = {}  # type: ignore[typeddict-item]
     if data.get("totalAccountsInScope") is not None:
         out["total_accounts_in_scope"] = data["totalAccountsInScope"]
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> CoverageSummary:
         import capo_wellarchitected.types.pillar_count_list
 
         out["recommendation_count_by_pillar"] = (
-            capo_wellarchitected.types.pillar_count_list.deserialize_json(
+            capo_wellarchitected.types.pillar_count_list._deserialize_json(
                 data["recommendationCountByPillar"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CoverageSummary:
         import capo_wellarchitected.types.priority_count_list
 
         out["recommendation_count_by_priority"] = (
-            capo_wellarchitected.types.priority_count_list.deserialize_json(
+            capo_wellarchitected.types.priority_count_list._deserialize_json(
                 data["recommendationCountByPriority"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> CoverageSummary:
         import capo_wellarchitected.types.failed_account_list
 
         out["failed_accounts"] = (
-            capo_wellarchitected.types.failed_account_list.deserialize_json(
+            capo_wellarchitected.types.failed_account_list._deserialize_json(
                 data["failedAccounts"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> CoverageSummary:
         import capo_wellarchitected.types.failed_organizational_unit_list
 
         out["failed_organizational_units"] = (
-            capo_wellarchitected.types.failed_organizational_unit_list.deserialize_json(
+            capo_wellarchitected.types.failed_organizational_unit_list._deserialize_json(
                 data["failedOrganizationalUnits"]
             )
         )

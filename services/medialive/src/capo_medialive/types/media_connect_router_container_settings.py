@@ -13,23 +13,23 @@ class MediaConnectRouterContainerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MediaConnectRouterContainerSettings) -> dict:
+def _serialize_json(value: MediaConnectRouterContainerSettings) -> dict:
     out: dict = {}
     if "m2ts_settings" in value:
         import capo_medialive.types.m2ts_settings
 
-        out["m2tsSettings"] = capo_medialive.types.m2ts_settings.serialize_json(
+        out["m2tsSettings"] = capo_medialive.types.m2ts_settings._serialize_json(
             value["m2ts_settings"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MediaConnectRouterContainerSettings:
+def _deserialize_json(data: dict) -> MediaConnectRouterContainerSettings:
     out: MediaConnectRouterContainerSettings = {}  # type: ignore[typeddict-item]
     if data.get("m2tsSettings") is not None:
         import capo_medialive.types.m2ts_settings
 
-        out["m2ts_settings"] = capo_medialive.types.m2ts_settings.deserialize_json(
+        out["m2ts_settings"] = capo_medialive.types.m2ts_settings._deserialize_json(
             data["m2tsSettings"]
         )
     return out

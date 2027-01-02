@@ -11,16 +11,18 @@ MonthlySettings: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MonthlySettings) -> list:
+def _serialize_aws_json_1_1(value: MonthlySettings) -> list:
     import capo_ssm_contacts.types.monthly_setting
 
     out: list = []
     for item in value:
-        out.append(capo_ssm_contacts.types.monthly_setting.serialize_aws_json_1_1(item))
+        out.append(
+            capo_ssm_contacts.types.monthly_setting._serialize_aws_json_1_1(item)
+        )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> MonthlySettings:
+def _deserialize_aws_json_1_1(data: list) -> MonthlySettings:
     import capo_ssm_contacts.types.monthly_setting
 
     out: MonthlySettings = []
@@ -28,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> MonthlySettings:
         if item is None:
             continue
         out.append(
-            capo_ssm_contacts.types.monthly_setting.deserialize_aws_json_1_1(item)
+            capo_ssm_contacts.types.monthly_setting._deserialize_aws_json_1_1(item)
         )
     return out

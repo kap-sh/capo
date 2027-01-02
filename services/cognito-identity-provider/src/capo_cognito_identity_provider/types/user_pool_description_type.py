@@ -43,7 +43,7 @@ class UserPoolDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
+def _deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
     out: UserPoolDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
         import capo_cognito_identity_provider.types.lambda_config_type
 
         out["lambda_config"] = (
-            capo_cognito_identity_provider.types.lambda_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.lambda_config_type._deserialize_aws_json_1_1(
                 data["LambdaConfig"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
         import capo_cognito_identity_provider.types.status_type
 
         out["status"] = (
-            capo_cognito_identity_provider.types.status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.status_type._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
         import capo_cognito_identity_provider.types.date_type
 
         out["last_modified_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["LastModifiedDate"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
         import capo_cognito_identity_provider.types.date_type
 
         out["creation_date"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["CreationDate"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserPoolDescriptionType:
         import capo_cognito_identity_provider.types.replica_regions_type
 
         out["replica_regions"] = (
-            capo_cognito_identity_provider.types.replica_regions_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.replica_regions_type._deserialize_aws_json_1_1(
                 data["ReplicaRegions"]
             )
         )

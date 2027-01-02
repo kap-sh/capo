@@ -22,18 +22,18 @@ class CreateBillingGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBillingGroupRequest) -> dict:
+def _serialize_json(value: CreateBillingGroupRequest) -> dict:
     out: dict = {}
     if "billing_group_properties" in value:
         import capo_iot.types.billing_group_properties
 
         out["billingGroupProperties"] = (
-            capo_iot.types.billing_group_properties.serialize_json(
+            capo_iot.types.billing_group_properties._serialize_json(
                 value["billing_group_properties"]
             )
         )
     if "tags" in value:
         import capo_iot.types.tag_list
 
-        out["tags"] = capo_iot.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_iot.types.tag_list._serialize_json(value["tags"])
     return out

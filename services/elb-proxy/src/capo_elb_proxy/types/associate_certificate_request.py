@@ -19,7 +19,7 @@ class AssociateCertificateRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateCertificateRequest) -> dict:
+def _serialize_cbor(value: AssociateCertificateRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     out["certificateIdentifier"] = value["certificate_identifier"]

@@ -10,5 +10,5 @@ FlowErrorCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> FlowErrorCode:
+def _deserialize_json(data: str) -> FlowErrorCode:
     return cast(FlowErrorCode, data)

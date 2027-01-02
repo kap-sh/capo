@@ -12,5 +12,5 @@ DomainPackageStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DomainPackageStatus:
+def _deserialize_json(data: str) -> DomainPackageStatus:
     return cast(DomainPackageStatus, data)

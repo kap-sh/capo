@@ -7,5 +7,5 @@ EbsVolumeType: TypeAlias = Literal["gp3",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> EbsVolumeType:
+def _deserialize_json(data: str) -> EbsVolumeType:
     return cast(EbsVolumeType, data)

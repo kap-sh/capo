@@ -9,9 +9,9 @@ WafCloudWatchLogsDeliveryStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WafCloudWatchLogsDeliveryStatus) -> str:
+def _serialize_json(value: WafCloudWatchLogsDeliveryStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> WafCloudWatchLogsDeliveryStatus:
+def _deserialize_json(data: str) -> WafCloudWatchLogsDeliveryStatus:
     return cast(WafCloudWatchLogsDeliveryStatus, data)

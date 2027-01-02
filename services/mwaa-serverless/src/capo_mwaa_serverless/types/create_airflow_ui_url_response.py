@@ -24,7 +24,7 @@ class CreateAirflowUiUrlResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateAirflowUiUrlResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateAirflowUiUrlResponse:
     out: CreateAirflowUiUrlResponse = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizedUrl") is not None:
         out["authorized_url"] = data["AuthorizedUrl"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAirflowUiUrlResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["url_expires_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["UrlExpiresAt"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAirflowUiUrlResponse:
         import capo_mwaa_serverless.types.timestamp_value
 
         out["session_expires_at"] = (
-            capo_mwaa_serverless.types.timestamp_value.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.timestamp_value._deserialize_aws_json_1_0(
                 data["SessionExpiresAt"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_0(data: dict) -> CreateAirflowUiUrlResponse:
     return out
 
 
-def redact_sensitive(value: CreateAirflowUiUrlResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateAirflowUiUrlResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authorized_url" in value:
         out["authorized_url"] = "*** Sensitive Data Redacted ***"

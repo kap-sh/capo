@@ -6,9 +6,9 @@ KeyUsagePropertyType: TypeAlias = Literal["ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KeyUsagePropertyType) -> str:
+def _serialize_json(value: KeyUsagePropertyType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> KeyUsagePropertyType:
+def _deserialize_json(data: str) -> KeyUsagePropertyType:
     return cast(KeyUsagePropertyType, data)

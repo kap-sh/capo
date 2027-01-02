@@ -77,11 +77,11 @@ class EnvironmentOutputResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_outputs_output
 
-            return capo_proton.types.list_environment_outputs_output.redact_sensitive(
+            return capo_proton.types.list_environment_outputs_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentOutputs", redact_output=_redact_output),
         )
@@ -154,11 +154,11 @@ class AsyncEnvironmentOutputResource:
         ) -> dict[str, Any]:
             import capo_proton.types.list_environment_outputs_output
 
-            return capo_proton.types.list_environment_outputs_output.redact_sensitive(
+            return capo_proton.types.list_environment_outputs_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEnvironmentOutputs", redact_output=_redact_output),
         )

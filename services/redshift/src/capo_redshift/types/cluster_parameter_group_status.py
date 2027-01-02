@@ -23,7 +23,7 @@ class ClusterParameterGroupStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterParameterGroupStatus:
+def _deserialize_query(el: Element) -> ClusterParameterGroupStatus:
     out: ClusterParameterGroupStatus = {}  # type: ignore[typeddict-item]
     child_parameter_group_name = el.find("ParameterGroupName")
     if child_parameter_group_name is not None:
@@ -36,7 +36,7 @@ def deserialize_query(el: Element) -> ClusterParameterGroupStatus:
         import capo_redshift.types.cluster_parameter_status_list
 
         out["cluster_parameter_status_list"] = (
-            capo_redshift.types.cluster_parameter_status_list.deserialize_query(
+            capo_redshift.types.cluster_parameter_status_list._deserialize_query(
                 child_cluster_parameter_status_list
             )
         )

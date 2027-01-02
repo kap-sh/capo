@@ -33,7 +33,7 @@ class SecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SecurityGroup:
+def _deserialize_json(data: dict) -> SecurityGroup:
     out: SecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("activeMembers") is not None:
         out["active_members"] = data["activeMembers"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> SecurityGroup:
         import capo_wickr.types.security_group_settings
 
         out["security_group_settings"] = (
-            capo_wickr.types.security_group_settings.deserialize_json(
+            capo_wickr.types.security_group_settings._deserialize_json(
                 data["securityGroupSettings"]
             )
         )

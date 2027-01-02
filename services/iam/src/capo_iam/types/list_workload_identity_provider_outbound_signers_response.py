@@ -22,7 +22,7 @@ class ListWorkloadIdentityProviderOutboundSignersResponse(TypedDict, closed=True
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(
+def _deserialize_query(
     el: Element,
 ) -> ListWorkloadIdentityProviderOutboundSignersResponse:
     out: ListWorkloadIdentityProviderOutboundSignersResponse = {}  # type: ignore[typeddict-item]
@@ -31,7 +31,7 @@ def deserialize_query(
         import capo_iam.types.workload_identity_outbound_signer_summary_list_type
 
         out["outbound_signers"] = (
-            capo_iam.types.workload_identity_outbound_signer_summary_list_type.deserialize_query(
+            capo_iam.types.workload_identity_outbound_signer_summary_list_type._deserialize_query(
                 child_outbound_signers
             )
         )

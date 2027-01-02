@@ -11,7 +11,7 @@ DeviceSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DeviceSummaryList:
+def _deserialize_json(data: list) -> DeviceSummaryList:
     import capo_snow_device_management.types.device_summary
 
     out: DeviceSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DeviceSummaryList:
         if item is None:
             continue
         out.append(
-            capo_snow_device_management.types.device_summary.deserialize_json(item)
+            capo_snow_device_management.types.device_summary._deserialize_json(item)
         )
     return out

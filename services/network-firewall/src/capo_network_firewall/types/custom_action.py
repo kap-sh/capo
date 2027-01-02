@@ -19,20 +19,20 @@ class CustomAction(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomAction) -> dict:
+def _serialize_aws_json_1_0(value: CustomAction) -> dict:
     out: dict = {}
     out["ActionName"] = value["action_name"]
     import capo_network_firewall.types.action_definition
 
     out["ActionDefinition"] = (
-        capo_network_firewall.types.action_definition.serialize_aws_json_1_0(
+        capo_network_firewall.types.action_definition._serialize_aws_json_1_0(
             value["action_definition"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomAction:
+def _deserialize_aws_json_1_0(data: dict) -> CustomAction:
     out: CustomAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionName") is not None:
         out["action_name"] = data["ActionName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomAction:
         import capo_network_firewall.types.action_definition
 
         out["action_definition"] = (
-            capo_network_firewall.types.action_definition.deserialize_aws_json_1_0(
+            capo_network_firewall.types.action_definition._deserialize_aws_json_1_0(
                 data["ActionDefinition"]
             )
         )
@@ -52,20 +52,20 @@ def deserialize_aws_json_1_0(data: dict) -> CustomAction:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CustomAction) -> dict:
+def _serialize_cbor(value: CustomAction) -> dict:
     out: dict = {}
     out["ActionName"] = value["action_name"]
     import capo_network_firewall.types.action_definition
 
     out["ActionDefinition"] = (
-        capo_network_firewall.types.action_definition.serialize_cbor(
+        capo_network_firewall.types.action_definition._serialize_cbor(
             value["action_definition"]
         )
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> CustomAction:
+def _deserialize_cbor(data: dict) -> CustomAction:
     out: CustomAction = {}  # type: ignore[typeddict-item]
     if data.get("ActionName") is not None:
         out["action_name"] = data["ActionName"]
@@ -75,7 +75,7 @@ def deserialize_cbor(data: dict) -> CustomAction:
         import capo_network_firewall.types.action_definition
 
         out["action_definition"] = (
-            capo_network_firewall.types.action_definition.deserialize_cbor(
+            capo_network_firewall.types.action_definition._deserialize_cbor(
                 data["ActionDefinition"]
             )
         )

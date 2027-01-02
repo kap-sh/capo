@@ -11,7 +11,7 @@ ResourceDataSyncItemList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceDataSyncItemList:
+def _deserialize_aws_json_1_1(data: list) -> ResourceDataSyncItemList:
     import capo_ssm.types.resource_data_sync_item
 
     out: ResourceDataSyncItemList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ResourceDataSyncItemList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.resource_data_sync_item.deserialize_aws_json_1_1(item)
+            capo_ssm.types.resource_data_sync_item._deserialize_aws_json_1_1(item)
         )
     return out

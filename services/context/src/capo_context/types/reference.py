@@ -22,14 +22,14 @@ class Reference(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Reference:
+def _deserialize_cbor(data: dict) -> Reference:
     out: Reference = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:
         out["node_id"] = data["nodeId"]
     if data.get("edgeId") is not None:
         import capo_context.types.edge_identifier
 
-        out["edge_id"] = capo_context.types.edge_identifier.deserialize_cbor(
+        out["edge_id"] = capo_context.types.edge_identifier._deserialize_cbor(
             data["edgeId"]
         )
     if data.get("documentId") is not None:

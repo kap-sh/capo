@@ -11,16 +11,16 @@ SqlParametersList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlParametersList) -> list:
+def _serialize_aws_json_1_1(value: SqlParametersList) -> list:
     import capo_redshift_data.types.sql_parameter
 
     out: list = []
     for item in value:
-        out.append(capo_redshift_data.types.sql_parameter.serialize_aws_json_1_1(item))
+        out.append(capo_redshift_data.types.sql_parameter._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> SqlParametersList:
+def _deserialize_aws_json_1_1(data: list) -> SqlParametersList:
     import capo_redshift_data.types.sql_parameter
 
     out: SqlParametersList = []
@@ -28,6 +28,6 @@ def deserialize_aws_json_1_1(data: list) -> SqlParametersList:
         if item is None:
             continue
         out.append(
-            capo_redshift_data.types.sql_parameter.deserialize_aws_json_1_1(item)
+            capo_redshift_data.types.sql_parameter._deserialize_aws_json_1_1(item)
         )
     return out

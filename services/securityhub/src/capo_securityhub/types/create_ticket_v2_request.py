@@ -24,7 +24,7 @@ class CreateTicketV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTicketV2Request) -> dict:
+def _serialize_json(value: CreateTicketV2Request) -> dict:
     out: dict = {}
     if "connector_id" in value:
         out["ConnectorId"] = value["connector_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: CreateTicketV2Request) -> dict:
     if "mode" in value:
         import capo_securityhub.types.ticket_creation_mode
 
-        out["Mode"] = capo_securityhub.types.ticket_creation_mode.serialize_json(
+        out["Mode"] = capo_securityhub.types.ticket_creation_mode._serialize_json(
             value["mode"]
         )
     return out

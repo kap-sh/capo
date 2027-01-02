@@ -21,13 +21,13 @@ class BatchPutProfileObjectResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchPutProfileObjectResponse:
+def _deserialize_json(data: dict) -> BatchPutProfileObjectResponse:
     out: BatchPutProfileObjectResponse = {}  # type: ignore[typeddict-item]
     if data.get("Successful") is not None:
         import capo_customer_profiles.types.batch_put_profile_object_response_list
 
         out["successful"] = (
-            capo_customer_profiles.types.batch_put_profile_object_response_list.deserialize_json(
+            capo_customer_profiles.types.batch_put_profile_object_response_list._deserialize_json(
                 data["Successful"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchPutProfileObjectResponse:
         import capo_customer_profiles.types.batch_put_profile_object_error_list
 
         out["failed"] = (
-            capo_customer_profiles.types.batch_put_profile_object_error_list.deserialize_json(
+            capo_customer_profiles.types.batch_put_profile_object_error_list._deserialize_json(
                 data["Failed"]
             )
         )

@@ -16,13 +16,15 @@ class ListVerifiedEmailAddressesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ListVerifiedEmailAddressesResponse:
+def _deserialize_query(el: Element) -> ListVerifiedEmailAddressesResponse:
     out: ListVerifiedEmailAddressesResponse = {}  # type: ignore[typeddict-item]
     child_verified_email_addresses = el.find("VerifiedEmailAddresses")
     if child_verified_email_addresses is not None:
         import capo_ses.types.address_list
 
-        out["verified_email_addresses"] = capo_ses.types.address_list.deserialize_query(
-            child_verified_email_addresses
+        out["verified_email_addresses"] = (
+            capo_ses.types.address_list._deserialize_query(
+                child_verified_email_addresses
+            )
         )
     return out

@@ -30,12 +30,12 @@ class ResourceSyncAttempt(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
+def _deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
     out: ResourceSyncAttempt = {}  # type: ignore[typeddict-item]
     if data.get("initialRevision") is not None:
         import capo_proton.types.revision
 
-        out["initial_revision"] = capo_proton.types.revision.deserialize_aws_json_1_0(
+        out["initial_revision"] = capo_proton.types.revision._deserialize_aws_json_1_0(
             data["initialRevision"]
         )
     else:
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
     if data.get("targetRevision") is not None:
         import capo_proton.types.revision
 
-        out["target_revision"] = capo_proton.types.revision.deserialize_aws_json_1_0(
+        out["target_revision"] = capo_proton.types.revision._deserialize_aws_json_1_0(
             data["targetRevision"]
         )
     else:
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
         import capo_proton.types._prelude.timestamp
 
         out["started_at"] = (
-            capo_proton.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_proton.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["startedAt"]
             )
         )
@@ -71,8 +71,10 @@ def deserialize_aws_json_1_0(data: dict) -> ResourceSyncAttempt:
     if data.get("events") is not None:
         import capo_proton.types.resource_sync_events
 
-        out["events"] = capo_proton.types.resource_sync_events.deserialize_aws_json_1_0(
-            data["events"]
+        out["events"] = (
+            capo_proton.types.resource_sync_events._deserialize_aws_json_1_0(
+                data["events"]
+            )
         )
     else:
         out["events"] = []

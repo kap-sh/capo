@@ -16,11 +16,13 @@ class CopyVolumesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CopyVolumesResult:
+def _deserialize_ec2_query(el: Element) -> CopyVolumesResult:
     out: CopyVolumesResult = {}  # type: ignore[typeddict-item]
     child_volumes = el.find("volumeSet")
     if child_volumes is not None:
         import capo_ec2.types.volume_list
 
-        out["volumes"] = capo_ec2.types.volume_list.deserialize_ec2_query(child_volumes)
+        out["volumes"] = capo_ec2.types.volume_list._deserialize_ec2_query(
+            child_volumes
+        )
     return out

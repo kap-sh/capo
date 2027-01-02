@@ -22,25 +22,25 @@ class OperationFilter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OperationFilter) -> dict:
+def _serialize_aws_json_1_1(value: OperationFilter) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.operation_filter_name
 
     out["Name"] = (
-        capo_servicediscovery.types.operation_filter_name.serialize_aws_json_1_1(
+        capo_servicediscovery.types.operation_filter_name._serialize_aws_json_1_1(
             value["name"]
         )
     )
     import capo_servicediscovery.types.filter_values
 
-    out["Values"] = capo_servicediscovery.types.filter_values.serialize_aws_json_1_1(
+    out["Values"] = capo_servicediscovery.types.filter_values._serialize_aws_json_1_1(
         value["values"]
     )
     if "condition" in value:
         import capo_servicediscovery.types.filter_condition
 
         out["Condition"] = (
-            capo_servicediscovery.types.filter_condition.serialize_aws_json_1_1(
+            capo_servicediscovery.types.filter_condition._serialize_aws_json_1_1(
                 value["condition"]
             )
         )
@@ -48,22 +48,22 @@ def serialize_aws_json_1_1(value: OperationFilter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OperationFilter) -> dict:
+def _serialize_cbor(value: OperationFilter) -> dict:
     out: dict = {}
     import capo_servicediscovery.types.operation_filter_name
 
-    out["Name"] = capo_servicediscovery.types.operation_filter_name.serialize_cbor(
+    out["Name"] = capo_servicediscovery.types.operation_filter_name._serialize_cbor(
         value["name"]
     )
     import capo_servicediscovery.types.filter_values
 
-    out["Values"] = capo_servicediscovery.types.filter_values.serialize_cbor(
+    out["Values"] = capo_servicediscovery.types.filter_values._serialize_cbor(
         value["values"]
     )
     if "condition" in value:
         import capo_servicediscovery.types.filter_condition
 
-        out["Condition"] = capo_servicediscovery.types.filter_condition.serialize_cbor(
+        out["Condition"] = capo_servicediscovery.types.filter_condition._serialize_cbor(
             value["condition"]
         )
     return out

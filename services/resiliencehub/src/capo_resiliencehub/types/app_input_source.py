@@ -33,7 +33,7 @@ class AppInputSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInputSource:
+def _deserialize_json(data: dict) -> AppInputSource:
     out: AppInputSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceName") is not None:
         out["source_name"] = data["sourceName"]
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> AppInputSource:
         import capo_resiliencehub.types.resource_mapping_type
 
         out["import_type"] = (
-            capo_resiliencehub.types.resource_mapping_type.deserialize_json(
+            capo_resiliencehub.types.resource_mapping_type._deserialize_json(
                 data["importType"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AppInputSource:
         import capo_resiliencehub.types.terraform_source
 
         out["terraform_source"] = (
-            capo_resiliencehub.types.terraform_source.deserialize_json(
+            capo_resiliencehub.types.terraform_source._deserialize_json(
                 data["terraformSource"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> AppInputSource:
         import capo_resiliencehub.types.eks_source_cluster_namespace
 
         out["eks_source_cluster_namespace"] = (
-            capo_resiliencehub.types.eks_source_cluster_namespace.deserialize_json(
+            capo_resiliencehub.types.eks_source_cluster_namespace._deserialize_json(
                 data["eksSourceClusterNamespace"]
             )
         )

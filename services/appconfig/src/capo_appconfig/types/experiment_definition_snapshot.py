@@ -42,7 +42,7 @@ class ExperimentDefinitionSnapshot(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExperimentDefinitionSnapshot:
+def _deserialize_json(data: dict) -> ExperimentDefinitionSnapshot:
     out: ExperimentDefinitionSnapshot = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -67,13 +67,13 @@ def deserialize_json(data: dict) -> ExperimentDefinitionSnapshot:
     if data.get("Treatments") is not None:
         import capo_appconfig.types.treatment_list
 
-        out["treatments"] = capo_appconfig.types.treatment_list.deserialize_json(
+        out["treatments"] = capo_appconfig.types.treatment_list._deserialize_json(
             data["Treatments"]
         )
     if data.get("Control") is not None:
         import capo_appconfig.types.treatment
 
-        out["control"] = capo_appconfig.types.treatment.deserialize_json(
+        out["control"] = capo_appconfig.types.treatment._deserialize_json(
             data["Control"]
         )
     return out

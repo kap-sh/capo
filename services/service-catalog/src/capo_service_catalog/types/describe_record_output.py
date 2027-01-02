@@ -22,13 +22,13 @@ class DescribeRecordOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeRecordOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeRecordOutput:
     out: DescribeRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecordDetail") is not None:
         import capo_service_catalog.types.record_detail
 
         out["record_detail"] = (
-            capo_service_catalog.types.record_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_detail._deserialize_aws_json_1_1(
                 data["RecordDetail"]
             )
         )
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRecordOutput:
         import capo_service_catalog.types.record_outputs
 
         out["record_outputs"] = (
-            capo_service_catalog.types.record_outputs.deserialize_aws_json_1_1(
+            capo_service_catalog.types.record_outputs._deserialize_aws_json_1_1(
                 data["RecordOutputs"]
             )
         )
@@ -46,13 +46,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeRecordOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRecordOutput:
+def _deserialize_cbor(data: dict) -> DescribeRecordOutput:
     out: DescribeRecordOutput = {}  # type: ignore[typeddict-item]
     if data.get("RecordDetail") is not None:
         import capo_service_catalog.types.record_detail
 
         out["record_detail"] = (
-            capo_service_catalog.types.record_detail.deserialize_cbor(
+            capo_service_catalog.types.record_detail._deserialize_cbor(
                 data["RecordDetail"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_cbor(data: dict) -> DescribeRecordOutput:
         import capo_service_catalog.types.record_outputs
 
         out["record_outputs"] = (
-            capo_service_catalog.types.record_outputs.deserialize_cbor(
+            capo_service_catalog.types.record_outputs._deserialize_cbor(
                 data["RecordOutputs"]
             )
         )

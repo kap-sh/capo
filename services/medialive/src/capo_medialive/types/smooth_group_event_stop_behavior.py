@@ -10,9 +10,9 @@ SmoothGroupEventStopBehavior: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmoothGroupEventStopBehavior) -> str:
+def _serialize_json(value: SmoothGroupEventStopBehavior) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SmoothGroupEventStopBehavior:
+def _deserialize_json(data: str) -> SmoothGroupEventStopBehavior:
     return cast(SmoothGroupEventStopBehavior, data)

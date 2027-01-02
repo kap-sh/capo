@@ -21,7 +21,7 @@ class RedactionPlaceHolder(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedactionPlaceHolder) -> dict:
+def _serialize_json(value: RedactionPlaceHolder) -> dict:
     out: dict = {}
     out["redactionPlaceHolderType"] = value["redaction_place_holder_type"]
     if "redaction_place_holder_text" in value:
@@ -29,7 +29,7 @@ def serialize_json(value: RedactionPlaceHolder) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RedactionPlaceHolder:
+def _deserialize_json(data: dict) -> RedactionPlaceHolder:
     out: RedactionPlaceHolder = {}  # type: ignore[typeddict-item]
     if data.get("redactionPlaceHolderType") is not None:
         out["redaction_place_holder_type"] = data["redactionPlaceHolderType"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RedactionPlaceHolder:
     return out
 
 
-def redact_sensitive(value: RedactionPlaceHolder) -> dict[str, Any]:
+def _redact_sensitive(value: RedactionPlaceHolder) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "redaction_place_holder_text" in value:
         out["redaction_place_holder_text"] = "*** Sensitive Data Redacted ***"

@@ -11,12 +11,12 @@ ThingPrincipalObjects: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ThingPrincipalObjects:
+def _deserialize_json(data: list) -> ThingPrincipalObjects:
     import capo_iot.types.thing_principal_object
 
     out: ThingPrincipalObjects = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_iot.types.thing_principal_object.deserialize_json(item))
+        out.append(capo_iot.types.thing_principal_object._deserialize_json(item))
     return out

@@ -24,7 +24,7 @@ class S3ContentLocationUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ContentLocationUpdate) -> dict:
+def _serialize_aws_json_1_1(value: S3ContentLocationUpdate) -> dict:
     out: dict = {}
     if "bucket_arn_update" in value:
         out["BucketARNUpdate"] = value["bucket_arn_update"]

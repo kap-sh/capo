@@ -33,14 +33,14 @@ class PutDeliveryDestinationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutDeliveryDestinationRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutDeliveryDestinationRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "output_format" in value:
         import capo_cloudwatch_logs.types.output_format
 
         out["outputFormat"] = (
-            capo_cloudwatch_logs.types.output_format.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.output_format._serialize_aws_json_1_1(
                 value["output_format"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_1(value: PutDeliveryDestinationRequest) -> dict:
         import capo_cloudwatch_logs.types.delivery_destination_configuration
 
         out["deliveryDestinationConfiguration"] = (
-            capo_cloudwatch_logs.types.delivery_destination_configuration.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_configuration._serialize_aws_json_1_1(
                 value["delivery_destination_configuration"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: PutDeliveryDestinationRequest) -> dict:
         import capo_cloudwatch_logs.types.delivery_destination_type
 
         out["deliveryDestinationType"] = (
-            capo_cloudwatch_logs.types.delivery_destination_type.serialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.delivery_destination_type._serialize_aws_json_1_1(
                 value["delivery_destination_type"]
             )
         )
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: PutDeliveryDestinationRequest) -> dict:
     if "tags" in value:
         import capo_cloudwatch_logs.types.tags
 
-        out["tags"] = capo_cloudwatch_logs.types.tags.serialize_aws_json_1_1(
+        out["tags"] = capo_cloudwatch_logs.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

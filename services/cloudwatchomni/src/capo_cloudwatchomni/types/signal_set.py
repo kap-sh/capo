@@ -9,12 +9,12 @@ SignalSet: TypeAlias = list["capo_cloudwatchomni.types.signal.Signal"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> SignalSet:
+def _deserialize_cbor(data: list) -> SignalSet:
     import capo_cloudwatchomni.types.signal
 
     out: SignalSet = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.signal.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.signal._deserialize_cbor(item))
     return out

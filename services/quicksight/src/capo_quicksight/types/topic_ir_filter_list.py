@@ -11,21 +11,21 @@ TopicIRFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicIRFilterList) -> list:
+def _serialize_json(value: TopicIRFilterList) -> list:
     import capo_quicksight.types.topic_ir_filter_entry
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.topic_ir_filter_entry.serialize_json(item))
+        out.append(capo_quicksight.types.topic_ir_filter_entry._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TopicIRFilterList:
+def _deserialize_json(data: list) -> TopicIRFilterList:
     import capo_quicksight.types.topic_ir_filter_entry
 
     out: TopicIRFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.topic_ir_filter_entry.deserialize_json(item))
+        out.append(capo_quicksight.types.topic_ir_filter_entry._deserialize_json(item))
     return out

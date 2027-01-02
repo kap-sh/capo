@@ -11,7 +11,7 @@ AwsEcsTaskDefinitionContainerDefinitionsMountPointsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEcsTaskDefinitionContainerDefinitionsMountPointsList,
 ) -> list:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_details
@@ -19,14 +19,14 @@ def serialize_json(
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_details.serialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_details._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: list,
 ) -> AwsEcsTaskDefinitionContainerDefinitionsMountPointsList:
     import capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_details
@@ -36,7 +36,7 @@ def deserialize_json(
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_details.deserialize_json(
+            capo_securityhub.types.aws_ecs_task_definition_container_definitions_mount_points_details._deserialize_json(
                 item
             )
         )

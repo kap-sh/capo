@@ -28,7 +28,7 @@ ContextDefinition: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ContextDefinition) -> dict:
+def _serialize_aws_json_1_0(value: ContextDefinition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ContextDefinition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: ContextDefinition) -> dict:
         import capo_verifiedpermissions.types.context_map
 
         return {
-            "contextMap": capo_verifiedpermissions.types.context_map.serialize_aws_json_1_0(
+            "contextMap": capo_verifiedpermissions.types.context_map._serialize_aws_json_1_0(
                 value["contextMap"]
             )
         }
@@ -47,12 +47,12 @@ def serialize_aws_json_1_0(value: ContextDefinition) -> dict:
         raise SerializationError("ContextDefinition: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> ContextDefinition:
+def _deserialize_aws_json_1_0(data: dict) -> ContextDefinition:
     if data.get("contextMap") is not None:
         import capo_verifiedpermissions.types.context_map
 
         return {
-            "contextMap": capo_verifiedpermissions.types.context_map.deserialize_aws_json_1_0(
+            "contextMap": capo_verifiedpermissions.types.context_map._deserialize_aws_json_1_0(
                 data["contextMap"]
             )
         }
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_0(data: dict) -> ContextDefinition:
         raise DeserializationError("ContextDefinition: no recognized variant key")
 
 
-def redact_sensitive(value: ContextDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: ContextDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contextMap" in value:
         out["contextMap"] = "*** Sensitive Data Redacted ***"

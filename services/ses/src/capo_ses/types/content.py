@@ -17,7 +17,7 @@ class Content(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(value: Content, pairs: list[tuple[str, str]], prefix: str) -> None:
+def _serialize_query(value: Content, pairs: list[tuple[str, str]], prefix: str) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     pairs.append((f"{key_prefix}Data", str(value["data"])))
     if "charset" in value:

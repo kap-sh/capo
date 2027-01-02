@@ -9,9 +9,9 @@ VirtualGatewayCertificateAuthorityArns: TypeAlias = list["capo_app_mesh.types.ar
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualGatewayCertificateAuthorityArns) -> list:
+def _serialize_json(value: VirtualGatewayCertificateAuthorityArns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> VirtualGatewayCertificateAuthorityArns:
+def _deserialize_json(data: list) -> VirtualGatewayCertificateAuthorityArns:
     return [item for item in data if item is not None]

@@ -41,13 +41,13 @@ class RegisteredUserEmbeddingExperienceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisteredUserEmbeddingExperienceConfiguration) -> dict:
+def _serialize_json(value: RegisteredUserEmbeddingExperienceConfiguration) -> dict:
     out: dict = {}
     if "dashboard" in value:
         import capo_quicksight.types.registered_user_dashboard_embedding_configuration
 
         out["Dashboard"] = (
-            capo_quicksight.types.registered_user_dashboard_embedding_configuration.serialize_json(
+            capo_quicksight.types.registered_user_dashboard_embedding_configuration._serialize_json(
                 value["dashboard"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: RegisteredUserEmbeddingExperienceConfiguration) -> dic
         import capo_quicksight.types.registered_user_quick_sight_console_embedding_configuration
 
         out["QuickSightConsole"] = (
-            capo_quicksight.types.registered_user_quick_sight_console_embedding_configuration.serialize_json(
+            capo_quicksight.types.registered_user_quick_sight_console_embedding_configuration._serialize_json(
                 value["quick_sight_console"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: RegisteredUserEmbeddingExperienceConfiguration) -> dic
         import capo_quicksight.types.registered_user_q_search_bar_embedding_configuration
 
         out["QSearchBar"] = (
-            capo_quicksight.types.registered_user_q_search_bar_embedding_configuration.serialize_json(
+            capo_quicksight.types.registered_user_q_search_bar_embedding_configuration._serialize_json(
                 value["q_search_bar"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: RegisteredUserEmbeddingExperienceConfiguration) -> dic
         import capo_quicksight.types.registered_user_dashboard_visual_embedding_configuration
 
         out["DashboardVisual"] = (
-            capo_quicksight.types.registered_user_dashboard_visual_embedding_configuration.serialize_json(
+            capo_quicksight.types.registered_user_dashboard_visual_embedding_configuration._serialize_json(
                 value["dashboard_visual"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: RegisteredUserEmbeddingExperienceConfiguration) -> dic
         import capo_quicksight.types.registered_user_generative_qn_a_embedding_configuration
 
         out["GenerativeQnA"] = (
-            capo_quicksight.types.registered_user_generative_qn_a_embedding_configuration.serialize_json(
+            capo_quicksight.types.registered_user_generative_qn_a_embedding_configuration._serialize_json(
                 value["generative_qn_a"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_json(value: RegisteredUserEmbeddingExperienceConfiguration) -> dic
         import capo_quicksight.types.registered_user_quick_chat_embedding_configuration
 
         out["QuickChat"] = (
-            capo_quicksight.types.registered_user_quick_chat_embedding_configuration.serialize_json(
+            capo_quicksight.types.registered_user_quick_chat_embedding_configuration._serialize_json(
                 value["quick_chat"]
             )
         )

@@ -20,13 +20,13 @@ class AliasOperations(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AliasOperations) -> dict:
+def _serialize_aws_json_1_1(value: AliasOperations) -> dict:
     out: dict = {}
     if "add" in value:
         import capo_sagemaker.types.pipeline_version_alias_list
 
         out["Add"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_version_alias_list._serialize_aws_json_1_1(
                 value["add"]
             )
         )
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: AliasOperations) -> dict:
         import capo_sagemaker.types.pipeline_version_alias_list
 
         out["Remove"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_version_alias_list._serialize_aws_json_1_1(
                 value["remove"]
             )
         )

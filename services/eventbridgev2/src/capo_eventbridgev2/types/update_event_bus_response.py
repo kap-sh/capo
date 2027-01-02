@@ -39,7 +39,7 @@ class UpdateEventBusResponse(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateEventBusResponse:
+def _deserialize_cbor(data: dict) -> UpdateEventBusResponse:
     out: UpdateEventBusResponse = {}  # type: ignore[typeddict-item]
     if data.get("EventBusArn") is not None:
         out["event_bus_arn"] = data["EventBusArn"]
@@ -51,7 +51,7 @@ def deserialize_cbor(data: dict) -> UpdateEventBusResponse:
         import capo_eventbridgev2.types.encryption_configuration
 
         out["encryption_configuration"] = (
-            capo_eventbridgev2.types.encryption_configuration.deserialize_cbor(
+            capo_eventbridgev2.types.encryption_configuration._deserialize_cbor(
                 data["EncryptionConfiguration"]
             )
         )
@@ -59,14 +59,14 @@ def deserialize_cbor(data: dict) -> UpdateEventBusResponse:
         import capo_eventbridgev2.types.storage_configuration_output
 
         out["storage_configuration"] = (
-            capo_eventbridgev2.types.storage_configuration_output.deserialize_cbor(
+            capo_eventbridgev2.types.storage_configuration_output._deserialize_cbor(
                 data["StorageConfiguration"]
             )
         )
     if data.get("State") is not None:
         import capo_eventbridgev2.types.bus_state
 
-        out["state"] = capo_eventbridgev2.types.bus_state.deserialize_cbor(
+        out["state"] = capo_eventbridgev2.types.bus_state._deserialize_cbor(
             data["State"]
         )
     if data.get("StateReason") is not None:
@@ -74,7 +74,9 @@ def deserialize_cbor(data: dict) -> UpdateEventBusResponse:
     if data.get("LastModifiedTime") is not None:
         import capo_eventbridgev2.types.timestamp
 
-        out["last_modified_time"] = capo_eventbridgev2.types.timestamp.deserialize_cbor(
-            data["LastModifiedTime"]
+        out["last_modified_time"] = (
+            capo_eventbridgev2.types.timestamp._deserialize_cbor(
+                data["LastModifiedTime"]
+            )
         )
     return out

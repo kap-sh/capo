@@ -14,6 +14,6 @@ class GetSpaceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSpaceInput) -> dict:
+def _serialize_json(value: GetSpaceInput) -> dict:
     out: dict = {}
     return out

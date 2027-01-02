@@ -24,7 +24,7 @@ class MedicalAlternative(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalAlternative:
+def _deserialize_json(data: dict) -> MedicalAlternative:
     out: MedicalAlternative = {}  # type: ignore[typeddict-item]
     if data.get("Transcript") is not None:
         out["transcript"] = data["Transcript"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> MedicalAlternative:
         import capo_transcribe_streaming.types.medical_item_list
 
         out["items"] = (
-            capo_transcribe_streaming.types.medical_item_list.deserialize_json(
+            capo_transcribe_streaming.types.medical_item_list._deserialize_json(
                 data["Items"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MedicalAlternative:
         import capo_transcribe_streaming.types.medical_entity_list
 
         out["entities"] = (
-            capo_transcribe_streaming.types.medical_entity_list.deserialize_json(
+            capo_transcribe_streaming.types.medical_entity_list._deserialize_json(
                 data["Entities"]
             )
         )

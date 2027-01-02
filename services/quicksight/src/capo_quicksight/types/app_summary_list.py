@@ -9,12 +9,12 @@ AppSummaryList: TypeAlias = list["capo_quicksight.types.app_summary.AppSummary"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppSummaryList:
+def _deserialize_json(data: list) -> AppSummaryList:
     import capo_quicksight.types.app_summary
 
     out: AppSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.app_summary.deserialize_json(item))
+        out.append(capo_quicksight.types.app_summary._deserialize_json(item))
     return out

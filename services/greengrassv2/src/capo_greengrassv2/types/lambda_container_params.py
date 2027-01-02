@@ -27,7 +27,7 @@ class LambdaContainerParams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LambdaContainerParams) -> dict:
+def _serialize_json(value: LambdaContainerParams) -> dict:
     out: dict = {}
     if "memory_size_in_kb" in value:
         out["memorySizeInKB"] = value["memory_size_in_kb"]
@@ -36,13 +36,13 @@ def serialize_json(value: LambdaContainerParams) -> dict:
     if "volumes" in value:
         import capo_greengrassv2.types.lambda_volume_list
 
-        out["volumes"] = capo_greengrassv2.types.lambda_volume_list.serialize_json(
+        out["volumes"] = capo_greengrassv2.types.lambda_volume_list._serialize_json(
             value["volumes"]
         )
     if "devices" in value:
         import capo_greengrassv2.types.lambda_device_list
 
-        out["devices"] = capo_greengrassv2.types.lambda_device_list.serialize_json(
+        out["devices"] = capo_greengrassv2.types.lambda_device_list._serialize_json(
             value["devices"]
         )
     return out

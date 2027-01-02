@@ -18,28 +18,28 @@ class SessionConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionConfig) -> dict:
+def _serialize_json(value: SessionConfig) -> dict:
     out: dict = {}
     import capo_iotsitewise.types.time_in_nanos
 
-    out["sessionStartTimestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["sessionStartTimestamp"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["session_start_timestamp"]
     )
     import capo_iotsitewise.types.time_in_nanos
 
-    out["sessionEndTimestamp"] = capo_iotsitewise.types.time_in_nanos.serialize_json(
+    out["sessionEndTimestamp"] = capo_iotsitewise.types.time_in_nanos._serialize_json(
         value["session_end_timestamp"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> SessionConfig:
+def _deserialize_json(data: dict) -> SessionConfig:
     out: SessionConfig = {}  # type: ignore[typeddict-item]
     if data.get("sessionStartTimestamp") is not None:
         import capo_iotsitewise.types.time_in_nanos
 
         out["session_start_timestamp"] = (
-            capo_iotsitewise.types.time_in_nanos.deserialize_json(
+            capo_iotsitewise.types.time_in_nanos._deserialize_json(
                 data["sessionStartTimestamp"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> SessionConfig:
         import capo_iotsitewise.types.time_in_nanos
 
         out["session_end_timestamp"] = (
-            capo_iotsitewise.types.time_in_nanos.deserialize_json(
+            capo_iotsitewise.types.time_in_nanos._deserialize_json(
                 data["sessionEndTimestamp"]
             )
         )

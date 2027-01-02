@@ -16,13 +16,13 @@ class DeactivateSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeactivateSubscriptionOutput:
+def _deserialize_json(data: dict) -> DeactivateSubscriptionOutput:
     out: DeactivateSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:
         import capo_connecthealth.types.subscription_description
 
         out["subscription"] = (
-            capo_connecthealth.types.subscription_description.deserialize_json(
+            capo_connecthealth.types.subscription_description._deserialize_json(
                 data["subscription"]
             )
         )

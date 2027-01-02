@@ -24,7 +24,7 @@ class CreateMountSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMountSessionResponse:
+def _deserialize_json(data: dict) -> CreateMountSessionResponse:
     out: CreateMountSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("FileSystemId") is not None:
         out["file_system_id"] = data["FileSystemId"]
@@ -33,18 +33,18 @@ def deserialize_json(data: dict) -> CreateMountSessionResponse:
     if data.get("Endpoints") is not None:
         import capo_efs.types.mount_session_endpoints
 
-        out["endpoints"] = capo_efs.types.mount_session_endpoints.deserialize_json(
+        out["endpoints"] = capo_efs.types.mount_session_endpoints._deserialize_json(
             data["Endpoints"]
         )
     return out
 
 
-def redact_sensitive(value: CreateMountSessionResponse) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMountSessionResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "endpoints" in value:
         import capo_efs.types.mount_session_endpoints
 
-        out["endpoints"] = capo_efs.types.mount_session_endpoints.redact_sensitive(
+        out["endpoints"] = capo_efs.types.mount_session_endpoints._redact_sensitive(
             value["endpoints"]
         )
     return out

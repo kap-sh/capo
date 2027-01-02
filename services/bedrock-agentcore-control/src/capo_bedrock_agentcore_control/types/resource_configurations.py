@@ -11,20 +11,20 @@ ResourceConfigurations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceConfigurations) -> list:
+def _serialize_json(value: ResourceConfigurations) -> list:
     import capo_bedrock_agentcore_control.types.resource_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.resource_configuration.serialize_json(
+            capo_bedrock_agentcore_control.types.resource_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> ResourceConfigurations:
+def _deserialize_json(data: list) -> ResourceConfigurations:
     import capo_bedrock_agentcore_control.types.resource_configuration
 
     out: ResourceConfigurations = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> ResourceConfigurations:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.resource_configuration.deserialize_json(
+            capo_bedrock_agentcore_control.types.resource_configuration._deserialize_json(
                 item
             )
         )

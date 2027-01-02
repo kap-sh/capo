@@ -14,12 +14,12 @@ class ListBatchJobRestartPointsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListBatchJobRestartPointsResponse:
+def _deserialize_json(data: dict) -> ListBatchJobRestartPointsResponse:
     out: ListBatchJobRestartPointsResponse = {}  # type: ignore[typeddict-item]
     if data.get("batchJobSteps") is not None:
         import capo_m2.types.batch_job_step_list
 
-        out["batch_job_steps"] = capo_m2.types.batch_job_step_list.deserialize_json(
+        out["batch_job_steps"] = capo_m2.types.batch_job_step_list._deserialize_json(
             data["batchJobSteps"]
         )
     return out

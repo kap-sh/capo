@@ -19,14 +19,14 @@ class GetTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTableRequest) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     if "table_properties" in value:
         import capo_bcm_data_exports.types.table_properties
 
         out["TableProperties"] = (
-            capo_bcm_data_exports.types.table_properties.serialize_aws_json_1_1(
+            capo_bcm_data_exports.types.table_properties._serialize_aws_json_1_1(
                 value["table_properties"]
             )
         )

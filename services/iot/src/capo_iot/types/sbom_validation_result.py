@@ -9,9 +9,9 @@ SbomValidationResult: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SbomValidationResult) -> str:
+def _serialize_json(value: SbomValidationResult) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SbomValidationResult:
+def _deserialize_json(data: str) -> SbomValidationResult:
     return cast(SbomValidationResult, data)

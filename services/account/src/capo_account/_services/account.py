@@ -199,7 +199,7 @@ class AccountClient:
         self.primary_email_resource = PrimaryEmailResource(self)
         self.region_opt_resource = RegionOptResource(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AccountClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -274,9 +274,9 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.put_account_name_request
 
-            return capo_account.types.put_account_name_request.redact_sensitive(input_)
+            return capo_account.types.put_account_name_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutAccountName", redact_input=_redact_input),
         )
@@ -332,11 +332,13 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.get_account_information_response
 
-            return capo_account.types.get_account_information_response.redact_sensitive(
-                output
+            return (
+                capo_account.types.get_account_information_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAccountInformation", redact_output=_redact_output),
         )
@@ -398,11 +400,11 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.put_alternate_contact_request
 
-            return capo_account.types.put_alternate_contact_request.redact_sensitive(
+            return capo_account.types.put_alternate_contact_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutAlternateContact", redact_input=_redact_input),
         )
@@ -467,11 +469,11 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.get_alternate_contact_response
 
-            return capo_account.types.get_alternate_contact_response.redact_sensitive(
+            return capo_account.types.get_alternate_contact_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetAlternateContact", redact_output=_redact_output),
         )
@@ -523,7 +525,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteAlternateContact")
         )
         input_: capo_account.types.delete_alternate_contact_request.DeleteAlternateContactRequest = {
@@ -575,7 +577,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGovCloudAccountInformation")
         )
         input_: capo_account.types.get_gov_cloud_account_information_request.GetGovCloudAccountInformationRequest = {}
@@ -628,11 +630,11 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.put_contact_information_request
 
-            return capo_account.types.put_contact_information_request.redact_sensitive(
+            return capo_account.types.put_contact_information_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutContactInformation", redact_input=_redact_input),
         )
@@ -689,11 +691,13 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.get_contact_information_response
 
-            return capo_account.types.get_contact_information_response.redact_sensitive(
-                output
+            return (
+                capo_account.types.get_contact_information_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetContactInformation", redact_output=_redact_output),
         )
@@ -752,11 +756,13 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.delete_mpa_configuration_request
 
-            return capo_account.types.delete_mpa_configuration_request.redact_sensitive(
-                input_
+            return (
+                capo_account.types.delete_mpa_configuration_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DeleteMpaConfiguration", redact_input=_redact_input),
         )
@@ -803,7 +809,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMpaConfiguration")
         )
         input_: capo_account.types.get_mpa_configuration_request.GetMpaConfigurationRequest = {}
@@ -865,11 +871,11 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.put_mpa_configuration_request
 
-            return capo_account.types.put_mpa_configuration_request.redact_sensitive(
+            return capo_account.types.put_mpa_configuration_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutMpaConfiguration", redact_input=_redact_input),
         )
@@ -926,7 +932,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SendPhoneNumberVerification")
         )
         input_: capo_account.types.send_phone_number_verification_request.SendPhoneNumberVerificationRequest = {}
@@ -983,11 +989,11 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.verify_phone_number_request
 
-            return capo_account.types.verify_phone_number_request.redact_sensitive(
+            return capo_account.types.verify_phone_number_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("VerifyPhoneNumber", redact_input=_redact_input),
         )
@@ -1053,13 +1059,11 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.accept_primary_email_update_request
 
-            return (
-                capo_account.types.accept_primary_email_update_request.redact_sensitive(
-                    input_
-                )
+            return capo_account.types.accept_primary_email_update_request._redact_sensitive(
+                input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("AcceptPrimaryEmailUpdate", redact_input=_redact_input),
         )
@@ -1119,11 +1123,11 @@ class AccountClient:
         ) -> dict[str, Any]:
             import capo_account.types.get_primary_email_response
 
-            return capo_account.types.get_primary_email_response.redact_sensitive(
+            return capo_account.types.get_primary_email_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPrimaryEmail", redact_output=_redact_output),
         )
@@ -1173,7 +1177,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPrimaryEmailUpdateStatus")
         )
         input_: capo_account.types.get_primary_email_update_status_request.GetPrimaryEmailUpdateStatusRequest = {}
@@ -1231,12 +1235,12 @@ class AccountClient:
             import capo_account.types.start_primary_email_update_request
 
             return (
-                capo_account.types.start_primary_email_update_request.redact_sensitive(
+                capo_account.types.start_primary_email_update_request._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("StartPrimaryEmailUpdate", redact_input=_redact_input),
         )
@@ -1288,7 +1292,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisableRegion")
         )
         input_: capo_account.types.disable_region_request.DisableRegionRequest = {
@@ -1339,7 +1343,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("EnableRegion")
         )
         input_: capo_account.types.enable_region_request.EnableRegionRequest = {
@@ -1391,7 +1395,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegionOptStatus")
         )
         input_: capo_account.types.get_region_opt_status_request.GetRegionOptStatusRequest = {
@@ -1449,7 +1453,7 @@ class AccountClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegions")
         )
         input_: capo_account.types.list_regions_request.ListRegionsRequest = {}

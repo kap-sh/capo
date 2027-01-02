@@ -29,7 +29,7 @@ class KnowledgeBaseDocumentDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KnowledgeBaseDocumentDetail:
+def _deserialize_json(data: dict) -> KnowledgeBaseDocumentDetail:
     out: KnowledgeBaseDocumentDetail = {}  # type: ignore[typeddict-item]
     if data.get("knowledgeBaseId") is not None:
         out["knowledge_base_id"] = data["knowledgeBaseId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseDocumentDetail:
     if data.get("status") is not None:
         import capo_bedrock_agent.types.document_status
 
-        out["status"] = capo_bedrock_agent.types.document_status.deserialize_json(
+        out["status"] = capo_bedrock_agent.types.document_status._deserialize_json(
             data["status"]
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseDocumentDetail:
         import capo_bedrock_agent.types.document_identifier
 
         out["identifier"] = (
-            capo_bedrock_agent.types.document_identifier.deserialize_json(
+            capo_bedrock_agent.types.document_identifier._deserialize_json(
                 data["identifier"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> KnowledgeBaseDocumentDetail:
     if data.get("updatedAt") is not None:
         import capo_bedrock_agent.types.date_timestamp
 
-        out["updated_at"] = capo_bedrock_agent.types.date_timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock_agent.types.date_timestamp._deserialize_json(
             data["updatedAt"]
         )
     return out

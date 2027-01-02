@@ -43,14 +43,14 @@ class ScanResults(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ScanResults:
+def _deserialize_ec2_query(el: Element) -> ScanResults:
     out: ScanResults = {}  # type: ignore[typeddict-item]
     child_highest_finding_severity_label = el.find("highestFindingSeverityLabel")
     if child_highest_finding_severity_label is not None:
         import capo_ec2.types.severity_label
 
         out["highest_finding_severity_label"] = (
-            capo_ec2.types.severity_label.deserialize_ec2_query(
+            capo_ec2.types.severity_label._deserialize_ec2_query(
                 child_highest_finding_severity_label
             )
         )
@@ -59,7 +59,7 @@ def deserialize_ec2_query(el: Element) -> ScanResults:
         import capo_ec2.types.millisecond_date_time
 
         out["finding_scan_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_finding_scan_date
             )
         )
@@ -68,7 +68,7 @@ def deserialize_ec2_query(el: Element) -> ScanResults:
         import capo_ec2.types.millisecond_date_time
 
         out["informational_fix_available_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_informational_fix_available_since
             )
         )
@@ -77,7 +77,7 @@ def deserialize_ec2_query(el: Element) -> ScanResults:
         import capo_ec2.types.millisecond_date_time
 
         out["low_fix_available_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_low_fix_available_since
             )
         )
@@ -86,7 +86,7 @@ def deserialize_ec2_query(el: Element) -> ScanResults:
         import capo_ec2.types.millisecond_date_time
 
         out["medium_fix_available_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_medium_fix_available_since
             )
         )
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> ScanResults:
         import capo_ec2.types.millisecond_date_time
 
         out["high_fix_available_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_high_fix_available_since
             )
         )
@@ -104,7 +104,7 @@ def deserialize_ec2_query(el: Element) -> ScanResults:
         import capo_ec2.types.millisecond_date_time
 
         out["critical_fix_available_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_critical_fix_available_since
             )
         )

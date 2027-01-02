@@ -29,7 +29,7 @@ class DeploymentResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeploymentResult) -> dict:
+def _serialize_json(value: DeploymentResult) -> dict:
     out: dict = {}
     if "deployment_name" in value:
         out["DeploymentName"] = value["deployment_name"]
@@ -40,20 +40,22 @@ def serialize_json(value: DeploymentResult) -> dict:
     if "deployment_start_time" in value:
         import capo_sagemaker_edge.types.timestamp
 
-        out["DeploymentStartTime"] = capo_sagemaker_edge.types.timestamp.serialize_json(
-            value["deployment_start_time"]
+        out["DeploymentStartTime"] = (
+            capo_sagemaker_edge.types.timestamp._serialize_json(
+                value["deployment_start_time"]
+            )
         )
     if "deployment_end_time" in value:
         import capo_sagemaker_edge.types.timestamp
 
-        out["DeploymentEndTime"] = capo_sagemaker_edge.types.timestamp.serialize_json(
+        out["DeploymentEndTime"] = capo_sagemaker_edge.types.timestamp._serialize_json(
             value["deployment_end_time"]
         )
     if "deployment_models" in value:
         import capo_sagemaker_edge.types.deployment_models
 
         out["DeploymentModels"] = (
-            capo_sagemaker_edge.types.deployment_models.serialize_json(
+            capo_sagemaker_edge.types.deployment_models._serialize_json(
                 value["deployment_models"]
             )
         )

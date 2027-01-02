@@ -20,7 +20,7 @@ class HPOResourceConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HPOResourceConfig) -> dict:
+def _serialize_aws_json_1_1(value: HPOResourceConfig) -> dict:
     out: dict = {}
     if "max_number_of_training_jobs" in value:
         out["maxNumberOfTrainingJobs"] = value["max_number_of_training_jobs"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: HPOResourceConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HPOResourceConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HPOResourceConfig:
     out: HPOResourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("maxNumberOfTrainingJobs") is not None:
         out["max_number_of_training_jobs"] = data["maxNumberOfTrainingJobs"]

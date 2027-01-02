@@ -22,7 +22,7 @@ class StartDirectoryListingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartDirectoryListingRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartDirectoryListingRequest) -> dict:
     out: dict = {}
     out["ConnectorId"] = value["connector_id"]
     out["RemoteDirectoryPath"] = value["remote_directory_path"]

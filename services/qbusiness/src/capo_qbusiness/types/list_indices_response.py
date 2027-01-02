@@ -17,12 +17,12 @@ class ListIndicesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListIndicesResponse:
+def _deserialize_json(data: dict) -> ListIndicesResponse:
     out: ListIndicesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("indices") is not None:
         import capo_qbusiness.types.indices
 
-        out["indices"] = capo_qbusiness.types.indices.deserialize_json(data["indices"])
+        out["indices"] = capo_qbusiness.types.indices._deserialize_json(data["indices"])
     return out

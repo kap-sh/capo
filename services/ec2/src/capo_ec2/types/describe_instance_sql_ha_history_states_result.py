@@ -21,14 +21,14 @@ class DescribeInstanceSqlHaHistoryStatesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeInstanceSqlHaHistoryStatesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeInstanceSqlHaHistoryStatesResult:
     out: DescribeInstanceSqlHaHistoryStatesResult = {}  # type: ignore[typeddict-item]
     child_instances = el.find("instanceSet")
     if child_instances is not None:
         import capo_ec2.types.registered_instance_list
 
         out["instances"] = (
-            capo_ec2.types.registered_instance_list.deserialize_ec2_query(
+            capo_ec2.types.registered_instance_list._deserialize_ec2_query(
                 child_instances
             )
         )

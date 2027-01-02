@@ -18,28 +18,28 @@ class CalculatedSpend(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CalculatedSpend) -> dict:
+def _serialize_aws_json_1_1(value: CalculatedSpend) -> dict:
     out: dict = {}
     import capo_budgets.types.spend
 
-    out["ActualSpend"] = capo_budgets.types.spend.serialize_aws_json_1_1(
+    out["ActualSpend"] = capo_budgets.types.spend._serialize_aws_json_1_1(
         value["actual_spend"]
     )
     if "forecasted_spend" in value:
         import capo_budgets.types.spend
 
-        out["ForecastedSpend"] = capo_budgets.types.spend.serialize_aws_json_1_1(
+        out["ForecastedSpend"] = capo_budgets.types.spend._serialize_aws_json_1_1(
             value["forecasted_spend"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CalculatedSpend:
+def _deserialize_aws_json_1_1(data: dict) -> CalculatedSpend:
     out: CalculatedSpend = {}  # type: ignore[typeddict-item]
     if data.get("ActualSpend") is not None:
         import capo_budgets.types.spend
 
-        out["actual_spend"] = capo_budgets.types.spend.deserialize_aws_json_1_1(
+        out["actual_spend"] = capo_budgets.types.spend._deserialize_aws_json_1_1(
             data["ActualSpend"]
         )
     else:
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> CalculatedSpend:
     if data.get("ForecastedSpend") is not None:
         import capo_budgets.types.spend
 
-        out["forecasted_spend"] = capo_budgets.types.spend.deserialize_aws_json_1_1(
+        out["forecasted_spend"] = capo_budgets.types.spend._deserialize_aws_json_1_1(
             data["ForecastedSpend"]
         )
     return out

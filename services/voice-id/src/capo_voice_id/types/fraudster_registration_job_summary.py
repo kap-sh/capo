@@ -36,7 +36,7 @@ class FraudsterRegistrationJobSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FraudsterRegistrationJobSummary:
+def _deserialize_aws_json_1_0(data: dict) -> FraudsterRegistrationJobSummary:
     out: FraudsterRegistrationJobSummary = {}  # type: ignore[typeddict-item]
     if data.get("JobName") is not None:
         out["job_name"] = data["JobName"]
@@ -49,33 +49,35 @@ def deserialize_aws_json_1_0(data: dict) -> FraudsterRegistrationJobSummary:
     if data.get("CreatedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["created_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     if data.get("EndedAt") is not None:
         import capo_voice_id.types.timestamp
 
-        out["ended_at"] = capo_voice_id.types.timestamp.deserialize_aws_json_1_0(
+        out["ended_at"] = capo_voice_id.types.timestamp._deserialize_aws_json_1_0(
             data["EndedAt"]
         )
     if data.get("FailureDetails") is not None:
         import capo_voice_id.types.failure_details
 
         out["failure_details"] = (
-            capo_voice_id.types.failure_details.deserialize_aws_json_1_0(
+            capo_voice_id.types.failure_details._deserialize_aws_json_1_0(
                 data["FailureDetails"]
             )
         )
     if data.get("JobProgress") is not None:
         import capo_voice_id.types.job_progress
 
-        out["job_progress"] = capo_voice_id.types.job_progress.deserialize_aws_json_1_0(
-            data["JobProgress"]
+        out["job_progress"] = (
+            capo_voice_id.types.job_progress._deserialize_aws_json_1_0(
+                data["JobProgress"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: FraudsterRegistrationJobSummary) -> dict[str, Any]:
+def _redact_sensitive(value: FraudsterRegistrationJobSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_name" in value:
         out["job_name"] = "*** Sensitive Data Redacted ***"

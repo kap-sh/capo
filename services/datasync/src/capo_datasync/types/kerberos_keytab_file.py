@@ -7,10 +7,10 @@ KerberosKeytabFile: TypeAlias = bytes
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: KerberosKeytabFile) -> str:
+def _serialize_aws_json_1_1(value: KerberosKeytabFile) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: KerberosKeytabFile) -> KerberosKeytabFile:
+def _serialize_cbor(value: KerberosKeytabFile) -> KerberosKeytabFile:
     return value

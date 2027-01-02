@@ -17,6 +17,6 @@ class ListFoundationModelAgreementOffersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListFoundationModelAgreementOffersRequest) -> dict:
+def _serialize_json(value: ListFoundationModelAgreementOffersRequest) -> dict:
     out: dict = {}
     return out

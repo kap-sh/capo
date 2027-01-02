@@ -19,7 +19,7 @@ class HierarchyGroupCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HierarchyGroupCondition) -> dict:
+def _serialize_json(value: HierarchyGroupCondition) -> dict:
     out: dict = {}
     if "value" in value:
         out["Value"] = value["value"]
@@ -27,7 +27,7 @@ def serialize_json(value: HierarchyGroupCondition) -> dict:
         import capo_connect.types.hierarchy_group_match_type
 
         out["HierarchyGroupMatchType"] = (
-            capo_connect.types.hierarchy_group_match_type.serialize_json(
+            capo_connect.types.hierarchy_group_match_type._serialize_json(
                 value["hierarchy_group_match_type"]
             )
         )

@@ -35,18 +35,18 @@ class ContactDataRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactDataRequest) -> dict:
+def _serialize_json(value: ContactDataRequest) -> dict:
     out: dict = {}
     if "system_endpoint" in value:
         import capo_connect.types.endpoint
 
-        out["SystemEndpoint"] = capo_connect.types.endpoint.serialize_json(
+        out["SystemEndpoint"] = capo_connect.types.endpoint._serialize_json(
             value["system_endpoint"]
         )
     if "customer_endpoint" in value:
         import capo_connect.types.endpoint
 
-        out["CustomerEndpoint"] = capo_connect.types.endpoint.serialize_json(
+        out["CustomerEndpoint"] = capo_connect.types.endpoint._serialize_json(
             value["customer_endpoint"]
         )
     if "request_identifier" in value:
@@ -56,17 +56,17 @@ def serialize_json(value: ContactDataRequest) -> dict:
     if "attributes" in value:
         import capo_connect.types.attributes
 
-        out["Attributes"] = capo_connect.types.attributes.serialize_json(
+        out["Attributes"] = capo_connect.types.attributes._serialize_json(
             value["attributes"]
         )
     if "campaign" in value:
         import capo_connect.types.campaign
 
-        out["Campaign"] = capo_connect.types.campaign.serialize_json(value["campaign"])
+        out["Campaign"] = capo_connect.types.campaign._serialize_json(value["campaign"])
     if "outbound_strategy" in value:
         import capo_connect.types.outbound_strategy
 
-        out["OutboundStrategy"] = capo_connect.types.outbound_strategy.serialize_json(
+        out["OutboundStrategy"] = capo_connect.types.outbound_strategy._serialize_json(
             value["outbound_strategy"]
         )
     return out

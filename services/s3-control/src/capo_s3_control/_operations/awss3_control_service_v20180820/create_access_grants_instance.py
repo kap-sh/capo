@@ -45,7 +45,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_grants_instance_result.CreateAccessGrantsInstanceResult:
-    out: capo_s3_control.types.create_access_grants_instance_result.CreateAccessGrantsInstanceResult = capo_s3_control.types.create_access_grants_instance_result.deserialize_xml(
+    out: capo_s3_control.types.create_access_grants_instance_result.CreateAccessGrantsInstanceResult = capo_s3_control.types.create_access_grants_instance_result._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -54,7 +54,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_s3_control.types.create_access_grants_instance_result.CreateAccessGrantsInstanceResult:
-    out: capo_s3_control.types.create_access_grants_instance_result.CreateAccessGrantsInstanceResult = capo_s3_control.types.create_access_grants_instance_result.deserialize_xml(
+    out: capo_s3_control.types.create_access_grants_instance_result.CreateAccessGrantsInstanceResult = capo_s3_control.types.create_access_grants_instance_result._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -119,7 +119,7 @@ def build_request(
     if "identity_center_arn" in input_:
         SubElement(root, "IdentityCenterArn").text = input_["identity_center_arn"]
     if "tags" in input_:
-        capo_s3_control.types.tag_list.serialize_xml(input_["tags"], root, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     capo_s3_control._content_md5.set_content_md5(headers, body)

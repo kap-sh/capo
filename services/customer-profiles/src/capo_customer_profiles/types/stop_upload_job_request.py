@@ -16,6 +16,6 @@ class StopUploadJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopUploadJobRequest) -> dict:
+def _serialize_json(value: StopUploadJobRequest) -> dict:
     out: dict = {}
     return out

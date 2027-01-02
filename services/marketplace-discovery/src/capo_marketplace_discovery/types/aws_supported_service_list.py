@@ -11,7 +11,7 @@ AwsSupportedServiceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AwsSupportedServiceList:
+def _deserialize_json(data: list) -> AwsSupportedServiceList:
     import capo_marketplace_discovery.types.aws_supported_service
 
     out: AwsSupportedServiceList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> AwsSupportedServiceList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.aws_supported_service.deserialize_json(
+            capo_marketplace_discovery.types.aws_supported_service._deserialize_json(
                 item
             )
         )

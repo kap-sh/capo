@@ -16,13 +16,13 @@ class UpdateSecurityHubV2Request(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSecurityHubV2Request) -> dict:
+def _serialize_json(value: UpdateSecurityHubV2Request) -> dict:
     out: dict = {}
     if "security_hub_plan" in value:
         import capo_securityhub.types.security_hub_plan
 
         out["SecurityHubPlan"] = (
-            capo_securityhub.types.security_hub_plan.serialize_json(
+            capo_securityhub.types.security_hub_plan._serialize_json(
                 value["security_hub_plan"]
             )
         )

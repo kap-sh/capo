@@ -16,7 +16,7 @@ class GetIndexResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetIndexResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetIndexResponse:
     out: GetIndexResponse = {}  # type: ignore[typeddict-item]
     if data.get("indexSchema") is not None:
         out["index_schema"] = data["indexSchema"]

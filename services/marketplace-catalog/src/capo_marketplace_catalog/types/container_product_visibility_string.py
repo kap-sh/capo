@@ -11,9 +11,9 @@ ContainerProductVisibilityString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerProductVisibilityString) -> str:
+def _serialize_json(value: ContainerProductVisibilityString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ContainerProductVisibilityString:
+def _deserialize_json(data: str) -> ContainerProductVisibilityString:
     return cast(ContainerProductVisibilityString, data)

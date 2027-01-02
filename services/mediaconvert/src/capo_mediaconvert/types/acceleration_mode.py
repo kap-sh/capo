@@ -11,9 +11,9 @@ AccelerationMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AccelerationMode) -> str:
+def _serialize_json(value: AccelerationMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AccelerationMode:
+def _deserialize_json(data: str) -> AccelerationMode:
     return cast(AccelerationMode, data)

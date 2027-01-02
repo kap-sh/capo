@@ -29,7 +29,7 @@ class UpdateTrainingPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateTrainingPlanResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateTrainingPlanResponse:
     out: UpdateTrainingPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("TrainingPlanArn") is not None:
         out["training_plan_arn"] = data["TrainingPlanArn"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateTrainingPlanResponse:
         import capo_sagemaker.types.training_plan_status
 
         out["status"] = (
-            capo_sagemaker.types.training_plan_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_plan_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateTrainingPlanResponse:
         import capo_sagemaker.types.sage_maker_resource_names
 
         out["target_resources"] = (
-            capo_sagemaker.types.sage_maker_resource_names.deserialize_aws_json_1_1(
+            capo_sagemaker.types.sage_maker_resource_names._deserialize_aws_json_1_1(
                 data["TargetResources"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateTrainingPlanResponse:
         import capo_sagemaker.types.resource_associations
 
         out["resource_associations"] = (
-            capo_sagemaker.types.resource_associations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_associations._deserialize_aws_json_1_1(
                 data["ResourceAssociations"]
             )
         )

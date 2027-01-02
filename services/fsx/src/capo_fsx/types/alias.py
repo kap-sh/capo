@@ -17,14 +17,14 @@ class Alias(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Alias:
+def _deserialize_aws_json_1_1(data: dict) -> Alias:
     out: Alias = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Lifecycle") is not None:
         import capo_fsx.types.alias_lifecycle
 
-        out["lifecycle"] = capo_fsx.types.alias_lifecycle.deserialize_aws_json_1_1(
+        out["lifecycle"] = capo_fsx.types.alias_lifecycle._deserialize_aws_json_1_1(
             data["Lifecycle"]
         )
     return out

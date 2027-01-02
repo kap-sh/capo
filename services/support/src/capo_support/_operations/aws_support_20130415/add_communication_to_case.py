@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AttachmentSetExpired":
-            raise capo_support.errors.attachment_set_expired.AttachmentSetExpired.from_aws_json_1_1(
+            raise capo_support.errors.attachment_set_expired.AttachmentSetExpired._from_aws_json_1_1(
                 data, message, response=response
             )
         case "AttachmentSetIdNotFound":
-            raise capo_support.errors.attachment_set_id_not_found.AttachmentSetIdNotFound.from_aws_json_1_1(
+            raise capo_support.errors.attachment_set_id_not_found.AttachmentSetIdNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "CaseIdNotFound":
-            raise capo_support.errors.case_id_not_found.CaseIdNotFound.from_aws_json_1_1(
+            raise capo_support.errors.case_id_not_found.CaseIdNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DryRunOperationException":
-            raise capo_support.errors.dry_run_operation_exception.DryRunOperationException.from_aws_json_1_1(
+            raise capo_support.errors.dry_run_operation_exception.DryRunOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_support.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_support.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_response(
 ) -> (
     capo_support.types.add_communication_to_case_response.AddCommunicationToCaseResponse
 ):
-    out: capo_support.types.add_communication_to_case_response.AddCommunicationToCaseResponse = capo_support.types.add_communication_to_case_response.deserialize_aws_json_1_1(
+    out: capo_support.types.add_communication_to_case_response.AddCommunicationToCaseResponse = capo_support.types.add_communication_to_case_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -74,7 +74,7 @@ async def async_handle_response(
 ) -> (
     capo_support.types.add_communication_to_case_response.AddCommunicationToCaseResponse
 ):
-    out: capo_support.types.add_communication_to_case_response.AddCommunicationToCaseResponse = capo_support.types.add_communication_to_case_response.deserialize_aws_json_1_1(
+    out: capo_support.types.add_communication_to_case_response.AddCommunicationToCaseResponse = capo_support.types.add_communication_to_case_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSSupport_20130415.AddCommunicationToCase"
     body: bytes | None = json.dumps(
-        capo_support.types.add_communication_to_case_request.serialize_aws_json_1_1(
+        capo_support.types.add_communication_to_case_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -46,23 +46,23 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "InvalidVPCId":
-            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId.from_xml(
+            raise capo_route_53.errors.invalid_vpc_id.InvalidVPCId._from_xml(
                 error_el, message, response=response
             )
         case "LastVPCAssociation":
-            raise capo_route_53.errors.last_vpc_association.LastVPCAssociation.from_xml(
+            raise capo_route_53.errors.last_vpc_association.LastVPCAssociation._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchHostedZone":
-            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone.from_xml(
+            raise capo_route_53.errors.no_such_hosted_zone.NoSuchHostedZone._from_xml(
                 error_el, message, response=response
             )
         case "VPCAssociationNotFound":
-            raise capo_route_53.errors.vpc_association_not_found.VPCAssociationNotFound.from_xml(
+            raise capo_route_53.errors.vpc_association_not_found.VPCAssociationNotFound._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.disassociate_vpc_from_hosted_zone_response.DisassociateVPCFromHostedZoneResponse:
-    out: capo_route_53.types.disassociate_vpc_from_hosted_zone_response.DisassociateVPCFromHostedZoneResponse = capo_route_53.types.disassociate_vpc_from_hosted_zone_response.deserialize_xml(
+    out: capo_route_53.types.disassociate_vpc_from_hosted_zone_response.DisassociateVPCFromHostedZoneResponse = capo_route_53.types.disassociate_vpc_from_hosted_zone_response._deserialize_xml(
         fromstring(response.read())
     )
     return out
@@ -81,7 +81,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.disassociate_vpc_from_hosted_zone_response.DisassociateVPCFromHostedZoneResponse:
-    out: capo_route_53.types.disassociate_vpc_from_hosted_zone_response.DisassociateVPCFromHostedZoneResponse = capo_route_53.types.disassociate_vpc_from_hosted_zone_response.deserialize_xml(
+    out: capo_route_53.types.disassociate_vpc_from_hosted_zone_response.DisassociateVPCFromHostedZoneResponse = capo_route_53.types.disassociate_vpc_from_hosted_zone_response._deserialize_xml(
         fromstring(await response.aread())
     )
     return out
@@ -141,7 +141,7 @@ def build_request(
 
     root = Element("DisassociateVPCFromHostedZoneRequest")
     if "vpc" in input_:
-        capo_route_53.types.vpc.serialize_xml(input_["vpc"], root, "VPC")
+        capo_route_53.types.vpc._serialize_xml(input_["vpc"], root, "VPC")
     if "comment" in input_:
         SubElement(root, "Comment").text = input_["comment"]
     body: bytes | None = tostring(root)

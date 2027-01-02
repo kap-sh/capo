@@ -51,7 +51,7 @@ class CreateJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateJobOutput) -> dict:
+def _serialize_json(value: CreateJobOutput) -> dict:
     out: dict = {}
     if "key" in value:
         out["Key"] = value["key"]
@@ -61,7 +61,7 @@ def serialize_json(value: CreateJobOutput) -> dict:
         import capo_elastic_transcoder.types.encryption
 
         out["ThumbnailEncryption"] = (
-            capo_elastic_transcoder.types.encryption.serialize_json(
+            capo_elastic_transcoder.types.encryption._serialize_json(
                 value["thumbnail_encryption"]
             )
         )
@@ -74,31 +74,33 @@ def serialize_json(value: CreateJobOutput) -> dict:
     if "watermarks" in value:
         import capo_elastic_transcoder.types.job_watermarks
 
-        out["Watermarks"] = capo_elastic_transcoder.types.job_watermarks.serialize_json(
-            value["watermarks"]
+        out["Watermarks"] = (
+            capo_elastic_transcoder.types.job_watermarks._serialize_json(
+                value["watermarks"]
+            )
         )
     if "album_art" in value:
         import capo_elastic_transcoder.types.job_album_art
 
-        out["AlbumArt"] = capo_elastic_transcoder.types.job_album_art.serialize_json(
+        out["AlbumArt"] = capo_elastic_transcoder.types.job_album_art._serialize_json(
             value["album_art"]
         )
     if "composition" in value:
         import capo_elastic_transcoder.types.composition
 
-        out["Composition"] = capo_elastic_transcoder.types.composition.serialize_json(
+        out["Composition"] = capo_elastic_transcoder.types.composition._serialize_json(
             value["composition"]
         )
     if "captions" in value:
         import capo_elastic_transcoder.types.captions
 
-        out["Captions"] = capo_elastic_transcoder.types.captions.serialize_json(
+        out["Captions"] = capo_elastic_transcoder.types.captions._serialize_json(
             value["captions"]
         )
     if "encryption" in value:
         import capo_elastic_transcoder.types.encryption
 
-        out["Encryption"] = capo_elastic_transcoder.types.encryption.serialize_json(
+        out["Encryption"] = capo_elastic_transcoder.types.encryption._serialize_json(
             value["encryption"]
         )
     return out

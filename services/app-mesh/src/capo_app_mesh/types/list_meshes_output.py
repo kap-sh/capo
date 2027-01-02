@@ -16,12 +16,12 @@ class ListMeshesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMeshesOutput:
+def _deserialize_json(data: dict) -> ListMeshesOutput:
     out: ListMeshesOutput = {}  # type: ignore[typeddict-item]
     if data.get("meshes") is not None:
         import capo_app_mesh.types.mesh_list
 
-        out["meshes"] = capo_app_mesh.types.mesh_list.deserialize_json(data["meshes"])
+        out["meshes"] = capo_app_mesh.types.mesh_list._deserialize_json(data["meshes"])
     else:
         out["meshes"] = []
     if data.get("nextToken") is not None:

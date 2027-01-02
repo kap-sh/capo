@@ -18,7 +18,7 @@ class FilterSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FilterSource:
+def _deserialize_aws_json_1_1(data: dict) -> FilterSource:
     out: FilterSource = {}  # type: ignore[typeddict-item]
     if data.get("BotCategory") is not None:
         out["bot_category"] = data["BotCategory"]

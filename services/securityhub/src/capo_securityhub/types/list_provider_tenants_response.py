@@ -19,13 +19,13 @@ class ListProviderTenantsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProviderTenantsResponse:
+def _deserialize_json(data: dict) -> ListProviderTenantsResponse:
     out: ListProviderTenantsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProviderTenants") is not None:
         import capo_securityhub.types.provider_tenant_summary_list
 
         out["provider_tenants"] = (
-            capo_securityhub.types.provider_tenant_summary_list.deserialize_json(
+            capo_securityhub.types.provider_tenant_summary_list._deserialize_json(
                 data["ProviderTenants"]
             )
         )

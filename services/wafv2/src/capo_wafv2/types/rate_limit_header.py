@@ -17,20 +17,20 @@ class RateLimitHeader(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RateLimitHeader) -> dict:
+def _serialize_aws_json_1_1(value: RateLimitHeader) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_wafv2.types.text_transformations
 
     out["TextTransformations"] = (
-        capo_wafv2.types.text_transformations.serialize_aws_json_1_1(
+        capo_wafv2.types.text_transformations._serialize_aws_json_1_1(
             value["text_transformations"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RateLimitHeader:
+def _deserialize_aws_json_1_1(data: dict) -> RateLimitHeader:
     out: RateLimitHeader = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> RateLimitHeader:
         import capo_wafv2.types.text_transformations
 
         out["text_transformations"] = (
-            capo_wafv2.types.text_transformations.deserialize_aws_json_1_1(
+            capo_wafv2.types.text_transformations._deserialize_aws_json_1_1(
                 data["TextTransformations"]
             )
         )

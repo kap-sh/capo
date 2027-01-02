@@ -14,5 +14,5 @@ Signal: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> Signal:
+def _deserialize_cbor(data: str) -> Signal:
     return cast(Signal, data)

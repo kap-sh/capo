@@ -14,7 +14,7 @@ class GitHubConnectionKey(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GitHubConnectionKey) -> dict:
+def _serialize_cbor(value: GitHubConnectionKey) -> dict:
     out: dict = {}
     out["account"] = value["account"]
     return out

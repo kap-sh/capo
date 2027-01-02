@@ -38,7 +38,7 @@ class ExpressGatewayContainer(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ExpressGatewayContainer) -> dict:
+def _serialize_aws_json_1_1(value: ExpressGatewayContainer) -> dict:
     out: dict = {}
     out["image"] = value["image"]
     if "container_port" in value:
@@ -47,7 +47,7 @@ def serialize_aws_json_1_1(value: ExpressGatewayContainer) -> dict:
         import capo_ecs.types.express_gateway_service_aws_logs_configuration
 
         out["awsLogsConfiguration"] = (
-            capo_ecs.types.express_gateway_service_aws_logs_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_aws_logs_configuration._serialize_aws_json_1_1(
                 value["aws_logs_configuration"]
             )
         )
@@ -55,34 +55,34 @@ def serialize_aws_json_1_1(value: ExpressGatewayContainer) -> dict:
         import capo_ecs.types.express_gateway_repository_credentials
 
         out["repositoryCredentials"] = (
-            capo_ecs.types.express_gateway_repository_credentials.serialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_repository_credentials._serialize_aws_json_1_1(
                 value["repository_credentials"]
             )
         )
     if "command" in value:
         import capo_ecs.types.string_list
 
-        out["command"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+        out["command"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
             value["command"]
         )
     if "environment" in value:
         import capo_ecs.types.environment_variables
 
         out["environment"] = (
-            capo_ecs.types.environment_variables.serialize_aws_json_1_1(
+            capo_ecs.types.environment_variables._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
     if "secrets" in value:
         import capo_ecs.types.secret_list
 
-        out["secrets"] = capo_ecs.types.secret_list.serialize_aws_json_1_1(
+        out["secrets"] = capo_ecs.types.secret_list._serialize_aws_json_1_1(
             value["secrets"]
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayContainer:
+def _deserialize_aws_json_1_1(data: dict) -> ExpressGatewayContainer:
     out: ExpressGatewayContainer = {}  # type: ignore[typeddict-item]
     if data.get("image") is not None:
         out["image"] = data["image"]
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayContainer:
         import capo_ecs.types.express_gateway_service_aws_logs_configuration
 
         out["aws_logs_configuration"] = (
-            capo_ecs.types.express_gateway_service_aws_logs_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_service_aws_logs_configuration._deserialize_aws_json_1_1(
                 data["awsLogsConfiguration"]
             )
         )
@@ -102,34 +102,34 @@ def deserialize_aws_json_1_1(data: dict) -> ExpressGatewayContainer:
         import capo_ecs.types.express_gateway_repository_credentials
 
         out["repository_credentials"] = (
-            capo_ecs.types.express_gateway_repository_credentials.deserialize_aws_json_1_1(
+            capo_ecs.types.express_gateway_repository_credentials._deserialize_aws_json_1_1(
                 data["repositoryCredentials"]
             )
         )
     if data.get("command") is not None:
         import capo_ecs.types.string_list
 
-        out["command"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["command"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["command"]
         )
     if data.get("environment") is not None:
         import capo_ecs.types.environment_variables
 
         out["environment"] = (
-            capo_ecs.types.environment_variables.deserialize_aws_json_1_1(
+            capo_ecs.types.environment_variables._deserialize_aws_json_1_1(
                 data["environment"]
             )
         )
     if data.get("secrets") is not None:
         import capo_ecs.types.secret_list
 
-        out["secrets"] = capo_ecs.types.secret_list.deserialize_aws_json_1_1(
+        out["secrets"] = capo_ecs.types.secret_list._deserialize_aws_json_1_1(
             data["secrets"]
         )
     return out
 
 
-def redact_sensitive(value: ExpressGatewayContainer) -> dict[str, Any]:
+def _redact_sensitive(value: ExpressGatewayContainer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "environment" in value:
         out["environment"] = "*** Sensitive Data Redacted ***"

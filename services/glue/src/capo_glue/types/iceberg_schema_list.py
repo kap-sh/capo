@@ -9,12 +9,12 @@ IcebergSchemaList: TypeAlias = list["capo_glue.types.iceberg_schema.IcebergSchem
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> IcebergSchemaList:
+def _deserialize_aws_json_1_1(data: list) -> IcebergSchemaList:
     import capo_glue.types.iceberg_schema
 
     out: IcebergSchemaList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.iceberg_schema.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.iceberg_schema._deserialize_aws_json_1_1(item))
     return out

@@ -11,7 +11,7 @@ RecommendationGoals: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationGoals:
+def _deserialize_json(data: list) -> RecommendationGoals:
     import capo_wellarchitected.types.recommendation_goal
 
     out: RecommendationGoals = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RecommendationGoals:
         if item is None:
             continue
         out.append(
-            capo_wellarchitected.types.recommendation_goal.deserialize_json(item)
+            capo_wellarchitected.types.recommendation_goal._deserialize_json(item)
         )
     return out

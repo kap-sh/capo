@@ -23,12 +23,12 @@ class ListPoliciesForTargetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListPoliciesForTargetRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListPoliciesForTargetRequest) -> dict:
     out: dict = {}
     out["TargetId"] = value["target_id"]
     import capo_organizations.types.policy_type
 
-    out["Filter"] = capo_organizations.types.policy_type.serialize_aws_json_1_1(
+    out["Filter"] = capo_organizations.types.policy_type._serialize_aws_json_1_1(
         value["filter"]
     )
     if "next_token" in value:

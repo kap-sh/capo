@@ -16,14 +16,14 @@ class CustomDescriptor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDescriptor) -> dict:
+def _serialize_json(value: CustomDescriptor) -> dict:
     out: dict = {}
     if "inline_content" in value:
         out["inlineContent"] = value["inline_content"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomDescriptor:
+def _deserialize_json(data: dict) -> CustomDescriptor:
     out: CustomDescriptor = {}  # type: ignore[typeddict-item]
     if data.get("inlineContent") is not None:
         out["inline_content"] = data["inlineContent"]

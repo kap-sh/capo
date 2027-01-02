@@ -46,7 +46,7 @@ class ApplicationStatusDetail(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
+def _deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
     out: ApplicationStatusDetail = {}  # type: ignore[typeddict-item]
     child_application_status_check_id = el.find("applicationStatusCheckId")
     if child_application_status_check_id is not None:
@@ -58,7 +58,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
         import capo_ec2.types.millisecond_date_time
 
         out["check_update_time"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_check_update_time
             )
         )
@@ -67,7 +67,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
         import capo_ec2.types.aggregation_status_enum
 
         out["aggregation"] = (
-            capo_ec2.types.aggregation_status_enum.deserialize_ec2_query(
+            capo_ec2.types.aggregation_status_enum._deserialize_ec2_query(
                 child_aggregation
             )
         )
@@ -76,7 +76,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
         import capo_ec2.types.application_status_check_enum
 
         out["status"] = (
-            capo_ec2.types.application_status_check_enum.deserialize_ec2_query(
+            capo_ec2.types.application_status_check_enum._deserialize_ec2_query(
                 child_status
             )
         )
@@ -85,7 +85,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
         import capo_ec2.types.millisecond_date_time
 
         out["status_time_stamp"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_status_time_stamp
             )
         )
@@ -94,7 +94,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
         import capo_ec2.types.millisecond_date_time
 
         out["status_since"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_status_since
             )
         )
@@ -102,7 +102,7 @@ def deserialize_ec2_query(el: Element) -> ApplicationStatusDetail:
     if child_reason is not None:
         import capo_ec2.types.application_status_reason
 
-        out["reason"] = capo_ec2.types.application_status_reason.deserialize_ec2_query(
+        out["reason"] = capo_ec2.types.application_status_reason._deserialize_ec2_query(
             child_reason
         )
     return out

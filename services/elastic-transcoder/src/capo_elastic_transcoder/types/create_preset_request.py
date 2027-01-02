@@ -29,7 +29,7 @@ class CreatePresetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePresetRequest) -> dict:
+def _serialize_json(value: CreatePresetRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -38,19 +38,19 @@ def serialize_json(value: CreatePresetRequest) -> dict:
     if "video" in value:
         import capo_elastic_transcoder.types.video_parameters
 
-        out["Video"] = capo_elastic_transcoder.types.video_parameters.serialize_json(
+        out["Video"] = capo_elastic_transcoder.types.video_parameters._serialize_json(
             value["video"]
         )
     if "audio" in value:
         import capo_elastic_transcoder.types.audio_parameters
 
-        out["Audio"] = capo_elastic_transcoder.types.audio_parameters.serialize_json(
+        out["Audio"] = capo_elastic_transcoder.types.audio_parameters._serialize_json(
             value["audio"]
         )
     if "thumbnails" in value:
         import capo_elastic_transcoder.types.thumbnails
 
-        out["Thumbnails"] = capo_elastic_transcoder.types.thumbnails.serialize_json(
+        out["Thumbnails"] = capo_elastic_transcoder.types.thumbnails._serialize_json(
             value["thumbnails"]
         )
     return out

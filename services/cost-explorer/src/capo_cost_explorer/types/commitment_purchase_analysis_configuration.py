@@ -16,26 +16,26 @@ class CommitmentPurchaseAnalysisConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CommitmentPurchaseAnalysisConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: CommitmentPurchaseAnalysisConfiguration) -> dict:
     out: dict = {}
     if "savings_plans_purchase_analysis_configuration" in value:
         import capo_cost_explorer.types.savings_plans_purchase_analysis_configuration
 
         out["SavingsPlansPurchaseAnalysisConfiguration"] = (
-            capo_cost_explorer.types.savings_plans_purchase_analysis_configuration.serialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_purchase_analysis_configuration._serialize_aws_json_1_1(
                 value["savings_plans_purchase_analysis_configuration"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CommitmentPurchaseAnalysisConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> CommitmentPurchaseAnalysisConfiguration:
     out: CommitmentPurchaseAnalysisConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SavingsPlansPurchaseAnalysisConfiguration") is not None:
         import capo_cost_explorer.types.savings_plans_purchase_analysis_configuration
 
         out["savings_plans_purchase_analysis_configuration"] = (
-            capo_cost_explorer.types.savings_plans_purchase_analysis_configuration.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_purchase_analysis_configuration._deserialize_aws_json_1_1(
                 data["SavingsPlansPurchaseAnalysisConfiguration"]
             )
         )

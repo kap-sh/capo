@@ -11,24 +11,24 @@ RecurringChargeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> RecurringChargeList:
+def _deserialize_aws_json_1_1(data: list) -> RecurringChargeList:
     import capo_memorydb.types.recurring_charge
 
     out: RecurringChargeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.recurring_charge.deserialize_aws_json_1_1(item))
+        out.append(capo_memorydb.types.recurring_charge._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> RecurringChargeList:
+def _deserialize_cbor(data: list) -> RecurringChargeList:
     import capo_memorydb.types.recurring_charge
 
     out: RecurringChargeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_memorydb.types.recurring_charge.deserialize_cbor(item))
+        out.append(capo_memorydb.types.recurring_charge._deserialize_cbor(item))
     return out

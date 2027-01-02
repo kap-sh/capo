@@ -11,7 +11,7 @@ TagKeyList: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: TagKeyList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing.types.tag_key_only
@@ -20,12 +20,12 @@ def serialize_query(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing.types.tag_key_only.serialize_query(
+        capo_elastic_load_balancing.types.tag_key_only._serialize_query(
             item, pairs, f"{prefix}.member.{n}"
         )
 
 
-def serialize_query_flat(
+def _serialize_query_flat(
     value: TagKeyList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     import capo_elastic_load_balancing.types.tag_key_only
@@ -34,6 +34,6 @@ def serialize_query_flat(
         pairs.append((prefix, ""))
         return
     for n, item in enumerate(value, 1):
-        capo_elastic_load_balancing.types.tag_key_only.serialize_query(
+        capo_elastic_load_balancing.types.tag_key_only._serialize_query(
             item, pairs, f"{prefix}.{n}"
         )

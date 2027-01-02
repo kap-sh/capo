@@ -12,5 +12,5 @@ SelfUpgradeRequestStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SelfUpgradeRequestStatus:
+def _deserialize_json(data: str) -> SelfUpgradeRequestStatus:
     return cast(SelfUpgradeRequestStatus, data)

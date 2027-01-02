@@ -22,25 +22,25 @@ class GetApproximateUsageRecordsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetApproximateUsageRecordsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetApproximateUsageRecordsRequest) -> dict:
     out: dict = {}
     import capo_cost_explorer.types.granularity
 
-    out["Granularity"] = capo_cost_explorer.types.granularity.serialize_aws_json_1_1(
+    out["Granularity"] = capo_cost_explorer.types.granularity._serialize_aws_json_1_1(
         value["granularity"]
     )
     if "services" in value:
         import capo_cost_explorer.types.usage_services
 
         out["Services"] = (
-            capo_cost_explorer.types.usage_services.serialize_aws_json_1_1(
+            capo_cost_explorer.types.usage_services._serialize_aws_json_1_1(
                 value["services"]
             )
         )
     import capo_cost_explorer.types.approximation_dimension
 
     out["ApproximationDimension"] = (
-        capo_cost_explorer.types.approximation_dimension.serialize_aws_json_1_1(
+        capo_cost_explorer.types.approximation_dimension._serialize_aws_json_1_1(
             value["approximation_dimension"]
         )
     )

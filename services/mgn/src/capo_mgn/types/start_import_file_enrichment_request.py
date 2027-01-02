@@ -27,21 +27,21 @@ class StartImportFileEnrichmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportFileEnrichmentRequest) -> dict:
+def _serialize_json(value: StartImportFileEnrichmentRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_mgn.types.enrichment_source_s3_configuration
 
     out["s3BucketSource"] = (
-        capo_mgn.types.enrichment_source_s3_configuration.serialize_json(
+        capo_mgn.types.enrichment_source_s3_configuration._serialize_json(
             value["s3_bucket_source"]
         )
     )
     import capo_mgn.types.enrichment_target_s3_configuration
 
     out["s3BucketTarget"] = (
-        capo_mgn.types.enrichment_target_s3_configuration.serialize_json(
+        capo_mgn.types.enrichment_target_s3_configuration._serialize_json(
             value["s3_bucket_target"]
         )
     )

@@ -226,7 +226,7 @@ class AppMeshClient:
         # resources
         self.mesh = Mesh(self)
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AppMeshClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -302,7 +302,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_app_mesh.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -383,7 +383,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_app_mesh.types.tag_resource_input.TagResourceInput = {
@@ -436,7 +436,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_app_mesh.types.untag_resource_input.UntagResourceInput = {
@@ -495,7 +495,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMesh")
         )
         input_: capo_app_mesh.types.create_mesh_input.CreateMeshInput = {
@@ -554,7 +554,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMesh")
         )
         input_: capo_app_mesh.types.describe_mesh_input.DescribeMeshInput = {
@@ -611,7 +611,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMesh")
         )
         input_: capo_app_mesh.types.update_mesh_input.UpdateMeshInput = {
@@ -667,7 +667,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMesh")
         )
         input_: capo_app_mesh.types.delete_mesh_input.DeleteMeshInput = {
@@ -719,7 +719,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListMeshes")
         )
         input_: capo_app_mesh.types.list_meshes_input.ListMeshesInput = {}
@@ -805,7 +805,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVirtualGateway")
         )
         input_: capo_app_mesh.types.create_virtual_gateway_input.CreateVirtualGatewayInput = {
@@ -868,7 +868,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualGateway")
         )
         input_: capo_app_mesh.types.describe_virtual_gateway_input.DescribeVirtualGatewayInput = {
@@ -931,7 +931,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVirtualGateway")
         )
         input_: capo_app_mesh.types.update_virtual_gateway_input.UpdateVirtualGatewayInput = {
@@ -993,7 +993,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualGateway")
         )
         input_: capo_app_mesh.types.delete_virtual_gateway_input.DeleteVirtualGatewayInput = {
@@ -1054,7 +1054,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualGateways")
         )
         input_: capo_app_mesh.types.list_virtual_gateways_input.ListVirtualGatewaysInput = {
@@ -1152,7 +1152,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGatewayRoute")
         )
         input_: capo_app_mesh.types.create_gateway_route_input.CreateGatewayRouteInput = {
@@ -1218,7 +1218,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeGatewayRoute")
         )
         input_: capo_app_mesh.types.describe_gateway_route_input.DescribeGatewayRouteInput = {
@@ -1284,7 +1284,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGatewayRoute")
         )
         input_: capo_app_mesh.types.update_gateway_route_input.UpdateGatewayRouteInput = {
@@ -1349,7 +1349,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGatewayRoute")
         )
         input_: capo_app_mesh.types.delete_gateway_route_input.DeleteGatewayRouteInput = {
@@ -1413,7 +1413,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGatewayRoutes")
         )
         input_: capo_app_mesh.types.list_gateway_routes_input.ListGatewayRoutesInput = {
@@ -1512,7 +1512,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVirtualNode")
         )
         input_: capo_app_mesh.types.create_virtual_node_input.CreateVirtualNodeInput = {
@@ -1575,7 +1575,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualNode")
         )
         input_: capo_app_mesh.types.describe_virtual_node_input.DescribeVirtualNodeInput = {
@@ -1638,7 +1638,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVirtualNode")
         )
         input_: capo_app_mesh.types.update_virtual_node_input.UpdateVirtualNodeInput = {
@@ -1700,7 +1700,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualNode")
         )
         input_: capo_app_mesh.types.delete_virtual_node_input.DeleteVirtualNodeInput = {
@@ -1761,7 +1761,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualNodes")
         )
         input_: capo_app_mesh.types.list_virtual_nodes_input.ListVirtualNodesInput = {
@@ -1857,7 +1857,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVirtualRouter")
         )
         input_: capo_app_mesh.types.create_virtual_router_input.CreateVirtualRouterInput = {
@@ -1922,7 +1922,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualRouter")
         )
         input_: capo_app_mesh.types.describe_virtual_router_input.DescribeVirtualRouterInput = {
@@ -1985,7 +1985,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVirtualRouter")
         )
         input_: capo_app_mesh.types.update_virtual_router_input.UpdateVirtualRouterInput = {
@@ -2047,7 +2047,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualRouter")
         )
         input_: capo_app_mesh.types.delete_virtual_router_input.DeleteVirtualRouterInput = {
@@ -2108,7 +2108,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualRouters")
         )
         input_: capo_app_mesh.types.list_virtual_routers_input.ListVirtualRoutersInput = {
@@ -2206,7 +2206,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRoute")
         )
         input_: capo_app_mesh.types.create_route_input.CreateRouteInput = {
@@ -2272,7 +2272,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRoute")
         )
         input_: capo_app_mesh.types.describe_route_input.DescribeRouteInput = {
@@ -2338,7 +2338,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRoute")
         )
         input_: capo_app_mesh.types.update_route_input.UpdateRouteInput = {
@@ -2403,7 +2403,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRoute")
         )
         input_: capo_app_mesh.types.delete_route_input.DeleteRouteInput = {
@@ -2465,7 +2465,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRoutes")
         )
         input_: capo_app_mesh.types.list_routes_input.ListRoutesInput = {
@@ -2562,7 +2562,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateVirtualService")
         )
         input_: capo_app_mesh.types.create_virtual_service_input.CreateVirtualServiceInput = {
@@ -2625,7 +2625,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeVirtualService")
         )
         input_: capo_app_mesh.types.describe_virtual_service_input.DescribeVirtualServiceInput = {
@@ -2688,7 +2688,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateVirtualService")
         )
         input_: capo_app_mesh.types.update_virtual_service_input.UpdateVirtualServiceInput = {
@@ -2750,7 +2750,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteVirtualService")
         )
         input_: capo_app_mesh.types.delete_virtual_service_input.DeleteVirtualServiceInput = {
@@ -2811,7 +2811,7 @@ class AppMeshClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListVirtualServices")
         )
         input_: capo_app_mesh.types.list_virtual_services_input.ListVirtualServicesInput = {

@@ -15,9 +15,9 @@ Ac4SurroundMixLevel: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Ac4SurroundMixLevel) -> str:
+def _serialize_json(value: Ac4SurroundMixLevel) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Ac4SurroundMixLevel:
+def _deserialize_json(data: str) -> Ac4SurroundMixLevel:
     return cast(Ac4SurroundMixLevel, data)

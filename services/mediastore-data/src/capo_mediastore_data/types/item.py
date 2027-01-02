@@ -31,14 +31,14 @@ class Item(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Item:
+def _deserialize_json(data: dict) -> Item:
     out: Item = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Type") is not None:
         import capo_mediastore_data.types.item_type
 
-        out["type"] = capo_mediastore_data.types.item_type.deserialize_json(
+        out["type"] = capo_mediastore_data.types.item_type._deserialize_json(
             data["Type"]
         )
     if data.get("ETag") is not None:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> Item:
     if data.get("LastModified") is not None:
         import capo_mediastore_data.types.time_stamp
 
-        out["last_modified"] = capo_mediastore_data.types.time_stamp.deserialize_json(
+        out["last_modified"] = capo_mediastore_data.types.time_stamp._deserialize_json(
             data["LastModified"]
         )
     if data.get("ContentType") is not None:

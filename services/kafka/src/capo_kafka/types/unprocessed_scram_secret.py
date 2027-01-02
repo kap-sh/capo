@@ -18,7 +18,7 @@ class UnprocessedScramSecret(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnprocessedScramSecret:
+def _deserialize_json(data: dict) -> UnprocessedScramSecret:
     out: UnprocessedScramSecret = {}  # type: ignore[typeddict-item]
     if data.get("errorCode") is not None:
         out["error_code"] = data["errorCode"]

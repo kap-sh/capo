@@ -29,7 +29,7 @@ class CreateTransitGatewayMeteringPolicyRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateTransitGatewayMeteringPolicyRequest,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -42,7 +42,7 @@ def serialize_ec2_query(
     if "middlebox_attachment_ids" in value:
         import capo_ec2.types.transit_gateway_attachment_id_string_list
 
-        capo_ec2.types.transit_gateway_attachment_id_string_list.serialize_ec2_query(
+        capo_ec2.types.transit_gateway_attachment_id_string_list._serialize_ec2_query(
             value["middlebox_attachment_ids"],
             pairs,
             f"{key_prefix}MiddleboxAttachmentId",
@@ -50,7 +50,7 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecifications"
         )
     if "dry_run" in value:

@@ -16,26 +16,26 @@ class DefaultPaginatedLayoutConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultPaginatedLayoutConfiguration) -> dict:
+def _serialize_json(value: DefaultPaginatedLayoutConfiguration) -> dict:
     out: dict = {}
     if "section_based" in value:
         import capo_quicksight.types.default_section_based_layout_configuration
 
         out["SectionBased"] = (
-            capo_quicksight.types.default_section_based_layout_configuration.serialize_json(
+            capo_quicksight.types.default_section_based_layout_configuration._serialize_json(
                 value["section_based"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DefaultPaginatedLayoutConfiguration:
+def _deserialize_json(data: dict) -> DefaultPaginatedLayoutConfiguration:
     out: DefaultPaginatedLayoutConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SectionBased") is not None:
         import capo_quicksight.types.default_section_based_layout_configuration
 
         out["section_based"] = (
-            capo_quicksight.types.default_section_based_layout_configuration.deserialize_json(
+            capo_quicksight.types.default_section_based_layout_configuration._deserialize_json(
                 data["SectionBased"]
             )
         )

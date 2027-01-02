@@ -25,7 +25,7 @@ class DebugHookConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DebugHookConfig) -> dict:
+def _serialize_aws_json_1_1(value: DebugHookConfig) -> dict:
     out: dict = {}
     if "local_path" in value:
         out["LocalPath"] = value["local_path"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DebugHookConfig) -> dict:
         import capo_sagemaker.types.hook_parameters
 
         out["HookParameters"] = (
-            capo_sagemaker.types.hook_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.hook_parameters._serialize_aws_json_1_1(
                 value["hook_parameters"]
             )
         )
@@ -43,14 +43,14 @@ def serialize_aws_json_1_1(value: DebugHookConfig) -> dict:
         import capo_sagemaker.types.collection_configurations
 
         out["CollectionConfigurations"] = (
-            capo_sagemaker.types.collection_configurations.serialize_aws_json_1_1(
+            capo_sagemaker.types.collection_configurations._serialize_aws_json_1_1(
                 value["collection_configurations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DebugHookConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DebugHookConfig:
     out: DebugHookConfig = {}  # type: ignore[typeddict-item]
     if data.get("LocalPath") is not None:
         out["local_path"] = data["LocalPath"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DebugHookConfig:
         import capo_sagemaker.types.hook_parameters
 
         out["hook_parameters"] = (
-            capo_sagemaker.types.hook_parameters.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hook_parameters._deserialize_aws_json_1_1(
                 data["HookParameters"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DebugHookConfig:
         import capo_sagemaker.types.collection_configurations
 
         out["collection_configurations"] = (
-            capo_sagemaker.types.collection_configurations.deserialize_aws_json_1_1(
+            capo_sagemaker.types.collection_configurations._deserialize_aws_json_1_1(
                 data["CollectionConfigurations"]
             )
         )

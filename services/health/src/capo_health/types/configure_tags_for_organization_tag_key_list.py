@@ -11,22 +11,22 @@ ConfigureTagsForOrganizationTagKeyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConfigureTagsForOrganizationTagKeyList) -> list:
+def _serialize_aws_json_1_1(value: ConfigureTagsForOrganizationTagKeyList) -> list:
     import capo_health.types.tag_key_for_organization
 
     out: list = []
     for item in value:
         out.append(
-            capo_health.types.tag_key_for_organization.serialize_aws_json_1_1(item)
+            capo_health.types.tag_key_for_organization._serialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ConfigureTagsForOrganizationTagKeyList) -> list:
+def _serialize_cbor(value: ConfigureTagsForOrganizationTagKeyList) -> list:
     import capo_health.types.tag_key_for_organization
 
     out: list = []
     for item in value:
-        out.append(capo_health.types.tag_key_for_organization.serialize_cbor(item))
+        out.append(capo_health.types.tag_key_for_organization._serialize_cbor(item))
     return out

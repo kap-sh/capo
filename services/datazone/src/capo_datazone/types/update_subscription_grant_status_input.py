@@ -28,17 +28,17 @@ class UpdateSubscriptionGrantStatusInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSubscriptionGrantStatusInput) -> dict:
+def _serialize_json(value: UpdateSubscriptionGrantStatusInput) -> dict:
     out: dict = {}
     import capo_datazone.types.subscription_grant_status
 
-    out["status"] = capo_datazone.types.subscription_grant_status.serialize_json(
+    out["status"] = capo_datazone.types.subscription_grant_status._serialize_json(
         value["status"]
     )
     if "failure_cause" in value:
         import capo_datazone.types.failure_cause
 
-        out["failureCause"] = capo_datazone.types.failure_cause.serialize_json(
+        out["failureCause"] = capo_datazone.types.failure_cause._serialize_json(
             value["failure_cause"]
         )
     if "target_name" in value:

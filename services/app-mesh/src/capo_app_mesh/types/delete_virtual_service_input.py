@@ -20,6 +20,6 @@ class DeleteVirtualServiceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVirtualServiceInput) -> dict:
+def _serialize_json(value: DeleteVirtualServiceInput) -> dict:
     out: dict = {}
     return out

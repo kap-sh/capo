@@ -21,7 +21,7 @@ class GCMChannelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GCMChannelRequest) -> dict:
+def _serialize_json(value: GCMChannelRequest) -> dict:
     out: dict = {}
     if "api_key" in value:
         out["ApiKey"] = value["api_key"]

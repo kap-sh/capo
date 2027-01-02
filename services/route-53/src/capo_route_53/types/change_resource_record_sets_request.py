@@ -19,12 +19,12 @@ class ChangeResourceRecordSetsRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: ChangeResourceRecordSetsRequest, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
     import capo_route_53.types.change_batch
 
-    capo_route_53.types.change_batch.serialize_xml(
+    capo_route_53.types.change_batch._serialize_xml(
         value["change_batch"], el, "ChangeBatch"
     )

@@ -40,7 +40,7 @@ class NotifyCodeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NotifyCodeConfiguration:
+def _deserialize_json(data: dict) -> NotifyCodeConfiguration:
     out: NotifyCodeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("notifyCodeConfigurationId") is not None:
         out["notify_code_configuration_id"] = data["notifyCodeConfigurationId"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> NotifyCodeConfiguration:
         import capo_endusermessaging.types.code_configuration_parameters
 
         out["code_configuration_parameters"] = (
-            capo_endusermessaging.types.code_configuration_parameters.deserialize_json(
+            capo_endusermessaging.types.code_configuration_parameters._deserialize_json(
                 data["codeConfigurationParameters"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> NotifyCodeConfiguration:
         import capo_endusermessaging.types.channel_parameters
 
         out["channel_parameters"] = (
-            capo_endusermessaging.types.channel_parameters.deserialize_json(
+            capo_endusermessaging.types.channel_parameters._deserialize_json(
                 data["channelParameters"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> NotifyCodeConfiguration:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["createdAt"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> NotifyCodeConfiguration:
         import capo_endusermessaging.types._prelude.timestamp
 
         out["updated_at"] = (
-            capo_endusermessaging.types._prelude.timestamp.deserialize_json(
+            capo_endusermessaging.types._prelude.timestamp._deserialize_json(
                 data["updatedAt"]
             )
         )
@@ -101,13 +101,13 @@ def deserialize_json(data: dict) -> NotifyCodeConfiguration:
     return out
 
 
-def redact_sensitive(value: NotifyCodeConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: NotifyCodeConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_parameters" in value:
         import capo_endusermessaging.types.channel_parameters
 
         out["channel_parameters"] = (
-            capo_endusermessaging.types.channel_parameters.redact_sensitive(
+            capo_endusermessaging.types.channel_parameters._redact_sensitive(
                 value["channel_parameters"]
             )
         )

@@ -20,24 +20,24 @@ class S3Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Source) -> dict:
+def _serialize_json(value: S3Source) -> dict:
     out: dict = {}
     out["DataSourceArn"] = value["data_source_arn"]
     if "upload_settings" in value:
         import capo_quicksight.types.upload_settings
 
-        out["UploadSettings"] = capo_quicksight.types.upload_settings.serialize_json(
+        out["UploadSettings"] = capo_quicksight.types.upload_settings._serialize_json(
             value["upload_settings"]
         )
     import capo_quicksight.types.input_column_list
 
-    out["InputColumns"] = capo_quicksight.types.input_column_list.serialize_json(
+    out["InputColumns"] = capo_quicksight.types.input_column_list._serialize_json(
         value["input_columns"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> S3Source:
+def _deserialize_json(data: dict) -> S3Source:
     out: S3Source = {}  # type: ignore[typeddict-item]
     if data.get("DataSourceArn") is not None:
         out["data_source_arn"] = data["DataSourceArn"]
@@ -46,14 +46,18 @@ def deserialize_json(data: dict) -> S3Source:
     if data.get("UploadSettings") is not None:
         import capo_quicksight.types.upload_settings
 
-        out["upload_settings"] = capo_quicksight.types.upload_settings.deserialize_json(
-            data["UploadSettings"]
+        out["upload_settings"] = (
+            capo_quicksight.types.upload_settings._deserialize_json(
+                data["UploadSettings"]
+            )
         )
     if data.get("InputColumns") is not None:
         import capo_quicksight.types.input_column_list
 
-        out["input_columns"] = capo_quicksight.types.input_column_list.deserialize_json(
-            data["InputColumns"]
+        out["input_columns"] = (
+            capo_quicksight.types.input_column_list._deserialize_json(
+                data["InputColumns"]
+            )
         )
     else:
         out["input_columns"] = []

@@ -32,7 +32,7 @@ class StaleIpPermission(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> StaleIpPermission:
+def _deserialize_ec2_query(el: Element) -> StaleIpPermission:
     out: StaleIpPermission = {}  # type: ignore[typeddict-item]
     child_from_port = el.find("fromPort")
     if child_from_port is not None:
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> StaleIpPermission:
     if child_ip_ranges is not None:
         import capo_ec2.types.ip_ranges
 
-        out["ip_ranges"] = capo_ec2.types.ip_ranges.deserialize_ec2_query(
+        out["ip_ranges"] = capo_ec2.types.ip_ranges._deserialize_ec2_query(
             child_ip_ranges
         )
     child_prefix_list_ids = el.find("prefixListIds")
@@ -52,7 +52,7 @@ def deserialize_ec2_query(el: Element) -> StaleIpPermission:
         import capo_ec2.types.prefix_list_id_set
 
         out["prefix_list_ids"] = (
-            capo_ec2.types.prefix_list_id_set.deserialize_ec2_query(
+            capo_ec2.types.prefix_list_id_set._deserialize_ec2_query(
                 child_prefix_list_ids
             )
         )
@@ -64,7 +64,7 @@ def deserialize_ec2_query(el: Element) -> StaleIpPermission:
         import capo_ec2.types.user_id_group_pair_set
 
         out["user_id_group_pairs"] = (
-            capo_ec2.types.user_id_group_pair_set.deserialize_ec2_query(
+            capo_ec2.types.user_id_group_pair_set._deserialize_ec2_query(
                 child_user_id_group_pairs
             )
         )

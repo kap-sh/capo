@@ -11,13 +11,13 @@ DisconnectOnCustomerExit: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisconnectOnCustomerExit) -> list:
+def _serialize_json(value: DisconnectOnCustomerExit) -> list:
     import capo_connect.types.disconnect_on_customer_exit_participant_type
 
     out: list = []
     for item in value:
         out.append(
-            capo_connect.types.disconnect_on_customer_exit_participant_type.serialize_json(
+            capo_connect.types.disconnect_on_customer_exit_participant_type._serialize_json(
                 item
             )
         )

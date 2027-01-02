@@ -19,6 +19,6 @@ class GetConfigurationBundleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConfigurationBundleRequest) -> dict:
+def _serialize_json(value: GetConfigurationBundleRequest) -> dict:
     out: dict = {}
     return out

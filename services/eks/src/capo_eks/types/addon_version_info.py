@@ -27,26 +27,26 @@ class AddonVersionInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AddonVersionInfo:
+def _deserialize_json(data: dict) -> AddonVersionInfo:
     out: AddonVersionInfo = {}  # type: ignore[typeddict-item]
     if data.get("addonVersion") is not None:
         out["addon_version"] = data["addonVersion"]
     if data.get("architecture") is not None:
         import capo_eks.types.string_list
 
-        out["architecture"] = capo_eks.types.string_list.deserialize_json(
+        out["architecture"] = capo_eks.types.string_list._deserialize_json(
             data["architecture"]
         )
     if data.get("computeTypes") is not None:
         import capo_eks.types.string_list
 
-        out["compute_types"] = capo_eks.types.string_list.deserialize_json(
+        out["compute_types"] = capo_eks.types.string_list._deserialize_json(
             data["computeTypes"]
         )
     if data.get("compatibilities") is not None:
         import capo_eks.types.compatibilities
 
-        out["compatibilities"] = capo_eks.types.compatibilities.deserialize_json(
+        out["compatibilities"] = capo_eks.types.compatibilities._deserialize_json(
             data["compatibilities"]
         )
     if data.get("requiresConfiguration") is not None:

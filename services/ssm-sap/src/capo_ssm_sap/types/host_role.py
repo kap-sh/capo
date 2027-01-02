@@ -11,5 +11,5 @@ HostRole: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> HostRole:
+def _deserialize_json(data: str) -> HostRole:
     return cast(HostRole, data)

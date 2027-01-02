@@ -58,7 +58,7 @@ class ServiceSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -71,8 +71,10 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
     if data.get("Type") is not None:
         import capo_servicediscovery.types.service_type
 
-        out["type"] = capo_servicediscovery.types.service_type.deserialize_aws_json_1_1(
-            data["Type"]
+        out["type"] = (
+            capo_servicediscovery.types.service_type._deserialize_aws_json_1_1(
+                data["Type"]
+            )
         )
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -82,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
         import capo_servicediscovery.types.dns_config
 
         out["dns_config"] = (
-            capo_servicediscovery.types.dns_config.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.dns_config._deserialize_aws_json_1_1(
                 data["DnsConfig"]
             )
         )
@@ -90,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
         import capo_servicediscovery.types.health_check_config
 
         out["health_check_config"] = (
-            capo_servicediscovery.types.health_check_config.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.health_check_config._deserialize_aws_json_1_1(
                 data["HealthCheckConfig"]
             )
         )
@@ -98,7 +100,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
         import capo_servicediscovery.types.health_check_custom_config
 
         out["health_check_custom_config"] = (
-            capo_servicediscovery.types.health_check_custom_config.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.health_check_custom_config._deserialize_aws_json_1_1(
                 data["HealthCheckCustomConfig"]
             )
         )
@@ -106,7 +108,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
         import capo_servicediscovery.types.timestamp
 
         out["create_date"] = (
-            capo_servicediscovery.types.timestamp.deserialize_aws_json_1_1(
+            capo_servicediscovery.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateDate"]
             )
         )
@@ -116,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> ServiceSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ServiceSummary:
+def _deserialize_cbor(data: dict) -> ServiceSummary:
     out: ServiceSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -129,7 +131,7 @@ def deserialize_cbor(data: dict) -> ServiceSummary:
     if data.get("Type") is not None:
         import capo_servicediscovery.types.service_type
 
-        out["type"] = capo_servicediscovery.types.service_type.deserialize_cbor(
+        out["type"] = capo_servicediscovery.types.service_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("Description") is not None:
@@ -139,14 +141,14 @@ def deserialize_cbor(data: dict) -> ServiceSummary:
     if data.get("DnsConfig") is not None:
         import capo_servicediscovery.types.dns_config
 
-        out["dns_config"] = capo_servicediscovery.types.dns_config.deserialize_cbor(
+        out["dns_config"] = capo_servicediscovery.types.dns_config._deserialize_cbor(
             data["DnsConfig"]
         )
     if data.get("HealthCheckConfig") is not None:
         import capo_servicediscovery.types.health_check_config
 
         out["health_check_config"] = (
-            capo_servicediscovery.types.health_check_config.deserialize_cbor(
+            capo_servicediscovery.types.health_check_config._deserialize_cbor(
                 data["HealthCheckConfig"]
             )
         )
@@ -154,14 +156,14 @@ def deserialize_cbor(data: dict) -> ServiceSummary:
         import capo_servicediscovery.types.health_check_custom_config
 
         out["health_check_custom_config"] = (
-            capo_servicediscovery.types.health_check_custom_config.deserialize_cbor(
+            capo_servicediscovery.types.health_check_custom_config._deserialize_cbor(
                 data["HealthCheckCustomConfig"]
             )
         )
     if data.get("CreateDate") is not None:
         import capo_servicediscovery.types.timestamp
 
-        out["create_date"] = capo_servicediscovery.types.timestamp.deserialize_cbor(
+        out["create_date"] = capo_servicediscovery.types.timestamp._deserialize_cbor(
             data["CreateDate"]
         )
     if data.get("CreatedByAccount") is not None:

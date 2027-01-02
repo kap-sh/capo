@@ -19,21 +19,21 @@ class StorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StorageConfiguration) -> dict:
+def _serialize_json(value: StorageConfiguration) -> dict:
     out: dict = {}
     out["storageType"] = value["storage_type"]
     if "fsx_ontap_configuration" in value:
         import capo_mgn.types.fsx_ontap_configuration
 
         out["fsxOntapConfiguration"] = (
-            capo_mgn.types.fsx_ontap_configuration.serialize_json(
+            capo_mgn.types.fsx_ontap_configuration._serialize_json(
                 value["fsx_ontap_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> StorageConfiguration:
+def _deserialize_json(data: dict) -> StorageConfiguration:
     out: StorageConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("storageType") is not None:
         out["storage_type"] = data["storageType"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> StorageConfiguration:
         import capo_mgn.types.fsx_ontap_configuration
 
         out["fsx_ontap_configuration"] = (
-            capo_mgn.types.fsx_ontap_configuration.deserialize_json(
+            capo_mgn.types.fsx_ontap_configuration._deserialize_json(
                 data["fsxOntapConfiguration"]
             )
         )

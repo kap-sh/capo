@@ -39,7 +39,7 @@ class RevenueAttributionAllocationSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RevenueAttributionAllocationSummary:
+def _deserialize_cbor(data: dict) -> RevenueAttributionAllocationSummary:
     out: RevenueAttributionAllocationSummary = {}  # type: ignore[typeddict-item]
     if data.get("RevenueAttributionAllocationId") is not None:
         out["revenue_attribution_allocation_id"] = data[
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> RevenueAttributionAllocationSummary:
         import capo_partnercentral_revenue_measurement.types.entity_type
 
         out["entity_type"] = (
-            capo_partnercentral_revenue_measurement.types.entity_type.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.entity_type._deserialize_cbor(
                 data["EntityType"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_cbor(data: dict) -> RevenueAttributionAllocationSummary:
         import capo_partnercentral_revenue_measurement.types.allocation_status
 
         out["status"] = (
-            capo_partnercentral_revenue_measurement.types.allocation_status.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.allocation_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -105,7 +105,7 @@ def deserialize_cbor(data: dict) -> RevenueAttributionAllocationSummary:
     return out
 
 
-def redact_sensitive(value: RevenueAttributionAllocationSummary) -> dict[str, Any]:
+def _redact_sensitive(value: RevenueAttributionAllocationSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_aws_account_id" in value:
         out["customer_aws_account_id"] = "*** Sensitive Data Redacted ***"

@@ -16,7 +16,9 @@ class ModifyVpcEndpointConnectionNotificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyVpcEndpointConnectionNotificationResult:
+def _deserialize_ec2_query(
+    el: Element,
+) -> ModifyVpcEndpointConnectionNotificationResult:
     out: ModifyVpcEndpointConnectionNotificationResult = {}  # type: ignore[typeddict-item]
     child_return_value = el.find("return")
     if child_return_value is not None:

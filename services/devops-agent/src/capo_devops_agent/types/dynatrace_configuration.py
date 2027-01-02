@@ -18,21 +18,21 @@ class DynatraceConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynatraceConfiguration) -> dict:
+def _serialize_json(value: DynatraceConfiguration) -> dict:
     out: dict = {}
     out["envId"] = value["env_id"]
     if "resources" in value:
         import capo_devops_agent.types.dynatrace_resource_list
 
         out["resources"] = (
-            capo_devops_agent.types.dynatrace_resource_list.serialize_json(
+            capo_devops_agent.types.dynatrace_resource_list._serialize_json(
                 value["resources"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DynatraceConfiguration:
+def _deserialize_json(data: dict) -> DynatraceConfiguration:
     out: DynatraceConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("envId") is not None:
         out["env_id"] = data["envId"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DynatraceConfiguration:
         import capo_devops_agent.types.dynatrace_resource_list
 
         out["resources"] = (
-            capo_devops_agent.types.dynatrace_resource_list.deserialize_json(
+            capo_devops_agent.types.dynatrace_resource_list._deserialize_json(
                 data["resources"]
             )
         )

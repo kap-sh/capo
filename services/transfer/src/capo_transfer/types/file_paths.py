@@ -9,5 +9,5 @@ FilePaths: TypeAlias = list["capo_transfer.types.file_path.FilePath"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FilePaths) -> list:
+def _serialize_aws_json_1_1(value: FilePaths) -> list:
     return list(value)

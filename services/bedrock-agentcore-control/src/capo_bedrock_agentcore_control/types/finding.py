@@ -17,13 +17,13 @@ class Finding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Finding:
+def _deserialize_json(data: dict) -> Finding:
     out: Finding = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         import capo_bedrock_agentcore_control.types.finding_type
 
         out["type"] = (
-            capo_bedrock_agentcore_control.types.finding_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.finding_type._deserialize_json(
                 data["type"]
             )
         )

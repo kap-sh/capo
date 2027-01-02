@@ -11,19 +11,19 @@ LaunchTemplateSet: TypeAlias = list["capo_ec2.types.launch_template.LaunchTempla
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> LaunchTemplateSet:
+def _deserialize_ec2_query(el: Element) -> LaunchTemplateSet:
     import capo_ec2.types.launch_template
 
     out: LaunchTemplateSet = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.launch_template.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.launch_template._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> LaunchTemplateSet:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> LaunchTemplateSet:
     import capo_ec2.types.launch_template
 
     out: LaunchTemplateSet = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.launch_template.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.launch_template._deserialize_ec2_query(child))
     return out

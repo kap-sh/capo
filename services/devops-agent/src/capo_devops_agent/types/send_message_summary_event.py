@@ -15,7 +15,7 @@ class SendMessageSummaryEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageSummaryEvent:
+def _deserialize_json(data: dict) -> SendMessageSummaryEvent:
     out: SendMessageSummaryEvent = {}  # type: ignore[typeddict-item]
     if data.get("content") is not None:
         out["content"] = data["content"]
@@ -24,10 +24,10 @@ def deserialize_json(data: dict) -> SendMessageSummaryEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> SendMessageSummaryEvent:
+def _deserialize_event_json(message: Message) -> SendMessageSummaryEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: SendMessageSummaryEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

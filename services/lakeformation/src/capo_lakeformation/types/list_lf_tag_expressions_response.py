@@ -19,13 +19,13 @@ class ListLFTagExpressionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListLFTagExpressionsResponse:
+def _deserialize_json(data: dict) -> ListLFTagExpressionsResponse:
     out: ListLFTagExpressionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LFTagExpressions") is not None:
         import capo_lakeformation.types.lf_tag_expressions_list
 
         out["lf_tag_expressions"] = (
-            capo_lakeformation.types.lf_tag_expressions_list.deserialize_json(
+            capo_lakeformation.types.lf_tag_expressions_list._deserialize_json(
                 data["LFTagExpressions"]
             )
         )

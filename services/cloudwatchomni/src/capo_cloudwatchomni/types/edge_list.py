@@ -9,12 +9,12 @@ EdgeList: TypeAlias = list["capo_cloudwatchomni.types.edge.Edge"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> EdgeList:
+def _deserialize_cbor(data: list) -> EdgeList:
     import capo_cloudwatchomni.types.edge
 
     out: EdgeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.edge.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.edge._deserialize_cbor(item))
     return out

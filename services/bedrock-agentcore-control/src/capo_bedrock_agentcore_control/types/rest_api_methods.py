@@ -11,18 +11,18 @@ RestApiMethods: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RestApiMethods) -> list:
+def _serialize_json(value: RestApiMethods) -> list:
     import capo_bedrock_agentcore_control.types.rest_api_method
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.rest_api_method.serialize_json(item)
+            capo_bedrock_agentcore_control.types.rest_api_method._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> RestApiMethods:
+def _deserialize_json(data: list) -> RestApiMethods:
     import capo_bedrock_agentcore_control.types.rest_api_method
 
     out: RestApiMethods = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> RestApiMethods:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.rest_api_method.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.rest_api_method._deserialize_json(item)
         )
     return out

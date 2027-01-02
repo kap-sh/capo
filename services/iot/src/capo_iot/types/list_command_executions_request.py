@@ -39,34 +39,36 @@ class ListCommandExecutionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListCommandExecutionsRequest) -> dict:
+def _serialize_json(value: ListCommandExecutionsRequest) -> dict:
     out: dict = {}
     if "namespace" in value:
         import capo_iot.types.command_namespace
 
-        out["namespace"] = capo_iot.types.command_namespace.serialize_json(
+        out["namespace"] = capo_iot.types.command_namespace._serialize_json(
             value["namespace"]
         )
     if "status" in value:
         import capo_iot.types.command_execution_status
 
-        out["status"] = capo_iot.types.command_execution_status.serialize_json(
+        out["status"] = capo_iot.types.command_execution_status._serialize_json(
             value["status"]
         )
     if "sort_order" in value:
         import capo_iot.types.sort_order
 
-        out["sortOrder"] = capo_iot.types.sort_order.serialize_json(value["sort_order"])
+        out["sortOrder"] = capo_iot.types.sort_order._serialize_json(
+            value["sort_order"]
+        )
     if "started_time_filter" in value:
         import capo_iot.types.time_filter
 
-        out["startedTimeFilter"] = capo_iot.types.time_filter.serialize_json(
+        out["startedTimeFilter"] = capo_iot.types.time_filter._serialize_json(
             value["started_time_filter"]
         )
     if "completed_time_filter" in value:
         import capo_iot.types.time_filter
 
-        out["completedTimeFilter"] = capo_iot.types.time_filter.serialize_json(
+        out["completedTimeFilter"] = capo_iot.types.time_filter._serialize_json(
             value["completed_time_filter"]
         )
     if "target_arn" in value:

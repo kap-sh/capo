@@ -28,7 +28,7 @@ class LoRaWANMulticastSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoRaWANMulticastSession) -> dict:
+def _serialize_json(value: LoRaWANMulticastSession) -> dict:
     out: dict = {}
     if "dl_dr" in value:
         out["DlDr"] = value["dl_dr"]
@@ -38,7 +38,7 @@ def serialize_json(value: LoRaWANMulticastSession) -> dict:
         import capo_iot_wireless.types.session_start_time_timestamp
 
         out["SessionStartTime"] = (
-            capo_iot_wireless.types.session_start_time_timestamp.serialize_json(
+            capo_iot_wireless.types.session_start_time_timestamp._serialize_json(
                 value["session_start_time"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: LoRaWANMulticastSession) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoRaWANMulticastSession:
+def _deserialize_json(data: dict) -> LoRaWANMulticastSession:
     out: LoRaWANMulticastSession = {}  # type: ignore[typeddict-item]
     if data.get("DlDr") is not None:
         out["dl_dr"] = data["DlDr"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LoRaWANMulticastSession:
         import capo_iot_wireless.types.session_start_time_timestamp
 
         out["session_start_time"] = (
-            capo_iot_wireless.types.session_start_time_timestamp.deserialize_json(
+            capo_iot_wireless.types.session_start_time_timestamp._deserialize_json(
                 data["SessionStartTime"]
             )
         )

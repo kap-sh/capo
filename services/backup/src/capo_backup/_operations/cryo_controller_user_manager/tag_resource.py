@@ -34,23 +34,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_backup.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_backup.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_backup.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "MissingParameterValueException":
-            raise capo_backup.errors.missing_parameter_value_exception.MissingParameterValueException.from_json(
+            raise capo_backup.errors.missing_parameter_value_exception.MissingParameterValueException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_backup.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_backup.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceUnavailableException":
-            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException.from_json(
+            raise capo_backup.errors.service_unavailable_exception.ServiceUnavailableException._from_json(
                 data, message, response=response
             )
         case _:
@@ -102,7 +102,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_backup.types.tag_resource_input.serialize_json(input_), allow_nan=False
+        capo_backup.types.tag_resource_input._serialize_json(input_), allow_nan=False
     ).encode()
     headers["content-type"] = "application/json"
     signer = (

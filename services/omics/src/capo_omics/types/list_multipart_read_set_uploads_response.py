@@ -19,7 +19,7 @@ class ListMultipartReadSetUploadsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMultipartReadSetUploadsResponse:
+def _deserialize_json(data: dict) -> ListMultipartReadSetUploadsResponse:
     out: ListMultipartReadSetUploadsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListMultipartReadSetUploadsResponse:
         import capo_omics.types.multipart_read_set_upload_list
 
         out["uploads"] = (
-            capo_omics.types.multipart_read_set_upload_list.deserialize_json(
+            capo_omics.types.multipart_read_set_upload_list._deserialize_json(
                 data["uploads"]
             )
         )

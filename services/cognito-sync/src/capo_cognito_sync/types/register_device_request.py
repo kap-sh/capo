@@ -23,10 +23,12 @@ class RegisterDeviceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterDeviceRequest) -> dict:
+def _serialize_json(value: RegisterDeviceRequest) -> dict:
     out: dict = {}
     import capo_cognito_sync.types.platform
 
-    out["Platform"] = capo_cognito_sync.types.platform.serialize_json(value["platform"])
+    out["Platform"] = capo_cognito_sync.types.platform._serialize_json(
+        value["platform"]
+    )
     out["Token"] = value["token"]
     return out

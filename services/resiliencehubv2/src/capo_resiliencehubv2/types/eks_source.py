@@ -21,26 +21,26 @@ class EksSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksSource) -> dict:
+def _serialize_json(value: EksSource) -> dict:
     out: dict = {}
     out["clusterArn"] = value["cluster_arn"]
     import capo_resiliencehubv2.types.eks_namespace_list
 
-    out["namespaces"] = capo_resiliencehubv2.types.eks_namespace_list.serialize_json(
+    out["namespaces"] = capo_resiliencehubv2.types.eks_namespace_list._serialize_json(
         value["namespaces"]
     )
     if "label_selector" in value:
         import capo_resiliencehubv2.types.eks_label_selector
 
         out["labelSelector"] = (
-            capo_resiliencehubv2.types.eks_label_selector.serialize_json(
+            capo_resiliencehubv2.types.eks_label_selector._serialize_json(
                 value["label_selector"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksSource:
+def _deserialize_json(data: dict) -> EksSource:
     out: EksSource = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> EksSource:
         import capo_resiliencehubv2.types.eks_namespace_list
 
         out["namespaces"] = (
-            capo_resiliencehubv2.types.eks_namespace_list.deserialize_json(
+            capo_resiliencehubv2.types.eks_namespace_list._deserialize_json(
                 data["namespaces"]
             )
         )
@@ -60,20 +60,20 @@ def deserialize_json(data: dict) -> EksSource:
         import capo_resiliencehubv2.types.eks_label_selector
 
         out["label_selector"] = (
-            capo_resiliencehubv2.types.eks_label_selector.deserialize_json(
+            capo_resiliencehubv2.types.eks_label_selector._deserialize_json(
                 data["labelSelector"]
             )
         )
     return out
 
 
-def redact_sensitive(value: EksSource) -> dict[str, Any]:
+def _redact_sensitive(value: EksSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "label_selector" in value:
         import capo_resiliencehubv2.types.eks_label_selector
 
         out["label_selector"] = (
-            capo_resiliencehubv2.types.eks_label_selector.redact_sensitive(
+            capo_resiliencehubv2.types.eks_label_selector._redact_sensitive(
                 value["label_selector"]
             )
         )

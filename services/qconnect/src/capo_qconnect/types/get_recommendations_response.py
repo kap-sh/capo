@@ -19,13 +19,13 @@ class GetRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetRecommendationsResponse:
+def _deserialize_json(data: dict) -> GetRecommendationsResponse:
     out: GetRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendations") is not None:
         import capo_qconnect.types.recommendation_list
 
         out["recommendations"] = (
-            capo_qconnect.types.recommendation_list.deserialize_json(
+            capo_qconnect.types.recommendation_list._deserialize_json(
                 data["recommendations"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_json(data: dict) -> GetRecommendationsResponse:
         import capo_qconnect.types.recommendation_trigger_list
 
         out["triggers"] = (
-            capo_qconnect.types.recommendation_trigger_list.deserialize_json(
+            capo_qconnect.types.recommendation_trigger_list._deserialize_json(
                 data["triggers"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetRecommendationsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetRecommendationsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendations" in value:
         import capo_qconnect.types.recommendation_list
 
         out["recommendations"] = (
-            capo_qconnect.types.recommendation_list.redact_sensitive(
+            capo_qconnect.types.recommendation_list._redact_sensitive(
                 value["recommendations"]
             )
         )
@@ -56,7 +56,7 @@ def redact_sensitive(value: GetRecommendationsResponse) -> dict[str, Any]:
         import capo_qconnect.types.recommendation_trigger_list
 
         out["triggers"] = (
-            capo_qconnect.types.recommendation_trigger_list.redact_sensitive(
+            capo_qconnect.types.recommendation_trigger_list._redact_sensitive(
                 value["triggers"]
             )
         )

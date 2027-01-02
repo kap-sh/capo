@@ -11,19 +11,19 @@ DBClusterList: TypeAlias = list["capo_neptune.types.db_cluster.DBCluster"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterList:
+def _deserialize_query(el: Element) -> DBClusterList:
     import capo_neptune.types.db_cluster
 
     out: DBClusterList = []
     for child in el.findall("DBCluster"):
-        out.append(capo_neptune.types.db_cluster.deserialize_query(child))
+        out.append(capo_neptune.types.db_cluster._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBClusterList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBClusterList:
     import capo_neptune.types.db_cluster
 
     out: DBClusterList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.db_cluster.deserialize_query(child))
+        out.append(capo_neptune.types.db_cluster._deserialize_query(child))
     return out

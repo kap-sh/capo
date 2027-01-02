@@ -114,7 +114,7 @@ class SpanAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SpanAttributes:
+def _deserialize_json(data: dict) -> SpanAttributes:
     out: SpanAttributes = {}  # type: ignore[typeddict-item]
     if data.get("operationName") is not None:
         out["operation_name"] = data["operationName"]
@@ -166,7 +166,7 @@ def deserialize_json(data: dict) -> SpanAttributes:
         import capo_qconnect.types.span_finish_reason_list
 
         out["response_finish_reasons"] = (
-            capo_qconnect.types.span_finish_reason_list.deserialize_json(
+            capo_qconnect.types.span_finish_reason_list._deserialize_json(
                 data["responseFinishReasons"]
             )
         )
@@ -183,20 +183,22 @@ def deserialize_json(data: dict) -> SpanAttributes:
     if data.get("inputMessages") is not None:
         import capo_qconnect.types.span_message_list
 
-        out["input_messages"] = capo_qconnect.types.span_message_list.deserialize_json(
+        out["input_messages"] = capo_qconnect.types.span_message_list._deserialize_json(
             data["inputMessages"]
         )
     if data.get("outputMessages") is not None:
         import capo_qconnect.types.span_message_list
 
-        out["output_messages"] = capo_qconnect.types.span_message_list.deserialize_json(
-            data["outputMessages"]
+        out["output_messages"] = (
+            capo_qconnect.types.span_message_list._deserialize_json(
+                data["outputMessages"]
+            )
         )
     if data.get("systemInstructions") is not None:
         import capo_qconnect.types.span_message_value_list
 
         out["system_instructions"] = (
-            capo_qconnect.types.span_message_value_list.deserialize_json(
+            capo_qconnect.types.span_message_value_list._deserialize_json(
                 data["systemInstructions"]
             )
         )
@@ -216,32 +218,34 @@ def deserialize_json(data: dict) -> SpanAttributes:
         import capo_qconnect.types.span_guardrail_assessment_list
 
         out["guardrail_assessments"] = (
-            capo_qconnect.types.span_guardrail_assessment_list.deserialize_json(
+            capo_qconnect.types.span_guardrail_assessment_list._deserialize_json(
                 data["guardrailAssessments"]
             )
         )
     return out
 
 
-def redact_sensitive(value: SpanAttributes) -> dict[str, Any]:
+def _redact_sensitive(value: SpanAttributes) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_messages" in value:
         import capo_qconnect.types.span_message_list
 
-        out["input_messages"] = capo_qconnect.types.span_message_list.redact_sensitive(
+        out["input_messages"] = capo_qconnect.types.span_message_list._redact_sensitive(
             value["input_messages"]
         )
     if "output_messages" in value:
         import capo_qconnect.types.span_message_list
 
-        out["output_messages"] = capo_qconnect.types.span_message_list.redact_sensitive(
-            value["output_messages"]
+        out["output_messages"] = (
+            capo_qconnect.types.span_message_list._redact_sensitive(
+                value["output_messages"]
+            )
         )
     if "system_instructions" in value:
         import capo_qconnect.types.span_message_value_list
 
         out["system_instructions"] = (
-            capo_qconnect.types.span_message_value_list.redact_sensitive(
+            capo_qconnect.types.span_message_value_list._redact_sensitive(
                 value["system_instructions"]
             )
         )

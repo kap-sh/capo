@@ -14,19 +14,19 @@ class InputSerialization(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputSerialization) -> dict:
+def _serialize_json(value: InputSerialization) -> dict:
     out: dict = {}
     if "csv" in value:
         import capo_glacier.types.csv_input
 
-        out["csv"] = capo_glacier.types.csv_input.serialize_json(value["csv"])
+        out["csv"] = capo_glacier.types.csv_input._serialize_json(value["csv"])
     return out
 
 
-def deserialize_json(data: dict) -> InputSerialization:
+def _deserialize_json(data: dict) -> InputSerialization:
     out: InputSerialization = {}  # type: ignore[typeddict-item]
     if data.get("csv") is not None:
         import capo_glacier.types.csv_input
 
-        out["csv"] = capo_glacier.types.csv_input.deserialize_json(data["csv"])
+        out["csv"] = capo_glacier.types.csv_input._deserialize_json(data["csv"])
     return out

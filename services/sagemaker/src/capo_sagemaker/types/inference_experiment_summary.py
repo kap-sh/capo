@@ -51,7 +51,7 @@ class InferenceExperimentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
+def _deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
     out: InferenceExperimentSummary = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
         import capo_sagemaker.types.inference_experiment_type
 
         out["type"] = (
-            capo_sagemaker.types.inference_experiment_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
         import capo_sagemaker.types.inference_experiment_schedule
 
         out["schedule"] = (
-            capo_sagemaker.types.inference_experiment_schedule.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_schedule._deserialize_aws_json_1_1(
                 data["Schedule"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
         import capo_sagemaker.types.inference_experiment_status
 
         out["status"] = (
-            capo_sagemaker.types.inference_experiment_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_experiment_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -86,14 +86,14 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["completion_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CompletionTime"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> InferenceExperimentSummary:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

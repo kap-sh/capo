@@ -49,7 +49,7 @@ class Certificate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Certificate:
+def _deserialize_aws_json_1_1(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:
         out["certificate_id"] = data["CertificateId"]
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_directory_service.types.certificate_state
 
         out["state"] = (
-            capo_directory_service.types.certificate_state.deserialize_aws_json_1_1(
+            capo_directory_service.types.certificate_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_directory_service.types.certificate_registered_date_time
 
         out["registered_date_time"] = (
-            capo_directory_service.types.certificate_registered_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.certificate_registered_date_time._deserialize_aws_json_1_1(
                 data["RegisteredDateTime"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_directory_service.types.certificate_expiry_date_time
 
         out["expiry_date_time"] = (
-            capo_directory_service.types.certificate_expiry_date_time.deserialize_aws_json_1_1(
+            capo_directory_service.types.certificate_expiry_date_time._deserialize_aws_json_1_1(
                 data["ExpiryDateTime"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_directory_service.types.certificate_type
 
         out["type"] = (
-            capo_directory_service.types.certificate_type.deserialize_aws_json_1_1(
+            capo_directory_service.types.certificate_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
         import capo_directory_service.types.client_cert_auth_settings
 
         out["client_cert_auth_settings"] = (
-            capo_directory_service.types.client_cert_auth_settings.deserialize_aws_json_1_1(
+            capo_directory_service.types.client_cert_auth_settings._deserialize_aws_json_1_1(
                 data["ClientCertAuthSettings"]
             )
         )
@@ -101,14 +101,14 @@ def deserialize_aws_json_1_1(data: dict) -> Certificate:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Certificate:
+def _deserialize_cbor(data: dict) -> Certificate:
     out: Certificate = {}  # type: ignore[typeddict-item]
     if data.get("CertificateId") is not None:
         out["certificate_id"] = data["CertificateId"]
     if data.get("State") is not None:
         import capo_directory_service.types.certificate_state
 
-        out["state"] = capo_directory_service.types.certificate_state.deserialize_cbor(
+        out["state"] = capo_directory_service.types.certificate_state._deserialize_cbor(
             data["State"]
         )
     if data.get("StateReason") is not None:
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> Certificate:
         import capo_directory_service.types.certificate_registered_date_time
 
         out["registered_date_time"] = (
-            capo_directory_service.types.certificate_registered_date_time.deserialize_cbor(
+            capo_directory_service.types.certificate_registered_date_time._deserialize_cbor(
                 data["RegisteredDateTime"]
             )
         )
@@ -127,21 +127,21 @@ def deserialize_cbor(data: dict) -> Certificate:
         import capo_directory_service.types.certificate_expiry_date_time
 
         out["expiry_date_time"] = (
-            capo_directory_service.types.certificate_expiry_date_time.deserialize_cbor(
+            capo_directory_service.types.certificate_expiry_date_time._deserialize_cbor(
                 data["ExpiryDateTime"]
             )
         )
     if data.get("Type") is not None:
         import capo_directory_service.types.certificate_type
 
-        out["type"] = capo_directory_service.types.certificate_type.deserialize_cbor(
+        out["type"] = capo_directory_service.types.certificate_type._deserialize_cbor(
             data["Type"]
         )
     if data.get("ClientCertAuthSettings") is not None:
         import capo_directory_service.types.client_cert_auth_settings
 
         out["client_cert_auth_settings"] = (
-            capo_directory_service.types.client_cert_auth_settings.deserialize_cbor(
+            capo_directory_service.types.client_cert_auth_settings._deserialize_cbor(
                 data["ClientCertAuthSettings"]
             )
         )

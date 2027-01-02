@@ -16,7 +16,7 @@ class GeoLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GeoLocation:
+def _deserialize_json(data: dict) -> GeoLocation:
     out: GeoLocation = {}  # type: ignore[typeddict-item]
     if data.get("lat") is not None:
         out["lat"] = float(data["lat"])

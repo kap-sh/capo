@@ -26,29 +26,31 @@ class GetTestCaseExecutionSummaryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetTestCaseExecutionSummaryResponse:
+def _deserialize_json(data: dict) -> GetTestCaseExecutionSummaryResponse:
     out: GetTestCaseExecutionSummaryResponse = {}  # type: ignore[typeddict-item]
     if data.get("StartTime") is not None:
         import capo_connect.types.timestamp
 
-        out["start_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["start_time"] = capo_connect.types.timestamp._deserialize_json(
             data["StartTime"]
         )
     if data.get("EndTime") is not None:
         import capo_connect.types.timestamp
 
-        out["end_time"] = capo_connect.types.timestamp.deserialize_json(data["EndTime"])
+        out["end_time"] = capo_connect.types.timestamp._deserialize_json(
+            data["EndTime"]
+        )
     if data.get("Status") is not None:
         import capo_connect.types.test_case_execution_status
 
-        out["status"] = capo_connect.types.test_case_execution_status.deserialize_json(
+        out["status"] = capo_connect.types.test_case_execution_status._deserialize_json(
             data["Status"]
         )
     if data.get("ObservationSummary") is not None:
         import capo_connect.types.observation_summary
 
         out["observation_summary"] = (
-            capo_connect.types.observation_summary.deserialize_json(
+            capo_connect.types.observation_summary._deserialize_json(
                 data["ObservationSummary"]
             )
         )

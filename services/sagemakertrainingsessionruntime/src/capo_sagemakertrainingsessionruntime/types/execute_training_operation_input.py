@@ -29,7 +29,7 @@ class ExecuteTrainingOperationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExecuteTrainingOperationInput) -> dict:
+def _serialize_json(value: ExecuteTrainingOperationInput) -> dict:
     out: dict = {}
     out["sequenceNumber"] = value["sequence_number"]
     if "client_token" in value:
@@ -37,20 +37,20 @@ def serialize_json(value: ExecuteTrainingOperationInput) -> dict:
     import capo_sagemakertrainingsessionruntime.types.operation_config
 
     out["operationConfig"] = (
-        capo_sagemakertrainingsessionruntime.types.operation_config.serialize_json(
+        capo_sagemakertrainingsessionruntime.types.operation_config._serialize_json(
             value["operation_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: ExecuteTrainingOperationInput) -> dict[str, Any]:
+def _redact_sensitive(value: ExecuteTrainingOperationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "operation_config" in value:
         import capo_sagemakertrainingsessionruntime.types.operation_config
 
         out["operation_config"] = (
-            capo_sagemakertrainingsessionruntime.types.operation_config.redact_sensitive(
+            capo_sagemakertrainingsessionruntime.types.operation_config._redact_sensitive(
                 value["operation_config"]
             )
         )

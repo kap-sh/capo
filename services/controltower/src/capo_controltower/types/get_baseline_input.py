@@ -14,7 +14,7 @@ class GetBaselineInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetBaselineInput) -> dict:
+def _serialize_json(value: GetBaselineInput) -> dict:
     out: dict = {}
     out["baselineIdentifier"] = value["baseline_identifier"]
     return out

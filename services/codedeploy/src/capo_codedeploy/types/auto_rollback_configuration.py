@@ -19,21 +19,21 @@ class AutoRollbackConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoRollbackConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: AutoRollbackConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "events" in value:
         import capo_codedeploy.types.auto_rollback_events_list
 
         out["events"] = (
-            capo_codedeploy.types.auto_rollback_events_list.serialize_aws_json_1_1(
+            capo_codedeploy.types.auto_rollback_events_list._serialize_aws_json_1_1(
                 value["events"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AutoRollbackConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> AutoRollbackConfiguration:
     out: AutoRollbackConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> AutoRollbackConfiguration:
         import capo_codedeploy.types.auto_rollback_events_list
 
         out["events"] = (
-            capo_codedeploy.types.auto_rollback_events_list.deserialize_aws_json_1_1(
+            capo_codedeploy.types.auto_rollback_events_list._deserialize_aws_json_1_1(
                 data["events"]
             )
         )
@@ -51,19 +51,19 @@ def deserialize_aws_json_1_1(data: dict) -> AutoRollbackConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AutoRollbackConfiguration) -> dict:
+def _serialize_cbor(value: AutoRollbackConfiguration) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "events" in value:
         import capo_codedeploy.types.auto_rollback_events_list
 
-        out["events"] = capo_codedeploy.types.auto_rollback_events_list.serialize_cbor(
+        out["events"] = capo_codedeploy.types.auto_rollback_events_list._serialize_cbor(
             value["events"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> AutoRollbackConfiguration:
+def _deserialize_cbor(data: dict) -> AutoRollbackConfiguration:
     out: AutoRollbackConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -73,7 +73,7 @@ def deserialize_cbor(data: dict) -> AutoRollbackConfiguration:
         import capo_codedeploy.types.auto_rollback_events_list
 
         out["events"] = (
-            capo_codedeploy.types.auto_rollback_events_list.deserialize_cbor(
+            capo_codedeploy.types.auto_rollback_events_list._deserialize_cbor(
                 data["events"]
             )
         )

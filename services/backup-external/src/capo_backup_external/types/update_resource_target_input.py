@@ -27,7 +27,7 @@ class UpdateResourceTargetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateResourceTargetInput) -> dict:
+def _serialize_json(value: UpdateResourceTargetInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateResourceTargetInput) -> dict:
         import capo_backup_external.types.resource_target_configuration
 
         out["TargetConfiguration"] = (
-            capo_backup_external.types.resource_target_configuration.serialize_json(
+            capo_backup_external.types.resource_target_configuration._serialize_json(
                 value["target_configuration"]
             )
         )
@@ -43,20 +43,20 @@ def serialize_json(value: UpdateResourceTargetInput) -> dict:
         import capo_backup_external.types.resource_target_configuration_source
 
         out["TargetConfigurationSource"] = (
-            capo_backup_external.types.resource_target_configuration_source.serialize_json(
+            capo_backup_external.types.resource_target_configuration_source._serialize_json(
                 value["target_configuration_source"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateResourceTargetInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateResourceTargetInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_configuration" in value:
         import capo_backup_external.types.resource_target_configuration
 
         out["target_configuration"] = (
-            capo_backup_external.types.resource_target_configuration.redact_sensitive(
+            capo_backup_external.types.resource_target_configuration._redact_sensitive(
                 value["target_configuration"]
             )
         )

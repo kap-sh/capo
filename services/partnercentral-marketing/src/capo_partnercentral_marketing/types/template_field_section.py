@@ -11,5 +11,5 @@ TemplateFieldSection: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> TemplateFieldSection:
+def _deserialize_cbor(data: str) -> TemplateFieldSection:
     return cast(TemplateFieldSection, data)

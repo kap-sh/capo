@@ -13,7 +13,7 @@ ModelPackageSummaries: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ModelPackageSummaries:
+def _deserialize_aws_json_1_1(data: dict) -> ModelPackageSummaries:
     out: ModelPackageSummaries = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelPackageSummaries:
         import capo_sagemaker.types.batch_describe_model_package_summary
 
         out[key] = (
-            capo_sagemaker.types.batch_describe_model_package_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.batch_describe_model_package_summary._deserialize_aws_json_1_1(
                 value
             )
         )

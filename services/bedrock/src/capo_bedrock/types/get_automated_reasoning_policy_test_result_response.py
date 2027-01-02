@@ -16,13 +16,13 @@ class GetAutomatedReasoningPolicyTestResultResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyTestResultResponse:
+def _deserialize_json(data: dict) -> GetAutomatedReasoningPolicyTestResultResponse:
     out: GetAutomatedReasoningPolicyTestResultResponse = {}  # type: ignore[typeddict-item]
     if data.get("testResult") is not None:
         import capo_bedrock.types.automated_reasoning_policy_test_result
 
         out["test_result"] = (
-            capo_bedrock.types.automated_reasoning_policy_test_result.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_test_result._deserialize_json(
                 data["testResult"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> GetAutomatedReasoningPolicyTestResultRespons
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetAutomatedReasoningPolicyTestResultResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -41,7 +41,7 @@ def redact_sensitive(
         import capo_bedrock.types.automated_reasoning_policy_test_result
 
         out["test_result"] = (
-            capo_bedrock.types.automated_reasoning_policy_test_result.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_test_result._redact_sensitive(
                 value["test_result"]
             )
         )

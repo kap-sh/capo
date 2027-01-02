@@ -71,21 +71,21 @@ class ContainerGroupDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerGroupDefinition:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerGroupDefinition:
     out: ContainerGroupDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinitionArn") is not None:
         out["container_group_definition_arn"] = data["ContainerGroupDefinitionArn"]
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("OperatingSystem") is not None:
         import capo_gamelift.types.container_operating_system
 
         out["operating_system"] = (
-            capo_gamelift.types.container_operating_system.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_operating_system._deserialize_aws_json_1_1(
                 data["OperatingSystem"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.container_group_type
 
         out["container_group_type"] = (
-            capo_gamelift.types.container_group_type.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_group_type._deserialize_aws_json_1_1(
                 data["ContainerGroupType"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.game_server_container_definition
 
         out["game_server_container_definition"] = (
-            capo_gamelift.types.game_server_container_definition.deserialize_aws_json_1_1(
+            capo_gamelift.types.game_server_container_definition._deserialize_aws_json_1_1(
                 data["GameServerContainerDefinition"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.support_container_definition_list
 
         out["support_container_definitions"] = (
-            capo_gamelift.types.support_container_definition_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.support_container_definition_list._deserialize_aws_json_1_1(
                 data["SupportContainerDefinitions"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.container_group_definition_status
 
         out["status"] = (
-            capo_gamelift.types.container_group_definition_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.container_group_definition_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -137,21 +137,21 @@ def deserialize_aws_json_1_1(data: dict) -> ContainerGroupDefinition:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ContainerGroupDefinition:
+def _deserialize_cbor(data: dict) -> ContainerGroupDefinition:
     out: ContainerGroupDefinition = {}  # type: ignore[typeddict-item]
     if data.get("ContainerGroupDefinitionArn") is not None:
         out["container_group_definition_arn"] = data["ContainerGroupDefinitionArn"]
     if data.get("CreationTime") is not None:
         import capo_gamelift.types.timestamp
 
-        out["creation_time"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["creation_time"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["CreationTime"]
         )
     if data.get("OperatingSystem") is not None:
         import capo_gamelift.types.container_operating_system
 
         out["operating_system"] = (
-            capo_gamelift.types.container_operating_system.deserialize_cbor(
+            capo_gamelift.types.container_operating_system._deserialize_cbor(
                 data["OperatingSystem"]
             )
         )
@@ -161,7 +161,7 @@ def deserialize_cbor(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.container_group_type
 
         out["container_group_type"] = (
-            capo_gamelift.types.container_group_type.deserialize_cbor(
+            capo_gamelift.types.container_group_type._deserialize_cbor(
                 data["ContainerGroupType"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_cbor(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.game_server_container_definition
 
         out["game_server_container_definition"] = (
-            capo_gamelift.types.game_server_container_definition.deserialize_cbor(
+            capo_gamelift.types.game_server_container_definition._deserialize_cbor(
                 data["GameServerContainerDefinition"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_cbor(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.support_container_definition_list
 
         out["support_container_definitions"] = (
-            capo_gamelift.types.support_container_definition_list.deserialize_cbor(
+            capo_gamelift.types.support_container_definition_list._deserialize_cbor(
                 data["SupportContainerDefinitions"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_cbor(data: dict) -> ContainerGroupDefinition:
         import capo_gamelift.types.container_group_definition_status
 
         out["status"] = (
-            capo_gamelift.types.container_group_definition_status.deserialize_cbor(
+            capo_gamelift.types.container_group_definition_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -202,13 +202,13 @@ def deserialize_cbor(data: dict) -> ContainerGroupDefinition:
     return out
 
 
-def redact_sensitive(value: ContainerGroupDefinition) -> dict[str, Any]:
+def _redact_sensitive(value: ContainerGroupDefinition) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "game_server_container_definition" in value:
         import capo_gamelift.types.game_server_container_definition
 
         out["game_server_container_definition"] = (
-            capo_gamelift.types.game_server_container_definition.redact_sensitive(
+            capo_gamelift.types.game_server_container_definition._redact_sensitive(
                 value["game_server_container_definition"]
             )
         )
@@ -216,7 +216,7 @@ def redact_sensitive(value: ContainerGroupDefinition) -> dict[str, Any]:
         import capo_gamelift.types.support_container_definition_list
 
         out["support_container_definitions"] = (
-            capo_gamelift.types.support_container_definition_list.redact_sensitive(
+            capo_gamelift.types.support_container_definition_list._redact_sensitive(
                 value["support_container_definitions"]
             )
         )

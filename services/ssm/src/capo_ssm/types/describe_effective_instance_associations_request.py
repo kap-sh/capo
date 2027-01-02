@@ -22,7 +22,9 @@ class DescribeEffectiveInstanceAssociationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEffectiveInstanceAssociationsRequest) -> dict:
+def _serialize_aws_json_1_1(
+    value: DescribeEffectiveInstanceAssociationsRequest,
+) -> dict:
     out: dict = {}
     out["InstanceId"] = value["instance_id"]
     if "max_results" in value:

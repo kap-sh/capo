@@ -14,14 +14,14 @@ class Host(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Host) -> dict:
+def _serialize_json(value: Host) -> dict:
     out: dict = {}
     if "source_path" in value:
         out["sourcePath"] = value["source_path"]
     return out
 
 
-def deserialize_json(data: dict) -> Host:
+def _deserialize_json(data: dict) -> Host:
     out: Host = {}  # type: ignore[typeddict-item]
     if data.get("sourcePath") is not None:
         out["source_path"] = data["sourcePath"]

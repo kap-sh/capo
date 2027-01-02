@@ -39,7 +39,7 @@ class DesignationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DesignationSummary:
+def _deserialize_json(data: dict) -> DesignationSummary:
     out: DesignationSummary = {}  # type: ignore[typeddict-item]
     if data.get("domainId") is not None:
         out["domain_id"] = data["domainId"]
@@ -58,8 +58,10 @@ def deserialize_json(data: dict) -> DesignationSummary:
     if data.get("designationType") is not None:
         import capo_datazone.types.designation_type
 
-        out["designation_type"] = capo_datazone.types.designation_type.deserialize_json(
-            data["designationType"]
+        out["designation_type"] = (
+            capo_datazone.types.designation_type._deserialize_json(
+                data["designationType"]
+            )
         )
     if data.get("deletionProtection") is not None:
         out["deletion_protection"] = data["deletionProtection"]
@@ -84,7 +86,7 @@ def deserialize_json(data: dict) -> DesignationSummary:
     return out
 
 
-def redact_sensitive(value: DesignationSummary) -> dict[str, Any]:
+def _redact_sensitive(value: DesignationSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

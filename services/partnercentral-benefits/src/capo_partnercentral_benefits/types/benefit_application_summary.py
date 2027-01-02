@@ -60,7 +60,7 @@ class BenefitApplicationSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
+def _deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
     out: BenefitApplicationSummary = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
         import capo_partnercentral_benefits.types.programs
 
         out["programs"] = (
-            capo_partnercentral_benefits.types.programs.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.programs._deserialize_aws_json_1_0(
                 data["Programs"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
         import capo_partnercentral_benefits.types.fulfillment_types
 
         out["fulfillment_types"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.fulfillment_types._deserialize_aws_json_1_0(
                 data["FulfillmentTypes"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
         import capo_partnercentral_benefits.types.benefit_application_status
 
         out["status"] = (
-            capo_partnercentral_benefits.types.benefit_application_status.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_application_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
         import capo_partnercentral_benefits.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
         import capo_partnercentral_benefits.types.timestamp
 
         out["updated_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
         import capo_partnercentral_benefits.types.attributes
 
         out["benefit_application_details"] = (
-            capo_partnercentral_benefits.types.attributes.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.attributes._deserialize_aws_json_1_0(
                 data["BenefitApplicationDetails"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> BenefitApplicationSummary:
         import capo_partnercentral_benefits.types.arns
 
         out["associated_resources"] = (
-            capo_partnercentral_benefits.types.arns.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.arns._deserialize_aws_json_1_0(
                 data["AssociatedResources"]
             )
         )

@@ -212,7 +212,7 @@ class AsyncMachineLearningClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncMachineLearningClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -288,7 +288,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AddTags")
         )
         input_: capo_machine_learning.types.add_tags_input.AddTagsInput = {
@@ -348,7 +348,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateBatchPrediction")
         )
         input_: capo_machine_learning.types.create_batch_prediction_input.CreateBatchPredictionInput = {
@@ -418,11 +418,11 @@ class AsyncMachineLearningClient:
         ) -> dict[str, Any]:
             import capo_machine_learning.types.create_data_source_from_rds_input
 
-            return capo_machine_learning.types.create_data_source_from_rds_input.redact_sensitive(
+            return capo_machine_learning.types.create_data_source_from_rds_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateDataSourceFromRDS", redact_input=_redact_input),
         )
@@ -494,11 +494,11 @@ class AsyncMachineLearningClient:
         ) -> dict[str, Any]:
             import capo_machine_learning.types.create_data_source_from_redshift_input
 
-            return capo_machine_learning.types.create_data_source_from_redshift_input.redact_sensitive(
+            return capo_machine_learning.types.create_data_source_from_redshift_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataSourceFromRedshift", redact_input=_redact_input
@@ -565,7 +565,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDataSourceFromS3")
         )
         input_: capo_machine_learning.types.create_data_source_from_s3_input.CreateDataSourceFromS3Input = {
@@ -626,7 +626,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEvaluation")
         )
         input_: capo_machine_learning.types.create_evaluation_input.CreateEvaluationInput = {
@@ -694,7 +694,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateMLModel")
         )
         input_: capo_machine_learning.types.create_ml_model_input.CreateMLModelInput = {
@@ -752,7 +752,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRealtimeEndpoint")
         )
         input_: capo_machine_learning.types.create_realtime_endpoint_input.CreateRealtimeEndpointInput = {
@@ -800,7 +800,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteBatchPrediction")
         )
         input_: capo_machine_learning.types.delete_batch_prediction_input.DeleteBatchPredictionInput = {
@@ -848,7 +848,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDataSource")
         )
         input_: capo_machine_learning.types.delete_data_source_input.DeleteDataSourceInput = {
@@ -896,7 +896,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEvaluation")
         )
         input_: capo_machine_learning.types.delete_evaluation_input.DeleteEvaluationInput = {
@@ -944,7 +944,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteMLModel")
         )
         input_: capo_machine_learning.types.delete_ml_model_input.DeleteMLModelInput = {
@@ -992,7 +992,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRealtimeEndpoint")
         )
         input_: capo_machine_learning.types.delete_realtime_endpoint_input.DeleteRealtimeEndpointInput = {
@@ -1045,7 +1045,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteTags")
         )
         input_: capo_machine_learning.types.delete_tags_input.DeleteTagsInput = {
@@ -1132,7 +1132,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeBatchPredictions")
         )
         input_: capo_machine_learning.types.describe_batch_predictions_input.DescribeBatchPredictionsInput = {}
@@ -1400,7 +1400,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDataSources")
         )
         input_: capo_machine_learning.types.describe_data_sources_input.DescribeDataSourcesInput = {}
@@ -1668,7 +1668,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEvaluations")
         )
         input_: capo_machine_learning.types.describe_evaluations_input.DescribeEvaluationsInput = {}
@@ -1936,7 +1936,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeMLModels")
         )
         input_: capo_machine_learning.types.describe_ml_models_input.DescribeMLModelsInput = {}
@@ -2169,7 +2169,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTags")
         )
         input_: capo_machine_learning.types.describe_tags_input.DescribeTagsInput = {
@@ -2218,7 +2218,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetBatchPrediction")
         )
         input_: capo_machine_learning.types.get_batch_prediction_input.GetBatchPredictionInput = {
@@ -2268,7 +2268,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDataSource")
         )
         input_: capo_machine_learning.types.get_data_source_input.GetDataSourceInput = {
@@ -2318,7 +2318,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetEvaluation")
         )
         input_: capo_machine_learning.types.get_evaluation_input.GetEvaluationInput = {
@@ -2368,7 +2368,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMLModel")
         )
         input_: capo_machine_learning.types.get_ml_model_input.GetMLModelInput = {
@@ -2422,7 +2422,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("Predict")
         )
         input_: capo_machine_learning.types.predict_input.PredictInput = {
@@ -2474,7 +2474,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateBatchPrediction")
         )
         input_: capo_machine_learning.types.update_batch_prediction_input.UpdateBatchPredictionInput = {
@@ -2525,7 +2525,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDataSource")
         )
         input_: capo_machine_learning.types.update_data_source_input.UpdateDataSourceInput = {
@@ -2576,7 +2576,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEvaluation")
         )
         input_: capo_machine_learning.types.update_evaluation_input.UpdateEvaluationInput = {
@@ -2633,7 +2633,7 @@ class AsyncMachineLearningClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateMLModel")
         )
         input_: capo_machine_learning.types.update_ml_model_input.UpdateMLModelInput = {

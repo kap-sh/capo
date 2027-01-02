@@ -21,13 +21,13 @@ class Via(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Via:
+def _deserialize_json(data: dict) -> Via:
     out: Via = {}  # type: ignore[typeddict-item]
     if data.get("NetworkFunctionGroups") is not None:
         import capo_networkmanager.types.network_function_group_list
 
         out["network_function_groups"] = (
-            capo_networkmanager.types.network_function_group_list.deserialize_json(
+            capo_networkmanager.types.network_function_group_list._deserialize_json(
                 data["NetworkFunctionGroups"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> Via:
         import capo_networkmanager.types.with_edge_overrides_list
 
         out["with_edge_overrides"] = (
-            capo_networkmanager.types.with_edge_overrides_list.deserialize_json(
+            capo_networkmanager.types.with_edge_overrides_list._deserialize_json(
                 data["WithEdgeOverrides"]
             )
         )

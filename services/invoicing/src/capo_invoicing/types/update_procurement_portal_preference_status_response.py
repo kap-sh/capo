@@ -14,7 +14,7 @@ class UpdateProcurementPortalPreferenceStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> UpdateProcurementPortalPreferenceStatusResponse:
     out: UpdateProcurementPortalPreferenceStatusResponse = {}  # type: ignore[typeddict-item]

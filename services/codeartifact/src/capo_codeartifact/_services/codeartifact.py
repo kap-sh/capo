@@ -268,7 +268,7 @@ class codeartifactClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[codeartifactClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -347,7 +347,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateExternalConnection")
         )
         input_: capo_codeartifact.types.associate_external_connection_request.AssociateExternalConnectionRequest = {
@@ -434,7 +434,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CopyPackageVersions")
         )
         input_: capo_codeartifact.types.copy_package_versions_request.CopyPackageVersionsRequest = {
@@ -505,7 +505,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateDomain")
         )
         input_: capo_codeartifact.types.create_domain_request.CreateDomainRequest = {
@@ -572,7 +572,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackageGroup")
         )
         input_: capo_codeartifact.types.create_package_group_request.CreatePackageGroupRequest = {
@@ -644,7 +644,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRepository")
         )
         input_: capo_codeartifact.types.create_repository_request.CreateRepositoryRequest = {
@@ -704,7 +704,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomain")
         )
         input_: capo_codeartifact.types.delete_domain_request.DeleteDomainRequest = {
@@ -762,7 +762,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDomainPermissionsPolicy")
         )
         input_: capo_codeartifact.types.delete_domain_permissions_policy_request.DeleteDomainPermissionsPolicyRequest = {
@@ -828,7 +828,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackage")
         )
         input_: capo_codeartifact.types.delete_package_request.DeletePackageRequest = {
@@ -890,7 +890,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackageGroup")
         )
         input_: capo_codeartifact.types.delete_package_group_request.DeletePackageGroupRequest = {
@@ -961,7 +961,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackageVersions")
         )
         input_: capo_codeartifact.types.delete_package_versions_request.DeletePackageVersionsRequest = {
@@ -1025,7 +1025,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepository")
         )
         input_: capo_codeartifact.types.delete_repository_request.DeleteRepositoryRequest = {
@@ -1086,7 +1086,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepositoryPermissionsPolicy")
         )
         input_: capo_codeartifact.types.delete_repository_permissions_policy_request.DeleteRepositoryPermissionsPolicyRequest = {
@@ -1142,7 +1142,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDomain")
         )
         input_: capo_codeartifact.types.describe_domain_request.DescribeDomainRequest = {
@@ -1205,7 +1205,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackage")
         )
         input_: capo_codeartifact.types.describe_package_request.DescribePackageRequest = {
@@ -1265,7 +1265,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackageGroup")
         )
         input_: capo_codeartifact.types.describe_package_group_request.DescribePackageGroupRequest = {
@@ -1332,7 +1332,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackageVersion")
         )
         input_: capo_codeartifact.types.describe_package_version_request.DescribePackageVersionRequest = {
@@ -1393,7 +1393,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeRepository")
         )
         input_: capo_codeartifact.types.describe_repository_request.DescribeRepositoryRequest = {
@@ -1453,7 +1453,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateExternalConnection")
         )
         input_: capo_codeartifact.types.disassociate_external_connection_request.DisassociateExternalConnectionRequest = {
@@ -1529,7 +1529,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisposePackageVersions")
         )
         input_: capo_codeartifact.types.dispose_package_versions_request.DisposePackageVersionsRequest = {
@@ -1599,7 +1599,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAssociatedPackageGroup")
         )
         input_: capo_codeartifact.types.get_associated_package_group_request.GetAssociatedPackageGroupRequest = {
@@ -1660,7 +1660,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAuthorizationToken")
         )
         input_: capo_codeartifact.types.get_authorization_token_request.GetAuthorizationTokenRequest = {
@@ -1715,7 +1715,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDomainPermissionsPolicy")
         )
         input_: capo_codeartifact.types.get_domain_permissions_policy_request.GetDomainPermissionsPolicyRequest = {
@@ -1793,11 +1793,11 @@ class codeartifactClient:
         ) -> dict[str, Any]:
             import capo_codeartifact.types.get_package_version_asset_result
 
-            return capo_codeartifact.types.get_package_version_asset_result.redact_sensitive(
+            return capo_codeartifact.types.get_package_version_asset_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetPackageVersionAsset", redact_output=_redact_output),
         )
@@ -1874,7 +1874,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPackageVersionReadme")
         )
         input_: capo_codeartifact.types.get_package_version_readme_request.GetPackageVersionReadmeRequest = {
@@ -1941,7 +1941,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositoryEndpoint")
         )
         input_: capo_codeartifact.types.get_repository_endpoint_request.GetRepositoryEndpointRequest = {
@@ -2000,7 +2000,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositoryPermissionsPolicy")
         )
         input_: capo_codeartifact.types.get_repository_permissions_policy_request.GetRepositoryPermissionsPolicyRequest = {
@@ -2067,7 +2067,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAllowedRepositoriesForGroup")
         )
         input_: capo_codeartifact.types.list_allowed_repositories_for_group_request.ListAllowedRepositoriesForGroupRequest = {
@@ -2173,7 +2173,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListAssociatedPackages")
         )
         input_: capo_codeartifact.types.list_associated_packages_request.ListAssociatedPackagesRequest = {
@@ -2272,7 +2272,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDomains")
         )
         input_: capo_codeartifact.types.list_domains_request.ListDomainsRequest = {}
@@ -2363,7 +2363,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackageGroups")
         )
         input_: capo_codeartifact.types.list_package_groups_request.ListPackageGroupsRequest = {
@@ -2482,7 +2482,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackages")
         )
         input_: capo_codeartifact.types.list_packages_request.ListPackagesRequest = {
@@ -2618,7 +2618,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackageVersionAssets")
         )
         input_: capo_codeartifact.types.list_package_version_assets_request.ListPackageVersionAssetsRequest = {
@@ -2739,7 +2739,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackageVersionDependencies")
         )
         input_: capo_codeartifact.types.list_package_version_dependencies_request.ListPackageVersionDependenciesRequest = {
@@ -2832,7 +2832,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackageVersions")
         )
         input_: capo_codeartifact.types.list_package_versions_request.ListPackageVersionsRequest = {
@@ -2959,7 +2959,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositories")
         )
         input_: capo_codeartifact.types.list_repositories_request.ListRepositoriesRequest = {}
@@ -3060,7 +3060,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositoriesInDomain")
         )
         input_: capo_codeartifact.types.list_repositories_in_domain_request.ListRepositoriesInDomainRequest = {
@@ -3169,7 +3169,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubPackageGroups")
         )
         input_: capo_codeartifact.types.list_sub_package_groups_request.ListSubPackageGroupsRequest = {
@@ -3256,7 +3256,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codeartifact.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3336,11 +3336,11 @@ class codeartifactClient:
         ) -> dict[str, Any]:
             import capo_codeartifact.types.publish_package_version_request
 
-            return capo_codeartifact.types.publish_package_version_request.redact_sensitive(
+            return capo_codeartifact.types.publish_package_version_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PublishPackageVersion", redact_input=_redact_input),
         )
@@ -3414,7 +3414,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutDomainPermissionsPolicy")
         )
         input_: capo_codeartifact.types.put_domain_permissions_policy_request.PutDomainPermissionsPolicyRequest = {
@@ -3482,7 +3482,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPackageOriginConfiguration")
         )
         input_: capo_codeartifact.types.put_package_origin_configuration_request.PutPackageOriginConfigurationRequest = {
@@ -3551,7 +3551,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutRepositoryPermissionsPolicy")
         )
         input_: capo_codeartifact.types.put_repository_permissions_policy_request.PutRepositoryPermissionsPolicyRequest = {
@@ -3608,7 +3608,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codeartifact.types.tag_resource_request.TagResourceRequest = {
@@ -3659,7 +3659,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codeartifact.types.untag_resource_request.UntagResourceRequest = {
@@ -3720,7 +3720,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePackageGroup")
         )
         input_: capo_codeartifact.types.update_package_group_request.UpdatePackageGroupRequest = {
@@ -3793,7 +3793,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePackageGroupOriginConfiguration")
         )
         input_: capo_codeartifact.types.update_package_group_origin_configuration_request.UpdatePackageGroupOriginConfigurationRequest = {
@@ -3876,7 +3876,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdatePackageVersionsStatus")
         )
         input_: capo_codeartifact.types.update_package_versions_status_request.UpdatePackageVersionsStatusRequest = {
@@ -3950,7 +3950,7 @@ class codeartifactClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRepository")
         )
         input_: capo_codeartifact.types.update_repository_request.UpdateRepositoryRequest = {

@@ -14,10 +14,10 @@ class GetFacetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFacetResponse:
+def _deserialize_json(data: dict) -> GetFacetResponse:
     out: GetFacetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Facet") is not None:
         import capo_clouddirectory.types.facet
 
-        out["facet"] = capo_clouddirectory.types.facet.deserialize_json(data["Facet"])
+        out["facet"] = capo_clouddirectory.types.facet._deserialize_json(data["Facet"])
     return out

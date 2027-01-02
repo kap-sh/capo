@@ -26,7 +26,7 @@ class UpdateTrustedTokenIssuerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateTrustedTokenIssuerRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateTrustedTokenIssuerRequest) -> dict:
     out: dict = {}
     out["TrustedTokenIssuerArn"] = value["trusted_token_issuer_arn"]
     if "name" in value:
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateTrustedTokenIssuerRequest) -> dict:
         import capo_sso_admin.types.trusted_token_issuer_update_configuration
 
         out["TrustedTokenIssuerConfiguration"] = (
-            capo_sso_admin.types.trusted_token_issuer_update_configuration.serialize_aws_json_1_1(
+            capo_sso_admin.types.trusted_token_issuer_update_configuration._serialize_aws_json_1_1(
                 value["trusted_token_issuer_configuration"]
             )
         )

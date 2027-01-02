@@ -14,7 +14,7 @@ class ConnectCaseInputContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectCaseInputContent) -> dict:
+def _serialize_json(value: ConnectCaseInputContent) -> dict:
     out: dict = {}
     out["caseId"] = value["case_id"]
     return out

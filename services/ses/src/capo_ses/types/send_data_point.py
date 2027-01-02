@@ -25,13 +25,13 @@ class SendDataPoint(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> SendDataPoint:
+def _deserialize_query(el: Element) -> SendDataPoint:
     out: SendDataPoint = {}  # type: ignore[typeddict-item]
     child_timestamp = el.find("Timestamp")
     if child_timestamp is not None:
         import capo_ses.types.timestamp
 
-        out["timestamp"] = capo_ses.types.timestamp.deserialize_query(child_timestamp)
+        out["timestamp"] = capo_ses.types.timestamp._deserialize_query(child_timestamp)
     child_delivery_attempts = el.find("DeliveryAttempts")
     if child_delivery_attempts is not None:
         out["delivery_attempts"] = int(child_delivery_attempts.text or "")

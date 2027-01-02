@@ -14,14 +14,14 @@ class TableRecordExpirationSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TableRecordExpirationSettings) -> dict:
+def _serialize_json(value: TableRecordExpirationSettings) -> dict:
     out: dict = {}
     if "days" in value:
         out["days"] = value["days"]
     return out
 
 
-def deserialize_json(data: dict) -> TableRecordExpirationSettings:
+def _deserialize_json(data: dict) -> TableRecordExpirationSettings:
     out: TableRecordExpirationSettings = {}  # type: ignore[typeddict-item]
     if data.get("days") is not None:
         out["days"] = data["days"]

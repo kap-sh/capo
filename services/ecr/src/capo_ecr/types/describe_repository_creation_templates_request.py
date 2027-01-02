@@ -20,12 +20,12 @@ class DescribeRepositoryCreationTemplatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeRepositoryCreationTemplatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeRepositoryCreationTemplatesRequest) -> dict:
     out: dict = {}
     if "prefixes" in value:
         import capo_ecr.types.prefix_list
 
-        out["prefixes"] = capo_ecr.types.prefix_list.serialize_aws_json_1_1(
+        out["prefixes"] = capo_ecr.types.prefix_list._serialize_aws_json_1_1(
             value["prefixes"]
         )
     if "next_token" in value:

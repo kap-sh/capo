@@ -7,5 +7,5 @@ ResourceCreationTime: TypeAlias = datetime.datetime
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: float) -> ResourceCreationTime:
+def _deserialize_aws_json_1_1(data: float) -> ResourceCreationTime:
     return datetime.datetime.fromtimestamp(float(data), tz=datetime.timezone.utc)

@@ -35,15 +35,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InstanceNotFound":
-            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.instance_not_found.InstanceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInput":
-            raise capo_servicediscovery.errors.invalid_input.InvalidInput.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.invalid_input.InvalidInput._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceNotFound":
-            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound.from_aws_json_1_1(
+            raise capo_servicediscovery.errors.service_not_found.ServiceNotFound._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -54,7 +54,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.get_instance_response.GetInstanceResponse:
     out: capo_servicediscovery.types.get_instance_response.GetInstanceResponse = (
-        capo_servicediscovery.types.get_instance_response.deserialize_aws_json_1_1(
+        capo_servicediscovery.types.get_instance_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -65,7 +65,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_servicediscovery.types.get_instance_response.GetInstanceResponse:
     out: capo_servicediscovery.types.get_instance_response.GetInstanceResponse = (
-        capo_servicediscovery.types.get_instance_response.deserialize_aws_json_1_1(
+        capo_servicediscovery.types.get_instance_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -117,7 +117,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "Route53AutoNaming_v20170314.GetInstance"
     body: bytes | None = json.dumps(
-        capo_servicediscovery.types.get_instance_request.serialize_aws_json_1_1(input_),
+        capo_servicediscovery.types.get_instance_request._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

@@ -16,24 +16,26 @@ class ValidityPeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValidityPeriod) -> dict:
+def _serialize_json(value: ValidityPeriod) -> dict:
     out: dict = {}
     import capo_pca_connector_ad.types.validity_period_type
 
-    out["PeriodType"] = capo_pca_connector_ad.types.validity_period_type.serialize_json(
-        value["period_type"]
+    out["PeriodType"] = (
+        capo_pca_connector_ad.types.validity_period_type._serialize_json(
+            value["period_type"]
+        )
     )
     out["Period"] = value["period"]
     return out
 
 
-def deserialize_json(data: dict) -> ValidityPeriod:
+def _deserialize_json(data: dict) -> ValidityPeriod:
     out: ValidityPeriod = {}  # type: ignore[typeddict-item]
     if data.get("PeriodType") is not None:
         import capo_pca_connector_ad.types.validity_period_type
 
         out["period_type"] = (
-            capo_pca_connector_ad.types.validity_period_type.deserialize_json(
+            capo_pca_connector_ad.types.validity_period_type._deserialize_json(
                 data["PeriodType"]
             )
         )

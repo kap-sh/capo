@@ -16,26 +16,26 @@ class AwsOpportunityCustomer(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityCustomer:
+def _deserialize_aws_json_1_0(data: dict) -> AwsOpportunityCustomer:
     out: AwsOpportunityCustomer = {}  # type: ignore[typeddict-item]
     if data.get("Contacts") is not None:
         import capo_partnercentral_selling.types.customer_contacts_list
 
         out["contacts"] = (
-            capo_partnercentral_selling.types.customer_contacts_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.customer_contacts_list._deserialize_aws_json_1_0(
                 data["Contacts"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsOpportunityCustomer) -> dict[str, Any]:
+def _redact_sensitive(value: AwsOpportunityCustomer) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "contacts" in value:
         import capo_partnercentral_selling.types.customer_contacts_list
 
         out["contacts"] = (
-            capo_partnercentral_selling.types.customer_contacts_list.redact_sensitive(
+            capo_partnercentral_selling.types.customer_contacts_list._redact_sensitive(
                 value["contacts"]
             )
         )

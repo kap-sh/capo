@@ -21,6 +21,6 @@ class DeleteFunctionUrlConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteFunctionUrlConfigRequest) -> dict:
+def _serialize_json(value: DeleteFunctionUrlConfigRequest) -> dict:
     out: dict = {}
     return out

@@ -55,7 +55,7 @@ class ContactDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ContactDetail) -> dict:
+def _serialize_aws_json_1_1(value: ContactDetail) -> dict:
     out: dict = {}
     if "first_name" in value:
         out["FirstName"] = value["first_name"]
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: ContactDetail) -> dict:
         import capo_route_53_domains.types.contact_type
 
         out["ContactType"] = (
-            capo_route_53_domains.types.contact_type.serialize_aws_json_1_1(
+            capo_route_53_domains.types.contact_type._serialize_aws_json_1_1(
                 value["contact_type"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_aws_json_1_1(value: ContactDetail) -> dict:
         import capo_route_53_domains.types.country_code
 
         out["CountryCode"] = (
-            capo_route_53_domains.types.country_code.serialize_aws_json_1_1(
+            capo_route_53_domains.types.country_code._serialize_aws_json_1_1(
                 value["country_code"]
             )
         )
@@ -99,14 +99,14 @@ def serialize_aws_json_1_1(value: ContactDetail) -> dict:
         import capo_route_53_domains.types.extra_param_list
 
         out["ExtraParams"] = (
-            capo_route_53_domains.types.extra_param_list.serialize_aws_json_1_1(
+            capo_route_53_domains.types.extra_param_list._serialize_aws_json_1_1(
                 value["extra_params"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ContactDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ContactDetail:
     out: ContactDetail = {}  # type: ignore[typeddict-item]
     if data.get("FirstName") is not None:
         out["first_name"] = data["FirstName"]
@@ -116,7 +116,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactDetail:
         import capo_route_53_domains.types.contact_type
 
         out["contact_type"] = (
-            capo_route_53_domains.types.contact_type.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.contact_type._deserialize_aws_json_1_1(
                 data["ContactType"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactDetail:
         import capo_route_53_domains.types.country_code
 
         out["country_code"] = (
-            capo_route_53_domains.types.country_code.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.country_code._deserialize_aws_json_1_1(
                 data["CountryCode"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactDetail:
         import capo_route_53_domains.types.extra_param_list
 
         out["extra_params"] = (
-            capo_route_53_domains.types.extra_param_list.deserialize_aws_json_1_1(
+            capo_route_53_domains.types.extra_param_list._deserialize_aws_json_1_1(
                 data["ExtraParams"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> ContactDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContactDetail) -> dict:
+def _serialize_cbor(value: ContactDetail) -> dict:
     out: dict = {}
     if "first_name" in value:
         out["FirstName"] = value["first_name"]
@@ -167,7 +167,7 @@ def serialize_cbor(value: ContactDetail) -> dict:
     if "contact_type" in value:
         import capo_route_53_domains.types.contact_type
 
-        out["ContactType"] = capo_route_53_domains.types.contact_type.serialize_cbor(
+        out["ContactType"] = capo_route_53_domains.types.contact_type._serialize_cbor(
             value["contact_type"]
         )
     if "organization_name" in value:
@@ -183,7 +183,7 @@ def serialize_cbor(value: ContactDetail) -> dict:
     if "country_code" in value:
         import capo_route_53_domains.types.country_code
 
-        out["CountryCode"] = capo_route_53_domains.types.country_code.serialize_cbor(
+        out["CountryCode"] = capo_route_53_domains.types.country_code._serialize_cbor(
             value["country_code"]
         )
     if "zip_code" in value:
@@ -198,14 +198,14 @@ def serialize_cbor(value: ContactDetail) -> dict:
         import capo_route_53_domains.types.extra_param_list
 
         out["ExtraParams"] = (
-            capo_route_53_domains.types.extra_param_list.serialize_cbor(
+            capo_route_53_domains.types.extra_param_list._serialize_cbor(
                 value["extra_params"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> ContactDetail:
+def _deserialize_cbor(data: dict) -> ContactDetail:
     out: ContactDetail = {}  # type: ignore[typeddict-item]
     if data.get("FirstName") is not None:
         out["first_name"] = data["FirstName"]
@@ -214,8 +214,10 @@ def deserialize_cbor(data: dict) -> ContactDetail:
     if data.get("ContactType") is not None:
         import capo_route_53_domains.types.contact_type
 
-        out["contact_type"] = capo_route_53_domains.types.contact_type.deserialize_cbor(
-            data["ContactType"]
+        out["contact_type"] = (
+            capo_route_53_domains.types.contact_type._deserialize_cbor(
+                data["ContactType"]
+            )
         )
     if data.get("OrganizationName") is not None:
         out["organization_name"] = data["OrganizationName"]
@@ -230,8 +232,10 @@ def deserialize_cbor(data: dict) -> ContactDetail:
     if data.get("CountryCode") is not None:
         import capo_route_53_domains.types.country_code
 
-        out["country_code"] = capo_route_53_domains.types.country_code.deserialize_cbor(
-            data["CountryCode"]
+        out["country_code"] = (
+            capo_route_53_domains.types.country_code._deserialize_cbor(
+                data["CountryCode"]
+            )
         )
     if data.get("ZipCode") is not None:
         out["zip_code"] = data["ZipCode"]
@@ -245,7 +249,7 @@ def deserialize_cbor(data: dict) -> ContactDetail:
         import capo_route_53_domains.types.extra_param_list
 
         out["extra_params"] = (
-            capo_route_53_domains.types.extra_param_list.deserialize_cbor(
+            capo_route_53_domains.types.extra_param_list._deserialize_cbor(
                 data["ExtraParams"]
             )
         )

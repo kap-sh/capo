@@ -14,14 +14,14 @@ class SourceSegment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceSegment) -> dict:
+def _serialize_json(value: SourceSegment) -> dict:
     out: dict = {}
     if "segment_definition_name" in value:
         out["SegmentDefinitionName"] = value["segment_definition_name"]
     return out
 
 
-def deserialize_json(data: dict) -> SourceSegment:
+def _deserialize_json(data: dict) -> SourceSegment:
     out: SourceSegment = {}  # type: ignore[typeddict-item]
     if data.get("SegmentDefinitionName") is not None:
         out["segment_definition_name"] = data["SegmentDefinitionName"]

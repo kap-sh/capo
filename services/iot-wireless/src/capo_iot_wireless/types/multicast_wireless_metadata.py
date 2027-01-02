@@ -15,13 +15,13 @@ class MulticastWirelessMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MulticastWirelessMetadata) -> dict:
+def _serialize_json(value: MulticastWirelessMetadata) -> dict:
     out: dict = {}
     if "lo_ra_wan" in value:
         import capo_iot_wireless.types.lo_ra_wan_multicast_metadata
 
         out["LoRaWAN"] = (
-            capo_iot_wireless.types.lo_ra_wan_multicast_metadata.serialize_json(
+            capo_iot_wireless.types.lo_ra_wan_multicast_metadata._serialize_json(
                 value["lo_ra_wan"]
             )
         )

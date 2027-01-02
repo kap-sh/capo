@@ -34,7 +34,7 @@ class ReportJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReportJob:
+def _deserialize_json(data: dict) -> ReportJob:
     out: ReportJob = {}  # type: ignore[typeddict-item]
     if data.get("ReportJobId") is not None:
         out["report_job_id"] = data["ReportJobId"]
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> ReportJob:
     if data.get("CreationTime") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     if data.get("CompletionTime") is not None:
         import capo_backup.types.timestamp
 
-        out["completion_time"] = capo_backup.types.timestamp.deserialize_json(
+        out["completion_time"] = capo_backup.types.timestamp._deserialize_json(
             data["CompletionTime"]
         )
     if data.get("Status") is not None:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> ReportJob:
         import capo_backup.types.report_destination
 
         out["report_destination"] = (
-            capo_backup.types.report_destination.deserialize_json(
+            capo_backup.types.report_destination._deserialize_json(
                 data["ReportDestination"]
             )
         )

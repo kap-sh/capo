@@ -28,7 +28,7 @@ CustomizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomizationConfig) -> dict:
+def _serialize_json(value: CustomizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CustomizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: CustomizationConfig) -> dict:
         import capo_bedrock.types.distillation_config
 
         return {
-            "distillationConfig": capo_bedrock.types.distillation_config.serialize_json(
+            "distillationConfig": capo_bedrock.types.distillation_config._serialize_json(
                 value["distillationConfig"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: CustomizationConfig) -> dict:
         import capo_bedrock.types.rft_config
 
         return {
-            "rftConfig": capo_bedrock.types.rft_config.serialize_json(
+            "rftConfig": capo_bedrock.types.rft_config._serialize_json(
                 value["rftConfig"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: CustomizationConfig) -> dict:
         raise SerializationError("CustomizationConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> CustomizationConfig:
+def _deserialize_json(data: dict) -> CustomizationConfig:
     if data.get("distillationConfig") is not None:
         import capo_bedrock.types.distillation_config
 
         return {
-            "distillationConfig": capo_bedrock.types.distillation_config.deserialize_json(
+            "distillationConfig": capo_bedrock.types.distillation_config._deserialize_json(
                 data["distillationConfig"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> CustomizationConfig:
         import capo_bedrock.types.rft_config
 
         return {
-            "rftConfig": capo_bedrock.types.rft_config.deserialize_json(
+            "rftConfig": capo_bedrock.types.rft_config._deserialize_json(
                 data["rftConfig"]
             )
         }

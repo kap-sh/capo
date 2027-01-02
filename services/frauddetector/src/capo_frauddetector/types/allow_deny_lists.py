@@ -11,7 +11,7 @@ AllowDenyLists: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AllowDenyLists:
+def _deserialize_aws_json_1_1(data: list) -> AllowDenyLists:
     import capo_frauddetector.types.allow_deny_list
 
     out: AllowDenyLists = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AllowDenyLists:
         if item is None:
             continue
         out.append(
-            capo_frauddetector.types.allow_deny_list.deserialize_aws_json_1_1(item)
+            capo_frauddetector.types.allow_deny_list._deserialize_aws_json_1_1(item)
         )
     return out

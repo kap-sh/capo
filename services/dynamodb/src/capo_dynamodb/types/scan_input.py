@@ -78,7 +78,7 @@ class ScanInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ScanInput) -> dict:
+def _serialize_aws_json_1_0(value: ScanInput) -> dict:
     out: dict = {}
     out["TableName"] = value["table_name"]
     if "index_name" in value:
@@ -87,7 +87,7 @@ def serialize_aws_json_1_0(value: ScanInput) -> dict:
         import capo_dynamodb.types.attribute_name_list
 
         out["AttributesToGet"] = (
-            capo_dynamodb.types.attribute_name_list.serialize_aws_json_1_0(
+            capo_dynamodb.types.attribute_name_list._serialize_aws_json_1_0(
                 value["attributes_to_get"]
             )
         )
@@ -96,14 +96,14 @@ def serialize_aws_json_1_0(value: ScanInput) -> dict:
     if "select" in value:
         import capo_dynamodb.types.select
 
-        out["Select"] = capo_dynamodb.types.select.serialize_aws_json_1_0(
+        out["Select"] = capo_dynamodb.types.select._serialize_aws_json_1_0(
             value["select"]
         )
     if "scan_filter" in value:
         import capo_dynamodb.types.filter_condition_map
 
         out["ScanFilter"] = (
-            capo_dynamodb.types.filter_condition_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.filter_condition_map._serialize_aws_json_1_0(
                 value["scan_filter"]
             )
         )
@@ -111,21 +111,21 @@ def serialize_aws_json_1_0(value: ScanInput) -> dict:
         import capo_dynamodb.types.conditional_operator
 
         out["ConditionalOperator"] = (
-            capo_dynamodb.types.conditional_operator.serialize_aws_json_1_0(
+            capo_dynamodb.types.conditional_operator._serialize_aws_json_1_0(
                 value["conditional_operator"]
             )
         )
     if "exclusive_start_key" in value:
         import capo_dynamodb.types.key
 
-        out["ExclusiveStartKey"] = capo_dynamodb.types.key.serialize_aws_json_1_0(
+        out["ExclusiveStartKey"] = capo_dynamodb.types.key._serialize_aws_json_1_0(
             value["exclusive_start_key"]
         )
     if "return_consumed_capacity" in value:
         import capo_dynamodb.types.return_consumed_capacity
 
         out["ReturnConsumedCapacity"] = (
-            capo_dynamodb.types.return_consumed_capacity.serialize_aws_json_1_0(
+            capo_dynamodb.types.return_consumed_capacity._serialize_aws_json_1_0(
                 value["return_consumed_capacity"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_aws_json_1_0(value: ScanInput) -> dict:
         import capo_dynamodb.types.expression_attribute_name_map
 
         out["ExpressionAttributeNames"] = (
-            capo_dynamodb.types.expression_attribute_name_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_name_map._serialize_aws_json_1_0(
                 value["expression_attribute_names"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_aws_json_1_0(value: ScanInput) -> dict:
         import capo_dynamodb.types.expression_attribute_value_map
 
         out["ExpressionAttributeValues"] = (
-            capo_dynamodb.types.expression_attribute_value_map.serialize_aws_json_1_0(
+            capo_dynamodb.types.expression_attribute_value_map._serialize_aws_json_1_0(
                 value["expression_attribute_values"]
             )
         )

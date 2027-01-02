@@ -67,7 +67,7 @@ class LogGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LogGroup:
+def _deserialize_aws_json_1_1(data: dict) -> LogGroup:
     out: LogGroup = {}  # type: ignore[typeddict-item]
     if data.get("logGroupName") is not None:
         out["log_group_name"] = data["logGroupName"]
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogGroup:
         import capo_cloudwatch_logs.types.data_protection_status
 
         out["data_protection_status"] = (
-            capo_cloudwatch_logs.types.data_protection_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.data_protection_status._deserialize_aws_json_1_1(
                 data["dataProtectionStatus"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogGroup:
         import capo_cloudwatch_logs.types.inherited_properties
 
         out["inherited_properties"] = (
-            capo_cloudwatch_logs.types.inherited_properties.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.inherited_properties._deserialize_aws_json_1_1(
                 data["inheritedProperties"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> LogGroup:
         import capo_cloudwatch_logs.types.log_group_class
 
         out["log_group_class"] = (
-            capo_cloudwatch_logs.types.log_group_class.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.log_group_class._deserialize_aws_json_1_1(
                 data["logGroupClass"]
             )
         )

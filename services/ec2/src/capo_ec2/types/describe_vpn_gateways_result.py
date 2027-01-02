@@ -16,13 +16,13 @@ class DescribeVpnGatewaysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpnGatewaysResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpnGatewaysResult:
     out: DescribeVpnGatewaysResult = {}  # type: ignore[typeddict-item]
     child_vpn_gateways = el.find("vpnGatewaySet")
     if child_vpn_gateways is not None:
         import capo_ec2.types.vpn_gateway_list
 
-        out["vpn_gateways"] = capo_ec2.types.vpn_gateway_list.deserialize_ec2_query(
+        out["vpn_gateways"] = capo_ec2.types.vpn_gateway_list._deserialize_ec2_query(
             child_vpn_gateways
         )
     return out

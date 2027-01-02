@@ -9,9 +9,9 @@ IspFilterList: TypeAlias = list["capo_sesv2.types.isp.Isp"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IspFilterList) -> list:
+def _serialize_json(value: IspFilterList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IspFilterList:
+def _deserialize_json(data: list) -> IspFilterList:
     return [item for item in data if item is not None]

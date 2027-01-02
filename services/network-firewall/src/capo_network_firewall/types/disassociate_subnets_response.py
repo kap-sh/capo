@@ -25,7 +25,7 @@ class DisassociateSubnetsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DisassociateSubnetsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DisassociateSubnetsResponse:
     out: DisassociateSubnetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_0(data: dict) -> DisassociateSubnetsResponse:
         import capo_network_firewall.types.subnet_mappings
 
         out["subnet_mappings"] = (
-            capo_network_firewall.types.subnet_mappings.deserialize_aws_json_1_0(
+            capo_network_firewall.types.subnet_mappings._deserialize_aws_json_1_0(
                 data["SubnetMappings"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> DisassociateSubnetsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DisassociateSubnetsResponse:
+def _deserialize_cbor(data: dict) -> DisassociateSubnetsResponse:
     out: DisassociateSubnetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallArn") is not None:
         out["firewall_arn"] = data["FirewallArn"]
@@ -55,7 +55,7 @@ def deserialize_cbor(data: dict) -> DisassociateSubnetsResponse:
         import capo_network_firewall.types.subnet_mappings
 
         out["subnet_mappings"] = (
-            capo_network_firewall.types.subnet_mappings.deserialize_cbor(
+            capo_network_firewall.types.subnet_mappings._deserialize_cbor(
                 data["SubnetMappings"]
             )
         )

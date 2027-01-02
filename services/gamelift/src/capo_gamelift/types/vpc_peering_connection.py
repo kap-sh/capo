@@ -39,7 +39,7 @@ class VpcPeeringConnection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnection:
+def _deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnection:
     out: VpcPeeringConnection = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnection:
         import capo_gamelift.types.vpc_peering_connection_status
 
         out["status"] = (
-            capo_gamelift.types.vpc_peering_connection_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.vpc_peering_connection_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcPeeringConnection:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> VpcPeeringConnection:
+def _deserialize_cbor(data: dict) -> VpcPeeringConnection:
     out: VpcPeeringConnection = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -79,7 +79,7 @@ def deserialize_cbor(data: dict) -> VpcPeeringConnection:
         import capo_gamelift.types.vpc_peering_connection_status
 
         out["status"] = (
-            capo_gamelift.types.vpc_peering_connection_status.deserialize_cbor(
+            capo_gamelift.types.vpc_peering_connection_status._deserialize_cbor(
                 data["Status"]
             )
         )

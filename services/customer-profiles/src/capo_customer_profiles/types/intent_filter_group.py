@@ -19,32 +19,32 @@ class IntentFilterGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentFilterGroup) -> dict:
+def _serialize_json(value: IntentFilterGroup) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.intent_filter_conditions
 
     out["Conditions"] = (
-        capo_customer_profiles.types.intent_filter_conditions.serialize_json(
+        capo_customer_profiles.types.intent_filter_conditions._serialize_json(
             value["conditions"]
         )
     )
     import capo_customer_profiles.types.event_trigger_logical_operator
 
     out["LogicalOperator"] = (
-        capo_customer_profiles.types.event_trigger_logical_operator.serialize_json(
+        capo_customer_profiles.types.event_trigger_logical_operator._serialize_json(
             value["logical_operator"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> IntentFilterGroup:
+def _deserialize_json(data: dict) -> IntentFilterGroup:
     out: IntentFilterGroup = {}  # type: ignore[typeddict-item]
     if data.get("Conditions") is not None:
         import capo_customer_profiles.types.intent_filter_conditions
 
         out["conditions"] = (
-            capo_customer_profiles.types.intent_filter_conditions.deserialize_json(
+            capo_customer_profiles.types.intent_filter_conditions._deserialize_json(
                 data["Conditions"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> IntentFilterGroup:
         import capo_customer_profiles.types.event_trigger_logical_operator
 
         out["logical_operator"] = (
-            capo_customer_profiles.types.event_trigger_logical_operator.deserialize_json(
+            capo_customer_profiles.types.event_trigger_logical_operator._deserialize_json(
                 data["LogicalOperator"]
             )
         )

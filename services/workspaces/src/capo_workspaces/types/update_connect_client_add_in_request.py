@@ -23,7 +23,7 @@ class UpdateConnectClientAddInRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectClientAddInRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateConnectClientAddInRequest) -> dict:
     out: dict = {}
     out["AddInId"] = value["add_in_id"]
     out["ResourceId"] = value["resource_id"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UpdateConnectClientAddInRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateConnectClientAddInRequest) -> dict:
+def _serialize_cbor(value: UpdateConnectClientAddInRequest) -> dict:
     out: dict = {}
     out["AddInId"] = value["add_in_id"]
     out["ResourceId"] = value["resource_id"]

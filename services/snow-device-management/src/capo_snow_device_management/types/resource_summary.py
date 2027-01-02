@@ -13,7 +13,7 @@ class ResourceSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ResourceSummary:
+def _deserialize_json(data: dict) -> ResourceSummary:
     out: ResourceSummary = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]

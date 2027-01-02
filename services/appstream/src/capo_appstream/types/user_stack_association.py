@@ -25,7 +25,7 @@ class UserStackAssociation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserStackAssociation) -> dict:
+def _serialize_aws_json_1_1(value: UserStackAssociation) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: UserStackAssociation) -> dict:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_aws_json_1_1(
+            capo_appstream.types.authentication_type._serialize_aws_json_1_1(
                 value["authentication_type"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: UserStackAssociation) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserStackAssociation:
+def _deserialize_aws_json_1_1(data: dict) -> UserStackAssociation:
     out: UserStackAssociation = {}  # type: ignore[typeddict-item]
     if data.get("StackName") is not None:
         out["stack_name"] = data["StackName"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserStackAssociation:
         import capo_appstream.types.authentication_type
 
         out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_aws_json_1_1(
+            capo_appstream.types.authentication_type._deserialize_aws_json_1_1(
                 data["AuthenticationType"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> UserStackAssociation:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UserStackAssociation) -> dict:
+def _serialize_cbor(value: UserStackAssociation) -> dict:
     out: dict = {}
     if "stack_name" in value:
         out["StackName"] = value["stack_name"]
@@ -74,7 +74,7 @@ def serialize_cbor(value: UserStackAssociation) -> dict:
         import capo_appstream.types.authentication_type
 
         out["AuthenticationType"] = (
-            capo_appstream.types.authentication_type.serialize_cbor(
+            capo_appstream.types.authentication_type._serialize_cbor(
                 value["authentication_type"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_cbor(value: UserStackAssociation) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UserStackAssociation:
+def _deserialize_cbor(data: dict) -> UserStackAssociation:
     out: UserStackAssociation = {}  # type: ignore[typeddict-item]
     if data.get("StackName") is not None:
         out["stack_name"] = data["StackName"]
@@ -93,7 +93,7 @@ def deserialize_cbor(data: dict) -> UserStackAssociation:
         import capo_appstream.types.authentication_type
 
         out["authentication_type"] = (
-            capo_appstream.types.authentication_type.deserialize_cbor(
+            capo_appstream.types.authentication_type._deserialize_cbor(
                 data["AuthenticationType"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_cbor(data: dict) -> UserStackAssociation:
     return out
 
 
-def redact_sensitive(value: UserStackAssociation) -> dict[str, Any]:
+def _redact_sensitive(value: UserStackAssociation) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "user_name" in value:
         out["user_name"] = "*** Sensitive Data Redacted ***"

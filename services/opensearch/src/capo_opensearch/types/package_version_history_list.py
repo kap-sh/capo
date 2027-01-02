@@ -11,12 +11,14 @@ PackageVersionHistoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PackageVersionHistoryList:
+def _deserialize_json(data: list) -> PackageVersionHistoryList:
     import capo_opensearch.types.package_version_history
 
     out: PackageVersionHistoryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_opensearch.types.package_version_history.deserialize_json(item))
+        out.append(
+            capo_opensearch.types.package_version_history._deserialize_json(item)
+        )
     return out

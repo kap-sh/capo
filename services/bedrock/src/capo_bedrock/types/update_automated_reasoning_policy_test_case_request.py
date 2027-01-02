@@ -43,20 +43,20 @@ class UpdateAutomatedReasoningPolicyTestCaseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAutomatedReasoningPolicyTestCaseRequest) -> dict:
+def _serialize_json(value: UpdateAutomatedReasoningPolicyTestCaseRequest) -> dict:
     out: dict = {}
     out["guardContent"] = value["guard_content"]
     if "query_content" in value:
         out["queryContent"] = value["query_content"]
     import capo_bedrock.types.timestamp
 
-    out["lastUpdatedAt"] = capo_bedrock.types.timestamp.serialize_json(
+    out["lastUpdatedAt"] = capo_bedrock.types.timestamp._serialize_json(
         value["last_updated_at"]
     )
     import capo_bedrock.types.automated_reasoning_check_result
 
     out["expectedAggregatedFindingsResult"] = (
-        capo_bedrock.types.automated_reasoning_check_result.serialize_json(
+        capo_bedrock.types.automated_reasoning_check_result._serialize_json(
             value["expected_aggregated_findings_result"]
         )
     )
@@ -75,7 +75,7 @@ def serialize_json(value: UpdateAutomatedReasoningPolicyTestCaseRequest) -> dict
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateAutomatedReasoningPolicyTestCaseRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

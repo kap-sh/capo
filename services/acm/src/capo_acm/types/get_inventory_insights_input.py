@@ -16,12 +16,12 @@ class GetInventoryInsightsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetInventoryInsightsInput) -> dict:
+def _serialize_aws_json_1_1(value: GetInventoryInsightsInput) -> dict:
     out: dict = {}
     import capo_acm.types.inventory_aggregate_request_list
 
     out["RequestedAggregates"] = (
-        capo_acm.types.inventory_aggregate_request_list.serialize_aws_json_1_1(
+        capo_acm.types.inventory_aggregate_request_list._serialize_aws_json_1_1(
             value["requested_aggregates"]
         )
     )

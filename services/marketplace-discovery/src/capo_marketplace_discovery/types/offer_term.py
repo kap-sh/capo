@@ -110,12 +110,12 @@ OfferTerm: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OfferTerm:
+def _deserialize_json(data: dict) -> OfferTerm:
     if data.get("byolPricingTerm") is not None:
         import capo_marketplace_discovery.types.byol_pricing_term
 
         return {
-            "byolPricingTerm": capo_marketplace_discovery.types.byol_pricing_term.deserialize_json(
+            "byolPricingTerm": capo_marketplace_discovery.types.byol_pricing_term._deserialize_json(
                 data["byolPricingTerm"]
             )
         }
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.configurable_upfront_pricing_term
 
         return {
-            "configurableUpfrontPricingTerm": capo_marketplace_discovery.types.configurable_upfront_pricing_term.deserialize_json(
+            "configurableUpfrontPricingTerm": capo_marketplace_discovery.types.configurable_upfront_pricing_term._deserialize_json(
                 data["configurableUpfrontPricingTerm"]
             )
         }
@@ -131,7 +131,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.fixed_upfront_pricing_term
 
         return {
-            "fixedUpfrontPricingTerm": capo_marketplace_discovery.types.fixed_upfront_pricing_term.deserialize_json(
+            "fixedUpfrontPricingTerm": capo_marketplace_discovery.types.fixed_upfront_pricing_term._deserialize_json(
                 data["fixedUpfrontPricingTerm"]
             )
         }
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.free_trial_pricing_term
 
         return {
-            "freeTrialPricingTerm": capo_marketplace_discovery.types.free_trial_pricing_term.deserialize_json(
+            "freeTrialPricingTerm": capo_marketplace_discovery.types.free_trial_pricing_term._deserialize_json(
                 data["freeTrialPricingTerm"]
             )
         }
@@ -147,7 +147,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.legal_term
 
         return {
-            "legalTerm": capo_marketplace_discovery.types.legal_term.deserialize_json(
+            "legalTerm": capo_marketplace_discovery.types.legal_term._deserialize_json(
                 data["legalTerm"]
             )
         }
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.payment_schedule_term
 
         return {
-            "paymentScheduleTerm": capo_marketplace_discovery.types.payment_schedule_term.deserialize_json(
+            "paymentScheduleTerm": capo_marketplace_discovery.types.payment_schedule_term._deserialize_json(
                 data["paymentScheduleTerm"]
             )
         }
@@ -163,7 +163,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.recurring_payment_term
 
         return {
-            "recurringPaymentTerm": capo_marketplace_discovery.types.recurring_payment_term.deserialize_json(
+            "recurringPaymentTerm": capo_marketplace_discovery.types.recurring_payment_term._deserialize_json(
                 data["recurringPaymentTerm"]
             )
         }
@@ -171,7 +171,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.renewal_term
 
         return {
-            "renewalTerm": capo_marketplace_discovery.types.renewal_term.deserialize_json(
+            "renewalTerm": capo_marketplace_discovery.types.renewal_term._deserialize_json(
                 data["renewalTerm"]
             )
         }
@@ -179,7 +179,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.support_term
 
         return {
-            "supportTerm": capo_marketplace_discovery.types.support_term.deserialize_json(
+            "supportTerm": capo_marketplace_discovery.types.support_term._deserialize_json(
                 data["supportTerm"]
             )
         }
@@ -187,7 +187,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.usage_based_pricing_term
 
         return {
-            "usageBasedPricingTerm": capo_marketplace_discovery.types.usage_based_pricing_term.deserialize_json(
+            "usageBasedPricingTerm": capo_marketplace_discovery.types.usage_based_pricing_term._deserialize_json(
                 data["usageBasedPricingTerm"]
             )
         }
@@ -195,7 +195,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.validity_term
 
         return {
-            "validityTerm": capo_marketplace_discovery.types.validity_term.deserialize_json(
+            "validityTerm": capo_marketplace_discovery.types.validity_term._deserialize_json(
                 data["validityTerm"]
             )
         }
@@ -203,7 +203,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.variable_payment_term
 
         return {
-            "variablePaymentTerm": capo_marketplace_discovery.types.variable_payment_term.deserialize_json(
+            "variablePaymentTerm": capo_marketplace_discovery.types.variable_payment_term._deserialize_json(
                 data["variablePaymentTerm"]
             )
         }
@@ -211,7 +211,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.net_payment_term
 
         return {
-            "netPaymentTerm": capo_marketplace_discovery.types.net_payment_term.deserialize_json(
+            "netPaymentTerm": capo_marketplace_discovery.types.net_payment_term._deserialize_json(
                 data["netPaymentTerm"]
             )
         }
@@ -219,7 +219,7 @@ def deserialize_json(data: dict) -> OfferTerm:
         import capo_marketplace_discovery.types.commitment_term
 
         return {
-            "commitmentTerm": capo_marketplace_discovery.types.commitment_term.deserialize_json(
+            "commitmentTerm": capo_marketplace_discovery.types.commitment_term._deserialize_json(
                 data["commitmentTerm"]
             )
         }

@@ -17,14 +17,14 @@ class IngressAnalysis(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: IngressAnalysis) -> dict:
+def _serialize_aws_json_1_0(value: IngressAnalysis) -> dict:
     out: dict = {}
     out["Analyzer"] = value["analyzer"]
     out["ResultField"] = value["result_field"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> IngressAnalysis:
+def _deserialize_aws_json_1_0(data: dict) -> IngressAnalysis:
     out: IngressAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("Analyzer") is not None:
         out["analyzer"] = data["Analyzer"]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_0(data: dict) -> IngressAnalysis:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IngressAnalysis) -> dict:
+def _serialize_cbor(value: IngressAnalysis) -> dict:
     out: dict = {}
     out["Analyzer"] = value["analyzer"]
     out["ResultField"] = value["result_field"]
     return out
 
 
-def deserialize_cbor(data: dict) -> IngressAnalysis:
+def _deserialize_cbor(data: dict) -> IngressAnalysis:
     out: IngressAnalysis = {}  # type: ignore[typeddict-item]
     if data.get("Analyzer") is not None:
         out["analyzer"] = data["Analyzer"]

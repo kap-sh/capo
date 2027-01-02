@@ -13,9 +13,9 @@ Mpeg2InterlaceMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Mpeg2InterlaceMode) -> str:
+def _serialize_json(value: Mpeg2InterlaceMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Mpeg2InterlaceMode:
+def _deserialize_json(data: str) -> Mpeg2InterlaceMode:
     return cast(Mpeg2InterlaceMode, data)

@@ -76,43 +76,43 @@ class CreateGraphqlApiRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateGraphqlApiRequest) -> dict:
+def _serialize_json(value: CreateGraphqlApiRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "log_config" in value:
         import capo_appsync.types.log_config
 
-        out["logConfig"] = capo_appsync.types.log_config.serialize_json(
+        out["logConfig"] = capo_appsync.types.log_config._serialize_json(
             value["log_config"]
         )
     import capo_appsync.types.authentication_type
 
-    out["authenticationType"] = capo_appsync.types.authentication_type.serialize_json(
+    out["authenticationType"] = capo_appsync.types.authentication_type._serialize_json(
         value["authentication_type"]
     )
     if "user_pool_config" in value:
         import capo_appsync.types.user_pool_config
 
-        out["userPoolConfig"] = capo_appsync.types.user_pool_config.serialize_json(
+        out["userPoolConfig"] = capo_appsync.types.user_pool_config._serialize_json(
             value["user_pool_config"]
         )
     if "open_id_connect_config" in value:
         import capo_appsync.types.open_id_connect_config
 
         out["openIDConnectConfig"] = (
-            capo_appsync.types.open_id_connect_config.serialize_json(
+            capo_appsync.types.open_id_connect_config._serialize_json(
                 value["open_id_connect_config"]
             )
         )
     if "tags" in value:
         import capo_appsync.types.tag_map
 
-        out["tags"] = capo_appsync.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_appsync.types.tag_map._serialize_json(value["tags"])
     if "additional_authentication_providers" in value:
         import capo_appsync.types.additional_authentication_providers
 
         out["additionalAuthenticationProviders"] = (
-            capo_appsync.types.additional_authentication_providers.serialize_json(
+            capo_appsync.types.additional_authentication_providers._serialize_json(
                 value["additional_authentication_providers"]
             )
         )
@@ -122,14 +122,14 @@ def serialize_json(value: CreateGraphqlApiRequest) -> dict:
         import capo_appsync.types.lambda_authorizer_config
 
         out["lambdaAuthorizerConfig"] = (
-            capo_appsync.types.lambda_authorizer_config.serialize_json(
+            capo_appsync.types.lambda_authorizer_config._serialize_json(
                 value["lambda_authorizer_config"]
             )
         )
     if "api_type" in value:
         import capo_appsync.types.graph_ql_api_type
 
-        out["apiType"] = capo_appsync.types.graph_ql_api_type.serialize_json(
+        out["apiType"] = capo_appsync.types.graph_ql_api_type._serialize_json(
             value["api_type"]
         )
     if "merged_api_execution_role_arn" in value:
@@ -137,7 +137,7 @@ def serialize_json(value: CreateGraphqlApiRequest) -> dict:
     if "visibility" in value:
         import capo_appsync.types.graph_ql_api_visibility
 
-        out["visibility"] = capo_appsync.types.graph_ql_api_visibility.serialize_json(
+        out["visibility"] = capo_appsync.types.graph_ql_api_visibility._serialize_json(
             value["visibility"]
         )
     if "owner_contact" in value:
@@ -146,7 +146,7 @@ def serialize_json(value: CreateGraphqlApiRequest) -> dict:
         import capo_appsync.types.graph_ql_api_introspection_config
 
         out["introspectionConfig"] = (
-            capo_appsync.types.graph_ql_api_introspection_config.serialize_json(
+            capo_appsync.types.graph_ql_api_introspection_config._serialize_json(
                 value["introspection_config"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_json(value: CreateGraphqlApiRequest) -> dict:
         import capo_appsync.types.enhanced_metrics_config
 
         out["enhancedMetricsConfig"] = (
-            capo_appsync.types.enhanced_metrics_config.serialize_json(
+            capo_appsync.types.enhanced_metrics_config._serialize_json(
                 value["enhanced_metrics_config"]
             )
         )

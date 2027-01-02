@@ -40,26 +40,28 @@ class CreateDataRepositoryTaskRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDataRepositoryTaskRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDataRepositoryTaskRequest) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_fsx.types.data_repository_task_type
 
-        out["Type"] = capo_fsx.types.data_repository_task_type.serialize_aws_json_1_1(
+        out["Type"] = capo_fsx.types.data_repository_task_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "paths" in value:
         import capo_fsx.types.data_repository_task_paths
 
-        out["Paths"] = capo_fsx.types.data_repository_task_paths.serialize_aws_json_1_1(
-            value["paths"]
+        out["Paths"] = (
+            capo_fsx.types.data_repository_task_paths._serialize_aws_json_1_1(
+                value["paths"]
+            )
         )
     if "file_system_id" in value:
         out["FileSystemId"] = value["file_system_id"]
     if "report" in value:
         import capo_fsx.types.completion_report
 
-        out["Report"] = capo_fsx.types.completion_report.serialize_aws_json_1_1(
+        out["Report"] = capo_fsx.types.completion_report._serialize_aws_json_1_1(
             value["report"]
         )
     if "client_request_token" in value:
@@ -67,14 +69,14 @@ def serialize_aws_json_1_1(value: CreateDataRepositoryTaskRequest) -> dict:
     if "tags" in value:
         import capo_fsx.types.tags
 
-        out["Tags"] = capo_fsx.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_fsx.types.tags._serialize_aws_json_1_1(value["tags"])
     if "capacity_to_release" in value:
         out["CapacityToRelease"] = value["capacity_to_release"]
     if "release_configuration" in value:
         import capo_fsx.types.release_configuration
 
         out["ReleaseConfiguration"] = (
-            capo_fsx.types.release_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.release_configuration._serialize_aws_json_1_1(
                 value["release_configuration"]
             )
         )

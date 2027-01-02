@@ -6,9 +6,9 @@ Comparison: TypeAlias = Literal["LT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Comparison) -> str:
+def _serialize_json(value: Comparison) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Comparison:
+def _deserialize_json(data: str) -> Comparison:
     return cast(Comparison, data)

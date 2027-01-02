@@ -21,13 +21,13 @@ class DescribeTagsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTagsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTagsResponse:
     out: DescribeTagsResponse = {}  # type: ignore[typeddict-item]
     if data.get("tags") is not None:
         import capo_application_discovery_service.types.configuration_tag_set
 
         out["tags"] = (
-            capo_application_discovery_service.types.configuration_tag_set.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.configuration_tag_set._deserialize_aws_json_1_1(
                 data["tags"]
             )
         )

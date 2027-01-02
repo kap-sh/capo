@@ -26,13 +26,13 @@ class ListInventoryFindingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListInventoryFindingsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListInventoryFindingsOutput:
     out: ListInventoryFindingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Findings") is not None:
         import capo_acm.types.inventory_finding_list
 
         out["findings"] = (
-            capo_acm.types.inventory_finding_list.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_finding_list._deserialize_aws_json_1_1(
                 data["Findings"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListInventoryFindingsOutput:
         import capo_acm.types.certificate_health_severity
 
         out["highest_finding_severity"] = (
-            capo_acm.types.certificate_health_severity.deserialize_aws_json_1_1(
+            capo_acm.types.certificate_health_severity._deserialize_aws_json_1_1(
                 data["HighestFindingSeverity"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListInventoryFindingsOutput:
         import capo_acm.types.total_count_relation
 
         out["total_count_relation"] = (
-            capo_acm.types.total_count_relation.deserialize_aws_json_1_1(
+            capo_acm.types.total_count_relation._deserialize_aws_json_1_1(
                 data["TotalCountRelation"]
             )
         )

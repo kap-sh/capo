@@ -66,7 +66,7 @@ class ProfileDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileDetail:
+def _deserialize_json(data: dict) -> ProfileDetail:
     out: ProfileDetail = {}  # type: ignore[typeddict-item]
     if data.get("profileId") is not None:
         out["profile_id"] = data["profileId"]
@@ -85,14 +85,14 @@ def deserialize_json(data: dict) -> ProfileDetail:
     if data.get("roleArns") is not None:
         import capo_rolesanywhere.types.role_arn_list
 
-        out["role_arns"] = capo_rolesanywhere.types.role_arn_list.deserialize_json(
+        out["role_arns"] = capo_rolesanywhere.types.role_arn_list._deserialize_json(
             data["roleArns"]
         )
     if data.get("managedPolicyArns") is not None:
         import capo_rolesanywhere.types.managed_policy_list
 
         out["managed_policy_arns"] = (
-            capo_rolesanywhere.types.managed_policy_list.deserialize_json(
+            capo_rolesanywhere.types.managed_policy_list._deserialize_json(
                 data["managedPolicyArns"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_json(data: dict) -> ProfileDetail:
         import capo_rolesanywhere.types.attribute_mappings
 
         out["attribute_mappings"] = (
-            capo_rolesanywhere.types.attribute_mappings.deserialize_json(
+            capo_rolesanywhere.types.attribute_mappings._deserialize_json(
                 data["attributeMappings"]
             )
         )
@@ -128,7 +128,7 @@ def deserialize_json(data: dict) -> ProfileDetail:
         import capo_rolesanywhere.types.tip_configuration
 
         out["tip_configuration"] = (
-            capo_rolesanywhere.types.tip_configuration.deserialize_json(
+            capo_rolesanywhere.types.tip_configuration._deserialize_json(
                 data["tipConfiguration"]
             )
         )

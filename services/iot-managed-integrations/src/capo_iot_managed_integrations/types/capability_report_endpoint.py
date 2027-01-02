@@ -20,27 +20,27 @@ class CapabilityReportEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapabilityReportEndpoint) -> dict:
+def _serialize_json(value: CapabilityReportEndpoint) -> dict:
     out: dict = {}
     out["id"] = value["id"]
     import capo_iot_managed_integrations.types.device_types
 
     out["deviceTypes"] = (
-        capo_iot_managed_integrations.types.device_types.serialize_json(
+        capo_iot_managed_integrations.types.device_types._serialize_json(
             value["device_types"]
         )
     )
     import capo_iot_managed_integrations.types.capability_report_capabilities
 
     out["capabilities"] = (
-        capo_iot_managed_integrations.types.capability_report_capabilities.serialize_json(
+        capo_iot_managed_integrations.types.capability_report_capabilities._serialize_json(
             value["capabilities"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> CapabilityReportEndpoint:
+def _deserialize_json(data: dict) -> CapabilityReportEndpoint:
     out: CapabilityReportEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> CapabilityReportEndpoint:
         import capo_iot_managed_integrations.types.device_types
 
         out["device_types"] = (
-            capo_iot_managed_integrations.types.device_types.deserialize_json(
+            capo_iot_managed_integrations.types.device_types._deserialize_json(
                 data["deviceTypes"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_json(data: dict) -> CapabilityReportEndpoint:
         import capo_iot_managed_integrations.types.capability_report_capabilities
 
         out["capabilities"] = (
-            capo_iot_managed_integrations.types.capability_report_capabilities.deserialize_json(
+            capo_iot_managed_integrations.types.capability_report_capabilities._deserialize_json(
                 data["capabilities"]
             )
         )

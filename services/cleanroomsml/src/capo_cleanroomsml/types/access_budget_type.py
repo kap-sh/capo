@@ -11,5 +11,5 @@ AccessBudgetType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AccessBudgetType:
+def _deserialize_json(data: str) -> AccessBudgetType:
     return cast(AccessBudgetType, data)

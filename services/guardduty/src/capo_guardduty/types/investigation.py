@@ -65,14 +65,14 @@ class Investigation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Investigation:
+def _deserialize_json(data: dict) -> Investigation:
     out: Investigation = {}  # type: ignore[typeddict-item]
     if data.get("investigationId") is not None:
         out["investigation_id"] = data["investigationId"]
     if data.get("status") is not None:
         import capo_guardduty.types.investigation_status
 
-        out["status"] = capo_guardduty.types.investigation_status.deserialize_json(
+        out["status"] = capo_guardduty.types.investigation_status._deserialize_json(
             data["status"]
         )
     if data.get("triggerPrompt") is not None:
@@ -82,19 +82,19 @@ def deserialize_json(data: dict) -> Investigation:
     if data.get("metadata") is not None:
         import capo_guardduty.types.investigation_metadata
 
-        out["metadata"] = capo_guardduty.types.investigation_metadata.deserialize_json(
+        out["metadata"] = capo_guardduty.types.investigation_metadata._deserialize_json(
             data["metadata"]
         )
     if data.get("cloud") is not None:
         import capo_guardduty.types.cloud_details
 
-        out["cloud"] = capo_guardduty.types.cloud_details.deserialize_json(
+        out["cloud"] = capo_guardduty.types.cloud_details._deserialize_json(
             data["cloud"]
         )
     if data.get("riskLevel") is not None:
         import capo_guardduty.types.risk_level
 
-        out["risk_level"] = capo_guardduty.types.risk_level.deserialize_json(
+        out["risk_level"] = capo_guardduty.types.risk_level._deserialize_json(
             data["riskLevel"]
         )
     if data.get("risk") is not None:
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> Investigation:
     if data.get("confidence") is not None:
         import capo_guardduty.types.confidence
 
-        out["confidence"] = capo_guardduty.types.confidence.deserialize_json(
+        out["confidence"] = capo_guardduty.types.confidence._deserialize_json(
             data["confidence"]
         )
     if data.get("summary") is not None:
@@ -111,26 +111,26 @@ def deserialize_json(data: dict) -> Investigation:
         import capo_guardduty.types.investigation_summary_data
 
         out["summary_data"] = (
-            capo_guardduty.types.investigation_summary_data.deserialize_json(
+            capo_guardduty.types.investigation_summary_data._deserialize_json(
                 data["summaryData"]
             )
         )
     if data.get("scope") is not None:
         import capo_guardduty.types.investigation_scope
 
-        out["scope"] = capo_guardduty.types.investigation_scope.deserialize_json(
+        out["scope"] = capo_guardduty.types.investigation_scope._deserialize_json(
             data["scope"]
         )
     if data.get("startTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["start_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["start_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["startTime"]
         )
     if data.get("endTime") is not None:
         import capo_guardduty.types.timestamp
 
-        out["end_time"] = capo_guardduty.types.timestamp.deserialize_json(
+        out["end_time"] = capo_guardduty.types.timestamp._deserialize_json(
             data["endTime"]
         )
     if data.get("error") is not None:

@@ -17,14 +17,14 @@ class ListProductPagesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProductPagesResponse:
+def _deserialize_json(data: dict) -> ListProductPagesResponse:
     out: ListProductPagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("items") is not None:
         import capo_apiportal.types.product_page_list
 
-        out["items"] = capo_apiportal.types.product_page_list.deserialize_json(
+        out["items"] = capo_apiportal.types.product_page_list._deserialize_json(
             data["items"]
         )
     else:

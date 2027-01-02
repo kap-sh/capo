@@ -11,7 +11,7 @@ GuardrailAutomatedReasoningTranslationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailAutomatedReasoningTranslationList:
+def _deserialize_json(data: list) -> GuardrailAutomatedReasoningTranslationList:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation
 
     out: GuardrailAutomatedReasoningTranslationList = []
@@ -19,18 +19,18 @@ def deserialize_json(data: list) -> GuardrailAutomatedReasoningTranslationList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_automated_reasoning_translation._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: GuardrailAutomatedReasoningTranslationList) -> list[Any]:
+def _redact_sensitive(value: GuardrailAutomatedReasoningTranslationList) -> list[Any]:
     import capo_bedrock_runtime.types.guardrail_automated_reasoning_translation
 
     return [
-        capo_bedrock_runtime.types.guardrail_automated_reasoning_translation.redact_sensitive(
+        capo_bedrock_runtime.types.guardrail_automated_reasoning_translation._redact_sensitive(
             item
         )
         for item in value

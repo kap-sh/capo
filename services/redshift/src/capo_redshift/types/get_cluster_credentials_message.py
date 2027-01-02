@@ -31,7 +31,7 @@ class GetClusterCredentialsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetClusterCredentialsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -52,7 +52,7 @@ def serialize_query(
     if "db_groups" in value:
         import capo_redshift.types.db_group_list
 
-        capo_redshift.types.db_group_list.serialize_query(
+        capo_redshift.types.db_group_list._serialize_query(
             value["db_groups"], pairs, f"{key_prefix}DbGroups"
         )
     if "custom_domain_name" in value:

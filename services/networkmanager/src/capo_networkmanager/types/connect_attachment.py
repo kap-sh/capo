@@ -24,12 +24,12 @@ class ConnectAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectAttachment:
+def _deserialize_json(data: dict) -> ConnectAttachment:
     out: ConnectAttachment = {}  # type: ignore[typeddict-item]
     if data.get("Attachment") is not None:
         import capo_networkmanager.types.attachment
 
-        out["attachment"] = capo_networkmanager.types.attachment.deserialize_json(
+        out["attachment"] = capo_networkmanager.types.attachment._deserialize_json(
             data["Attachment"]
         )
     if data.get("TransportAttachmentId") is not None:
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ConnectAttachment:
         import capo_networkmanager.types.connect_attachment_options
 
         out["options"] = (
-            capo_networkmanager.types.connect_attachment_options.deserialize_json(
+            capo_networkmanager.types.connect_attachment_options._deserialize_json(
                 data["Options"]
             )
         )

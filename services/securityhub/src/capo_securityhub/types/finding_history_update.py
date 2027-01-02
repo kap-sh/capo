@@ -18,7 +18,7 @@ class FindingHistoryUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FindingHistoryUpdate:
+def _deserialize_json(data: dict) -> FindingHistoryUpdate:
     out: FindingHistoryUpdate = {}  # type: ignore[typeddict-item]
     if data.get("UpdatedField") is not None:
         out["updated_field"] = data["UpdatedField"]

@@ -19,12 +19,12 @@ class DescribeInstancesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeInstancesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeInstancesOutput:
     out: DescribeInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
         import capo_gamelift.types.instance_list
 
-        out["instances"] = capo_gamelift.types.instance_list.deserialize_aws_json_1_1(
+        out["instances"] = capo_gamelift.types.instance_list._deserialize_aws_json_1_1(
             data["Instances"]
         )
     if data.get("NextToken") is not None:
@@ -33,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeInstancesOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeInstancesOutput:
+def _deserialize_cbor(data: dict) -> DescribeInstancesOutput:
     out: DescribeInstancesOutput = {}  # type: ignore[typeddict-item]
     if data.get("Instances") is not None:
         import capo_gamelift.types.instance_list
 
-        out["instances"] = capo_gamelift.types.instance_list.deserialize_cbor(
+        out["instances"] = capo_gamelift.types.instance_list._deserialize_cbor(
             data["Instances"]
         )
     if data.get("NextToken") is not None:
@@ -46,12 +46,12 @@ def deserialize_cbor(data: dict) -> DescribeInstancesOutput:
     return out
 
 
-def redact_sensitive(value: DescribeInstancesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeInstancesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instances" in value:
         import capo_gamelift.types.instance_list
 
-        out["instances"] = capo_gamelift.types.instance_list.redact_sensitive(
+        out["instances"] = capo_gamelift.types.instance_list._redact_sensitive(
             value["instances"]
         )
     return out

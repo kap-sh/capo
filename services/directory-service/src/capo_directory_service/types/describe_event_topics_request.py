@@ -17,7 +17,7 @@ class DescribeEventTopicsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventTopicsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventTopicsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_1(value: DescribeEventTopicsRequest) -> dict:
         import capo_directory_service.types.topic_names
 
         out["TopicNames"] = (
-            capo_directory_service.types.topic_names.serialize_aws_json_1_1(
+            capo_directory_service.types.topic_names._serialize_aws_json_1_1(
                 value["topic_names"]
             )
         )
@@ -33,14 +33,14 @@ def serialize_aws_json_1_1(value: DescribeEventTopicsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventTopicsRequest) -> dict:
+def _serialize_cbor(value: DescribeEventTopicsRequest) -> dict:
     out: dict = {}
     if "directory_id" in value:
         out["DirectoryId"] = value["directory_id"]
     if "topic_names" in value:
         import capo_directory_service.types.topic_names
 
-        out["TopicNames"] = capo_directory_service.types.topic_names.serialize_cbor(
+        out["TopicNames"] = capo_directory_service.types.topic_names._serialize_cbor(
             value["topic_names"]
         )
     return out

@@ -11,21 +11,21 @@ ListingSummaryItems: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListingSummaryItems:
+def _deserialize_json(data: list) -> ListingSummaryItems:
     import capo_datazone.types.listing_summary_item
 
     out: ListingSummaryItems = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_datazone.types.listing_summary_item.deserialize_json(item))
+        out.append(capo_datazone.types.listing_summary_item._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: ListingSummaryItems) -> list[Any]:
+def _redact_sensitive(value: ListingSummaryItems) -> list[Any]:
     import capo_datazone.types.listing_summary_item
 
     return [
-        capo_datazone.types.listing_summary_item.redact_sensitive(item)
+        capo_datazone.types.listing_summary_item._redact_sensitive(item)
         for item in value
     ]

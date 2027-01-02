@@ -78,7 +78,7 @@ class ReimportApiResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReimportApiResponse:
+def _deserialize_json(data: dict) -> ReimportApiResponse:
     out: ReimportApiResponse = {}  # type: ignore[typeddict-item]
     if data.get("apiEndpoint") is not None:
         out["api_endpoint"] = data["apiEndpoint"]
@@ -91,14 +91,14 @@ def deserialize_json(data: dict) -> ReimportApiResponse:
     if data.get("corsConfiguration") is not None:
         import capo_apigatewayv2.types.cors
 
-        out["cors_configuration"] = capo_apigatewayv2.types.cors.deserialize_json(
+        out["cors_configuration"] = capo_apigatewayv2.types.cors._deserialize_json(
             data["corsConfiguration"]
         )
     if data.get("createdDate") is not None:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["created_date"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -111,14 +111,16 @@ def deserialize_json(data: dict) -> ReimportApiResponse:
     if data.get("importInfo") is not None:
         import capo_apigatewayv2.types.__list_of__string
 
-        out["import_info"] = capo_apigatewayv2.types.__list_of__string.deserialize_json(
-            data["importInfo"]
+        out["import_info"] = (
+            capo_apigatewayv2.types.__list_of__string._deserialize_json(
+                data["importInfo"]
+            )
         )
     if data.get("ipAddressType") is not None:
         import capo_apigatewayv2.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_apigatewayv2.types.ip_address_type.deserialize_json(
+            capo_apigatewayv2.types.ip_address_type._deserialize_json(
                 data["ipAddressType"]
             )
         )
@@ -127,7 +129,7 @@ def deserialize_json(data: dict) -> ReimportApiResponse:
     if data.get("protocolType") is not None:
         import capo_apigatewayv2.types.protocol_type
 
-        out["protocol_type"] = capo_apigatewayv2.types.protocol_type.deserialize_json(
+        out["protocol_type"] = capo_apigatewayv2.types.protocol_type._deserialize_json(
             data["protocolType"]
         )
     if data.get("routeSelectionExpression") is not None:
@@ -135,13 +137,13 @@ def deserialize_json(data: dict) -> ReimportApiResponse:
     if data.get("tags") is not None:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._deserialize_json(data["tags"])
     if data.get("version") is not None:
         out["version"] = data["version"]
     if data.get("warnings") is not None:
         import capo_apigatewayv2.types.__list_of__string
 
-        out["warnings"] = capo_apigatewayv2.types.__list_of__string.deserialize_json(
+        out["warnings"] = capo_apigatewayv2.types.__list_of__string._deserialize_json(
             data["warnings"]
         )
     return out

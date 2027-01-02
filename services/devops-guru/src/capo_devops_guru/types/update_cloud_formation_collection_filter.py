@@ -16,12 +16,12 @@ class UpdateCloudFormationCollectionFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCloudFormationCollectionFilter) -> dict:
+def _serialize_json(value: UpdateCloudFormationCollectionFilter) -> dict:
     out: dict = {}
     if "stack_names" in value:
         import capo_devops_guru.types.update_stack_names
 
-        out["StackNames"] = capo_devops_guru.types.update_stack_names.serialize_json(
+        out["StackNames"] = capo_devops_guru.types.update_stack_names._serialize_json(
             value["stack_names"]
         )
     return out

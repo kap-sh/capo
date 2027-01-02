@@ -21,12 +21,12 @@ class S3Parameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Parameters) -> dict:
+def _serialize_json(value: S3Parameters) -> dict:
     out: dict = {}
     import capo_quicksight.types.manifest_file_location
 
     out["ManifestFileLocation"] = (
-        capo_quicksight.types.manifest_file_location.serialize_json(
+        capo_quicksight.types.manifest_file_location._serialize_json(
             value["manifest_file_location"]
         )
     )
@@ -35,13 +35,13 @@ def serialize_json(value: S3Parameters) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> S3Parameters:
+def _deserialize_json(data: dict) -> S3Parameters:
     out: S3Parameters = {}  # type: ignore[typeddict-item]
     if data.get("ManifestFileLocation") is not None:
         import capo_quicksight.types.manifest_file_location
 
         out["manifest_file_location"] = (
-            capo_quicksight.types.manifest_file_location.deserialize_json(
+            capo_quicksight.types.manifest_file_location._deserialize_json(
                 data["ManifestFileLocation"]
             )
         )

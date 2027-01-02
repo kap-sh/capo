@@ -10,9 +10,9 @@ AnomalySubscriptionFrequency: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnomalySubscriptionFrequency) -> str:
+def _serialize_aws_json_1_1(value: AnomalySubscriptionFrequency) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AnomalySubscriptionFrequency:
+def _deserialize_aws_json_1_1(data: str) -> AnomalySubscriptionFrequency:
     return cast(AnomalySubscriptionFrequency, data)

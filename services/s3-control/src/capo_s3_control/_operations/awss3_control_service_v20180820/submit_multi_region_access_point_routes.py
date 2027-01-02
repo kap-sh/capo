@@ -113,7 +113,7 @@ def build_request(
 
     root = Element("SubmitMultiRegionAccessPointRoutesRequest")
     if "route_updates" in input_:
-        capo_s3_control.types.route_list.serialize_xml(
+        capo_s3_control.types.route_list._serialize_xml(
             input_["route_updates"], root, "RouteUpdates"
         )
     body: bytes | None = tostring(root)

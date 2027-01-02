@@ -22,7 +22,7 @@ class ResourcePricing(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ResourcePricing:
+def _deserialize_aws_json_1_0(data: dict) -> ResourcePricing:
     out: ResourcePricing = {}  # type: ignore[typeddict-item]
     if data.get("estimatedCostBeforeDiscounts") is not None:
         out["estimated_cost_before_discounts"] = float(
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_0(data: dict) -> ResourcePricing:
         import capo_cost_optimization_hub.types.estimated_discounts
 
         out["estimated_discounts"] = (
-            capo_cost_optimization_hub.types.estimated_discounts.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.estimated_discounts._deserialize_aws_json_1_0(
                 data["estimatedDiscounts"]
             )
         )

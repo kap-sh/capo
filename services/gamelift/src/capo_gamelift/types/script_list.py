@@ -9,24 +9,24 @@ ScriptList: TypeAlias = list["capo_gamelift.types.script.Script"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ScriptList:
+def _deserialize_aws_json_1_1(data: list) -> ScriptList:
     import capo_gamelift.types.script
 
     out: ScriptList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.script.deserialize_aws_json_1_1(item))
+        out.append(capo_gamelift.types.script._deserialize_aws_json_1_1(item))
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ScriptList:
+def _deserialize_cbor(data: list) -> ScriptList:
     import capo_gamelift.types.script
 
     out: ScriptList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_gamelift.types.script.deserialize_cbor(item))
+        out.append(capo_gamelift.types.script._deserialize_cbor(item))
     return out

@@ -45,7 +45,7 @@ class UpdateSlackChannelConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSlackChannelConfigurationRequest) -> dict:
+def _serialize_json(value: UpdateSlackChannelConfigurationRequest) -> dict:
     out: dict = {}
     out["ChatConfigurationArn"] = value["chat_configuration_arn"]
     out["SlackChannelId"] = value["slack_channel_id"]
@@ -54,7 +54,7 @@ def serialize_json(value: UpdateSlackChannelConfigurationRequest) -> dict:
     if "sns_topic_arns" in value:
         import capo_chatbot.types.sns_topic_arn_list
 
-        out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list.serialize_json(
+        out["SnsTopicArns"] = capo_chatbot.types.sns_topic_arn_list._serialize_json(
             value["sns_topic_arns"]
         )
     if "iam_role_arn" in value:
@@ -65,7 +65,7 @@ def serialize_json(value: UpdateSlackChannelConfigurationRequest) -> dict:
         import capo_chatbot.types.guardrail_policy_arn_list
 
         out["GuardrailPolicyArns"] = (
-            capo_chatbot.types.guardrail_policy_arn_list.serialize_json(
+            capo_chatbot.types.guardrail_policy_arn_list._serialize_json(
                 value["guardrail_policy_arns"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: UpdateSlackChannelConfigurationRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateSlackChannelConfigurationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateSlackChannelConfigurationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "slack_channel_name" in value:
         out["slack_channel_name"] = "*** Sensitive Data Redacted ***"

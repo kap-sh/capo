@@ -21,27 +21,27 @@ class DaemonDeploymentAlarms(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentAlarms:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentAlarms:
     out: DaemonDeploymentAlarms = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_ecs.types.daemon_deployment_rollback_monitors_status
 
         out["status"] = (
-            capo_ecs.types.daemon_deployment_rollback_monitors_status.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_rollback_monitors_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
     if data.get("alarmNames") is not None:
         import capo_ecs.types.string_list
 
-        out["alarm_names"] = capo_ecs.types.string_list.deserialize_aws_json_1_1(
+        out["alarm_names"] = capo_ecs.types.string_list._deserialize_aws_json_1_1(
             data["alarmNames"]
         )
     if data.get("triggeredAlarmNames") is not None:
         import capo_ecs.types.string_list
 
         out["triggered_alarm_names"] = (
-            capo_ecs.types.string_list.deserialize_aws_json_1_1(
+            capo_ecs.types.string_list._deserialize_aws_json_1_1(
                 data["triggeredAlarmNames"]
             )
         )

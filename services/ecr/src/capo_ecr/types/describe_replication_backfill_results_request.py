@@ -30,7 +30,7 @@ class DescribeReplicationBackfillResultsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeReplicationBackfillResultsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeReplicationBackfillResultsRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeReplicationBackfillResultsRequest) -> 
         import capo_ecr.types.replication_backfill_result_status
 
         out["resultStatusFilter"] = (
-            capo_ecr.types.replication_backfill_result_status.serialize_aws_json_1_1(
+            capo_ecr.types.replication_backfill_result_status._serialize_aws_json_1_1(
                 value["result_status_filter"]
             )
         )

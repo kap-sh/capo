@@ -19,13 +19,13 @@ class CostCategoryInheritedValueDimension(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CostCategoryInheritedValueDimension) -> dict:
+def _serialize_aws_json_1_1(value: CostCategoryInheritedValueDimension) -> dict:
     out: dict = {}
     if "dimension_name" in value:
         import capo_cost_explorer.types.cost_category_inherited_value_dimension_name
 
         out["DimensionName"] = (
-            capo_cost_explorer.types.cost_category_inherited_value_dimension_name.serialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_inherited_value_dimension_name._serialize_aws_json_1_1(
                 value["dimension_name"]
             )
         )
@@ -34,13 +34,13 @@ def serialize_aws_json_1_1(value: CostCategoryInheritedValueDimension) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CostCategoryInheritedValueDimension:
+def _deserialize_aws_json_1_1(data: dict) -> CostCategoryInheritedValueDimension:
     out: CostCategoryInheritedValueDimension = {}  # type: ignore[typeddict-item]
     if data.get("DimensionName") is not None:
         import capo_cost_explorer.types.cost_category_inherited_value_dimension_name
 
         out["dimension_name"] = (
-            capo_cost_explorer.types.cost_category_inherited_value_dimension_name.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.cost_category_inherited_value_dimension_name._deserialize_aws_json_1_1(
                 data["DimensionName"]
             )
         )

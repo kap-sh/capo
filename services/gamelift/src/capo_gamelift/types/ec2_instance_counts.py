@@ -26,7 +26,7 @@ class EC2InstanceCounts(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EC2InstanceCounts:
+def _deserialize_aws_json_1_1(data: dict) -> EC2InstanceCounts:
     out: EC2InstanceCounts = {}  # type: ignore[typeddict-item]
     if data.get("DESIRED") is not None:
         out["desired"] = data["DESIRED"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> EC2InstanceCounts:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EC2InstanceCounts:
+def _deserialize_cbor(data: dict) -> EC2InstanceCounts:
     out: EC2InstanceCounts = {}  # type: ignore[typeddict-item]
     if data.get("DESIRED") is not None:
         out["desired"] = data["DESIRED"]

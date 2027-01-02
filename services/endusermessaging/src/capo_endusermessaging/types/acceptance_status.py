@@ -10,9 +10,9 @@ AcceptanceStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptanceStatus) -> str:
+def _serialize_json(value: AcceptanceStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AcceptanceStatus:
+def _deserialize_json(data: str) -> AcceptanceStatus:
     return cast(AcceptanceStatus, data)

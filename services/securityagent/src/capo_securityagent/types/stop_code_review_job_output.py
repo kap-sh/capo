@@ -8,6 +8,6 @@ class StopCodeReviewJobOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopCodeReviewJobOutput:
+def _deserialize_json(data: dict) -> StopCodeReviewJobOutput:
     out: StopCodeReviewJobOutput = {}  # type: ignore[typeddict-item]
     return out

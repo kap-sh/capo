@@ -11,7 +11,7 @@ AutomationRules: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> AutomationRules:
+def _deserialize_aws_json_1_0(data: list) -> AutomationRules:
     import capo_compute_optimizer_automation.types.automation_rule
 
     out: AutomationRules = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> AutomationRules:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.automation_rule.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.automation_rule._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> AutomationRules:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AutomationRules:
+def _deserialize_cbor(data: list) -> AutomationRules:
     import capo_compute_optimizer_automation.types.automation_rule
 
     out: AutomationRules = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> AutomationRules:
         if item is None:
             continue
         out.append(
-            capo_compute_optimizer_automation.types.automation_rule.deserialize_cbor(
+            capo_compute_optimizer_automation.types.automation_rule._deserialize_cbor(
                 item
             )
         )

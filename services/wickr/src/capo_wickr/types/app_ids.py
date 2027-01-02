@@ -9,5 +9,5 @@ AppIds: TypeAlias = list["capo_wickr.types.generic_string.GenericString"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppIds) -> list:
+def _serialize_json(value: AppIds) -> list:
     return list(value)

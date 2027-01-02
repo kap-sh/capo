@@ -41,7 +41,7 @@ class RtmpMediaStreamInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RtmpMediaStreamInfo:
+def _deserialize_json(data: dict) -> RtmpMediaStreamInfo:
     out: RtmpMediaStreamInfo = {}  # type: ignore[typeddict-item]
     if data.get("streamId") is not None:
         out["stream_id"] = data["streamId"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> RtmpMediaStreamInfo:
         import capo_mediaconnect.types.source_media_stream_type
 
         out["stream_type"] = (
-            capo_mediaconnect.types.source_media_stream_type.deserialize_json(
+            capo_mediaconnect.types.source_media_stream_type._deserialize_json(
                 data["streamType"]
             )
         )
@@ -61,20 +61,20 @@ def deserialize_json(data: dict) -> RtmpMediaStreamInfo:
         import capo_mediaconnect.types.frame_resolution
 
         out["frame_resolution"] = (
-            capo_mediaconnect.types.frame_resolution.deserialize_json(
+            capo_mediaconnect.types.frame_resolution._deserialize_json(
                 data["frameResolution"]
             )
         )
     if data.get("scanMode") is not None:
         import capo_mediaconnect.types.scan_mode
 
-        out["scan_mode"] = capo_mediaconnect.types.scan_mode.deserialize_json(
+        out["scan_mode"] = capo_mediaconnect.types.scan_mode._deserialize_json(
             data["scanMode"]
         )
     if data.get("color") is not None:
         import capo_mediaconnect.types.color_information
 
-        out["color"] = capo_mediaconnect.types.color_information.deserialize_json(
+        out["color"] = capo_mediaconnect.types.color_information._deserialize_json(
             data["color"]
         )
     if data.get("channels") is not None:

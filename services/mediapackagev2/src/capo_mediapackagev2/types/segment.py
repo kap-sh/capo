@@ -36,7 +36,7 @@ class Segment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Segment) -> dict:
+def _serialize_json(value: Segment) -> dict:
     out: dict = {}
     if "segment_duration_seconds" in value:
         out["SegmentDurationSeconds"] = value["segment_duration_seconds"]
@@ -51,18 +51,18 @@ def serialize_json(value: Segment) -> dict:
     if "scte" in value:
         import capo_mediapackagev2.types.scte
 
-        out["Scte"] = capo_mediapackagev2.types.scte.serialize_json(value["scte"])
+        out["Scte"] = capo_mediapackagev2.types.scte._serialize_json(value["scte"])
     if "encryption" in value:
         import capo_mediapackagev2.types.encryption
 
-        out["Encryption"] = capo_mediapackagev2.types.encryption.serialize_json(
+        out["Encryption"] = capo_mediapackagev2.types.encryption._serialize_json(
             value["encryption"]
         )
     if "output_timestamp_mode" in value:
         import capo_mediapackagev2.types.output_timestamp_mode
 
         out["OutputTimestampMode"] = (
-            capo_mediapackagev2.types.output_timestamp_mode.serialize_json(
+            capo_mediapackagev2.types.output_timestamp_mode._serialize_json(
                 value["output_timestamp_mode"]
             )
         )
@@ -70,14 +70,14 @@ def serialize_json(value: Segment) -> dict:
         import capo_mediapackagev2.types.ts_id3_configuration
 
         out["TsId3Configuration"] = (
-            capo_mediapackagev2.types.ts_id3_configuration.serialize_json(
+            capo_mediapackagev2.types.ts_id3_configuration._serialize_json(
                 value["ts_id3_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Segment:
+def _deserialize_json(data: dict) -> Segment:
     out: Segment = {}  # type: ignore[typeddict-item]
     if data.get("SegmentDurationSeconds") is not None:
         out["segment_duration_seconds"] = data["SegmentDurationSeconds"]
@@ -92,18 +92,18 @@ def deserialize_json(data: dict) -> Segment:
     if data.get("Scte") is not None:
         import capo_mediapackagev2.types.scte
 
-        out["scte"] = capo_mediapackagev2.types.scte.deserialize_json(data["Scte"])
+        out["scte"] = capo_mediapackagev2.types.scte._deserialize_json(data["Scte"])
     if data.get("Encryption") is not None:
         import capo_mediapackagev2.types.encryption
 
-        out["encryption"] = capo_mediapackagev2.types.encryption.deserialize_json(
+        out["encryption"] = capo_mediapackagev2.types.encryption._deserialize_json(
             data["Encryption"]
         )
     if data.get("OutputTimestampMode") is not None:
         import capo_mediapackagev2.types.output_timestamp_mode
 
         out["output_timestamp_mode"] = (
-            capo_mediapackagev2.types.output_timestamp_mode.deserialize_json(
+            capo_mediapackagev2.types.output_timestamp_mode._deserialize_json(
                 data["OutputTimestampMode"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> Segment:
         import capo_mediapackagev2.types.ts_id3_configuration
 
         out["ts_id3_configuration"] = (
-            capo_mediapackagev2.types.ts_id3_configuration.deserialize_json(
+            capo_mediapackagev2.types.ts_id3_configuration._deserialize_json(
                 data["TsId3Configuration"]
             )
         )

@@ -19,7 +19,7 @@ class DescribeEffectivePatchesForPatchBaselineResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeEffectivePatchesForPatchBaselineResult:
     out: DescribeEffectivePatchesForPatchBaselineResult = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_ssm.types.effective_patch_list
 
         out["effective_patches"] = (
-            capo_ssm.types.effective_patch_list.deserialize_aws_json_1_1(
+            capo_ssm.types.effective_patch_list._deserialize_aws_json_1_1(
                 data["EffectivePatches"]
             )
         )

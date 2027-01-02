@@ -19,13 +19,13 @@ class ListCapacityProvidersResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListCapacityProvidersResponse:
+def _deserialize_json(data: dict) -> ListCapacityProvidersResponse:
     out: ListCapacityProvidersResponse = {}  # type: ignore[typeddict-item]
     if data.get("CapacityProviders") is not None:
         import capo_lambda.types.capacity_providers_list
 
         out["capacity_providers"] = (
-            capo_lambda.types.capacity_providers_list.deserialize_json(
+            capo_lambda.types.capacity_providers_list._deserialize_json(
                 data["CapacityProviders"]
             )
         )

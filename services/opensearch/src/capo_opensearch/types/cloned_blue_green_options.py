@@ -16,26 +16,26 @@ class ClonedBlueGreenOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ClonedBlueGreenOptions) -> dict:
+def _serialize_json(value: ClonedBlueGreenOptions) -> dict:
     out: dict = {}
     if "retention_options" in value:
         import capo_opensearch.types.retention_options
 
         out["RetentionOptions"] = (
-            capo_opensearch.types.retention_options.serialize_json(
+            capo_opensearch.types.retention_options._serialize_json(
                 value["retention_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ClonedBlueGreenOptions:
+def _deserialize_json(data: dict) -> ClonedBlueGreenOptions:
     out: ClonedBlueGreenOptions = {}  # type: ignore[typeddict-item]
     if data.get("RetentionOptions") is not None:
         import capo_opensearch.types.retention_options
 
         out["retention_options"] = (
-            capo_opensearch.types.retention_options.deserialize_json(
+            capo_opensearch.types.retention_options._deserialize_json(
                 data["RetentionOptions"]
             )
         )

@@ -13,7 +13,7 @@ AssignedVariables: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AssignedVariables:
+def _deserialize_aws_json_1_0(data: dict) -> AssignedVariables:
     out: AssignedVariables = {}
     for key, value in data.items():
         if value is None:

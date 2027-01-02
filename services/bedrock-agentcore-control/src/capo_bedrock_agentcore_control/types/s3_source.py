@@ -14,7 +14,7 @@ class S3Source(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Source) -> dict:
+def _serialize_json(value: S3Source) -> dict:
     out: dict = {}
     out["s3Uri"] = value["s3_uri"]
     return out

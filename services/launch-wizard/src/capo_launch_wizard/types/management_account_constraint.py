@@ -8,6 +8,6 @@ class ManagementAccountConstraint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagementAccountConstraint:
+def _deserialize_json(data: dict) -> ManagementAccountConstraint:
     out: ManagementAccountConstraint = {}  # type: ignore[typeddict-item]
     return out

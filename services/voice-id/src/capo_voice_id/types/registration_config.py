@@ -24,7 +24,7 @@ class RegistrationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegistrationConfig) -> dict:
+def _serialize_aws_json_1_0(value: RegistrationConfig) -> dict:
     out: dict = {}
     if "duplicate_registration_action" in value:
         out["DuplicateRegistrationAction"] = value["duplicate_registration_action"]
@@ -34,14 +34,14 @@ def serialize_aws_json_1_0(value: RegistrationConfig) -> dict:
         import capo_voice_id.types.registration_config_watchlist_ids
 
         out["WatchlistIds"] = (
-            capo_voice_id.types.registration_config_watchlist_ids.serialize_aws_json_1_0(
+            capo_voice_id.types.registration_config_watchlist_ids._serialize_aws_json_1_0(
                 value["watchlist_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> RegistrationConfig:
+def _deserialize_aws_json_1_0(data: dict) -> RegistrationConfig:
     out: RegistrationConfig = {}  # type: ignore[typeddict-item]
     if data.get("DuplicateRegistrationAction") is not None:
         out["duplicate_registration_action"] = data["DuplicateRegistrationAction"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_0(data: dict) -> RegistrationConfig:
         import capo_voice_id.types.registration_config_watchlist_ids
 
         out["watchlist_ids"] = (
-            capo_voice_id.types.registration_config_watchlist_ids.deserialize_aws_json_1_0(
+            capo_voice_id.types.registration_config_watchlist_ids._deserialize_aws_json_1_0(
                 data["WatchlistIds"]
             )
         )

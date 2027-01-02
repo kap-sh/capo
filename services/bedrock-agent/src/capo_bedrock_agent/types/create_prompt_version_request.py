@@ -25,7 +25,7 @@ class CreatePromptVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePromptVersionRequest) -> dict:
+def _serialize_json(value: CreatePromptVersionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -34,5 +34,5 @@ def serialize_json(value: CreatePromptVersionRequest) -> dict:
     if "tags" in value:
         import capo_bedrock_agent.types.tags_map
 
-        out["tags"] = capo_bedrock_agent.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock_agent.types.tags_map._serialize_json(value["tags"])
     return out

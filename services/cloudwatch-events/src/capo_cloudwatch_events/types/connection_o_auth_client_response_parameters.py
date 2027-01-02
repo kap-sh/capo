@@ -16,7 +16,7 @@ class ConnectionOAuthClientResponseParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthClientResponseParameters:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectionOAuthClientResponseParameters:
     out: ConnectionOAuthClientResponseParameters = {}  # type: ignore[typeddict-item]
     if data.get("ClientID") is not None:
         out["client_id"] = data["ClientID"]

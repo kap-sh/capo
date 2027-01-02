@@ -21,7 +21,7 @@ class DescribeSpotFleetRequestsResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeSpotFleetRequestsResponse:
+def _deserialize_ec2_query(el: Element) -> DescribeSpotFleetRequestsResponse:
     out: DescribeSpotFleetRequestsResponse = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -31,20 +31,20 @@ def deserialize_ec2_query(el: Element) -> DescribeSpotFleetRequestsResponse:
         import capo_ec2.types.spot_fleet_request_config_set
 
         out["spot_fleet_request_configs"] = (
-            capo_ec2.types.spot_fleet_request_config_set.deserialize_ec2_query(
+            capo_ec2.types.spot_fleet_request_config_set._deserialize_ec2_query(
                 child_spot_fleet_request_configs
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribeSpotFleetRequestsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeSpotFleetRequestsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "spot_fleet_request_configs" in value:
         import capo_ec2.types.spot_fleet_request_config_set
 
         out["spot_fleet_request_configs"] = (
-            capo_ec2.types.spot_fleet_request_config_set.redact_sensitive(
+            capo_ec2.types.spot_fleet_request_config_set._redact_sensitive(
                 value["spot_fleet_request_configs"]
             )
         )

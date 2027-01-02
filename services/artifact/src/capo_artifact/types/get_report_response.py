@@ -9,7 +9,7 @@ class GetReportResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetReportResponse:
+def _deserialize_json(data: dict) -> GetReportResponse:
     out: GetReportResponse = {}  # type: ignore[typeddict-item]
     if data.get("documentPresignedUrl") is not None:
         out["document_presigned_url"] = data["documentPresignedUrl"]

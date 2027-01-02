@@ -14,7 +14,7 @@ class DataStoriesConfigurations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataStoriesConfigurations) -> dict:
+def _serialize_json(value: DataStoriesConfigurations) -> dict:
     out: dict = {}
     out["Enabled"] = value.get("enabled", False)
     return out

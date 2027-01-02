@@ -19,13 +19,13 @@ class ListRuleExecutionsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListRuleExecutionsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListRuleExecutionsOutput:
     out: ListRuleExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ruleExecutionDetails") is not None:
         import capo_codepipeline.types.rule_execution_detail_list
 
         out["rule_execution_details"] = (
-            capo_codepipeline.types.rule_execution_detail_list.deserialize_aws_json_1_1(
+            capo_codepipeline.types.rule_execution_detail_list._deserialize_aws_json_1_1(
                 data["ruleExecutionDetails"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListRuleExecutionsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListRuleExecutionsOutput:
+def _deserialize_cbor(data: dict) -> ListRuleExecutionsOutput:
     out: ListRuleExecutionsOutput = {}  # type: ignore[typeddict-item]
     if data.get("ruleExecutionDetails") is not None:
         import capo_codepipeline.types.rule_execution_detail_list
 
         out["rule_execution_details"] = (
-            capo_codepipeline.types.rule_execution_detail_list.deserialize_cbor(
+            capo_codepipeline.types.rule_execution_detail_list._deserialize_cbor(
                 data["ruleExecutionDetails"]
             )
         )

@@ -22,18 +22,18 @@ class BatchCreateCampaignAssetRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchCreateCampaignAssetRequest) -> dict:
+def _serialize_cbor(value: BatchCreateCampaignAssetRequest) -> dict:
     out: dict = {}
     import capo_partnercentral_marketing.types.catalog
 
-    out["Catalog"] = capo_partnercentral_marketing.types.catalog.serialize_cbor(
+    out["Catalog"] = capo_partnercentral_marketing.types.catalog._serialize_cbor(
         value["catalog"]
     )
     out["CampaignIdentifier"] = value["campaign_identifier"]
     import capo_partnercentral_marketing.types.batch_create_campaign_asset_entries
 
     out["Entries"] = (
-        capo_partnercentral_marketing.types.batch_create_campaign_asset_entries.serialize_cbor(
+        capo_partnercentral_marketing.types.batch_create_campaign_asset_entries._serialize_cbor(
             value["entries"]
         )
     )

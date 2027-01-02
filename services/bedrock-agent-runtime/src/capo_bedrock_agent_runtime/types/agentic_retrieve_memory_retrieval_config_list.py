@@ -11,13 +11,13 @@ AgenticRetrieveMemoryRetrievalConfigList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AgenticRetrieveMemoryRetrievalConfigList) -> list:
+def _serialize_json(value: AgenticRetrieveMemoryRetrievalConfigList) -> list:
     import capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config.serialize_json(
+            capo_bedrock_agent_runtime.types.agentic_retrieve_memory_retrieval_config._serialize_json(
                 item
             )
         )

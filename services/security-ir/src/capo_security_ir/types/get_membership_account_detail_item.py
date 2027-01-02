@@ -24,7 +24,7 @@ class GetMembershipAccountDetailItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMembershipAccountDetailItem:
+def _deserialize_json(data: dict) -> GetMembershipAccountDetailItem:
     out: GetMembershipAccountDetailItem = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -32,7 +32,7 @@ def deserialize_json(data: dict) -> GetMembershipAccountDetailItem:
         import capo_security_ir.types.membership_account_relationship_status
 
         out["relationship_status"] = (
-            capo_security_ir.types.membership_account_relationship_status.deserialize_json(
+            capo_security_ir.types.membership_account_relationship_status._deserialize_json(
                 data["relationshipStatus"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> GetMembershipAccountDetailItem:
         import capo_security_ir.types.membership_account_relationship_type
 
         out["relationship_type"] = (
-            capo_security_ir.types.membership_account_relationship_type.deserialize_json(
+            capo_security_ir.types.membership_account_relationship_type._deserialize_json(
                 data["relationshipType"]
             )
         )

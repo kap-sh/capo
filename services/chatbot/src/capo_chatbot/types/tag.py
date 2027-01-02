@@ -17,14 +17,14 @@ class Tag(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Tag) -> dict:
+def _serialize_json(value: Tag) -> dict:
     out: dict = {}
     out["TagKey"] = value["tag_key"]
     out["TagValue"] = value["tag_value"]
     return out
 
 
-def deserialize_json(data: dict) -> Tag:
+def _deserialize_json(data: dict) -> Tag:
     out: Tag = {}  # type: ignore[typeddict-item]
     if data.get("TagKey") is not None:
         out["tag_key"] = data["TagKey"]

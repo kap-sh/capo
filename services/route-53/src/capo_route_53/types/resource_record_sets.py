@@ -13,19 +13,19 @@ ResourceRecordSets: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ResourceRecordSets:
+def _deserialize_xml(el: Element) -> ResourceRecordSets:
     import capo_route_53.types.resource_record_set
 
     out: ResourceRecordSets = []
     for child in el.findall("ResourceRecordSet"):
-        out.append(capo_route_53.types.resource_record_set.deserialize_xml(child))
+        out.append(capo_route_53.types.resource_record_set._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> ResourceRecordSets:
+def _deserialize_xml_flat(parent: Element, tag: str) -> ResourceRecordSets:
     import capo_route_53.types.resource_record_set
 
     out: ResourceRecordSets = []
     for child in parent.findall(tag):
-        out.append(capo_route_53.types.resource_record_set.deserialize_xml(child))
+        out.append(capo_route_53.types.resource_record_set._deserialize_xml(child))
     return out

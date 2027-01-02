@@ -69,7 +69,7 @@ class CreateApplicationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateApplicationOutput:
+def _deserialize_json(data: dict) -> CreateApplicationOutput:
     out: CreateApplicationOutput = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> CreateApplicationOutput:
         import capo_gameliftstreams.types.runtime_environment
 
         out["runtime_environment"] = (
-            capo_gameliftstreams.types.runtime_environment.deserialize_json(
+            capo_gameliftstreams.types.runtime_environment._deserialize_json(
                 data["RuntimeEnvironment"]
             )
         )
@@ -91,7 +91,7 @@ def deserialize_json(data: dict) -> CreateApplicationOutput:
         import capo_gameliftstreams.types.file_paths
 
         out["application_log_paths"] = (
-            capo_gameliftstreams.types.file_paths.deserialize_json(
+            capo_gameliftstreams.types.file_paths._deserialize_json(
                 data["ApplicationLogPaths"]
             )
         )
@@ -104,14 +104,14 @@ def deserialize_json(data: dict) -> CreateApplicationOutput:
     if data.get("Status") is not None:
         import capo_gameliftstreams.types.application_status
 
-        out["status"] = capo_gameliftstreams.types.application_status.deserialize_json(
+        out["status"] = capo_gameliftstreams.types.application_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusReason") is not None:
         import capo_gameliftstreams.types.application_status_reason
 
         out["status_reason"] = (
-            capo_gameliftstreams.types.application_status_reason.deserialize_json(
+            capo_gameliftstreams.types.application_status_reason._deserialize_json(
                 data["StatusReason"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_json(data: dict) -> CreateApplicationOutput:
         import capo_gameliftstreams.types.replication_statuses
 
         out["replication_statuses"] = (
-            capo_gameliftstreams.types.replication_statuses.deserialize_json(
+            capo_gameliftstreams.types.replication_statuses._deserialize_json(
                 data["ReplicationStatuses"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> CreateApplicationOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_json(data: dict) -> CreateApplicationOutput:
         import capo_gameliftstreams.types._prelude.timestamp
 
         out["last_updated_at"] = (
-            capo_gameliftstreams.types._prelude.timestamp.deserialize_json(
+            capo_gameliftstreams.types._prelude.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_json(data: dict) -> CreateApplicationOutput:
         import capo_gameliftstreams.types.arn_list
 
         out["associated_stream_groups"] = (
-            capo_gameliftstreams.types.arn_list.deserialize_json(
+            capo_gameliftstreams.types.arn_list._deserialize_json(
                 data["AssociatedStreamGroups"]
             )
         )

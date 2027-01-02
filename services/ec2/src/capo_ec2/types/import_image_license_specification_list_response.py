@@ -13,20 +13,20 @@ ImportImageLicenseSpecificationListResponse: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportImageLicenseSpecificationListResponse:
+def _deserialize_ec2_query(el: Element) -> ImportImageLicenseSpecificationListResponse:
     import capo_ec2.types.import_image_license_configuration_response
 
     out: ImportImageLicenseSpecificationListResponse = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.import_image_license_configuration_response.deserialize_ec2_query(
+            capo_ec2.types.import_image_license_configuration_response._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> ImportImageLicenseSpecificationListResponse:
     import capo_ec2.types.import_image_license_configuration_response
@@ -34,7 +34,7 @@ def deserialize_ec2_query_flat(
     out: ImportImageLicenseSpecificationListResponse = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.import_image_license_configuration_response.deserialize_ec2_query(
+            capo_ec2.types.import_image_license_configuration_response._deserialize_ec2_query(
                 child
             )
         )

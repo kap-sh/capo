@@ -21,12 +21,12 @@ class WrappedKey(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WrappedKey) -> dict:
+def _serialize_json(value: WrappedKey) -> dict:
     out: dict = {}
     import capo_payment_cryptography_data.types.wrapped_key_material
 
     out["WrappedKeyMaterial"] = (
-        capo_payment_cryptography_data.types.wrapped_key_material.serialize_json(
+        capo_payment_cryptography_data.types.wrapped_key_material._serialize_json(
             value["wrapped_key_material"]
         )
     )
@@ -34,20 +34,20 @@ def serialize_json(value: WrappedKey) -> dict:
         import capo_payment_cryptography_data.types.key_check_value_algorithm
 
         out["KeyCheckValueAlgorithm"] = (
-            capo_payment_cryptography_data.types.key_check_value_algorithm.serialize_json(
+            capo_payment_cryptography_data.types.key_check_value_algorithm._serialize_json(
                 value["key_check_value_algorithm"]
             )
         )
     return out
 
 
-def redact_sensitive(value: WrappedKey) -> dict[str, Any]:
+def _redact_sensitive(value: WrappedKey) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_material" in value:
         import capo_payment_cryptography_data.types.wrapped_key_material
 
         out["wrapped_key_material"] = (
-            capo_payment_cryptography_data.types.wrapped_key_material.redact_sensitive(
+            capo_payment_cryptography_data.types.wrapped_key_material._redact_sensitive(
                 value["wrapped_key_material"]
             )
         )

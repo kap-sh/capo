@@ -35,11 +35,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "NoSuchEntity":
-            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException.from_query(
+            raise capo_iam.errors.no_such_entity_exception.NoSuchEntityException._from_query(
                 error_el, message, response=response
             )
         case "ServiceFailure":
-            raise capo_iam.errors.service_failure_exception.ServiceFailureException.from_query(
+            raise capo_iam.errors.service_failure_exception.ServiceFailureException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
 ):
     root = fromstring(response.read())
     result = root.find("GetAccountPasswordPolicyResult")
-    out: capo_iam.types.get_account_password_policy_response.GetAccountPasswordPolicyResponse = capo_iam.types.get_account_password_policy_response.deserialize_query(
+    out: capo_iam.types.get_account_password_policy_response.GetAccountPasswordPolicyResponse = capo_iam.types.get_account_password_policy_response._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -66,7 +66,7 @@ async def async_handle_response(
 ):
     root = fromstring(await response.aread())
     result = root.find("GetAccountPasswordPolicyResult")
-    out: capo_iam.types.get_account_password_policy_response.GetAccountPasswordPolicyResponse = capo_iam.types.get_account_password_policy_response.deserialize_query(
+    out: capo_iam.types.get_account_password_policy_response.GetAccountPasswordPolicyResponse = capo_iam.types.get_account_password_policy_response._deserialize_query(
         result if result is not None else root
     )
     return out

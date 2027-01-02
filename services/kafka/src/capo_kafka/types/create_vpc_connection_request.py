@@ -26,7 +26,7 @@ class CreateVpcConnectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateVpcConnectionRequest) -> dict:
+def _serialize_json(value: CreateVpcConnectionRequest) -> dict:
     out: dict = {}
     if "target_cluster_arn" in value:
         out["targetClusterArn"] = value["target_cluster_arn"]
@@ -37,17 +37,17 @@ def serialize_json(value: CreateVpcConnectionRequest) -> dict:
     if "client_subnets" in value:
         import capo_kafka.types.__list_of__string
 
-        out["clientSubnets"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["clientSubnets"] = capo_kafka.types.__list_of__string._serialize_json(
             value["client_subnets"]
         )
     if "security_groups" in value:
         import capo_kafka.types.__list_of__string
 
-        out["securityGroups"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["securityGroups"] = capo_kafka.types.__list_of__string._serialize_json(
             value["security_groups"]
         )
     if "tags" in value:
         import capo_kafka.types.__map_of__string
 
-        out["tags"] = capo_kafka.types.__map_of__string.serialize_json(value["tags"])
+        out["tags"] = capo_kafka.types.__map_of__string._serialize_json(value["tags"])
     return out

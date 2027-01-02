@@ -21,13 +21,13 @@ class PutAccountSuppressionAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutAccountSuppressionAttributesRequest) -> dict:
+def _serialize_json(value: PutAccountSuppressionAttributesRequest) -> dict:
     out: dict = {}
     if "suppressed_reasons" in value:
         import capo_sesv2.types.suppression_list_reasons
 
         out["SuppressedReasons"] = (
-            capo_sesv2.types.suppression_list_reasons.serialize_json(
+            capo_sesv2.types.suppression_list_reasons._serialize_json(
                 value["suppressed_reasons"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: PutAccountSuppressionAttributesRequest) -> dict:
         import capo_sesv2.types.suppression_validation_attributes
 
         out["ValidationAttributes"] = (
-            capo_sesv2.types.suppression_validation_attributes.serialize_json(
+            capo_sesv2.types.suppression_validation_attributes._serialize_json(
                 value["validation_attributes"]
             )
         )

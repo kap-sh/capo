@@ -38,19 +38,19 @@ class StartTargetedSentimentDetectionJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartTargetedSentimentDetectionJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartTargetedSentimentDetectionJobRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_comprehend.types.input_data_config.serialize_aws_json_1_1(
+        capo_comprehend.types.input_data_config._serialize_aws_json_1_1(
             value["input_data_config"]
         )
     )
     import capo_comprehend.types.output_data_config
 
     out["OutputDataConfig"] = (
-        capo_comprehend.types.output_data_config.serialize_aws_json_1_1(
+        capo_comprehend.types.output_data_config._serialize_aws_json_1_1(
             value["output_data_config"]
         )
     )
@@ -59,7 +59,7 @@ def serialize_aws_json_1_1(value: StartTargetedSentimentDetectionJobRequest) -> 
         out["JobName"] = value["job_name"]
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_aws_json_1_1(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_aws_json_1_1(
         value["language_code"]
     )
     if "client_request_token" in value:
@@ -69,29 +69,29 @@ def serialize_aws_json_1_1(value: StartTargetedSentimentDetectionJobRequest) -> 
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartTargetedSentimentDetectionJobRequest) -> dict:
+def _serialize_cbor(value: StartTargetedSentimentDetectionJobRequest) -> dict:
     out: dict = {}
     import capo_comprehend.types.input_data_config
 
-    out["InputDataConfig"] = capo_comprehend.types.input_data_config.serialize_cbor(
+    out["InputDataConfig"] = capo_comprehend.types.input_data_config._serialize_cbor(
         value["input_data_config"]
     )
     import capo_comprehend.types.output_data_config
 
-    out["OutputDataConfig"] = capo_comprehend.types.output_data_config.serialize_cbor(
+    out["OutputDataConfig"] = capo_comprehend.types.output_data_config._serialize_cbor(
         value["output_data_config"]
     )
     out["DataAccessRoleArn"] = value["data_access_role_arn"]
@@ -99,7 +99,7 @@ def serialize_cbor(value: StartTargetedSentimentDetectionJobRequest) -> dict:
         out["JobName"] = value["job_name"]
     import capo_comprehend.types.language_code
 
-    out["LanguageCode"] = capo_comprehend.types.language_code.serialize_cbor(
+    out["LanguageCode"] = capo_comprehend.types.language_code._serialize_cbor(
         value["language_code"]
     )
     if "client_request_token" in value:
@@ -109,11 +109,11 @@ def serialize_cbor(value: StartTargetedSentimentDetectionJobRequest) -> dict:
     if "vpc_config" in value:
         import capo_comprehend.types.vpc_config
 
-        out["VpcConfig"] = capo_comprehend.types.vpc_config.serialize_cbor(
+        out["VpcConfig"] = capo_comprehend.types.vpc_config._serialize_cbor(
             value["vpc_config"]
         )
     if "tags" in value:
         import capo_comprehend.types.tag_list
 
-        out["Tags"] = capo_comprehend.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_comprehend.types.tag_list._serialize_cbor(value["tags"])
     return out

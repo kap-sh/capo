@@ -17,12 +17,12 @@ class ListMetricValuesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListMetricValuesResponse:
+def _deserialize_json(data: dict) -> ListMetricValuesResponse:
     out: ListMetricValuesResponse = {}  # type: ignore[typeddict-item]
     if data.get("metricDatumList") is not None:
         import capo_iot.types.metric_datum_list
 
-        out["metric_datum_list"] = capo_iot.types.metric_datum_list.deserialize_json(
+        out["metric_datum_list"] = capo_iot.types.metric_datum_list._deserialize_json(
             data["metricDatumList"]
         )
     if data.get("nextToken") is not None:

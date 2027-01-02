@@ -32,7 +32,7 @@ class CustomerAccountData(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CustomerAccountData) -> dict:
+def _serialize_aws_json_1_0(value: CustomerAccountData) -> dict:
     out: dict = {}
     out["CompanyName"] = value["company_name"]
     if "website_url" in value:
@@ -43,7 +43,7 @@ def serialize_aws_json_1_0(value: CustomerAccountData) -> dict:
         import capo_partnercentral_selling.types.address
 
         out["Address"] = (
-            capo_partnercentral_selling.types.address.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.address._serialize_aws_json_1_0(
                 value["address"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: CustomerAccountData) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CustomerAccountData:
+def _deserialize_aws_json_1_0(data: dict) -> CustomerAccountData:
     out: CustomerAccountData = {}  # type: ignore[typeddict-item]
     if data.get("CompanyName") is not None:
         out["company_name"] = data["CompanyName"]
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountData:
         import capo_partnercentral_selling.types.address
 
         out["address"] = (
-            capo_partnercentral_selling.types.address.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.address._deserialize_aws_json_1_0(
                 data["Address"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> CustomerAccountData:
     return out
 
 
-def redact_sensitive(value: CustomerAccountData) -> dict[str, Any]:
+def _redact_sensitive(value: CustomerAccountData) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "company_name" in value:
         out["company_name"] = "*** Sensitive Data Redacted ***"
@@ -98,7 +98,7 @@ def redact_sensitive(value: CustomerAccountData) -> dict[str, Any]:
     if "address" in value:
         import capo_partnercentral_selling.types.address
 
-        out["address"] = capo_partnercentral_selling.types.address.redact_sensitive(
+        out["address"] = capo_partnercentral_selling.types.address._redact_sensitive(
             value["address"]
         )
     if "domain" in value:

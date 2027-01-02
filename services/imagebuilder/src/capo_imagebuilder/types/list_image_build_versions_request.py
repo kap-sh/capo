@@ -27,14 +27,14 @@ class ListImageBuildVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImageBuildVersionsRequest) -> dict:
+def _serialize_json(value: ListImageBuildVersionsRequest) -> dict:
     out: dict = {}
     if "image_version_arn" in value:
         out["imageVersionArn"] = value["image_version_arn"]
     if "filters" in value:
         import capo_imagebuilder.types.filter_list
 
-        out["filters"] = capo_imagebuilder.types.filter_list.serialize_json(
+        out["filters"] = capo_imagebuilder.types.filter_list._serialize_json(
             value["filters"]
         )
     if "max_results" in value:

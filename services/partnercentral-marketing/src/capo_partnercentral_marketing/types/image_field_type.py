@@ -27,7 +27,7 @@ class ImageFieldType(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ImageFieldType:
+def _deserialize_cbor(data: dict) -> ImageFieldType:
     out: ImageFieldType = {}  # type: ignore[typeddict-item]
     if data.get("MaxSizeBytes") is not None:
         out["max_size_bytes"] = data["MaxSizeBytes"]
@@ -35,7 +35,7 @@ def deserialize_cbor(data: dict) -> ImageFieldType:
         import capo_partnercentral_marketing.types.image_format_list
 
         out["allowed_formats"] = (
-            capo_partnercentral_marketing.types.image_format_list.deserialize_cbor(
+            capo_partnercentral_marketing.types.image_format_list._deserialize_cbor(
                 data["AllowedFormats"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> ImageFieldType:
         import capo_partnercentral_marketing.types.layout_preview
 
         out["default_value"] = (
-            capo_partnercentral_marketing.types.layout_preview.deserialize_cbor(
+            capo_partnercentral_marketing.types.layout_preview._deserialize_cbor(
                 data["DefaultValue"]
             )
         )

@@ -16,7 +16,7 @@ class DiscoverPollEndpointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DiscoverPollEndpointRequest) -> dict:
+def _serialize_aws_json_1_1(value: DiscoverPollEndpointRequest) -> dict:
     out: dict = {}
     if "container_instance" in value:
         out["containerInstance"] = value["container_instance"]

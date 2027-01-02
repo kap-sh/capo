@@ -14,12 +14,12 @@ class GetDomainResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDomainResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetDomainResult:
     out: GetDomainResult = {}  # type: ignore[typeddict-item]
     if data.get("domain") is not None:
         import capo_lightsail.types.domain
 
-        out["domain"] = capo_lightsail.types.domain.deserialize_aws_json_1_1(
+        out["domain"] = capo_lightsail.types.domain._deserialize_aws_json_1_1(
             data["domain"]
         )
     return out

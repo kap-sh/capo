@@ -79,7 +79,7 @@ class DescribePipelineExecutionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
     out: DescribePipelineExecutionResponse = {}  # type: ignore[typeddict-item]
     if data.get("PipelineArn") is not None:
         out["pipeline_arn"] = data["PipelineArn"]
@@ -91,7 +91,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
         import capo_sagemaker.types.pipeline_execution_status
 
         out["pipeline_execution_status"] = (
-            capo_sagemaker.types.pipeline_execution_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_execution_status._deserialize_aws_json_1_1(
                 data["PipelineExecutionStatus"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
         import capo_sagemaker.types.pipeline_experiment_config
 
         out["pipeline_experiment_config"] = (
-            capo_sagemaker.types.pipeline_experiment_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_experiment_config._deserialize_aws_json_1_1(
                 data["PipelineExperimentConfig"]
             )
         )
@@ -110,28 +110,28 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
     if data.get("CreatedBy") is not None:
         import capo_sagemaker.types.user_context
 
-        out["created_by"] = capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+        out["created_by"] = capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
             data["CreatedBy"]
         )
     if data.get("LastModifiedBy") is not None:
         import capo_sagemaker.types.user_context
 
         out["last_modified_by"] = (
-            capo_sagemaker.types.user_context.deserialize_aws_json_1_1(
+            capo_sagemaker.types.user_context._deserialize_aws_json_1_1(
                 data["LastModifiedBy"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
         import capo_sagemaker.types.parallelism_configuration
 
         out["parallelism_configuration"] = (
-            capo_sagemaker.types.parallelism_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.parallelism_configuration._deserialize_aws_json_1_1(
                 data["ParallelismConfiguration"]
             )
         )
@@ -147,7 +147,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
         import capo_sagemaker.types.selective_execution_config
 
         out["selective_execution_config"] = (
-            capo_sagemaker.types.selective_execution_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.selective_execution_config._deserialize_aws_json_1_1(
                 data["SelectiveExecutionConfig"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
         import capo_sagemaker.types.m_lflow_configuration
 
         out["m_lflow_config"] = (
-            capo_sagemaker.types.m_lflow_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.m_lflow_configuration._deserialize_aws_json_1_1(
                 data["MLflowConfig"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribePipelineExecutionResponse:
         import capo_sagemaker.types.pipeline_version_alias_list
 
         out["pipeline_version_aliases"] = (
-            capo_sagemaker.types.pipeline_version_alias_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.pipeline_version_alias_list._deserialize_aws_json_1_1(
                 data["PipelineVersionAliases"]
             )
         )

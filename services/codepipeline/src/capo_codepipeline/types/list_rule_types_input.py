@@ -17,13 +17,13 @@ class ListRuleTypesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListRuleTypesInput) -> dict:
+def _serialize_aws_json_1_1(value: ListRuleTypesInput) -> dict:
     out: dict = {}
     if "rule_owner_filter" in value:
         import capo_codepipeline.types.rule_owner
 
         out["ruleOwnerFilter"] = (
-            capo_codepipeline.types.rule_owner.serialize_aws_json_1_1(
+            capo_codepipeline.types.rule_owner._serialize_aws_json_1_1(
                 value["rule_owner_filter"]
             )
         )
@@ -33,12 +33,12 @@ def serialize_aws_json_1_1(value: ListRuleTypesInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListRuleTypesInput) -> dict:
+def _serialize_cbor(value: ListRuleTypesInput) -> dict:
     out: dict = {}
     if "rule_owner_filter" in value:
         import capo_codepipeline.types.rule_owner
 
-        out["ruleOwnerFilter"] = capo_codepipeline.types.rule_owner.serialize_cbor(
+        out["ruleOwnerFilter"] = capo_codepipeline.types.rule_owner._serialize_cbor(
             value["rule_owner_filter"]
         )
     if "region_filter" in value:

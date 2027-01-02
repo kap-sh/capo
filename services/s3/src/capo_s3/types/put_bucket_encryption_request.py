@@ -29,24 +29,26 @@ class PutBucketEncryptionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: PutBucketEncryptionRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(
+    value: PutBucketEncryptionRequest, parent: Element, tag: str
+) -> None:
     el = SubElement(parent, tag)
     import capo_s3.types.server_side_encryption_configuration
 
-    capo_s3.types.server_side_encryption_configuration.serialize_xml(
+    capo_s3.types.server_side_encryption_configuration._serialize_xml(
         value["server_side_encryption_configuration"],
         el,
         "ServerSideEncryptionConfiguration",
     )
 
 
-def redact_sensitive(value: PutBucketEncryptionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PutBucketEncryptionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "server_side_encryption_configuration" in value:
         import capo_s3.types.server_side_encryption_configuration
 
         out["server_side_encryption_configuration"] = (
-            capo_s3.types.server_side_encryption_configuration.redact_sensitive(
+            capo_s3.types.server_side_encryption_configuration._redact_sensitive(
                 value["server_side_encryption_configuration"]
             )
         )

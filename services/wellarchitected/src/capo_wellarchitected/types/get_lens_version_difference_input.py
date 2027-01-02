@@ -22,6 +22,6 @@ class GetLensVersionDifferenceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetLensVersionDifferenceInput) -> dict:
+def _serialize_json(value: GetLensVersionDifferenceInput) -> dict:
     out: dict = {}
     return out

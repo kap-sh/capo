@@ -53,31 +53,31 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CreateCustomDBEngineVersionFault":
-            raise capo_rds.errors.create_custom_db_engine_version_fault.CreateCustomDBEngineVersionFault.from_query(
+            raise capo_rds.errors.create_custom_db_engine_version_fault.CreateCustomDBEngineVersionFault._from_query(
                 error_el, message, response=response
             )
         case "CustomDBEngineVersionAlreadyExistsFault":
-            raise capo_rds.errors.custom_db_engine_version_already_exists_fault.CustomDBEngineVersionAlreadyExistsFault.from_query(
+            raise capo_rds.errors.custom_db_engine_version_already_exists_fault.CustomDBEngineVersionAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "CustomDBEngineVersionNotFoundFault":
-            raise capo_rds.errors.custom_db_engine_version_not_found_fault.CustomDBEngineVersionNotFoundFault.from_query(
+            raise capo_rds.errors.custom_db_engine_version_not_found_fault.CustomDBEngineVersionNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "CustomDBEngineVersionQuotaExceededFault":
-            raise capo_rds.errors.custom_db_engine_version_quota_exceeded_fault.CustomDBEngineVersionQuotaExceededFault.from_query(
+            raise capo_rds.errors.custom_db_engine_version_quota_exceeded_fault.CustomDBEngineVersionQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case "Ec2ImagePropertiesNotSupportedFault":
-            raise capo_rds.errors.ec2_image_properties_not_supported_fault.Ec2ImagePropertiesNotSupportedFault.from_query(
+            raise capo_rds.errors.ec2_image_properties_not_supported_fault.Ec2ImagePropertiesNotSupportedFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidCustomDBEngineVersionStateFault":
-            raise capo_rds.errors.invalid_custom_db_engine_version_state_fault.InvalidCustomDBEngineVersionStateFault.from_query(
+            raise capo_rds.errors.invalid_custom_db_engine_version_state_fault.InvalidCustomDBEngineVersionStateFault._from_query(
                 error_el, message, response=response
             )
         case "KMSKeyNotAccessibleFault":
-            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault.from_query(
+            raise capo_rds.errors.kms_key_not_accessible_fault.KMSKeyNotAccessibleFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -90,7 +90,7 @@ def handle_response(
     root = fromstring(response.read())
     result = root.find("CreateCustomDBEngineVersionResult")
     out: capo_rds.types.db_engine_version.DBEngineVersion = (
-        capo_rds.types.db_engine_version.deserialize_query(
+        capo_rds.types.db_engine_version._deserialize_query(
             result if result is not None else root
         )
     )
@@ -103,7 +103,7 @@ async def async_handle_response(
     root = fromstring(await response.aread())
     result = root.find("CreateCustomDBEngineVersionResult")
     out: capo_rds.types.db_engine_version.DBEngineVersion = (
-        capo_rds.types.db_engine_version.deserialize_query(
+        capo_rds.types.db_engine_version._deserialize_query(
             result if result is not None else root
         )
     )
@@ -156,7 +156,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateCustomDBEngineVersion"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_custom_db_engine_version_message.serialize_query(
+    capo_rds.types.create_custom_db_engine_version_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

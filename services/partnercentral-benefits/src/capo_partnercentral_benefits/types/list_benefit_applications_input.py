@@ -47,14 +47,14 @@ class ListBenefitApplicationsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "programs" in value:
         import capo_partnercentral_benefits.types.programs
 
         out["Programs"] = (
-            capo_partnercentral_benefits.types.programs.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.programs._serialize_aws_json_1_0(
                 value["programs"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
         import capo_partnercentral_benefits.types.fulfillment_types
 
         out["FulfillmentTypes"] = (
-            capo_partnercentral_benefits.types.fulfillment_types.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.fulfillment_types._serialize_aws_json_1_0(
                 value["fulfillment_types"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
         import capo_partnercentral_benefits.types.benefit_identifiers
 
         out["BenefitIdentifiers"] = (
-            capo_partnercentral_benefits.types.benefit_identifiers.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.benefit_identifiers._serialize_aws_json_1_0(
                 value["benefit_identifiers"]
             )
         )
@@ -78,7 +78,7 @@ def serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
         import capo_partnercentral_benefits.types.statuses
 
         out["Status"] = (
-            capo_partnercentral_benefits.types.statuses.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.statuses._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
         import capo_partnercentral_benefits.types.stages
 
         out["Stages"] = (
-            capo_partnercentral_benefits.types.stages.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.stages._serialize_aws_json_1_0(
                 value["stages"]
             )
         )
@@ -94,7 +94,7 @@ def serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
         import capo_partnercentral_benefits.types.associated_resources
 
         out["AssociatedResources"] = (
-            capo_partnercentral_benefits.types.associated_resources.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.associated_resources._serialize_aws_json_1_0(
                 value["associated_resources"]
             )
         )
@@ -102,7 +102,7 @@ def serialize_aws_json_1_0(value: ListBenefitApplicationsInput) -> dict:
         import capo_partnercentral_benefits.types.arns
 
         out["AssociatedResourceArns"] = (
-            capo_partnercentral_benefits.types.arns.serialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.arns._serialize_aws_json_1_0(
                 value["associated_resource_arns"]
             )
         )

@@ -8,11 +8,11 @@ class LastDayOfMonth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LastDayOfMonth) -> dict:
+def _serialize_json(value: LastDayOfMonth) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> LastDayOfMonth:
+def _deserialize_json(data: dict) -> LastDayOfMonth:
     out: LastDayOfMonth = {}  # type: ignore[typeddict-item]
     return out

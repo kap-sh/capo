@@ -11,7 +11,7 @@ SupportedDataTransferTypeList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SupportedDataTransferTypeList:
+def _deserialize_json(data: list) -> SupportedDataTransferTypeList:
     import capo_appflow.types.supported_data_transfer_type
 
     out: SupportedDataTransferTypeList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> SupportedDataTransferTypeList:
         if item is None:
             continue
         out.append(
-            capo_appflow.types.supported_data_transfer_type.deserialize_json(item)
+            capo_appflow.types.supported_data_transfer_type._deserialize_json(item)
         )
     return out

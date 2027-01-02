@@ -9,7 +9,7 @@ class RetrievalResultOneDriveLocation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RetrievalResultOneDriveLocation:
+def _deserialize_json(data: dict) -> RetrievalResultOneDriveLocation:
     out: RetrievalResultOneDriveLocation = {}  # type: ignore[typeddict-item]
     if data.get("url") is not None:
         out["url"] = data["url"]

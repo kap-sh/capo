@@ -27,13 +27,13 @@ class GetAppSubscriptionSummaryRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAppSubscriptionSummaryRequest) -> dict:
+def _serialize_json(value: GetAppSubscriptionSummaryRequest) -> dict:
     out: dict = {}
     if "group_by" in value:
         import capo_appmonetization.types.subscription_summary_dimension
 
         out["groupBy"] = (
-            capo_appmonetization.types.subscription_summary_dimension.serialize_json(
+            capo_appmonetization.types.subscription_summary_dimension._serialize_json(
                 value["group_by"]
             )
         )
@@ -41,7 +41,7 @@ def serialize_json(value: GetAppSubscriptionSummaryRequest) -> dict:
         import capo_appmonetization.types.subscription_summary_filter_by
 
         out["filterBy"] = (
-            capo_appmonetization.types.subscription_summary_filter_by.serialize_json(
+            capo_appmonetization.types.subscription_summary_filter_by._serialize_json(
                 value["filter_by"]
             )
         )

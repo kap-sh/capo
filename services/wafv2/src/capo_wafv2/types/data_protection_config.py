@@ -14,23 +14,23 @@ class DataProtectionConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProtectionConfig) -> dict:
+def _serialize_aws_json_1_1(value: DataProtectionConfig) -> dict:
     out: dict = {}
     import capo_wafv2.types.data_protections
 
-    out["DataProtections"] = capo_wafv2.types.data_protections.serialize_aws_json_1_1(
+    out["DataProtections"] = capo_wafv2.types.data_protections._serialize_aws_json_1_1(
         value["data_protections"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataProtectionConfig:
+def _deserialize_aws_json_1_1(data: dict) -> DataProtectionConfig:
     out: DataProtectionConfig = {}  # type: ignore[typeddict-item]
     if data.get("DataProtections") is not None:
         import capo_wafv2.types.data_protections
 
         out["data_protections"] = (
-            capo_wafv2.types.data_protections.deserialize_aws_json_1_1(
+            capo_wafv2.types.data_protections._deserialize_aws_json_1_1(
                 data["DataProtections"]
             )
         )

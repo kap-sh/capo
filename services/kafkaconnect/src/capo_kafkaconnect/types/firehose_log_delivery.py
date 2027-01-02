@@ -17,7 +17,7 @@ class FirehoseLogDelivery(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirehoseLogDelivery) -> dict:
+def _serialize_json(value: FirehoseLogDelivery) -> dict:
     out: dict = {}
     if "delivery_stream" in value:
         out["deliveryStream"] = value["delivery_stream"]

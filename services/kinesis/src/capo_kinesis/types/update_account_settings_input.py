@@ -14,12 +14,12 @@ class UpdateAccountSettingsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateAccountSettingsInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateAccountSettingsInput) -> dict:
     out: dict = {}
     import capo_kinesis.types.minimum_throughput_billing_commitment_input
 
     out["MinimumThroughputBillingCommitment"] = (
-        capo_kinesis.types.minimum_throughput_billing_commitment_input.serialize_aws_json_1_1(
+        capo_kinesis.types.minimum_throughput_billing_commitment_input._serialize_aws_json_1_1(
             value["minimum_throughput_billing_commitment"]
         )
     )

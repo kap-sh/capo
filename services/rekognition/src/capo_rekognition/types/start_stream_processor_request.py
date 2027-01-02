@@ -24,14 +24,14 @@ class StartStreamProcessorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartStreamProcessorRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartStreamProcessorRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "start_selector" in value:
         import capo_rekognition.types.stream_processing_start_selector
 
         out["StartSelector"] = (
-            capo_rekognition.types.stream_processing_start_selector.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processing_start_selector._serialize_aws_json_1_1(
                 value["start_selector"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: StartStreamProcessorRequest) -> dict:
         import capo_rekognition.types.stream_processing_stop_selector
 
         out["StopSelector"] = (
-            capo_rekognition.types.stream_processing_stop_selector.serialize_aws_json_1_1(
+            capo_rekognition.types.stream_processing_stop_selector._serialize_aws_json_1_1(
                 value["stop_selector"]
             )
         )

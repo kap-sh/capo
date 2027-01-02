@@ -27,7 +27,7 @@ class DescribeApplicationVersionsMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: DescribeApplicationVersionsMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -36,7 +36,7 @@ def serialize_query(
     if "version_labels" in value:
         import capo_elastic_beanstalk.types.version_labels_list
 
-        capo_elastic_beanstalk.types.version_labels_list.serialize_query(
+        capo_elastic_beanstalk.types.version_labels_list._serialize_query(
             value["version_labels"], pairs, f"{key_prefix}VersionLabels"
         )
     if "max_records" in value:

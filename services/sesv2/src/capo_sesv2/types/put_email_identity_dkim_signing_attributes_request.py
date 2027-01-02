@@ -24,12 +24,12 @@ class PutEmailIdentityDkimSigningAttributesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutEmailIdentityDkimSigningAttributesRequest) -> dict:
+def _serialize_json(value: PutEmailIdentityDkimSigningAttributesRequest) -> dict:
     out: dict = {}
     import capo_sesv2.types.dkim_signing_attributes_origin
 
     out["SigningAttributesOrigin"] = (
-        capo_sesv2.types.dkim_signing_attributes_origin.serialize_json(
+        capo_sesv2.types.dkim_signing_attributes_origin._serialize_json(
             value["signing_attributes_origin"]
         )
     )
@@ -37,14 +37,14 @@ def serialize_json(value: PutEmailIdentityDkimSigningAttributesRequest) -> dict:
         import capo_sesv2.types.dkim_signing_attributes
 
         out["SigningAttributes"] = (
-            capo_sesv2.types.dkim_signing_attributes.serialize_json(
+            capo_sesv2.types.dkim_signing_attributes._serialize_json(
                 value["signing_attributes"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: PutEmailIdentityDkimSigningAttributesRequest,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
@@ -52,7 +52,7 @@ def redact_sensitive(
         import capo_sesv2.types.dkim_signing_attributes
 
         out["signing_attributes"] = (
-            capo_sesv2.types.dkim_signing_attributes.redact_sensitive(
+            capo_sesv2.types.dkim_signing_attributes._redact_sensitive(
                 value["signing_attributes"]
             )
         )

@@ -17,12 +17,12 @@ class DescribeCasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCasesResponse:
     out: DescribeCasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("cases") is not None:
         import capo_support.types.case_list
 
-        out["cases"] = capo_support.types.case_list.deserialize_aws_json_1_1(
+        out["cases"] = capo_support.types.case_list._deserialize_aws_json_1_1(
             data["cases"]
         )
     if data.get("nextToken") is not None:

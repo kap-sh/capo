@@ -16,12 +16,12 @@ class DeleteClusterSnapshotOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteClusterSnapshotOutput:
+def _deserialize_json(data: dict) -> DeleteClusterSnapshotOutput:
     out: DeleteClusterSnapshotOutput = {}  # type: ignore[typeddict-item]
     if data.get("snapshot") is not None:
         import capo_docdb_elastic.types.cluster_snapshot
 
-        out["snapshot"] = capo_docdb_elastic.types.cluster_snapshot.deserialize_json(
+        out["snapshot"] = capo_docdb_elastic.types.cluster_snapshot._deserialize_json(
             data["snapshot"]
         )
     else:

@@ -17,12 +17,12 @@ class GetMapStyleDescriptorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetMapStyleDescriptorRequest) -> dict:
+def _serialize_json(value: GetMapStyleDescriptorRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: GetMapStyleDescriptorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetMapStyleDescriptorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "key" in value:
         out["key"] = "*** Sensitive Data Redacted ***"

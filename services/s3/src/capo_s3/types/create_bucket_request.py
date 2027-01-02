@@ -49,11 +49,11 @@ class CreateBucketRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CreateBucketRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CreateBucketRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "create_bucket_configuration" in value:
         import capo_s3.types.create_bucket_configuration
 
-        capo_s3.types.create_bucket_configuration.serialize_xml(
+        capo_s3.types.create_bucket_configuration._serialize_xml(
             value["create_bucket_configuration"], el, "CreateBucketConfiguration"
         )

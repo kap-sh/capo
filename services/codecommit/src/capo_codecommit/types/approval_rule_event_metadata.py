@@ -26,7 +26,7 @@ class ApprovalRuleEventMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApprovalRuleEventMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> ApprovalRuleEventMetadata:
     out: ApprovalRuleEventMetadata = {}  # type: ignore[typeddict-item]
     if data.get("approvalRuleName") is not None:
         out["approval_rule_name"] = data["approvalRuleName"]

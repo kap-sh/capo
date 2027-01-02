@@ -21,14 +21,14 @@ class ListHostedZoneChangeBatchesResponse(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ListHostedZoneChangeBatchesResponse:
+def _deserialize_xml(el: Element) -> ListHostedZoneChangeBatchesResponse:
     out: ListHostedZoneChangeBatchesResponse = {}  # type: ignore[typeddict-item]
     child_change_batch_summaries = el.find("ChangeBatchSummaries")
     if child_change_batch_summaries is not None:
         import capo_route_53.types.change_batch_summaries
 
         out["change_batch_summaries"] = (
-            capo_route_53.types.change_batch_summaries.deserialize_xml(
+            capo_route_53.types.change_batch_summaries._deserialize_xml(
                 child_change_batch_summaries
             )
         )

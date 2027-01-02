@@ -64,7 +64,7 @@ class DelegationDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
+def _deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
     out: DelegationDetail = {}  # type: ignore[typeddict-item]
     if data.get("DelegationArn") is not None:
         out["delegation_arn"] = data["DelegationArn"]
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
     if data.get("Status") is not None:
         import capo_coda.types.delegation_status
 
-        out["status"] = capo_coda.types.delegation_status.deserialize_aws_json_1_0(
+        out["status"] = capo_coda.types.delegation_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     else:
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
     if data.get("ExpiresAt") is not None:
         import capo_coda.types.timestamp
 
-        out["expires_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["expires_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["ExpiresAt"]
         )
     else:
@@ -103,19 +103,19 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
     if data.get("AcceptedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["accepted_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["accepted_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["AcceptedAt"]
         )
     if data.get("RevokedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["revoked_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["revoked_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["RevokedAt"]
         )
     if data.get("CreatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["created_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     else:
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
     if data.get("UpdatedAt") is not None:
         import capo_coda.types.timestamp
 
-        out["updated_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
+        out["updated_at"] = capo_coda.types.timestamp._deserialize_aws_json_1_0(
             data["UpdatedAt"]
         )
     else:
@@ -135,21 +135,25 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
     if data.get("RenewalStatus") is not None:
         import capo_coda.types.renewal_status
 
-        out["renewal_status"] = capo_coda.types.renewal_status.deserialize_aws_json_1_0(
-            data["RenewalStatus"]
+        out["renewal_status"] = (
+            capo_coda.types.renewal_status._deserialize_aws_json_1_0(
+                data["RenewalStatus"]
+            )
         )
     if data.get("ProposedExpiresAt") is not None:
         import capo_coda.types.timestamp
 
-        out["proposed_expires_at"] = capo_coda.types.timestamp.deserialize_aws_json_1_0(
-            data["ProposedExpiresAt"]
+        out["proposed_expires_at"] = (
+            capo_coda.types.timestamp._deserialize_aws_json_1_0(
+                data["ProposedExpiresAt"]
+            )
         )
     if data.get("DefaultAccessGroupArn") is not None:
         out["default_access_group_arn"] = data["DefaultAccessGroupArn"]
     if data.get("Target") is not None:
         import capo_coda.types.delegation_target
 
-        out["target"] = capo_coda.types.delegation_target.deserialize_aws_json_1_0(
+        out["target"] = capo_coda.types.delegation_target._deserialize_aws_json_1_0(
             data["Target"]
         )
     else:
@@ -161,25 +165,25 @@ def deserialize_aws_json_1_0(data: dict) -> DelegationDetail:
     if data.get("Tags") is not None:
         import capo_coda.types.tag_map
 
-        out["tags"] = capo_coda.types.tag_map.deserialize_aws_json_1_0(data["Tags"])
+        out["tags"] = capo_coda.types.tag_map._deserialize_aws_json_1_0(data["Tags"])
     if data.get("RoleTags") is not None:
         import capo_coda.types.role_tag_map
 
-        out["role_tags"] = capo_coda.types.role_tag_map.deserialize_aws_json_1_0(
+        out["role_tags"] = capo_coda.types.role_tag_map._deserialize_aws_json_1_0(
             data["RoleTags"]
         )
     if data.get("AcceptanceAcknowledgments") is not None:
         import capo_coda.types.delegation_acknowledgment_list
 
         out["acceptance_acknowledgments"] = (
-            capo_coda.types.delegation_acknowledgment_list.deserialize_aws_json_1_0(
+            capo_coda.types.delegation_acknowledgment_list._deserialize_aws_json_1_0(
                 data["AcceptanceAcknowledgments"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DelegationDetail) -> dict[str, Any]:
+def _redact_sensitive(value: DelegationDetail) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "target_name" in value:
         out["target_name"] = "*** Sensitive Data Redacted ***"

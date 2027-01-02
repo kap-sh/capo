@@ -21,13 +21,13 @@ class SavingsPlansCoverage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SavingsPlansCoverage:
+def _deserialize_aws_json_1_1(data: dict) -> SavingsPlansCoverage:
     out: SavingsPlansCoverage = {}  # type: ignore[typeddict-item]
     if data.get("Attributes") is not None:
         import capo_cost_explorer.types.attributes
 
         out["attributes"] = (
-            capo_cost_explorer.types.attributes.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.attributes._deserialize_aws_json_1_1(
                 data["Attributes"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansCoverage:
         import capo_cost_explorer.types.savings_plans_coverage_data
 
         out["coverage"] = (
-            capo_cost_explorer.types.savings_plans_coverage_data.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.savings_plans_coverage_data._deserialize_aws_json_1_1(
                 data["Coverage"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> SavingsPlansCoverage:
         import capo_cost_explorer.types.date_interval
 
         out["time_period"] = (
-            capo_cost_explorer.types.date_interval.deserialize_aws_json_1_1(
+            capo_cost_explorer.types.date_interval._deserialize_aws_json_1_1(
                 data["TimePeriod"]
             )
         )

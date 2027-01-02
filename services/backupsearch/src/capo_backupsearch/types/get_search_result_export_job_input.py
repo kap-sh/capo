@@ -14,6 +14,6 @@ class GetSearchResultExportJobInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSearchResultExportJobInput) -> dict:
+def _serialize_json(value: GetSearchResultExportJobInput) -> dict:
     out: dict = {}
     return out

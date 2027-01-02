@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ActionTypeNotFoundException":
-            raise capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.action_type_not_found_exception.ActionTypeNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "RequestFailedException":
-            raise capo_codepipeline.errors.request_failed_exception.RequestFailedException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.request_failed_exception.RequestFailedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -91,7 +91,9 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.UpdateActionType"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.update_action_type_input.serialize_aws_json_1_1(input_),
+        capo_codepipeline.types.update_action_type_input._serialize_aws_json_1_1(
+            input_
+        ),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

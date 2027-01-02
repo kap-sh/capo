@@ -19,7 +19,7 @@ class LakeFormationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: LakeFormationConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: LakeFormationConfiguration) -> dict:
     out: dict = {}
     if "use_lake_formation_credentials" in value:
         out["UseLakeFormationCredentials"] = value["use_lake_formation_credentials"]
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: LakeFormationConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> LakeFormationConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> LakeFormationConfiguration:
     out: LakeFormationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("UseLakeFormationCredentials") is not None:
         out["use_lake_formation_credentials"] = data["UseLakeFormationCredentials"]

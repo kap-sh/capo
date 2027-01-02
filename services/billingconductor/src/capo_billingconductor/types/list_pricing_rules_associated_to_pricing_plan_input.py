@@ -27,7 +27,7 @@ class ListPricingRulesAssociatedToPricingPlanInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPricingRulesAssociatedToPricingPlanInput) -> dict:
+def _serialize_json(value: ListPricingRulesAssociatedToPricingPlanInput) -> dict:
     out: dict = {}
     if "billing_period" in value:
         out["BillingPeriod"] = value["billing_period"]

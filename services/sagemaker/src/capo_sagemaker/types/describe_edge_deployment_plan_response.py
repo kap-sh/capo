@@ -48,7 +48,7 @@ class DescribeEdgeDeploymentPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeEdgeDeploymentPlanResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeEdgeDeploymentPlanResponse:
     out: DescribeEdgeDeploymentPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("EdgeDeploymentPlanArn") is not None:
         out["edge_deployment_plan_arn"] = data["EdgeDeploymentPlanArn"]
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEdgeDeploymentPlanResponse:
         import capo_sagemaker.types.edge_deployment_model_configs
 
         out["model_configs"] = (
-            capo_sagemaker.types.edge_deployment_model_configs.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_model_configs._deserialize_aws_json_1_1(
                 data["ModelConfigs"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEdgeDeploymentPlanResponse:
         import capo_sagemaker.types.deployment_stage_status_summaries
 
         out["stages"] = (
-            capo_sagemaker.types.deployment_stage_status_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.deployment_stage_status_summaries._deserialize_aws_json_1_1(
                 data["Stages"]
             )
         )
@@ -83,14 +83,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeEdgeDeploymentPlanResponse:
     if data.get("CreationTime") is not None:
         import capo_sagemaker.types.timestamp
 
-        out["creation_time"] = capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

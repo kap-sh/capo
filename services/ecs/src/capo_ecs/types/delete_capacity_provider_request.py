@@ -16,7 +16,7 @@ class DeleteCapacityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCapacityProviderRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCapacityProviderRequest) -> dict:
     out: dict = {}
     out["capacityProvider"] = value["capacity_provider"]
     if "cluster" in value:

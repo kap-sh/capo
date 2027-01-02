@@ -20,7 +20,7 @@ class ListAWSDefaultServiceQuotasRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListAWSDefaultServiceQuotasRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListAWSDefaultServiceQuotasRequest) -> dict:
     out: dict = {}
     out["ServiceCode"] = value["service_code"]
     if "next_token" in value:

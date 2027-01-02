@@ -47,7 +47,7 @@ class TaskSummary(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> TaskSummary:
+def _deserialize_cbor(data: dict) -> TaskSummary:
     out: TaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("environment") is not None:
         out["environment"] = data["environment"]
@@ -80,7 +80,7 @@ def deserialize_cbor(data: dict) -> TaskSummary:
     if data.get("status") is not None:
         import capo_assurance.types.task_status
 
-        out["status"] = capo_assurance.types.task_status.deserialize_cbor(
+        out["status"] = capo_assurance.types.task_status._deserialize_cbor(
             data["status"]
         )
     else:
@@ -94,13 +94,13 @@ def deserialize_cbor(data: dict) -> TaskSummary:
     if data.get("dueAt") is not None:
         import capo_assurance.types._prelude.timestamp
 
-        out["due_at"] = capo_assurance.types._prelude.timestamp.deserialize_cbor(
+        out["due_at"] = capo_assurance.types._prelude.timestamp._deserialize_cbor(
             data["dueAt"]
         )
     if data.get("priority") is not None:
         import capo_assurance.types.task_priority
 
-        out["priority"] = capo_assurance.types.task_priority.deserialize_cbor(
+        out["priority"] = capo_assurance.types.task_priority._deserialize_cbor(
             data["priority"]
         )
     return out

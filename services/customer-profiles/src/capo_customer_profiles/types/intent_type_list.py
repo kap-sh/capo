@@ -9,10 +9,10 @@ IntentTypeList: TypeAlias = list["capo_customer_profiles.types.intent_type.Inten
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentTypeList) -> list:
+def _serialize_json(value: IntentTypeList) -> list:
     import capo_customer_profiles.types.intent_type
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.intent_type.serialize_json(item))
+        out.append(capo_customer_profiles.types.intent_type._serialize_json(item))
     return out

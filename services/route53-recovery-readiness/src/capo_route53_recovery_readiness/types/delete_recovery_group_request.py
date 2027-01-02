@@ -14,6 +14,6 @@ class DeleteRecoveryGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteRecoveryGroupRequest) -> dict:
+def _serialize_json(value: DeleteRecoveryGroupRequest) -> dict:
     out: dict = {}
     return out

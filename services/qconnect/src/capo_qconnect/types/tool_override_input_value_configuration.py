@@ -21,7 +21,7 @@ ToolOverrideInputValueConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolOverrideInputValueConfiguration) -> dict:
+def _serialize_json(value: ToolOverrideInputValueConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ToolOverrideInputValueConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: ToolOverrideInputValueConfiguration) -> dict:
         import capo_qconnect.types.tool_override_constant_input_value
 
         return {
-            "constant": capo_qconnect.types.tool_override_constant_input_value.serialize_json(
+            "constant": capo_qconnect.types.tool_override_constant_input_value._serialize_json(
                 value["constant"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ToolOverrideInputValueConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> ToolOverrideInputValueConfiguration:
+def _deserialize_json(data: dict) -> ToolOverrideInputValueConfiguration:
     if data.get("constant") is not None:
         import capo_qconnect.types.tool_override_constant_input_value
 
         return {
-            "constant": capo_qconnect.types.tool_override_constant_input_value.deserialize_json(
+            "constant": capo_qconnect.types.tool_override_constant_input_value._deserialize_json(
                 data["constant"]
             )
         }
@@ -60,13 +60,13 @@ def deserialize_json(data: dict) -> ToolOverrideInputValueConfiguration:
         )
 
 
-def redact_sensitive(value: ToolOverrideInputValueConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: ToolOverrideInputValueConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "constant" in value:
         import capo_qconnect.types.tool_override_constant_input_value
 
         out["constant"] = (
-            capo_qconnect.types.tool_override_constant_input_value.redact_sensitive(
+            capo_qconnect.types.tool_override_constant_input_value._redact_sensitive(
                 value["constant"]
             )
         )

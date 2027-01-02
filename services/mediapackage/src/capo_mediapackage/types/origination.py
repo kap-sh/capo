@@ -9,9 +9,9 @@ Origination: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Origination) -> str:
+def _serialize_json(value: Origination) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Origination:
+def _deserialize_json(data: str) -> Origination:
     return cast(Origination, data)

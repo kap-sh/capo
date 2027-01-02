@@ -11,7 +11,7 @@ FunctionRevisionSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FunctionRevisionSummaryList:
+def _deserialize_json(data: list) -> FunctionRevisionSummaryList:
     import capo_lambda_web.types.function_revision_summary
 
     out: FunctionRevisionSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FunctionRevisionSummaryList:
         if item is None:
             continue
         out.append(
-            capo_lambda_web.types.function_revision_summary.deserialize_json(item)
+            capo_lambda_web.types.function_revision_summary._deserialize_json(item)
         )
     return out

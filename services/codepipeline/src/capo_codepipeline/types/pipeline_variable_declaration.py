@@ -24,7 +24,7 @@ class PipelineVariableDeclaration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PipelineVariableDeclaration) -> dict:
+def _serialize_aws_json_1_1(value: PipelineVariableDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "default_value" in value:
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: PipelineVariableDeclaration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PipelineVariableDeclaration:
+def _deserialize_aws_json_1_1(data: dict) -> PipelineVariableDeclaration:
     out: PipelineVariableDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_1(data: dict) -> PipelineVariableDeclaration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PipelineVariableDeclaration) -> dict:
+def _serialize_cbor(value: PipelineVariableDeclaration) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "default_value" in value:
@@ -58,7 +58,7 @@ def serialize_cbor(value: PipelineVariableDeclaration) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> PipelineVariableDeclaration:
+def _deserialize_cbor(data: dict) -> PipelineVariableDeclaration:
     out: PipelineVariableDeclaration = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

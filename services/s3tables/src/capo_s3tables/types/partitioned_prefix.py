@@ -16,25 +16,25 @@ class PartitionedPrefix(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PartitionedPrefix) -> dict:
+def _serialize_json(value: PartitionedPrefix) -> dict:
     out: dict = {}
     import capo_s3tables.types.partition_date_source
 
     out["partitionDateSource"] = (
-        capo_s3tables.types.partition_date_source.serialize_json(
+        capo_s3tables.types.partition_date_source._serialize_json(
             value["partition_date_source"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PartitionedPrefix:
+def _deserialize_json(data: dict) -> PartitionedPrefix:
     out: PartitionedPrefix = {}  # type: ignore[typeddict-item]
     if data.get("partitionDateSource") is not None:
         import capo_s3tables.types.partition_date_source
 
         out["partition_date_source"] = (
-            capo_s3tables.types.partition_date_source.deserialize_json(
+            capo_s3tables.types.partition_date_source._deserialize_json(
                 data["partitionDateSource"]
             )
         )

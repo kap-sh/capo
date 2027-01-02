@@ -22,7 +22,7 @@ class GetEnabledIpamPolicyResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetEnabledIpamPolicyResult:
+def _deserialize_ec2_query(el: Element) -> GetEnabledIpamPolicyResult:
     out: GetEnabledIpamPolicyResult = {}  # type: ignore[typeddict-item]
     child_ipam_policy_enabled = el.find("ipamPolicyEnabled")
     if child_ipam_policy_enabled is not None:
@@ -36,7 +36,9 @@ def deserialize_ec2_query(el: Element) -> GetEnabledIpamPolicyResult:
     if child_managed_by is not None:
         import capo_ec2.types.ipam_policy_managed_by
 
-        out["managed_by"] = capo_ec2.types.ipam_policy_managed_by.deserialize_ec2_query(
-            child_managed_by
+        out["managed_by"] = (
+            capo_ec2.types.ipam_policy_managed_by._deserialize_ec2_query(
+                child_managed_by
+            )
         )
     return out

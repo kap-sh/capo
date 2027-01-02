@@ -21,13 +21,13 @@ class LoadBalancerTlsCertificateRenewalSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificateRenewalSummary:
+def _deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificateRenewalSummary:
     out: LoadBalancerTlsCertificateRenewalSummary = {}  # type: ignore[typeddict-item]
     if data.get("renewalStatus") is not None:
         import capo_lightsail.types.load_balancer_tls_certificate_renewal_status
 
         out["renewal_status"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_renewal_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_renewal_status._deserialize_aws_json_1_1(
                 data["renewalStatus"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> LoadBalancerTlsCertificateRenewalSum
         import capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option_list
 
         out["domain_validation_options"] = (
-            capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.load_balancer_tls_certificate_domain_validation_option_list._deserialize_aws_json_1_1(
                 data["domainValidationOptions"]
             )
         )

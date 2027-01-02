@@ -35,19 +35,19 @@ class GetPersonalizedRankingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetPersonalizedRankingRequest) -> dict:
+def _serialize_json(value: GetPersonalizedRankingRequest) -> dict:
     out: dict = {}
     out["campaignArn"] = value["campaign_arn"]
     import capo_personalize_runtime.types.input_list
 
-    out["inputList"] = capo_personalize_runtime.types.input_list.serialize_json(
+    out["inputList"] = capo_personalize_runtime.types.input_list._serialize_json(
         value["input_list"]
     )
     out["userId"] = value["user_id"]
     if "context" in value:
         import capo_personalize_runtime.types.context
 
-        out["context"] = capo_personalize_runtime.types.context.serialize_json(
+        out["context"] = capo_personalize_runtime.types.context._serialize_json(
             value["context"]
         )
     if "filter_arn" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: GetPersonalizedRankingRequest) -> dict:
         import capo_personalize_runtime.types.filter_values
 
         out["filterValues"] = (
-            capo_personalize_runtime.types.filter_values.serialize_json(
+            capo_personalize_runtime.types.filter_values._serialize_json(
                 value["filter_values"]
             )
         )
@@ -64,26 +64,26 @@ def serialize_json(value: GetPersonalizedRankingRequest) -> dict:
         import capo_personalize_runtime.types.metadata_columns
 
         out["metadataColumns"] = (
-            capo_personalize_runtime.types.metadata_columns.serialize_json(
+            capo_personalize_runtime.types.metadata_columns._serialize_json(
                 value["metadata_columns"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetPersonalizedRankingRequest) -> dict[str, Any]:
+def _redact_sensitive(value: GetPersonalizedRankingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "context" in value:
         import capo_personalize_runtime.types.context
 
-        out["context"] = capo_personalize_runtime.types.context.redact_sensitive(
+        out["context"] = capo_personalize_runtime.types.context._redact_sensitive(
             value["context"]
         )
     if "filter_values" in value:
         import capo_personalize_runtime.types.filter_values
 
         out["filter_values"] = (
-            capo_personalize_runtime.types.filter_values.redact_sensitive(
+            capo_personalize_runtime.types.filter_values._redact_sensitive(
                 value["filter_values"]
             )
         )

@@ -21,13 +21,13 @@ class BatchGetStandardsControlAssociationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetStandardsControlAssociationsResponse:
+def _deserialize_json(data: dict) -> BatchGetStandardsControlAssociationsResponse:
     out: BatchGetStandardsControlAssociationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("StandardsControlAssociationDetails") is not None:
         import capo_securityhub.types.standards_control_association_details
 
         out["standards_control_association_details"] = (
-            capo_securityhub.types.standards_control_association_details.deserialize_json(
+            capo_securityhub.types.standards_control_association_details._deserialize_json(
                 data["StandardsControlAssociationDetails"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> BatchGetStandardsControlAssociationsResponse
         import capo_securityhub.types.unprocessed_standards_control_associations
 
         out["unprocessed_associations"] = (
-            capo_securityhub.types.unprocessed_standards_control_associations.deserialize_json(
+            capo_securityhub.types.unprocessed_standards_control_associations._deserialize_json(
                 data["UnprocessedAssociations"]
             )
         )

@@ -20,24 +20,24 @@ class UpdateChannelFlowRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateChannelFlowRequest) -> dict:
+def _serialize_json(value: UpdateChannelFlowRequest) -> dict:
     out: dict = {}
     import capo_chime_sdk_messaging.types.processor_list
 
-    out["Processors"] = capo_chime_sdk_messaging.types.processor_list.serialize_json(
+    out["Processors"] = capo_chime_sdk_messaging.types.processor_list._serialize_json(
         value["processors"]
     )
     out["Name"] = value["name"]
     return out
 
 
-def redact_sensitive(value: UpdateChannelFlowRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateChannelFlowRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "processors" in value:
         import capo_chime_sdk_messaging.types.processor_list
 
         out["processors"] = (
-            capo_chime_sdk_messaging.types.processor_list.redact_sensitive(
+            capo_chime_sdk_messaging.types.processor_list._redact_sensitive(
                 value["processors"]
             )
         )

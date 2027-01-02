@@ -23,13 +23,13 @@ class PrivateDnsNameConfiguration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> PrivateDnsNameConfiguration:
+def _deserialize_ec2_query(el: Element) -> PrivateDnsNameConfiguration:
     out: PrivateDnsNameConfiguration = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.dns_name_state
 
-        out["state"] = capo_ec2.types.dns_name_state.deserialize_ec2_query(child_state)
+        out["state"] = capo_ec2.types.dns_name_state._deserialize_ec2_query(child_state)
     child_type = el.find("type")
     if child_type is not None:
         out["type"] = str(child_type.text or "")

@@ -12,5 +12,5 @@ MailFromDomainStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> MailFromDomainStatus:
+def _deserialize_json(data: str) -> MailFromDomainStatus:
     return cast(MailFromDomainStatus, data)

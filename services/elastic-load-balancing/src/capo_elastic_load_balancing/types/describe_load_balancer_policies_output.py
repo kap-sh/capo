@@ -18,14 +18,14 @@ class DescribeLoadBalancerPoliciesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeLoadBalancerPoliciesOutput:
+def _deserialize_query(el: Element) -> DescribeLoadBalancerPoliciesOutput:
     out: DescribeLoadBalancerPoliciesOutput = {}  # type: ignore[typeddict-item]
     child_policy_descriptions = el.find("PolicyDescriptions")
     if child_policy_descriptions is not None:
         import capo_elastic_load_balancing.types.policy_descriptions
 
         out["policy_descriptions"] = (
-            capo_elastic_load_balancing.types.policy_descriptions.deserialize_query(
+            capo_elastic_load_balancing.types.policy_descriptions._deserialize_query(
                 child_policy_descriptions
             )
         )

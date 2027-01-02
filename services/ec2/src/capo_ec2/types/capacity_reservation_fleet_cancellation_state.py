@@ -27,14 +27,14 @@ class CapacityReservationFleetCancellationState(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationFleetCancellationState:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationFleetCancellationState:
     out: CapacityReservationFleetCancellationState = {}  # type: ignore[typeddict-item]
     child_current_fleet_state = el.find("currentFleetState")
     if child_current_fleet_state is not None:
         import capo_ec2.types.capacity_reservation_fleet_state
 
         out["current_fleet_state"] = (
-            capo_ec2.types.capacity_reservation_fleet_state.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_fleet_state._deserialize_ec2_query(
                 child_current_fleet_state
             )
         )
@@ -43,7 +43,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationFleetCancellationSt
         import capo_ec2.types.capacity_reservation_fleet_state
 
         out["previous_fleet_state"] = (
-            capo_ec2.types.capacity_reservation_fleet_state.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_fleet_state._deserialize_ec2_query(
                 child_previous_fleet_state
             )
         )

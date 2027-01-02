@@ -18,7 +18,7 @@ class TestingAgentInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TestingAgentInformation:
+def _deserialize_aws_json_1_0(data: dict) -> TestingAgentInformation:
     out: TestingAgentInformation = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]

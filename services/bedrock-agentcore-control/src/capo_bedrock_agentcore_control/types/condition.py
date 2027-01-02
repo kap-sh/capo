@@ -39,7 +39,7 @@ Condition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Condition) -> dict:
+def _serialize_json(value: Condition) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Condition: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -48,7 +48,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_bedrock_agentcore_control.types.match_principals
 
         return {
-            "matchPrincipals": capo_bedrock_agentcore_control.types.match_principals.serialize_json(
+            "matchPrincipals": capo_bedrock_agentcore_control.types.match_principals._serialize_json(
                 value["matchPrincipals"]
             )
         }
@@ -56,7 +56,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_bedrock_agentcore_control.types.match_paths
 
         return {
-            "matchPaths": capo_bedrock_agentcore_control.types.match_paths.serialize_json(
+            "matchPaths": capo_bedrock_agentcore_control.types.match_paths._serialize_json(
                 value["matchPaths"]
             )
         }
@@ -64,7 +64,7 @@ def serialize_json(value: Condition) -> dict:
         import capo_bedrock_agentcore_control.types.match_models
 
         return {
-            "matchModels": capo_bedrock_agentcore_control.types.match_models.serialize_json(
+            "matchModels": capo_bedrock_agentcore_control.types.match_models._serialize_json(
                 value["matchModels"]
             )
         }
@@ -72,12 +72,12 @@ def serialize_json(value: Condition) -> dict:
         raise SerializationError("Condition: no variant present")
 
 
-def deserialize_json(data: dict) -> Condition:
+def _deserialize_json(data: dict) -> Condition:
     if data.get("matchPrincipals") is not None:
         import capo_bedrock_agentcore_control.types.match_principals
 
         return {
-            "matchPrincipals": capo_bedrock_agentcore_control.types.match_principals.deserialize_json(
+            "matchPrincipals": capo_bedrock_agentcore_control.types.match_principals._deserialize_json(
                 data["matchPrincipals"]
             )
         }
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> Condition:
         import capo_bedrock_agentcore_control.types.match_paths
 
         return {
-            "matchPaths": capo_bedrock_agentcore_control.types.match_paths.deserialize_json(
+            "matchPaths": capo_bedrock_agentcore_control.types.match_paths._deserialize_json(
                 data["matchPaths"]
             )
         }
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> Condition:
         import capo_bedrock_agentcore_control.types.match_models
 
         return {
-            "matchModels": capo_bedrock_agentcore_control.types.match_models.deserialize_json(
+            "matchModels": capo_bedrock_agentcore_control.types.match_models._deserialize_json(
                 data["matchModels"]
             )
         }

@@ -8,9 +8,9 @@ AlertManagerDefinitionData: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AlertManagerDefinitionData) -> str:
+def _serialize_json(value: AlertManagerDefinitionData) -> str:
     return base64.b64encode(value).decode("ascii")
 
 
-def deserialize_json(data: str) -> AlertManagerDefinitionData:
+def _deserialize_json(data: str) -> AlertManagerDefinitionData:
     return base64.b64decode(data)

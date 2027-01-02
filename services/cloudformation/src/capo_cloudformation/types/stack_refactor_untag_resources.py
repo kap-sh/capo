@@ -13,14 +13,14 @@ StackRefactorUntagResources: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackRefactorUntagResources:
+def _deserialize_query(el: Element) -> StackRefactorUntagResources:
     out: StackRefactorUntagResources = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> StackRefactorUntagResources:
+def _deserialize_query_flat(parent: Element, tag: str) -> StackRefactorUntagResources:
     out: StackRefactorUntagResources = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

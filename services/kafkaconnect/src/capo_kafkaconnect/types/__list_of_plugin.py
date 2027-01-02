@@ -9,10 +9,10 @@ __listOfPlugin: TypeAlias = list["capo_kafkaconnect.types.plugin.Plugin"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfPlugin) -> list:
+def _serialize_json(value: __listOfPlugin) -> list:
     import capo_kafkaconnect.types.plugin
 
     out: list = []
     for item in value:
-        out.append(capo_kafkaconnect.types.plugin.serialize_json(item))
+        out.append(capo_kafkaconnect.types.plugin._serialize_json(item))
     return out

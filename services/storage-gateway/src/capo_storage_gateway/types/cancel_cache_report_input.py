@@ -14,7 +14,7 @@ class CancelCacheReportInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelCacheReportInput) -> dict:
+def _serialize_aws_json_1_1(value: CancelCacheReportInput) -> dict:
     out: dict = {}
     out["CacheReportARN"] = value["cache_report_arn"]
     return out

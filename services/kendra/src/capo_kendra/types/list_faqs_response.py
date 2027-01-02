@@ -19,7 +19,7 @@ class ListFaqsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFaqsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFaqsResponse:
     out: ListFaqsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListFaqsResponse:
         import capo_kendra.types.faq_summary_items
 
         out["faq_summary_items"] = (
-            capo_kendra.types.faq_summary_items.deserialize_aws_json_1_1(
+            capo_kendra.types.faq_summary_items._deserialize_aws_json_1_1(
                 data["FaqSummaryItems"]
             )
         )

@@ -20,7 +20,7 @@ class ListBatchInferenceJobsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListBatchInferenceJobsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListBatchInferenceJobsRequest) -> dict:
     out: dict = {}
     if "solution_version_arn" in value:
         out["solutionVersionArn"] = value["solution_version_arn"]

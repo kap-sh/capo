@@ -117,7 +117,7 @@ class ClientVpnEndpoint(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
+def _deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
     out: ClientVpnEndpoint = {}  # type: ignore[typeddict-item]
     child_client_vpn_endpoint_id = el.find("clientVpnEndpointId")
     if child_client_vpn_endpoint_id is not None:
@@ -129,8 +129,10 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
     if child_status is not None:
         import capo_ec2.types.client_vpn_endpoint_status
 
-        out["status"] = capo_ec2.types.client_vpn_endpoint_status.deserialize_ec2_query(
-            child_status
+        out["status"] = (
+            capo_ec2.types.client_vpn_endpoint_status._deserialize_ec2_query(
+                child_status
+            )
         )
     child_creation_time = el.find("creationTime")
     if child_creation_time is not None:
@@ -148,7 +150,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
     if child_dns_servers is not None:
         import capo_ec2.types.value_string_list
 
-        out["dns_servers"] = capo_ec2.types.value_string_list.deserialize_ec2_query(
+        out["dns_servers"] = capo_ec2.types.value_string_list._deserialize_ec2_query(
             child_dns_servers
         )
     child_split_tunnel = el.find("splitTunnel")
@@ -158,7 +160,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
     if child_vpn_protocol is not None:
         import capo_ec2.types.vpn_protocol
 
-        out["vpn_protocol"] = capo_ec2.types.vpn_protocol.deserialize_ec2_query(
+        out["vpn_protocol"] = capo_ec2.types.vpn_protocol._deserialize_ec2_query(
             child_vpn_protocol
         )
     child_transport_protocol = el.find("transportProtocol")
@@ -166,7 +168,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.transport_protocol
 
         out["transport_protocol"] = (
-            capo_ec2.types.transport_protocol.deserialize_ec2_query(
+            capo_ec2.types.transport_protocol._deserialize_ec2_query(
                 child_transport_protocol
             )
         )
@@ -178,7 +180,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.associated_target_network_set
 
         out["associated_target_networks"] = (
-            capo_ec2.types.associated_target_network_set.deserialize_ec2_query(
+            capo_ec2.types.associated_target_network_set._deserialize_ec2_query(
                 child_associated_target_networks
             )
         )
@@ -190,7 +192,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.client_vpn_authentication_list
 
         out["authentication_options"] = (
-            capo_ec2.types.client_vpn_authentication_list.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_authentication_list._deserialize_ec2_query(
                 child_authentication_options
             )
         )
@@ -199,7 +201,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.connection_log_response_options
 
         out["connection_log_options"] = (
-            capo_ec2.types.connection_log_response_options.deserialize_ec2_query(
+            capo_ec2.types.connection_log_response_options._deserialize_ec2_query(
                 child_connection_log_options
             )
         )
@@ -207,13 +209,13 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     child_security_group_ids = el.find("securityGroupIdSet")
     if child_security_group_ids is not None:
         import capo_ec2.types.client_vpn_security_group_id_set
 
         out["security_group_ids"] = (
-            capo_ec2.types.client_vpn_security_group_id_set.deserialize_ec2_query(
+            capo_ec2.types.client_vpn_security_group_id_set._deserialize_ec2_query(
                 child_security_group_ids
             )
         )
@@ -228,7 +230,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.client_connect_response_options
 
         out["client_connect_options"] = (
-            capo_ec2.types.client_connect_response_options.deserialize_ec2_query(
+            capo_ec2.types.client_connect_response_options._deserialize_ec2_query(
                 child_client_connect_options
             )
         )
@@ -240,7 +242,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.client_login_banner_response_options
 
         out["client_login_banner_options"] = (
-            capo_ec2.types.client_login_banner_response_options.deserialize_ec2_query(
+            capo_ec2.types.client_login_banner_response_options._deserialize_ec2_query(
                 child_client_login_banner_options
             )
         )
@@ -249,7 +251,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.client_route_enforcement_response_options
 
         out["client_route_enforcement_options"] = (
-            capo_ec2.types.client_route_enforcement_response_options.deserialize_ec2_query(
+            capo_ec2.types.client_route_enforcement_response_options._deserialize_ec2_query(
                 child_client_route_enforcement_options
             )
         )
@@ -263,7 +265,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.endpoint_ip_address_type
 
         out["endpoint_ip_address_type"] = (
-            capo_ec2.types.endpoint_ip_address_type.deserialize_ec2_query(
+            capo_ec2.types.endpoint_ip_address_type._deserialize_ec2_query(
                 child_endpoint_ip_address_type
             )
         )
@@ -272,7 +274,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.traffic_ip_address_type
 
         out["traffic_ip_address_type"] = (
-            capo_ec2.types.traffic_ip_address_type.deserialize_ec2_query(
+            capo_ec2.types.traffic_ip_address_type._deserialize_ec2_query(
                 child_traffic_ip_address_type
             )
         )
@@ -281,7 +283,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.transit_gateway_configuration_describe_endpoint_structure
 
         out["transit_gateway_configuration"] = (
-            capo_ec2.types.transit_gateway_configuration_describe_endpoint_structure.deserialize_ec2_query(
+            capo_ec2.types.transit_gateway_configuration_describe_endpoint_structure._deserialize_ec2_query(
                 child_transit_gateway_configuration
             )
         )
@@ -290,7 +292,7 @@ def deserialize_ec2_query(el: Element) -> ClientVpnEndpoint:
         import capo_ec2.types.device_posture_response_options
 
         out["device_posture_options"] = (
-            capo_ec2.types.device_posture_response_options.deserialize_ec2_query(
+            capo_ec2.types.device_posture_response_options._deserialize_ec2_query(
                 child_device_posture_options
             )
         )

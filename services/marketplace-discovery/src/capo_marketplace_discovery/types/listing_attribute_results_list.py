@@ -11,7 +11,7 @@ ListingAttributeResultsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListingAttributeResultsList:
+def _deserialize_json(data: list) -> ListingAttributeResultsList:
     import capo_marketplace_discovery.types.listing_attribute_results
 
     out: ListingAttributeResultsList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ListingAttributeResultsList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_discovery.types.listing_attribute_results.deserialize_json(
+            capo_marketplace_discovery.types.listing_attribute_results._deserialize_json(
                 item
             )
         )

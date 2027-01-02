@@ -27,7 +27,7 @@ class UpdateCloudConnectorRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCloudConnectorRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCloudConnectorRequest) -> dict:
     out: dict = {}
     out["CloudConnectorId"] = value["cloud_connector_id"]
     if "display_name" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_1(value: UpdateCloudConnectorRequest) -> dict:
         import capo_ssm.types.cloud_connector_configuration
 
         out["Configuration"] = (
-            capo_ssm.types.cloud_connector_configuration.serialize_aws_json_1_1(
+            capo_ssm.types.cloud_connector_configuration._serialize_aws_json_1_1(
                 value["configuration"]
             )
         )

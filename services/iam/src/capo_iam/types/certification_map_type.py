@@ -15,7 +15,7 @@ CertificationMapType: TypeAlias = dict[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CertificationMapType:
+def _deserialize_query(el: Element) -> CertificationMapType:
     out: CertificationMapType = {}
     for entry in el.findall("entry"):
         key_element = entry.find("key")
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> CertificationMapType:
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> CertificationMapType:
+def _deserialize_query_flat(parent: Element, tag: str) -> CertificationMapType:
     out: CertificationMapType = {}
     for entry in parent.findall(tag):
         key_element = entry.find("key")

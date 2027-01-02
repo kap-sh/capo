@@ -33,7 +33,7 @@ class CodeSecurityIntegrationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CodeSecurityIntegrationSummary:
+def _deserialize_json(data: dict) -> CodeSecurityIntegrationSummary:
     out: CodeSecurityIntegrationSummary = {}  # type: ignore[typeddict-item]
     if data.get("integrationArn") is not None:
         out["integration_arn"] = data["integrationArn"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> CodeSecurityIntegrationSummary:
     if data.get("type") is not None:
         import capo_inspector2.types.integration_type
 
-        out["type"] = capo_inspector2.types.integration_type.deserialize_json(
+        out["type"] = capo_inspector2.types.integration_type._deserialize_json(
             data["type"]
         )
     else:
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> CodeSecurityIntegrationSummary:
     if data.get("status") is not None:
         import capo_inspector2.types.integration_status
 
-        out["status"] = capo_inspector2.types.integration_status.deserialize_json(
+        out["status"] = capo_inspector2.types.integration_status._deserialize_json(
             data["status"]
         )
     else:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> CodeSecurityIntegrationSummary:
     if data.get("createdOn") is not None:
         import capo_inspector2.types._prelude.timestamp
 
-        out["created_on"] = capo_inspector2.types._prelude.timestamp.deserialize_json(
+        out["created_on"] = capo_inspector2.types._prelude.timestamp._deserialize_json(
             data["createdOn"]
         )
     else:
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> CodeSecurityIntegrationSummary:
         import capo_inspector2.types._prelude.timestamp
 
         out["last_update_on"] = (
-            capo_inspector2.types._prelude.timestamp.deserialize_json(
+            capo_inspector2.types._prelude.timestamp._deserialize_json(
                 data["lastUpdateOn"]
             )
         )

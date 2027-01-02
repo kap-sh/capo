@@ -19,7 +19,7 @@ class ListMediaAnalysisJobsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMediaAnalysisJobsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMediaAnalysisJobsResponse:
     out: ListMediaAnalysisJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListMediaAnalysisJobsResponse:
         import capo_rekognition.types.media_analysis_job_descriptions
 
         out["media_analysis_jobs"] = (
-            capo_rekognition.types.media_analysis_job_descriptions.deserialize_aws_json_1_1(
+            capo_rekognition.types.media_analysis_job_descriptions._deserialize_aws_json_1_1(
                 data["MediaAnalysisJobs"]
             )
         )

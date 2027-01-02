@@ -33,7 +33,7 @@ class CreateResourceSetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResourceSetResponse:
+def _deserialize_json(data: dict) -> CreateResourceSetResponse:
     out: CreateResourceSetResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceSetArn") is not None:
         out["resource_set_arn"] = data["resourceSetArn"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> CreateResourceSetResponse:
         import capo_route53_recovery_readiness.types.__list_of_resource
 
         out["resources"] = (
-            capo_route53_recovery_readiness.types.__list_of_resource.deserialize_json(
+            capo_route53_recovery_readiness.types.__list_of_resource._deserialize_json(
                 data["resources"]
             )
         )
     if data.get("tags") is not None:
         import capo_route53_recovery_readiness.types.tags
 
-        out["tags"] = capo_route53_recovery_readiness.types.tags.deserialize_json(
+        out["tags"] = capo_route53_recovery_readiness.types.tags._deserialize_json(
             data["tags"]
         )
     return out

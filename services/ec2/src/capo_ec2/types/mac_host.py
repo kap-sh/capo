@@ -21,7 +21,7 @@ class MacHost(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MacHost:
+def _deserialize_ec2_query(el: Element) -> MacHost:
     out: MacHost = {}  # type: ignore[typeddict-item]
     child_host_id = el.find("hostId")
     if child_host_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> MacHost:
         import capo_ec2.types.mac_os_version_string_list
 
         out["mac_os_latest_supported_versions"] = (
-            capo_ec2.types.mac_os_version_string_list.deserialize_ec2_query(
+            capo_ec2.types.mac_os_version_string_list._deserialize_ec2_query(
                 child_mac_os_latest_supported_versions
             )
         )

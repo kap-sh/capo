@@ -9,9 +9,9 @@ SensitivityLevel: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SensitivityLevel) -> str:
+def _serialize_aws_json_1_1(value: SensitivityLevel) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> SensitivityLevel:
+def _deserialize_aws_json_1_1(data: str) -> SensitivityLevel:
     return cast(SensitivityLevel, data)

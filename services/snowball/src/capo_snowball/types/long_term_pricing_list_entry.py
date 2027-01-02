@@ -47,7 +47,7 @@ class LongTermPricingListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
     out: LongTermPricingListEntry = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingId") is not None:
         out["long_term_pricing_id"] = data["LongTermPricingId"]
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.timestamp
 
         out["long_term_pricing_end_date"] = (
-            capo_snowball.types.timestamp.deserialize_aws_json_1_1(
+            capo_snowball.types.timestamp._deserialize_aws_json_1_1(
                 data["LongTermPricingEndDate"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.timestamp
 
         out["long_term_pricing_start_date"] = (
-            capo_snowball.types.timestamp.deserialize_aws_json_1_1(
+            capo_snowball.types.timestamp._deserialize_aws_json_1_1(
                 data["LongTermPricingStartDate"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.long_term_pricing_type
 
         out["long_term_pricing_type"] = (
-            capo_snowball.types.long_term_pricing_type.deserialize_aws_json_1_1(
+            capo_snowball.types.long_term_pricing_type._deserialize_aws_json_1_1(
                 data["LongTermPricingType"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.snowball_type
 
         out["snowball_type"] = (
-            capo_snowball.types.snowball_type.deserialize_aws_json_1_1(
+            capo_snowball.types.snowball_type._deserialize_aws_json_1_1(
                 data["SnowballType"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.long_term_pricing_associated_job_id_list
 
         out["job_ids"] = (
-            capo_snowball.types.long_term_pricing_associated_job_id_list.deserialize_aws_json_1_1(
+            capo_snowball.types.long_term_pricing_associated_job_id_list._deserialize_aws_json_1_1(
                 data["JobIds"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> LongTermPricingListEntry:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> LongTermPricingListEntry:
+def _deserialize_cbor(data: dict) -> LongTermPricingListEntry:
     out: LongTermPricingListEntry = {}  # type: ignore[typeddict-item]
     if data.get("LongTermPricingId") is not None:
         out["long_term_pricing_id"] = data["LongTermPricingId"]
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.timestamp
 
         out["long_term_pricing_end_date"] = (
-            capo_snowball.types.timestamp.deserialize_cbor(
+            capo_snowball.types.timestamp._deserialize_cbor(
                 data["LongTermPricingEndDate"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.timestamp
 
         out["long_term_pricing_start_date"] = (
-            capo_snowball.types.timestamp.deserialize_cbor(
+            capo_snowball.types.timestamp._deserialize_cbor(
                 data["LongTermPricingStartDate"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> LongTermPricingListEntry:
         import capo_snowball.types.long_term_pricing_type
 
         out["long_term_pricing_type"] = (
-            capo_snowball.types.long_term_pricing_type.deserialize_cbor(
+            capo_snowball.types.long_term_pricing_type._deserialize_cbor(
                 data["LongTermPricingType"]
             )
         )
@@ -142,14 +142,14 @@ def deserialize_cbor(data: dict) -> LongTermPricingListEntry:
     if data.get("SnowballType") is not None:
         import capo_snowball.types.snowball_type
 
-        out["snowball_type"] = capo_snowball.types.snowball_type.deserialize_cbor(
+        out["snowball_type"] = capo_snowball.types.snowball_type._deserialize_cbor(
             data["SnowballType"]
         )
     if data.get("JobIds") is not None:
         import capo_snowball.types.long_term_pricing_associated_job_id_list
 
         out["job_ids"] = (
-            capo_snowball.types.long_term_pricing_associated_job_id_list.deserialize_cbor(
+            capo_snowball.types.long_term_pricing_associated_job_id_list._deserialize_cbor(
                 data["JobIds"]
             )
         )

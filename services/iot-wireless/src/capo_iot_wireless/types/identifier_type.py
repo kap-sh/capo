@@ -12,9 +12,9 @@ IdentifierType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentifierType) -> str:
+def _serialize_json(value: IdentifierType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> IdentifierType:
+def _deserialize_json(data: str) -> IdentifierType:
     return cast(IdentifierType, data)

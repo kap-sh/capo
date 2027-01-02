@@ -14,7 +14,7 @@ class AcknowledgeQueueRecordsRequestEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AcknowledgeQueueRecordsRequestEntry) -> dict:
+def _serialize_aws_json_1_1(value: AcknowledgeQueueRecordsRequestEntry) -> dict:
     out: dict = {}
     out["ReceiptHandle"] = value["receipt_handle"]
     return out

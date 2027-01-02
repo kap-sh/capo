@@ -11,5 +11,5 @@ CampaignIdentifierList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CampaignIdentifierList) -> list:
+def _serialize_cbor(value: CampaignIdentifierList) -> list:
     return list(value)

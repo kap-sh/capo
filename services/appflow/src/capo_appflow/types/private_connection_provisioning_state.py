@@ -26,13 +26,13 @@ class PrivateConnectionProvisioningState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PrivateConnectionProvisioningState:
+def _deserialize_json(data: dict) -> PrivateConnectionProvisioningState:
     out: PrivateConnectionProvisioningState = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_appflow.types.private_connection_provisioning_status
 
         out["status"] = (
-            capo_appflow.types.private_connection_provisioning_status.deserialize_json(
+            capo_appflow.types.private_connection_provisioning_status._deserialize_json(
                 data["status"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> PrivateConnectionProvisioningState:
         import capo_appflow.types.private_connection_provisioning_failure_cause
 
         out["failure_cause"] = (
-            capo_appflow.types.private_connection_provisioning_failure_cause.deserialize_json(
+            capo_appflow.types.private_connection_provisioning_failure_cause._deserialize_json(
                 data["failureCause"]
             )
         )

@@ -26,7 +26,7 @@ class ExportKeyCryptogram(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ExportKeyCryptogram) -> dict:
+def _serialize_aws_json_1_0(value: ExportKeyCryptogram) -> dict:
     out: dict = {}
     out["CertificateAuthorityPublicKeyIdentifier"] = value[
         "certificate_authority_public_key_identifier"
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: ExportKeyCryptogram) -> dict:
         import capo_payment_cryptography.types.wrapping_key_spec
 
         out["WrappingSpec"] = (
-            capo_payment_cryptography.types.wrapping_key_spec.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.wrapping_key_spec._serialize_aws_json_1_0(
                 value["wrapping_spec"]
             )
         )

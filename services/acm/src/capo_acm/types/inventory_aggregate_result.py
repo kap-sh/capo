@@ -33,12 +33,12 @@ class InventoryAggregateResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryAggregateResult:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryAggregateResult:
     out: InventoryAggregateResult = {}  # type: ignore[typeddict-item]
     if data.get("Aggregate") is not None:
         import capo_acm.types.inventory_aggregate
 
-        out["aggregate"] = capo_acm.types.inventory_aggregate.deserialize_aws_json_1_1(
+        out["aggregate"] = capo_acm.types.inventory_aggregate._deserialize_aws_json_1_1(
             data["Aggregate"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryAggregateResult:
         import capo_acm.types.inventory_aggregate_status
 
         out["status"] = (
-            capo_acm.types.inventory_aggregate_status.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_aggregate_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -64,14 +64,14 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryAggregateResult:
     if data.get("UpdatedAt") is not None:
         import capo_acm.types._prelude.timestamp
 
-        out["updated_at"] = capo_acm.types._prelude.timestamp.deserialize_aws_json_1_1(
+        out["updated_at"] = capo_acm.types._prelude.timestamp._deserialize_aws_json_1_1(
             data["UpdatedAt"]
         )
     if data.get("Groups") is not None:
         import capo_acm.types.inventory_aggregate_group_list
 
         out["groups"] = (
-            capo_acm.types.inventory_aggregate_group_list.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_aggregate_group_list._deserialize_aws_json_1_1(
                 data["Groups"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryAggregateResult:
         import capo_acm.types.inventory_certificate_type_group_list
 
         out["certificate_type_groups"] = (
-            capo_acm.types.inventory_certificate_type_group_list.deserialize_aws_json_1_1(
+            capo_acm.types.inventory_certificate_type_group_list._deserialize_aws_json_1_1(
                 data["CertificateTypeGroups"]
             )
         )

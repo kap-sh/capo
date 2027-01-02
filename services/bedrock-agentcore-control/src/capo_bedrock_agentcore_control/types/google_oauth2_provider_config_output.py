@@ -21,13 +21,13 @@ class GoogleOauth2ProviderConfigOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GoogleOauth2ProviderConfigOutput:
+def _deserialize_json(data: dict) -> GoogleOauth2ProviderConfigOutput:
     out: GoogleOauth2ProviderConfigOutput = {}  # type: ignore[typeddict-item]
     if data.get("oauthDiscovery") is not None:
         import capo_bedrock_agentcore_control.types.oauth2_discovery
 
         out["oauth_discovery"] = (
-            capo_bedrock_agentcore_control.types.oauth2_discovery.deserialize_json(
+            capo_bedrock_agentcore_control.types.oauth2_discovery._deserialize_json(
                 data["oauthDiscovery"]
             )
         )

@@ -36,7 +36,7 @@ TriggerConditionInput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TriggerConditionInput) -> dict:
+def _serialize_json(value: TriggerConditionInput) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"TriggerConditionInput: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: TriggerConditionInput) -> dict:
         import capo_bedrock_agentcore_control.types.message_based_trigger_input
 
         return {
-            "messageBasedTrigger": capo_bedrock_agentcore_control.types.message_based_trigger_input.serialize_json(
+            "messageBasedTrigger": capo_bedrock_agentcore_control.types.message_based_trigger_input._serialize_json(
                 value["messageBasedTrigger"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: TriggerConditionInput) -> dict:
         import capo_bedrock_agentcore_control.types.token_based_trigger_input
 
         return {
-            "tokenBasedTrigger": capo_bedrock_agentcore_control.types.token_based_trigger_input.serialize_json(
+            "tokenBasedTrigger": capo_bedrock_agentcore_control.types.token_based_trigger_input._serialize_json(
                 value["tokenBasedTrigger"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: TriggerConditionInput) -> dict:
         import capo_bedrock_agentcore_control.types.time_based_trigger_input
 
         return {
-            "timeBasedTrigger": capo_bedrock_agentcore_control.types.time_based_trigger_input.serialize_json(
+            "timeBasedTrigger": capo_bedrock_agentcore_control.types.time_based_trigger_input._serialize_json(
                 value["timeBasedTrigger"]
             )
         }

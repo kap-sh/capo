@@ -28,12 +28,12 @@ class ImportKeyCryptogram(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportKeyCryptogram) -> dict:
+def _serialize_aws_json_1_0(value: ImportKeyCryptogram) -> dict:
     out: dict = {}
     import capo_payment_cryptography.types.key_attributes
 
     out["KeyAttributes"] = (
-        capo_payment_cryptography.types.key_attributes.serialize_aws_json_1_0(
+        capo_payment_cryptography.types.key_attributes._serialize_aws_json_1_0(
             value["key_attributes"]
         )
     )
@@ -44,14 +44,14 @@ def serialize_aws_json_1_0(value: ImportKeyCryptogram) -> dict:
         import capo_payment_cryptography.types.wrapping_key_spec
 
         out["WrappingSpec"] = (
-            capo_payment_cryptography.types.wrapping_key_spec.serialize_aws_json_1_0(
+            capo_payment_cryptography.types.wrapping_key_spec._serialize_aws_json_1_0(
                 value["wrapping_spec"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ImportKeyCryptogram) -> dict[str, Any]:
+def _redact_sensitive(value: ImportKeyCryptogram) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "wrapped_key_cryptogram" in value:
         out["wrapped_key_cryptogram"] = "*** Sensitive Data Redacted ***"

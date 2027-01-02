@@ -21,9 +21,9 @@ TaskTemplateFieldType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TaskTemplateFieldType) -> str:
+def _serialize_json(value: TaskTemplateFieldType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> TaskTemplateFieldType:
+def _deserialize_json(data: str) -> TaskTemplateFieldType:
     return cast(TaskTemplateFieldType, data)

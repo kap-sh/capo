@@ -9,7 +9,7 @@ class RoutingCriteria(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingCriteria) -> dict:
+def _serialize_json(value: RoutingCriteria) -> dict:
     out: dict = {}
     out["responseQualityDifference"] = (
         "NaN"
@@ -23,7 +23,7 @@ def serialize_json(value: RoutingCriteria) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RoutingCriteria:
+def _deserialize_json(data: dict) -> RoutingCriteria:
     out: RoutingCriteria = {}  # type: ignore[typeddict-item]
     if data.get("responseQualityDifference") is not None:
         out["response_quality_difference"] = float(data["responseQualityDifference"])

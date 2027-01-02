@@ -14,7 +14,7 @@ class MedicalCodeGenerationSettingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MedicalCodeGenerationSettingsResponse:
+def _deserialize_json(data: dict) -> MedicalCodeGenerationSettingsResponse:
     out: MedicalCodeGenerationSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]

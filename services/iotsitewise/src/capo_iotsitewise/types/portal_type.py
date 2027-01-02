@@ -9,9 +9,9 @@ PortalType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PortalType) -> str:
+def _serialize_json(value: PortalType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PortalType:
+def _deserialize_json(data: str) -> PortalType:
     return cast(PortalType, data)

@@ -14,7 +14,7 @@ class GetDownloadUrlForPublisherReportRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDownloadUrlForPublisherReportRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDownloadUrlForPublisherReportRequest) -> dict:
     out: dict = {}
     out["reportId"] = value["report_id"]
     return out

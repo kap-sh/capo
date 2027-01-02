@@ -48,7 +48,7 @@ class StackSetOperationSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> StackSetOperationSummary:
+def _deserialize_query(el: Element) -> StackSetOperationSummary:
     out: StackSetOperationSummary = {}  # type: ignore[typeddict-item]
     child_operation_id = el.find("OperationId")
     if child_operation_id is not None:
@@ -58,7 +58,7 @@ def deserialize_query(el: Element) -> StackSetOperationSummary:
         import capo_cloudformation.types.stack_set_operation_action
 
         out["action"] = (
-            capo_cloudformation.types.stack_set_operation_action.deserialize_query(
+            capo_cloudformation.types.stack_set_operation_action._deserialize_query(
                 child_action
             )
         )
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> StackSetOperationSummary:
         import capo_cloudformation.types.stack_set_operation_status
 
         out["status"] = (
-            capo_cloudformation.types.stack_set_operation_status.deserialize_query(
+            capo_cloudformation.types.stack_set_operation_status._deserialize_query(
                 child_status
             )
         )
@@ -76,7 +76,7 @@ def deserialize_query(el: Element) -> StackSetOperationSummary:
         import capo_cloudformation.types.timestamp
 
         out["creation_timestamp"] = (
-            capo_cloudformation.types.timestamp.deserialize_query(
+            capo_cloudformation.types.timestamp._deserialize_query(
                 child_creation_timestamp
             )
         )
@@ -84,7 +84,7 @@ def deserialize_query(el: Element) -> StackSetOperationSummary:
     if child_end_timestamp is not None:
         import capo_cloudformation.types.timestamp
 
-        out["end_timestamp"] = capo_cloudformation.types.timestamp.deserialize_query(
+        out["end_timestamp"] = capo_cloudformation.types.timestamp._deserialize_query(
             child_end_timestamp
         )
     child_status_reason = el.find("StatusReason")
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> StackSetOperationSummary:
         import capo_cloudformation.types.stack_set_operation_status_details
 
         out["status_details"] = (
-            capo_cloudformation.types.stack_set_operation_status_details.deserialize_query(
+            capo_cloudformation.types.stack_set_operation_status_details._deserialize_query(
                 child_status_details
             )
         )
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> StackSetOperationSummary:
         import capo_cloudformation.types.stack_set_operation_preferences
 
         out["operation_preferences"] = (
-            capo_cloudformation.types.stack_set_operation_preferences.deserialize_query(
+            capo_cloudformation.types.stack_set_operation_preferences._deserialize_query(
                 child_operation_preferences
             )
         )

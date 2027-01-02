@@ -16,7 +16,7 @@ class DeleteTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteTableRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteTableRequest) -> dict:
     out: dict = {}
     out["DatabaseName"] = value["database_name"]
     out["TableName"] = value["table_name"]

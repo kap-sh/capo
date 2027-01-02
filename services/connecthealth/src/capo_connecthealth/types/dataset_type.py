@@ -7,9 +7,9 @@ DatasetType: TypeAlias = Literal["MEDICAL_CODING",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DatasetType) -> str:
+def _serialize_json(value: DatasetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> DatasetType:
+def _deserialize_json(data: str) -> DatasetType:
     return cast(DatasetType, data)

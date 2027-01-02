@@ -16,13 +16,13 @@ class UpdateVirtualClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateVirtualClusterResponse:
+def _deserialize_json(data: dict) -> UpdateVirtualClusterResponse:
     out: UpdateVirtualClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("virtualCluster") is not None:
         import capo_emr_containers.types.virtual_cluster
 
         out["virtual_cluster"] = (
-            capo_emr_containers.types.virtual_cluster.deserialize_json(
+            capo_emr_containers.types.virtual_cluster._deserialize_json(
                 data["virtualCluster"]
             )
         )

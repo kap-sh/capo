@@ -11,7 +11,7 @@ class DashDvbMetricsReporting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DashDvbMetricsReporting) -> dict:
+def _serialize_json(value: DashDvbMetricsReporting) -> dict:
     out: dict = {}
     out["ReportingUrl"] = value["reporting_url"]
     if "probability" in value:
@@ -19,7 +19,7 @@ def serialize_json(value: DashDvbMetricsReporting) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DashDvbMetricsReporting:
+def _deserialize_json(data: dict) -> DashDvbMetricsReporting:
     out: DashDvbMetricsReporting = {}  # type: ignore[typeddict-item]
     if data.get("ReportingUrl") is not None:
         out["reporting_url"] = data["ReportingUrl"]

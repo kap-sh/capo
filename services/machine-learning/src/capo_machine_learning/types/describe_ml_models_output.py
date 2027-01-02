@@ -17,13 +17,15 @@ class DescribeMLModelsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMLModelsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMLModelsOutput:
     out: DescribeMLModelsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_machine_learning.types.ml_models
 
-        out["results"] = capo_machine_learning.types.ml_models.deserialize_aws_json_1_1(
-            data["Results"]
+        out["results"] = (
+            capo_machine_learning.types.ml_models._deserialize_aws_json_1_1(
+                data["Results"]
+            )
         )
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]

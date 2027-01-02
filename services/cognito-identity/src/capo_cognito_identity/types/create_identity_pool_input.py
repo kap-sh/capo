@@ -54,7 +54,7 @@ class CreateIdentityPoolInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateIdentityPoolInput) -> dict:
+def _serialize_aws_json_1_1(value: CreateIdentityPoolInput) -> dict:
     out: dict = {}
     out["IdentityPoolName"] = value["identity_pool_name"]
     out["AllowUnauthenticatedIdentities"] = value["allow_unauthenticated_identities"]
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: CreateIdentityPoolInput) -> dict:
         import capo_cognito_identity.types.identity_providers
 
         out["SupportedLoginProviders"] = (
-            capo_cognito_identity.types.identity_providers.serialize_aws_json_1_1(
+            capo_cognito_identity.types.identity_providers._serialize_aws_json_1_1(
                 value["supported_login_providers"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_1(value: CreateIdentityPoolInput) -> dict:
         import capo_cognito_identity.types.oidc_provider_list
 
         out["OpenIdConnectProviderARNs"] = (
-            capo_cognito_identity.types.oidc_provider_list.serialize_aws_json_1_1(
+            capo_cognito_identity.types.oidc_provider_list._serialize_aws_json_1_1(
                 value["open_id_connect_provider_ar_ns"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: CreateIdentityPoolInput) -> dict:
         import capo_cognito_identity.types.cognito_identity_provider_list
 
         out["CognitoIdentityProviders"] = (
-            capo_cognito_identity.types.cognito_identity_provider_list.serialize_aws_json_1_1(
+            capo_cognito_identity.types.cognito_identity_provider_list._serialize_aws_json_1_1(
                 value["cognito_identity_providers"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_1(value: CreateIdentityPoolInput) -> dict:
         import capo_cognito_identity.types.saml_provider_list
 
         out["SamlProviderARNs"] = (
-            capo_cognito_identity.types.saml_provider_list.serialize_aws_json_1_1(
+            capo_cognito_identity.types.saml_provider_list._serialize_aws_json_1_1(
                 value["saml_provider_ar_ns"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_aws_json_1_1(value: CreateIdentityPoolInput) -> dict:
         import capo_cognito_identity.types.identity_pool_tags_type
 
         out["IdentityPoolTags"] = (
-            capo_cognito_identity.types.identity_pool_tags_type.serialize_aws_json_1_1(
+            capo_cognito_identity.types.identity_pool_tags_type._serialize_aws_json_1_1(
                 value["identity_pool_tags"]
             )
         )

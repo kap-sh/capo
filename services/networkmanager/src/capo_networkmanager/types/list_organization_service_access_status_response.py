@@ -19,13 +19,13 @@ class ListOrganizationServiceAccessStatusResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListOrganizationServiceAccessStatusResponse:
+def _deserialize_json(data: dict) -> ListOrganizationServiceAccessStatusResponse:
     out: ListOrganizationServiceAccessStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("OrganizationStatus") is not None:
         import capo_networkmanager.types.organization_status
 
         out["organization_status"] = (
-            capo_networkmanager.types.organization_status.deserialize_json(
+            capo_networkmanager.types.organization_status._deserialize_json(
                 data["OrganizationStatus"]
             )
         )

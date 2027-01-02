@@ -33,7 +33,7 @@ class BatchGetPolicyOutputItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
+def _deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
     out: BatchGetPolicyOutputItem = {}  # type: ignore[typeddict-item]
     if data.get("policyStoreId") is not None:
         out["policy_store_id"] = data["policyStoreId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
         import capo_verifiedpermissions.types.policy_type
 
         out["policy_type"] = (
-            capo_verifiedpermissions.types.policy_type.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_type._deserialize_aws_json_1_0(
                 data["policyType"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
         import capo_verifiedpermissions.types.policy_definition_detail
 
         out["definition"] = (
-            capo_verifiedpermissions.types.policy_definition_detail.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.policy_definition_detail._deserialize_aws_json_1_0(
                 data["definition"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["created_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["createdDate"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
         import capo_verifiedpermissions.types.timestamp_format
 
         out["last_updated_date"] = (
-            capo_verifiedpermissions.types.timestamp_format.deserialize_aws_json_1_0(
+            capo_verifiedpermissions.types.timestamp_format._deserialize_aws_json_1_0(
                 data["lastUpdatedDate"]
             )
         )
@@ -100,13 +100,13 @@ def deserialize_aws_json_1_0(data: dict) -> BatchGetPolicyOutputItem:
     return out
 
 
-def redact_sensitive(value: BatchGetPolicyOutputItem) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetPolicyOutputItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "definition" in value:
         import capo_verifiedpermissions.types.policy_definition_detail
 
         out["definition"] = (
-            capo_verifiedpermissions.types.policy_definition_detail.redact_sensitive(
+            capo_verifiedpermissions.types.policy_definition_detail._redact_sensitive(
                 value["definition"]
             )
         )

@@ -11,16 +11,16 @@ IntegratedRepositoryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntegratedRepositoryList) -> list:
+def _serialize_json(value: IntegratedRepositoryList) -> list:
     import capo_securityagent.types.integrated_repository
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.integrated_repository.serialize_json(item))
+        out.append(capo_securityagent.types.integrated_repository._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> IntegratedRepositoryList:
+def _deserialize_json(data: list) -> IntegratedRepositoryList:
     import capo_securityagent.types.integrated_repository
 
     out: IntegratedRepositoryList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> IntegratedRepositoryList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.integrated_repository.deserialize_json(item)
+            capo_securityagent.types.integrated_repository._deserialize_json(item)
         )
     return out

@@ -19,13 +19,13 @@ class InstanceHealthChecksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: InstanceHealthChecksRequest) -> dict:
+def _serialize_aws_json_1_0(value: InstanceHealthChecksRequest) -> dict:
     out: dict = {}
     if "health_monitoring" in value:
         import capo_pcs.types.health_monitoring
 
         out["healthMonitoring"] = (
-            capo_pcs.types.health_monitoring.serialize_aws_json_1_0(
+            capo_pcs.types.health_monitoring._serialize_aws_json_1_0(
                 value["health_monitoring"]
             )
         )
@@ -33,7 +33,7 @@ def serialize_aws_json_1_0(value: InstanceHealthChecksRequest) -> dict:
         import capo_pcs.types.deep_health_checks
 
         out["deepHealthChecks"] = (
-            capo_pcs.types.deep_health_checks.serialize_aws_json_1_0(
+            capo_pcs.types.deep_health_checks._serialize_aws_json_1_0(
                 value["deep_health_checks"]
             )
         )

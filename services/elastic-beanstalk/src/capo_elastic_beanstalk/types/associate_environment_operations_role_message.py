@@ -17,7 +17,7 @@ class AssociateEnvironmentOperationsRoleMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: AssociateEnvironmentOperationsRoleMessage,
     pairs: list[tuple[str, str]],
     prefix: str,

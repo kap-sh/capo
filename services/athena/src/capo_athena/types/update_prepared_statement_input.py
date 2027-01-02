@@ -23,7 +23,7 @@ class UpdatePreparedStatementInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePreparedStatementInput) -> dict:
+def _serialize_json(value: UpdatePreparedStatementInput) -> dict:
     out: dict = {}
     out["QueryStatement"] = value["query_statement"]
     if "description" in value:

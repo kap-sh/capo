@@ -17,7 +17,7 @@ class KeyPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> KeyPair:
+def _deserialize_json(data: dict) -> KeyPair:
     out: KeyPair = {}  # type: ignore[typeddict-item]
     if data.get("PublicKey") is not None:
         out["public_key"] = data["PublicKey"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> KeyPair:
     return out
 
 
-def redact_sensitive(value: KeyPair) -> dict[str, Any]:
+def _redact_sensitive(value: KeyPair) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "private_key" in value:
         out["private_key"] = "*** Sensitive Data Redacted ***"

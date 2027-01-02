@@ -21,7 +21,7 @@ class SessionManagerOutputUrl(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SessionManagerOutputUrl:
+def _deserialize_aws_json_1_1(data: dict) -> SessionManagerOutputUrl:
     out: SessionManagerOutputUrl = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputUrl") is not None:
         out["s3_output_url"] = data["S3OutputUrl"]

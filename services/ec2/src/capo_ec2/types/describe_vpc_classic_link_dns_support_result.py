@@ -23,7 +23,7 @@ class DescribeVpcClassicLinkDnsSupportResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcClassicLinkDnsSupportResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcClassicLinkDnsSupportResult:
     out: DescribeVpcClassicLinkDnsSupportResult = {}  # type: ignore[typeddict-item]
     child_next_token = el.find("nextToken")
     if child_next_token is not None:
@@ -33,7 +33,7 @@ def deserialize_ec2_query(el: Element) -> DescribeVpcClassicLinkDnsSupportResult
         import capo_ec2.types.classic_link_dns_support_list
 
         out["vpcs"] = (
-            capo_ec2.types.classic_link_dns_support_list.deserialize_ec2_query(
+            capo_ec2.types.classic_link_dns_support_list._deserialize_ec2_query(
                 child_vpcs
             )
         )

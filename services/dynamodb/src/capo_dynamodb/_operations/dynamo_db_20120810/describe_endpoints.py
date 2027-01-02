@@ -36,7 +36,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.describe_endpoints_response.DescribeEndpointsResponse:
     out: capo_dynamodb.types.describe_endpoints_response.DescribeEndpointsResponse = (
-        capo_dynamodb.types.describe_endpoints_response.deserialize_aws_json_1_0(
+        capo_dynamodb.types.describe_endpoints_response._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -47,7 +47,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_dynamodb.types.describe_endpoints_response.DescribeEndpointsResponse:
     out: capo_dynamodb.types.describe_endpoints_response.DescribeEndpointsResponse = (
-        capo_dynamodb.types.describe_endpoints_response.deserialize_aws_json_1_0(
+        capo_dynamodb.types.describe_endpoints_response._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -104,7 +104,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DynamoDB_20120810.DescribeEndpoints"
     body: bytes | None = json.dumps(
-        capo_dynamodb.types.describe_endpoints_request.serialize_aws_json_1_0(input_),
+        capo_dynamodb.types.describe_endpoints_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

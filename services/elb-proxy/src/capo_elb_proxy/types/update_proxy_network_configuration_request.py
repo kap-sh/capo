@@ -17,13 +17,13 @@ class UpdateProxyNetworkConfigurationRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateProxyNetworkConfigurationRequest) -> dict:
+def _serialize_cbor(value: UpdateProxyNetworkConfigurationRequest) -> dict:
     out: dict = {}
     out["proxyIdentifier"] = value["proxy_identifier"]
     import capo_elb_proxy.types.update_proxy_vpc_configuration
 
     out["vpcConfiguration"] = (
-        capo_elb_proxy.types.update_proxy_vpc_configuration.serialize_cbor(
+        capo_elb_proxy.types.update_proxy_vpc_configuration._serialize_cbor(
             value["vpc_configuration"]
         )
     )

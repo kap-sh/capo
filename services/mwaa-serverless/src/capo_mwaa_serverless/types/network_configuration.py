@@ -19,32 +19,34 @@ class NetworkConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: NetworkConfiguration) -> dict:
     out: dict = {}
     if "security_group_ids" in value:
         import capo_mwaa_serverless.types.security_group_ids
 
         out["SecurityGroupIds"] = (
-            capo_mwaa_serverless.types.security_group_ids.serialize_aws_json_1_0(
+            capo_mwaa_serverless.types.security_group_ids._serialize_aws_json_1_0(
                 value["security_group_ids"]
             )
         )
     if "subnet_ids" in value:
         import capo_mwaa_serverless.types.subnet_ids
 
-        out["SubnetIds"] = capo_mwaa_serverless.types.subnet_ids.serialize_aws_json_1_0(
-            value["subnet_ids"]
+        out["SubnetIds"] = (
+            capo_mwaa_serverless.types.subnet_ids._serialize_aws_json_1_0(
+                value["subnet_ids"]
+            )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
     out: NetworkConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIds") is not None:
         import capo_mwaa_serverless.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_mwaa_serverless.types.security_group_ids.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.security_group_ids._deserialize_aws_json_1_0(
                 data["SecurityGroupIds"]
             )
         )
@@ -52,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> NetworkConfiguration:
         import capo_mwaa_serverless.types.subnet_ids
 
         out["subnet_ids"] = (
-            capo_mwaa_serverless.types.subnet_ids.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.subnet_ids._deserialize_aws_json_1_0(
                 data["SubnetIds"]
             )
         )

@@ -29,7 +29,7 @@ class ConfigurationBundleVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationBundleVersionSummary:
+def _deserialize_json(data: dict) -> ConfigurationBundleVersionSummary:
     out: ConfigurationBundleVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("bundleArn") is not None:
         out["bundle_arn"] = data["bundleArn"]
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> ConfigurationBundleVersionSummary:
         import capo_bedrock_agentcore_control.types.version_lineage_metadata
 
         out["lineage_metadata"] = (
-            capo_bedrock_agentcore_control.types.version_lineage_metadata.deserialize_json(
+            capo_bedrock_agentcore_control.types.version_lineage_metadata._deserialize_json(
                 data["lineageMetadata"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ConfigurationBundleVersionSummary:
         import capo_bedrock_agentcore_control.types._prelude.timestamp
 
         out["version_created_at"] = (
-            capo_bedrock_agentcore_control.types._prelude.timestamp.deserialize_json(
+            capo_bedrock_agentcore_control.types._prelude.timestamp._deserialize_json(
                 data["versionCreatedAt"]
             )
         )

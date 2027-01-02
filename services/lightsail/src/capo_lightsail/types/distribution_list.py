@@ -11,7 +11,7 @@ DistributionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> DistributionList:
+def _deserialize_aws_json_1_1(data: list) -> DistributionList:
     import capo_lightsail.types.lightsail_distribution
 
     out: DistributionList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> DistributionList:
         if item is None:
             continue
         out.append(
-            capo_lightsail.types.lightsail_distribution.deserialize_aws_json_1_1(item)
+            capo_lightsail.types.lightsail_distribution._deserialize_aws_json_1_1(item)
         )
     return out

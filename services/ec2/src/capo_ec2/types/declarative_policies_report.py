@@ -33,7 +33,7 @@ class DeclarativePoliciesReport(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DeclarativePoliciesReport:
+def _deserialize_ec2_query(el: Element) -> DeclarativePoliciesReport:
     out: DeclarativePoliciesReport = {}  # type: ignore[typeddict-item]
     child_report_id = el.find("reportId")
     if child_report_id is not None:
@@ -51,24 +51,24 @@ def deserialize_ec2_query(el: Element) -> DeclarativePoliciesReport:
     if child_start_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_time"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_time
         )
     child_end_time = el.find("endTime")
     if child_end_time is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["end_time"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["end_time"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_end_time
         )
     child_status = el.find("status")
     if child_status is not None:
         import capo_ec2.types.report_state
 
-        out["status"] = capo_ec2.types.report_state.deserialize_ec2_query(child_status)
+        out["status"] = capo_ec2.types.report_state._deserialize_ec2_query(child_status)
     child_tags = el.find("tagSet")
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

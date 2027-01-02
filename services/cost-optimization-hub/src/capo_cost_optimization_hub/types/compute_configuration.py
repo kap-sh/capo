@@ -15,7 +15,7 @@ class ComputeConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ComputeConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ComputeConfiguration:
     out: ComputeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("vCpu") is not None:
         out["v_cpu"] = float(data["vCpu"])

@@ -16,7 +16,7 @@ class EnaSrdUdpSpecificationRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: EnaSrdUdpSpecificationRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -29,7 +29,7 @@ def serialize_ec2_query(
         )
 
 
-def deserialize_ec2_query(el: Element) -> EnaSrdUdpSpecificationRequest:
+def _deserialize_ec2_query(el: Element) -> EnaSrdUdpSpecificationRequest:
     out: EnaSrdUdpSpecificationRequest = {}  # type: ignore[typeddict-item]
     child_ena_srd_udp_enabled = el.find("EnaSrdUdpEnabled")
     if child_ena_srd_udp_enabled is not None:

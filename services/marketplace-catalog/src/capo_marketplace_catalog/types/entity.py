@@ -17,7 +17,7 @@ class Entity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Entity) -> dict:
+def _serialize_json(value: Entity) -> dict:
     out: dict = {}
     out["Type"] = value["type"]
     if "identifier" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: Entity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Entity:
+def _deserialize_json(data: dict) -> Entity:
     out: Entity = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         out["type"] = data["Type"]

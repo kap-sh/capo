@@ -19,7 +19,7 @@ class TFIModelPerformance(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TFIModelPerformance:
+def _deserialize_aws_json_1_1(data: dict) -> TFIModelPerformance:
     out: TFIModelPerformance = {}  # type: ignore[typeddict-item]
     if data.get("auc") is not None:
         out["auc"] = float(data["auc"])
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> TFIModelPerformance:
         import capo_frauddetector.types.uncertainty_range
 
         out["uncertainty_range"] = (
-            capo_frauddetector.types.uncertainty_range.deserialize_aws_json_1_1(
+            capo_frauddetector.types.uncertainty_range._deserialize_aws_json_1_1(
                 data["uncertaintyRange"]
             )
         )

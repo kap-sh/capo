@@ -57,7 +57,7 @@ class IdMappingTable(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IdMappingTable:
+def _deserialize_json(data: dict) -> IdMappingTable:
     out: IdMappingTable = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> IdMappingTable:
         import capo_cleanrooms.types.id_mapping_table_input_reference_config
 
         out["input_reference_config"] = (
-            capo_cleanrooms.types.id_mapping_table_input_reference_config.deserialize_json(
+            capo_cleanrooms.types.id_mapping_table_input_reference_config._deserialize_json(
                 data["inputReferenceConfig"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_json(data: dict) -> IdMappingTable:
     if data.get("createTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["create_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["create_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["createTime"]
         )
     else:
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> IdMappingTable:
     if data.get("updateTime") is not None:
         import capo_cleanrooms.types._prelude.timestamp
 
-        out["update_time"] = capo_cleanrooms.types._prelude.timestamp.deserialize_json(
+        out["update_time"] = capo_cleanrooms.types._prelude.timestamp._deserialize_json(
             data["updateTime"]
         )
     else:
@@ -127,7 +127,7 @@ def deserialize_json(data: dict) -> IdMappingTable:
         import capo_cleanrooms.types.id_mapping_table_input_reference_properties
 
         out["input_reference_properties"] = (
-            capo_cleanrooms.types.id_mapping_table_input_reference_properties.deserialize_json(
+            capo_cleanrooms.types.id_mapping_table_input_reference_properties._deserialize_json(
                 data["inputReferenceProperties"]
             )
         )
@@ -139,7 +139,7 @@ def deserialize_json(data: dict) -> IdMappingTable:
         import capo_cleanrooms.types.child_resource_list
 
         out["child_resources"] = (
-            capo_cleanrooms.types.child_resource_list.deserialize_json(
+            capo_cleanrooms.types.child_resource_list._deserialize_json(
                 data["childResources"]
             )
         )

@@ -11,18 +11,20 @@ ContinuousIntegrationScanSupportedEvents: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContinuousIntegrationScanSupportedEvents) -> list:
+def _serialize_json(value: ContinuousIntegrationScanSupportedEvents) -> list:
     import capo_inspector2.types.continuous_integration_scan_event
 
     out: list = []
     for item in value:
         out.append(
-            capo_inspector2.types.continuous_integration_scan_event.serialize_json(item)
+            capo_inspector2.types.continuous_integration_scan_event._serialize_json(
+                item
+            )
         )
     return out
 
 
-def deserialize_json(data: list) -> ContinuousIntegrationScanSupportedEvents:
+def _deserialize_json(data: list) -> ContinuousIntegrationScanSupportedEvents:
     import capo_inspector2.types.continuous_integration_scan_event
 
     out: ContinuousIntegrationScanSupportedEvents = []
@@ -30,7 +32,7 @@ def deserialize_json(data: list) -> ContinuousIntegrationScanSupportedEvents:
         if item is None:
             continue
         out.append(
-            capo_inspector2.types.continuous_integration_scan_event.deserialize_json(
+            capo_inspector2.types.continuous_integration_scan_event._deserialize_json(
                 item
             )
         )

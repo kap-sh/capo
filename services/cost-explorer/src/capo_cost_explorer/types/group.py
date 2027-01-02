@@ -17,18 +17,18 @@ class Group(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Group:
+def _deserialize_aws_json_1_1(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("Keys") is not None:
         import capo_cost_explorer.types.keys
 
-        out["keys"] = capo_cost_explorer.types.keys.deserialize_aws_json_1_1(
+        out["keys"] = capo_cost_explorer.types.keys._deserialize_aws_json_1_1(
             data["Keys"]
         )
     if data.get("Metrics") is not None:
         import capo_cost_explorer.types.metrics
 
-        out["metrics"] = capo_cost_explorer.types.metrics.deserialize_aws_json_1_1(
+        out["metrics"] = capo_cost_explorer.types.metrics._deserialize_aws_json_1_1(
             data["Metrics"]
         )
     return out

@@ -16,7 +16,7 @@ class ListFlexComponentsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListFlexComponentsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListFlexComponentsOutput:
     out: ListFlexComponentsOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -24,7 +24,7 @@ def deserialize_aws_json_1_0(data: dict) -> ListFlexComponentsOutput:
         import capo_odb.types.flex_component_list
 
         out["flex_components"] = (
-            capo_odb.types.flex_component_list.deserialize_aws_json_1_0(
+            capo_odb.types.flex_component_list._deserialize_aws_json_1_0(
                 data["flexComponents"]
             )
         )

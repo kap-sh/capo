@@ -16,13 +16,13 @@ class UpdateAppBlockBuilderResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateAppBlockBuilderResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateAppBlockBuilderResult:
     out: UpdateAppBlockBuilderResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockBuilder") is not None:
         import capo_appstream.types.app_block_builder
 
         out["app_block_builder"] = (
-            capo_appstream.types.app_block_builder.deserialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder._deserialize_aws_json_1_1(
                 data["AppBlockBuilder"]
             )
         )
@@ -30,13 +30,13 @@ def deserialize_aws_json_1_1(data: dict) -> UpdateAppBlockBuilderResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateAppBlockBuilderResult:
+def _deserialize_cbor(data: dict) -> UpdateAppBlockBuilderResult:
     out: UpdateAppBlockBuilderResult = {}  # type: ignore[typeddict-item]
     if data.get("AppBlockBuilder") is not None:
         import capo_appstream.types.app_block_builder
 
         out["app_block_builder"] = (
-            capo_appstream.types.app_block_builder.deserialize_cbor(
+            capo_appstream.types.app_block_builder._deserialize_cbor(
                 data["AppBlockBuilder"]
             )
         )

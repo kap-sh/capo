@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalServiceError":
-            raise capo_pi.errors.internal_service_error.InternalServiceError.from_cbor(
+            raise capo_pi.errors.internal_service_error.InternalServiceError._from_cbor(
                 data, message, response=response
             )
         case "InvalidArgumentException":
-            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException.from_cbor(
+            raise capo_pi.errors.invalid_argument_exception.InvalidArgumentException._from_cbor(
                 data, message, response=response
             )
         case "NotAuthorizedException":
-            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException.from_cbor(
+            raise capo_pi.errors.not_authorized_exception.NotAuthorizedException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -109,7 +109,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_pi.types.untag_resource_request.serialize_cbor(input_)
+        capo_pi.types.untag_resource_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

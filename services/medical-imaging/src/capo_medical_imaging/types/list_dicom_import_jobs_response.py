@@ -19,13 +19,13 @@ class ListDICOMImportJobsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDICOMImportJobsResponse:
+def _deserialize_json(data: dict) -> ListDICOMImportJobsResponse:
     out: ListDICOMImportJobsResponse = {}  # type: ignore[typeddict-item]
     if data.get("jobSummaries") is not None:
         import capo_medical_imaging.types.dicom_import_job_summaries
 
         out["job_summaries"] = (
-            capo_medical_imaging.types.dicom_import_job_summaries.deserialize_json(
+            capo_medical_imaging.types.dicom_import_job_summaries._deserialize_json(
                 data["jobSummaries"]
             )
         )

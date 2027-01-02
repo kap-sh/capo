@@ -55,7 +55,7 @@ class AllocateHostsRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: AllocateHostsRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -64,13 +64,13 @@ def serialize_ec2_query(
     if "tag_specifications" in value:
         import capo_ec2.types.tag_specification_list
 
-        capo_ec2.types.tag_specification_list.serialize_ec2_query(
+        capo_ec2.types.tag_specification_list._serialize_ec2_query(
             value["tag_specifications"], pairs, f"{key_prefix}TagSpecification"
         )
     if "host_recovery" in value:
         import capo_ec2.types.host_recovery
 
-        capo_ec2.types.host_recovery.serialize_ec2_query(
+        capo_ec2.types.host_recovery._serialize_ec2_query(
             value["host_recovery"], pairs, f"{key_prefix}HostRecovery"
         )
     if "outpost_arn" in value:
@@ -78,13 +78,13 @@ def serialize_ec2_query(
     if "host_maintenance" in value:
         import capo_ec2.types.host_maintenance
 
-        capo_ec2.types.host_maintenance.serialize_ec2_query(
+        capo_ec2.types.host_maintenance._serialize_ec2_query(
             value["host_maintenance"], pairs, f"{key_prefix}HostMaintenance"
         )
     if "asset_ids" in value:
         import capo_ec2.types.asset_id_list
 
-        capo_ec2.types.asset_id_list.serialize_ec2_query(
+        capo_ec2.types.asset_id_list._serialize_ec2_query(
             value["asset_ids"], pairs, f"{key_prefix}AssetId"
         )
     if "availability_zone_id" in value:
@@ -94,13 +94,13 @@ def serialize_ec2_query(
     if "cpu_options" in value:
         import capo_ec2.types.host_cpu_options_request
 
-        capo_ec2.types.host_cpu_options_request.serialize_ec2_query(
+        capo_ec2.types.host_cpu_options_request._serialize_ec2_query(
             value["cpu_options"], pairs, f"{key_prefix}CpuOptions"
         )
     if "auto_placement" in value:
         import capo_ec2.types.auto_placement
 
-        capo_ec2.types.auto_placement.serialize_ec2_query(
+        capo_ec2.types.auto_placement._serialize_ec2_query(
             value["auto_placement"], pairs, f"{key_prefix}AutoPlacement"
         )
     if "client_token" in value:

@@ -29,7 +29,7 @@ class DescribeVirtualInterfacesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeVirtualInterfacesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeVirtualInterfacesRequest) -> dict:
     out: dict = {}
     if "connection_id" in value:
         out["connectionId"] = value["connection_id"]
@@ -43,7 +43,7 @@ def serialize_aws_json_1_1(value: DescribeVirtualInterfacesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeVirtualInterfacesRequest) -> dict:
+def _serialize_cbor(value: DescribeVirtualInterfacesRequest) -> dict:
     out: dict = {}
     if "connection_id" in value:
         out["connectionId"] = value["connection_id"]

@@ -11,18 +11,18 @@ CustomDataIdentifierList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDataIdentifierList) -> list:
+def _serialize_json(value: CustomDataIdentifierList) -> list:
     import capo_bedrock_agentcore.types.custom_data_identifier
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore.types.custom_data_identifier.serialize_json(item)
+            capo_bedrock_agentcore.types.custom_data_identifier._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> CustomDataIdentifierList:
+def _deserialize_json(data: list) -> CustomDataIdentifierList:
     import capo_bedrock_agentcore.types.custom_data_identifier
 
     out: CustomDataIdentifierList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> CustomDataIdentifierList:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore.types.custom_data_identifier.deserialize_json(item)
+            capo_bedrock_agentcore.types.custom_data_identifier._deserialize_json(item)
         )
     return out

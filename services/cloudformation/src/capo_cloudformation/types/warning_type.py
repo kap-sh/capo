@@ -14,9 +14,9 @@ WarningType: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> WarningType:
+def _from_query_text(text: str) -> WarningType:
     return cast(WarningType, text)
 
 
-def deserialize_query(el: Element) -> WarningType:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> WarningType:
+    return _from_query_text(el.text or "")

@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ResourceNotFoundException":
-            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException.from_cbor(
+            raise capo_codeconnections.errors.resource_not_found_exception.ResourceNotFoundException._from_cbor(
                 data, message, response=response
             )
         case "ResourceUnavailableException":
-            raise capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException.from_cbor(
+            raise capo_codeconnections.errors.resource_unavailable_exception.ResourceUnavailableException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -45,7 +45,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.get_host_output.GetHostOutput:
     out: capo_codeconnections.types.get_host_output.GetHostOutput = (
-        capo_codeconnections.types.get_host_output.deserialize_cbor(
+        capo_codeconnections.types.get_host_output._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -56,7 +56,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codeconnections.types.get_host_output.GetHostOutput:
     out: capo_codeconnections.types.get_host_output.GetHostOutput = (
-        capo_codeconnections.types.get_host_output.deserialize_cbor(
+        capo_codeconnections.types.get_host_output._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -111,7 +111,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codeconnections.types.get_host_input.serialize_cbor(input_)
+        capo_codeconnections.types.get_host_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

@@ -14,7 +14,7 @@ class GetVoiceConnectorEmergencyCallingConfigurationRequest(TypedDict, closed=Tr
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: GetVoiceConnectorEmergencyCallingConfigurationRequest,
 ) -> dict:
     out: dict = {}

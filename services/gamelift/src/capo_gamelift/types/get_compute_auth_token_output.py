@@ -31,7 +31,7 @@ class GetComputeAuthTokenOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetComputeAuthTokenOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetComputeAuthTokenOutput:
     out: GetComputeAuthTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetComputeAuthTokenOutput:
         import capo_gamelift.types.timestamp
 
         out["expiration_timestamp"] = (
-            capo_gamelift.types.timestamp.deserialize_aws_json_1_1(
+            capo_gamelift.types.timestamp._deserialize_aws_json_1_1(
                 data["ExpirationTimestamp"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetComputeAuthTokenOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetComputeAuthTokenOutput:
+def _deserialize_cbor(data: dict) -> GetComputeAuthTokenOutput:
     out: GetComputeAuthTokenOutput = {}  # type: ignore[typeddict-item]
     if data.get("FleetId") is not None:
         out["fleet_id"] = data["FleetId"]
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> GetComputeAuthTokenOutput:
     if data.get("ExpirationTimestamp") is not None:
         import capo_gamelift.types.timestamp
 
-        out["expiration_timestamp"] = capo_gamelift.types.timestamp.deserialize_cbor(
+        out["expiration_timestamp"] = capo_gamelift.types.timestamp._deserialize_cbor(
             data["ExpirationTimestamp"]
         )
     return out

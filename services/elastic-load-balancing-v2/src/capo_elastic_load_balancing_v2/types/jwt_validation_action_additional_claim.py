@@ -28,14 +28,14 @@ class JwtValidationActionAdditionalClaim(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: JwtValidationActionAdditionalClaim, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "format" in value:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_format_enum
 
-        capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_format_enum.serialize_query(
+        capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_format_enum._serialize_query(
             value["format"], pairs, f"{key_prefix}Format"
         )
     if "name" in value:
@@ -43,19 +43,19 @@ def serialize_query(
     if "values" in value:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_values
 
-        capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_values.serialize_query(
+        capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_values._serialize_query(
             value["values"], pairs, f"{key_prefix}Values"
         )
 
 
-def deserialize_query(el: Element) -> JwtValidationActionAdditionalClaim:
+def _deserialize_query(el: Element) -> JwtValidationActionAdditionalClaim:
     out: JwtValidationActionAdditionalClaim = {}  # type: ignore[typeddict-item]
     child_format = el.find("Format")
     if child_format is not None:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_format_enum
 
         out["format"] = (
-            capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_format_enum.deserialize_query(
+            capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_format_enum._deserialize_query(
                 child_format
             )
         )
@@ -67,7 +67,7 @@ def deserialize_query(el: Element) -> JwtValidationActionAdditionalClaim:
         import capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_values
 
         out["values"] = (
-            capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_values.deserialize_query(
+            capo_elastic_load_balancing_v2.types.jwt_validation_action_additional_claim_values._deserialize_query(
                 child_values
             )
         )

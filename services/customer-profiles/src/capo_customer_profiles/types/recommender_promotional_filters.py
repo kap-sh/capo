@@ -11,24 +11,24 @@ RecommenderPromotionalFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecommenderPromotionalFilters) -> list:
+def _serialize_json(value: RecommenderPromotionalFilters) -> list:
     import capo_customer_profiles.types.recommender_promotional_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_customer_profiles.types.recommender_promotional_filter.serialize_json(
+            capo_customer_profiles.types.recommender_promotional_filter._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: RecommenderPromotionalFilters) -> list[Any]:
+def _redact_sensitive(value: RecommenderPromotionalFilters) -> list[Any]:
     import capo_customer_profiles.types.recommender_promotional_filter
 
     return [
-        capo_customer_profiles.types.recommender_promotional_filter.redact_sensitive(
+        capo_customer_profiles.types.recommender_promotional_filter._redact_sensitive(
             item
         )
         for item in value

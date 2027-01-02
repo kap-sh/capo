@@ -62,7 +62,7 @@ class SlackConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
     out: dict = {}
     out["TeamId"] = value["team_id"]
     out["SecretArn"] = value["secret_arn"]
@@ -70,14 +70,16 @@ def serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["VpcConfiguration"] = (
-            capo_kendra.types.data_source_vpc_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._serialize_aws_json_1_1(
                 value["vpc_configuration"]
             )
         )
     import capo_kendra.types.slack_entity_list
 
-    out["SlackEntityList"] = capo_kendra.types.slack_entity_list.serialize_aws_json_1_1(
-        value["slack_entity_list"]
+    out["SlackEntityList"] = (
+        capo_kendra.types.slack_entity_list._serialize_aws_json_1_1(
+            value["slack_entity_list"]
+        )
     )
     out["UseChangeLog"] = value.get("use_change_log", False)
     out["CrawlBotMessage"] = value.get("crawl_bot_message", False)
@@ -89,7 +91,7 @@ def serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
         import capo_kendra.types.private_channel_filter
 
         out["PrivateChannelFilter"] = (
-            capo_kendra.types.private_channel_filter.serialize_aws_json_1_1(
+            capo_kendra.types.private_channel_filter._serialize_aws_json_1_1(
                 value["private_channel_filter"]
             )
         )
@@ -97,7 +99,7 @@ def serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
         import capo_kendra.types.public_channel_filter
 
         out["PublicChannelFilter"] = (
-            capo_kendra.types.public_channel_filter.serialize_aws_json_1_1(
+            capo_kendra.types.public_channel_filter._serialize_aws_json_1_1(
                 value["public_channel_filter"]
             )
         )
@@ -105,7 +107,7 @@ def serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["InclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["inclusion_patterns"]
             )
         )
@@ -113,7 +115,7 @@ def serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["ExclusionPatterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._serialize_aws_json_1_1(
                 value["exclusion_patterns"]
             )
         )
@@ -121,14 +123,14 @@ def serialize_aws_json_1_1(value: SlackConfiguration) -> dict:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["FieldMappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.serialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._serialize_aws_json_1_1(
                 value["field_mappings"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
     out: SlackConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TeamId") is not None:
         out["team_id"] = data["TeamId"]
@@ -142,7 +144,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
         import capo_kendra.types.data_source_vpc_configuration
 
         out["vpc_configuration"] = (
-            capo_kendra.types.data_source_vpc_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_vpc_configuration._deserialize_aws_json_1_1(
                 data["VpcConfiguration"]
             )
         )
@@ -150,7 +152,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
         import capo_kendra.types.slack_entity_list
 
         out["slack_entity_list"] = (
-            capo_kendra.types.slack_entity_list.deserialize_aws_json_1_1(
+            capo_kendra.types.slack_entity_list._deserialize_aws_json_1_1(
                 data["SlackEntityList"]
             )
         )
@@ -178,7 +180,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
         import capo_kendra.types.private_channel_filter
 
         out["private_channel_filter"] = (
-            capo_kendra.types.private_channel_filter.deserialize_aws_json_1_1(
+            capo_kendra.types.private_channel_filter._deserialize_aws_json_1_1(
                 data["PrivateChannelFilter"]
             )
         )
@@ -186,7 +188,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
         import capo_kendra.types.public_channel_filter
 
         out["public_channel_filter"] = (
-            capo_kendra.types.public_channel_filter.deserialize_aws_json_1_1(
+            capo_kendra.types.public_channel_filter._deserialize_aws_json_1_1(
                 data["PublicChannelFilter"]
             )
         )
@@ -194,7 +196,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["inclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["InclusionPatterns"]
             )
         )
@@ -202,7 +204,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
         import capo_kendra.types.data_source_inclusions_exclusions_strings
 
         out["exclusion_patterns"] = (
-            capo_kendra.types.data_source_inclusions_exclusions_strings.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_inclusions_exclusions_strings._deserialize_aws_json_1_1(
                 data["ExclusionPatterns"]
             )
         )
@@ -210,7 +212,7 @@ def deserialize_aws_json_1_1(data: dict) -> SlackConfiguration:
         import capo_kendra.types.data_source_to_index_field_mapping_list
 
         out["field_mappings"] = (
-            capo_kendra.types.data_source_to_index_field_mapping_list.deserialize_aws_json_1_1(
+            capo_kendra.types.data_source_to_index_field_mapping_list._deserialize_aws_json_1_1(
                 data["FieldMappings"]
             )
         )

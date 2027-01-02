@@ -16,7 +16,7 @@ class GetDataLakeSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDataLakeSettingsRequest) -> dict:
+def _serialize_json(value: GetDataLakeSettingsRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]

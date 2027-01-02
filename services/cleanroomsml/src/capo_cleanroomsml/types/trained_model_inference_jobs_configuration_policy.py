@@ -21,13 +21,13 @@ class TrainedModelInferenceJobsConfigurationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TrainedModelInferenceJobsConfigurationPolicy) -> dict:
+def _serialize_json(value: TrainedModelInferenceJobsConfigurationPolicy) -> dict:
     out: dict = {}
     if "container_logs" in value:
         import capo_cleanroomsml.types.logs_configuration_policy_list
 
         out["containerLogs"] = (
-            capo_cleanroomsml.types.logs_configuration_policy_list.serialize_json(
+            capo_cleanroomsml.types.logs_configuration_policy_list._serialize_json(
                 value["container_logs"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: TrainedModelInferenceJobsConfigurationPolicy) -> dict:
         import capo_cleanroomsml.types.trained_model_inference_max_output_size
 
         out["maxOutputSize"] = (
-            capo_cleanroomsml.types.trained_model_inference_max_output_size.serialize_json(
+            capo_cleanroomsml.types.trained_model_inference_max_output_size._serialize_json(
                 value["max_output_size"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TrainedModelInferenceJobsConfigurationPolicy:
+def _deserialize_json(data: dict) -> TrainedModelInferenceJobsConfigurationPolicy:
     out: TrainedModelInferenceJobsConfigurationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("containerLogs") is not None:
         import capo_cleanroomsml.types.logs_configuration_policy_list
 
         out["container_logs"] = (
-            capo_cleanroomsml.types.logs_configuration_policy_list.deserialize_json(
+            capo_cleanroomsml.types.logs_configuration_policy_list._deserialize_json(
                 data["containerLogs"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> TrainedModelInferenceJobsConfigurationPolicy
         import capo_cleanroomsml.types.trained_model_inference_max_output_size
 
         out["max_output_size"] = (
-            capo_cleanroomsml.types.trained_model_inference_max_output_size.deserialize_json(
+            capo_cleanroomsml.types.trained_model_inference_max_output_size._deserialize_json(
                 data["maxOutputSize"]
             )
         )

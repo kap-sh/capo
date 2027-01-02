@@ -25,6 +25,6 @@ class ListChangedBlocksRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListChangedBlocksRequest) -> dict:
+def _serialize_json(value: ListChangedBlocksRequest) -> dict:
     out: dict = {}
     return out

@@ -16,23 +16,25 @@ class PatternFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PatternFilter) -> dict:
+def _serialize_json(value: PatternFilter) -> dict:
     out: dict = {}
     import capo_devops_agent.types.trigger_regex_pattern_list
 
-    out["patterns"] = capo_devops_agent.types.trigger_regex_pattern_list.serialize_json(
-        value["patterns"]
+    out["patterns"] = (
+        capo_devops_agent.types.trigger_regex_pattern_list._serialize_json(
+            value["patterns"]
+        )
     )
     return out
 
 
-def deserialize_json(data: dict) -> PatternFilter:
+def _deserialize_json(data: dict) -> PatternFilter:
     out: PatternFilter = {}  # type: ignore[typeddict-item]
     if data.get("patterns") is not None:
         import capo_devops_agent.types.trigger_regex_pattern_list
 
         out["patterns"] = (
-            capo_devops_agent.types.trigger_regex_pattern_list.deserialize_json(
+            capo_devops_agent.types.trigger_regex_pattern_list._deserialize_json(
                 data["patterns"]
             )
         )

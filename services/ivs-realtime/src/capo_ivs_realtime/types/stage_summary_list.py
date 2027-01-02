@@ -9,12 +9,12 @@ StageSummaryList: TypeAlias = list["capo_ivs_realtime.types.stage_summary.StageS
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StageSummaryList:
+def _deserialize_json(data: list) -> StageSummaryList:
     import capo_ivs_realtime.types.stage_summary
 
     out: StageSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_ivs_realtime.types.stage_summary.deserialize_json(item))
+        out.append(capo_ivs_realtime.types.stage_summary._deserialize_json(item))
     return out

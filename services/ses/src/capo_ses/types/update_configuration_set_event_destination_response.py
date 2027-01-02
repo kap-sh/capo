@@ -10,6 +10,6 @@ class UpdateConfigurationSetEventDestinationResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateConfigurationSetEventDestinationResponse:
+def _deserialize_query(el: Element) -> UpdateConfigurationSetEventDestinationResponse:
     out: UpdateConfigurationSetEventDestinationResponse = {}  # type: ignore[typeddict-item]
     return out

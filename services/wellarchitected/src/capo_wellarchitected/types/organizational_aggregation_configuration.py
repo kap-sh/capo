@@ -21,13 +21,13 @@ class OrganizationalAggregationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OrganizationalAggregationConfiguration) -> dict:
+def _serialize_json(value: OrganizationalAggregationConfiguration) -> dict:
     out: dict = {}
     if "organizational_units" in value:
         import capo_wellarchitected.types.organizational_unit_entry_list
 
         out["organizationalUnits"] = (
-            capo_wellarchitected.types.organizational_unit_entry_list.serialize_json(
+            capo_wellarchitected.types.organizational_unit_entry_list._serialize_json(
                 value["organizational_units"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: OrganizationalAggregationConfiguration) -> dict:
         import capo_wellarchitected.types.organizational_account_entry_list
 
         out["accounts"] = (
-            capo_wellarchitected.types.organizational_account_entry_list.serialize_json(
+            capo_wellarchitected.types.organizational_account_entry_list._serialize_json(
                 value["accounts"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OrganizationalAggregationConfiguration:
+def _deserialize_json(data: dict) -> OrganizationalAggregationConfiguration:
     out: OrganizationalAggregationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("organizationalUnits") is not None:
         import capo_wellarchitected.types.organizational_unit_entry_list
 
         out["organizational_units"] = (
-            capo_wellarchitected.types.organizational_unit_entry_list.deserialize_json(
+            capo_wellarchitected.types.organizational_unit_entry_list._deserialize_json(
                 data["organizationalUnits"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> OrganizationalAggregationConfiguration:
         import capo_wellarchitected.types.organizational_account_entry_list
 
         out["accounts"] = (
-            capo_wellarchitected.types.organizational_account_entry_list.deserialize_json(
+            capo_wellarchitected.types.organizational_account_entry_list._deserialize_json(
                 data["accounts"]
             )
         )

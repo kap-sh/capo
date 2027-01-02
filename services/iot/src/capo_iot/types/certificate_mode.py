@@ -9,9 +9,9 @@ CertificateMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CertificateMode) -> str:
+def _serialize_json(value: CertificateMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CertificateMode:
+def _deserialize_json(data: str) -> CertificateMode:
     return cast(CertificateMode, data)

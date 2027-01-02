@@ -38,47 +38,47 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ACLNotFoundFault":
-            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.acl_not_found_fault.ACLNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "ClusterNotFoundFault":
-            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.cluster_not_found_fault.ClusterNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidARNFault":
-            raise capo_memorydb.errors.invalid_arn_fault.InvalidARNFault.from_cbor(
+            raise capo_memorydb.errors.invalid_arn_fault.InvalidARNFault._from_cbor(
                 data, message, response=response
             )
         case "InvalidClusterStateFault":
-            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault.from_cbor(
+            raise capo_memorydb.errors.invalid_cluster_state_fault.InvalidClusterStateFault._from_cbor(
                 data, message, response=response
             )
         case "MultiRegionClusterNotFoundFault":
-            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.multi_region_cluster_not_found_fault.MultiRegionClusterNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "MultiRegionParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.multi_region_parameter_group_not_found_fault.MultiRegionParameterGroupNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.multi_region_parameter_group_not_found_fault.MultiRegionParameterGroupNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "ParameterGroupNotFoundFault":
-            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.parameter_group_not_found_fault.ParameterGroupNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "ServiceLinkedRoleNotFoundFault":
-            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.service_linked_role_not_found_fault.ServiceLinkedRoleNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "SnapshotNotFoundFault":
-            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.snapshot_not_found_fault.SnapshotNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "SubnetGroupNotFoundFault":
-            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.subnet_group_not_found_fault.SubnetGroupNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case "UserNotFoundFault":
-            raise capo_memorydb.errors.user_not_found_fault.UserNotFoundFault.from_cbor(
+            raise capo_memorydb.errors.user_not_found_fault.UserNotFoundFault._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -89,7 +89,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.list_tags_response.ListTagsResponse:
     out: capo_memorydb.types.list_tags_response.ListTagsResponse = (
-        capo_memorydb.types.list_tags_response.deserialize_cbor(
+        capo_memorydb.types.list_tags_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -100,7 +100,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_memorydb.types.list_tags_response.ListTagsResponse:
     out: capo_memorydb.types.list_tags_response.ListTagsResponse = (
-        capo_memorydb.types.list_tags_response.deserialize_cbor(
+        capo_memorydb.types.list_tags_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -153,7 +153,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_memorydb.types.list_tags_request.serialize_cbor(input_)
+        capo_memorydb.types.list_tags_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

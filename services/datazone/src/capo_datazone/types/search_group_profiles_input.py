@@ -26,11 +26,11 @@ class SearchGroupProfilesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchGroupProfilesInput) -> dict:
+def _serialize_json(value: SearchGroupProfilesInput) -> dict:
     out: dict = {}
     import capo_datazone.types.group_search_type
 
-    out["groupType"] = capo_datazone.types.group_search_type.serialize_json(
+    out["groupType"] = capo_datazone.types.group_search_type._serialize_json(
         value["group_type"]
     )
     if "search_text" in value:
@@ -42,7 +42,7 @@ def serialize_json(value: SearchGroupProfilesInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SearchGroupProfilesInput) -> dict[str, Any]:
+def _redact_sensitive(value: SearchGroupProfilesInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "search_text" in value:
         out["search_text"] = "*** Sensitive Data Redacted ***"

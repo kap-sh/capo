@@ -40,7 +40,7 @@ class GetTableRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetTableRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetTableRequest) -> dict:
     out: dict = {}
     if "catalog_id" in value:
         out["CatalogId"] = value["catalog_id"]
@@ -51,13 +51,13 @@ def serialize_aws_json_1_1(value: GetTableRequest) -> dict:
     if "query_as_of_time" in value:
         import capo_glue.types.timestamp
 
-        out["QueryAsOfTime"] = capo_glue.types.timestamp.serialize_aws_json_1_1(
+        out["QueryAsOfTime"] = capo_glue.types.timestamp._serialize_aws_json_1_1(
             value["query_as_of_time"]
         )
     if "audit_context" in value:
         import capo_glue.types.audit_context
 
-        out["AuditContext"] = capo_glue.types.audit_context.serialize_aws_json_1_1(
+        out["AuditContext"] = capo_glue.types.audit_context._serialize_aws_json_1_1(
             value["audit_context"]
         )
     if "include_status_details" in value:
@@ -66,7 +66,7 @@ def serialize_aws_json_1_1(value: GetTableRequest) -> dict:
         import capo_glue.types.table_attributes_list
 
         out["AttributesToGet"] = (
-            capo_glue.types.table_attributes_list.serialize_aws_json_1_1(
+            capo_glue.types.table_attributes_list._serialize_aws_json_1_1(
                 value["attributes_to_get"]
             )
         )

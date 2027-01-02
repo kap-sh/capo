@@ -11,7 +11,7 @@ ResourcePropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourcePropertyList:
+def _deserialize_json(data: list) -> ResourcePropertyList:
     import capo_resource_explorer_2.types.resource_property
 
     out: ResourcePropertyList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ResourcePropertyList:
         if item is None:
             continue
         out.append(
-            capo_resource_explorer_2.types.resource_property.deserialize_json(item)
+            capo_resource_explorer_2.types.resource_property._deserialize_json(item)
         )
     return out

@@ -21,7 +21,7 @@ class ModelQuantizationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModelQuantizationConfig) -> dict:
+def _serialize_aws_json_1_1(value: ModelQuantizationConfig) -> dict:
     out: dict = {}
     if "image" in value:
         out["Image"] = value["image"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ModelQuantizationConfig) -> dict:
         import capo_sagemaker.types.optimization_job_environment_variables
 
         out["OverrideEnvironment"] = (
-            capo_sagemaker.types.optimization_job_environment_variables.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_environment_variables._serialize_aws_json_1_1(
                 value["override_environment"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ModelQuantizationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ModelQuantizationConfig:
     out: ModelQuantizationConfig = {}  # type: ignore[typeddict-item]
     if data.get("Image") is not None:
         out["image"] = data["Image"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ModelQuantizationConfig:
         import capo_sagemaker.types.optimization_job_environment_variables
 
         out["override_environment"] = (
-            capo_sagemaker.types.optimization_job_environment_variables.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_environment_variables._deserialize_aws_json_1_1(
                 data["OverrideEnvironment"]
             )
         )

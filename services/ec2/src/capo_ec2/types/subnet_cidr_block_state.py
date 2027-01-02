@@ -21,14 +21,14 @@ class SubnetCidrBlockState(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SubnetCidrBlockState:
+def _deserialize_ec2_query(el: Element) -> SubnetCidrBlockState:
     out: SubnetCidrBlockState = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.subnet_cidr_block_state_code
 
         out["state"] = (
-            capo_ec2.types.subnet_cidr_block_state_code.deserialize_ec2_query(
+            capo_ec2.types.subnet_cidr_block_state_code._deserialize_ec2_query(
                 child_state
             )
         )

@@ -72,7 +72,7 @@ class ImportTask(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ImportTask:
+def _deserialize_aws_json_1_1(data: dict) -> ImportTask:
     out: ImportTask = {}  # type: ignore[typeddict-item]
     if data.get("importTaskId") is not None:
         out["import_task_id"] = data["importTaskId"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportTask:
         import capo_application_discovery_service.types.import_status
 
         out["status"] = (
-            capo_application_discovery_service.types.import_status.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.import_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportTask:
         import capo_application_discovery_service.types.time_stamp
 
         out["import_request_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["importRequestTime"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportTask:
         import capo_application_discovery_service.types.time_stamp
 
         out["import_completion_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["importCompletionTime"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportTask:
         import capo_application_discovery_service.types.time_stamp
 
         out["import_deleted_time"] = (
-            capo_application_discovery_service.types.time_stamp.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.time_stamp._deserialize_aws_json_1_1(
                 data["importDeletedTime"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> ImportTask:
         import capo_application_discovery_service.types.file_classification
 
         out["file_classification"] = (
-            capo_application_discovery_service.types.file_classification.deserialize_aws_json_1_1(
+            capo_application_discovery_service.types.file_classification._deserialize_aws_json_1_1(
                 data["fileClassification"]
             )
         )

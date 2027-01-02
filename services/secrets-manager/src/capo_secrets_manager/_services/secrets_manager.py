@@ -209,7 +209,7 @@ class SecretsManagerClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[SecretsManagerClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -296,7 +296,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateCrossAccountReplica")
         )
         input_: capo_secrets_manager.types.associate_cross_account_replica_request.AssociateCrossAccountReplicaRequest = {
@@ -376,11 +376,11 @@ class SecretsManagerClient:
         ) -> dict[str, Any]:
             import capo_secrets_manager.types.batch_get_secret_value_response
 
-            return capo_secrets_manager.types.batch_get_secret_value_response.redact_sensitive(
+            return capo_secrets_manager.types.batch_get_secret_value_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("BatchGetSecretValue", redact_output=_redact_output),
         )
@@ -473,7 +473,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelRotateSecret")
         )
         input_: capo_secrets_manager.types.cancel_rotate_secret_request.CancelRotateSecretRequest = {
@@ -580,11 +580,11 @@ class SecretsManagerClient:
         ) -> dict[str, Any]:
             import capo_secrets_manager.types.create_secret_request
 
-            return capo_secrets_manager.types.create_secret_request.redact_sensitive(
+            return capo_secrets_manager.types.create_secret_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateSecret", redact_input=_redact_input),
         )
@@ -664,7 +664,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePolicy")
         )
         input_: capo_secrets_manager.types.delete_resource_policy_request.DeleteResourcePolicyRequest = {
@@ -722,7 +722,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSecret")
         )
         input_: capo_secrets_manager.types.delete_secret_request.DeleteSecretRequest = {
@@ -773,7 +773,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeSecret")
         )
         input_: capo_secrets_manager.types.describe_secret_request.DescribeSecretRequest = {
@@ -829,7 +829,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateCrossAccountReplica")
         )
         input_: capo_secrets_manager.types.disassociate_cross_account_replica_request.DisassociateCrossAccountReplicaRequest = {
@@ -918,11 +918,11 @@ class SecretsManagerClient:
         ) -> dict[str, Any]:
             import capo_secrets_manager.types.get_random_password_response
 
-            return capo_secrets_manager.types.get_random_password_response.redact_sensitive(
+            return capo_secrets_manager.types.get_random_password_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetRandomPassword", redact_output=_redact_output),
         )
@@ -995,7 +995,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePolicy")
         )
         input_: capo_secrets_manager.types.get_resource_policy_request.GetResourcePolicyRequest = {
@@ -1066,12 +1066,12 @@ class SecretsManagerClient:
             import capo_secrets_manager.types.get_secret_value_response
 
             return (
-                capo_secrets_manager.types.get_secret_value_response.redact_sensitive(
+                capo_secrets_manager.types.get_secret_value_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetSecretValue", redact_output=_redact_output),
         )
@@ -1139,7 +1139,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListResourcePolicies")
         )
         input_: capo_secrets_manager.types.list_resource_policies_request.ListResourcePoliciesRequest = {
@@ -1245,7 +1245,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecrets")
         )
         input_: capo_secrets_manager.types.list_secrets_request.ListSecretsRequest = {}
@@ -1361,7 +1361,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSecretVersionIds")
         )
         input_: capo_secrets_manager.types.list_secret_version_ids_request.ListSecretVersionIdsRequest = {
@@ -1463,7 +1463,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePolicy")
         )
         input_: capo_secrets_manager.types.put_resource_policy_request.PutResourcePolicyRequest = {
@@ -1551,11 +1551,13 @@ class SecretsManagerClient:
         ) -> dict[str, Any]:
             import capo_secrets_manager.types.put_secret_value_request
 
-            return capo_secrets_manager.types.put_secret_value_request.redact_sensitive(
-                input_
+            return (
+                capo_secrets_manager.types.put_secret_value_request._redact_sensitive(
+                    input_
+                )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("PutSecretValue", redact_input=_redact_input),
         )
@@ -1617,7 +1619,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveRegionsFromReplication")
         )
         input_: capo_secrets_manager.types.remove_regions_from_replication_request.RemoveRegionsFromReplicationRequest = {
@@ -1678,7 +1680,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ReplicateSecretToRegions")
         )
         input_: capo_secrets_manager.types.replicate_secret_to_regions_request.ReplicateSecretToRegionsRequest = {
@@ -1735,7 +1737,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RestoreSecret")
         )
         input_: capo_secrets_manager.types.restore_secret_request.RestoreSecretRequest = {
@@ -1817,7 +1819,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RotateSecret")
         )
         input_: capo_secrets_manager.types.rotate_secret_request.RotateSecretRequest = {
@@ -1888,7 +1890,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopReplicationToReplica")
         )
         input_: capo_secrets_manager.types.stop_replication_to_replica_request.StopReplicationToReplicaRequest = {
@@ -1942,7 +1944,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_secrets_manager.types.tag_resource_request.TagResourceRequest = {
@@ -1997,7 +1999,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_secrets_manager.types.untag_resource_request.UntagResourceRequest = {
@@ -2095,11 +2097,11 @@ class SecretsManagerClient:
         ) -> dict[str, Any]:
             import capo_secrets_manager.types.update_secret_request
 
-            return capo_secrets_manager.types.update_secret_request.redact_sensitive(
+            return capo_secrets_manager.types.update_secret_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateSecret", redact_input=_redact_input),
         )
@@ -2186,7 +2188,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSecretVersionStage")
         )
         input_: capo_secrets_manager.types.update_secret_version_stage_request.UpdateSecretVersionStageRequest = {
@@ -2250,7 +2252,7 @@ class SecretsManagerClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ValidateResourcePolicy")
         )
         input_: capo_secrets_manager.types.validate_resource_policy_request.ValidateResourcePolicyRequest = {

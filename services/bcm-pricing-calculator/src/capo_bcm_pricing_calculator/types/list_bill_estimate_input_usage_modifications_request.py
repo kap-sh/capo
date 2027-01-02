@@ -27,7 +27,7 @@ class ListBillEstimateInputUsageModificationsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: ListBillEstimateInputUsageModificationsRequest,
 ) -> dict:
     out: dict = {}
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(
         import capo_bcm_pricing_calculator.types.list_usage_filters
 
         out["filters"] = (
-            capo_bcm_pricing_calculator.types.list_usage_filters.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.list_usage_filters._serialize_aws_json_1_0(
                 value["filters"]
             )
         )

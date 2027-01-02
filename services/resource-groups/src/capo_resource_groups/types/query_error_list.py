@@ -9,12 +9,12 @@ QueryErrorList: TypeAlias = list["capo_resource_groups.types.query_error.QueryEr
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> QueryErrorList:
+def _deserialize_json(data: list) -> QueryErrorList:
     import capo_resource_groups.types.query_error
 
     out: QueryErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_resource_groups.types.query_error.deserialize_json(item))
+        out.append(capo_resource_groups.types.query_error._deserialize_json(item))
     return out

@@ -27,11 +27,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InstanceNameRequiredException":
-            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException.from_cbor(
+            raise capo_codedeploy.errors.instance_name_required_exception.InstanceNameRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInstanceNameException":
-            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -87,7 +87,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.deregister_on_premises_instance_input.serialize_cbor(
+        capo_codedeploy.types.deregister_on_premises_instance_input._serialize_cbor(
             input_
         )
     )

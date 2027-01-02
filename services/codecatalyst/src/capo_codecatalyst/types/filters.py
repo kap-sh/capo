@@ -9,10 +9,10 @@ Filters: TypeAlias = list["capo_codecatalyst.types.filter.Filter"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filters) -> list:
+def _serialize_json(value: Filters) -> list:
     import capo_codecatalyst.types.filter
 
     out: list = []
     for item in value:
-        out.append(capo_codecatalyst.types.filter.serialize_json(item))
+        out.append(capo_codecatalyst.types.filter._serialize_json(item))
     return out

@@ -20,12 +20,12 @@ class UpdateRoutingProfileQueuesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateRoutingProfileQueuesRequest) -> dict:
+def _serialize_json(value: UpdateRoutingProfileQueuesRequest) -> dict:
     out: dict = {}
     import capo_connect.types.routing_profile_queue_config_list
 
     out["QueueConfigs"] = (
-        capo_connect.types.routing_profile_queue_config_list.serialize_json(
+        capo_connect.types.routing_profile_queue_config_list._serialize_json(
             value["queue_configs"]
         )
     )

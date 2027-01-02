@@ -14,7 +14,7 @@ class EmailAddressConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressConfig) -> dict:
+def _serialize_json(value: EmailAddressConfig) -> dict:
     out: dict = {}
     out["EmailAddressId"] = value["email_address_id"]
     return out

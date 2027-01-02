@@ -14,7 +14,7 @@ class DomainResourceFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainResourceFilter) -> dict:
+def _serialize_json(value: DomainResourceFilter) -> dict:
     out: dict = {}
     if "arn" in value:
         out["Arn"] = value["arn"]

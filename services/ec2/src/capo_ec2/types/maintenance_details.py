@@ -25,7 +25,7 @@ class MaintenanceDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> MaintenanceDetails:
+def _deserialize_ec2_query(el: Element) -> MaintenanceDetails:
     out: MaintenanceDetails = {}  # type: ignore[typeddict-item]
     child_pending_maintenance = el.find("pendingMaintenance")
     if child_pending_maintenance is not None:
@@ -35,7 +35,7 @@ def deserialize_ec2_query(el: Element) -> MaintenanceDetails:
         import capo_ec2.types.millisecond_date_time
 
         out["maintenance_auto_applied_after"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_maintenance_auto_applied_after
             )
         )
@@ -44,7 +44,7 @@ def deserialize_ec2_query(el: Element) -> MaintenanceDetails:
         import capo_ec2.types.millisecond_date_time
 
         out["last_maintenance_applied"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_last_maintenance_applied
             )
         )

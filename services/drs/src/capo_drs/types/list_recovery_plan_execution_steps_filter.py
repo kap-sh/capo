@@ -16,7 +16,7 @@ class ListRecoveryPlanExecutionStepsFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRecoveryPlanExecutionStepsFilter) -> dict:
+def _serialize_json(value: ListRecoveryPlanExecutionStepsFilter) -> dict:
     out: dict = {}
     if "status" in value:
         out["status"] = value["status"]

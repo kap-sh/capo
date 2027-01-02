@@ -32,12 +32,12 @@ BatchJobDefinition: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchJobDefinition:
+def _deserialize_json(data: dict) -> BatchJobDefinition:
     if data.get("fileBatchJobDefinition") is not None:
         import capo_m2.types.file_batch_job_definition
 
         return {
-            "fileBatchJobDefinition": capo_m2.types.file_batch_job_definition.deserialize_json(
+            "fileBatchJobDefinition": capo_m2.types.file_batch_job_definition._deserialize_json(
                 data["fileBatchJobDefinition"]
             )
         }
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> BatchJobDefinition:
         import capo_m2.types.script_batch_job_definition
 
         return {
-            "scriptBatchJobDefinition": capo_m2.types.script_batch_job_definition.deserialize_json(
+            "scriptBatchJobDefinition": capo_m2.types.script_batch_job_definition._deserialize_json(
                 data["scriptBatchJobDefinition"]
             )
         }

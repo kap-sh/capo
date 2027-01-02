@@ -11,19 +11,21 @@ ContactAttributeFilterGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeFilterGroups) -> list:
+def _serialize_json(value: ContactAttributeFilterGroups) -> list:
     import capo_sesv2.types.contact_attribute_filter_group
 
     out: list = []
     for item in value:
-        out.append(capo_sesv2.types.contact_attribute_filter_group.serialize_json(item))
+        out.append(
+            capo_sesv2.types.contact_attribute_filter_group._serialize_json(item)
+        )
     return out
 
 
-def redact_sensitive(value: ContactAttributeFilterGroups) -> list[Any]:
+def _redact_sensitive(value: ContactAttributeFilterGroups) -> list[Any]:
     import capo_sesv2.types.contact_attribute_filter_group
 
     return [
-        capo_sesv2.types.contact_attribute_filter_group.redact_sensitive(item)
+        capo_sesv2.types.contact_attribute_filter_group._redact_sensitive(item)
         for item in value
     ]

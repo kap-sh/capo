@@ -18,24 +18,24 @@ class ObjectEncryption(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectEncryption, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectEncryption, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "ssekms" in value:
         import capo_s3_control.types.s3_update_object_encryption_ssekms
 
-        capo_s3_control.types.s3_update_object_encryption_ssekms.serialize_xml(
+        capo_s3_control.types.s3_update_object_encryption_ssekms._serialize_xml(
             value["ssekms"], el, "SSE-KMS"
         )
 
 
-def deserialize_xml(el: Element) -> ObjectEncryption:
+def _deserialize_xml(el: Element) -> ObjectEncryption:
     out: ObjectEncryption = {}  # type: ignore[typeddict-item]
     child_ssekms = el.find("SSE-KMS")
     if child_ssekms is not None:
         import capo_s3_control.types.s3_update_object_encryption_ssekms
 
         out["ssekms"] = (
-            capo_s3_control.types.s3_update_object_encryption_ssekms.deserialize_xml(
+            capo_s3_control.types.s3_update_object_encryption_ssekms._deserialize_xml(
                 child_ssekms
             )
         )

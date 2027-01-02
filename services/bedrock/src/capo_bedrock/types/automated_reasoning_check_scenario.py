@@ -16,26 +16,26 @@ class AutomatedReasoningCheckScenario(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningCheckScenario:
+def _deserialize_json(data: dict) -> AutomatedReasoningCheckScenario:
     out: AutomatedReasoningCheckScenario = {}  # type: ignore[typeddict-item]
     if data.get("statements") is not None:
         import capo_bedrock.types.automated_reasoning_logic_statement_list
 
         out["statements"] = (
-            capo_bedrock.types.automated_reasoning_logic_statement_list.deserialize_json(
+            capo_bedrock.types.automated_reasoning_logic_statement_list._deserialize_json(
                 data["statements"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningCheckScenario) -> dict[str, Any]:
+def _redact_sensitive(value: AutomatedReasoningCheckScenario) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "statements" in value:
         import capo_bedrock.types.automated_reasoning_logic_statement_list
 
         out["statements"] = (
-            capo_bedrock.types.automated_reasoning_logic_statement_list.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_logic_statement_list._redact_sensitive(
                 value["statements"]
             )
         )

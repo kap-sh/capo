@@ -296,7 +296,7 @@ class AutonomousDatabase(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
     out: AutonomousDatabase = {}  # type: ignore[typeddict-item]
     if data.get("autonomousDatabaseId") is not None:
         out["autonomous_database_id"] = data["autonomousDatabaseId"]
@@ -320,7 +320,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.autonomous_database_resource_status
 
         out["status"] = (
-            capo_odb.types.autonomous_database_resource_status.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_resource_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -329,7 +329,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
     if data.get("databaseType") is not None:
         import capo_odb.types.database_type
 
-        out["database_type"] = capo_odb.types.database_type.deserialize_aws_json_1_0(
+        out["database_type"] = capo_odb.types.database_type._deserialize_aws_json_1_0(
             data["databaseType"]
         )
     if data.get("dbVersion") is not None:
@@ -337,7 +337,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
     if data.get("dbWorkload") is not None:
         import capo_odb.types.db_workload
 
-        out["db_workload"] = capo_odb.types.db_workload.deserialize_aws_json_1_0(
+        out["db_workload"] = capo_odb.types.db_workload._deserialize_aws_json_1_0(
             data["dbWorkload"]
         )
     if data.get("characterSet") is not None:
@@ -348,27 +348,27 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.database_edition
 
         out["database_edition"] = (
-            capo_odb.types.database_edition.deserialize_aws_json_1_0(
+            capo_odb.types.database_edition._deserialize_aws_json_1_0(
                 data["databaseEdition"]
             )
         )
     if data.get("licenseModel") is not None:
         import capo_odb.types.license_model
 
-        out["license_model"] = capo_odb.types.license_model.deserialize_aws_json_1_0(
+        out["license_model"] = capo_odb.types.license_model._deserialize_aws_json_1_0(
             data["licenseModel"]
         )
     if data.get("openMode") is not None:
         import capo_odb.types.open_mode
 
-        out["open_mode"] = capo_odb.types.open_mode.deserialize_aws_json_1_0(
+        out["open_mode"] = capo_odb.types.open_mode._deserialize_aws_json_1_0(
             data["openMode"]
         )
     if data.get("permissionLevel") is not None:
         import capo_odb.types.permission_level
 
         out["permission_level"] = (
-            capo_odb.types.permission_level.deserialize_aws_json_1_0(
+            capo_odb.types.permission_level._deserialize_aws_json_1_0(
                 data["permissionLevel"]
             )
         )
@@ -378,7 +378,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.autonomous_maintenance_schedule_type
 
         out["autonomous_maintenance_schedule_type"] = (
-            capo_odb.types.autonomous_maintenance_schedule_type.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_maintenance_schedule_type._deserialize_aws_json_1_0(
                 data["autonomousMaintenanceScheduleType"]
             )
         )
@@ -386,7 +386,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.net_services_architecture
 
         out["net_services_architecture"] = (
-            capo_odb.types.net_services_architecture.deserialize_aws_json_1_0(
+            capo_odb.types.net_services_architecture._deserialize_aws_json_1_0(
                 data["netServicesArchitecture"]
             )
         )
@@ -394,7 +394,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.string_list
 
         out["available_upgrade_versions"] = (
-            capo_odb.types.string_list.deserialize_aws_json_1_0(
+            capo_odb.types.string_list._deserialize_aws_json_1_0(
                 data["availableUpgradeVersions"]
             )
         )
@@ -404,7 +404,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.autonomous_database_connection_strings
 
         out["connection_string_details"] = (
-            capo_odb.types.autonomous_database_connection_strings.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_connection_strings._deserialize_aws_json_1_0(
                 data["connectionStringDetails"]
             )
         )
@@ -416,7 +416,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.customer_contacts
 
         out["customer_contacts"] = (
-            capo_odb.types.customer_contacts.deserialize_aws_json_1_0(
+            capo_odb.types.customer_contacts._deserialize_aws_json_1_0(
                 data["customerContacts"]
             )
         )
@@ -424,7 +424,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.autonomous_database_apex
 
         out["apex_details"] = (
-            capo_odb.types.autonomous_database_apex.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_apex._deserialize_aws_json_1_0(
                 data["apexDetails"]
             )
         )
@@ -432,7 +432,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.database_standby_summary
 
         out["standby_db"] = (
-            capo_odb.types.database_standby_summary.deserialize_aws_json_1_0(
+            capo_odb.types.database_standby_summary._deserialize_aws_json_1_0(
                 data["standbyDb"]
             )
         )
@@ -440,7 +440,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.database_standby_summary
 
         out["local_standby_db"] = (
-            capo_odb.types.database_standby_summary.deserialize_aws_json_1_0(
+            capo_odb.types.database_standby_summary._deserialize_aws_json_1_0(
                 data["localStandbyDb"]
             )
         )
@@ -448,7 +448,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.data_safe_status
 
         out["data_safe_status"] = (
-            capo_odb.types.data_safe_status.deserialize_aws_json_1_0(
+            capo_odb.types.data_safe_status._deserialize_aws_json_1_0(
                 data["dataSafeStatus"]
             )
         )
@@ -456,7 +456,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.database_management_status
 
         out["database_management_status"] = (
-            capo_odb.types.database_management_status.deserialize_aws_json_1_0(
+            capo_odb.types.database_management_status._deserialize_aws_json_1_0(
                 data["databaseManagementStatus"]
             )
         )
@@ -464,7 +464,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.operations_insights_status
 
         out["operations_insights_status"] = (
-            capo_odb.types.operations_insights_status.deserialize_aws_json_1_0(
+            capo_odb.types.operations_insights_status._deserialize_aws_json_1_0(
                 data["operationsInsightsStatus"]
             )
         )
@@ -478,7 +478,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.autonomous_database_connection_urls
 
         out["connection_urls"] = (
-            capo_odb.types.autonomous_database_connection_urls.deserialize_aws_json_1_0(
+            capo_odb.types.autonomous_database_connection_urls._deserialize_aws_json_1_0(
                 data["connectionUrls"]
             )
         )
@@ -486,7 +486,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.database_tool_list
 
         out["db_tools_details"] = (
-            capo_odb.types.database_tool_list.deserialize_aws_json_1_0(
+            capo_odb.types.database_tool_list._deserialize_aws_json_1_0(
                 data["dbToolsDetails"]
             )
         )
@@ -494,7 +494,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.scheduled_operation_details_list
 
         out["scheduled_operations"] = (
-            capo_odb.types.scheduled_operation_details_list.deserialize_aws_json_1_0(
+            capo_odb.types.scheduled_operation_details_list._deserialize_aws_json_1_0(
                 data["scheduledOperations"]
             )
         )
@@ -505,7 +505,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
     if data.get("computeModel") is not None:
         import capo_odb.types.compute_model
 
-        out["compute_model"] = capo_odb.types.compute_model.deserialize_aws_json_1_0(
+        out["compute_model"] = capo_odb.types.compute_model._deserialize_aws_json_1_0(
             data["computeModel"]
         )
     if data.get("cpuCoreCount") is not None:
@@ -518,7 +518,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.integer_list
 
         out["provisionable_cpus"] = (
-            capo_odb.types.integer_list.deserialize_aws_json_1_0(
+            capo_odb.types.integer_list._deserialize_aws_json_1_0(
                 data["provisionableCpus"]
             )
         )
@@ -557,14 +557,14 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
     if data.get("allowlistedIps") is not None:
         import capo_odb.types.string_list
 
-        out["allowlisted_ips"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["allowlisted_ips"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["allowlistedIps"]
         )
     if data.get("standbyAllowlistedIps") is not None:
         import capo_odb.types.string_list
 
         out["standby_allowlisted_ips"] = (
-            capo_odb.types.string_list.deserialize_aws_json_1_0(
+            capo_odb.types.string_list._deserialize_aws_json_1_0(
                 data["standbyAllowlistedIps"]
             )
         )
@@ -572,7 +572,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.standby_allowlisted_ips_source
 
         out["standby_allowlisted_ips_source"] = (
-            capo_odb.types.standby_allowlisted_ips_source.deserialize_aws_json_1_0(
+            capo_odb.types.standby_allowlisted_ips_source._deserialize_aws_json_1_0(
                 data["standbyAllowlistedIpsSource"]
             )
         )
@@ -584,20 +584,20 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.disaster_recovery_type
 
         out["local_disaster_recovery_type"] = (
-            capo_odb.types.disaster_recovery_type.deserialize_aws_json_1_0(
+            capo_odb.types.disaster_recovery_type._deserialize_aws_json_1_0(
                 data["localDisasterRecoveryType"]
             )
         )
     if data.get("role") is not None:
         import capo_odb.types.data_guard_role
 
-        out["role"] = capo_odb.types.data_guard_role.deserialize_aws_json_1_0(
+        out["role"] = capo_odb.types.data_guard_role._deserialize_aws_json_1_0(
             data["role"]
         )
     if data.get("peerDbIds") is not None:
         import capo_odb.types.string_list
 
-        out["peer_db_ids"] = capo_odb.types.string_list.deserialize_aws_json_1_0(
+        out["peer_db_ids"] = capo_odb.types.string_list._deserialize_aws_json_1_0(
             data["peerDbIds"]
         )
     if data.get("failedDataRecoveryInSeconds") is not None:
@@ -610,7 +610,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.disaster_recovery_configuration
 
         out["remote_disaster_recovery_configuration"] = (
-            capo_odb.types.disaster_recovery_configuration.deserialize_aws_json_1_0(
+            capo_odb.types.disaster_recovery_configuration._deserialize_aws_json_1_0(
                 data["remoteDisasterRecoveryConfiguration"]
             )
         )
@@ -620,7 +620,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.refreshable_mode
 
         out["refreshable_mode"] = (
-            capo_odb.types.refreshable_mode.deserialize_aws_json_1_0(
+            capo_odb.types.refreshable_mode._deserialize_aws_json_1_0(
                 data["refreshableMode"]
             )
         )
@@ -628,7 +628,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.refreshable_status
 
         out["refreshable_status"] = (
-            capo_odb.types.refreshable_status.deserialize_aws_json_1_0(
+            capo_odb.types.refreshable_status._deserialize_aws_json_1_0(
                 data["refreshableStatus"]
             )
         )
@@ -642,7 +642,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.integer_list
 
         out["clone_table_space_list"] = (
-            capo_odb.types.integer_list.deserialize_aws_json_1_0(
+            capo_odb.types.integer_list._deserialize_aws_json_1_0(
                 data["cloneTableSpaceList"]
             )
         )
@@ -652,7 +652,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.long_term_backup_schedule
 
         out["long_term_backup_schedule"] = (
-            capo_odb.types.long_term_backup_schedule.deserialize_aws_json_1_0(
+            capo_odb.types.long_term_backup_schedule._deserialize_aws_json_1_0(
                 data["longTermBackupSchedule"]
             )
         )
@@ -666,7 +666,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.resource_pool_summary
 
         out["resource_pool_summary"] = (
-            capo_odb.types.resource_pool_summary.deserialize_aws_json_1_0(
+            capo_odb.types.resource_pool_summary._deserialize_aws_json_1_0(
                 data["resourcePoolSummary"]
             )
         )
@@ -674,7 +674,7 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.encryption_summary
 
         out["encryption_summary"] = (
-            capo_odb.types.encryption_summary.deserialize_aws_json_1_0(
+            capo_odb.types.encryption_summary._deserialize_aws_json_1_0(
                 data["encryptionSummary"]
             )
         )
@@ -794,19 +794,19 @@ def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabase:
         import capo_odb.types.admin_password_source_summary
 
         out["admin_password_source_summary"] = (
-            capo_odb.types.admin_password_source_summary.deserialize_aws_json_1_0(
+            capo_odb.types.admin_password_source_summary._deserialize_aws_json_1_0(
                 data["adminPasswordSourceSummary"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutonomousDatabase) -> dict[str, Any]:
+def _redact_sensitive(value: AutonomousDatabase) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_contacts" in value:
         import capo_odb.types.customer_contacts
 
-        out["customer_contacts"] = capo_odb.types.customer_contacts.redact_sensitive(
+        out["customer_contacts"] = capo_odb.types.customer_contacts._redact_sensitive(
             value["customer_contacts"]
         )
     return out

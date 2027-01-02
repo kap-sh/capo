@@ -11,7 +11,7 @@ AutomatedReasoningPolicyGeneratedTestCaseList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AutomatedReasoningPolicyGeneratedTestCaseList:
+def _deserialize_json(data: list) -> AutomatedReasoningPolicyGeneratedTestCaseList:
     import capo_bedrock.types.automated_reasoning_policy_generated_test_case
 
     out: AutomatedReasoningPolicyGeneratedTestCaseList = []
@@ -19,18 +19,20 @@ def deserialize_json(data: list) -> AutomatedReasoningPolicyGeneratedTestCaseLis
         if item is None:
             continue
         out.append(
-            capo_bedrock.types.automated_reasoning_policy_generated_test_case.deserialize_json(
+            capo_bedrock.types.automated_reasoning_policy_generated_test_case._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyGeneratedTestCaseList) -> list[Any]:
+def _redact_sensitive(
+    value: AutomatedReasoningPolicyGeneratedTestCaseList,
+) -> list[Any]:
     import capo_bedrock.types.automated_reasoning_policy_generated_test_case
 
     return [
-        capo_bedrock.types.automated_reasoning_policy_generated_test_case.redact_sensitive(
+        capo_bedrock.types.automated_reasoning_policy_generated_test_case._redact_sensitive(
             item
         )
         for item in value

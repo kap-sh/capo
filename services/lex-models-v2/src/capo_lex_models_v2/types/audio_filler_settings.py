@@ -34,13 +34,13 @@ class AudioFillerSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioFillerSettings) -> dict:
+def _serialize_json(value: AudioFillerSettings) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "audio_type" in value:
         import capo_lex_models_v2.types.audio_filler_type
 
-        out["audioType"] = capo_lex_models_v2.types.audio_filler_type.serialize_json(
+        out["audioType"] = capo_lex_models_v2.types.audio_filler_type._serialize_json(
             value["audio_type"]
         )
     if "start_delay_in_milliseconds" in value:
@@ -56,7 +56,7 @@ def serialize_json(value: AudioFillerSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AudioFillerSettings:
+def _deserialize_json(data: dict) -> AudioFillerSettings:
     out: AudioFillerSettings = {}  # type: ignore[typeddict-item]
     if data.get("enabled") is not None:
         out["enabled"] = data["enabled"]
@@ -65,8 +65,10 @@ def deserialize_json(data: dict) -> AudioFillerSettings:
     if data.get("audioType") is not None:
         import capo_lex_models_v2.types.audio_filler_type
 
-        out["audio_type"] = capo_lex_models_v2.types.audio_filler_type.deserialize_json(
-            data["audioType"]
+        out["audio_type"] = (
+            capo_lex_models_v2.types.audio_filler_type._deserialize_json(
+                data["audioType"]
+            )
         )
     if data.get("startDelayInMilliseconds") is not None:
         out["start_delay_in_milliseconds"] = data["startDelayInMilliseconds"]

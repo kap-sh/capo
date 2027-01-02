@@ -16,13 +16,13 @@ class DescribeAllManagedProductsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeAllManagedProductsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeAllManagedProductsResponse:
     out: DescribeAllManagedProductsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ManagedProducts") is not None:
         import capo_wafv2.types.managed_product_descriptors
 
         out["managed_products"] = (
-            capo_wafv2.types.managed_product_descriptors.deserialize_aws_json_1_1(
+            capo_wafv2.types.managed_product_descriptors._deserialize_aws_json_1_1(
                 data["ManagedProducts"]
             )
         )

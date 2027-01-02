@@ -22,12 +22,12 @@ class ListAppInstanceUserEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListAppInstanceUserEndpointsRequest) -> dict:
+def _serialize_json(value: ListAppInstanceUserEndpointsRequest) -> dict:
     out: dict = {}
     return out
 
 
-def redact_sensitive(value: ListAppInstanceUserEndpointsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: ListAppInstanceUserEndpointsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "app_instance_user_arn" in value:
         out["app_instance_user_arn"] = "*** Sensitive Data Redacted ***"

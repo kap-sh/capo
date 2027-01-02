@@ -8,6 +8,6 @@ class DeletePluginResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletePluginResponse:
+def _deserialize_json(data: dict) -> DeletePluginResponse:
     out: DeletePluginResponse = {}  # type: ignore[typeddict-item]
     return out

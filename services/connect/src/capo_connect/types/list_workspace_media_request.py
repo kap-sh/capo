@@ -17,6 +17,6 @@ class ListWorkspaceMediaRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListWorkspaceMediaRequest) -> dict:
+def _serialize_json(value: ListWorkspaceMediaRequest) -> dict:
     out: dict = {}
     return out

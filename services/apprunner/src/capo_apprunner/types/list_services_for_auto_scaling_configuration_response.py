@@ -17,7 +17,7 @@ class ListServicesForAutoScalingConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListServicesForAutoScalingConfigurationResponse:
     out: ListServicesForAutoScalingConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(
         import capo_apprunner.types.service_arn_list
 
         out["service_arn_list"] = (
-            capo_apprunner.types.service_arn_list.deserialize_aws_json_1_0(
+            capo_apprunner.types.service_arn_list._deserialize_aws_json_1_0(
                 data["ServiceArnList"]
             )
         )

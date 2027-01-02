@@ -11,7 +11,7 @@ ResiliencyGroupAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResiliencyGroupAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> ResiliencyGroupAssociationList:
     import capo_direct_connect.types.resiliency_group_association
 
     out: ResiliencyGroupAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ResiliencyGroupAssociationList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.resiliency_group_association.deserialize_aws_json_1_1(
+            capo_direct_connect.types.resiliency_group_association._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> ResiliencyGroupAssociationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResiliencyGroupAssociationList:
+def _deserialize_cbor(data: list) -> ResiliencyGroupAssociationList:
     import capo_direct_connect.types.resiliency_group_association
 
     out: ResiliencyGroupAssociationList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ResiliencyGroupAssociationList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.resiliency_group_association.deserialize_cbor(
+            capo_direct_connect.types.resiliency_group_association._deserialize_cbor(
                 item
             )
         )

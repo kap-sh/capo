@@ -21,13 +21,13 @@ class PurchaseOrderDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PurchaseOrderDataSource) -> dict:
+def _serialize_aws_json_1_0(value: PurchaseOrderDataSource) -> dict:
     out: dict = {}
     if "einvoice_delivery_document_type" in value:
         import capo_invoicing.types.einvoice_delivery_document_type
 
         out["EinvoiceDeliveryDocumentType"] = (
-            capo_invoicing.types.einvoice_delivery_document_type.serialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_document_type._serialize_aws_json_1_0(
                 value["einvoice_delivery_document_type"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_0(value: PurchaseOrderDataSource) -> dict:
         import capo_invoicing.types.purchase_order_data_source_type
 
         out["PurchaseOrderDataSourceType"] = (
-            capo_invoicing.types.purchase_order_data_source_type.serialize_aws_json_1_0(
+            capo_invoicing.types.purchase_order_data_source_type._serialize_aws_json_1_0(
                 value["purchase_order_data_source_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> PurchaseOrderDataSource:
+def _deserialize_aws_json_1_0(data: dict) -> PurchaseOrderDataSource:
     out: PurchaseOrderDataSource = {}  # type: ignore[typeddict-item]
     if data.get("EinvoiceDeliveryDocumentType") is not None:
         import capo_invoicing.types.einvoice_delivery_document_type
 
         out["einvoice_delivery_document_type"] = (
-            capo_invoicing.types.einvoice_delivery_document_type.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_document_type._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryDocumentType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> PurchaseOrderDataSource:
         import capo_invoicing.types.purchase_order_data_source_type
 
         out["purchase_order_data_source_type"] = (
-            capo_invoicing.types.purchase_order_data_source_type.deserialize_aws_json_1_0(
+            capo_invoicing.types.purchase_order_data_source_type._deserialize_aws_json_1_0(
                 data["PurchaseOrderDataSourceType"]
             )
         )

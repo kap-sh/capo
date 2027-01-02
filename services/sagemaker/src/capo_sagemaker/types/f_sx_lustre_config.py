@@ -21,7 +21,7 @@ class FSxLustreConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: FSxLustreConfig) -> dict:
+def _serialize_aws_json_1_1(value: FSxLustreConfig) -> dict:
     out: dict = {}
     if "size_in_gi_b" in value:
         out["SizeInGiB"] = value["size_in_gi_b"]
@@ -30,7 +30,7 @@ def serialize_aws_json_1_1(value: FSxLustreConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FSxLustreConfig:
+def _deserialize_aws_json_1_1(data: dict) -> FSxLustreConfig:
     out: FSxLustreConfig = {}  # type: ignore[typeddict-item]
     if data.get("SizeInGiB") is not None:
         out["size_in_gi_b"] = data["SizeInGiB"]

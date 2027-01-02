@@ -11,20 +11,20 @@ AggregatableFieldList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AggregatableFieldList) -> list:
+def _serialize_aws_json_1_0(value: AggregatableFieldList) -> list:
     import capo_partnercentral_selling.types.aggregatable_field
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.aggregatable_field.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aggregatable_field._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> AggregatableFieldList:
+def _deserialize_aws_json_1_0(data: list) -> AggregatableFieldList:
     import capo_partnercentral_selling.types.aggregatable_field
 
     out: AggregatableFieldList = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> AggregatableFieldList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.aggregatable_field.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aggregatable_field._deserialize_aws_json_1_0(
                 item
             )
         )

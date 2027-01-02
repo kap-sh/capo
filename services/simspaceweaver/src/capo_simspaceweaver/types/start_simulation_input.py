@@ -38,7 +38,7 @@ class StartSimulationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartSimulationInput) -> dict:
+def _serialize_json(value: StartSimulationInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -49,7 +49,7 @@ def serialize_json(value: StartSimulationInput) -> dict:
     if "schema_s3_location" in value:
         import capo_simspaceweaver.types.s3_location
 
-        out["SchemaS3Location"] = capo_simspaceweaver.types.s3_location.serialize_json(
+        out["SchemaS3Location"] = capo_simspaceweaver.types.s3_location._serialize_json(
             value["schema_s3_location"]
         )
     if "maximum_duration" in value:
@@ -57,19 +57,19 @@ def serialize_json(value: StartSimulationInput) -> dict:
     if "tags" in value:
         import capo_simspaceweaver.types.tag_map
 
-        out["Tags"] = capo_simspaceweaver.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_simspaceweaver.types.tag_map._serialize_json(value["tags"])
     if "snapshot_s3_location" in value:
         import capo_simspaceweaver.types.s3_location
 
         out["SnapshotS3Location"] = (
-            capo_simspaceweaver.types.s3_location.serialize_json(
+            capo_simspaceweaver.types.s3_location._serialize_json(
                 value["snapshot_s3_location"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartSimulationInput) -> dict[str, Any]:
+def _redact_sensitive(value: StartSimulationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_token" in value:
         out["client_token"] = "*** Sensitive Data Redacted ***"

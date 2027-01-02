@@ -74,7 +74,7 @@ class PipeTargetParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PipeTargetParameters) -> dict:
+def _serialize_json(value: PipeTargetParameters) -> dict:
     out: dict = {}
     if "input_template" in value:
         out["InputTemplate"] = value["input_template"]
@@ -82,7 +82,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_lambda_function_parameters
 
         out["LambdaFunctionParameters"] = (
-            capo_pipes.types.pipe_target_lambda_function_parameters.serialize_json(
+            capo_pipes.types.pipe_target_lambda_function_parameters._serialize_json(
                 value["lambda_function_parameters"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_state_machine_parameters
 
         out["StepFunctionStateMachineParameters"] = (
-            capo_pipes.types.pipe_target_state_machine_parameters.serialize_json(
+            capo_pipes.types.pipe_target_state_machine_parameters._serialize_json(
                 value["step_function_state_machine_parameters"]
             )
         )
@@ -98,7 +98,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_kinesis_stream_parameters
 
         out["KinesisStreamParameters"] = (
-            capo_pipes.types.pipe_target_kinesis_stream_parameters.serialize_json(
+            capo_pipes.types.pipe_target_kinesis_stream_parameters._serialize_json(
                 value["kinesis_stream_parameters"]
             )
         )
@@ -106,7 +106,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_ecs_task_parameters
 
         out["EcsTaskParameters"] = (
-            capo_pipes.types.pipe_target_ecs_task_parameters.serialize_json(
+            capo_pipes.types.pipe_target_ecs_task_parameters._serialize_json(
                 value["ecs_task_parameters"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_batch_job_parameters
 
         out["BatchJobParameters"] = (
-            capo_pipes.types.pipe_target_batch_job_parameters.serialize_json(
+            capo_pipes.types.pipe_target_batch_job_parameters._serialize_json(
                 value["batch_job_parameters"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_sqs_queue_parameters
 
         out["SqsQueueParameters"] = (
-            capo_pipes.types.pipe_target_sqs_queue_parameters.serialize_json(
+            capo_pipes.types.pipe_target_sqs_queue_parameters._serialize_json(
                 value["sqs_queue_parameters"]
             )
         )
@@ -130,7 +130,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_http_parameters
 
         out["HttpParameters"] = (
-            capo_pipes.types.pipe_target_http_parameters.serialize_json(
+            capo_pipes.types.pipe_target_http_parameters._serialize_json(
                 value["http_parameters"]
             )
         )
@@ -138,7 +138,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_redshift_data_parameters
 
         out["RedshiftDataParameters"] = (
-            capo_pipes.types.pipe_target_redshift_data_parameters.serialize_json(
+            capo_pipes.types.pipe_target_redshift_data_parameters._serialize_json(
                 value["redshift_data_parameters"]
             )
         )
@@ -146,7 +146,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_sage_maker_pipeline_parameters
 
         out["SageMakerPipelineParameters"] = (
-            capo_pipes.types.pipe_target_sage_maker_pipeline_parameters.serialize_json(
+            capo_pipes.types.pipe_target_sage_maker_pipeline_parameters._serialize_json(
                 value["sage_maker_pipeline_parameters"]
             )
         )
@@ -154,7 +154,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_event_bridge_event_bus_parameters
 
         out["EventBridgeEventBusParameters"] = (
-            capo_pipes.types.pipe_target_event_bridge_event_bus_parameters.serialize_json(
+            capo_pipes.types.pipe_target_event_bridge_event_bus_parameters._serialize_json(
                 value["event_bridge_event_bus_parameters"]
             )
         )
@@ -162,7 +162,7 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_cloud_watch_logs_parameters
 
         out["CloudWatchLogsParameters"] = (
-            capo_pipes.types.pipe_target_cloud_watch_logs_parameters.serialize_json(
+            capo_pipes.types.pipe_target_cloud_watch_logs_parameters._serialize_json(
                 value["cloud_watch_logs_parameters"]
             )
         )
@@ -170,14 +170,14 @@ def serialize_json(value: PipeTargetParameters) -> dict:
         import capo_pipes.types.pipe_target_timestream_parameters
 
         out["TimestreamParameters"] = (
-            capo_pipes.types.pipe_target_timestream_parameters.serialize_json(
+            capo_pipes.types.pipe_target_timestream_parameters._serialize_json(
                 value["timestream_parameters"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> PipeTargetParameters:
+def _deserialize_json(data: dict) -> PipeTargetParameters:
     out: PipeTargetParameters = {}  # type: ignore[typeddict-item]
     if data.get("InputTemplate") is not None:
         out["input_template"] = data["InputTemplate"]
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_lambda_function_parameters
 
         out["lambda_function_parameters"] = (
-            capo_pipes.types.pipe_target_lambda_function_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_lambda_function_parameters._deserialize_json(
                 data["LambdaFunctionParameters"]
             )
         )
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_state_machine_parameters
 
         out["step_function_state_machine_parameters"] = (
-            capo_pipes.types.pipe_target_state_machine_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_state_machine_parameters._deserialize_json(
                 data["StepFunctionStateMachineParameters"]
             )
         )
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_kinesis_stream_parameters
 
         out["kinesis_stream_parameters"] = (
-            capo_pipes.types.pipe_target_kinesis_stream_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_kinesis_stream_parameters._deserialize_json(
                 data["KinesisStreamParameters"]
             )
         )
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_ecs_task_parameters
 
         out["ecs_task_parameters"] = (
-            capo_pipes.types.pipe_target_ecs_task_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_ecs_task_parameters._deserialize_json(
                 data["EcsTaskParameters"]
             )
         )
@@ -217,7 +217,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_batch_job_parameters
 
         out["batch_job_parameters"] = (
-            capo_pipes.types.pipe_target_batch_job_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_batch_job_parameters._deserialize_json(
                 data["BatchJobParameters"]
             )
         )
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_sqs_queue_parameters
 
         out["sqs_queue_parameters"] = (
-            capo_pipes.types.pipe_target_sqs_queue_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_sqs_queue_parameters._deserialize_json(
                 data["SqsQueueParameters"]
             )
         )
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_http_parameters
 
         out["http_parameters"] = (
-            capo_pipes.types.pipe_target_http_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_http_parameters._deserialize_json(
                 data["HttpParameters"]
             )
         )
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_redshift_data_parameters
 
         out["redshift_data_parameters"] = (
-            capo_pipes.types.pipe_target_redshift_data_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_redshift_data_parameters._deserialize_json(
                 data["RedshiftDataParameters"]
             )
         )
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_sage_maker_pipeline_parameters
 
         out["sage_maker_pipeline_parameters"] = (
-            capo_pipes.types.pipe_target_sage_maker_pipeline_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_sage_maker_pipeline_parameters._deserialize_json(
                 data["SageMakerPipelineParameters"]
             )
         )
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_event_bridge_event_bus_parameters
 
         out["event_bridge_event_bus_parameters"] = (
-            capo_pipes.types.pipe_target_event_bridge_event_bus_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_event_bridge_event_bus_parameters._deserialize_json(
                 data["EventBridgeEventBusParameters"]
             )
         )
@@ -265,7 +265,7 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_cloud_watch_logs_parameters
 
         out["cloud_watch_logs_parameters"] = (
-            capo_pipes.types.pipe_target_cloud_watch_logs_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_cloud_watch_logs_parameters._deserialize_json(
                 data["CloudWatchLogsParameters"]
             )
         )
@@ -273,14 +273,14 @@ def deserialize_json(data: dict) -> PipeTargetParameters:
         import capo_pipes.types.pipe_target_timestream_parameters
 
         out["timestream_parameters"] = (
-            capo_pipes.types.pipe_target_timestream_parameters.deserialize_json(
+            capo_pipes.types.pipe_target_timestream_parameters._deserialize_json(
                 data["TimestreamParameters"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
+def _redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_template" in value:
         out["input_template"] = "*** Sensitive Data Redacted ***"
@@ -288,7 +288,7 @@ def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_kinesis_stream_parameters
 
         out["kinesis_stream_parameters"] = (
-            capo_pipes.types.pipe_target_kinesis_stream_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_kinesis_stream_parameters._redact_sensitive(
                 value["kinesis_stream_parameters"]
             )
         )
@@ -296,7 +296,7 @@ def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_ecs_task_parameters
 
         out["ecs_task_parameters"] = (
-            capo_pipes.types.pipe_target_ecs_task_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_ecs_task_parameters._redact_sensitive(
                 value["ecs_task_parameters"]
             )
         )
@@ -304,7 +304,7 @@ def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_sqs_queue_parameters
 
         out["sqs_queue_parameters"] = (
-            capo_pipes.types.pipe_target_sqs_queue_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_sqs_queue_parameters._redact_sensitive(
                 value["sqs_queue_parameters"]
             )
         )
@@ -312,7 +312,7 @@ def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_http_parameters
 
         out["http_parameters"] = (
-            capo_pipes.types.pipe_target_http_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_http_parameters._redact_sensitive(
                 value["http_parameters"]
             )
         )
@@ -320,7 +320,7 @@ def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_redshift_data_parameters
 
         out["redshift_data_parameters"] = (
-            capo_pipes.types.pipe_target_redshift_data_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_redshift_data_parameters._redact_sensitive(
                 value["redshift_data_parameters"]
             )
         )
@@ -328,7 +328,7 @@ def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_sage_maker_pipeline_parameters
 
         out["sage_maker_pipeline_parameters"] = (
-            capo_pipes.types.pipe_target_sage_maker_pipeline_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_sage_maker_pipeline_parameters._redact_sensitive(
                 value["sage_maker_pipeline_parameters"]
             )
         )
@@ -336,7 +336,7 @@ def redact_sensitive(value: PipeTargetParameters) -> dict[str, Any]:
         import capo_pipes.types.pipe_target_event_bridge_event_bus_parameters
 
         out["event_bridge_event_bus_parameters"] = (
-            capo_pipes.types.pipe_target_event_bridge_event_bus_parameters.redact_sensitive(
+            capo_pipes.types.pipe_target_event_bridge_event_bus_parameters._redact_sensitive(
                 value["event_bridge_event_bus_parameters"]
             )
         )

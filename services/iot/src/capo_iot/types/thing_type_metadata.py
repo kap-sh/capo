@@ -20,7 +20,7 @@ class ThingTypeMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ThingTypeMetadata:
+def _deserialize_json(data: dict) -> ThingTypeMetadata:
     out: ThingTypeMetadata = {}  # type: ignore[typeddict-item]
     if data.get("deprecated") is not None:
         out["deprecated"] = data["deprecated"]
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> ThingTypeMetadata:
     if data.get("deprecationDate") is not None:
         import capo_iot.types.deprecation_date
 
-        out["deprecation_date"] = capo_iot.types.deprecation_date.deserialize_json(
+        out["deprecation_date"] = capo_iot.types.deprecation_date._deserialize_json(
             data["deprecationDate"]
         )
     if data.get("creationDate") is not None:
         import capo_iot.types.creation_date
 
-        out["creation_date"] = capo_iot.types.creation_date.deserialize_json(
+        out["creation_date"] = capo_iot.types.creation_date._deserialize_json(
             data["creationDate"]
         )
     return out

@@ -16,7 +16,7 @@ class RegisterPublisherOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> RegisterPublisherOutput:
+def _deserialize_query(el: Element) -> RegisterPublisherOutput:
     out: RegisterPublisherOutput = {}  # type: ignore[typeddict-item]
     child_publisher_id = el.find("PublisherId")
     if child_publisher_id is not None:

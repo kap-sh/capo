@@ -43,13 +43,13 @@ class NetworkFirewallPolicyDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
+def _deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
     out: NetworkFirewallPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("StatelessRuleGroups") is not None:
         import capo_fms.types.stateless_rule_group_list
 
         out["stateless_rule_groups"] = (
-            capo_fms.types.stateless_rule_group_list.deserialize_aws_json_1_1(
+            capo_fms.types.stateless_rule_group_list._deserialize_aws_json_1_1(
                 data["StatelessRuleGroups"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateless_default_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_action_list._deserialize_aws_json_1_1(
                 data["StatelessDefaultActions"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateless_fragment_default_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_action_list._deserialize_aws_json_1_1(
                 data["StatelessFragmentDefaultActions"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateless_custom_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_action_list._deserialize_aws_json_1_1(
                 data["StatelessCustomActions"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.stateful_rule_group_list
 
         out["stateful_rule_groups"] = (
-            capo_fms.types.stateful_rule_group_list.deserialize_aws_json_1_1(
+            capo_fms.types.stateful_rule_group_list._deserialize_aws_json_1_1(
                 data["StatefulRuleGroups"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateful_default_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_aws_json_1_1(
+            capo_fms.types.network_firewall_action_list._deserialize_aws_json_1_1(
                 data["StatefulDefaultActions"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.stateful_engine_options
 
         out["stateful_engine_options"] = (
-            capo_fms.types.stateful_engine_options.deserialize_aws_json_1_1(
+            capo_fms.types.stateful_engine_options._deserialize_aws_json_1_1(
                 data["StatefulEngineOptions"]
             )
         )
@@ -105,13 +105,13 @@ def deserialize_aws_json_1_1(data: dict) -> NetworkFirewallPolicyDescription:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
+def _deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
     out: NetworkFirewallPolicyDescription = {}  # type: ignore[typeddict-item]
     if data.get("StatelessRuleGroups") is not None:
         import capo_fms.types.stateless_rule_group_list
 
         out["stateless_rule_groups"] = (
-            capo_fms.types.stateless_rule_group_list.deserialize_cbor(
+            capo_fms.types.stateless_rule_group_list._deserialize_cbor(
                 data["StatelessRuleGroups"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateless_default_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_cbor(
+            capo_fms.types.network_firewall_action_list._deserialize_cbor(
                 data["StatelessDefaultActions"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateless_fragment_default_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_cbor(
+            capo_fms.types.network_firewall_action_list._deserialize_cbor(
                 data["StatelessFragmentDefaultActions"]
             )
         )
@@ -135,7 +135,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateless_custom_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_cbor(
+            capo_fms.types.network_firewall_action_list._deserialize_cbor(
                 data["StatelessCustomActions"]
             )
         )
@@ -143,7 +143,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.stateful_rule_group_list
 
         out["stateful_rule_groups"] = (
-            capo_fms.types.stateful_rule_group_list.deserialize_cbor(
+            capo_fms.types.stateful_rule_group_list._deserialize_cbor(
                 data["StatefulRuleGroups"]
             )
         )
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.network_firewall_action_list
 
         out["stateful_default_actions"] = (
-            capo_fms.types.network_firewall_action_list.deserialize_cbor(
+            capo_fms.types.network_firewall_action_list._deserialize_cbor(
                 data["StatefulDefaultActions"]
             )
         )
@@ -159,7 +159,7 @@ def deserialize_cbor(data: dict) -> NetworkFirewallPolicyDescription:
         import capo_fms.types.stateful_engine_options
 
         out["stateful_engine_options"] = (
-            capo_fms.types.stateful_engine_options.deserialize_cbor(
+            capo_fms.types.stateful_engine_options._deserialize_cbor(
                 data["StatefulEngineOptions"]
             )
         )

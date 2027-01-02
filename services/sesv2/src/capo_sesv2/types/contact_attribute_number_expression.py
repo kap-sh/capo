@@ -27,19 +27,23 @@ class ContactAttributeNumberExpression(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactAttributeNumberExpression) -> dict:
+def _serialize_json(value: ContactAttributeNumberExpression) -> dict:
     out: dict = {}
     out["AttributeName"] = value["attribute_name"]
     import capo_sesv2.types.contact_attribute_number_operator
 
-    out["Operator"] = capo_sesv2.types.contact_attribute_number_operator.serialize_json(
-        value["operator"]
+    out["Operator"] = (
+        capo_sesv2.types.contact_attribute_number_operator._serialize_json(
+            value["operator"]
+        )
     )
     if "values" in value:
         import capo_sesv2.types.contact_attribute_number_values
 
-        out["Values"] = capo_sesv2.types.contact_attribute_number_values.serialize_json(
-            value["values"]
+        out["Values"] = (
+            capo_sesv2.types.contact_attribute_number_values._serialize_json(
+                value["values"]
+            )
         )
     if "value" in value:
         out["Value"] = (
@@ -54,13 +58,13 @@ def serialize_json(value: ContactAttributeNumberExpression) -> dict:
     return out
 
 
-def redact_sensitive(value: ContactAttributeNumberExpression) -> dict[str, Any]:
+def _redact_sensitive(value: ContactAttributeNumberExpression) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "values" in value:
         import capo_sesv2.types.contact_attribute_number_values
 
         out["values"] = (
-            capo_sesv2.types.contact_attribute_number_values.redact_sensitive(
+            capo_sesv2.types.contact_attribute_number_values._redact_sensitive(
                 value["values"]
             )
         )

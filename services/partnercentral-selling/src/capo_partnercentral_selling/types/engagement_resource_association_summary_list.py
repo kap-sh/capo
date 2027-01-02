@@ -11,7 +11,7 @@ EngagementResourceAssociationSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> EngagementResourceAssociationSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> EngagementResourceAssociationSummaryList:
     import capo_partnercentral_selling.types.engagement_resource_association_summary
 
     out: EngagementResourceAssociationSummaryList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_0(data: list) -> EngagementResourceAssociationSummary
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.engagement_resource_association_summary.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_resource_association_summary._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EngagementResourceAssociationSummaryList) -> list[Any]:
+def _redact_sensitive(value: EngagementResourceAssociationSummaryList) -> list[Any]:
     import capo_partnercentral_selling.types.engagement_resource_association_summary
 
     return [
-        capo_partnercentral_selling.types.engagement_resource_association_summary.redact_sensitive(
+        capo_partnercentral_selling.types.engagement_resource_association_summary._redact_sensitive(
             item
         )
         for item in value

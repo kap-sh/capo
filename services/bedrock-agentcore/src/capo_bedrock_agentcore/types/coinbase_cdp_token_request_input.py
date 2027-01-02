@@ -33,12 +33,12 @@ class CoinbaseCdpTokenRequestInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CoinbaseCdpTokenRequestInput) -> dict:
+def _serialize_json(value: CoinbaseCdpTokenRequestInput) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.payment_http_method_type
 
     out["requestMethod"] = (
-        capo_bedrock_agentcore.types.payment_http_method_type.serialize_json(
+        capo_bedrock_agentcore.types.payment_http_method_type._serialize_json(
             value["request_method"]
         )
     )

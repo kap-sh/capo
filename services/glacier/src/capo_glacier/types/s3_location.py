@@ -35,7 +35,7 @@ class S3Location(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: S3Location) -> dict:
+def _serialize_json(value: S3Location) -> dict:
     out: dict = {}
     if "bucket_name" in value:
         out["BucketName"] = value["bucket_name"]
@@ -44,43 +44,43 @@ def serialize_json(value: S3Location) -> dict:
     if "encryption" in value:
         import capo_glacier.types.encryption
 
-        out["Encryption"] = capo_glacier.types.encryption.serialize_json(
+        out["Encryption"] = capo_glacier.types.encryption._serialize_json(
             value["encryption"]
         )
     if "canned_acl" in value:
         import capo_glacier.types.canned_acl
 
-        out["CannedACL"] = capo_glacier.types.canned_acl.serialize_json(
+        out["CannedACL"] = capo_glacier.types.canned_acl._serialize_json(
             value["canned_acl"]
         )
     if "access_control_list" in value:
         import capo_glacier.types.access_control_policy_list
 
         out["AccessControlList"] = (
-            capo_glacier.types.access_control_policy_list.serialize_json(
+            capo_glacier.types.access_control_policy_list._serialize_json(
                 value["access_control_list"]
             )
         )
     if "tagging" in value:
         import capo_glacier.types.hashmap
 
-        out["Tagging"] = capo_glacier.types.hashmap.serialize_json(value["tagging"])
+        out["Tagging"] = capo_glacier.types.hashmap._serialize_json(value["tagging"])
     if "user_metadata" in value:
         import capo_glacier.types.hashmap
 
-        out["UserMetadata"] = capo_glacier.types.hashmap.serialize_json(
+        out["UserMetadata"] = capo_glacier.types.hashmap._serialize_json(
             value["user_metadata"]
         )
     if "storage_class" in value:
         import capo_glacier.types.storage_class
 
-        out["StorageClass"] = capo_glacier.types.storage_class.serialize_json(
+        out["StorageClass"] = capo_glacier.types.storage_class._serialize_json(
             value["storage_class"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> S3Location:
+def _deserialize_json(data: dict) -> S3Location:
     out: S3Location = {}  # type: ignore[typeddict-item]
     if data.get("BucketName") is not None:
         out["bucket_name"] = data["BucketName"]
@@ -89,37 +89,37 @@ def deserialize_json(data: dict) -> S3Location:
     if data.get("Encryption") is not None:
         import capo_glacier.types.encryption
 
-        out["encryption"] = capo_glacier.types.encryption.deserialize_json(
+        out["encryption"] = capo_glacier.types.encryption._deserialize_json(
             data["Encryption"]
         )
     if data.get("CannedACL") is not None:
         import capo_glacier.types.canned_acl
 
-        out["canned_acl"] = capo_glacier.types.canned_acl.deserialize_json(
+        out["canned_acl"] = capo_glacier.types.canned_acl._deserialize_json(
             data["CannedACL"]
         )
     if data.get("AccessControlList") is not None:
         import capo_glacier.types.access_control_policy_list
 
         out["access_control_list"] = (
-            capo_glacier.types.access_control_policy_list.deserialize_json(
+            capo_glacier.types.access_control_policy_list._deserialize_json(
                 data["AccessControlList"]
             )
         )
     if data.get("Tagging") is not None:
         import capo_glacier.types.hashmap
 
-        out["tagging"] = capo_glacier.types.hashmap.deserialize_json(data["Tagging"])
+        out["tagging"] = capo_glacier.types.hashmap._deserialize_json(data["Tagging"])
     if data.get("UserMetadata") is not None:
         import capo_glacier.types.hashmap
 
-        out["user_metadata"] = capo_glacier.types.hashmap.deserialize_json(
+        out["user_metadata"] = capo_glacier.types.hashmap._deserialize_json(
             data["UserMetadata"]
         )
     if data.get("StorageClass") is not None:
         import capo_glacier.types.storage_class
 
-        out["storage_class"] = capo_glacier.types.storage_class.deserialize_json(
+        out["storage_class"] = capo_glacier.types.storage_class._deserialize_json(
             data["StorageClass"]
         )
     return out

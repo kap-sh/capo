@@ -21,7 +21,7 @@ class ToolsDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ToolsDefinition:
+def _deserialize_json(data: dict) -> ToolsDefinition:
     out: ToolsDefinition = {}  # type: ignore[typeddict-item]
     if data.get("protocolVersion") is not None:
         out["protocol_version"] = data["protocolVersion"]

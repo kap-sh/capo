@@ -10,9 +10,9 @@ SuppressionListImportAction: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressionListImportAction) -> str:
+def _serialize_json(value: SuppressionListImportAction) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SuppressionListImportAction:
+def _deserialize_json(data: str) -> SuppressionListImportAction:
     return cast(SuppressionListImportAction, data)

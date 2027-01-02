@@ -16,12 +16,12 @@ class GetDataLakeNamespaceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDataLakeNamespaceResponse:
+def _deserialize_json(data: dict) -> GetDataLakeNamespaceResponse:
     out: GetDataLakeNamespaceResponse = {}  # type: ignore[typeddict-item]
     if data.get("namespace") is not None:
         import capo_supplychain.types.data_lake_namespace
 
-        out["namespace"] = capo_supplychain.types.data_lake_namespace.deserialize_json(
+        out["namespace"] = capo_supplychain.types.data_lake_namespace._deserialize_json(
             data["namespace"]
         )
     else:

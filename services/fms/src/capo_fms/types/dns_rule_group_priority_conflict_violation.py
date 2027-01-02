@@ -30,7 +30,7 @@ class DnsRuleGroupPriorityConflictViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupPriorityConflictViolation:
+def _deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupPriorityConflictViolation:
     out: DnsRuleGroupPriorityConflictViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupPriorityConflictViolatio
         import capo_fms.types.dns_rule_group_priorities
 
         out["unavailable_priorities"] = (
-            capo_fms.types.dns_rule_group_priorities.deserialize_aws_json_1_1(
+            capo_fms.types.dns_rule_group_priorities._deserialize_aws_json_1_1(
                 data["UnavailablePriorities"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> DnsRuleGroupPriorityConflictViolatio
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DnsRuleGroupPriorityConflictViolation:
+def _deserialize_cbor(data: dict) -> DnsRuleGroupPriorityConflictViolation:
     out: DnsRuleGroupPriorityConflictViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -70,7 +70,7 @@ def deserialize_cbor(data: dict) -> DnsRuleGroupPriorityConflictViolation:
         import capo_fms.types.dns_rule_group_priorities
 
         out["unavailable_priorities"] = (
-            capo_fms.types.dns_rule_group_priorities.deserialize_cbor(
+            capo_fms.types.dns_rule_group_priorities._deserialize_cbor(
                 data["UnavailablePriorities"]
             )
         )

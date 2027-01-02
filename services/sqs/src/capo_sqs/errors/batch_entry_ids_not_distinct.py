@@ -16,7 +16,7 @@ class BatchEntryIdsNotDistinct_(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BatchEntryIdsNotDistinct_:
+def _deserialize_aws_json_1_0(data: dict) -> BatchEntryIdsNotDistinct_:
     out: BatchEntryIdsNotDistinct_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -46,7 +46,7 @@ class BatchEntryIdsNotDistinct(ServiceError):
         self.data = data
 
     @classmethod
-    def from_aws_json_1_0(
+    def _from_aws_json_1_0(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "BatchEntryIdsNotDistinct":
-        return cls(deserialize_aws_json_1_0(data), message, response=response)
+        return cls(_deserialize_aws_json_1_0(data), message, response=response)

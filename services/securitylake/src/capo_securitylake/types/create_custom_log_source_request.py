@@ -27,7 +27,7 @@ class CreateCustomLogSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateCustomLogSourceRequest) -> dict:
+def _serialize_json(value: CreateCustomLogSourceRequest) -> dict:
     out: dict = {}
     out["sourceName"] = value["source_name"]
     if "source_version" in value:
@@ -36,14 +36,14 @@ def serialize_json(value: CreateCustomLogSourceRequest) -> dict:
         import capo_securitylake.types.ocsf_event_class_list
 
         out["eventClasses"] = (
-            capo_securitylake.types.ocsf_event_class_list.serialize_json(
+            capo_securitylake.types.ocsf_event_class_list._serialize_json(
                 value["event_classes"]
             )
         )
     import capo_securitylake.types.custom_log_source_configuration
 
     out["configuration"] = (
-        capo_securitylake.types.custom_log_source_configuration.serialize_json(
+        capo_securitylake.types.custom_log_source_configuration._serialize_json(
             value["configuration"]
         )
     )

@@ -10,5 +10,5 @@ SearchResourcesComparator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchResourcesComparator) -> str:
+def _serialize_json(value: SearchResourcesComparator) -> str:
     return value

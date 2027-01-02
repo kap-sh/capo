@@ -76,7 +76,7 @@ class DescribeCompilationJobResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
     out: DescribeCompilationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("CompilationJobName") is not None:
         out["compilation_job_name"] = data["CompilationJobName"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.compilation_job_status
 
         out["compilation_job_status"] = (
-            capo_sagemaker.types.compilation_job_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.compilation_job_status._deserialize_aws_json_1_1(
                 data["CompilationJobStatus"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.timestamp
 
         out["compilation_start_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CompilationStartTime"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.timestamp
 
         out["compilation_end_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["CompilationEndTime"]
             )
         )
@@ -110,7 +110,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.stopping_condition
 
         out["stopping_condition"] = (
-            capo_sagemaker.types.stopping_condition.deserialize_aws_json_1_1(
+            capo_sagemaker.types.stopping_condition._deserialize_aws_json_1_1(
                 data["StoppingCondition"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.model_artifacts
 
         out["model_artifacts"] = (
-            capo_sagemaker.types.model_artifacts.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_artifacts._deserialize_aws_json_1_1(
                 data["ModelArtifacts"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.model_digests
 
         out["model_digests"] = (
-            capo_sagemaker.types.model_digests.deserialize_aws_json_1_1(
+            capo_sagemaker.types.model_digests._deserialize_aws_json_1_1(
                 data["ModelDigests"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.input_config
 
         out["input_config"] = (
-            capo_sagemaker.types.input_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.input_config._deserialize_aws_json_1_1(
                 data["InputConfig"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.output_config
 
         out["output_config"] = (
-            capo_sagemaker.types.output_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.output_config._deserialize_aws_json_1_1(
                 data["OutputConfig"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.neo_vpc_config
 
         out["vpc_config"] = (
-            capo_sagemaker.types.neo_vpc_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.neo_vpc_config._deserialize_aws_json_1_1(
                 data["VpcConfig"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeCompilationJobResponse:
         import capo_sagemaker.types.derived_information
 
         out["derived_information"] = (
-            capo_sagemaker.types.derived_information.deserialize_aws_json_1_1(
+            capo_sagemaker.types.derived_information._deserialize_aws_json_1_1(
                 data["DerivedInformation"]
             )
         )

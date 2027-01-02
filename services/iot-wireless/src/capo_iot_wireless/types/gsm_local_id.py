@@ -17,7 +17,7 @@ class GsmLocalId(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GsmLocalId) -> dict:
+def _serialize_json(value: GsmLocalId) -> dict:
     out: dict = {}
     out["Bsic"] = value["bsic"]
     out["Bcch"] = value["bcch"]

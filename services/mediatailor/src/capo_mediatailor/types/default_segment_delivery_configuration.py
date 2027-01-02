@@ -14,14 +14,14 @@ class DefaultSegmentDeliveryConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DefaultSegmentDeliveryConfiguration) -> dict:
+def _serialize_json(value: DefaultSegmentDeliveryConfiguration) -> dict:
     out: dict = {}
     if "base_url" in value:
         out["BaseUrl"] = value["base_url"]
     return out
 
 
-def deserialize_json(data: dict) -> DefaultSegmentDeliveryConfiguration:
+def _deserialize_json(data: dict) -> DefaultSegmentDeliveryConfiguration:
     out: DefaultSegmentDeliveryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("BaseUrl") is not None:
         out["base_url"] = data["BaseUrl"]

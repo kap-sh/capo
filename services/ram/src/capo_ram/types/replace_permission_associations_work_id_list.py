@@ -11,5 +11,5 @@ ReplacePermissionAssociationsWorkIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplacePermissionAssociationsWorkIdList) -> list:
+def _serialize_json(value: ReplacePermissionAssociationsWorkIdList) -> list:
     return list(value)

@@ -16,26 +16,26 @@ class AutomatedEncodingSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutomatedEncodingSettings) -> dict:
+def _serialize_json(value: AutomatedEncodingSettings) -> dict:
     out: dict = {}
     if "abr_settings" in value:
         import capo_mediaconvert.types.automated_abr_settings
 
         out["abrSettings"] = (
-            capo_mediaconvert.types.automated_abr_settings.serialize_json(
+            capo_mediaconvert.types.automated_abr_settings._serialize_json(
                 value["abr_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AutomatedEncodingSettings:
+def _deserialize_json(data: dict) -> AutomatedEncodingSettings:
     out: AutomatedEncodingSettings = {}  # type: ignore[typeddict-item]
     if data.get("abrSettings") is not None:
         import capo_mediaconvert.types.automated_abr_settings
 
         out["abr_settings"] = (
-            capo_mediaconvert.types.automated_abr_settings.deserialize_json(
+            capo_mediaconvert.types.automated_abr_settings._deserialize_json(
                 data["abrSettings"]
             )
         )

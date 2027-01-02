@@ -112,7 +112,7 @@ class AgreementResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAgreement")
         )
         input_: capo_transfer.types.create_agreement_request.CreateAgreementRequest = {
@@ -179,7 +179,7 @@ class AgreementResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeAgreement")
         )
         input_: capo_transfer.types.describe_agreement_request.DescribeAgreementRequest = {
@@ -260,7 +260,7 @@ class AgreementResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgreement")
         )
         input_: capo_transfer.types.update_agreement_request.UpdateAgreementRequest = {
@@ -327,7 +327,7 @@ class AgreementResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgreement")
         )
         input_: capo_transfer.types.delete_agreement_request.DeleteAgreementRequest = {
@@ -381,7 +381,7 @@ class AgreementResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgreements")
         )
         input_: capo_transfer.types.list_agreements_request.ListAgreementsRequest = {
@@ -471,7 +471,7 @@ class AsyncAgreementResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateAgreement")
         )
         input_: capo_transfer.types.create_agreement_request.CreateAgreementRequest = {
@@ -539,7 +539,7 @@ class AsyncAgreementResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeAgreement")
         )
         input_: capo_transfer.types.describe_agreement_request.DescribeAgreementRequest = {
@@ -621,7 +621,7 @@ class AsyncAgreementResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateAgreement")
         )
         input_: capo_transfer.types.update_agreement_request.UpdateAgreementRequest = {
@@ -689,7 +689,7 @@ class AsyncAgreementResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgreement")
         )
         input_: capo_transfer.types.delete_agreement_request.DeleteAgreementRequest = {
@@ -744,7 +744,7 @@ class AsyncAgreementResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgreements")
         )
         input_: capo_transfer.types.list_agreements_request.ListAgreementsRequest = {

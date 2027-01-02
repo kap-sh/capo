@@ -14,12 +14,12 @@ class TerminateRecoveryInstancesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TerminateRecoveryInstancesRequest) -> dict:
+def _serialize_json(value: TerminateRecoveryInstancesRequest) -> dict:
     out: dict = {}
     import capo_drs.types.recovery_instances_for_termination_request
 
     out["recoveryInstanceIDs"] = (
-        capo_drs.types.recovery_instances_for_termination_request.serialize_json(
+        capo_drs.types.recovery_instances_for_termination_request._serialize_json(
             value["recovery_instance_i_ds"]
         )
     )

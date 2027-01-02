@@ -43,13 +43,13 @@ class InputDeviceHdSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InputDeviceHdSettings:
+def _deserialize_json(data: dict) -> InputDeviceHdSettings:
     out: InputDeviceHdSettings = {}  # type: ignore[typeddict-item]
     if data.get("activeInput") is not None:
         import capo_medialive.types.input_device_active_input
 
         out["active_input"] = (
-            capo_medialive.types.input_device_active_input.deserialize_json(
+            capo_medialive.types.input_device_active_input._deserialize_json(
                 data["activeInput"]
             )
         )
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> InputDeviceHdSettings:
         import capo_medialive.types.input_device_configured_input
 
         out["configured_input"] = (
-            capo_medialive.types.input_device_configured_input.deserialize_json(
+            capo_medialive.types.input_device_configured_input._deserialize_json(
                 data["configuredInput"]
             )
         )
     if data.get("deviceState") is not None:
         import capo_medialive.types.input_device_state
 
-        out["device_state"] = capo_medialive.types.input_device_state.deserialize_json(
+        out["device_state"] = capo_medialive.types.input_device_state._deserialize_json(
             data["deviceState"]
         )
     if data.get("framerate") is not None:
@@ -76,8 +76,10 @@ def deserialize_json(data: dict) -> InputDeviceHdSettings:
     if data.get("scanType") is not None:
         import capo_medialive.types.input_device_scan_type
 
-        out["scan_type"] = capo_medialive.types.input_device_scan_type.deserialize_json(
-            data["scanType"]
+        out["scan_type"] = (
+            capo_medialive.types.input_device_scan_type._deserialize_json(
+                data["scanType"]
+            )
         )
     if data.get("width") is not None:
         out["width"] = data["width"]

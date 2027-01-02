@@ -15,13 +15,13 @@ class ListJourneysResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListJourneysResponse:
+def _deserialize_json(data: dict) -> ListJourneysResponse:
     out: ListJourneysResponse = {}  # type: ignore[typeddict-item]
     if data.get("JourneysResponse") is not None:
         import capo_pinpoint.types.journeys_response
 
         out["journeys_response"] = (
-            capo_pinpoint.types.journeys_response.deserialize_json(
+            capo_pinpoint.types.journeys_response._deserialize_json(
                 data["JourneysResponse"]
             )
         )

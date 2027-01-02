@@ -13,14 +13,14 @@ UserTurnSlotOutputMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserTurnSlotOutputMap:
+def _deserialize_json(data: dict) -> UserTurnSlotOutputMap:
     out: UserTurnSlotOutputMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_lex_models_v2.types.user_turn_slot_output
 
-        out[key] = capo_lex_models_v2.types.user_turn_slot_output.deserialize_json(
+        out[key] = capo_lex_models_v2.types.user_turn_slot_output._deserialize_json(
             value
         )
     return out

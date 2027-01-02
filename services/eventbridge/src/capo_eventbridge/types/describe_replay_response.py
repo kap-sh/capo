@@ -49,7 +49,7 @@ class DescribeReplayResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
     out: DescribeReplayResponse = {}  # type: ignore[typeddict-item]
     if data.get("ReplayName") is not None:
         out["replay_name"] = data["ReplayName"]
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
     if data.get("State") is not None:
         import capo_eventbridge.types.replay_state
 
-        out["state"] = capo_eventbridge.types.replay_state.deserialize_aws_json_1_1(
+        out["state"] = capo_eventbridge.types.replay_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateReason") is not None:
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
         import capo_eventbridge.types.replay_destination
 
         out["destination"] = (
-            capo_eventbridge.types.replay_destination.deserialize_aws_json_1_1(
+            capo_eventbridge.types.replay_destination._deserialize_aws_json_1_1(
                 data["Destination"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
         import capo_eventbridge.types.timestamp
 
         out["event_start_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["EventStartTime"]
             )
         )
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
         import capo_eventbridge.types.timestamp
 
         out["event_end_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["EventEndTime"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
         import capo_eventbridge.types.timestamp
 
         out["event_last_replayed_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["EventLastReplayedTime"]
             )
         )
@@ -103,7 +103,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
         import capo_eventbridge.types.timestamp
 
         out["replay_start_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["ReplayStartTime"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeReplayResponse:
         import capo_eventbridge.types.timestamp
 
         out["replay_end_time"] = (
-            capo_eventbridge.types.timestamp.deserialize_aws_json_1_1(
+            capo_eventbridge.types.timestamp._deserialize_aws_json_1_1(
                 data["ReplayEndTime"]
             )
         )

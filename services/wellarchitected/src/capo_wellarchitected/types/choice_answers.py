@@ -9,12 +9,12 @@ ChoiceAnswers: TypeAlias = list["capo_wellarchitected.types.choice_answer.Choice
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ChoiceAnswers:
+def _deserialize_json(data: list) -> ChoiceAnswers:
     import capo_wellarchitected.types.choice_answer
 
     out: ChoiceAnswers = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wellarchitected.types.choice_answer.deserialize_json(item))
+        out.append(capo_wellarchitected.types.choice_answer._deserialize_json(item))
     return out

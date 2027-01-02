@@ -11,7 +11,7 @@ FailedDataSegmentDeletions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> FailedDataSegmentDeletions:
+def _deserialize_json(data: list) -> FailedDataSegmentDeletions:
     import capo_iotsitewise.types.failed_data_segment_deletion
 
     out: FailedDataSegmentDeletions = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> FailedDataSegmentDeletions:
         if item is None:
             continue
         out.append(
-            capo_iotsitewise.types.failed_data_segment_deletion.deserialize_json(item)
+            capo_iotsitewise.types.failed_data_segment_deletion._deserialize_json(item)
         )
     return out

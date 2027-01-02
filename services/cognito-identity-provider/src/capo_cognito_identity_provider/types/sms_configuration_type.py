@@ -31,7 +31,7 @@ class SmsConfigurationType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SmsConfigurationType) -> dict:
+def _serialize_aws_json_1_1(value: SmsConfigurationType) -> dict:
     out: dict = {}
     out["SnsCallerArn"] = value.get("sns_caller_arn", "")
     if "external_id" in value:
@@ -42,14 +42,14 @@ def serialize_aws_json_1_1(value: SmsConfigurationType) -> dict:
         import capo_cognito_identity_provider.types.eums_sms_configuration_type
 
         out["EumsSms"] = (
-            capo_cognito_identity_provider.types.eums_sms_configuration_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.eums_sms_configuration_type._serialize_aws_json_1_1(
                 value["eums_sms"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SmsConfigurationType:
+def _deserialize_aws_json_1_1(data: dict) -> SmsConfigurationType:
     out: SmsConfigurationType = {}  # type: ignore[typeddict-item]
     if data.get("SnsCallerArn") is not None:
         out["sns_caller_arn"] = data["SnsCallerArn"]
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> SmsConfigurationType:
         import capo_cognito_identity_provider.types.eums_sms_configuration_type
 
         out["eums_sms"] = (
-            capo_cognito_identity_provider.types.eums_sms_configuration_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.eums_sms_configuration_type._deserialize_aws_json_1_1(
                 data["EumsSms"]
             )
         )

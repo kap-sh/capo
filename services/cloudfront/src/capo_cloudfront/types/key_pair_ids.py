@@ -19,7 +19,7 @@ class KeyPairIds(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> KeyPairIds:
+def _deserialize_xml(el: Element) -> KeyPairIds:
     out: KeyPairIds = {}  # type: ignore[typeddict-item]
     child_quantity = el.find("Quantity")
     if child_quantity is not None:
@@ -30,7 +30,7 @@ def deserialize_xml(el: Element) -> KeyPairIds:
     if child_items is not None:
         import capo_cloudfront.types.key_pair_id_list
 
-        out["items"] = capo_cloudfront.types.key_pair_id_list.deserialize_xml(
+        out["items"] = capo_cloudfront.types.key_pair_id_list._deserialize_xml(
             child_items
         )
     return out

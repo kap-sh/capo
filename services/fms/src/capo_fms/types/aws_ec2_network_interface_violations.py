@@ -11,7 +11,7 @@ AwsEc2NetworkInterfaceViolations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AwsEc2NetworkInterfaceViolations:
+def _deserialize_aws_json_1_1(data: list) -> AwsEc2NetworkInterfaceViolations:
     import capo_fms.types.aws_ec2_network_interface_violation
 
     out: AwsEc2NetworkInterfaceViolations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AwsEc2NetworkInterfaceViolations:
         if item is None:
             continue
         out.append(
-            capo_fms.types.aws_ec2_network_interface_violation.deserialize_aws_json_1_1(
+            capo_fms.types.aws_ec2_network_interface_violation._deserialize_aws_json_1_1(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: list) -> AwsEc2NetworkInterfaceViolations:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AwsEc2NetworkInterfaceViolations:
+def _deserialize_cbor(data: list) -> AwsEc2NetworkInterfaceViolations:
     import capo_fms.types.aws_ec2_network_interface_violation
 
     out: AwsEc2NetworkInterfaceViolations = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> AwsEc2NetworkInterfaceViolations:
         if item is None:
             continue
         out.append(
-            capo_fms.types.aws_ec2_network_interface_violation.deserialize_cbor(item)
+            capo_fms.types.aws_ec2_network_interface_violation._deserialize_cbor(item)
         )
     return out

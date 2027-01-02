@@ -21,13 +21,13 @@ class UpdateSubdomainAssociationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateSubdomainAssociationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateSubdomainAssociationRequest) -> dict:
     out: dict = {}
     out["subdomainName"] = value["subdomain_name"]
     import capo_lightsail.types.subdomain_association_action
 
     out["action"] = (
-        capo_lightsail.types.subdomain_association_action.serialize_aws_json_1_1(
+        capo_lightsail.types.subdomain_association_action._serialize_aws_json_1_1(
             value["action"]
         )
     )

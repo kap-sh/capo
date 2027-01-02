@@ -27,7 +27,7 @@ class UpdateScriptInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateScriptInput) -> dict:
+def _serialize_aws_json_1_1(value: UpdateScriptInput) -> dict:
     out: dict = {}
     if "script_id" in value:
         out["ScriptId"] = value["script_id"]
@@ -38,20 +38,22 @@ def serialize_aws_json_1_1(value: UpdateScriptInput) -> dict:
     if "storage_location" in value:
         import capo_gamelift.types.s3_location
 
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_aws_json_1_1(
-            value["storage_location"]
+        out["StorageLocation"] = (
+            capo_gamelift.types.s3_location._serialize_aws_json_1_1(
+                value["storage_location"]
+            )
         )
     if "zip_file" in value:
         import capo_gamelift.types.zip_blob
 
-        out["ZipFile"] = capo_gamelift.types.zip_blob.serialize_aws_json_1_1(
+        out["ZipFile"] = capo_gamelift.types.zip_blob._serialize_aws_json_1_1(
             value["zip_file"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateScriptInput) -> dict:
+def _serialize_cbor(value: UpdateScriptInput) -> dict:
     out: dict = {}
     if "script_id" in value:
         out["ScriptId"] = value["script_id"]
@@ -62,11 +64,11 @@ def serialize_cbor(value: UpdateScriptInput) -> dict:
     if "storage_location" in value:
         import capo_gamelift.types.s3_location
 
-        out["StorageLocation"] = capo_gamelift.types.s3_location.serialize_cbor(
+        out["StorageLocation"] = capo_gamelift.types.s3_location._serialize_cbor(
             value["storage_location"]
         )
     if "zip_file" in value:
         import capo_gamelift.types.zip_blob
 
-        out["ZipFile"] = capo_gamelift.types.zip_blob.serialize_cbor(value["zip_file"])
+        out["ZipFile"] = capo_gamelift.types.zip_blob._serialize_cbor(value["zip_file"])
     return out

@@ -79,7 +79,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyIdentityIdFormat"))
     pairs.append(("Version", "2016-11-15"))
-    capo_ec2.types.modify_identity_id_format_request.serialize_ec2_query(
+    capo_ec2.types.modify_identity_id_format_request._serialize_ec2_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

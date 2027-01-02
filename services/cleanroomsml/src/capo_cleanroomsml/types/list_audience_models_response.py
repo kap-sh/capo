@@ -17,7 +17,7 @@ class ListAudienceModelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAudienceModelsResponse:
+def _deserialize_json(data: dict) -> ListAudienceModelsResponse:
     out: ListAudienceModelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListAudienceModelsResponse:
         import capo_cleanroomsml.types.audience_model_list
 
         out["audience_models"] = (
-            capo_cleanroomsml.types.audience_model_list.deserialize_json(
+            capo_cleanroomsml.types.audience_model_list._deserialize_json(
                 data["audienceModels"]
             )
         )

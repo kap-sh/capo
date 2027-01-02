@@ -103,7 +103,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVectorBucket")
         )
         input_: capo_s3vectors.types.create_vector_bucket_input.CreateVectorBucketInput = {
@@ -165,7 +165,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVectorBucket")
         )
         input_: capo_s3vectors.types.delete_vector_bucket_input.DeleteVectorBucketInput = {}
@@ -224,7 +224,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.delete_vector_bucket_policy_input.DeleteVectorBucketPolicyInput = {}
@@ -283,7 +283,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorBucket")
         )
         input_: capo_s3vectors.types.get_vector_bucket_input.GetVectorBucketInput = {}
@@ -342,7 +342,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorBucketLogging")
         )
         input_: capo_s3vectors.types.get_vector_bucket_logging_input.GetVectorBucketLoggingInput = {}
@@ -401,7 +401,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.get_vector_bucket_policy_input.GetVectorBucketPolicyInput = {}
@@ -463,7 +463,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVectorBuckets")
         )
         input_: capo_s3vectors.types.list_vector_buckets_input.ListVectorBucketsInput = {}
@@ -526,7 +526,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutVectorBucketDefaultIndexMode")
         )
         input_: capo_s3vectors.types.put_vector_bucket_default_index_mode_input.PutVectorBucketDefaultIndexModeInput = {
@@ -590,7 +590,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutVectorBucketLogging")
         )
         input_: capo_s3vectors.types.put_vector_bucket_logging_input.PutVectorBucketLoggingInput = {
@@ -653,7 +653,7 @@ class VectorBucketResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.put_vector_bucket_policy_input.PutVectorBucketPolicyInput = {
@@ -721,7 +721,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateVectorBucket")
         )
         input_: capo_s3vectors.types.create_vector_bucket_input.CreateVectorBucketInput = {
@@ -784,7 +784,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVectorBucket")
         )
         input_: capo_s3vectors.types.delete_vector_bucket_input.DeleteVectorBucketInput = {}
@@ -844,7 +844,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.delete_vector_bucket_policy_input.DeleteVectorBucketPolicyInput = {}
@@ -904,7 +904,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorBucket")
         )
         input_: capo_s3vectors.types.get_vector_bucket_input.GetVectorBucketInput = {}
@@ -964,7 +964,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorBucketLogging")
         )
         input_: capo_s3vectors.types.get_vector_bucket_logging_input.GetVectorBucketLoggingInput = {}
@@ -1024,7 +1024,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.get_vector_bucket_policy_input.GetVectorBucketPolicyInput = {}
@@ -1087,7 +1087,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListVectorBuckets")
         )
         input_: capo_s3vectors.types.list_vector_buckets_input.ListVectorBucketsInput = {}
@@ -1151,7 +1151,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutVectorBucketDefaultIndexMode")
         )
         input_: capo_s3vectors.types.put_vector_bucket_default_index_mode_input.PutVectorBucketDefaultIndexModeInput = {
@@ -1216,7 +1216,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutVectorBucketLogging")
         )
         input_: capo_s3vectors.types.put_vector_bucket_logging_input.PutVectorBucketLoggingInput = {
@@ -1280,7 +1280,7 @@ class AsyncVectorBucketResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("PutVectorBucketPolicy")
         )
         input_: capo_s3vectors.types.put_vector_bucket_policy_input.PutVectorBucketPolicyInput = {

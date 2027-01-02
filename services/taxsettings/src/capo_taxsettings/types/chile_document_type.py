@@ -10,9 +10,9 @@ ChileDocumentType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChileDocumentType) -> str:
+def _serialize_json(value: ChileDocumentType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ChileDocumentType:
+def _deserialize_json(data: str) -> ChileDocumentType:
     return cast(ChileDocumentType, data)

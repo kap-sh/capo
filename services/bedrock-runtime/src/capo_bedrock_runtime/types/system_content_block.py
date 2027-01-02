@@ -34,7 +34,7 @@ SystemContentBlock: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SystemContentBlock) -> dict:
+def _serialize_json(value: SystemContentBlock) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SystemContentBlock: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_json(value: SystemContentBlock) -> dict:
         import capo_bedrock_runtime.types.guardrail_converse_content_block
 
         return {
-            "guardContent": capo_bedrock_runtime.types.guardrail_converse_content_block.serialize_json(
+            "guardContent": capo_bedrock_runtime.types.guardrail_converse_content_block._serialize_json(
                 value["guardContent"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_json(value: SystemContentBlock) -> dict:
         import capo_bedrock_runtime.types.cache_point_block
 
         return {
-            "cachePoint": capo_bedrock_runtime.types.cache_point_block.serialize_json(
+            "cachePoint": capo_bedrock_runtime.types.cache_point_block._serialize_json(
                 value["cachePoint"]
             )
         }
@@ -61,13 +61,13 @@ def serialize_json(value: SystemContentBlock) -> dict:
         raise SerializationError("SystemContentBlock: no variant present")
 
 
-def redact_sensitive(value: SystemContentBlock) -> dict[str, Any]:
+def _redact_sensitive(value: SystemContentBlock) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "guardContent" in value:
         import capo_bedrock_runtime.types.guardrail_converse_content_block
 
         out["guardContent"] = (
-            capo_bedrock_runtime.types.guardrail_converse_content_block.redact_sensitive(
+            capo_bedrock_runtime.types.guardrail_converse_content_block._redact_sensitive(
                 value["guardContent"]
             )
         )

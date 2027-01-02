@@ -37,7 +37,7 @@ class OutputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OutputDescription:
+def _deserialize_aws_json_1_1(data: dict) -> OutputDescription:
     out: OutputDescription = {}  # type: ignore[typeddict-item]
     if data.get("OutputId") is not None:
         out["output_id"] = data["OutputId"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputDescription:
         import capo_kinesis_analytics.types.kinesis_streams_output_description
 
         out["kinesis_streams_output_description"] = (
-            capo_kinesis_analytics.types.kinesis_streams_output_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_streams_output_description._deserialize_aws_json_1_1(
                 data["KinesisStreamsOutputDescription"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputDescription:
         import capo_kinesis_analytics.types.kinesis_firehose_output_description
 
         out["kinesis_firehose_output_description"] = (
-            capo_kinesis_analytics.types.kinesis_firehose_output_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.kinesis_firehose_output_description._deserialize_aws_json_1_1(
                 data["KinesisFirehoseOutputDescription"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputDescription:
         import capo_kinesis_analytics.types.lambda_output_description
 
         out["lambda_output_description"] = (
-            capo_kinesis_analytics.types.lambda_output_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.lambda_output_description._deserialize_aws_json_1_1(
                 data["LambdaOutputDescription"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_1(data: dict) -> OutputDescription:
         import capo_kinesis_analytics.types.destination_schema
 
         out["destination_schema"] = (
-            capo_kinesis_analytics.types.destination_schema.deserialize_aws_json_1_1(
+            capo_kinesis_analytics.types.destination_schema._deserialize_aws_json_1_1(
                 data["DestinationSchema"]
             )
         )

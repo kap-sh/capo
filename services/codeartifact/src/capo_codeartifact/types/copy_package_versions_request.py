@@ -50,19 +50,19 @@ class CopyPackageVersionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CopyPackageVersionsRequest) -> dict:
+def _serialize_json(value: CopyPackageVersionsRequest) -> dict:
     out: dict = {}
     if "versions" in value:
         import capo_codeartifact.types.package_version_list
 
-        out["versions"] = capo_codeartifact.types.package_version_list.serialize_json(
+        out["versions"] = capo_codeartifact.types.package_version_list._serialize_json(
             value["versions"]
         )
     if "version_revisions" in value:
         import capo_codeartifact.types.package_version_revision_map
 
         out["versionRevisions"] = (
-            capo_codeartifact.types.package_version_revision_map.serialize_json(
+            capo_codeartifact.types.package_version_revision_map._serialize_json(
                 value["version_revisions"]
             )
         )

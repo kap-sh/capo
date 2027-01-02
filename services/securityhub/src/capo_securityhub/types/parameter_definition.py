@@ -19,7 +19,7 @@ class ParameterDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ParameterDefinition:
+def _deserialize_json(data: dict) -> ParameterDefinition:
     out: ParameterDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Description") is not None:
         out["description"] = data["Description"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ParameterDefinition:
         import capo_securityhub.types.configuration_options
 
         out["configuration_options"] = (
-            capo_securityhub.types.configuration_options.deserialize_json(
+            capo_securityhub.types.configuration_options._deserialize_json(
                 data["ConfigurationOptions"]
             )
         )

@@ -22,23 +22,23 @@ class StartImportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartImportRequest) -> dict:
+def _serialize_json(value: StartImportRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
     import capo_mgn.types.s3_bucket_source
 
-    out["s3BucketSource"] = capo_mgn.types.s3_bucket_source.serialize_json(
+    out["s3BucketSource"] = capo_mgn.types.s3_bucket_source._serialize_json(
         value["s3_bucket_source"]
     )
     if "tags" in value:
         import capo_mgn.types.tags_map
 
-        out["tags"] = capo_mgn.types.tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_mgn.types.tags_map._serialize_json(value["tags"])
     return out
 
 
-def redact_sensitive(value: StartImportRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartImportRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         out["tags"] = "*** Sensitive Data Redacted ***"

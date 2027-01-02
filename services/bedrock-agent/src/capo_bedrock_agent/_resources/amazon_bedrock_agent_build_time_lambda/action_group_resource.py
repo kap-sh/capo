@@ -130,7 +130,7 @@ class ActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_action_group_request
 
-            return capo_bedrock_agent.types.create_agent_action_group_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_action_group_request._redact_sensitive(
                 input_
             )
 
@@ -139,11 +139,11 @@ class ActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_action_group_response
 
-            return capo_bedrock_agent.types.create_agent_action_group_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_action_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentActionGroup",
@@ -225,7 +225,7 @@ class ActionGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentActionGroup")
         )
         input_: capo_bedrock_agent.types.delete_agent_action_group_request.DeleteAgentActionGroupRequest = {
@@ -287,11 +287,11 @@ class ActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_agent_action_group_response
 
-            return capo_bedrock_agent.types.get_agent_action_group_response.redact_sensitive(
+            return capo_bedrock_agent.types.get_agent_action_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentActionGroup", redact_output=_redact_output),
         )
@@ -349,7 +349,7 @@ class ActionGroupResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentActionGroups")
         )
         input_: capo_bedrock_agent.types.list_agent_action_groups_request.ListAgentActionGroupsRequest = {
@@ -442,7 +442,7 @@ class ActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_action_group_request
 
-            return capo_bedrock_agent.types.update_agent_action_group_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_action_group_request._redact_sensitive(
                 input_
             )
 
@@ -451,11 +451,11 @@ class ActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_action_group_response
 
-            return capo_bedrock_agent.types.update_agent_action_group_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_action_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentActionGroup",
@@ -575,7 +575,7 @@ class AsyncActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_action_group_request
 
-            return capo_bedrock_agent.types.create_agent_action_group_request.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_action_group_request._redact_sensitive(
                 input_
             )
 
@@ -584,11 +584,11 @@ class AsyncActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.create_agent_action_group_response
 
-            return capo_bedrock_agent.types.create_agent_action_group_response.redact_sensitive(
+            return capo_bedrock_agent.types.create_agent_action_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateAgentActionGroup",
@@ -671,7 +671,7 @@ class AsyncActionGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteAgentActionGroup")
         )
         input_: capo_bedrock_agent.types.delete_agent_action_group_request.DeleteAgentActionGroupRequest = {
@@ -734,11 +734,11 @@ class AsyncActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.get_agent_action_group_response
 
-            return capo_bedrock_agent.types.get_agent_action_group_response.redact_sensitive(
+            return capo_bedrock_agent.types.get_agent_action_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetAgentActionGroup", redact_output=_redact_output),
         )
@@ -797,7 +797,7 @@ class AsyncActionGroupResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListAgentActionGroups")
         )
         input_: capo_bedrock_agent.types.list_agent_action_groups_request.ListAgentActionGroupsRequest = {
@@ -891,7 +891,7 @@ class AsyncActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_action_group_request
 
-            return capo_bedrock_agent.types.update_agent_action_group_request.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_action_group_request._redact_sensitive(
                 input_
             )
 
@@ -900,11 +900,11 @@ class AsyncActionGroupResource:
         ) -> dict[str, Any]:
             import capo_bedrock_agent.types.update_agent_action_group_response
 
-            return capo_bedrock_agent.types.update_agent_action_group_response.redact_sensitive(
+            return capo_bedrock_agent.types.update_agent_action_group_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "UpdateAgentActionGroup",

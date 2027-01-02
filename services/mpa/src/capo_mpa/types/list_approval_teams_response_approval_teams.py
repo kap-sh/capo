@@ -11,7 +11,7 @@ ListApprovalTeamsResponseApprovalTeams: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListApprovalTeamsResponseApprovalTeams:
+def _deserialize_json(data: list) -> ListApprovalTeamsResponseApprovalTeams:
     import capo_mpa.types.list_approval_teams_response_approval_team
 
     out: ListApprovalTeamsResponseApprovalTeams = []
@@ -19,17 +19,19 @@ def deserialize_json(data: list) -> ListApprovalTeamsResponseApprovalTeams:
         if item is None:
             continue
         out.append(
-            capo_mpa.types.list_approval_teams_response_approval_team.deserialize_json(
+            capo_mpa.types.list_approval_teams_response_approval_team._deserialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: ListApprovalTeamsResponseApprovalTeams) -> list[Any]:
+def _redact_sensitive(value: ListApprovalTeamsResponseApprovalTeams) -> list[Any]:
     import capo_mpa.types.list_approval_teams_response_approval_team
 
     return [
-        capo_mpa.types.list_approval_teams_response_approval_team.redact_sensitive(item)
+        capo_mpa.types.list_approval_teams_response_approval_team._redact_sensitive(
+            item
+        )
         for item in value
     ]

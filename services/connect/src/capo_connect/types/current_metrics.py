@@ -9,10 +9,10 @@ CurrentMetrics: TypeAlias = list["capo_connect.types.current_metric.CurrentMetri
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CurrentMetrics) -> list:
+def _serialize_json(value: CurrentMetrics) -> list:
     import capo_connect.types.current_metric
 
     out: list = []
     for item in value:
-        out.append(capo_connect.types.current_metric.serialize_json(item))
+        out.append(capo_connect.types.current_metric._serialize_json(item))
     return out

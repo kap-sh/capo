@@ -21,12 +21,12 @@ AutomatedReasoningPolicyAnnotatedContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedContent:
+def _deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedContent:
     if data.get("line") is not None:
         import capo_bedrock.types.automated_reasoning_policy_annotated_line
 
         return {
-            "line": capo_bedrock.types.automated_reasoning_policy_annotated_line.deserialize_json(
+            "line": capo_bedrock.types.automated_reasoning_policy_annotated_line._deserialize_json(
                 data["line"]
             )
         }
@@ -41,13 +41,15 @@ def deserialize_json(data: dict) -> AutomatedReasoningPolicyAnnotatedContent:
         )
 
 
-def redact_sensitive(value: AutomatedReasoningPolicyAnnotatedContent) -> dict[str, Any]:
+def _redact_sensitive(
+    value: AutomatedReasoningPolicyAnnotatedContent,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "line" in value:
         import capo_bedrock.types.automated_reasoning_policy_annotated_line
 
         out["line"] = (
-            capo_bedrock.types.automated_reasoning_policy_annotated_line.redact_sensitive(
+            capo_bedrock.types.automated_reasoning_policy_annotated_line._redact_sensitive(
                 value["line"]
             )
         )

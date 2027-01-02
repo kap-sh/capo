@@ -31,13 +31,13 @@ class AggregationFunction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AggregationFunction) -> dict:
+def _serialize_json(value: AggregationFunction) -> dict:
     out: dict = {}
     if "numerical_aggregation_function" in value:
         import capo_quicksight.types.numerical_aggregation_function
 
         out["NumericalAggregationFunction"] = (
-            capo_quicksight.types.numerical_aggregation_function.serialize_json(
+            capo_quicksight.types.numerical_aggregation_function._serialize_json(
                 value["numerical_aggregation_function"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_json(value: AggregationFunction) -> dict:
         import capo_quicksight.types.categorical_aggregation_function
 
         out["CategoricalAggregationFunction"] = (
-            capo_quicksight.types.categorical_aggregation_function.serialize_json(
+            capo_quicksight.types.categorical_aggregation_function._serialize_json(
                 value["categorical_aggregation_function"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: AggregationFunction) -> dict:
         import capo_quicksight.types.date_aggregation_function
 
         out["DateAggregationFunction"] = (
-            capo_quicksight.types.date_aggregation_function.serialize_json(
+            capo_quicksight.types.date_aggregation_function._serialize_json(
                 value["date_aggregation_function"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: AggregationFunction) -> dict:
         import capo_quicksight.types.attribute_aggregation_function
 
         out["AttributeAggregationFunction"] = (
-            capo_quicksight.types.attribute_aggregation_function.serialize_json(
+            capo_quicksight.types.attribute_aggregation_function._serialize_json(
                 value["attribute_aggregation_function"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AggregationFunction:
+def _deserialize_json(data: dict) -> AggregationFunction:
     out: AggregationFunction = {}  # type: ignore[typeddict-item]
     if data.get("NumericalAggregationFunction") is not None:
         import capo_quicksight.types.numerical_aggregation_function
 
         out["numerical_aggregation_function"] = (
-            capo_quicksight.types.numerical_aggregation_function.deserialize_json(
+            capo_quicksight.types.numerical_aggregation_function._deserialize_json(
                 data["NumericalAggregationFunction"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> AggregationFunction:
         import capo_quicksight.types.categorical_aggregation_function
 
         out["categorical_aggregation_function"] = (
-            capo_quicksight.types.categorical_aggregation_function.deserialize_json(
+            capo_quicksight.types.categorical_aggregation_function._deserialize_json(
                 data["CategoricalAggregationFunction"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> AggregationFunction:
         import capo_quicksight.types.date_aggregation_function
 
         out["date_aggregation_function"] = (
-            capo_quicksight.types.date_aggregation_function.deserialize_json(
+            capo_quicksight.types.date_aggregation_function._deserialize_json(
                 data["DateAggregationFunction"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> AggregationFunction:
         import capo_quicksight.types.attribute_aggregation_function
 
         out["attribute_aggregation_function"] = (
-            capo_quicksight.types.attribute_aggregation_function.deserialize_json(
+            capo_quicksight.types.attribute_aggregation_function._deserialize_json(
                 data["AttributeAggregationFunction"]
             )
         )

@@ -19,7 +19,7 @@ InvocationLogSource: TypeAlias = InvocationLogSourceS3UriMember | UnknownUnionMe
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvocationLogSource) -> dict:
+def _serialize_json(value: InvocationLogSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InvocationLogSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: InvocationLogSource) -> dict:
         raise SerializationError("InvocationLogSource: no variant present")
 
 
-def deserialize_json(data: dict) -> InvocationLogSource:
+def _deserialize_json(data: dict) -> InvocationLogSource:
     if data.get("s3Uri") is not None:
         return {"s3Uri": data["s3Uri"]}
     else:

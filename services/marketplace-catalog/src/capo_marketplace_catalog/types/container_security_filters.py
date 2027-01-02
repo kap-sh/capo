@@ -16,7 +16,7 @@ class ContainerSecurityFilters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContainerSecurityFilters) -> dict:
+def _serialize_json(value: ContainerSecurityFilters) -> dict:
     out: dict = {}
     if "delivery_option_id" in value:
         out["DeliveryOptionId"] = value["delivery_option_id"]

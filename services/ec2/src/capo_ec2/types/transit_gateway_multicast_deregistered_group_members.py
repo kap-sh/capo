@@ -23,7 +23,7 @@ class TransitGatewayMulticastDeregisteredGroupMembers(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> TransitGatewayMulticastDeregisteredGroupMembers:
     out: TransitGatewayMulticastDeregisteredGroupMembers = {}  # type: ignore[typeddict-item]
@@ -41,7 +41,7 @@ def deserialize_ec2_query(
         import capo_ec2.types.value_string_list
 
         out["deregistered_network_interface_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_deregistered_network_interface_ids
             )
         )

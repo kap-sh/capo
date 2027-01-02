@@ -25,7 +25,7 @@ class StartMedicalScribeStreamRequest(TypedDict, closed=True):
     """<p>Specify the input stream where you will send events in real time.</p> <p>The first element of the input stream must be a <code>MedicalScribeConfigurationEvent</code>. </p>"""
 
 
-def redact_sensitive(value: StartMedicalScribeStreamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartMedicalScribeStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_stream" in value:
         out["input_stream"] = "*** Streaming Data Redacted ***"

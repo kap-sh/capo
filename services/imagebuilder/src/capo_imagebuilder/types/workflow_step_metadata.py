@@ -68,7 +68,7 @@ class WorkflowStepMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> WorkflowStepMetadata:
+def _deserialize_json(data: dict) -> WorkflowStepMetadata:
     out: WorkflowStepMetadata = {}  # type: ignore[typeddict-item]
     if data.get("stepExecutionId") is not None:
         out["step_execution_id"] = data["stepExecutionId"]
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> WorkflowStepMetadata:
         import capo_imagebuilder.types.workflow_step_execution_status
 
         out["status"] = (
-            capo_imagebuilder.types.workflow_step_execution_status.deserialize_json(
+            capo_imagebuilder.types.workflow_step_execution_status._deserialize_json(
                 data["status"]
             )
         )
@@ -90,7 +90,7 @@ def deserialize_json(data: dict) -> WorkflowStepMetadata:
         import capo_imagebuilder.types.workflow_step_execution_rollback_status
 
         out["rollback_status"] = (
-            capo_imagebuilder.types.workflow_step_execution_rollback_status.deserialize_json(
+            capo_imagebuilder.types.workflow_step_execution_rollback_status._deserialize_json(
                 data["rollbackStatus"]
             )
         )

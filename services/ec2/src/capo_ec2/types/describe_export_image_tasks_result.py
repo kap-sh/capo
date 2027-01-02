@@ -21,14 +21,14 @@ class DescribeExportImageTasksResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeExportImageTasksResult:
+def _deserialize_ec2_query(el: Element) -> DescribeExportImageTasksResult:
     out: DescribeExportImageTasksResult = {}  # type: ignore[typeddict-item]
     child_export_image_tasks = el.find("exportImageTaskSet")
     if child_export_image_tasks is not None:
         import capo_ec2.types.export_image_task_list
 
         out["export_image_tasks"] = (
-            capo_ec2.types.export_image_task_list.deserialize_ec2_query(
+            capo_ec2.types.export_image_task_list._deserialize_ec2_query(
                 child_export_image_tasks
             )
         )

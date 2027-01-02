@@ -22,7 +22,7 @@ class CreateMeetingDialOutRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMeetingDialOutRequest) -> dict:
+def _serialize_json(value: CreateMeetingDialOutRequest) -> dict:
     out: dict = {}
     out["FromPhoneNumber"] = value["from_phone_number"]
     out["ToPhoneNumber"] = value["to_phone_number"]
@@ -30,7 +30,7 @@ def serialize_json(value: CreateMeetingDialOutRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateMeetingDialOutRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMeetingDialOutRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "from_phone_number" in value:
         out["from_phone_number"] = "*** Sensitive Data Redacted ***"

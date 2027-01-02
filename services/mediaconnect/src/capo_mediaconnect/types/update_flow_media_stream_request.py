@@ -32,13 +32,13 @@ class UpdateFlowMediaStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateFlowMediaStreamRequest) -> dict:
+def _serialize_json(value: UpdateFlowMediaStreamRequest) -> dict:
     out: dict = {}
     if "attributes" in value:
         import capo_mediaconnect.types.media_stream_attributes_request
 
         out["attributes"] = (
-            capo_mediaconnect.types.media_stream_attributes_request.serialize_json(
+            capo_mediaconnect.types.media_stream_attributes_request._serialize_json(
                 value["attributes"]
             )
         )
@@ -50,7 +50,7 @@ def serialize_json(value: UpdateFlowMediaStreamRequest) -> dict:
         import capo_mediaconnect.types.media_stream_type
 
         out["mediaStreamType"] = (
-            capo_mediaconnect.types.media_stream_type.serialize_json(
+            capo_mediaconnect.types.media_stream_type._serialize_json(
                 value["media_stream_type"]
             )
         )

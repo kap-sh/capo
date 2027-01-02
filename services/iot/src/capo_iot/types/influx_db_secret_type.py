@@ -9,9 +9,9 @@ InfluxDBSecretType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InfluxDBSecretType) -> str:
+def _serialize_json(value: InfluxDBSecretType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> InfluxDBSecretType:
+def _deserialize_json(data: str) -> InfluxDBSecretType:
     return cast(InfluxDBSecretType, data)

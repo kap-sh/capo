@@ -40,13 +40,13 @@ class GetWebIdentityTokenRequest(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: GetWebIdentityTokenRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     import capo_sts.types.web_identity_token_audience_list_type
 
-    capo_sts.types.web_identity_token_audience_list_type.serialize_query(
+    capo_sts.types.web_identity_token_audience_list_type._serialize_query(
         value["audience"], pairs, f"{key_prefix}Audience"
     )
     if "duration_seconds" in value:
@@ -57,18 +57,18 @@ def serialize_query(
     if "subject_mode" in value:
         import capo_sts.types.web_identity_token_subject_mode_type
 
-        capo_sts.types.web_identity_token_subject_mode_type.serialize_query(
+        capo_sts.types.web_identity_token_subject_mode_type._serialize_query(
             value["subject_mode"], pairs, f"{key_prefix}SubjectMode"
         )
     if "tags" in value:
         import capo_sts.types.tag_list_type
 
-        capo_sts.types.tag_list_type.serialize_query(
+        capo_sts.types.tag_list_type._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "token_type" in value:
         import capo_sts.types.web_identity_token_type_type
 
-        capo_sts.types.web_identity_token_type_type.serialize_query(
+        capo_sts.types.web_identity_token_type_type._serialize_query(
             value["token_type"], pairs, f"{key_prefix}TokenType"
         )

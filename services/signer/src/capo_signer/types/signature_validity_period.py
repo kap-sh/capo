@@ -17,17 +17,17 @@ class SignatureValidityPeriod(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SignatureValidityPeriod) -> dict:
+def _serialize_json(value: SignatureValidityPeriod) -> dict:
     out: dict = {}
     out["value"] = value.get("value", 0)
     if "type" in value:
         import capo_signer.types.validity_type
 
-        out["type"] = capo_signer.types.validity_type.serialize_json(value["type"])
+        out["type"] = capo_signer.types.validity_type._serialize_json(value["type"])
     return out
 
 
-def deserialize_json(data: dict) -> SignatureValidityPeriod:
+def _deserialize_json(data: dict) -> SignatureValidityPeriod:
     out: SignatureValidityPeriod = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]
@@ -36,5 +36,5 @@ def deserialize_json(data: dict) -> SignatureValidityPeriod:
     if data.get("type") is not None:
         import capo_signer.types.validity_type
 
-        out["type"] = capo_signer.types.validity_type.deserialize_json(data["type"])
+        out["type"] = capo_signer.types.validity_type._deserialize_json(data["type"])
     return out

@@ -18,6 +18,6 @@ class ListBackupAccessPointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBackupAccessPointsRequest) -> dict:
+def _serialize_json(value: ListBackupAccessPointsRequest) -> dict:
     out: dict = {}
     return out

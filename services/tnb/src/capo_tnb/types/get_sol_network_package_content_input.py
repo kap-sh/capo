@@ -17,6 +17,6 @@ class GetSolNetworkPackageContentInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSolNetworkPackageContentInput) -> dict:
+def _serialize_json(value: GetSolNetworkPackageContentInput) -> dict:
     out: dict = {}
     return out

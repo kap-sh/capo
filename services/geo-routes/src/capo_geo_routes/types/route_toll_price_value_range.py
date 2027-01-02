@@ -16,7 +16,7 @@ class RouteTollPriceValueRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTollPriceValueRange:
+def _deserialize_json(data: dict) -> RouteTollPriceValueRange:
     out: RouteTollPriceValueRange = {}  # type: ignore[typeddict-item]
     if data.get("Min") is not None:
         out["min"] = float(data["Min"])
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> RouteTollPriceValueRange:
     return out
 
 
-def redact_sensitive(value: RouteTollPriceValueRange) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTollPriceValueRange) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "min" in value:
         out["min"] = "*** Sensitive Data Redacted ***"

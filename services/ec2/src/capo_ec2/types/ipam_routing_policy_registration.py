@@ -38,7 +38,7 @@ class IpamRoutingPolicyRegistration(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistration:
+def _deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistration:
     out: IpamRoutingPolicyRegistration = {}  # type: ignore[typeddict-item]
     child_cidr = el.find("cidr")
     if child_cidr is not None:
@@ -47,7 +47,7 @@ def deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistration:
     if child_asns is not None:
         import capo_ec2.types.asn_list
 
-        out["asns"] = capo_ec2.types.asn_list.deserialize_ec2_query(child_asns)
+        out["asns"] = capo_ec2.types.asn_list._deserialize_ec2_query(child_asns)
     child_permit_more_specific_announcements = el.find(
         "permitMoreSpecificAnnouncements"
     )
@@ -69,7 +69,7 @@ def deserialize_ec2_query(el: Element) -> IpamRoutingPolicyRegistration:
         import capo_ec2.types.ipam_routing_policy_registration_state
 
         out["state"] = (
-            capo_ec2.types.ipam_routing_policy_registration_state.deserialize_ec2_query(
+            capo_ec2.types.ipam_routing_policy_registration_state._deserialize_ec2_query(
                 child_state
             )
         )

@@ -8,6 +8,6 @@ class UpdateParticipantRoleConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateParticipantRoleConfigResponse:
+def _deserialize_json(data: dict) -> UpdateParticipantRoleConfigResponse:
     out: UpdateParticipantRoleConfigResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -19,13 +19,13 @@ class SearchAgreementsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> SearchAgreementsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> SearchAgreementsOutput:
     out: SearchAgreementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementViewSummaries") is not None:
         import capo_marketplace_agreement.types.agreement_view_summary_list
 
         out["agreement_view_summaries"] = (
-            capo_marketplace_agreement.types.agreement_view_summary_list.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_view_summary_list._deserialize_aws_json_1_0(
                 data["agreementViewSummaries"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> SearchAgreementsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SearchAgreementsOutput:
+def _deserialize_cbor(data: dict) -> SearchAgreementsOutput:
     out: SearchAgreementsOutput = {}  # type: ignore[typeddict-item]
     if data.get("agreementViewSummaries") is not None:
         import capo_marketplace_agreement.types.agreement_view_summary_list
 
         out["agreement_view_summaries"] = (
-            capo_marketplace_agreement.types.agreement_view_summary_list.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_view_summary_list._deserialize_cbor(
                 data["agreementViewSummaries"]
             )
         )

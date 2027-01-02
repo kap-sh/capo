@@ -9,12 +9,12 @@ ClassifierList: TypeAlias = list["capo_glue.types.classifier.Classifier"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ClassifierList:
+def _deserialize_aws_json_1_1(data: list) -> ClassifierList:
     import capo_glue.types.classifier
 
     out: ClassifierList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_glue.types.classifier.deserialize_aws_json_1_1(item))
+        out.append(capo_glue.types.classifier._deserialize_aws_json_1_1(item))
     return out

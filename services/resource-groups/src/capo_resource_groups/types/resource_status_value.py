@@ -6,5 +6,5 @@ ResourceStatusValue: TypeAlias = Literal["PENDING",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ResourceStatusValue:
+def _deserialize_json(data: str) -> ResourceStatusValue:
     return cast(ResourceStatusValue, data)

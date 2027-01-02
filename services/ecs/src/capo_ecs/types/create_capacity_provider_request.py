@@ -29,7 +29,7 @@ class CreateCapacityProviderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCapacityProviderRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCapacityProviderRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "cluster" in value:
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: CreateCapacityProviderRequest) -> dict:
         import capo_ecs.types.auto_scaling_group_provider
 
         out["autoScalingGroupProvider"] = (
-            capo_ecs.types.auto_scaling_group_provider.serialize_aws_json_1_1(
+            capo_ecs.types.auto_scaling_group_provider._serialize_aws_json_1_1(
                 value["auto_scaling_group_provider"]
             )
         )
@@ -46,12 +46,12 @@ def serialize_aws_json_1_1(value: CreateCapacityProviderRequest) -> dict:
         import capo_ecs.types.create_managed_instances_provider_configuration
 
         out["managedInstancesProvider"] = (
-            capo_ecs.types.create_managed_instances_provider_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.create_managed_instances_provider_configuration._serialize_aws_json_1_1(
                 value["managed_instances_provider"]
             )
         )
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     return out

@@ -13,12 +13,12 @@ Features: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Features:
+def _deserialize_json(data: dict) -> Features:
     out: Features = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_securityhub.types.feature_detail
 
-        out[key] = capo_securityhub.types.feature_detail.deserialize_json(value)
+        out[key] = capo_securityhub.types.feature_detail._deserialize_json(value)
     return out

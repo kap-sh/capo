@@ -17,7 +17,7 @@ class UpdateCrawlerScheduleRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateCrawlerScheduleRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateCrawlerScheduleRequest) -> dict:
     out: dict = {}
     out["CrawlerName"] = value["crawler_name"]
     if "schedule" in value:

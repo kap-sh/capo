@@ -24,7 +24,7 @@ class UpdateClusterVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateClusterVersionRequest) -> dict:
+def _serialize_json(value: UpdateClusterVersionRequest) -> dict:
     out: dict = {}
     out["version"] = value["version"]
     if "client_request_token" in value:
@@ -34,7 +34,7 @@ def serialize_json(value: UpdateClusterVersionRequest) -> dict:
     if "rollback_config" in value:
         import capo_eks.types.rollback_config
 
-        out["rollbackConfig"] = capo_eks.types.rollback_config.serialize_json(
+        out["rollbackConfig"] = capo_eks.types.rollback_config._serialize_json(
             value["rollback_config"]
         )
     return out

@@ -11,7 +11,7 @@ ExtensionVersionSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ExtensionVersionSummaries:
+def _deserialize_aws_json_1_1(data: list) -> ExtensionVersionSummaries:
     import capo_sagemaker.types.extension_version_summary
 
     out: ExtensionVersionSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ExtensionVersionSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.extension_version_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.extension_version_summary._deserialize_aws_json_1_1(
                 item
             )
         )

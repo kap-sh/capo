@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidParameterValueException":
-            raise capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException.from_json(
+            raise capo_lambda.errors.invalid_parameter_value_exception.InvalidParameterValueException._from_json(
                 data, message, response=response
             )
         case "ResourceConflictException":
-            raise capo_lambda.errors.resource_conflict_exception.ResourceConflictException.from_json(
+            raise capo_lambda.errors.resource_conflict_exception.ResourceConflictException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_lambda.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_lambda.errors.service_exception.ServiceException.from_json(
+            raise capo_lambda.errors.service_exception.ServiceException._from_json(
                 data, message, response=response
             )
         case "TooManyRequestsException":
-            raise capo_lambda.errors.too_many_requests_exception.TooManyRequestsException.from_json(
+            raise capo_lambda.errors.too_many_requests_exception.TooManyRequestsException._from_json(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.update_function_url_config_response.UpdateFunctionUrlConfigResponse:
-    out: capo_lambda.types.update_function_url_config_response.UpdateFunctionUrlConfigResponse = capo_lambda.types.update_function_url_config_response.deserialize_json(
+    out: capo_lambda.types.update_function_url_config_response.UpdateFunctionUrlConfigResponse = capo_lambda.types.update_function_url_config_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_lambda.types.update_function_url_config_response.UpdateFunctionUrlConfigResponse:
-    out: capo_lambda.types.update_function_url_config_response.UpdateFunctionUrlConfigResponse = capo_lambda.types.update_function_url_config_response.deserialize_json(
+    out: capo_lambda.types.update_function_url_config_response.UpdateFunctionUrlConfigResponse = capo_lambda.types.update_function_url_config_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -125,7 +125,7 @@ def build_request(
         params.append(("Qualifier", input_["qualifier"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_lambda.types.update_function_url_config_request.serialize_json(input_),
+        capo_lambda.types.update_function_url_config_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

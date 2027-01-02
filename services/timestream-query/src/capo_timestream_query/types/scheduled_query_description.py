@@ -69,7 +69,7 @@ class ScheduledQueryDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
+def _deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
     out: ScheduledQueryDescription = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -87,7 +87,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.time
 
         out["creation_time"] = (
-            capo_timestream_query.types.time.deserialize_aws_json_1_0(
+            capo_timestream_query.types.time._deserialize_aws_json_1_0(
                 data["CreationTime"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.scheduled_query_state
 
         out["state"] = (
-            capo_timestream_query.types.scheduled_query_state.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_state._deserialize_aws_json_1_0(
                 data["State"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.time
 
         out["previous_invocation_time"] = (
-            capo_timestream_query.types.time.deserialize_aws_json_1_0(
+            capo_timestream_query.types.time._deserialize_aws_json_1_0(
                 data["PreviousInvocationTime"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.time
 
         out["next_invocation_time"] = (
-            capo_timestream_query.types.time.deserialize_aws_json_1_0(
+            capo_timestream_query.types.time._deserialize_aws_json_1_0(
                 data["NextInvocationTime"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.schedule_configuration
 
         out["schedule_configuration"] = (
-            capo_timestream_query.types.schedule_configuration.deserialize_aws_json_1_0(
+            capo_timestream_query.types.schedule_configuration._deserialize_aws_json_1_0(
                 data["ScheduleConfiguration"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.notification_configuration
 
         out["notification_configuration"] = (
-            capo_timestream_query.types.notification_configuration.deserialize_aws_json_1_0(
+            capo_timestream_query.types.notification_configuration._deserialize_aws_json_1_0(
                 data["NotificationConfiguration"]
             )
         )
@@ -149,7 +149,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.target_configuration
 
         out["target_configuration"] = (
-            capo_timestream_query.types.target_configuration.deserialize_aws_json_1_0(
+            capo_timestream_query.types.target_configuration._deserialize_aws_json_1_0(
                 data["TargetConfiguration"]
             )
         )
@@ -163,7 +163,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.error_report_configuration
 
         out["error_report_configuration"] = (
-            capo_timestream_query.types.error_report_configuration.deserialize_aws_json_1_0(
+            capo_timestream_query.types.error_report_configuration._deserialize_aws_json_1_0(
                 data["ErrorReportConfiguration"]
             )
         )
@@ -171,7 +171,7 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.scheduled_query_run_summary
 
         out["last_run_summary"] = (
-            capo_timestream_query.types.scheduled_query_run_summary.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_run_summary._deserialize_aws_json_1_0(
                 data["LastRunSummary"]
             )
         )
@@ -179,14 +179,14 @@ def deserialize_aws_json_1_0(data: dict) -> ScheduledQueryDescription:
         import capo_timestream_query.types.scheduled_query_run_summary_list
 
         out["recently_failed_runs"] = (
-            capo_timestream_query.types.scheduled_query_run_summary_list.deserialize_aws_json_1_0(
+            capo_timestream_query.types.scheduled_query_run_summary_list._deserialize_aws_json_1_0(
                 data["RecentlyFailedRuns"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ScheduledQueryDescription) -> dict[str, Any]:
+def _redact_sensitive(value: ScheduledQueryDescription) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "query_string" in value:
         out["query_string"] = "*** Sensitive Data Redacted ***"

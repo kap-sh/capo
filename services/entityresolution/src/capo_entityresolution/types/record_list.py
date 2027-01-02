@@ -9,16 +9,18 @@ RecordList: TypeAlias = list["capo_entityresolution.types.record.Record"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RecordList) -> list:
+def _serialize_json(value: RecordList) -> list:
     import capo_entityresolution.types.record
 
     out: list = []
     for item in value:
-        out.append(capo_entityresolution.types.record.serialize_json(item))
+        out.append(capo_entityresolution.types.record._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: RecordList) -> list[Any]:
+def _redact_sensitive(value: RecordList) -> list[Any]:
     import capo_entityresolution.types.record
 
-    return [capo_entityresolution.types.record.redact_sensitive(item) for item in value]
+    return [
+        capo_entityresolution.types.record._redact_sensitive(item) for item in value
+    ]

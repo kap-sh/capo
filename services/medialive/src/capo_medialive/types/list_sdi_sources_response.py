@@ -17,7 +17,7 @@ class ListSdiSourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListSdiSourcesResponse:
+def _deserialize_json(data: dict) -> ListSdiSourcesResponse:
     out: ListSdiSourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -25,7 +25,7 @@ def deserialize_json(data: dict) -> ListSdiSourcesResponse:
         import capo_medialive.types.__list_of_sdi_source_summary
 
         out["sdi_sources"] = (
-            capo_medialive.types.__list_of_sdi_source_summary.deserialize_json(
+            capo_medialive.types.__list_of_sdi_source_summary._deserialize_json(
                 data["sdiSources"]
             )
         )

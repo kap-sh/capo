@@ -140,11 +140,11 @@ class WorkflowResource:
         ) -> dict[str, Any]:
             import capo_mwaa_serverless.types.create_workflow_request
 
-            return capo_mwaa_serverless.types.create_workflow_request.redact_sensitive(
+            return capo_mwaa_serverless.types.create_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWorkflow", redact_input=_redact_input),
         )
@@ -229,11 +229,11 @@ class WorkflowResource:
         ) -> dict[str, Any]:
             import capo_mwaa_serverless.types.get_workflow_response
 
-            return capo_mwaa_serverless.types.get_workflow_response.redact_sensitive(
+            return capo_mwaa_serverless.types.get_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflow", redact_output=_redact_output),
         )
@@ -327,11 +327,11 @@ class WorkflowResource:
         ) -> dict[str, Any]:
             import capo_mwaa_serverless.types.update_workflow_request
 
-            return capo_mwaa_serverless.types.update_workflow_request.redact_sensitive(
+            return capo_mwaa_serverless.types.update_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateWorkflow", redact_input=_redact_input),
         )
@@ -404,7 +404,7 @@ class WorkflowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_mwaa_serverless.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -457,7 +457,7 @@ class WorkflowResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_mwaa_serverless.types.list_workflows_request.ListWorkflowsRequest = {}
@@ -565,11 +565,11 @@ class AsyncWorkflowResource:
         ) -> dict[str, Any]:
             import capo_mwaa_serverless.types.create_workflow_request
 
-            return capo_mwaa_serverless.types.create_workflow_request.redact_sensitive(
+            return capo_mwaa_serverless.types.create_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateWorkflow", redact_input=_redact_input),
         )
@@ -655,11 +655,11 @@ class AsyncWorkflowResource:
         ) -> dict[str, Any]:
             import capo_mwaa_serverless.types.get_workflow_response
 
-            return capo_mwaa_serverless.types.get_workflow_response.redact_sensitive(
+            return capo_mwaa_serverless.types.get_workflow_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetWorkflow", redact_output=_redact_output),
         )
@@ -754,11 +754,11 @@ class AsyncWorkflowResource:
         ) -> dict[str, Any]:
             import capo_mwaa_serverless.types.update_workflow_request
 
-            return capo_mwaa_serverless.types.update_workflow_request.redact_sensitive(
+            return capo_mwaa_serverless.types.update_workflow_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateWorkflow", redact_input=_redact_input),
         )
@@ -832,7 +832,7 @@ class AsyncWorkflowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteWorkflow")
         )
         input_: capo_mwaa_serverless.types.delete_workflow_request.DeleteWorkflowRequest = {
@@ -886,7 +886,7 @@ class AsyncWorkflowResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkflows")
         )
         input_: capo_mwaa_serverless.types.list_workflows_request.ListWorkflowsRequest = {}

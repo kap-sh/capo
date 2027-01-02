@@ -17,12 +17,12 @@ class GetDurableExecutionHistoryResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetDurableExecutionHistoryResponse:
+def _deserialize_json(data: dict) -> GetDurableExecutionHistoryResponse:
     out: GetDurableExecutionHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("Events") is not None:
         import capo_lambda.types.events
 
-        out["events"] = capo_lambda.types.events.deserialize_json(data["Events"])
+        out["events"] = capo_lambda.types.events._deserialize_json(data["Events"])
     else:
         out["events"] = []
     if data.get("NextMarker") is not None:
@@ -30,10 +30,10 @@ def deserialize_json(data: dict) -> GetDurableExecutionHistoryResponse:
     return out
 
 
-def redact_sensitive(value: GetDurableExecutionHistoryResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetDurableExecutionHistoryResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "events" in value:
         import capo_lambda.types.events
 
-        out["events"] = capo_lambda.types.events.redact_sensitive(value["events"])
+        out["events"] = capo_lambda.types.events._redact_sensitive(value["events"])
     return out

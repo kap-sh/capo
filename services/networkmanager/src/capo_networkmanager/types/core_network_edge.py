@@ -24,7 +24,7 @@ class CoreNetworkEdge(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkEdge:
+def _deserialize_json(data: dict) -> CoreNetworkEdge:
     out: CoreNetworkEdge = {}  # type: ignore[typeddict-item]
     if data.get("EdgeLocation") is not None:
         out["edge_location"] = data["EdgeLocation"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> CoreNetworkEdge:
         import capo_networkmanager.types.constrained_string_list
 
         out["inside_cidr_blocks"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
+            capo_networkmanager.types.constrained_string_list._deserialize_json(
                 data["InsideCidrBlocks"]
             )
         )

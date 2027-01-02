@@ -67,7 +67,7 @@ class PhoneNumberVerificationResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SendPhoneNumberVerification")
         )
         input_: capo_account.types.send_phone_number_verification_request.SendPhoneNumberVerificationRequest = {}
@@ -124,11 +124,11 @@ class PhoneNumberVerificationResource:
         ) -> dict[str, Any]:
             import capo_account.types.verify_phone_number_request
 
-            return capo_account.types.verify_phone_number_request.redact_sensitive(
+            return capo_account.types.verify_phone_number_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("VerifyPhoneNumber", redact_input=_redact_input),
         )
@@ -187,7 +187,7 @@ class AsyncPhoneNumberVerificationResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("SendPhoneNumberVerification")
         )
         input_: capo_account.types.send_phone_number_verification_request.SendPhoneNumberVerificationRequest = {}
@@ -245,11 +245,11 @@ class AsyncPhoneNumberVerificationResource:
         ) -> dict[str, Any]:
             import capo_account.types.verify_phone_number_request
 
-            return capo_account.types.verify_phone_number_request.redact_sensitive(
+            return capo_account.types.verify_phone_number_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("VerifyPhoneNumber", redact_input=_redact_input),
         )

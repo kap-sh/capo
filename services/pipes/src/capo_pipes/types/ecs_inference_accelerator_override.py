@@ -16,7 +16,7 @@ class EcsInferenceAcceleratorOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsInferenceAcceleratorOverride) -> dict:
+def _serialize_json(value: EcsInferenceAcceleratorOverride) -> dict:
     out: dict = {}
     if "device_name" in value:
         out["deviceName"] = value["device_name"]
@@ -25,7 +25,7 @@ def serialize_json(value: EcsInferenceAcceleratorOverride) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EcsInferenceAcceleratorOverride:
+def _deserialize_json(data: dict) -> EcsInferenceAcceleratorOverride:
     out: EcsInferenceAcceleratorOverride = {}  # type: ignore[typeddict-item]
     if data.get("deviceName") is not None:
         out["device_name"] = data["deviceName"]

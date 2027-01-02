@@ -46,7 +46,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.get_function_response.GetFunctionResponse:
     out: capo_mediatailor.types.get_function_response.GetFunctionResponse = (
-        capo_mediatailor.types.get_function_response.deserialize_json(
+        capo_mediatailor.types.get_function_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -57,7 +57,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_mediatailor.types.get_function_response.GetFunctionResponse:
     out: capo_mediatailor.types.get_function_response.GetFunctionResponse = (
-        capo_mediatailor.types.get_function_response.deserialize_json(
+        capo_mediatailor.types.get_function_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )

@@ -16,7 +16,7 @@ class SampleDocumentKeys(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SampleDocumentKeys) -> dict:
+def _serialize_aws_json_1_0(value: SampleDocumentKeys) -> dict:
     out: dict = {}
     if "input" in value:
         out["input"] = value["input"]
@@ -25,7 +25,7 @@ def serialize_aws_json_1_0(value: SampleDocumentKeys) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> SampleDocumentKeys:
+def _deserialize_aws_json_1_0(data: dict) -> SampleDocumentKeys:
     out: SampleDocumentKeys = {}  # type: ignore[typeddict-item]
     if data.get("input") is not None:
         out["input"] = data["input"]

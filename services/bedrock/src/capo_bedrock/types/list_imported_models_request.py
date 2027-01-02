@@ -33,6 +33,6 @@ class ListImportedModelsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListImportedModelsRequest) -> dict:
+def _serialize_json(value: ListImportedModelsRequest) -> dict:
     out: dict = {}
     return out

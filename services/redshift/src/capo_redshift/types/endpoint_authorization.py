@@ -39,7 +39,7 @@ class EndpointAuthorization(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> EndpointAuthorization:
+def _deserialize_query(el: Element) -> EndpointAuthorization:
     out: EndpointAuthorization = {}  # type: ignore[typeddict-item]
     child_grantor = el.find("Grantor")
     if child_grantor is not None:
@@ -54,7 +54,7 @@ def deserialize_query(el: Element) -> EndpointAuthorization:
     if child_authorize_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["authorize_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["authorize_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_authorize_time
         )
     child_cluster_status = el.find("ClusterStatus")
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> EndpointAuthorization:
     if child_status is not None:
         import capo_redshift.types.authorization_status
 
-        out["status"] = capo_redshift.types.authorization_status.deserialize_query(
+        out["status"] = capo_redshift.types.authorization_status._deserialize_query(
             child_status
         )
     child_allowed_all_vp_cs = el.find("AllowedAllVPCs")
@@ -77,7 +77,7 @@ def deserialize_query(el: Element) -> EndpointAuthorization:
         import capo_redshift.types.vpc_identifier_list
 
         out["allowed_vp_cs"] = (
-            capo_redshift.types.vpc_identifier_list.deserialize_query(
+            capo_redshift.types.vpc_identifier_list._deserialize_query(
                 child_allowed_vp_cs
             )
         )

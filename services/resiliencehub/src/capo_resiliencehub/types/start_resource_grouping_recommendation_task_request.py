@@ -14,7 +14,7 @@ class StartResourceGroupingRecommendationTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartResourceGroupingRecommendationTaskRequest) -> dict:
+def _serialize_json(value: StartResourceGroupingRecommendationTaskRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     return out

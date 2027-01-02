@@ -34,7 +34,7 @@ DestinationConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DestinationConfiguration) -> dict:
+def _serialize_json(value: DestinationConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DestinationConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -43,7 +43,7 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         import capo_ivschat.types.s3_destination_configuration
 
         return {
-            "s3": capo_ivschat.types.s3_destination_configuration.serialize_json(
+            "s3": capo_ivschat.types.s3_destination_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -51,7 +51,7 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         import capo_ivschat.types.cloud_watch_logs_destination_configuration
 
         return {
-            "cloudWatchLogs": capo_ivschat.types.cloud_watch_logs_destination_configuration.serialize_json(
+            "cloudWatchLogs": capo_ivschat.types.cloud_watch_logs_destination_configuration._serialize_json(
                 value["cloudWatchLogs"]
             )
         }
@@ -59,7 +59,7 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         import capo_ivschat.types.firehose_destination_configuration
 
         return {
-            "firehose": capo_ivschat.types.firehose_destination_configuration.serialize_json(
+            "firehose": capo_ivschat.types.firehose_destination_configuration._serialize_json(
                 value["firehose"]
             )
         }
@@ -67,12 +67,12 @@ def serialize_json(value: DestinationConfiguration) -> dict:
         raise SerializationError("DestinationConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> DestinationConfiguration:
+def _deserialize_json(data: dict) -> DestinationConfiguration:
     if data.get("s3") is not None:
         import capo_ivschat.types.s3_destination_configuration
 
         return {
-            "s3": capo_ivschat.types.s3_destination_configuration.deserialize_json(
+            "s3": capo_ivschat.types.s3_destination_configuration._deserialize_json(
                 data["s3"]
             )
         }
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
         import capo_ivschat.types.cloud_watch_logs_destination_configuration
 
         return {
-            "cloudWatchLogs": capo_ivschat.types.cloud_watch_logs_destination_configuration.deserialize_json(
+            "cloudWatchLogs": capo_ivschat.types.cloud_watch_logs_destination_configuration._deserialize_json(
                 data["cloudWatchLogs"]
             )
         }
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> DestinationConfiguration:
         import capo_ivschat.types.firehose_destination_configuration
 
         return {
-            "firehose": capo_ivschat.types.firehose_destination_configuration.deserialize_json(
+            "firehose": capo_ivschat.types.firehose_destination_configuration._deserialize_json(
                 data["firehose"]
             )
         }

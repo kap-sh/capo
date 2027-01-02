@@ -19,12 +19,12 @@ class ListQueriesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQueriesResponse:
+def _deserialize_json(data: dict) -> ListQueriesResponse:
     out: ListQueriesResponse = {}  # type: ignore[typeddict-item]
     if data.get("queries") is not None:
         import capo_iotsitewise.types.query_summary_list
 
-        out["queries"] = capo_iotsitewise.types.query_summary_list.deserialize_json(
+        out["queries"] = capo_iotsitewise.types.query_summary_list._deserialize_json(
             data["queries"]
         )
     else:

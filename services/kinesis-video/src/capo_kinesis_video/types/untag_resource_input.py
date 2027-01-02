@@ -17,12 +17,12 @@ class UntagResourceInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceInput) -> dict:
+def _serialize_json(value: UntagResourceInput) -> dict:
     out: dict = {}
     out["ResourceARN"] = value["resource_arn"]
     import capo_kinesis_video.types.tag_key_list
 
-    out["TagKeyList"] = capo_kinesis_video.types.tag_key_list.serialize_json(
+    out["TagKeyList"] = capo_kinesis_video.types.tag_key_list._serialize_json(
         value["tag_key_list"]
     )
     return out

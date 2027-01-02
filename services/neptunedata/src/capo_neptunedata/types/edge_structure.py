@@ -18,7 +18,7 @@ class EdgeStructure(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EdgeStructure:
+def _deserialize_json(data: dict) -> EdgeStructure:
     out: EdgeStructure = {}  # type: ignore[typeddict-item]
     if data.get("count") is not None:
         out["count"] = data["count"]
@@ -26,7 +26,7 @@ def deserialize_json(data: dict) -> EdgeStructure:
         import capo_neptunedata.types.edge_properties
 
         out["edge_properties"] = (
-            capo_neptunedata.types.edge_properties.deserialize_json(
+            capo_neptunedata.types.edge_properties._deserialize_json(
                 data["edgeProperties"]
             )
         )

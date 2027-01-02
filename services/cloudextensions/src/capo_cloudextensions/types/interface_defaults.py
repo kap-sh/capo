@@ -16,37 +16,39 @@ class InterfaceDefaults(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InterfaceDefaults) -> dict:
+def _serialize_json(value: InterfaceDefaults) -> dict:
     out: dict = {}
     if "http" in value:
         import capo_cloudextensions.types.http_interface_defaults
 
-        out["http"] = capo_cloudextensions.types.http_interface_defaults.serialize_json(
-            value["http"]
+        out["http"] = (
+            capo_cloudextensions.types.http_interface_defaults._serialize_json(
+                value["http"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InterfaceDefaults:
+def _deserialize_json(data: dict) -> InterfaceDefaults:
     out: InterfaceDefaults = {}  # type: ignore[typeddict-item]
     if data.get("http") is not None:
         import capo_cloudextensions.types.http_interface_defaults
 
         out["http"] = (
-            capo_cloudextensions.types.http_interface_defaults.deserialize_json(
+            capo_cloudextensions.types.http_interface_defaults._deserialize_json(
                 data["http"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InterfaceDefaults) -> dict[str, Any]:
+def _redact_sensitive(value: InterfaceDefaults) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "http" in value:
         import capo_cloudextensions.types.http_interface_defaults
 
         out["http"] = (
-            capo_cloudextensions.types.http_interface_defaults.redact_sensitive(
+            capo_cloudextensions.types.http_interface_defaults._redact_sensitive(
                 value["http"]
             )
         )

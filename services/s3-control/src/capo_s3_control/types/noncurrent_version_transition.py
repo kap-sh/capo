@@ -21,7 +21,7 @@ class NoncurrentVersionTransition(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(
+def _serialize_xml(
     value: NoncurrentVersionTransition, parent: Element, tag: str
 ) -> None:
     el = SubElement(parent, tag)
@@ -29,12 +29,12 @@ def serialize_xml(
     if "storage_class" in value:
         import capo_s3_control.types.transition_storage_class
 
-        capo_s3_control.types.transition_storage_class.serialize_xml(
+        capo_s3_control.types.transition_storage_class._serialize_xml(
             value["storage_class"], el, "StorageClass"
         )
 
 
-def deserialize_xml(el: Element) -> NoncurrentVersionTransition:
+def _deserialize_xml(el: Element) -> NoncurrentVersionTransition:
     out: NoncurrentVersionTransition = {}  # type: ignore[typeddict-item]
     child_noncurrent_days = el.find("NoncurrentDays")
     if child_noncurrent_days is not None:
@@ -46,7 +46,7 @@ def deserialize_xml(el: Element) -> NoncurrentVersionTransition:
         import capo_s3_control.types.transition_storage_class
 
         out["storage_class"] = (
-            capo_s3_control.types.transition_storage_class.deserialize_xml(
+            capo_s3_control.types.transition_storage_class._deserialize_xml(
                 child_storage_class
             )
         )

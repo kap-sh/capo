@@ -14,13 +14,13 @@ class VirtualNodeServiceProvider(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VirtualNodeServiceProvider) -> dict:
+def _serialize_json(value: VirtualNodeServiceProvider) -> dict:
     out: dict = {}
     out["virtualNodeName"] = value["virtual_node_name"]
     return out
 
 
-def deserialize_json(data: dict) -> VirtualNodeServiceProvider:
+def _deserialize_json(data: dict) -> VirtualNodeServiceProvider:
     out: VirtualNodeServiceProvider = {}  # type: ignore[typeddict-item]
     if data.get("virtualNodeName") is not None:
         out["virtual_node_name"] = data["virtualNodeName"]

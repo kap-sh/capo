@@ -256,13 +256,13 @@ class H265Settings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265Settings) -> dict:
+def _serialize_json(value: H265Settings) -> dict:
     out: dict = {}
     if "adaptive_quantization" in value:
         import capo_mediaconvert.types.h265_adaptive_quantization
 
         out["adaptiveQuantization"] = (
-            capo_mediaconvert.types.h265_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.h265_adaptive_quantization._serialize_json(
                 value["adaptive_quantization"]
             )
         )
@@ -270,7 +270,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_alternate_transfer_function_sei
 
         out["alternateTransferFunctionSei"] = (
-            capo_mediaconvert.types.h265_alternate_transfer_function_sei.serialize_json(
+            capo_mediaconvert.types.h265_alternate_transfer_function_sei._serialize_json(
                 value["alternate_transfer_function_sei"]
             )
         )
@@ -278,7 +278,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.bandwidth_reduction_filter
 
         out["bandwidthReductionFilter"] = (
-            capo_mediaconvert.types.bandwidth_reduction_filter.serialize_json(
+            capo_mediaconvert.types.bandwidth_reduction_filter._serialize_json(
                 value["bandwidth_reduction_filter"]
             )
         )
@@ -287,26 +287,28 @@ def serialize_json(value: H265Settings) -> dict:
     if "codec_level" in value:
         import capo_mediaconvert.types.h265_codec_level
 
-        out["codecLevel"] = capo_mediaconvert.types.h265_codec_level.serialize_json(
+        out["codecLevel"] = capo_mediaconvert.types.h265_codec_level._serialize_json(
             value["codec_level"]
         )
     if "codec_profile" in value:
         import capo_mediaconvert.types.h265_codec_profile
 
-        out["codecProfile"] = capo_mediaconvert.types.h265_codec_profile.serialize_json(
-            value["codec_profile"]
+        out["codecProfile"] = (
+            capo_mediaconvert.types.h265_codec_profile._serialize_json(
+                value["codec_profile"]
+            )
         )
     if "deblocking" in value:
         import capo_mediaconvert.types.h265_deblocking
 
-        out["deblocking"] = capo_mediaconvert.types.h265_deblocking.serialize_json(
+        out["deblocking"] = capo_mediaconvert.types.h265_deblocking._serialize_json(
             value["deblocking"]
         )
     if "dynamic_sub_gop" in value:
         import capo_mediaconvert.types.h265_dynamic_sub_gop
 
         out["dynamicSubGop"] = (
-            capo_mediaconvert.types.h265_dynamic_sub_gop.serialize_json(
+            capo_mediaconvert.types.h265_dynamic_sub_gop._serialize_json(
                 value["dynamic_sub_gop"]
             )
         )
@@ -314,7 +316,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_end_of_stream_markers
 
         out["endOfStreamMarkers"] = (
-            capo_mediaconvert.types.h265_end_of_stream_markers.serialize_json(
+            capo_mediaconvert.types.h265_end_of_stream_markers._serialize_json(
                 value["end_of_stream_markers"]
             )
         )
@@ -322,7 +324,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_flicker_adaptive_quantization
 
         out["flickerAdaptiveQuantization"] = (
-            capo_mediaconvert.types.h265_flicker_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.h265_flicker_adaptive_quantization._serialize_json(
                 value["flicker_adaptive_quantization"]
             )
         )
@@ -330,7 +332,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_framerate_control
 
         out["framerateControl"] = (
-            capo_mediaconvert.types.h265_framerate_control.serialize_json(
+            capo_mediaconvert.types.h265_framerate_control._serialize_json(
                 value["framerate_control"]
             )
         )
@@ -338,7 +340,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_framerate_conversion_algorithm
 
         out["framerateConversionAlgorithm"] = (
-            capo_mediaconvert.types.h265_framerate_conversion_algorithm.serialize_json(
+            capo_mediaconvert.types.h265_framerate_conversion_algorithm._serialize_json(
                 value["framerate_conversion_algorithm"]
             )
         )
@@ -350,7 +352,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_gop_b_reference
 
         out["gopBReference"] = (
-            capo_mediaconvert.types.h265_gop_b_reference.serialize_json(
+            capo_mediaconvert.types.h265_gop_b_reference._serialize_json(
                 value["gop_b_reference"]
             )
         )
@@ -370,7 +372,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_gop_size_units
 
         out["gopSizeUnits"] = (
-            capo_mediaconvert.types.h265_gop_size_units.serialize_json(
+            capo_mediaconvert.types.h265_gop_size_units._serialize_json(
                 value["gop_size_units"]
             )
         )
@@ -386,7 +388,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_interlace_mode
 
         out["interlaceMode"] = (
-            capo_mediaconvert.types.h265_interlace_mode.serialize_json(
+            capo_mediaconvert.types.h265_interlace_mode._serialize_json(
                 value["interlace_mode"]
             )
         )
@@ -398,7 +400,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_mv_over_picture_boundaries
 
         out["mvOverPictureBoundaries"] = (
-            capo_mediaconvert.types.h265_mv_over_picture_boundaries.serialize_json(
+            capo_mediaconvert.types.h265_mv_over_picture_boundaries._serialize_json(
                 value["mv_over_picture_boundaries"]
             )
         )
@@ -406,7 +408,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_mv_temporal_predictor
 
         out["mvTemporalPredictor"] = (
-            capo_mediaconvert.types.h265_mv_temporal_predictor.serialize_json(
+            capo_mediaconvert.types.h265_mv_temporal_predictor._serialize_json(
                 value["mv_temporal_predictor"]
             )
         )
@@ -419,7 +421,7 @@ def serialize_json(value: H265Settings) -> dict:
     if "par_control" in value:
         import capo_mediaconvert.types.h265_par_control
 
-        out["parControl"] = capo_mediaconvert.types.h265_par_control.serialize_json(
+        out["parControl"] = capo_mediaconvert.types.h265_par_control._serialize_json(
             value["par_control"]
         )
     if "par_denominator" in value:
@@ -430,7 +432,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["perFrameMetrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.serialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._serialize_json(
                 value["per_frame_metrics"]
             )
         )
@@ -438,21 +440,23 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_quality_tuning_level
 
         out["qualityTuningLevel"] = (
-            capo_mediaconvert.types.h265_quality_tuning_level.serialize_json(
+            capo_mediaconvert.types.h265_quality_tuning_level._serialize_json(
                 value["quality_tuning_level"]
             )
         )
     if "qvbr_settings" in value:
         import capo_mediaconvert.types.h265_qvbr_settings
 
-        out["qvbrSettings"] = capo_mediaconvert.types.h265_qvbr_settings.serialize_json(
-            value["qvbr_settings"]
+        out["qvbrSettings"] = (
+            capo_mediaconvert.types.h265_qvbr_settings._serialize_json(
+                value["qvbr_settings"]
+            )
         )
     if "rate_control_mode" in value:
         import capo_mediaconvert.types.h265_rate_control_mode
 
         out["rateControlMode"] = (
-            capo_mediaconvert.types.h265_rate_control_mode.serialize_json(
+            capo_mediaconvert.types.h265_rate_control_mode._serialize_json(
                 value["rate_control_mode"]
             )
         )
@@ -460,7 +464,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_sample_adaptive_offset_filter_mode
 
         out["sampleAdaptiveOffsetFilterMode"] = (
-            capo_mediaconvert.types.h265_sample_adaptive_offset_filter_mode.serialize_json(
+            capo_mediaconvert.types.h265_sample_adaptive_offset_filter_mode._serialize_json(
                 value["sample_adaptive_offset_filter_mode"]
             )
         )
@@ -468,7 +472,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_scan_type_conversion_mode
 
         out["scanTypeConversionMode"] = (
-            capo_mediaconvert.types.h265_scan_type_conversion_mode.serialize_json(
+            capo_mediaconvert.types.h265_scan_type_conversion_mode._serialize_json(
                 value["scan_type_conversion_mode"]
             )
         )
@@ -476,7 +480,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_scene_change_detect
 
         out["sceneChangeDetect"] = (
-            capo_mediaconvert.types.h265_scene_change_detect.serialize_json(
+            capo_mediaconvert.types.h265_scene_change_detect._serialize_json(
                 value["scene_change_detect"]
             )
         )
@@ -489,35 +493,35 @@ def serialize_json(value: H265Settings) -> dict:
     if "slow_pal" in value:
         import capo_mediaconvert.types.h265_slow_pal
 
-        out["slowPal"] = capo_mediaconvert.types.h265_slow_pal.serialize_json(
+        out["slowPal"] = capo_mediaconvert.types.h265_slow_pal._serialize_json(
             value["slow_pal"]
         )
     if "spatial_adaptive_quantization" in value:
         import capo_mediaconvert.types.h265_spatial_adaptive_quantization
 
         out["spatialAdaptiveQuantization"] = (
-            capo_mediaconvert.types.h265_spatial_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.h265_spatial_adaptive_quantization._serialize_json(
                 value["spatial_adaptive_quantization"]
             )
         )
     if "telecine" in value:
         import capo_mediaconvert.types.h265_telecine
 
-        out["telecine"] = capo_mediaconvert.types.h265_telecine.serialize_json(
+        out["telecine"] = capo_mediaconvert.types.h265_telecine._serialize_json(
             value["telecine"]
         )
     if "temporal_adaptive_quantization" in value:
         import capo_mediaconvert.types.h265_temporal_adaptive_quantization
 
         out["temporalAdaptiveQuantization"] = (
-            capo_mediaconvert.types.h265_temporal_adaptive_quantization.serialize_json(
+            capo_mediaconvert.types.h265_temporal_adaptive_quantization._serialize_json(
                 value["temporal_adaptive_quantization"]
             )
         )
     if "temporal_ids" in value:
         import capo_mediaconvert.types.h265_temporal_ids
 
-        out["temporalIds"] = capo_mediaconvert.types.h265_temporal_ids.serialize_json(
+        out["temporalIds"] = capo_mediaconvert.types.h265_temporal_ids._serialize_json(
             value["temporal_ids"]
         )
     if "tile_height" in value:
@@ -525,7 +529,7 @@ def serialize_json(value: H265Settings) -> dict:
     if "tile_padding" in value:
         import capo_mediaconvert.types.h265_tile_padding
 
-        out["tilePadding"] = capo_mediaconvert.types.h265_tile_padding.serialize_json(
+        out["tilePadding"] = capo_mediaconvert.types.h265_tile_padding._serialize_json(
             value["tile_padding"]
         )
     if "tile_width" in value:
@@ -533,12 +537,14 @@ def serialize_json(value: H265Settings) -> dict:
     if "tiles" in value:
         import capo_mediaconvert.types.h265_tiles
 
-        out["tiles"] = capo_mediaconvert.types.h265_tiles.serialize_json(value["tiles"])
+        out["tiles"] = capo_mediaconvert.types.h265_tiles._serialize_json(
+            value["tiles"]
+        )
     if "tree_block_size" in value:
         import capo_mediaconvert.types.h265_tree_block_size
 
         out["treeBlockSize"] = (
-            capo_mediaconvert.types.h265_tree_block_size.serialize_json(
+            capo_mediaconvert.types.h265_tree_block_size._serialize_json(
                 value["tree_block_size"]
             )
         )
@@ -546,7 +552,7 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_unregistered_sei_timecode
 
         out["unregisteredSeiTimecode"] = (
-            capo_mediaconvert.types.h265_unregistered_sei_timecode.serialize_json(
+            capo_mediaconvert.types.h265_unregistered_sei_timecode._serialize_json(
                 value["unregistered_sei_timecode"]
             )
         )
@@ -554,20 +560,20 @@ def serialize_json(value: H265Settings) -> dict:
         import capo_mediaconvert.types.h265_write_mp4_packaging_type
 
         out["writeMp4PackagingType"] = (
-            capo_mediaconvert.types.h265_write_mp4_packaging_type.serialize_json(
+            capo_mediaconvert.types.h265_write_mp4_packaging_type._serialize_json(
                 value["write_mp4_packaging_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> H265Settings:
+def _deserialize_json(data: dict) -> H265Settings:
     out: H265Settings = {}  # type: ignore[typeddict-item]
     if data.get("adaptiveQuantization") is not None:
         import capo_mediaconvert.types.h265_adaptive_quantization
 
         out["adaptive_quantization"] = (
-            capo_mediaconvert.types.h265_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.h265_adaptive_quantization._deserialize_json(
                 data["adaptiveQuantization"]
             )
         )
@@ -575,7 +581,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_alternate_transfer_function_sei
 
         out["alternate_transfer_function_sei"] = (
-            capo_mediaconvert.types.h265_alternate_transfer_function_sei.deserialize_json(
+            capo_mediaconvert.types.h265_alternate_transfer_function_sei._deserialize_json(
                 data["alternateTransferFunctionSei"]
             )
         )
@@ -583,7 +589,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.bandwidth_reduction_filter
 
         out["bandwidth_reduction_filter"] = (
-            capo_mediaconvert.types.bandwidth_reduction_filter.deserialize_json(
+            capo_mediaconvert.types.bandwidth_reduction_filter._deserialize_json(
                 data["bandwidthReductionFilter"]
             )
         )
@@ -592,28 +598,28 @@ def deserialize_json(data: dict) -> H265Settings:
     if data.get("codecLevel") is not None:
         import capo_mediaconvert.types.h265_codec_level
 
-        out["codec_level"] = capo_mediaconvert.types.h265_codec_level.deserialize_json(
+        out["codec_level"] = capo_mediaconvert.types.h265_codec_level._deserialize_json(
             data["codecLevel"]
         )
     if data.get("codecProfile") is not None:
         import capo_mediaconvert.types.h265_codec_profile
 
         out["codec_profile"] = (
-            capo_mediaconvert.types.h265_codec_profile.deserialize_json(
+            capo_mediaconvert.types.h265_codec_profile._deserialize_json(
                 data["codecProfile"]
             )
         )
     if data.get("deblocking") is not None:
         import capo_mediaconvert.types.h265_deblocking
 
-        out["deblocking"] = capo_mediaconvert.types.h265_deblocking.deserialize_json(
+        out["deblocking"] = capo_mediaconvert.types.h265_deblocking._deserialize_json(
             data["deblocking"]
         )
     if data.get("dynamicSubGop") is not None:
         import capo_mediaconvert.types.h265_dynamic_sub_gop
 
         out["dynamic_sub_gop"] = (
-            capo_mediaconvert.types.h265_dynamic_sub_gop.deserialize_json(
+            capo_mediaconvert.types.h265_dynamic_sub_gop._deserialize_json(
                 data["dynamicSubGop"]
             )
         )
@@ -621,7 +627,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_end_of_stream_markers
 
         out["end_of_stream_markers"] = (
-            capo_mediaconvert.types.h265_end_of_stream_markers.deserialize_json(
+            capo_mediaconvert.types.h265_end_of_stream_markers._deserialize_json(
                 data["endOfStreamMarkers"]
             )
         )
@@ -629,7 +635,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_flicker_adaptive_quantization
 
         out["flicker_adaptive_quantization"] = (
-            capo_mediaconvert.types.h265_flicker_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.h265_flicker_adaptive_quantization._deserialize_json(
                 data["flickerAdaptiveQuantization"]
             )
         )
@@ -637,7 +643,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_framerate_control
 
         out["framerate_control"] = (
-            capo_mediaconvert.types.h265_framerate_control.deserialize_json(
+            capo_mediaconvert.types.h265_framerate_control._deserialize_json(
                 data["framerateControl"]
             )
         )
@@ -645,7 +651,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_framerate_conversion_algorithm
 
         out["framerate_conversion_algorithm"] = (
-            capo_mediaconvert.types.h265_framerate_conversion_algorithm.deserialize_json(
+            capo_mediaconvert.types.h265_framerate_conversion_algorithm._deserialize_json(
                 data["framerateConversionAlgorithm"]
             )
         )
@@ -657,7 +663,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_gop_b_reference
 
         out["gop_b_reference"] = (
-            capo_mediaconvert.types.h265_gop_b_reference.deserialize_json(
+            capo_mediaconvert.types.h265_gop_b_reference._deserialize_json(
                 data["gopBReference"]
             )
         )
@@ -669,7 +675,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_gop_size_units
 
         out["gop_size_units"] = (
-            capo_mediaconvert.types.h265_gop_size_units.deserialize_json(
+            capo_mediaconvert.types.h265_gop_size_units._deserialize_json(
                 data["gopSizeUnits"]
             )
         )
@@ -685,7 +691,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_interlace_mode
 
         out["interlace_mode"] = (
-            capo_mediaconvert.types.h265_interlace_mode.deserialize_json(
+            capo_mediaconvert.types.h265_interlace_mode._deserialize_json(
                 data["interlaceMode"]
             )
         )
@@ -697,7 +703,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_mv_over_picture_boundaries
 
         out["mv_over_picture_boundaries"] = (
-            capo_mediaconvert.types.h265_mv_over_picture_boundaries.deserialize_json(
+            capo_mediaconvert.types.h265_mv_over_picture_boundaries._deserialize_json(
                 data["mvOverPictureBoundaries"]
             )
         )
@@ -705,7 +711,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_mv_temporal_predictor
 
         out["mv_temporal_predictor"] = (
-            capo_mediaconvert.types.h265_mv_temporal_predictor.deserialize_json(
+            capo_mediaconvert.types.h265_mv_temporal_predictor._deserialize_json(
                 data["mvTemporalPredictor"]
             )
         )
@@ -718,7 +724,7 @@ def deserialize_json(data: dict) -> H265Settings:
     if data.get("parControl") is not None:
         import capo_mediaconvert.types.h265_par_control
 
-        out["par_control"] = capo_mediaconvert.types.h265_par_control.deserialize_json(
+        out["par_control"] = capo_mediaconvert.types.h265_par_control._deserialize_json(
             data["parControl"]
         )
     if data.get("parDenominator") is not None:
@@ -729,7 +735,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.__list_of_frame_metric_type
 
         out["per_frame_metrics"] = (
-            capo_mediaconvert.types.__list_of_frame_metric_type.deserialize_json(
+            capo_mediaconvert.types.__list_of_frame_metric_type._deserialize_json(
                 data["perFrameMetrics"]
             )
         )
@@ -737,7 +743,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_quality_tuning_level
 
         out["quality_tuning_level"] = (
-            capo_mediaconvert.types.h265_quality_tuning_level.deserialize_json(
+            capo_mediaconvert.types.h265_quality_tuning_level._deserialize_json(
                 data["qualityTuningLevel"]
             )
         )
@@ -745,7 +751,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_qvbr_settings
 
         out["qvbr_settings"] = (
-            capo_mediaconvert.types.h265_qvbr_settings.deserialize_json(
+            capo_mediaconvert.types.h265_qvbr_settings._deserialize_json(
                 data["qvbrSettings"]
             )
         )
@@ -753,7 +759,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_rate_control_mode
 
         out["rate_control_mode"] = (
-            capo_mediaconvert.types.h265_rate_control_mode.deserialize_json(
+            capo_mediaconvert.types.h265_rate_control_mode._deserialize_json(
                 data["rateControlMode"]
             )
         )
@@ -761,7 +767,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_sample_adaptive_offset_filter_mode
 
         out["sample_adaptive_offset_filter_mode"] = (
-            capo_mediaconvert.types.h265_sample_adaptive_offset_filter_mode.deserialize_json(
+            capo_mediaconvert.types.h265_sample_adaptive_offset_filter_mode._deserialize_json(
                 data["sampleAdaptiveOffsetFilterMode"]
             )
         )
@@ -769,7 +775,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_scan_type_conversion_mode
 
         out["scan_type_conversion_mode"] = (
-            capo_mediaconvert.types.h265_scan_type_conversion_mode.deserialize_json(
+            capo_mediaconvert.types.h265_scan_type_conversion_mode._deserialize_json(
                 data["scanTypeConversionMode"]
             )
         )
@@ -777,7 +783,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_scene_change_detect
 
         out["scene_change_detect"] = (
-            capo_mediaconvert.types.h265_scene_change_detect.deserialize_json(
+            capo_mediaconvert.types.h265_scene_change_detect._deserialize_json(
                 data["sceneChangeDetect"]
             )
         )
@@ -790,28 +796,28 @@ def deserialize_json(data: dict) -> H265Settings:
     if data.get("slowPal") is not None:
         import capo_mediaconvert.types.h265_slow_pal
 
-        out["slow_pal"] = capo_mediaconvert.types.h265_slow_pal.deserialize_json(
+        out["slow_pal"] = capo_mediaconvert.types.h265_slow_pal._deserialize_json(
             data["slowPal"]
         )
     if data.get("spatialAdaptiveQuantization") is not None:
         import capo_mediaconvert.types.h265_spatial_adaptive_quantization
 
         out["spatial_adaptive_quantization"] = (
-            capo_mediaconvert.types.h265_spatial_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.h265_spatial_adaptive_quantization._deserialize_json(
                 data["spatialAdaptiveQuantization"]
             )
         )
     if data.get("telecine") is not None:
         import capo_mediaconvert.types.h265_telecine
 
-        out["telecine"] = capo_mediaconvert.types.h265_telecine.deserialize_json(
+        out["telecine"] = capo_mediaconvert.types.h265_telecine._deserialize_json(
             data["telecine"]
         )
     if data.get("temporalAdaptiveQuantization") is not None:
         import capo_mediaconvert.types.h265_temporal_adaptive_quantization
 
         out["temporal_adaptive_quantization"] = (
-            capo_mediaconvert.types.h265_temporal_adaptive_quantization.deserialize_json(
+            capo_mediaconvert.types.h265_temporal_adaptive_quantization._deserialize_json(
                 data["temporalAdaptiveQuantization"]
             )
         )
@@ -819,7 +825,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_temporal_ids
 
         out["temporal_ids"] = (
-            capo_mediaconvert.types.h265_temporal_ids.deserialize_json(
+            capo_mediaconvert.types.h265_temporal_ids._deserialize_json(
                 data["temporalIds"]
             )
         )
@@ -829,7 +835,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_tile_padding
 
         out["tile_padding"] = (
-            capo_mediaconvert.types.h265_tile_padding.deserialize_json(
+            capo_mediaconvert.types.h265_tile_padding._deserialize_json(
                 data["tilePadding"]
             )
         )
@@ -838,14 +844,14 @@ def deserialize_json(data: dict) -> H265Settings:
     if data.get("tiles") is not None:
         import capo_mediaconvert.types.h265_tiles
 
-        out["tiles"] = capo_mediaconvert.types.h265_tiles.deserialize_json(
+        out["tiles"] = capo_mediaconvert.types.h265_tiles._deserialize_json(
             data["tiles"]
         )
     if data.get("treeBlockSize") is not None:
         import capo_mediaconvert.types.h265_tree_block_size
 
         out["tree_block_size"] = (
-            capo_mediaconvert.types.h265_tree_block_size.deserialize_json(
+            capo_mediaconvert.types.h265_tree_block_size._deserialize_json(
                 data["treeBlockSize"]
             )
         )
@@ -853,7 +859,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_unregistered_sei_timecode
 
         out["unregistered_sei_timecode"] = (
-            capo_mediaconvert.types.h265_unregistered_sei_timecode.deserialize_json(
+            capo_mediaconvert.types.h265_unregistered_sei_timecode._deserialize_json(
                 data["unregisteredSeiTimecode"]
             )
         )
@@ -861,7 +867,7 @@ def deserialize_json(data: dict) -> H265Settings:
         import capo_mediaconvert.types.h265_write_mp4_packaging_type
 
         out["write_mp4_packaging_type"] = (
-            capo_mediaconvert.types.h265_write_mp4_packaging_type.deserialize_json(
+            capo_mediaconvert.types.h265_write_mp4_packaging_type._deserialize_json(
                 data["writeMp4PackagingType"]
             )
         )

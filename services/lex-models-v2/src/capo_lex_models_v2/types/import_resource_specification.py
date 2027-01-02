@@ -30,13 +30,13 @@ class ImportResourceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportResourceSpecification) -> dict:
+def _serialize_json(value: ImportResourceSpecification) -> dict:
     out: dict = {}
     if "bot_import_specification" in value:
         import capo_lex_models_v2.types.bot_import_specification
 
         out["botImportSpecification"] = (
-            capo_lex_models_v2.types.bot_import_specification.serialize_json(
+            capo_lex_models_v2.types.bot_import_specification._serialize_json(
                 value["bot_import_specification"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_json(value: ImportResourceSpecification) -> dict:
         import capo_lex_models_v2.types.bot_locale_import_specification
 
         out["botLocaleImportSpecification"] = (
-            capo_lex_models_v2.types.bot_locale_import_specification.serialize_json(
+            capo_lex_models_v2.types.bot_locale_import_specification._serialize_json(
                 value["bot_locale_import_specification"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_json(value: ImportResourceSpecification) -> dict:
         import capo_lex_models_v2.types.custom_vocabulary_import_specification
 
         out["customVocabularyImportSpecification"] = (
-            capo_lex_models_v2.types.custom_vocabulary_import_specification.serialize_json(
+            capo_lex_models_v2.types.custom_vocabulary_import_specification._serialize_json(
                 value["custom_vocabulary_import_specification"]
             )
         )
@@ -60,20 +60,20 @@ def serialize_json(value: ImportResourceSpecification) -> dict:
         import capo_lex_models_v2.types.test_set_import_resource_specification
 
         out["testSetImportResourceSpecification"] = (
-            capo_lex_models_v2.types.test_set_import_resource_specification.serialize_json(
+            capo_lex_models_v2.types.test_set_import_resource_specification._serialize_json(
                 value["test_set_import_resource_specification"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ImportResourceSpecification:
+def _deserialize_json(data: dict) -> ImportResourceSpecification:
     out: ImportResourceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("botImportSpecification") is not None:
         import capo_lex_models_v2.types.bot_import_specification
 
         out["bot_import_specification"] = (
-            capo_lex_models_v2.types.bot_import_specification.deserialize_json(
+            capo_lex_models_v2.types.bot_import_specification._deserialize_json(
                 data["botImportSpecification"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> ImportResourceSpecification:
         import capo_lex_models_v2.types.bot_locale_import_specification
 
         out["bot_locale_import_specification"] = (
-            capo_lex_models_v2.types.bot_locale_import_specification.deserialize_json(
+            capo_lex_models_v2.types.bot_locale_import_specification._deserialize_json(
                 data["botLocaleImportSpecification"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> ImportResourceSpecification:
         import capo_lex_models_v2.types.custom_vocabulary_import_specification
 
         out["custom_vocabulary_import_specification"] = (
-            capo_lex_models_v2.types.custom_vocabulary_import_specification.deserialize_json(
+            capo_lex_models_v2.types.custom_vocabulary_import_specification._deserialize_json(
                 data["customVocabularyImportSpecification"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ImportResourceSpecification:
         import capo_lex_models_v2.types.test_set_import_resource_specification
 
         out["test_set_import_resource_specification"] = (
-            capo_lex_models_v2.types.test_set_import_resource_specification.deserialize_json(
+            capo_lex_models_v2.types.test_set_import_resource_specification._deserialize_json(
                 data["testSetImportResourceSpecification"]
             )
         )

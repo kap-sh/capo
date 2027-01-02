@@ -40,7 +40,7 @@ class UpdatePipelineRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePipelineRequest) -> dict:
+def _serialize_json(value: UpdatePipelineRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -54,7 +54,7 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
         import capo_elastic_transcoder.types.notifications
 
         out["Notifications"] = (
-            capo_elastic_transcoder.types.notifications.serialize_json(
+            capo_elastic_transcoder.types.notifications._serialize_json(
                 value["notifications"]
             )
         )
@@ -62,7 +62,7 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
         import capo_elastic_transcoder.types.pipeline_output_config
 
         out["ContentConfig"] = (
-            capo_elastic_transcoder.types.pipeline_output_config.serialize_json(
+            capo_elastic_transcoder.types.pipeline_output_config._serialize_json(
                 value["content_config"]
             )
         )
@@ -70,7 +70,7 @@ def serialize_json(value: UpdatePipelineRequest) -> dict:
         import capo_elastic_transcoder.types.pipeline_output_config
 
         out["ThumbnailConfig"] = (
-            capo_elastic_transcoder.types.pipeline_output_config.serialize_json(
+            capo_elastic_transcoder.types.pipeline_output_config._serialize_json(
                 value["thumbnail_config"]
             )
         )

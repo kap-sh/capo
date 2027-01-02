@@ -68,7 +68,7 @@ class RestoreFromDbBackupInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
+def _serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["dbBackupId"] = value["db_backup_id"]
@@ -84,7 +84,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.restore_mode
 
         out["restoreMode"] = (
-            capo_timestream_influxdb.types.restore_mode.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.restore_mode._serialize_aws_json_1_0(
                 value["restore_mode"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.vpc_subnet_id_list
 
         out["vpcSubnetIds"] = (
-            capo_timestream_influxdb.types.vpc_subnet_id_list.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.vpc_subnet_id_list._serialize_aws_json_1_0(
                 value["vpc_subnet_ids"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.vpc_security_group_id_list
 
         out["vpcSecurityGroupIds"] = (
-            capo_timestream_influxdb.types.vpc_security_group_id_list.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.vpc_security_group_id_list._serialize_aws_json_1_0(
                 value["vpc_security_group_ids"]
             )
         )
@@ -110,7 +110,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.log_delivery_configuration
 
         out["logDeliveryConfiguration"] = (
-            capo_timestream_influxdb.types.log_delivery_configuration.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.log_delivery_configuration._serialize_aws_json_1_0(
                 value["log_delivery_configuration"]
             )
         )
@@ -118,7 +118,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.maintenance_schedule
 
         out["maintenanceSchedule"] = (
-            capo_timestream_influxdb.types.maintenance_schedule.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.maintenance_schedule._serialize_aws_json_1_0(
                 value["maintenance_schedule"]
             )
         )
@@ -126,7 +126,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.request_tag_map
 
         out["tags"] = (
-            capo_timestream_influxdb.types.request_tag_map.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.request_tag_map._serialize_aws_json_1_0(
                 value["tags"]
             )
         )
@@ -136,7 +136,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.network_type
 
         out["networkType"] = (
-            capo_timestream_influxdb.types.network_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.network_type._serialize_aws_json_1_0(
                 value["network_type"]
             )
         )
@@ -144,7 +144,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.resource_deployment_type
 
         out["deploymentType"] = (
-            capo_timestream_influxdb.types.resource_deployment_type.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.resource_deployment_type._serialize_aws_json_1_0(
                 value["deployment_type"]
             )
         )
@@ -152,7 +152,7 @@ def serialize_aws_json_1_0(value: RestoreFromDbBackupInput) -> dict:
         import capo_timestream_influxdb.types.db_backup_configuration_input_list
 
         out["dbBackupConfigurations"] = (
-            capo_timestream_influxdb.types.db_backup_configuration_input_list.serialize_aws_json_1_0(
+            capo_timestream_influxdb.types.db_backup_configuration_input_list._serialize_aws_json_1_0(
                 value["db_backup_configurations"]
             )
         )

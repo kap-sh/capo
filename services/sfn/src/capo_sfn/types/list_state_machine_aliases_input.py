@@ -20,7 +20,7 @@ class ListStateMachineAliasesInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListStateMachineAliasesInput) -> dict:
+def _serialize_aws_json_1_0(value: ListStateMachineAliasesInput) -> dict:
     out: dict = {}
     out["stateMachineArn"] = value["state_machine_arn"]
     if "next_token" in value:

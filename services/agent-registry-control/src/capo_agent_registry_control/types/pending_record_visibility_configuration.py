@@ -19,13 +19,13 @@ class PendingRecordVisibilityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PendingRecordVisibilityConfiguration:
+def _deserialize_json(data: dict) -> PendingRecordVisibilityConfiguration:
     out: PendingRecordVisibilityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("change") is not None:
         import capo_agent_registry_control.types.record_visibility_configuration_change
 
         out["change"] = (
-            capo_agent_registry_control.types.record_visibility_configuration_change.deserialize_json(
+            capo_agent_registry_control.types.record_visibility_configuration_change._deserialize_json(
                 data["change"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_json(data: dict) -> PendingRecordVisibilityConfiguration:
     return out
 
 
-def redact_sensitive(value: PendingRecordVisibilityConfiguration) -> dict[str, Any]:
+def _redact_sensitive(value: PendingRecordVisibilityConfiguration) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "document" in value:
         out["document"] = "*** Sensitive Data Redacted ***"

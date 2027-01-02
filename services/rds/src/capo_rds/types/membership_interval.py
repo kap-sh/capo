@@ -18,16 +18,16 @@ class MembershipInterval(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MembershipInterval:
+def _deserialize_query(el: Element) -> MembershipInterval:
     out: MembershipInterval = {}  # type: ignore[typeddict-item]
     child_start = el.find("Start")
     if child_start is not None:
         import capo_rds.types.t_stamp
 
-        out["start"] = capo_rds.types.t_stamp.deserialize_query(child_start)
+        out["start"] = capo_rds.types.t_stamp._deserialize_query(child_start)
     child_end = el.find("End")
     if child_end is not None:
         import capo_rds.types.t_stamp
 
-        out["end"] = capo_rds.types.t_stamp.deserialize_query(child_end)
+        out["end"] = capo_rds.types.t_stamp._deserialize_query(child_end)
     return out

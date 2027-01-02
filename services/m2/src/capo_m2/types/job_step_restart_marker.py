@@ -25,7 +25,7 @@ class JobStepRestartMarker(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JobStepRestartMarker) -> dict:
+def _serialize_json(value: JobStepRestartMarker) -> dict:
     out: dict = {}
     out["fromStep"] = value["from_step"]
     if "from_proc_step" in value:
@@ -41,7 +41,7 @@ def serialize_json(value: JobStepRestartMarker) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> JobStepRestartMarker:
+def _deserialize_json(data: dict) -> JobStepRestartMarker:
     out: JobStepRestartMarker = {}  # type: ignore[typeddict-item]
     if data.get("fromStep") is not None:
         out["from_step"] = data["fromStep"]

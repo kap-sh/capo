@@ -19,7 +19,7 @@ class DeleteRegistrationFieldValueRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: DeleteRegistrationFieldValueRequest) -> dict:
+def _serialize_aws_json_1_0(value: DeleteRegistrationFieldValueRequest) -> dict:
     out: dict = {}
     out["RegistrationId"] = value["registration_id"]
     out["FieldPath"] = value["field_path"]

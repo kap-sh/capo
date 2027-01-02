@@ -26,7 +26,7 @@ class RestorationDescriptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RestorationDescriptionType:
+def _deserialize_aws_json_1_1(data: dict) -> RestorationDescriptionType:
     out: RestorationDescriptionType = {}  # type: ignore[typeddict-item]
     if data.get("RestoreId") is not None:
         out["restore_id"] = data["RestoreId"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> RestorationDescriptionType:
         import capo_cognito_identity_provider.types.restore_status_type
 
         out["restore_status"] = (
-            capo_cognito_identity_provider.types.restore_status_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.restore_status_type._deserialize_aws_json_1_1(
                 data["RestoreStatus"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> RestorationDescriptionType:
         import capo_cognito_identity_provider.types.date_type
 
         out["restore_timestamp"] = (
-            capo_cognito_identity_provider.types.date_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.date_type._deserialize_aws_json_1_1(
                 data["RestoreTimestamp"]
             )
         )

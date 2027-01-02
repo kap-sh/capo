@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "InternalException":
-            raise capo_datasync.errors.internal_exception.InternalException.from_cbor(
+            raise capo_datasync.errors.internal_exception.InternalException._from_cbor(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_datasync.errors.invalid_request_exception.InvalidRequestException.from_cbor(
+            raise capo_datasync.errors.invalid_request_exception.InvalidRequestException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -52,7 +52,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.create_location_smb_response.CreateLocationSmbResponse:
     out: capo_datasync.types.create_location_smb_response.CreateLocationSmbResponse = (
-        capo_datasync.types.create_location_smb_response.deserialize_cbor(
+        capo_datasync.types.create_location_smb_response._deserialize_cbor(
             cbor.loads(response.read())
         )
     )
@@ -63,7 +63,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_datasync.types.create_location_smb_response.CreateLocationSmbResponse:
     out: capo_datasync.types.create_location_smb_response.CreateLocationSmbResponse = (
-        capo_datasync.types.create_location_smb_response.deserialize_cbor(
+        capo_datasync.types.create_location_smb_response._deserialize_cbor(
             cbor.loads(await response.aread())
         )
     )
@@ -116,7 +116,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_datasync.types.create_location_smb_request.serialize_cbor(input_)
+        capo_datasync.types.create_location_smb_request._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

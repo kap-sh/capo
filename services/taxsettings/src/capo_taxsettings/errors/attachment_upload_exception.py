@@ -16,7 +16,7 @@ class AttachmentUploadException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttachmentUploadException_:
+def _deserialize_json(data: dict) -> AttachmentUploadException_:
     out: AttachmentUploadException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -48,13 +48,13 @@ class AttachmentUploadException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "AttachmentUploadException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)
 
 
-def redact_sensitive(value: AttachmentUploadException_) -> dict[str, Any]:
+def _redact_sensitive(value: AttachmentUploadException_) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message" in value:
         out["message"] = "*** Sensitive Data Redacted ***"

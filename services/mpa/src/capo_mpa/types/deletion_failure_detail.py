@@ -14,7 +14,7 @@ class DeletionFailureDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeletionFailureDetail:
+def _deserialize_json(data: dict) -> DeletionFailureDetail:
     out: DeletionFailureDetail = {}  # type: ignore[typeddict-item]
     if data.get("ServiceName") is not None:
         out["service_name"] = data["ServiceName"]

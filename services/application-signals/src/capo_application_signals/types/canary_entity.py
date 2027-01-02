@@ -9,7 +9,7 @@ class CanaryEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CanaryEntity) -> dict:
+def _serialize_json(value: CanaryEntity) -> dict:
     out: dict = {}
     out["CanaryName"] = value["canary_name"]
     return out

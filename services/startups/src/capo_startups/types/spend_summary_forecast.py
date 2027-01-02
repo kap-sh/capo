@@ -30,12 +30,12 @@ SpendSummaryForecast: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SpendSummaryForecast:
+def _deserialize_cbor(data: dict) -> SpendSummaryForecast:
     if data.get("result") is not None:
         import capo_startups.types.spend_summary_forecast_result
 
         return {
-            "result": capo_startups.types.spend_summary_forecast_result.deserialize_cbor(
+            "result": capo_startups.types.spend_summary_forecast_result._deserialize_cbor(
                 data["result"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> SpendSummaryForecast:
         import capo_startups.types.spend_summary_error
 
         return {
-            "error": capo_startups.types.spend_summary_error.deserialize_cbor(
+            "error": capo_startups.types.spend_summary_error._deserialize_cbor(
                 data["error"]
             )
         }

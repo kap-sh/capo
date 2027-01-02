@@ -20,13 +20,13 @@ class ListVpcEndpointsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListVpcEndpointsRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListVpcEndpointsRequest) -> dict:
     out: dict = {}
     if "vpc_endpoint_filters" in value:
         import capo_opensearchserverless.types.vpc_endpoint_filters
 
         out["vpcEndpointFilters"] = (
-            capo_opensearchserverless.types.vpc_endpoint_filters.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.vpc_endpoint_filters._serialize_aws_json_1_0(
                 value["vpc_endpoint_filters"]
             )
         )

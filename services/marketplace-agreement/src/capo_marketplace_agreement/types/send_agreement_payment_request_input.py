@@ -38,7 +38,7 @@ class SendAgreementPaymentRequestInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendAgreementPaymentRequestInput) -> dict:
+def _serialize_aws_json_1_0(value: SendAgreementPaymentRequestInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_0(value: SendAgreementPaymentRequestInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SendAgreementPaymentRequestInput) -> dict:
+def _serialize_cbor(value: SendAgreementPaymentRequestInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -69,7 +69,7 @@ def serialize_cbor(value: SendAgreementPaymentRequestInput) -> dict:
     return out
 
 
-def redact_sensitive(value: SendAgreementPaymentRequestInput) -> dict[str, Any]:
+def _redact_sensitive(value: SendAgreementPaymentRequestInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

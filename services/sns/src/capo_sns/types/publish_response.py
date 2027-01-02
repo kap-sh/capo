@@ -19,7 +19,7 @@ class PublishResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PublishResponse:
+def _deserialize_query(el: Element) -> PublishResponse:
     out: PublishResponse = {}  # type: ignore[typeddict-item]
     child_message_id = el.find("MessageId")
     if child_message_id is not None:

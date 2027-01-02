@@ -11,7 +11,7 @@ ResourceChanges: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ResourceChanges:
+def _deserialize_aws_json_1_1(data: list) -> ResourceChanges:
     import capo_service_catalog.types.resource_change
 
     out: ResourceChanges = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> ResourceChanges:
         if item is None:
             continue
         out.append(
-            capo_service_catalog.types.resource_change.deserialize_aws_json_1_1(item)
+            capo_service_catalog.types.resource_change._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ResourceChanges:
+def _deserialize_cbor(data: list) -> ResourceChanges:
     import capo_service_catalog.types.resource_change
 
     out: ResourceChanges = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_service_catalog.types.resource_change.deserialize_cbor(item))
+        out.append(capo_service_catalog.types.resource_change._deserialize_cbor(item))
     return out

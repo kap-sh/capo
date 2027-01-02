@@ -17,7 +17,7 @@ class StreamingDataPreviewOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StreamingDataPreviewOptions) -> dict:
+def _serialize_aws_json_1_1(value: StreamingDataPreviewOptions) -> dict:
     out: dict = {}
     if "polling_time" in value:
         out["PollingTime"] = value["polling_time"]
@@ -26,7 +26,7 @@ def serialize_aws_json_1_1(value: StreamingDataPreviewOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> StreamingDataPreviewOptions:
+def _deserialize_aws_json_1_1(data: dict) -> StreamingDataPreviewOptions:
     out: StreamingDataPreviewOptions = {}  # type: ignore[typeddict-item]
     if data.get("PollingTime") is not None:
         out["polling_time"] = data["PollingTime"]

@@ -18,7 +18,7 @@ class VerifyOTPMessageRequestParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerifyOTPMessageRequestParameters) -> dict:
+def _serialize_json(value: VerifyOTPMessageRequestParameters) -> dict:
     out: dict = {}
     if "destination_identity" in value:
         out["DestinationIdentity"] = value["destination_identity"]

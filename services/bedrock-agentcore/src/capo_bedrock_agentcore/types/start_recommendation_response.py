@@ -44,7 +44,7 @@ class StartRecommendationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartRecommendationResponse:
+def _deserialize_json(data: dict) -> StartRecommendationResponse:
     out: StartRecommendationResponse = {}  # type: ignore[typeddict-item]
     if data.get("recommendationId") is not None:
         out["recommendation_id"] = data["recommendationId"]
@@ -63,8 +63,10 @@ def deserialize_json(data: dict) -> StartRecommendationResponse:
     if data.get("type") is not None:
         import capo_bedrock_agentcore.types.recommendation_type
 
-        out["type"] = capo_bedrock_agentcore.types.recommendation_type.deserialize_json(
-            data["type"]
+        out["type"] = (
+            capo_bedrock_agentcore.types.recommendation_type._deserialize_json(
+                data["type"]
+            )
         )
     else:
         import typing
@@ -76,7 +78,7 @@ def deserialize_json(data: dict) -> StartRecommendationResponse:
         import capo_bedrock_agentcore.types.recommendation_config
 
         out["recommendation_config"] = (
-            capo_bedrock_agentcore.types.recommendation_config.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_config._deserialize_json(
                 data["recommendationConfig"]
             )
         )
@@ -86,7 +88,7 @@ def deserialize_json(data: dict) -> StartRecommendationResponse:
         import capo_bedrock_agentcore.types.recommendation_status
 
         out["status"] = (
-            capo_bedrock_agentcore.types.recommendation_status.deserialize_json(
+            capo_bedrock_agentcore.types.recommendation_status._deserialize_json(
                 data["status"]
             )
         )
@@ -120,13 +122,13 @@ def deserialize_json(data: dict) -> StartRecommendationResponse:
     return out
 
 
-def redact_sensitive(value: StartRecommendationResponse) -> dict[str, Any]:
+def _redact_sensitive(value: StartRecommendationResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "recommendation_config" in value:
         import capo_bedrock_agentcore.types.recommendation_config
 
         out["recommendation_config"] = (
-            capo_bedrock_agentcore.types.recommendation_config.redact_sensitive(
+            capo_bedrock_agentcore.types.recommendation_config._redact_sensitive(
                 value["recommendation_config"]
             )
         )

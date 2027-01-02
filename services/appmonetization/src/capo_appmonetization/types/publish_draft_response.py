@@ -16,12 +16,12 @@ class PublishDraftResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PublishDraftResponse:
+def _deserialize_json(data: dict) -> PublishDraftResponse:
     out: PublishDraftResponse = {}  # type: ignore[typeddict-item]
     if data.get("app") is not None:
         import capo_appmonetization.types.app
 
-        out["app"] = capo_appmonetization.types.app.deserialize_json(data["app"])
+        out["app"] = capo_appmonetization.types.app._deserialize_json(data["app"])
     else:
         raise DeserializationError("PublishDraftResponse.app required")
     return out

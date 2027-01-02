@@ -19,13 +19,13 @@ class ListTargetDomainsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTargetDomainsOutput:
+def _deserialize_json(data: dict) -> ListTargetDomainsOutput:
     out: ListTargetDomainsOutput = {}  # type: ignore[typeddict-item]
     if data.get("targetDomainSummaries") is not None:
         import capo_continuum.types.target_domain_summary_list
 
         out["target_domain_summaries"] = (
-            capo_continuum.types.target_domain_summary_list.deserialize_json(
+            capo_continuum.types.target_domain_summary_list._deserialize_json(
                 data["targetDomainSummaries"]
             )
         )

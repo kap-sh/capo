@@ -33,12 +33,12 @@ class AthenaTableReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AthenaTableReference) -> dict:
+def _serialize_json(value: AthenaTableReference) -> dict:
     out: dict = {}
     if "region" in value:
         import capo_cleanrooms.types.commercial_region
 
-        out["region"] = capo_cleanrooms.types.commercial_region.serialize_json(
+        out["region"] = capo_cleanrooms.types.commercial_region._serialize_json(
             value["region"]
         )
     out["workGroup"] = value["work_group"]
@@ -51,12 +51,12 @@ def serialize_json(value: AthenaTableReference) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AthenaTableReference:
+def _deserialize_json(data: dict) -> AthenaTableReference:
     out: AthenaTableReference = {}  # type: ignore[typeddict-item]
     if data.get("region") is not None:
         import capo_cleanrooms.types.commercial_region
 
-        out["region"] = capo_cleanrooms.types.commercial_region.deserialize_json(
+        out["region"] = capo_cleanrooms.types.commercial_region._deserialize_json(
             data["region"]
         )
     if data.get("workGroup") is not None:

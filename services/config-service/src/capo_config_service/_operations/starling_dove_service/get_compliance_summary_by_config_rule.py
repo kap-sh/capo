@@ -34,7 +34,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.get_compliance_summary_by_config_rule_response.GetComplianceSummaryByConfigRuleResponse:
-    out: capo_config_service.types.get_compliance_summary_by_config_rule_response.GetComplianceSummaryByConfigRuleResponse = capo_config_service.types.get_compliance_summary_by_config_rule_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.get_compliance_summary_by_config_rule_response.GetComplianceSummaryByConfigRuleResponse = capo_config_service.types.get_compliance_summary_by_config_rule_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -43,7 +43,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.get_compliance_summary_by_config_rule_response.GetComplianceSummaryByConfigRuleResponse:
-    out: capo_config_service.types.get_compliance_summary_by_config_rule_response.GetComplianceSummaryByConfigRuleResponse = capo_config_service.types.get_compliance_summary_by_config_rule_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.get_compliance_summary_by_config_rule_response.GetComplianceSummaryByConfigRuleResponse = capo_config_service.types.get_compliance_summary_by_config_rule_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out

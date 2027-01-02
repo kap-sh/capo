@@ -17,28 +17,28 @@ class DescribeTestCasesOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeTestCasesOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeTestCasesOutput:
     out: DescribeTestCasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("testCases") is not None:
         import capo_codebuild.types.test_cases
 
-        out["test_cases"] = capo_codebuild.types.test_cases.deserialize_aws_json_1_1(
+        out["test_cases"] = capo_codebuild.types.test_cases._deserialize_aws_json_1_1(
             data["testCases"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeTestCasesOutput:
+def _deserialize_cbor(data: dict) -> DescribeTestCasesOutput:
     out: DescribeTestCasesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     if data.get("testCases") is not None:
         import capo_codebuild.types.test_cases
 
-        out["test_cases"] = capo_codebuild.types.test_cases.deserialize_cbor(
+        out["test_cases"] = capo_codebuild.types.test_cases._deserialize_cbor(
             data["testCases"]
         )
     return out

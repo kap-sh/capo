@@ -18,12 +18,12 @@ class AssetBundleImportJobFolderOverridePermissions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssetBundleImportJobFolderOverridePermissions) -> dict:
+def _serialize_json(value: AssetBundleImportJobFolderOverridePermissions) -> dict:
     out: dict = {}
     import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
     out["FolderIds"] = (
-        capo_quicksight.types.asset_bundle_restrictive_resource_id_list.serialize_json(
+        capo_quicksight.types.asset_bundle_restrictive_resource_id_list._serialize_json(
             value["folder_ids"]
         )
     )
@@ -31,20 +31,20 @@ def serialize_json(value: AssetBundleImportJobFolderOverridePermissions) -> dict
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["Permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.serialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._serialize_json(
                 value["permissions"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AssetBundleImportJobFolderOverridePermissions:
+def _deserialize_json(data: dict) -> AssetBundleImportJobFolderOverridePermissions:
     out: AssetBundleImportJobFolderOverridePermissions = {}  # type: ignore[typeddict-item]
     if data.get("FolderIds") is not None:
         import capo_quicksight.types.asset_bundle_restrictive_resource_id_list
 
         out["folder_ids"] = (
-            capo_quicksight.types.asset_bundle_restrictive_resource_id_list.deserialize_json(
+            capo_quicksight.types.asset_bundle_restrictive_resource_id_list._deserialize_json(
                 data["FolderIds"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AssetBundleImportJobFolderOverridePermission
         import capo_quicksight.types.asset_bundle_resource_permissions
 
         out["permissions"] = (
-            capo_quicksight.types.asset_bundle_resource_permissions.deserialize_json(
+            capo_quicksight.types.asset_bundle_resource_permissions._deserialize_json(
                 data["Permissions"]
             )
         )

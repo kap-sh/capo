@@ -14,25 +14,25 @@ class MatchingRule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MatchingRule) -> dict:
+def _serialize_json(value: MatchingRule) -> dict:
     out: dict = {}
     import capo_customer_profiles.types.matching_rule_attribute_list
 
     out["Rule"] = (
-        capo_customer_profiles.types.matching_rule_attribute_list.serialize_json(
+        capo_customer_profiles.types.matching_rule_attribute_list._serialize_json(
             value["rule"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MatchingRule:
+def _deserialize_json(data: dict) -> MatchingRule:
     out: MatchingRule = {}  # type: ignore[typeddict-item]
     if data.get("Rule") is not None:
         import capo_customer_profiles.types.matching_rule_attribute_list
 
         out["rule"] = (
-            capo_customer_profiles.types.matching_rule_attribute_list.deserialize_json(
+            capo_customer_profiles.types.matching_rule_attribute_list._deserialize_json(
                 data["Rule"]
             )
         )

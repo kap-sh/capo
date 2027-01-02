@@ -17,7 +17,7 @@ class DataColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataColor) -> dict:
+def _serialize_json(value: DataColor) -> dict:
     out: dict = {}
     if "color" in value:
         out["Color"] = value["color"]
@@ -34,7 +34,7 @@ def serialize_json(value: DataColor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DataColor:
+def _deserialize_json(data: dict) -> DataColor:
     out: DataColor = {}  # type: ignore[typeddict-item]
     if data.get("Color") is not None:
         out["color"] = data["Color"]

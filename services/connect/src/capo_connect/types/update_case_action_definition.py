@@ -14,20 +14,22 @@ class UpdateCaseActionDefinition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateCaseActionDefinition) -> dict:
+def _serialize_json(value: UpdateCaseActionDefinition) -> dict:
     out: dict = {}
     import capo_connect.types.field_values
 
-    out["Fields"] = capo_connect.types.field_values.serialize_json(value["fields"])
+    out["Fields"] = capo_connect.types.field_values._serialize_json(value["fields"])
     return out
 
 
-def deserialize_json(data: dict) -> UpdateCaseActionDefinition:
+def _deserialize_json(data: dict) -> UpdateCaseActionDefinition:
     out: UpdateCaseActionDefinition = {}  # type: ignore[typeddict-item]
     if data.get("Fields") is not None:
         import capo_connect.types.field_values
 
-        out["fields"] = capo_connect.types.field_values.deserialize_json(data["Fields"])
+        out["fields"] = capo_connect.types.field_values._deserialize_json(
+            data["Fields"]
+        )
     else:
         out["fields"] = []
     return out

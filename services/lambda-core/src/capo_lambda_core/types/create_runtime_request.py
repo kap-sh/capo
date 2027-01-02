@@ -32,13 +32,13 @@ class CreateRuntimeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRuntimeRequest) -> dict:
+def _serialize_json(value: CreateRuntimeRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "tags" in value:
         import capo_lambda_core.types.tag_map
 
-        out["Tags"] = capo_lambda_core.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_lambda_core.types.tag_map._serialize_json(value["tags"])
     if "description" in value:
         out["Description"] = value["description"]
     if "license_info" in value:
@@ -47,7 +47,7 @@ def serialize_json(value: CreateRuntimeRequest) -> dict:
         import capo_lambda_core.types.runtime_release_lifecycle
 
         out["ReleaseLifecycle"] = (
-            capo_lambda_core.types.runtime_release_lifecycle.serialize_json(
+            capo_lambda_core.types.runtime_release_lifecycle._serialize_json(
                 value["release_lifecycle"]
             )
         )

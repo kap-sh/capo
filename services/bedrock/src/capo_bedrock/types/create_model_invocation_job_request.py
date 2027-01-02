@@ -47,7 +47,7 @@ class CreateModelInvocationJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateModelInvocationJobRequest) -> dict:
+def _serialize_json(value: CreateModelInvocationJobRequest) -> dict:
     out: dict = {}
     out["jobName"] = value["job_name"]
     out["roleArn"] = value["role_arn"]
@@ -57,21 +57,21 @@ def serialize_json(value: CreateModelInvocationJobRequest) -> dict:
     import capo_bedrock.types.model_invocation_job_input_data_config
 
     out["inputDataConfig"] = (
-        capo_bedrock.types.model_invocation_job_input_data_config.serialize_json(
+        capo_bedrock.types.model_invocation_job_input_data_config._serialize_json(
             value["input_data_config"]
         )
     )
     import capo_bedrock.types.model_invocation_job_output_data_config
 
     out["outputDataConfig"] = (
-        capo_bedrock.types.model_invocation_job_output_data_config.serialize_json(
+        capo_bedrock.types.model_invocation_job_output_data_config._serialize_json(
             value["output_data_config"]
         )
     )
     if "vpc_config" in value:
         import capo_bedrock.types.vpc_config
 
-        out["vpcConfig"] = capo_bedrock.types.vpc_config.serialize_json(
+        out["vpcConfig"] = capo_bedrock.types.vpc_config._serialize_json(
             value["vpc_config"]
         )
     if "timeout_duration_in_hours" in value:
@@ -79,12 +79,12 @@ def serialize_json(value: CreateModelInvocationJobRequest) -> dict:
     if "tags" in value:
         import capo_bedrock.types.tag_list
 
-        out["tags"] = capo_bedrock.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_bedrock.types.tag_list._serialize_json(value["tags"])
     if "model_invocation_type" in value:
         import capo_bedrock.types.model_invocation_type
 
         out["modelInvocationType"] = (
-            capo_bedrock.types.model_invocation_type.serialize_json(
+            capo_bedrock.types.model_invocation_type._serialize_json(
                 value["model_invocation_type"]
             )
         )

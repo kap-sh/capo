@@ -44,7 +44,7 @@ class AssociateFileSystemInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateFileSystemInput) -> dict:
+def _serialize_aws_json_1_1(value: AssociateFileSystemInput) -> dict:
     out: dict = {}
     out["UserName"] = value["user_name"]
     out["Password"] = value["password"]
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: AssociateFileSystemInput) -> dict:
     if "tags" in value:
         import capo_storage_gateway.types.tags
 
-        out["Tags"] = capo_storage_gateway.types.tags.serialize_aws_json_1_1(
+        out["Tags"] = capo_storage_gateway.types.tags._serialize_aws_json_1_1(
             value["tags"]
         )
     if "audit_destination_arn" in value:
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: AssociateFileSystemInput) -> dict:
         import capo_storage_gateway.types.cache_attributes
 
         out["CacheAttributes"] = (
-            capo_storage_gateway.types.cache_attributes.serialize_aws_json_1_1(
+            capo_storage_gateway.types.cache_attributes._serialize_aws_json_1_1(
                 value["cache_attributes"]
             )
         )
@@ -71,14 +71,14 @@ def serialize_aws_json_1_1(value: AssociateFileSystemInput) -> dict:
         import capo_storage_gateway.types.endpoint_network_configuration
 
         out["EndpointNetworkConfiguration"] = (
-            capo_storage_gateway.types.endpoint_network_configuration.serialize_aws_json_1_1(
+            capo_storage_gateway.types.endpoint_network_configuration._serialize_aws_json_1_1(
                 value["endpoint_network_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AssociateFileSystemInput) -> dict[str, Any]:
+def _redact_sensitive(value: AssociateFileSystemInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "password" in value:
         out["password"] = "*** Sensitive Data Redacted ***"

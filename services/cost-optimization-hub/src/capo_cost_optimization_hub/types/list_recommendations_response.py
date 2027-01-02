@@ -18,13 +18,13 @@ class ListRecommendationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListRecommendationsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListRecommendationsResponse:
     out: ListRecommendationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cost_optimization_hub.types.recommendation_list
 
         out["items"] = (
-            capo_cost_optimization_hub.types.recommendation_list.deserialize_aws_json_1_0(
+            capo_cost_optimization_hub.types.recommendation_list._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

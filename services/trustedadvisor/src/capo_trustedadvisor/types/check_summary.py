@@ -43,7 +43,7 @@ class CheckSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CheckSummary:
+def _deserialize_json(data: dict) -> CheckSummary:
     out: CheckSummary = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> CheckSummary:
         import capo_trustedadvisor.types.recommendation_pillar_list
 
         out["pillars"] = (
-            capo_trustedadvisor.types.recommendation_pillar_list.deserialize_json(
+            capo_trustedadvisor.types.recommendation_pillar_list._deserialize_json(
                 data["pillars"]
             )
         )
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> CheckSummary:
         import capo_trustedadvisor.types.recommendation_aws_service_list
 
         out["aws_services"] = (
-            capo_trustedadvisor.types.recommendation_aws_service_list.deserialize_json(
+            capo_trustedadvisor.types.recommendation_aws_service_list._deserialize_json(
                 data["awsServices"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_json(data: dict) -> CheckSummary:
         import capo_trustedadvisor.types.recommendation_source
 
         out["source"] = (
-            capo_trustedadvisor.types.recommendation_source.deserialize_json(
+            capo_trustedadvisor.types.recommendation_source._deserialize_json(
                 data["source"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> CheckSummary:
     if data.get("metadata") is not None:
         import capo_trustedadvisor.types.string_map
 
-        out["metadata"] = capo_trustedadvisor.types.string_map.deserialize_json(
+        out["metadata"] = capo_trustedadvisor.types.string_map._deserialize_json(
             data["metadata"]
         )
     else:
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> CheckSummary:
         import capo_trustedadvisor.types.string_list
 
         out["aws_resource_types"] = (
-            capo_trustedadvisor.types.string_list.deserialize_json(
+            capo_trustedadvisor.types.string_list._deserialize_json(
                 data["awsResourceTypes"]
             )
         )

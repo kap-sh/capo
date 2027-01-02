@@ -19,7 +19,7 @@ class ConnectEndpointsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConnectEndpointsRequest) -> dict:
+def _serialize_json(value: ConnectEndpointsRequest) -> dict:
     out: dict = {}
     out["sourceEndpointArn"] = value["source_endpoint_arn"]
     return out

@@ -40,7 +40,7 @@ class Metric(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Metric:
+def _deserialize_json(data: dict) -> Metric:
     out: Metric = {}  # type: ignore[typeddict-item]
     if data.get("appId") is not None:
         out["app_id"] = data["appId"]
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> Metric:
         import capo_appmonetization.types.metric_definition
 
         out["definition"] = (
-            capo_appmonetization.types.metric_definition.deserialize_json(
+            capo_appmonetization.types.metric_definition._deserialize_json(
                 data["definition"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> Metric:
     if data.get("stage") is not None:
         import capo_appmonetization.types.plan_stage
 
-        out["stage"] = capo_appmonetization.types.plan_stage.deserialize_json(
+        out["stage"] = capo_appmonetization.types.plan_stage._deserialize_json(
             data["stage"]
         )
     return out

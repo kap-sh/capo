@@ -9,12 +9,12 @@ ResolvedTargetList: TypeAlias = list["capo_fis.types.resolved_target.ResolvedTar
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResolvedTargetList:
+def _deserialize_json(data: list) -> ResolvedTargetList:
     import capo_fis.types.resolved_target
 
     out: ResolvedTargetList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_fis.types.resolved_target.deserialize_json(item))
+        out.append(capo_fis.types.resolved_target._deserialize_json(item))
     return out

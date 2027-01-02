@@ -22,59 +22,59 @@ class Contacts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Contacts:
+def _deserialize_json(data: dict) -> Contacts:
     out: Contacts = {}  # type: ignore[typeddict-item]
     if data.get("Phones") is not None:
         import capo_geo_places.types.contact_details_list
 
-        out["phones"] = capo_geo_places.types.contact_details_list.deserialize_json(
+        out["phones"] = capo_geo_places.types.contact_details_list._deserialize_json(
             data["Phones"]
         )
     if data.get("Faxes") is not None:
         import capo_geo_places.types.contact_details_list
 
-        out["faxes"] = capo_geo_places.types.contact_details_list.deserialize_json(
+        out["faxes"] = capo_geo_places.types.contact_details_list._deserialize_json(
             data["Faxes"]
         )
     if data.get("Websites") is not None:
         import capo_geo_places.types.contact_details_list
 
-        out["websites"] = capo_geo_places.types.contact_details_list.deserialize_json(
+        out["websites"] = capo_geo_places.types.contact_details_list._deserialize_json(
             data["Websites"]
         )
     if data.get("Emails") is not None:
         import capo_geo_places.types.contact_details_list
 
-        out["emails"] = capo_geo_places.types.contact_details_list.deserialize_json(
+        out["emails"] = capo_geo_places.types.contact_details_list._deserialize_json(
             data["Emails"]
         )
     return out
 
 
-def redact_sensitive(value: Contacts) -> dict[str, Any]:
+def _redact_sensitive(value: Contacts) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "phones" in value:
         import capo_geo_places.types.contact_details_list
 
-        out["phones"] = capo_geo_places.types.contact_details_list.redact_sensitive(
+        out["phones"] = capo_geo_places.types.contact_details_list._redact_sensitive(
             value["phones"]
         )
     if "faxes" in value:
         import capo_geo_places.types.contact_details_list
 
-        out["faxes"] = capo_geo_places.types.contact_details_list.redact_sensitive(
+        out["faxes"] = capo_geo_places.types.contact_details_list._redact_sensitive(
             value["faxes"]
         )
     if "websites" in value:
         import capo_geo_places.types.contact_details_list
 
-        out["websites"] = capo_geo_places.types.contact_details_list.redact_sensitive(
+        out["websites"] = capo_geo_places.types.contact_details_list._redact_sensitive(
             value["websites"]
         )
     if "emails" in value:
         import capo_geo_places.types.contact_details_list
 
-        out["emails"] = capo_geo_places.types.contact_details_list.redact_sensitive(
+        out["emails"] = capo_geo_places.types.contact_details_list._redact_sensitive(
             value["emails"]
         )
     return out

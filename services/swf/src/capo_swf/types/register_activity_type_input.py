@@ -46,7 +46,7 @@ class RegisterActivityTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegisterActivityTypeInput) -> dict:
+def _serialize_aws_json_1_0(value: RegisterActivityTypeInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     out["name"] = value["name"]
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: RegisterActivityTypeInput) -> dict:
     if "default_task_list" in value:
         import capo_swf.types.task_list
 
-        out["defaultTaskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
+        out["defaultTaskList"] = capo_swf.types.task_list._serialize_aws_json_1_0(
             value["default_task_list"]
         )
     if "default_task_priority" in value:

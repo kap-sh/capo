@@ -30,7 +30,7 @@ class TaskProcessingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TaskProcessingDetails:
+def _deserialize_json(data: dict) -> TaskProcessingDetails:
     out: TaskProcessingDetails = {}  # type: ignore[typeddict-item]
     if data.get("NumberOfCanceledThings") is not None:
         out["number_of_canceled_things"] = data["NumberOfCanceledThings"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> TaskProcessingDetails:
         import capo_iot_managed_integrations.types.target
 
         out["processing_targets"] = (
-            capo_iot_managed_integrations.types.target.deserialize_json(
+            capo_iot_managed_integrations.types.target._deserialize_json(
                 data["processingTargets"]
             )
         )

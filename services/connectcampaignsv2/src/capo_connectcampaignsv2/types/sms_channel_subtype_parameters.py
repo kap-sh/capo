@@ -22,7 +22,7 @@ class SmsChannelSubtypeParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SmsChannelSubtypeParameters) -> dict:
+def _serialize_json(value: SmsChannelSubtypeParameters) -> dict:
     out: dict = {}
     out["destinationPhoneNumber"] = value["destination_phone_number"]
     if "connect_source_phone_number_arn" in value:
@@ -31,13 +31,15 @@ def serialize_json(value: SmsChannelSubtypeParameters) -> dict:
         out["templateArn"] = value["template_arn"]
     import capo_connectcampaignsv2.types.attributes
 
-    out["templateParameters"] = capo_connectcampaignsv2.types.attributes.serialize_json(
-        value["template_parameters"]
+    out["templateParameters"] = (
+        capo_connectcampaignsv2.types.attributes._serialize_json(
+            value["template_parameters"]
+        )
     )
     return out
 
 
-def redact_sensitive(value: SmsChannelSubtypeParameters) -> dict[str, Any]:
+def _redact_sensitive(value: SmsChannelSubtypeParameters) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "destination_phone_number" in value:
         out["destination_phone_number"] = "*** Sensitive Data Redacted ***"

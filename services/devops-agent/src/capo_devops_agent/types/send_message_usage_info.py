@@ -13,7 +13,7 @@ class SendMessageUsageInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageUsageInfo:
+def _deserialize_json(data: dict) -> SendMessageUsageInfo:
     out: SendMessageUsageInfo = {}  # type: ignore[typeddict-item]
     if data.get("inputTokens") is not None:
         out["input_tokens"] = data["inputTokens"]

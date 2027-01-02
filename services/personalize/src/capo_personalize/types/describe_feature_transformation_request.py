@@ -14,7 +14,7 @@ class DescribeFeatureTransformationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeFeatureTransformationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeFeatureTransformationRequest) -> dict:
     out: dict = {}
     out["featureTransformationArn"] = value["feature_transformation_arn"]
     return out

@@ -158,7 +158,7 @@ class AsyncKinesisVideoArchivedMediaClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncKinesisVideoArchivedMediaClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -248,11 +248,11 @@ class AsyncKinesisVideoArchivedMediaClient:
         ) -> dict[str, Any]:
             import capo_kinesis_video_archived_media.types.get_clip_output
 
-            return capo_kinesis_video_archived_media.types.get_clip_output.redact_sensitive(
+            return capo_kinesis_video_archived_media.types.get_clip_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetClip", redact_output=_redact_output)
         )
         input_: capo_kinesis_video_archived_media.types.get_clip_input.GetClipInput = {
@@ -341,7 +341,7 @@ class AsyncKinesisVideoArchivedMediaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetDASHStreamingSessionURL")
         )
         input_: capo_kinesis_video_archived_media.types.get_dash_streaming_session_url_input.GetDASHStreamingSessionURLInput = {}
@@ -442,7 +442,7 @@ class AsyncKinesisVideoArchivedMediaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHLSStreamingSessionURL")
         )
         input_: capo_kinesis_video_archived_media.types.get_hls_streaming_session_url_input.GetHLSStreamingSessionURLInput = {}
@@ -548,7 +548,7 @@ class AsyncKinesisVideoArchivedMediaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetImages")
         )
         input_: capo_kinesis_video_archived_media.types.get_images_input.GetImagesInput = {
@@ -688,11 +688,11 @@ class AsyncKinesisVideoArchivedMediaClient:
         ) -> dict[str, Any]:
             import capo_kinesis_video_archived_media.types.get_media_for_fragment_list_output
 
-            return capo_kinesis_video_archived_media.types.get_media_for_fragment_list_output.redact_sensitive(
+            return capo_kinesis_video_archived_media.types.get_media_for_fragment_list_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetMediaForFragmentList", redact_output=_redact_output),
         )
@@ -766,7 +766,7 @@ class AsyncKinesisVideoArchivedMediaClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFragments")
         )
         input_: capo_kinesis_video_archived_media.types.list_fragments_input.ListFragmentsInput = {}

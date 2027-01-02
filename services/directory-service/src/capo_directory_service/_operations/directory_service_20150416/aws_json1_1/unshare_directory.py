@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ClientException":
-            raise capo_directory_service.errors.client_exception.ClientException.from_aws_json_1_1(
+            raise capo_directory_service.errors.client_exception.ClientException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "DirectoryNotSharedException":
-            raise capo_directory_service.errors.directory_not_shared_exception.DirectoryNotSharedException.from_aws_json_1_1(
+            raise capo_directory_service.errors.directory_not_shared_exception.DirectoryNotSharedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "EntityDoesNotExistException":
-            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException.from_aws_json_1_1(
+            raise capo_directory_service.errors.entity_does_not_exist_exception.EntityDoesNotExistException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTargetException":
-            raise capo_directory_service.errors.invalid_target_exception.InvalidTargetException.from_aws_json_1_1(
+            raise capo_directory_service.errors.invalid_target_exception.InvalidTargetException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ServiceException":
-            raise capo_directory_service.errors.service_exception.ServiceException.from_aws_json_1_1(
+            raise capo_directory_service.errors.service_exception.ServiceException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.unshare_directory_result.UnshareDirectoryResult:
-    out: capo_directory_service.types.unshare_directory_result.UnshareDirectoryResult = capo_directory_service.types.unshare_directory_result.deserialize_aws_json_1_1(
+    out: capo_directory_service.types.unshare_directory_result.UnshareDirectoryResult = capo_directory_service.types.unshare_directory_result._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_directory_service.types.unshare_directory_result.UnshareDirectoryResult:
-    out: capo_directory_service.types.unshare_directory_result.UnshareDirectoryResult = capo_directory_service.types.unshare_directory_result.deserialize_aws_json_1_1(
+    out: capo_directory_service.types.unshare_directory_result.UnshareDirectoryResult = capo_directory_service.types.unshare_directory_result._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -123,7 +123,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "DirectoryService_20150416.UnshareDirectory"
     body: bytes | None = json.dumps(
-        capo_directory_service.types.unshare_directory_request.serialize_aws_json_1_1(
+        capo_directory_service.types.unshare_directory_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

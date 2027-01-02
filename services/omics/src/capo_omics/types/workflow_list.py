@@ -9,12 +9,12 @@ WorkflowList: TypeAlias = list["capo_omics.types.workflow_list_item.WorkflowList
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> WorkflowList:
+def _deserialize_json(data: list) -> WorkflowList:
     import capo_omics.types.workflow_list_item
 
     out: WorkflowList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_omics.types.workflow_list_item.deserialize_json(item))
+        out.append(capo_omics.types.workflow_list_item._deserialize_json(item))
     return out

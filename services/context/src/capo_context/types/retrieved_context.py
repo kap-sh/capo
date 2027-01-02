@@ -38,14 +38,14 @@ class RetrievedContext(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RetrievedContext:
+def _deserialize_cbor(data: dict) -> RetrievedContext:
     out: RetrievedContext = {}  # type: ignore[typeddict-item]
     if data.get("nodeId") is not None:
         out["node_id"] = data["nodeId"]
     if data.get("edgeId") is not None:
         import capo_context.types.edge_identifier
 
-        out["edge_id"] = capo_context.types.edge_identifier.deserialize_cbor(
+        out["edge_id"] = capo_context.types.edge_identifier._deserialize_cbor(
             data["edgeId"]
         )
     if data.get("documentId") is not None:
@@ -54,7 +54,7 @@ def deserialize_cbor(data: dict) -> RetrievedContext:
         import capo_context.types.retrieved_context_entity_type
 
         out["entity_type"] = (
-            capo_context.types.retrieved_context_entity_type.deserialize_cbor(
+            capo_context.types.retrieved_context_entity_type._deserialize_cbor(
                 data["entityType"]
             )
         )
@@ -70,32 +70,32 @@ def deserialize_cbor(data: dict) -> RetrievedContext:
     if data.get("content") is not None:
         import capo_context.types.retrieved_context_content
 
-        out["content"] = capo_context.types.retrieved_context_content.deserialize_cbor(
+        out["content"] = capo_context.types.retrieved_context_content._deserialize_cbor(
             data["content"]
         )
     if data.get("properties") is not None:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.deserialize_cbor(
+        out["properties"] = capo_context.types.metadata._deserialize_cbor(
             data["properties"]
         )
     return out
 
 
-def redact_sensitive(value: RetrievedContext) -> dict[str, Any]:
+def _redact_sensitive(value: RetrievedContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "summary" in value:
         out["summary"] = "*** Sensitive Data Redacted ***"
     if "content" in value:
         import capo_context.types.retrieved_context_content
 
-        out["content"] = capo_context.types.retrieved_context_content.redact_sensitive(
+        out["content"] = capo_context.types.retrieved_context_content._redact_sensitive(
             value["content"]
         )
     if "properties" in value:
         import capo_context.types.metadata
 
-        out["properties"] = capo_context.types.metadata.redact_sensitive(
+        out["properties"] = capo_context.types.metadata._redact_sensitive(
             value["properties"]
         )
     return out

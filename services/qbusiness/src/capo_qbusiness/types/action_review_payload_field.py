@@ -43,7 +43,7 @@ class ActionReviewPayloadField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionReviewPayloadField:
+def _deserialize_json(data: dict) -> ActionReviewPayloadField:
     out: ActionReviewPayloadField = {}  # type: ignore[typeddict-item]
     if data.get("displayName") is not None:
         out["display_name"] = data["displayName"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ActionReviewPayloadField:
     if data.get("type") is not None:
         import capo_qbusiness.types.action_payload_field_type
 
-        out["type"] = capo_qbusiness.types.action_payload_field_type.deserialize_json(
+        out["type"] = capo_qbusiness.types.action_payload_field_type._deserialize_json(
             data["type"]
         )
     if data.get("value") is not None:
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ActionReviewPayloadField:
         import capo_qbusiness.types.action_review_payload_field_allowed_values
 
         out["allowed_values"] = (
-            capo_qbusiness.types.action_review_payload_field_allowed_values.deserialize_json(
+            capo_qbusiness.types.action_review_payload_field_allowed_values._deserialize_json(
                 data["allowedValues"]
             )
         )

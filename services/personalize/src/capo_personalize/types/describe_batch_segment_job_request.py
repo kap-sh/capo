@@ -14,7 +14,7 @@ class DescribeBatchSegmentJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeBatchSegmentJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeBatchSegmentJobRequest) -> dict:
     out: dict = {}
     out["batchSegmentJobArn"] = value["batch_segment_job_arn"]
     return out

@@ -83,7 +83,7 @@ class CoreNetworkChangeValues(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CoreNetworkChangeValues:
+def _deserialize_json(data: dict) -> CoreNetworkChangeValues:
     out: CoreNetworkChangeValues = {}  # type: ignore[typeddict-item]
     if data.get("SegmentName") is not None:
         out["segment_name"] = data["SegmentName"]
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.external_region_code_list
 
         out["edge_locations"] = (
-            capo_networkmanager.types.external_region_code_list.deserialize_json(
+            capo_networkmanager.types.external_region_code_list._deserialize_json(
                 data["EdgeLocations"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.constrained_string_list
 
         out["inside_cidr_blocks"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
+            capo_networkmanager.types.constrained_string_list._deserialize_json(
                 data["InsideCidrBlocks"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.constrained_string_list
 
         out["shared_segments"] = (
-            capo_networkmanager.types.constrained_string_list.deserialize_json(
+            capo_networkmanager.types.constrained_string_list._deserialize_json(
                 data["SharedSegments"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.service_insertion_action_list
 
         out["service_insertion_actions"] = (
-            capo_networkmanager.types.service_insertion_action_list.deserialize_json(
+            capo_networkmanager.types.service_insertion_action_list._deserialize_json(
                 data["ServiceInsertionActions"]
             )
         )
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.routing_policy_direction
 
         out["routing_policy_direction"] = (
-            capo_networkmanager.types.routing_policy_direction.deserialize_json(
+            capo_networkmanager.types.routing_policy_direction._deserialize_json(
                 data["RoutingPolicyDirection"]
             )
         )
@@ -155,7 +155,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.external_region_code_list
 
         out["peer_edge_locations"] = (
-            capo_networkmanager.types.external_region_code_list.deserialize_json(
+            capo_networkmanager.types.external_region_code_list._deserialize_json(
                 data["PeerEdgeLocations"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.routing_policy_association_details_list
 
         out["routing_policy_association_details"] = (
-            capo_networkmanager.types.routing_policy_association_details_list.deserialize_json(
+            capo_networkmanager.types.routing_policy_association_details_list._deserialize_json(
                 data["RoutingPolicyAssociationDetails"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_json(data: dict) -> CoreNetworkChangeValues:
         import capo_networkmanager.types.multipath_resilience_change_values
 
         out["multipath_resilience"] = (
-            capo_networkmanager.types.multipath_resilience_change_values.deserialize_json(
+            capo_networkmanager.types.multipath_resilience_change_values._deserialize_json(
                 data["MultipathResilience"]
             )
         )

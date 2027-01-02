@@ -40,7 +40,7 @@ class CustomerAgentlessCollectorInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CustomerAgentlessCollectorInfo:
+def _deserialize_aws_json_1_1(data: dict) -> CustomerAgentlessCollectorInfo:
     out: CustomerAgentlessCollectorInfo = {}  # type: ignore[typeddict-item]
     if data.get("activeAgentlessCollectors") is not None:
         out["active_agentless_collectors"] = data["activeAgentlessCollectors"]

@@ -50,12 +50,12 @@ class StartMedicalScribeJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMedicalScribeJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartMedicalScribeJobRequest) -> dict:
     out: dict = {}
     out["MedicalScribeJobName"] = value["medical_scribe_job_name"]
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_aws_json_1_1(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_aws_json_1_1(value["media"])
     out["OutputBucketName"] = value["output_bucket_name"]
     if "output_encryption_kms_key_id" in value:
         out["OutputEncryptionKMSKeyId"] = value["output_encryption_kms_key_id"]
@@ -63,7 +63,7 @@ def serialize_aws_json_1_1(value: StartMedicalScribeJobRequest) -> dict:
         import capo_transcribe.types.kms_encryption_context_map
 
         out["KMSEncryptionContext"] = (
-            capo_transcribe.types.kms_encryption_context_map.serialize_aws_json_1_1(
+            capo_transcribe.types.kms_encryption_context_map._serialize_aws_json_1_1(
                 value["kms_encryption_context"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_aws_json_1_1(value: StartMedicalScribeJobRequest) -> dict:
     import capo_transcribe.types.medical_scribe_settings
 
     out["Settings"] = (
-        capo_transcribe.types.medical_scribe_settings.serialize_aws_json_1_1(
+        capo_transcribe.types.medical_scribe_settings._serialize_aws_json_1_1(
             value["settings"]
         )
     )
@@ -79,21 +79,21 @@ def serialize_aws_json_1_1(value: StartMedicalScribeJobRequest) -> dict:
         import capo_transcribe.types.medical_scribe_channel_definitions
 
         out["ChannelDefinitions"] = (
-            capo_transcribe.types.medical_scribe_channel_definitions.serialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_channel_definitions._serialize_aws_json_1_1(
                 value["channel_definitions"]
             )
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "medical_scribe_context" in value:
         import capo_transcribe.types.medical_scribe_context
 
         out["MedicalScribeContext"] = (
-            capo_transcribe.types.medical_scribe_context.serialize_aws_json_1_1(
+            capo_transcribe.types.medical_scribe_context._serialize_aws_json_1_1(
                 value["medical_scribe_context"]
             )
         )
@@ -101,12 +101,12 @@ def serialize_aws_json_1_1(value: StartMedicalScribeJobRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: StartMedicalScribeJobRequest) -> dict:
+def _serialize_cbor(value: StartMedicalScribeJobRequest) -> dict:
     out: dict = {}
     out["MedicalScribeJobName"] = value["medical_scribe_job_name"]
     import capo_transcribe.types.media
 
-    out["Media"] = capo_transcribe.types.media.serialize_cbor(value["media"])
+    out["Media"] = capo_transcribe.types.media._serialize_cbor(value["media"])
     out["OutputBucketName"] = value["output_bucket_name"]
     if "output_encryption_kms_key_id" in value:
         out["OutputEncryptionKMSKeyId"] = value["output_encryption_kms_key_id"]
@@ -114,46 +114,46 @@ def serialize_cbor(value: StartMedicalScribeJobRequest) -> dict:
         import capo_transcribe.types.kms_encryption_context_map
 
         out["KMSEncryptionContext"] = (
-            capo_transcribe.types.kms_encryption_context_map.serialize_cbor(
+            capo_transcribe.types.kms_encryption_context_map._serialize_cbor(
                 value["kms_encryption_context"]
             )
         )
     out["DataAccessRoleArn"] = value["data_access_role_arn"]
     import capo_transcribe.types.medical_scribe_settings
 
-    out["Settings"] = capo_transcribe.types.medical_scribe_settings.serialize_cbor(
+    out["Settings"] = capo_transcribe.types.medical_scribe_settings._serialize_cbor(
         value["settings"]
     )
     if "channel_definitions" in value:
         import capo_transcribe.types.medical_scribe_channel_definitions
 
         out["ChannelDefinitions"] = (
-            capo_transcribe.types.medical_scribe_channel_definitions.serialize_cbor(
+            capo_transcribe.types.medical_scribe_channel_definitions._serialize_cbor(
                 value["channel_definitions"]
             )
         )
     if "tags" in value:
         import capo_transcribe.types.tag_list
 
-        out["Tags"] = capo_transcribe.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_transcribe.types.tag_list._serialize_cbor(value["tags"])
     if "medical_scribe_context" in value:
         import capo_transcribe.types.medical_scribe_context
 
         out["MedicalScribeContext"] = (
-            capo_transcribe.types.medical_scribe_context.serialize_cbor(
+            capo_transcribe.types.medical_scribe_context._serialize_cbor(
                 value["medical_scribe_context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: StartMedicalScribeJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartMedicalScribeJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "medical_scribe_context" in value:
         import capo_transcribe.types.medical_scribe_context
 
         out["medical_scribe_context"] = (
-            capo_transcribe.types.medical_scribe_context.redact_sensitive(
+            capo_transcribe.types.medical_scribe_context._redact_sensitive(
                 value["medical_scribe_context"]
             )
         )

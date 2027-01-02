@@ -26,7 +26,7 @@ class AwsElbLoadBalancerAccessLog(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerAccessLog) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerAccessLog) -> dict:
     out: dict = {}
     if "emit_interval" in value:
         out["EmitInterval"] = value["emit_interval"]
@@ -39,7 +39,7 @@ def serialize_json(value: AwsElbLoadBalancerAccessLog) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerAccessLog:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerAccessLog:
     out: AwsElbLoadBalancerAccessLog = {}  # type: ignore[typeddict-item]
     if data.get("EmitInterval") is not None:
         out["emit_interval"] = data["EmitInterval"]

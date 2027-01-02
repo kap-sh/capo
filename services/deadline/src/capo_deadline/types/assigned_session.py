@@ -30,7 +30,7 @@ class AssignedSession(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssignedSession:
+def _deserialize_json(data: dict) -> AssignedSession:
     out: AssignedSession = {}  # type: ignore[typeddict-item]
     if data.get("queueId") is not None:
         out["queue_id"] = data["queueId"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> AssignedSession:
         import capo_deadline.types.assigned_session_actions
 
         out["session_actions"] = (
-            capo_deadline.types.assigned_session_actions.deserialize_json(
+            capo_deadline.types.assigned_session_actions._deserialize_json(
                 data["sessionActions"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> AssignedSession:
         import capo_deadline.types.log_configuration
 
         out["log_configuration"] = (
-            capo_deadline.types.log_configuration.deserialize_json(
+            capo_deadline.types.log_configuration._deserialize_json(
                 data["logConfiguration"]
             )
         )
@@ -63,19 +63,19 @@ def deserialize_json(data: dict) -> AssignedSession:
     if data.get("metadata") is not None:
         import capo_deadline.types.session_metadata
 
-        out["metadata"] = capo_deadline.types.session_metadata.deserialize_json(
+        out["metadata"] = capo_deadline.types.session_metadata._deserialize_json(
             data["metadata"]
         )
     return out
 
 
-def redact_sensitive(value: AssignedSession) -> dict[str, Any]:
+def _redact_sensitive(value: AssignedSession) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "session_actions" in value:
         import capo_deadline.types.assigned_session_actions
 
         out["session_actions"] = (
-            capo_deadline.types.assigned_session_actions.redact_sensitive(
+            capo_deadline.types.assigned_session_actions._redact_sensitive(
                 value["session_actions"]
             )
         )

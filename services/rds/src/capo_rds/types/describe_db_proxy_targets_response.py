@@ -19,13 +19,13 @@ class DescribeDBProxyTargetsResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeDBProxyTargetsResponse:
+def _deserialize_query(el: Element) -> DescribeDBProxyTargetsResponse:
     out: DescribeDBProxyTargetsResponse = {}  # type: ignore[typeddict-item]
     child_targets = el.find("Targets")
     if child_targets is not None:
         import capo_rds.types.target_list
 
-        out["targets"] = capo_rds.types.target_list.deserialize_query(child_targets)
+        out["targets"] = capo_rds.types.target_list._deserialize_query(child_targets)
     child_marker = el.find("Marker")
     if child_marker is not None:
         out["marker"] = str(child_marker.text or "")

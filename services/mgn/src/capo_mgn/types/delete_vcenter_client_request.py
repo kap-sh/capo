@@ -14,7 +14,7 @@ class DeleteVcenterClientRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVcenterClientRequest) -> dict:
+def _serialize_json(value: DeleteVcenterClientRequest) -> dict:
     out: dict = {}
     out["vcenterClientID"] = value["vcenter_client_id"]
     return out

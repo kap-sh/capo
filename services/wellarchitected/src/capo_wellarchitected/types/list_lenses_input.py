@@ -25,6 +25,6 @@ class ListLensesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLensesInput) -> dict:
+def _serialize_json(value: ListLensesInput) -> dict:
     out: dict = {}
     return out

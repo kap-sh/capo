@@ -14,13 +14,13 @@ class MonacoAdditionalInfo(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MonacoAdditionalInfo) -> dict:
+def _serialize_json(value: MonacoAdditionalInfo) -> dict:
     out: dict = {}
     out["businessNumber"] = value["business_number"]
     return out
 
 
-def deserialize_json(data: dict) -> MonacoAdditionalInfo:
+def _deserialize_json(data: dict) -> MonacoAdditionalInfo:
     out: MonacoAdditionalInfo = {}  # type: ignore[typeddict-item]
     if data.get("businessNumber") is not None:
         out["business_number"] = data["businessNumber"]

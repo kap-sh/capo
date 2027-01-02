@@ -41,19 +41,19 @@ class UpdateConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConnectorRequest) -> dict:
+def _serialize_json(value: UpdateConnectorRequest) -> dict:
     out: dict = {}
     if "capacity" in value:
         import capo_kafkaconnect.types.capacity_update
 
-        out["capacity"] = capo_kafkaconnect.types.capacity_update.serialize_json(
+        out["capacity"] = capo_kafkaconnect.types.capacity_update._serialize_json(
             value["capacity"]
         )
     if "connector_configuration" in value:
         import capo_kafkaconnect.types.connector_configuration_update
 
         out["connectorConfiguration"] = (
-            capo_kafkaconnect.types.connector_configuration_update.serialize_json(
+            capo_kafkaconnect.types.connector_configuration_update._serialize_json(
                 value["connector_configuration"]
             )
         )
@@ -62,14 +62,16 @@ def serialize_json(value: UpdateConnectorRequest) -> dict:
     if "plugins" in value:
         import capo_kafkaconnect.types.__list_of_plugin_update
 
-        out["plugins"] = capo_kafkaconnect.types.__list_of_plugin_update.serialize_json(
-            value["plugins"]
+        out["plugins"] = (
+            capo_kafkaconnect.types.__list_of_plugin_update._serialize_json(
+                value["plugins"]
+            )
         )
     if "worker_configuration" in value:
         import capo_kafkaconnect.types.worker_configuration_update
 
         out["workerConfiguration"] = (
-            capo_kafkaconnect.types.worker_configuration_update.serialize_json(
+            capo_kafkaconnect.types.worker_configuration_update._serialize_json(
                 value["worker_configuration"]
             )
         )
@@ -78,7 +80,7 @@ def serialize_json(value: UpdateConnectorRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateConnectorRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConnectorRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connector_configuration" in value:
         out["connector_configuration"] = "*** Sensitive Data Redacted ***"

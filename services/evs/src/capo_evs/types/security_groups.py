@@ -9,9 +9,9 @@ SecurityGroups: TypeAlias = list["capo_evs.types.security_group_id.SecurityGroup
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SecurityGroups) -> list:
+def _serialize_aws_json_1_0(value: SecurityGroups) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_0(data: list) -> SecurityGroups:
+def _deserialize_aws_json_1_0(data: list) -> SecurityGroups:
     return [item for item in data if item is not None]

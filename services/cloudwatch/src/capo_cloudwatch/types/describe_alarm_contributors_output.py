@@ -21,13 +21,13 @@ class DescribeAlarmContributorsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmContributorsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAlarmContributorsOutput:
     out: DescribeAlarmContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmContributors") is not None:
         import capo_cloudwatch.types.alarm_contributors
 
         out["alarm_contributors"] = (
-            capo_cloudwatch.types.alarm_contributors.deserialize_aws_json_1_0(
+            capo_cloudwatch.types.alarm_contributors._deserialize_aws_json_1_0(
                 data["AlarmContributors"]
             )
         )
@@ -37,14 +37,14 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAlarmContributorsOutput:
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeAlarmContributorsOutput:
+def _deserialize_query(el: Element) -> DescribeAlarmContributorsOutput:
     out: DescribeAlarmContributorsOutput = {}  # type: ignore[typeddict-item]
     child_alarm_contributors = el.find("AlarmContributors")
     if child_alarm_contributors is not None:
         import capo_cloudwatch.types.alarm_contributors
 
         out["alarm_contributors"] = (
-            capo_cloudwatch.types.alarm_contributors.deserialize_query(
+            capo_cloudwatch.types.alarm_contributors._deserialize_query(
                 child_alarm_contributors
             )
         )
@@ -55,13 +55,13 @@ def deserialize_query(el: Element) -> DescribeAlarmContributorsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeAlarmContributorsOutput:
+def _deserialize_cbor(data: dict) -> DescribeAlarmContributorsOutput:
     out: DescribeAlarmContributorsOutput = {}  # type: ignore[typeddict-item]
     if data.get("AlarmContributors") is not None:
         import capo_cloudwatch.types.alarm_contributors
 
         out["alarm_contributors"] = (
-            capo_cloudwatch.types.alarm_contributors.deserialize_cbor(
+            capo_cloudwatch.types.alarm_contributors._deserialize_cbor(
                 data["AlarmContributors"]
             )
         )

@@ -23,7 +23,9 @@ class TransitGatewayMulticastRegisteredGroupSources(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastRegisteredGroupSources:
+def _deserialize_ec2_query(
+    el: Element,
+) -> TransitGatewayMulticastRegisteredGroupSources:
     out: TransitGatewayMulticastRegisteredGroupSources = {}  # type: ignore[typeddict-item]
     child_transit_gateway_multicast_domain_id = el.find(
         "transitGatewayMulticastDomainId"
@@ -37,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> TransitGatewayMulticastRegisteredGroup
         import capo_ec2.types.value_string_list
 
         out["registered_network_interface_ids"] = (
-            capo_ec2.types.value_string_list.deserialize_ec2_query(
+            capo_ec2.types.value_string_list._deserialize_ec2_query(
                 child_registered_network_interface_ids
             )
         )

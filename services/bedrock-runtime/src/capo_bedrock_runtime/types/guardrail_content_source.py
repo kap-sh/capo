@@ -9,5 +9,5 @@ GuardrailContentSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailContentSource) -> str:
+def _serialize_json(value: GuardrailContentSource) -> str:
     return value

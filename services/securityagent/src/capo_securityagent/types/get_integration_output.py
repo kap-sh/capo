@@ -39,7 +39,7 @@ class GetIntegrationOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetIntegrationOutput:
+def _deserialize_json(data: dict) -> GetIntegrationOutput:
     out: GetIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integrationId") is not None:
         out["integration_id"] = data["integrationId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> GetIntegrationOutput:
     if data.get("provider") is not None:
         import capo_securityagent.types.provider
 
-        out["provider"] = capo_securityagent.types.provider.deserialize_json(
+        out["provider"] = capo_securityagent.types.provider._deserialize_json(
             data["provider"]
         )
     else:
@@ -62,7 +62,7 @@ def deserialize_json(data: dict) -> GetIntegrationOutput:
     if data.get("providerType") is not None:
         import capo_securityagent.types.provider_type
 
-        out["provider_type"] = capo_securityagent.types.provider_type.deserialize_json(
+        out["provider_type"] = capo_securityagent.types.provider_type._deserialize_json(
             data["providerType"]
         )
     else:

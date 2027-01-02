@@ -14,13 +14,13 @@ class EventBridgeDataSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventBridgeDataSourceConfig) -> dict:
+def _serialize_json(value: EventBridgeDataSourceConfig) -> dict:
     out: dict = {}
     out["eventBusArn"] = value["event_bus_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> EventBridgeDataSourceConfig:
+def _deserialize_json(data: dict) -> EventBridgeDataSourceConfig:
     out: EventBridgeDataSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("eventBusArn") is not None:
         out["event_bus_arn"] = data["eventBusArn"]

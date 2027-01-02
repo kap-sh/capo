@@ -17,7 +17,7 @@ class ReplicaRegionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReplicaRegionType) -> dict:
+def _serialize_aws_json_1_1(value: ReplicaRegionType) -> dict:
     out: dict = {}
     if "region" in value:
         out["Region"] = value["region"]

@@ -34,7 +34,7 @@ class NetworkEndpoint(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkEndpoint:
+def _deserialize_json(data: dict) -> NetworkEndpoint:
     out: NetworkEndpoint = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -47,21 +47,21 @@ def deserialize_json(data: dict) -> NetworkEndpoint:
     if data.get("location") is not None:
         import capo_guardduty.types.network_geo_location
 
-        out["location"] = capo_guardduty.types.network_geo_location.deserialize_json(
+        out["location"] = capo_guardduty.types.network_geo_location._deserialize_json(
             data["location"]
         )
     if data.get("autonomousSystem") is not None:
         import capo_guardduty.types.autonomous_system
 
         out["autonomous_system"] = (
-            capo_guardduty.types.autonomous_system.deserialize_json(
+            capo_guardduty.types.autonomous_system._deserialize_json(
                 data["autonomousSystem"]
             )
         )
     if data.get("connection") is not None:
         import capo_guardduty.types.network_connection
 
-        out["connection"] = capo_guardduty.types.network_connection.deserialize_json(
+        out["connection"] = capo_guardduty.types.network_connection._deserialize_json(
             data["connection"]
         )
     return out

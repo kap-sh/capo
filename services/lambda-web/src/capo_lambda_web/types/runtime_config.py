@@ -9,13 +9,13 @@ class RuntimeConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuntimeConfig) -> dict:
+def _serialize_json(value: RuntimeConfig) -> dict:
     out: dict = {}
     out["runtime"] = value["runtime"]
     return out
 
 
-def deserialize_json(data: dict) -> RuntimeConfig:
+def _deserialize_json(data: dict) -> RuntimeConfig:
     out: RuntimeConfig = {}  # type: ignore[typeddict-item]
     if data.get("runtime") is not None:
         out["runtime"] = data["runtime"]

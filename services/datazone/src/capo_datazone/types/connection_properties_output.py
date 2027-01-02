@@ -132,12 +132,12 @@ ConnectionPropertiesOutput: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
+def _deserialize_json(data: dict) -> ConnectionPropertiesOutput:
     if data.get("athenaProperties") is not None:
         import capo_datazone.types.athena_properties_output
 
         return {
-            "athenaProperties": capo_datazone.types.athena_properties_output.deserialize_json(
+            "athenaProperties": capo_datazone.types.athena_properties_output._deserialize_json(
                 data["athenaProperties"]
             )
         }
@@ -145,7 +145,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.glue_properties_output
 
         return {
-            "glueProperties": capo_datazone.types.glue_properties_output.deserialize_json(
+            "glueProperties": capo_datazone.types.glue_properties_output._deserialize_json(
                 data["glueProperties"]
             )
         }
@@ -153,7 +153,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.hyper_pod_properties_output
 
         return {
-            "hyperPodProperties": capo_datazone.types.hyper_pod_properties_output.deserialize_json(
+            "hyperPodProperties": capo_datazone.types.hyper_pod_properties_output._deserialize_json(
                 data["hyperPodProperties"]
             )
         }
@@ -161,7 +161,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.iam_properties_output
 
         return {
-            "iamProperties": capo_datazone.types.iam_properties_output.deserialize_json(
+            "iamProperties": capo_datazone.types.iam_properties_output._deserialize_json(
                 data["iamProperties"]
             )
         }
@@ -169,7 +169,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.redshift_properties_output
 
         return {
-            "redshiftProperties": capo_datazone.types.redshift_properties_output.deserialize_json(
+            "redshiftProperties": capo_datazone.types.redshift_properties_output._deserialize_json(
                 data["redshiftProperties"]
             )
         }
@@ -177,7 +177,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.spark_emr_properties_output
 
         return {
-            "sparkEmrProperties": capo_datazone.types.spark_emr_properties_output.deserialize_json(
+            "sparkEmrProperties": capo_datazone.types.spark_emr_properties_output._deserialize_json(
                 data["sparkEmrProperties"]
             )
         }
@@ -185,7 +185,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.spark_glue_properties_output
 
         return {
-            "sparkGlueProperties": capo_datazone.types.spark_glue_properties_output.deserialize_json(
+            "sparkGlueProperties": capo_datazone.types.spark_glue_properties_output._deserialize_json(
                 data["sparkGlueProperties"]
             )
         }
@@ -193,7 +193,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.s3_properties_output
 
         return {
-            "s3Properties": capo_datazone.types.s3_properties_output.deserialize_json(
+            "s3Properties": capo_datazone.types.s3_properties_output._deserialize_json(
                 data["s3Properties"]
             )
         }
@@ -201,7 +201,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.snowflake_properties_output
 
         return {
-            "snowflakeProperties": capo_datazone.types.snowflake_properties_output.deserialize_json(
+            "snowflakeProperties": capo_datazone.types.snowflake_properties_output._deserialize_json(
                 data["snowflakeProperties"]
             )
         }
@@ -209,7 +209,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.amazon_q_properties_output
 
         return {
-            "amazonQProperties": capo_datazone.types.amazon_q_properties_output.deserialize_json(
+            "amazonQProperties": capo_datazone.types.amazon_q_properties_output._deserialize_json(
                 data["amazonQProperties"]
             )
         }
@@ -217,7 +217,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.mlflow_properties_output
 
         return {
-            "mlflowProperties": capo_datazone.types.mlflow_properties_output.deserialize_json(
+            "mlflowProperties": capo_datazone.types.mlflow_properties_output._deserialize_json(
                 data["mlflowProperties"]
             )
         }
@@ -225,7 +225,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.workflows_mwaa_properties_output
 
         return {
-            "workflowsMwaaProperties": capo_datazone.types.workflows_mwaa_properties_output.deserialize_json(
+            "workflowsMwaaProperties": capo_datazone.types.workflows_mwaa_properties_output._deserialize_json(
                 data["workflowsMwaaProperties"]
             )
         }
@@ -233,7 +233,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.workflows_serverless_properties_output
 
         return {
-            "workflowsServerlessProperties": capo_datazone.types.workflows_serverless_properties_output.deserialize_json(
+            "workflowsServerlessProperties": capo_datazone.types.workflows_serverless_properties_output._deserialize_json(
                 data["workflowsServerlessProperties"]
             )
         }
@@ -241,7 +241,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.lakehouse_properties_output
 
         return {
-            "lakehouseProperties": capo_datazone.types.lakehouse_properties_output.deserialize_json(
+            "lakehouseProperties": capo_datazone.types.lakehouse_properties_output._deserialize_json(
                 data["lakehouseProperties"]
             )
         }
@@ -249,7 +249,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.vpc_properties_output
 
         return {
-            "vpcProperties": capo_datazone.types.vpc_properties_output.deserialize_json(
+            "vpcProperties": capo_datazone.types.vpc_properties_output._deserialize_json(
                 data["vpcProperties"]
             )
         }
@@ -257,7 +257,7 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         import capo_datazone.types.git_properties_output
 
         return {
-            "gitProperties": capo_datazone.types.git_properties_output.deserialize_json(
+            "gitProperties": capo_datazone.types.git_properties_output._deserialize_json(
                 data["gitProperties"]
             )
         }
@@ -272,13 +272,13 @@ def deserialize_json(data: dict) -> ConnectionPropertiesOutput:
         )
 
 
-def redact_sensitive(value: ConnectionPropertiesOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ConnectionPropertiesOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "redshiftProperties" in value:
         import capo_datazone.types.redshift_properties_output
 
         out["redshiftProperties"] = (
-            capo_datazone.types.redshift_properties_output.redact_sensitive(
+            capo_datazone.types.redshift_properties_output._redact_sensitive(
                 value["redshiftProperties"]
             )
         )
@@ -286,7 +286,7 @@ def redact_sensitive(value: ConnectionPropertiesOutput) -> dict[str, Any]:
         import capo_datazone.types.spark_emr_properties_output
 
         out["sparkEmrProperties"] = (
-            capo_datazone.types.spark_emr_properties_output.redact_sensitive(
+            capo_datazone.types.spark_emr_properties_output._redact_sensitive(
                 value["sparkEmrProperties"]
             )
         )

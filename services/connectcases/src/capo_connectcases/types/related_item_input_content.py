@@ -54,7 +54,7 @@ RelatedItemInputContent: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelatedItemInputContent) -> dict:
+def _serialize_json(value: RelatedItemInputContent) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RelatedItemInputContent: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -63,13 +63,13 @@ def serialize_json(value: RelatedItemInputContent) -> dict:
         import capo_connectcases.types.contact
 
         return {
-            "contact": capo_connectcases.types.contact.serialize_json(value["contact"])
+            "contact": capo_connectcases.types.contact._serialize_json(value["contact"])
         }
     elif "comment" in value:
         import capo_connectcases.types.comment_content
 
         return {
-            "comment": capo_connectcases.types.comment_content.serialize_json(
+            "comment": capo_connectcases.types.comment_content._serialize_json(
                 value["comment"]
             )
         }
@@ -77,13 +77,13 @@ def serialize_json(value: RelatedItemInputContent) -> dict:
         import capo_connectcases.types.file_content
 
         return {
-            "file": capo_connectcases.types.file_content.serialize_json(value["file"])
+            "file": capo_connectcases.types.file_content._serialize_json(value["file"])
         }
     elif "sla" in value:
         import capo_connectcases.types.sla_input_content
 
         return {
-            "sla": capo_connectcases.types.sla_input_content.serialize_json(
+            "sla": capo_connectcases.types.sla_input_content._serialize_json(
                 value["sla"]
             )
         }
@@ -91,7 +91,7 @@ def serialize_json(value: RelatedItemInputContent) -> dict:
         import capo_connectcases.types.connect_case_input_content
 
         return {
-            "connectCase": capo_connectcases.types.connect_case_input_content.serialize_json(
+            "connectCase": capo_connectcases.types.connect_case_input_content._serialize_json(
                 value["connectCase"]
             )
         }
@@ -99,7 +99,7 @@ def serialize_json(value: RelatedItemInputContent) -> dict:
         import capo_connectcases.types.custom_input_content
 
         return {
-            "custom": capo_connectcases.types.custom_input_content.serialize_json(
+            "custom": capo_connectcases.types.custom_input_content._serialize_json(
                 value["custom"]
             )
         }
@@ -107,12 +107,12 @@ def serialize_json(value: RelatedItemInputContent) -> dict:
         raise SerializationError("RelatedItemInputContent: no variant present")
 
 
-def redact_sensitive(value: RelatedItemInputContent) -> dict[str, Any]:
+def _redact_sensitive(value: RelatedItemInputContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sla" in value:
         import capo_connectcases.types.sla_input_content
 
-        out["sla"] = capo_connectcases.types.sla_input_content.redact_sensitive(
+        out["sla"] = capo_connectcases.types.sla_input_content._redact_sensitive(
             value["sla"]
         )
     return out

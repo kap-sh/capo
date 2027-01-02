@@ -11,7 +11,7 @@ ConfiguredAudienceModelList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConfiguredAudienceModelList:
+def _deserialize_json(data: list) -> ConfiguredAudienceModelList:
     import capo_cleanroomsml.types.configured_audience_model_summary
 
     out: ConfiguredAudienceModelList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ConfiguredAudienceModelList:
         if item is None:
             continue
         out.append(
-            capo_cleanroomsml.types.configured_audience_model_summary.deserialize_json(
+            capo_cleanroomsml.types.configured_audience_model_summary._deserialize_json(
                 item
             )
         )

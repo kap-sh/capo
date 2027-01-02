@@ -41,14 +41,14 @@ class Ec2RecommendationsExportPreferences(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Ec2RecommendationsExportPreferences) -> dict:
+def _serialize_aws_json_1_1(value: Ec2RecommendationsExportPreferences) -> dict:
     out: dict = {}
     out["enabled"] = value.get("enabled", False)
     if "cpu_performance_metric_basis" in value:
         import capo_application_discovery_service.types.usage_metric_basis
 
         out["cpuPerformanceMetricBasis"] = (
-            capo_application_discovery_service.types.usage_metric_basis.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.usage_metric_basis._serialize_aws_json_1_1(
                 value["cpu_performance_metric_basis"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_1(value: Ec2RecommendationsExportPreferences) -> dict:
         import capo_application_discovery_service.types.usage_metric_basis
 
         out["ramPerformanceMetricBasis"] = (
-            capo_application_discovery_service.types.usage_metric_basis.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.usage_metric_basis._serialize_aws_json_1_1(
                 value["ram_performance_metric_basis"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: Ec2RecommendationsExportPreferences) -> dict:
         import capo_application_discovery_service.types.tenancy
 
         out["tenancy"] = (
-            capo_application_discovery_service.types.tenancy.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.tenancy._serialize_aws_json_1_1(
                 value["tenancy"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_1(value: Ec2RecommendationsExportPreferences) -> dict:
         import capo_application_discovery_service.types.excluded_instance_types
 
         out["excludedInstanceTypes"] = (
-            capo_application_discovery_service.types.excluded_instance_types.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.excluded_instance_types._serialize_aws_json_1_1(
                 value["excluded_instance_types"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_1(value: Ec2RecommendationsExportPreferences) -> dict:
         import capo_application_discovery_service.types.reserved_instance_options
 
         out["reservedInstanceOptions"] = (
-            capo_application_discovery_service.types.reserved_instance_options.serialize_aws_json_1_1(
+            capo_application_discovery_service.types.reserved_instance_options._serialize_aws_json_1_1(
                 value["reserved_instance_options"]
             )
         )

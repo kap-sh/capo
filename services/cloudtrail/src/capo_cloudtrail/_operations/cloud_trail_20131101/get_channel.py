@@ -35,19 +35,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ChannelARNInvalidException":
-            raise capo_cloudtrail.errors.channel_arn_invalid_exception.ChannelARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.channel_arn_invalid_exception.ChannelARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ChannelNotFoundException":
-            raise capo_cloudtrail.errors.channel_not_found_exception.ChannelNotFoundException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.channel_not_found_exception.ChannelNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.get_channel_response.GetChannelResponse:
     out: capo_cloudtrail.types.get_channel_response.GetChannelResponse = (
-        capo_cloudtrail.types.get_channel_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.get_channel_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -69,7 +69,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.get_channel_response.GetChannelResponse:
     out: capo_cloudtrail.types.get_channel_response.GetChannelResponse = (
-        capo_cloudtrail.types.get_channel_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.get_channel_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -121,7 +121,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.GetChannel"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.get_channel_request.serialize_aws_json_1_1(input_),
+        capo_cloudtrail.types.get_channel_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

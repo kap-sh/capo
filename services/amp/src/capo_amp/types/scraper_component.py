@@ -17,17 +17,17 @@ class ScraperComponent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScraperComponent) -> dict:
+def _serialize_json(value: ScraperComponent) -> dict:
     out: dict = {}
     out["type"] = value["type"]
     if "config" in value:
         import capo_amp.types.component_config
 
-        out["config"] = capo_amp.types.component_config.serialize_json(value["config"])
+        out["config"] = capo_amp.types.component_config._serialize_json(value["config"])
     return out
 
 
-def deserialize_json(data: dict) -> ScraperComponent:
+def _deserialize_json(data: dict) -> ScraperComponent:
     out: ScraperComponent = {}  # type: ignore[typeddict-item]
     if data.get("type") is not None:
         out["type"] = data["type"]
@@ -36,5 +36,7 @@ def deserialize_json(data: dict) -> ScraperComponent:
     if data.get("config") is not None:
         import capo_amp.types.component_config
 
-        out["config"] = capo_amp.types.component_config.deserialize_json(data["config"])
+        out["config"] = capo_amp.types.component_config._deserialize_json(
+            data["config"]
+        )
     return out

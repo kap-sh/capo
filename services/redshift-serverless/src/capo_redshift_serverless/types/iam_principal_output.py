@@ -19,7 +19,7 @@ class IamPrincipalOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IamPrincipalOutput:
+def _deserialize_aws_json_1_1(data: dict) -> IamPrincipalOutput:
     out: IamPrincipalOutput = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

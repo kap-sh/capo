@@ -9,12 +9,12 @@ CodeLineList: TypeAlias = list["capo_inspector2.types.code_line.CodeLine"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CodeLineList:
+def _deserialize_json(data: list) -> CodeLineList:
     import capo_inspector2.types.code_line
 
     out: CodeLineList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_inspector2.types.code_line.deserialize_json(item))
+        out.append(capo_inspector2.types.code_line._deserialize_json(item))
     return out

@@ -19,13 +19,13 @@ class ReadAuthConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReadAuthConfig:
+def _deserialize_json(data: dict) -> ReadAuthConfig:
     out: ReadAuthConfig = {}  # type: ignore[typeddict-item]
     if data.get("AuthenticationType") is not None:
         import capo_quicksight.types.connection_auth_type
 
         out["authentication_type"] = (
-            capo_quicksight.types.connection_auth_type.deserialize_json(
+            capo_quicksight.types.connection_auth_type._deserialize_json(
                 data["AuthenticationType"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> ReadAuthConfig:
         import capo_quicksight.types.read_authentication_metadata
 
         out["authentication_metadata"] = (
-            capo_quicksight.types.read_authentication_metadata.deserialize_json(
+            capo_quicksight.types.read_authentication_metadata._deserialize_json(
                 data["AuthenticationMetadata"]
             )
         )
@@ -48,13 +48,13 @@ def deserialize_json(data: dict) -> ReadAuthConfig:
     return out
 
 
-def redact_sensitive(value: ReadAuthConfig) -> dict[str, Any]:
+def _redact_sensitive(value: ReadAuthConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_metadata" in value:
         import capo_quicksight.types.read_authentication_metadata
 
         out["authentication_metadata"] = (
-            capo_quicksight.types.read_authentication_metadata.redact_sensitive(
+            capo_quicksight.types.read_authentication_metadata._redact_sensitive(
                 value["authentication_metadata"]
             )
         )

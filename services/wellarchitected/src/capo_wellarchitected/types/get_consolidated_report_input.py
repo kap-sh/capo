@@ -24,6 +24,6 @@ class GetConsolidatedReportInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetConsolidatedReportInput) -> dict:
+def _serialize_json(value: GetConsolidatedReportInput) -> dict:
     out: dict = {}
     return out

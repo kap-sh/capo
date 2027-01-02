@@ -17,6 +17,6 @@ class DeleteSyncJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteSyncJobRequest) -> dict:
+def _serialize_json(value: DeleteSyncJobRequest) -> dict:
     out: dict = {}
     return out

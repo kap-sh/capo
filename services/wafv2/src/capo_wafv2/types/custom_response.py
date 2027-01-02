@@ -22,7 +22,7 @@ class CustomResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CustomResponse) -> dict:
+def _serialize_aws_json_1_1(value: CustomResponse) -> dict:
     out: dict = {}
     out["ResponseCode"] = value["response_code"]
     if "custom_response_body_key" in value:
@@ -31,14 +31,14 @@ def serialize_aws_json_1_1(value: CustomResponse) -> dict:
         import capo_wafv2.types.custom_http_headers
 
         out["ResponseHeaders"] = (
-            capo_wafv2.types.custom_http_headers.serialize_aws_json_1_1(
+            capo_wafv2.types.custom_http_headers._serialize_aws_json_1_1(
                 value["response_headers"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> CustomResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CustomResponse:
     out: CustomResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResponseCode") is not None:
         out["response_code"] = data["ResponseCode"]
@@ -50,7 +50,7 @@ def deserialize_aws_json_1_1(data: dict) -> CustomResponse:
         import capo_wafv2.types.custom_http_headers
 
         out["response_headers"] = (
-            capo_wafv2.types.custom_http_headers.deserialize_aws_json_1_1(
+            capo_wafv2.types.custom_http_headers._deserialize_aws_json_1_1(
                 data["ResponseHeaders"]
             )
         )

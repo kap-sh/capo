@@ -22,26 +22,26 @@ class OAuth2Properties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OAuth2Properties) -> dict:
+def _serialize_json(value: OAuth2Properties) -> dict:
     out: dict = {}
     out["tokenUrl"] = value["token_url"]
     import capo_appflow.types.o_auth2_grant_type
 
-    out["oAuth2GrantType"] = capo_appflow.types.o_auth2_grant_type.serialize_json(
+    out["oAuth2GrantType"] = capo_appflow.types.o_auth2_grant_type._serialize_json(
         value["o_auth2_grant_type"]
     )
     if "token_url_custom_properties" in value:
         import capo_appflow.types.token_url_custom_properties
 
         out["tokenUrlCustomProperties"] = (
-            capo_appflow.types.token_url_custom_properties.serialize_json(
+            capo_appflow.types.token_url_custom_properties._serialize_json(
                 value["token_url_custom_properties"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OAuth2Properties:
+def _deserialize_json(data: dict) -> OAuth2Properties:
     out: OAuth2Properties = {}  # type: ignore[typeddict-item]
     if data.get("tokenUrl") is not None:
         out["token_url"] = data["tokenUrl"]
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> OAuth2Properties:
         import capo_appflow.types.o_auth2_grant_type
 
         out["o_auth2_grant_type"] = (
-            capo_appflow.types.o_auth2_grant_type.deserialize_json(
+            capo_appflow.types.o_auth2_grant_type._deserialize_json(
                 data["oAuth2GrantType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> OAuth2Properties:
         import capo_appflow.types.token_url_custom_properties
 
         out["token_url_custom_properties"] = (
-            capo_appflow.types.token_url_custom_properties.deserialize_json(
+            capo_appflow.types.token_url_custom_properties._deserialize_json(
                 data["tokenUrlCustomProperties"]
             )
         )

@@ -15,7 +15,7 @@ class SchemaField(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaField) -> dict:
+def _serialize_json(value: SchemaField) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]

@@ -11,12 +11,12 @@ LongValuedMapList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LongValuedMapList:
+def _deserialize_json(data: list) -> LongValuedMapList:
     import capo_neptune_graph.types.long_valued_map
 
     out: LongValuedMapList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_neptune_graph.types.long_valued_map.deserialize_json(item))
+        out.append(capo_neptune_graph.types.long_valued_map._deserialize_json(item))
     return out

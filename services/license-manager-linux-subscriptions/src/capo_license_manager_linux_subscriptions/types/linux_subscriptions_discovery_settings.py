@@ -19,12 +19,12 @@ class LinuxSubscriptionsDiscoverySettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinuxSubscriptionsDiscoverySettings) -> dict:
+def _serialize_json(value: LinuxSubscriptionsDiscoverySettings) -> dict:
     out: dict = {}
     import capo_license_manager_linux_subscriptions.types.string_list
 
     out["SourceRegions"] = (
-        capo_license_manager_linux_subscriptions.types.string_list.serialize_json(
+        capo_license_manager_linux_subscriptions.types.string_list._serialize_json(
             value["source_regions"]
         )
     )
@@ -32,13 +32,13 @@ def serialize_json(value: LinuxSubscriptionsDiscoverySettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LinuxSubscriptionsDiscoverySettings:
+def _deserialize_json(data: dict) -> LinuxSubscriptionsDiscoverySettings:
     out: LinuxSubscriptionsDiscoverySettings = {}  # type: ignore[typeddict-item]
     if data.get("SourceRegions") is not None:
         import capo_license_manager_linux_subscriptions.types.string_list
 
         out["source_regions"] = (
-            capo_license_manager_linux_subscriptions.types.string_list.deserialize_json(
+            capo_license_manager_linux_subscriptions.types.string_list._deserialize_json(
                 data["SourceRegions"]
             )
         )

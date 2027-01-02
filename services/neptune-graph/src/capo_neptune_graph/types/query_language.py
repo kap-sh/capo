@@ -6,5 +6,5 @@ QueryLanguage: TypeAlias = Literal["OPEN_CYPHER",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryLanguage) -> str:
+def _serialize_json(value: QueryLanguage) -> str:
     return value

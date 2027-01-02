@@ -11,12 +11,12 @@ CatalogItemListDefinition: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CatalogItemListDefinition:
+def _deserialize_json(data: list) -> CatalogItemListDefinition:
     import capo_outposts.types.catalog_item
 
     out: CatalogItemListDefinition = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_outposts.types.catalog_item.deserialize_json(item))
+        out.append(capo_outposts.types.catalog_item._deserialize_json(item))
     return out

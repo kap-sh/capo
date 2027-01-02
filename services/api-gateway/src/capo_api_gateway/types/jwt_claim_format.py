@@ -7,9 +7,9 @@ JwtClaimFormat: TypeAlias = Literal["SINGLE_STRING",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: JwtClaimFormat) -> str:
+def _serialize_json(value: JwtClaimFormat) -> str:
     return value
 
 
-def deserialize_json(data: str) -> JwtClaimFormat:
+def _deserialize_json(data: str) -> JwtClaimFormat:
     return cast(JwtClaimFormat, data)

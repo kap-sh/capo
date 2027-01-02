@@ -16,14 +16,16 @@ class CreatedAt(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreatedAt) -> dict:
+def _serialize_aws_json_1_1(value: CreatedAt) -> dict:
     out: dict = {}
     if "before" in value:
         import capo_ecs.types.timestamp
 
-        out["before"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(value["before"])
+        out["before"] = capo_ecs.types.timestamp._serialize_aws_json_1_1(
+            value["before"]
+        )
     if "after" in value:
         import capo_ecs.types.timestamp
 
-        out["after"] = capo_ecs.types.timestamp.serialize_aws_json_1_1(value["after"])
+        out["after"] = capo_ecs.types.timestamp._serialize_aws_json_1_1(value["after"])
     return out

@@ -19,7 +19,7 @@ class UpdateNetworkResourceMetadataResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateNetworkResourceMetadataResponse:
+def _deserialize_json(data: dict) -> UpdateNetworkResourceMetadataResponse:
     out: UpdateNetworkResourceMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> UpdateNetworkResourceMetadataResponse:
         import capo_networkmanager.types.network_resource_metadata_map
 
         out["metadata"] = (
-            capo_networkmanager.types.network_resource_metadata_map.deserialize_json(
+            capo_networkmanager.types.network_resource_metadata_map._deserialize_json(
                 data["Metadata"]
             )
         )

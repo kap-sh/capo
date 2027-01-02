@@ -21,13 +21,13 @@ class UpdateAccountSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
+def _serialize_json(value: UpdateAccountSettingsRequest) -> dict:
     out: dict = {}
     if "deletion_protection" in value:
         import capo_appconfig.types.deletion_protection_settings
 
         out["DeletionProtection"] = (
-            capo_appconfig.types.deletion_protection_settings.serialize_json(
+            capo_appconfig.types.deletion_protection_settings._serialize_json(
                 value["deletion_protection"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: UpdateAccountSettingsRequest) -> dict:
         import capo_appconfig.types.vended_metrics_settings
 
         out["VendedMetrics"] = (
-            capo_appconfig.types.vended_metrics_settings.serialize_json(
+            capo_appconfig.types.vended_metrics_settings._serialize_json(
                 value["vended_metrics"]
             )
         )

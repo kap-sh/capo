@@ -19,13 +19,13 @@ class ListTestGridSessionArtifactsResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTestGridSessionArtifactsResult:
+def _deserialize_aws_json_1_1(data: dict) -> ListTestGridSessionArtifactsResult:
     out: ListTestGridSessionArtifactsResult = {}  # type: ignore[typeddict-item]
     if data.get("artifacts") is not None:
         import capo_device_farm.types.test_grid_session_artifacts
 
         out["artifacts"] = (
-            capo_device_farm.types.test_grid_session_artifacts.deserialize_aws_json_1_1(
+            capo_device_farm.types.test_grid_session_artifacts._deserialize_aws_json_1_1(
                 data["artifacts"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListTestGridSessionArtifactsResult:
     return out
 
 
-def redact_sensitive(value: ListTestGridSessionArtifactsResult) -> dict[str, Any]:
+def _redact_sensitive(value: ListTestGridSessionArtifactsResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "artifacts" in value:
         import capo_device_farm.types.test_grid_session_artifacts
 
         out["artifacts"] = (
-            capo_device_farm.types.test_grid_session_artifacts.redact_sensitive(
+            capo_device_farm.types.test_grid_session_artifacts._redact_sensitive(
                 value["artifacts"]
             )
         )

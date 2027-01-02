@@ -17,12 +17,12 @@ class ListGroupsForEntityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListGroupsForEntityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListGroupsForEntityResponse:
     out: ListGroupsForEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("Groups") is not None:
         import capo_workmail.types.group_identifiers
 
-        out["groups"] = capo_workmail.types.group_identifiers.deserialize_aws_json_1_1(
+        out["groups"] = capo_workmail.types.group_identifiers._deserialize_aws_json_1_1(
             data["Groups"]
         )
     if data.get("NextToken") is not None:

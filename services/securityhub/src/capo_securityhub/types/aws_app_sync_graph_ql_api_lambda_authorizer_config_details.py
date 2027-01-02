@@ -25,7 +25,7 @@ class AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails) -> dict:
+def _serialize_json(value: AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails) -> dict:
     out: dict = {}
     if "authorizer_result_ttl_in_seconds" in value:
         out["AuthorizerResultTtlInSeconds"] = value["authorizer_result_ttl_in_seconds"]
@@ -36,7 +36,7 @@ def serialize_json(value: AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails) -> 
     return out
 
 
-def deserialize_json(data: dict) -> AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails:
+def _deserialize_json(data: dict) -> AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails:
     out: AwsAppSyncGraphQlApiLambdaAuthorizerConfigDetails = {}  # type: ignore[typeddict-item]
     if data.get("AuthorizerResultTtlInSeconds") is not None:
         out["authorizer_result_ttl_in_seconds"] = data["AuthorizerResultTtlInSeconds"]

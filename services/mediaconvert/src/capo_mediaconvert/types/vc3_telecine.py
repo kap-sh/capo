@@ -10,9 +10,9 @@ Vc3Telecine: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3Telecine) -> str:
+def _serialize_json(value: Vc3Telecine) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vc3Telecine:
+def _deserialize_json(data: str) -> Vc3Telecine:
     return cast(Vc3Telecine, data)

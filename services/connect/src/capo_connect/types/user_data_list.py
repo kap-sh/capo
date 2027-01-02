@@ -9,12 +9,12 @@ UserDataList: TypeAlias = list["capo_connect.types.user_data.UserData"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> UserDataList:
+def _deserialize_json(data: list) -> UserDataList:
     import capo_connect.types.user_data
 
     out: UserDataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_connect.types.user_data.deserialize_json(item))
+        out.append(capo_connect.types.user_data._deserialize_json(item))
     return out

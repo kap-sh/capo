@@ -44,7 +44,7 @@ IntentConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IntentConfig) -> dict:
+def _serialize_json(value: IntentConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntentConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -53,7 +53,7 @@ def serialize_json(value: IntentConfig) -> dict:
         import capo_customer_profiles.types.price_sensitivity_config
 
         return {
-            "PriceSensitivityConfig": capo_customer_profiles.types.price_sensitivity_config.serialize_json(
+            "PriceSensitivityConfig": capo_customer_profiles.types.price_sensitivity_config._serialize_json(
                 value["PriceSensitivityConfig"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_json(value: IntentConfig) -> dict:
         import capo_customer_profiles.types.web_session_summary_config
 
         return {
-            "WebSessionSummaryConfig": capo_customer_profiles.types.web_session_summary_config.serialize_json(
+            "WebSessionSummaryConfig": capo_customer_profiles.types.web_session_summary_config._serialize_json(
                 value["WebSessionSummaryConfig"]
             )
         }
@@ -69,7 +69,7 @@ def serialize_json(value: IntentConfig) -> dict:
         import capo_customer_profiles.types.upgrade_upsell_propensity_config
 
         return {
-            "UpgradeUpsellPropensityConfig": capo_customer_profiles.types.upgrade_upsell_propensity_config.serialize_json(
+            "UpgradeUpsellPropensityConfig": capo_customer_profiles.types.upgrade_upsell_propensity_config._serialize_json(
                 value["UpgradeUpsellPropensityConfig"]
             )
         }
@@ -77,7 +77,7 @@ def serialize_json(value: IntentConfig) -> dict:
         import capo_customer_profiles.types.last_search_intent_config
 
         return {
-            "LastSearchIntentConfig": capo_customer_profiles.types.last_search_intent_config.serialize_json(
+            "LastSearchIntentConfig": capo_customer_profiles.types.last_search_intent_config._serialize_json(
                 value["LastSearchIntentConfig"]
             )
         }
@@ -85,12 +85,12 @@ def serialize_json(value: IntentConfig) -> dict:
         raise SerializationError("IntentConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> IntentConfig:
+def _deserialize_json(data: dict) -> IntentConfig:
     if data.get("PriceSensitivityConfig") is not None:
         import capo_customer_profiles.types.price_sensitivity_config
 
         return {
-            "PriceSensitivityConfig": capo_customer_profiles.types.price_sensitivity_config.deserialize_json(
+            "PriceSensitivityConfig": capo_customer_profiles.types.price_sensitivity_config._deserialize_json(
                 data["PriceSensitivityConfig"]
             )
         }
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> IntentConfig:
         import capo_customer_profiles.types.web_session_summary_config
 
         return {
-            "WebSessionSummaryConfig": capo_customer_profiles.types.web_session_summary_config.deserialize_json(
+            "WebSessionSummaryConfig": capo_customer_profiles.types.web_session_summary_config._deserialize_json(
                 data["WebSessionSummaryConfig"]
             )
         }
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> IntentConfig:
         import capo_customer_profiles.types.upgrade_upsell_propensity_config
 
         return {
-            "UpgradeUpsellPropensityConfig": capo_customer_profiles.types.upgrade_upsell_propensity_config.deserialize_json(
+            "UpgradeUpsellPropensityConfig": capo_customer_profiles.types.upgrade_upsell_propensity_config._deserialize_json(
                 data["UpgradeUpsellPropensityConfig"]
             )
         }
@@ -114,7 +114,7 @@ def deserialize_json(data: dict) -> IntentConfig:
         import capo_customer_profiles.types.last_search_intent_config
 
         return {
-            "LastSearchIntentConfig": capo_customer_profiles.types.last_search_intent_config.deserialize_json(
+            "LastSearchIntentConfig": capo_customer_profiles.types.last_search_intent_config._deserialize_json(
                 data["LastSearchIntentConfig"]
             )
         }

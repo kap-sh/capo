@@ -19,14 +19,14 @@ class ContextFilter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ContextFilter) -> dict:
+def _serialize_cbor(value: ContextFilter) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     if "values" in value:
         import capo_partnercentral_revenue_measurement.types.context_filter_value_list
 
         out["Values"] = (
-            capo_partnercentral_revenue_measurement.types.context_filter_value_list.serialize_cbor(
+            capo_partnercentral_revenue_measurement.types.context_filter_value_list._serialize_cbor(
                 value["values"]
             )
         )

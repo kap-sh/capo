@@ -29,14 +29,14 @@ class FaultRootCauseService(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FaultRootCauseService:
+def _deserialize_json(data: dict) -> FaultRootCauseService:
     out: FaultRootCauseService = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
     if data.get("Names") is not None:
         import capo_xray.types.service_names
 
-        out["names"] = capo_xray.types.service_names.deserialize_json(data["Names"])
+        out["names"] = capo_xray.types.service_names._deserialize_json(data["Names"])
     if data.get("Type") is not None:
         out["type"] = data["Type"]
     if data.get("AccountId") is not None:
@@ -45,7 +45,7 @@ def deserialize_json(data: dict) -> FaultRootCauseService:
         import capo_xray.types.fault_root_cause_entity_path
 
         out["entity_path"] = (
-            capo_xray.types.fault_root_cause_entity_path.deserialize_json(
+            capo_xray.types.fault_root_cause_entity_path._deserialize_json(
                 data["EntityPath"]
             )
         )

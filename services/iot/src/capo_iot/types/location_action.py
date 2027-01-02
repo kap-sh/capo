@@ -26,7 +26,7 @@ class LocationAction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LocationAction) -> dict:
+def _serialize_json(value: LocationAction) -> dict:
     out: dict = {}
     out["roleArn"] = value["role_arn"]
     out["trackerName"] = value["tracker_name"]
@@ -34,7 +34,7 @@ def serialize_json(value: LocationAction) -> dict:
     if "timestamp" in value:
         import capo_iot.types.location_timestamp
 
-        out["timestamp"] = capo_iot.types.location_timestamp.serialize_json(
+        out["timestamp"] = capo_iot.types.location_timestamp._serialize_json(
             value["timestamp"]
         )
     out["latitude"] = value["latitude"]
@@ -42,7 +42,7 @@ def serialize_json(value: LocationAction) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LocationAction:
+def _deserialize_json(data: dict) -> LocationAction:
     out: LocationAction = {}  # type: ignore[typeddict-item]
     if data.get("roleArn") is not None:
         out["role_arn"] = data["roleArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> LocationAction:
     if data.get("timestamp") is not None:
         import capo_iot.types.location_timestamp
 
-        out["timestamp"] = capo_iot.types.location_timestamp.deserialize_json(
+        out["timestamp"] = capo_iot.types.location_timestamp._deserialize_json(
             data["timestamp"]
         )
     if data.get("latitude") is not None:

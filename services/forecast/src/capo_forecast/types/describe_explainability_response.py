@@ -50,7 +50,7 @@ class DescribeExplainabilityResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeExplainabilityResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeExplainabilityResponse:
     out: DescribeExplainabilityResponse = {}  # type: ignore[typeddict-item]
     if data.get("ExplainabilityArn") is not None:
         out["explainability_arn"] = data["ExplainabilityArn"]
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExplainabilityResponse:
         import capo_forecast.types.explainability_config
 
         out["explainability_config"] = (
-            capo_forecast.types.explainability_config.deserialize_aws_json_1_1(
+            capo_forecast.types.explainability_config._deserialize_aws_json_1_1(
                 data["ExplainabilityConfig"]
             )
         )
@@ -71,13 +71,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExplainabilityResponse:
     if data.get("DataSource") is not None:
         import capo_forecast.types.data_source
 
-        out["data_source"] = capo_forecast.types.data_source.deserialize_aws_json_1_1(
+        out["data_source"] = capo_forecast.types.data_source._deserialize_aws_json_1_1(
             data["DataSource"]
         )
     if data.get("Schema") is not None:
         import capo_forecast.types.schema
 
-        out["schema"] = capo_forecast.types.schema.deserialize_aws_json_1_1(
+        out["schema"] = capo_forecast.types.schema._deserialize_aws_json_1_1(
             data["Schema"]
         )
     if data.get("StartDateTime") is not None:
@@ -95,14 +95,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeExplainabilityResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )

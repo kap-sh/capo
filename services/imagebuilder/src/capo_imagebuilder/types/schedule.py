@@ -29,7 +29,7 @@ class Schedule(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Schedule) -> dict:
+def _serialize_json(value: Schedule) -> dict:
     out: dict = {}
     if "schedule_expression" in value:
         out["scheduleExpression"] = value["schedule_expression"]
@@ -39,7 +39,7 @@ def serialize_json(value: Schedule) -> dict:
         import capo_imagebuilder.types.pipeline_execution_start_condition
 
         out["pipelineExecutionStartCondition"] = (
-            capo_imagebuilder.types.pipeline_execution_start_condition.serialize_json(
+            capo_imagebuilder.types.pipeline_execution_start_condition._serialize_json(
                 value["pipeline_execution_start_condition"]
             )
         )
@@ -47,14 +47,14 @@ def serialize_json(value: Schedule) -> dict:
         import capo_imagebuilder.types.auto_disable_policy
 
         out["autoDisablePolicy"] = (
-            capo_imagebuilder.types.auto_disable_policy.serialize_json(
+            capo_imagebuilder.types.auto_disable_policy._serialize_json(
                 value["auto_disable_policy"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> Schedule:
+def _deserialize_json(data: dict) -> Schedule:
     out: Schedule = {}  # type: ignore[typeddict-item]
     if data.get("scheduleExpression") is not None:
         out["schedule_expression"] = data["scheduleExpression"]
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> Schedule:
         import capo_imagebuilder.types.pipeline_execution_start_condition
 
         out["pipeline_execution_start_condition"] = (
-            capo_imagebuilder.types.pipeline_execution_start_condition.deserialize_json(
+            capo_imagebuilder.types.pipeline_execution_start_condition._deserialize_json(
                 data["pipelineExecutionStartCondition"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> Schedule:
         import capo_imagebuilder.types.auto_disable_policy
 
         out["auto_disable_policy"] = (
-            capo_imagebuilder.types.auto_disable_policy.deserialize_json(
+            capo_imagebuilder.types.auto_disable_policy._deserialize_json(
                 data["autoDisablePolicy"]
             )
         )

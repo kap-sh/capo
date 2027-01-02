@@ -33,7 +33,7 @@ class UpdateConfigurationProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateConfigurationProfileRequest) -> dict:
+def _serialize_json(value: UpdateConfigurationProfileRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -44,7 +44,7 @@ def serialize_json(value: UpdateConfigurationProfileRequest) -> dict:
     if "validators" in value:
         import capo_appconfig.types.validator_list
 
-        out["Validators"] = capo_appconfig.types.validator_list.serialize_json(
+        out["Validators"] = capo_appconfig.types.validator_list._serialize_json(
             value["validators"]
         )
     if "kms_key_identifier" in value:
@@ -52,12 +52,12 @@ def serialize_json(value: UpdateConfigurationProfileRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: UpdateConfigurationProfileRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateConfigurationProfileRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "validators" in value:
         import capo_appconfig.types.validator_list
 
-        out["validators"] = capo_appconfig.types.validator_list.redact_sensitive(
+        out["validators"] = capo_appconfig.types.validator_list._redact_sensitive(
             value["validators"]
         )
     return out

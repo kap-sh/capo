@@ -37,7 +37,7 @@ class ModifyVolumeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyVolumeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -50,7 +50,7 @@ def serialize_ec2_query(
     if "volume_type" in value:
         import capo_ec2.types.volume_type
 
-        capo_ec2.types.volume_type.serialize_ec2_query(
+        capo_ec2.types.volume_type._serialize_ec2_query(
             value["volume_type"], pairs, f"{key_prefix}VolumeType"
         )
     if "iops" in value:
@@ -67,7 +67,7 @@ def serialize_ec2_query(
     if "multi_availability_zone_configuration" in value:
         import capo_ec2.types.multi_availability_zone_volume_configuration_modify_request
 
-        capo_ec2.types.multi_availability_zone_volume_configuration_modify_request.serialize_ec2_query(
+        capo_ec2.types.multi_availability_zone_volume_configuration_modify_request._serialize_ec2_query(
             value["multi_availability_zone_configuration"],
             pairs,
             f"{key_prefix}MultiAvailabilityZoneConfiguration",
@@ -75,6 +75,6 @@ def serialize_ec2_query(
     if "trim_on_attach" in value:
         import capo_ec2.types.trim_on_attach
 
-        capo_ec2.types.trim_on_attach.serialize_ec2_query(
+        capo_ec2.types.trim_on_attach._serialize_ec2_query(
             value["trim_on_attach"], pairs, f"{key_prefix}TrimOnAttach"
         )

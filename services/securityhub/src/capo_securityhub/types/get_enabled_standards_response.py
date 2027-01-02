@@ -19,13 +19,13 @@ class GetEnabledStandardsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEnabledStandardsResponse:
+def _deserialize_json(data: dict) -> GetEnabledStandardsResponse:
     out: GetEnabledStandardsResponse = {}  # type: ignore[typeddict-item]
     if data.get("StandardsSubscriptions") is not None:
         import capo_securityhub.types.standards_subscriptions
 
         out["standards_subscriptions"] = (
-            capo_securityhub.types.standards_subscriptions.deserialize_json(
+            capo_securityhub.types.standards_subscriptions._deserialize_json(
                 data["StandardsSubscriptions"]
             )
         )

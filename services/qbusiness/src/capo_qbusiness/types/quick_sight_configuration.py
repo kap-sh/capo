@@ -14,13 +14,13 @@ class QuickSightConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QuickSightConfiguration) -> dict:
+def _serialize_json(value: QuickSightConfiguration) -> dict:
     out: dict = {}
     out["clientNamespace"] = value["client_namespace"]
     return out
 
 
-def deserialize_json(data: dict) -> QuickSightConfiguration:
+def _deserialize_json(data: dict) -> QuickSightConfiguration:
     out: QuickSightConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("clientNamespace") is not None:
         out["client_namespace"] = data["clientNamespace"]

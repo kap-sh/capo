@@ -20,24 +20,24 @@ class UpdateAccountCustomizationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAccountCustomizationsInput) -> dict:
+def _serialize_json(value: UpdateAccountCustomizationsInput) -> dict:
     out: dict = {}
     if "account_color" in value:
         import capo_uxc.types.account_color
 
-        out["accountColor"] = capo_uxc.types.account_color.serialize_json(
+        out["accountColor"] = capo_uxc.types.account_color._serialize_json(
             value["account_color"]
         )
     if "visible_services" in value:
         import capo_uxc.types.service_list
 
-        out["visibleServices"] = capo_uxc.types.service_list.serialize_json(
+        out["visibleServices"] = capo_uxc.types.service_list._serialize_json(
             value["visible_services"]
         )
     if "visible_regions" in value:
         import capo_uxc.types.regions_list
 
-        out["visibleRegions"] = capo_uxc.types.regions_list.serialize_json(
+        out["visibleRegions"] = capo_uxc.types.regions_list._serialize_json(
             value["visible_regions"]
         )
     return out

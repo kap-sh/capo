@@ -20,7 +20,7 @@ class ActionReviewPayloadFieldAllowedValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ActionReviewPayloadFieldAllowedValue:
+def _deserialize_json(data: dict) -> ActionReviewPayloadFieldAllowedValue:
     out: ActionReviewPayloadFieldAllowedValue = {}  # type: ignore[typeddict-item]
     if data.get("value") is not None:
         out["value"] = data["value"]

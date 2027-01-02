@@ -11,7 +11,7 @@ BatchGetSessionActionErrors: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchGetSessionActionErrors:
+def _deserialize_json(data: list) -> BatchGetSessionActionErrors:
     import capo_deadline.types.batch_get_session_action_error
 
     out: BatchGetSessionActionErrors = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> BatchGetSessionActionErrors:
         if item is None:
             continue
         out.append(
-            capo_deadline.types.batch_get_session_action_error.deserialize_json(item)
+            capo_deadline.types.batch_get_session_action_error._deserialize_json(item)
         )
     return out

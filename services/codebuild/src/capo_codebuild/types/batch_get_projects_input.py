@@ -14,20 +14,20 @@ class BatchGetProjectsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetProjectsInput) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetProjectsInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.project_names
 
-    out["names"] = capo_codebuild.types.project_names.serialize_aws_json_1_1(
+    out["names"] = capo_codebuild.types.project_names._serialize_aws_json_1_1(
         value["names"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchGetProjectsInput) -> dict:
+def _serialize_cbor(value: BatchGetProjectsInput) -> dict:
     out: dict = {}
     import capo_codebuild.types.project_names
 
-    out["names"] = capo_codebuild.types.project_names.serialize_cbor(value["names"])
+    out["names"] = capo_codebuild.types.project_names._serialize_cbor(value["names"])
     return out

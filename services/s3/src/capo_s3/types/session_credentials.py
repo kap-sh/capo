@@ -24,7 +24,7 @@ class SessionCredentials(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> SessionCredentials:
+def _deserialize_xml(el: Element) -> SessionCredentials:
     out: SessionCredentials = {}  # type: ignore[typeddict-item]
     child_access_key_id = el.find("AccessKeyId")
     if child_access_key_id is not None:
@@ -45,7 +45,7 @@ def deserialize_xml(el: Element) -> SessionCredentials:
     if child_expiration is not None:
         import capo_s3.types.session_expiration
 
-        out["expiration"] = capo_s3.types.session_expiration.deserialize_xml(
+        out["expiration"] = capo_s3.types.session_expiration._deserialize_xml(
             child_expiration
         )
     else:
@@ -55,7 +55,7 @@ def deserialize_xml(el: Element) -> SessionCredentials:
     return out
 
 
-def redact_sensitive(value: SessionCredentials) -> dict[str, Any]:
+def _redact_sensitive(value: SessionCredentials) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_access_key" in value:
         out["secret_access_key"] = "*** Sensitive Data Redacted ***"

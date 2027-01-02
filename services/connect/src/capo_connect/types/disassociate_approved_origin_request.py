@@ -20,6 +20,6 @@ class DisassociateApprovedOriginRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateApprovedOriginRequest) -> dict:
+def _serialize_json(value: DisassociateApprovedOriginRequest) -> dict:
     out: dict = {}
     return out

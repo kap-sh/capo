@@ -11,5 +11,5 @@ DurationsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DurationsList) -> list:
+def _serialize_json(value: DurationsList) -> list:
     return list(value)

@@ -39,21 +39,21 @@ class UpdateWebFunctionEndpointRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateWebFunctionEndpointRequest) -> dict:
+def _serialize_json(value: UpdateWebFunctionEndpointRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
     if "auth_type" in value:
         import capo_lambda_web.types.auth_type
 
-        out["authType"] = capo_lambda_web.types.auth_type.serialize_json(
+        out["authType"] = capo_lambda_web.types.auth_type._serialize_json(
             value["auth_type"]
         )
     if "auto_deployment_mode" in value:
         import capo_lambda_web.types.auto_deployment_mode
 
         out["autoDeploymentMode"] = (
-            capo_lambda_web.types.auto_deployment_mode.serialize_json(
+            capo_lambda_web.types.auto_deployment_mode._serialize_json(
                 value["auto_deployment_mode"]
             )
         )
@@ -61,20 +61,20 @@ def serialize_json(value: UpdateWebFunctionEndpointRequest) -> dict:
         import capo_lambda_web.types.revision_weight_list
 
         out["revisionWeights"] = (
-            capo_lambda_web.types.revision_weight_list.serialize_json(
+            capo_lambda_web.types.revision_weight_list._serialize_json(
                 value["revision_weights"]
             )
         )
     if "scaling_config" in value:
         import capo_lambda_web.types.scaling_config
 
-        out["scalingConfig"] = capo_lambda_web.types.scaling_config.serialize_json(
+        out["scalingConfig"] = capo_lambda_web.types.scaling_config._serialize_json(
             value["scaling_config"]
         )
     if "throttle_config" in value:
         import capo_lambda_web.types.throttle_config
 
-        out["throttleConfig"] = capo_lambda_web.types.throttle_config.serialize_json(
+        out["throttleConfig"] = capo_lambda_web.types.throttle_config._serialize_json(
             value["throttle_config"]
         )
     return out

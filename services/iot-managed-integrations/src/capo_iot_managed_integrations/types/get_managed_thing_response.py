@@ -126,7 +126,7 @@ class GetManagedThingResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetManagedThingResponse:
+def _deserialize_json(data: dict) -> GetManagedThingResponse:
     out: GetManagedThingResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -141,14 +141,14 @@ def deserialize_json(data: dict) -> GetManagedThingResponse:
     if data.get("Role") is not None:
         import capo_iot_managed_integrations.types.role
 
-        out["role"] = capo_iot_managed_integrations.types.role.deserialize_json(
+        out["role"] = capo_iot_managed_integrations.types.role._deserialize_json(
             data["Role"]
         )
     if data.get("ProvisioningStatus") is not None:
         import capo_iot_managed_integrations.types.provisioning_status
 
         out["provisioning_status"] = (
-            capo_iot_managed_integrations.types.provisioning_status.deserialize_json(
+            capo_iot_managed_integrations.types.provisioning_status._deserialize_json(
                 data["ProvisioningStatus"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_json(data: dict) -> GetManagedThingResponse:
         import capo_iot_managed_integrations.types.created_at
 
         out["created_at"] = (
-            capo_iot_managed_integrations.types.created_at.deserialize_json(
+            capo_iot_managed_integrations.types.created_at._deserialize_json(
                 data["CreatedAt"]
             )
         )
@@ -190,7 +190,7 @@ def deserialize_json(data: dict) -> GetManagedThingResponse:
         import capo_iot_managed_integrations.types.updated_at
 
         out["updated_at"] = (
-            capo_iot_managed_integrations.types.updated_at.deserialize_json(
+            capo_iot_managed_integrations.types.updated_at._deserialize_json(
                 data["UpdatedAt"]
             )
         )
@@ -198,7 +198,7 @@ def deserialize_json(data: dict) -> GetManagedThingResponse:
         import capo_iot_managed_integrations.types.setup_at
 
         out["activated_at"] = (
-            capo_iot_managed_integrations.types.setup_at.deserialize_json(
+            capo_iot_managed_integrations.types.setup_at._deserialize_json(
                 data["ActivatedAt"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> GetManagedThingResponse:
         import capo_iot_managed_integrations.types.hub_network_mode
 
         out["hub_network_mode"] = (
-            capo_iot_managed_integrations.types.hub_network_mode.deserialize_json(
+            capo_iot_managed_integrations.types.hub_network_mode._deserialize_json(
                 data["HubNetworkMode"]
             )
         )
@@ -214,28 +214,28 @@ def deserialize_json(data: dict) -> GetManagedThingResponse:
         import capo_iot_managed_integrations.types.meta_data
 
         out["meta_data"] = (
-            capo_iot_managed_integrations.types.meta_data.deserialize_json(
+            capo_iot_managed_integrations.types.meta_data._deserialize_json(
                 data["MetaData"]
             )
         )
     if data.get("Tags") is not None:
         import capo_iot_managed_integrations.types.tags_map
 
-        out["tags"] = capo_iot_managed_integrations.types.tags_map.deserialize_json(
+        out["tags"] = capo_iot_managed_integrations.types.tags_map._deserialize_json(
             data["Tags"]
         )
     if data.get("WiFiSimpleSetupConfiguration") is not None:
         import capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration
 
         out["wi_fi_simple_setup_configuration"] = (
-            capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration.deserialize_json(
+            capo_iot_managed_integrations.types.wi_fi_simple_setup_configuration._deserialize_json(
                 data["WiFiSimpleSetupConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetManagedThingResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetManagedThingResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "owner" in value:
         out["owner"] = "*** Sensitive Data Redacted ***"

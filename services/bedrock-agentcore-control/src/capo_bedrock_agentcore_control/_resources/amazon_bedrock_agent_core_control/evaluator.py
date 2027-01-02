@@ -108,11 +108,11 @@ class Evaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_evaluator_request
 
-            return capo_bedrock_agentcore_control.types.create_evaluator_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_evaluator_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEvaluator", redact_input=_redact_input),
         )
@@ -182,11 +182,11 @@ class Evaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_evaluator_response
 
-            return capo_bedrock_agentcore_control.types.get_evaluator_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_evaluator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEvaluator", redact_output=_redact_output),
         )
@@ -265,11 +265,11 @@ class Evaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_evaluator_request
 
-            return capo_bedrock_agentcore_control.types.update_evaluator_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_evaluator_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateEvaluator", redact_input=_redact_input),
         )
@@ -331,7 +331,7 @@ class Evaluator:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEvaluator")
         )
         input_: capo_bedrock_agentcore_control.types.delete_evaluator_request.DeleteEvaluatorRequest = {
@@ -386,11 +386,11 @@ class Evaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_evaluators_response
 
-            return capo_bedrock_agentcore_control.types.list_evaluators_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_evaluators_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEvaluators", redact_output=_redact_output),
         )
@@ -472,11 +472,11 @@ class AsyncEvaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.create_evaluator_request
 
-            return capo_bedrock_agentcore_control.types.create_evaluator_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.create_evaluator_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateEvaluator", redact_input=_redact_input),
         )
@@ -547,11 +547,11 @@ class AsyncEvaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.get_evaluator_response
 
-            return capo_bedrock_agentcore_control.types.get_evaluator_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.get_evaluator_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetEvaluator", redact_output=_redact_output),
         )
@@ -631,11 +631,11 @@ class AsyncEvaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.update_evaluator_request
 
-            return capo_bedrock_agentcore_control.types.update_evaluator_request.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.update_evaluator_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateEvaluator", redact_input=_redact_input),
         )
@@ -698,7 +698,7 @@ class AsyncEvaluator:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteEvaluator")
         )
         input_: capo_bedrock_agentcore_control.types.delete_evaluator_request.DeleteEvaluatorRequest = {
@@ -754,11 +754,11 @@ class AsyncEvaluator:
         ) -> dict[str, Any]:
             import capo_bedrock_agentcore_control.types.list_evaluators_response
 
-            return capo_bedrock_agentcore_control.types.list_evaluators_response.redact_sensitive(
+            return capo_bedrock_agentcore_control.types.list_evaluators_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListEvaluators", redact_output=_redact_output),
         )

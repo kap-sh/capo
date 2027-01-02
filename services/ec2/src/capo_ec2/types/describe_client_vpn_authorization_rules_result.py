@@ -21,14 +21,14 @@ class DescribeClientVpnAuthorizationRulesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeClientVpnAuthorizationRulesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeClientVpnAuthorizationRulesResult:
     out: DescribeClientVpnAuthorizationRulesResult = {}  # type: ignore[typeddict-item]
     child_authorization_rules = el.find("authorizationRule")
     if child_authorization_rules is not None:
         import capo_ec2.types.authorization_rule_set
 
         out["authorization_rules"] = (
-            capo_ec2.types.authorization_rule_set.deserialize_ec2_query(
+            capo_ec2.types.authorization_rule_set._deserialize_ec2_query(
                 child_authorization_rules
             )
         )

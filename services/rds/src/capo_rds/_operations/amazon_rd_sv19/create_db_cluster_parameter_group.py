@@ -37,11 +37,11 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBParameterGroupAlreadyExists":
-            raise capo_rds.errors.db_parameter_group_already_exists_fault.DBParameterGroupAlreadyExistsFault.from_query(
+            raise capo_rds.errors.db_parameter_group_already_exists_fault.DBParameterGroupAlreadyExistsFault._from_query(
                 error_el, message, response=response
             )
         case "DBParameterGroupQuotaExceeded":
-            raise capo_rds.errors.db_parameter_group_quota_exceeded_fault.DBParameterGroupQuotaExceededFault.from_query(
+            raise capo_rds.errors.db_parameter_group_quota_exceeded_fault.DBParameterGroupQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -53,7 +53,7 @@ def handle_response(
 ) -> capo_rds.types.create_db_cluster_parameter_group_result.CreateDBClusterParameterGroupResult:
     root = fromstring(response.read())
     result = root.find("CreateDBClusterParameterGroupResult")
-    out: capo_rds.types.create_db_cluster_parameter_group_result.CreateDBClusterParameterGroupResult = capo_rds.types.create_db_cluster_parameter_group_result.deserialize_query(
+    out: capo_rds.types.create_db_cluster_parameter_group_result.CreateDBClusterParameterGroupResult = capo_rds.types.create_db_cluster_parameter_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -64,7 +64,7 @@ async def async_handle_response(
 ) -> capo_rds.types.create_db_cluster_parameter_group_result.CreateDBClusterParameterGroupResult:
     root = fromstring(await response.aread())
     result = root.find("CreateDBClusterParameterGroupResult")
-    out: capo_rds.types.create_db_cluster_parameter_group_result.CreateDBClusterParameterGroupResult = capo_rds.types.create_db_cluster_parameter_group_result.deserialize_query(
+    out: capo_rds.types.create_db_cluster_parameter_group_result.CreateDBClusterParameterGroupResult = capo_rds.types.create_db_cluster_parameter_group_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "CreateDBClusterParameterGroup"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.create_db_cluster_parameter_group_message.serialize_query(
+    capo_rds.types.create_db_cluster_parameter_group_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

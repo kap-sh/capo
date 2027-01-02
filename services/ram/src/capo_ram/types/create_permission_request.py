@@ -30,7 +30,7 @@ class CreatePermissionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreatePermissionRequest) -> dict:
+def _serialize_json(value: CreatePermissionRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["resourceType"] = value["resource_type"]
@@ -39,7 +39,7 @@ def serialize_json(value: CreatePermissionRequest) -> dict:
         import capo_ram.types.permission_template_parameter_declaration_list
 
         out["permissionTemplateParameters"] = (
-            capo_ram.types.permission_template_parameter_declaration_list.serialize_json(
+            capo_ram.types.permission_template_parameter_declaration_list._serialize_json(
                 value["permission_template_parameters"]
             )
         )
@@ -48,5 +48,5 @@ def serialize_json(value: CreatePermissionRequest) -> dict:
     if "tags" in value:
         import capo_ram.types.tag_list
 
-        out["tags"] = capo_ram.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_ram.types.tag_list._serialize_json(value["tags"])
     return out

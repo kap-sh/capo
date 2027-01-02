@@ -25,7 +25,7 @@ class AnalyticsDataAssociationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalyticsDataAssociationResult:
+def _deserialize_json(data: dict) -> AnalyticsDataAssociationResult:
     out: AnalyticsDataAssociationResult = {}  # type: ignore[typeddict-item]
     if data.get("DataSetId") is not None:
         out["data_set_id"] = data["DataSetId"]

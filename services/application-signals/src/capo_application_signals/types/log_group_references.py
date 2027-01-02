@@ -11,12 +11,12 @@ LogGroupReferences: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LogGroupReferences:
+def _deserialize_json(data: list) -> LogGroupReferences:
     import capo_application_signals.types.attributes
 
     out: LogGroupReferences = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_signals.types.attributes.deserialize_json(item))
+        out.append(capo_application_signals.types.attributes._deserialize_json(item))
     return out

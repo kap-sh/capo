@@ -18,14 +18,14 @@ class SetLocalConsolePasswordInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SetLocalConsolePasswordInput) -> dict:
+def _serialize_aws_json_1_1(value: SetLocalConsolePasswordInput) -> dict:
     out: dict = {}
     out["GatewayARN"] = value["gateway_arn"]
     out["LocalConsolePassword"] = value["local_console_password"]
     return out
 
 
-def redact_sensitive(value: SetLocalConsolePasswordInput) -> dict[str, Any]:
+def _redact_sensitive(value: SetLocalConsolePasswordInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "local_console_password" in value:
         out["local_console_password"] = "*** Sensitive Data Redacted ***"

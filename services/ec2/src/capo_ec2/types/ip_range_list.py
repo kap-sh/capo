@@ -11,7 +11,7 @@ IpRangeList: TypeAlias = list["capo_ec2.types.ip_range.IpRange"]
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: IpRangeList, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     if not value:
@@ -19,22 +19,22 @@ def serialize_ec2_query(
     for n, item in enumerate(value, 1):
         import capo_ec2.types.ip_range
 
-        capo_ec2.types.ip_range.serialize_ec2_query(item, pairs, f"{prefix}.{n}")
+        capo_ec2.types.ip_range._serialize_ec2_query(item, pairs, f"{prefix}.{n}")
 
 
-def deserialize_ec2_query(el: Element) -> IpRangeList:
+def _deserialize_ec2_query(el: Element) -> IpRangeList:
     import capo_ec2.types.ip_range
 
     out: IpRangeList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.ip_range.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ip_range._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> IpRangeList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> IpRangeList:
     import capo_ec2.types.ip_range
 
     out: IpRangeList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.ip_range.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.ip_range._deserialize_ec2_query(child))
     return out

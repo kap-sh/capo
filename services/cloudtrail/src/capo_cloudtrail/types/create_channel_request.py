@@ -22,19 +22,19 @@ class CreateChannelRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateChannelRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateChannelRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     out["Source"] = value["source"]
     import capo_cloudtrail.types.destinations
 
-    out["Destinations"] = capo_cloudtrail.types.destinations.serialize_aws_json_1_1(
+    out["Destinations"] = capo_cloudtrail.types.destinations._serialize_aws_json_1_1(
         value["destinations"]
     )
     if "tags" in value:
         import capo_cloudtrail.types.tags_list
 
-        out["Tags"] = capo_cloudtrail.types.tags_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_cloudtrail.types.tags_list._serialize_aws_json_1_1(
             value["tags"]
         )
     return out

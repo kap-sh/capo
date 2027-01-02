@@ -19,13 +19,13 @@ class CompareDomainConfigurationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CompareDomainConfigurationRequest) -> dict:
+def _serialize_json(value: CompareDomainConfigurationRequest) -> dict:
     out: dict = {}
     out["SourceDomainArn"] = value["source_domain_arn"]
     out["TargetDomainArn"] = value["target_domain_arn"]
     import capo_opensearch.types.metadata_category_list
 
-    out["Categories"] = capo_opensearch.types.metadata_category_list.serialize_json(
+    out["Categories"] = capo_opensearch.types.metadata_category_list._serialize_json(
         value["categories"]
     )
     return out

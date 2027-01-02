@@ -25,7 +25,7 @@ class CreateTopicRefreshScheduleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTopicRefreshScheduleResponse:
+def _deserialize_json(data: dict) -> CreateTopicRefreshScheduleResponse:
     out: CreateTopicRefreshScheduleResponse = {}  # type: ignore[typeddict-item]
     if data.get("TopicId") is not None:
         out["topic_id"] = data["TopicId"]

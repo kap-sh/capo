@@ -16,7 +16,7 @@ class EventBusV2SystemMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventBusV2SystemMetadata) -> dict:
+def _serialize_cbor(value: EventBusV2SystemMetadata) -> dict:
     out: dict = {}
     if "event_group_id" in value:
         out["EventGroupId"] = value["event_group_id"]
@@ -25,7 +25,7 @@ def serialize_cbor(value: EventBusV2SystemMetadata) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> EventBusV2SystemMetadata:
+def _deserialize_cbor(data: dict) -> EventBusV2SystemMetadata:
     out: EventBusV2SystemMetadata = {}  # type: ignore[typeddict-item]
     if data.get("EventGroupId") is not None:
         out["event_group_id"] = data["EventGroupId"]

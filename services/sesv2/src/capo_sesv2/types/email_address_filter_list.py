@@ -11,13 +11,13 @@ EmailAddressFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EmailAddressFilterList) -> list:
+def _serialize_json(value: EmailAddressFilterList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> EmailAddressFilterList:
+def _deserialize_json(data: list) -> EmailAddressFilterList:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: EmailAddressFilterList) -> list[Any]:
+def _redact_sensitive(value: EmailAddressFilterList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

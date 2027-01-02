@@ -15,13 +15,13 @@ class CreateDBInstanceResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateDBInstanceResult:
+def _deserialize_query(el: Element) -> CreateDBInstanceResult:
     out: CreateDBInstanceResult = {}  # type: ignore[typeddict-item]
     child_db_instance = el.find("DBInstance")
     if child_db_instance is not None:
         import capo_docdb.types.db_instance
 
-        out["db_instance"] = capo_docdb.types.db_instance.deserialize_query(
+        out["db_instance"] = capo_docdb.types.db_instance._deserialize_query(
             child_db_instance
         )
     return out

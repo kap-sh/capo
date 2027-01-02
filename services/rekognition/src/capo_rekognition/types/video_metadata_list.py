@@ -11,12 +11,14 @@ VideoMetadataList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> VideoMetadataList:
+def _deserialize_aws_json_1_1(data: list) -> VideoMetadataList:
     import capo_rekognition.types.video_metadata
 
     out: VideoMetadataList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_rekognition.types.video_metadata.deserialize_aws_json_1_1(item))
+        out.append(
+            capo_rekognition.types.video_metadata._deserialize_aws_json_1_1(item)
+        )
     return out

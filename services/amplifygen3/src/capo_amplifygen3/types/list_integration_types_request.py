@@ -17,6 +17,6 @@ class ListIntegrationTypesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListIntegrationTypesRequest) -> dict:
+def _serialize_json(value: ListIntegrationTypesRequest) -> dict:
     out: dict = {}
     return out

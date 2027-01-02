@@ -9,10 +9,10 @@ StatusList: TypeAlias = list["capo_outposts.types.asset_state.AssetState"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StatusList) -> list:
+def _serialize_json(value: StatusList) -> list:
     import capo_outposts.types.asset_state
 
     out: list = []
     for item in value:
-        out.append(capo_outposts.types.asset_state.serialize_json(item))
+        out.append(capo_outposts.types.asset_state._serialize_json(item))
     return out

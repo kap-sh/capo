@@ -17,32 +17,32 @@ class AuthorizingClaimMatchValueType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizingClaimMatchValueType) -> dict:
+def _serialize_json(value: AuthorizingClaimMatchValueType) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.claim_match_value_type
 
     out["claimMatchValue"] = (
-        capo_bedrock_agentcore_control.types.claim_match_value_type.serialize_json(
+        capo_bedrock_agentcore_control.types.claim_match_value_type._serialize_json(
             value["claim_match_value"]
         )
     )
     import capo_bedrock_agentcore_control.types.claim_match_operator_type
 
     out["claimMatchOperator"] = (
-        capo_bedrock_agentcore_control.types.claim_match_operator_type.serialize_json(
+        capo_bedrock_agentcore_control.types.claim_match_operator_type._serialize_json(
             value["claim_match_operator"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> AuthorizingClaimMatchValueType:
+def _deserialize_json(data: dict) -> AuthorizingClaimMatchValueType:
     out: AuthorizingClaimMatchValueType = {}  # type: ignore[typeddict-item]
     if data.get("claimMatchValue") is not None:
         import capo_bedrock_agentcore_control.types.claim_match_value_type
 
         out["claim_match_value"] = (
-            capo_bedrock_agentcore_control.types.claim_match_value_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.claim_match_value_type._deserialize_json(
                 data["claimMatchValue"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> AuthorizingClaimMatchValueType:
         import capo_bedrock_agentcore_control.types.claim_match_operator_type
 
         out["claim_match_operator"] = (
-            capo_bedrock_agentcore_control.types.claim_match_operator_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.claim_match_operator_type._deserialize_json(
                 data["claimMatchOperator"]
             )
         )

@@ -19,11 +19,11 @@ class DeadLetterConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeadLetterConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DeadLetterConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis.types.target_type
 
-    out["TargetType"] = capo_kinesis.types.target_type.serialize_aws_json_1_1(
+    out["TargetType"] = capo_kinesis.types.target_type._serialize_aws_json_1_1(
         value["target_type"]
     )
     if "max_receive_count" in value:
@@ -31,12 +31,12 @@ def serialize_aws_json_1_1(value: DeadLetterConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DeadLetterConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DeadLetterConfiguration:
     out: DeadLetterConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("TargetType") is not None:
         import capo_kinesis.types.target_type
 
-        out["target_type"] = capo_kinesis.types.target_type.deserialize_aws_json_1_1(
+        out["target_type"] = capo_kinesis.types.target_type._deserialize_aws_json_1_1(
             data["TargetType"]
         )
     else:

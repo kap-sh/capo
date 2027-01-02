@@ -19,7 +19,7 @@ class CloudWatchLoggingOptionUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CloudWatchLoggingOptionUpdate) -> dict:
+def _serialize_aws_json_1_1(value: CloudWatchLoggingOptionUpdate) -> dict:
     out: dict = {}
     out["CloudWatchLoggingOptionId"] = value["cloud_watch_logging_option_id"]
     if "log_stream_arn_update" in value:

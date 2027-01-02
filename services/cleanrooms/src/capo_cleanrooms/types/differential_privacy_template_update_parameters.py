@@ -19,7 +19,7 @@ class DifferentialPrivacyTemplateUpdateParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DifferentialPrivacyTemplateUpdateParameters) -> dict:
+def _serialize_json(value: DifferentialPrivacyTemplateUpdateParameters) -> dict:
     out: dict = {}
     if "epsilon" in value:
         out["epsilon"] = value["epsilon"]

@@ -9,12 +9,12 @@ Anomalies: TypeAlias = list["capo_cloudwatch_logs.types.anomaly.Anomaly"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> Anomalies:
+def _deserialize_aws_json_1_1(data: list) -> Anomalies:
     import capo_cloudwatch_logs.types.anomaly
 
     out: Anomalies = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatch_logs.types.anomaly.deserialize_aws_json_1_1(item))
+        out.append(capo_cloudwatch_logs.types.anomaly._deserialize_aws_json_1_1(item))
     return out

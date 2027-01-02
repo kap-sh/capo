@@ -16,7 +16,7 @@ class TextToSqlKnowledgeBaseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextToSqlKnowledgeBaseConfiguration) -> dict:
+def _serialize_json(value: TextToSqlKnowledgeBaseConfiguration) -> dict:
     out: dict = {}
     out["knowledgeBaseArn"] = value["knowledge_base_arn"]
     return out

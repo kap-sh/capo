@@ -16,13 +16,13 @@ class UpdateS3BucketResource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateS3BucketResource) -> dict:
+def _serialize_json(value: UpdateS3BucketResource) -> dict:
     out: dict = {}
     if "object_prefixes" in value:
         import capo_guardduty.types.malware_protection_plan_object_prefixes_list
 
         out["objectPrefixes"] = (
-            capo_guardduty.types.malware_protection_plan_object_prefixes_list.serialize_json(
+            capo_guardduty.types.malware_protection_plan_object_prefixes_list._serialize_json(
                 value["object_prefixes"]
             )
         )

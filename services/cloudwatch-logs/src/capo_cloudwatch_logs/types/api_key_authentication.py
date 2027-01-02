@@ -17,14 +17,14 @@ class ApiKeyAuthentication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ApiKeyAuthentication) -> dict:
+def _serialize_aws_json_1_1(value: ApiKeyAuthentication) -> dict:
     out: dict = {}
     out["headerName"] = value["header_name"]
     out["secretArn"] = value["secret_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ApiKeyAuthentication:
+def _deserialize_aws_json_1_1(data: dict) -> ApiKeyAuthentication:
     out: ApiKeyAuthentication = {}  # type: ignore[typeddict-item]
     if data.get("headerName") is not None:
         out["header_name"] = data["headerName"]

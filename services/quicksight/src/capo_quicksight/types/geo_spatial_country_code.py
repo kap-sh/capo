@@ -6,9 +6,9 @@ GeoSpatialCountryCode: TypeAlias = Literal["US",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeoSpatialCountryCode) -> str:
+def _serialize_json(value: GeoSpatialCountryCode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GeoSpatialCountryCode:
+def _deserialize_json(data: str) -> GeoSpatialCountryCode:
     return cast(GeoSpatialCountryCode, data)

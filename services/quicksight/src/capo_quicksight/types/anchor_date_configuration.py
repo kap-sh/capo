@@ -17,12 +17,12 @@ class AnchorDateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnchorDateConfiguration) -> dict:
+def _serialize_json(value: AnchorDateConfiguration) -> dict:
     out: dict = {}
     if "anchor_option" in value:
         import capo_quicksight.types.anchor_option
 
-        out["AnchorOption"] = capo_quicksight.types.anchor_option.serialize_json(
+        out["AnchorOption"] = capo_quicksight.types.anchor_option._serialize_json(
             value["anchor_option"]
         )
     if "parameter_name" in value:
@@ -30,12 +30,12 @@ def serialize_json(value: AnchorDateConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AnchorDateConfiguration:
+def _deserialize_json(data: dict) -> AnchorDateConfiguration:
     out: AnchorDateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("AnchorOption") is not None:
         import capo_quicksight.types.anchor_option
 
-        out["anchor_option"] = capo_quicksight.types.anchor_option.deserialize_json(
+        out["anchor_option"] = capo_quicksight.types.anchor_option._deserialize_json(
             data["AnchorOption"]
         )
     if data.get("ParameterName") is not None:

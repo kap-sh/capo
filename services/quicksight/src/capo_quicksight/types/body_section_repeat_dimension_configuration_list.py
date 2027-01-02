@@ -11,20 +11,20 @@ BodySectionRepeatDimensionConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BodySectionRepeatDimensionConfigurationList) -> list:
+def _serialize_json(value: BodySectionRepeatDimensionConfigurationList) -> list:
     import capo_quicksight.types.body_section_repeat_dimension_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_quicksight.types.body_section_repeat_dimension_configuration.serialize_json(
+            capo_quicksight.types.body_section_repeat_dimension_configuration._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> BodySectionRepeatDimensionConfigurationList:
+def _deserialize_json(data: list) -> BodySectionRepeatDimensionConfigurationList:
     import capo_quicksight.types.body_section_repeat_dimension_configuration
 
     out: BodySectionRepeatDimensionConfigurationList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> BodySectionRepeatDimensionConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.body_section_repeat_dimension_configuration.deserialize_json(
+            capo_quicksight.types.body_section_repeat_dimension_configuration._deserialize_json(
                 item
             )
         )

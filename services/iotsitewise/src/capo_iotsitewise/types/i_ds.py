@@ -9,5 +9,5 @@ IDs: TypeAlias = list["capo_iotsitewise.types.id.ID"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IDs) -> list:
+def _serialize_json(value: IDs) -> list:
     return list(value)

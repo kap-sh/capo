@@ -20,20 +20,20 @@ class Rule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Rule) -> dict:
+def _serialize_aws_json_1_1(value: Rule) -> dict:
     out: dict = {}
     if "attribute" in value:
         import capo_device_farm.types.device_attribute
 
         out["attribute"] = (
-            capo_device_farm.types.device_attribute.serialize_aws_json_1_1(
+            capo_device_farm.types.device_attribute._serialize_aws_json_1_1(
                 value["attribute"]
             )
         )
     if "operator" in value:
         import capo_device_farm.types.rule_operator
 
-        out["operator"] = capo_device_farm.types.rule_operator.serialize_aws_json_1_1(
+        out["operator"] = capo_device_farm.types.rule_operator._serialize_aws_json_1_1(
             value["operator"]
         )
     if "value" in value:
@@ -41,21 +41,23 @@ def serialize_aws_json_1_1(value: Rule) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Rule:
+def _deserialize_aws_json_1_1(data: dict) -> Rule:
     out: Rule = {}  # type: ignore[typeddict-item]
     if data.get("attribute") is not None:
         import capo_device_farm.types.device_attribute
 
         out["attribute"] = (
-            capo_device_farm.types.device_attribute.deserialize_aws_json_1_1(
+            capo_device_farm.types.device_attribute._deserialize_aws_json_1_1(
                 data["attribute"]
             )
         )
     if data.get("operator") is not None:
         import capo_device_farm.types.rule_operator
 
-        out["operator"] = capo_device_farm.types.rule_operator.deserialize_aws_json_1_1(
-            data["operator"]
+        out["operator"] = (
+            capo_device_farm.types.rule_operator._deserialize_aws_json_1_1(
+                data["operator"]
+            )
         )
     if data.get("value") is not None:
         out["value"] = data["value"]

@@ -34,7 +34,7 @@ class CapacityReservation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CapacityReservation:
+def _deserialize_json(data: dict) -> CapacityReservation:
     out: CapacityReservation = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> CapacityReservation:
     if data.get("Status") is not None:
         import capo_athena.types.capacity_reservation_status
 
-        out["status"] = capo_athena.types.capacity_reservation_status.deserialize_json(
+        out["status"] = capo_athena.types.capacity_reservation_status._deserialize_json(
             data["Status"]
         )
     else:
@@ -64,21 +64,23 @@ def deserialize_json(data: dict) -> CapacityReservation:
     if data.get("LastAllocation") is not None:
         import capo_athena.types.capacity_allocation
 
-        out["last_allocation"] = capo_athena.types.capacity_allocation.deserialize_json(
-            data["LastAllocation"]
+        out["last_allocation"] = (
+            capo_athena.types.capacity_allocation._deserialize_json(
+                data["LastAllocation"]
+            )
         )
     if data.get("LastSuccessfulAllocationTime") is not None:
         import capo_athena.types.timestamp
 
         out["last_successful_allocation_time"] = (
-            capo_athena.types.timestamp.deserialize_json(
+            capo_athena.types.timestamp._deserialize_json(
                 data["LastSuccessfulAllocationTime"]
             )
         )
     if data.get("CreationTime") is not None:
         import capo_athena.types.timestamp
 
-        out["creation_time"] = capo_athena.types.timestamp.deserialize_json(
+        out["creation_time"] = capo_athena.types.timestamp._deserialize_json(
             data["CreationTime"]
         )
     else:

@@ -41,7 +41,7 @@ class ContinueAsNewWorkflowExecutionDecisionAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(
+def _serialize_aws_json_1_0(
     value: ContinueAsNewWorkflowExecutionDecisionAttributes,
 ) -> dict:
     out: dict = {}
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(
     if "task_list" in value:
         import capo_swf.types.task_list
 
-        out["taskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
+        out["taskList"] = capo_swf.types.task_list._serialize_aws_json_1_0(
             value["task_list"]
         )
     if "task_priority" in value:
@@ -62,13 +62,13 @@ def serialize_aws_json_1_0(
     if "child_policy" in value:
         import capo_swf.types.child_policy
 
-        out["childPolicy"] = capo_swf.types.child_policy.serialize_aws_json_1_0(
+        out["childPolicy"] = capo_swf.types.child_policy._serialize_aws_json_1_0(
             value["child_policy"]
         )
     if "tag_list" in value:
         import capo_swf.types.tag_list
 
-        out["tagList"] = capo_swf.types.tag_list.serialize_aws_json_1_0(
+        out["tagList"] = capo_swf.types.tag_list._serialize_aws_json_1_0(
             value["tag_list"]
         )
     if "workflow_type_version" in value:

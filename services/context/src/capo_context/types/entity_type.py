@@ -9,5 +9,5 @@ EntityType: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> EntityType:
+def _deserialize_cbor(data: str) -> EntityType:
     return cast(EntityType, data)

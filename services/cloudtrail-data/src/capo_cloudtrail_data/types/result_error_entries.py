@@ -11,12 +11,14 @@ ResultErrorEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResultErrorEntries:
+def _deserialize_json(data: list) -> ResultErrorEntries:
     import capo_cloudtrail_data.types.result_error_entry
 
     out: ResultErrorEntries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudtrail_data.types.result_error_entry.deserialize_json(item))
+        out.append(
+            capo_cloudtrail_data.types.result_error_entry._deserialize_json(item)
+        )
     return out

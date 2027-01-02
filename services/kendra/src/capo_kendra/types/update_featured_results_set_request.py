@@ -42,7 +42,7 @@ class UpdateFeaturedResultsSetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateFeaturedResultsSetRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateFeaturedResultsSetRequest) -> dict:
     out: dict = {}
     out["IndexId"] = value["index_id"]
     out["FeaturedResultsSetId"] = value["featured_results_set_id"]
@@ -54,21 +54,21 @@ def serialize_aws_json_1_1(value: UpdateFeaturedResultsSetRequest) -> dict:
         import capo_kendra.types.featured_results_set_status
 
         out["Status"] = (
-            capo_kendra.types.featured_results_set_status.serialize_aws_json_1_1(
+            capo_kendra.types.featured_results_set_status._serialize_aws_json_1_1(
                 value["status"]
             )
         )
     if "query_texts" in value:
         import capo_kendra.types.query_text_list
 
-        out["QueryTexts"] = capo_kendra.types.query_text_list.serialize_aws_json_1_1(
+        out["QueryTexts"] = capo_kendra.types.query_text_list._serialize_aws_json_1_1(
             value["query_texts"]
         )
     if "featured_documents" in value:
         import capo_kendra.types.featured_document_list
 
         out["FeaturedDocuments"] = (
-            capo_kendra.types.featured_document_list.serialize_aws_json_1_1(
+            capo_kendra.types.featured_document_list._serialize_aws_json_1_1(
                 value["featured_documents"]
             )
         )

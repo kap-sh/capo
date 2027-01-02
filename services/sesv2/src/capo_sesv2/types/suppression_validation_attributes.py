@@ -18,25 +18,25 @@ class SuppressionValidationAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SuppressionValidationAttributes) -> dict:
+def _serialize_json(value: SuppressionValidationAttributes) -> dict:
     out: dict = {}
     import capo_sesv2.types.suppression_condition_threshold
 
     out["ConditionThreshold"] = (
-        capo_sesv2.types.suppression_condition_threshold.serialize_json(
+        capo_sesv2.types.suppression_condition_threshold._serialize_json(
             value["condition_threshold"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> SuppressionValidationAttributes:
+def _deserialize_json(data: dict) -> SuppressionValidationAttributes:
     out: SuppressionValidationAttributes = {}  # type: ignore[typeddict-item]
     if data.get("ConditionThreshold") is not None:
         import capo_sesv2.types.suppression_condition_threshold
 
         out["condition_threshold"] = (
-            capo_sesv2.types.suppression_condition_threshold.deserialize_json(
+            capo_sesv2.types.suppression_condition_threshold._deserialize_json(
                 data["ConditionThreshold"]
             )
         )

@@ -20,7 +20,7 @@ class ViewContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ViewContent:
+def _deserialize_json(data: dict) -> ViewContent:
     out: ViewContent = {}  # type: ignore[typeddict-item]
     if data.get("InputSchema") is not None:
         out["input_schema"] = data["InputSchema"]
@@ -29,20 +29,20 @@ def deserialize_json(data: dict) -> ViewContent:
     if data.get("Actions") is not None:
         import capo_connect.types.view_actions
 
-        out["actions"] = capo_connect.types.view_actions.deserialize_json(
+        out["actions"] = capo_connect.types.view_actions._deserialize_json(
             data["Actions"]
         )
     return out
 
 
-def redact_sensitive(value: ViewContent) -> dict[str, Any]:
+def _redact_sensitive(value: ViewContent) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input_schema" in value:
         out["input_schema"] = "*** Sensitive Data Redacted ***"
     if "actions" in value:
         import capo_connect.types.view_actions
 
-        out["actions"] = capo_connect.types.view_actions.redact_sensitive(
+        out["actions"] = capo_connect.types.view_actions._redact_sensitive(
             value["actions"]
         )
     return out

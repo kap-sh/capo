@@ -24,13 +24,13 @@ class QuerySchemaVersionMetadataResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> QuerySchemaVersionMetadataResponse:
+def _deserialize_aws_json_1_1(data: dict) -> QuerySchemaVersionMetadataResponse:
     out: QuerySchemaVersionMetadataResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetadataInfoMap") is not None:
         import capo_glue.types.metadata_info_map
 
         out["metadata_info_map"] = (
-            capo_glue.types.metadata_info_map.deserialize_aws_json_1_1(
+            capo_glue.types.metadata_info_map._deserialize_aws_json_1_1(
                 data["MetadataInfoMap"]
             )
         )

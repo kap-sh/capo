@@ -19,13 +19,13 @@ class ListDomainConfigurationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainConfigurationsResponse:
+def _deserialize_json(data: dict) -> ListDomainConfigurationsResponse:
     out: ListDomainConfigurationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("domainConfigurations") is not None:
         import capo_iot.types.domain_configurations
 
         out["domain_configurations"] = (
-            capo_iot.types.domain_configurations.deserialize_json(
+            capo_iot.types.domain_configurations._deserialize_json(
                 data["domainConfigurations"]
             )
         )

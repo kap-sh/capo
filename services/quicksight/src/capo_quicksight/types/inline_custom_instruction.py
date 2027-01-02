@@ -19,21 +19,21 @@ class InlineCustomInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineCustomInstruction) -> dict:
+def _serialize_json(value: InlineCustomInstruction) -> dict:
     out: dict = {}
     out["InstructionText"] = value["instruction_text"]
     if "uploaded_document_metadata" in value:
         import capo_quicksight.types.uploaded_document_metadata
 
         out["UploadedDocumentMetadata"] = (
-            capo_quicksight.types.uploaded_document_metadata.serialize_json(
+            capo_quicksight.types.uploaded_document_metadata._serialize_json(
                 value["uploaded_document_metadata"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InlineCustomInstruction:
+def _deserialize_json(data: dict) -> InlineCustomInstruction:
     out: InlineCustomInstruction = {}  # type: ignore[typeddict-item]
     if data.get("InstructionText") is not None:
         out["instruction_text"] = data["InstructionText"]
@@ -43,14 +43,14 @@ def deserialize_json(data: dict) -> InlineCustomInstruction:
         import capo_quicksight.types.uploaded_document_metadata
 
         out["uploaded_document_metadata"] = (
-            capo_quicksight.types.uploaded_document_metadata.deserialize_json(
+            capo_quicksight.types.uploaded_document_metadata._deserialize_json(
                 data["UploadedDocumentMetadata"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InlineCustomInstruction) -> dict[str, Any]:
+def _redact_sensitive(value: InlineCustomInstruction) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "instruction_text" in value:
         out["instruction_text"] = "*** Sensitive Data Redacted ***"

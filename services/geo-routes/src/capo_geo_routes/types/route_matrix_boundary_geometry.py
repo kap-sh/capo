@@ -25,71 +25,71 @@ class RouteMatrixBoundaryGeometry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixBoundaryGeometry) -> dict:
+def _serialize_json(value: RouteMatrixBoundaryGeometry) -> dict:
     out: dict = {}
     if "auto_circle" in value:
         import capo_geo_routes.types.route_matrix_auto_circle
 
         out["AutoCircle"] = (
-            capo_geo_routes.types.route_matrix_auto_circle.serialize_json(
+            capo_geo_routes.types.route_matrix_auto_circle._serialize_json(
                 value["auto_circle"]
             )
         )
     if "circle" in value:
         import capo_geo_routes.types.circle
 
-        out["Circle"] = capo_geo_routes.types.circle.serialize_json(value["circle"])
+        out["Circle"] = capo_geo_routes.types.circle._serialize_json(value["circle"])
     if "bounding_box" in value:
         import capo_geo_routes.types.bounding_box
 
-        out["BoundingBox"] = capo_geo_routes.types.bounding_box.serialize_json(
+        out["BoundingBox"] = capo_geo_routes.types.bounding_box._serialize_json(
             value["bounding_box"]
         )
     if "polygon" in value:
         import capo_geo_routes.types.linear_rings
 
-        out["Polygon"] = capo_geo_routes.types.linear_rings.serialize_json(
+        out["Polygon"] = capo_geo_routes.types.linear_rings._serialize_json(
             value["polygon"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> RouteMatrixBoundaryGeometry:
+def _deserialize_json(data: dict) -> RouteMatrixBoundaryGeometry:
     out: RouteMatrixBoundaryGeometry = {}  # type: ignore[typeddict-item]
     if data.get("AutoCircle") is not None:
         import capo_geo_routes.types.route_matrix_auto_circle
 
         out["auto_circle"] = (
-            capo_geo_routes.types.route_matrix_auto_circle.deserialize_json(
+            capo_geo_routes.types.route_matrix_auto_circle._deserialize_json(
                 data["AutoCircle"]
             )
         )
     if data.get("Circle") is not None:
         import capo_geo_routes.types.circle
 
-        out["circle"] = capo_geo_routes.types.circle.deserialize_json(data["Circle"])
+        out["circle"] = capo_geo_routes.types.circle._deserialize_json(data["Circle"])
     if data.get("BoundingBox") is not None:
         import capo_geo_routes.types.bounding_box
 
-        out["bounding_box"] = capo_geo_routes.types.bounding_box.deserialize_json(
+        out["bounding_box"] = capo_geo_routes.types.bounding_box._deserialize_json(
             data["BoundingBox"]
         )
     if data.get("Polygon") is not None:
         import capo_geo_routes.types.linear_rings
 
-        out["polygon"] = capo_geo_routes.types.linear_rings.deserialize_json(
+        out["polygon"] = capo_geo_routes.types.linear_rings._deserialize_json(
             data["Polygon"]
         )
     return out
 
 
-def redact_sensitive(value: RouteMatrixBoundaryGeometry) -> dict[str, Any]:
+def _redact_sensitive(value: RouteMatrixBoundaryGeometry) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "auto_circle" in value:
         import capo_geo_routes.types.route_matrix_auto_circle
 
         out["auto_circle"] = (
-            capo_geo_routes.types.route_matrix_auto_circle.redact_sensitive(
+            capo_geo_routes.types.route_matrix_auto_circle._redact_sensitive(
                 value["auto_circle"]
             )
         )
@@ -100,7 +100,7 @@ def redact_sensitive(value: RouteMatrixBoundaryGeometry) -> dict[str, Any]:
     if "polygon" in value:
         import capo_geo_routes.types.linear_rings
 
-        out["polygon"] = capo_geo_routes.types.linear_rings.redact_sensitive(
+        out["polygon"] = capo_geo_routes.types.linear_rings._redact_sensitive(
             value["polygon"]
         )
     return out

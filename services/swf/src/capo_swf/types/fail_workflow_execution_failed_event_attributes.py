@@ -17,13 +17,13 @@ class FailWorkflowExecutionFailedEventAttributes(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FailWorkflowExecutionFailedEventAttributes:
+def _deserialize_aws_json_1_0(data: dict) -> FailWorkflowExecutionFailedEventAttributes:
     out: FailWorkflowExecutionFailedEventAttributes = {}  # type: ignore[typeddict-item]
     if data.get("cause") is not None:
         import capo_swf.types.fail_workflow_execution_failed_cause
 
         out["cause"] = (
-            capo_swf.types.fail_workflow_execution_failed_cause.deserialize_aws_json_1_0(
+            capo_swf.types.fail_workflow_execution_failed_cause._deserialize_aws_json_1_0(
                 data["cause"]
             )
         )

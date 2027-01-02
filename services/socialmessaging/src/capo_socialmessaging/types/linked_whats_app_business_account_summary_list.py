@@ -11,7 +11,7 @@ LinkedWhatsAppBusinessAccountSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> LinkedWhatsAppBusinessAccountSummaryList:
+def _deserialize_json(data: list) -> LinkedWhatsAppBusinessAccountSummaryList:
     import capo_socialmessaging.types.linked_whats_app_business_account_summary
 
     out: LinkedWhatsAppBusinessAccountSummaryList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> LinkedWhatsAppBusinessAccountSummaryList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.linked_whats_app_business_account_summary.deserialize_json(
+            capo_socialmessaging.types.linked_whats_app_business_account_summary._deserialize_json(
                 item
             )
         )

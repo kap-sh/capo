@@ -160,7 +160,7 @@ class CodeGuruSecurityClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[CodeGuruSecurityClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -230,7 +230,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchGetFindings")
         )
         input_: capo_codeguru_security.types.batch_get_findings_request.BatchGetFindingsRequest = {
@@ -294,7 +294,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateScan")
         )
         input_: capo_codeguru_security.types.create_scan_request.CreateScanRequest = {
@@ -357,11 +357,11 @@ class CodeGuruSecurityClient:
         ) -> dict[str, Any]:
             import capo_codeguru_security.types.create_upload_url_response
 
-            return capo_codeguru_security.types.create_upload_url_response.redact_sensitive(
+            return capo_codeguru_security.types.create_upload_url_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateUploadUrl", redact_output=_redact_output),
         )
@@ -404,7 +404,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetAccountConfiguration")
         )
         input_: capo_codeguru_security.types.get_account_configuration_request.GetAccountConfigurationRequest = {}
@@ -460,7 +460,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetFindings")
         )
         input_: capo_codeguru_security.types.get_findings_request.GetFindingsRequest = {
@@ -542,7 +542,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetMetricsSummary")
         )
         input_: capo_codeguru_security.types.get_metrics_summary_request.GetMetricsSummaryRequest = {
@@ -593,7 +593,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetScan")
         )
         input_: capo_codeguru_security.types.get_scan_request.GetScanRequest = {
@@ -651,7 +651,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListFindingsMetrics")
         )
         input_: capo_codeguru_security.types.list_findings_metrics_request.ListFindingsMetricsRequest = {
@@ -736,7 +736,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListScans")
         )
         input_: capo_codeguru_security.types.list_scans_request.ListScansRequest = {}
@@ -812,7 +812,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codeguru_security.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -864,7 +864,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codeguru_security.types.tag_resource_request.TagResourceRequest = {
@@ -917,7 +917,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codeguru_security.types.untag_resource_request.UntagResourceRequest = {
@@ -967,7 +967,7 @@ class CodeGuruSecurityClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateAccountConfiguration")
         )
         input_: capo_codeguru_security.types.update_account_configuration_request.UpdateAccountConfigurationRequest = {

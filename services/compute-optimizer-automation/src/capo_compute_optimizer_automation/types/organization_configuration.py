@@ -34,13 +34,13 @@ class OrganizationConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: OrganizationConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: OrganizationConfiguration) -> dict:
     out: dict = {}
     if "rule_apply_order" in value:
         import capo_compute_optimizer_automation.types.rule_apply_order
 
         out["ruleApplyOrder"] = (
-            capo_compute_optimizer_automation.types.rule_apply_order.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.rule_apply_order._serialize_aws_json_1_0(
                 value["rule_apply_order"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_aws_json_1_0(
                 value["account_ids"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_aws_json_1_0(
                 value["organizational_unit_ids"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["excludedOrganizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_aws_json_1_0(
                 value["excluded_organizational_unit_ids"]
             )
         )
@@ -72,20 +72,20 @@ def serialize_aws_json_1_0(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["excludedAccountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_aws_json_1_0(
                 value["excluded_account_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
     out: OrganizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ruleApplyOrder") is not None:
         import capo_compute_optimizer_automation.types.rule_apply_order
 
         out["rule_apply_order"] = (
-            capo_compute_optimizer_automation.types.rule_apply_order.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.rule_apply_order._deserialize_aws_json_1_0(
                 data["ruleApplyOrder"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["account_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._deserialize_aws_json_1_0(
                 data["accountIds"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["organizational_unit_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._deserialize_aws_json_1_0(
                 data["organizationalUnitIds"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["excluded_organizational_unit_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._deserialize_aws_json_1_0(
                 data["excludedOrganizationalUnitIds"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["excluded_account_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._deserialize_aws_json_1_0(
                 data["excludedAccountIds"]
             )
         )
@@ -125,13 +125,13 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: OrganizationConfiguration) -> dict:
+def _serialize_cbor(value: OrganizationConfiguration) -> dict:
     out: dict = {}
     if "rule_apply_order" in value:
         import capo_compute_optimizer_automation.types.rule_apply_order
 
         out["ruleApplyOrder"] = (
-            capo_compute_optimizer_automation.types.rule_apply_order.serialize_cbor(
+            capo_compute_optimizer_automation.types.rule_apply_order._serialize_cbor(
                 value["rule_apply_order"]
             )
         )
@@ -139,7 +139,7 @@ def serialize_cbor(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["accountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_cbor(
                 value["account_ids"]
             )
         )
@@ -147,7 +147,7 @@ def serialize_cbor(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["organizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_cbor(
                 value["organizational_unit_ids"]
             )
         )
@@ -155,7 +155,7 @@ def serialize_cbor(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["excludedOrganizationalUnitIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._serialize_cbor(
                 value["excluded_organizational_unit_ids"]
             )
         )
@@ -163,20 +163,20 @@ def serialize_cbor(value: OrganizationConfiguration) -> dict:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["excludedAccountIds"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.serialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._serialize_cbor(
                 value["excluded_account_ids"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> OrganizationConfiguration:
+def _deserialize_cbor(data: dict) -> OrganizationConfiguration:
     out: OrganizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ruleApplyOrder") is not None:
         import capo_compute_optimizer_automation.types.rule_apply_order
 
         out["rule_apply_order"] = (
-            capo_compute_optimizer_automation.types.rule_apply_order.deserialize_cbor(
+            capo_compute_optimizer_automation.types.rule_apply_order._deserialize_cbor(
                 data["ruleApplyOrder"]
             )
         )
@@ -184,7 +184,7 @@ def deserialize_cbor(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["account_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._deserialize_cbor(
                 data["accountIds"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_cbor(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["organizational_unit_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._deserialize_cbor(
                 data["organizationalUnitIds"]
             )
         )
@@ -200,7 +200,7 @@ def deserialize_cbor(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids
 
         out["excluded_organizational_unit_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_organizational_unit_ids._deserialize_cbor(
                 data["excludedOrganizationalUnitIds"]
             )
         )
@@ -208,7 +208,7 @@ def deserialize_cbor(data: dict) -> OrganizationConfiguration:
         import capo_compute_optimizer_automation.types.organization_configuration_account_ids
 
         out["excluded_account_ids"] = (
-            capo_compute_optimizer_automation.types.organization_configuration_account_ids.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_configuration_account_ids._deserialize_cbor(
                 data["excludedAccountIds"]
             )
         )

@@ -23,7 +23,7 @@ class ContactPreference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ContactPreference) -> dict:
+def _serialize_json(value: ContactPreference) -> dict:
     out: dict = {}
     if "key_name" in value:
         out["KeyName"] = value["key_name"]
@@ -34,13 +34,13 @@ def serialize_json(value: ContactPreference) -> dict:
     if "contact_type" in value:
         import capo_customer_profiles.types.contact_type
 
-        out["ContactType"] = capo_customer_profiles.types.contact_type.serialize_json(
+        out["ContactType"] = capo_customer_profiles.types.contact_type._serialize_json(
             value["contact_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ContactPreference:
+def _deserialize_json(data: dict) -> ContactPreference:
     out: ContactPreference = {}  # type: ignore[typeddict-item]
     if data.get("KeyName") is not None:
         out["key_name"] = data["KeyName"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> ContactPreference:
         import capo_customer_profiles.types.contact_type
 
         out["contact_type"] = (
-            capo_customer_profiles.types.contact_type.deserialize_json(
+            capo_customer_profiles.types.contact_type._deserialize_json(
                 data["ContactType"]
             )
         )

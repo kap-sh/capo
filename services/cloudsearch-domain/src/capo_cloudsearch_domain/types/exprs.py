@@ -12,7 +12,7 @@ Exprs: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Exprs:
+def _deserialize_json(data: dict) -> Exprs:
     out: Exprs = {}
     for key, value in data.items():
         if value is None:

@@ -22,7 +22,7 @@ class ActiveTrustedSigners(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ActiveTrustedSigners:
+def _deserialize_xml(el: Element) -> ActiveTrustedSigners:
     out: ActiveTrustedSigners = {}  # type: ignore[typeddict-item]
     child_enabled = el.find("Enabled")
     if child_enabled is not None:
@@ -38,5 +38,5 @@ def deserialize_xml(el: Element) -> ActiveTrustedSigners:
     if child_items is not None:
         import capo_cloudfront.types.signer_list
 
-        out["items"] = capo_cloudfront.types.signer_list.deserialize_xml(child_items)
+        out["items"] = capo_cloudfront.types.signer_list._deserialize_xml(child_items)
     return out

@@ -8,6 +8,6 @@ class AssociateMemberToGroupResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssociateMemberToGroupResponse:
+def _deserialize_aws_json_1_1(data: dict) -> AssociateMemberToGroupResponse:
     out: AssociateMemberToGroupResponse = {}  # type: ignore[typeddict-item]
     return out

@@ -16,5 +16,5 @@ KxVolumeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> KxVolumeStatus:
+def _deserialize_json(data: str) -> KxVolumeStatus:
     return cast(KxVolumeStatus, data)

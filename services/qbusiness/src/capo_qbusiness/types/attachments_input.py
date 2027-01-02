@@ -11,10 +11,10 @@ AttachmentsInput: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachmentsInput) -> list:
+def _serialize_json(value: AttachmentsInput) -> list:
     import capo_qbusiness.types.attachment_input
 
     out: list = []
     for item in value:
-        out.append(capo_qbusiness.types.attachment_input.serialize_json(item))
+        out.append(capo_qbusiness.types.attachment_input._serialize_json(item))
     return out

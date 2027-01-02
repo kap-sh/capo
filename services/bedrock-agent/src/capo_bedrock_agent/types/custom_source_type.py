@@ -9,5 +9,5 @@ CustomSourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomSourceType) -> str:
+def _serialize_json(value: CustomSourceType) -> str:
     return value

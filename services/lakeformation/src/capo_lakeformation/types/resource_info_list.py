@@ -11,12 +11,12 @@ ResourceInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ResourceInfoList:
+def _deserialize_json(data: list) -> ResourceInfoList:
     import capo_lakeformation.types.resource_info
 
     out: ResourceInfoList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lakeformation.types.resource_info.deserialize_json(item))
+        out.append(capo_lakeformation.types.resource_info._deserialize_json(item))
     return out

@@ -19,17 +19,17 @@ class EndpointDisplayContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointDisplayContent) -> dict:
+def _serialize_json(value: EndpointDisplayContent) -> dict:
     out: dict = {}
     if "none" in value:
         import capo_apigatewayv2.types.none
 
-        out["none"] = capo_apigatewayv2.types.none.serialize_json(value["none"])
+        out["none"] = capo_apigatewayv2.types.none._serialize_json(value["none"])
     if "overrides" in value:
         import capo_apigatewayv2.types.display_content_overrides
 
         out["overrides"] = (
-            capo_apigatewayv2.types.display_content_overrides.serialize_json(
+            capo_apigatewayv2.types.display_content_overrides._serialize_json(
                 value["overrides"]
             )
         )

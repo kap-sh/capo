@@ -25,6 +25,6 @@ class ListPodIdentityAssociationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListPodIdentityAssociationsRequest) -> dict:
+def _serialize_json(value: ListPodIdentityAssociationsRequest) -> dict:
     out: dict = {}
     return out

@@ -6,9 +6,9 @@ MetadataGenerationTargetType: TypeAlias = Literal["ASSET",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataGenerationTargetType) -> str:
+def _serialize_json(value: MetadataGenerationTargetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> MetadataGenerationTargetType:
+def _deserialize_json(data: str) -> MetadataGenerationTargetType:
     return cast(MetadataGenerationTargetType, data)

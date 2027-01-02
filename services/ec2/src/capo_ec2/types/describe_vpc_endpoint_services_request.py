@@ -28,7 +28,7 @@ class DescribeVpcEndpointServicesRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: DescribeVpcEndpointServicesRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -37,13 +37,13 @@ def serialize_ec2_query(
     if "service_names" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["service_names"], pairs, f"{key_prefix}ServiceName"
         )
     if "filters" in value:
         import capo_ec2.types.filter_list
 
-        capo_ec2.types.filter_list.serialize_ec2_query(
+        capo_ec2.types.filter_list._serialize_ec2_query(
             value["filters"], pairs, f"{key_prefix}Filter"
         )
     if "max_results" in value:
@@ -53,6 +53,6 @@ def serialize_ec2_query(
     if "service_regions" in value:
         import capo_ec2.types.value_string_list
 
-        capo_ec2.types.value_string_list.serialize_ec2_query(
+        capo_ec2.types.value_string_list._serialize_ec2_query(
             value["service_regions"], pairs, f"{key_prefix}ServiceRegion"
         )

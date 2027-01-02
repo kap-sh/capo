@@ -9,5 +9,5 @@ SavingsPlanOfferingPropertyKey: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SavingsPlanOfferingPropertyKey:
+def _deserialize_json(data: str) -> SavingsPlanOfferingPropertyKey:
     return cast(SavingsPlanOfferingPropertyKey, data)

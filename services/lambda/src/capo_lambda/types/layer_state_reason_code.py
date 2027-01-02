@@ -6,5 +6,5 @@ LayerStateReasonCode: TypeAlias = Literal["InternalError",]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LayerStateReasonCode:
+def _deserialize_json(data: str) -> LayerStateReasonCode:
     return cast(LayerStateReasonCode, data)

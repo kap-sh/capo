@@ -68,7 +68,7 @@ class NotifyTemplateInformation(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
+def _deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
     out: NotifyTemplateInformation = {}  # type: ignore[typeddict-item]
     if data.get("TemplateId") is not None:
         out["template_id"] = data["TemplateId"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
         import capo_pinpoint_sms_voice_v2.types.number_capability_list
 
         out["channels"] = (
-            capo_pinpoint_sms_voice_v2.types.number_capability_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.number_capability_list._deserialize_aws_json_1_0(
                 data["Channels"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
         import capo_pinpoint_sms_voice_v2.types.notify_configuration_tier_list
 
         out["tier_access"] = (
-            capo_pinpoint_sms_voice_v2.types.notify_configuration_tier_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.notify_configuration_tier_list._deserialize_aws_json_1_0(
                 data["TierAccess"]
             )
         )
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
         import capo_pinpoint_sms_voice_v2.types.iso_country_code_list
 
         out["supported_countries"] = (
-            capo_pinpoint_sms_voice_v2.types.iso_country_code_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.iso_country_code_list._deserialize_aws_json_1_0(
                 data["SupportedCountries"]
             )
         )
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
         import capo_pinpoint_sms_voice_v2.types.template_variables_map
 
         out["variables"] = (
-            capo_pinpoint_sms_voice_v2.types.template_variables_map.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.template_variables_map._deserialize_aws_json_1_0(
                 data["Variables"]
             )
         )
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
         import capo_pinpoint_sms_voice_v2.types.voice_id_list
 
         out["supported_voice_ids"] = (
-            capo_pinpoint_sms_voice_v2.types.voice_id_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.voice_id_list._deserialize_aws_json_1_0(
                 data["SupportedVoiceIds"]
             )
         )
@@ -134,7 +134,7 @@ def deserialize_aws_json_1_0(data: dict) -> NotifyTemplateInformation:
         import capo_pinpoint_sms_voice_v2.types._prelude.timestamp
 
         out["created_timestamp"] = (
-            capo_pinpoint_sms_voice_v2.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreatedTimestamp"]
             )
         )

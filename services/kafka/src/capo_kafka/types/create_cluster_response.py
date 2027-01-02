@@ -19,7 +19,7 @@ class CreateClusterResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateClusterResponse:
+def _deserialize_json(data: dict) -> CreateClusterResponse:
     out: CreateClusterResponse = {}  # type: ignore[typeddict-item]
     if data.get("clusterArn") is not None:
         out["cluster_arn"] = data["clusterArn"]
@@ -28,5 +28,5 @@ def deserialize_json(data: dict) -> CreateClusterResponse:
     if data.get("state") is not None:
         import capo_kafka.types.cluster_state
 
-        out["state"] = capo_kafka.types.cluster_state.deserialize_json(data["state"])
+        out["state"] = capo_kafka.types.cluster_state._deserialize_json(data["state"])
     return out

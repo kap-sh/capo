@@ -10,18 +10,18 @@ class PutInsightRuleOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutInsightRuleOutput:
+def _deserialize_aws_json_1_0(data: dict) -> PutInsightRuleOutput:
     out: PutInsightRuleOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> PutInsightRuleOutput:
+def _deserialize_query(el: Element) -> PutInsightRuleOutput:
     out: PutInsightRuleOutput = {}  # type: ignore[typeddict-item]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> PutInsightRuleOutput:
+def _deserialize_cbor(data: dict) -> PutInsightRuleOutput:
     out: PutInsightRuleOutput = {}  # type: ignore[typeddict-item]
     return out

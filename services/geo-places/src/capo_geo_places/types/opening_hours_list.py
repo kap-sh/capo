@@ -9,20 +9,20 @@ OpeningHoursList: TypeAlias = list["capo_geo_places.types.opening_hours.OpeningH
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> OpeningHoursList:
+def _deserialize_json(data: list) -> OpeningHoursList:
     import capo_geo_places.types.opening_hours
 
     out: OpeningHoursList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_geo_places.types.opening_hours.deserialize_json(item))
+        out.append(capo_geo_places.types.opening_hours._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: OpeningHoursList) -> list[Any]:
+def _redact_sensitive(value: OpeningHoursList) -> list[Any]:
     import capo_geo_places.types.opening_hours
 
     return [
-        capo_geo_places.types.opening_hours.redact_sensitive(item) for item in value
+        capo_geo_places.types.opening_hours._redact_sensitive(item) for item in value
     ]

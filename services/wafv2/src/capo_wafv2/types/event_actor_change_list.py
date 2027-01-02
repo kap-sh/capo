@@ -11,12 +11,12 @@ EventActorChangeList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventActorChangeList:
+def _deserialize_aws_json_1_1(data: list) -> EventActorChangeList:
     import capo_wafv2.types.event_actor_change
 
     out: EventActorChangeList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wafv2.types.event_actor_change.deserialize_aws_json_1_1(item))
+        out.append(capo_wafv2.types.event_actor_change._deserialize_aws_json_1_1(item))
     return out

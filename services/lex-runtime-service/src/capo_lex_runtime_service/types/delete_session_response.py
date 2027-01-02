@@ -23,7 +23,7 @@ class DeleteSessionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteSessionResponse:
+def _deserialize_json(data: dict) -> DeleteSessionResponse:
     out: DeleteSessionResponse = {}  # type: ignore[typeddict-item]
     if data.get("botName") is not None:
         out["bot_name"] = data["botName"]

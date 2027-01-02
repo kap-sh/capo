@@ -11,7 +11,7 @@ ControlAssessmentList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ControlAssessmentList:
+def _deserialize_json(data: list) -> ControlAssessmentList:
     import capo_marketplace_catalog.types.control_assessment
 
     out: ControlAssessmentList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ControlAssessmentList:
         if item is None:
             continue
         out.append(
-            capo_marketplace_catalog.types.control_assessment.deserialize_json(item)
+            capo_marketplace_catalog.types.control_assessment._deserialize_json(item)
         )
     return out

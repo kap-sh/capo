@@ -37,33 +37,33 @@ class GetCostEstimationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCostEstimationResponse:
+def _deserialize_json(data: dict) -> GetCostEstimationResponse:
     out: GetCostEstimationResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourceCollection") is not None:
         import capo_devops_guru.types.cost_estimation_resource_collection_filter
 
         out["resource_collection"] = (
-            capo_devops_guru.types.cost_estimation_resource_collection_filter.deserialize_json(
+            capo_devops_guru.types.cost_estimation_resource_collection_filter._deserialize_json(
                 data["ResourceCollection"]
             )
         )
     if data.get("Status") is not None:
         import capo_devops_guru.types.cost_estimation_status
 
-        out["status"] = capo_devops_guru.types.cost_estimation_status.deserialize_json(
+        out["status"] = capo_devops_guru.types.cost_estimation_status._deserialize_json(
             data["Status"]
         )
     if data.get("Costs") is not None:
         import capo_devops_guru.types.service_resource_costs
 
-        out["costs"] = capo_devops_guru.types.service_resource_costs.deserialize_json(
+        out["costs"] = capo_devops_guru.types.service_resource_costs._deserialize_json(
             data["Costs"]
         )
     if data.get("TimeRange") is not None:
         import capo_devops_guru.types.cost_estimation_time_range
 
         out["time_range"] = (
-            capo_devops_guru.types.cost_estimation_time_range.deserialize_json(
+            capo_devops_guru.types.cost_estimation_time_range._deserialize_json(
                 data["TimeRange"]
             )
         )

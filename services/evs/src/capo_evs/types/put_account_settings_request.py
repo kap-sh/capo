@@ -14,11 +14,11 @@ class PutAccountSettingsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: PutAccountSettingsRequest) -> dict:
+def _serialize_aws_json_1_0(value: PutAccountSettingsRequest) -> dict:
     out: dict = {}
     import capo_evs.types.account_setting_list
 
-    out["settings"] = capo_evs.types.account_setting_list.serialize_aws_json_1_0(
+    out["settings"] = capo_evs.types.account_setting_list._serialize_aws_json_1_0(
         value["settings"]
     )
     return out

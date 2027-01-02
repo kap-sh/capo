@@ -17,12 +17,12 @@ class ListDatasetsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDatasetsResponse:
+def _deserialize_json(data: dict) -> ListDatasetsResponse:
     out: ListDatasetsResponse = {}  # type: ignore[typeddict-item]
     if data.get("datasets") is not None:
         import capo_finspace_data.types.dataset_list
 
-        out["datasets"] = capo_finspace_data.types.dataset_list.deserialize_json(
+        out["datasets"] = capo_finspace_data.types.dataset_list._deserialize_json(
             data["datasets"]
         )
     if data.get("nextToken") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> ListDatasetsResponse:
     return out
 
 
-def redact_sensitive(value: ListDatasetsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListDatasetsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "datasets" in value:
         import capo_finspace_data.types.dataset_list
 
-        out["datasets"] = capo_finspace_data.types.dataset_list.redact_sensitive(
+        out["datasets"] = capo_finspace_data.types.dataset_list._redact_sensitive(
             value["datasets"]
         )
     return out

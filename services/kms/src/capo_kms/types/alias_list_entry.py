@@ -25,7 +25,7 @@ class AliasListEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AliasListEntry:
+def _deserialize_aws_json_1_1(data: dict) -> AliasListEntry:
     out: AliasListEntry = {}  # type: ignore[typeddict-item]
     if data.get("AliasName") is not None:
         out["alias_name"] = data["AliasName"]
@@ -36,13 +36,13 @@ def deserialize_aws_json_1_1(data: dict) -> AliasListEntry:
     if data.get("CreationDate") is not None:
         import capo_kms.types.date_type
 
-        out["creation_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["creation_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["CreationDate"]
         )
     if data.get("LastUpdatedDate") is not None:
         import capo_kms.types.date_type
 
-        out["last_updated_date"] = capo_kms.types.date_type.deserialize_aws_json_1_1(
+        out["last_updated_date"] = capo_kms.types.date_type._deserialize_aws_json_1_1(
             data["LastUpdatedDate"]
         )
     return out

@@ -8,5 +8,5 @@ StreamChunkBlob: TypeAlias = bytes
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> StreamChunkBlob:
+def _deserialize_json(data: str) -> StreamChunkBlob:
     return base64.b64decode(data)

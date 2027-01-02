@@ -29,33 +29,33 @@ class AttachTypedLinkRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttachTypedLinkRequest) -> dict:
+def _serialize_json(value: AttachTypedLinkRequest) -> dict:
     out: dict = {}
     import capo_clouddirectory.types.object_reference
 
     out["SourceObjectReference"] = (
-        capo_clouddirectory.types.object_reference.serialize_json(
+        capo_clouddirectory.types.object_reference._serialize_json(
             value["source_object_reference"]
         )
     )
     import capo_clouddirectory.types.object_reference
 
     out["TargetObjectReference"] = (
-        capo_clouddirectory.types.object_reference.serialize_json(
+        capo_clouddirectory.types.object_reference._serialize_json(
             value["target_object_reference"]
         )
     )
     import capo_clouddirectory.types.typed_link_schema_and_facet_name
 
     out["TypedLinkFacet"] = (
-        capo_clouddirectory.types.typed_link_schema_and_facet_name.serialize_json(
+        capo_clouddirectory.types.typed_link_schema_and_facet_name._serialize_json(
             value["typed_link_facet"]
         )
     )
     import capo_clouddirectory.types.attribute_name_and_value_list
 
     out["Attributes"] = (
-        capo_clouddirectory.types.attribute_name_and_value_list.serialize_json(
+        capo_clouddirectory.types.attribute_name_and_value_list._serialize_json(
             value["attributes"]
         )
     )

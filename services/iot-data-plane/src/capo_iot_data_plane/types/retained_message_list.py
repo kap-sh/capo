@@ -11,7 +11,7 @@ RetainedMessageList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RetainedMessageList:
+def _deserialize_json(data: list) -> RetainedMessageList:
     import capo_iot_data_plane.types.retained_message_summary
 
     out: RetainedMessageList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> RetainedMessageList:
         if item is None:
             continue
         out.append(
-            capo_iot_data_plane.types.retained_message_summary.deserialize_json(item)
+            capo_iot_data_plane.types.retained_message_summary._deserialize_json(item)
         )
     return out

@@ -11,9 +11,9 @@ TopicV2DataSetRelationColumnNames: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicV2DataSetRelationColumnNames) -> list:
+def _serialize_json(value: TopicV2DataSetRelationColumnNames) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TopicV2DataSetRelationColumnNames:
+def _deserialize_json(data: list) -> TopicV2DataSetRelationColumnNames:
     return [item for item in data if item is not None]

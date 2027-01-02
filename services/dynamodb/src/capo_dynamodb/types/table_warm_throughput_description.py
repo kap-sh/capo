@@ -23,7 +23,7 @@ class TableWarmThroughputDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TableWarmThroughputDescription:
+def _deserialize_aws_json_1_0(data: dict) -> TableWarmThroughputDescription:
     out: TableWarmThroughputDescription = {}  # type: ignore[typeddict-item]
     if data.get("ReadUnitsPerSecond") is not None:
         out["read_units_per_second"] = data["ReadUnitsPerSecond"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: dict) -> TableWarmThroughputDescription:
     if data.get("Status") is not None:
         import capo_dynamodb.types.table_status
 
-        out["status"] = capo_dynamodb.types.table_status.deserialize_aws_json_1_0(
+        out["status"] = capo_dynamodb.types.table_status._deserialize_aws_json_1_0(
             data["Status"]
         )
     return out

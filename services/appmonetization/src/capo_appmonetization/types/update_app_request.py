@@ -33,7 +33,7 @@ class UpdateAppRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAppRequest) -> dict:
+def _serialize_json(value: UpdateAppRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -43,7 +43,7 @@ def serialize_json(value: UpdateAppRequest) -> dict:
         import capo_appmonetization.types.cost_tracking_configuration
 
         out["costTracking"] = (
-            capo_appmonetization.types.cost_tracking_configuration.serialize_json(
+            capo_appmonetization.types.cost_tracking_configuration._serialize_json(
                 value["cost_tracking"]
             )
         )

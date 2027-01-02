@@ -14,13 +14,13 @@ class Primary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Primary) -> dict:
+def _serialize_aws_json_1_1(value: Primary) -> dict:
     out: dict = {}
     out["HealthCheck"] = value["health_check"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Primary:
+def _deserialize_aws_json_1_1(data: dict) -> Primary:
     out: Primary = {}  # type: ignore[typeddict-item]
     if data.get("HealthCheck") is not None:
         out["health_check"] = data["HealthCheck"]

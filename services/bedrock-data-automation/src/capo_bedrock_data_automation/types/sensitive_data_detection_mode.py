@@ -10,9 +10,9 @@ SensitiveDataDetectionMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveDataDetectionMode) -> str:
+def _serialize_json(value: SensitiveDataDetectionMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SensitiveDataDetectionMode:
+def _deserialize_json(data: str) -> SensitiveDataDetectionMode:
     return cast(SensitiveDataDetectionMode, data)

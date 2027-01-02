@@ -14,7 +14,7 @@ class TaskManagedEBSVolumeTerminationPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TaskManagedEBSVolumeTerminationPolicy) -> dict:
+def _serialize_aws_json_1_1(value: TaskManagedEBSVolumeTerminationPolicy) -> dict:
     out: dict = {}
     out["deleteOnTermination"] = value["delete_on_termination"]
     return out

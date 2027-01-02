@@ -22,42 +22,42 @@ class EndpointConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointConfiguration) -> dict:
+def _serialize_json(value: EndpointConfiguration) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_api_gateway.types.list_of_endpoint_type
 
-        out["types"] = capo_api_gateway.types.list_of_endpoint_type.serialize_json(
+        out["types"] = capo_api_gateway.types.list_of_endpoint_type._serialize_json(
             value["types"]
         )
     if "ip_address_type" in value:
         import capo_api_gateway.types.ip_address_type
 
-        out["ipAddressType"] = capo_api_gateway.types.ip_address_type.serialize_json(
+        out["ipAddressType"] = capo_api_gateway.types.ip_address_type._serialize_json(
             value["ip_address_type"]
         )
     if "vpc_endpoint_ids" in value:
         import capo_api_gateway.types.list_of_string
 
-        out["vpcEndpointIds"] = capo_api_gateway.types.list_of_string.serialize_json(
+        out["vpcEndpointIds"] = capo_api_gateway.types.list_of_string._serialize_json(
             value["vpc_endpoint_ids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> EndpointConfiguration:
+def _deserialize_json(data: dict) -> EndpointConfiguration:
     out: EndpointConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("types") is not None:
         import capo_api_gateway.types.list_of_endpoint_type
 
-        out["types"] = capo_api_gateway.types.list_of_endpoint_type.deserialize_json(
+        out["types"] = capo_api_gateway.types.list_of_endpoint_type._deserialize_json(
             data["types"]
         )
     if data.get("ipAddressType") is not None:
         import capo_api_gateway.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_api_gateway.types.ip_address_type.deserialize_json(
+            capo_api_gateway.types.ip_address_type._deserialize_json(
                 data["ipAddressType"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> EndpointConfiguration:
         import capo_api_gateway.types.list_of_string
 
         out["vpc_endpoint_ids"] = (
-            capo_api_gateway.types.list_of_string.deserialize_json(
+            capo_api_gateway.types.list_of_string._deserialize_json(
                 data["vpcEndpointIds"]
             )
         )

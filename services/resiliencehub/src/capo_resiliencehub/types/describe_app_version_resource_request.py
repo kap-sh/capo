@@ -34,7 +34,7 @@ class DescribeAppVersionResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppVersionResourceRequest) -> dict:
+def _serialize_json(value: DescribeAppVersionResourceRequest) -> dict:
     out: dict = {}
     out["appArn"] = value["app_arn"]
     out["appVersion"] = value["app_version"]
@@ -44,7 +44,7 @@ def serialize_json(value: DescribeAppVersionResourceRequest) -> dict:
         import capo_resiliencehub.types.logical_resource_id
 
         out["logicalResourceId"] = (
-            capo_resiliencehub.types.logical_resource_id.serialize_json(
+            capo_resiliencehub.types.logical_resource_id._serialize_json(
                 value["logical_resource_id"]
             )
         )

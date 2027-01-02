@@ -10,9 +10,9 @@ H265TemporalIds: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H265TemporalIds) -> str:
+def _serialize_json(value: H265TemporalIds) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H265TemporalIds:
+def _deserialize_json(data: str) -> H265TemporalIds:
     return cast(H265TemporalIds, data)

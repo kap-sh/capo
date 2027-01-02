@@ -22,7 +22,7 @@ class UpdateInstanceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateInstanceRequest) -> dict:
+def _serialize_json(value: UpdateInstanceRequest) -> dict:
     out: dict = {}
     if "instance_name" in value:
         out["instanceName"] = value["instance_name"]

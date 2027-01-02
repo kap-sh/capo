@@ -6,5 +6,5 @@ RoadSnapTracePointIndexList: TypeAlias = list["int"]
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RoadSnapTracePointIndexList:
+def _deserialize_json(data: list) -> RoadSnapTracePointIndexList:
     return [item for item in data if item is not None]

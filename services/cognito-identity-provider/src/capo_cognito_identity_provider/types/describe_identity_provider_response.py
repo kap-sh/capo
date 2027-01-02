@@ -16,13 +16,13 @@ class DescribeIdentityProviderResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeIdentityProviderResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeIdentityProviderResponse:
     out: DescribeIdentityProviderResponse = {}  # type: ignore[typeddict-item]
     if data.get("IdentityProvider") is not None:
         import capo_cognito_identity_provider.types.identity_provider_type
 
         out["identity_provider"] = (
-            capo_cognito_identity_provider.types.identity_provider_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.identity_provider_type._deserialize_aws_json_1_1(
                 data["IdentityProvider"]
             )
         )

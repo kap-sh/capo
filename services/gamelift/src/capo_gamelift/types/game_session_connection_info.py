@@ -33,7 +33,7 @@ class GameSessionConnectionInfo(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GameSessionConnectionInfo:
+def _deserialize_aws_json_1_1(data: dict) -> GameSessionConnectionInfo:
     out: GameSessionConnectionInfo = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionArn") is not None:
         out["game_session_arn"] = data["GameSessionArn"]
@@ -47,7 +47,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionConnectionInfo:
         import capo_gamelift.types.matched_player_session_list
 
         out["matched_player_sessions"] = (
-            capo_gamelift.types.matched_player_session_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.matched_player_session_list._deserialize_aws_json_1_1(
                 data["MatchedPlayerSessions"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionConnectionInfo:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_aws_json_1_1(
+            capo_gamelift.types.player_gateway_status._deserialize_aws_json_1_1(
                 data["PlayerGatewayStatus"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> GameSessionConnectionInfo:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GameSessionConnectionInfo:
+def _deserialize_cbor(data: dict) -> GameSessionConnectionInfo:
     out: GameSessionConnectionInfo = {}  # type: ignore[typeddict-item]
     if data.get("GameSessionArn") is not None:
         out["game_session_arn"] = data["GameSessionArn"]
@@ -77,7 +77,7 @@ def deserialize_cbor(data: dict) -> GameSessionConnectionInfo:
         import capo_gamelift.types.matched_player_session_list
 
         out["matched_player_sessions"] = (
-            capo_gamelift.types.matched_player_session_list.deserialize_cbor(
+            capo_gamelift.types.matched_player_session_list._deserialize_cbor(
                 data["MatchedPlayerSessions"]
             )
         )
@@ -85,14 +85,14 @@ def deserialize_cbor(data: dict) -> GameSessionConnectionInfo:
         import capo_gamelift.types.player_gateway_status
 
         out["player_gateway_status"] = (
-            capo_gamelift.types.player_gateway_status.deserialize_cbor(
+            capo_gamelift.types.player_gateway_status._deserialize_cbor(
                 data["PlayerGatewayStatus"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GameSessionConnectionInfo) -> dict[str, Any]:
+def _redact_sensitive(value: GameSessionConnectionInfo) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ip_address" in value:
         out["ip_address"] = "*** Sensitive Data Redacted ***"
@@ -100,7 +100,7 @@ def redact_sensitive(value: GameSessionConnectionInfo) -> dict[str, Any]:
         import capo_gamelift.types.matched_player_session_list
 
         out["matched_player_sessions"] = (
-            capo_gamelift.types.matched_player_session_list.redact_sensitive(
+            capo_gamelift.types.matched_player_session_list._redact_sensitive(
                 value["matched_player_sessions"]
             )
         )

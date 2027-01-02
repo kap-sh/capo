@@ -11,7 +11,9 @@ DataTransformationProfileVersionSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DataTransformationProfileVersionSummaryList:
+def _deserialize_aws_json_1_0(
+    data: list,
+) -> DataTransformationProfileVersionSummaryList:
     import capo_healthlake.types.data_transformation_profile_version_summary
 
     out: DataTransformationProfileVersionSummaryList = []
@@ -19,7 +21,7 @@ def deserialize_aws_json_1_0(data: list) -> DataTransformationProfileVersionSumm
         if item is None:
             continue
         out.append(
-            capo_healthlake.types.data_transformation_profile_version_summary.deserialize_aws_json_1_0(
+            capo_healthlake.types.data_transformation_profile_version_summary._deserialize_aws_json_1_0(
                 item
             )
         )

@@ -19,7 +19,7 @@ AIModelSource: TypeAlias = AIModelSourceS3Member | UnknownUnionMember
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AIModelSource) -> dict:
+def _serialize_aws_json_1_1(value: AIModelSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AIModelSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -28,7 +28,7 @@ def serialize_aws_json_1_1(value: AIModelSource) -> dict:
         import capo_sagemaker.types.ai_model_source_s3
 
         return {
-            "S3": capo_sagemaker.types.ai_model_source_s3.serialize_aws_json_1_1(
+            "S3": capo_sagemaker.types.ai_model_source_s3._serialize_aws_json_1_1(
                 value["S3"]
             )
         }
@@ -36,12 +36,12 @@ def serialize_aws_json_1_1(value: AIModelSource) -> dict:
         raise SerializationError("AIModelSource: no variant present")
 
 
-def deserialize_aws_json_1_1(data: dict) -> AIModelSource:
+def _deserialize_aws_json_1_1(data: dict) -> AIModelSource:
     if data.get("S3") is not None:
         import capo_sagemaker.types.ai_model_source_s3
 
         return {
-            "S3": capo_sagemaker.types.ai_model_source_s3.deserialize_aws_json_1_1(
+            "S3": capo_sagemaker.types.ai_model_source_s3._deserialize_aws_json_1_1(
                 data["S3"]
             )
         }

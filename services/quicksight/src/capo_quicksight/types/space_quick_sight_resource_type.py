@@ -12,9 +12,9 @@ SpaceQuickSightResourceType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SpaceQuickSightResourceType) -> str:
+def _serialize_json(value: SpaceQuickSightResourceType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SpaceQuickSightResourceType:
+def _deserialize_json(data: str) -> SpaceQuickSightResourceType:
     return cast(SpaceQuickSightResourceType, data)

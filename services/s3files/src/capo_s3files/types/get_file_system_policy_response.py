@@ -16,7 +16,7 @@ class GetFileSystemPolicyResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFileSystemPolicyResponse:
+def _deserialize_json(data: dict) -> GetFileSystemPolicyResponse:
     out: GetFileSystemPolicyResponse = {}  # type: ignore[typeddict-item]
     if data.get("fileSystemId") is not None:
         out["file_system_id"] = data["fileSystemId"]

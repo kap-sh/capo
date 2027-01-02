@@ -10,9 +10,9 @@ CisTargetStatusReason: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CisTargetStatusReason) -> str:
+def _serialize_json(value: CisTargetStatusReason) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CisTargetStatusReason:
+def _deserialize_json(data: str) -> CisTargetStatusReason:
     return cast(CisTargetStatusReason, data)

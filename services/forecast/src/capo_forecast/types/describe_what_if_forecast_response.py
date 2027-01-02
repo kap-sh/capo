@@ -47,7 +47,7 @@ class DescribeWhatIfForecastResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfForecastResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfForecastResponse:
     out: DescribeWhatIfForecastResponse = {}  # type: ignore[typeddict-item]
     if data.get("WhatIfForecastName") is not None:
         out["what_if_forecast_name"] = data["WhatIfForecastName"]
@@ -66,14 +66,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfForecastResponse:
     if data.get("CreationTime") is not None:
         import capo_forecast.types.timestamp
 
-        out["creation_time"] = capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_forecast.types.timestamp._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("LastModificationTime") is not None:
         import capo_forecast.types.timestamp
 
         out["last_modification_time"] = (
-            capo_forecast.types.timestamp.deserialize_aws_json_1_1(
+            capo_forecast.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModificationTime"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfForecastResponse:
         import capo_forecast.types.time_series_transformations
 
         out["time_series_transformations"] = (
-            capo_forecast.types.time_series_transformations.deserialize_aws_json_1_1(
+            capo_forecast.types.time_series_transformations._deserialize_aws_json_1_1(
                 data["TimeSeriesTransformations"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfForecastResponse:
         import capo_forecast.types.time_series_replacements_data_source
 
         out["time_series_replacements_data_source"] = (
-            capo_forecast.types.time_series_replacements_data_source.deserialize_aws_json_1_1(
+            capo_forecast.types.time_series_replacements_data_source._deserialize_aws_json_1_1(
                 data["TimeSeriesReplacementsDataSource"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeWhatIfForecastResponse:
         import capo_forecast.types.forecast_types
 
         out["forecast_types"] = (
-            capo_forecast.types.forecast_types.deserialize_aws_json_1_1(
+            capo_forecast.types.forecast_types._deserialize_aws_json_1_1(
                 data["ForecastTypes"]
             )
         )

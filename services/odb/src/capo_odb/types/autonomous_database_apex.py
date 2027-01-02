@@ -11,7 +11,7 @@ class AutonomousDatabaseApex(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseApex:
+def _deserialize_aws_json_1_0(data: dict) -> AutonomousDatabaseApex:
     out: AutonomousDatabaseApex = {}  # type: ignore[typeddict-item]
     if data.get("apexVersion") is not None:
         out["apex_version"] = data["apexVersion"]

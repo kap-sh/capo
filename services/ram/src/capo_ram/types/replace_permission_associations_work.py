@@ -39,7 +39,7 @@ class ReplacePermissionAssociationsWork(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ReplacePermissionAssociationsWork:
+def _deserialize_json(data: dict) -> ReplacePermissionAssociationsWork:
     out: ReplacePermissionAssociationsWork = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -55,7 +55,7 @@ def deserialize_json(data: dict) -> ReplacePermissionAssociationsWork:
         import capo_ram.types.permission_template_parameter_list
 
         out["permission_template_parameters"] = (
-            capo_ram.types.permission_template_parameter_list.deserialize_json(
+            capo_ram.types.permission_template_parameter_list._deserialize_json(
                 data["permissionTemplateParameters"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> ReplacePermissionAssociationsWork:
         import capo_ram.types.replace_permission_associations_work_status
 
         out["status"] = (
-            capo_ram.types.replace_permission_associations_work_status.deserialize_json(
+            capo_ram.types.replace_permission_associations_work_status._deserialize_json(
                 data["status"]
             )
         )
@@ -72,13 +72,13 @@ def deserialize_json(data: dict) -> ReplacePermissionAssociationsWork:
     if data.get("creationTime") is not None:
         import capo_ram.types.date_time
 
-        out["creation_time"] = capo_ram.types.date_time.deserialize_json(
+        out["creation_time"] = capo_ram.types.date_time._deserialize_json(
             data["creationTime"]
         )
     if data.get("lastUpdatedTime") is not None:
         import capo_ram.types.date_time
 
-        out["last_updated_time"] = capo_ram.types.date_time.deserialize_json(
+        out["last_updated_time"] = capo_ram.types.date_time._deserialize_json(
             data["lastUpdatedTime"]
         )
     return out

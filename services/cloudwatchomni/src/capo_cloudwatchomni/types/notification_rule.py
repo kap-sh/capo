@@ -19,28 +19,28 @@ class NotificationRule(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: NotificationRule) -> dict:
+def _serialize_cbor(value: NotificationRule) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.notification_trigger
 
-    out["trigger"] = capo_cloudwatchomni.types.notification_trigger.serialize_cbor(
+    out["trigger"] = capo_cloudwatchomni.types.notification_trigger._serialize_cbor(
         value["trigger"]
     )
     import capo_cloudwatchomni.types.notification_target
 
-    out["target"] = capo_cloudwatchomni.types.notification_target.serialize_cbor(
+    out["target"] = capo_cloudwatchomni.types.notification_target._serialize_cbor(
         value["target"]
     )
     return out
 
 
-def deserialize_cbor(data: dict) -> NotificationRule:
+def _deserialize_cbor(data: dict) -> NotificationRule:
     out: NotificationRule = {}  # type: ignore[typeddict-item]
     if data.get("trigger") is not None:
         import capo_cloudwatchomni.types.notification_trigger
 
         out["trigger"] = (
-            capo_cloudwatchomni.types.notification_trigger.deserialize_cbor(
+            capo_cloudwatchomni.types.notification_trigger._deserialize_cbor(
                 data["trigger"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> NotificationRule:
     if data.get("target") is not None:
         import capo_cloudwatchomni.types.notification_target
 
-        out["target"] = capo_cloudwatchomni.types.notification_target.deserialize_cbor(
+        out["target"] = capo_cloudwatchomni.types.notification_target._deserialize_cbor(
             data["target"]
         )
     else:

@@ -16,14 +16,14 @@ class IndexCapacityConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndexCapacityConfiguration) -> dict:
+def _serialize_json(value: IndexCapacityConfiguration) -> dict:
     out: dict = {}
     if "units" in value:
         out["units"] = value["units"]
     return out
 
 
-def deserialize_json(data: dict) -> IndexCapacityConfiguration:
+def _deserialize_json(data: dict) -> IndexCapacityConfiguration:
     out: IndexCapacityConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("units") is not None:
         out["units"] = data["units"]

@@ -20,7 +20,7 @@ class AdditionalModelDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdditionalModelDataSource) -> dict:
+def _serialize_aws_json_1_1(value: AdditionalModelDataSource) -> dict:
     out: dict = {}
     if "channel_name" in value:
         out["ChannelName"] = value["channel_name"]
@@ -28,14 +28,14 @@ def serialize_aws_json_1_1(value: AdditionalModelDataSource) -> dict:
         import capo_sagemaker.types.s3_model_data_source
 
         out["S3DataSource"] = (
-            capo_sagemaker.types.s3_model_data_source.serialize_aws_json_1_1(
+            capo_sagemaker.types.s3_model_data_source._serialize_aws_json_1_1(
                 value["s3_data_source"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdditionalModelDataSource:
+def _deserialize_aws_json_1_1(data: dict) -> AdditionalModelDataSource:
     out: AdditionalModelDataSource = {}  # type: ignore[typeddict-item]
     if data.get("ChannelName") is not None:
         out["channel_name"] = data["ChannelName"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdditionalModelDataSource:
         import capo_sagemaker.types.s3_model_data_source
 
         out["s3_data_source"] = (
-            capo_sagemaker.types.s3_model_data_source.deserialize_aws_json_1_1(
+            capo_sagemaker.types.s3_model_data_source._deserialize_aws_json_1_1(
                 data["S3DataSource"]
             )
         )

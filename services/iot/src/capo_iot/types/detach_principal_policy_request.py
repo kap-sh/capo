@@ -17,6 +17,6 @@ class DetachPrincipalPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetachPrincipalPolicyRequest) -> dict:
+def _serialize_json(value: DetachPrincipalPolicyRequest) -> dict:
     out: dict = {}
     return out

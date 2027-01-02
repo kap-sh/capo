@@ -29,7 +29,7 @@ class IdentifierParts(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdentifierParts) -> dict:
+def _serialize_json(value: IdentifierParts) -> dict:
     out: dict = {}
     if "method" in value:
         out["method"] = value["method"]
@@ -42,7 +42,7 @@ def serialize_json(value: IdentifierParts) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> IdentifierParts:
+def _deserialize_json(data: dict) -> IdentifierParts:
     out: IdentifierParts = {}  # type: ignore[typeddict-item]
     if data.get("method") is not None:
         out["method"] = data["method"]

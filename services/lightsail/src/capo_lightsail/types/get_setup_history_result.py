@@ -21,13 +21,13 @@ class GetSetupHistoryResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSetupHistoryResult:
+def _deserialize_aws_json_1_1(data: dict) -> GetSetupHistoryResult:
     out: GetSetupHistoryResult = {}  # type: ignore[typeddict-item]
     if data.get("setupHistory") is not None:
         import capo_lightsail.types.setup_history_list
 
         out["setup_history"] = (
-            capo_lightsail.types.setup_history_list.deserialize_aws_json_1_1(
+            capo_lightsail.types.setup_history_list._deserialize_aws_json_1_1(
                 data["setupHistory"]
             )
         )

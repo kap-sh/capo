@@ -21,7 +21,7 @@ class ProtectionAlreadyExists_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> ProtectionAlreadyExists_:
+def _deserialize_xml(el: Element) -> ProtectionAlreadyExists_:
     out: ProtectionAlreadyExists_ = {}  # type: ignore[typeddict-item]
     child_message = el.find("Message")
     if child_message is not None:
@@ -30,7 +30,7 @@ def deserialize_xml(el: Element) -> ProtectionAlreadyExists_:
     if child_errors is not None:
         import capo_route_53.types.protection_errors
 
-        out["errors"] = capo_route_53.types.protection_errors.deserialize_xml(
+        out["errors"] = capo_route_53.types.protection_errors._deserialize_xml(
             child_errors
         )
     else:
@@ -61,7 +61,7 @@ class ProtectionAlreadyExists(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "ProtectionAlreadyExists":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

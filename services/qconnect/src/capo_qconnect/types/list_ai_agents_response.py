@@ -17,13 +17,13 @@ class ListAIAgentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAIAgentsResponse:
+def _deserialize_json(data: dict) -> ListAIAgentsResponse:
     out: ListAIAgentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("aiAgentSummaries") is not None:
         import capo_qconnect.types.ai_agent_summary_list
 
         out["ai_agent_summaries"] = (
-            capo_qconnect.types.ai_agent_summary_list.deserialize_json(
+            capo_qconnect.types.ai_agent_summary_list._deserialize_json(
                 data["aiAgentSummaries"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> ListAIAgentsResponse:
     return out
 
 
-def redact_sensitive(value: ListAIAgentsResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListAIAgentsResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ai_agent_summaries" in value:
         import capo_qconnect.types.ai_agent_summary_list
 
         out["ai_agent_summaries"] = (
-            capo_qconnect.types.ai_agent_summary_list.redact_sensitive(
+            capo_qconnect.types.ai_agent_summary_list._redact_sensitive(
                 value["ai_agent_summaries"]
             )
         )

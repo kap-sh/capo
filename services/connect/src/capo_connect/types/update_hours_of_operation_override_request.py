@@ -54,7 +54,7 @@ class UpdateHoursOfOperationOverrideRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateHoursOfOperationOverrideRequest) -> dict:
+def _serialize_json(value: UpdateHoursOfOperationOverrideRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -64,7 +64,7 @@ def serialize_json(value: UpdateHoursOfOperationOverrideRequest) -> dict:
         import capo_connect.types.hours_of_operation_override_config_list
 
         out["Config"] = (
-            capo_connect.types.hours_of_operation_override_config_list.serialize_json(
+            capo_connect.types.hours_of_operation_override_config_list._serialize_json(
                 value["config"]
             )
         )
@@ -75,13 +75,13 @@ def serialize_json(value: UpdateHoursOfOperationOverrideRequest) -> dict:
     if "recurrence_config" in value:
         import capo_connect.types.recurrence_config
 
-        out["RecurrenceConfig"] = capo_connect.types.recurrence_config.serialize_json(
+        out["RecurrenceConfig"] = capo_connect.types.recurrence_config._serialize_json(
             value["recurrence_config"]
         )
     if "override_type" in value:
         import capo_connect.types.override_type
 
-        out["OverrideType"] = capo_connect.types.override_type.serialize_json(
+        out["OverrideType"] = capo_connect.types.override_type._serialize_json(
             value["override_type"]
         )
     return out

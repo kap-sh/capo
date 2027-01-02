@@ -36,7 +36,7 @@ class TestSetImportResourceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestSetImportResourceSpecification) -> dict:
+def _serialize_json(value: TestSetImportResourceSpecification) -> dict:
     out: dict = {}
     out["testSetName"] = value["test_set_name"]
     if "description" in value:
@@ -45,32 +45,32 @@ def serialize_json(value: TestSetImportResourceSpecification) -> dict:
     import capo_lex_models_v2.types.test_set_storage_location
 
     out["storageLocation"] = (
-        capo_lex_models_v2.types.test_set_storage_location.serialize_json(
+        capo_lex_models_v2.types.test_set_storage_location._serialize_json(
             value["storage_location"]
         )
     )
     import capo_lex_models_v2.types.test_set_import_input_location
 
     out["importInputLocation"] = (
-        capo_lex_models_v2.types.test_set_import_input_location.serialize_json(
+        capo_lex_models_v2.types.test_set_import_input_location._serialize_json(
             value["import_input_location"]
         )
     )
     import capo_lex_models_v2.types.test_set_modality
 
-    out["modality"] = capo_lex_models_v2.types.test_set_modality.serialize_json(
+    out["modality"] = capo_lex_models_v2.types.test_set_modality._serialize_json(
         value["modality"]
     )
     if "test_set_tags" in value:
         import capo_lex_models_v2.types.tag_map
 
-        out["testSetTags"] = capo_lex_models_v2.types.tag_map.serialize_json(
+        out["testSetTags"] = capo_lex_models_v2.types.tag_map._serialize_json(
             value["test_set_tags"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> TestSetImportResourceSpecification:
+def _deserialize_json(data: dict) -> TestSetImportResourceSpecification:
     out: TestSetImportResourceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("testSetName") is not None:
         out["test_set_name"] = data["testSetName"]
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> TestSetImportResourceSpecification:
         import capo_lex_models_v2.types.test_set_storage_location
 
         out["storage_location"] = (
-            capo_lex_models_v2.types.test_set_storage_location.deserialize_json(
+            capo_lex_models_v2.types.test_set_storage_location._deserialize_json(
                 data["storageLocation"]
             )
         )
@@ -98,7 +98,7 @@ def deserialize_json(data: dict) -> TestSetImportResourceSpecification:
         import capo_lex_models_v2.types.test_set_import_input_location
 
         out["import_input_location"] = (
-            capo_lex_models_v2.types.test_set_import_input_location.deserialize_json(
+            capo_lex_models_v2.types.test_set_import_input_location._deserialize_json(
                 data["importInputLocation"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> TestSetImportResourceSpecification:
     if data.get("modality") is not None:
         import capo_lex_models_v2.types.test_set_modality
 
-        out["modality"] = capo_lex_models_v2.types.test_set_modality.deserialize_json(
+        out["modality"] = capo_lex_models_v2.types.test_set_modality._deserialize_json(
             data["modality"]
         )
     else:
@@ -121,7 +121,7 @@ def deserialize_json(data: dict) -> TestSetImportResourceSpecification:
     if data.get("testSetTags") is not None:
         import capo_lex_models_v2.types.tag_map
 
-        out["test_set_tags"] = capo_lex_models_v2.types.tag_map.deserialize_json(
+        out["test_set_tags"] = capo_lex_models_v2.types.tag_map._deserialize_json(
             data["testSetTags"]
         )
     return out

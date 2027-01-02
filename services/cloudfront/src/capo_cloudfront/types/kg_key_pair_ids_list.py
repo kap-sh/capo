@@ -11,19 +11,19 @@ KGKeyPairIdsList: TypeAlias = list["capo_cloudfront.types.kg_key_pair_ids.KGKeyP
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> KGKeyPairIdsList:
+def _deserialize_xml(el: Element) -> KGKeyPairIdsList:
     import capo_cloudfront.types.kg_key_pair_ids
 
     out: KGKeyPairIdsList = []
     for child in el.findall("KeyGroup"):
-        out.append(capo_cloudfront.types.kg_key_pair_ids.deserialize_xml(child))
+        out.append(capo_cloudfront.types.kg_key_pair_ids._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> KGKeyPairIdsList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> KGKeyPairIdsList:
     import capo_cloudfront.types.kg_key_pair_ids
 
     out: KGKeyPairIdsList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.kg_key_pair_ids.deserialize_xml(child))
+        out.append(capo_cloudfront.types.kg_key_pair_ids._deserialize_xml(child))
     return out

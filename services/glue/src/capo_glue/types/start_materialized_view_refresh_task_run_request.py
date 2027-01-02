@@ -22,7 +22,7 @@ class StartMaterializedViewRefreshTaskRunRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMaterializedViewRefreshTaskRunRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartMaterializedViewRefreshTaskRunRequest) -> dict:
     out: dict = {}
     out["CatalogId"] = value["catalog_id"]
     out["DatabaseName"] = value["database_name"]

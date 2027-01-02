@@ -17,14 +17,14 @@ class DisplayContent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisplayContent) -> dict:
+def _serialize_json(value: DisplayContent) -> dict:
     out: dict = {}
     out["title"] = value["title"]
     out["body"] = value["body"]
     return out
 
 
-def deserialize_json(data: dict) -> DisplayContent:
+def _deserialize_json(data: dict) -> DisplayContent:
     out: DisplayContent = {}  # type: ignore[typeddict-item]
     if data.get("title") is not None:
         out["title"] = data["title"]

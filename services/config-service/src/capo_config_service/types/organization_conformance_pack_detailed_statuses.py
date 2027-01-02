@@ -11,7 +11,9 @@ OrganizationConformancePackDetailedStatuses: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> OrganizationConformancePackDetailedStatuses:
+def _deserialize_aws_json_1_1(
+    data: list,
+) -> OrganizationConformancePackDetailedStatuses:
     import capo_config_service.types.organization_conformance_pack_detailed_status
 
     out: OrganizationConformancePackDetailedStatuses = []
@@ -19,7 +21,7 @@ def deserialize_aws_json_1_1(data: list) -> OrganizationConformancePackDetailedS
         if item is None:
             continue
         out.append(
-            capo_config_service.types.organization_conformance_pack_detailed_status.deserialize_aws_json_1_1(
+            capo_config_service.types.organization_conformance_pack_detailed_status._deserialize_aws_json_1_1(
                 item
             )
         )

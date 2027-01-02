@@ -19,7 +19,7 @@ class DescribeGlobalTableSettingsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeGlobalTableSettingsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeGlobalTableSettingsOutput:
     out: DescribeGlobalTableSettingsOutput = {}  # type: ignore[typeddict-item]
     if data.get("GlobalTableName") is not None:
         out["global_table_name"] = data["GlobalTableName"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeGlobalTableSettingsOutput:
         import capo_dynamodb.types.replica_settings_description_list
 
         out["replica_settings"] = (
-            capo_dynamodb.types.replica_settings_description_list.deserialize_aws_json_1_0(
+            capo_dynamodb.types.replica_settings_description_list._deserialize_aws_json_1_0(
                 data["ReplicaSettings"]
             )
         )

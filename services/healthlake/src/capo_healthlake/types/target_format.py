@@ -6,5 +6,5 @@ TargetFormat: TypeAlias = Literal["FHIR_R4",]
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: str) -> TargetFormat:
+def _deserialize_aws_json_1_0(data: str) -> TargetFormat:
     return cast(TargetFormat, data)

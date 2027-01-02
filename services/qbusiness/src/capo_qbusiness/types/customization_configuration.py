@@ -23,7 +23,7 @@ class CustomizationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomizationConfiguration) -> dict:
+def _serialize_json(value: CustomizationConfiguration) -> dict:
     out: dict = {}
     if "custom_css_url" in value:
         out["customCSSUrl"] = value["custom_css_url"]
@@ -36,7 +36,7 @@ def serialize_json(value: CustomizationConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CustomizationConfiguration:
+def _deserialize_json(data: dict) -> CustomizationConfiguration:
     out: CustomizationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("customCSSUrl") is not None:
         out["custom_css_url"] = data["customCSSUrl"]

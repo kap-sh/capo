@@ -25,7 +25,7 @@ class AcceptPrimaryEmailUpdateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AcceptPrimaryEmailUpdateRequest) -> dict:
+def _serialize_json(value: AcceptPrimaryEmailUpdateRequest) -> dict:
     out: dict = {}
     if "account_id" in value:
         out["AccountId"] = value["account_id"]
@@ -36,7 +36,7 @@ def serialize_json(value: AcceptPrimaryEmailUpdateRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: AcceptPrimaryEmailUpdateRequest) -> dict[str, Any]:
+def _redact_sensitive(value: AcceptPrimaryEmailUpdateRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "primary_email" in value:
         out["primary_email"] = "*** Sensitive Data Redacted ***"

@@ -11,7 +11,7 @@ ZonalShiftsInResource: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ZonalShiftsInResource:
+def _deserialize_json(data: list) -> ZonalShiftsInResource:
     import capo_arc_zonal_shift.types.zonal_shift_in_resource
 
     out: ZonalShiftsInResource = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> ZonalShiftsInResource:
         if item is None:
             continue
         out.append(
-            capo_arc_zonal_shift.types.zonal_shift_in_resource.deserialize_json(item)
+            capo_arc_zonal_shift.types.zonal_shift_in_resource._deserialize_json(item)
         )
     return out

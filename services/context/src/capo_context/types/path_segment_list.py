@@ -9,21 +9,21 @@ PathSegmentList: TypeAlias = list["capo_context.types.path_segment.PathSegment"]
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PathSegmentList) -> list:
+def _serialize_cbor(value: PathSegmentList) -> list:
     import capo_context.types.path_segment
 
     out: list = []
     for item in value:
-        out.append(capo_context.types.path_segment.serialize_cbor(item))
+        out.append(capo_context.types.path_segment._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> PathSegmentList:
+def _deserialize_cbor(data: list) -> PathSegmentList:
     import capo_context.types.path_segment
 
     out: PathSegmentList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.path_segment.deserialize_cbor(item))
+        out.append(capo_context.types.path_segment._deserialize_cbor(item))
     return out

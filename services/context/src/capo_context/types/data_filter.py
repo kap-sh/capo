@@ -14,21 +14,23 @@ class DataFilter(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DataFilter) -> dict:
+def _serialize_cbor(value: DataFilter) -> dict:
     out: dict = {}
     if "filters" in value:
         import capo_context.types.filter_list
 
-        out["filters"] = capo_context.types.filter_list.serialize_cbor(value["filters"])
+        out["filters"] = capo_context.types.filter_list._serialize_cbor(
+            value["filters"]
+        )
     return out
 
 
-def deserialize_cbor(data: dict) -> DataFilter:
+def _deserialize_cbor(data: dict) -> DataFilter:
     out: DataFilter = {}  # type: ignore[typeddict-item]
     if data.get("filters") is not None:
         import capo_context.types.filter_list
 
-        out["filters"] = capo_context.types.filter_list.deserialize_cbor(
+        out["filters"] = capo_context.types.filter_list._deserialize_cbor(
             data["filters"]
         )
     return out

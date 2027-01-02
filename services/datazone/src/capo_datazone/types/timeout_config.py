@@ -9,14 +9,14 @@ class TimeoutConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TimeoutConfig) -> dict:
+def _serialize_json(value: TimeoutConfig) -> dict:
     out: dict = {}
     if "run_timeout_in_minutes" in value:
         out["runTimeoutInMinutes"] = value["run_timeout_in_minutes"]
     return out
 
 
-def deserialize_json(data: dict) -> TimeoutConfig:
+def _deserialize_json(data: dict) -> TimeoutConfig:
     out: TimeoutConfig = {}  # type: ignore[typeddict-item]
     if data.get("runTimeoutInMinutes") is not None:
         out["run_timeout_in_minutes"] = data["runTimeoutInMinutes"]

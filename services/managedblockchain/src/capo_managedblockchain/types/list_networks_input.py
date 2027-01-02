@@ -30,6 +30,6 @@ class ListNetworksInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListNetworksInput) -> dict:
+def _serialize_json(value: ListNetworksInput) -> dict:
     out: dict = {}
     return out

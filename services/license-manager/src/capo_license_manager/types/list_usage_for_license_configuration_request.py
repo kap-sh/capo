@@ -22,7 +22,7 @@ class ListUsageForLicenseConfigurationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListUsageForLicenseConfigurationRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListUsageForLicenseConfigurationRequest) -> dict:
     out: dict = {}
     out["LicenseConfigurationArn"] = value["license_configuration_arn"]
     if "max_results" in value:
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: ListUsageForLicenseConfigurationRequest) -> di
     if "filters" in value:
         import capo_license_manager.types.filters
 
-        out["Filters"] = capo_license_manager.types.filters.serialize_aws_json_1_1(
+        out["Filters"] = capo_license_manager.types.filters._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

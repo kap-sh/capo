@@ -46,7 +46,7 @@ class ResourceIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourceIdentifier) -> dict:
+def _serialize_json(value: ResourceIdentifier) -> dict:
     out: dict = {}
     if "device_certificate_id" in value:
         out["deviceCertificateId"] = value["device_certificate_id"]
@@ -60,7 +60,7 @@ def serialize_json(value: ResourceIdentifier) -> dict:
         import capo_iot.types.policy_version_identifier
 
         out["policyVersionIdentifier"] = (
-            capo_iot.types.policy_version_identifier.serialize_json(
+            capo_iot.types.policy_version_identifier._serialize_json(
                 value["policy_version_identifier"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: ResourceIdentifier) -> dict:
         import capo_iot.types.issuer_certificate_identifier
 
         out["issuerCertificateIdentifier"] = (
-            capo_iot.types.issuer_certificate_identifier.serialize_json(
+            capo_iot.types.issuer_certificate_identifier._serialize_json(
                 value["issuer_certificate_identifier"]
             )
         )
@@ -83,7 +83,7 @@ def serialize_json(value: ResourceIdentifier) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ResourceIdentifier:
+def _deserialize_json(data: dict) -> ResourceIdentifier:
     out: ResourceIdentifier = {}  # type: ignore[typeddict-item]
     if data.get("deviceCertificateId") is not None:
         out["device_certificate_id"] = data["deviceCertificateId"]
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> ResourceIdentifier:
         import capo_iot.types.policy_version_identifier
 
         out["policy_version_identifier"] = (
-            capo_iot.types.policy_version_identifier.deserialize_json(
+            capo_iot.types.policy_version_identifier._deserialize_json(
                 data["policyVersionIdentifier"]
             )
         )
@@ -111,7 +111,7 @@ def deserialize_json(data: dict) -> ResourceIdentifier:
         import capo_iot.types.issuer_certificate_identifier
 
         out["issuer_certificate_identifier"] = (
-            capo_iot.types.issuer_certificate_identifier.deserialize_json(
+            capo_iot.types.issuer_certificate_identifier._deserialize_json(
                 data["issuerCertificateIdentifier"]
             )
         )

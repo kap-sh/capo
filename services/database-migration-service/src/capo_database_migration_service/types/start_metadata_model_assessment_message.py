@@ -17,7 +17,7 @@ class StartMetadataModelAssessmentMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMetadataModelAssessmentMessage) -> dict:
+def _serialize_aws_json_1_1(value: StartMetadataModelAssessmentMessage) -> dict:
     out: dict = {}
     out["MigrationProjectIdentifier"] = value["migration_project_identifier"]
     out["SelectionRules"] = value["selection_rules"]

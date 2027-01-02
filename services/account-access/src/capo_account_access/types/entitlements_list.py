@@ -11,7 +11,7 @@ EntitlementsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EntitlementsList:
+def _deserialize_json(data: list) -> EntitlementsList:
     import capo_account_access.types.entitlements_list_member
 
     out: EntitlementsList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EntitlementsList:
         if item is None:
             continue
         out.append(
-            capo_account_access.types.entitlements_list_member.deserialize_json(item)
+            capo_account_access.types.entitlements_list_member._deserialize_json(item)
         )
     return out

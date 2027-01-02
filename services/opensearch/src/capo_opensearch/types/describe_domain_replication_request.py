@@ -13,6 +13,6 @@ class DescribeDomainReplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeDomainReplicationRequest) -> dict:
+def _serialize_json(value: DescribeDomainReplicationRequest) -> dict:
     out: dict = {}
     return out

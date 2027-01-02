@@ -21,14 +21,14 @@ class GetSnapshotBlockPublicAccessStateResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetSnapshotBlockPublicAccessStateResult:
+def _deserialize_ec2_query(el: Element) -> GetSnapshotBlockPublicAccessStateResult:
     out: GetSnapshotBlockPublicAccessStateResult = {}  # type: ignore[typeddict-item]
     child_state = el.find("state")
     if child_state is not None:
         import capo_ec2.types.snapshot_block_public_access_state
 
         out["state"] = (
-            capo_ec2.types.snapshot_block_public_access_state.deserialize_ec2_query(
+            capo_ec2.types.snapshot_block_public_access_state._deserialize_ec2_query(
                 child_state
             )
         )
@@ -36,7 +36,7 @@ def deserialize_ec2_query(el: Element) -> GetSnapshotBlockPublicAccessStateResul
     if child_managed_by is not None:
         import capo_ec2.types.managed_by
 
-        out["managed_by"] = capo_ec2.types.managed_by.deserialize_ec2_query(
+        out["managed_by"] = capo_ec2.types.managed_by._deserialize_ec2_query(
             child_managed_by
         )
     return out

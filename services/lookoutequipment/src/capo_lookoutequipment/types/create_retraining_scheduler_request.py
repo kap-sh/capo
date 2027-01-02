@@ -35,14 +35,14 @@ class CreateRetrainingSchedulerRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateRetrainingSchedulerRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateRetrainingSchedulerRequest) -> dict:
     out: dict = {}
     out["ModelName"] = value["model_name"]
     if "retraining_start_date" in value:
         import capo_lookoutequipment.types.timestamp
 
         out["RetrainingStartDate"] = (
-            capo_lookoutequipment.types.timestamp.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.timestamp._serialize_aws_json_1_0(
                 value["retraining_start_date"]
             )
         )
@@ -52,7 +52,7 @@ def serialize_aws_json_1_0(value: CreateRetrainingSchedulerRequest) -> dict:
         import capo_lookoutequipment.types.model_promote_mode
 
         out["PromoteMode"] = (
-            capo_lookoutequipment.types.model_promote_mode.serialize_aws_json_1_0(
+            capo_lookoutequipment.types.model_promote_mode._serialize_aws_json_1_0(
                 value["promote_mode"]
             )
         )

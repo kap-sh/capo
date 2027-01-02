@@ -16,13 +16,13 @@ class CreateUserPoolResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateUserPoolResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateUserPoolResponse:
     out: CreateUserPoolResponse = {}  # type: ignore[typeddict-item]
     if data.get("UserPool") is not None:
         import capo_cognito_identity_provider.types.user_pool_type
 
         out["user_pool"] = (
-            capo_cognito_identity_provider.types.user_pool_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.user_pool_type._deserialize_aws_json_1_1(
                 data["UserPool"]
             )
         )

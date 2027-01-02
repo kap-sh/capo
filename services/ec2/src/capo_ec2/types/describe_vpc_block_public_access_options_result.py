@@ -18,14 +18,14 @@ class DescribeVpcBlockPublicAccessOptionsResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeVpcBlockPublicAccessOptionsResult:
+def _deserialize_ec2_query(el: Element) -> DescribeVpcBlockPublicAccessOptionsResult:
     out: DescribeVpcBlockPublicAccessOptionsResult = {}  # type: ignore[typeddict-item]
     child_vpc_block_public_access_options = el.find("vpcBlockPublicAccessOptions")
     if child_vpc_block_public_access_options is not None:
         import capo_ec2.types.vpc_block_public_access_options
 
         out["vpc_block_public_access_options"] = (
-            capo_ec2.types.vpc_block_public_access_options.deserialize_ec2_query(
+            capo_ec2.types.vpc_block_public_access_options._deserialize_ec2_query(
                 child_vpc_block_public_access_options
             )
         )

@@ -19,7 +19,7 @@ class SemanticEntityType(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SemanticEntityType) -> dict:
+def _serialize_json(value: SemanticEntityType) -> dict:
     out: dict = {}
     if "type_name" in value:
         out["TypeName"] = value["type_name"]
@@ -28,13 +28,13 @@ def serialize_json(value: SemanticEntityType) -> dict:
     if "type_parameters" in value:
         import capo_quicksight.types.type_parameters
 
-        out["TypeParameters"] = capo_quicksight.types.type_parameters.serialize_json(
+        out["TypeParameters"] = capo_quicksight.types.type_parameters._serialize_json(
             value["type_parameters"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SemanticEntityType:
+def _deserialize_json(data: dict) -> SemanticEntityType:
     out: SemanticEntityType = {}  # type: ignore[typeddict-item]
     if data.get("TypeName") is not None:
         out["type_name"] = data["TypeName"]
@@ -43,7 +43,9 @@ def deserialize_json(data: dict) -> SemanticEntityType:
     if data.get("TypeParameters") is not None:
         import capo_quicksight.types.type_parameters
 
-        out["type_parameters"] = capo_quicksight.types.type_parameters.deserialize_json(
-            data["TypeParameters"]
+        out["type_parameters"] = (
+            capo_quicksight.types.type_parameters._deserialize_json(
+                data["TypeParameters"]
+            )
         )
     return out

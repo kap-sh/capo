@@ -112,7 +112,7 @@ def build_request(
 
     root = Element("TagResourceRequest")
     if "tags" in input_:
-        capo_s3_control.types.tag_list.serialize_xml(input_["tags"], root, "Tags")
+        capo_s3_control.types.tag_list._serialize_xml(input_["tags"], root, "Tags")
     body: bytes | None = tostring(root)
     headers["content-type"] = "application/xml"
     signer = (

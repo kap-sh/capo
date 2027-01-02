@@ -11,12 +11,12 @@ BatchRevokeSessionErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> BatchRevokeSessionErrorList:
+def _deserialize_json(data: list) -> BatchRevokeSessionErrorList:
     import capo_signin.types.batch_revoke_session_error
 
     out: BatchRevokeSessionErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_signin.types.batch_revoke_session_error.deserialize_json(item))
+        out.append(capo_signin.types.batch_revoke_session_error._deserialize_json(item))
     return out

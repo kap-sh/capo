@@ -15,9 +15,9 @@ SloWeekDay: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: SloWeekDay) -> str:
+def _serialize_cbor(value: SloWeekDay) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> SloWeekDay:
+def _deserialize_cbor(data: str) -> SloWeekDay:
     return cast(SloWeekDay, data)

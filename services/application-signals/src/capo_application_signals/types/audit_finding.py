@@ -31,13 +31,13 @@ class AuditFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AuditFinding:
+def _deserialize_json(data: dict) -> AuditFinding:
     out: AuditFinding = {}  # type: ignore[typeddict-item]
     if data.get("KeyAttributes") is not None:
         import capo_application_signals.types.attributes
 
         out["key_attributes"] = (
-            capo_application_signals.types.attributes.deserialize_json(
+            capo_application_signals.types.attributes._deserialize_json(
                 data["KeyAttributes"]
             )
         )
@@ -47,7 +47,7 @@ def deserialize_json(data: dict) -> AuditFinding:
         import capo_application_signals.types.auditor_results
 
         out["auditor_results"] = (
-            capo_application_signals.types.auditor_results.deserialize_json(
+            capo_application_signals.types.auditor_results._deserialize_json(
                 data["AuditorResults"]
             )
         )
@@ -57,7 +57,7 @@ def deserialize_json(data: dict) -> AuditFinding:
         import capo_application_signals.types.metric_graph
 
         out["metric_graph"] = (
-            capo_application_signals.types.metric_graph.deserialize_json(
+            capo_application_signals.types.metric_graph._deserialize_json(
                 data["MetricGraph"]
             )
         )
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> AuditFinding:
         import capo_application_signals.types.dependency_graph
 
         out["dependency_graph"] = (
-            capo_application_signals.types.dependency_graph.deserialize_json(
+            capo_application_signals.types.dependency_graph._deserialize_json(
                 data["DependencyGraph"]
             )
         )

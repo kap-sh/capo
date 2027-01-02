@@ -19,7 +19,7 @@ class AgreementApprovalPurchaseOrder(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AgreementApprovalPurchaseOrder) -> dict:
+def _serialize_aws_json_1_0(value: AgreementApprovalPurchaseOrder) -> dict:
     out: dict = {}
     out["chargeId"] = value["charge_id"]
     if "purchase_order_reference" in value:
@@ -27,7 +27,7 @@ def serialize_aws_json_1_0(value: AgreementApprovalPurchaseOrder) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPurchaseOrder:
+def _deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPurchaseOrder:
     out: AgreementApprovalPurchaseOrder = {}  # type: ignore[typeddict-item]
     if data.get("chargeId") is not None:
         out["charge_id"] = data["chargeId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> AgreementApprovalPurchaseOrder:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AgreementApprovalPurchaseOrder) -> dict:
+def _serialize_cbor(value: AgreementApprovalPurchaseOrder) -> dict:
     out: dict = {}
     out["chargeId"] = value["charge_id"]
     if "purchase_order_reference" in value:
@@ -47,7 +47,7 @@ def serialize_cbor(value: AgreementApprovalPurchaseOrder) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> AgreementApprovalPurchaseOrder:
+def _deserialize_cbor(data: dict) -> AgreementApprovalPurchaseOrder:
     out: AgreementApprovalPurchaseOrder = {}  # type: ignore[typeddict-item]
     if data.get("chargeId") is not None:
         out["charge_id"] = data["chargeId"]

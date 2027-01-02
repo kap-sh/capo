@@ -21,13 +21,13 @@ class AwsOpportunityProject(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityProject:
+def _deserialize_aws_json_1_0(data: dict) -> AwsOpportunityProject:
     out: AwsOpportunityProject = {}  # type: ignore[typeddict-item]
     if data.get("ExpectedCustomerSpend") is not None:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_customer_spend_list._deserialize_aws_json_1_0(
                 data["ExpectedCustomerSpend"]
             )
         )
@@ -35,20 +35,20 @@ def deserialize_aws_json_1_0(data: dict) -> AwsOpportunityProject:
         import capo_partnercentral_selling.types.aws_partition
 
         out["aws_partition"] = (
-            capo_partnercentral_selling.types.aws_partition.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_partition._deserialize_aws_json_1_0(
                 data["AwsPartition"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AwsOpportunityProject) -> dict[str, Any]:
+def _redact_sensitive(value: AwsOpportunityProject) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expected_customer_spend" in value:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.redact_sensitive(
+            capo_partnercentral_selling.types.expected_customer_spend_list._redact_sensitive(
                 value["expected_customer_spend"]
             )
         )

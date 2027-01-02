@@ -25,7 +25,7 @@ class GeoProximityLocation(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: GeoProximityLocation, parent: Element, tag: str) -> None:
+def _serialize_xml(value: GeoProximityLocation, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     if "aws_region" in value:
         SubElement(el, "AWSRegion").text = str(value["aws_region"])
@@ -34,14 +34,14 @@ def serialize_xml(value: GeoProximityLocation, parent: Element, tag: str) -> Non
     if "coordinates" in value:
         import capo_route_53.types.coordinates
 
-        capo_route_53.types.coordinates.serialize_xml(
+        capo_route_53.types.coordinates._serialize_xml(
             value["coordinates"], el, "Coordinates"
         )
     if "bias" in value:
         SubElement(el, "Bias").text = str(value["bias"])
 
 
-def deserialize_xml(el: Element) -> GeoProximityLocation:
+def _deserialize_xml(el: Element) -> GeoProximityLocation:
     out: GeoProximityLocation = {}  # type: ignore[typeddict-item]
     child_aws_region = el.find("AWSRegion")
     if child_aws_region is not None:
@@ -53,7 +53,7 @@ def deserialize_xml(el: Element) -> GeoProximityLocation:
     if child_coordinates is not None:
         import capo_route_53.types.coordinates
 
-        out["coordinates"] = capo_route_53.types.coordinates.deserialize_xml(
+        out["coordinates"] = capo_route_53.types.coordinates._deserialize_xml(
             child_coordinates
         )
     child_bias = el.find("Bias")

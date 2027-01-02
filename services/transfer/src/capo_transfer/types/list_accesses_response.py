@@ -20,7 +20,7 @@ class ListAccessesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListAccessesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListAccessesResponse:
     out: ListAccessesResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(data: dict) -> ListAccessesResponse:
     if data.get("Accesses") is not None:
         import capo_transfer.types.listed_accesses
 
-        out["accesses"] = capo_transfer.types.listed_accesses.deserialize_aws_json_1_1(
+        out["accesses"] = capo_transfer.types.listed_accesses._deserialize_aws_json_1_1(
             data["Accesses"]
         )
     else:

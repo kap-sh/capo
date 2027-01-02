@@ -16,13 +16,13 @@ class GetRepositoryOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRepositoryOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetRepositoryOutput:
     out: GetRepositoryOutput = {}  # type: ignore[typeddict-item]
     if data.get("repositoryMetadata") is not None:
         import capo_codecommit.types.repository_metadata
 
         out["repository_metadata"] = (
-            capo_codecommit.types.repository_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_metadata._deserialize_aws_json_1_1(
                 data["repositoryMetadata"]
             )
         )

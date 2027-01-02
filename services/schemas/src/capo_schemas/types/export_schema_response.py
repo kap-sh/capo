@@ -17,7 +17,7 @@ class ExportSchemaResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExportSchemaResponse:
+def _deserialize_json(data: dict) -> ExportSchemaResponse:
     out: ExportSchemaResponse = {}  # type: ignore[typeddict-item]
     if data.get("Content") is not None:
         out["content"] = data["Content"]

@@ -16,7 +16,7 @@ class AzureTelemetrySourceConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AzureTelemetrySourceConfigurationInput) -> dict:
+def _serialize_json(value: AzureTelemetrySourceConfigurationInput) -> dict:
     out: dict = {}
     out["AwsConfigConnectorArn"] = value["aws_config_connector_arn"]
     return out

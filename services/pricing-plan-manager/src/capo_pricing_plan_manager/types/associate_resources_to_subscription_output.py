@@ -18,13 +18,13 @@ class AssociateResourcesToSubscriptionOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateResourcesToSubscriptionOutput:
+def _deserialize_json(data: dict) -> AssociateResourcesToSubscriptionOutput:
     out: AssociateResourcesToSubscriptionOutput = {}  # type: ignore[typeddict-item]
     if data.get("subscription") is not None:
         import capo_pricing_plan_manager.types.subscription
 
         out["subscription"] = (
-            capo_pricing_plan_manager.types.subscription.deserialize_json(
+            capo_pricing_plan_manager.types.subscription._deserialize_json(
                 data["subscription"]
             )
         )

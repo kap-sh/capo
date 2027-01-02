@@ -23,13 +23,13 @@ class UpdateBackendStorageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBackendStorageRequest) -> dict:
+def _serialize_json(value: UpdateBackendStorageRequest) -> dict:
     out: dict = {}
     if "resource_config" in value:
         import capo_amplifybackend.types.update_backend_storage_resource_config
 
         out["resourceConfig"] = (
-            capo_amplifybackend.types.update_backend_storage_resource_config.serialize_json(
+            capo_amplifybackend.types.update_backend_storage_resource_config._serialize_json(
                 value["resource_config"]
             )
         )

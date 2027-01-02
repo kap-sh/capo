@@ -74,7 +74,7 @@ class Workload:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkload")
         )
         input_: capo_launch_wizard.types.get_workload_input.GetWorkloadInput = {
@@ -129,7 +129,7 @@ class Workload:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkloads")
         )
         input_: capo_launch_wizard.types.list_workloads_input.ListWorkloadsInput = {}
@@ -189,7 +189,7 @@ class AsyncWorkload:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetWorkload")
         )
         input_: capo_launch_wizard.types.get_workload_input.GetWorkloadInput = {
@@ -245,7 +245,7 @@ class AsyncWorkload:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListWorkloads")
         )
         input_: capo_launch_wizard.types.list_workloads_input.ListWorkloadsInput = {}

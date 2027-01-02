@@ -9,9 +9,9 @@ TargetValues: TypeAlias = list["capo_ssm.types.target_value.TargetValue"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TargetValues) -> list:
+def _serialize_aws_json_1_1(value: TargetValues) -> list:
     return list(value)
 
 
-def deserialize_aws_json_1_1(data: list) -> TargetValues:
+def _deserialize_aws_json_1_1(data: list) -> TargetValues:
     return [item for item in data if item is not None]

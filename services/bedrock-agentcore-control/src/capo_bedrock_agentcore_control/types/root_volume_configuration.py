@@ -32,12 +32,12 @@ class RootVolumeConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RootVolumeConfiguration) -> dict:
+def _serialize_json(value: RootVolumeConfiguration) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore_control.types.ebs_volume_type
 
     out["volumeType"] = (
-        capo_bedrock_agentcore_control.types.ebs_volume_type.serialize_json(
+        capo_bedrock_agentcore_control.types.ebs_volume_type._serialize_json(
             value.get("volume_type", "gp3")
         )
     )
@@ -54,13 +54,13 @@ def serialize_json(value: RootVolumeConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RootVolumeConfiguration:
+def _deserialize_json(data: dict) -> RootVolumeConfiguration:
     out: RootVolumeConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("volumeType") is not None:
         import capo_bedrock_agentcore_control.types.ebs_volume_type
 
         out["volume_type"] = (
-            capo_bedrock_agentcore_control.types.ebs_volume_type.deserialize_json(
+            capo_bedrock_agentcore_control.types.ebs_volume_type._deserialize_json(
                 data["volumeType"]
             )
         )

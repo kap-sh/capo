@@ -28,7 +28,7 @@ AuthorizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthorizationConfig) -> dict:
+def _serialize_json(value: AuthorizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"AuthorizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -36,12 +36,12 @@ def serialize_json(value: AuthorizationConfig) -> dict:
     elif "none" in value:
         import capo_apiportal.types.none
 
-        return {"none": capo_apiportal.types.none.serialize_json(value["none"])}
+        return {"none": capo_apiportal.types.none._serialize_json(value["none"])}
     elif "cognitoConfig" in value:
         import capo_apiportal.types.cognito_config
 
         return {
-            "cognitoConfig": capo_apiportal.types.cognito_config.serialize_json(
+            "cognitoConfig": capo_apiportal.types.cognito_config._serialize_json(
                 value["cognitoConfig"]
             )
         }
@@ -49,16 +49,16 @@ def serialize_json(value: AuthorizationConfig) -> dict:
         raise SerializationError("AuthorizationConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> AuthorizationConfig:
+def _deserialize_json(data: dict) -> AuthorizationConfig:
     if data.get("none") is not None:
         import capo_apiportal.types.none
 
-        return {"none": capo_apiportal.types.none.deserialize_json(data["none"])}
+        return {"none": capo_apiportal.types.none._deserialize_json(data["none"])}
     elif data.get("cognitoConfig") is not None:
         import capo_apiportal.types.cognito_config
 
         return {
-            "cognitoConfig": capo_apiportal.types.cognito_config.deserialize_json(
+            "cognitoConfig": capo_apiportal.types.cognito_config._deserialize_json(
                 data["cognitoConfig"]
             )
         }

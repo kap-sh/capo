@@ -38,7 +38,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_entity_aggregates_for_organization_response.DescribeEntityAggregatesForOrganizationResponse:
-    out: capo_health.types.describe_entity_aggregates_for_organization_response.DescribeEntityAggregatesForOrganizationResponse = capo_health.types.describe_entity_aggregates_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_entity_aggregates_for_organization_response.DescribeEntityAggregatesForOrganizationResponse = capo_health.types.describe_entity_aggregates_for_organization_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -47,7 +47,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_health.types.describe_entity_aggregates_for_organization_response.DescribeEntityAggregatesForOrganizationResponse:
-    out: capo_health.types.describe_entity_aggregates_for_organization_response.DescribeEntityAggregatesForOrganizationResponse = capo_health.types.describe_entity_aggregates_for_organization_response.deserialize_aws_json_1_1(
+    out: capo_health.types.describe_entity_aggregates_for_organization_response.DescribeEntityAggregatesForOrganizationResponse = capo_health.types.describe_entity_aggregates_for_organization_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -100,7 +100,7 @@ def build_request(
         "AWSHealth_20160804.DescribeEntityAggregatesForOrganization"
     )
     body: bytes | None = json.dumps(
-        capo_health.types.describe_entity_aggregates_for_organization_request.serialize_aws_json_1_1(
+        capo_health.types.describe_entity_aggregates_for_organization_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

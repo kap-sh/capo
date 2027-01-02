@@ -39,7 +39,7 @@ class CreateTrackerRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTrackerRequest) -> dict:
+def _serialize_json(value: CreateTrackerRequest) -> dict:
     out: dict = {}
     out["TrackerName"] = value["tracker_name"]
     if "pricing_plan" in value:
@@ -53,7 +53,7 @@ def serialize_json(value: CreateTrackerRequest) -> dict:
     if "tags" in value:
         import capo_location.types.tag_map
 
-        out["Tags"] = capo_location.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_location.types.tag_map._serialize_json(value["tags"])
     if "position_filtering" in value:
         out["PositionFiltering"] = value["position_filtering"]
     if "event_bridge_enabled" in value:

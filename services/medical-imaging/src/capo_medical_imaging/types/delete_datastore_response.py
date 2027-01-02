@@ -17,7 +17,7 @@ class DeleteDatastoreResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDatastoreResponse:
+def _deserialize_json(data: dict) -> DeleteDatastoreResponse:
     out: DeleteDatastoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("datastoreId") is not None:
         out["datastore_id"] = data["datastoreId"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> DeleteDatastoreResponse:
         import capo_medical_imaging.types.datastore_status
 
         out["datastore_status"] = (
-            capo_medical_imaging.types.datastore_status.deserialize_json(
+            capo_medical_imaging.types.datastore_status._deserialize_json(
                 data["datastoreStatus"]
             )
         )

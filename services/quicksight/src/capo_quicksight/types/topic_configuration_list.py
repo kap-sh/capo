@@ -11,21 +11,21 @@ TopicConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TopicConfigurationList) -> list:
+def _serialize_json(value: TopicConfigurationList) -> list:
     import capo_quicksight.types.topic_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.topic_configuration.serialize_json(item))
+        out.append(capo_quicksight.types.topic_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TopicConfigurationList:
+def _deserialize_json(data: list) -> TopicConfigurationList:
     import capo_quicksight.types.topic_configuration
 
     out: TopicConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.topic_configuration.deserialize_json(item))
+        out.append(capo_quicksight.types.topic_configuration._deserialize_json(item))
     return out

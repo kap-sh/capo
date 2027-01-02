@@ -14,12 +14,12 @@ class BatchStartViewerSessionRevocationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchStartViewerSessionRevocationRequest) -> dict:
+def _serialize_json(value: BatchStartViewerSessionRevocationRequest) -> dict:
     out: dict = {}
     import capo_ivs.types.batch_start_viewer_session_revocation_viewer_session_list
 
     out["viewerSessions"] = (
-        capo_ivs.types.batch_start_viewer_session_revocation_viewer_session_list.serialize_json(
+        capo_ivs.types.batch_start_viewer_session_revocation_viewer_session_list._serialize_json(
             value["viewer_sessions"]
         )
     )

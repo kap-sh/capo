@@ -25,6 +25,6 @@ class ListTablesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTablesRequest) -> dict:
+def _serialize_json(value: ListTablesRequest) -> dict:
     out: dict = {}
     return out

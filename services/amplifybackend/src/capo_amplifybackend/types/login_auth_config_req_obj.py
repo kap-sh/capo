@@ -24,7 +24,7 @@ class LoginAuthConfigReqObj(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LoginAuthConfigReqObj) -> dict:
+def _serialize_json(value: LoginAuthConfigReqObj) -> dict:
     out: dict = {}
     if "aws_cognito_identity_pool_id" in value:
         out["aws_cognito_identity_pool_id"] = value["aws_cognito_identity_pool_id"]
@@ -37,7 +37,7 @@ def serialize_json(value: LoginAuthConfigReqObj) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LoginAuthConfigReqObj:
+def _deserialize_json(data: dict) -> LoginAuthConfigReqObj:
     out: LoginAuthConfigReqObj = {}  # type: ignore[typeddict-item]
     if data.get("aws_cognito_identity_pool_id") is not None:
         out["aws_cognito_identity_pool_id"] = data["aws_cognito_identity_pool_id"]

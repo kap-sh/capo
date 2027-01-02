@@ -21,14 +21,16 @@ class CardValue(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CardValue) -> dict:
+def _serialize_json(value: CardValue) -> dict:
     out: dict = {}
     out["cardId"] = value["card_id"]
     out["value"] = value["value"]
     if "submission_mutation" in value:
         import capo_qapps.types.submission_mutation
 
-        out["submissionMutation"] = capo_qapps.types.submission_mutation.serialize_json(
-            value["submission_mutation"]
+        out["submissionMutation"] = (
+            capo_qapps.types.submission_mutation._serialize_json(
+                value["submission_mutation"]
+            )
         )
     return out

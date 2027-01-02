@@ -60,7 +60,7 @@ class CreateOpsItemRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateOpsItemRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateOpsItemRequest) -> dict:
     out: dict = {}
     out["Description"] = value["description"]
     if "ops_item_type" in value:
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: CreateOpsItemRequest) -> dict:
         import capo_ssm.types.ops_item_operational_data
 
         out["OperationalData"] = (
-            capo_ssm.types.ops_item_operational_data.serialize_aws_json_1_1(
+            capo_ssm.types.ops_item_operational_data._serialize_aws_json_1_1(
                 value["operational_data"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: CreateOpsItemRequest) -> dict:
         import capo_ssm.types.ops_item_notifications
 
         out["Notifications"] = (
-            capo_ssm.types.ops_item_notifications.serialize_aws_json_1_1(
+            capo_ssm.types.ops_item_notifications._serialize_aws_json_1_1(
                 value["notifications"]
             )
         )
@@ -87,7 +87,7 @@ def serialize_aws_json_1_1(value: CreateOpsItemRequest) -> dict:
         import capo_ssm.types.related_ops_items
 
         out["RelatedOpsItems"] = (
-            capo_ssm.types.related_ops_items.serialize_aws_json_1_1(
+            capo_ssm.types.related_ops_items._serialize_aws_json_1_1(
                 value["related_ops_items"]
             )
         )
@@ -96,7 +96,7 @@ def serialize_aws_json_1_1(value: CreateOpsItemRequest) -> dict:
     if "tags" in value:
         import capo_ssm.types.tag_list
 
-        out["Tags"] = capo_ssm.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_ssm.types.tag_list._serialize_aws_json_1_1(value["tags"])
     if "category" in value:
         out["Category"] = value["category"]
     if "severity" in value:
@@ -104,25 +104,25 @@ def serialize_aws_json_1_1(value: CreateOpsItemRequest) -> dict:
     if "actual_start_time" in value:
         import capo_ssm.types.date_time
 
-        out["ActualStartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["ActualStartTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["actual_start_time"]
         )
     if "actual_end_time" in value:
         import capo_ssm.types.date_time
 
-        out["ActualEndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["ActualEndTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["actual_end_time"]
         )
     if "planned_start_time" in value:
         import capo_ssm.types.date_time
 
-        out["PlannedStartTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["PlannedStartTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["planned_start_time"]
         )
     if "planned_end_time" in value:
         import capo_ssm.types.date_time
 
-        out["PlannedEndTime"] = capo_ssm.types.date_time.serialize_aws_json_1_1(
+        out["PlannedEndTime"] = capo_ssm.types.date_time._serialize_aws_json_1_1(
             value["planned_end_time"]
         )
     if "account_id" in value:

@@ -30,14 +30,14 @@ class DescribeRecoverySnapshotsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeRecoverySnapshotsRequest) -> dict:
+def _serialize_json(value: DescribeRecoverySnapshotsRequest) -> dict:
     out: dict = {}
     out["sourceServerID"] = value["source_server_id"]
     if "filters" in value:
         import capo_drs.types.describe_recovery_snapshots_request_filters
 
         out["filters"] = (
-            capo_drs.types.describe_recovery_snapshots_request_filters.serialize_json(
+            capo_drs.types.describe_recovery_snapshots_request_filters._serialize_json(
                 value["filters"]
             )
         )

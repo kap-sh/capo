@@ -48,20 +48,20 @@ class EcsTaskProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsTaskProperties) -> dict:
+def _serialize_json(value: EcsTaskProperties) -> dict:
     out: dict = {}
     if "containers" in value:
         import capo_batch.types.list_task_container_properties
 
         out["containers"] = (
-            capo_batch.types.list_task_container_properties.serialize_json(
+            capo_batch.types.list_task_container_properties._serialize_json(
                 value["containers"]
             )
         )
     if "ephemeral_storage" in value:
         import capo_batch.types.ephemeral_storage
 
-        out["ephemeralStorage"] = capo_batch.types.ephemeral_storage.serialize_json(
+        out["ephemeralStorage"] = capo_batch.types.ephemeral_storage._serialize_json(
             value["ephemeral_storage"]
         )
     if "execution_role_arn" in value:
@@ -78,20 +78,20 @@ def serialize_json(value: EcsTaskProperties) -> dict:
         import capo_batch.types.network_configuration
 
         out["networkConfiguration"] = (
-            capo_batch.types.network_configuration.serialize_json(
+            capo_batch.types.network_configuration._serialize_json(
                 value["network_configuration"]
             )
         )
     if "runtime_platform" in value:
         import capo_batch.types.runtime_platform
 
-        out["runtimePlatform"] = capo_batch.types.runtime_platform.serialize_json(
+        out["runtimePlatform"] = capo_batch.types.runtime_platform._serialize_json(
             value["runtime_platform"]
         )
     if "volumes" in value:
         import capo_batch.types.volumes
 
-        out["volumes"] = capo_batch.types.volumes.serialize_json(value["volumes"])
+        out["volumes"] = capo_batch.types.volumes._serialize_json(value["volumes"])
     if "enable_execute_command" in value:
         out["enableExecuteCommand"] = value["enable_execute_command"]
     if "network_mode" in value:
@@ -99,20 +99,20 @@ def serialize_json(value: EcsTaskProperties) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EcsTaskProperties:
+def _deserialize_json(data: dict) -> EcsTaskProperties:
     out: EcsTaskProperties = {}  # type: ignore[typeddict-item]
     if data.get("containers") is not None:
         import capo_batch.types.list_task_container_properties
 
         out["containers"] = (
-            capo_batch.types.list_task_container_properties.deserialize_json(
+            capo_batch.types.list_task_container_properties._deserialize_json(
                 data["containers"]
             )
         )
     if data.get("ephemeralStorage") is not None:
         import capo_batch.types.ephemeral_storage
 
-        out["ephemeral_storage"] = capo_batch.types.ephemeral_storage.deserialize_json(
+        out["ephemeral_storage"] = capo_batch.types.ephemeral_storage._deserialize_json(
             data["ephemeralStorage"]
         )
     if data.get("executionRoleArn") is not None:
@@ -129,20 +129,20 @@ def deserialize_json(data: dict) -> EcsTaskProperties:
         import capo_batch.types.network_configuration
 
         out["network_configuration"] = (
-            capo_batch.types.network_configuration.deserialize_json(
+            capo_batch.types.network_configuration._deserialize_json(
                 data["networkConfiguration"]
             )
         )
     if data.get("runtimePlatform") is not None:
         import capo_batch.types.runtime_platform
 
-        out["runtime_platform"] = capo_batch.types.runtime_platform.deserialize_json(
+        out["runtime_platform"] = capo_batch.types.runtime_platform._deserialize_json(
             data["runtimePlatform"]
         )
     if data.get("volumes") is not None:
         import capo_batch.types.volumes
 
-        out["volumes"] = capo_batch.types.volumes.deserialize_json(data["volumes"])
+        out["volumes"] = capo_batch.types.volumes._deserialize_json(data["volumes"])
     if data.get("enableExecuteCommand") is not None:
         out["enable_execute_command"] = data["enableExecuteCommand"]
     if data.get("networkMode") is not None:

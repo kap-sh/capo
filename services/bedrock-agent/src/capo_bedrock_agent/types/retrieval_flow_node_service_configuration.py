@@ -21,7 +21,7 @@ RetrievalFlowNodeServiceConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrievalFlowNodeServiceConfiguration) -> dict:
+def _serialize_json(value: RetrievalFlowNodeServiceConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RetrievalFlowNodeServiceConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -30,7 +30,7 @@ def serialize_json(value: RetrievalFlowNodeServiceConfiguration) -> dict:
         import capo_bedrock_agent.types.retrieval_flow_node_s3_configuration
 
         return {
-            "s3": capo_bedrock_agent.types.retrieval_flow_node_s3_configuration.serialize_json(
+            "s3": capo_bedrock_agent.types.retrieval_flow_node_s3_configuration._serialize_json(
                 value["s3"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: RetrievalFlowNodeServiceConfiguration) -> dict:
         )
 
 
-def deserialize_json(data: dict) -> RetrievalFlowNodeServiceConfiguration:
+def _deserialize_json(data: dict) -> RetrievalFlowNodeServiceConfiguration:
     if data.get("s3") is not None:
         import capo_bedrock_agent.types.retrieval_flow_node_s3_configuration
 
         return {
-            "s3": capo_bedrock_agent.types.retrieval_flow_node_s3_configuration.deserialize_json(
+            "s3": capo_bedrock_agent.types.retrieval_flow_node_s3_configuration._deserialize_json(
                 data["s3"]
             )
         }

@@ -17,7 +17,7 @@ class UnsupportedDocumentEncodingException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UnsupportedDocumentEncodingException_:
+def _deserialize_json(data: dict) -> UnsupportedDocumentEncodingException_:
     out: UnsupportedDocumentEncodingException_ = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]
@@ -47,7 +47,7 @@ class UnsupportedDocumentEncodingException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "UnsupportedDocumentEncodingException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

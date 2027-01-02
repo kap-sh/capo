@@ -20,7 +20,7 @@ class ToolOutputConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolOutputConfiguration) -> dict:
+def _serialize_json(value: ToolOutputConfiguration) -> dict:
     out: dict = {}
     if "output_variable_name_override" in value:
         out["outputVariableNameOverride"] = value["output_variable_name_override"]
@@ -29,7 +29,7 @@ def serialize_json(value: ToolOutputConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ToolOutputConfiguration:
+def _deserialize_json(data: dict) -> ToolOutputConfiguration:
     out: ToolOutputConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("outputVariableNameOverride") is not None:
         out["output_variable_name_override"] = data["outputVariableNameOverride"]

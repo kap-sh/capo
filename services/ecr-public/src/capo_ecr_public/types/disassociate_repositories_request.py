@@ -24,7 +24,7 @@ class DisassociateRepositoriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DisassociateRepositoriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DisassociateRepositoriesRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DisassociateRepositoriesRequest) -> dict:
     import capo_ecr_public.types.repository_type
 
     out["repositoryType"] = (
-        capo_ecr_public.types.repository_type.serialize_aws_json_1_1(
+        capo_ecr_public.types.repository_type._serialize_aws_json_1_1(
             value["repository_type"]
         )
     )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DisassociateRepositoriesRequest) -> dict:
     import capo_ecr_public.types.repository_type
 
     out["associatedRepositoryType"] = (
-        capo_ecr_public.types.repository_type.serialize_aws_json_1_1(
+        capo_ecr_public.types.repository_type._serialize_aws_json_1_1(
             value["associated_repository_type"]
         )
     )

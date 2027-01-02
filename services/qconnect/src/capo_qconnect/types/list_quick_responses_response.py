@@ -19,13 +19,13 @@ class ListQuickResponsesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListQuickResponsesResponse:
+def _deserialize_json(data: dict) -> ListQuickResponsesResponse:
     out: ListQuickResponsesResponse = {}  # type: ignore[typeddict-item]
     if data.get("quickResponseSummaries") is not None:
         import capo_qconnect.types.quick_response_summary_list
 
         out["quick_response_summaries"] = (
-            capo_qconnect.types.quick_response_summary_list.deserialize_json(
+            capo_qconnect.types.quick_response_summary_list._deserialize_json(
                 data["quickResponseSummaries"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_json(data: dict) -> ListQuickResponsesResponse:
     return out
 
 
-def redact_sensitive(value: ListQuickResponsesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListQuickResponsesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "quick_response_summaries" in value:
         import capo_qconnect.types.quick_response_summary_list
 
         out["quick_response_summaries"] = (
-            capo_qconnect.types.quick_response_summary_list.redact_sensitive(
+            capo_qconnect.types.quick_response_summary_list._redact_sensitive(
                 value["quick_response_summaries"]
             )
         )

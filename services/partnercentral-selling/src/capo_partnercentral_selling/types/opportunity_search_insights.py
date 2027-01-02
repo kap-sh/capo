@@ -21,13 +21,13 @@ class OpportunitySearchInsights(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchInsights:
+def _deserialize_aws_json_1_0(data: dict) -> OpportunitySearchInsights:
     out: OpportunitySearchInsights = {}  # type: ignore[typeddict-item]
     if data.get("EngagementScore") is not None:
         import capo_partnercentral_selling.types.search_engagement_score
 
         out["engagement_score"] = (
-            capo_partnercentral_selling.types.search_engagement_score.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.search_engagement_score._deserialize_aws_json_1_0(
                 data["EngagementScore"]
             )
         )
@@ -35,14 +35,14 @@ def deserialize_aws_json_1_0(data: dict) -> OpportunitySearchInsights:
         import capo_partnercentral_selling.types.opportunity_search_opportunity_quality
 
         out["opportunity_quality"] = (
-            capo_partnercentral_selling.types.opportunity_search_opportunity_quality.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.opportunity_search_opportunity_quality._deserialize_aws_json_1_0(
                 data["OpportunityQuality"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OpportunitySearchInsights) -> dict[str, Any]:
+def _redact_sensitive(value: OpportunitySearchInsights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "engagement_score" in value:
         out["engagement_score"] = "*** Sensitive Data Redacted ***"

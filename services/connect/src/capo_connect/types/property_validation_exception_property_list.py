@@ -11,7 +11,7 @@ PropertyValidationExceptionPropertyList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PropertyValidationExceptionPropertyList:
+def _deserialize_json(data: list) -> PropertyValidationExceptionPropertyList:
     import capo_connect.types.property_validation_exception_property
 
     out: PropertyValidationExceptionPropertyList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> PropertyValidationExceptionPropertyList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.property_validation_exception_property.deserialize_json(
+            capo_connect.types.property_validation_exception_property._deserialize_json(
                 item
             )
         )

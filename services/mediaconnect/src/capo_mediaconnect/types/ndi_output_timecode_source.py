@@ -9,9 +9,9 @@ NdiOutputTimecodeSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NdiOutputTimecodeSource) -> str:
+def _serialize_json(value: NdiOutputTimecodeSource) -> str:
     return value
 
 
-def deserialize_json(data: str) -> NdiOutputTimecodeSource:
+def _deserialize_json(data: str) -> NdiOutputTimecodeSource:
     return cast(NdiOutputTimecodeSource, data)

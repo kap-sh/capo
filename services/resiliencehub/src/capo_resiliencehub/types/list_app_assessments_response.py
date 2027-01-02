@@ -19,7 +19,7 @@ class ListAppAssessmentsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListAppAssessmentsResponse:
+def _deserialize_json(data: dict) -> ListAppAssessmentsResponse:
     out: ListAppAssessmentsResponse = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListAppAssessmentsResponse:
         import capo_resiliencehub.types.app_assessment_summary_list
 
         out["assessment_summaries"] = (
-            capo_resiliencehub.types.app_assessment_summary_list.deserialize_json(
+            capo_resiliencehub.types.app_assessment_summary_list._deserialize_json(
                 data["assessmentSummaries"]
             )
         )

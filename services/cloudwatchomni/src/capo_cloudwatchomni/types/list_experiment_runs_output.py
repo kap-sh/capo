@@ -19,13 +19,13 @@ class ListExperimentRunsOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListExperimentRunsOutput:
+def _deserialize_cbor(data: dict) -> ListExperimentRunsOutput:
     out: ListExperimentRunsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_cloudwatchomni.types.experiment_run_summary_list
 
         out["items"] = (
-            capo_cloudwatchomni.types.experiment_run_summary_list.deserialize_cbor(
+            capo_cloudwatchomni.types.experiment_run_summary_list._deserialize_cbor(
                 data["items"]
             )
         )
@@ -36,13 +36,13 @@ def deserialize_cbor(data: dict) -> ListExperimentRunsOutput:
     return out
 
 
-def redact_sensitive(value: ListExperimentRunsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: ListExperimentRunsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_cloudwatchomni.types.experiment_run_summary_list
 
         out["items"] = (
-            capo_cloudwatchomni.types.experiment_run_summary_list.redact_sensitive(
+            capo_cloudwatchomni.types.experiment_run_summary_list._redact_sensitive(
                 value["items"]
             )
         )

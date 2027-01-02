@@ -16,14 +16,14 @@ class BillingGroupProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillingGroupProperties) -> dict:
+def _serialize_json(value: BillingGroupProperties) -> dict:
     out: dict = {}
     if "billing_group_description" in value:
         out["billingGroupDescription"] = value["billing_group_description"]
     return out
 
 
-def deserialize_json(data: dict) -> BillingGroupProperties:
+def _deserialize_json(data: dict) -> BillingGroupProperties:
     out: BillingGroupProperties = {}  # type: ignore[typeddict-item]
     if data.get("billingGroupDescription") is not None:
         out["billing_group_description"] = data["billingGroupDescription"]

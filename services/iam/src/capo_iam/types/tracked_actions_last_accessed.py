@@ -13,19 +13,23 @@ TrackedActionsLastAccessed: TypeAlias = list[
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> TrackedActionsLastAccessed:
+def _deserialize_query(el: Element) -> TrackedActionsLastAccessed:
     import capo_iam.types.tracked_action_last_accessed
 
     out: TrackedActionsLastAccessed = []
     for child in el.findall("member"):
-        out.append(capo_iam.types.tracked_action_last_accessed.deserialize_query(child))
+        out.append(
+            capo_iam.types.tracked_action_last_accessed._deserialize_query(child)
+        )
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> TrackedActionsLastAccessed:
+def _deserialize_query_flat(parent: Element, tag: str) -> TrackedActionsLastAccessed:
     import capo_iam.types.tracked_action_last_accessed
 
     out: TrackedActionsLastAccessed = []
     for child in parent.findall(tag):
-        out.append(capo_iam.types.tracked_action_last_accessed.deserialize_query(child))
+        out.append(
+            capo_iam.types.tracked_action_last_accessed._deserialize_query(child)
+        )
     return out

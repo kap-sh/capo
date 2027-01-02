@@ -14,12 +14,12 @@ class DataProductItemAdditionalAttributes(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DataProductItemAdditionalAttributes:
+def _deserialize_json(data: dict) -> DataProductItemAdditionalAttributes:
     out: DataProductItemAdditionalAttributes = {}  # type: ignore[typeddict-item]
     if data.get("matchRationale") is not None:
         import capo_datazone.types.match_rationale
 
-        out["match_rationale"] = capo_datazone.types.match_rationale.deserialize_json(
+        out["match_rationale"] = capo_datazone.types.match_rationale._deserialize_json(
             data["matchRationale"]
         )
     return out

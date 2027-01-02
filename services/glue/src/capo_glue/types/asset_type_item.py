@@ -17,7 +17,7 @@ class AssetTypeItem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AssetTypeItem:
+def _deserialize_aws_json_1_1(data: dict) -> AssetTypeItem:
     out: AssetTypeItem = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]

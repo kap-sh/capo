@@ -21,7 +21,7 @@ class ReservedInstancesModificationResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ReservedInstancesModificationResult:
+def _deserialize_ec2_query(el: Element) -> ReservedInstancesModificationResult:
     out: ReservedInstancesModificationResult = {}  # type: ignore[typeddict-item]
     child_reserved_instances_id = el.find("reservedInstancesId")
     if child_reserved_instances_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> ReservedInstancesModificationResult:
         import capo_ec2.types.reserved_instances_configuration
 
         out["target_configuration"] = (
-            capo_ec2.types.reserved_instances_configuration.deserialize_ec2_query(
+            capo_ec2.types.reserved_instances_configuration._deserialize_ec2_query(
                 child_target_configuration
             )
         )

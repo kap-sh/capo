@@ -16,13 +16,13 @@ class BatchAssociateClientDeviceWithCoreDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchAssociateClientDeviceWithCoreDeviceResponse:
+def _deserialize_json(data: dict) -> BatchAssociateClientDeviceWithCoreDeviceResponse:
     out: BatchAssociateClientDeviceWithCoreDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("errorEntries") is not None:
         import capo_greengrassv2.types.associate_client_device_with_core_device_error_list
 
         out["error_entries"] = (
-            capo_greengrassv2.types.associate_client_device_with_core_device_error_list.deserialize_json(
+            capo_greengrassv2.types.associate_client_device_with_core_device_error_list._deserialize_json(
                 data["errorEntries"]
             )
         )

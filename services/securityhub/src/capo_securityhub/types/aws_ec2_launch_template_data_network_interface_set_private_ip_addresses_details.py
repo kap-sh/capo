@@ -21,7 +21,7 @@ class AwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesDetails(
 
 
 # --- restJson1 ser/de ---
-def serialize_json(
+def _serialize_json(
     value: AwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesDetails,
 ) -> dict:
     out: dict = {}
@@ -32,7 +32,7 @@ def serialize_json(
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> AwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesDetails:
     out: AwsEc2LaunchTemplateDataNetworkInterfaceSetPrivateIpAddressesDetails = {}  # type: ignore[typeddict-item]

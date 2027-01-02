@@ -11,7 +11,7 @@ CustomerSegmentList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> CustomerSegmentList:
+def _deserialize_cbor(data: list) -> CustomerSegmentList:
     import capo_partnercentral_marketing.types.customer_segment
 
     out: CustomerSegmentList = []
@@ -19,6 +19,6 @@ def deserialize_cbor(data: list) -> CustomerSegmentList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_marketing.types.customer_segment.deserialize_cbor(item)
+            capo_partnercentral_marketing.types.customer_segment._deserialize_cbor(item)
         )
     return out

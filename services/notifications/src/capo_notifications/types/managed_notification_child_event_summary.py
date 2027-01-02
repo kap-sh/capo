@@ -32,7 +32,7 @@ class ManagedNotificationChildEventSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ManagedNotificationChildEventSummary:
+def _deserialize_json(data: dict) -> ManagedNotificationChildEventSummary:
     out: ManagedNotificationChildEventSummary = {}  # type: ignore[typeddict-item]
     if data.get("schemaVersion") is not None:
         out["schema_version"] = data["schemaVersion"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ManagedNotificationChildEventSummary:
         import capo_notifications.types.managed_source_event_metadata_summary
 
         out["source_event_metadata"] = (
-            capo_notifications.types.managed_source_event_metadata_summary.deserialize_json(
+            capo_notifications.types.managed_source_event_metadata_summary._deserialize_json(
                 data["sourceEventMetadata"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> ManagedNotificationChildEventSummary:
         import capo_notifications.types.message_components_summary
 
         out["message_components"] = (
-            capo_notifications.types.message_components_summary.deserialize_json(
+            capo_notifications.types.message_components_summary._deserialize_json(
                 data["messageComponents"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> ManagedNotificationChildEventSummary:
         import capo_notifications.types.aggregation_detail
 
         out["aggregation_detail"] = (
-            capo_notifications.types.aggregation_detail.deserialize_json(
+            capo_notifications.types.aggregation_detail._deserialize_json(
                 data["aggregationDetail"]
             )
         )

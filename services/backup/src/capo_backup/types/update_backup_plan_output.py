@@ -30,7 +30,7 @@ class UpdateBackupPlanOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateBackupPlanOutput:
+def _deserialize_json(data: dict) -> UpdateBackupPlanOutput:
     out: UpdateBackupPlanOutput = {}  # type: ignore[typeddict-item]
     if data.get("BackupPlanId") is not None:
         out["backup_plan_id"] = data["BackupPlanId"]
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UpdateBackupPlanOutput:
     if data.get("CreationDate") is not None:
         import capo_backup.types.timestamp
 
-        out["creation_date"] = capo_backup.types.timestamp.deserialize_json(
+        out["creation_date"] = capo_backup.types.timestamp._deserialize_json(
             data["CreationDate"]
         )
     if data.get("VersionId") is not None:
@@ -48,14 +48,14 @@ def deserialize_json(data: dict) -> UpdateBackupPlanOutput:
         import capo_backup.types.advanced_backup_settings
 
         out["advanced_backup_settings"] = (
-            capo_backup.types.advanced_backup_settings.deserialize_json(
+            capo_backup.types.advanced_backup_settings._deserialize_json(
                 data["AdvancedBackupSettings"]
             )
         )
     if data.get("ScanSettings") is not None:
         import capo_backup.types.scan_settings
 
-        out["scan_settings"] = capo_backup.types.scan_settings.deserialize_json(
+        out["scan_settings"] = capo_backup.types.scan_settings._deserialize_json(
             data["ScanSettings"]
         )
     return out

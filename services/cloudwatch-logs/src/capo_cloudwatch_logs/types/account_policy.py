@@ -36,7 +36,7 @@ class AccountPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AccountPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> AccountPolicy:
     out: AccountPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:
         out["policy_name"] = data["policyName"]
@@ -48,14 +48,14 @@ def deserialize_aws_json_1_1(data: dict) -> AccountPolicy:
         import capo_cloudwatch_logs.types.policy_type
 
         out["policy_type"] = (
-            capo_cloudwatch_logs.types.policy_type.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.policy_type._deserialize_aws_json_1_1(
                 data["policyType"]
             )
         )
     if data.get("scope") is not None:
         import capo_cloudwatch_logs.types.scope
 
-        out["scope"] = capo_cloudwatch_logs.types.scope.deserialize_aws_json_1_1(
+        out["scope"] = capo_cloudwatch_logs.types.scope._deserialize_aws_json_1_1(
             data["scope"]
         )
     if data.get("selectionCriteria") is not None:

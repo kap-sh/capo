@@ -68,13 +68,13 @@ class Project(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Project) -> dict:
+def _serialize_aws_json_1_0(value: Project) -> dict:
     out: dict = {}
     if "delivery_models" in value:
         import capo_partnercentral_selling.types.delivery_models
 
         out["DeliveryModels"] = (
-            capo_partnercentral_selling.types.delivery_models.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.delivery_models._serialize_aws_json_1_0(
                 value["delivery_models"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_0(value: Project) -> dict:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["ExpectedCustomerSpend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_customer_spend_list._serialize_aws_json_1_0(
                 value["expected_customer_spend"]
             )
         )
@@ -90,7 +90,7 @@ def serialize_aws_json_1_0(value: Project) -> dict:
         import capo_partnercentral_selling.types.expected_contract_duration
 
         out["ExpectedContractDuration"] = (
-            capo_partnercentral_selling.types.expected_contract_duration.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_contract_duration._serialize_aws_json_1_0(
                 value["expected_contract_duration"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_aws_json_1_0(value: Project) -> dict:
         import capo_partnercentral_selling.types.apn_programs
 
         out["ApnPrograms"] = (
-            capo_partnercentral_selling.types.apn_programs.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.apn_programs._serialize_aws_json_1_0(
                 value["apn_programs"]
             )
         )
@@ -114,7 +114,7 @@ def serialize_aws_json_1_0(value: Project) -> dict:
         import capo_partnercentral_selling.types.sales_activities
 
         out["SalesActivities"] = (
-            capo_partnercentral_selling.types.sales_activities.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sales_activities._serialize_aws_json_1_0(
                 value["sales_activities"]
             )
         )
@@ -122,7 +122,7 @@ def serialize_aws_json_1_0(value: Project) -> dict:
         import capo_partnercentral_selling.types.competitor_name
 
         out["CompetitorName"] = (
-            capo_partnercentral_selling.types.competitor_name.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.competitor_name._serialize_aws_json_1_0(
                 value["competitor_name"]
             )
         )
@@ -136,20 +136,20 @@ def serialize_aws_json_1_0(value: Project) -> dict:
         import capo_partnercentral_selling.types.aws_partition
 
         out["AwsPartition"] = (
-            capo_partnercentral_selling.types.aws_partition.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_partition._serialize_aws_json_1_0(
                 value["aws_partition"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Project:
+def _deserialize_aws_json_1_0(data: dict) -> Project:
     out: Project = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryModels") is not None:
         import capo_partnercentral_selling.types.delivery_models
 
         out["delivery_models"] = (
-            capo_partnercentral_selling.types.delivery_models.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.delivery_models._deserialize_aws_json_1_0(
                 data["DeliveryModels"]
             )
         )
@@ -157,7 +157,7 @@ def deserialize_aws_json_1_0(data: dict) -> Project:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_customer_spend_list._deserialize_aws_json_1_0(
                 data["ExpectedCustomerSpend"]
             )
         )
@@ -165,7 +165,7 @@ def deserialize_aws_json_1_0(data: dict) -> Project:
         import capo_partnercentral_selling.types.expected_contract_duration
 
         out["expected_contract_duration"] = (
-            capo_partnercentral_selling.types.expected_contract_duration.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.expected_contract_duration._deserialize_aws_json_1_0(
                 data["ExpectedContractDuration"]
             )
         )
@@ -175,7 +175,7 @@ def deserialize_aws_json_1_0(data: dict) -> Project:
         import capo_partnercentral_selling.types.apn_programs
 
         out["apn_programs"] = (
-            capo_partnercentral_selling.types.apn_programs.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.apn_programs._deserialize_aws_json_1_0(
                 data["ApnPrograms"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_aws_json_1_0(data: dict) -> Project:
         import capo_partnercentral_selling.types.sales_activities
 
         out["sales_activities"] = (
-            capo_partnercentral_selling.types.sales_activities.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.sales_activities._deserialize_aws_json_1_0(
                 data["SalesActivities"]
             )
         )
@@ -197,7 +197,7 @@ def deserialize_aws_json_1_0(data: dict) -> Project:
         import capo_partnercentral_selling.types.competitor_name
 
         out["competitor_name"] = (
-            capo_partnercentral_selling.types.competitor_name.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.competitor_name._deserialize_aws_json_1_0(
                 data["CompetitorName"]
             )
         )
@@ -211,20 +211,20 @@ def deserialize_aws_json_1_0(data: dict) -> Project:
         import capo_partnercentral_selling.types.aws_partition
 
         out["aws_partition"] = (
-            capo_partnercentral_selling.types.aws_partition.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.aws_partition._deserialize_aws_json_1_0(
                 data["AwsPartition"]
             )
         )
     return out
 
 
-def redact_sensitive(value: Project) -> dict[str, Any]:
+def _redact_sensitive(value: Project) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "expected_customer_spend" in value:
         import capo_partnercentral_selling.types.expected_customer_spend_list
 
         out["expected_customer_spend"] = (
-            capo_partnercentral_selling.types.expected_customer_spend_list.redact_sensitive(
+            capo_partnercentral_selling.types.expected_customer_spend_list._redact_sensitive(
                 value["expected_customer_spend"]
             )
         )

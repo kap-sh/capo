@@ -32,7 +32,7 @@ class DebugRuleEvaluationStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DebugRuleEvaluationStatus:
+def _deserialize_aws_json_1_1(data: dict) -> DebugRuleEvaluationStatus:
     out: DebugRuleEvaluationStatus = {}  # type: ignore[typeddict-item]
     if data.get("RuleConfigurationName") is not None:
         out["rule_configuration_name"] = data["RuleConfigurationName"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> DebugRuleEvaluationStatus:
         import capo_sagemaker.types.rule_evaluation_status
 
         out["rule_evaluation_status"] = (
-            capo_sagemaker.types.rule_evaluation_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.rule_evaluation_status._deserialize_aws_json_1_1(
                 data["RuleEvaluationStatus"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> DebugRuleEvaluationStatus:
         import capo_sagemaker.types.timestamp
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.timestamp.deserialize_aws_json_1_1(
+            capo_sagemaker.types.timestamp._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )

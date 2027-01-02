@@ -24,38 +24,38 @@ class LogsConfigurationPolicy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogsConfigurationPolicy) -> dict:
+def _serialize_json(value: LogsConfigurationPolicy) -> dict:
     out: dict = {}
     import capo_cleanroomsml.types.account_id_list
 
-    out["allowedAccountIds"] = capo_cleanroomsml.types.account_id_list.serialize_json(
+    out["allowedAccountIds"] = capo_cleanroomsml.types.account_id_list._serialize_json(
         value["allowed_account_ids"]
     )
     if "filter_pattern" in value:
         out["filterPattern"] = value["filter_pattern"]
     import capo_cleanroomsml.types.log_type
 
-    out["logType"] = capo_cleanroomsml.types.log_type.serialize_json(
+    out["logType"] = capo_cleanroomsml.types.log_type._serialize_json(
         value.get("log_type", "ALL")
     )
     if "log_redaction_configuration" in value:
         import capo_cleanroomsml.types.log_redaction_configuration
 
         out["logRedactionConfiguration"] = (
-            capo_cleanroomsml.types.log_redaction_configuration.serialize_json(
+            capo_cleanroomsml.types.log_redaction_configuration._serialize_json(
                 value["log_redaction_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> LogsConfigurationPolicy:
+def _deserialize_json(data: dict) -> LogsConfigurationPolicy:
     out: LogsConfigurationPolicy = {}  # type: ignore[typeddict-item]
     if data.get("allowedAccountIds") is not None:
         import capo_cleanroomsml.types.account_id_list
 
         out["allowed_account_ids"] = (
-            capo_cleanroomsml.types.account_id_list.deserialize_json(
+            capo_cleanroomsml.types.account_id_list._deserialize_json(
                 data["allowedAccountIds"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> LogsConfigurationPolicy:
     if data.get("logType") is not None:
         import capo_cleanroomsml.types.log_type
 
-        out["log_type"] = capo_cleanroomsml.types.log_type.deserialize_json(
+        out["log_type"] = capo_cleanroomsml.types.log_type._deserialize_json(
             data["logType"]
         )
     else:
@@ -75,7 +75,7 @@ def deserialize_json(data: dict) -> LogsConfigurationPolicy:
         import capo_cleanroomsml.types.log_redaction_configuration
 
         out["log_redaction_configuration"] = (
-            capo_cleanroomsml.types.log_redaction_configuration.deserialize_json(
+            capo_cleanroomsml.types.log_redaction_configuration._deserialize_json(
                 data["logRedactionConfiguration"]
             )
         )

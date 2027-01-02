@@ -14,7 +14,7 @@ class GetPolicyStoreAliasInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetPolicyStoreAliasInput) -> dict:
+def _serialize_aws_json_1_0(value: GetPolicyStoreAliasInput) -> dict:
     out: dict = {}
     out["aliasName"] = value["alias_name"]
     return out

@@ -30,7 +30,7 @@ class FileDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> FileDetail:
+def _deserialize_aws_json_1_0(data: dict) -> FileDetail:
     out: FileDetail = {}  # type: ignore[typeddict-item]
     if data.get("FileURI") is not None:
         out["file_uri"] = data["FileURI"]
@@ -48,7 +48,7 @@ def deserialize_aws_json_1_0(data: dict) -> FileDetail:
         import capo_partnercentral_benefits.types.file_type
 
         out["file_type"] = (
-            capo_partnercentral_benefits.types.file_type.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.file_type._deserialize_aws_json_1_0(
                 data["FileType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_aws_json_1_0(data: dict) -> FileDetail:
         import capo_partnercentral_benefits.types.timestamp
 
         out["created_at"] = (
-            capo_partnercentral_benefits.types.timestamp.deserialize_aws_json_1_0(
+            capo_partnercentral_benefits.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )

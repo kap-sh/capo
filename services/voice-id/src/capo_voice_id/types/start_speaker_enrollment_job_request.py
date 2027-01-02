@@ -36,7 +36,7 @@ class StartSpeakerEnrollmentJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StartSpeakerEnrollmentJobRequest) -> dict:
+def _serialize_aws_json_1_0(value: StartSpeakerEnrollmentJobRequest) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
@@ -48,28 +48,28 @@ def serialize_aws_json_1_0(value: StartSpeakerEnrollmentJobRequest) -> dict:
         import capo_voice_id.types.enrollment_config
 
         out["EnrollmentConfig"] = (
-            capo_voice_id.types.enrollment_config.serialize_aws_json_1_0(
+            capo_voice_id.types.enrollment_config._serialize_aws_json_1_0(
                 value["enrollment_config"]
             )
         )
     import capo_voice_id.types.input_data_config
 
     out["InputDataConfig"] = (
-        capo_voice_id.types.input_data_config.serialize_aws_json_1_0(
+        capo_voice_id.types.input_data_config._serialize_aws_json_1_0(
             value["input_data_config"]
         )
     )
     import capo_voice_id.types.output_data_config
 
     out["OutputDataConfig"] = (
-        capo_voice_id.types.output_data_config.serialize_aws_json_1_0(
+        capo_voice_id.types.output_data_config._serialize_aws_json_1_0(
             value["output_data_config"]
         )
     )
     return out
 
 
-def redact_sensitive(value: StartSpeakerEnrollmentJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartSpeakerEnrollmentJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "job_name" in value:
         out["job_name"] = "*** Sensitive Data Redacted ***"

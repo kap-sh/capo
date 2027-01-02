@@ -11,12 +11,14 @@ ConsumedCapacityMultiple: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ConsumedCapacityMultiple:
+def _deserialize_aws_json_1_0(data: list) -> ConsumedCapacityMultiple:
     import capo_dynamodb.types.consumed_capacity
 
     out: ConsumedCapacityMultiple = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_dynamodb.types.consumed_capacity.deserialize_aws_json_1_0(item))
+        out.append(
+            capo_dynamodb.types.consumed_capacity._deserialize_aws_json_1_0(item)
+        )
     return out

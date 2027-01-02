@@ -19,7 +19,7 @@ class WebACLHasOutOfScopeResourcesViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WebACLHasOutOfScopeResourcesViolation:
+def _deserialize_aws_json_1_1(data: dict) -> WebACLHasOutOfScopeResourcesViolation:
     out: WebACLHasOutOfScopeResourcesViolation = {}  # type: ignore[typeddict-item]
     if data.get("WebACLArn") is not None:
         out["web_acl_arn"] = data["WebACLArn"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACLHasOutOfScopeResourcesViolatio
         import capo_fms.types.resource_arn_list
 
         out["out_of_scope_resource_list"] = (
-            capo_fms.types.resource_arn_list.deserialize_aws_json_1_1(
+            capo_fms.types.resource_arn_list._deserialize_aws_json_1_1(
                 data["OutOfScopeResourceList"]
             )
         )
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> WebACLHasOutOfScopeResourcesViolatio
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WebACLHasOutOfScopeResourcesViolation:
+def _deserialize_cbor(data: dict) -> WebACLHasOutOfScopeResourcesViolation:
     out: WebACLHasOutOfScopeResourcesViolation = {}  # type: ignore[typeddict-item]
     if data.get("WebACLArn") is not None:
         out["web_acl_arn"] = data["WebACLArn"]
@@ -43,7 +43,7 @@ def deserialize_cbor(data: dict) -> WebACLHasOutOfScopeResourcesViolation:
         import capo_fms.types.resource_arn_list
 
         out["out_of_scope_resource_list"] = (
-            capo_fms.types.resource_arn_list.deserialize_cbor(
+            capo_fms.types.resource_arn_list._deserialize_cbor(
                 data["OutOfScopeResourceList"]
             )
         )

@@ -22,7 +22,7 @@ class PutFileSystemPolicyRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutFileSystemPolicyRequest) -> dict:
+def _serialize_json(value: PutFileSystemPolicyRequest) -> dict:
     out: dict = {}
     out["Policy"] = value["policy"]
     if "bypass_policy_lockout_safety_check" in value:

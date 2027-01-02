@@ -21,7 +21,7 @@ class OpenSearchDataAccessPolicy(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> OpenSearchDataAccessPolicy:
+def _deserialize_aws_json_1_1(data: dict) -> OpenSearchDataAccessPolicy:
     out: OpenSearchDataAccessPolicy = {}  # type: ignore[typeddict-item]
     if data.get("policyName") is not None:
         out["policy_name"] = data["policyName"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> OpenSearchDataAccessPolicy:
         import capo_cloudwatch_logs.types.open_search_resource_status
 
         out["status"] = (
-            capo_cloudwatch_logs.types.open_search_resource_status.deserialize_aws_json_1_1(
+            capo_cloudwatch_logs.types.open_search_resource_status._deserialize_aws_json_1_1(
                 data["status"]
             )
         )

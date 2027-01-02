@@ -20,7 +20,7 @@ class CreateBillOfMaterialsImportJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBillOfMaterialsImportJobRequest) -> dict:
+def _serialize_json(value: CreateBillOfMaterialsImportJobRequest) -> dict:
     out: dict = {}
     out["s3uri"] = value["s3uri"]
     if "client_token" in value:

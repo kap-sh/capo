@@ -165,7 +165,7 @@ class AsyncRedshiftDataClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncRedshiftDataClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -284,7 +284,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchExecuteStatement")
         )
         input_: capo_redshift_data.types.batch_execute_statement_input.BatchExecuteStatementInput = {
@@ -363,7 +363,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CancelStatement")
         )
         input_: capo_redshift_data.types.cancel_statement_request.CancelStatementRequest = {
@@ -418,7 +418,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeStatement")
         )
         input_: capo_redshift_data.types.describe_statement_request.DescribeStatementRequest = {
@@ -492,7 +492,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeTable")
         )
         input_: capo_redshift_data.types.describe_table_request.DescribeTableRequest = {
@@ -645,7 +645,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExecuteStatement")
         )
         input_: capo_redshift_data.types.execute_statement_input.ExecuteStatementInput = {
@@ -727,7 +727,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStatementResult")
         )
         input_: capo_redshift_data.types.get_statement_result_request.GetStatementResultRequest = {
@@ -812,7 +812,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetStatementResultV2")
         )
         input_: capo_redshift_data.types.get_statement_result_v2_request.GetStatementResultV2Request = {
@@ -908,7 +908,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatabases")
         )
         input_: capo_redshift_data.types.list_databases_request.ListDatabasesRequest = {}
@@ -1026,7 +1026,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSchemas")
         )
         input_: capo_redshift_data.types.list_schemas_request.ListSchemasRequest = {
@@ -1152,7 +1152,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSessions")
         )
         input_: capo_redshift_data.types.list_sessions_request.ListSessionsRequest = {}
@@ -1278,7 +1278,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListStatements")
         )
         input_: capo_redshift_data.types.list_statements_request.ListStatementsRequest = {}
@@ -1406,7 +1406,7 @@ class AsyncRedshiftDataClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTables")
         )
         input_: capo_redshift_data.types.list_tables_request.ListTablesRequest = {

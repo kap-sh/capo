@@ -203,7 +203,7 @@ class AsyncSsmSapClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncSsmSapClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -279,7 +279,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteResourcePermission")
         )
         input_: capo_ssm_sap.types.delete_resource_permission_input.DeleteResourcePermissionInput = {
@@ -331,7 +331,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterApplication")
         )
         input_: capo_ssm_sap.types.deregister_application_input.DeregisterApplicationInput = {
@@ -386,7 +386,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetApplication")
         )
         input_: capo_ssm_sap.types.get_application_input.GetApplicationInput = {}
@@ -440,7 +440,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetComponent")
         )
         input_: capo_ssm_sap.types.get_component_input.GetComponentInput = {
@@ -488,7 +488,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConfigurationCheckOperation")
         )
         input_: capo_ssm_sap.types.get_configuration_check_operation_input.GetConfigurationCheckOperationInput = {
@@ -548,9 +548,9 @@ class AsyncSsmSapClient:
         ) -> dict[str, Any]:
             import capo_ssm_sap.types.get_database_output
 
-            return capo_ssm_sap.types.get_database_output.redact_sensitive(output)
+            return capo_ssm_sap.types.get_database_output._redact_sensitive(output)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("GetDatabase", redact_output=_redact_output),
         )
@@ -604,7 +604,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetOperation")
         )
         input_: capo_ssm_sap.types.get_operation_input.GetOperationInput = {
@@ -658,7 +658,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourcePermission")
         )
         input_: capo_ssm_sap.types.get_resource_permission_input.GetResourcePermissionInput = {
@@ -712,7 +712,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplications")
         )
         input_: capo_ssm_sap.types.list_applications_input.ListApplicationsInput = {}
@@ -795,7 +795,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListComponents")
         )
         input_: capo_ssm_sap.types.list_components_input.ListComponentsInput = {}
@@ -874,7 +874,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationCheckDefinitions")
         )
         input_: capo_ssm_sap.types.list_configuration_check_definitions_input.ListConfigurationCheckDefinitionsInput = {}
@@ -956,7 +956,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConfigurationCheckOperations")
         )
         input_: capo_ssm_sap.types.list_configuration_check_operations_input.ListConfigurationCheckOperationsInput = {
@@ -1050,7 +1050,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDatabases")
         )
         input_: capo_ssm_sap.types.list_databases_input.ListDatabasesInput = {}
@@ -1137,7 +1137,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOperationEvents")
         )
         input_: capo_ssm_sap.types.list_operation_events_input.ListOperationEventsInput = {
@@ -1222,7 +1222,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListOperations")
         )
         input_: capo_ssm_sap.types.list_operations_input.ListOperationsInput = {
@@ -1305,7 +1305,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubCheckResults")
         )
         input_: capo_ssm_sap.types.list_sub_check_results_input.ListSubCheckResultsInput = {
@@ -1384,7 +1384,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubCheckRuleResults")
         )
         input_: capo_ssm_sap.types.list_sub_check_rule_results_input.ListSubCheckRuleResultsInput = {
@@ -1462,7 +1462,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_ssm_sap.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1516,7 +1516,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutResourcePermission")
         )
         input_: capo_ssm_sap.types.put_resource_permission_input.PutResourcePermissionInput = {
@@ -1594,11 +1594,11 @@ class AsyncSsmSapClient:
         ) -> dict[str, Any]:
             import capo_ssm_sap.types.register_application_input
 
-            return capo_ssm_sap.types.register_application_input.redact_sensitive(
+            return capo_ssm_sap.types.register_application_input._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("RegisterApplication", redact_input=_redact_input),
         )
@@ -1662,7 +1662,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApplication")
         )
         input_: capo_ssm_sap.types.start_application_input.StartApplicationInput = {
@@ -1712,7 +1712,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartApplicationRefresh")
         )
         input_: capo_ssm_sap.types.start_application_refresh_input.StartApplicationRefreshInput = {
@@ -1765,7 +1765,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartConfigurationChecks")
         )
         input_: capo_ssm_sap.types.start_configuration_checks_input.StartConfigurationChecksInput = {
@@ -1822,7 +1822,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopApplication")
         )
         input_: capo_ssm_sap.types.stop_application_input.StopApplicationInput = {
@@ -1876,7 +1876,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_ssm_sap.types.tag_resource_request.TagResourceRequest = {
@@ -1927,7 +1927,7 @@ class AsyncSsmSapClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_ssm_sap.types.untag_resource_request.UntagResourceRequest = {
@@ -1996,12 +1996,12 @@ class AsyncSsmSapClient:
             import capo_ssm_sap.types.update_application_settings_input
 
             return (
-                capo_ssm_sap.types.update_application_settings_input.redact_sensitive(
+                capo_ssm_sap.types.update_application_settings_input._redact_sensitive(
                     input_
                 )
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateApplicationSettings", redact_input=_redact_input),
         )

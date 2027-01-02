@@ -14,11 +14,11 @@ class BatchGetCrawlersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchGetCrawlersRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchGetCrawlersRequest) -> dict:
     out: dict = {}
     import capo_glue.types.crawler_name_list
 
-    out["CrawlerNames"] = capo_glue.types.crawler_name_list.serialize_aws_json_1_1(
+    out["CrawlerNames"] = capo_glue.types.crawler_name_list._serialize_aws_json_1_1(
         value["crawler_names"]
     )
     return out

@@ -21,7 +21,7 @@ class ModifyInstanceNetworkPerformanceResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ModifyInstanceNetworkPerformanceResult:
+def _deserialize_ec2_query(el: Element) -> ModifyInstanceNetworkPerformanceResult:
     out: ModifyInstanceNetworkPerformanceResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -31,7 +31,7 @@ def deserialize_ec2_query(el: Element) -> ModifyInstanceNetworkPerformanceResult
         import capo_ec2.types.instance_bandwidth_weighting
 
         out["bandwidth_weighting"] = (
-            capo_ec2.types.instance_bandwidth_weighting.deserialize_ec2_query(
+            capo_ec2.types.instance_bandwidth_weighting._deserialize_ec2_query(
                 child_bandwidth_weighting
             )
         )

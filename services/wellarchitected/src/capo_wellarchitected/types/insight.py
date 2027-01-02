@@ -11,7 +11,7 @@ class Insight(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Insight:
+def _deserialize_json(data: dict) -> Insight:
     out: Insight = {}  # type: ignore[typeddict-item]
     if data.get("usagePattern") is not None:
         out["usage_pattern"] = data["usagePattern"]

@@ -22,6 +22,6 @@ class ListDesignationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListDesignationsInput) -> dict:
+def _serialize_json(value: ListDesignationsInput) -> dict:
     out: dict = {}
     return out

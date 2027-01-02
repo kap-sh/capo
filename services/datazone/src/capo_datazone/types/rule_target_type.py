@@ -6,9 +6,9 @@ RuleTargetType: TypeAlias = Literal["DOMAIN_UNIT",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RuleTargetType) -> str:
+def _serialize_json(value: RuleTargetType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RuleTargetType:
+def _deserialize_json(data: str) -> RuleTargetType:
     return cast(RuleTargetType, data)

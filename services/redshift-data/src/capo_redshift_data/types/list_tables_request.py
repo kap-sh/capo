@@ -40,7 +40,7 @@ class ListTablesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListTablesRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListTablesRequest) -> dict:
     out: dict = {}
     if "cluster_identifier" in value:
         out["ClusterIdentifier"] = value["cluster_identifier"]

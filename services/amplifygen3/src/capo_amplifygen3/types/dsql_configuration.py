@@ -11,14 +11,14 @@ class DsqlConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DsqlConfiguration) -> dict:
+def _serialize_json(value: DsqlConfiguration) -> dict:
     out: dict = {}
     out["ClusterArn"] = value["cluster_arn"]
     out["DatabaseUser"] = value["database_user"]
     return out
 
 
-def deserialize_json(data: dict) -> DsqlConfiguration:
+def _deserialize_json(data: dict) -> DsqlConfiguration:
     out: DsqlConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ClusterArn") is not None:
         out["cluster_arn"] = data["ClusterArn"]

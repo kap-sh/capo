@@ -11,7 +11,7 @@ FirewallManagerRuleGroups: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FirewallManagerRuleGroups:
+def _deserialize_aws_json_1_1(data: list) -> FirewallManagerRuleGroups:
     import capo_wafv2.types.firewall_manager_rule_group
 
     out: FirewallManagerRuleGroups = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> FirewallManagerRuleGroups:
         if item is None:
             continue
         out.append(
-            capo_wafv2.types.firewall_manager_rule_group.deserialize_aws_json_1_1(item)
+            capo_wafv2.types.firewall_manager_rule_group._deserialize_aws_json_1_1(item)
         )
     return out

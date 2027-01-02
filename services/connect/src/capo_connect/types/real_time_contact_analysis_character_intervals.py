@@ -11,7 +11,7 @@ RealTimeContactAnalysisCharacterIntervals: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RealTimeContactAnalysisCharacterIntervals:
+def _deserialize_json(data: list) -> RealTimeContactAnalysisCharacterIntervals:
     import capo_connect.types.real_time_contact_analysis_character_interval
 
     out: RealTimeContactAnalysisCharacterIntervals = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RealTimeContactAnalysisCharacterIntervals:
         if item is None:
             continue
         out.append(
-            capo_connect.types.real_time_contact_analysis_character_interval.deserialize_json(
+            capo_connect.types.real_time_contact_analysis_character_interval._deserialize_json(
                 item
             )
         )

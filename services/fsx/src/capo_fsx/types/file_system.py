@@ -91,14 +91,14 @@ class FileSystem(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FileSystem:
+def _deserialize_aws_json_1_1(data: dict) -> FileSystem:
     out: FileSystem = {}  # type: ignore[typeddict-item]
     if data.get("OwnerId") is not None:
         out["owner_id"] = data["OwnerId"]
     if data.get("CreationTime") is not None:
         import capo_fsx.types.creation_time
 
-        out["creation_time"] = capo_fsx.types.creation_time.deserialize_aws_json_1_1(
+        out["creation_time"] = capo_fsx.types.creation_time._deserialize_aws_json_1_1(
             data["CreationTime"]
         )
     if data.get("FileSystemId") is not None:
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
         import capo_fsx.types.file_system_type
 
         out["file_system_type"] = (
-            capo_fsx.types.file_system_type.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_type._deserialize_aws_json_1_1(
                 data["FileSystemType"]
             )
         )
@@ -115,7 +115,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
         import capo_fsx.types.file_system_lifecycle
 
         out["lifecycle"] = (
-            capo_fsx.types.file_system_lifecycle.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_lifecycle._deserialize_aws_json_1_1(
                 data["Lifecycle"]
             )
         )
@@ -123,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
         import capo_fsx.types.file_system_failure_details
 
         out["failure_details"] = (
-            capo_fsx.types.file_system_failure_details.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
     if data.get("StorageType") is not None:
         import capo_fsx.types.storage_type
 
-        out["storage_type"] = capo_fsx.types.storage_type.deserialize_aws_json_1_1(
+        out["storage_type"] = capo_fsx.types.storage_type._deserialize_aws_json_1_1(
             data["StorageType"]
         )
     if data.get("VpcId") is not None:
@@ -140,14 +140,14 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
     if data.get("SubnetIds") is not None:
         import capo_fsx.types.subnet_ids
 
-        out["subnet_ids"] = capo_fsx.types.subnet_ids.deserialize_aws_json_1_1(
+        out["subnet_ids"] = capo_fsx.types.subnet_ids._deserialize_aws_json_1_1(
             data["SubnetIds"]
         )
     if data.get("NetworkInterfaceIds") is not None:
         import capo_fsx.types.network_interface_ids
 
         out["network_interface_ids"] = (
-            capo_fsx.types.network_interface_ids.deserialize_aws_json_1_1(
+            capo_fsx.types.network_interface_ids._deserialize_aws_json_1_1(
                 data["NetworkInterfaceIds"]
             )
         )
@@ -160,12 +160,12 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
     if data.get("Tags") is not None:
         import capo_fsx.types.tags
 
-        out["tags"] = capo_fsx.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_fsx.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("WindowsConfiguration") is not None:
         import capo_fsx.types.windows_file_system_configuration
 
         out["windows_configuration"] = (
-            capo_fsx.types.windows_file_system_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.windows_file_system_configuration._deserialize_aws_json_1_1(
                 data["WindowsConfiguration"]
             )
         )
@@ -173,7 +173,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
         import capo_fsx.types.lustre_file_system_configuration
 
         out["lustre_configuration"] = (
-            capo_fsx.types.lustre_file_system_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.lustre_file_system_configuration._deserialize_aws_json_1_1(
                 data["LustreConfiguration"]
             )
         )
@@ -181,7 +181,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
         import capo_fsx.types.administrative_actions
 
         out["administrative_actions"] = (
-            capo_fsx.types.administrative_actions.deserialize_aws_json_1_1(
+            capo_fsx.types.administrative_actions._deserialize_aws_json_1_1(
                 data["AdministrativeActions"]
             )
         )
@@ -189,7 +189,7 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
         import capo_fsx.types.ontap_file_system_configuration
 
         out["ontap_configuration"] = (
-            capo_fsx.types.ontap_file_system_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.ontap_file_system_configuration._deserialize_aws_json_1_1(
                 data["OntapConfiguration"]
             )
         )
@@ -199,26 +199,26 @@ def deserialize_aws_json_1_1(data: dict) -> FileSystem:
         import capo_fsx.types.open_zfs_file_system_configuration
 
         out["open_zfs_configuration"] = (
-            capo_fsx.types.open_zfs_file_system_configuration.deserialize_aws_json_1_1(
+            capo_fsx.types.open_zfs_file_system_configuration._deserialize_aws_json_1_1(
                 data["OpenZFSConfiguration"]
             )
         )
     if data.get("NetworkType") is not None:
         import capo_fsx.types.network_type
 
-        out["network_type"] = capo_fsx.types.network_type.deserialize_aws_json_1_1(
+        out["network_type"] = capo_fsx.types.network_type._deserialize_aws_json_1_1(
             data["NetworkType"]
         )
     return out
 
 
-def redact_sensitive(value: FileSystem) -> dict[str, Any]:
+def _redact_sensitive(value: FileSystem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "administrative_actions" in value:
         import capo_fsx.types.administrative_actions
 
         out["administrative_actions"] = (
-            capo_fsx.types.administrative_actions.redact_sensitive(
+            capo_fsx.types.administrative_actions._redact_sensitive(
                 value["administrative_actions"]
             )
         )
@@ -226,7 +226,7 @@ def redact_sensitive(value: FileSystem) -> dict[str, Any]:
         import capo_fsx.types.ontap_file_system_configuration
 
         out["ontap_configuration"] = (
-            capo_fsx.types.ontap_file_system_configuration.redact_sensitive(
+            capo_fsx.types.ontap_file_system_configuration._redact_sensitive(
                 value["ontap_configuration"]
             )
         )

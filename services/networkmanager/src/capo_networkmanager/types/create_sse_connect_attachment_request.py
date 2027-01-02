@@ -23,14 +23,14 @@ class CreateSseConnectAttachmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSseConnectAttachmentRequest) -> dict:
+def _serialize_json(value: CreateSseConnectAttachmentRequest) -> dict:
     out: dict = {}
     out["CoreNetworkId"] = value["core_network_id"]
     out["SseConnectArn"] = value["sse_connect_arn"]
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

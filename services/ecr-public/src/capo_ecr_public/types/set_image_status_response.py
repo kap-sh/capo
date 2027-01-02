@@ -26,7 +26,7 @@ class SetImageStatusResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SetImageStatusResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SetImageStatusResponse:
     out: SetImageStatusResponse = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> SetImageStatusResponse:
         import capo_ecr_public.types.repository_type
 
         out["repository_type"] = (
-            capo_ecr_public.types.repository_type.deserialize_aws_json_1_1(
+            capo_ecr_public.types.repository_type._deserialize_aws_json_1_1(
                 data["repositoryType"]
             )
         )
@@ -42,21 +42,21 @@ def deserialize_aws_json_1_1(data: dict) -> SetImageStatusResponse:
         import capo_ecr_public.types.image_identifier
 
         out["image_id"] = (
-            capo_ecr_public.types.image_identifier.deserialize_aws_json_1_1(
+            capo_ecr_public.types.image_identifier._deserialize_aws_json_1_1(
                 data["imageId"]
             )
         )
     if data.get("status") is not None:
         import capo_ecr_public.types.image_status
 
-        out["status"] = capo_ecr_public.types.image_status.deserialize_aws_json_1_1(
+        out["status"] = capo_ecr_public.types.image_status._deserialize_aws_json_1_1(
             data["status"]
         )
     if data.get("scheduledDeletionAt") is not None:
         import capo_ecr_public.types.timestamp
 
         out["scheduled_deletion_at"] = (
-            capo_ecr_public.types.timestamp.deserialize_aws_json_1_1(
+            capo_ecr_public.types.timestamp._deserialize_aws_json_1_1(
                 data["scheduledDeletionAt"]
             )
         )

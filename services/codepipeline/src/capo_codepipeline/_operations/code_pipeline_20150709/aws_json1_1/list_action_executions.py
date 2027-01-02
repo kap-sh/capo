@@ -34,19 +34,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidNextTokenException":
-            raise capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_next_token_exception.InvalidNextTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineExecutionNotFoundException":
-            raise capo_codepipeline.errors.pipeline_execution_not_found_exception.PipelineExecutionNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.pipeline_execution_not_found_exception.PipelineExecutionNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "PipelineNotFoundException":
-            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.pipeline_not_found_exception.PipelineNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -56,7 +56,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.list_action_executions_output.ListActionExecutionsOutput:
-    out: capo_codepipeline.types.list_action_executions_output.ListActionExecutionsOutput = capo_codepipeline.types.list_action_executions_output.deserialize_aws_json_1_1(
+    out: capo_codepipeline.types.list_action_executions_output.ListActionExecutionsOutput = capo_codepipeline.types.list_action_executions_output._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -65,7 +65,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codepipeline.types.list_action_executions_output.ListActionExecutionsOutput:
-    out: capo_codepipeline.types.list_action_executions_output.ListActionExecutionsOutput = capo_codepipeline.types.list_action_executions_output.deserialize_aws_json_1_1(
+    out: capo_codepipeline.types.list_action_executions_output.ListActionExecutionsOutput = capo_codepipeline.types.list_action_executions_output._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -116,7 +116,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.ListActionExecutions"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.list_action_executions_input.serialize_aws_json_1_1(
+        capo_codepipeline.types.list_action_executions_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

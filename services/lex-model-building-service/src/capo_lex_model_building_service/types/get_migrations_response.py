@@ -21,13 +21,13 @@ class GetMigrationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetMigrationsResponse:
+def _deserialize_json(data: dict) -> GetMigrationsResponse:
     out: GetMigrationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("migrationSummaries") is not None:
         import capo_lex_model_building_service.types.migration_summary_list
 
         out["migration_summaries"] = (
-            capo_lex_model_building_service.types.migration_summary_list.deserialize_json(
+            capo_lex_model_building_service.types.migration_summary_list._deserialize_json(
                 data["migrationSummaries"]
             )
         )

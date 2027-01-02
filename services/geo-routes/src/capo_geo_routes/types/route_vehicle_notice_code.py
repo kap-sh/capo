@@ -35,5 +35,5 @@ RouteVehicleNoticeCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteVehicleNoticeCode:
+def _deserialize_json(data: str) -> RouteVehicleNoticeCode:
     return cast(RouteVehicleNoticeCode, data)

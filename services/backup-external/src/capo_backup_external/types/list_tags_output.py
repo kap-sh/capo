@@ -14,12 +14,12 @@ class ListTagsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTagsOutput:
+def _deserialize_json(data: dict) -> ListTagsOutput:
     out: ListTagsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_backup_external.types.aws_tag_map
 
-        out["tags"] = capo_backup_external.types.aws_tag_map.deserialize_json(
+        out["tags"] = capo_backup_external.types.aws_tag_map._deserialize_json(
             data["Tags"]
         )
     else:

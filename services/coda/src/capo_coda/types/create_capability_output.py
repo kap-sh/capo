@@ -16,12 +16,12 @@ class CreateCapabilityOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateCapabilityOutput:
+def _deserialize_aws_json_1_0(data: dict) -> CreateCapabilityOutput:
     out: CreateCapabilityOutput = {}  # type: ignore[typeddict-item]
     if data.get("Capability") is not None:
         import capo_coda.types.capability_detail
 
-        out["capability"] = capo_coda.types.capability_detail.deserialize_aws_json_1_0(
+        out["capability"] = capo_coda.types.capability_detail._deserialize_aws_json_1_0(
             data["Capability"]
         )
     else:

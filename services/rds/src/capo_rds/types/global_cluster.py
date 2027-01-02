@@ -55,7 +55,7 @@ class GlobalCluster(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalCluster:
+def _deserialize_query(el: Element) -> GlobalCluster:
     out: GlobalCluster = {}  # type: ignore[typeddict-item]
     child_global_cluster_identifier = el.find("GlobalClusterIdentifier")
     if child_global_cluster_identifier is not None:
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> GlobalCluster:
         import capo_rds.types.storage_encryption_type
 
         out["storage_encryption_type"] = (
-            capo_rds.types.storage_encryption_type.deserialize_query(
+            capo_rds.types.storage_encryption_type._deserialize_query(
                 child_storage_encryption_type
             )
         )
@@ -109,7 +109,7 @@ def deserialize_query(el: Element) -> GlobalCluster:
         import capo_rds.types.global_cluster_member_list
 
         out["global_cluster_members"] = (
-            capo_rds.types.global_cluster_member_list.deserialize_query(
+            capo_rds.types.global_cluster_member_list._deserialize_query(
                 child_global_cluster_members
             )
         )
@@ -120,12 +120,12 @@ def deserialize_query(el: Element) -> GlobalCluster:
     if child_failover_state is not None:
         import capo_rds.types.failover_state
 
-        out["failover_state"] = capo_rds.types.failover_state.deserialize_query(
+        out["failover_state"] = capo_rds.types.failover_state._deserialize_query(
             child_failover_state
         )
     child_tag_list = el.find("TagList")
     if child_tag_list is not None:
         import capo_rds.types.tag_list
 
-        out["tag_list"] = capo_rds.types.tag_list.deserialize_query(child_tag_list)
+        out["tag_list"] = capo_rds.types.tag_list._deserialize_query(child_tag_list)
     return out

@@ -28,7 +28,7 @@ class CreateDomainRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateDomainRequest) -> dict:
+def _serialize_aws_json_1_0(value: CreateDomainRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "description" in value:
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: CreateDomainRequest) -> dict:
     import capo_voice_id.types.server_side_encryption_configuration
 
     out["ServerSideEncryptionConfiguration"] = (
-        capo_voice_id.types.server_side_encryption_configuration.serialize_aws_json_1_0(
+        capo_voice_id.types.server_side_encryption_configuration._serialize_aws_json_1_0(
             value["server_side_encryption_configuration"]
         )
     )
@@ -45,11 +45,13 @@ def serialize_aws_json_1_0(value: CreateDomainRequest) -> dict:
     if "tags" in value:
         import capo_voice_id.types.tag_list
 
-        out["Tags"] = capo_voice_id.types.tag_list.serialize_aws_json_1_0(value["tags"])
+        out["Tags"] = capo_voice_id.types.tag_list._serialize_aws_json_1_0(
+            value["tags"]
+        )
     return out
 
 
-def redact_sensitive(value: CreateDomainRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDomainRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"
@@ -58,5 +60,5 @@ def redact_sensitive(value: CreateDomainRequest) -> dict[str, Any]:
     if "tags" in value:
         import capo_voice_id.types.tag_list
 
-        out["tags"] = capo_voice_id.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_voice_id.types.tag_list._redact_sensitive(value["tags"])
     return out

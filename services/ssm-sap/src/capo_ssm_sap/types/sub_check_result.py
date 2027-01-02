@@ -23,7 +23,7 @@ class SubCheckResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SubCheckResult:
+def _deserialize_json(data: dict) -> SubCheckResult:
     out: SubCheckResult = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> SubCheckResult:
         import capo_ssm_sap.types.sub_check_references_list
 
         out["references"] = (
-            capo_ssm_sap.types.sub_check_references_list.deserialize_json(
+            capo_ssm_sap.types.sub_check_references_list._deserialize_json(
                 data["References"]
             )
         )

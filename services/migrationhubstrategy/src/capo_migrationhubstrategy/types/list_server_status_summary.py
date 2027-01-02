@@ -11,7 +11,7 @@ ListServerStatusSummary: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListServerStatusSummary:
+def _deserialize_json(data: list) -> ListServerStatusSummary:
     import capo_migrationhubstrategy.types.server_status_summary
 
     out: ListServerStatusSummary = []
@@ -19,6 +19,8 @@ def deserialize_json(data: list) -> ListServerStatusSummary:
         if item is None:
             continue
         out.append(
-            capo_migrationhubstrategy.types.server_status_summary.deserialize_json(item)
+            capo_migrationhubstrategy.types.server_status_summary._deserialize_json(
+                item
+            )
         )
     return out

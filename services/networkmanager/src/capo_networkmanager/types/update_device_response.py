@@ -14,23 +14,23 @@ class UpdateDeviceResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDeviceResponse:
+def _deserialize_json(data: dict) -> UpdateDeviceResponse:
     out: UpdateDeviceResponse = {}  # type: ignore[typeddict-item]
     if data.get("Device") is not None:
         import capo_networkmanager.types.device
 
-        out["device"] = capo_networkmanager.types.device.deserialize_json(
+        out["device"] = capo_networkmanager.types.device._deserialize_json(
             data["Device"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateDeviceResponse) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateDeviceResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "device" in value:
         import capo_networkmanager.types.device
 
-        out["device"] = capo_networkmanager.types.device.redact_sensitive(
+        out["device"] = capo_networkmanager.types.device._redact_sensitive(
             value["device"]
         )
     return out

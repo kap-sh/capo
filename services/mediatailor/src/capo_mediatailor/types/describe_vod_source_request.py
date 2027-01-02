@@ -16,6 +16,6 @@ class DescribeVodSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeVodSourceRequest) -> dict:
+def _serialize_json(value: DescribeVodSourceRequest) -> dict:
     out: dict = {}
     return out

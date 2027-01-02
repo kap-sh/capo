@@ -15,13 +15,13 @@ class DescribeEngineDefaultClusterParametersResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeEngineDefaultClusterParametersResult:
+def _deserialize_query(el: Element) -> DescribeEngineDefaultClusterParametersResult:
     out: DescribeEngineDefaultClusterParametersResult = {}  # type: ignore[typeddict-item]
     child_engine_defaults = el.find("EngineDefaults")
     if child_engine_defaults is not None:
         import capo_neptune.types.engine_defaults
 
-        out["engine_defaults"] = capo_neptune.types.engine_defaults.deserialize_query(
+        out["engine_defaults"] = capo_neptune.types.engine_defaults._deserialize_query(
             child_engine_defaults
         )
     return out

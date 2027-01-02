@@ -16,6 +16,6 @@ class GetCodeSigningConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetCodeSigningConfigRequest) -> dict:
+def _serialize_json(value: GetCodeSigningConfigRequest) -> dict:
     out: dict = {}
     return out

@@ -10,9 +10,9 @@ SensitiveDataDetectionScopeType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SensitiveDataDetectionScopeType) -> str:
+def _serialize_json(value: SensitiveDataDetectionScopeType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SensitiveDataDetectionScopeType:
+def _deserialize_json(data: str) -> SensitiveDataDetectionScopeType:
     return cast(SensitiveDataDetectionScopeType, data)

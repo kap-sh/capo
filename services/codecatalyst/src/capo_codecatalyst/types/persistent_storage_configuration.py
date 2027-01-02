@@ -9,7 +9,7 @@ class PersistentStorageConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PersistentStorageConfiguration) -> dict:
+def _serialize_json(value: PersistentStorageConfiguration) -> dict:
     out: dict = {}
     out["sizeInGiB"] = value["size_in_gi_b"]
     return out

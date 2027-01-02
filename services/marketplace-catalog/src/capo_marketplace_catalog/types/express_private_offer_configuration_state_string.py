@@ -9,9 +9,9 @@ ExpressPrivateOfferConfigurationStateString: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExpressPrivateOfferConfigurationStateString) -> str:
+def _serialize_json(value: ExpressPrivateOfferConfigurationStateString) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExpressPrivateOfferConfigurationStateString:
+def _deserialize_json(data: str) -> ExpressPrivateOfferConfigurationStateString:
     return cast(ExpressPrivateOfferConfigurationStateString, data)

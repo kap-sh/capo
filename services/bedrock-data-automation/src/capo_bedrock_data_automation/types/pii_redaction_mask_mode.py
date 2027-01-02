@@ -10,9 +10,9 @@ PIIRedactionMaskMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PIIRedactionMaskMode) -> str:
+def _serialize_json(value: PIIRedactionMaskMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PIIRedactionMaskMode:
+def _deserialize_json(data: str) -> PIIRedactionMaskMode:
     return cast(PIIRedactionMaskMode, data)

@@ -17,13 +17,13 @@ class CancelFlowExecutionsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CancelFlowExecutionsRequest) -> dict:
+def _serialize_json(value: CancelFlowExecutionsRequest) -> dict:
     out: dict = {}
     out["flowName"] = value["flow_name"]
     if "execution_ids" in value:
         import capo_appflow.types.execution_ids
 
-        out["executionIds"] = capo_appflow.types.execution_ids.serialize_json(
+        out["executionIds"] = capo_appflow.types.execution_ids._serialize_json(
             value["execution_ids"]
         )
     return out

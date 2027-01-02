@@ -10,9 +10,9 @@ ExtractionType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExtractionType) -> str:
+def _serialize_json(value: ExtractionType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ExtractionType:
+def _deserialize_json(data: str) -> ExtractionType:
     return cast(ExtractionType, data)

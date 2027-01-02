@@ -26,13 +26,13 @@ class DescribeConfigurationRecordersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConfigurationRecordersRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConfigurationRecordersRequest) -> dict:
     out: dict = {}
     if "configuration_recorder_names" in value:
         import capo_config_service.types.configuration_recorder_name_list
 
         out["ConfigurationRecorderNames"] = (
-            capo_config_service.types.configuration_recorder_name_list.serialize_aws_json_1_1(
+            capo_config_service.types.configuration_recorder_name_list._serialize_aws_json_1_1(
                 value["configuration_recorder_names"]
             )
         )

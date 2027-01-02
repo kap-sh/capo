@@ -21,13 +21,13 @@ class ListAccountsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAccountsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> ListAccountsResponse:
     out: ListAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:
         import capo_compute_optimizer_automation.types.account_info_list
 
         out["accounts"] = (
-            capo_compute_optimizer_automation.types.account_info_list.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.account_info_list._deserialize_aws_json_1_0(
                 data["accounts"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAccountsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAccountsResponse:
+def _deserialize_cbor(data: dict) -> ListAccountsResponse:
     out: ListAccountsResponse = {}  # type: ignore[typeddict-item]
     if data.get("accounts") is not None:
         import capo_compute_optimizer_automation.types.account_info_list
 
         out["accounts"] = (
-            capo_compute_optimizer_automation.types.account_info_list.deserialize_cbor(
+            capo_compute_optimizer_automation.types.account_info_list._deserialize_cbor(
                 data["accounts"]
             )
         )

@@ -58,7 +58,7 @@ class ModifyImageAttributeRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: ModifyImageAttributeRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -67,7 +67,7 @@ def serialize_ec2_query(
     if "description" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["description"], pairs, f"{key_prefix}Description"
         )
     if "image_id" in value:
@@ -75,31 +75,31 @@ def serialize_ec2_query(
     if "launch_permission" in value:
         import capo_ec2.types.launch_permission_modifications
 
-        capo_ec2.types.launch_permission_modifications.serialize_ec2_query(
+        capo_ec2.types.launch_permission_modifications._serialize_ec2_query(
             value["launch_permission"], pairs, f"{key_prefix}LaunchPermission"
         )
     if "operation_type" in value:
         import capo_ec2.types.operation_type
 
-        capo_ec2.types.operation_type.serialize_ec2_query(
+        capo_ec2.types.operation_type._serialize_ec2_query(
             value["operation_type"], pairs, f"{key_prefix}OperationType"
         )
     if "product_codes" in value:
         import capo_ec2.types.product_code_string_list
 
-        capo_ec2.types.product_code_string_list.serialize_ec2_query(
+        capo_ec2.types.product_code_string_list._serialize_ec2_query(
             value["product_codes"], pairs, f"{key_prefix}ProductCode"
         )
     if "user_groups" in value:
         import capo_ec2.types.user_group_string_list
 
-        capo_ec2.types.user_group_string_list.serialize_ec2_query(
+        capo_ec2.types.user_group_string_list._serialize_ec2_query(
             value["user_groups"], pairs, f"{key_prefix}UserGroup"
         )
     if "user_ids" in value:
         import capo_ec2.types.user_id_string_list
 
-        capo_ec2.types.user_id_string_list.serialize_ec2_query(
+        capo_ec2.types.user_id_string_list._serialize_ec2_query(
             value["user_ids"], pairs, f"{key_prefix}UserId"
         )
     if "value" in value:
@@ -107,13 +107,13 @@ def serialize_ec2_query(
     if "organization_arns" in value:
         import capo_ec2.types.organization_arn_string_list
 
-        capo_ec2.types.organization_arn_string_list.serialize_ec2_query(
+        capo_ec2.types.organization_arn_string_list._serialize_ec2_query(
             value["organization_arns"], pairs, f"{key_prefix}OrganizationArn"
         )
     if "organizational_unit_arns" in value:
         import capo_ec2.types.organizational_unit_arn_string_list
 
-        capo_ec2.types.organizational_unit_arn_string_list.serialize_ec2_query(
+        capo_ec2.types.organizational_unit_arn_string_list._serialize_ec2_query(
             value["organizational_unit_arns"],
             pairs,
             f"{key_prefix}OrganizationalUnitArn",
@@ -121,7 +121,7 @@ def serialize_ec2_query(
     if "imds_support" in value:
         import capo_ec2.types.attribute_value
 
-        capo_ec2.types.attribute_value.serialize_ec2_query(
+        capo_ec2.types.attribute_value._serialize_ec2_query(
             value["imds_support"], pairs, f"{key_prefix}ImdsSupport"
         )
     if "dry_run" in value:

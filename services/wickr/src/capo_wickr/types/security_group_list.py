@@ -9,12 +9,12 @@ SecurityGroupList: TypeAlias = list["capo_wickr.types.security_group.SecurityGro
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> SecurityGroupList:
+def _deserialize_json(data: list) -> SecurityGroupList:
     import capo_wickr.types.security_group
 
     out: SecurityGroupList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_wickr.types.security_group.deserialize_json(item))
+        out.append(capo_wickr.types.security_group._deserialize_json(item))
     return out

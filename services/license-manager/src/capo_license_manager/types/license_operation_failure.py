@@ -31,7 +31,7 @@ class LicenseOperationFailure(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> LicenseOperationFailure:
+def _deserialize_aws_json_1_1(data: dict) -> LicenseOperationFailure:
     out: LicenseOperationFailure = {}  # type: ignore[typeddict-item]
     if data.get("ResourceArn") is not None:
         out["resource_arn"] = data["ResourceArn"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseOperationFailure:
         import capo_license_manager.types.resource_type
 
         out["resource_type"] = (
-            capo_license_manager.types.resource_type.deserialize_aws_json_1_1(
+            capo_license_manager.types.resource_type._deserialize_aws_json_1_1(
                 data["ResourceType"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseOperationFailure:
         import capo_license_manager.types.date_time
 
         out["failure_time"] = (
-            capo_license_manager.types.date_time.deserialize_aws_json_1_1(
+            capo_license_manager.types.date_time._deserialize_aws_json_1_1(
                 data["FailureTime"]
             )
         )
@@ -63,7 +63,7 @@ def deserialize_aws_json_1_1(data: dict) -> LicenseOperationFailure:
         import capo_license_manager.types.metadata_list
 
         out["metadata_list"] = (
-            capo_license_manager.types.metadata_list.deserialize_aws_json_1_1(
+            capo_license_manager.types.metadata_list._deserialize_aws_json_1_1(
                 data["MetadataList"]
             )
         )

@@ -17,18 +17,18 @@ class SearchContactsAdditionalTimeRange(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchContactsAdditionalTimeRange) -> dict:
+def _serialize_json(value: SearchContactsAdditionalTimeRange) -> dict:
     out: dict = {}
     import capo_connect.types.search_contacts_additional_time_range_criteria_list
 
     out["Criteria"] = (
-        capo_connect.types.search_contacts_additional_time_range_criteria_list.serialize_json(
+        capo_connect.types.search_contacts_additional_time_range_criteria_list._serialize_json(
             value["criteria"]
         )
     )
     import capo_connect.types.search_contacts_match_type
 
-    out["MatchType"] = capo_connect.types.search_contacts_match_type.serialize_json(
+    out["MatchType"] = capo_connect.types.search_contacts_match_type._serialize_json(
         value["match_type"]
     )
     return out

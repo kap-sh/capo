@@ -21,6 +21,6 @@ class GetFunctionUrlConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetFunctionUrlConfigRequest) -> dict:
+def _serialize_json(value: GetFunctionUrlConfigRequest) -> dict:
     out: dict = {}
     return out

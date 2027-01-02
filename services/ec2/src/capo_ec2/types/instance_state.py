@@ -19,7 +19,7 @@ class InstanceState(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> InstanceState:
+def _deserialize_ec2_query(el: Element) -> InstanceState:
     out: InstanceState = {}  # type: ignore[typeddict-item]
     child_code = el.find("code")
     if child_code is not None:
@@ -28,7 +28,7 @@ def deserialize_ec2_query(el: Element) -> InstanceState:
     if child_name is not None:
         import capo_ec2.types.instance_state_name
 
-        out["name"] = capo_ec2.types.instance_state_name.deserialize_ec2_query(
+        out["name"] = capo_ec2.types.instance_state_name._deserialize_ec2_query(
             child_name
         )
     return out

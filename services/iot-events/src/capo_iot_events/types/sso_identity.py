@@ -17,7 +17,7 @@ class SSOIdentity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SSOIdentity) -> dict:
+def _serialize_json(value: SSOIdentity) -> dict:
     out: dict = {}
     out["identityStoreId"] = value["identity_store_id"]
     if "user_id" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: SSOIdentity) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> SSOIdentity:
+def _deserialize_json(data: dict) -> SSOIdentity:
     out: SSOIdentity = {}  # type: ignore[typeddict-item]
     if data.get("identityStoreId") is not None:
         out["identity_store_id"] = data["identityStoreId"]

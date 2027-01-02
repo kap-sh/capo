@@ -26,7 +26,7 @@ class DescribeAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeAccountSettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeAccountSettingsResponse:
     out: DescribeAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MaxQueryTCU") is not None:
         out["max_query_tcu"] = data["MaxQueryTCU"]
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAccountSettingsResponse:
         import capo_timestream_query.types.query_pricing_model
 
         out["query_pricing_model"] = (
-            capo_timestream_query.types.query_pricing_model.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_pricing_model._deserialize_aws_json_1_0(
                 data["QueryPricingModel"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeAccountSettingsResponse:
         import capo_timestream_query.types.query_compute_response
 
         out["query_compute"] = (
-            capo_timestream_query.types.query_compute_response.deserialize_aws_json_1_0(
+            capo_timestream_query.types.query_compute_response._deserialize_aws_json_1_0(
                 data["QueryCompute"]
             )
         )

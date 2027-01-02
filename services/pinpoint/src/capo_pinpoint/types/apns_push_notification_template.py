@@ -27,12 +27,12 @@ class APNSPushNotificationTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: APNSPushNotificationTemplate) -> dict:
+def _serialize_json(value: APNSPushNotificationTemplate) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_pinpoint.types.action
 
-        out["Action"] = capo_pinpoint.types.action.serialize_json(value["action"])
+        out["Action"] = capo_pinpoint.types.action._serialize_json(value["action"])
     if "body" in value:
         out["Body"] = value["body"]
     if "media_url" in value:
@@ -48,12 +48,12 @@ def serialize_json(value: APNSPushNotificationTemplate) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> APNSPushNotificationTemplate:
+def _deserialize_json(data: dict) -> APNSPushNotificationTemplate:
     out: APNSPushNotificationTemplate = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_pinpoint.types.action
 
-        out["action"] = capo_pinpoint.types.action.deserialize_json(data["Action"])
+        out["action"] = capo_pinpoint.types.action._deserialize_json(data["Action"])
     if data.get("Body") is not None:
         out["body"] = data["Body"]
     if data.get("MediaUrl") is not None:

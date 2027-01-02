@@ -19,7 +19,7 @@ class EndpointIdentifier(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EndpointIdentifier) -> dict:
+def _serialize_aws_json_1_1(value: EndpointIdentifier) -> dict:
     out: dict = {}
     out["EndpointId"] = value["endpoint_id"]
     if "client_ip_preservation_enabled" in value:

@@ -19,7 +19,7 @@ class PutIndexPolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PutIndexPolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: PutIndexPolicyRequest) -> dict:
     out: dict = {}
     out["logGroupIdentifier"] = value["log_group_identifier"]
     out["policyDocument"] = value["policy_document"]

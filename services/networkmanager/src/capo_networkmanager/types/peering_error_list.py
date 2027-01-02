@@ -11,12 +11,12 @@ PeeringErrorList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PeeringErrorList:
+def _deserialize_json(data: list) -> PeeringErrorList:
     import capo_networkmanager.types.peering_error
 
     out: PeeringErrorList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.peering_error.deserialize_json(item))
+        out.append(capo_networkmanager.types.peering_error._deserialize_json(item))
     return out

@@ -30,14 +30,14 @@ class ListRemoteSourceActionInvocationsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRemoteSourceActionInvocationsRequest) -> dict:
+def _serialize_json(value: ListRemoteSourceActionInvocationsRequest) -> dict:
     out: dict = {}
     out["remoteSourceActionJobID"] = value["remote_source_action_job_id"]
     if "filters" in value:
         import capo_mgn.types.list_remote_source_action_invocations_request_filters
 
         out["filters"] = (
-            capo_mgn.types.list_remote_source_action_invocations_request_filters.serialize_json(
+            capo_mgn.types.list_remote_source_action_invocations_request_filters._serialize_json(
                 value["filters"]
             )
         )

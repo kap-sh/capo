@@ -21,6 +21,6 @@ class ListManagedMicrovmImageVersionsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedMicrovmImageVersionsInput) -> dict:
+def _serialize_json(value: ListManagedMicrovmImageVersionsInput) -> dict:
     out: dict = {}
     return out

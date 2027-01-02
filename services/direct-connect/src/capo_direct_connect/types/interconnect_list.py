@@ -11,7 +11,7 @@ InterconnectList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InterconnectList:
+def _deserialize_aws_json_1_1(data: list) -> InterconnectList:
     import capo_direct_connect.types.interconnect
 
     out: InterconnectList = []
@@ -19,18 +19,18 @@ def deserialize_aws_json_1_1(data: list) -> InterconnectList:
         if item is None:
             continue
         out.append(
-            capo_direct_connect.types.interconnect.deserialize_aws_json_1_1(item)
+            capo_direct_connect.types.interconnect._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> InterconnectList:
+def _deserialize_cbor(data: list) -> InterconnectList:
     import capo_direct_connect.types.interconnect
 
     out: InterconnectList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_direct_connect.types.interconnect.deserialize_cbor(item))
+        out.append(capo_direct_connect.types.interconnect._deserialize_cbor(item))
     return out

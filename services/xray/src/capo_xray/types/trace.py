@@ -23,7 +23,7 @@ class Trace(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Trace:
+def _deserialize_json(data: dict) -> Trace:
     out: Trace = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> Trace:
     if data.get("Segments") is not None:
         import capo_xray.types.segment_list
 
-        out["segments"] = capo_xray.types.segment_list.deserialize_json(
+        out["segments"] = capo_xray.types.segment_list._deserialize_json(
             data["Segments"]
         )
     return out

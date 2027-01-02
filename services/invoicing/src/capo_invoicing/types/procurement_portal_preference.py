@@ -108,7 +108,7 @@ class ProcurementPortalPreference(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
+def _deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
     out: ProcurementPortalPreference = {}  # type: ignore[typeddict-item]
     if data.get("AwsAccountId") is not None:
         out["aws_account_id"] = data["AwsAccountId"]
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.procurement_portal_name
 
         out["procurement_portal_name"] = (
-            capo_invoicing.types.procurement_portal_name.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_name._deserialize_aws_json_1_0(
                 data["ProcurementPortalName"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.buyer_domain
 
         out["buyer_domain"] = (
-            capo_invoicing.types.buyer_domain.deserialize_aws_json_1_0(
+            capo_invoicing.types.buyer_domain._deserialize_aws_json_1_0(
                 data["BuyerDomain"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.supplier_domain
 
         out["supplier_domain"] = (
-            capo_invoicing.types.supplier_domain.deserialize_aws_json_1_0(
+            capo_invoicing.types.supplier_domain._deserialize_aws_json_1_0(
                 data["SupplierDomain"]
             )
         )
@@ -176,7 +176,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.procurement_portal_preference_selector
 
         out["selector"] = (
-            capo_invoicing.types.procurement_portal_preference_selector.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_selector._deserialize_aws_json_1_0(
                 data["Selector"]
             )
         )
@@ -194,7 +194,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.test_env_preference
 
         out["test_env_preference"] = (
-            capo_invoicing.types.test_env_preference.deserialize_aws_json_1_0(
+            capo_invoicing.types.test_env_preference._deserialize_aws_json_1_0(
                 data["TestEnvPreference"]
             )
         )
@@ -206,7 +206,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.einvoice_delivery_preference
 
         out["einvoice_delivery_preference"] = (
-            capo_invoicing.types.einvoice_delivery_preference.deserialize_aws_json_1_0(
+            capo_invoicing.types.einvoice_delivery_preference._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryPreference"]
             )
         )
@@ -220,21 +220,21 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.marketplace_punch_out_preference
 
         out["marketplace_punch_out_preference"] = (
-            capo_invoicing.types.marketplace_punch_out_preference.deserialize_aws_json_1_0(
+            capo_invoicing.types.marketplace_punch_out_preference._deserialize_aws_json_1_0(
                 data["MarketplacePunchOutPreference"]
             )
         )
     if data.get("Contacts") is not None:
         import capo_invoicing.types.contacts
 
-        out["contacts"] = capo_invoicing.types.contacts.deserialize_aws_json_1_0(
+        out["contacts"] = capo_invoicing.types.contacts._deserialize_aws_json_1_0(
             data["Contacts"]
         )
     if data.get("EinvoiceDeliveryPreferenceStatus") is not None:
         import capo_invoicing.types.procurement_portal_preference_status
 
         out["einvoice_delivery_preference_status"] = (
-            capo_invoicing.types.procurement_portal_preference_status.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_status._deserialize_aws_json_1_0(
                 data["EinvoiceDeliveryPreferenceStatus"]
             )
         )
@@ -246,7 +246,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types.procurement_portal_preference_status
 
         out["purchase_order_retrieval_preference_status"] = (
-            capo_invoicing.types.procurement_portal_preference_status.deserialize_aws_json_1_0(
+            capo_invoicing.types.procurement_portal_preference_status._deserialize_aws_json_1_0(
                 data["PurchaseOrderRetrievalPreferenceStatus"]
             )
         )
@@ -262,7 +262,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types._prelude.timestamp
 
         out["create_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["CreateDate"]
             )
         )
@@ -276,7 +276,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
         import capo_invoicing.types._prelude.timestamp
 
         out["last_update_date"] = (
-            capo_invoicing.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_invoicing.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["LastUpdateDate"]
             )
         )
@@ -289,7 +289,7 @@ def deserialize_aws_json_1_0(data: dict) -> ProcurementPortalPreference:
     return out
 
 
-def redact_sensitive(value: ProcurementPortalPreference) -> dict[str, Any]:
+def _redact_sensitive(value: ProcurementPortalPreference) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "einvoice_delivery_email" in value:
         out["einvoice_delivery_email"] = "*** Sensitive Data Redacted ***"
@@ -297,14 +297,14 @@ def redact_sensitive(value: ProcurementPortalPreference) -> dict[str, Any]:
         import capo_invoicing.types.test_env_preference
 
         out["test_env_preference"] = (
-            capo_invoicing.types.test_env_preference.redact_sensitive(
+            capo_invoicing.types.test_env_preference._redact_sensitive(
                 value["test_env_preference"]
             )
         )
     if "contacts" in value:
         import capo_invoicing.types.contacts
 
-        out["contacts"] = capo_invoicing.types.contacts.redact_sensitive(
+        out["contacts"] = capo_invoicing.types.contacts._redact_sensitive(
             value["contacts"]
         )
     return out

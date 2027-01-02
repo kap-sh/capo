@@ -27,7 +27,7 @@ class LaunchTemplateDiskConf(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LaunchTemplateDiskConf) -> dict:
+def _serialize_json(value: LaunchTemplateDiskConf) -> dict:
     out: dict = {}
     if "volume_type" in value:
         out["volumeType"] = value["volume_type"]
@@ -42,7 +42,7 @@ def serialize_json(value: LaunchTemplateDiskConf) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LaunchTemplateDiskConf:
+def _deserialize_json(data: dict) -> LaunchTemplateDiskConf:
     out: LaunchTemplateDiskConf = {}  # type: ignore[typeddict-item]
     if data.get("volumeType") is not None:
         out["volume_type"] = data["volumeType"]

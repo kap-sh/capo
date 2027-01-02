@@ -11,10 +11,10 @@ PutVectorsInputList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVectorsInputList) -> list:
+def _serialize_json(value: PutVectorsInputList) -> list:
     import capo_s3vectors.types.put_input_vector
 
     out: list = []
     for item in value:
-        out.append(capo_s3vectors.types.put_input_vector.serialize_json(item))
+        out.append(capo_s3vectors.types.put_input_vector._serialize_json(item))
     return out

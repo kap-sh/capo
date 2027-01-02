@@ -21,13 +21,13 @@ class OptimizationJobModelSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OptimizationJobModelSource) -> dict:
+def _serialize_aws_json_1_1(value: OptimizationJobModelSource) -> dict:
     out: dict = {}
     if "s3" in value:
         import capo_sagemaker.types.optimization_job_model_source_s3
 
         out["S3"] = (
-            capo_sagemaker.types.optimization_job_model_source_s3.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_model_source_s3._serialize_aws_json_1_1(
                 value["s3"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_aws_json_1_1(value: OptimizationJobModelSource) -> dict:
         import capo_sagemaker.types.optimization_sage_maker_model
 
         out["SageMakerModel"] = (
-            capo_sagemaker.types.optimization_sage_maker_model.serialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_sage_maker_model._serialize_aws_json_1_1(
                 value["sage_maker_model"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OptimizationJobModelSource:
+def _deserialize_aws_json_1_1(data: dict) -> OptimizationJobModelSource:
     out: OptimizationJobModelSource = {}  # type: ignore[typeddict-item]
     if data.get("S3") is not None:
         import capo_sagemaker.types.optimization_job_model_source_s3
 
         out["s3"] = (
-            capo_sagemaker.types.optimization_job_model_source_s3.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_job_model_source_s3._deserialize_aws_json_1_1(
                 data["S3"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> OptimizationJobModelSource:
         import capo_sagemaker.types.optimization_sage_maker_model
 
         out["sage_maker_model"] = (
-            capo_sagemaker.types.optimization_sage_maker_model.deserialize_aws_json_1_1(
+            capo_sagemaker.types.optimization_sage_maker_model._deserialize_aws_json_1_1(
                 data["SageMakerModel"]
             )
         )

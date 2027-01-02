@@ -19,19 +19,19 @@ class LinkAttributeUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LinkAttributeUpdate) -> dict:
+def _serialize_json(value: LinkAttributeUpdate) -> dict:
     out: dict = {}
     if "attribute_key" in value:
         import capo_clouddirectory.types.attribute_key
 
-        out["AttributeKey"] = capo_clouddirectory.types.attribute_key.serialize_json(
+        out["AttributeKey"] = capo_clouddirectory.types.attribute_key._serialize_json(
             value["attribute_key"]
         )
     if "attribute_action" in value:
         import capo_clouddirectory.types.link_attribute_action
 
         out["AttributeAction"] = (
-            capo_clouddirectory.types.link_attribute_action.serialize_json(
+            capo_clouddirectory.types.link_attribute_action._serialize_json(
                 value["attribute_action"]
             )
         )

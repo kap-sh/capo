@@ -39,7 +39,7 @@ class Settings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Settings) -> dict:
+def _serialize_aws_json_1_1(value: Settings) -> dict:
     out: dict = {}
     if "vocabulary_name" in value:
         out["VocabularyName"] = value["vocabulary_name"]
@@ -59,14 +59,14 @@ def serialize_aws_json_1_1(value: Settings) -> dict:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_transcribe.types.vocabulary_filter_method.serialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filter_method._serialize_aws_json_1_1(
                 value["vocabulary_filter_method"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Settings:
+def _deserialize_aws_json_1_1(data: dict) -> Settings:
     out: Settings = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> Settings:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_transcribe.types.vocabulary_filter_method.deserialize_aws_json_1_1(
+            capo_transcribe.types.vocabulary_filter_method._deserialize_aws_json_1_1(
                 data["VocabularyFilterMethod"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> Settings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Settings) -> dict:
+def _serialize_cbor(value: Settings) -> dict:
     out: dict = {}
     if "vocabulary_name" in value:
         out["VocabularyName"] = value["vocabulary_name"]
@@ -114,14 +114,14 @@ def serialize_cbor(value: Settings) -> dict:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["VocabularyFilterMethod"] = (
-            capo_transcribe.types.vocabulary_filter_method.serialize_cbor(
+            capo_transcribe.types.vocabulary_filter_method._serialize_cbor(
                 value["vocabulary_filter_method"]
             )
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> Settings:
+def _deserialize_cbor(data: dict) -> Settings:
     out: Settings = {}  # type: ignore[typeddict-item]
     if data.get("VocabularyName") is not None:
         out["vocabulary_name"] = data["VocabularyName"]
@@ -141,7 +141,7 @@ def deserialize_cbor(data: dict) -> Settings:
         import capo_transcribe.types.vocabulary_filter_method
 
         out["vocabulary_filter_method"] = (
-            capo_transcribe.types.vocabulary_filter_method.deserialize_cbor(
+            capo_transcribe.types.vocabulary_filter_method._deserialize_cbor(
                 data["VocabularyFilterMethod"]
             )
         )

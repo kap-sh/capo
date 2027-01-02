@@ -20,13 +20,13 @@ class SpaceCodeEditorAppSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SpaceCodeEditorAppSettings) -> dict:
+def _serialize_aws_json_1_1(value: SpaceCodeEditorAppSettings) -> dict:
     out: dict = {}
     if "default_resource_spec" in value:
         import capo_sagemaker.types.resource_spec
 
         out["DefaultResourceSpec"] = (
-            capo_sagemaker.types.resource_spec.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._serialize_aws_json_1_1(
                 value["default_resource_spec"]
             )
         )
@@ -34,20 +34,20 @@ def serialize_aws_json_1_1(value: SpaceCodeEditorAppSettings) -> dict:
         import capo_sagemaker.types.space_app_lifecycle_management
 
         out["AppLifecycleManagement"] = (
-            capo_sagemaker.types.space_app_lifecycle_management.serialize_aws_json_1_1(
+            capo_sagemaker.types.space_app_lifecycle_management._serialize_aws_json_1_1(
                 value["app_lifecycle_management"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SpaceCodeEditorAppSettings:
+def _deserialize_aws_json_1_1(data: dict) -> SpaceCodeEditorAppSettings:
     out: SpaceCodeEditorAppSettings = {}  # type: ignore[typeddict-item]
     if data.get("DefaultResourceSpec") is not None:
         import capo_sagemaker.types.resource_spec
 
         out["default_resource_spec"] = (
-            capo_sagemaker.types.resource_spec.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_spec._deserialize_aws_json_1_1(
                 data["DefaultResourceSpec"]
             )
         )
@@ -55,7 +55,7 @@ def deserialize_aws_json_1_1(data: dict) -> SpaceCodeEditorAppSettings:
         import capo_sagemaker.types.space_app_lifecycle_management
 
         out["app_lifecycle_management"] = (
-            capo_sagemaker.types.space_app_lifecycle_management.deserialize_aws_json_1_1(
+            capo_sagemaker.types.space_app_lifecycle_management._deserialize_aws_json_1_1(
                 data["AppLifecycleManagement"]
             )
         )

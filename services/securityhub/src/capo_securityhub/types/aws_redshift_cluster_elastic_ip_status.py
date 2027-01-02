@@ -16,7 +16,7 @@ class AwsRedshiftClusterElasticIpStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsRedshiftClusterElasticIpStatus) -> dict:
+def _serialize_json(value: AwsRedshiftClusterElasticIpStatus) -> dict:
     out: dict = {}
     if "elastic_ip" in value:
         out["ElasticIp"] = value["elastic_ip"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsRedshiftClusterElasticIpStatus) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsRedshiftClusterElasticIpStatus:
+def _deserialize_json(data: dict) -> AwsRedshiftClusterElasticIpStatus:
     out: AwsRedshiftClusterElasticIpStatus = {}  # type: ignore[typeddict-item]
     if data.get("ElasticIp") is not None:
         out["elastic_ip"] = data["ElasticIp"]

@@ -22,13 +22,13 @@ class EvaluationResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
+def _deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceStatus") is not None:
         import capo_fms.types.policy_compliance_status_type
 
         out["compliance_status"] = (
-            capo_fms.types.policy_compliance_status_type.deserialize_aws_json_1_1(
+            capo_fms.types.policy_compliance_status_type._deserialize_aws_json_1_1(
                 data["ComplianceStatus"]
             )
         )
@@ -44,13 +44,13 @@ def deserialize_aws_json_1_1(data: dict) -> EvaluationResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> EvaluationResult:
+def _deserialize_cbor(data: dict) -> EvaluationResult:
     out: EvaluationResult = {}  # type: ignore[typeddict-item]
     if data.get("ComplianceStatus") is not None:
         import capo_fms.types.policy_compliance_status_type
 
         out["compliance_status"] = (
-            capo_fms.types.policy_compliance_status_type.deserialize_cbor(
+            capo_fms.types.policy_compliance_status_type._deserialize_cbor(
                 data["ComplianceStatus"]
             )
         )

@@ -22,7 +22,7 @@ class DescribeConnectionLoaRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeConnectionLoaRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeConnectionLoaRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     if "provider_name" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: DescribeConnectionLoaRequest) -> dict:
         import capo_direct_connect.types.loa_content_type
 
         out["loaContentType"] = (
-            capo_direct_connect.types.loa_content_type.serialize_aws_json_1_1(
+            capo_direct_connect.types.loa_content_type._serialize_aws_json_1_1(
                 value["loa_content_type"]
             )
         )
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: DescribeConnectionLoaRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeConnectionLoaRequest) -> dict:
+def _serialize_cbor(value: DescribeConnectionLoaRequest) -> dict:
     out: dict = {}
     out["connectionId"] = value["connection_id"]
     if "provider_name" in value:
@@ -48,7 +48,7 @@ def serialize_cbor(value: DescribeConnectionLoaRequest) -> dict:
         import capo_direct_connect.types.loa_content_type
 
         out["loaContentType"] = (
-            capo_direct_connect.types.loa_content_type.serialize_cbor(
+            capo_direct_connect.types.loa_content_type._serialize_cbor(
                 value["loa_content_type"]
             )
         )

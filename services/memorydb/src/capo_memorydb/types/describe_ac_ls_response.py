@@ -17,12 +17,12 @@ class DescribeACLsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeACLsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeACLsResponse:
     out: DescribeACLsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ACLs") is not None:
         import capo_memorydb.types.acl_list
 
-        out["ac_ls"] = capo_memorydb.types.acl_list.deserialize_aws_json_1_1(
+        out["ac_ls"] = capo_memorydb.types.acl_list._deserialize_aws_json_1_1(
             data["ACLs"]
         )
     if data.get("NextToken") is not None:
@@ -31,12 +31,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeACLsResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeACLsResponse:
+def _deserialize_cbor(data: dict) -> DescribeACLsResponse:
     out: DescribeACLsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ACLs") is not None:
         import capo_memorydb.types.acl_list
 
-        out["ac_ls"] = capo_memorydb.types.acl_list.deserialize_cbor(data["ACLs"])
+        out["ac_ls"] = capo_memorydb.types.acl_list._deserialize_cbor(data["ACLs"])
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
     return out

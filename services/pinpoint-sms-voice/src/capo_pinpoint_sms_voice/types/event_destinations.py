@@ -11,7 +11,7 @@ EventDestinations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> EventDestinations:
+def _deserialize_json(data: list) -> EventDestinations:
     import capo_pinpoint_sms_voice.types.event_destination
 
     out: EventDestinations = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> EventDestinations:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice.types.event_destination.deserialize_json(item)
+            capo_pinpoint_sms_voice.types.event_destination._deserialize_json(item)
         )
     return out

@@ -11,7 +11,7 @@ EdgeDeploymentPlanSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EdgeDeploymentPlanSummaries:
+def _deserialize_aws_json_1_1(data: list) -> EdgeDeploymentPlanSummaries:
     import capo_sagemaker.types.edge_deployment_plan_summary
 
     out: EdgeDeploymentPlanSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> EdgeDeploymentPlanSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.edge_deployment_plan_summary.deserialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_plan_summary._deserialize_aws_json_1_1(
                 item
             )
         )

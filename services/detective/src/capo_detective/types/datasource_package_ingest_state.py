@@ -10,5 +10,5 @@ DatasourcePackageIngestState: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DatasourcePackageIngestState:
+def _deserialize_json(data: str) -> DatasourcePackageIngestState:
     return cast(DatasourcePackageIngestState, data)

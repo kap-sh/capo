@@ -14,7 +14,7 @@ class BedrockModelImportMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BedrockModelImportMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> BedrockModelImportMetadata:
     out: BedrockModelImportMetadata = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

@@ -9,13 +9,15 @@ class PublicSourceEndpointNetworkingConfigurationAllowRule(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PublicSourceEndpointNetworkingConfigurationAllowRule) -> dict:
+def _serialize_json(
+    value: PublicSourceEndpointNetworkingConfigurationAllowRule,
+) -> dict:
     out: dict = {}
     out["cidr"] = value["cidr"]
     return out
 
 
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> PublicSourceEndpointNetworkingConfigurationAllowRule:
     out: PublicSourceEndpointNetworkingConfigurationAllowRule = {}  # type: ignore[typeddict-item]

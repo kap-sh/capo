@@ -43,7 +43,7 @@ class PublishPackageVersionRequest(TypedDict, closed=True):
     """<p>Specifies whether the package version should remain in the <code>unfinished</code> state. If omitted, the package version status will be set to <code>Published</code> (see <a href="https://docs.aws.amazon.com/codeartifact/latest/ug/packages-overview.html#package-version-status">Package version status</a> in the <i>CodeArtifact User Guide</i>).</p> <p>Valid values: <code>unfinished</code> </p>"""
 
 
-def redact_sensitive(value: PublishPackageVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(value: PublishPackageVersionRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "asset_content" in value:
         out["asset_content"] = "*** Streaming Data Redacted ***"

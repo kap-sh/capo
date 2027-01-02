@@ -19,13 +19,13 @@ class DataIntegrationEventDatasetTargetConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataIntegrationEventDatasetTargetConfiguration) -> dict:
+def _serialize_json(value: DataIntegrationEventDatasetTargetConfiguration) -> dict:
     out: dict = {}
     out["datasetIdentifier"] = value["dataset_identifier"]
     import capo_supplychain.types.data_integration_event_dataset_operation_type
 
     out["operationType"] = (
-        capo_supplychain.types.data_integration_event_dataset_operation_type.serialize_json(
+        capo_supplychain.types.data_integration_event_dataset_operation_type._serialize_json(
             value["operation_type"]
         )
     )

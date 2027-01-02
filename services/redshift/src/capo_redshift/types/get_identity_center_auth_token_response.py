@@ -19,7 +19,7 @@ class GetIdentityCenterAuthTokenResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetIdentityCenterAuthTokenResponse:
+def _deserialize_query(el: Element) -> GetIdentityCenterAuthTokenResponse:
     out: GetIdentityCenterAuthTokenResponse = {}  # type: ignore[typeddict-item]
     child_token = el.find("Token")
     if child_token is not None:
@@ -28,13 +28,13 @@ def deserialize_query(el: Element) -> GetIdentityCenterAuthTokenResponse:
     if child_expiration_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["expiration_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["expiration_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_expiration_time
         )
     return out
 
 
-def redact_sensitive(value: GetIdentityCenterAuthTokenResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetIdentityCenterAuthTokenResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

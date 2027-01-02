@@ -6,9 +6,9 @@ AutoApprovalRule: TypeAlias = Literal["APPROVE_ALL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AutoApprovalRule) -> str:
+def _serialize_json(value: AutoApprovalRule) -> str:
     return value
 
 
-def deserialize_json(data: str) -> AutoApprovalRule:
+def _deserialize_json(data: str) -> AutoApprovalRule:
     return cast(AutoApprovalRule, data)

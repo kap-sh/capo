@@ -36,7 +36,7 @@ Parameters: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Parameters) -> dict:
+def _serialize_aws_json_1_0(value: Parameters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"Parameters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: Parameters) -> dict:
         import capo_timestream_influxdb.types.influx_d_bv2_parameters
 
         return {
-            "InfluxDBv2": capo_timestream_influxdb.types.influx_d_bv2_parameters.serialize_aws_json_1_0(
+            "InfluxDBv2": capo_timestream_influxdb.types.influx_d_bv2_parameters._serialize_aws_json_1_0(
                 value["InfluxDBv2"]
             )
         }
@@ -53,7 +53,7 @@ def serialize_aws_json_1_0(value: Parameters) -> dict:
         import capo_timestream_influxdb.types.influx_d_bv3_core_parameters
 
         return {
-            "InfluxDBv3Core": capo_timestream_influxdb.types.influx_d_bv3_core_parameters.serialize_aws_json_1_0(
+            "InfluxDBv3Core": capo_timestream_influxdb.types.influx_d_bv3_core_parameters._serialize_aws_json_1_0(
                 value["InfluxDBv3Core"]
             )
         }
@@ -61,7 +61,7 @@ def serialize_aws_json_1_0(value: Parameters) -> dict:
         import capo_timestream_influxdb.types.influx_d_bv3_enterprise_parameters
 
         return {
-            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_parameters.serialize_aws_json_1_0(
+            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_parameters._serialize_aws_json_1_0(
                 value["InfluxDBv3Enterprise"]
             )
         }
@@ -69,12 +69,12 @@ def serialize_aws_json_1_0(value: Parameters) -> dict:
         raise SerializationError("Parameters: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> Parameters:
+def _deserialize_aws_json_1_0(data: dict) -> Parameters:
     if data.get("InfluxDBv2") is not None:
         import capo_timestream_influxdb.types.influx_d_bv2_parameters
 
         return {
-            "InfluxDBv2": capo_timestream_influxdb.types.influx_d_bv2_parameters.deserialize_aws_json_1_0(
+            "InfluxDBv2": capo_timestream_influxdb.types.influx_d_bv2_parameters._deserialize_aws_json_1_0(
                 data["InfluxDBv2"]
             )
         }
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_0(data: dict) -> Parameters:
         import capo_timestream_influxdb.types.influx_d_bv3_core_parameters
 
         return {
-            "InfluxDBv3Core": capo_timestream_influxdb.types.influx_d_bv3_core_parameters.deserialize_aws_json_1_0(
+            "InfluxDBv3Core": capo_timestream_influxdb.types.influx_d_bv3_core_parameters._deserialize_aws_json_1_0(
                 data["InfluxDBv3Core"]
             )
         }
@@ -90,7 +90,7 @@ def deserialize_aws_json_1_0(data: dict) -> Parameters:
         import capo_timestream_influxdb.types.influx_d_bv3_enterprise_parameters
 
         return {
-            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_parameters.deserialize_aws_json_1_0(
+            "InfluxDBv3Enterprise": capo_timestream_influxdb.types.influx_d_bv3_enterprise_parameters._deserialize_aws_json_1_0(
                 data["InfluxDBv3Enterprise"]
             )
         }

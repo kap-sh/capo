@@ -14,7 +14,7 @@ class CreateTableBucketResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateTableBucketResponse:
+def _deserialize_json(data: dict) -> CreateTableBucketResponse:
     out: CreateTableBucketResponse = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]

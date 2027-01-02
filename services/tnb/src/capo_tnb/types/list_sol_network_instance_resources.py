@@ -11,12 +11,14 @@ ListSolNetworkInstanceResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ListSolNetworkInstanceResources:
+def _deserialize_json(data: list) -> ListSolNetworkInstanceResources:
     import capo_tnb.types.list_sol_network_instance_info
 
     out: ListSolNetworkInstanceResources = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_tnb.types.list_sol_network_instance_info.deserialize_json(item))
+        out.append(
+            capo_tnb.types.list_sol_network_instance_info._deserialize_json(item)
+        )
     return out

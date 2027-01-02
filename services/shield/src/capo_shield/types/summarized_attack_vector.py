@@ -19,7 +19,7 @@ class SummarizedAttackVector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SummarizedAttackVector:
+def _deserialize_aws_json_1_1(data: dict) -> SummarizedAttackVector:
     out: SummarizedAttackVector = {}  # type: ignore[typeddict-item]
     if data.get("VectorType") is not None:
         out["vector_type"] = data["VectorType"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> SummarizedAttackVector:
         import capo_shield.types.summarized_counter_list
 
         out["vector_counters"] = (
-            capo_shield.types.summarized_counter_list.deserialize_aws_json_1_1(
+            capo_shield.types.summarized_counter_list._deserialize_aws_json_1_1(
                 data["VectorCounters"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> SummarizedAttackVector:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> SummarizedAttackVector:
+def _deserialize_cbor(data: dict) -> SummarizedAttackVector:
     out: SummarizedAttackVector = {}  # type: ignore[typeddict-item]
     if data.get("VectorType") is not None:
         out["vector_type"] = data["VectorType"]
@@ -47,7 +47,7 @@ def deserialize_cbor(data: dict) -> SummarizedAttackVector:
         import capo_shield.types.summarized_counter_list
 
         out["vector_counters"] = (
-            capo_shield.types.summarized_counter_list.deserialize_cbor(
+            capo_shield.types.summarized_counter_list._deserialize_cbor(
                 data["VectorCounters"]
             )
         )

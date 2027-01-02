@@ -47,7 +47,7 @@ class ComputeConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ComputeConfig) -> dict:
+def _serialize_aws_json_1_1(value: ComputeConfig) -> dict:
     out: dict = {}
     if "availability_zone" in value:
         out["AvailabilityZone"] = value["availability_zone"]
@@ -69,14 +69,14 @@ def serialize_aws_json_1_1(value: ComputeConfig) -> dict:
         import capo_database_migration_service.types.string_list
 
         out["VpcSecurityGroupIds"] = (
-            capo_database_migration_service.types.string_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.string_list._serialize_aws_json_1_1(
                 value["vpc_security_group_ids"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ComputeConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ComputeConfig:
     out: ComputeConfig = {}  # type: ignore[typeddict-item]
     if data.get("AvailabilityZone") is not None:
         out["availability_zone"] = data["AvailabilityZone"]
@@ -98,7 +98,7 @@ def deserialize_aws_json_1_1(data: dict) -> ComputeConfig:
         import capo_database_migration_service.types.string_list
 
         out["vpc_security_group_ids"] = (
-            capo_database_migration_service.types.string_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.string_list._deserialize_aws_json_1_1(
                 data["VpcSecurityGroupIds"]
             )
         )

@@ -17,28 +17,28 @@ class ConnectedAccountChainConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConnectedAccountChainConfig) -> dict:
+def _serialize_aws_json_1_1(value: ConnectedAccountChainConfig) -> dict:
     out: dict = {}
     import capo_wafv2.types.connected_account_chain
 
-    out["Chain"] = capo_wafv2.types.connected_account_chain.serialize_aws_json_1_1(
+    out["Chain"] = capo_wafv2.types.connected_account_chain._serialize_aws_json_1_1(
         value["chain"]
     )
     import capo_wafv2.types.connected_account_prices
 
-    out["Prices"] = capo_wafv2.types.connected_account_prices.serialize_aws_json_1_1(
+    out["Prices"] = capo_wafv2.types.connected_account_prices._serialize_aws_json_1_1(
         value["prices"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConnectedAccountChainConfig:
+def _deserialize_aws_json_1_1(data: dict) -> ConnectedAccountChainConfig:
     out: ConnectedAccountChainConfig = {}  # type: ignore[typeddict-item]
     if data.get("Chain") is not None:
         import capo_wafv2.types.connected_account_chain
 
         out["chain"] = (
-            capo_wafv2.types.connected_account_chain.deserialize_aws_json_1_1(
+            capo_wafv2.types.connected_account_chain._deserialize_aws_json_1_1(
                 data["Chain"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ConnectedAccountChainConfig:
         import capo_wafv2.types.connected_account_prices
 
         out["prices"] = (
-            capo_wafv2.types.connected_account_prices.deserialize_aws_json_1_1(
+            capo_wafv2.types.connected_account_prices._deserialize_aws_json_1_1(
                 data["Prices"]
             )
         )

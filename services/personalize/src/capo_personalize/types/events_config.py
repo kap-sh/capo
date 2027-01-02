@@ -16,26 +16,26 @@ class EventsConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventsConfig) -> dict:
+def _serialize_aws_json_1_1(value: EventsConfig) -> dict:
     out: dict = {}
     if "event_parameters_list" in value:
         import capo_personalize.types.event_parameters_list
 
         out["eventParametersList"] = (
-            capo_personalize.types.event_parameters_list.serialize_aws_json_1_1(
+            capo_personalize.types.event_parameters_list._serialize_aws_json_1_1(
                 value["event_parameters_list"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EventsConfig:
+def _deserialize_aws_json_1_1(data: dict) -> EventsConfig:
     out: EventsConfig = {}  # type: ignore[typeddict-item]
     if data.get("eventParametersList") is not None:
         import capo_personalize.types.event_parameters_list
 
         out["event_parameters_list"] = (
-            capo_personalize.types.event_parameters_list.deserialize_aws_json_1_1(
+            capo_personalize.types.event_parameters_list._deserialize_aws_json_1_1(
                 data["eventParametersList"]
             )
         )

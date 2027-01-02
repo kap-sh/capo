@@ -23,7 +23,7 @@ class SendMessageContentBlockDeltaEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SendMessageContentBlockDeltaEvent:
+def _deserialize_json(data: dict) -> SendMessageContentBlockDeltaEvent:
     out: SendMessageContentBlockDeltaEvent = {}  # type: ignore[typeddict-item]
     if data.get("index") is not None:
         out["index"] = data["index"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> SendMessageContentBlockDeltaEvent:
         import capo_devops_agent.types.send_message_content_block_delta
 
         out["delta"] = (
-            capo_devops_agent.types.send_message_content_block_delta.deserialize_json(
+            capo_devops_agent.types.send_message_content_block_delta._deserialize_json(
                 data["delta"]
             )
         )
@@ -40,10 +40,10 @@ def deserialize_json(data: dict) -> SendMessageContentBlockDeltaEvent:
     return out
 
 
-def deserialize_event_json(message: Message) -> SendMessageContentBlockDeltaEvent:
+def _deserialize_event_json(message: Message) -> SendMessageContentBlockDeltaEvent:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: SendMessageContentBlockDeltaEvent = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

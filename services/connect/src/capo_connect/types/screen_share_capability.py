@@ -6,9 +6,9 @@ ScreenShareCapability: TypeAlias = Literal["SEND",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScreenShareCapability) -> str:
+def _serialize_json(value: ScreenShareCapability) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ScreenShareCapability:
+def _deserialize_json(data: str) -> ScreenShareCapability:
     return cast(ScreenShareCapability, data)

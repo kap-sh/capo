@@ -29,7 +29,7 @@ class GetBackendResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetBackendResponse:
+def _deserialize_json(data: dict) -> GetBackendResponse:
     out: GetBackendResponse = {}  # type: ignore[typeddict-item]
     if data.get("amplifyFeatureFlags") is not None:
         out["amplify_feature_flags"] = data["amplifyFeatureFlags"]
@@ -43,7 +43,7 @@ def deserialize_json(data: dict) -> GetBackendResponse:
         import capo_amplifybackend.types.list_of__string
 
         out["backend_environment_list"] = (
-            capo_amplifybackend.types.list_of__string.deserialize_json(
+            capo_amplifybackend.types.list_of__string._deserialize_json(
                 data["backendEnvironmentList"]
             )
         )

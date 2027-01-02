@@ -11,5 +11,5 @@ TargetIdList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetIdList) -> list:
+def _serialize_json(value: TargetIdList) -> list:
     return list(value)

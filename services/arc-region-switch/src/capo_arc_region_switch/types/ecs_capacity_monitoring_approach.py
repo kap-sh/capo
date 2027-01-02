@@ -9,18 +9,18 @@ EcsCapacityMonitoringApproach: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EcsCapacityMonitoringApproach) -> str:
+def _serialize_aws_json_1_0(value: EcsCapacityMonitoringApproach) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> EcsCapacityMonitoringApproach:
+def _deserialize_aws_json_1_0(data: str) -> EcsCapacityMonitoringApproach:
     return cast(EcsCapacityMonitoringApproach, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EcsCapacityMonitoringApproach) -> str:
+def _serialize_cbor(value: EcsCapacityMonitoringApproach) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> EcsCapacityMonitoringApproach:
+def _deserialize_cbor(data: str) -> EcsCapacityMonitoringApproach:
     return cast(EcsCapacityMonitoringApproach, data)

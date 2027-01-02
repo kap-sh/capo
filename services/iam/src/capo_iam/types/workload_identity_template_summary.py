@@ -40,7 +40,7 @@ class WorkloadIdentityTemplateSummary(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> WorkloadIdentityTemplateSummary:
+def _deserialize_query(el: Element) -> WorkloadIdentityTemplateSummary:
     out: WorkloadIdentityTemplateSummary = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:
@@ -64,7 +64,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityTemplateSummary:
         import capo_iam.types.workload_identity_resource_scope_type
 
         out["resource_scope"] = (
-            capo_iam.types.workload_identity_resource_scope_type.deserialize_query(
+            capo_iam.types.workload_identity_resource_scope_type._deserialize_query(
                 child_resource_scope
             )
         )
@@ -90,7 +90,7 @@ def deserialize_query(el: Element) -> WorkloadIdentityTemplateSummary:
     if child_create_date is not None:
         import capo_iam.types.date_type
 
-        out["create_date"] = capo_iam.types.date_type.deserialize_query(
+        out["create_date"] = capo_iam.types.date_type._deserialize_query(
             child_create_date
         )
     else:

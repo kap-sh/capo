@@ -20,20 +20,20 @@ class CreateTelemetryPipelineInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateTelemetryPipelineInput) -> dict:
+def _serialize_json(value: CreateTelemetryPipelineInput) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_observabilityadmin.types.telemetry_pipeline_configuration
 
     out["Configuration"] = (
-        capo_observabilityadmin.types.telemetry_pipeline_configuration.serialize_json(
+        capo_observabilityadmin.types.telemetry_pipeline_configuration._serialize_json(
             value["configuration"]
         )
     )
     if "tags" in value:
         import capo_observabilityadmin.types.tag_map_input
 
-        out["Tags"] = capo_observabilityadmin.types.tag_map_input.serialize_json(
+        out["Tags"] = capo_observabilityadmin.types.tag_map_input._serialize_json(
             value["tags"]
         )
     return out

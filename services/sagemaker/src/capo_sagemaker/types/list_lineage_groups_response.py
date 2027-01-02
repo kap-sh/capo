@@ -19,13 +19,13 @@ class ListLineageGroupsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListLineageGroupsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListLineageGroupsResponse:
     out: ListLineageGroupsResponse = {}  # type: ignore[typeddict-item]
     if data.get("LineageGroupSummaries") is not None:
         import capo_sagemaker.types.lineage_group_summaries
 
         out["lineage_group_summaries"] = (
-            capo_sagemaker.types.lineage_group_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.lineage_group_summaries._deserialize_aws_json_1_1(
                 data["LineageGroupSummaries"]
             )
         )

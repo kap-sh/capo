@@ -23,19 +23,19 @@ class GetRecommendationPreferencesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: GetRecommendationPreferencesRequest) -> dict:
+def _serialize_aws_json_1_0(value: GetRecommendationPreferencesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.resource_type
 
     out["resourceType"] = (
-        capo_compute_optimizer.types.resource_type.serialize_aws_json_1_0(
+        capo_compute_optimizer.types.resource_type._serialize_aws_json_1_0(
             value["resource_type"]
         )
     )
     if "scope" in value:
         import capo_compute_optimizer.types.scope
 
-        out["scope"] = capo_compute_optimizer.types.scope.serialize_aws_json_1_0(
+        out["scope"] = capo_compute_optimizer.types.scope._serialize_aws_json_1_0(
             value["scope"]
         )
     if "next_token" in value:
@@ -46,17 +46,19 @@ def serialize_aws_json_1_0(value: GetRecommendationPreferencesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetRecommendationPreferencesRequest) -> dict:
+def _serialize_cbor(value: GetRecommendationPreferencesRequest) -> dict:
     out: dict = {}
     import capo_compute_optimizer.types.resource_type
 
-    out["resourceType"] = capo_compute_optimizer.types.resource_type.serialize_cbor(
+    out["resourceType"] = capo_compute_optimizer.types.resource_type._serialize_cbor(
         value["resource_type"]
     )
     if "scope" in value:
         import capo_compute_optimizer.types.scope
 
-        out["scope"] = capo_compute_optimizer.types.scope.serialize_cbor(value["scope"])
+        out["scope"] = capo_compute_optimizer.types.scope._serialize_cbor(
+            value["scope"]
+        )
     if "next_token" in value:
         out["nextToken"] = value["next_token"]
     if "max_results" in value:

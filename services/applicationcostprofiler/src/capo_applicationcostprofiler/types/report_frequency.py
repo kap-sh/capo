@@ -10,9 +10,9 @@ ReportFrequency: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReportFrequency) -> str:
+def _serialize_json(value: ReportFrequency) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ReportFrequency:
+def _deserialize_json(data: str) -> ReportFrequency:
     return cast(ReportFrequency, data)

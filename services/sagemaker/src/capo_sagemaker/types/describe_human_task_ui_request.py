@@ -16,7 +16,7 @@ class DescribeHumanTaskUiRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeHumanTaskUiRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeHumanTaskUiRequest) -> dict:
     out: dict = {}
     if "human_task_ui_name" in value:
         out["HumanTaskUiName"] = value["human_task_ui_name"]

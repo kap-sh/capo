@@ -9,5 +9,5 @@ IntegrationFilterValues: TypeAlias = list["capo_glue.types.string128.String128"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IntegrationFilterValues) -> list:
+def _serialize_aws_json_1_1(value: IntegrationFilterValues) -> list:
     return list(value)

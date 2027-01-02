@@ -36,13 +36,13 @@ class GetAccountUsageOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAccountUsageOutput:
+def _deserialize_json(data: dict) -> GetAccountUsageOutput:
     out: GetAccountUsageOutput = {}  # type: ignore[typeddict-item]
     if data.get("monthlyAccountInvestigationHours") is not None:
         import capo_devops_agent.types.usage_metric
 
         out["monthly_account_investigation_hours"] = (
-            capo_devops_agent.types.usage_metric.deserialize_json(
+            capo_devops_agent.types.usage_metric._deserialize_json(
                 data["monthlyAccountInvestigationHours"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> GetAccountUsageOutput:
         import capo_devops_agent.types.usage_metric
 
         out["monthly_account_evaluation_hours"] = (
-            capo_devops_agent.types.usage_metric.deserialize_json(
+            capo_devops_agent.types.usage_metric._deserialize_json(
                 data["monthlyAccountEvaluationHours"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> GetAccountUsageOutput:
         import capo_devops_agent.types.usage_metric
 
         out["monthly_account_system_learning_hours"] = (
-            capo_devops_agent.types.usage_metric.deserialize_json(
+            capo_devops_agent.types.usage_metric._deserialize_json(
                 data["monthlyAccountSystemLearningHours"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> GetAccountUsageOutput:
         import capo_devops_agent.types.usage_metric
 
         out["monthly_account_on_demand_hours"] = (
-            capo_devops_agent.types.usage_metric.deserialize_json(
+            capo_devops_agent.types.usage_metric._deserialize_json(
                 data["monthlyAccountOnDemandHours"]
             )
         )
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> GetAccountUsageOutput:
         import capo_devops_agent.types.usage_metric
 
         out["monthly_account_grader_hours"] = (
-            capo_devops_agent.types.usage_metric.deserialize_json(
+            capo_devops_agent.types.usage_metric._deserialize_json(
                 data["monthlyAccountGraderHours"]
             )
         )
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> GetAccountUsageOutput:
         import capo_devops_agent.types.date_time
 
         out["usage_period_start_time"] = (
-            capo_devops_agent.types.date_time.deserialize_json(
+            capo_devops_agent.types.date_time._deserialize_json(
                 data["usagePeriodStartTime"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> GetAccountUsageOutput:
         import capo_devops_agent.types.date_time
 
         out["usage_period_end_time"] = (
-            capo_devops_agent.types.date_time.deserialize_json(
+            capo_devops_agent.types.date_time._deserialize_json(
                 data["usagePeriodEndTime"]
             )
         )

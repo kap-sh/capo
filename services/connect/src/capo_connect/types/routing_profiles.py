@@ -11,5 +11,5 @@ RoutingProfiles: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RoutingProfiles) -> list:
+def _serialize_json(value: RoutingProfiles) -> list:
     return list(value)

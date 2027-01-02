@@ -14,7 +14,7 @@ class StopSolutionVersionCreationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StopSolutionVersionCreationRequest) -> dict:
+def _serialize_aws_json_1_1(value: StopSolutionVersionCreationRequest) -> dict:
     out: dict = {}
     out["solutionVersionArn"] = value["solution_version_arn"]
     return out

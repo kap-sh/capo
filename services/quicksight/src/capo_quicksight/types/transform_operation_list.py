@@ -11,30 +11,30 @@ TransformOperationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TransformOperationList) -> list:
+def _serialize_json(value: TransformOperationList) -> list:
     import capo_quicksight.types.transform_operation
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.transform_operation.serialize_json(item))
+        out.append(capo_quicksight.types.transform_operation._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TransformOperationList:
+def _deserialize_json(data: list) -> TransformOperationList:
     import capo_quicksight.types.transform_operation
 
     out: TransformOperationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.transform_operation.deserialize_json(item))
+        out.append(capo_quicksight.types.transform_operation._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: TransformOperationList) -> list[Any]:
+def _redact_sensitive(value: TransformOperationList) -> list[Any]:
     import capo_quicksight.types.transform_operation
 
     return [
-        capo_quicksight.types.transform_operation.redact_sensitive(item)
+        capo_quicksight.types.transform_operation._redact_sensitive(item)
         for item in value
     ]

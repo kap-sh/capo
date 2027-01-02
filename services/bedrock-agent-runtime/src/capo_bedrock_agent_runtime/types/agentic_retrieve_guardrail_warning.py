@@ -20,7 +20,7 @@ class AgenticRetrieveGuardrailWarning(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgenticRetrieveGuardrailWarning:
+def _deserialize_json(data: dict) -> AgenticRetrieveGuardrailWarning:
     out: AgenticRetrieveGuardrailWarning = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> AgenticRetrieveGuardrailWarning:
         import capo_bedrock_agent_runtime.types.guardrail_action
 
         out["action"] = (
-            capo_bedrock_agent_runtime.types.guardrail_action.deserialize_json(
+            capo_bedrock_agent_runtime.types.guardrail_action._deserialize_json(
                 data["action"]
             )
         )

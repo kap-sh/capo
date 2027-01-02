@@ -26,13 +26,13 @@ class RouteAnalysisCompletion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteAnalysisCompletion:
+def _deserialize_json(data: dict) -> RouteAnalysisCompletion:
     out: RouteAnalysisCompletion = {}  # type: ignore[typeddict-item]
     if data.get("ResultCode") is not None:
         import capo_networkmanager.types.route_analysis_completion_result_code
 
         out["result_code"] = (
-            capo_networkmanager.types.route_analysis_completion_result_code.deserialize_json(
+            capo_networkmanager.types.route_analysis_completion_result_code._deserialize_json(
                 data["ResultCode"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> RouteAnalysisCompletion:
         import capo_networkmanager.types.route_analysis_completion_reason_code
 
         out["reason_code"] = (
-            capo_networkmanager.types.route_analysis_completion_reason_code.deserialize_json(
+            capo_networkmanager.types.route_analysis_completion_reason_code._deserialize_json(
                 data["ReasonCode"]
             )
         )
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> RouteAnalysisCompletion:
         import capo_networkmanager.types.reason_context_map
 
         out["reason_context"] = (
-            capo_networkmanager.types.reason_context_map.deserialize_json(
+            capo_networkmanager.types.reason_context_map._deserialize_json(
                 data["ReasonContext"]
             )
         )

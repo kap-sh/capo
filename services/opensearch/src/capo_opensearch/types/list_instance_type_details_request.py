@@ -31,6 +31,6 @@ class ListInstanceTypeDetailsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListInstanceTypeDetailsRequest) -> dict:
+def _serialize_json(value: ListInstanceTypeDetailsRequest) -> dict:
     out: dict = {}
     return out

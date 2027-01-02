@@ -16,13 +16,13 @@ class OrganizationRuleModeSource(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> OrganizationRuleModeSource:
+def _deserialize_aws_json_1_0(data: dict) -> OrganizationRuleModeSource:
     out: OrganizationRuleModeSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
         import capo_compute_optimizer_automation.types.organization_rule_mode_source_type
 
         out["source_type"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode_source_type.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode_source_type._deserialize_aws_json_1_0(
                 data["sourceType"]
             )
         )
@@ -39,13 +39,13 @@ def deserialize_aws_json_1_0(data: dict) -> OrganizationRuleModeSource:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> OrganizationRuleModeSource:
+def _deserialize_cbor(data: dict) -> OrganizationRuleModeSource:
     out: OrganizationRuleModeSource = {}  # type: ignore[typeddict-item]
     if data.get("sourceType") is not None:
         import capo_compute_optimizer_automation.types.organization_rule_mode_source_type
 
         out["source_type"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode_source_type.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode_source_type._deserialize_cbor(
                 data["sourceType"]
             )
         )

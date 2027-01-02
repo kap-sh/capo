@@ -13,21 +13,21 @@ OpsItemOperationalData: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: OpsItemOperationalData) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: OpsItemOperationalData) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_ssm.types.ops_item_data_value
 
-        out[key] = capo_ssm.types.ops_item_data_value.serialize_aws_json_1_1(value)
+        out[key] = capo_ssm.types.ops_item_data_value._serialize_aws_json_1_1(value)
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OpsItemOperationalData:
+def _deserialize_aws_json_1_1(data: dict) -> OpsItemOperationalData:
     out: OpsItemOperationalData = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_ssm.types.ops_item_data_value
 
-        out[key] = capo_ssm.types.ops_item_data_value.deserialize_aws_json_1_1(value)
+        out[key] = capo_ssm.types.ops_item_data_value._deserialize_aws_json_1_1(value)
     return out

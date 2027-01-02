@@ -32,14 +32,14 @@ class IpamPrefixListResolverRule(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRule:
+def _deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRule:
     out: IpamPrefixListResolverRule = {}  # type: ignore[typeddict-item]
     child_rule_type = el.find("ruleType")
     if child_rule_type is not None:
         import capo_ec2.types.ipam_prefix_list_resolver_rule_type
 
         out["rule_type"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_rule_type.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_rule_type._deserialize_ec2_query(
                 child_rule_type
             )
         )
@@ -53,7 +53,7 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRule:
     if child_resource_type is not None:
         import capo_ec2.types.ipam_resource_type
 
-        out["resource_type"] = capo_ec2.types.ipam_resource_type.deserialize_ec2_query(
+        out["resource_type"] = capo_ec2.types.ipam_resource_type._deserialize_ec2_query(
             child_resource_type
         )
     child_conditions = el.find("conditionSet")
@@ -61,7 +61,7 @@ def deserialize_ec2_query(el: Element) -> IpamPrefixListResolverRule:
         import capo_ec2.types.ipam_prefix_list_resolver_rule_condition_set
 
         out["conditions"] = (
-            capo_ec2.types.ipam_prefix_list_resolver_rule_condition_set.deserialize_ec2_query(
+            capo_ec2.types.ipam_prefix_list_resolver_rule_condition_set._deserialize_ec2_query(
                 child_conditions
             )
         )

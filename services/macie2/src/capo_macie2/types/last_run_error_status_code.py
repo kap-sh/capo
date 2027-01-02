@@ -10,5 +10,5 @@ LastRunErrorStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> LastRunErrorStatusCode:
+def _deserialize_json(data: str) -> LastRunErrorStatusCode:
     return cast(LastRunErrorStatusCode, data)

@@ -19,7 +19,7 @@ class DescribeSnapshotsListMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeSnapshotsListMessage:
+def _deserialize_query(el: Element) -> DescribeSnapshotsListMessage:
     out: DescribeSnapshotsListMessage = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -28,7 +28,7 @@ def deserialize_query(el: Element) -> DescribeSnapshotsListMessage:
     if child_snapshots is not None:
         import capo_elasticache.types.snapshot_list
 
-        out["snapshots"] = capo_elasticache.types.snapshot_list.deserialize_query(
+        out["snapshots"] = capo_elasticache.types.snapshot_list._deserialize_query(
             child_snapshots
         )
     return out

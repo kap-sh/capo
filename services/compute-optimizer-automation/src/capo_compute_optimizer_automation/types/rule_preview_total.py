@@ -17,7 +17,7 @@ class RulePreviewTotal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RulePreviewTotal:
+def _deserialize_aws_json_1_0(data: dict) -> RulePreviewTotal:
     out: RulePreviewTotal = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionCount") is not None:
         out["recommended_action_count"] = data["recommendedActionCount"]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: dict) -> RulePreviewTotal:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_aws_json_1_0(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> RulePreviewTotal:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> RulePreviewTotal:
+def _deserialize_cbor(data: dict) -> RulePreviewTotal:
     out: RulePreviewTotal = {}  # type: ignore[typeddict-item]
     if data.get("recommendedActionCount") is not None:
         out["recommended_action_count"] = data["recommendedActionCount"]
@@ -49,7 +49,7 @@ def deserialize_cbor(data: dict) -> RulePreviewTotal:
         import capo_compute_optimizer_automation.types.estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer_automation.types.estimated_monthly_savings.deserialize_cbor(
+            capo_compute_optimizer_automation.types.estimated_monthly_savings._deserialize_cbor(
                 data["estimatedMonthlySavings"]
             )
         )

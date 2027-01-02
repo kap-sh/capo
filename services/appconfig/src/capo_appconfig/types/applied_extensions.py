@@ -11,12 +11,12 @@ AppliedExtensions: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> AppliedExtensions:
+def _deserialize_json(data: list) -> AppliedExtensions:
     import capo_appconfig.types.applied_extension
 
     out: AppliedExtensions = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appconfig.types.applied_extension.deserialize_json(item))
+        out.append(capo_appconfig.types.applied_extension._deserialize_json(item))
     return out

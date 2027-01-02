@@ -16,27 +16,27 @@ class ToolInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ToolInstruction) -> dict:
+def _serialize_json(value: ToolInstruction) -> dict:
     out: dict = {}
     if "instruction" in value:
         out["instruction"] = value["instruction"]
     if "examples" in value:
         import capo_qconnect.types.tool_example_list
 
-        out["examples"] = capo_qconnect.types.tool_example_list.serialize_json(
+        out["examples"] = capo_qconnect.types.tool_example_list._serialize_json(
             value["examples"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ToolInstruction:
+def _deserialize_json(data: dict) -> ToolInstruction:
     out: ToolInstruction = {}  # type: ignore[typeddict-item]
     if data.get("instruction") is not None:
         out["instruction"] = data["instruction"]
     if data.get("examples") is not None:
         import capo_qconnect.types.tool_example_list
 
-        out["examples"] = capo_qconnect.types.tool_example_list.deserialize_json(
+        out["examples"] = capo_qconnect.types.tool_example_list._deserialize_json(
             data["examples"]
         )
     return out

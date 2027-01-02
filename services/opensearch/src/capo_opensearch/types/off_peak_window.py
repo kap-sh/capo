@@ -16,24 +16,26 @@ class OffPeakWindow(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OffPeakWindow) -> dict:
+def _serialize_json(value: OffPeakWindow) -> dict:
     out: dict = {}
     if "window_start_time" in value:
         import capo_opensearch.types.window_start_time
 
-        out["WindowStartTime"] = capo_opensearch.types.window_start_time.serialize_json(
-            value["window_start_time"]
+        out["WindowStartTime"] = (
+            capo_opensearch.types.window_start_time._serialize_json(
+                value["window_start_time"]
+            )
         )
     return out
 
 
-def deserialize_json(data: dict) -> OffPeakWindow:
+def _deserialize_json(data: dict) -> OffPeakWindow:
     out: OffPeakWindow = {}  # type: ignore[typeddict-item]
     if data.get("WindowStartTime") is not None:
         import capo_opensearch.types.window_start_time
 
         out["window_start_time"] = (
-            capo_opensearch.types.window_start_time.deserialize_json(
+            capo_opensearch.types.window_start_time._deserialize_json(
                 data["WindowStartTime"]
             )
         )

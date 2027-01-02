@@ -14,11 +14,11 @@ class CreateCloudFormationStackRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateCloudFormationStackRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateCloudFormationStackRequest) -> dict:
     out: dict = {}
     import capo_lightsail.types.instance_entry_list
 
-    out["instances"] = capo_lightsail.types.instance_entry_list.serialize_aws_json_1_1(
+    out["instances"] = capo_lightsail.types.instance_entry_list._serialize_aws_json_1_1(
         value["instances"]
     )
     return out

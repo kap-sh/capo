@@ -25,7 +25,7 @@ class ListChildHoursOfOperationsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChildHoursOfOperationsResponse:
+def _deserialize_json(data: dict) -> ListChildHoursOfOperationsResponse:
     out: ListChildHoursOfOperationsResponse = {}  # type: ignore[typeddict-item]
     if data.get("NextToken") is not None:
         out["next_token"] = data["NextToken"]
@@ -33,14 +33,14 @@ def deserialize_json(data: dict) -> ListChildHoursOfOperationsResponse:
         import capo_connect.types.child_hours_of_operations_list
 
         out["child_hours_of_operations_summary_list"] = (
-            capo_connect.types.child_hours_of_operations_list.deserialize_json(
+            capo_connect.types.child_hours_of_operations_list._deserialize_json(
                 data["ChildHoursOfOperationsSummaryList"]
             )
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

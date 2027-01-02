@@ -20,19 +20,19 @@ class DiversityColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DiversityColumn) -> dict:
+def _serialize_json(value: DiversityColumn) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_customer_profiles.types.diversity_cap_type
 
-    out["CapType"] = capo_customer_profiles.types.diversity_cap_type.serialize_json(
+    out["CapType"] = capo_customer_profiles.types.diversity_cap_type._serialize_json(
         value["cap_type"]
     )
     out["Target"] = value["target"]
     return out
 
 
-def deserialize_json(data: dict) -> DiversityColumn:
+def _deserialize_json(data: dict) -> DiversityColumn:
     out: DiversityColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> DiversityColumn:
         import capo_customer_profiles.types.diversity_cap_type
 
         out["cap_type"] = (
-            capo_customer_profiles.types.diversity_cap_type.deserialize_json(
+            capo_customer_profiles.types.diversity_cap_type._deserialize_json(
                 data["CapType"]
             )
         )

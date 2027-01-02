@@ -20,15 +20,17 @@ class WrapOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: WrapOptions) -> dict:
+def _serialize_aws_json_1_0(value: WrapOptions) -> dict:
     out: dict = {}
     import capo_b2bi.types.wrap_format
 
-    out["wrapBy"] = capo_b2bi.types.wrap_format.serialize_aws_json_1_0(value["wrap_by"])
+    out["wrapBy"] = capo_b2bi.types.wrap_format._serialize_aws_json_1_0(
+        value["wrap_by"]
+    )
     if "line_terminator" in value:
         import capo_b2bi.types.line_terminator
 
-        out["lineTerminator"] = capo_b2bi.types.line_terminator.serialize_aws_json_1_0(
+        out["lineTerminator"] = capo_b2bi.types.line_terminator._serialize_aws_json_1_0(
             value["line_terminator"]
         )
     if "line_length" in value:
@@ -36,12 +38,12 @@ def serialize_aws_json_1_0(value: WrapOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> WrapOptions:
+def _deserialize_aws_json_1_0(data: dict) -> WrapOptions:
     out: WrapOptions = {}  # type: ignore[typeddict-item]
     if data.get("wrapBy") is not None:
         import capo_b2bi.types.wrap_format
 
-        out["wrap_by"] = capo_b2bi.types.wrap_format.deserialize_aws_json_1_0(
+        out["wrap_by"] = capo_b2bi.types.wrap_format._deserialize_aws_json_1_0(
             data["wrapBy"]
         )
     else:
@@ -52,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> WrapOptions:
         import capo_b2bi.types.line_terminator
 
         out["line_terminator"] = (
-            capo_b2bi.types.line_terminator.deserialize_aws_json_1_0(
+            capo_b2bi.types.line_terminator._deserialize_aws_json_1_0(
                 data["lineTerminator"]
             )
         )

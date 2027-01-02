@@ -20,6 +20,6 @@ class DeleteBotLocaleRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteBotLocaleRequest) -> dict:
+def _serialize_json(value: DeleteBotLocaleRequest) -> dict:
     out: dict = {}
     return out

@@ -11,18 +11,18 @@ LimitEntries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LimitEntries) -> list:
+def _serialize_json(value: LimitEntries) -> list:
     import capo_bedrock_agentcore_control.types.limit_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_bedrock_agentcore_control.types.limit_entry.serialize_json(item)
+            capo_bedrock_agentcore_control.types.limit_entry._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> LimitEntries:
+def _deserialize_json(data: list) -> LimitEntries:
     import capo_bedrock_agentcore_control.types.limit_entry
 
     out: LimitEntries = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> LimitEntries:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.limit_entry.deserialize_json(item)
+            capo_bedrock_agentcore_control.types.limit_entry._deserialize_json(item)
         )
     return out

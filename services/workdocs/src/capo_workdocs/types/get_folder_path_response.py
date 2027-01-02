@@ -14,19 +14,19 @@ class GetFolderPathResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetFolderPathResponse:
+def _deserialize_json(data: dict) -> GetFolderPathResponse:
     out: GetFolderPathResponse = {}  # type: ignore[typeddict-item]
     if data.get("Path") is not None:
         import capo_workdocs.types.resource_path
 
-        out["path"] = capo_workdocs.types.resource_path.deserialize_json(data["Path"])
+        out["path"] = capo_workdocs.types.resource_path._deserialize_json(data["Path"])
     return out
 
 
-def redact_sensitive(value: GetFolderPathResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetFolderPathResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "path" in value:
         import capo_workdocs.types.resource_path
 
-        out["path"] = capo_workdocs.types.resource_path.redact_sensitive(value["path"])
+        out["path"] = capo_workdocs.types.resource_path._redact_sensitive(value["path"])
     return out

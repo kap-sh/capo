@@ -36,7 +36,7 @@ class ImportAssetFromApiGatewayApiRequestDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportAssetFromApiGatewayApiRequestDetails) -> dict:
+def _serialize_json(value: ImportAssetFromApiGatewayApiRequestDetails) -> dict:
     out: dict = {}
     if "api_description" in value:
         out["ApiDescription"] = value["api_description"]

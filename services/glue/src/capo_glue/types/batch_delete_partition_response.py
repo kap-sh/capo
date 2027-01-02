@@ -14,12 +14,12 @@ class BatchDeletePartitionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchDeletePartitionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchDeletePartitionResponse:
     out: BatchDeletePartitionResponse = {}  # type: ignore[typeddict-item]
     if data.get("Errors") is not None:
         import capo_glue.types.partition_errors
 
-        out["errors"] = capo_glue.types.partition_errors.deserialize_aws_json_1_1(
+        out["errors"] = capo_glue.types.partition_errors._deserialize_aws_json_1_1(
             data["Errors"]
         )
     return out

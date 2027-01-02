@@ -21,7 +21,7 @@ class GetRepositoryTriggersOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetRepositoryTriggersOutput:
+def _deserialize_aws_json_1_1(data: dict) -> GetRepositoryTriggersOutput:
     out: GetRepositoryTriggersOutput = {}  # type: ignore[typeddict-item]
     if data.get("configurationId") is not None:
         out["configuration_id"] = data["configurationId"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetRepositoryTriggersOutput:
         import capo_codecommit.types.repository_triggers_list
 
         out["triggers"] = (
-            capo_codecommit.types.repository_triggers_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.repository_triggers_list._deserialize_aws_json_1_1(
                 data["triggers"]
             )
         )

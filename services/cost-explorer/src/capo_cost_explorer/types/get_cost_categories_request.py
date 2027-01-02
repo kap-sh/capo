@@ -38,13 +38,13 @@ class GetCostCategoriesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetCostCategoriesRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetCostCategoriesRequest) -> dict:
     out: dict = {}
     if "search_string" in value:
         out["SearchString"] = value["search_string"]
     import capo_cost_explorer.types.date_interval
 
-    out["TimePeriod"] = capo_cost_explorer.types.date_interval.serialize_aws_json_1_1(
+    out["TimePeriod"] = capo_cost_explorer.types.date_interval._serialize_aws_json_1_1(
         value["time_period"]
     )
     if "cost_category_name" in value:
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: GetCostCategoriesRequest) -> dict:
     if "filter" in value:
         import capo_cost_explorer.types.expression
 
-        out["Filter"] = capo_cost_explorer.types.expression.serialize_aws_json_1_1(
+        out["Filter"] = capo_cost_explorer.types.expression._serialize_aws_json_1_1(
             value["filter"]
         )
     if "sort_by" in value:
         import capo_cost_explorer.types.sort_definitions
 
         out["SortBy"] = (
-            capo_cost_explorer.types.sort_definitions.serialize_aws_json_1_1(
+            capo_cost_explorer.types.sort_definitions._serialize_aws_json_1_1(
                 value["sort_by"]
             )
         )

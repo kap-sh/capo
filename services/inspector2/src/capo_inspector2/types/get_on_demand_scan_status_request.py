@@ -20,13 +20,13 @@ class GetOnDemandScanStatusRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetOnDemandScanStatusRequest) -> dict:
+def _serialize_json(value: GetOnDemandScanStatusRequest) -> dict:
     out: dict = {}
     out["resourceId"] = value["resource_id"]
     out["scanId"] = value["scan_id"]
     import capo_inspector2.types.on_demand_resource_type
 
-    out["resourceType"] = capo_inspector2.types.on_demand_resource_type.serialize_json(
+    out["resourceType"] = capo_inspector2.types.on_demand_resource_type._serialize_json(
         value["resource_type"]
     )
     return out

@@ -13,13 +13,13 @@ FormatConfig: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: FormatConfig) -> dict:
+def _serialize_json(input_to_serialize: FormatConfig) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_kinesis_video_archived_media.types.format_config_key
 
         out[
-            capo_kinesis_video_archived_media.types.format_config_key.serialize_json(
+            capo_kinesis_video_archived_media.types.format_config_key._serialize_json(
                 key
             )
         ] = value

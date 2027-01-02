@@ -9,7 +9,7 @@ EventList: TypeAlias = list["capo_database_migration_service.types.event.Event"]
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> EventList:
+def _deserialize_aws_json_1_1(data: list) -> EventList:
     import capo_database_migration_service.types.event
 
     out: EventList = []
@@ -17,6 +17,6 @@ def deserialize_aws_json_1_1(data: list) -> EventList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.event.deserialize_aws_json_1_1(item)
+            capo_database_migration_service.types.event._deserialize_aws_json_1_1(item)
         )
     return out

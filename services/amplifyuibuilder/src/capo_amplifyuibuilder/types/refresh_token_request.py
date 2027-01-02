@@ -19,25 +19,25 @@ class RefreshTokenRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RefreshTokenRequest) -> dict:
+def _serialize_json(value: RefreshTokenRequest) -> dict:
     out: dict = {}
     import capo_amplifyuibuilder.types.refresh_token_request_body
 
     out["refreshTokenBody"] = (
-        capo_amplifyuibuilder.types.refresh_token_request_body.serialize_json(
+        capo_amplifyuibuilder.types.refresh_token_request_body._serialize_json(
             value["refresh_token_body"]
         )
     )
     return out
 
 
-def redact_sensitive(value: RefreshTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RefreshTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "refresh_token_body" in value:
         import capo_amplifyuibuilder.types.refresh_token_request_body
 
         out["refresh_token_body"] = (
-            capo_amplifyuibuilder.types.refresh_token_request_body.redact_sensitive(
+            capo_amplifyuibuilder.types.refresh_token_request_body._redact_sensitive(
                 value["refresh_token_body"]
             )
         )

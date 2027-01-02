@@ -28,7 +28,7 @@ class Connection(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Connection:
+def _deserialize_aws_json_1_0(data: dict) -> Connection:
     out: Connection = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionName") is not None:
         out["connection_name"] = data["ConnectionName"]
@@ -38,20 +38,22 @@ def deserialize_aws_json_1_0(data: dict) -> Connection:
         import capo_apprunner.types.provider_type
 
         out["provider_type"] = (
-            capo_apprunner.types.provider_type.deserialize_aws_json_1_0(
+            capo_apprunner.types.provider_type._deserialize_aws_json_1_0(
                 data["ProviderType"]
             )
         )
     if data.get("Status") is not None:
         import capo_apprunner.types.connection_status
 
-        out["status"] = capo_apprunner.types.connection_status.deserialize_aws_json_1_0(
-            data["Status"]
+        out["status"] = (
+            capo_apprunner.types.connection_status._deserialize_aws_json_1_0(
+                data["Status"]
+            )
         )
     if data.get("CreatedAt") is not None:
         import capo_apprunner.types.timestamp
 
-        out["created_at"] = capo_apprunner.types.timestamp.deserialize_aws_json_1_0(
+        out["created_at"] = capo_apprunner.types.timestamp._deserialize_aws_json_1_0(
             data["CreatedAt"]
         )
     return out

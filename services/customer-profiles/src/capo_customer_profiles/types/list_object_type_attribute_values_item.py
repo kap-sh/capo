@@ -19,7 +19,7 @@ class ListObjectTypeAttributeValuesItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListObjectTypeAttributeValuesItem:
+def _deserialize_json(data: dict) -> ListObjectTypeAttributeValuesItem:
     out: ListObjectTypeAttributeValuesItem = {}  # type: ignore[typeddict-item]
     if data.get("Value") is not None:
         out["value"] = data["Value"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> ListObjectTypeAttributeValuesItem:
         import capo_customer_profiles.types.timestamp
 
         out["last_updated_at"] = (
-            capo_customer_profiles.types.timestamp.deserialize_json(
+            capo_customer_profiles.types.timestamp._deserialize_json(
                 data["LastUpdatedAt"]
             )
         )
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> ListObjectTypeAttributeValuesItem:
     return out
 
 
-def redact_sensitive(value: ListObjectTypeAttributeValuesItem) -> dict[str, Any]:
+def _redact_sensitive(value: ListObjectTypeAttributeValuesItem) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "value" in value:
         out["value"] = "*** Sensitive Data Redacted ***"

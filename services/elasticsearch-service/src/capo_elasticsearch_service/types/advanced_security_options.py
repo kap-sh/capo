@@ -32,7 +32,7 @@ class AdvancedSecurityOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AdvancedSecurityOptions:
+def _deserialize_json(data: dict) -> AdvancedSecurityOptions:
     out: AdvancedSecurityOptions = {}  # type: ignore[typeddict-item]
     if data.get("Enabled") is not None:
         out["enabled"] = data["Enabled"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> AdvancedSecurityOptions:
         import capo_elasticsearch_service.types.saml_options_output
 
         out["saml_options"] = (
-            capo_elasticsearch_service.types.saml_options_output.deserialize_json(
+            capo_elasticsearch_service.types.saml_options_output._deserialize_json(
                 data["SAMLOptions"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AdvancedSecurityOptions:
         import capo_elasticsearch_service.types.disable_timestamp
 
         out["anonymous_auth_disable_date"] = (
-            capo_elasticsearch_service.types.disable_timestamp.deserialize_json(
+            capo_elasticsearch_service.types.disable_timestamp._deserialize_json(
                 data["AnonymousAuthDisableDate"]
             )
         )

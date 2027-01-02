@@ -26,13 +26,13 @@ class GuardrailChecksConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GuardrailChecksConfig) -> dict:
+def _serialize_json(value: GuardrailChecksConfig) -> dict:
     out: dict = {}
     if "content_filter" in value:
         import capo_bedrock_runtime.types.guardrail_checks_content_filter_config
 
         out["contentFilter"] = (
-            capo_bedrock_runtime.types.guardrail_checks_content_filter_config.serialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_content_filter_config._serialize_json(
                 value["content_filter"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: GuardrailChecksConfig) -> dict:
         import capo_bedrock_runtime.types.guardrail_checks_prompt_attack_config
 
         out["promptAttack"] = (
-            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_config.serialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_prompt_attack_config._serialize_json(
                 value["prompt_attack"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: GuardrailChecksConfig) -> dict:
         import capo_bedrock_runtime.types.guardrail_checks_sensitive_information_config
 
         out["sensitiveInformation"] = (
-            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_config.serialize_json(
+            capo_bedrock_runtime.types.guardrail_checks_sensitive_information_config._serialize_json(
                 value["sensitive_information"]
             )
         )

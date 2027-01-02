@@ -19,32 +19,32 @@ class ExportDataSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ExportDataSource) -> dict:
+def _serialize_json(value: ExportDataSource) -> dict:
     out: dict = {}
     if "metrics_data_source" in value:
         import capo_sesv2.types.metrics_data_source
 
-        out["MetricsDataSource"] = capo_sesv2.types.metrics_data_source.serialize_json(
+        out["MetricsDataSource"] = capo_sesv2.types.metrics_data_source._serialize_json(
             value["metrics_data_source"]
         )
     if "message_insights_data_source" in value:
         import capo_sesv2.types.message_insights_data_source
 
         out["MessageInsightsDataSource"] = (
-            capo_sesv2.types.message_insights_data_source.serialize_json(
+            capo_sesv2.types.message_insights_data_source._serialize_json(
                 value["message_insights_data_source"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ExportDataSource:
+def _deserialize_json(data: dict) -> ExportDataSource:
     out: ExportDataSource = {}  # type: ignore[typeddict-item]
     if data.get("MetricsDataSource") is not None:
         import capo_sesv2.types.metrics_data_source
 
         out["metrics_data_source"] = (
-            capo_sesv2.types.metrics_data_source.deserialize_json(
+            capo_sesv2.types.metrics_data_source._deserialize_json(
                 data["MetricsDataSource"]
             )
         )
@@ -52,20 +52,20 @@ def deserialize_json(data: dict) -> ExportDataSource:
         import capo_sesv2.types.message_insights_data_source
 
         out["message_insights_data_source"] = (
-            capo_sesv2.types.message_insights_data_source.deserialize_json(
+            capo_sesv2.types.message_insights_data_source._deserialize_json(
                 data["MessageInsightsDataSource"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ExportDataSource) -> dict[str, Any]:
+def _redact_sensitive(value: ExportDataSource) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_insights_data_source" in value:
         import capo_sesv2.types.message_insights_data_source
 
         out["message_insights_data_source"] = (
-            capo_sesv2.types.message_insights_data_source.redact_sensitive(
+            capo_sesv2.types.message_insights_data_source._redact_sensitive(
                 value["message_insights_data_source"]
             )
         )

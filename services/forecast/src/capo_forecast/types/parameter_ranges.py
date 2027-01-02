@@ -26,13 +26,13 @@ class ParameterRanges(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ParameterRanges) -> dict:
+def _serialize_aws_json_1_1(value: ParameterRanges) -> dict:
     out: dict = {}
     if "categorical_parameter_ranges" in value:
         import capo_forecast.types.categorical_parameter_ranges
 
         out["CategoricalParameterRanges"] = (
-            capo_forecast.types.categorical_parameter_ranges.serialize_aws_json_1_1(
+            capo_forecast.types.categorical_parameter_ranges._serialize_aws_json_1_1(
                 value["categorical_parameter_ranges"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: ParameterRanges) -> dict:
         import capo_forecast.types.continuous_parameter_ranges
 
         out["ContinuousParameterRanges"] = (
-            capo_forecast.types.continuous_parameter_ranges.serialize_aws_json_1_1(
+            capo_forecast.types.continuous_parameter_ranges._serialize_aws_json_1_1(
                 value["continuous_parameter_ranges"]
             )
         )
@@ -48,20 +48,20 @@ def serialize_aws_json_1_1(value: ParameterRanges) -> dict:
         import capo_forecast.types.integer_parameter_ranges
 
         out["IntegerParameterRanges"] = (
-            capo_forecast.types.integer_parameter_ranges.serialize_aws_json_1_1(
+            capo_forecast.types.integer_parameter_ranges._serialize_aws_json_1_1(
                 value["integer_parameter_ranges"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ParameterRanges:
+def _deserialize_aws_json_1_1(data: dict) -> ParameterRanges:
     out: ParameterRanges = {}  # type: ignore[typeddict-item]
     if data.get("CategoricalParameterRanges") is not None:
         import capo_forecast.types.categorical_parameter_ranges
 
         out["categorical_parameter_ranges"] = (
-            capo_forecast.types.categorical_parameter_ranges.deserialize_aws_json_1_1(
+            capo_forecast.types.categorical_parameter_ranges._deserialize_aws_json_1_1(
                 data["CategoricalParameterRanges"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterRanges:
         import capo_forecast.types.continuous_parameter_ranges
 
         out["continuous_parameter_ranges"] = (
-            capo_forecast.types.continuous_parameter_ranges.deserialize_aws_json_1_1(
+            capo_forecast.types.continuous_parameter_ranges._deserialize_aws_json_1_1(
                 data["ContinuousParameterRanges"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> ParameterRanges:
         import capo_forecast.types.integer_parameter_ranges
 
         out["integer_parameter_ranges"] = (
-            capo_forecast.types.integer_parameter_ranges.deserialize_aws_json_1_1(
+            capo_forecast.types.integer_parameter_ranges._deserialize_aws_json_1_1(
                 data["IntegerParameterRanges"]
             )
         )

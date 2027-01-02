@@ -11,9 +11,9 @@ GuardrailFailureRecommendations: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailFailureRecommendations:
+def _deserialize_json(data: list) -> GuardrailFailureRecommendations:
     return [item for item in data if item is not None]
 
 
-def redact_sensitive(value: GuardrailFailureRecommendations) -> list[Any]:
+def _redact_sensitive(value: GuardrailFailureRecommendations) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)

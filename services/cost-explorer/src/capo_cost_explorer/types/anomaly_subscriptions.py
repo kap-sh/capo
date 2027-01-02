@@ -11,7 +11,7 @@ AnomalySubscriptions: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AnomalySubscriptions:
+def _deserialize_aws_json_1_1(data: list) -> AnomalySubscriptions:
     import capo_cost_explorer.types.anomaly_subscription
 
     out: AnomalySubscriptions = []
@@ -19,6 +19,8 @@ def deserialize_aws_json_1_1(data: list) -> AnomalySubscriptions:
         if item is None:
             continue
         out.append(
-            capo_cost_explorer.types.anomaly_subscription.deserialize_aws_json_1_1(item)
+            capo_cost_explorer.types.anomaly_subscription._deserialize_aws_json_1_1(
+                item
+            )
         )
     return out

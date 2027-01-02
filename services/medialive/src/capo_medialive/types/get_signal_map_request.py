@@ -14,6 +14,6 @@ class GetSignalMapRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetSignalMapRequest) -> dict:
+def _serialize_json(value: GetSignalMapRequest) -> dict:
     out: dict = {}
     return out

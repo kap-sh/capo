@@ -19,14 +19,14 @@ class UpdateServiceAccessPoliciesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> UpdateServiceAccessPoliciesResponse:
+def _deserialize_query(el: Element) -> UpdateServiceAccessPoliciesResponse:
     out: UpdateServiceAccessPoliciesResponse = {}  # type: ignore[typeddict-item]
     child_access_policies = el.find("AccessPolicies")
     if child_access_policies is not None:
         import capo_cloudsearch.types.access_policies_status
 
         out["access_policies"] = (
-            capo_cloudsearch.types.access_policies_status.deserialize_query(
+            capo_cloudsearch.types.access_policies_status._deserialize_query(
                 child_access_policies
             )
         )

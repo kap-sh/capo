@@ -39,7 +39,7 @@ class ListProspectingFromEngagementTasksRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksRequest) -> dict:
+def _serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     if "max_results" in value:
@@ -50,7 +50,7 @@ def serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.task_identifier_list
 
         out["TaskIdentifier"] = (
-            capo_partnercentral_selling.types.task_identifier_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.task_identifier_list._serialize_aws_json_1_0(
                 value["task_identifier"]
             )
         )
@@ -58,7 +58,7 @@ def serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.task_name_list
 
         out["TaskName"] = (
-            capo_partnercentral_selling.types.task_name_list.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.task_name_list._serialize_aws_json_1_0(
                 value["task_name"]
             )
         )
@@ -66,7 +66,7 @@ def serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.date_time
 
         out["StartAfter"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["start_after"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.date_time
 
         out["StartBefore"] = (
-            capo_partnercentral_selling.types.date_time.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.date_time._serialize_aws_json_1_0(
                 value["start_before"]
             )
         )
@@ -82,7 +82,7 @@ def serialize_aws_json_1_0(value: ListProspectingFromEngagementTasksRequest) -> 
         import capo_partnercentral_selling.types.prospecting_from_engagement_task_sort
 
         out["Sort"] = (
-            capo_partnercentral_selling.types.prospecting_from_engagement_task_sort.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.prospecting_from_engagement_task_sort._serialize_aws_json_1_0(
                 value["sort"]
             )
         )

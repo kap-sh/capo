@@ -16,26 +16,26 @@ class ComputationModelConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ComputationModelConfiguration) -> dict:
+def _serialize_json(value: ComputationModelConfiguration) -> dict:
     out: dict = {}
     if "anomaly_detection" in value:
         import capo_iotsitewise.types.computation_model_anomaly_detection_configuration
 
         out["anomalyDetection"] = (
-            capo_iotsitewise.types.computation_model_anomaly_detection_configuration.serialize_json(
+            capo_iotsitewise.types.computation_model_anomaly_detection_configuration._serialize_json(
                 value["anomaly_detection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ComputationModelConfiguration:
+def _deserialize_json(data: dict) -> ComputationModelConfiguration:
     out: ComputationModelConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("anomalyDetection") is not None:
         import capo_iotsitewise.types.computation_model_anomaly_detection_configuration
 
         out["anomaly_detection"] = (
-            capo_iotsitewise.types.computation_model_anomaly_detection_configuration.deserialize_json(
+            capo_iotsitewise.types.computation_model_anomaly_detection_configuration._deserialize_json(
                 data["anomalyDetection"]
             )
         )

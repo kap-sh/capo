@@ -23,7 +23,7 @@ ProvisioningConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProvisioningConfiguration) -> dict:
+def _serialize_json(value: ProvisioningConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ProvisioningConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: ProvisioningConfiguration) -> dict:
         import capo_datazone.types.lake_formation_configuration
 
         return {
-            "lakeFormationConfiguration": capo_datazone.types.lake_formation_configuration.serialize_json(
+            "lakeFormationConfiguration": capo_datazone.types.lake_formation_configuration._serialize_json(
                 value["lakeFormationConfiguration"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: ProvisioningConfiguration) -> dict:
         raise SerializationError("ProvisioningConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> ProvisioningConfiguration:
+def _deserialize_json(data: dict) -> ProvisioningConfiguration:
     if data.get("lakeFormationConfiguration") is not None:
         import capo_datazone.types.lake_formation_configuration
 
         return {
-            "lakeFormationConfiguration": capo_datazone.types.lake_formation_configuration.deserialize_json(
+            "lakeFormationConfiguration": capo_datazone.types.lake_formation_configuration._deserialize_json(
                 data["lakeFormationConfiguration"]
             )
         }

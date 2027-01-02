@@ -33,26 +33,26 @@ class CreateExperimentTemplateTargetInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateExperimentTemplateTargetInput) -> dict:
+def _serialize_json(value: CreateExperimentTemplateTargetInput) -> dict:
     out: dict = {}
     out["resourceType"] = value["resource_type"]
     if "resource_arns" in value:
         import capo_fis.types.resource_arn_list
 
-        out["resourceArns"] = capo_fis.types.resource_arn_list.serialize_json(
+        out["resourceArns"] = capo_fis.types.resource_arn_list._serialize_json(
             value["resource_arns"]
         )
     if "resource_tags" in value:
         import capo_fis.types.tag_map
 
-        out["resourceTags"] = capo_fis.types.tag_map.serialize_json(
+        out["resourceTags"] = capo_fis.types.tag_map._serialize_json(
             value["resource_tags"]
         )
     if "filters" in value:
         import capo_fis.types.experiment_template_target_filter_input_list
 
         out["filters"] = (
-            capo_fis.types.experiment_template_target_filter_input_list.serialize_json(
+            capo_fis.types.experiment_template_target_filter_input_list._serialize_json(
                 value["filters"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_json(value: CreateExperimentTemplateTargetInput) -> dict:
         import capo_fis.types.experiment_template_target_parameter_map
 
         out["parameters"] = (
-            capo_fis.types.experiment_template_target_parameter_map.serialize_json(
+            capo_fis.types.experiment_template_target_parameter_map._serialize_json(
                 value["parameters"]
             )
         )

@@ -38,7 +38,7 @@ DocumentSource: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentSource) -> dict:
+def _serialize_json(value: DocumentSource) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DocumentSource: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: DocumentSource) -> dict:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "bytes": capo_bedrock_runtime.types._prelude.blob.serialize_json(
+            "bytes": capo_bedrock_runtime.types._prelude.blob._serialize_json(
                 value["bytes"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_json(value: DocumentSource) -> dict:
         import capo_bedrock_runtime.types.s3_location
 
         return {
-            "s3Location": capo_bedrock_runtime.types.s3_location.serialize_json(
+            "s3Location": capo_bedrock_runtime.types.s3_location._serialize_json(
                 value["s3Location"]
             )
         }
@@ -65,7 +65,7 @@ def serialize_json(value: DocumentSource) -> dict:
         import capo_bedrock_runtime.types.document_content_blocks
 
         return {
-            "content": capo_bedrock_runtime.types.document_content_blocks.serialize_json(
+            "content": capo_bedrock_runtime.types.document_content_blocks._serialize_json(
                 value["content"]
             )
         }
@@ -73,12 +73,12 @@ def serialize_json(value: DocumentSource) -> dict:
         raise SerializationError("DocumentSource: no variant present")
 
 
-def deserialize_json(data: dict) -> DocumentSource:
+def _deserialize_json(data: dict) -> DocumentSource:
     if data.get("bytes") is not None:
         import capo_bedrock_runtime.types._prelude.blob
 
         return {
-            "bytes": capo_bedrock_runtime.types._prelude.blob.deserialize_json(
+            "bytes": capo_bedrock_runtime.types._prelude.blob._deserialize_json(
                 data["bytes"]
             )
         }
@@ -86,7 +86,7 @@ def deserialize_json(data: dict) -> DocumentSource:
         import capo_bedrock_runtime.types.s3_location
 
         return {
-            "s3Location": capo_bedrock_runtime.types.s3_location.deserialize_json(
+            "s3Location": capo_bedrock_runtime.types.s3_location._deserialize_json(
                 data["s3Location"]
             )
         }
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> DocumentSource:
         import capo_bedrock_runtime.types.document_content_blocks
 
         return {
-            "content": capo_bedrock_runtime.types.document_content_blocks.deserialize_json(
+            "content": capo_bedrock_runtime.types.document_content_blocks._deserialize_json(
                 data["content"]
             )
         }

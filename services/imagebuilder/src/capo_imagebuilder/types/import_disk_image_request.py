@@ -57,7 +57,7 @@ class ImportDiskImageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImportDiskImageRequest) -> dict:
+def _serialize_json(value: ImportDiskImageRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["semanticVersion"] = value["semantic_version"]
@@ -73,19 +73,19 @@ def serialize_json(value: ImportDiskImageRequest) -> dict:
         import capo_imagebuilder.types.image_logging_configuration
 
         out["loggingConfiguration"] = (
-            capo_imagebuilder.types.image_logging_configuration.serialize_json(
+            capo_imagebuilder.types.image_logging_configuration._serialize_json(
                 value["logging_configuration"]
             )
         )
     if "tags" in value:
         import capo_imagebuilder.types.tag_map
 
-        out["tags"] = capo_imagebuilder.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_imagebuilder.types.tag_map._serialize_json(value["tags"])
     if "register_image_options" in value:
         import capo_imagebuilder.types.register_image_options
 
         out["registerImageOptions"] = (
-            capo_imagebuilder.types.register_image_options.serialize_json(
+            capo_imagebuilder.types.register_image_options._serialize_json(
                 value["register_image_options"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_json(value: ImportDiskImageRequest) -> dict:
         import capo_imagebuilder.types.windows_configuration
 
         out["windowsConfiguration"] = (
-            capo_imagebuilder.types.windows_configuration.serialize_json(
+            capo_imagebuilder.types.windows_configuration._serialize_json(
                 value["windows_configuration"]
             )
         )

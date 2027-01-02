@@ -29,7 +29,7 @@ class CreateNodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateNodeRequest) -> dict:
+def _serialize_json(value: CreateNodeRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -37,7 +37,7 @@ def serialize_json(value: CreateNodeRequest) -> dict:
         import capo_medialive.types.__list_of_node_interface_mapping_create_request
 
         out["nodeInterfaceMappings"] = (
-            capo_medialive.types.__list_of_node_interface_mapping_create_request.serialize_json(
+            capo_medialive.types.__list_of_node_interface_mapping_create_request._serialize_json(
                 value["node_interface_mappings"]
             )
         )
@@ -46,9 +46,9 @@ def serialize_json(value: CreateNodeRequest) -> dict:
     if "role" in value:
         import capo_medialive.types.node_role
 
-        out["role"] = capo_medialive.types.node_role.serialize_json(value["role"])
+        out["role"] = capo_medialive.types.node_role._serialize_json(value["role"])
     if "tags" in value:
         import capo_medialive.types.tags
 
-        out["tags"] = capo_medialive.types.tags.serialize_json(value["tags"])
+        out["tags"] = capo_medialive.types.tags._serialize_json(value["tags"])
     return out

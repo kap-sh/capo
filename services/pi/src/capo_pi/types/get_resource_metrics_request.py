@@ -37,27 +37,27 @@ class GetResourceMetricsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetResourceMetricsRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetResourceMetricsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_aws_json_1_1(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_aws_json_1_1(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.metric_query_list
 
-    out["MetricQueries"] = capo_pi.types.metric_query_list.serialize_aws_json_1_1(
+    out["MetricQueries"] = capo_pi.types.metric_query_list._serialize_aws_json_1_1(
         value["metric_queries"]
     )
     import capo_pi.types.iso_timestamp
 
-    out["StartTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
+    out["StartTime"] = capo_pi.types.iso_timestamp._serialize_aws_json_1_1(
         value["start_time"]
     )
     import capo_pi.types.iso_timestamp
 
-    out["EndTime"] = capo_pi.types.iso_timestamp.serialize_aws_json_1_1(
+    out["EndTime"] = capo_pi.types.iso_timestamp._serialize_aws_json_1_1(
         value["end_time"]
     )
     if "period_in_seconds" in value:
@@ -69,32 +69,32 @@ def serialize_aws_json_1_1(value: GetResourceMetricsRequest) -> dict:
     if "period_alignment" in value:
         import capo_pi.types.period_alignment
 
-        out["PeriodAlignment"] = capo_pi.types.period_alignment.serialize_aws_json_1_1(
+        out["PeriodAlignment"] = capo_pi.types.period_alignment._serialize_aws_json_1_1(
             value["period_alignment"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetResourceMetricsRequest) -> dict:
+def _serialize_cbor(value: GetResourceMetricsRequest) -> dict:
     out: dict = {}
     import capo_pi.types.service_type
 
-    out["ServiceType"] = capo_pi.types.service_type.serialize_cbor(
+    out["ServiceType"] = capo_pi.types.service_type._serialize_cbor(
         value["service_type"]
     )
     out["Identifier"] = value["identifier"]
     import capo_pi.types.metric_query_list
 
-    out["MetricQueries"] = capo_pi.types.metric_query_list.serialize_cbor(
+    out["MetricQueries"] = capo_pi.types.metric_query_list._serialize_cbor(
         value["metric_queries"]
     )
     import capo_pi.types.iso_timestamp
 
-    out["StartTime"] = capo_pi.types.iso_timestamp.serialize_cbor(value["start_time"])
+    out["StartTime"] = capo_pi.types.iso_timestamp._serialize_cbor(value["start_time"])
     import capo_pi.types.iso_timestamp
 
-    out["EndTime"] = capo_pi.types.iso_timestamp.serialize_cbor(value["end_time"])
+    out["EndTime"] = capo_pi.types.iso_timestamp._serialize_cbor(value["end_time"])
     if "period_in_seconds" in value:
         out["PeriodInSeconds"] = value["period_in_seconds"]
     if "max_results" in value:
@@ -104,7 +104,7 @@ def serialize_cbor(value: GetResourceMetricsRequest) -> dict:
     if "period_alignment" in value:
         import capo_pi.types.period_alignment
 
-        out["PeriodAlignment"] = capo_pi.types.period_alignment.serialize_cbor(
+        out["PeriodAlignment"] = capo_pi.types.period_alignment._serialize_cbor(
             value["period_alignment"]
         )
     return out

@@ -14,6 +14,6 @@ class StopThingRegistrationTaskRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopThingRegistrationTaskRequest) -> dict:
+def _serialize_json(value: StopThingRegistrationTaskRequest) -> dict:
     out: dict = {}
     return out

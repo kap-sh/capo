@@ -26,7 +26,7 @@ class ListCommandsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListCommandsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListCommandsRequest) -> dict:
     out: dict = {}
     if "command_id" in value:
         out["CommandId"] = value["command_id"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: ListCommandsRequest) -> dict:
     if "filters" in value:
         import capo_ssm.types.command_filter_list
 
-        out["Filters"] = capo_ssm.types.command_filter_list.serialize_aws_json_1_1(
+        out["Filters"] = capo_ssm.types.command_filter_list._serialize_aws_json_1_1(
             value["filters"]
         )
     return out

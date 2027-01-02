@@ -227,7 +227,7 @@ class PanoramaClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[PanoramaClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -319,7 +319,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateApplicationInstance")
         )
         input_: capo_panorama.types.create_application_instance_request.CreateApplicationInstanceRequest = {
@@ -389,7 +389,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateJobForDevices")
         )
         input_: capo_panorama.types.create_job_for_devices_request.CreateJobForDevicesRequest = {
@@ -459,11 +459,11 @@ class PanoramaClient:
         ) -> dict[str, Any]:
             import capo_panorama.types.create_node_from_template_job_request
 
-            return capo_panorama.types.create_node_from_template_job_request.redact_sensitive(
+            return capo_panorama.types.create_node_from_template_job_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateNodeFromTemplateJob", redact_input=_redact_input),
         )
@@ -522,7 +522,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackage")
         )
         input_: capo_panorama.types.create_package_request.CreatePackageRequest = {
@@ -580,7 +580,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePackageImportJob")
         )
         input_: capo_panorama.types.create_package_import_job_request.CreatePackageImportJobRequest = {
@@ -634,7 +634,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteDevice")
         )
         input_: capo_panorama.types.delete_device_request.DeleteDeviceRequest = {
@@ -685,7 +685,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePackage")
         )
         input_: capo_panorama.types.delete_package_request.DeletePackageRequest = {
@@ -748,7 +748,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeregisterPackageVersion")
         )
         input_: capo_panorama.types.deregister_package_version_request.DeregisterPackageVersionRequest = {
@@ -803,7 +803,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationInstance")
         )
         input_: capo_panorama.types.describe_application_instance_request.DescribeApplicationInstanceRequest = {
@@ -852,7 +852,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeApplicationInstanceDetails")
         )
         input_: capo_panorama.types.describe_application_instance_details_request.DescribeApplicationInstanceDetailsRequest = {
@@ -900,7 +900,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDevice")
         )
         input_: capo_panorama.types.describe_device_request.DescribeDeviceRequest = {
@@ -949,7 +949,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeDeviceJob")
         )
         input_: capo_panorama.types.describe_device_job_request.DescribeDeviceJobRequest = {
@@ -1002,7 +1002,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeNode")
         )
         input_: capo_panorama.types.describe_node_request.DescribeNodeRequest = {
@@ -1057,11 +1057,11 @@ class PanoramaClient:
         ) -> dict[str, Any]:
             import capo_panorama.types.describe_node_from_template_job_response
 
-            return capo_panorama.types.describe_node_from_template_job_response.redact_sensitive(
+            return capo_panorama.types.describe_node_from_template_job_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging(
                 "DescribeNodeFromTemplateJob", redact_output=_redact_output
@@ -1113,7 +1113,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackage")
         )
         input_: capo_panorama.types.describe_package_request.DescribePackageRequest = {
@@ -1161,7 +1161,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackageImportJob")
         )
         input_: capo_panorama.types.describe_package_import_job_request.DescribePackageImportJobRequest = {
@@ -1220,7 +1220,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribePackageVersion")
         )
         input_: capo_panorama.types.describe_package_version_request.DescribePackageVersionRequest = {
@@ -1275,7 +1275,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationInstanceDependencies")
         )
         input_: capo_panorama.types.list_application_instance_dependencies_request.ListApplicationInstanceDependenciesRequest = {
@@ -1351,7 +1351,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationInstanceNodeInstances")
         )
         input_: capo_panorama.types.list_application_instance_node_instances_request.ListApplicationInstanceNodeInstancesRequest = {
@@ -1431,7 +1431,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListApplicationInstances")
         )
         input_: capo_panorama.types.list_application_instances_request.ListApplicationInstancesRequest = {}
@@ -1525,7 +1525,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevices")
         )
         input_: capo_panorama.types.list_devices_request.ListDevicesRequest = {}
@@ -1620,7 +1620,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListDevicesJobs")
         )
         input_: capo_panorama.types.list_devices_jobs_request.ListDevicesJobsRequest = {}
@@ -1696,7 +1696,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodeFromTemplateJobs")
         )
         input_: capo_panorama.types.list_node_from_template_jobs_request.ListNodeFromTemplateJobsRequest = {}
@@ -1785,7 +1785,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListNodes")
         )
         input_: capo_panorama.types.list_nodes_request.ListNodesRequest = {}
@@ -1885,7 +1885,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackageImportJobs")
         )
         input_: capo_panorama.types.list_package_import_jobs_request.ListPackageImportJobsRequest = {}
@@ -1958,7 +1958,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListPackages")
         )
         input_: capo_panorama.types.list_packages_request.ListPackagesRequest = {}
@@ -2027,7 +2027,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_panorama.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -2084,7 +2084,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ProvisionDevice")
         )
         input_: capo_panorama.types.provision_device_request.ProvisionDeviceRequest = {
@@ -2150,7 +2150,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RegisterPackageVersion")
         )
         input_: capo_panorama.types.register_package_version_request.RegisterPackageVersionRequest = {
@@ -2205,7 +2205,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("RemoveApplicationInstance")
         )
         input_: capo_panorama.types.remove_application_instance_request.RemoveApplicationInstanceRequest = {
@@ -2255,7 +2255,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("SignalApplicationInstanceNodeInstances")
         )
         input_: capo_panorama.types.signal_application_instance_node_instances_request.SignalApplicationInstanceNodeInstancesRequest = {
@@ -2305,7 +2305,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_panorama.types.tag_resource_request.TagResourceRequest = {
@@ -2355,7 +2355,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_panorama.types.untag_resource_request.UntagResourceRequest = {
@@ -2407,7 +2407,7 @@ class PanoramaClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateDeviceMetadata")
         )
         input_: capo_panorama.types.update_device_metadata_request.UpdateDeviceMetadataRequest = {

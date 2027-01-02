@@ -16,26 +16,26 @@ class UpdateTeamsChannelConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateTeamsChannelConfigurationResult:
+def _deserialize_json(data: dict) -> UpdateTeamsChannelConfigurationResult:
     out: UpdateTeamsChannelConfigurationResult = {}  # type: ignore[typeddict-item]
     if data.get("ChannelConfiguration") is not None:
         import capo_chatbot.types.teams_channel_configuration
 
         out["channel_configuration"] = (
-            capo_chatbot.types.teams_channel_configuration.deserialize_json(
+            capo_chatbot.types.teams_channel_configuration._deserialize_json(
                 data["ChannelConfiguration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdateTeamsChannelConfigurationResult) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateTeamsChannelConfigurationResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "channel_configuration" in value:
         import capo_chatbot.types.teams_channel_configuration
 
         out["channel_configuration"] = (
-            capo_chatbot.types.teams_channel_configuration.redact_sensitive(
+            capo_chatbot.types.teams_channel_configuration._redact_sensitive(
                 value["channel_configuration"]
             )
         )

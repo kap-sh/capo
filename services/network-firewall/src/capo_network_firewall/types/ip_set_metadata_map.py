@@ -13,26 +13,26 @@ IPSetMetadataMap: TypeAlias = dict[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IPSetMetadataMap:
+def _deserialize_aws_json_1_0(data: dict) -> IPSetMetadataMap:
     out: IPSetMetadataMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_network_firewall.types.ip_set_metadata
 
-        out[key] = capo_network_firewall.types.ip_set_metadata.deserialize_aws_json_1_0(
-            value
+        out[key] = (
+            capo_network_firewall.types.ip_set_metadata._deserialize_aws_json_1_0(value)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IPSetMetadataMap:
+def _deserialize_cbor(data: dict) -> IPSetMetadataMap:
     out: IPSetMetadataMap = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_network_firewall.types.ip_set_metadata
 
-        out[key] = capo_network_firewall.types.ip_set_metadata.deserialize_cbor(value)
+        out[key] = capo_network_firewall.types.ip_set_metadata._deserialize_cbor(value)
     return out

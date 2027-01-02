@@ -19,14 +19,16 @@ class CreateSecondarySubnetResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CreateSecondarySubnetResult:
+def _deserialize_ec2_query(el: Element) -> CreateSecondarySubnetResult:
     out: CreateSecondarySubnetResult = {}  # type: ignore[typeddict-item]
     child_secondary_subnet = el.find("secondarySubnet")
     if child_secondary_subnet is not None:
         import capo_ec2.types.secondary_subnet
 
-        out["secondary_subnet"] = capo_ec2.types.secondary_subnet.deserialize_ec2_query(
-            child_secondary_subnet
+        out["secondary_subnet"] = (
+            capo_ec2.types.secondary_subnet._deserialize_ec2_query(
+                child_secondary_subnet
+            )
         )
     child_client_token = el.find("clientToken")
     if child_client_token is not None:

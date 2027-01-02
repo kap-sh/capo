@@ -17,13 +17,13 @@ class CancelCommandRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CancelCommandRequest) -> dict:
+def _serialize_aws_json_1_1(value: CancelCommandRequest) -> dict:
     out: dict = {}
     out["CommandId"] = value["command_id"]
     if "instance_ids" in value:
         import capo_ssm.types.instance_id_list
 
-        out["InstanceIds"] = capo_ssm.types.instance_id_list.serialize_aws_json_1_1(
+        out["InstanceIds"] = capo_ssm.types.instance_id_list._serialize_aws_json_1_1(
             value["instance_ids"]
         )
     return out

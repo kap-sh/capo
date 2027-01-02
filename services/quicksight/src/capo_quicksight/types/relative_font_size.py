@@ -12,9 +12,9 @@ RelativeFontSize: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RelativeFontSize) -> str:
+def _serialize_json(value: RelativeFontSize) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RelativeFontSize:
+def _deserialize_json(data: str) -> RelativeFontSize:
     return cast(RelativeFontSize, data)

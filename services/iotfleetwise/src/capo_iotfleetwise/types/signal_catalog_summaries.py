@@ -11,7 +11,7 @@ signalCatalogSummaries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> signalCatalogSummaries:
+def _deserialize_aws_json_1_0(data: list) -> signalCatalogSummaries:
     import capo_iotfleetwise.types.signal_catalog_summary
 
     out: signalCatalogSummaries = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> signalCatalogSummaries:
         if item is None:
             continue
         out.append(
-            capo_iotfleetwise.types.signal_catalog_summary.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_catalog_summary._deserialize_aws_json_1_0(
                 item
             )
         )

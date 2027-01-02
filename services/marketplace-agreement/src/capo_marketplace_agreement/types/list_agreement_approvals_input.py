@@ -38,14 +38,14 @@ class ListAgreementApprovalsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ListAgreementApprovalsInput) -> dict:
+def _serialize_aws_json_1_0(value: ListAgreementApprovalsInput) -> dict:
     out: dict = {}
     if "catalog" in value:
         out["catalog"] = value["catalog"]
     import capo_marketplace_agreement.types.agreement_approval_party_type
 
     out["partyType"] = (
-        capo_marketplace_agreement.types.agreement_approval_party_type.serialize_aws_json_1_0(
+        capo_marketplace_agreement.types.agreement_approval_party_type._serialize_aws_json_1_0(
             value["party_type"]
         )
     )
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: ListAgreementApprovalsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_approval_type
 
         out["approvalType"] = (
-            capo_marketplace_agreement.types.agreement_approval_type.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_type._serialize_aws_json_1_0(
                 value["approval_type"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: ListAgreementApprovalsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_approval_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_approval_status.serialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_status._serialize_aws_json_1_0(
                 value["status"]
             )
         )
@@ -75,14 +75,14 @@ def serialize_aws_json_1_0(value: ListAgreementApprovalsInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListAgreementApprovalsInput) -> dict:
+def _serialize_cbor(value: ListAgreementApprovalsInput) -> dict:
     out: dict = {}
     if "catalog" in value:
         out["catalog"] = value["catalog"]
     import capo_marketplace_agreement.types.agreement_approval_party_type
 
     out["partyType"] = (
-        capo_marketplace_agreement.types.agreement_approval_party_type.serialize_cbor(
+        capo_marketplace_agreement.types.agreement_approval_party_type._serialize_cbor(
             value["party_type"]
         )
     )
@@ -92,7 +92,7 @@ def serialize_cbor(value: ListAgreementApprovalsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_approval_type
 
         out["approvalType"] = (
-            capo_marketplace_agreement.types.agreement_approval_type.serialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_type._serialize_cbor(
                 value["approval_type"]
             )
         )
@@ -100,7 +100,7 @@ def serialize_cbor(value: ListAgreementApprovalsInput) -> dict:
         import capo_marketplace_agreement.types.agreement_approval_status
 
         out["status"] = (
-            capo_marketplace_agreement.types.agreement_approval_status.serialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_status._serialize_cbor(
                 value["status"]
             )
         )

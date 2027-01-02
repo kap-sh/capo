@@ -16,13 +16,13 @@ class CustomOrchestration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomOrchestration) -> dict:
+def _serialize_json(value: CustomOrchestration) -> dict:
     out: dict = {}
     if "executor" in value:
         import capo_bedrock_agent_runtime.types.orchestration_executor
 
         out["executor"] = (
-            capo_bedrock_agent_runtime.types.orchestration_executor.serialize_json(
+            capo_bedrock_agent_runtime.types.orchestration_executor._serialize_json(
                 value["executor"]
             )
         )

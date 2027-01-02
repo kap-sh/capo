@@ -44,7 +44,7 @@ class CreateDaemonRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateDaemonRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateDaemonRequest) -> dict:
     out: dict = {}
     out["daemonName"] = value["daemon_name"]
     if "cluster_arn" in value:
@@ -52,26 +52,26 @@ def serialize_aws_json_1_1(value: CreateDaemonRequest) -> dict:
     out["daemonTaskDefinitionArn"] = value["daemon_task_definition_arn"]
     import capo_ecs.types.string_list
 
-    out["capacityProviderArns"] = capo_ecs.types.string_list.serialize_aws_json_1_1(
+    out["capacityProviderArns"] = capo_ecs.types.string_list._serialize_aws_json_1_1(
         value["capacity_provider_arns"]
     )
     if "deployment_configuration" in value:
         import capo_ecs.types.daemon_deployment_configuration
 
         out["deploymentConfiguration"] = (
-            capo_ecs.types.daemon_deployment_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.daemon_deployment_configuration._serialize_aws_json_1_1(
                 value["deployment_configuration"]
             )
         )
     if "tags" in value:
         import capo_ecs.types.tags
 
-        out["tags"] = capo_ecs.types.tags.serialize_aws_json_1_1(value["tags"])
+        out["tags"] = capo_ecs.types.tags._serialize_aws_json_1_1(value["tags"])
     if "propagate_tags" in value:
         import capo_ecs.types.daemon_propagate_tags
 
         out["propagateTags"] = (
-            capo_ecs.types.daemon_propagate_tags.serialize_aws_json_1_1(
+            capo_ecs.types.daemon_propagate_tags._serialize_aws_json_1_1(
                 value["propagate_tags"]
             )
         )

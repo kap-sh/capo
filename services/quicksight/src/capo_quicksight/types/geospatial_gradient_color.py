@@ -25,26 +25,26 @@ class GeospatialGradientColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GeospatialGradientColor) -> dict:
+def _serialize_json(value: GeospatialGradientColor) -> dict:
     out: dict = {}
     import capo_quicksight.types.geospatial_gradient_step_color_list
 
     out["StepColors"] = (
-        capo_quicksight.types.geospatial_gradient_step_color_list.serialize_json(
+        capo_quicksight.types.geospatial_gradient_step_color_list._serialize_json(
             value["step_colors"]
         )
     )
     if "null_data_visibility" in value:
         import capo_quicksight.types.visibility
 
-        out["NullDataVisibility"] = capo_quicksight.types.visibility.serialize_json(
+        out["NullDataVisibility"] = capo_quicksight.types.visibility._serialize_json(
             value["null_data_visibility"]
         )
     if "null_data_settings" in value:
         import capo_quicksight.types.geospatial_null_data_settings
 
         out["NullDataSettings"] = (
-            capo_quicksight.types.geospatial_null_data_settings.serialize_json(
+            capo_quicksight.types.geospatial_null_data_settings._serialize_json(
                 value["null_data_settings"]
             )
         )
@@ -61,13 +61,13 @@ def serialize_json(value: GeospatialGradientColor) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> GeospatialGradientColor:
+def _deserialize_json(data: dict) -> GeospatialGradientColor:
     out: GeospatialGradientColor = {}  # type: ignore[typeddict-item]
     if data.get("StepColors") is not None:
         import capo_quicksight.types.geospatial_gradient_step_color_list
 
         out["step_colors"] = (
-            capo_quicksight.types.geospatial_gradient_step_color_list.deserialize_json(
+            capo_quicksight.types.geospatial_gradient_step_color_list._deserialize_json(
                 data["StepColors"]
             )
         )
@@ -76,14 +76,16 @@ def deserialize_json(data: dict) -> GeospatialGradientColor:
     if data.get("NullDataVisibility") is not None:
         import capo_quicksight.types.visibility
 
-        out["null_data_visibility"] = capo_quicksight.types.visibility.deserialize_json(
-            data["NullDataVisibility"]
+        out["null_data_visibility"] = (
+            capo_quicksight.types.visibility._deserialize_json(
+                data["NullDataVisibility"]
+            )
         )
     if data.get("NullDataSettings") is not None:
         import capo_quicksight.types.geospatial_null_data_settings
 
         out["null_data_settings"] = (
-            capo_quicksight.types.geospatial_null_data_settings.deserialize_json(
+            capo_quicksight.types.geospatial_null_data_settings._deserialize_json(
                 data["NullDataSettings"]
             )
         )

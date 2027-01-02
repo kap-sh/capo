@@ -12,7 +12,7 @@ __mapOf__integer: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> __mapOf__integer:
+def _deserialize_json(data: dict) -> __mapOf__integer:
     out: __mapOf__integer = {}
     for key, value in data.items():
         if value is None:

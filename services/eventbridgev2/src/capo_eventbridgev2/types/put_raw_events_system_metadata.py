@@ -22,7 +22,7 @@ class PutRawEventsSystemMetadata(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: PutRawEventsSystemMetadata) -> dict:
+def _serialize_cbor(value: PutRawEventsSystemMetadata) -> dict:
     out: dict = {}
     out["ContentType"] = value["content_type"]
     if "deduplication_id" in value:

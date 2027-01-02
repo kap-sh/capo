@@ -11,7 +11,7 @@ class FolderReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> FolderReference:
+def _deserialize_json(data: dict) -> FolderReference:
     out: FolderReference = {}  # type: ignore[typeddict-item]
     if data.get("AbsolutePath") is not None:
         out["absolute_path"] = data["AbsolutePath"]

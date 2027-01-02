@@ -39,7 +39,7 @@ class EbsInstanceBlockDeviceSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EbsInstanceBlockDeviceSpecification) -> dict:
+def _serialize_json(value: EbsInstanceBlockDeviceSpecification) -> dict:
     out: dict = {}
     if "encrypted" in value:
         out["encrypted"] = value["encrypted"]
@@ -56,7 +56,7 @@ def serialize_json(value: EbsInstanceBlockDeviceSpecification) -> dict:
     if "volume_type" in value:
         import capo_imagebuilder.types.ebs_volume_type
 
-        out["volumeType"] = capo_imagebuilder.types.ebs_volume_type.serialize_json(
+        out["volumeType"] = capo_imagebuilder.types.ebs_volume_type._serialize_json(
             value["volume_type"]
         )
     if "throughput" in value:
@@ -64,7 +64,7 @@ def serialize_json(value: EbsInstanceBlockDeviceSpecification) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> EbsInstanceBlockDeviceSpecification:
+def _deserialize_json(data: dict) -> EbsInstanceBlockDeviceSpecification:
     out: EbsInstanceBlockDeviceSpecification = {}  # type: ignore[typeddict-item]
     if data.get("encrypted") is not None:
         out["encrypted"] = data["encrypted"]
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> EbsInstanceBlockDeviceSpecification:
     if data.get("volumeType") is not None:
         import capo_imagebuilder.types.ebs_volume_type
 
-        out["volume_type"] = capo_imagebuilder.types.ebs_volume_type.deserialize_json(
+        out["volume_type"] = capo_imagebuilder.types.ebs_volume_type._deserialize_json(
             data["volumeType"]
         )
     if data.get("throughput") is not None:

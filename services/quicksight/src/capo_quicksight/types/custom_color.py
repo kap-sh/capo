@@ -20,7 +20,7 @@ class CustomColor(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomColor) -> dict:
+def _serialize_json(value: CustomColor) -> dict:
     out: dict = {}
     if "field_value" in value:
         out["FieldValue"] = value["field_value"]
@@ -28,13 +28,13 @@ def serialize_json(value: CustomColor) -> dict:
     if "special_value" in value:
         import capo_quicksight.types.special_value
 
-        out["SpecialValue"] = capo_quicksight.types.special_value.serialize_json(
+        out["SpecialValue"] = capo_quicksight.types.special_value._serialize_json(
             value["special_value"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomColor:
+def _deserialize_json(data: dict) -> CustomColor:
     out: CustomColor = {}  # type: ignore[typeddict-item]
     if data.get("FieldValue") is not None:
         out["field_value"] = data["FieldValue"]
@@ -45,13 +45,13 @@ def deserialize_json(data: dict) -> CustomColor:
     if data.get("SpecialValue") is not None:
         import capo_quicksight.types.special_value
 
-        out["special_value"] = capo_quicksight.types.special_value.deserialize_json(
+        out["special_value"] = capo_quicksight.types.special_value._deserialize_json(
             data["SpecialValue"]
         )
     return out
 
 
-def redact_sensitive(value: CustomColor) -> dict[str, Any]:
+def _redact_sensitive(value: CustomColor) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "field_value" in value:
         out["field_value"] = "*** Sensitive Data Redacted ***"

@@ -11,21 +11,21 @@ RecommendationTriggerList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationTriggerList:
+def _deserialize_json(data: list) -> RecommendationTriggerList:
     import capo_qconnect.types.recommendation_trigger
 
     out: RecommendationTriggerList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_qconnect.types.recommendation_trigger.deserialize_json(item))
+        out.append(capo_qconnect.types.recommendation_trigger._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: RecommendationTriggerList) -> list[Any]:
+def _redact_sensitive(value: RecommendationTriggerList) -> list[Any]:
     import capo_qconnect.types.recommendation_trigger
 
     return [
-        capo_qconnect.types.recommendation_trigger.redact_sensitive(item)
+        capo_qconnect.types.recommendation_trigger._redact_sensitive(item)
         for item in value
     ]

@@ -17,10 +17,10 @@ class ApacheKafkaCluster(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ApacheKafkaCluster) -> dict:
+def _serialize_json(value: ApacheKafkaCluster) -> dict:
     out: dict = {}
     out["bootstrapServers"] = value["bootstrap_servers"]
     import capo_kafkaconnect.types.vpc
 
-    out["vpc"] = capo_kafkaconnect.types.vpc.serialize_json(value["vpc"])
+    out["vpc"] = capo_kafkaconnect.types.vpc._serialize_json(value["vpc"])
     return out

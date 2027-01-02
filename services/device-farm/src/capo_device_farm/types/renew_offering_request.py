@@ -17,7 +17,7 @@ class RenewOfferingRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RenewOfferingRequest) -> dict:
+def _serialize_aws_json_1_1(value: RenewOfferingRequest) -> dict:
     out: dict = {}
     out["offeringId"] = value["offering_id"]
     out["quantity"] = value["quantity"]

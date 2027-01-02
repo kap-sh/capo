@@ -38,7 +38,7 @@ RemoteAgentAuthorizationConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RemoteAgentAuthorizationConfig) -> dict:
+def _serialize_json(value: RemoteAgentAuthorizationConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RemoteAgentAuthorizationConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_json(value: RemoteAgentAuthorizationConfig) -> dict:
         import capo_devops_agent.types.remote_agent_api_key_config
 
         return {
-            "apiKey": capo_devops_agent.types.remote_agent_api_key_config.serialize_json(
+            "apiKey": capo_devops_agent.types.remote_agent_api_key_config._serialize_json(
                 value["apiKey"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_json(value: RemoteAgentAuthorizationConfig) -> dict:
         import capo_devops_agent.types.remote_agent_o_auth_client_credentials_config
 
         return {
-            "oAuthClientCredentials": capo_devops_agent.types.remote_agent_o_auth_client_credentials_config.serialize_json(
+            "oAuthClientCredentials": capo_devops_agent.types.remote_agent_o_auth_client_credentials_config._serialize_json(
                 value["oAuthClientCredentials"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_json(value: RemoteAgentAuthorizationConfig) -> dict:
         import capo_devops_agent.types.remote_agent_bearer_token_config
 
         return {
-            "bearerToken": capo_devops_agent.types.remote_agent_bearer_token_config.serialize_json(
+            "bearerToken": capo_devops_agent.types.remote_agent_bearer_token_config._serialize_json(
                 value["bearerToken"]
             )
         }
@@ -71,13 +71,13 @@ def serialize_json(value: RemoteAgentAuthorizationConfig) -> dict:
         raise SerializationError("RemoteAgentAuthorizationConfig: no variant present")
 
 
-def redact_sensitive(value: RemoteAgentAuthorizationConfig) -> dict[str, Any]:
+def _redact_sensitive(value: RemoteAgentAuthorizationConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "apiKey" in value:
         import capo_devops_agent.types.remote_agent_api_key_config
 
         out["apiKey"] = (
-            capo_devops_agent.types.remote_agent_api_key_config.redact_sensitive(
+            capo_devops_agent.types.remote_agent_api_key_config._redact_sensitive(
                 value["apiKey"]
             )
         )
@@ -85,7 +85,7 @@ def redact_sensitive(value: RemoteAgentAuthorizationConfig) -> dict[str, Any]:
         import capo_devops_agent.types.remote_agent_o_auth_client_credentials_config
 
         out["oAuthClientCredentials"] = (
-            capo_devops_agent.types.remote_agent_o_auth_client_credentials_config.redact_sensitive(
+            capo_devops_agent.types.remote_agent_o_auth_client_credentials_config._redact_sensitive(
                 value["oAuthClientCredentials"]
             )
         )
@@ -93,7 +93,7 @@ def redact_sensitive(value: RemoteAgentAuthorizationConfig) -> dict[str, Any]:
         import capo_devops_agent.types.remote_agent_bearer_token_config
 
         out["bearerToken"] = (
-            capo_devops_agent.types.remote_agent_bearer_token_config.redact_sensitive(
+            capo_devops_agent.types.remote_agent_bearer_token_config._redact_sensitive(
                 value["bearerToken"]
             )
         )

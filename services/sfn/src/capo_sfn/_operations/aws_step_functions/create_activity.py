@@ -38,31 +38,31 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ActivityAlreadyExists":
-            raise capo_sfn.errors.activity_already_exists.ActivityAlreadyExists.from_aws_json_1_0(
+            raise capo_sfn.errors.activity_already_exists.ActivityAlreadyExists._from_aws_json_1_0(
                 data, message, response=response
             )
         case "ActivityLimitExceeded":
-            raise capo_sfn.errors.activity_limit_exceeded.ActivityLimitExceeded.from_aws_json_1_0(
+            raise capo_sfn.errors.activity_limit_exceeded.ActivityLimitExceeded._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidEncryptionConfiguration":
-            raise capo_sfn.errors.invalid_encryption_configuration.InvalidEncryptionConfiguration.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_encryption_configuration.InvalidEncryptionConfiguration._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidName":
-            raise capo_sfn.errors.invalid_name.InvalidName.from_aws_json_1_0(
+            raise capo_sfn.errors.invalid_name.InvalidName._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsAccessDeniedException":
-            raise capo_sfn.errors.kms_access_denied_exception.KmsAccessDeniedException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_access_denied_exception.KmsAccessDeniedException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsThrottlingException":
-            raise capo_sfn.errors.kms_throttling_exception.KmsThrottlingException.from_aws_json_1_0(
+            raise capo_sfn.errors.kms_throttling_exception.KmsThrottlingException._from_aws_json_1_0(
                 data, message, response=response
             )
         case "TooManyTags":
-            raise capo_sfn.errors.too_many_tags.TooManyTags.from_aws_json_1_0(
+            raise capo_sfn.errors.too_many_tags.TooManyTags._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.create_activity_output.CreateActivityOutput:
     out: capo_sfn.types.create_activity_output.CreateActivityOutput = (
-        capo_sfn.types.create_activity_output.deserialize_aws_json_1_0(
+        capo_sfn.types.create_activity_output._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -84,7 +84,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sfn.types.create_activity_output.CreateActivityOutput:
     out: capo_sfn.types.create_activity_output.CreateActivityOutput = (
-        capo_sfn.types.create_activity_output.deserialize_aws_json_1_0(
+        capo_sfn.types.create_activity_output._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -136,7 +136,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AWSStepFunctions.CreateActivity"
     body: bytes | None = json.dumps(
-        capo_sfn.types.create_activity_input.serialize_aws_json_1_0(input_),
+        capo_sfn.types.create_activity_input._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

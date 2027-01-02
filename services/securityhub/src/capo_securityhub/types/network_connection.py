@@ -16,23 +16,25 @@ class NetworkConnection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: NetworkConnection) -> dict:
+def _serialize_json(value: NetworkConnection) -> dict:
     out: dict = {}
     if "direction" in value:
         import capo_securityhub.types.connection_direction
 
-        out["Direction"] = capo_securityhub.types.connection_direction.serialize_json(
+        out["Direction"] = capo_securityhub.types.connection_direction._serialize_json(
             value["direction"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> NetworkConnection:
+def _deserialize_json(data: dict) -> NetworkConnection:
     out: NetworkConnection = {}  # type: ignore[typeddict-item]
     if data.get("Direction") is not None:
         import capo_securityhub.types.connection_direction
 
-        out["direction"] = capo_securityhub.types.connection_direction.deserialize_json(
-            data["Direction"]
+        out["direction"] = (
+            capo_securityhub.types.connection_direction._deserialize_json(
+                data["Direction"]
+            )
         )
     return out

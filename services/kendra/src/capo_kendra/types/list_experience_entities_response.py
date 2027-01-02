@@ -19,13 +19,13 @@ class ListExperienceEntitiesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListExperienceEntitiesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListExperienceEntitiesResponse:
     out: ListExperienceEntitiesResponse = {}  # type: ignore[typeddict-item]
     if data.get("SummaryItems") is not None:
         import capo_kendra.types.experience_entities_summary_list
 
         out["summary_items"] = (
-            capo_kendra.types.experience_entities_summary_list.deserialize_aws_json_1_1(
+            capo_kendra.types.experience_entities_summary_list._deserialize_aws_json_1_1(
                 data["SummaryItems"]
             )
         )
@@ -34,13 +34,13 @@ def deserialize_aws_json_1_1(data: dict) -> ListExperienceEntitiesResponse:
     return out
 
 
-def redact_sensitive(value: ListExperienceEntitiesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ListExperienceEntitiesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "summary_items" in value:
         import capo_kendra.types.experience_entities_summary_list
 
         out["summary_items"] = (
-            capo_kendra.types.experience_entities_summary_list.redact_sensitive(
+            capo_kendra.types.experience_entities_summary_list._redact_sensitive(
                 value["summary_items"]
             )
         )

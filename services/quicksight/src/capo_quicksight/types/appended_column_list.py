@@ -11,21 +11,21 @@ AppendedColumnList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppendedColumnList) -> list:
+def _serialize_json(value: AppendedColumnList) -> list:
     import capo_quicksight.types.appended_column
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.appended_column.serialize_json(item))
+        out.append(capo_quicksight.types.appended_column._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> AppendedColumnList:
+def _deserialize_json(data: list) -> AppendedColumnList:
     import capo_quicksight.types.appended_column
 
     out: AppendedColumnList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_quicksight.types.appended_column.deserialize_json(item))
+        out.append(capo_quicksight.types.appended_column._deserialize_json(item))
     return out

@@ -19,20 +19,20 @@ class RedshiftServerlessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedshiftServerlessConfiguration) -> dict:
+def _serialize_json(value: RedshiftServerlessConfiguration) -> dict:
     out: dict = {}
     out["workgroupArn"] = value["workgroup_arn"]
     import capo_bedrock_agent.types.redshift_serverless_auth_configuration
 
     out["authConfiguration"] = (
-        capo_bedrock_agent.types.redshift_serverless_auth_configuration.serialize_json(
+        capo_bedrock_agent.types.redshift_serverless_auth_configuration._serialize_json(
             value["auth_configuration"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> RedshiftServerlessConfiguration:
+def _deserialize_json(data: dict) -> RedshiftServerlessConfiguration:
     out: RedshiftServerlessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("workgroupArn") is not None:
         out["workgroup_arn"] = data["workgroupArn"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> RedshiftServerlessConfiguration:
         import capo_bedrock_agent.types.redshift_serverless_auth_configuration
 
         out["auth_configuration"] = (
-            capo_bedrock_agent.types.redshift_serverless_auth_configuration.deserialize_json(
+            capo_bedrock_agent.types.redshift_serverless_auth_configuration._deserialize_json(
                 data["authConfiguration"]
             )
         )

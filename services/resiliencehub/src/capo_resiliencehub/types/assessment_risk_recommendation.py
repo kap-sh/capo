@@ -21,7 +21,7 @@ class AssessmentRiskRecommendation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssessmentRiskRecommendation:
+def _deserialize_json(data: dict) -> AssessmentRiskRecommendation:
     out: AssessmentRiskRecommendation = {}  # type: ignore[typeddict-item]
     if data.get("risk") is not None:
         out["risk"] = data["risk"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> AssessmentRiskRecommendation:
         import capo_resiliencehub.types.app_component_name_list
 
         out["app_components"] = (
-            capo_resiliencehub.types.app_component_name_list.deserialize_json(
+            capo_resiliencehub.types.app_component_name_list._deserialize_json(
                 data["appComponents"]
             )
         )

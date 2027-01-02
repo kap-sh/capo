@@ -14,7 +14,7 @@ class DeleteActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DeleteActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DeleteActionResponse:
     out: DeleteActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ActionArn") is not None:
         out["action_arn"] = data["ActionArn"]

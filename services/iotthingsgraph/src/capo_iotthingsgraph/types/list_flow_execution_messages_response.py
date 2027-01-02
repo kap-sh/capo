@@ -19,13 +19,13 @@ class ListFlowExecutionMessagesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListFlowExecutionMessagesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListFlowExecutionMessagesResponse:
     out: ListFlowExecutionMessagesResponse = {}  # type: ignore[typeddict-item]
     if data.get("messages") is not None:
         import capo_iotthingsgraph.types.flow_execution_messages
 
         out["messages"] = (
-            capo_iotthingsgraph.types.flow_execution_messages.deserialize_aws_json_1_1(
+            capo_iotthingsgraph.types.flow_execution_messages._deserialize_aws_json_1_1(
                 data["messages"]
             )
         )

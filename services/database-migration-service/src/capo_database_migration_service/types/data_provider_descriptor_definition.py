@@ -22,7 +22,7 @@ class DataProviderDescriptorDefinition(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataProviderDescriptorDefinition) -> dict:
+def _serialize_aws_json_1_1(value: DataProviderDescriptorDefinition) -> dict:
     out: dict = {}
     out["DataProviderIdentifier"] = value["data_provider_identifier"]
     if "secrets_manager_secret_id" in value:

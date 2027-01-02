@@ -32,35 +32,35 @@ class DateTimeDatasetParameter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DateTimeDatasetParameter) -> dict:
+def _serialize_json(value: DateTimeDatasetParameter) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     out["Name"] = value["name"]
     import capo_quicksight.types.dataset_parameter_value_type
 
     out["ValueType"] = (
-        capo_quicksight.types.dataset_parameter_value_type.serialize_json(
+        capo_quicksight.types.dataset_parameter_value_type._serialize_json(
             value["value_type"]
         )
     )
     if "time_granularity" in value:
         import capo_quicksight.types.time_granularity
 
-        out["TimeGranularity"] = capo_quicksight.types.time_granularity.serialize_json(
+        out["TimeGranularity"] = capo_quicksight.types.time_granularity._serialize_json(
             value["time_granularity"]
         )
     if "default_values" in value:
         import capo_quicksight.types.date_time_dataset_parameter_default_values
 
         out["DefaultValues"] = (
-            capo_quicksight.types.date_time_dataset_parameter_default_values.serialize_json(
+            capo_quicksight.types.date_time_dataset_parameter_default_values._serialize_json(
                 value["default_values"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DateTimeDatasetParameter:
+def _deserialize_json(data: dict) -> DateTimeDatasetParameter:
     out: DateTimeDatasetParameter = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> DateTimeDatasetParameter:
         import capo_quicksight.types.dataset_parameter_value_type
 
         out["value_type"] = (
-            capo_quicksight.types.dataset_parameter_value_type.deserialize_json(
+            capo_quicksight.types.dataset_parameter_value_type._deserialize_json(
                 data["ValueType"]
             )
         )
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> DateTimeDatasetParameter:
         import capo_quicksight.types.time_granularity
 
         out["time_granularity"] = (
-            capo_quicksight.types.time_granularity.deserialize_json(
+            capo_quicksight.types.time_granularity._deserialize_json(
                 data["TimeGranularity"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_json(data: dict) -> DateTimeDatasetParameter:
         import capo_quicksight.types.date_time_dataset_parameter_default_values
 
         out["default_values"] = (
-            capo_quicksight.types.date_time_dataset_parameter_default_values.deserialize_json(
+            capo_quicksight.types.date_time_dataset_parameter_default_values._deserialize_json(
                 data["DefaultValues"]
             )
         )

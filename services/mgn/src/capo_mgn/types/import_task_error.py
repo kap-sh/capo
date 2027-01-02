@@ -22,7 +22,7 @@ class ImportTaskError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ImportTaskError:
+def _deserialize_json(data: dict) -> ImportTaskError:
     out: ImportTaskError = {}  # type: ignore[typeddict-item]
     if data.get("errorDateTime") is not None:
         out["error_date_time"] = data["errorDateTime"]
@@ -31,7 +31,7 @@ def deserialize_json(data: dict) -> ImportTaskError:
     if data.get("errorData") is not None:
         import capo_mgn.types.import_error_data
 
-        out["error_data"] = capo_mgn.types.import_error_data.deserialize_json(
+        out["error_data"] = capo_mgn.types.import_error_data._deserialize_json(
             data["errorData"]
         )
     return out

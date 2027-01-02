@@ -17,14 +17,14 @@ class AccountSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AccountSetting) -> dict:
+def _serialize_aws_json_1_0(value: AccountSetting) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     out["value"] = value["value"]
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> AccountSetting:
+def _deserialize_aws_json_1_0(data: dict) -> AccountSetting:
     out: AccountSetting = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]

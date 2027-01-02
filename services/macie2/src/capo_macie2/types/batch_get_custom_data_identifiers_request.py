@@ -14,10 +14,10 @@ class BatchGetCustomDataIdentifiersRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetCustomDataIdentifiersRequest) -> dict:
+def _serialize_json(value: BatchGetCustomDataIdentifiersRequest) -> dict:
     out: dict = {}
     if "ids" in value:
         import capo_macie2.types.__list_of__string
 
-        out["ids"] = capo_macie2.types.__list_of__string.serialize_json(value["ids"])
+        out["ids"] = capo_macie2.types.__list_of__string._serialize_json(value["ids"])
     return out

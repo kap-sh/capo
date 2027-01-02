@@ -41,13 +41,13 @@ class PlanOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PlanOptions) -> dict:
+def _serialize_json(value: PlanOptions) -> dict:
     out: dict = {}
     if "pricing_model_preference" in value:
         import capo_appmonetization.types.pricing_model
 
         out["pricingModelPreference"] = (
-            capo_appmonetization.types.pricing_model.serialize_json(
+            capo_appmonetization.types.pricing_model._serialize_json(
                 value["pricing_model_preference"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: PlanOptions) -> dict:
         import capo_appmonetization.types.plan_inclusion
 
         out["freeTierInclusion"] = (
-            capo_appmonetization.types.plan_inclusion.serialize_json(
+            capo_appmonetization.types.plan_inclusion._serialize_json(
                 value["free_tier_inclusion"]
             )
         )
@@ -63,7 +63,7 @@ def serialize_json(value: PlanOptions) -> dict:
         import capo_appmonetization.types.plan_inclusion
 
         out["maxTierInclusion"] = (
-            capo_appmonetization.types.plan_inclusion.serialize_json(
+            capo_appmonetization.types.plan_inclusion._serialize_json(
                 value["max_tier_inclusion"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: PlanOptions) -> dict:
         import capo_appmonetization.types.plan_inclusion
 
         out["annualPlanInclusion"] = (
-            capo_appmonetization.types.plan_inclusion.serialize_json(
+            capo_appmonetization.types.plan_inclusion._serialize_json(
                 value["annual_plan_inclusion"]
             )
         )
@@ -79,34 +79,34 @@ def serialize_json(value: PlanOptions) -> dict:
         import capo_appmonetization.types.plan_inclusion
 
         out["creditPackInclusion"] = (
-            capo_appmonetization.types.plan_inclusion.serialize_json(
+            capo_appmonetization.types.plan_inclusion._serialize_json(
                 value["credit_pack_inclusion"]
             )
         )
     if "plan_prices" in value:
         import capo_appmonetization.types.plan_price_list
 
-        out["planPrices"] = capo_appmonetization.types.plan_price_list.serialize_json(
+        out["planPrices"] = capo_appmonetization.types.plan_price_list._serialize_json(
             value["plan_prices"]
         )
     if "published_price" in value:
         import capo_appmonetization.types.published_price
 
         out["publishedPrice"] = (
-            capo_appmonetization.types.published_price.serialize_json(
+            capo_appmonetization.types.published_price._serialize_json(
                 value["published_price"]
             )
         )
     return out
 
 
-def redact_sensitive(value: PlanOptions) -> dict[str, Any]:
+def _redact_sensitive(value: PlanOptions) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "plan_prices" in value:
         import capo_appmonetization.types.plan_price_list
 
         out["plan_prices"] = (
-            capo_appmonetization.types.plan_price_list.redact_sensitive(
+            capo_appmonetization.types.plan_price_list._redact_sensitive(
                 value["plan_prices"]
             )
         )

@@ -43,7 +43,7 @@ class JobDetailsEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobDetailsEntity:
+def _deserialize_json(data: dict) -> JobDetailsEntity:
     out: JobDetailsEntity = {}  # type: ignore[typeddict-item]
     if data.get("jobId") is not None:
         out["job_id"] = data["jobId"]
@@ -53,14 +53,14 @@ def deserialize_json(data: dict) -> JobDetailsEntity:
         import capo_deadline.types.job_details_job_attachment_settings
 
         out["job_attachment_settings"] = (
-            capo_deadline.types.job_details_job_attachment_settings.deserialize_json(
+            capo_deadline.types.job_details_job_attachment_settings._deserialize_json(
                 data["jobAttachmentSettings"]
             )
         )
     if data.get("jobRunAsUser") is not None:
         import capo_deadline.types.job_run_as_user
 
-        out["job_run_as_user"] = capo_deadline.types.job_run_as_user.deserialize_json(
+        out["job_run_as_user"] = capo_deadline.types.job_run_as_user._deserialize_json(
             data["jobRunAsUser"]
         )
     if data.get("logGroupName") is not None:
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> JobDetailsEntity:
     if data.get("parameters") is not None:
         import capo_deadline.types.job_parameters
 
-        out["parameters"] = capo_deadline.types.job_parameters.deserialize_json(
+        out["parameters"] = capo_deadline.types.job_parameters._deserialize_json(
             data["parameters"]
         )
     if data.get("schemaVersion") is not None:
@@ -83,7 +83,7 @@ def deserialize_json(data: dict) -> JobDetailsEntity:
         import capo_deadline.types.openjd_extension_name_list
 
         out["extensions"] = (
-            capo_deadline.types.openjd_extension_name_list.deserialize_json(
+            capo_deadline.types.openjd_extension_name_list._deserialize_json(
                 data["extensions"]
             )
         )
@@ -91,14 +91,14 @@ def deserialize_json(data: dict) -> JobDetailsEntity:
         import capo_deadline.types.path_mapping_rules
 
         out["path_mapping_rules"] = (
-            capo_deadline.types.path_mapping_rules.deserialize_json(
+            capo_deadline.types.path_mapping_rules._deserialize_json(
                 data["pathMappingRules"]
             )
         )
     return out
 
 
-def redact_sensitive(value: JobDetailsEntity) -> dict[str, Any]:
+def _redact_sensitive(value: JobDetailsEntity) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "parameters" in value:
         out["parameters"] = "*** Sensitive Data Redacted ***"
@@ -106,7 +106,7 @@ def redact_sensitive(value: JobDetailsEntity) -> dict[str, Any]:
         import capo_deadline.types.path_mapping_rules
 
         out["path_mapping_rules"] = (
-            capo_deadline.types.path_mapping_rules.redact_sensitive(
+            capo_deadline.types.path_mapping_rules._redact_sensitive(
                 value["path_mapping_rules"]
             )
         )

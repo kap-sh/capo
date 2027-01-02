@@ -29,7 +29,7 @@ class DomainEntry(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DomainEntry) -> dict:
+def _serialize_aws_json_1_1(value: DomainEntry) -> dict:
     out: dict = {}
     if "id" in value:
         out["id"] = value["id"]
@@ -45,14 +45,14 @@ def serialize_aws_json_1_1(value: DomainEntry) -> dict:
         import capo_lightsail.types.domain_entry_options
 
         out["options"] = (
-            capo_lightsail.types.domain_entry_options.serialize_aws_json_1_1(
+            capo_lightsail.types.domain_entry_options._serialize_aws_json_1_1(
                 value["options"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DomainEntry:
+def _deserialize_aws_json_1_1(data: dict) -> DomainEntry:
     out: DomainEntry = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainEntry:
         import capo_lightsail.types.domain_entry_options
 
         out["options"] = (
-            capo_lightsail.types.domain_entry_options.deserialize_aws_json_1_1(
+            capo_lightsail.types.domain_entry_options._deserialize_aws_json_1_1(
                 data["options"]
             )
         )

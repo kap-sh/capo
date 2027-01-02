@@ -47,7 +47,7 @@ class UpdateProfileEntryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProfileEntryInput) -> dict:
+def _serialize_json(value: UpdateProfileEntryInput) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -57,7 +57,7 @@ def serialize_json(value: UpdateProfileEntryInput) -> dict:
         import capo_cloudextensions.types.interface_options_map
 
         out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.serialize_json(
+            capo_cloudextensions.types.interface_options_map._serialize_json(
                 value["interfaces"]
             )
         )
@@ -66,27 +66,31 @@ def serialize_json(value: UpdateProfileEntryInput) -> dict:
     if "version_policy" in value:
         import capo_cloudextensions.types.version_policy
 
-        out["versionPolicy"] = capo_cloudextensions.types.version_policy.serialize_json(
-            value["version_policy"]
+        out["versionPolicy"] = (
+            capo_cloudextensions.types.version_policy._serialize_json(
+                value["version_policy"]
+            )
         )
     if "settings" in value:
         out["settings"] = value["settings"]
     if "approve" in value:
         import capo_cloudextensions.types.capability_path_list
 
-        out["approve"] = capo_cloudextensions.types.capability_path_list.serialize_json(
-            value["approve"]
+        out["approve"] = (
+            capo_cloudextensions.types.capability_path_list._serialize_json(
+                value["approve"]
+            )
         )
     return out
 
 
-def redact_sensitive(value: UpdateProfileEntryInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateProfileEntryInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "interfaces" in value:
         import capo_cloudextensions.types.interface_options_map
 
         out["interfaces"] = (
-            capo_cloudextensions.types.interface_options_map.redact_sensitive(
+            capo_cloudextensions.types.interface_options_map._redact_sensitive(
                 value["interfaces"]
             )
         )

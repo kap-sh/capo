@@ -22,7 +22,7 @@ class DaemonDeploymentConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DaemonDeploymentConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: DaemonDeploymentConfiguration) -> dict:
     out: dict = {}
     if "drain_percent" in value:
         out["drainPercent"] = (
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: DaemonDeploymentConfiguration) -> dict:
         import capo_ecs.types.daemon_alarm_configuration
 
         out["alarms"] = (
-            capo_ecs.types.daemon_alarm_configuration.serialize_aws_json_1_1(
+            capo_ecs.types.daemon_alarm_configuration._serialize_aws_json_1_1(
                 value["alarms"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DaemonDeploymentConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentConfiguration:
     out: DaemonDeploymentConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("drainPercent") is not None:
         out["drain_percent"] = float(data["drainPercent"])
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> DaemonDeploymentConfiguration:
         import capo_ecs.types.daemon_alarm_configuration
 
         out["alarms"] = (
-            capo_ecs.types.daemon_alarm_configuration.deserialize_aws_json_1_1(
+            capo_ecs.types.daemon_alarm_configuration._deserialize_aws_json_1_1(
                 data["alarms"]
             )
         )

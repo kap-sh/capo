@@ -20,7 +20,7 @@ class S3ReferenceDataSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3ReferenceDataSource) -> dict:
+def _serialize_aws_json_1_1(value: S3ReferenceDataSource) -> dict:
     out: dict = {}
     out["BucketARN"] = value["bucket_arn"]
     out["FileKey"] = value["file_key"]

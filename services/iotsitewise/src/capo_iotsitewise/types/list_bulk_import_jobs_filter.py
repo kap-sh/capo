@@ -14,5 +14,5 @@ ListBulkImportJobsFilter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListBulkImportJobsFilter) -> str:
+def _serialize_json(value: ListBulkImportJobsFilter) -> str:
     return value

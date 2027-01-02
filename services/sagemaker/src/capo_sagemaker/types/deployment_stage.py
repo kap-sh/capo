@@ -24,7 +24,7 @@ class DeploymentStage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeploymentStage) -> dict:
+def _serialize_aws_json_1_1(value: DeploymentStage) -> dict:
     out: dict = {}
     if "stage_name" in value:
         out["StageName"] = value["stage_name"]
@@ -32,7 +32,7 @@ def serialize_aws_json_1_1(value: DeploymentStage) -> dict:
         import capo_sagemaker.types.device_selection_config
 
         out["DeviceSelectionConfig"] = (
-            capo_sagemaker.types.device_selection_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.device_selection_config._serialize_aws_json_1_1(
                 value["device_selection_config"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_aws_json_1_1(value: DeploymentStage) -> dict:
         import capo_sagemaker.types.edge_deployment_config
 
         out["DeploymentConfig"] = (
-            capo_sagemaker.types.edge_deployment_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.edge_deployment_config._serialize_aws_json_1_1(
                 value["deployment_config"]
             )
         )

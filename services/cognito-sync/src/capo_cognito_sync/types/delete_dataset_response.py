@@ -14,12 +14,12 @@ class DeleteDatasetResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteDatasetResponse:
+def _deserialize_json(data: dict) -> DeleteDatasetResponse:
     out: DeleteDatasetResponse = {}  # type: ignore[typeddict-item]
     if data.get("Dataset") is not None:
         import capo_cognito_sync.types.dataset
 
-        out["dataset"] = capo_cognito_sync.types.dataset.deserialize_json(
+        out["dataset"] = capo_cognito_sync.types.dataset._deserialize_json(
             data["Dataset"]
         )
     return out

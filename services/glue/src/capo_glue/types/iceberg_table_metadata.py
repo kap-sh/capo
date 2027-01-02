@@ -47,7 +47,7 @@ class IcebergTableMetadata(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IcebergTableMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> IcebergTableMetadata:
     out: IcebergTableMetadata = {}  # type: ignore[typeddict-item]
     if data.get("FormatVersion") is not None:
         out["format_version"] = data["FormatVersion"]
@@ -59,14 +59,14 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergTableMetadata:
         import capo_glue.types.string_to_string_map
 
         out["properties"] = (
-            capo_glue.types.string_to_string_map.deserialize_aws_json_1_1(
+            capo_glue.types.string_to_string_map._deserialize_aws_json_1_1(
                 data["Properties"]
             )
         )
     if data.get("Schemas") is not None:
         import capo_glue.types.iceberg_schema_list
 
-        out["schemas"] = capo_glue.types.iceberg_schema_list.deserialize_aws_json_1_1(
+        out["schemas"] = capo_glue.types.iceberg_schema_list._deserialize_aws_json_1_1(
             data["Schemas"]
         )
     if data.get("CurrentSchemaId") is not None:
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergTableMetadata:
         import capo_glue.types.iceberg_partition_spec_list
 
         out["partition_specs"] = (
-            capo_glue.types.iceberg_partition_spec_list.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_partition_spec_list._deserialize_aws_json_1_1(
                 data["PartitionSpecs"]
             )
         )
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_1(data: dict) -> IcebergTableMetadata:
         import capo_glue.types.iceberg_sort_order_list
 
         out["sort_orders"] = (
-            capo_glue.types.iceberg_sort_order_list.deserialize_aws_json_1_1(
+            capo_glue.types.iceberg_sort_order_list._deserialize_aws_json_1_1(
                 data["SortOrders"]
             )
         )

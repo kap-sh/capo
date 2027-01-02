@@ -11,16 +11,16 @@ ThreatEvidenceList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ThreatEvidenceList) -> list:
+def _serialize_json(value: ThreatEvidenceList) -> list:
     import capo_securityagent.types.threat_evidence_shape
 
     out: list = []
     for item in value:
-        out.append(capo_securityagent.types.threat_evidence_shape.serialize_json(item))
+        out.append(capo_securityagent.types.threat_evidence_shape._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ThreatEvidenceList:
+def _deserialize_json(data: list) -> ThreatEvidenceList:
     import capo_securityagent.types.threat_evidence_shape
 
     out: ThreatEvidenceList = []
@@ -28,6 +28,6 @@ def deserialize_json(data: list) -> ThreatEvidenceList:
         if item is None:
             continue
         out.append(
-            capo_securityagent.types.threat_evidence_shape.deserialize_json(item)
+            capo_securityagent.types.threat_evidence_shape._deserialize_json(item)
         )
     return out

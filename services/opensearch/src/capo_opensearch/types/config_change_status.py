@@ -15,5 +15,5 @@ ConfigChangeStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ConfigChangeStatus:
+def _deserialize_json(data: str) -> ConfigChangeStatus:
     return cast(ConfigChangeStatus, data)

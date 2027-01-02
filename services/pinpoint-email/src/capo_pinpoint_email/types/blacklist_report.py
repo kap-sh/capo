@@ -13,12 +13,12 @@ BlacklistReport: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BlacklistReport:
+def _deserialize_json(data: dict) -> BlacklistReport:
     out: BlacklistReport = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_pinpoint_email.types.blacklist_entries
 
-        out[key] = capo_pinpoint_email.types.blacklist_entries.deserialize_json(value)
+        out[key] = capo_pinpoint_email.types.blacklist_entries._deserialize_json(value)
     return out

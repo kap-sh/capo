@@ -23,7 +23,7 @@ class ImportKeyPairResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ImportKeyPairResult:
+def _deserialize_ec2_query(el: Element) -> ImportKeyPairResult:
     out: ImportKeyPairResult = {}  # type: ignore[typeddict-item]
     child_key_fingerprint = el.find("keyFingerprint")
     if child_key_fingerprint is not None:
@@ -38,5 +38,5 @@ def deserialize_ec2_query(el: Element) -> ImportKeyPairResult:
     if child_tags is not None:
         import capo_ec2.types.tag_list
 
-        out["tags"] = capo_ec2.types.tag_list.deserialize_ec2_query(child_tags)
+        out["tags"] = capo_ec2.types.tag_list._deserialize_ec2_query(child_tags)
     return out

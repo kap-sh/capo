@@ -17,12 +17,12 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceRequest) -> dict:
+def _serialize_json(value: UntagResourceRequest) -> dict:
     out: dict = {}
     if "tag_keys" in value:
         import capo_mediaconvert.types.__list_of__string
 
-        out["tagKeys"] = capo_mediaconvert.types.__list_of__string.serialize_json(
+        out["tagKeys"] = capo_mediaconvert.types.__list_of__string._serialize_json(
             value["tag_keys"]
         )
     return out

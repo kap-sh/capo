@@ -21,7 +21,7 @@ class OperatorResponse(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> OperatorResponse:
+def _deserialize_ec2_query(el: Element) -> OperatorResponse:
     out: OperatorResponse = {}  # type: ignore[typeddict-item]
     child_managed = el.find("managed")
     if child_managed is not None:

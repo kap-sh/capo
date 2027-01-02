@@ -19,7 +19,7 @@ class LogPublishingOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogPublishingOption) -> dict:
+def _serialize_json(value: LogPublishingOption) -> dict:
     out: dict = {}
     if "cloud_watch_logs_log_group_arn" in value:
         out["CloudWatchLogsLogGroupArn"] = value["cloud_watch_logs_log_group_arn"]
@@ -28,7 +28,7 @@ def serialize_json(value: LogPublishingOption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LogPublishingOption:
+def _deserialize_json(data: dict) -> LogPublishingOption:
     out: LogPublishingOption = {}  # type: ignore[typeddict-item]
     if data.get("CloudWatchLogsLogGroupArn") is not None:
         out["cloud_watch_logs_log_group_arn"] = data["CloudWatchLogsLogGroupArn"]

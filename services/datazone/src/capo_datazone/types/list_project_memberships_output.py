@@ -17,12 +17,12 @@ class ListProjectMembershipsOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListProjectMembershipsOutput:
+def _deserialize_json(data: dict) -> ListProjectMembershipsOutput:
     out: ListProjectMembershipsOutput = {}  # type: ignore[typeddict-item]
     if data.get("members") is not None:
         import capo_datazone.types.project_members
 
-        out["members"] = capo_datazone.types.project_members.deserialize_json(
+        out["members"] = capo_datazone.types.project_members._deserialize_json(
             data["members"]
         )
     else:

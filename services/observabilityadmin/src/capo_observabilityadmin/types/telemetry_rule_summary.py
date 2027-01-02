@@ -36,7 +36,7 @@ class TelemetryRuleSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TelemetryRuleSummary:
+def _deserialize_json(data: dict) -> TelemetryRuleSummary:
     out: TelemetryRuleSummary = {}  # type: ignore[typeddict-item]
     if data.get("RuleName") is not None:
         out["rule_name"] = data["RuleName"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> TelemetryRuleSummary:
         import capo_observabilityadmin.types.resource_type
 
         out["resource_type"] = (
-            capo_observabilityadmin.types.resource_type.deserialize_json(
+            capo_observabilityadmin.types.resource_type._deserialize_json(
                 data["ResourceType"]
             )
         )
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> TelemetryRuleSummary:
         import capo_observabilityadmin.types.telemetry_type
 
         out["telemetry_type"] = (
-            capo_observabilityadmin.types.telemetry_type.deserialize_json(
+            capo_observabilityadmin.types.telemetry_type._deserialize_json(
                 data["TelemetryType"]
             )
         )
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> TelemetryRuleSummary:
         import capo_observabilityadmin.types.telemetry_source_types
 
         out["telemetry_source_types"] = (
-            capo_observabilityadmin.types.telemetry_source_types.deserialize_json(
+            capo_observabilityadmin.types.telemetry_source_types._deserialize_json(
                 data["TelemetrySourceTypes"]
             )
         )

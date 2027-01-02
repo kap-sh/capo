@@ -103,7 +103,7 @@ class CreateChangeSetInput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateChangeSetInput, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -123,19 +123,19 @@ def serialize_query(
     if "parameters" in value:
         import capo_cloudformation.types.parameters
 
-        capo_cloudformation.types.parameters.serialize_query(
+        capo_cloudformation.types.parameters._serialize_query(
             value["parameters"], pairs, f"{key_prefix}Parameters"
         )
     if "capabilities" in value:
         import capo_cloudformation.types.capabilities
 
-        capo_cloudformation.types.capabilities.serialize_query(
+        capo_cloudformation.types.capabilities._serialize_query(
             value["capabilities"], pairs, f"{key_prefix}Capabilities"
         )
     if "resource_types" in value:
         import capo_cloudformation.types.resource_types
 
-        capo_cloudformation.types.resource_types.serialize_query(
+        capo_cloudformation.types.resource_types._serialize_query(
             value["resource_types"], pairs, f"{key_prefix}ResourceTypes"
         )
     if "role_arn" in value:
@@ -143,19 +143,19 @@ def serialize_query(
     if "rollback_configuration" in value:
         import capo_cloudformation.types.rollback_configuration
 
-        capo_cloudformation.types.rollback_configuration.serialize_query(
+        capo_cloudformation.types.rollback_configuration._serialize_query(
             value["rollback_configuration"], pairs, f"{key_prefix}RollbackConfiguration"
         )
     if "notification_ar_ns" in value:
         import capo_cloudformation.types.notification_ar_ns
 
-        capo_cloudformation.types.notification_ar_ns.serialize_query(
+        capo_cloudformation.types.notification_ar_ns._serialize_query(
             value["notification_ar_ns"], pairs, f"{key_prefix}NotificationARNs"
         )
     if "tags" in value:
         import capo_cloudformation.types.tags
 
-        capo_cloudformation.types.tags.serialize_query(
+        capo_cloudformation.types.tags._serialize_query(
             value["tags"], pairs, f"{key_prefix}Tags"
         )
     if "change_set_name" in value:
@@ -167,13 +167,13 @@ def serialize_query(
     if "change_set_type" in value:
         import capo_cloudformation.types.change_set_type
 
-        capo_cloudformation.types.change_set_type.serialize_query(
+        capo_cloudformation.types.change_set_type._serialize_query(
             value["change_set_type"], pairs, f"{key_prefix}ChangeSetType"
         )
     if "resources_to_import" in value:
         import capo_cloudformation.types.resources_to_import
 
-        capo_cloudformation.types.resources_to_import.serialize_query(
+        capo_cloudformation.types.resources_to_import._serialize_query(
             value["resources_to_import"], pairs, f"{key_prefix}ResourcesToImport"
         )
     if "include_nested_stacks" in value:
@@ -186,7 +186,7 @@ def serialize_query(
     if "on_stack_failure" in value:
         import capo_cloudformation.types.on_stack_failure
 
-        capo_cloudformation.types.on_stack_failure.serialize_query(
+        capo_cloudformation.types.on_stack_failure._serialize_query(
             value["on_stack_failure"], pairs, f"{key_prefix}OnStackFailure"
         )
     if "import_existing_resources" in value:
@@ -199,13 +199,13 @@ def serialize_query(
     if "deployment_mode" in value:
         import capo_cloudformation.types.deployment_mode
 
-        capo_cloudformation.types.deployment_mode.serialize_query(
+        capo_cloudformation.types.deployment_mode._serialize_query(
             value["deployment_mode"], pairs, f"{key_prefix}DeploymentMode"
         )
     if "deployment_config" in value:
         import capo_cloudformation.types.deployment_config
 
-        capo_cloudformation.types.deployment_config.serialize_query(
+        capo_cloudformation.types.deployment_config._serialize_query(
             value["deployment_config"], pairs, f"{key_prefix}DeploymentConfig"
         )
     if "disable_validation" in value:

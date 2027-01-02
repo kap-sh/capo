@@ -14,12 +14,12 @@ class PutAccountSettingsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutAccountSettingsResponse:
+def _deserialize_aws_json_1_0(data: dict) -> PutAccountSettingsResponse:
     out: PutAccountSettingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("settings") is not None:
         import capo_evs.types.account_setting_list
 
-        out["settings"] = capo_evs.types.account_setting_list.deserialize_aws_json_1_0(
+        out["settings"] = capo_evs.types.account_setting_list._deserialize_aws_json_1_0(
             data["settings"]
         )
     return out

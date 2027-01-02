@@ -38,15 +38,15 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "DBSnapshotNotFound":
-            raise capo_rds.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault.from_query(
+            raise capo_rds.errors.db_snapshot_not_found_fault.DBSnapshotNotFoundFault._from_query(
                 error_el, message, response=response
             )
         case "InvalidDBSnapshotState":
-            raise capo_rds.errors.invalid_db_snapshot_state_fault.InvalidDBSnapshotStateFault.from_query(
+            raise capo_rds.errors.invalid_db_snapshot_state_fault.InvalidDBSnapshotStateFault._from_query(
                 error_el, message, response=response
             )
         case "SharedSnapshotQuotaExceeded":
-            raise capo_rds.errors.shared_snapshot_quota_exceeded_fault.SharedSnapshotQuotaExceededFault.from_query(
+            raise capo_rds.errors.shared_snapshot_quota_exceeded_fault.SharedSnapshotQuotaExceededFault._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -58,7 +58,7 @@ def handle_response(
 ) -> capo_rds.types.modify_db_snapshot_attribute_result.ModifyDBSnapshotAttributeResult:
     root = fromstring(response.read())
     result = root.find("ModifyDBSnapshotAttributeResult")
-    out: capo_rds.types.modify_db_snapshot_attribute_result.ModifyDBSnapshotAttributeResult = capo_rds.types.modify_db_snapshot_attribute_result.deserialize_query(
+    out: capo_rds.types.modify_db_snapshot_attribute_result.ModifyDBSnapshotAttributeResult = capo_rds.types.modify_db_snapshot_attribute_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -69,7 +69,7 @@ async def async_handle_response(
 ) -> capo_rds.types.modify_db_snapshot_attribute_result.ModifyDBSnapshotAttributeResult:
     root = fromstring(await response.aread())
     result = root.find("ModifyDBSnapshotAttributeResult")
-    out: capo_rds.types.modify_db_snapshot_attribute_result.ModifyDBSnapshotAttributeResult = capo_rds.types.modify_db_snapshot_attribute_result.deserialize_query(
+    out: capo_rds.types.modify_db_snapshot_attribute_result.ModifyDBSnapshotAttributeResult = capo_rds.types.modify_db_snapshot_attribute_result._deserialize_query(
         result if result is not None else root
     )
     return out
@@ -121,7 +121,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "ModifyDBSnapshotAttribute"))
     pairs.append(("Version", "2014-10-31"))
-    capo_rds.types.modify_db_snapshot_attribute_message.serialize_query(
+    capo_rds.types.modify_db_snapshot_attribute_message._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

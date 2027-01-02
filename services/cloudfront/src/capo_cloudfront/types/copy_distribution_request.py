@@ -25,7 +25,7 @@ class CopyDistributionRequest(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CopyDistributionRequest, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CopyDistributionRequest, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "CallerReference").text = str(value["caller_reference"])
     if "enabled" in value:

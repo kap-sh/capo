@@ -20,7 +20,7 @@ class GlobalReplicationGroupInfo(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GlobalReplicationGroupInfo:
+def _deserialize_query(el: Element) -> GlobalReplicationGroupInfo:
     out: GlobalReplicationGroupInfo = {}  # type: ignore[typeddict-item]
     child_global_replication_group_id = el.find("GlobalReplicationGroupId")
     if child_global_replication_group_id is not None:

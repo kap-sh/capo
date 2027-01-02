@@ -18,7 +18,7 @@ class RedisEnterpriseCloudFieldMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RedisEnterpriseCloudFieldMapping) -> dict:
+def _serialize_json(value: RedisEnterpriseCloudFieldMapping) -> dict:
     out: dict = {}
     out["vectorField"] = value["vector_field"]
     out["textField"] = value["text_field"]
@@ -26,7 +26,7 @@ def serialize_json(value: RedisEnterpriseCloudFieldMapping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> RedisEnterpriseCloudFieldMapping:
+def _deserialize_json(data: dict) -> RedisEnterpriseCloudFieldMapping:
     out: RedisEnterpriseCloudFieldMapping = {}  # type: ignore[typeddict-item]
     if data.get("vectorField") is not None:
         out["vector_field"] = data["vectorField"]

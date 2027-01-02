@@ -16,26 +16,26 @@ class TestExecutionTarget(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestExecutionTarget) -> dict:
+def _serialize_json(value: TestExecutionTarget) -> dict:
     out: dict = {}
     if "bot_alias_target" in value:
         import capo_lex_models_v2.types.bot_alias_test_execution_target
 
         out["botAliasTarget"] = (
-            capo_lex_models_v2.types.bot_alias_test_execution_target.serialize_json(
+            capo_lex_models_v2.types.bot_alias_test_execution_target._serialize_json(
                 value["bot_alias_target"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TestExecutionTarget:
+def _deserialize_json(data: dict) -> TestExecutionTarget:
     out: TestExecutionTarget = {}  # type: ignore[typeddict-item]
     if data.get("botAliasTarget") is not None:
         import capo_lex_models_v2.types.bot_alias_test_execution_target
 
         out["bot_alias_target"] = (
-            capo_lex_models_v2.types.bot_alias_test_execution_target.deserialize_json(
+            capo_lex_models_v2.types.bot_alias_test_execution_target._deserialize_json(
                 data["botAliasTarget"]
             )
         )

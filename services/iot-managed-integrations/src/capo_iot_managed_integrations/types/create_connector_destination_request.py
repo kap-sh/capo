@@ -42,7 +42,7 @@ class CreateConnectorDestinationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateConnectorDestinationRequest) -> dict:
+def _serialize_json(value: CreateConnectorDestinationRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -52,19 +52,19 @@ def serialize_json(value: CreateConnectorDestinationRequest) -> dict:
     if "auth_type" in value:
         import capo_iot_managed_integrations.types.auth_type
 
-        out["AuthType"] = capo_iot_managed_integrations.types.auth_type.serialize_json(
+        out["AuthType"] = capo_iot_managed_integrations.types.auth_type._serialize_json(
             value["auth_type"]
         )
     import capo_iot_managed_integrations.types.auth_config
 
-    out["AuthConfig"] = capo_iot_managed_integrations.types.auth_config.serialize_json(
+    out["AuthConfig"] = capo_iot_managed_integrations.types.auth_config._serialize_json(
         value["auth_config"]
     )
     if "secrets_manager" in value:
         import capo_iot_managed_integrations.types.secrets_manager
 
         out["SecretsManager"] = (
-            capo_iot_managed_integrations.types.secrets_manager.serialize_json(
+            capo_iot_managed_integrations.types.secrets_manager._serialize_json(
                 value["secrets_manager"]
             )
         )

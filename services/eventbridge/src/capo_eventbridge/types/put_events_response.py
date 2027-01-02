@@ -19,7 +19,7 @@ class PutEventsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PutEventsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> PutEventsResponse:
     out: PutEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("FailedEntryCount") is not None:
         out["failed_entry_count"] = data["FailedEntryCount"]
@@ -29,7 +29,7 @@ def deserialize_aws_json_1_1(data: dict) -> PutEventsResponse:
         import capo_eventbridge.types.put_events_result_entry_list
 
         out["entries"] = (
-            capo_eventbridge.types.put_events_result_entry_list.deserialize_aws_json_1_1(
+            capo_eventbridge.types.put_events_result_entry_list._deserialize_aws_json_1_1(
                 data["Entries"]
             )
         )

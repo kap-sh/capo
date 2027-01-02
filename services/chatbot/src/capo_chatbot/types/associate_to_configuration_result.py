@@ -8,6 +8,6 @@ class AssociateToConfigurationResult(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AssociateToConfigurationResult:
+def _deserialize_json(data: dict) -> AssociateToConfigurationResult:
     out: AssociateToConfigurationResult = {}  # type: ignore[typeddict-item]
     return out

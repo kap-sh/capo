@@ -18,27 +18,29 @@ class MultiAgentInstruction(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiAgentInstruction) -> dict:
+def _serialize_json(value: MultiAgentInstruction) -> dict:
     out: dict = {}
     if "instruction" in value:
         out["instruction"] = value["instruction"]
     if "examples" in value:
         import capo_qconnect.types.multi_agent_example_list
 
-        out["examples"] = capo_qconnect.types.multi_agent_example_list.serialize_json(
+        out["examples"] = capo_qconnect.types.multi_agent_example_list._serialize_json(
             value["examples"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiAgentInstruction:
+def _deserialize_json(data: dict) -> MultiAgentInstruction:
     out: MultiAgentInstruction = {}  # type: ignore[typeddict-item]
     if data.get("instruction") is not None:
         out["instruction"] = data["instruction"]
     if data.get("examples") is not None:
         import capo_qconnect.types.multi_agent_example_list
 
-        out["examples"] = capo_qconnect.types.multi_agent_example_list.deserialize_json(
-            data["examples"]
+        out["examples"] = (
+            capo_qconnect.types.multi_agent_example_list._deserialize_json(
+                data["examples"]
+            )
         )
     return out

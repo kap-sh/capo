@@ -18,7 +18,7 @@ class DBClusterOptionGroupStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBClusterOptionGroupStatus:
+def _deserialize_query(el: Element) -> DBClusterOptionGroupStatus:
     out: DBClusterOptionGroupStatus = {}  # type: ignore[typeddict-item]
     child_db_cluster_option_group_name = el.find("DBClusterOptionGroupName")
     if child_db_cluster_option_group_name is not None:

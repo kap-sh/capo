@@ -132,7 +132,7 @@ class CreateTrainingJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
     out: dict = {}
     if "training_job_name" in value:
         out["TrainingJobName"] = value["training_job_name"]
@@ -140,7 +140,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.hyper_parameters
 
         out["HyperParameters"] = (
-            capo_sagemaker.types.hyper_parameters.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameters._serialize_aws_json_1_1(
                 value["hyper_parameters"]
             )
         )
@@ -148,7 +148,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.algorithm_specification
 
         out["AlgorithmSpecification"] = (
-            capo_sagemaker.types.algorithm_specification.serialize_aws_json_1_1(
+            capo_sagemaker.types.algorithm_specification._serialize_aws_json_1_1(
                 value["algorithm_specification"]
             )
         )
@@ -158,7 +158,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.input_data_config
 
         out["InputDataConfig"] = (
-            capo_sagemaker.types.input_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.input_data_config._serialize_aws_json_1_1(
                 value["input_data_config"]
             )
         )
@@ -166,7 +166,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.output_data_config
 
         out["OutputDataConfig"] = (
-            capo_sagemaker.types.output_data_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.output_data_config._serialize_aws_json_1_1(
                 value["output_data_config"]
             )
         )
@@ -174,28 +174,28 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.resource_config
 
         out["ResourceConfig"] = (
-            capo_sagemaker.types.resource_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_config._serialize_aws_json_1_1(
                 value["resource_config"]
             )
         )
     if "vpc_config" in value:
         import capo_sagemaker.types.vpc_config
 
-        out["VpcConfig"] = capo_sagemaker.types.vpc_config.serialize_aws_json_1_1(
+        out["VpcConfig"] = capo_sagemaker.types.vpc_config._serialize_aws_json_1_1(
             value["vpc_config"]
         )
     if "stopping_condition" in value:
         import capo_sagemaker.types.stopping_condition
 
         out["StoppingCondition"] = (
-            capo_sagemaker.types.stopping_condition.serialize_aws_json_1_1(
+            capo_sagemaker.types.stopping_condition._serialize_aws_json_1_1(
                 value["stopping_condition"]
             )
         )
     if "tags" in value:
         import capo_sagemaker.types.tag_list
 
-        out["Tags"] = capo_sagemaker.types.tag_list.serialize_aws_json_1_1(
+        out["Tags"] = capo_sagemaker.types.tag_list._serialize_aws_json_1_1(
             value["tags"]
         )
     if "enable_network_isolation" in value:
@@ -210,7 +210,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.checkpoint_config
 
         out["CheckpointConfig"] = (
-            capo_sagemaker.types.checkpoint_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.checkpoint_config._serialize_aws_json_1_1(
                 value["checkpoint_config"]
             )
         )
@@ -218,7 +218,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.debug_hook_config
 
         out["DebugHookConfig"] = (
-            capo_sagemaker.types.debug_hook_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.debug_hook_config._serialize_aws_json_1_1(
                 value["debug_hook_config"]
             )
         )
@@ -226,7 +226,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.debug_rule_configurations
 
         out["DebugRuleConfigurations"] = (
-            capo_sagemaker.types.debug_rule_configurations.serialize_aws_json_1_1(
+            capo_sagemaker.types.debug_rule_configurations._serialize_aws_json_1_1(
                 value["debug_rule_configurations"]
             )
         )
@@ -234,7 +234,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.tensor_board_output_config
 
         out["TensorBoardOutputConfig"] = (
-            capo_sagemaker.types.tensor_board_output_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.tensor_board_output_config._serialize_aws_json_1_1(
                 value["tensor_board_output_config"]
             )
         )
@@ -242,7 +242,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.experiment_config
 
         out["ExperimentConfig"] = (
-            capo_sagemaker.types.experiment_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.experiment_config._serialize_aws_json_1_1(
                 value["experiment_config"]
             )
         )
@@ -250,7 +250,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.profiler_config
 
         out["ProfilerConfig"] = (
-            capo_sagemaker.types.profiler_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.profiler_config._serialize_aws_json_1_1(
                 value["profiler_config"]
             )
         )
@@ -258,7 +258,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.profiler_rule_configurations
 
         out["ProfilerRuleConfigurations"] = (
-            capo_sagemaker.types.profiler_rule_configurations.serialize_aws_json_1_1(
+            capo_sagemaker.types.profiler_rule_configurations._serialize_aws_json_1_1(
                 value["profiler_rule_configurations"]
             )
         )
@@ -266,7 +266,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.training_environment_map
 
         out["Environment"] = (
-            capo_sagemaker.types.training_environment_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_environment_map._serialize_aws_json_1_1(
                 value["environment"]
             )
         )
@@ -274,7 +274,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.retry_strategy
 
         out["RetryStrategy"] = (
-            capo_sagemaker.types.retry_strategy.serialize_aws_json_1_1(
+            capo_sagemaker.types.retry_strategy._serialize_aws_json_1_1(
                 value["retry_strategy"]
             )
         )
@@ -282,7 +282,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.remote_debug_config
 
         out["RemoteDebugConfig"] = (
-            capo_sagemaker.types.remote_debug_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.remote_debug_config._serialize_aws_json_1_1(
                 value["remote_debug_config"]
             )
         )
@@ -290,7 +290,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.infra_check_config
 
         out["InfraCheckConfig"] = (
-            capo_sagemaker.types.infra_check_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.infra_check_config._serialize_aws_json_1_1(
                 value["infra_check_config"]
             )
         )
@@ -298,7 +298,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.session_chaining_config
 
         out["SessionChainingConfig"] = (
-            capo_sagemaker.types.session_chaining_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.session_chaining_config._serialize_aws_json_1_1(
                 value["session_chaining_config"]
             )
         )
@@ -306,21 +306,23 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.serverless_job_config
 
         out["ServerlessJobConfig"] = (
-            capo_sagemaker.types.serverless_job_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.serverless_job_config._serialize_aws_json_1_1(
                 value["serverless_job_config"]
             )
         )
     if "mlflow_config" in value:
         import capo_sagemaker.types.mlflow_config
 
-        out["MlflowConfig"] = capo_sagemaker.types.mlflow_config.serialize_aws_json_1_1(
-            value["mlflow_config"]
+        out["MlflowConfig"] = (
+            capo_sagemaker.types.mlflow_config._serialize_aws_json_1_1(
+                value["mlflow_config"]
+            )
         )
     if "model_package_config" in value:
         import capo_sagemaker.types.model_package_config
 
         out["ModelPackageConfig"] = (
-            capo_sagemaker.types.model_package_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.model_package_config._serialize_aws_json_1_1(
                 value["model_package_config"]
             )
         )
@@ -328,7 +330,7 @@ def serialize_aws_json_1_1(value: CreateTrainingJobRequest) -> dict:
         import capo_sagemaker.types.detailed_observability_config
 
         out["DetailedObservabilityConfig"] = (
-            capo_sagemaker.types.detailed_observability_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.detailed_observability_config._serialize_aws_json_1_1(
                 value["detailed_observability_config"]
             )
         )

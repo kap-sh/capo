@@ -11,20 +11,20 @@ UsageAllocations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UsageAllocations) -> list:
+def _serialize_aws_json_1_1(value: UsageAllocations) -> list:
     import capo_marketplace_metering.types.usage_allocation
 
     out: list = []
     for item in value:
         out.append(
-            capo_marketplace_metering.types.usage_allocation.serialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_allocation._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> UsageAllocations:
+def _deserialize_aws_json_1_1(data: list) -> UsageAllocations:
     import capo_marketplace_metering.types.usage_allocation
 
     out: UsageAllocations = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: list) -> UsageAllocations:
         if item is None:
             continue
         out.append(
-            capo_marketplace_metering.types.usage_allocation.deserialize_aws_json_1_1(
+            capo_marketplace_metering.types.usage_allocation._deserialize_aws_json_1_1(
                 item
             )
         )

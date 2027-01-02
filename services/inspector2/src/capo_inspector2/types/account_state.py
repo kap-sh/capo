@@ -22,7 +22,7 @@ class AccountState(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AccountState:
+def _deserialize_json(data: dict) -> AccountState:
     out: AccountState = {}  # type: ignore[typeddict-item]
     if data.get("accountId") is not None:
         out["account_id"] = data["accountId"]
@@ -31,13 +31,13 @@ def deserialize_json(data: dict) -> AccountState:
     if data.get("state") is not None:
         import capo_inspector2.types.state
 
-        out["state"] = capo_inspector2.types.state.deserialize_json(data["state"])
+        out["state"] = capo_inspector2.types.state._deserialize_json(data["state"])
     else:
         raise DeserializationError("AccountState.state required")
     if data.get("resourceState") is not None:
         import capo_inspector2.types.resource_state
 
-        out["resource_state"] = capo_inspector2.types.resource_state.deserialize_json(
+        out["resource_state"] = capo_inspector2.types.resource_state._deserialize_json(
             data["resourceState"]
         )
     else:

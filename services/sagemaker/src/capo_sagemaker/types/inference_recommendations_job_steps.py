@@ -11,7 +11,7 @@ InferenceRecommendationsJobSteps: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> InferenceRecommendationsJobSteps:
+def _deserialize_aws_json_1_1(data: list) -> InferenceRecommendationsJobSteps:
     import capo_sagemaker.types.inference_recommendations_job_step
 
     out: InferenceRecommendationsJobSteps = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> InferenceRecommendationsJobSteps:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.inference_recommendations_job_step.deserialize_aws_json_1_1(
+            capo_sagemaker.types.inference_recommendations_job_step._deserialize_aws_json_1_1(
                 item
             )
         )

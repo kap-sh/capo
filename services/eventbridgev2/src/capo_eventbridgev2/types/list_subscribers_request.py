@@ -23,7 +23,7 @@ class ListSubscribersRequest(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: ListSubscribersRequest) -> dict:
+def _serialize_cbor(value: ListSubscribersRequest) -> dict:
     out: dict = {}
     if "event_bus_arn" in value:
         out["EventBusArn"] = value["event_bus_arn"]

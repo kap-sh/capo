@@ -11,18 +11,18 @@ AttributeNameAndValueList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AttributeNameAndValueList) -> list:
+def _serialize_json(value: AttributeNameAndValueList) -> list:
     import capo_clouddirectory.types.attribute_name_and_value
 
     out: list = []
     for item in value:
         out.append(
-            capo_clouddirectory.types.attribute_name_and_value.serialize_json(item)
+            capo_clouddirectory.types.attribute_name_and_value._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> AttributeNameAndValueList:
+def _deserialize_json(data: list) -> AttributeNameAndValueList:
     import capo_clouddirectory.types.attribute_name_and_value
 
     out: AttributeNameAndValueList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> AttributeNameAndValueList:
         if item is None:
             continue
         out.append(
-            capo_clouddirectory.types.attribute_name_and_value.deserialize_json(item)
+            capo_clouddirectory.types.attribute_name_and_value._deserialize_json(item)
         )
     return out

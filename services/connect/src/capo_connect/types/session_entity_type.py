@@ -7,5 +7,5 @@ SessionEntityType: TypeAlias = Literal["USER",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SessionEntityType) -> str:
+def _serialize_json(value: SessionEntityType) -> str:
     return value

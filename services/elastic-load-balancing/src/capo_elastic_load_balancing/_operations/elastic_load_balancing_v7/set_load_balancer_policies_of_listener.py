@@ -41,19 +41,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "LoadBalancerNotFound":
-            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.access_point_not_found_exception.AccessPointNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "InvalidConfigurationRequest":
-            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException.from_query(
+            raise capo_elastic_load_balancing.errors.invalid_configuration_request_exception.InvalidConfigurationRequestException._from_query(
                 error_el, message, response=response
             )
         case "ListenerNotFound":
-            raise capo_elastic_load_balancing.errors.listener_not_found_exception.ListenerNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.listener_not_found_exception.ListenerNotFoundException._from_query(
                 error_el, message, response=response
             )
         case "PolicyNotFound":
-            raise capo_elastic_load_balancing.errors.policy_not_found_exception.PolicyNotFoundException.from_query(
+            raise capo_elastic_load_balancing.errors.policy_not_found_exception.PolicyNotFoundException._from_query(
                 error_el, message, response=response
             )
         case _:
@@ -124,7 +124,7 @@ def build_request(
     pairs: list[tuple[str, str]] = []
     pairs.append(("Action", "SetLoadBalancerPoliciesOfListener"))
     pairs.append(("Version", "2012-06-01"))
-    capo_elastic_load_balancing.types.set_load_balancer_policies_of_listener_input.serialize_query(
+    capo_elastic_load_balancing.types.set_load_balancer_policies_of_listener_input._serialize_query(
         input_, pairs, ""
     )
     body: bytes | None = urlencode(pairs).encode()

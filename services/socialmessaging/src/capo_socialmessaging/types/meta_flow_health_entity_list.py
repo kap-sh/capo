@@ -11,7 +11,7 @@ MetaFlowHealthEntityList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> MetaFlowHealthEntityList:
+def _deserialize_json(data: list) -> MetaFlowHealthEntityList:
     import capo_socialmessaging.types.meta_flow_health_entity
 
     out: MetaFlowHealthEntityList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> MetaFlowHealthEntityList:
         if item is None:
             continue
         out.append(
-            capo_socialmessaging.types.meta_flow_health_entity.deserialize_json(item)
+            capo_socialmessaging.types.meta_flow_health_entity._deserialize_json(item)
         )
     return out

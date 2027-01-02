@@ -17,30 +17,30 @@ class VpcConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: VpcConfig) -> dict:
+def _serialize_aws_json_1_1(value: VpcConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.security_group_ids
 
     out["SecurityGroupIds"] = (
-        capo_comprehend.types.security_group_ids.serialize_aws_json_1_1(
+        capo_comprehend.types.security_group_ids._serialize_aws_json_1_1(
             value["security_group_ids"]
         )
     )
     import capo_comprehend.types.subnets
 
-    out["Subnets"] = capo_comprehend.types.subnets.serialize_aws_json_1_1(
+    out["Subnets"] = capo_comprehend.types.subnets._serialize_aws_json_1_1(
         value["subnets"]
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
+def _deserialize_aws_json_1_1(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIds") is not None:
         import capo_comprehend.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_comprehend.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_comprehend.types.security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroupIds"]
             )
         )
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
     if data.get("Subnets") is not None:
         import capo_comprehend.types.subnets
 
-        out["subnets"] = capo_comprehend.types.subnets.deserialize_aws_json_1_1(
+        out["subnets"] = capo_comprehend.types.subnets._deserialize_aws_json_1_1(
             data["Subnets"]
         )
     else:
@@ -58,26 +58,26 @@ def deserialize_aws_json_1_1(data: dict) -> VpcConfig:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VpcConfig) -> dict:
+def _serialize_cbor(value: VpcConfig) -> dict:
     out: dict = {}
     import capo_comprehend.types.security_group_ids
 
-    out["SecurityGroupIds"] = capo_comprehend.types.security_group_ids.serialize_cbor(
+    out["SecurityGroupIds"] = capo_comprehend.types.security_group_ids._serialize_cbor(
         value["security_group_ids"]
     )
     import capo_comprehend.types.subnets
 
-    out["Subnets"] = capo_comprehend.types.subnets.serialize_cbor(value["subnets"])
+    out["Subnets"] = capo_comprehend.types.subnets._serialize_cbor(value["subnets"])
     return out
 
 
-def deserialize_cbor(data: dict) -> VpcConfig:
+def _deserialize_cbor(data: dict) -> VpcConfig:
     out: VpcConfig = {}  # type: ignore[typeddict-item]
     if data.get("SecurityGroupIds") is not None:
         import capo_comprehend.types.security_group_ids
 
         out["security_group_ids"] = (
-            capo_comprehend.types.security_group_ids.deserialize_cbor(
+            capo_comprehend.types.security_group_ids._deserialize_cbor(
                 data["SecurityGroupIds"]
             )
         )
@@ -86,7 +86,9 @@ def deserialize_cbor(data: dict) -> VpcConfig:
     if data.get("Subnets") is not None:
         import capo_comprehend.types.subnets
 
-        out["subnets"] = capo_comprehend.types.subnets.deserialize_cbor(data["Subnets"])
+        out["subnets"] = capo_comprehend.types.subnets._deserialize_cbor(
+            data["Subnets"]
+        )
     else:
         out["subnets"] = []
     return out

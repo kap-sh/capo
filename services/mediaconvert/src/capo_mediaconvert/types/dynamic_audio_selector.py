@@ -34,13 +34,13 @@ class DynamicAudioSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DynamicAudioSelector) -> dict:
+def _serialize_json(value: DynamicAudioSelector) -> dict:
     out: dict = {}
     if "audio_duration_correction" in value:
         import capo_mediaconvert.types.audio_duration_correction
 
         out["audioDurationCorrection"] = (
-            capo_mediaconvert.types.audio_duration_correction.serialize_json(
+            capo_mediaconvert.types.audio_duration_correction._serialize_json(
                 value["audio_duration_correction"]
             )
         )
@@ -49,7 +49,7 @@ def serialize_json(value: DynamicAudioSelector) -> dict:
     if "language_code" in value:
         import capo_mediaconvert.types.language_code
 
-        out["languageCode"] = capo_mediaconvert.types.language_code.serialize_json(
+        out["languageCode"] = capo_mediaconvert.types.language_code._serialize_json(
             value["language_code"]
         )
     if "offset" in value:
@@ -58,20 +58,20 @@ def serialize_json(value: DynamicAudioSelector) -> dict:
         import capo_mediaconvert.types.dynamic_audio_selector_type
 
         out["selectorType"] = (
-            capo_mediaconvert.types.dynamic_audio_selector_type.serialize_json(
+            capo_mediaconvert.types.dynamic_audio_selector_type._serialize_json(
                 value["selector_type"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> DynamicAudioSelector:
+def _deserialize_json(data: dict) -> DynamicAudioSelector:
     out: DynamicAudioSelector = {}  # type: ignore[typeddict-item]
     if data.get("audioDurationCorrection") is not None:
         import capo_mediaconvert.types.audio_duration_correction
 
         out["audio_duration_correction"] = (
-            capo_mediaconvert.types.audio_duration_correction.deserialize_json(
+            capo_mediaconvert.types.audio_duration_correction._deserialize_json(
                 data["audioDurationCorrection"]
             )
         )
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> DynamicAudioSelector:
     if data.get("languageCode") is not None:
         import capo_mediaconvert.types.language_code
 
-        out["language_code"] = capo_mediaconvert.types.language_code.deserialize_json(
+        out["language_code"] = capo_mediaconvert.types.language_code._deserialize_json(
             data["languageCode"]
         )
     if data.get("offset") is not None:
@@ -89,7 +89,7 @@ def deserialize_json(data: dict) -> DynamicAudioSelector:
         import capo_mediaconvert.types.dynamic_audio_selector_type
 
         out["selector_type"] = (
-            capo_mediaconvert.types.dynamic_audio_selector_type.deserialize_json(
+            capo_mediaconvert.types.dynamic_audio_selector_type._deserialize_json(
                 data["selectorType"]
             )
         )

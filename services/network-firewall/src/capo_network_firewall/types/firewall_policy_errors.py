@@ -11,7 +11,7 @@ FirewallPolicyErrors: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> FirewallPolicyErrors:
+def _deserialize_aws_json_1_0(data: list) -> FirewallPolicyErrors:
     import capo_network_firewall.types.firewall_policy_error
 
     out: FirewallPolicyErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> FirewallPolicyErrors:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.firewall_policy_error.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_policy_error._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> FirewallPolicyErrors:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> FirewallPolicyErrors:
+def _deserialize_cbor(data: list) -> FirewallPolicyErrors:
     import capo_network_firewall.types.firewall_policy_error
 
     out: FirewallPolicyErrors = []
@@ -35,6 +35,6 @@ def deserialize_cbor(data: list) -> FirewallPolicyErrors:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.firewall_policy_error.deserialize_cbor(item)
+            capo_network_firewall.types.firewall_policy_error._deserialize_cbor(item)
         )
     return out

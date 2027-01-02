@@ -22,7 +22,7 @@ class CredentialPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CredentialPair) -> dict:
+def _serialize_json(value: CredentialPair) -> dict:
     out: dict = {}
     out["Username"] = value["username"]
     out["Password"] = value["password"]
@@ -30,7 +30,7 @@ def serialize_json(value: CredentialPair) -> dict:
         import capo_quicksight.types.data_source_parameters_list
 
         out["AlternateDataSourceParameters"] = (
-            capo_quicksight.types.data_source_parameters_list.serialize_json(
+            capo_quicksight.types.data_source_parameters_list._serialize_json(
                 value["alternate_data_source_parameters"]
             )
         )

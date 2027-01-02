@@ -17,7 +17,7 @@ class LineItemRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LineItemRequest) -> dict:
+def _serialize_json(value: LineItemRequest) -> dict:
     out: dict = {}
     if "catalog_item_id" in value:
         out["CatalogItemId"] = value["catalog_item_id"]

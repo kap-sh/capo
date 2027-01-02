@@ -9,5 +9,5 @@ AuthenticationMethod: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AuthenticationMethod) -> str:
+def _serialize_json(value: AuthenticationMethod) -> str:
     return value

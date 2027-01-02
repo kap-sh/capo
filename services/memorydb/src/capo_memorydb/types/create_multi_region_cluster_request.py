@@ -33,7 +33,7 @@ class CreateMultiRegionClusterRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CreateMultiRegionClusterRequest) -> dict:
+def _serialize_aws_json_1_1(value: CreateMultiRegionClusterRequest) -> dict:
     out: dict = {}
     out["MultiRegionClusterNameSuffix"] = value["multi_region_cluster_name_suffix"]
     if "description" in value:
@@ -54,12 +54,14 @@ def serialize_aws_json_1_1(value: CreateMultiRegionClusterRequest) -> dict:
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_aws_json_1_1(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_aws_json_1_1(
+            value["tags"]
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CreateMultiRegionClusterRequest) -> dict:
+def _serialize_cbor(value: CreateMultiRegionClusterRequest) -> dict:
     out: dict = {}
     out["MultiRegionClusterNameSuffix"] = value["multi_region_cluster_name_suffix"]
     if "description" in value:
@@ -80,5 +82,5 @@ def serialize_cbor(value: CreateMultiRegionClusterRequest) -> dict:
     if "tags" in value:
         import capo_memorydb.types.tag_list
 
-        out["Tags"] = capo_memorydb.types.tag_list.serialize_cbor(value["tags"])
+        out["Tags"] = capo_memorydb.types.tag_list._serialize_cbor(value["tags"])
     return out

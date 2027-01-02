@@ -55,7 +55,7 @@ class CreateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateEnvironmentRequest) -> dict:
     out: dict = {}
     out["EnvironmentName"] = value["environment_name"]
     out["EnvironmentRoleArn"] = value["environment_role_arn"]
@@ -63,7 +63,7 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_role_permission_mode
 
         out["EnvironmentRolePermissionMode"] = (
-            capo_amplifygen3.types.environment_role_permission_mode.serialize_json(
+            capo_amplifygen3.types.environment_role_permission_mode._serialize_json(
                 value["environment_role_permission_mode"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_source_config_request
 
         out["SourceConfig"] = (
-            capo_amplifygen3.types.environment_source_config_request.serialize_json(
+            capo_amplifygen3.types.environment_source_config_request._serialize_json(
                 value["source_config"]
             )
         )
@@ -79,19 +79,19 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.gradual_rollout_config
 
         out["GradualRolloutConfig"] = (
-            capo_amplifygen3.types.gradual_rollout_config.serialize_json(
+            capo_amplifygen3.types.gradual_rollout_config._serialize_json(
                 value["gradual_rollout_config"]
             )
         )
     if "tags" in value:
         import capo_amplifygen3.types.tag_map
 
-        out["Tags"] = capo_amplifygen3.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_amplifygen3.types.tag_map._serialize_json(value["tags"])
     if "web" in value:
         import capo_amplifygen3.types.environment_web_config_request
 
         out["Web"] = (
-            capo_amplifygen3.types.environment_web_config_request.serialize_json(
+            capo_amplifygen3.types.environment_web_config_request._serialize_json(
                 value["web"]
             )
         )
@@ -99,7 +99,7 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_network_config_request
 
         out["NetworkConfig"] = (
-            capo_amplifygen3.types.environment_network_config_request.serialize_json(
+            capo_amplifygen3.types.environment_network_config_request._serialize_json(
                 value["network_config"]
             )
         )
@@ -107,7 +107,7 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
         import capo_amplifygen3.types.environment_backend_config_request
 
         out["Backend"] = (
-            capo_amplifygen3.types.environment_backend_config_request.serialize_json(
+            capo_amplifygen3.types.environment_backend_config_request._serialize_json(
                 value["backend"]
             )
         )

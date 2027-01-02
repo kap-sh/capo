@@ -32,19 +32,19 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidClientTokenException":
-            raise capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_client_token_exception.InvalidClientTokenException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidJobStateException":
-            raise capo_codepipeline.errors.invalid_job_state_exception.InvalidJobStateException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.invalid_job_state_exception.InvalidJobStateException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "JobNotFoundException":
-            raise capo_codepipeline.errors.job_not_found_exception.JobNotFoundException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.job_not_found_exception.JobNotFoundException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_codepipeline.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_codepipeline.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -96,7 +96,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CodePipeline_20150709.PutThirdPartyJobFailureResult"
     body: bytes | None = json.dumps(
-        capo_codepipeline.types.put_third_party_job_failure_result_input.serialize_aws_json_1_1(
+        capo_codepipeline.types.put_third_party_job_failure_result_input._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

@@ -10,5 +10,5 @@ S3AccessPointAttachmentsFilterName: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: S3AccessPointAttachmentsFilterName) -> str:
+def _serialize_aws_json_1_1(value: S3AccessPointAttachmentsFilterName) -> str:
     return value

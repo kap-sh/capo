@@ -9,21 +9,21 @@ IndicatorsList: TypeAlias = list["capo_securityhub.types.indicator.Indicator"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IndicatorsList) -> list:
+def _serialize_json(value: IndicatorsList) -> list:
     import capo_securityhub.types.indicator
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.indicator.serialize_json(item))
+        out.append(capo_securityhub.types.indicator._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> IndicatorsList:
+def _deserialize_json(data: list) -> IndicatorsList:
     import capo_securityhub.types.indicator
 
     out: IndicatorsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.indicator.deserialize_json(item))
+        out.append(capo_securityhub.types.indicator._deserialize_json(item))
     return out

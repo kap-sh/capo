@@ -16,13 +16,13 @@ class PutClassificationExportConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PutClassificationExportConfigurationResponse:
+def _deserialize_json(data: dict) -> PutClassificationExportConfigurationResponse:
     out: PutClassificationExportConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("configuration") is not None:
         import capo_macie2.types.classification_export_configuration
 
         out["configuration"] = (
-            capo_macie2.types.classification_export_configuration.deserialize_json(
+            capo_macie2.types.classification_export_configuration._deserialize_json(
                 data["configuration"]
             )
         )

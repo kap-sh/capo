@@ -22,7 +22,7 @@ class ListEdgeAgentConfigurationsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEdgeAgentConfigurationsInput) -> dict:
+def _serialize_json(value: ListEdgeAgentConfigurationsInput) -> dict:
     out: dict = {}
     out["HubDeviceArn"] = value["hub_device_arn"]
     if "max_results" in value:

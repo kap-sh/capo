@@ -32,7 +32,7 @@ CreateEndpointDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEndpointDetails) -> dict:
+def _serialize_json(value: CreateEndpointDetails) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"CreateEndpointDetails: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -41,7 +41,7 @@ def serialize_json(value: CreateEndpointDetails) -> dict:
         import capo_groundstation.types.uplink_aws_ground_station_agent_endpoint
 
         return {
-            "uplinkAwsGroundStationAgentEndpoint": capo_groundstation.types.uplink_aws_ground_station_agent_endpoint.serialize_json(
+            "uplinkAwsGroundStationAgentEndpoint": capo_groundstation.types.uplink_aws_ground_station_agent_endpoint._serialize_json(
                 value["uplinkAwsGroundStationAgentEndpoint"]
             )
         }
@@ -49,7 +49,7 @@ def serialize_json(value: CreateEndpointDetails) -> dict:
         import capo_groundstation.types.downlink_aws_ground_station_agent_endpoint
 
         return {
-            "downlinkAwsGroundStationAgentEndpoint": capo_groundstation.types.downlink_aws_ground_station_agent_endpoint.serialize_json(
+            "downlinkAwsGroundStationAgentEndpoint": capo_groundstation.types.downlink_aws_ground_station_agent_endpoint._serialize_json(
                 value["downlinkAwsGroundStationAgentEndpoint"]
             )
         }

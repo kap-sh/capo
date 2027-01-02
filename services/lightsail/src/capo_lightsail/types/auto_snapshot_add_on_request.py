@@ -14,7 +14,7 @@ class AutoSnapshotAddOnRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AutoSnapshotAddOnRequest) -> dict:
+def _serialize_aws_json_1_1(value: AutoSnapshotAddOnRequest) -> dict:
     out: dict = {}
     if "snapshot_time_of_day" in value:
         out["snapshotTimeOfDay"] = value["snapshot_time_of_day"]

@@ -12,7 +12,7 @@ class InvalidPrefix_(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> InvalidPrefix_:
+def _deserialize_xml(el: Element) -> InvalidPrefix_:
     out: InvalidPrefix_ = {}  # type: ignore[typeddict-item]
     return out
 
@@ -40,7 +40,7 @@ class InvalidPrefix(ServiceError):
         self.data = data
 
     @classmethod
-    def from_xml(
+    def _from_xml(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidPrefix":
-        return cls(deserialize_xml(el), message, response=response)
+        return cls(_deserialize_xml(el), message, response=response)

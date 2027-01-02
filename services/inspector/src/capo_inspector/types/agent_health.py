@@ -10,9 +10,9 @@ AgentHealth: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AgentHealth) -> str:
+def _serialize_aws_json_1_1(value: AgentHealth) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AgentHealth:
+def _deserialize_aws_json_1_1(data: str) -> AgentHealth:
     return cast(AgentHealth, data)

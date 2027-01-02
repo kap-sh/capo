@@ -8,6 +8,6 @@ class DeleteAccountAuditConfigurationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteAccountAuditConfigurationResponse:
+def _deserialize_json(data: dict) -> DeleteAccountAuditConfigurationResponse:
     out: DeleteAccountAuditConfigurationResponse = {}  # type: ignore[typeddict-item]
     return out

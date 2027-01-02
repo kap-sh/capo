@@ -16,13 +16,13 @@ class EnabledBaselineInheritanceDrift(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnabledBaselineInheritanceDrift:
+def _deserialize_json(data: dict) -> EnabledBaselineInheritanceDrift:
     out: EnabledBaselineInheritanceDrift = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_controltower.types.enabled_baseline_drift_status
 
         out["status"] = (
-            capo_controltower.types.enabled_baseline_drift_status.deserialize_json(
+            capo_controltower.types.enabled_baseline_drift_status._deserialize_json(
                 data["status"]
             )
         )

@@ -16,13 +16,15 @@ class ListTestRunEventsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListTestRunEventsResponse:
+def _deserialize_json(data: dict) -> ListTestRunEventsResponse:
     out: ListTestRunEventsResponse = {}  # type: ignore[typeddict-item]
     if data.get("events") is not None:
         import capo_resiliencehubv2.types.test_run_event_list
 
-        out["events"] = capo_resiliencehubv2.types.test_run_event_list.deserialize_json(
-            data["events"]
+        out["events"] = (
+            capo_resiliencehubv2.types.test_run_event_list._deserialize_json(
+                data["events"]
+            )
         )
     else:
         out["events"] = []

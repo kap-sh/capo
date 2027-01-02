@@ -16,6 +16,6 @@ class GetDirectQueryDataSourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDirectQueryDataSourceRequest) -> dict:
+def _serialize_json(value: GetDirectQueryDataSourceRequest) -> dict:
     out: dict = {}
     return out

@@ -11,21 +11,21 @@ FrameworkControls: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FrameworkControls) -> list:
+def _serialize_json(value: FrameworkControls) -> list:
     import capo_backup.types.framework_control
 
     out: list = []
     for item in value:
-        out.append(capo_backup.types.framework_control.serialize_json(item))
+        out.append(capo_backup.types.framework_control._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FrameworkControls:
+def _deserialize_json(data: list) -> FrameworkControls:
     import capo_backup.types.framework_control
 
     out: FrameworkControls = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_backup.types.framework_control.deserialize_json(item))
+        out.append(capo_backup.types.framework_control._deserialize_json(item))
     return out

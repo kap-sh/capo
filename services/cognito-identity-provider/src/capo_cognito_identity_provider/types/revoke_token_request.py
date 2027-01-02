@@ -27,7 +27,7 @@ class RevokeTokenRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RevokeTokenRequest) -> dict:
+def _serialize_aws_json_1_1(value: RevokeTokenRequest) -> dict:
     out: dict = {}
     out["Token"] = value["token"]
     out["ClientId"] = value["client_id"]
@@ -37,14 +37,14 @@ def serialize_aws_json_1_1(value: RevokeTokenRequest) -> dict:
         import capo_cognito_identity_provider.types.revoke_associated_sessions_type
 
         out["RevokeAssociatedSessions"] = (
-            capo_cognito_identity_provider.types.revoke_associated_sessions_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.revoke_associated_sessions_type._serialize_aws_json_1_1(
                 value["revoke_associated_sessions"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RevokeTokenRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RevokeTokenRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "token" in value:
         out["token"] = "*** Sensitive Data Redacted ***"

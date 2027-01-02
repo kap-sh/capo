@@ -21,13 +21,13 @@ class InlineAgentReturnControlPayload(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InlineAgentReturnControlPayload:
+def _deserialize_json(data: dict) -> InlineAgentReturnControlPayload:
     out: InlineAgentReturnControlPayload = {}  # type: ignore[typeddict-item]
     if data.get("invocationInputs") is not None:
         import capo_bedrock_agent_runtime.types.invocation_inputs
 
         out["invocation_inputs"] = (
-            capo_bedrock_agent_runtime.types.invocation_inputs.deserialize_json(
+            capo_bedrock_agent_runtime.types.invocation_inputs._deserialize_json(
                 data["invocationInputs"]
             )
         )
@@ -36,10 +36,10 @@ def deserialize_json(data: dict) -> InlineAgentReturnControlPayload:
     return out
 
 
-def deserialize_event_json(message: Message) -> InlineAgentReturnControlPayload:
+def _deserialize_event_json(message: Message) -> InlineAgentReturnControlPayload:
     headers = message.headers  # noqa: F841
     payload = message.payload  # noqa: F841
     out: InlineAgentReturnControlPayload = {}  # type: ignore[typeddict-item]
     if payload:
-        out = deserialize_json(json.loads(payload))
+        out = _deserialize_json(json.loads(payload))
     return out

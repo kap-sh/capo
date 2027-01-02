@@ -17,12 +17,12 @@ class ChannelEncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ChannelEncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: ChannelEncryptionConfiguration) -> dict:
     out: dict = {}
     import capo_kinesis.types.channel_encryption_type
 
     out["EncryptionType"] = (
-        capo_kinesis.types.channel_encryption_type.serialize_aws_json_1_1(
+        capo_kinesis.types.channel_encryption_type._serialize_aws_json_1_1(
             value["encryption_type"]
         )
     )
@@ -30,13 +30,13 @@ def serialize_aws_json_1_1(value: ChannelEncryptionConfiguration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ChannelEncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> ChannelEncryptionConfiguration:
     out: ChannelEncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("EncryptionType") is not None:
         import capo_kinesis.types.channel_encryption_type
 
         out["encryption_type"] = (
-            capo_kinesis.types.channel_encryption_type.deserialize_aws_json_1_1(
+            capo_kinesis.types.channel_encryption_type._deserialize_aws_json_1_1(
                 data["EncryptionType"]
             )
         )

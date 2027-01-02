@@ -38,23 +38,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_iot.errors.conflict_exception.ConflictException.from_json(
+            raise capo_iot.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "InternalServerException":
-            raise capo_iot.errors.internal_server_exception.InternalServerException.from_json(
+            raise capo_iot.errors.internal_server_exception.InternalServerException._from_json(
                 data, message, response=response
             )
         case "ServiceQuotaExceededException":
-            raise capo_iot.errors.service_quota_exceeded_exception.ServiceQuotaExceededException.from_json(
+            raise capo_iot.errors.service_quota_exceeded_exception.ServiceQuotaExceededException._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_iot.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_iot.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_iot.errors.validation_exception.ValidationException.from_json(
+            raise capo_iot.errors.validation_exception.ValidationException._from_json(
                 data, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.create_package_version_response.CreatePackageVersionResponse:
     out: capo_iot.types.create_package_version_response.CreatePackageVersionResponse = (
-        capo_iot.types.create_package_version_response.deserialize_json(
+        capo_iot.types.create_package_version_response._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -76,7 +76,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_iot.types.create_package_version_response.CreatePackageVersionResponse:
     out: capo_iot.types.create_package_version_response.CreatePackageVersionResponse = (
-        capo_iot.types.create_package_version_response.deserialize_json(
+        capo_iot.types.create_package_version_response._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -131,7 +131,7 @@ def build_request(
         params.append(("clientToken", input_["client_token"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_iot.types.create_package_version_request.serialize_json(input_),
+        capo_iot.types.create_package_version_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

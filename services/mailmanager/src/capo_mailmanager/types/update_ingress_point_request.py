@@ -40,7 +40,7 @@ class UpdateIngressPointRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: UpdateIngressPointRequest) -> dict:
+def _serialize_aws_json_1_0(value: UpdateIngressPointRequest) -> dict:
     out: dict = {}
     out["IngressPointId"] = value["ingress_point_id"]
     if "ingress_point_name" in value:
@@ -49,7 +49,7 @@ def serialize_aws_json_1_0(value: UpdateIngressPointRequest) -> dict:
         import capo_mailmanager.types.ingress_point_status_to_update
 
         out["StatusToUpdate"] = (
-            capo_mailmanager.types.ingress_point_status_to_update.serialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_status_to_update._serialize_aws_json_1_0(
                 value["status_to_update"]
             )
         )
@@ -61,21 +61,21 @@ def serialize_aws_json_1_0(value: UpdateIngressPointRequest) -> dict:
         import capo_mailmanager.types.ingress_point_configuration
 
         out["IngressPointConfiguration"] = (
-            capo_mailmanager.types.ingress_point_configuration.serialize_aws_json_1_0(
+            capo_mailmanager.types.ingress_point_configuration._serialize_aws_json_1_0(
                 value["ingress_point_configuration"]
             )
         )
     if "tls_policy" in value:
         import capo_mailmanager.types.tls_policy
 
-        out["TlsPolicy"] = capo_mailmanager.types.tls_policy.serialize_aws_json_1_0(
+        out["TlsPolicy"] = capo_mailmanager.types.tls_policy._serialize_aws_json_1_0(
             value["tls_policy"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateIngressPointRequest) -> dict:
+def _serialize_cbor(value: UpdateIngressPointRequest) -> dict:
     out: dict = {}
     out["IngressPointId"] = value["ingress_point_id"]
     if "ingress_point_name" in value:
@@ -84,7 +84,7 @@ def serialize_cbor(value: UpdateIngressPointRequest) -> dict:
         import capo_mailmanager.types.ingress_point_status_to_update
 
         out["StatusToUpdate"] = (
-            capo_mailmanager.types.ingress_point_status_to_update.serialize_cbor(
+            capo_mailmanager.types.ingress_point_status_to_update._serialize_cbor(
                 value["status_to_update"]
             )
         )
@@ -96,26 +96,26 @@ def serialize_cbor(value: UpdateIngressPointRequest) -> dict:
         import capo_mailmanager.types.ingress_point_configuration
 
         out["IngressPointConfiguration"] = (
-            capo_mailmanager.types.ingress_point_configuration.serialize_cbor(
+            capo_mailmanager.types.ingress_point_configuration._serialize_cbor(
                 value["ingress_point_configuration"]
             )
         )
     if "tls_policy" in value:
         import capo_mailmanager.types.tls_policy
 
-        out["TlsPolicy"] = capo_mailmanager.types.tls_policy.serialize_cbor(
+        out["TlsPolicy"] = capo_mailmanager.types.tls_policy._serialize_cbor(
             value["tls_policy"]
         )
     return out
 
 
-def redact_sensitive(value: UpdateIngressPointRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIngressPointRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "ingress_point_configuration" in value:
         import capo_mailmanager.types.ingress_point_configuration
 
         out["ingress_point_configuration"] = (
-            capo_mailmanager.types.ingress_point_configuration.redact_sensitive(
+            capo_mailmanager.types.ingress_point_configuration._redact_sensitive(
                 value["ingress_point_configuration"]
             )
         )

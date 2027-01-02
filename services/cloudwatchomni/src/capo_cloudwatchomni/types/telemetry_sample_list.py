@@ -11,12 +11,12 @@ TelemetrySampleList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> TelemetrySampleList:
+def _deserialize_cbor(data: list) -> TelemetrySampleList:
     import capo_cloudwatchomni.types.telemetry_sample
 
     out: TelemetrySampleList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_cloudwatchomni.types.telemetry_sample.deserialize_cbor(item))
+        out.append(capo_cloudwatchomni.types.telemetry_sample._deserialize_cbor(item))
     return out

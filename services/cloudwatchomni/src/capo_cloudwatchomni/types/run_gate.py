@@ -17,26 +17,28 @@ class RunGate(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RunGate) -> dict:
+def _serialize_cbor(value: RunGate) -> dict:
     out: dict = {}
     import capo_cloudwatchomni.types.run_metric
 
-    out["metric"] = capo_cloudwatchomni.types.run_metric.serialize_cbor(value["metric"])
+    out["metric"] = capo_cloudwatchomni.types.run_metric._serialize_cbor(
+        value["metric"]
+    )
     if "bound" in value:
         import capo_cloudwatchomni.types.gate_bound
 
-        out["bound"] = capo_cloudwatchomni.types.gate_bound.serialize_cbor(
+        out["bound"] = capo_cloudwatchomni.types.gate_bound._serialize_cbor(
             value["bound"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RunGate:
+def _deserialize_cbor(data: dict) -> RunGate:
     out: RunGate = {}  # type: ignore[typeddict-item]
     if data.get("metric") is not None:
         import capo_cloudwatchomni.types.run_metric
 
-        out["metric"] = capo_cloudwatchomni.types.run_metric.deserialize_cbor(
+        out["metric"] = capo_cloudwatchomni.types.run_metric._deserialize_cbor(
             data["metric"]
         )
     else:
@@ -44,7 +46,7 @@ def deserialize_cbor(data: dict) -> RunGate:
     if data.get("bound") is not None:
         import capo_cloudwatchomni.types.gate_bound
 
-        out["bound"] = capo_cloudwatchomni.types.gate_bound.deserialize_cbor(
+        out["bound"] = capo_cloudwatchomni.types.gate_bound._deserialize_cbor(
             data["bound"]
         )
     return out

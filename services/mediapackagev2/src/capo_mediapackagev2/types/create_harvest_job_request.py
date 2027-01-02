@@ -46,27 +46,27 @@ class CreateHarvestJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateHarvestJobRequest) -> dict:
+def _serialize_json(value: CreateHarvestJobRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_mediapackagev2.types.harvested_manifests
 
     out["HarvestedManifests"] = (
-        capo_mediapackagev2.types.harvested_manifests.serialize_json(
+        capo_mediapackagev2.types.harvested_manifests._serialize_json(
             value["harvested_manifests"]
         )
     )
     import capo_mediapackagev2.types.harvester_schedule_configuration
 
     out["ScheduleConfiguration"] = (
-        capo_mediapackagev2.types.harvester_schedule_configuration.serialize_json(
+        capo_mediapackagev2.types.harvester_schedule_configuration._serialize_json(
             value["schedule_configuration"]
         )
     )
     import capo_mediapackagev2.types.destination
 
-    out["Destination"] = capo_mediapackagev2.types.destination.serialize_json(
+    out["Destination"] = capo_mediapackagev2.types.destination._serialize_json(
         value["destination"]
     )
     if "harvest_job_name" in value:
@@ -74,5 +74,5 @@ def serialize_json(value: CreateHarvestJobRequest) -> dict:
     if "tags" in value:
         import capo_mediapackagev2.types.tag_map
 
-        out["Tags"] = capo_mediapackagev2.types.tag_map.serialize_json(value["tags"])
+        out["Tags"] = capo_mediapackagev2.types.tag_map._serialize_json(value["tags"])
     return out

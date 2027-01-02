@@ -49,7 +49,7 @@ class ReservedNode(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedNode:
+def _deserialize_query(el: Element) -> ReservedNode:
     out: ReservedNode = {}  # type: ignore[typeddict-item]
     child_reserved_node_id = el.find("ReservedNodeId")
     if child_reserved_node_id is not None:
@@ -66,7 +66,7 @@ def deserialize_query(el: Element) -> ReservedNode:
     if child_start_time is not None:
         import capo_redshift.types.t_stamp
 
-        out["start_time"] = capo_redshift.types.t_stamp.deserialize_query(
+        out["start_time"] = capo_redshift.types.t_stamp._deserialize_query(
             child_start_time
         )
     child_duration = el.find("Duration")
@@ -95,7 +95,7 @@ def deserialize_query(el: Element) -> ReservedNode:
         import capo_redshift.types.recurring_charge_list
 
         out["recurring_charges"] = (
-            capo_redshift.types.recurring_charge_list.deserialize_query(
+            capo_redshift.types.recurring_charge_list._deserialize_query(
                 child_recurring_charges
             )
         )
@@ -104,7 +104,7 @@ def deserialize_query(el: Element) -> ReservedNode:
         import capo_redshift.types.reserved_node_offering_type
 
         out["reserved_node_offering_type"] = (
-            capo_redshift.types.reserved_node_offering_type.deserialize_query(
+            capo_redshift.types.reserved_node_offering_type._deserialize_query(
                 child_reserved_node_offering_type
             )
         )

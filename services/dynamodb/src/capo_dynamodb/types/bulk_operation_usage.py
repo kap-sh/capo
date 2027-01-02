@@ -36,7 +36,7 @@ class BulkOperationUsage(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> BulkOperationUsage:
+def _deserialize_aws_json_1_0(data: dict) -> BulkOperationUsage:
     out: BulkOperationUsage = {}  # type: ignore[typeddict-item]
     if data.get("TableName") is not None:
         out["table_name"] = data["TableName"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationUsage:
         import capo_dynamodb.types.bulk_operation_bytes
 
         out["table"] = (
-            capo_dynamodb.types.bulk_operation_bytes.deserialize_aws_json_1_0(
+            capo_dynamodb.types.bulk_operation_bytes._deserialize_aws_json_1_0(
                 data["Table"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationUsage:
         import capo_dynamodb.types.secondary_indexes_bulk_bytes_map
 
         out["local_secondary_indexes"] = (
-            capo_dynamodb.types.secondary_indexes_bulk_bytes_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.secondary_indexes_bulk_bytes_map._deserialize_aws_json_1_0(
                 data["LocalSecondaryIndexes"]
             )
         )
@@ -62,7 +62,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationUsage:
         import capo_dynamodb.types.secondary_indexes_bulk_bytes_map
 
         out["global_secondary_indexes"] = (
-            capo_dynamodb.types.secondary_indexes_bulk_bytes_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.secondary_indexes_bulk_bytes_map._deserialize_aws_json_1_0(
                 data["GlobalSecondaryIndexes"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> BulkOperationUsage:
         import capo_dynamodb.types.vector_indexes_bulk_vector_bytes_map
 
         out["vector_indexes"] = (
-            capo_dynamodb.types.vector_indexes_bulk_vector_bytes_map.deserialize_aws_json_1_0(
+            capo_dynamodb.types.vector_indexes_bulk_vector_bytes_map._deserialize_aws_json_1_0(
                 data["VectorIndexes"]
             )
         )

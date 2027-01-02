@@ -14,23 +14,23 @@ class ScanCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ScanCondition) -> dict:
+def _serialize_json(value: ScanCondition) -> dict:
     out: dict = {}
     if "map_equals" in value:
         import capo_guardduty.types.map_equals
 
-        out["mapEquals"] = capo_guardduty.types.map_equals.serialize_json(
+        out["mapEquals"] = capo_guardduty.types.map_equals._serialize_json(
             value["map_equals"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> ScanCondition:
+def _deserialize_json(data: dict) -> ScanCondition:
     out: ScanCondition = {}  # type: ignore[typeddict-item]
     if data.get("mapEquals") is not None:
         import capo_guardduty.types.map_equals
 
-        out["map_equals"] = capo_guardduty.types.map_equals.deserialize_json(
+        out["map_equals"] = capo_guardduty.types.map_equals._deserialize_json(
             data["mapEquals"]
         )
     return out

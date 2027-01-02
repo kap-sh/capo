@@ -196,7 +196,7 @@ class AsyncCodeStarconnectionsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCodeStarconnectionsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -274,7 +274,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateConnection")
         )
         input_: capo_codestar_connections.types.create_connection_input.CreateConnectionInput = {
@@ -336,7 +336,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateHost")
         )
         input_: capo_codestar_connections.types.create_host_input.CreateHostInput = {
@@ -404,7 +404,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRepositoryLink")
         )
         input_: capo_codestar_connections.types.create_repository_link_input.CreateRepositoryLinkInput = {
@@ -480,7 +480,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSyncConfiguration")
         )
         input_: capo_codestar_connections.types.create_sync_configuration_input.CreateSyncConfigurationInput = {
@@ -535,7 +535,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteConnection")
         )
         input_: capo_codestar_connections.types.delete_connection_input.DeleteConnectionInput = {
@@ -582,7 +582,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteHost")
         )
         input_: capo_codestar_connections.types.delete_host_input.DeleteHostInput = {
@@ -635,7 +635,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRepositoryLink")
         )
         input_: capo_codestar_connections.types.delete_repository_link_input.DeleteRepositoryLinkInput = {
@@ -688,7 +688,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSyncConfiguration")
         )
         input_: capo_codestar_connections.types.delete_sync_configuration_input.DeleteSyncConfigurationInput = {
@@ -736,7 +736,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetConnection")
         )
         input_: capo_codestar_connections.types.get_connection_input.GetConnectionInput = {
@@ -783,7 +783,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetHost")
         )
         input_: capo_codestar_connections.types.get_host_input.GetHostInput = {
@@ -834,7 +834,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositoryLink")
         )
         input_: capo_codestar_connections.types.get_repository_link_input.GetRepositoryLinkInput = {
@@ -888,7 +888,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRepositorySyncStatus")
         )
         input_: capo_codestar_connections.types.get_repository_sync_status_input.GetRepositorySyncStatusInput = {
@@ -942,7 +942,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetResourceSyncStatus")
         )
         input_: capo_codestar_connections.types.get_resource_sync_status_input.GetResourceSyncStatusInput = {
@@ -995,7 +995,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSyncBlockerSummary")
         )
         input_: capo_codestar_connections.types.get_sync_blocker_summary_input.GetSyncBlockerSummaryInput = {
@@ -1048,7 +1048,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSyncConfiguration")
         )
         input_: capo_codestar_connections.types.get_sync_configuration_input.GetSyncConfigurationInput = {
@@ -1111,7 +1111,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListConnections")
         )
         input_: capo_codestar_connections.types.list_connections_input.ListConnectionsInput = {}
@@ -1200,7 +1200,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListHosts")
         )
         input_: capo_codestar_connections.types.list_hosts_input.ListHostsInput = {}
@@ -1283,7 +1283,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositoryLinks")
         )
         input_: capo_codestar_connections.types.list_repository_links_input.ListRepositoryLinksInput = {}
@@ -1361,7 +1361,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRepositorySyncDefinitions")
         )
         input_: capo_codestar_connections.types.list_repository_sync_definitions_input.ListRepositorySyncDefinitionsInput = {
@@ -1422,7 +1422,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSyncConfigurations")
         )
         input_: capo_codestar_connections.types.list_sync_configurations_input.ListSyncConfigurationsInput = {
@@ -1501,7 +1501,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_codestar_connections.types.list_tags_for_resource_input.ListTagsForResourceInput = {
@@ -1550,7 +1550,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_codestar_connections.types.tag_resource_input.TagResourceInput = {
@@ -1599,7 +1599,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_codestar_connections.types.untag_resource_input.UntagResourceInput = {
@@ -1655,7 +1655,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateHost")
         )
         input_: capo_codestar_connections.types.update_host_input.UpdateHostInput = {
@@ -1719,7 +1719,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRepositoryLink")
         )
         input_: capo_codestar_connections.types.update_repository_link_input.UpdateRepositoryLinkInput = {
@@ -1781,7 +1781,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSyncBlocker")
         )
         input_: capo_codestar_connections.types.update_sync_blocker_input.UpdateSyncBlockerInput = {
@@ -1862,7 +1862,7 @@ class AsyncCodeStarconnectionsClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSyncConfiguration")
         )
         input_: capo_codestar_connections.types.update_sync_configuration_input.UpdateSyncConfigurationInput = {

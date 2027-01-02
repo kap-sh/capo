@@ -11,20 +11,20 @@ VmwareToAwsTagMappings: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: VmwareToAwsTagMappings) -> list:
+def _serialize_aws_json_1_0(value: VmwareToAwsTagMappings) -> list:
     import capo_backup_gateway.types.vmware_to_aws_tag_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_backup_gateway.types.vmware_to_aws_tag_mapping.serialize_aws_json_1_0(
+            capo_backup_gateway.types.vmware_to_aws_tag_mapping._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> VmwareToAwsTagMappings:
+def _deserialize_aws_json_1_0(data: list) -> VmwareToAwsTagMappings:
     import capo_backup_gateway.types.vmware_to_aws_tag_mapping
 
     out: VmwareToAwsTagMappings = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> VmwareToAwsTagMappings:
         if item is None:
             continue
         out.append(
-            capo_backup_gateway.types.vmware_to_aws_tag_mapping.deserialize_aws_json_1_0(
+            capo_backup_gateway.types.vmware_to_aws_tag_mapping._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_0(data: list) -> VmwareToAwsTagMappings:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: VmwareToAwsTagMappings) -> list:
+def _serialize_cbor(value: VmwareToAwsTagMappings) -> list:
     import capo_backup_gateway.types.vmware_to_aws_tag_mapping
 
     out: list = []
     for item in value:
         out.append(
-            capo_backup_gateway.types.vmware_to_aws_tag_mapping.serialize_cbor(item)
+            capo_backup_gateway.types.vmware_to_aws_tag_mapping._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> VmwareToAwsTagMappings:
+def _deserialize_cbor(data: list) -> VmwareToAwsTagMappings:
     import capo_backup_gateway.types.vmware_to_aws_tag_mapping
 
     out: VmwareToAwsTagMappings = []
@@ -59,6 +59,6 @@ def deserialize_cbor(data: list) -> VmwareToAwsTagMappings:
         if item is None:
             continue
         out.append(
-            capo_backup_gateway.types.vmware_to_aws_tag_mapping.deserialize_cbor(item)
+            capo_backup_gateway.types.vmware_to_aws_tag_mapping._deserialize_cbor(item)
         )
     return out

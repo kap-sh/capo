@@ -19,12 +19,12 @@ class SortingConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SortingConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: SortingConfiguration) -> dict:
     out: dict = {}
     out["DocumentAttributeKey"] = value["document_attribute_key"]
     import capo_kendra.types.sort_order
 
-    out["SortOrder"] = capo_kendra.types.sort_order.serialize_aws_json_1_1(
+    out["SortOrder"] = capo_kendra.types.sort_order._serialize_aws_json_1_1(
         value["sort_order"]
     )
     return out

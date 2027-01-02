@@ -14,6 +14,6 @@ class GetAudienceModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetAudienceModelRequest) -> dict:
+def _serialize_json(value: GetAudienceModelRequest) -> dict:
     out: dict = {}
     return out

@@ -8,6 +8,6 @@ class CancelExportJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CancelExportJobResponse:
+def _deserialize_json(data: dict) -> CancelExportJobResponse:
     out: CancelExportJobResponse = {}  # type: ignore[typeddict-item]
     return out

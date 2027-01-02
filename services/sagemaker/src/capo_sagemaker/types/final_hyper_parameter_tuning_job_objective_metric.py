@@ -22,13 +22,15 @@ class FinalHyperParameterTuningJobObjectiveMetric(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FinalHyperParameterTuningJobObjectiveMetric:
+def _deserialize_aws_json_1_1(
+    data: dict,
+) -> FinalHyperParameterTuningJobObjectiveMetric:
     out: FinalHyperParameterTuningJobObjectiveMetric = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_sagemaker.types.hyper_parameter_tuning_job_objective_type
 
         out["type"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_objective_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_objective_type._deserialize_aws_json_1_1(
                 data["Type"]
             )
         )

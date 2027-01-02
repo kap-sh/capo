@@ -38,7 +38,7 @@ RuleBooleanToEvaluate: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RuleBooleanToEvaluate) -> dict:
+def _serialize_aws_json_1_0(value: RuleBooleanToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleBooleanToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -47,7 +47,7 @@ def serialize_aws_json_1_0(value: RuleBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.rule_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute.serialize_aws_json_1_0(
+            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute._serialize_aws_json_1_0(
                 value["Attribute"]
             )
         }
@@ -55,7 +55,7 @@ def serialize_aws_json_1_0(value: RuleBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.analysis
 
         return {
-            "Analysis": capo_mailmanager.types.analysis.serialize_aws_json_1_0(
+            "Analysis": capo_mailmanager.types.analysis._serialize_aws_json_1_0(
                 value["Analysis"]
             )
         }
@@ -63,7 +63,7 @@ def serialize_aws_json_1_0(value: RuleBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.rule_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list.serialize_aws_json_1_0(
+            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list._serialize_aws_json_1_0(
                 value["IsInAddressList"]
             )
         }
@@ -71,12 +71,12 @@ def serialize_aws_json_1_0(value: RuleBooleanToEvaluate) -> dict:
         raise SerializationError("RuleBooleanToEvaluate: no variant present")
 
 
-def deserialize_aws_json_1_0(data: dict) -> RuleBooleanToEvaluate:
+def _deserialize_aws_json_1_0(data: dict) -> RuleBooleanToEvaluate:
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.rule_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute.deserialize_aws_json_1_0(
+            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute._deserialize_aws_json_1_0(
                 data["Attribute"]
             )
         }
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleBooleanToEvaluate:
         import capo_mailmanager.types.analysis
 
         return {
-            "Analysis": capo_mailmanager.types.analysis.deserialize_aws_json_1_0(
+            "Analysis": capo_mailmanager.types.analysis._deserialize_aws_json_1_0(
                 data["Analysis"]
             )
         }
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleBooleanToEvaluate:
         import capo_mailmanager.types.rule_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list.deserialize_aws_json_1_0(
+            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list._deserialize_aws_json_1_0(
                 data["IsInAddressList"]
             )
         }
@@ -106,7 +106,7 @@ def deserialize_aws_json_1_0(data: dict) -> RuleBooleanToEvaluate:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RuleBooleanToEvaluate) -> dict:
+def _serialize_cbor(value: RuleBooleanToEvaluate) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"RuleBooleanToEvaluate: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -115,7 +115,7 @@ def serialize_cbor(value: RuleBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.rule_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute.serialize_cbor(
+            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute._serialize_cbor(
                 value["Attribute"]
             )
         }
@@ -123,7 +123,7 @@ def serialize_cbor(value: RuleBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.analysis
 
         return {
-            "Analysis": capo_mailmanager.types.analysis.serialize_cbor(
+            "Analysis": capo_mailmanager.types.analysis._serialize_cbor(
                 value["Analysis"]
             )
         }
@@ -131,7 +131,7 @@ def serialize_cbor(value: RuleBooleanToEvaluate) -> dict:
         import capo_mailmanager.types.rule_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list.serialize_cbor(
+            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list._serialize_cbor(
                 value["IsInAddressList"]
             )
         }
@@ -139,12 +139,12 @@ def serialize_cbor(value: RuleBooleanToEvaluate) -> dict:
         raise SerializationError("RuleBooleanToEvaluate: no variant present")
 
 
-def deserialize_cbor(data: dict) -> RuleBooleanToEvaluate:
+def _deserialize_cbor(data: dict) -> RuleBooleanToEvaluate:
     if data.get("Attribute") is not None:
         import capo_mailmanager.types.rule_boolean_email_attribute
 
         return {
-            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute.deserialize_cbor(
+            "Attribute": capo_mailmanager.types.rule_boolean_email_attribute._deserialize_cbor(
                 data["Attribute"]
             )
         }
@@ -152,7 +152,7 @@ def deserialize_cbor(data: dict) -> RuleBooleanToEvaluate:
         import capo_mailmanager.types.analysis
 
         return {
-            "Analysis": capo_mailmanager.types.analysis.deserialize_cbor(
+            "Analysis": capo_mailmanager.types.analysis._deserialize_cbor(
                 data["Analysis"]
             )
         }
@@ -160,7 +160,7 @@ def deserialize_cbor(data: dict) -> RuleBooleanToEvaluate:
         import capo_mailmanager.types.rule_is_in_address_list
 
         return {
-            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list.deserialize_cbor(
+            "IsInAddressList": capo_mailmanager.types.rule_is_in_address_list._deserialize_cbor(
                 data["IsInAddressList"]
             )
         }

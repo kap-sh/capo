@@ -20,14 +20,14 @@ class UpdateDocumentMetadataRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDocumentMetadataRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDocumentMetadataRequest) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     if "document_version" in value:
         out["DocumentVersion"] = value["document_version"]
     import capo_ssm.types.document_reviews
 
-    out["DocumentReviews"] = capo_ssm.types.document_reviews.serialize_aws_json_1_1(
+    out["DocumentReviews"] = capo_ssm.types.document_reviews._serialize_aws_json_1_1(
         value["document_reviews"]
     )
     return out

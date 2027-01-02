@@ -17,7 +17,7 @@ class LogsBackupConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: LogsBackupConfiguration) -> dict:
+def _serialize_json(value: LogsBackupConfiguration) -> dict:
     out: dict = {}
     out["Region"] = value["region"]
     if "kms_key_arn" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: LogsBackupConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> LogsBackupConfiguration:
+def _deserialize_json(data: dict) -> LogsBackupConfiguration:
     out: LogsBackupConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Region") is not None:
         out["region"] = data["Region"]

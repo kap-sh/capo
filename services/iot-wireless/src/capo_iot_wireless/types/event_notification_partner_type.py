@@ -6,9 +6,9 @@ EventNotificationPartnerType: TypeAlias = Literal["Sidewalk",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EventNotificationPartnerType) -> str:
+def _serialize_json(value: EventNotificationPartnerType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EventNotificationPartnerType:
+def _deserialize_json(data: str) -> EventNotificationPartnerType:
     return cast(EventNotificationPartnerType, data)

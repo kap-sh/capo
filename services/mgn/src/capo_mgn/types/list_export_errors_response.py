@@ -17,12 +17,12 @@ class ListExportErrorsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListExportErrorsResponse:
+def _deserialize_json(data: dict) -> ListExportErrorsResponse:
     out: ListExportErrorsResponse = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_mgn.types.export_errors
 
-        out["items"] = capo_mgn.types.export_errors.deserialize_json(data["items"])
+        out["items"] = capo_mgn.types.export_errors._deserialize_json(data["items"])
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
     return out

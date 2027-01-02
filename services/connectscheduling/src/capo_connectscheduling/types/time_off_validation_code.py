@@ -12,5 +12,5 @@ TimeOffValidationCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TimeOffValidationCode:
+def _deserialize_json(data: str) -> TimeOffValidationCode:
     return cast(TimeOffValidationCode, data)

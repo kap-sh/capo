@@ -25,7 +25,7 @@ class GetDbParameterGroupOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetDbParameterGroupOutput:
+def _deserialize_aws_json_1_0(data: dict) -> GetDbParameterGroupOutput:
     out: GetDbParameterGroupOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetDbParameterGroupOutput:
         import capo_timestream_influxdb.types.parameters
 
         out["parameters"] = (
-            capo_timestream_influxdb.types.parameters.deserialize_aws_json_1_0(
+            capo_timestream_influxdb.types.parameters._deserialize_aws_json_1_0(
                 data["parameters"]
             )
         )

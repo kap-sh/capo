@@ -22,7 +22,7 @@ class ExecCapability(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ExecCapability:
+def _deserialize_json(data: dict) -> ExecCapability:
     out: ExecCapability = {}  # type: ignore[typeddict-item]
     if data.get("command") is not None:
         out["command"] = data["command"]
@@ -31,7 +31,9 @@ def deserialize_json(data: dict) -> ExecCapability:
     if data.get("args") is not None:
         import capo_cloudextensions.types.arg_list
 
-        out["args"] = capo_cloudextensions.types.arg_list.deserialize_json(data["args"])
+        out["args"] = capo_cloudextensions.types.arg_list._deserialize_json(
+            data["args"]
+        )
     if data.get("timeoutInSeconds") is not None:
         out["timeout_in_seconds"] = data["timeoutInSeconds"]
     return out

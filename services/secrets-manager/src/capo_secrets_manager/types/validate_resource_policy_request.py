@@ -17,7 +17,7 @@ class ValidateResourcePolicyRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ValidateResourcePolicyRequest) -> dict:
+def _serialize_aws_json_1_1(value: ValidateResourcePolicyRequest) -> dict:
     out: dict = {}
     if "secret_id" in value:
         out["SecretId"] = value["secret_id"]

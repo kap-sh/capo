@@ -36,7 +36,7 @@ class ProfileTemplateQuestion(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ProfileTemplateQuestion:
+def _deserialize_json(data: dict) -> ProfileTemplateQuestion:
     out: ProfileTemplateQuestion = {}  # type: ignore[typeddict-item]
     if data.get("QuestionId") is not None:
         out["question_id"] = data["QuestionId"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> ProfileTemplateQuestion:
         import capo_wellarchitected.types.profile_template_question_choices
 
         out["question_choices"] = (
-            capo_wellarchitected.types.profile_template_question_choices.deserialize_json(
+            capo_wellarchitected.types.profile_template_question_choices._deserialize_json(
                 data["QuestionChoices"]
             )
         )

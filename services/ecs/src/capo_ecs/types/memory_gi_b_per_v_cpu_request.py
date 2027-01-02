@@ -16,7 +16,7 @@ class MemoryGiBPerVCpuRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MemoryGiBPerVCpuRequest) -> dict:
+def _serialize_aws_json_1_1(value: MemoryGiBPerVCpuRequest) -> dict:
     out: dict = {}
     if "min" in value:
         out["min"] = (
@@ -41,7 +41,7 @@ def serialize_aws_json_1_1(value: MemoryGiBPerVCpuRequest) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MemoryGiBPerVCpuRequest:
+def _deserialize_aws_json_1_1(data: dict) -> MemoryGiBPerVCpuRequest:
     out: MemoryGiBPerVCpuRequest = {}  # type: ignore[typeddict-item]
     if data.get("min") is not None:
         out["min"] = float(data["min"])

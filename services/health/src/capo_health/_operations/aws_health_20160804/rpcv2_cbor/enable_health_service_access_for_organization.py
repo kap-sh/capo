@@ -25,7 +25,7 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConcurrentModificationException":
-            raise capo_health.errors.concurrent_modification_exception.ConcurrentModificationException.from_cbor(
+            raise capo_health.errors.concurrent_modification_exception.ConcurrentModificationException._from_cbor(
                 data, message, response=response
             )
         case _:

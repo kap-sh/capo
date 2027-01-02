@@ -11,12 +11,12 @@ ServiceGroups: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ServiceGroups:
+def _deserialize_json(data: list) -> ServiceGroups:
     import capo_application_signals.types.service_group
 
     out: ServiceGroups = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_application_signals.types.service_group.deserialize_json(item))
+        out.append(capo_application_signals.types.service_group._deserialize_json(item))
     return out

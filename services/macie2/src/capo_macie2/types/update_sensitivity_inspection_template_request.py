@@ -26,7 +26,7 @@ class UpdateSensitivityInspectionTemplateRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateSensitivityInspectionTemplateRequest) -> dict:
+def _serialize_json(value: UpdateSensitivityInspectionTemplateRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -34,7 +34,7 @@ def serialize_json(value: UpdateSensitivityInspectionTemplateRequest) -> dict:
         import capo_macie2.types.sensitivity_inspection_template_excludes
 
         out["excludes"] = (
-            capo_macie2.types.sensitivity_inspection_template_excludes.serialize_json(
+            capo_macie2.types.sensitivity_inspection_template_excludes._serialize_json(
                 value["excludes"]
             )
         )
@@ -42,7 +42,7 @@ def serialize_json(value: UpdateSensitivityInspectionTemplateRequest) -> dict:
         import capo_macie2.types.sensitivity_inspection_template_includes
 
         out["includes"] = (
-            capo_macie2.types.sensitivity_inspection_template_includes.serialize_json(
+            capo_macie2.types.sensitivity_inspection_template_includes._serialize_json(
                 value["includes"]
             )
         )

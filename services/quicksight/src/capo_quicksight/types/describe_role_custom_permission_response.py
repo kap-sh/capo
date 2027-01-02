@@ -20,7 +20,7 @@ class DescribeRoleCustomPermissionResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DescribeRoleCustomPermissionResponse:
+def _deserialize_json(data: dict) -> DescribeRoleCustomPermissionResponse:
     out: DescribeRoleCustomPermissionResponse = {}  # type: ignore[typeddict-item]
     if data.get("CustomPermissionsName") is not None:
         out["custom_permissions_name"] = data["CustomPermissionsName"]

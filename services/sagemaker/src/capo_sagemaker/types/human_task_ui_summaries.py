@@ -11,7 +11,7 @@ HumanTaskUiSummaries: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> HumanTaskUiSummaries:
+def _deserialize_aws_json_1_1(data: list) -> HumanTaskUiSummaries:
     import capo_sagemaker.types.human_task_ui_summary
 
     out: HumanTaskUiSummaries = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> HumanTaskUiSummaries:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.human_task_ui_summary.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.human_task_ui_summary._deserialize_aws_json_1_1(item)
         )
     return out

@@ -21,30 +21,32 @@ class SqlInjectionMatchTuple(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: SqlInjectionMatchTuple) -> dict:
+def _serialize_aws_json_1_1(value: SqlInjectionMatchTuple) -> dict:
     out: dict = {}
     import capo_waf_regional.types.field_to_match
 
-    out["FieldToMatch"] = capo_waf_regional.types.field_to_match.serialize_aws_json_1_1(
-        value["field_to_match"]
+    out["FieldToMatch"] = (
+        capo_waf_regional.types.field_to_match._serialize_aws_json_1_1(
+            value["field_to_match"]
+        )
     )
     import capo_waf_regional.types.text_transformation
 
     out["TextTransformation"] = (
-        capo_waf_regional.types.text_transformation.serialize_aws_json_1_1(
+        capo_waf_regional.types.text_transformation._serialize_aws_json_1_1(
             value["text_transformation"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> SqlInjectionMatchTuple:
+def _deserialize_aws_json_1_1(data: dict) -> SqlInjectionMatchTuple:
     out: SqlInjectionMatchTuple = {}  # type: ignore[typeddict-item]
     if data.get("FieldToMatch") is not None:
         import capo_waf_regional.types.field_to_match
 
         out["field_to_match"] = (
-            capo_waf_regional.types.field_to_match.deserialize_aws_json_1_1(
+            capo_waf_regional.types.field_to_match._deserialize_aws_json_1_1(
                 data["FieldToMatch"]
             )
         )
@@ -54,7 +56,7 @@ def deserialize_aws_json_1_1(data: dict) -> SqlInjectionMatchTuple:
         import capo_waf_regional.types.text_transformation
 
         out["text_transformation"] = (
-            capo_waf_regional.types.text_transformation.deserialize_aws_json_1_1(
+            capo_waf_regional.types.text_transformation._deserialize_aws_json_1_1(
                 data["TextTransformation"]
             )
         )

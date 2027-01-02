@@ -45,59 +45,59 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AvailabilityZonesMismatch":
-            raise capo_efs.errors.availability_zones_mismatch.AvailabilityZonesMismatch.from_json(
+            raise capo_efs.errors.availability_zones_mismatch.AvailabilityZonesMismatch._from_json(
                 data, message, response=response
             )
         case "BadRequest":
-            raise capo_efs.errors.bad_request.BadRequest.from_json(
+            raise capo_efs.errors.bad_request.BadRequest._from_json(
                 data, message, response=response
             )
         case "FileSystemNotFound":
-            raise capo_efs.errors.file_system_not_found.FileSystemNotFound.from_json(
+            raise capo_efs.errors.file_system_not_found.FileSystemNotFound._from_json(
                 data, message, response=response
             )
         case "IncorrectFileSystemLifeCycleState":
-            raise capo_efs.errors.incorrect_file_system_life_cycle_state.IncorrectFileSystemLifeCycleState.from_json(
+            raise capo_efs.errors.incorrect_file_system_life_cycle_state.IncorrectFileSystemLifeCycleState._from_json(
                 data, message, response=response
             )
         case "InternalServerError":
-            raise capo_efs.errors.internal_server_error.InternalServerError.from_json(
+            raise capo_efs.errors.internal_server_error.InternalServerError._from_json(
                 data, message, response=response
             )
         case "IpAddressInUse":
-            raise capo_efs.errors.ip_address_in_use.IpAddressInUse.from_json(
+            raise capo_efs.errors.ip_address_in_use.IpAddressInUse._from_json(
                 data, message, response=response
             )
         case "MountTargetConflict":
-            raise capo_efs.errors.mount_target_conflict.MountTargetConflict.from_json(
+            raise capo_efs.errors.mount_target_conflict.MountTargetConflict._from_json(
                 data, message, response=response
             )
         case "NetworkInterfaceLimitExceeded":
-            raise capo_efs.errors.network_interface_limit_exceeded.NetworkInterfaceLimitExceeded.from_json(
+            raise capo_efs.errors.network_interface_limit_exceeded.NetworkInterfaceLimitExceeded._from_json(
                 data, message, response=response
             )
         case "NoFreeAddressesInSubnet":
-            raise capo_efs.errors.no_free_addresses_in_subnet.NoFreeAddressesInSubnet.from_json(
+            raise capo_efs.errors.no_free_addresses_in_subnet.NoFreeAddressesInSubnet._from_json(
                 data, message, response=response
             )
         case "SecurityGroupLimitExceeded":
-            raise capo_efs.errors.security_group_limit_exceeded.SecurityGroupLimitExceeded.from_json(
+            raise capo_efs.errors.security_group_limit_exceeded.SecurityGroupLimitExceeded._from_json(
                 data, message, response=response
             )
         case "SecurityGroupNotFound":
-            raise capo_efs.errors.security_group_not_found.SecurityGroupNotFound.from_json(
+            raise capo_efs.errors.security_group_not_found.SecurityGroupNotFound._from_json(
                 data, message, response=response
             )
         case "SubnetNotFound":
-            raise capo_efs.errors.subnet_not_found.SubnetNotFound.from_json(
+            raise capo_efs.errors.subnet_not_found.SubnetNotFound._from_json(
                 data, message, response=response
             )
         case "ThrottlingException":
-            raise capo_efs.errors.throttling_exception.ThrottlingException.from_json(
+            raise capo_efs.errors.throttling_exception.ThrottlingException._from_json(
                 data, message, response=response
             )
         case "UnsupportedAvailabilityZone":
-            raise capo_efs.errors.unsupported_availability_zone.UnsupportedAvailabilityZone.from_json(
+            raise capo_efs.errors.unsupported_availability_zone.UnsupportedAvailabilityZone._from_json(
                 data, message, response=response
             )
         case _:
@@ -108,7 +108,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.mount_target_description.MountTargetDescription:
     out: capo_efs.types.mount_target_description.MountTargetDescription = (
-        capo_efs.types.mount_target_description.deserialize_json(
+        capo_efs.types.mount_target_description._deserialize_json(
             json.loads(response.read() or b"{}")
         )
     )
@@ -119,7 +119,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_efs.types.mount_target_description.MountTargetDescription:
     out: capo_efs.types.mount_target_description.MountTargetDescription = (
-        capo_efs.types.mount_target_description.deserialize_json(
+        capo_efs.types.mount_target_description._deserialize_json(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -170,7 +170,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_efs.types.create_mount_target_request.serialize_json(input_),
+        capo_efs.types.create_mount_target_request._serialize_json(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/json"

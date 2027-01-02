@@ -134,7 +134,7 @@ class TrainedModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTrainedModel")
         )
         input_: capo_cleanroomsml.types.create_trained_model_request.CreateTrainedModelRequest = {
@@ -212,7 +212,7 @@ class TrainedModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrainedModel")
         )
         input_: capo_cleanroomsml.types.get_trained_model_request.GetTrainedModelRequest = {
@@ -266,7 +266,7 @@ class TrainedModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrainedModelOutput")
         )
         input_: capo_cleanroomsml.types.delete_trained_model_output_request.DeleteTrainedModelOutputRequest = {
@@ -322,7 +322,7 @@ class TrainedModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrainedModels")
         )
         input_: capo_cleanroomsml.types.list_trained_models_request.ListTrainedModelsRequest = {
@@ -377,7 +377,7 @@ class TrainedModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelTrainedModel")
         )
         input_: capo_cleanroomsml.types.cancel_trained_model_request.CancelTrainedModelRequest = {
@@ -432,7 +432,7 @@ class TrainedModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationTrainedModel")
         )
         input_: capo_cleanroomsml.types.get_collaboration_trained_model_request.GetCollaborationTrainedModelRequest = {
@@ -493,7 +493,7 @@ class TrainedModel:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrainedModelVersions")
         )
         input_: capo_cleanroomsml.types.list_trained_model_versions_request.ListTrainedModelVersionsRequest = {
@@ -595,7 +595,7 @@ class AsyncTrainedModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTrainedModel")
         )
         input_: capo_cleanroomsml.types.create_trained_model_request.CreateTrainedModelRequest = {
@@ -674,7 +674,7 @@ class AsyncTrainedModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTrainedModel")
         )
         input_: capo_cleanroomsml.types.get_trained_model_request.GetTrainedModelRequest = {
@@ -729,7 +729,7 @@ class AsyncTrainedModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTrainedModelOutput")
         )
         input_: capo_cleanroomsml.types.delete_trained_model_output_request.DeleteTrainedModelOutputRequest = {
@@ -786,7 +786,7 @@ class AsyncTrainedModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrainedModels")
         )
         input_: capo_cleanroomsml.types.list_trained_models_request.ListTrainedModelsRequest = {
@@ -842,7 +842,7 @@ class AsyncTrainedModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CancelTrainedModel")
         )
         input_: capo_cleanroomsml.types.cancel_trained_model_request.CancelTrainedModelRequest = {
@@ -898,7 +898,7 @@ class AsyncTrainedModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetCollaborationTrainedModel")
         )
         input_: capo_cleanroomsml.types.get_collaboration_trained_model_request.GetCollaborationTrainedModelRequest = {
@@ -960,7 +960,7 @@ class AsyncTrainedModel:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTrainedModelVersions")
         )
         input_: capo_cleanroomsml.types.list_trained_model_versions_request.ListTrainedModelVersionsRequest = {

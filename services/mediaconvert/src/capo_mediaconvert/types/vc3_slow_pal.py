@@ -10,9 +10,9 @@ Vc3SlowPal: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vc3SlowPal) -> str:
+def _serialize_json(value: Vc3SlowPal) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vc3SlowPal:
+def _deserialize_json(data: str) -> Vc3SlowPal:
     return cast(Vc3SlowPal, data)

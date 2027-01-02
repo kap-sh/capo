@@ -16,13 +16,13 @@ class GetCompatibleKafkaVersionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetCompatibleKafkaVersionsResponse:
+def _deserialize_json(data: dict) -> GetCompatibleKafkaVersionsResponse:
     out: GetCompatibleKafkaVersionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("compatibleKafkaVersions") is not None:
         import capo_kafka.types.__list_of_compatible_kafka_version
 
         out["compatible_kafka_versions"] = (
-            capo_kafka.types.__list_of_compatible_kafka_version.deserialize_json(
+            capo_kafka.types.__list_of_compatible_kafka_version._deserialize_json(
                 data["compatibleKafkaVersions"]
             )
         )

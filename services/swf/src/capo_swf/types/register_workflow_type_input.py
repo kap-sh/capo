@@ -44,7 +44,7 @@ class RegisterWorkflowTypeInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: RegisterWorkflowTypeInput) -> dict:
+def _serialize_aws_json_1_0(value: RegisterWorkflowTypeInput) -> dict:
     out: dict = {}
     out["domain"] = value["domain"]
     out["name"] = value["name"]
@@ -62,7 +62,7 @@ def serialize_aws_json_1_0(value: RegisterWorkflowTypeInput) -> dict:
     if "default_task_list" in value:
         import capo_swf.types.task_list
 
-        out["defaultTaskList"] = capo_swf.types.task_list.serialize_aws_json_1_0(
+        out["defaultTaskList"] = capo_swf.types.task_list._serialize_aws_json_1_0(
             value["default_task_list"]
         )
     if "default_task_priority" in value:
@@ -70,7 +70,7 @@ def serialize_aws_json_1_0(value: RegisterWorkflowTypeInput) -> dict:
     if "default_child_policy" in value:
         import capo_swf.types.child_policy
 
-        out["defaultChildPolicy"] = capo_swf.types.child_policy.serialize_aws_json_1_0(
+        out["defaultChildPolicy"] = capo_swf.types.child_policy._serialize_aws_json_1_0(
             value["default_child_policy"]
         )
     if "default_lambda_role" in value:

@@ -46,7 +46,7 @@ class S3Object(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> S3Object:
+def _deserialize_json(data: dict) -> S3Object:
     out: S3Object = {}  # type: ignore[typeddict-item]
     if data.get("bucketArn") is not None:
         out["bucket_arn"] = data["bucketArn"]
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> S3Object:
     if data.get("lastModified") is not None:
         import capo_macie2.types.__timestamp_iso8601
 
-        out["last_modified"] = capo_macie2.types.__timestamp_iso8601.deserialize_json(
+        out["last_modified"] = capo_macie2.types.__timestamp_iso8601._deserialize_json(
             data["lastModified"]
         )
     if data.get("path") is not None:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> S3Object:
         import capo_macie2.types.server_side_encryption
 
         out["server_side_encryption"] = (
-            capo_macie2.types.server_side_encryption.deserialize_json(
+            capo_macie2.types.server_side_encryption._deserialize_json(
                 data["serverSideEncryption"]
             )
         )
@@ -79,13 +79,13 @@ def deserialize_json(data: dict) -> S3Object:
     if data.get("storageClass") is not None:
         import capo_macie2.types.storage_class
 
-        out["storage_class"] = capo_macie2.types.storage_class.deserialize_json(
+        out["storage_class"] = capo_macie2.types.storage_class._deserialize_json(
             data["storageClass"]
         )
     if data.get("tags") is not None:
         import capo_macie2.types.key_value_pair_list
 
-        out["tags"] = capo_macie2.types.key_value_pair_list.deserialize_json(
+        out["tags"] = capo_macie2.types.key_value_pair_list._deserialize_json(
             data["tags"]
         )
     if data.get("versionId") is not None:

@@ -11,12 +11,12 @@ StorageProfileSummaries: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> StorageProfileSummaries:
+def _deserialize_json(data: list) -> StorageProfileSummaries:
     import capo_deadline.types.storage_profile_summary
 
     out: StorageProfileSummaries = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_deadline.types.storage_profile_summary.deserialize_json(item))
+        out.append(capo_deadline.types.storage_profile_summary._deserialize_json(item))
     return out

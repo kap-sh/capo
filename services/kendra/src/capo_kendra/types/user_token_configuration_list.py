@@ -11,18 +11,18 @@ UserTokenConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserTokenConfigurationList) -> list:
+def _serialize_aws_json_1_1(value: UserTokenConfigurationList) -> list:
     import capo_kendra.types.user_token_configuration
 
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.user_token_configuration.serialize_aws_json_1_1(item)
+            capo_kendra.types.user_token_configuration._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> UserTokenConfigurationList:
+def _deserialize_aws_json_1_1(data: list) -> UserTokenConfigurationList:
     import capo_kendra.types.user_token_configuration
 
     out: UserTokenConfigurationList = []
@@ -30,6 +30,6 @@ def deserialize_aws_json_1_1(data: list) -> UserTokenConfigurationList:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.user_token_configuration.deserialize_aws_json_1_1(item)
+            capo_kendra.types.user_token_configuration._deserialize_aws_json_1_1(item)
         )
     return out

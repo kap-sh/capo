@@ -14,26 +14,26 @@ class RetryConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RetryConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: RetryConfiguration) -> dict:
     out: dict = {}
     if "retry_mode" in value:
         import capo_codepipeline.types.stage_retry_mode
 
         out["retryMode"] = (
-            capo_codepipeline.types.stage_retry_mode.serialize_aws_json_1_1(
+            capo_codepipeline.types.stage_retry_mode._serialize_aws_json_1_1(
                 value["retry_mode"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> RetryConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> RetryConfiguration:
     out: RetryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("retryMode") is not None:
         import capo_codepipeline.types.stage_retry_mode
 
         out["retry_mode"] = (
-            capo_codepipeline.types.stage_retry_mode.deserialize_aws_json_1_1(
+            capo_codepipeline.types.stage_retry_mode._deserialize_aws_json_1_1(
                 data["retryMode"]
             )
         )
@@ -41,23 +41,23 @@ def deserialize_aws_json_1_1(data: dict) -> RetryConfiguration:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: RetryConfiguration) -> dict:
+def _serialize_cbor(value: RetryConfiguration) -> dict:
     out: dict = {}
     if "retry_mode" in value:
         import capo_codepipeline.types.stage_retry_mode
 
-        out["retryMode"] = capo_codepipeline.types.stage_retry_mode.serialize_cbor(
+        out["retryMode"] = capo_codepipeline.types.stage_retry_mode._serialize_cbor(
             value["retry_mode"]
         )
     return out
 
 
-def deserialize_cbor(data: dict) -> RetryConfiguration:
+def _deserialize_cbor(data: dict) -> RetryConfiguration:
     out: RetryConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("retryMode") is not None:
         import capo_codepipeline.types.stage_retry_mode
 
-        out["retry_mode"] = capo_codepipeline.types.stage_retry_mode.deserialize_cbor(
+        out["retry_mode"] = capo_codepipeline.types.stage_retry_mode._deserialize_cbor(
             data["retryMode"]
         )
     return out

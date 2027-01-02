@@ -35,35 +35,35 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "DeploymentDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_does_not_exist_exception.DeploymentDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentIdRequiredException":
-            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_id_required_exception.DeploymentIdRequiredException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentNotStartedException":
-            raise capo_codedeploy.errors.deployment_not_started_exception.DeploymentNotStartedException.from_cbor(
+            raise capo_codedeploy.errors.deployment_not_started_exception.DeploymentNotStartedException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentTargetDoesNotExistException":
-            raise capo_codedeploy.errors.deployment_target_does_not_exist_exception.DeploymentTargetDoesNotExistException.from_cbor(
+            raise capo_codedeploy.errors.deployment_target_does_not_exist_exception.DeploymentTargetDoesNotExistException._from_cbor(
                 data, message, response=response
             )
         case "DeploymentTargetIdRequiredException":
-            raise capo_codedeploy.errors.deployment_target_id_required_exception.DeploymentTargetIdRequiredException.from_cbor(
+            raise capo_codedeploy.errors.deployment_target_id_required_exception.DeploymentTargetIdRequiredException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentIdException":
-            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_id_exception.InvalidDeploymentIdException._from_cbor(
                 data, message, response=response
             )
         case "InvalidDeploymentTargetIdException":
-            raise capo_codedeploy.errors.invalid_deployment_target_id_exception.InvalidDeploymentTargetIdException.from_cbor(
+            raise capo_codedeploy.errors.invalid_deployment_target_id_exception.InvalidDeploymentTargetIdException._from_cbor(
                 data, message, response=response
             )
         case "InvalidInstanceNameException":
-            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException.from_cbor(
+            raise capo_codedeploy.errors.invalid_instance_name_exception.InvalidInstanceNameException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_deployment_target_output.GetDeploymentTargetOutput:
-    out: capo_codedeploy.types.get_deployment_target_output.GetDeploymentTargetOutput = capo_codedeploy.types.get_deployment_target_output.deserialize_cbor(
+    out: capo_codedeploy.types.get_deployment_target_output.GetDeploymentTargetOutput = capo_codedeploy.types.get_deployment_target_output._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -82,7 +82,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_codedeploy.types.get_deployment_target_output.GetDeploymentTargetOutput:
-    out: capo_codedeploy.types.get_deployment_target_output.GetDeploymentTargetOutput = capo_codedeploy.types.get_deployment_target_output.deserialize_cbor(
+    out: capo_codedeploy.types.get_deployment_target_output.GetDeploymentTargetOutput = capo_codedeploy.types.get_deployment_target_output._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -137,7 +137,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_codedeploy.types.get_deployment_target_input.serialize_cbor(input_)
+        capo_codedeploy.types.get_deployment_target_input._serialize_cbor(input_)
     )
     headers["content-type"] = "application/cbor"
     signer = (

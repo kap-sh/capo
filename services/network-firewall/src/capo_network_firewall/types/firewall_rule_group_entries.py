@@ -11,20 +11,20 @@ FirewallRuleGroupEntries: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: FirewallRuleGroupEntries) -> list:
+def _serialize_aws_json_1_0(value: FirewallRuleGroupEntries) -> list:
     import capo_network_firewall.types.firewall_rule_group_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.firewall_rule_group_entry.serialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group_entry._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> FirewallRuleGroupEntries:
+def _deserialize_aws_json_1_0(data: list) -> FirewallRuleGroupEntries:
     import capo_network_firewall.types.firewall_rule_group_entry
 
     out: FirewallRuleGroupEntries = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> FirewallRuleGroupEntries:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.firewall_rule_group_entry.deserialize_aws_json_1_0(
+            capo_network_firewall.types.firewall_rule_group_entry._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -40,18 +40,18 @@ def deserialize_aws_json_1_0(data: list) -> FirewallRuleGroupEntries:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: FirewallRuleGroupEntries) -> list:
+def _serialize_cbor(value: FirewallRuleGroupEntries) -> list:
     import capo_network_firewall.types.firewall_rule_group_entry
 
     out: list = []
     for item in value:
         out.append(
-            capo_network_firewall.types.firewall_rule_group_entry.serialize_cbor(item)
+            capo_network_firewall.types.firewall_rule_group_entry._serialize_cbor(item)
         )
     return out
 
 
-def deserialize_cbor(data: list) -> FirewallRuleGroupEntries:
+def _deserialize_cbor(data: list) -> FirewallRuleGroupEntries:
     import capo_network_firewall.types.firewall_rule_group_entry
 
     out: FirewallRuleGroupEntries = []
@@ -59,6 +59,8 @@ def deserialize_cbor(data: list) -> FirewallRuleGroupEntries:
         if item is None:
             continue
         out.append(
-            capo_network_firewall.types.firewall_rule_group_entry.deserialize_cbor(item)
+            capo_network_firewall.types.firewall_rule_group_entry._deserialize_cbor(
+                item
+            )
         )
     return out

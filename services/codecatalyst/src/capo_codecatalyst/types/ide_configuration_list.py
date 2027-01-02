@@ -11,21 +11,21 @@ IdeConfigurationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdeConfigurationList) -> list:
+def _serialize_json(value: IdeConfigurationList) -> list:
     import capo_codecatalyst.types.ide_configuration
 
     out: list = []
     for item in value:
-        out.append(capo_codecatalyst.types.ide_configuration.serialize_json(item))
+        out.append(capo_codecatalyst.types.ide_configuration._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> IdeConfigurationList:
+def _deserialize_json(data: list) -> IdeConfigurationList:
     import capo_codecatalyst.types.ide_configuration
 
     out: IdeConfigurationList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_codecatalyst.types.ide_configuration.deserialize_json(item))
+        out.append(capo_codecatalyst.types.ide_configuration._deserialize_json(item))
     return out

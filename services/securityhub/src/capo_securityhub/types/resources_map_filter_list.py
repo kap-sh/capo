@@ -11,21 +11,21 @@ ResourcesMapFilterList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResourcesMapFilterList) -> list:
+def _serialize_json(value: ResourcesMapFilterList) -> list:
     import capo_securityhub.types.resources_map_filter
 
     out: list = []
     for item in value:
-        out.append(capo_securityhub.types.resources_map_filter.serialize_json(item))
+        out.append(capo_securityhub.types.resources_map_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ResourcesMapFilterList:
+def _deserialize_json(data: list) -> ResourcesMapFilterList:
     import capo_securityhub.types.resources_map_filter
 
     out: ResourcesMapFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_securityhub.types.resources_map_filter.deserialize_json(item))
+        out.append(capo_securityhub.types.resources_map_filter._deserialize_json(item))
     return out

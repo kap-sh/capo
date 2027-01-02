@@ -37,7 +37,7 @@ class MigrationTaskSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> MigrationTaskSummary:
+def _deserialize_aws_json_1_1(data: dict) -> MigrationTaskSummary:
     out: MigrationTaskSummary = {}  # type: ignore[typeddict-item]
     if data.get("ProgressUpdateStream") is not None:
         out["progress_update_stream"] = data["ProgressUpdateStream"]
@@ -46,7 +46,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationTaskSummary:
     if data.get("Status") is not None:
         import capo_migration_hub.types.status
 
-        out["status"] = capo_migration_hub.types.status.deserialize_aws_json_1_1(
+        out["status"] = capo_migration_hub.types.status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ProgressPercent") is not None:
@@ -57,7 +57,7 @@ def deserialize_aws_json_1_1(data: dict) -> MigrationTaskSummary:
         import capo_migration_hub.types.update_date_time
 
         out["update_date_time"] = (
-            capo_migration_hub.types.update_date_time.deserialize_aws_json_1_1(
+            capo_migration_hub.types.update_date_time._deserialize_aws_json_1_1(
                 data["UpdateDateTime"]
             )
         )

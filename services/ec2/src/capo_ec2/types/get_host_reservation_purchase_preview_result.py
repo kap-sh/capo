@@ -24,14 +24,14 @@ class GetHostReservationPurchasePreviewResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetHostReservationPurchasePreviewResult:
+def _deserialize_ec2_query(el: Element) -> GetHostReservationPurchasePreviewResult:
     out: GetHostReservationPurchasePreviewResult = {}  # type: ignore[typeddict-item]
     child_currency_code = el.find("currencyCode")
     if child_currency_code is not None:
         import capo_ec2.types.currency_code_values
 
         out["currency_code"] = (
-            capo_ec2.types.currency_code_values.deserialize_ec2_query(
+            capo_ec2.types.currency_code_values._deserialize_ec2_query(
                 child_currency_code
             )
         )
@@ -39,7 +39,7 @@ def deserialize_ec2_query(el: Element) -> GetHostReservationPurchasePreviewResul
     if child_purchase is not None:
         import capo_ec2.types.purchase_set
 
-        out["purchase"] = capo_ec2.types.purchase_set.deserialize_ec2_query(
+        out["purchase"] = capo_ec2.types.purchase_set._deserialize_ec2_query(
             child_purchase
         )
     child_total_hourly_price = el.find("totalHourlyPrice")

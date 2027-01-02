@@ -19,7 +19,7 @@ class UpdateDataTableAttributeResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpdateDataTableAttributeResponse:
+def _deserialize_json(data: dict) -> UpdateDataTableAttributeResponse:
     out: UpdateDataTableAttributeResponse = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> UpdateDataTableAttributeResponse:
         import capo_connect.types.data_table_lock_version
 
         out["lock_version"] = (
-            capo_connect.types.data_table_lock_version.deserialize_json(
+            capo_connect.types.data_table_lock_version._deserialize_json(
                 data["LockVersion"]
             )
         )

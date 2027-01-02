@@ -18,14 +18,14 @@ class BlockPublicAccessStates(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> BlockPublicAccessStates:
+def _deserialize_ec2_query(el: Element) -> BlockPublicAccessStates:
     out: BlockPublicAccessStates = {}  # type: ignore[typeddict-item]
     child_internet_gateway_block_mode = el.find("internetGatewayBlockMode")
     if child_internet_gateway_block_mode is not None:
         import capo_ec2.types.block_public_access_mode
 
         out["internet_gateway_block_mode"] = (
-            capo_ec2.types.block_public_access_mode.deserialize_ec2_query(
+            capo_ec2.types.block_public_access_mode._deserialize_ec2_query(
                 child_internet_gateway_block_mode
             )
         )

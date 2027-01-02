@@ -16,13 +16,13 @@ class UpdateContainerServiceResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateContainerServiceResult:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateContainerServiceResult:
     out: UpdateContainerServiceResult = {}  # type: ignore[typeddict-item]
     if data.get("containerService") is not None:
         import capo_lightsail.types.container_service
 
         out["container_service"] = (
-            capo_lightsail.types.container_service.deserialize_aws_json_1_1(
+            capo_lightsail.types.container_service._deserialize_aws_json_1_1(
                 data["containerService"]
             )
         )

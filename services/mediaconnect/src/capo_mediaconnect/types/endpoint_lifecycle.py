@@ -9,9 +9,9 @@ EndpointLifecycle: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EndpointLifecycle) -> str:
+def _serialize_json(value: EndpointLifecycle) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EndpointLifecycle:
+def _deserialize_json(data: str) -> EndpointLifecycle:
     return cast(EndpointLifecycle, data)

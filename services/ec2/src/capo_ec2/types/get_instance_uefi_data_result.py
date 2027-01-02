@@ -19,7 +19,7 @@ class GetInstanceUefiDataResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> GetInstanceUefiDataResult:
+def _deserialize_ec2_query(el: Element) -> GetInstanceUefiDataResult:
     out: GetInstanceUefiDataResult = {}  # type: ignore[typeddict-item]
     child_instance_id = el.find("instanceId")
     if child_instance_id is not None:
@@ -30,7 +30,7 @@ def deserialize_ec2_query(el: Element) -> GetInstanceUefiDataResult:
     return out
 
 
-def redact_sensitive(value: GetInstanceUefiDataResult) -> dict[str, Any]:
+def _redact_sensitive(value: GetInstanceUefiDataResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "uefi_data" in value:
         out["uefi_data"] = "*** Sensitive Data Redacted ***"

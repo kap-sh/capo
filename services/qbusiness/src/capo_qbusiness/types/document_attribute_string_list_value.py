@@ -9,9 +9,9 @@ DocumentAttributeStringListValue: TypeAlias = list["capo_qbusiness.types.string.
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DocumentAttributeStringListValue) -> list:
+def _serialize_json(value: DocumentAttributeStringListValue) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DocumentAttributeStringListValue:
+def _deserialize_json(data: list) -> DocumentAttributeStringListValue:
     return [item for item in data if item is not None]

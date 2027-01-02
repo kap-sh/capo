@@ -13,20 +13,20 @@ FillingTransformations: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(input_to_serialize: FillingTransformations) -> dict:
+def _serialize_aws_json_1_1(input_to_serialize: FillingTransformations) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_sagemaker.types.filling_transformation_map
 
         out[key] = (
-            capo_sagemaker.types.filling_transformation_map.serialize_aws_json_1_1(
+            capo_sagemaker.types.filling_transformation_map._serialize_aws_json_1_1(
                 value
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> FillingTransformations:
+def _deserialize_aws_json_1_1(data: dict) -> FillingTransformations:
     out: FillingTransformations = {}
     for key, value in data.items():
         if value is None:
@@ -34,7 +34,7 @@ def deserialize_aws_json_1_1(data: dict) -> FillingTransformations:
         import capo_sagemaker.types.filling_transformation_map
 
         out[key] = (
-            capo_sagemaker.types.filling_transformation_map.deserialize_aws_json_1_1(
+            capo_sagemaker.types.filling_transformation_map._deserialize_aws_json_1_1(
                 value
             )
         )

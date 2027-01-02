@@ -26,13 +26,13 @@ class StartNotebookExportInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNotebookExportInput) -> dict:
+def _serialize_json(value: StartNotebookExportInput) -> dict:
     out: dict = {}
     out["notebookIdentifier"] = value["notebook_identifier"]
     out["owningProjectIdentifier"] = value["owning_project_identifier"]
     import capo_datazone.types.file_format
 
-    out["fileFormat"] = capo_datazone.types.file_format.serialize_json(
+    out["fileFormat"] = capo_datazone.types.file_format._serialize_json(
         value["file_format"]
     )
     if "client_token" in value:

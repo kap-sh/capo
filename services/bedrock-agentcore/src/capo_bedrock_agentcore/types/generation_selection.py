@@ -30,7 +30,7 @@ GenerationSelection: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationSelection) -> dict:
+def _serialize_json(value: GenerationSelection) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"GenerationSelection: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: GenerationSelection) -> dict:
         import capo_bedrock_agentcore.types.generation_filters
 
         return {
-            "filters": capo_bedrock_agentcore.types.generation_filters.serialize_json(
+            "filters": capo_bedrock_agentcore.types.generation_filters._serialize_json(
                 value["filters"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: GenerationSelection) -> dict:
         import capo_bedrock_agentcore.types.generation_identifiers
 
         return {
-            "identifiers": capo_bedrock_agentcore.types.generation_identifiers.serialize_json(
+            "identifiers": capo_bedrock_agentcore.types.generation_identifiers._serialize_json(
                 value["identifiers"]
             )
         }

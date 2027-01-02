@@ -68,7 +68,7 @@ class ResolverRule(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResolverRule:
+def _deserialize_aws_json_1_1(data: dict) -> ResolverRule:
     out: ResolverRule = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -82,7 +82,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverRule:
         import capo_route53resolver.types.resolver_rule_status
 
         out["status"] = (
-            capo_route53resolver.types.resolver_rule_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.resolver_rule_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -92,7 +92,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverRule:
         import capo_route53resolver.types.rule_type_option
 
         out["rule_type"] = (
-            capo_route53resolver.types.rule_type_option.deserialize_aws_json_1_1(
+            capo_route53resolver.types.rule_type_option._deserialize_aws_json_1_1(
                 data["RuleType"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverRule:
         import capo_route53resolver.types.target_list
 
         out["target_ips"] = (
-            capo_route53resolver.types.target_list.deserialize_aws_json_1_1(
+            capo_route53resolver.types.target_list._deserialize_aws_json_1_1(
                 data["TargetIps"]
             )
         )
@@ -114,7 +114,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResolverRule:
         import capo_route53resolver.types.share_status
 
         out["share_status"] = (
-            capo_route53resolver.types.share_status.deserialize_aws_json_1_1(
+            capo_route53resolver.types.share_status._deserialize_aws_json_1_1(
                 data["ShareStatus"]
             )
         )

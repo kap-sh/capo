@@ -18,27 +18,27 @@ class ModifyDBProxyTargetGroupResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ModifyDBProxyTargetGroupResponse:
+def _deserialize_query(el: Element) -> ModifyDBProxyTargetGroupResponse:
     out: ModifyDBProxyTargetGroupResponse = {}  # type: ignore[typeddict-item]
     child_db_proxy_target_group = el.find("DBProxyTargetGroup")
     if child_db_proxy_target_group is not None:
         import capo_rds.types.db_proxy_target_group
 
         out["db_proxy_target_group"] = (
-            capo_rds.types.db_proxy_target_group.deserialize_query(
+            capo_rds.types.db_proxy_target_group._deserialize_query(
                 child_db_proxy_target_group
             )
         )
     return out
 
 
-def redact_sensitive(value: ModifyDBProxyTargetGroupResponse) -> dict[str, Any]:
+def _redact_sensitive(value: ModifyDBProxyTargetGroupResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "db_proxy_target_group" in value:
         import capo_rds.types.db_proxy_target_group
 
         out["db_proxy_target_group"] = (
-            capo_rds.types.db_proxy_target_group.redact_sensitive(
+            capo_rds.types.db_proxy_target_group._redact_sensitive(
                 value["db_proxy_target_group"]
             )
         )

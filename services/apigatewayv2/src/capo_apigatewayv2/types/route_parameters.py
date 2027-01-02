@@ -13,21 +13,23 @@ RouteParameters: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: RouteParameters) -> dict:
+def _serialize_json(input_to_serialize: RouteParameters) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_apigatewayv2.types.parameter_constraints
 
-        out[key] = capo_apigatewayv2.types.parameter_constraints.serialize_json(value)
+        out[key] = capo_apigatewayv2.types.parameter_constraints._serialize_json(value)
     return out
 
 
-def deserialize_json(data: dict) -> RouteParameters:
+def _deserialize_json(data: dict) -> RouteParameters:
     out: RouteParameters = {}
     for key, value in data.items():
         if value is None:
             continue
         import capo_apigatewayv2.types.parameter_constraints
 
-        out[key] = capo_apigatewayv2.types.parameter_constraints.deserialize_json(value)
+        out[key] = capo_apigatewayv2.types.parameter_constraints._deserialize_json(
+            value
+        )
     return out

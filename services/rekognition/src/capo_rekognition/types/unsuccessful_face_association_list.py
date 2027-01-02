@@ -11,7 +11,7 @@ UnsuccessfulFaceAssociationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> UnsuccessfulFaceAssociationList:
+def _deserialize_aws_json_1_1(data: list) -> UnsuccessfulFaceAssociationList:
     import capo_rekognition.types.unsuccessful_face_association
 
     out: UnsuccessfulFaceAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> UnsuccessfulFaceAssociationList:
         if item is None:
             continue
         out.append(
-            capo_rekognition.types.unsuccessful_face_association.deserialize_aws_json_1_1(
+            capo_rekognition.types.unsuccessful_face_association._deserialize_aws_json_1_1(
                 item
             )
         )

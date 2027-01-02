@@ -17,13 +17,13 @@ class ListChannelsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListChannelsResponse:
+def _deserialize_json(data: dict) -> ListChannelsResponse:
     out: ListChannelsResponse = {}  # type: ignore[typeddict-item]
     if data.get("channels") is not None:
         import capo_medialive.types.__list_of_channel_summary
 
         out["channels"] = (
-            capo_medialive.types.__list_of_channel_summary.deserialize_json(
+            capo_medialive.types.__list_of_channel_summary._deserialize_json(
                 data["channels"]
             )
         )

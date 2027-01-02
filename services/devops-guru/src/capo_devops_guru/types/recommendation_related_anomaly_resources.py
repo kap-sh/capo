@@ -11,7 +11,7 @@ RecommendationRelatedAnomalyResources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RecommendationRelatedAnomalyResources:
+def _deserialize_json(data: list) -> RecommendationRelatedAnomalyResources:
     import capo_devops_guru.types.recommendation_related_anomaly_resource
 
     out: RecommendationRelatedAnomalyResources = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> RecommendationRelatedAnomalyResources:
         if item is None:
             continue
         out.append(
-            capo_devops_guru.types.recommendation_related_anomaly_resource.deserialize_json(
+            capo_devops_guru.types.recommendation_related_anomaly_resource._deserialize_json(
                 item
             )
         )

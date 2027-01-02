@@ -22,7 +22,7 @@ class StartAutomationJobResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartAutomationJobResponse:
+def _deserialize_json(data: dict) -> StartAutomationJobResponse:
     out: StartAutomationJobResponse = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]

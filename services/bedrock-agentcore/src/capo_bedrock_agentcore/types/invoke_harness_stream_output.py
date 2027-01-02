@@ -85,7 +85,7 @@ _InvokeHarnessStreamOutput: TypeAlias = (
 InvokeHarnessStreamOutput: TypeAlias = AnyIterator[_InvokeHarnessStreamOutput]
 
 
-def deserialize_event_json(
+def _deserialize_event_json(
     message: Message, *, response: zapros.Response
 ) -> _InvokeHarnessStreamOutput:
     headers = message.headers
@@ -96,7 +96,7 @@ def deserialize_event_json(
             case "internalServerException":
                 import capo_bedrock_agentcore.errors.internal_server_exception
 
-                data = capo_bedrock_agentcore.errors.internal_server_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.internal_server_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.internal_server_exception.InternalServerException(
@@ -105,7 +105,7 @@ def deserialize_event_json(
             case "validationException":
                 import capo_bedrock_agentcore.errors.validation_exception
 
-                data = capo_bedrock_agentcore.errors.validation_exception.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.validation_exception._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.validation_exception.ValidationException(
@@ -114,7 +114,7 @@ def deserialize_event_json(
             case "runtimeClientError":
                 import capo_bedrock_agentcore.errors.runtime_client_error
 
-                data = capo_bedrock_agentcore.errors.runtime_client_error.deserialize_event_json(
+                data = capo_bedrock_agentcore.errors.runtime_client_error._deserialize_event_json(
                     message
                 )
                 raise capo_bedrock_agentcore.errors.runtime_client_error.RuntimeClientError(
@@ -137,7 +137,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.harness_message_start_event
 
             return {
-                "messageStart": capo_bedrock_agentcore.types.harness_message_start_event.deserialize_event_json(
+                "messageStart": capo_bedrock_agentcore.types.harness_message_start_event._deserialize_event_json(
                     message
                 )
             }
@@ -145,7 +145,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.harness_content_block_start_event
 
             return {
-                "contentBlockStart": capo_bedrock_agentcore.types.harness_content_block_start_event.deserialize_event_json(
+                "contentBlockStart": capo_bedrock_agentcore.types.harness_content_block_start_event._deserialize_event_json(
                     message
                 )
             }
@@ -153,7 +153,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.harness_content_block_delta_event
 
             return {
-                "contentBlockDelta": capo_bedrock_agentcore.types.harness_content_block_delta_event.deserialize_event_json(
+                "contentBlockDelta": capo_bedrock_agentcore.types.harness_content_block_delta_event._deserialize_event_json(
                     message
                 )
             }
@@ -161,7 +161,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.harness_content_block_stop_event
 
             return {
-                "contentBlockStop": capo_bedrock_agentcore.types.harness_content_block_stop_event.deserialize_event_json(
+                "contentBlockStop": capo_bedrock_agentcore.types.harness_content_block_stop_event._deserialize_event_json(
                     message
                 )
             }
@@ -169,7 +169,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.harness_message_stop_event
 
             return {
-                "messageStop": capo_bedrock_agentcore.types.harness_message_stop_event.deserialize_event_json(
+                "messageStop": capo_bedrock_agentcore.types.harness_message_stop_event._deserialize_event_json(
                     message
                 )
             }
@@ -177,7 +177,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.harness_metadata_event
 
             return {
-                "metadata": capo_bedrock_agentcore.types.harness_metadata_event.deserialize_event_json(
+                "metadata": capo_bedrock_agentcore.types.harness_metadata_event._deserialize_event_json(
                     message
                 )
             }
@@ -185,7 +185,7 @@ def deserialize_event_json(
             import capo_bedrock_agentcore.types.harness_hook_event
 
             return {
-                "hookEvent": capo_bedrock_agentcore.types.harness_hook_event.deserialize_event_json(
+                "hookEvent": capo_bedrock_agentcore.types.harness_hook_event._deserialize_event_json(
                     message
                 )
             }

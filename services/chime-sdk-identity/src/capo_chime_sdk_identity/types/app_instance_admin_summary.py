@@ -14,23 +14,23 @@ class AppInstanceAdminSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AppInstanceAdminSummary:
+def _deserialize_json(data: dict) -> AppInstanceAdminSummary:
     out: AppInstanceAdminSummary = {}  # type: ignore[typeddict-item]
     if data.get("Admin") is not None:
         import capo_chime_sdk_identity.types.identity
 
-        out["admin"] = capo_chime_sdk_identity.types.identity.deserialize_json(
+        out["admin"] = capo_chime_sdk_identity.types.identity._deserialize_json(
             data["Admin"]
         )
     return out
 
 
-def redact_sensitive(value: AppInstanceAdminSummary) -> dict[str, Any]:
+def _redact_sensitive(value: AppInstanceAdminSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "admin" in value:
         import capo_chime_sdk_identity.types.identity
 
-        out["admin"] = capo_chime_sdk_identity.types.identity.redact_sensitive(
+        out["admin"] = capo_chime_sdk_identity.types.identity._redact_sensitive(
             value["admin"]
         )
     return out

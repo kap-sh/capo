@@ -11,20 +11,20 @@ CustomDataIdentifiersDetectionsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomDataIdentifiersDetectionsList) -> list:
+def _serialize_json(value: CustomDataIdentifiersDetectionsList) -> list:
     import capo_securityhub.types.custom_data_identifiers_detections
 
     out: list = []
     for item in value:
         out.append(
-            capo_securityhub.types.custom_data_identifiers_detections.serialize_json(
+            capo_securityhub.types.custom_data_identifiers_detections._serialize_json(
                 item
             )
         )
     return out
 
 
-def deserialize_json(data: list) -> CustomDataIdentifiersDetectionsList:
+def _deserialize_json(data: list) -> CustomDataIdentifiersDetectionsList:
     import capo_securityhub.types.custom_data_identifiers_detections
 
     out: CustomDataIdentifiersDetectionsList = []
@@ -32,7 +32,7 @@ def deserialize_json(data: list) -> CustomDataIdentifiersDetectionsList:
         if item is None:
             continue
         out.append(
-            capo_securityhub.types.custom_data_identifiers_detections.deserialize_json(
+            capo_securityhub.types.custom_data_identifiers_detections._deserialize_json(
                 item
             )
         )

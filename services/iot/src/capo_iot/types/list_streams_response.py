@@ -17,12 +17,12 @@ class ListStreamsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListStreamsResponse:
+def _deserialize_json(data: dict) -> ListStreamsResponse:
     out: ListStreamsResponse = {}  # type: ignore[typeddict-item]
     if data.get("streams") is not None:
         import capo_iot.types.streams_summary
 
-        out["streams"] = capo_iot.types.streams_summary.deserialize_json(
+        out["streams"] = capo_iot.types.streams_summary._deserialize_json(
             data["streams"]
         )
     if data.get("nextToken") is not None:

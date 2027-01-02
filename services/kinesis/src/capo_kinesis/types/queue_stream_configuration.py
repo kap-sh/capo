@@ -19,21 +19,21 @@ class QueueStreamConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueueStreamConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: QueueStreamConfiguration) -> dict:
     out: dict = {}
     out["StreamARN"] = value["stream_arn"]
     if "starting_position" in value:
         import capo_kinesis.types.queue_starting_position
 
         out["StartingPosition"] = (
-            capo_kinesis.types.queue_starting_position.serialize_aws_json_1_1(
+            capo_kinesis.types.queue_starting_position._serialize_aws_json_1_1(
                 value["starting_position"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> QueueStreamConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> QueueStreamConfiguration:
     out: QueueStreamConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("StreamARN") is not None:
         out["stream_arn"] = data["StreamARN"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> QueueStreamConfiguration:
         import capo_kinesis.types.queue_starting_position
 
         out["starting_position"] = (
-            capo_kinesis.types.queue_starting_position.deserialize_aws_json_1_1(
+            capo_kinesis.types.queue_starting_position._deserialize_aws_json_1_1(
                 data["StartingPosition"]
             )
         )

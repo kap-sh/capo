@@ -38,7 +38,7 @@ class GetMergeConflictsInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetMergeConflictsInput) -> dict:
+def _serialize_aws_json_1_1(value: GetMergeConflictsInput) -> dict:
     out: dict = {}
     out["repositoryName"] = value["repository_name"]
     out["destinationCommitSpecifier"] = value["destination_commit_specifier"]
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: GetMergeConflictsInput) -> dict:
     import capo_codecommit.types.merge_option_type_enum
 
     out["mergeOption"] = (
-        capo_codecommit.types.merge_option_type_enum.serialize_aws_json_1_1(
+        capo_codecommit.types.merge_option_type_enum._serialize_aws_json_1_1(
             value["merge_option"]
         )
     )
@@ -54,7 +54,7 @@ def serialize_aws_json_1_1(value: GetMergeConflictsInput) -> dict:
         import capo_codecommit.types.conflict_detail_level_type_enum
 
         out["conflictDetailLevel"] = (
-            capo_codecommit.types.conflict_detail_level_type_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.conflict_detail_level_type_enum._serialize_aws_json_1_1(
                 value["conflict_detail_level"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_1(value: GetMergeConflictsInput) -> dict:
         import capo_codecommit.types.conflict_resolution_strategy_type_enum
 
         out["conflictResolutionStrategy"] = (
-            capo_codecommit.types.conflict_resolution_strategy_type_enum.serialize_aws_json_1_1(
+            capo_codecommit.types.conflict_resolution_strategy_type_enum._serialize_aws_json_1_1(
                 value["conflict_resolution_strategy"]
             )
         )

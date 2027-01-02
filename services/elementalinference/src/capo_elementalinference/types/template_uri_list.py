@@ -9,9 +9,9 @@ TemplateUriList: TypeAlias = list["capo_elementalinference.types.s3_uri.S3Uri"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TemplateUriList) -> list:
+def _serialize_json(value: TemplateUriList) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> TemplateUriList:
+def _deserialize_json(data: list) -> TemplateUriList:
     return [item for item in data if item is not None]

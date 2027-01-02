@@ -8,6 +8,6 @@ class DeleteMarketplaceModelEndpointResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteMarketplaceModelEndpointResponse:
+def _deserialize_json(data: dict) -> DeleteMarketplaceModelEndpointResponse:
     out: DeleteMarketplaceModelEndpointResponse = {}  # type: ignore[typeddict-item]
     return out

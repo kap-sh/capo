@@ -21,10 +21,10 @@ CustomWorkspaceImageImportState: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: str) -> CustomWorkspaceImageImportState:
+def _deserialize_aws_json_1_1(data: str) -> CustomWorkspaceImageImportState:
     return cast(CustomWorkspaceImageImportState, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: str) -> CustomWorkspaceImageImportState:
+def _deserialize_cbor(data: str) -> CustomWorkspaceImageImportState:
     return cast(CustomWorkspaceImageImportState, data)

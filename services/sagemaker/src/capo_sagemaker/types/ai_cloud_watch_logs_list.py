@@ -11,7 +11,7 @@ AICloudWatchLogsList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AICloudWatchLogsList:
+def _deserialize_aws_json_1_1(data: list) -> AICloudWatchLogsList:
     import capo_sagemaker.types.ai_cloud_watch_logs
 
     out: AICloudWatchLogsList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> AICloudWatchLogsList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_cloud_watch_logs.deserialize_aws_json_1_1(item)
+            capo_sagemaker.types.ai_cloud_watch_logs._deserialize_aws_json_1_1(item)
         )
     return out

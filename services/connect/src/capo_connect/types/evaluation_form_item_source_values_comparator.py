@@ -17,9 +17,9 @@ EvaluationFormItemSourceValuesComparator: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormItemSourceValuesComparator) -> str:
+def _serialize_json(value: EvaluationFormItemSourceValuesComparator) -> str:
     return value
 
 
-def deserialize_json(data: str) -> EvaluationFormItemSourceValuesComparator:
+def _deserialize_json(data: str) -> EvaluationFormItemSourceValuesComparator:
     return cast(EvaluationFormItemSourceValuesComparator, data)

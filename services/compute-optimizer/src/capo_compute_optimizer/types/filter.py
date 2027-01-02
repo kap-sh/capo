@@ -17,19 +17,19 @@ class Filter(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Filter) -> dict:
+def _serialize_aws_json_1_0(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.filter_name
 
-        out["name"] = capo_compute_optimizer.types.filter_name.serialize_aws_json_1_0(
+        out["name"] = capo_compute_optimizer.types.filter_name._serialize_aws_json_1_0(
             value["name"]
         )
     if "values" in value:
         import capo_compute_optimizer.types.filter_values
 
         out["values"] = (
-            capo_compute_optimizer.types.filter_values.serialize_aws_json_1_0(
+            capo_compute_optimizer.types.filter_values._serialize_aws_json_1_0(
                 value["values"]
             )
         )
@@ -37,18 +37,18 @@ def serialize_aws_json_1_0(value: Filter) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: Filter) -> dict:
+def _serialize_cbor(value: Filter) -> dict:
     out: dict = {}
     if "name" in value:
         import capo_compute_optimizer.types.filter_name
 
-        out["name"] = capo_compute_optimizer.types.filter_name.serialize_cbor(
+        out["name"] = capo_compute_optimizer.types.filter_name._serialize_cbor(
             value["name"]
         )
     if "values" in value:
         import capo_compute_optimizer.types.filter_values
 
-        out["values"] = capo_compute_optimizer.types.filter_values.serialize_cbor(
+        out["values"] = capo_compute_optimizer.types.filter_values._serialize_cbor(
             value["values"]
         )
     return out

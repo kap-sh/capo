@@ -30,11 +30,11 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InternalServerError":
-            raise capo_ssm.errors.internal_server_error.InternalServerError.from_aws_json_1_1(
+            raise capo_ssm.errors.internal_server_error.InternalServerError._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidInstanceId":
-            raise capo_ssm.errors.invalid_instance_id.InvalidInstanceId.from_aws_json_1_1(
+            raise capo_ssm.errors.invalid_instance_id.InvalidInstanceId._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -100,7 +100,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSSM.UpdateManagedInstanceRole"
     body: bytes | None = json.dumps(
-        capo_ssm.types.update_managed_instance_role_request.serialize_aws_json_1_1(
+        capo_ssm.types.update_managed_instance_role_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

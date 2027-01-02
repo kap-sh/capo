@@ -24,7 +24,7 @@ class AdminCreateUserConfigType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdminCreateUserConfigType) -> dict:
+def _serialize_aws_json_1_1(value: AdminCreateUserConfigType) -> dict:
     out: dict = {}
     out["AllowAdminCreateUserOnly"] = value.get("allow_admin_create_user_only", False)
     out["UnusedAccountValidityDays"] = value.get("unused_account_validity_days", 0)
@@ -32,14 +32,14 @@ def serialize_aws_json_1_1(value: AdminCreateUserConfigType) -> dict:
         import capo_cognito_identity_provider.types.message_template_type
 
         out["InviteMessageTemplate"] = (
-            capo_cognito_identity_provider.types.message_template_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.message_template_type._serialize_aws_json_1_1(
                 value["invite_message_template"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AdminCreateUserConfigType:
+def _deserialize_aws_json_1_1(data: dict) -> AdminCreateUserConfigType:
     out: AdminCreateUserConfigType = {}  # type: ignore[typeddict-item]
     if data.get("AllowAdminCreateUserOnly") is not None:
         out["allow_admin_create_user_only"] = data["AllowAdminCreateUserOnly"]
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> AdminCreateUserConfigType:
         import capo_cognito_identity_provider.types.message_template_type
 
         out["invite_message_template"] = (
-            capo_cognito_identity_provider.types.message_template_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.message_template_type._deserialize_aws_json_1_1(
                 data["InviteMessageTemplate"]
             )
         )

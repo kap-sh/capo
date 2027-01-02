@@ -24,7 +24,7 @@ class ResourceEvaluation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ResourceEvaluation:
+def _deserialize_aws_json_1_1(data: dict) -> ResourceEvaluation:
     out: ResourceEvaluation = {}  # type: ignore[typeddict-item]
     if data.get("ResourceEvaluationId") is not None:
         out["resource_evaluation_id"] = data["ResourceEvaluationId"]
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceEvaluation:
         import capo_config_service.types.evaluation_mode
 
         out["evaluation_mode"] = (
-            capo_config_service.types.evaluation_mode.deserialize_aws_json_1_1(
+            capo_config_service.types.evaluation_mode._deserialize_aws_json_1_1(
                 data["EvaluationMode"]
             )
         )
@@ -40,7 +40,7 @@ def deserialize_aws_json_1_1(data: dict) -> ResourceEvaluation:
         import capo_config_service.types.date
 
         out["evaluation_start_timestamp"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["EvaluationStartTimestamp"]
             )
         )

@@ -9,21 +9,21 @@ HiddenAppTypesList: TypeAlias = list["capo_sagemaker.types.app_type.AppType"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HiddenAppTypesList) -> list:
+def _serialize_aws_json_1_1(value: HiddenAppTypesList) -> list:
     import capo_sagemaker.types.app_type
 
     out: list = []
     for item in value:
-        out.append(capo_sagemaker.types.app_type.serialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.app_type._serialize_aws_json_1_1(item))
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> HiddenAppTypesList:
+def _deserialize_aws_json_1_1(data: list) -> HiddenAppTypesList:
     import capo_sagemaker.types.app_type
 
     out: HiddenAppTypesList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.app_type.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.app_type._deserialize_aws_json_1_1(item))
     return out

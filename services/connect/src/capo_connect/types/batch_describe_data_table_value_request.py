@@ -20,11 +20,11 @@ class BatchDescribeDataTableValueRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDescribeDataTableValueRequest) -> dict:
+def _serialize_json(value: BatchDescribeDataTableValueRequest) -> dict:
     out: dict = {}
     import capo_connect.types.data_table_value_identifier_list
 
-    out["Values"] = capo_connect.types.data_table_value_identifier_list.serialize_json(
+    out["Values"] = capo_connect.types.data_table_value_identifier_list._serialize_json(
         value["values"]
     )
     return out

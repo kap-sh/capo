@@ -39,7 +39,7 @@ class UpdateIncidentRecordInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIncidentRecordInput) -> dict:
+def _serialize_json(value: UpdateIncidentRecordInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["clientToken"] = value["client_token"]
@@ -55,14 +55,14 @@ def serialize_json(value: UpdateIncidentRecordInput) -> dict:
     if "chat_channel" in value:
         import capo_ssm_incidents.types.chat_channel
 
-        out["chatChannel"] = capo_ssm_incidents.types.chat_channel.serialize_json(
+        out["chatChannel"] = capo_ssm_incidents.types.chat_channel._serialize_json(
             value["chat_channel"]
         )
     if "notification_targets" in value:
         import capo_ssm_incidents.types.notification_target_set
 
         out["notificationTargets"] = (
-            capo_ssm_incidents.types.notification_target_set.serialize_json(
+            capo_ssm_incidents.types.notification_target_set._serialize_json(
                 value["notification_targets"]
             )
         )

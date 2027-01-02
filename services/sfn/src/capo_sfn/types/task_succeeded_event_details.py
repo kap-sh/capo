@@ -24,7 +24,7 @@ class TaskSucceededEventDetails(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TaskSucceededEventDetails:
+def _deserialize_aws_json_1_0(data: dict) -> TaskSucceededEventDetails:
     out: TaskSucceededEventDetails = {}  # type: ignore[typeddict-item]
     if data.get("resourceType") is not None:
         out["resource_type"] = data["resourceType"]
@@ -40,14 +40,14 @@ def deserialize_aws_json_1_0(data: dict) -> TaskSucceededEventDetails:
         import capo_sfn.types.history_event_execution_data_details
 
         out["output_details"] = (
-            capo_sfn.types.history_event_execution_data_details.deserialize_aws_json_1_0(
+            capo_sfn.types.history_event_execution_data_details._deserialize_aws_json_1_0(
                 data["outputDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: TaskSucceededEventDetails) -> dict[str, Any]:
+def _redact_sensitive(value: TaskSucceededEventDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "output" in value:
         out["output"] = "*** Sensitive Data Redacted ***"

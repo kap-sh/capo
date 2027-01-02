@@ -26,7 +26,7 @@ class PutVectorBucketLoggingInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PutVectorBucketLoggingInput) -> dict:
+def _serialize_json(value: PutVectorBucketLoggingInput) -> dict:
     out: dict = {}
     if "vector_bucket_name" in value:
         out["vectorBucketName"] = value["vector_bucket_name"]
@@ -35,7 +35,7 @@ def serialize_json(value: PutVectorBucketLoggingInput) -> dict:
     import capo_s3vectors.types.vector_bucket_logging_status
 
     out["vectorBucketLoggingStatus"] = (
-        capo_s3vectors.types.vector_bucket_logging_status.serialize_json(
+        capo_s3vectors.types.vector_bucket_logging_status._serialize_json(
             value["vector_bucket_logging_status"]
         )
     )

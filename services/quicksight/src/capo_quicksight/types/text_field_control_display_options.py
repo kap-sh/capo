@@ -24,19 +24,19 @@ class TextFieldControlDisplayOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextFieldControlDisplayOptions) -> dict:
+def _serialize_json(value: TextFieldControlDisplayOptions) -> dict:
     out: dict = {}
     if "title_options" in value:
         import capo_quicksight.types.label_options
 
-        out["TitleOptions"] = capo_quicksight.types.label_options.serialize_json(
+        out["TitleOptions"] = capo_quicksight.types.label_options._serialize_json(
             value["title_options"]
         )
     if "placeholder_options" in value:
         import capo_quicksight.types.text_control_placeholder_options
 
         out["PlaceholderOptions"] = (
-            capo_quicksight.types.text_control_placeholder_options.serialize_json(
+            capo_quicksight.types.text_control_placeholder_options._serialize_json(
                 value["placeholder_options"]
             )
         )
@@ -44,26 +44,26 @@ def serialize_json(value: TextFieldControlDisplayOptions) -> dict:
         import capo_quicksight.types.sheet_control_info_icon_label_options
 
         out["InfoIconLabelOptions"] = (
-            capo_quicksight.types.sheet_control_info_icon_label_options.serialize_json(
+            capo_quicksight.types.sheet_control_info_icon_label_options._serialize_json(
                 value["info_icon_label_options"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> TextFieldControlDisplayOptions:
+def _deserialize_json(data: dict) -> TextFieldControlDisplayOptions:
     out: TextFieldControlDisplayOptions = {}  # type: ignore[typeddict-item]
     if data.get("TitleOptions") is not None:
         import capo_quicksight.types.label_options
 
-        out["title_options"] = capo_quicksight.types.label_options.deserialize_json(
+        out["title_options"] = capo_quicksight.types.label_options._deserialize_json(
             data["TitleOptions"]
         )
     if data.get("PlaceholderOptions") is not None:
         import capo_quicksight.types.text_control_placeholder_options
 
         out["placeholder_options"] = (
-            capo_quicksight.types.text_control_placeholder_options.deserialize_json(
+            capo_quicksight.types.text_control_placeholder_options._deserialize_json(
                 data["PlaceholderOptions"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> TextFieldControlDisplayOptions:
         import capo_quicksight.types.sheet_control_info_icon_label_options
 
         out["info_icon_label_options"] = (
-            capo_quicksight.types.sheet_control_info_icon_label_options.deserialize_json(
+            capo_quicksight.types.sheet_control_info_icon_label_options._deserialize_json(
                 data["InfoIconLabelOptions"]
             )
         )

@@ -13,19 +13,19 @@ AliasICPRecordals: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> AliasICPRecordals:
+def _deserialize_xml(el: Element) -> AliasICPRecordals:
     import capo_cloudfront.types.alias_icp_recordal
 
     out: AliasICPRecordals = []
     for child in el.findall("AliasICPRecordal"):
-        out.append(capo_cloudfront.types.alias_icp_recordal.deserialize_xml(child))
+        out.append(capo_cloudfront.types.alias_icp_recordal._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> AliasICPRecordals:
+def _deserialize_xml_flat(parent: Element, tag: str) -> AliasICPRecordals:
     import capo_cloudfront.types.alias_icp_recordal
 
     out: AliasICPRecordals = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.alias_icp_recordal.deserialize_xml(child))
+        out.append(capo_cloudfront.types.alias_icp_recordal._deserialize_xml(child))
     return out

@@ -44,7 +44,7 @@ class ListContactsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListContactsRequest) -> dict:
+def _serialize_json(value: ListContactsRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["maxResults"] = value["max_results"]
@@ -52,17 +52,17 @@ def serialize_json(value: ListContactsRequest) -> dict:
         out["nextToken"] = value["next_token"]
     import capo_groundstation.types.status_list
 
-    out["statusList"] = capo_groundstation.types.status_list.serialize_json(
+    out["statusList"] = capo_groundstation.types.status_list._serialize_json(
         value["status_list"]
     )
     import capo_groundstation.types._prelude.timestamp
 
-    out["startTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["startTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["start_time"]
     )
     import capo_groundstation.types._prelude.timestamp
 
-    out["endTime"] = capo_groundstation.types._prelude.timestamp.serialize_json(
+    out["endTime"] = capo_groundstation.types._prelude.timestamp._serialize_json(
         value["end_time"]
     )
     if "ground_station" in value:
@@ -74,7 +74,7 @@ def serialize_json(value: ListContactsRequest) -> dict:
     if "ephemeris" in value:
         import capo_groundstation.types.ephemeris_filter
 
-        out["ephemeris"] = capo_groundstation.types.ephemeris_filter.serialize_json(
+        out["ephemeris"] = capo_groundstation.types.ephemeris_filter._serialize_json(
             value["ephemeris"]
         )
     return out

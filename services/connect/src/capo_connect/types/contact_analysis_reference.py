@@ -29,7 +29,7 @@ class ContactAnalysisReference(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ContactAnalysisReference:
+def _deserialize_json(data: dict) -> ContactAnalysisReference:
     out: ContactAnalysisReference = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> ContactAnalysisReference:
     if data.get("Status") is not None:
         import capo_connect.types.reference_status
 
-        out["status"] = capo_connect.types.reference_status.deserialize_json(
+        out["status"] = capo_connect.types.reference_status._deserialize_json(
             data["Status"]
         )
     if data.get("Arn") is not None:
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> ContactAnalysisReference:
     if data.get("AnalyticsMode") is not None:
         import capo_connect.types.analytics_mode
 
-        out["analytics_mode"] = capo_connect.types.analytics_mode.deserialize_json(
+        out["analytics_mode"] = capo_connect.types.analytics_mode._deserialize_json(
             data["AnalyticsMode"]
         )
     if data.get("IsRedacted") is not None:

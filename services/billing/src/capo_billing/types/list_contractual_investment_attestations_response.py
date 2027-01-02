@@ -17,7 +17,7 @@ class ListContractualInvestmentAttestationsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(
+def _deserialize_aws_json_1_0(
     data: dict,
 ) -> ListContractualInvestmentAttestationsResponse:
     out: ListContractualInvestmentAttestationsResponse = {}  # type: ignore[typeddict-item]
@@ -25,7 +25,7 @@ def deserialize_aws_json_1_0(
         import capo_billing.types.investment_attestations
 
         out["items"] = (
-            capo_billing.types.investment_attestations.deserialize_aws_json_1_0(
+            capo_billing.types.investment_attestations._deserialize_aws_json_1_0(
                 data["items"]
             )
         )

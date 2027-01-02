@@ -55,12 +55,12 @@ class GetNetworkRoutesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetNetworkRoutesRequest) -> dict:
+def _serialize_json(value: GetNetworkRoutesRequest) -> dict:
     out: dict = {}
     import capo_networkmanager.types.route_table_identifier
 
     out["RouteTableIdentifier"] = (
-        capo_networkmanager.types.route_table_identifier.serialize_json(
+        capo_networkmanager.types.route_table_identifier._serialize_json(
             value["route_table_identifier"]
         )
     )
@@ -68,7 +68,7 @@ def serialize_json(value: GetNetworkRoutesRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["ExactCidrMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["exact_cidr_matches"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: GetNetworkRoutesRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["LongestPrefixMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["longest_prefix_matches"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: GetNetworkRoutesRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["SubnetOfMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["subnet_of_matches"]
             )
         )
@@ -92,7 +92,7 @@ def serialize_json(value: GetNetworkRoutesRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["SupernetOfMatches"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["supernet_of_matches"]
             )
         )
@@ -100,27 +100,29 @@ def serialize_json(value: GetNetworkRoutesRequest) -> dict:
         import capo_networkmanager.types.constrained_string_list
 
         out["PrefixListIds"] = (
-            capo_networkmanager.types.constrained_string_list.serialize_json(
+            capo_networkmanager.types.constrained_string_list._serialize_json(
                 value["prefix_list_ids"]
             )
         )
     if "states" in value:
         import capo_networkmanager.types.route_state_list
 
-        out["States"] = capo_networkmanager.types.route_state_list.serialize_json(
+        out["States"] = capo_networkmanager.types.route_state_list._serialize_json(
             value["states"]
         )
     if "types" in value:
         import capo_networkmanager.types.route_type_list
 
-        out["Types"] = capo_networkmanager.types.route_type_list.serialize_json(
+        out["Types"] = capo_networkmanager.types.route_type_list._serialize_json(
             value["types"]
         )
     if "destination_filters" in value:
         import capo_networkmanager.types.filter_map
 
-        out["DestinationFilters"] = capo_networkmanager.types.filter_map.serialize_json(
-            value["destination_filters"]
+        out["DestinationFilters"] = (
+            capo_networkmanager.types.filter_map._serialize_json(
+                value["destination_filters"]
+            )
         )
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]

@@ -25,13 +25,13 @@ class TLSCertificateConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TLSCertificateConfiguration) -> dict:
+def _serialize_json(value: TLSCertificateConfiguration) -> dict:
     out: dict = {}
     if "certificate_provider_type" in value:
         import capo_emr_containers.types.certificate_provider_type
 
         out["certificateProviderType"] = (
-            capo_emr_containers.types.certificate_provider_type.serialize_json(
+            capo_emr_containers.types.certificate_provider_type._serialize_json(
                 value["certificate_provider_type"]
             )
         )
@@ -42,13 +42,13 @@ def serialize_json(value: TLSCertificateConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> TLSCertificateConfiguration:
+def _deserialize_json(data: dict) -> TLSCertificateConfiguration:
     out: TLSCertificateConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("certificateProviderType") is not None:
         import capo_emr_containers.types.certificate_provider_type
 
         out["certificate_provider_type"] = (
-            capo_emr_containers.types.certificate_provider_type.deserialize_json(
+            capo_emr_containers.types.certificate_provider_type._deserialize_json(
                 data["certificateProviderType"]
             )
         )

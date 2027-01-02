@@ -37,7 +37,7 @@ class StopDurableExecutionsByFunctionDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StopDurableExecutionsByFunctionDetails:
+def _deserialize_json(data: dict) -> StopDurableExecutionsByFunctionDetails:
     out: StopDurableExecutionsByFunctionDetails = {}  # type: ignore[typeddict-item]
     if data.get("Qualifier") is not None:
         out["qualifier"] = data["Qualifier"]
@@ -45,14 +45,14 @@ def deserialize_json(data: dict) -> StopDurableExecutionsByFunctionDetails:
         import capo_lambda.types.stop_durable_executions_by_function_status_filter_list
 
         out["execution_statuses"] = (
-            capo_lambda.types.stop_durable_executions_by_function_status_filter_list.deserialize_json(
+            capo_lambda.types.stop_durable_executions_by_function_status_filter_list._deserialize_json(
                 data["ExecutionStatuses"]
             )
         )
     if data.get("StartedBefore") is not None:
         import capo_lambda.types.execution_timestamp
 
-        out["started_before"] = capo_lambda.types.execution_timestamp.deserialize_json(
+        out["started_before"] = capo_lambda.types.execution_timestamp._deserialize_json(
             data["StartedBefore"]
         )
     if data.get("DryRun") is not None:

@@ -26,7 +26,7 @@ class ContainerServicePower(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ContainerServicePower:
+def _deserialize_aws_json_1_1(data: dict) -> ContainerServicePower:
     out: ContainerServicePower = {}  # type: ignore[typeddict-item]
     if data.get("powerId") is not None:
         out["power_id"] = data["powerId"]

@@ -16,7 +16,7 @@ class AwsAmazonMqBrokerLogsPendingDetails(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsAmazonMqBrokerLogsPendingDetails) -> dict:
+def _serialize_json(value: AwsAmazonMqBrokerLogsPendingDetails) -> dict:
     out: dict = {}
     if "audit" in value:
         out["Audit"] = value["audit"]
@@ -25,7 +25,7 @@ def serialize_json(value: AwsAmazonMqBrokerLogsPendingDetails) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsAmazonMqBrokerLogsPendingDetails:
+def _deserialize_json(data: dict) -> AwsAmazonMqBrokerLogsPendingDetails:
     out: AwsAmazonMqBrokerLogsPendingDetails = {}  # type: ignore[typeddict-item]
     if data.get("Audit") is not None:
         out["audit"] = data["Audit"]

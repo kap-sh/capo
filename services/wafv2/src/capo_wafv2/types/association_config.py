@@ -19,38 +19,38 @@ class AssociationConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociationConfig) -> dict:
+def _serialize_aws_json_1_1(value: AssociationConfig) -> dict:
     out: dict = {}
     if "request_body" in value:
         import capo_wafv2.types.request_body
 
-        out["RequestBody"] = capo_wafv2.types.request_body.serialize_aws_json_1_1(
+        out["RequestBody"] = capo_wafv2.types.request_body._serialize_aws_json_1_1(
             value["request_body"]
         )
     if "challenge_javascript_sdk_injection" in value:
         import capo_wafv2.types.challenge_javascript_sdk_injection
 
         out["ChallengeJavascriptSdkInjection"] = (
-            capo_wafv2.types.challenge_javascript_sdk_injection.serialize_aws_json_1_1(
+            capo_wafv2.types.challenge_javascript_sdk_injection._serialize_aws_json_1_1(
                 value["challenge_javascript_sdk_injection"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> AssociationConfig:
+def _deserialize_aws_json_1_1(data: dict) -> AssociationConfig:
     out: AssociationConfig = {}  # type: ignore[typeddict-item]
     if data.get("RequestBody") is not None:
         import capo_wafv2.types.request_body
 
-        out["request_body"] = capo_wafv2.types.request_body.deserialize_aws_json_1_1(
+        out["request_body"] = capo_wafv2.types.request_body._deserialize_aws_json_1_1(
             data["RequestBody"]
         )
     if data.get("ChallengeJavascriptSdkInjection") is not None:
         import capo_wafv2.types.challenge_javascript_sdk_injection
 
         out["challenge_javascript_sdk_injection"] = (
-            capo_wafv2.types.challenge_javascript_sdk_injection.deserialize_aws_json_1_1(
+            capo_wafv2.types.challenge_javascript_sdk_injection._deserialize_aws_json_1_1(
                 data["ChallengeJavascriptSdkInjection"]
             )
         )

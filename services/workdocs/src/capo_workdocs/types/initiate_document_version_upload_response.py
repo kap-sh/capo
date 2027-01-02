@@ -17,35 +17,35 @@ class InitiateDocumentVersionUploadResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InitiateDocumentVersionUploadResponse:
+def _deserialize_json(data: dict) -> InitiateDocumentVersionUploadResponse:
     out: InitiateDocumentVersionUploadResponse = {}  # type: ignore[typeddict-item]
     if data.get("Metadata") is not None:
         import capo_workdocs.types.document_metadata
 
-        out["metadata"] = capo_workdocs.types.document_metadata.deserialize_json(
+        out["metadata"] = capo_workdocs.types.document_metadata._deserialize_json(
             data["Metadata"]
         )
     if data.get("UploadMetadata") is not None:
         import capo_workdocs.types.upload_metadata
 
-        out["upload_metadata"] = capo_workdocs.types.upload_metadata.deserialize_json(
+        out["upload_metadata"] = capo_workdocs.types.upload_metadata._deserialize_json(
             data["UploadMetadata"]
         )
     return out
 
 
-def redact_sensitive(value: InitiateDocumentVersionUploadResponse) -> dict[str, Any]:
+def _redact_sensitive(value: InitiateDocumentVersionUploadResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "metadata" in value:
         import capo_workdocs.types.document_metadata
 
-        out["metadata"] = capo_workdocs.types.document_metadata.redact_sensitive(
+        out["metadata"] = capo_workdocs.types.document_metadata._redact_sensitive(
             value["metadata"]
         )
     if "upload_metadata" in value:
         import capo_workdocs.types.upload_metadata
 
-        out["upload_metadata"] = capo_workdocs.types.upload_metadata.redact_sensitive(
+        out["upload_metadata"] = capo_workdocs.types.upload_metadata._redact_sensitive(
             value["upload_metadata"]
         )
     return out

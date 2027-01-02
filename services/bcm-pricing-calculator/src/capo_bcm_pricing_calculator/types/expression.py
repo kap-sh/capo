@@ -34,13 +34,13 @@ Expression = TypedDict(
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: Expression) -> dict:
+def _serialize_aws_json_1_0(value: Expression) -> dict:
     out: dict = {}
     if "and" in value:
         import capo_bcm_pricing_calculator.types.expression_list
 
         out["and"] = (
-            capo_bcm_pricing_calculator.types.expression_list.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_list._serialize_aws_json_1_0(
                 value["and"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_aws_json_1_0(value: Expression) -> dict:
         import capo_bcm_pricing_calculator.types.expression_list
 
         out["or"] = (
-            capo_bcm_pricing_calculator.types.expression_list.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_list._serialize_aws_json_1_0(
                 value["or"]
             )
         )
@@ -56,7 +56,7 @@ def serialize_aws_json_1_0(value: Expression) -> dict:
         import capo_bcm_pricing_calculator.types.expression
 
         out["not"] = (
-            capo_bcm_pricing_calculator.types.expression.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression._serialize_aws_json_1_0(
                 value["not"]
             )
         )
@@ -64,7 +64,7 @@ def serialize_aws_json_1_0(value: Expression) -> dict:
         import capo_bcm_pricing_calculator.types.expression_filter
 
         out["costCategories"] = (
-            capo_bcm_pricing_calculator.types.expression_filter.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_filter._serialize_aws_json_1_0(
                 value["cost_categories"]
             )
         )
@@ -72,7 +72,7 @@ def serialize_aws_json_1_0(value: Expression) -> dict:
         import capo_bcm_pricing_calculator.types.expression_filter
 
         out["dimensions"] = (
-            capo_bcm_pricing_calculator.types.expression_filter.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_filter._serialize_aws_json_1_0(
                 value["dimensions"]
             )
         )
@@ -80,20 +80,20 @@ def serialize_aws_json_1_0(value: Expression) -> dict:
         import capo_bcm_pricing_calculator.types.expression_filter
 
         out["tags"] = (
-            capo_bcm_pricing_calculator.types.expression_filter.serialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_filter._serialize_aws_json_1_0(
                 value["tags"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> Expression:
+def _deserialize_aws_json_1_0(data: dict) -> Expression:
     out: Expression = {}  # type: ignore[typeddict-item]
     if data.get("and") is not None:
         import capo_bcm_pricing_calculator.types.expression_list
 
         out["and"] = (
-            capo_bcm_pricing_calculator.types.expression_list.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_list._deserialize_aws_json_1_0(
                 data["and"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_aws_json_1_0(data: dict) -> Expression:
         import capo_bcm_pricing_calculator.types.expression_list
 
         out["or"] = (
-            capo_bcm_pricing_calculator.types.expression_list.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_list._deserialize_aws_json_1_0(
                 data["or"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_aws_json_1_0(data: dict) -> Expression:
         import capo_bcm_pricing_calculator.types.expression
 
         out["not"] = (
-            capo_bcm_pricing_calculator.types.expression.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression._deserialize_aws_json_1_0(
                 data["not"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_0(data: dict) -> Expression:
         import capo_bcm_pricing_calculator.types.expression_filter
 
         out["cost_categories"] = (
-            capo_bcm_pricing_calculator.types.expression_filter.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_filter._deserialize_aws_json_1_0(
                 data["costCategories"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_0(data: dict) -> Expression:
         import capo_bcm_pricing_calculator.types.expression_filter
 
         out["dimensions"] = (
-            capo_bcm_pricing_calculator.types.expression_filter.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_filter._deserialize_aws_json_1_0(
                 data["dimensions"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_aws_json_1_0(data: dict) -> Expression:
         import capo_bcm_pricing_calculator.types.expression_filter
 
         out["tags"] = (
-            capo_bcm_pricing_calculator.types.expression_filter.deserialize_aws_json_1_0(
+            capo_bcm_pricing_calculator.types.expression_filter._deserialize_aws_json_1_0(
                 data["tags"]
             )
         )

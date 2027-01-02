@@ -25,7 +25,7 @@ class StopWorkflowRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> StopWorkflowRunResponse:
+def _deserialize_aws_json_1_0(data: dict) -> StopWorkflowRunResponse:
     out: StopWorkflowRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("WorkflowArn") is not None:
         out["workflow_arn"] = data["WorkflowArn"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_0(data: dict) -> StopWorkflowRunResponse:
         import capo_mwaa_serverless.types.workflow_run_status
 
         out["status"] = (
-            capo_mwaa_serverless.types.workflow_run_status.deserialize_aws_json_1_0(
+            capo_mwaa_serverless.types.workflow_run_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )

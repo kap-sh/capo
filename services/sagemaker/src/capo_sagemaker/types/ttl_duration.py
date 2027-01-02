@@ -17,12 +17,12 @@ class TtlDuration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TtlDuration) -> dict:
+def _serialize_aws_json_1_1(value: TtlDuration) -> dict:
     out: dict = {}
     if "unit" in value:
         import capo_sagemaker.types.ttl_duration_unit
 
-        out["Unit"] = capo_sagemaker.types.ttl_duration_unit.serialize_aws_json_1_1(
+        out["Unit"] = capo_sagemaker.types.ttl_duration_unit._serialize_aws_json_1_1(
             value["unit"]
         )
     if "value" in value:
@@ -30,12 +30,12 @@ def serialize_aws_json_1_1(value: TtlDuration) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> TtlDuration:
+def _deserialize_aws_json_1_1(data: dict) -> TtlDuration:
     out: TtlDuration = {}  # type: ignore[typeddict-item]
     if data.get("Unit") is not None:
         import capo_sagemaker.types.ttl_duration_unit
 
-        out["unit"] = capo_sagemaker.types.ttl_duration_unit.deserialize_aws_json_1_1(
+        out["unit"] = capo_sagemaker.types.ttl_duration_unit._deserialize_aws_json_1_1(
             data["Unit"]
         )
     if data.get("Value") is not None:

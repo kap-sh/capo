@@ -13,7 +13,7 @@ CapacityReservationModificationQuoteResponseSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(
+def _deserialize_ec2_query(
     el: Element,
 ) -> CapacityReservationModificationQuoteResponseSet:
     import capo_ec2.types.capacity_reservation_modification_quote
@@ -21,14 +21,14 @@ def deserialize_ec2_query(
     out: CapacityReservationModificationQuoteResponseSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.capacity_reservation_modification_quote.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_modification_quote._deserialize_ec2_query(
                 child
             )
         )
     return out
 
 
-def deserialize_ec2_query_flat(
+def _deserialize_ec2_query_flat(
     parent: Element, tag: str
 ) -> CapacityReservationModificationQuoteResponseSet:
     import capo_ec2.types.capacity_reservation_modification_quote
@@ -36,7 +36,7 @@ def deserialize_ec2_query_flat(
     out: CapacityReservationModificationQuoteResponseSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.capacity_reservation_modification_quote.deserialize_ec2_query(
+            capo_ec2.types.capacity_reservation_modification_quote._deserialize_ec2_query(
                 child
             )
         )

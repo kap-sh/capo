@@ -11,5 +11,5 @@ InventorySearchScope: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InventorySearchScope) -> str:
+def _serialize_json(value: InventorySearchScope) -> str:
     return value

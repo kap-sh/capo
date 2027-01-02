@@ -24,13 +24,13 @@ class BatchGetSecretValueResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> BatchGetSecretValueResponse:
+def _deserialize_aws_json_1_1(data: dict) -> BatchGetSecretValueResponse:
     out: BatchGetSecretValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("SecretValues") is not None:
         import capo_secrets_manager.types.secret_values_type
 
         out["secret_values"] = (
-            capo_secrets_manager.types.secret_values_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_values_type._deserialize_aws_json_1_1(
                 data["SecretValues"]
             )
         )
@@ -40,20 +40,20 @@ def deserialize_aws_json_1_1(data: dict) -> BatchGetSecretValueResponse:
         import capo_secrets_manager.types.api_error_list_type
 
         out["errors"] = (
-            capo_secrets_manager.types.api_error_list_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.api_error_list_type._deserialize_aws_json_1_1(
                 data["Errors"]
             )
         )
     return out
 
 
-def redact_sensitive(value: BatchGetSecretValueResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetSecretValueResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_values" in value:
         import capo_secrets_manager.types.secret_values_type
 
         out["secret_values"] = (
-            capo_secrets_manager.types.secret_values_type.redact_sensitive(
+            capo_secrets_manager.types.secret_values_type._redact_sensitive(
                 value["secret_values"]
             )
         )

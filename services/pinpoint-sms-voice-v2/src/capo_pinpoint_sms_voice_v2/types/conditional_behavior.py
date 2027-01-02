@@ -17,13 +17,13 @@ class ConditionalBehavior(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ConditionalBehavior:
+def _deserialize_aws_json_1_0(data: dict) -> ConditionalBehavior:
     out: ConditionalBehavior = {}  # type: ignore[typeddict-item]
     if data.get("Rules") is not None:
         import capo_pinpoint_sms_voice_v2.types.conditional_rule_list
 
         out["rules"] = (
-            capo_pinpoint_sms_voice_v2.types.conditional_rule_list.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.conditional_rule_list._deserialize_aws_json_1_0(
                 data["Rules"]
             )
         )

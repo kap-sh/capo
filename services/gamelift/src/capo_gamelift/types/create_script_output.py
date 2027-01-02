@@ -14,22 +14,22 @@ class CreateScriptOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateScriptOutput:
+def _deserialize_aws_json_1_1(data: dict) -> CreateScriptOutput:
     out: CreateScriptOutput = {}  # type: ignore[typeddict-item]
     if data.get("Script") is not None:
         import capo_gamelift.types.script
 
-        out["script"] = capo_gamelift.types.script.deserialize_aws_json_1_1(
+        out["script"] = capo_gamelift.types.script._deserialize_aws_json_1_1(
             data["Script"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> CreateScriptOutput:
+def _deserialize_cbor(data: dict) -> CreateScriptOutput:
     out: CreateScriptOutput = {}  # type: ignore[typeddict-item]
     if data.get("Script") is not None:
         import capo_gamelift.types.script
 
-        out["script"] = capo_gamelift.types.script.deserialize_cbor(data["Script"])
+        out["script"] = capo_gamelift.types.script._deserialize_cbor(data["Script"])
     return out

@@ -42,7 +42,7 @@ class PendingUpdate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PendingUpdate:
+def _deserialize_json(data: dict) -> PendingUpdate:
     out: PendingUpdate = {}  # type: ignore[typeddict-item]
     if data.get("VersionId") is not None:
         out["version_id"] = data["VersionId"]
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PendingUpdate:
         import capo_mpa.types.approval_strategy_response
 
         out["approval_strategy"] = (
-            capo_mpa.types.approval_strategy_response.deserialize_json(
+            capo_mpa.types.approval_strategy_response._deserialize_json(
                 data["ApprovalStrategy"]
             )
         )
@@ -61,13 +61,13 @@ def deserialize_json(data: dict) -> PendingUpdate:
     if data.get("Status") is not None:
         import capo_mpa.types.approval_team_status
 
-        out["status"] = capo_mpa.types.approval_team_status.deserialize_json(
+        out["status"] = capo_mpa.types.approval_team_status._deserialize_json(
             data["Status"]
         )
     if data.get("StatusCode") is not None:
         import capo_mpa.types.approval_team_status_code
 
-        out["status_code"] = capo_mpa.types.approval_team_status_code.deserialize_json(
+        out["status_code"] = capo_mpa.types.approval_team_status_code._deserialize_json(
             data["StatusCode"]
         )
     if data.get("StatusMessage") is not None:
@@ -76,14 +76,14 @@ def deserialize_json(data: dict) -> PendingUpdate:
         import capo_mpa.types.get_approval_team_response_approvers
 
         out["approvers"] = (
-            capo_mpa.types.get_approval_team_response_approvers.deserialize_json(
+            capo_mpa.types.get_approval_team_response_approvers._deserialize_json(
                 data["Approvers"]
             )
         )
     if data.get("UpdateInitiationTime") is not None:
         import capo_mpa.types.iso_timestamp
 
-        out["update_initiation_time"] = capo_mpa.types.iso_timestamp.deserialize_json(
+        out["update_initiation_time"] = capo_mpa.types.iso_timestamp._deserialize_json(
             data["UpdateInitiationTime"]
         )
     return out

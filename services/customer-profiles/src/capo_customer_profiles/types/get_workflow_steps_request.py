@@ -23,6 +23,6 @@ class GetWorkflowStepsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetWorkflowStepsRequest) -> dict:
+def _serialize_json(value: GetWorkflowStepsRequest) -> dict:
     out: dict = {}
     return out

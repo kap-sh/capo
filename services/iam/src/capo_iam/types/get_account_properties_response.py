@@ -18,14 +18,14 @@ class GetAccountPropertiesResponse(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> GetAccountPropertiesResponse:
+def _deserialize_query(el: Element) -> GetAccountPropertiesResponse:
     out: GetAccountPropertiesResponse = {}  # type: ignore[typeddict-item]
     child_properties = el.find("Properties")
     if child_properties is not None:
         import capo_iam.types.account_properties_map_type
 
         out["properties"] = (
-            capo_iam.types.account_properties_map_type.deserialize_query(
+            capo_iam.types.account_properties_map_type._deserialize_query(
                 child_properties
             )
         )

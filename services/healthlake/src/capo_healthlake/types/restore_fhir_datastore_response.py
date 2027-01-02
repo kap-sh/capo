@@ -25,7 +25,7 @@ class RestoreFHIRDatastoreResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> RestoreFHIRDatastoreResponse:
+def _deserialize_aws_json_1_0(data: dict) -> RestoreFHIRDatastoreResponse:
     out: RestoreFHIRDatastoreResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatastoreId") is not None:
         out["datastore_id"] = data["DatastoreId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> RestoreFHIRDatastoreResponse:
         import capo_healthlake.types.datastore_status
 
         out["datastore_status"] = (
-            capo_healthlake.types.datastore_status.deserialize_aws_json_1_0(
+            capo_healthlake.types.datastore_status._deserialize_aws_json_1_0(
                 data["DatastoreStatus"]
             )
         )

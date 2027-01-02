@@ -13,12 +13,12 @@ class GetAdministratorAccountResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAdministratorAccountResponse:
+def _deserialize_json(data: dict) -> GetAdministratorAccountResponse:
     out: GetAdministratorAccountResponse = {}  # type: ignore[typeddict-item]
     if data.get("Administrator") is not None:
         import capo_securityhub.types.invitation
 
-        out["administrator"] = capo_securityhub.types.invitation.deserialize_json(
+        out["administrator"] = capo_securityhub.types.invitation._deserialize_json(
             data["Administrator"]
         )
     return out

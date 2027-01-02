@@ -21,13 +21,13 @@ class CapacityReservationSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CapacityReservationSpecification) -> dict:
+def _serialize_json(value: CapacityReservationSpecification) -> dict:
     out: dict = {}
     if "capacity_reservation_preference" in value:
         import capo_bedrock_agentcore_control.types.capacity_reservation_preference
 
         out["capacityReservationPreference"] = (
-            capo_bedrock_agentcore_control.types.capacity_reservation_preference.serialize_json(
+            capo_bedrock_agentcore_control.types.capacity_reservation_preference._serialize_json(
                 value["capacity_reservation_preference"]
             )
         )
@@ -35,20 +35,20 @@ def serialize_json(value: CapacityReservationSpecification) -> dict:
         import capo_bedrock_agentcore_control.types.capacity_reservation_target
 
         out["capacityReservationTarget"] = (
-            capo_bedrock_agentcore_control.types.capacity_reservation_target.serialize_json(
+            capo_bedrock_agentcore_control.types.capacity_reservation_target._serialize_json(
                 value["capacity_reservation_target"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CapacityReservationSpecification:
+def _deserialize_json(data: dict) -> CapacityReservationSpecification:
     out: CapacityReservationSpecification = {}  # type: ignore[typeddict-item]
     if data.get("capacityReservationPreference") is not None:
         import capo_bedrock_agentcore_control.types.capacity_reservation_preference
 
         out["capacity_reservation_preference"] = (
-            capo_bedrock_agentcore_control.types.capacity_reservation_preference.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_reservation_preference._deserialize_json(
                 data["capacityReservationPreference"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> CapacityReservationSpecification:
         import capo_bedrock_agentcore_control.types.capacity_reservation_target
 
         out["capacity_reservation_target"] = (
-            capo_bedrock_agentcore_control.types.capacity_reservation_target.deserialize_json(
+            capo_bedrock_agentcore_control.types.capacity_reservation_target._deserialize_json(
                 data["capacityReservationTarget"]
             )
         )

@@ -31,7 +31,7 @@ class PullRequestTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PullRequestTarget:
+def _deserialize_aws_json_1_1(data: dict) -> PullRequestTarget:
     out: PullRequestTarget = {}  # type: ignore[typeddict-item]
     if data.get("repositoryName") is not None:
         out["repository_name"] = data["repositoryName"]
@@ -49,7 +49,7 @@ def deserialize_aws_json_1_1(data: dict) -> PullRequestTarget:
         import capo_codecommit.types.merge_metadata
 
         out["merge_metadata"] = (
-            capo_codecommit.types.merge_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.merge_metadata._deserialize_aws_json_1_1(
                 data["mergeMetadata"]
             )
         )

@@ -43,7 +43,7 @@ class ObdSignal(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ObdSignal) -> dict:
+def _serialize_aws_json_1_0(value: ObdSignal) -> dict:
     out: dict = {}
     out["pidResponseLength"] = value["pid_response_length"]
     out["serviceMode"] = value.get("service_mode", 0)
@@ -77,14 +77,14 @@ def serialize_aws_json_1_0(value: ObdSignal) -> dict:
         import capo_iotfleetwise.types.signal_value_type
 
         out["signalValueType"] = (
-            capo_iotfleetwise.types.signal_value_type.serialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_value_type._serialize_aws_json_1_0(
                 value["signal_value_type"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ObdSignal:
+def _deserialize_aws_json_1_0(data: dict) -> ObdSignal:
     out: ObdSignal = {}  # type: ignore[typeddict-item]
     if data.get("pidResponseLength") is not None:
         out["pid_response_length"] = data["pidResponseLength"]
@@ -126,7 +126,7 @@ def deserialize_aws_json_1_0(data: dict) -> ObdSignal:
         import capo_iotfleetwise.types.signal_value_type
 
         out["signal_value_type"] = (
-            capo_iotfleetwise.types.signal_value_type.deserialize_aws_json_1_0(
+            capo_iotfleetwise.types.signal_value_type._deserialize_aws_json_1_0(
                 data["signalValueType"]
             )
         )

@@ -43,7 +43,7 @@ class EksContainer(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EksContainer) -> dict:
+def _serialize_json(value: EksContainer) -> dict:
     out: dict = {}
     if "name" in value:
         out["name"] = value["name"]
@@ -54,16 +54,16 @@ def serialize_json(value: EksContainer) -> dict:
     if "command" in value:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.serialize_json(value["command"])
+        out["command"] = capo_batch.types.string_list._serialize_json(value["command"])
     if "args" in value:
         import capo_batch.types.string_list
 
-        out["args"] = capo_batch.types.string_list.serialize_json(value["args"])
+        out["args"] = capo_batch.types.string_list._serialize_json(value["args"])
     if "env" in value:
         import capo_batch.types.eks_container_environment_variables
 
         out["env"] = (
-            capo_batch.types.eks_container_environment_variables.serialize_json(
+            capo_batch.types.eks_container_environment_variables._serialize_json(
                 value["env"]
             )
         )
@@ -71,7 +71,7 @@ def serialize_json(value: EksContainer) -> dict:
         import capo_batch.types.eks_container_resource_requirements
 
         out["resources"] = (
-            capo_batch.types.eks_container_resource_requirements.serialize_json(
+            capo_batch.types.eks_container_resource_requirements._serialize_json(
                 value["resources"]
             )
         )
@@ -79,7 +79,7 @@ def serialize_json(value: EksContainer) -> dict:
         import capo_batch.types.eks_container_volume_mounts
 
         out["volumeMounts"] = (
-            capo_batch.types.eks_container_volume_mounts.serialize_json(
+            capo_batch.types.eks_container_volume_mounts._serialize_json(
                 value["volume_mounts"]
             )
         )
@@ -87,14 +87,14 @@ def serialize_json(value: EksContainer) -> dict:
         import capo_batch.types.eks_container_security_context
 
         out["securityContext"] = (
-            capo_batch.types.eks_container_security_context.serialize_json(
+            capo_batch.types.eks_container_security_context._serialize_json(
                 value["security_context"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EksContainer:
+def _deserialize_json(data: dict) -> EksContainer:
     out: EksContainer = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -105,16 +105,16 @@ def deserialize_json(data: dict) -> EksContainer:
     if data.get("command") is not None:
         import capo_batch.types.string_list
 
-        out["command"] = capo_batch.types.string_list.deserialize_json(data["command"])
+        out["command"] = capo_batch.types.string_list._deserialize_json(data["command"])
     if data.get("args") is not None:
         import capo_batch.types.string_list
 
-        out["args"] = capo_batch.types.string_list.deserialize_json(data["args"])
+        out["args"] = capo_batch.types.string_list._deserialize_json(data["args"])
     if data.get("env") is not None:
         import capo_batch.types.eks_container_environment_variables
 
         out["env"] = (
-            capo_batch.types.eks_container_environment_variables.deserialize_json(
+            capo_batch.types.eks_container_environment_variables._deserialize_json(
                 data["env"]
             )
         )
@@ -122,7 +122,7 @@ def deserialize_json(data: dict) -> EksContainer:
         import capo_batch.types.eks_container_resource_requirements
 
         out["resources"] = (
-            capo_batch.types.eks_container_resource_requirements.deserialize_json(
+            capo_batch.types.eks_container_resource_requirements._deserialize_json(
                 data["resources"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_json(data: dict) -> EksContainer:
         import capo_batch.types.eks_container_volume_mounts
 
         out["volume_mounts"] = (
-            capo_batch.types.eks_container_volume_mounts.deserialize_json(
+            capo_batch.types.eks_container_volume_mounts._deserialize_json(
                 data["volumeMounts"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_json(data: dict) -> EksContainer:
         import capo_batch.types.eks_container_security_context
 
         out["security_context"] = (
-            capo_batch.types.eks_container_security_context.deserialize_json(
+            capo_batch.types.eks_container_security_context._deserialize_json(
                 data["securityContext"]
             )
         )

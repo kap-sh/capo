@@ -14,13 +14,13 @@ class FirehoseDestinationConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FirehoseDestinationConfiguration) -> dict:
+def _serialize_json(value: FirehoseDestinationConfiguration) -> dict:
     out: dict = {}
     out["deliveryStreamName"] = value["delivery_stream_name"]
     return out
 
 
-def deserialize_json(data: dict) -> FirehoseDestinationConfiguration:
+def _deserialize_json(data: dict) -> FirehoseDestinationConfiguration:
     out: FirehoseDestinationConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("deliveryStreamName") is not None:
         out["delivery_stream_name"] = data["deliveryStreamName"]

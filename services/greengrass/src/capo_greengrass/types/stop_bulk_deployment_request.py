@@ -14,6 +14,6 @@ class StopBulkDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StopBulkDeploymentRequest) -> dict:
+def _serialize_json(value: StopBulkDeploymentRequest) -> dict:
     out: dict = {}
     return out

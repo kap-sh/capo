@@ -9,9 +9,9 @@ GroupProfileStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GroupProfileStatus) -> str:
+def _serialize_json(value: GroupProfileStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> GroupProfileStatus:
+def _deserialize_json(data: str) -> GroupProfileStatus:
     return cast(GroupProfileStatus, data)

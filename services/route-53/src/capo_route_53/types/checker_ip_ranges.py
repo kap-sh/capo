@@ -11,14 +11,14 @@ CheckerIpRanges: TypeAlias = list["capo_route_53.types.ip_address_cidr.IPAddress
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> CheckerIpRanges:
+def _deserialize_xml(el: Element) -> CheckerIpRanges:
     out: CheckerIpRanges = []
     for child in el.findall("member"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> CheckerIpRanges:
+def _deserialize_xml_flat(parent: Element, tag: str) -> CheckerIpRanges:
     out: CheckerIpRanges = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

@@ -17,7 +17,7 @@ class PersonDetection(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PersonDetection:
+def _deserialize_aws_json_1_1(data: dict) -> PersonDetection:
     out: PersonDetection = {}  # type: ignore[typeddict-item]
     if data.get("Timestamp") is not None:
         out["timestamp"] = data["Timestamp"]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(data: dict) -> PersonDetection:
     if data.get("Person") is not None:
         import capo_rekognition.types.person_detail
 
-        out["person"] = capo_rekognition.types.person_detail.deserialize_aws_json_1_1(
+        out["person"] = capo_rekognition.types.person_detail._deserialize_aws_json_1_1(
             data["Person"]
         )
     return out

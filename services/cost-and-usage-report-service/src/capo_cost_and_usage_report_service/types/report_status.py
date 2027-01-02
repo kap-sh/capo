@@ -21,7 +21,7 @@ class ReportStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ReportStatus) -> dict:
+def _serialize_aws_json_1_1(value: ReportStatus) -> dict:
     out: dict = {}
     if "last_delivery" in value:
         out["lastDelivery"] = value["last_delivery"]
@@ -29,14 +29,14 @@ def serialize_aws_json_1_1(value: ReportStatus) -> dict:
         import capo_cost_and_usage_report_service.types.last_status
 
         out["lastStatus"] = (
-            capo_cost_and_usage_report_service.types.last_status.serialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.last_status._serialize_aws_json_1_1(
                 value["last_status"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ReportStatus:
+def _deserialize_aws_json_1_1(data: dict) -> ReportStatus:
     out: ReportStatus = {}  # type: ignore[typeddict-item]
     if data.get("lastDelivery") is not None:
         out["last_delivery"] = data["lastDelivery"]
@@ -44,7 +44,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportStatus:
         import capo_cost_and_usage_report_service.types.last_status
 
         out["last_status"] = (
-            capo_cost_and_usage_report_service.types.last_status.deserialize_aws_json_1_1(
+            capo_cost_and_usage_report_service.types.last_status._deserialize_aws_json_1_1(
                 data["lastStatus"]
             )
         )

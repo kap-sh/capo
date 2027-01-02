@@ -11,20 +11,20 @@ PortProbeDetails: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> PortProbeDetails:
+def _deserialize_json(data: list) -> PortProbeDetails:
     import capo_guardduty.types.port_probe_detail
 
     out: PortProbeDetails = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_guardduty.types.port_probe_detail.deserialize_json(item))
+        out.append(capo_guardduty.types.port_probe_detail._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: PortProbeDetails) -> list[Any]:
+def _redact_sensitive(value: PortProbeDetails) -> list[Any]:
     import capo_guardduty.types.port_probe_detail
 
     return [
-        capo_guardduty.types.port_probe_detail.redact_sensitive(item) for item in value
+        capo_guardduty.types.port_probe_detail._redact_sensitive(item) for item in value
     ]

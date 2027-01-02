@@ -23,7 +23,7 @@ class TestParsingResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TestParsingResponse:
+def _deserialize_aws_json_1_0(data: dict) -> TestParsingResponse:
     out: TestParsingResponse = {}  # type: ignore[typeddict-item]
     if data.get("parsedFileContent") is not None:
         out["parsed_file_content"] = data["parsedFileContent"]
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_0(data: dict) -> TestParsingResponse:
         import capo_b2bi.types.parsed_split_file_contents_list
 
         out["parsed_split_file_contents"] = (
-            capo_b2bi.types.parsed_split_file_contents_list.deserialize_aws_json_1_0(
+            capo_b2bi.types.parsed_split_file_contents_list._deserialize_aws_json_1_0(
                 data["parsedSplitFileContents"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_0(data: dict) -> TestParsingResponse:
         import capo_b2bi.types.validation_messages
 
         out["validation_messages"] = (
-            capo_b2bi.types.validation_messages.deserialize_aws_json_1_0(
+            capo_b2bi.types.validation_messages._deserialize_aws_json_1_0(
                 data["validationMessages"]
             )
         )

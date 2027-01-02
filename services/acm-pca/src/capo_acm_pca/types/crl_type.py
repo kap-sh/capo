@@ -9,18 +9,18 @@ CrlType: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: CrlType) -> str:
+def _serialize_aws_json_1_1(value: CrlType) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> CrlType:
+def _deserialize_aws_json_1_1(data: str) -> CrlType:
     return cast(CrlType, data)
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: CrlType) -> str:
+def _serialize_cbor(value: CrlType) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> CrlType:
+def _deserialize_cbor(data: str) -> CrlType:
     return cast(CrlType, data)

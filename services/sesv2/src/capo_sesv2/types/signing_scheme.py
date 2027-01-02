@@ -28,7 +28,7 @@ SigningScheme: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SigningScheme) -> dict:
+def _serialize_json(value: SigningScheme) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"SigningScheme: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_json(value: SigningScheme) -> dict:
         import capo_sesv2.types.default_signing_scheme
 
         return {
-            "DefaultScheme": capo_sesv2.types.default_signing_scheme.serialize_json(
+            "DefaultScheme": capo_sesv2.types.default_signing_scheme._serialize_json(
                 value["DefaultScheme"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_json(value: SigningScheme) -> dict:
         import capo_sesv2.types.smime_signing_scheme
 
         return {
-            "SmimeScheme": capo_sesv2.types.smime_signing_scheme.serialize_json(
+            "SmimeScheme": capo_sesv2.types.smime_signing_scheme._serialize_json(
                 value["SmimeScheme"]
             )
         }
@@ -53,12 +53,12 @@ def serialize_json(value: SigningScheme) -> dict:
         raise SerializationError("SigningScheme: no variant present")
 
 
-def deserialize_json(data: dict) -> SigningScheme:
+def _deserialize_json(data: dict) -> SigningScheme:
     if data.get("DefaultScheme") is not None:
         import capo_sesv2.types.default_signing_scheme
 
         return {
-            "DefaultScheme": capo_sesv2.types.default_signing_scheme.deserialize_json(
+            "DefaultScheme": capo_sesv2.types.default_signing_scheme._deserialize_json(
                 data["DefaultScheme"]
             )
         }
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> SigningScheme:
         import capo_sesv2.types.smime_signing_scheme
 
         return {
-            "SmimeScheme": capo_sesv2.types.smime_signing_scheme.deserialize_json(
+            "SmimeScheme": capo_sesv2.types.smime_signing_scheme._deserialize_json(
                 data["SmimeScheme"]
             )
         }

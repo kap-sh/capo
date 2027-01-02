@@ -18,7 +18,7 @@ class Dimension(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> Dimension:
+def _deserialize_xml(el: Element) -> Dimension:
     out: Dimension = {}  # type: ignore[typeddict-item]
     child_name = el.find("Name")
     if child_name is not None:

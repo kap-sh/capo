@@ -31,7 +31,7 @@ class DistributionIdOwnerList(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DistributionIdOwnerList:
+def _deserialize_xml(el: Element) -> DistributionIdOwnerList:
     out: DistributionIdOwnerList = {}  # type: ignore[typeddict-item]
     child_marker = el.find("Marker")
     if child_marker is not None:
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> DistributionIdOwnerList:
         import capo_cloudfront.types.distribution_id_owner_item_list
 
         out["items"] = (
-            capo_cloudfront.types.distribution_id_owner_item_list.deserialize_xml(
+            capo_cloudfront.types.distribution_id_owner_item_list._deserialize_xml(
                 child_items
             )
         )

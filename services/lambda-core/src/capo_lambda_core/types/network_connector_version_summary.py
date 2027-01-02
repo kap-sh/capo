@@ -41,7 +41,7 @@ class NetworkConnectorVersionSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NetworkConnectorVersionSummary:
+def _deserialize_json(data: dict) -> NetworkConnectorVersionSummary:
     out: NetworkConnectorVersionSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -66,7 +66,7 @@ def deserialize_json(data: dict) -> NetworkConnectorVersionSummary:
     if data.get("State") is not None:
         import capo_lambda_core.types.network_connector_state
 
-        out["state"] = capo_lambda_core.types.network_connector_state.deserialize_json(
+        out["state"] = capo_lambda_core.types.network_connector_state._deserialize_json(
             data["State"]
         )
     else:
@@ -81,14 +81,14 @@ def deserialize_json(data: dict) -> NetworkConnectorVersionSummary:
         import capo_lambda_core.types.network_connector_state_reason_code
 
         out["state_reason_code"] = (
-            capo_lambda_core.types.network_connector_state_reason_code.deserialize_json(
+            capo_lambda_core.types.network_connector_state_reason_code._deserialize_json(
                 data["StateReasonCode"]
             )
         )
     if data.get("LastModified") is not None:
         import capo_lambda_core.types.core_timestamp
 
-        out["last_modified"] = capo_lambda_core.types.core_timestamp.deserialize_json(
+        out["last_modified"] = capo_lambda_core.types.core_timestamp._deserialize_json(
             data["LastModified"]
         )
     return out

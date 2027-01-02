@@ -47,13 +47,13 @@ class HyperParameterTuningJobConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
+def _serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
     out: dict = {}
     if "strategy" in value:
         import capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type
 
         out["Strategy"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type._serialize_aws_json_1_1(
                 value["strategy"]
             )
         )
@@ -61,7 +61,7 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
         import capo_sagemaker.types.hyper_parameter_tuning_job_strategy_config
 
         out["StrategyConfig"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_config._serialize_aws_json_1_1(
                 value["strategy_config"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
         import capo_sagemaker.types.hyper_parameter_tuning_job_objective
 
         out["HyperParameterTuningJobObjective"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_objective.serialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_objective._serialize_aws_json_1_1(
                 value["hyper_parameter_tuning_job_objective"]
             )
         )
@@ -77,7 +77,7 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
         import capo_sagemaker.types.resource_limits
 
         out["ResourceLimits"] = (
-            capo_sagemaker.types.resource_limits.serialize_aws_json_1_1(
+            capo_sagemaker.types.resource_limits._serialize_aws_json_1_1(
                 value["resource_limits"]
             )
         )
@@ -85,7 +85,7 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
         import capo_sagemaker.types.parameter_ranges
 
         out["ParameterRanges"] = (
-            capo_sagemaker.types.parameter_ranges.serialize_aws_json_1_1(
+            capo_sagemaker.types.parameter_ranges._serialize_aws_json_1_1(
                 value["parameter_ranges"]
             )
         )
@@ -93,7 +93,7 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
         import capo_sagemaker.types.training_job_early_stopping_type
 
         out["TrainingJobEarlyStoppingType"] = (
-            capo_sagemaker.types.training_job_early_stopping_type.serialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_early_stopping_type._serialize_aws_json_1_1(
                 value["training_job_early_stopping_type"]
             )
         )
@@ -101,7 +101,7 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
         import capo_sagemaker.types.tuning_job_completion_criteria
 
         out["TuningJobCompletionCriteria"] = (
-            capo_sagemaker.types.tuning_job_completion_criteria.serialize_aws_json_1_1(
+            capo_sagemaker.types.tuning_job_completion_criteria._serialize_aws_json_1_1(
                 value["tuning_job_completion_criteria"]
             )
         )
@@ -110,13 +110,13 @@ def serialize_aws_json_1_1(value: HyperParameterTuningJobConfig) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
+def _deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
     out: HyperParameterTuningJobConfig = {}  # type: ignore[typeddict-item]
     if data.get("Strategy") is not None:
         import capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type
 
         out["strategy"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_type._deserialize_aws_json_1_1(
                 data["Strategy"]
             )
         )
@@ -124,7 +124,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
         import capo_sagemaker.types.hyper_parameter_tuning_job_strategy_config
 
         out["strategy_config"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_strategy_config._deserialize_aws_json_1_1(
                 data["StrategyConfig"]
             )
         )
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
         import capo_sagemaker.types.hyper_parameter_tuning_job_objective
 
         out["hyper_parameter_tuning_job_objective"] = (
-            capo_sagemaker.types.hyper_parameter_tuning_job_objective.deserialize_aws_json_1_1(
+            capo_sagemaker.types.hyper_parameter_tuning_job_objective._deserialize_aws_json_1_1(
                 data["HyperParameterTuningJobObjective"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
         import capo_sagemaker.types.resource_limits
 
         out["resource_limits"] = (
-            capo_sagemaker.types.resource_limits.deserialize_aws_json_1_1(
+            capo_sagemaker.types.resource_limits._deserialize_aws_json_1_1(
                 data["ResourceLimits"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
         import capo_sagemaker.types.parameter_ranges
 
         out["parameter_ranges"] = (
-            capo_sagemaker.types.parameter_ranges.deserialize_aws_json_1_1(
+            capo_sagemaker.types.parameter_ranges._deserialize_aws_json_1_1(
                 data["ParameterRanges"]
             )
         )
@@ -156,7 +156,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
         import capo_sagemaker.types.training_job_early_stopping_type
 
         out["training_job_early_stopping_type"] = (
-            capo_sagemaker.types.training_job_early_stopping_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.training_job_early_stopping_type._deserialize_aws_json_1_1(
                 data["TrainingJobEarlyStoppingType"]
             )
         )
@@ -164,7 +164,7 @@ def deserialize_aws_json_1_1(data: dict) -> HyperParameterTuningJobConfig:
         import capo_sagemaker.types.tuning_job_completion_criteria
 
         out["tuning_job_completion_criteria"] = (
-            capo_sagemaker.types.tuning_job_completion_criteria.deserialize_aws_json_1_1(
+            capo_sagemaker.types.tuning_job_completion_criteria._deserialize_aws_json_1_1(
                 data["TuningJobCompletionCriteria"]
             )
         )

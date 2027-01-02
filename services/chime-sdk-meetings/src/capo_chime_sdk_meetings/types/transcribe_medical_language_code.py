@@ -6,5 +6,5 @@ TranscribeMedicalLanguageCode: TypeAlias = Literal["en-US",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TranscribeMedicalLanguageCode) -> str:
+def _serialize_json(value: TranscribeMedicalLanguageCode) -> str:
     return value

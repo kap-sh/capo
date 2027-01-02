@@ -26,13 +26,13 @@ class InlineGroundTruth(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InlineGroundTruth) -> dict:
+def _serialize_json(value: InlineGroundTruth) -> dict:
     out: dict = {}
     if "assertions" in value:
         import capo_bedrock_agentcore.types.evaluation_content_list
 
         out["assertions"] = (
-            capo_bedrock_agentcore.types.evaluation_content_list.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_content_list._serialize_json(
                 value["assertions"]
             )
         )
@@ -40,7 +40,7 @@ def serialize_json(value: InlineGroundTruth) -> dict:
         import capo_bedrock_agentcore.types.evaluation_expected_trajectory
 
         out["expectedTrajectory"] = (
-            capo_bedrock_agentcore.types.evaluation_expected_trajectory.serialize_json(
+            capo_bedrock_agentcore.types.evaluation_expected_trajectory._serialize_json(
                 value["expected_trajectory"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: InlineGroundTruth) -> dict:
         import capo_bedrock_agentcore.types.ground_truth_turn_list
 
         out["turns"] = (
-            capo_bedrock_agentcore.types.ground_truth_turn_list.serialize_json(
+            capo_bedrock_agentcore.types.ground_truth_turn_list._serialize_json(
                 value["turns"]
             )
         )

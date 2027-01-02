@@ -39,35 +39,35 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InsufficientPermissionsException":
-            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException.from_aws_json_1_1(
+            raise capo_config_service.errors.insufficient_permissions_exception.InsufficientPermissionsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "MaxNumberOfOrganizationConformancePacksExceededException":
-            raise capo_config_service.errors.max_number_of_organization_conformance_packs_exceeded_exception.MaxNumberOfOrganizationConformancePacksExceededException.from_aws_json_1_1(
+            raise capo_config_service.errors.max_number_of_organization_conformance_packs_exceeded_exception.MaxNumberOfOrganizationConformancePacksExceededException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoAvailableOrganizationException":
-            raise capo_config_service.errors.no_available_organization_exception.NoAvailableOrganizationException.from_aws_json_1_1(
+            raise capo_config_service.errors.no_available_organization_exception.NoAvailableOrganizationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationAccessDeniedException":
-            raise capo_config_service.errors.organization_access_denied_exception.OrganizationAccessDeniedException.from_aws_json_1_1(
+            raise capo_config_service.errors.organization_access_denied_exception.OrganizationAccessDeniedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationAllFeaturesNotEnabledException":
-            raise capo_config_service.errors.organization_all_features_not_enabled_exception.OrganizationAllFeaturesNotEnabledException.from_aws_json_1_1(
+            raise capo_config_service.errors.organization_all_features_not_enabled_exception.OrganizationAllFeaturesNotEnabledException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OrganizationConformancePackTemplateValidationException":
-            raise capo_config_service.errors.organization_conformance_pack_template_validation_exception.OrganizationConformancePackTemplateValidationException.from_aws_json_1_1(
+            raise capo_config_service.errors.organization_conformance_pack_template_validation_exception.OrganizationConformancePackTemplateValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ResourceInUseException":
-            raise capo_config_service.errors.resource_in_use_exception.ResourceInUseException.from_aws_json_1_1(
+            raise capo_config_service.errors.resource_in_use_exception.ResourceInUseException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "ValidationException":
-            raise capo_config_service.errors.validation_exception.ValidationException.from_aws_json_1_1(
+            raise capo_config_service.errors.validation_exception.ValidationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -77,7 +77,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_organization_conformance_pack_response.PutOrganizationConformancePackResponse:
-    out: capo_config_service.types.put_organization_conformance_pack_response.PutOrganizationConformancePackResponse = capo_config_service.types.put_organization_conformance_pack_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.put_organization_conformance_pack_response.PutOrganizationConformancePackResponse = capo_config_service.types.put_organization_conformance_pack_response._deserialize_aws_json_1_1(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -86,7 +86,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_config_service.types.put_organization_conformance_pack_response.PutOrganizationConformancePackResponse:
-    out: capo_config_service.types.put_organization_conformance_pack_response.PutOrganizationConformancePackResponse = capo_config_service.types.put_organization_conformance_pack_response.deserialize_aws_json_1_1(
+    out: capo_config_service.types.put_organization_conformance_pack_response.PutOrganizationConformancePackResponse = capo_config_service.types.put_organization_conformance_pack_response._deserialize_aws_json_1_1(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -137,7 +137,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "StarlingDoveService.PutOrganizationConformancePack"
     body: bytes | None = json.dumps(
-        capo_config_service.types.put_organization_conformance_pack_request.serialize_aws_json_1_1(
+        capo_config_service.types.put_organization_conformance_pack_request._serialize_aws_json_1_1(
             input_
         ),
         allow_nan=False,

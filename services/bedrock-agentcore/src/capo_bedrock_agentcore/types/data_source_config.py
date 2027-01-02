@@ -30,7 +30,7 @@ DataSourceConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DataSourceConfig) -> dict:
+def _serialize_json(value: DataSourceConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"DataSourceConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -39,7 +39,7 @@ def serialize_json(value: DataSourceConfig) -> dict:
         import capo_bedrock_agentcore.types.cloud_watch_logs_source
 
         return {
-            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source.serialize_json(
+            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source._serialize_json(
                 value["cloudWatchLogs"]
             )
         }
@@ -47,7 +47,7 @@ def serialize_json(value: DataSourceConfig) -> dict:
         import capo_bedrock_agentcore.types.online_evaluation_config_source
 
         return {
-            "onlineEvaluationConfigSource": capo_bedrock_agentcore.types.online_evaluation_config_source.serialize_json(
+            "onlineEvaluationConfigSource": capo_bedrock_agentcore.types.online_evaluation_config_source._serialize_json(
                 value["onlineEvaluationConfigSource"]
             )
         }
@@ -55,12 +55,12 @@ def serialize_json(value: DataSourceConfig) -> dict:
         raise SerializationError("DataSourceConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> DataSourceConfig:
+def _deserialize_json(data: dict) -> DataSourceConfig:
     if data.get("cloudWatchLogs") is not None:
         import capo_bedrock_agentcore.types.cloud_watch_logs_source
 
         return {
-            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source.deserialize_json(
+            "cloudWatchLogs": capo_bedrock_agentcore.types.cloud_watch_logs_source._deserialize_json(
                 data["cloudWatchLogs"]
             )
         }
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> DataSourceConfig:
         import capo_bedrock_agentcore.types.online_evaluation_config_source
 
         return {
-            "onlineEvaluationConfigSource": capo_bedrock_agentcore.types.online_evaluation_config_source.deserialize_json(
+            "onlineEvaluationConfigSource": capo_bedrock_agentcore.types.online_evaluation_config_source._deserialize_json(
                 data["onlineEvaluationConfigSource"]
             )
         }

@@ -83,7 +83,7 @@ class ProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateProfile")
         )
         input_: capo_transfer.types.create_profile_request.CreateProfileRequest = {
@@ -136,7 +136,7 @@ class ProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeProfile")
         )
         input_: capo_transfer.types.describe_profile_request.DescribeProfileRequest = {
@@ -189,7 +189,7 @@ class ProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_transfer.types.update_profile_request.UpdateProfileRequest = {
@@ -237,7 +237,7 @@ class ProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_transfer.types.delete_profile_request.DeleteProfileRequest = {
@@ -290,7 +290,7 @@ class ProfileResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_transfer.types.list_profiles_request.ListProfilesRequest = {}
@@ -357,7 +357,7 @@ class AsyncProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateProfile")
         )
         input_: capo_transfer.types.create_profile_request.CreateProfileRequest = {
@@ -411,7 +411,7 @@ class AsyncProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DescribeProfile")
         )
         input_: capo_transfer.types.describe_profile_request.DescribeProfileRequest = {
@@ -465,7 +465,7 @@ class AsyncProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateProfile")
         )
         input_: capo_transfer.types.update_profile_request.UpdateProfileRequest = {
@@ -514,7 +514,7 @@ class AsyncProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteProfile")
         )
         input_: capo_transfer.types.delete_profile_request.DeleteProfileRequest = {
@@ -568,7 +568,7 @@ class AsyncProfileResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListProfiles")
         )
         input_: capo_transfer.types.list_profiles_request.ListProfilesRequest = {}

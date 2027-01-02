@@ -14,7 +14,7 @@ class StartFileTransferResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartFileTransferResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartFileTransferResponse:
     out: StartFileTransferResponse = {}  # type: ignore[typeddict-item]
     if data.get("TransferId") is not None:
         out["transfer_id"] = data["TransferId"]

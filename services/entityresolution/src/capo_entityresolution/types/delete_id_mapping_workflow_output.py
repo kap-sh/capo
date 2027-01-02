@@ -9,7 +9,7 @@ class DeleteIdMappingWorkflowOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DeleteIdMappingWorkflowOutput:
+def _deserialize_json(data: dict) -> DeleteIdMappingWorkflowOutput:
     out: DeleteIdMappingWorkflowOutput = {}  # type: ignore[typeddict-item]
     if data.get("message") is not None:
         out["message"] = data["message"]

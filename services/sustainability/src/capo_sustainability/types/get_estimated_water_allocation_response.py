@@ -17,13 +17,13 @@ class GetEstimatedWaterAllocationResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetEstimatedWaterAllocationResponse:
+def _deserialize_json(data: dict) -> GetEstimatedWaterAllocationResponse:
     out: GetEstimatedWaterAllocationResponse = {}  # type: ignore[typeddict-item]
     if data.get("Results") is not None:
         import capo_sustainability.types.estimated_water_allocation_list
 
         out["results"] = (
-            capo_sustainability.types.estimated_water_allocation_list.deserialize_json(
+            capo_sustainability.types.estimated_water_allocation_list._deserialize_json(
                 data["Results"]
             )
         )

@@ -45,7 +45,7 @@ class ActiveVpnTunnelStatus(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ActiveVpnTunnelStatus:
+def _deserialize_ec2_query(el: Element) -> ActiveVpnTunnelStatus:
     out: ActiveVpnTunnelStatus = {}  # type: ignore[typeddict-item]
     child_phase1_encryption_algorithm = el.find("phase1EncryptionAlgorithm")
     if child_phase1_encryption_algorithm is not None:
@@ -81,7 +81,7 @@ def deserialize_ec2_query(el: Element) -> ActiveVpnTunnelStatus:
         import capo_ec2.types.vpn_tunnel_provisioning_status
 
         out["provisioning_status"] = (
-            capo_ec2.types.vpn_tunnel_provisioning_status.deserialize_ec2_query(
+            capo_ec2.types.vpn_tunnel_provisioning_status._deserialize_ec2_query(
                 child_provisioning_status
             )
         )
@@ -95,7 +95,7 @@ def deserialize_ec2_query(el: Element) -> ActiveVpnTunnelStatus:
         import capo_ec2.types.active_additional_key_exchanges_list
 
         out["phase1_additional_key_exchanges"] = (
-            capo_ec2.types.active_additional_key_exchanges_list.deserialize_ec2_query(
+            capo_ec2.types.active_additional_key_exchanges_list._deserialize_ec2_query(
                 child_phase1_additional_key_exchanges
             )
         )
@@ -104,7 +104,7 @@ def deserialize_ec2_query(el: Element) -> ActiveVpnTunnelStatus:
         import capo_ec2.types.active_additional_key_exchanges_list
 
         out["phase2_additional_key_exchanges"] = (
-            capo_ec2.types.active_additional_key_exchanges_list.deserialize_ec2_query(
+            capo_ec2.types.active_additional_key_exchanges_list._deserialize_ec2_query(
                 child_phase2_additional_key_exchanges
             )
         )

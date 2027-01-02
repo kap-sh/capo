@@ -23,7 +23,7 @@ class TypeDistribution(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TypeDistribution:
+def _deserialize_json(data: dict) -> TypeDistribution:
     out: TypeDistribution = {}  # type: ignore[typeddict-item]
     if data.get("findingType") is not None:
         out["finding_type"] = data["findingType"]

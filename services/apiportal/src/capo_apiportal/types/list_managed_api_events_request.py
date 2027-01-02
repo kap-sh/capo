@@ -28,6 +28,6 @@ class ListManagedApiEventsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListManagedApiEventsRequest) -> dict:
+def _serialize_json(value: ListManagedApiEventsRequest) -> dict:
     out: dict = {}
     return out

@@ -23,14 +23,14 @@ class RollbackConfiguration(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: RollbackConfiguration, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "rollback_triggers" in value:
         import capo_cloudformation.types.rollback_triggers
 
-        capo_cloudformation.types.rollback_triggers.serialize_query(
+        capo_cloudformation.types.rollback_triggers._serialize_query(
             value["rollback_triggers"], pairs, f"{key_prefix}RollbackTriggers"
         )
     if "monitoring_time_in_minutes" in value:
@@ -42,14 +42,14 @@ def serialize_query(
         )
 
 
-def deserialize_query(el: Element) -> RollbackConfiguration:
+def _deserialize_query(el: Element) -> RollbackConfiguration:
     out: RollbackConfiguration = {}  # type: ignore[typeddict-item]
     child_rollback_triggers = el.find("RollbackTriggers")
     if child_rollback_triggers is not None:
         import capo_cloudformation.types.rollback_triggers
 
         out["rollback_triggers"] = (
-            capo_cloudformation.types.rollback_triggers.deserialize_query(
+            capo_cloudformation.types.rollback_triggers._deserialize_query(
                 child_rollback_triggers
             )
         )

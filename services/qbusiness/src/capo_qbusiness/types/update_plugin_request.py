@@ -36,21 +36,21 @@ class UpdatePluginRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePluginRequest) -> dict:
+def _serialize_json(value: UpdatePluginRequest) -> dict:
     out: dict = {}
     if "display_name" in value:
         out["displayName"] = value["display_name"]
     if "state" in value:
         import capo_qbusiness.types.plugin_state
 
-        out["state"] = capo_qbusiness.types.plugin_state.serialize_json(value["state"])
+        out["state"] = capo_qbusiness.types.plugin_state._serialize_json(value["state"])
     if "server_url" in value:
         out["serverUrl"] = value["server_url"]
     if "custom_plugin_configuration" in value:
         import capo_qbusiness.types.custom_plugin_configuration
 
         out["customPluginConfiguration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.serialize_json(
+            capo_qbusiness.types.custom_plugin_configuration._serialize_json(
                 value["custom_plugin_configuration"]
             )
         )
@@ -58,20 +58,20 @@ def serialize_json(value: UpdatePluginRequest) -> dict:
         import capo_qbusiness.types.plugin_auth_configuration
 
         out["authConfiguration"] = (
-            capo_qbusiness.types.plugin_auth_configuration.serialize_json(
+            capo_qbusiness.types.plugin_auth_configuration._serialize_json(
                 value["auth_configuration"]
             )
         )
     return out
 
 
-def redact_sensitive(value: UpdatePluginRequest) -> dict[str, Any]:
+def _redact_sensitive(value: UpdatePluginRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "custom_plugin_configuration" in value:
         import capo_qbusiness.types.custom_plugin_configuration
 
         out["custom_plugin_configuration"] = (
-            capo_qbusiness.types.custom_plugin_configuration.redact_sensitive(
+            capo_qbusiness.types.custom_plugin_configuration._redact_sensitive(
                 value["custom_plugin_configuration"]
             )
         )

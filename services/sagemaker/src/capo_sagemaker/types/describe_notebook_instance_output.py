@@ -108,7 +108,7 @@ class DescribeNotebookInstanceOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
     out: DescribeNotebookInstanceOutput = {}  # type: ignore[typeddict-item]
     if data.get("NotebookInstanceArn") is not None:
         out["notebook_instance_arn"] = data["NotebookInstanceArn"]
@@ -118,7 +118,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.notebook_instance_status
 
         out["notebook_instance_status"] = (
-            capo_sagemaker.types.notebook_instance_status.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_status._deserialize_aws_json_1_1(
                 data["NotebookInstanceStatus"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.instance_type
 
         out["instance_type"] = (
-            capo_sagemaker.types.instance_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_type._deserialize_aws_json_1_1(
                 data["InstanceType"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.ip_address_type
 
         out["ip_address_type"] = (
-            capo_sagemaker.types.ip_address_type.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ip_address_type._deserialize_aws_json_1_1(
                 data["IpAddressType"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.security_group_ids
 
         out["security_groups"] = (
-            capo_sagemaker.types.security_group_ids.deserialize_aws_json_1_1(
+            capo_sagemaker.types.security_group_ids._deserialize_aws_json_1_1(
                 data["SecurityGroups"]
             )
         )
@@ -162,7 +162,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.last_modified_time
 
         out["last_modified_time"] = (
-            capo_sagemaker.types.last_modified_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.last_modified_time._deserialize_aws_json_1_1(
                 data["LastModifiedTime"]
             )
         )
@@ -170,7 +170,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.creation_time
 
         out["creation_time"] = (
-            capo_sagemaker.types.creation_time.deserialize_aws_json_1_1(
+            capo_sagemaker.types.creation_time._deserialize_aws_json_1_1(
                 data["CreationTime"]
             )
         )
@@ -182,7 +182,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.direct_internet_access
 
         out["direct_internet_access"] = (
-            capo_sagemaker.types.direct_internet_access.deserialize_aws_json_1_1(
+            capo_sagemaker.types.direct_internet_access._deserialize_aws_json_1_1(
                 data["DirectInternetAccess"]
             )
         )
@@ -192,7 +192,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.notebook_instance_accelerator_types
 
         out["accelerator_types"] = (
-            capo_sagemaker.types.notebook_instance_accelerator_types.deserialize_aws_json_1_1(
+            capo_sagemaker.types.notebook_instance_accelerator_types._deserialize_aws_json_1_1(
                 data["AcceleratorTypes"]
             )
         )
@@ -202,14 +202,14 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.additional_code_repository_names_or_urls
 
         out["additional_code_repositories"] = (
-            capo_sagemaker.types.additional_code_repository_names_or_urls.deserialize_aws_json_1_1(
+            capo_sagemaker.types.additional_code_repository_names_or_urls._deserialize_aws_json_1_1(
                 data["AdditionalCodeRepositories"]
             )
         )
     if data.get("RootAccess") is not None:
         import capo_sagemaker.types.root_access
 
-        out["root_access"] = capo_sagemaker.types.root_access.deserialize_aws_json_1_1(
+        out["root_access"] = capo_sagemaker.types.root_access._deserialize_aws_json_1_1(
             data["RootAccess"]
         )
     if data.get("PlatformIdentifier") is not None:
@@ -218,7 +218,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeNotebookInstanceOutput:
         import capo_sagemaker.types.instance_metadata_service_configuration
 
         out["instance_metadata_service_configuration"] = (
-            capo_sagemaker.types.instance_metadata_service_configuration.deserialize_aws_json_1_1(
+            capo_sagemaker.types.instance_metadata_service_configuration._deserialize_aws_json_1_1(
                 data["InstanceMetadataServiceConfiguration"]
             )
         )

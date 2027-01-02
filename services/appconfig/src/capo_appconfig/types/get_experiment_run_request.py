@@ -19,6 +19,6 @@ class GetExperimentRunRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetExperimentRunRequest) -> dict:
+def _serialize_json(value: GetExperimentRunRequest) -> dict:
     out: dict = {}
     return out

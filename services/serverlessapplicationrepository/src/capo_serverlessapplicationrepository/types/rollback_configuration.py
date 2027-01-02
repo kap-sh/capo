@@ -21,7 +21,7 @@ class RollbackConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RollbackConfiguration) -> dict:
+def _serialize_json(value: RollbackConfiguration) -> dict:
     out: dict = {}
     if "monitoring_time_in_minutes" in value:
         out["monitoringTimeInMinutes"] = value["monitoring_time_in_minutes"]
@@ -29,7 +29,7 @@ def serialize_json(value: RollbackConfiguration) -> dict:
         import capo_serverlessapplicationrepository.types.__list_of_rollback_trigger
 
         out["rollbackTriggers"] = (
-            capo_serverlessapplicationrepository.types.__list_of_rollback_trigger.serialize_json(
+            capo_serverlessapplicationrepository.types.__list_of_rollback_trigger._serialize_json(
                 value["rollback_triggers"]
             )
         )

@@ -27,7 +27,7 @@ class DeletedObject(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> DeletedObject:
+def _deserialize_xml(el: Element) -> DeletedObject:
     out: DeletedObject = {}  # type: ignore[typeddict-item]
     child_key = el.find("Key")
     if child_key is not None:

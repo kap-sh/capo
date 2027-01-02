@@ -35,21 +35,21 @@ class BranchBackend(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BranchBackend:
+def _deserialize_json(data: dict) -> BranchBackend:
     out: BranchBackend = {}  # type: ignore[typeddict-item]
     if data.get("Url") is not None:
         out["url"] = data["Url"]
     if data.get("Status") is not None:
         import capo_amplifygen3.types.branch_status
 
-        out["status"] = capo_amplifygen3.types.branch_status.deserialize_json(
+        out["status"] = capo_amplifygen3.types.branch_status._deserialize_json(
             data["Status"]
         )
     if data.get("DatabaseConfig") is not None:
         import capo_amplifygen3.types.branch_database_configuration
 
         out["database_config"] = (
-            capo_amplifygen3.types.branch_database_configuration.deserialize_json(
+            capo_amplifygen3.types.branch_database_configuration._deserialize_json(
                 data["DatabaseConfig"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> BranchBackend:
         import capo_amplifygen3.types.branch_database_usage
 
         out["database_usage"] = (
-            capo_amplifygen3.types.branch_database_usage.deserialize_json(
+            capo_amplifygen3.types.branch_database_usage._deserialize_json(
                 data["DatabaseUsage"]
             )
         )
@@ -67,7 +67,7 @@ def deserialize_json(data: dict) -> BranchBackend:
         import capo_amplifygen3.types.branch_database_connection
 
         out["database_connection"] = (
-            capo_amplifygen3.types.branch_database_connection.deserialize_json(
+            capo_amplifygen3.types.branch_database_connection._deserialize_json(
                 data["DatabaseConnection"]
             )
         )

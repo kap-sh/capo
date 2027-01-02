@@ -50,13 +50,13 @@ class CreateVpcLinkResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateVpcLinkResponse:
+def _deserialize_json(data: dict) -> CreateVpcLinkResponse:
     out: CreateVpcLinkResponse = {}  # type: ignore[typeddict-item]
     if data.get("createdDate") is not None:
         import capo_apigatewayv2.types.__timestamp_iso8601
 
         out["created_date"] = (
-            capo_apigatewayv2.types.__timestamp_iso8601.deserialize_json(
+            capo_apigatewayv2.types.__timestamp_iso8601._deserialize_json(
                 data["createdDate"]
             )
         )
@@ -66,27 +66,27 @@ def deserialize_json(data: dict) -> CreateVpcLinkResponse:
         import capo_apigatewayv2.types.security_group_id_list
 
         out["security_group_ids"] = (
-            capo_apigatewayv2.types.security_group_id_list.deserialize_json(
+            capo_apigatewayv2.types.security_group_id_list._deserialize_json(
                 data["securityGroupIds"]
             )
         )
     if data.get("subnetIds") is not None:
         import capo_apigatewayv2.types.subnet_id_list
 
-        out["subnet_ids"] = capo_apigatewayv2.types.subnet_id_list.deserialize_json(
+        out["subnet_ids"] = capo_apigatewayv2.types.subnet_id_list._deserialize_json(
             data["subnetIds"]
         )
     if data.get("tags") is not None:
         import capo_apigatewayv2.types.tags
 
-        out["tags"] = capo_apigatewayv2.types.tags.deserialize_json(data["tags"])
+        out["tags"] = capo_apigatewayv2.types.tags._deserialize_json(data["tags"])
     if data.get("vpcLinkId") is not None:
         out["vpc_link_id"] = data["vpcLinkId"]
     if data.get("vpcLinkStatus") is not None:
         import capo_apigatewayv2.types.vpc_link_status
 
         out["vpc_link_status"] = (
-            capo_apigatewayv2.types.vpc_link_status.deserialize_json(
+            capo_apigatewayv2.types.vpc_link_status._deserialize_json(
                 data["vpcLinkStatus"]
             )
         )
@@ -96,7 +96,7 @@ def deserialize_json(data: dict) -> CreateVpcLinkResponse:
         import capo_apigatewayv2.types.vpc_link_version
 
         out["vpc_link_version"] = (
-            capo_apigatewayv2.types.vpc_link_version.deserialize_json(
+            capo_apigatewayv2.types.vpc_link_version._deserialize_json(
                 data["vpcLinkVersion"]
             )
         )

@@ -23,11 +23,11 @@ class EvaluateCodeRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluateCodeRequest) -> dict:
+def _serialize_json(value: EvaluateCodeRequest) -> dict:
     out: dict = {}
     import capo_appsync.types.app_sync_runtime
 
-    out["runtime"] = capo_appsync.types.app_sync_runtime.serialize_json(
+    out["runtime"] = capo_appsync.types.app_sync_runtime._serialize_json(
         value["runtime"]
     )
     out["code"] = value["code"]

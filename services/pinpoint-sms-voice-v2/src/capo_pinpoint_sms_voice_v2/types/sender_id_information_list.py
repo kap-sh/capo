@@ -11,7 +11,7 @@ SenderIdInformationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> SenderIdInformationList:
+def _deserialize_aws_json_1_0(data: list) -> SenderIdInformationList:
     import capo_pinpoint_sms_voice_v2.types.sender_id_information
 
     out: SenderIdInformationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> SenderIdInformationList:
         if item is None:
             continue
         out.append(
-            capo_pinpoint_sms_voice_v2.types.sender_id_information.deserialize_aws_json_1_0(
+            capo_pinpoint_sms_voice_v2.types.sender_id_information._deserialize_aws_json_1_0(
                 item
             )
         )

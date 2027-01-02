@@ -32,7 +32,7 @@ class OriginationRoute(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: OriginationRoute) -> dict:
+def _serialize_json(value: OriginationRoute) -> dict:
     out: dict = {}
     if "host" in value:
         out["Host"] = value["host"]
@@ -42,7 +42,7 @@ def serialize_json(value: OriginationRoute) -> dict:
         import capo_chime_sdk_voice.types.origination_route_protocol
 
         out["Protocol"] = (
-            capo_chime_sdk_voice.types.origination_route_protocol.serialize_json(
+            capo_chime_sdk_voice.types.origination_route_protocol._serialize_json(
                 value["protocol"]
             )
         )
@@ -53,7 +53,7 @@ def serialize_json(value: OriginationRoute) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> OriginationRoute:
+def _deserialize_json(data: dict) -> OriginationRoute:
     out: OriginationRoute = {}  # type: ignore[typeddict-item]
     if data.get("Host") is not None:
         out["host"] = data["Host"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> OriginationRoute:
         import capo_chime_sdk_voice.types.origination_route_protocol
 
         out["protocol"] = (
-            capo_chime_sdk_voice.types.origination_route_protocol.deserialize_json(
+            capo_chime_sdk_voice.types.origination_route_protocol._deserialize_json(
                 data["Protocol"]
             )
         )

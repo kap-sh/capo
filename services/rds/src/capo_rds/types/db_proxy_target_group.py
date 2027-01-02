@@ -35,7 +35,7 @@ class DBProxyTargetGroup(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBProxyTargetGroup:
+def _deserialize_query(el: Element) -> DBProxyTargetGroup:
     out: DBProxyTargetGroup = {}  # type: ignore[typeddict-item]
     child_db_proxy_name = el.find("DBProxyName")
     if child_db_proxy_name is not None:
@@ -57,7 +57,7 @@ def deserialize_query(el: Element) -> DBProxyTargetGroup:
         import capo_rds.types.connection_pool_configuration_info
 
         out["connection_pool_config"] = (
-            capo_rds.types.connection_pool_configuration_info.deserialize_query(
+            capo_rds.types.connection_pool_configuration_info._deserialize_query(
                 child_connection_pool_config
             )
         )
@@ -65,26 +65,26 @@ def deserialize_query(el: Element) -> DBProxyTargetGroup:
     if child_created_date is not None:
         import capo_rds.types.t_stamp
 
-        out["created_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["created_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_created_date
         )
     child_updated_date = el.find("UpdatedDate")
     if child_updated_date is not None:
         import capo_rds.types.t_stamp
 
-        out["updated_date"] = capo_rds.types.t_stamp.deserialize_query(
+        out["updated_date"] = capo_rds.types.t_stamp._deserialize_query(
             child_updated_date
         )
     return out
 
 
-def redact_sensitive(value: DBProxyTargetGroup) -> dict[str, Any]:
+def _redact_sensitive(value: DBProxyTargetGroup) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "connection_pool_config" in value:
         import capo_rds.types.connection_pool_configuration_info
 
         out["connection_pool_config"] = (
-            capo_rds.types.connection_pool_configuration_info.redact_sensitive(
+            capo_rds.types.connection_pool_configuration_info._redact_sensitive(
                 value["connection_pool_config"]
             )
         )

@@ -115,7 +115,7 @@ class Transformer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTransformer")
         )
         input_: capo_b2bi.types.create_transformer_request.CreateTransformerRequest = {
@@ -190,7 +190,7 @@ class Transformer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTransformer")
         )
         input_: capo_b2bi.types.get_transformer_request.GetTransformerRequest = {
@@ -274,7 +274,7 @@ class Transformer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTransformer")
         )
         input_: capo_b2bi.types.update_transformer_request.UpdateTransformerRequest = {
@@ -347,7 +347,7 @@ class Transformer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTransformer")
         )
         input_: capo_b2bi.types.delete_transformer_request.DeleteTransformerRequest = {
@@ -402,7 +402,7 @@ class Transformer:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTransformers")
         )
         input_: capo_b2bi.types.list_transformers_request.ListTransformersRequest = {}
@@ -494,7 +494,7 @@ class AsyncTransformer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("CreateTransformer")
         )
         input_: capo_b2bi.types.create_transformer_request.CreateTransformerRequest = {
@@ -570,7 +570,7 @@ class AsyncTransformer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("GetTransformer")
         )
         input_: capo_b2bi.types.get_transformer_request.GetTransformerRequest = {
@@ -655,7 +655,7 @@ class AsyncTransformer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("UpdateTransformer")
         )
         input_: capo_b2bi.types.update_transformer_request.UpdateTransformerRequest = {
@@ -729,7 +729,7 @@ class AsyncTransformer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteTransformer")
         )
         input_: capo_b2bi.types.delete_transformer_request.DeleteTransformerRequest = {
@@ -785,7 +785,7 @@ class AsyncTransformer:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTransformers")
         )
         input_: capo_b2bi.types.list_transformers_request.ListTransformersRequest = {}

@@ -13,19 +13,19 @@ TelemetryConfigurationState: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: TelemetryConfigurationState) -> dict:
+def _serialize_json(input_to_serialize: TelemetryConfigurationState) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_observabilityadmin.types.telemetry_state
         import capo_observabilityadmin.types.telemetry_type
 
-        out[capo_observabilityadmin.types.telemetry_type.serialize_json(key)] = (
-            capo_observabilityadmin.types.telemetry_state.serialize_json(value)
+        out[capo_observabilityadmin.types.telemetry_type._serialize_json(key)] = (
+            capo_observabilityadmin.types.telemetry_state._serialize_json(value)
         )
     return out
 
 
-def deserialize_json(data: dict) -> TelemetryConfigurationState:
+def _deserialize_json(data: dict) -> TelemetryConfigurationState:
     out: TelemetryConfigurationState = {}
     for key, value in data.items():
         import capo_observabilityadmin.types.telemetry_type
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> TelemetryConfigurationState:
             continue
         import capo_observabilityadmin.types.telemetry_state
 
-        out[capo_observabilityadmin.types.telemetry_type.deserialize_json(key)] = (
-            capo_observabilityadmin.types.telemetry_state.deserialize_json(value)
+        out[capo_observabilityadmin.types.telemetry_type._deserialize_json(key)] = (
+            capo_observabilityadmin.types.telemetry_state._deserialize_json(value)
         )
     return out

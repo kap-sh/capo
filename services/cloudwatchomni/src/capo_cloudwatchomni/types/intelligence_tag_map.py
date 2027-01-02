@@ -6,7 +6,7 @@ IntelligenceTagMap: TypeAlias = dict["str", "str"]
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IntelligenceTagMap:
+def _deserialize_cbor(data: dict) -> IntelligenceTagMap:
     out: IntelligenceTagMap = {}
     for key, value in data.items():
         if value is None:

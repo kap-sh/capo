@@ -9,5 +9,5 @@ QueryTypes: TypeAlias = list["capo_sagemaker.types.string40.String40"]
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryTypes) -> list:
+def _serialize_aws_json_1_1(value: QueryTypes) -> list:
     return list(value)

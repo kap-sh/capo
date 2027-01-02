@@ -24,13 +24,13 @@ class Transition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Transition) -> dict:
+def _serialize_json(value: Transition) -> dict:
     out: dict = {}
     if "duration_millis" in value:
         out["DurationMillis"] = value["duration_millis"]
     import capo_mediatailor.types.relative_position
 
-    out["RelativePosition"] = capo_mediatailor.types.relative_position.serialize_json(
+    out["RelativePosition"] = capo_mediatailor.types.relative_position._serialize_json(
         value["relative_position"]
     )
     if "relative_program" in value:

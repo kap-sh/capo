@@ -14,7 +14,7 @@ class DeleteCertificateRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteCertificateRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteCertificateRequest) -> dict:
     out: dict = {}
     out["certificateName"] = value["certificate_name"]
     return out

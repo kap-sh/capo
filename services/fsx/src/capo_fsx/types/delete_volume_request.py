@@ -28,7 +28,7 @@ class DeleteVolumeRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteVolumeRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteVolumeRequest) -> dict:
     out: dict = {}
     if "client_request_token" in value:
         out["ClientRequestToken"] = value["client_request_token"]
@@ -38,7 +38,7 @@ def serialize_aws_json_1_1(value: DeleteVolumeRequest) -> dict:
         import capo_fsx.types.delete_volume_ontap_configuration
 
         out["OntapConfiguration"] = (
-            capo_fsx.types.delete_volume_ontap_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.delete_volume_ontap_configuration._serialize_aws_json_1_1(
                 value["ontap_configuration"]
             )
         )
@@ -46,7 +46,7 @@ def serialize_aws_json_1_1(value: DeleteVolumeRequest) -> dict:
         import capo_fsx.types.delete_volume_open_zfs_configuration
 
         out["OpenZFSConfiguration"] = (
-            capo_fsx.types.delete_volume_open_zfs_configuration.serialize_aws_json_1_1(
+            capo_fsx.types.delete_volume_open_zfs_configuration._serialize_aws_json_1_1(
                 value["open_zfs_configuration"]
             )
         )

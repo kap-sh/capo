@@ -18,9 +18,9 @@ VirtualEdgeNetworkGatewayState: TypeAlias = Literal[
 
 
 # --- ec2Query ser/de ---
-def from_ec2_query_text(text: str) -> VirtualEdgeNetworkGatewayState:
+def _from_ec2_query_text(text: str) -> VirtualEdgeNetworkGatewayState:
     return cast(VirtualEdgeNetworkGatewayState, text)
 
 
-def deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayState:
-    return from_ec2_query_text(el.text or "")
+def _deserialize_ec2_query(el: Element) -> VirtualEdgeNetworkGatewayState:
+    return _from_ec2_query_text(el.text or "")

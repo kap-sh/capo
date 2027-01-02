@@ -14,7 +14,7 @@ class CreateProcurementPortalPreferenceResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> CreateProcurementPortalPreferenceResponse:
+def _deserialize_aws_json_1_0(data: dict) -> CreateProcurementPortalPreferenceResponse:
     out: CreateProcurementPortalPreferenceResponse = {}  # type: ignore[typeddict-item]
     if data.get("ProcurementPortalPreferenceArn") is not None:
         out["procurement_portal_preference_arn"] = data[

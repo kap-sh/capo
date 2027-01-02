@@ -28,7 +28,7 @@ class DescribeOrganizationResourceCollectionHealthResponse(TypedDict, closed=Tru
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(
+def _deserialize_json(
     data: dict,
 ) -> DescribeOrganizationResourceCollectionHealthResponse:
     out: DescribeOrganizationResourceCollectionHealthResponse = {}  # type: ignore[typeddict-item]
@@ -36,20 +36,20 @@ def deserialize_json(
         import capo_devops_guru.types.cloud_formation_healths
 
         out["cloud_formation"] = (
-            capo_devops_guru.types.cloud_formation_healths.deserialize_json(
+            capo_devops_guru.types.cloud_formation_healths._deserialize_json(
                 data["CloudFormation"]
             )
         )
     if data.get("Service") is not None:
         import capo_devops_guru.types.service_healths
 
-        out["service"] = capo_devops_guru.types.service_healths.deserialize_json(
+        out["service"] = capo_devops_guru.types.service_healths._deserialize_json(
             data["Service"]
         )
     if data.get("Account") is not None:
         import capo_devops_guru.types.account_healths
 
-        out["account"] = capo_devops_guru.types.account_healths.deserialize_json(
+        out["account"] = capo_devops_guru.types.account_healths._deserialize_json(
             data["Account"]
         )
     if data.get("NextToken") is not None:
@@ -57,5 +57,5 @@ def deserialize_json(
     if data.get("Tags") is not None:
         import capo_devops_guru.types.tag_healths
 
-        out["tags"] = capo_devops_guru.types.tag_healths.deserialize_json(data["Tags"])
+        out["tags"] = capo_devops_guru.types.tag_healths._deserialize_json(data["Tags"])
     return out

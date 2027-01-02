@@ -27,7 +27,7 @@ class InvalidSNSDestinationException_(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> InvalidSNSDestinationException_:
+def _deserialize_query(el: Element) -> InvalidSNSDestinationException_:
     out: InvalidSNSDestinationException_ = {}  # type: ignore[typeddict-item]
     child_configuration_set_name = el.find("ConfigurationSetName")
     if child_configuration_set_name is not None:
@@ -64,7 +64,7 @@ class InvalidSNSDestinationException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_query(
+    def _from_query(
         cls, el: Element, message: str | None = None, *, response: zapros.Response
     ) -> "InvalidSNSDestinationException":
-        return cls(deserialize_query(el), message, response=response)
+        return cls(_deserialize_query(el), message, response=response)

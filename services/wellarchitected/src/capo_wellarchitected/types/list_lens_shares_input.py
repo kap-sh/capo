@@ -25,6 +25,6 @@ class ListLensSharesInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListLensSharesInput) -> dict:
+def _serialize_json(value: ListLensSharesInput) -> dict:
     out: dict = {}
     return out

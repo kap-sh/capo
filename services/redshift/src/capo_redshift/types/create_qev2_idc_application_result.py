@@ -17,14 +17,14 @@ class CreateQev2IdcApplicationResult(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CreateQev2IdcApplicationResult:
+def _deserialize_query(el: Element) -> CreateQev2IdcApplicationResult:
     out: CreateQev2IdcApplicationResult = {}  # type: ignore[typeddict-item]
     child_qev2_idc_application = el.find("Qev2IdcApplication")
     if child_qev2_idc_application is not None:
         import capo_redshift.types.qev2_idc_application
 
         out["qev2_idc_application"] = (
-            capo_redshift.types.qev2_idc_application.deserialize_query(
+            capo_redshift.types.qev2_idc_application._deserialize_query(
                 child_qev2_idc_application
             )
         )

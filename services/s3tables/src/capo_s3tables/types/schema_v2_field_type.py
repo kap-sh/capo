@@ -6,5 +6,5 @@ SchemaV2FieldType: TypeAlias = Literal["struct",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SchemaV2FieldType) -> str:
+def _serialize_json(value: SchemaV2FieldType) -> str:
     return value

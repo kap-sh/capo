@@ -19,13 +19,13 @@ class ListMlflowAppsResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListMlflowAppsResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ListMlflowAppsResponse:
     out: ListMlflowAppsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Summaries") is not None:
         import capo_sagemaker.types.mlflow_app_summaries
 
         out["summaries"] = (
-            capo_sagemaker.types.mlflow_app_summaries.deserialize_aws_json_1_1(
+            capo_sagemaker.types.mlflow_app_summaries._deserialize_aws_json_1_1(
                 data["Summaries"]
             )
         )

@@ -26,7 +26,7 @@ class GetUserPoolClientSessionConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> GetUserPoolClientSessionConfigurationResponse:
     out: GetUserPoolClientSessionConfigurationResponse = {}  # type: ignore[typeddict-item]
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(
         import capo_cognito_identity_provider.types.client_sso_session_config_type
 
         out["sso_session"] = (
-            capo_cognito_identity_provider.types.client_sso_session_config_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.client_sso_session_config_type._deserialize_aws_json_1_1(
                 data["SSOSession"]
             )
         )
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: GetUserPoolClientSessionConfigurationResponse,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

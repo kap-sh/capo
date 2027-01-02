@@ -9,5 +9,5 @@ TagKeyList: TypeAlias = list["capo_cost_and_usage_report_service.types.tag_key.T
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TagKeyList) -> list:
+def _serialize_aws_json_1_1(value: TagKeyList) -> list:
     return list(value)

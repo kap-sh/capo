@@ -19,7 +19,7 @@ class CreateResourcePolicyStatementResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateResourcePolicyStatementResponse:
+def _deserialize_json(data: dict) -> CreateResourcePolicyStatementResponse:
     out: CreateResourcePolicyStatementResponse = {}  # type: ignore[typeddict-item]
     if data.get("resourceArn") is not None:
         out["resource_arn"] = data["resourceArn"]

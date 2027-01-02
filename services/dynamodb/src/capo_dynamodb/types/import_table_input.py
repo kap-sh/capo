@@ -35,25 +35,27 @@ class ImportTableInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ImportTableInput) -> dict:
+def _serialize_aws_json_1_0(value: ImportTableInput) -> dict:
     out: dict = {}
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     import capo_dynamodb.types.s3_bucket_source
 
-    out["S3BucketSource"] = capo_dynamodb.types.s3_bucket_source.serialize_aws_json_1_0(
-        value["s3_bucket_source"]
+    out["S3BucketSource"] = (
+        capo_dynamodb.types.s3_bucket_source._serialize_aws_json_1_0(
+            value["s3_bucket_source"]
+        )
     )
     import capo_dynamodb.types.input_format
 
-    out["InputFormat"] = capo_dynamodb.types.input_format.serialize_aws_json_1_0(
+    out["InputFormat"] = capo_dynamodb.types.input_format._serialize_aws_json_1_0(
         value["input_format"]
     )
     if "input_format_options" in value:
         import capo_dynamodb.types.input_format_options
 
         out["InputFormatOptions"] = (
-            capo_dynamodb.types.input_format_options.serialize_aws_json_1_0(
+            capo_dynamodb.types.input_format_options._serialize_aws_json_1_0(
                 value["input_format_options"]
             )
         )
@@ -61,14 +63,14 @@ def serialize_aws_json_1_0(value: ImportTableInput) -> dict:
         import capo_dynamodb.types.input_compression_type
 
         out["InputCompressionType"] = (
-            capo_dynamodb.types.input_compression_type.serialize_aws_json_1_0(
+            capo_dynamodb.types.input_compression_type._serialize_aws_json_1_0(
                 value["input_compression_type"]
             )
         )
     import capo_dynamodb.types.table_creation_parameters
 
     out["TableCreationParameters"] = (
-        capo_dynamodb.types.table_creation_parameters.serialize_aws_json_1_0(
+        capo_dynamodb.types.table_creation_parameters._serialize_aws_json_1_0(
             value["table_creation_parameters"]
         )
     )

@@ -22,47 +22,47 @@ class SimpleCriterionForJob(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SimpleCriterionForJob) -> dict:
+def _serialize_json(value: SimpleCriterionForJob) -> dict:
     out: dict = {}
     if "comparator" in value:
         import capo_macie2.types.job_comparator
 
-        out["comparator"] = capo_macie2.types.job_comparator.serialize_json(
+        out["comparator"] = capo_macie2.types.job_comparator._serialize_json(
             value["comparator"]
         )
     if "key" in value:
         import capo_macie2.types.simple_criterion_key_for_job
 
-        out["key"] = capo_macie2.types.simple_criterion_key_for_job.serialize_json(
+        out["key"] = capo_macie2.types.simple_criterion_key_for_job._serialize_json(
             value["key"]
         )
     if "values" in value:
         import capo_macie2.types.__list_of__string
 
-        out["values"] = capo_macie2.types.__list_of__string.serialize_json(
+        out["values"] = capo_macie2.types.__list_of__string._serialize_json(
             value["values"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> SimpleCriterionForJob:
+def _deserialize_json(data: dict) -> SimpleCriterionForJob:
     out: SimpleCriterionForJob = {}  # type: ignore[typeddict-item]
     if data.get("comparator") is not None:
         import capo_macie2.types.job_comparator
 
-        out["comparator"] = capo_macie2.types.job_comparator.deserialize_json(
+        out["comparator"] = capo_macie2.types.job_comparator._deserialize_json(
             data["comparator"]
         )
     if data.get("key") is not None:
         import capo_macie2.types.simple_criterion_key_for_job
 
-        out["key"] = capo_macie2.types.simple_criterion_key_for_job.deserialize_json(
+        out["key"] = capo_macie2.types.simple_criterion_key_for_job._deserialize_json(
             data["key"]
         )
     if data.get("values") is not None:
         import capo_macie2.types.__list_of__string
 
-        out["values"] = capo_macie2.types.__list_of__string.deserialize_json(
+        out["values"] = capo_macie2.types.__list_of__string._deserialize_json(
             data["values"]
         )
     return out

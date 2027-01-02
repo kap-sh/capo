@@ -11,7 +11,7 @@ ContactSearchSummaryAiAgentInfoList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ContactSearchSummaryAiAgentInfoList:
+def _deserialize_json(data: list) -> ContactSearchSummaryAiAgentInfoList:
     import capo_connect.types.contact_search_summary_ai_agent_info
 
     out: ContactSearchSummaryAiAgentInfoList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ContactSearchSummaryAiAgentInfoList:
         if item is None:
             continue
         out.append(
-            capo_connect.types.contact_search_summary_ai_agent_info.deserialize_json(
+            capo_connect.types.contact_search_summary_ai_agent_info._deserialize_json(
                 item
             )
         )

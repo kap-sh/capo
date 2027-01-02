@@ -21,13 +21,13 @@ class MFAOptionType(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: MFAOptionType) -> dict:
+def _serialize_aws_json_1_1(value: MFAOptionType) -> dict:
     out: dict = {}
     if "delivery_medium" in value:
         import capo_cognito_identity_provider.types.delivery_medium_type
 
         out["DeliveryMedium"] = (
-            capo_cognito_identity_provider.types.delivery_medium_type.serialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.delivery_medium_type._serialize_aws_json_1_1(
                 value["delivery_medium"]
             )
         )
@@ -36,13 +36,13 @@ def serialize_aws_json_1_1(value: MFAOptionType) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> MFAOptionType:
+def _deserialize_aws_json_1_1(data: dict) -> MFAOptionType:
     out: MFAOptionType = {}  # type: ignore[typeddict-item]
     if data.get("DeliveryMedium") is not None:
         import capo_cognito_identity_provider.types.delivery_medium_type
 
         out["delivery_medium"] = (
-            capo_cognito_identity_provider.types.delivery_medium_type.deserialize_aws_json_1_1(
+            capo_cognito_identity_provider.types.delivery_medium_type._deserialize_aws_json_1_1(
                 data["DeliveryMedium"]
             )
         )

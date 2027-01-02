@@ -21,13 +21,13 @@ class ApplicationCodeConfigurationDescription(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplicationCodeConfigurationDescription:
+def _deserialize_aws_json_1_1(data: dict) -> ApplicationCodeConfigurationDescription:
     out: ApplicationCodeConfigurationDescription = {}  # type: ignore[typeddict-item]
     if data.get("CodeContentType") is not None:
         import capo_kinesis_analytics_v2.types.code_content_type
 
         out["code_content_type"] = (
-            capo_kinesis_analytics_v2.types.code_content_type.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.code_content_type._deserialize_aws_json_1_1(
                 data["CodeContentType"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> ApplicationCodeConfigurationDescript
         import capo_kinesis_analytics_v2.types.code_content_description
 
         out["code_content_description"] = (
-            capo_kinesis_analytics_v2.types.code_content_description.deserialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.code_content_description._deserialize_aws_json_1_1(
                 data["CodeContentDescription"]
             )
         )

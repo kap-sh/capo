@@ -20,12 +20,12 @@ class BadRequestException_(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BadRequestException_:
+def _deserialize_json(data: dict) -> BadRequestException_:
     out: BadRequestException_ = {}  # type: ignore[typeddict-item]
     if data.get("ErrorDetails") is not None:
         import capo_greengrass.types.error_details
 
-        out["error_details"] = capo_greengrass.types.error_details.deserialize_json(
+        out["error_details"] = capo_greengrass.types.error_details._deserialize_json(
             data["ErrorDetails"]
         )
     if data.get("Message") is not None:
@@ -56,7 +56,7 @@ class BadRequestException(ServiceError):
         self.data = data
 
     @classmethod
-    def from_json(
+    def _from_json(
         cls, data: dict, message: str | None = None, *, response: zapros.Response
     ) -> "BadRequestException":
-        return cls(deserialize_json(data), message, response=response)
+        return cls(_deserialize_json(data), message, response=response)

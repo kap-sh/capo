@@ -9,9 +9,9 @@ AnalyticsMode: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AnalyticsMode) -> str:
+def _serialize_aws_json_1_1(value: AnalyticsMode) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> AnalyticsMode:
+def _deserialize_aws_json_1_1(data: str) -> AnalyticsMode:
     return cast(AnalyticsMode, data)

@@ -43,19 +43,19 @@ def handle_error(response: zapros.Response) -> Never:
     error_el = find_error_element(root)
     match code:
         case "CidrCollectionAlreadyExistsException":
-            raise capo_route_53.errors.cidr_collection_already_exists_exception.CidrCollectionAlreadyExistsException.from_xml(
+            raise capo_route_53.errors.cidr_collection_already_exists_exception.CidrCollectionAlreadyExistsException._from_xml(
                 error_el, message, response=response
             )
         case "ConcurrentModification":
-            raise capo_route_53.errors.concurrent_modification.ConcurrentModification.from_xml(
+            raise capo_route_53.errors.concurrent_modification.ConcurrentModification._from_xml(
                 error_el, message, response=response
             )
         case "InvalidInput":
-            raise capo_route_53.errors.invalid_input.InvalidInput.from_xml(
+            raise capo_route_53.errors.invalid_input.InvalidInput._from_xml(
                 error_el, message, response=response
             )
         case "LimitsExceeded":
-            raise capo_route_53.errors.limits_exceeded.LimitsExceeded.from_xml(
+            raise capo_route_53.errors.limits_exceeded.LimitsExceeded._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -65,7 +65,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_cidr_collection_response.CreateCidrCollectionResponse:
-    out: capo_route_53.types.create_cidr_collection_response.CreateCidrCollectionResponse = capo_route_53.types.create_cidr_collection_response.deserialize_xml(
+    out: capo_route_53.types.create_cidr_collection_response.CreateCidrCollectionResponse = capo_route_53.types.create_cidr_collection_response._deserialize_xml(
         fromstring(response.read())
     )
     if "Location" in response.headers:
@@ -76,7 +76,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_route_53.types.create_cidr_collection_response.CreateCidrCollectionResponse:
-    out: capo_route_53.types.create_cidr_collection_response.CreateCidrCollectionResponse = capo_route_53.types.create_cidr_collection_response.deserialize_xml(
+    out: capo_route_53.types.create_cidr_collection_response.CreateCidrCollectionResponse = capo_route_53.types.create_cidr_collection_response._deserialize_xml(
         fromstring(await response.aread())
     )
     if "Location" in response.headers:

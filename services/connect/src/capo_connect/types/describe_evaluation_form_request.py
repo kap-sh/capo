@@ -22,6 +22,6 @@ class DescribeEvaluationFormRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeEvaluationFormRequest) -> dict:
+def _serialize_json(value: DescribeEvaluationFormRequest) -> dict:
     out: dict = {}
     return out

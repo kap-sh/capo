@@ -24,13 +24,13 @@ class AwsElbLoadBalancerPolicies(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsElbLoadBalancerPolicies) -> dict:
+def _serialize_json(value: AwsElbLoadBalancerPolicies) -> dict:
     out: dict = {}
     if "app_cookie_stickiness_policies" in value:
         import capo_securityhub.types.aws_elb_app_cookie_stickiness_policies
 
         out["AppCookieStickinessPolicies"] = (
-            capo_securityhub.types.aws_elb_app_cookie_stickiness_policies.serialize_json(
+            capo_securityhub.types.aws_elb_app_cookie_stickiness_policies._serialize_json(
                 value["app_cookie_stickiness_policies"]
             )
         )
@@ -38,26 +38,26 @@ def serialize_json(value: AwsElbLoadBalancerPolicies) -> dict:
         import capo_securityhub.types.aws_elb_lb_cookie_stickiness_policies
 
         out["LbCookieStickinessPolicies"] = (
-            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policies.serialize_json(
+            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policies._serialize_json(
                 value["lb_cookie_stickiness_policies"]
             )
         )
     if "other_policies" in value:
         import capo_securityhub.types.string_list
 
-        out["OtherPolicies"] = capo_securityhub.types.string_list.serialize_json(
+        out["OtherPolicies"] = capo_securityhub.types.string_list._serialize_json(
             value["other_policies"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AwsElbLoadBalancerPolicies:
+def _deserialize_json(data: dict) -> AwsElbLoadBalancerPolicies:
     out: AwsElbLoadBalancerPolicies = {}  # type: ignore[typeddict-item]
     if data.get("AppCookieStickinessPolicies") is not None:
         import capo_securityhub.types.aws_elb_app_cookie_stickiness_policies
 
         out["app_cookie_stickiness_policies"] = (
-            capo_securityhub.types.aws_elb_app_cookie_stickiness_policies.deserialize_json(
+            capo_securityhub.types.aws_elb_app_cookie_stickiness_policies._deserialize_json(
                 data["AppCookieStickinessPolicies"]
             )
         )
@@ -65,14 +65,14 @@ def deserialize_json(data: dict) -> AwsElbLoadBalancerPolicies:
         import capo_securityhub.types.aws_elb_lb_cookie_stickiness_policies
 
         out["lb_cookie_stickiness_policies"] = (
-            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policies.deserialize_json(
+            capo_securityhub.types.aws_elb_lb_cookie_stickiness_policies._deserialize_json(
                 data["LbCookieStickinessPolicies"]
             )
         )
     if data.get("OtherPolicies") is not None:
         import capo_securityhub.types.string_list
 
-        out["other_policies"] = capo_securityhub.types.string_list.deserialize_json(
+        out["other_policies"] = capo_securityhub.types.string_list._deserialize_json(
             data["OtherPolicies"]
         )
     return out

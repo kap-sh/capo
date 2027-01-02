@@ -14,6 +14,6 @@ class DeleteVoiceProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteVoiceProfileRequest) -> dict:
+def _serialize_json(value: DeleteVoiceProfileRequest) -> dict:
     out: dict = {}
     return out

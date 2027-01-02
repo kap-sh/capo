@@ -9,9 +9,9 @@ IamRoles: TypeAlias = list["capo_securityagent.types.service_role.ServiceRole"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IamRoles) -> list:
+def _serialize_json(value: IamRoles) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> IamRoles:
+def _deserialize_json(data: list) -> IamRoles:
     return [item for item in data if item is not None]

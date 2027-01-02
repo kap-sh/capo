@@ -11,24 +11,24 @@ StartNetworkMigrationMappingUpdateSegments: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartNetworkMigrationMappingUpdateSegments) -> list:
+def _serialize_json(value: StartNetworkMigrationMappingUpdateSegments) -> list:
     import capo_mgn.types.start_network_migration_mapping_update_segment
 
     out: list = []
     for item in value:
         out.append(
-            capo_mgn.types.start_network_migration_mapping_update_segment.serialize_json(
+            capo_mgn.types.start_network_migration_mapping_update_segment._serialize_json(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: StartNetworkMigrationMappingUpdateSegments) -> list[Any]:
+def _redact_sensitive(value: StartNetworkMigrationMappingUpdateSegments) -> list[Any]:
     import capo_mgn.types.start_network_migration_mapping_update_segment
 
     return [
-        capo_mgn.types.start_network_migration_mapping_update_segment.redact_sensitive(
+        capo_mgn.types.start_network_migration_mapping_update_segment._redact_sensitive(
             item
         )
         for item in value

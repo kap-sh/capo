@@ -18,7 +18,7 @@ class ServerFilesystemPostBackupScript(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ServerFilesystemPostBackupScript) -> dict:
+def _serialize_json(value: ServerFilesystemPostBackupScript) -> dict:
     out: dict = {}
     if "script_params" in value:
         out["ScriptParams"] = value["script_params"]
@@ -28,7 +28,7 @@ def serialize_json(value: ServerFilesystemPostBackupScript) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> ServerFilesystemPostBackupScript:
+def _deserialize_json(data: dict) -> ServerFilesystemPostBackupScript:
     out: ServerFilesystemPostBackupScript = {}  # type: ignore[typeddict-item]
     if data.get("ScriptParams") is not None:
         out["script_params"] = data["ScriptParams"]

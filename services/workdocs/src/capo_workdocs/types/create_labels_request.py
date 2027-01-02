@@ -22,15 +22,15 @@ class CreateLabelsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateLabelsRequest) -> dict:
+def _serialize_json(value: CreateLabelsRequest) -> dict:
     out: dict = {}
     import capo_workdocs.types.shared_labels
 
-    out["Labels"] = capo_workdocs.types.shared_labels.serialize_json(value["labels"])
+    out["Labels"] = capo_workdocs.types.shared_labels._serialize_json(value["labels"])
     return out
 
 
-def redact_sensitive(value: CreateLabelsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateLabelsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "authentication_token" in value:
         out["authentication_token"] = "*** Sensitive Data Redacted ***"

@@ -25,7 +25,7 @@ class TextInferenceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TextInferenceConfig) -> dict:
+def _serialize_json(value: TextInferenceConfig) -> dict:
     out: dict = {}
     if "temperature" in value:
         out["temperature"] = (
@@ -53,7 +53,7 @@ def serialize_json(value: TextInferenceConfig) -> dict:
         import capo_bedrock_agent_runtime.types.rag_stop_sequences
 
         out["stopSequences"] = (
-            capo_bedrock_agent_runtime.types.rag_stop_sequences.serialize_json(
+            capo_bedrock_agent_runtime.types.rag_stop_sequences._serialize_json(
                 value["stop_sequences"]
             )
         )

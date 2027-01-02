@@ -11,21 +11,21 @@ __listOfAlternateMedia: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: __listOfAlternateMedia) -> list:
+def _serialize_json(value: __listOfAlternateMedia) -> list:
     import capo_mediatailor.types.alternate_media
 
     out: list = []
     for item in value:
-        out.append(capo_mediatailor.types.alternate_media.serialize_json(item))
+        out.append(capo_mediatailor.types.alternate_media._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> __listOfAlternateMedia:
+def _deserialize_json(data: list) -> __listOfAlternateMedia:
     import capo_mediatailor.types.alternate_media
 
     out: __listOfAlternateMedia = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mediatailor.types.alternate_media.deserialize_json(item))
+        out.append(capo_mediatailor.types.alternate_media._deserialize_json(item))
     return out

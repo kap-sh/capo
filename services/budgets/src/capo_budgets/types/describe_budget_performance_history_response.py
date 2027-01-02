@@ -18,13 +18,13 @@ class DescribeBudgetPerformanceHistoryResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetPerformanceHistoryResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeBudgetPerformanceHistoryResponse:
     out: DescribeBudgetPerformanceHistoryResponse = {}  # type: ignore[typeddict-item]
     if data.get("BudgetPerformanceHistory") is not None:
         import capo_budgets.types.budget_performance_history
 
         out["budget_performance_history"] = (
-            capo_budgets.types.budget_performance_history.deserialize_aws_json_1_1(
+            capo_budgets.types.budget_performance_history._deserialize_aws_json_1_1(
                 data["BudgetPerformanceHistory"]
             )
         )
@@ -33,13 +33,15 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeBudgetPerformanceHistoryResp
     return out
 
 
-def redact_sensitive(value: DescribeBudgetPerformanceHistoryResponse) -> dict[str, Any]:
+def _redact_sensitive(
+    value: DescribeBudgetPerformanceHistoryResponse,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "budget_performance_history" in value:
         import capo_budgets.types.budget_performance_history
 
         out["budget_performance_history"] = (
-            capo_budgets.types.budget_performance_history.redact_sensitive(
+            capo_budgets.types.budget_performance_history._redact_sensitive(
                 value["budget_performance_history"]
             )
         )

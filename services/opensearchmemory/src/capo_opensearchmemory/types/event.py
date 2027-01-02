@@ -32,7 +32,7 @@ class Event(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Event:
+def _deserialize_aws_json_1_0(data: dict) -> Event:
     out: Event = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> Event:
         import capo_opensearchmemory.types.event_payload
 
         out["payload"] = (
-            capo_opensearchmemory.types.event_payload.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_payload._deserialize_aws_json_1_0(
                 data["payload"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_0(data: dict) -> Event:
         import capo_opensearchmemory.types.metadata_map
 
         out["metadata"] = (
-            capo_opensearchmemory.types.metadata_map.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.metadata_map._deserialize_aws_json_1_0(
                 data["metadata"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_aws_json_1_0(data: dict) -> Event:
         import capo_opensearchmemory.types.event_timestamp
 
         out["event_timestamp"] = (
-            capo_opensearchmemory.types.event_timestamp.deserialize_aws_json_1_0(
+            capo_opensearchmemory.types.event_timestamp._deserialize_aws_json_1_0(
                 data["eventTimestamp"]
             )
         )
@@ -85,12 +85,12 @@ def deserialize_aws_json_1_0(data: dict) -> Event:
     return out
 
 
-def redact_sensitive(value: Event) -> dict[str, Any]:
+def _redact_sensitive(value: Event) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "payload" in value:
         import capo_opensearchmemory.types.event_payload
 
-        out["payload"] = capo_opensearchmemory.types.event_payload.redact_sensitive(
+        out["payload"] = capo_opensearchmemory.types.event_payload._redact_sensitive(
             value["payload"]
         )
     return out

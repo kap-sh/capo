@@ -11,7 +11,7 @@ ConnectionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConnectionList:
+def _deserialize_aws_json_1_1(data: list) -> ConnectionList:
     import capo_database_migration_service.types.connection
 
     out: ConnectionList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConnectionList:
         if item is None:
             continue
         out.append(
-            capo_database_migration_service.types.connection.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.connection._deserialize_aws_json_1_1(
                 item
             )
         )

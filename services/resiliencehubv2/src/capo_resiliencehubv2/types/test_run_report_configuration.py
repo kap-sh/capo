@@ -14,13 +14,13 @@ class TestRunReportConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRunReportConfiguration:
+def _deserialize_json(data: dict) -> TestRunReportConfiguration:
     out: TestRunReportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("reportOutput") is not None:
         import capo_resiliencehubv2.types.report_output_configuration_list
 
         out["report_output"] = (
-            capo_resiliencehubv2.types.report_output_configuration_list.deserialize_json(
+            capo_resiliencehubv2.types.report_output_configuration_list._deserialize_json(
                 data["reportOutput"]
             )
         )

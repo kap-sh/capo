@@ -19,25 +19,25 @@ class UpdateIntegrationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateIntegrationInput) -> dict:
+def _serialize_json(value: UpdateIntegrationInput) -> dict:
     out: dict = {}
     import capo_continuum.types.update_provider_configuration
 
     out["providerConfiguration"] = (
-        capo_continuum.types.update_provider_configuration.serialize_json(
+        capo_continuum.types.update_provider_configuration._serialize_json(
             value["provider_configuration"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateIntegrationInput) -> dict[str, Any]:
+def _redact_sensitive(value: UpdateIntegrationInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "provider_configuration" in value:
         import capo_continuum.types.update_provider_configuration
 
         out["provider_configuration"] = (
-            capo_continuum.types.update_provider_configuration.redact_sensitive(
+            capo_continuum.types.update_provider_configuration._redact_sensitive(
                 value["provider_configuration"]
             )
         )

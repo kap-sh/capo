@@ -109,7 +109,7 @@ class DataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_input
 
-            return capo_datazone.types.create_data_product_input.redact_sensitive(
+            return capo_datazone.types.create_data_product_input._redact_sensitive(
                 input_
             )
 
@@ -118,11 +118,11 @@ class DataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_output
 
-            return capo_datazone.types.create_data_product_output.redact_sensitive(
+            return capo_datazone.types.create_data_product_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataProduct",
@@ -199,9 +199,9 @@ class DataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_data_product_output
 
-            return capo_datazone.types.get_data_product_output.redact_sensitive(output)
+            return capo_datazone.types.get_data_product_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataProduct", redact_output=_redact_output),
         )
@@ -258,7 +258,7 @@ class DataProduct:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataProduct")
         )
         input_: capo_datazone.types.delete_data_product_input.DeleteDataProductInput = {
@@ -337,10 +337,8 @@ class DataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_revision_input
 
-            return (
-                capo_datazone.types.create_data_product_revision_input.redact_sensitive(
-                    input_
-                )
+            return capo_datazone.types.create_data_product_revision_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -348,11 +346,11 @@ class DataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_revision_output
 
-            return capo_datazone.types.create_data_product_revision_output.redact_sensitive(
+            return capo_datazone.types.create_data_product_revision_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataProductRevision",
@@ -455,7 +453,7 @@ class AsyncDataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_input
 
-            return capo_datazone.types.create_data_product_input.redact_sensitive(
+            return capo_datazone.types.create_data_product_input._redact_sensitive(
                 input_
             )
 
@@ -464,11 +462,11 @@ class AsyncDataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_output
 
-            return capo_datazone.types.create_data_product_output.redact_sensitive(
+            return capo_datazone.types.create_data_product_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataProduct",
@@ -546,9 +544,9 @@ class AsyncDataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.get_data_product_output
 
-            return capo_datazone.types.get_data_product_output.redact_sensitive(output)
+            return capo_datazone.types.get_data_product_output._redact_sensitive(output)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("GetDataProduct", redact_output=_redact_output),
         )
@@ -606,7 +604,7 @@ class AsyncDataProduct:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteDataProduct")
         )
         input_: capo_datazone.types.delete_data_product_input.DeleteDataProductInput = {
@@ -686,10 +684,8 @@ class AsyncDataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_revision_input
 
-            return (
-                capo_datazone.types.create_data_product_revision_input.redact_sensitive(
-                    input_
-                )
+            return capo_datazone.types.create_data_product_revision_input._redact_sensitive(
+                input_
             )
 
         def _redact_output(
@@ -697,11 +693,11 @@ class AsyncDataProduct:
         ) -> dict[str, Any]:
             import capo_datazone.types.create_data_product_revision_output
 
-            return capo_datazone.types.create_data_product_revision_output.redact_sensitive(
+            return capo_datazone.types.create_data_product_revision_output._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CreateDataProductRevision",

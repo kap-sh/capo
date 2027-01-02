@@ -19,13 +19,13 @@ class DescribeMaintenanceWindowTasksResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowTasksResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowTasksResult:
     out: DescribeMaintenanceWindowTasksResult = {}  # type: ignore[typeddict-item]
     if data.get("Tasks") is not None:
         import capo_ssm.types.maintenance_window_task_list
 
         out["tasks"] = (
-            capo_ssm.types.maintenance_window_task_list.deserialize_aws_json_1_1(
+            capo_ssm.types.maintenance_window_task_list._deserialize_aws_json_1_1(
                 data["Tasks"]
             )
         )
@@ -34,12 +34,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMaintenanceWindowTasksResult
     return out
 
 
-def redact_sensitive(value: DescribeMaintenanceWindowTasksResult) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeMaintenanceWindowTasksResult) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tasks" in value:
         import capo_ssm.types.maintenance_window_task_list
 
-        out["tasks"] = capo_ssm.types.maintenance_window_task_list.redact_sensitive(
+        out["tasks"] = capo_ssm.types.maintenance_window_task_list._redact_sensitive(
             value["tasks"]
         )
     return out

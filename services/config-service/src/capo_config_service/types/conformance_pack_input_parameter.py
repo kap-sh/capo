@@ -17,14 +17,14 @@ class ConformancePackInputParameter(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ConformancePackInputParameter) -> dict:
+def _serialize_aws_json_1_1(value: ConformancePackInputParameter) -> dict:
     out: dict = {}
     out["ParameterName"] = value["parameter_name"]
     out["ParameterValue"] = value["parameter_value"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ConformancePackInputParameter:
+def _deserialize_aws_json_1_1(data: dict) -> ConformancePackInputParameter:
     out: ConformancePackInputParameter = {}  # type: ignore[typeddict-item]
     if data.get("ParameterName") is not None:
         out["parameter_name"] = data["ParameterName"]

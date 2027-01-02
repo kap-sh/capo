@@ -39,7 +39,7 @@ class CreateEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateEnvironmentRequest) -> dict:
     out: dict = {}
     out["name"] = value["name"]
     if "description" in value:
@@ -49,18 +49,18 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
     if "tags" in value:
         import capo_finspace.types.tag_map
 
-        out["tags"] = capo_finspace.types.tag_map.serialize_json(value["tags"])
+        out["tags"] = capo_finspace.types.tag_map._serialize_json(value["tags"])
     if "federation_mode" in value:
         import capo_finspace.types.federation_mode
 
-        out["federationMode"] = capo_finspace.types.federation_mode.serialize_json(
+        out["federationMode"] = capo_finspace.types.federation_mode._serialize_json(
             value["federation_mode"]
         )
     if "federation_parameters" in value:
         import capo_finspace.types.federation_parameters
 
         out["federationParameters"] = (
-            capo_finspace.types.federation_parameters.serialize_json(
+            capo_finspace.types.federation_parameters._serialize_json(
                 value["federation_parameters"]
             )
         )
@@ -68,26 +68,26 @@ def serialize_json(value: CreateEnvironmentRequest) -> dict:
         import capo_finspace.types.superuser_parameters
 
         out["superuserParameters"] = (
-            capo_finspace.types.superuser_parameters.serialize_json(
+            capo_finspace.types.superuser_parameters._serialize_json(
                 value["superuser_parameters"]
             )
         )
     if "data_bundles" in value:
         import capo_finspace.types.data_bundle_arns
 
-        out["dataBundles"] = capo_finspace.types.data_bundle_arns.serialize_json(
+        out["dataBundles"] = capo_finspace.types.data_bundle_arns._serialize_json(
             value["data_bundles"]
         )
     return out
 
 
-def redact_sensitive(value: CreateEnvironmentRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateEnvironmentRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "superuser_parameters" in value:
         import capo_finspace.types.superuser_parameters
 
         out["superuser_parameters"] = (
-            capo_finspace.types.superuser_parameters.redact_sensitive(
+            capo_finspace.types.superuser_parameters._redact_sensitive(
                 value["superuser_parameters"]
             )
         )

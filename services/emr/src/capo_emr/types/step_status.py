@@ -25,17 +25,19 @@ class StepStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StepStatus:
+def _deserialize_aws_json_1_1(data: dict) -> StepStatus:
     out: StepStatus = {}  # type: ignore[typeddict-item]
     if data.get("State") is not None:
         import capo_emr.types.step_state
 
-        out["state"] = capo_emr.types.step_state.deserialize_aws_json_1_1(data["State"])
+        out["state"] = capo_emr.types.step_state._deserialize_aws_json_1_1(
+            data["State"]
+        )
     if data.get("StateChangeReason") is not None:
         import capo_emr.types.step_state_change_reason
 
         out["state_change_reason"] = (
-            capo_emr.types.step_state_change_reason.deserialize_aws_json_1_1(
+            capo_emr.types.step_state_change_reason._deserialize_aws_json_1_1(
                 data["StateChangeReason"]
             )
         )
@@ -43,14 +45,14 @@ def deserialize_aws_json_1_1(data: dict) -> StepStatus:
         import capo_emr.types.failure_details
 
         out["failure_details"] = (
-            capo_emr.types.failure_details.deserialize_aws_json_1_1(
+            capo_emr.types.failure_details._deserialize_aws_json_1_1(
                 data["FailureDetails"]
             )
         )
     if data.get("Timeline") is not None:
         import capo_emr.types.step_timeline
 
-        out["timeline"] = capo_emr.types.step_timeline.deserialize_aws_json_1_1(
+        out["timeline"] = capo_emr.types.step_timeline._deserialize_aws_json_1_1(
             data["Timeline"]
         )
     return out

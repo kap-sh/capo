@@ -48,7 +48,7 @@ class CreateCloudExadataInfrastructureInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CreateCloudExadataInfrastructureInput) -> dict:
+def _serialize_aws_json_1_0(value: CreateCloudExadataInfrastructureInput) -> dict:
     out: dict = {}
     out["displayName"] = value["display_name"]
     out["shape"] = value["shape"]
@@ -59,7 +59,7 @@ def serialize_aws_json_1_0(value: CreateCloudExadataInfrastructureInput) -> dict
     if "tags" in value:
         import capo_odb.types.request_tag_map
 
-        out["tags"] = capo_odb.types.request_tag_map.serialize_aws_json_1_0(
+        out["tags"] = capo_odb.types.request_tag_map._serialize_aws_json_1_0(
             value["tags"]
         )
     out["computeCount"] = value["compute_count"]
@@ -67,7 +67,7 @@ def serialize_aws_json_1_0(value: CreateCloudExadataInfrastructureInput) -> dict
         import capo_odb.types.customer_contacts
 
         out["customerContactsToSendToOCI"] = (
-            capo_odb.types.customer_contacts.serialize_aws_json_1_0(
+            capo_odb.types.customer_contacts._serialize_aws_json_1_0(
                 value["customer_contacts_to_send_to_oci"]
             )
         )
@@ -75,7 +75,7 @@ def serialize_aws_json_1_0(value: CreateCloudExadataInfrastructureInput) -> dict
         import capo_odb.types.maintenance_window
 
         out["maintenanceWindow"] = (
-            capo_odb.types.maintenance_window.serialize_aws_json_1_0(
+            capo_odb.types.maintenance_window._serialize_aws_json_1_0(
                 value["maintenance_window"]
             )
         )
@@ -89,13 +89,13 @@ def serialize_aws_json_1_0(value: CreateCloudExadataInfrastructureInput) -> dict
     return out
 
 
-def redact_sensitive(value: CreateCloudExadataInfrastructureInput) -> dict[str, Any]:
+def _redact_sensitive(value: CreateCloudExadataInfrastructureInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer_contacts_to_send_to_oci" in value:
         import capo_odb.types.customer_contacts
 
         out["customer_contacts_to_send_to_oci"] = (
-            capo_odb.types.customer_contacts.redact_sensitive(
+            capo_odb.types.customer_contacts._redact_sensitive(
                 value["customer_contacts_to_send_to_oci"]
             )
         )

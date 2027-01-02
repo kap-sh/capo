@@ -27,20 +27,20 @@ class AnalyticsStringFilterCondition(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AnalyticsStringFilterCondition) -> dict:
+def _serialize_json(value: AnalyticsStringFilterCondition) -> dict:
     out: dict = {}
     out["Key"] = value["key"]
     import capo_connect.types.analytics_string_condition_comparison
 
     out["Comparison"] = (
-        capo_connect.types.analytics_string_condition_comparison.serialize_json(
+        capo_connect.types.analytics_string_condition_comparison._serialize_json(
             value["comparison"]
         )
     )
     if "values" in value:
         import capo_connect.types.analytics_widget_string_list
 
-        out["Values"] = capo_connect.types.analytics_widget_string_list.serialize_json(
+        out["Values"] = capo_connect.types.analytics_widget_string_list._serialize_json(
             value["values"]
         )
     if "filter_key_type" in value:
@@ -48,7 +48,7 @@ def serialize_json(value: AnalyticsStringFilterCondition) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AnalyticsStringFilterCondition:
+def _deserialize_json(data: dict) -> AnalyticsStringFilterCondition:
     out: AnalyticsStringFilterCondition = {}  # type: ignore[typeddict-item]
     if data.get("Key") is not None:
         out["key"] = data["Key"]
@@ -58,7 +58,7 @@ def deserialize_json(data: dict) -> AnalyticsStringFilterCondition:
         import capo_connect.types.analytics_string_condition_comparison
 
         out["comparison"] = (
-            capo_connect.types.analytics_string_condition_comparison.deserialize_json(
+            capo_connect.types.analytics_string_condition_comparison._deserialize_json(
                 data["Comparison"]
             )
         )
@@ -73,7 +73,7 @@ def deserialize_json(data: dict) -> AnalyticsStringFilterCondition:
         import capo_connect.types.analytics_widget_string_list
 
         out["values"] = (
-            capo_connect.types.analytics_widget_string_list.deserialize_json(
+            capo_connect.types.analytics_widget_string_list._deserialize_json(
                 data["Values"]
             )
         )

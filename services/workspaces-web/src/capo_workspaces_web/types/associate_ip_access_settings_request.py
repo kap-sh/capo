@@ -16,6 +16,6 @@ class AssociateIpAccessSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateIpAccessSettingsRequest) -> dict:
+def _serialize_json(value: AssociateIpAccessSettingsRequest) -> dict:
     out: dict = {}
     return out

@@ -14,6 +14,6 @@ class DeleteDataExportConfigurationInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteDataExportConfigurationInput) -> dict:
+def _serialize_json(value: DeleteDataExportConfigurationInput) -> dict:
     out: dict = {}
     return out

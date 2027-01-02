@@ -11,12 +11,12 @@ ConnectorEntityFieldList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ConnectorEntityFieldList:
+def _deserialize_json(data: list) -> ConnectorEntityFieldList:
     import capo_appflow.types.connector_entity_field
 
     out: ConnectorEntityFieldList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_appflow.types.connector_entity_field.deserialize_json(item))
+        out.append(capo_appflow.types.connector_entity_field._deserialize_json(item))
     return out

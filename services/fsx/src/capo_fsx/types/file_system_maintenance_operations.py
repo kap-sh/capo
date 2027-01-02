@@ -11,7 +11,7 @@ FileSystemMaintenanceOperations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> FileSystemMaintenanceOperations:
+def _deserialize_aws_json_1_1(data: list) -> FileSystemMaintenanceOperations:
     import capo_fsx.types.file_system_maintenance_operation
 
     out: FileSystemMaintenanceOperations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> FileSystemMaintenanceOperations:
         if item is None:
             continue
         out.append(
-            capo_fsx.types.file_system_maintenance_operation.deserialize_aws_json_1_1(
+            capo_fsx.types.file_system_maintenance_operation._deserialize_aws_json_1_1(
                 item
             )
         )

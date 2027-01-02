@@ -52,15 +52,15 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "AccessDenied":
-            raise capo_s3.errors.access_denied.AccessDenied.from_xml(
+            raise capo_s3.errors.access_denied.AccessDenied._from_xml(
                 error_el, message, response=response
             )
         case "InvalidRequest":
-            raise capo_s3.errors.invalid_request.InvalidRequest.from_xml(
+            raise capo_s3.errors.invalid_request.InvalidRequest._from_xml(
                 error_el, message, response=response
             )
         case "NoSuchKey":
-            raise capo_s3.errors.no_such_key.NoSuchKey.from_xml(
+            raise capo_s3.errors.no_such_key.NoSuchKey._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -72,7 +72,7 @@ def handle_response(
 ) -> capo_s3.types.update_object_encryption_response.UpdateObjectEncryptionResponse:
     out: capo_s3.types.update_object_encryption_response.UpdateObjectEncryptionResponse = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -83,7 +83,7 @@ async def async_handle_response(
 ) -> capo_s3.types.update_object_encryption_response.UpdateObjectEncryptionResponse:
     out: capo_s3.types.update_object_encryption_response.UpdateObjectEncryptionResponse = {}  # type: ignore[typeddict-item]
     if "x-amz-request-charged" in response.headers:
-        out["request_charged"] = capo_s3.types.request_charged.from_xml_text(
+        out["request_charged"] = capo_s3.types.request_charged._from_xml_text(
             response.headers["x-amz-request-charged"]
         )
     return out
@@ -160,7 +160,7 @@ def build_request(
         params.append(("versionId", input_["version_id"]))
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     if "request_payer" in input_:
-        headers["x-amz-request-payer"] = capo_s3.types.request_payer.to_xml_text(
+        headers["x-amz-request-payer"] = capo_s3.types.request_payer._to_xml_text(
             input_["request_payer"]
         )
     if "expected_bucket_owner" in input_:
@@ -169,10 +169,10 @@ def build_request(
         headers["Content-MD5"] = input_["content_md5"]
     if "checksum_algorithm" in input_:
         headers["x-amz-sdk-checksum-algorithm"] = (
-            capo_s3.types.checksum_algorithm.to_xml_text(input_["checksum_algorithm"])
+            capo_s3.types.checksum_algorithm._to_xml_text(input_["checksum_algorithm"])
         )
     payload_root = Element("_")
-    capo_s3.types.object_encryption.serialize_xml(
+    capo_s3.types.object_encryption._serialize_xml(
         input_["object_encryption"], payload_root, "ObjectEncryption"
     )
     body: bytes | None = tostring(payload_root[0])

@@ -13,9 +13,9 @@ StackSetOperationAction: TypeAlias = Literal[
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> StackSetOperationAction:
+def _from_query_text(text: str) -> StackSetOperationAction:
     return cast(StackSetOperationAction, text)
 
 
-def deserialize_query(el: Element) -> StackSetOperationAction:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> StackSetOperationAction:
+    return _from_query_text(el.text or "")

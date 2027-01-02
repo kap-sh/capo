@@ -16,12 +16,14 @@ class StartDataSourceIntrospectionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDataSourceIntrospectionRequest) -> dict:
+def _serialize_json(value: StartDataSourceIntrospectionRequest) -> dict:
     out: dict = {}
     if "rds_data_api_config" in value:
         import capo_appsync.types.rds_data_api_config
 
-        out["rdsDataApiConfig"] = capo_appsync.types.rds_data_api_config.serialize_json(
-            value["rds_data_api_config"]
+        out["rdsDataApiConfig"] = (
+            capo_appsync.types.rds_data_api_config._serialize_json(
+                value["rds_data_api_config"]
+            )
         )
     return out

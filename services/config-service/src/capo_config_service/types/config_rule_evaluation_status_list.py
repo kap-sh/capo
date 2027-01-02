@@ -11,7 +11,7 @@ ConfigRuleEvaluationStatusList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ConfigRuleEvaluationStatusList:
+def _deserialize_aws_json_1_1(data: list) -> ConfigRuleEvaluationStatusList:
     import capo_config_service.types.config_rule_evaluation_status
 
     out: ConfigRuleEvaluationStatusList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> ConfigRuleEvaluationStatusList:
         if item is None:
             continue
         out.append(
-            capo_config_service.types.config_rule_evaluation_status.deserialize_aws_json_1_1(
+            capo_config_service.types.config_rule_evaluation_status._deserialize_aws_json_1_1(
                 item
             )
         )

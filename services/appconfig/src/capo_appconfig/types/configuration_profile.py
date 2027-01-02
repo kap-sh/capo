@@ -44,7 +44,7 @@ class ConfigurationProfile(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConfigurationProfile:
+def _deserialize_json(data: dict) -> ConfigurationProfile:
     out: ConfigurationProfile = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
@@ -61,7 +61,7 @@ def deserialize_json(data: dict) -> ConfigurationProfile:
     if data.get("Validators") is not None:
         import capo_appconfig.types.validator_list
 
-        out["validators"] = capo_appconfig.types.validator_list.deserialize_json(
+        out["validators"] = capo_appconfig.types.validator_list._deserialize_json(
             data["Validators"]
         )
     if data.get("Type") is not None:
@@ -73,12 +73,12 @@ def deserialize_json(data: dict) -> ConfigurationProfile:
     return out
 
 
-def redact_sensitive(value: ConfigurationProfile) -> dict[str, Any]:
+def _redact_sensitive(value: ConfigurationProfile) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "validators" in value:
         import capo_appconfig.types.validator_list
 
-        out["validators"] = capo_appconfig.types.validator_list.redact_sensitive(
+        out["validators"] = capo_appconfig.types.validator_list._redact_sensitive(
             value["validators"]
         )
     return out

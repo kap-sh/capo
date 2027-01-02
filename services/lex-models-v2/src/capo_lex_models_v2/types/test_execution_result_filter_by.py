@@ -21,12 +21,12 @@ class TestExecutionResultFilterBy(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TestExecutionResultFilterBy) -> dict:
+def _serialize_json(value: TestExecutionResultFilterBy) -> dict:
     out: dict = {}
     import capo_lex_models_v2.types.test_result_type_filter
 
     out["resultTypeFilter"] = (
-        capo_lex_models_v2.types.test_result_type_filter.serialize_json(
+        capo_lex_models_v2.types.test_result_type_filter._serialize_json(
             value["result_type_filter"]
         )
     )
@@ -34,7 +34,7 @@ def serialize_json(value: TestExecutionResultFilterBy) -> dict:
         import capo_lex_models_v2.types.conversation_level_test_results_filter_by
 
         out["conversationLevelTestResultsFilterBy"] = (
-            capo_lex_models_v2.types.conversation_level_test_results_filter_by.serialize_json(
+            capo_lex_models_v2.types.conversation_level_test_results_filter_by._serialize_json(
                 value["conversation_level_test_results_filter_by"]
             )
         )

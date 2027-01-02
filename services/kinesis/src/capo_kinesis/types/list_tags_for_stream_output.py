@@ -17,12 +17,14 @@ class ListTagsForStreamOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ListTagsForStreamOutput:
+def _deserialize_aws_json_1_1(data: dict) -> ListTagsForStreamOutput:
     out: ListTagsForStreamOutput = {}  # type: ignore[typeddict-item]
     if data.get("Tags") is not None:
         import capo_kinesis.types.tag_list
 
-        out["tags"] = capo_kinesis.types.tag_list.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_kinesis.types.tag_list._deserialize_aws_json_1_1(
+            data["Tags"]
+        )
     else:
         out["tags"] = []
     if data.get("HasMoreTags") is not None:

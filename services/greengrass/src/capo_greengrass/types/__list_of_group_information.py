@@ -11,12 +11,12 @@ __listOfGroupInformation: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> __listOfGroupInformation:
+def _deserialize_json(data: list) -> __listOfGroupInformation:
     import capo_greengrass.types.group_information
 
     out: __listOfGroupInformation = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_greengrass.types.group_information.deserialize_json(item))
+        out.append(capo_greengrass.types.group_information._deserialize_json(item))
     return out

@@ -23,7 +23,7 @@ class Video(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Video) -> dict:
+def _serialize_json(value: Video) -> dict:
     out: dict = {}
     if "width" in value:
         out["width"] = value["width"]
@@ -44,7 +44,7 @@ def serialize_json(value: Video) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> Video:
+def _deserialize_json(data: dict) -> Video:
     out: Video = {}  # type: ignore[typeddict-item]
     if data.get("width") is not None:
         out["width"] = data["width"]

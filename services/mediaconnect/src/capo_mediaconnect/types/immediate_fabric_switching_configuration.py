@@ -8,11 +8,11 @@ class ImmediateFabricSwitchingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ImmediateFabricSwitchingConfiguration) -> dict:
+def _serialize_json(value: ImmediateFabricSwitchingConfiguration) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> ImmediateFabricSwitchingConfiguration:
+def _deserialize_json(data: dict) -> ImmediateFabricSwitchingConfiguration:
     out: ImmediateFabricSwitchingConfiguration = {}  # type: ignore[typeddict-item]
     return out

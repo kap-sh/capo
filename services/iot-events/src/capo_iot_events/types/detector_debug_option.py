@@ -17,7 +17,7 @@ class DetectorDebugOption(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DetectorDebugOption) -> dict:
+def _serialize_json(value: DetectorDebugOption) -> dict:
     out: dict = {}
     out["detectorModelName"] = value["detector_model_name"]
     if "key_value" in value:
@@ -25,7 +25,7 @@ def serialize_json(value: DetectorDebugOption) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> DetectorDebugOption:
+def _deserialize_json(data: dict) -> DetectorDebugOption:
     out: DetectorDebugOption = {}  # type: ignore[typeddict-item]
     if data.get("detectorModelName") is not None:
         out["detector_model_name"] = data["detectorModelName"]

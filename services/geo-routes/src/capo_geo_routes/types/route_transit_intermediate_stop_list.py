@@ -11,7 +11,7 @@ RouteTransitIntermediateStopList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> RouteTransitIntermediateStopList:
+def _deserialize_json(data: list) -> RouteTransitIntermediateStopList:
     import capo_geo_routes.types.route_transit_intermediate_stop
 
     out: RouteTransitIntermediateStopList = []
@@ -19,15 +19,17 @@ def deserialize_json(data: list) -> RouteTransitIntermediateStopList:
         if item is None:
             continue
         out.append(
-            capo_geo_routes.types.route_transit_intermediate_stop.deserialize_json(item)
+            capo_geo_routes.types.route_transit_intermediate_stop._deserialize_json(
+                item
+            )
         )
     return out
 
 
-def redact_sensitive(value: RouteTransitIntermediateStopList) -> list[Any]:
+def _redact_sensitive(value: RouteTransitIntermediateStopList) -> list[Any]:
     import capo_geo_routes.types.route_transit_intermediate_stop
 
     return [
-        capo_geo_routes.types.route_transit_intermediate_stop.redact_sensitive(item)
+        capo_geo_routes.types.route_transit_intermediate_stop._redact_sensitive(item)
         for item in value
     ]

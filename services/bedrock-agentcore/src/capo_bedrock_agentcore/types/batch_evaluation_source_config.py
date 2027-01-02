@@ -16,13 +16,13 @@ class BatchEvaluationSourceConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchEvaluationSourceConfig) -> dict:
+def _serialize_json(value: BatchEvaluationSourceConfig) -> dict:
     out: dict = {}
     out["batchEvaluationArn"] = value["batch_evaluation_arn"]
     return out
 
 
-def deserialize_json(data: dict) -> BatchEvaluationSourceConfig:
+def _deserialize_json(data: dict) -> BatchEvaluationSourceConfig:
     out: BatchEvaluationSourceConfig = {}  # type: ignore[typeddict-item]
     if data.get("batchEvaluationArn") is not None:
         out["batch_evaluation_arn"] = data["batchEvaluationArn"]

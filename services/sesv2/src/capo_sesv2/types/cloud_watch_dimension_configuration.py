@@ -24,13 +24,13 @@ class CloudWatchDimensionConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CloudWatchDimensionConfiguration) -> dict:
+def _serialize_json(value: CloudWatchDimensionConfiguration) -> dict:
     out: dict = {}
     out["DimensionName"] = value["dimension_name"]
     import capo_sesv2.types.dimension_value_source
 
     out["DimensionValueSource"] = (
-        capo_sesv2.types.dimension_value_source.serialize_json(
+        capo_sesv2.types.dimension_value_source._serialize_json(
             value["dimension_value_source"]
         )
     )
@@ -38,7 +38,7 @@ def serialize_json(value: CloudWatchDimensionConfiguration) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> CloudWatchDimensionConfiguration:
+def _deserialize_json(data: dict) -> CloudWatchDimensionConfiguration:
     out: CloudWatchDimensionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("DimensionName") is not None:
         out["dimension_name"] = data["DimensionName"]
@@ -48,7 +48,7 @@ def deserialize_json(data: dict) -> CloudWatchDimensionConfiguration:
         import capo_sesv2.types.dimension_value_source
 
         out["dimension_value_source"] = (
-            capo_sesv2.types.dimension_value_source.deserialize_json(
+            capo_sesv2.types.dimension_value_source._deserialize_json(
                 data["DimensionValueSource"]
             )
         )

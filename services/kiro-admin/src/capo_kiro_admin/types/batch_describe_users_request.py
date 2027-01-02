@@ -17,24 +17,24 @@ class BatchDescribeUsersRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: BatchDescribeUsersRequest) -> dict:
+def _serialize_aws_json_1_0(value: BatchDescribeUsersRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     import capo_kiro_admin.types.external_ids
 
-    out["userIds"] = capo_kiro_admin.types.external_ids.serialize_aws_json_1_0(
+    out["userIds"] = capo_kiro_admin.types.external_ids._serialize_aws_json_1_0(
         value["user_ids"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: BatchDescribeUsersRequest) -> dict:
+def _serialize_cbor(value: BatchDescribeUsersRequest) -> dict:
     out: dict = {}
     out["profileArn"] = value["profile_arn"]
     import capo_kiro_admin.types.external_ids
 
-    out["userIds"] = capo_kiro_admin.types.external_ids.serialize_cbor(
+    out["userIds"] = capo_kiro_admin.types.external_ids._serialize_cbor(
         value["user_ids"]
     )
     return out

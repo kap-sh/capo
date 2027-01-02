@@ -17,7 +17,7 @@ class CreateMilestoneOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateMilestoneOutput:
+def _deserialize_json(data: dict) -> CreateMilestoneOutput:
     out: CreateMilestoneOutput = {}  # type: ignore[typeddict-item]
     if data.get("WorkloadId") is not None:
         out["workload_id"] = data["WorkloadId"]

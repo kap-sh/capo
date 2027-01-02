@@ -32,7 +32,7 @@ class AssignmentSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
+def _deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
     out: AssignmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("principalId") is not None:
         out["principal_id"] = data["principalId"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types.principal_type
 
         out["principal_type"] = (
-            capo_kiro_admin.types.principal_type.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.principal_type._deserialize_aws_json_1_0(
                 data["principalType"]
             )
         )
@@ -56,7 +56,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types.subscription_type
 
         out["subscription_type"] = (
-            capo_kiro_admin.types.subscription_type.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.subscription_type._deserialize_aws_json_1_0(
                 data["subscriptionType"]
             )
         )
@@ -70,7 +70,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["created_at"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["createdAt"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["expires_at"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["expiresAt"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types.subscription_type
 
         out["scheduled_subscription_type"] = (
-            capo_kiro_admin.types.subscription_type.deserialize_aws_json_1_0(
+            capo_kiro_admin.types.subscription_type._deserialize_aws_json_1_0(
                 data["scheduledSubscriptionType"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["scheduled_change_at"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["scheduledChangeAt"]
             )
         )
@@ -102,7 +102,7 @@ def deserialize_aws_json_1_0(data: dict) -> AssignmentSummary:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AssignmentSummary:
+def _deserialize_cbor(data: dict) -> AssignmentSummary:
     out: AssignmentSummary = {}  # type: ignore[typeddict-item]
     if data.get("principalId") is not None:
         out["principal_id"] = data["principalId"]
@@ -111,7 +111,7 @@ def deserialize_cbor(data: dict) -> AssignmentSummary:
     if data.get("principalType") is not None:
         import capo_kiro_admin.types.principal_type
 
-        out["principal_type"] = capo_kiro_admin.types.principal_type.deserialize_cbor(
+        out["principal_type"] = capo_kiro_admin.types.principal_type._deserialize_cbor(
             data["principalType"]
         )
     else:
@@ -124,7 +124,7 @@ def deserialize_cbor(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types.subscription_type
 
         out["subscription_type"] = (
-            capo_kiro_admin.types.subscription_type.deserialize_cbor(
+            capo_kiro_admin.types.subscription_type._deserialize_cbor(
                 data["subscriptionType"]
             )
         )
@@ -137,20 +137,20 @@ def deserialize_cbor(data: dict) -> AssignmentSummary:
     if data.get("createdAt") is not None:
         import capo_kiro_admin.types._prelude.timestamp
 
-        out["created_at"] = capo_kiro_admin.types._prelude.timestamp.deserialize_cbor(
+        out["created_at"] = capo_kiro_admin.types._prelude.timestamp._deserialize_cbor(
             data["createdAt"]
         )
     if data.get("expiresAt") is not None:
         import capo_kiro_admin.types._prelude.timestamp
 
-        out["expires_at"] = capo_kiro_admin.types._prelude.timestamp.deserialize_cbor(
+        out["expires_at"] = capo_kiro_admin.types._prelude.timestamp._deserialize_cbor(
             data["expiresAt"]
         )
     if data.get("scheduledSubscriptionType") is not None:
         import capo_kiro_admin.types.subscription_type
 
         out["scheduled_subscription_type"] = (
-            capo_kiro_admin.types.subscription_type.deserialize_cbor(
+            capo_kiro_admin.types.subscription_type._deserialize_cbor(
                 data["scheduledSubscriptionType"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_cbor(data: dict) -> AssignmentSummary:
         import capo_kiro_admin.types._prelude.timestamp
 
         out["scheduled_change_at"] = (
-            capo_kiro_admin.types._prelude.timestamp.deserialize_cbor(
+            capo_kiro_admin.types._prelude.timestamp._deserialize_cbor(
                 data["scheduledChangeAt"]
             )
         )

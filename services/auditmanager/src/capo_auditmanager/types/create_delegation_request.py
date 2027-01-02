@@ -23,7 +23,7 @@ class CreateDelegationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateDelegationRequest) -> dict:
+def _serialize_json(value: CreateDelegationRequest) -> dict:
     out: dict = {}
     if "comment" in value:
         out["comment"] = value["comment"]
@@ -34,13 +34,13 @@ def serialize_json(value: CreateDelegationRequest) -> dict:
     if "role_type" in value:
         import capo_auditmanager.types.role_type
 
-        out["roleType"] = capo_auditmanager.types.role_type.serialize_json(
+        out["roleType"] = capo_auditmanager.types.role_type._serialize_json(
             value["role_type"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> CreateDelegationRequest:
+def _deserialize_json(data: dict) -> CreateDelegationRequest:
     out: CreateDelegationRequest = {}  # type: ignore[typeddict-item]
     if data.get("comment") is not None:
         out["comment"] = data["comment"]
@@ -51,13 +51,13 @@ def deserialize_json(data: dict) -> CreateDelegationRequest:
     if data.get("roleType") is not None:
         import capo_auditmanager.types.role_type
 
-        out["role_type"] = capo_auditmanager.types.role_type.deserialize_json(
+        out["role_type"] = capo_auditmanager.types.role_type._deserialize_json(
             data["roleType"]
         )
     return out
 
 
-def redact_sensitive(value: CreateDelegationRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateDelegationRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "comment" in value:
         out["comment"] = "*** Sensitive Data Redacted ***"

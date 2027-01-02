@@ -10,9 +10,9 @@ ProresParControl: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ProresParControl) -> str:
+def _serialize_json(value: ProresParControl) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ProresParControl:
+def _deserialize_json(data: str) -> ProresParControl:
     return cast(ProresParControl, data)

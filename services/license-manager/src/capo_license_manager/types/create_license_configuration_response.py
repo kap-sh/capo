@@ -14,7 +14,7 @@ class CreateLicenseConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> CreateLicenseConfigurationResponse:
+def _deserialize_aws_json_1_1(data: dict) -> CreateLicenseConfigurationResponse:
     out: CreateLicenseConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("LicenseConfigurationArn") is not None:
         out["license_configuration_arn"] = data["LicenseConfigurationArn"]

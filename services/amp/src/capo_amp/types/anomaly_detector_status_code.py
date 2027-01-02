@@ -14,5 +14,5 @@ AnomalyDetectorStatusCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> AnomalyDetectorStatusCode:
+def _deserialize_json(data: str) -> AnomalyDetectorStatusCode:
     return cast(AnomalyDetectorStatusCode, data)

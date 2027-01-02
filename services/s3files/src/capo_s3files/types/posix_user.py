@@ -20,20 +20,20 @@ class PosixUser(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PosixUser) -> dict:
+def _serialize_json(value: PosixUser) -> dict:
     out: dict = {}
     out["uid"] = value["uid"]
     out["gid"] = value["gid"]
     if "secondary_gids" in value:
         import capo_s3files.types.secondary_gids
 
-        out["secondaryGids"] = capo_s3files.types.secondary_gids.serialize_json(
+        out["secondaryGids"] = capo_s3files.types.secondary_gids._serialize_json(
             value["secondary_gids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> PosixUser:
+def _deserialize_json(data: dict) -> PosixUser:
     out: PosixUser = {}  # type: ignore[typeddict-item]
     if data.get("uid") is not None:
         out["uid"] = data["uid"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> PosixUser:
     if data.get("secondaryGids") is not None:
         import capo_s3files.types.secondary_gids
 
-        out["secondary_gids"] = capo_s3files.types.secondary_gids.deserialize_json(
+        out["secondary_gids"] = capo_s3files.types.secondary_gids._deserialize_json(
             data["secondaryGids"]
         )
     return out

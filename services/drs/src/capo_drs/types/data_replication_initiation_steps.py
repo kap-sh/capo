@@ -11,7 +11,7 @@ DataReplicationInitiationSteps: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> DataReplicationInitiationSteps:
+def _deserialize_json(data: list) -> DataReplicationInitiationSteps:
     import capo_drs.types.data_replication_initiation_step
 
     out: DataReplicationInitiationSteps = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> DataReplicationInitiationSteps:
         if item is None:
             continue
         out.append(
-            capo_drs.types.data_replication_initiation_step.deserialize_json(item)
+            capo_drs.types.data_replication_initiation_step._deserialize_json(item)
         )
     return out

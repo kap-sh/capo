@@ -37,27 +37,27 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "AccessDeniedException":
-            raise capo_securityhub.errors.access_denied_exception.AccessDeniedException.from_json(
+            raise capo_securityhub.errors.access_denied_exception.AccessDeniedException._from_json(
                 data, message, response=response
             )
         case "InternalException":
-            raise capo_securityhub.errors.internal_exception.InternalException.from_json(
+            raise capo_securityhub.errors.internal_exception.InternalException._from_json(
                 data, message, response=response
             )
         case "InvalidAccessException":
-            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException.from_json(
+            raise capo_securityhub.errors.invalid_access_exception.InvalidAccessException._from_json(
                 data, message, response=response
             )
         case "InvalidInputException":
-            raise capo_securityhub.errors.invalid_input_exception.InvalidInputException.from_json(
+            raise capo_securityhub.errors.invalid_input_exception.InvalidInputException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_securityhub.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case "ResourceNotFoundException":
-            raise capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException.from_json(
+            raise capo_securityhub.errors.resource_not_found_exception.ResourceNotFoundException._from_json(
                 data, message, response=response
             )
         case _:
@@ -67,7 +67,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.get_configuration_policy_response.GetConfigurationPolicyResponse:
-    out: capo_securityhub.types.get_configuration_policy_response.GetConfigurationPolicyResponse = capo_securityhub.types.get_configuration_policy_response.deserialize_json(
+    out: capo_securityhub.types.get_configuration_policy_response.GetConfigurationPolicyResponse = capo_securityhub.types.get_configuration_policy_response._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -76,7 +76,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_securityhub.types.get_configuration_policy_response.GetConfigurationPolicyResponse:
-    out: capo_securityhub.types.get_configuration_policy_response.GetConfigurationPolicyResponse = capo_securityhub.types.get_configuration_policy_response.deserialize_json(
+    out: capo_securityhub.types.get_configuration_policy_response.GetConfigurationPolicyResponse = capo_securityhub.types.get_configuration_policy_response._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out

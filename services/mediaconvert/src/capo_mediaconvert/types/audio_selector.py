@@ -75,13 +75,13 @@ class AudioSelector(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioSelector) -> dict:
+def _serialize_json(value: AudioSelector) -> dict:
     out: dict = {}
     if "audio_duration_correction" in value:
         import capo_mediaconvert.types.audio_duration_correction
 
         out["audioDurationCorrection"] = (
-            capo_mediaconvert.types.audio_duration_correction.serialize_json(
+            capo_mediaconvert.types.audio_duration_correction._serialize_json(
                 value["audio_duration_correction"]
             )
         )
@@ -91,7 +91,7 @@ def serialize_json(value: AudioSelector) -> dict:
         import capo_mediaconvert.types.audio_default_selection
 
         out["defaultSelection"] = (
-            capo_mediaconvert.types.audio_default_selection.serialize_json(
+            capo_mediaconvert.types.audio_default_selection._serialize_json(
                 value["default_selection"]
             )
         )
@@ -101,14 +101,14 @@ def serialize_json(value: AudioSelector) -> dict:
         import capo_mediaconvert.types.hls_rendition_group_settings
 
         out["hlsRenditionGroupSettings"] = (
-            capo_mediaconvert.types.hls_rendition_group_settings.serialize_json(
+            capo_mediaconvert.types.hls_rendition_group_settings._serialize_json(
                 value["hls_rendition_group_settings"]
             )
         )
     if "language_code" in value:
         import capo_mediaconvert.types.language_code
 
-        out["languageCode"] = capo_mediaconvert.types.language_code.serialize_json(
+        out["languageCode"] = capo_mediaconvert.types.language_code._serialize_json(
             value["language_code"]
         )
     if "offset" in value:
@@ -117,7 +117,7 @@ def serialize_json(value: AudioSelector) -> dict:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["pids"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.serialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._serialize_json(
                 value["pids"]
             )
         )
@@ -126,14 +126,14 @@ def serialize_json(value: AudioSelector) -> dict:
     if "remix_settings" in value:
         import capo_mediaconvert.types.remix_settings
 
-        out["remixSettings"] = capo_mediaconvert.types.remix_settings.serialize_json(
+        out["remixSettings"] = capo_mediaconvert.types.remix_settings._serialize_json(
             value["remix_settings"]
         )
     if "selector_type" in value:
         import capo_mediaconvert.types.audio_selector_type
 
         out["selectorType"] = (
-            capo_mediaconvert.types.audio_selector_type.serialize_json(
+            capo_mediaconvert.types.audio_selector_type._serialize_json(
                 value["selector_type"]
             )
         )
@@ -141,7 +141,7 @@ def serialize_json(value: AudioSelector) -> dict:
         import capo_mediaconvert.types.audio_smpte337_passthrough
 
         out["smpte337Passthrough"] = (
-            capo_mediaconvert.types.audio_smpte337_passthrough.serialize_json(
+            capo_mediaconvert.types.audio_smpte337_passthrough._serialize_json(
                 value["smpte337_passthrough"]
             )
         )
@@ -149,7 +149,7 @@ def serialize_json(value: AudioSelector) -> dict:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["streams"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.serialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._serialize_json(
                 value["streams"]
             )
         )
@@ -157,20 +157,20 @@ def serialize_json(value: AudioSelector) -> dict:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["tracks"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.serialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._serialize_json(
                 value["tracks"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioSelector:
+def _deserialize_json(data: dict) -> AudioSelector:
     out: AudioSelector = {}  # type: ignore[typeddict-item]
     if data.get("audioDurationCorrection") is not None:
         import capo_mediaconvert.types.audio_duration_correction
 
         out["audio_duration_correction"] = (
-            capo_mediaconvert.types.audio_duration_correction.deserialize_json(
+            capo_mediaconvert.types.audio_duration_correction._deserialize_json(
                 data["audioDurationCorrection"]
             )
         )
@@ -180,7 +180,7 @@ def deserialize_json(data: dict) -> AudioSelector:
         import capo_mediaconvert.types.audio_default_selection
 
         out["default_selection"] = (
-            capo_mediaconvert.types.audio_default_selection.deserialize_json(
+            capo_mediaconvert.types.audio_default_selection._deserialize_json(
                 data["defaultSelection"]
             )
         )
@@ -190,14 +190,14 @@ def deserialize_json(data: dict) -> AudioSelector:
         import capo_mediaconvert.types.hls_rendition_group_settings
 
         out["hls_rendition_group_settings"] = (
-            capo_mediaconvert.types.hls_rendition_group_settings.deserialize_json(
+            capo_mediaconvert.types.hls_rendition_group_settings._deserialize_json(
                 data["hlsRenditionGroupSettings"]
             )
         )
     if data.get("languageCode") is not None:
         import capo_mediaconvert.types.language_code
 
-        out["language_code"] = capo_mediaconvert.types.language_code.deserialize_json(
+        out["language_code"] = capo_mediaconvert.types.language_code._deserialize_json(
             data["languageCode"]
         )
     if data.get("offset") is not None:
@@ -206,7 +206,7 @@ def deserialize_json(data: dict) -> AudioSelector:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["pids"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._deserialize_json(
                 data["pids"]
             )
         )
@@ -215,14 +215,16 @@ def deserialize_json(data: dict) -> AudioSelector:
     if data.get("remixSettings") is not None:
         import capo_mediaconvert.types.remix_settings
 
-        out["remix_settings"] = capo_mediaconvert.types.remix_settings.deserialize_json(
-            data["remixSettings"]
+        out["remix_settings"] = (
+            capo_mediaconvert.types.remix_settings._deserialize_json(
+                data["remixSettings"]
+            )
         )
     if data.get("selectorType") is not None:
         import capo_mediaconvert.types.audio_selector_type
 
         out["selector_type"] = (
-            capo_mediaconvert.types.audio_selector_type.deserialize_json(
+            capo_mediaconvert.types.audio_selector_type._deserialize_json(
                 data["selectorType"]
             )
         )
@@ -230,7 +232,7 @@ def deserialize_json(data: dict) -> AudioSelector:
         import capo_mediaconvert.types.audio_smpte337_passthrough
 
         out["smpte337_passthrough"] = (
-            capo_mediaconvert.types.audio_smpte337_passthrough.deserialize_json(
+            capo_mediaconvert.types.audio_smpte337_passthrough._deserialize_json(
                 data["smpte337Passthrough"]
             )
         )
@@ -238,7 +240,7 @@ def deserialize_json(data: dict) -> AudioSelector:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["streams"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._deserialize_json(
                 data["streams"]
             )
         )
@@ -246,7 +248,7 @@ def deserialize_json(data: dict) -> AudioSelector:
         import capo_mediaconvert.types.__list_of__integer_min1_max2147483647
 
         out["tracks"] = (
-            capo_mediaconvert.types.__list_of__integer_min1_max2147483647.deserialize_json(
+            capo_mediaconvert.types.__list_of__integer_min1_max2147483647._deserialize_json(
                 data["tracks"]
             )
         )

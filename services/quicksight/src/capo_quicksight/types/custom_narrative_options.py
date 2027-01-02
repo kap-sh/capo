@@ -14,13 +14,13 @@ class CustomNarrativeOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomNarrativeOptions) -> dict:
+def _serialize_json(value: CustomNarrativeOptions) -> dict:
     out: dict = {}
     out["Narrative"] = value["narrative"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomNarrativeOptions:
+def _deserialize_json(data: dict) -> CustomNarrativeOptions:
     out: CustomNarrativeOptions = {}  # type: ignore[typeddict-item]
     if data.get("Narrative") is not None:
         out["narrative"] = data["Narrative"]

@@ -11,9 +11,9 @@ DomainPatterns: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DomainPatterns) -> list:
+def _serialize_json(value: DomainPatterns) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> DomainPatterns:
+def _deserialize_json(data: list) -> DomainPatterns:
     return [item for item in data if item is not None]

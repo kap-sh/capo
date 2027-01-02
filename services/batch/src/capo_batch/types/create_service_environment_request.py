@@ -30,7 +30,7 @@ class CreateServiceEnvironmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateServiceEnvironmentRequest) -> dict:
+def _serialize_json(value: CreateServiceEnvironmentRequest) -> dict:
     out: dict = {}
     if "service_environment_name" in value:
         out["serviceEnvironmentName"] = value["service_environment_name"]
@@ -38,24 +38,24 @@ def serialize_json(value: CreateServiceEnvironmentRequest) -> dict:
         import capo_batch.types.service_environment_type
 
         out["serviceEnvironmentType"] = (
-            capo_batch.types.service_environment_type.serialize_json(
+            capo_batch.types.service_environment_type._serialize_json(
                 value["service_environment_type"]
             )
         )
     if "state" in value:
         import capo_batch.types.service_environment_state
 
-        out["state"] = capo_batch.types.service_environment_state.serialize_json(
+        out["state"] = capo_batch.types.service_environment_state._serialize_json(
             value["state"]
         )
     if "capacity_limits" in value:
         import capo_batch.types.capacity_limits
 
-        out["capacityLimits"] = capo_batch.types.capacity_limits.serialize_json(
+        out["capacityLimits"] = capo_batch.types.capacity_limits._serialize_json(
             value["capacity_limits"]
         )
     if "tags" in value:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.serialize_json(value["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._serialize_json(value["tags"])
     return out

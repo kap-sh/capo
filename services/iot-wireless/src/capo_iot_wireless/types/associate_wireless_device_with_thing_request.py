@@ -17,7 +17,7 @@ class AssociateWirelessDeviceWithThingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AssociateWirelessDeviceWithThingRequest) -> dict:
+def _serialize_json(value: AssociateWirelessDeviceWithThingRequest) -> dict:
     out: dict = {}
     out["ThingArn"] = value["thing_arn"]
     return out

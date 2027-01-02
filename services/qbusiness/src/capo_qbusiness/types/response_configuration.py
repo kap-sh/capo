@@ -16,26 +16,26 @@ class ResponseConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ResponseConfiguration) -> dict:
+def _serialize_json(value: ResponseConfiguration) -> dict:
     out: dict = {}
     if "instruction_collection" in value:
         import capo_qbusiness.types.instruction_collection
 
         out["instructionCollection"] = (
-            capo_qbusiness.types.instruction_collection.serialize_json(
+            capo_qbusiness.types.instruction_collection._serialize_json(
                 value["instruction_collection"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ResponseConfiguration:
+def _deserialize_json(data: dict) -> ResponseConfiguration:
     out: ResponseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("instructionCollection") is not None:
         import capo_qbusiness.types.instruction_collection
 
         out["instruction_collection"] = (
-            capo_qbusiness.types.instruction_collection.deserialize_json(
+            capo_qbusiness.types.instruction_collection._deserialize_json(
                 data["instructionCollection"]
             )
         )

@@ -9,5 +9,5 @@ IngestionRequestSource: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> IngestionRequestSource:
+def _deserialize_json(data: str) -> IngestionRequestSource:
     return cast(IngestionRequestSource, data)

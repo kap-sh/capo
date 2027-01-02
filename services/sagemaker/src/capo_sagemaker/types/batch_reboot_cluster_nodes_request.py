@@ -24,21 +24,21 @@ class BatchRebootClusterNodesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: BatchRebootClusterNodesRequest) -> dict:
+def _serialize_aws_json_1_1(value: BatchRebootClusterNodesRequest) -> dict:
     out: dict = {}
     if "cluster_name" in value:
         out["ClusterName"] = value["cluster_name"]
     if "node_ids" in value:
         import capo_sagemaker.types.cluster_node_ids
 
-        out["NodeIds"] = capo_sagemaker.types.cluster_node_ids.serialize_aws_json_1_1(
+        out["NodeIds"] = capo_sagemaker.types.cluster_node_ids._serialize_aws_json_1_1(
             value["node_ids"]
         )
     if "node_logical_ids" in value:
         import capo_sagemaker.types.cluster_node_logical_id_list
 
         out["NodeLogicalIds"] = (
-            capo_sagemaker.types.cluster_node_logical_id_list.serialize_aws_json_1_1(
+            capo_sagemaker.types.cluster_node_logical_id_list._serialize_aws_json_1_1(
                 value["node_logical_ids"]
             )
         )

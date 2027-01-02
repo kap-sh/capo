@@ -11,7 +11,7 @@ AIRecommendationDeploymentS3ChannelList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> AIRecommendationDeploymentS3ChannelList:
+def _deserialize_aws_json_1_1(data: list) -> AIRecommendationDeploymentS3ChannelList:
     import capo_sagemaker.types.ai_recommendation_deployment_s3_channel
 
     out: AIRecommendationDeploymentS3ChannelList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> AIRecommendationDeploymentS3ChannelL
         if item is None:
             continue
         out.append(
-            capo_sagemaker.types.ai_recommendation_deployment_s3_channel.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_recommendation_deployment_s3_channel._deserialize_aws_json_1_1(
                 item
             )
         )

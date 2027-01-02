@@ -18,14 +18,14 @@ class ConfigurationSettingsValidationMessages(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ConfigurationSettingsValidationMessages:
+def _deserialize_query(el: Element) -> ConfigurationSettingsValidationMessages:
     out: ConfigurationSettingsValidationMessages = {}  # type: ignore[typeddict-item]
     child_messages = el.find("Messages")
     if child_messages is not None:
         import capo_elastic_beanstalk.types.validation_messages_list
 
         out["messages"] = (
-            capo_elastic_beanstalk.types.validation_messages_list.deserialize_query(
+            capo_elastic_beanstalk.types.validation_messages_list._deserialize_query(
                 child_messages
             )
         )

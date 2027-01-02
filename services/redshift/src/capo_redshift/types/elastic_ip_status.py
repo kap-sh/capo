@@ -18,7 +18,7 @@ class ElasticIpStatus(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ElasticIpStatus:
+def _deserialize_query(el: Element) -> ElasticIpStatus:
     out: ElasticIpStatus = {}  # type: ignore[typeddict-item]
     child_elastic_ip = el.find("ElasticIp")
     if child_elastic_ip is not None:

@@ -162,7 +162,7 @@ class AsyncCloud9Client:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncCloud9ClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -274,11 +274,11 @@ class AsyncCloud9Client:
         ) -> dict[str, Any]:
             import capo_cloud9.types.create_environment_ec2_request
 
-            return capo_cloud9.types.create_environment_ec2_request.redact_sensitive(
+            return capo_cloud9.types.create_environment_ec2_request._redact_sensitive(
                 input_
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("CreateEnvironmentEC2", redact_input=_redact_input),
         )
@@ -358,7 +358,7 @@ class AsyncCloud9Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateEnvironmentMembership")
         )
         input_: capo_cloud9.types.create_environment_membership_request.CreateEnvironmentMembershipRequest = {
@@ -417,7 +417,7 @@ class AsyncCloud9Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironment")
         )
         input_: capo_cloud9.types.delete_environment_request.DeleteEnvironmentRequest = {
@@ -476,7 +476,7 @@ class AsyncCloud9Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteEnvironmentMembership")
         )
         input_: capo_cloud9.types.delete_environment_membership_request.DeleteEnvironmentMembershipRequest = {
@@ -555,7 +555,7 @@ class AsyncCloud9Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEnvironmentMemberships")
         )
         input_: capo_cloud9.types.describe_environment_memberships_request.DescribeEnvironmentMembershipsRequest = {}
@@ -655,11 +655,11 @@ class AsyncCloud9Client:
         ) -> dict[str, Any]:
             import capo_cloud9.types.describe_environments_result
 
-            return capo_cloud9.types.describe_environments_result.redact_sensitive(
+            return capo_cloud9.types.describe_environments_result._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("DescribeEnvironments", redact_output=_redact_output),
         )
@@ -717,7 +717,7 @@ class AsyncCloud9Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeEnvironmentStatus")
         )
         input_: capo_cloud9.types.describe_environment_status_request.DescribeEnvironmentStatusRequest = {
@@ -776,7 +776,7 @@ class AsyncCloud9Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListEnvironments")
         )
         input_: capo_cloud9.types.list_environments_request.ListEnvironmentsRequest = {}
@@ -853,11 +853,11 @@ class AsyncCloud9Client:
         ) -> dict[str, Any]:
             import capo_cloud9.types.list_tags_for_resource_response
 
-            return capo_cloud9.types.list_tags_for_resource_response.redact_sensitive(
+            return capo_cloud9.types.list_tags_for_resource_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("ListTagsForResource", redact_output=_redact_output),
         )
@@ -914,9 +914,9 @@ class AsyncCloud9Client:
         ) -> dict[str, Any]:
             import capo_cloud9.types.tag_resource_request
 
-            return capo_cloud9.types.tag_resource_request.redact_sensitive(input_)
+            return capo_cloud9.types.tag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("TagResource", redact_input=_redact_input),
         )
@@ -974,9 +974,9 @@ class AsyncCloud9Client:
         ) -> dict[str, Any]:
             import capo_cloud9.types.untag_resource_request
 
-            return capo_cloud9.types.untag_resource_request.redact_sensitive(input_)
+            return capo_cloud9.types.untag_resource_request._redact_sensitive(input_)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UntagResource", redact_input=_redact_input),
         )
@@ -1050,9 +1050,11 @@ class AsyncCloud9Client:
         ) -> dict[str, Any]:
             import capo_cloud9.types.update_environment_request
 
-            return capo_cloud9.types.update_environment_request.redact_sensitive(input_)
+            return capo_cloud9.types.update_environment_request._redact_sensitive(
+                input_
+            )
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides,
             OperationLogging("UpdateEnvironment", redact_input=_redact_input),
         )
@@ -1120,7 +1122,7 @@ class AsyncCloud9Client:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateEnvironmentMembership")
         )
         input_: capo_cloud9.types.update_environment_membership_request.UpdateEnvironmentMembershipRequest = {

@@ -22,7 +22,7 @@ class CognitoStreams(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CognitoStreams) -> dict:
+def _serialize_json(value: CognitoStreams) -> dict:
     out: dict = {}
     if "stream_name" in value:
         out["StreamName"] = value["stream_name"]
@@ -32,14 +32,14 @@ def serialize_json(value: CognitoStreams) -> dict:
         import capo_cognito_sync.types.streaming_status
 
         out["StreamingStatus"] = (
-            capo_cognito_sync.types.streaming_status.serialize_json(
+            capo_cognito_sync.types.streaming_status._serialize_json(
                 value["streaming_status"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CognitoStreams:
+def _deserialize_json(data: dict) -> CognitoStreams:
     out: CognitoStreams = {}  # type: ignore[typeddict-item]
     if data.get("StreamName") is not None:
         out["stream_name"] = data["StreamName"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> CognitoStreams:
         import capo_cognito_sync.types.streaming_status
 
         out["streaming_status"] = (
-            capo_cognito_sync.types.streaming_status.deserialize_json(
+            capo_cognito_sync.types.streaming_status._deserialize_json(
                 data["StreamingStatus"]
             )
         )

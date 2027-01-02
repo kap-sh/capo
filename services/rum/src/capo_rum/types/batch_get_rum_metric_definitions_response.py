@@ -18,12 +18,12 @@ class BatchGetRumMetricDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetRumMetricDefinitionsResponse:
+def _deserialize_json(data: dict) -> BatchGetRumMetricDefinitionsResponse:
     out: BatchGetRumMetricDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("MetricDefinitions") is not None:
         import capo_rum.types.metric_definitions
 
-        out["metric_definitions"] = capo_rum.types.metric_definitions.deserialize_json(
+        out["metric_definitions"] = capo_rum.types.metric_definitions._deserialize_json(
             data["MetricDefinitions"]
         )
     if data.get("NextToken") is not None:

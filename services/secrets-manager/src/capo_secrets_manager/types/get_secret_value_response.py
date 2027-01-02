@@ -42,7 +42,7 @@ class GetSecretValueResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetSecretValueResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetSecretValueResponse:
     out: GetSecretValueResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSecretValueResponse:
         import capo_secrets_manager.types.secret_binary_type
 
         out["secret_binary"] = (
-            capo_secrets_manager.types.secret_binary_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_binary_type._deserialize_aws_json_1_1(
                 data["SecretBinary"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_aws_json_1_1(data: dict) -> GetSecretValueResponse:
         import capo_secrets_manager.types.secret_version_stages_type
 
         out["version_stages"] = (
-            capo_secrets_manager.types.secret_version_stages_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_version_stages_type._deserialize_aws_json_1_1(
                 data["VersionStages"]
             )
         )
@@ -72,14 +72,14 @@ def deserialize_aws_json_1_1(data: dict) -> GetSecretValueResponse:
         import capo_secrets_manager.types.created_date_type
 
         out["created_date"] = (
-            capo_secrets_manager.types.created_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.created_date_type._deserialize_aws_json_1_1(
                 data["CreatedDate"]
             )
         )
     return out
 
 
-def redact_sensitive(value: GetSecretValueResponse) -> dict[str, Any]:
+def _redact_sensitive(value: GetSecretValueResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "secret_binary" in value:
         out["secret_binary"] = "*** Sensitive Data Redacted ***"

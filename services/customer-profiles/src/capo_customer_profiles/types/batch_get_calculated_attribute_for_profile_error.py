@@ -20,7 +20,7 @@ class BatchGetCalculatedAttributeForProfileError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileError:
+def _deserialize_json(data: dict) -> BatchGetCalculatedAttributeForProfileError:
     out: BatchGetCalculatedAttributeForProfileError = {}  # type: ignore[typeddict-item]
     if data.get("Code") is not None:
         out["code"] = data["Code"]

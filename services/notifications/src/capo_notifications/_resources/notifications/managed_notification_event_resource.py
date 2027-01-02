@@ -82,11 +82,11 @@ class ManagedNotificationEventResource:
         ) -> dict[str, Any]:
             import capo_notifications.types.get_managed_notification_event_response
 
-            return capo_notifications.types.get_managed_notification_event_response.redact_sensitive(
+            return capo_notifications.types.get_managed_notification_event_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetManagedNotificationEvent", redact_output=_redact_output
@@ -159,7 +159,7 @@ class ManagedNotificationEventResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedNotificationEvents")
         )
         input_: capo_notifications.types.list_managed_notification_events_request.ListManagedNotificationEventsRequest = {}
@@ -237,11 +237,11 @@ class AsyncManagedNotificationEventResource:
         ) -> dict[str, Any]:
             import capo_notifications.types.get_managed_notification_event_response
 
-            return capo_notifications.types.get_managed_notification_event_response.redact_sensitive(
+            return capo_notifications.types.get_managed_notification_event_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "GetManagedNotificationEvent", redact_output=_redact_output
@@ -315,7 +315,7 @@ class AsyncManagedNotificationEventResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListManagedNotificationEvents")
         )
         input_: capo_notifications.types.list_managed_notification_events_request.ListManagedNotificationEventsRequest = {}

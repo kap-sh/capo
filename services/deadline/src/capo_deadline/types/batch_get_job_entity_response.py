@@ -17,13 +17,13 @@ class BatchGetJobEntityResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchGetJobEntityResponse:
+def _deserialize_json(data: dict) -> BatchGetJobEntityResponse:
     out: BatchGetJobEntityResponse = {}  # type: ignore[typeddict-item]
     if data.get("entities") is not None:
         import capo_deadline.types.batch_get_job_entity_list
 
         out["entities"] = (
-            capo_deadline.types.batch_get_job_entity_list.deserialize_json(
+            capo_deadline.types.batch_get_job_entity_list._deserialize_json(
                 data["entities"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_json(data: dict) -> BatchGetJobEntityResponse:
         import capo_deadline.types.batch_get_job_entity_errors
 
         out["errors"] = (
-            capo_deadline.types.batch_get_job_entity_errors.deserialize_json(
+            capo_deadline.types.batch_get_job_entity_errors._deserialize_json(
                 data["errors"]
             )
         )
@@ -42,13 +42,13 @@ def deserialize_json(data: dict) -> BatchGetJobEntityResponse:
     return out
 
 
-def redact_sensitive(value: BatchGetJobEntityResponse) -> dict[str, Any]:
+def _redact_sensitive(value: BatchGetJobEntityResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "entities" in value:
         import capo_deadline.types.batch_get_job_entity_list
 
         out["entities"] = (
-            capo_deadline.types.batch_get_job_entity_list.redact_sensitive(
+            capo_deadline.types.batch_get_job_entity_list._redact_sensitive(
                 value["entities"]
             )
         )

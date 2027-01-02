@@ -11,12 +11,12 @@ DeploymentSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> DeploymentSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> DeploymentSummaryList:
     import capo_proton.types.deployment_summary
 
     out: DeploymentSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_proton.types.deployment_summary.deserialize_aws_json_1_0(item))
+        out.append(capo_proton.types.deployment_summary._deserialize_aws_json_1_0(item))
     return out

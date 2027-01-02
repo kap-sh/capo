@@ -22,18 +22,18 @@ class PostgreSQLCatalogTarget(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: PostgreSQLCatalogTarget) -> dict:
+def _serialize_aws_json_1_1(value: PostgreSQLCatalogTarget) -> dict:
     out: dict = {}
     out["Name"] = value["name"]
     import capo_glue.types.one_input
 
-    out["Inputs"] = capo_glue.types.one_input.serialize_aws_json_1_1(value["inputs"])
+    out["Inputs"] = capo_glue.types.one_input._serialize_aws_json_1_1(value["inputs"])
     out["Database"] = value["database"]
     out["Table"] = value["table"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> PostgreSQLCatalogTarget:
+def _deserialize_aws_json_1_1(data: dict) -> PostgreSQLCatalogTarget:
     out: PostgreSQLCatalogTarget = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -42,7 +42,7 @@ def deserialize_aws_json_1_1(data: dict) -> PostgreSQLCatalogTarget:
     if data.get("Inputs") is not None:
         import capo_glue.types.one_input
 
-        out["inputs"] = capo_glue.types.one_input.deserialize_aws_json_1_1(
+        out["inputs"] = capo_glue.types.one_input._deserialize_aws_json_1_1(
             data["Inputs"]
         )
     else:

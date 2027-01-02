@@ -55,7 +55,7 @@ class CreateMeetingRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateMeetingRequest) -> dict:
+def _serialize_json(value: CreateMeetingRequest) -> dict:
     out: dict = {}
     out["ClientRequestToken"] = value["client_request_token"]
     out["MediaRegion"] = value["media_region"]
@@ -66,7 +66,7 @@ def serialize_json(value: CreateMeetingRequest) -> dict:
         import capo_chime_sdk_meetings.types.notifications_configuration
 
         out["NotificationsConfiguration"] = (
-            capo_chime_sdk_meetings.types.notifications_configuration.serialize_json(
+            capo_chime_sdk_meetings.types.notifications_configuration._serialize_json(
                 value["notifications_configuration"]
             )
         )
@@ -74,7 +74,7 @@ def serialize_json(value: CreateMeetingRequest) -> dict:
         import capo_chime_sdk_meetings.types.meeting_features_configuration
 
         out["MeetingFeatures"] = (
-            capo_chime_sdk_meetings.types.meeting_features_configuration.serialize_json(
+            capo_chime_sdk_meetings.types.meeting_features_configuration._serialize_json(
                 value["meeting_features"]
             )
         )
@@ -83,27 +83,27 @@ def serialize_json(value: CreateMeetingRequest) -> dict:
     if "tenant_ids" in value:
         import capo_chime_sdk_meetings.types.tenant_id_list
 
-        out["TenantIds"] = capo_chime_sdk_meetings.types.tenant_id_list.serialize_json(
+        out["TenantIds"] = capo_chime_sdk_meetings.types.tenant_id_list._serialize_json(
             value["tenant_ids"]
         )
     if "tags" in value:
         import capo_chime_sdk_meetings.types.tag_list
 
-        out["Tags"] = capo_chime_sdk_meetings.types.tag_list.serialize_json(
+        out["Tags"] = capo_chime_sdk_meetings.types.tag_list._serialize_json(
             value["tags"]
         )
     if "media_placement_network_type" in value:
         import capo_chime_sdk_meetings.types.media_placement_network_type
 
         out["MediaPlacementNetworkType"] = (
-            capo_chime_sdk_meetings.types.media_placement_network_type.serialize_json(
+            capo_chime_sdk_meetings.types.media_placement_network_type._serialize_json(
                 value["media_placement_network_type"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateMeetingRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateMeetingRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "client_request_token" in value:
         out["client_request_token"] = "*** Sensitive Data Redacted ***"
@@ -115,7 +115,7 @@ def redact_sensitive(value: CreateMeetingRequest) -> dict[str, Any]:
         import capo_chime_sdk_meetings.types.notifications_configuration
 
         out["notifications_configuration"] = (
-            capo_chime_sdk_meetings.types.notifications_configuration.redact_sensitive(
+            capo_chime_sdk_meetings.types.notifications_configuration._redact_sensitive(
                 value["notifications_configuration"]
             )
         )

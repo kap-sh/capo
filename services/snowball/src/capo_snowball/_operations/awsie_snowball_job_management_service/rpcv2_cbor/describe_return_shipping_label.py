@@ -31,15 +31,15 @@ def handle_error(response: zapros.Response) -> Never:
     data, code, message = cbor.parse_error(response)
     match code:
         case "ConflictException":
-            raise capo_snowball.errors.conflict_exception.ConflictException.from_cbor(
+            raise capo_snowball.errors.conflict_exception.ConflictException._from_cbor(
                 data, message, response=response
             )
         case "InvalidJobStateException":
-            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException.from_cbor(
+            raise capo_snowball.errors.invalid_job_state_exception.InvalidJobStateException._from_cbor(
                 data, message, response=response
             )
         case "InvalidResourceException":
-            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException.from_cbor(
+            raise capo_snowball.errors.invalid_resource_exception.InvalidResourceException._from_cbor(
                 data, message, response=response
             )
         case _:
@@ -49,7 +49,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult:
-    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result.deserialize_cbor(
+    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result._deserialize_cbor(
         cbor.loads(response.read())
     )
     return out
@@ -58,7 +58,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult:
-    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result.deserialize_cbor(
+    out: capo_snowball.types.describe_return_shipping_label_result.DescribeReturnShippingLabelResult = capo_snowball.types.describe_return_shipping_label_result._deserialize_cbor(
         cbor.loads(await response.aread())
     )
     return out
@@ -113,7 +113,7 @@ def build_request(
     headers["smithy-protocol"] = "rpc-v2-cbor"
     headers["accept"] = "application/cbor"
     body: bytes | None = cbor.dumps(
-        capo_snowball.types.describe_return_shipping_label_request.serialize_cbor(
+        capo_snowball.types.describe_return_shipping_label_request._serialize_cbor(
             input_
         )
     )

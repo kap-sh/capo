@@ -11,19 +11,19 @@ MetricList: TypeAlias = list["capo_rds.types.metric.Metric"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> MetricList:
+def _deserialize_query(el: Element) -> MetricList:
     import capo_rds.types.metric
 
     out: MetricList = []
     for child in el.findall("member"):
-        out.append(capo_rds.types.metric.deserialize_query(child))
+        out.append(capo_rds.types.metric._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> MetricList:
+def _deserialize_query_flat(parent: Element, tag: str) -> MetricList:
     import capo_rds.types.metric
 
     out: MetricList = []
     for child in parent.findall(tag):
-        out.append(capo_rds.types.metric.deserialize_query(child))
+        out.append(capo_rds.types.metric._deserialize_query(child))
     return out

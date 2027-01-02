@@ -21,7 +21,7 @@ class MultiplexVideoSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiplexVideoSettings) -> dict:
+def _serialize_json(value: MultiplexVideoSettings) -> dict:
     out: dict = {}
     if "constant_bitrate" in value:
         out["constantBitrate"] = value["constant_bitrate"]
@@ -29,14 +29,14 @@ def serialize_json(value: MultiplexVideoSettings) -> dict:
         import capo_medialive.types.multiplex_statmux_video_settings
 
         out["statmuxSettings"] = (
-            capo_medialive.types.multiplex_statmux_video_settings.serialize_json(
+            capo_medialive.types.multiplex_statmux_video_settings._serialize_json(
                 value["statmux_settings"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> MultiplexVideoSettings:
+def _deserialize_json(data: dict) -> MultiplexVideoSettings:
     out: MultiplexVideoSettings = {}  # type: ignore[typeddict-item]
     if data.get("constantBitrate") is not None:
         out["constant_bitrate"] = data["constantBitrate"]
@@ -44,7 +44,7 @@ def deserialize_json(data: dict) -> MultiplexVideoSettings:
         import capo_medialive.types.multiplex_statmux_video_settings
 
         out["statmux_settings"] = (
-            capo_medialive.types.multiplex_statmux_video_settings.deserialize_json(
+            capo_medialive.types.multiplex_statmux_video_settings._deserialize_json(
                 data["statmuxSettings"]
             )
         )

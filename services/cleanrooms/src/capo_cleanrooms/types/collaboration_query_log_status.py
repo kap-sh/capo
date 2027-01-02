@@ -9,9 +9,9 @@ CollaborationQueryLogStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CollaborationQueryLogStatus) -> str:
+def _serialize_json(value: CollaborationQueryLogStatus) -> str:
     return value
 
 
-def deserialize_json(data: str) -> CollaborationQueryLogStatus:
+def _deserialize_json(data: str) -> CollaborationQueryLogStatus:
     return cast(CollaborationQueryLogStatus, data)

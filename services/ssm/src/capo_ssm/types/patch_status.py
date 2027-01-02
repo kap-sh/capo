@@ -24,13 +24,13 @@ class PatchStatus(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> PatchStatus:
+def _deserialize_aws_json_1_1(data: dict) -> PatchStatus:
     out: PatchStatus = {}  # type: ignore[typeddict-item]
     if data.get("DeploymentStatus") is not None:
         import capo_ssm.types.patch_deployment_status
 
         out["deployment_status"] = (
-            capo_ssm.types.patch_deployment_status.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_deployment_status._deserialize_aws_json_1_1(
                 data["DeploymentStatus"]
             )
         )
@@ -38,14 +38,14 @@ def deserialize_aws_json_1_1(data: dict) -> PatchStatus:
         import capo_ssm.types.patch_compliance_level
 
         out["compliance_level"] = (
-            capo_ssm.types.patch_compliance_level.deserialize_aws_json_1_1(
+            capo_ssm.types.patch_compliance_level._deserialize_aws_json_1_1(
                 data["ComplianceLevel"]
             )
         )
     if data.get("ApprovalDate") is not None:
         import capo_ssm.types.date_time
 
-        out["approval_date"] = capo_ssm.types.date_time.deserialize_aws_json_1_1(
+        out["approval_date"] = capo_ssm.types.date_time._deserialize_aws_json_1_1(
             data["ApprovalDate"]
         )
     return out

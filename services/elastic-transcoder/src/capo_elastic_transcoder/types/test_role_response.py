@@ -19,7 +19,7 @@ class TestRoleResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TestRoleResponse:
+def _deserialize_json(data: dict) -> TestRoleResponse:
     out: TestRoleResponse = {}  # type: ignore[typeddict-item]
     if data.get("Success") is not None:
         out["success"] = data["Success"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> TestRoleResponse:
         import capo_elastic_transcoder.types.exception_messages
 
         out["messages"] = (
-            capo_elastic_transcoder.types.exception_messages.deserialize_json(
+            capo_elastic_transcoder.types.exception_messages._deserialize_json(
                 data["Messages"]
             )
         )

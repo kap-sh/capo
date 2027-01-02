@@ -69,7 +69,7 @@ class DescribedConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
+def _deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
     out: DescribedConnector = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -83,7 +83,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
         import capo_transfer.types.as2_connector_config
 
         out["as2_config"] = (
-            capo_transfer.types.as2_connector_config.deserialize_aws_json_1_1(
+            capo_transfer.types.as2_connector_config._deserialize_aws_json_1_1(
                 data["As2Config"]
             )
         )
@@ -94,12 +94,12 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
     if data.get("Tags") is not None:
         import capo_transfer.types.tags
 
-        out["tags"] = capo_transfer.types.tags.deserialize_aws_json_1_1(data["Tags"])
+        out["tags"] = capo_transfer.types.tags._deserialize_aws_json_1_1(data["Tags"])
     if data.get("SftpConfig") is not None:
         import capo_transfer.types.sftp_connector_config
 
         out["sftp_config"] = (
-            capo_transfer.types.sftp_connector_config.deserialize_aws_json_1_1(
+            capo_transfer.types.sftp_connector_config._deserialize_aws_json_1_1(
                 data["SftpConfig"]
             )
         )
@@ -107,7 +107,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
         import capo_transfer.types.service_managed_egress_ip_addresses
 
         out["service_managed_egress_ip_addresses"] = (
-            capo_transfer.types.service_managed_egress_ip_addresses.deserialize_aws_json_1_1(
+            capo_transfer.types.service_managed_egress_ip_addresses._deserialize_aws_json_1_1(
                 data["ServiceManagedEgressIpAddresses"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
         import capo_transfer.types.described_connector_egress_config
 
         out["egress_config"] = (
-            capo_transfer.types.described_connector_egress_config.deserialize_aws_json_1_1(
+            capo_transfer.types.described_connector_egress_config._deserialize_aws_json_1_1(
                 data["EgressConfig"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
         import capo_transfer.types.connector_egress_type
 
         out["egress_type"] = (
-            capo_transfer.types.connector_egress_type.deserialize_aws_json_1_1(
+            capo_transfer.types.connector_egress_type._deserialize_aws_json_1_1(
                 data["EgressType"]
             )
         )
@@ -136,7 +136,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
     if data.get("Status") is not None:
         import capo_transfer.types.connector_status
 
-        out["status"] = capo_transfer.types.connector_status.deserialize_aws_json_1_1(
+        out["status"] = capo_transfer.types.connector_status._deserialize_aws_json_1_1(
             data["Status"]
         )
     else:
@@ -145,19 +145,19 @@ def deserialize_aws_json_1_1(data: dict) -> DescribedConnector:
         import capo_transfer.types.connectors_ip_address_type
 
         out["ip_address_type"] = (
-            capo_transfer.types.connectors_ip_address_type.deserialize_aws_json_1_1(
+            capo_transfer.types.connectors_ip_address_type._deserialize_aws_json_1_1(
                 data["IpAddressType"]
             )
         )
     return out
 
 
-def redact_sensitive(value: DescribedConnector) -> dict[str, Any]:
+def _redact_sensitive(value: DescribedConnector) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "as2_config" in value:
         import capo_transfer.types.as2_connector_config
 
-        out["as2_config"] = capo_transfer.types.as2_connector_config.redact_sensitive(
+        out["as2_config"] = capo_transfer.types.as2_connector_config._redact_sensitive(
             value["as2_config"]
         )
     return out

@@ -11,16 +11,16 @@ FreeFromLayoutElementList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FreeFromLayoutElementList) -> list:
+def _serialize_json(value: FreeFromLayoutElementList) -> list:
     import capo_quicksight.types.free_form_layout_element
 
     out: list = []
     for item in value:
-        out.append(capo_quicksight.types.free_form_layout_element.serialize_json(item))
+        out.append(capo_quicksight.types.free_form_layout_element._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> FreeFromLayoutElementList:
+def _deserialize_json(data: list) -> FreeFromLayoutElementList:
     import capo_quicksight.types.free_form_layout_element
 
     out: FreeFromLayoutElementList = []
@@ -28,15 +28,15 @@ def deserialize_json(data: list) -> FreeFromLayoutElementList:
         if item is None:
             continue
         out.append(
-            capo_quicksight.types.free_form_layout_element.deserialize_json(item)
+            capo_quicksight.types.free_form_layout_element._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: FreeFromLayoutElementList) -> list[Any]:
+def _redact_sensitive(value: FreeFromLayoutElementList) -> list[Any]:
     import capo_quicksight.types.free_form_layout_element
 
     return [
-        capo_quicksight.types.free_form_layout_element.redact_sensitive(item)
+        capo_quicksight.types.free_form_layout_element._redact_sensitive(item)
         for item in value
     ]

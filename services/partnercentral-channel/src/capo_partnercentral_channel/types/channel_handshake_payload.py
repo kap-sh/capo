@@ -28,7 +28,7 @@ ChannelHandshakePayload: TypeAlias = (
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ChannelHandshakePayload) -> dict:
+def _serialize_aws_json_1_0(value: ChannelHandshakePayload) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"ChannelHandshakePayload: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -37,7 +37,7 @@ def serialize_aws_json_1_0(value: ChannelHandshakePayload) -> dict:
         import capo_partnercentral_channel.types.start_service_period_payload
 
         return {
-            "startServicePeriodPayload": capo_partnercentral_channel.types.start_service_period_payload.serialize_aws_json_1_0(
+            "startServicePeriodPayload": capo_partnercentral_channel.types.start_service_period_payload._serialize_aws_json_1_0(
                 value["startServicePeriodPayload"]
             )
         }
@@ -45,7 +45,7 @@ def serialize_aws_json_1_0(value: ChannelHandshakePayload) -> dict:
         import capo_partnercentral_channel.types.revoke_service_period_payload
 
         return {
-            "revokeServicePeriodPayload": capo_partnercentral_channel.types.revoke_service_period_payload.serialize_aws_json_1_0(
+            "revokeServicePeriodPayload": capo_partnercentral_channel.types.revoke_service_period_payload._serialize_aws_json_1_0(
                 value["revokeServicePeriodPayload"]
             )
         }

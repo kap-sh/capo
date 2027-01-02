@@ -23,7 +23,7 @@ class BatchGetSessionActionIdentifier(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchGetSessionActionIdentifier) -> dict:
+def _serialize_json(value: BatchGetSessionActionIdentifier) -> dict:
     out: dict = {}
     out["farmId"] = value["farm_id"]
     out["queueId"] = value["queue_id"]

@@ -36,13 +36,13 @@ class CreateSseConnectRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateSseConnectRequest) -> dict:
+def _serialize_json(value: CreateSseConnectRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["Description"] = value["description"]
     import capo_networkmanager.types.sse_region_name_list
 
-    out["SseRegions"] = capo_networkmanager.types.sse_region_name_list.serialize_json(
+    out["SseRegions"] = capo_networkmanager.types.sse_region_name_list._serialize_json(
         value["sse_regions"]
     )
     out["SseVendor"] = value["sse_vendor"]
@@ -50,7 +50,7 @@ def serialize_json(value: CreateSseConnectRequest) -> dict:
         import capo_networkmanager.types.sse_license_model
 
         out["SseLicenseModel"] = (
-            capo_networkmanager.types.sse_license_model.serialize_json(
+            capo_networkmanager.types.sse_license_model._serialize_json(
                 value["sse_license_model"]
             )
         )
@@ -59,7 +59,7 @@ def serialize_json(value: CreateSseConnectRequest) -> dict:
     if "tags" in value:
         import capo_networkmanager.types.tag_list
 
-        out["Tags"] = capo_networkmanager.types.tag_list.serialize_json(value["tags"])
+        out["Tags"] = capo_networkmanager.types.tag_list._serialize_json(value["tags"])
     if "client_token" in value:
         out["ClientToken"] = value["client_token"]
     return out

@@ -34,7 +34,7 @@ class UsagePlan(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UsagePlan:
+def _deserialize_json(data: dict) -> UsagePlan:
     out: UsagePlan = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -45,19 +45,19 @@ def deserialize_json(data: dict) -> UsagePlan:
     if data.get("apiStages") is not None:
         import capo_api_gateway.types.list_of_api_stage
 
-        out["api_stages"] = capo_api_gateway.types.list_of_api_stage.deserialize_json(
+        out["api_stages"] = capo_api_gateway.types.list_of_api_stage._deserialize_json(
             data["apiStages"]
         )
     if data.get("throttle") is not None:
         import capo_api_gateway.types.throttle_settings
 
-        out["throttle"] = capo_api_gateway.types.throttle_settings.deserialize_json(
+        out["throttle"] = capo_api_gateway.types.throttle_settings._deserialize_json(
             data["throttle"]
         )
     if data.get("quota") is not None:
         import capo_api_gateway.types.quota_settings
 
-        out["quota"] = capo_api_gateway.types.quota_settings.deserialize_json(
+        out["quota"] = capo_api_gateway.types.quota_settings._deserialize_json(
             data["quota"]
         )
     if data.get("productCode") is not None:
@@ -65,7 +65,7 @@ def deserialize_json(data: dict) -> UsagePlan:
     if data.get("tags") is not None:
         import capo_api_gateway.types.map_of_string_to_string
 
-        out["tags"] = capo_api_gateway.types.map_of_string_to_string.deserialize_json(
+        out["tags"] = capo_api_gateway.types.map_of_string_to_string._deserialize_json(
             data["tags"]
         )
     return out

@@ -11,9 +11,9 @@ VerticalTextAlignment: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VerticalTextAlignment) -> str:
+def _serialize_json(value: VerticalTextAlignment) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VerticalTextAlignment:
+def _deserialize_json(data: str) -> VerticalTextAlignment:
     return cast(VerticalTextAlignment, data)

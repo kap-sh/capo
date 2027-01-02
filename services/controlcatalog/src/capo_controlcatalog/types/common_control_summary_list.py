@@ -11,7 +11,7 @@ CommonControlSummaryList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CommonControlSummaryList:
+def _deserialize_json(data: list) -> CommonControlSummaryList:
     import capo_controlcatalog.types.common_control_summary
 
     out: CommonControlSummaryList = []
@@ -19,6 +19,6 @@ def deserialize_json(data: list) -> CommonControlSummaryList:
         if item is None:
             continue
         out.append(
-            capo_controlcatalog.types.common_control_summary.deserialize_json(item)
+            capo_controlcatalog.types.common_control_summary._deserialize_json(item)
         )
     return out

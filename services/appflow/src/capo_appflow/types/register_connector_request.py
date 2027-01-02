@@ -30,7 +30,7 @@ class RegisterConnectorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterConnectorRequest) -> dict:
+def _serialize_json(value: RegisterConnectorRequest) -> dict:
     out: dict = {}
     if "connector_label" in value:
         out["connectorLabel"] = value["connector_label"]
@@ -40,7 +40,7 @@ def serialize_json(value: RegisterConnectorRequest) -> dict:
         import capo_appflow.types.connector_provisioning_type
 
         out["connectorProvisioningType"] = (
-            capo_appflow.types.connector_provisioning_type.serialize_json(
+            capo_appflow.types.connector_provisioning_type._serialize_json(
                 value["connector_provisioning_type"]
             )
         )
@@ -48,7 +48,7 @@ def serialize_json(value: RegisterConnectorRequest) -> dict:
         import capo_appflow.types.connector_provisioning_config
 
         out["connectorProvisioningConfig"] = (
-            capo_appflow.types.connector_provisioning_config.serialize_json(
+            capo_appflow.types.connector_provisioning_config._serialize_json(
                 value["connector_provisioning_config"]
             )
         )

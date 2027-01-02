@@ -30,20 +30,20 @@ class ProductViewDetail(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ProductViewDetail:
+def _deserialize_aws_json_1_1(data: dict) -> ProductViewDetail:
     out: ProductViewDetail = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
         import capo_service_catalog.types.product_view_summary
 
         out["product_view_summary"] = (
-            capo_service_catalog.types.product_view_summary.deserialize_aws_json_1_1(
+            capo_service_catalog.types.product_view_summary._deserialize_aws_json_1_1(
                 data["ProductViewSummary"]
             )
         )
     if data.get("Status") is not None:
         import capo_service_catalog.types.status
 
-        out["status"] = capo_service_catalog.types.status.deserialize_aws_json_1_1(
+        out["status"] = capo_service_catalog.types.status._deserialize_aws_json_1_1(
             data["Status"]
         )
     if data.get("ProductARN") is not None:
@@ -52,7 +52,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewDetail:
         import capo_service_catalog.types.created_time
 
         out["created_time"] = (
-            capo_service_catalog.types.created_time.deserialize_aws_json_1_1(
+            capo_service_catalog.types.created_time._deserialize_aws_json_1_1(
                 data["CreatedTime"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewDetail:
         import capo_service_catalog.types.source_connection_detail
 
         out["source_connection"] = (
-            capo_service_catalog.types.source_connection_detail.deserialize_aws_json_1_1(
+            capo_service_catalog.types.source_connection_detail._deserialize_aws_json_1_1(
                 data["SourceConnection"]
             )
         )
@@ -68,20 +68,20 @@ def deserialize_aws_json_1_1(data: dict) -> ProductViewDetail:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ProductViewDetail:
+def _deserialize_cbor(data: dict) -> ProductViewDetail:
     out: ProductViewDetail = {}  # type: ignore[typeddict-item]
     if data.get("ProductViewSummary") is not None:
         import capo_service_catalog.types.product_view_summary
 
         out["product_view_summary"] = (
-            capo_service_catalog.types.product_view_summary.deserialize_cbor(
+            capo_service_catalog.types.product_view_summary._deserialize_cbor(
                 data["ProductViewSummary"]
             )
         )
     if data.get("Status") is not None:
         import capo_service_catalog.types.status
 
-        out["status"] = capo_service_catalog.types.status.deserialize_cbor(
+        out["status"] = capo_service_catalog.types.status._deserialize_cbor(
             data["Status"]
         )
     if data.get("ProductARN") is not None:
@@ -89,14 +89,14 @@ def deserialize_cbor(data: dict) -> ProductViewDetail:
     if data.get("CreatedTime") is not None:
         import capo_service_catalog.types.created_time
 
-        out["created_time"] = capo_service_catalog.types.created_time.deserialize_cbor(
+        out["created_time"] = capo_service_catalog.types.created_time._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("SourceConnection") is not None:
         import capo_service_catalog.types.source_connection_detail
 
         out["source_connection"] = (
-            capo_service_catalog.types.source_connection_detail.deserialize_cbor(
+            capo_service_catalog.types.source_connection_detail._deserialize_cbor(
                 data["SourceConnection"]
             )
         )

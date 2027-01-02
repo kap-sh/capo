@@ -11,7 +11,7 @@ SalesforceCustomKnowledgeArticleTypeConfigurationList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(
+def _serialize_aws_json_1_1(
     value: SalesforceCustomKnowledgeArticleTypeConfigurationList,
 ) -> list:
     import capo_kendra.types.salesforce_custom_knowledge_article_type_configuration
@@ -19,14 +19,14 @@ def serialize_aws_json_1_1(
     out: list = []
     for item in value:
         out.append(
-            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration.serialize_aws_json_1_1(
+            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration._serialize_aws_json_1_1(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: list,
 ) -> SalesforceCustomKnowledgeArticleTypeConfigurationList:
     import capo_kendra.types.salesforce_custom_knowledge_article_type_configuration
@@ -36,7 +36,7 @@ def deserialize_aws_json_1_1(
         if item is None:
             continue
         out.append(
-            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration.deserialize_aws_json_1_1(
+            capo_kendra.types.salesforce_custom_knowledge_article_type_configuration._deserialize_aws_json_1_1(
                 item
             )
         )

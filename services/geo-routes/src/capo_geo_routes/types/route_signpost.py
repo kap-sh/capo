@@ -14,13 +14,13 @@ class RouteSignpost(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteSignpost:
+def _deserialize_json(data: dict) -> RouteSignpost:
     out: RouteSignpost = {}  # type: ignore[typeddict-item]
     if data.get("Labels") is not None:
         import capo_geo_routes.types.route_signpost_label_list
 
         out["labels"] = (
-            capo_geo_routes.types.route_signpost_label_list.deserialize_json(
+            capo_geo_routes.types.route_signpost_label_list._deserialize_json(
                 data["Labels"]
             )
         )
@@ -29,13 +29,13 @@ def deserialize_json(data: dict) -> RouteSignpost:
     return out
 
 
-def redact_sensitive(value: RouteSignpost) -> dict[str, Any]:
+def _redact_sensitive(value: RouteSignpost) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "labels" in value:
         import capo_geo_routes.types.route_signpost_label_list
 
         out["labels"] = (
-            capo_geo_routes.types.route_signpost_label_list.redact_sensitive(
+            capo_geo_routes.types.route_signpost_label_list._redact_sensitive(
                 value["labels"]
             )
         )

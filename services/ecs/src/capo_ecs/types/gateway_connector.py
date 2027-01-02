@@ -29,14 +29,14 @@ class GatewayConnector(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GatewayConnector) -> dict:
+def _serialize_aws_json_1_1(value: GatewayConnector) -> dict:
     out: dict = {}
     out["portName"] = value["port_name"]
     if "health_check" in value:
         import capo_ecs.types.gateway_connector_health_check
 
         out["healthCheck"] = (
-            capo_ecs.types.gateway_connector_health_check.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_health_check._serialize_aws_json_1_1(
                 value["health_check"]
             )
         )
@@ -44,7 +44,7 @@ def serialize_aws_json_1_1(value: GatewayConnector) -> dict:
         import capo_ecs.types.gateway_connector_filters
 
         out["filters"] = (
-            capo_ecs.types.gateway_connector_filters.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_filters._serialize_aws_json_1_1(
                 value["filters"]
             )
         )
@@ -52,14 +52,14 @@ def serialize_aws_json_1_1(value: GatewayConnector) -> dict:
         import capo_ecs.types.gateway_connector_deregistration_delay
 
         out["deregistrationDelay"] = (
-            capo_ecs.types.gateway_connector_deregistration_delay.serialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_deregistration_delay._serialize_aws_json_1_1(
                 value["deregistration_delay"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> GatewayConnector:
+def _deserialize_aws_json_1_1(data: dict) -> GatewayConnector:
     out: GatewayConnector = {}  # type: ignore[typeddict-item]
     if data.get("portName") is not None:
         out["port_name"] = data["portName"]
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayConnector:
         import capo_ecs.types.gateway_connector_health_check
 
         out["health_check"] = (
-            capo_ecs.types.gateway_connector_health_check.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_health_check._deserialize_aws_json_1_1(
                 data["healthCheck"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayConnector:
         import capo_ecs.types.gateway_connector_filters
 
         out["filters"] = (
-            capo_ecs.types.gateway_connector_filters.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_filters._deserialize_aws_json_1_1(
                 data["filters"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_1(data: dict) -> GatewayConnector:
         import capo_ecs.types.gateway_connector_deregistration_delay
 
         out["deregistration_delay"] = (
-            capo_ecs.types.gateway_connector_deregistration_delay.deserialize_aws_json_1_1(
+            capo_ecs.types.gateway_connector_deregistration_delay._deserialize_aws_json_1_1(
                 data["deregistrationDelay"]
             )
         )

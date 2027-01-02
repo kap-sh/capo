@@ -10,9 +10,9 @@ TableFormat: TypeAlias = Literal[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TableFormat) -> str:
+def _serialize_aws_json_1_1(value: TableFormat) -> str:
     return value
 
 
-def deserialize_aws_json_1_1(data: str) -> TableFormat:
+def _deserialize_aws_json_1_1(data: str) -> TableFormat:
     return cast(TableFormat, data)

@@ -23,7 +23,7 @@ class ModifyingProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ModifyingProperties:
+def _deserialize_json(data: dict) -> ModifyingProperties:
     out: ModifyingProperties = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -34,7 +34,7 @@ def deserialize_json(data: dict) -> ModifyingProperties:
     if data.get("ValueType") is not None:
         import capo_opensearch.types.property_value_type
 
-        out["value_type"] = capo_opensearch.types.property_value_type.deserialize_json(
+        out["value_type"] = capo_opensearch.types.property_value_type._deserialize_json(
             data["ValueType"]
         )
     return out

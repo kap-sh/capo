@@ -21,7 +21,7 @@ class UpdateGlobalInferenceGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateGlobalInferenceGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateGlobalInferenceGatewayRequest) -> dict:
     out: dict = {}
     if "identifier" in value:
         out["Identifier"] = value["identifier"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: UpdateGlobalInferenceGatewayRequest) -> dict:
         import capo_sagemaker.types.global_inference_gateway_routing
 
         out["Routing"] = (
-            capo_sagemaker.types.global_inference_gateway_routing.serialize_aws_json_1_1(
+            capo_sagemaker.types.global_inference_gateway_routing._serialize_aws_json_1_1(
                 value["routing"]
             )
         )

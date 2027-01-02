@@ -35,23 +35,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "CloudTrailARNInvalidException":
-            raise capo_cloudtrail.errors.cloud_trail_arn_invalid_exception.CloudTrailARNInvalidException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.cloud_trail_arn_invalid_exception.CloudTrailARNInvalidException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "InvalidTrailNameException":
-            raise capo_cloudtrail.errors.invalid_trail_name_exception.InvalidTrailNameException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.invalid_trail_name_exception.InvalidTrailNameException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "NoManagementAccountSLRExistsException":
-            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.no_management_account_slr_exists_exception.NoManagementAccountSLRExistsException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "OperationNotPermittedException":
-            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.operation_not_permitted_exception.OperationNotPermittedException._from_aws_json_1_1(
                 data, message, response=response
             )
         case "UnsupportedOperationException":
-            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException.from_aws_json_1_1(
+            raise capo_cloudtrail.errors.unsupported_operation_exception.UnsupportedOperationException._from_aws_json_1_1(
                 data, message, response=response
             )
         case _:
@@ -62,7 +62,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.describe_trails_response.DescribeTrailsResponse:
     out: capo_cloudtrail.types.describe_trails_response.DescribeTrailsResponse = (
-        capo_cloudtrail.types.describe_trails_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.describe_trails_response._deserialize_aws_json_1_1(
             json.loads(response.read() or b"{}")
         )
     )
@@ -73,7 +73,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_cloudtrail.types.describe_trails_response.DescribeTrailsResponse:
     out: capo_cloudtrail.types.describe_trails_response.DescribeTrailsResponse = (
-        capo_cloudtrail.types.describe_trails_response.deserialize_aws_json_1_1(
+        capo_cloudtrail.types.describe_trails_response._deserialize_aws_json_1_1(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -125,7 +125,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "CloudTrail_20131101.DescribeTrails"
     body: bytes | None = json.dumps(
-        capo_cloudtrail.types.describe_trails_request.serialize_aws_json_1_1(input_),
+        capo_cloudtrail.types.describe_trails_request._serialize_aws_json_1_1(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.1"

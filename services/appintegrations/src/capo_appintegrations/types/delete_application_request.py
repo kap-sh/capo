@@ -17,6 +17,6 @@ class DeleteApplicationRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DeleteApplicationRequest) -> dict:
+def _serialize_json(value: DeleteApplicationRequest) -> dict:
     out: dict = {}
     return out

@@ -9,5 +9,5 @@ GenerationSortByAttribute: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GenerationSortByAttribute) -> str:
+def _serialize_json(value: GenerationSortByAttribute) -> str:
     return value

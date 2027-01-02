@@ -11,12 +11,12 @@ AgentContextSummaryList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> AgentContextSummaryList:
+def _deserialize_cbor(data: list) -> AgentContextSummaryList:
     import capo_context.types.agent_context_summary
 
     out: AgentContextSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_context.types.agent_context_summary.deserialize_cbor(item))
+        out.append(capo_context.types.agent_context_summary._deserialize_cbor(item))
     return out

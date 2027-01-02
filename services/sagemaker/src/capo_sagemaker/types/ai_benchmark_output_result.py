@@ -22,7 +22,7 @@ class AIBenchmarkOutputResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkOutputResult:
+def _deserialize_aws_json_1_1(data: dict) -> AIBenchmarkOutputResult:
     out: AIBenchmarkOutputResult = {}  # type: ignore[typeddict-item]
     if data.get("S3OutputLocation") is not None:
         out["s3_output_location"] = data["S3OutputLocation"]
@@ -30,7 +30,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkOutputResult:
         import capo_sagemaker.types.ai_cloud_watch_logs_list
 
         out["cloud_watch_logs"] = (
-            capo_sagemaker.types.ai_cloud_watch_logs_list.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_cloud_watch_logs_list._deserialize_aws_json_1_1(
                 data["CloudWatchLogs"]
             )
         )
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> AIBenchmarkOutputResult:
         import capo_sagemaker.types.ai_mlflow_config
 
         out["mlflow_config"] = (
-            capo_sagemaker.types.ai_mlflow_config.deserialize_aws_json_1_1(
+            capo_sagemaker.types.ai_mlflow_config._deserialize_aws_json_1_1(
                 data["MlflowConfig"]
             )
         )

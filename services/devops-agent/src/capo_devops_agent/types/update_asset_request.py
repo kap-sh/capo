@@ -26,14 +26,14 @@ class UpdateAssetRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateAssetRequest) -> dict:
+def _serialize_json(value: UpdateAssetRequest) -> dict:
     out: dict = {}
     if "metadata" in value:
         out["metadata"] = value["metadata"]
     if "content" in value:
         import capo_devops_agent.types.asset_content
 
-        out["content"] = capo_devops_agent.types.asset_content.serialize_json(
+        out["content"] = capo_devops_agent.types.asset_content._serialize_json(
             value["content"]
         )
     if "client_token" in value:

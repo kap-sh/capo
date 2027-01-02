@@ -29,7 +29,7 @@ class AgentStatusSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AgentStatusSummary:
+def _deserialize_json(data: dict) -> AgentStatusSummary:
     out: AgentStatusSummary = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -40,13 +40,13 @@ def deserialize_json(data: dict) -> AgentStatusSummary:
     if data.get("Type") is not None:
         import capo_connect.types.agent_status_type
 
-        out["type"] = capo_connect.types.agent_status_type.deserialize_json(
+        out["type"] = capo_connect.types.agent_status_type._deserialize_json(
             data["Type"]
         )
     if data.get("LastModifiedTime") is not None:
         import capo_connect.types.timestamp
 
-        out["last_modified_time"] = capo_connect.types.timestamp.deserialize_json(
+        out["last_modified_time"] = capo_connect.types.timestamp._deserialize_json(
             data["LastModifiedTime"]
         )
     if data.get("LastModifiedRegion") is not None:

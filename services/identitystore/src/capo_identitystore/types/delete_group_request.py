@@ -20,7 +20,7 @@ class DeleteGroupRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteGroupRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteGroupRequest) -> dict:
     out: dict = {}
     out["IdentityStoreId"] = value["identity_store_id"]
     out["GroupId"] = value["group_id"]

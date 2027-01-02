@@ -14,7 +14,7 @@ class DeleteRotationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteRotationRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteRotationRequest) -> dict:
     out: dict = {}
     out["RotationId"] = value["rotation_id"]
     return out

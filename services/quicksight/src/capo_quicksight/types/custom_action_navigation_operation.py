@@ -16,26 +16,26 @@ class CustomActionNavigationOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomActionNavigationOperation) -> dict:
+def _serialize_json(value: CustomActionNavigationOperation) -> dict:
     out: dict = {}
     if "local_navigation_configuration" in value:
         import capo_quicksight.types.local_navigation_configuration
 
         out["LocalNavigationConfiguration"] = (
-            capo_quicksight.types.local_navigation_configuration.serialize_json(
+            capo_quicksight.types.local_navigation_configuration._serialize_json(
                 value["local_navigation_configuration"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> CustomActionNavigationOperation:
+def _deserialize_json(data: dict) -> CustomActionNavigationOperation:
     out: CustomActionNavigationOperation = {}  # type: ignore[typeddict-item]
     if data.get("LocalNavigationConfiguration") is not None:
         import capo_quicksight.types.local_navigation_configuration
 
         out["local_navigation_configuration"] = (
-            capo_quicksight.types.local_navigation_configuration.deserialize_json(
+            capo_quicksight.types.local_navigation_configuration._deserialize_json(
                 data["LocalNavigationConfiguration"]
             )
         )

@@ -23,31 +23,33 @@ class ViewStatus(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ViewStatus:
+def _deserialize_json(data: dict) -> ViewStatus:
     out: ViewStatus = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         out["status"] = data["Status"]
     if data.get("View") is not None:
         import capo_resource_explorer_2.types.view
 
-        out["view"] = capo_resource_explorer_2.types.view.deserialize_json(data["View"])
+        out["view"] = capo_resource_explorer_2.types.view._deserialize_json(
+            data["View"]
+        )
     if data.get("ErrorDetails") is not None:
         import capo_resource_explorer_2.types.error_details
 
         out["error_details"] = (
-            capo_resource_explorer_2.types.error_details.deserialize_json(
+            capo_resource_explorer_2.types.error_details._deserialize_json(
                 data["ErrorDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: ViewStatus) -> dict[str, Any]:
+def _redact_sensitive(value: ViewStatus) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "view" in value:
         import capo_resource_explorer_2.types.view
 
-        out["view"] = capo_resource_explorer_2.types.view.redact_sensitive(
+        out["view"] = capo_resource_explorer_2.types.view._redact_sensitive(
             value["view"]
         )
     return out

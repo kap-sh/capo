@@ -16,7 +16,7 @@ class ChatStreamingConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ChatStreamingConfiguration) -> dict:
+def _serialize_json(value: ChatStreamingConfiguration) -> dict:
     out: dict = {}
     out["StreamingEndpointArn"] = value["streaming_endpoint_arn"]
     return out

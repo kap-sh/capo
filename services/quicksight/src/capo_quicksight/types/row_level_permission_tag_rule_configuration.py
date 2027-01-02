@@ -11,9 +11,9 @@ RowLevelPermissionTagRuleConfiguration: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RowLevelPermissionTagRuleConfiguration) -> list:
+def _serialize_json(value: RowLevelPermissionTagRuleConfiguration) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> RowLevelPermissionTagRuleConfiguration:
+def _deserialize_json(data: list) -> RowLevelPermissionTagRuleConfiguration:
     return [item for item in data if item is not None]

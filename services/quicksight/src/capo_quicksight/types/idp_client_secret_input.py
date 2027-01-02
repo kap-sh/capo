@@ -14,12 +14,12 @@ class IdpClientSecretInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IdpClientSecretInput) -> dict:
+def _serialize_json(value: IdpClientSecretInput) -> dict:
     out: dict = {}
     import capo_quicksight.types.regional_secret_manager_arn_map
 
     out["RegionalSecretManagerArns"] = (
-        capo_quicksight.types.regional_secret_manager_arn_map.serialize_json(
+        capo_quicksight.types.regional_secret_manager_arn_map._serialize_json(
             value["regional_secret_manager_arns"]
         )
     )

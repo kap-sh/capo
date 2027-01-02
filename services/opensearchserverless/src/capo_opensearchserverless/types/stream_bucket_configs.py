@@ -11,20 +11,20 @@ StreamBucketConfigs: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: StreamBucketConfigs) -> list:
+def _serialize_aws_json_1_0(value: StreamBucketConfigs) -> list:
     import capo_opensearchserverless.types.stream_bucket_config
 
     out: list = []
     for item in value:
         out.append(
-            capo_opensearchserverless.types.stream_bucket_config.serialize_aws_json_1_0(
+            capo_opensearchserverless.types.stream_bucket_config._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> StreamBucketConfigs:
+def _deserialize_aws_json_1_0(data: list) -> StreamBucketConfigs:
     import capo_opensearchserverless.types.stream_bucket_config
 
     out: StreamBucketConfigs = []
@@ -32,7 +32,7 @@ def deserialize_aws_json_1_0(data: list) -> StreamBucketConfigs:
         if item is None:
             continue
         out.append(
-            capo_opensearchserverless.types.stream_bucket_config.deserialize_aws_json_1_0(
+            capo_opensearchserverless.types.stream_bucket_config._deserialize_aws_json_1_0(
                 item
             )
         )

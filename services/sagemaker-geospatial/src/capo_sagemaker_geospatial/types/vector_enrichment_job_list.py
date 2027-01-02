@@ -11,7 +11,7 @@ VectorEnrichmentJobList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> VectorEnrichmentJobList:
+def _deserialize_json(data: list) -> VectorEnrichmentJobList:
     import capo_sagemaker_geospatial.types.list_vector_enrichment_job_output_config
 
     out: VectorEnrichmentJobList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> VectorEnrichmentJobList:
         if item is None:
             continue
         out.append(
-            capo_sagemaker_geospatial.types.list_vector_enrichment_job_output_config.deserialize_json(
+            capo_sagemaker_geospatial.types.list_vector_enrichment_job_output_config._deserialize_json(
                 item
             )
         )

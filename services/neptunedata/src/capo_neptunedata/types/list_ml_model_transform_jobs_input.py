@@ -16,6 +16,6 @@ class ListMLModelTransformJobsInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListMLModelTransformJobsInput) -> dict:
+def _serialize_json(value: ListMLModelTransformJobsInput) -> dict:
     out: dict = {}
     return out

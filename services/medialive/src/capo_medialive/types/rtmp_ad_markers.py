@@ -7,9 +7,9 @@ RtmpAdMarkers: TypeAlias = Literal["ON_CUE_POINT_SCTE35",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RtmpAdMarkers) -> str:
+def _serialize_json(value: RtmpAdMarkers) -> str:
     return value
 
 
-def deserialize_json(data: str) -> RtmpAdMarkers:
+def _deserialize_json(data: str) -> RtmpAdMarkers:
     return cast(RtmpAdMarkers, data)

@@ -17,6 +17,6 @@ class DisassociateLicenseRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DisassociateLicenseRequest) -> dict:
+def _serialize_json(value: DisassociateLicenseRequest) -> dict:
     out: dict = {}
     return out

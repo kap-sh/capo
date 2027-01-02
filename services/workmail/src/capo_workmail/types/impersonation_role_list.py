@@ -11,7 +11,7 @@ ImpersonationRoleList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ImpersonationRoleList:
+def _deserialize_aws_json_1_1(data: list) -> ImpersonationRoleList:
     import capo_workmail.types.impersonation_role
 
     out: ImpersonationRoleList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ImpersonationRoleList:
         if item is None:
             continue
         out.append(
-            capo_workmail.types.impersonation_role.deserialize_aws_json_1_1(item)
+            capo_workmail.types.impersonation_role._deserialize_aws_json_1_1(item)
         )
     return out

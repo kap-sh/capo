@@ -42,7 +42,7 @@ class ChangeSetSummaryListItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ChangeSetSummaryListItem:
+def _deserialize_json(data: dict) -> ChangeSetSummaryListItem:
     out: ChangeSetSummaryListItem = {}  # type: ignore[typeddict-item]
     if data.get("ChangeSetId") is not None:
         out["change_set_id"] = data["ChangeSetId"]
@@ -57,14 +57,14 @@ def deserialize_json(data: dict) -> ChangeSetSummaryListItem:
     if data.get("Status") is not None:
         import capo_marketplace_catalog.types.change_status
 
-        out["status"] = capo_marketplace_catalog.types.change_status.deserialize_json(
+        out["status"] = capo_marketplace_catalog.types.change_status._deserialize_json(
             data["Status"]
         )
     if data.get("EntityIdList") is not None:
         import capo_marketplace_catalog.types.resource_id_list
 
         out["entity_id_list"] = (
-            capo_marketplace_catalog.types.resource_id_list.deserialize_json(
+            capo_marketplace_catalog.types.resource_id_list._deserialize_json(
                 data["EntityIdList"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> ChangeSetSummaryListItem:
         import capo_marketplace_catalog.types.failure_code
 
         out["failure_code"] = (
-            capo_marketplace_catalog.types.failure_code.deserialize_json(
+            capo_marketplace_catalog.types.failure_code._deserialize_json(
                 data["FailureCode"]
             )
         )

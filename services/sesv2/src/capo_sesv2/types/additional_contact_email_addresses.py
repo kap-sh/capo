@@ -11,9 +11,9 @@ AdditionalContactEmailAddresses: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdditionalContactEmailAddresses) -> list:
+def _serialize_json(value: AdditionalContactEmailAddresses) -> list:
     return list(value)
 
 
-def deserialize_json(data: list) -> AdditionalContactEmailAddresses:
+def _deserialize_json(data: list) -> AdditionalContactEmailAddresses:
     return [item for item in data if item is not None]

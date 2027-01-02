@@ -37,7 +37,7 @@ class GetAppResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetAppResponse:
+def _deserialize_json(data: dict) -> GetAppResponse:
     out: GetAppResponse = {}  # type: ignore[typeddict-item]
     if data.get("AppName") is not None:
         out["app_name"] = data["AppName"]
@@ -51,30 +51,32 @@ def deserialize_json(data: dict) -> GetAppResponse:
         import capo_amplifygen3.types.app_source_config
 
         out["source_config"] = (
-            capo_amplifygen3.types.app_source_config.deserialize_json(
+            capo_amplifygen3.types.app_source_config._deserialize_json(
                 data["SourceConfig"]
             )
         )
     if data.get("Web") is not None:
         import capo_amplifygen3.types.app_web_config
 
-        out["web"] = capo_amplifygen3.types.app_web_config.deserialize_json(data["Web"])
+        out["web"] = capo_amplifygen3.types.app_web_config._deserialize_json(
+            data["Web"]
+        )
     if data.get("Backend") is not None:
         import capo_amplifygen3.types.app_backend
 
-        out["backend"] = capo_amplifygen3.types.app_backend.deserialize_json(
+        out["backend"] = capo_amplifygen3.types.app_backend._deserialize_json(
             data["Backend"]
         )
     if data.get("WafConfigs") is not None:
         import capo_amplifygen3.types.waf_config_list
 
-        out["waf_configs"] = capo_amplifygen3.types.waf_config_list.deserialize_json(
+        out["waf_configs"] = capo_amplifygen3.types.waf_config_list._deserialize_json(
             data["WafConfigs"]
         )
     if data.get("CreatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["created_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["created_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["CreatedAt"]
         )
     else:
@@ -84,7 +86,7 @@ def deserialize_json(data: dict) -> GetAppResponse:
     if data.get("UpdatedAt") is not None:
         import capo_amplifygen3.types._prelude.timestamp
 
-        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp.deserialize_json(
+        out["updated_at"] = capo_amplifygen3.types._prelude.timestamp._deserialize_json(
             data["UpdatedAt"]
         )
     return out

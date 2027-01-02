@@ -21,13 +21,13 @@ class DescribeMatchmakingConfigurationsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingConfigurationsOutput:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingConfigurationsOutput:
     out: DescribeMatchmakingConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configurations") is not None:
         import capo_gamelift.types.matchmaking_configuration_list
 
         out["configurations"] = (
-            capo_gamelift.types.matchmaking_configuration_list.deserialize_aws_json_1_1(
+            capo_gamelift.types.matchmaking_configuration_list._deserialize_aws_json_1_1(
                 data["Configurations"]
             )
         )
@@ -37,13 +37,13 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeMatchmakingConfigurationsOut
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeMatchmakingConfigurationsOutput:
+def _deserialize_cbor(data: dict) -> DescribeMatchmakingConfigurationsOutput:
     out: DescribeMatchmakingConfigurationsOutput = {}  # type: ignore[typeddict-item]
     if data.get("Configurations") is not None:
         import capo_gamelift.types.matchmaking_configuration_list
 
         out["configurations"] = (
-            capo_gamelift.types.matchmaking_configuration_list.deserialize_cbor(
+            capo_gamelift.types.matchmaking_configuration_list._deserialize_cbor(
                 data["Configurations"]
             )
         )
@@ -52,13 +52,13 @@ def deserialize_cbor(data: dict) -> DescribeMatchmakingConfigurationsOutput:
     return out
 
 
-def redact_sensitive(value: DescribeMatchmakingConfigurationsOutput) -> dict[str, Any]:
+def _redact_sensitive(value: DescribeMatchmakingConfigurationsOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "configurations" in value:
         import capo_gamelift.types.matchmaking_configuration_list
 
         out["configurations"] = (
-            capo_gamelift.types.matchmaking_configuration_list.redact_sensitive(
+            capo_gamelift.types.matchmaking_configuration_list._redact_sensitive(
                 value["configurations"]
             )
         )

@@ -13,24 +13,26 @@ IssueInfoMap: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> IssueInfoMap:
+def _deserialize_aws_json_1_1(data: dict) -> IssueInfoMap:
     out: IssueInfoMap = {}
     for key, value in data.items():
         import capo_fms.types.dependent_service_name
 
         if value is None:
             continue
-        out[capo_fms.types.dependent_service_name.deserialize_aws_json_1_1(key)] = value
+        out[capo_fms.types.dependent_service_name._deserialize_aws_json_1_1(key)] = (
+            value
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IssueInfoMap:
+def _deserialize_cbor(data: dict) -> IssueInfoMap:
     out: IssueInfoMap = {}
     for key, value in data.items():
         import capo_fms.types.dependent_service_name
 
         if value is None:
             continue
-        out[capo_fms.types.dependent_service_name.deserialize_cbor(key)] = value
+        out[capo_fms.types.dependent_service_name._deserialize_cbor(key)] = value
     return out

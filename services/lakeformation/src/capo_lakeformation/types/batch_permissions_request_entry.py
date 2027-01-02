@@ -31,45 +31,45 @@ class BatchPermissionsRequestEntry(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchPermissionsRequestEntry) -> dict:
+def _serialize_json(value: BatchPermissionsRequestEntry) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "principal" in value:
         import capo_lakeformation.types.data_lake_principal
 
-        out["Principal"] = capo_lakeformation.types.data_lake_principal.serialize_json(
+        out["Principal"] = capo_lakeformation.types.data_lake_principal._serialize_json(
             value["principal"]
         )
     if "resource" in value:
         import capo_lakeformation.types.resource
 
-        out["Resource"] = capo_lakeformation.types.resource.serialize_json(
+        out["Resource"] = capo_lakeformation.types.resource._serialize_json(
             value["resource"]
         )
     if "permissions" in value:
         import capo_lakeformation.types.permission_list
 
-        out["Permissions"] = capo_lakeformation.types.permission_list.serialize_json(
+        out["Permissions"] = capo_lakeformation.types.permission_list._serialize_json(
             value["permissions"]
         )
     if "condition" in value:
         import capo_lakeformation.types.condition
 
-        out["Condition"] = capo_lakeformation.types.condition.serialize_json(
+        out["Condition"] = capo_lakeformation.types.condition._serialize_json(
             value["condition"]
         )
     if "permissions_with_grant_option" in value:
         import capo_lakeformation.types.permission_list
 
         out["PermissionsWithGrantOption"] = (
-            capo_lakeformation.types.permission_list.serialize_json(
+            capo_lakeformation.types.permission_list._serialize_json(
                 value["permissions_with_grant_option"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> BatchPermissionsRequestEntry:
+def _deserialize_json(data: dict) -> BatchPermissionsRequestEntry:
     out: BatchPermissionsRequestEntry = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -79,33 +79,33 @@ def deserialize_json(data: dict) -> BatchPermissionsRequestEntry:
         import capo_lakeformation.types.data_lake_principal
 
         out["principal"] = (
-            capo_lakeformation.types.data_lake_principal.deserialize_json(
+            capo_lakeformation.types.data_lake_principal._deserialize_json(
                 data["Principal"]
             )
         )
     if data.get("Resource") is not None:
         import capo_lakeformation.types.resource
 
-        out["resource"] = capo_lakeformation.types.resource.deserialize_json(
+        out["resource"] = capo_lakeformation.types.resource._deserialize_json(
             data["Resource"]
         )
     if data.get("Permissions") is not None:
         import capo_lakeformation.types.permission_list
 
-        out["permissions"] = capo_lakeformation.types.permission_list.deserialize_json(
+        out["permissions"] = capo_lakeformation.types.permission_list._deserialize_json(
             data["Permissions"]
         )
     if data.get("Condition") is not None:
         import capo_lakeformation.types.condition
 
-        out["condition"] = capo_lakeformation.types.condition.deserialize_json(
+        out["condition"] = capo_lakeformation.types.condition._deserialize_json(
             data["Condition"]
         )
     if data.get("PermissionsWithGrantOption") is not None:
         import capo_lakeformation.types.permission_list
 
         out["permissions_with_grant_option"] = (
-            capo_lakeformation.types.permission_list.deserialize_json(
+            capo_lakeformation.types.permission_list._deserialize_json(
                 data["PermissionsWithGrantOption"]
             )
         )

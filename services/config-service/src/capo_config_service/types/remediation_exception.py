@@ -31,7 +31,7 @@ class RemediationException(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> RemediationException:
+def _deserialize_aws_json_1_1(data: dict) -> RemediationException:
     out: RemediationException = {}  # type: ignore[typeddict-item]
     if data.get("ConfigRuleName") is not None:
         out["config_rule_name"] = data["ConfigRuleName"]
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> RemediationException:
         import capo_config_service.types.date
 
         out["expiration_time"] = (
-            capo_config_service.types.date.deserialize_aws_json_1_1(
+            capo_config_service.types.date._deserialize_aws_json_1_1(
                 data["ExpirationTime"]
             )
         )

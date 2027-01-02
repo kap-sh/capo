@@ -24,7 +24,7 @@ class CreateRetrievalInstructionVersionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateRetrievalInstructionVersionRequest) -> dict:
+def _serialize_json(value: CreateRetrievalInstructionVersionRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]
@@ -33,7 +33,9 @@ def serialize_json(value: CreateRetrievalInstructionVersionRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: CreateRetrievalInstructionVersionRequest) -> dict[str, Any]:
+def _redact_sensitive(
+    value: CreateRetrievalInstructionVersionRequest,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

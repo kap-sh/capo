@@ -14,7 +14,7 @@ class StartJobRunResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> StartJobRunResponse:
+def _deserialize_aws_json_1_1(data: dict) -> StartJobRunResponse:
     out: StartJobRunResponse = {}  # type: ignore[typeddict-item]
     if data.get("JobRunId") is not None:
         out["job_run_id"] = data["JobRunId"]

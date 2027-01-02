@@ -26,14 +26,14 @@ class AppendOperation(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppendOperation) -> dict:
+def _serialize_json(value: AppendOperation) -> dict:
     out: dict = {}
     out["Alias"] = value["alias"]
     if "first_source" in value:
         import capo_quicksight.types.transform_operation_source
 
         out["FirstSource"] = (
-            capo_quicksight.types.transform_operation_source.serialize_json(
+            capo_quicksight.types.transform_operation_source._serialize_json(
                 value["first_source"]
             )
         )
@@ -41,19 +41,19 @@ def serialize_json(value: AppendOperation) -> dict:
         import capo_quicksight.types.transform_operation_source
 
         out["SecondSource"] = (
-            capo_quicksight.types.transform_operation_source.serialize_json(
+            capo_quicksight.types.transform_operation_source._serialize_json(
                 value["second_source"]
             )
         )
     import capo_quicksight.types.appended_column_list
 
-    out["AppendedColumns"] = capo_quicksight.types.appended_column_list.serialize_json(
+    out["AppendedColumns"] = capo_quicksight.types.appended_column_list._serialize_json(
         value["appended_columns"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AppendOperation:
+def _deserialize_json(data: dict) -> AppendOperation:
     out: AppendOperation = {}  # type: ignore[typeddict-item]
     if data.get("Alias") is not None:
         out["alias"] = data["Alias"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> AppendOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["first_source"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["FirstSource"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> AppendOperation:
         import capo_quicksight.types.transform_operation_source
 
         out["second_source"] = (
-            capo_quicksight.types.transform_operation_source.deserialize_json(
+            capo_quicksight.types.transform_operation_source._deserialize_json(
                 data["SecondSource"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> AppendOperation:
         import capo_quicksight.types.appended_column_list
 
         out["appended_columns"] = (
-            capo_quicksight.types.appended_column_list.deserialize_json(
+            capo_quicksight.types.appended_column_list._deserialize_json(
                 data["AppendedColumns"]
             )
         )

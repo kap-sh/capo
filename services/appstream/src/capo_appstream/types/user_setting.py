@@ -20,18 +20,18 @@ class UserSetting(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UserSetting) -> dict:
+def _serialize_aws_json_1_1(value: UserSetting) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_appstream.types.action
 
-        out["Action"] = capo_appstream.types.action.serialize_aws_json_1_1(
+        out["Action"] = capo_appstream.types.action._serialize_aws_json_1_1(
             value["action"]
         )
     if "permission" in value:
         import capo_appstream.types.permission
 
-        out["Permission"] = capo_appstream.types.permission.serialize_aws_json_1_1(
+        out["Permission"] = capo_appstream.types.permission._serialize_aws_json_1_1(
             value["permission"]
         )
     if "maximum_length" in value:
@@ -39,18 +39,18 @@ def serialize_aws_json_1_1(value: UserSetting) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> UserSetting:
+def _deserialize_aws_json_1_1(data: dict) -> UserSetting:
     out: UserSetting = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_appstream.types.action
 
-        out["action"] = capo_appstream.types.action.deserialize_aws_json_1_1(
+        out["action"] = capo_appstream.types.action._deserialize_aws_json_1_1(
             data["Action"]
         )
     if data.get("Permission") is not None:
         import capo_appstream.types.permission
 
-        out["permission"] = capo_appstream.types.permission.deserialize_aws_json_1_1(
+        out["permission"] = capo_appstream.types.permission._deserialize_aws_json_1_1(
             data["Permission"]
         )
     if data.get("MaximumLength") is not None:
@@ -59,16 +59,16 @@ def deserialize_aws_json_1_1(data: dict) -> UserSetting:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UserSetting) -> dict:
+def _serialize_cbor(value: UserSetting) -> dict:
     out: dict = {}
     if "action" in value:
         import capo_appstream.types.action
 
-        out["Action"] = capo_appstream.types.action.serialize_cbor(value["action"])
+        out["Action"] = capo_appstream.types.action._serialize_cbor(value["action"])
     if "permission" in value:
         import capo_appstream.types.permission
 
-        out["Permission"] = capo_appstream.types.permission.serialize_cbor(
+        out["Permission"] = capo_appstream.types.permission._serialize_cbor(
             value["permission"]
         )
     if "maximum_length" in value:
@@ -76,16 +76,16 @@ def serialize_cbor(value: UserSetting) -> dict:
     return out
 
 
-def deserialize_cbor(data: dict) -> UserSetting:
+def _deserialize_cbor(data: dict) -> UserSetting:
     out: UserSetting = {}  # type: ignore[typeddict-item]
     if data.get("Action") is not None:
         import capo_appstream.types.action
 
-        out["action"] = capo_appstream.types.action.deserialize_cbor(data["Action"])
+        out["action"] = capo_appstream.types.action._deserialize_cbor(data["Action"])
     if data.get("Permission") is not None:
         import capo_appstream.types.permission
 
-        out["permission"] = capo_appstream.types.permission.deserialize_cbor(
+        out["permission"] = capo_appstream.types.permission._deserialize_cbor(
             data["Permission"]
         )
     if data.get("MaximumLength") is not None:

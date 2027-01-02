@@ -15,9 +15,9 @@ MatchOption: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: MatchOption) -> str:
+def _serialize_aws_json_1_0(value: MatchOption) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> MatchOption:
+def _deserialize_aws_json_1_0(data: str) -> MatchOption:
     return cast(MatchOption, data)

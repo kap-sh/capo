@@ -53,7 +53,7 @@ class ServiceUpdate(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ServiceUpdate:
+def _deserialize_query(el: Element) -> ServiceUpdate:
     out: ServiceUpdate = {}  # type: ignore[typeddict-item]
     child_service_update_name = el.find("ServiceUpdateName")
     if child_service_update_name is not None:
@@ -63,7 +63,7 @@ def deserialize_query(el: Element) -> ServiceUpdate:
         import capo_elasticache.types.t_stamp
 
         out["service_update_release_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_service_update_release_date
             )
         )
@@ -72,7 +72,7 @@ def deserialize_query(el: Element) -> ServiceUpdate:
         import capo_elasticache.types.t_stamp
 
         out["service_update_end_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_service_update_end_date
             )
         )
@@ -81,7 +81,7 @@ def deserialize_query(el: Element) -> ServiceUpdate:
         import capo_elasticache.types.service_update_severity
 
         out["service_update_severity"] = (
-            capo_elasticache.types.service_update_severity.deserialize_query(
+            capo_elasticache.types.service_update_severity._deserialize_query(
                 child_service_update_severity
             )
         )
@@ -92,7 +92,7 @@ def deserialize_query(el: Element) -> ServiceUpdate:
         import capo_elasticache.types.t_stamp
 
         out["service_update_recommended_apply_by_date"] = (
-            capo_elasticache.types.t_stamp.deserialize_query(
+            capo_elasticache.types.t_stamp._deserialize_query(
                 child_service_update_recommended_apply_by_date
             )
         )
@@ -101,7 +101,7 @@ def deserialize_query(el: Element) -> ServiceUpdate:
         import capo_elasticache.types.service_update_status
 
         out["service_update_status"] = (
-            capo_elasticache.types.service_update_status.deserialize_query(
+            capo_elasticache.types.service_update_status._deserialize_query(
                 child_service_update_status
             )
         )
@@ -115,7 +115,7 @@ def deserialize_query(el: Element) -> ServiceUpdate:
         import capo_elasticache.types.service_update_type
 
         out["service_update_type"] = (
-            capo_elasticache.types.service_update_type.deserialize_query(
+            capo_elasticache.types.service_update_type._deserialize_query(
                 child_service_update_type
             )
         )

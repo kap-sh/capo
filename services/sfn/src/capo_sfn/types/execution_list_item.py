@@ -42,7 +42,7 @@ class ExecutionListItem(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ExecutionListItem:
+def _deserialize_aws_json_1_0(data: dict) -> ExecutionListItem:
     out: ExecutionListItem = {}  # type: ignore[typeddict-item]
     if data.get("executionArn") is not None:
         out["execution_arn"] = data["executionArn"]
@@ -59,7 +59,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionListItem:
     if data.get("status") is not None:
         import capo_sfn.types.execution_status
 
-        out["status"] = capo_sfn.types.execution_status.deserialize_aws_json_1_0(
+        out["status"] = capo_sfn.types.execution_status._deserialize_aws_json_1_0(
             data["status"]
         )
     else:
@@ -71,7 +71,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionListItem:
     if data.get("startDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["start_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["start_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["startDate"]
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionListItem:
     if data.get("stopDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["stop_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["stop_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["stopDate"]
         )
     if data.get("mapRunArn") is not None:
@@ -97,7 +97,7 @@ def deserialize_aws_json_1_0(data: dict) -> ExecutionListItem:
     if data.get("redriveDate") is not None:
         import capo_sfn.types.timestamp
 
-        out["redrive_date"] = capo_sfn.types.timestamp.deserialize_aws_json_1_0(
+        out["redrive_date"] = capo_sfn.types.timestamp._deserialize_aws_json_1_0(
             data["redriveDate"]
         )
     return out

@@ -19,14 +19,14 @@ class FleetSpotCapacityRebalanceRequest(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: FleetSpotCapacityRebalanceRequest, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
     if "replacement_strategy" in value:
         import capo_ec2.types.fleet_replacement_strategy
 
-        capo_ec2.types.fleet_replacement_strategy.serialize_ec2_query(
+        capo_ec2.types.fleet_replacement_strategy._serialize_ec2_query(
             value["replacement_strategy"], pairs, f"{key_prefix}ReplacementStrategy"
         )
     if "termination_delay" in value:

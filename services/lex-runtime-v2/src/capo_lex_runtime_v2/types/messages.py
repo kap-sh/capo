@@ -9,27 +9,27 @@ Messages: TypeAlias = list["capo_lex_runtime_v2.types.message.Message"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Messages) -> list:
+def _serialize_json(value: Messages) -> list:
     import capo_lex_runtime_v2.types.message
 
     out: list = []
     for item in value:
-        out.append(capo_lex_runtime_v2.types.message.serialize_json(item))
+        out.append(capo_lex_runtime_v2.types.message._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> Messages:
+def _deserialize_json(data: list) -> Messages:
     import capo_lex_runtime_v2.types.message
 
     out: Messages = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_lex_runtime_v2.types.message.deserialize_json(item))
+        out.append(capo_lex_runtime_v2.types.message._deserialize_json(item))
     return out
 
 
-def redact_sensitive(value: Messages) -> list[Any]:
+def _redact_sensitive(value: Messages) -> list[Any]:
     import capo_lex_runtime_v2.types.message
 
-    return [capo_lex_runtime_v2.types.message.redact_sensitive(item) for item in value]
+    return [capo_lex_runtime_v2.types.message._redact_sensitive(item) for item in value]

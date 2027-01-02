@@ -42,7 +42,7 @@ class SidewalkListDevice(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SidewalkListDevice:
+def _deserialize_json(data: dict) -> SidewalkListDevice:
     out: SidewalkListDevice = {}  # type: ignore[typeddict-item]
     if data.get("AmazonId") is not None:
         out["amazon_id"] = data["AmazonId"]
@@ -54,7 +54,7 @@ def deserialize_json(data: dict) -> SidewalkListDevice:
         import capo_iot_wireless.types.device_certificate_list
 
         out["device_certificates"] = (
-            capo_iot_wireless.types.device_certificate_list.deserialize_json(
+            capo_iot_wireless.types.device_certificate_list._deserialize_json(
                 data["DeviceCertificates"]
             )
         )
@@ -64,7 +64,7 @@ def deserialize_json(data: dict) -> SidewalkListDevice:
         import capo_iot_wireless.types.wireless_device_sidewalk_status
 
         out["status"] = (
-            capo_iot_wireless.types.wireless_device_sidewalk_status.deserialize_json(
+            capo_iot_wireless.types.wireless_device_sidewalk_status._deserialize_json(
                 data["Status"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> SidewalkListDevice:
         import capo_iot_wireless.types.sidewalk_positioning
 
         out["positioning"] = (
-            capo_iot_wireless.types.sidewalk_positioning.deserialize_json(
+            capo_iot_wireless.types.sidewalk_positioning._deserialize_json(
                 data["Positioning"]
             )
         )

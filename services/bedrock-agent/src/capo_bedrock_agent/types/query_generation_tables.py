@@ -11,16 +11,18 @@ QueryGenerationTables: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: QueryGenerationTables) -> list:
+def _serialize_json(value: QueryGenerationTables) -> list:
     import capo_bedrock_agent.types.query_generation_table
 
     out: list = []
     for item in value:
-        out.append(capo_bedrock_agent.types.query_generation_table.serialize_json(item))
+        out.append(
+            capo_bedrock_agent.types.query_generation_table._serialize_json(item)
+        )
     return out
 
 
-def deserialize_json(data: list) -> QueryGenerationTables:
+def _deserialize_json(data: list) -> QueryGenerationTables:
     import capo_bedrock_agent.types.query_generation_table
 
     out: QueryGenerationTables = []
@@ -28,6 +30,6 @@ def deserialize_json(data: list) -> QueryGenerationTables:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agent.types.query_generation_table.deserialize_json(item)
+            capo_bedrock_agent.types.query_generation_table._deserialize_json(item)
         )
     return out

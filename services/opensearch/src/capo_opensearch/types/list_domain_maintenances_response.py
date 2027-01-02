@@ -19,13 +19,13 @@ class ListDomainMaintenancesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListDomainMaintenancesResponse:
+def _deserialize_json(data: dict) -> ListDomainMaintenancesResponse:
     out: ListDomainMaintenancesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainMaintenances") is not None:
         import capo_opensearch.types.domain_maintenance_list
 
         out["domain_maintenances"] = (
-            capo_opensearch.types.domain_maintenance_list.deserialize_json(
+            capo_opensearch.types.domain_maintenance_list._deserialize_json(
                 data["DomainMaintenances"]
             )
         )

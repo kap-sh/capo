@@ -28,7 +28,7 @@ class HlsBasicPutSettings(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: HlsBasicPutSettings) -> dict:
+def _serialize_json(value: HlsBasicPutSettings) -> dict:
     out: dict = {}
     if "connection_retry_interval" in value:
         out["connectionRetryInterval"] = value["connection_retry_interval"]
@@ -41,7 +41,7 @@ def serialize_json(value: HlsBasicPutSettings) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> HlsBasicPutSettings:
+def _deserialize_json(data: dict) -> HlsBasicPutSettings:
     out: HlsBasicPutSettings = {}  # type: ignore[typeddict-item]
     if data.get("connectionRetryInterval") is not None:
         out["connection_retry_interval"] = data["connectionRetryInterval"]

@@ -14,7 +14,7 @@ class RegisterDataLakeDelegatedAdministratorRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegisterDataLakeDelegatedAdministratorRequest) -> dict:
+def _serialize_json(value: RegisterDataLakeDelegatedAdministratorRequest) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     return out

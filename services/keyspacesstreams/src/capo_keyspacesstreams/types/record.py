@@ -38,21 +38,21 @@ class Record(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> Record:
+def _deserialize_aws_json_1_0(data: dict) -> Record:
     out: Record = {}  # type: ignore[typeddict-item]
     if data.get("eventVersion") is not None:
         out["event_version"] = data["eventVersion"]
     if data.get("createdAt") is not None:
         import capo_keyspacesstreams.types.date
 
-        out["created_at"] = capo_keyspacesstreams.types.date.deserialize_aws_json_1_0(
+        out["created_at"] = capo_keyspacesstreams.types.date._deserialize_aws_json_1_0(
             data["createdAt"]
         )
     if data.get("origin") is not None:
         import capo_keyspacesstreams.types.origin_type
 
         out["origin"] = (
-            capo_keyspacesstreams.types.origin_type.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.origin_type._deserialize_aws_json_1_0(
                 data["origin"]
             )
         )
@@ -60,7 +60,7 @@ def deserialize_aws_json_1_0(data: dict) -> Record:
         import capo_keyspacesstreams.types.keyspaces_keys_map
 
         out["partition_keys"] = (
-            capo_keyspacesstreams.types.keyspaces_keys_map.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_keys_map._deserialize_aws_json_1_0(
                 data["partitionKeys"]
             )
         )
@@ -68,7 +68,7 @@ def deserialize_aws_json_1_0(data: dict) -> Record:
         import capo_keyspacesstreams.types.keyspaces_keys_map
 
         out["clustering_keys"] = (
-            capo_keyspacesstreams.types.keyspaces_keys_map.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_keys_map._deserialize_aws_json_1_0(
                 data["clusteringKeys"]
             )
         )
@@ -76,7 +76,7 @@ def deserialize_aws_json_1_0(data: dict) -> Record:
         import capo_keyspacesstreams.types.keyspaces_row
 
         out["new_image"] = (
-            capo_keyspacesstreams.types.keyspaces_row.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_row._deserialize_aws_json_1_0(
                 data["newImage"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_0(data: dict) -> Record:
         import capo_keyspacesstreams.types.keyspaces_row
 
         out["old_image"] = (
-            capo_keyspacesstreams.types.keyspaces_row.deserialize_aws_json_1_0(
+            capo_keyspacesstreams.types.keyspaces_row._deserialize_aws_json_1_0(
                 data["oldImage"]
             )
         )

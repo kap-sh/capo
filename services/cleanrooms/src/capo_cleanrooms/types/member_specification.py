@@ -30,19 +30,19 @@ class MemberSpecification(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MemberSpecification) -> dict:
+def _serialize_json(value: MemberSpecification) -> dict:
     out: dict = {}
     out["accountId"] = value["account_id"]
     import capo_cleanrooms.types.member_abilities
 
-    out["memberAbilities"] = capo_cleanrooms.types.member_abilities.serialize_json(
+    out["memberAbilities"] = capo_cleanrooms.types.member_abilities._serialize_json(
         value["member_abilities"]
     )
     if "ml_member_abilities" in value:
         import capo_cleanrooms.types.ml_member_abilities
 
         out["mlMemberAbilities"] = (
-            capo_cleanrooms.types.ml_member_abilities.serialize_json(
+            capo_cleanrooms.types.ml_member_abilities._serialize_json(
                 value["ml_member_abilities"]
             )
         )
@@ -51,7 +51,7 @@ def serialize_json(value: MemberSpecification) -> dict:
         import capo_cleanrooms.types.payment_configuration
 
         out["paymentConfiguration"] = (
-            capo_cleanrooms.types.payment_configuration.serialize_json(
+            capo_cleanrooms.types.payment_configuration._serialize_json(
                 value["payment_configuration"]
             )
         )

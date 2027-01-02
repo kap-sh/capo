@@ -17,13 +17,13 @@ class ListAgreementApprovalsOutput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> ListAgreementApprovalsOutput:
+def _deserialize_aws_json_1_0(data: dict) -> ListAgreementApprovalsOutput:
     out: ListAgreementApprovalsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.agreement_approval_summaries
 
         out["items"] = (
-            capo_marketplace_agreement.types.agreement_approval_summaries.deserialize_aws_json_1_0(
+            capo_marketplace_agreement.types.agreement_approval_summaries._deserialize_aws_json_1_0(
                 data["items"]
             )
         )
@@ -35,13 +35,13 @@ def deserialize_aws_json_1_0(data: dict) -> ListAgreementApprovalsOutput:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ListAgreementApprovalsOutput:
+def _deserialize_cbor(data: dict) -> ListAgreementApprovalsOutput:
     out: ListAgreementApprovalsOutput = {}  # type: ignore[typeddict-item]
     if data.get("items") is not None:
         import capo_marketplace_agreement.types.agreement_approval_summaries
 
         out["items"] = (
-            capo_marketplace_agreement.types.agreement_approval_summaries.deserialize_cbor(
+            capo_marketplace_agreement.types.agreement_approval_summaries._deserialize_cbor(
                 data["items"]
             )
         )

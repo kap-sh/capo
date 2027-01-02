@@ -16,7 +16,7 @@ class RegionGeography(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> RegionGeography:
+def _deserialize_ec2_query(el: Element) -> RegionGeography:
     out: RegionGeography = {}  # type: ignore[typeddict-item]
     child_name = el.find("name")
     if child_name is not None:

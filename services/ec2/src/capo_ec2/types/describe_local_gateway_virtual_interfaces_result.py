@@ -21,14 +21,14 @@ class DescribeLocalGatewayVirtualInterfacesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeLocalGatewayVirtualInterfacesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeLocalGatewayVirtualInterfacesResult:
     out: DescribeLocalGatewayVirtualInterfacesResult = {}  # type: ignore[typeddict-item]
     child_local_gateway_virtual_interfaces = el.find("localGatewayVirtualInterfaceSet")
     if child_local_gateway_virtual_interfaces is not None:
         import capo_ec2.types.local_gateway_virtual_interface_set
 
         out["local_gateway_virtual_interfaces"] = (
-            capo_ec2.types.local_gateway_virtual_interface_set.deserialize_ec2_query(
+            capo_ec2.types.local_gateway_virtual_interface_set._deserialize_ec2_query(
                 child_local_gateway_virtual_interfaces
             )
         )

@@ -17,14 +17,14 @@ class AppendedColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AppendedColumn) -> dict:
+def _serialize_json(value: AppendedColumn) -> dict:
     out: dict = {}
     out["ColumnName"] = value["column_name"]
     out["NewColumnId"] = value["new_column_id"]
     return out
 
 
-def deserialize_json(data: dict) -> AppendedColumn:
+def _deserialize_json(data: dict) -> AppendedColumn:
     out: AppendedColumn = {}  # type: ignore[typeddict-item]
     if data.get("ColumnName") is not None:
         out["column_name"] = data["ColumnName"]

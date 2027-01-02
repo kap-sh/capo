@@ -17,7 +17,7 @@ class QueueSnapshotCapacityUsage(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> QueueSnapshotCapacityUsage:
+def _deserialize_json(data: dict) -> QueueSnapshotCapacityUsage:
     out: QueueSnapshotCapacityUsage = {}  # type: ignore[typeddict-item]
     if data.get("capacityUnit") is not None:
         out["capacity_unit"] = data["capacityUnit"]

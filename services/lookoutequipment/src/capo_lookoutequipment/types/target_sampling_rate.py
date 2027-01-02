@@ -18,9 +18,9 @@ TargetSamplingRate: TypeAlias = Literal[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: TargetSamplingRate) -> str:
+def _serialize_aws_json_1_0(value: TargetSamplingRate) -> str:
     return value
 
 
-def deserialize_aws_json_1_0(data: str) -> TargetSamplingRate:
+def _deserialize_aws_json_1_0(data: str) -> TargetSamplingRate:
     return cast(TargetSamplingRate, data)

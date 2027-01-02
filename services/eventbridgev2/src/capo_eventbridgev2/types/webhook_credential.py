@@ -36,7 +36,7 @@ WebhookCredential: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: WebhookCredential) -> dict:
+def _serialize_cbor(value: WebhookCredential) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"WebhookCredential: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -51,7 +51,7 @@ def serialize_cbor(value: WebhookCredential) -> dict:
         raise SerializationError("WebhookCredential: no variant present")
 
 
-def redact_sensitive(value: WebhookCredential) -> dict[str, Any]:
+def _redact_sensitive(value: WebhookCredential) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "StaticTokenSecretValue" in value:
         out["StaticTokenSecretValue"] = "*** Sensitive Data Redacted ***"

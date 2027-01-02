@@ -19,7 +19,7 @@ class ArcConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ArcConfiguration) -> dict:
+def _serialize_json(value: ArcConfiguration) -> dict:
     out: dict = {}
     if "arc_angle" in value:
         out["ArcAngle"] = (
@@ -35,14 +35,14 @@ def serialize_json(value: ArcConfiguration) -> dict:
         import capo_quicksight.types.arc_thickness_options
 
         out["ArcThickness"] = (
-            capo_quicksight.types.arc_thickness_options.serialize_json(
+            capo_quicksight.types.arc_thickness_options._serialize_json(
                 value["arc_thickness"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> ArcConfiguration:
+def _deserialize_json(data: dict) -> ArcConfiguration:
     out: ArcConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("ArcAngle") is not None:
         out["arc_angle"] = float(data["ArcAngle"])
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> ArcConfiguration:
         import capo_quicksight.types.arc_thickness_options
 
         out["arc_thickness"] = (
-            capo_quicksight.types.arc_thickness_options.deserialize_json(
+            capo_quicksight.types.arc_thickness_options._deserialize_json(
                 data["ArcThickness"]
             )
         )

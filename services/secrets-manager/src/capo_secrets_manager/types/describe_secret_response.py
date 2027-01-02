@@ -112,7 +112,7 @@ class DescribeSecretResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
     out: DescribeSecretResponse = {}  # type: ignore[typeddict-item]
     if data.get("ARN") is not None:
         out["arn"] = data["ARN"]
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.rotation_rules_type
 
         out["rotation_rules"] = (
-            capo_secrets_manager.types.rotation_rules_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.rotation_rules_type._deserialize_aws_json_1_1(
                 data["RotationRules"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.external_secret_rotation_metadata_type
 
         out["external_secret_rotation_metadata"] = (
-            capo_secrets_manager.types.external_secret_rotation_metadata_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.external_secret_rotation_metadata_type._deserialize_aws_json_1_1(
                 data["ExternalSecretRotationMetadata"]
             )
         )
@@ -150,7 +150,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.last_rotated_date_type
 
         out["last_rotated_date"] = (
-            capo_secrets_manager.types.last_rotated_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_rotated_date_type._deserialize_aws_json_1_1(
                 data["LastRotatedDate"]
             )
         )
@@ -158,7 +158,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.last_changed_date_type
 
         out["last_changed_date"] = (
-            capo_secrets_manager.types.last_changed_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_changed_date_type._deserialize_aws_json_1_1(
                 data["LastChangedDate"]
             )
         )
@@ -166,7 +166,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.last_accessed_date_type
 
         out["last_accessed_date"] = (
-            capo_secrets_manager.types.last_accessed_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.last_accessed_date_type._deserialize_aws_json_1_1(
                 data["LastAccessedDate"]
             )
         )
@@ -174,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.deleted_date_type
 
         out["deleted_date"] = (
-            capo_secrets_manager.types.deleted_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.deleted_date_type._deserialize_aws_json_1_1(
                 data["DeletedDate"]
             )
         )
@@ -182,21 +182,23 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.next_rotation_date_type
 
         out["next_rotation_date"] = (
-            capo_secrets_manager.types.next_rotation_date_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.next_rotation_date_type._deserialize_aws_json_1_1(
                 data["NextRotationDate"]
             )
         )
     if data.get("Tags") is not None:
         import capo_secrets_manager.types.tag_list_type
 
-        out["tags"] = capo_secrets_manager.types.tag_list_type.deserialize_aws_json_1_1(
-            data["Tags"]
+        out["tags"] = (
+            capo_secrets_manager.types.tag_list_type._deserialize_aws_json_1_1(
+                data["Tags"]
+            )
         )
     if data.get("VersionIdsToStages") is not None:
         import capo_secrets_manager.types.secret_versions_to_stages_map_type
 
         out["version_ids_to_stages"] = (
-            capo_secrets_manager.types.secret_versions_to_stages_map_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.secret_versions_to_stages_map_type._deserialize_aws_json_1_1(
                 data["VersionIdsToStages"]
             )
         )
@@ -206,7 +208,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.timestamp_type
 
         out["created_date"] = (
-            capo_secrets_manager.types.timestamp_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.timestamp_type._deserialize_aws_json_1_1(
                 data["CreatedDate"]
             )
         )
@@ -216,7 +218,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.replication_status_list_type
 
         out["replication_status"] = (
-            capo_secrets_manager.types.replication_status_list_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.replication_status_list_type._deserialize_aws_json_1_1(
                 data["ReplicationStatus"]
             )
         )
@@ -224,7 +226,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.cross_account_primary_type
 
         out["cross_account_primary"] = (
-            capo_secrets_manager.types.cross_account_primary_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.cross_account_primary_type._deserialize_aws_json_1_1(
                 data["CrossAccountPrimary"]
             )
         )
@@ -232,7 +234,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeSecretResponse:
         import capo_secrets_manager.types.cross_account_replica_list_type
 
         out["cross_account_replicas"] = (
-            capo_secrets_manager.types.cross_account_replica_list_type.deserialize_aws_json_1_1(
+            capo_secrets_manager.types.cross_account_replica_list_type._deserialize_aws_json_1_1(
                 data["CrossAccountReplicas"]
             )
         )

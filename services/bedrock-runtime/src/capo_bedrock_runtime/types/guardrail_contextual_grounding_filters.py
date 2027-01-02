@@ -11,7 +11,7 @@ GuardrailContextualGroundingFilters: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GuardrailContextualGroundingFilters:
+def _deserialize_json(data: list) -> GuardrailContextualGroundingFilters:
     import capo_bedrock_runtime.types.guardrail_contextual_grounding_filter
 
     out: GuardrailContextualGroundingFilters = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> GuardrailContextualGroundingFilters:
         if item is None:
             continue
         out.append(
-            capo_bedrock_runtime.types.guardrail_contextual_grounding_filter.deserialize_json(
+            capo_bedrock_runtime.types.guardrail_contextual_grounding_filter._deserialize_json(
                 item
             )
         )

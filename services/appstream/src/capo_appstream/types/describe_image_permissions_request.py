@@ -25,7 +25,7 @@ class DescribeImagePermissionsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeImagePermissionsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeImagePermissionsRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -35,7 +35,7 @@ def serialize_aws_json_1_1(value: DescribeImagePermissionsRequest) -> dict:
         import capo_appstream.types.aws_account_id_list
 
         out["SharedAwsAccountIds"] = (
-            capo_appstream.types.aws_account_id_list.serialize_aws_json_1_1(
+            capo_appstream.types.aws_account_id_list._serialize_aws_json_1_1(
                 value["shared_aws_account_ids"]
             )
         )
@@ -45,7 +45,7 @@ def serialize_aws_json_1_1(value: DescribeImagePermissionsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeImagePermissionsRequest) -> dict:
+def _serialize_cbor(value: DescribeImagePermissionsRequest) -> dict:
     out: dict = {}
     if "name" in value:
         out["Name"] = value["name"]
@@ -55,7 +55,7 @@ def serialize_cbor(value: DescribeImagePermissionsRequest) -> dict:
         import capo_appstream.types.aws_account_id_list
 
         out["SharedAwsAccountIds"] = (
-            capo_appstream.types.aws_account_id_list.serialize_cbor(
+            capo_appstream.types.aws_account_id_list._serialize_cbor(
                 value["shared_aws_account_ids"]
             )
         )

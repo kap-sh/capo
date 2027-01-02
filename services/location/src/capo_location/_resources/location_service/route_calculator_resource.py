@@ -108,12 +108,12 @@ class RouteCalculatorResource:
             import capo_location.types.create_route_calculator_response
 
             return (
-                capo_location.types.create_route_calculator_response.redact_sensitive(
+                capo_location.types.create_route_calculator_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateRouteCalculator", redact_output=_redact_output),
         )
@@ -175,13 +175,11 @@ class RouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_route_calculator_response
 
-            return (
-                capo_location.types.describe_route_calculator_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.describe_route_calculator_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeRouteCalculator", redact_output=_redact_output),
         )
@@ -243,12 +241,12 @@ class RouteCalculatorResource:
             import capo_location.types.update_route_calculator_response
 
             return (
-                capo_location.types.update_route_calculator_response.redact_sensitive(
+                capo_location.types.update_route_calculator_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateRouteCalculator", redact_output=_redact_output),
         )
@@ -302,7 +300,7 @@ class RouteCalculatorResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRouteCalculator")
         )
         input_: capo_location.types.delete_route_calculator_request.DeleteRouteCalculatorRequest = {
@@ -357,11 +355,13 @@ class RouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_route_calculators_response
 
-            return capo_location.types.list_route_calculators_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.list_route_calculators_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRouteCalculators", redact_output=_redact_output),
         )
@@ -458,16 +458,18 @@ class RouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_request
 
-            return capo_location.types.calculate_route_request.redact_sensitive(input_)
+            return capo_location.types.calculate_route_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.calculate_route_response.CalculateRouteResponse",
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_response
 
-            return capo_location.types.calculate_route_response.redact_sensitive(output)
+            return capo_location.types.calculate_route_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRoute",
@@ -576,7 +578,7 @@ class RouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_matrix_request
 
-            return capo_location.types.calculate_route_matrix_request.redact_sensitive(
+            return capo_location.types.calculate_route_matrix_request._redact_sensitive(
                 input_
             )
 
@@ -585,11 +587,13 @@ class RouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_matrix_response
 
-            return capo_location.types.calculate_route_matrix_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.calculate_route_matrix_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRouteMatrix",
@@ -682,12 +686,12 @@ class AsyncRouteCalculatorResource:
             import capo_location.types.create_route_calculator_response
 
             return (
-                capo_location.types.create_route_calculator_response.redact_sensitive(
+                capo_location.types.create_route_calculator_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("CreateRouteCalculator", redact_output=_redact_output),
         )
@@ -750,13 +754,11 @@ class AsyncRouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.describe_route_calculator_response
 
-            return (
-                capo_location.types.describe_route_calculator_response.redact_sensitive(
-                    output
-                )
+            return capo_location.types.describe_route_calculator_response._redact_sensitive(
+                output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DescribeRouteCalculator", redact_output=_redact_output),
         )
@@ -819,12 +821,12 @@ class AsyncRouteCalculatorResource:
             import capo_location.types.update_route_calculator_response
 
             return (
-                capo_location.types.update_route_calculator_response.redact_sensitive(
+                capo_location.types.update_route_calculator_response._redact_sensitive(
                     output
                 )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("UpdateRouteCalculator", redact_output=_redact_output),
         )
@@ -879,7 +881,7 @@ class AsyncRouteCalculatorResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("DeleteRouteCalculator")
         )
         input_: capo_location.types.delete_route_calculator_request.DeleteRouteCalculatorRequest = {
@@ -935,11 +937,13 @@ class AsyncRouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.list_route_calculators_response
 
-            return capo_location.types.list_route_calculators_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.list_route_calculators_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("ListRouteCalculators", redact_output=_redact_output),
         )
@@ -1037,16 +1041,18 @@ class AsyncRouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_request
 
-            return capo_location.types.calculate_route_request.redact_sensitive(input_)
+            return capo_location.types.calculate_route_request._redact_sensitive(input_)
 
         def _redact_output(
             output: "capo_location.types.calculate_route_response.CalculateRouteResponse",
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_response
 
-            return capo_location.types.calculate_route_response.redact_sensitive(output)
+            return capo_location.types.calculate_route_response._redact_sensitive(
+                output
+            )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRoute",
@@ -1156,7 +1162,7 @@ class AsyncRouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_matrix_request
 
-            return capo_location.types.calculate_route_matrix_request.redact_sensitive(
+            return capo_location.types.calculate_route_matrix_request._redact_sensitive(
                 input_
             )
 
@@ -1165,11 +1171,13 @@ class AsyncRouteCalculatorResource:
         ) -> dict[str, Any]:
             import capo_location.types.calculate_route_matrix_response
 
-            return capo_location.types.calculate_route_matrix_response.redact_sensitive(
-                output
+            return (
+                capo_location.types.calculate_route_matrix_response._redact_sensitive(
+                    output
+                )
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "CalculateRouteMatrix",

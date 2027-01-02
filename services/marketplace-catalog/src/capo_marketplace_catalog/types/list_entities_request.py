@@ -46,20 +46,20 @@ class ListEntitiesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListEntitiesRequest) -> dict:
+def _serialize_json(value: ListEntitiesRequest) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["EntityType"] = value["entity_type"]
     if "filter_list" in value:
         import capo_marketplace_catalog.types.filter_list
 
-        out["FilterList"] = capo_marketplace_catalog.types.filter_list.serialize_json(
+        out["FilterList"] = capo_marketplace_catalog.types.filter_list._serialize_json(
             value["filter_list"]
         )
     if "sort" in value:
         import capo_marketplace_catalog.types.sort
 
-        out["Sort"] = capo_marketplace_catalog.types.sort.serialize_json(value["sort"])
+        out["Sort"] = capo_marketplace_catalog.types.sort._serialize_json(value["sort"])
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
     if "max_results" in value:
@@ -68,7 +68,7 @@ def serialize_json(value: ListEntitiesRequest) -> dict:
         import capo_marketplace_catalog.types.ownership_type
 
         out["OwnershipType"] = (
-            capo_marketplace_catalog.types.ownership_type.serialize_json(
+            capo_marketplace_catalog.types.ownership_type._serialize_json(
                 value["ownership_type"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_json(value: ListEntitiesRequest) -> dict:
         import capo_marketplace_catalog.types.entity_type_filters
 
         out["EntityTypeFilters"] = (
-            capo_marketplace_catalog.types.entity_type_filters.serialize_json(
+            capo_marketplace_catalog.types.entity_type_filters._serialize_json(
                 value["entity_type_filters"]
             )
         )
@@ -84,7 +84,7 @@ def serialize_json(value: ListEntitiesRequest) -> dict:
         import capo_marketplace_catalog.types.entity_type_sort
 
         out["EntityTypeSort"] = (
-            capo_marketplace_catalog.types.entity_type_sort.serialize_json(
+            capo_marketplace_catalog.types.entity_type_sort._serialize_json(
                 value["entity_type_sort"]
             )
         )

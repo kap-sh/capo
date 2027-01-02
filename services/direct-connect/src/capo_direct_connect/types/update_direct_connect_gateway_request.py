@@ -21,7 +21,7 @@ class UpdateDirectConnectGatewayRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDirectConnectGatewayRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDirectConnectGatewayRequest) -> dict:
     out: dict = {}
     out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
     out["newDirectConnectGatewayName"] = value["new_direct_connect_gateway_name"]
@@ -29,7 +29,7 @@ def serialize_aws_json_1_1(value: UpdateDirectConnectGatewayRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: UpdateDirectConnectGatewayRequest) -> dict:
+def _serialize_cbor(value: UpdateDirectConnectGatewayRequest) -> dict:
     out: dict = {}
     out["directConnectGatewayId"] = value["direct_connect_gateway_id"]
     out["newDirectConnectGatewayName"] = value["new_direct_connect_gateway_name"]

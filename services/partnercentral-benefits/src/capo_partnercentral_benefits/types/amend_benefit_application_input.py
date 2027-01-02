@@ -26,7 +26,7 @@ class AmendBenefitApplicationInput(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: AmendBenefitApplicationInput) -> dict:
+def _serialize_aws_json_1_0(value: AmendBenefitApplicationInput) -> dict:
     out: dict = {}
     out["Catalog"] = value["catalog"]
     out["ClientToken"] = value["client_token"]
@@ -36,7 +36,7 @@ def serialize_aws_json_1_0(value: AmendBenefitApplicationInput) -> dict:
     import capo_partnercentral_benefits.types.amendment_list
 
     out["Amendments"] = (
-        capo_partnercentral_benefits.types.amendment_list.serialize_aws_json_1_0(
+        capo_partnercentral_benefits.types.amendment_list._serialize_aws_json_1_0(
             value["amendments"]
         )
     )

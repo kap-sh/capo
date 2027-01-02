@@ -19,21 +19,21 @@ class DataQuery(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQuery) -> dict:
+def _serialize_aws_json_1_1(value: DataQuery) -> dict:
     out: dict = {}
     out["QueryStatement"] = value["query_statement"]
     if "table_configurations" in value:
         import capo_bcm_data_exports.types.table_configurations
 
         out["TableConfigurations"] = (
-            capo_bcm_data_exports.types.table_configurations.serialize_aws_json_1_1(
+            capo_bcm_data_exports.types.table_configurations._serialize_aws_json_1_1(
                 value["table_configurations"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DataQuery:
+def _deserialize_aws_json_1_1(data: dict) -> DataQuery:
     out: DataQuery = {}  # type: ignore[typeddict-item]
     if data.get("QueryStatement") is not None:
         out["query_statement"] = data["QueryStatement"]
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DataQuery:
         import capo_bcm_data_exports.types.table_configurations
 
         out["table_configurations"] = (
-            capo_bcm_data_exports.types.table_configurations.deserialize_aws_json_1_1(
+            capo_bcm_data_exports.types.table_configurations._deserialize_aws_json_1_1(
                 data["TableConfigurations"]
             )
         )

@@ -12,9 +12,9 @@ AccessGrantPermission: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AccessGrantPermission) -> str:
+def _serialize_cbor(value: AccessGrantPermission) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> AccessGrantPermission:
+def _deserialize_cbor(data: str) -> AccessGrantPermission:
     return cast(AccessGrantPermission, data)

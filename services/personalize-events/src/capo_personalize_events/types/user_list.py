@@ -9,16 +9,18 @@ UserList: TypeAlias = list["capo_personalize_events.types.user.User"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UserList) -> list:
+def _serialize_json(value: UserList) -> list:
     import capo_personalize_events.types.user
 
     out: list = []
     for item in value:
-        out.append(capo_personalize_events.types.user.serialize_json(item))
+        out.append(capo_personalize_events.types.user._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: UserList) -> list[Any]:
+def _redact_sensitive(value: UserList) -> list[Any]:
     import capo_personalize_events.types.user
 
-    return [capo_personalize_events.types.user.redact_sensitive(item) for item in value]
+    return [
+        capo_personalize_events.types.user._redact_sensitive(item) for item in value
+    ]

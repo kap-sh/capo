@@ -19,13 +19,13 @@ class ListControlMappingsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListControlMappingsResponse:
+def _deserialize_json(data: dict) -> ListControlMappingsResponse:
     out: ListControlMappingsResponse = {}  # type: ignore[typeddict-item]
     if data.get("ControlMappings") is not None:
         import capo_controlcatalog.types.control_mappings
 
         out["control_mappings"] = (
-            capo_controlcatalog.types.control_mappings.deserialize_json(
+            capo_controlcatalog.types.control_mappings._deserialize_json(
                 data["ControlMappings"]
             )
         )

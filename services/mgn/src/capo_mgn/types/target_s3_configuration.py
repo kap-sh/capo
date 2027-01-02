@@ -17,14 +17,14 @@ class TargetS3Configuration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TargetS3Configuration) -> dict:
+def _serialize_json(value: TargetS3Configuration) -> dict:
     out: dict = {}
     out["s3Bucket"] = value["s3_bucket"]
     out["s3BucketOwner"] = value["s3_bucket_owner"]
     return out
 
 
-def deserialize_json(data: dict) -> TargetS3Configuration:
+def _deserialize_json(data: dict) -> TargetS3Configuration:
     out: TargetS3Configuration = {}  # type: ignore[typeddict-item]
     if data.get("s3Bucket") is not None:
         out["s3_bucket"] = data["s3Bucket"]

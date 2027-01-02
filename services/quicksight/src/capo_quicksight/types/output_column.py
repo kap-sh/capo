@@ -30,7 +30,7 @@ class OutputColumn(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> OutputColumn:
+def _deserialize_json(data: dict) -> OutputColumn:
     out: OutputColumn = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         out["name"] = data["Name"]
@@ -41,19 +41,19 @@ def deserialize_json(data: dict) -> OutputColumn:
     if data.get("Type") is not None:
         import capo_quicksight.types.column_data_type
 
-        out["type"] = capo_quicksight.types.column_data_type.deserialize_json(
+        out["type"] = capo_quicksight.types.column_data_type._deserialize_json(
             data["Type"]
         )
     if data.get("SubType") is not None:
         import capo_quicksight.types.column_data_sub_type
 
-        out["sub_type"] = capo_quicksight.types.column_data_sub_type.deserialize_json(
+        out["sub_type"] = capo_quicksight.types.column_data_sub_type._deserialize_json(
             data["SubType"]
         )
     return out
 
 
-def redact_sensitive(value: OutputColumn) -> dict[str, Any]:
+def _redact_sensitive(value: OutputColumn) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

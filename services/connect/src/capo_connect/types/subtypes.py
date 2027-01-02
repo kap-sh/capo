@@ -9,5 +9,5 @@ Subtypes: TypeAlias = list["capo_connect.types.subtype.Subtype"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Subtypes) -> list:
+def _serialize_json(value: Subtypes) -> list:
     return list(value)

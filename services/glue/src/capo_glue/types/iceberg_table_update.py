@@ -41,45 +41,47 @@ class IcebergTableUpdate(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: IcebergTableUpdate) -> dict:
+def _serialize_aws_json_1_1(value: IcebergTableUpdate) -> dict:
     out: dict = {}
     import capo_glue.types.iceberg_schema
 
-    out["Schema"] = capo_glue.types.iceberg_schema.serialize_aws_json_1_1(
+    out["Schema"] = capo_glue.types.iceberg_schema._serialize_aws_json_1_1(
         value["schema"]
     )
     if "partition_spec" in value:
         import capo_glue.types.iceberg_partition_spec
 
         out["PartitionSpec"] = (
-            capo_glue.types.iceberg_partition_spec.serialize_aws_json_1_1(
+            capo_glue.types.iceberg_partition_spec._serialize_aws_json_1_1(
                 value["partition_spec"]
             )
         )
     if "sort_order" in value:
         import capo_glue.types.iceberg_sort_order
 
-        out["SortOrder"] = capo_glue.types.iceberg_sort_order.serialize_aws_json_1_1(
+        out["SortOrder"] = capo_glue.types.iceberg_sort_order._serialize_aws_json_1_1(
             value["sort_order"]
         )
     out["Location"] = value["location"]
     if "properties" in value:
         import capo_glue.types.string_to_string_map
 
-        out["Properties"] = capo_glue.types.string_to_string_map.serialize_aws_json_1_1(
-            value["properties"]
+        out["Properties"] = (
+            capo_glue.types.string_to_string_map._serialize_aws_json_1_1(
+                value["properties"]
+            )
         )
     if "action" in value:
         import capo_glue.types.iceberg_update_action
 
-        out["Action"] = capo_glue.types.iceberg_update_action.serialize_aws_json_1_1(
+        out["Action"] = capo_glue.types.iceberg_update_action._serialize_aws_json_1_1(
             value["action"]
         )
     if "encryption_key" in value:
         import capo_glue.types.iceberg_encrypted_key
 
         out["EncryptionKey"] = (
-            capo_glue.types.iceberg_encrypted_key.serialize_aws_json_1_1(
+            capo_glue.types.iceberg_encrypted_key._serialize_aws_json_1_1(
                 value["encryption_key"]
             )
         )

@@ -21,16 +21,18 @@ class RegistryRecordFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RegistryRecordFilter) -> dict:
+def _serialize_json(value: RegistryRecordFilter) -> dict:
     out: dict = {}
     import capo_agent_registry.types.registry_record_filter_name
 
-    out["name"] = capo_agent_registry.types.registry_record_filter_name.serialize_json(
+    out["name"] = capo_agent_registry.types.registry_record_filter_name._serialize_json(
         value["name"]
     )
     import capo_agent_registry.types.discoverable_filter_values
 
-    out["values"] = capo_agent_registry.types.discoverable_filter_values.serialize_json(
-        value["values"]
+    out["values"] = (
+        capo_agent_registry.types.discoverable_filter_values._serialize_json(
+            value["values"]
+        )
     )
     return out

@@ -11,7 +11,7 @@ CaseAttachmentsList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> CaseAttachmentsList:
+def _deserialize_json(data: list) -> CaseAttachmentsList:
     import capo_security_ir.types.case_attachment_attributes
 
     out: CaseAttachmentsList = []
@@ -19,15 +19,15 @@ def deserialize_json(data: list) -> CaseAttachmentsList:
         if item is None:
             continue
         out.append(
-            capo_security_ir.types.case_attachment_attributes.deserialize_json(item)
+            capo_security_ir.types.case_attachment_attributes._deserialize_json(item)
         )
     return out
 
 
-def redact_sensitive(value: CaseAttachmentsList) -> list[Any]:
+def _redact_sensitive(value: CaseAttachmentsList) -> list[Any]:
     import capo_security_ir.types.case_attachment_attributes
 
     return [
-        capo_security_ir.types.case_attachment_attributes.redact_sensitive(item)
+        capo_security_ir.types.case_attachment_attributes._redact_sensitive(item)
         for item in value
     ]

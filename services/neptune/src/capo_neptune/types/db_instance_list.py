@@ -11,19 +11,19 @@ DBInstanceList: TypeAlias = list["capo_neptune.types.db_instance.DBInstance"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DBInstanceList:
+def _deserialize_query(el: Element) -> DBInstanceList:
     import capo_neptune.types.db_instance
 
     out: DBInstanceList = []
     for child in el.findall("DBInstance"):
-        out.append(capo_neptune.types.db_instance.deserialize_query(child))
+        out.append(capo_neptune.types.db_instance._deserialize_query(child))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> DBInstanceList:
+def _deserialize_query_flat(parent: Element, tag: str) -> DBInstanceList:
     import capo_neptune.types.db_instance
 
     out: DBInstanceList = []
     for child in parent.findall(tag):
-        out.append(capo_neptune.types.db_instance.deserialize_query(child))
+        out.append(capo_neptune.types.db_instance._deserialize_query(child))
     return out

@@ -18,7 +18,7 @@ class AttributeError(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AttributeError:
+def _deserialize_json(data: dict) -> AttributeError:
     out: AttributeError = {}  # type: ignore[typeddict-item]
     if data.get("attributeIdentifier") is not None:
         out["attribute_identifier"] = data["attributeIdentifier"]

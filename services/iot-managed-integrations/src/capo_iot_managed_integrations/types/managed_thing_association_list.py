@@ -11,7 +11,7 @@ ManagedThingAssociationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ManagedThingAssociationList:
+def _deserialize_json(data: list) -> ManagedThingAssociationList:
     import capo_iot_managed_integrations.types.managed_thing_association
 
     out: ManagedThingAssociationList = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ManagedThingAssociationList:
         if item is None:
             continue
         out.append(
-            capo_iot_managed_integrations.types.managed_thing_association.deserialize_json(
+            capo_iot_managed_integrations.types.managed_thing_association._deserialize_json(
                 item
             )
         )

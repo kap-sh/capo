@@ -17,7 +17,7 @@ class UpdateDomainNameRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateDomainNameRequest) -> dict:
+def _serialize_json(value: UpdateDomainNameRequest) -> dict:
     out: dict = {}
     if "description" in value:
         out["description"] = value["description"]

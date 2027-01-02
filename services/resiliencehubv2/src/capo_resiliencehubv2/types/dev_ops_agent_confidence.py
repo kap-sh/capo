@@ -10,5 +10,5 @@ DevOpsAgentConfidence: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> DevOpsAgentConfidence:
+def _deserialize_json(data: str) -> DevOpsAgentConfidence:
     return cast(DevOpsAgentConfidence, data)

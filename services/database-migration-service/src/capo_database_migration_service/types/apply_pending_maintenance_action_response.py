@@ -16,13 +16,13 @@ class ApplyPendingMaintenanceActionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ApplyPendingMaintenanceActionResponse:
+def _deserialize_aws_json_1_1(data: dict) -> ApplyPendingMaintenanceActionResponse:
     out: ApplyPendingMaintenanceActionResponse = {}  # type: ignore[typeddict-item]
     if data.get("ResourcePendingMaintenanceActions") is not None:
         import capo_database_migration_service.types.resource_pending_maintenance_actions
 
         out["resource_pending_maintenance_actions"] = (
-            capo_database_migration_service.types.resource_pending_maintenance_actions.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.resource_pending_maintenance_actions._deserialize_aws_json_1_1(
                 data["ResourcePendingMaintenanceActions"]
             )
         )

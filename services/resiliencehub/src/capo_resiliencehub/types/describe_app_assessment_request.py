@@ -14,7 +14,7 @@ class DescribeAppAssessmentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeAppAssessmentRequest) -> dict:
+def _serialize_json(value: DescribeAppAssessmentRequest) -> dict:
     out: dict = {}
     out["assessmentArn"] = value["assessment_arn"]
     return out

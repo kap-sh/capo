@@ -16,7 +16,7 @@ class UpdateContainerAgentRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateContainerAgentRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateContainerAgentRequest) -> dict:
     out: dict = {}
     if "cluster" in value:
         out["cluster"] = value["cluster"]

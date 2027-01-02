@@ -17,28 +17,28 @@ class AssociateSoftwareToImageBuilderRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AssociateSoftwareToImageBuilderRequest) -> dict:
+def _serialize_aws_json_1_1(value: AssociateSoftwareToImageBuilderRequest) -> dict:
     out: dict = {}
     if "image_builder_name" in value:
         out["ImageBuilderName"] = value["image_builder_name"]
     if "software_names" in value:
         import capo_appstream.types.string_list
 
-        out["SoftwareNames"] = capo_appstream.types.string_list.serialize_aws_json_1_1(
+        out["SoftwareNames"] = capo_appstream.types.string_list._serialize_aws_json_1_1(
             value["software_names"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AssociateSoftwareToImageBuilderRequest) -> dict:
+def _serialize_cbor(value: AssociateSoftwareToImageBuilderRequest) -> dict:
     out: dict = {}
     if "image_builder_name" in value:
         out["ImageBuilderName"] = value["image_builder_name"]
     if "software_names" in value:
         import capo_appstream.types.string_list
 
-        out["SoftwareNames"] = capo_appstream.types.string_list.serialize_cbor(
+        out["SoftwareNames"] = capo_appstream.types.string_list._serialize_cbor(
             value["software_names"]
         )
     return out

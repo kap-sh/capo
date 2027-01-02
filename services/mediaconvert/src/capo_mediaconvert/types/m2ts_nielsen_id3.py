@@ -10,9 +10,9 @@ M2tsNielsenId3: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: M2tsNielsenId3) -> str:
+def _serialize_json(value: M2tsNielsenId3) -> str:
     return value
 
 
-def deserialize_json(data: str) -> M2tsNielsenId3:
+def _deserialize_json(data: str) -> M2tsNielsenId3:
     return cast(M2tsNielsenId3, data)

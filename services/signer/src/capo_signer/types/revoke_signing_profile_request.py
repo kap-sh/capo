@@ -23,13 +23,13 @@ class RevokeSigningProfileRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RevokeSigningProfileRequest) -> dict:
+def _serialize_json(value: RevokeSigningProfileRequest) -> dict:
     out: dict = {}
     out["profileVersion"] = value["profile_version"]
     out["reason"] = value["reason"]
     import capo_signer.types.timestamp
 
-    out["effectiveTime"] = capo_signer.types.timestamp.serialize_json(
+    out["effectiveTime"] = capo_signer.types.timestamp._serialize_json(
         value["effective_time"]
     )
     return out

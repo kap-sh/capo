@@ -21,13 +21,13 @@ class EnvironmentGitSource(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> EnvironmentGitSource:
+def _deserialize_json(data: dict) -> EnvironmentGitSource:
     out: EnvironmentGitSource = {}  # type: ignore[typeddict-item]
     if data.get("BranchMatchPatterns") is not None:
         import capo_amplifygen3.types.branch_match_patterns
 
         out["branch_match_patterns"] = (
-            capo_amplifygen3.types.branch_match_patterns.deserialize_json(
+            capo_amplifygen3.types.branch_match_patterns._deserialize_json(
                 data["BranchMatchPatterns"]
             )
         )
@@ -37,7 +37,7 @@ def deserialize_json(data: dict) -> EnvironmentGitSource:
         import capo_amplifygen3.types.deployment_trigger_events
 
         out["deployment_trigger_events"] = (
-            capo_amplifygen3.types.deployment_trigger_events.deserialize_json(
+            capo_amplifygen3.types.deployment_trigger_events._deserialize_json(
                 data["DeploymentTriggerEvents"]
             )
         )

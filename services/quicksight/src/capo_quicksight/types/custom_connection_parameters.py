@@ -14,14 +14,14 @@ class CustomConnectionParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CustomConnectionParameters) -> dict:
+def _serialize_json(value: CustomConnectionParameters) -> dict:
     out: dict = {}
     if "connection_type" in value:
         out["ConnectionType"] = value["connection_type"]
     return out
 
 
-def deserialize_json(data: dict) -> CustomConnectionParameters:
+def _deserialize_json(data: dict) -> CustomConnectionParameters:
     out: CustomConnectionParameters = {}  # type: ignore[typeddict-item]
     if data.get("ConnectionType") is not None:
         out["connection_type"] = data["ConnectionType"]

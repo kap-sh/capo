@@ -20,7 +20,7 @@ class AmazonMachineImageSecurityGroup(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AmazonMachineImageSecurityGroup:
+def _deserialize_json(data: dict) -> AmazonMachineImageSecurityGroup:
     out: AmazonMachineImageSecurityGroup = {}  # type: ignore[typeddict-item]
     if data.get("protocol") is not None:
         out["protocol"] = data["protocol"]
@@ -38,7 +38,7 @@ def deserialize_json(data: dict) -> AmazonMachineImageSecurityGroup:
         import capo_marketplace_discovery.types.amazon_machine_image_cidr_ip_address_list
 
         out["cidr_ip_addresses"] = (
-            capo_marketplace_discovery.types.amazon_machine_image_cidr_ip_address_list.deserialize_json(
+            capo_marketplace_discovery.types.amazon_machine_image_cidr_ip_address_list._deserialize_json(
                 data["cidrIpAddresses"]
             )
         )

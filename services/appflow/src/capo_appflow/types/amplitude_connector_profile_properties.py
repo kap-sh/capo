@@ -8,11 +8,11 @@ class AmplitudeConnectorProfileProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AmplitudeConnectorProfileProperties) -> dict:
+def _serialize_json(value: AmplitudeConnectorProfileProperties) -> dict:
     out: dict = {}
     return out
 
 
-def deserialize_json(data: dict) -> AmplitudeConnectorProfileProperties:
+def _deserialize_json(data: dict) -> AmplitudeConnectorProfileProperties:
     out: AmplitudeConnectorProfileProperties = {}  # type: ignore[typeddict-item]
     return out

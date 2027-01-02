@@ -17,23 +17,23 @@ class Destination(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Destination) -> dict:
+def _serialize_aws_json_1_1(value: Destination) -> dict:
     out: dict = {}
     import capo_cloudtrail.types.destination_type
 
-    out["Type"] = capo_cloudtrail.types.destination_type.serialize_aws_json_1_1(
+    out["Type"] = capo_cloudtrail.types.destination_type._serialize_aws_json_1_1(
         value["type"]
     )
     out["Location"] = value["location"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Destination:
+def _deserialize_aws_json_1_1(data: dict) -> Destination:
     out: Destination = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_cloudtrail.types.destination_type
 
-        out["type"] = capo_cloudtrail.types.destination_type.deserialize_aws_json_1_1(
+        out["type"] = capo_cloudtrail.types.destination_type._deserialize_aws_json_1_1(
             data["Type"]
         )
     else:

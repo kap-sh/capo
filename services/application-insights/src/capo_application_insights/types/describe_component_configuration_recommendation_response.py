@@ -16,7 +16,7 @@ class DescribeComponentConfigurationRecommendationResponse(TypedDict, closed=Tru
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DescribeComponentConfigurationRecommendationResponse:
     out: DescribeComponentConfigurationRecommendationResponse = {}  # type: ignore[typeddict-item]
@@ -26,7 +26,7 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(
+def _deserialize_cbor(
     data: dict,
 ) -> DescribeComponentConfigurationRecommendationResponse:
     out: DescribeComponentConfigurationRecommendationResponse = {}  # type: ignore[typeddict-item]

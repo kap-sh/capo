@@ -19,38 +19,38 @@ class AutocompleteHighlights(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutocompleteHighlights:
+def _deserialize_json(data: dict) -> AutocompleteHighlights:
     out: AutocompleteHighlights = {}  # type: ignore[typeddict-item]
     if data.get("Title") is not None:
         import capo_geo_places.types.highlight_list
 
-        out["title"] = capo_geo_places.types.highlight_list.deserialize_json(
+        out["title"] = capo_geo_places.types.highlight_list._deserialize_json(
             data["Title"]
         )
     if data.get("Address") is not None:
         import capo_geo_places.types.autocomplete_address_highlights
 
         out["address"] = (
-            capo_geo_places.types.autocomplete_address_highlights.deserialize_json(
+            capo_geo_places.types.autocomplete_address_highlights._deserialize_json(
                 data["Address"]
             )
         )
     return out
 
 
-def redact_sensitive(value: AutocompleteHighlights) -> dict[str, Any]:
+def _redact_sensitive(value: AutocompleteHighlights) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "title" in value:
         import capo_geo_places.types.highlight_list
 
-        out["title"] = capo_geo_places.types.highlight_list.redact_sensitive(
+        out["title"] = capo_geo_places.types.highlight_list._redact_sensitive(
             value["title"]
         )
     if "address" in value:
         import capo_geo_places.types.autocomplete_address_highlights
 
         out["address"] = (
-            capo_geo_places.types.autocomplete_address_highlights.redact_sensitive(
+            capo_geo_places.types.autocomplete_address_highlights._redact_sensitive(
                 value["address"]
             )
         )

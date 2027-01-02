@@ -16,14 +16,14 @@ class ScriptRuleStatement(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ScriptRuleStatement) -> dict:
+def _serialize_aws_json_1_1(value: ScriptRuleStatement) -> dict:
     out: dict = {}
     out["KeyToMatch"] = value["key_to_match"]
     out["Script"] = value["script"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> ScriptRuleStatement:
+def _deserialize_aws_json_1_1(data: dict) -> ScriptRuleStatement:
     out: ScriptRuleStatement = {}  # type: ignore[typeddict-item]
     if data.get("KeyToMatch") is not None:
         out["key_to_match"] = data["KeyToMatch"]

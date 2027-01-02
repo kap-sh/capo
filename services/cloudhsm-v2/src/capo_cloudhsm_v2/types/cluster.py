@@ -70,13 +70,13 @@ class Cluster(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Cluster:
+def _deserialize_aws_json_1_1(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("BackupPolicy") is not None:
         import capo_cloudhsm_v2.types.backup_policy
 
         out["backup_policy"] = (
-            capo_cloudhsm_v2.types.backup_policy.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.backup_policy._deserialize_aws_json_1_1(
                 data["BackupPolicy"]
             )
         )
@@ -84,7 +84,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_cloudhsm_v2.types.backup_retention_policy
 
         out["backup_retention_policy"] = (
-            capo_cloudhsm_v2.types.backup_retention_policy.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.backup_retention_policy._deserialize_aws_json_1_1(
                 data["BackupRetentionPolicy"]
             )
         )
@@ -94,21 +94,23 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_cloudhsm_v2.types.timestamp
 
         out["create_timestamp"] = (
-            capo_cloudhsm_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["CreateTimestamp"]
             )
         )
     if data.get("Hsms") is not None:
         import capo_cloudhsm_v2.types.hsms
 
-        out["hsms"] = capo_cloudhsm_v2.types.hsms.deserialize_aws_json_1_1(data["Hsms"])
+        out["hsms"] = capo_cloudhsm_v2.types.hsms._deserialize_aws_json_1_1(
+            data["Hsms"]
+        )
     if data.get("HsmType") is not None:
         out["hsm_type"] = data["HsmType"]
     if data.get("HsmTypeRollbackExpiration") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
         out["hsm_type_rollback_expiration"] = (
-            capo_cloudhsm_v2.types.timestamp.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.timestamp._deserialize_aws_json_1_1(
                 data["HsmTypeRollbackExpiration"]
             )
         )
@@ -121,7 +123,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
     if data.get("State") is not None:
         import capo_cloudhsm_v2.types.cluster_state
 
-        out["state"] = capo_cloudhsm_v2.types.cluster_state.deserialize_aws_json_1_1(
+        out["state"] = capo_cloudhsm_v2.types.cluster_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("StateMessage") is not None:
@@ -130,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_cloudhsm_v2.types.external_subnet_mapping
 
         out["subnet_mapping"] = (
-            capo_cloudhsm_v2.types.external_subnet_mapping.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.external_subnet_mapping._deserialize_aws_json_1_1(
                 data["SubnetMapping"]
             )
         )
@@ -140,7 +142,7 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_cloudhsm_v2.types.network_type
 
         out["network_type"] = (
-            capo_cloudhsm_v2.types.network_type.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.network_type._deserialize_aws_json_1_1(
                 data["NetworkType"]
             )
         )
@@ -148,39 +150,39 @@ def deserialize_aws_json_1_1(data: dict) -> Cluster:
         import capo_cloudhsm_v2.types.certificates
 
         out["certificates"] = (
-            capo_cloudhsm_v2.types.certificates.deserialize_aws_json_1_1(
+            capo_cloudhsm_v2.types.certificates._deserialize_aws_json_1_1(
                 data["Certificates"]
             )
         )
     if data.get("TagList") is not None:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["tag_list"] = capo_cloudhsm_v2.types.tag_list.deserialize_aws_json_1_1(
+        out["tag_list"] = capo_cloudhsm_v2.types.tag_list._deserialize_aws_json_1_1(
             data["TagList"]
         )
     if data.get("Mode") is not None:
         import capo_cloudhsm_v2.types.cluster_mode
 
-        out["mode"] = capo_cloudhsm_v2.types.cluster_mode.deserialize_aws_json_1_1(
+        out["mode"] = capo_cloudhsm_v2.types.cluster_mode._deserialize_aws_json_1_1(
             data["Mode"]
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> Cluster:
+def _deserialize_cbor(data: dict) -> Cluster:
     out: Cluster = {}  # type: ignore[typeddict-item]
     if data.get("BackupPolicy") is not None:
         import capo_cloudhsm_v2.types.backup_policy
 
-        out["backup_policy"] = capo_cloudhsm_v2.types.backup_policy.deserialize_cbor(
+        out["backup_policy"] = capo_cloudhsm_v2.types.backup_policy._deserialize_cbor(
             data["BackupPolicy"]
         )
     if data.get("BackupRetentionPolicy") is not None:
         import capo_cloudhsm_v2.types.backup_retention_policy
 
         out["backup_retention_policy"] = (
-            capo_cloudhsm_v2.types.backup_retention_policy.deserialize_cbor(
+            capo_cloudhsm_v2.types.backup_retention_policy._deserialize_cbor(
                 data["BackupRetentionPolicy"]
             )
         )
@@ -189,20 +191,20 @@ def deserialize_cbor(data: dict) -> Cluster:
     if data.get("CreateTimestamp") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
-        out["create_timestamp"] = capo_cloudhsm_v2.types.timestamp.deserialize_cbor(
+        out["create_timestamp"] = capo_cloudhsm_v2.types.timestamp._deserialize_cbor(
             data["CreateTimestamp"]
         )
     if data.get("Hsms") is not None:
         import capo_cloudhsm_v2.types.hsms
 
-        out["hsms"] = capo_cloudhsm_v2.types.hsms.deserialize_cbor(data["Hsms"])
+        out["hsms"] = capo_cloudhsm_v2.types.hsms._deserialize_cbor(data["Hsms"])
     if data.get("HsmType") is not None:
         out["hsm_type"] = data["HsmType"]
     if data.get("HsmTypeRollbackExpiration") is not None:
         import capo_cloudhsm_v2.types.timestamp
 
         out["hsm_type_rollback_expiration"] = (
-            capo_cloudhsm_v2.types.timestamp.deserialize_cbor(
+            capo_cloudhsm_v2.types.timestamp._deserialize_cbor(
                 data["HsmTypeRollbackExpiration"]
             )
         )
@@ -215,7 +217,7 @@ def deserialize_cbor(data: dict) -> Cluster:
     if data.get("State") is not None:
         import capo_cloudhsm_v2.types.cluster_state
 
-        out["state"] = capo_cloudhsm_v2.types.cluster_state.deserialize_cbor(
+        out["state"] = capo_cloudhsm_v2.types.cluster_state._deserialize_cbor(
             data["State"]
         )
     if data.get("StateMessage") is not None:
@@ -224,7 +226,7 @@ def deserialize_cbor(data: dict) -> Cluster:
         import capo_cloudhsm_v2.types.external_subnet_mapping
 
         out["subnet_mapping"] = (
-            capo_cloudhsm_v2.types.external_subnet_mapping.deserialize_cbor(
+            capo_cloudhsm_v2.types.external_subnet_mapping._deserialize_cbor(
                 data["SubnetMapping"]
             )
         )
@@ -233,23 +235,25 @@ def deserialize_cbor(data: dict) -> Cluster:
     if data.get("NetworkType") is not None:
         import capo_cloudhsm_v2.types.network_type
 
-        out["network_type"] = capo_cloudhsm_v2.types.network_type.deserialize_cbor(
+        out["network_type"] = capo_cloudhsm_v2.types.network_type._deserialize_cbor(
             data["NetworkType"]
         )
     if data.get("Certificates") is not None:
         import capo_cloudhsm_v2.types.certificates
 
-        out["certificates"] = capo_cloudhsm_v2.types.certificates.deserialize_cbor(
+        out["certificates"] = capo_cloudhsm_v2.types.certificates._deserialize_cbor(
             data["Certificates"]
         )
     if data.get("TagList") is not None:
         import capo_cloudhsm_v2.types.tag_list
 
-        out["tag_list"] = capo_cloudhsm_v2.types.tag_list.deserialize_cbor(
+        out["tag_list"] = capo_cloudhsm_v2.types.tag_list._deserialize_cbor(
             data["TagList"]
         )
     if data.get("Mode") is not None:
         import capo_cloudhsm_v2.types.cluster_mode
 
-        out["mode"] = capo_cloudhsm_v2.types.cluster_mode.deserialize_cbor(data["Mode"])
+        out["mode"] = capo_cloudhsm_v2.types.cluster_mode._deserialize_cbor(
+            data["Mode"]
+        )
     return out

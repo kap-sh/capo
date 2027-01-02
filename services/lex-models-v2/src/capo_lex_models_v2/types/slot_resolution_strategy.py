@@ -9,9 +9,9 @@ SlotResolutionStrategy: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SlotResolutionStrategy) -> str:
+def _serialize_json(value: SlotResolutionStrategy) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SlotResolutionStrategy:
+def _deserialize_json(data: str) -> SlotResolutionStrategy:
     return cast(SlotResolutionStrategy, data)

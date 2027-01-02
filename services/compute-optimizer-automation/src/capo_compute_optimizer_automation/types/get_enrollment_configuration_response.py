@@ -30,13 +30,13 @@ class GetEnrollmentConfigurationResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
+def _deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
     out: GetEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_compute_optimizer_automation.types.enrollment_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.enrollment_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.enrollment_status._deserialize_aws_json_1_0(
                 data["status"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_aws_json_1_0(
                 data["organizationRuleMode"]
             )
         )
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_aws_json_1_0(
                 data["lastUpdatedTimestamp"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
         import capo_compute_optimizer_automation.types.organization_enrollment_configuration_status
 
         out["organization_enrollment_configuration_status"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_status.deserialize_aws_json_1_0(
+            capo_compute_optimizer_automation.types.organization_enrollment_configuration_status._deserialize_aws_json_1_0(
                 data["organizationEnrollmentConfigurationStatus"]
             )
         )
@@ -77,13 +77,13 @@ def deserialize_aws_json_1_0(data: dict) -> GetEnrollmentConfigurationResponse:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> GetEnrollmentConfigurationResponse:
+def _deserialize_cbor(data: dict) -> GetEnrollmentConfigurationResponse:
     out: GetEnrollmentConfigurationResponse = {}  # type: ignore[typeddict-item]
     if data.get("status") is not None:
         import capo_compute_optimizer_automation.types.enrollment_status
 
         out["status"] = (
-            capo_compute_optimizer_automation.types.enrollment_status.deserialize_cbor(
+            capo_compute_optimizer_automation.types.enrollment_status._deserialize_cbor(
                 data["status"]
             )
         )
@@ -100,7 +100,7 @@ def deserialize_cbor(data: dict) -> GetEnrollmentConfigurationResponse:
         import capo_compute_optimizer_automation.types.organization_rule_mode
 
         out["organization_rule_mode"] = (
-            capo_compute_optimizer_automation.types.organization_rule_mode.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_rule_mode._deserialize_cbor(
                 data["organizationRuleMode"]
             )
         )
@@ -108,7 +108,7 @@ def deserialize_cbor(data: dict) -> GetEnrollmentConfigurationResponse:
         import capo_compute_optimizer_automation.types._prelude.timestamp
 
         out["last_updated_timestamp"] = (
-            capo_compute_optimizer_automation.types._prelude.timestamp.deserialize_cbor(
+            capo_compute_optimizer_automation.types._prelude.timestamp._deserialize_cbor(
                 data["lastUpdatedTimestamp"]
             )
         )
@@ -116,7 +116,7 @@ def deserialize_cbor(data: dict) -> GetEnrollmentConfigurationResponse:
         import capo_compute_optimizer_automation.types.organization_enrollment_configuration_status
 
         out["organization_enrollment_configuration_status"] = (
-            capo_compute_optimizer_automation.types.organization_enrollment_configuration_status.deserialize_cbor(
+            capo_compute_optimizer_automation.types.organization_enrollment_configuration_status._deserialize_cbor(
                 data["organizationEnrollmentConfigurationStatus"]
             )
         )

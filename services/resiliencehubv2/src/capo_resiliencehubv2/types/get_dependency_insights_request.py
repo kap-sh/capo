@@ -13,6 +13,6 @@ class GetDependencyInsightsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: GetDependencyInsightsRequest) -> dict:
+def _serialize_json(value: GetDependencyInsightsRequest) -> dict:
     out: dict = {}
     return out

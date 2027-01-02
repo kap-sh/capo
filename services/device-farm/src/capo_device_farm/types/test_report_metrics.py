@@ -35,7 +35,7 @@ class TestReportMetrics(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> TestReportMetrics:
+def _deserialize_aws_json_1_1(data: dict) -> TestReportMetrics:
     out: TestReportMetrics = {}  # type: ignore[typeddict-item]
     if data.get("testsTotal") is not None:
         out["tests_total"] = data["testsTotal"]

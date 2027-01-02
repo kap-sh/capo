@@ -62,13 +62,13 @@ class JobTemplate(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobTemplate:
+def _deserialize_json(data: dict) -> JobTemplate:
     out: JobTemplate = {}  # type: ignore[typeddict-item]
     if data.get("accelerationSettings") is not None:
         import capo_mediaconvert.types.acceleration_settings
 
         out["acceleration_settings"] = (
-            capo_mediaconvert.types.acceleration_settings.deserialize_json(
+            capo_mediaconvert.types.acceleration_settings._deserialize_json(
                 data["accelerationSettings"]
             )
         )
@@ -79,7 +79,7 @@ def deserialize_json(data: dict) -> JobTemplate:
     if data.get("createdAt") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["created_at"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
+        out["created_at"] = capo_mediaconvert.types.__timestamp_unix._deserialize_json(
             data["createdAt"]
         )
     if data.get("description") is not None:
@@ -88,7 +88,7 @@ def deserialize_json(data: dict) -> JobTemplate:
         import capo_mediaconvert.types.elemental_inference_settings
 
         out["elemental_inference_settings"] = (
-            capo_mediaconvert.types.elemental_inference_settings.deserialize_json(
+            capo_mediaconvert.types.elemental_inference_settings._deserialize_json(
                 data["elementalInferenceSettings"]
             )
         )
@@ -96,15 +96,17 @@ def deserialize_json(data: dict) -> JobTemplate:
         import capo_mediaconvert.types.__list_of_hop_destination
 
         out["hop_destinations"] = (
-            capo_mediaconvert.types.__list_of_hop_destination.deserialize_json(
+            capo_mediaconvert.types.__list_of_hop_destination._deserialize_json(
                 data["hopDestinations"]
             )
         )
     if data.get("lastUpdated") is not None:
         import capo_mediaconvert.types.__timestamp_unix
 
-        out["last_updated"] = capo_mediaconvert.types.__timestamp_unix.deserialize_json(
-            data["lastUpdated"]
+        out["last_updated"] = (
+            capo_mediaconvert.types.__timestamp_unix._deserialize_json(
+                data["lastUpdated"]
+            )
         )
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -116,7 +118,7 @@ def deserialize_json(data: dict) -> JobTemplate:
         import capo_mediaconvert.types.job_template_settings
 
         out["settings"] = (
-            capo_mediaconvert.types.job_template_settings.deserialize_json(
+            capo_mediaconvert.types.job_template_settings._deserialize_json(
                 data["settings"]
             )
         )
@@ -124,12 +126,12 @@ def deserialize_json(data: dict) -> JobTemplate:
         import capo_mediaconvert.types.status_update_interval
 
         out["status_update_interval"] = (
-            capo_mediaconvert.types.status_update_interval.deserialize_json(
+            capo_mediaconvert.types.status_update_interval._deserialize_json(
                 data["statusUpdateInterval"]
             )
         )
     if data.get("type") is not None:
         import capo_mediaconvert.types.type
 
-        out["type"] = capo_mediaconvert.types.type.deserialize_json(data["type"])
+        out["type"] = capo_mediaconvert.types.type._deserialize_json(data["type"])
     return out

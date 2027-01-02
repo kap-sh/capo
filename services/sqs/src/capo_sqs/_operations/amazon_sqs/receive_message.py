@@ -45,55 +45,55 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "InvalidAddress":
-            raise capo_sqs.errors.invalid_address.InvalidAddress.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_address.InvalidAddress._from_aws_json_1_0(
                 data, message, response=response
             )
         case "InvalidSecurity":
-            raise capo_sqs.errors.invalid_security.InvalidSecurity.from_aws_json_1_0(
+            raise capo_sqs.errors.invalid_security.InvalidSecurity._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsAccessDenied":
-            raise capo_sqs.errors.kms_access_denied.KmsAccessDenied.from_aws_json_1_0(
+            raise capo_sqs.errors.kms_access_denied.KmsAccessDenied._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsDisabled":
-            raise capo_sqs.errors.kms_disabled.KmsDisabled.from_aws_json_1_0(
+            raise capo_sqs.errors.kms_disabled.KmsDisabled._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsInvalidKeyUsage":
-            raise capo_sqs.errors.kms_invalid_key_usage.KmsInvalidKeyUsage.from_aws_json_1_0(
+            raise capo_sqs.errors.kms_invalid_key_usage.KmsInvalidKeyUsage._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsInvalidState":
-            raise capo_sqs.errors.kms_invalid_state.KmsInvalidState.from_aws_json_1_0(
+            raise capo_sqs.errors.kms_invalid_state.KmsInvalidState._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsNotFound":
-            raise capo_sqs.errors.kms_not_found.KmsNotFound.from_aws_json_1_0(
+            raise capo_sqs.errors.kms_not_found.KmsNotFound._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsOptInRequired":
-            raise capo_sqs.errors.kms_opt_in_required.KmsOptInRequired.from_aws_json_1_0(
+            raise capo_sqs.errors.kms_opt_in_required.KmsOptInRequired._from_aws_json_1_0(
                 data, message, response=response
             )
         case "KmsThrottled":
-            raise capo_sqs.errors.kms_throttled.KmsThrottled.from_aws_json_1_0(
+            raise capo_sqs.errors.kms_throttled.KmsThrottled._from_aws_json_1_0(
                 data, message, response=response
             )
         case "OverLimit":
-            raise capo_sqs.errors.over_limit.OverLimit.from_aws_json_1_0(
+            raise capo_sqs.errors.over_limit.OverLimit._from_aws_json_1_0(
                 data, message, response=response
             )
         case "QueueDoesNotExist":
-            raise capo_sqs.errors.queue_does_not_exist.QueueDoesNotExist.from_aws_json_1_0(
+            raise capo_sqs.errors.queue_does_not_exist.QueueDoesNotExist._from_aws_json_1_0(
                 data, message, response=response
             )
         case "RequestThrottled":
-            raise capo_sqs.errors.request_throttled.RequestThrottled.from_aws_json_1_0(
+            raise capo_sqs.errors.request_throttled.RequestThrottled._from_aws_json_1_0(
                 data, message, response=response
             )
         case "UnsupportedOperation":
-            raise capo_sqs.errors.unsupported_operation.UnsupportedOperation.from_aws_json_1_0(
+            raise capo_sqs.errors.unsupported_operation.UnsupportedOperation._from_aws_json_1_0(
                 data, message, response=response
             )
         case _:
@@ -104,7 +104,7 @@ def handle_response(
     response: zapros.Response,
 ) -> capo_sqs.types.receive_message_result.ReceiveMessageResult:
     out: capo_sqs.types.receive_message_result.ReceiveMessageResult = (
-        capo_sqs.types.receive_message_result.deserialize_aws_json_1_0(
+        capo_sqs.types.receive_message_result._deserialize_aws_json_1_0(
             json.loads(response.read() or b"{}")
         )
     )
@@ -115,7 +115,7 @@ async def async_handle_response(
     response: zapros.Response,
 ) -> capo_sqs.types.receive_message_result.ReceiveMessageResult:
     out: capo_sqs.types.receive_message_result.ReceiveMessageResult = (
-        capo_sqs.types.receive_message_result.deserialize_aws_json_1_0(
+        capo_sqs.types.receive_message_result._deserialize_aws_json_1_0(
             json.loads(await response.aread() or b"{}")
         )
     )
@@ -167,7 +167,7 @@ def build_request(
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     headers["X-Amz-Target"] = "AmazonSQS.ReceiveMessage"
     body: bytes | None = json.dumps(
-        capo_sqs.types.receive_message_request.serialize_aws_json_1_0(input_),
+        capo_sqs.types.receive_message_request._serialize_aws_json_1_0(input_),
         allow_nan=False,
     ).encode()
     headers["content-type"] = "application/x-amz-json-1.0"

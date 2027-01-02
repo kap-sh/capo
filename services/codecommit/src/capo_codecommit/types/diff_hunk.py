@@ -24,7 +24,7 @@ class DiffHunk(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DiffHunk:
+def _deserialize_aws_json_1_1(data: dict) -> DiffHunk:
     out: DiffHunk = {}  # type: ignore[typeddict-item]
     if data.get("beforeStartLine") is not None:
         out["before_start_line"] = data["beforeStartLine"]
@@ -38,7 +38,7 @@ def deserialize_aws_json_1_1(data: dict) -> DiffHunk:
         import capo_codecommit.types.diff_change_list
 
         out["changes"] = (
-            capo_codecommit.types.diff_change_list.deserialize_aws_json_1_1(
+            capo_codecommit.types.diff_change_list._deserialize_aws_json_1_1(
                 data["changes"]
             )
         )

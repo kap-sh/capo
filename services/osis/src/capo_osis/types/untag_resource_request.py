@@ -17,9 +17,9 @@ class UntagResourceRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UntagResourceRequest) -> dict:
+def _serialize_json(value: UntagResourceRequest) -> dict:
     out: dict = {}
     import capo_osis.types.string_list
 
-    out["TagKeys"] = capo_osis.types.string_list.serialize_json(value["tag_keys"])
+    out["TagKeys"] = capo_osis.types.string_list._serialize_json(value["tag_keys"])
     return out

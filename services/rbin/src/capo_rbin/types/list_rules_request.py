@@ -31,7 +31,7 @@ class ListRulesRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListRulesRequest) -> dict:
+def _serialize_json(value: ListRulesRequest) -> dict:
     out: dict = {}
     if "max_results" in value:
         out["MaxResults"] = value["max_results"]
@@ -39,26 +39,26 @@ def serialize_json(value: ListRulesRequest) -> dict:
         out["NextToken"] = value["next_token"]
     import capo_rbin.types.resource_type
 
-    out["ResourceType"] = capo_rbin.types.resource_type.serialize_json(
+    out["ResourceType"] = capo_rbin.types.resource_type._serialize_json(
         value["resource_type"]
     )
     if "resource_tags" in value:
         import capo_rbin.types.resource_tags
 
-        out["ResourceTags"] = capo_rbin.types.resource_tags.serialize_json(
+        out["ResourceTags"] = capo_rbin.types.resource_tags._serialize_json(
             value["resource_tags"]
         )
     if "lock_state" in value:
         import capo_rbin.types.lock_state
 
-        out["LockState"] = capo_rbin.types.lock_state.serialize_json(
+        out["LockState"] = capo_rbin.types.lock_state._serialize_json(
             value["lock_state"]
         )
     if "exclude_resource_tags" in value:
         import capo_rbin.types.exclude_resource_tags
 
         out["ExcludeResourceTags"] = (
-            capo_rbin.types.exclude_resource_tags.serialize_json(
+            capo_rbin.types.exclude_resource_tags._serialize_json(
                 value["exclude_resource_tags"]
             )
         )

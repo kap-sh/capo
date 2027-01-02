@@ -21,14 +21,14 @@ class DescribeTrafficMirrorFilterRulesResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeTrafficMirrorFilterRulesResult:
+def _deserialize_ec2_query(el: Element) -> DescribeTrafficMirrorFilterRulesResult:
     out: DescribeTrafficMirrorFilterRulesResult = {}  # type: ignore[typeddict-item]
     child_traffic_mirror_filter_rules = el.find("trafficMirrorFilterRuleSet")
     if child_traffic_mirror_filter_rules is not None:
         import capo_ec2.types.traffic_mirror_filter_rule_set
 
         out["traffic_mirror_filter_rules"] = (
-            capo_ec2.types.traffic_mirror_filter_rule_set.deserialize_ec2_query(
+            capo_ec2.types.traffic_mirror_filter_rule_set._deserialize_ec2_query(
                 child_traffic_mirror_filter_rules
             )
         )

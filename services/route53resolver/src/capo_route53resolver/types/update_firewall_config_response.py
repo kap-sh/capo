@@ -16,13 +16,13 @@ class UpdateFirewallConfigResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> UpdateFirewallConfigResponse:
+def _deserialize_aws_json_1_1(data: dict) -> UpdateFirewallConfigResponse:
     out: UpdateFirewallConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("FirewallConfig") is not None:
         import capo_route53resolver.types.firewall_config
 
         out["firewall_config"] = (
-            capo_route53resolver.types.firewall_config.deserialize_aws_json_1_1(
+            capo_route53resolver.types.firewall_config._deserialize_aws_json_1_1(
                 data["FirewallConfig"]
             )
         )

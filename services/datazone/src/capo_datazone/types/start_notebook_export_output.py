@@ -35,7 +35,7 @@ class StartNotebookExportOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> StartNotebookExportOutput:
+def _deserialize_json(data: dict) -> StartNotebookExportOutput:
     out: StartNotebookExportOutput = {}  # type: ignore[typeddict-item]
     if data.get("id") is not None:
         out["id"] = data["id"]
@@ -56,7 +56,7 @@ def deserialize_json(data: dict) -> StartNotebookExportOutput:
     if data.get("fileFormat") is not None:
         import capo_datazone.types.file_format
 
-        out["file_format"] = capo_datazone.types.file_format.deserialize_json(
+        out["file_format"] = capo_datazone.types.file_format._deserialize_json(
             data["fileFormat"]
         )
     else:
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> StartNotebookExportOutput:
     if data.get("status") is not None:
         import capo_datazone.types.notebook_export_status
 
-        out["status"] = capo_datazone.types.notebook_export_status.deserialize_json(
+        out["status"] = capo_datazone.types.notebook_export_status._deserialize_json(
             data["status"]
         )
     else:
@@ -80,7 +80,7 @@ def deserialize_json(data: dict) -> StartNotebookExportOutput:
     if data.get("createdAt") is not None:
         import capo_datazone.types.created_at
 
-        out["created_at"] = capo_datazone.types.created_at.deserialize_json(
+        out["created_at"] = capo_datazone.types.created_at._deserialize_json(
             data["createdAt"]
         )
     if data.get("createdBy") is not None:

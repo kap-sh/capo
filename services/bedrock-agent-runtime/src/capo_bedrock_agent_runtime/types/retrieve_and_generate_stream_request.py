@@ -32,14 +32,14 @@ class RetrieveAndGenerateStreamRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RetrieveAndGenerateStreamRequest) -> dict:
+def _serialize_json(value: RetrieveAndGenerateStreamRequest) -> dict:
     out: dict = {}
     if "session_id" in value:
         out["sessionId"] = value["session_id"]
     import capo_bedrock_agent_runtime.types.retrieve_and_generate_input
 
     out["input"] = (
-        capo_bedrock_agent_runtime.types.retrieve_and_generate_input.serialize_json(
+        capo_bedrock_agent_runtime.types.retrieve_and_generate_input._serialize_json(
             value["input"]
         )
     )
@@ -47,7 +47,7 @@ def serialize_json(value: RetrieveAndGenerateStreamRequest) -> dict:
         import capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration
 
         out["retrieveAndGenerateConfiguration"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration._serialize_json(
                 value["retrieve_and_generate_configuration"]
             )
         )
@@ -55,7 +55,7 @@ def serialize_json(value: RetrieveAndGenerateStreamRequest) -> dict:
         import capo_bedrock_agent_runtime.types.retrieve_and_generate_session_configuration
 
         out["sessionConfiguration"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_session_configuration.serialize_json(
+            capo_bedrock_agent_runtime.types.retrieve_and_generate_session_configuration._serialize_json(
                 value["session_configuration"]
             )
         )
@@ -63,14 +63,14 @@ def serialize_json(value: RetrieveAndGenerateStreamRequest) -> dict:
         import capo_bedrock_agent_runtime.types.user_context
 
         out["userContext"] = (
-            capo_bedrock_agent_runtime.types.user_context.serialize_json(
+            capo_bedrock_agent_runtime.types.user_context._serialize_json(
                 value["user_context"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RetrieveAndGenerateStreamRequest) -> dict[str, Any]:
+def _redact_sensitive(value: RetrieveAndGenerateStreamRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "input" in value:
         out["input"] = "*** Sensitive Data Redacted ***"
@@ -78,7 +78,7 @@ def redact_sensitive(value: RetrieveAndGenerateStreamRequest) -> dict[str, Any]:
         import capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration
 
         out["retrieve_and_generate_configuration"] = (
-            capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration.redact_sensitive(
+            capo_bedrock_agent_runtime.types.retrieve_and_generate_configuration._redact_sensitive(
                 value["retrieve_and_generate_configuration"]
             )
         )

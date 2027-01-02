@@ -10,9 +10,9 @@ ConfigurationCheckType: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ConfigurationCheckType) -> str:
+def _serialize_json(value: ConfigurationCheckType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ConfigurationCheckType:
+def _deserialize_json(data: str) -> ConfigurationCheckType:
     return cast(ConfigurationCheckType, data)

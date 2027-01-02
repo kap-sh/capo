@@ -19,12 +19,12 @@ class AnalysisTemplateArtifactMetadata(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AnalysisTemplateArtifactMetadata:
+def _deserialize_json(data: dict) -> AnalysisTemplateArtifactMetadata:
     out: AnalysisTemplateArtifactMetadata = {}  # type: ignore[typeddict-item]
     if data.get("entryPointHash") is not None:
         import capo_cleanrooms.types.hash
 
-        out["entry_point_hash"] = capo_cleanrooms.types.hash.deserialize_json(
+        out["entry_point_hash"] = capo_cleanrooms.types.hash._deserialize_json(
             data["entryPointHash"]
         )
     else:
@@ -35,7 +35,7 @@ def deserialize_json(data: dict) -> AnalysisTemplateArtifactMetadata:
         import capo_cleanrooms.types.hash_list
 
         out["additional_artifact_hashes"] = (
-            capo_cleanrooms.types.hash_list.deserialize_json(
+            capo_cleanrooms.types.hash_list._deserialize_json(
                 data["additionalArtifactHashes"]
             )
         )

@@ -14,7 +14,7 @@ class CreateTransitGatewayConnectRequestOptions(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def serialize_ec2_query(
+def _serialize_ec2_query(
     value: CreateTransitGatewayConnectRequestOptions,
     pairs: list[tuple[str, str]],
     prefix: str,
@@ -23,6 +23,6 @@ def serialize_ec2_query(
     if "protocol" in value:
         import capo_ec2.types.protocol_value
 
-        capo_ec2.types.protocol_value.serialize_ec2_query(
+        capo_ec2.types.protocol_value._serialize_ec2_query(
             value["protocol"], pairs, f"{key_prefix}Protocol"
         )

@@ -10,5 +10,5 @@ SoftwareSetUpdateStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> SoftwareSetUpdateStatus:
+def _deserialize_json(data: str) -> SoftwareSetUpdateStatus:
     return cast(SoftwareSetUpdateStatus, data)

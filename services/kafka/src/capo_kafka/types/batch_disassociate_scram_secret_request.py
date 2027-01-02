@@ -17,12 +17,12 @@ class BatchDisassociateScramSecretRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BatchDisassociateScramSecretRequest) -> dict:
+def _serialize_json(value: BatchDisassociateScramSecretRequest) -> dict:
     out: dict = {}
     if "secret_arn_list" in value:
         import capo_kafka.types.__list_of__string
 
-        out["secretArnList"] = capo_kafka.types.__list_of__string.serialize_json(
+        out["secretArnList"] = capo_kafka.types.__list_of__string._serialize_json(
             value["secret_arn_list"]
         )
     return out

@@ -30,7 +30,7 @@ class DetailedInstanceTypeItem(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> DetailedInstanceTypeItem:
+def _deserialize_json(data: dict) -> DetailedInstanceTypeItem:
     out: DetailedInstanceTypeItem = {}  # type: ignore[typeddict-item]
     if data.get("InstanceType") is not None:
         out["instance_type"] = data["InstanceType"]
@@ -46,7 +46,7 @@ def deserialize_json(data: dict) -> DetailedInstanceTypeItem:
         import capo_outposts.types.form_factor_config_list
 
         out["form_factor_configs"] = (
-            capo_outposts.types.form_factor_config_list.deserialize_json(
+            capo_outposts.types.form_factor_config_list._deserialize_json(
                 data["FormFactorConfigs"]
             )
         )

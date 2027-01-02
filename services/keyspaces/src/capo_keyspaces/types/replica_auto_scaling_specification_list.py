@@ -11,7 +11,7 @@ ReplicaAutoScalingSpecificationList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ReplicaAutoScalingSpecificationList:
+def _deserialize_aws_json_1_0(data: list) -> ReplicaAutoScalingSpecificationList:
     import capo_keyspaces.types.replica_auto_scaling_specification
 
     out: ReplicaAutoScalingSpecificationList = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_0(data: list) -> ReplicaAutoScalingSpecificationList:
         if item is None:
             continue
         out.append(
-            capo_keyspaces.types.replica_auto_scaling_specification.deserialize_aws_json_1_0(
+            capo_keyspaces.types.replica_auto_scaling_specification._deserialize_aws_json_1_0(
                 item
             )
         )
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_0(data: list) -> ReplicaAutoScalingSpecificationList:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ReplicaAutoScalingSpecificationList:
+def _deserialize_cbor(data: list) -> ReplicaAutoScalingSpecificationList:
     import capo_keyspaces.types.replica_auto_scaling_specification
 
     out: ReplicaAutoScalingSpecificationList = []
@@ -35,7 +35,7 @@ def deserialize_cbor(data: list) -> ReplicaAutoScalingSpecificationList:
         if item is None:
             continue
         out.append(
-            capo_keyspaces.types.replica_auto_scaling_specification.deserialize_cbor(
+            capo_keyspaces.types.replica_auto_scaling_specification._deserialize_cbor(
                 item
             )
         )

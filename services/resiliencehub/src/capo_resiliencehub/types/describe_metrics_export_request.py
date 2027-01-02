@@ -14,7 +14,7 @@ class DescribeMetricsExportRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: DescribeMetricsExportRequest) -> dict:
+def _serialize_json(value: DescribeMetricsExportRequest) -> dict:
     out: dict = {}
     out["metricsExportId"] = value["metrics_export_id"]
     return out

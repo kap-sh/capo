@@ -17,18 +17,18 @@ class Operator(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Operator) -> dict:
+def _serialize_aws_json_1_1(value: Operator) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_data_pipeline.types.operator_type
 
-        out["type"] = capo_data_pipeline.types.operator_type.serialize_aws_json_1_1(
+        out["type"] = capo_data_pipeline.types.operator_type._serialize_aws_json_1_1(
             value["type"]
         )
     if "values" in value:
         import capo_data_pipeline.types.string_list
 
-        out["values"] = capo_data_pipeline.types.string_list.serialize_aws_json_1_1(
+        out["values"] = capo_data_pipeline.types.string_list._serialize_aws_json_1_1(
             value["values"]
         )
     return out

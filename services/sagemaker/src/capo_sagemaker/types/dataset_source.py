@@ -14,13 +14,13 @@ class DatasetSource(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DatasetSource) -> dict:
+def _serialize_aws_json_1_1(value: DatasetSource) -> dict:
     out: dict = {}
     out["DatasetArn"] = value["dataset_arn"]
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> DatasetSource:
+def _deserialize_aws_json_1_1(data: dict) -> DatasetSource:
     out: DatasetSource = {}  # type: ignore[typeddict-item]
     if data.get("DatasetArn") is not None:
         out["dataset_arn"] = data["DatasetArn"]

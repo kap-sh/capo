@@ -31,12 +31,12 @@ class MedicalCodesEncounterContext(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MedicalCodesEncounterContext) -> dict:
+def _serialize_json(value: MedicalCodesEncounterContext) -> dict:
     out: dict = {}
     if "encounter_type" in value:
         import capo_connecthealth.types.encounter_type
 
-        out["encounterType"] = capo_connecthealth.types.encounter_type.serialize_json(
+        out["encounterType"] = capo_connecthealth.types.encounter_type._serialize_json(
             value["encounter_type"]
         )
     if "encounter_reason" in value:
@@ -50,13 +50,13 @@ def serialize_json(value: MedicalCodesEncounterContext) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> MedicalCodesEncounterContext:
+def _deserialize_json(data: dict) -> MedicalCodesEncounterContext:
     out: MedicalCodesEncounterContext = {}  # type: ignore[typeddict-item]
     if data.get("encounterType") is not None:
         import capo_connecthealth.types.encounter_type
 
         out["encounter_type"] = (
-            capo_connecthealth.types.encounter_type.deserialize_json(
+            capo_connecthealth.types.encounter_type._deserialize_json(
                 data["encounterType"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> MedicalCodesEncounterContext:
     return out
 
 
-def redact_sensitive(value: MedicalCodesEncounterContext) -> dict[str, Any]:
+def _redact_sensitive(value: MedicalCodesEncounterContext) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "encounter_reason" in value:
         out["encounter_reason"] = "*** Sensitive Data Redacted ***"

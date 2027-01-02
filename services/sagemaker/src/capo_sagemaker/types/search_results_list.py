@@ -9,18 +9,20 @@ SearchResultsList: TypeAlias = list["capo_sagemaker.types.search_record.SearchRe
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> SearchResultsList:
+def _deserialize_aws_json_1_1(data: list) -> SearchResultsList:
     import capo_sagemaker.types.search_record
 
     out: SearchResultsList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_sagemaker.types.search_record.deserialize_aws_json_1_1(item))
+        out.append(capo_sagemaker.types.search_record._deserialize_aws_json_1_1(item))
     return out
 
 
-def redact_sensitive(value: SearchResultsList) -> list[Any]:
+def _redact_sensitive(value: SearchResultsList) -> list[Any]:
     import capo_sagemaker.types.search_record
 
-    return [capo_sagemaker.types.search_record.redact_sensitive(item) for item in value]
+    return [
+        capo_sagemaker.types.search_record._redact_sensitive(item) for item in value
+    ]

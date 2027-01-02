@@ -17,20 +17,20 @@ class MultiMeasureMapping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MultiMeasureMapping) -> dict:
+def _serialize_json(value: MultiMeasureMapping) -> dict:
     out: dict = {}
     out["MultiMeasureName"] = value["multi_measure_name"]
     import capo_pipes.types.multi_measure_attribute_mappings
 
     out["MultiMeasureAttributeMappings"] = (
-        capo_pipes.types.multi_measure_attribute_mappings.serialize_json(
+        capo_pipes.types.multi_measure_attribute_mappings._serialize_json(
             value["multi_measure_attribute_mappings"]
         )
     )
     return out
 
 
-def deserialize_json(data: dict) -> MultiMeasureMapping:
+def _deserialize_json(data: dict) -> MultiMeasureMapping:
     out: MultiMeasureMapping = {}  # type: ignore[typeddict-item]
     if data.get("MultiMeasureName") is not None:
         out["multi_measure_name"] = data["MultiMeasureName"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> MultiMeasureMapping:
         import capo_pipes.types.multi_measure_attribute_mappings
 
         out["multi_measure_attribute_mappings"] = (
-            capo_pipes.types.multi_measure_attribute_mappings.deserialize_json(
+            capo_pipes.types.multi_measure_attribute_mappings._deserialize_json(
                 data["MultiMeasureAttributeMappings"]
             )
         )

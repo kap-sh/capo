@@ -25,7 +25,7 @@ class FirewallSubnetMissingVPCEndpointViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> FirewallSubnetMissingVPCEndpointViolation:
+def _deserialize_aws_json_1_1(data: dict) -> FirewallSubnetMissingVPCEndpointViolation:
     out: FirewallSubnetMissingVPCEndpointViolation = {}  # type: ignore[typeddict-item]
     if data.get("FirewallSubnetId") is not None:
         out["firewall_subnet_id"] = data["FirewallSubnetId"]
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_1(data: dict) -> FirewallSubnetMissingVPCEndpointViol
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> FirewallSubnetMissingVPCEndpointViolation:
+def _deserialize_cbor(data: dict) -> FirewallSubnetMissingVPCEndpointViolation:
     out: FirewallSubnetMissingVPCEndpointViolation = {}  # type: ignore[typeddict-item]
     if data.get("FirewallSubnetId") is not None:
         out["firewall_subnet_id"] = data["FirewallSubnetId"]

@@ -16,13 +16,13 @@ class MetadataConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: MetadataConfig) -> dict:
+def _serialize_json(value: MetadataConfig) -> dict:
     out: dict = {}
     if "metadata_columns" in value:
         import capo_customer_profiles.types.metadata_columns_list
 
         out["MetadataColumns"] = (
-            capo_customer_profiles.types.metadata_columns_list.serialize_json(
+            capo_customer_profiles.types.metadata_columns_list._serialize_json(
                 value["metadata_columns"]
             )
         )

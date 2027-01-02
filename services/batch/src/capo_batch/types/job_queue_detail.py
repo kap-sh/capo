@@ -50,7 +50,7 @@ class JobQueueDetail(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> JobQueueDetail:
+def _deserialize_json(data: dict) -> JobQueueDetail:
     out: JobQueueDetail = {}  # type: ignore[typeddict-item]
     if data.get("jobQueueName") is not None:
         out["job_queue_name"] = data["jobQueueName"]
@@ -59,13 +59,13 @@ def deserialize_json(data: dict) -> JobQueueDetail:
     if data.get("state") is not None:
         import capo_batch.types.jq_state
 
-        out["state"] = capo_batch.types.jq_state.deserialize_json(data["state"])
+        out["state"] = capo_batch.types.jq_state._deserialize_json(data["state"])
     if data.get("schedulingPolicyArn") is not None:
         out["scheduling_policy_arn"] = data["schedulingPolicyArn"]
     if data.get("status") is not None:
         import capo_batch.types.jq_status
 
-        out["status"] = capo_batch.types.jq_status.deserialize_json(data["status"])
+        out["status"] = capo_batch.types.jq_status._deserialize_json(data["status"])
     if data.get("statusReason") is not None:
         out["status_reason"] = data["statusReason"]
     if data.get("priority") is not None:
@@ -74,7 +74,7 @@ def deserialize_json(data: dict) -> JobQueueDetail:
         import capo_batch.types.compute_environment_orders
 
         out["compute_environment_order"] = (
-            capo_batch.types.compute_environment_orders.deserialize_json(
+            capo_batch.types.compute_environment_orders._deserialize_json(
                 data["computeEnvironmentOrder"]
             )
         )
@@ -82,25 +82,25 @@ def deserialize_json(data: dict) -> JobQueueDetail:
         import capo_batch.types.service_environment_orders
 
         out["service_environment_order"] = (
-            capo_batch.types.service_environment_orders.deserialize_json(
+            capo_batch.types.service_environment_orders._deserialize_json(
                 data["serviceEnvironmentOrder"]
             )
         )
     if data.get("jobQueueType") is not None:
         import capo_batch.types.job_queue_type
 
-        out["job_queue_type"] = capo_batch.types.job_queue_type.deserialize_json(
+        out["job_queue_type"] = capo_batch.types.job_queue_type._deserialize_json(
             data["jobQueueType"]
         )
     if data.get("tags") is not None:
         import capo_batch.types.tagris_tags_map
 
-        out["tags"] = capo_batch.types.tagris_tags_map.deserialize_json(data["tags"])
+        out["tags"] = capo_batch.types.tagris_tags_map._deserialize_json(data["tags"])
     if data.get("jobStateTimeLimitActions") is not None:
         import capo_batch.types.job_state_time_limit_actions
 
         out["job_state_time_limit_actions"] = (
-            capo_batch.types.job_state_time_limit_actions.deserialize_json(
+            capo_batch.types.job_state_time_limit_actions._deserialize_json(
                 data["jobStateTimeLimitActions"]
             )
         )

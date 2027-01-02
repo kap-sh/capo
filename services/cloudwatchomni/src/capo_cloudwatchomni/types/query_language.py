@@ -10,9 +10,9 @@ QueryLanguage: TypeAlias = Literal[
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: QueryLanguage) -> str:
+def _serialize_cbor(value: QueryLanguage) -> str:
     return value
 
 
-def deserialize_cbor(data: str) -> QueryLanguage:
+def _deserialize_cbor(data: str) -> QueryLanguage:
     return cast(QueryLanguage, data)

@@ -182,7 +182,7 @@ class OracleSettings(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: OracleSettings) -> dict:
+def _serialize_aws_json_1_1(value: OracleSettings) -> dict:
     out: dict = {}
     if "add_supplemental_logging" in value:
         out["AddSupplementalLogging"] = value["add_supplemental_logging"]
@@ -194,7 +194,7 @@ def serialize_aws_json_1_1(value: OracleSettings) -> dict:
         import capo_database_migration_service.types.integer_list
 
         out["ExtraArchivedLogDestIds"] = (
-            capo_database_migration_service.types.integer_list.serialize_aws_json_1_1(
+            capo_database_migration_service.types.integer_list._serialize_aws_json_1_1(
                 value["extra_archived_log_dest_ids"]
             )
         )
@@ -230,7 +230,7 @@ def serialize_aws_json_1_1(value: OracleSettings) -> dict:
         import capo_database_migration_service.types.char_length_semantics
 
         out["CharLengthSemantics"] = (
-            capo_database_migration_service.types.char_length_semantics.serialize_aws_json_1_1(
+            capo_database_migration_service.types.char_length_semantics._serialize_aws_json_1_1(
                 value["char_length_semantics"]
             )
         )
@@ -294,14 +294,14 @@ def serialize_aws_json_1_1(value: OracleSettings) -> dict:
         import capo_database_migration_service.types.oracle_authentication_method
 
         out["AuthenticationMethod"] = (
-            capo_database_migration_service.types.oracle_authentication_method.serialize_aws_json_1_1(
+            capo_database_migration_service.types.oracle_authentication_method._serialize_aws_json_1_1(
                 value["authentication_method"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> OracleSettings:
+def _deserialize_aws_json_1_1(data: dict) -> OracleSettings:
     out: OracleSettings = {}  # type: ignore[typeddict-item]
     if data.get("AddSupplementalLogging") is not None:
         out["add_supplemental_logging"] = data["AddSupplementalLogging"]
@@ -313,7 +313,7 @@ def deserialize_aws_json_1_1(data: dict) -> OracleSettings:
         import capo_database_migration_service.types.integer_list
 
         out["extra_archived_log_dest_ids"] = (
-            capo_database_migration_service.types.integer_list.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.integer_list._deserialize_aws_json_1_1(
                 data["ExtraArchivedLogDestIds"]
             )
         )
@@ -349,7 +349,7 @@ def deserialize_aws_json_1_1(data: dict) -> OracleSettings:
         import capo_database_migration_service.types.char_length_semantics
 
         out["char_length_semantics"] = (
-            capo_database_migration_service.types.char_length_semantics.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.char_length_semantics._deserialize_aws_json_1_1(
                 data["CharLengthSemantics"]
             )
         )
@@ -413,14 +413,14 @@ def deserialize_aws_json_1_1(data: dict) -> OracleSettings:
         import capo_database_migration_service.types.oracle_authentication_method
 
         out["authentication_method"] = (
-            capo_database_migration_service.types.oracle_authentication_method.deserialize_aws_json_1_1(
+            capo_database_migration_service.types.oracle_authentication_method._deserialize_aws_json_1_1(
                 data["AuthenticationMethod"]
             )
         )
     return out
 
 
-def redact_sensitive(value: OracleSettings) -> dict[str, Any]:
+def _redact_sensitive(value: OracleSettings) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "asm_password" in value:
         out["asm_password"] = "*** Sensitive Data Redacted ***"

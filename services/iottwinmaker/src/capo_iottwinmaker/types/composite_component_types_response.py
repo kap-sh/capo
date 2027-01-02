@@ -13,7 +13,7 @@ CompositeComponentTypesResponse: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CompositeComponentTypesResponse:
+def _deserialize_json(data: dict) -> CompositeComponentTypesResponse:
     out: CompositeComponentTypesResponse = {}
     for key, value in data.items():
         if value is None:
@@ -21,7 +21,7 @@ def deserialize_json(data: dict) -> CompositeComponentTypesResponse:
         import capo_iottwinmaker.types.composite_component_type_response
 
         out[key] = (
-            capo_iottwinmaker.types.composite_component_type_response.deserialize_json(
+            capo_iottwinmaker.types.composite_component_type_response._deserialize_json(
                 value
             )
         )

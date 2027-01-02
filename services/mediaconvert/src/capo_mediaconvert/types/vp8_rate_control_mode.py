@@ -7,9 +7,9 @@ Vp8RateControlMode: TypeAlias = Literal["VBR",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Vp8RateControlMode) -> str:
+def _serialize_json(value: Vp8RateControlMode) -> str:
     return value
 
 
-def deserialize_json(data: str) -> Vp8RateControlMode:
+def _deserialize_json(data: str) -> Vp8RateControlMode:
     return cast(Vp8RateControlMode, data)

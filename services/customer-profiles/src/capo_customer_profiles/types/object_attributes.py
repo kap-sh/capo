@@ -11,21 +11,23 @@ ObjectAttributes: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ObjectAttributes) -> list:
+def _serialize_json(value: ObjectAttributes) -> list:
     import capo_customer_profiles.types.object_attribute
 
     out: list = []
     for item in value:
-        out.append(capo_customer_profiles.types.object_attribute.serialize_json(item))
+        out.append(capo_customer_profiles.types.object_attribute._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> ObjectAttributes:
+def _deserialize_json(data: list) -> ObjectAttributes:
     import capo_customer_profiles.types.object_attribute
 
     out: ObjectAttributes = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_customer_profiles.types.object_attribute.deserialize_json(item))
+        out.append(
+            capo_customer_profiles.types.object_attribute._deserialize_json(item)
+        )
     return out

@@ -14,20 +14,20 @@ class AdaptersConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: AdaptersConfig) -> dict:
+def _serialize_aws_json_1_1(value: AdaptersConfig) -> dict:
     out: dict = {}
     import capo_textract.types.adapters
 
-    out["Adapters"] = capo_textract.types.adapters.serialize_aws_json_1_1(
+    out["Adapters"] = capo_textract.types.adapters._serialize_aws_json_1_1(
         value["adapters"]
     )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: AdaptersConfig) -> dict:
+def _serialize_cbor(value: AdaptersConfig) -> dict:
     out: dict = {}
     import capo_textract.types.adapters
 
-    out["Adapters"] = capo_textract.types.adapters.serialize_cbor(value["adapters"])
+    out["Adapters"] = capo_textract.types.adapters._serialize_cbor(value["adapters"])
     return out

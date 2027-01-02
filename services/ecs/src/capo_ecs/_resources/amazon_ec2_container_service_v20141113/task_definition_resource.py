@@ -92,11 +92,11 @@ class TaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.delete_task_definitions_response
 
-            return capo_ecs.types.delete_task_definitions_response.redact_sensitive(
+            return capo_ecs.types.delete_task_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteTaskDefinitions", redact_output=_redact_output),
         )
@@ -165,7 +165,7 @@ class TaskDefinitionResource:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTaskDefinitions")
         )
         input_: capo_ecs.types.list_task_definitions_request.ListTaskDefinitionsRequest = {}
@@ -285,7 +285,7 @@ class TaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_task_definition_request
 
-            return capo_ecs.types.register_task_definition_request.redact_sensitive(
+            return capo_ecs.types.register_task_definition_request._redact_sensitive(
                 input_
             )
 
@@ -294,11 +294,11 @@ class TaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_task_definition_response
 
-            return capo_ecs.types.register_task_definition_response.redact_sensitive(
+            return capo_ecs.types.register_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterTaskDefinition",
@@ -405,11 +405,11 @@ class AsyncTaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.delete_task_definitions_response
 
-            return capo_ecs.types.delete_task_definitions_response.redact_sensitive(
+            return capo_ecs.types.delete_task_definitions_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging("DeleteTaskDefinitions", redact_output=_redact_output),
         )
@@ -479,7 +479,7 @@ class AsyncTaskDefinitionResource:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides, OperationLogging("ListTaskDefinitions")
         )
         input_: capo_ecs.types.list_task_definitions_request.ListTaskDefinitionsRequest = {}
@@ -600,7 +600,7 @@ class AsyncTaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_task_definition_request
 
-            return capo_ecs.types.register_task_definition_request.redact_sensitive(
+            return capo_ecs.types.register_task_definition_request._redact_sensitive(
                 input_
             )
 
@@ -609,11 +609,11 @@ class AsyncTaskDefinitionResource:
         ) -> dict[str, Any]:
             import capo_ecs.types.register_task_definition_response
 
-            return capo_ecs.types.register_task_definition_response.redact_sensitive(
+            return capo_ecs.types.register_task_definition_response._redact_sensitive(
                 output
             )
 
-        interceptors_, options_ = self._service.operation_options(
+        interceptors_, options_ = self._service._operation_options(
             config_overrides,
             OperationLogging(
                 "RegisterTaskDefinition",

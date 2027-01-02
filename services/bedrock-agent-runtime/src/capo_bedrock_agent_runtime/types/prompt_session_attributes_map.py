@@ -6,7 +6,7 @@ PromptSessionAttributesMap: TypeAlias = dict["str", "str"]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: PromptSessionAttributesMap) -> dict:
+def _serialize_json(input_to_serialize: PromptSessionAttributesMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         out[key] = value

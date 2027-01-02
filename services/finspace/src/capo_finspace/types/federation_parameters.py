@@ -32,7 +32,7 @@ class FederationParameters(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FederationParameters) -> dict:
+def _serialize_json(value: FederationParameters) -> dict:
     out: dict = {}
     if "saml_metadata_document" in value:
         out["samlMetadataDocument"] = value["saml_metadata_document"]
@@ -47,13 +47,13 @@ def serialize_json(value: FederationParameters) -> dict:
     if "attribute_map" in value:
         import capo_finspace.types.attribute_map
 
-        out["attributeMap"] = capo_finspace.types.attribute_map.serialize_json(
+        out["attributeMap"] = capo_finspace.types.attribute_map._serialize_json(
             value["attribute_map"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> FederationParameters:
+def _deserialize_json(data: dict) -> FederationParameters:
     out: FederationParameters = {}  # type: ignore[typeddict-item]
     if data.get("samlMetadataDocument") is not None:
         out["saml_metadata_document"] = data["samlMetadataDocument"]
@@ -68,7 +68,7 @@ def deserialize_json(data: dict) -> FederationParameters:
     if data.get("attributeMap") is not None:
         import capo_finspace.types.attribute_map
 
-        out["attribute_map"] = capo_finspace.types.attribute_map.deserialize_json(
+        out["attribute_map"] = capo_finspace.types.attribute_map._deserialize_json(
             data["attributeMap"]
         )
     return out

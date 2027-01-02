@@ -11,7 +11,7 @@ ApiKeyCredentialProviders: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> ApiKeyCredentialProviders:
+def _deserialize_json(data: list) -> ApiKeyCredentialProviders:
     import capo_bedrock_agentcore_control.types.api_key_credential_provider_item
 
     out: ApiKeyCredentialProviders = []
@@ -19,7 +19,7 @@ def deserialize_json(data: list) -> ApiKeyCredentialProviders:
         if item is None:
             continue
         out.append(
-            capo_bedrock_agentcore_control.types.api_key_credential_provider_item.deserialize_json(
+            capo_bedrock_agentcore_control.types.api_key_credential_provider_item._deserialize_json(
                 item
             )
         )

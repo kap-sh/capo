@@ -11,19 +11,19 @@ RouteMatrixDestinationList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: RouteMatrixDestinationList) -> list:
+def _serialize_json(value: RouteMatrixDestinationList) -> list:
     import capo_geo_routes.types.route_matrix_destination
 
     out: list = []
     for item in value:
-        out.append(capo_geo_routes.types.route_matrix_destination.serialize_json(item))
+        out.append(capo_geo_routes.types.route_matrix_destination._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: RouteMatrixDestinationList) -> list[Any]:
+def _redact_sensitive(value: RouteMatrixDestinationList) -> list[Any]:
     import capo_geo_routes.types.route_matrix_destination
 
     return [
-        capo_geo_routes.types.route_matrix_destination.redact_sensitive(item)
+        capo_geo_routes.types.route_matrix_destination._redact_sensitive(item)
         for item in value
     ]

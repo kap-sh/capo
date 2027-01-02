@@ -12,9 +12,9 @@ ValueConverter: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ValueConverter) -> str:
+def _serialize_json(value: ValueConverter) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ValueConverter:
+def _deserialize_json(data: str) -> ValueConverter:
     return cast(ValueConverter, data)

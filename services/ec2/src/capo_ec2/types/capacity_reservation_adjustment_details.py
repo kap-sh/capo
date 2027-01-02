@@ -28,20 +28,20 @@ class CapacityReservationAdjustmentDetails(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> CapacityReservationAdjustmentDetails:
+def _deserialize_ec2_query(el: Element) -> CapacityReservationAdjustmentDetails:
     out: CapacityReservationAdjustmentDetails = {}  # type: ignore[typeddict-item]
     child_start_date = el.find("startDate")
     if child_start_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["start_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["start_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_start_date
         )
     child_end_date = el.find("endDate")
     if child_end_date is not None:
         import capo_ec2.types.millisecond_date_time
 
-        out["end_date"] = capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+        out["end_date"] = capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
             child_end_date
         )
     child_commitment_end_date = el.find("commitmentEndDate")
@@ -49,7 +49,7 @@ def deserialize_ec2_query(el: Element) -> CapacityReservationAdjustmentDetails:
         import capo_ec2.types.millisecond_date_time
 
         out["commitment_end_date"] = (
-            capo_ec2.types.millisecond_date_time.deserialize_ec2_query(
+            capo_ec2.types.millisecond_date_time._deserialize_ec2_query(
                 child_commitment_end_date
             )
         )

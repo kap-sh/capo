@@ -11,7 +11,7 @@ ParameterPolicyList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> ParameterPolicyList:
+def _deserialize_aws_json_1_1(data: list) -> ParameterPolicyList:
     import capo_ssm.types.parameter_inline_policy
 
     out: ParameterPolicyList = []
@@ -19,6 +19,6 @@ def deserialize_aws_json_1_1(data: list) -> ParameterPolicyList:
         if item is None:
             continue
         out.append(
-            capo_ssm.types.parameter_inline_policy.deserialize_aws_json_1_1(item)
+            capo_ssm.types.parameter_inline_policy._deserialize_aws_json_1_1(item)
         )
     return out

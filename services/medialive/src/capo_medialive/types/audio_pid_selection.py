@@ -17,27 +17,27 @@ class AudioPidSelection(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AudioPidSelection) -> dict:
+def _serialize_json(value: AudioPidSelection) -> dict:
     out: dict = {}
     if "pid" in value:
         out["pid"] = value["pid"]
     if "pids" in value:
         import capo_medialive.types.__list_of_audio_pid
 
-        out["pids"] = capo_medialive.types.__list_of_audio_pid.serialize_json(
+        out["pids"] = capo_medialive.types.__list_of_audio_pid._serialize_json(
             value["pids"]
         )
     return out
 
 
-def deserialize_json(data: dict) -> AudioPidSelection:
+def _deserialize_json(data: dict) -> AudioPidSelection:
     out: AudioPidSelection = {}  # type: ignore[typeddict-item]
     if data.get("pid") is not None:
         out["pid"] = data["pid"]
     if data.get("pids") is not None:
         import capo_medialive.types.__list_of_audio_pid
 
-        out["pids"] = capo_medialive.types.__list_of_audio_pid.deserialize_json(
+        out["pids"] = capo_medialive.types.__list_of_audio_pid._deserialize_json(
             data["pids"]
         )
     return out

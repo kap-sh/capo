@@ -25,7 +25,7 @@ class AutoshiftSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> AutoshiftSummary:
+def _deserialize_json(data: dict) -> AutoshiftSummary:
     out: AutoshiftSummary = {}  # type: ignore[typeddict-item]
     if data.get("awayFrom") is not None:
         out["away_from"] = data["awayFrom"]
@@ -34,13 +34,13 @@ def deserialize_json(data: dict) -> AutoshiftSummary:
     if data.get("endTime") is not None:
         import capo_arc_zonal_shift.types.expiry_time
 
-        out["end_time"] = capo_arc_zonal_shift.types.expiry_time.deserialize_json(
+        out["end_time"] = capo_arc_zonal_shift.types.expiry_time._deserialize_json(
             data["endTime"]
         )
     if data.get("startTime") is not None:
         import capo_arc_zonal_shift.types.start_time
 
-        out["start_time"] = capo_arc_zonal_shift.types.start_time.deserialize_json(
+        out["start_time"] = capo_arc_zonal_shift.types.start_time._deserialize_json(
             data["startTime"]
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_json(data: dict) -> AutoshiftSummary:
         import capo_arc_zonal_shift.types.autoshift_execution_status
 
         out["status"] = (
-            capo_arc_zonal_shift.types.autoshift_execution_status.deserialize_json(
+            capo_arc_zonal_shift.types.autoshift_execution_status._deserialize_json(
                 data["status"]
             )
         )

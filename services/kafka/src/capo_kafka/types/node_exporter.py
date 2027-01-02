@@ -14,7 +14,7 @@ class NodeExporter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> NodeExporter:
+def _deserialize_json(data: dict) -> NodeExporter:
     out: NodeExporter = {}  # type: ignore[typeddict-item]
     if data.get("enabledInBroker") is not None:
         out["enabled_in_broker"] = data["enabledInBroker"]

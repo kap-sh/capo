@@ -11,18 +11,18 @@ EventTriggerDefinitionList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EventTriggerDefinitionList) -> list:
+def _serialize_aws_json_1_1(value: EventTriggerDefinitionList) -> list:
     import capo_snowball.types.event_trigger_definition
 
     out: list = []
     for item in value:
         out.append(
-            capo_snowball.types.event_trigger_definition.serialize_aws_json_1_1(item)
+            capo_snowball.types.event_trigger_definition._serialize_aws_json_1_1(item)
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: list) -> EventTriggerDefinitionList:
+def _deserialize_aws_json_1_1(data: list) -> EventTriggerDefinitionList:
     import capo_snowball.types.event_trigger_definition
 
     out: EventTriggerDefinitionList = []
@@ -30,27 +30,27 @@ def deserialize_aws_json_1_1(data: list) -> EventTriggerDefinitionList:
         if item is None:
             continue
         out.append(
-            capo_snowball.types.event_trigger_definition.deserialize_aws_json_1_1(item)
+            capo_snowball.types.event_trigger_definition._deserialize_aws_json_1_1(item)
         )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: EventTriggerDefinitionList) -> list:
+def _serialize_cbor(value: EventTriggerDefinitionList) -> list:
     import capo_snowball.types.event_trigger_definition
 
     out: list = []
     for item in value:
-        out.append(capo_snowball.types.event_trigger_definition.serialize_cbor(item))
+        out.append(capo_snowball.types.event_trigger_definition._serialize_cbor(item))
     return out
 
 
-def deserialize_cbor(data: list) -> EventTriggerDefinitionList:
+def _deserialize_cbor(data: list) -> EventTriggerDefinitionList:
     import capo_snowball.types.event_trigger_definition
 
     out: EventTriggerDefinitionList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_snowball.types.event_trigger_definition.deserialize_cbor(item))
+        out.append(capo_snowball.types.event_trigger_definition._deserialize_cbor(item))
     return out

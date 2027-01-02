@@ -13,7 +13,7 @@ DirectoryConfigurationSettingRequestDetailedStatus: TypeAlias = dict[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DirectoryConfigurationSettingRequestDetailedStatus:
     out: DirectoryConfigurationSettingRequestDetailedStatus = {}
@@ -23,7 +23,7 @@ def deserialize_aws_json_1_1(
         import capo_directory_service.types.directory_configuration_status
 
         out[key] = (
-            capo_directory_service.types.directory_configuration_status.deserialize_aws_json_1_1(
+            capo_directory_service.types.directory_configuration_status._deserialize_aws_json_1_1(
                 value
             )
         )
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DirectoryConfigurationSettingRequestDetailedStatus:
+def _deserialize_cbor(data: dict) -> DirectoryConfigurationSettingRequestDetailedStatus:
     out: DirectoryConfigurationSettingRequestDetailedStatus = {}
     for key, value in data.items():
         if value is None:
@@ -39,7 +39,7 @@ def deserialize_cbor(data: dict) -> DirectoryConfigurationSettingRequestDetailed
         import capo_directory_service.types.directory_configuration_status
 
         out[key] = (
-            capo_directory_service.types.directory_configuration_status.deserialize_cbor(
+            capo_directory_service.types.directory_configuration_status._deserialize_cbor(
                 value
             )
         )

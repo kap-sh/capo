@@ -17,13 +17,15 @@ class ToxicContent(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ToxicContent:
+def _deserialize_aws_json_1_1(data: dict) -> ToxicContent:
     out: ToxicContent = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehend.types.toxic_content_type
 
-        out["name"] = capo_comprehend.types.toxic_content_type.deserialize_aws_json_1_1(
-            data["Name"]
+        out["name"] = (
+            capo_comprehend.types.toxic_content_type._deserialize_aws_json_1_1(
+                data["Name"]
+            )
         )
     if data.get("Score") is not None:
         out["score"] = float(data["Score"])
@@ -31,12 +33,12 @@ def deserialize_aws_json_1_1(data: dict) -> ToxicContent:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ToxicContent:
+def _deserialize_cbor(data: dict) -> ToxicContent:
     out: ToxicContent = {}  # type: ignore[typeddict-item]
     if data.get("Name") is not None:
         import capo_comprehend.types.toxic_content_type
 
-        out["name"] = capo_comprehend.types.toxic_content_type.deserialize_cbor(
+        out["name"] = capo_comprehend.types.toxic_content_type._deserialize_cbor(
             data["Name"]
         )
     if data.get("Score") is not None:

@@ -38,7 +38,7 @@ class ReportGroup(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReportGroup:
+def _deserialize_aws_json_1_1(data: dict) -> ReportGroup:
     out: ReportGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -47,40 +47,40 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGroup:
     if data.get("type") is not None:
         import capo_codebuild.types.report_type
 
-        out["type"] = capo_codebuild.types.report_type.deserialize_aws_json_1_1(
+        out["type"] = capo_codebuild.types.report_type._deserialize_aws_json_1_1(
             data["type"]
         )
     if data.get("exportConfig") is not None:
         import capo_codebuild.types.report_export_config
 
         out["export_config"] = (
-            capo_codebuild.types.report_export_config.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_export_config._deserialize_aws_json_1_1(
                 data["exportConfig"]
             )
         )
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["created"]
         )
     if data.get("lastModified") is not None:
         import capo_codebuild.types.timestamp
 
-        out["last_modified"] = capo_codebuild.types.timestamp.deserialize_aws_json_1_1(
+        out["last_modified"] = capo_codebuild.types.timestamp._deserialize_aws_json_1_1(
             data["lastModified"]
         )
     if data.get("tags") is not None:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.deserialize_aws_json_1_1(
+        out["tags"] = capo_codebuild.types.tag_list._deserialize_aws_json_1_1(
             data["tags"]
         )
     if data.get("status") is not None:
         import capo_codebuild.types.report_group_status_type
 
         out["status"] = (
-            capo_codebuild.types.report_group_status_type.deserialize_aws_json_1_1(
+            capo_codebuild.types.report_group_status_type._deserialize_aws_json_1_1(
                 data["status"]
             )
         )
@@ -88,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> ReportGroup:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ReportGroup:
+def _deserialize_cbor(data: dict) -> ReportGroup:
     out: ReportGroup = {}  # type: ignore[typeddict-item]
     if data.get("arn") is not None:
         out["arn"] = data["arn"]
@@ -97,35 +97,35 @@ def deserialize_cbor(data: dict) -> ReportGroup:
     if data.get("type") is not None:
         import capo_codebuild.types.report_type
 
-        out["type"] = capo_codebuild.types.report_type.deserialize_cbor(data["type"])
+        out["type"] = capo_codebuild.types.report_type._deserialize_cbor(data["type"])
     if data.get("exportConfig") is not None:
         import capo_codebuild.types.report_export_config
 
         out["export_config"] = (
-            capo_codebuild.types.report_export_config.deserialize_cbor(
+            capo_codebuild.types.report_export_config._deserialize_cbor(
                 data["exportConfig"]
             )
         )
     if data.get("created") is not None:
         import capo_codebuild.types.timestamp
 
-        out["created"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["created"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["created"]
         )
     if data.get("lastModified") is not None:
         import capo_codebuild.types.timestamp
 
-        out["last_modified"] = capo_codebuild.types.timestamp.deserialize_cbor(
+        out["last_modified"] = capo_codebuild.types.timestamp._deserialize_cbor(
             data["lastModified"]
         )
     if data.get("tags") is not None:
         import capo_codebuild.types.tag_list
 
-        out["tags"] = capo_codebuild.types.tag_list.deserialize_cbor(data["tags"])
+        out["tags"] = capo_codebuild.types.tag_list._deserialize_cbor(data["tags"])
     if data.get("status") is not None:
         import capo_codebuild.types.report_group_status_type
 
-        out["status"] = capo_codebuild.types.report_group_status_type.deserialize_cbor(
+        out["status"] = capo_codebuild.types.report_group_status_type._deserialize_cbor(
             data["status"]
         )
     return out

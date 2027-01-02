@@ -17,7 +17,7 @@ class DeleteUserRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteUserRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteUserRequest) -> dict:
     out: dict = {}
     out["OrganizationId"] = value["organization_id"]
     out["UserId"] = value["user_id"]

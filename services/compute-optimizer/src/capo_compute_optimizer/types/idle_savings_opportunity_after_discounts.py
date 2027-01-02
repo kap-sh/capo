@@ -19,7 +19,7 @@ class IdleSavingsOpportunityAfterDiscounts(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> IdleSavingsOpportunityAfterDiscounts:
+def _deserialize_aws_json_1_0(data: dict) -> IdleSavingsOpportunityAfterDiscounts:
     out: IdleSavingsOpportunityAfterDiscounts = {}  # type: ignore[typeddict-item]
     if data.get("savingsOpportunityPercentage") is not None:
         out["savings_opportunity_percentage"] = float(
@@ -31,7 +31,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleSavingsOpportunityAfterDiscounts
         import capo_compute_optimizer.types.idle_estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer.types.idle_estimated_monthly_savings.deserialize_aws_json_1_0(
+            capo_compute_optimizer.types.idle_estimated_monthly_savings._deserialize_aws_json_1_0(
                 data["estimatedMonthlySavings"]
             )
         )
@@ -39,7 +39,7 @@ def deserialize_aws_json_1_0(data: dict) -> IdleSavingsOpportunityAfterDiscounts
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> IdleSavingsOpportunityAfterDiscounts:
+def _deserialize_cbor(data: dict) -> IdleSavingsOpportunityAfterDiscounts:
     out: IdleSavingsOpportunityAfterDiscounts = {}  # type: ignore[typeddict-item]
     if data.get("savingsOpportunityPercentage") is not None:
         out["savings_opportunity_percentage"] = float(
@@ -51,7 +51,7 @@ def deserialize_cbor(data: dict) -> IdleSavingsOpportunityAfterDiscounts:
         import capo_compute_optimizer.types.idle_estimated_monthly_savings
 
         out["estimated_monthly_savings"] = (
-            capo_compute_optimizer.types.idle_estimated_monthly_savings.deserialize_cbor(
+            capo_compute_optimizer.types.idle_estimated_monthly_savings._deserialize_cbor(
                 data["estimatedMonthlySavings"]
             )
         )

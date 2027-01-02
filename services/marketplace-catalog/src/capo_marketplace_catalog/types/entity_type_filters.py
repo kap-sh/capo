@@ -92,7 +92,7 @@ EntityTypeFilters: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EntityTypeFilters) -> dict:
+def _serialize_json(value: EntityTypeFilters) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EntityTypeFilters: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -101,7 +101,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.data_product_filters
 
         return {
-            "DataProductFilters": capo_marketplace_catalog.types.data_product_filters.serialize_json(
+            "DataProductFilters": capo_marketplace_catalog.types.data_product_filters._serialize_json(
                 value["DataProductFilters"]
             )
         }
@@ -109,7 +109,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.saa_s_product_filters
 
         return {
-            "SaaSProductFilters": capo_marketplace_catalog.types.saa_s_product_filters.serialize_json(
+            "SaaSProductFilters": capo_marketplace_catalog.types.saa_s_product_filters._serialize_json(
                 value["SaaSProductFilters"]
             )
         }
@@ -117,7 +117,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.ami_product_filters
 
         return {
-            "AmiProductFilters": capo_marketplace_catalog.types.ami_product_filters.serialize_json(
+            "AmiProductFilters": capo_marketplace_catalog.types.ami_product_filters._serialize_json(
                 value["AmiProductFilters"]
             )
         }
@@ -125,7 +125,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.offer_filters
 
         return {
-            "OfferFilters": capo_marketplace_catalog.types.offer_filters.serialize_json(
+            "OfferFilters": capo_marketplace_catalog.types.offer_filters._serialize_json(
                 value["OfferFilters"]
             )
         }
@@ -133,7 +133,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.principal_offer_filters
 
         return {
-            "PrincipalOfferFilters": capo_marketplace_catalog.types.principal_offer_filters.serialize_json(
+            "PrincipalOfferFilters": capo_marketplace_catalog.types.principal_offer_filters._serialize_json(
                 value["PrincipalOfferFilters"]
             )
         }
@@ -141,7 +141,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.container_product_filters
 
         return {
-            "ContainerProductFilters": capo_marketplace_catalog.types.container_product_filters.serialize_json(
+            "ContainerProductFilters": capo_marketplace_catalog.types.container_product_filters._serialize_json(
                 value["ContainerProductFilters"]
             )
         }
@@ -149,7 +149,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.resale_authorization_filters
 
         return {
-            "ResaleAuthorizationFilters": capo_marketplace_catalog.types.resale_authorization_filters.serialize_json(
+            "ResaleAuthorizationFilters": capo_marketplace_catalog.types.resale_authorization_filters._serialize_json(
                 value["ResaleAuthorizationFilters"]
             )
         }
@@ -157,7 +157,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.machine_learning_product_filters
 
         return {
-            "MachineLearningProductFilters": capo_marketplace_catalog.types.machine_learning_product_filters.serialize_json(
+            "MachineLearningProductFilters": capo_marketplace_catalog.types.machine_learning_product_filters._serialize_json(
                 value["MachineLearningProductFilters"]
             )
         }
@@ -165,7 +165,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.offer_set_filters
 
         return {
-            "OfferSetFilters": capo_marketplace_catalog.types.offer_set_filters.serialize_json(
+            "OfferSetFilters": capo_marketplace_catalog.types.offer_set_filters._serialize_json(
                 value["OfferSetFilters"]
             )
         }
@@ -173,7 +173,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.express_private_offer_configuration_filters
 
         return {
-            "ExpressPrivateOfferConfigurationFilters": capo_marketplace_catalog.types.express_private_offer_configuration_filters.serialize_json(
+            "ExpressPrivateOfferConfigurationFilters": capo_marketplace_catalog.types.express_private_offer_configuration_filters._serialize_json(
                 value["ExpressPrivateOfferConfigurationFilters"]
             )
         }
@@ -181,7 +181,7 @@ def serialize_json(value: EntityTypeFilters) -> dict:
         import capo_marketplace_catalog.types.subsidiary_authorization_filters
 
         return {
-            "SubsidiaryAuthorizationFilters": capo_marketplace_catalog.types.subsidiary_authorization_filters.serialize_json(
+            "SubsidiaryAuthorizationFilters": capo_marketplace_catalog.types.subsidiary_authorization_filters._serialize_json(
                 value["SubsidiaryAuthorizationFilters"]
             )
         }

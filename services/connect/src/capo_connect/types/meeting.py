@@ -25,21 +25,21 @@ class Meeting(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> Meeting:
+def _deserialize_json(data: dict) -> Meeting:
     out: Meeting = {}  # type: ignore[typeddict-item]
     if data.get("MediaRegion") is not None:
         out["media_region"] = data["MediaRegion"]
     if data.get("MediaPlacement") is not None:
         import capo_connect.types.media_placement
 
-        out["media_placement"] = capo_connect.types.media_placement.deserialize_json(
+        out["media_placement"] = capo_connect.types.media_placement._deserialize_json(
             data["MediaPlacement"]
         )
     if data.get("MeetingFeatures") is not None:
         import capo_connect.types.meeting_features_configuration
 
         out["meeting_features"] = (
-            capo_connect.types.meeting_features_configuration.deserialize_json(
+            capo_connect.types.meeting_features_configuration._deserialize_json(
                 data["MeetingFeatures"]
             )
         )

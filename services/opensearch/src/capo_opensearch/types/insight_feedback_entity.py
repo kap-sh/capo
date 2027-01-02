@@ -17,11 +17,11 @@ class InsightFeedbackEntity(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InsightFeedbackEntity) -> dict:
+def _serialize_json(value: InsightFeedbackEntity) -> dict:
     out: dict = {}
     import capo_opensearch.types.insight_feedback_entity_type
 
-    out["Type"] = capo_opensearch.types.insight_feedback_entity_type.serialize_json(
+    out["Type"] = capo_opensearch.types.insight_feedback_entity_type._serialize_json(
         value["type"]
     )
     out["Value"] = value["value"]

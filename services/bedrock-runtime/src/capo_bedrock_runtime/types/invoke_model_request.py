@@ -55,16 +55,16 @@ class InvokeModelRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InvokeModelRequest) -> dict:
+def _serialize_json(value: InvokeModelRequest) -> dict:
     out: dict = {}
     if "body" in value:
         import capo_bedrock_runtime.types.body
 
-        out["body"] = capo_bedrock_runtime.types.body.serialize_json(value["body"])
+        out["body"] = capo_bedrock_runtime.types.body._serialize_json(value["body"])
     return out
 
 
-def redact_sensitive(value: InvokeModelRequest) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeModelRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

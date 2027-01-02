@@ -11,5 +11,5 @@ ChatResponseConfigurationStatus: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> ChatResponseConfigurationStatus:
+def _deserialize_json(data: str) -> ChatResponseConfigurationStatus:
     return cast(ChatResponseConfigurationStatus, data)

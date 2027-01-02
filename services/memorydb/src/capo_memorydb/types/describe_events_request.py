@@ -29,26 +29,26 @@ class DescribeEventsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEventsRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEventsRequest) -> dict:
     out: dict = {}
     if "source_name" in value:
         out["SourceName"] = value["source_name"]
     if "source_type" in value:
         import capo_memorydb.types.source_type
 
-        out["SourceType"] = capo_memorydb.types.source_type.serialize_aws_json_1_1(
+        out["SourceType"] = capo_memorydb.types.source_type._serialize_aws_json_1_1(
             value["source_type"]
         )
     if "start_time" in value:
         import capo_memorydb.types.t_stamp
 
-        out["StartTime"] = capo_memorydb.types.t_stamp.serialize_aws_json_1_1(
+        out["StartTime"] = capo_memorydb.types.t_stamp._serialize_aws_json_1_1(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_memorydb.types.t_stamp
 
-        out["EndTime"] = capo_memorydb.types.t_stamp.serialize_aws_json_1_1(
+        out["EndTime"] = capo_memorydb.types.t_stamp._serialize_aws_json_1_1(
             value["end_time"]
         )
     if "duration" in value:
@@ -61,26 +61,26 @@ def serialize_aws_json_1_1(value: DescribeEventsRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEventsRequest) -> dict:
+def _serialize_cbor(value: DescribeEventsRequest) -> dict:
     out: dict = {}
     if "source_name" in value:
         out["SourceName"] = value["source_name"]
     if "source_type" in value:
         import capo_memorydb.types.source_type
 
-        out["SourceType"] = capo_memorydb.types.source_type.serialize_cbor(
+        out["SourceType"] = capo_memorydb.types.source_type._serialize_cbor(
             value["source_type"]
         )
     if "start_time" in value:
         import capo_memorydb.types.t_stamp
 
-        out["StartTime"] = capo_memorydb.types.t_stamp.serialize_cbor(
+        out["StartTime"] = capo_memorydb.types.t_stamp._serialize_cbor(
             value["start_time"]
         )
     if "end_time" in value:
         import capo_memorydb.types.t_stamp
 
-        out["EndTime"] = capo_memorydb.types.t_stamp.serialize_cbor(value["end_time"])
+        out["EndTime"] = capo_memorydb.types.t_stamp._serialize_cbor(value["end_time"])
     if "duration" in value:
         out["Duration"] = value["duration"]
     if "max_results" in value:

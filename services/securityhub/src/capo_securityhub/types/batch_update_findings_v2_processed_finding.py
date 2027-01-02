@@ -19,13 +19,13 @@ class BatchUpdateFindingsV2ProcessedFinding(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> BatchUpdateFindingsV2ProcessedFinding:
+def _deserialize_json(data: dict) -> BatchUpdateFindingsV2ProcessedFinding:
     out: BatchUpdateFindingsV2ProcessedFinding = {}  # type: ignore[typeddict-item]
     if data.get("FindingIdentifier") is not None:
         import capo_securityhub.types.ocsf_finding_identifier
 
         out["finding_identifier"] = (
-            capo_securityhub.types.ocsf_finding_identifier.deserialize_json(
+            capo_securityhub.types.ocsf_finding_identifier._deserialize_json(
                 data["FindingIdentifier"]
             )
         )

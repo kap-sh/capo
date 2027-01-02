@@ -29,7 +29,7 @@ class UpdateClusterSchedulerConfigRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateClusterSchedulerConfigRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateClusterSchedulerConfigRequest) -> dict:
     out: dict = {}
     if "cluster_scheduler_config_id" in value:
         out["ClusterSchedulerConfigId"] = value["cluster_scheduler_config_id"]
@@ -39,7 +39,7 @@ def serialize_aws_json_1_1(value: UpdateClusterSchedulerConfigRequest) -> dict:
         import capo_sagemaker.types.scheduler_config
 
         out["SchedulerConfig"] = (
-            capo_sagemaker.types.scheduler_config.serialize_aws_json_1_1(
+            capo_sagemaker.types.scheduler_config._serialize_aws_json_1_1(
                 value["scheduler_config"]
             )
         )

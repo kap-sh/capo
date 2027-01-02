@@ -37,7 +37,7 @@ class CacheNodeTypeSpecificParameter(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> CacheNodeTypeSpecificParameter:
+def _deserialize_query(el: Element) -> CacheNodeTypeSpecificParameter:
     out: CacheNodeTypeSpecificParameter = {}  # type: ignore[typeddict-item]
     child_parameter_name = el.find("ParameterName")
     if child_parameter_name is not None:
@@ -65,7 +65,7 @@ def deserialize_query(el: Element) -> CacheNodeTypeSpecificParameter:
         import capo_elasticache.types.cache_node_type_specific_value_list
 
         out["cache_node_type_specific_values"] = (
-            capo_elasticache.types.cache_node_type_specific_value_list.deserialize_query(
+            capo_elasticache.types.cache_node_type_specific_value_list._deserialize_query(
                 child_cache_node_type_specific_values
             )
         )
@@ -73,7 +73,7 @@ def deserialize_query(el: Element) -> CacheNodeTypeSpecificParameter:
     if child_change_type is not None:
         import capo_elasticache.types.change_type
 
-        out["change_type"] = capo_elasticache.types.change_type.deserialize_query(
+        out["change_type"] = capo_elasticache.types.change_type._deserialize_query(
             child_change_type
         )
     return out

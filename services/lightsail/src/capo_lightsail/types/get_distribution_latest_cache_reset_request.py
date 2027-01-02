@@ -14,7 +14,7 @@ class GetDistributionLatestCacheResetRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetDistributionLatestCacheResetRequest) -> dict:
+def _serialize_aws_json_1_1(value: GetDistributionLatestCacheResetRequest) -> dict:
     out: dict = {}
     if "distribution_name" in value:
         out["distributionName"] = value["distribution_name"]

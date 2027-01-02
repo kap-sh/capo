@@ -30,7 +30,7 @@ class UpgradeElasticsearchDomainResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UpgradeElasticsearchDomainResponse:
+def _deserialize_json(data: dict) -> UpgradeElasticsearchDomainResponse:
     out: UpgradeElasticsearchDomainResponse = {}  # type: ignore[typeddict-item]
     if data.get("DomainName") is not None:
         out["domain_name"] = data["DomainName"]
@@ -42,7 +42,7 @@ def deserialize_json(data: dict) -> UpgradeElasticsearchDomainResponse:
         import capo_elasticsearch_service.types.deployment_strategy_override_options
 
         out["deployment_strategy_options"] = (
-            capo_elasticsearch_service.types.deployment_strategy_override_options.deserialize_json(
+            capo_elasticsearch_service.types.deployment_strategy_override_options._deserialize_json(
                 data["DeploymentStrategyOptions"]
             )
         )
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> UpgradeElasticsearchDomainResponse:
         import capo_elasticsearch_service.types.change_progress_details
 
         out["change_progress_details"] = (
-            capo_elasticsearch_service.types.change_progress_details.deserialize_json(
+            capo_elasticsearch_service.types.change_progress_details._deserialize_json(
                 data["ChangeProgressDetails"]
             )
         )

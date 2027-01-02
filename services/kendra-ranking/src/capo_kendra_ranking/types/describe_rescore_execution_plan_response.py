@@ -47,7 +47,7 @@ class DescribeRescoreExecutionPlanResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> DescribeRescoreExecutionPlanResponse:
+def _deserialize_aws_json_1_0(data: dict) -> DescribeRescoreExecutionPlanResponse:
     out: DescribeRescoreExecutionPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -61,7 +61,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRescoreExecutionPlanResponse
         import capo_kendra_ranking.types.capacity_units_configuration
 
         out["capacity_units"] = (
-            capo_kendra_ranking.types.capacity_units_configuration.deserialize_aws_json_1_0(
+            capo_kendra_ranking.types.capacity_units_configuration._deserialize_aws_json_1_0(
                 data["CapacityUnits"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRescoreExecutionPlanResponse
         import capo_kendra_ranking.types.timestamp
 
         out["created_at"] = (
-            capo_kendra_ranking.types.timestamp.deserialize_aws_json_1_0(
+            capo_kendra_ranking.types.timestamp._deserialize_aws_json_1_0(
                 data["CreatedAt"]
             )
         )
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRescoreExecutionPlanResponse
         import capo_kendra_ranking.types.timestamp
 
         out["updated_at"] = (
-            capo_kendra_ranking.types.timestamp.deserialize_aws_json_1_0(
+            capo_kendra_ranking.types.timestamp._deserialize_aws_json_1_0(
                 data["UpdatedAt"]
             )
         )
@@ -85,7 +85,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRescoreExecutionPlanResponse
         import capo_kendra_ranking.types.rescore_execution_plan_status
 
         out["status"] = (
-            capo_kendra_ranking.types.rescore_execution_plan_status.deserialize_aws_json_1_0(
+            capo_kendra_ranking.types.rescore_execution_plan_status._deserialize_aws_json_1_0(
                 data["Status"]
             )
         )
@@ -95,7 +95,7 @@ def deserialize_aws_json_1_0(data: dict) -> DescribeRescoreExecutionPlanResponse
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeRescoreExecutionPlanResponse:
+def _deserialize_cbor(data: dict) -> DescribeRescoreExecutionPlanResponse:
     out: DescribeRescoreExecutionPlanResponse = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -109,27 +109,27 @@ def deserialize_cbor(data: dict) -> DescribeRescoreExecutionPlanResponse:
         import capo_kendra_ranking.types.capacity_units_configuration
 
         out["capacity_units"] = (
-            capo_kendra_ranking.types.capacity_units_configuration.deserialize_cbor(
+            capo_kendra_ranking.types.capacity_units_configuration._deserialize_cbor(
                 data["CapacityUnits"]
             )
         )
     if data.get("CreatedAt") is not None:
         import capo_kendra_ranking.types.timestamp
 
-        out["created_at"] = capo_kendra_ranking.types.timestamp.deserialize_cbor(
+        out["created_at"] = capo_kendra_ranking.types.timestamp._deserialize_cbor(
             data["CreatedAt"]
         )
     if data.get("UpdatedAt") is not None:
         import capo_kendra_ranking.types.timestamp
 
-        out["updated_at"] = capo_kendra_ranking.types.timestamp.deserialize_cbor(
+        out["updated_at"] = capo_kendra_ranking.types.timestamp._deserialize_cbor(
             data["UpdatedAt"]
         )
     if data.get("Status") is not None:
         import capo_kendra_ranking.types.rescore_execution_plan_status
 
         out["status"] = (
-            capo_kendra_ranking.types.rescore_execution_plan_status.deserialize_cbor(
+            capo_kendra_ranking.types.rescore_execution_plan_status._deserialize_cbor(
                 data["Status"]
             )
         )

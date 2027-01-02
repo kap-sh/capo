@@ -21,14 +21,14 @@ class DescribeCarrierGatewaysResult(TypedDict, closed=True):
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> DescribeCarrierGatewaysResult:
+def _deserialize_ec2_query(el: Element) -> DescribeCarrierGatewaysResult:
     out: DescribeCarrierGatewaysResult = {}  # type: ignore[typeddict-item]
     child_carrier_gateways = el.find("carrierGatewaySet")
     if child_carrier_gateways is not None:
         import capo_ec2.types.carrier_gateway_set
 
         out["carrier_gateways"] = (
-            capo_ec2.types.carrier_gateway_set.deserialize_ec2_query(
+            capo_ec2.types.carrier_gateway_set._deserialize_ec2_query(
                 child_carrier_gateways
             )
         )

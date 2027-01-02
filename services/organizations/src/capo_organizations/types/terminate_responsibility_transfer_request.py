@@ -17,13 +17,15 @@ class TerminateResponsibilityTransferRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: TerminateResponsibilityTransferRequest) -> dict:
+def _serialize_aws_json_1_1(value: TerminateResponsibilityTransferRequest) -> dict:
     out: dict = {}
     out["Id"] = value["id"]
     if "end_timestamp" in value:
         import capo_organizations.types.timestamp
 
-        out["EndTimestamp"] = capo_organizations.types.timestamp.serialize_aws_json_1_1(
-            value["end_timestamp"]
+        out["EndTimestamp"] = (
+            capo_organizations.types.timestamp._serialize_aws_json_1_1(
+                value["end_timestamp"]
+            )
         )
     return out

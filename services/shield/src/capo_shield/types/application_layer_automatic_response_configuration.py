@@ -19,7 +19,7 @@ class ApplicationLayerAutomaticResponseConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> ApplicationLayerAutomaticResponseConfiguration:
     out: ApplicationLayerAutomaticResponseConfiguration = {}  # type: ignore[typeddict-item]
@@ -27,7 +27,7 @@ def deserialize_aws_json_1_1(
         import capo_shield.types.application_layer_automatic_response_status
 
         out["status"] = (
-            capo_shield.types.application_layer_automatic_response_status.deserialize_aws_json_1_1(
+            capo_shield.types.application_layer_automatic_response_status._deserialize_aws_json_1_1(
                 data["Status"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(
     if data.get("Action") is not None:
         import capo_shield.types.response_action
 
-        out["action"] = capo_shield.types.response_action.deserialize_aws_json_1_1(
+        out["action"] = capo_shield.types.response_action._deserialize_aws_json_1_1(
             data["Action"]
         )
     else:
@@ -52,13 +52,13 @@ def deserialize_aws_json_1_1(
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> ApplicationLayerAutomaticResponseConfiguration:
+def _deserialize_cbor(data: dict) -> ApplicationLayerAutomaticResponseConfiguration:
     out: ApplicationLayerAutomaticResponseConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Status") is not None:
         import capo_shield.types.application_layer_automatic_response_status
 
         out["status"] = (
-            capo_shield.types.application_layer_automatic_response_status.deserialize_cbor(
+            capo_shield.types.application_layer_automatic_response_status._deserialize_cbor(
                 data["Status"]
             )
         )
@@ -72,7 +72,7 @@ def deserialize_cbor(data: dict) -> ApplicationLayerAutomaticResponseConfigurati
     if data.get("Action") is not None:
         import capo_shield.types.response_action
 
-        out["action"] = capo_shield.types.response_action.deserialize_cbor(
+        out["action"] = capo_shield.types.response_action._deserialize_cbor(
             data["Action"]
         )
     else:

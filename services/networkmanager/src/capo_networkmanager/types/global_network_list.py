@@ -11,12 +11,12 @@ GlobalNetworkList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: list) -> GlobalNetworkList:
+def _deserialize_json(data: list) -> GlobalNetworkList:
     import capo_networkmanager.types.global_network
 
     out: GlobalNetworkList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_networkmanager.types.global_network.deserialize_json(item))
+        out.append(capo_networkmanager.types.global_network._deserialize_json(item))
     return out

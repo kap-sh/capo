@@ -19,13 +19,13 @@ class ListResourceDefinitionsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListResourceDefinitionsResponse:
+def _deserialize_json(data: dict) -> ListResourceDefinitionsResponse:
     out: ListResourceDefinitionsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Definitions") is not None:
         import capo_greengrass.types.__list_of_definition_information
 
         out["definitions"] = (
-            capo_greengrass.types.__list_of_definition_information.deserialize_json(
+            capo_greengrass.types.__list_of_definition_information._deserialize_json(
                 data["Definitions"]
             )
         )

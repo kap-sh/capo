@@ -17,12 +17,12 @@ class GetDatabasesResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> GetDatabasesResponse:
+def _deserialize_aws_json_1_1(data: dict) -> GetDatabasesResponse:
     out: GetDatabasesResponse = {}  # type: ignore[typeddict-item]
     if data.get("DatabaseList") is not None:
         import capo_glue.types.database_list
 
-        out["database_list"] = capo_glue.types.database_list.deserialize_aws_json_1_1(
+        out["database_list"] = capo_glue.types.database_list._deserialize_aws_json_1_1(
             data["DatabaseList"]
         )
     else:

@@ -37,23 +37,23 @@ def handle_error(response: zapros.Response) -> Never:
     code, message = parse_error_metadata_json(response, data)
     match code:
         case "ConflictException":
-            raise capo_chatbot.errors.conflict_exception.ConflictException.from_json(
+            raise capo_chatbot.errors.conflict_exception.ConflictException._from_json(
                 data, message, response=response
             )
         case "CreateTeamsChannelConfigurationException":
-            raise capo_chatbot.errors.create_teams_channel_configuration_exception.CreateTeamsChannelConfigurationException.from_json(
+            raise capo_chatbot.errors.create_teams_channel_configuration_exception.CreateTeamsChannelConfigurationException._from_json(
                 data, message, response=response
             )
         case "InvalidParameterException":
-            raise capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException.from_json(
+            raise capo_chatbot.errors.invalid_parameter_exception.InvalidParameterException._from_json(
                 data, message, response=response
             )
         case "InvalidRequestException":
-            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException.from_json(
+            raise capo_chatbot.errors.invalid_request_exception.InvalidRequestException._from_json(
                 data, message, response=response
             )
         case "LimitExceededException":
-            raise capo_chatbot.errors.limit_exceeded_exception.LimitExceededException.from_json(
+            raise capo_chatbot.errors.limit_exceeded_exception.LimitExceededException._from_json(
                 data, message, response=response
             )
         case _:
@@ -63,7 +63,7 @@ def handle_error(response: zapros.Response) -> Never:
 def handle_response(
     response: zapros.Response,
 ) -> capo_chatbot.types.create_teams_channel_configuration_result.CreateTeamsChannelConfigurationResult:
-    out: capo_chatbot.types.create_teams_channel_configuration_result.CreateTeamsChannelConfigurationResult = capo_chatbot.types.create_teams_channel_configuration_result.deserialize_json(
+    out: capo_chatbot.types.create_teams_channel_configuration_result.CreateTeamsChannelConfigurationResult = capo_chatbot.types.create_teams_channel_configuration_result._deserialize_json(
         json.loads(response.read() or b"{}")
     )
     return out
@@ -72,7 +72,7 @@ def handle_response(
 async def async_handle_response(
     response: zapros.Response,
 ) -> capo_chatbot.types.create_teams_channel_configuration_result.CreateTeamsChannelConfigurationResult:
-    out: capo_chatbot.types.create_teams_channel_configuration_result.CreateTeamsChannelConfigurationResult = capo_chatbot.types.create_teams_channel_configuration_result.deserialize_json(
+    out: capo_chatbot.types.create_teams_channel_configuration_result.CreateTeamsChannelConfigurationResult = capo_chatbot.types.create_teams_channel_configuration_result._deserialize_json(
         json.loads(await response.aread() or b"{}")
     )
     return out
@@ -122,7 +122,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     body: bytes | None = json.dumps(
-        capo_chatbot.types.create_teams_channel_configuration_request.serialize_json(
+        capo_chatbot.types.create_teams_channel_configuration_request._serialize_json(
             input_
         ),
         allow_nan=False,

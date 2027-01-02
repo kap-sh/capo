@@ -55,7 +55,9 @@ class DataQualityEvaluationRunAdditionalRunOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) -> dict:
+def _serialize_aws_json_1_1(
+    value: DataQualityEvaluationRunAdditionalRunOptions,
+) -> dict:
     out: dict = {}
     if "cloud_watch_metrics_enabled" in value:
         out["CloudWatchMetricsEnabled"] = value["cloud_watch_metrics_enabled"]
@@ -65,7 +67,7 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) 
         import capo_glue.types.dq_composite_rule_evaluation_method
 
         out["CompositeRuleEvaluationMethod"] = (
-            capo_glue.types.dq_composite_rule_evaluation_method.serialize_aws_json_1_1(
+            capo_glue.types.dq_composite_rule_evaluation_method._serialize_aws_json_1_1(
                 value["composite_rule_evaluation_method"]
             )
         )
@@ -75,7 +77,7 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) 
         import capo_glue.types.row_level_results_options
 
         out["RowLevelResults"] = (
-            capo_glue.types.row_level_results_options.serialize_aws_json_1_1(
+            capo_glue.types.row_level_results_options._serialize_aws_json_1_1(
                 value["row_level_results"]
             )
         )
@@ -83,7 +85,7 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) 
         import capo_glue.types.profiling_results_options
 
         out["ProfilingResults"] = (
-            capo_glue.types.profiling_results_options.serialize_aws_json_1_1(
+            capo_glue.types.profiling_results_options._serialize_aws_json_1_1(
                 value["profiling_results"]
             )
         )
@@ -91,7 +93,7 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) 
         import capo_glue.types.observation_configuration
 
         out["ObservationScope"] = (
-            capo_glue.types.observation_configuration.serialize_aws_json_1_1(
+            capo_glue.types.observation_configuration._serialize_aws_json_1_1(
                 value["observation_scope"]
             )
         )
@@ -99,7 +101,7 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) 
         import capo_glue.types.observation_mode
 
         out["ObservationMode"] = (
-            capo_glue.types.observation_mode.serialize_aws_json_1_1(
+            capo_glue.types.observation_mode._serialize_aws_json_1_1(
                 value["observation_mode"]
             )
         )
@@ -107,7 +109,7 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) 
         import capo_glue.types.data_quality_rule_results_options
 
         out["DataQualityRuleResults"] = (
-            capo_glue.types.data_quality_rule_results_options.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_results_options._serialize_aws_json_1_1(
                 value["data_quality_rule_results"]
             )
         )
@@ -115,14 +117,14 @@ def serialize_aws_json_1_1(value: DataQualityEvaluationRunAdditionalRunOptions) 
         import capo_glue.types.observation_results_options
 
         out["ObservationResults"] = (
-            capo_glue.types.observation_results_options.serialize_aws_json_1_1(
+            capo_glue.types.observation_results_options._serialize_aws_json_1_1(
                 value["observation_results"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(
+def _deserialize_aws_json_1_1(
     data: dict,
 ) -> DataQualityEvaluationRunAdditionalRunOptions:
     out: DataQualityEvaluationRunAdditionalRunOptions = {}  # type: ignore[typeddict-item]
@@ -134,7 +136,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.dq_composite_rule_evaluation_method
 
         out["composite_rule_evaluation_method"] = (
-            capo_glue.types.dq_composite_rule_evaluation_method.deserialize_aws_json_1_1(
+            capo_glue.types.dq_composite_rule_evaluation_method._deserialize_aws_json_1_1(
                 data["CompositeRuleEvaluationMethod"]
             )
         )
@@ -144,7 +146,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.row_level_results_options
 
         out["row_level_results"] = (
-            capo_glue.types.row_level_results_options.deserialize_aws_json_1_1(
+            capo_glue.types.row_level_results_options._deserialize_aws_json_1_1(
                 data["RowLevelResults"]
             )
         )
@@ -152,7 +154,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.profiling_results_options
 
         out["profiling_results"] = (
-            capo_glue.types.profiling_results_options.deserialize_aws_json_1_1(
+            capo_glue.types.profiling_results_options._deserialize_aws_json_1_1(
                 data["ProfilingResults"]
             )
         )
@@ -160,7 +162,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.observation_configuration
 
         out["observation_scope"] = (
-            capo_glue.types.observation_configuration.deserialize_aws_json_1_1(
+            capo_glue.types.observation_configuration._deserialize_aws_json_1_1(
                 data["ObservationScope"]
             )
         )
@@ -168,7 +170,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.observation_mode
 
         out["observation_mode"] = (
-            capo_glue.types.observation_mode.deserialize_aws_json_1_1(
+            capo_glue.types.observation_mode._deserialize_aws_json_1_1(
                 data["ObservationMode"]
             )
         )
@@ -176,7 +178,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.data_quality_rule_results_options
 
         out["data_quality_rule_results"] = (
-            capo_glue.types.data_quality_rule_results_options.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_rule_results_options._deserialize_aws_json_1_1(
                 data["DataQualityRuleResults"]
             )
         )
@@ -184,7 +186,7 @@ def deserialize_aws_json_1_1(
         import capo_glue.types.observation_results_options
 
         out["observation_results"] = (
-            capo_glue.types.observation_results_options.deserialize_aws_json_1_1(
+            capo_glue.types.observation_results_options._deserialize_aws_json_1_1(
                 data["ObservationResults"]
             )
         )

@@ -53,7 +53,7 @@ class As2ConnectorConfig(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
+def _serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
     out: dict = {}
     if "local_profile_id" in value:
         out["LocalProfileId"] = value["local_profile_id"]
@@ -65,7 +65,7 @@ def serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
         import capo_transfer.types.compression_enum
 
         out["Compression"] = (
-            capo_transfer.types.compression_enum.serialize_aws_json_1_1(
+            capo_transfer.types.compression_enum._serialize_aws_json_1_1(
                 value["compression"]
             )
         )
@@ -73,7 +73,7 @@ def serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
         import capo_transfer.types.encryption_alg
 
         out["EncryptionAlgorithm"] = (
-            capo_transfer.types.encryption_alg.serialize_aws_json_1_1(
+            capo_transfer.types.encryption_alg._serialize_aws_json_1_1(
                 value["encryption_algorithm"]
             )
         )
@@ -81,7 +81,7 @@ def serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
         import capo_transfer.types.signing_alg
 
         out["SigningAlgorithm"] = (
-            capo_transfer.types.signing_alg.serialize_aws_json_1_1(
+            capo_transfer.types.signing_alg._serialize_aws_json_1_1(
                 value["signing_algorithm"]
             )
         )
@@ -89,14 +89,14 @@ def serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
         import capo_transfer.types.mdn_signing_alg
 
         out["MdnSigningAlgorithm"] = (
-            capo_transfer.types.mdn_signing_alg.serialize_aws_json_1_1(
+            capo_transfer.types.mdn_signing_alg._serialize_aws_json_1_1(
                 value["mdn_signing_algorithm"]
             )
         )
     if "mdn_response" in value:
         import capo_transfer.types.mdn_response
 
-        out["MdnResponse"] = capo_transfer.types.mdn_response.serialize_aws_json_1_1(
+        out["MdnResponse"] = capo_transfer.types.mdn_response._serialize_aws_json_1_1(
             value["mdn_response"]
         )
     if "basic_auth_secret_id" in value:
@@ -105,7 +105,7 @@ def serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
         import capo_transfer.types.preserve_content_type
 
         out["PreserveContentType"] = (
-            capo_transfer.types.preserve_content_type.serialize_aws_json_1_1(
+            capo_transfer.types.preserve_content_type._serialize_aws_json_1_1(
                 value["preserve_content_type"]
             )
         )
@@ -113,14 +113,14 @@ def serialize_aws_json_1_1(value: As2ConnectorConfig) -> dict:
         import capo_transfer.types.as2_async_mdn_connector_config
 
         out["AsyncMdnConfig"] = (
-            capo_transfer.types.as2_async_mdn_connector_config.serialize_aws_json_1_1(
+            capo_transfer.types.as2_async_mdn_connector_config._serialize_aws_json_1_1(
                 value["async_mdn_config"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
+def _deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
     out: As2ConnectorConfig = {}  # type: ignore[typeddict-item]
     if data.get("LocalProfileId") is not None:
         out["local_profile_id"] = data["LocalProfileId"]
@@ -132,7 +132,7 @@ def deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
         import capo_transfer.types.compression_enum
 
         out["compression"] = (
-            capo_transfer.types.compression_enum.deserialize_aws_json_1_1(
+            capo_transfer.types.compression_enum._deserialize_aws_json_1_1(
                 data["Compression"]
             )
         )
@@ -140,7 +140,7 @@ def deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
         import capo_transfer.types.encryption_alg
 
         out["encryption_algorithm"] = (
-            capo_transfer.types.encryption_alg.deserialize_aws_json_1_1(
+            capo_transfer.types.encryption_alg._deserialize_aws_json_1_1(
                 data["EncryptionAlgorithm"]
             )
         )
@@ -148,7 +148,7 @@ def deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
         import capo_transfer.types.signing_alg
 
         out["signing_algorithm"] = (
-            capo_transfer.types.signing_alg.deserialize_aws_json_1_1(
+            capo_transfer.types.signing_alg._deserialize_aws_json_1_1(
                 data["SigningAlgorithm"]
             )
         )
@@ -156,15 +156,17 @@ def deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
         import capo_transfer.types.mdn_signing_alg
 
         out["mdn_signing_algorithm"] = (
-            capo_transfer.types.mdn_signing_alg.deserialize_aws_json_1_1(
+            capo_transfer.types.mdn_signing_alg._deserialize_aws_json_1_1(
                 data["MdnSigningAlgorithm"]
             )
         )
     if data.get("MdnResponse") is not None:
         import capo_transfer.types.mdn_response
 
-        out["mdn_response"] = capo_transfer.types.mdn_response.deserialize_aws_json_1_1(
-            data["MdnResponse"]
+        out["mdn_response"] = (
+            capo_transfer.types.mdn_response._deserialize_aws_json_1_1(
+                data["MdnResponse"]
+            )
         )
     if data.get("BasicAuthSecretId") is not None:
         out["basic_auth_secret_id"] = data["BasicAuthSecretId"]
@@ -172,7 +174,7 @@ def deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
         import capo_transfer.types.preserve_content_type
 
         out["preserve_content_type"] = (
-            capo_transfer.types.preserve_content_type.deserialize_aws_json_1_1(
+            capo_transfer.types.preserve_content_type._deserialize_aws_json_1_1(
                 data["PreserveContentType"]
             )
         )
@@ -180,14 +182,14 @@ def deserialize_aws_json_1_1(data: dict) -> As2ConnectorConfig:
         import capo_transfer.types.as2_async_mdn_connector_config
 
         out["async_mdn_config"] = (
-            capo_transfer.types.as2_async_mdn_connector_config.deserialize_aws_json_1_1(
+            capo_transfer.types.as2_async_mdn_connector_config._deserialize_aws_json_1_1(
                 data["AsyncMdnConfig"]
             )
         )
     return out
 
 
-def redact_sensitive(value: As2ConnectorConfig) -> dict[str, Any]:
+def _redact_sensitive(value: As2ConnectorConfig) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "message_subject" in value:
         out["message_subject"] = "*** Sensitive Data Redacted ***"

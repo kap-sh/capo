@@ -19,13 +19,13 @@ class DescribeADAssessmentResult(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DescribeADAssessmentResult:
+def _deserialize_aws_json_1_1(data: dict) -> DescribeADAssessmentResult:
     out: DescribeADAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("Assessment") is not None:
         import capo_directory_service.types.assessment
 
         out["assessment"] = (
-            capo_directory_service.types.assessment.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment._deserialize_aws_json_1_1(
                 data["Assessment"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeADAssessmentResult:
         import capo_directory_service.types.assessment_reports
 
         out["assessment_reports"] = (
-            capo_directory_service.types.assessment_reports.deserialize_aws_json_1_1(
+            capo_directory_service.types.assessment_reports._deserialize_aws_json_1_1(
                 data["AssessmentReports"]
             )
         )
@@ -41,19 +41,19 @@ def deserialize_aws_json_1_1(data: dict) -> DescribeADAssessmentResult:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> DescribeADAssessmentResult:
+def _deserialize_cbor(data: dict) -> DescribeADAssessmentResult:
     out: DescribeADAssessmentResult = {}  # type: ignore[typeddict-item]
     if data.get("Assessment") is not None:
         import capo_directory_service.types.assessment
 
-        out["assessment"] = capo_directory_service.types.assessment.deserialize_cbor(
+        out["assessment"] = capo_directory_service.types.assessment._deserialize_cbor(
             data["Assessment"]
         )
     if data.get("AssessmentReports") is not None:
         import capo_directory_service.types.assessment_reports
 
         out["assessment_reports"] = (
-            capo_directory_service.types.assessment_reports.deserialize_cbor(
+            capo_directory_service.types.assessment_reports._deserialize_cbor(
                 data["AssessmentReports"]
             )
         )

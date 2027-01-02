@@ -8,6 +8,6 @@ class CreateLFTagResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> CreateLFTagResponse:
+def _deserialize_json(data: dict) -> CreateLFTagResponse:
     out: CreateLFTagResponse = {}  # type: ignore[typeddict-item]
     return out

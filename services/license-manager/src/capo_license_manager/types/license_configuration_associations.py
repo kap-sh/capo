@@ -11,7 +11,7 @@ LicenseConfigurationAssociations: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> LicenseConfigurationAssociations:
+def _deserialize_aws_json_1_1(data: list) -> LicenseConfigurationAssociations:
     import capo_license_manager.types.license_configuration_association
 
     out: LicenseConfigurationAssociations = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> LicenseConfigurationAssociations:
         if item is None:
             continue
         out.append(
-            capo_license_manager.types.license_configuration_association.deserialize_aws_json_1_1(
+            capo_license_manager.types.license_configuration_association._deserialize_aws_json_1_1(
                 item
             )
         )

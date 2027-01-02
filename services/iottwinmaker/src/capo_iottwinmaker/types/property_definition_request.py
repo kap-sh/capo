@@ -34,12 +34,12 @@ class PropertyDefinitionRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PropertyDefinitionRequest) -> dict:
+def _serialize_json(value: PropertyDefinitionRequest) -> dict:
     out: dict = {}
     if "data_type" in value:
         import capo_iottwinmaker.types.data_type
 
-        out["dataType"] = capo_iottwinmaker.types.data_type.serialize_json(
+        out["dataType"] = capo_iottwinmaker.types.data_type._serialize_json(
             value["data_type"]
         )
     if "is_required_in_entity" in value:
@@ -53,13 +53,13 @@ def serialize_json(value: PropertyDefinitionRequest) -> dict:
     if "default_value" in value:
         import capo_iottwinmaker.types.data_value
 
-        out["defaultValue"] = capo_iottwinmaker.types.data_value.serialize_json(
+        out["defaultValue"] = capo_iottwinmaker.types.data_value._serialize_json(
             value["default_value"]
         )
     if "configuration" in value:
         import capo_iottwinmaker.types.configuration
 
-        out["configuration"] = capo_iottwinmaker.types.configuration.serialize_json(
+        out["configuration"] = capo_iottwinmaker.types.configuration._serialize_json(
             value["configuration"]
         )
     if "display_name" in value:

@@ -19,32 +19,32 @@ class LeadInvitationPayload(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: LeadInvitationPayload) -> dict:
+def _serialize_aws_json_1_0(value: LeadInvitationPayload) -> dict:
     out: dict = {}
     import capo_partnercentral_selling.types.lead_invitation_customer
 
     out["Customer"] = (
-        capo_partnercentral_selling.types.lead_invitation_customer.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.lead_invitation_customer._serialize_aws_json_1_0(
             value["customer"]
         )
     )
     import capo_partnercentral_selling.types.lead_invitation_interaction
 
     out["Interaction"] = (
-        capo_partnercentral_selling.types.lead_invitation_interaction.serialize_aws_json_1_0(
+        capo_partnercentral_selling.types.lead_invitation_interaction._serialize_aws_json_1_0(
             value["interaction"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> LeadInvitationPayload:
+def _deserialize_aws_json_1_0(data: dict) -> LeadInvitationPayload:
     out: LeadInvitationPayload = {}  # type: ignore[typeddict-item]
     if data.get("Customer") is not None:
         import capo_partnercentral_selling.types.lead_invitation_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.lead_invitation_customer.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_invitation_customer._deserialize_aws_json_1_0(
                 data["Customer"]
             )
         )
@@ -54,7 +54,7 @@ def deserialize_aws_json_1_0(data: dict) -> LeadInvitationPayload:
         import capo_partnercentral_selling.types.lead_invitation_interaction
 
         out["interaction"] = (
-            capo_partnercentral_selling.types.lead_invitation_interaction.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.lead_invitation_interaction._deserialize_aws_json_1_0(
                 data["Interaction"]
             )
         )
@@ -63,13 +63,13 @@ def deserialize_aws_json_1_0(data: dict) -> LeadInvitationPayload:
     return out
 
 
-def redact_sensitive(value: LeadInvitationPayload) -> dict[str, Any]:
+def _redact_sensitive(value: LeadInvitationPayload) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "customer" in value:
         import capo_partnercentral_selling.types.lead_invitation_customer
 
         out["customer"] = (
-            capo_partnercentral_selling.types.lead_invitation_customer.redact_sensitive(
+            capo_partnercentral_selling.types.lead_invitation_customer._redact_sensitive(
                 value["customer"]
             )
         )
@@ -77,7 +77,7 @@ def redact_sensitive(value: LeadInvitationPayload) -> dict[str, Any]:
         import capo_partnercentral_selling.types.lead_invitation_interaction
 
         out["interaction"] = (
-            capo_partnercentral_selling.types.lead_invitation_interaction.redact_sensitive(
+            capo_partnercentral_selling.types.lead_invitation_interaction._redact_sensitive(
                 value["interaction"]
             )
         )

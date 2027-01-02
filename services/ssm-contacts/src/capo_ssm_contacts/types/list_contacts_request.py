@@ -23,7 +23,7 @@ class ListContactsRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ListContactsRequest) -> dict:
+def _serialize_aws_json_1_1(value: ListContactsRequest) -> dict:
     out: dict = {}
     if "next_token" in value:
         out["NextToken"] = value["next_token"]
@@ -34,7 +34,7 @@ def serialize_aws_json_1_1(value: ListContactsRequest) -> dict:
     if "type" in value:
         import capo_ssm_contacts.types.contact_type
 
-        out["Type"] = capo_ssm_contacts.types.contact_type.serialize_aws_json_1_1(
+        out["Type"] = capo_ssm_contacts.types.contact_type._serialize_aws_json_1_1(
             value["type"]
         )
     return out

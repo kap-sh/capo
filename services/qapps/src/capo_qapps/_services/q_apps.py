@@ -201,7 +201,7 @@ class QAppsClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[QAppsClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -280,7 +280,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateLibraryItemReview")
         )
         input_: capo_qapps.types.associate_library_item_review_input.AssociateLibraryItemReviewInput = {
@@ -337,7 +337,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("AssociateQAppWithUser")
         )
         input_: capo_qapps.types.associate_q_app_with_user_input.AssociateQAppWithUserInput = {
@@ -394,7 +394,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchCreateCategory")
         )
         input_: capo_qapps.types.batch_create_category_input.BatchCreateCategoryInput = {
@@ -451,7 +451,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchDeleteCategory")
         )
         input_: capo_qapps.types.batch_delete_category_input.BatchDeleteCategoryInput = {
@@ -508,7 +508,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("BatchUpdateCategory")
         )
         input_: capo_qapps.types.batch_update_category_input.BatchUpdateCategoryInput = {
@@ -571,7 +571,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateLibraryItem")
         )
         input_: capo_qapps.types.create_library_item_input.CreateLibraryItemInput = {
@@ -643,7 +643,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreatePresignedUrl")
         )
         input_: capo_qapps.types.create_presigned_url_input.CreatePresignedUrlInput = {
@@ -713,7 +713,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateQApp")
         )
         input_: capo_qapps.types.create_q_app_input.CreateQAppInput = {
@@ -775,7 +775,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLibraryItem")
         )
         input_: capo_qapps.types.delete_library_item_input.DeleteLibraryItemInput = {
@@ -831,7 +831,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteQApp")
         )
         input_: capo_qapps.types.delete_q_app_input.DeleteQAppInput = {
@@ -889,7 +889,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DescribeQAppPermissions")
         )
         input_: capo_qapps.types.describe_q_app_permissions_input.DescribeQAppPermissionsInput = {
@@ -947,7 +947,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateLibraryItemReview")
         )
         input_: capo_qapps.types.disassociate_library_item_review_input.DisassociateLibraryItemReviewInput = {
@@ -1003,7 +1003,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DisassociateQAppFromUser")
         )
         input_: capo_qapps.types.disassociate_q_app_from_user_input.DisassociateQAppFromUserInput = {
@@ -1060,7 +1060,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ExportQAppSessionData")
         )
         input_: capo_qapps.types.export_q_app_session_data_input.ExportQAppSessionDataInput = {
@@ -1120,7 +1120,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLibraryItem")
         )
         input_: capo_qapps.types.get_library_item_input.GetLibraryItemInput = {
@@ -1180,7 +1180,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQApp")
         )
         input_: capo_qapps.types.get_q_app_input.GetQAppInput = {
@@ -1241,7 +1241,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQAppSession")
         )
         input_: capo_qapps.types.get_q_app_session_input.GetQAppSessionInput = {
@@ -1300,7 +1300,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetQAppSessionMetadata")
         )
         input_: capo_qapps.types.get_q_app_session_metadata_input.GetQAppSessionMetadataInput = {
@@ -1373,7 +1373,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ImportDocument")
         )
         input_: capo_qapps.types.import_document_input.ImportDocumentInput = {
@@ -1435,7 +1435,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListCategories")
         )
         input_: capo_qapps.types.list_categories_input.ListCategoriesInput = {
@@ -1498,7 +1498,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLibraryItems")
         )
         input_: capo_qapps.types.list_library_items_input.ListLibraryItemsInput = {
@@ -1593,7 +1593,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQApps")
         )
         input_: capo_qapps.types.list_q_apps_input.ListQAppsInput = {
@@ -1676,7 +1676,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListQAppSessionData")
         )
         input_: capo_qapps.types.list_q_app_session_data_input.ListQAppSessionDataInput = {
@@ -1731,7 +1731,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_qapps.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -1784,7 +1784,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PredictQApp")
         )
         input_: capo_qapps.types.predict_q_app_input.PredictQAppInput = {
@@ -1854,7 +1854,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StartQAppSession")
         )
         input_: capo_qapps.types.start_q_app_session_input.StartQAppSessionInput = {
@@ -1913,7 +1913,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("StopQAppSession")
         )
         input_: capo_qapps.types.stop_q_app_session_input.StopQAppSessionInput = {
@@ -1971,7 +1971,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_qapps.types.tag_resource_request.TagResourceRequest = {
@@ -2028,7 +2028,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_qapps.types.untag_resource_request.UntagResourceRequest = {
@@ -2093,7 +2093,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLibraryItem")
         )
         input_: capo_qapps.types.update_library_item_input.UpdateLibraryItemInput = {
@@ -2156,7 +2156,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateLibraryItemMetadata")
         )
         input_: capo_qapps.types.update_library_item_metadata_input.UpdateLibraryItemMetadataInput = {
@@ -2226,7 +2226,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQApp")
         )
         input_: capo_qapps.types.update_q_app_input.UpdateQAppInput = {
@@ -2301,7 +2301,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQAppPermissions")
         )
         input_: capo_qapps.types.update_q_app_permissions_input.UpdateQAppPermissionsInput = {
@@ -2361,7 +2361,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQAppSession")
         )
         input_: capo_qapps.types.update_q_app_session_input.UpdateQAppSessionInput = {
@@ -2426,7 +2426,7 @@ class QAppsClient:
             )
             return OperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateQAppSessionMetadata")
         )
         input_: capo_qapps.types.update_q_app_session_metadata_input.UpdateQAppSessionMetadataInput = {

@@ -13,12 +13,12 @@ ConditionMap: TypeAlias = dict[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(input_to_serialize: ConditionMap) -> dict:
+def _serialize_json(input_to_serialize: ConditionMap) -> dict:
     out: dict = {}
     for key, value in input_to_serialize.items():
         import capo_lex_models_v2.types.condition_key_value_map
 
-        out[key] = capo_lex_models_v2.types.condition_key_value_map.serialize_json(
+        out[key] = capo_lex_models_v2.types.condition_key_value_map._serialize_json(
             value
         )
     return out

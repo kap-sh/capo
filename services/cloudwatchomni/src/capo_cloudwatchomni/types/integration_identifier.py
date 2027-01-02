@@ -32,7 +32,7 @@ IntegrationIdentifier: TypeAlias = (
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: IntegrationIdentifier) -> dict:
+def _serialize_cbor(value: IntegrationIdentifier) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"IntegrationIdentifier: cannot serialize unknown variant {value['$unknown']['name']!r}"

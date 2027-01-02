@@ -22,25 +22,27 @@ class UpdateOutboundEmailContactMessageRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateOutboundEmailContactMessageRequest) -> dict:
+def _serialize_json(value: UpdateOutboundEmailContactMessageRequest) -> dict:
     out: dict = {}
     import capo_connect.types.update_outbound_email_content
 
     out["EmailMessage"] = (
-        capo_connect.types.update_outbound_email_content.serialize_json(
+        capo_connect.types.update_outbound_email_content._serialize_json(
             value["email_message"]
         )
     )
     return out
 
 
-def redact_sensitive(value: UpdateOutboundEmailContactMessageRequest) -> dict[str, Any]:
+def _redact_sensitive(
+    value: UpdateOutboundEmailContactMessageRequest,
+) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "email_message" in value:
         import capo_connect.types.update_outbound_email_content
 
         out["email_message"] = (
-            capo_connect.types.update_outbound_email_content.redact_sensitive(
+            capo_connect.types.update_outbound_email_content._redact_sensitive(
                 value["email_message"]
             )
         )

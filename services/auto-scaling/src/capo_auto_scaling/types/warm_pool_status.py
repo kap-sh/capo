@@ -8,9 +8,9 @@ WarmPoolStatus: TypeAlias = Literal["PendingDelete",]
 
 
 # --- awsQuery ser/de ---
-def from_query_text(text: str) -> WarmPoolStatus:
+def _from_query_text(text: str) -> WarmPoolStatus:
     return cast(WarmPoolStatus, text)
 
 
-def deserialize_query(el: Element) -> WarmPoolStatus:
-    return from_query_text(el.text or "")
+def _deserialize_query(el: Element) -> WarmPoolStatus:
+    return _from_query_text(el.text or "")

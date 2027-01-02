@@ -14,12 +14,12 @@ class UpdateIntegrationOutput(TypedDict, closed=True):
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> UpdateIntegrationOutput:
+def _deserialize_cbor(data: dict) -> UpdateIntegrationOutput:
     out: UpdateIntegrationOutput = {}  # type: ignore[typeddict-item]
     if data.get("integration") is not None:
         import capo_cloudwatchomni.types.integration
 
-        out["integration"] = capo_cloudwatchomni.types.integration.deserialize_cbor(
+        out["integration"] = capo_cloudwatchomni.types.integration._deserialize_cbor(
             data["integration"]
         )
     return out

@@ -18,7 +18,7 @@ class TestConversionResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> TestConversionResponse:
+def _deserialize_aws_json_1_0(data: dict) -> TestConversionResponse:
     out: TestConversionResponse = {}  # type: ignore[typeddict-item]
     if data.get("convertedFileContent") is not None:
         out["converted_file_content"] = data["convertedFileContent"]
@@ -28,7 +28,7 @@ def deserialize_aws_json_1_0(data: dict) -> TestConversionResponse:
         import capo_b2bi.types.validation_messages
 
         out["validation_messages"] = (
-            capo_b2bi.types.validation_messages.deserialize_aws_json_1_0(
+            capo_b2bi.types.validation_messages._deserialize_aws_json_1_0(
                 data["validationMessages"]
             )
         )

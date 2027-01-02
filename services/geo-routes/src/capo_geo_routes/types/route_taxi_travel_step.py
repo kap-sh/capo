@@ -61,13 +61,13 @@ class RouteTaxiTravelStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> RouteTaxiTravelStep:
+def _deserialize_json(data: dict) -> RouteTaxiTravelStep:
     out: RouteTaxiTravelStep = {}  # type: ignore[typeddict-item]
     if data.get("ContinueStepDetails") is not None:
         import capo_geo_routes.types.route_continue_step_details
 
         out["continue_step_details"] = (
-            capo_geo_routes.types.route_continue_step_details.deserialize_json(
+            capo_geo_routes.types.route_continue_step_details._deserialize_json(
                 data["ContinueStepDetails"]
             )
         )
@@ -81,7 +81,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_exit_step_details
 
         out["exit_step_details"] = (
-            capo_geo_routes.types.route_exit_step_details.deserialize_json(
+            capo_geo_routes.types.route_exit_step_details._deserialize_json(
                 data["ExitStepDetails"]
             )
         )
@@ -93,7 +93,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_keep_step_details
 
         out["keep_step_details"] = (
-            capo_geo_routes.types.route_keep_step_details.deserialize_json(
+            capo_geo_routes.types.route_keep_step_details._deserialize_json(
                 data["KeepStepDetails"]
             )
         )
@@ -101,7 +101,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_ramp_step_details
 
         out["ramp_step_details"] = (
-            capo_geo_routes.types.route_ramp_step_details.deserialize_json(
+            capo_geo_routes.types.route_ramp_step_details._deserialize_json(
                 data["RampStepDetails"]
             )
         )
@@ -109,7 +109,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_roundabout_enter_step_details
 
         out["roundabout_enter_step_details"] = (
-            capo_geo_routes.types.route_roundabout_enter_step_details.deserialize_json(
+            capo_geo_routes.types.route_roundabout_enter_step_details._deserialize_json(
                 data["RoundaboutEnterStepDetails"]
             )
         )
@@ -117,7 +117,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_roundabout_exit_step_details
 
         out["roundabout_exit_step_details"] = (
-            capo_geo_routes.types.route_roundabout_exit_step_details.deserialize_json(
+            capo_geo_routes.types.route_roundabout_exit_step_details._deserialize_json(
                 data["RoundaboutExitStepDetails"]
             )
         )
@@ -125,7 +125,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_roundabout_pass_step_details
 
         out["roundabout_pass_step_details"] = (
-            capo_geo_routes.types.route_roundabout_pass_step_details.deserialize_json(
+            capo_geo_routes.types.route_roundabout_pass_step_details._deserialize_json(
                 data["RoundaboutPassStepDetails"]
             )
         )
@@ -133,7 +133,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_turn_step_details
 
         out["turn_step_details"] = (
-            capo_geo_routes.types.route_turn_step_details.deserialize_json(
+            capo_geo_routes.types.route_turn_step_details._deserialize_json(
                 data["TurnStepDetails"]
             )
         )
@@ -141,7 +141,7 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_taxi_travel_step_type
 
         out["type"] = (
-            capo_geo_routes.types.route_taxi_travel_step_type.deserialize_json(
+            capo_geo_routes.types.route_taxi_travel_step_type._deserialize_json(
                 data["Type"]
             )
         )
@@ -156,20 +156,20 @@ def deserialize_json(data: dict) -> RouteTaxiTravelStep:
         import capo_geo_routes.types.route_u_turn_step_details
 
         out["u_turn_step_details"] = (
-            capo_geo_routes.types.route_u_turn_step_details.deserialize_json(
+            capo_geo_routes.types.route_u_turn_step_details._deserialize_json(
                 data["UTurnStepDetails"]
             )
         )
     return out
 
 
-def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
+def _redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "continue_step_details" in value:
         import capo_geo_routes.types.route_continue_step_details
 
         out["continue_step_details"] = (
-            capo_geo_routes.types.route_continue_step_details.redact_sensitive(
+            capo_geo_routes.types.route_continue_step_details._redact_sensitive(
                 value["continue_step_details"]
             )
         )
@@ -181,7 +181,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_exit_step_details
 
         out["exit_step_details"] = (
-            capo_geo_routes.types.route_exit_step_details.redact_sensitive(
+            capo_geo_routes.types.route_exit_step_details._redact_sensitive(
                 value["exit_step_details"]
             )
         )
@@ -191,7 +191,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_keep_step_details
 
         out["keep_step_details"] = (
-            capo_geo_routes.types.route_keep_step_details.redact_sensitive(
+            capo_geo_routes.types.route_keep_step_details._redact_sensitive(
                 value["keep_step_details"]
             )
         )
@@ -199,7 +199,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_ramp_step_details
 
         out["ramp_step_details"] = (
-            capo_geo_routes.types.route_ramp_step_details.redact_sensitive(
+            capo_geo_routes.types.route_ramp_step_details._redact_sensitive(
                 value["ramp_step_details"]
             )
         )
@@ -207,7 +207,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_roundabout_enter_step_details
 
         out["roundabout_enter_step_details"] = (
-            capo_geo_routes.types.route_roundabout_enter_step_details.redact_sensitive(
+            capo_geo_routes.types.route_roundabout_enter_step_details._redact_sensitive(
                 value["roundabout_enter_step_details"]
             )
         )
@@ -215,7 +215,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_roundabout_exit_step_details
 
         out["roundabout_exit_step_details"] = (
-            capo_geo_routes.types.route_roundabout_exit_step_details.redact_sensitive(
+            capo_geo_routes.types.route_roundabout_exit_step_details._redact_sensitive(
                 value["roundabout_exit_step_details"]
             )
         )
@@ -223,7 +223,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_roundabout_pass_step_details
 
         out["roundabout_pass_step_details"] = (
-            capo_geo_routes.types.route_roundabout_pass_step_details.redact_sensitive(
+            capo_geo_routes.types.route_roundabout_pass_step_details._redact_sensitive(
                 value["roundabout_pass_step_details"]
             )
         )
@@ -231,7 +231,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_turn_step_details
 
         out["turn_step_details"] = (
-            capo_geo_routes.types.route_turn_step_details.redact_sensitive(
+            capo_geo_routes.types.route_turn_step_details._redact_sensitive(
                 value["turn_step_details"]
             )
         )
@@ -241,7 +241,7 @@ def redact_sensitive(value: RouteTaxiTravelStep) -> dict[str, Any]:
         import capo_geo_routes.types.route_u_turn_step_details
 
         out["u_turn_step_details"] = (
-            capo_geo_routes.types.route_u_turn_step_details.redact_sensitive(
+            capo_geo_routes.types.route_u_turn_step_details._redact_sensitive(
                 value["u_turn_step_details"]
             )
         )

@@ -23,7 +23,7 @@ class ModifyClusterIamRolesMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: ModifyClusterIamRolesMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -34,13 +34,13 @@ def serialize_query(
     if "add_iam_roles" in value:
         import capo_redshift.types.iam_role_arn_list
 
-        capo_redshift.types.iam_role_arn_list.serialize_query(
+        capo_redshift.types.iam_role_arn_list._serialize_query(
             value["add_iam_roles"], pairs, f"{key_prefix}AddIamRoles"
         )
     if "remove_iam_roles" in value:
         import capo_redshift.types.iam_role_arn_list
 
-        capo_redshift.types.iam_role_arn_list.serialize_query(
+        capo_redshift.types.iam_role_arn_list._serialize_query(
             value["remove_iam_roles"], pairs, f"{key_prefix}RemoveIamRoles"
         )
     if "default_iam_role_arn" in value:

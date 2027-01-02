@@ -11,7 +11,7 @@ BatchDeleteFeaturedResultsSetErrors: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: list) -> BatchDeleteFeaturedResultsSetErrors:
+def _deserialize_aws_json_1_1(data: list) -> BatchDeleteFeaturedResultsSetErrors:
     import capo_kendra.types.batch_delete_featured_results_set_error
 
     out: BatchDeleteFeaturedResultsSetErrors = []
@@ -19,7 +19,7 @@ def deserialize_aws_json_1_1(data: list) -> BatchDeleteFeaturedResultsSetErrors:
         if item is None:
             continue
         out.append(
-            capo_kendra.types.batch_delete_featured_results_set_error.deserialize_aws_json_1_1(
+            capo_kendra.types.batch_delete_featured_results_set_error._deserialize_aws_json_1_1(
                 item
             )
         )

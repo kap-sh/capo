@@ -19,26 +19,26 @@ class CookiePreference(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: CookiePreference, parent: Element, tag: str) -> None:
+def _serialize_xml(value: CookiePreference, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     import capo_cloudfront.types.item_selection
 
-    capo_cloudfront.types.item_selection.serialize_xml(value["forward"], el, "Forward")
+    capo_cloudfront.types.item_selection._serialize_xml(value["forward"], el, "Forward")
     if "whitelisted_names" in value:
         import capo_cloudfront.types.cookie_names
 
-        capo_cloudfront.types.cookie_names.serialize_xml(
+        capo_cloudfront.types.cookie_names._serialize_xml(
             value["whitelisted_names"], el, "WhitelistedNames"
         )
 
 
-def deserialize_xml(el: Element) -> CookiePreference:
+def _deserialize_xml(el: Element) -> CookiePreference:
     out: CookiePreference = {}  # type: ignore[typeddict-item]
     child_forward = el.find("Forward")
     if child_forward is not None:
         import capo_cloudfront.types.item_selection
 
-        out["forward"] = capo_cloudfront.types.item_selection.deserialize_xml(
+        out["forward"] = capo_cloudfront.types.item_selection._deserialize_xml(
             child_forward
         )
     else:
@@ -51,7 +51,7 @@ def deserialize_xml(el: Element) -> CookiePreference:
     if child_whitelisted_names is not None:
         import capo_cloudfront.types.cookie_names
 
-        out["whitelisted_names"] = capo_cloudfront.types.cookie_names.deserialize_xml(
+        out["whitelisted_names"] = capo_cloudfront.types.cookie_names._deserialize_xml(
             child_whitelisted_names
         )
     return out

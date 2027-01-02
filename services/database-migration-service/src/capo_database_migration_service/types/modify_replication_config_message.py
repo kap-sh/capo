@@ -46,7 +46,7 @@ class ModifyReplicationConfigMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: ModifyReplicationConfigMessage) -> dict:
+def _serialize_aws_json_1_1(value: ModifyReplicationConfigMessage) -> dict:
     out: dict = {}
     out["ReplicationConfigArn"] = value["replication_config_arn"]
     if "replication_config_identifier" in value:
@@ -55,7 +55,7 @@ def serialize_aws_json_1_1(value: ModifyReplicationConfigMessage) -> dict:
         import capo_database_migration_service.types.migration_type_value
 
         out["ReplicationType"] = (
-            capo_database_migration_service.types.migration_type_value.serialize_aws_json_1_1(
+            capo_database_migration_service.types.migration_type_value._serialize_aws_json_1_1(
                 value["replication_type"]
             )
         )
@@ -69,7 +69,7 @@ def serialize_aws_json_1_1(value: ModifyReplicationConfigMessage) -> dict:
         import capo_database_migration_service.types.compute_config
 
         out["ComputeConfig"] = (
-            capo_database_migration_service.types.compute_config.serialize_aws_json_1_1(
+            capo_database_migration_service.types.compute_config._serialize_aws_json_1_1(
                 value["compute_config"]
             )
         )

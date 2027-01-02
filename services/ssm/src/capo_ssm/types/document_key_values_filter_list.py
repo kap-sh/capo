@@ -11,12 +11,12 @@ DocumentKeyValuesFilterList: TypeAlias = list[
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DocumentKeyValuesFilterList) -> list:
+def _serialize_aws_json_1_1(value: DocumentKeyValuesFilterList) -> list:
     import capo_ssm.types.document_key_values_filter
 
     out: list = []
     for item in value:
         out.append(
-            capo_ssm.types.document_key_values_filter.serialize_aws_json_1_1(item)
+            capo_ssm.types.document_key_values_filter._serialize_aws_json_1_1(item)
         )
     return out

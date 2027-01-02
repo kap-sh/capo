@@ -20,7 +20,7 @@ class SensitivityAggregations(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SensitivityAggregations:
+def _deserialize_json(data: dict) -> SensitivityAggregations:
     out: SensitivityAggregations = {}  # type: ignore[typeddict-item]
     if data.get("classifiableSizeInBytes") is not None:
         out["classifiable_size_in_bytes"] = data["classifiableSizeInBytes"]

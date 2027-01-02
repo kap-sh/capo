@@ -19,19 +19,19 @@ class DescribeEntityAggregatesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DescribeEntityAggregatesRequest) -> dict:
+def _serialize_aws_json_1_1(value: DescribeEntityAggregatesRequest) -> dict:
     out: dict = {}
     if "event_arns" in value:
         import capo_health.types.event_arns_list
 
-        out["eventArns"] = capo_health.types.event_arns_list.serialize_aws_json_1_1(
+        out["eventArns"] = capo_health.types.event_arns_list._serialize_aws_json_1_1(
             value["event_arns"]
         )
     if "filter" in value:
         import capo_health.types.entity_aggregate_filter
 
         out["filter"] = (
-            capo_health.types.entity_aggregate_filter.serialize_aws_json_1_1(
+            capo_health.types.entity_aggregate_filter._serialize_aws_json_1_1(
                 value["filter"]
             )
         )
@@ -39,18 +39,18 @@ def serialize_aws_json_1_1(value: DescribeEntityAggregatesRequest) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DescribeEntityAggregatesRequest) -> dict:
+def _serialize_cbor(value: DescribeEntityAggregatesRequest) -> dict:
     out: dict = {}
     if "event_arns" in value:
         import capo_health.types.event_arns_list
 
-        out["eventArns"] = capo_health.types.event_arns_list.serialize_cbor(
+        out["eventArns"] = capo_health.types.event_arns_list._serialize_cbor(
             value["event_arns"]
         )
     if "filter" in value:
         import capo_health.types.entity_aggregate_filter
 
-        out["filter"] = capo_health.types.entity_aggregate_filter.serialize_cbor(
+        out["filter"] = capo_health.types.entity_aggregate_filter._serialize_cbor(
             value["filter"]
         )
     return out

@@ -14,7 +14,7 @@ class DeleteScriptInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteScriptInput) -> dict:
+def _serialize_aws_json_1_1(value: DeleteScriptInput) -> dict:
     out: dict = {}
     if "script_id" in value:
         out["ScriptId"] = value["script_id"]
@@ -22,7 +22,7 @@ def serialize_aws_json_1_1(value: DeleteScriptInput) -> dict:
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: DeleteScriptInput) -> dict:
+def _serialize_cbor(value: DeleteScriptInput) -> dict:
     out: dict = {}
     if "script_id" in value:
         out["ScriptId"] = value["script_id"]

@@ -14,11 +14,11 @@ class CutoverRequestOptions(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CutoverRequestOptions) -> dict:
+def _serialize_json(value: CutoverRequestOptions) -> dict:
     out: dict = {}
     import capo_elasticsearch_service.types.cutover_target
 
-    out["Target"] = capo_elasticsearch_service.types.cutover_target.serialize_json(
+    out["Target"] = capo_elasticsearch_service.types.cutover_target._serialize_json(
         value["target"]
     )
     return out

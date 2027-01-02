@@ -35,19 +35,19 @@ class CreateBrowserSettingsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: CreateBrowserSettingsRequest) -> dict:
+def _serialize_json(value: CreateBrowserSettingsRequest) -> dict:
     out: dict = {}
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.serialize_json(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._serialize_json(value["tags"])
     if "customer_managed_key" in value:
         out["customerManagedKey"] = value["customer_managed_key"]
     if "additional_encryption_context" in value:
         import capo_workspaces_web.types.encryption_context_map
 
         out["additionalEncryptionContext"] = (
-            capo_workspaces_web.types.encryption_context_map.serialize_json(
+            capo_workspaces_web.types.encryption_context_map._serialize_json(
                 value["additional_encryption_context"]
             )
         )
@@ -59,26 +59,28 @@ def serialize_json(value: CreateBrowserSettingsRequest) -> dict:
         import capo_workspaces_web.types.web_content_filtering_policy
 
         out["webContentFilteringPolicy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.serialize_json(
+            capo_workspaces_web.types.web_content_filtering_policy._serialize_json(
                 value["web_content_filtering_policy"]
             )
         )
     return out
 
 
-def redact_sensitive(value: CreateBrowserSettingsRequest) -> dict[str, Any]:
+def _redact_sensitive(value: CreateBrowserSettingsRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "tags" in value:
         import capo_workspaces_web.types.tag_list
 
-        out["tags"] = capo_workspaces_web.types.tag_list.redact_sensitive(value["tags"])
+        out["tags"] = capo_workspaces_web.types.tag_list._redact_sensitive(
+            value["tags"]
+        )
     if "browser_policy" in value:
         out["browser_policy"] = "*** Sensitive Data Redacted ***"
     if "web_content_filtering_policy" in value:
         import capo_workspaces_web.types.web_content_filtering_policy
 
         out["web_content_filtering_policy"] = (
-            capo_workspaces_web.types.web_content_filtering_policy.redact_sensitive(
+            capo_workspaces_web.types.web_content_filtering_policy._redact_sensitive(
                 value["web_content_filtering_policy"]
             )
         )

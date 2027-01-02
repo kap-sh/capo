@@ -35,7 +35,7 @@ class StartMailboxExportJobRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartMailboxExportJobRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartMailboxExportJobRequest) -> dict:
     out: dict = {}
     out["ClientToken"] = value["client_token"]
     out["OrganizationId"] = value["organization_id"]

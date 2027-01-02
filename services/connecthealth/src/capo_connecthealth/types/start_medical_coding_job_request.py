@@ -38,14 +38,14 @@ class StartMedicalCodingJobRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartMedicalCodingJobRequest) -> dict:
+def _serialize_json(value: StartMedicalCodingJobRequest) -> dict:
     out: dict = {}
     out["text"] = value["text"]
     if "patient_context" in value:
         import capo_connecthealth.types.medical_codes_patient_context
 
         out["patientContext"] = (
-            capo_connecthealth.types.medical_codes_patient_context.serialize_json(
+            capo_connecthealth.types.medical_codes_patient_context._serialize_json(
                 value["patient_context"]
             )
         )
@@ -53,14 +53,14 @@ def serialize_json(value: StartMedicalCodingJobRequest) -> dict:
         import capo_connecthealth.types.medical_codes_encounter_context
 
         out["encounterContext"] = (
-            capo_connecthealth.types.medical_codes_encounter_context.serialize_json(
+            capo_connecthealth.types.medical_codes_encounter_context._serialize_json(
                 value["encounter_context"]
             )
         )
     import capo_connecthealth.types.medical_coding_output_data_config
 
     out["outputDataConfig"] = (
-        capo_connecthealth.types.medical_coding_output_data_config.serialize_json(
+        capo_connecthealth.types.medical_coding_output_data_config._serialize_json(
             value["output_data_config"]
         )
     )
@@ -71,7 +71,7 @@ def serialize_json(value: StartMedicalCodingJobRequest) -> dict:
     return out
 
 
-def redact_sensitive(value: StartMedicalCodingJobRequest) -> dict[str, Any]:
+def _redact_sensitive(value: StartMedicalCodingJobRequest) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "text" in value:
         out["text"] = "*** Sensitive Data Redacted ***"
@@ -79,7 +79,7 @@ def redact_sensitive(value: StartMedicalCodingJobRequest) -> dict[str, Any]:
         import capo_connecthealth.types.medical_codes_patient_context
 
         out["patient_context"] = (
-            capo_connecthealth.types.medical_codes_patient_context.redact_sensitive(
+            capo_connecthealth.types.medical_codes_patient_context._redact_sensitive(
                 value["patient_context"]
             )
         )
@@ -87,7 +87,7 @@ def redact_sensitive(value: StartMedicalCodingJobRequest) -> dict[str, Any]:
         import capo_connecthealth.types.medical_codes_encounter_context
 
         out["encounter_context"] = (
-            capo_connecthealth.types.medical_codes_encounter_context.redact_sensitive(
+            capo_connecthealth.types.medical_codes_encounter_context._redact_sensitive(
                 value["encounter_context"]
             )
         )

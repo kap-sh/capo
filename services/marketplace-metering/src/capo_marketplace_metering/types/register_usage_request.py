@@ -20,7 +20,7 @@ class RegisterUsageRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: RegisterUsageRequest) -> dict:
+def _serialize_aws_json_1_1(value: RegisterUsageRequest) -> dict:
     out: dict = {}
     out["ProductCode"] = value["product_code"]
     out["PublicKeyVersion"] = value["public_key_version"]

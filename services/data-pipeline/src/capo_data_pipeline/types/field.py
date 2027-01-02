@@ -21,7 +21,7 @@ class Field(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: Field) -> dict:
+def _serialize_aws_json_1_1(value: Field) -> dict:
     out: dict = {}
     out["key"] = value["key"]
     if "string_value" in value:
@@ -31,7 +31,7 @@ def serialize_aws_json_1_1(value: Field) -> dict:
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> Field:
+def _deserialize_aws_json_1_1(data: dict) -> Field:
     out: Field = {}  # type: ignore[typeddict-item]
     if data.get("key") is not None:
         out["key"] = data["key"]

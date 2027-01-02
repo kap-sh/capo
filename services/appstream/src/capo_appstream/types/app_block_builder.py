@@ -63,7 +63,7 @@ class AppBlockBuilder(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilder:
+def _deserialize_aws_json_1_1(data: dict) -> AppBlockBuilder:
     out: AppBlockBuilder = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -77,7 +77,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilder:
         import capo_appstream.types.app_block_builder_platform_type
 
         out["platform"] = (
-            capo_appstream.types.app_block_builder_platform_type.deserialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder_platform_type._deserialize_aws_json_1_1(
                 data["Platform"]
             )
         )
@@ -90,28 +90,28 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilder:
     if data.get("VpcConfig") is not None:
         import capo_appstream.types.vpc_config
 
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_aws_json_1_1(
+        out["vpc_config"] = capo_appstream.types.vpc_config._deserialize_aws_json_1_1(
             data["VpcConfig"]
         )
     if data.get("State") is not None:
         import capo_appstream.types.app_block_builder_state
 
         out["state"] = (
-            capo_appstream.types.app_block_builder_state.deserialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_aws_json_1_1(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_aws_json_1_1(
             data["CreatedTime"]
         )
     if data.get("AppBlockBuilderErrors") is not None:
         import capo_appstream.types.resource_errors
 
         out["app_block_builder_errors"] = (
-            capo_appstream.types.resource_errors.deserialize_aws_json_1_1(
+            capo_appstream.types.resource_errors._deserialize_aws_json_1_1(
                 data["AppBlockBuilderErrors"]
             )
         )
@@ -119,7 +119,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilder:
         import capo_appstream.types.app_block_builder_state_change_reason
 
         out["state_change_reason"] = (
-            capo_appstream.types.app_block_builder_state_change_reason.deserialize_aws_json_1_1(
+            capo_appstream.types.app_block_builder_state_change_reason._deserialize_aws_json_1_1(
                 data["StateChangeReason"]
             )
         )
@@ -127,7 +127,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilder:
         import capo_appstream.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_aws_json_1_1(
+            capo_appstream.types.access_endpoint_list._deserialize_aws_json_1_1(
                 data["AccessEndpoints"]
             )
         )
@@ -137,7 +137,7 @@ def deserialize_aws_json_1_1(data: dict) -> AppBlockBuilder:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AppBlockBuilder:
+def _deserialize_cbor(data: dict) -> AppBlockBuilder:
     out: AppBlockBuilder = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
@@ -151,7 +151,7 @@ def deserialize_cbor(data: dict) -> AppBlockBuilder:
         import capo_appstream.types.app_block_builder_platform_type
 
         out["platform"] = (
-            capo_appstream.types.app_block_builder_platform_type.deserialize_cbor(
+            capo_appstream.types.app_block_builder_platform_type._deserialize_cbor(
                 data["Platform"]
             )
         )
@@ -164,26 +164,26 @@ def deserialize_cbor(data: dict) -> AppBlockBuilder:
     if data.get("VpcConfig") is not None:
         import capo_appstream.types.vpc_config
 
-        out["vpc_config"] = capo_appstream.types.vpc_config.deserialize_cbor(
+        out["vpc_config"] = capo_appstream.types.vpc_config._deserialize_cbor(
             data["VpcConfig"]
         )
     if data.get("State") is not None:
         import capo_appstream.types.app_block_builder_state
 
-        out["state"] = capo_appstream.types.app_block_builder_state.deserialize_cbor(
+        out["state"] = capo_appstream.types.app_block_builder_state._deserialize_cbor(
             data["State"]
         )
     if data.get("CreatedTime") is not None:
         import capo_appstream.types.timestamp
 
-        out["created_time"] = capo_appstream.types.timestamp.deserialize_cbor(
+        out["created_time"] = capo_appstream.types.timestamp._deserialize_cbor(
             data["CreatedTime"]
         )
     if data.get("AppBlockBuilderErrors") is not None:
         import capo_appstream.types.resource_errors
 
         out["app_block_builder_errors"] = (
-            capo_appstream.types.resource_errors.deserialize_cbor(
+            capo_appstream.types.resource_errors._deserialize_cbor(
                 data["AppBlockBuilderErrors"]
             )
         )
@@ -191,7 +191,7 @@ def deserialize_cbor(data: dict) -> AppBlockBuilder:
         import capo_appstream.types.app_block_builder_state_change_reason
 
         out["state_change_reason"] = (
-            capo_appstream.types.app_block_builder_state_change_reason.deserialize_cbor(
+            capo_appstream.types.app_block_builder_state_change_reason._deserialize_cbor(
                 data["StateChangeReason"]
             )
         )
@@ -199,7 +199,7 @@ def deserialize_cbor(data: dict) -> AppBlockBuilder:
         import capo_appstream.types.access_endpoint_list
 
         out["access_endpoints"] = (
-            capo_appstream.types.access_endpoint_list.deserialize_cbor(
+            capo_appstream.types.access_endpoint_list._deserialize_cbor(
                 data["AccessEndpoints"]
             )
         )

@@ -21,7 +21,9 @@ class UpdateConnectionOAuthClientRequestParameters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateConnectionOAuthClientRequestParameters) -> dict:
+def _serialize_aws_json_1_1(
+    value: UpdateConnectionOAuthClientRequestParameters,
+) -> dict:
     out: dict = {}
     if "client_id" in value:
         out["ClientID"] = value["client_id"]
@@ -30,7 +32,7 @@ def serialize_aws_json_1_1(value: UpdateConnectionOAuthClientRequestParameters) 
     return out
 
 
-def redact_sensitive(
+def _redact_sensitive(
     value: UpdateConnectionOAuthClientRequestParameters,
 ) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)

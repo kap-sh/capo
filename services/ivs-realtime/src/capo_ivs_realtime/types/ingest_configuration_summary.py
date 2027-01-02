@@ -37,7 +37,7 @@ class IngestConfigurationSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> IngestConfigurationSummary:
+def _deserialize_json(data: dict) -> IngestConfigurationSummary:
     out: IngestConfigurationSummary = {}  # type: ignore[typeddict-item]
     if data.get("name") is not None:
         out["name"] = data["name"]
@@ -49,7 +49,7 @@ def deserialize_json(data: dict) -> IngestConfigurationSummary:
         import capo_ivs_realtime.types.ingest_protocol
 
         out["ingest_protocol"] = (
-            capo_ivs_realtime.types.ingest_protocol.deserialize_json(
+            capo_ivs_realtime.types.ingest_protocol._deserialize_json(
                 data["ingestProtocol"]
             )
         )

@@ -13,17 +13,17 @@ ObjectAttributesList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: ObjectAttributesList, parent: Element, tag: str) -> None:
+def _serialize_xml(value: ObjectAttributesList, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     for item in value:
         import capo_s3.types.object_attributes
 
-        capo_s3.types.object_attributes.serialize_xml(item, el, "member")
+        capo_s3.types.object_attributes._serialize_xml(item, el, "member")
 
 
-def serialize_xml_flat(value: ObjectAttributesList, parent: Element, tag: str) -> None:
+def _serialize_xml_flat(value: ObjectAttributesList, parent: Element, tag: str) -> None:
     """Variant for parents with ``@xmlFlattened`` on the referencing member. Items go directly under ``parent``."""
     for item in value:
         import capo_s3.types.object_attributes
 
-        capo_s3.types.object_attributes.serialize_xml(item, parent, tag)
+        capo_s3.types.object_attributes._serialize_xml(item, parent, tag)

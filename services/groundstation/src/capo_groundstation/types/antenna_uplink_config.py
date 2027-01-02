@@ -23,26 +23,26 @@ class AntennaUplinkConfig(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AntennaUplinkConfig) -> dict:
+def _serialize_json(value: AntennaUplinkConfig) -> dict:
     out: dict = {}
     if "transmit_disabled" in value:
         out["transmitDisabled"] = value["transmit_disabled"]
     import capo_groundstation.types.uplink_spectrum_config
 
     out["spectrumConfig"] = (
-        capo_groundstation.types.uplink_spectrum_config.serialize_json(
+        capo_groundstation.types.uplink_spectrum_config._serialize_json(
             value["spectrum_config"]
         )
     )
     import capo_groundstation.types.eirp
 
-    out["targetEirp"] = capo_groundstation.types.eirp.serialize_json(
+    out["targetEirp"] = capo_groundstation.types.eirp._serialize_json(
         value["target_eirp"]
     )
     return out
 
 
-def deserialize_json(data: dict) -> AntennaUplinkConfig:
+def _deserialize_json(data: dict) -> AntennaUplinkConfig:
     out: AntennaUplinkConfig = {}  # type: ignore[typeddict-item]
     if data.get("transmitDisabled") is not None:
         out["transmit_disabled"] = data["transmitDisabled"]
@@ -50,7 +50,7 @@ def deserialize_json(data: dict) -> AntennaUplinkConfig:
         import capo_groundstation.types.uplink_spectrum_config
 
         out["spectrum_config"] = (
-            capo_groundstation.types.uplink_spectrum_config.deserialize_json(
+            capo_groundstation.types.uplink_spectrum_config._deserialize_json(
                 data["spectrumConfig"]
             )
         )
@@ -59,7 +59,7 @@ def deserialize_json(data: dict) -> AntennaUplinkConfig:
     if data.get("targetEirp") is not None:
         import capo_groundstation.types.eirp
 
-        out["target_eirp"] = capo_groundstation.types.eirp.deserialize_json(
+        out["target_eirp"] = capo_groundstation.types.eirp._deserialize_json(
             data["targetEirp"]
         )
     else:

@@ -11,5 +11,5 @@ ReplicationConfigurationTemplateIDs: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ReplicationConfigurationTemplateIDs) -> list:
+def _serialize_json(value: ReplicationConfigurationTemplateIDs) -> list:
     return list(value)

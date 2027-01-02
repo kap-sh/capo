@@ -11,9 +11,9 @@ PowerDrawKva: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: PowerDrawKva) -> str:
+def _serialize_json(value: PowerDrawKva) -> str:
     return value
 
 
-def deserialize_json(data: str) -> PowerDrawKva:
+def _deserialize_json(data: str) -> PowerDrawKva:
     return cast(PowerDrawKva, data)

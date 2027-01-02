@@ -21,13 +21,13 @@ class AdminScopeInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AdminScopeInput) -> dict:
+def _serialize_json(value: AdminScopeInput) -> dict:
     out: dict = {}
     if "scope_filter" in value:
         import capo_network_security_manager.types.admin_scope_filter_input
 
         out["scopeFilter"] = (
-            capo_network_security_manager.types.admin_scope_filter_input.serialize_json(
+            capo_network_security_manager.types.admin_scope_filter_input._serialize_json(
                 value["scope_filter"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: AdminScopeInput) -> dict:
         import capo_network_security_manager.types.admin_firewall_type_scope
 
         out["firewallTypeScope"] = (
-            capo_network_security_manager.types.admin_firewall_type_scope.serialize_json(
+            capo_network_security_manager.types.admin_firewall_type_scope._serialize_json(
                 value["firewall_type_scope"]
             )
         )

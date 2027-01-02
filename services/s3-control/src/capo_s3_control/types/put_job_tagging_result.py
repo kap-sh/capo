@@ -10,6 +10,6 @@ class PutJobTaggingResult(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> PutJobTaggingResult:
+def _deserialize_xml(el: Element) -> PutJobTaggingResult:
     out: PutJobTaggingResult = {}  # type: ignore[typeddict-item]
     return out

@@ -49,7 +49,7 @@ class UpdateApplicationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
     out: dict = {}
     out["ApplicationName"] = value["application_name"]
     if "current_application_version_id" in value:
@@ -58,7 +58,7 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
         import capo_kinesis_analytics_v2.types.application_configuration_update
 
         out["ApplicationConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.application_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.application_configuration_update._serialize_aws_json_1_1(
                 value["application_configuration_update"]
             )
         )
@@ -68,7 +68,7 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
         import capo_kinesis_analytics_v2.types.run_configuration_update
 
         out["RunConfigurationUpdate"] = (
-            capo_kinesis_analytics_v2.types.run_configuration_update.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.run_configuration_update._serialize_aws_json_1_1(
                 value["run_configuration_update"]
             )
         )
@@ -76,7 +76,7 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
         import capo_kinesis_analytics_v2.types.cloud_watch_logging_option_updates
 
         out["CloudWatchLoggingOptionUpdates"] = (
-            capo_kinesis_analytics_v2.types.cloud_watch_logging_option_updates.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.cloud_watch_logging_option_updates._serialize_aws_json_1_1(
                 value["cloud_watch_logging_option_updates"]
             )
         )
@@ -86,7 +86,7 @@ def serialize_aws_json_1_1(value: UpdateApplicationRequest) -> dict:
         import capo_kinesis_analytics_v2.types.runtime_environment
 
         out["RuntimeEnvironmentUpdate"] = (
-            capo_kinesis_analytics_v2.types.runtime_environment.serialize_aws_json_1_1(
+            capo_kinesis_analytics_v2.types.runtime_environment._serialize_aws_json_1_1(
                 value["runtime_environment_update"]
             )
         )

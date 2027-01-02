@@ -11,19 +11,19 @@ SpotPriceHistoryList: TypeAlias = list["capo_ec2.types.spot_price.SpotPrice"]
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> SpotPriceHistoryList:
+def _deserialize_ec2_query(el: Element) -> SpotPriceHistoryList:
     import capo_ec2.types.spot_price
 
     out: SpotPriceHistoryList = []
     for child in el.findall("item"):
-        out.append(capo_ec2.types.spot_price.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.spot_price._deserialize_ec2_query(child))
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> SpotPriceHistoryList:
+def _deserialize_ec2_query_flat(parent: Element, tag: str) -> SpotPriceHistoryList:
     import capo_ec2.types.spot_price
 
     out: SpotPriceHistoryList = []
     for child in parent.findall(tag):
-        out.append(capo_ec2.types.spot_price.deserialize_ec2_query(child))
+        out.append(capo_ec2.types.spot_price._deserialize_ec2_query(child))
     return out

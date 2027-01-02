@@ -37,17 +37,17 @@ class IngestDataInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: IngestDataInput) -> dict:
+def _serialize_json(value: IngestDataInput) -> dict:
     out: dict = {}
     import capo_bedrock_agentcore.types.content_source
 
-    out["source"] = capo_bedrock_agentcore.types.content_source.serialize_json(
+    out["source"] = capo_bedrock_agentcore.types.content_source._serialize_json(
         value["source"]
     )
     import capo_bedrock_agentcore.types._prelude.timestamp
 
     out["contentTimestamp"] = (
-        capo_bedrock_agentcore.types._prelude.timestamp.serialize_json(
+        capo_bedrock_agentcore.types._prelude.timestamp._serialize_json(
             value["content_timestamp"]
         )
     )
@@ -58,14 +58,14 @@ def serialize_json(value: IngestDataInput) -> dict:
         import capo_bedrock_agentcore.types.extraction_config
 
         out["extractionConfig"] = (
-            capo_bedrock_agentcore.types.extraction_config.serialize_json(
+            capo_bedrock_agentcore.types.extraction_config._serialize_json(
                 value["extraction_config"]
             )
         )
     if "metadata" in value:
         import capo_bedrock_agentcore.types.metadata_map
 
-        out["metadata"] = capo_bedrock_agentcore.types.metadata_map.serialize_json(
+        out["metadata"] = capo_bedrock_agentcore.types.metadata_map._serialize_json(
             value["metadata"]
         )
     if "client_token" in value:
@@ -73,12 +73,12 @@ def serialize_json(value: IngestDataInput) -> dict:
     return out
 
 
-def redact_sensitive(value: IngestDataInput) -> dict[str, Any]:
+def _redact_sensitive(value: IngestDataInput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "source" in value:
         import capo_bedrock_agentcore.types.content_source
 
-        out["source"] = capo_bedrock_agentcore.types.content_source.redact_sensitive(
+        out["source"] = capo_bedrock_agentcore.types.content_source._redact_sensitive(
             value["source"]
         )
     return out

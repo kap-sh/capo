@@ -13,23 +13,25 @@ ApplicationStatusDetailSet: TypeAlias = list[
 
 
 # --- ec2Query ser/de ---
-def deserialize_ec2_query(el: Element) -> ApplicationStatusDetailSet:
+def _deserialize_ec2_query(el: Element) -> ApplicationStatusDetailSet:
     import capo_ec2.types.application_status_detail
 
     out: ApplicationStatusDetailSet = []
     for child in el.findall("item"):
         out.append(
-            capo_ec2.types.application_status_detail.deserialize_ec2_query(child)
+            capo_ec2.types.application_status_detail._deserialize_ec2_query(child)
         )
     return out
 
 
-def deserialize_ec2_query_flat(parent: Element, tag: str) -> ApplicationStatusDetailSet:
+def _deserialize_ec2_query_flat(
+    parent: Element, tag: str
+) -> ApplicationStatusDetailSet:
     import capo_ec2.types.application_status_detail
 
     out: ApplicationStatusDetailSet = []
     for child in parent.findall(tag):
         out.append(
-            capo_ec2.types.application_status_detail.deserialize_ec2_query(child)
+            capo_ec2.types.application_status_detail._deserialize_ec2_query(child)
         )
     return out

@@ -13,19 +13,19 @@ RealtimeLogConfigList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> RealtimeLogConfigList:
+def _deserialize_xml(el: Element) -> RealtimeLogConfigList:
     import capo_cloudfront.types.realtime_log_config
 
     out: RealtimeLogConfigList = []
     for child in el.findall("member"):
-        out.append(capo_cloudfront.types.realtime_log_config.deserialize_xml(child))
+        out.append(capo_cloudfront.types.realtime_log_config._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> RealtimeLogConfigList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> RealtimeLogConfigList:
     import capo_cloudfront.types.realtime_log_config
 
     out: RealtimeLogConfigList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.realtime_log_config.deserialize_xml(child))
+        out.append(capo_cloudfront.types.realtime_log_config._deserialize_xml(child))
     return out

@@ -22,14 +22,14 @@ class ReservedNodeConfigurationOption(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ReservedNodeConfigurationOption:
+def _deserialize_query(el: Element) -> ReservedNodeConfigurationOption:
     out: ReservedNodeConfigurationOption = {}  # type: ignore[typeddict-item]
     child_source_reserved_node = el.find("SourceReservedNode")
     if child_source_reserved_node is not None:
         import capo_redshift.types.reserved_node
 
         out["source_reserved_node"] = (
-            capo_redshift.types.reserved_node.deserialize_query(
+            capo_redshift.types.reserved_node._deserialize_query(
                 child_source_reserved_node
             )
         )
@@ -43,7 +43,7 @@ def deserialize_query(el: Element) -> ReservedNodeConfigurationOption:
         import capo_redshift.types.reserved_node_offering
 
         out["target_reserved_node_offering"] = (
-            capo_redshift.types.reserved_node_offering.deserialize_query(
+            capo_redshift.types.reserved_node_offering._deserialize_query(
                 child_target_reserved_node_offering
             )
         )

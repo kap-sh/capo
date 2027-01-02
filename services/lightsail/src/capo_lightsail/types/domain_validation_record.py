@@ -27,7 +27,7 @@ class DomainValidationRecord(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> DomainValidationRecord:
+def _deserialize_aws_json_1_1(data: dict) -> DomainValidationRecord:
     out: DomainValidationRecord = {}  # type: ignore[typeddict-item]
     if data.get("domainName") is not None:
         out["domain_name"] = data["domainName"]
@@ -35,7 +35,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidationRecord:
         import capo_lightsail.types.resource_record
 
         out["resource_record"] = (
-            capo_lightsail.types.resource_record.deserialize_aws_json_1_1(
+            capo_lightsail.types.resource_record._deserialize_aws_json_1_1(
                 data["resourceRecord"]
             )
         )
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidationRecord:
         import capo_lightsail.types.dns_record_creation_state
 
         out["dns_record_creation_state"] = (
-            capo_lightsail.types.dns_record_creation_state.deserialize_aws_json_1_1(
+            capo_lightsail.types.dns_record_creation_state._deserialize_aws_json_1_1(
                 data["dnsRecordCreationState"]
             )
         )
@@ -51,7 +51,7 @@ def deserialize_aws_json_1_1(data: dict) -> DomainValidationRecord:
         import capo_lightsail.types.certificate_domain_validation_status
 
         out["validation_status"] = (
-            capo_lightsail.types.certificate_domain_validation_status.deserialize_aws_json_1_1(
+            capo_lightsail.types.certificate_domain_validation_status._deserialize_aws_json_1_1(
                 data["validationStatus"]
             )
         )

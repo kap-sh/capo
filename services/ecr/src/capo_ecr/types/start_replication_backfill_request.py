@@ -17,13 +17,13 @@ class StartReplicationBackfillRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: StartReplicationBackfillRequest) -> dict:
+def _serialize_aws_json_1_1(value: StartReplicationBackfillRequest) -> dict:
     out: dict = {}
     if "registry_id" in value:
         out["registryId"] = value["registry_id"]
     import capo_ecr.types.replication_destination
 
-    out["destination"] = capo_ecr.types.replication_destination.serialize_aws_json_1_1(
+    out["destination"] = capo_ecr.types.replication_destination._serialize_aws_json_1_1(
         value["destination"]
     )
     return out

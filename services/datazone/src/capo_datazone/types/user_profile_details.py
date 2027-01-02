@@ -26,12 +26,12 @@ UserProfileDetails: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> UserProfileDetails:
+def _deserialize_json(data: dict) -> UserProfileDetails:
     if data.get("iam") is not None:
         import capo_datazone.types.iam_user_profile_details
 
         return {
-            "iam": capo_datazone.types.iam_user_profile_details.deserialize_json(
+            "iam": capo_datazone.types.iam_user_profile_details._deserialize_json(
                 data["iam"]
             )
         }
@@ -39,7 +39,7 @@ def deserialize_json(data: dict) -> UserProfileDetails:
         import capo_datazone.types.sso_user_profile_details
 
         return {
-            "sso": capo_datazone.types.sso_user_profile_details.deserialize_json(
+            "sso": capo_datazone.types.sso_user_profile_details._deserialize_json(
                 data["sso"]
             )
         }
@@ -52,12 +52,12 @@ def deserialize_json(data: dict) -> UserProfileDetails:
         raise DeserializationError("UserProfileDetails: no recognized variant key")
 
 
-def redact_sensitive(value: UserProfileDetails) -> dict[str, Any]:
+def _redact_sensitive(value: UserProfileDetails) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "sso" in value:
         import capo_datazone.types.sso_user_profile_details
 
-        out["sso"] = capo_datazone.types.sso_user_profile_details.redact_sensitive(
+        out["sso"] = capo_datazone.types.sso_user_profile_details._redact_sensitive(
             value["sso"]
         )
     return out

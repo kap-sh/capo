@@ -11,18 +11,18 @@ EcsInferenceAcceleratorOverrideList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EcsInferenceAcceleratorOverrideList) -> list:
+def _serialize_json(value: EcsInferenceAcceleratorOverrideList) -> list:
     import capo_pipes.types.ecs_inference_accelerator_override
 
     out: list = []
     for item in value:
         out.append(
-            capo_pipes.types.ecs_inference_accelerator_override.serialize_json(item)
+            capo_pipes.types.ecs_inference_accelerator_override._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> EcsInferenceAcceleratorOverrideList:
+def _deserialize_json(data: list) -> EcsInferenceAcceleratorOverrideList:
     import capo_pipes.types.ecs_inference_accelerator_override
 
     out: EcsInferenceAcceleratorOverrideList = []
@@ -30,6 +30,6 @@ def deserialize_json(data: list) -> EcsInferenceAcceleratorOverrideList:
         if item is None:
             continue
         out.append(
-            capo_pipes.types.ecs_inference_accelerator_override.deserialize_json(item)
+            capo_pipes.types.ecs_inference_accelerator_override._deserialize_json(item)
         )
     return out

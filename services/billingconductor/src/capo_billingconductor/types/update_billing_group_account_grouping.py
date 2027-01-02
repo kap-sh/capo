@@ -18,7 +18,7 @@ class UpdateBillingGroupAccountGrouping(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateBillingGroupAccountGrouping) -> dict:
+def _serialize_json(value: UpdateBillingGroupAccountGrouping) -> dict:
     out: dict = {}
     if "auto_associate" in value:
         out["AutoAssociate"] = value["auto_associate"]
@@ -27,7 +27,7 @@ def serialize_json(value: UpdateBillingGroupAccountGrouping) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> UpdateBillingGroupAccountGrouping:
+def _deserialize_json(data: dict) -> UpdateBillingGroupAccountGrouping:
     out: UpdateBillingGroupAccountGrouping = {}  # type: ignore[typeddict-item]
     if data.get("AutoAssociate") is not None:
         out["auto_associate"] = data["AutoAssociate"]

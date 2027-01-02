@@ -21,7 +21,7 @@ class ConnectorOperationStep(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ConnectorOperationStep:
+def _deserialize_json(data: dict) -> ConnectorOperationStep:
     out: ConnectorOperationStep = {}  # type: ignore[typeddict-item]
     if data.get("stepType") is not None:
         out["step_type"] = data["stepType"]

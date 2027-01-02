@@ -29,19 +29,21 @@ class EncryptionConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
+def _serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
     out: dict = {}
     if "s3_encryption" in value:
         import capo_glue.types.s3_encryption_list
 
-        out["S3Encryption"] = capo_glue.types.s3_encryption_list.serialize_aws_json_1_1(
-            value["s3_encryption"]
+        out["S3Encryption"] = (
+            capo_glue.types.s3_encryption_list._serialize_aws_json_1_1(
+                value["s3_encryption"]
+            )
         )
     if "cloud_watch_encryption" in value:
         import capo_glue.types.cloud_watch_encryption
 
         out["CloudWatchEncryption"] = (
-            capo_glue.types.cloud_watch_encryption.serialize_aws_json_1_1(
+            capo_glue.types.cloud_watch_encryption._serialize_aws_json_1_1(
                 value["cloud_watch_encryption"]
             )
         )
@@ -49,7 +51,7 @@ def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
         import capo_glue.types.job_bookmarks_encryption
 
         out["JobBookmarksEncryption"] = (
-            capo_glue.types.job_bookmarks_encryption.serialize_aws_json_1_1(
+            capo_glue.types.job_bookmarks_encryption._serialize_aws_json_1_1(
                 value["job_bookmarks_encryption"]
             )
         )
@@ -57,20 +59,20 @@ def serialize_aws_json_1_1(value: EncryptionConfiguration) -> dict:
         import capo_glue.types.data_quality_encryption
 
         out["DataQualityEncryption"] = (
-            capo_glue.types.data_quality_encryption.serialize_aws_json_1_1(
+            capo_glue.types.data_quality_encryption._serialize_aws_json_1_1(
                 value["data_quality_encryption"]
             )
         )
     return out
 
 
-def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
+def _deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
     out: EncryptionConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3Encryption") is not None:
         import capo_glue.types.s3_encryption_list
 
         out["s3_encryption"] = (
-            capo_glue.types.s3_encryption_list.deserialize_aws_json_1_1(
+            capo_glue.types.s3_encryption_list._deserialize_aws_json_1_1(
                 data["S3Encryption"]
             )
         )
@@ -78,7 +80,7 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
         import capo_glue.types.cloud_watch_encryption
 
         out["cloud_watch_encryption"] = (
-            capo_glue.types.cloud_watch_encryption.deserialize_aws_json_1_1(
+            capo_glue.types.cloud_watch_encryption._deserialize_aws_json_1_1(
                 data["CloudWatchEncryption"]
             )
         )
@@ -86,7 +88,7 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
         import capo_glue.types.job_bookmarks_encryption
 
         out["job_bookmarks_encryption"] = (
-            capo_glue.types.job_bookmarks_encryption.deserialize_aws_json_1_1(
+            capo_glue.types.job_bookmarks_encryption._deserialize_aws_json_1_1(
                 data["JobBookmarksEncryption"]
             )
         )
@@ -94,7 +96,7 @@ def deserialize_aws_json_1_1(data: dict) -> EncryptionConfiguration:
         import capo_glue.types.data_quality_encryption
 
         out["data_quality_encryption"] = (
-            capo_glue.types.data_quality_encryption.deserialize_aws_json_1_1(
+            capo_glue.types.data_quality_encryption._deserialize_aws_json_1_1(
                 data["DataQualityEncryption"]
             )
         )

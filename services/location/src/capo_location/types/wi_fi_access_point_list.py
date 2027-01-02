@@ -11,10 +11,10 @@ WiFiAccessPointList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: WiFiAccessPointList) -> list:
+def _serialize_json(value: WiFiAccessPointList) -> list:
     import capo_location.types.wi_fi_access_point
 
     out: list = []
     for item in value:
-        out.append(capo_location.types.wi_fi_access_point.serialize_json(item))
+        out.append(capo_location.types.wi_fi_access_point._serialize_json(item))
     return out

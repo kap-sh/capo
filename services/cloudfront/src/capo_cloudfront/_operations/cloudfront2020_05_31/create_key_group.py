@@ -48,19 +48,19 @@ def handle_error(response: zapros.Response) -> Never:
         error_el = Element("Error")
     match code:
         case "InvalidArgument":
-            raise capo_cloudfront.errors.invalid_argument.InvalidArgument.from_xml(
+            raise capo_cloudfront.errors.invalid_argument.InvalidArgument._from_xml(
                 error_el, message, response=response
             )
         case "KeyGroupAlreadyExists":
-            raise capo_cloudfront.errors.key_group_already_exists.KeyGroupAlreadyExists.from_xml(
+            raise capo_cloudfront.errors.key_group_already_exists.KeyGroupAlreadyExists._from_xml(
                 error_el, message, response=response
             )
         case "TooManyKeyGroups":
-            raise capo_cloudfront.errors.too_many_key_groups.TooManyKeyGroups.from_xml(
+            raise capo_cloudfront.errors.too_many_key_groups.TooManyKeyGroups._from_xml(
                 error_el, message, response=response
             )
         case "TooManyPublicKeysInKeyGroup":
-            raise capo_cloudfront.errors.too_many_public_keys_in_key_group.TooManyPublicKeysInKeyGroup.from_xml(
+            raise capo_cloudfront.errors.too_many_public_keys_in_key_group.TooManyPublicKeysInKeyGroup._from_xml(
                 error_el, message, response=response
             )
         case _:
@@ -73,7 +73,7 @@ def handle_response(
     payload = response.read()
     out: capo_cloudfront.types.create_key_group_result.CreateKeyGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["key_group"] = capo_cloudfront.types.key_group.deserialize_xml(
+        out["key_group"] = capo_cloudfront.types.key_group._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -89,7 +89,7 @@ async def async_handle_response(
     payload = await response.aread()
     out: capo_cloudfront.types.create_key_group_result.CreateKeyGroupResult = {}  # type: ignore[typeddict-item]
     if payload:
-        out["key_group"] = capo_cloudfront.types.key_group.deserialize_xml(
+        out["key_group"] = capo_cloudfront.types.key_group._deserialize_xml(
             fromstring(payload)
         )
     if "Location" in response.headers:
@@ -143,7 +143,7 @@ def build_request(
     params: list[tuple[str, str]] = []
     headers: dict[str, str] = {k: ", ".join(v) for k, v in endpoint.headers.items()}
     payload_root = Element("_")
-    capo_cloudfront.types.key_group_config.serialize_xml(
+    capo_cloudfront.types.key_group_config._serialize_xml(
         input_["key_group_config"], payload_root, "KeyGroupConfig"
     )
     body: bytes | None = tostring(payload_root[0])

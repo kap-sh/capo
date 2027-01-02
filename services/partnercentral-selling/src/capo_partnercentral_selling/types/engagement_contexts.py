@@ -11,20 +11,20 @@ EngagementContexts: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: EngagementContexts) -> list:
+def _serialize_aws_json_1_0(value: EngagementContexts) -> list:
     import capo_partnercentral_selling.types.engagement_context_details
 
     out: list = []
     for item in value:
         out.append(
-            capo_partnercentral_selling.types.engagement_context_details.serialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_details._serialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def deserialize_aws_json_1_0(data: list) -> EngagementContexts:
+def _deserialize_aws_json_1_0(data: list) -> EngagementContexts:
     import capo_partnercentral_selling.types.engagement_context_details
 
     out: EngagementContexts = []
@@ -32,18 +32,18 @@ def deserialize_aws_json_1_0(data: list) -> EngagementContexts:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_selling.types.engagement_context_details.deserialize_aws_json_1_0(
+            capo_partnercentral_selling.types.engagement_context_details._deserialize_aws_json_1_0(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: EngagementContexts) -> list[Any]:
+def _redact_sensitive(value: EngagementContexts) -> list[Any]:
     import capo_partnercentral_selling.types.engagement_context_details
 
     return [
-        capo_partnercentral_selling.types.engagement_context_details.redact_sensitive(
+        capo_partnercentral_selling.types.engagement_context_details._redact_sensitive(
             item
         )
         for item in value

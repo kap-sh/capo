@@ -14,7 +14,7 @@ class DeleteReplicationTaskMessage(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteReplicationTaskMessage) -> dict:
+def _serialize_aws_json_1_1(value: DeleteReplicationTaskMessage) -> dict:
     out: dict = {}
     out["ReplicationTaskArn"] = value["replication_task_arn"]
     return out

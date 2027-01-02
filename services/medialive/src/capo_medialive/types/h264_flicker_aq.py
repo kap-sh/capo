@@ -10,9 +10,9 @@ H264FlickerAq: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: H264FlickerAq) -> str:
+def _serialize_json(value: H264FlickerAq) -> str:
     return value
 
 
-def deserialize_json(data: str) -> H264FlickerAq:
+def _deserialize_json(data: str) -> H264FlickerAq:
     return cast(H264FlickerAq, data)

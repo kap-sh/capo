@@ -23,7 +23,7 @@ EvaluatorModelConfig: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluatorModelConfig) -> dict:
+def _serialize_json(value: EvaluatorModelConfig) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"EvaluatorModelConfig: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -32,7 +32,7 @@ def serialize_json(value: EvaluatorModelConfig) -> dict:
         import capo_bedrock.types.bedrock_evaluator_models
 
         return {
-            "bedrockEvaluatorModels": capo_bedrock.types.bedrock_evaluator_models.serialize_json(
+            "bedrockEvaluatorModels": capo_bedrock.types.bedrock_evaluator_models._serialize_json(
                 value["bedrockEvaluatorModels"]
             )
         }
@@ -40,12 +40,12 @@ def serialize_json(value: EvaluatorModelConfig) -> dict:
         raise SerializationError("EvaluatorModelConfig: no variant present")
 
 
-def deserialize_json(data: dict) -> EvaluatorModelConfig:
+def _deserialize_json(data: dict) -> EvaluatorModelConfig:
     if data.get("bedrockEvaluatorModels") is not None:
         import capo_bedrock.types.bedrock_evaluator_models
 
         return {
-            "bedrockEvaluatorModels": capo_bedrock.types.bedrock_evaluator_models.deserialize_json(
+            "bedrockEvaluatorModels": capo_bedrock.types.bedrock_evaluator_models._deserialize_json(
                 data["bedrockEvaluatorModels"]
             )
         }

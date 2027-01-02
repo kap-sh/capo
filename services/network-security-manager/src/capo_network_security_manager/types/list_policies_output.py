@@ -19,7 +19,7 @@ class ListPoliciesOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> ListPoliciesOutput:
+def _deserialize_json(data: dict) -> ListPoliciesOutput:
     out: ListPoliciesOutput = {}  # type: ignore[typeddict-item]
     if data.get("nextToken") is not None:
         out["next_token"] = data["nextToken"]
@@ -27,7 +27,7 @@ def deserialize_json(data: dict) -> ListPoliciesOutput:
         import capo_network_security_manager.types.policy_summary_list
 
         out["policies"] = (
-            capo_network_security_manager.types.policy_summary_list.deserialize_json(
+            capo_network_security_manager.types.policy_summary_list._deserialize_json(
                 data["policies"]
             )
         )

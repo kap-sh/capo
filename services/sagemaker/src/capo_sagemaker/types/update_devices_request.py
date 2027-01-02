@@ -17,14 +17,14 @@ class UpdateDevicesRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: UpdateDevicesRequest) -> dict:
+def _serialize_aws_json_1_1(value: UpdateDevicesRequest) -> dict:
     out: dict = {}
     if "device_fleet_name" in value:
         out["DeviceFleetName"] = value["device_fleet_name"]
     if "devices" in value:
         import capo_sagemaker.types.devices
 
-        out["Devices"] = capo_sagemaker.types.devices.serialize_aws_json_1_1(
+        out["Devices"] = capo_sagemaker.types.devices._serialize_aws_json_1_1(
             value["devices"]
         )
     return out

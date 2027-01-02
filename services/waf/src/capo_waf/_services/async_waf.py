@@ -297,7 +297,7 @@ class AsyncWAFClient:
             }
         )
 
-    def operation_options(
+    def _operation_options(
         self,
         config_overrides: Optional[AsyncWAFClientConfig] = None,
         operation_logging: OperationLogging | None = None,
@@ -372,7 +372,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateByteMatchSet")
         )
         input_: capo_waf.types.create_byte_match_set_request.CreateByteMatchSetRequest = {
@@ -426,7 +426,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateGeoMatchSet")
         )
         input_: capo_waf.types.create_geo_match_set_request.CreateGeoMatchSetRequest = {
@@ -486,7 +486,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateIPSet")
         )
         input_: capo_waf.types.create_ip_set_request.CreateIPSetRequest = {
@@ -550,7 +550,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRateBasedRule")
         )
         input_: capo_waf.types.create_rate_based_rule_request.CreateRateBasedRuleRequest = {
@@ -607,7 +607,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegexMatchSet")
         )
         input_: capo_waf.types.create_regex_match_set_request.CreateRegexMatchSetRequest = {
@@ -661,7 +661,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRegexPatternSet")
         )
         input_: capo_waf.types.create_regex_pattern_set_request.CreateRegexPatternSetRequest = {
@@ -727,7 +727,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRule")
         )
         input_: capo_waf.types.create_rule_request.CreateRuleRequest = {
@@ -789,7 +789,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateRuleGroup")
         )
         input_: capo_waf.types.create_rule_group_request.CreateRuleGroupRequest = {
@@ -852,7 +852,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSizeConstraintSet")
         )
         input_: capo_waf.types.create_size_constraint_set_request.CreateSizeConstraintSetRequest = {
@@ -912,7 +912,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateSqlInjectionMatchSet")
         )
         input_: capo_waf.types.create_sql_injection_match_set_request.CreateSqlInjectionMatchSetRequest = {
@@ -981,7 +981,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebACL")
         )
         input_: capo_waf.types.create_web_acl_request.CreateWebACLRequest = {
@@ -1040,7 +1040,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateWebACLMigrationStack")
         )
         input_: capo_waf.types.create_web_acl_migration_stack_request.CreateWebACLMigrationStackRequest = {
@@ -1101,7 +1101,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("CreateXssMatchSet")
         )
         input_: capo_waf.types.create_xss_match_set_request.CreateXssMatchSetRequest = {
@@ -1161,7 +1161,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteByteMatchSet")
         )
         input_: capo_waf.types.delete_byte_match_set_request.DeleteByteMatchSetRequest = {
@@ -1215,7 +1215,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteGeoMatchSet")
         )
         input_: capo_waf.types.delete_geo_match_set_request.DeleteGeoMatchSetRequest = {
@@ -1275,7 +1275,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteIPSet")
         )
         input_: capo_waf.types.delete_ip_set_request.DeleteIPSetRequest = {
@@ -1324,7 +1324,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteLoggingConfiguration")
         )
         input_: capo_waf.types.delete_logging_configuration_request.DeleteLoggingConfigurationRequest = {
@@ -1372,7 +1372,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeletePermissionPolicy")
         )
         input_: capo_waf.types.delete_permission_policy_request.DeletePermissionPolicyRequest = {
@@ -1427,7 +1427,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRateBasedRule")
         )
         input_: capo_waf.types.delete_rate_based_rule_request.DeleteRateBasedRuleRequest = {
@@ -1481,7 +1481,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegexMatchSet")
         )
         input_: capo_waf.types.delete_regex_match_set_request.DeleteRegexMatchSetRequest = {
@@ -1537,7 +1537,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRegexPatternSet")
         )
         input_: capo_waf.types.delete_regex_pattern_set_request.DeleteRegexPatternSetRequest = {
@@ -1599,7 +1599,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRule")
         )
         input_: capo_waf.types.delete_rule_request.DeleteRuleRequest = {
@@ -1655,7 +1655,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteRuleGroup")
         )
         input_: capo_waf.types.delete_rule_group_request.DeleteRuleGroupRequest = {
@@ -1715,7 +1715,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSizeConstraintSet")
         )
         input_: capo_waf.types.delete_size_constraint_set_request.DeleteSizeConstraintSetRequest = {
@@ -1775,7 +1775,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteSqlInjectionMatchSet")
         )
         input_: capo_waf.types.delete_sql_injection_match_set_request.DeleteSqlInjectionMatchSetRequest = {
@@ -1837,7 +1837,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteWebACL")
         )
         input_: capo_waf.types.delete_web_acl_request.DeleteWebACLRequest = {
@@ -1897,7 +1897,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("DeleteXssMatchSet")
         )
         input_: capo_waf.types.delete_xss_match_set_request.DeleteXssMatchSetRequest = {
@@ -1952,7 +1952,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetByteMatchSet")
         )
         input_: capo_waf.types.get_byte_match_set_request.GetByteMatchSetRequest = {
@@ -1998,7 +1998,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChangeToken")
         )
         input_: capo_waf.types.get_change_token_request.GetChangeTokenRequest = {}
@@ -2049,7 +2049,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetChangeTokenStatus")
         )
         input_: capo_waf.types.get_change_token_status_request.GetChangeTokenStatusRequest = {
@@ -2097,7 +2097,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetGeoMatchSet")
         )
         input_: capo_waf.types.get_geo_match_set_request.GetGeoMatchSetRequest = {
@@ -2151,7 +2151,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetIPSet")
         )
         input_: capo_waf.types.get_ip_set_request.GetIPSetRequest = {
@@ -2198,7 +2198,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetLoggingConfiguration")
         )
         input_: capo_waf.types.get_logging_configuration_request.GetLoggingConfigurationRequest = {
@@ -2245,7 +2245,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetPermissionPolicy")
         )
         input_: capo_waf.types.get_permission_policy_request.GetPermissionPolicyRequest = {
@@ -2293,7 +2293,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRateBasedRule")
         )
         input_: capo_waf.types.get_rate_based_rule_request.GetRateBasedRuleRequest = {
@@ -2344,7 +2344,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRateBasedRuleManagedKeys")
         )
         input_: capo_waf.types.get_rate_based_rule_managed_keys_request.GetRateBasedRuleManagedKeysRequest = {
@@ -2394,7 +2394,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegexMatchSet")
         )
         input_: capo_waf.types.get_regex_match_set_request.GetRegexMatchSetRequest = {
@@ -2442,7 +2442,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRegexPatternSet")
         )
         input_: capo_waf.types.get_regex_pattern_set_request.GetRegexPatternSetRequest = {
@@ -2494,7 +2494,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRule")
         )
         input_: capo_waf.types.get_rule_request.GetRuleRequest = {"rule_id": rule_id}
@@ -2539,7 +2539,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetRuleGroup")
         )
         input_: capo_waf.types.get_rule_group_request.GetRuleGroupRequest = {
@@ -2592,7 +2592,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSampledRequests")
         )
         input_: capo_waf.types.get_sampled_requests_request.GetSampledRequestsRequest = {
@@ -2649,7 +2649,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSizeConstraintSet")
         )
         input_: capo_waf.types.get_size_constraint_set_request.GetSizeConstraintSetRequest = {
@@ -2703,7 +2703,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetSqlInjectionMatchSet")
         )
         input_: capo_waf.types.get_sql_injection_match_set_request.GetSqlInjectionMatchSetRequest = {
@@ -2757,7 +2757,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetWebACL")
         )
         input_: capo_waf.types.get_web_acl_request.GetWebACLRequest = {
@@ -2811,7 +2811,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("GetXssMatchSet")
         )
         input_: capo_waf.types.get_xss_match_set_request.GetXssMatchSetRequest = {
@@ -2863,7 +2863,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListActivatedRulesInRuleGroup")
         )
         input_: capo_waf.types.list_activated_rules_in_rule_group_request.ListActivatedRulesInRuleGroupRequest = {}
@@ -2916,7 +2916,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListByteMatchSets")
         )
         input_: capo_waf.types.list_byte_match_sets_request.ListByteMatchSetsRequest = {}
@@ -2967,7 +2967,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListGeoMatchSets")
         )
         input_: capo_waf.types.list_geo_match_sets_request.ListGeoMatchSetsRequest = {}
@@ -3024,7 +3024,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListIPSets")
         )
         input_: capo_waf.types.list_ip_sets_request.ListIPSetsRequest = {}
@@ -3076,7 +3076,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListLoggingConfigurations")
         )
         input_: capo_waf.types.list_logging_configurations_request.ListLoggingConfigurationsRequest = {}
@@ -3127,7 +3127,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRateBasedRules")
         )
         input_: capo_waf.types.list_rate_based_rules_request.ListRateBasedRulesRequest = {}
@@ -3178,7 +3178,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegexMatchSets")
         )
         input_: capo_waf.types.list_regex_match_sets_request.ListRegexMatchSetsRequest = {}
@@ -3229,7 +3229,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRegexPatternSets")
         )
         input_: capo_waf.types.list_regex_pattern_sets_request.ListRegexPatternSetsRequest = {}
@@ -3279,7 +3279,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRuleGroups")
         )
         input_: capo_waf.types.list_rule_groups_request.ListRuleGroupsRequest = {}
@@ -3336,7 +3336,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListRules")
         )
         input_: capo_waf.types.list_rules_request.ListRulesRequest = {}
@@ -3393,7 +3393,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSizeConstraintSets")
         )
         input_: capo_waf.types.list_size_constraint_sets_request.ListSizeConstraintSetsRequest = {}
@@ -3450,7 +3450,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSqlInjectionMatchSets")
         )
         input_: capo_waf.types.list_sql_injection_match_sets_request.ListSqlInjectionMatchSetsRequest = {}
@@ -3501,7 +3501,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListSubscribedRuleGroups")
         )
         input_: capo_waf.types.list_subscribed_rule_groups_request.ListSubscribedRuleGroupsRequest = {}
@@ -3558,7 +3558,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListTagsForResource")
         )
         input_: capo_waf.types.list_tags_for_resource_request.ListTagsForResourceRequest = {
@@ -3617,7 +3617,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListWebACLs")
         )
         input_: capo_waf.types.list_web_ac_ls_request.ListWebACLsRequest = {}
@@ -3674,7 +3674,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("ListXssMatchSets")
         )
         input_: capo_waf.types.list_xss_match_sets_request.ListXssMatchSetsRequest = {}
@@ -3725,7 +3725,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutLoggingConfiguration")
         )
         input_: capo_waf.types.put_logging_configuration_request.PutLoggingConfigurationRequest = {
@@ -3776,7 +3776,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("PutPermissionPolicy")
         )
         input_: capo_waf.types.put_permission_policy_request.PutPermissionPolicyRequest = {
@@ -3831,7 +3831,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("TagResource")
         )
         input_: capo_waf.types.tag_resource_request.TagResourceRequest = {
@@ -3885,7 +3885,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UntagResource")
         )
         input_: capo_waf.types.untag_resource_request.UntagResourceRequest = {
@@ -3949,7 +3949,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateByteMatchSet")
         )
         input_: capo_waf.types.update_byte_match_set_request.UpdateByteMatchSetRequest = {
@@ -4009,7 +4009,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateGeoMatchSet")
         )
         input_: capo_waf.types.update_geo_match_set_request.UpdateGeoMatchSetRequest = {
@@ -4075,7 +4075,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateIPSet")
         )
         input_: capo_waf.types.update_ip_set_request.UpdateIPSetRequest = {
@@ -4137,7 +4137,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRateBasedRule")
         )
         input_: capo_waf.types.update_rate_based_rule_request.UpdateRateBasedRuleRequest = {
@@ -4197,7 +4197,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegexMatchSet")
         )
         input_: capo_waf.types.update_regex_match_set_request.UpdateRegexMatchSetRequest = {
@@ -4258,7 +4258,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRegexPatternSet")
         )
         input_: capo_waf.types.update_regex_pattern_set_request.UpdateRegexPatternSetRequest = {
@@ -4324,7 +4324,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRule")
         )
         input_: capo_waf.types.update_rule_request.UpdateRuleRequest = {
@@ -4382,7 +4382,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateRuleGroup")
         )
         input_: capo_waf.types.update_rule_group_request.UpdateRuleGroupRequest = {
@@ -4448,7 +4448,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSizeConstraintSet")
         )
         input_: capo_waf.types.update_size_constraint_set_request.UpdateSizeConstraintSetRequest = {
@@ -4513,7 +4513,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateSqlInjectionMatchSet")
         )
         input_: capo_waf.types.update_sql_injection_match_set_request.UpdateSqlInjectionMatchSetRequest = {
@@ -4582,7 +4582,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateWebACL")
         )
         input_: capo_waf.types.update_web_acl_request.UpdateWebACLRequest = {
@@ -4650,7 +4650,7 @@ class AsyncWAFClient:
             )
             return AsyncOperationResponse(output=output, response=http_response)
 
-        interceptors_, options_ = self.operation_options(
+        interceptors_, options_ = self._operation_options(
             config_overrides, OperationLogging("UpdateXssMatchSet")
         )
         input_: capo_waf.types.update_xss_match_set_request.UpdateXssMatchSetRequest = {

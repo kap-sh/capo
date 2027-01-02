@@ -28,28 +28,28 @@ class OriginGroup(TypedDict, closed=True):
 
 
 # --- restXml ser/de ---
-def serialize_xml(value: OriginGroup, parent: Element, tag: str) -> None:
+def _serialize_xml(value: OriginGroup, parent: Element, tag: str) -> None:
     el = SubElement(parent, tag)
     SubElement(el, "Id").text = str(value["id"])
     import capo_cloudfront.types.origin_group_failover_criteria
 
-    capo_cloudfront.types.origin_group_failover_criteria.serialize_xml(
+    capo_cloudfront.types.origin_group_failover_criteria._serialize_xml(
         value["failover_criteria"], el, "FailoverCriteria"
     )
     import capo_cloudfront.types.origin_group_members
 
-    capo_cloudfront.types.origin_group_members.serialize_xml(
+    capo_cloudfront.types.origin_group_members._serialize_xml(
         value["members"], el, "Members"
     )
     if "selection_criteria" in value:
         import capo_cloudfront.types.origin_group_selection_criteria
 
-        capo_cloudfront.types.origin_group_selection_criteria.serialize_xml(
+        capo_cloudfront.types.origin_group_selection_criteria._serialize_xml(
             value["selection_criteria"], el, "SelectionCriteria"
         )
 
 
-def deserialize_xml(el: Element) -> OriginGroup:
+def _deserialize_xml(el: Element) -> OriginGroup:
     out: OriginGroup = {}  # type: ignore[typeddict-item]
     child_id = el.find("Id")
     if child_id is not None:
@@ -61,7 +61,7 @@ def deserialize_xml(el: Element) -> OriginGroup:
         import capo_cloudfront.types.origin_group_failover_criteria
 
         out["failover_criteria"] = (
-            capo_cloudfront.types.origin_group_failover_criteria.deserialize_xml(
+            capo_cloudfront.types.origin_group_failover_criteria._deserialize_xml(
                 child_failover_criteria
             )
         )
@@ -71,7 +71,7 @@ def deserialize_xml(el: Element) -> OriginGroup:
     if child_members is not None:
         import capo_cloudfront.types.origin_group_members
 
-        out["members"] = capo_cloudfront.types.origin_group_members.deserialize_xml(
+        out["members"] = capo_cloudfront.types.origin_group_members._deserialize_xml(
             child_members
         )
     else:
@@ -81,7 +81,7 @@ def deserialize_xml(el: Element) -> OriginGroup:
         import capo_cloudfront.types.origin_group_selection_criteria
 
         out["selection_criteria"] = (
-            capo_cloudfront.types.origin_group_selection_criteria.deserialize_xml(
+            capo_cloudfront.types.origin_group_selection_criteria._deserialize_xml(
                 child_selection_criteria
             )
         )

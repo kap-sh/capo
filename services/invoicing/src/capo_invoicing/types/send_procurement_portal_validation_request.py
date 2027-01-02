@@ -19,7 +19,7 @@ class SendProcurementPortalValidationRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: SendProcurementPortalValidationRequest) -> dict:
+def _serialize_aws_json_1_0(value: SendProcurementPortalValidationRequest) -> dict:
     out: dict = {}
     out["ProcurementPortalPreferenceArn"] = value["procurement_portal_preference_arn"]
     if "client_token" in value:

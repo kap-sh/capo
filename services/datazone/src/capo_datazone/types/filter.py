@@ -21,7 +21,7 @@ class Filter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: Filter) -> dict:
+def _serialize_json(value: Filter) -> dict:
     out: dict = {}
     out["attribute"] = value["attribute"]
     out["value"] = value.get("value", "")
@@ -29,7 +29,7 @@ def serialize_json(value: Filter) -> dict:
         out["intValue"] = value["int_value"]
     import capo_datazone.types.filter_operator
 
-    out["operator"] = capo_datazone.types.filter_operator.serialize_json(
+    out["operator"] = capo_datazone.types.filter_operator._serialize_json(
         value.get("operator", "EQ")
     )
     return out

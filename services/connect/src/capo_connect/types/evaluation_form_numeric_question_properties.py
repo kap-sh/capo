@@ -26,7 +26,7 @@ class EvaluationFormNumericQuestionProperties(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EvaluationFormNumericQuestionProperties) -> dict:
+def _serialize_json(value: EvaluationFormNumericQuestionProperties) -> dict:
     out: dict = {}
     out["MinValue"] = value.get("min_value", 0)
     out["MaxValue"] = value.get("max_value", 0)
@@ -34,7 +34,7 @@ def serialize_json(value: EvaluationFormNumericQuestionProperties) -> dict:
         import capo_connect.types.evaluation_form_numeric_question_option_list
 
         out["Options"] = (
-            capo_connect.types.evaluation_form_numeric_question_option_list.serialize_json(
+            capo_connect.types.evaluation_form_numeric_question_option_list._serialize_json(
                 value["options"]
             )
         )
@@ -42,14 +42,14 @@ def serialize_json(value: EvaluationFormNumericQuestionProperties) -> dict:
         import capo_connect.types.evaluation_form_numeric_question_automation
 
         out["Automation"] = (
-            capo_connect.types.evaluation_form_numeric_question_automation.serialize_json(
+            capo_connect.types.evaluation_form_numeric_question_automation._serialize_json(
                 value["automation"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> EvaluationFormNumericQuestionProperties:
+def _deserialize_json(data: dict) -> EvaluationFormNumericQuestionProperties:
     out: EvaluationFormNumericQuestionProperties = {}  # type: ignore[typeddict-item]
     if data.get("MinValue") is not None:
         out["min_value"] = data["MinValue"]
@@ -63,7 +63,7 @@ def deserialize_json(data: dict) -> EvaluationFormNumericQuestionProperties:
         import capo_connect.types.evaluation_form_numeric_question_option_list
 
         out["options"] = (
-            capo_connect.types.evaluation_form_numeric_question_option_list.deserialize_json(
+            capo_connect.types.evaluation_form_numeric_question_option_list._deserialize_json(
                 data["Options"]
             )
         )
@@ -71,7 +71,7 @@ def deserialize_json(data: dict) -> EvaluationFormNumericQuestionProperties:
         import capo_connect.types.evaluation_form_numeric_question_automation
 
         out["automation"] = (
-            capo_connect.types.evaluation_form_numeric_question_automation.deserialize_json(
+            capo_connect.types.evaluation_form_numeric_question_automation._deserialize_json(
                 data["Automation"]
             )
         )

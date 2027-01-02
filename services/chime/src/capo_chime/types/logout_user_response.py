@@ -8,6 +8,6 @@ class LogoutUserResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> LogoutUserResponse:
+def _deserialize_json(data: dict) -> LogoutUserResponse:
     out: LogoutUserResponse = {}  # type: ignore[typeddict-item]
     return out

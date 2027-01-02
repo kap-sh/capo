@@ -26,7 +26,7 @@ class StartDeploymentRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartDeploymentRequest) -> dict:
+def _serialize_json(value: StartDeploymentRequest) -> dict:
     out: dict = {}
     if "job_id" in value:
         out["jobId"] = value["job_id"]
@@ -35,7 +35,7 @@ def serialize_json(value: StartDeploymentRequest) -> dict:
     if "source_url_type" in value:
         import capo_amplify.types.source_url_type
 
-        out["sourceUrlType"] = capo_amplify.types.source_url_type.serialize_json(
+        out["sourceUrlType"] = capo_amplify.types.source_url_type._serialize_json(
             value["source_url_type"]
         )
     return out

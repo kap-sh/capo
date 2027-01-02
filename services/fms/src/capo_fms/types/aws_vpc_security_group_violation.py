@@ -27,7 +27,7 @@ class AwsVPCSecurityGroupViolation(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> AwsVPCSecurityGroupViolation:
+def _deserialize_aws_json_1_1(data: dict) -> AwsVPCSecurityGroupViolation:
     out: AwsVPCSecurityGroupViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -37,7 +37,7 @@ def deserialize_aws_json_1_1(data: dict) -> AwsVPCSecurityGroupViolation:
         import capo_fms.types.partial_matches
 
         out["partial_matches"] = (
-            capo_fms.types.partial_matches.deserialize_aws_json_1_1(
+            capo_fms.types.partial_matches._deserialize_aws_json_1_1(
                 data["PartialMatches"]
             )
         )
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_1(data: dict) -> AwsVPCSecurityGroupViolation:
         import capo_fms.types.security_group_remediation_actions
 
         out["possible_security_group_remediation_actions"] = (
-            capo_fms.types.security_group_remediation_actions.deserialize_aws_json_1_1(
+            capo_fms.types.security_group_remediation_actions._deserialize_aws_json_1_1(
                 data["PossibleSecurityGroupRemediationActions"]
             )
         )
@@ -53,7 +53,7 @@ def deserialize_aws_json_1_1(data: dict) -> AwsVPCSecurityGroupViolation:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> AwsVPCSecurityGroupViolation:
+def _deserialize_cbor(data: dict) -> AwsVPCSecurityGroupViolation:
     out: AwsVPCSecurityGroupViolation = {}  # type: ignore[typeddict-item]
     if data.get("ViolationTarget") is not None:
         out["violation_target"] = data["ViolationTarget"]
@@ -62,14 +62,14 @@ def deserialize_cbor(data: dict) -> AwsVPCSecurityGroupViolation:
     if data.get("PartialMatches") is not None:
         import capo_fms.types.partial_matches
 
-        out["partial_matches"] = capo_fms.types.partial_matches.deserialize_cbor(
+        out["partial_matches"] = capo_fms.types.partial_matches._deserialize_cbor(
             data["PartialMatches"]
         )
     if data.get("PossibleSecurityGroupRemediationActions") is not None:
         import capo_fms.types.security_group_remediation_actions
 
         out["possible_security_group_remediation_actions"] = (
-            capo_fms.types.security_group_remediation_actions.deserialize_cbor(
+            capo_fms.types.security_group_remediation_actions._deserialize_cbor(
                 data["PossibleSecurityGroupRemediationActions"]
             )
         )

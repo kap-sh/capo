@@ -6,9 +6,9 @@ ParsingModality: TypeAlias = Literal["MULTIMODAL",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ParsingModality) -> str:
+def _serialize_json(value: ParsingModality) -> str:
     return value
 
 
-def deserialize_json(data: str) -> ParsingModality:
+def _deserialize_json(data: str) -> ParsingModality:
     return cast(ParsingModality, data)

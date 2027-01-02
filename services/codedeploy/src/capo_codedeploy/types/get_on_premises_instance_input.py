@@ -14,14 +14,14 @@ class GetOnPremisesInstanceInput(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: GetOnPremisesInstanceInput) -> dict:
+def _serialize_aws_json_1_1(value: GetOnPremisesInstanceInput) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def serialize_cbor(value: GetOnPremisesInstanceInput) -> dict:
+def _serialize_cbor(value: GetOnPremisesInstanceInput) -> dict:
     out: dict = {}
     out["instanceName"] = value["instance_name"]
     return out

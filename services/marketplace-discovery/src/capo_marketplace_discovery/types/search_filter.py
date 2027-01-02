@@ -17,19 +17,19 @@ class SearchFilter(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SearchFilter) -> dict:
+def _serialize_json(value: SearchFilter) -> dict:
     out: dict = {}
     import capo_marketplace_discovery.types.search_filter_type
 
     out["filterType"] = (
-        capo_marketplace_discovery.types.search_filter_type.serialize_json(
+        capo_marketplace_discovery.types.search_filter_type._serialize_json(
             value["filter_type"]
         )
     )
     import capo_marketplace_discovery.types.search_filter_value_list
 
     out["filterValues"] = (
-        capo_marketplace_discovery.types.search_filter_value_list.serialize_json(
+        capo_marketplace_discovery.types.search_filter_value_list._serialize_json(
             value["filter_values"]
         )
     )

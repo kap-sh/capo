@@ -19,11 +19,11 @@ class CloudWatchLogDeliveryOptions(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: CloudWatchLogDeliveryOptions) -> dict:
+def _serialize_aws_json_1_0(value: CloudWatchLogDeliveryOptions) -> dict:
     out: dict = {}
     import capo_iotfleetwise.types.log_type
 
-    out["logType"] = capo_iotfleetwise.types.log_type.serialize_aws_json_1_0(
+    out["logType"] = capo_iotfleetwise.types.log_type._serialize_aws_json_1_0(
         value["log_type"]
     )
     if "log_group_name" in value:
@@ -31,12 +31,12 @@ def serialize_aws_json_1_0(value: CloudWatchLogDeliveryOptions) -> dict:
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> CloudWatchLogDeliveryOptions:
+def _deserialize_aws_json_1_0(data: dict) -> CloudWatchLogDeliveryOptions:
     out: CloudWatchLogDeliveryOptions = {}  # type: ignore[typeddict-item]
     if data.get("logType") is not None:
         import capo_iotfleetwise.types.log_type
 
-        out["log_type"] = capo_iotfleetwise.types.log_type.deserialize_aws_json_1_0(
+        out["log_type"] = capo_iotfleetwise.types.log_type._deserialize_aws_json_1_0(
             data["logType"]
         )
     else:

@@ -17,7 +17,7 @@ class SendSSHPublicKeyResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> SendSSHPublicKeyResponse:
+def _deserialize_aws_json_1_1(data: dict) -> SendSSHPublicKeyResponse:
     out: SendSSHPublicKeyResponse = {}  # type: ignore[typeddict-item]
     if data.get("RequestId") is not None:
         out["request_id"] = data["RequestId"]

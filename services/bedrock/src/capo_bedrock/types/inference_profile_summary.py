@@ -43,7 +43,7 @@ class InferenceProfileSummary(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InferenceProfileSummary:
+def _deserialize_json(data: dict) -> InferenceProfileSummary:
     out: InferenceProfileSummary = {}  # type: ignore[typeddict-item]
     if data.get("inferenceProfileName") is not None:
         out["inference_profile_name"] = data["inferenceProfileName"]
@@ -54,13 +54,13 @@ def deserialize_json(data: dict) -> InferenceProfileSummary:
     if data.get("createdAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["created_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["created_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["createdAt"]
         )
     if data.get("updatedAt") is not None:
         import capo_bedrock.types.timestamp
 
-        out["updated_at"] = capo_bedrock.types.timestamp.deserialize_json(
+        out["updated_at"] = capo_bedrock.types.timestamp._deserialize_json(
             data["updatedAt"]
         )
     if data.get("inferenceProfileArn") is not None:
@@ -70,7 +70,7 @@ def deserialize_json(data: dict) -> InferenceProfileSummary:
     if data.get("models") is not None:
         import capo_bedrock.types.inference_profile_models
 
-        out["models"] = capo_bedrock.types.inference_profile_models.deserialize_json(
+        out["models"] = capo_bedrock.types.inference_profile_models._deserialize_json(
             data["models"]
         )
     else:
@@ -82,7 +82,7 @@ def deserialize_json(data: dict) -> InferenceProfileSummary:
     if data.get("status") is not None:
         import capo_bedrock.types.inference_profile_status
 
-        out["status"] = capo_bedrock.types.inference_profile_status.deserialize_json(
+        out["status"] = capo_bedrock.types.inference_profile_status._deserialize_json(
             data["status"]
         )
     else:
@@ -94,7 +94,7 @@ def deserialize_json(data: dict) -> InferenceProfileSummary:
     if data.get("type") is not None:
         import capo_bedrock.types.inference_profile_type
 
-        out["type"] = capo_bedrock.types.inference_profile_type.deserialize_json(
+        out["type"] = capo_bedrock.types.inference_profile_type._deserialize_json(
             data["type"]
         )
     else:
@@ -106,7 +106,7 @@ def deserialize_json(data: dict) -> InferenceProfileSummary:
     return out
 
 
-def redact_sensitive(value: InferenceProfileSummary) -> dict[str, Any]:
+def _redact_sensitive(value: InferenceProfileSummary) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "description" in value:
         out["description"] = "*** Sensitive Data Redacted ***"

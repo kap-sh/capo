@@ -17,23 +17,25 @@ class SourceAccessConfiguration(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SourceAccessConfiguration) -> dict:
+def _serialize_json(value: SourceAccessConfiguration) -> dict:
     out: dict = {}
     if "type" in value:
         import capo_lambda.types.source_access_type
 
-        out["Type"] = capo_lambda.types.source_access_type.serialize_json(value["type"])
+        out["Type"] = capo_lambda.types.source_access_type._serialize_json(
+            value["type"]
+        )
     if "uri" in value:
         out["URI"] = value["uri"]
     return out
 
 
-def deserialize_json(data: dict) -> SourceAccessConfiguration:
+def _deserialize_json(data: dict) -> SourceAccessConfiguration:
     out: SourceAccessConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("Type") is not None:
         import capo_lambda.types.source_access_type
 
-        out["type"] = capo_lambda.types.source_access_type.deserialize_json(
+        out["type"] = capo_lambda.types.source_access_type._deserialize_json(
             data["Type"]
         )
     if data.get("URI") is not None:

@@ -31,7 +31,7 @@ InferenceTargetConfiguration: TypeAlias = (
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InferenceTargetConfiguration) -> dict:
+def _serialize_json(value: InferenceTargetConfiguration) -> dict:
     if "$unknown" in value:
         raise SerializationError(
             f"InferenceTargetConfiguration: cannot serialize unknown variant {value['$unknown']['name']!r}"
@@ -40,7 +40,7 @@ def serialize_json(value: InferenceTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.inference_connector_target_configuration
 
         return {
-            "connector": capo_bedrock_agentcore_control.types.inference_connector_target_configuration.serialize_json(
+            "connector": capo_bedrock_agentcore_control.types.inference_connector_target_configuration._serialize_json(
                 value["connector"]
             )
         }
@@ -48,7 +48,7 @@ def serialize_json(value: InferenceTargetConfiguration) -> dict:
         import capo_bedrock_agentcore_control.types.inference_provider_target_configuration
 
         return {
-            "provider": capo_bedrock_agentcore_control.types.inference_provider_target_configuration.serialize_json(
+            "provider": capo_bedrock_agentcore_control.types.inference_provider_target_configuration._serialize_json(
                 value["provider"]
             )
         }
@@ -56,12 +56,12 @@ def serialize_json(value: InferenceTargetConfiguration) -> dict:
         raise SerializationError("InferenceTargetConfiguration: no variant present")
 
 
-def deserialize_json(data: dict) -> InferenceTargetConfiguration:
+def _deserialize_json(data: dict) -> InferenceTargetConfiguration:
     if data.get("connector") is not None:
         import capo_bedrock_agentcore_control.types.inference_connector_target_configuration
 
         return {
-            "connector": capo_bedrock_agentcore_control.types.inference_connector_target_configuration.deserialize_json(
+            "connector": capo_bedrock_agentcore_control.types.inference_connector_target_configuration._deserialize_json(
                 data["connector"]
             )
         }
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> InferenceTargetConfiguration:
         import capo_bedrock_agentcore_control.types.inference_provider_target_configuration
 
         return {
-            "provider": capo_bedrock_agentcore_control.types.inference_provider_target_configuration.deserialize_json(
+            "provider": capo_bedrock_agentcore_control.types.inference_provider_target_configuration._deserialize_json(
                 data["provider"]
             )
         }

@@ -28,7 +28,7 @@ class UpdatePackageGroupRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdatePackageGroupRequest) -> dict:
+def _serialize_json(value: UpdatePackageGroupRequest) -> dict:
     out: dict = {}
     out["packageGroup"] = value["package_group"]
     if "contact_info" in value:

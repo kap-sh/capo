@@ -13,19 +13,19 @@ KeyValueStoreSummaryList: TypeAlias = list[
 
 
 # --- restXml ser/de ---
-def deserialize_xml(el: Element) -> KeyValueStoreSummaryList:
+def _deserialize_xml(el: Element) -> KeyValueStoreSummaryList:
     import capo_cloudfront.types.key_value_store
 
     out: KeyValueStoreSummaryList = []
     for child in el.findall("KeyValueStore"):
-        out.append(capo_cloudfront.types.key_value_store.deserialize_xml(child))
+        out.append(capo_cloudfront.types.key_value_store._deserialize_xml(child))
     return out
 
 
-def deserialize_xml_flat(parent: Element, tag: str) -> KeyValueStoreSummaryList:
+def _deserialize_xml_flat(parent: Element, tag: str) -> KeyValueStoreSummaryList:
     import capo_cloudfront.types.key_value_store
 
     out: KeyValueStoreSummaryList = []
     for child in parent.findall(tag):
-        out.append(capo_cloudfront.types.key_value_store.deserialize_xml(child))
+        out.append(capo_cloudfront.types.key_value_store._deserialize_xml(child))
     return out

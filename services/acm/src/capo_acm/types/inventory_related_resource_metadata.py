@@ -30,12 +30,12 @@ InventoryRelatedResourceMetadata: TypeAlias = (
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResourceMetadata:
+def _deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResourceMetadata:
     if data.get("AcmCertificate") is not None:
         import capo_acm.types.acm_metadata_certificate
 
         return {
-            "AcmCertificate": capo_acm.types.acm_metadata_certificate.deserialize_aws_json_1_1(
+            "AcmCertificate": capo_acm.types.acm_metadata_certificate._deserialize_aws_json_1_1(
                 data["AcmCertificate"]
             )
         }
@@ -43,7 +43,7 @@ def deserialize_aws_json_1_1(data: dict) -> InventoryRelatedResourceMetadata:
         import capo_acm.types.private_ca_metadata_certificate_authority
 
         return {
-            "PcaCertificateAuthority": capo_acm.types.private_ca_metadata_certificate_authority.deserialize_aws_json_1_1(
+            "PcaCertificateAuthority": capo_acm.types.private_ca_metadata_certificate_authority._deserialize_aws_json_1_1(
                 data["PcaCertificateAuthority"]
             )
         }

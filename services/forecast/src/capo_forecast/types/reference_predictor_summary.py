@@ -17,12 +17,14 @@ class ReferencePredictorSummary(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> ReferencePredictorSummary:
+def _deserialize_aws_json_1_1(data: dict) -> ReferencePredictorSummary:
     out: ReferencePredictorSummary = {}  # type: ignore[typeddict-item]
     if data.get("Arn") is not None:
         out["arn"] = data["Arn"]
     if data.get("State") is not None:
         import capo_forecast.types.state
 
-        out["state"] = capo_forecast.types.state.deserialize_aws_json_1_1(data["State"])
+        out["state"] = capo_forecast.types.state._deserialize_aws_json_1_1(
+            data["State"]
+        )
     return out

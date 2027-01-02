@@ -14,7 +14,7 @@ class DeleteContainerServiceRequest(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: DeleteContainerServiceRequest) -> dict:
+def _serialize_aws_json_1_1(value: DeleteContainerServiceRequest) -> dict:
     out: dict = {}
     out["serviceName"] = value["service_name"]
     return out

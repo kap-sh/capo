@@ -11,9 +11,9 @@ SubnetConnectivity: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: SubnetConnectivity) -> str:
+def _serialize_json(value: SubnetConnectivity) -> str:
     return value
 
 
-def deserialize_json(data: str) -> SubnetConnectivity:
+def _deserialize_json(data: str) -> SubnetConnectivity:
     return cast(SubnetConnectivity, data)

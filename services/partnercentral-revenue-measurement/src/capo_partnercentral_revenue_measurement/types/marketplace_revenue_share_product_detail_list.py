@@ -11,7 +11,7 @@ MarketplaceRevenueShareProductDetailList: TypeAlias = list[
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> MarketplaceRevenueShareProductDetailList:
+def _deserialize_cbor(data: list) -> MarketplaceRevenueShareProductDetailList:
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail
 
     out: MarketplaceRevenueShareProductDetailList = []
@@ -19,18 +19,18 @@ def deserialize_cbor(data: list) -> MarketplaceRevenueShareProductDetailList:
         if item is None:
             continue
         out.append(
-            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail.deserialize_cbor(
+            capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail._deserialize_cbor(
                 item
             )
         )
     return out
 
 
-def redact_sensitive(value: MarketplaceRevenueShareProductDetailList) -> list[Any]:
+def _redact_sensitive(value: MarketplaceRevenueShareProductDetailList) -> list[Any]:
     import capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail
 
     return [
-        capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail.redact_sensitive(
+        capo_partnercentral_revenue_measurement.types.marketplace_revenue_share_product_detail._redact_sensitive(
             item
         )
         for item in value

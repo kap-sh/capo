@@ -10,5 +10,5 @@ TopicReassignmentMode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> TopicReassignmentMode:
+def _deserialize_json(data: str) -> TopicReassignmentMode:
     return cast(TopicReassignmentMode, data)

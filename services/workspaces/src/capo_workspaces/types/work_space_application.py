@@ -50,14 +50,14 @@ class WorkSpaceApplication(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplication:
+def _deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplication:
     out: WorkSpaceApplication = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_aws_json_1_1(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_aws_json_1_1(
             data["Created"]
         )
     if data.get("Description") is not None:
@@ -66,7 +66,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.work_space_application_license_type
 
         out["license_type"] = (
-            capo_workspaces.types.work_space_application_license_type.deserialize_aws_json_1_1(
+            capo_workspaces.types.work_space_application_license_type._deserialize_aws_json_1_1(
                 data["LicenseType"]
             )
         )
@@ -78,7 +78,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.work_space_application_state
 
         out["state"] = (
-            capo_workspaces.types.work_space_application_state.deserialize_aws_json_1_1(
+            capo_workspaces.types.work_space_application_state._deserialize_aws_json_1_1(
                 data["State"]
             )
         )
@@ -86,7 +86,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.compute_list
 
         out["supported_compute_type_names"] = (
-            capo_workspaces.types.compute_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.compute_list._deserialize_aws_json_1_1(
                 data["SupportedComputeTypeNames"]
             )
         )
@@ -94,7 +94,7 @@ def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.operating_system_name_list
 
         out["supported_operating_system_names"] = (
-            capo_workspaces.types.operating_system_name_list.deserialize_aws_json_1_1(
+            capo_workspaces.types.operating_system_name_list._deserialize_aws_json_1_1(
                 data["SupportedOperatingSystemNames"]
             )
         )
@@ -102,14 +102,14 @@ def deserialize_aws_json_1_1(data: dict) -> WorkSpaceApplication:
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: dict) -> WorkSpaceApplication:
+def _deserialize_cbor(data: dict) -> WorkSpaceApplication:
     out: WorkSpaceApplication = {}  # type: ignore[typeddict-item]
     if data.get("ApplicationId") is not None:
         out["application_id"] = data["ApplicationId"]
     if data.get("Created") is not None:
         import capo_workspaces.types.timestamp
 
-        out["created"] = capo_workspaces.types.timestamp.deserialize_cbor(
+        out["created"] = capo_workspaces.types.timestamp._deserialize_cbor(
             data["Created"]
         )
     if data.get("Description") is not None:
@@ -118,7 +118,7 @@ def deserialize_cbor(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.work_space_application_license_type
 
         out["license_type"] = (
-            capo_workspaces.types.work_space_application_license_type.deserialize_cbor(
+            capo_workspaces.types.work_space_application_license_type._deserialize_cbor(
                 data["LicenseType"]
             )
         )
@@ -130,7 +130,7 @@ def deserialize_cbor(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.work_space_application_state
 
         out["state"] = (
-            capo_workspaces.types.work_space_application_state.deserialize_cbor(
+            capo_workspaces.types.work_space_application_state._deserialize_cbor(
                 data["State"]
             )
         )
@@ -138,7 +138,7 @@ def deserialize_cbor(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.compute_list
 
         out["supported_compute_type_names"] = (
-            capo_workspaces.types.compute_list.deserialize_cbor(
+            capo_workspaces.types.compute_list._deserialize_cbor(
                 data["SupportedComputeTypeNames"]
             )
         )
@@ -146,7 +146,7 @@ def deserialize_cbor(data: dict) -> WorkSpaceApplication:
         import capo_workspaces.types.operating_system_name_list
 
         out["supported_operating_system_names"] = (
-            capo_workspaces.types.operating_system_name_list.deserialize_cbor(
+            capo_workspaces.types.operating_system_name_list._deserialize_cbor(
                 data["SupportedOperatingSystemNames"]
             )
         )

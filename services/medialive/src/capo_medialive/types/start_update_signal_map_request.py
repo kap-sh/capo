@@ -39,13 +39,13 @@ class StartUpdateSignalMapRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: StartUpdateSignalMapRequest) -> dict:
+def _serialize_json(value: StartUpdateSignalMapRequest) -> dict:
     out: dict = {}
     if "cloud_watch_alarm_template_group_identifiers" in value:
         import capo_medialive.types.__list_of__string_pattern_s
 
         out["cloudWatchAlarmTemplateGroupIdentifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.serialize_json(
+            capo_medialive.types.__list_of__string_pattern_s._serialize_json(
                 value["cloud_watch_alarm_template_group_identifiers"]
             )
         )
@@ -57,7 +57,7 @@ def serialize_json(value: StartUpdateSignalMapRequest) -> dict:
         import capo_medialive.types.__list_of__string_pattern_s
 
         out["eventBridgeRuleTemplateGroupIdentifiers"] = (
-            capo_medialive.types.__list_of__string_pattern_s.serialize_json(
+            capo_medialive.types.__list_of__string_pattern_s._serialize_json(
                 value["event_bridge_rule_template_group_identifiers"]
             )
         )

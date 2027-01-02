@@ -9,21 +9,21 @@ TagFilterList: TypeAlias = list["capo_observabilityadmin.types.tag_filter.TagFil
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: TagFilterList) -> list:
+def _serialize_json(value: TagFilterList) -> list:
     import capo_observabilityadmin.types.tag_filter
 
     out: list = []
     for item in value:
-        out.append(capo_observabilityadmin.types.tag_filter.serialize_json(item))
+        out.append(capo_observabilityadmin.types.tag_filter._serialize_json(item))
     return out
 
 
-def deserialize_json(data: list) -> TagFilterList:
+def _deserialize_json(data: list) -> TagFilterList:
     import capo_observabilityadmin.types.tag_filter
 
     out: TagFilterList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_observabilityadmin.types.tag_filter.deserialize_json(item))
+        out.append(capo_observabilityadmin.types.tag_filter._deserialize_json(item))
     return out

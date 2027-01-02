@@ -31,51 +31,51 @@ class QueryFilters(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def serialize_aws_json_1_1(value: QueryFilters) -> dict:
+def _serialize_aws_json_1_1(value: QueryFilters) -> dict:
     out: dict = {}
     if "types" in value:
         import capo_sagemaker.types.query_types
 
-        out["Types"] = capo_sagemaker.types.query_types.serialize_aws_json_1_1(
+        out["Types"] = capo_sagemaker.types.query_types._serialize_aws_json_1_1(
             value["types"]
         )
     if "lineage_types" in value:
         import capo_sagemaker.types.query_lineage_types
 
         out["LineageTypes"] = (
-            capo_sagemaker.types.query_lineage_types.serialize_aws_json_1_1(
+            capo_sagemaker.types.query_lineage_types._serialize_aws_json_1_1(
                 value["lineage_types"]
             )
         )
     if "created_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_before"]
         )
     if "created_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["CreatedAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["CreatedAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["created_after"]
         )
     if "modified_before" in value:
         import capo_sagemaker.types.timestamp
 
-        out["ModifiedBefore"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["ModifiedBefore"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["modified_before"]
         )
     if "modified_after" in value:
         import capo_sagemaker.types.timestamp
 
-        out["ModifiedAfter"] = capo_sagemaker.types.timestamp.serialize_aws_json_1_1(
+        out["ModifiedAfter"] = capo_sagemaker.types.timestamp._serialize_aws_json_1_1(
             value["modified_after"]
         )
     if "properties" in value:
         import capo_sagemaker.types.query_properties
 
         out["Properties"] = (
-            capo_sagemaker.types.query_properties.serialize_aws_json_1_1(
+            capo_sagemaker.types.query_properties._serialize_aws_json_1_1(
                 value["properties"]
             )
         )

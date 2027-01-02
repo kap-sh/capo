@@ -30,7 +30,7 @@ class PolicyEvent(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> PolicyEvent:
+def _deserialize_json(data: dict) -> PolicyEvent:
     out: PolicyEvent = {}  # type: ignore[typeddict-item]
     if data.get("eventId") is not None:
         out["event_id"] = data["eventId"]
@@ -40,7 +40,7 @@ def deserialize_json(data: dict) -> PolicyEvent:
         import capo_resiliencehubv2.types._prelude.timestamp
 
         out["timestamp"] = (
-            capo_resiliencehubv2.types._prelude.timestamp.deserialize_json(
+            capo_resiliencehubv2.types._prelude.timestamp._deserialize_json(
                 data["timestamp"]
             )
         )
@@ -52,7 +52,7 @@ def deserialize_json(data: dict) -> PolicyEvent:
         import capo_resiliencehubv2.types.policy_event_type
 
         out["event_type"] = (
-            capo_resiliencehubv2.types.policy_event_type.deserialize_json(
+            capo_resiliencehubv2.types.policy_event_type._deserialize_json(
                 data["eventType"]
             )
         )
@@ -69,7 +69,7 @@ def deserialize_json(data: dict) -> PolicyEvent:
     if data.get("actor") is not None:
         import capo_resiliencehubv2.types.event_actor
 
-        out["actor"] = capo_resiliencehubv2.types.event_actor.deserialize_json(
+        out["actor"] = capo_resiliencehubv2.types.event_actor._deserialize_json(
             data["actor"]
         )
     else:
@@ -78,7 +78,7 @@ def deserialize_json(data: dict) -> PolicyEvent:
         import capo_resiliencehubv2.types.policy_event_details
 
         out["event_details"] = (
-            capo_resiliencehubv2.types.policy_event_details.deserialize_json(
+            capo_resiliencehubv2.types.policy_event_details._deserialize_json(
                 data["eventDetails"]
             )
         )

@@ -16,7 +16,7 @@ class SemanticExtractionOverride(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SemanticExtractionOverride:
+def _deserialize_json(data: dict) -> SemanticExtractionOverride:
     out: SemanticExtractionOverride = {}  # type: ignore[typeddict-item]
     if data.get("appendToPrompt") is not None:
         out["append_to_prompt"] = data["appendToPrompt"]
@@ -29,7 +29,7 @@ def deserialize_json(data: dict) -> SemanticExtractionOverride:
     return out
 
 
-def redact_sensitive(value: SemanticExtractionOverride) -> dict[str, Any]:
+def _redact_sensitive(value: SemanticExtractionOverride) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "append_to_prompt" in value:
         out["append_to_prompt"] = "*** Sensitive Data Redacted ***"

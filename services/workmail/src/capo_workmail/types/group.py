@@ -28,7 +28,7 @@ class Group(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Group:
+def _deserialize_aws_json_1_1(data: dict) -> Group:
     out: Group = {}  # type: ignore[typeddict-item]
     if data.get("Id") is not None:
         out["id"] = data["Id"]
@@ -39,19 +39,19 @@ def deserialize_aws_json_1_1(data: dict) -> Group:
     if data.get("State") is not None:
         import capo_workmail.types.entity_state
 
-        out["state"] = capo_workmail.types.entity_state.deserialize_aws_json_1_1(
+        out["state"] = capo_workmail.types.entity_state._deserialize_aws_json_1_1(
             data["State"]
         )
     if data.get("EnabledDate") is not None:
         import capo_workmail.types.timestamp
 
-        out["enabled_date"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["enabled_date"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["EnabledDate"]
         )
     if data.get("DisabledDate") is not None:
         import capo_workmail.types.timestamp
 
-        out["disabled_date"] = capo_workmail.types.timestamp.deserialize_aws_json_1_1(
+        out["disabled_date"] = capo_workmail.types.timestamp._deserialize_aws_json_1_1(
             data["DisabledDate"]
         )
     return out

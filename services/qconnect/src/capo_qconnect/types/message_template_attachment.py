@@ -29,7 +29,7 @@ class MessageTemplateAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> MessageTemplateAttachment:
+def _deserialize_json(data: dict) -> MessageTemplateAttachment:
     out: MessageTemplateAttachment = {}  # type: ignore[typeddict-item]
     if data.get("contentDisposition") is not None:
         out["content_disposition"] = data["contentDisposition"]
@@ -72,7 +72,7 @@ def deserialize_json(data: dict) -> MessageTemplateAttachment:
     return out
 
 
-def redact_sensitive(value: MessageTemplateAttachment) -> dict[str, Any]:
+def _redact_sensitive(value: MessageTemplateAttachment) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "name" in value:
         out["name"] = "*** Sensitive Data Redacted ***"

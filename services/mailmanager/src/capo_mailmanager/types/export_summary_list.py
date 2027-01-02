@@ -11,24 +11,26 @@ ExportSummaryList: TypeAlias = list[
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: list) -> ExportSummaryList:
+def _deserialize_aws_json_1_0(data: list) -> ExportSummaryList:
     import capo_mailmanager.types.export_summary
 
     out: ExportSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.export_summary.deserialize_aws_json_1_0(item))
+        out.append(
+            capo_mailmanager.types.export_summary._deserialize_aws_json_1_0(item)
+        )
     return out
 
 
 # --- rpcv2Cbor ser/de ---
-def deserialize_cbor(data: list) -> ExportSummaryList:
+def _deserialize_cbor(data: list) -> ExportSummaryList:
     import capo_mailmanager.types.export_summary
 
     out: ExportSummaryList = []
     for item in data:
         if item is None:
             continue
-        out.append(capo_mailmanager.types.export_summary.deserialize_cbor(item))
+        out.append(capo_mailmanager.types.export_summary._deserialize_cbor(item))
     return out

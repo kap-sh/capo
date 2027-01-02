@@ -16,20 +16,20 @@ class InvokeGlobalInferenceGatewayOutput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> InvokeGlobalInferenceGatewayOutput:
+def _deserialize_json(data: dict) -> InvokeGlobalInferenceGatewayOutput:
     out: InvokeGlobalInferenceGatewayOutput = {}  # type: ignore[typeddict-item]
     if data.get("Body") is not None:
         import capo_sagemaker_gateway_runtime.types.response_payload_blob
 
         out["body"] = (
-            capo_sagemaker_gateway_runtime.types.response_payload_blob.deserialize_json(
+            capo_sagemaker_gateway_runtime.types.response_payload_blob._deserialize_json(
                 data["Body"]
             )
         )
     return out
 
 
-def redact_sensitive(value: InvokeGlobalInferenceGatewayOutput) -> dict[str, Any]:
+def _redact_sensitive(value: InvokeGlobalInferenceGatewayOutput) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "body" in value:
         out["body"] = "*** Sensitive Data Redacted ***"

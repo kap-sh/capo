@@ -26,7 +26,7 @@ class UpdateProtectedQueryInput(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: UpdateProtectedQueryInput) -> dict:
+def _serialize_json(value: UpdateProtectedQueryInput) -> dict:
     out: dict = {}
     out["targetStatus"] = value["target_status"]
     return out

@@ -11,18 +11,18 @@ EnvironmentS3Sources: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: EnvironmentS3Sources) -> list:
+def _serialize_json(value: EnvironmentS3Sources) -> list:
     import capo_continuum.types.environment_s3_integration_source
 
     out: list = []
     for item in value:
         out.append(
-            capo_continuum.types.environment_s3_integration_source.serialize_json(item)
+            capo_continuum.types.environment_s3_integration_source._serialize_json(item)
         )
     return out
 
 
-def deserialize_json(data: list) -> EnvironmentS3Sources:
+def _deserialize_json(data: list) -> EnvironmentS3Sources:
     import capo_continuum.types.environment_s3_integration_source
 
     out: EnvironmentS3Sources = []
@@ -30,7 +30,7 @@ def deserialize_json(data: list) -> EnvironmentS3Sources:
         if item is None:
             continue
         out.append(
-            capo_continuum.types.environment_s3_integration_source.deserialize_json(
+            capo_continuum.types.environment_s3_integration_source._deserialize_json(
                 item
             )
         )

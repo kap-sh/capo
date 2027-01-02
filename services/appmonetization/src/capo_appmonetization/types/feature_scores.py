@@ -19,17 +19,17 @@ class FeatureScores(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: FeatureScores) -> dict:
+def _serialize_json(value: FeatureScores) -> dict:
     out: dict = {}
     import capo_appmonetization.types.feature_score_map
 
-    out["appScores"] = capo_appmonetization.types.feature_score_map.serialize_json(
+    out["appScores"] = capo_appmonetization.types.feature_score_map._serialize_json(
         value["app_scores"]
     )
     if "weights" in value:
         import capo_appmonetization.types.feature_weight_map
 
-        out["weights"] = capo_appmonetization.types.feature_weight_map.serialize_json(
+        out["weights"] = capo_appmonetization.types.feature_weight_map._serialize_json(
             value["weights"]
         )
     return out

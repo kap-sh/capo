@@ -16,25 +16,25 @@ class ErrorReportConfiguration(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def serialize_aws_json_1_0(value: ErrorReportConfiguration) -> dict:
+def _serialize_aws_json_1_0(value: ErrorReportConfiguration) -> dict:
     out: dict = {}
     import capo_timestream_query.types.s3_configuration
 
     out["S3Configuration"] = (
-        capo_timestream_query.types.s3_configuration.serialize_aws_json_1_0(
+        capo_timestream_query.types.s3_configuration._serialize_aws_json_1_0(
             value["s3_configuration"]
         )
     )
     return out
 
 
-def deserialize_aws_json_1_0(data: dict) -> ErrorReportConfiguration:
+def _deserialize_aws_json_1_0(data: dict) -> ErrorReportConfiguration:
     out: ErrorReportConfiguration = {}  # type: ignore[typeddict-item]
     if data.get("S3Configuration") is not None:
         import capo_timestream_query.types.s3_configuration
 
         out["s3_configuration"] = (
-            capo_timestream_query.types.s3_configuration.deserialize_aws_json_1_0(
+            capo_timestream_query.types.s3_configuration._deserialize_aws_json_1_0(
                 data["S3Configuration"]
             )
         )

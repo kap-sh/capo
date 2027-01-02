@@ -18,14 +18,14 @@ class DescribeTargetGroupAttributesOutput(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> DescribeTargetGroupAttributesOutput:
+def _deserialize_query(el: Element) -> DescribeTargetGroupAttributesOutput:
     out: DescribeTargetGroupAttributesOutput = {}  # type: ignore[typeddict-item]
     child_attributes = el.find("Attributes")
     if child_attributes is not None:
         import capo_elastic_load_balancing_v2.types.target_group_attributes
 
         out["attributes"] = (
-            capo_elastic_load_balancing_v2.types.target_group_attributes.deserialize_query(
+            capo_elastic_load_balancing_v2.types.target_group_attributes._deserialize_query(
                 child_attributes
             )
         )

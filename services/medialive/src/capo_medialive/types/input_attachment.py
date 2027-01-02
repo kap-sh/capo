@@ -29,13 +29,13 @@ class InputAttachment(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: InputAttachment) -> dict:
+def _serialize_json(value: InputAttachment) -> dict:
     out: dict = {}
     if "automatic_input_failover_settings" in value:
         import capo_medialive.types.automatic_input_failover_settings
 
         out["automaticInputFailoverSettings"] = (
-            capo_medialive.types.automatic_input_failover_settings.serialize_json(
+            capo_medialive.types.automatic_input_failover_settings._serialize_json(
                 value["automatic_input_failover_settings"]
             )
         )
@@ -46,27 +46,27 @@ def serialize_json(value: InputAttachment) -> dict:
     if "input_settings" in value:
         import capo_medialive.types.input_settings
 
-        out["inputSettings"] = capo_medialive.types.input_settings.serialize_json(
+        out["inputSettings"] = capo_medialive.types.input_settings._serialize_json(
             value["input_settings"]
         )
     if "logical_interface_names" in value:
         import capo_medialive.types.__list_of__string
 
         out["logicalInterfaceNames"] = (
-            capo_medialive.types.__list_of__string.serialize_json(
+            capo_medialive.types.__list_of__string._serialize_json(
                 value["logical_interface_names"]
             )
         )
     return out
 
 
-def deserialize_json(data: dict) -> InputAttachment:
+def _deserialize_json(data: dict) -> InputAttachment:
     out: InputAttachment = {}  # type: ignore[typeddict-item]
     if data.get("automaticInputFailoverSettings") is not None:
         import capo_medialive.types.automatic_input_failover_settings
 
         out["automatic_input_failover_settings"] = (
-            capo_medialive.types.automatic_input_failover_settings.deserialize_json(
+            capo_medialive.types.automatic_input_failover_settings._deserialize_json(
                 data["automaticInputFailoverSettings"]
             )
         )
@@ -77,14 +77,14 @@ def deserialize_json(data: dict) -> InputAttachment:
     if data.get("inputSettings") is not None:
         import capo_medialive.types.input_settings
 
-        out["input_settings"] = capo_medialive.types.input_settings.deserialize_json(
+        out["input_settings"] = capo_medialive.types.input_settings._deserialize_json(
             data["inputSettings"]
         )
     if data.get("logicalInterfaceNames") is not None:
         import capo_medialive.types.__list_of__string
 
         out["logical_interface_names"] = (
-            capo_medialive.types.__list_of__string.deserialize_json(
+            capo_medialive.types.__list_of__string._deserialize_json(
                 data["logicalInterfaceNames"]
             )
         )

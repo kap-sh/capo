@@ -6,9 +6,9 @@ VideoMuxType: TypeAlias = Literal["VideoOnly",]
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: VideoMuxType) -> str:
+def _serialize_json(value: VideoMuxType) -> str:
     return value
 
 
-def deserialize_json(data: str) -> VideoMuxType:
+def _deserialize_json(data: str) -> VideoMuxType:
     return cast(VideoMuxType, data)

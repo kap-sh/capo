@@ -21,13 +21,13 @@ class KubeControllerManagerConfigRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: KubeControllerManagerConfigRequest) -> dict:
+def _serialize_json(value: KubeControllerManagerConfigRequest) -> dict:
     out: dict = {}
     if "pod_gc_controller_config" in value:
         import capo_eks.types.pod_gc_controller_config_request
 
         out["podGcControllerConfig"] = (
-            capo_eks.types.pod_gc_controller_config_request.serialize_json(
+            capo_eks.types.pod_gc_controller_config_request._serialize_json(
                 value["pod_gc_controller_config"]
             )
         )
@@ -35,7 +35,7 @@ def serialize_json(value: KubeControllerManagerConfigRequest) -> dict:
         import capo_eks.types.horizontal_pod_autoscaler_controller_config_request
 
         out["horizontalPodAutoscalerControllerConfig"] = (
-            capo_eks.types.horizontal_pod_autoscaler_controller_config_request.serialize_json(
+            capo_eks.types.horizontal_pod_autoscaler_controller_config_request._serialize_json(
                 value["horizontal_pod_autoscaler_controller_config"]
             )
         )

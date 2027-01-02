@@ -38,7 +38,7 @@ class CreateIntegrationMessage(TypedDict, closed=True):
 
 
 # --- awsQuery ser/de ---
-def serialize_query(
+def _serialize_query(
     value: CreateIntegrationMessage, pairs: list[tuple[str, str]], prefix: str
 ) -> None:
     key_prefix = f"{prefix}." if prefix else ""
@@ -53,13 +53,13 @@ def serialize_query(
     if "tag_list" in value:
         import capo_redshift.types.tag_list
 
-        capo_redshift.types.tag_list.serialize_query(
+        capo_redshift.types.tag_list._serialize_query(
             value["tag_list"], pairs, f"{key_prefix}TagList"
         )
     if "additional_encryption_context" in value:
         import capo_redshift.types.encryption_context_map
 
-        capo_redshift.types.encryption_context_map.serialize_query(
+        capo_redshift.types.encryption_context_map._serialize_query(
             value["additional_encryption_context"],
             pairs,
             f"{key_prefix}AdditionalEncryptionContext",

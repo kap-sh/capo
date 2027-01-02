@@ -19,13 +19,13 @@ class Difference(TypedDict, closed=True):
 
 
 # --- awsJson1_1 ser/de ---
-def deserialize_aws_json_1_1(data: dict) -> Difference:
+def _deserialize_aws_json_1_1(data: dict) -> Difference:
     out: Difference = {}  # type: ignore[typeddict-item]
     if data.get("beforeBlob") is not None:
         import capo_codecommit.types.blob_metadata
 
         out["before_blob"] = (
-            capo_codecommit.types.blob_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.blob_metadata._deserialize_aws_json_1_1(
                 data["beforeBlob"]
             )
         )
@@ -33,7 +33,7 @@ def deserialize_aws_json_1_1(data: dict) -> Difference:
         import capo_codecommit.types.blob_metadata
 
         out["after_blob"] = (
-            capo_codecommit.types.blob_metadata.deserialize_aws_json_1_1(
+            capo_codecommit.types.blob_metadata._deserialize_aws_json_1_1(
                 data["afterBlob"]
             )
         )
@@ -41,7 +41,7 @@ def deserialize_aws_json_1_1(data: dict) -> Difference:
         import capo_codecommit.types.change_type_enum
 
         out["change_type"] = (
-            capo_codecommit.types.change_type_enum.deserialize_aws_json_1_1(
+            capo_codecommit.types.change_type_enum._deserialize_aws_json_1_1(
                 data["changeType"]
             )
         )

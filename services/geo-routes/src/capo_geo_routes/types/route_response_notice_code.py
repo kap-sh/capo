@@ -13,5 +13,5 @@ RouteResponseNoticeCode: TypeAlias = Literal[
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: str) -> RouteResponseNoticeCode:
+def _deserialize_json(data: str) -> RouteResponseNoticeCode:
     return cast(RouteResponseNoticeCode, data)

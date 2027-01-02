@@ -17,12 +17,12 @@ class GetInsightsResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> GetInsightsResponse:
+def _deserialize_json(data: dict) -> GetInsightsResponse:
     out: GetInsightsResponse = {}  # type: ignore[typeddict-item]
     if data.get("Insights") is not None:
         import capo_securityhub.types.insight_list
 
-        out["insights"] = capo_securityhub.types.insight_list.deserialize_json(
+        out["insights"] = capo_securityhub.types.insight_list._deserialize_json(
             data["Insights"]
         )
     if data.get("NextToken") is not None:

@@ -17,12 +17,12 @@ class SearchResourcesResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> SearchResourcesResponse:
+def _deserialize_json(data: dict) -> SearchResourcesResponse:
     out: SearchResourcesResponse = {}  # type: ignore[typeddict-item]
     if data.get("Items") is not None:
         import capo_workdocs.types.response_items_list
 
-        out["items"] = capo_workdocs.types.response_items_list.deserialize_json(
+        out["items"] = capo_workdocs.types.response_items_list._deserialize_json(
             data["Items"]
         )
     if data.get("Marker") is not None:
@@ -30,12 +30,12 @@ def deserialize_json(data: dict) -> SearchResourcesResponse:
     return out
 
 
-def redact_sensitive(value: SearchResourcesResponse) -> dict[str, Any]:
+def _redact_sensitive(value: SearchResourcesResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "items" in value:
         import capo_workdocs.types.response_items_list
 
-        out["items"] = capo_workdocs.types.response_items_list.redact_sensitive(
+        out["items"] = capo_workdocs.types.response_items_list._redact_sensitive(
             value["items"]
         )
     return out

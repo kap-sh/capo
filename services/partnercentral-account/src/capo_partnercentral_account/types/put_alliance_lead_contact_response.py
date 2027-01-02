@@ -27,7 +27,7 @@ class PutAllianceLeadContactResponse(TypedDict, closed=True):
 
 
 # --- awsJson1_0 ser/de ---
-def deserialize_aws_json_1_0(data: dict) -> PutAllianceLeadContactResponse:
+def _deserialize_aws_json_1_0(data: dict) -> PutAllianceLeadContactResponse:
     out: PutAllianceLeadContactResponse = {}  # type: ignore[typeddict-item]
     if data.get("Catalog") is not None:
         out["catalog"] = data["Catalog"]
@@ -45,7 +45,7 @@ def deserialize_aws_json_1_0(data: dict) -> PutAllianceLeadContactResponse:
         import capo_partnercentral_account.types.alliance_lead_contact
 
         out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.deserialize_aws_json_1_0(
+            capo_partnercentral_account.types.alliance_lead_contact._deserialize_aws_json_1_0(
                 data["AllianceLeadContact"]
             )
         )
@@ -56,13 +56,13 @@ def deserialize_aws_json_1_0(data: dict) -> PutAllianceLeadContactResponse:
     return out
 
 
-def redact_sensitive(value: PutAllianceLeadContactResponse) -> dict[str, Any]:
+def _redact_sensitive(value: PutAllianceLeadContactResponse) -> dict[str, Any]:
     out: dict[str, Any] = dict(value)
     if "alliance_lead_contact" in value:
         import capo_partnercentral_account.types.alliance_lead_contact
 
         out["alliance_lead_contact"] = (
-            capo_partnercentral_account.types.alliance_lead_contact.redact_sensitive(
+            capo_partnercentral_account.types.alliance_lead_contact._redact_sensitive(
                 value["alliance_lead_contact"]
             )
         )

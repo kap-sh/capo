@@ -14,10 +14,10 @@ class TracingConfigResponse(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def deserialize_json(data: dict) -> TracingConfigResponse:
+def _deserialize_json(data: dict) -> TracingConfigResponse:
     out: TracingConfigResponse = {}  # type: ignore[typeddict-item]
     if data.get("Mode") is not None:
         import capo_lambda.types.tracing_mode
 
-        out["mode"] = capo_lambda.types.tracing_mode.deserialize_json(data["Mode"])
+        out["mode"] = capo_lambda.types.tracing_mode._deserialize_json(data["Mode"])
     return out

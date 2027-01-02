@@ -25,6 +25,6 @@ class ListTargetGroupsRequest(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: ListTargetGroupsRequest) -> dict:
+def _serialize_json(value: ListTargetGroupsRequest) -> dict:
     out: dict = {}
     return out

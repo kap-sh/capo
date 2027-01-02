@@ -11,14 +11,14 @@ ClusterIdList: TypeAlias = list["capo_elasticache.types.string.String"]
 
 
 # --- awsQuery ser/de ---
-def deserialize_query(el: Element) -> ClusterIdList:
+def _deserialize_query(el: Element) -> ClusterIdList:
     out: ClusterIdList = []
     for child in el.findall("ClusterId"):
         out.append(str(child.text or ""))
     return out
 
 
-def deserialize_query_flat(parent: Element, tag: str) -> ClusterIdList:
+def _deserialize_query_flat(parent: Element, tag: str) -> ClusterIdList:
     out: ClusterIdList = []
     for child in parent.findall(tag):
         out.append(str(child.text or ""))

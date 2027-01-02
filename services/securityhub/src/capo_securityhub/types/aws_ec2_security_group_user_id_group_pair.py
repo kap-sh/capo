@@ -28,7 +28,7 @@ class AwsEc2SecurityGroupUserIdGroupPair(TypedDict, closed=True):
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: AwsEc2SecurityGroupUserIdGroupPair) -> dict:
+def _serialize_json(value: AwsEc2SecurityGroupUserIdGroupPair) -> dict:
     out: dict = {}
     if "group_id" in value:
         out["GroupId"] = value["group_id"]
@@ -45,7 +45,7 @@ def serialize_json(value: AwsEc2SecurityGroupUserIdGroupPair) -> dict:
     return out
 
 
-def deserialize_json(data: dict) -> AwsEc2SecurityGroupUserIdGroupPair:
+def _deserialize_json(data: dict) -> AwsEc2SecurityGroupUserIdGroupPair:
     out: AwsEc2SecurityGroupUserIdGroupPair = {}  # type: ignore[typeddict-item]
     if data.get("GroupId") is not None:
         out["group_id"] = data["GroupId"]

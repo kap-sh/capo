@@ -11,14 +11,14 @@ BillableActionList: TypeAlias = list[
 
 
 # --- restJson1 ser/de ---
-def serialize_json(value: BillableActionList) -> list:
+def _serialize_json(value: BillableActionList) -> list:
     import capo_appmonetization.types.billable_action
 
     out: list = []
     for item in value:
-        out.append(capo_appmonetization.types.billable_action.serialize_json(item))
+        out.append(capo_appmonetization.types.billable_action._serialize_json(item))
     return out
 
 
-def redact_sensitive(value: BillableActionList) -> list[Any]:
+def _redact_sensitive(value: BillableActionList) -> list[Any]:
     return ["*** Sensitive Data Redacted ***"] * len(value)
